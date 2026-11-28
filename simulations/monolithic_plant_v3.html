@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WaterTech Explained — Engine v3 Living CAD Blueprint (Monolithic MBBR Plant)</title>
+  <style>
+    :root {
+      --bg: #050d17;
+      --card: #0a1829;
+      --card2: #081322;
+      --fg: #eaf4fc;
+      --muted: #8fb1cc;
+      --border: #1a3550;
+      --primary: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      padding: 16px 20px;
+    }
+    .app {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    body.capture-mode {
+      padding: 1.8vh 2.2vw;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+    body.capture-mode .app { max-width: none; width: 100%; height: 100%; gap: 1.2vh; }
+    body.capture-mode .interactive-only { display: none !important; }
+    body:not(.capture-mode) .capture-only { display: none !important; }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .dot {
+      width: 8.5px;
+      height: 8.5px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+    h1 { font-size: 19px; font-weight: 800; margin-top: 3px; }
+    .sub-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: var(--card);
+    }
+    .sub-link:hover { border-color: var(--primary); color: var(--fg); }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .group-lbl {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+    .btn {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn.active {
+      border-color: var(--primary);
+      background: rgba(56, 189, 248, 0.18);
+      color: #e0f2fe;
+    }
+    .btn.surge-on {
+      border-color: var(--amber);
+      background: rgba(245, 158, 11, 0.20);
+      color: #fde68a;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 14px;
+      align-items: stretch;
+    }
+    body.capture-mode .main-grid {
+      grid-template-columns: 1fr;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    @media (max-width: 980px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    .canvas-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .canvas-wrap {
+      width: 100%;
+      height: 580px;
+      position: relative;
+      cursor: crosshair;
+    }
+    body.capture-mode .canvas-wrap {
+      height: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    #bpCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 8px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--card2);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .legend-items { display: flex; gap: 14px; flex-wrap: wrap; }
+    .leg { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+    .sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+
+    /* Engineering Inspector Sidebar */
+    .inspector {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ins-tag {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .ins-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .spec-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+    }
+    .spec-k { font-size: 10.5px; color: var(--muted); font-weight: 600; }
+    .spec-v { font-size: 14px; font-weight: 800; font-family: ui-monospace, monospace; margin-top: 2px; color: var(--emerald); }
+
+    .note-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--primary);
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      line-height: 1.52;
+      color: #d6e6f5;
+    }
+    .note-box strong {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .note-box.amber { border-left-color: var(--amber); }
+    .note-box.amber strong { color: var(--amber); }
+
+    .tank-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: auto;
+    }
+    .chip {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip:hover, .chip.active {
+      border-color: var(--primary);
+      color: #f0f9ff;
+      background: rgba(56, 189, 248, 0.16);
+    }
+
+    .cinema-bar {
+      background: rgba(10, 24, 41, 0.96);
+      border: 1.5px solid rgba(56, 189, 248, 0.35);
+      border-left: 5px solid var(--primary);
+      border-radius: 11px;
+      padding: 1.0vh 1.5vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5vw;
+    }
+    .cap-sub { font-size: 1.3vh; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.08em; }
+    .cap-main { font-size: 1.95vh; font-weight: 700; color: #f8fafc; margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+
+    <div class="header">
+      <div>
+        <div class="brand"><span class="dot"></span>WaterTech Explained · Engine v3 Modular Blueprint Prototype</div>
+        <h1>Living CAD Blueprint: 500 m³/day Underground Monolithic MBBR Plant</h1>
+      </div>
+      <div class="group interactive-only">
+        <a class="sub-link" href="../index.html">← All Simulations</a>
+        <button id="btnResetCam" class="btn">↺ Wide View</button>
+      </div>
+    </div>
+
+    <!-- Interactive CAD View & Layer Controls -->
+    <div class="toolbar interactive-only">
+      <div class="group">
+        <span class="group-lbl">📐 CAD View:</span>
+        <button data-view="split" class="btn view-btn active">Split (Plan + Section A-A)</button>
+        <button data-view="plan" class="btn view-btn">Plan View</button>
+        <button data-view="section" class="btn view-btn">Cross-Section A-A</button>
+      </div>
+      <div class="group">
+        <span class="group-lbl">🗂 CAD Layers:</span>
+        <button data-layer="flow" class="btn layer-btn active">💧 Flow</button>
+        <button data-layer="air" class="btn layer-btn active">💨 Air D114</button>
+        <button data-layer="sludge" class="btn layer-btn active">♻️ RAS/Sludge</button>
+        <button data-layer="house" class="btn layer-btn active">🏠 Deck House</button>
+        <button data-layer="dims" class="btn layer-btn active">📏 Grid/CAD</button>
+        <button id="btnSurge" class="btn">⚡ Normal (20 m³/h)</button>
+      </div>
+    </div>
+
+    <!-- Main Living Blueprint + Engineering Inspector -->
+    <div class="main-grid">
+      <div class="canvas-card">
+        <div class="canvas-wrap">
+          <canvas id="bpCanvas"></canvas>
+        </div>
+        <div class="legend">
+          <div class="legend-items">
+            <span class="leg"><span class="sw" style="background:#9a5b25"></span>Raw Influent</span>
+            <span class="leg"><span class="sw" style="background:#f59e0b"></span>Anaerobic / EQ</span>
+            <span class="leg"><span class="sw" style="background:#10b981"></span>MBBR Biofilm</span>
+            <span class="leg"><span class="sw" style="background:#38bdf8"></span>Clarified / Class A</span>
+            <span class="leg"><span class="sw" style="background:#eab308"></span>RAS / Sludge Line</span>
+          </div>
+          <span id="statusTag" style="font-family:ui-monospace,monospace;font-weight:700;">60.0 fps · Click any tank to zoom &amp; inspect</span>
+        </div>
+      </div>
+
+      <!-- Student & Junior Engineer Inspector Panel -->
+      <aside class="inspector interactive-only">
+        <div>
+          <div id="insCode" class="ins-tag">PLANT OVERVIEW · 34.2m × 16.2m</div>
+          <div id="insName" class="ins-title">Click Any Compartment</div>
+        </div>
+
+        <div class="spec-grid">
+          <div class="spec-box">
+            <div class="spec-k">Retention (HRT)</div>
+            <div id="insHRT" class="spec-v">~65h total</div>
+          </div>
+          <div class="spec-box">
+            <div class="spec-k">Water Depth</div>
+            <div id="insDepth" class="spec-v">4.3 – 4.5 m</div>
+          </div>
+        </div>
+
+        <div class="note-box">
+          <strong>Why Is It Built Like This?</strong>
+          <span id="insWhy">
+            Real compact treatment plants cast all chambers into ONE monolithic concrete block with shared walls — cutting concrete cost and fitting 500 m³/day onto ~600 m² with the control house mounted directly on top.
+          </span>
+        </div>
+
+        <div class="note-box amber">
+          <strong>CAD Detail (What Textbooks Skip)</strong>
+          <span id="insDetail">
+            Click TK-01A (Septic), TK-03 (EQ), TK-05A (MBBR), or TK-06 (Settling) to inspect submerged -3.0m wall openings, drilled D10 media screens, and 30° concrete sludge hoppers!
+          </span>
+        </div>
+
+        <div>
+          <div class="ins-tag" style="margin-bottom:6px;">Quick Tour (Auto-Zoom):</div>
+          <div id="tankChips" class="tank-list"></div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Cinema Broadcast Caption Bar (Capture Mode Only) -->
+    <div class="cinema-bar capture-only">
+      <div>
+        <div id="capSub" class="cap-sub">ENGINE v3 · LIVING CAD BLUEPRINT</div>
+        <div id="capMain" class="cap-main">Plan View and Cross-Section A-A synchronized at 60fps directly from declarative tank geometry.</div>
+      </div>
+      <div style="font-weight:800;color:#94a3b8;font-size:1.45vh;">@WaterTechExplained</div>
+    </div>
+
+  </div>
+
+  <!-- Modular Engine v3 Core + Declarative Blueprint -->
+  <script src="../engine/camera.js"></script>
+  <script src="../engine/blueprint_renderer.js"></script>
+  <script src="../blueprints/compact_mbbr_plant.js"></script>
+  <script>
+  (() => {
+    const CAPTURE = new URLSearchParams(window.location.search).get("capture") === "1";
+    if (CAPTURE) document.body.classList.add("capture-mode");
+
+    const bp = window.WATERTECH_BLUEPRINTS.compact_mbbr_plant;
+    const canvas = document.getElementById("bpCanvas");
+    const renderer = new window.WaterTechEngine.BlueprintRenderer(bp, canvas);
+    renderer.resize(CAPTURE);
+    window.addEventListener("resize", () => renderer.resize(CAPTURE));
+
+    const insCode = document.getElementById("insCode");
+    const insName = document.getElementById("insName");
+    const insHRT = document.getElementById("insHRT");
+    const insDepth = document.getElementById("insDepth");
+    const insWhy = document.getElementById("insWhy");
+    const insDetail = document.getElementById("insDetail");
+    const statusTag = document.getElementById("statusTag");
+    const capSub = document.getElementById("capSub");
+    const capMain = document.getElementById("capMain");
+    const chipsEl = document.getElementById("tankChips");
+
+    function updateInspector(tk) {
+      if (!tk) {
+        insCode.textContent = "PLANT OVERVIEW · 34.2m × 16.2m";
+        insName.textContent = "Monolithic MBBR Plant (500 m³/d)";
+        insHRT.textContent = "~65h total";
+        insDepth.textContent = "4.3 – 4.5 m";
+        insWhy.textContent = "All treatment zones share concrete partition walls inside one buried 4.5m-deep monolith, with blowers and the control room built right on top of the deck.";
+        insDetail.textContent = "Click any compartment on the drawing (or chips below) to smoothly zoom in and inspect its CAD openings, baffles, and hydraulics.";
+      } else {
+        insCode.textContent = `${tk.code} · ${tk.zone.toUpperCase()} ZONE`;
+        insName.textContent = tk.name;
+        insHRT.textContent = tk.hrt;
+        insDepth.textContent = tk.depth;
+        insWhy.textContent = tk.why;
+        insDetail.textContent = tk.detail;
+      }
+      document.querySelectorAll(".chip").forEach((c) => {
+        c.classList.toggle("active", tk && c.dataset.id === tk.id);
+      });
+    }
+
+    // Build quick tour chips
+    const featuredIds = ["septic_1", "grease", "eq", "anoxic", "mbbr_1", "mbbr_3", "mbbr_emg", "settling", "sludge_collect", "disinfection"];
+    for (const id of featuredIds) {
+      const tk = bp.tanks.find((t) => t.id === id);
+      if (!tk) continue;
+      const btn = document.createElement("button");
+      btn.className = "chip";
+      btn.dataset.id = tk.id;
+      btn.textContent = `${tk.code} ${tk.name.split(" ")[0]}`;
+      btn.addEventListener("click", () => {
+        const focused = renderer.focusTank(tk.id, 1.95, true);
+        updateInspector(focused);
+      });
+      chipsEl.appendChild(btn);
+    }
+
+    if (!CAPTURE) {
+      // View switches
+      document.querySelectorAll(".view-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll(".view-btn").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          renderer.viewMode = b.dataset.view;
+          renderer.camera.reset();
+          renderer.camera.setCallout(null);
+        });
+      });
+
+      // CAD Layer toggles
+      document.querySelectorAll(".layer-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          const key = b.dataset.layer;
+          renderer.layers[key] = !renderer.layers[key];
+          b.classList.toggle("active", renderer.layers[key]);
+        });
+      });
+
+      // Peak Surge toggle (20 m³/h -> 40 m³/h)
+      const btnSurge = document.getElementById("btnSurge");
+      btnSurge.addEventListener("click", () => {
+        const isPeak = renderer.flowMult < 1.5;
+        renderer.flowMult = isPeak ? 2.1 : 1.0;
+        btnSurge.classList.toggle("surge-on", isPeak);
+        btnSurge.textContent = isPeak ? "⚡ PEAK SURGE (40 m³/h · 2×)" : "⚡ Normal (20 m³/h)";
+      });
+
+      // Reset camera
+      document.getElementById("btnResetCam").addEventListener("click", () => {
+        renderer.selectedTankId = null;
+        renderer.camera.reset();
+        renderer.camera.setCallout(null);
+        updateInspector(null);
+      });
+
+      // Interactive canvas hover & click
+      canvas.addEventListener("mousemove", (e) => {
+        const r = canvas.getBoundingClientRect();
+        const hit = renderer.hitTest(e.clientX - r.left, e.clientY - r.top);
+        renderer.hoveredTankId = hit ? hit.id : null;
+        canvas.style.cursor = hit ? "pointer" : "default";
+      });
+      canvas.addEventListener("click", (e) => {
+        const r = canvas.getBoundingClientRect();
+        const hit = renderer.hitTest(e.clientX - r.left, e.clientY - r.top);
+        if (hit) {
+          if (renderer.selectedTankId === hit.id && renderer.camera.tz > 1.2) {
+            renderer.camera.reset();
+            renderer.camera.setCallout(null);
+          } else {
+            renderer.focusTank(hit.id, 1.95, true);
+          }
+          updateInspector(hit);
+        } else {
+          renderer.selectedTankId = null;
+          renderer.camera.reset();
+          renderer.camera.setCallout(null);
+          updateInspector(null);
+        }
+      });
+    }
+
+    // Broadcast Deterministic API for Playwright GitHub Actions Renderer
+    window.__SIM__ = {
+      resize() { renderer.resize(CAPTURE); renderer.draw(); },
+      setView(mode) { renderer.viewMode = mode; renderer.camera.reset(3.6, true); },
+      focusTank(id, zoom = 2.0, showCallout = true) { renderer.focusTank(id, zoom, showCallout); },
+      setLayers(obj) { Object.assign(renderer.layers, obj || {}); },
+      setFlowMult(m) { renderer.flowMult = m; },
+      setChapter(pill, sub, text) {
+        if (sub) capSub.textContent = sub;
+        if (text) capMain.textContent = text;
+      },
+      warmup(frames, dt = 1 / 60) {
+        for (let i = 0; i < frames; i++) renderer.step(dt);
+        renderer.draw();
+      },
+      step(dt = 1 / 60) {
+        renderer.step(dt);
+        renderer.draw();
+        return { tick: renderer.tick, zoom: renderer.camera.zoom };
+      },
+    };
+
+    renderer.draw();
+    if (!CAPTURE) {
+      let lastT = performance.now(), frames = 0, lastFps = performance.now();
+      function loop(now) {
+        const dt = Math.min(0.05, Math.max(0.005, (now - lastT) / 1000));
+        lastT = now;
+        renderer.step(dt);
+        renderer.draw();
+        frames++;
+        if (now - lastFps >= 1000) {
+          statusTag.textContent = `${frames}.0 fps · CAM ${renderer.camera.zoom.toFixed(2)}× · Click any tank to zoom & inspect`;
+          frames = 0;
+          lastFps = now;
+        }
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    }
+  })();
+  </script>
+</body>
+</html>
