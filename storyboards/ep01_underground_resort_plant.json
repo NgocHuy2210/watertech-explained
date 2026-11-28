@@ -1,0 +1,213 @@
+{
+  "sim_file": "simulations/monolithic_plant_v3.html",
+  "title": "How a 5-Star Beach Resort Hides a 500,000-Liter Sewage Plant Underground (EP #01)",
+  "modes": {
+    "full_episode": {
+      "label": "EP #01 Full Documentary (~6.8 min · 9 Chapters · Kokoro-82M Ready)",
+      "warmup_frames": 90,
+      "chapters": [
+        {
+          "pill": "CHAPTER 1 · THE HIDDEN PLANT",
+          "sub": "CHAPTER 1 · 500,000 LITERS/DAY BENEATH A 605 m² LAWN",
+          "visual_layer": "blender_hook",
+          "caption": "Beneath a quiet resort lawn sits a 34.2 × 16.2 × 4.5 m concrete monolith cleaning 500,000 liters of sewage daily.",
+          "narration": "Walk across the manicured lawn of a five-star beach resort, past palm trees and a quiet terracotta pavilion, and you would never guess what is humming four and a half meters beneath your shoes. Hidden directly below this garden is a monolithic reinforced concrete wastewater treatment plant processing five hundred thousand liters of sewage every single day. No giant open lagoons, no spinning steel bridges, and zero sewage smell drifting toward the pool. So how do environmental engineers shrink an entire municipal treatment process onto just six hundred square meters of prime coastal land, hide it underground, and keep it running silently around the clock? Let us strip away the soil and walk through the actual engineering blueprint from inlet to crystal-clear reuse water.",
+          "params": {
+            "view": "split",
+            "flowMult": 1.0,
+            "resetCam": true,
+            "layers": { "flow": true, "air": true, "sludge": true, "house": true, "dims": true },
+            "instant": true
+          },
+          "cues": [
+            { "at": 0.0, "view": "split", "resetCam": true },
+            { "at": 0.55, "view": "plan", "resetCam": true, "caption": "Every treatment stage is cast into ONE shared-wall underground concrete block, with blowers mounted right on the deck." }
+          ]
+        },
+        {
+          "pill": "CHAPTER 2 · MONOLITHIC LAYOUT",
+          "sub": "CHAPTER 2 · SHARED-WALL CONCRETE ARCHITECTURE (34.2 m × 16.2 m)",
+          "visual_layer": "cad_v3",
+          "caption": "Monolithic shared-wall construction cuts structural concrete and packs 15 chambers plus an above-deck blower house into 605 m².",
+          "narration": "In textbooks, wastewater plants are drawn as separate round tanks connected by long runs of buried yard piping. On an expensive coastal site, that layout wastes too much land and concrete. Instead, engineers cast every compartment into one rectangular concrete monolith measuring thirty-four point two meters long, sixteen point two meters wide, and four and a half meters deep. Neighboring tanks share structural partition walls, which drastically cuts formwork and rebar costs. Even the blower room, chemical dosing tanks, and sludge dewatering press do not get their own separate building. They sit directly on top of the structural deck above the biological reactors, turning vertical space into free equipment floor area.",
+          "params": {
+            "view": "plan",
+            "flowMult": 1.0,
+            "resetCam": true,
+            "layers": { "flow": true, "air": true, "sludge": true, "house": true, "dims": true }
+          },
+          "cues": [
+            { "at": 0.0, "view": "plan", "resetCam": true },
+            { "at": 0.48, "view": "section", "resetCam": true, "caption": "Cross-Section A–A reveals the 4.5-meter water column and the control room mounted directly on the roof slab." },
+            { "at": 0.78, "view": "split", "resetCam": true, "caption": "Plan View and Cross-Section A–A work together so engineers track both horizontal meanders and vertical elevations." }
+          ]
+        },
+        {
+          "pill": "CHAPTER 3 · ZERO-POWER PRE-TREATMENT",
+          "sub": "CHAPTER 3 · THREE-STAGE SEPTIC (-3.0m SLOTS) & GREASE TRAP",
+          "visual_layer": "cad_v3",
+          "caption": "27 hours of passive anaerobic digestion plus a 3.2-hour grease trap remove heavy solids and kitchen oils before blowers start.",
+          "narration": "Before a single kilowatt of blower power is spent, raw sewage enters three passive anaerobic septic chambers on the right side of the monolith. Here, gravity and anaerobic bacteria do the dirty work for twenty-seven hours at zero electricity cost, settling heavy grit and cutting incoming organic load. Look closely at the cross-section drawing: water never overflows over the top of the partition walls. Instead, engineers cast submerged five-hundred by four-hundred millimeter slots three meters below the water line. That forces liquid underneath the floating scum crust so solids stay trapped behind. Next, a three-hour baffled grease trap skims off resort kitchen fats and cooking oils. Skip this step, and grease coats downstream fine-bubble diffusers like candle wax, choking oxygen transfer within weeks.",
+          "params": {
+            "view": "split",
+            "flowMult": 1.0,
+            "layers": { "flow": true, "air": false, "sludge": false, "house": false, "dims": true }
+          },
+          "cues": [
+            { "at": 0.0, "view": "plan", "focus": { "id": "septic_1", "zoom": 2.05, "callout": true } },
+            { "at": 0.40, "view": "section", "resetCam": true, "caption": "Submerged 500×400 mm slots at -3.00 m force flow beneath the floating scum mat, trapping solids passively." },
+            { "at": 0.72, "view": "plan", "focus": { "id": "grease", "zoom": 2.25, "callout": true }, "caption": "TK-02 Grease Trap (3.2 h HRT) blocks kitchen FOG from fouling downstream diffusers and biofilm carriers." }
+          ]
+        },
+        {
+          "pill": "CHAPTER 4 · THE 7 PM SHOWER SURGE",
+          "sub": "CHAPTER 4 · EQUALIZATION TANK (13.9 h HRT · SERPENTINE BAFFLES)",
+          "visual_layer": "cad_v3",
+          "caption": "Resort flow doubles from 20 to 40 m³/h at dinner and shower peaks — the 13.9-hour EQ tank turns violent surges into steady flow.",
+          "narration": "Hotels and resorts have a brutal hydraulic problem. At three in the morning, almost nobody flushes a toilet. Then at seven in the evening, hundreds of guests return from the beach, turn on hot showers, and the kitchens hit peak dinner service. Instantaneous flow doubles from twenty cubic meters per hour to forty. If that wave slammed straight into the biological tanks, it would wash microbes right out the discharge pipe. Enter the equalization tank: nearly fourteen hours of hydraulic buffer volume divided by concrete serpentine baffles so fresh water cannot short-circuit straight to the pumps. Coarse air pipes gently mix the tank at four point two cubic meters per minute, keeping solids suspended and preventing rotten-egg hydrogen sulfide gas from forming.",
+          "params": {
+            "view": "plan",
+            "flowMult": 1.0,
+            "layers": { "flow": true, "air": true, "sludge": false, "house": false, "dims": true }
+          },
+          "cues": [
+            { "at": 0.0, "focus": { "id": "eq", "zoom": 2.1, "callout": true } },
+            { "at": 0.35, "flowMult": 2.1, "caption": "PEAK SURGE (40 m³/h · 2× Qavg): Serpentine baffles absorb the hydraulic shock while EQ pumps meter steady flow downstream." },
+            { "at": 0.78, "flowMult": 1.0, "caption": "Coarse air mixing (4.2 m³/min) prevents anaerobic septicity and keeps suspended solids evenly mixed." }
+          ]
+        },
+        {
+          "pill": "CHAPTER 5 · ANOXIC DENITRIFICATION",
+          "sub": "CHAPTER 5 · REMOVING NITROGEN WITHOUT OXYGEN (DO < 0.5 mg/L)",
+          "visual_layer": "cad_v3",
+          "caption": "Inside TK-04 Anoxic Tank, submersible mixers suspend bacteria at DO < 0.5 mg/L to convert nitrate (NO₃⁻) into harmless N₂ gas.",
+          "narration": "From equalization, transfer pumps meter a smooth, constant stream into the anoxic tank. Notice something counterintuitive: there are no air diffusers here. Instead, a slow submersible mixer keeps the water circulating with dissolved oxygen held below zero point five milligrams per liter. Why starve these bacteria of free oxygen? Because recycled water returning from the aerobic zone is loaded with nitrate. When free oxygen disappears, specialized heterotrophic bacteria strip oxygen atoms directly off nitrate molecules to breathe, converting dissolved nitrogen pollution into harmless nitrogen gas that simply bubbles back into the atmosphere—the same gas that makes up seventy-eight percent of the air we breathe.",
+          "params": {
+            "view": "plan",
+            "flowMult": 1.0,
+            "layers": { "flow": true, "air": false, "sludge": true, "house": false, "dims": true }
+          },
+          "cues": [
+            { "at": 0.0, "focus": { "id": "anoxic", "zoom": 2.15, "callout": true } },
+            { "at": 0.55, "view": "split", "resetCam": true, "caption": "Recycled nitrate-rich liquor meets raw carbon in TK-04 — completing the biological nitrogen removal loop." }
+          ]
+        },
+        {
+          "pill": "CHAPTER 6 · 4-STAGE MBBR REACTOR",
+          "sub": "CHAPTER 6 · PLASTIC BIOFILM CARRIERS & D10 RETENTION SCREENS",
+          "visual_layer": "cad_v3",
+          "caption": "Moving-Bed Biofilm Carriers pack massive surface area into 4 plug-flow cells + a backup cell, held back by drilled D10 tees.",
+          "narration": "Now we reach the heart of why this plant fits on six hundred square meters instead of a football field: a four-stage Moving-Bed Biofilm Reactor, or MBBR. Rather than relying only on free-floating sludge, these tanks are filled with thousands of tiny wheel-shaped polyethylene carriers tumbling continuously in rising air bubbles. Protected inside each plastic wheel lives a dense, resilient biofilm that packs five times more active microbial surface area per cubic meter than conventional activated sludge. Splitting the reactor into narrow serpentine channels forces plug-flow hydraulics so raw sewage cannot skip ahead. And look at the clever low-maintenance detail between cells: two-hundred millimeter PVC outlet tees drilled with ten-millimeter holes act as self-cleaning screens that pass water freely while keeping every plastic carrier inside its cell. Even better, the fourth chamber doubles as a dedicated emergency backup cell, letting operators isolate an upstream tank for maintenance without ever shutting down the resort.",
+          "params": {
+            "view": "plan",
+            "flowMult": 1.0,
+            "layers": { "flow": true, "air": true, "sludge": false, "house": false, "dims": true }
+          },
+          "cues": [
+            { "at": 0.0, "focus": { "id": "mbbr_1", "zoom": 2.05, "callout": true } },
+            { "at": 0.36, "focus": { "id": "mbbr_2", "zoom": 1.95, "callout": true }, "caption": "Drilled D200 PVC tees (10 mm screen holes) retain tumbling K1 biofilm carriers without expensive motorized drum screens." },
+            { "at": 0.68, "focus": { "id": "mbbr_emg", "zoom": 1.95, "callout": true }, "caption": "TK-05' Backup Cell provides real-world operational resilience during shock loads or diffuser maintenance." }
+          ]
+        },
+        {
+          "pill": "CHAPTER 7 · THE 10% OXYGEN TAX",
+          "sub": "CHAPTER 7 · NITRIFICATION DEMAND & 2+1 × 10 HP ROOTS BLOWERS",
+          "visual_layer": "cad_v3",
+          "caption": "Fine-bubble diffusers transfer only ~10% of blown O₂, and >60% of oxygen demand goes to nitrifying ammonia — not just BOD.",
+          "narration": "Here is the engineering reality that surprises almost every junior engineer the first time they size air blowers. When you calculate oxygen demand, removing carbon organic waste is actually the smaller half of the bill. Over sixty percent of total oxygen in this plant is consumed by slow-growing nitrifying bacteria converting toxic ammonia into nitrate. Worse yet, physics charges a steep efficiency tax: even with fine-bubble membrane diffusers four meters underwater, only about ten percent of the oxygen in compressed air actually dissolves into the water before bubbles burst at the surface. That is why the control room upstairs houses three ten-horsepower Roots blowers in a two-duty, one-standby configuration delivering thirteen cubic meters of air per minute through a one-hundred-fourteen millimeter header. Aeration alone drives more than half of the entire plant's monthly electricity bill.",
+          "params": {
+            "view": "plan",
+            "flowMult": 1.15,
+            "layers": { "flow": true, "air": true, "sludge": false, "house": true, "dims": true }
+          },
+          "cues": [
+            { "at": 0.0, "focus": { "id": "mbbr_3", "zoom": 2.05, "callout": true } },
+            { "at": 0.52, "view": "split", "resetCam": true, "caption": "2+1 × 10 HP Roots blowers (13 m³/min via D114 header) sit in the above-deck acoustic house to ensure N+1 uptime." }
+          ]
+        },
+        {
+          "pill": "CHAPTER 8 · 30° HOPPER & CLASS-A REUSE",
+          "sub": "CHAPTER 8 · GRAVITY CLARIFIER, SAND FILTERS & CHLORINE MAZE",
+          "visual_layer": "cad_v3",
+          "caption": "A 30° sloped concrete cone settles sludge with zero moving scrapers; sand filtration and 7 ppm chlorine produce Class A irrigation water.",
+          "narration": "After biological treatment, water enters the vertical-flow settling tank. Notice its cross-section: the floor slopes inward at thirty degrees into a deep concrete cone. With an upward hydraulic overflow rate kept below zero point five meters per hour, detached biofilm flocs sink gently down the sloped walls straight to the suction pit—achieving clean gravity separation with zero underwater mechanical scrapers to corrode or jam. From the sludge pit, two-plus-one return pumps recycle live biomass back to the anoxic zone, while excess sludge goes to a thickening tank and belt filter press that slashes hauled sludge cake volume by over eighty percent. Finally, clear overflow passes through pressurized sand filters to polish suspended solids below ten milligrams per liter, then snakes through a baffled chlorine contact maze at roughly seven parts per million. What started as raw resort sewage exits clean enough for Class A landscape irrigation, watering the very palm trees hiding the plant above.",
+          "params": {
+            "view": "split",
+            "flowMult": 1.0,
+            "layers": { "flow": true, "air": false, "sludge": true, "house": false, "dims": true }
+          },
+          "cues": [
+            { "at": 0.0, "view": "section", "focus": { "id": "settling", "zoom": 1.85, "callout": true } },
+            { "at": 0.35, "view": "plan", "focus": { "id": "sludge_collect", "zoom": 2.2, "callout": true }, "caption": "2+1 RAS pumps (1.5 kW) return live sludge to TK-04; waste sludge thickens in TK-10 before belt-press dewatering." },
+            { "at": 0.68, "view": "plan", "focus": { "id": "disinfection", "zoom": 2.25, "callout": true }, "caption": "Sand filters + baffled chlorine contact maze (~7 ppm) deliver crystal-clear Class A landscape reuse water." }
+          ]
+        },
+        {
+          "pill": "CHAPTER 9 · ZERO ODOR & INTERACTIVE LAB",
+          "sub": "CHAPTER 9 · NEGATIVE-PRESSURE SCRUBBER & EXPLORE THE LIVE BLUEPRINT",
+          "visual_layer": "blender_outro",
+          "caption": "A 2-stage bio + chemical odor scrubber holds tanks under slight vacuum — explore this entire plant yourself in our live 2D/3D web lab!",
+          "narration": "One last mystery remains: how does a five-hundred-thousand-liter sewage plant sit steps away from luxury villas without anyone smelling a thing? Every covered chamber is kept under slight negative air pressure by an exhaust fan. Foul gases from the grease trap, equalization tank, and first biological cells are pulled upward into a two-stage odor scrubbing tower combining biological media with chemical neutralization before clean air vents discreetly above the pavilion roof. Real environmental engineering is never just equations on a chalkboard—it is concrete geometry, power budgets, backup redundancy, and invisible reliability. If you want to click every tank, toggle the two-times evening shower surge, or fly around this exact plant in interactive three-D, open the free WaterTech Explained web lab linked in the description. In Episode Two, we zoom inside the bioreactor to see why healthy plants suddenly fail overnight from bulking and rising sludge.",
+          "params": {
+            "view": "split",
+            "flowMult": 1.0,
+            "resetCam": true,
+            "layers": { "flow": true, "air": true, "sludge": true, "house": true, "dims": true }
+          },
+          "cues": [
+            { "at": 0.0, "view": "split", "resetCam": true },
+            { "at": 0.50, "view": "plan", "resetCam": true, "caption": "Explore the interactive 2D Living CAD & 3D Cutaway Lab free at ngochuy2210.github.io/watertech-explained" }
+          ]
+        }
+      ]
+    },
+    "short_60s": {
+      "label": "EP #01 Derived Vertical/Teaser Short (~52s · Reels / TikTok / Shorts)",
+      "warmup_frames": 60,
+      "chapters": [
+        {
+          "pill": "HOOK · HIDDEN UNDERGROUND",
+          "sub": "500,000 LITERS/DAY UNDER A RESORT LAWN",
+          "visual_layer": "blender_hook",
+          "caption": "Under a 5-star beach resort garden hides a 34m × 16m monolithic sewage plant cleaning 500,000 liters every day.",
+          "narration": "Walk across a five-star beach resort lawn and you would never guess what is humming four and a half meters under your feet: a five-hundred-thousand-liter-per-day sewage plant cast into one underground concrete block.",
+          "params": { "view": "split", "flowMult": 1.0, "resetCam": true, "instant": true },
+          "cues": [{ "at": 0.0, "view": "split", "resetCam": true }]
+        },
+        {
+          "pill": "TRICK 1 · -3.0m SLOTS & EQ",
+          "sub": "ZERO-POWER PRE-TREATMENT & 2× SURGE BUFFER",
+          "visual_layer": "cad_v3",
+          "caption": "Submerged -3.0 m slots trap scum passively, while a 14-hour serpentine EQ tank absorbs the 7 PM shower surge.",
+          "narration": "First, submerged slots three meters underwater trap floating grease and scum with zero electricity. Then a fourteen-hour serpentine equalization tank absorbs the seven P.M. shower surge when flow suddenly doubles.",
+          "params": { "view": "plan", "flowMult": 2.1 },
+          "cues": [
+            { "at": 0.0, "focus": { "id": "septic_1", "zoom": 2.1, "callout": true } },
+            { "at": 0.5, "focus": { "id": "eq", "zoom": 2.1, "callout": true } }
+          ]
+        },
+        {
+          "pill": "TRICK 2 · PLASTIC MBBR & 30° CONE",
+          "sub": "5× BIOFILM AREA + ZERO-SCRAPER CLARIFIER",
+          "visual_layer": "cad_v3",
+          "caption": "Tumbling plastic MBBR carriers shrink tank size by 60%, and a 30° concrete cone settles sludge with zero moving scrapers.",
+          "narration": "Next, thousands of tumbling plastic biofilm wheels pack five times more bacteria into a tiny footprint, followed by a thirty-degree concrete cone that settles sludge by gravity with zero moving parts.",
+          "params": { "view": "plan", "flowMult": 1.0 },
+          "cues": [
+            { "at": 0.0, "focus": { "id": "mbbr_1", "zoom": 2.05, "callout": true } },
+            { "at": 0.55, "view": "section", "focus": { "id": "settling", "zoom": 1.85, "callout": true } }
+          ]
+        },
+        {
+          "pill": "RESULT · ZERO SMELL & REUSE",
+          "sub": "NEGATIVE-PRESSURE SCRUBBER → CLASS-A IRRIGATION",
+          "visual_layer": "blender_outro",
+          "caption": "Negative-pressure odor scrubbing keeps the resort spotless — full 7-minute engineering breakdown on @WaterTechExplained!",
+          "narration": "A negative-pressure scrubber erases every trace of odor, and the cleaned water irrigates the resort palm trees upstairs. Watch the full blueprint breakdown on WaterTech Explained.",
+          "params": { "view": "split", "flowMult": 1.0, "resetCam": true },
+          "cues": [{ "at": 0.0, "view": "split", "resetCam": true }]
+        }
+      ]
+    }
+  }
+}

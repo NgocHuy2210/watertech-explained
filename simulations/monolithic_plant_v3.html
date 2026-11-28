@@ -363,12 +363,18 @@
     </div>
 
     <!-- Cinema Broadcast Caption Bar (Capture Mode Only) -->
-    <div class="cinema-bar capture-only">
+    <div class="cinema-bar capture-only" style="position:relative;overflow:hidden;">
       <div>
-        <div id="capSub" class="cap-sub">ENGINE v3 · LIVING CAD BLUEPRINT</div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;">
+          <span id="capPill" style="background:rgba(56,189,248,0.18);border:1px solid #38bdf8;color:#e0f2fe;padding:2px 9px;border-radius:99px;font-size:1.2vh;font-weight:800;letter-spacing:0.08em;">CHAPTER 1</span>
+          <div id="capSub" class="cap-sub" style="margin:0;">ENGINE v3 · LIVING CAD BLUEPRINT</div>
+        </div>
         <div id="capMain" class="cap-main">Plan View and Cross-Section A-A synchronized at 60fps directly from declarative tank geometry.</div>
       </div>
-      <div style="font-weight:800;color:#94a3b8;font-size:1.45vh;">@WaterTechExplained</div>
+      <div style="font-weight:800;color:#94a3b8;font-size:1.45vh;white-space:nowrap;">@WaterTechExplained</div>
+      <div style="position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,0.08);">
+        <div id="progFill" style="height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#10b981);"></div>
+      </div>
     </div>
 
   </div>
@@ -501,16 +507,56 @@
       });
     }
 
-    // Broadcast Deterministic API for Playwright GitHub Actions Renderer
+    const capPill = document.getElementById("capPill");
+    const progFill = document.getElementById("progFill");
+
+    function applyStateObj(obj) {
+      if (!obj || typeof obj !== "object") return;
+      if (obj.view && obj.view !== renderer.viewMode) {
+        renderer.viewMode = obj.view;
+        renderer.camera.reset(obj.cam_speed || 3.4, Boolean(obj.instant));
+      }
+      if (obj.layers && typeof obj.layers === "object") {
+        Object.assign(renderer.layers, obj.layers);
+      }
+      if (typeof obj.flowMult === "number") {
+        renderer.flowMult = obj.flowMult;
+      }
+      if (obj.resetCam || obj.camera === "wide") {
+        renderer.selectedTankId = null;
+        renderer.camera.reset(obj.cam_speed || 2.8, Boolean(obj.instant));
+        if (!obj.callout) renderer.camera.setCallout(null);
+      }
+      if (obj.focus) {
+        const tankId = typeof obj.focus === "string" ? obj.focus : obj.focus.id;
+        const zoom = typeof obj.focus === "object" && obj.focus.zoom ? obj.focus.zoom : (obj.zoom || 2.05);
+        const showCallout = typeof obj.focus === "object" && obj.focus.callout !== undefined ? obj.focus.callout : true;
+        if (tankId) renderer.focusTank(tankId, zoom, showCallout);
+      }
+      if (obj.callout === null) {
+        renderer.camera.setCallout(null);
+      }
+      if (obj.pill && capPill) capPill.textContent = obj.pill;
+      if (obj.sub && capSub) capSub.textContent = obj.sub;
+      if (obj.caption && capMain) capMain.textContent = obj.caption;
+    }
+
+    // Broadcast Deterministic API for Playwright GitHub Actions & Local GPU Renderer
     window.__SIM__ = {
       resize() { renderer.resize(CAPTURE); renderer.draw(); },
       setView(mode) { renderer.viewMode = mode; renderer.camera.reset(3.6, true); },
       focusTank(id, zoom = 2.0, showCallout = true) { renderer.focusTank(id, zoom, showCallout); },
       setLayers(obj) { Object.assign(renderer.layers, obj || {}); },
       setFlowMult(m) { renderer.flowMult = m; },
+      setTargetParams(params) { applyStateObj(params); },
+      applyCue(cue) { applyStateObj(cue); },
+      setProgress(pct) {
+        if (progFill) progFill.style.width = `${Math.max(0, Math.min(100, Number(pct) || 0)).toFixed(2)}%`;
+      },
       setChapter(pill, sub, text) {
-        if (sub) capSub.textContent = sub;
-        if (text) capMain.textContent = text;
+        if (pill && capPill) capPill.textContent = pill;
+        if (sub && capSub) capSub.textContent = sub;
+        if (text && capMain) capMain.textContent = text;
       },
       warmup(frames, dt = 1 / 60) {
         for (let i = 0; i < frames; i++) renderer.step(dt);

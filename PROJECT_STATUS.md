@@ -16,10 +16,12 @@
   - Verified **Three.js Interactive 3D Cutaway** (`simulations/monolithic_plant_3d.html`): 360° orbit, roof lift, concrete X-ray toggle, 3D pipes & animated flow particles built from the exact same `compact_mbbr_plant.js` blueprint.
   - Verified **Blender 5.3.0 Python (`bpy`) v4 Studio Ceiling GPU Pipeline** (`scripts/blender_render_plant.py` + `scripts/fetch_cc0_assets.py` + `scripts/make_xray_reveal_video.py`): auto-detects `OPTIX` on laptop **NVIDIA GeForce GTX 1650 with Max-Q Design (4 GB)**, compatible with both Blender 4.x & 5.x (6 CC0 Poly Haven PBR sets + 2K coastal HDRI, ~3,100–4,500 merged-`bmesh` 3D grass tufts, tropical rosette plants, warm 2900K walkway bollard lights, PBR bark curved palms, solid-to-X-ray architectural pavilion with real clay terracotta roof tiles, 3× 10HP Roots blowers + red gate valve handwheels + pressure gauges + glowing SCADA HMI, wet-line concrete, ladders/handrails/weirs/diffusers/foam/K1 MBBR media, Depth of Field + Blender Compositor Bloom, matched identical camera for seamless `surface` → `resort_xray` reveal!). **GPU Benchmarks:** Stills = `1m 56.7s` (`resort_xray` 1080p @ 160 samples), `1m 28.5s` (`surface` 1080p @ 128 samples); Videos (built-in H.264 MP4) = `~55s` for 6s 1080p 60fps Cycles X-Ray Scanner Wipe (`8.42 MB`), `4m 07s` (`~2.2s/frame`) for 96-frame 1080p 30fps real 3D EEVEE camera orbit (`7.25 MB`).
 
-- **Phase 2 — Master Plan & Curriculum Design:** **LOCKED ✅** ([`docs/MASTER_PLAN.md`](docs/MASTER_PLAN.md))
+- **Phase 2 — Master Plan & EP #01 Production Package:** **READY TO RENDER ✅** ([`docs/MASTER_PLAN.md`](docs/MASTER_PLAN.md))
   - Cadence locked: **1 Long-Form Episode (6–8 min) every 2 weeks** + 2–3 derived vertical Shorts/Reels.
   - Audience locked: **University students & junior engineers (0–3 yrs)** in Water & Wastewater Engineering.
-  - Current immediate step: Complete **Instagram + LinkedIn OAuth credentials** on `node5` + select Long-Form TTS provider, then launch **EP #01** (*Underground 500,000-Liter Resort Plant*).
+  - Distribution locked: **5/5 channels active on `node5`** (YouTube `@WaterTechExplained`, Facebook Page, Instagram `@huycan2210`, LinkedIn `Nguyen Huy` + Company Page `WaterTech Explained`, TikTok).
+  - Long-Form TTS locked: **`Kokoro-82M`** (`am_michael`, Apache 2.0, \$0/mo) via `scripts/synth_kokoro_narration.py` + `scripts/render_sim_video.py --tts kokoro`.
+  - **EP #01 Production Package complete:** [`episodes/ep01_underground_resort_plant/SCRIPT_AND_PRODUCTION.md`](episodes/ep01_underground_resort_plant/SCRIPT_AND_PRODUCTION.md), [`storyboards/ep01_underground_resort_plant.json`](storyboards/ep01_underground_resort_plant.json) (`full_episode` + `short_60s`), `simulations/monolithic_plant_v3.html` deterministic `applyCue` API, and `scripts/assemble_ep01_master.py`.
 
 ---
 

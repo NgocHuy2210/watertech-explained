@@ -64,24 +64,60 @@ async def synth_chapter_tts(text: str, out_mp3: str, voice: str, rate: str) -> N
     raise RuntimeError(f"edge-tts failed after 3 attempts: {last_err}")
 
 
-def build_audio_track(chapters: list, work_dir: Path, voice: str, rate: str, pad_sec: float = 0.55):
-    """Generate per-chapter TTS and concatenate into one broadcast-normalized M4A track."""
+def build_audio_track(
+    chapters: list,
+    work_dir: Path,
+    voice: str,
+    rate: str,
+    tts_engine: str = "edge",
+    kokoro_speed: float = 1.02,
+    audio_dir: Path = None,
+    pad_sec: float = 0.55,
+):
+    """Generate (or load pre-rendered) per-chapter TTS and concatenate into one broadcast-normalized M4A track."""
     chapter_durs = []
     padded_files = []
+    timing = []
 
-    async def _gen_all():
+    raw_paths = []
+    if audio_dir and audio_dir.is_dir():
+        print(f"[TTS] Loading pre-rendered chapter audio from {audio_dir}", flush=True)
+        for idx in range(len(chapters)):
+            cand_wav = audio_dir / f"ch_{idx:02d}_raw.wav"
+            cand_mp3 = audio_dir / f"ch_{idx:02d}_raw.mp3"
+            if cand_wav.is_file():
+                raw_paths.append(str(cand_wav))
+            elif cand_mp3.is_file():
+                raw_paths.append(str(cand_mp3))
+            else:
+                raise FileNotFoundError(f"Missing chapter audio ch_{idx:02d}_raw.(wav|mp3) in {audio_dir}")
+    elif tts_engine == "kokoro":
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from synth_kokoro_narration import KokoroEngine
+
+        k_voice = voice if "_" in voice else "am_michael"
+        engine = KokoroEngine(voice=k_voice, speed=kokoro_speed)
         for idx, ch in enumerate(chapters):
-            raw_mp3 = str(work_dir / f"ch_{idx:02d}_raw.mp3")
-            print(f"[TTS] Synthesizing chapter {idx + 1}/{len(chapters)}: {ch['pill']}", flush=True)
-            await synth_chapter_tts(ch["narration"], raw_mp3, voice, rate)
+            raw_wav = work_dir / f"ch_{idx:02d}_raw.wav"
+            print(f"[KOKORO] Synthesizing chapter {idx + 1}/{len(chapters)}: {ch['pill']}", flush=True)
+            engine.synthesize(ch["narration"], raw_wav)
+            raw_paths.append(str(raw_wav))
+    else:
+        async def _gen_all():
+            for idx, ch in enumerate(chapters):
+                raw_mp3 = str(work_dir / f"ch_{idx:02d}_raw.mp3")
+                print(f"[TTS] Synthesizing chapter {idx + 1}/{len(chapters)}: {ch['pill']}", flush=True)
+                await synth_chapter_tts(ch["narration"], raw_mp3, voice, rate)
 
-    asyncio.run(_gen_all())
+        asyncio.run(_gen_all())
+        raw_paths = [str(work_dir / f"ch_{idx:02d}_raw.mp3") for idx in range(len(chapters))]
 
+    cursor = 0.0
     for idx, ch in enumerate(chapters):
-        raw_mp3 = str(work_dir / f"ch_{idx:02d}_raw.mp3")
-        raw_dur = ffprobe_duration(raw_mp3)
-        lead = 0.35 if idx == 0 else 0.20
-        tail = 1.15 if idx == len(chapters) - 1 else pad_sec
+        raw_src = raw_paths[idx]
+        raw_dur = ffprobe_duration(raw_src)
+        lead = 0.40 if idx == 0 else 0.25
+        tail = 1.25 if idx == len(chapters) - 1 else pad_sec
         seg_wav = str(work_dir / f"ch_{idx:02d}_seg.wav")
         delay_ms = int(lead * 1000)
         run_cmd(
@@ -91,7 +127,7 @@ def build_audio_track(chapters: list, work_dir: Path, voice: str, rate: str, pad
                 "-v",
                 "error",
                 "-i",
-                raw_mp3,
+                raw_src,
                 "-af",
                 f"adelay={delay_ms}|{delay_ms},apad=pad_dur={tail:.2f}",
                 "-ar",
@@ -104,12 +140,27 @@ def build_audio_track(chapters: list, work_dir: Path, voice: str, rate: str, pad
         seg_dur = ffprobe_duration(seg_wav)
         chapter_durs.append(seg_dur)
         padded_files.append(seg_wav)
+        timing.append(
+            {
+                "index": idx,
+                "pill": ch.get("pill", f"CH {idx + 1}"),
+                "sub": ch.get("sub", ""),
+                "visual_layer": ch.get("visual_layer", "cad_v3"),
+                "start": round(cursor, 3),
+                "speech_start": round(cursor + lead, 3),
+                "speech_end": round(cursor + lead + raw_dur, 3),
+                "end": round(cursor + seg_dur, 3),
+                "duration": round(seg_dur, 3),
+                "narration": ch["narration"],
+            }
+        )
+        cursor += seg_dur
         print(f"      -> raw={raw_dur:.2f}s, padded={seg_dur:.2f}s", flush=True)
 
     concat_txt = work_dir / "audio_concat.txt"
     with open(concat_txt, "w", encoding="utf-8") as f:
         for p in padded_files:
-            f.write(f"file '{p}'\n")
+            f.write(f"file '{Path(p).resolve().as_posix()}'\n")
 
     final_audio = str(work_dir / "narration_master.m4a")
     run_cmd(
@@ -138,7 +189,7 @@ def build_audio_track(chapters: list, work_dir: Path, voice: str, rate: str, pad
         ]
     )
     total_dur = ffprobe_duration(final_audio)
-    return final_audio, chapter_durs, total_dur
+    return final_audio, chapter_durs, total_dur, timing
 
 
 def render_video(
@@ -150,6 +201,9 @@ def render_video(
     fps: int,
     voice: str,
     rate: str,
+    tts_engine: str = "edge",
+    kokoro_speed: float = 1.02,
+    audio_dir: Path = None,
 ):
     t0 = time.time()
     sb = json.loads(storyboard_path.read_text(encoding="utf-8"))
@@ -165,14 +219,47 @@ def render_video(
 
     with tempfile.TemporaryDirectory(prefix="sim_render_") as tmp:
         work_dir = Path(tmp)
-        audio_path, chapter_durs, total_audio_dur = build_audio_track(chapters, work_dir, voice, rate)
+        audio_path, chapter_durs, total_audio_dur, timing = build_audio_track(
+            chapters,
+            work_dir,
+            voice,
+            rate,
+            tts_engine=tts_engine,
+            kokoro_speed=kokoro_speed,
+            audio_dir=audio_dir,
+        )
         chapter_frames = [max(1, int(round(d * fps))) for d in chapter_durs]
         total_frames = sum(chapter_frames)
         print(
-            f"[RENDER v2] {sim_html.name} | mode={mode} | {width}x{height} @ {fps}fps | "
+            f"[RENDER] {sim_html.name} | mode={mode} | tts={tts_engine} | {width}x{height} @ {fps}fps | "
             f"total={total_audio_dur:.2f}s ({total_frames} frames)",
             flush=True,
         )
+        out_mp4.parent.mkdir(parents=True, exist_ok=True)
+        # Export sidecar timing.json + captions.srt next to MP4
+        try:
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
+            from synth_kokoro_narration import build_srt
+
+            srt_path = out_mp4.with_suffix(".srt")
+            build_srt(timing, srt_path)
+            timing_path = out_mp4.with_name(out_mp4.stem + "_timing.json")
+            timing_path.write_text(
+                json.dumps(
+                    {
+                        "storyboard": storyboard_path.name,
+                        "mode": mode,
+                        "fps": fps,
+                        "total_duration": round(total_audio_dur, 3),
+                        "chapters": timing,
+                    },
+                    ensure_ascii=False,
+                    indent=2,
+                ),
+                encoding="utf-8",
+            )
+        except Exception as exc:
+            print(f"[WARN] Could not export SRT/timing sidecar: {exc}", flush=True)
 
         out_mp4.parent.mkdir(parents=True, exist_ok=True)
         ffmpeg_cmd = [
@@ -325,16 +412,39 @@ def send_telegram_video(mp4_path: Path, width: int, height: int, fps: int, meta:
         )
 
     caption = (
-        f"🎬 <b>VIDEO MÔ PHỎNG ENGINE v2 RENDER XONG!</b>\n\n"
+        f"🎬 <b>VIDEO MÔ PHỎNG WATERTECH RENDER XONG!</b>\n\n"
         f"📌 <b>{meta['title']}</b>\n"
         f"🎞 Chế độ: <code>{meta['mode_label']}</code>\n"
-        f"🖥 Chất lượng: <b>{width}×{height} · {fps}fps</b> (Camera Zoom + Callout + Field Cost)\n"
+        f"🖥 Chất lượng: <b>{width}×{height} · {fps}fps</b>\n"
         f"⏱ Thời lượng: <b>{meta['duration']:.1f}s</b> · Dung lượng: <b>{meta['size_mb']:.1f} MB</b>\n"
         f"⚡ Thời gian render: <b>{meta['wall_sec']:.0f}s</b> (GitHub Actions Public · 0đ)"
         f"{run_url}\n\n"
         f"🌐 Web tương tác: https://ngochuy2210.github.io/watertech-explained/\n"
-        f"<i>💡 Forward video kèm caption <code>/yt Tiêu đề</code> để đăng thẳng lên @WaterTechExplained!</i>"
+        f"<i>💡 Video >48MB tự lưu trong GitHub Actions Artifacts (kèm .srt + _timing.json để ghép Blender v4)!</i>"
     )
+
+    if meta["size_mb"] > 48.0:
+        msg_url = f"https://api.telegram.org/bot{bot_token}/sendMessage"
+        res = subprocess.run(
+            [
+                "curl",
+                "-sS",
+                "--max-time",
+                "30",
+                "-d",
+                f"chat_id={chat_id}",
+                "-d",
+                "parse_mode=HTML",
+                "--data-urlencode",
+                f"text={caption}",
+                msg_url,
+            ],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+        )
+        print(f"[TELEGRAM] MP4 >48MB ({meta['size_mb']:.1f} MB): sent notification link instead ({res.returncode}).", flush=True)
+        return
 
     url = f"https://api.telegram.org/bot{bot_token}/sendVideo"
     cmd = [
@@ -370,20 +480,24 @@ def send_telegram_video(mp4_path: Path, width: int, height: int, fps: int, meta:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Deterministic HTML5 Simulation Video Renderer v2")
+    parser = argparse.ArgumentParser(description="Deterministic HTML5 Simulation Video Renderer (Engine v2/v3)")
     parser.add_argument("--storyboard", required=True, help="Path to storyboard JSON")
     parser.add_argument("--mode", default="demo_20s", help="Storyboard mode key")
     parser.add_argument("--out", default="output/sim_video.mp4", help="Output MP4 path")
     parser.add_argument("--resolution", default="1920x1080", help="WxH resolution, e.g. 1920x1080 or 1280x720")
     parser.add_argument("--fps", type=int, default=60, help="Target locked framerate (30 or 60)")
-    parser.add_argument("--voice", default="en-US-ChristopherNeural", help="edge-tts voice name")
+    parser.add_argument("--tts", choices=["edge", "kokoro"], default="edge", help="TTS provider (edge or kokoro)")
+    parser.add_argument("--voice", default="en-US-ChristopherNeural", help="Voice name (edge-tts or kokoro e.g. am_michael)")
     parser.add_argument("--rate", default="+4%", help="edge-tts speaking rate")
+    parser.add_argument("--kokoro-speed", type=float, default=1.02, help="Kokoro-82M speaking speed")
+    parser.add_argument("--audio-dir", default="", help="Optional folder with pre-rendered ch_00_raw.wav files")
     parser.add_argument("--send-telegram", action="store_true", help="Send final MP4 directly to Telegram")
     args = parser.parse_args()
 
     w_str, h_str = args.resolution.lower().split("x", 1)
     width, height = int(w_str), int(h_str)
     out_path = Path(args.out).resolve()
+    audio_dir = Path(args.audio_dir).resolve() if args.audio_dir else None
 
     meta = render_video(
         storyboard_path=Path(args.storyboard).resolve(),
@@ -394,6 +508,9 @@ def main():
         fps=args.fps,
         voice=args.voice,
         rate=args.rate,
+        tts_engine=args.tts,
+        kokoro_speed=args.kokoro_speed,
+        audio_dir=audio_dir,
     )
 
     if args.send_telegram:

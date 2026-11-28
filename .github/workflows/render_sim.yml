@@ -9,6 +9,7 @@ on:
         default: "aerotank_ecosystem"
         options:
           - aerotank_ecosystem
+          - ep01_underground_resort_plant
       mode:
         description: "Storyboard length/mode"
         type: choice
@@ -16,6 +17,8 @@ on:
         options:
           - demo_20s
           - full_explainer
+          - full_episode
+          - short_60s
       fps:
         description: "Locked target framerate"
         type: choice
@@ -30,19 +33,26 @@ on:
         options:
           - "1920x1080"
           - "1280x720"
+      tts:
+        description: "Narrator TTS engine (kokoro = Kokoro-82M Apache 2.0, edge = edge-tts)"
+        type: choice
+        default: "kokoro"
+        options:
+          - kokoro
+          - edge
       voice:
-        description: "edge-tts narrator voice"
+        description: "Voice name (Kokoro: am_michael/bm_george | Edge: en-US-ChristopherNeural)"
         type: string
-        default: "en-US-ChristopherNeural"
+        default: "am_michael"
       send_telegram:
-        description: "Send rendered MP4 directly to Telegram Studio group"
+        description: "Send rendered MP4 directly to Telegram Studio group (skipped if >48MB)"
         type: boolean
         default: true
 
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -59,11 +69,21 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-chromium-${{ runner.os }}-v1
 
-      - name: Install dependencies (ffmpeg, playwright, edge-tts)
+      - name: Cache Kokoro-82M ONNX weights
+        if: ${{ inputs.tts == 'kokoro' }}
+        uses: actions/cache@v4
+        with:
+          path: assets/kokoro
+          key: kokoro-onnx-v1.0
+
+      - name: Install dependencies (ffmpeg, playwright, TTS)
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
           pip install --quiet playwright edge-tts
+          if [ "${{ inputs.tts }}" = "kokoro" ]; then
+            pip install --quiet kokoro-onnx soundfile numpy
+          fi
           if [ "${{ steps.pw-cache.outputs.cache-hit }}" != "true" ]; then
             playwright install chromium
           fi
@@ -83,13 +103,17 @@ jobs:
             --mode "${{ inputs.mode }}" \
             --resolution "${{ inputs.resolution }}" \
             --fps "${{ inputs.fps }}" \
+            --tts "${{ inputs.tts }}" \
             --voice "${{ inputs.voice }}" \
             --out "output/${{ inputs.sim_name }}_${{ inputs.mode }}_${{ inputs.fps }}fps.mp4" \
             $EXTRA_ARGS
 
-      - name: Upload temporary MP4 backup artifact (1-day retention)
+      - name: Upload rendered MP4, SRT & timing artifact (3-day retention)
         uses: actions/upload-artifact@v4
         with:
           name: sim-${{ inputs.sim_name }}-${{ inputs.mode }}-${{ inputs.fps }}fps
-          path: output/*.mp4
-          retention-days: 1
+          path: |
+            output/*.mp4
+            output/*.srt
+            output/*_timing.json
+          retention-days: 3

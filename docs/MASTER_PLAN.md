@@ -14,9 +14,9 @@
   1. **`0:00 – 0:45` Hook & Photorealistic X-Ray Reveal (Laptop GPU · Blender 5.3 OPTIX/EEVEE):** Realistic surface landscape → 60fps X-Ray Scanner Wipe & 3D orbit revealing the hidden underground infrastructure.
   2. **`0:45 – 5:00` Living CAD & 60fps Physics (GitHub Actions Public · Engine v3 + v2):** Synchronized Plan + Cross-Section A–A + smooth 2D/3D camera pan/zoom (`2.2×`) showing exact baffles, `-3.0m` openings, `30°` hoppers, diffusers, and failure modes.
   3. **`5:00 – 7:00` Field Engineering Reality & Cost Trade-offs (100% Anonymized):** Generalized real-world lessons (power bill %, 10% O₂ transfer, N+1 redundancy, odor control) + CTA to the interactive GitHub Pages Web Lab.
-- **Voice Strategy:**
-  - **Shorts / Reels:** `edge-tts` (`en-US-ChristopherNeural`, free, fully automated).
-  - **Long-Form (6–8 min):** Upgraded documentary-grade voice (final provider selected from GPU local `Kokoro-82M` vs. low-cost subscription comparison — pipeline accepts `--tts edge|kokoro|elevenlabs|openai` or pre-rendered audio files).
+- **Voice Strategy (LOCKED):**
+  - **Long-Form (6–8 min):** **`Kokoro-82M`** (`am_michael` @ `1.02×`, Apache 2.0, Commercial OK, \$0/mo, broadcast `-16 LUFS` mastering via `scripts/synth_kokoro_narration.py` — runs on Laptop GPU or `kokoro-onnx` on GitHub Actions).
+  - **Shorts / Reels:** `Kokoro-82M` (consistent channel voice) or `edge-tts` (`en-US-ChristopherNeural`) fallback.
 
 ---
 
