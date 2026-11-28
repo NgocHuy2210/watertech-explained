@@ -1,0 +1,385 @@
+#!/usr/bin/env python3
+"""Deterministic 60fps HTML5 Simulation -> MP4 Video Renderer (Playwright + edge-tts + FFmpeg).
+
+Designed to run headlessly on GitHub Actions (free Ubuntu runner) or any Linux machine:
+- Steps simulation physics deterministically via `window.__SIM__.step(1/fps)` (zero dropped frames!).
+- Synthesizes broadcast English narration per chapter via `edge-tts`.
+- Pipes captured frames directly into `ffmpeg` to produce crisp 1080p/720p 60fps H.264 MP4.
+- Optionally delivers the finished MP4 straight to Telegram (`TG_BOT_TOKEN`, `TG_CONTENT_CHAT_ID`).
+"""
+import argparse
+import asyncio
+import json
+import math
+import os
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+
+def run_cmd(cmd, check=True, capture=False):
+    return subprocess.run(
+        cmd,
+        check=check,
+        stdout=subprocess.PIPE if capture else None,
+        stderr=subprocess.PIPE if capture else None,
+        text=capture,
+    )
+
+
+def ffprobe_duration(path: str) -> float:
+    res = run_cmd(
+        [
+            "ffprobe",
+            "-v",
+            "error",
+            "-show_entries",
+            "format=duration",
+            "-of",
+            "default=noprint_wrappers=1:nokey=1",
+            path,
+        ],
+        capture=True,
+    )
+    return float(res.stdout.strip())
+
+
+async def synth_chapter_tts(text: str, out_mp3: str, voice: str, rate: str) -> None:
+    import edge_tts
+
+    last_err = None
+    for attempt in range(1, 4):
+        try:
+            comm = edge_tts.Communicate(text=text, voice=voice, rate=rate)
+            await comm.save(out_mp3)
+            if os.path.isfile(out_mp3) and os.path.getsize(out_mp3) > 1000:
+                return
+        except Exception as exc:
+            last_err = exc
+            print(f"[TTS] Attempt {attempt} failed: {exc}", file=sys.stderr, flush=True)
+            await asyncio.sleep(1.5 * attempt)
+    raise RuntimeError(f"edge-tts failed after 3 attempts: {last_err}")
+
+
+def build_audio_track(chapters: list, work_dir: Path, voice: str, rate: str, pad_sec: float = 0.55):
+    """Generate per-chapter TTS and concatenate into one broadcast-normalized M4A track."""
+    chapter_durs = []
+    padded_files = []
+
+    async def _gen_all():
+        for idx, ch in enumerate(chapters):
+            raw_mp3 = str(work_dir / f"ch_{idx:02d}_raw.mp3")
+            print(f"[TTS] Synthesizing chapter {idx + 1}/{len(chapters)}: {ch['pill']}", flush=True)
+            await synth_chapter_tts(ch["narration"], raw_mp3, voice, rate)
+
+    asyncio.run(_gen_all())
+
+    for idx, ch in enumerate(chapters):
+        raw_mp3 = str(work_dir / f"ch_{idx:02d}_raw.mp3")
+        raw_dur = ffprobe_duration(raw_mp3)
+        lead = 0.35 if idx == 0 else 0.20
+        tail = 1.0 if idx == len(chapters) - 1 else pad_sec
+        seg_wav = str(work_dir / f"ch_{idx:02d}_seg.wav")
+        # Add clean leading delay + trailing pad
+        delay_ms = int(lead * 1000)
+        run_cmd(
+            [
+                "ffmpeg",
+                "-y",
+                "-v",
+                "error",
+                "-i",
+                raw_mp3,
+                "-af",
+                f"adelay={delay_ms}|{delay_ms},apad=pad_dur={tail:.2f}",
+                "-ar",
+                "48000",
+                "-ac",
+                "2",
+                seg_wav,
+            ]
+        )
+        seg_dur = ffprobe_duration(seg_wav)
+        chapter_durs.append(seg_dur)
+        padded_files.append(seg_wav)
+        print(f"      -> raw={raw_dur:.2f}s, padded={seg_dur:.2f}s", flush=True)
+
+    concat_txt = work_dir / "audio_concat.txt"
+    with open(concat_txt, "w", encoding="utf-8") as f:
+        for p in padded_files:
+            f.write(f"file '{p}'\n")
+
+    final_audio = str(work_dir / "narration_master.m4a")
+    run_cmd(
+        [
+            "ffmpeg",
+            "-y",
+            "-v",
+            "error",
+            "-f",
+            "concat",
+            "-safe",
+            "0",
+            "-i",
+            str(concat_txt),
+            "-af",
+            "highpass=f=70,acompressor=threshold=-18dB:ratio=2.5:attack=10:release=120,loudnorm=I=-16:TP=-1.5:LRA=11",
+            "-c:a",
+            "aac",
+            "-b:a",
+            "192k",
+            "-ar",
+            "48000",
+            "-ac",
+            "2",
+            final_audio,
+        ]
+    )
+    total_dur = ffprobe_duration(final_audio)
+    return final_audio, chapter_durs, total_dur
+
+
+def render_video(
+    storyboard_path: Path,
+    mode: str,
+    out_mp4: Path,
+    width: int,
+    height: int,
+    fps: int,
+    voice: str,
+    rate: str,
+):
+    t0 = time.time()
+    sb = json.loads(storyboard_path.read_text(encoding="utf-8"))
+    if mode not in sb["modes"]:
+        raise ValueError(f"Unknown mode '{mode}'. Available: {list(sb['modes'].keys())}")
+
+    mode_cfg = sb["modes"][mode]
+    chapters = mode_cfg["chapters"]
+    warmup_frames = int(mode_cfg.get("warmup_frames", 90))
+    sim_html = (storyboard_path.parent.parent / sb["sim_file"]).resolve()
+    if not sim_html.is_file():
+        raise FileNotFoundError(f"Simulation HTML not found: {sim_html}")
+
+    with tempfile.TemporaryDirectory(prefix="sim_render_") as tmp:
+        work_dir = Path(tmp)
+        audio_path, chapter_durs, total_audio_dur = build_audio_track(chapters, work_dir, voice, rate)
+        chapter_frames = [max(1, int(round(d * fps))) for d in chapter_durs]
+        total_frames = sum(chapter_frames)
+        print(
+            f"[RENDER] {sim_html.name} | mode={mode} | {width}x{height} @ {fps}fps | "
+            f"total={total_audio_dur:.2f}s ({total_frames} frames)",
+            flush=True,
+        )
+
+        out_mp4.parent.mkdir(parents=True, exist_ok=True)
+        ffmpeg_cmd = [
+            "ffmpeg",
+            "-y",
+            "-v",
+            "error",
+            "-f",
+            "image2pipe",
+            "-vcodec",
+            "mjpeg",
+            "-framerate",
+            str(fps),
+            "-i",
+            "-",
+            "-i",
+            audio_path,
+            "-c:v",
+            "libx264",
+            "-preset",
+            "medium",
+            "-crf",
+            "18",
+            "-pix_fmt",
+            "yuv420p",
+            "-c:a",
+            "copy",
+            "-shortest",
+            "-movflags",
+            "+faststart",
+            str(out_mp4),
+        ]
+        ff_proc = subprocess.Popen(ffmpeg_cmd, stdin=subprocess.PIPE)
+
+        from playwright.sync_api import sync_playwright
+
+        dt = 1.0 / fps
+        rendered = 0
+        t_cap_start = time.time()
+
+        try:
+            with sync_playwright() as p:
+                browser = p.chromium.launch(
+                    headless=True,
+                    args=[
+                        "--no-sandbox",
+                        "--disable-dev-shm-usage",
+                        "--disable-gpu-sandbox",
+                        "--hide-scrollbars",
+                    ],
+                )
+                page = browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=1)
+                page.goto(f"file://{sim_html}?capture=1", wait_until="load")
+                page.evaluate("() => window.__SIM__.resize()")
+
+                # Apply chapter 0 initial state before warmup
+                ch0 = chapters[0]
+                page.evaluate(
+                    "([pill, sub, cap, params, warm, dt]) => {"
+                    "  window.__SIM__.setChapter(pill, sub, cap);"
+                    "  window.__SIM__.setTargetParams(params);"
+                    "  window.__SIM__.warmup(warm, dt);"
+                    "}",
+                    [ch0["pill"], ch0["sub"], ch0["caption"], ch0["params"], warmup_frames, dt],
+                )
+
+                for ch_idx, (ch, n_frames) in enumerate(zip(chapters, chapter_frames)):
+                    page.evaluate(
+                        "([pill, sub, cap, params]) => {"
+                        "  window.__SIM__.setChapter(pill, sub, cap);"
+                        "  window.__SIM__.setTargetParams(params);"
+                        "}",
+                        [ch["pill"], ch["sub"], ch["caption"], ch["params"]],
+                    )
+                    print(
+                        f"[CHAPTER {ch_idx + 1}/{len(chapters)}] {ch['pill']} ({n_frames} frames / {n_frames / fps:.2f}s)",
+                        flush=True,
+                    )
+
+                    for _ in range(n_frames):
+                        page.evaluate("(dt) => window.__SIM__.step(dt)", dt)
+                        jpg_bytes = page.screenshot(type="jpeg", quality=94)
+                        ff_proc.stdin.write(jpg_bytes)
+                        rendered += 1
+                        if rendered % (fps * 4) == 0 or rendered == total_frames:
+                            elapsed = time.time() - t_cap_start
+                            speed = rendered / max(0.01, elapsed)
+                            pct = rendered / total_frames * 100.0
+                            print(
+                                f"  progress: {rendered}/{total_frames} ({pct:.1f}%) | "
+                                f"capture={speed:.1f} frames/s | elapsed={elapsed:.1f}s",
+                                flush=True,
+                            )
+
+                browser.close()
+        finally:
+            if ff_proc.stdin:
+                ff_proc.stdin.close()
+            rc = ff_proc.wait()
+            if rc != 0:
+                raise RuntimeError(f"ffmpeg exited with status {rc}")
+
+    total_wall = time.time() - t0
+    size_mb = out_mp4.stat().st_size / (1024 * 1024)
+    final_dur = ffprobe_duration(str(out_mp4))
+    print(
+        f"[DONE] {out_mp4} | {final_dur:.2f}s | {size_mb:.2f} MB | wall={total_wall:.1f}s",
+        flush=True,
+    )
+    return {
+        "title": sb["title"],
+        "mode_label": mode_cfg["label"],
+        "duration": final_dur,
+        "size_mb": size_mb,
+        "wall_sec": total_wall,
+    }
+
+
+def send_telegram_video(mp4_path: Path, width: int, height: int, fps: int, meta: dict):
+    bot_token = os.environ.get("TG_BOT_TOKEN", "").strip()
+    chat_id = (os.environ.get("TG_CONTENT_CHAT_ID") or os.environ.get("TG_CHAT_ID") or "").strip()
+    if not bot_token or not chat_id:
+        print("[TELEGRAM] Skipped: TG_BOT_TOKEN or TG_CONTENT_CHAT_ID not configured.", flush=True)
+        return
+
+    run_url = ""
+    if os.environ.get("GITHUB_SERVER_URL") and os.environ.get("GITHUB_REPOSITORY") and os.environ.get("GITHUB_RUN_ID"):
+        run_url = (
+            f"\n🔗 <a href=\"{os.environ['GITHUB_SERVER_URL']}/"
+            f"{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}\">"
+            f"GitHub Actions Run #{os.environ.get('GITHUB_RUN_NUMBER', '')}</a>"
+        )
+
+    caption = (
+        f"🎬 <b>VIDEO MÔ PHỎNG RENDER XONG (GITHUB ACTIONS)</b>\n\n"
+        f"📌 <b>{meta['title']}</b>\n"
+        f"🎞 Chế độ: <code>{meta['mode_label']}</code>\n"
+        f"🖥 Chất lượng: <b>{width}×{height} · {fps}fps</b> (Locked Deterministic)\n"
+        f"⏱ Thời lượng: <b>{meta['duration']:.1f}s</b> · Dung lượng: <b>{meta['size_mb']:.1f} MB</b>\n"
+        f"⚡ Thời gian render: <b>{meta['wall_sec']:.0f}s</b> (0% tải cụm node, 0 laptop!)"
+        f"{run_url}\n\n"
+        f"<i>💡 Mẹo: Forward/gửi lại video kèm caption <code>/yt Tiêu đề video</code> để đăng thẳng lên @WaterTechExplained!</i>"
+    )
+
+    url = f"https://api.telegram.org/bot{bot_token}/sendVideo"
+    cmd = [
+        "curl",
+        "-sS",
+        "--max-time",
+        "180",
+        "-F",
+        f"chat_id={chat_id}",
+        "-F",
+        f"video=@{mp4_path}",
+        "-F",
+        "supports_streaming=true",
+        "-F",
+        f"width={width}",
+        "-F",
+        f"height={height}",
+        "-F",
+        f"duration={int(math.ceil(meta['duration']))}",
+        "-F",
+        "parse_mode=HTML",
+        "-F",
+        f"caption={caption}",
+        url,
+    ]
+    res = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    if res.returncode != 0:
+        raise RuntimeError(f"Telegram sendVideo curl failed: {res.stderr}")
+    data = json.loads(res.stdout)
+    if not data.get("ok"):
+        raise RuntimeError(f"Telegram sendVideo API error: {data}")
+    print(f"[TELEGRAM] Delivered successfully! message_id={data['result']['message_id']}", flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Deterministic HTML5 Simulation Video Renderer")
+    parser.add_argument("--storyboard", required=True, help="Path to storyboard JSON")
+    parser.add_argument("--mode", default="demo_20s", help="Storyboard mode key")
+    parser.add_argument("--out", default="output/sim_video.mp4", help="Output MP4 path")
+    parser.add_argument("--resolution", default="1920x1080", help="WxH resolution, e.g. 1920x1080 or 1280x720")
+    parser.add_argument("--fps", type=int, default=60, help="Target locked framerate (30 or 60)")
+    parser.add_argument("--voice", default="en-US-ChristopherNeural", help="edge-tts voice name")
+    parser.add_argument("--rate", default="+4%", help="edge-tts speaking rate")
+    parser.add_argument("--send-telegram", action="store_true", help="Send final MP4 directly to Telegram")
+    args = parser.parse_args()
+
+    w_str, h_str = args.resolution.lower().split("x", 1)
+    width, height = int(w_str), int(h_str)
+    out_path = Path(args.out).resolve()
+
+    meta = render_video(
+        storyboard_path=Path(args.storyboard).resolve(),
+        mode=args.mode,
+        out_mp4=out_path,
+        width=width,
+        height=height,
+        fps=args.fps,
+        voice=args.voice,
+        rate=args.rate,
+    )
+
+    if args.send_telegram:
+        send_telegram_video(out_path, width, height, args.fps, meta)
+
+
+if __name__ == "__main__":
+    main()

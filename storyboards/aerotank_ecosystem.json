@@ -1,0 +1,88 @@
+{
+  "sim_file": "simulations/aerotank_ecosystem.html",
+  "title": "Why Wastewater Plants Suddenly Fail: Inside Activated Sludge (60fps Simulation)",
+  "modes": {
+    "demo_20s": {
+      "label": "Demo 25s (4-Chapter Showcase)",
+      "warmup_frames": 90,
+      "chapters": [
+        {
+          "pill": "CHAPTER 1 · HEALTHY FLOCS",
+          "sub": "CHAPTER 1 · OPTIMAL AERATION (DO 2.2 mg/L)",
+          "caption": "Healthy emerald flocs digest organic waste and settle cleanly into the clarifier hopper.",
+          "narration": "Inside a healthy wastewater bioreactor, billions of emerald floc bacteria consume organic waste and settle cleanly to the bottom.",
+          "params": { "doVal": 2.2, "srtVal": 1.2, "bodIn": 250, "instant": true }
+        },
+        {
+          "pill": "CHAPTER 2 · BULKING",
+          "sub": "CHAPTER 2 · LOW DISSOLVED OXYGEN (0.45 mg/L)",
+          "caption": "Starved of oxygen, red filamentous strands take over — SVI shoots past 200 and fluffy sludge refuses to settle.",
+          "narration": "Drop dissolved oxygen below one milligram per liter, and red filamentous strands take over. SVI spikes past two hundred, and fluffy sludge refuses to settle.",
+          "params": { "doVal": 0.45, "srtVal": 1.3, "bodIn": 330 }
+        },
+        {
+          "pill": "CHAPTER 3 · RISING SLUDGE",
+          "sub": "CHAPTER 3 · SLOW RAS PUMP (SRT 3.9 HOURS)",
+          "caption": "Sludge trapped too long turns anoxic — nitrogen gas bubbles lift entire brown mats straight to the surface.",
+          "narration": "Even with great aeration, slow sludge return traps biomass in the clarifier. Denitrification releases nitrogen micro-bubbles that lift entire brown mats to the surface.",
+          "params": { "doVal": 2.1, "srtVal": 3.9, "bodIn": 260 }
+        },
+        {
+          "pill": "CHAPTER 4 · RECOVERY",
+          "sub": "CHAPTER 4 · RESTORING AERATION & RAS CONTROL",
+          "caption": "Balance oxygen and sludge return rate, and the microbial ecosystem recovers to crystal-clear effluent.",
+          "narration": "Restore oxygen and speed up the return pump, and the microbial ecosystem rapidly recovers to crystal-clear water.",
+          "params": { "doVal": 2.4, "srtVal": 1.0, "bodIn": 230 }
+        }
+      ]
+    },
+    "full_explainer": {
+      "label": "Full Mini-Explainer (~95s · YouTube Ready)",
+      "warmup_frames": 120,
+      "chapters": [
+        {
+          "pill": "PART 1 · THE HIDDEN ECOSYSTEM",
+          "sub": "PART 1 · ACTIVATED SLUDGE BASICS",
+          "caption": "Modern wastewater plants don't filter sewage mechanically — they farm billions of microscopic bacteria.",
+          "narration": "Every day, a modern city's wastewater plant cleans millions of gallons of sewage without relying on giant mechanical filters. Instead, engineers farm a living microbial ecosystem called activated sludge. Watch the aeration tank on the left: fine-bubble diffusers pump in dissolved oxygen, fueling emerald floc-forming bacteria that rapidly digest amber organic pollutants.",
+          "params": { "doVal": 2.2, "srtVal": 1.2, "bodIn": 240, "instant": true }
+        },
+        {
+          "pill": "PART 2 · GRAVITY SETTLING",
+          "sub": "PART 2 · SECONDARY CLARIFIER & RAS LOOP",
+          "caption": "Dense biological flocs sink cleanly in the clarifier while the Return Activated Sludge pump recycles them.",
+          "narration": "Once the waste is consumed, the mixed liquor flows into the secondary clarifier on the right. Here, gravity does the heavy lifting. Dense, healthy flocs sink cleanly to the bottom sludge blanket, allowing crystal-clear water to overflow the effluent weir while the bottom pump recycles live bacteria back to the front.",
+          "params": { "doVal": 2.3, "srtVal": 1.1, "bodIn": 250 }
+        },
+        {
+          "pill": "PART 3 · FILAMENTOUS BULKING",
+          "sub": "PART 3 · FAILURE MODE #1 — LOW DISSOLVED OXYGEN",
+          "caption": "When DO drops below 1.0 mg/L, long red filamentous bacteria outcompete dense flocs and push SVI past 250.",
+          "narration": "So how does a stable plant suddenly fail overnight? First, look at what happens when blowers throttle down and dissolved oxygen drops to zero point four milligrams per liter. Long, red filamentous bacteria have a higher surface-area-to-volume ratio, so they outcompete healthy flocs for scarce oxygen. Notice the Sludge Volume Index shooting past two hundred: the biomass turns into a fluffy net that refuses to sink.",
+          "params": { "doVal": 0.4, "srtVal": 1.4, "bodIn": 340 }
+        },
+        {
+          "pill": "PART 4 · RISING SLUDGE (N₂)",
+          "sub": "PART 4 · FAILURE MODE #2 — CLARIFIER DENITRIFICATION",
+          "caption": "Slow RAS traps sludge for >3 hours — anoxic bacteria convert Nitrate into N₂ gas bubbles that float scum.",
+          "narration": "Now watch a completely different failure mode that tricks even experienced operators. Aeration is completely healthy, yet giant brown sludge mats suddenly erupt across the clarifier surface. The culprit is sludge residence time. Because the return pump is running too slowly, settled sludge sits in the dark bottom blanket for nearly four hours. Oxygen runs out, bacteria switch to breathing nitrate, and release microscopic nitrogen gas bubbles that act like tiny balloons lifting sludge straight over the weir.",
+          "params": { "doVal": 2.1, "srtVal": 4.0, "bodIn": 260 }
+        },
+        {
+          "pill": "PART 5 · ORGANIC SHOCK LOAD",
+          "sub": "PART 5 · FAILURE MODE #3 — INDUSTRIAL SURGE",
+          "caption": "A sudden 620 mg/L industrial BOD surge overwhelms oxygen supply — effluent quality collapses rapidly.",
+          "narration": "Finally, imagine an industrial factory illegally dumping concentrated waste into the sewer. Influent BOD spikes above six hundred milligrams per liter. Even with blowers running, the food-to-microorganism ratio surges, unreacted organic matter floods past the bioreactor, and effluent quality collapses.",
+          "params": { "doVal": 1.3, "srtVal": 1.6, "bodIn": 620 }
+        },
+        {
+          "pill": "PART 6 · OPERATOR RECOVERY",
+          "sub": "PART 6 · BALANCING DO, RAS & LOAD",
+          "caption": "Speed up RAS return, boost aeration above 2.0 mg/L, and the living ecosystem heals itself.",
+          "narration": "This is why wastewater engineering is closer to managing a fragile rainforest than running a pipe network. Speed up the return sludge pump, restore dissolved oxygen above two milligrams per liter, and within hours the ecosystem rebalances, returning to crystal-clear discharge. Subscribe to WaterTech Explained for more deep engineering simulations.",
+          "params": { "doVal": 2.5, "srtVal": 0.9, "bodIn": 220 }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WaterTech Explained — Activated Sludge Ecosystem Simulation</title>
+  <style>
+    :root {
+      --bg: #050d17;
+      --card: #0a1829;
+      --card2: #081322;
+      --fg: #eaf4fc;
+      --muted: #8fb1cc;
+      --border: #1a3550;
+      --primary: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      padding: 18px 22px;
+    }
+    .app {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    /* Capture Mode: Full 16:9 Cinema Broadcast Layout (1920x1080 or 1280x720) */
+    body.capture-mode {
+      padding: 2.2vh 2.5vw;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+    body.capture-mode .app {
+      max-width: none;
+      width: 100%;
+      height: 100%;
+      gap: 1.4vh;
+    }
+    body.capture-mode .interactive-only { display: none !important; }
+    body:not(.capture-mode) .capture-only { display: none !important; }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    body.capture-mode .brand-row { font-size: 1.45vh; }
+    .dot-live {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+    h1 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-top: 3px;
+      letter-spacing: -0.01em;
+    }
+    body.capture-mode h1 { font-size: 2.75vh; }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      border: 1.5px solid var(--emerald);
+      color: var(--emerald);
+      background: rgba(16, 185, 129, 0.09);
+      white-space: nowrap;
+    }
+    body.capture-mode .badge { font-size: 1.65vh; padding: 0.7vh 1.3vw; }
+
+    .chapter-pill {
+      padding: 0.7vh 1.3vw;
+      border-radius: 999px;
+      font-size: 1.55vh;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1.5px solid rgba(56, 189, 248, 0.55);
+      color: #bae6fd;
+      white-space: nowrap;
+    }
+
+    .btn {
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .presets {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .presets-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    /* Story box (interactive) */
+    .story-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .story-box strong { color: var(--primary); }
+
+    /* Main Canvas Card */
+    .canvas-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    body.capture-mode .canvas-card {
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 390px;
+    }
+    body.capture-mode .canvas-wrap {
+      min-height: 0;
+      height: 100%;
+    }
+    #simCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .legend-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 8px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--card2);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    body.capture-mode .legend-bar {
+      font-size: 1.45vh;
+      padding: 0.85vh 1.4vw;
+    }
+    .legend-items {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 600;
+    }
+    .swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .swatch-line {
+      width: 16px;
+      height: 4px;
+      border-radius: 99px;
+      display: inline-block;
+    }
+
+    /* Bottom Telemetry Grid */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 14px;
+    }
+    body.capture-mode .bottom-grid {
+      flex: 0 0 23.5vh;
+      gap: 1.2vw;
+    }
+    @media (max-width: 820px) {
+      .bottom-grid { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    body.capture-mode .panel {
+      padding: 1.4vh 1.4vw;
+      gap: 0.9vh;
+    }
+    .panel-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+    body.capture-mode .panel-title { font-size: 1.3vh; }
+
+    /* Sliders / Gauges */
+    .param-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .param-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+    }
+    body.capture-mode .param-head { font-size: 1.55vh; }
+    .param-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .param-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .gauge-track {
+      width: 100%;
+      height: 1.15vh;
+      border-radius: 999px;
+      background: #0d2238;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .gauge-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+    }
+
+    /* KPIs + Chart */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .kpi-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    body.capture-mode .kpi-card { padding: 0.85vh 0.9vw; }
+    .kpi-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    body.capture-mode .kpi-lbl { font-size: 1.3vh; }
+    .kpi-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 19px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+    body.capture-mode .kpi-num { font-size: 2.6vh; }
+    .kpi-unit {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+    body.capture-mode .kpi-unit { font-size: 1.2vh; }
+
+    .chart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    body.capture-mode .chart-head { font-size: 1.3vh; }
+    .chart-wrap {
+      width: 100%;
+      height: 92px;
+    }
+    body.capture-mode .chart-wrap {
+      flex: 1 1 auto;
+      height: 8.6vh;
+    }
+    #chartCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    /* Cinema Subtitle Bar (Capture Mode only) */
+    .cinema-caption {
+      flex: 0 0 auto;
+      background: linear-gradient(90deg, rgba(10, 24, 41, 0.96), rgba(7, 18, 32, 0.96));
+      border: 1.5px solid rgba(56, 189, 248, 0.35);
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 1.2vh 1.6vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2vw;
+    }
+    .caption-main {
+      font-size: 2.1vh;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #f8fafc;
+    }
+    .caption-sub {
+      font-size: 1.45vh;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.25vh;
+    }
+    .watermark {
+      font-size: 1.5vh;
+      font-weight: 800;
+      color: rgba(148, 163, 184, 0.72);
+      white-space: nowrap;
+      letter-spacing: 0.06em;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+
+    <!-- Header -->
+    <div class="header">
+      <div>
+        <div class="brand-row">
+          <span class="dot-live"></span>
+          <span>WaterTech Explained · Procedural 60fps Engine</span>
+        </div>
+        <h1>Activated Sludge &amp; Secondary Clarifier Microbial Simulation</h1>
+      </div>
+      <div class="header-right">
+        <span id="chapterPill" class="chapter-pill capture-only">CHAPTER 1 · OPTIMAL FLOCS</span>
+        <span id="statusBadge" class="badge">✅ HEALTHY PLANT · SVI 110</span>
+        <button id="btnPause" class="btn interactive-only">⏸ Pause</button>
+        <button id="btnReset" class="btn interactive-only">↺ Reset</button>
+      </div>
+    </div>
+
+    <!-- Interactive Presets -->
+    <div class="presets interactive-only">
+      <span class="presets-label">🎬 Video Chapters:</span>
+      <button data-preset="healthy" class="btn preset-btn">1. Healthy Flocs (SVI ~110)</button>
+      <button data-preset="bulking" class="btn preset-btn">2. Low DO → Filamentous Bulking</button>
+      <button data-preset="rising" class="btn preset-btn">3. Slow RAS → Rising Sludge (N₂)</button>
+      <button data-preset="shock" class="btn preset-btn">4. Organic Shock Load</button>
+    </div>
+
+    <!-- Interactive Story Callout -->
+    <div id="storyBox" class="story-box interactive-only">
+      <strong>Live Process Analysis:</strong>
+      <span id="storyText"></span>
+    </div>
+
+    <!-- Main Dual-Tank Canvas -->
+    <div class="canvas-card">
+      <div class="canvas-wrap">
+        <canvas id="simCanvas"></canvas>
+      </div>
+      <div class="legend-bar">
+        <div class="legend-items">
+          <span class="legend-item"><span class="swatch" style="background:#f59e0b"></span>BOD Waste</span>
+          <span class="legend-item"><span class="swatch" style="background:#10b981"></span>Floc Bacteria</span>
+          <span class="legend-item"><span class="swatch-line" style="background:#f43f5e"></span>Filamentous (Bulking)</span>
+          <span class="legend-item"><span class="swatch" style="background:rgba(56,189,248,0.6);border:1px solid #38bdf8"></span>O₂ Diffuser Bubbles</span>
+          <span class="legend-item"><span class="swatch" style="background:#f1f5f9"></span>N₂ Gas (Denitrification)</span>
+        </div>
+        <span id="fpsTag" style="font-family:ui-monospace,monospace;font-weight:700;">60.0 fps</span>
+      </div>
+    </div>
+
+    <!-- Bottom Controls / Gauges + Telemetry -->
+    <div class="bottom-grid">
+      <div class="panel">
+        <div class="panel-title">Plant Operating Parameters</div>
+
+        <div class="param-row">
+          <div class="param-head">
+            <span>Dissolved Oxygen (DO)</span>
+            <span id="valDO" class="param-val">2.2 mg/L</span>
+          </div>
+          <input id="slDO" class="interactive-only" type="range" min="0.2" max="4.0" step="0.1" value="2.2" />
+          <div class="gauge-track capture-only"><div id="barDO" class="gauge-fill" style="width:55%"></div></div>
+          <div class="param-scale interactive-only"><span>0.2 (Bulking)</span><span>2.0 (Target)</span><span>4.0</span></div>
+        </div>
+
+        <div class="param-row">
+          <div class="param-head">
+            <span>Clarifier Sludge Residence Time</span>
+            <span id="valSRT" class="param-val">1.2 h</span>
+          </div>
+          <input id="slSRT" class="interactive-only" type="range" min="0.5" max="4.5" step="0.1" value="1.2" />
+          <div class="gauge-track capture-only"><div id="barSRT" class="gauge-fill" style="width:20%"></div></div>
+          <div class="param-scale interactive-only"><span>0.5h (Fast RAS)</span><span>&gt;2.5h (N₂ Rising)</span><span>4.5h</span></div>
+        </div>
+
+        <div class="param-row">
+          <div class="param-head">
+            <span>Influent BOD₅ Load</span>
+            <span id="valBOD" class="param-val">250 mg/L</span>
+          </div>
+          <input id="slBOD" class="interactive-only" type="range" min="100" max="650" step="10" value="250" />
+          <div class="gauge-track capture-only"><div id="barBOD" class="gauge-fill" style="width:28%"></div></div>
+          <div class="param-scale interactive-only"><span>100 (Domestic)</span><span>300</span><span>650 (Shock)</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-lbl">SVI Index</div>
+            <div id="kpiSVI" class="kpi-num">110</div>
+            <div class="kpi-unit">mL/g (&lt;150 OK)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-lbl">Effluent BOD</div>
+            <div id="kpiEff" class="kpi-num">14</div>
+            <div class="kpi-unit">mg/L (&lt;30 OK)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-lbl">Filaments</div>
+            <div id="kpiFil" class="kpi-num">8%</div>
+            <div class="kpi-unit">of biomass</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-lbl">Scum Float</div>
+            <div id="kpiFloat" class="kpi-num">0%</div>
+            <div class="kpi-unit">N₂ lifted</div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;flex:1 1 auto;">
+          <div class="chart-head">
+            <span style="font-weight:700;">LIVE PROCESS TREND</span>
+            <span style="display:flex;gap:14px;">
+              <span><span style="display:inline-block;width:10px;height:3px;background:#38bdf8;vertical-align:middle;margin-right:4px;"></span>SVI (mL/g)</span>
+              <span><span style="display:inline-block;width:10px;height:3px;background:#f59e0b;vertical-align:middle;margin-right:4px;"></span>Effluent BOD</span>
+            </span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="chartCanvas"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cinema Caption Bar (Capture Mode Only) -->
+    <div class="cinema-caption capture-only">
+      <div>
+        <div id="capSub" class="caption-sub">CHAPTER 1 · OPTIMAL OPERATION</div>
+        <div id="capMain" class="caption-main">Healthy emerald flocs digest organic waste and settle cleanly to produce crystal-clear effluent.</div>
+      </div>
+      <div class="watermark">@WaterTechExplained</div>
+    </div>
+
+  </div>
+
+<script>
+(() => {
+  const params = new URLSearchParams(window.location.search);
+  const CAPTURE_MODE = params.get('capture') === '1';
+  if (CAPTURE_MODE) {
+    document.body.classList.add('capture-mode');
+  }
+
+  // Deterministic PRNG (Mulberry32) so video renders are reproducible
+  let seed = 20261128;
+  function rand() {
+    seed |= 0;
+    seed = (seed + 0x6D2B79F5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  }
+
+  const canvas = document.getElementById('simCanvas');
+  const ctx = canvas.getContext('2d');
+  const chartCanvas = document.getElementById('chartCanvas');
+  const cctx = chartCanvas.getContext('2d');
+
+  const slDO = document.getElementById('slDO');
+  const slSRT = document.getElementById('slSRT');
+  const slBOD = document.getElementById('slBOD');
+  const valDO = document.getElementById('valDO');
+  const valSRT = document.getElementById('valSRT');
+  const valBOD = document.getElementById('valBOD');
+  const barDO = document.getElementById('barDO');
+  const barSRT = document.getElementById('barSRT');
+  const barBOD = document.getElementById('barBOD');
+
+  const kpiSVI = document.getElementById('kpiSVI');
+  const kpiEff = document.getElementById('kpiEff');
+  const kpiFil = document.getElementById('kpiFil');
+  const kpiFloat = document.getElementById('kpiFloat');
+  const statusBadge = document.getElementById('statusBadge');
+  const chapterPill = document.getElementById('chapterPill');
+  const storyText = document.getElementById('storyText');
+  const capSub = document.getElementById('capSub');
+  const capMain = document.getElementById('capMain');
+  const fpsTag = document.getElementById('fpsTag');
+
+  let paused = false;
+  let W = 1200, H = 430, CW = 500, CH = 92;
+
+  function resize() {
+    const dpr = CAPTURE_MODE ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.parentElement.getBoundingClientRect();
+    W = Math.max(640, Math.round(rect.width));
+    H = Math.max(360, Math.round(rect.height));
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const crect = chartCanvas.parentElement.getBoundingClientRect();
+    CW = Math.max(280, Math.round(crect.width));
+    CH = Math.max(76, Math.round(crect.height));
+    chartCanvas.width = CW * dpr;
+    chartCanvas.height = CH * dpr;
+    cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const P = {
+    bg: '#06111c',
+    tankFill: '#082035',
+    tankFillBad: '#1e1e16',
+    tankWall: '#31648c',
+    pipe: '#224766',
+    text: '#eaf4fc',
+    muted: '#8fb1cc',
+    grid: 'rgba(148,163,184,0.09)',
+    sludge: 'rgba(110,72,34,0.62)',
+    chartBg: '#040b14',
+  };
+
+  function layout() {
+    const scale = W / 1100;
+    const padX = Math.round(52 * scale);
+    const topY = Math.round(H * 0.16);
+    const tankH = Math.round(H * 0.65);
+    const gap = Math.round(74 * scale);
+    const aeroW = Math.round((W - padX * 2 - gap) * 0.52);
+    const clarW = W - padX * 2 - gap - aeroW;
+    return {
+      scale,
+      aero: { x: padX, y: topY, w: aeroW, h: tankH },
+      clar: { x: padX + aeroW + gap, y: topY, w: clarW, h: tankH },
+      rasY: topY + tankH + Math.round(H * 0.10),
+    };
+  }
+
+  const state = {
+    doVal: 2.2,
+    srtVal: 1.2,
+    bodIn: 250,
+    targetDo: 2.2,
+    targetSrt: 1.2,
+    targetBod: 250,
+    svi: 110,
+    effBod: 14,
+    filRatio: 0.08,
+    floatRatio: 0.0,
+    bubbles: [],
+    bods: [],
+    flocs: [],
+    filaments: [],
+    clarFlocs: [],
+    n2Bubbles: [],
+    rasDots: [],
+    history: [],
+    simTime: 0,
+    histAccum: 0,
+    tick: 0,
+  };
+
+  function seedSimulation() {
+    const L = layout();
+    state.bubbles = [];
+    state.bods = [];
+    state.flocs = [];
+    state.filaments = [];
+    state.clarFlocs = [];
+    state.n2Bubbles = [];
+    state.rasDots = [];
+    state.history = [];
+    state.svi = 110;
+    state.effBod = 14;
+    state.filRatio = 0.08;
+    state.floatRatio = 0.0;
+    state.simTime = 0;
+    state.histAccum = 0;
+    state.tick = 0;
+
+    for (let i = 0; i < 48; i++) {
+      state.flocs.push({
+        x: L.aero.x + 24 + rand() * (L.aero.w - 48),
+        y: L.aero.y + 30 + rand() * (L.aero.h - 60),
+        vx: (rand() - 0.5) * 1.5,
+        vy: (rand() - 0.5) * 1.5,
+        r: (4.6 + rand() * 2.8) * Math.max(0.95, L.scale * 0.9),
+      });
+    }
+    for (let i = 0; i < 5; i++) {
+      state.filaments.push({
+        x: L.aero.x + 30 + rand() * (L.aero.w - 60),
+        y: L.aero.y + 36 + rand() * (L.aero.h - 72),
+        vx: (rand() - 0.5) * 1.0,
+        vy: (rand() - 0.5) * 1.0,
+        angle: rand() * Math.PI * 2,
+        len: (22 + rand() * 18) * Math.max(0.95, L.scale * 0.95),
+        phase: rand() * 6,
+      });
+    }
+    for (let i = 0; i < 40; i++) {
+      state.bods.push({
+        x: L.aero.x + 14 + rand() * (L.aero.w - 28),
+        y: L.aero.y + 22 + rand() * (L.aero.h - 44),
+        vx: 0.5 + rand() * 0.9,
+        vy: (rand() - 0.5) * 0.9,
+      });
+    }
+    for (let i = 0; i < 68; i++) {
+      state.clarFlocs.push({
+        x: L.clar.x + 24 + rand() * (L.clar.w - 48),
+        y: L.clar.y + L.clar.h * 0.62 + rand() * (L.clar.h * 0.34),
+        vx: (rand() - 0.5) * 0.35,
+        vy: 0,
+        r: (4.5 + rand() * 3.8) * Math.max(0.95, L.scale * 0.9),
+        bulky: rand() < 0.08,
+        n2: 0,
+      });
+    }
+    for (let i = 0; i < 16; i++) {
+      state.rasDots.push({ t: i / 16 });
+    }
+    for (let i = 0; i < 12; i++) {
+      state.history.push({ svi: 110, eff: 14 });
+    }
+  }
+  seedSimulation();
+
+  function updateParamUI() {
+    valDO.textContent = `${state.doVal.toFixed(1)} mg/L`;
+    valSRT.textContent = `${state.srtVal.toFixed(1)} h`;
+    valBOD.textContent = `${Math.round(state.bodIn)} mg/L`;
+
+    const doPct = Math.max(4, Math.min(100, ((state.doVal - 0.2) / 3.8) * 100));
+    const srtPct = Math.max(4, Math.min(100, ((state.srtVal - 0.5) / 4.0) * 100));
+    const bodPct = Math.max(4, Math.min(100, ((state.bodIn - 100) / 550) * 100));
+
+    barDO.style.width = `${doPct}%`;
+    barDO.style.background = state.doVal < 1.1 ? '#f43f5e' : '#38bdf8';
+    barSRT.style.width = `${srtPct}%`;
+    barSRT.style.background = state.srtVal > 2.4 ? '#f59e0b' : '#10b981';
+    barBOD.style.width = `${bodPct}%`;
+    barBOD.style.background = state.bodIn > 440 ? '#f59e0b' : '#38bdf8';
+
+    if (!CAPTURE_MODE) {
+      const d = state.doVal, s = state.srtVal, b = Math.round(state.bodIn);
+      if (d < 1.1) {
+        storyText.textContent = `Low DO (${d.toFixed(1)} mg/L)! Filamentous bacteria outcompete healthy flocs — SVI spikes above 220 mL/g and fluffy sludge spills out the weir.`;
+      } else if (s > 2.4) {
+        storyText.textContent = `High Clarifier SRT (${s.toFixed(1)}h)! Bottom layers go anoxic → Denitrification releases N₂ bubbles that lift brown sludge mats to the surface.`;
+      } else if (b > 460) {
+        storyText.textContent = `Organic Shock Load (${b} mg/L BOD)! Unreacted amber BOD overwhelms aerobic microbes and escapes into effluent.`;
+      } else {
+        storyText.textContent = `Optimal balance (DO ${d.toFixed(1)} mg/L, SRT ${s.toFixed(1)}h). Healthy emerald flocs digest BOD rapidly and settle cleanly.`;
+      }
+    }
+  }
+
+  function applyPreset(name, instant = false) {
+    let d = 2.2, s = 1.2, b = 250;
+    if (name === 'bulking') { d = 0.45; s = 1.3; b = 330; }
+    else if (name === 'rising') { d = 2.1; s = 3.9; b = 260; }
+    else if (name === 'shock') { d = 1.35; s = 1.6; b = 620; }
+    state.targetDo = d;
+    state.targetSrt = s;
+    state.targetBod = b;
+    if (instant || !CAPTURE_MODE) {
+      state.doVal = d;
+      state.srtVal = s;
+      state.bodIn = b;
+      slDO.value = d;
+      slSRT.value = s;
+      slBOD.value = b;
+    }
+    updateParamUI();
+  }
+
+  function syncSliders() {
+    state.doVal = state.targetDo = parseFloat(slDO.value);
+    state.srtVal = state.targetSrt = parseFloat(slSRT.value);
+    state.bodIn = state.targetBod = parseInt(slBOD.value, 10);
+    updateParamUI();
+  }
+
+  if (!CAPTURE_MODE) {
+    [slDO, slSRT, slBOD].forEach(el => el.addEventListener('input', syncSliders));
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => applyPreset(btn.dataset.preset, true));
+    });
+    document.getElementById('btnPause').addEventListener('click', (e) => {
+      paused = !paused;
+      e.target.textContent = paused ? '▶ Resume' : '⏸ Pause';
+    });
+    document.getElementById('btnReset').addEventListener('click', () => {
+      applyPreset('healthy', true);
+      seedSimulation();
+    });
+  }
+
+  function stepPhysics(dt) {
+    const L = layout();
+    const k = dt * 60; // normalized to 60Hz baseline
+    state.simTime += dt;
+    state.tick += k;
+
+    // Smooth parameter glide toward targets (great for cinematic transitions!)
+    const glide = Math.min(1, 0.045 * k);
+    state.doVal += (state.targetDo - state.doVal) * glide;
+    state.srtVal += (state.targetSrt - state.srtVal) * glide;
+    state.bodIn += (state.targetBod - state.bodIn) * glide;
+    updateParamUI();
+
+    // Biological kinetics (tuned to respond briskly & dramatically in video chapters)
+    const lowDoStress = Math.max(0, (1.4 - state.doVal) / 1.2);
+    const shockStress = Math.max(0, (state.bodIn - 380) / 270);
+    const targetFil = Math.min(0.84, 0.06 + lowDoStress * 0.72 + shockStress * 0.14);
+    state.filRatio += (targetFil - state.filRatio) * Math.min(1, 0.032 * k);
+
+    const denitStress = Math.max(0, (state.srtVal - 2.1) / 2.2) * (state.doVal > 0.8 ? 1.0 : 0.4);
+    const targetFloat = Math.min(0.86, denitStress * 0.90);
+    state.floatRatio += (targetFloat - state.floatRatio) * Math.min(1, 0.036 * k);
+
+    const targetSVI = 95 + state.filRatio * 245 + state.floatRatio * 65 + shockStress * 38;
+    state.svi += (targetSVI - state.svi) * Math.min(1, 0.042 * k);
+
+    const removalEff = Math.max(0.42, Math.min(0.96, 0.95 - lowDoStress * 0.28 - shockStress * 0.28 - state.floatRatio * 0.15));
+    const targetEffBod = state.bodIn * (1 - removalEff) + (state.svi > 205 ? (state.svi - 200) * 0.14 : 0);
+    state.effBod += (targetEffBod - state.effBod) * Math.min(1, 0.048 * k);
+
+    // 1. Air diffuser bubbles
+    const bubbleSpawn = Math.max(1, Math.round(state.doVal * 2.4));
+    for (let i = 0; i < bubbleSpawn; i++) {
+      if (state.bubbles.length < 155 && rand() < 0.45 * k) {
+        const nozzle = Math.floor(rand() * 5);
+        const nx = L.aero.x + (L.aero.w / 6) * (nozzle + 1) + (rand() - 0.5) * 24 * L.scale;
+        state.bubbles.push({
+          x: nx,
+          y: L.aero.y + L.aero.h - 14 * L.scale,
+          vy: -(1.3 + rand() * 1.5 + state.doVal * 0.28) * L.scale,
+          r: (2.0 + rand() * 2.6) * Math.max(0.9, L.scale * 0.85),
+        });
+      }
+    }
+    for (let i = state.bubbles.length - 1; i >= 0; i--) {
+      const b = state.bubbles[i];
+      b.y += b.vy * k;
+      b.x += Math.sin(state.tick * 0.08 + i) * 0.5 * L.scale * k;
+      if (b.y < L.aero.y + 10) state.bubbles.splice(i, 1);
+    }
+
+    // 2. Influent BOD particles
+    const targetBodCount = Math.round(20 + (state.bodIn / 650) * 72);
+    if (state.bods.length < targetBodCount && rand() < 0.65 * k) {
+      state.bods.push({
+        x: L.aero.x + 8,
+        y: L.aero.y + 34 * L.scale + rand() * 44 * L.scale,
+        vx: (1.2 + rand() * 1.2) * L.scale,
+        vy: (rand() - 0.5) * 1.0 * L.scale,
+      });
+    }
+    const mixing = (0.28 + state.doVal * 0.24) * L.scale;
+    for (let i = state.bods.length - 1; i >= 0; i--) {
+      const p = state.bods[i];
+      p.vx += (rand() - 0.48) * 0.26 * mixing * k;
+      p.vy += (rand() - 0.5) * 0.26 * mixing * k;
+      const maxV = 2.2 * L.scale;
+      p.vx = Math.max(-maxV, Math.min(maxV, p.vx));
+      p.vy = Math.max(-maxV * 0.8, Math.min(maxV * 0.8, p.vy));
+      p.x += p.vx * k;
+      p.y += p.vy * k;
+      if (p.x < L.aero.x + 10) { p.x = L.aero.x + 10; p.vx *= -0.7; }
+      if (p.x > L.aero.x + L.aero.w - 10) { p.x = L.aero.x + L.aero.w - 10; p.vx *= -0.7; }
+      if (p.y < L.aero.y + 14) { p.y = L.aero.y + 14; p.vy *= -0.7; }
+      if (p.y > L.aero.y + L.aero.h - 16) { p.y = L.aero.y + L.aero.h - 16; p.vy *= -0.7; }
+
+      const digestProb = 0.015 * Math.min(1.2, state.doVal / 1.8) * k;
+      if (rand() < digestProb) state.bods.splice(i, 1);
+    }
+
+    // 3. Floc vs Filamentous population
+    const targetFlocN = Math.max(16, Math.round(58 * (1 - state.filRatio * 0.65)));
+    const targetFilN = Math.max(2, Math.round(54 * state.filRatio));
+    while (state.flocs.length < targetFlocN) {
+      state.flocs.push({
+        x: L.aero.x + 22 + rand() * (L.aero.w - 44),
+        y: L.aero.y + 30 + rand() * (L.aero.h - 60),
+        vx: (rand() - 0.5) * 1.4,
+        vy: (rand() - 0.5) * 1.4,
+        r: (4.6 + rand() * 2.8) * Math.max(0.95, L.scale * 0.9),
+      });
+    }
+    if (state.flocs.length > targetFlocN) state.flocs.pop();
+
+    while (state.filaments.length < targetFilN) {
+      state.filaments.push({
+        x: L.aero.x + 26 + rand() * (L.aero.w - 52),
+        y: L.aero.y + 30 + rand() * (L.aero.h - 60),
+        vx: (rand() - 0.5) * 0.9,
+        vy: (rand() - 0.5) * 0.9,
+        angle: rand() * Math.PI * 2,
+        len: (22 + rand() * 20) * Math.max(0.95, L.scale * 0.95),
+        phase: rand() * 6,
+      });
+    }
+    if (state.filaments.length > targetFilN) state.filaments.pop();
+
+    const damp = Math.pow(0.96, k);
+    for (const f of state.flocs) {
+      f.vx += (rand() - 0.5) * 0.28 * mixing * k;
+      f.vy += ((rand() - 0.5) * 0.28 * mixing - (state.doVal > 1.0 ? 0.02 : -0.04) * L.scale) * k;
+      f.vx *= damp; f.vy *= damp;
+      f.x += f.vx * k; f.y += f.vy * k;
+      if (f.x < L.aero.x + 14) { f.x = L.aero.x + 14; f.vx *= -1; }
+      if (f.x > L.aero.x + L.aero.w - 14) { f.x = L.aero.x + L.aero.w - 14; f.vx *= -1; }
+      if (f.y < L.aero.y + 18) { f.y = L.aero.y + 18; f.vy *= -1; }
+      if (f.y > L.aero.y + L.aero.h - 20) { f.y = L.aero.y + L.aero.h - 20; f.vy *= -1; }
+    }
+    for (const fil of state.filaments) {
+      fil.vx += (rand() - 0.5) * 0.18 * mixing * k;
+      fil.vy += (rand() - 0.5) * 0.18 * mixing * k;
+      fil.vx *= damp; fil.vy *= damp;
+      fil.x += fil.vx * k; fil.y += fil.vy * k;
+      fil.angle += 0.018 * Math.sin(state.tick * 0.04 + fil.phase) * k;
+      if (fil.x < L.aero.x + 20) { fil.x = L.aero.x + 20; fil.vx *= -1; }
+      if (fil.x > L.aero.x + L.aero.w - 20) { fil.x = L.aero.x + L.aero.w - 20; fil.vx *= -1; }
+      if (fil.y < L.aero.y + 20) { fil.y = L.aero.y + 20; fil.vy *= -1; }
+      if (fil.y > L.aero.y + L.aero.h - 22) { fil.y = L.aero.y + L.aero.h - 22; fil.vy *= -1; }
+    }
+
+    // 4. Clarifier settling, bulking & N2 rising sludge
+    const bottomY = L.clar.y + L.clar.h - 18 * L.scale;
+    const topWaterY = L.clar.y + 20 * L.scale;
+    for (let i = 0; i < state.clarFlocs.length; i++) {
+      const cf = state.clarFlocs[i];
+      cf.bulky = (i / state.clarFlocs.length) < state.filRatio;
+
+      if (cf.y > bottomY - 72 * L.scale && state.floatRatio > 0.12 && rand() < 0.042 * state.floatRatio * k) {
+        cf.n2 = Math.min(1, cf.n2 + 0.45);
+      } else if (state.floatRatio < 0.08) {
+        cf.n2 = Math.max(0, cf.n2 - 0.06 * k);
+      }
+
+      if (cf.n2 > 0.42) {
+        cf.vy += (-0.15 - cf.n2 * 0.12) * L.scale * k;
+      } else if (cf.bulky) {
+        const targetBand = L.clar.y + L.clar.h * (0.26 - state.filRatio * 0.16);
+        cf.vy += ((cf.y > targetBand ? -0.05 : 0.03) + (rand() - 0.5) * 0.07) * L.scale * k;
+      } else {
+        const blanketTop = bottomY - (24 + state.srtVal * 9) * L.scale;
+        if (cf.y < blanketTop) cf.vy += 0.085 * L.scale * k;
+        else cf.vy *= Math.pow(0.82, k);
+      }
+
+      const maxCV = 1.45 * L.scale;
+      cf.vy = Math.max(-maxCV, Math.min(maxCV, cf.vy * Math.pow(0.94, k)));
+      cf.vx += (rand() - 0.5) * 0.06 * L.scale * k;
+      cf.vx = Math.max(-0.55 * L.scale, Math.min(0.55 * L.scale, cf.vx * damp));
+      cf.x += cf.vx * k;
+      cf.y += cf.vy * k;
+
+      if (cf.x < L.clar.x + 16) { cf.x = L.clar.x + 16; cf.vx *= -1; }
+      if (cf.x > L.clar.x + L.clar.w - 16) { cf.x = L.clar.x + L.clar.w - 16; cf.vx *= -1; }
+      if (cf.y < topWaterY) {
+        cf.y = topWaterY + rand() * 5;
+        cf.vy = 0;
+        if (state.floatRatio < 0.15) cf.n2 = 0;
+      }
+      if (cf.y > bottomY) { cf.y = bottomY; cf.vy = 0; }
+    }
+
+    if (state.floatRatio > 0.12 && state.n2Bubbles.length < 70 && rand() < state.floatRatio * 0.7 * k) {
+      state.n2Bubbles.push({
+        x: L.clar.x + 24 + rand() * (L.clar.w - 48),
+        y: bottomY - rand() * 24 * L.scale,
+        vy: -(0.9 + rand() * 1.1) * L.scale,
+        r: (1.8 + rand() * 2.1) * Math.max(0.9, L.scale * 0.85),
+      });
+    }
+    for (let i = state.n2Bubbles.length - 1; i >= 0; i--) {
+      const nb = state.n2Bubbles[i];
+      nb.y += nb.vy * k;
+      if (nb.y < topWaterY) state.n2Bubbles.splice(i, 1);
+    }
+
+    const rasSpeed = (0.0058 / Math.max(0.6, state.srtVal * 0.75)) * k;
+    for (const d of state.rasDots) {
+      d.t = (d.t + rasSpeed) % 1;
+    }
+
+    state.histAccum += dt;
+    if (state.histAccum >= 0.22) {
+      state.histAccum -= 0.22;
+      state.history.push({ svi: state.svi, eff: state.effBod });
+      if (state.history.length > 96) state.history.shift();
+      updateReadouts();
+    }
+  }
+
+  function updateReadouts() {
+    const svi = Math.round(state.svi);
+    const eff = Math.round(state.effBod);
+    const filPct = Math.round(state.filRatio * 100);
+    const floatPct = Math.round(state.floatRatio * 100);
+
+    kpiSVI.textContent = svi;
+    kpiEff.textContent = eff;
+    kpiFil.textContent = filPct + '%';
+    kpiFloat.textContent = floatPct + '%';
+
+    kpiSVI.style.color = svi > 200 ? '#f43f5e' : (svi > 155 ? '#f59e0b' : '#10b981');
+    kpiEff.style.color = eff > 35 ? '#f43f5e' : (eff > 22 ? '#f59e0b' : '#10b981');
+    kpiFil.style.color = filPct > 30 ? '#f43f5e' : '#10b981';
+    kpiFloat.style.color = floatPct > 25 ? '#f59e0b' : '#10b981';
+
+    if (filPct > 30) {
+      statusBadge.textContent = `⚠ FILAMENTOUS BULKING · SVI ${svi}`;
+      statusBadge.style.borderColor = '#f43f5e';
+      statusBadge.style.color = '#f43f5e';
+      statusBadge.style.background = 'rgba(244,63,94,0.12)';
+    } else if (floatPct > 25) {
+      statusBadge.textContent = `🚨 RISING SLUDGE (N₂) · SRT ${state.srtVal.toFixed(1)}h`;
+      statusBadge.style.borderColor = '#f59e0b';
+      statusBadge.style.color = '#f59e0b';
+      statusBadge.style.background = 'rgba(245,158,11,0.12)';
+    } else if (eff > 35) {
+      statusBadge.textContent = `⚠ BOD SHOCK LOAD · EFF ${eff} mg/L`;
+      statusBadge.style.borderColor = '#f59e0b';
+      statusBadge.style.color = '#f59e0b';
+      statusBadge.style.background = 'rgba(245,158,11,0.12)';
+    } else {
+      statusBadge.textContent = `✅ HEALTHY PLANT · SVI ${svi}`;
+      statusBadge.style.borderColor = '#10b981';
+      statusBadge.style.color = '#10b981';
+      statusBadge.style.background = 'rgba(16,185,129,0.10)';
+    }
+  }
+
+  function drawTankShell(rect, title, subtitle, waterColor, scale) {
+    const tSize = Math.round(16 * Math.max(0.85, scale));
+    const sSize = Math.round(13 * Math.max(0.85, scale));
+    ctx.fillStyle = P.text;
+    ctx.font = `800 ${tSize}px "Inter", "Segoe UI", sans-serif`;
+    ctx.fillText(title, rect.x, rect.y - Math.round(28 * scale));
+    ctx.fillStyle = P.muted;
+    ctx.font = `600 ${sSize}px "Inter", "Segoe UI", sans-serif`;
+    ctx.fillText(subtitle, rect.x, rect.y - Math.round(10 * scale));
+
+    ctx.fillStyle = waterColor;
+    ctx.fillRect(rect.x, rect.y + 8, rect.w, rect.h - 8);
+
+    ctx.strokeStyle = P.tankWall;
+    ctx.lineWidth = Math.max(3, 3.5 * scale);
+    ctx.beginPath();
+    ctx.moveTo(rect.x, rect.y);
+    ctx.lineTo(rect.x, rect.y + rect.h);
+    ctx.lineTo(rect.x + rect.w, rect.y + rect.h);
+    ctx.lineTo(rect.x + rect.w, rect.y);
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(56,189,248,0.55)';
+    ctx.lineWidth = Math.max(2, 2.2 * scale);
+    ctx.beginPath();
+    for (let x = rect.x + 2; x < rect.x + rect.w - 2; x += 8) {
+      const wy = rect.y + 8 + Math.sin(x * 0.04 + state.tick * 0.09) * 2.4 * scale;
+      if (x === rect.x + 2) ctx.moveTo(x, wy);
+      else ctx.lineTo(x, wy);
+    }
+    ctx.stroke();
+  }
+
+  function draw() {
+    const L = layout();
+    const sc = Math.max(0.85, L.scale);
+
+    ctx.fillStyle = P.bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle engineering grid
+    ctx.strokeStyle = P.grid;
+    ctx.lineWidth = 1;
+    const gStep = Math.round(38 * sc);
+    for (let gx = 0; gx < W; gx += gStep) {
+      ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+    }
+    for (let gy = 0; gy < H; gy += gStep) {
+      ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+    }
+
+    // Influent Pipe
+    ctx.strokeStyle = '#f59e0b';
+    ctx.lineWidth = Math.round(12 * sc);
+    ctx.beginPath();
+    ctx.moveTo(4, L.aero.y + 44 * sc);
+    ctx.lineTo(L.aero.x + 4, L.aero.y + 44 * sc);
+    ctx.stroke();
+    ctx.fillStyle = '#fbbf24';
+    ctx.font = `800 ${Math.round(12 * sc)}px sans-serif`;
+    ctx.fillText('INFLUENT', 6, L.aero.y + 28 * sc);
+
+    // Transfer Pipe
+    const trY = L.aero.y + 68 * sc;
+    ctx.strokeStyle = P.pipe;
+    ctx.lineWidth = Math.round(14 * sc);
+    ctx.beginPath();
+    ctx.moveTo(L.aero.x + L.aero.w, trY);
+    ctx.lineTo(L.clar.x + 14, trY);
+    ctx.stroke();
+
+    // Effluent Pipe
+    const badEff = state.effBod > 30 || state.svi > 205 || state.floatRatio > 0.30;
+    ctx.strokeStyle = badEff ? '#b45309' : '#22d3ee';
+    ctx.lineWidth = Math.round(12 * sc);
+    ctx.beginPath();
+    ctx.moveTo(L.clar.x + L.clar.w, L.clar.y + 30 * sc);
+    ctx.lineTo(W - 4, L.clar.y + 30 * sc);
+    ctx.stroke();
+    ctx.fillStyle = badEff ? '#f59e0b' : '#22d3ee';
+    ctx.font = `800 ${Math.round(12 * sc)}px sans-serif`;
+    ctx.fillText(badEff ? 'TURBID' : 'CLEAN', W - Math.round(48 * sc), L.clar.y + 16 * sc);
+
+    // RAS Return Pipe
+    const rasX1 = L.clar.x + L.clar.w * 0.5;
+    const rasX2 = L.aero.x + L.aero.w * 0.25;
+    ctx.strokeStyle = P.pipe;
+    ctx.lineWidth = Math.round(12 * sc);
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(rasX1, L.clar.y + L.clar.h);
+    ctx.lineTo(rasX1, L.rasY);
+    ctx.lineTo(rasX2, L.rasY);
+    ctx.lineTo(rasX2, L.aero.y + L.aero.h);
+    ctx.stroke();
+
+    ctx.fillStyle = state.srtVal > 2.4 ? '#f59e0b' : '#10b981';
+    for (const d of state.rasDots) {
+      const rx = rasX1 - (rasX1 - rasX2) * d.t;
+      ctx.beginPath();
+      ctx.arc(rx, L.rasY, 4.0 * sc, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.fillStyle = state.srtVal > 2.4 ? '#fbbf24' : P.muted;
+    ctx.font = `700 ${Math.round(13 * sc)}px sans-serif`;
+    const rasLbl = state.srtVal > 2.4 ? '← RAS Return Pump (TOO SLOW · ANOXIC BUILDUP!)' : '← RAS Return Activated Sludge Loop';
+    ctx.fillText(rasLbl, (rasX1 + rasX2) / 2 - Math.round(125 * sc), L.rasY + Math.round(22 * sc));
+
+    // Tanks
+    drawTankShell(L.aero, 'AEROTANK (BIOREACTOR)', `Dissolved Oxygen: ${state.doVal.toFixed(1)} mg/L · BOD₅ In: ${Math.round(state.bodIn)} mg/L`, P.tankFill, sc);
+    drawTankShell(L.clar, 'SECONDARY CLARIFIER', `Gravity Settling · Sludge Residence Time: ${state.srtVal.toFixed(1)} h`, badEff ? P.tankFillBad : P.tankFill, sc);
+
+    // Bottom Sludge Blanket
+    const blanketH = Math.min(L.clar.h * 0.56, (26 + state.srtVal * 11 + state.filRatio * 48) * sc);
+    ctx.fillStyle = P.sludge;
+    ctx.fillRect(L.clar.x + 2, L.clar.y + L.clar.h - blanketH, L.clar.w - 4, blanketH - 2);
+
+    // Air Diffusers
+    ctx.fillStyle = state.doVal < 1.0 ? '#475569' : '#38bdf8';
+    for (let i = 1; i <= 5; i++) {
+      const dx = L.aero.x + (L.aero.w / 6) * i;
+      ctx.fillRect(dx - 14 * sc, L.aero.y + L.aero.h - 12 * sc, 28 * sc, 7 * sc);
+    }
+
+    // O2 bubbles
+    ctx.fillStyle = 'rgba(56,189,248,0.58)';
+    for (const b of state.bubbles) {
+      ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // BOD molecules
+    ctx.fillStyle = '#f59e0b';
+    for (const p of state.bods) {
+      ctx.beginPath(); ctx.arc(p.x, p.y, 3.1 * sc, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Healthy flocs
+    for (const f of state.flocs) {
+      ctx.fillStyle = 'rgba(16,185,129,0.25)';
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r + 3.5 * sc, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#10b981';
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Filamentous strands
+    ctx.strokeStyle = '#f43f5e';
+    ctx.lineWidth = Math.max(2.2, 2.8 * sc);
+    ctx.lineCap = 'round';
+    for (const fil of state.filaments) {
+      const dx = Math.cos(fil.angle) * fil.len * 0.5;
+      const dy = Math.sin(fil.angle) * fil.len * 0.5;
+      const bend = Math.sin(state.tick * 0.1 + fil.phase) * 6 * sc;
+      ctx.beginPath();
+      ctx.moveTo(fil.x - dx, fil.y - dy);
+      ctx.quadraticCurveTo(fil.x + bend, fil.y - bend, fil.x + dx, fil.y + dy);
+      ctx.stroke();
+    }
+
+    // Clarifier Flocs & Scum
+    for (const cf of state.clarFlocs) {
+      if (cf.n2 > 0.42) {
+        ctx.fillStyle = '#b45309';
+        ctx.beginPath(); ctx.arc(cf.x, cf.y, cf.r + 2 * sc, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#f8fafc';
+        ctx.beginPath(); ctx.arc(cf.x + 2.5 * sc, cf.y - 3.5 * sc, 2.4 * sc, 0, Math.PI * 2); ctx.fill();
+      } else if (cf.bulky) {
+        ctx.strokeStyle = '#f43f5e';
+        ctx.lineWidth = 2.4 * sc;
+        ctx.beginPath();
+        ctx.moveTo(cf.x - 10 * sc, cf.y - 3.5 * sc);
+        ctx.lineTo(cf.x + 10 * sc, cf.y + 3.5 * sc);
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(244,63,94,0.65)';
+        ctx.beginPath(); ctx.arc(cf.x, cf.y, cf.r, 0, Math.PI * 2); ctx.fill();
+      } else {
+        ctx.fillStyle = '#10b981';
+        ctx.beginPath(); ctx.arc(cf.x, cf.y, cf.r, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    // N2 micro-bubbles
+    ctx.fillStyle = 'rgba(248,250,252,0.88)';
+    for (const nb of state.n2Bubbles) {
+      ctx.beginPath(); ctx.arc(nb.x, nb.y, nb.r, 0, Math.PI * 2); ctx.fill();
+    }
+
+    drawChart();
+  }
+
+  function drawChart() {
+    cctx.fillStyle = P.chartBg;
+    cctx.fillRect(0, 0, CW, CH);
+
+    const y200 = CH - (200 / 380) * (CH - 14) - 6;
+    cctx.strokeStyle = 'rgba(244,63,94,0.48)';
+    cctx.lineWidth = 1.5;
+    cctx.setLineDash([5, 5]);
+    cctx.beginPath(); cctx.moveTo(0, y200); cctx.lineTo(CW, y200); cctx.stroke();
+    cctx.setLineDash([]);
+    cctx.fillStyle = 'rgba(244,63,94,0.82)';
+    cctx.font = `700 ${Math.max(10, Math.round(CH * 0.13))}px monospace`;
+    cctx.fillText('SVI 200 Bulking Limit', 8, y200 - 4);
+
+    const hist = state.history;
+    if (hist.length < 2) return;
+
+    cctx.strokeStyle = '#38bdf8';
+    cctx.lineWidth = 2.5;
+    cctx.beginPath();
+    hist.forEach((pt, i) => {
+      const x = (i / (hist.length - 1)) * (CW - 10) + 5;
+      const y = CH - (Math.min(370, pt.svi) / 380) * (CH - 14) - 6;
+      if (i === 0) cctx.moveTo(x, y); else cctx.lineTo(x, y);
+    });
+    cctx.stroke();
+
+    cctx.strokeStyle = '#f59e0b';
+    cctx.lineWidth = 2.5;
+    cctx.beginPath();
+    hist.forEach((pt, i) => {
+      const x = (i / (hist.length - 1)) * (CW - 10) + 5;
+      const y = CH - (Math.min(180, pt.eff) / 190) * (CH - 14) - 6;
+      if (i === 0) cctx.moveTo(x, y); else cctx.lineTo(x, y);
+    });
+    cctx.stroke();
+  }
+
+  // Expose deterministic control API for Playwright Video Renderer
+  window.__SIM__ = {
+    resize() { resize(); draw(); },
+    setPreset(name, instant = false) { applyPreset(name, instant); },
+    setTargetParams(cfg) {
+      if (typeof cfg.doVal === 'number') state.targetDo = cfg.doVal;
+      if (typeof cfg.srtVal === 'number') state.targetSrt = cfg.srtVal;
+      if (typeof cfg.bodIn === 'number') state.targetBod = cfg.bodIn;
+      if (cfg.instant) {
+        state.doVal = state.targetDo;
+        state.srtVal = state.targetSrt;
+        state.bodIn = state.targetBod;
+      }
+      updateParamUI();
+    },
+    setChapter(pill, sub, text) {
+      if (pill !== undefined) chapterPill.textContent = pill;
+      if (sub !== undefined) capSub.textContent = sub;
+      if (text !== undefined) capMain.textContent = text;
+    },
+    warmup(frames, dt = 1 / 60) {
+      for (let i = 0; i < frames; i++) stepPhysics(dt);
+      updateReadouts();
+      draw();
+    },
+    step(dt = 1 / 60) {
+      stepPhysics(dt);
+      draw();
+      return {
+        svi: Math.round(state.svi),
+        effBod: Math.round(state.effBod),
+        filPct: Math.round(state.filRatio * 100),
+        floatPct: Math.round(state.floatRatio * 100),
+      };
+    },
+  };
+
+  updateParamUI();
+  updateReadouts();
+  draw();
+
+  if (CAPTURE_MODE) {
+    fpsTag.textContent = 'LOCKED 60.0 FPS · RENDER MODE';
+  } else {
+    let frames = 0, lastFpsT = performance.now(), lastT = performance.now();
+    function loop(now) {
+      const dt = Math.min(0.05, Math.max(0.005, (now - lastT) / 1000));
+      lastT = now;
+      if (!paused) stepPhysics(dt);
+      draw();
+      frames++;
+      if (now - lastFpsT >= 1000) {
+        fpsTag.textContent = `${frames}.0 fps`;
+        frames = 0;
+        lastFpsT = now;
+      }
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>

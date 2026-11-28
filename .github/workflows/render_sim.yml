@@ -1,0 +1,95 @@
+name: Render 60fps Simulation Video
+
+on:
+  workflow_dispatch:
+    inputs:
+      sim_name:
+        description: "Simulation storyboard name"
+        type: choice
+        default: "aerotank_ecosystem"
+        options:
+          - aerotank_ecosystem
+      mode:
+        description: "Storyboard length/mode"
+        type: choice
+        default: "demo_20s"
+        options:
+          - demo_20s
+          - full_explainer
+      fps:
+        description: "Locked target framerate"
+        type: choice
+        default: "60"
+        options:
+          - "60"
+          - "30"
+      resolution:
+        description: "Video resolution"
+        type: choice
+        default: "1920x1080"
+        options:
+          - "1920x1080"
+          - "1280x720"
+      voice:
+        description: "edge-tts narrator voice"
+        type: string
+        default: "en-US-ChristopherNeural"
+      send_telegram:
+        description: "Send rendered MP4 directly to Telegram Studio group"
+        type: boolean
+        default: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache Playwright Chromium browser
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-v1
+
+      - name: Install dependencies (ffmpeg, playwright, edge-tts)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          pip install --quiet playwright edge-tts
+          if [ "${{ steps.pw-cache.outputs.cache-hit }}" != "true" ]; then
+            playwright install chromium
+          fi
+          playwright install-deps chromium
+
+      - name: Render locked-FPS simulation video & deliver to Telegram
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CONTENT_CHAT_ID: ${{ secrets.TG_CONTENT_CHAT_ID }}
+        run: |
+          EXTRA_ARGS=""
+          if [ "${{ inputs.send_telegram }}" = "true" ]; then
+            EXTRA_ARGS="--send-telegram"
+          fi
+          python3 scripts/render_sim_video.py \
+            --storyboard "storyboards/${{ inputs.sim_name }}.json" \
+            --mode "${{ inputs.mode }}" \
+            --resolution "${{ inputs.resolution }}" \
+            --fps "${{ inputs.fps }}" \
+            --voice "${{ inputs.voice }}" \
+            --out "output/${{ inputs.sim_name }}_${{ inputs.mode }}_${{ inputs.fps }}fps.mp4" \
+            $EXTRA_ARGS
+
+      - name: Upload temporary MP4 backup artifact (1-day retention)
+        uses: actions/upload-artifact@v4
+        with:
+          name: sim-${{ inputs.sim_name }}-${{ inputs.mode }}-${{ inputs.fps }}fps
+          path: output/*.mp4
+          retention-days: 1
