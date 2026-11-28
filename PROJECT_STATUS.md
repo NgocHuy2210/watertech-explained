@@ -14,7 +14,7 @@
   - Verified **Engine v2** (`simulations/aerotank_ecosystem.html`): smooth 60fps 2D Camera Pan/Zoom + Spotlight Callouts + real-world **Blower Power Cost vs. DO** scene.
   - Verified **Engine v3 Modular Living CAD** (`engine/camera.js`, `engine/blueprint_renderer.js`, `blueprints/compact_mbbr_plant.js`, `simulations/monolithic_plant_v3.html`): synchronized Plan View + Cross-Section A–A (30° concrete hoppers, submerged `-3.00m` wall openings, serpentine baffles, above-deck control room, clickable tank inspector).
   - Verified **Three.js Interactive 3D Cutaway** (`simulations/monolithic_plant_3d.html`): 360° orbit, roof lift, concrete X-ray toggle, 3D pipes & animated flow particles built from the exact same `compact_mbbr_plant.js` blueprint.
-  - Verified **Blender 5.3.0 Python (`bpy`) v3 Photorealistic GPU Pipeline** (`scripts/blender_render_plant.py` + `scripts/fetch_cc0_assets.py`): auto-detects `OPTIX` on laptop **NVIDIA GeForce GTX 1650 with Max-Q Design (4 GB)**, compatible with both Blender 4.x & 5.x (`MULTIPLE_SCATTERING`/`NISHITA` sky, AgX Medium High Contrast, CC0 Poly Haven HDRI + world-space box-projected PBR textures, wet-line concrete, stratified soil cutaway, `bmesh` arched coastal palms, Fresnel-ghost control pavilion revealing 3× 10HP Roots blowers & SCADA HMI, detailed 2-stage FRP odor scrubber, clarifier bridge/handrails/weirs, diffusers/bubbles/K1 MBBR media). **GPU Benchmark:** `1m 15.4s` for 1× `1920×1080` @ `128 samples` (vs. `5m 26s` for `1600×900` on CPU).
+  - Verified **Blender 5.3.0 Python (`bpy`) v4 Studio Ceiling GPU Pipeline** (`scripts/blender_render_plant.py` + `scripts/fetch_cc0_assets.py`): auto-detects `OPTIX` on laptop **NVIDIA GeForce GTX 1650 with Max-Q Design (4 GB)**, compatible with both Blender 4.x & 5.x (6 CC0 Poly Haven PBR sets + 2K coastal HDRI, ~3,100–4,500 merged-`bmesh` 3D grass tufts, tropical rosette plants, warm 2900K walkway bollard lights, PBR bark curved palms, solid-to-X-ray architectural pavilion with real clay terracotta roof tiles, 3× 10HP Roots blowers + red gate valve handwheels + pressure gauges + glowing SCADA HMI, wet-line concrete, ladders/handrails/weirs/diffusers/foam/K1 MBBR media, Depth of Field + Blender Compositor Bloom, matched identical camera for seamless `surface` → `resort_xray` reveal!). **GPU Benchmark:** `1m 56.7s` (`resort_xray` `1920×1080` @ `160 samples`), `1m 28.5s` (`surface` `1920×1080` @ `128 samples`).
 
 - **Phase 2 — Master Plan & Curriculum Design:** **NEXT UP ⏭️**
   - User explicitly requested a **disciplined, step-by-step Master Plan** before mass-producing episodes.
@@ -49,12 +49,13 @@
    - Season 1 Episode Curriculum (8–10 Long-Form episodes ordered from beginner fundamentals → full plant design reading for students & junior engineers).
    - Standardized Episode Production Pipeline (which parts use **Blender GPU Laptop** vs. **Engine v3 Living CAD 2D/3D** on GitHub Actions).
    - KPIs / validation gates before scaling to multi-language or additional channels.
-2. **Laptop GPU Photorealistic Blender Pipeline (Ready ✅):**
-   - Run once per machine to fetch free CC0 Poly Haven HDRI + PBR maps into gitignored `assets/cc0/`:
+2. **Laptop GPU Photorealistic Blender v4 Pipeline (Ready ✅):**
+   - Run once per machine to fetch free CC0 Poly Haven HDRI + 6 PBR sets into gitignored `assets/cc0/`:
      `python scripts/fetch_cc0_assets.py`
-   - Render 1080p hero still (~75s on GTX 1650 Max-Q OPTIX):
-     `blender --background --python scripts/blender_render_plant.py -- --gpu --mode resort_xray --samples 128 --res 1920x1080 --out output/resort_xray_gpu_v3.png`
-   - Next GPU experiments when needed: test `--mode surface` (before/after reveal pair) and `--mode anim_reveal --samples 48` (120-frame camera sweep).
+   - Render matched-camera before/after reveal pair (~90–115s each on GTX 1650 Max-Q OPTIX):
+     - Surface: `blender --background --python scripts/blender_render_plant.py -- --gpu --mode surface --samples 128 --res 1920x1080 --out output/surface_gpu_v4.png`
+     - X-Ray Cutaway: `blender --background --python scripts/blender_render_plant.py -- --gpu --mode resort_xray --samples 160 --res 1920x1080 --out output/resort_xray_gpu_v4.png`
+   - Next GPU experiment when needed: render `--mode anim_reveal --samples 48` (120-frame camera sweep) or close-up hero shots per tank (`TK-05` MBBR / `TK-06` Clarifier).
 3. **Optional Telegram 1-Tap Trigger (`edge-ai-cluster` `node5`):**
    - Add Fine-Grained GitHub PAT (`Actions: Read & Write` on `watertech-explained`) to `GH_ACTIONS_TOKEN` in `node5:~/.market_radar.env` to enable 1-tap `/render` directly inside Telegram.
 
@@ -63,4 +64,4 @@
 ## 5. Session Log
 
 - **2026-11-28 (`ee559fc` → `83affc9`):** Created public repo `watertech-explained`, enabled GitHub Pages, synced Telegram secrets to Actions, built & tested Engine v2 (`52.6s` 1080p 60fps delivered to Telegram), built Engine v3 Modular Living CAD (`Plan` + `Section A-A` + `Split`), built Three.js 3D interactive cutaway, benchmarked headless Blender 4.0.2 Cycles (`5m 26s/frame` CPU), and established multi-account handoff docs (`AGENTS.md` + `PROJECT_STATUS.md`).
-- **2026-11-28 (Laptop GPU — Blender 5.3 OPTIX v3):** Cloned repo on Antigravity Desktop laptop (`NVIDIA GeForce GTX 1650 Max-Q`, `Blender 5.3.0`), fixed Blender 5.x `ShaderNodeTexSky` compatibility (`MULTIPLE_SCATTERING` + `aerosol_density`), added `scripts/fetch_cc0_assets.py` for CC0 Poly Haven HDRI/PBR assets (`assets/cc0/` gitignored), upgraded `scripts/blender_render_plant.py` to v3 photorealistic cutaway, and verified `1920×1080` @ `128 samples` OPTIX render in `1m 15.4s`.
+- **2026-11-28 (Laptop GPU — Blender 5.3 OPTIX v3 → v4 Studio Ceiling):** Cloned repo on Antigravity Desktop laptop (`NVIDIA GeForce GTX 1650 Max-Q`, `Blender 5.3.0`), fixed Blender 5.x Sky & Compositor compatibility, added `scripts/fetch_cc0_assets.py` (2K HDRI + 6 CC0 Poly Haven PBR texture sets), upgraded `scripts/blender_render_plant.py` to v4 Studio Ceiling (merged-`bmesh` 3D grass tufts, tropical rosette plants, walkway bollard lights, real clay terracotta roof tiles, open-column X-ray pavilion cutaway, valves/gauges/ladders/manholes/bloom/DoF), and verified matched-camera `resort_xray` (`1m 56.7s`, 160 samples) + `surface` (`1m 28.5s`, 128 samples) Full HD renders.

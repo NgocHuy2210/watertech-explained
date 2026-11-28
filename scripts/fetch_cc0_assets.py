@@ -44,6 +44,18 @@ TARGETS = {
         "tags": ["paving", "tiles", "stone"],
         "res": "1k",
     },
+    "tex_roof": {
+        "type": "textures",
+        "preferred": ["clay_roof_tiles_02", "roof_07", "terracotta_tiles_01", "clay_roof_tiles"],
+        "tags": ["roof", "tiles", "terracotta"],
+        "res": "1k",
+    },
+    "tex_bark": {
+        "type": "textures",
+        "preferred": ["bark_brown_02", "bark_willow", "pine_bark", "tree_bark_01"],
+        "tags": ["bark", "wood"],
+        "res": "1k",
+    },
 }
 
 
