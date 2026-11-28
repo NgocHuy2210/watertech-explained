@@ -49,8 +49,11 @@
    - Season 1 Episode Curriculum (8–10 Long-Form episodes ordered from beginner fundamentals → full plant design reading for students & junior engineers).
    - Standardized Episode Production Pipeline (which parts use **Blender GPU Laptop** vs. **Engine v3 Living CAD 2D/3D** on GitHub Actions).
    - KPIs / validation gates before scaling to multi-language or additional channels.
-2. **If resuming on Antigravity Desktop (Laptop GPU):**
-   - Upgrade `scripts/blender_render_plant.py` with EEVEE Next / Cycles GPU + Poly Haven HDRI/PBR textures (grass lawn, concrete, soil cutaway, palm trees/landscape) + animated X-ray ground fade shader.
+2. **If resuming on Antigravity Desktop (Laptop GPU Local Workspace):**
+   - `scripts/blender_render_plant.py` is already upgraded to **v2** (auto-detects `OPTIX`/`CUDA`/`HIP`/`METAL` GPU + Nishita coastal sunlight sky + resort lawn/walkway/palm trees/terracotta pavilion + translucent X-ray cutaway + 120-frame `anim_reveal` mode).
+   - Test immediately on Laptop GPU:
+     `blender --background --python scripts/blender_render_plant.py -- --gpu --mode resort_xray --samples 128 --res 1920x1080 --out output/resort_xray_gpu.png`
+   - Next polish on Laptop GPU: load free CC0 Poly Haven HDRI + PBR grass/concrete textures & high-poly palms/pumps for full *Jared Owen / Animagraffs* photorealism.
 3. **Optional Telegram 1-Tap Trigger (`edge-ai-cluster` `node5`):**
    - Add Fine-Grained GitHub PAT (`Actions: Read & Write` on `watertech-explained`) to `GH_ACTIONS_TOKEN` in `node5:~/.market_radar.env` to enable 1-tap `/render` directly inside Telegram.
 
