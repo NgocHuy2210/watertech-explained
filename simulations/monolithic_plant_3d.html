@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WaterTech Explained — Interactive 3D Cutaway (500 m³/day Monolithic MBBR Plant)</title>
+  <style>
+    :root {
+      --bg: #040b14;
+      --card: rgba(9, 22, 38, 0.90);
+      --fg: #eaf4fc;
+      --muted: #8fb1cc;
+      --border: #1e3a57;
+      --primary: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    }
+    #viewport {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .hud-top {
+      position: fixed;
+      top: 14px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .hud-card {
+      pointer-events: auto;
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 15px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+    h1 {
+      font-size: 16.5px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+    .hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: flex-end;
+      max-width: 620px;
+    }
+    .btn {
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(6, 16, 29, 0.92);
+      color: var(--fg);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.12s ease;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn.active {
+      border-color: var(--primary);
+      background: rgba(56, 189, 248, 0.22);
+      color: #e0f2fe;
+    }
+    .btn.amber-on {
+      border-color: var(--amber);
+      background: rgba(245, 158, 11, 0.22);
+      color: #fef3c7;
+    }
+
+    /* Bottom-Left Inspector Panel */
+    .inspector {
+      position: fixed;
+      left: 16px;
+      bottom: 16px;
+      width: min(370px, calc(100vw - 32px));
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 13px;
+      padding: 13px 15px;
+      z-index: 10;
+    }
+    .ins-code {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .ins-name {
+      font-size: 16px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+    .ins-meta {
+      display: flex;
+      gap: 14px;
+      margin-top: 6px;
+      font-size: 11.5px;
+      font-family: ui-monospace, monospace;
+      color: var(--emerald);
+      font-weight: 700;
+    }
+    .ins-desc {
+      font-size: 12.2px;
+      line-height: 1.5;
+      color: #cfe3f5;
+      margin-top: 7px;
+    }
+    .ins-cad {
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #fcd34d;
+      margin-top: 6px;
+    }
+
+    /* Bottom-Right Quick Fly-To Camera Presets */
+    .cam-dock {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: flex-end;
+      max-width: 440px;
+      z-index: 10;
+    }
+    @media (max-width: 820px) {
+      .cam-dock { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport"></div>
+
+  <div class="hud-top">
+    <div class="hud-card">
+      <div class="brand"><span class="dot"></span>WaterTech Explained · Three.js Interactive 3D</div>
+      <h1>500 m³/day Underground Monolithic MBBR Plant (3D)</h1>
+      <div class="hint">Drag to orbit 360° · Scroll to zoom · Click any tank to inspect</div>
+    </div>
+
+    <div class="hud-card controls">
+      <a class="btn" href="monolithic_plant_v3.html">📐 2D Plan/Section</a>
+      <button id="btnRoof" class="btn active">🏠 Roof: Lifted</button>
+      <button id="btnXray" class="btn active">👁 Concrete: X-Ray</button>
+      <button id="btnPipes" class="btn active">💨 Air &amp; RAS Pipes</button>
+      <button id="btnOrbit" class="btn">🔄 Auto-Orbit</button>
+      <button id="btnSurge" class="btn">⚡ Peak 2× Surge</button>
+      <button id="btnReset" class="btn">↺ Reset View</button>
+    </div>
+  </div>
+
+  <div class="inspector">
+    <div id="insCode" class="ins-code">3D PLANT MONOLITH · 34.2m × 16.2m × 4.5m</div>
+    <div id="insName" class="ins-name">Interactive Underground Cutaway</div>
+    <div id="insMeta" class="ins-meta">
+      <span>Capacity: 500 m³/day</span>
+      <span>Depth: 4.5 m</span>
+      <span>2+1 × 10 HP Blowers</span>
+    </div>
+    <div id="insDesc" class="ins-desc">
+      Built directly from the same declarative blueprint as the 2D CAD view. Notice how all 15 chambers share monolithic concrete walls with the control &amp; blower house mounted on top.
+    </div>
+    <div id="insCad" class="ins-cad">
+      💡 Try clicking TK-06 (30° Settling Hopper), TK-05A/C (MBBR), or TK-01A (Septic) — or toggle Concrete X-Ray &amp; Roof Lift above!
+    </div>
+  </div>
+
+  <div class="cam-dock">
+    <button class="btn fly-btn" data-fly="overview">🌍 Overview</button>
+    <button class="btn fly-btn" data-fly="septic_1">🕳 Septic (-3.0m Hole)</button>
+    <button class="btn fly-btn" data-fly="eq">〰 EQ Baffles</button>
+    <button class="btn fly-btn" data-fly="mbbr_1">🫧 MBBR Biofilm</button>
+    <button class="btn fly-btn" data-fly="settling">🔻 30° Settling Hopper</button>
+    <button class="btn fly-btn" data-fly="disinfection">💧 Class A Out</button>
+  </div>
+
+  <!-- Shared Blueprint + Three.js ES Modules via importmap -->
+  <script src="../blueprints/compact_mbbr_plant.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module">
+    import * as THREE from "three";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+    const bp = window.WATERTECH_BLUEPRINTS.compact_mbbr_plant;
+    const L = bp.dimensions.L; // 34.2
+    const B = bp.dimensions.B; // 16.2
+    const D = bp.dimensions.depth; // 4.5
+    const cx0 = L * 0.5;
+    const cz0 = B * 0.5;
+
+    // Helper: Blueprint meters (x, z) -> Three.js centered world coordinates
+    const wx = (x) => x - cx0;
+    const wz = (y) => y - cz0;
+
+    // Scene, Camera, Renderer
+    const container = document.getElementById("viewport");
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x040b14);
+    scene.fog = new THREE.FogExp2(0x040b14, 0.011);
+
+    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.2, 220);
+    camera.position.set(19, 21, 25);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.065;
+    controls.maxPolarAngle = Math.PI * 0.49;
+    controls.minDistance = 6;
+    controls.maxDistance = 68;
+    controls.target.set(0, -1.5, 0);
+
+    // Studio Lighting (3-point architecture rig)
+    scene.add(new THREE.HemisphereLight(0x88ccff, 0x0b1929, 0.85));
+    const keyLight = new THREE.DirectionalLight(0xfff4e6, 1.55);
+    keyLight.position.set(22, 34, 20);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    keyLight.shadow.camera.left = -26;
+    keyLight.shadow.camera.right = 26;
+    keyLight.shadow.camera.top = 26;
+    keyLight.shadow.camera.bottom = -26;
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.85);
+    rimLight.position.set(-24, 16, -18);
+    scene.add(rimLight);
+
+    // Blueprint Ground Grid at grade level (y = 0)
+    const grid = new THREE.GridHelper(68, 34, 0x1e4060, 0x0e2236);
+    grid.position.y = -D - 0.42;
+    scene.add(grid);
+
+    // Concrete Base Slab (thickness 0.4m below -D)
+    const concreteMat = new THREE.MeshStandardMaterial({
+      color: 0x3b5670,
+      roughness: 0.78,
+      metalness: 0.08,
+      transparent: true,
+      opacity: 0.34, // X-Ray default ON so students see inside immediately!
+      depthWrite: false,
+    });
+    const concreteEdgeMat = new THREE.LineBasicMaterial({ color: 0x6292ba, transparent: true, opacity: 0.72 });
+
+    const slabGeo = new THREE.BoxGeometry(L + 0.8, 0.42, B + 0.8);
+    const slabMat = new THREE.MeshStandardMaterial({ color: 0x263b50, roughness: 0.85 });
+    const slab = new THREE.Mesh(slabGeo, slabMat);
+    slab.position.set(0, -D - 0.21, 0);
+    slab.receiveShadow = true;
+    scene.add(slab);
+
+    // Build Tank Compartments (Walls + Translucent Water Volumes + 30° Hoppers + Baffles)
+    const clickableMeshes = [];
+    const tankVisuals = new Map();
+
+    const zoneHex = {
+      anaerobic: 0x9a5b25,
+      grease: 0xd97706,
+      eq: 0xea8b1a,
+      anoxic: 0x0891b2,
+      mbbr: 0x10b981,
+      mbbr_backup: 0x0ea5e9,
+      clarifier: 0x38bdf8,
+      polish: 0x22d3ee,
+      clean: 0x38bdf8,
+      sludge: 0x854d0e,
+    };
+
+    const wallThick = 0.24;
+    const concreteWallsGroup = new THREE.Group();
+    scene.add(concreteWallsGroup);
+
+    function addWall(x, y, z, w, h, d, mat = concreteMat) {
+      const geo = new THREE.BoxGeometry(w, h, d);
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(x, y, z);
+      concreteWallsGroup.add(mesh);
+      const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), concreteEdgeMat);
+      edges.position.copy(mesh.position);
+      concreteWallsGroup.add(edges);
+      return mesh;
+    }
+
+    for (const tk of bp.tanks) {
+      const tx = wx(tk.x + tk.w * 0.5);
+      const tz = wz(tk.y + tk.h * 0.5);
+
+      // Perimeter concrete walls for each compartment
+      addWall(tx, -D * 0.5, wz(tk.y), tk.w, D, wallThick);
+      addWall(tx, -D * 0.5, wz(tk.y + tk.h), tk.w, D, wallThick);
+      addWall(wx(tk.x), -D * 0.5, tz, wallThick, D, tk.h);
+      addWall(wx(tk.x + tk.w), -D * 0.5, tz, wallThick, D, tk.h);
+
+      // Internal baffles
+      if (tk.baffles) {
+        for (const bf of tk.baffles) {
+          const bw = Math.max(0.2, Math.abs(bf.x2 - bf.x1));
+          const bd = Math.max(0.2, Math.abs(bf.y2 - bf.y1));
+          addWall(wx((bf.x1 + bf.x2) * 0.5), -D * 0.5, wz((bf.y1 + bf.y2) * 0.5), bw, D - 0.2, bd);
+        }
+      }
+
+      // 30° Sloped Concrete Hopper Cone (true 3D inverted frustum inside Settling & Sludge tanks!)
+      if (tk.hopper) {
+        const coneH = D * 0.36;
+        const rTop = Math.min(tk.w, tk.h) * 0.48;
+        const rBot = rTop * 0.22;
+        const hopperGeo = new THREE.CylinderGeometry(rTop, rBot, coneH, 4, 1, true);
+        hopperGeo.rotateY(Math.PI * 0.25);
+        const hopperMat = new THREE.MeshStandardMaterial({
+          color: 0x3b6384,
+          roughness: 0.7,
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: 0.78,
+        });
+        const hopper = new THREE.Mesh(hopperGeo, hopperMat);
+        hopper.position.set(tx, -D + coneH * 0.5 + 0.02, tz);
+        scene.add(hopper);
+
+        const hEdges = new THREE.LineSegments(
+          new THREE.EdgesGeometry(hopperGeo),
+          new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.85 })
+        );
+        hEdges.position.copy(hopper.position);
+        scene.add(hEdges);
+
+        // Center stilling well tube inside Settling Tank
+        if (tk.zone === "clarifier") {
+          const well = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.55, 0.55, D * 0.52, 20, 1, true),
+            new THREE.MeshStandardMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, transparent: true, opacity: 0.55 })
+          );
+          well.position.set(tx, -D * 0.34, tz);
+          scene.add(well);
+        }
+      }
+
+      // Glowing Translucent Water Volume (also clickable raycast target!)
+      const wCol = zoneHex[tk.zone] || 0x38bdf8;
+      const waterH = D - 0.45;
+      const waterMat = new THREE.MeshPhysicalMaterial({
+        color: wCol,
+        emissive: wCol,
+        emissiveIntensity: 0.14,
+        roughness: 0.18,
+        metalness: 0.05,
+        transparent: true,
+        opacity: tk.zone === "sludge" ? 0.50 : 0.36,
+      });
+      const waterMesh = new THREE.Mesh(new THREE.BoxGeometry(tk.w - 0.35, waterH, tk.h - 0.35), waterMat);
+      waterMesh.position.set(tx, -D + waterH * 0.5 + 0.05, tz);
+      waterMesh.userData = { tank: tk, baseEmissive: 0.14, baseOpacity: waterMat.opacity };
+      scene.add(waterMesh);
+      clickableMeshes.push(waterMesh);
+      tankVisuals.set(tk.id, waterMesh);
+
+      // Subtle floating water top highlight plane
+      const surf = new THREE.Mesh(
+        new THREE.PlaneGeometry(tk.w - 0.38, tk.h - 0.38),
+        new THREE.MeshBasicMaterial({ color: wCol, transparent: true, opacity: 0.25, side: THREE.DoubleSide })
+      );
+      surf.rotation.x = -Math.PI * 0.5;
+      surf.position.set(tx, -0.40, tz);
+      scene.add(surf);
+    }
+
+    // Highlight Submerged Wall Opening (-3.00m) between Septic 1 & Septic 2
+    const holeGlow = new THREE.Mesh(
+      new THREE.BoxGeometry(0.45, 0.65, 1.3),
+      new THREE.MeshBasicMaterial({ color: 0xf59e0b })
+    );
+    holeGlow.position.set(wx(29.4), -3.0, wz(13.8));
+    scene.add(holeGlow);
+
+    // Above-Deck Control & Blower House (animated Lift Roof group!)
+    const houseGroup = new THREE.Group();
+    const ch = bp.controlHouse;
+    const hH = 3.4;
+    const houseBody = new THREE.Mesh(
+      new THREE.BoxGeometry(ch.w, hH, ch.h),
+      new THREE.MeshStandardMaterial({
+        color: 0x1a334d,
+        roughness: 0.65,
+        transparent: true,
+        opacity: 0.55,
+      })
+    );
+    houseBody.position.set(wx(ch.x + ch.w * 0.5), hH * 0.5 + 0.15, wz(ch.y + ch.h * 0.5));
+    houseGroup.add(houseBody);
+    houseGroup.add(
+      new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.BoxGeometry(ch.w, hH, ch.h)),
+        new THREE.LineBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.65 })
+      ).translateX(houseBody.position.x).translateY(houseBody.position.y).translateZ(houseBody.position.z)
+    );
+
+    // Pitched Roof Cap
+    const roofGeo = new THREE.ConeGeometry(Math.max(ch.w, ch.h) * 0.62, 1.4, 4);
+    roofGeo.rotateY(Math.PI * 0.25);
+    roofGeo.scale(1.0, 1.0, ch.h / ch.w);
+    const roofMesh = new THREE.Mesh(
+      roofGeo,
+      new THREE.MeshStandardMaterial({ color: 0x2a4f73, roughness: 0.5, transparent: true, opacity: 0.72 })
+    );
+    roofMesh.position.set(houseBody.position.x, hH + 0.85, houseBody.position.z);
+    houseGroup.add(roofMesh);
+
+    // 3× 10 HP Air Blowers sitting on the deck floor inside the Equipment Room!
+    const blowerGroup = new THREE.Group();
+    const blowerMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.55, roughness: 0.3 });
+    for (let i = 0; i < 3; i++) {
+      const b = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 1.15, 16), blowerMat);
+      b.rotation.z = Math.PI * 0.5;
+      b.position.set(wx(5.2 + i * 1.9), 0.65, wz(3.6));
+      blowerGroup.add(b);
+    }
+    scene.add(blowerGroup);
+    houseGroup.position.y = 6.5; // Starts lifted so students immediately see inside!
+    scene.add(houseGroup);
+
+    // 3D Piping Group (D114 Air Header + Drop Pipes + RAS Sludge Return Loop)
+    const pipesGroup = new THREE.Group();
+    scene.add(pipesGroup);
+
+    function addPipeCurve(points3D, radius, hexColor) {
+      const curve = new THREE.CatmullRomCurve3(points3D, false, "catmullrom", 0.08);
+      const mesh = new THREE.Mesh(
+        new THREE.TubeGeometry(curve, 48, radius, 10, false),
+        new THREE.MeshStandardMaterial({ color: hexColor, metalness: 0.45, roughness: 0.35 })
+      );
+      pipesGroup.add(mesh);
+      return curve;
+    }
+
+    // D114 Overhead Air Header + vertical diffuser drop pipes into MBBR & EQ
+    addPipeCurve(
+      [new THREE.Vector3(wx(5.2), 1.3, wz(3.6)), new THREE.Vector3(wx(13.6), 1.3, wz(3.6)), new THREE.Vector3(wx(20.2), 1.3, wz(3.6))],
+      0.16,
+      0x38bdf8
+    );
+    for (const dx of [5.5, 13.6, 20.2]) {
+      addPipeCurve(
+        [new THREE.Vector3(wx(dx), 1.3, wz(3.6)), new THREE.Vector3(wx(dx), -D + 0.35, wz(3.6))],
+        0.10,
+        0x7dd3fc
+      );
+    }
+
+    // RAS Sludge Return Pipe from 30° Settling Cone bottom -> Sludge Pit -> Anoxic Tank
+    const rasCurve = addPipeCurve(
+      [
+        new THREE.Vector3(wx(6.5), -D + 0.35, wz(12.2)),
+        new THREE.Vector3(wx(10.2), -D + 0.35, wz(12.2)),
+        new THREE.Vector3(wx(10.2), -0.6, wz(12.2)),
+        new THREE.Vector3(wx(13.6), -0.6, wz(12.2)),
+        new THREE.Vector3(wx(13.6), -2.4, wz(12.2)),
+      ],
+      0.15,
+      0xeab308
+    );
+
+    // 2-Stage Odor Scrubber Tower next to Grease Trap (real 5-star resort zero-odor unit!)
+    const scrubber = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.85, 0.85, 3.8, 24),
+      new THREE.MeshStandardMaterial({ color: 0x10b981, metalness: 0.3, roughness: 0.4 })
+    );
+    scrubber.position.set(wx(26.8), 1.9, wz(1.8));
+    pipesGroup.add(scrubber);
+
+    // 3D Animated Serpentine Wastewater Flow Particles (InstancedMesh for ultra-smooth 60fps!)
+    const flowPts3D = bp.flowPath.map((p, idx) => {
+      const yDepth = idx === 2 || idx === 3 ? -3.0 : -1.5; // Dips down to -3.0m through Septic submerged hole!
+      return new THREE.Vector3(wx(p.x), yDepth, wz(p.y));
+    });
+    const flowCurve = new THREE.CatmullRomCurve3(flowPts3D, false, "catmullrom", 0.12);
+    const flowRibbon = new THREE.Mesh(
+      new THREE.TubeGeometry(flowCurve, 220, 0.08, 6, false),
+      new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.25 })
+    );
+    scene.add(flowRibbon);
+
+    const N_FLOW = 140;
+    const flowSphere = new THREE.SphereGeometry(0.19, 10, 10);
+    const flowMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    const flowInst = new THREE.InstancedMesh(flowSphere, flowMat, N_FLOW);
+    scene.add(flowInst);
+
+    const tmpColor = new THREE.Color();
+    const tmpDummy = new THREE.Object3D();
+    const flowT = Array.from({ length: N_FLOW }, (_, i) => i / N_FLOW);
+
+    function setFlowColor(t) {
+      if (t < 0.35) tmpColor.setHex(0xb45309).lerp(new THREE.Color(0xf59e0b), t / 0.35);
+      else if (t < 0.72) tmpColor.setHex(0xf59e0b).lerp(new THREE.Color(0x10b981), (t - 0.35) / 0.37);
+      else tmpColor.setHex(0x10b981).lerp(new THREE.Color(0x38bdf8), (t - 0.72) / 0.28);
+      return tmpColor;
+    }
+
+    // 3D Rising Air Diffuser Bubbles + Tumbling MBBR Carriers
+    const N_BUB = 180;
+    const bubInst = new THREE.InstancedMesh(
+      new THREE.SphereGeometry(0.11, 8, 8),
+      new THREE.MeshBasicMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.72 }),
+      N_BUB
+    );
+    scene.add(bubInst);
+    const mbbrBoxes = bp.tanks.filter((t) => t.zone === "mbbr" || t.zone === "eq");
+    const bubbles = Array.from({ length: N_BUB }, (_, i) => {
+      const tk = mbbrBoxes[i % mbbrBoxes.length];
+      return {
+        tk,
+        x: tk.x + 0.5 + Math.random() * (tk.w - 1.0),
+        z: tk.y + 0.5 + Math.random() * (tk.h - 1.0),
+        y: -D + 0.3 + Math.random() * (D - 0.8),
+        vy: 0.9 + Math.random() * 1.1,
+      };
+    });
+
+    // RAS Tracer spheres moving through RAS return pipe
+    const N_RAS = 18;
+    const rasInst = new THREE.InstancedMesh(
+      new THREE.SphereGeometry(0.18, 8, 8),
+      new THREE.MeshBasicMaterial({ color: 0xfde047 }),
+      N_RAS
+    );
+    pipesGroup.add(rasInst);
+
+    // Interactive State & Smooth Fly-To Camera Animation
+    let roofLifted = true;
+    let xrayOn = true;
+    let autoOrbit = false;
+    let flowMult = 1.0;
+    let selectedTank = null;
+
+    let flyGoalPos = null;
+    let flyGoalTarget = null;
+
+    function selectTank(tk, fly = true) {
+      selectedTank = tk;
+      for (const [id, mesh] of tankVisuals.entries()) {
+        const isSel = tk && id === tk.id;
+        mesh.material.emissiveIntensity = isSel ? 0.55 : mesh.userData.baseEmissive;
+        mesh.material.opacity = isSel ? 0.72 : mesh.userData.baseOpacity;
+      }
+      if (!tk) {
+        document.getElementById("insCode").textContent = "3D PLANT MONOLITH · 34.2m × 16.2m × 4.5m";
+        document.getElementById("insName").textContent = "Interactive Underground Cutaway";
+        document.getElementById("insMeta").innerHTML = "<span>Capacity: 500 m³/day</span><span>Depth: 4.5 m</span><span>2+1 × 10 HP Blowers</span>";
+        document.getElementById("insDesc").textContent = "Built directly from the same declarative blueprint as the 2D CAD view. All 15 chambers share concrete walls with the control & blower house mounted on top.";
+        document.getElementById("insCad").textContent = "💡 Click any tank chamber to fly right into it and inspect its real CAD engineering design.";
+        flyGoalPos = new THREE.Vector3(19, 21, 25);
+        flyGoalTarget = new THREE.Vector3(0, -1.5, 0);
+        return;
+      }
+
+      document.getElementById("insCode").textContent = `${tk.code} · ${tk.zone.toUpperCase()} ZONE`;
+      document.getElementById("insName").textContent = tk.name;
+      document.getElementById("insMeta").innerHTML = `<span>HRT: ${tk.hrt}</span><span>Depth: ${tk.depth}</span><span>${tk.w.toFixed(1)}m × ${tk.h.toFixed(1)}m</span>`;
+      document.getElementById("insDesc").textContent = tk.why;
+      document.getElementById("insCad").textContent = `📐 CAD Detail: ${tk.detail}`;
+
+      if (fly) {
+        const tx = wx(tk.x + tk.w * 0.5);
+        const tz = wz(tk.y + tk.h * 0.5);
+        flyGoalTarget = new THREE.Vector3(tx, -2.0, tz);
+        flyGoalPos = new THREE.Vector3(tx + 8.5, 8.5, tz + 10.5);
+      }
+    }
+
+    // Raycast tank clicks
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    let downPt = { x: 0, y: 0 };
+    renderer.domElement.addEventListener("pointerdown", (e) => {
+      downPt = { x: e.clientX, y: e.clientY };
+      flyGoalPos = null; // user took manual control
+      flyGoalTarget = null;
+    });
+    renderer.domElement.addEventListener("pointerup", (e) => {
+      if (Math.hypot(e.clientX - downPt.x, e.clientY - downPt.y) > 6) return;
+      pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(clickableMeshes, false);
+      if (hits.length > 0) {
+        selectTank(hits[0].object.userData.tank, true);
+      }
+    });
+
+    // HUD Buttons
+    document.getElementById("btnRoof").addEventListener("click", (e) => {
+      roofLifted = !roofLifted;
+      e.target.classList.toggle("active", roofLifted);
+      e.target.textContent = roofLifted ? "🏠 Roof: Lifted" : "🏠 Roof: Closed";
+    });
+    document.getElementById("btnXray").addEventListener("click", (e) => {
+      xrayOn = !xrayOn;
+      concreteMat.opacity = xrayOn ? 0.34 : 0.92;
+      concreteMat.depthWrite = !xrayOn;
+      e.target.classList.toggle("active", xrayOn);
+      e.target.textContent = xrayOn ? "👁 Concrete: X-Ray" : "🧱 Concrete: Solid";
+    });
+    document.getElementById("btnPipes").addEventListener("click", (e) => {
+      pipesGroup.visible = !pipesGroup.visible;
+      e.target.classList.toggle("active", pipesGroup.visible);
+    });
+    document.getElementById("btnOrbit").addEventListener("click", (e) => {
+      autoOrbit = !autoOrbit;
+      controls.autoRotate = autoOrbit;
+      controls.autoRotateSpeed = 1.1;
+      e.target.classList.toggle("active", autoOrbit);
+    });
+    document.getElementById("btnSurge").addEventListener("click", (e) => {
+      const peak = flowMult < 1.5;
+      flowMult = peak ? 2.2 : 1.0;
+      e.target.classList.toggle("amber-on", peak);
+      e.target.textContent = peak ? "⚡ SURGE: 40 m³/h (2×)" : "⚡ Peak 2× Surge";
+    });
+    document.getElementById("btnReset").addEventListener("click", () => selectTank(null, true));
+
+    document.querySelectorAll(".fly-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        const key = b.dataset.fly;
+        if (key === "overview") selectTank(null, true);
+        else {
+          const tk = bp.tanks.find((t) => t.id === key);
+          if (tk) selectTank(tk, true);
+        }
+      });
+    });
+
+    window.addEventListener("resize", () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // Animation Loop (60fps)
+    const clock = new THREE.Clock();
+    let rasClock = 0;
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(0.05, clock.getDelta());
+      rasClock += dt * 0.16 * flowMult;
+
+      // Smooth Roof Lift / Lower animation
+      const roofGoalY = roofLifted ? 6.5 : 0.0;
+      houseGroup.position.y += (roofGoalY - houseGroup.position.y) * Math.min(1, dt * 5.0);
+
+      // Smooth Fly-To Camera interpolation
+      if (flyGoalPos && flyGoalTarget) {
+        camera.position.lerp(flyGoalPos, Math.min(1, dt * 3.8));
+        controls.target.lerp(flyGoalTarget, Math.min(1, dt * 4.2));
+        if (camera.position.distanceTo(flyGoalPos) < 0.08) {
+          flyGoalPos = null;
+          flyGoalTarget = null;
+        }
+      }
+      controls.update();
+
+      // Update 3D Flow Particles along serpentine curve
+      for (let i = 0; i < N_FLOW; i++) {
+        flowT[i] = (flowT[i] + 0.022 * flowMult * dt) % 1;
+        const pos = flowCurve.getPointAt(flowT[i]);
+        tmpDummy.position.copy(pos);
+        tmpDummy.scale.setScalar(1);
+        tmpDummy.updateMatrix();
+        flowInst.setMatrixAt(i, tmpDummy.matrix);
+        flowInst.setColorAt(i, setFlowColor(flowT[i]));
+      }
+      flowInst.instanceMatrix.needsUpdate = true;
+      if (flowInst.instanceColor) flowInst.instanceColor.needsUpdate = true;
+
+      // Update 3D Rising Bubbles
+      for (let i = 0; i < N_BUB; i++) {
+        const b = bubbles[i];
+        b.y += b.vy * dt;
+        if (b.y > -0.45) b.y = -D + 0.3;
+        tmpDummy.position.set(wx(b.x), b.y, wz(b.z));
+        tmpDummy.scale.setScalar(1);
+        tmpDummy.updateMatrix();
+        bubInst.setMatrixAt(i, tmpDummy.matrix);
+      }
+      bubInst.instanceMatrix.needsUpdate = true;
+
+      // Update 3D RAS Return Pipe Tracers
+      for (let i = 0; i < N_RAS; i++) {
+        const t = (rasClock + i / N_RAS) % 1;
+        const pos = rasCurve.getPointAt(t);
+        tmpDummy.position.copy(pos);
+        tmpDummy.scale.setScalar(1);
+        tmpDummy.updateMatrix();
+        rasInst.setMatrixAt(i, tmpDummy.matrix);
+      }
+      rasInst.instanceMatrix.needsUpdate = true;
+
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>
