@@ -998,33 +998,18 @@ def build_scene(mode="resort_xray", frames=120):
     bpy.context.collection.objects.link(sun_obj)
     sun_obj.rotation_euler = (math.radians(52), math.radians(10), math.radians(-36))
 
-    # Targeted Cutaway Rim + Subtle Underwater Exhibition Lights (makes the front tanks glow like an aquarium!)
+    # Targeted Cutaway Rim Fill (no spherical underwater point lights that show as glowing balls!)
     if xray:
         fill_data = bpy.data.lights.new("CutawayRim", type="AREA")
-        fill_data.energy = 1100
+        fill_data.energy = 1250
         fill_data.size = 24
-        fill_data.color = (0.65, 0.88, 1.0)
+        fill_data.color = (0.62, 0.88, 1.0)
         fill_obj = bpy.data.objects.new("CutawayRim", fill_data)
         bpy.context.collection.objects.link(fill_obj)
         fill_obj.location = (-12, -26, 7.5)
         fill_obj.rotation_euler = (Vector((0, 0, -2.2)) - fill_obj.location).to_track_quat("-Z", "Y").to_euler()
-
-        # Subtle underwater tank spotlights illuminating Clarifier hopper, Anoxic mixer & Clean tank from within!
-        for lname, lpos, lcol, lpow in [
-            ("UW_Clarifier", (bx(6.5), by(12.2), -2.2), (0.30, 0.85, 1.0), 460),
-            ("UW_Clean", (bx(2.0), by(12.2), -2.2), (0.35, 0.92, 1.0), 300),
-            ("UW_Anoxic", (bx(13.5), by(12.2), -2.2), (0.20, 0.82, 0.88), 340),
-            ("UW_EQ", (bx(20.0), by(4.5), -2.0), (1.0, 0.78, 0.42), 280),
-        ]:
-            ud = bpy.data.lights.new(lname, type="POINT")
-            ud.energy = lpow
-            ud.shadow_soft_size = 1.2
-            ud.color = lcol
-            uo = bpy.data.objects.new(lname, ud)
-            uo.location = lpos
-            if hasattr(uo, "visible_glossy"):
-                uo.visible_glossy = False
-            bpy.context.collection.objects.link(uo)
+        if hasattr(fill_obj, "visible_glossy"):
+            fill_obj.visible_glossy = False
 
     # 2. PBR Materials (6 Poly Haven CC0 sets + organic foliage + Fresnel architectural ghost)
     grass_maps = (manifest.get("tex_grass") or {}).get("maps")
@@ -1375,13 +1360,19 @@ def build_scene(mode="resort_xray", frames=120):
         scene = bpy.context.scene
         scene.frame_start = 1
         scene.frame_end = frames
-        for f, loc in [
-            (1, (28.0, -37.0, 17.5)),
-            (int(frames * 0.45), (25.5, -35.5, 19.8)),
-            (frames, (15.0, -29.0, 21.5)),
-        ]:
+        scene.render.fps = 30
+        # Smooth 3D orbital dolly sweep around the cutaway plant (interpolated per-frame for silky arc!)
+        target = Vector((0.2, 1.0, -0.8))
+        for f in range(1, frames + 1):
+            t = (f - 1) / max(1, frames - 1)
+            # Smoothstep ease-in-out
+            e = t * t * (3.0 - 2.0 * t)
+            ang = math.radians(-52.0 + 38.0 * e)  # sweeping 38 degrees around front-right -> front
+            radius = 44.5 - 6.5 * e               # gentle cinematic push-in
+            z_h = 18.0 + 4.0 * math.sin(e * math.pi)
+            loc = Vector((math.cos(ang) * radius, math.sin(ang) * radius, z_h))
             cam_obj.location = loc
-            cam_obj.rotation_euler = (Vector((0.2, 1.2, -0.7)) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
+            cam_obj.rotation_euler = (target - loc).to_track_quat("-Z", "Y").to_euler()
             cam_obj.keyframe_insert(data_path="location", frame=f)
             cam_obj.keyframe_insert(data_path="rotation_euler", frame=f)
 
@@ -1391,11 +1382,23 @@ def configure_render(cfg):
     scene.render.resolution_x = cfg["res_x"]
     scene.render.resolution_y = cfg["res_y"]
     scene.render.resolution_percentage = 100
-    scene.render.image_settings.file_format = "PNG"
+    if cfg["out"].lower().endswith(".mp4"):
+        if "media_type" in scene.render.image_settings.bl_rna.properties:
+            scene.render.image_settings.media_type = "VIDEO"
+        scene.render.image_settings.file_format = "FFMPEG"
+        scene.render.ffmpeg.format = "MPEG4"
+        scene.render.ffmpeg.codec = "H264"
+        scene.render.ffmpeg.constant_rate_factor = "HIGH"
+        scene.render.ffmpeg.ffmpeg_preset = "GOOD"
+        scene.render.fps = 30
+    else:
+        scene.render.image_settings.file_format = "PNG"
 
     if cfg["engine"] == "EEVEE":
         eevee_id = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in [i.identifier for i in scene.render.bl_rna.properties["engine"].enum_items] else "BLENDER_EEVEE"
         scene.render.engine = eevee_id
+        if hasattr(scene.eevee, "taa_render_samples"):
+            scene.eevee.taa_render_samples = min(cfg["samples"], 32)
         print(f"[BLENDER v4] Using real-time GPU engine: {eevee_id}", flush=True)
     else:
         scene.render.engine = "CYCLES"
