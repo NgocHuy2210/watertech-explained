@@ -1,86 +1,311 @@
 {
   "sim_file": "simulations/aerotank_ecosystem.html",
-  "title": "Why Wastewater Plants Suddenly Fail: Inside Activated Sludge (60fps Simulation)",
+  "title": "Why Wastewater Plants Suddenly Fail: Inside Activated Sludge (Engine v2 · 60fps)",
   "modes": {
     "demo_20s": {
-      "label": "Demo 25s (4-Chapter Showcase)",
+      "label": "Cinema v2 Demo (~52s · Zoom + Field Cost)",
       "warmup_frames": 90,
       "chapters": [
         {
           "pill": "CHAPTER 1 · HEALTHY FLOCS",
           "sub": "CHAPTER 1 · OPTIMAL AERATION (DO 2.2 mg/L)",
-          "caption": "Healthy emerald flocs digest organic waste and settle cleanly into the clarifier hopper.",
+          "caption": "Inside a healthy bioreactor, fine-bubble diffusers feed emerald flocs that rapidly digest amber organic waste.",
           "narration": "Inside a healthy wastewater bioreactor, billions of emerald floc bacteria consume organic waste and settle cleanly to the bottom.",
-          "params": { "doVal": 2.2, "srtVal": 1.2, "bodIn": 250, "instant": true }
+          "params": { "doVal": 2.2, "srtVal": 1.2, "bodIn": 250, "instant": true },
+          "cues": [
+            { "at": 0.0, "scene": "sim", "camera": "wide", "callout": null },
+            {
+              "at": 0.25,
+              "camera": "aerotank_diffusers",
+              "cam_speed": 2.6,
+              "callout": {
+                "target": "aerotank_diffusers",
+                "title": "FINE-BUBBLE O₂ TRANSFER",
+                "detail": "DO at 2.2 mg/L powers aerobic BOD digestion",
+                "color": "#38bdf8"
+              }
+            }
+          ]
         },
         {
           "pill": "CHAPTER 2 · BULKING",
           "sub": "CHAPTER 2 · LOW DISSOLVED OXYGEN (0.45 mg/L)",
-          "caption": "Starved of oxygen, red filamentous strands take over — SVI shoots past 200 and fluffy sludge refuses to settle.",
+          "caption": "Drop oxygen below 1 mg/L and red filamentous strands outcompete healthy flocs — SVI shoots past 200.",
           "narration": "Drop dissolved oxygen below one milligram per liter, and red filamentous strands take over. SVI spikes past two hundred, and fluffy sludge refuses to settle.",
-          "params": { "doVal": 0.45, "srtVal": 1.3, "bodIn": 330 }
+          "params": { "doVal": 0.45, "srtVal": 1.3, "bodIn": 330 },
+          "cues": [
+            { "at": 0.0, "camera": "wide", "callout": null },
+            {
+              "at": 0.24,
+              "camera": "aerotank_filaments",
+              "cam_speed": 2.8,
+              "callout": {
+                "target": "aerotank_filaments",
+                "title": "FILAMENTOUS TAKEOVER",
+                "detail": "High surface area wins scarce O₂ → SVI > 200",
+                "color": "#f43f5e"
+              }
+            },
+            {
+              "at": 0.68,
+              "camera": "clarifier_upper",
+              "cam_speed": 2.8,
+              "caption": "Fluffy filamentous biomass refuses to compact and spills straight toward the effluent weir.",
+              "callout": {
+                "target": "clarifier_upper",
+                "title": "POOR SETTLING · BULKY BLANKET",
+                "detail": "Turbid solids threaten discharge compliance",
+                "color": "#f43f5e"
+              }
+            }
+          ]
         },
         {
           "pill": "CHAPTER 3 · RISING SLUDGE",
           "sub": "CHAPTER 3 · SLOW RAS PUMP (SRT 3.9 HOURS)",
-          "caption": "Sludge trapped too long turns anoxic — nitrogen gas bubbles lift entire brown mats straight to the surface.",
+          "caption": "Slow sludge return traps biomass in the clarifier — anoxic bacteria release N₂ bubbles that lift brown mats.",
           "narration": "Even with great aeration, slow sludge return traps biomass in the clarifier. Denitrification releases nitrogen micro-bubbles that lift entire brown mats to the surface.",
-          "params": { "doVal": 2.1, "srtVal": 3.9, "bodIn": 260 }
+          "params": { "doVal": 2.1, "srtVal": 3.9, "bodIn": 260 },
+          "cues": [
+            {
+              "at": 0.0,
+              "camera": "ras_pump",
+              "cam_speed": 2.8,
+              "callout": {
+                "target": "ras_pump",
+                "title": "SLOW RAS PUMP",
+                "detail": "Sludge trapped > 3.5 hours at clarifier bottom",
+                "color": "#f59e0b"
+              }
+            },
+            {
+              "at": 0.40,
+              "camera": "clarifier_bottom",
+              "cam_speed": 2.8,
+              "caption": "Under anoxic conditions, bacteria convert Nitrate (NO₃⁻) into tiny N₂ balloons that float sludge mats.",
+              "callout": {
+                "target": "clarifier_bottom",
+                "title": "DENITRIFICATION: NO₃⁻ → N₂ GAS",
+                "detail": "Micro-bubbles buoy brown scum to the surface",
+                "color": "#f59e0b"
+              }
+            },
+            {
+              "at": 0.78,
+              "camera": "clarifier_surface",
+              "cam_speed": 2.8,
+              "callout": {
+                "target": "clarifier_surface",
+                "title": "RISING SLUDGE SCUM",
+                "detail": "Floating mats wash straight out the weir",
+                "color": "#f59e0b"
+              }
+            }
+          ]
         },
         {
-          "pill": "CHAPTER 4 · RECOVERY",
-          "sub": "CHAPTER 4 · RESTORING AERATION & RAS CONTROL",
-          "caption": "Balance oxygen and sludge return rate, and the microbial ecosystem recovers to crystal-clear effluent.",
-          "narration": "Restore oxygen and speed up the return pump, and the microbial ecosystem rapidly recovers to crystal-clear water.",
-          "params": { "doVal": 2.4, "srtVal": 1.0, "bodIn": 230 }
+          "pill": "CHAPTER 4 · FIELD REALITY",
+          "sub": "CHAPTER 4 · WHY OPERATORS DON'T MAX OUT BLOWERS",
+          "caption": "In real plants, aeration blowers eat 50–65% of electricity — pushing DO above 2.5 mg/L burns cash for <1% gain.",
+          "narration": "So why not just blast air blowers at maximum speed? In a real one-thousand-cubic-meter plant, blowers already consume up to sixty-five percent of total electricity. Pushing dissolved oxygen from two to three point five milligrams per liter spikes monthly power bills with almost zero extra treatment.",
+          "params": { "doVal": 2.2, "srtVal": 1.0, "bodIn": 230 },
+          "cues": [
+            { "at": 0.0, "scene": "cost_reality", "cost_do": 2.0, "camera": "wide", "callout": null },
+            { "at": 0.42, "scene": "cost_reality", "cost_do": 3.6, "caption": "Past 2.5 mg/L, oxygen transfer efficiency collapses — power bills spike while excess turbulence shears bio-flocs." },
+            { "at": 0.80, "scene": "cost_reality", "cost_do": 2.0, "caption": "Real engineering is balance: hold DO near 2.0 mg/L, keep clarifier SRT under 2 hours, and equalize shock loads." }
+          ]
         }
       ]
     },
     "full_explainer": {
-      "label": "Full Mini-Explainer (~95s · YouTube Ready)",
+      "label": "Full Mini-Explainer v2 (~115s · YouTube Ready)",
       "warmup_frames": 120,
       "chapters": [
         {
           "pill": "PART 1 · THE HIDDEN ECOSYSTEM",
           "sub": "PART 1 · ACTIVATED SLUDGE BASICS",
           "caption": "Modern wastewater plants don't filter sewage mechanically — they farm billions of microscopic bacteria.",
-          "narration": "Every day, a modern city's wastewater plant cleans millions of gallons of sewage without relying on giant mechanical filters. Instead, engineers farm a living microbial ecosystem called activated sludge. Watch the aeration tank on the left: fine-bubble diffusers pump in dissolved oxygen, fueling emerald floc-forming bacteria that rapidly digest amber organic pollutants.",
-          "params": { "doVal": 2.2, "srtVal": 1.2, "bodIn": 240, "instant": true }
+          "narration": "Every day, a modern city's wastewater plant cleans millions of gallons of sewage without relying on giant mechanical filters. Instead, engineers farm a living microbial ecosystem called activated sludge. Zoom into the aeration tank on the left: fine-bubble diffusers pump in dissolved oxygen, fueling emerald floc-forming bacteria that rapidly digest amber organic pollutants.",
+          "params": { "doVal": 2.2, "srtVal": 1.2, "bodIn": 240, "instant": true },
+          "cues": [
+            { "at": 0.0, "scene": "sim", "camera": "wide", "callout": null },
+            {
+              "at": 0.45,
+              "camera": "aerotank_diffusers",
+              "cam_speed": 2.4,
+              "caption": "Fine-bubble diffusers transfer dissolved oxygen so aerobic flocs convert soluble BOD into dense biomass.",
+              "callout": {
+                "target": "aerotank_diffusers",
+                "title": "AEROBIC BIOREACTOR",
+                "detail": "O₂ + Emerald Flocs rapidly oxidize amber BOD",
+                "color": "#38bdf8"
+              }
+            }
+          ]
         },
         {
           "pill": "PART 2 · GRAVITY SETTLING",
           "sub": "PART 2 · SECONDARY CLARIFIER & RAS LOOP",
           "caption": "Dense biological flocs sink cleanly in the clarifier while the Return Activated Sludge pump recycles them.",
           "narration": "Once the waste is consumed, the mixed liquor flows into the secondary clarifier on the right. Here, gravity does the heavy lifting. Dense, healthy flocs sink cleanly to the bottom sludge blanket, allowing crystal-clear water to overflow the effluent weir while the bottom pump recycles live bacteria back to the front.",
-          "params": { "doVal": 2.3, "srtVal": 1.1, "bodIn": 250 }
+          "params": { "doVal": 2.3, "srtVal": 1.1, "bodIn": 250 },
+          "cues": [
+            { "at": 0.0, "camera": "wide", "callout": null },
+            {
+              "at": 0.28,
+              "camera": "clarifier_bottom",
+              "cam_speed": 2.5,
+              "callout": {
+                "target": "clarifier_bottom",
+                "title": "CLEAN GRAVITY SETTLING",
+                "detail": "Healthy flocs compact cleanly (SVI ~110 mL/g)",
+                "color": "#10b981"
+              }
+            },
+            {
+              "at": 0.65,
+              "camera": "ras_pump",
+              "cam_speed": 2.5,
+              "caption": "Return Activated Sludge (RAS) recycles living microbes continuously to keep biomass concentration high.",
+              "callout": {
+                "target": "ras_pump",
+                "title": "RAS RECYCLE LOOP",
+                "detail": "Maintains MLSS & keeps clarifier blanket shallow",
+                "color": "#10b981"
+              }
+            }
+          ]
         },
         {
           "pill": "PART 3 · FILAMENTOUS BULKING",
           "sub": "PART 3 · FAILURE MODE #1 — LOW DISSOLVED OXYGEN",
           "caption": "When DO drops below 1.0 mg/L, long red filamentous bacteria outcompete dense flocs and push SVI past 250.",
           "narration": "So how does a stable plant suddenly fail overnight? First, look at what happens when blowers throttle down and dissolved oxygen drops to zero point four milligrams per liter. Long, red filamentous bacteria have a higher surface-area-to-volume ratio, so they outcompete healthy flocs for scarce oxygen. Notice the Sludge Volume Index shooting past two hundred: the biomass turns into a fluffy net that refuses to sink.",
-          "params": { "doVal": 0.4, "srtVal": 1.4, "bodIn": 340 }
+          "params": { "doVal": 0.4, "srtVal": 1.4, "bodIn": 340 },
+          "cues": [
+            { "at": 0.0, "camera": "wide", "callout": null },
+            {
+              "at": 0.30,
+              "camera": "aerotank_filaments",
+              "cam_speed": 2.6,
+              "callout": {
+                "target": "aerotank_filaments",
+                "title": "LOW DO STRESS (< 1.0 mg/L)",
+                "detail": "Filamentous strands thrive on scarce oxygen",
+                "color": "#f43f5e"
+              }
+            },
+            {
+              "at": 0.68,
+              "camera": "clarifier_upper",
+              "cam_speed": 2.6,
+              "caption": "SVI surges above 220 mL/g — inter-floc bridging traps water and prevents settling.",
+              "callout": {
+                "target": "clarifier_upper",
+                "title": "FILAMENTOUS BULKING · SVI > 220",
+                "detail": "Fluffy sludge blanket rises toward effluent weir",
+                "color": "#f43f5e"
+              }
+            }
+          ]
         },
         {
           "pill": "PART 4 · RISING SLUDGE (N₂)",
           "sub": "PART 4 · FAILURE MODE #2 — CLARIFIER DENITRIFICATION",
           "caption": "Slow RAS traps sludge for >3 hours — anoxic bacteria convert Nitrate into N₂ gas bubbles that float scum.",
           "narration": "Now watch a completely different failure mode that tricks even experienced operators. Aeration is completely healthy, yet giant brown sludge mats suddenly erupt across the clarifier surface. The culprit is sludge residence time. Because the return pump is running too slowly, settled sludge sits in the dark bottom blanket for nearly four hours. Oxygen runs out, bacteria switch to breathing nitrate, and release microscopic nitrogen gas bubbles that act like tiny balloons lifting sludge straight over the weir.",
-          "params": { "doVal": 2.1, "srtVal": 4.0, "bodIn": 260 }
+          "params": { "doVal": 2.1, "srtVal": 4.0, "bodIn": 260 },
+          "cues": [
+            { "at": 0.0, "camera": "wide", "callout": null },
+            {
+              "at": 0.32,
+              "camera": "ras_pump",
+              "cam_speed": 2.5,
+              "callout": {
+                "target": "ras_pump",
+                "title": "BOTTLENECK: SLOW RAS FLOW",
+                "detail": "Clarifier sludge blanket grows deep & septic",
+                "color": "#f59e0b"
+              }
+            },
+            {
+              "at": 0.56,
+              "camera": "clarifier_bottom",
+              "cam_speed": 2.6,
+              "caption": "Deep anoxic layers reduce Nitrate (NO₃⁻) into microscopic Nitrogen gas (N₂) bubbles.",
+              "callout": {
+                "target": "clarifier_bottom",
+                "title": "ANOXIC DENITRIFICATION (N₂)",
+                "detail": "Gas bubbles attach to flocs like tiny balloons",
+                "color": "#f59e0b"
+              }
+            },
+            {
+              "at": 0.80,
+              "camera": "clarifier_surface",
+              "cam_speed": 2.6,
+              "callout": {
+                "target": "clarifier_surface",
+                "title": "RISING SLUDGE MATS",
+                "detail": "Floating brown clumps escape into discharge",
+                "color": "#f59e0b"
+              }
+            }
+          ]
         },
         {
           "pill": "PART 5 · ORGANIC SHOCK LOAD",
           "sub": "PART 5 · FAILURE MODE #3 — INDUSTRIAL SURGE",
           "caption": "A sudden 620 mg/L industrial BOD surge overwhelms oxygen supply — effluent quality collapses rapidly.",
           "narration": "Finally, imagine an industrial factory illegally dumping concentrated waste into the sewer. Influent BOD spikes above six hundred milligrams per liter. Even with blowers running, the food-to-microorganism ratio surges, unreacted organic matter floods past the bioreactor, and effluent quality collapses.",
-          "params": { "doVal": 1.3, "srtVal": 1.6, "bodIn": 620 }
+          "params": { "doVal": 1.3, "srtVal": 1.6, "bodIn": 620 },
+          "cues": [
+            {
+              "at": 0.0,
+              "camera": "aerotank_influent",
+              "cam_speed": 2.6,
+              "callout": {
+                "target": "aerotank_influent",
+                "title": "INDUSTRIAL BOD SHOCK (620 mg/L)",
+                "detail": "High F/M surge overwhelms oxygen supply",
+                "color": "#f59e0b"
+              }
+            },
+            {
+              "at": 0.55,
+              "camera": "effluent_weir",
+              "cam_speed": 2.6,
+              "caption": "Without an upstream equalization basin, untreated organics break straight through into the receiving river.",
+              "callout": {
+                "target": "effluent_weir",
+                "title": "EFFLUENT COMPLIANCE BREACH",
+                "detail": "Effluent BOD exceeds 30 mg/L permit limit",
+                "color": "#f43f5e"
+              }
+            }
+          ]
         },
         {
-          "pill": "PART 6 · OPERATOR RECOVERY",
-          "sub": "PART 6 · BALANCING DO, RAS & LOAD",
-          "caption": "Speed up RAS return, boost aeration above 2.0 mg/L, and the living ecosystem heals itself.",
-          "narration": "This is why wastewater engineering is closer to managing a fragile rainforest than running a pipe network. Speed up the return sludge pump, restore dissolved oxygen above two milligrams per liter, and within hours the ecosystem rebalances, returning to crystal-clear discharge. Subscribe to WaterTech Explained for more deep engineering simulations.",
-          "params": { "doVal": 2.5, "srtVal": 0.9, "bodIn": 220 }
+          "pill": "PART 6 · FIELD COST REALITY",
+          "sub": "PART 6 · WHY REAL PLANTS BALANCE DO VS. ELECTRICITY",
+          "caption": "In real-world operations, aeration blowers consume 50–65% of the entire facility's electricity bill.",
+          "narration": "So why don't operators just run air blowers at maximum speed all day? Here is the real-world engineering trade-off textbooks rarely emphasize. On a typical one-thousand-cubic-meter plant, blowers already consume fifty to sixty-five percent of the entire electricity bill. Pushing dissolved oxygen from two to three point five milligrams per liter spikes monthly power costs while delivering less than one percent extra removal, and excess turbulence actually shears healthy flocs apart.",
+          "params": { "doVal": 2.2, "srtVal": 1.0, "bodIn": 230 },
+          "cues": [
+            { "at": 0.0, "scene": "cost_reality", "cost_do": 2.0, "camera": "wide", "callout": null },
+            { "at": 0.45, "scene": "cost_reality", "cost_do": 3.6, "caption": "Pushing DO past 2.5 mg/L burns thousands of dollars per month in blower energy and shears biological flocs." },
+            { "at": 0.80, "scene": "cost_reality", "cost_do": 2.0, "caption": "The field sweet spot: hold DO around 1.8–2.2 mg/L with VFD blowers and keep clarifier SRT below 2 hours." }
+          ]
+        },
+        {
+          "pill": "PART 7 · RECOVERY",
+          "sub": "PART 7 · BALANCING THE LIVING ECOSYSTEM",
+          "caption": "Restore balanced DO and RAS control, and the microbial ecosystem heals back to crystal-clear effluent.",
+          "narration": "Managing a wastewater plant is closer to balancing a living rainforest than operating a simple pipe network. Hold dissolved oxygen right in the sweet spot, keep return sludge moving, and the ecosystem rapidly recovers to crystal-clear discharge. Try the interactive simulation link in the description, and subscribe to WaterTech Explained.",
+          "params": { "doVal": 2.3, "srtVal": 0.9, "bodIn": 220 },
+          "cues": [
+            { "at": 0.0, "scene": "sim", "camera": "wide", "callout": null }
+          ]
         }
       ]
     }

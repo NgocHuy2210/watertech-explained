@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Deterministic 60fps HTML5 Simulation -> MP4 Video Renderer (Playwright + edge-tts + FFmpeg).
+"""Deterministic 60fps HTML5 Simulation -> MP4 Video Renderer (Engine v2: Camera Zoom + Cues + Field Cost Scene).
 
-Designed to run headlessly on GitHub Actions (free Ubuntu runner) or any Linux machine:
+Runs headlessly on GitHub Actions (free Ubuntu runner) or any Linux machine:
 - Steps simulation physics deterministically via `window.__SIM__.step(1/fps)` (zero dropped frames!).
+- Executes timed intra-chapter camera zoom, spotlight callout, scene transition, and caption cues.
 - Synthesizes broadcast English narration per chapter via `edge-tts`.
 - Pipes captured frames directly into `ffmpeg` to produce crisp 1080p/720p 60fps H.264 MP4.
 - Optionally delivers the finished MP4 straight to Telegram (`TG_BOT_TOKEN`, `TG_CONTENT_CHAT_ID`).
@@ -80,9 +81,8 @@ def build_audio_track(chapters: list, work_dir: Path, voice: str, rate: str, pad
         raw_mp3 = str(work_dir / f"ch_{idx:02d}_raw.mp3")
         raw_dur = ffprobe_duration(raw_mp3)
         lead = 0.35 if idx == 0 else 0.20
-        tail = 1.0 if idx == len(chapters) - 1 else pad_sec
+        tail = 1.15 if idx == len(chapters) - 1 else pad_sec
         seg_wav = str(work_dir / f"ch_{idx:02d}_seg.wav")
-        # Add clean leading delay + trailing pad
         delay_ms = int(lead * 1000)
         run_cmd(
             [
@@ -169,7 +169,7 @@ def render_video(
         chapter_frames = [max(1, int(round(d * fps))) for d in chapter_durs]
         total_frames = sum(chapter_frames)
         print(
-            f"[RENDER] {sim_html.name} | mode={mode} | {width}x{height} @ {fps}fps | "
+            f"[RENDER v2] {sim_html.name} | mode={mode} | {width}x{height} @ {fps}fps | "
             f"total={total_audio_dur:.2f}s ({total_frames} frames)",
             flush=True,
         )
@@ -236,7 +236,7 @@ def render_video(
                     "  window.__SIM__.setTargetParams(params);"
                     "  window.__SIM__.warmup(warm, dt);"
                     "}",
-                    [ch0["pill"], ch0["sub"], ch0["caption"], ch0["params"], warmup_frames, dt],
+                    [ch0["pill"], ch0["sub"], ch0["caption"], ch0.get("params"), warmup_frames, dt],
                 )
 
                 for ch_idx, (ch, n_frames) in enumerate(zip(chapters, chapter_frames)):
@@ -245,19 +245,37 @@ def render_video(
                         "  window.__SIM__.setChapter(pill, sub, cap);"
                         "  window.__SIM__.setTargetParams(params);"
                         "}",
-                        [ch["pill"], ch["sub"], ch["caption"], ch["params"]],
+                        [ch["pill"], ch["sub"], ch["caption"], ch.get("params")],
                     )
+                    # Build frame-indexed cue schedule for this chapter
+                    cues = sorted(ch.get("cues") or [], key=lambda c: float(c.get("at", 0.0)))
+                    cue_schedule = []
+                    for c in cues:
+                        trigger_frame = min(n_frames - 1, max(0, int(round(float(c.get("at", 0.0)) * n_frames))))
+                        cue_schedule.append((trigger_frame, c))
+                    cue_ptr = 0
+
                     print(
-                        f"[CHAPTER {ch_idx + 1}/{len(chapters)}] {ch['pill']} ({n_frames} frames / {n_frames / fps:.2f}s)",
+                        f"[CHAPTER {ch_idx + 1}/{len(chapters)}] {ch['pill']} "
+                        f"({n_frames} frames / {n_frames / fps:.2f}s, {len(cue_schedule)} cues)",
                         flush=True,
                     )
 
-                    for _ in range(n_frames):
-                        page.evaluate("(dt) => window.__SIM__.step(dt)", dt)
+                    for f_idx in range(n_frames):
+                        while cue_ptr < len(cue_schedule) and cue_schedule[cue_ptr][0] <= f_idx:
+                            cue_obj = cue_schedule[cue_ptr][1]
+                            page.evaluate("(cue) => window.__SIM__.applyCue(cue)", cue_obj)
+                            cue_ptr += 1
+
+                        prog_pct = ((rendered + 1) / total_frames) * 100.0
+                        page.evaluate(
+                            "([dt, pct]) => { window.__SIM__.setProgress(pct); return window.__SIM__.step(dt); }",
+                            [dt, prog_pct],
+                        )
                         jpg_bytes = page.screenshot(type="jpeg", quality=94)
                         ff_proc.stdin.write(jpg_bytes)
                         rendered += 1
-                        if rendered % (fps * 4) == 0 or rendered == total_frames:
+                        if rendered % (fps * 5) == 0 or rendered == total_frames:
                             elapsed = time.time() - t_cap_start
                             speed = rendered / max(0.01, elapsed)
                             pct = rendered / total_frames * 100.0
@@ -307,14 +325,15 @@ def send_telegram_video(mp4_path: Path, width: int, height: int, fps: int, meta:
         )
 
     caption = (
-        f"🎬 <b>VIDEO MÔ PHỎNG RENDER XONG (GITHUB ACTIONS)</b>\n\n"
+        f"🎬 <b>VIDEO MÔ PHỎNG ENGINE v2 RENDER XONG!</b>\n\n"
         f"📌 <b>{meta['title']}</b>\n"
         f"🎞 Chế độ: <code>{meta['mode_label']}</code>\n"
-        f"🖥 Chất lượng: <b>{width}×{height} · {fps}fps</b> (Locked Deterministic)\n"
+        f"🖥 Chất lượng: <b>{width}×{height} · {fps}fps</b> (Camera Zoom + Callout + Field Cost)\n"
         f"⏱ Thời lượng: <b>{meta['duration']:.1f}s</b> · Dung lượng: <b>{meta['size_mb']:.1f} MB</b>\n"
-        f"⚡ Thời gian render: <b>{meta['wall_sec']:.0f}s</b> (0% tải cụm node, 0 laptop!)"
+        f"⚡ Thời gian render: <b>{meta['wall_sec']:.0f}s</b> (GitHub Actions Public · 0đ)"
         f"{run_url}\n\n"
-        f"<i>💡 Mẹo: Forward/gửi lại video kèm caption <code>/yt Tiêu đề video</code> để đăng thẳng lên @WaterTechExplained!</i>"
+        f"🌐 Web tương tác: https://ngochuy2210.github.io/watertech-explained/\n"
+        f"<i>💡 Forward video kèm caption <code>/yt Tiêu đề</code> để đăng thẳng lên @WaterTechExplained!</i>"
     )
 
     url = f"https://api.telegram.org/bot{bot_token}/sendVideo"
@@ -351,7 +370,7 @@ def send_telegram_video(mp4_path: Path, width: int, height: int, fps: int, meta:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Deterministic HTML5 Simulation Video Renderer")
+    parser = argparse.ArgumentParser(description="Deterministic HTML5 Simulation Video Renderer v2")
     parser.add_argument("--storyboard", required=True, help="Path to storyboard JSON")
     parser.add_argument("--mode", default="demo_20s", help="Storyboard mode key")
     parser.add_argument("--out", default="output/sim_video.mp4", help="Output MP4 path")
