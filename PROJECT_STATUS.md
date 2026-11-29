@@ -36,6 +36,7 @@
 | Monolithic MBBR Plant 2D Living CAD v3 | https://ngochuy2210.github.io/watertech-explained/simulations/monolithic_plant_v3.html | `simulations/monolithic_plant_v3.html` |
 | Monolithic MBBR Plant 3D Interactive Cutaway | https://ngochuy2210.github.io/watertech-explained/simulations/monolithic_plant_3d.html | `simulations/monolithic_plant_3d.html` |
 | GitHub Actions 60fps Render Workflow | https://github.com/NgocHuy2210/watertech-explained/actions/workflows/render_sim.yml | `.github/workflows/render_sim.yml` |
+| GitHub Actions Reddit Tracker & Radar Cron | https://github.com/NgocHuy2210/watertech-explained/actions/workflows/reddit_radar.yml | `.github/workflows/reddit_radar.yml` |
 
 ---
 
