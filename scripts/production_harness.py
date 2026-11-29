@@ -335,7 +335,7 @@ def cmd_qa(args):
 def cmd_update(args):
     plan = load_json(PLAN_FILE)
     task = _find_task(plan, args.task_id)
-    if args.status == "published" and task["status"] != "qa_passed" and not args.force:
+    if args.status == "published" and task["status"] not in ("qa_passed", "published") and not args.force:
         raise SystemExit(
             f"BLOCKED: Cannot mark {task['id']} as 'published' before passing QA ('qa_passed'). "
             "Run `production_harness.py qa ... --mark-pass` first (or pass --force for staged/manual items)."

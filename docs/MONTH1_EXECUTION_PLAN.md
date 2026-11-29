@@ -27,7 +27,7 @@
 | ID | Day | Pillar | Deliverable | Platforms | Status |
 | :---: | :---: | :--- | :--- | :--- | :---: |
 | `W1-T1` | Day 1 (Mon) | `short_staged` | Publish Staged Short #13 (MBR vs Conventional Activated Sludge) across 4 Video Platforms | youtube_shorts, instagram_reels, tiktok, facebook_reels | ✅ `published` |
-| `W1-T2` | Day 2 (Tue) | `carousel` | Carousel #01: '5 Hidden Tricks Inside a 500,000L Underground Sewage Plant' (5 Slides PNG + LinkedIn PDF) | linkedin_pdf, instagram_carousel, facebook_vn | 🟢 `qa_passed` |
+| `W1-T2` | Day 2 (Tue) | `carousel` | Carousel #01: '5 Hidden Tricks Inside a 500,000L Underground Sewage Plant' (5 Slides PNG + LinkedIn PDF) | linkedin_pdf, instagram_carousel, facebook_vn | ✅ `published` |
 | `W1-T3` | Day 4 (Thu) | `long_form` | EP #01 Flagship: How a 5-Star Beach Resort Hides a 500,000-Liter Sewage Plant Underground (7.5 min) | youtube_long, github_pages | 🟡 `in_progress` |
 | `W1-T4` | Day 5 (Fri) | `short_derived` | EP #01 Derived Short (short_60s · Kokoro-82M am_michael) linking Related Video -> EP #01 | youtube_shorts, instagram_reels, tiktok, facebook_reels | 🟢 `qa_passed` |
 | `W1-T5` | Day 6 (Sat) | `reddit` | Reddit Organic Post #01: Native 6s Blender v4 X-Ray Wipe + Interactive 2D/3D Underground Plant Web Lab | reddit | ⬜ `planned` |
