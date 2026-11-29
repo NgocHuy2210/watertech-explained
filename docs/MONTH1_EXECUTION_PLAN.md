@@ -29,7 +29,7 @@
 | `W1-T1` | Day 1 (Mon) | `short_staged` | Publish Staged Short #13 (MBR vs Conventional Activated Sludge) across 4 Video Platforms | youtube_shorts, instagram_reels, tiktok, facebook_reels | ✅ `published` |
 | `W1-T2` | Day 2 (Tue) | `carousel` | Carousel #01: '5 Hidden Tricks Inside a 500,000L Underground Sewage Plant' (5 Slides PNG + LinkedIn PDF) | linkedin_pdf, instagram_carousel, facebook_vn | ✅ `published` |
 | `W1-T3` | Day 4 (Thu) | `long_form` | EP #01 Flagship: How a 5-Star Beach Resort Hides a 500,000-Liter Sewage Plant Underground (7.5 min) | youtube_long, github_pages | ✅ `published` |
-| `W1-T4` | Day 5 (Fri) | `short_derived` | EP #01 Derived Short (short_60s · Kokoro-82M am_michael) linking Related Video -> EP #01 | youtube_shorts, instagram_reels, tiktok, facebook_reels | 🟢 `qa_passed` |
+| `W1-T4` | Day 5 (Fri) | `short_derived` | EP #01 Derived Short (short_60s · Kokoro-82M am_michael) linking Related Video -> EP #01 | youtube_shorts, instagram_reels, tiktok, facebook_reels | ✅ `published` |
 | `W1-T5` | Day 6 (Sat) | `reddit` | Reddit Organic Post #01: Native 6s Blender v4 X-Ray Wipe + Interactive 2D/3D Underground Plant Web Lab | reddit | ⬜ `planned` |
 
 ### Week 2 (2026-12-07 -> 2026-12-13) — Launch Textbook Knowledge Engine (Stream B Shorts) + EP #01 Retention Tuning
@@ -39,7 +39,7 @@
 | :---: | :---: | :--- | :--- | :--- | :---: |
 | `W2-T1` | Day 8 (Mon) | `short_staged` | Publish Staged Short #14 (Chlorine vs Ozone vs UV Disinfection) across 4 Video Platforms | youtube_shorts, instagram_reels, tiktok, facebook_reels | ⬜ `planned` |
 | `W2-T2` | Day 10 (Wed) | `short_textbook` | Textbook Short #01 (TB-01): Why Grit Chambers Spin at Exactly 0.3 m/s (Sink Sand, Float Organics) | youtube_shorts, instagram_reels, tiktok, facebook_reels | ⬜ `planned` |
-| `W2-T3` | Day 11 (Thu) | `carousel` | Carousel #02 (TB-10): 'The 10% Oxygen Tax — Why Blowers Eat 60% of Wastewater Power Bills' | linkedin_pdf, instagram_carousel, facebook_vn | ⬜ `planned` |
+| `W2-T3` | Day 11 (Thu) | `carousel` | Carousel #02 (TB-10): 'The 10% Oxygen Tax — Why Blowers Eat 60% of Wastewater Power Bills' | linkedin_pdf, instagram_carousel, facebook_vn | 🟢 `qa_passed` |
 | `W2-T4` | Day 13 (Sat) | `short_derived` | EP #01 Derived Short 1B: Why Underground Sewage Tanks NEVER Overflow Over the Top Wall (-3.0m Slots) | youtube_shorts, instagram_reels, tiktok, facebook_reels | ⬜ `planned` |
 | `W2-T5` | Day 14 (Sun) | `kpi_gate` | EP #01 7-Day Retention & CTR Review (A/B Thumbnail & Title Check) | youtube_studio, ops_dashboard | ⬜ `planned` |
 
