@@ -51,17 +51,20 @@ async def synth_chapter_tts(text: str, out_mp3: str, voice: str, rate: str) -> N
     import edge_tts
 
     last_err = None
-    for attempt in range(1, 4):
+    for attempt in range(1, 7):
         try:
-            comm = edge_tts.Communicate(text=text, voice=voice, rate=rate)
+            kwargs = {"text": text, "voice": voice}
+            if rate and rate != "+0%":
+                kwargs["rate"] = rate
+            comm = edge_tts.Communicate(**kwargs)
             await comm.save(out_mp3)
             if os.path.isfile(out_mp3) and os.path.getsize(out_mp3) > 1000:
                 return
         except Exception as exc:
             last_err = exc
-            print(f"[TTS] Attempt {attempt} failed: {exc}", file=sys.stderr, flush=True)
+            print(f"[TTS] Attempt {attempt}/6 failed: {exc}", file=sys.stderr, flush=True)
             await asyncio.sleep(1.5 * attempt)
-    raise RuntimeError(f"edge-tts failed after 3 attempts: {last_err}")
+    raise RuntimeError(f"edge-tts failed after 6 attempts: {last_err}")
 
 
 def build_audio_track(
