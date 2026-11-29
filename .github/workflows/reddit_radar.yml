@@ -1,9 +1,8 @@
 name: Reddit WaterTech Tracker & Topic Radar
 
 on:
-  schedule:
-    # Daily at 21:05 GMT+7 (14:05 UTC) — right alongside Node 5's 21:00 growth digest
-    - cron: "5 14 * * *"
+  # Disabled daily cron: Reddit closed self-service OAuth app creation (Responsible Builder Policy, late 2025/2026).
+  # Re-enable schedule only if approved REDDIT_CLIENT_ID + REDDIT_CLIENT_SECRET are added to Actions Secrets.
   workflow_dispatch:
     inputs:
       reddit_username:
