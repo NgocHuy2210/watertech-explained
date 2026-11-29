@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aerated Grit Chamber 0.3 m/s Vortex Simulator — WaterTech Explained</title>
+<style>
+  :root {
+    --bg: #050d17;
+    --panel: rgba(9, 24, 42, 0.92);
+    --border: #1d4368;
+    --cyan: #38bdf8;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    overflow: hidden;
+  }
+  canvas#sim {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  /* Broadcast HUD Overlay */
+  .hud-top {
+    position: fixed;
+    top: 20px; left: 24px; right: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+    z-index: 10;
+  }
+  .brand-pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-weight: 800; font-size: 16px; letter-spacing: 0.4px;
+    color: var(--cyan);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+  }
+  .brand-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 12px var(--green);
+  }
+  .chap-pill {
+    background: rgba(14, 42, 68, 0.92);
+    border: 1px solid var(--cyan);
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-weight: 900; font-size: 15px; letter-spacing: 0.8px;
+    color: #e0f2fe;
+    text-transform: uppercase;
+  }
+  .hud-bottom {
+    position: fixed;
+    left: 24px; right: 24px; bottom: 26px;
+    display: flex; flex-direction: column; gap: 12px;
+    pointer-events: none;
+    z-index: 10;
+  }
+  .caption-card {
+    background: rgba(6, 17, 30, 0.90);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--cyan);
+    border-radius: 14px;
+    padding: 16px 22px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.55);
+  }
+  .caption-sub {
+    font-size: 14px; font-weight: 900; letter-spacing: 0.9px;
+    color: var(--amber); text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .caption-main {
+    font-size: 22px; font-weight: 700; line-height: 1.35;
+    color: #f8fafc;
+  }
+  .prog-track {
+    width: 100%; height: 6px; border-radius: 999px;
+    background: rgba(148, 163, 184, 0.22);
+    overflow: hidden;
+  }
+  .prog-fill {
+    width: 0%; height: 100%;
+    background: linear-gradient(90deg, var(--cyan), var(--green));
+  }
+  /* Interactive Controls (hidden in ?capture=1) */
+  .controls {
+    position: fixed;
+    left: 24px; right: 24px; bottom: 138px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 18px;
+    z-index: 20;
+    pointer-events: auto;
+  }
+  body.capture-mode .controls { display: none !important; }
+  .controls label { font-size: 14px; font-weight: 700; color: var(--muted); }
+  .controls input[type=range] { flex: 1; min-width: 160px; accent-color: var(--cyan); }
+  .btn {
+    background: #0f2942; color: #e2e8f0;
+    border: 1px solid #2b547e; border-radius: 8px;
+    padding: 7px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .btn:hover { border-color: var(--cyan); color: #fff; }
+  .btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+
+  /* Portrait (1080x1920 Shorts/Reels) responsive typography */
+  @media (max-aspect-ratio: 3/4) {
+    .hud-top { top: 48px; left: 36px; right: 36px; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .brand-pill { font-size: 22px; padding: 12px 22px; }
+    .chap-pill { font-size: 20px; padding: 10px 20px; }
+    .hud-bottom { bottom: 64px; left: 36px; right: 36px; }
+    .caption-card { padding: 24px 28px; border-left-width: 7px; }
+    .caption-sub { font-size: 20px; margin-bottom: 10px; }
+    .caption-main { font-size: 32px; line-height: 1.32; }
+    .controls { bottom: 260px; left: 36px; right: 36px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="sim"></canvas>
+
+<div class="hud-top">
+  <div class="brand-pill"><span class="brand-dot"></span>@WATERTECHEXPLAINED</div>
+  <div class="chap-pill" id="capPill">AERATED GRIT CHAMBER · 0.30 m/s</div>
+</div>
+
+<div class="controls" id="controls">
+  <label for="velSlider">Helical Roll Velocity: <strong id="velVal" style="color:#38bdf8">0.30 m/s</strong></label>
+  <input id="velSlider" type="range" min="0.08" max="0.65" step="0.01" value="0.30" />
+  <button class="btn" data-v="0.11">0.11 m/s Too Slow</button>
+  <button class="btn active" data-v="0.30">0.30 m/s Sweet Spot</button>
+  <button class="btn" data-v="0.58">0.58 m/s Too Fast</button>
+</div>
+
+<div class="hud-bottom">
+  <div class="caption-card">
+    <div class="caption-sub" id="capSub">CROSS-SECTION A–A · HELICAL VORTEX SEPARATION</div>
+    <div class="caption-main" id="capMain">At 0.30 m/s roll velocity, heavy quartz sand sinks into the bottom grit hopper while lighter organic flocs stay suspended.</div>
+  </div>
+  <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+</div>
+
+<script>
+(() => {
+  const CAPTURE = new URLSearchParams(window.location.search).get("capture") === "1";
+  if (CAPTURE) document.body.classList.add("capture-mode");
+
+  const canvas = document.getElementById("sim");
+  const ctx = canvas.getContext("2d");
+  const capPill = document.getElementById("capPill");
+  const capSub = document.getElementById("capSub");
+  const capMain = document.getElementById("capMain");
+  const progFill = document.getElementById("progFill");
+  const velSlider = document.getElementById("velSlider");
+  const velVal = document.getElementById("velVal");
+
+  // Deterministic PRNG for reproducible 60fps renders
+  let seed = 42031;
+  function rand() {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
+
+  const state = {
+    v: 0.30,          // current helical roll velocity (m/s)
+    targetV: 0.30,    // target velocity for smooth transitions
+    tick: 0,
+    time: 0,
+    highlight: "all", // all | diffuser | hopper | organics | pump
+    sandCaptured: 0,
+    sandEscaped: 0,
+    orgCaptured: 0,
+    orgPassed: 0,
+  };
+
+  // Particle populations in normalized tank coordinates [0..1, 0..1]
+  // x: 0 = left diffuser wall, 1 = right baffle/outlet side
+  // y: 0 = water surface, 1 = bottom grit hopper
+  const sands = [];
+  const organics = [];
+  const bubbles = [];
+
+  function spawnSand(randomY = false) {
+    return {
+      x: 0.14 + rand() * 0.72,
+      y: randomY ? (0.10 + rand() * 0.80) : (0.06 + rand() * 0.18),
+      r: 3.4 + rand() * 2.4,
+      settled: false,
+      settleTimer: 0,
+    };
+  }
+  function spawnOrganic(randomY = false) {
+    return {
+      x: 0.12 + rand() * 0.76,
+      y: randomY ? (0.08 + rand() * 0.78) : (0.06 + rand() * 0.25),
+      r: 5.5 + rand() * 4.0,
+      wobble: rand() * Math.PI * 2,
+      settled: false,
+      settleTimer: 0,
+    };
+  }
+  function spawnBubble(randomY = false) {
+    return {
+      x: 0.05 + rand() * 0.12,
+      y: randomY ? (0.08 + rand() * 0.70) : (0.72 + rand() * 0.06),
+      r: 2.5 + rand() * 4.5,
+      speed: 0.28 + rand() * 0.25,
+    };
+  }
+
+  for (let i = 0; i < 68; i++) sands.push(spawnSand(true));
+  for (let i = 0; i < 72; i++) organics.push(spawnOrganic(true));
+  for (let i = 0; i < 55; i++) bubbles.push(spawnBubble(true));
+
+  function resize() {
+    const dpr = CAPTURE ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(320, Math.floor(window.innerWidth * dpr));
+    canvas.height = Math.max(320, Math.floor(window.innerHeight * dpr));
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  function getRegime(v) {
+    if (v < 0.20) {
+      return {
+        label: "TOO SLOW · SEPTIC ORGANIC SETTLING!",
+        short: "TOO SLOW",
+        color: "#ef4444",
+        sandCap: Math.round(97 - Math.max(0, 0.12 - v) * 40),
+        orgPass: Math.round(28 + (v / 0.20) * 32),
+        airRate: (v * 14).toFixed(1),
+      };
+    }
+    if (v <= 0.35) {
+      return {
+        label: "SWEET SPOT · CLEAN SAND SEPARATION",
+        short: "OPTIMAL 0.30 m/s",
+        color: "#10b981",
+        sandCap: Math.round(95 - Math.abs(v - 0.30) * 60),
+        orgPass: Math.round(94 - Math.abs(v - 0.30) * 40),
+        airRate: (3.0 + (v - 0.20) * 28).toFixed(1),
+      };
+    }
+    return {
+      label: "TOO FAST · SAND WASHOUT SHREDS PUMPS!",
+      short: "TOO FAST",
+      color: "#f59e0b",
+      sandCap: Math.max(18, Math.round(88 - (v - 0.35) * 240)),
+      orgPass: 98,
+      airRate: (7.5 + (v - 0.35) * 30).toFixed(1),
+    };
+  }
+
+  // Clockwise helical roll field: rises on left (air curtain), moves right at top, sinks on right, sweeps left at bottom
+  function vortexField(x, y, v) {
+    const cx = 0.50, cy = 0.45;
+    const dx = x - cx;
+    const dy = y - cy;
+    // Clockwise tangential flow in screen coords (x right, y down)
+    let vx = -dy * 2.15 * v;
+    let vy = dx * 1.95 * v;
+    // Extra upward plume along left diffuser wall
+    if (x < 0.24 && y < 0.80) {
+      vy -= (0.24 - x) * 4.5 * v;
+    }
+    return { vx, vy };
+  }
+
+  function step(dt = 1 / 60) {
+    state.tick++;
+    state.time += dt;
+    state.v += (state.targetV - state.v) * Math.min(1, dt * 4.5);
+
+    const v = state.v;
+    // Update rising air bubbles on left diffuser header
+    for (const b of bubbles) {
+      b.y -= b.speed * (0.45 + v * 2.6) * dt;
+      b.x += Math.sin(state.time * 5 + b.y * 20) * 0.015 * dt + 0.05 * v * dt;
+      if (b.y < 0.04) {
+        b.y = 0.74 + rand() * 0.04;
+        b.x = 0.05 + rand() * 0.11;
+      }
+    }
+
+    // Update heavy quartz sand grains (high settling velocity ~0.33 norm/s)
+    const sandSink = 0.29;
+    for (const p of sands) {
+      if (p.settled) {
+        p.settleTimer += dt;
+        // Scour out of hopper if velocity is too fast!
+        if (v > 0.42 && rand() < dt * 2.5) {
+          p.settled = false;
+          p.y = 0.82;
+        } else if (p.settleTimer > 3.2) {
+          Object.assign(p, spawnSand(false));
+        }
+        continue;
+      }
+      const f = vortexField(p.x, p.y, v);
+      // Lift force proportional to v^1.6
+      const lift = Math.pow(v / 0.30, 1.55) * 0.14;
+      p.x += (f.vx + (v > 0.40 ? 0.18 * v : 0)) * dt;
+      p.y += (f.vy + sandSink - lift) * dt;
+
+      // Bottom hopper capture zone (x in 0.14..0.52, y > 0.87)
+      if (p.y > 0.87) {
+        if (v <= 0.38) {
+          p.y = 0.89 + rand() * 0.06;
+          p.x = Math.max(0.14, Math.min(0.46, p.x * 0.7 + 0.24 * 0.3));
+          p.settled = true;
+          p.settleTimer = 0;
+        } else {
+          // Resuspended & swept toward outlet!
+          p.y = 0.84;
+          p.x += 0.35 * dt;
+        }
+      }
+      if (p.x > 0.96 || p.x < 0.04 || p.y < 0.04) {
+        Object.assign(p, spawnSand(false));
+      }
+    }
+
+    // Update light organic flocs (very low settling velocity ~0.09 norm/s)
+    const orgSink = 0.085;
+    for (const p of organics) {
+      p.wobble += dt * 3.5;
+      if (p.settled) {
+        p.settleTimer += dt;
+        if (v >= 0.22) {
+          p.settled = false;
+          p.y = 0.80;
+        } else if (p.settleTimer > 4.0) {
+          Object.assign(p, spawnOrganic(false));
+        }
+        continue;
+      }
+      const f = vortexField(p.x, p.y, v);
+      const lift = Math.pow(v / 0.20, 1.25) * 0.095;
+      p.x += (f.vx + Math.cos(p.wobble) * 0.02) * dt;
+      p.y += (f.vy + orgSink - lift + Math.sin(p.wobble) * 0.015) * dt;
+
+      if (p.y > 0.86) {
+        if (v < 0.19) {
+          p.y = 0.88 + rand() * 0.07;
+          p.x = Math.max(0.14, Math.min(0.46, p.x * 0.75 + 0.26 * 0.25));
+          p.settled = true;
+          p.settleTimer = 0;
+        } else {
+          p.y = 0.83;
+        }
+      }
+      if (p.x < 0.05) p.x = 0.06;
+      if (p.x > 0.95) {
+        Object.assign(p, spawnOrganic(false));
+      }
+      if (p.y < 0.05) p.y = 0.06;
+    }
+  }
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, r);
+  }
+
+  function draw() {
+    const W = canvas.width;
+    const H = canvas.height;
+    const portrait = H > W;
+    const reg = getRegime(state.v);
+
+    // Background blueprint grid
+    ctx.fillStyle = "#050d17";
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = "rgba(56, 189, 248, 0.055)";
+    ctx.lineWidth = 1;
+    const gStep = portrait ? 48 : 40;
+    for (let x = 0; x < W; x += gStep) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+    }
+    for (let y = 0; y < H; y += gStep) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+
+    // Layout geometry for Portrait (1080x1920) vs Landscape (1920x1080)
+    const padX = portrait ? 54 : 80;
+    const titleY = portrait ? 228 : 108;
+    const kpiY = portrait ? 326 : 145;
+    const kpiH = portrait ? 120 : 92;
+
+    // Big Engineering Title
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#f8fafc";
+    ctx.font = `900 ${portrait ? 48 : 34}px Inter, Segoe UI, sans-serif`;
+    ctx.fillText(portrait ? "Why Grit Chambers Spin" : "Aerated Grit Chamber · The 0.30 m/s Separation Window", padX, titleY);
+    if (portrait) {
+      ctx.fillStyle = reg.color;
+      ctx.fillText("at Exactly 0.30 m/s", padX, titleY + 56);
+    }
+
+    // 3 Telemetry Cards
+    const gap = portrait ? 18 : 20;
+    const cardW = (W - padX * 2 - gap * 2) / 3;
+    const cards = [
+      { label: "ROLL VELOCITY", val: `${state.v.toFixed(2)} m/s`, color: reg.color },
+      { label: "SAND CAPTURED", val: `${reg.sandCap}%`, color: reg.sandCap >= 85 ? "#10b981" : "#f59e0b" },
+      { label: "ORGANICS KEPT IN FLOW", val: `${reg.orgPass}%`, color: reg.orgPass >= 85 ? "#38bdf8" : "#ef4444" },
+    ];
+    cards.forEach((c, i) => {
+      const cx = padX + i * (cardW + gap);
+      ctx.fillStyle = "rgba(10, 26, 44, 0.92)";
+      ctx.strokeStyle = i === 0 ? reg.color : "#1e4466";
+      ctx.lineWidth = i === 0 ? 3 : 2;
+      roundRect(cx, kpiY, cardW, kpiH, 16);
+      ctx.fill(); ctx.stroke();
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = c.color;
+      ctx.font = `900 ${portrait ? 44 : 34}px Inter, Segoe UI, sans-serif`;
+      ctx.fillText(c.val, cx + cardW / 2, kpiY + (portrait ? 60 : 48));
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = `800 ${portrait ? 17 : 13}px Inter, Segoe UI, sans-serif`;
+      ctx.fillText(c.label, cx + cardW / 2, kpiY + (portrait ? 96 : 76));
+    });
+
+    // Status Banner right above Tank
+    const statusY = kpiY + kpiH + (portrait ? 20 : 18);
+    const statusH = portrait ? 52 : 40;
+    ctx.fillStyle = "rgba(9, 25, 43, 0.94)";
+    ctx.strokeStyle = reg.color;
+    ctx.lineWidth = 2.5;
+    roundRect(padX, statusY, W - padX * 2, statusH, 12);
+    ctx.fill(); ctx.stroke();
+    ctx.textAlign = "center";
+    ctx.fillStyle = reg.color;
+    ctx.font = `900 ${portrait ? 23 : 18}px Inter, Segoe UI, sans-serif`;
+    ctx.fillText(reg.label, W / 2, statusY + (portrait ? 34 : 26));
+
+    // Main Tank Cross-Section Box
+    const tankTop = statusY + statusH + (portrait ? 26 : 24);
+    const tankBottom = H - (portrait ? (CAPTURE ? 470 : 530) : (CAPTURE ? 205 : 265));
+    const tankH = Math.max(300, tankBottom - tankTop);
+    const tankLeft = padX + (portrait ? 16 : 60);
+    const tankRight = W - padX - (portrait ? 16 : 60);
+    const tankW = tankRight - tankLeft;
+
+    // Concrete Outer Wall & Sloped Hopper Geometry
+    const hopperLeft = tankLeft + tankW * 0.08;
+    const hopperRight = tankLeft + tankW * 0.44;
+    const hopperShelfY = tankTop + tankH * 0.78;
+    const hopperFloorY = tankTop + tankH * 0.97;
+
+    // Water fill gradient
+    const wGrad = ctx.createLinearGradient(0, tankTop, 0, hopperFloorY);
+    wGrad.addColorStop(0, "rgba(14, 74, 118, 0.78)");
+    wGrad.addColorStop(0.75, "rgba(8, 37, 64, 0.90)");
+    wGrad.addColorStop(1, state.v < 0.19 ? "rgba(69, 26, 3, 0.95)" : "rgba(7, 25, 44, 0.96)");
+
+    ctx.beginPath();
+    ctx.moveTo(tankLeft, tankTop + 26);
+    ctx.lineTo(tankRight, tankTop + 26);
+    ctx.lineTo(tankRight, hopperShelfY - 12);
+    ctx.lineTo(hopperRight, hopperFloorY);
+    ctx.lineTo(hopperLeft, hopperFloorY);
+    ctx.lineTo(tankLeft, hopperShelfY);
+    ctx.closePath();
+    ctx.fillStyle = wGrad;
+    ctx.fill();
+
+    // Animated Water Surface Wave
+    ctx.strokeStyle = "#38bdf8";
+    ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    for (let x = tankLeft; x <= tankRight; x += 12) {
+      const wave = Math.sin(x * 0.025 + state.time * (3 + state.v * 10)) * (2.5 + state.v * 7);
+      if (x === tankLeft) ctx.moveTo(x, tankTop + 26 + wave);
+      else ctx.lineTo(x, tankTop + 26 + wave);
+    }
+    ctx.stroke();
+
+    // Vortex Streamline Rings (Helical Roll Indicator)
+    const vcx = tankLeft + tankW * 0.50;
+    const vcy = tankTop + tankH * 0.43;
+    const vrx = tankW * 0.34;
+    const vry = tankH * 0.27;
+    ctx.save();
+    ctx.strokeStyle = reg.color;
+    ctx.globalAlpha = 0.34;
+    ctx.lineWidth = portrait ? 5 : 4;
+    ctx.setLineDash([18, 14]);
+    ctx.lineDashOffset = -state.time * (80 + state.v * 420);
+    ctx.beginPath();
+    ctx.ellipse(vcx, vcy, vrx, vry, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.ellipse(vcx, vcy, vrx * 0.62, vry * 0.60, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+
+    // Submerged Coarse-Bubble Air Header on Left Wall
+    const diffX = tankLeft + tankW * 0.08;
+    const diffY = tankTop + tankH * 0.72;
+    ctx.strokeStyle = "#94a3b8";
+    ctx.lineWidth = 8;
+    ctx.beginPath();
+    ctx.moveTo(tankLeft + 26, tankTop - 8);
+    ctx.lineTo(tankLeft + 26, diffY);
+    ctx.lineTo(diffX + 26, diffY);
+    ctx.stroke();
+    ctx.fillStyle = "#38bdf8";
+    roundRect(diffX - 6, diffY - 12, 46, 24, 6);
+    ctx.fill();
+
+    // Rising Air Bubbles
+    for (const b of bubbles) {
+      const bx = tankLeft + b.x * tankW;
+      const by = tankTop + 26 + b.y * (tankH - 36);
+      ctx.beginPath();
+      ctx.arc(bx, by, b.r * (portrait ? 1.25 : 1), 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(186, 230, 253, 0.72)";
+      ctx.fill();
+    }
+
+    // Light Organic Flocs (Emerald / Brownish soft blobs)
+    for (const p of organics) {
+      const px = tankLeft + p.x * tankW;
+      const py = tankTop + 26 + p.y * (tankH - 36);
+      ctx.beginPath();
+      ctx.arc(px, py, p.r * (portrait ? 1.3 : 1.05), 0, Math.PI * 2);
+      ctx.fillStyle = p.settled ? "#a855f7" : "rgba(52, 211, 153, 0.85)";
+      ctx.fill();
+      ctx.strokeStyle = p.settled ? "#ef4444" : "#065f46";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+
+    // Heavy Quartz Sand / Grit Grains (Bright Golden-Amber Triangles/Circles)
+    for (const p of sands) {
+      const px = tankLeft + p.x * tankW;
+      const py = tankTop + 26 + p.y * (tankH - 36);
+      const pr = p.r * (portrait ? 1.35 : 1.1);
+      ctx.fillStyle = "#fbbf24";
+      ctx.beginPath();
+      ctx.moveTo(px, py - pr);
+      ctx.lineTo(px + pr, py + pr * 0.8);
+      ctx.lineTo(px - pr, py + pr * 0.8);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // Center Vortex Velocity Callout Badge (drawn ON TOP of particles for crystal-clear readability)
+    ctx.fillStyle = "rgba(5, 13, 23, 0.92)";
+    ctx.strokeStyle = reg.color;
+    ctx.lineWidth = 3;
+    const bw = portrait ? 255 : 210, bh = portrait ? 86 : 68;
+    roundRect(vcx - bw / 2, vcy - bh / 2, bw, bh, 14);
+    ctx.fill(); ctx.stroke();
+    ctx.textAlign = "center";
+    ctx.fillStyle = reg.color;
+    ctx.font = `900 ${portrait ? 34 : 26}px Inter, Segoe UI, sans-serif`;
+    ctx.fillText(`v = ${state.v.toFixed(2)} m/s`, vcx, vcy + (portrait ? 4 : 2));
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = `700 ${portrait ? 17 : 13}px Inter, Segoe UI, sans-serif`;
+    ctx.fillText(`Air: ${reg.airRate} m³/m²·h`, vcx, vcy + (portrait ? 30 : 23));
+
+    // Concrete Wall Outline
+    ctx.strokeStyle = "#64748b";
+    ctx.lineWidth = portrait ? 10 : 8;
+    ctx.beginPath();
+    ctx.moveTo(tankLeft, tankTop);
+    ctx.lineTo(tankLeft, hopperShelfY);
+    ctx.lineTo(hopperLeft, hopperFloorY);
+    ctx.lineTo(hopperRight, hopperFloorY);
+    ctx.lineTo(tankRight, hopperShelfY - 12);
+    ctx.lineTo(tankRight, tankTop);
+    ctx.stroke();
+
+    // Engineering Annotations
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#7dd3fc";
+    ctx.font = `800 ${portrait ? 20 : 15}px Inter, Segoe UI, sans-serif`;
+    ctx.fillText("AIR HEADER (3–8 m³/m²·h)", tankLeft + 46, tankTop + 14);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fbbf24";
+    ctx.font = `900 ${portrait ? 22 : 16}px Inter, Segoe UI, sans-serif`;
+    ctx.fillText("GRIT HOPPER (SAND ρ=2.65)", (hopperLeft + hopperRight) / 2, hopperFloorY + (portrait ? 34 : 26));
+
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#34d399";
+    ctx.font = `800 ${portrait ? 20 : 15}px Inter, Segoe UI, sans-serif`;
+    ctx.fillText("OUTLET → PRIMARY CLARIFIER (ORGANICS ρ≈1.03)", tankRight - 8, tankTop + 14);
+
+    // Legend Row below hopper
+    const legY = hopperFloorY + (portrait ? 78 : 54);
+    ctx.textAlign = "left";
+    ctx.font = `800 ${portrait ? 20 : 14}px Inter, Segoe UI, sans-serif`;
+    const lx1 = tankLeft + 10;
+    ctx.fillStyle = "#fbbf24";
+    ctx.fillText("▲ Heavy Sand / Grit (Sinks)", lx1, legY);
+    ctx.fillStyle = "#34d399";
+    ctx.fillText("● Organic Flocs (Stay Suspended)", lx1 + (portrait ? 360 : 300), legY);
+    if (!portrait) {
+      ctx.fillStyle = "#94a3b8";
+      ctx.fillText("B:H Ratio = 1:1 – 1.5:1 · Forward Velocity 0.08–0.12 m/s", lx1 + 620, legY);
+    }
+
+    // Velocity Sweet-Spot Gauge Bar
+    const gaugeY = legY + (portrait ? 34 : 22);
+    const gaugeW = tankW;
+    const gaugeH = portrait ? 24 : 18;
+    // Zones: 0.08..0.20 Red | 0.20..0.35 Green | 0.35..0.65 Amber
+    const norm = (val) => Math.max(0, Math.min(1, (val - 0.08) / (0.65 - 0.08)));
+    const z1 = norm(0.20) * gaugeW;
+    const z2 = norm(0.35) * gaugeW;
+
+    ctx.fillStyle = "rgba(239, 68, 68, 0.45)";
+    roundRect(tankLeft, gaugeY, z1, gaugeH, [9, 0, 0, 9]); ctx.fill();
+    ctx.fillStyle = "rgba(16, 185, 129, 0.65)";
+    ctx.fillRect(tankLeft + z1, gaugeY, z2 - z1, gaugeH);
+    ctx.fillStyle = "rgba(245, 158, 11, 0.45)";
+    roundRect(tankLeft + z2, gaugeY, gaugeW - z2, gaugeH, [0, 9, 9, 0]); ctx.fill();
+
+    // Pointer needle
+    const px = tankLeft + norm(state.v) * gaugeW;
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(px - 4, gaugeY - 7, 8, gaugeH + 14);
+  }
+
+  function applyStateObj(obj) {
+    if (!obj) return;
+    if (typeof obj.velocity === "number") {
+      state.targetV = obj.velocity;
+      if (obj.instant) state.v = obj.velocity;
+      if (velSlider) velSlider.value = String(obj.velocity);
+      if (velVal) velVal.textContent = `${obj.velocity.toFixed(2)} m/s`;
+    }
+    if (obj.highlight) state.highlight = obj.highlight;
+    if (obj.pill && capPill) capPill.textContent = obj.pill;
+    if (obj.sub && capSub) capSub.textContent = obj.sub;
+    if (obj.caption && capMain) capMain.textContent = obj.caption;
+  }
+
+  // Interactive Controls
+  if (velSlider) {
+    velSlider.addEventListener("input", () => {
+      const v = parseFloat(velSlider.value);
+      state.targetV = v;
+      velVal.textContent = `${v.toFixed(2)} m/s`;
+    });
+  }
+  document.querySelectorAll(".btn[data-v]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".btn[data-v]").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      applyStateObj({ velocity: parseFloat(btn.dataset.v) });
+    });
+  });
+
+  // Deterministic Capture API for GitHub Actions & Local Renderer
+  window.__SIM__ = {
+    resize() { resize(); draw(); },
+    setTargetParams(params) { applyStateObj(params); },
+    applyCue(cue) { applyStateObj(cue); },
+    setProgress(pct) {
+      if (progFill) progFill.style.width = `${Math.max(0, Math.min(100, Number(pct) || 0)).toFixed(2)}%`;
+    },
+    setChapter(pill, sub, text) {
+      if (pill && capPill) capPill.textContent = pill;
+      if (sub && capSub) capSub.textContent = sub;
+      if (text && capMain) capMain.textContent = text;
+    },
+    warmup(frames, dt = 1 / 60) {
+      for (let i = 0; i < frames; i++) step(dt);
+      draw();
+    },
+    step(dt = 1 / 60) {
+      step(dt);
+      draw();
+      return { tick: state.tick, velocity: state.v };
+    },
+  };
+
+  draw();
+  if (!CAPTURE) {
+    let lastT = performance.now();
+    function loop(now) {
+      const dt = Math.min(0.05, Math.max(0.005, (now - lastT) / 1000));
+      lastT = now;
+      step(dt);
+      draw();
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>
