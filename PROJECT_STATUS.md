@@ -1,6 +1,6 @@
 # PROJECT_STATUS.md — Live Session Handoff Ledger (`watertech-explained`)
 
-> **Last Updated:** 2026-11-28 (UTC)
+> **Last Updated:** 2026-11-29 (UTC)
 > **Active Branch:** `main`
 > **Live Site (GitHub Pages):** https://ngochuy2210.github.io/watertech-explained/
 > **YouTube Channel:** [@WaterTechExplained](https://www.youtube.com/@WaterTechExplained)
@@ -22,8 +22,8 @@
   - Distribution locked: **5 automated channels live on `node5`** (YouTube `@WaterTechExplained`, Facebook Page VN, Instagram `@huycan2210`, LinkedIn `Nguyen Huy` + Company Page `WaterTech Explained`, TikTok) + **Reddit Organic Playbook**.
   - Long-Form & Shorts Voice locked: **`Kokoro-82M`** (`am_michael`, Apache 2.0, \$0/mo) — **verified live on GitHub Actions Run `#46200147287` (`ep01_underground_resort_plant` `short_60s`, 1080p 60fps delivered to Telegram in `4m 41s`)**.
   - **Digitized Textbook Knowledge Bank (20 Verified Cards):** [`production/textbook_topic_bank.json`](production/textbook_topic_bank.json) synthesized from 6 core OCR `.zip` books (*Trịnh Xuân Lai*, *Nguyễn Văn Phước*, *Lê Văn Cát*, *Nguyễn Việt Anh*, *Trần Hiếu Nhuệ*, *Bảng Tính Thủy Lực*) — 100% original synthesis, zero copyrighted figures/verbatim copies.
-  - **Dedicated Quality & Schedule Harness:** [`scripts/production_harness.py`](scripts/production_harness.py) + [`production/month1_plan.json`](production/month1_plan.json) (20 scheduled tasks across Weeks 1–4; `W1-T4` already `qa_passed`, `W1-T3` EP #01 `in_progress`).
-  - **EP #01 Production Package:** [`episodes/ep01_underground_resort_plant/SCRIPT_AND_PRODUCTION.md`](episodes/ep01_underground_resort_plant/SCRIPT_AND_PRODUCTION.md), [`storyboards/ep01_underground_resort_plant.json`](storyboards/ep01_underground_resort_plant.json), `simulations/monolithic_plant_v3.html` `applyCue` API, and `scripts/assemble_ep01_master.py`.
+  - **Dedicated Quality & Schedule Harness:** [`scripts/production_harness.py`](scripts/production_harness.py) + [`production/month1_plan.json`](production/month1_plan.json) (20 scheduled tasks across Weeks 1–4; **`W1-T1`, `W1-T2`, `W1-T3` PUBLISHED ✅**; `W1-T4` already `qa_passed` and ready for Telegram `/auto run W1-T4`).
+  - **EP #01 Flagship Published Live (`W1-T3` ✅):** https://www.youtube.com/watch?v=yQblz-zcCks (`1920×1080 @ 60fps`, `8m 47.5s`, `230.3 MB`, Kokoro-82M `am_michael` `-16.1 LUFS`, Blender v4 GPU Hook + Engine v3 Living CAD + Blender v4 Outro, `4/4 QA PASS`). Source bible: [`episodes/ep01_underground_resort_plant/SCRIPT_AND_PRODUCTION.md`](episodes/ep01_underground_resort_plant/SCRIPT_AND_PRODUCTION.md).
 
 ---
 
@@ -35,6 +35,7 @@
 | Activated Sludge Sim v2 (Zoom + Cost Curve) | https://ngochuy2210.github.io/watertech-explained/simulations/aerotank_ecosystem.html | `simulations/aerotank_ecosystem.html` |
 | Monolithic MBBR Plant 2D Living CAD v3 | https://ngochuy2210.github.io/watertech-explained/simulations/monolithic_plant_v3.html | `simulations/monolithic_plant_v3.html` |
 | Monolithic MBBR Plant 3D Interactive Cutaway | https://ngochuy2210.github.io/watertech-explained/simulations/monolithic_plant_3d.html | `simulations/monolithic_plant_3d.html` |
+| EP #01 Flagship Long-Form (1080p 60fps) | https://www.youtube.com/watch?v=yQblz-zcCks | `episodes/ep01_underground_resort_plant/SCRIPT_AND_PRODUCTION.md` |
 | GitHub Actions 60fps Render Workflow | https://github.com/NgocHuy2210/watertech-explained/actions/workflows/render_sim.yml | `.github/workflows/render_sim.yml` |
 | GitHub Actions Reddit Tracker & Radar Cron | https://github.com/NgocHuy2210/watertech-explained/actions/workflows/reddit_radar.yml | `.github/workflows/reddit_radar.yml` |
 
@@ -72,3 +73,4 @@
 
 - **2026-11-28 (`ee559fc` → `83affc9`):** Created public repo `watertech-explained`, enabled GitHub Pages, synced Telegram secrets to Actions, built & tested Engine v2 (`52.6s` 1080p 60fps delivered to Telegram), built Engine v3 Modular Living CAD (`Plan` + `Section A-A` + `Split`), built Three.js 3D interactive cutaway, benchmarked headless Blender 4.0.2 Cycles (`5m 26s/frame` CPU), and established multi-account handoff docs (`AGENTS.md` + `PROJECT_STATUS.md`).
 - **2026-11-28 (Laptop GPU — Blender 5.3 OPTIX v3 → v4 Studio Ceiling + 1080p MP4 Videos):** Cloned repo on Antigravity Desktop laptop (`NVIDIA GeForce GTX 1650 Max-Q`, `Blender 5.3.0`), fixed Blender 5.x Sky & Compositor compatibility, added `scripts/fetch_cc0_assets.py` (2K HDRI + 6 CC0 Poly Haven PBR sets), upgraded `scripts/blender_render_plant.py` to v4 Studio Ceiling with built-in H.264 MP4 export (`--out *.mp4`) & crystal-clear water lighting, added `scripts/make_xray_reveal_video.py`, and verified BOTH `output/resort_xray_reveal_60fps.mp4` (6s @ 1080p 60fps in `~55s`) and `output/eevee_3d_orbit_v4.mp4` (96f 3D camera orbit @ 1080p 30fps in `4m 07s`, `~2.2s/frame`).
+- **2026-11-29 (Laptop GPU — EP #01 `W1-T3` Master Assembly, QA & Live YouTube Publish ✅):** Pulled Cloud handoff (`749c8ce`), downloaded Engine v3 CAD + Kokoro-82M artifact from GitHub Actions Run `#46240584351` (`142.4 MB`), installed `FFmpeg 9.1`, assembled `output/EP01_Underground_Resort_Plant_MASTER_1080p60.mp4` (`527.5s` / `8m 47.5s`, `230.3 MB`, locked `60fps`, `-16.1 LUFS`, 0 black frames), generated `output/EP01_Thumbnail_1280x720.png`, passed `4/4` QA gates (`production_harness.py qa W1-T3 --mark-pass`), published live to `@WaterTechExplained` via `node5` YouTube Data API v3 (`https://www.youtube.com/watch?v=yQblz-zcCks`), updated `W1-T3 -> published`, and synced `docs/MONTH1_EXECUTION_PLAN.md`. Next mandatory action: `/auto run W1-T4` on Telegram to fire the 60s derived Short!
