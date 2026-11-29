@@ -65,13 +65,14 @@ This repository is **PUBLIC**. Every AI agent MUST obey without exception:
 
 ---
 
-## 5. Mandatory Session Handoff Protocol (Multi-Account Continuity)
+## 5. Mandatory Production Harness & Session Handoff Protocol
 
-Because work may continue across different AI accounts or switch between Cloud VM and Antigravity Desktop:
-1. **Start of Session:** `git pull origin main` → read `AGENTS.md` + `PROJECT_STATUS.md`.
-2. **During Session:** Commit logical units cleanly (`feat(...)`, `fix(...)`, `docs(...)`).
-3. **End of Session (REQUIRED):** Update [`PROJECT_STATUS.md`](PROJECT_STATUS.md) with:
-   - What was completed (with commit SHAs & live links)
-   - Current state / open blockers
-   - Exact next steps for the next account/session
-   - Run `git add PROJECT_STATUS.md && git commit -m "chore(status): handoff update YYYY-MM-DD" && git push origin main` and verify clean `git status`.
+Because work spans 4 weeks, 6 platforms, and may switch between Cloud VM and Antigravity Desktop (Laptop GPU):
+1. **Start of Session (REQUIRED):**
+   - `git pull origin main`
+   - Read `AGENTS.md` + `PROJECT_STATUS.md`
+   - Run `python3 scripts/production_harness.py status && python3 scripts/production_harness.py next` to stay 100% locked onto the active week's deliverable!
+2. **Quality Gate Enforcement (NEVER SKIP):**
+   - Before marking ANY video, carousel, or post ready to publish, run `python3 scripts/production_harness.py qa <TASK_ID> ... --mark-pass` (verifies confidentiality firewall, Kokoro-clean storyboard pacing, `ffprobe` broadcast specs + `.srt`, Carousel PNG+PDF, and Web Lab packaging).
+   - After publishing, record URL & sync Markdown: `python3 scripts/production_harness.py update <TASK_ID> --status published --url <URL> && python3 scripts/production_harness.py export-md`.
+3. **End of Session (REQUIRED):** Update [`PROJECT_STATUS.md`](PROJECT_STATUS.md), commit cleanly, and `git push origin main`.

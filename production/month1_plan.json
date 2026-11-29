@@ -1,0 +1,309 @@
+{
+  "plan_version": "2.0",
+  "month": 1,
+  "start_date": "2026-11-30",
+  "baseline_snapshot": {
+    "captured_at": "2026-11-28",
+    "youtube": { "subs": 2, "views": 249, "videos": 3, "notes": "EP #01 MBBR, #02 UASB, #03 Rising Sludge Shorts live; #13 MBR & #14 Disinfection staged on node5" },
+    "facebook_vn": { "followers": 0, "reels": 3, "views": 52, "notes": "Items #4-#9 VN posts staged on node5" },
+    "instagram": { "handle": "@huycan2210", "followers": 20, "watertech_posts": 0 },
+    "linkedin": { "profile": "Nguyen Huy", "page": "WaterTech Explained", "posts": 0 },
+    "tiktok": { "followers": 3, "videos": 3 },
+    "reddit": { "posts": 0 }
+  },
+  "month1_targets": {
+    "long_form_published": 2,
+    "shorts_reels_published": 10,
+    "carousels_infographics_published": 4,
+    "reddit_organic_posts": 2,
+    "gate1_youtube_avd_pct": 40.0,
+    "gate1_youtube_ctr_pct": 4.0
+  },
+  "weeks": [
+    {
+      "week": 1,
+      "theme": "Activate All 6 Platforms + Ship Flagship EP #01 (Underground 500,000L Resort Plant)",
+      "date_range": "2026-11-30 -> 2026-12-06",
+      "goal": "Warm up IG/LinkedIn/Reddit from 0 -> active, publish EP #01 Long-Form + derived Kokoro Short + first 5-Slide Carousel."
+    },
+    {
+      "week": 2,
+      "theme": "Launch Textbook Knowledge Engine (Stream B Shorts) + EP #01 Retention Tuning",
+      "date_range": "2026-12-07 -> 2026-12-13",
+      "goal": "Publish first cross-referenced Textbook Short (TB-01 Grit 0.3 m/s), 10% Oxygen Tax Carousel, and check EP #01 7-day CTR/AVD."
+    },
+    {
+      "week": 3,
+      "theme": "Ship Flagship EP #02 (Bulking vs. Rising Sludge) + Interactive Simulator Push",
+      "date_range": "2026-12-14 -> 2026-12-20",
+      "goal": "Publish EP #02 Long-Form (Engine v2 + Kokoro-82M), SVI 30-Min Carousel, BOD:N:P Textbook Short, and Reddit Simulator post."
+    },
+    {
+      "week": 4,
+      "theme": "Textbook Authority Sprint + Month 1 Gate 1 Validation Audit",
+      "date_range": "2026-12-21 -> 2026-12-27",
+      "goal": "Ship 3 high-save Textbook Shorts (TB-03 Egg Sewer, TB-04 7.14 Alkalinity, TB-05 Anoxic vs Anaerobic) + Reuse Carousel + Gate 1 Audit."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "W1-T1",
+      "week": 1,
+      "day_target": "Day 1 (Mon)",
+      "pillar": "short_staged",
+      "title": "Publish Staged Short #13 (MBR vs Conventional Activated Sludge) across 4 Video Platforms",
+      "platforms": ["youtube_shorts", "instagram_reels", "tiktok", "facebook_reels"],
+      "source_assets": ["node5:content.db#13"],
+      "qa_gates": ["confidentiality"],
+      "status": "planned",
+      "notes": "Fast zero-wait win already staged on node5 — activates @huycan2210 Reels immediately via 1-tap Telegram bot."
+    },
+    {
+      "id": "W1-T2",
+      "week": 1,
+      "day_target": "Day 2 (Tue)",
+      "pillar": "carousel",
+      "title": "Carousel #01: '5 Hidden Tricks Inside a 500,000L Underground Sewage Plant' (5 Slides PNG + LinkedIn PDF)",
+      "platforms": ["linkedin_pdf", "instagram_carousel", "facebook_vn"],
+      "topic_ref": "EP-01",
+      "source_assets": ["scripts/render_carousel.py", "episodes/ep01_underground_resort_plant/SCRIPT_AND_PRODUCTION.md"],
+      "qa_gates": ["confidentiality", "carousel_assets", "packaging"],
+      "status": "planned",
+      "notes": "First official LinkedIn & IG Feed post; also publish VN caption variant on Kỹ Thuật Nước & Môi Trường."
+    },
+    {
+      "id": "W1-T3",
+      "week": 1,
+      "day_target": "Day 4 (Thu)",
+      "pillar": "long_form",
+      "title": "EP #01 Flagship: How a 5-Star Beach Resort Hides a 500,000-Liter Sewage Plant Underground (7.5 min)",
+      "platforms": ["youtube_long", "github_pages"],
+      "topic_ref": "EP-01",
+      "source_assets": [
+        "storyboards/ep01_underground_resort_plant.json",
+        "episodes/ep01_underground_resort_plant/SCRIPT_AND_PRODUCTION.md",
+        "scripts/assemble_ep01_master.py"
+      ],
+      "qa_gates": ["confidentiality", "storyboard_schema", "video_broadcast_long", "packaging"],
+      "status": "in_progress",
+      "notes": "Script, 9-chapter JSON storyboard, Kokoro-82M pipeline, and Blender v4 assembler are ready. Render full_episode + stitch Blender v4 on laptop GPU."
+    },
+    {
+      "id": "W1-T4",
+      "week": 1,
+      "day_target": "Day 5 (Fri)",
+      "pillar": "short_derived",
+      "title": "EP #01 Derived Short (short_60s · Kokoro-82M am_michael) linking Related Video -> EP #01",
+      "platforms": ["youtube_shorts", "instagram_reels", "tiktok", "facebook_reels"],
+      "topic_ref": "EP-01",
+      "source_assets": ["storyboards/ep01_underground_resort_plant.json"],
+      "qa_gates": ["confidentiality", "storyboard_schema", "video_broadcast_short"],
+      "status": "qa_passed",
+      "notes": "GitHub Actions Run #46200147287 rendered 1080p 60fps Kokoro-82M successfully & delivered to Telegram Studio. Hold until EP #01 Long-Form is live so Related Video links cleanly!"
+    },
+    {
+      "id": "W1-T5",
+      "week": 1,
+      "day_target": "Day 6 (Sat)",
+      "pillar": "reddit",
+      "title": "Reddit Organic Post #01: Native 6s Blender v4 X-Ray Wipe + Interactive 2D/3D Underground Plant Web Lab",
+      "platforms": ["reddit"],
+      "topic_ref": "EP-01",
+      "source_assets": ["episodes/ep01_underground_resort_plant/SCRIPT_AND_PRODUCTION.md"],
+      "qa_gates": ["confidentiality", "packaging"],
+      "status": "planned",
+      "notes": "Manual post on r/environmental_engineering & r/Wastewater — share free Web Lab first, polite YouTube link in comment."
+    },
+    {
+      "id": "W2-T1",
+      "week": 2,
+      "day_target": "Day 8 (Mon)",
+      "pillar": "short_staged",
+      "title": "Publish Staged Short #14 (Chlorine vs Ozone vs UV Disinfection) across 4 Video Platforms",
+      "platforms": ["youtube_shorts", "instagram_reels", "tiktok", "facebook_reels"],
+      "source_assets": ["node5:content.db#14"],
+      "qa_gates": ["confidentiality"],
+      "status": "planned",
+      "notes": "Clears remaining staged English Short from node5 content bank."
+    },
+    {
+      "id": "W2-T2",
+      "week": 2,
+      "day_target": "Day 10 (Wed)",
+      "pillar": "short_textbook",
+      "title": "Textbook Short #01 (TB-01): Why Grit Chambers Spin at Exactly 0.3 m/s (Sink Sand, Float Organics)",
+      "platforms": ["youtube_shorts", "instagram_reels", "tiktok", "facebook_reels"],
+      "topic_ref": "TB-01",
+      "source_assets": ["production/textbook_topic_bank.json"],
+      "qa_gates": ["confidentiality", "storyboard_schema", "video_broadcast_short"],
+      "status": "planned",
+      "notes": "First Stream B standalone Textbook Short (cross-ref Trinh Xuan Lai Ch.4 + Metcalf & Eddy)."
+    },
+    {
+      "id": "W2-T3",
+      "week": 2,
+      "day_target": "Day 11 (Thu)",
+      "pillar": "carousel",
+      "title": "Carousel #02 (TB-10): 'The 10% Oxygen Tax — Why Blowers Eat 60% of Wastewater Power Bills'",
+      "platforms": ["linkedin_pdf", "instagram_carousel", "facebook_vn"],
+      "topic_ref": "TB-10",
+      "source_assets": ["production/textbook_topic_bank.json"],
+      "qa_gates": ["confidentiality", "carousel_assets", "packaging"],
+      "status": "planned",
+      "notes": "High-save engineering infographic connecting SOTE, alpha factor, and nitrification O2 demand."
+    },
+    {
+      "id": "W2-T4",
+      "week": 2,
+      "day_target": "Day 13 (Sat)",
+      "pillar": "short_derived",
+      "title": "EP #01 Derived Short 1B: Why Underground Sewage Tanks NEVER Overflow Over the Top Wall (-3.0m Slots)",
+      "platforms": ["youtube_shorts", "instagram_reels", "tiktok", "facebook_reels"],
+      "topic_ref": "EP-01",
+      "source_assets": ["episodes/ep01_underground_resort_plant/SCRIPT_AND_PRODUCTION.md"],
+      "qa_gates": ["confidentiality", "storyboard_schema", "video_broadcast_short"],
+      "status": "planned",
+      "notes": "Second wave traffic driver pointing back to EP #01 Long-Form."
+    },
+    {
+      "id": "W2-T5",
+      "week": 2,
+      "day_target": "Day 14 (Sun)",
+      "pillar": "kpi_gate",
+      "title": "EP #01 7-Day Retention & CTR Review (A/B Thumbnail & Title Check)",
+      "platforms": ["youtube_studio", "ops_dashboard"],
+      "topic_ref": "EP-01",
+      "qa_gates": ["kpi_review"],
+      "status": "planned",
+      "notes": "If EP #01 CTR < 3.5% after 7 days, switch to Title Option B & high-contrast thumbnail crop."
+    },
+    {
+      "id": "W3-T1",
+      "week": 3,
+      "day_target": "Day 17 (Wed)",
+      "pillar": "long_form",
+      "title": "EP #02 Flagship: Why Wastewater Plants Suddenly Fail Overnight — Bulking vs. Rising Sludge (7 min)",
+      "platforms": ["youtube_long", "github_pages"],
+      "topic_ref": "EP-02",
+      "source_assets": ["simulations/aerotank_ecosystem.html", "storyboards/aerotank_ecosystem.json"],
+      "qa_gates": ["confidentiality", "storyboard_schema", "video_broadcast_long", "packaging"],
+      "status": "planned",
+      "notes": "Expands existing Engine v2 aerotank_ecosystem.html (DO + SVI + Blower Cost Curve) with Kokoro-82M am_michael & Nguyen Van Phuoc F/M zones."
+    },
+    {
+      "id": "W3-T2",
+      "week": 3,
+      "day_target": "Day 18 (Thu)",
+      "pillar": "short_textbook",
+      "title": "Textbook Short #02 (TB-02): BOD:N:P = 100:5:1 — Why Starving Bacteria Triggers Filamentous Bulking",
+      "platforms": ["youtube_shorts", "instagram_reels", "tiktok", "facebook_reels"],
+      "topic_ref": "TB-02",
+      "source_assets": ["production/textbook_topic_bank.json"],
+      "qa_gates": ["confidentiality", "storyboard_schema", "video_broadcast_short"],
+      "status": "planned",
+      "notes": "Links Related Video -> EP #02 Long-Form."
+    },
+    {
+      "id": "W3-T3",
+      "week": 3,
+      "day_target": "Day 19 (Fri)",
+      "pillar": "carousel",
+      "title": "Carousel #03 (TB-06): 'SVI 30-Minute Glass Cylinder & F/M Danger Zone Cheat-Sheet'",
+      "platforms": ["linkedin_pdf", "instagram_carousel", "facebook_vn"],
+      "topic_ref": "TB-06",
+      "source_assets": ["production/textbook_topic_bank.json"],
+      "qa_gates": ["confidentiality", "carousel_assets", "packaging"],
+      "status": "planned",
+      "notes": "Cross-ref Nguyen Van Phuoc Ch.1 & Ch.3 + Trinh Xuan Lai Ch.6."
+    },
+    {
+      "id": "W3-T4",
+      "week": 3,
+      "day_target": "Day 20 (Sat)",
+      "pillar": "short_derived",
+      "title": "EP #02 Derived Short: Why Cranking Blowers to DO 4 mg/L Wastes Electricity & Shears Bio-Flocs",
+      "platforms": ["youtube_shorts", "instagram_reels", "tiktok", "facebook_reels"],
+      "topic_ref": "EP-02",
+      "source_assets": ["simulations/aerotank_ecosystem.html"],
+      "qa_gates": ["confidentiality", "storyboard_schema", "video_broadcast_short"],
+      "status": "planned",
+      "notes": "High-engagement blower power cost curve cut from EP #02."
+    },
+    {
+      "id": "W3-T5",
+      "week": 3,
+      "day_target": "Day 21 (Sun)",
+      "pillar": "reddit",
+      "title": "Reddit Organic Post #02: Interactive Activated Sludge & Blower Cost Simulator (aerotank_ecosystem.html)",
+      "platforms": ["reddit"],
+      "topic_ref": "EP-02",
+      "source_assets": ["simulations/aerotank_ecosystem.html"],
+      "qa_gates": ["confidentiality", "packaging"],
+      "status": "planned",
+      "notes": "Post 15s looping DO-drop bulking clip on r/Wastewater & r/civilengineering with live browser simulator link."
+    },
+    {
+      "id": "W4-T1",
+      "week": 4,
+      "day_target": "Day 22 (Mon)",
+      "pillar": "short_textbook",
+      "title": "Textbook Short #03 (TB-03): Why Municipal Sewers Are Egg-Shaped & Never Run 100% Full",
+      "platforms": ["youtube_shorts", "instagram_reels", "tiktok", "facebook_reels"],
+      "topic_ref": "TB-03",
+      "source_assets": ["production/textbook_topic_bank.json"],
+      "qa_gates": ["confidentiality", "storyboard_schema", "video_broadcast_short"],
+      "status": "planned",
+      "notes": "Cross-ref Bang Tinh Thuy Luc Ch.1 & Ch.5 + Nguyen Thong — broad civil engineering viral appeal!"
+    },
+    {
+      "id": "W4-T2",
+      "week": 4,
+      "day_target": "Day 24 (Wed)",
+      "pillar": "short_textbook",
+      "title": "Textbook Short #04 (TB-04): Why Ammonia Nitrification Crashes pH (The 7.14 Alkalinity Rule)",
+      "platforms": ["youtube_shorts", "instagram_reels", "tiktok", "facebook_reels"],
+      "topic_ref": "TB-04",
+      "source_assets": ["production/textbook_topic_bank.json"],
+      "qa_gates": ["confidentiality", "storyboard_schema", "video_broadcast_short"],
+      "status": "planned",
+      "notes": "Cross-ref Le Van Cat + Tran Hieu Nhue + Metcalf & Eddy."
+    },
+    {
+      "id": "W4-T3",
+      "week": 4,
+      "day_target": "Day 25 (Thu)",
+      "pillar": "carousel",
+      "title": "Carousel #04 (TB-08): 'How Sewage Becomes <2 NTU Class-A Urban Reuse Water (4-Barrier Cheat-Sheet)'",
+      "platforms": ["linkedin_pdf", "instagram_carousel", "facebook_vn"],
+      "topic_ref": "TB-08",
+      "source_assets": ["production/textbook_topic_bank.json"],
+      "qa_gates": ["confidentiality", "carousel_assets", "packaging"],
+      "status": "planned",
+      "notes": "Cross-ref Nguyen Viet Anh Ch.1 & Ch.2."
+    },
+    {
+      "id": "W4-T4",
+      "week": 4,
+      "day_target": "Day 26 (Fri)",
+      "pillar": "short_textbook",
+      "title": "Textbook Short #05 (TB-05): Anoxic vs. Anaerobic — The 1-Word Mistake in 80% of Engineering Interviews",
+      "platforms": ["youtube_shorts", "instagram_reels", "tiktok", "facebook_reels"],
+      "topic_ref": "TB-05",
+      "source_assets": ["production/textbook_topic_bank.json"],
+      "qa_gates": ["confidentiality", "storyboard_schema", "video_broadcast_short"],
+      "status": "planned",
+      "notes": "High-share student exam/interview favorite."
+    },
+    {
+      "id": "W4-T5",
+      "week": 4,
+      "day_target": "Day 28 (Sun)",
+      "pillar": "kpi_gate",
+      "title": "Month 1 Gate 1 Validation Audit & Month 2 Sprint Lock (EP #03 & EP #04)",
+      "platforms": ["ops_dashboard", "telegram_studio"],
+      "qa_gates": ["kpi_review"],
+      "status": "planned",
+      "notes": "Verify 2 Long-Form + 10 Shorts + 4 Carousels + 2 Reddit Labs delivered; review AVD >40% & CTR >4% before locking Month 2."
+    }
+  ]
+}
