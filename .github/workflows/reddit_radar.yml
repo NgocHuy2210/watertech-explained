@@ -1,0 +1,51 @@
+name: Reddit WaterTech Tracker & Topic Radar
+
+on:
+  schedule:
+    # Daily at 21:05 GMT+7 (14:05 UTC) — right alongside Node 5's 21:00 growth digest
+    - cron: "5 14 * * *"
+  workflow_dispatch:
+    inputs:
+      reddit_username:
+        description: "Optional Reddit username to track (overrides REDDIT_USERNAME var/secret)"
+        type: string
+        default: ""
+      send_telegram:
+        description: "Send digest to Telegram Studio group"
+        type: boolean
+        default: true
+
+jobs:
+  reddit-digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch Reddit stats & WaterTech subreddit radar
+        env:
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CONTENT_CHAT_ID: ${{ secrets.TG_CONTENT_CHAT_ID }}
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+          REDDIT_USERNAME: ${{ inputs.reddit_username || vars.REDDIT_USERNAME || secrets.REDDIT_USERNAME }}
+        run: |
+          mkdir -p output
+          EXTRA=""
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.send_telegram }}" = "true" ]; then
+            EXTRA="--send-telegram"
+          fi
+          python3 scripts/reddit_radar.py --out-json output/reddit_radar.json $EXTRA
+
+      - name: Upload JSON snapshot (3-day retention)
+        uses: actions/upload-artifact@v4
+        with:
+          name: reddit-radar-snapshot
+          path: output/reddit_radar.json
+          retention-days: 3
