@@ -1,0 +1,255 @@
+{
+  "sim_file": "simulations/aerotank_ecosystem.html",
+  "title": "Why Healthy Wastewater Plants Suddenly Fail Overnight — Bulking vs. Rising Sludge (EP #02)",
+  "modes": {
+    "full_episode": {
+      "label": "EP #02 Flagship Documentary (~7.5 min · 8 Chapters · Engine v2.5 · Kokoro-82M Ready)",
+      "warmup_frames": 90,
+      "chapters": [
+        {
+          "pill": "CHAPTER 1 · THE 3 AM NIGHTMARE",
+          "sub": "CHAPTER 1 · CRYSTAL CLEAR AT MIDNIGHT, BROWN SLUDGE BY DAWN",
+          "caption": "A healthy plant runs crystal clear at midnight — yet by 6 AM, brown sludge is pouring straight over the effluent weir.",
+          "narration": "Picture the worst three A M phone call an environmental engineer can receive. At midnight, your wastewater treatment plant was humming along in complete compliance, discharging crystal clear water into the river. Six hours later, the night shift operator texts a photo of the secondary clarifier: thick brown sludge is spilling straight over the V-notch effluent weir, suspended solids are triple the legal permit limit, and regulators are going to ask questions by noon. Here is the trap that ruins even experienced junior engineers. Two completely different biological failures produce almost the exact same ugly brown mess at the outlet. One is called filamentous bulking. The other is called denitrification rising sludge. If you diagnose the wrong one and crank your air blowers to maximum speed, you will not save the plant—you will actually accelerate the failure and double your electricity bill in the process. Today, we are going to step inside the living bioreactor, trigger both failures in real time, and show you the exact one-hour field test that separates them every single time.",
+          "params": { "doVal": 2.2, "srtVal": 1.2, "bodIn": 240, "instant": true },
+          "cues": [
+            { "at": 0.0, "scene": "sim", "camera": "wide", "callout": null },
+            {
+              "at": 0.30,
+              "params": { "doVal": 0.45, "srtVal": 1.3, "bodIn": 340 },
+              "camera": "clarifier_upper",
+              "cam_speed": 2.4,
+              "caption": "Two completely different failures — Bulking and Rising Sludge — spill brown biomass over the same effluent weir.",
+              "callout": {
+                "target": "clarifier_upper",
+                "title": "PERMIT VIOLATION ALERT",
+                "detail": "Solids escaping the weir — but WHICH failure is it?",
+                "color": "#f43f5e"
+              }
+            },
+            {
+              "at": 0.72,
+              "params": { "doVal": 2.2, "srtVal": 1.2, "bodIn": 240 },
+              "camera": "wide",
+              "cam_speed": 2.5,
+              "callout": null,
+              "caption": "Let's rewind to a healthy bioreactor, trigger both failures live, and learn the exact diagnostic playbook."
+            }
+          ]
+        },
+        {
+          "pill": "CHAPTER 2 · THE LIVING MACHINE",
+          "sub": "CHAPTER 2 · ACTIVATED SLUDGE FLOCS & THE RAS RECYCLE LOOP",
+          "caption": "Activated sludge is a farmed microbial ecosystem: emerald flocs digest amber BOD, sink in the clarifier, and recycle via RAS.",
+          "narration": "Before we break the plant, let us look at how a healthy activated sludge system stays balanced. Modern municipal plants do not strain sewage through giant coffee filters. Instead, they farm billions of microscopic bacteria inside two coupled tanks. On the left is the aeration basin. Submerged fine-bubble diffusers pump in dissolved oxygen, targeting a sweet spot around two point zero milligrams per liter. Powered by that oxygen, dense emerald floc-forming bacteria rapidly digest incoming amber organic waste—measured as biochemical oxygen demand—converting dissolved pollution into heavy microbial clusters. Next, that mixed liquor flows gently into the secondary clarifier on the right. Because healthy flocs are heavy and compact, gravity pulls them cleanly to the bottom sludge blanket, leaving sparkling clear water to overflow the discharge weir. Finally, the Return Activated Sludge pump underneath continuously loops living bacteria back to the front of the aeration tank. Notice the key metric on screen: Sludge Volume Index sits right around one hundred ten milliliters per gram, well below the danger line of two hundred.",
+          "params": { "doVal": 2.2, "srtVal": 1.1, "bodIn": 240, "instant": true },
+          "cues": [
+            { "at": 0.0, "scene": "sim", "camera": "wide", "callout": null },
+            {
+              "at": 0.25,
+              "camera": "aerotank_diffusers",
+              "cam_speed": 2.5,
+              "caption": "Fine-bubble diffusers hold DO near 2.0 mg/L so dense floc bacteria rapidly oxidize soluble organic waste.",
+              "callout": {
+                "target": "aerotank_diffusers",
+                "title": "AEROBIC SWEET SPOT (DO ~2.0)",
+                "detail": "Emerald flocs rapidly digest incoming BOD waste",
+                "color": "#38bdf8"
+              }
+            },
+            {
+              "at": 0.58,
+              "camera": "clarifier_bottom",
+              "cam_speed": 2.5,
+              "caption": "Dense biological flocs settle cleanly to the clarifier floor (SVI ~110 mL/g), leaving clear water on top.",
+              "callout": {
+                "target": "clarifier_bottom",
+                "title": "CLEAN GRAVITY SETTLING",
+                "detail": "Compact sludge blanket · Crystal-clear effluent",
+                "color": "#10b981"
+              }
+            },
+            {
+              "at": 0.80,
+              "camera": "ras_pump",
+              "cam_speed": 2.5,
+              "caption": "Return Activated Sludge (RAS) pumps continuously recycle living microbes while keeping the clarifier blanket shallow.",
+              "callout": {
+                "target": "ras_pump",
+                "title": "RAS RECYCLE LOOP",
+                "detail": "Prevents septic buildup & maintains MLSS biomass",
+                "color": "#10b981"
+              }
+            }
+          ]
+        },
+        {
+          "pill": "CHAPTER 3 · FILAMENTOUS BULKING",
+          "sub": "CHAPTER 3 · FAILURE MODE #1 — LOW DISSOLVED OXYGEN (< 1.0 mg/L)",
+          "caption": "When DO drops below 1.0 mg/L, long red filamentous bacteria outcompete dense flocs — pushing SVI past 250 mL/g.",
+          "narration": "Now watch Failure Mode Number One unfold. Suppose a blower trips during an evening peak, or a heavy industrial discharge drags dissolved oxygen down to zero point four milligrams per liter. Inside the aeration tank, a brutal evolutionary race breaks out. Healthy floc bacteria grow in tight three-dimensional balls, which means cells buried inside the core suffocate when oxygen gets scarce. Meanwhile, thread-like red filamentous bacteria have an enormous surface-area-to-volume ratio. They stretch out like microscopic fishing nets and steal every remaining molecule of dissolved oxygen. Within days, filamentous strands dominate the biomass. Watch what happens in the secondary clarifier on the right: those tangled threads act like tiny parachutes bridging flocs apart and trapping water between them. The Sludge Volume Index rockets past two hundred fifty milliliters per gram. Instead of sinking into a tight layer on the floor, a giant fluffy cloud of sludge swells upward and spills directly over the effluent weir. That is classic filamentous bulking.",
+          "params": { "doVal": 0.4, "srtVal": 1.3, "bodIn": 360 },
+          "cues": [
+            { "at": 0.0, "scene": "sim", "camera": "wide", "callout": null },
+            {
+              "at": 0.25,
+              "camera": "aerotank_filaments",
+              "cam_speed": 2.5,
+              "caption": "Below 1.0 mg/L DO, thread-like filamentous strands have higher surface area and steal scarce oxygen from dense flocs.",
+              "callout": {
+                "target": "aerotank_filaments",
+                "title": "FILAMENTOUS TAKEOVER",
+                "detail": "Low DO (<1.0 mg/L) favors high-surface-area filaments",
+                "color": "#f43f5e"
+              }
+            },
+            {
+              "at": 0.65,
+              "camera": "clarifier_upper",
+              "cam_speed": 2.6,
+              "caption": "Inter-floc filament bridges act like parachutes — SVI surges past 250 mL/g and fluffy solids wash over the weir.",
+              "callout": {
+                "target": "clarifier_upper",
+                "title": "FILAMENTOUS BULKING · SVI > 250",
+                "detail": "Fluffy blanket refuses to compact & escapes discharge",
+                "color": "#f43f5e"
+              }
+            }
+          ]
+        },
+        {
+          "pill": "CHAPTER 4 · SVI & F/M DANGER ZONE",
+          "sub": "CHAPTER 4 · 30-MINUTE SETTLEOMETER & NUTRIENT RATIO (100:5:1)",
+          "caption": "The 30-minute 1,000 mL cylinder quantifies bulking instantly — and reveals F/M loading (0.60–1.25) & nutrient triggers.",
+          "narration": "How do plant operators measure bulking without waiting for an expensive lab? They scoop one liter of mixed liquor into a clear one-thousand-milliliter graduated cylinder and start a thirty-minute timer. Look at the two cylinders side by side. On the left, healthy flocs compact rapidly down to around three hundred fifteen milliliters, leaving clear water on top. Divide that settled volume by three grams per liter of mixed liquor solids, and you get an S V I of one hundred five. On the right, bulking sludge barely drops below eight hundred seventy milliliters after half an hour—an S V I near two hundred ninety. Now look at the Food-to-Microorganism curve on the right side of the screen, because low oxygen is not the only trigger. Keep your F-to-M ratio in the stable band between zero point two zero and zero point five five, and sludge settles like rock. Push loading into the danger zone between zero point six zero and one point two five—or dump sugary food-processing waste that breaks the golden hundred to five to one ratio of organic carbon to nitrogen to phosphorus—and filamentous bulking explodes even when your blowers are running.",
+          "params": { "doVal": 0.5, "srtVal": 1.3, "bodIn": 420 },
+          "cues": [
+            { "at": 0.0, "scene": "svi_fm_lab", "svi_min": 0, "svi_instant": true, "fm_val": 0.35, "fm_instant": true, "camera": "wide", "callout": null },
+            { "at": 0.08, "scene": "svi_fm_lab", "svi_min": 30, "fm_val": 0.35, "caption": "In 30 minutes, healthy flocs compact to ~315 mL (SVI 105) while entangled filamentous sludge hangs near 870 mL (SVI 290)." },
+            { "at": 0.54, "scene": "svi_fm_lab", "svi_min": 30, "fm_val": 0.88, "caption": "Pushing F/M into the 0.60–1.25 danger zone — or starving microbes of N & P (BOD:N:P = 100:5:1) — triggers bulking too!" },
+            { "at": 0.82, "scene": "svi_fm_lab", "svi_min": 30, "fm_val": 0.34, "caption": "Hold F/M in the 0.20–0.55 stable window and maintain balanced nutrients to lock SVI under 150 mL/g." }
+          ]
+        },
+        {
+          "pill": "CHAPTER 5 · RISING SLUDGE (N₂)",
+          "sub": "CHAPTER 5 · FAILURE MODE #2 — SLOW RAS & CLARIFIER DENITRIFICATION",
+          "caption": "Even with perfect DO (2.1 mg/L), slow RAS traps sludge > 3.5 hours — anoxic denitrification lifts brown mats with N₂ gas.",
+          "narration": "Now reset the aeration tank to completely healthy oxygen—two point one milligrams per liter—and watch Failure Mode Number Two fool almost everyone. The aeration basin looks textbook perfect. Flocs are dense, filaments are low, and the water enters the clarifier clean. Yet suddenly, giant dark-brown rafts of sludge burst upward to the surface and drift over the outlet weir. What just happened? Look down at the Return Activated Sludge pump underneath. Because the return rate is set too slow, settled sludge sits trapped in the dark clarifier blanket for nearly four hours. All remaining dissolved oxygen inside that deep blanket is consumed within minutes. Remember, the well-aerated reactor upstream converted ammonia into nitrate. Now, starved of free oxygen in the clarifier floor, heterotrophic bacteria switch to breathing nitrate molecules instead. That anoxic denitrification converts dissolved nitrate into microscopic bubbles of pure nitrogen gas. Those tiny gas bubbles cling to perfectly healthy sludge flocs like thousands of miniature hot-air balloons, buoying entire chunks straight to the water surface.",
+          "params": { "doVal": 2.1, "srtVal": 4.0, "bodIn": 250 },
+          "cues": [
+            { "at": 0.0, "scene": "sim", "camera": "wide", "callout": null },
+            {
+              "at": 0.32,
+              "camera": "ras_pump",
+              "cam_speed": 2.5,
+              "caption": "The bottleneck is hidden below: a slow RAS pump traps settled sludge at the clarifier bottom for nearly 4 hours.",
+              "callout": {
+                "target": "ras_pump",
+                "title": "SLOW RAS BOTTLENECK",
+                "detail": "Clarifier SRT spikes to 4.0 hours — blanket goes septic",
+                "color": "#f59e0b"
+              }
+            },
+            {
+              "at": 0.56,
+              "camera": "clarifier_bottom",
+              "cam_speed": 2.6,
+              "caption": "With zero free O₂ in the deep blanket, bacteria reduce Nitrate (NO₃⁻) into buoyant Nitrogen gas (N₂) bubbles.",
+              "callout": {
+                "target": "clarifier_bottom",
+                "title": "DENITRIFICATION: NO₃⁻ → N₂ GAS",
+                "detail": "Micro-bubbles cling to flocs like tiny balloons",
+                "color": "#f59e0b"
+              }
+            },
+            {
+              "at": 0.80,
+              "camera": "clarifier_surface",
+              "cam_speed": 2.6,
+              "caption": "Rising N₂ gas lifts dense brown sludge rafts straight to the surface and over the effluent weir.",
+              "callout": {
+                "target": "clarifier_surface",
+                "title": "RISING SLUDGE RAFTS",
+                "detail": "Healthy flocs buoyed by N₂ gas — NOT filaments!",
+                "color": "#f59e0b"
+              }
+            }
+          ]
+        },
+        {
+          "pill": "CHAPTER 6 · THE FATAL MISTAKE",
+          "sub": "CHAPTER 6 · OPERATOR TRIAGE MATRIX — DON'T USE THE WRONG FIX",
+          "caption": "The 60-min jar test separates both twins cleanly — cranking blowers during Rising Sludge creates MORE NO₃⁻ and WORSE scum!",
+          "narration": "This brings us to the single most expensive operational mistake in wastewater engineering. Put both failures side by side on our triage board. With filamentous bulking, the sludge blanket rises as a uniform, fluffy cloud and refuses to settle in a thirty-minute cylinder test. With denitrification rising sludge, you see patchy dark-brown chunks popping up with fizzing pin-sized gas bubbles. And here is the sixty-minute jar test trick every chief operator swears by: leave your settleometer cylinder on the lab bench for an extra thirty minutes. Bulking sludge never compacted in the first place. Rising sludge settles cleanly at thirty minutes—and then suddenly lifts off the bottom and floats to the top between minute forty-five and minute sixty as nitrogen gas forms inside the glass! Now imagine what happens if an operator panics during rising sludge and cranks the aeration blowers to maximum. More oxygen drives even stronger nitrification, producing even more nitrate entering the clarifier, which generates even more nitrogen gas bubbles and makes the floating scum dramatically worse! The real fix for rising sludge is simple: immediately increase your Return Activated Sludge pumping rate to pull the clarifier blanket down below two hours of residence time.",
+          "params": { "doVal": 2.1, "srtVal": 3.8, "bodIn": 250 },
+          "cues": [
+            { "at": 0.0, "scene": "diagnosis_matrix", "diag_focus": "both", "camera": "wide", "callout": null },
+            { "at": 0.28, "scene": "diagnosis_matrix", "diag_focus": "bulking", "caption": "Filamentous Bulking: uniform fluffy cloud, fails to compact at 30 min (SVI > 200) → fix DO, F/M, and BOD:N:P." },
+            { "at": 0.50, "scene": "diagnosis_matrix", "diag_focus": "rising", "caption": "Rising Sludge: settles cleanly at 30 min, then FLOATS at 45–60 min with tiny N₂ bubbles → speed up RAS pump!" },
+            { "at": 0.74, "scene": "diagnosis_matrix", "diag_focus": "mistake", "caption": "FATAL MISTAKE: Cranking blowers during Rising Sludge creates MORE Nitrate (NO₃⁻) → MORE N₂ gas → WORSE scum!" }
+          ]
+        },
+        {
+          "pill": "CHAPTER 7 · THE ENERGY TRAP",
+          "sub": "CHAPTER 7 · WHY OPERATORS DON'T MAX OUT BLOWERS (DO > 2.5 mg/L)",
+          "caption": "Blowers consume 50–65% of plant electricity — pushing DO from 2.0 to 3.6 mg/L wastes $2,400+/mo and shears bio-flocs.",
+          "narration": "That raises a classic question from engineering students: if low dissolved oxygen causes filamentous bulking, why not just run blowers at full blast and hold dissolved oxygen at three point five or four milligrams per liter all year round? Look at the real-world energy curve for a typical one-thousand-cubic-meter-per-day plant. Aeration blowers already consume fifty to sixty-five percent of the entire facility's electricity bill. As dissolved oxygen climbs from zero point five up to two point zero milligrams per liter, treatment efficiency shoots up past ninety-three percent. Now watch what happens as we drag the setpoint past two point five toward three point six. The oxygen concentration gradient shrinks, so diffuser transfer efficiency collapses. Your monthly blower power bill skyrockets by more than two thousand four hundred dollars a month, while organic removal improves by less than one percent! Worse yet, violent over-aeration acts like a kitchen blender, mechanically shearing fragile biological flocs into tiny pinpoint particles that cloud your effluent anyway. More air does not mean cleaner water.",
+          "params": { "doVal": 2.0, "srtVal": 1.1, "bodIn": 240 },
+          "cues": [
+            { "at": 0.0, "scene": "cost_reality", "cost_do": 2.0, "camera": "wide", "callout": null },
+            { "at": 0.42, "scene": "cost_reality", "cost_do": 3.6, "caption": "Past 2.5 mg/L DO, oxygen transfer efficiency collapses — electricity spikes while excess shear shatters flocs into pinpoint solids." },
+            { "at": 0.80, "scene": "cost_reality", "cost_do": 2.0, "caption": "Smart VFD blower control holds DO right at 1.8–2.2 mg/L: maximum BOD removal at minimum monthly OPEX." }
+          ]
+        },
+        {
+          "pill": "CHAPTER 8 · OPERATOR PLAYBOOK",
+          "sub": "CHAPTER 8 · RECOVERY PROTOCOL & 60-SECOND RESCUE CHALLENGE",
+          "caption": "Hold DO 1.8–2.2 mg/L, keep clarifier SRT < 2.0 h, balance F/M & nutrients — try the live 60s Rescue Challenge below!",
+          "narration": "Watch the plant recover in real time as we apply the three-part field operator playbook. First, lock dissolved oxygen right around two point zero milligrams per liter using variable-frequency blowers so floc-forming bacteria outcompete filaments without burning cash. Second, tune your Return Activated Sludge pump to keep clarifier sludge residence time safely under two hours, starving denitrification before nitrogen bubbles can ever form. Third, monitor your thirty-minute and sixty-minute jar tests daily alongside F-to-M loading and nutrient balance so you spot biological shifts before they hit the river. Want to test your instincts under real night-shift pressure? I put this exact simulation online for free in the description below—and added a sixty-second Operator Rescue Challenge where blowers trip, pumps clog, and industrial shock loads hit back to back. Try to hold your effluent under thirty milligrams per liter and drop your final operator grade in the comments. Next episode, we tackle the invisible chemical trap that crashes nitrification even when your blowers are running fine: the seven-point-one-four alkalinity rule. Subscribe so you do not miss it.",
+          "params": { "doVal": 2.1, "srtVal": 1.1, "bodIn": 230 },
+          "cues": [
+            { "at": 0.0, "scene": "sim", "camera": "wide", "callout": null },
+            {
+              "at": 0.30,
+              "camera": "clarifier_bottom",
+              "cam_speed": 2.4,
+              "caption": "Recovery in action: fast RAS clears trapped sludge, N₂ bubbles vanish, and SVI drops back below 130 mL/g.",
+              "callout": {
+                "target": "clarifier_bottom",
+                "title": "PLANT RECOVERED · PERMIT SAFE",
+                "detail": "DO 2.0 mg/L · SRT 1.1 h · Effluent BOD < 15 mg/L",
+                "color": "#10b981"
+              }
+            },
+            {
+              "at": 0.68,
+              "camera": "wide",
+              "cam_speed": 2.4,
+              "callout": null,
+              "caption": "Try the free browser simulator + 60s Night-Shift Operator Rescue Challenge — link in description!"
+            }
+          ]
+        }
+      ]
+    },
+    "short_overaeration": {
+      "label": "W3-T4 Derived Short (~48s · Why Cranking Blowers to DO 4 Wastes Cash & Shears Flocs)",
+      "warmup_frames": 90,
+      "chapters": [
+        {
+          "pill": "SHORT · THE OVER-AERATION TRAP",
+          "sub": "WHY MORE AIR DOES NOT MEAN CLEANER SEWAGE",
+          "caption": "Cranking blowers from DO 2.0 to 3.6 mg/L burns $2,400+/month for <1% extra BOD removal — and shears flocs!",
+          "narration": "If low oxygen ruins a wastewater plant, why not just crank the air blowers to maximum and run dissolved oxygen at four milligrams per liter all day? Look at the real power curve for a one-thousand-cubic-meter plant. Blowers already eat up to sixty-five percent of total electricity. Pushing dissolved oxygen from two point zero to three point six spikes your monthly power bill by over two thousand four hundred dollars for less than one percent extra treatment. Worse yet, violent turbulence acts like a blender, shearing dense biological flocs into pinpoint solids that drift straight out the discharge weir—and creating excess nitrate that floats your clarifier. Real engineering holds dissolved oxygen right near two point zero. Watch the full Bulking versus Rising Sludge breakdown linked below.",
+          "params": { "doVal": 2.0, "srtVal": 1.1, "bodIn": 240, "instant": true },
+          "cues": [
+            { "at": 0.0, "scene": "sim", "camera": "aerotank_diffusers", "cam_speed": 2.5, "callout": { "target": "aerotank_diffusers", "title": "MAX OUT BLOWERS?", "detail": "Why DO 4.0 mg/L is a costly engineering mistake", "color": "#f59e0b" } },
+            { "at": 0.28, "scene": "cost_reality", "cost_do": 2.0, "camera": "wide", "callout": null, "caption": "Aeration blowers consume 50–65% of a wastewater plant's entire electricity bill." },
+            { "at": 0.55, "scene": "cost_reality", "cost_do": 3.7, "caption": "DO 2.0 → 3.7 mg/L: Power spikes +$2,400/mo, BOD gain < 1%, and turbulence shears flocs!" },
+            { "at": 0.84, "scene": "cost_reality", "cost_do": 2.0, "caption": "Hold DO at 1.8–2.2 mg/L via VFD blowers. Full EP #02 + 60s Rescue Game linked below!" }
+          ]
+        }
+      ]
+    }
+  }
+}
