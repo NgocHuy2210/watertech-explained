@@ -48,7 +48,7 @@
 
 | ID | Day | Pillar | Deliverable | Platforms | Status |
 | :---: | :---: | :--- | :--- | :--- | :---: |
-| `W3-T1` | Day 17 (Wed) | `long_form` | EP #02 Flagship: Why Wastewater Plants Suddenly Fail Overnight — Bulking vs. Rising Sludge (8.5 min) | youtube_long, github_pages | 🟡 `in_progress` |
+| `W3-T1` | Day 17 (Wed) | `long_form` | EP #02 Flagship: Why Wastewater Plants Suddenly Fail Overnight — Bulking vs. Rising Sludge (8.5 min) | youtube_long, github_pages | 🟢 `qa_passed` |
 | `W3-T2` | Day 18 (Thu) | `short_textbook` | Textbook Short #02 (TB-02): BOD:N:P = 100:5:1 — Why Starving Bacteria Triggers Filamentous Bulking | youtube_shorts, instagram_reels, tiktok, facebook_reels | ⬜ `planned` |
 | `W3-T3` | Day 19 (Fri) | `carousel` | Carousel #03 (TB-06): 'SVI 30-Minute Glass Cylinder & F/M Danger Zone Cheat-Sheet' | linkedin_pdf, instagram_carousel, facebook_vn | ⬜ `planned` |
 | `W3-T4` | Day 20 (Sat) | `short_derived` | EP #02 Derived Short: Why Cranking Blowers to DO 4 mg/L Wastes Electricity & Shears Bio-Flocs | youtube_shorts, instagram_reels, tiktok, facebook_reels | 🟡 `in_progress` |

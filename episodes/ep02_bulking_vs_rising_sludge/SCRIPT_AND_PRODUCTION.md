@@ -25,20 +25,20 @@
 
 ---
 
-## 2. Full 8-Chapter Script & Visual Cue Sheet (~1,150 Words · ~7.4 min)
+## 2. Full 8-Chapter Script & Visual Cue Sheet (1,410 Words · `10:14` Verified · `1920×1080 @ 60fps`)
 
-*All narration strings are 1:1 synchronized with [`storyboards/ep02_bulking_vs_rising_sludge.json`](../../storyboards/ep02_bulking_vs_rising_sludge.json).*
+*All narration strings are 1:1 synchronized with [`storyboards/ep02_bulking_vs_rising_sludge.json`](../../storyboards/ep02_bulking_vs_rising_sludge.json). Exact timestamps verified from Cloud Render `#46347148146` (`160.1 MB`, `48 kHz` Kokoro-82M `am_michael`, `4/4 QA PASS`).*
 
-| # | Time (Est.) | Chapter | Engine v2.5 Visual Scene | Key Engineering Takeaway |
+| # | Exact Time | Chapter | Engine v2.5 Visual Scene | Key Engineering Takeaway |
 | :---: | :---: | :--- | :--- | :--- |
-| **1** | `0:00 – 0:55` | The 3 AM Nightmare | `sim` (`wide` → `clarifier_upper`) | Crystal-clear at midnight → solids over weir by 6 AM; wrong fix accelerates failure |
-| **2** | `0:55 – 1:52` | The Living Machine | `sim` (`diffusers` → `clarifier_bottom` → `ras_pump`) | Optimal `DO ~2.0 mg/L`, dense emerald flocs (`SVI ~110`), continuous RAS recycle |
-| **3** | `1:52 – 2:48` | Filamentous Bulking | `sim` (`DO 0.4` → `filaments` → `clarifier_upper`) | Low DO `<1.0 mg/L` lets high-surface-area red filaments bridge flocs (`SVI > 250`) |
-| **4** | `2:48 – 3:48` | SVI & F/M Danger Zone | **`svi_fm_lab`** (`0→30 min` cylinders + F/M U-curve) | 1,000 mL settleometer (`315` vs `870 mL`), F/M `0.60–1.25` danger band & `BOD:N:P = 100:5:1` |
-| **5** | `3:48 – 4:46` | Rising Sludge (`N₂`) | `sim` (`DO 2.1`, `SRT 4.0h` → `ras_pump` → `clarifier_bottom` → `surface`) | Perfect DO, yet slow RAS traps sludge `>3.5 h` → anoxic `NO₃⁻ → N₂` gas balloons float mats |
-| **6** | `4:46 – 5:50` | The Fatal Mistake | **`diagnosis_matrix`** (`both` → `bulking` → `rising` → `mistake`) | 60-min jar test separates twins; cranking blowers during Rising Sludge makes MORE `NO₃⁻` & WORSE scum! |
-| **7** | `5:50 – 6:42` | The Energy Trap | **`cost_reality`** (`DO 2.0` → `3.6` → `2.0`) | Blowers eat `50–65%` of electricity; `DO 2.0→3.6` wastes `$2,400+/mo` & shears flocs |
-| **8** | `6:42 – 7:30` | Operator Playbook | `sim` (recovery → `clarifier_bottom` → `wide`) | 3-step recovery protocol + **60s Rescue Challenge** Web Lab CTA + EP #03 (`7.14` Alkalinity) teaser |
+| **1** | `00:00 – 01:11` | The 3 AM Nightmare | `sim` (`wide` → `clarifier_upper`) | Crystal-clear at midnight → solids over weir by 6 AM; wrong fix accelerates failure |
+| **2** | `01:11 – 02:28` | The Living Machine | `sim` (`diffusers` → `clarifier_bottom` → `ras_pump`) | Optimal `DO ~2.0 mg/L`, dense emerald flocs (`SVI ~110`), continuous RAS recycle |
+| **3** | `02:28 – 03:41` | Filamentous Bulking | `sim` (`DO 0.4` → `filaments` → `clarifier_upper`) | Low DO `<1.0 mg/L` lets high-surface-area red filaments bridge flocs (`SVI > 250`) |
+| **4** | `03:41 – 04:58` | SVI & F/M Danger Zone | **`svi_fm_lab`** (`0→30 min` cylinders + F/M U-curve) | 1,000 mL settleometer (`315` vs `870 mL`), F/M `0.60–1.25` danger band & `BOD:N:P = 100:5:1` |
+| **5** | `04:58 – 06:14` | Rising Sludge (`N₂`) | `sim` (`DO 2.1`, `SRT 4.0h` → `ras_pump` → `clarifier_bottom` → `surface`) | Perfect DO, yet slow RAS traps sludge `>3.5 h` → anoxic `NO₃⁻ → N₂` gas balloons float mats |
+| **6** | `06:14 – 07:40` | The Fatal Mistake | **`diagnosis_matrix`** (`both` → `bulking` → `rising` → `mistake`) | 60-min jar test separates twins; cranking blowers during Rising Sludge makes MORE `NO₃⁻` & WORSE scum! |
+| **7** | `07:40 – 08:55` | The Energy Trap | **`cost_reality`** (`DO 2.0` → `3.6` → `2.0`) | Blowers eat `50–65%` of electricity; `DO 2.0→3.6` wastes `$2,400+/mo` & shears flocs |
+| **8** | `08:55 – 10:14` | Operator Playbook | `sim` (recovery → `clarifier_bottom` → `wide`) | 3-step recovery protocol + **60s Rescue Challenge** Web Lab CTA + EP #03 (`7.14` Alkalinity) teaser |
 
 ---
 
@@ -57,13 +57,13 @@ In this episode, we step inside a live 60fps activated sludge bioreactor to trig
 
 ⏱ CHAPTERS:
 00:00 The 3 AM Permit Violation Nightmare
-00:55 Inside a Healthy Activated Sludge Ecosystem (DO, Flocs & RAS)
-01:52 Failure #1: Low DO & Filamentous Bulking (SVI > 250)
-02:48 30-Minute Settleometer Test, F/M Danger Zone & BOD:N:P = 100:5:1
-03:48 Failure #2: Slow RAS & Denitrification Rising Sludge (N₂ Bubbles)
-04:46 The 60-Minute Jar Test & The #1 Fatal Operator Mistake
-05:50 Why Operators Don't Max Out Air Blowers (Energy & Shear Curve)
-06:42 The 3-Step Recovery Playbook & 60s Rescue Challenge
+01:11 Inside a Healthy Activated Sludge Ecosystem (DO, Flocs & RAS)
+02:28 Failure #1: Low DO & Filamentous Bulking (SVI > 250)
+03:41 30-Minute Settleometer Test, F/M Danger Zone & BOD:N:P = 100:5:1
+04:58 Failure #2: Slow RAS & Denitrification Rising Sludge (N₂ Bubbles)
+06:14 The 60-Minute Jar Test & The #1 Fatal Operator Mistake
+07:40 Why Operators Don't Max Out Air Blowers (Energy & Shear Curve)
+08:55 The 3-Step Recovery Playbook & 60s Rescue Challenge
 
 📚 Previous Episode (EP #01): How a 5-Star Beach Resort Hides a 500,000L Sewage Plant Underground:
 https://www.youtube.com/watch?v=yQblz-zcCks
@@ -72,7 +72,7 @@ https://www.youtube.com/watch?v=yQblz-zcCks
 
 #WastewaterEngineering #ActivatedSludge #EnvironmentalEngineering #WaterTreatment #CivilEngineering #PracticalEngineering
 ```
-*(Update exact chapter timestamps from `output/ep02_60fps_timing.json` after rendering!)*
+*(Timestamps verified frame-for-frame against `ep02_bulking_vs_rising_sludge_full_episode_60fps_timing.json` from Run `#46347148146`.)*
 
 ### Pinned Comment:
 ```text
