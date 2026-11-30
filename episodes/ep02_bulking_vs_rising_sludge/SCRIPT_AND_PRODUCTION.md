@@ -58,7 +58,7 @@ In this episode, we step inside a live 60fps activated sludge bioreactor to trig
 ⏱ CHAPTERS:
 00:00 The 3 AM Permit Violation Nightmare
 01:11 Inside a Healthy Activated Sludge Ecosystem (DO, Flocs & RAS)
-02:28 Failure #1: Low DO & Filamentous Bulking (SVI > 250)
+02:28 Failure #1: Low DO & Filamentous Bulking (SVI Above 250)
 03:41 30-Minute Settleometer Test, F/M Danger Zone & BOD:N:P = 100:5:1
 04:58 Failure #2: Slow RAS & Denitrification Rising Sludge (N₂ Bubbles)
 06:14 The 60-Minute Jar Test & The #1 Fatal Operator Mistake
@@ -111,7 +111,7 @@ Pure browser Canvas, no login or ads. Hit the red "60s Rescue Challenge" button 
 
 **First Comment:**
 ```text
-If anyone wants the 7-minute walkthrough on separating filamentous bulking vs. denitrification rising sludge (and why cranking blowers during rising sludge makes nitrate/N2 scum worse), I recorded it here: <INSERT_EP02_YOUTUBE_URL>
+If anyone wants the 10-minute walkthrough on separating filamentous bulking vs. denitrification rising sludge (and why cranking blowers during rising sludge makes nitrate/N2 scum worse), I recorded it here: https://www.youtube.com/watch?v=NdjcOhtRE5E
 ```
 
 ---
