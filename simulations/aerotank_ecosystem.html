@@ -2400,5 +2400,15 @@
   }
 })();
 </script>
+<!-- Privacy-friendly Web Lab analytics (auto-disabled during headless capture=1 & local file:// renders) -->
+<script>
+  if (!location.search.includes('capture=1') && location.protocol.startsWith('http')) {
+    var gc = document.createElement('script');
+    gc.setAttribute('data-goatcounter', 'https://watertech.goatcounter.com/count');
+    gc.async = true;
+    gc.src = 'https://gc.zgo.at/count.js';
+    document.head.appendChild(gc);
+  }
+</script>
 </body>
 </html>
