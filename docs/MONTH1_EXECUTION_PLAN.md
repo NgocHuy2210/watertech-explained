@@ -41,7 +41,7 @@
 | `W2-T2` | 04/12 (Fri) | `short_textbook` | Textbook Short #01 (TB-01): Why Grit Chambers Spin at Exactly 0.3 m/s (Sink Sand, Float Organics) | youtube_shorts, instagram_reels, tiktok, facebook_reels | 🟢 `qa_passed` |
 | `W2-T3` | 06/12 (Sun) | `carousel` | Carousel #02 (TB-10): 'The 10% Oxygen Tax — Why Blowers Eat 60% of Wastewater Power Bills' | linkedin_pdf, instagram_carousel, facebook_vn | 🟢 `qa_passed` |
 | `W2-T4` | Day 13 (Sat) | `short_derived` | EP #01 Derived Short 1B: Why Underground Sewage Tanks NEVER Overflow Over the Top Wall (-3.0m Slots) | youtube_shorts, instagram_reels, tiktok, facebook_reels | ⬜ `planned` |
-| `W2-T5` | Day 14 (Sun) | `kpi_gate` | EP #01 7-Day Retention & CTR Review (A/B Thumbnail & Title Check) | youtube_studio, ops_dashboard | ⬜ `planned` |
+| `W2-T5` | 06/12 (Sun) | `kpi_gate` | EP #01 7-Day Gate 1 Audit (YouTube Studio CTR, AVD & Sub Conversion Check) | youtube_studio, ops_dashboard | ⬜ `planned` |
 
 ### Week 3 (2026-12-14 -> 2026-12-20) — Ship Flagship EP #02 (Bulking vs. Rising Sludge) + Interactive Simulator Push
 *Publish EP #02 Long-Form (Engine v2 + Kokoro-82M), SVI 30-Min Carousel, BOD:N:P Textbook Short, and Reddit Simulator post.*
