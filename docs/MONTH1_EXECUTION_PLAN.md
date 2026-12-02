@@ -32,8 +32,8 @@
 | `W1-T4` | Day 5 (Fri) | `short_derived` | EP #01 Derived Short (short_60s · Kokoro-82M am_michael) linking Related Video -> EP #01 | youtube_shorts, instagram_reels, tiktok, facebook_reels | ✅ `published` |
 | `W1-T5` | Day 6 (Sat) | `reddit` | Reddit Organic Post #01: Native 6s Blender v4 X-Ray Wipe + Interactive 2D/3D Underground Plant Web Lab | reddit | ✅ `published` |
 
-### Week 2 (2026-12-07 -> 2026-12-13) — Launch Textbook Knowledge Engine (Stream B Shorts) + EP #01 Retention Tuning
-*Publish first cross-referenced Textbook Short (TB-01 Grit 0.3 m/s), 10% Oxygen Tax Carousel, and check EP #01 7-day CTR/AVD.*
+### Week 2 (2026-12-07 -> 2026-12-13) — Launch Textbook Knowledge Engine (Stream B Shorts) + EP #01 Gate 1 & EP #02 Pull-Forward
+*Publish TB-01 Grit 0.3 m/s Short, 10% Oxygen Tax Carousel, audit EP #01 7-day CTR/AVD (06/12), and pull EP #02 forward to 09–10/12.*
 
 | ID | Day | Pillar | Deliverable | Platforms | Status |
 | :---: | :---: | :--- | :--- | :--- | :---: |
@@ -43,8 +43,8 @@
 | `W2-T4` | 08/12 (Tue) | `short_derived` | EP #01 Derived Short 1B: Why Underground Sewage Tanks NEVER Overflow Over the Top Wall (-3.0m Slots) | youtube_shorts, instagram_reels, tiktok, facebook_reels | 🟢 `qa_passed` |
 | `W2-T5` | 06/12 (Sun) | `kpi_gate` | EP #01 7-Day Gate 1 Audit (YouTube Studio CTR, AVD & Sub Conversion Check) | youtube_studio, ops_dashboard | 🟢 `qa_passed` |
 
-### Week 3 (2026-12-14 -> 2026-12-20) — Ship Flagship EP #02 (Bulking vs. Rising Sludge) + Interactive Simulator Push
-*Publish EP #02 Long-Form (Engine v2 + Kokoro-82M), SVI 30-Min Carousel, BOD:N:P Textbook Short, and Reddit Simulator post.*
+### Week 3 (2026-12-14 -> 2026-12-20) — Sprint B Holiday Push: Ship EP #03 (Underground Tank Buoyancy) + Simulator Shorts
+*Ship EP #03 Flagship (19/12) for US holiday viewing spike alongside automated SVI Carousel, BOD:N:P Short, and Reddit Simulator post.*
 
 | ID | Day | Pillar | Deliverable | Platforms | Status |
 | :---: | :---: | :--- | :--- | :--- | :---: |
@@ -53,9 +53,10 @@
 | `W3-T3` | 10/12 (Thu) | `carousel` | Carousel #03 (TB-06): 'SVI 30-Minute Glass Cylinder & F/M Danger Zone Cheat-Sheet' | linkedin_pdf, instagram_carousel, facebook_vn | 🟢 `qa_passed` |
 | `W3-T4` | 17/12 (Thu) | `short_derived` | EP #02 Derived Short: Why Cranking Blowers to DO 4 mg/L Wastes Electricity & Shears Bio-Flocs | youtube_shorts, instagram_reels, tiktok, facebook_reels | 🟢 `qa_passed` |
 | `W3-T5` | 19/12 (Sat) | `reddit` | Reddit Organic Post #02: Interactive Activated Sludge & Blower Cost Simulator (aerotank_ecosystem.html) | reddit | 🟢 `qa_passed` |
+| `W3-T6` | 19/12 (Sat) | `long_form` | EP #03 Flagship (Sprint B): Why Empty Underground Concrete Tanks Float Out of the Ground Like Submarines (Hydrostatic Uplift Engineering) | youtube_long, github_pages | ⬜ `planned` |
 
-### Week 4 (2026-12-21 -> 2026-12-27) — Textbook Authority Sprint + Month 1 Gate 1 Validation Audit
-*Ship 3 high-save Textbook Shorts (TB-03 Egg Sewer, TB-04 7.14 Alkalinity, TB-05 Anoxic vs Anaerobic) + Reuse Carousel + Gate 1 Audit.*
+### Week 4 (2026-12-21 -> 2026-12-31) — Sprint B New Year Push: Ship EP #04 (Singapore NEWater) + Textbook Authority Shorts
+*Ship EP #04 Flagship (29/12) + 3 automated Textbook Shorts (TB-03/04/05) + Reuse Carousel + Month 1 Gate 1 Validation Audit.*
 
 | ID | Day | Pillar | Deliverable | Platforms | Status |
 | :---: | :---: | :--- | :--- | :--- | :---: |
@@ -64,6 +65,29 @@
 | `W4-T3` | 24/12 (Thu) | `carousel` | Carousel #04 (TB-08): 'How Sewage Becomes <2 NTU Class-A Urban Reuse Water (4-Barrier Cheat-Sheet)' | linkedin_pdf, instagram_carousel, facebook_vn | 🟢 `qa_passed` |
 | `W4-T4` | 26/12 (Sat) | `short_textbook` | Textbook Short #05 (TB-05): Anoxic vs. Anaerobic — The 1-Word Mistake in 80% of Engineering Interviews | youtube_shorts, instagram_reels, tiktok, facebook_reels | 🟢 `qa_passed` |
 | `W4-T5` | 27/12 (Sun) | `kpi_gate` | Month 1 Gate 1 Validation Audit & Month 2 Sprint Lock (EP #03 & EP #04) | ops_dashboard, telegram_studio | 🟢 `qa_passed` |
+| `W4-T6` | 29/12 (Tue) | `long_form` | EP #04 Flagship (Sprint B): How Singapore Turns Raw Sewage Into Ultra-Pure Drinking Water (Multi-Barrier NEWater Design) | youtube_long, github_pages | ⬜ `planned` |
+
+### Week 5 (2027-01-01 -> 2027-01-10) — Sprint B Q1 Browse Vacuum #1: Ship EP #05 (H₂S Sewer Crown Corrosion)
+*Capture Q1 US Browse vacuum while big creators pause after Q4: ship EP #05 (08/01) combining hydraulics, egg-shaped sewer design, and concrete corrosion.*
+
+| ID | Day | Pillar | Deliverable | Platforms | Status |
+| :---: | :---: | :--- | :--- | :--- | :---: |
+| `W5-T1` | 08/01 (Fri) | `long_form` | EP #05 Flagship (Sprint B): Why Concrete Sewer Pipes Dissolve From the Inside (H₂S Crown Corrosion & Egg-Shaped Hydraulic Design) | youtube_long, github_pages | ⬜ `planned` |
+
+### Week 6 (2027-01-11 -> 2027-01-20) — Sprint B Q1 Browse Vacuum #2: Ship EP #06 (10% Oxygen Tax & Blower VFD Design)
+*Ship EP #06 (18/01) showcasing Process + Electrical/VFD engineering design behind aeration energy bills.*
+
+| ID | Day | Pillar | Deliverable | Platforms | Status |
+| :---: | :---: | :--- | :--- | :--- | :---: |
+| `W6-T1` | 18/01 (Mon) | `long_form` | EP #06 Flagship (Sprint B): Why Wastewater Plants Waste 90% of the Air They Pump (The 10% Oxygen Tax & Blower VFD Design) | youtube_long, github_pages | ⬜ `planned` |
+
+### Week 7 (2027-01-21 -> 2027-01-31) — Sprint B Q1 Push #3: Ship EP #07 (Hydraulic Profile Blueprint) + Pre-Feb-2027 YPP Audit
+*Ship EP #07 (28/01) on gravity hydraulic profiles and complete the Jan 31 Pre-Feb-2027 YPP checkpoint audit.*
+
+| ID | Day | Pillar | Deliverable | Platforms | Status |
+| :---: | :---: | :--- | :--- | :--- | :---: |
+| `W7-T1` | 28/01 (Thu) | `long_form` | EP #07 Flagship (Sprint B): Why Every Wastewater Plant Is Designed Strictly Downhill (Hydraulic Profile Blueprint) | youtube_long, github_pages | ⬜ `planned` |
+| `W7-T2` | 31/01 (Sun) | `kpi_gate` | Pre-Feb-2027 YPP Checkpoint & Sprint B 7-Episode Retention Audit | youtube_studio, ops_dashboard | ⬜ `planned` |
 
 ---
 

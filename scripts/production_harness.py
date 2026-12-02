@@ -500,8 +500,11 @@ def cmd_audit_ypp(_args):
         sb_rel = next((a for a in assets if a.startswith("storyboards/") and a.endswith(".json")), "")
         doc_rel = next((a for a in assets if a.endswith(".md")), "")
         if pillar == "short_staged":
-            print(f"  [LEGACY] {t['id']} ({t['status']}) — Retired batch-1 slideshow ({t['title'][:58]}). Do NOT make new slideshows.")
+            print(f"  [LEGACY]  {t['id']} ({t['status']}) — Retired batch-1 slideshow ({t['title'][:58]}). Do NOT make new slideshows.")
             warnings.append(f"{t['id']} is a legacy batch-1 slideshow; ensure Long-Form episodes dominate channel watch time.")
+            continue
+        if t.get("status") == "planned":
+            print(f"  [PLANNED] {t['id']} ({pillar:<14}) | target={t.get('day_target',''):<12} | {t['title'][:58]}")
             continue
         modern_total += 1
         sb_path = (ROOT / sb_rel) if sb_rel else None
