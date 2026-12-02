@@ -11,15 +11,12 @@
 ## 1. YouTube Packaging (A/B Titles & Thumbnail)
 
 ### Title Options (Test CTR > 4%)
-- **Option A (Primary — Curiosity + Scale):** `How a 5-Star Beach Resort Hides a 500,000-Liter Sewage Plant Underground`
-- **Option B (Engineering Mystery):** `What's Really Buried Under a Luxury Beach Resort? (500 m³/Day Sewage Plant Explained)`
+- **Option A (Initial — 2.5% CTR on 914 Browse impressions):** `How a 5-Star Beach Resort Hides a 500,000-Liter Sewage Plant Underground`
+- **Option B (Active — Engineering Filter, Live 2026-12-02):** `What's Buried Under a Beach Resort? (500,000L Sewage Plant Blueprint)`
 - **Option C (Student/Blueprint Angle):** `Inside an Underground 500,000L Wastewater Plant: Reading the Real Blueprint`
 
-### Thumbnail Brief (Using Blender v4 Matched Camera Pair!)
-- **Background Split (Diagonal Neon Cyan X-Ray Line):**
-  - **Left 45%:** `output/surface_gpu_v4.png` — sunny tropical beach resort lawn, palm trees, warm terracotta pavilion.
-  - **Right 55%:** `output/resort_xray_gpu_v4.png` — ghosted ground exposing glowing emerald MBBR aeration tanks, 30° concrete clarifier cone, and bright piping underground.
-- **Big Text (Max 3 Words, Bold Condensed White/Yellow):** **`500,000 L / DAY`** + small red arrow pointing straight down under the grass: **`HIDDEN BELOW`**
+### Thumbnail Assets
+- **v2 (Live 2026-12-02):** `episodes/ep01_underground_resort_plant/thumbnail_ep01_v2_1280x720.jpg` — high-contrast 32%/68% sunlit beach resort vs. dark monolithic concrete cutaway (`500,000L HIDDEN BELOW`, `-4.5m` depth line, glowing cyan aeration + emerald clarifier).
 - **Rule:** Keep zero clutter, zero paragraph text, high contrast at mobile thumbnail size (`168×94 px`).
 
 ---
