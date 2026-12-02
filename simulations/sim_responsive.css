@@ -1,15 +1,24 @@
-/* WaterTech Explained — Unified Responsive Shell for All Interactive HTML5 Simulators
- * Separates Interactive Mode (Phone / Tablet / Desktop Flex App Shell — ZERO overlap)
- * from Broadcast Video Capture Mode (?capture=1 -> full-bleed 16:9 / 9:16 overlays).
+/* WaterTech Explained — Unified Responsive Shell v2 for All Interactive HTML5 Simulators
+ * Fixes tablet/mobile browser-chrome viewport clipping (100dvh + safe-area-inset, NEVER min-height: 100vh!)
+ * and strictly isolates ?capture=1 broadcast video rendering.
  */
 
 /* ===== INTERACTIVE MODE (Default: Phone, Tablet, Desktop) ===== */
+html:has(body:not(.capture-mode)) {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+}
+
 body:not(.capture-mode) {
   display: flex;
   flex-direction: column;
   width: 100%;
+  height: 100%;
   height: 100dvh;
-  min-height: 100vh;
+  min-height: 0 !important;
+  max-height: 100dvh;
   overflow: hidden;
   background: var(--bg, #050d17);
 }
@@ -24,9 +33,9 @@ body:not(.capture-mode) .hud-top {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 8px 12px;
-  padding: 10px 16px;
-  background: rgba(5, 13, 23, 0.94);
+  gap: 6px 10px;
+  padding: 8px 14px;
+  background: rgba(5, 13, 23, 0.95);
   border-bottom: 1px solid rgba(29, 67, 104, 0.55);
   pointer-events: auto !important;
   z-index: 20;
@@ -34,7 +43,7 @@ body:not(.capture-mode) .hud-top {
 
 body:not(.capture-mode) .brand-pill {
   font-size: clamp(11px, 1.3vw, 14px) !important;
-  padding: 6px 12px !important;
+  padding: 5px 12px !important;
   gap: 7px !important;
   text-decoration: none;
   cursor: pointer;
@@ -42,7 +51,7 @@ body:not(.capture-mode) .brand-pill {
 
 body:not(.capture-mode) .chap-pill {
   font-size: clamp(10px, 1.25vw, 13px) !important;
-  padding: 6px 12px !important;
+  padding: 5px 12px !important;
   max-width: 100%;
   white-space: nowrap;
   overflow: hidden;
@@ -67,13 +76,11 @@ body:not(.capture-mode) .bottom-dock {
   flex: 0 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 8px 16px max(10px, env(safe-area-inset-bottom));
-  background: rgba(5, 13, 23, 0.96);
+  gap: 6px;
+  padding: 8px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: rgba(5, 13, 23, 0.97);
   border-top: 1px solid rgba(29, 67, 104, 0.55);
   z-index: 20;
-  max-height: 44dvh;
-  overflow-y: auto;
 }
 
 body:not(.capture-mode) .controls {
@@ -84,24 +91,24 @@ body:not(.capture-mode) .controls {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 10px;
-  padding: 9px 14px !important;
-  border-radius: 12px !important;
+  gap: 6px 10px;
+  padding: 8px 12px !important;
+  border-radius: 10px !important;
   pointer-events: auto !important;
 }
 
 body:not(.capture-mode) .controls label,
 body:not(.capture-mode) .controls strong {
-  font-size: clamp(12px, 1.3vw, 13px) !important;
+  font-size: clamp(11px, 1.25vw, 13px) !important;
 }
 
 body:not(.capture-mode) .controls input[type="range"] {
-  flex: 1 1 150px;
-  min-width: 120px;
+  flex: 1 1 140px;
+  min-width: 110px;
 }
 
 body:not(.capture-mode) .controls .btn {
-  padding: 6px 11px !important;
+  padding: 5px 10px !important;
   font-size: clamp(11px, 1.2vw, 13px) !important;
   line-height: 1.25;
 }
@@ -113,25 +120,25 @@ body:not(.capture-mode) .hud-bottom {
   bottom: auto !important;
   display: flex;
   flex-direction: column;
-  gap: 6px !important;
+  gap: 4px !important;
   pointer-events: auto !important;
 }
 
 body:not(.capture-mode) .caption-card {
-  padding: 10px 14px !important;
+  padding: 8px 12px !important;
   border-radius: 10px !important;
   border-left-width: 4px !important;
   box-shadow: none !important;
 }
 
 body:not(.capture-mode) .caption-sub {
-  font-size: clamp(10px, 1.1vw, 12px) !important;
-  margin-bottom: 3px !important;
+  font-size: clamp(10px, 1.05vw, 12px) !important;
+  margin-bottom: 2px !important;
 }
 
 body:not(.capture-mode) .caption-main {
-  font-size: clamp(12px, 1.45vw, 16px) !important;
-  line-height: 1.35 !important;
+  font-size: clamp(12px, 1.35vw, 15px) !important;
+  line-height: 1.32 !important;
 }
 
 body:not(.capture-mode) .prog-track {
@@ -141,20 +148,64 @@ body:not(.capture-mode) .prog-track {
 /* Tablet & Phone tightening */
 @media (max-width: 900px) {
   body:not(.capture-mode) .hud-top {
-    padding: 8px 12px;
-    gap: 6px 8px;
+    padding: 7px 12px;
+    gap: 5px 8px;
   }
   body:not(.capture-mode) .bottom-dock {
-    padding: 6px 12px max(8px, env(safe-area-inset-bottom));
+    padding: 6px 12px calc(12px + env(safe-area-inset-bottom, 0px));
     gap: 6px;
-    max-height: 46dvh;
   }
   body:not(.capture-mode) .controls {
-    padding: 8px 10px !important;
+    padding: 7px 10px !important;
     gap: 6px !important;
   }
   body:not(.capture-mode) .caption-card {
-    padding: 8px 12px !important;
+    padding: 7px 10px !important;
+  }
+}
+
+/* Short landscape tablets / laptops with visible address & nav bars */
+@media (max-height: 700px) {
+  body:not(.capture-mode) .hud-top {
+    padding: 5px 12px;
+  }
+  body:not(.capture-mode) .brand-pill,
+  body:not(.capture-mode) .chap-pill {
+    padding: 4px 10px !important;
+    font-size: 11px !important;
+  }
+  body:not(.capture-mode) .bottom-dock {
+    padding: 5px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+    gap: 5px;
+  }
+  body:not(.capture-mode) .controls {
+    padding: 5px 10px !important;
+    gap: 5px 8px !important;
+  }
+  body:not(.capture-mode) .caption-card {
+    padding: 6px 10px !important;
+  }
+  body:not(.capture-mode) .caption-sub {
+    font-size: 10px !important;
+  }
+  body:not(.capture-mode) .caption-main {
+    font-size: 12px !important;
+    line-height: 1.28 !important;
+  }
+}
+
+/* Ultra-short split-screen fallback: allow smooth vertical scroll so footer is NEVER clipped */
+@media (max-height: 500px) {
+  html:has(body:not(.capture-mode)),
+  body:not(.capture-mode) {
+    height: auto !important;
+    max-height: none !important;
+    overflow-y: auto !important;
+  }
+  body:not(.capture-mode) .stage-wrap {
+    flex: 0 0 auto;
+    height: 68dvh;
+    min-height: 280px;
   }
 }
 
