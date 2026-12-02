@@ -50,9 +50,9 @@
 | :---: | :---: | :--- | :--- | :--- | :---: |
 | `W3-T1` | Day 17 (Wed) | `long_form` | EP #02 Flagship: Why Wastewater Plants Suddenly Fail Overnight — Bulking vs. Rising Sludge (8.5 min) | youtube_long, github_pages | 🟢 `qa_passed` |
 | `W3-T2` | Day 18 (Thu) | `short_textbook` | Textbook Short #02 (TB-02): BOD:N:P = 100:5:1 — Why Starving Bacteria Triggers Filamentous Bulking | youtube_shorts, instagram_reels, tiktok, facebook_reels | ⬜ `planned` |
-| `W3-T3` | Day 19 (Fri) | `carousel` | Carousel #03 (TB-06): 'SVI 30-Minute Glass Cylinder & F/M Danger Zone Cheat-Sheet' | linkedin_pdf, instagram_carousel, facebook_vn | ⬜ `planned` |
+| `W3-T3` | Day 19 (Fri) | `carousel` | Carousel #03 (TB-06): 'SVI 30-Minute Glass Cylinder & F/M Danger Zone Cheat-Sheet' | linkedin_pdf, instagram_carousel, facebook_vn | 🟢 `qa_passed` |
 | `W3-T4` | Day 20 (Sat) | `short_derived` | EP #02 Derived Short: Why Cranking Blowers to DO 4 mg/L Wastes Electricity & Shears Bio-Flocs | youtube_shorts, instagram_reels, tiktok, facebook_reels | 🟡 `in_progress` |
-| `W3-T5` | Day 21 (Sun) | `reddit` | Reddit Organic Post #02: Interactive Activated Sludge & Blower Cost Simulator (aerotank_ecosystem.html) | reddit | ⬜ `planned` |
+| `W3-T5` | Day 21 (Sun) | `reddit` | Reddit Organic Post #02: Interactive Activated Sludge & Blower Cost Simulator (aerotank_ecosystem.html) | reddit | 🟢 `qa_passed` |
 
 ### Week 4 (2026-12-21 -> 2026-12-27) — Textbook Authority Sprint + Month 1 Gate 1 Validation Audit
 *Ship 3 high-save Textbook Shorts (TB-03 Egg Sewer, TB-04 7.14 Alkalinity, TB-05 Anoxic vs Anaerobic) + Reuse Carousel + Gate 1 Audit.*
@@ -61,7 +61,7 @@
 | :---: | :---: | :--- | :--- | :--- | :---: |
 | `W4-T1` | Day 22 (Mon) | `short_textbook` | Textbook Short #03 (TB-03): Why Municipal Sewers Are Egg-Shaped & Never Run 100% Full | youtube_shorts, instagram_reels, tiktok, facebook_reels | ⬜ `planned` |
 | `W4-T2` | Day 24 (Wed) | `short_textbook` | Textbook Short #04 (TB-04): Why Ammonia Nitrification Crashes pH (The 7.14 Alkalinity Rule) | youtube_shorts, instagram_reels, tiktok, facebook_reels | ⬜ `planned` |
-| `W4-T3` | Day 25 (Thu) | `carousel` | Carousel #04 (TB-08): 'How Sewage Becomes <2 NTU Class-A Urban Reuse Water (4-Barrier Cheat-Sheet)' | linkedin_pdf, instagram_carousel, facebook_vn | ⬜ `planned` |
+| `W4-T3` | Day 25 (Thu) | `carousel` | Carousel #04 (TB-08): 'How Sewage Becomes <2 NTU Class-A Urban Reuse Water (4-Barrier Cheat-Sheet)' | linkedin_pdf, instagram_carousel, facebook_vn | 🟢 `qa_passed` |
 | `W4-T4` | Day 26 (Fri) | `short_textbook` | Textbook Short #05 (TB-05): Anoxic vs. Anaerobic — The 1-Word Mistake in 80% of Engineering Interviews | youtube_shorts, instagram_reels, tiktok, facebook_reels | ⬜ `planned` |
 | `W4-T5` | Day 28 (Sun) | `kpi_gate` | Month 1 Gate 1 Validation Audit & Month 2 Sprint Lock (EP #03 & EP #04) | ops_dashboard, telegram_studio | ⬜ `planned` |
 

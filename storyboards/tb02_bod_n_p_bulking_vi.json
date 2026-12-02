@@ -1,0 +1,53 @@
+{
+  "sim_file": "simulations/aerotank_ecosystem.html",
+  "title": "Tỷ lệ vàng BOD:N:P = 100:5:1 — Thiếu dinh dưỡng, bể sinh học vỡ trận thế nào?",
+  "modes": {
+    "short_60s": {
+      "label": "Textbook Short #02 VN (W3-T2 · TB-02 · ~46s · Edge-TTS 9:16)",
+      "warmup_frames": 45,
+      "chapters": [
+        {
+          "pill": "TỶ LỆ VÀNG 100 : 5 : 1",
+          "sub": "VÌ SAO THỪA CARBON VẪN LÀM SẬP BỂ?",
+          "caption": "Nước thải bia, thực phẩm, giấy cực giàu đường Carbon — nhưng thiếu Nitơ & Phốt pho là bể lắng vỡ trận ngay!",
+          "narration": "Nước thải ngành thực phẩm, nhà máy bia và giấy chứa cực kỳ nhiều đường carbon. Nghe tưởng là đại tiệc cho vi sinh đúng không? Sai hoàn toàn. Nếu chỉ cho vi sinh ăn đường mà thiếu nitơ và phốt pho, cả bể lắng sẽ vỡ trận.",
+          "params": { "scene": "reactor", "do": 2.2, "bod": 420, "srt": 1.2, "instant": true },
+          "cues": [
+            { "at": 0.0, "do": 2.2, "bod": 420 },
+            { "at": 0.60, "do": 0.9, "bod": 460 }
+          ]
+        },
+        {
+          "pill": "VI KHUẨN SỢI BÙNG PHÁT",
+          "sub": "CHỈ SỐ SVI VỌT TRÊN 250 mL/g",
+          "caption": "Vi sinh hiếu khí cần đúng tỷ lệ BOD:N:P = 100:5:1 — thiếu N/P làm vi khuẩn sợi đan lưới kéo bùn không chịu lắng!",
+          "narration": "Để tạo bông bùn chắc và lắng nhanh, vi sinh hiếu khí đòi hỏi tỷ lệ vàng một trăm B O D, năm nitơ và một phốt pho. Hễ hụt nitơ hoặc phốt pho, vi khuẩn tạo bông ngừng phát triển và nhường sân cho vi khuẩn sợi gây trương nở bùn.",
+          "params": { "scene": "svi_fm_lab", "do": 0.7, "bod": 460, "srt": 1.2 },
+          "cues": [
+            { "at": 0.0, "scene": "svi_fm_lab", "do": 0.7, "bod": 460 }
+          ]
+        },
+        {
+          "pill": "CÁCH CỨU THỰC CHIẾN",
+          "sub": "CHÂM BÙ URÊ (N) & PHÂN DAP (P)",
+          "caption": "Châm Urê & DAP đầu bể giữ dư NH₄⁺ >1 mg/L và PO₄ >0,5 mg/L → SVI hạ ngay về 110 mL/g!",
+          "narration": "Kỹ sư vận hành xử lý bệnh này bằng cách châm bù phân urê và phân D A P đầu bể, giữ một lượng dư nhỏ amoni và phốt phát đầu ra. Chỉ sau vài ngày, bông bùn đặc chắc trở lại và nước trong vắt.",
+          "params": { "scene": "reactor", "do": 2.2, "bod": 240, "srt": 1.2 },
+          "cues": [
+            { "at": 0.0, "scene": "reactor", "do": 2.2, "bod": 240 }
+          ]
+        },
+        {
+          "pill": "THỬ NGAY MÔ PHỎNG",
+          "sub": "WEB LAB MIỄN PHÍ · KỸ THUẬT NƯỚC",
+          "caption": "Tự kéo thanh chỉnh bể Aerotank miễn phí tại link bình luận — theo dõi kênh ngay nhé!",
+          "narration": "Hãy nhớ nằm lòng tỷ lệ một trăm năm một khi vận hành nước thải công nghiệp. Thử ngay mô phỏng ở bình luận và theo dõi kênh nhé!",
+          "params": { "scene": "svi_fm_lab", "do": 2.2, "bod": 240, "srt": 1.2 },
+          "cues": [
+            { "at": 0.0, "scene": "svi_fm_lab", "do": 2.2 }
+          ]
+        }
+      ]
+    }
+  }
+}

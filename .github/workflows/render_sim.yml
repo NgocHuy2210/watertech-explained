@@ -4,26 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       sim_name:
-        description: "Simulation storyboard name"
-        type: choice
+        description: "Simulation storyboard filename (without .json in storyboards/)"
+        type: string
         default: "aerotank_ecosystem"
-        options:
-          - aerotank_ecosystem
-          - ep01_underground_resort_plant
-          - ep01_underground_resort_plant_vi
-          - ep02_bulking_vs_rising_sludge
-          - tb01_grit_chamber_03ms
-          - tb01_grit_chamber_03ms_vi
       mode:
-        description: "Storyboard length/mode"
-        type: choice
-        default: "demo_20s"
-        options:
-          - demo_20s
-          - full_explainer
-          - full_episode
-          - short_60s
-          - short_overaeration
+        description: "Storyboard length/mode (e.g. short_60s, short_overaeration, full_episode)"
+        type: string
+        default: "short_60s"
       fps:
         description: "Locked target framerate"
         type: choice

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The 7.14 Alkalinity Rule: Nitrification pH Crash Lab — WaterTech Explained</title>
+<style>
+  :root { --bg: #050d17; --panel: rgba(9, 24, 42, 0.92); --border: #1d4368; --cyan: #38bdf8; --green: #10b981; --amber: #f59e0b; --red: #ef4444; --text: #f1f5f9; --muted: #94a3b8; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; background: var(--bg); color: var(--text); font-family: "Inter", "Segoe UI", system-ui, sans-serif; overflow: hidden; }
+  canvas#sim { display: block; width: 100%; height: 100%; }
+  .hud-top { position: fixed; top: 20px; left: 24px; right: 24px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; z-index: 10; }
+  .brand-pill { display: inline-flex; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--border); border-radius: 999px; padding: 10px 18px; font-weight: 800; font-size: 16px; color: var(--cyan); }
+  .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
+  .chap-pill { background: rgba(14, 42, 68, 0.92); border: 1px solid var(--cyan); border-radius: 999px; padding: 10px 18px; font-weight: 900; font-size: 15px; letter-spacing: 0.8px; color: #e0f2fe; text-transform: uppercase; }
+  .hud-bottom { position: fixed; left: 24px; right: 24px; bottom: 26px; display: flex; flex-direction: column; gap: 12px; pointer-events: none; z-index: 10; }
+  .caption-card { background: rgba(6, 17, 30, 0.92); border: 1px solid var(--border); border-left: 5px solid var(--amber); border-radius: 14px; padding: 16px 22px; }
+  .caption-sub { font-size: 14px; font-weight: 900; letter-spacing: 0.9px; color: var(--amber); text-transform: uppercase; margin-bottom: 6px; }
+  .caption-main { font-size: 22px; font-weight: 700; line-height: 1.35; color: #f8fafc; }
+  .prog-track { width: 100%; height: 6px; border-radius: 999px; background: rgba(148, 163, 184, 0.22); overflow: hidden; }
+  .prog-fill { width: 0%; height: 100%; background: linear-gradient(90deg, var(--amber), var(--green)); }
+  .controls { position: fixed; left: 24px; right: 24px; bottom: 138px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 12px 18px; z-index: 20; }
+  body.capture-mode .controls { display: none !important; }
+  .controls label { font-size: 14px; font-weight: 700; color: var(--muted); }
+  .controls input[type=range] { flex: 1; min-width: 150px; accent-color: var(--amber); }
+  .btn { background: #0f2942; color: #e2e8f0; border: 1px solid #2b547e; border-radius: 8px; padding: 7px 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .btn.active { background: #d97706; border-color: #fbbf24; color: #fff; }
+  @media (max-aspect-ratio: 3/4) {
+    .hud-top { top: 48px; left: 36px; right: 36px; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .brand-pill { font-size: 22px; padding: 12px 22px; }
+    .chap-pill { font-size: 20px; padding: 10px 20px; }
+    .hud-bottom { bottom: 64px; left: 36px; right: 36px; }
+    .caption-card { padding: 24px 28px; border-left-width: 7px; }
+    .caption-sub { font-size: 20px; margin-bottom: 10px; }
+    .caption-main { font-size: 32px; line-height: 1.32; }
+    .controls { bottom: 260px; left: 36px; right: 36px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="sim"></canvas>
+<div class="hud-top">
+  <div class="brand-pill"><span class="brand-dot"></span>@WATERTECHEXPLAINED</div>
+  <div class="chap-pill" id="capPill">THE 7.14 ALKALINITY RULE · NITRIFICATION</div>
+</div>
+<div class="controls" id="controls">
+  <label>Influent Alkalinity: <strong id="alkVal" style="color:#fbbf24">240 mg/L CaCO₃</strong></label>
+  <input id="alkSlider" type="range" min="120" max="420" step="5" value="240" />
+  <button class="btn" data-a="180">⚠️ Low Buffer (180 → pH Crash)</button>
+  <button class="btn active" data-a="360">✅ Safe Buffer (360 mg/L)</button>
+</div>
+<div class="hud-bottom">
+  <div class="caption-card">
+    <div class="caption-sub" id="capSub">NH₄⁺ + 2O₂ → NO₃⁻ + 2H⁺ + H₂O · ACIDIFICATION CHEMISTRY</div>
+    <div class="caption-main" id="capMain">Every 1 mg of ammonia oxidized releases acid that eats 7.14 mg of CaCO₃ alkalinity. Run out of buffer below 50 mg/L and pH crashes!</div>
+  </div>
+  <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+</div>
+<script>
+(() => {
+  const CAPTURE = new URLSearchParams(window.location.search).get("capture") === "1";
+  if (CAPTURE) document.body.classList.add("capture-mode");
+  const canvas = document.getElementById("sim"), ctx = canvas.getContext("2d");
+  const capPill = document.getElementById("capPill"), capSub = document.getElementById("capSub"), capMain = document.getElementById("capMain"), progFill = document.getElementById("progFill");
+  const alkSlider = document.getElementById("alkSlider"), alkVal = document.getElementById("alkVal");
+  let seed = 71401;
+  const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+
+  // Assume 40 mg/L NH4-N load -> consumes 40 * 7.14 = 285.6 mg/L CaCO3!
+  const state = { alkIn: 360, targetAlkIn: 360, nh4In: 40, time: 0, tick: 0 };
+  const ions = [];
+  for (let i = 0; i < 64; i++) ions.push({ x: rand(), y: rand(), vy: 0.08 + rand() * 0.14, kind: i % 3 });
+
+  function computeChem(alkIn, nh4In) {
+    const needed = nh4In * 7.14;
+    const residual = Math.max(0, alkIn - needed);
+    let ph, nh4Out, stalled;
+    if (residual >= 60) {
+      ph = 7.1 + Math.min(0.45, (residual - 60) / 300);
+      nh4Out = 0.8;
+      stalled = false;
+    } else if (residual > 15) {
+      ph = 6.35 + ((residual - 15) / 45) * 0.75;
+      nh4Out = 4.5 + (1 - (residual - 15) / 45) * 12;
+      stalled = ph < 6.6;
+    } else {
+      ph = 5.55 + (residual / 15) * 0.80;
+      nh4Out = 24.5;
+      stalled = true;
+    }
+    return { needed, residual, ph, nh4Out, stalled };
+  }
+
+  function resize() {
+    const dpr = CAPTURE ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(320, Math.floor(window.innerWidth * dpr));
+    canvas.height = Math.max(320, Math.floor(window.innerHeight * dpr));
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  function step(dt) {
+    state.tick++; state.time += dt;
+    state.alkIn += (state.targetAlkIn - state.alkIn) * Math.min(1, dt * 3.2);
+    for (const p of ions) {
+      p.y -= p.vy * dt;
+      if (p.y < 0.02) { p.y = 0.96; p.x = rand(); }
+    }
+  }
+
+  function draw() {
+    const W = canvas.width, H = canvas.height, portrait = H > W;
+    ctx.fillStyle = "#050d17"; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = "rgba(30,68,102,0.20)"; ctx.lineWidth = 1;
+    const gs = portrait ? 48 : 36;
+    for (let x = 0; x < W; x += gs) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for (let y = 0; y < H; y += gs) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+    const ch = computeChem(state.alkIn, state.nh4In);
+    const padX = portrait ? 42 : 64;
+    const topY = portrait ? 186 : 92;
+    const botY = portrait ? H - 350 : H - 175;
+    const fullW = W - padX * 2;
+
+    // Top Equation Banner
+    const eqH = portrait ? 116 : 78;
+    ctx.fillStyle = "rgba(9, 24, 42, 0.94)";
+    ctx.strokeStyle = ch.stalled ? "#ef4444" : "#10b981"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.roundRect(padX, topY, fullW, eqH, 16); ctx.fill(); ctx.stroke();
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fbbf24"; ctx.font = `900 ${portrait ? 28 : 21}px Inter, sans-serif`;
+    ctx.fillText("1 mg NH₄⁺-N  →  CONSUMES 7.14 mg CaCO₃", W / 2, topY + (portrait ? 48 : 32));
+    ctx.fillStyle = ch.stalled ? "#fca5a5" : "#6ee7b7";
+    ctx.font = `800 ${portrait ? 21 : 15}px Inter, sans-serif`;
+    ctx.fillText(`40 mg/L Ammonia needs 286 mg/L CaCO₃ · DO = 2.5 mg/L (Blowers ON!)`, W / 2, topY + (portrait ? 88 : 60));
+
+    // Middle Reactor Chamber
+    const rTop = topY + eqH + (portrait ? 28 : 20);
+    const rH = (botY - rTop) * (portrait ? 0.48 : 0.56);
+    const grad = ctx.createLinearGradient(0, rTop, 0, rTop + rH);
+    grad.addColorStop(0, ch.stalled ? "rgba(153, 27, 27, 0.55)" : "rgba(14, 116, 144, 0.52)");
+    grad.addColorStop(1, ch.stalled ? "rgba(69, 10, 10, 0.85)" : "rgba(6, 78, 59, 0.72)");
+    ctx.fillStyle = grad;
+    ctx.strokeStyle = ch.stalled ? "#ef4444" : "#38bdf8"; ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.roundRect(padX, rTop, fullW, rH, 18); ctx.fill(); ctx.stroke();
+
+    // Floating H+ acid ions & HCO3- buffer molecules
+    for (const p of ions) {
+      const px = padX + 34 + p.x * (fullW - 68);
+      const py = rTop + 36 + p.y * (rH - 72);
+      const isAcid = p.kind === 0 || (ch.stalled && p.kind === 1);
+      ctx.fillStyle = isAcid ? "rgba(248, 113, 113, 0.88)" : "rgba(52, 211, 153, 0.82)";
+      ctx.beginPath(); ctx.arc(px, py, portrait ? 18 : 13, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#050d17"; ctx.font = `900 ${portrait ? 15 : 11}px Inter, sans-serif`;
+      ctx.fillText(isAcid ? "H⁺" : "HCO₃⁻", px, py + (portrait ? 5 : 4));
+    }
+
+    // Center Reactor Status Pill
+    const boxW = Math.min(fullW - 60, portrait ? 760 : 620);
+    const boxH = portrait ? 148 : 106;
+    ctx.fillStyle = "rgba(5, 13, 23, 0.88)";
+    ctx.strokeStyle = ch.stalled ? "#ef4444" : "#10b981"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.roundRect(W / 2 - boxW / 2, rTop + rH / 2 - boxH / 2, boxW, boxH, 16); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = ch.stalled ? "#f87171" : "#34d399";
+    ctx.font = `900 ${portrait ? 34 : 24}px Inter, sans-serif`;
+    ctx.fillText(ch.stalled ? "🚨 ACID CRASH — NITRIFIERS STALLED!" : "✅ HEALTHY NITRIFICATION (NH₄⁺ → NO₃⁻)", W / 2, rTop + rH / 2 - (portrait ? 12 : 8));
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = `800 ${portrait ? 22 : 16}px Inter, sans-serif`;
+    ctx.fillText(ch.stalled ? "H⁺ acid swamps tank → Ammonia spikes to " + ch.nh4Out.toFixed(1) + " mg/L!" : "Bicarbonate buffer neutralizes H⁺ → Effluent NH₄⁺ = " + ch.nh4Out.toFixed(1) + " mg/L", W / 2, rTop + rH / 2 + (portrait ? 34 : 26));
+
+    // Bottom 3 Live Gauges (Alkalinity Remaining | Live pH | Effluent NH4+)
+    const gTop = rTop + rH + (portrait ? 28 : 20);
+    const gH = botY - gTop;
+    const gW = (fullW - 24) / 3;
+    const cards = [
+      ["RESIDUAL ALKALINITY", `${Math.round(ch.residual)} mg/L`, "Need ≥ 50–80 mg/L", ch.residual < 50 ? "#ef4444" : "#10b981", Math.min(1, ch.residual / 150)],
+      ["AEROTANK pH", ch.ph.toFixed(2), "Target 6.8 – 7.8", ch.ph < 6.5 ? "#ef4444" : ch.ph < 6.8 ? "#f59e0b" : "#38bdf8", Math.max(0.05, Math.min(1, (ch.ph - 5.2) / 2.8))],
+      ["EFFLUENT NH₄⁺-N", `${ch.nh4Out.toFixed(1)} mg/L`, "Permit < 2.0 mg/L", ch.nh4Out > 3 ? "#ef4444" : "#10b981", Math.min(1, ch.nh4Out / 28)],
+    ];
+    cards.forEach((c, i) => {
+      const cx = padX + i * (gW + 12);
+      ctx.fillStyle = "rgba(9, 24, 42, 0.92)"; ctx.strokeStyle = c[3]; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.roundRect(cx, gTop, gW, gH, 16); ctx.fill(); ctx.stroke();
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#94a3b8"; ctx.font = `800 ${portrait ? 19 : 13}px Inter, sans-serif`;
+      ctx.fillText(c[0], cx + gW / 2, gTop + (portrait ? 48 : 30));
+      ctx.fillStyle = c[3]; ctx.font = `900 ${portrait ? 44 : 30}px Inter, sans-serif`;
+      ctx.fillText(c[1], cx + gW / 2, gTop + (portrait ? 120 : 72));
+      ctx.fillStyle = "#cbd5e1"; ctx.font = `700 ${portrait ? 19 : 13}px Inter, sans-serif`;
+      ctx.fillText(c[2], cx + gW / 2, gTop + (portrait ? 164 : 98));
+      // Meter bar
+      const bw = gW - 36, bh = portrait ? 20 : 12, by = gTop + gH - (portrait ? 56 : 26);
+      ctx.fillStyle = "#0f2740"; ctx.beginPath(); ctx.roundRect(cx + 18, by, bw, bh, 8); ctx.fill();
+      ctx.fillStyle = c[3]; ctx.beginPath(); ctx.roundRect(cx + 18, by, Math.max(10, bw * c[4]), bh, 8); ctx.fill();
+    });
+  }
+
+  function applyStateObj(o) {
+    if (!o) return;
+    if (typeof o.alkIn === "number") {
+      state.targetAlkIn = o.alkIn;
+      if (o.instant) state.alkIn = o.alkIn;
+      if (alkSlider) alkSlider.value = String(o.alkIn);
+      if (alkVal) alkVal.textContent = `${Math.round(o.alkIn)} mg/L CaCO₃`;
+    }
+    if (o.pill && capPill) capPill.textContent = o.pill;
+    if (o.sub && capSub) capSub.textContent = o.sub;
+    if (o.caption && capMain) capMain.textContent = o.caption;
+  }
+  if (alkSlider) alkSlider.addEventListener("input", () => applyStateObj({ alkIn: parseFloat(alkSlider.value) }));
+  document.querySelectorAll(".btn[data-a]").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".btn[data-a]").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    applyStateObj({ alkIn: parseFloat(b.dataset.a) });
+  }));
+
+  window.__SIM__ = {
+    resize() { resize(); draw(); },
+    setTargetParams(p) { applyStateObj(p); },
+    applyCue(c) { applyStateObj(c); },
+    setProgress(pct) { if (progFill) progFill.style.width = `${Math.max(0, Math.min(100, Number(pct) || 0)).toFixed(2)}%`; },
+    setChapter(p, s, t) { applyStateObj({ pill: p, sub: s, caption: t }); },
+    warmup(n, dt = 1/60) { for (let i = 0; i < n; i++) step(dt); draw(); },
+    step(dt = 1/60) { step(dt); draw(); return { tick: state.tick, alkIn: state.alkIn }; }
+  };
+  draw();
+  if (!CAPTURE) {
+    let last = performance.now();
+    (function loop(now) { step(Math.min(0.05, Math.max(0.005, (now - last) / 1000))); last = now; draw(); requestAnimationFrame(loop); })(last);
+  }
+})();
+</script>
+<script>
+  if (!location.search.includes('capture=1') && location.protocol.startsWith('http')) {
+    var gc = document.createElement('script');
+    gc.setAttribute('data-goatcounter', 'https://watertech.goatcounter.com/count');
+    gc.async = true; gc.src = 'https://gc.zgo.at/count.js';
+    document.head.appendChild(gc);
+  }
+</script>
+</body>
+</html>
