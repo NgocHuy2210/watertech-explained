@@ -121,25 +121,25 @@
 
   /* Portrait (1080x1920 Shorts/Reels) responsive typography */
   @media (max-aspect-ratio: 3/4) {
-    .hud-top { top: 48px; left: 36px; right: 36px; flex-direction: column; align-items: flex-start; gap: 12px; }
-    .brand-pill { font-size: 22px; padding: 12px 22px; }
-    .chap-pill { font-size: 20px; padding: 10px 20px; }
-    .hud-bottom { bottom: 64px; left: 36px; right: 36px; }
-    .caption-card { padding: 24px 28px; border-left-width: 7px; }
-    .caption-sub { font-size: 20px; margin-bottom: 10px; }
-    .caption-main { font-size: 32px; line-height: 1.32; }
-    .controls { bottom: 260px; left: 36px; right: 36px; }
+    body.capture-mode .hud-top { top: 48px; left: 36px; right: 36px; flex-direction: column; align-items: flex-start; gap: 12px; }
+    body.capture-mode .brand-pill { font-size: 22px; padding: 12px 22px; }
+    body.capture-mode .chap-pill { font-size: 20px; padding: 10px 20px; }
+    body.capture-mode .hud-bottom { bottom: 64px; left: 36px; right: 36px; }
+    body.capture-mode .caption-card { padding: 24px 28px; border-left-width: 7px; }
+    body.capture-mode .caption-sub { font-size: 20px; margin-bottom: 10px; }
+    body.capture-mode .caption-main { font-size: 32px; line-height: 1.32; }
+    body.capture-mode .controls { bottom: 260px; left: 36px; right: 36px; }
   }
 </style>
+<link rel="stylesheet" href="sim_responsive.css" />
 </head>
 <body>
-<canvas id="sim"></canvas>
-
 <div class="hud-top">
-  <div class="brand-pill"><span class="brand-dot"></span>@WATERTECHEXPLAINED</div>
+  <a class="brand-pill" href="../index.html" title="Back to WaterTech Web Lab"><span class="brand-dot"></span><span class="back-txt">← WEB LAB · </span>@WATERTECHEXPLAINED</a>
   <div class="chap-pill" id="capPill">AERATED GRIT CHAMBER · 0.30 m/s</div>
 </div>
-
+<div class="stage-wrap"><canvas id="sim"></canvas></div>
+<div class="bottom-dock">
 <div class="controls" id="controls">
   <label for="velSlider">Helical Roll Velocity: <strong id="velVal" style="color:#38bdf8">0.30 m/s</strong></label>
   <input id="velSlider" type="range" min="0.08" max="0.65" step="0.01" value="0.30" />
@@ -154,6 +154,7 @@
     <div class="caption-main" id="capMain">At 0.30 m/s roll velocity, heavy quartz sand sinks into the bottom grit hopper while lighter organic flocs stay suspended.</div>
   </div>
   <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+</div>
 </div>
 
 <script>
@@ -230,10 +231,16 @@
 
   function resize() {
     const dpr = CAPTURE ? 1 : Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.max(320, Math.floor(window.innerWidth * dpr));
-    canvas.height = Math.max(320, Math.floor(window.innerHeight * dpr));
+    const rect = CAPTURE ? { width: window.innerWidth, height: window.innerHeight } : canvas.getBoundingClientRect();
+    const cw = Math.max(320, rect.width || window.innerWidth);
+    const ch = Math.max(220, rect.height || window.innerHeight);
+    canvas.width = Math.floor(cw * dpr);
+    canvas.height = Math.floor(ch * dpr);
   }
   window.addEventListener("resize", resize);
+  if (typeof ResizeObserver !== "undefined" && canvas.parentElement) {
+    new ResizeObserver(resize).observe(canvas.parentElement);
+  }
   resize();
 
   function getRegime(v) {
@@ -379,9 +386,17 @@
   }
 
   function draw() {
-    const W = canvas.width;
-    const H = canvas.height;
-    const portrait = H > W;
+    const portrait = canvas.height > canvas.width * 1.05;
+    const W = CAPTURE ? canvas.width : (portrait ? 1080 : 1600);
+    const vScale = CAPTURE ? 1 : (canvas.width / W);
+    const H = CAPTURE ? canvas.height : Math.max(portrait ? 1100 : 760, Math.round(canvas.height / vScale));
+    const realScaleY = CAPTURE ? 1 : (canvas.height / H);
+    const effScale = CAPTURE ? 1 : Math.min(vScale, realScaleY);
+    const offX = CAPTURE ? 0 : Math.round((canvas.width - W * effScale) / 2);
+    const offY = CAPTURE ? 0 : Math.round((canvas.height - H * effScale) / 2);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = "#050d17"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.setTransform(effScale, 0, 0, effScale, offX, offY);
     const reg = getRegime(state.v);
 
     // Background blueprint grid
@@ -398,9 +413,9 @@
     }
 
     // Layout geometry for Portrait (1080x1920) vs Landscape (1920x1080)
-    const padX = portrait ? 54 : 80;
-    const titleY = portrait ? 228 : 108;
-    const kpiY = portrait ? 326 : 145;
+    const padX = CAPTURE ? (portrait ? 54 : 80) : (portrait ? 44 : 56);
+    const titleY = CAPTURE ? (portrait ? 228 : 108) : (portrait ? 64 : 46);
+    const kpiY = CAPTURE ? (portrait ? 326 : 145) : (portrait ? 156 : 74);
     const kpiH = portrait ? 120 : 92;
 
     // Big Engineering Title
@@ -453,7 +468,7 @@
 
     // Main Tank Cross-Section Box
     const tankTop = statusY + statusH + (portrait ? 26 : 24);
-    const tankBottom = H - (portrait ? (CAPTURE ? 470 : 530) : (CAPTURE ? 205 : 265));
+    const tankBottom = H - (CAPTURE ? (portrait ? 470 : 205) : (portrait ? 28 : 24));
     const tankH = Math.max(300, tankBottom - tankTop);
     const tankLeft = padX + (portrait ? 16 : 60);
     const tankRight = W - padX - (portrait ? 16 : 60);

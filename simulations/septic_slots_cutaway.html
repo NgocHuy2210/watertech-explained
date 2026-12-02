@@ -28,23 +28,25 @@
   .btn { background: #0f2942; color: #e2e8f0; border: 1px solid #2b547e; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer; }
   .btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
   @media (max-aspect-ratio: 3/4) {
-    .hud-top { top: 48px; left: 36px; right: 36px; flex-direction: column; align-items: flex-start; gap: 12px; }
-    .brand-pill { font-size: 22px; padding: 12px 22px; }
-    .chap-pill { font-size: 20px; padding: 10px 20px; }
-    .hud-bottom { bottom: 64px; left: 36px; right: 36px; }
-    .caption-card { padding: 24px 28px; border-left-width: 7px; }
-    .caption-sub { font-size: 20px; margin-bottom: 10px; }
-    .caption-main { font-size: 32px; line-height: 1.32; }
-    .controls { bottom: 260px; left: 36px; right: 36px; }
+    body.capture-mode .hud-top { top: 48px; left: 36px; right: 36px; flex-direction: column; align-items: flex-start; gap: 12px; }
+    body.capture-mode .brand-pill { font-size: 22px; padding: 12px 22px; }
+    body.capture-mode .chap-pill { font-size: 20px; padding: 10px 20px; }
+    body.capture-mode .hud-bottom { bottom: 64px; left: 36px; right: 36px; }
+    body.capture-mode .caption-card { padding: 24px 28px; border-left-width: 7px; }
+    body.capture-mode .caption-sub { font-size: 20px; margin-bottom: 10px; }
+    body.capture-mode .caption-main { font-size: 32px; line-height: 1.32; }
+    body.capture-mode .controls { bottom: 260px; left: 36px; right: 36px; }
   }
 </style>
+<link rel="stylesheet" href="sim_responsive.css" />
 </head>
 <body>
-<canvas id="sim"></canvas>
 <div class="hud-top">
-  <div class="brand-pill"><span class="brand-dot"></span>@WATERTECHEXPLAINED</div>
+  <a class="brand-pill" href="../index.html" title="Back to WaterTech Web Lab"><span class="brand-dot"></span><span class="back-txt">← WEB LAB · </span>@WATERTECHEXPLAINED</a>
   <div class="chap-pill" id="capPill">ZERO-POWER PRE-TREATMENT · -3.0 m SLOTS</div>
 </div>
+<div class="stage-wrap"><canvas id="sim"></canvas></div>
+<div class="bottom-dock">
 <div class="controls" id="controls">
   <strong style="font-size:13px;color:#94a3b8;">Wall Transfer Design:</strong>
   <button class="btn" data-mode="top_weir">❌ Top Overflow Weir (Oil Escapes!)</button>
@@ -57,6 +59,7 @@
     <div class="caption-main" id="capMain">Submerged -3.0 m wall slots pull only clarified mid-zone water, locking floating grease on top and heavy sludge below with zero electricity.</div>
   </div>
   <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+</div>
 </div>
 <script>
 (() => {
@@ -75,10 +78,16 @@
 
   function resize() {
     const dpr = CAPTURE ? 1 : Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.max(320, Math.floor(window.innerWidth * dpr));
-    canvas.height = Math.max(320, Math.floor(window.innerHeight * dpr));
+    const rect = CAPTURE ? { width: window.innerWidth, height: window.innerHeight } : canvas.getBoundingClientRect();
+    const cw = Math.max(320, rect.width || window.innerWidth);
+    const ch = Math.max(220, rect.height || window.innerHeight);
+    canvas.width = Math.floor(cw * dpr);
+    canvas.height = Math.floor(ch * dpr);
   }
   window.addEventListener("resize", resize);
+  if (typeof ResizeObserver !== "undefined" && canvas.parentElement) {
+    new ResizeObserver(resize).observe(canvas.parentElement);
+  }
   resize();
 
   function step(dt) {
@@ -118,15 +127,24 @@
   }
 
   function draw() {
-    const W = canvas.width, H = canvas.height, portrait = H > W;
+    const portrait = canvas.height > canvas.width * 1.05;
+    const W = CAPTURE ? canvas.width : (portrait ? 1080 : 1600);
+    const minH = portrait ? 1150 : 760;
+    const H = CAPTURE ? canvas.height : Math.max(minH, Math.round(W * (canvas.height / canvas.width)));
+    const vScale = CAPTURE ? 1 : Math.min(canvas.width / W, canvas.height / H);
+    const offX = CAPTURE ? 0 : Math.round((canvas.width - W * vScale) / 2);
+    const offY = CAPTURE ? 0 : Math.round((canvas.height - H * vScale) / 2);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = "#050d17"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.setTransform(vScale, 0, 0, vScale, offX, offY);
     ctx.fillStyle = "#050d17"; ctx.fillRect(0, 0, W, H);
     ctx.strokeStyle = "rgba(30,68,102,0.22)"; ctx.lineWidth = 1;
     const gs = portrait ? 48 : 36;
     for (let x = 0; x < W; x += gs) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
     for (let y = 0; y < H; y += gs) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
 
-    const topY = portrait ? 190 : 95;
-    const botY = portrait ? H - 360 : H - 175;
+    const topY = CAPTURE ? (portrait ? 190 : 95) : (portrait ? 26 : 18);
+    const botY = CAPTURE ? (portrait ? H - 360 : H - 175) : (H - (portrait ? 28 : 22));
     const padX = portrait ? 46 : 70;
     const cardW = W - padX * 2;
     const isTop = state.mode === "top_weir";

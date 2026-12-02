@@ -26,23 +26,25 @@
   .btn { background: #0f2942; color: #e2e8f0; border: 1px solid #2b547e; border-radius: 8px; padding: 7px 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
   .btn.active { background: #d97706; border-color: #fbbf24; color: #fff; }
   @media (max-aspect-ratio: 3/4) {
-    .hud-top { top: 48px; left: 36px; right: 36px; flex-direction: column; align-items: flex-start; gap: 12px; }
-    .brand-pill { font-size: 22px; padding: 12px 22px; }
-    .chap-pill { font-size: 20px; padding: 10px 20px; }
-    .hud-bottom { bottom: 64px; left: 36px; right: 36px; }
-    .caption-card { padding: 24px 28px; border-left-width: 7px; }
-    .caption-sub { font-size: 20px; margin-bottom: 10px; }
-    .caption-main { font-size: 32px; line-height: 1.32; }
-    .controls { bottom: 260px; left: 36px; right: 36px; }
+    body.capture-mode .hud-top { top: 48px; left: 36px; right: 36px; flex-direction: column; align-items: flex-start; gap: 12px; }
+    body.capture-mode .brand-pill { font-size: 22px; padding: 12px 22px; }
+    body.capture-mode .chap-pill { font-size: 20px; padding: 10px 20px; }
+    body.capture-mode .hud-bottom { bottom: 64px; left: 36px; right: 36px; }
+    body.capture-mode .caption-card { padding: 24px 28px; border-left-width: 7px; }
+    body.capture-mode .caption-sub { font-size: 20px; margin-bottom: 10px; }
+    body.capture-mode .caption-main { font-size: 32px; line-height: 1.32; }
+    body.capture-mode .controls { bottom: 260px; left: 36px; right: 36px; }
   }
 </style>
+<link rel="stylesheet" href="sim_responsive.css" />
 </head>
 <body>
-<canvas id="sim"></canvas>
 <div class="hud-top">
-  <div class="brand-pill"><span class="brand-dot"></span>@WATERTECHEXPLAINED</div>
+  <a class="brand-pill" href="../index.html" title="Back to WaterTech Web Lab"><span class="brand-dot"></span><span class="back-txt">← WEB LAB · </span>@WATERTECHEXPLAINED</a>
   <div class="chap-pill" id="capPill">THE 7.14 ALKALINITY RULE · NITRIFICATION</div>
 </div>
+<div class="stage-wrap"><canvas id="sim"></canvas></div>
+<div class="bottom-dock">
 <div class="controls" id="controls">
   <label>Influent Alkalinity: <strong id="alkVal" style="color:#fbbf24">240 mg/L CaCO₃</strong></label>
   <input id="alkSlider" type="range" min="120" max="420" step="5" value="240" />
@@ -55,6 +57,7 @@
     <div class="caption-main" id="capMain">Every 1 mg of ammonia oxidized releases acid that eats 7.14 mg of CaCO₃ alkalinity. Run out of buffer below 50 mg/L and pH crashes!</div>
   </div>
   <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+</div>
 </div>
 <script>
 (() => {
@@ -93,10 +96,16 @@
 
   function resize() {
     const dpr = CAPTURE ? 1 : Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.max(320, Math.floor(window.innerWidth * dpr));
-    canvas.height = Math.max(320, Math.floor(window.innerHeight * dpr));
+    const rect = CAPTURE ? { width: window.innerWidth, height: window.innerHeight } : canvas.getBoundingClientRect();
+    const cw = Math.max(320, rect.width || window.innerWidth);
+    const ch = Math.max(220, rect.height || window.innerHeight);
+    canvas.width = Math.floor(cw * dpr);
+    canvas.height = Math.floor(ch * dpr);
   }
   window.addEventListener("resize", resize);
+  if (typeof ResizeObserver !== "undefined" && canvas.parentElement) {
+    new ResizeObserver(resize).observe(canvas.parentElement);
+  }
   resize();
 
   function step(dt) {
@@ -109,7 +118,16 @@
   }
 
   function draw() {
-    const W = canvas.width, H = canvas.height, portrait = H > W;
+    const portrait = canvas.height > canvas.width * 1.05;
+    const W = CAPTURE ? canvas.width : (portrait ? 1080 : 1600);
+    const minH = portrait ? 1150 : 760;
+    const H = CAPTURE ? canvas.height : Math.max(minH, Math.round(W * (canvas.height / canvas.width)));
+    const vScale = CAPTURE ? 1 : Math.min(canvas.width / W, canvas.height / H);
+    const offX = CAPTURE ? 0 : Math.round((canvas.width - W * vScale) / 2);
+    const offY = CAPTURE ? 0 : Math.round((canvas.height - H * vScale) / 2);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = "#050d17"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.setTransform(vScale, 0, 0, vScale, offX, offY);
     ctx.fillStyle = "#050d17"; ctx.fillRect(0, 0, W, H);
     ctx.strokeStyle = "rgba(30,68,102,0.20)"; ctx.lineWidth = 1;
     const gs = portrait ? 48 : 36;
@@ -118,8 +136,8 @@
 
     const ch = computeChem(state.alkIn, state.nh4In);
     const padX = portrait ? 42 : 64;
-    const topY = portrait ? 186 : 92;
-    const botY = portrait ? H - 350 : H - 175;
+    const topY = CAPTURE ? (portrait ? 186 : 92) : (portrait ? 26 : 18);
+    const botY = CAPTURE ? (portrait ? H - 350 : H - 175) : (H - (portrait ? 28 : 22));
     const fullW = W - padX * 2;
 
     // Top Equation Banner
