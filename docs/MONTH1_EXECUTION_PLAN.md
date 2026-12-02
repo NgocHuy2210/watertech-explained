@@ -53,7 +53,7 @@
 | `W3-T3` | 10/12 (Thu) | `carousel` | Carousel #03 (TB-06): 'SVI 30-Minute Glass Cylinder & F/M Danger Zone Cheat-Sheet' | linkedin_pdf, instagram_carousel, facebook_vn | 🟢 `qa_passed` |
 | `W3-T4` | 17/12 (Thu) | `short_derived` | EP #02 Derived Short: Why Cranking Blowers to DO 4 mg/L Wastes Electricity & Shears Bio-Flocs | youtube_shorts, instagram_reels, tiktok, facebook_reels | 🟢 `qa_passed` |
 | `W3-T5` | 19/12 (Sat) | `reddit` | Reddit Organic Post #02: Interactive Activated Sludge & Blower Cost Simulator (aerotank_ecosystem.html) | reddit | 🟢 `qa_passed` |
-| `W3-T6` | 19/12 (Sat) | `long_form` | EP #03 Flagship (Sprint B): Why Empty Underground Concrete Tanks Float Out of the Ground Like Submarines (Hydrostatic Uplift Engineering) | youtube_long, github_pages | ⬜ `planned` |
+| `W3-T6` | 19/12 (Sat) | `long_form` | EP #03 Flagship (Sprint B): Why Empty Underground Concrete Tanks Float Out of the Ground Like Submarines (Hydrostatic Uplift Engineering) | youtube_long, github_pages | 🟡 `in_progress` |
 
 ### Week 4 (2026-12-21 -> 2026-12-31) — Sprint B New Year Push: Ship EP #04 (Singapore NEWater) + Textbook Authority Shorts
 *Ship EP #04 Flagship (29/12) + 3 automated Textbook Shorts (TB-03/04/05) + Reuse Carousel + Month 1 Gate 1 Validation Audit.*

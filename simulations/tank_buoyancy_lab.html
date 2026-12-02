@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Underground Concrete Tank Buoyancy &amp; Anti-Flotation Lab — WaterTech Explained</title>
+<style>
+  :root {
+    --bg: #050d17; --panel: rgba(9, 24, 42, 0.92); --border: #1d4368;
+    --cyan: #38bdf8; --green: #10b981; --amber: #f59e0b; --red: #ef4444; --purple: #a78bfa;
+    --text: #f1f5f9; --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; background: var(--bg); color: var(--text); font-family: "Inter", "Segoe UI", system-ui, sans-serif; overflow: hidden; }
+  canvas#sim { display: block; width: 100%; height: 100%; }
+  .hud-top { position: fixed; top: 20px; left: 24px; right: 24px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; z-index: 10; }
+  .brand-pill { display: inline-flex; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--border); border-radius: 999px; padding: 10px 18px; font-weight: 800; font-size: 16px; color: var(--cyan); box-shadow: 0 8px 24px rgba(0,0,0,0.45); pointer-events: auto; text-decoration: none; }
+  .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
+  .chap-pill { background: rgba(14, 42, 68, 0.92); border: 1px solid var(--cyan); border-radius: 999px; padding: 10px 18px; font-weight: 900; font-size: 15px; letter-spacing: 0.8px; color: #e0f2fe; text-transform: uppercase; }
+  .hud-bottom { position: fixed; left: 24px; right: 24px; bottom: 26px; display: flex; flex-direction: column; gap: 12px; pointer-events: none; z-index: 10; }
+  .caption-card { background: rgba(6, 17, 30, 0.92); border: 1px solid var(--border); border-left: 5px solid var(--cyan); border-radius: 14px; padding: 16px 22px; box-shadow: 0 12px 32px rgba(0,0,0,0.55); }
+  .caption-sub { font-size: 14px; font-weight: 900; letter-spacing: 0.9px; color: var(--amber); text-transform: uppercase; margin-bottom: 6px; }
+  .caption-main { font-size: 22px; font-weight: 700; line-height: 1.35; color: #f8fafc; }
+  .prog-track { width: 100%; height: 6px; border-radius: 999px; background: rgba(148, 163, 184, 0.22); overflow: hidden; }
+  .prog-fill { width: 0%; height: 100%; background: linear-gradient(90deg, var(--cyan), var(--green)); }
+  .controls { position: fixed; left: 24px; right: 24px; bottom: 138px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 12px 18px; z-index: 20; }
+  body.capture-mode .controls { display: none !important; }
+  .ctrl-group { display: inline-flex; align-items: center; gap: 8px; flex: 1 1 200px; }
+  .controls label { font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .controls input[type=range] { flex: 1; min-width: 90px; accent-color: var(--cyan); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .btn { background: #0f2942; color: #e2e8f0; border: 1px solid #2b547e; border-radius: 8px; padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .btn:hover { border-color: var(--cyan); color: #fff; }
+  .btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .btn.danger.active { background: #b91c1c; border-color: #f87171; }
+  @media (max-aspect-ratio: 3/4) {
+    body.capture-mode .hud-top { top: 48px; left: 36px; right: 36px; flex-direction: column; align-items: flex-start; gap: 12px; }
+    body.capture-mode .brand-pill { font-size: 22px; padding: 12px 22px; }
+    body.capture-mode .chap-pill { font-size: 20px; padding: 10px 20px; }
+    body.capture-mode .hud-bottom { bottom: 64px; left: 36px; right: 36px; }
+    body.capture-mode .caption-card { padding: 24px 28px; border-left-width: 7px; }
+    body.capture-mode .caption-sub { font-size: 20px; margin-bottom: 10px; }
+    body.capture-mode .caption-main { font-size: 32px; line-height: 1.32; }
+  }
+</style>
+<link rel="stylesheet" href="sim_responsive.css?v=2" />
+</head>
+<body>
+<div class="hud-top">
+  <a class="brand-pill" href="../index.html" title="Back to WaterTech Web Lab"><span class="brand-dot"></span><span class="back-txt">← WEB LAB · </span>@WATERTECHEXPLAINED</a>
+  <div class="chap-pill" id="capPill">HYDROSTATIC UPLIFT · ANTI-FLOTATION DESIGN</div>
+</div>
+<div class="stage-wrap"><canvas id="sim"></canvas></div>
+<div class="bottom-dock">
+  <div class="controls" id="controls">
+    <div class="ctrl-group">
+      <label for="fillSlider">Tank Water: <strong id="fillVal" style="color:#38bdf8">0%</strong></label>
+      <input id="fillSlider" type="range" min="0" max="100" step="1" value="0" />
+    </div>
+    <div class="ctrl-group">
+      <label for="gwSlider">Groundwater: <strong id="gwVal" style="color:#10b981">-0.8 m</strong></label>
+      <input id="gwSlider" type="range" min="0.3" max="5.0" step="0.1" value="0.8" />
+    </div>
+    <div class="btn-row">
+      <button class="btn danger active" data-mode="bare">❌ Bare Tank</button>
+      <button class="btn" data-mode="flange">🧱 Extended Toe</button>
+      <button class="btn" data-mode="piles">🔩 Tension Piles</button>
+      <button class="btn" data-mode="prv">🚰 Floor PRV Valves</button>
+    </div>
+  </div>
+  <div class="hud-bottom">
+    <div class="caption-card">
+      <div class="caption-sub" id="capSub">ARCHIMEDES BUOYANCY · 1,000 m³ CONCRETE TANK (20 × 10 × 5 m)</div>
+      <div class="caption-main" id="capMain">Drain an unprotected 480-ton underground concrete tank in high groundwater and 1,040 tons of hydrostatic uplift pops it out of the ground like a submarine!</div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const CAPTURE = new URLSearchParams(window.location.search).get("capture") === "1";
+  if (CAPTURE) document.body.classList.add("capture-mode");
+  const canvas = document.getElementById("sim"), ctx = canvas.getContext("2d");
+  const capPill = document.getElementById("capPill"), capSub = document.getElementById("capSub"), capMain = document.getElementById("capMain"), progFill = document.getElementById("progFill");
+  const fillSlider = document.getElementById("fillSlider"), fillVal = document.getElementById("fillVal");
+  const gwSlider = document.getElementById("gwSlider"), gwVal = document.getElementById("gwVal");
+
+  let seed = 44219;
+  const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+
+  // Tank specs (ACI 350.4R effective-stress buoyancy model):
+  // Internal cavity 20m x 10m x 5.0m (working water ~900 m^3 at 4.5m depth)
+  // External footprint 20.7m x 10.7m = 221.5 m^2; roof at -0.5m, base bottom at -5.5m
+  // Concrete shell dead weight = 480t + 85t deck/cover/piping = 565t baseline downward dead load
+  const state = {
+    scene: "sim",       // sim | force_balance | dewatering
+    mode: "bare",       // bare | flange | piles | prv
+    fill: 0,            // 0..100% internal water level
+    targetFill: 0,
+    gwDepth: 0.8,       // meters below ground surface (0.3m = flooded, 5.0m = dry)
+    targetGw: 0.8,
+    lift: 0,            // animated vertical pop-up (0..1)
+    prvFlood: 0,        // 0..100% emergency groundwater equalizing inside tank
+    highlight: null,    // optional highlight key for force_balance / dewatering scenes
+    callout: null,      // optional { title, detail, color, align }
+    time: 0,
+    tick: 0
+  };
+
+  const gwDrops = [];
+  for (let i = 0; i < 85; i++) {
+    gwDrops.push({ x: rand(), y: rand(), r: 2.5 + rand() * 3.5, spd: 0.08 + rand() * 0.14 });
+  }
+  const prvJets = [];
+  for (let i = 0; i < 36; i++) {
+    prvJets.push({ slot: i % 3, phase: rand(), spread: (rand() - 0.5) * 28 });
+  }
+
+  function computePhysics() {
+    // Net-buoyant (effective-stress) ACI 350.4R calculation
+    const baseDepth = 5.5;
+    const footprintArea = 221.5; // m^2 external tank footprint (20.7m x 10.7m)
+    const subH = Math.max(0, baseDepth - state.gwDepth); // submerged depth in meters
+    const totalUplift = Math.max(1, footprintArea * subH * 1.0); // metric tons (gamma_w = 1.0 t/m^3)
+
+    // Baseline concrete shell (480 t) + light roof/deck/equipment (85 t) = 565 t
+    const wDeadBase = 480 + 85;
+    // Extended 1.5m perimeter toe flange (flangeArea = 104 m^2) + thickened ballast floor (+160 t)
+    // Using effective (submerged) soil weight gamma' = 0.95 t/m^3 below water table & 1.80 t/m^3 dry above
+    // Plus net submerged weight of the 0.6m concrete flange (104 * 0.6 * (2.4 - 1.0) = 87 t)
+    const flangeArea = 104.0;
+    const drySoilH = Math.min(4.9, state.gwDepth);
+    const wetSoilH = Math.max(0, 4.9 - state.gwDepth);
+    const wBallast = state.mode === "flange" ? (160 + 87) : 0;
+    const wSoilFlange = state.mode === "flange" ? flangeArea * (drySoilH * 1.80 + wetSoilH * 0.95) : 0;
+    const wDead = wDeadBase + wBallast;
+
+    // 16 reinforced concrete tension anchor piles x 50 t working pullout = 800 t
+    const wPiles = state.mode === "piles" ? 800 : 0;
+
+    // Floor Hydrostatic Pressure-Relief Valves (PRV): open when groundwater head exceeds internal head by >0.4m
+    const gwHeadInside = Math.max(0, Math.min(100, ((baseDepth - 0.5 - state.gwDepth) / 4.5) * 100));
+    const prvActive = state.mode === "prv" && gwHeadInside > state.fill + 8;
+    const effectiveFill = prvActive ? Math.max(state.fill, gwHeadInside - 4) : state.fill;
+    const wInternalWater = (effectiveFill / 100) * 900; // 900 m^3 max working volume
+
+    const totalDown = wDead + wInternalWater + wSoilFlange + wPiles;
+    const fs = totalDown / totalUplift;
+    const floating = fs < 1.0 && !prvActive;
+    return {
+      subH, totalUplift, wDead, wInternalWater, wSoilFlange, wPiles, totalDown,
+      fs, floating, prvActive, effectiveFill
+    };
+  }
+
+  function resize() {
+    const dpr = CAPTURE ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+    const rect = CAPTURE ? { width: window.innerWidth, height: window.innerHeight } : canvas.getBoundingClientRect();
+    const cw = Math.max(320, rect.width || window.innerWidth);
+    const ch = Math.max(220, rect.height || window.innerHeight);
+    canvas.width = Math.floor(cw * dpr);
+    canvas.height = Math.floor(ch * dpr);
+  }
+  window.addEventListener("resize", resize);
+  if (typeof ResizeObserver !== "undefined" && canvas.parentElement) {
+    new ResizeObserver(resize).observe(canvas.parentElement);
+  }
+  resize();
+
+  function step(dt) {
+    state.tick++; state.time += dt;
+    state.fill += (state.targetFill - state.fill) * Math.min(1, dt * 4.5);
+    state.gwDepth += (state.targetGw - state.gwDepth) * Math.min(1, dt * 4.5);
+    const phys = computePhysics();
+    const targetLift = phys.floating ? Math.min(1.0, (1.0 - phys.fs) * 1.9 + 0.16) : 0;
+    state.lift += (targetLift - state.lift) * Math.min(1, dt * 3.2);
+    const targetPrv = phys.prvActive ? phys.effectiveFill : state.fill;
+    state.prvFlood += (targetPrv - state.prvFlood) * Math.min(1, dt * 3.0);
+    for (const d of gwDrops) {
+      d.x += d.spd * dt;
+      if (d.x > 1) d.x -= 1;
+    }
+    for (const j of prvJets) {
+      j.phase = (j.phase + dt * 1.8) % 1;
+    }
+  }
+
+  function rrect(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+
+  function drawArrow(x1, y1, x2, y2, color, lw) {
+    ctx.save();
+    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    const ang = Math.atan2(y2 - y1, x2 - x1);
+    const hl = lw * 3.2;
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - hl * Math.cos(ang - 0.45), y2 - hl * Math.sin(ang - 0.45));
+    ctx.lineTo(x2 - hl * Math.cos(ang + 0.45), y2 - hl * Math.sin(ang + 0.45));
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+
+  function drawCallout(padX, sceneTop, sceneW, portrait) {
+    if (!state.callout) return;
+    const c = state.callout;
+    const col = c.color || "#38bdf8";
+    const bw = Math.min(sceneW - 32, portrait ? 680 : 480);
+    const bh = portrait ? 104 : 84;
+    const bx = c.align === "left" ? padX + 20 : padX + sceneW - bw - 20;
+    const by = sceneTop + 18;
+    ctx.save();
+    ctx.fillStyle = "rgba(5, 16, 30, 0.94)";
+    ctx.strokeStyle = col; ctx.lineWidth = 3;
+    rrect(bx, by, bw, bh, 14); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = col;
+    ctx.fillRect(bx, by + 12, 6, bh - 24);
+    ctx.textAlign = "left";
+    ctx.font = `900 ${portrait ? 20 : 16}px Inter, sans-serif`;
+    ctx.fillText(c.title || "", bx + 20, by + (portrait ? 40 : 33));
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = `700 ${portrait ? 18 : 14}px Inter, sans-serif`;
+    ctx.fillText(c.detail || "", bx + 20, by + (portrait ? 74 : 61));
+    ctx.restore();
+  }
+
+  function drawForceBalanceScene(W, H, padX, topY, botY, portrait) {
+    const sceneW = W - padX * 2;
+    const sceneH = botY - topY;
+    const leftW = portrait ? sceneW : sceneW * 0.43;
+    const rightX = portrait ? padX : padX + leftW + 24;
+    const rightW = portrait ? sceneW : sceneW - leftW - 24;
+    const leftH = portrait ? sceneH * 0.43 : sceneH;
+    const rightTop = portrait ? topY + leftH + 20 : topY;
+    const rightH = portrait ? sceneH - leftH - 20 : sceneH;
+
+    // LEFT PANEL: Archimedes Force Balance Vector Proof
+    ctx.fillStyle = "rgba(9, 24, 42, 0.94)";
+    ctx.strokeStyle = "#1e4466"; ctx.lineWidth = 2;
+    rrect(padX, topY, leftW, leftH, 18); ctx.fill(); ctx.stroke();
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#38bdf8"; ctx.font = `900 ${portrait ? 22 : 18}px Inter, sans-serif`;
+    ctx.fillText("ARCHIMEDES UPLIFT PROOF (EMPTY TANK @ -0.8 m GW)", padX + 24, topY + 38);
+    ctx.fillStyle = "#94a3b8"; ctx.font = `700 ${portrait ? 17 : 14}px Inter, sans-serif`;
+    ctx.fillText("External footprint 221.5 m² × 4.7 m submerged depth × 1.0 t/m³", padX + 24, topY + 64);
+
+    // Animated Force Comparison Bars
+    const barAreaTop = topY + 96;
+    const barAreaH = leftH - 196;
+    const maxTons = 1500;
+    const bars = [
+      { lbl: "DEAD LOAD (EMPTY)", tons: 565, col: "#10b981", note: "480t shell + 85t deck" },
+      { lbl: "HYDROSTATIC UPLIFT", tons: 1041, col: "#ef4444", note: "Displaced groundwater" },
+      { lbl: "ACI 350 TARGET (1.25×)", tons: 1301, col: "#38bdf8", note: "Min required hold-down" }
+    ];
+    const barGap = 24;
+    const bw = (leftW - 48 - barGap * 2) / 3;
+    const baseLine = barAreaTop + barAreaH;
+    bars.forEach((b, i) => {
+      const bx = padX + 24 + i * (bw + barGap);
+      const pulse = i === 1 ? Math.sin(state.time * 4) * 6 : 0;
+      const bh = Math.max(30, (b.tons / maxTons) * (barAreaH - 38) + pulse);
+      ctx.fillStyle = "rgba(15, 39, 64, 0.7)";
+      rrect(bx, barAreaTop, bw, barAreaH, 12); ctx.fill();
+      ctx.fillStyle = b.col;
+      rrect(bx, baseLine - bh, bw, bh, 10); ctx.fill();
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#f8fafc"; ctx.font = `900 ${portrait ? 26 : 24}px Inter, sans-serif`;
+      ctx.fillText(`${b.tons} t`, bx + bw / 2, baseLine - bh - 12);
+      ctx.fillStyle = "#e2e8f0"; ctx.font = `800 ${portrait ? 14 : 13}px Inter, sans-serif`;
+      ctx.fillText(b.lbl, bx + bw / 2, baseLine + 24);
+      ctx.fillStyle = "#94a3b8"; ctx.font = `700 ${portrait ? 13 : 12}px Inter, sans-serif`;
+      ctx.fillText(b.note, bx + bw / 2, baseLine + 44);
+    });
+
+    // Net Uplift Deficit Callout Banner at bottom of Left Panel
+    const netY = topY + leftH - 52;
+    ctx.fillStyle = "rgba(185, 28, 28, 0.25)";
+    ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 2;
+    rrect(padX + 20, netY, leftW - 40, 38, 10); ctx.fill(); ctx.stroke();
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fca5a5"; ctx.font = `900 ${portrait ? 17 : 15}px Inter, sans-serif`;
+    ctx.fillText("NET UPWARD POP-UP FORCE = +476 METRIC TONS  (FS = 0.54 → FAIL!)", padX + leftW / 2, netY + 25);
+
+    // RIGHT PANEL: 4 Engineering Solutions Decision Matrix
+    ctx.fillStyle = "rgba(9, 24, 42, 0.94)";
+    ctx.strokeStyle = "#1e4466"; ctx.lineWidth = 2;
+    rrect(rightX, rightTop, rightW, rightH, 18); ctx.fill(); ctx.stroke();
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#f59e0b"; ctx.font = `900 ${portrait ? 22 : 18}px Inter, sans-serif`;
+    ctx.fillText("ANTI-FLOTATION DESIGN MATRIX (ACI 350.4R)", rightX + 24, rightTop + 38);
+
+    const rows = [
+      { key: "bare", name: "0. Unprotected Bare Tank", fs: "FS = 0.54", col: "#ef4444", capex: "Lowest", pros: "Safe ONLY while full (FS 1.41); floats & shears pipes on first drain" },
+      { key: "flange", name: "1. Extended 1.5 m Toe + Ballast Slab", fs: "FS = 1.31", col: "#10b981", capex: "$$ Medium", pros: "Recruits 555t submerged soil prism; zero moving parts; needs wider dig" },
+      { key: "piles", name: "2. 16 Tension Anchor Piles", fs: "FS = 1.31", col: "#a78bfa", capex: "$$$ High", pros: "Zero extra excavation footprint; ideal for tight urban basements & soft clay" },
+      { key: "prv", name: "3. Floor Hydrostatic PRV Valves", fs: "EQUALIZED", col: "#38bdf8", capex: "$ Low", pros: "Passive fail-safe floods empty tank to kill uplift; needs gravel underdrain & checks" }
+    ];
+    const rowTop = rightTop + 62;
+    const rowGap = 14;
+    const rowH = (rightH - 84 - rowGap * 3) / 4;
+    rows.forEach((r, idx) => {
+      const ry = rowTop + idx * (rowH + rowGap);
+      const isHi = state.highlight === r.key || state.mode === r.key;
+      ctx.fillStyle = isHi ? "rgba(14, 48, 78, 0.96)" : "rgba(6, 17, 30, 0.86)";
+      ctx.strokeStyle = isHi ? r.col : "#1d3e5e";
+      ctx.lineWidth = isHi ? 3.5 : 1.5;
+      rrect(rightX + 20, ry, rightW - 40, rowH, 14); ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = r.col;
+      ctx.fillRect(rightX + 20, ry + 12, 7, rowH - 24);
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#f8fafc"; ctx.font = `900 ${portrait ? 20 : 18}px Inter, sans-serif`;
+      ctx.fillText(r.name, rightX + 40, ry + rowH * 0.36);
+
+      ctx.fillStyle = "#cbd5e1"; ctx.font = `700 ${portrait ? 16 : 14}px Inter, sans-serif`;
+      ctx.fillText(r.pros, rightX + 40, ry + rowH * 0.72);
+
+      // Right badge
+      ctx.textAlign = "right";
+      ctx.fillStyle = r.col; ctx.font = `900 ${portrait ? 22 : 20}px Inter, sans-serif`;
+      ctx.fillText(r.fs, rightX + rightW - 36, ry + rowH * 0.38);
+      ctx.fillStyle = "#94a3b8"; ctx.font = `800 ${portrait ? 15 : 13}px Inter, sans-serif`;
+      ctx.fillText(`CAPEX: ${r.capex}`, rightX + rightW - 36, ry + rowH * 0.72);
+    });
+  }
+
+  function drawDewateringScene(W, H, padX, topY, botY, portrait) {
+    const sceneW = W - padX * 2;
+    const sceneH = botY - topY;
+    const leftW = portrait ? sceneW : sceneW * 0.50;
+    const rightX = portrait ? padX : padX + leftW + 22;
+    const rightW = portrait ? sceneW : sceneW - leftW - 22;
+    const leftH = portrait ? sceneH * 0.48 : sceneH;
+    const rightTop = portrait ? topY + leftH + 20 : topY;
+    const rightH = portrait ? sceneH - leftH - 20 : sceneH;
+
+    // LEFT PANEL: Construction Wellpoint Dewatering Cone of Depression
+    ctx.save();
+    rrect(padX, topY, leftW, leftH, 18); ctx.clip();
+    ctx.fillStyle = "#08192b"; ctx.fillRect(padX, topY, leftW, leftH);
+
+    const gY = topY + leftH * 0.24;
+    const excBot = topY + leftH * 0.76;
+    const excL = padX + leftW * 0.24, excR = padX + leftW * 0.76;
+
+    // Soil background
+    ctx.fillStyle = "#3f2e1d"; ctx.fillRect(padX, gY, leftW, leftH - (gY - topY));
+    // Drawdown cone of depression curve (water table pulled BELOW excavation slab!)
+    ctx.fillStyle = "#0f3a56";
+    ctx.beginPath();
+    ctx.moveTo(padX, gY + leftH * 0.14);
+    ctx.quadraticCurveTo(excL - 20, gY + leftH * 0.18, excL - 10, excBot + 32);
+    ctx.lineTo(excR + 10, excBot + 32);
+    ctx.quadraticCurveTo(excR + 20, gY + leftH * 0.18, padX + leftW, gY + leftH * 0.14);
+    ctx.lineTo(padX + leftW, topY + leftH);
+    ctx.lineTo(padX, topY + leftH);
+    ctx.closePath(); ctx.fill();
+
+    // Dashed original GW line vs lowered cone curve
+    ctx.strokeStyle = "rgba(239, 68, 68, 0.7)"; ctx.lineWidth = 2.5; ctx.setLineDash([8, 6]);
+    ctx.beginPath(); ctx.moveTo(padX, gY + leftH * 0.14); ctx.lineTo(padX + leftW, gY + leftH * 0.14); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    ctx.moveTo(padX, gY + leftH * 0.14);
+    ctx.quadraticCurveTo(excL - 20, gY + leftH * 0.18, excL - 10, excBot + 32);
+    ctx.lineTo(excR + 10, excBot + 32);
+    ctx.quadraticCurveTo(excR + 20, gY + leftH * 0.18, padX + leftW, gY + leftH * 0.14);
+    ctx.stroke();
+
+    // Excavation pit + concrete base slab curing dry
+    ctx.fillStyle = "#071424";
+    ctx.fillRect(excL, gY, excR - excL, excBot - gY);
+    ctx.fillStyle = "#64748b"; ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 2.5;
+    ctx.fillRect(excL + 16, excBot - 26, excR - excL - 32, 26);
+    ctx.strokeRect(excL + 16, excBot - 26, excR - excL - 32, 26);
+
+    // Wellpoint vertical riser pipes + animated pumped water droplets
+    [excL - 22, excR + 22].forEach((wx) => {
+      ctx.fillStyle = "#f59e0b";
+      ctx.fillRect(wx - 5, gY - 18, 10, excBot - gY + 66);
+      drawArrow(wx, excBot + 20, wx, gY - 26, "#38bdf8", 4);
+    });
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#38bdf8"; ctx.font = `900 ${portrait ? 20 : 17}px Inter, sans-serif`;
+    ctx.fillText("CONSTRUCTION DEWATERING (WELLPOINT CONE)", padX + 20, topY + 34);
+    ctx.fillStyle = "#fca5a5"; ctx.font = `800 ${portrait ? 15 : 13.5}px Inter, sans-serif`;
+    ctx.fillText("Natural GW (-0.8 m) — Shut pump off before backfill = instant pop-up!", padX + 20, topY + 60);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#6ee7b7"; ctx.font = `900 ${portrait ? 18 : 15}px Inter, sans-serif`;
+    ctx.fillText("DRY EXCAVATION · PUMPS RUN 24/7", (excL + excR) / 2, excBot - 52);
+    ctx.fillStyle = "#7dd3fc"; ctx.font = `800 ${portrait ? 16 : 14}px Inter, sans-serif`;
+    ctx.fillText("Lowered GW Cone (-6.2 m)", (excL + excR) / 2, excBot + 62);
+    ctx.restore();
+    ctx.strokeStyle = "#1d4368"; ctx.lineWidth = 2;
+    rrect(padX, topY, leftW, leftH, 18); ctx.stroke();
+
+    // RIGHT PANEL: Flotation (Upward Pop-Up) vs. Hydrostatic Wall Crush (Inward Buckling)
+    ctx.fillStyle = "rgba(9, 24, 42, 0.94)";
+    ctx.strokeStyle = "#1e4466"; ctx.lineWidth = 2;
+    rrect(rightX, rightTop, rightW, rightH, 18); ctx.fill(); ctx.stroke();
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#f59e0b"; ctx.font = `900 ${portrait ? 20 : 17}px Inter, sans-serif`;
+    ctx.fillText("TWO DISTINCT GROUNDWATER FAILURE MODES", rightX + 24, rightTop + 36);
+
+    const cardGap = 16;
+    const ch = (rightH - 76 - cardGap) / 2;
+    const modes = [
+      {
+        title: "1. HYDROSTATIC FLOTATION (WHOLE TANK POPS UP)",
+        col: "#ef4444",
+        desc1: "Even a 480-ton reinforced concrete vault floats intact when F_b > W_down.",
+        desc2: "Shears buried inlet/outlet pipes, cracks top deck & ruins hydraulic grade line.",
+        icon: "up"
+      },
+      {
+        title: "2. LATERAL HYDROSTATIC CRUSH (INWARD WALL BUCKLING)",
+        col: "#38bdf8",
+        desc1: "Thin fiberglass (FRP) or HDPE tanks implode inward when drained in wet soil.",
+        desc2: "Thick concrete resists lateral pressure well — so engineers overlook buoyancy!",
+        icon: "in"
+      }
+    ];
+    modes.forEach((m, i) => {
+      const cy = rightTop + 56 + i * (ch + cardGap);
+      ctx.fillStyle = "rgba(6, 17, 30, 0.90)";
+      ctx.strokeStyle = m.col; ctx.lineWidth = 2.5;
+      rrect(rightX + 20, cy, rightW - 40, ch, 14); ctx.fill(); ctx.stroke();
+
+      // Mini diagram on left side of card
+      const dx = rightX + 42, dy = cy + ch * 0.26, dw = 84, dh = ch * 0.50;
+      ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 3;
+      ctx.strokeRect(dx, dy, dw, dh);
+      if (m.icon === "up") {
+        const bob = Math.sin(state.time * 5) * 4;
+        drawArrow(dx + dw * 0.25, dy + dh + 18 + bob, dx + dw * 0.25, dy + dh - 8 + bob, "#ef4444", 4);
+        drawArrow(dx + dw * 0.75, dy + dh + 18 + bob, dx + dw * 0.75, dy + dh - 8 + bob, "#ef4444", 4);
+      } else {
+        const sq = Math.sin(state.time * 5) * 4;
+        drawArrow(dx - 18 + sq, dy + dh / 2, dx + 10 + sq, dy + dh / 2, "#38bdf8", 4);
+        drawArrow(dx + dw + 18 - sq, dy + dh / 2, dx + dw - 10 - sq, dy + dh / 2, "#38bdf8", 4);
+      }
+
+      const tx = dx + dw + 28;
+      ctx.textAlign = "left";
+      ctx.fillStyle = m.col; ctx.font = `900 ${portrait ? 18 : 16}px Inter, sans-serif`;
+      ctx.fillText(m.title, tx, cy + ch * 0.30);
+      ctx.fillStyle = "#f1f5f9"; ctx.font = `700 ${portrait ? 16 : 14}px Inter, sans-serif`;
+      ctx.fillText(m.desc1, tx, cy + ch * 0.56);
+      ctx.fillStyle = "#94a3b8"; ctx.font = `700 ${portrait ? 15 : 13.5}px Inter, sans-serif`;
+      ctx.fillText(m.desc2, tx, cy + ch * 0.78);
+    });
+  }
+
+  function draw() {
+    const portrait = canvas.height > canvas.width * 1.05;
+    const W = CAPTURE ? canvas.width : (portrait ? 1080 : 1600);
+    const minH = portrait ? 1150 : 760;
+    const H = CAPTURE ? canvas.height : Math.max(minH, Math.round(W * (canvas.height / canvas.width)));
+    const vScale = CAPTURE ? 1 : Math.min(canvas.width / W, canvas.height / H);
+    const offX = CAPTURE ? 0 : Math.round((canvas.width - W * vScale) / 2);
+    const offY = CAPTURE ? 0 : Math.round((canvas.height - H * vScale) / 2);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = "#050d17"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.setTransform(vScale, 0, 0, vScale, offX, offY);
+
+    // Subtle engineering grid
+    ctx.strokeStyle = "rgba(30,68,102,0.18)"; ctx.lineWidth = 1;
+    const gs = portrait ? 48 : 36;
+    for (let x = 0; x < W; x += gs) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for (let y = 0; y < H; y += gs) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+    const padX = CAPTURE ? (portrait ? 44 : 64) : (portrait ? 38 : 50);
+    const topY = CAPTURE ? (portrait ? 186 : 92) : (portrait ? 24 : 18);
+    const botY = CAPTURE ? (portrait ? H - 350 : H - 175) : (H - (portrait ? 24 : 20));
+
+    if (state.scene === "force_balance") {
+      drawForceBalanceScene(W, H, padX, topY, botY, portrait);
+      return;
+    }
+    if (state.scene === "dewatering") {
+      drawDewateringScene(W, H, padX, topY, botY, portrait);
+      return;
+    }
+
+    const phys = computePhysics();
+    const statusCol = phys.floating ? "#ef4444" : (phys.fs < 1.25 && !phys.prvActive ? "#f59e0b" : "#10b981");
+
+    // Top 3 Telemetry Cards (Downward Load | Hydrostatic Uplift | Factor of Safety)
+    const kpiH = portrait ? 124 : 88;
+    const gap = portrait ? 16 : 18;
+    const cardW = (W - padX * 2 - gap * 2) / 3;
+    const kpis = [
+      { lbl: "DOWNWARD WEIGHT / ANCHOR", val: `${Math.round(phys.totalDown)} tons`, sub: phys.wPiles > 0 ? "565t Concrete + 800t Piles" : (phys.wSoilFlange > 0 ? "Ballast + 555t Soil Prism" : `565t Dead + ${Math.round(phys.wInternalWater)}t Water`), col: "#10b981" },
+      { lbl: "HYDROSTATIC UPLIFT (Fb)", val: `${Math.round(phys.totalUplift)} tons`, sub: `Submerged depth: ${phys.subH.toFixed(1)} m`, col: "#38bdf8" },
+      { lbl: "ANTI-FLOTATION FS (ACI 350)", val: phys.prvActive ? "EQUALIZED" : `FS = ${Math.min(9.99, phys.fs).toFixed(2)}`, sub: phys.floating ? "CRITICAL: TANK POPPING UP!" : (phys.prvActive ? "PRV Open · Zero Net Uplift" : (phys.fs >= 1.25 ? "SAFE (Target FS ≥ 1.25)" : "MARGINAL (FS < 1.25)")), col: statusCol }
+    ];
+    kpis.forEach((k, i) => {
+      const cx = padX + i * (cardW + gap);
+      ctx.fillStyle = "rgba(9, 25, 43, 0.94)";
+      ctx.strokeStyle = i === 2 ? statusCol : "#1e4466";
+      ctx.lineWidth = i === 2 ? 3 : 2;
+      rrect(cx, topY, cardW, kpiH, 14); ctx.fill(); ctx.stroke();
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#94a3b8"; ctx.font = `800 ${portrait ? 15 : 13}px Inter, sans-serif`;
+      ctx.fillText(k.lbl, cx + cardW / 2, topY + (portrait ? 28 : 22));
+      ctx.fillStyle = k.col; ctx.font = `900 ${portrait ? 38 : 30}px Inter, sans-serif`;
+      ctx.fillText(k.val, cx + cardW / 2, topY + (portrait ? 76 : 57));
+      ctx.fillStyle = "#cbd5e1"; ctx.font = `700 ${portrait ? 15 : 13}px Inter, sans-serif`;
+      ctx.fillText(k.sub, cx + cardW / 2, topY + (portrait ? 106 : 77));
+    });
+
+    // Main Cross-Section Viewport Box
+    const sceneTop = topY + kpiH + (portrait ? 22 : 16);
+    const sceneH = botY - sceneTop;
+    const sceneW = W - padX * 2;
+    ctx.save();
+    rrect(padX, sceneTop, sceneW, sceneH, 18);
+    ctx.clip();
+
+    // Sky strip (top 24% of scene)
+    const groundY = sceneTop + sceneH * 0.24;
+    const skyG = ctx.createLinearGradient(0, sceneTop, 0, groundY);
+    skyG.addColorStop(0, "#071a2f"); skyG.addColorStop(1, "#0d2b46");
+    ctx.fillStyle = skyG; ctx.fillRect(padX, sceneTop, sceneW, groundY - sceneTop);
+
+    // Dry Soil & Saturated Groundwater Strata
+    const soilH = sceneTop + sceneH - groundY;
+    const pxPerM = soilH / 6.8; // 6.8m total soil profile visible
+    const gwY = groundY + state.gwDepth * pxPerM;
+
+    ctx.fillStyle = "#3f2e1d";
+    ctx.fillRect(padX, groundY, sceneW, Math.max(0, gwY - groundY));
+
+    const satG = ctx.createLinearGradient(0, gwY, 0, sceneTop + sceneH);
+    satG.addColorStop(0, "#123c57"); satG.addColorStop(1, "#082034");
+    ctx.fillStyle = satG;
+    ctx.fillRect(padX, gwY, sceneW, sceneTop + sceneH - gwY);
+
+    ctx.fillStyle = "rgba(56, 189, 248, 0.42)";
+    for (const d of gwDrops) {
+      const gx = padX + d.x * sceneW;
+      const gy = gwY + 12 + d.y * Math.max(20, sceneTop + sceneH - gwY - 24);
+      ctx.beginPath(); ctx.arc(gx, gy, d.r, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Groundwater table dashed line & inverted triangle marker
+    ctx.save();
+    ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 3; ctx.setLineDash([12, 8]);
+    ctx.beginPath(); ctx.moveTo(padX, gwY); ctx.lineTo(padX + sceneW, gwY); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#38bdf8";
+    const triX = padX + (portrait ? 24 : 52);
+    ctx.beginPath(); ctx.moveTo(triX, gwY); ctx.lineTo(triX - 9, gwY - 13); ctx.lineTo(triX + 9, gwY - 13); ctx.closePath(); ctx.fill();
+    ctx.textAlign = "left"; ctx.font = `900 ${portrait ? 17 : 15}px Inter, sans-serif`;
+    ctx.fillText(portrait ? `GW -${state.gwDepth.toFixed(1)} m` : `GROUNDWATER TABLE (-${state.gwDepth.toFixed(1)} m)`, triX + 14, gwY - 6);
+    ctx.restore();
+
+    // Surface grass lawn
+    ctx.fillStyle = "#15803d";
+    ctx.fillRect(padX, groundY - 10, sceneW, 12);
+
+    // Tank geometry (centered horizontally)
+    const tankW = Math.min(sceneW * (portrait ? 0.62 : 0.46), 680);
+    const tankH = 5.0 * pxPerM;
+    const tankX = padX + (sceneW - tankW) / 2;
+    const liftPx = state.lift * (1.25 * pxPerM);
+    const tankBaseY = groundY + 5.5 * pxPerM - liftPx;
+    const tankTopY = tankBaseY - tankH;
+    const wallT = portrait ? 20 : 18;
+    const slabT = state.mode === "flange" ? (portrait ? 34 : 30) : (portrait ? 22 : 20);
+    const flangeExt = state.mode === "flange" ? tankW * 0.16 : 0;
+
+    // Gravel underdrain blanket (PRV mode)
+    if (state.mode === "prv") {
+      ctx.fillStyle = "rgba(148, 163, 184, 0.35)";
+      ctx.fillRect(tankX - 24, groundY + 5.5 * pxPerM, tankW + 48, 0.55 * pxPerM);
+      ctx.fillStyle = "#cbd5e1"; ctx.textAlign = "center"; ctx.font = `800 ${portrait ? 15 : 13}px Inter, sans-serif`;
+      ctx.fillText("CRUSHED GRAVEL UNDERDRAIN BLANKET (FEEDS FLOOR PRV)", tankX + tankW / 2, groundY + 5.88 * pxPerM);
+    }
+
+    // Tension Anchor Piles (Piles mode)
+    if (state.mode === "piles") {
+      const pileCount = 4;
+      for (let i = 0; i < pileCount; i++) {
+        const px = tankX + tankW * (0.12 + i * 0.253);
+        const pw = portrait ? 20 : 18;
+        const pTop = tankBaseY;
+        const pBot = sceneTop + sceneH - 6;
+        ctx.fillStyle = "#64748b";
+        ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 2;
+        ctx.fillRect(px - pw / 2, pTop, pw, pBot - pTop);
+        ctx.strokeRect(px - pw / 2, pTop, pw, pBot - pTop);
+        ctx.strokeStyle = "#a78bfa"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(px, pTop - slabT * 0.6); ctx.lineTo(px, pBot - 8); ctx.stroke();
+        drawArrow(px - 18, pTop + (pBot - pTop) * 0.28, px - 18, pTop + (pBot - pTop) * 0.72, "#a78bfa", 3);
+      }
+      ctx.fillStyle = "#ddd6fe"; ctx.textAlign = "right"; ctx.font = `800 ${portrait ? 16 : 14}px Inter, sans-serif`;
+      ctx.fillText("16 TENSION PILES (SKIN FRICTION)", tankX - 18, tankBaseY + 0.75 * pxPerM);
+    }
+
+    // Water-filled void under lifted tank when floating
+    if (liftPx > 3) {
+      ctx.fillStyle = "rgba(14, 165, 233, 0.55)";
+      ctx.fillRect(tankX, tankBaseY, tankW, liftPx + 4);
+      ctx.fillStyle = "#78350f";
+      ctx.beginPath();
+      ctx.moveTo(tankX - 45, groundY); ctx.lineTo(tankX, groundY - liftPx * 0.45); ctx.lineTo(tankX, groundY + 12); ctx.closePath(); ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(tankX + tankW + 45, groundY); ctx.lineTo(tankX + tankW, groundY - liftPx * 0.45); ctx.lineTo(tankX + tankW, groundY + 12); ctx.closePath(); ctx.fill();
+    }
+
+    // Extended Soil Overburden Prism Highlight (Flange Mode)
+    if (state.mode === "flange") {
+      ctx.fillStyle = "rgba(16, 185, 129, 0.22)";
+      ctx.strokeStyle = "#10b981"; ctx.lineWidth = 2; ctx.setLineDash([6, 6]);
+      ctx.fillRect(tankX - flangeExt, groundY, flangeExt, tankBaseY - slabT - groundY);
+      ctx.strokeRect(tankX - flangeExt, groundY, flangeExt, tankBaseY - slabT - groundY);
+      ctx.fillRect(tankX + tankW, groundY, flangeExt, tankBaseY - slabT - groundY);
+      ctx.strokeRect(tankX + tankW, groundY, flangeExt, tankBaseY - slabT - groundY);
+      ctx.setLineDash([]);
+      drawArrow(tankX - flangeExt / 2, groundY + 34, tankX - flangeExt / 2, tankBaseY - slabT - 24, "#10b981", 4);
+      drawArrow(tankX + tankW + flangeExt / 2, groundY + 34, tankX + tankW + flangeExt / 2, tankBaseY - slabT - 24, "#10b981", 4);
+      ctx.fillStyle = "#6ee7b7"; ctx.textAlign = "right"; ctx.font = `800 ${portrait ? 16 : 14}px Inter, sans-serif`;
+      ctx.fillText("SOIL PRISM (+555t)", tankX - flangeExt - 12, groundY + (tankBaseY - groundY) * 0.48);
+    }
+
+    // Buried Inlet / Outlet Pipes (show shear crack when tank pops up!)
+    const pipeY = groundY + 1.45 * pxPerM;
+    const pipeH = portrait ? 24 : 20;
+    ctx.fillStyle = "#475569"; ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2;
+    ctx.fillRect(padX, pipeY, tankX - padX - (liftPx > 12 ? 6 : 0), pipeH);
+    ctx.strokeRect(padX, pipeY, tankX - padX - (liftPx > 12 ? 6 : 0), pipeH);
+    ctx.fillRect(tankX + tankW + (liftPx > 12 ? 6 : 0), pipeY, padX + sceneW - (tankX + tankW), pipeH);
+    ctx.strokeRect(tankX + tankW + (liftPx > 12 ? 6 : 0), pipeY, padX + sceneW - (tankX + tankW), pipeH);
+    if (liftPx > 12) {
+      ctx.fillStyle = "#ef4444";
+      ctx.beginPath(); ctx.arc(tankX - 2, pipeY + pipeH / 2, 11 + Math.sin(state.time * 8) * 2, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(tankX + tankW + 2, pipeY + pipeH / 2, 11 + Math.sin(state.time * 8) * 2, 0, Math.PI * 2); ctx.fill();
+      ctx.textAlign = "right"; ctx.font = `900 ${portrait ? 17 : 14}px Inter, sans-serif`;
+      ctx.fillText("PIPE SHEARED!", tankX - 18, pipeY - 8);
+    }
+
+    // Tank Interior Cavity
+    const inX = tankX + wallT, inW = tankW - wallT * 2;
+    const inTop = tankTopY + wallT, inBot = tankBaseY - slabT;
+    const inH = inBot - inTop;
+    ctx.fillStyle = "#081423";
+    ctx.fillRect(inX, inTop, inW, inH);
+
+    // Water Inside Tank (user fill or PRV equalizing groundwater)
+    const showFill = state.mode === "prv" ? state.prvFlood : state.fill;
+    const watH = (showFill / 100) * (inH * 0.90);
+    if (watH > 2) {
+      const wg = ctx.createLinearGradient(0, inBot - watH, 0, inBot);
+      wg.addColorStop(0, phys.prvActive ? "rgba(16, 185, 129, 0.72)" : "rgba(14, 165, 233, 0.75)");
+      wg.addColorStop(1, phys.prvActive ? "rgba(6, 78, 59, 0.90)" : "rgba(7, 89, 133, 0.92)");
+      ctx.fillStyle = wg;
+      ctx.fillRect(inX, inBot - watH, inW, watH);
+      ctx.strokeStyle = phys.prvActive ? "#6ee7b7" : "#7dd3fc"; ctx.lineWidth = 3;
+      ctx.beginPath();
+      for (let x = inX; x <= inX + inW; x += 12) {
+        const wy = inBot - watH + Math.sin(x * 0.04 + state.time * 4) * 3;
+        if (x === inX) ctx.moveTo(x, wy); else ctx.lineTo(x, wy);
+      }
+      ctx.stroke();
+    }
+
+    // Concrete Shell
+    ctx.fillStyle = "#64748b";
+    ctx.strokeStyle = phys.floating ? "#f87171" : "#cbd5e1";
+    ctx.lineWidth = 3;
+    ctx.fillRect(tankX, tankTopY, wallT, tankH - slabT);
+    ctx.fillRect(tankX + tankW - wallT, tankTopY, wallT, tankH - slabT);
+    ctx.fillRect(tankX, tankTopY, tankW * 0.36, wallT);
+    ctx.fillRect(tankX + tankW * 0.64, tankTopY, tankW * 0.36, wallT);
+    ctx.fillRect(tankX - flangeExt, tankBaseY - slabT, tankW + flangeExt * 2, slabT);
+    ctx.strokeRect(tankX, tankTopY, tankW, tankH - slabT);
+    ctx.strokeRect(tankX - flangeExt, tankBaseY - slabT, tankW + flangeExt * 2, slabT);
+
+    // Floor Hydrostatic PRV Valves + Upward Equalizing Jets
+    if (state.mode === "prv") {
+      for (let s = 0; s < 3; s++) {
+        const vx = inX + inW * (0.22 + s * 0.28);
+        ctx.fillStyle = phys.prvActive ? "#10b981" : "#f59e0b";
+        ctx.fillRect(vx - 16, inBot - 4, 32, slabT + 4);
+        ctx.strokeStyle = "#fde68a"; ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(vx - 14, inBot - 4);
+        ctx.lineTo(vx + (phys.prvActive ? 6 : 14), inBot - (phys.prvActive ? 24 : 4));
+        ctx.stroke();
+      }
+      if (phys.prvActive) {
+        ctx.fillStyle = "rgba(110, 231, 183, 0.85)";
+        for (const j of prvJets) {
+          const vx = inX + inW * (0.22 + j.slot * 0.28);
+          const jy = inBot - 8 - j.phase * Math.max(45, watH * 0.85);
+          ctx.beginPath(); ctx.arc(vx + j.spread * j.phase, jy, 4.5, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+    }
+
+    // Center Interior Label
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#f8fafc";
+    ctx.font = `900 ${portrait ? 26 : 22}px Inter, sans-serif`;
+    const centerLbl = phys.floating ? "⚠️ FLOATING OUT OF GROUND!" : (phys.prvActive ? "PRV OPEN · PRESSURE EQUALIZED" : (showFill < 5 ? "EMPTY FOR MAINTENANCE (0%)" : `TANK WATER: ${Math.round(showFill)}%`));
+    ctx.fillText(centerLbl, tankX + tankW / 2, inTop + inH * 0.36);
+    ctx.fillStyle = phys.floating ? "#fca5a5" : "#94a3b8";
+    ctx.font = `700 ${portrait ? 18 : 15}px Inter, sans-serif`;
+    ctx.fillText(state.mode === "flange" ? "Extended 1.5 m Toe Slab + Thick Ballast Floor" : (state.mode === "piles" ? "Anchored by 16 Reinforced Concrete Tension Piles" : (state.mode === "prv" ? "Passive Floor Valves Equalize Groundwater Head" : "480-Ton Concrete Box · 1,000 m³ Displaced Volume")), tankX + tankW / 2, inTop + inH * 0.36 + (portrait ? 30 : 26));
+
+    // Giant Upward Buoyancy Arrows Under Base Slab
+    if (phys.subH > 0.2 && !phys.prvActive) {
+      const arrowLen = Math.min(0.85 * pxPerM, 26 + phys.subH * 14);
+      const aCol = phys.floating ? "#ef4444" : "#38bdf8";
+      const slots = state.mode === "piles" ? [0.25, 0.50, 0.75] : [0.10, 0.30, 0.50, 0.70, 0.90];
+      slots.forEach((f, i) => {
+        const ax = tankX + tankW * f;
+        const bob = Math.sin(state.time * 5 + i) * 5;
+        drawArrow(ax, tankBaseY + arrowLen + 14 + bob, ax, tankBaseY + 12 + bob, aCol, portrait ? 6 : 5);
+      });
+    }
+
+    // Downward Gravity Arrow above top hatch
+    drawArrow(tankX + tankW / 2, tankTopY - 46, tankX + tankW / 2, tankTopY + 8, "#10b981", portrait ? 6 : 5);
+    ctx.fillStyle = "#6ee7b7"; ctx.font = `900 ${portrait ? 17 : 14}px Inter, sans-serif`;
+    ctx.fillText(`W_down = ${Math.round(phys.totalDown)} t`, tankX + tankW / 2, tankTopY - 54);
+
+    // Optional Cinema Spotlight Callout
+    drawCallout(padX, sceneTop, sceneW, portrait);
+
+    ctx.restore();
+    ctx.strokeStyle = "#1d4368"; ctx.lineWidth = 2;
+    rrect(padX, sceneTop, sceneW, sceneH, 18); ctx.stroke();
+  }
+
+  function updateHUD() {
+    fillVal.textContent = `${Math.round(state.targetFill)}%`;
+    gwVal.textContent = `-${state.targetGw.toFixed(1)} m`;
+    const phys = computePhysics();
+    if (phys.floating) {
+      capSub.textContent = `BUOYANCY FAILURE · FS = ${phys.fs.toFixed(2)} < 1.00 (UPLIFT WINS!)`;
+      capMain.textContent = `With ${Math.round(phys.totalUplift)} tons of groundwater uplift overpowering ${Math.round(phys.totalDown)} tons of dead weight, the empty tank literally pops out of the soil and shears buried pipes!`;
+    } else if (phys.prvActive) {
+      capSub.textContent = "HYDROSTATIC PRESSURE-RELIEF VALVES (PRV) · EQUALIZED";
+      capMain.textContent = "Spring-loaded floor valves automatically open when groundwater exceeds internal level, flooding the empty basin to equalize pressure and save the concrete slab.";
+    } else if (state.mode === "flange") {
+      capSub.textContent = `EXTENDED BASE SLAB TOE · FS = ${phys.fs.toFixed(2)} (ACI 350 PASS)`;
+      capMain.textContent = "Projecting the base slab 1.5 m beyond the walls recruits 555 tons of submerged backfill soil above the flange — zero moving parts, permanent protection.";
+    } else if (state.mode === "piles") {
+      capSub.textContent = `TENSION ANCHOR PILES · FS = ${phys.fs.toFixed(2)} (URBAN SITE SOLUTION)`;
+      capMain.textContent = "When excavation width is too tight for wide outrigger slabs, 16 deep tension piles lock the tank base into firm lower strata via skin friction.";
+    } else {
+      capSub.textContent = `STABLE CONDITION · FS = ${Math.min(9.99, phys.fs).toFixed(2)}`;
+      capMain.textContent = "When the tank is full of wastewater (or groundwater is deep), downward weight exceeds buoyancy. The danger strikes ONLY when drained in wet ground!";
+    }
+  }
+
+  function applyStateObj(cfg) {
+    if (!cfg) return;
+    if (cfg.scene) state.scene = cfg.scene;
+    if (cfg.mode) {
+      state.mode = cfg.mode;
+      document.querySelectorAll(".btn[data-mode]").forEach(b => b.classList.toggle("active", b.dataset.mode === cfg.mode));
+    }
+    if (typeof cfg.fill === "number") {
+      state.targetFill = cfg.fill;
+      if (cfg.instant) state.fill = cfg.fill;
+      if (fillSlider) fillSlider.value = String(cfg.fill);
+    }
+    if (typeof cfg.gwDepth === "number") {
+      state.targetGw = cfg.gwDepth;
+      if (cfg.instant) state.gwDepth = cfg.gwDepth;
+      if (gwSlider) gwSlider.value = String(cfg.gwDepth);
+    }
+    if ("highlight" in cfg) state.highlight = cfg.highlight;
+    if ("callout" in cfg) state.callout = cfg.callout;
+    if (cfg.pill && capPill) capPill.textContent = cfg.pill;
+    if (cfg.sub && capSub) capSub.textContent = cfg.sub;
+    if (cfg.caption && capMain) capMain.textContent = cfg.caption;
+    if (cfg.params) applyStateObj(cfg.params);
+    if (!cfg.caption && !CAPTURE) updateHUD();
+  }
+
+  fillSlider.addEventListener("input", () => applyStateObj({ fill: parseFloat(fillSlider.value) }));
+  gwSlider.addEventListener("input", () => applyStateObj({ gwDepth: parseFloat(gwSlider.value) }));
+  document.querySelectorAll(".btn[data-mode]").forEach(btn => {
+    btn.addEventListener("click", () => applyStateObj({ mode: btn.dataset.mode }));
+  });
+
+  // Official render_sim_video.py Broadcast Capture API (?capture=1)
+  window.__SIM__ = {
+    resize() { resize(); draw(); },
+    setTargetParams(p) { applyStateObj(p); },
+    applyCue(c) { applyStateObj(c); },
+    setProgress(pct) { if (progFill) progFill.style.width = `${Math.max(0, Math.min(100, Number(pct) || 0)).toFixed(2)}%`; },
+    setChapter(p, s, t) { applyStateObj({ pill: p, sub: s, caption: t }); },
+    warmup(n, dt = 1 / 60) { for (let i = 0; i < n; i++) step(dt); draw(); },
+    step(dt = 1 / 60) { step(dt); draw(); return { tick: state.tick, fs: computePhysics().fs }; }
+  };
+  // Backwards-compatible alias
+  window.__setScene = applyStateObj;
+  window.__renderStep = (dt = 1 / 60) => { step(dt); draw(); };
+
+  updateHUD();
+  draw();
+  if (!CAPTURE) {
+    let last = performance.now();
+    const loop = (now) => {
+      const dt = Math.min(0.05, Math.max(0.005, (now - last) / 1000));
+      last = now;
+      step(dt); draw();
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+<script>
+  if (!/[?&]capture=1\b/.test(location.search) && location.protocol.startsWith("http")) {
+    const s = document.createElement("script");
+    s.async = true;
+    s.setAttribute("data-goatcounter", "https://watertech.goatcounter.com/count");
+    s.src = "https://gc.zgo.at/count.js";
+    document.head.appendChild(s);
+  }
+</script>
+</body>
+</html>
