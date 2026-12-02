@@ -283,11 +283,50 @@ def cmd_topics(args):
         print(f"      Constants: {t['verified_constants']}")
 
 
+YPP_BANNED_LISTICLE_RE = re.compile(
+    r"^\s*(top\s+\d+|\d+\s+(ways|things|facts|reasons|times|methods|tricks|secrets|mistakes))\b",
+    flags=re.I,
+)
+
+
+def _check_ypp_policy(task: dict, sb_path: Path, doc_path: Path) -> tuple:
+    """Enforce YouTube 2026-2027 Inauthentic/Repetitive Content & AI Disclosure compliance."""
+    issues = []
+    title = (task.get("title") or "").strip()
+    pillar = (task.get("pillar") or "").lower()
+
+    # 1. Ban generic AI-farm listicle title patterns on YouTube video uploads
+    if pillar in ("long_form", "short_textbook", "short_derived") and YPP_BANNED_LISTICLE_RE.search(title):
+        issues.append(f"Title looks like a generic listicle ('{title[:60]}') — reframe around a specific engineering mechanism")
+
+    # 2. Require custom animated HTML5 simulator / Blender visual (ban static image slideshows for all new videos)
+    if pillar in ("long_form", "short_textbook", "short_derived"):
+        if not sb_path or not sb_path.is_file():
+            issues.append("Missing storyboard linking to an original animated simulator (static slideshows violate YPP)")
+        else:
+            sb = load_json(sb_path)
+            sim_rel = (sb.get("sim_file") or "").strip()
+            if not sim_rel or not (ROOT / sim_rel).is_file():
+                issues.append(f"Storyboard sim_file missing/invalid ('{sim_rel}') — every YT video needs custom animation")
+
+    # 3. For flagship long-form docs, verify provenance / Web Lab transparency for human YPP reviewers
+    if pillar == "long_form" and doc_path and doc_path.is_file():
+        doc_txt = doc_path.read_text(encoding="utf-8", errors="replace").lower()
+        if "watertech-explained" not in doc_txt and "simulator" not in doc_txt:
+            issues.append("Long-form doc should cite our custom interactive simulator / Web Lab provenance for YPP reviewers")
+
+    if issues:
+        return False, issues
+    return True, ["YPP 2026-2027 Compliant (custom animated visual, non-listicle, original engineering depth)"]
+
+
 def cmd_qa(args):
     plan = load_json(PLAN_FILE)
     task = _find_task(plan, args.task_id)
-    gates = task.get("qa_gates") or []
+    gates = list(task.get("qa_gates") or [])
     is_short = "short" in task["pillar"]
+    if task["pillar"] in ("long_form", "short_textbook", "short_derived") and "ypp_policy" not in gates:
+        gates.append("ypp_policy")
 
     sb_path = Path(args.storyboard).resolve() if args.storyboard else None
     doc_path = Path(args.doc).resolve() if args.doc else None
@@ -313,6 +352,8 @@ def cmd_qa(args):
             ok, msgs = _check_carousel(cdir)
         elif g == "packaging":
             ok, msgs = _check_packaging(doc_path)
+        elif g == "ypp_policy":
+            ok, msgs = _check_ypp_policy(task, sb_path, doc_path)
         elif g == "kpi_review":
             ok, msgs = True, ["Manual KPI audit gate (verify AVD >40%, CTR >4%, 5-channel /growth)"]
         else:
@@ -442,6 +483,53 @@ def cmd_export_md(_args):
     print(f"Exported {PLAN_MD}")
 
 
+def cmd_audit_ypp(_args):
+    """Run a channel-level YouTube 2026-2027 YPP compliance & Same-Video Test audit across Month 1+."""
+    plan = load_json(PLAN_FILE)
+    yt_tasks = [t for t in plan["tasks"] if any(p in ("youtube_long", "youtube_shorts") for p in (t.get("platforms") or []))]
+    sims_used = []
+    warnings = []
+    passed = 0
+    modern_total = 0
+
+    print("=== YOUTUBE 2026-2027 YPP COMPLIANCE AUDIT (@WaterTechExplained) ===")
+    print("Thresholds: 1,000 subs + 4,000h (until 31 Jan 2027) -> 8,000h (from 1 Feb 2027) | Expanded: 500 subs + 3,000h\n")
+    for t in yt_tasks:
+        pillar = t.get("pillar", "")
+        assets = t.get("source_assets") or []
+        sb_rel = next((a for a in assets if a.startswith("storyboards/") and a.endswith(".json")), "")
+        doc_rel = next((a for a in assets if a.endswith(".md")), "")
+        if pillar == "short_staged":
+            print(f"  [LEGACY] {t['id']} ({t['status']}) — Retired batch-1 slideshow ({t['title'][:58]}). Do NOT make new slideshows.")
+            warnings.append(f"{t['id']} is a legacy batch-1 slideshow; ensure Long-Form episodes dominate channel watch time.")
+            continue
+        modern_total += 1
+        sb_path = (ROOT / sb_rel) if sb_rel else None
+        doc_path = (ROOT / doc_rel) if doc_rel else None
+        ok, msgs = _check_ypp_policy(t, sb_path, doc_path)
+        sim_name = ""
+        if sb_path and sb_path.is_file():
+            sim_name = Path(load_json(sb_path).get("sim_file", "")).name
+            sims_used.append(sim_name)
+        tag = "PASS" if ok else "FAIL"
+        if ok:
+            passed += 1
+        else:
+            warnings.extend(f"{t['id']}: {m}" for m in msgs)
+        print(f"  [{tag}]   {t['id']} ({pillar:<14}) | sim={sim_name or 'MISSING':<32} | {t['title'][:52]}")
+
+    unique_sims = sorted(set(s for s in sims_used if s))
+    print(f"\nSame-Video Test (Visual Diversity): {len(unique_sims)} distinct interactive simulators across {modern_total} modern YT videos:")
+    print("  -> " + ", ".join(unique_sims))
+    if len(unique_sims) < max(3, modern_total // 2):
+        warnings.append("Low visual diversity across uploads — add more distinct simulators/Blender angles.")
+    print(f"Modern YT Videos Passed YPP Gate: {passed}/{modern_total}")
+    if warnings:
+        print("\nAdvisories:")
+        for w in warnings:
+            print(f"  - {w}")
+
+
 def main():
     parser = argparse.ArgumentParser(description="WaterTech Explained Quality & Schedule Production Harness")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -472,6 +560,7 @@ def main():
     p_up.add_argument("--force", action="store_true", help="Bypass qa_passed requirement for staged/manual tasks")
 
     sub.add_parser("export-md", help="Regenerate docs/MONTH1_EXECUTION_PLAN.md from JSON ledger")
+    sub.add_parser("audit-ypp", help="Run YouTube 2026-2027 YPP & Same-Video Test compliance audit")
 
     args = parser.parse_args()
     {
@@ -481,6 +570,7 @@ def main():
         "qa": cmd_qa,
         "update": cmd_update,
         "export-md": cmd_export_md,
+        "audit-ypp": cmd_audit_ypp,
     }[args.cmd](args)
 
 
