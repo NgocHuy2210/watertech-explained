@@ -1,0 +1,304 @@
+{
+  "title": "EP #07 — Why Every Wastewater Plant Is Designed Strictly Downhill (Hydraulic Profile Blueprint)",
+  "modes": {
+    "full_episode": {
+      "chapters": [
+        {
+          "id": "ch1_hook_downhill",
+          "pill": "CHAPTER 1 · THE GIANT STAIRCASE",
+          "sub": "CHAPTER 1 · WHY EVERY WASTEWATER PLANT STEPS STRICTLY DOWNHILL",
+          "caption": "Lift raw sewage ONCE from -4.5m to +4.0m — then gravity drives water across 6 stages for 30 years!",
+          "visual_layer": "cad_v3",
+          "cues": [
+            {
+              "highlight": "head",
+              "callout": "HEADWORKS +4.00m -> GRIT +3.45m -> AEROTANK +2.95m -> CLARIFIER +2.25m",
+              "at": 0.35
+            },
+            {
+              "highlight": "river",
+              "callout": "ZERO INTERMEDIATE PUMPS: GRAVITY NEVER BURNS ELECTRICITY OR BREAKS DOWN!",
+              "at": 0.72
+            }
+          ],
+          "narration": "Walk onto any municipal wastewater treatment plant in the world and look carefully at the concrete tank walls. You might assume every basin sits flat at ground level. Yet if you pull out a surveyor level and measure the water surface from the inlet screens all the way to the river outfall, you will discover an engineered secret hidden in plain sight. The entire treatment plant is built like a giant, precisely calibrated concrete staircase stepping strictly downhill. At the very front of the site, incoming city sewage arrives deep underground at minus four point five meters. Heavy submersible pumps lift that wastewater up one single time to an elevated headworks channel at plus four meters. From that point onward, water flows across fine screens, grit chambers, massive biological aerotanks, secondary clarifiers, and ultraviolet disinfection purely by gravity—dropping roughly two point eight meters into the receiving river. Why do civil and process engineers spend weeks agonizing over a single ten-centimeter elevation step on a hydraulic profile sheet? Because on a ten-thousand cubic meter per day plant, one fifteen-centimeter math mistake can submerge the clarifier weirs during a monsoon storm, wash out millions of dollars of biological sludge, or trap the city in half a million dollars of unnecessary intermediate pumping for the next thirty years.",
+          "params": {
+            "scene": "sim",
+            "mode": "gravity_clean",
+            "flowFactor": 1.0,
+            "instant": true,
+            "highlight": "pump",
+            "callout": "LIFT ONCE AT HEADWORKS (+4.00m) -> GRAVITY FLOW TO RIVER (+1.20m)"
+          }
+        },
+        {
+          "id": "ch2_backwards_rule",
+          "pill": "CHAPTER 2 · CALCULATE BACKWARDS",
+          "sub": "CHAPTER 2 · RULE #1: NEVER START AT THE INLET — START AT THE RIVER FLOOD!",
+          "caption": "Rule #1: Lock the River 100-Year Flood Level (+1.20m) FIRST, then add every headloss upstream!",
+          "visual_layer": "cad_v3",
+          "cues": [
+            {
+              "highlight": "s2",
+              "at": 0.22
+            },
+            {
+              "highlight": "s3",
+              "at": 0.42
+            },
+            {
+              "highlight": "s4",
+              "at": 0.62
+            },
+            {
+              "highlight": "s5",
+              "at": 0.8
+            }
+          ],
+          "narration": "Here is the number-one golden rule of wastewater hydraulic design that surprises almost every junior engineer: you never calculate a plant hydraulic profile from left to right. You always calculate it strictly backwards—starting at the receiving river and marching upstream against the flow! Why? Because you cannot control the river. During a hundred-year monsoon storm, river water climbs to its high water level—say plus one point two meters above datum. That flood surface is your fixed boundary anchor. Working upstream from plus one point two meters, you first add forty centimeters for outfall pipe friction, exit turbulence, and the flap gate, putting your ultraviolet disinfection exit at plus one point six meters. Next, add thirty-five centimeters across the UV lamp rack and the Parshall flow-measuring flume, bringing the clarifier effluent channel to plus one point nine five meters. Then add sixty-five centimeters for the secondary clarifier launder and free-falling V-notch weirs, setting the clarifier water surface at plus two point six meters. Finally, stack one point four meters of connecting pipe losses, splitter box drops, grit channels, and fifty-percent rag-blinded bar screens. Only at the very last step do you discover your required headworks elevation—plus four point zero meters—and size the influent lift pumps to reach it.",
+          "params": {
+            "scene": "backwards_calc",
+            "mode": "gravity_clean",
+            "flowFactor": 2.5,
+            "instant": true,
+            "highlight": "s1",
+            "callout": null
+          }
+        },
+        {
+          "id": "ch3_headloss_budget",
+          "pill": "CHAPTER 3 · WHERE HEAD GOES",
+          "sub": "CHAPTER 3 · THE HIDDEN HEADLOSSES THAT STEAL ELEVATION AT 2.5X STORM PEAK",
+          "caption": "Design at 2.5x Peak Wet Weather Flow with 50% rag-blinded screens — never at calm dry-weather flow!",
+          "visual_layer": "cad_v3",
+          "cues": [
+            {
+              "flowFactor": 2.5,
+              "highlight": "head",
+              "callout": "2.5x STORM PEAK + 50% RAG-BLINDED BAR SCREENS: HEADLOSS SURGES!",
+              "at": 0.35
+            },
+            {
+              "flowFactor": 2.5,
+              "highlight": "clar",
+              "callout": "CLARIFIER V-NOTCH WEIR KEEPS >= 10 CM FREE-FALL EVEN AT 25,000 m3/DAY",
+              "at": 0.72
+            }
+          ],
+          "narration": "Watch what happens inside our live simulator as we slide plant flow from calm dry weather up to a two point five times peak storm surge—twenty-five thousand cubic meters per day. Notice that hydraulic losses do not rise gently; pipe friction scales with velocity squared, and weir depth rises nonlinearly across every narrow opening. The single most deceptive headloss thief in any treatment plant sits right at the front: the mechanical fine bar screen. When spotless in a catalog drawing, a bar screen loses less than ten centimeters of head. But at two in the morning during a heavy rainstorm, flushed wet wipes and rags blind half the screen area before the automated rake even cycles. A seasoned design engineer therefore calculates screen headloss assuming fifty percent blinding—reserving thirty-five to sixty centimeters of vertical drop right at the headworks. Further downstream, every sharp ninety-degree elbow, submerged baffle, and distribution splitter box eats another five to fifteen centimeters. And at the secondary clarifier, you must protect at least ten centimeters of clean open air drop below the triangular V-notch effluent weirs so water cascades freely into the collection launder without ever choking.",
+          "params": {
+            "scene": "sim",
+            "mode": "gravity_clean",
+            "flowFactor": 1.0,
+            "instant": true,
+            "highlight": "head",
+            "callout": "DRY WEATHER (1.0x FLOW): GENTLE LOSSES, LOW WATER SURFACE"
+          }
+        },
+        {
+          "id": "ch4_15cm_backwater",
+          "pill": "CHAPTER 4 · THE 15 CM DISASTER",
+          "sub": "CHAPTER 4 · HOW ONE TINY ELEVATION ERROR TRIGGERS UPSTREAM BACKWATER FLOODING",
+          "caption": "River flood + under-designed profile -> Backwater wave drowns Parshall flume, clarifier weirs & headworks!",
+          "visual_layer": "cad_v3",
+          "cues": [
+            {
+              "highlight": "uv",
+              "callout": "BACKWATER DROWNS PARSHALL FLUME -> FLOW METERING DESTROYED!",
+              "at": 0.36
+            },
+            {
+              "highlight": "clar",
+              "callout": "CLARIFIER WEIRS SUBMERGED -> SHORT-CIRCUITING & SLUDGE WASHOUT!",
+              "at": 0.68
+            }
+          ],
+          "narration": "Now flip the simulator into the failure mode every plant operator dreads: an under-designed hydraulic profile built just half a meter too low because someone checked average river depth instead of the hundred-year flood level. Watch the red hydraulic grade line closely. Water cannot flow uphill. When the swollen river rises above the outfall, a backwater wave immediately propagates backwards upstream through every open channel. First, it submerges the Parshall flow-measuring flume—destroying the critical free-discharge hydraulic jump so the plant flow meter reports garbage numbers to the regulator. Second, the rising tailwater drowns the secondary clarifier V-notch weirs. Without a free-fall drop, water stops leaving evenly around the perimeter and short-circuits along one side, dragging floating activated sludge straight into the river and triggering massive environmental fines. Finally, the hydraulic backup stacks all the way back to the headworks, overflowing raw screened sewage over concrete walkways. Once reinforced concrete tanks are poured in the ground, you cannot jack a five-thousand-ton aerotank up by fifteen centimeters—that single drawing error haunts the plant for thirty years.",
+          "params": {
+            "scene": "sim",
+            "mode": "submerged_weir",
+            "flowFactor": 2.3,
+            "instant": true,
+            "highlight": "river",
+            "callout": "MONSOON RIVER SURGE (+2.20m) BLOCKS UNDER-DESIGNED OUTFALL!"
+          }
+        },
+        {
+          "id": "ch5_double_pump_trap",
+          "pill": "CHAPTER 5 · THE RE-PUMPING TRAP",
+          "sub": "CHAPTER 5 · WHY YOU NEVER PUT A CENTRIFUGAL PUMP BEFORE THE CLARIFIER",
+          "caption": "Flat concrete layout forces Intermediate Re-Pumping -> +65% electricity AND shredded biological flocs!",
+          "visual_layer": "cad_v3",
+          "cues": [
+            {
+              "highlight": "clar",
+              "callout": "CENTRIFUGAL IMPELLER SHATTERS DELICATE BIOLOGICAL FLOCS -> TURBID EFFLUENT!",
+              "at": 0.45
+            },
+            {
+              "highlight": "clar",
+              "callout": "+$540,000 EXTRA 30-YR PUMPING OPEX + DOUBLE MECHANICAL FAILURE POINTS",
+              "at": 0.78
+            }
+          ],
+          "narration": "At this point, a clever viewer might ask: why bother building high stepped concrete tanks at all? Why not pour every basin flat at the same ground elevation and simply drop a small intermediate lift pump between the aerotank and the secondary clarifier? Look at what happens in the simulator when we switch to a flat re-pumped layout. First comes the obvious thirty-year electric bill penalty: running two full-flow sewage pump stations instead of one burns roughly sixty-five percent more pumping power forever—adding over half a million dollars in electricity, spare seals, and maintenance on a ten-thousand cubic meter per day plant, plus doubling the risk of a pump trip flooding the site during a storm. But the second penalty is even worse, and it is pure biological process engineering. Inside the aeration basin, bacteria painstakingly glue themselves into delicate, fluffy biological flocs designed to sink quickly inside the quiet secondary clarifier. Force that mixed liquor through a high-speed spinning centrifugal pump impeller right before the clarifier, and you put those living flocs inside a blender! The shredded pin-flocs refuse to settle, clouding the final effluent and wrecking compliance. That is why real designers lift sewage once at the inlet—before biology begins—or, in extreme retrofits, use slow, gentle Archimedes screw pumps.",
+          "params": {
+            "scene": "sim",
+            "mode": "double_pump",
+            "flowFactor": 1.6,
+            "instant": true,
+            "highlight": "aero",
+            "callout": "FLAT LAYOUT FORCES PUMP STATION P2 BETWEEN AEROTANK & CLARIFIER!"
+          }
+        },
+        {
+          "id": "ch6_cut_fill_buoyancy",
+          "pill": "CHAPTER 6 · CIVIL & GEOTECHNICAL BALANCE",
+          "sub": "CHAPTER 6 · BALANCING PUMP HEAD, EXCAVATION COST & GROUNDWATER BUOYANCY",
+          "caption": "Raise tanks slightly above high groundwater -> slash excavation & prevent EP #03 tank flotation!",
+          "visual_layer": "cad_v3",
+          "cues": [
+            {
+              "highlight": "pump",
+              "callout": "SEMI-BURIED PROFILE: USE EXCAVATED SOIL FOR BERMS & STAY ABOVE WATER TABLE",
+              "at": 0.5
+            }
+          ],
+          "narration": "So if downhill gravity flow is king, why not just pump raw sewage ten meters into the sky and let every tank sit high above the grass? Because hydraulic profile design is actually a three-way tug-of-war between hydraulics, electrical power, and geotechnical civil engineering! Every extra meter you raise the headworks adds permanent pump head and electricity cost for thirty years. On the other hand, bury your deep aeration tanks and clarifiers too low into coastal clay with a high groundwater table, and two brutal civil costs explode overnight: massive sheet-pile shoring and dewatering during excavation, plus the terrifying groundwater buoyancy uplift we simulated in Episode Three—forcing expensive tension anchor piles just to stop empty tanks from floating out of the ground! Master design engineers therefore hunt for the sweet spot: semi-buried concrete tanks whose excavated soil balances neatly into site backfill berms, keeping the bottom slabs safely clear of extreme uplift while holding total influent pump lift as tight as possible.",
+          "params": {
+            "scene": "sim",
+            "mode": "gravity_clean",
+            "flowFactor": 1.2,
+            "instant": true,
+            "highlight": "aero",
+            "callout": "CIVIL TRADEOFF: LIFT HEAD (+1m) vs. DEEP EXCAVATION & GROUNDWATER UPLIFT!"
+          }
+        },
+        {
+          "id": "ch7_cost_matrix",
+          "pill": "CHAPTER 7 · 30-YEAR BLUEPRINT MATRIX",
+          "sub": "CHAPTER 7 · OPTIMAL GRAVITY vs. 15 CM ERROR vs. FLAT RE-PUMPING",
+          "caption": "Compare 30-Year Pump OPEX, 2.5x Storm Resilience & Biological Floc Integrity across all 3 layouts!",
+          "visual_layer": "cad_v3",
+          "cues": [
+            {
+              "highlight": "error",
+              "at": 0.35
+            },
+            {
+              "highlight": "repump",
+              "at": 0.68
+            }
+          ],
+          "narration": "Put all three layouts side by side on a thirty-year lifecycle balance sheet for a ten-thousand cubic meter per day municipal plant. The optimal downhill gravity profile—calculated backwards from the hundred-year river flood level with fifty-percent screen blinding and ten-centimeter free-fall weirs—needs only one inlet lift station, keeps biological flocs intact, sails smoothly through two point five times storm peaks, and holds thirty-year pumping energy around seven hundred eighty thousand dollars. Under-design that exact profile by fifteen to fifty centimeters, and flood retrofits, emergency bypass pumps, and washout penalties push total costs near one point five million dollars. Take the flat-site shortcut with an intermediate centrifugal pump station, and you burn over half a million dollars in extra electricity while shredding flocs every single day. Good hydraulic engineering looks invisible once the concrete dries—yet it quietly saves a city millions of dollars every single decade.",
+          "params": {
+            "scene": "cost_matrix",
+            "mode": "gravity_clean",
+            "flowFactor": 2.5,
+            "instant": true,
+            "highlight": "gravity",
+            "callout": null
+          }
+        },
+        {
+          "id": "ch8_lab_cta",
+          "pill": "CHAPTER 8 · INTERACTIVE HYDRAULIC LAB",
+          "sub": "CHAPTER 8 · TEST THE FREE HYDRAULIC PROFILE SIMULATOR IN YOUR BROWSER",
+          "caption": "Push Flow to 2.5x Storm Peak & test Gravity vs. Flood Surge vs. Re-Pumping — free browser Lab below!",
+          "visual_layer": "cad_v3",
+          "cues": [
+            {
+              "mode": "submerged_weir",
+              "flowFactor": 2.5,
+              "callout": "TEST BACKWATER FLOODING LIVE AT 2.5x STORM PEAK!",
+              "at": 0.35
+            },
+            {
+              "mode": "gravity_clean",
+              "flowFactor": 2.5,
+              "callout": "LINK IN DESCRIPTION — NO LOGIN, 13 FREE INTERACTIVE WATERTECH LABS!",
+              "at": 0.7
+            }
+          ],
+          "narration": "Want to stress-test a municipal treatment plant hydraulic profile yourself? Open our free interactive Hydraulic Profile Blueprint Lab linked right below in the description—no login required. Slide the storm flow factor up to two point five times peak, switch between an optimal downhill gravity profile, an under-designed monsoon backwater flood, and a flat re-pumped layout, and watch the hydraulic grade line respond in real time. That wraps up our seven-episode Season One core engineering series—covering everything from buried resort plants and tank buoyancy to NEWater membranes, concrete sewer acid, Roots blowers, and plant hydraulics. Subscribe to WaterTech Explained, drop your trickiest real-world hydraulic profile story in the comments, and we will see you inside the next engineering deep dive!",
+          "params": {
+            "scene": "sim",
+            "mode": "gravity_clean",
+            "flowFactor": 1.0,
+            "instant": true,
+            "highlight": null,
+            "callout": "FREE BROWSER LAB: ngochuy2210.github.io/watertech-explained"
+          }
+        }
+      ],
+      "warmup_frames": 60
+    },
+    "short_60s": {
+      "chapters": [
+        {
+          "id": "s1_hook",
+          "pill": "WHY BUILT DOWNHILL?",
+          "sub": "LIFT ONCE AT +4.0M -> GRAVITY FOR 30 YEARS",
+          "caption": "Every wastewater plant is a giant concrete staircase stepping strictly downhill!",
+          "visual_layer": "cad_v3",
+          "narration": "Ever wonder why every wastewater treatment plant is built like a giant downhill staircase? Pumps lift raw sewage just once at the front to plus four meters—then pure gravity drives it through six stages to the river for thirty years!",
+          "params": {
+            "scene": "sim",
+            "mode": "gravity_clean",
+            "flowFactor": 1.2,
+            "instant": true,
+            "highlight": "pump",
+            "callout": "SINGLE LIFT (-4.5m -> +4.0m) -> 100% GRAVITY FLOW!"
+          }
+        },
+        {
+          "id": "s2_backwards",
+          "pill": "RULE #1: WORK BACKWARDS",
+          "sub": "START AT THE 100-YEAR RIVER FLOOD LEVEL",
+          "caption": "Engineers NEVER start at the inlet — start at the River 100-Yr Flood (+1.20m) and add losses upstream!",
+          "visual_layer": "cad_v3",
+          "cues": [
+            {
+              "highlight": "s5",
+              "at": 0.5
+            }
+          ],
+          "narration": "Here is the golden rule: engineers always calculate elevations backwards from the river hundred-year flood level, stacking pipe friction, V-notch drops, and fifty-percent clogged bar screens upstream.",
+          "params": {
+            "scene": "backwards_calc",
+            "mode": "gravity_clean",
+            "flowFactor": 2.5,
+            "instant": true,
+            "highlight": "s1"
+          }
+        },
+        {
+          "id": "s3_disaster_cta",
+          "pill": "15 CM ERROR = FLOOD!",
+          "sub": "FREE HYDRAULIC PROFILE LAB IN LINK",
+          "caption": "15 cm too low drowns clarifier weirs — and intermediate pumps shred biological flocs! Full Lab in bio!",
+          "visual_layer": "cad_v3",
+          "cues": [
+            {
+              "mode": "double_pump",
+              "highlight": "clar",
+              "callout": "NEVER PUT A CENTRIFUGAL PUMP BEFORE A CLARIFIER!",
+              "at": 0.55
+            }
+          ],
+          "narration": "Miss that level by just fifteen centimeters, and monsoon storms drown the clarifier weirs and wash out sludge—while adding an intermediate pump shreds delicate biological flocs! Test the free interactive lab on WaterTech Explained!",
+          "params": {
+            "scene": "sim",
+            "mode": "submerged_weir",
+            "flowFactor": 2.5,
+            "instant": true,
+            "highlight": "clar",
+            "callout": "FULL 10-MIN EPISODE & FREE LAB ON @WATERTECHEXPLAINED!"
+          }
+        }
+      ],
+      "warmup_frames": 60
+    }
+  },
+  "sim_file": "simulations/hydraulic_profile_lab.html"
+}
