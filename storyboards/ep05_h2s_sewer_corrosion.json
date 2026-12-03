@@ -1,0 +1,206 @@
+{
+  "sim_file": "simulations/h2s_sewer_corrosion_lab.html",
+  "title": "Why Concrete Sewer Pipes Dissolve From the Ceiling Down (H₂S Crown Corrosion & Hydraulic Design · EP #05)",
+  "modes": {
+    "full_episode": {
+      "label": "EP #05 Flagship Documentary (~8.4 min · 8 Chapters · Sewer Hydraulics & Materials · Kokoro-82M Ready)",
+      "warmup_frames": 60,
+      "chapters": [
+        {
+          "pill": "CHAPTER 1 · THE CEILING MYSTERY",
+          "sub": "CHAPTER 1 · SEWAGE FLOWS ON THE BOTTOM, YET THE CEILING COLLAPSES",
+          "caption": "Inspect a failed concrete sewer pipe and the bottom floor looks smooth — while the top ceiling is dissolved straight through the rebar!",
+          "narration": "Every year across major cities worldwide, a quiet city street suddenly opens up into a massive sinkhole, swallowing parked cars and shutting down intersections for months. When municipal engineers send a robotic inspection camera down the buried reinforced concrete sewer pipe underneath, they find a bizarre forensic clue. The bottom third of the pipe—where raw sewage has been flowing continuously for fifteen years—looks almost untouched. Yet the top ceiling of the pipe, sitting high and dry in the air above the water line, has been eaten away like wet chalk, leaving rusted steel rebar dangling in mid-air until the road above finally caves in. That sounds completely backwards. If wastewater is corroding concrete, why is the submerged floor completely intact while the dry ceiling dissolves at up to ten millimeters per year? The culprit is one of the nastiest chemical relays in civil engineering: microbially induced concrete corrosion—a two-team bacterial factory that turns harmless sulfate in sewage into literal battery-strength sulfuric acid right on the pipe ceiling. Today, we will slow a live concrete sewer down inside our simulator, watch p H one point five acid eat the crown in real time, and walk through the three hydraulic, material, and chemical design fixes engineers specify to make sewer mains last a century.",
+          "params": { "scene": "sim", "mode": "bare", "vel": 0.40, "instant": true, "callout": null },
+          "cues": [
+            { "at": 0.0, "scene": "sim", "mode": "bare", "vel": 0.40, "instant": true, "callout": null },
+            {
+              "at": 0.35,
+              "mode": "bare", "vel": 0.40,
+              "caption": "Bottom concrete stays submerged & intact, while pH 1.5 sulfuric acid dissolves the top crown straight through the rebar!",
+              "callout": {
+                "title": "CROWN CORROSION FAILURE",
+                "detail": "Up to 10 mm/yr ceiling loss -> sudden street sinkholes!",
+                "color": "#ef4444",
+                "align": "center"
+              }
+            },
+            {
+              "at": 0.78,
+              "callout": null,
+              "caption": "How does ordinary municipal sewage turn into battery acid strictly on the ceiling? Meet the 4-step bacterial relay."
+            }
+          ]
+        },
+        {
+          "pill": "CHAPTER 2 · THE 4-STEP ACID CHAIN",
+          "sub": "CHAPTER 2 · HOW ANAEROBIC SLIME & AEROBIC BACTERIA TEAM UP",
+          "caption": "Step 1–2: Slow flow makes anaerobic H₂S gas at the bottom. Step 3–4: Aerobic Thiobacillus on the crown oxidizes it into H₂SO₄ acid!",
+          "narration": "Concrete sewer collapse requires two completely opposite groups of bacteria living in the exact same pipe—one underwater without oxygen, and one overhead breathing air. Look at the four-step chain. Step one begins with flat pipe slopes or low nighttime trickle flow below zero point six meters per second. Heavy grit settles along the bottom invert, allowing a thick, oxygen-starved slime biofilm to grow right underneath the sewage. Step two: starved of dissolved oxygen, anaerobic sulfate-reducing bacteria inside that slime breathe natural sulfate ions dissolved in tap water and wastewater, releasing rotten-egg hydrogen sulfide gas. Step three: whenever sewage splashes down a drop manhole or exits a pressurized pump force main, turbulence strips that hydrogen sulfide gas out of the water and sends it floating straight up into the warm, humid air pocket along the pipe ceiling. Step four is the knockout punch. Freshly poured concrete starts alkaline around p H twelve, which initially resists bacteria. Over time, carbon dioxide and hydrogen sulfide neutralize that thin surface film until a specialized aerobic microbe called Acidithiobacillus colonizes the damp crown. Breathing oxygen from sewer air, those bacteria oxidize rising hydrogen sulfide gas directly into pure sulfuric acid—driving ceiling p H down to one point five!",
+          "params": { "scene": "reaction_cycle", "highlight": "s1" },
+          "cues": [
+            { "at": 0.0, "scene": "reaction_cycle", "highlight": "s1" },
+            { "at": 0.25, "scene": "reaction_cycle", "highlight": "s2", "caption": "Step 2: Anaerobic SRB biofilm breathes sulfate (SO₄²⁻) in sewage and releases dissolved hydrogen sulfide (H₂S)." },
+            { "at": 0.52, "scene": "reaction_cycle", "highlight": "s3", "caption": "Step 3: Turbulence at drop manholes or pump stations strips H₂S gas straight up into the humid headspace." },
+            { "at": 0.76, "scene": "reaction_cycle", "highlight": "s4", "caption": "Step 4: Aerobic Thiobacillus oxidizes H₂S + 2O₂ -> H₂SO₄ sulfuric acid (pH 1.5), turning concrete into soft gypsum!" }
+          ]
+        },
+        {
+          "pill": "CHAPTER 3 · GYPSUM MUSH",
+          "sub": "CHAPTER 3 · WHY SUBMERGED CONCRETE SURVIVES WHILE THE CROWN CRUMBLES",
+          "caption": "Sulfuric acid converts hard calcium hydroxide binder into soft expanding gypsum — flaking off to expose structural steel rebar!",
+          "narration": "Now you can see why the bottom of the pipe survives while the ceiling disintegrates. Underwater, sewage washes away acid and keeps the submerged concrete starved of the air-breathing Thiobacillus bacteria. Up on the damp crown, concentrated droplets of p H one point five sulfuric acid cling right to the alkaline Portland cement paste. Chemically, sulfuric acid reacts with calcium hydroxide inside concrete to form gypsum and ettringite—soft, chalky minerals that swell in volume as they crystallize. That expansion pops the concrete surface off in wet flakes, constantly exposing fresh concrete underneath until the protective cover over the steel reinforcing cage disappears completely. Once sulfuric acid reaches the steel rebar, corrosion accelerates exponentially, the pipe loses its arch strength under heavy truck traffic overhead, and an eight-to-fifteen-year-old concrete trunk sewer snaps like an eggshell.",
+          "params": { "scene": "sim", "mode": "bare", "vel": 0.35, "callout": null },
+          "cues": [
+            { "at": 0.0, "scene": "sim", "mode": "bare", "vel": 0.35, "callout": null },
+            {
+              "at": 0.38,
+              "mode": "bare", "vel": 0.35,
+              "caption": "At 0.35 m/s trickle flow, crown H₂S tops 40 ppm and pH crashes to 1.6 — eating nearly 10 mm of concrete every year!",
+              "callout": {
+                "title": "CONCRETE -> SOFT GYPSUM",
+                "detail": "H₂SO₄ + Ca(OH)₂ -> Gypsum swells & flakes off rebar!",
+                "color": "#ef4444",
+                "align": "center"
+              }
+            }
+          ]
+        },
+        {
+          "pill": "CHAPTER 4 · FIX #1: SELF-CLEANSING HYDRAULICS",
+          "sub": "CHAPTER 4 · SLOPE DESIGN (>= 0.70 m/s) & EGG-SHAPED SEWERS",
+          "caption": "Keeping dry-weather velocity >= 0.70 m/s scours away anaerobic slime and aerates sewage — stopping H₂S before it forms!",
+          "narration": "So how do civil and hydraulic engineers prevent sewer crown collapse before a single pipe goes into the ground? Defense number one is smart hydraulic design at the source. Watch what happens in our simulator when we speed sewage velocity above zero point seven zero meters per second—or switch from a wide flat circular pipe to a narrow-bottom egg-shaped municipal sewer. Because an egg-shaped cross-section pinches the bottom channel during low three A M dry-weather flow, it keeps the hydraulic radius high and locks velocity at zero point seven eight meters per second even when the pipe is only fifteen percent full. That continuous shear velocity scours settled grit off the invert, strips away thick anaerobic slime biofilms, and mixes fresh oxygen from the headspace back into the water. Watch our crown hydrogen sulfide gauge drop from forty parts per million down near single digits—and ceiling p H recover cleanly into the safe neutral zone. Whenever site topography allows proper gravity slope, self-cleansing hydraulics is the cleanest, zero-chemical defense in municipal engineering.",
+          "params": { "scene": "sim", "mode": "egg", "vel": 0.45, "callout": null },
+          "cues": [
+            { "at": 0.0, "scene": "sim", "mode": "egg", "vel": 0.45, "callout": null },
+            {
+              "at": 0.34,
+              "mode": "egg", "vel": 0.45,
+              "caption": "Egg-shaped invert boosts 3 AM velocity to 0.80 m/s -> scours anaerobic slime & cuts H₂S gas from 40+ ppm down near zero!",
+              "callout": {
+                "title": "SELF-CLEANSING HYDRAULICS",
+                "detail": "v >= 0.70 m/s strips SRB slime -> 60+ yr concrete life!",
+                "color": "#10b981",
+                "align": "center"
+              }
+            }
+          ]
+        },
+        {
+          "pill": "CHAPTER 5 · FIX #2: HDPE T-LOCK LINERS",
+          "sub": "CHAPTER 5 · ARMORING LARGE TRUNK SEWERS FOR 100-YEAR LIFE",
+          "caption": "On flat coastal cities where steep slopes are impossible, HDPE T-Lock crown liners mechanically shield concrete from pH 1.5 acid!",
+          "narration": "What if you are designing a massive two-meter trunk interceptor across a dead-flat coastal delta city where digging deeper for steep gravity slopes would cost a fortune in groundwater dewatering? Or what about the concrete receiving manhole directly downstream of a long pressurized pump force main, where septic hydrogen sulfide gas bursts out like a shaken soda bottle? In those high-risk zones, hydraulic velocity alone cannot stop sulfuric acid—so engineers switch to defense number two: corrosion-proof crown linings. During precast concrete pipe manufacturing, thick high-density polyethylene or P V C sheets—molded with T-shaped locking ribs on the back—are cast directly into the wet concrete along the upper two hundred seventy degrees of the pipe wall. Watch our simulator with H D P E T-Lock enabled: even if slow sewage still generates forty parts per million of hydrogen sulfide gas and p H one point five acid condenses on the ceiling, the plastic barrier is completely chemically inert to sulfuric acid. Concrete loss rate drops strictly to zero millimeters per year, stretching trunk sewer life past one hundred years. The key construction QA rule? Every single welded seam between pipe joints must be spark-tested so acid can never sneak behind the liner.",
+          "params": { "scene": "sim", "mode": "hdpe", "vel": 0.40, "callout": null },
+          "cues": [
+            { "at": 0.0, "scene": "sim", "mode": "hdpe", "vel": 0.40, "callout": null },
+            {
+              "at": 0.35,
+              "mode": "hdpe", "vel": 0.40,
+              "caption": "Cast-in HDPE T-Lock ribs anchor permanently to concrete — blocking pH 1.5 H₂SO₄ acid with 0.0 mm/yr loss (100-year life)!",
+              "callout": {
+                "title": "HDPE T-LOCK CROWN SHIELD",
+                "detail": "Acid-proof 270° liner · Spark-test every joint weld!",
+                "color": "#38bdf8",
+                "align": "center"
+              }
+            }
+          ]
+        },
+        {
+          "pill": "CHAPTER 6 · FIX #3: FORCE-MAIN CHEMISTRY",
+          "sub": "CHAPTER 6 · CALCIUM NITRATE DOSING & DROP-MANHOLE DESIGN",
+          "caption": "Long pressurized force mains have ZERO air headspace -> dosing Calcium Nitrate makes bacteria breathe NO₃⁻ instead of sulfate!",
+          "narration": "There is one spot in every collection network that causes more crown corrosion than anywhere else: long pressurized pump force mains. Because a force main runs completely full of sewage under pump pressure, there is zero air headspace to re-oxygenate the water—so the entire pipe turns septic within thirty minutes. When that pressurized sewage finally discharges into a gravity manhole, turbulence strips massive clouds of hydrogen sulfide gas straight into the crown. Besides lining the receiving structure with H D P E or polymer concrete, engineers deploy defense number three: chemical septicity control using calcium nitrate dosing at the upstream pump station. Remember the biological redox ladder? Bacteria always prefer breathing nitrate over sulfate because nitrate yields far more energy. Dosing dissolved nitrate shifts the entire force-main biofilm into harmless anoxic respiration—producing odorless nitrogen gas instead of corrosive hydrogen sulfide. Meanwhile, hydraulic designers replace violent splashing vertical drops with smooth vortex drop shafts to minimize gas stripping.",
+          "params": { "scene": "sim", "mode": "nitrate", "vel": 0.40, "callout": null },
+          "cues": [
+            { "at": 0.0, "scene": "sim", "mode": "nitrate", "vel": 0.40, "callout": null },
+            {
+              "at": 0.35,
+              "mode": "nitrate", "vel": 0.40,
+              "caption": "Calcium Nitrate shifts bacteria to anoxic NO₃⁻ respiration (harmless N₂ gas) — shutting down H₂S in long force mains!",
+              "callout": {
+                "title": "FORCE-MAIN SEPTICITY CONTROL",
+                "detail": "Bacteria prefer NO₃⁻ over SO₄²⁻ -> H₂S drops 90%+!",
+                "color": "#a78bfa",
+                "align": "center"
+              }
+            }
+          ]
+        },
+        {
+          "pill": "CHAPTER 7 · DESIGN DECISION MATRIX",
+          "sub": "CHAPTER 7 · BALANCING CAPEX, OPEX & 100-YEAR SERVICE LIFE",
+          "caption": "Match the fix to the site: steep slope hydraulics first, HDPE T-Lock on flat coastal mains, nitrate dosing on long force mains!",
+          "narration": "Look at how real municipal design offices choose across our four-option matrix. Leaving a flat, slow-flowing concrete trunk sewer unlined saves money on day one—then hands the city a multi-million-dollar emergency sinkhole collapse inside fifteen years. For new gravity networks with natural terrain slope, designing self-cleansing hydraulics above zero point seven zero meters per second—or switching smaller mains to corrosion-proof H D P E or P V C pipe—solves the problem permanently with zero chemical cost. For massive large-diameter concrete interceptors in flat coastal cities and pump-station receiving chambers, embedded H D P E T-Lock or sacrificial calcium-aluminate linings buy a full century of structural safety. And for existing long force mains already plagued by odor complaints and crown decay, automated calcium nitrate dosing paired with smooth hydraulic drops stops acid generation immediately.",
+          "params": { "scene": "design_fixes", "highlight": "bare" },
+          "cues": [
+            { "at": 0.0, "scene": "design_fixes", "highlight": "bare" },
+            { "at": 0.28, "scene": "design_fixes", "highlight": "egg", "caption": "Gravity slope available? Self-cleansing flow (>= 0.70 m/s) or solid HDPE/PVC small mains stop H₂S at zero OPEX." },
+            { "at": 0.56, "scene": "design_fixes", "highlight": "hdpe", "caption": "Large flat coastal concrete mains? Cast-in HDPE T-Lock liners guarantee 100-year acid immunity." },
+            { "at": 0.80, "scene": "design_fixes", "highlight": "nitrate", "caption": "Long pressurized force mains? Upstream Calcium Nitrate dosing + vortex drops eliminate H₂S stripping." }
+          ]
+        },
+        {
+          "pill": "CHAPTER 8 · INTERACTIVE LAB",
+          "sub": "CHAPTER 8 · TEST THE SEWER CORROSION LAB & NEXT EPISODE PREVIEW",
+          "caption": "Drag sewage velocity in our free Sewer Corrosion Lab — next episode: why aeration blowers waste 90% of the air they pump!",
+          "narration": "Beneath every modern city lies a hidden chemical battlefield—and understanding how slow hydraulics triggers a two-stage bacterial acid factory is the difference between a fifteen-year sinkhole and a hundred-year trunk sewer. Want to test these thresholds yourself? Click the link in the description to open our free H two S Sewer Crown Corrosion Lab right in your browser—drag flow velocity below zero point five meters per second to watch p H one point five acid dissolve the concrete crown, then toggle egg-shaped hydraulics, H D P E T-Lock liners, and nitrate dosing live. In our next episode, we step inside the blower building to unpack the ten percent oxygen tax—why wastewater plants waste ninety percent of the compressed air they pump, and how variable-frequency-drive blower design slashes electricity bills by a third. Subscribe to WaterTech Explained, and see you in the next blueprint.",
+          "params": { "scene": "sim", "mode": "bare", "vel": 0.40, "callout": null },
+          "cues": [
+            { "at": 0.0, "scene": "sim", "mode": "bare", "vel": 0.40 },
+            {
+              "at": 0.42,
+              "mode": "hdpe", "vel": 0.40,
+              "callout": {
+                "title": "FREE INTERACTIVE WEB LAB",
+                "detail": "Try H₂S Sewer Corrosion Lab in your browser — link below!",
+                "color": "#38bdf8",
+                "align": "center"
+              },
+              "caption": "Try the free H₂S Sewer Corrosion Lab in the description — next episode: Why wastewater plants waste 90% of pumped air!"
+            }
+          ]
+        }
+      ]
+    },
+    "short_60s": {
+      "label": "EP #05 Derived Vertical Short (~48s · 9:16 60fps · Kokoro-82M)",
+      "warmup_frames": 45,
+      "chapters": [
+        {
+          "pill": "ROTS FROM THE TOP!",
+          "sub": "WHY CONCRETE SEWERS COLLAPSE FROM THE CEILING DOWN",
+          "caption": "Sewage flows on the bottom, yet concrete sewers dissolve from the CEILING down — turning into street sinkholes!",
+          "narration": "Sewage flows along the bottom of a concrete sewer pipe—so why does the pipe always collapse from the top ceiling down? Meet the bacterial acid factory hiding beneath your street.",
+          "params": { "scene": "sim", "mode": "bare", "vel": 0.35, "instant": true, "callout": null },
+          "cues": [
+            { "at": 0.0, "scene": "sim", "mode": "bare", "vel": 0.35, "instant": true }
+          ]
+        },
+        {
+          "pill": "PH 1.5 BATTERY ACID!",
+          "sub": "ANAEROBIC H2S GAS -> AEROBIC THIOBACILLUS -> H2SO4",
+          "caption": "Slow flow makes H₂S gas that rises to the damp ceiling — where bacteria turn it into pH 1.5 sulfuric acid eating concrete!",
+          "narration": "When flat pipes run slow, anaerobic bottom slime releases rotten-egg hydrogen sulfide gas. That gas floats up to the damp ceiling, where air-breathing Thiobacillus bacteria oxidize it into p H one point five sulfuric acid—turning hard concrete into soft mush until the road collapses.",
+          "params": { "scene": "sim", "mode": "bare", "vel": 0.35, "callout": null },
+          "cues": [
+            { "at": 0.0, "mode": "bare", "vel": 0.35 }
+          ]
+        },
+        {
+          "pill": "HOW ENGINEERS STOP IT",
+          "sub": "SELF-CLEANSING FLOW · HDPE T-LOCK · NITRATE DOSING",
+          "caption": "Design fast >= 0.70 m/s flow, cast HDPE T-Lock liners, or dose nitrate — tap Related Video & try our free Lab!",
+          "narration": "Engineers stop it by keeping flow fast above zero point seven meters per second, lining flat concrete crowns with acid-proof H D P E T-Lock sheets, or dosing calcium nitrate in force mains. Tap the full video and test our free Sewer Corrosion Lab!",
+          "params": { "scene": "sim", "mode": "hdpe", "vel": 0.40, "callout": null },
+          "cues": [
+            { "at": 0.0, "mode": "egg", "vel": 0.45, "caption": "Fix #1: Egg-shaped self-cleansing flow (>= 0.70 m/s) strips anaerobic slime before H₂S forms!" },
+            { "at": 0.50, "mode": "hdpe", "vel": 0.40, "caption": "Fix #2: Cast-in HDPE T-Lock crown liner gives 100-year acid protection — watch the full episode below!" }
+          ]
+        }
+      ]
+    }
+  }
+}

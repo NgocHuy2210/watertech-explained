@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>H₂S Sewer Crown Corrosion &amp; Protection Lab — WaterTech Explained</title>
+<style>
+  :root {
+    --bg: #050d17; --panel: rgba(9, 24, 42, 0.92); --border: #1d4368;
+    --cyan: #38bdf8; --green: #10b981; --amber: #f59e0b; --red: #ef4444; --purple: #a78bfa; --lime: #a3e635;
+    --text: #f1f5f9; --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; background: var(--bg); color: var(--text); font-family: "Inter", "Segoe UI", system-ui, sans-serif; overflow: hidden; }
+  canvas#sim { display: block; width: 100%; height: 100%; }
+  .hud-top { position: fixed; top: 20px; left: 24px; right: 24px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; z-index: 10; }
+  .brand-pill { display: inline-flex; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--border); border-radius: 999px; padding: 10px 18px; font-weight: 800; font-size: 16px; color: var(--cyan); box-shadow: 0 8px 24px rgba(0,0,0,0.45); pointer-events: auto; text-decoration: none; }
+  .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
+  .chap-pill { background: rgba(14, 42, 68, 0.92); border: 1px solid var(--cyan); border-radius: 999px; padding: 10px 18px; font-weight: 900; font-size: 15px; letter-spacing: 0.8px; color: #e0f2fe; text-transform: uppercase; }
+  .hud-bottom { position: fixed; left: 24px; right: 24px; bottom: 26px; display: flex; flex-direction: column; gap: 12px; pointer-events: none; z-index: 10; }
+  .caption-card { background: rgba(6, 17, 30, 0.92); border: 1px solid var(--border); border-left: 5px solid var(--cyan); border-radius: 14px; padding: 16px 22px; box-shadow: 0 12px 32px rgba(0,0,0,0.55); }
+  .caption-sub { font-size: 14px; font-weight: 900; letter-spacing: 0.9px; color: var(--amber); text-transform: uppercase; margin-bottom: 6px; }
+  .caption-main { font-size: 22px; font-weight: 700; line-height: 1.35; color: #f8fafc; }
+  .prog-track { width: 100%; height: 6px; border-radius: 999px; background: rgba(148, 163, 184, 0.22); overflow: hidden; }
+  .prog-fill { width: 0%; height: 100%; background: linear-gradient(90deg, var(--lime), var(--red)); }
+  .controls { position: fixed; left: 24px; right: 24px; bottom: 138px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 12px 18px; z-index: 20; }
+  body.capture-mode .controls { display: none !important; }
+  .ctrl-group { display: inline-flex; align-items: center; gap: 8px; flex: 1 1 200px; }
+  .controls label { font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .controls input[type=range] { flex: 1; min-width: 90px; accent-color: var(--cyan); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .btn { background: #0f2942; color: #e2e8f0; border: 1px solid #2b547e; border-radius: 8px; padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .btn:hover { border-color: var(--cyan); color: #fff; }
+  .btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .btn.danger.active { background: #b91c1c; border-color: #f87171; }
+  @media (max-aspect-ratio: 3/4) {
+    body.capture-mode .hud-top { top: 48px; left: 36px; right: 36px; flex-direction: column; align-items: flex-start; gap: 12px; }
+    body.capture-mode .brand-pill { font-size: 22px; padding: 12px 22px; }
+    body.capture-mode .chap-pill { font-size: 20px; padding: 10px 20px; }
+    body.capture-mode .hud-bottom { bottom: 64px; left: 36px; right: 36px; }
+    body.capture-mode .caption-card { padding: 24px 28px; border-left-width: 7px; }
+    body.capture-mode .caption-sub { font-size: 20px; margin-bottom: 10px; }
+    body.capture-mode .caption-main { font-size: 32px; line-height: 1.32; }
+  }
+</style>
+<link rel="stylesheet" href="sim_responsive.css?v=2" />
+</head>
+<body>
+<div class="hud-top">
+  <a class="brand-pill" href="../index.html" title="Back to WaterTech Web Lab"><span class="brand-dot"></span><span class="back-txt">← WEB LAB · </span>@WATERTECHEXPLAINED</a>
+  <div class="chap-pill" id="capPill">H₂S SEWER CROWN CORROSION LAB</div>
+</div>
+<div class="stage-wrap"><canvas id="sim"></canvas></div>
+<div class="bottom-dock">
+  <div class="controls" id="controls">
+    <div class="ctrl-group">
+      <label for="velSlider">Flow Velocity: <strong id="velVal" style="color:#f59e0b">0.40 m/s</strong></label>
+      <input id="velSlider" type="range" min="0.25" max="1.20" step="0.05" value="0.40" />
+    </div>
+    <div class="btn-row">
+      <button class="btn danger active" data-mode="bare">❌ Bare Concrete</button>
+      <button class="btn" data-mode="egg">🥚 Egg-Shaped (Fast)</button>
+      <button class="btn" data-mode="hdpe">🛡️ HDPE T-Lock Liner</button>
+      <button class="btn" data-mode="nitrate">🧪 Nitrate Dosing</button>
+    </div>
+  </div>
+  <div class="hud-bottom">
+    <div class="caption-card">
+      <div class="caption-sub" id="capSub">BIOGENIC SULFURIC ACID ATTACK · MIC (H₂S → H₂SO₄)</div>
+      <div class="caption-main" id="capMain">Sewage flows along the bottom, yet concrete sewers collapse from the CEILING down — watch anaerobic H₂S gas turn into pH 1.5 sulfuric acid on the crown!</div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const CAPTURE = new URLSearchParams(window.location.search).get("capture") === "1";
+  if (CAPTURE) document.body.classList.add("capture-mode");
+  const canvas = document.getElementById("sim"), ctx = canvas.getContext("2d");
+  const capPill = document.getElementById("capPill"), capSub = document.getElementById("capSub"), capMain = document.getElementById("capMain"), progFill = document.getElementById("progFill");
+  const velSlider = document.getElementById("velSlider"), velVal = document.getElementById("velVal");
+
+  let seed = 55107;
+  const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+
+  const state = {
+    scene: "sim",      // sim | reaction_cycle | design_fixes
+    mode: "bare",      // bare | egg | hdpe | nitrate
+    vel: 0.40,         // m/s (0.25..1.20)
+    targetVel: 0.40,
+    corrosion: 0.72,   // 0..1 visual crown concrete loss
+    highlight: null,
+    callout: null,
+    time: 0,
+    tick: 0
+  };
+
+  const gasBubbles = [];
+  for (let i = 0; i < 42; i++) {
+    gasBubbles.push({ x: (rand() - 0.5) * 1.35, y: rand(), spd: 0.14 + rand() * 0.16, r: 3.5 + rand() * 3.5 });
+  }
+  const acidDrops = [];
+  for (let i = 0; i < 24; i++) {
+    acidDrops.push({ ang: -Math.PI * 0.80 + rand() * Math.PI * 0.60, phase: rand(), spd: 0.30 + rand() * 0.35 });
+  }
+
+  function computePhysics() {
+    const effVel = state.mode === "egg" ? Math.max(0.78, state.vel + 0.35) : state.vel;
+    // Below 0.65 m/s, anaerobic slime builds up rapidly & generates dissolved H2S
+    const septicity = state.mode === "nitrate" ? 0.08 : Math.max(0.05, Math.min(1.0, (0.85 - effVel) / 0.55));
+    const h2sPpm = Math.round(septicity * 48); // ppm H2S gas in crown headspace
+    const crownPh = h2sPpm > 12 ? Math.max(1.2, 6.2 - (h2sPpm / 48) * 4.8) : Math.max(5.8, 7.2 - h2sPpm * 0.10);
+    // Concrete loss rate (mm/year) — HDPE T-Lock liner blocks acid contact completely!
+    const lossRate = state.mode === "hdpe" ? 0.0 : (h2sPpm > 10 ? Math.max(0.4, (h2sPpm / 48) * 10.5) : 0.1);
+    const serviceYears = lossRate < 0.3 ? 100 : Math.max(8, Math.round(85 / lossRate));
+    const danger = lossRate >= 3.0;
+    return { effVel, septicity, h2sPpm, crownPh, lossRate, serviceYears, danger };
+  }
+
+  function resize() {
+    const dpr = CAPTURE ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+    const rect = CAPTURE ? { width: window.innerWidth, height: window.innerHeight } : canvas.getBoundingClientRect();
+    const cw = Math.max(320, rect.width || window.innerWidth);
+    const ch = Math.max(220, rect.height || window.innerHeight);
+    canvas.width = Math.floor(cw * dpr);
+    canvas.height = Math.floor(ch * dpr);
+  }
+  window.addEventListener("resize", resize);
+  if (typeof ResizeObserver !== "undefined" && canvas.parentElement) {
+    new ResizeObserver(resize).observe(canvas.parentElement);
+  }
+  resize();
+
+  function step(dt) {
+    state.tick++; state.time += dt;
+    state.vel += (state.targetVel - state.vel) * Math.min(1, dt * 4.5);
+    const ph = computePhysics();
+    const targetCorr = ph.lossRate >= 1.5 ? Math.min(1.0, ph.lossRate / 10.5) : 0;
+    state.corrosion += (targetCorr - state.corrosion) * Math.min(1, dt * 2.8);
+    for (const g of gasBubbles) {
+      g.y -= g.spd * dt * (0.4 + ph.septicity * 1.1);
+      if (g.y < 0) { g.y = 1.0; g.x = (rand() - 0.5) * 1.35; }
+    }
+    for (const a of acidDrops) {
+      a.phase = (a.phase + a.spd * dt) % 1;
+    }
+  }
+
+  function rrect(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+
+  function drawCallout(padX, sceneTop, sceneW, portrait) {
+    if (!state.callout) return;
+    const c = state.callout;
+    const col = c.color || "#ef4444";
+    const bw = Math.min(sceneW - 36, portrait ? 640 : 500);
+    const bh = portrait ? 92 : 78;
+    const bx = padX + (sceneW - bw) / 2;
+    const by = sceneTop + (portrait ? 54 : 46);
+    ctx.save();
+    ctx.fillStyle = "rgba(5, 16, 30, 0.95)";
+    ctx.strokeStyle = col; ctx.lineWidth = 3;
+    rrect(bx, by, bw, bh, 14); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = col;
+    ctx.fillRect(bx, by + 10, 6, bh - 20);
+    ctx.textAlign = "left";
+    ctx.font = `900 ${portrait ? 19 : 15.5}px Inter, sans-serif`;
+    ctx.fillText(c.title || "", bx + 20, by + (portrait ? 35 : 30));
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = `700 ${portrait ? 17 : 13.5}px Inter, sans-serif`;
+    ctx.fillText(c.detail || "", bx + 20, by + (portrait ? 66 : 56));
+    ctx.restore();
+  }
+
+  function drawReactionScene(W, H, padX, topY, botY, portrait) {
+    const sceneW = W - padX * 2, sceneH = botY - topY;
+    ctx.fillStyle = "rgba(9, 24, 42, 0.94)";
+    ctx.strokeStyle = "#1e4466"; ctx.lineWidth = 2;
+    rrect(padX, topY, sceneW, sceneH, 18); ctx.fill(); ctx.stroke();
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#f59e0b"; ctx.font = `900 ${portrait ? 23 : 20}px Inter, sans-serif`;
+    ctx.fillText("THE 4-STEP BIOGENIC SULFURIC ACID CHAIN (WHY ONLY THE CEILING ROTS)", padX + 28, topY + 42);
+    ctx.fillStyle = "#94a3b8"; ctx.font = `700 ${portrait ? 16 : 14}px Inter, sans-serif`;
+    ctx.fillText("Anaerobic bacteria at the bottom make rotten-egg gas; aerobic bacteria on the moist crown turn it into battery acid!", padX + 28, topY + 68);
+
+    const steps = [
+      { key: "s1", num: "STEP 1", title: "Slow Flow (< 0.6 m/s) Depletes Oxygen", eq: "Flat slope / 3 AM trickle -> DO = 0 mg/L", desc: "Silt settles on the pipe invert and traps a thick anaerobic slime biofilm right beneath the sewage.", col: "#f59e0b" },
+      { key: "s2", num: "STEP 2", title: "Anaerobic Sulfate-Reducing Bacteria (SRB)", eq: "SO₄²⁻ + Organics -> H₂S (Dissolved Sulfide)", desc: "Starved of O₂, anaerobic biofilm breathes natural sulfate in wastewater and produces hydrogen sulfide.", col: "#a3e635" },
+      { key: "s3", num: "STEP 3", title: "H₂S Gas Releases Into Humid Pipe Crown", eq: "H₂S (aq) -> H₂S (gas) rising to ceiling", desc: "Turbulence at drop manholes or pump discharges strips H₂S gas upward into the moist air pocket above.", col: "#38bdf8" },
+      { key: "s4", num: "STEP 4", title: "Thiobacillus Makes Sulfuric Acid (pH 1.5!)", eq: "H₂S + 2 O₂ -> H₂SO₄ -> Dissolves Ca(OH)₂ Concrete", desc: "Aerobic Acidithiobacillus bacteria on the ceiling oxidize H₂S into sulfuric acid — turning concrete into soft gypsum mush!", col: "#ef4444" }
+    ];
+
+    const listTop = topY + 94;
+    const gap = 16;
+    const rowH = (sceneH - 118 - gap * 3) / 4;
+    steps.forEach((st, i) => {
+      const ry = listTop + i * (rowH + gap);
+      const isHi = state.highlight === st.key;
+      ctx.fillStyle = isHi ? "rgba(18, 44, 72, 0.96)" : "rgba(6, 17, 30, 0.88)";
+      ctx.strokeStyle = isHi ? st.col : "#1d3e5e";
+      ctx.lineWidth = isHi ? 3.5 : 1.5;
+      rrect(padX + 24, ry, sceneW - 48, rowH, 14); ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = st.col;
+      ctx.fillRect(padX + 24, ry + 12, 8, rowH - 24);
+      ctx.textAlign = "left";
+      ctx.fillStyle = st.col; ctx.font = `900 ${portrait ? 17 : 15}px Inter, sans-serif`;
+      ctx.fillText(`${st.num} · ${st.title}`, padX + 46, ry + rowH * 0.34);
+      ctx.fillStyle = "#cbd5e1"; ctx.font = `700 ${portrait ? 15 : 14}px Inter, sans-serif`;
+      ctx.fillText(st.desc, padX + 46, ry + rowH * 0.72);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#f8fafc"; ctx.font = `800 ${portrait ? 15 : 14.5}px Inter, sans-serif`;
+      ctx.fillText(st.eq, padX + sceneW - 42, ry + rowH * 0.36);
+    });
+  }
+
+  function drawFixesScene(W, H, padX, topY, botY, portrait) {
+    const sceneW = W - padX * 2, sceneH = botY - topY;
+    ctx.fillStyle = "rgba(9, 24, 42, 0.94)";
+    ctx.strokeStyle = "#1e4466"; ctx.lineWidth = 2;
+    rrect(padX, topY, sceneW, sceneH, 18); ctx.fill(); ctx.stroke();
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#38bdf8"; ctx.font = `900 ${portrait ? 22 : 19}px Inter, sans-serif`;
+    ctx.fillText("SEWER DESIGN ENGINEER CORROSION MATRIX (50–100 YEAR SERVICE LIFE)", padX + 28, topY + 42);
+
+    const rows = [
+      { key: "bare", name: "0. Unlined Flat Concrete Pipe (v < 0.5 m/s)", life: "8 – 15 yrs", col: "#ef4444", note: "pH 1.5 crown acid eats 6–10 mm/yr -> sudden road sinkhole collapse!" },
+      { key: "egg", name: "1. Hydraulic Design: Slope >= 0.7 m/s / Egg-Shaped", life: "60+ yrs", col: "#10b981", note: "Self-cleansing flow strips anaerobic slime & suppresses H₂S at the source" },
+      { key: "hdpe", name: "2. HDPE T-Lock / PVC Crown-Lined Concrete", life: "100+ yrs", col: "#38bdf8", note: "Mechanically anchored plastic liner shields concrete crown from pH 1 acid" },
+      { key: "nitrate", name: "3. Force-Main Calcium Nitrate / Air Injection", life: "Ongoing OPEX", col: "#a78bfa", note: "Supplies anoxic nitrate so bacteria breathe NO₃⁻ instead of sulfate SO₄²⁻" }
+    ];
+    const rowTop = topY + 68;
+    const gap = 16;
+    const rowH = (sceneH - 92 - gap * 3) / 4;
+    rows.forEach((r, i) => {
+      const ry = rowTop + i * (rowH + gap);
+      const isHi = state.highlight === r.key || state.mode === r.key;
+      ctx.fillStyle = isHi ? "rgba(14, 48, 78, 0.96)" : "rgba(6, 17, 30, 0.86)";
+      ctx.strokeStyle = isHi ? r.col : "#1d3e5e";
+      ctx.lineWidth = isHi ? 3.5 : 1.5;
+      rrect(padX + 24, ry, sceneW - 48, rowH, 14); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = r.col; ctx.fillRect(padX + 24, ry + 12, 8, rowH - 24);
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#f8fafc"; ctx.font = `900 ${portrait ? 19 : 17.5}px Inter, sans-serif`;
+      ctx.fillText(r.name, padX + 46, ry + rowH * 0.36);
+      ctx.fillStyle = "#cbd5e1"; ctx.font = `700 ${portrait ? 15.5 : 14}px Inter, sans-serif`;
+      ctx.fillText(r.note, padX + 46, ry + rowH * 0.72);
+      ctx.textAlign = "right";
+      ctx.fillStyle = r.col; ctx.font = `900 ${portrait ? 22 : 20}px Inter, sans-serif`;
+      ctx.fillText(r.life, padX + sceneW - 42, ry + rowH * 0.48);
+    });
+  }
+
+  function draw() {
+    const portrait = canvas.height > canvas.width * 1.05;
+    const W = CAPTURE ? canvas.width : (portrait ? 1080 : 1600);
+    const minH = portrait ? 1150 : 760;
+    const H = CAPTURE ? canvas.height : Math.max(minH, Math.round(W * (canvas.height / canvas.width)));
+    const vScale = CAPTURE ? 1 : Math.min(canvas.width / W, canvas.height / H);
+    const offX = CAPTURE ? 0 : Math.round((canvas.width - W * vScale) / 2);
+    const offY = CAPTURE ? 0 : Math.round((canvas.height - H * vScale) / 2);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = "#050d17"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.setTransform(vScale, 0, 0, vScale, offX, offY);
+
+    ctx.strokeStyle = "rgba(30,68,102,0.18)"; ctx.lineWidth = 1;
+    const gs = portrait ? 48 : 36;
+    for (let x = 0; x < W; x += gs) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for (let y = 0; y < H; y += gs) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+    const padX = CAPTURE ? (portrait ? 44 : 64) : (portrait ? 38 : 50);
+    const topY = CAPTURE ? (portrait ? 186 : 92) : (portrait ? 24 : 18);
+    const botY = CAPTURE ? (portrait ? H - 350 : H - 175) : (H - (portrait ? 24 : 20));
+
+    if (state.scene === "reaction_cycle") { drawReactionScene(W, H, padX, topY, botY, portrait); return; }
+    if (state.scene === "design_fixes") { drawFixesScene(W, H, padX, topY, botY, portrait); return; }
+
+    const ph = computePhysics();
+    const statusCol = ph.danger ? "#ef4444" : (ph.lossRate >= 0.8 ? "#f59e0b" : "#10b981");
+
+    // Top 4 Telemetry Cards
+    const kpiH = portrait ? 118 : 86;
+    const gap = portrait ? 12 : 16;
+    const cardW = (W - padX * 2 - gap * 3) / 4;
+    const kpis = [
+      { lbl: "SEWAGE VELOCITY", val: `${ph.effVel.toFixed(2)} m/s`, sub: "Self-cleansing >= 0.70", col: ph.effVel >= 0.70 ? "#10b981" : "#f59e0b" },
+      { lbl: "CROWN H₂S GAS", val: `${ph.h2sPpm} ppm`, sub: "Danger > 15 ppm", col: ph.h2sPpm > 15 ? "#a3e635" : "#38bdf8" },
+      { lbl: "CEILING ACID pH", val: `pH ${ph.crownPh.toFixed(1)}`, sub: ph.crownPh < 3 ? "Battery-Acid H₂SO₄!" : "Neutral Concrete", col: ph.crownPh < 3 ? "#ef4444" : "#10b981" },
+      { lbl: "CONCRETE LOSS RATE", val: `${ph.lossRate.toFixed(1)} mm/yr`, sub: `Pipe Life ~${ph.serviceYears} yrs`, col: statusCol }
+    ];
+    kpis.forEach((k, i) => {
+      const cx = padX + i * (cardW + gap);
+      ctx.fillStyle = "rgba(9, 25, 43, 0.94)";
+      ctx.strokeStyle = i === 3 ? statusCol : "#1e4466";
+      ctx.lineWidth = i === 3 ? 3 : 2;
+      rrect(cx, topY, cardW, kpiH, 14); ctx.fill(); ctx.stroke();
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#94a3b8"; ctx.font = `800 ${portrait ? 13 : 12.5}px Inter, sans-serif`;
+      ctx.fillText(k.lbl, cx + cardW / 2, topY + (portrait ? 26 : 21));
+      ctx.fillStyle = k.col; ctx.font = `900 ${portrait ? 30 : 27}px Inter, sans-serif`;
+      ctx.fillText(k.val, cx + cardW / 2, topY + (portrait ? 68 : 54));
+      ctx.fillStyle = "#cbd5e1"; ctx.font = `700 ${portrait ? 13 : 12}px Inter, sans-serif`;
+      ctx.fillText(k.sub, cx + cardW / 2, topY + (portrait ? 98 : 74));
+    });
+
+    // Main Pipe Cross-Section Box (2-Lane Header Safe!)
+    const sceneTop = topY + kpiH + (portrait ? 20 : 16);
+    const sceneH = botY - sceneTop;
+    const sceneW = W - padX * 2;
+    ctx.save();
+    rrect(padX, sceneTop, sceneW, sceneH, 18); ctx.clip();
+
+    // Soil backfill backdrop
+    ctx.fillStyle = "#2b2016";
+    ctx.fillRect(padX, sceneTop, sceneW, sceneH);
+    // Road asphalt strip along very top
+    ctx.fillStyle = "#1e293b";
+    ctx.fillRect(padX, sceneTop, sceneW, portrait ? 44 : 36);
+    ctx.strokeStyle = "#facc15"; ctx.lineWidth = 3; ctx.setLineDash([24, 18]);
+    ctx.beginPath(); ctx.moveTo(padX + 20, sceneTop + (portrait ? 22 : 18)); ctx.lineTo(padX + sceneW - 20, sceneTop + (portrait ? 22 : 18)); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Pipe center & radius (leaves plenty of room for side annotations!)
+    const cx = padX + sceneW * 0.50;
+    const cy = sceneTop + sceneH * (state.callout ? 0.58 : 0.54);
+    const R_out = Math.min(sceneW * (portrait ? 0.34 : 0.24), sceneH * (state.callout ? 0.34 : 0.38));
+    const wallT = R_out * 0.20;
+    const R_in = R_out - wallT;
+
+    // Outer Reinforced Concrete Shell
+    ctx.save();
+    ctx.beginPath();
+    if (state.mode === "egg") {
+      ctx.moveTo(cx, cy - R_out);
+      ctx.bezierCurveTo(cx + R_out * 1.12, cy - R_out, cx + R_out * 0.95, cy + R_out * 0.45, cx + R_out * 0.42, cy + R_out);
+      ctx.quadraticCurveTo(cx, cy + R_out * 1.15, cx - R_out * 0.42, cy + R_out);
+      ctx.bezierCurveTo(cx - R_out * 0.95, cy + R_out * 0.45, cx - R_out * 1.12, cy - R_out, cx, cy - R_out);
+    } else {
+      ctx.arc(cx, cy, R_out, 0, Math.PI * 2);
+    }
+    ctx.fillStyle = "#64748b"; ctx.fill();
+    ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 3; ctx.stroke();
+    ctx.restore();
+
+    // Inner Pipe Cavity
+    ctx.save();
+    ctx.beginPath();
+    if (state.mode === "egg") {
+      ctx.moveTo(cx, cy - R_in);
+      ctx.bezierCurveTo(cx + R_in * 1.10, cy - R_in, cx + R_in * 0.92, cy + R_in * 0.42, cx + R_in * 0.36, cy + R_in);
+      ctx.quadraticCurveTo(cx, cy + R_in * 1.14, cx - R_in * 0.36, cy + R_in);
+      ctx.bezierCurveTo(cx - R_in * 0.92, cy + R_in * 0.42, cx - R_in * 1.10, cy - R_in, cx, cy - R_in);
+    } else {
+      ctx.arc(cx, cy, R_in, 0, Math.PI * 2);
+    }
+    ctx.clip();
+
+    // Humid Gas Headspace background
+    ctx.fillStyle = ph.h2sPpm > 12 ? "#14241a" : "#0b1a2c";
+    ctx.fillRect(cx - R_out, cy - R_out, R_out * 2, R_out * 2);
+
+    // Sewage Water Level (bottom ~32% of pipe)
+    const waterY = cy + R_in * 0.36;
+    const wg = ctx.createLinearGradient(0, waterY, 0, cy + R_in);
+    wg.addColorStop(0, "#4b3621"); wg.addColorStop(1, "#2a1d11");
+    ctx.fillStyle = wg;
+    ctx.fillRect(cx - R_out, waterY, R_out * 2, R_out);
+
+    // Bottom Anaerobic Slime Biofilm Layer (thick when slow, stripped when fast/egg!)
+    const slimeH = ph.septicity * 22;
+    if (slimeH > 3) {
+      ctx.fillStyle = "rgba(163, 230, 53, 0.55)";
+      ctx.fillRect(cx - R_out, cy + R_in - slimeH, R_out * 2, slimeH + 20);
+    }
+
+    // Water surface ripple
+    ctx.strokeStyle = "#d97706"; ctx.lineWidth = 3;
+    ctx.beginPath();
+    for (let x = cx - R_in; x <= cx + R_in; x += 10) {
+      const wy = waterY + Math.sin(x * 0.05 + state.time * (3 + ph.effVel * 5)) * 3;
+      if (x === cx - R_in) ctx.moveTo(x, wy); else ctx.lineTo(x, wy);
+    }
+    ctx.stroke();
+
+    // Rising Yellow-Green H2S Gas Bubbles into Headspace
+    if (ph.h2sPpm > 5) {
+      ctx.fillStyle = "rgba(163, 230, 53, 0.72)";
+      for (const g of gasBubbles) {
+        const gx = cx + g.x * (R_in * 0.62);
+        const gy = (cy - R_in * 0.85) + g.y * (waterY - (cy - R_in * 0.85));
+        ctx.beginPath(); ctx.arc(gx, gy, g.r, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    // Acid-Attacked Crown Wall Erosion (Only when unlined concrete corroding!)
+    if (state.corrosion > 0.08 && state.mode !== "hdpe") {
+      const eatDepth = state.corrosion * wallT * 0.92;
+      ctx.save();
+      ctx.strokeStyle = "#ef4444"; ctx.lineWidth = eatDepth * 1.4;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R_in + eatDepth * 0.25, -Math.PI * 0.82, -Math.PI * 0.18);
+      ctx.stroke();
+      // Exposed corroded rebar dots along eaten crown
+      ctx.fillStyle = "#b45309";
+      for (let a = -Math.PI * 0.76; a <= -Math.PI * 0.24; a += 0.18) {
+        ctx.beginPath(); ctx.arc(cx + Math.cos(a) * (R_in + 4), cy + Math.sin(a) * (R_in + 4), 4.5, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+      // Red Sulfuric Acid Droplets dripping from ceiling
+      ctx.fillStyle = "#f87171";
+      for (const d of acidDrops) {
+        const ax = cx + Math.cos(d.ang) * (R_in - 6);
+        const ay0 = cy + Math.sin(d.ang) * (R_in - 6);
+        const ay = ay0 + d.phase * (waterY - ay0);
+        ctx.beginPath(); ctx.arc(ax, ay, 3.8, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    // HDPE T-Lock Acid-Proof Crown Liner (Bright Cyan Shield covering upper 270°)
+    if (state.mode === "hdpe") {
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 10;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R_in - 4, -Math.PI * 1.05, Math.PI * 0.05);
+      ctx.stroke();
+    }
+
+    // Inside Cavity Center Status Text
+    ctx.textAlign = "center";
+    ctx.fillStyle = ph.danger ? "#fca5a5" : "#e2e8f0";
+    ctx.font = `900 ${portrait ? 20 : 18}px Inter, sans-serif`;
+    ctx.fillText(ph.danger ? "H₂SO₄ ACID EATING CROWN!" : (state.mode === "hdpe" ? "HDPE T-LOCK SHIELDED" : "LOW H₂S · CROWN SAFE"), cx, cy - R_in * 0.18);
+    ctx.fillStyle = "#94a3b8"; ctx.font = `700 ${portrait ? 15 : 13.5}px Inter, sans-serif`;
+    ctx.fillText(ph.danger ? `pH ${ph.crownPh.toFixed(1)} · Rebar Exposed!` : (state.mode === "egg" ? "Fast v >= 0.78 m/s strips slime" : (state.mode === "nitrate" ? "Nitrate stops SRB H₂S gas" : "Zero concrete loss (100 yr)")), cx, cy - R_in * 0.18 + 24);
+
+    ctx.restore(); // end inner cavity clip
+
+    // Side Engineering Annotations (Positioned cleanly outside R_out on Left/Right — NEVER overlap!)
+    if (!portrait) {
+      ctx.textAlign = "right";
+      ctx.fillStyle = ph.danger ? "#f87171" : "#38bdf8"; ctx.font = `900 15px Inter, sans-serif`;
+      ctx.fillText(ph.danger ? "CROWN EATING AWAY (pH 1.5)" : "UPPER CROWN ZONE", cx - R_out - 28, cy - R_out * 0.55);
+      ctx.fillStyle = "#cbd5e1"; ctx.font = `700 13.5px Inter, sans-serif`;
+      ctx.fillText(state.mode === "hdpe" ? "HDPE T-Lock blocks H₂SO₄" : "Thiobacillus: H₂S + 2O₂ -> H₂SO₄", cx - R_out - 28, cy - R_out * 0.55 + 22);
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#a3e635"; ctx.font = `900 15px Inter, sans-serif`;
+      ctx.fillText("INVERT SEWAGE & BIOFILM", cx + R_out + 28, cy + R_out * 0.48);
+      ctx.fillStyle = "#cbd5e1"; ctx.font = `700 13.5px Inter, sans-serif`;
+      ctx.fillText("Bottom concrete stays submerged & intact!", cx + R_out + 28, cy + R_out * 0.48 + 22);
+    }
+
+    // Bottom 2-Row / 1-Row Legend Strip
+    const legend = [
+      ["#a3e635", "H₂S Gas (SRB Biofilm)"],
+      ["#ef4444", "H₂SO₄ Acid Crown Attack"],
+      ["#38bdf8", "HDPE T-Lock Liner"],
+      ["#92400e", "Sewage Flow (Bottom Intact)"]
+    ];
+    if (portrait) {
+      const colW = (sceneW - 44) / 2;
+      legend.forEach((lg, i) => {
+        const lx = padX + 26 + (i % 2) * colW;
+        const ly = sceneTop + sceneH - (i < 2 ? 44 : 18);
+        ctx.fillStyle = lg[0]; ctx.beginPath(); ctx.arc(lx, ly - 4, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.textAlign = "left"; ctx.fillStyle = "#e2e8f0"; ctx.font = `700 14px Inter, sans-serif`;
+        ctx.fillText(lg[1], lx + 12, ly);
+      });
+    } else {
+      const stepX = (sceneW - 40) / legend.length;
+      const ly = sceneTop + sceneH - 18;
+      legend.forEach((lg, i) => {
+        const lx = padX + 24 + i * stepX;
+        ctx.fillStyle = lg[0]; ctx.beginPath(); ctx.arc(lx, ly - 4, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.textAlign = "left"; ctx.fillStyle = "#e2e8f0"; ctx.font = `700 13px Inter, sans-serif`;
+        ctx.fillText(lg[1], lx + 11, ly);
+      });
+    }
+
+    drawCallout(padX, sceneTop, sceneW, portrait);
+
+    ctx.restore();
+    ctx.strokeStyle = "#1d4368"; ctx.lineWidth = 2;
+    rrect(padX, sceneTop, sceneW, sceneH, 18); ctx.stroke();
+  }
+
+  function updateHUD() {
+    velVal.textContent = `${state.targetVel.toFixed(2)} m/s`;
+    const ph = computePhysics();
+    if (ph.danger) {
+      capSub.textContent = `CROWN CORROSION ACTIVE · pH ${ph.crownPh.toFixed(1)} (${ph.lossRate.toFixed(1)} mm/yr)`;
+      capMain.textContent = `Slow sewage (${ph.effVel.toFixed(2)} m/s) builds anaerobic slime releasing ${ph.h2sPpm} ppm H₂S — Thiobacillus bacteria oxidize it into pH ${ph.crownPh.toFixed(1)} sulfuric acid eating the ceiling!`;
+    } else if (state.mode === "hdpe") {
+      capSub.textContent = "HDPE T-LOCK CROWN LINER · 100-YEAR ACID SHIELD";
+      capMain.textContent = "Even when flat slopes generate H₂S gas, an embedded thermoplastic HDPE T-Lock liner mechanically isolates the concrete crown from sulfuric acid (0.0 mm/yr loss).";
+    } else if (state.mode === "egg") {
+      capSub.textContent = `EGG-SHAPED SELF-CLEANSING HYDRAULICS · v = ${ph.effVel.toFixed(2)} m/s`;
+      capMain.textContent = "Narrowing the bottom invert keeps dry-weather velocity above 0.70 m/s — scouring away anaerobic slime before H₂S gas can even form!";
+    } else if (state.mode === "nitrate") {
+      capSub.textContent = "CALCIUM NITRATE SEPTICITY DOSING · FORCE MAIN CONTROL";
+      capMain.textContent = "Dosing nitrate shifts bacteria to anoxic respiration (breathing NO₃⁻ instead of sulfate SO₄²⁻), shutting down H₂S formation along long flat mains.";
+    } else {
+      capSub.textContent = `SELF-CLEANSING FLOW · v = ${ph.effVel.toFixed(2)} m/s (CROWN SAFE)`;
+      capMain.textContent = "Keeping flow velocity above 0.70 m/s scours sediment and aerates the stream, preventing septic H₂S crown attack.";
+    }
+  }
+
+  function applyStateObj(cfg) {
+    if (!cfg) return;
+    if (cfg.scene) state.scene = cfg.scene;
+    if (cfg.mode) {
+      state.mode = cfg.mode;
+      document.querySelectorAll(".btn[data-mode]").forEach(b => b.classList.toggle("active", b.dataset.mode === cfg.mode));
+    }
+    if (typeof cfg.vel === "number") {
+      state.targetVel = cfg.vel;
+      if (cfg.instant) state.vel = cfg.vel;
+      if (velSlider) velSlider.value = String(cfg.vel);
+    }
+    if ("highlight" in cfg) state.highlight = cfg.highlight;
+    if ("callout" in cfg) state.callout = cfg.callout;
+    if (cfg.pill && capPill) capPill.textContent = cfg.pill;
+    if (cfg.sub && capSub) capSub.textContent = cfg.sub;
+    if (cfg.caption && capMain) capMain.textContent = cfg.caption;
+    if (cfg.params) applyStateObj(cfg.params);
+    if (!cfg.caption && !CAPTURE) updateHUD();
+  }
+
+  velSlider.addEventListener("input", () => applyStateObj({ vel: parseFloat(velSlider.value) }));
+  document.querySelectorAll(".btn[data-mode]").forEach(btn => btn.addEventListener("click", () => applyStateObj({ mode: btn.dataset.mode })));
+
+  window.__SIM__ = {
+    resize() { resize(); draw(); },
+    setTargetParams(p) { applyStateObj(p); },
+    applyCue(c) { applyStateObj(c); },
+    setProgress(pct) { if (progFill) progFill.style.width = `${Math.max(0, Math.min(100, Number(pct) || 0)).toFixed(2)}%`; },
+    setChapter(p, s, t) { applyStateObj({ pill: p, sub: s, caption: t }); },
+    warmup(n, dt = 1 / 60) { for (let i = 0; i < n; i++) step(dt); draw(); },
+    step(dt = 1 / 60) { step(dt); draw(); return { tick: state.tick, h2s: computePhysics().h2sPpm }; }
+  };
+
+  updateHUD();
+  draw();
+  if (!CAPTURE) {
+    let last = performance.now();
+    (function loop(now) {
+      const dt = Math.min(0.05, Math.max(0.005, (now - last) / 1000));
+      last = now; step(dt); draw(); requestAnimationFrame(loop);
+    })(last);
+  }
+})();
+</script>
+<script>
+  if (!/[?&]capture=1\b/.test(location.search) && location.protocol.startsWith("http")) {
+    const s = document.createElement("script");
+    s.async = true;
+    s.setAttribute("data-goatcounter", "https://watertech.goatcounter.com/count");
+    s.src = "https://gc.zgo.at/count.js";
+    document.head.appendChild(s);
+  }
+</script>
+</body>
+</html>
