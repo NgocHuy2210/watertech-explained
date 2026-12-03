@@ -65,7 +65,7 @@
 | `W4-T3` | 24/12 (Thu) | `carousel` | Carousel #04 (TB-08): 'How Sewage Becomes <2 NTU Class-A Urban Reuse Water (4-Barrier Cheat-Sheet)' | linkedin_pdf, instagram_carousel, facebook_vn | 🟢 `qa_passed` |
 | `W4-T4` | 26/12 (Sat) | `short_textbook` | Textbook Short #05 (TB-05): Anoxic vs. Anaerobic — The 1-Word Mistake in 80% of Engineering Interviews | youtube_shorts, instagram_reels, tiktok, facebook_reels | 🟢 `qa_passed` |
 | `W4-T5` | 27/12 (Sun) | `kpi_gate` | Month 1 Gate 1 Validation Audit & Month 2 Sprint Lock (EP #03 & EP #04) | ops_dashboard, telegram_studio | 🟢 `qa_passed` |
-| `W4-T6` | 29/12 (Tue) | `long_form` | EP #04 Flagship (Sprint B): How Singapore Turns Raw Sewage Into Ultra-Pure Drinking Water (Multi-Barrier NEWater Design) | youtube_long, github_pages | 🟡 `in_progress` |
+| `W4-T6` | 29/12 (Tue) | `long_form` | EP #04 Flagship (Sprint B): How Singapore Turns Raw Sewage Into Ultra-Pure Drinking Water (Multi-Barrier NEWater Design) | youtube_long, github_pages | 🟢 `qa_passed` |
 
 ### Week 5 (2027-01-01 -> 2027-01-10) — Sprint B Q1 Browse Vacuum #1: Ship EP #05 (H₂S Sewer Crown Corrosion)
 *Capture Q1 US Browse vacuum while big creators pause after Q4: ship EP #05 (08/01) combining hydraulics, egg-shaped sewer design, and concrete corrosion.*

@@ -70,20 +70,20 @@
           ]
         },
         {
-          "pill": "CHAPTER 4 · THE 3 AM OVER-AERATION TRAP",
-          "sub": "CHAPTER 4 · WHY FIXED-SPEED 50 HZ BLOWERS WASTE FORTUNES OVERNIGHT",
-          "caption": "At 3 AM, organic load drops to 45% — yet a fixed-speed 50 Hz blower keeps burning full 132 kW and spikes DO to 3.8 mg/L!",
-          "narration": "Even after upgrading to fine-bubble diffusers, millions of dollars still vanish every year inside plants equipped with fixed-speed fifty-hertz motors. Drag our plant load slider down to fifty-five percent to simulate three A M, when residents are asleep and incoming organic waste drops to half of evening peak. Look at the Dissolved Oxygen meter on our fixed-speed fine-bubble tank: because the blower keeps spinning at full fifty hertz, dissolved oxygen skyrockets past three point three milligrams per liter—way above the healthy two point zero target. Remember Henry's Law of gas transfer: the closer water gets to oxygen saturation, the slower new oxygen dissolves, so pushing D O from two up to four milligrams per liter burns huge electricity for almost zero extra treatment while shearing fragile biological flocs apart.",
+          "pill": "CHAPTER 4 · MANUAL VALVES & THE ROOTS TRAP",
+          "sub": "CHAPTER 4 · WHY SMALL PLANTS USE MANUAL VALVES (AND NEVER DEAD-HEAD!)",
+          "caption": "VFDs + DO probes are pricey for small plants, so designers trim airflow with manual valves — but NEVER choke a Roots main discharge!",
+          "narration": "Now here is an important cost reality from real treatment-plant design offices. Installing Variable Frequency Drives, optical dissolved oxygen probes, and P L C panels adds significant upfront capital cost—so on small-to-medium plants, engineers very commonly run fixed-speed tri-lobe Roots blowers and trim airflow using simple manual valves. Watch the crucial mechanical rule of a positive-displacement Roots blower, though: unlike a centrifugal fan, you can NEVER simply choke down the main discharge valve without an open branch or bypass bleed line. Because twin interlocking three-lobe rotors force a fixed volume of air every revolution, closing the main valve spikes discharge pressure, drives motor amperage upward, and pops the brass safety pressure-relief valve! So operators redistribute air between zones or bleed excess air out a manual bypass valve—which keeps upfront cost low, yet still burns full fifty-hertz electricity at three A M.",
           "params": { "scene": "sim", "mode": "fine_fixed", "load": 45, "callout": null },
           "cues": [
             { "at": 0.0, "scene": "sim", "mode": "fine_fixed", "load": 45, "callout": null },
             {
               "at": 0.38,
               "mode": "fine_fixed", "load": 45,
-              "caption": "At 3 AM (45% load), fixed 50 Hz blowers push DO to 3.7 mg/L — wasting thousands every night & shearing bio-flocs!",
+              "caption": "Manual valves save CAPEX on small plants — just NEVER choke a Roots discharge without a bypass/PRV (still burns full 132 kW)!",
               "callout": {
-                "title": "3 AM FIXED-SPEED WASTE",
-                "detail": "DO spikes to 3.7 mg/L while burning full 132 kW!",
+                "title": "ROOTS BLOWER VALVE RULE",
+                "detail": "Positive displacement: choking main valve spikes pressure & trips PRV!",
                 "color": "#f59e0b",
                 "align": "center"
               }
@@ -91,29 +91,29 @@
           ]
         },
         {
-          "pill": "CHAPTER 5 · THE VFD AFFINITY LAW",
-          "sub": "CHAPTER 5 · WHY SLOWING A BLOWER 20% CUTS DYNAMIC POWER NEARLY IN HALF",
-          "caption": "Switch on VFD + Optical DO Control: slowing from 50 Hz to 37 Hz during low load slashes shaft power via Affinity Law (P ∝ N³)!",
-          "narration": "Here is where electrical and automation design engineers become heroes of the plant operating budget: pairing Variable Frequency Drives—or V F D inverters—with continuous optical Dissolved Oxygen probes inside the aeration basin. Switch our simulator to Fine-Bubble plus V F D control at low nighttime load. Automatically, the P I D controller detects rising oxygen and dials motor frequency down from fifty hertz to thirty-seven hertz, locking Dissolved Oxygen cleanly at two point zero milligrams per liter. Now look at the twenty-four-hour curve on screen and appreciate the magic of the Fan Affinity Laws. Airflow drops roughly linearly with motor speed, yet dynamic shaft power scales with the CUBE of rotational speed—meaning trimming blower speed by just twenty percent cuts dynamic shaft power by nearly half! Even accounting for constant five-meter water-depth static back-pressure, real municipal V F D aeration retrofits save thirty-five to forty percent on top of fine-bubble savings, paying back the entire electrical cabinet investment in twelve to eighteen months.",
+          "pill": "CHAPTER 5 · WHEN VFD PAYS BACK",
+          "sub": "CHAPTER 5 · CONSTANT-TORQUE ROOTS PHYSICS (P ∝ N) ON LARGE PLANTS",
+          "caption": "Against constant 5 m water depth, Roots blower power drops linearly with RPM (P ∝ N) — worth the VFD CAPEX on >= 5,000 m³/d plants!",
+          "narration": "So when does spending extra money on Variable Frequency Drives and optical Dissolved Oxygen probes actually pay off? On larger municipal and industrial plants—typically five thousand to ten thousand cubic meters per day and above—running twenty-four hours a day. Switch our simulator to Fine-Bubble plus V F D control at low nighttime load. Automatically, the controller dials motor frequency down from fifty hertz to thirty-seven hertz, locking Dissolved Oxygen cleanly at two point zero milligrams per liter with zero wasted bypass bleeding. Notice an important physics detail that many textbooks oversimplify: because a tri-lobe Roots blower pushes against a constant five-meter static water column, shaft torque stays nearly constant—so power drops roughly LINEARLY with motor speed, not with the cube of speed like an open fan. Even so, trimming speed by twenty-five percent overnight cuts another twenty-five to thirty percent off a ten-thousand-dollar monthly bill, paying back the V F D cabinet in eighteen to thirty months on large plants!",
           "params": { "scene": "affinity_curve" },
           "cues": [
             { "at": 0.0, "scene": "sim", "mode": "fine_vfd", "load": 45, "callout": null },
-            { "at": 0.35, "scene": "affinity_curve", "caption": "24-Hour Load Curve: VFD slows blowers overnight (50 -> 36 Hz), carving out the giant green shaded energy savings zone!" },
-            { "at": 0.72, "scene": "affinity_curve", "caption": "Fine EPDM + VFD + DO Control slashes monthly bills from $19,000 (Coarse) down to ~$7,100 — 12–18 month payback!" }
+            { "at": 0.35, "scene": "affinity_curve", "caption": "24-Hour Roots Curve: constant torque against 5 m static head means VFD trims power linearly (P ∝ N), saving ~25% overnight!" },
+            { "at": 0.72, "scene": "affinity_curve", "caption": "Small plants (<2,000 m³/d): Fine EPDM + Manual Valves wins on CAPEX. Large plants (>=5,000 m³/d): VFD pays back in 1.5–2.5 yrs!" }
           ]
         },
         {
           "pill": "CHAPTER 6 · BLOWER TECH & LIMITS",
           "sub": "CHAPTER 6 · ROOTS LOBES VS. TURBO BLOWERS & MINIMUM MIXING AIR",
           "caption": "Never turn VFD frequency too low! Below minimum mixing airflow, heavy activated sludge settles onto the tank floor and turns septic.",
-          "narration": "Two hard-earned engineering boundaries separate real plant designers from naive sales brochures. First, you cannot turn a V F D blower down to ten hertz during a slow night. Besides overcoming the static five-meter water column pressure so sewage never floods backward through diffuser slits, diffused air also provides vital hydraulic mixing that keeps heavy activated sludge flocs suspended in the tank. If airflow drops below the minimum mixing threshold—typically around zero point six to one cubic meter of air per square meter of floor area per hour—sludge settles into dead corners and goes septic. Second, match the blower machine to plant scale: positive-displacement rotary-lobe Roots blowers remain rugged, affordable workhorses for small-to-medium plants, whereas large municipal facilities above ten thousand cubic meters per day increasingly specify high-speed magnetic-bearing or air-foil turbo blowers for peak wire-to-air efficiency.",
+          "narration": "Two hard-earned engineering boundaries separate real plant designers from naive sales brochures. First, you cannot turn a V F D blower down to ten hertz during a slow night. Besides overcoming the static five-meter water column pressure so sewage never floods backward through diffuser slits, diffused air also provides vital hydraulic mixing that keeps heavy activated sludge flocs suspended. If airflow drops below minimum mixing velocity—typically around zero point six to one cubic meter of air per square meter of floor area per hour—sludge settles into dead corners and turns septic. Second, match the machine to plant scale: rugged tri-lobe Roots packages with tall intake silencers and horizontal discharge silencers dominate small-to-medium facilities, whereas mega municipal plants above ten thousand cubic meters per day increasingly specify high-speed air-foil or magnetic-bearing turbo blowers for extra efficiency.",
           "params": { "scene": "sim", "mode": "fine_vfd", "load": 55, "callout": null },
           "cues": [
             { "at": 0.0, "scene": "sim", "mode": "fine_vfd", "load": 55, "callout": null },
             {
               "at": 0.38,
               "mode": "fine_vfd", "load": 55,
-              "caption": "Hard VFD floor: keep minimum frequency (~30 Hz) to hold static water head & prevent heavy sludge from settling on the floor!",
+              "caption": "Hard VFD floor (~32 Hz): hold 5 m static water head & minimum mixing air so heavy sludge never settles on the floor!",
               "callout": {
                 "title": "MINIMUM MIXING FLOOR",
                 "detail": "Never drop VFD below static head & mixing velocity!",
@@ -126,21 +126,21 @@
         {
           "pill": "CHAPTER 7 · DESIGN CHECKLIST",
           "sub": "CHAPTER 7 · PROCESS, PIPING & ELECTRICAL COORDINATION",
-          "caption": "Great aeration unites 3 disciplines: realistic alpha sizing, 10–15 m/s stainless air headers, and N+1 VFD + optical DO control.",
-          "narration": "Look at how Process, Mechanical, and Electrical design teams coordinate on our four-point aeration checklist. First, size total air demand using realistic sewage alpha and diffuser fouling factors—never clean-water catalog numbers alone. Second, size stainless-steel air headers for ten to fifteen meters per second so friction losses stay low and hot discharge air does not warp plastic drop pipes. Third, specify N plus one duty-standby V F D blowers controlled by low-maintenance optical Dissolved Oxygen probes with a hard minimum-mixing speed clamp. Fourth, build in drop-leg isolation valves, pressure gauges, and periodic air-bump flexing—because fouled E P D M membranes slowly raise discharge back-pressure and quietly eat back your V F D savings over five to seven years.",
+          "caption": "Great aeration unites 3 disciplines: fine EPDM with real alpha, proper Roots valve/silencer piping, and right-sized VFD economics.",
+          "narration": "Look at how Process, Mechanical, and Electrical design teams coordinate on our four-point aeration checklist. First, fine-bubble E P D M diffusers sized with realistic sewage alpha factors deliver the biggest forty-percent energy win at EVERY plant scale. Second, on small and medium Roots installations using manual valves, always include a spring-loaded brass safety pressure-relief valve, check valve, and bypass bleed path so an operator can never dead-head the blower. Third, reserve V F D inverters plus optical Dissolved Oxygen control for large twenty-four-seven facilities where energy savings justify the electrical CAPEX. Fourth, specify tall intake and horizontal discharge silencers, flexible joints, ten-to-fifteen-meter-per-second stainless headers, and drop-leg isolation valves for five-to-seven-year membrane maintenance.",
           "params": { "scene": "design_checklist", "highlight": "r1" },
           "cues": [
             { "at": 0.0, "scene": "design_checklist", "highlight": "r1" },
-            { "at": 0.28, "scene": "design_checklist", "highlight": "r2", "caption": "Mechanical Piping: hold stainless air header velocity at 10–15 m/s to minimize friction headloss." },
-            { "at": 0.56, "scene": "design_checklist", "highlight": "r3", "caption": "Electrical & SCADA: N+1 VFD blowers + optical DO PID loop targeting 2.0 mg/L save 35–40% electricity." },
-            { "at": 0.80, "scene": "design_checklist", "highlight": "r4", "caption": "O&M Access: design pressure gauges & drop-leg valves for periodic air-bump flexing and 5–7 year EPDM service." }
+            { "at": 0.28, "scene": "design_checklist", "highlight": "r2", "caption": "Manual Valve Safety: every fixed-speed Roots blower needs a brass safety PRV, check valve & bypass bleed path!" },
+            { "at": 0.56, "scene": "design_checklist", "highlight": "r3", "caption": "Right-Size CAPEX: VFD + optical DO shines on large >= 5,000 m³/d plants running 24/7." },
+            { "at": 0.80, "scene": "design_checklist", "highlight": "r4", "caption": "Roots Package & Piping: intake/discharge silencers, flex joint, 10–15 m/s stainless headers & drop-leg valves." }
           ]
         },
         {
           "pill": "CHAPTER 8 · INTERACTIVE LAB",
-          "sub": "CHAPTER 8 · TEST THE VFD AERATION LAB & FINAL EPISODE PREVIEW",
-          "caption": "Sweep 24h plant load in our free VFD Aeration Lab — next episode: why every wastewater plant is designed strictly downhill!",
-          "narration": "You cannot repeal the Ten Percent Oxygen Tax—air will always be seventy-eight percent nitrogen and oxygen will always resist dissolving in warm wastewater. Yet by pairing fine-bubble E P D M membranes with V F D blowers and closed-loop Dissolved Oxygen control, design engineers turn a twenty-thousand-dollar-a-month energy drain into a lean, self-tuning machine. Want to test the power math yourself? Click the link in the description to launch our free V F D Blower Aeration Lab right in your browser—sweep diurnal load from three A M to evening peak and toggle Coarse, Fine Fixed, and Fine V F D modes to watch kilowatts and monthly bills plummet live. In our next episode, we reveal the signature blueprint every senior water engineer draws first: the Hydraulic Profile—showing why an entire treatment plant flows strictly downhill, and how a single ten-centimeter elevation mistake costs millions over thirty years. Subscribe to WaterTech Explained, and see you in the next blueprint.",
+          "sub": "CHAPTER 8 · TEST THE ROOTS BLOWER LAB & FINAL EPISODE PREVIEW",
+          "caption": "Sweep 24h plant load in our free Roots Blower & VFD Lab — next episode: why every wastewater plant is designed strictly downhill!",
+          "narration": "You cannot repeal the Ten Percent Oxygen Tax—air will always be seventy-eight percent nitrogen and oxygen will always resist dissolving in warm wastewater. Yet by choosing fine-bubble E P D M membranes first, using manual bypass valves smartly on compact Roots plants, and deploying V F D control on large municipal facilities, design engineers keep both upfront CAPEX and monthly electricity strictly under control. Want to test the power math yourself? Click the link in the description to launch our free Roots Blower and V F D Aeration Lab right in your browser—sweep diurnal load from three A M to evening peak and compare every setup live. In our next episode, we reveal the signature blueprint every senior water engineer draws first: the Hydraulic Profile—showing why an entire treatment plant flows strictly downhill, and how a single ten-centimeter elevation mistake costs millions over thirty years. Subscribe to WaterTech Explained, and see you in the next blueprint.",
           "params": { "scene": "sim", "mode": "fine_vfd", "load": 55, "callout": null },
           "cues": [
             { "at": 0.0, "scene": "sim", "mode": "fine_vfd", "load": 55 },
@@ -149,39 +149,39 @@
               "mode": "fine_vfd", "load": 55,
               "callout": {
                 "title": "FREE INTERACTIVE WEB LAB",
-                "detail": "Try VFD Aeration Lab in your browser — link below!",
+                "detail": "Try Roots Blower & VFD Lab in your browser — link below!",
                 "color": "#38bdf8",
                 "align": "center"
               },
-              "caption": "Try the free VFD Aeration Lab in the description — next episode: Why every wastewater plant is designed strictly downhill!"
+              "caption": "Try the free Roots Blower Lab in the description — next episode: Why every wastewater plant is designed strictly downhill!"
             }
           ]
         }
       ]
     },
     "short_60s": {
-      "label": "EP #06 Derived Vertical Short (~46s · 9:16 60fps · Kokoro-82M)",
+      "label": "EP #06 Derived Vertical Short (~44s · 9:16 60fps · Kokoro-82M)",
       "warmup_frames": 45,
       "chapters": [
         {
           "pill": "90% AIR WASTED!",
           "sub": "THE 10% OXYGEN TAX EATING 60% OF PLANT ELECTRICITY",
-          "caption": "Wastewater blowers eat 60% of plant electricity — because 85% to 93% of pumped oxygen escapes right out the top!",
-          "narration": "Wastewater air blowers swallow sixty percent of a treatment plant's electric bill—because nearly ninety percent of the oxygen they compress simply escapes straight back into the sky! Here is how engineers cut that bill in half.",
+          "caption": "Wastewater Roots blowers eat 60% of plant electricity — because 85% to 93% of pumped oxygen escapes right out the top!",
+          "narration": "Wastewater Roots blowers swallow sixty percent of a treatment plant's electric bill—because nearly ninety percent of the oxygen they compress simply escapes straight back into the sky! Here is how engineers cut that waste.",
           "params": { "scene": "sim", "mode": "coarse", "load": 55, "instant": true, "callout": null },
           "cues": [
             { "at": 0.0, "scene": "sim", "mode": "coarse", "load": 55, "instant": true }
           ]
         },
         {
-          "pill": "FINE EPDM + VFD MAGIC",
-          "sub": "2 MM BUBBLES + AFFINITY LAW (POWER ∝ RPM³)",
-          "caption": "Fine 2 mm EPDM bubbles double O₂ transfer (-40% kW), and VFD blowers slowing 20% at night slash dynamic power nearly in half!",
-          "narration": "First, swapping coarse pipes for two-millimeter fine-bubble E P D M discs doubles oxygen transfer and cuts power forty percent. Second, adding Variable Frequency Drives tied to Dissolved Oxygen sensors lets blowers slow down at night—cutting dynamic shaft power with the cube of speed!",
+          "pill": "FINE EPDM + SMART CONTROL",
+          "sub": "2 MM BUBBLES · MANUAL BYPASS VS. LARGE-PLANT VFD",
+          "caption": "Fine 2 mm EPDM discs cut power 40% at any scale; small plants use manual bypass valves, big plants add VFDs (P ∝ N)!",
+          "narration": "First, swapping coarse pipes for two-millimeter fine-bubble E P D M discs doubles oxygen transfer and cuts power forty percent. Small plants trim flow with manual bypass valves to save upfront cost—never dead-heading a Roots blower—while big plants add Variable Frequency Drives to save another twenty-five percent overnight!",
           "params": { "scene": "sim", "mode": "fine_fixed", "load": 50, "callout": null },
           "cues": [
-            { "at": 0.0, "mode": "fine_fixed", "load": 50, "caption": "Step 1: Fine 2 mm EPDM discs double O₂ transfer (220 -> 132 kW) — but fixed 50 Hz still wastes power at 3 AM!" },
-            { "at": 0.52, "mode": "fine_vfd", "load": 50, "caption": "Step 2: VFD drops to 38 Hz via DO sensor -> power plunges to 69 kW (-69% vs Coarse!) — watch the full episode!" }
+            { "at": 0.0, "mode": "fine_fixed", "load": 50, "caption": "Step 1: Fine 2 mm EPDM discs double O₂ transfer (220 -> 132 kW) — small plants trim flow via manual bypass valves!" },
+            { "at": 0.52, "mode": "fine_vfd", "load": 50, "caption": "Step 2: Large 5,000+ m³/d plants add VFD + DO sensors -> power drops to ~99 kW! Watch the full episode below!" }
           ]
         }
       ]

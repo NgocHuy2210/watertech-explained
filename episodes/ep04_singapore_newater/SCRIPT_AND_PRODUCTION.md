@@ -55,13 +55,13 @@ In this episode, we step inside our interactive 60fps Singapore NEWater Multi-Ba
 
 ⏱ CHAPTERS:
 00:00 The Water Paradox: Ultra-Pure Water From Municipal Sewage
-01:02 Logarithmic Pore-Size Spectrum (Why 1 Membrane Is Never Enough)
-02:02 Barrier #1: Hollow-Fiber MF/UF (The Bodyguard Preventing RO Fouling)
-03:10 Barrier #2: 12-Bar Reverse Osmosis (Blocking Viruses, Salts & PFAS)
-04:18 Barrier #3: 254 nm UV-AOP (Destroying NDMA & 12-Log Safety Lock)
-05:26 The Energy Secret: Why Sewage Reuse Beats Seawater Desalination 3 to 1
-06:34 Wafer Fabs, Remineralization & Brine Concentrate Engineering
-07:38 Try the Free Multi-Barrier Lab & Next Episode Preview
+01:25 Logarithmic Pore-Size Spectrum (Why 1 Membrane Is Never Enough)
+02:41 Barrier #1: Hollow-Fiber MF/UF (The Bodyguard Preventing RO Fouling)
+04:01 Barrier #2: 12-Bar Reverse Osmosis (Blocking Viruses, Salts & PFAS)
+05:17 Barrier #3: 254 nm UV-AOP (Destroying NDMA & 12-Log Safety Lock)
+06:37 The Energy Secret: Why Sewage Reuse Beats Seawater Desalination 3 to 1
+08:05 Real-World Limits: Why Most Cities Don't Do This (CAPEX, OPEX & Brine)
+09:24 Try the Free Multi-Barrier Lab & Next Episode Preview
 
 🛠️ ENGINEERING PROVENANCE:
 Scripted, calculated, and simulated by practicing water & environmental infrastructure design engineers using our custom open-source HTML5 physics engine (WaterTech Explained Web Lab). Narration uses studio neural speech synthesis for clear international English audio.
@@ -74,6 +74,7 @@ Scripted, calculated, and simulated by practicing water & environmental infrastr
 
 #WaterEngineering #NEWater #Singapore #ReverseOsmosis #WastewaterTreatment #EnvironmentalEngineering #WaterTechExplained
 ```
+*(Exact timestamps verified frame-for-frame from Cloud Render Run `#47018313578`: `10:29` / `629.1s`, `1920×1080 @ 60fps`, `140.3 MB`, `48 kHz` Kokoro-82M `am_michael`, **5/5 Broadcast QA PASS**!)*
 
 ### Pinned Comment:
 ```text

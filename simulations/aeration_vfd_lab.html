@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>The 10% Oxygen Tax &amp; VFD Blower Aeration Lab — WaterTech Explained</title>
+<title>The 10% Oxygen Tax &amp; Roots Blower Aeration Lab — WaterTech Explained</title>
 <style>
   :root {
     --bg: #050d17; --panel: rgba(9, 24, 42, 0.92); --border: #1d4368;
@@ -48,7 +48,7 @@
 <body>
 <div class="hud-top">
   <a class="brand-pill" href="../index.html" title="Back to WaterTech Web Lab"><span class="brand-dot"></span><span class="back-txt">← WEB LAB · </span>@WATERTECHEXPLAINED</a>
-  <div class="chap-pill" id="capPill">THE 10% OXYGEN TAX · VFD BLOWER LAB</div>
+  <div class="chap-pill" id="capPill">THE 10% OXYGEN TAX · ROOTS BLOWER &amp; VFD LAB</div>
 </div>
 <div class="stage-wrap"><canvas id="sim"></canvas></div>
 <div class="bottom-dock">
@@ -58,15 +58,15 @@
       <input id="loadSlider" type="range" min="35" max="100" step="5" value="55" />
     </div>
     <div class="btn-row">
-      <button class="btn danger active" data-mode="coarse">💨 Coarse + Fixed 50Hz</button>
-      <button class="btn" data-mode="fine_fixed">🫧 Fine EPDM + Fixed</button>
-      <button class="btn" data-mode="fine_vfd">⚡ Fine EPDM + VFD DO</button>
+      <button class="btn danger active" data-mode="coarse">💨 Coarse + Manual Valve</button>
+      <button class="btn" data-mode="fine_fixed">🫧 Fine EPDM + Manual Valve</button>
+      <button class="btn" data-mode="fine_vfd">⚡ Fine EPDM + VFD (Large Plant)</button>
     </div>
   </div>
   <div class="hud-bottom">
     <div class="caption-card">
-      <div class="caption-sub" id="capSub">AERATION ENERGY PHYSICS · 55–65% OF TOTAL PLANT ELECTRICITY</div>
-      <div class="caption-main" id="capMain">85–90% of pumped oxygen escapes right out the surface — compare Coarse vs. Fine EPDM diffusers and VFD Affinity Laws (P ∝ N³) across diurnal loads!</div>
+      <div class="caption-sub" id="capSub">TRI-LOBE ROOTS BLOWER PHYSICS · 55–65% OF TOTAL PLANT ELECTRICITY</div>
+      <div class="caption-main" id="capMain">85–93% of pumped oxygen escapes to the sky — compare Coarse vs. Fine EPDM diffusers, Manual Bypass Valves (small plants), and VFD Control (large 10,000+ m³/d plants)!</div>
     </div>
     <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
   </div>
@@ -107,34 +107,33 @@
 
   function computePhysics() {
     // 10,000 m^3/day municipal aeration basin (5.0m diffuser submergence, alpha = 0.55)
-    // Coarse bubble: SOTE ~9% -> FOTE ~6.5% | Fine-bubble EPDM: SOTE ~28% -> FOTE ~15.4%
-    const fote = state.mode === "coarse" ? 6.8 : 15.4; // % of pumped O2 actually dissolved
+    // Positive-Displacement Tri-Lobe Roots Blower: constant torque against 5.0m static water head -> Power scales LINEARLY with RPM (P ∝ N)!
+    const fote = state.mode === "coarse" ? 6.8 : 15.4;
     const escapedPct = 100 - fote;
     const loadFrac = state.load / 100;
 
-    // VFD tracks diurnal load via closed-loop DO=2.0 mg/L; Fixed-speed runs 50 Hz continuously
-    const hz = state.mode === "fine_vfd" ? Math.max(30, Math.min(50, 26 + loadFrac * 24)) : 50.0;
+    // VFD slows Roots blower down to 32..50 Hz; Fixed-speed + Manual Valve runs 50 Hz nonstop
+    const hz = state.mode === "fine_vfd" ? Math.max(32, Math.min(50, 26 + loadFrac * 24)) : 50.0;
     const speedRatio = hz / 50.0;
 
-    // Blower shaft power (kW) for 10,000 m^3/d plant:
-    // Coarse fixed ~220 kW; Fine fixed ~132 kW; Fine VFD scales via Affinity Law (~cube + static head floor)
+    // Roots Blower shaft power (kW) against constant 5m static head (linear torque-speed curve P ∝ N)
     const kw = state.mode === "coarse"
       ? 220
       : state.mode === "fine_fixed"
         ? 132
-        : Math.round(132 * (0.28 * speedRatio + 0.72 * Math.pow(speedRatio, 3)));
+        : Math.round(132 * (0.08 + 0.92 * speedRatio));
 
-    // Resulting Dissolved Oxygen (mg/L)
+    // Manual bypass / branch valve bleeds excess air on fixed-speed Roots (DO stays ~2.4-3.4 mg/L; VFD holds tight 2.0 mg/L)
+    const manualBleedPct = state.mode === "fine_vfd" ? 0 : Math.max(0, Math.round((1.0 - loadFrac) * 45));
     const doMgL = state.mode === "fine_vfd"
       ? 2.0
       : state.mode === "fine_fixed"
-        ? Math.min(4.6, 1.6 + (1.0 - loadFrac) * 3.8)
-        : Math.min(4.2, 1.4 + (1.0 - loadFrac) * 3.2);
+        ? Math.min(3.8, 1.9 + (1.0 - loadFrac) * 2.5)
+        : Math.min(3.6, 1.7 + (1.0 - loadFrac) * 2.4);
 
-    // Monthly power cost (@ $0.12/kWh * 720h)
     const monthlyUsd = Math.round(kw * 720 * 0.12);
     const savingPct = Math.round((1 - kw / 220) * 100);
-    return { fote, escapedPct, hz, kw, doMgL, monthlyUsd, savingPct };
+    return { fote, escapedPct, hz, kw, doMgL, monthlyUsd, savingPct, manualBleedPct };
   }
 
   function resize() {
@@ -155,7 +154,7 @@
     state.tick++; state.time += dt;
     state.load += (state.targetLoad - state.load) * Math.min(1, dt * 4.5);
     const ph = computePhysics();
-    const riseMult = state.mode === "coarse" ? 1.55 : (0.70 + (ph.hz / 50) * 0.35);
+    const riseMult = state.mode === "coarse" ? 1.55 : (0.72 + (ph.hz / 50) * 0.32);
     for (const b of bubbles) {
       b.y -= b.spd * dt * riseMult;
       if (b.y < 0) {
@@ -168,11 +167,94 @@
 
   function rrect(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
 
+  function drawTriLobeRotor(cx, cy, r, ang, col) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(ang);
+    ctx.fillStyle = col;
+    ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    for (let i = 0; i <= 36; i++) {
+      const a = (i / 36) * Math.PI * 2;
+      const rr = r * (0.68 + 0.32 * Math.cos(3 * a));
+      const x = Math.cos(a) * rr, y = Math.sin(a) * rr;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#0f172a"; ctx.beginPath(); ctx.arc(0, 0, r * 0.22, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  function drawRootsBlowerUnit(blX, blY, blW, blH, ph, statusCol, portrait) {
+    // Authentic Longtech-style Tri-Lobe Roots Blower Assembly:
+    // 1. Steel Base Skid at bottom
+    const skidY = blY + blH * 0.80;
+    const skidH = 12;
+    ctx.fillStyle = "#475569"; ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2;
+    rrect(blX + 8, skidY, blW - 16, skidH, 4); ctx.fill(); ctx.stroke();
+
+    // 2. Orange V-Belt Guard behind casing (left side)
+    const casW = blW * 0.44, casH = blH * 0.30;
+    const casX = blX + blW * 0.12, casY = skidY - casH;
+    ctx.fillStyle = "#ea580c"; ctx.strokeStyle = "#fdba74"; ctx.lineWidth = 2;
+    rrect(casX - 10, casY + 6, 18, casH - 6, 6); ctx.fill(); ctx.stroke();
+
+    // 3. Tall Vertical Cylindrical Intake Silencer + Rain Cap (iconic Roots tower!)
+    const silW = casW * 0.46, silH = blH * 0.44;
+    const silX = casX + (casW - silW) / 2, silY = casY - silH;
+    const silG = ctx.createLinearGradient(silX, 0, silX + silW, 0);
+    silG.addColorStop(0, "#64748b"); silG.addColorStop(0.5, "#cbd5e1"); silG.addColorStop(1, "#475569");
+    ctx.fillStyle = silG; ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2;
+    rrect(silX, silY, silW, silH, 5); ctx.fill(); ctx.stroke();
+    // Intake filter rain cap
+    ctx.fillStyle = "#94a3b8";
+    rrect(silX - 6, silY - 12, silW + 12, 16, 8); ctx.fill(); ctx.stroke();
+
+    // 4. Ribbed Tri-Lobe Roots Blower Housing + Twin Counter-Rotating 3-Lobe Rotors
+    ctx.fillStyle = "#1e293b"; ctx.strokeStyle = statusCol; ctx.lineWidth = 3;
+    rrect(casX, casY, casW, casH, 12); ctx.fill(); ctx.stroke();
+    const rotR = Math.min(casW * 0.22, casH * 0.34);
+    const spin = state.time * (ph.hz / 6);
+    drawTriLobeRotor(casX + casW * 0.30, casY + casH * 0.50, rotR, spin, "#38bdf8");
+    drawTriLobeRotor(casX + casW * 0.70, casY + casH * 0.50, rotR, -spin + Math.PI / 3, "#60a5fa");
+
+    // 5. Long Horizontal Cylindrical Discharge Silencer pointing right toward basin!
+    const dSilX = casX + casW + 4;
+    const dSilW = blW * 0.38, dSilH = casH * 0.52;
+    const dSilY = casY + (casH - dSilH) / 2;
+    const dSilG = ctx.createLinearGradient(0, dSilY, 0, dSilY + dSilH);
+    dSilG.addColorStop(0, "#cbd5e1"); dSilG.addColorStop(0.5, "#94a3b8"); dSilG.addColorStop(1, "#475569");
+    ctx.fillStyle = dSilG; ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 2;
+    rrect(dSilX, dSilY, dSilW, dSilH, 6); ctx.fill(); ctx.stroke();
+
+    // 6. Brass Safety Relief Valve / Manual Bypass Valve on discharge flange!
+    const vX = dSilX + 10, vY = dSilY - 14;
+    ctx.fillStyle = "#f59e0b"; ctx.strokeStyle = "#fde68a"; ctx.lineWidth = 2;
+    rrect(vX - 6, vY, 12, 14, 3); ctx.fill(); ctx.stroke();
+    if (ph.manualBleedPct > 5) {
+      // Animated vented bypass air puffs when fixed-speed manual bypass bleeds excess air!
+      ctx.fillStyle = "rgba(251, 191, 36, 0.75)";
+      const puff = (state.time * 2.5) % 1;
+      ctx.beginPath(); ctx.arc(vX, vY - 8 - puff * 22, 4 + puff * 4, 0, Math.PI * 2); ctx.fill();
+      ctx.textAlign = "left"; ctx.fillStyle = "#fbbf24"; ctx.font = `800 ${portrait ? 12 : 11.5}px Inter, sans-serif`;
+      ctx.fillText(`BLEED VALVE (${ph.manualBleedPct}%)`, vX + 12, vY - 4);
+    }
+
+    // 7. Readout badge below steel skid
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#f8fafc"; ctx.font = `900 ${portrait ? 16 : 15}px Inter, sans-serif`;
+    ctx.fillText(state.mode === "fine_vfd" ? `ROOTS + VFD · ${ph.hz.toFixed(0)} Hz` : "ROOTS BLOWER · FIXED 50 Hz", blX + blW / 2, skidY + 34);
+    ctx.fillStyle = statusCol; ctx.font = `900 ${portrait ? 15 : 14}px Inter, sans-serif`;
+    ctx.fillText(`${ph.kw} kW · ${state.mode === "fine_vfd" ? "Linear P ∝ N" : "Manual Valve"}`, blX + blW / 2, skidY + 54);
+
+    return { outX: dSilX + dSilW, outY: dSilY + dSilH / 2 };
+  }
+
   function drawCallout(padX, sceneTop, sceneW, portrait) {
     if (!state.callout) return;
     const c = state.callout;
     const col = c.color || "#38bdf8";
-    const bw = Math.min(sceneW - 36, portrait ? 640 : 520);
+    const bw = Math.min(sceneW - 36, portrait ? 640 : 540);
     const bh = portrait ? 92 : 76;
     const bx = padX + (sceneW - bw) / 2;
     const by = sceneTop + (portrait ? 74 : 14);
@@ -197,19 +279,17 @@
     rrect(padX, topY, sceneW, sceneH, 18); ctx.fill(); ctx.stroke();
 
     ctx.textAlign = "left";
-    ctx.fillStyle = "#38bdf8"; ctx.font = `900 ${portrait ? 22 : 20}px Inter, sans-serif`;
-    ctx.fillText("24-HOUR DIURNAL LOAD & VFD AFFINITY LAW (POWER ∝ RPM³)", padX + 28, topY + 42);
-    ctx.fillStyle = "#94a3b8"; ctx.font = `700 ${portrait ? 16 : 14}px Inter, sans-serif`;
-    ctx.fillText("Cutting blower speed by just 20% at night (50 Hz -> 40 Hz) slashes dynamic shaft power by nearly HALF!", padX + 28, topY + 68);
+    ctx.fillStyle = "#38bdf8"; ctx.font = `900 ${portrait ? 21 : 19}px Inter, sans-serif`;
+    ctx.fillText("24-HOUR ROOTS BLOWER POWER: MANUAL VALVE VS. VFD (LINEAR P ∝ N)", padX + 28, topY + 42);
+    ctx.fillStyle = "#94a3b8"; ctx.font = `700 ${portrait ? 15.5 : 14}px Inter, sans-serif`;
+    ctx.fillText("Against constant 5m water depth, a Tri-Lobe Roots blower has constant torque -> VFD saves ~25–30% linearly (worth CAPEX on big plants!)", padX + 28, topY + 68);
 
-    // Chart Box
     const gx = padX + 76, gy = topY + 106;
     const gw = sceneW - 116, gh = sceneH - 220;
     ctx.fillStyle = "rgba(5, 14, 26, 0.85)";
     rrect(gx, gy, gw, gh, 12); ctx.fill();
     ctx.strokeStyle = "#1d3e5e"; ctx.lineWidth = 1.5; ctx.stroke();
 
-    // Horizontal grid lines (0, 50, 100, 150, 200 kW)
     for (let k = 0; k <= 4; k++) {
       const y = gy + gh - (k / 4) * gh;
       ctx.strokeStyle = "rgba(148,163,184,0.16)"; ctx.beginPath(); ctx.moveTo(gx, y); ctx.lineTo(gx + gw, y); ctx.stroke();
@@ -217,29 +297,24 @@
       ctx.fillText(`${k * 60} kW`, gx - 10, y + 5);
     }
 
-    // 24-hour curves
-    const pts = 25;
     const xAt = (h) => gx + (h / 24) * gw;
     const yAt = (kw) => gy + gh - (kw / 240) * gh;
 
-    // 1. Coarse Fixed (220 kW flat red dashed)
     ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 3.5; ctx.setLineDash([10, 6]);
     ctx.beginPath(); ctx.moveTo(xAt(0), yAt(220)); ctx.lineTo(xAt(24), yAt(220)); ctx.stroke();
     ctx.setLineDash([]);
 
-    // 2. Fine Fixed (132 kW flat amber)
     ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 3.5;
     ctx.beginPath(); ctx.moveTo(xAt(0), yAt(132)); ctx.lineTo(xAt(24), yAt(132)); ctx.stroke();
 
-    // 3. Fine + VFD Closed-Loop DO (follows 24h diurnal curve, deep savings at 00:00–06:00!)
+    // Linear constant-torque Roots VFD power curve across 24h diurnal load
     const vfdKwAt = (h) => {
       const load = 0.50 + 0.30 * Math.sin(((h - 7) / 24) * Math.PI * 2) + 0.16 * Math.sin(((h - 16) / 12) * Math.PI * 2);
       const frac = Math.max(0.38, Math.min(1.0, load));
-      const sr = (26 + frac * 24) / 50;
-      return 132 * (0.28 * sr + 0.72 * Math.pow(sr, 3));
+      const sr = Math.max(32, 26 + frac * 24) / 50;
+      return 132 * (0.08 + 0.92 * sr);
     };
 
-    // Shaded green energy-savings area between Fine Fixed (132 kW) and VFD curve
     ctx.fillStyle = "rgba(16, 185, 129, 0.22)";
     ctx.beginPath();
     ctx.moveTo(xAt(0), yAt(132));
@@ -255,27 +330,24 @@
     }
     ctx.stroke();
 
-    // X-axis hours
     [0, 3, 6, 9, 12, 15, 18, 21, 24].forEach(h => {
       ctx.textAlign = "center"; ctx.fillStyle = "#cbd5e1"; ctx.font = `700 13px Inter, sans-serif`;
       ctx.fillText(`${String(h).padStart(2, "0")}:00`, xAt(h), gy + gh + 22);
     });
 
-    // Inline Curve Labels
     ctx.textAlign = "left";
     ctx.fillStyle = "#f87171"; ctx.font = `900 15px Inter, sans-serif`;
-    ctx.fillText("COARSE BUBBLE + FIXED 50 Hz (220 kW · $19,000/mo)", gx + 16, yAt(220) - 10);
+    ctx.fillText("COARSE BUBBLE + FIXED 50 Hz ROOTS (220 kW · $19,000/mo)", gx + 16, yAt(220) - 10);
     ctx.fillStyle = "#fbbf24";
-    ctx.fillText("FINE EPDM + FIXED 50 Hz (132 kW · $11,400/mo)", gx + 16, yAt(132) - 10);
+    ctx.fillText("FINE EPDM + MANUAL BYPASS VALVE (132 kW · Best CAPEX for Small/Mid Plants)", gx + 16, yAt(132) - 10);
     ctx.fillStyle = "#34d399";
-    ctx.fillText("FINE EPDM + VFD + DO SENSOR (~82 kW avg · $7,100/mo -> SAVE 38%–62%!)", gx + 16, yAt(54) + 22);
+    ctx.fillText("FINE EPDM + VFD + DO SENSOR (~99 kW avg · Saves ~25% more -> Best for >=5,000 m³/d!)", gx + 16, yAt(74) + 22);
 
-    // Bottom 3 Callout Pills
     const py = gy + gh + 44;
     const pills = [
-      ["3 AM LOW LOAD", "VFD drops 50 -> 36 Hz · Power falls 52%!", "#10b981"],
-      ["AFFINITY LAW", "Dynamic Blower Power ∝ (RPM)³", "#38bdf8"],
-      ["ROI PAYBACK", "VFD + DO probes pay back in 12–18 months", "#a78bfa"]
+      ["SMALL PLANTS (<2,000 m³/d)", "Fine EPDM + Manual Valves wins on CAPEX!", "#f59e0b"],
+      ["ROOTS BLOWER PHYSICS", "Constant Torque @ 5m Head -> P ∝ N (Linear)", "#38bdf8"],
+      ["LARGE PLANTS (>=5,000 m³/d)", "VFD + Optical DO pays back in 1.5–2.5 yrs!", "#10b981"]
     ];
     const pw = (sceneW - 56 - 32) / 3;
     pills.forEach((pl, i) => {
@@ -283,9 +355,9 @@
       ctx.fillStyle = "rgba(6, 17, 30, 0.90)"; ctx.strokeStyle = pl[2]; ctx.lineWidth = 2;
       rrect(px, py, pw, 54, 12); ctx.fill(); ctx.stroke();
       ctx.textAlign = "center";
-      ctx.fillStyle = pl[2]; ctx.font = `900 14px Inter, sans-serif`;
+      ctx.fillStyle = pl[2]; ctx.font = `900 13.5px Inter, sans-serif`;
       ctx.fillText(pl[0], px + pw / 2, py + 22);
-      ctx.fillStyle = "#e2e8f0"; ctx.font = `700 13.5px Inter, sans-serif`;
+      ctx.fillStyle = "#e2e8f0"; ctx.font = `700 13px Inter, sans-serif`;
       ctx.fillText(pl[1], px + pw / 2, py + 43);
     });
   }
@@ -297,14 +369,14 @@
     rrect(padX, topY, sceneW, sceneH, 18); ctx.fill(); ctx.stroke();
 
     ctx.textAlign = "left";
-    ctx.fillStyle = "#f59e0b"; ctx.font = `900 ${portrait ? 22 : 19}px Inter, sans-serif`;
-    ctx.fillText("PROCESS + ELECTRICAL DESIGN CHECKLIST FOR HIGH-EFFICIENCY AERATION", padX + 28, topY + 42);
+    ctx.fillStyle = "#f59e0b"; ctx.font = `900 ${portrait ? 21 : 19}px Inter, sans-serif`;
+    ctx.fillText("REAL-WORLD ROOTS BLOWER & AERATION DESIGN CHECKLIST", padX + 28, topY + 42);
 
     const rows = [
-      { key: "r1", name: "1. Fine-Bubble EPDM Diffusers & Real Alpha (α) Factor", badge: "FOTE ~15%", col: "#38bdf8", note: "Never size blowers on clean-water SOTE (28%) alone — apply sewage alpha (0.50–0.65) & fouling factor!" },
-      { key: "r2", name: "2. Air Header Sizing & 4.5–5.5 m Submergence Depth", badge: "10–15 m/s", col: "#10b981", note: "Keep stainless air header velocity 10–15 m/s to cut friction headloss & prevent thermal drop" },
-      { key: "r3", name: "3. N+1 Duty/Standby VFD Blowers + Optical DO PID Loop", badge: "-38% kWh", col: "#a78bfa", note: "Modulate 30–50 Hz automatically via optical DO probe targeting 2.0 mg/L (watch minimum mixing air!)" },
-      { key: "r4", name: "4. Diffuser Fouling & Air-Bump / Acid-Cleaning Access", badge: "5–7 yr Life", col: "#f59e0b", note: "Biofilm slime raises back-pressure over time -> design drop-leg isolation valves & pressure gauges" }
+      { key: "r1", name: "1. Fine-Bubble EPDM Diffusers & Real Alpha (α) Factor", badge: "-40% kW", col: "#38bdf8", note: "Biggest win at ANY plant scale: shrink bubbles 15 mm -> 2 mm & apply sewage alpha (0.55)" },
+      { key: "r2", name: "2. Roots Blower Manual Valve Rule (NEVER Dead-Head!)", badge: "PRV + Bypass", col: "#f59e0b", note: "Small plants trim flow via manual branch/bleed valves — choking the main discharge trips PRV!" },
+      { key: "r3", name: "3. VFD + Optical DO Control (Only Worth CAPEX at Scale)", badge: ">=5,000 m³/d", col: "#10b981", note: "High VFD/sensor CAPEX pays back on large 24/7 plants (linear P ∝ N Roots or Turbo turndown)" },
+      { key: "r4", name: "4. Silencers, Check Valve, Steel Header (10–15 m/s) & N+1", badge: "5–7 yr EPDM", col: "#a78bfa", note: "Longtech-style Roots package needs intake/discharge silencers, flex joint & drop-leg isolation" }
     ];
     const rowTop = topY + 68, gap = 16;
     const rowH = (sceneH - 92 - gap * 3) / 4;
@@ -316,12 +388,12 @@
       rrect(padX + 24, ry, sceneW - 48, rowH, 14); ctx.fill(); ctx.stroke();
       ctx.fillStyle = r.col; ctx.fillRect(padX + 24, ry + 12, 8, rowH - 24);
       ctx.textAlign = "left";
-      ctx.fillStyle = "#f8fafc"; ctx.font = `900 ${portrait ? 18 : 17.5}px Inter, sans-serif`;
+      ctx.fillStyle = "#f8fafc"; ctx.font = `900 ${portrait ? 18 : 17}px Inter, sans-serif`;
       ctx.fillText(r.name, padX + 46, ry + rowH * 0.36);
       ctx.fillStyle = "#cbd5e1"; ctx.font = `700 ${portrait ? 15 : 14}px Inter, sans-serif`;
       ctx.fillText(r.note, padX + 46, ry + rowH * 0.72);
       ctx.textAlign = "right";
-      ctx.fillStyle = r.col; ctx.font = `900 ${portrait ? 20 : 19}px Inter, sans-serif`;
+      ctx.fillStyle = r.col; ctx.font = `900 ${portrait ? 19 : 18}px Inter, sans-serif`;
       ctx.fillText(r.badge, padX + sceneW - 42, ry + rowH * 0.48);
     });
   }
@@ -353,14 +425,13 @@
     const ph = computePhysics();
     const statusCol = state.mode === "fine_vfd" ? "#10b981" : (state.mode === "fine_fixed" ? "#f59e0b" : "#ef4444");
 
-    // Top 4 Telemetry KPIs
     const kpiH = portrait ? 118 : 86;
     const gap = portrait ? 12 : 16;
     const cardW = (W - padX * 2 - gap * 3) / 4;
     const kpis = [
       { lbl: "FIELD O₂ TRANSFER (FOTE)", val: `${ph.fote.toFixed(1)}%`, sub: `${ph.escapedPct.toFixed(0)}% O₂ escapes to sky!`, col: ph.fote > 12 ? "#38bdf8" : "#ef4444" },
-      { lbl: "BLOWER SPEED / POWER", val: `${ph.kw} kW`, sub: `VFD ${ph.hz.toFixed(0)} Hz · 5.0 m depth`, col: statusCol },
-      { lbl: "TANK DISSOLVED O₂", val: `${ph.doMgL.toFixed(1)} mg/L`, sub: ph.doMgL > 2.8 ? "Over-aerated! Wasting kWh" : "Target 2.0 mg/L", col: ph.doMgL > 2.8 ? "#f59e0b" : "#10b981" },
+      { lbl: "ROOTS BLOWER POWER", val: `${ph.kw} kW`, sub: `${ph.hz.toFixed(0)} Hz · 5.0 m depth`, col: statusCol },
+      { lbl: "TANK DISSOLVED O₂", val: `${ph.doMgL.toFixed(1)} mg/L`, sub: ph.manualBleedPct > 5 ? `Manual Valve Bleed ${ph.manualBleedPct}%` : "VFD Locked 2.0 mg/L", col: ph.doMgL > 2.8 ? "#f59e0b" : "#10b981" },
       { lbl: "MONTHLY POWER BILL", val: `$${ph.monthlyUsd.toLocaleString()}`, sub: ph.savingPct > 0 ? `Saves ${ph.savingPct}% vs Coarse!` : "Baseline (10,000 m³/d)", col: statusCol }
     ];
     kpis.forEach((k, i) => {
@@ -378,7 +449,6 @@
       ctx.fillText(k.sub, cx + cardW / 2, topY + (portrait ? 98 : 74));
     });
 
-    // Main Split Scene: Blower Room (Left 26%) + 5m Deep Aeration Basin (Right 70%)
     const sceneTop = topY + kpiH + (portrait ? 20 : 16);
     const sceneH = botY - sceneTop;
     const sceneW = W - padX * 2;
@@ -386,51 +456,29 @@
     rrect(padX, sceneTop, sceneW, sceneH, 18); ctx.clip();
     ctx.fillStyle = "#071423"; ctx.fillRect(padX, sceneTop, sceneW, sceneH);
 
-    // Lane 1 Top Headers (Strict 2-Lane Separation — ZERO overlap in Portrait!)
+    // Lane 1 Top Headers (Strict 2-Lane Separation)
     ctx.textAlign = "left";
-    ctx.fillStyle = "#f59e0b"; ctx.font = `900 ${portrait ? 16 : 14.5}px Inter, sans-serif`;
-    ctx.fillText("BLOWER HOUSE · 78% N₂ + 21% O₂ AIR", padX + 22, sceneTop + 28);
+    ctx.fillStyle = "#f59e0b"; ctx.font = `900 ${portrait ? 15.5 : 14.5}px Inter, sans-serif`;
+    ctx.fillText("TRI-LOBE ROOTS BLOWER + SILENCERS", padX + 22, sceneTop + 28);
     ctx.textAlign = "right";
     ctx.fillStyle = "#38bdf8";
     ctx.fillText("5.0 m DEEP AERATION BASIN (α = 0.55)", padX + sceneW - 22, sceneTop + 28);
 
-    const bRoomW = sceneW * (portrait ? 0.30 : 0.25);
-    const tankX = padX + bRoomW + 24;
-    const tankW = sceneW - bRoomW - 44;
+    const bRoomW = sceneW * (portrait ? 0.36 : 0.31);
+    const tankX = padX + bRoomW + 18;
+    const tankW = sceneW - bRoomW - 38;
     const tankTop = sceneTop + sceneH * (state.callout ? 0.30 : 0.22);
     const tankH = sceneH * (state.callout ? 0.56 : 0.64);
     const tankBot = tankTop + tankH;
 
-    // Left: Industrial Blower + VFD Cabinet
-    const blX = padX + 24, blY = tankTop + tankH * 0.28, blW = bRoomW - 24, blH = tankH * 0.44;
-    ctx.fillStyle = "#0f2942"; ctx.strokeStyle = statusCol; ctx.lineWidth = 3;
-    rrect(blX, blY, blW, blH, 14); ctx.fill(); ctx.stroke();
+    // Draw Authentic Longtech-Style Tri-Lobe Roots Blower Assembly
+    const blOut = drawRootsBlowerUnit(padX + 12, tankTop + tankH * 0.08, bRoomW - 8, tankH * 0.80, ph, statusCol, portrait);
 
-    // Spinning Blower Impeller
-    const impX = blX + blW / 2, impY = blY + blH * 0.42, impR = Math.min(blW, blH) * 0.24;
-    ctx.save();
-    ctx.translate(impX, impY);
-    ctx.rotate(state.time * (ph.hz / 6));
-    ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 4;
-    for (let k = 0; k < 6; k++) {
-      ctx.rotate(Math.PI / 3);
-      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(impR, 0); ctx.stroke();
-    }
-    ctx.restore();
-    ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.arc(impX, impY, impR + 5, 0, Math.PI * 2); ctx.stroke();
-
-    ctx.textAlign = "center";
-    ctx.fillStyle = "#f8fafc"; ctx.font = `900 ${portrait ? 18 : 16}px Inter, sans-serif`;
-    ctx.fillText(state.mode === "fine_vfd" ? `VFD · ${ph.hz.toFixed(0)} Hz` : "FIXED · 50 Hz", impX, blY + blH - 36);
-    ctx.fillStyle = statusCol; ctx.font = `900 ${portrait ? 16 : 15}px Inter, sans-serif`;
-    ctx.fillText(`${ph.kw} kW`, impX, blY + blH - 14);
-
-    // Stainless Steel Air Header Pipe from Blower -> Tank Floor Manifold
+    // Stainless Steel Air Header Pipe from Discharge Silencer -> Tank Floor Manifold
     ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 10; ctx.lineCap = "round"; ctx.lineJoin = "round";
     ctx.beginPath();
-    ctx.moveTo(blX + blW, blY + blH * 0.30);
-    ctx.lineTo(tankX + 18, blY + blH * 0.30);
+    ctx.moveTo(blOut.outX, blOut.outY);
+    ctx.lineTo(tankX + 18, blOut.outY);
     ctx.lineTo(tankX + 18, tankBot - 18);
     ctx.lineTo(tankX + tankW - 22, tankBot - 18);
     ctx.stroke();
@@ -445,29 +493,25 @@
     ctx.moveTo(tankX, tankTop - 10); ctx.lineTo(tankX, tankBot); ctx.lineTo(tankX + tankW, tankBot); ctx.lineTo(tankX + tankW, tankTop - 10);
     ctx.stroke();
 
-    // 5 Diffuser Discs or Coarse Pipe Slots on Tank Floor
     for (let i = 0; i < 5; i++) {
       const dx = tankX + tankW * (0.14 + i * 0.18);
       ctx.fillStyle = state.mode === "coarse" ? "#f59e0b" : "#38bdf8";
       rrect(dx - (state.mode === "coarse" ? 14 : 26), tankBot - 24, state.mode === "coarse" ? 28 : 52, 10, 4); ctx.fill();
     }
 
-    // Animated Rising Bubbles (Huge sparse for Coarse; dense tiny mist for Fine EPDM)
     for (const b of bubbles) {
       const bx = tankX + tankW * (0.14 + b.lane * 0.18 + b.xOff);
       const by = tankTop + 8 + b.y * (tankH - 36);
-      if (b.dissolved && b.y < 0.45) continue; // dissolved into water!
+      if (b.dissolved && b.y < 0.45) continue;
       const rad = state.mode === "coarse" ? 8.5 : 3.4;
       ctx.fillStyle = b.dissolved ? "rgba(16, 185, 129, 0.85)" : (state.mode === "coarse" ? "rgba(251, 191, 36, 0.72)" : "rgba(125, 211, 252, 0.78)");
       ctx.beginPath(); ctx.arc(bx, by, rad, 0, Math.PI * 2); ctx.fill();
     }
 
-    // Escaping Gas Arrows above Water Surface
     ctx.textAlign = "center";
-    ctx.fillStyle = "#fca5a5"; ctx.font = `900 ${portrait ? 15 : 14}px Inter, sans-serif`;
-    ctx.fillText(`↑ ${ph.escapedPct.toFixed(0)}% OF PUMPED O₂ ESCAPES STRAIGHT TO ATMOSPHERE ↑`, tankX + tankW / 2, tankTop - 14);
+    ctx.fillStyle = "#fca5a5"; ctx.font = `900 ${portrait ? 14.5 : 14}px Inter, sans-serif`;
+    ctx.fillText(`↑ ${ph.escapedPct.toFixed(0)}% OF PUMPED O₂ ESCAPES TO ATMOSPHERE ↑`, tankX + tankW / 2, tankTop - 14);
 
-    // Optical DO Probe on Right Wall (VFD feedback loop)
     if (state.mode === "fine_vfd") {
       const px = tankX + tankW - 24;
       ctx.strokeStyle = "#10b981"; ctx.lineWidth = 4;
@@ -477,10 +521,9 @@
       ctx.fillText("DO PROBE -> VFD PID", px - 12, tankTop + tankH * 0.46);
     }
 
-    // Bottom Summary Strip
     ctx.textAlign = "center";
-    ctx.fillStyle = "#cbd5e1"; ctx.font = `800 ${portrait ? 14 : 13.5}px Inter, sans-serif`;
-    ctx.fillText(state.mode === "coarse" ? "COARSE BUBBLE PIPES (15 mm bubbles · Fast rise · Low surface area)" : (state.mode === "fine_fixed" ? "FINE-BUBBLE EPDM DISCS (2 mm mist · High area · Wasted 50 Hz overnight)" : "FINE-BUBBLE EPDM + VFD + DO SENSOR (Matches 24h load · Cuts power 38–62%!)"), padX + sceneW / 2, sceneTop + sceneH - 18);
+    ctx.fillStyle = "#cbd5e1"; ctx.font = `800 ${portrait ? 13.5 : 13.5}px Inter, sans-serif`;
+    ctx.fillText(state.mode === "coarse" ? "COARSE BUBBLE PIPES + FIXED ROOTS BLOWER (Low CAPEX · High Electric Bill)" : (state.mode === "fine_fixed" ? "FINE EPDM DISCS + MANUAL VALVES (Best CAPEX for Small/Mid Plants · -40% kW)" : "FINE EPDM + VFD + DO PROBE (Best for Large 5,000–10,000+ m³/d Plants · Saves 52–60%!)"), padX + sceneW / 2, sceneTop + sceneH - 18);
 
     drawCallout(padX, sceneTop, sceneW, portrait);
 
@@ -494,14 +537,14 @@
     loadVal.textContent = `${Math.round(state.targetLoad)}% (${lbl})`;
     const ph = computePhysics();
     if (state.mode === "coarse") {
-      capSub.textContent = `COARSE BUBBLE + FIXED 50 HZ · ${ph.kw} kW ($${ph.monthlyUsd.toLocaleString()}/MO)`;
-      capMain.textContent = `Large fast bubbles dissolve only ${ph.fote.toFixed(1)}% of pumped oxygen (${ph.escapedPct.toFixed(0)}% escapes!) while a fixed-speed blower burns full 220 kW even during low 3 AM load.`;
+      capSub.textContent = `COARSE BUBBLE + FIXED 50 HZ ROOTS · ${ph.kw} kW ($${ph.monthlyUsd.toLocaleString()}/MO)`;
+      capMain.textContent = `Large 15 mm bubbles dissolve only ${ph.fote.toFixed(1)}% of pumped O₂ while a fixed-speed Roots blower burns full 220 kW — trimming air with a manual bleed valve still burns full power!`;
     } else if (state.mode === "fine_fixed") {
-      capSub.textContent = `FINE-BUBBLE EPDM + FIXED 50 HZ · ${ph.kw} kW (DO = ${ph.doMgL.toFixed(1)} mg/L)`;
-      capMain.textContent = `Fine 2 mm EPDM bubbles more than double O₂ transfer (FOTE 15.4%), cutting power to 132 kW — but without a VFD, DO spikes to ${ph.doMgL.toFixed(1)} mg/L at night and wastes energy!`;
+      capSub.textContent = `FINE EPDM + MANUAL VALVES · ${ph.kw} kW (SMALL/MID PLANT STANDARD)`;
+      capMain.textContent = `Fine 2 mm EPDM discs slash power 40% (132 kW) at low CAPEX! Small plants trim airflow with manual branch/bypass valves (never dead-head a Roots discharge valve!) instead of buying pricey VFDs.`;
     } else {
-      capSub.textContent = `FINE EPDM + VFD + DO PID · ${ph.hz.toFixed(0)} HZ · ${ph.kw} kW (SAVES ${ph.savingPct}%!)`;
-      capMain.textContent = `By Affinity Law (Power ∝ RPM³), slowing the VFD blower to ${ph.hz.toFixed(0)} Hz during ${Math.round(state.targetLoad)}% load locks DO at 2.0 mg/L and slashes power to ${ph.kw} kW ($${ph.monthlyUsd.toLocaleString()}/mo)!`;
+      capSub.textContent = `FINE EPDM + VFD ROOTS · ${ph.hz.toFixed(0)} HZ · ${ph.kw} kW (SAVES ${ph.savingPct}%!)`;
+      capMain.textContent = `On large 5,000–10,000+ m³/d plants, VFD + optical DO pays back in 1.5–2.5 yrs — slowing a constant-torque Roots blower linearly (P ∝ N) down to ${ph.hz.toFixed(0)} Hz (${ph.kw} kW) at night!`;
     }
   }
 

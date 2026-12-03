@@ -19,22 +19,22 @@
 
 ### Verified Thumbnail (`1280×720`)
 - **File:** [`episodes/ep06_oxygen_tax_vfd/thumbnail_ep06_v1_1280x720.jpg`](thumbnail_ep06_v1_1280x720.jpg)
-- **Visual Hook:** Industrial blower with digital VFD meter feeding disc diffusers inside a cutaway aeration basin, red dashed escape arrows bursting out the top surface, golden lightning bolt, bold **`90% AIR WASTED!`**.
+- **Visual Hook:** Authentic Longtech-style tri-lobe Roots blower cutaway (tall vertical intake silencer, 3-lobe rotor cutaway, orange belt guard, horizontal discharge silencer) feeding fine-bubble disc diffusers inside an aeration basin, red dashed escape arrows bursting out the top surface, golden lightning bolt, bold **`90% AIR WASTED!`**.
 
 ---
 
-## 2. Full 8-Chapter Script & Visual Cue Sheet (~1,310 Words · ~8.5 min · `1920×1080 @ 60fps`)
+## 2. Full 8-Chapter Script & Visual Cue Sheet (~1,230 Words · ~8.0–9.2 min · `1920×1080 @ 60fps`)
 
-| # | Est. Time | Chapter | Simulator Scene & Mode | Key Process + Electrical Takeaway |
+| # | Est. Time | Chapter | Simulator Scene & Mode | Key Process + Mechanical + Electrical Takeaway |
 | :---: | :---: | :--- | :--- | :--- |
-| **1** | `00:00 – 01:02` | The 60% Power Bill | `sim` (`coarse`, `55%` load) | Blowers swallow `55–65%` of total plant electricity; `85–93%` of pumped O₂ escapes right out the surface |
+| **1** | `00:00 – 01:02` | The 60% Power Bill | `sim` (`coarse`, `55%` load) | Roots blowers swallow `55–65%` of total plant electricity; `85–93%` of pumped O₂ escapes right out the surface |
 | **2** | `01:02 – 02:02` | Two Brutal Bottlenecks | `sim` (`coarse`, `85%` load) | Air is `78%` inert N₂ + poor O₂ solubility + sewage surfactant **alpha (`α ≈ 0.55`)** cuts clean-water `SOTE 28% → FOTE ~15%` |
-| **3** | `02:02 – 03:10` | Coarse vs. Fine Bubbles | `sim` (`fine_fixed`, `85%`) | Shrinking bubbles `15 mm → 2 mm` EPDM doubles FOTE (`6.8% → 15.4%`) and slashes power `220 → 132 kW (-40%)` |
-| **4** | `03:10 – 04:08` | The 3 AM Over-Aeration Trap | `sim` (`fine_fixed`, `45%`) | Fixed `50 Hz` blowers spike DO to `3.7 mg/L` at 3 AM — wasting thousands while shearing bio-flocs |
-| **5** | `04:08 – 05:22` | The VFD Affinity Law | **`affinity_curve`** (24h Chart) | VFD + Optical DO drops speed `50 → 37 Hz` at night; `Power ∝ RPM³` saves `35–40%` more (12–18 mo payback!) |
-| **6** | `05:22 – 06:28` | Blower Tech & Mixing Floor | `sim` (`fine_vfd`, `55%`) | Hard VFD floor (`~30 Hz`) for 5m static head + minimum mixing (`0.6–1.0 m³/m²·h`); Roots lobes vs. magnetic-bearing turbo blowers |
-| **7** | `06:28 – 07:34` | Process + Piping + Electrical | **`design_checklist`** (`r1 → r4`) | Realistic `α` sizing, `10–15 m/s` stainless air headers, `N+1` VFD + optical DO PID, drop-leg isolation & air-bump access |
-| **8** | `07:34 – 08:25` | Interactive Web Lab | `sim` (`fine_vfd`) + EP #07 Teaser | Free VFD Aeration Lab CTA + teaser for EP #07 (*Why Every Wastewater Plant Is Designed Strictly Downhill*) |
+| **3** | `02:02 – 03:10` | Coarse vs. Fine Bubbles | `sim` (`fine_fixed`, `85%`) | Shrinking bubbles `15 mm → 2 mm` EPDM doubles FOTE (`6.8% → 15.4%`) and slashes power `220 → 132 kW (-40%)` at ANY plant scale |
+| **4** | `03:10 – 04:15` | Manual Valves & Roots Trap | `sim` (`fine_fixed`, `45%`) | Small plants use fixed-speed Roots + **manual branch/bypass valves** to save VFD CAPEX — **NEVER choke a Roots main discharge** without a bypass/PRV! |
+| **5** | `04:15 – 05:30` | When VFD Pays Back | **`affinity_curve`** (24h Chart) | Against constant 5 m water depth, Roots blower torque is constant (`P ∝ N` linear!) — VFD + optical DO saves `~25–30%` more & pays back in `1.5–2.5 yrs` on `≥5,000 m³/d` plants |
+| **6** | `05:30 – 06:35` | Blower Tech & Mixing Floor | `sim` (`fine_vfd`, `55%`) | Hard VFD floor (`~32 Hz`) for 5 m static head + minimum mixing (`0.6–1.0 m³/m²·h`); tri-lobe Roots packages vs. turbo blowers (`>10,000 m³/d`) |
+| **7** | `06:35 – 07:40` | Process + Piping + Electrical | **`design_checklist`** (`r1 → r4`) | Fine EPDM (`α=0.55`), brass safety PRV + check valve + silencers, right-sized VFD CAPEX, `10–15 m/s` stainless headers & drop-leg valves |
+| **8** | `07:40 – 08:30` | Interactive Web Lab | `sim` (`fine_vfd`) + EP #07 Teaser | Free Roots Blower & VFD Lab CTA + teaser for EP #07 (*Why Every Wastewater Plant Is Designed Strictly Downhill*) |
 
 ---
 
