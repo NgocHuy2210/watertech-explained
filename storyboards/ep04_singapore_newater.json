@@ -1,0 +1,244 @@
+{
+  "sim_file": "simulations/newater_multibarrier_lab.html",
+  "title": "How Singapore Turns Raw Sewage Into Ultra-Pure Drinking Water (Multi-Barrier NEWater Design · EP #04)",
+  "modes": {
+    "full_episode": {
+      "label": "EP #04 Flagship Documentary (~8.4 min · 8 Chapters · PUB NEWater Multi-Barrier · Kokoro-82M Ready)",
+      "warmup_frames": 60,
+      "chapters": [
+        {
+          "pill": "CHAPTER 1 · THE WATER PARADOX",
+          "sub": "CHAPTER 1 · ULTRA-PURE WATER FROM RAW MUNICIPAL SEWAGE",
+          "caption": "Singapore turns treated municipal sewage into water so pure that semiconductor wafer fabs prefer it over city tap water.",
+          "narration": "If you visit Singapore and tour a modern microchip fabrication plant, you will discover an astonishing engineering secret. The ultra-pure water rinsing billion-dollar silicon wafers—and supplementing the island's drinking water reservoirs—did not come from a mountain glacier or a pristine alpine river. Earlier that same day, it was flushed down toilets and kitchen drains across a dense tropical metropolis of six million people. How did a tiny island nation with zero natural aquifers turn raw municipal sewage into water that exceeds World Health Organization and U S E P A drinking water standards—meeting up to forty percent of its national water demand? The answer is not one magic filter. It is an interlocking multi-barrier process architecture called NEWater, engineered around three completely different separation physics working in series: microfiltration, high-pressure reverse osmosis, and ultraviolet advanced oxidation. Today, we will run live municipal wastewater through our interactive NEWater simulator, switch each barrier off one by one to see what breaks through, and uncover the surprising osmotic-pressure math explaining why recycling sewage costs one-third the electricity of desalinating seawater.",
+          "params": { "scene": "sim", "uf": true, "ro": true, "uv": true, "pressure": 12, "instant": true, "callout": null },
+          "cues": [
+            { "at": 0.0, "scene": "sim", "uf": true, "ro": true, "uv": true, "pressure": 12, "instant": true, "callout": null },
+            {
+              "at": 0.35,
+              "uf": true, "ro": true, "uv": true, "pressure": 12,
+              "caption": "3 independent barriers transform 12 NTU sewage into 0.05 NTU ultra-pure NEWater (< 20 mg/L TDS, 12-Log pathogen removal).",
+              "callout": {
+                "title": "SINGAPORE'S THIRD NATIONAL TAP",
+                "detail": "40%+ water demand · Cleaner than tap water for chip fabs!",
+                "color": "#10b981",
+                "align": "right"
+              }
+            },
+            {
+              "at": 0.78,
+              "callout": null,
+              "caption": "Why do engineers need 3 totally different barriers in series? Let's zoom down to the microscopic pore-size spectrum."
+            }
+          ]
+        },
+        {
+          "pill": "CHAPTER 2 · THE PORE SPECTRUM",
+          "sub": "CHAPTER 2 · WHY ONE SINGLE FILTER CAN NEVER CLEAN SEWAGE",
+          "caption": "Sewage pollutants span 6 orders of magnitude — from 50 μm grit down to 0.0001 μm dissolved salts & trace organics.",
+          "narration": "Before wastewater ever reaches a NEWater factory, a conventional municipal treatment plant has already removed ninety-five percent of organic waste using screens, grit chambers, and activated sludge biology. Yet that secondary effluent still looks slightly hazy—around twelve turbidity units—and carries five hundred twenty milligrams per liter of dissolved salts, stray bacteria, enteric viruses, and microscopic traces of pharmaceuticals. Look at our logarithmic size spectrum. A human hair is seventy microns wide. Sewage bacteria like E coli measure roughly one micron. Enteric viruses shrink down to zero point zero three microns—fifty times smaller than bacteria. And dissolved sodium ions, synthetic forever chemicals, and hormone molecules sit way down near zero point zero zero zero one microns. No single sieve can trap everything at once: a coarse filter lets viruses and salt sail straight through, while sending raw cloudy sewage directly into a molecular membrane clogs it solid in minutes. That is why process engineers design a strict staircase of progressively tighter barriers.",
+          "params": { "scene": "pore_scale", "highlight": "bacteria" },
+          "cues": [
+            { "at": 0.0, "scene": "pore_scale", "highlight": "sand" },
+            { "at": 0.28, "scene": "pore_scale", "highlight": "uf", "caption": "Barrier #1 (MF/UF at 0.04 μm) traps 100% of suspended solids and bacteria — but tiny viruses and salts slip right past." },
+            { "at": 0.58, "scene": "pore_scale", "highlight": "ro", "caption": "Barrier #2 (Reverse Osmosis at 0.0001 μm) blocks 99.5% of dissolved salts, PFAS, pharmaceuticals, and viruses!" },
+            { "at": 0.82, "scene": "pore_scale", "highlight": "uv", "caption": "Barrier #3 (254 nm UV-AOP) breaks molecular bonds of trace uncharged organics like NDMA as the final safety lock." }
+          ]
+        },
+        {
+          "pill": "CHAPTER 3 · BARRIER #1: MF / UF",
+          "sub": "CHAPTER 3 · HOLLOW-FIBER MEMBRANES PROTECT THE RO STAGE",
+          "caption": "Turn MF/UF OFF and watch suspended flocs immediately foul the spiral RO membrane — slashing recovery and spiking power!",
+          "narration": "Step back into our live flow train and examine Barrier Number One: microfiltration or ultrafiltration hollow-fiber modules. Inside those white cylindrical cartridges sit thousands of spaghetti-like polymer straws perforated with microscopic pores measuring just zero point zero two to zero point zero four microns. As treated sewage is drawn through the fiber walls, every amber suspended solid and every lime-green bacterium gets physically blocked on the outside, dropping turbidity from twelve down to zero point one two turbidity units. Every thirty minutes, automated backwash pulses and air scouring shake trapped solids off the fibers so they stay clean. Now watch what happens when we bypass Barrier Number One and send secondary effluent straight into the Reverse Osmosis vessel. Within minutes, biological flocs and colloids jam the paper-thin feed spacers inside the spiral R O elements. Water recovery crashes, differential pressure spikes, and pumping electricity surges. In real plant design, ultrafiltration is not just a filter—it is the indispensable bodyguard that keeps expensive Reverse Osmosis membranes alive for five to seven years.",
+          "params": { "scene": "sim", "uf": true, "ro": true, "uv": true, "pressure": 12, "callout": null },
+          "cues": [
+            { "at": 0.0, "scene": "sim", "uf": true, "ro": true, "uv": true, "pressure": 12, "callout": null },
+            {
+              "at": 0.44,
+              "uf": false, "ro": true, "uv": true, "pressure": 12,
+              "caption": "Bypass MF/UF and amber solids + green bacteria slam straight into the RO spiral spacers — triggering rapid membrane fouling!",
+              "callout": {
+                "title": "RO MEMBRANE FOULING ALERT",
+                "detail": "Recovery drops -18% & pump energy spikes without UF!",
+                "color": "#f59e0b",
+                "align": "right"
+              }
+            },
+            {
+              "at": 0.80,
+              "uf": true, "ro": true, "uv": true, "pressure": 12,
+              "callout": null,
+              "caption": "Restore MF/UF pre-filtration: turbidity drops to 0.12 NTU, protecting downstream RO membranes for 5–7 years of service."
+            }
+          ]
+        },
+        {
+          "pill": "CHAPTER 4 · BARRIER #2: REVERSE OSMOSIS",
+          "sub": "CHAPTER 4 · MOLECULAR REJECTION AT 10 TO 14 BAR",
+          "caption": "Switch RO OFF and watch red viruses & purple dissolved salts (520 mg/L TDS) sail straight through 0.04 μm ultrafiltration!",
+          "narration": "Now flip the experiment around: keep ultrafiltration running, and switch Barrier Number Two—Reverse Osmosis—completely off. The water exiting ultrafiltration looks crystal clear to the naked eye, yet look at our particle stream and telemetry cards. Red enteric viruses and purple dissolved salt ions sail effortlessly right through zero point zero four micron pores, leaving total dissolved solids stuck at five hundred twenty milligrams per liter. Now turn Reverse Osmosis back on at twelve bar of feed pressure. Unlike a strainer with open holes, a thin-film composite polyamide R O membrane has an effective separation scale near zero point zero zero zero one microns. Pure water molecules dissolve and diffuse through the dense polymer skin under hydraulic pressure, while ninety-nine point five percent of dissolved salts, heavy metals, pesticides, P F A S forever chemicals, and viruses are rejected into a concentrated brine stream. Instantly, dissolved solids plunge from five hundred twenty down below twenty milligrams per liter—producing water purer than bottled mineral water.",
+          "params": { "scene": "sim", "uf": true, "ro": false, "uv": true, "pressure": 12, "callout": null },
+          "cues": [
+            { "at": 0.0, "scene": "sim", "uf": true, "ro": false, "uv": true, "pressure": 12, "callout": null },
+            {
+              "at": 0.20,
+              "uf": true, "ro": false, "uv": true, "pressure": 12,
+              "caption": "With RO off, water looks clear — yet 520 mg/L of dissolved salts, PFAS, and viruses pass straight through MF/UF!",
+              "callout": {
+                "title": "DISSOLVED SOLIDS & VIRUS SLIP",
+                "detail": "MF/UF alone cannot block ions or <0.03 μm viruses!",
+                "color": "#ef4444",
+                "align": "right"
+              }
+            },
+            {
+              "at": 0.56,
+              "uf": true, "ro": true, "uv": true, "pressure": 12,
+              "caption": "Switch 12-bar Reverse Osmosis ON: TDS plunges from 520 to 14 mg/L while rejecting 99.5% of salts, PFAS & viruses!",
+              "callout": {
+                "title": "BARRIER #2 · 12-BAR RO ACTIVE",
+                "detail": "0.0001 μm molecular wall -> TDS drops to 14 mg/L!",
+                "color": "#10b981",
+                "align": "right"
+              }
+            }
+          ]
+        },
+        {
+          "pill": "CHAPTER 5 · BARRIER #3: UV-AOP",
+          "sub": "CHAPTER 5 · DESTROYING TRACE ORGANICS AT 254 NANOMETERS",
+          "caption": "Tiny uncharged molecules like NDMA can slip past RO — 254 nm UV-C + H₂O₂ destroys them and seals 12-Log pathogen safety.",
+          "narration": "If Reverse Osmosis already removes ninety-nine point five percent of dissolved salts and viruses, why do engineers add a glowing purple Barrier Number Three at the end of every NEWater plant? Look closely at the tiny pink particles slipping through the R O vessel. A handful of very small, electrically neutral organic compounds—especially a disinfection byproduct called N D M A—can partially diffuse across polyamide R O membranes. Even more importantly, real-world membrane modules contain thousands of rubber O-rings and glue seams that could someday develop a hairline leak. Barrier Number Three eliminates both risks in milliseconds. As R O permeate passes high-intensity two-hundred-fifty-four-nanometer ultraviolet-C lamps—often paired with hydrogen peroxide in advanced oxidation—intense photons scramble any surviving microbial D N A and generate hydroxyl radicals that shatter trace organic molecules straight into harmless water and carbon dioxide. Combined across all three independent barriers, total pathogen reduction reaches twelve log—meaning less than one virus in one trillion could ever survive.",
+          "params": { "scene": "sim", "uf": true, "ro": true, "uv": false, "pressure": 12, "callout": null },
+          "cues": [
+            { "at": 0.0, "scene": "sim", "uf": true, "ro": true, "uv": false, "pressure": 12, "callout": null },
+            {
+              "at": 0.25,
+              "uf": true, "ro": true, "uv": false, "pressure": 12,
+              "caption": "With UV off, tiny uncharged trace organics (NDMA) slip past RO — and any O-ring leak would have no downstream backup.",
+              "callout": {
+                "title": "TRACE ORGANIC SLIP (NDMA)",
+                "detail": "Small uncharged molecules require UV photolysis / AOP!",
+                "color": "#f59e0b",
+                "align": "right"
+              }
+            },
+            {
+              "at": 0.60,
+              "uf": true, "ro": true, "uv": true, "pressure": 12,
+              "caption": "254 nm UV-C + H₂O₂ shatters NDMA & locks in 12-Log total pathogen safety (1 in 1,000,000,000,000 survival).",
+              "callout": {
+                "title": "BARRIER #3 · 12-LOG SAFETY LOCK",
+                "detail": "254 nm UV-C + OH radicals -> Exceeds WHO & USEPA!",
+                "color": "#a78bfa",
+                "align": "right"
+              }
+            }
+          ]
+        },
+        {
+          "pill": "CHAPTER 6 · THE ENERGY SECRET",
+          "sub": "CHAPTER 6 · WHY RECYCLING SEWAGE BEATS DESALINATING SEAWATER 3 TO 1",
+          "caption": "Seawater (35,000 mg/L TDS) needs ~65 bar & 3.5 kWh/m³ — NEWater (500 mg/L TDS) runs at 12 bar & ~0.9 kWh/m³!",
+          "narration": "Here is the process and electrical engineering breakthrough that shocks most people when they compare Singapore's water taps. Singapore is an island surrounded by ocean—so why spend billions piping municipal sewage to NEWater factories instead of just desalinating seawater right off the beach? Look at the osmotic pressure math side by side. Ocean water carries thirty-five thousand milligrams per liter of dissolved salt—seventy times saltier than treated municipal wastewater. Because osmotic pressure rises linearly with salinity, seawater exerts roughly twenty-seven bar of natural back-pressure before a single drop of fresh water can cross an R O membrane. Seawater desalination plants must pump at fifty-five to sixty-eight bar, burning three to three point eight kilowatt-hours per cubic meter even with modern energy recovery turbines, while recovering less than half the feed water. Municipal wastewater enters at only five hundred milligrams per liter of salt. NEWater R O arrays operate effortlessly at ten to fourteen bar, consuming just zero point eight to one point one kilowatt-hours per cubic meter while recovering seventy-five to eighty-five percent of every drop. Recycling sewage is literally three times more energy-efficient than desalinating the sea.",
+          "params": { "scene": "energy_compare", "highlight": "desal" },
+          "cues": [
+            { "at": 0.0, "scene": "energy_compare", "highlight": "desal" },
+            { "at": 0.35, "scene": "energy_compare", "highlight": "desal", "caption": "Seawater (35,000 mg/L TDS) hits a 27-bar osmotic wall -> needs ~65 bar pumps & 3.0–3.8 kWh/m³ electricity!" },
+            { "at": 0.65, "scene": "energy_compare", "highlight": "newater", "caption": "Municipal reuse (500 mg/L TDS) runs at just 10–14 bar & 0.8–1.1 kWh/m³ with 75–85% recovery — 3× lower energy!" }
+          ]
+        },
+        {
+          "pill": "CHAPTER 7 · REAL-WORLD REUSE",
+          "sub": "CHAPTER 7 · SEMICONDUCTOR WAFER FABS, RESERVOIRS & BRINE DESIGN",
+          "caption": "Ultra-pure NEWater needs trace remineralization before drinking reservoirs — and goes straight to chip fabs & cooling towers.",
+          "narration": "Two practical engineering details finish the blueprint. First, because Reverse Osmosis strips almost all calcium and magnesium ions out of the water, pure R O permeate is actually slightly corrosive to municipal steel and concrete pipes—and tastes strangely flat. Before NEWater is blended into Singapore's drinking reservoirs for indirect potable reuse, engineers add controlled alkaline minerals to stabilize p H and protect distribution mains. Meanwhile, semiconductor wafer fabs, data-center chillers, and industrial boilers actually love that ultra-low conductivity—so dedicated purple pipelines deliver NEWater directly to high-tech factories, saving them millions in on-site deionization chemicals. Second, what happens to the fifteen to twenty-five percent rejected R O concentrate stream? In coastal cities like Singapore, low-salinity R O concentrate is safely blended and discharged offshore via deep marine outfalls—whereas inland reuse plants must carefully engineer brine evaporation ponds or zero-liquid-discharge crystallizers during early feasibility design.",
+          "params": { "scene": "sim", "uf": true, "ro": true, "uv": true, "pressure": 14, "callout": null },
+          "cues": [
+            { "at": 0.0, "scene": "sim", "uf": true, "ro": true, "uv": true, "pressure": 14, "callout": null },
+            {
+              "at": 0.32,
+              "uf": true, "ro": true, "uv": true, "pressure": 14,
+              "caption": "Direct industrial reuse: wafer fabs & cooling towers use low-TDS NEWater directly — potable reuse adds remineralization.",
+              "callout": {
+                "title": "DUAL-USE DISTRIBUTION",
+                "detail": "Chip fabs use ultra-low TDS; reservoirs blend & remineralize",
+                "color": "#38bdf8",
+                "align": "right"
+              }
+            },
+            {
+              "at": 0.68,
+              "uf": true, "ro": true, "uv": true, "pressure": 12,
+              "caption": "Design reality: coastal plants safely dilute 15–25% RO brine offshore; inland plants must design brine management early!",
+              "callout": {
+                "title": "BRINE CONCENTRATE DESIGN",
+                "detail": "15–25% RO reject needs outfall or inland brine strategy",
+                "color": "#f59e0b",
+                "align": "right"
+              }
+            }
+          ]
+        },
+        {
+          "pill": "CHAPTER 8 · INTERACTIVE LAB",
+          "sub": "CHAPTER 8 · TEST THE MULTI-BARRIER LAB & NEXT EPISODE PREVIEW",
+          "caption": "Toggle MF/UF, RO & UV-AOP in our free browser NEWater Lab — next episode: why concrete sewer pipes dissolve from the ceiling!",
+          "narration": "Singapore proved that water scarcity is not a geography problem—it is a process engineering problem. By stacking ultrafiltration, low-pressure reverse osmosis, and ultraviolet advanced oxidation into one closed loop, every drop of municipal sewage becomes a weather-proof, low-energy resource cleaner than rainwater. Want to test what happens when each barrier fails? Click the link in the description to launch our free Singapore NEWater Multi-Barrier Lab right in your browser—toggle ultrafiltration, reverse osmosis, and ultraviolet oxidation on and off, sweep feed pressure from six to eighteen bar, and watch turbidity, dissolved salts, and energy respond live. In our next episode, we crawl inside municipal gravity sewers to explain why concrete pipes rot from the ceiling down—and how egg-shaped hydraulics stop sulfuric acid corrosion. Subscribe to WaterTech Explained, and see you in the next blueprint.",
+          "params": { "scene": "sim", "uf": true, "ro": true, "uv": true, "pressure": 12, "callout": null },
+          "cues": [
+            { "at": 0.0, "scene": "sim", "uf": true, "ro": true, "uv": true, "pressure": 12 },
+            {
+              "at": 0.40,
+              "uf": true, "ro": true, "uv": true, "pressure": 12,
+              "callout": {
+                "title": "FREE INTERACTIVE WEB LAB",
+                "detail": "Test Singapore NEWater Lab in your browser — link below!",
+                "color": "#38bdf8",
+                "align": "right"
+              },
+              "caption": "Try the free NEWater Multi-Barrier Lab in the description — next episode: Why concrete sewers dissolve from the ceiling!"
+            }
+          ]
+        }
+      ]
+    },
+    "short_60s": {
+      "label": "EP #04 Derived Vertical Short (~48s · 9:16 60fps · Kokoro-82M)",
+      "warmup_frames": 45,
+      "chapters": [
+        {
+          "pill": "SEWAGE TO ULTRA-PURE!",
+          "sub": "HOW SINGAPORE RECYCLES 40% OF ITS WATER",
+          "caption": "Singapore turns raw sewage into water cleaner than city tap water — using 3× LESS electricity than desalinating seawater!",
+          "narration": "Singapore turns raw municipal sewage into drinking water so pure that microchip factories prefer it over tap water—and it uses three times less electricity than desalinating the ocean right next door. Here is the three-barrier trick.",
+          "params": { "scene": "sim", "uf": true, "ro": true, "uv": true, "pressure": 12, "instant": true, "callout": null },
+          "cues": [
+            { "at": 0.0, "scene": "sim", "uf": true, "ro": true, "uv": true, "pressure": 12, "instant": true }
+          ]
+        },
+        {
+          "pill": "3 INTERLOCKING BARRIERS",
+          "sub": "UF (0.04 μm) -> RO (0.0001 μm) -> UV-AOP (254 nm)",
+          "caption": "UF blocks bacteria, 12-bar RO rejects 99.5% of salts & viruses (TDS < 20 mg/L), and 254 nm UV destroys trace organics!",
+          "narration": "First, hollow-fiber ultrafiltration traps every solid and bacterium so downstream membranes never clog. Second, twelve-bar reverse osmosis blocks ninety-nine point five percent of viruses, forever chemicals, and dissolved salts. Finally, ultraviolet-C light shatters trace organics for twelve-log safety.",
+          "params": { "scene": "sim", "uf": true, "ro": true, "uv": true, "pressure": 12, "callout": null },
+          "cues": [
+            { "at": 0.0, "uf": true, "ro": false, "uv": true, "caption": "Without RO, dissolved salts (520 mg/L) and viruses slip right through 0.04 μm ultrafiltration!" },
+            { "at": 0.45, "uf": true, "ro": true, "uv": true, "caption": "Turn 12-bar RO + 254 nm UV-AOP ON: TDS drops to 14 mg/L with 12-Log pathogen removal!" }
+          ]
+        },
+        {
+          "pill": "3× LOWER ENERGY!",
+          "sub": "NEWATER (0.9 kWh/m³) VS. SEAWATER (3.5 kWh/m³)",
+          "caption": "Sewage is 70× less salty than seawater -> 12 bar instead of 65 bar! Tap Related Video & try the free Lab!",
+          "narration": "Because sewage is seventy times less salty than seawater, osmotic back-pressure is tiny—cutting pumping energy by two-thirds. Tap the linked full video and test our free NEWater Lab!",
+          "params": { "scene": "energy_compare", "highlight": "newater" },
+          "cues": [
+            { "at": 0.0, "scene": "energy_compare", "highlight": "newater" }
+          ]
+        }
+      ]
+    }
+  }
+}
