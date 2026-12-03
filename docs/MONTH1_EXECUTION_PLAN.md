@@ -72,7 +72,7 @@
 
 | ID | Day | Pillar | Deliverable | Platforms | Status |
 | :---: | :---: | :--- | :--- | :--- | :---: |
-| `W5-T1` | 08/01 (Fri) | `long_form` | EP #05 Flagship (Sprint B): Why Concrete Sewer Pipes Dissolve From the Inside (H₂S Crown Corrosion & Egg-Shaped Hydraulic Design) | youtube_long, github_pages | 🟡 `in_progress` |
+| `W5-T1` | 08/01 (Fri) | `long_form` | EP #05 Flagship (Sprint B): Why Concrete Sewer Pipes Dissolve From the Inside (H₂S Crown Corrosion & Egg-Shaped Hydraulic Design) | youtube_long, github_pages | 🟢 `qa_passed` |
 
 ### Week 6 (2027-01-11 -> 2027-01-20) — Sprint B Q1 Browse Vacuum #2: Ship EP #06 (10% Oxygen Tax & Blower VFD Design)
 *Ship EP #06 (18/01) showcasing Process + Electrical/VFD engineering design behind aeration energy bills.*
