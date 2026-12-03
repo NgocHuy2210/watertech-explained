@@ -149,33 +149,33 @@
           ]
         },
         {
-          "pill": "CHAPTER 7 · REAL-WORLD REUSE",
-          "sub": "CHAPTER 7 · SEMICONDUCTOR WAFER FABS, RESERVOIRS & BRINE DESIGN",
-          "caption": "Ultra-pure NEWater needs trace remineralization before drinking reservoirs — and goes straight to chip fabs & cooling towers.",
-          "narration": "Two practical engineering details finish the blueprint. First, because Reverse Osmosis strips almost all calcium and magnesium ions out of the water, pure R O permeate is actually slightly corrosive to municipal steel and concrete pipes—and tastes strangely flat. Before NEWater is blended into Singapore's drinking reservoirs for indirect potable reuse, engineers add controlled alkaline minerals to stabilize p H and protect distribution mains. Meanwhile, semiconductor wafer fabs, data-center chillers, and industrial boilers actually love that ultra-low conductivity—so dedicated purple pipelines deliver NEWater directly to high-tech factories, saving them millions in on-site deionization chemicals. Second, what happens to the fifteen to twenty-five percent rejected R O concentrate stream? In coastal cities like Singapore, low-salinity R O concentrate is safely blended and discharged offshore via deep marine outfalls—whereas inland reuse plants must carefully engineer brine evaporation ponds or zero-liquid-discharge crystallizers during early feasibility design.",
+          "pill": "CHAPTER 7 · REAL-WORLD LIMITS",
+          "sub": "CHAPTER 7 · WHY MOST CITIES DON'T DO THIS (CAPEX, OPEX & BRINE)",
+          "caption": "UF + RO + UV is too expensive for water-rich cities (usually tap-water/chip-fab scale) — justified mainly when seawater RO is the only alternative!",
+          "narration": "Now here is an honest reality check from practicing water-plant design engineers: why does not every city on earth bolt ultrafiltration, reverse osmosis, and ultraviolet oxidation onto its sewage plant? Because membrane replacement, chemical cleaning, high-pressure pumping, and brine disposal make this train dramatically more expensive than conventional river water treatment. In water-rich countries, you normally see R O plus U V only on small-scale household tap-water purifiers, pharmaceutical lines, or microchip factories—while municipal sewage plants stop at secondary biological treatment. Massive two-hundred-thousand-cubic-meter-per-day reuse factories only make economic sense in extreme water-scarce hubs like Singapore or arid Southern California, where zero fresh rivers remain and the only competing option is desalinating ocean water at triple the electricity bill. Even then, Singapore offsets the cost by selling ultra-pure NEWater directly to wafer fabs and data-center chillers, remineralizing only the fraction blended into drinking reservoirs, and discharging its low-salinity brine offshore.",
           "params": { "scene": "sim", "uf": true, "ro": true, "uv": true, "pressure": 14, "callout": null },
           "cues": [
             { "at": 0.0, "scene": "sim", "uf": true, "ro": true, "uv": true, "pressure": 14, "callout": null },
             {
-              "at": 0.32,
+              "at": 0.28,
               "uf": true, "ro": true, "uv": true, "pressure": 14,
-              "caption": "Direct industrial reuse: wafer fabs & cooling towers use low-TDS NEWater directly — potable reuse adds remineralization.",
+              "caption": "Reality check: high CAPEX/OPEX keeps UF+RO+UV to tap-water & chip-fab scale in water-rich regions — municipal sewage stops at secondary.",
               "callout": {
-                "title": "DUAL-USE DISTRIBUTION",
-                "detail": "Chip fabs use ultra-low TDS; reservoirs blend & remineralize",
-                "color": "#38bdf8",
-                "align": "right"
+                "title": "REAL-WORLD ECONOMIC BOUNDARY",
+                "detail": "Justified at mega-scale ONLY when freshwater runs out!",
+                "color": "#f59e0b",
+                "align": "center"
               }
             },
             {
               "at": 0.68,
               "uf": true, "ro": true, "uv": true, "pressure": 12,
-              "caption": "Design reality: coastal plants safely dilute 15–25% RO brine offshore; inland plants must design brine management early!",
+              "caption": "Singapore offsets CAPEX by selling ultra-pure water directly to wafer fabs, remineralizing reservoir blends & diluting 20% brine offshore.",
               "callout": {
-                "title": "BRINE CONCENTRATE DESIGN",
-                "detail": "15–25% RO reject needs outfall or inland brine strategy",
-                "color": "#f59e0b",
-                "align": "right"
+                "title": "WAFER FABS + BRINE STRATEGY",
+                "detail": "Chip fabs subsidize CAPEX; coastal outfall handles 20% reject",
+                "color": "#38bdf8",
+                "align": "center"
               }
             }
           ]
@@ -219,7 +219,7 @@
         },
         {
           "pill": "3 INTERLOCKING BARRIERS",
-          "sub": "UF (0.04 μm) -> RO (0.0001 μm) -> UV-AOP (254 nm)",
+          "sub": "UF (0.04 MICRON) -> RO (0.0001 MICRON) -> UV-AOP (254 NM)",
           "caption": "UF blocks bacteria, 12-bar RO rejects 99.5% of salts & viruses (TDS < 20 mg/L), and 254 nm UV destroys trace organics!",
           "narration": "First, hollow-fiber ultrafiltration traps every solid and bacterium so downstream membranes never clog. Second, twelve-bar reverse osmosis blocks ninety-nine point five percent of viruses, forever chemicals, and dissolved salts. Finally, ultraviolet-C light shatters trace organics for twelve-log safety.",
           "params": { "scene": "sim", "uf": true, "ro": true, "uv": true, "pressure": 12, "callout": null },

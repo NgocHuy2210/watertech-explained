@@ -160,7 +160,7 @@
   function step(dt) {
     state.tick++; state.time += dt;
     state.pressure += (state.targetPressure - state.pressure) * Math.min(1, dt * 5);
-    const ufX = 0.27, roX = 0.56, uvX = 0.80;
+    const ufX = 0.22, roX = 0.50, uvX = 0.78;
     for (const p of particles) {
       if (p.rejected) {
         p.y += dt * 0.55;
@@ -178,7 +178,7 @@
       if (state.uf && p.x >= ufX - 0.015 && p.x <= ufX + 0.02 && (p.type === "solid" || p.type === "bacteria")) {
         p.rejected = true; p.x = ufX - 0.015; continue;
       }
-      // Barrier 2: RO blocks viruses, dissolved salts, solids, bacteria (and 85% of trace)
+      // Barrier 2: RO blocks viruses, dissolved salts, solids, bacteria
       if (state.ro && p.x >= roX - 0.015 && p.x <= roX + 0.02 && (p.type === "virus" || p.type === "salt" || p.type === "solid" || p.type === "bacteria")) {
         p.rejected = true; p.x = roX - 0.015; continue;
       }
@@ -199,22 +199,22 @@
     if (!state.callout) return;
     const c = state.callout;
     const col = c.color || "#38bdf8";
-    const bw = Math.min(sceneW - 32, portrait ? 680 : 490);
-    const bh = portrait ? 102 : 82;
-    const bx = c.align === "left" ? padX + 20 : padX + sceneW - bw - 20;
-    const by = sceneTop + 16;
+    const bw = Math.min(sceneW - 36, portrait ? 640 : 520);
+    const bh = portrait ? 92 : 76;
+    const bx = padX + (sceneW - bw) / 2;
+    const by = sceneTop + (portrait ? 74 : 12);
     ctx.save();
-    ctx.fillStyle = "rgba(5, 16, 30, 0.94)";
+    ctx.fillStyle = "rgba(5, 16, 30, 0.95)";
     ctx.strokeStyle = col; ctx.lineWidth = 3;
     rrect(bx, by, bw, bh, 14); ctx.fill(); ctx.stroke();
     ctx.fillStyle = col;
-    ctx.fillRect(bx, by + 12, 6, bh - 24);
+    ctx.fillRect(bx, by + 10, 6, bh - 20);
     ctx.textAlign = "left";
-    ctx.font = `900 ${portrait ? 20 : 16}px Inter, sans-serif`;
-    ctx.fillText(c.title || "", bx + 20, by + (portrait ? 38 : 32));
+    ctx.font = `900 ${portrait ? 19 : 15.5}px Inter, sans-serif`;
+    ctx.fillText(c.title || "", bx + 20, by + (portrait ? 35 : 30));
     ctx.fillStyle = "#e2e8f0";
-    ctx.font = `700 ${portrait ? 18 : 14}px Inter, sans-serif`;
-    ctx.fillText(c.detail || "", bx + 20, by + (portrait ? 72 : 60));
+    ctx.font = `700 ${portrait ? 17 : 13.5}px Inter, sans-serif`;
+    ctx.fillText(c.detail || "", bx + 20, by + (portrait ? 66 : 56));
     ctx.restore();
   }
 
@@ -429,14 +429,15 @@
     ctx.save();
     rrect(padX, sceneTop, sceneW, sceneH, 18); ctx.clip();
 
-    // Water channel gradient transitioning from murky secondary effluent -> ultra-pure crystal cyan
-    const chanTop = sceneTop + sceneH * (state.callout ? 0.30 : 0.24);
-    const chanH = sceneH * (state.callout ? 0.49 : 0.54);
+    // Water channel geometry with dedicated non-overlapping Y-lanes:
+    // Lane 1 (top): Inlet & Outlet banners | Lane 2: 3 Barrier headers | Channel | Lane 3: Rejects + Legend
+    const chanTop = sceneTop + sceneH * (portrait ? (state.callout ? 0.34 : 0.27) : (state.callout ? 0.30 : 0.28));
+    const chanH = sceneH * (portrait ? (state.callout ? 0.44 : 0.50) : 0.48);
     const waterG = ctx.createLinearGradient(padX, 0, padX + sceneW, 0);
     waterG.addColorStop(0.00, "rgba(120, 82, 42, 0.65)");
-    waterG.addColorStop(0.27, state.uf ? "rgba(24, 90, 128, 0.55)" : "rgba(120, 82, 42, 0.55)");
-    waterG.addColorStop(0.56, state.ro ? "rgba(14, 145, 200, 0.50)" : "rgba(45, 95, 125, 0.50)");
-    waterG.addColorStop(0.80, state.uv && state.ro ? "rgba(56, 189, 248, 0.42)" : "rgba(30, 110, 155, 0.48)");
+    waterG.addColorStop(0.22, state.uf ? "rgba(24, 90, 128, 0.55)" : "rgba(120, 82, 42, 0.55)");
+    waterG.addColorStop(0.50, state.ro ? "rgba(14, 145, 200, 0.50)" : "rgba(45, 95, 125, 0.50)");
+    waterG.addColorStop(0.78, state.uv && state.ro ? "rgba(56, 189, 248, 0.42)" : "rgba(30, 110, 155, 0.48)");
     waterG.addColorStop(1.00, m.ok ? "rgba(125, 211, 252, 0.52)" : "rgba(75, 105, 130, 0.45)");
     ctx.fillStyle = waterG;
     ctx.fillRect(padX, chanTop, sceneW, chanH);
@@ -446,10 +447,25 @@
     ctx.fillRect(padX, chanTop - 10, sceneW, 10);
     ctx.fillRect(padX, chanTop + chanH, sceneW, 10);
 
-    // Stage X positions
-    const ufX = padX + sceneW * 0.27;
-    const roX = padX + sceneW * 0.56;
-    const uvX = padX + sceneW * 0.80;
+    // Lane 1: Inlet & Outlet Banners strictly in top header strip (NEVER collides with Barrier labels!)
+    const hdrY1 = sceneTop + (portrait ? 30 : 28);
+    const hdrY2 = sceneTop + (portrait ? 52 : 48);
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#fcd34d"; ctx.font = `900 ${portrait ? 16 : 14.5}px Inter, sans-serif`;
+    ctx.fillText("INLET · SECONDARY SEWAGE", padX + 20, hdrY1);
+    ctx.fillStyle = "#94a3b8"; ctx.font = `700 ${portrait ? 14 : 12.5}px Inter, sans-serif`;
+    ctx.fillText("12 NTU · 520 mg/L TDS", padX + 20, hdrY2);
+
+    ctx.textAlign = "right";
+    ctx.fillStyle = m.ok ? "#34d399" : "#f87171"; ctx.font = `900 ${portrait ? 16 : 14.5}px Inter, sans-serif`;
+    ctx.fillText(m.ok ? "OUTLET · ULTRA-PURE NEWATER" : "OUTLET · UNSAFE EFFLUENT!", padX + sceneW - 20, hdrY1);
+    ctx.fillStyle = "#94a3b8"; ctx.font = `700 ${portrait ? 14 : 12.5}px Inter, sans-serif`;
+    ctx.fillText(m.ok ? "0.05 NTU · Wafer-Fab & Reservoir" : "Barrier Compromised!", padX + sceneW - 20, hdrY2);
+
+    // Stage X positions (evenly spaced across 22% / 50% / 78%)
+    const ufX = padX + sceneW * 0.22;
+    const roX = padX + sceneW * 0.50;
+    const uvX = padX + sceneW * 0.78;
 
     // Draw Barrier #1: MF/UF Hollow-Fiber Module
     const bW = portrait ? 44 : 52;
@@ -480,7 +496,6 @@
     ctx.strokeStyle = state.ro ? (m.roFouling ? "#f59e0b" : "#10b981") : "#ef4444"; ctx.lineWidth = 3;
     rrect(roX - roW / 2, chanTop - 18, roW, chanH + 36, 12); ctx.fill(); ctx.stroke();
     if (state.ro) {
-      // Spiral wound cross-hatch lines
       ctx.strokeStyle = m.roFouling ? "rgba(251, 191, 36, 0.65)" : "rgba(110, 231, 183, 0.65)"; ctx.lineWidth = 2;
       for (let y = chanTop + 14; y < chanTop + chanH - 10; y += 16) {
         ctx.beginPath(); ctx.moveTo(roX - roW / 2 + 6, y); ctx.lineTo(roX + roW / 2 - 6, y + 8); ctx.stroke();
@@ -489,9 +504,9 @@
     ctx.textAlign = "center";
     ctx.fillStyle = state.ro ? (m.roFouling ? "#fbbf24" : "#34d399") : "#fca5a5";
     ctx.font = `900 ${portrait ? 16 : 15}px Inter, sans-serif`;
-    ctx.fillText(state.ro ? (m.roFouling ? "2. RO FOULING!" : `2. RO (${Math.round(state.pressure)} bar)`) : "2. RO BYPASSED!", roX, chanTop - 46);
+    ctx.fillText(state.ro ? (m.roFouling ? "2. RO FOULING!" : `2. RO (${Math.round(state.pressure)} bar)`) : "2. RO BYPASSED!", roX, chanTop - 44);
     ctx.fillStyle = "#94a3b8"; ctx.font = `700 ${portrait ? 13 : 12.5}px Inter, sans-serif`;
-    ctx.fillText("0.0001 μm · Rejects Salts/Viruses", roX, chanTop - 25);
+    ctx.fillText("0.0001 μm · Rejects Salts/Viruses", roX, chanTop - 24);
     ctx.fillStyle = "#cbd5e1";
     ctx.fillText(`Brine Reject (${Math.round(100 - m.recovery)}%) ↓`, roX, chanTop + chanH + 34);
     ctx.restore();
@@ -517,19 +532,6 @@
     ctx.fillText("254 nm + H₂O₂ Safety Lock", uvX, chanTop - 22);
     ctx.restore();
 
-    // Inlet & Outlet Labels
-    ctx.textAlign = "left";
-    ctx.fillStyle = "#fcd34d"; ctx.font = `900 ${portrait ? 15 : 14}px Inter, sans-serif`;
-    ctx.fillText("SECONDARY SEWAGE", padX + 18, chanTop - 42);
-    ctx.fillStyle = "#94a3b8"; ctx.font = `700 ${portrait ? 13 : 12}px Inter, sans-serif`;
-    ctx.fillText("12 NTU · 520 mg/L TDS", padX + 18, chanTop - 22);
-
-    ctx.textAlign = "right";
-    ctx.fillStyle = m.ok ? "#34d399" : "#f87171"; ctx.font = `900 ${portrait ? 15 : 14}px Inter, sans-serif`;
-    ctx.fillText(m.ok ? "ULTRA-PURE NEWATER" : "UNSAFE EFFLUENT!", padX + sceneW - 18, chanTop - 42);
-    ctx.fillStyle = "#94a3b8"; ctx.font = `700 ${portrait ? 13 : 12}px Inter, sans-serif`;
-    ctx.fillText(m.ok ? "0.05 NTU · Wafer-Fab & Reservoir" : "Barrier Compromised!", padX + sceneW - 18, chanTop - 22);
-
     // Draw Animated Particles
     const colMap = {
       solid: "#f59e0b",
@@ -546,8 +548,7 @@
       ctx.beginPath(); ctx.arc(px, py, p.r, 0, Math.PI * 2); ctx.fill();
     }
 
-    // Legend Strip at Bottom of Scene
-    const legY = sceneTop + sceneH - 22;
+    // Legend Strip at Bottom of Scene (2 neat rows of 3 in Portrait; 1 row of 6 in Landscape)
     const legend = [
       ["#f59e0b", "Suspended Solids (>5 μm)"],
       ["#84cc16", "Bacteria (~1 μm)"],
@@ -556,15 +557,31 @@
       ["#f472b6", "Trace Organics (NDMA)"],
       ["#7dd3fc", "Pure H₂O"]
     ];
-    const legStep = (sceneW - 40) / legend.length;
-    legend.forEach((lg, i) => {
-      const lx = padX + 24 + i * legStep;
-      ctx.fillStyle = lg[0];
-      ctx.beginPath(); ctx.arc(lx, legY - 4, 5, 0, Math.PI * 2); ctx.fill();
-      ctx.textAlign = "left";
-      ctx.fillStyle = "#cbd5e1"; ctx.font = `700 ${portrait ? 12 : 12.5}px Inter, sans-serif`;
-      ctx.fillText(lg[1], lx + 10, legY);
-    });
+    if (portrait) {
+      const cols = 3;
+      const colW = (sceneW - 44) / cols;
+      legend.forEach((lg, i) => {
+        const col = i % cols, row = Math.floor(i / cols);
+        const lx = padX + 26 + col * colW;
+        const ly = sceneTop + sceneH - (row === 0 ? 44 : 18);
+        ctx.fillStyle = lg[0];
+        ctx.beginPath(); ctx.arc(lx, ly - 4, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#cbd5e1"; ctx.font = `700 14px Inter, sans-serif`;
+        ctx.fillText(lg[1], lx + 11, ly);
+      });
+    } else {
+      const legY = sceneTop + sceneH - 22;
+      const legStep = (sceneW - 40) / legend.length;
+      legend.forEach((lg, i) => {
+        const lx = padX + 24 + i * legStep;
+        ctx.fillStyle = lg[0];
+        ctx.beginPath(); ctx.arc(lx, legY - 4, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#cbd5e1"; ctx.font = `700 12.5px Inter, sans-serif`;
+        ctx.fillText(lg[1], lx + 10, legY);
+      });
+    }
 
     drawCallout(padX, sceneTop, sceneW, portrait);
 

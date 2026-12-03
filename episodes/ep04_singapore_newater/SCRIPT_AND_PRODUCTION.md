@@ -35,7 +35,7 @@
 | **4** | `03:10 – 04:18` | Barrier #2: Reverse Osmosis | `sim` (`RO OFF → ON`, `12 bar`) | Without RO, `520 mg/L TDS`, PFAS & viruses pass UF; 12-bar thin-film RO (`0.0001 μm`) drops TDS to `<20 mg/L` (`99.5%` rejection) |
 | **5** | `04:18 – 05:26` | Barrier #3: UV-AOP | `sim` (`UV OFF → ON`, `254 nm`) | Tiny uncharged organics (NDMA) & potential O-ring leaks need `254 nm` UV-C + H₂O₂ hydroxyl radicals → **12-Log pathogen safety** |
 | **6** | `05:26 – 06:34` | The Energy Secret | **`energy_compare`** (`desal` vs `newater`) | Seawater (`35,000 mg/L TDS`, `27 bar` osmotic wall → `~65 bar`, `3.0–3.8 kWh/m³`) vs. NEWater (`500 mg/L TDS` → `10–14 bar`, `0.8–1.1 kWh/m³`, `75–85%` recovery) |
-| **7** | `06:34 – 07:38` | Real-World Reuse | `sim` (`14 bar → 12 bar`, Dual-Use & Brine) | Remineralization for drinking reservoirs vs. direct ultra-low TDS supply to wafer fabs; coastal outfall vs. inland brine management |
+| **7** | `06:34 – 07:38` | Real-World Limits & Scope | `sim` (`14 bar → 12 bar`, Economic Boundary) | Honest designer scope: too expensive for water-rich cities (usually household tap-water / pharma / chip-fab scale); justified at 200,000+ m³/d ONLY when zero freshwater remains vs. 3× costlier seawater RO! |
 | **8** | `07:38 – 08:25` | Interactive Web Lab | `sim` (CTA + EP #05 Sewer H₂S Teaser) | Free interactive NEWater Web Lab CTA + teaser for EP #05 (*Why Concrete Sewer Pipes Dissolve From the Ceiling*) |
 
 ---
