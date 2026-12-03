@@ -61,12 +61,12 @@ In this episode, we build a full-scale 1,000 m³ underground concrete tank in ou
 ⏱ CHAPTERS:
 00:00 The Submarine Paradox: How 480 Tons of Concrete Floats
 01:08 The Maintenance Trap (Safe for 10 Years, Destroyed in One Morning)
-02:16 Archimedes Uplift Math & ACI 350.4R Factor of Safety (FS >= 1.25)
-03:32 Fix #1: Extended 1.5 m Base Slab Toe & Submerged Soil Prism
-04:46 Fix #2: 16 Tension Anchor Piles for Tight Urban Excavation Sites
-05:56 Fix #3: Floor Hydrostatic Pressure-Relief Valves (PRVs) & Gravel Underdrain
-07:04 Construction Wellpoint Dewatering vs. Hydrostatic Wall Crush
-07:54 4-Option Anti-Flotation Design Checklist & Free Web Lab
+02:19 Archimedes Uplift Math & ACI 350.4R Factor of Safety (FS >= 1.25)
+03:41 Fix #1: Extended 1.5 m Base Slab Toe & Submerged Soil Prism
+04:58 Fix #2: Dual-Purpose Tension Anchor Piles & Geotechnical Investigation
+06:14 Fix #3: Floor Hydrostatic PRV Valves (Why Designers Avoid Them in Raw Sewage)
+07:29 Geotechnical Dewatering vs. Hydrostatic Wall Crush
+08:39 4-Option Anti-Flotation Design Checklist & Free Web Lab
 
 🛠️ ENGINEERING PROVENANCE:
 Scripted, calculated, and simulated by practicing water & environmental infrastructure design engineers using our custom open-source HTML5 physics engine (WaterTech Explained Web Lab). Narration uses studio neural speech synthesis for clear international English audio.
@@ -79,7 +79,7 @@ Scripted, calculated, and simulated by practicing water & environmental infrastr
 
 #CivilEngineering #StructuralEngineering #WastewaterEngineering #HydrostaticUplift #GeotechnicalEngineering #PracticalEngineering #WaterTechExplained
 ```
-*(Exact chapter timestamps will be auto-updated frame-for-frame from `ep03_underground_tank_buoyancy_full_episode_60fps_timing.json` after Cloud Render!)*
+*(Exact timestamps verified frame-for-frame from Cloud Render Run `#47015930446`: `09:53` / `593.8s`, `1920×1080 @ 60fps`, `62.0 MB`, `48 kHz` Kokoro-82M `am_michael`, **5/5 Broadcast QA PASS**!)*
 
 ### Pinned Comment:
 ```text
