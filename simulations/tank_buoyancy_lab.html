@@ -251,7 +251,7 @@
     const barAreaH = leftH - 196;
     const maxTons = 1500;
     const bars = [
-      { lbl: "DEAD LOAD (EMPTY)", tons: 565, col: "#10b981", note: "480t shell + 85t deck" },
+      { lbl: "DEAD LOAD (EMPTY)", tons: 565, col: "#10b981", note: "480t shell + 85t roof cover" },
       { lbl: "HYDROSTATIC UPLIFT", tons: 1041, col: "#ef4444", note: "Displaced groundwater" },
       { lbl: "ACI 350 TARGET (1.25×)", tons: 1301, col: "#38bdf8", note: "Min required hold-down" }
     ];
@@ -295,9 +295,9 @@
 
     const rows = [
       { key: "bare", name: "0. Unprotected Bare Tank", fs: "FS = 0.54", col: "#ef4444", capex: "Lowest", pros: "Safe ONLY while full (FS 1.41); floats & shears pipes on first drain" },
-      { key: "flange", name: "1. Extended 1.5 m Toe + Ballast Slab", fs: "FS = 1.31", col: "#10b981", capex: "$$ Medium", pros: "Recruits 555t submerged soil prism; zero moving parts; needs wider dig" },
-      { key: "piles", name: "2. 16 Tension Anchor Piles", fs: "FS = 1.31", col: "#a78bfa", capex: "$$$ High", pros: "Zero extra excavation footprint; ideal for tight urban basements & soft clay" },
-      { key: "prv", name: "3. Floor Hydrostatic PRV Valves", fs: "EQUALIZED", col: "#38bdf8", capex: "$ Low", pros: "Passive fail-safe floods empty tank to kill uplift; needs gravel underdrain & checks" }
+      { key: "flange", name: "1. Extended 1.5 m Toe + Ballast Slab", fs: "FS = 1.31", col: "#10b981", capex: "$$ Medium", pros: "Workhorse for small/mid tanks: +555t submerged soil; zero moving parts" },
+      { key: "piles", name: "2. 16 Tension Anchor Piles", fs: "FS = 1.31", col: "#a78bfa", capex: "$$$ High", pros: "Standard for large plants (10,000+ m³/d) & tight sites: compression full, tension empty" },
+      { key: "prv", name: "3. Floor Hydrostatic PRV Valves", fs: "EQUALIZED", col: "#38bdf8", capex: "$ Low", pros: "Mainly huge clarifiers/clearwells — usually avoided in raw sewage (fouling/leaks)" }
     ];
     const rowTop = rightTop + 62;
     const rowGap = 14;
@@ -749,14 +749,14 @@
       capSub.textContent = `BUOYANCY FAILURE · FS = ${phys.fs.toFixed(2)} < 1.00 (UPLIFT WINS!)`;
       capMain.textContent = `With ${Math.round(phys.totalUplift)} tons of groundwater uplift overpowering ${Math.round(phys.totalDown)} tons of dead weight, the empty tank literally pops out of the soil and shears buried pipes!`;
     } else if (phys.prvActive) {
-      capSub.textContent = "HYDROSTATIC PRESSURE-RELIEF VALVES (PRV) · EQUALIZED";
-      capMain.textContent = "Spring-loaded floor valves automatically open when groundwater exceeds internal level, flooding the empty basin to equalize pressure and save the concrete slab.";
+      capSub.textContent = "FLOOR HYDROSTATIC PRV · CLARIFIERS & CLEAN-WATER BASINS";
+      capMain.textContent = "Spring-loaded floor valves flood empty basins to equalize uplift — used mainly in oversized clarifiers or clean-water/stormwater tanks, and usually avoided in raw sewage tanks due to grit fouling and aquifer risk.";
     } else if (state.mode === "flange") {
       capSub.textContent = `EXTENDED BASE SLAB TOE · FS = ${phys.fs.toFixed(2)} (ACI 350 PASS)`;
-      capMain.textContent = "Projecting the base slab 1.5 m beyond the walls recruits 555 tons of submerged backfill soil above the flange — zero moving parts, permanent protection.";
+      capMain.textContent = "Projecting the base slab 1.5 m beyond the walls recruits 555 tons of submerged backfill soil above the flange — the go-to permanent solution for small-to-medium tanks.";
     } else if (state.mode === "piles") {
-      capSub.textContent = `TENSION ANCHOR PILES · FS = ${phys.fs.toFixed(2)} (URBAN SITE SOLUTION)`;
-      capMain.textContent = "When excavation width is too tight for wide outrigger slabs, 16 deep tension piles lock the tank base into firm lower strata via skin friction.";
+      capSub.textContent = `TENSION ANCHOR PILES · FS = ${phys.fs.toFixed(2)} (LARGE PLANTS & URBAN SITES)`;
+      capMain.textContent = "On large 10,000+ m³/day equalization/aeration basins or tight urban lots, deep piles carry full-tank weight in compression — then flip into tension via skin friction when drained empty!";
     } else {
       capSub.textContent = `STABLE CONDITION · FS = ${Math.min(9.99, phys.fs).toFixed(2)}`;
       capMain.textContent = "When the tank is full of wastewater (or groundwater is deep), downward weight exceeds buoyancy. The danger strikes ONLY when drained in wet ground!";

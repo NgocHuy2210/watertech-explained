@@ -39,7 +39,7 @@
           "pill": "CHAPTER 2 · THE MAINTENANCE TRAP",
           "sub": "CHAPTER 2 · SAFE FOR TEN YEARS, DESTROYED IN ONE MORNING",
           "caption": "When full of wastewater (900 tons), downward load reaches 1,465 tons (FS = 1.41) — hiding the buoyancy hazard until drain-down.",
-          "narration": "Here is what makes tank flotation so treacherous: an unprotected tank almost never fails during normal operation. Look at our twenty-by-ten-by-five-meter buried basin, with its base slab sitting five point five meters below grade. Even with groundwater high at minus zero point eight meters, the Factor of Safety reads a comfortable one point four one. Why? Because nine hundred tons of wastewater inside the basin combine with five hundred sixty-five tons of concrete shell and deck—pushing one thousand four hundred sixty-five tons downward against one thousand forty-one tons of upward buoyancy. Even in dry season when groundwater drops to minus four meters, an operator can drain the tank completely empty to replace air diffusers and still enjoy a safe Factor of Safety of one point seven zero. Everything looks rock solid for a decade—until a maintenance crew pumps the exact same tank dry after a heavy rainstorm. The internal water ballast vanishes in hours, and the buried vault turns into a submerged boat hull.",
+          "narration": "Here is what makes tank flotation so treacherous: an unprotected tank almost never fails during normal operation. Look at our twenty-by-ten-by-five-meter buried basin, with its base slab sitting five point five meters below grade. Even with groundwater high at minus zero point eight meters, the Factor of Safety reads a comfortable one point four one. Why? Because nine hundred tons of wastewater inside the basin combine with five hundred sixty-five tons of concrete shell and permanent roof cover—pushing one thousand four hundred sixty-five tons downward against one thousand forty-one tons of upward buoyancy. Even in dry season when groundwater drops to minus four meters, an operator can drain the tank completely empty to replace air diffusers and still enjoy a safe Factor of Safety of one point seven zero. Everything looks rock solid for a decade—until a maintenance crew pumps the exact same tank dry after a heavy rainstorm. The internal water ballast vanishes in hours, and the buried vault turns into a submerged boat hull.",
           "params": { "scene": "sim", "mode": "bare", "fill": 100, "gwDepth": 0.8, "instant": true, "callout": null },
           "cues": [
             { "at": 0.0, "scene": "sim", "mode": "bare", "fill": 100, "gwDepth": 0.8, "instant": true, "callout": null },
@@ -73,7 +73,7 @@
           "pill": "CHAPTER 3 · ARCHIMEDES MATH",
           "sub": "CHAPTER 3 · WHY A HOLLOW CONCRETE BOX ACTS LIKE A STEEL SHIP",
           "caption": "Steel is 7.8× denser than water yet aircraft carriers float — an empty concrete box displaces 1,041 m³ of groundwater (1,041 tons of lift).",
-          "narration": "Think of an aircraft carrier. Solid steel is nearly eight times denser than water, yet a hundred-thousand-ton carrier floats effortlessly because its hull is mostly empty air. Archimedes principle says any submerged structure feels an upward force equal to the weight of the fluid it displaces. Let us run the exact structural numbers under A C I three fifty point four R guidelines. Including outer walls, our buried footprint is two hundred twenty-one point five square meters. With groundwater at minus zero point eight meters and the floor at minus five point five, the box sits four point seven meters submerged—displacing one thousand forty-one cubic meters of water. At one metric ton per cubic meter, saturated ground pushes straight upward with one thousand forty-one tons of force against only five hundred sixty-five tons of empty concrete. That leaves four hundred seventy-six tons of net upward lift—enough to hoist three hundred cars into the sky. Because storm groundwater levels can spike higher than soil surveys predict, A C I three fifty requires a minimum empty Factor of Safety of one point two five—meaning at least one thousand three hundred one tons of reliable hold-down resistance.",
+          "narration": "Think of an aircraft carrier. Solid steel is nearly eight times denser than water, yet a hundred-thousand-ton carrier floats effortlessly because its hull is mostly empty air. Archimedes principle says any submerged structure feels an upward force equal to the weight of the fluid it displaces. Let us run the exact structural numbers under A C I three fifty point four R guidelines—where engineers conservatively ignore side-wall soil friction and never count removable pumps or water inside the tank. Including outer walls, our footprint is two hundred twenty-one point five square meters. With groundwater at minus zero point eight meters and the floor at minus five point five, the box sits four point seven meters submerged—displacing one thousand forty-one cubic meters of water. Saturated ground pushes straight upward with one thousand forty-one tons of force against only five hundred sixty-five tons of empty concrete, leaving four hundred seventy-six tons of net upward lift. Under A C I three fifty, engineers target a minimum empty Factor of Safety of one point two five—requiring at least one thousand three hundred one tons of reliable hold-down resistance.",
           "params": { "scene": "force_balance", "mode": "bare", "highlight": "bare" },
           "cues": [
             { "at": 0.0, "scene": "force_balance", "mode": "bare", "highlight": "bare" },
@@ -87,7 +87,7 @@
               "at": 0.78,
               "scene": "force_balance",
               "highlight": "flange",
-              "caption": "ACI 350.4R requires FS >= 1.25 empty (1,301+ tons hold-down). Let's test the 3 permanent design fixes engineers actually build."
+              "caption": "ACI 350.4R ignores wall friction & removable equipment, targeting FS >= 1.25 empty (1,301+ tons hold-down)."
             }
           ]
         },
@@ -95,7 +95,7 @@
           "pill": "CHAPTER 4 · FIX #1: EXTENDED TOE SLAB",
           "sub": "CHAPTER 4 · RECRUITING HUNDREDS OF TONS OF FREE BACKFILL SOIL",
           "caption": "Extending the base slab 1.5 m beyond the outer walls recruits 555 tons of submerged backfill soil — raising FS from 0.54 to 1.31.",
-          "narration": "Countermeasure number one is the workhorse of municipal water design: a thickened ballast slab with an extended perimeter toe flange. Instead of ending the base flush with the walls, structural engineers project a reinforced concrete lip one point five meters outward all around the tank. Once backfilled, the tank can no longer slip upward cleanly—it must physically lift the entire vertical column of soil resting on that one-hundred-four-square-meter shelf. Watch a critical geotechnical detail here. Because most of that backfill sits underwater, buoyancy lightens the soil grains too—cutting their effective downward unit weight from roughly one point nine five down to zero point nine five tons per cubic meter submerged. Even with that conservative effective-stress calculation, our one point five meter toe recruits five hundred fifty-five tons of free submerged soil weight plus two hundred forty-seven tons of concrete ballast. Total resistance hits one thousand three hundred sixty-seven tons—a rock-solid Factor of Safety of one point three one with zero moving parts. The only drawback is excavation width: you need three extra meters of pit clearance in both directions.",
+          "narration": "Countermeasure number one is the everyday workhorse for small-to-medium underground tanks: a thickened ballast slab with an extended perimeter toe flange. Instead of ending the base flush with the walls, structural engineers project a reinforced concrete lip one point five meters outward all around the tank. Once backfilled, the tank can no longer slip upward cleanly—it must physically lift the vertical column of soil resting on that one-hundred-four-square-meter shelf. Watch a critical geotechnical detail here. Because most of that backfill sits underwater, buoyancy lightens the soil grains too—cutting their effective downward unit weight from roughly one point nine five down to zero point nine five tons per cubic meter submerged. Even with that conservative effective-stress calculation, our one point five meter toe recruits five hundred fifty-five tons of free submerged soil weight plus two hundred forty-seven tons of concrete ballast. Total resistance hits one thousand three hundred sixty-seven tons—a rock-solid Factor of Safety of one point three one with zero moving parts. The only drawback is excavation width: you need three extra meters of pit clearance in both directions.",
           "params": { "scene": "sim", "mode": "flange", "fill": 0, "gwDepth": 0.8, "callout": null },
           "cues": [
             { "at": 0.0, "scene": "sim", "mode": "flange", "fill": 0, "gwDepth": 0.8, "callout": null },
@@ -129,9 +129,9 @@
         },
         {
           "pill": "CHAPTER 5 · FIX #2: TENSION PILES",
-          "sub": "CHAPTER 5 · ANCHORING URBAN TANKS WITH SKIN FRICTION",
-          "caption": "When property lines block wide toe slabs, 16 reinforced tension piles lock the base into deeper strata (800 tons pullout -> FS = 1.31).",
-          "narration": "What if your treatment plant sits beneath a coastal resort, an urban hospital basement, or an industrial lot boxed tight against neighboring foundations? Without extra room for a wide outrigger slab, structural engineers turn to countermeasure number two: tension anchor piles. Most people assume foundation piles only push downward to stop skyscrapers from sinking. Beneath a buoyant water tank, engineers flip that logic upside down. Before pouring the floor, crews drill or drive sixteen reinforced concrete piles deep into firm lower soil strata, tying full-length vertical steel rebar continuously into the base slab like giant tent stakes. When groundwater pushes upward on the empty vault, the piles go into tension and mobilize shaft skin friction along their entire buried length. At fifty metric tons of working pullout capacity each, sixteen anchor piles supply eight hundred tons of tie-down resistance—bringing total hold-down to one thousand three hundred sixty-five tons and locking our Factor of Safety at one point three one with zero extra excavation width. It costs more per cubic meter than a toe slab, so designers always weigh drilling costs against urban shoring space.",
+          "sub": "CHAPTER 5 · LARGE PLANTS (10,000+ m³/d) & TIGHT URBAN SITES",
+          "caption": "On massive 10,000+ m³/day equalization/aeration tanks or tight lots, foundation piles work in compression full & tension empty (FS = 1.31).",
+          "narration": "What happens when you scale up to a major ten-thousand-cubic-meter-per-day treatment plant—where equalization basins and biological aeration tanks hold huge volumes on soft soil—or an urban basement boxed right against property lines? On projects that big, a wide perimeter toe slab can no longer carry the structural loads alone. That is where engineers rely on countermeasure number two: dual-purpose tension anchor piles. Massive concrete basins already need driven or bored foundation piles to carry thousands of tons of loaded wastewater weight in compression without settling. Structural engineers simply detail full-length vertical tension rebar anchored continuously from each pile straight into the base mat. When the tank is full, those piles push down in compression; the moment a basin is drained empty for maintenance, the exact same piles flip into tension—mobilizing shaft skin friction like giant tent stakes. At fifty metric tons of working pullout capacity each, sixteen anchor piles supply eight hundred tons of tie-down resistance—locking our Factor of Safety at one point three one with zero extra excavation width.",
           "params": { "scene": "sim", "mode": "piles", "fill": 0, "gwDepth": 0.8, "callout": null },
           "cues": [
             { "at": 0.0, "scene": "sim", "mode": "piles", "fill": 0, "gwDepth": 0.8, "callout": null },
@@ -140,7 +140,7 @@
               "mode": "piles",
               "fill": 0,
               "gwDepth": 0.8,
-              "caption": "Tension piles flip foundation logic upside down: full-length rebar ties the tank floor to deep strata via shaft skin friction.",
+              "caption": "Dual-purpose piles on large plants (10,000+ m³/d): support full basins in compression, then flip into tension when drained!",
               "callout": {
                 "title": "16 TENSION ANCHOR PILES",
                 "detail": "16 piles × 50t pullout = +800t tie-down (FS = 1.31)",
@@ -153,16 +153,16 @@
               "mode": "piles",
               "fill": 0,
               "gwDepth": 0.8,
-              "caption": "Zero extra excavation width — the go-to solution beneath tight urban basements, coastal resorts, and high-rise footprints.",
+              "caption": "Zero extra excavation width — standard for massive municipal/industrial basins on soft soil and tight urban footprints.",
               "callout": null
             }
           ]
         },
         {
           "pill": "CHAPTER 6 · FIX #3: FLOOR PRV VALVES",
-          "sub": "CHAPTER 6 · SACRIFICING DRYNESS TO SAVE THE CONCRETE STRUCTURE",
-          "caption": "Spring-loaded floor hydrostatic pressure-relief valves automatically open to flood an empty basin — equalizing pressure to zero net uplift.",
-          "narration": "Countermeasure number three is the cleverest mechanical backup in hydraulic design: floor hydrostatic pressure-relief valves, or P R V flaps. On huge secondary clarifiers or stormwater basins where anchoring against a hundred-year flood would cost millions in concrete, engineers build a controlled surrender valve right into the slab. Beneath the floor sits a crushed-gravel underdrain blanket wrapped in geotextile fabric, feeding stainless-steel spring-loaded check valves cast through the concrete. During normal operation, wastewater weight inside the tank holds those valves sealed shut so raw sewage can never leak outward. But if an operator drains the basin during high groundwater, the instant external head exceeds internal level by zero point four meters, the floor valves crack open and flood the empty tank with clean groundwater. Maintenance gets delayed, yet water levels inside and outside equalize immediately—dropping net uplift nearly to zero and saving a multi-million-dollar concrete structure. One strict field rule: always schedule periodic valve inspections, because settled grit or corrosion can jam a neglected flap shut.",
+          "sub": "CHAPTER 6 · WHY DESIGNERS AVOID PRVs IN RAW SEWAGE TANKS",
+          "caption": "Floor hydrostatic PRVs equalize uplift automatically — used mainly in huge clarifiers or clean-water basins, rarely in raw sewage tanks.",
+          "narration": "Countermeasure number three is a clever mechanical backup you will see in textbooks and oversized municipal basins: floor hydrostatic pressure-relief valves, or P R V flaps. Beneath the base sits a crushed-gravel underdrain wrapped in geotextile fabric feeding spring-loaded check valves cast through the slab. If an empty basin faces dangerously high groundwater, external pressure cracks those valves open, flooding the floor with clean groundwater so water levels equalize and net uplift drops near zero. Now here is a critical reality check from practicing treatment-plant designers: on raw sewage equalization basins or biological aeration tanks, most design engineers deliberately avoid floor pressure-relief valves. Heavy grit and biological sludge can jam a flap valve, and strict environmental codes forbid any risk of raw wastewater leaking down into an aquifer. Instead, floor relief valves are reserved mainly for huge clean-water clearwells, stormwater detention basins, swimming pools, or oversized secondary clarifiers—and even there, they demand regular inspection.",
           "params": { "scene": "sim", "mode": "prv", "fill": 0, "gwDepth": 0.8, "callout": null },
           "cues": [
             { "at": 0.0, "scene": "sim", "mode": "prv", "fill": 0, "gwDepth": 0.8, "callout": null },
@@ -180,15 +180,15 @@
               }
             },
             {
-              "at": 0.74,
+              "at": 0.68,
               "mode": "prv",
               "fill": 0,
               "gwDepth": 0.8,
-              "caption": "Normal sewage head keeps check valves sealed tight — zero outward leakage, but valves need periodic grit inspection.",
+              "caption": "Design reality check: avoided in raw sewage/aeration tanks (grit fouling & aquifer risk) — reserved mainly for clean-water/storm basins.",
               "callout": {
-                "title": "DESIGN ENGINEER RULE",
-                "detail": "Always pair PRVs with geotextile gravel & maintenance access",
-                "color": "#38bdf8",
+                "title": "DESIGN ENGINEER CAVEAT",
+                "detail": "Rare in raw sewage — prefer Toe Slabs or Tension Piles!",
+                "color": "#f59e0b",
                 "align": "right"
               }
             }
@@ -218,13 +218,13 @@
           "pill": "CHAPTER 8 · DESIGN CHECKLIST",
           "sub": "CHAPTER 8 · INTERACTIVE BUOYANCY LAB & NEXT EPISODE PREVIEW",
           "caption": "Compare all 4 options in our free browser Buoyancy Lab — and always check empty-tank FS >= 1.25 before stamping drawings!",
-          "narration": "Compare all four options on our engineering matrix. A bare tank stays safe while full, then fails at Factor of Safety zero point five four on its first rainy drain-down. An extended one point five meter toe slab gives permanent, zero-maintenance protection whenever site width permits. Tension anchor piles lock tight urban footprints deep into firm strata with zero extra excavation width. And passive floor hydrostatic pressure-relief valves act as a cost-effective fail-safe against extreme hundred-year floods. Want to pop a four-hundred-eighty-ton tank yourself? Click the link in the description to launch our free Underground Tank Buoyancy Lab right in your browser—drag groundwater up, drain the tank to zero, and test every structural fix live. Next episode, we unpack how Singapore turns raw sewage into ultra-pure drinking water using multi-barrier membrane and ultraviolet oxidation design. Subscribe to WaterTech Explained, and see you in the next blueprint.",
+          "narration": "Compare all four options on our engineering matrix. A bare tank stays safe while full, then fails at Factor of Safety zero point five four on its first rainy drain-down. For small-to-medium basins with open excavation space, an extended one point five meter toe slab gives permanent, zero-maintenance hold-down. For large ten-thousand-cubic-meter-per-day plants or tight urban footprints, dual-purpose foundation piles handle full-tank compression and empty-tank tension simultaneously. And floor pressure-relief valves stay reserved mostly for oversized clean-water basins or stormwater vaults where fouling is not a hazard. Want to pop a four-hundred-eighty-ton tank yourself? Click the link in the description to launch our free Underground Tank Buoyancy Lab right in your browser—drag groundwater up, drain the tank to zero, and test every structural fix live. Next episode, we unpack how Singapore turns raw sewage into ultra-pure drinking water using multi-barrier membrane and ultraviolet oxidation design. Subscribe to WaterTech Explained, and see you in the next blueprint.",
           "params": { "scene": "force_balance", "highlight": "flange" },
           "cues": [
             { "at": 0.0, "scene": "force_balance", "highlight": "bare" },
-            { "at": 0.24, "scene": "force_balance", "highlight": "flange", "caption": "Wide site? Extended 1.5 m Toe + Ballast Slab (FS = 1.31) gives permanent, zero-maintenance protection." },
-            { "at": 0.42, "scene": "force_balance", "highlight": "piles", "caption": "Tight urban footprint? 16 Tension Anchor Piles (FS = 1.31) lock the slab deep without widening the pit." },
-            { "at": 0.58, "scene": "force_balance", "highlight": "prv", "caption": "Extreme flood risk? Floor Hydrostatic PRV Valves equalize pressure automatically as a fail-safe backup." },
+            { "at": 0.24, "scene": "force_balance", "highlight": "flange", "caption": "Small/mid tank with space? Extended 1.5 m Toe + Ballast Slab (FS = 1.31) gives permanent, zero-maintenance protection." },
+            { "at": 0.42, "scene": "force_balance", "highlight": "piles", "caption": "Large 10,000+ m³/d plant or tight urban lot? Dual-purpose Tension Piles carry full compression & empty uplift (FS = 1.31)." },
+            { "at": 0.58, "scene": "force_balance", "highlight": "prv", "caption": "Oversized clean-water or stormwater basin? Floor PRV Valves equalize pressure — avoid in raw sewage tanks." },
             {
               "at": 0.76,
               "scene": "sim",
