@@ -79,7 +79,7 @@
 
 | ID | Day | Pillar | Deliverable | Platforms | Status |
 | :---: | :---: | :--- | :--- | :--- | :---: |
-| `W6-T1` | 18/01 (Mon) | `long_form` | EP #06 Flagship (Sprint B): Why Wastewater Plants Waste 90% of the Air They Pump (The 10% Oxygen Tax & Blower VFD Design) | youtube_long, github_pages | ⬜ `planned` |
+| `W6-T1` | 18/01 (Mon) | `long_form` | EP #06 Flagship (Sprint B): Why Wastewater Plants Waste 90% of the Air They Pump (The 10% Oxygen Tax & Blower VFD Design) | youtube_long, github_pages | 🟡 `in_progress` |
 
 ### Week 7 (2027-01-21 -> 2027-01-31) — Sprint B Q1 Push #3: Ship EP #07 (Hydraulic Profile Blueprint) + Pre-Feb-2027 YPP Audit
 *Ship EP #07 (28/01) on gravity hydraulic profiles and complete the Jan 31 Pre-Feb-2027 YPP checkpoint audit.*

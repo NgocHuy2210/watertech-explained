@@ -1,0 +1,190 @@
+{
+  "sim_file": "simulations/aeration_vfd_lab.html",
+  "title": "Why Wastewater Plants Waste 90% of the Air They Pump (The 10% Oxygen Tax & VFD Blower Design · EP #06)",
+  "modes": {
+    "full_episode": {
+      "label": "EP #06 Flagship Documentary (~8.4 min · 8 Chapters · Process + Electrical VFD · Kokoro-82M Ready)",
+      "warmup_frames": 60,
+      "chapters": [
+        {
+          "pill": "CHAPTER 1 · THE 60% POWER BILL",
+          "sub": "CHAPTER 1 · WHY AIR BLOWERS EAT MORE ELECTRICITY THAN EVERY PUMP COMBINED",
+          "caption": "Across municipal wastewater plants worldwide, aeration blowers consume 55% to 65% of the entire plant's electric bill!",
+          "narration": "Walk into the electrical switchroom of a ten-thousand-cubic-meter-per-day wastewater treatment plant and glance at the main power meter. Most people assume the giant raw sewage pumps lifting millions of liters out of deep underground wet wells must be the biggest electricity hog on site. Not even close. At almost every biological treatment plant on earth, one single system swallows fifty-five to sixty-five percent of the entire facility's electric bill: the aeration blowers pushing air bubbles into the bottom of the biological tanks. Why on earth does bubbling air into water cost a small city twenty thousand dollars every single month? Because of an invisible thermodynamic toll process engineers call the Ten Percent Oxygen Tax. Even in a carefully designed five-meter-deep aeration tank, eighty-five to ninety-three percent of the oxygen your blowers spend megawatts compressing simply rises to the surface and escapes straight back into the sky without ever dissolving. Today, we will step inside our live Aeration and Variable Frequency Drive Lab, test coarse pipes versus fine-bubble membranes, and uncover how coupling Process and Electrical design cuts monthly blower bills by up to sixty-two percent.",
+          "params": { "scene": "sim", "mode": "coarse", "load": 55, "instant": true, "callout": null },
+          "cues": [
+            { "at": 0.0, "scene": "sim", "mode": "coarse", "load": 55, "instant": true, "callout": null },
+            {
+              "at": 0.35,
+              "mode": "coarse", "load": 55,
+              "caption": "With coarse-bubble pipes, 93% of pumped O₂ bursts straight out the surface — burning 220 kW ($19,000/mo) on a 10,000 m³/d plant!",
+              "callout": {
+                "title": "THE 10% OXYGEN TAX",
+                "detail": "85–93% of compressed O₂ escapes before dissolving!",
+                "color": "#ef4444",
+                "align": "center"
+              }
+            }
+          ]
+        },
+        {
+          "pill": "CHAPTER 2 · TWO BRUTAL BOTTLENECKS",
+          "sub": "CHAPTER 2 · 78% NITROGEN PENALTY + POOR OXYGEN SOLUBILITY",
+          "caption": "Atmospheric air is 78% useless nitrogen — and oxygen dissolves poorly in warm sewage, leaving only 7–15% Field Transfer Efficiency!",
+          "narration": "To understand why aeration is so wildly inefficient, look at two physical bottlenecks stacked back to back. First, atmospheric air is seventy-eight percent inert nitrogen gas and only twenty-one percent oxygen. That means before a single bubble even touches wastewater, nearly four-fifths of the electricity your blower spends compressing gas against five meters of water head is wasted pushing useless nitrogen bubbles that just float straight back out of the tank. Second, oxygen is stubbornly hydrophobic—it barely dissolves in water, maxing out near eight to nine milligrams per liter at room temperature. Worse still, soaps, oils, and suspended sludge in real sewage coat every rising bubble skin, creating what engineers call the alpha factor—typically zero point five zero to zero point six zero—which cuts real-world transfer efficiency nearly in half compared to clean tap-water factory tests. Add five meters of hydrostatic pressure at the tank floor plus pipe friction losses, and blowers work brutally hard for every single kilogram of dissolved oxygen.",
+          "params": { "scene": "sim", "mode": "coarse", "load": 85, "callout": null },
+          "cues": [
+            { "at": 0.0, "scene": "sim", "mode": "coarse", "load": 85, "callout": null },
+            {
+              "at": 0.35,
+              "mode": "coarse", "load": 85,
+              "caption": "78% of compressed air is inert N₂, and sewage surfactants (alpha ~0.55) slash real O₂ transfer nearly in half!",
+              "callout": {
+                "title": "REAL-WORLD ALPHA (α) PENALTY",
+                "detail": "Clean-water SOTE 28% drops to ~15% FOTE in real sewage!",
+                "color": "#f59e0b",
+                "align": "center"
+              }
+            }
+          ]
+        },
+        {
+          "pill": "CHAPTER 3 · COARSE VS. FINE BUBBLES",
+          "sub": "CHAPTER 3 · WHY SHRINKING BUBBLES FROM 15 mm TO 2 mm DOUBLES EFFICIENCY",
+          "caption": "Shrinking bubbles from 15 mm coarse pipes to 2 mm EPDM membranes multiplies surface area & slows rise speed — cutting power 40%!",
+          "narration": "Now watch the single biggest process-hardware upgrade in our simulator: switching from old perforated coarse-bubble steel pipes to modern fine-bubble E P D M membrane disc diffusers. Coarse-bubble headers release huge fifteen-millimeter air slugs that rocket to the water surface in just seconds with minimal contact area—delivering a dismal six point eight percent Field Oxygen Transfer Efficiency and forcing our ten-thousand-cubic-meter-per-day plant to burn two hundred twenty kilowatts nonstop. Switch to fine-bubble E P D M discs perforated with thousands of microscopic laser slits. Those discs release dense clouds of two-millimeter micro-bubbles. By pure geometry, dividing one giant bubble into hundreds of tiny bubbles multiplies the gas-to-water surface area dramatically AND slows the bubbles' upward terminal velocity so they spend far longer underwater transferring oxygen. Instantly, Field Oxygen Transfer Efficiency more than doubles to fifteen point four percent, and continuous blower demand plunges from two hundred twenty kilowatts down to one hundred thirty-two kilowatts—saving over seven thousand five hundred dollars every single month!",
+          "params": { "scene": "sim", "mode": "fine_fixed", "load": 85, "callout": null },
+          "cues": [
+            { "at": 0.0, "scene": "sim", "mode": "fine_fixed", "load": 85, "callout": null },
+            {
+              "at": 0.35,
+              "mode": "fine_fixed", "load": 85,
+              "caption": "2 mm EPDM micro-bubbles more than double FOTE (6.8% -> 15.4%) — slashing required blower power from 220 kW to 132 kW!",
+              "callout": {
+                "title": "FINE-BUBBLE EPDM UPGRADE",
+                "detail": "Power drops 220 -> 132 kW (-40% instantly!)",
+                "color": "#38bdf8",
+                "align": "center"
+              }
+            }
+          ]
+        },
+        {
+          "pill": "CHAPTER 4 · THE 3 AM OVER-AERATION TRAP",
+          "sub": "CHAPTER 4 · WHY FIXED-SPEED 50 HZ BLOWERS WASTE FORTUNES OVERNIGHT",
+          "caption": "At 3 AM, organic load drops to 45% — yet a fixed-speed 50 Hz blower keeps burning full 132 kW and spikes DO to 3.8 mg/L!",
+          "narration": "Even after upgrading to fine-bubble diffusers, millions of dollars still vanish every year inside plants equipped with fixed-speed fifty-hertz motors. Drag our plant load slider down to fifty-five percent to simulate three A M, when residents are asleep and incoming organic waste drops to half of evening peak. Look at the Dissolved Oxygen meter on our fixed-speed fine-bubble tank: because the blower keeps spinning at full fifty hertz, dissolved oxygen skyrockets past three point three milligrams per liter—way above the healthy two point zero target. Remember Henry's Law of gas transfer: the closer water gets to oxygen saturation, the slower new oxygen dissolves, so pushing D O from two up to four milligrams per liter burns huge electricity for almost zero extra treatment while shearing fragile biological flocs apart.",
+          "params": { "scene": "sim", "mode": "fine_fixed", "load": 45, "callout": null },
+          "cues": [
+            { "at": 0.0, "scene": "sim", "mode": "fine_fixed", "load": 45, "callout": null },
+            {
+              "at": 0.38,
+              "mode": "fine_fixed", "load": 45,
+              "caption": "At 3 AM (45% load), fixed 50 Hz blowers push DO to 3.7 mg/L — wasting thousands every night & shearing bio-flocs!",
+              "callout": {
+                "title": "3 AM FIXED-SPEED WASTE",
+                "detail": "DO spikes to 3.7 mg/L while burning full 132 kW!",
+                "color": "#f59e0b",
+                "align": "center"
+              }
+            }
+          ]
+        },
+        {
+          "pill": "CHAPTER 5 · THE VFD AFFINITY LAW",
+          "sub": "CHAPTER 5 · WHY SLOWING A BLOWER 20% CUTS DYNAMIC POWER NEARLY IN HALF",
+          "caption": "Switch on VFD + Optical DO Control: slowing from 50 Hz to 37 Hz during low load slashes shaft power via Affinity Law (P ∝ N³)!",
+          "narration": "Here is where electrical and automation design engineers become heroes of the plant operating budget: pairing Variable Frequency Drives—or V F D inverters—with continuous optical Dissolved Oxygen probes inside the aeration basin. Switch our simulator to Fine-Bubble plus V F D control at low nighttime load. Automatically, the P I D controller detects rising oxygen and dials motor frequency down from fifty hertz to thirty-seven hertz, locking Dissolved Oxygen cleanly at two point zero milligrams per liter. Now look at the twenty-four-hour curve on screen and appreciate the magic of the Fan Affinity Laws. Airflow drops roughly linearly with motor speed, yet dynamic shaft power scales with the CUBE of rotational speed—meaning trimming blower speed by just twenty percent cuts dynamic shaft power by nearly half! Even accounting for constant five-meter water-depth static back-pressure, real municipal V F D aeration retrofits save thirty-five to forty percent on top of fine-bubble savings, paying back the entire electrical cabinet investment in twelve to eighteen months.",
+          "params": { "scene": "affinity_curve" },
+          "cues": [
+            { "at": 0.0, "scene": "sim", "mode": "fine_vfd", "load": 45, "callout": null },
+            { "at": 0.35, "scene": "affinity_curve", "caption": "24-Hour Load Curve: VFD slows blowers overnight (50 -> 36 Hz), carving out the giant green shaded energy savings zone!" },
+            { "at": 0.72, "scene": "affinity_curve", "caption": "Fine EPDM + VFD + DO Control slashes monthly bills from $19,000 (Coarse) down to ~$7,100 — 12–18 month payback!" }
+          ]
+        },
+        {
+          "pill": "CHAPTER 6 · BLOWER TECH & LIMITS",
+          "sub": "CHAPTER 6 · ROOTS LOBES VS. TURBO BLOWERS & MINIMUM MIXING AIR",
+          "caption": "Never turn VFD frequency too low! Below minimum mixing airflow, heavy activated sludge settles onto the tank floor and turns septic.",
+          "narration": "Two hard-earned engineering boundaries separate real plant designers from naive sales brochures. First, you cannot turn a V F D blower down to ten hertz during a slow night. Besides overcoming the static five-meter water column pressure so sewage never floods backward through diffuser slits, diffused air also provides vital hydraulic mixing that keeps heavy activated sludge flocs suspended in the tank. If airflow drops below the minimum mixing threshold—typically around zero point six to one cubic meter of air per square meter of floor area per hour—sludge settles into dead corners and goes septic. Second, match the blower machine to plant scale: positive-displacement rotary-lobe Roots blowers remain rugged, affordable workhorses for small-to-medium plants, whereas large municipal facilities above ten thousand cubic meters per day increasingly specify high-speed magnetic-bearing or air-foil turbo blowers for peak wire-to-air efficiency.",
+          "params": { "scene": "sim", "mode": "fine_vfd", "load": 55, "callout": null },
+          "cues": [
+            { "at": 0.0, "scene": "sim", "mode": "fine_vfd", "load": 55, "callout": null },
+            {
+              "at": 0.38,
+              "mode": "fine_vfd", "load": 55,
+              "caption": "Hard VFD floor: keep minimum frequency (~30 Hz) to hold static water head & prevent heavy sludge from settling on the floor!",
+              "callout": {
+                "title": "MINIMUM MIXING FLOOR",
+                "detail": "Never drop VFD below static head & mixing velocity!",
+                "color": "#a78bfa",
+                "align": "center"
+              }
+            }
+          ]
+        },
+        {
+          "pill": "CHAPTER 7 · DESIGN CHECKLIST",
+          "sub": "CHAPTER 7 · PROCESS, PIPING & ELECTRICAL COORDINATION",
+          "caption": "Great aeration unites 3 disciplines: realistic alpha sizing, 10–15 m/s stainless air headers, and N+1 VFD + optical DO control.",
+          "narration": "Look at how Process, Mechanical, and Electrical design teams coordinate on our four-point aeration checklist. First, size total air demand using realistic sewage alpha and diffuser fouling factors—never clean-water catalog numbers alone. Second, size stainless-steel air headers for ten to fifteen meters per second so friction losses stay low and hot discharge air does not warp plastic drop pipes. Third, specify N plus one duty-standby V F D blowers controlled by low-maintenance optical Dissolved Oxygen probes with a hard minimum-mixing speed clamp. Fourth, build in drop-leg isolation valves, pressure gauges, and periodic air-bump flexing—because fouled E P D M membranes slowly raise discharge back-pressure and quietly eat back your V F D savings over five to seven years.",
+          "params": { "scene": "design_checklist", "highlight": "r1" },
+          "cues": [
+            { "at": 0.0, "scene": "design_checklist", "highlight": "r1" },
+            { "at": 0.28, "scene": "design_checklist", "highlight": "r2", "caption": "Mechanical Piping: hold stainless air header velocity at 10–15 m/s to minimize friction headloss." },
+            { "at": 0.56, "scene": "design_checklist", "highlight": "r3", "caption": "Electrical & SCADA: N+1 VFD blowers + optical DO PID loop targeting 2.0 mg/L save 35–40% electricity." },
+            { "at": 0.80, "scene": "design_checklist", "highlight": "r4", "caption": "O&M Access: design pressure gauges & drop-leg valves for periodic air-bump flexing and 5–7 year EPDM service." }
+          ]
+        },
+        {
+          "pill": "CHAPTER 8 · INTERACTIVE LAB",
+          "sub": "CHAPTER 8 · TEST THE VFD AERATION LAB & FINAL EPISODE PREVIEW",
+          "caption": "Sweep 24h plant load in our free VFD Aeration Lab — next episode: why every wastewater plant is designed strictly downhill!",
+          "narration": "You cannot repeal the Ten Percent Oxygen Tax—air will always be seventy-eight percent nitrogen and oxygen will always resist dissolving in warm wastewater. Yet by pairing fine-bubble E P D M membranes with V F D blowers and closed-loop Dissolved Oxygen control, design engineers turn a twenty-thousand-dollar-a-month energy drain into a lean, self-tuning machine. Want to test the power math yourself? Click the link in the description to launch our free V F D Blower Aeration Lab right in your browser—sweep diurnal load from three A M to evening peak and toggle Coarse, Fine Fixed, and Fine V F D modes to watch kilowatts and monthly bills plummet live. In our next episode, we reveal the signature blueprint every senior water engineer draws first: the Hydraulic Profile—showing why an entire treatment plant flows strictly downhill, and how a single ten-centimeter elevation mistake costs millions over thirty years. Subscribe to WaterTech Explained, and see you in the next blueprint.",
+          "params": { "scene": "sim", "mode": "fine_vfd", "load": 55, "callout": null },
+          "cues": [
+            { "at": 0.0, "scene": "sim", "mode": "fine_vfd", "load": 55 },
+            {
+              "at": 0.42,
+              "mode": "fine_vfd", "load": 55,
+              "callout": {
+                "title": "FREE INTERACTIVE WEB LAB",
+                "detail": "Try VFD Aeration Lab in your browser — link below!",
+                "color": "#38bdf8",
+                "align": "center"
+              },
+              "caption": "Try the free VFD Aeration Lab in the description — next episode: Why every wastewater plant is designed strictly downhill!"
+            }
+          ]
+        }
+      ]
+    },
+    "short_60s": {
+      "label": "EP #06 Derived Vertical Short (~46s · 9:16 60fps · Kokoro-82M)",
+      "warmup_frames": 45,
+      "chapters": [
+        {
+          "pill": "90% AIR WASTED!",
+          "sub": "THE 10% OXYGEN TAX EATING 60% OF PLANT ELECTRICITY",
+          "caption": "Wastewater blowers eat 60% of plant electricity — because 85% to 93% of pumped oxygen escapes right out the top!",
+          "narration": "Wastewater air blowers swallow sixty percent of a treatment plant's electric bill—because nearly ninety percent of the oxygen they compress simply escapes straight back into the sky! Here is how engineers cut that bill in half.",
+          "params": { "scene": "sim", "mode": "coarse", "load": 55, "instant": true, "callout": null },
+          "cues": [
+            { "at": 0.0, "scene": "sim", "mode": "coarse", "load": 55, "instant": true }
+          ]
+        },
+        {
+          "pill": "FINE EPDM + VFD MAGIC",
+          "sub": "2 MM BUBBLES + AFFINITY LAW (POWER ∝ RPM³)",
+          "caption": "Fine 2 mm EPDM bubbles double O₂ transfer (-40% kW), and VFD blowers slowing 20% at night slash dynamic power nearly in half!",
+          "narration": "First, swapping coarse pipes for two-millimeter fine-bubble E P D M discs doubles oxygen transfer and cuts power forty percent. Second, adding Variable Frequency Drives tied to Dissolved Oxygen sensors lets blowers slow down at night—cutting dynamic shaft power with the cube of speed!",
+          "params": { "scene": "sim", "mode": "fine_fixed", "load": 50, "callout": null },
+          "cues": [
+            { "at": 0.0, "mode": "fine_fixed", "load": 50, "caption": "Step 1: Fine 2 mm EPDM discs double O₂ transfer (220 -> 132 kW) — but fixed 50 Hz still wastes power at 3 AM!" },
+            { "at": 0.52, "mode": "fine_vfd", "load": 50, "caption": "Step 2: VFD drops to 38 Hz via DO sensor -> power plunges to 69 kW (-69% vs Coarse!) — watch the full episode!" }
+          ]
+        }
+      ]
+    }
+  }
+}
