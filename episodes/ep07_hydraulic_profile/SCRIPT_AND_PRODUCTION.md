@@ -23,43 +23,43 @@
 
 ---
 
-## 2. Full 8-Chapter Script & Visual Cue Sheet (~1,320 Words · ~9.5 min · `1920×1080 @ 60fps`)
+## 2. Full 8-Chapter Script & Visual Cue Sheet (~1,420 Words · ~9.5 min · `1920×1080 @ 60fps`)
 
 | # | Est. Time | Chapter | Simulator Scene & Mode | Key Civil / Hydraulic / Process Design Takeaway |
 | :---: | :---: | :--- | :--- | :--- |
-| **1** | `00:00 – 01:12` | The Giant Staircase | `sim` (`gravity_clean`, `1.0×`) | Lift raw sewage ONCE from `-4.50 m` → `+4.00 m` Headworks; gravity drives all 6 stages downhill (`ΔH = 2.80 m`) for 30 years |
-| **2** | `01:12 – 02:28` | Rule #1: Calculate Backwards | **`backwards_calc`** (`s1 → s5`) | Lock River 100-Yr Flood HWL (`+1.20 m`) FIRST → stack Outfall (`+0.40 m`) → UV/Flume (`+0.35 m`) → Clarifier V-Notch (`+0.65 m`) → Aero/Grit/Screens (`+1.40 m`) = `+4.00 m` |
-| **3** | `02:28 – 03:45` | Where Head Goes at `2.5×` Peak | `sim` (`gravity_clean`, `1.0× → 2.5×`) | Friction scales as `v²`; design for `50%` rag-blinded bar screens at 2 AM peak storm (`25,000 m³/d`) & keep `≥ 10 cm` free-fall drop below V-notch weirs |
-| **4** | `03:45 – 05:00` | The 15 cm Backwater Disaster | `sim` (`submerged_weir`, `2.3×`) | Under-designing by 15–50 cm lets monsoon river floods back up upstream → drowns Parshall flow meter → submerges clarifier weirs → sludge washout |
-| **5** | `05:00 – 06:22` | The Re-Pumping Floc-Shear Trap | `sim` (`double_pump`, `1.6×`) | Flat layout forcing an intermediate centrifugal pump between Aerotank & Clarifier burns `+65%` pump power (`+$540k`/30 yr) AND shreds biological flocs before settling! |
-| **6** | `06:22 – 07:30` | Civil & Geotechnical Balance | `sim` (`gravity_clean`, `1.2×`) | Three-way tug-of-war: lift head OPEX vs. deep shoring/excavation CAPEX vs. groundwater tank buoyancy (callback to EP #03!) |
-| **7** | `07:30 – 08:38` | 30-Year Blueprint Matrix | **`cost_matrix`** (`gravity → error → repump`) | `10,000 m³/d` plant comparison: `$780k` baseline gravity vs. `$1.48M` flood retrofit/fines vs. `$1.32M` re-pumping & floc shear |
-| **8** | `08:38 – 09:30` | Interactive Hydraulic Lab | `sim` (`gravity_clean ↔ submerged_weir`) | Free Hydraulic Profile Lab CTA + Season 1 Sprint B 7-Episode wrap-up & community engineering prompt |
+| **1** | `00:00 – 01:15` | The Hidden Water Staircase | `sim` (`gravity_clean`, `1.0×`) | Real plants pour ONE flat monolithic slab (`-4.70 m`) & uniform wall (`+0.00 m`); EQ lifts ONCE via FM header, then pipe inverts step water strictly downhill `10–15 cm/stage` (`-0.42 → -1.65 m`) |
+| **2** | `01:15 – 02:32` | Rule #1: Calculate Backwards | **`backwards_calc`** (`s1 → s5`) | Lock Outfall 100-Yr HWL (`-1.35 m`) FIRST → stack UV/Flume (`-1.00 m`) → Clarifier V-Notch (`-0.65 m`, `≥12 cm` air drop) → Aeration (`-0.50 m`) → Anoxic (`-0.38 m`, `38 cm` safe freeboard!) |
+| **3** | `02:32 – 03:50` | Where Head Goes at `2.5×` Peak | `sim` (`gravity_clean`, `1.0× → 2.5×`) | EQ absorbs diurnal surge; pipe & MBBR retention-screen losses scale as `v²`; V-notch weirs keep `≥12 cm` free-fall drop at `25,000 m³/d` |
+| **4** | `03:50 – 05:05` | The 15 cm Backwater Disaster | `sim` (`submerged_weir`, `2.3×`) | Flooded outfall propagates backwater upstream → drowns Parshall monitoring flume → submerges clarifier V-notch weirs → overtops `+0.00 m` coping wall |
+| **5** | `05:05 – 06:28` | The Re-Pumping Floc-Shear Trap | `sim` (`double_pump`, `1.6×`) | Never put a centrifugal pump between Aeration & Clarifier (shreds flocs + `+$540k`/30 yr OPEX); pumping is ONLY valid at EQ inlet or AFTER the clarifier (clean water → pressure filters!) |
+| **6** | `06:28 – 07:35` | Civil & Geotechnical Balance | `sim` (`gravity_clean`, `1.2×`) | Monolithic `-4.70 m` slab + anti-buoyancy toe flanges eliminates differential settlement & connects directly to EP #03 groundwater flotation |
+| **7** | `07:35 – 08:42` | 30-Year Blueprint Matrix | **`cost_matrix`** (`gravity → error → repump`) | `10,000 m³/d` plant comparison: `$740k` monolithic gravity vs. `$1.48M` flood retrofit/fines vs. `$1.28M` pre-clarifier re-pumping & floc shear |
+| **8** | `08:42 – 09:35` | Interactive CAD Hydraulic Lab | `sim` (`gravity_clean ↔ submerged_weir`) | Free CAD Hydraulic Profile Lab CTA + Season 1 Sprint B 7-Episode wrap-up |
 
 ---
 
 ## 3. Ready-to-Paste YouTube Description & Pinned Comment
 
 ```text
-Walk onto any municipal wastewater treatment plant and check the concrete water elevations: the entire plant is engineered like a giant concrete staircase stepping strictly downhill!
+Walk onto a modern wastewater treatment plant and every concrete wall looks perfectly level at +0.00 m — resting on one flat monolithic slab at -4.70 m. Yet look inside the water on an engineering CAD section, and you'll find a hidden hydraulic staircase stepping strictly downhill 10–15 cm per stage!
 
-In this Season 1 capstone episode, we step inside our interactive 60fps WWTP Hydraulic Profile Blueprint Lab to break down Rule #1 of hydraulic design (why engineers ALWAYS calculate elevations BACKWARDS from the 100-year river flood level), how 50% rag-blinded bar screens steal head at 2.5× storm peak, how a 15 cm error triggers upstream backwater flooding, and why putting a centrifugal pump between an aeration tank and secondary clarifier shreds biological flocs AND wastes $540,000 over 30 years.
+In this Season 1 capstone episode, we step inside our interactive 60fps CAD Hydraulic Profile Lab to reveal how real design engineers pour ONE unified monolithic concrete block while stepping pipe inverts and V-notch weirs strictly downhill — why you ALWAYS calculate water elevations BACKWARDS from the 100-year outfall flood level, how a 15 cm error triggers upstream backwater flooding, and why pumping AFTER a clarifier (to pressure filters) is fine while pumping BEFORE a clarifier shreds biological flocs and wastes $540,000 over 30 years.
 
-🧪 TEST THE FREE INTERACTIVE HYDRAULIC PROFILE LAB IN YOUR BROWSER (NO LOGIN):
-• WWTP Hydraulic Profile & Backwater Simulator (60fps HTML5):
+🧪 TEST THE FREE INTERACTIVE CAD HYDRAULIC PROFILE LAB IN YOUR BROWSER (NO LOGIN):
+• WWTP Hydraulic Profile CAD Section & Backwater Simulator (60fps HTML5):
   https://ngochuy2210.github.io/watertech-explained/simulations/hydraulic_profile_lab.html
 • Explore All 13 Free Interactive WaterTech Engineering Simulators:
   https://ngochuy2210.github.io/watertech-explained/
 
 ⏱ CHAPTERS:
-00:00 The Giant Concrete Staircase: Lift Once, Flow by Gravity for 30 Years
-01:12 Rule #1: Always Calculate Hydraulic Profiles BACKWARDS From River Flood
-02:28 Where Head Goes at 2.5× Storm Peak (50% Blinded Screens & V-Notch Weirs)
-03:45 The 15 cm Error: Backwater Flooding, Drowned Flumes & Sludge Washout
-05:00 The Re-Pumping Trap: Why Centrifugal Pumps Shred Biological Flocs
-06:22 Civil & Geotechnical Balance: Pump Head vs. Excavation & Buoyancy
-07:30 30-Year Lifecycle Cost Matrix (10,000 m³/day Plant Comparison)
-08:38 Try the Free Hydraulic Profile Lab & Season 1 Wrap-Up
+00:00 The Hidden Water Staircase: Flat Monolithic Slab (-4.70m), Downhill Water Levels
+01:15 Rule #1: Always Calculate Hydraulic Profiles BACKWARDS From Outfall Flood
+02:32 Where Head Goes at 2.5× Storm Peak (EQ Surge, Pipe Inverts & V-Notch Weirs)
+03:50 The 15 cm Error: Backwater Flooding, Drowned Flumes & Overtopping +0.00m Wall
+05:05 The Re-Pumping Trap: Never Pump Mixed Liquor Before the Clarifier!
+06:28 Civil & Geotechnical Balance: Monolithic Slab, Toe Flanges & Buoyancy
+07:35 30-Year Lifecycle Cost Matrix (10,000 m³/day Plant Comparison)
+08:42 Try the Free CAD Hydraulic Profile Lab & Season 1 Wrap-Up
 
 🛠️ ENGINEERING PROVENANCE:
 Scripted, calculated, and simulated by practicing water & environmental infrastructure design engineers using our custom open-source HTML5 physics engine (WaterTech Explained Web Lab). Narration uses studio neural speech synthesis for clear international English audio.
@@ -71,10 +71,10 @@ Scripted, calculated, and simulated by practicing water & environmental infrastr
 
 ### Pinned Comment:
 ```text
-🧪 Crank storm flow to 2.5× peak and watch a 15 cm river flood backwater wave drown the Parshall flume and clarifier weirs yourself (free browser Lab, no login):
+🧪 Crank storm flow to 2.5× peak inside our monolithic CAD section and watch a 15 cm outfall flood backwater wave drown the clarifier V-notch weir & overtop the +0.00m wall (free browser Lab, no login):
 https://ngochuy2210.github.io/watertech-explained/simulations/hydraulic_profile_lab.html
 
-Question for civil & water engineers: on flat coastal sites with a high water table, how high above finished grade do you typically set your aerotanks and clarifiers to balance excavation, buoyancy, and influent pump head?
+Question for civil & water design engineers: on compact monolithic plants, what minimum elevation drop (5 cm, 10 cm, or 15 cm) do you specify between consecutive biological compartments and across the clarifier V-notch weir?
 ```
 
 ---
