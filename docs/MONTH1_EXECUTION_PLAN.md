@@ -38,7 +38,7 @@
 | ID | Day | Pillar | Deliverable | Platforms | Status |
 | :---: | :---: | :--- | :--- | :--- | :---: |
 | `W2-T1` | 02/12 (Wed) | `short_staged` | Publish Staged Short #14 (Chlorine vs Ozone vs UV Disinfection) across 4 Video Platforms | youtube_shorts, instagram_reels, tiktok, facebook_reels | ✅ `published` |
-| `W2-T2` | 04/12 (Fri) | `short_textbook` | Textbook Short #01 (TB-01): Why Grit Chambers Spin at Exactly 0.3 m/s (Sink Sand, Float Organics) | youtube_shorts, instagram_reels, tiktok, facebook_reels | 🟢 `qa_passed` |
+| `W2-T2` | 04/12 (Fri) | `short_textbook` | Textbook Short #01 (TB-01): Why Grit Chambers Spin at Exactly 0.3 m/s (Sink Sand, Float Organics) | youtube_shorts, instagram_reels, tiktok, facebook_reels | ✅ `published` |
 | `W2-T3` | 06/12 (Sun) | `carousel` | Carousel #02 (TB-10): 'The 10% Oxygen Tax — Why Blowers Eat 60% of Wastewater Power Bills' | linkedin_pdf, instagram_carousel, facebook_vn | 🟢 `qa_passed` |
 | `W2-T4` | 08/12 (Tue) | `short_derived` | EP #01 Derived Short 1B: Why Underground Sewage Tanks NEVER Overflow Over the Top Wall (-3.0m Slots) | youtube_shorts, instagram_reels, tiktok, facebook_reels | 🟢 `qa_passed` |
 | `W2-T5` | 06/12 (Sun) | `kpi_gate` | EP #01 7-Day Gate 1 Audit (YouTube Studio CTR, AVD & Sub Conversion Check) | youtube_studio, ops_dashboard | 🟢 `qa_passed` |
