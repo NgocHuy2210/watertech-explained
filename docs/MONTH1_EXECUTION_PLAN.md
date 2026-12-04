@@ -86,7 +86,7 @@
 
 | ID | Day | Pillar | Deliverable | Platforms | Status |
 | :---: | :---: | :--- | :--- | :--- | :---: |
-| `W7-T1` | 28/01 (Thu) | `long_form` | EP #07 Flagship (Sprint B): Why Every Wastewater Plant Is Designed Strictly Downhill (Hydraulic Profile Blueprint) | youtube_long, github_pages | 🟡 `in_progress` |
+| `W7-T1` | 28/01 (Thu) | `long_form` | EP #07 Flagship (Sprint B): Why Every Wastewater Plant Is Designed Strictly Downhill (Hydraulic Profile Blueprint) | youtube_long, github_pages | 🟢 `qa_passed` |
 | `W7-T2` | 31/01 (Sun) | `kpi_gate` | Pre-Feb-2027 YPP Checkpoint & Sprint B 7-Episode Retention Audit | youtube_studio, ops_dashboard | ⬜ `planned` |
 
 ---
