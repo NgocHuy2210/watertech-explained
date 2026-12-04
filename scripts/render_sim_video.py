@@ -391,8 +391,8 @@ def render_video(
         flush=True,
     )
     return {
-        "title": sb["title"],
-        "mode_label": mode_cfg["label"],
+        "title": sb.get("title", mode),
+        "mode_label": mode_cfg.get("label", mode),
         "duration": final_dur,
         "size_mb": size_mb,
         "wall_sec": total_wall,

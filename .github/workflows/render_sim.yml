@@ -102,6 +102,7 @@ jobs:
             $EXTRA_ARGS
 
       - name: Upload rendered MP4, SRT & timing artifact (3-day retention)
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: sim-${{ inputs.sim_name }}-${{ inputs.mode }}-${{ inputs.fps }}fps
@@ -109,4 +110,5 @@ jobs:
             output/*.mp4
             output/*.srt
             output/*_timing.json
+          if-no-files-found: ignore
           retention-days: 3
