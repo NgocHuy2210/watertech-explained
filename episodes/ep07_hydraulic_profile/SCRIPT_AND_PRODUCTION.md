@@ -19,7 +19,7 @@
 
 ### Verified Thumbnail (`1280×720`)
 - **File:** [`episodes/ep07_hydraulic_profile/thumbnail_ep07_v1_1280x720.jpg`](thumbnail_ep07_v1_1280x720.jpg)
-- **Visual Hook:** Dramatic concrete plant cutaway stepping strictly downhill like giant turquoise terraces from elevated Headworks (`+4.0m`) down to the river (`+1.2m`) with glowing yellow dashed Hydraulic Grade Line arrow + bold **`BUILT DOWNHILL!`** headline.
+- **Visual Hook (v2 Monolithic CAD):** Dramatic monolithic reinforced concrete plant cutaway resting on one continuous flat `-4.70m` base slab with uniform `+0.00m` top wall — EQ submersible lift pump raising water over the divider wall, turquoise aerated basins, 30° conical-hopper clarifier with bridge scraper & V-notch waterfall, and glowing purple UV channel discharging to river — with water surfaces stepping downhill (`-0.42m → -0.62m → -0.78m → -1.08m`) along a glowing yellow dashed HGL arrow + bold **`BUILT DOWNHILL!`** headline.
 
 ---
 
