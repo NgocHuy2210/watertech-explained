@@ -1,0 +1,250 @@
+{
+  "title": "Stop Memorizing 8.34: The Visual Trick Behind Every Wastewater Exam Formula",
+  "pillar_archetype": "exam_intuition",
+  "thumbnail_style": "T1_whiteboard_shock",
+  "engine_version": "v4_multiscene",
+  "sources_backbone": [
+    "ABC / WEF Wastewater Operator Formula Sheet",
+    "Metcalf & Eddy 5th Ed (Mass Loading & Activated Sludge Kinetics)",
+    "Sacramento State Volume 1 & 2 Operator Manuals"
+  ],
+  "sim_file": "scenes/story_stage_v4.html",
+  "modes": {
+    "full_episode": {
+      "label": "EP #13 Full Episode (Engine v4 Multi-Scene · Exam Intuition)",
+      "warmup_frames": 45,
+      "chapters": [
+        {
+          "pill": "THE 8.34 SECRET",
+          "sub": "GRADE 1–4 OPERATOR MATH",
+          "scene_html": "scenes/story_stage_v4.html",
+          "lead_sec": 0.25,
+          "pause_after": 0.45,
+          "caption": "70% of wastewater operator exam math reduces to ONE physical picture: 1 gallon of water = 8.34 lbs.",
+          "params": {
+            "stage_mode": "exam_intuition",
+            "theme": "light",
+            "headline": "Stop Memorizing 8.34",
+            "subhead": "Why one gallon of water unlocks 70% of wastewater & water operator exams",
+            "equation": "lbs/day  =  Flow (MGD)  ×  Conc (mg/L)  ×  8.34",
+            "blocks": [
+              { "label": "1 GALLON", "big": "8.34 lbs", "sub": "Physical weight of water", "color": "#0ea5e9" },
+              { "label": "1 mg/L", "big": "1 / 1,000,000", "sub": "One part per million", "color": "#10b981" },
+              { "label": "1 MGD", "big": "1,000,000 gal", "sub": "Million cancels million!", "color": "#f59e0b" }
+            ],
+            "highlight_idx": 0,
+            "reveal_text": ""
+          },
+          "cues": [
+            { "at": 0.45, "highlight_idx": 1 },
+            { "at": 0.72, "highlight_idx": 2, "reveal_text": "ONE MENTAL MODEL = ZERO MEMORIZATION PANIC ON EXAM DAY!" }
+          ],
+          "narration": "Open any five-hundred-page wastewater operator study manual, and it hands you thirty terrifying formulas to memorize before your Grade One or Grade Two exam. No wonder math is the number-one reason smart operators fail by three points. Here is the secret nobody draws for you: roughly seventy percent of that entire formula sheet is literally one single physical picture. One gallon of water weighs eight point three four pounds. Once you actually see how that number cancels out a million gallons, you will never memorize the Pounds Formula again."
+        },
+        {
+          "pill": "POUNDS FORMULA & DAVIDSON PIE",
+          "sub": "MILLION CANCELS MILLION",
+          "scene_html": "simulations/exam_math_intuition_lab.html",
+          "lead_sec": 0.20,
+          "pause_after": 0.55,
+          "caption": "1 MGD (1,000,000 gal) cancels 1 mg/L (1 / 1,000,000) — leaving ONLY Flow × Conc × 8.34!",
+          "params": {
+            "view_mode": "pounds",
+            "flow_mgd": 2.0,
+            "conc_mgl": 5.0,
+            "purity_pct": 100,
+            "cancel_anim": 0.0,
+            "pie_focus": "lbs",
+            "instant": true
+          },
+          "cues": [
+            { "at": 0.24, "params": { "cancel_anim": 1.0 }, "caption": "Watch the two 1,000,000 factors slash each other out — zero magic constants!" },
+            { "at": 0.55, "params": { "pie_focus": "mgl" }, "caption": "Davidson Pie: cover what you want to find — divide top by bottom, or multiply across the bottom!" },
+            { "at": 0.80, "params": { "pie_focus": "lbs", "flow_mgd": 4.0, "conc_mgl": 5.0 }, "caption": "Global Metric Shortcut: kg/day = Flow (m³/d) × Conc (mg/L) ÷ 1,000 (1 m³ water = 1,000 kg)." }
+          ],
+          "narration": "Look at what happens when you write the units out honestly. One million gallons per day is one million gallons. And one milligram per liter is one part per million — one divided by one million. Multiply them together and those two ugly millions slash each other straight off the page! All that survives is Flow, Concentration, and eight point three four pounds per gallon. Now drop that into the Davidson Pie: pounds per day goes on top; MGD, milligrams per liter, and eight point three four sit on the bottom. Need pounds? Cover the top and multiply across the bottom. Need dosage in milligrams per liter? Cover it and divide the top by the rest of the bottom. And if you work in metric, it is even cleaner: cubic meters per day times milligrams per liter divided by one thousand gives kilograms per day."
+        },
+        {
+          "pill": "EXAM TRAP #1 · BLEACH STRENGTH",
+          "sub": "6-SECOND LIVE QUIZ",
+          "scene_html": "scenes/story_stage_v4.html",
+          "lead_sec": 0.20,
+          "pause_after": 0.55,
+          "caption": "Try solving this real Grade 1–2 exam trap in 6 seconds before the checkmark hits!",
+          "params": {
+            "stage_mode": "forensic_quiz",
+            "theme": "dark",
+            "question": "Flow = 2 MGD · Dose = 5 mg/L Cl₂ (83.4 lbs pure). Using 12.5% liquid bleach, how many lbs of liquid do you pump?",
+            "options": [
+              { "key": "A", "text": "10.4 lbs/day  (83.4 × 0.125)", "correct": false },
+              { "key": "B", "text": "83.4 lbs/day  (no adjustment needed)", "correct": false },
+              { "key": "C", "text": "667.2 lbs/day  (83.4 ÷ 0.125)", "correct": true },
+              { "key": "D", "text": "95.9 lbs/day  (83.4 + 12.5%)", "correct": false }
+            ],
+            "countdown_sec": 18,
+            "reveal_answer": false,
+            "explanation": "Liquid bleach is 87.5% water! You ALWAYS need MORE diluted liquid than pure chlorine — so DIVIDE by 0.125!"
+          },
+          "cues": [
+            { "at": 0.62, "reveal_answer": true, "caption": "NEVER multiply by purity! Diluted chemical = MORE pounds pumped → ALWAYS DIVIDE by decimal strength." }
+          ],
+          "narration": "Now watch the number-one trap that catches exam candidates every single month. You already solved two MGD times five milligrams per liter times eight point three four: eighty-three point four pounds of pure chlorine per day. Now the question adds one sneaky sentence: you are pumping twelve point five percent liquid sodium hypochlorite. Pause for a second — do you multiply by zero point one two five, or divide? Think physically: twelve point five percent bleach is almost ninety percent water! So you must pump way more liquid weight, not less. Divide eighty-three point four by zero point one two five, and you get six hundred sixty-seven point two pounds of bleach per day. Physical common sense catches an algebra slip instantly."
+        },
+        {
+          "pill": "THE TWO HYDRAULIC NUMBERS",
+          "sub": "7.48 GAL/FT³  &  2.31 FT/PSI",
+          "scene_html": "simulations/exam_math_intuition_lab.html",
+          "lead_sec": 0.20,
+          "pause_after": 0.50,
+          "caption": "1 cubic foot holds 7.48 gallons (DT = V/Q) — and every 2.31 feet of vertical water pushes 1 PSI!",
+          "params": {
+            "view_mode": "hydraulics",
+            "sludge_fill_pct": 0,
+            "head_ft": 23.1,
+            "instant": true
+          },
+          "cues": [
+            { "at": 0.32, "params": { "sludge_fill_pct": 35 }, "caption": "Real plant catch: 35% settled sludge in a chlorine contact basin cuts your 30-min detention time to 19.5 min!" },
+            { "at": 0.66, "params": { "head_ft": 57.75 }, "caption": "Watch the gauge: 57.75 ft of head ÷ 2.31 = exactly 25 PSI (metric: 10.2 m water ≈ 1 bar)." }
+          ],
+          "narration": "Next, throw away twenty hydraulic conversion tables and keep just two numbers in your head: seven point four eight, and two point three one. Imagine a one-foot glass cube. You can pour exactly seven point four eight one-gallon jugs into it. That turns any rectangular tank straight into gallons so Detention Time is simply Volume divided by Flow. And here is why that matters in real life, not just exams: if thirty-five percent of your chlorine contact tank fills up with settled sludge, your effective volume drops thirty-five percent — slashing a thirty-minute contact time down to nineteen point five minutes and triggering sudden fecal coliform failures! On the right, take that same one-foot cube of water: it weighs sixty-two point four pounds spread over one hundred forty-four square inches, which equals zero point four three three PSI per foot. Flip that fraction upside down, and every two point three one feet of water column pushes exactly one PSI onto a pump gauge."
+        },
+        {
+          "pill": "F/M & MCRT IN DISGUISE",
+          "sub": "THE POUNDS FORMULA TWICE",
+          "scene_html": "simulations/exam_math_intuition_lab.html",
+          "lead_sec": 0.20,
+          "pause_after": 0.50,
+          "caption": "F/M Ratio = (Pounds Formula for BOD Food) ÷ (Pounds Formula for MLVSS Microbes)!",
+          "params": {
+            "view_mode": "fm",
+            "flow_mgd": 2.0,
+            "influent_bod": 220,
+            "mlvss": 2500,
+            "tank_mg": 0.50,
+            "instant": true
+          },
+          "cues": [
+            { "at": 0.42, "params": { "influent_bod": 480, "mlvss": 1800 }, "caption": "High F/M (>0.50): too much food for too few young bugs → billowing white foam & cloudy effluent!" },
+            { "at": 0.72, "params": { "influent_bod": 120, "mlvss": 4200 }, "caption": "Low F/M (<0.12): old starving biomass → dark greasy foam & pinpoint floc!" }
+          ],
+          "narration": "Grade Two and Grade Three exams love throwing Food-to-Microorganism Ratio and Sludge Age at you as if they were brand-new monsters. Look at the seesaw: F over M is literally the Pounds Formula stacked on top of the Pounds Formula! Food entering the basin in pounds of BOD per day sits on the left. Microbes living inside the aerotank in pounds of volatile suspended solids sit on the right. Too much food for too few microbes tips the ratio above zero point five: young, hyperactive bacteria pump out billowing white foam. Starve an oversized biomass below zero point one two, and old sludge breaks apart into pinpoint floc. And Mean Cell Residence Time, or MCRT? Exact same trick: total pounds of microbes in the system divided by pounds wasted out per day."
+        },
+        {
+          "pill": "EXAM TRAP #2 & POCKET CHEAT SHEET",
+          "sub": "THE 4-NUMBER SYSTEM",
+          "scene_html": "scenes/story_stage_v4.html",
+          "lead_sec": 0.20,
+          "pause_after": 1.10,
+          "caption": "4 numbers unlock almost every wastewater exam: 8.34 · 7.48 · 2.31 · 1,440 minutes/day!",
+          "params": {
+            "stage_mode": "forensic_quiz",
+            "theme": "dark",
+            "question": "FINAL TRAP: Pump runs at 350 gpm (NOT MGD!) dosing 10 mg/L. What is your FIRST conversion step?",
+            "options": [
+              { "key": "A", "text": "Plug 350 directly into Flow × Conc × 8.34", "correct": false },
+              { "key": "B", "text": "Multiply 350 × 1,440 min/day ÷ 1,000,000 → 0.504 MGD", "correct": true },
+              { "key": "C", "text": "Divide 350 by 7.48 to get MGD", "correct": false },
+              { "key": "D", "text": "Multiply 350 × 2.31", "correct": false }
+            ],
+            "countdown_sec": 15,
+            "reveal_answer": false,
+            "explanation": "1,440 minutes in a day! Always convert gpm → MGD FIRST (350 × 1,440 ÷ 1,000,000 = 0.504 MGD), then run the Pounds Formula."
+          },
+          "cues": [
+            { "at": 0.52, "reveal_answer": true, "caption": "350 gpm × 1,440 min/day = 504,000 gpd = 0.504 MGD → 42.0 lbs/day!" },
+            {
+              "at": 0.78,
+              "params": {
+                "stage_mode": "exam_intuition",
+                "theme": "light",
+                "headline": "Your 4-Number Exam Pocket Sheet",
+                "subhead": "Practice all 3 visual calculators live for free in our browser lab (link in description)",
+                "equation": "8.34 lb/gal   ·   7.48 gal/ft³   ·   2.31 ft/PSI   ·   1,440 min/day",
+                "blocks": [
+                  { "label": "MASS LOADING", "big": "8.34", "sub": "MGD × mg/L × 8.34 (÷ purity!)", "color": "#0ea5e9" },
+                  { "label": "TANKS & PUMPS", "big": "7.48 & 2.31", "sub": "Volume to gal · Head to PSI", "color": "#10b981" },
+                  { "label": "UNIT SHIELD", "big": "1,440", "sub": "Always convert gpm → MGD first", "color": "#f59e0b" }
+                ],
+                "highlight_idx": 0,
+                "reveal_text": "FREE INTERACTIVE LAB: ngochuy2210.github.io/watertech-explained/simulations/exam_math_intuition_lab.html"
+              },
+              "caption": "Try the free Exam Math Visual Intuition Lab in the description — which exam formula trips you up most?"
+            }
+          ],
+          "narration": "One final sneaky exam trap before you go: the problem hands you three hundred fifty gallons per minute instead of MGD, and dares you to plug it straight into the Pounds Formula. Catch it immediately! There are one thousand four hundred forty minutes in a day. Multiply three hundred fifty times one thousand four hundred forty, divide by one million, and you get zero point five zero four MGD — now run eight point three four cleanly. That is your entire four-number pocket system: eight point three four for mass, seven point four eight for tank volume, two point three one for pump pressure, and one thousand four hundred forty for time. Practice all three interactive visual calculators free in our browser lab linked below, and tell me in the comments which operator exam question you want visualized next."
+        }
+      ]
+    },
+    "short_60s": {
+      "label": "EP #13 Vertical Short v2 (Engine v4 · Why 8.34 Works)",
+      "warmup_frames": 30,
+      "chapters": [
+        {
+          "pill": "STOP MEMORIZING 8.34",
+          "sub": "WASTEWATER EXAM HACK",
+          "scene_html": "scenes/story_stage_v4.html",
+          "lead_sec": 0.15,
+          "pause_after": 0.30,
+          "caption": "Why does 8.34 unlock 70% of wastewater operator exam math?",
+          "params": {
+            "stage_mode": "exam_intuition",
+            "theme": "light",
+            "headline": "Stop Memorizing 8.34",
+            "subhead": "One physical picture unlocks 70% of wastewater math exams",
+            "equation": "lbs/day = MGD × mg/L × 8.34",
+            "blocks": [
+              { "label": "1 GALLON", "big": "8.34 lbs", "sub": "Weight of 1 gallon of water", "color": "#0ea5e9" },
+              { "label": "1 mg/L", "big": "1 / 1,000,000", "sub": "One part per million", "color": "#10b981" },
+              { "label": "1 MGD", "big": "1,000,000 gal", "sub": "Cancels the million!", "color": "#f59e0b" }
+            ],
+            "highlight_idx": 2,
+            "reveal_text": "MILLIONS CANCEL OUT → ONLY 8.34 SURVIVES!"
+          },
+          "narration": "Stop memorizing the wastewater Pounds Formula blindly. One gallon of water weighs eight point three four pounds. When you multiply one million gallons by one part per million, those two millions cancel right off the page!"
+        },
+        {
+          "pill": "THE #1 BLEACH EXAM TRAP",
+          "sub": "12.5% STRENGTH CATCH",
+          "scene_html": "simulations/exam_math_intuition_lab.html",
+          "lead_sec": 0.15,
+          "pause_after": 0.35,
+          "caption": "12.5% bleach is 87.5% water — ALWAYS DIVIDE by 0.125 (never multiply!)",
+          "params": {
+            "view_mode": "pounds",
+            "flow_mgd": 2.0,
+            "conc_mgl": 5.0,
+            "purity_pct": 12.5,
+            "cancel_anim": 1.0,
+            "pie_focus": "lbs",
+            "instant": true
+          },
+          "narration": "Now beat the number-one exam trap: if you need eighty-three point four pounds of chlorine using twelve point five percent liquid bleach, never multiply! Diluted bleach is mostly water, so divide by zero point one two five — six hundred sixty-seven pounds of liquid."
+        },
+        {
+          "pill": "4 NUMBERS = PASS",
+          "sub": "FREE INTERACTIVE LAB",
+          "scene_html": "scenes/story_stage_v4.html",
+          "lead_sec": 0.15,
+          "pause_after": 0.60,
+          "caption": "Remember 8.34 · 7.48 · 2.31 · 1,440 — try our free Exam Math Lab!",
+          "params": {
+            "stage_mode": "exam_intuition",
+            "theme": "light",
+            "headline": "4 Numbers Unlock The Exam",
+            "subhead": "Try all 3 interactive calculators free in our browser lab",
+            "equation": "8.34 · 7.48 · 2.31 · 1,440",
+            "blocks": [
+              { "label": "MASS LOADING", "big": "8.34 lb/gal", "sub": "Pounds, F/M & MCRT", "color": "#0ea5e9" },
+              { "label": "TANK & PUMP", "big": "7.48 & 2.31", "sub": "gal/ft³ · ft per PSI", "color": "#10b981" },
+              { "label": "TIME SHIELD", "big": "1,440 min/d", "sub": "Convert gpm → MGD first!", "color": "#f59e0b" }
+            ],
+            "highlight_idx": 0,
+            "reveal_text": "FREE LAB LINK IN DESCRIPTION!"
+          },
+          "narration": "Keep four numbers: eight point three four, seven point four eight, two point three one, and one thousand four hundred forty. Try our free visual math lab in the link below!"
+        }
+      ]
+    }
+  }
+}
