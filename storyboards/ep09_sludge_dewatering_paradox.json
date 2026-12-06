@@ -1,0 +1,301 @@
+{
+  "sim_file": "simulations/sludge_dewatering_lab.html",
+  "title": "EP #09 — The 99% to 80% Sludge Paradox: Why Removing 19% Water Cuts Volume by 20× (Polymer & Belt Filter Press)",
+  "modes": {
+    "full_episode": {
+      "label": "EP #09 Season 2 (~9.4 min · 8 Chapters · Sludge Dewatering Paradox & Belt Press CAD · Kokoro-82M)",
+      "warmup_frames": 60,
+      "chapters": [
+        {
+          "id": "ch1_hook_paradox",
+          "pill": "CHAPTER 1 · THE 99% → 80% PARADOX",
+          "sub": "CHAPTER 1 · HOW REMOVING JUST 19% MOISTURE SHRINKS SLUDGE VOLUME BY 20×!",
+          "caption": "Going from 99% water (1% solids) to 80% water (20% solids) does NOT cut volume by 19% — it cuts 100 m³ down to 5 m³ (20× smaller)!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "optimal_belt",
+            "cakeDs": 20,
+            "polymer": 5.0,
+            "instant": true,
+            "highlight": "cake",
+            "callout": "99% WATER (100 m³) → 80% WATER (5 m³) = 20× SMALLER!"
+          },
+          "cues": [
+            {
+              "at": 0.44,
+              "highlight": "shear",
+              "callout": "SAME 1 TON OF DRY SOLIDS — 20 TANKER TRUCKS SHRINK TO 1 DUMP TRUCK!"
+            },
+            {
+              "at": 0.78,
+              "highlight": "cake",
+              "callout": "95% OF ALL WATER STRIPPED OUT BEFORE THE CAKE EVER LEAVES THE GATE!"
+            }
+          ],
+          "narration": "Here is the most counterintuitive math puzzle in wastewater engineering. Suppose your treatment plant wastes one hundred cubic meters of liquid sludge every single day, and that sludge is ninety-nine percent water. You install a belt filter press, squeeze it into a solid cake, and the lab comes back with a report: eighty percent water. To a non-engineer, dropping from ninety-nine percent water to eighty percent water sounds like you only removed nineteen percent of the liquid—hardly worth buying a hundred-thousand-dollar machine, right? Look at the blue and green bars on the right side of your screen. You did NOT cut the volume by nineteen percent. You cut one hundred cubic meters down to FIVE cubic meters—a twenty-fold collapse that eliminates nineteen tanker trucks every single day and saves nearly one million dollars a year in hauling fees! How on earth can a nineteen-point drop in moisture wipe out ninety-five percent of the total volume? Today, we are going to break down the hyperbolic mass balance behind sludge dewatering, dive inside the polymer zeta-potential chemistry and three-zone belt filter press mechanics, expose the two catastrophic operator mistakes that blind the filter cloth, and reveal the hidden filtrate recycle loop that silently shocks biological tanks."
+        },
+        {
+          "id": "ch2_volume_cliff_math",
+          "pill": "CHAPTER 2 · THE HYPERBOLIC VOLUME CLIFF",
+          "sub": "CHAPTER 2 · MASS BALANCE: V₂ = V₁ × (C₁ / C₂) — TRACK THE DRY SOLIDS, NOT THE WATER",
+          "caption": "1% → 20% DS removes 95 m³ of water (95% savings!). Pushing 20% → 30% DS only removes 1.7 m³ more!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "volume_paradox",
+            "mode": "optimal_belt",
+            "cakeDs": 1,
+            "polymer": 5.0,
+            "instant": true,
+            "highlight": null,
+            "callout": null
+          },
+          "cues": [
+            { "at": 0.32, "cakeDs": 5 },
+            { "at": 0.56, "cakeDs": 20 },
+            { "at": 0.82, "cakeDs": 30 }
+          ],
+          "narration": "The secret to never getting fooled by moisture percentages is one golden rule of process engineering: stop tracking the water, and track the DRY SOLIDS instead. In our one hundred cubic meters of ninety-nine percent water sludge, only one percent is dry biological solids—that is one ton of dry mass suspended in ninety-nine tons of water. Because mechanical dewatering never destroys dry solids, that same one ton of dry mass has to stay constant all the way out the discharge chute. Now watch what happens along the hyperbolic curve as you concentrate that one ton from one percent solids to twenty percent solids. If one ton of dry solids now represents twenty percent of the cake, the total cake mass is simply one divided by zero point two—five tons, or roughly five cubic meters! That is the sludge mass-balance equation: V-two equals V-one times C-one over C-two. Watch the yellow cursor slide down the cliff. Just gravity thickening from one percent to five percent already slashes volume five-fold from one hundred down to twenty cubic meters. Mechanical belt pressing to twenty percent brings you down to five cubic meters—ninety-five percent of all possible volume reduction achieved! Now look at the flat tail beyond twenty percent: spending double the capital cost to squeeze from twenty percent up to thirty percent only eliminates another one point seven cubic meters. That diminishing-returns elbow is why almost every municipal and industrial plant targets eighteen to twenty-five percent cake dryness."
+        },
+        {
+          "id": "ch3_polymer_chemistry",
+          "pill": "CHAPTER 3 · CATIONIC POLYMER CHEMISTRY",
+          "sub": "CHAPTER 3 · NEUTRALIZING -25 mV COLLOIDAL CHARGE & BRIDGING MACRO-FLOCS",
+          "caption": "Sludge bacteria carry negative surface charge (-25 mV) and trap capillary water — 4–6 kg/t cationic polymer bridges them into fast-draining macro-flocs!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "optimal_belt",
+            "cakeDs": 20,
+            "polymer": 5.0,
+            "instant": true,
+            "highlight": "floc",
+            "callout": "CATIONIC POLYMER (4–6 kg/t DS): CHARGE NEUTRALIZATION + CHAIN BRIDGING!"
+          },
+          "cues": [
+            {
+              "at": 0.48,
+              "highlight": "floc",
+              "callout": "LONG POLYACRYLAMIDE CHAINS TURN MICRO-COLLOIDS INTO POROUS MACRO-FLOCS!"
+            },
+            {
+              "at": 0.80,
+              "highlight": "gravity",
+              "callout": "FREE WATER NOW DRAINS INSTANTLY THROUGH THE GRAVITY FILTER CLOTH!"
+            }
+          ],
+          "narration": "So if the math is that simple, why can you not just pour raw waste activated sludge onto a woven mesh belt and squeeze out the water? Because biological sludge is a colloidal trap. Extracellular polymeric substances—the sticky slime coating wastewater bacteria—carry a strong negative electrical surface charge, typically around minus twenty-five millivolts. Like tiny magnets with matching poles, millions of microscopic sludge particles repel one another and hold water tightly inside microscopic capillary pores. If you press unconditioned sludge directly onto a filter cloth, it behaves like mayonnaise: it refuses to release free water. Look at Panel One on the left. Before the sludge ever touches the press, we inject four to six kilograms of high-molecular-weight cationic polyacrylamide per ton of dry solids. Those positively charged, ultra-long polymer chains do two critical jobs simultaneously in the flocculation mixing chamber. First, they neutralize the negative zeta potential so particles stop repelling each other. Second, the long polymer strands physically lash hundreds of micro-flocs together into tough, golf-ball-like macro-flocs with wide drainage channels between them. Within thirty seconds of gentle mixing—never violent high-shear pumping, which shreds the chains—the sludge transforms from murky soup into crisp curds floating in clear free water."
+        },
+        {
+          "id": "ch4_three_zone_belt_press",
+          "pill": "CHAPTER 4 · INSIDE THE 3-ZONE BELT PRESS",
+          "sub": "CHAPTER 4 · GRAVITY DRAINAGE (1→6%) → WEDGE (6→12%) → S-ROLLER SHEAR (12→20%+)",
+          "caption": "Each zone plays a strict mechanical role: Gravity strips 60% of water first so the Wedge & S-Rollers never blow mud out the belt edges!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "optimal_belt",
+            "cakeDs": 20,
+            "polymer": 5.0,
+            "instant": true,
+            "highlight": "gravity",
+            "callout": "ZONE 1 (GRAVITY): STRIPS ~60% OF FREE WATER WITH ZERO PRESSURE!"
+          },
+          "cues": [
+            {
+              "at": 0.36,
+              "highlight": "wedge",
+              "callout": "ZONE 2 (WEDGE): UPPER & LOWER BELTS CONVERGE FOR GENTLE PRE-COMPRESSION!"
+            },
+            {
+              "at": 0.68,
+              "highlight": "press",
+              "callout": "ZONE 3 (S-ROLLERS): SHRINKING DIAMETERS APPLY RISING SHEAR TO HIT 20% DS!"
+            }
+          ],
+          "narration": "Now step inside the center panel and watch the three mechanical zones of a belt filter press work in sequence. Zone One is the Gravity Drainage Deck. Flocculated sludge spreads gently across a porous moving polyester mesh while plastic plows gently furrow the blanket. With zero mechanical squeezing at all, roughly sixty percent of the free water simply falls straight through the pores by gravity alone, raising solids from one percent up to about six percent so the sludge can finally hold its own shape. Next comes Zone Two: the Wedge Zone. Here, a second upper belt descends at a shallow angle, sandwiching the thickened sludge between two tensioned filter cloths. Pressure climbs smoothly and gradually, expelling capillary water up to around twelve percent solids. Finally, the sandwich enters Zone Three: the S-Roller High-Pressure Shear Zone. Notice how each alternating stainless-steel roller gets progressively smaller in diameter! Because belt pressure equals belt tension divided by roller radius, smaller rollers multiply compressive force while the reversing S-curve bends create intense internal shear that forces stubborn trapped water through the woven cloth. At the far right, a spring-loaded doctor blade scrapes off twenty-percent dry cake flakes that fall cleanly into the haul conveyor."
+        },
+        {
+          "id": "ch5_failure_blinding_overdose",
+          "pill": "CHAPTER 5 · TWO COSTLY FAILURE MODES",
+          "sub": "CHAPTER 5 · UNDER-DOSING = BELT BLINDING · OVER-DOSING = SLIMY EXTRUSION",
+          "caption": "Too little polymer blinds the belt pores & dumps 2,800 mg/L TSS into filtrate; too much polymer creates slippery gel & squeezes cake out the sides!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "no_polymer_fail",
+            "cakeDs": 12,
+            "polymer": 0.0,
+            "instant": true,
+            "highlight": "gravity",
+            "callout": "FAILURE #1 (0 kg/t POLYMER): BELT BLINDING PLUGS MESH PORES INSTANTLY!"
+          },
+          "cues": [
+            {
+              "at": 0.52,
+              "mode": "overdose_slip",
+              "polymer": 11.0,
+              "highlight": "press",
+              "callout": "FAILURE #2 (11 kg/t OVERDOSE): SLIMY GEL EXTRUDES WET MUD OUT BELT EDGES!"
+            }
+          ],
+          "narration": "Watch what happens in the simulator when operators get the polymer dose wrong in EITHER direction. First, cut the cationic polymer to zero. Immediately, the negative colloidal particles refuse to aggregate. Instead of draining through the gravity deck, fine sticky mud smashes straight into the microscopic weave of the filter cloth—a nightmare called Belt Blinding. Water can no longer pass through the plugged mesh, cake dryness collapses into wet five-to-ten-percent soup, and brown filtrate shoots up past two thousand eight hundred milligrams per liter of suspended solids! Now watch what happens when an anxious operator overreacts and cranks the dosing pump up to eleven kilograms per ton. Does double the polymer give you double the dryness? Absolutely NOT! Excess polyacrylamide makes the sludge positively charged again and coats both the cake and the belt pores in a thick, slippery hydrogel. The moment that slimy gel hits the wedge and S-rollers, friction vanishes and wet mud squirts sideways straight out the belt edges onto the dewatering room floor—while burning more than double your chemical budget! This is why real plant operators always run a two-minute jar test and Buchner funnel free-drainage check whenever sludge age shifts."
+        },
+        {
+          "id": "ch6_hidden_filtrate_loop",
+          "pill": "CHAPTER 6 · THE HIDDEN FILTRATE LOOP",
+          "sub": "CHAPTER 6 · FILTRATE + HIGH-PRESSURE BELT WASH WATER RECYCLE TO EQUALIZATION",
+          "caption": "Every 100 m³/d of sludge pressed sends ~113 m³/d of filtrate + belt wash water BACK to the Equalization tank — design for it or shock your aerotank!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "optimal_belt",
+            "cakeDs": 20,
+            "polymer": 5.0,
+            "instant": true,
+            "highlight": "filtrate",
+            "callout": "HIDDEN LOOP: 95 m³ FILTRATE + ~18 m³ WASH WATER = 113 m³/d BACK TO EQ!"
+          },
+          "cues": [
+            {
+              "at": 0.45,
+              "mode": "no_polymer_fail",
+              "polymer": 0.0,
+              "highlight": "filtrate",
+              "callout": "POOR CAPTURE RECYCLES 2,800 mg/L TSS + SOLUBLE NH4/PO4 INTO AERATION!"
+            },
+            {
+              "at": 0.78,
+              "mode": "optimal_belt",
+              "polymer": 5.0,
+              "highlight": "filtrate",
+              "callout": "TARGET ≥95% SOLIDS CAPTURE (<200 mg/L TSS) & SIZE BELT WASH PUMP!"
+            }
+          ],
+          "narration": "Now look at the amber trough at the bottom of the belt filter press—this is the design detail junior engineers forget on almost every first plant layout. Where did those ninety-five cubic meters of squeezed-out water go? And what about the high-pressure spray nozzles constantly blasting the return belts clean so the mesh does not blind? That adds another fifteen to twenty percent of wash water—bringing the total liquid return stream to roughly one hundred thirteen cubic meters per day! Every drop of filtrate and belt wash water drains straight back to the head of the plant, usually into the Equalization tank. When polymer conditioning is dialed in, solids capture exceeds ninety-five percent, filtrate stays clear below two hundred milligrams per liter of suspended solids, and your plant barely notices it. But if polymer fails, or if you are dewatering anaerobically digested sludge rich in dissolved ammonia and orthophosphate, that side-stream recycle can slam your biological reactor with a sudden twenty-percent hydraulic and nutrient shock load! Always include the filtrate return pipe, sump pump, and side-stream ammonia load in your hydraulic and biological mass balance from day one."
+        },
+        {
+          "id": "ch7_equipment_matrix",
+          "pill": "CHAPTER 7 · EQUIPMENT DECISION MATRIX",
+          "sub": "CHAPTER 7 · BELT PRESS vs. CENTRIFUGE vs. PLATE-FRAME FILTER PRESS",
+          "caption": "Belt Press wins low-power open simplicity (18–24% DS); Centrifuge seals odor (22–28%); Plate-Frame hits 28–38% batch cake when tipping fees are extreme!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "dewatering_matrix",
+            "mode": "optimal_belt",
+            "cakeDs": 20,
+            "polymer": 5.0,
+            "instant": true,
+            "highlight": "m2",
+            "callout": null
+          },
+          "cues": [
+            { "at": 0.25, "highlight": "m1" },
+            { "at": 0.48, "highlight": "m2" },
+            { "at": 0.70, "highlight": "m3" },
+            { "at": 0.88, "highlight": "m4" }
+          ],
+          "narration": "So should every plant automatically buy a belt filter press? Look at the four-row engineering comparison matrix on screen. Row One: a Gravity Thickener gets you from one percent to two-to-four percent solids with virtually zero energy—it is a fantastic pre-stage to cut downstream press size, but never a final disposal step. Row Two: the Belt Filter Press hits eighteen to twenty-four percent dry solids using the lowest electrical power of any continuous dewatering machine and modest polymer at four to six kilograms per ton. Its trade-offs are open odor exposure and continuous belt wash water demand—making it a classic workhorse for small-to-medium industrial and resort plants with dedicated odor scrubbers. Row Three: the Decanter Centrifuge spins at two to three thousand Gs inside a fully enclosed stainless drum, reaching twenty-two to twenty-eight percent solids with far tighter odor containment—at the cost of higher electricity, higher polymer dose, and precision bearing maintenance. Finally, Row Four: the Recessed Plate-and-Frame Filter Press squeezes batch chambers under ten to fifteen bar of hydraulic pressure—often conditioned with ferric chloride and lime—reaching twenty-eight to thirty-eight percent crisp cake! It requires batch labor or automatic plate shifters, so engineers reserve it for toxic industrial sludges or regions with sky-high landfill tipping fees."
+        },
+        {
+          "id": "ch8_interactive_lab_cta",
+          "pill": "CHAPTER 8 · INTERACTIVE DEWATERING LAB",
+          "sub": "CHAPTER 8 · TEST THE 99% → 80% PARADOX & BELT BLINDING LIVE IN YOUR BROWSER!",
+          "caption": "Open the free Sludge Dewatering Lab linked below — drag %DS & Polymer Dose live to watch volume collapse & hauling savings update!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "optimal_belt",
+            "cakeDs": 20,
+            "polymer": 5.0,
+            "instant": true,
+            "highlight": "cake",
+            "callout": "OPEN FREE INTERACTIVE SLUDGE DEWATERING LAB IN DESCRIPTION!"
+          },
+          "cues": [
+            {
+              "at": 0.35,
+              "mode": "no_polymer_fail",
+              "polymer": 0.0,
+              "highlight": "gravity",
+              "callout": "TRIGGER BELT BLINDING & OVERDOSE SLIP LIVE — NO LOGIN REQUIRED!"
+            },
+            {
+              "at": 0.70,
+              "mode": "high_cake_press",
+              "cakeDs": 30,
+              "polymer": 6.0,
+              "highlight": "cake",
+              "callout": "SUBSCRIBE TO @WATERTECHEXPLAINED — WHAT CAKE %DS DOES YOUR PLANT HIT?"
+            }
+          ],
+          "narration": "Want to play with the sludge mass balance and belt press physics yourself? Open our free interactive Sludge Dewatering Lab linked right below in the description—no login required. Slide target cake dryness from one percent all the way up to thirty-five percent, sweep cationic polymer from zero blinding failure up to eleven kilogram overdose slip, switch to the hyperbolic volume cliff curve, and watch truck counts, filtrate recycle TSS, and annual hauling savings calculate in real time. Subscribe to WaterTech Explained for weekly real-world wastewater engineering breakdowns, drop a comment telling us whether your plant runs a belt press, screw press, centrifuge, or plate-and-frame press—and what cake solids percentage you achieve in the field—and we will see you in the next episode."
+        }
+      ]
+    },
+    "short_60s": {
+      "label": "EP #09 Vertical Short v2 (~45s · 9:16 60fps · 99% → 80% = 20× Volume Paradox · Kokoro-82M)",
+      "warmup_frames": 60,
+      "chapters": [
+        {
+          "id": "s1_hook_paradox",
+          "pill": "THE 99% → 80% PARADOX!",
+          "sub": "REMOVING 19% WATER CUTS VOLUME 20×!",
+          "caption": "100 m³ of 99% water sludge shrinks to just 5 m³ at 80% water — eliminating 19 tanker trucks every single day!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "optimal_belt",
+            "cakeDs": 20,
+            "polymer": 5.0,
+            "instant": true,
+            "highlight": "cake",
+            "callout": "99% WATER (100 m³) → 80% WATER (5 m³) = 20× SMALLER!"
+          },
+          "cues": [
+            {
+              "at": 0.56,
+              "scene": "volume_paradox",
+              "cakeDs": 20
+            }
+          ],
+          "narration": "If wastewater sludge drops from ninety-nine percent water to eighty percent water, how much smaller does it get? Not nineteen percent—TWENTY TIMES smaller! One hundred cubic meters—twenty tanker trucks—collapses into FIVE cubic meters, just ONE dump truck! Why? Track the dry solids: jumping from one percent solids to twenty percent solids multiplies concentration twenty-fold, cutting ninety-five percent of total volume!"
+        },
+        {
+          "id": "s2_polymer_belt_blinding",
+          "pill": "WHY POLYMER IS MANDATORY",
+          "sub": "0 kg/t = INSTANT BELT BLINDING!",
+          "caption": "Without 4–6 kg/t cationic polymer to bridge -25 mV colloids, sludge blinds the filter cloth & dumps 2,800 mg/L TSS back to EQ!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "no_polymer_fail",
+            "cakeDs": 12,
+            "polymer": 0.0,
+            "instant": true,
+            "highlight": "gravity",
+            "callout": "NO POLYMER → COLLOIDS BLIND FILTER CLOTH & FLOOD EQ!"
+          },
+          "narration": "Skip cationic polymer and the belt press fails instantly! Negatively charged sludge colloids plug the filter weave—called belt blinding—turning cake back into soup and dumping muddy filtrate straight back into your Equalization tank!"
+        },
+        {
+          "id": "s3_belt_press_cta",
+          "pill": "3-ZONE BELT PRESS FIX",
+          "sub": "FREE SLUDGE LAB IN LINK!",
+          "caption": "5 kg/t Polymer + Gravity → Wedge → S-Rollers hits 20% DS cake & saves $971k/yr in hauling! Try the free lab!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "optimal_belt",
+            "cakeDs": 20,
+            "polymer": 5.0,
+            "instant": true,
+            "highlight": "shear",
+            "callout": "5 kg/t POLYMER + 3-ZONE PRESS → $971k/yr HAULING SAVED!"
+          },
+          "narration": "Dial in five kilograms of polymer per ton through Gravity, Wedge, and S-Rollers to save nearly one million dollars a year in sludge hauling! Test the free interactive Sludge Dewatering Lab on WaterTech Explained!"
+        }
+      ]
+    }
+  }
+}

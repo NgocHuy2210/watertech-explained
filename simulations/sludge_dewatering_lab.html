@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>The 99% → 80% Sludge Dewatering Paradox Lab (Belt Press &amp; Polymer) — WaterTech Explained</title>
+<style>
+  :root {
+    --bg: #071322; --panel: rgba(11, 29, 50, 0.94); --border: #23507a;
+    --cyan: #38bdf8; --green: #10b981; --amber: #f59e0b; --red: #ef4444; --purple: #a78bfa;
+    --text: #f8fafc; --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; background: var(--bg); color: var(--text); font-family: "Inter", "Segoe UI", system-ui, sans-serif; overflow: hidden; }
+  canvas#sim { display: block; width: 100%; height: 100%; }
+  .hud-top { position: fixed; top: 18px; left: 24px; right: 24px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; z-index: 10; gap: 12px; }
+  .brand-pill { display: inline-flex; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--border); border-radius: 999px; padding: 9px 18px; font-weight: 800; font-size: 16px; color: var(--cyan); box-shadow: 0 8px 24px rgba(0,0,0,0.45); pointer-events: auto; text-decoration: none; }
+  .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
+  .chap-pill { background: rgba(14, 45, 76, 0.94); border: 1.5px solid var(--cyan); border-radius: 999px; padding: 9px 18px; font-weight: 900; font-size: 15px; letter-spacing: 0.7px; color: #e0f2fe; text-transform: uppercase; }
+  .hud-bottom { position: fixed; left: 24px; right: 24px; bottom: 24px; display: flex; flex-direction: column; gap: 10px; pointer-events: none; z-index: 10; }
+  .caption-card { background: rgba(7, 20, 36, 0.94); border: 1px solid var(--border); border-left: 5px solid var(--cyan); border-radius: 14px; padding: 15px 22px; box-shadow: 0 12px 32px rgba(0,0,0,0.55); }
+  .caption-sub { font-size: 14px; font-weight: 900; letter-spacing: 0.8px; color: var(--amber); text-transform: uppercase; margin-bottom: 5px; }
+  .caption-main { font-size: 22px; font-weight: 700; line-height: 1.32; color: #f8fafc; }
+  .prog-track { width: 100%; height: 6px; border-radius: 999px; background: rgba(148, 163, 184, 0.24); overflow: hidden; }
+  .prog-fill { width: 0%; height: 100%; background: linear-gradient(90deg, var(--cyan), var(--green)); }
+  .controls { position: fixed; left: 24px; right: 24px; bottom: 136px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 11px 16px; z-index: 20; }
+  body.capture-mode .controls { display: none !important; }
+  .ctrl-group { display: inline-flex; align-items: center; gap: 8px; flex: 1 1 180px; }
+  .controls label { font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .controls input[type=range] { flex: 1; min-width: 80px; accent-color: var(--cyan); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .btn { background: #102d4a; color: #e2e8f0; border: 1px solid #2b5a88; border-radius: 8px; padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .btn:hover { border-color: var(--cyan); color: #fff; }
+  .btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .btn.danger.active { background: #b91c1c; border-color: #f87171; }
+  .btn.good.active { background: #047857; border-color: #34d399; }
+  @media (max-aspect-ratio: 3/4) {
+    body.capture-mode .hud-top { top: 44px; left: 32px; right: 32px; flex-direction: column; align-items: flex-start; gap: 10px; }
+    body.capture-mode .brand-pill { font-size: 22px; padding: 11px 20px; }
+    body.capture-mode .chap-pill { font-size: 20px; padding: 10px 18px; }
+    body.capture-mode .hud-bottom { bottom: 58px; left: 32px; right: 32px; }
+    body.capture-mode .caption-card { padding: 22px 26px; border-left-width: 7px; }
+    body.capture-mode .caption-sub { font-size: 20px; margin-bottom: 8px; }
+    body.capture-mode .caption-main { font-size: 32px; line-height: 1.3; }
+  }
+</style>
+<link rel="stylesheet" href="sim_responsive.css?v=2" />
+</head>
+<body>
+<div class="hud-top">
+  <a class="brand-pill" href="../index.html" title="Back to WaterTech Web Lab"><span class="brand-dot"></span><span class="back-txt">← WEB LAB · </span>@WATERTECHEXPLAINED</a>
+  <div class="chap-pill" id="capPill">THE 99% → 80% SLUDGE PARADOX · 20× VOLUME REDUCTION</div>
+</div>
+<div class="stage-wrap"><canvas id="sim"></canvas></div>
+<div class="bottom-dock">
+  <div class="controls" id="controls">
+    <div class="ctrl-group">
+      <label for="dsSlider">Target Cake Solids: <strong id="dsVal" style="color:#34d399">20% DS (80% Water)</strong></label>
+      <input id="dsSlider" type="range" min="1" max="35" step="1" value="20" />
+    </div>
+    <div class="ctrl-group">
+      <label for="polySlider">Polymer: <strong id="polyVal" style="color:#a78bfa">5.0 kg/t DS</strong></label>
+      <input id="polySlider" type="range" min="0" max="12" step="0.5" value="5.0" />
+    </div>
+    <div class="btn-row">
+      <button class="btn good active" data-mode="optimal_belt">✅ Polymer + Belt Press (20%)</button>
+      <button class="btn danger" data-mode="no_polymer_fail">❌ Zero Polymer (Belt Blinding!)</button>
+      <button class="btn danger" data-mode="overdose_slip">🧪 Polymer Overdose (Slip!)</button>
+      <button class="btn" data-mode="high_cake_press">🧱 Plate-Frame / Centrifuge (30%)</button>
+    </div>
+  </div>
+  <div class="hud-bottom">
+    <div class="caption-card">
+      <div class="caption-sub" id="capSub">99% WATER (100 m³) → 80% WATER (5 m³) = 20× VOLUME DROP!</div>
+      <div class="caption-main" id="capMain">Because dry solids stay constant (1 ton), lowering moisture from 99% to 80% strips 95 m³ of water — shrinking 20 tanker trucks down to 1 single dump truck!</div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const CAPTURE = new URLSearchParams(window.location.search).get("capture") === "1";
+  if (CAPTURE) document.body.classList.add("capture-mode");
+  const canvas = document.getElementById("sim"), ctx = canvas.getContext("2d");
+  const capPill = document.getElementById("capPill"), capSub = document.getElementById("capSub"), capMain = document.getElementById("capMain"), progFill = document.getElementById("progFill");
+  const dsSlider = document.getElementById("dsSlider"), dsVal = document.getElementById("dsVal");
+  const polySlider = document.getElementById("polySlider"), polyVal = document.getElementById("polyVal");
+
+  let seed = 90913;
+  const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+
+  const state = {
+    scene: "sim",             // sim | volume_paradox | dewatering_matrix
+    mode: "optimal_belt",     // optimal_belt | no_polymer_fail | overdose_slip | high_cake_press
+    cakeDs: 20,               // % dry solids (1..35)
+    targetDs: 20,
+    polymer: 5.0,             // kg active polymer per ton DS (0..12)
+    targetPoly: 5.0,
+    highlight: null,          // floc | gravity | wedge | press | filtrate | cake
+    callout: null,
+    time: 0,
+    tick: 0
+  };
+
+  // Animated flocs, filtrate droplets, and cake pellets
+  const flocs = [];
+  for (let i = 0; i < 65; i++) {
+    flocs.push({
+      u: rand(),
+      yOff: (rand() - 0.5) * 0.65,
+      r: 2.5 + rand() * 3.5,
+      spd: 0.11 + rand() * 0.04
+    });
+  }
+  const drips = [];
+  for (let i = 0; i < 55; i++) {
+    drips.push({
+      xFrac: rand(),
+      yProg: rand(),
+      spd: 0.45 + rand() * 0.35
+    });
+  }
+
+  let W = 1280, H = 720, DPR = 1;
+  function resize() {
+    DPR = CAPTURE ? 1 : Math.min(2, window.devicePixelRatio || 1);
+    const wrap = document.querySelector(".stage-wrap");
+    W = (wrap && wrap.clientWidth) ? wrap.clientWidth : window.innerWidth;
+    H = (wrap && wrap.clientHeight) ? wrap.clientHeight : window.innerHeight;
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    canvas.style.width = W + "px";
+    canvas.style.height = H + "px";
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  // Exact solids mass-balance math: 100 m3/day feed @ 1% DS (= 1,000 kg dry solids/day)
+  function computePhysics() {
+    const feedVol = 100.0; // m3/d @ 1% DS (99% water) -> 1.0 ton dry solids/day
+    const feedDs = 1.0;
+    let effDs = state.cakeDs;
+    let poly = state.polymer;
+    let status = "optimal"; // optimal | blinding | overdose
+
+    if (state.mode === "no_polymer_fail" || poly < 1.5) {
+      status = "blinding";
+      effDs = Math.min(effDs, 4.5); // Without polymer, belt blinds & sludge stays soup!
+    } else if (state.mode === "overdose_slip" || poly > 9.0) {
+      status = "overdose";
+      effDs = Math.min(effDs, 12.0); // Slimy polymer overdose causes roller squeeze-out!
+    }
+
+    const moisturePct = +(100 - effDs).toFixed(1);
+    const outVol = +(feedVol * (feedDs / Math.max(1, effDs))).toFixed(1); // m3/d
+    const waterRemoved = +(feedVol - outVol).toFixed(1); // m3/d returned to EQ tank!
+    const volReductionPct = +((1 - outVol / feedVol) * 100).toFixed(1);
+    const shrinkFactor = +(feedVol / Math.max(0.5, outVol)).toFixed(1);
+    const trucksOut = +(outVol / 5.0).toFixed(1); // 5 m3 per dump/tanker load
+    const annualHaulUsd = Math.round(outVol * 365 * 28); // $28/m3 hauling & disposal
+    const annualSaveUsd = Math.round((feedVol - outVol) * 365 * 28);
+    const polyCostYr = Math.round(poly * 1.0 * 365 * 4.5); // $4.5/kg active polymer
+    // Filtrate + belt wash water going back to EQ tank (hidden hydraulic recycle!)
+    const washWater = status === "blinding" ? 28 : 18;
+    const eqRecycleM3d = Math.round(waterRemoved + washWater);
+    const filtrateTss = status === "blinding" ? 2800 : (status === "overdose" ? 1100 : 180);
+
+    return {
+      feedVol, effDs, moisturePct, outVol, waterRemoved, volReductionPct,
+      shrinkFactor, trucksOut, annualHaulUsd, annualSaveUsd, polyCostYr,
+      poly, status, eqRecycleM3d, filtrateTss
+    };
+  }
+
+  function step(dt) {
+    state.time += dt;
+    state.tick++;
+    state.cakeDs += (state.targetDs - state.cakeDs) * Math.min(1, dt * 6);
+    state.polymer += (state.targetPoly - state.polymer) * Math.min(1, dt * 6);
+
+    for (const f of flocs) {
+      f.u += f.spd * dt;
+      if (f.u > 1) f.u -= 1;
+    }
+    for (const d of drips) {
+      d.yProg += d.spd * dt;
+      if (d.yProg > 1) { d.yProg -= 1; d.xFrac = rand(); }
+    }
+  }
+
+  function rr(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, r);
+  }
+
+  function drawBadge(x, y, text, bg, fg, border, fontPx = 13) {
+    ctx.save();
+    ctx.font = `800 ${fontPx}px Inter, system-ui, sans-serif`;
+    const tw = ctx.measureText(text).width;
+    const pw = tw + 20, ph = fontPx + 12;
+    rr(x - pw / 2, y - ph / 2, pw, ph, 7);
+    ctx.fillStyle = bg; ctx.fill();
+    if (border) { ctx.strokeStyle = border; ctx.lineWidth = 1.6; ctx.stroke(); }
+    ctx.fillStyle = fg; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(text, x, y + 0.5);
+    ctx.restore();
+  }
+
+  function drawRoller(cx, cy, r, angle, highlight = false) {
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fillStyle = "#1e3a5f"; ctx.fill();
+    ctx.strokeStyle = highlight ? "#fbbf24" : "#64748b"; ctx.lineWidth = highlight ? 3 : 2.2; ctx.stroke();
+    // Rotating spokes
+    ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2;
+    for (let k = 0; k < 4; k++) {
+      const a = angle + k * (Math.PI / 2);
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(a) * 3, cy + Math.sin(a) * 3);
+      ctx.lineTo(cx + Math.cos(a) * (r - 4), cy + Math.sin(a) * (r - 4));
+      ctx.stroke();
+    }
+    ctx.beginPath(); ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+    ctx.fillStyle = "#e2e8f0"; ctx.fill();
+    ctx.restore();
+  }
+
+  function drawSimScene(ph, topY, botY, padX, portrait) {
+    const availW = W - padX * 2;
+
+    // Blueprint grid
+    ctx.save();
+    ctx.strokeStyle = "rgba(56, 189, 248, 0.08)";
+    ctx.lineWidth = 1;
+    const gStep = portrait ? 40 : 44;
+    for (let x = padX; x < W - padX; x += gStep) {
+      ctx.beginPath(); ctx.moveTo(x, topY); ctx.lineTo(x, botY); ctx.stroke();
+    }
+    for (let y = topY; y < botY; y += gStep) {
+      ctx.beginPath(); ctx.moveTo(padX, y); ctx.lineTo(W - padX, y); ctx.stroke();
+    }
+    ctx.restore();
+
+    const calloutY = topY + (portrait ? 28 : 24);
+    const isFail = ph.status !== "optimal";
+    const defCallout = ph.status === "blinding"
+      ? `BELT BLINDING! ZERO POLYMER -> COLLOIDS CLOG MESH (${ph.effDs.toFixed(0)}% SOUPY SLUDGE!)`
+      : (ph.status === "overdose"
+        ? `POLYMER OVERDOSE (${ph.poly.toFixed(1)} kg/t) -> SLIMY CAKE SQUEEZE-OUT & WASTED OPEX!`
+        : `99% WATER (100 m³) → ${ph.moisturePct}% WATER (${ph.outVol} m³) = ${ph.shrinkFactor}× VOLUME DROP!`);
+    const bannerTxt = state.callout || defCallout;
+    const warn = isFail || /BLIND|OVERDOSE|FAIL|ALARM|RECYCLE|SHOCK/i.test(bannerTxt);
+    drawBadge(
+      W / 2, calloutY, bannerTxt,
+      warn ? "rgba(153, 27, 27, 0.94)" : "rgba(6, 78, 59, 0.94)",
+      warn ? "#fecaca" : "#a7f3d0",
+      warn ? "#f87171" : "#34d399",
+      portrait ? 19 : 15
+    );
+
+    const stageTop = calloutY + (portrait ? 34 : 28);
+    const kpiH = portrait ? 162 : 88;
+    const stageBot = botY - kpiH - 14;
+    const stageH = Math.max(220, stageBot - stageTop);
+    const trkWord = ph.trucksOut === 1 ? "TRUCK" : "TRUCKS";
+    const trkWordLow = ph.trucksOut === 1 ? "truck" : "trucks";
+
+    // =========================================================================
+    // PORTRAIT 9:16 3-TIER VERTICAL STACK (ULTRA-CRISP MOBILE SHORT LAYOUT)
+    // =========================================================================
+    if (portrait) {
+      const gapY = 16;
+      const z1H = stageH * 0.28;
+      const z2H = stageH * 0.37;
+      const z3H = stageH - z1H - z2H - gapY * 2;
+      const zx = padX + 6, zw = availW - 12;
+      const z1Y = stageTop;
+      const z2Y = z1Y + z1H + gapY;
+      const z3Y = z2Y + z2H + gapY;
+
+      // TIER 1: VOLUME PARADOX VISUAL (100 m3 Tanker Bar vs 5 m3 Dump Truck Bar)
+      rr(zx, z1Y, zw, z1H, 16);
+      ctx.fillStyle = "rgba(15, 39, 66, 0.92)"; ctx.fill();
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.2; ctx.stroke();
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#38bdf8"; ctx.font = "900 20px Inter, system-ui, sans-serif";
+      ctx.fillText("1. THE 99% → 80% VOLUME PARADOX (1 TON DRY SOLIDS)", zx + 20, z1Y + 34);
+
+      // Bar 1: Raw 1% sludge (100 m3 = 20 trucks)
+      const bX = zx + 24, bW = zw - 48;
+      ctx.fillStyle = "#e2e8f0"; ctx.font = "800 16px Inter, system-ui, sans-serif";
+      ctx.fillText("RAW SLUDGE (99% WATER · 1% SOLIDS) = 100 m³/d (20 TRUCKS)", bX, z1Y + 68);
+      rr(bX, z1Y + 78, bW, 34, 8); ctx.fillStyle = "#0284c7"; ctx.fill();
+      rr(bX, z1Y + 78, Math.max(12, bW * 0.015), 34, 6); ctx.fillStyle = "#92400e"; ctx.fill();
+      ctx.fillStyle = "#ffffff"; ctx.font = "900 15px Inter, system-ui, sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("99 m³ WATER  +  1 m³ DRY SOLIDS", bX + bW / 2, z1Y + 101);
+
+      // Bar 2: Dewatered cake (outVol m3)
+      ctx.textAlign = "left"; ctx.fillStyle = isFail ? "#fca5a5" : "#6ee7b7"; ctx.font = "800 16px Inter, system-ui, sans-serif";
+      ctx.fillText(`DEWATERED CAKE (${ph.moisturePct}% WATER · ${ph.effDs.toFixed(0)}% DS) = ${ph.outVol} m³/d (${ph.trucksOut} ${trkWord})`, bX, z1Y + 140);
+      rr(bX, z1Y + 150, bW, 34, 8); ctx.fillStyle = "#1e293b"; ctx.fill();
+      const outW = Math.max(24, bW * (ph.outVol / 100));
+      rr(bX, z1Y + 150, outW, 34, 8); ctx.fillStyle = isFail ? "#ef4444" : "#10b981"; ctx.fill();
+      ctx.fillStyle = "#fbbf24"; ctx.font = "900 18px Inter, system-ui, sans-serif"; ctx.textAlign = "right";
+      ctx.fillText(`${ph.shrinkFactor}× SMALLER (-${ph.volReductionPct}% VOL!)`, bX + bW - 10, z1Y + 173);
+
+      // Mass balance formula banner at bottom of Tier 1
+      const fmY = z1Y + z1H - 46;
+      rr(bX, fmY, bW, 34, 8);
+      ctx.fillStyle = "rgba(15, 23, 42, 0.78)"; ctx.fill();
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.55)"; ctx.lineWidth = 1.4; ctx.stroke();
+      ctx.textAlign = "center"; ctx.fillStyle = "#e0f2fe"; ctx.font = "800 15px Inter, system-ui, sans-serif";
+      ctx.fillText(`MASS BALANCE:  V₂ = V₁ × (C₁ / C₂)  =  100 × (1% / ${ph.effDs.toFixed(0)}%)  =  ${ph.outVol} m³/d`, bX + bW / 2, fmY + 22);
+
+      // TIER 2: POLYMER + 3-ZONE BELT FILTER PRESS ANIMATION
+      rr(zx, z2Y, zw, z2H, 16);
+      ctx.fillStyle = isFail ? "rgba(48, 16, 28, 0.92)" : "rgba(11, 33, 56, 0.94)"; ctx.fill();
+      ctx.strokeStyle = isFail ? "#ef4444" : "#34d399"; ctx.lineWidth = 2.4; ctx.stroke();
+
+      ctx.textAlign = "left"; ctx.fillStyle = isFail ? "#fca5a5" : "#34d399"; ctx.font = "900 20px Inter, system-ui, sans-serif";
+      ctx.fillText(isFail ? "2. BELT FILTER PRESS — MECHANICAL FAILURE!" : "2. POLYMER FLOC + 3-ZONE BELT FILTER PRESS", zx + 20, z2Y + 34);
+
+      // Draw 3 belt zones across Tier 2
+      const pX = zx + 24, pW = zw - 48, pY = z2Y + 56, pH = z2H - 106;
+      const gEnd = pX + pW * 0.35;
+      const wEnd = pX + pW * 0.58;
+      const sEnd = pX + pW * 0.95;
+
+      // Zone 1: Gravity drainage belt
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(pX, pY + pH * 0.44); ctx.lineTo(gEnd, pY + pH * 0.44); ctx.stroke();
+      // Sludge blanket tapering across gravity & wedge
+      ctx.fillStyle = isFail ? "#78350f" : "#92400e";
+      ctx.beginPath();
+      ctx.moveTo(pX + 4, pY + pH * 0.26);
+      ctx.lineTo(gEnd, pY + pH * 0.31);
+      ctx.lineTo(wEnd, pY + pH * 0.40);
+      ctx.lineTo(wEnd, pY + pH * 0.44);
+      ctx.lineTo(pX + 4, pY + pH * 0.44);
+      ctx.closePath(); ctx.fill();
+      // Free water dripping down
+      for (const d of drips) {
+        const dx = pX + 14 + d.xFrac * (wEnd - pX - 24);
+        const dy = pY + pH * 0.48 + d.yProg * (pH * 0.44);
+        ctx.beginPath(); ctx.arc(dx, dy, 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = isFail ? "#a16207" : "#38bdf8"; ctx.fill();
+      }
+
+      // Zone 2: Wedge compression
+      ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(gEnd, pY + pH * 0.22); ctx.lineTo(wEnd, pY + pH * 0.39); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(gEnd, pY + pH * 0.44); ctx.lineTo(wEnd, pY + pH * 0.45); ctx.stroke();
+
+      // Zone 3: S-Rollers high pressure shear WITH S-CURVE BELT RIBBON & DOCTOR BLADE
+      const rRad = 22;
+      const pr1x = wEnd + (sEnd - wEnd) * 0.16, pr1y = pY + pH * 0.32;
+      const pr2x = wEnd + (sEnd - wEnd) * 0.42, pr2y = pY + pH * 0.58;
+      const pr3x = wEnd + (sEnd - wEnd) * 0.68, pr3y = pY + pH * 0.33;
+      const pr4x = wEnd + (sEnd - wEnd) * 0.88, pr4y = pY + pH * 0.56;
+      ctx.strokeStyle = isFail ? "#f87171" : "#34d399"; ctx.lineWidth = 4.5;
+      ctx.beginPath();
+      ctx.moveTo(wEnd, pY + pH * 0.42);
+      ctx.lineTo(pr1x, pr1y - rRad);
+      ctx.lineTo(pr2x, pr2y + rRad);
+      ctx.lineTo(pr3x, pr3y - rRad);
+      ctx.lineTo(pr4x, pr4y + rRad);
+      ctx.lineTo(sEnd + 8, pY + pH * 0.52);
+      ctx.stroke();
+
+      drawRoller(pr1x, pr1y, rRad, state.time * 4.2, state.highlight === "press" || state.highlight === "shear");
+      drawRoller(pr2x, pr2y, rRad, -state.time * 4.2, state.highlight === "press" || state.highlight === "shear");
+      drawRoller(pr3x, pr3y, rRad * 0.92, state.time * 4.8, state.highlight === "press" || state.highlight === "shear");
+      drawRoller(pr4x, pr4y, rRad * 0.84, -state.time * 5.2, state.highlight === "press" || state.highlight === "shear");
+
+      // Doctor blade + falling cake chunks
+      ctx.strokeStyle = "#f8fafc"; ctx.lineWidth = 3.2;
+      ctx.beginPath(); ctx.moveTo(sEnd - 2, pY + pH * 0.48); ctx.lineTo(sEnd + 18, pY + pH * 0.62); ctx.stroke();
+      for (let k = 0; k < 4; k++) {
+        const dropProg = ((state.time * 0.9 + k * 0.25) % 1);
+        const cxk = sEnd + 10 + Math.sin(k * 2.1) * 6;
+        const cyk = pY + pH * 0.62 + dropProg * (pH * 0.28);
+        rr(cxk - 5, cyk - 3, 10, 6, 2);
+        ctx.fillStyle = isFail ? "#ef4444" : "#34d399"; ctx.fill();
+      }
+
+      // Zone labels
+      ctx.textAlign = "center"; ctx.fillStyle = "#bae6fd"; ctx.font = "800 14px Inter, system-ui, sans-serif";
+      ctx.fillText("ZONE 1: GRAVITY DRAIN", (pX + gEnd) / 2, pY + 12);
+      ctx.fillStyle = "#fde68a";
+      ctx.fillText("ZONE 2: WEDGE", (gEnd + wEnd) / 2, pY + 12);
+      ctx.fillStyle = "#6ee7b7";
+      ctx.fillText("ZONE 3: SHEAR ROLLERS", (wEnd + sEnd) / 2, pY + 12);
+
+      // Bottom filtrate pan inside Tier 2
+      rr(pX, z2Y + z2H - 44, pW, 34, 8);
+      ctx.fillStyle = "rgba(120, 53, 15, 0.55)"; ctx.fill();
+      ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.fillStyle = "#fde68a"; ctx.font = "900 15px Inter, system-ui, sans-serif";
+      ctx.fillText(`⚠ FILTRATE + BELT WASH (${ph.eqRecycleM3d} m³/d · TSS ${ph.filtrateTss} mg/L) → RECYCLES TO EQ TANK!`, zx + zw / 2, z2Y + z2H - 22);
+
+      // TIER 3: POLYMER ZETA MECHANISM + HAULING COST SAVINGS
+      rr(zx, z3Y, zw, z3H, 16);
+      ctx.fillStyle = "rgba(12, 31, 54, 0.94)"; ctx.fill();
+      ctx.strokeStyle = "#a78bfa"; ctx.lineWidth = 2.2; ctx.stroke();
+      ctx.textAlign = "left"; ctx.fillStyle = "#c4b5fd"; ctx.font = "900 20px Inter, system-ui, sans-serif";
+      ctx.fillText("3. WHY POLYMER IS MANDATORY + HAULING SAVINGS", zx + 20, z3Y + 34);
+
+      const m1W = zw * 0.46, mY = z3Y + 50, mH = z3H - 66;
+      rr(zx + 20, mY, m1W, mH, 12);
+      ctx.fillStyle = "#0b2239"; ctx.fill(); ctx.strokeStyle = isFail ? "#ef4444" : "#a78bfa"; ctx.lineWidth = 1.8; ctx.stroke();
+      ctx.textAlign = "center"; ctx.fillStyle = isFail ? "#fca5a5" : "#d8b4fe"; ctx.font = "900 16px Inter, system-ui, sans-serif";
+      ctx.fillText(ph.status === "blinding" ? "NO POLYMER (-25 mV REPEL)" : `POLYMER: ${ph.poly.toFixed(1)} kg/t DS`, zx + 20 + m1W / 2, mY + 26);
+      // Organic scattered floc clusters with polymer bridging chains
+      const pCoords = [];
+      for (let i = 0; i < 16; i++) {
+        const u = ((i * 0.6180339887) % 1);
+        const v = ((i + 0.5) / 16);
+        const fx = zx + 42 + u * (m1W - 44) + Math.sin(state.time * 1.8 + i * 1.3) * 5;
+        const fy = mY + 48 + v * (mH - 84) + Math.cos(state.time * 1.5 + i) * 4;
+        pCoords.push([fx, fy]);
+      }
+      if (ph.status === "optimal") {
+        ctx.strokeStyle = "rgba(196, 181, 253, 0.50)"; ctx.lineWidth = 2;
+        for (let i = 0; i < pCoords.length - 1; i++) {
+          const dx = pCoords[i + 1][0] - pCoords[i][0], dy = pCoords[i + 1][1] - pCoords[i][1];
+          if (Math.hypot(dx, dy) < 120) {
+            ctx.beginPath(); ctx.moveTo(pCoords[i][0], pCoords[i][1]); ctx.lineTo(pCoords[i + 1][0], pCoords[i + 1][1]); ctx.stroke();
+          }
+        }
+      }
+      pCoords.forEach(([fx, fy]) => {
+        ctx.beginPath();
+        ctx.arc(fx, fy, ph.status === "blinding" ? 4.5 : (ph.status === "overdose" ? 8 : 10), 0, Math.PI * 2);
+        ctx.fillStyle = ph.status === "blinding" ? "#ef4444" : (ph.status === "overdose" ? "#f59e0b" : "#a78bfa");
+        ctx.fill();
+      });
+      ctx.fillStyle = "#e2e8f0"; ctx.font = "700 14px Inter, system-ui, sans-serif";
+      ctx.fillText(ph.status === "blinding" ? "Tiny colloids blind filter cloth!" : "Bridges colloids → releases free water!", zx + 20 + m1W / 2, mY + mH - 14);
+
+      const m2X = zx + 20 + m1W + 18, m2W = zx + zw - m2X - 20;
+      rr(m2X, mY, m2W, mH, 12);
+      ctx.fillStyle = "rgba(6, 78, 59, 0.42)"; ctx.fill(); ctx.strokeStyle = "#34d399"; ctx.lineWidth = 1.8; ctx.stroke();
+      ctx.fillStyle = "#6ee7b7"; ctx.font = "900 16px Inter, system-ui, sans-serif";
+      ctx.fillText("ANNUAL HAULING IMPACT", m2X + m2W / 2, mY + 28);
+      ctx.fillStyle = "#ffffff"; ctx.font = "900 30px Inter, system-ui, sans-serif";
+      ctx.fillText(`$${(ph.annualSaveUsd / 1000).toFixed(0)}k / yr`, m2X + m2W / 2, mY + mH * 0.54);
+      ctx.fillStyle = "#a7f3d0"; ctx.font = "800 14px Inter, system-ui, sans-serif";
+      ctx.fillText(`Saved vs. hauling 1% liquid ($1.02M/yr!)`, m2X + m2W / 2, mY + mH - 14);
+
+      // Bottom 2x2 KPI cards (strictly above portrait caption box!)
+      const kpiY = stageBot + 12, cw = (availW - 12) / 2, chH = (kpiH - 10) / 2;
+      const cards = [
+        { lbl: "CAKE VOLUME OUT", val: `${ph.outVol} m³/d`, sub: `From 100 m³/d (${ph.shrinkFactor}× shrink)`, col: isFail ? "#f87171" : "#34d399" },
+        { lbl: "CAKE DRYNESS", val: `${ph.effDs.toFixed(0)}% DS`, sub: `${ph.moisturePct}% moisture · ${ph.trucksOut} ${trkWordLow}/d`, col: "#38bdf8" },
+        { lbl: "WATER STRIPPED", val: `${ph.waterRemoved} m³/d`, sub: `Vol cut: -${ph.volReductionPct}%`, col: "#a78bfa" },
+        { lbl: "EQ RECYCLE LOOP", val: `${ph.eqRecycleM3d} m³/d`, sub: `Filtrate TSS: ${ph.filtrateTss} mg/L`, col: "#fbbf24" }
+      ];
+      cards.forEach((c, idx) => {
+        const rx = padX + (idx % 2) * (cw + 12), ry = kpiY + Math.floor(idx / 2) * (chH + 10);
+        rr(rx, ry, cw, chH, 12); ctx.fillStyle = "rgba(12, 31, 54, 0.96)"; ctx.fill();
+        ctx.strokeStyle = c.col; ctx.lineWidth = 2; ctx.stroke();
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#94a3b8"; ctx.font = "800 13px Inter, system-ui, sans-serif"; ctx.fillText(c.lbl, rx + 16, ry + 20);
+        ctx.fillStyle = c.col; ctx.font = "900 24px Inter, system-ui, sans-serif"; ctx.fillText(c.val, rx + 16, ry + 48);
+        ctx.fillStyle = "#cbd5e1"; ctx.font = "700 13px Inter, system-ui, sans-serif"; ctx.fillText(c.sub, rx + 16, ry + chH - 9);
+      });
+      return;
+    }
+
+    // =========================================================================
+    // LANDSCAPE 16:9 BROADCAST LIVING CAD LAYOUT
+    // =========================================================================
+    const col1X = padX + 8, col1W = availW * 0.24;
+    const col2X = col1X + col1W + 22, col2W = availW * 0.49;
+    const col3X = col2X + col2W + 22, col3W = (W - padX - 8) - col3X;
+
+    // ---------------------------------------------------------
+    // ZONE 1: RAW SLUDGE (99% WATER) + POLYMER FLOCCULATION TANK
+    // ---------------------------------------------------------
+    const z1Hi = state.highlight === "floc";
+    rr(col1X, stageTop, col1W, stageH, 14);
+    ctx.fillStyle = "rgba(15, 39, 66, 0.90)"; ctx.fill();
+    ctx.strokeStyle = z1Hi ? "#fbbf24" : "#255784"; ctx.lineWidth = z1Hi ? 2.8 : 1.6; ctx.stroke();
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#38bdf8"; ctx.font = "900 14px Inter, system-ui, sans-serif";
+    ctx.fillText("1. POLYMER CONDITIONING", col1X + col1W / 2, stageTop + 22);
+    ctx.fillStyle = "#94a3b8"; ctx.font = "700 11.5px Inter, system-ui, sans-serif";
+    ctx.fillText("Feed: 100 m³/d @ 1% DS (1 Ton Dry)", col1X + col1W / 2, stageTop + 39);
+
+    // Polymer Dosing Tank (Top)
+    const ptX = col1X + 20, ptW = col1W - 40, ptY = stageTop + 56, ptH = stageH * 0.24;
+    rr(ptX, ptY, ptW, ptH, 10);
+    ctx.fillStyle = ph.status === "blinding" ? "rgba(127, 29, 29, 0.45)" : "rgba(88, 28, 135, 0.42)"; ctx.fill();
+    ctx.strokeStyle = ph.status === "blinding" ? "#f87171" : "#a78bfa"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = "#e9d5ff"; ctx.font = "900 12.5px Inter, system-ui, sans-serif";
+    ctx.fillText(`CATIONIC POLYMER TANK`, ptX + ptW / 2, ptY + 24);
+    ctx.fillStyle = ph.status === "blinding" ? "#fca5a5" : (ph.status === "overdose" ? "#fbbf24" : "#c4b5fd");
+    ctx.font = "900 20px Inter, system-ui, sans-serif";
+    ctx.fillText(`${ph.poly.toFixed(1)} kg / ton DS`, ptX + ptW / 2, ptY + ptH * 0.62);
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "700 11px Inter, system-ui, sans-serif";
+    ctx.fillText(ph.status === "blinding" ? "OFF! Colloids stay dispersed" : (ph.status === "overdose" ? "TOO HIGH! Slimy film" : "Optimal: 4–6 kg/t DS"), ptX + ptW / 2, ptY + ptH - 12);
+
+    // Flocculation Mix Box (Bottom of Zone 1)
+    const flY = ptY + ptH + 22, flH = stageTop + stageH - flY - 14;
+    // Vertical dosing line from polymer tank into floc box
+    ctx.strokeStyle = ph.status === "blinding" ? "#ef4444" : "#a78bfa"; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(col1X + col1W / 2, ptY + ptH); ctx.lineTo(col1X + col1W / 2, flY); ctx.stroke();
+
+    rr(ptX, flY, ptW, flH, 10);
+    ctx.fillStyle = "#0b2239"; ctx.fill();
+    ctx.strokeStyle = z1Hi ? "#fbbf24" : "#38bdf8"; ctx.lineWidth = 1.8; ctx.stroke();
+    ctx.fillStyle = "#e0f2fe"; ctx.font = "900 12px Inter, system-ui, sans-serif";
+    ctx.fillText("FLOC MIXING CHAMBER", ptX + ptW / 2, flY + 20);
+    ctx.fillStyle = "#94a3b8"; ctx.font = "700 10.5px Inter, system-ui, sans-serif";
+    ctx.fillText(ph.status === "blinding" ? "Negative (-25 mV) particles repel" : "Polymer chains bridge micro-flocs", ptX + ptW / 2, flY + 37);
+
+    // Animated organic floc visualization inside chamber
+    const lFlocs = [];
+    for (let i = 0; i < 20; i++) {
+      const u = ((i * 0.6180339887 + 0.13) % 1);
+      const v = ((i + 0.5) / 20);
+      const fx = ptX + 24 + u * (ptW - 48) + Math.sin(state.time * 2.1 + i * 1.4) * 5;
+      const fy = flY + 54 + v * Math.max(40, flH - 86) + Math.cos(state.time * 1.7 + i) * 4;
+      lFlocs.push([fx, fy]);
+    }
+    if (ph.status === "optimal") {
+      ctx.strokeStyle = "rgba(196, 181, 253, 0.48)"; ctx.lineWidth = 1.8;
+      for (let i = 0; i < lFlocs.length; i++) {
+        for (let j = i + 1; j < lFlocs.length; j++) {
+          const dist = Math.hypot(lFlocs[i][0] - lFlocs[j][0], lFlocs[i][1] - lFlocs[j][1]);
+          if (dist < 62) {
+            ctx.beginPath(); ctx.moveTo(lFlocs[i][0], lFlocs[i][1]); ctx.lineTo(lFlocs[j][0], lFlocs[j][1]); ctx.stroke();
+          }
+        }
+      }
+    }
+    lFlocs.forEach(([fx, fy]) => {
+      const rad = ph.status === "blinding" ? 3.8 : (ph.status === "overdose" ? 7.5 : 9.2);
+      ctx.beginPath(); ctx.arc(fx, fy, rad, 0, Math.PI * 2);
+      ctx.fillStyle = ph.status === "blinding" ? "#f87171" : (ph.status === "overdose" ? "#fbbf24" : "#a78bfa");
+      ctx.fill();
+    });
+    ctx.fillStyle = ph.status === "blinding" ? "#fca5a5" : "#6ee7b7";
+    ctx.font = "800 11px Inter, system-ui, sans-serif";
+    ctx.fillText(ph.status === "blinding" ? "NO FREE WATER RELEASE!" : "DENSE MACRO-FLOCS READY!", ptX + ptW / 2, flY + flH - 12);
+
+    // ---------------------------------------------------------
+    // ZONE 2: 3-ZONE BELT FILTER PRESS CUTAWAY + FILTRATE RECYCLE TO EQ
+    // ---------------------------------------------------------
+    const z2Hi = state.highlight === "gravity" || state.highlight === "wedge" || state.highlight === "press" || state.highlight === "shear" || state.highlight === "filtrate";
+    rr(col2X, stageTop, col2W, stageH, 14);
+    ctx.fillStyle = isFail ? "rgba(42, 16, 26, 0.90)" : "rgba(12, 33, 56, 0.92)"; ctx.fill();
+    ctx.strokeStyle = z2Hi ? "#fbbf24" : (isFail ? "#ef4444" : "#10b981");
+    ctx.lineWidth = z2Hi ? 2.6 : 1.8; ctx.stroke();
+
+    ctx.fillStyle = isFail ? "#fca5a5" : "#34d399"; ctx.font = "900 14px Inter, system-ui, sans-serif";
+    ctx.fillText(state.mode === "high_cake_press" ? "2. HIGH-PRESSURE DEWATERING (30% DS)" : "2. 3-ZONE BELT FILTER PRESS CUTAWAY", col2X + col2W / 2, stageTop + 22);
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "700 11.5px Inter, system-ui, sans-serif";
+    ctx.fillText("Gravity Drainage (1% → 6%)  →  Wedge (6% → 12%)  →  Shear Rollers (12% → 20%+)", col2X + col2W / 2, stageTop + 39);
+
+    // Pipe from Floc Chamber -> Belt Press
+    const inY = stageTop + stageH * 0.34;
+    ctx.strokeStyle = "#a78bfa"; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.moveTo(col1X + col1W, inY); ctx.lineTo(col2X + 24, inY); ctx.stroke();
+
+    // Belt machine internal coordinates
+    const mX = col2X + 24, mW = col2W - 48;
+    const mTop = stageTop + 64, mBot = stageTop + stageH - 108;
+    const mH = mBot - mTop;
+    const xG = mX + mW * 0.36; // End of Gravity Zone
+    const xW = mX + mW * 0.60; // End of Wedge Zone
+    const xS = mX + mW * 0.96; // End of Shear Rollers
+
+    // Subtle zone divider highlights
+    const zBoxes = [
+      { id: "gravity", x: mX, w: xG - mX, lbl: "ZONE 1: GRAVITY DRAIN", sub: "Drops ~60% of free water", col: "#38bdf8" },
+      { id: "wedge", x: xG, w: xW - xG, lbl: "ZONE 2: WEDGE", sub: "Gradual pressure", col: "#fbbf24" },
+      { id: "press", x: xW, w: xS - xW, lbl: "ZONE 3: S-ROLLERS", sub: "High shear squeeze", col: "#34d399" }
+    ];
+    zBoxes.forEach(zb => {
+      const hi = state.highlight === zb.id || (zb.id === "press" && state.highlight === "shear");
+      rr(zb.x + 2, mTop, zb.w - 4, mH, 8);
+      ctx.fillStyle = hi ? "rgba(251, 191, 36, 0.14)" : "rgba(15, 35, 58, 0.45)"; ctx.fill();
+      ctx.strokeStyle = hi ? "#fbbf24" : "rgba(148, 163, 184, 0.22)"; ctx.lineWidth = hi ? 2.2 : 1; ctx.stroke();
+      ctx.fillStyle = zb.col; ctx.font = "900 11px Inter, system-ui, sans-serif";
+      ctx.fillText(zb.lbl, zb.x + zb.w / 2, mTop + 16);
+      ctx.fillStyle = "#94a3b8"; ctx.font = "700 10px Inter, system-ui, sans-serif";
+      ctx.fillText(zb.sub, zb.x + zb.w / 2, mTop + 31);
+    });
+
+    // Belt tracks + animated sludge layer
+    const beltY = mTop + mH * 0.50;
+    // Lower gravity belt
+    ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(mX + 8, beltY); ctx.lineTo(xW, beltY); ctx.stroke();
+    // Upper converging wedge belt
+    ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(xG, beltY - 46); ctx.lineTo(xW, beltY - 10); ctx.stroke();
+
+    // Sludge cake thickness tapering from left -> right
+    ctx.fillStyle = isFail ? "#78350f" : "#92400e";
+    ctx.beginPath();
+    ctx.moveTo(mX + 10, beltY - 26);
+    ctx.lineTo(xG, beltY - 18);
+    ctx.lineTo(xW, beltY - 8);
+    ctx.lineTo(xW, beltY - 2);
+    ctx.lineTo(mX + 10, beltY - 2);
+    ctx.closePath(); ctx.fill();
+
+    // Animated floc particles riding the belt
+    for (const f of flocs) {
+      const fx = mX + 12 + f.u * (xW - mX - 16);
+      const fy = beltY - 8 + f.yOff * (f.u < 0.5 ? 12 : 4);
+      ctx.beginPath(); ctx.arc(fx, fy, ph.status === "blinding" ? 2.2 : f.r * 0.75, 0, Math.PI * 2);
+      ctx.fillStyle = ph.status === "blinding" ? "#f87171" : "#d97706"; ctx.fill();
+    }
+
+    // Free water dripping through gravity & wedge mesh into filtrate trough
+    for (const d of drips) {
+      const dx = mX + 18 + d.xFrac * (xW - mX - 28);
+      const dy = beltY + 4 + d.yProg * (mBot - beltY - 12);
+      ctx.beginPath(); ctx.arc(dx, dy, 2.5, 0, Math.PI * 2);
+      ctx.fillStyle = isFail ? "#a16207" : "#38bdf8"; ctx.fill();
+    }
+
+    // S-curve Shear Rollers in Zone 3
+    const rR = Math.min(24, (xS - xW) * 0.13);
+    const r1x = xW + (xS - xW) * 0.22, r1y = beltY - 24;
+    const r2x = xW + (xS - xW) * 0.48, r2y = beltY + 24;
+    const r3x = xW + (xS - xW) * 0.72, r3y = beltY - 20;
+    const r4x = xW + (xS - xW) * 0.88, r4y = beltY + 18;
+    // Belt path snaking around rollers
+    ctx.strokeStyle = isFail ? "#f87171" : "#34d399"; ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(xW, beltY - 4); ctx.lineTo(r1x, r1y - rR); ctx.lineTo(r2x, r2y + rR);
+    ctx.lineTo(r3x, r3y - rR); ctx.lineTo(r4x, r4y + rR); ctx.lineTo(xS + 14, beltY + 14);
+    ctx.stroke();
+
+    const rollerHi = state.highlight === "press" || state.highlight === "shear";
+    drawRoller(r1x, r1y, rR, state.time * 4.5, rollerHi);
+    drawRoller(r2x, r2y, rR, -state.time * 4.5, rollerHi);
+    drawRoller(r3x, r3y, rR * 0.9, state.time * 5.0, rollerHi);
+    drawRoller(r4x, r4y, rR * 0.82, -state.time * 5.5, rollerHi);
+
+    // Doctor blade scraping dry cake out + animated cake flakes dropping
+    ctx.strokeStyle = "#f8fafc"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(xS - 2, beltY + 10); ctx.lineTo(xS + 20, beltY + 28); ctx.stroke();
+    for (let k = 0; k < 5; k++) {
+      const dropProg = ((state.time * 0.85 + k * 0.2) % 1);
+      const cxk = xS + 8 + Math.sin(k * 2.3) * 5;
+      const cyk = beltY + 26 + dropProg * (mBot - beltY - 38);
+      rr(cxk - 4, cyk - 2.5, 8, 5, 2);
+      ctx.fillStyle = isFail ? "#ef4444" : "#34d399"; ctx.fill();
+    }
+
+    // Bottom Filtrate Collection Pan & Hidden Recycle Loop to EQ Tank!
+    const panY = mBot + 12, panH = stageTop + stageH - panY - 12;
+    const filHi = state.highlight === "filtrate";
+    rr(col2X + 16, panY, col2W - 32, panH, 10);
+    ctx.fillStyle = filHi ? "rgba(146, 64, 14, 0.72)" : "rgba(120, 53, 15, 0.42)"; ctx.fill();
+    ctx.strokeStyle = filHi ? "#fbbf24" : "#f59e0b"; ctx.lineWidth = filHi ? 2.6 : 1.5; ctx.stroke();
+
+    ctx.fillStyle = "#fde68a"; ctx.font = "900 12.5px Inter, system-ui, sans-serif";
+    ctx.fillText(`⚠ HIDDEN RECYCLE LOOP: FILTRATE + BELT WASH → EQUALIZATION TANK`, col2X + col2W / 2, panY + 26);
+    ctx.fillStyle = "#fed7aa"; ctx.font = "800 12px Inter, system-ui, sans-serif";
+    ctx.fillText(`Flow back to EQ: ~${ph.eqRecycleM3d} m³/d (${ph.waterRemoved} filtrate + wash) · Filtrate TSS: ${ph.filtrateTss} mg/L`, col2X + col2W / 2, panY + 52);
+    ctx.fillStyle = "#f8fafc"; ctx.font = "700 11px Inter, system-ui, sans-serif";
+    ctx.fillText(isFail ? "Blinded belt sends muddy 2,800 mg/L TSS back into your biological train!" : "Good polymer keeps filtrate clear (<200 mg/L TSS) so EQ never gets shocked!", col2X + col2W / 2, panY + 74);
+
+    // ---------------------------------------------------------
+    // ZONE 3: VOLUME SHRINKAGE VISUAL + CAKE & HAULING ECONOMICS
+    // ---------------------------------------------------------
+    const z3Hi = state.highlight === "cake";
+    rr(col3X, stageTop, col3W, stageH, 14);
+    ctx.fillStyle = isFail ? "rgba(45, 18, 28, 0.90)" : "rgba(10, 38, 52, 0.92)"; ctx.fill();
+    ctx.strokeStyle = z3Hi ? "#fbbf24" : (isFail ? "#ef4444" : "#10b981");
+    ctx.lineWidth = z3Hi ? 2.8 : 2.0; ctx.stroke();
+
+    ctx.fillStyle = isFail ? "#fca5a5" : "#6ee7b7"; ctx.font = "900 14px Inter, system-ui, sans-serif";
+    ctx.fillText("3. DEWATERED CAKE OUTPUT", col3X + col3W / 2, stageTop + 22);
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "700 11.5px Inter, system-ui, sans-serif";
+    ctx.fillText("Mass Balance: V₂ = V₁ × (C₁ / C₂)", col3X + col3W / 2, stageTop + 39);
+
+    // Visual Volume Comparison Box (100 m3 block vs outVol m3 block)
+    const vbX = col3X + 16, vbW = col3W - 32, vbY = stageTop + 56, vbH = stageH * 0.44;
+    rr(vbX, vbY, vbW, vbH, 10);
+    ctx.fillStyle = "#0b2239"; ctx.fill(); ctx.strokeStyle = "#2b567f"; ctx.lineWidth = 1.4; ctx.stroke();
+
+    ctx.fillStyle = "#94a3b8"; ctx.font = "800 11px Inter, system-ui, sans-serif";
+    ctx.fillText("SAME 1 TON DRY SOLIDS — VISUAL VOLUME:", vbX + vbW / 2, vbY + 20);
+
+    // Left column: 100 m3 tall water column | Right column: shrunken cake block
+    const barMaxH = vbH - 72;
+    const c1X = vbX + vbW * 0.14, cW = vbW * 0.28;
+    const c2X = vbX + vbW * 0.58;
+    const baseLine = vbY + vbH - 34;
+
+    // 100 m3 bar
+    rr(c1X, baseLine - barMaxH, cW, barMaxH, 6);
+    ctx.fillStyle = "#0284c7"; ctx.fill();
+    ctx.fillStyle = "#ffffff"; ctx.font = "900 13px Inter, system-ui, sans-serif";
+    ctx.fillText("100 m³", c1X + cW / 2, baseLine - barMaxH / 2 + 4);
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "800 10.5px Inter, system-ui, sans-serif";
+    ctx.fillText("1% DS (20 trucks)", c1X + cW / 2, baseLine + 16);
+
+    // Shrunken cake bar
+    const h2 = Math.max(12, barMaxH * (ph.outVol / 100));
+    rr(c2X, baseLine - h2, cW, h2, 5);
+    ctx.fillStyle = isFail ? "#ef4444" : "#10b981"; ctx.fill();
+    ctx.fillStyle = isFail ? "#fca5a5" : "#34d399"; ctx.font = "900 15px Inter, system-ui, sans-serif";
+    ctx.fillText(`${ph.outVol} m³`, c2X + cW / 2, baseLine - h2 - 10);
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "800 10.5px Inter, system-ui, sans-serif";
+    ctx.fillText(`${ph.effDs.toFixed(0)}% DS (${ph.trucksOut} trk)`, c2X + cW / 2, baseLine + 16);
+
+    // Big Shrink Multiplier Badge in middle
+    drawBadge(vbX + vbW / 2, vbY + vbH * 0.44, `${ph.shrinkFactor}×`, "rgba(15, 23, 42, 0.96)", "#fbbf24", "#fbbf24", 15);
+
+    // Economics Box at bottom of Zone 3
+    const ecY = vbY + vbH + 14, ecH = stageTop + stageH - ecY - 12;
+    rr(vbX, ecY, vbW, ecH, 10);
+    ctx.fillStyle = isFail ? "rgba(127, 29, 29, 0.35)" : "rgba(6, 78, 59, 0.38)"; ctx.fill();
+    ctx.strokeStyle = isFail ? "#f87171" : "#34d399"; ctx.lineWidth = 1.5; ctx.stroke();
+
+    ctx.fillStyle = "#a7f3d0"; ctx.font = "900 12px Inter, system-ui, sans-serif";
+    ctx.fillText("SLUDGE HAULING ECONOMICS (@ $28/m³)", vbX + vbW / 2, ecY + 24);
+    ctx.fillStyle = "#ffffff"; ctx.font = "900 26px Inter, system-ui, sans-serif";
+    ctx.fillText(`$${(ph.annualSaveUsd / 1000).toFixed(0)}k / yr SAVED`, vbX + vbW / 2, ecY + ecH * 0.52);
+    ctx.fillStyle = "#fde68a"; ctx.font = "800 11px Inter, system-ui, sans-serif";
+    ctx.fillText(`Haul Cost: $${(ph.annualHaulUsd / 1000).toFixed(0)}k/yr · Polymer: $${(ph.polyCostYr / 1000).toFixed(1)}k/yr`, vbX + vbW / 2, ecY + ecH - 16);
+
+    // Bottom 4 KPI cards
+    const kpiY = stageBot + 10, gap = 10, cw = (availW - gap * 3) / 4;
+    const cards = [
+      { lbl: "CAKE VOLUME OUT", val: `${ph.outVol} m³/d`, sub: `Down from 100 m³/d (${ph.shrinkFactor}×)`, col: isFail ? "#f87171" : "#34d399" },
+      { lbl: "CAKE SOLIDS / WATER", val: `${ph.effDs.toFixed(0)}% DS`, sub: `${ph.moisturePct}% water · ${ph.trucksOut} ${trkWordLow}/d`, col: "#38bdf8" },
+      { lbl: "POLYMER DOSE", val: `${ph.poly.toFixed(1)} kg/t`, sub: ph.status === "optimal" ? "Optimal macro-floc" : "Belt blinding / slip!", col: ph.status === "optimal" ? "#a78bfa" : "#f87171" },
+      { lbl: "FILTRATE TO EQ", val: `${ph.eqRecycleM3d} m³/d`, sub: `TSS ${ph.filtrateTss} mg/L recycle`, col: "#fbbf24" }
+    ];
+    cards.forEach((c, idx) => {
+      const rx = padX + idx * (cw + gap);
+      rr(rx, kpiY, cw, kpiH, 10); ctx.fillStyle = "rgba(12, 31, 54, 0.94)"; ctx.fill();
+      ctx.strokeStyle = c.col; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#94a3b8"; ctx.font = "800 11px Inter, system-ui, sans-serif"; ctx.fillText(c.lbl, rx + 14, kpiY + 20);
+      ctx.fillStyle = c.col; ctx.font = "900 23px Inter, system-ui, sans-serif"; ctx.fillText(c.val, rx + 14, kpiY + 49);
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "700 11.5px Inter, system-ui, sans-serif"; ctx.fillText(c.sub, rx + 14, kpiY + kpiH - 11);
+    });
+  }
+
+  // SCENE 2: THE HYPERBOLIC VOLUME CLIFF CURVE (V = 100 / %DS)
+  function drawVolumeParadoxScene(ph, topY, botY, padX, portrait) {
+    const availW = W - padX * 2, availH = botY - topY;
+    const bx = padX + 10, by = topY + 14, bw = availW - 20, bh = availH - 28;
+    rr(bx, by, bw, bh, 16);
+    ctx.fillStyle = "rgba(11, 29, 50, 0.94)"; ctx.fill();
+    ctx.strokeStyle = "#2b5b88"; ctx.lineWidth = 1.8; ctx.stroke();
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#38bdf8"; ctx.font = `900 ${portrait ? 20 : 23}px Inter, system-ui, sans-serif`;
+    ctx.fillText("THE SLUDGE VOLUME CLIFF: V₂ = V₁ × (C₁ / C₂)  [1 TON DRY SOLIDS]", bx + bw / 2, by + 36);
+    ctx.fillStyle = "#fbbf24"; ctx.font = `800 ${portrait ? 14 : 16}px Inter, system-ui, sans-serif`;
+    ctx.fillText("1% → 20% removes 95 m³ (95% savings!)  ·  20% → 30% only removes 1.7 m³ more!", bx + bw / 2, by + 62);
+
+    const px = bx + 74, py = by + 94, pw = bw - 110, phH = bh - (portrait ? 220 : 168);
+    const xD = (ds) => px + ((ds - 1) / 34) * pw;
+    const yV = (v) => py + phH - (Math.min(105, v) / 105) * phH;
+
+    for (const v of [0, 20, 40, 60, 80, 100]) {
+      const yy = yV(v);
+      ctx.strokeStyle = "rgba(148,163,184,0.16)"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(px, yy); ctx.lineTo(px + pw, yy); ctx.stroke();
+      ctx.fillStyle = "#94a3b8"; ctx.font = "800 13px Inter, system-ui, sans-serif"; ctx.textAlign = "right";
+      ctx.fillText(`${v} m³`, px - 10, yy + 4);
+    }
+    ctx.textAlign = "center";
+    for (const ds of [1, 5, 10, 15, 20, 25, 30, 35]) {
+      const xx = xD(ds);
+      ctx.fillStyle = ds === 20 ? "#34d399" : "#cbd5e1";
+      ctx.font = `800 ${portrait ? 13 : 13.5}px Inter, system-ui, sans-serif`;
+      ctx.fillText(`${ds}% DS`, xx, py + phH + 24);
+    }
+
+    // Sweet-spot shaded zone (18% - 25% DS)
+    ctx.fillStyle = "rgba(16, 185, 129, 0.14)";
+    ctx.fillRect(xD(18), py, xD(25) - xD(18), phH);
+    ctx.fillStyle = "#6ee7b7"; ctx.font = "900 13px Inter, system-ui, sans-serif";
+    ctx.fillText("BELT PRESS SWEET SPOT", (xD(18) + xD(25)) / 2, py + 24);
+
+    // Hyperbolic curve V = 100 / ds
+    ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 4;
+    ctx.beginPath();
+    for (let s = 0; s <= 120; s++) {
+      const ds = 1 + (s / 120) * 34;
+      const xx = xD(ds), yy = yV(100 / ds);
+      if (s === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+    }
+    ctx.stroke();
+
+    // Key milestone callout dots
+    const pts = [
+      { ds: 1, lbl: "1% DS = 100 m³ (20 trucks)", dx: 124, dy: 12, col: "#f87171" },
+      { ds: 5, lbl: "5% Thickened = 20 m³ (4 trucks)", dx: 118, dy: -16, col: "#fbbf24" },
+      { ds: 20, lbl: "20% Belt Press = 5 m³ (1 truck!)", dx: 0, dy: -26, col: "#34d399" },
+      { ds: 30, lbl: "30% Plate-Frame = 3.3 m³", dx: -30, dy: -24, col: "#a78bfa" }
+    ];
+    pts.forEach(pt => {
+      const cx = xD(pt.ds), cy = yV(100 / pt.ds);
+      ctx.beginPath(); ctx.arc(cx, cy, 7, 0, Math.PI * 2);
+      ctx.fillStyle = pt.col; ctx.fill();
+      ctx.strokeStyle = "#071322"; ctx.lineWidth = 2.2; ctx.stroke();
+      drawBadge(cx + pt.dx, cy + pt.dy, pt.lbl, "rgba(15, 35, 58, 0.96)", pt.col, pt.col, portrait ? 11.5 : 12.5);
+    });
+
+    // Live active cursor dot
+    const curX = xD(Math.min(35, Math.max(1, ph.effDs))), curY = yV(ph.outVol);
+    ctx.beginPath(); ctx.arc(curX, curY, 10, 0, Math.PI * 2);
+    ctx.strokeStyle = "#fef08a"; ctx.lineWidth = 3; ctx.stroke();
+  }
+
+  // SCENE 3: DEWATERING TECHNOLOGY COMPARISON MATRIX
+  function drawDewateringMatrixScene(topY, botY, padX, portrait) {
+    const availW = W - padX * 2, availH = botY - topY;
+    const bx = padX + 10, by = topY + 12, bw = availW - 20, bh = availH - 24;
+    rr(bx, by, bw, bh, 16);
+    ctx.fillStyle = "rgba(11, 29, 50, 0.94)"; ctx.fill();
+    ctx.strokeStyle = "#2b5b88"; ctx.lineWidth = 1.8; ctx.stroke();
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#38bdf8"; ctx.font = `900 ${portrait ? 19 : 23}px Inter, system-ui, sans-serif`;
+    ctx.fillText("SLUDGE DEWATERING EQUIPMENT DECISION MATRIX", bx + bw / 2, by + 36);
+    ctx.fillStyle = "#94a3b8"; ctx.font = `700 ${portrait ? 13 : 15}px Inter, system-ui, sans-serif`;
+    ctx.fillText("Why 90% of small-to-medium WWTPs stop at 18–25% DS mechanical dewatering instead of thermal drying", bx + bw / 2, by + 60);
+
+    const headers = ["EQUIPMENT", "CAKE %DS", "VOL FROM 100 m³", "POLYMER", "ENERGY / NOTE"];
+    const rows = [
+      { id: "m1", vals: ["1. Gravity Thickener", "2 – 4% DS", "25 – 50 m³", "0–1 kg/t", "Low kWh · Pre-stage only"], col: "#fbbf24" },
+      { id: "m2", vals: ["2. Belt Filter Press", "18 – 24% DS", "4.2 – 5.5 m³", "4–6 kg/t", "Low kWh · Needs wash water"], col: "#34d399" },
+      { id: "m3", vals: ["3. Decanter Centrifuge", "22 – 28% DS", "3.6 – 4.5 m³", "6–10 kg/t", "Sealed odor · Higher kWh"], col: "#38bdf8" },
+      { id: "m4", vals: ["4. Plate-Frame Press", "28 – 38% DS", "2.6 – 3.6 m³", "FeCl₃/Lime", "Batch cycle · Driest cake"], col: "#a78bfa" }
+    ];
+    const colFrac = [0.25, 0.15, 0.19, 0.15, 0.26];
+    const tx = bx + 20, tw = bw - 40, ty = by + 78, rh = (bh - 115) / 5;
+
+    rr(tx, ty, tw, rh * 0.78, 8); ctx.fillStyle = "#163b60"; ctx.fill();
+    let cx = tx;
+    headers.forEach((h, i) => {
+      const cw = tw * colFrac[i];
+      ctx.fillStyle = "#e0f2fe"; ctx.font = `900 ${portrait ? 11 : 14}px Inter, system-ui, sans-serif`;
+      ctx.textAlign = i === 0 ? "left" : "center";
+      ctx.fillText(h, i === 0 ? cx + 14 : cx + cw / 2, ty + rh * 0.44);
+      cx += cw;
+    });
+
+    rows.forEach((r, ri) => {
+      const ry = ty + rh * 0.9 + ri * rh;
+      const hi = state.highlight === r.id;
+      rr(tx, ry, tw, rh * 0.84, 10);
+      ctx.fillStyle = hi ? "rgba(14, 74, 110, 0.88)" : "rgba(9, 24, 42, 0.84)"; ctx.fill();
+      ctx.strokeStyle = hi ? "#fbbf24" : r.col; ctx.lineWidth = hi ? 3.0 : 1.5; ctx.stroke();
+
+      let rx = tx;
+      r.vals.forEach((v, ci) => {
+        const cw = tw * colFrac[ci];
+        ctx.fillStyle = ci === 0 ? r.col : "#f8fafc";
+        ctx.font = `${ci === 0 ? 900 : 800} ${portrait ? 11.5 : 15}px Inter, system-ui, sans-serif`;
+        ctx.textAlign = ci === 0 ? "left" : "center";
+        ctx.fillText(v, ci === 0 ? rx + 14 : rx + cw / 2, ry + rh * 0.46);
+        rx += cw;
+      });
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+    bgGrad.addColorStop(0, "#081729"); bgGrad.addColorStop(1, "#0b223a");
+    ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, W, H);
+
+    const portrait = W < H * 0.92;
+    const padX = portrait ? 14 : 26;
+    const topY = CAPTURE ? (portrait ? 148 : 74) : 12;
+    const botY = CAPTURE ? (portrait ? H - 315 : H - 148) : H - 10;
+
+    const ph = computePhysics();
+    if (state.scene === "volume_paradox") drawVolumeParadoxScene(ph, topY, botY, padX, portrait);
+    else if (state.scene === "dewatering_matrix") drawDewateringMatrixScene(topY, botY, padX, portrait);
+    else drawSimScene(ph, topY, botY, padX, portrait);
+  }
+
+  function updateHUD() {
+    const ph = computePhysics();
+    if (dsVal) dsVal.textContent = `${ph.effDs.toFixed(0)}% DS (${ph.moisturePct}% Water)`;
+    if (polyVal) {
+      polyVal.textContent = `${ph.poly.toFixed(1)} kg/t DS`;
+      polyVal.style.color = ph.status === "optimal" ? "#a78bfa" : "#f87171";
+    }
+    if (!capSub || !capMain) return;
+    if (ph.status === "blinding") {
+      capSub.textContent = `BELT BLINDING FAILURE · ZERO POLYMER -> ONLY ${ph.effDs.toFixed(0)}% DS SOUP!`;
+      capMain.textContent = `Without cationic polymer to neutralize negative colloidal charge, fine sludge particles plug filter-cloth pores immediately and send 2,800 mg/L TSS back to Equalization!`;
+    } else if (ph.status === "overdose") {
+      capSub.textContent = `POLYMER OVERDOSE (${ph.poly.toFixed(1)} kg/t) · SLIMY CAKE EXTRUSION & WASTED OPEX!`;
+      capMain.textContent = `Over-dosing polymer coats the belt mesh with slippery gel, squeezing wet sludge sideways off the shear rollers and burning thousands of dollars in chemical cost!`;
+    } else {
+      capSub.textContent = `99% WATER (100 m³) → ${ph.moisturePct}% WATER (${ph.outVol} m³) = ${ph.shrinkFactor}× VOLUME REDUCTION!`;
+      capMain.textContent = `Dry solids stay constant at 1 ton/day — stripping ${ph.waterRemoved} m³ of water shrinks 20 tanker trucks down to ${ph.trucksOut} dump truck(s) and saves $${(ph.annualSaveUsd/1000).toFixed(0)}k/year!`;
+    }
+  }
+
+  function applyStateObj(cfg) {
+    if (!cfg) return;
+    if (cfg.scene) state.scene = cfg.scene;
+    if (cfg.mode) {
+      state.mode = cfg.mode;
+      document.querySelectorAll(".btn[data-mode]").forEach(b => b.classList.toggle("active", b.dataset.mode === cfg.mode));
+      if (cfg.mode === "optimal_belt" && cfg.cakeDs == null && cfg.polymer == null) {
+        state.targetDs = 20; state.targetPoly = 5.0;
+        if (cfg.instant) { state.cakeDs = 20; state.polymer = 5.0; }
+      } else if (cfg.mode === "no_polymer_fail" && cfg.polymer == null) {
+        state.targetPoly = 0.0; if (cfg.instant) state.polymer = 0.0;
+      } else if (cfg.mode === "overdose_slip" && cfg.polymer == null) {
+        state.targetPoly = 11.0; if (cfg.instant) state.polymer = 11.0;
+      } else if (cfg.mode === "high_cake_press" && cfg.cakeDs == null) {
+        state.targetDs = 30; state.targetPoly = 6.0;
+        if (cfg.instant) { state.cakeDs = 30; state.polymer = 6.0; }
+      }
+      if (dsSlider) dsSlider.value = String(state.targetDs);
+      if (polySlider) polySlider.value = String(state.targetPoly);
+    }
+    if (typeof cfg.cakeDs === "number") {
+      state.targetDs = cfg.cakeDs;
+      if (cfg.instant) state.cakeDs = cfg.cakeDs;
+      if (dsSlider) dsSlider.value = String(cfg.cakeDs);
+    }
+    if (typeof cfg.polymer === "number") {
+      state.targetPoly = cfg.polymer;
+      if (cfg.instant) state.polymer = cfg.polymer;
+      if (polySlider) polySlider.value = String(cfg.polymer);
+    }
+    if ("highlight" in cfg) state.highlight = cfg.highlight;
+    if ("callout" in cfg) state.callout = cfg.callout;
+    if (cfg.pill && capPill) capPill.textContent = cfg.pill;
+    if (cfg.sub && capSub) capSub.textContent = cfg.sub;
+    if (cfg.caption && capMain) capMain.textContent = cfg.caption;
+    if (cfg.params) applyStateObj(cfg.params);
+    if (!cfg.caption && !CAPTURE) updateHUD();
+  }
+
+  dsSlider.addEventListener("input", () => applyStateObj({ cakeDs: parseFloat(dsSlider.value) }));
+  polySlider.addEventListener("input", () => applyStateObj({ polymer: parseFloat(polySlider.value) }));
+  document.querySelectorAll(".btn[data-mode]").forEach(btn => btn.addEventListener("click", () => applyStateObj({ mode: btn.dataset.mode })));
+
+  window.__SIM__ = {
+    resize() { resize(); draw(); },
+    setTargetParams(p) { applyStateObj(p); },
+    applyCue(c) { applyStateObj(c); },
+    setProgress(pct) { if (progFill) progFill.style.width = `${Math.max(0, Math.min(100, Number(pct) || 0)).toFixed(2)}%`; },
+    setChapter(p, s, t) { applyStateObj({ pill: p, sub: s, caption: t }); },
+    warmup(n, dt = 1 / 60) { for (let i = 0; i < n; i++) step(dt); draw(); },
+    step(dt = 1 / 60) { step(dt); draw(); return { tick: state.tick, outVol: computePhysics().outVol }; }
+  };
+
+  updateHUD();
+  draw();
+  if (!CAPTURE) {
+    let last = performance.now();
+    (function loop(now) {
+      const dt = Math.min(0.05, Math.max(0.005, (now - last) / 1000));
+      last = now; step(dt); draw(); requestAnimationFrame(loop);
+    })(last);
+  }
+})();
+</script>
+<script>
+  if (!/[?&]capture=1\b/.test(location.search) && location.protocol.startsWith("http")) {
+    const s = document.createElement("script");
+    s.async = true;
+    s.setAttribute("data-goatcounter", "https://watertech.goatcounter.com/count");
+    s.src = "https://gc.zgo.at/count.js";
+    document.head.appendChild(s);
+  }
+</script>
+</body>
+</html>
