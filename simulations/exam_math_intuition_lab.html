@@ -4,91 +4,110 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Wastewater Exam Math Visual Intuition Lab (8.34 · 7.48 · 2.31 · F/M) — WaterTech Explained</title>
-<link rel="stylesheet" href="sim_responsive.css?v=2" />
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
     width: 100%; height: 100%; overflow: hidden;
     font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: #0b1626; color: #f8fafc;
+    background: #f5f8fc; color: #0f172a;
   }
-  #wrap { position: relative; width: 100vw; height: 100vh; display: flex; flex-direction: column; }
-  canvas#sim { width: 100%; height: 100%; display: block; flex: 1; }
-  .hud {
-    position: absolute; top: 18px; left: 26px; right: 26px;
-    display: flex; align-items: center; justify-content: space-between;
-    pointer-events: none; z-index: 10;
+  #wrap {
+    display: flex; flex-direction: row; width: 100vw; height: 100vh; overflow: hidden;
   }
-  .pill {
-    display: inline-flex; align-items: center; gap: 9px;
-    padding: 7px 16px; border-radius: 999px; font-size: 14px; font-weight: 800;
-    letter-spacing: 0.04em; background: rgba(15, 23, 42, 0.90);
-    border: 1.5px solid rgba(14, 165, 233, 0.55); color: #e0f2fe;
+  #stageBox {
+    position: relative; flex: 1 1 auto; min-width: 0; min-height: 0;
+    height: 100%; overflow: hidden; background: #f5f8fc;
   }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px #10b981; }
-  .sub {
-    padding: 7px 14px; border-radius: 8px; font-size: 14px; font-weight: 700;
-    background: rgba(255, 255, 255, 0.92); color: #1e293b;
-    border: 1px solid rgba(15, 23, 42, 0.14);
-  }
+  canvas#sim { width: 100%; height: 100%; display: block; }
+  .prog { position: absolute; top: 0; left: 0; right: 0; height: 4px; background: rgba(15,23,42,0.10); z-index: 20; }
+  .prog-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #0ea5e9, #10b981); }
   .cap-wrap {
-    position: absolute; left: 40px; right: 40px; bottom: 20px;
+    position: absolute; left: 24px; right: 24px; bottom: 18px;
     display: flex; justify-content: center; pointer-events: none; z-index: 12;
   }
   .cap-box {
-    max-width: 1260px; padding: 12px 24px; border-radius: 12px;
+    max-width: 1260px; padding: 11px 22px; border-radius: 12px;
     background: rgba(15, 23, 42, 0.92); border: 1.5px solid rgba(14, 165, 233, 0.45);
-    color: #f8fafc; font-size: 20px; font-weight: 600; line-height: 1.36; text-align: center;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    color: #f8fafc; font-size: clamp(13px, 1.35vw, 20px); font-weight: 600; line-height: 1.35; text-align: center;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.30);
   }
   .cap-box:empty { display: none; }
-  .prog { position: absolute; top: 0; left: 0; right: 0; height: 4px; background: rgba(15,23,42,0.12); z-index: 20; }
-  .prog-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #0ea5e9, #10b981); }
-  /* Interactive controls bar (hidden in capture=1 headless mode) */
+
+  /* Docked Sidebar in Interactive Browser Mode — ZERO overlap at any zoom/viewport! */
   #controls {
-    position: absolute; top: 68px; right: 26px; width: 310px;
-    background: rgba(255, 255, 255, 0.96); color: #0f172a;
-    border: 1px solid rgba(15,23,42,0.15); border-radius: 14px;
-    padding: 14px 16px; box-shadow: 0 12px 30px rgba(15,23,42,0.14);
+    width: 288px; flex: 0 0 288px; height: 100%;
+    background: #ffffff; color: #0f172a;
+    border-left: 1px solid rgba(15,23,42,0.12);
+    padding: 18px 16px; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 14px;
+    box-shadow: -6px 0 24px rgba(15,23,42,0.06);
     z-index: 18; font-size: 13px;
   }
   body.capture #controls { display: none !important; }
-  .tab-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+  .brand-mini { font-size: 11px; font-weight: 900; letter-spacing: 0.08em; color: #0284c7; text-transform: uppercase; }
+  .ctrl-title { font-size: 16px; font-weight: 900; color: #0f172a; margin-top: 2px; }
+  .tab-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
   .tab-btn {
     border: 1px solid #cbd5e1; background: #f1f5f9; color: #334155;
-    font-weight: 800; font-size: 11.5px; padding: 7px 4px; border-radius: 8px; cursor: pointer;
+    font-weight: 800; font-size: 11.5px; padding: 9px 4px; border-radius: 8px; cursor: pointer;
+    transition: background 0.15s, color 0.15s;
   }
   .tab-btn.active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
-  .ctrl-g { margin-bottom: 10px; }
-  .ctrl-g label { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 4px; color: #1e293b; }
-  .ctrl-g input[type="range"] { width: 100%; accent-color: #0ea5e9; }
-  .back-link { display: inline-block; margin-top: 4px; font-size: 12px; font-weight: 700; color: #0284c7; text-decoration: none; }
-  @media (max-aspect-ratio: 1/1) {
-    .hud { top: 42px; left: 24px; right: 24px; flex-direction: column; align-items: flex-start; gap: 8px; }
-    .cap-wrap { left: 22px; right: 22px; bottom: 68px; }
-    .cap-box { font-size: 22px; padding: 14px 20px; }
-    #controls { top: auto; bottom: 14px; left: 14px; right: 14px; width: auto; }
+  .ctrl-g { margin-bottom: 12px; }
+  .ctrl-g label { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 5px; color: #1e293b; font-size: 12.5px; }
+  .ctrl-g input[type="range"] { width: 100%; accent-color: #0ea5e9; cursor: pointer; }
+  .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .preset-btn {
+    border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a;
+    font-weight: 700; font-size: 11px; padding: 6px 9px; border-radius: 7px; cursor: pointer;
+  }
+  .preset-btn:hover { background: #e0f2fe; border-color: #38bdf8; }
+  .tip-card {
+    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
+    padding: 10px 12px; font-size: 12px; line-height: 1.45; color: #475569;
+  }
+  .back-link { margin-top: auto; font-size: 12.5px; font-weight: 800; color: #0284c7; text-decoration: none; padding-top: 8px; }
+  .back-link:hover { text-decoration: underline; }
+
+  /* Narrow / Tablet / Mobile: stack canvas on top + compact docked control bar at bottom */
+  @media (max-width: 960px) {
+    #wrap { flex-direction: column; }
+    #stageBox { flex: 1 1 auto; height: auto; }
+    #controls {
+      width: 100%; flex: 0 0 auto; height: auto; max-height: 36vh;
+      border-left: none; border-top: 1px solid rgba(15,23,42,0.14);
+      padding: 12px 14px; gap: 10px; box-shadow: 0 -6px 20px rgba(15,23,42,0.06);
+    }
+    .brand-mini, .ctrl-title, .tip-card { display: none; }
+    .ctrl-g { margin-bottom: 8px; }
+    .back-link { margin-top: 0; padding-top: 0; }
   }
 </style>
 </head>
 <body>
 <div id="wrap">
-  <div class="prog"><div class="prog-bar" id="progBar"></div></div>
-  <canvas id="sim"></canvas>
-  <div class="hud">
-    <div class="pill"><span class="dot"></span><span id="pillEl">EXAM MATH INTUITION LAB</span></div>
-    <div class="sub" id="subEl">8.34 · 7.48 · 2.31 · F/M</div>
+  <div id="stageBox">
+    <div class="prog"><div class="prog-bar" id="progBar"></div></div>
+    <canvas id="sim"></canvas>
+    <div class="cap-wrap"><div class="cap-box" id="capEl"></div></div>
   </div>
-  <div id="controls">
+
+  <aside id="controls" aria-label="Interactive Exam Math Controls">
+    <div>
+      <div class="brand-mini">@WaterTechExplained · Free Lab</div>
+      <div class="ctrl-title">Exam Math Controls</div>
+    </div>
     <div class="tab-row">
       <button class="tab-btn active" data-mode="pounds">8.34 Pie</button>
       <button class="tab-btn" data-mode="hydraulics">7.48 &amp; 2.31</button>
       <button class="tab-btn" data-mode="fm">F/M &amp; MCRT</button>
     </div>
     <div id="ctrlBody"></div>
-    <a class="back-link" href="../index.html">← All WaterTech Labs</a>
-  </div>
-  <div class="cap-wrap"><div class="cap-box" id="capEl"></div></div>
+    <div class="tip-card">
+      <strong>Exam Tip:</strong> Click or drag sliders above to watch how every formula reacts physically — works at any screen size or zoom level.
+    </div>
+    <a class="back-link" href="../index.html">← All WaterTech Interactive Labs</a>
+  </aside>
 </div>
 
 <script>
@@ -96,33 +115,34 @@
   const isCapture = location.search.includes('capture=1');
   if (isCapture) document.body.classList.add('capture');
 
+  const stageBox = document.getElementById('stageBox');
   const canvas = document.getElementById('sim');
   const ctx = canvas.getContext('2d');
-  const pillEl = document.getElementById('pillEl');
-  const subEl = document.getElementById('subEl');
   const capEl = document.getElementById('capEl');
   const progBar = document.getElementById('progBar');
   const ctrlBody = document.getElementById('ctrlBody');
 
-  let W = 1920, H = 1080;
+  // Virtual resolution ensures 100% crisp proportional scaling with ZERO overlap at any zoom or device size!
+  let VW = 1920, VH = 1080;
+  let cssW = 1920, cssH = 1080, dpr = 1;
   let t = 0;
   let chTime = 0;
 
+  let pillText = 'EXAM MATH INTUITION LAB';
+  let subText = '8.34 · 7.48 · 2.31 · F/M';
+
   const state = {
     view_mode: 'pounds',     // 'pounds' | 'hydraulics' | 'fm'
-    // Mode A: 8.34 Pounds Formula + Davidson Pie
     flow_mgd: 2.0,
     conc_mgl: 5.0,
-    purity_pct: 100,         // 100% pure or 12.5% NaOCl bleach!
-    cancel_anim: 1.0,        // 0..1 slashes the two 1,000,000 terms
-    pie_focus: 'lbs',        // 'lbs' | 'mgd' | 'mgl'
-    // Mode B: 7.48 gal/ft3 + 2.31 ft/PSI + Sludge Detention Trap
-    sludge_fill_pct: 0,      // 0..40% settled sludge eating basin volume
-    head_ft: 23.1,           // 2.31..69.3 ft -> 1..30 PSI
-    // Mode C: F/M & MCRT Seesaw
-    influent_bod: 220,       // mg/L
-    mlvss: 2500,             // mg/L
-    tank_mg: 0.50            // Million gallons aeration basin
+    purity_pct: 100,
+    cancel_anim: 1.0,
+    pie_focus: 'lbs',
+    sludge_fill_pct: 0,
+    head_ft: 23.1,
+    influent_bod: 220,
+    mlvss: 2500,
+    tank_mg: 0.50
   };
   const target = { ...state };
 
@@ -139,25 +159,52 @@
     ctx.closePath();
   }
 
-  function drawPaperBg() {
+  function drawViewportPaperBg() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.fillStyle = '#f5f8fc';
-    ctx.fillRect(0, 0, W, H);
-    ctx.strokeStyle = 'rgba(15, 23, 42, 0.05)';
+    ctx.fillRect(0, 0, cssW, cssH);
+    ctx.strokeStyle = 'rgba(15, 23, 42, 0.048)';
     ctx.lineWidth = 1;
-    for (let x = 0; x < W; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
-    for (let y = 0; y < H; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    const step = 36;
+    for (let x = 0; x < cssW; x += step) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, cssH); ctx.stroke(); }
+    for (let y = 0; y < cssH; y += step) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(cssW, y); ctx.stroke(); }
+  }
+
+  function drawTopChrome(isPort) {
+    const padX = isPort ? 36 : 86;
+    const y = isPort ? 44 : 26;
+    // Left Pill
+    ctx.font = '800 15px Inter, sans-serif';
+    const pw = ctx.measureText(pillText).width + 52;
+    roundRect(padX, y, pw, 36, 18);
+    ctx.fillStyle = '#0f172a'; ctx.fill();
+    ctx.strokeStyle = 'rgba(14,165,233,0.6)'; ctx.lineWidth = 1.6; ctx.stroke();
+    ctx.beginPath(); ctx.arc(padX + 18, y + 18, 5, 0, Math.PI * 2);
+    ctx.fillStyle = '#10b981'; ctx.fill();
+    ctx.fillStyle = '#e0f2fe'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(pillText, padX + 32, y + 18);
+
+    // Right Sub-tag (or stacked below pill in portrait)
+    ctx.font = '700 14px Inter, sans-serif';
+    const sw = ctx.measureText(subText).width + 28;
+    const sx = isPort ? padX : (VW - padX - sw);
+    const sy = isPort ? (y + 44) : y;
+    roundRect(sx, sy, sw, 34, 8);
+    ctx.fillStyle = 'rgba(255,255,255,0.94)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(15,23,42,0.14)'; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.fillStyle = '#1e293b'; ctx.textAlign = 'left';
+    ctx.fillText(subText, sx + 14, sy + 17);
+    ctx.textBaseline = 'alphabetic';
   }
 
   // ---------------- MODE A: 8.34 CANCELLATION + DAVIDSON PIE ----------------
-  function drawPoundsMode() {
-    const isPort = H > W;
+  function drawPoundsMode(isPort) {
     const padX = isPort ? 36 : 86;
-    const topY = isPort ? 165 : 108;
-    const contentW = W - padX * 2;
+    const topY = isPort ? 168 : 112;
+    const contentW = VW - padX * 2;
     const lbsPure = state.flow_mgd * state.conc_mgl * 8.34;
     const lbsSol = lbsPure / Math.max(0.05, state.purity_pct / 100);
 
-    // Header Title
     ctx.fillStyle = '#0f172a';
     ctx.font = `900 ${isPort ? 42 : 48}px Inter, sans-serif`;
     ctx.textAlign = 'left';
@@ -170,49 +217,36 @@
     const stripY = topY + 56;
     const stripH = isPort ? 175 : 148;
     roundRect(padX, stripY, contentW, stripH, 16);
-    ctx.fillStyle = '#0f172a';
-    ctx.fill();
-    ctx.strokeStyle = '#0ea5e9';
-    ctx.lineWidth = 2.5;
-    ctx.stroke();
+    ctx.fillStyle = '#0f172a'; ctx.fill();
+    ctx.strokeStyle = '#0ea5e9'; ctx.lineWidth = 2.5; ctx.stroke();
 
     const slash = clamp(state.cancel_anim, 0, 1);
     const cy = stripY + stripH / 2 + 8;
     ctx.textAlign = 'center';
     if (!isPort) {
-      // Three animated terms: Flow × 1,000,000 gal  ×  Conc / 1,000,000  ×  8.34 lbs/gal
       const x1 = padX + contentW * 0.19;
       const x2 = padX + contentW * 0.49;
-      const x3 = padX + contentW * 0.77;
-      const x4 = padX + contentW * 0.92;
+      const x3 = padX + contentW * 0.76;
+      const x4 = padX + contentW * 0.915;
 
       ctx.fillStyle = '#94a3b8'; ctx.font = '800 15px Inter, sans-serif';
       ctx.fillText('FLOW (MGD)', x1, stripY + 32);
       ctx.fillText('CONCENTRATION (mg/L = ppm)', x2, stripY + 32);
       ctx.fillText('WATER WEIGHT', x3, stripY + 32);
 
-      // Flow term
       ctx.fillStyle = '#38bdf8'; ctx.font = '900 32px "JetBrains Mono", monospace';
       ctx.fillText(`${state.flow_mgd.toFixed(1)} × 1,000,000 gal`, x1, cy);
-      // Conc term
       ctx.fillStyle = '#34d399';
       ctx.fillText(`${state.conc_mgl.toFixed(1)} / 1,000,000`, x2, cy);
-      // 8.34 term
       ctx.fillStyle = '#fbbf24';
       ctx.fillText(`×  8.34 lbs/gal`, x3, cy);
-      // Equals
-      ctx.fillStyle = '#ffffff'; ctx.font = '900 36px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#ffffff'; ctx.font = '900 34px "JetBrains Mono", monospace';
       ctx.fillText(`= ${lbsPure.toFixed(1)}`, x4, cy);
 
-      // Animated emerald slash marks crossing out the two 1,000,000 blocks!
       if (slash > 0.05) {
-        ctx.strokeStyle = '#ef4444';
-        ctx.lineWidth = 5;
-        ctx.lineCap = 'round';
-        // Slash #1 over first 1,000,000
+        ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 5; ctx.lineCap = 'round';
         const s1x = x1 - 48, s1y = cy + 12, s1w = 175 * slash;
         ctx.beginPath(); ctx.moveTo(s1x, s1y); ctx.lineTo(s1x + s1w, s1y - 36 * slash); ctx.stroke();
-        // Slash #2 over second 1,000,000
         const s2x = x2 - 20, s2y = cy + 12, s2w = 170 * slash;
         ctx.beginPath(); ctx.moveTo(s2x, s2y); ctx.lineTo(s2x + s2w, s2y - 36 * slash); ctx.stroke();
 
@@ -221,19 +255,19 @@
       }
     } else {
       ctx.fillStyle = '#38bdf8'; ctx.font = '900 28px "JetBrains Mono", monospace';
-      ctx.fillText(`${state.flow_mgd.toFixed(1)} MGD  ×  ${state.conc_mgl.toFixed(1)} mg/L  ×  8.34`, W / 2, stripY + 62);
+      ctx.fillText(`${state.flow_mgd.toFixed(1)} MGD  ×  ${state.conc_mgl.toFixed(1)} mg/L  ×  8.34`, VW / 2, stripY + 62);
       ctx.fillStyle = '#34d399'; ctx.font = '900 42px "JetBrains Mono", monospace';
-      ctx.fillText(`= ${lbsPure.toFixed(1)} lbs/day pure`, W / 2, stripY + 126);
+      ctx.fillText(`= ${lbsPure.toFixed(1)} lbs/day pure`, VW / 2, stripY + 126);
     }
 
-    // Main Lower Area: Left = Interactive Davidson Pie, Right = Physical 1-Gallon Jug + Purity Card
+    // Lower Cards
     const mainY = stripY + stripH + (isPort ? 34 : 30);
-    const mainH = isPort ? 1160 : (H - mainY - 104);
+    const mainH = isPort ? 1160 : (VH - mainY - 102);
     const leftW = isPort ? contentW : contentW * 0.48;
     const rightX = isPort ? padX : padX + leftW + 30;
     const rightW = isPort ? contentW : contentW - leftW - 30;
 
-    // LEFT CARD: DAVIDSON PIE WHEEL
+    // LEFT CARD: DAVIDSON PIE
     const pieH = isPort ? 560 : mainH;
     roundRect(padX, mainY, leftW, pieH, 18);
     ctx.fillStyle = '#ffffff'; ctx.fill();
@@ -246,40 +280,29 @@
     const pcy = mainY + pieH / 2 + 22;
     const rad = Math.min(leftW * 0.34, pieH * 0.38);
 
-    // Top half (lbs/day)
-    ctx.beginPath();
-    ctx.arc(cx, pcy, rad, Math.PI, 0, false);
-    ctx.closePath();
-    ctx.fillStyle = state.pie_focus === 'lbs' ? '#0ea5e9' : '#e0f2fe';
-    ctx.fill();
+    ctx.beginPath(); ctx.arc(cx, pcy, rad, Math.PI, 0, false); ctx.closePath();
+    ctx.fillStyle = state.pie_focus === 'lbs' ? '#0ea5e9' : '#e0f2fe'; ctx.fill();
     ctx.lineWidth = 4; ctx.strokeStyle = '#0f172a'; ctx.stroke();
 
-    // Draw bottom semicircle cleanly as 3 slices from center
     const slices = [
       { key: 'mgd', start: Math.PI * 0.6667, end: Math.PI, lbl: 'MGD', val: state.flow_mgd.toFixed(1), col: '#10b981', lx: -0.58, ly: 0.42 },
       { key: 'mgl', start: Math.PI * 0.3333, end: Math.PI * 0.6667, lbl: 'mg/L', val: state.conc_mgl.toFixed(1), col: '#8b5cf6', lx: 0, ly: 0.62 },
       { key: 'c834', start: 0, end: Math.PI * 0.3333, lbl: '8.34', val: 'lbs/gal', col: '#f59e0b', lx: 0.58, ly: 0.42 }
     ];
     slices.forEach(s => {
-      ctx.beginPath();
-      ctx.moveTo(cx, pcy);
-      ctx.arc(cx, pcy, rad, s.start, s.end, false);
-      ctx.closePath();
+      ctx.beginPath(); ctx.moveTo(cx, pcy); ctx.arc(cx, pcy, rad, s.start, s.end, false); ctx.closePath();
       const active = state.pie_focus === s.key;
-      ctx.fillStyle = active ? s.col : '#f8fafc';
-      ctx.fill();
+      ctx.fillStyle = active ? s.col : '#f8fafc'; ctx.fill();
       ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3.5; ctx.stroke();
 
       ctx.fillStyle = active ? '#ffffff' : '#0f172a';
-      ctx.font = '900 26px Inter, sans-serif';
-      ctx.textAlign = 'center';
+      ctx.font = '900 26px Inter, sans-serif'; ctx.textAlign = 'center';
       ctx.fillText(s.lbl, cx + rad * s.lx, pcy + rad * s.ly);
       ctx.fillStyle = active ? '#f8fafc' : '#475569';
       ctx.font = '700 18px "JetBrains Mono", monospace';
       ctx.fillText(s.val, cx + rad * s.lx, pcy + rad * s.ly + 24);
     });
 
-    // Top half text
     ctx.textAlign = 'center';
     ctx.fillStyle = state.pie_focus === 'lbs' ? '#ffffff' : '#0369a1';
     ctx.font = '900 38px Inter, sans-serif';
@@ -287,13 +310,12 @@
     ctx.font = '800 28px "JetBrains Mono", monospace';
     ctx.fillText(`${lbsPure.toFixed(1)} lbs`, cx, pcy - rad * 0.16);
 
-    // Horizontal division bar badge
     roundRect(cx - 88, pcy - 16, 176, 32, 16);
     ctx.fillStyle = '#0f172a'; ctx.fill();
     ctx.fillStyle = '#fbbf24'; ctx.font = '900 15px Inter, sans-serif';
     ctx.fillText('÷  TOP / BOTTOM', cx, pcy + 5);
 
-    // RIGHT CARD: PHYSICAL 1-GALLON JUG + BLEACH PURITY TRAP
+    // RIGHT CARD: 1-GALLON JUG + PURITY TRAP + METRIC STRIP
     const rTop = isPort ? (mainY + pieH + 26) : mainY;
     const rH = isPort ? 560 : mainH;
     roundRect(rightX, rTop, rightW, rH, 18);
@@ -303,7 +325,6 @@
     ctx.fillStyle = '#0f172a'; ctx.font = '900 22px Inter, sans-serif'; ctx.textAlign = 'left';
     ctx.fillText('PHYSICAL INTUITION & EXAM PURITY TRAP', rightX + 26, rTop + 40);
 
-    // Draw animated 1-Gallon Water Jug balancing 8.34 lbs weight
     const jugX = rightX + 125;
     const jugY = rTop + 175;
     const wave = Math.sin(t * 3.0) * 4;
@@ -316,11 +337,8 @@
     ctx.beginPath();
     ctx.moveTo(jugX - 60, jugY - 24 + wave);
     ctx.quadraticCurveTo(jugX, jugY - 34 - wave, jugX + 60, jugY - 24 + wave);
-    ctx.lineTo(jugX + 60, jugY + 90);
-    ctx.lineTo(jugX - 60, jugY + 90);
-    ctx.closePath();
-    ctx.fillStyle = '#38bdf8';
-    ctx.fill();
+    ctx.lineTo(jugX + 60, jugY + 90); ctx.lineTo(jugX - 60, jugY + 90); ctx.closePath();
+    ctx.fillStyle = '#38bdf8'; ctx.fill();
     ctx.restore();
     roundRect(jugX - 22, jugY - 92, 44, 24, 6);
     ctx.fillStyle = '#0f172a'; ctx.fill();
@@ -329,10 +347,7 @@
     ctx.fillStyle = '#0369a1'; ctx.font = '800 18px Inter, sans-serif';
     ctx.fillText('= 8.34 lbs', jugX, jugY + 44);
 
-    // Purity / Chemical Strength panel next to jug
-    const px = rightX + 235;
-    const pw = rightW - 262;
-    const py = rTop + 76;
+    const px = rightX + 235, pw = rightW - 262, py = rTop + 76;
     const isTrap = state.purity_pct < 99;
     roundRect(px, py, pw, 200, 14);
     ctx.fillStyle = isTrap ? '#fef2f2' : '#f0fdf4'; ctx.fill();
@@ -342,13 +357,9 @@
     ctx.fillStyle = isTrap ? '#b91c1c' : '#065f46';
     ctx.font = '900 17px Inter, sans-serif';
     ctx.fillText(isTrap ? '⚠ GRADE 1–2 EXAM TRAP: CHEMICAL STRENGTH!' : '100% PURE CHEMICAL BASIS', px + 20, py + 34);
-
-    ctx.fillStyle = '#0f172a';
-    ctx.font = '900 44px "JetBrains Mono", monospace';
+    ctx.fillStyle = '#0f172a'; ctx.font = '900 44px "JetBrains Mono", monospace';
     ctx.fillText(`${lbsSol.toFixed(1)} lbs/day`, px + 20, py + 94);
-
-    ctx.fillStyle = '#334155';
-    ctx.font = '700 17.5px Inter, sans-serif';
+    ctx.fillStyle = '#334155'; ctx.font = '700 17.5px Inter, sans-serif';
     if (isTrap) {
       ctx.fillText(`At ${state.purity_pct.toFixed(1)}% bleach strength → DIVIDE by ${(state.purity_pct/100).toFixed(3)}!`, px + 20, py + 134);
       ctx.fillStyle = '#b91c1c';
@@ -359,9 +370,7 @@
       ctx.fillText('Tip: If exam says 12.5% NaOCl, always DIVIDE by 0.125!', px + 20, py + 166);
     }
 
-    // Bottom Metric Conversion Strip inside Right Card
-    const my = rTop + 308;
-    const mh = rH - 332;
+    const my = rTop + 308, mh = rH - 332;
     roundRect(rightX + 26, my, rightW - 52, mh, 14);
     ctx.fillStyle = '#0f172a'; ctx.fill();
     ctx.fillStyle = '#38bdf8'; ctx.font = '800 16px Inter, sans-serif'; ctx.textAlign = 'left';
@@ -373,22 +382,21 @@
   }
 
   // ---------------- MODE B: 7.48 CUBE & 2.31 PSI COLUMN ----------------
-  function drawHydraulicsMode() {
-    const isPort = H > W;
+  function drawHydraulicsMode(isPort) {
     const padX = isPort ? 36 : 86;
-    const topY = isPort ? 165 : 108;
-    const contentW = W - padX * 2;
+    const topY = isPort ? 168 : 112;
+    const contentW = VW - padX * 2;
 
     ctx.fillStyle = '#0f172a';
-    ctx.font = `900 ${isPort ? 40 : 48}px Inter, sans-serif`;
+    ctx.font = `900 ${isPort ? 38 : 48}px Inter, sans-serif`;
     ctx.textAlign = 'left';
-    ctx.fillText('The Only 2 Hydraulic Numbers You Need: 7.48 & 2.31', padX, topY);
+    ctx.fillText(isPort ? 'Hydraulic Intuition: 7.48 & 2.31' : 'The Only 2 Hydraulic Numbers You Need: 7.48 & 2.31', padX, topY);
     ctx.fillStyle = '#475569';
-    ctx.font = '600 22px Inter, sans-serif';
+    ctx.font = `600 ${isPort ? 20 : 22}px Inter, sans-serif`;
     ctx.fillText('See why 1 cubic foot holds 7.48 gallons — and why every 2.31 feet of water pushes 1 PSI.', padX, topY + 34);
 
     const cardY = topY + 58;
-    const cardH = isPort ? 620 : (H - cardY - 104);
+    const cardH = isPort ? 760 : (VH - cardY - 102);
     const halfW = isPort ? contentW : (contentW - 34) / 2;
 
     // LEFT: 7.48 gal/ft3 + DETENTION TIME SLUDGE LOSS
@@ -409,25 +417,19 @@
     ctx.save();
     roundRect(tx, ty, tw, th - sludgeH, 12);
     ctx.clip();
-    ctx.strokeStyle = 'rgba(2,132,199,0.45)';
-    ctx.lineWidth = 3;
+    ctx.strokeStyle = 'rgba(2,132,199,0.45)'; ctx.lineWidth = 3;
     for (let r = 0; r < 4; r++) {
       const ly = ty + 34 + r * ((th - sludgeH - 44) / 3.5);
       const off = (t * 90 + r * 45) % 90;
-      ctx.beginPath();
-      ctx.setLineDash([28, 22]);
-      ctx.lineDashOffset = -off;
-      ctx.moveTo(tx + 16, ly);
-      ctx.lineTo(tx + tw - 16, ly);
-      ctx.stroke();
+      ctx.beginPath(); ctx.setLineDash([28, 22]); ctx.lineDashOffset = -off;
+      ctx.moveTo(tx + 16, ly); ctx.lineTo(tx + tw - 16, ly); ctx.stroke();
     }
     ctx.setLineDash([]);
     ctx.restore();
 
     if (sludgeH > 4) {
       ctx.fillStyle = '#78350f';
-      roundRect(tx, ty + th - sludgeH, tw, sludgeH, 10);
-      ctx.fill();
+      roundRect(tx, ty + th - sludgeH, tw, sludgeH, 10); ctx.fill();
       ctx.fillStyle = '#fde68a'; ctx.font = '900 20px Inter, sans-serif'; ctx.textAlign = 'center';
       ctx.fillText(`SETTLED SLUDGE EATS ${Math.round(state.sludge_fill_pct)}% OF TANK VOLUME!`, tx + tw / 2, ty + th - sludgeH / 2 + 7);
     }
@@ -515,51 +517,44 @@
   }
 
   // ---------------- MODE C: F/M & MCRT SEESAW ----------------
-  function drawFMMode() {
-    const isPort = H > W;
+  function drawFMMode(isPort) {
     const padX = isPort ? 36 : 86;
-    const topY = isPort ? 165 : 108;
-    const contentW = W - padX * 2;
+    const topY = isPort ? 168 : 112;
+    const contentW = VW - padX * 2;
 
     const foodLbs = state.flow_mgd * state.influent_bod * 8.34;
     const bugsLbs = state.tank_mg * state.mlvss * 8.34;
     const fm = foodLbs / Math.max(1, bugsLbs);
 
     ctx.fillStyle = '#0f172a';
-    ctx.font = `900 ${isPort ? 42 : 48}px Inter, sans-serif`;
+    ctx.font = `900 ${isPort ? 40 : 48}px Inter, sans-serif`;
     ctx.textAlign = 'left';
     ctx.fillText('F/M Ratio Is Just The Pounds Formula Twice!', padX, topY);
     ctx.fillStyle = '#475569';
-    ctx.font = '600 22px Inter, sans-serif';
+    ctx.font = `600 ${isPort ? 19 : 22}px Inter, sans-serif`;
     ctx.fillText('Food entering per day (lbs BOD)  ÷  Microbes living in tank (lbs MLVSS). Zero new equations!', padX, topY + 34);
 
     const boxY = topY + 62;
-    const boxH = isPort ? 1100 : (H - boxY - 104);
+    const boxH = isPort ? 1480 : (VH - boxY - 102);
     roundRect(padX, boxY, contentW, boxH, 18);
     ctx.fillStyle = '#ffffff'; ctx.fill();
     ctx.strokeStyle = 'rgba(15,23,42,0.12)'; ctx.lineWidth = 2; ctx.stroke();
 
-    // Big fraction bar at top
     ctx.textAlign = 'center';
-    const fx = W / 2;
-    ctx.fillStyle = '#f59e0b'; ctx.font = '900 30px "JetBrains Mono", monospace';
+    const fx = VW / 2;
+    ctx.fillStyle = '#f59e0b'; ctx.font = `900 ${isPort ? 22 : 30}px "JetBrains Mono", monospace`;
     ctx.fillText(`FOOD  =  ${state.flow_mgd.toFixed(1)} MGD × ${Math.round(state.influent_bod)} mg/L BOD × 8.34  =  ${Math.round(foodLbs).toLocaleString()} lbs/day`, fx, boxY + 56);
     ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.moveTo(padX + 120, boxY + 76); ctx.lineTo(W - padX - 120, boxY + 76); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(padX + 80, boxY + 76); ctx.lineTo(VW - padX - 80, boxY + 76); ctx.stroke();
     ctx.fillStyle = '#10b981';
     ctx.fillText(`BUGS  =  ${state.tank_mg.toFixed(2)} MG × ${Math.round(state.mlvss)} mg/L MLVSS × 8.34  =  ${Math.round(bugsLbs).toLocaleString()} lbs`, fx, boxY + 116);
 
-    // Animated Seesaw Balance (plenty of vertical clearance from BUGS fraction)
-    const scx = W / 2, scy = boxY + (isPort ? 500 : 415);
+    const scx = VW / 2, scy = boxY + (isPort ? 620 : 415);
     const tilt = clamp((0.28 - fm) * 0.42, -0.22, 0.22);
     const beamHalf = isPort ? 340 : 430;
 
-    // Fulcrum triangle
     ctx.beginPath();
-    ctx.moveTo(scx, scy);
-    ctx.lineTo(scx - 48, scy + 84);
-    ctx.lineTo(scx + 48, scy + 84);
-    ctx.closePath();
+    ctx.moveTo(scx, scy); ctx.lineTo(scx - 48, scy + 84); ctx.lineTo(scx + 48, scy + 84); ctx.closePath();
     ctx.fillStyle = '#0f172a'; ctx.fill();
 
     ctx.save();
@@ -568,7 +563,6 @@
     roundRect(-beamHalf, -11, beamHalf * 2, 22, 11);
     ctx.fillStyle = '#334155'; ctx.fill();
 
-    // Left Food Box
     roundRect(-beamHalf + 24, -124, 224, 110, 14);
     ctx.fillStyle = '#fef3c7'; ctx.fill();
     ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 3.5; ctx.stroke();
@@ -577,7 +571,6 @@
     ctx.font = '900 32px "JetBrains Mono", monospace';
     ctx.fillText(`${Math.round(foodLbs)} lb/d`, -beamHalf + 136, -40);
 
-    // Right Microbe Box
     roundRect(beamHalf - 248, -124, 224, 110, 14);
     ctx.fillStyle = '#d1fae5'; ctx.fill();
     ctx.strokeStyle = '#10b981'; ctx.lineWidth = 3.5; ctx.stroke();
@@ -587,7 +580,6 @@
     ctx.fillText(`${Math.round(bugsLbs)} lbs`, beamHalf - 136, -40);
     ctx.restore();
 
-    // Status verdict banner
     let status = 'SWEET SPOT (0.20–0.40) — CRISP FLOC & CLEAR EFFLUENT!';
     let sCol = '#10b981', sBg = '#ecfdf5';
     if (fm > 0.50) {
@@ -598,20 +590,29 @@
       sCol = '#f59e0b'; sBg = '#fffbeb';
     }
     const vy = boxY + boxH - 134;
-    roundRect(padX + 60, vy, contentW - 120, 104, 16);
+    roundRect(padX + 48, vy, contentW - 96, 104, 16);
     ctx.fillStyle = sBg; ctx.fill();
     ctx.strokeStyle = sCol; ctx.lineWidth = 3; ctx.stroke();
     ctx.fillStyle = sCol; ctx.font = '900 36px "JetBrains Mono", monospace';
-    ctx.fillText(`F/M = ${fm.toFixed(2)}`, W / 2, vy + 46);
-    ctx.font = '800 22px Inter, sans-serif';
-    ctx.fillText(status, W / 2, vy + 82);
+    ctx.fillText(`F/M = ${fm.toFixed(2)}`, VW / 2, vy + 46);
+    ctx.font = `800 ${isPort ? 18 : 22}px Inter, sans-serif`;
+    ctx.fillText(status, VW / 2, vy + 82);
   }
 
   function render() {
-    drawPaperBg();
-    if (state.view_mode === 'hydraulics') drawHydraulicsMode();
-    else if (state.view_mode === 'fm') drawFMMode();
-    else drawPoundsMode();
+    drawViewportPaperBg();
+    const isPort = cssH > cssW * 1.08;
+    VW = isPort ? 1080 : 1920;
+    VH = isPort ? 1920 : 1080;
+    const scale = Math.min(cssW / VW, cssH / VH);
+    const ox = (cssW - VW * scale) * 0.5;
+    const oy = (cssH - VH * scale) * 0.5;
+    ctx.setTransform(scale * dpr, 0, 0, scale * dpr, ox * dpr, oy * dpr);
+
+    drawTopChrome(isPort);
+    if (state.view_mode === 'hydraulics') drawHydraulicsMode(isPort);
+    else if (state.view_mode === 'fm') drawFMMode(isPort);
+    else drawPoundsMode(isPort);
   }
 
   function step(dt) {
@@ -627,10 +628,12 @@
   }
 
   function resize() {
-    W = window.innerWidth || 1920;
-    H = window.innerHeight || 1080;
-    canvas.width = W;
-    canvas.height = H;
+    const rect = stageBox.getBoundingClientRect();
+    cssW = Math.max(200, Math.round(rect.width || window.innerWidth));
+    cssH = Math.max(200, Math.round(rect.height || window.innerHeight));
+    dpr = isCapture ? 1 : Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(cssW * dpr);
+    canvas.height = Math.round(cssH * dpr);
     render();
   }
 
@@ -641,22 +644,42 @@
       ctrlBody.innerHTML = `
         <div class="ctrl-g"><label>Flow (MGD) <span id="vF">${target.flow_mgd.toFixed(1)}</span></label><input id="iF" type="range" min="0.5" max="10" step="0.5" value="${target.flow_mgd}"></div>
         <div class="ctrl-g"><label>Conc (mg/L) <span id="vC">${target.conc_mgl.toFixed(1)}</span></label><input id="iC" type="range" min="1" max="30" step="0.5" value="${target.conc_mgl}"></div>
-        <div class="ctrl-g"><label>Strength (% Pure) <span id="vP">${target.purity_pct}%</span></label><input id="iP" type="range" min="12.5" max="100" step="12.5" value="${target.purity_pct}"></div>`;
+        <div class="ctrl-g"><label>Strength (% Pure) <span id="vP">${target.purity_pct}%</span></label><input id="iP" type="range" min="12.5" max="100" step="12.5" value="${target.purity_pct}"></div>
+        <div class="preset-row">
+          <button class="preset-btn" id="pBleach">12.5% Bleach Trap</button>
+          <button class="preset-btn" id="pPure">100% Pure Cl₂</button>
+        </div>`;
       document.getElementById('iF').oninput = e => { target.flow_mgd = +e.target.value; document.getElementById('vF').textContent = target.flow_mgd.toFixed(1); };
       document.getElementById('iC').oninput = e => { target.conc_mgl = +e.target.value; document.getElementById('vC').textContent = target.conc_mgl.toFixed(1); };
       document.getElementById('iP').oninput = e => { target.purity_pct = +e.target.value; document.getElementById('vP').textContent = target.purity_pct + '%'; };
+      document.getElementById('pBleach').onclick = () => { target.flow_mgd = 2.0; target.conc_mgl = 5.0; target.purity_pct = 12.5; rebuildControls(); };
+      document.getElementById('pPure').onclick = () => { target.purity_pct = 100; rebuildControls(); };
     } else if (state.view_mode === 'hydraulics') {
       ctrlBody.innerHTML = `
         <div class="ctrl-g"><label>Sludge Fill (%) <span id="vS">${Math.round(target.sludge_fill_pct)}%</span></label><input id="iS" type="range" min="0" max="45" step="1" value="${target.sludge_fill_pct}"></div>
-        <div class="ctrl-g"><label>Water Head (ft) <span id="vH">${target.head_ft.toFixed(1)} ft</span></label><input id="iH" type="range" min="2.31" max="69.3" step="2.31" value="${target.head_ft}"></div>`;
+        <div class="ctrl-g"><label>Water Head (ft) <span id="vH">${target.head_ft.toFixed(1)} ft</span></label><input id="iH" type="range" min="2.31" max="69.3" step="2.31" value="${target.head_ft}"></div>
+        <div class="preset-row">
+          <button class="preset-btn" id="pSludge">35% Sludge Loss</button>
+          <button class="preset-btn" id="pClean">Clean Basin</button>
+        </div>`;
       document.getElementById('iS').oninput = e => { target.sludge_fill_pct = +e.target.value; document.getElementById('vS').textContent = Math.round(target.sludge_fill_pct) + '%'; };
       document.getElementById('iH').oninput = e => { target.head_ft = +e.target.value; document.getElementById('vH').textContent = target.head_ft.toFixed(1) + ' ft'; };
+      document.getElementById('pSludge').onclick = () => { target.sludge_fill_pct = 35; target.head_ft = 57.75; rebuildControls(); };
+      document.getElementById('pClean').onclick = () => { target.sludge_fill_pct = 0; target.head_ft = 23.1; rebuildControls(); };
     } else {
       ctrlBody.innerHTML = `
         <div class="ctrl-g"><label>Influent BOD (mg/L) <span id="vB">${Math.round(target.influent_bod)}</span></label><input id="iB" type="range" min="80" max="600" step="10" value="${target.influent_bod}"></div>
-        <div class="ctrl-g"><label>Tank MLVSS (mg/L) <span id="vM">${Math.round(target.mlvss)}</span></label><input id="iM" type="range" min="1000" max="5000" step="100" value="${target.mlvss}"></div>`;
+        <div class="ctrl-g"><label>Tank MLVSS (mg/L) <span id="vM">${Math.round(target.mlvss)}</span></label><input id="iM" type="range" min="1000" max="5000" step="100" value="${target.mlvss}"></div>
+        <div class="preset-row">
+          <button class="preset-btn" id="pHighFM">Young Foam (&gt;0.5)</button>
+          <button class="preset-btn" id="pSweet">Sweet Spot</button>
+          <button class="preset-btn" id="pLowFM">Old Pin-Floc</button>
+        </div>`;
       document.getElementById('iB').oninput = e => { target.influent_bod = +e.target.value; document.getElementById('vB').textContent = Math.round(target.influent_bod); };
       document.getElementById('iM').oninput = e => { target.mlvss = +e.target.value; document.getElementById('vM').textContent = Math.round(target.mlvss); };
+      document.getElementById('pHighFM').onclick = () => { target.influent_bod = 480; target.mlvss = 1800; rebuildControls(); };
+      document.getElementById('pSweet').onclick = () => { target.influent_bod = 220; target.mlvss = 2500; rebuildControls(); };
+      document.getElementById('pLowFM').onclick = () => { target.influent_bod = 120; target.mlvss = 4200; rebuildControls(); };
     }
   }
 
@@ -673,8 +696,8 @@
     resize,
     setChapter(pill, sub, cap) {
       chTime = 0;
-      pillEl.textContent = pill || '';
-      subEl.textContent = sub || '';
+      pillText = pill || '';
+      subText = sub || '';
       capEl.textContent = cap || '';
     },
     setTargetParams(params) {
@@ -695,6 +718,9 @@
     step
   };
 
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(resize).observe(stageBox);
+  }
   window.addEventListener('resize', resize);
   resize();
   rebuildControls();
