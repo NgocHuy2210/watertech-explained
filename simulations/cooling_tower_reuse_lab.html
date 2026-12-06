@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Data Center Cooling Tower Reuse Lab (Class A vs. UF + Split-Stream RO) — WaterTech Explained</title>
+<style>
+  :root {
+    --bg: #071322; --panel: rgba(11, 29, 50, 0.94); --border: #23507a;
+    --cyan: #38bdf8; --green: #10b981; --amber: #f59e0b; --red: #ef4444; --purple: #a78bfa;
+    --text: #f8fafc; --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; background: var(--bg); color: var(--text); font-family: "Inter", "Segoe UI", system-ui, sans-serif; overflow: hidden; }
+  canvas#sim { display: block; width: 100%; height: 100%; }
+  .hud-top { position: fixed; top: 18px; left: 24px; right: 24px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; z-index: 10; gap: 12px; }
+  .brand-pill { display: inline-flex; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--border); border-radius: 999px; padding: 9px 18px; font-weight: 800; font-size: 16px; color: var(--cyan); box-shadow: 0 8px 24px rgba(0,0,0,0.45); pointer-events: auto; text-decoration: none; }
+  .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
+  .chap-pill { background: rgba(14, 45, 76, 0.94); border: 1.5px solid var(--cyan); border-radius: 999px; padding: 9px 18px; font-weight: 900; font-size: 15px; letter-spacing: 0.7px; color: #e0f2fe; text-transform: uppercase; }
+  .hud-bottom { position: fixed; left: 24px; right: 24px; bottom: 24px; display: flex; flex-direction: column; gap: 10px; pointer-events: none; z-index: 10; }
+  .caption-card { background: rgba(7, 20, 36, 0.94); border: 1px solid var(--border); border-left: 5px solid var(--cyan); border-radius: 14px; padding: 15px 22px; box-shadow: 0 12px 32px rgba(0,0,0,0.55); }
+  .caption-sub { font-size: 14px; font-weight: 900; letter-spacing: 0.8px; color: var(--amber); text-transform: uppercase; margin-bottom: 5px; }
+  .caption-main { font-size: 22px; font-weight: 700; line-height: 1.32; color: #f8fafc; }
+  .prog-track { width: 100%; height: 6px; border-radius: 999px; background: rgba(148, 163, 184, 0.24); overflow: hidden; }
+  .prog-fill { width: 0%; height: 100%; background: linear-gradient(90deg, var(--cyan), var(--green)); }
+  .controls { position: fixed; left: 24px; right: 24px; bottom: 136px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 11px 16px; z-index: 20; }
+  body.capture-mode .controls { display: none !important; }
+  .ctrl-group { display: inline-flex; align-items: center; gap: 8px; flex: 1 1 180px; }
+  .controls label { font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .controls input[type=range] { flex: 1; min-width: 80px; accent-color: var(--cyan); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .btn { background: #102d4a; color: #e2e8f0; border: 1px solid #2b5a88; border-radius: 8px; padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .btn:hover { border-color: var(--cyan); color: #fff; }
+  .btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .btn.danger.active { background: #b91c1c; border-color: #f87171; }
+  .btn.good.active { background: #047857; border-color: #34d399; }
+  @media (max-aspect-ratio: 3/4) {
+    body.capture-mode .hud-top { top: 44px; left: 32px; right: 32px; flex-direction: column; align-items: flex-start; gap: 10px; }
+    body.capture-mode .brand-pill { font-size: 22px; padding: 11px 20px; }
+    body.capture-mode .chap-pill { font-size: 20px; padding: 10px 18px; }
+    body.capture-mode .hud-bottom { bottom: 58px; left: 32px; right: 32px; }
+    body.capture-mode .caption-card { padding: 22px 26px; border-left-width: 7px; }
+    body.capture-mode .caption-sub { font-size: 20px; margin-bottom: 8px; }
+    body.capture-mode .caption-main { font-size: 32px; line-height: 1.3; }
+  }
+</style>
+<link rel="stylesheet" href="sim_responsive.css?v=2" />
+</head>
+<body>
+<div class="hud-top">
+  <a class="brand-pill" href="../index.html" title="Back to WaterTech Web Lab"><span class="brand-dot"></span><span class="back-txt">← WEB LAB · </span>@WATERTECHEXPLAINED</a>
+  <div class="chap-pill" id="capPill">DATA CENTER COOLING TOWER REUSE · CLASS A vs. UF + SPLIT RO</div>
+</div>
+<div class="stage-wrap"><canvas id="sim"></canvas></div>
+<div class="bottom-dock">
+  <div class="controls" id="controls">
+    <div class="ctrl-group">
+      <label for="cocSlider">Cycles (COC): <strong id="cocVal" style="color:#38bdf8">5.0×</strong></label>
+      <input id="cocSlider" type="range" min="1.5" max="7.5" step="0.5" value="5.0" />
+    </div>
+    <div class="ctrl-group">
+      <label for="roSlider">RO Split: <strong id="roVal" style="color:#10b981">60%</strong></label>
+      <input id="roSlider" type="range" min="0" max="100" step="10" value="60" />
+    </div>
+    <div class="btn-row">
+      <button class="btn danger active" data-mode="class_a_fail">🔥 Class A Direct (Scale!)</button>
+      <button class="btn danger" data-mode="uf_only_trap">🔬 UF-Only Myth</button>
+      <button class="btn good" data-mode="split_ro_fix">✅ UF + Split-Stream RO</button>
+      <button class="btn" data-mode="softener_nf">🧂 Na⁺ IX / NF (Low SiO₂)</button>
+    </div>
+  </div>
+  <div class="hud-bottom">
+    <div class="caption-card">
+      <div class="caption-sub" id="capSub">CLASS A IRRIGATION (&lt;2 NTU) STILL SCALES DATA CENTER CHILLERS!</div>
+      <div class="caption-main" id="capMain">Evaporation leaves dissolved silica, calcium &amp; phosphate behind — at 5× cycles, clear Class A water crosses the 150 mg/L SiO₂ glass-scale ceiling!</div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const CAPTURE = new URLSearchParams(window.location.search).get("capture") === "1";
+  if (CAPTURE) document.body.classList.add("capture-mode");
+  const canvas = document.getElementById("sim"), ctx = canvas.getContext("2d");
+  const capPill = document.getElementById("capPill"), capSub = document.getElementById("capSub"), capMain = document.getElementById("capMain"), progFill = document.getElementById("progFill");
+  const cocSlider = document.getElementById("cocSlider"), cocVal = document.getElementById("cocVal");
+  const roSlider = document.getElementById("roSlider"), roVal = document.getElementById("roVal");
+
+  let seed = 40821;
+  const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+
+  const state = {
+    scene: "sim",             // sim | coc_math | decision_matrix
+    mode: "class_a_fail",     // class_a_fail | uf_only_trap | split_ro_fix | softener_nf
+    coc: 5.0,
+    targetCoc: 5.0,
+    roSplit: 60,              // % routed through RO in split_ro_fix mode
+    targetRoSplit: 60,
+    highlight: null,          // sand | caocl | uf | ro | tower | reject | heatx
+    callout: null,
+    time: 0,
+    tick: 0
+  };
+
+  // Flow & vapor & ion particles
+  const pipeParticles = [];
+  for (let i = 0; i < 95; i++) {
+    pipeParticles.push({
+      u: rand(),
+      lane: (rand() - 0.5) * 0.65,
+      spd: 0.08 + rand() * 0.05,
+      kind: i % 5 === 0 ? "sio2" : (i % 5 === 1 ? "ca" : (i % 5 === 2 ? "po4" : "h2o")),
+      r: 2.4 + rand() * 1.8
+    });
+  }
+  const vaporPlumes = [];
+  for (let i = 0; i < 42; i++) {
+    vaporPlumes.push({
+      xOff: (rand() - 0.5) * 0.78,
+      yProg: rand(),
+      spd: 0.22 + rand() * 0.18,
+      rad: 8 + rand() * 16
+    });
+  }
+  const towerDrops = [];
+  for (let i = 0; i < 70; i++) {
+    towerDrops.push({
+      x: rand(),
+      y: rand(),
+      spd: 0.32 + rand() * 0.26,
+      kind: i % 4 === 0 ? "ion" : "drop"
+    });
+  }
+
+  let W = 1280, H = 720, DPR = 1;
+  function resize() {
+    DPR = CAPTURE ? 1 : Math.min(2, window.devicePixelRatio || 1);
+    const wrap = document.querySelector(".stage-wrap");
+    W = (wrap && wrap.clientWidth) ? wrap.clientWidth : window.innerWidth;
+    H = (wrap && wrap.clientHeight) ? wrap.clientHeight : window.innerHeight;
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    canvas.style.width = W + "px";
+    canvas.style.height = H + "px";
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  // Compute realistic water chemistry for a 500 m3/d MBBR + Sand Filter plant feeding a 250 m3/d side-stream
+  function computeChemistry() {
+    const coc = state.coc;
+    const roFrac = state.mode === "split_ro_fix" ? (state.roSplit / 100) : 0;
+
+    // Influent after Anoxic + 4-stage MBBR + Clarifier + Pressurized Sand Filters (typical domestic reuse basis)
+    // Low NH4 (<2 mg/L), TSS <5 mg/L, Turbidity ~1.8 NTU, TDS ~650 mg/L, Hardness ~180 mg/L CaCO3, SiO2 ~35 mg/L, PO4-P ~7.5 mg/L
+    let turb = 1.8, sdi = 4.6, tds = 650, hard = 180, sio2 = 35, po4 = 7.5, freeCl = 1.2, rejectPct = 0, energy = 0.12;
+
+    if (state.mode === "class_a_fail") {
+      // After Ca(OCl)2 disinfection adds a slight Ca bump (+12 mg/L CaCO3) + free Cl2
+      hard = 192;
+      freeCl = 1.4;
+      rejectPct = 0;
+      energy = 0.15;
+    } else if (state.mode === "uf_only_trap") {
+      // UF removes turbidity & bacteria, NOT dissolved ions!
+      turb = 0.15;
+      sdi = 2.1;
+      tds = 650;
+      hard = 180;
+      sio2 = 35;
+      po4 = 7.2;
+      freeCl = 0.1;
+      rejectPct = 5;
+      energy = 0.35;
+    } else if (state.mode === "split_ro_fix") {
+      // Tapped BEFORE Ca(OCl)2 -> Inline coagulant P-trim -> UF -> Split-Stream RO (80% RO recovery) + UF blend
+      turb = 0.12;
+      sdi = 1.9;
+      // RO rejects ~97% TDS, ~98% Hardness, ~96% SiO2; Inline P-trim knocks PO4 down ~88% before UF
+      const po4AfterTrim = 0.9;
+      tds = Math.round(650 * (1 - 0.97 * roFrac));
+      hard = Math.round(180 * (1 - 0.98 * roFrac));
+      sio2 = +(35 * (1 - 0.96 * roFrac)).toFixed(1);
+      po4 = +(po4AfterTrim * (1 - 0.95 * roFrac)).toFixed(2);
+      freeCl = 0.0;
+      // Overall side-stream reject: UF backwash (~4%) + RO brine (~20% of RO flow)
+      rejectPct = Math.round(4 + roFrac * 22);
+      energy = +(0.35 + roFrac * 1.45).toFixed(2);
+    } else {
+      // softener_nf: Low-silica scenario (e.g. 18 mg/L SiO2 source) + Inline P-trim + UF + Na+ IX or NF
+      turb = 0.15;
+      sdi = 2.0;
+      tds = 620;
+      hard = 18;    // ~90% hardness removed
+      sio2 = 18.0;  // Assumes low-silica source; IX/NF does not strip silica well
+      po4 = 0.9;
+      freeCl = 0.0;
+      rejectPct = 8;
+      energy = 0.65;
+    }
+
+    const recSio2 = +(sio2 * coc).toFixed(0);
+    const recHard = Math.round(hard * coc);
+    const recTds = Math.round(tds * coc);
+    const recPo4 = +(po4 * coc).toFixed(1);
+
+    // 150 mg/L SiO2 recirculating ceiling (Data Center planning rule) & Ca3(PO4)2 scaling risk
+    const sio2Ratio = recSio2 / 150;
+    const po4Risk = (recPo4 > 12 && recHard > 250) ? 1.25 : (recPo4 / 18);
+    const hardRisk = recHard / 650;
+    const scaleSeverity = Math.min(1.5, Math.max(sio2Ratio, po4Risk, hardRisk));
+    const maxSafeCoc = Math.min(8.0, +(150 / Math.max(5, sio2)).toFixed(1));
+    const scaling = recSio2 > 150 || (recPo4 > 15 && recHard > 300) || recHard > 750;
+
+    // Water balance for 250 m3/d side-stream evaporation load (evap = 200 m3/d)
+    const evapM3d = 200;
+    const blowdownM3d = +(evapM3d / Math.max(0.5, coc - 1)).toFixed(0);
+    const makeupM3d = Math.round(evapM3d + blowdownM3d);
+    const roRejectM3d = Math.round(makeupM3d * (rejectPct / Math.max(1, 100 - rejectPct)));
+
+    return {
+      coc, roFrac, turb, sdi, tds, hard, sio2, po4, freeCl, rejectPct, energy,
+      recSio2, recHard, recTds, recPo4, scaleSeverity, maxSafeCoc, scaling,
+      evapM3d, blowdownM3d, makeupM3d, roRejectM3d
+    };
+  }
+
+  function step(dt) {
+    state.time += dt;
+    state.tick++;
+    state.coc += (state.targetCoc - state.coc) * Math.min(1, dt * 6);
+    state.roSplit += (state.targetRoSplit - state.roSplit) * Math.min(1, dt * 6);
+
+    for (const p of pipeParticles) {
+      p.u += p.spd * dt;
+      if (p.u > 1) p.u -= 1;
+    }
+    for (const v of vaporPlumes) {
+      v.yProg += v.spd * dt;
+      if (v.yProg > 1) { v.yProg -= 1; v.xOff = (rand() - 0.5) * 0.78; }
+    }
+    for (const d of towerDrops) {
+      d.y += d.spd * dt;
+      if (d.y > 1) { d.y -= 1; d.x = rand(); }
+    }
+  }
+
+  function rr(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, r);
+  }
+
+  function drawBadge(x, y, text, bg, fg, border, fontPx = 12) {
+    ctx.save();
+    ctx.font = `800 ${fontPx}px Inter, system-ui, sans-serif`;
+    const tw = ctx.measureText(text).width;
+    const pw = tw + 18, ph = fontPx + 12;
+    rr(x - pw / 2, y - ph / 2, pw, ph, 7);
+    ctx.fillStyle = bg; ctx.fill();
+    if (border) { ctx.strokeStyle = border; ctx.lineWidth = 1.5; ctx.stroke(); }
+    ctx.fillStyle = fg; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(text, x, y + 0.5);
+    ctx.restore();
+  }
+
+  function drawOrthPipe(pts, color, width = 8, dashed = false) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    if (dashed) ctx.setLineDash([8, 6]);
+    ctx.beginPath();
+    pts.forEach(([x, y], idx) => { if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawSimScene(ch, topY, botY, padX, portrait) {
+    const availH = botY - topY;
+    const availW = W - padX * 2;
+
+    // Bright subtle engineering blueprint grid
+    ctx.save();
+    ctx.strokeStyle = "rgba(56, 189, 248, 0.08)";
+    ctx.lineWidth = 1;
+    const gStep = portrait ? 40 : 44;
+    for (let x = padX; x < W - padX; x += gStep) {
+      ctx.beginPath(); ctx.moveTo(x, topY); ctx.lineTo(x, botY); ctx.stroke();
+    }
+    for (let y = topY; y < botY; y += gStep) {
+      ctx.beginPath(); ctx.moveTo(padX, y); ctx.lineTo(W - padX, y); ctx.stroke();
+    }
+    ctx.restore();
+
+    // Top callout banner (bright & legible right at Frame 0!)
+    const calloutY = topY + (portrait ? 28 : 24);
+    const defaultCallout = ch.scaling
+      ? `ALARM: ${ch.recSio2} mg/L SiO₂ (>150 CEILING) + Ca₃(PO₄)₂ SCALING CHILLER TUBES!`
+      : `SAFE OPERATION: ${ch.recSio2} mg/L SiO₂ (<150) · ${ch.recHard} mg/L CaCO₃ · ZERO SCALE!`;
+    const bannerTxt = state.callout || defaultCallout;
+    const isWarn = ch.scaling || /ALARM|FAIL|MYTH|PASS|RISK|PERMIT|BLOW/i.test(bannerTxt);
+    drawBadge(
+      W / 2, calloutY, bannerTxt,
+      isWarn ? "rgba(153, 27, 27, 0.94)" : "rgba(6, 78, 59, 0.94)",
+      isWarn ? "#fecaca" : "#a7f3d0",
+      isWarn ? "#f87171" : "#34d399",
+      portrait ? 20 : 15
+    );
+
+    const stageTop = calloutY + (portrait ? 38 : 28);
+    const kpiH = portrait ? 168 : 88;
+    const stageBot = botY - kpiH - 12;
+    const stageH = Math.max(220, stageBot - stageTop);
+
+    // =========================================================================
+    // PORTRAIT 9:16 VERTICAL STACK LAYOUT (CRISP & HUGE FOR SHORTS / TIKTOK!)
+    // =========================================================================
+    if (portrait) {
+      const gapY = 22;
+      const z1H = stageH * 0.24;
+      const z2H = stageH * 0.24;
+      const z3H = stageH - z1H - z2H - gapY * 2;
+      const zx = padX + 6, zw = availW - 12;
+      const z1Y = stageTop;
+      const z2Y = z1Y + z1H + gapY;
+      const z3Y = z2Y + z2H + gapY;
+
+      // TIER 1: AS-BUILT CLASS A WWTP
+      rr(zx, z1Y, zw, z1H, 16);
+      ctx.fillStyle = "rgba(15, 39, 66, 0.92)"; ctx.fill();
+      ctx.strokeStyle = (state.highlight === "sand" || state.highlight === "caocl") ? "#fbbf24" : "#38bdf8";
+      ctx.lineWidth = 2.2; ctx.stroke();
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#38bdf8"; ctx.font = "900 20px Inter, system-ui, sans-serif";
+      ctx.fillText("1. AS-BUILT CLASS A WWTP (500 m³/d)", zx + 20, z1Y + 32);
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "700 15px Inter, system-ui, sans-serif";
+      ctx.fillText("Anoxic + 4-Stage MBBR → Clarifier → 2× Sand Filters (<2 NTU)", zx + 20, z1Y + 56);
+
+      // 2 Sand filters on left, Ca(OCl)2 tank on right
+      const sfY = z1Y + 72, sfH = z1H - 88, sfW = zw * 0.20;
+      for (let k = 0; k < 2; k++) {
+        const fx = zx + 20 + k * (sfW + 14);
+        rr(fx, sfY, sfW, sfH, 12);
+        ctx.fillStyle = "#163d61"; ctx.fill();
+        ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = "rgba(217,165,92,0.5)"; ctx.fillRect(fx + 5, sfY + sfH * 0.44, sfW - 10, sfH * 0.32);
+        ctx.fillStyle = "#e0f2fe"; ctx.font = "900 16px Inter, system-ui, sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(`SAND FILTER ${k + 1}`, fx + sfW / 2, sfY + sfH * 0.30);
+      }
+      const clX = zx + 20 + (sfW + 14) * 2 + 12, clW = zx + zw - clX - 20;
+      const clBad = state.mode === "class_a_fail";
+      rr(clX, sfY, clW, sfH, 12);
+      ctx.fillStyle = clBad ? "rgba(127, 29, 29, 0.65)" : "rgba(6, 78, 59, 0.55)"; ctx.fill();
+      ctx.strokeStyle = clBad ? "#f87171" : "#34d399"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.textAlign = "center";
+      ctx.fillStyle = clBad ? "#fecaca" : "#a7f3d0"; ctx.font = "900 17px Inter, system-ui, sans-serif";
+      ctx.fillText("Ca(OCl)₂ DISINFECTION", clX + clW / 2, sfY + sfH * 0.34);
+      ctx.fillStyle = "#f8fafc"; ctx.font = "700 15px Inter, system-ui, sans-serif";
+      ctx.fillText(clBad ? "+Ca²⁺ & Free Cl₂ → Straight to Tower!" : "→ Irrigation Line (Tapped BEFORE Cl₂)", clX + clW / 2, sfY + sfH * 0.68);
+
+      // Vertical pipe Tier 1 -> Tier 2
+      drawOrthPipe([[zx + zw / 2, z1Y + z1H], [zx + zw / 2, z2Y]], clBad ? "#f59e0b" : "#38bdf8", 10);
+
+      // TIER 2: POLISHING STAGE (OR DIRECT PIPE)
+      rr(zx, z2Y, zw, z2H, 16);
+      ctx.fillStyle = "rgba(13, 35, 60, 0.94)"; ctx.fill();
+      ctx.strokeStyle = state.mode === "split_ro_fix" ? "#34d399" : "#f59e0b";
+      ctx.lineWidth = 2.4; ctx.stroke();
+
+      const t2Titles = {
+        class_a_fail: ["2. NO ION REMOVAL — DISSOLVED SALTS PASS 100%!", "#fbbf24"],
+        uf_only_trap: ["2. UF ONLY (0.02 μm) — IONS SLIP RIGHT THROUGH!", "#f87171"],
+        split_ro_fix: [`2. P-TRIM + UF + ${Math.round(state.roSplit)}% SPLIT-STREAM RO`, "#34d399"],
+        softener_nf: ["2. P-TRIM + UF + Na⁺ SOFTENING / NF", "#38bdf8"]
+      };
+      ctx.textAlign = "left";
+      ctx.fillStyle = t2Titles[state.mode][1]; ctx.font = "900 20px Inter, system-ui, sans-serif";
+      ctx.fillText(t2Titles[state.mode][0], zx + 20, z2Y + 34);
+
+      if (state.mode === "class_a_fail") {
+        const pills = [
+          { t: "SiO₂: 35 mg/L", c: "#f87171" },
+          { t: "CaCO₃: 192 mg/L", c: "#fbbf24" },
+          { t: "PO₄-P: 7.5 mg/L", c: "#c084fc" },
+          { t: "TDS: 650 mg/L", c: "#38bdf8" }
+        ];
+        pills.forEach((p, idx) => {
+          const px = zx + zw * (0.14 + idx * 0.24);
+          drawBadge(px, z2Y + z2H * 0.52, p.t, "rgba(30,41,59,0.96)", p.c, p.c, 16);
+        });
+        ctx.textAlign = "center"; ctx.fillStyle = "#fde68a"; ctx.font = "800 17px Inter, system-ui, sans-serif";
+        ctx.fillText("Sand filters trap suspended dirt — NEVER dissolved silica or hardness!", zx + zw / 2, z2Y + z2H - 22);
+      } else {
+        const bY = z2Y + 54, bH = z2H - 72;
+        const ufW = zw * 0.28;
+        rr(zx + 20, bY, ufW, bH, 12);
+        ctx.fillStyle = "#0e3b5c"; ctx.fill(); ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2; ctx.stroke();
+        ctx.textAlign = "center"; ctx.fillStyle = "#e0f2fe"; ctx.font = "900 18px Inter, system-ui, sans-serif";
+        ctx.fillText("UF (0.02 μm)", zx + 20 + ufW / 2, bY + bH * 0.42);
+        ctx.fillStyle = "#7dd3fc"; ctx.font = "700 15px Inter, system-ui, sans-serif";
+        ctx.fillText(state.mode === "uf_only_trap" ? "SDI < 3 Only!" : "+P-Trim (<1 P)", zx + 20 + ufW / 2, bY + bH * 0.72);
+
+        const rX = zx + 20 + ufW + 24, rW = zw * 0.34;
+        drawOrthPipe([[zx + 20 + ufW, bY + bH / 2], [rX, bY + bH / 2]], state.mode === "uf_only_trap" ? "#f59e0b" : "#34d399", 8);
+        rr(rX, bY, rW, bH, 12);
+        ctx.fillStyle = state.mode === "uf_only_trap" ? "rgba(127,29,29,0.65)" : "#064e3b"; ctx.fill();
+        ctx.strokeStyle = state.mode === "uf_only_trap" ? "#f87171" : "#34d399"; ctx.lineWidth = 2.2; ctx.stroke();
+        ctx.fillStyle = "#ffffff"; ctx.font = "900 18px Inter, system-ui, sans-serif";
+        ctx.fillText(state.mode === "uf_only_trap" ? "0% ION CUT!" : (state.mode === "split_ro_fix" ? `SPLIT RO (${Math.round(state.roSplit)}%)` : "Na⁺ IX / NF"), rX + rW / 2, bY + bH * 0.42);
+        ctx.fillStyle = state.mode === "uf_only_trap" ? "#fde68a" : "#a7f3d0"; ctx.font = "700 15px Inter, system-ui, sans-serif";
+        ctx.fillText(state.mode === "uf_only_trap" ? "SiO₂ 35 · Hard 180" : "96–98% SiO₂ & Salt Cut", rX + rW / 2, bY + bH * 0.72);
+
+        const pX = rX + rW + 18, pW = zx + zw - pX - 20;
+        rr(pX, bY, pW, bH, 12);
+        ctx.fillStyle = "rgba(120, 53, 15, 0.55)"; ctx.fill();
+        ctx.strokeStyle = state.highlight === "reject" ? "#fbbf24" : "#f59e0b"; ctx.lineWidth = 2.2; ctx.stroke();
+        ctx.fillStyle = "#fde68a"; ctx.font = "900 16px Inter, system-ui, sans-serif";
+        ctx.fillText(`⚠ REJECT ${ch.rejectPct}%`, pX + pW / 2, bY + bH * 0.40);
+        ctx.fillStyle = "#fed7aa"; ctx.font = "700 14px Inter, system-ui, sans-serif";
+        ctx.fillText("Sewer Permit Req!", pX + pW / 2, bY + bH * 0.72);
+      }
+
+      // Vertical pipe Tier 2 -> Tier 3
+      drawOrthPipe([[zx + zw / 2, z2Y + z2H], [zx + zw / 2, z3Y]], ch.scaling ? "#ef4444" : "#34d399", 10);
+
+      // TIER 3: DATA CENTER COOLING TOWER + CHILLER CONDENSER TUBES
+      rr(zx, z3Y, zw, z3H, 16);
+      ctx.fillStyle = ch.scaling ? "rgba(48, 16, 28, 0.92)" : "rgba(10, 40, 54, 0.92)"; ctx.fill();
+      ctx.strokeStyle = ch.scaling ? "#ef4444" : "#34d399"; ctx.lineWidth = 2.6; ctx.stroke();
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = ch.scaling ? "#fca5a5" : "#6ee7b7"; ctx.font = "900 20px Inter, system-ui, sans-serif";
+      ctx.fillText(`3. DATA CENTER COOLING TOWER @ ${ch.coc.toFixed(1)}× CYCLES`, zx + 20, z3Y + 32);
+
+      // Left half: Tower cutaway | Right half: Chiller Tubes + 3-bar chemistry gauge
+      const ctX = zx + 20, ctY = z3Y + 62, ctW = zw * 0.40, ctH = z3H - 80;
+      for (const v of vaporPlumes) {
+        const vx = ctX + ctW / 2 + v.xOff * ctW * 0.40;
+        const vy = ctY - 4 - v.yProg * 24;
+        ctx.beginPath(); ctx.arc(vx, vy, v.rad * 0.9, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(224,242,254,${((1 - v.yProg) * 0.35).toFixed(2)})`; ctx.fill();
+      }
+      ctx.textAlign = "center"; ctx.fillStyle = "#bae6fd"; ctx.font = "800 13px Inter, system-ui, sans-serif";
+      ctx.fillText("PURE H₂O VAPOR ↑", ctX + ctW / 2, ctY - 8);
+      rr(ctX, ctY + 8, ctW, ctH - 8, 10);
+      ctx.fillStyle = "#0b2239"; ctx.fill(); ctx.strokeStyle = "#475569"; ctx.lineWidth = 2; ctx.stroke();
+      const fillY = ctY + 26, fillH = ctH * 0.52;
+      ctx.fillStyle = "rgba(51,65,85,0.55)"; ctx.fillRect(ctX + 8, fillY, ctW - 16, fillH);
+      for (const d of towerDrops) {
+        ctx.beginPath(); ctx.arc(ctX + 12 + d.x * (ctW - 24), fillY + d.y * (fillH + 22), 3, 0, Math.PI * 2);
+        ctx.fillStyle = (d.kind === "ion" && ch.scaling) ? "#f87171" : "#38bdf8"; ctx.fill();
+      }
+      ctx.fillStyle = ch.scaling ? "rgba(239,68,68,0.38)" : "rgba(14,165,233,0.4)";
+      ctx.fillRect(ctX + 4, ctY + ctH - 42, ctW - 8, 38);
+      ctx.fillStyle = "#ffffff"; ctx.font = "800 15px Inter, system-ui, sans-serif";
+      ctx.fillText(`Blowdown: ${ch.blowdownM3d} m³/d`, ctX + ctW / 2, ctY + ctH - 18);
+
+      const hxX = ctX + ctW + 20, hxW = zx + zw - hxX - 20, hxY = z3Y + 52, hxH = (z3H - 72) * 0.54;
+      rr(hxX, hxY, hxW, hxH, 12);
+      ctx.fillStyle = "#0d1f33"; ctx.fill(); ctx.strokeStyle = ch.scaling ? "#ef4444" : "#34d399"; ctx.lineWidth = 2.2; ctx.stroke();
+      ctx.fillStyle = "#f8fafc"; ctx.font = "900 16px Inter, system-ui, sans-serif";
+      ctx.fillText("CHILLER CONDENSER TUBES", hxX + hxW / 2, hxY + 24);
+      const scaleThick = ch.scaling ? Math.min(8, 2.5 + (ch.scaleSeverity - 0.85) * 8) : 0;
+      for (let t = 0; t < 4; t++) {
+        const ty = hxY + 42 + t * ((hxH - 64) / 4), th = 16;
+        ctx.fillStyle = "#b45309"; ctx.fillRect(hxX + 18, ty, hxW - 36, th);
+        ctx.fillStyle = ch.scaling ? "#7f1d1d" : "#0284c7"; ctx.fillRect(hxX + 18, ty + 3, hxW - 36, th - 6);
+        if (scaleThick > 0.4) {
+          ctx.fillStyle = "#fef3c7";
+          ctx.fillRect(hxX + 18, ty + 2.5, hxW - 36, Math.min(4.5, scaleThick * 0.55));
+          ctx.fillRect(hxX + 18, ty + th - 2.5 - Math.min(4.5, scaleThick * 0.55), hxW - 36, Math.min(4.5, scaleThick * 0.55));
+        }
+      }
+      ctx.fillStyle = ch.scaling ? "#fca5a5" : "#6ee7b7"; ctx.font = "900 15px Inter, system-ui, sans-serif";
+      ctx.fillText(ch.scaling ? "WHITE SILICA + Ca₃(PO₄)₂ SCALE!" : "CLEAN TUBES · HIGH EFFICIENCY", hxX + hxW / 2, hxY + hxH - 12);
+
+      // Silica gauge below tubes
+      const gY = hxY + hxH + 14, gH = z3Y + z3H - gY - 14;
+      rr(hxX, gY, hxW, gH, 12);
+      ctx.fillStyle = "rgba(15, 35, 58, 0.94)"; ctx.fill(); ctx.strokeStyle = "#2b567f"; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = "#f8fafc"; ctx.font = "900 16px Inter, system-ui, sans-serif";
+      ctx.fillText(`LOOP SILICA: ${ch.recSio2} / 150 mg/L CAP`, hxX + hxW / 2, gY + 28);
+      const barX = hxX + 18, barW = hxW - 36, barY = gY + 46, barH = 22;
+      rr(barX, barY, barW, barH, 8); ctx.fillStyle = "#1e293b"; ctx.fill();
+      rr(barX, barY, Math.max(8, barW * Math.min(1, ch.recSio2 / 220)), barH, 8);
+      ctx.fillStyle = ch.recSio2 > 150 ? "#ef4444" : "#10b981"; ctx.fill();
+      const limX = barX + (150 / 220) * barW;
+      ctx.strokeStyle = "#fef08a"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(limX, barY - 6); ctx.lineTo(limX, barY + barH + 6); ctx.stroke();
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "800 14px Inter, system-ui, sans-serif";
+      ctx.fillText(`Max Safe COC: ${ch.maxSafeCoc}× · Hardness: ${ch.recHard} · PO₄: ${ch.recPo4}`, hxX + hxW / 2, gY + gH - 18);
+
+      // Bottom 2x2 KPI cards
+      const kpiY = stageBot + 10;
+      const cards = [
+        { lbl: "MAKEUP SILICA", val: `${ch.sio2} mg/L`, sub: `Loop: ${ch.recSio2} / 150 cap`, col: ch.recSio2 > 150 ? "#f87171" : "#34d399" },
+        { lbl: "LOOP HARDNESS", val: `${ch.recHard} mg/L`, sub: `Makeup: ${ch.hard} mg/L CaCO₃`, col: ch.recHard > 650 ? "#f87171" : "#38bdf8" },
+        { lbl: "LOOP PHOSPHATE", val: `${ch.recPo4} mg/L`, sub: ch.po4 > 2 ? "Ca₃(PO₄)₂ Scale Risk!" : "Trimmed < 1 mg/L", col: ch.recPo4 > 12 ? "#f87171" : "#a78bfa" },
+        { lbl: "REJECT & ENERGY", val: `${ch.rejectPct}% Reject`, sub: `${ch.energy} kWh/m³ · Permit Req`, col: ch.rejectPct > 10 ? "#fbbf24" : "#34d399" }
+      ];
+      const cw = (availW - 12) / 2, chH = (kpiH - 12) / 2;
+      cards.forEach((c, idx) => {
+        const rx = padX + (idx % 2) * (cw + 12);
+        const ry = kpiY + Math.floor(idx / 2) * (chH + 12);
+        rr(rx, ry, cw, chH, 12);
+        ctx.fillStyle = "rgba(12, 31, 54, 0.96)"; ctx.fill();
+        ctx.strokeStyle = c.col; ctx.lineWidth = 2; ctx.stroke();
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#94a3b8"; ctx.font = "800 13px Inter, system-ui, sans-serif";
+        ctx.fillText(c.lbl, rx + 16, ry + 22);
+        ctx.fillStyle = c.col; ctx.font = "900 24px Inter, system-ui, sans-serif";
+        ctx.fillText(c.val, rx + 16, ry + 50);
+        ctx.fillStyle = "#cbd5e1"; ctx.font = "700 13px Inter, system-ui, sans-serif";
+        ctx.fillText(c.sub, rx + 16, ry + chH - 10);
+      });
+      return;
+    }
+
+    // =========================================================================
+    // LANDSCAPE 16:9 BROADCAST LIVING CAD LAYOUT
+    // =========================================================================
+    const col1X = padX + 8;
+    const col1W = availW * 0.25;
+    const col2X = col1X + col1W + 28;
+    const col2W = availW * 0.30;
+    const col3X = col2X + col2W + 28;
+    const col3W = (W - padX - 8) - col3X;
+
+    // ---------------------------------------------------------
+    // ZONE 1: AS-BUILT 500 m3/d WWTP (MBBR -> Sand Filters + Ca(OCl)2 Baffle Tank)
+    // ---------------------------------------------------------
+    const z1Hi = state.highlight === "sand" || state.highlight === "caocl";
+    rr(col1X, stageTop, col1W, stageH, 14);
+    ctx.fillStyle = "rgba(15, 39, 66, 0.90)"; ctx.fill();
+    ctx.strokeStyle = z1Hi ? "#fbbf24" : "#255784"; ctx.lineWidth = z1Hi ? 2.6 : 1.6; ctx.stroke();
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#38bdf8"; ctx.font = "900 14px Inter, system-ui, sans-serif";
+    ctx.fillText("AS-BUILT CLASS A WWTP", col1X + col1W / 2, stageTop + 22);
+    ctx.fillStyle = "#94a3b8"; ctx.font = "700 11.5px Inter, system-ui, sans-serif";
+    ctx.fillText("500 m³/d · Anoxic + 4-Stage MBBR", col1X + col1W / 2, stageTop + 39);
+
+    const sfY = stageTop + 56, sfH = stageH * 0.38, sfW = col1W * 0.36;
+    for (let k = 0; k < 2; k++) {
+      const fx = col1X + col1W * (0.11 + k * 0.42);
+      rr(fx, sfY, sfW, sfH, 14);
+      ctx.fillStyle = "#163d61"; ctx.fill();
+      ctx.strokeStyle = state.highlight === "sand" ? "#fbbf24" : "#38bdf8";
+      ctx.lineWidth = state.highlight === "sand" ? 2.6 : 1.6; ctx.stroke();
+      ctx.fillStyle = "rgba(217, 165, 92, 0.48)"; ctx.fillRect(fx + 4, sfY + sfH * 0.40, sfW - 8, sfH * 0.32);
+      ctx.fillStyle = "rgba(148, 163, 184, 0.42)"; ctx.fillRect(fx + 4, sfY + sfH * 0.72, sfW - 8, sfH * 0.22);
+      ctx.fillStyle = "#e0f2fe"; ctx.font = "900 12px Inter, system-ui, sans-serif";
+      ctx.fillText(`SF-${k + 1}`, fx + sfW / 2, sfY + sfH * 0.24);
+    }
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "800 11.5px Inter, system-ui, sans-serif";
+    ctx.fillText("2× Pressurized Sand Filters (<2 NTU)", col1X + col1W / 2, sfY + sfH + 17);
+
+    // Lower Zone 1: Ca(OCl)2 Chlorine Contact Baffle Tank visual!
+    const clY = sfY + sfH + 30;
+    const clH = stageTop + stageH - clY - 12;
+    const clWarn = state.mode === "class_a_fail" || state.highlight === "caocl";
+    rr(col1X + 12, clY, col1W - 24, clH, 10);
+    ctx.fillStyle = clWarn ? "rgba(127, 29, 29, 0.58)" : "rgba(6, 78, 59, 0.48)"; ctx.fill();
+    ctx.strokeStyle = clWarn ? "#f87171" : "#10b981"; ctx.lineWidth = clWarn ? 2.2 : 1.5; ctx.stroke();
+
+    ctx.fillStyle = clWarn ? "#fca5a5" : "#6ee7b7"; ctx.font = "900 12.5px Inter, system-ui, sans-serif";
+    ctx.fillText("Ca(OCl)₂ Contact Tank (TK-08)", col1X + col1W / 2, clY + 20);
+    // Serpentine baffle walls graphic inside TK-08
+    const bfX = col1X + 26, bfW = col1W - 52, bfY = clY + 34, bfH = Math.max(48, clH - 84);
+    rr(bfX, bfY, bfW, bfH, 6);
+    ctx.fillStyle = "rgba(8, 25, 44, 0.65)"; ctx.fill();
+    ctx.strokeStyle = clWarn ? "rgba(248,113,113,0.45)" : "rgba(52,211,153,0.45)"; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.strokeStyle = clWarn ? "#f87171" : "#34d399"; ctx.lineWidth = 2;
+    for (let b = 1; b <= 4; b++) {
+      const bx = bfX + (b / 5) * bfW;
+      ctx.beginPath();
+      if (b % 2 === 1) { ctx.moveTo(bx, bfY + 2); ctx.lineTo(bx, bfY + bfH * 0.72); }
+      else { ctx.moveTo(bx, bfY + bfH * 0.28); ctx.lineTo(bx, bfY + bfH - 2); }
+      ctx.stroke();
+    }
+    ctx.fillStyle = "#e2e8f0"; ctx.font = "700 11px Inter, system-ui, sans-serif";
+    if (state.mode === "class_a_fail") {
+      ctx.fillText("+Ca²⁺ & Free Cl₂ sent to Tower!", col1X + col1W / 2, clY + clH - 28);
+      ctx.fillStyle = "#fbbf24";
+      ctx.fillText("Landscape Class A (650 TDS · 7.5 P)", col1X + col1W / 2, clY + clH - 12);
+    } else {
+      ctx.fillText("→ Existing Landscape Irrigation Line", col1X + col1W / 2, clY + clH - 28);
+      ctx.fillStyle = "#6ee7b7";
+      ctx.fillText("Side-stream tapped BEFORE Ca(OCl)₂", col1X + col1W / 2, clY + clH - 12);
+    }
+
+    // ---------------------------------------------------------
+    // ZONE 2: DECK POLISHING SKID (CLEAN ORTHOGONAL PIPING + ZERO TEXT OVERLAP)
+    // ---------------------------------------------------------
+    const z2Hi = state.highlight === "uf" || state.highlight === "ro" || state.highlight === "reject";
+    rr(col2X, stageTop, col2W, stageH, 14);
+    ctx.fillStyle = "rgba(13, 35, 60, 0.92)"; ctx.fill();
+    ctx.strokeStyle = z2Hi ? "#fbbf24" : (state.mode === "split_ro_fix" ? "#10b981" : "#255784");
+    ctx.lineWidth = z2Hi ? 2.6 : 1.6; ctx.stroke();
+
+    const skidTitles = {
+      class_a_fail: ["NO ION REMOVAL (DIRECT PIPE)", "Dissolved Ca²⁺, SiO₂, PO₄³⁻ pass 100%"],
+      uf_only_trap: ["UF SKID ONLY (0.02 μm PORES)", "Blocks turbidity — ions slip straight through!"],
+      split_ro_fix: ["DECK SKID: P-TRIM + UF + SPLIT RO", `${Math.round(state.roSplit)}% RO + ${100 - Math.round(state.roSplit)}% UF Blend · Antiscalant`],
+      softener_nf: ["LOW-SILICA SKID: P-TRIM + UF + Na⁺ IX", "Removes 90% Ca²⁺/Mg²⁺ · Low Reject"]
+    };
+    ctx.fillStyle = state.mode === "split_ro_fix" ? "#34d399" : (state.mode === "softener_nf" ? "#38bdf8" : "#fbbf24");
+    ctx.font = "900 14px Inter, system-ui, sans-serif";
+    ctx.fillText(skidTitles[state.mode][0], col2X + col2W / 2, stageTop + 22);
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "700 11.5px Inter, system-ui, sans-serif";
+    ctx.fillText(skidTitles[state.mode][1], col2X + col2W / 2, stageTop + 39);
+
+    const boxY = stageTop + 56;
+    const ufH = stageH * 0.42;
+    const pipeY = boxY + ufH * 0.72; // Clean dedicated lower pipe corridor (never crosses titles!)
+
+    // Clean orthogonal connector from Zone 1 -> Zone 2
+    const tapY = state.mode === "class_a_fail" ? (clY + clH * 0.5) : (sfY + sfH * 0.75);
+    const midGapX = (col1X + col1W + col2X) / 2;
+    drawOrthPipe(
+      [[col1X + col1W, tapY], [midGapX, tapY], [midGapX, pipeY], [col2X + 14, pipeY]],
+      state.mode === "class_a_fail" ? "#f59e0b" : "#38bdf8",
+      7
+    );
+
+    if (state.mode === "class_a_fail") {
+      // Main bypass pipe right at pipeY
+      drawOrthPipe([[col2X + 14, pipeY], [col3X + 14, pipeY]], "#f59e0b", 12);
+      // Particles strictly along pipeY inside Zone 2 -> Zone 3
+      for (const p of pipeParticles) {
+        const px = col2X + 16 + p.u * (col3X + 10 - (col2X + 16));
+        ctx.beginPath(); ctx.arc(px, pipeY + p.lane * 5, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.kind === "sio2" ? "#f87171" : (p.kind === "ca" ? "#fbbf24" : (p.kind === "po4" ? "#c084fc" : "#e0f2fe"));
+        ctx.fill();
+      }
+
+      ctx.fillStyle = "#fde68a"; ctx.font = "900 14px Inter, system-ui, sans-serif";
+      ctx.fillText("CLEAR WATER (<2 NTU) ≠ LOW SCALE!", col2X + col2W / 2, boxY + 34);
+      ctx.fillStyle = "#94a3b8"; ctx.font = "700 11.5px Inter, system-ui, sans-serif";
+      ctx.fillText("Physical sand filters cannot trap dissolved minerals:", col2X + col2W / 2, boxY + 56);
+
+      const ionTags = [
+        { t: "SiO₂: 35 mg/L", c: "#f87171" },
+        { t: "CaCO₃: 192 mg/L", c: "#fbbf24" },
+        { t: "PO₄-P: 7.5 mg/L", c: "#c084fc" },
+        { t: "TDS: 650 mg/L", c: "#38bdf8" }
+      ];
+      ionTags.forEach((it, idx) => {
+        const ix = col2X + col2W * (idx % 2 === 0 ? 0.27 : 0.73);
+        const iy = boxY + 90 + Math.floor(idx / 2) * 34;
+        drawBadge(ix, iy, it.t, "rgba(30, 41, 59, 0.96)", it.c, it.c, 12);
+      });
+
+      // Lower summary card inside Zone 2 so there's zero empty void
+      const warnY = pipeY + 32, warnH = stageTop + stageH - warnY - 12;
+      rr(col2X + 14, warnY, col2W - 28, warnH, 10);
+      ctx.fillStyle = "rgba(127, 29, 29, 0.35)"; ctx.fill();
+      ctx.strokeStyle = "#f87171"; ctx.lineWidth = 1.4; ctx.stroke();
+      ctx.fillStyle = "#fecaca"; ctx.font = "900 12.5px Inter, system-ui, sans-serif";
+      ctx.fillText("WHAT HAPPENS AT 5× COOLING CYCLES:", col2X + col2W / 2, warnY + 28);
+      ctx.fillStyle = "#f8fafc"; ctx.font = "700 12px Inter, system-ui, sans-serif";
+      ctx.fillText("• SiO₂: 35 × 5 = 175 mg/L (>150 ceiling!)", col2X + col2W / 2, warnY + 58);
+      ctx.fillText("• Hardness: 192 × 5 = 960 mg/L CaCO₃", col2X + col2W / 2, warnY + 84);
+      ctx.fillText("• PO₄-P: 7.5 × 5 = 37.5 mg/L → Ca₃(PO₄)₂ scale", col2X + col2W / 2, warnY + 110);
+      ctx.fillStyle = "#fbbf24"; ctx.font = "800 12px Inter, system-ui, sans-serif";
+      ctx.fillText("→ Glass-hard scale ordinary acid CANNOT dissolve!", col2X + col2W / 2, warnY + warnH - 18);
+    } else {
+      // Stage A: Inline P-Trim + UF Vessel
+      const ufX = col2X + 14, ufW = col2W * 0.34;
+      rr(ufX, boxY, ufW, ufH, 10);
+      ctx.fillStyle = "#0e3b5c"; ctx.fill();
+      ctx.strokeStyle = state.highlight === "uf" ? "#fbbf24" : "#38bdf8";
+      ctx.lineWidth = state.highlight === "uf" ? 2.6 : 1.8; ctx.stroke();
+      ctx.strokeStyle = "rgba(125, 211, 252, 0.52)"; ctx.lineWidth = 1.6;
+      for (let f = 1; f <= 5; f++) {
+        const fx = ufX + (f / 6) * ufW;
+        ctx.beginPath(); ctx.moveTo(fx, boxY + 26); ctx.lineTo(fx, boxY + ufH - 22); ctx.stroke();
+      }
+      ctx.fillStyle = "#e0f2fe"; ctx.font = "900 12.5px Inter, system-ui, sans-serif";
+      ctx.fillText("UF 0.02 μm", ufX + ufW / 2, boxY + 18);
+      ctx.fillStyle = "#7dd3fc"; ctx.font = "800 10.5px Inter, system-ui, sans-serif";
+      ctx.fillText(state.mode === "uf_only_trap" ? "SDI < 3 Only" : "+P-Trim (<1 P)", ufX + ufW / 2, boxY + ufH - 8);
+
+      const rX = ufX + ufW + 20, rW = col2X + col2W - rX - 14;
+      if (state.mode === "uf_only_trap") {
+        drawOrthPipe([[ufX + ufW, pipeY], [col3X + 14, pipeY]], "#f59e0b", 9);
+        for (const p of pipeParticles) {
+          const px = ufX + ufW + p.u * (col3X + 10 - (ufX + ufW));
+          ctx.beginPath(); ctx.arc(px, pipeY + p.lane * 4.5, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.kind === "sio2" ? "#f87171" : (p.kind === "ca" ? "#fbbf24" : "#e0f2fe");
+          ctx.fill();
+        }
+        ctx.fillStyle = "#f87171"; ctx.font = "900 13px Inter, system-ui, sans-serif";
+        ctx.fillText("IONS SLIP THROUGH!", rX + rW / 2, boxY + 46);
+        ctx.fillStyle = "#fde68a"; ctx.font = "700 11.5px Inter, system-ui, sans-serif";
+        ctx.fillText("Pore: 20 nm · Ions: <1 nm", rX + rW / 2, boxY + 72);
+        ctx.fillText("SiO₂ 35 · Ca 180 · TDS 650", rX + rW / 2, boxY + 96);
+
+        const warnY = boxY + ufH + 22, warnH = stageTop + stageH - warnY - 12;
+        rr(col2X + 14, warnY, col2W - 28, warnH, 10);
+        ctx.fillStyle = "rgba(120, 53, 15, 0.35)"; ctx.fill();
+        ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.fillStyle = "#fde68a"; ctx.font = "900 12.5px Inter, system-ui, sans-serif";
+        ctx.fillText("UF'S REAL JOB: PRE-TREATMENT FOR RO", col2X + col2W / 2, warnY + 34);
+        ctx.fillStyle = "#f8fafc"; ctx.font = "700 12px Inter, system-ui, sans-serif";
+        ctx.fillText("• Removes 99.99% bacteria, colloids & turbidity (<0.2 NTU)", col2X + col2W / 2, warnY + 68);
+        ctx.fillText("• Holds Silt Density Index (SDI) < 3 so RO does not foul", col2X + col2W / 2, warnY + 96);
+        ctx.fillStyle = "#f87171"; ctx.font = "800 12px Inter, system-ui, sans-serif";
+        ctx.fillText("• Removes 0% dissolved silica, calcium or TDS!", col2X + col2W / 2, warnY + 124);
+      } else {
+        // Upper UF Bypass Blend line (clearly ABOVE the RO vessel!)
+        if (state.mode === "split_ro_fix") {
+          drawOrthPipe([[ufX + ufW, boxY + 18], [col2X + col2W, boxY + 18], [col2X + col2W + 10, boxY + 18], [col2X + col2W + 10, pipeY]], "#38bdf8", 4.5, true);
+          ctx.fillStyle = "#7dd3fc"; ctx.font = "800 10.5px Inter, system-ui, sans-serif";
+          ctx.fillText(`UF Blend (${100 - Math.round(state.roSplit)}%)`, rX + rW / 2, boxY + 10);
+        }
+        const vY = boxY + (state.mode === "split_ro_fix" ? 30 : 8);
+        const vH = ufH - (state.mode === "split_ro_fix" ? 30 : 8);
+        drawOrthPipe([[ufX + ufW, pipeY], [rX, pipeY]], "#38bdf8", 6);
+        drawOrthPipe([[rX + rW, pipeY], [col3X + 14, pipeY]], "#34d399", 8);
+
+        rr(rX, vY, rW, vH, 10);
+        ctx.fillStyle = state.mode === "split_ro_fix" ? "#064e3b" : "#1e3a5f"; ctx.fill();
+        ctx.strokeStyle = state.highlight === "ro" ? "#fbbf24" : "#34d399";
+        ctx.lineWidth = state.highlight === "ro" ? 2.8 : 2; ctx.stroke();
+
+        ctx.strokeStyle = "rgba(52, 211, 153, 0.30)"; ctx.lineWidth = 1.5;
+        for (let s = 1; s <= 4; s++) {
+          ctx.beginPath(); ctx.moveTo(rX + (s / 5) * rW, vY + 12); ctx.lineTo(rX + (s / 5) * rW - 10, vY + vH - 12); ctx.stroke();
+        }
+        // Place RO vessel text cleanly in upper/middle zone — NEVER on pipe line!
+        ctx.fillStyle = "#ecfdf5"; ctx.font = "900 13px Inter, system-ui, sans-serif";
+        ctx.fillText(state.mode === "split_ro_fix" ? `RO SKID (${Math.round(state.roSplit)}%)` : "Na⁺ IX / NF", rX + rW / 2, vY + vH * 0.34);
+        ctx.fillStyle = "#a7f3d0"; ctx.font = "800 11px Inter, system-ui, sans-serif";
+        ctx.fillText(state.mode === "split_ro_fix" ? "96–98% Salt & SiO₂ Cut" : "90% Hardness Cut", rX + rW / 2, vY + vH * 0.56);
+        ctx.fillStyle = "#6ee7b7"; ctx.font = "700 10.5px Inter, system-ui, sans-serif";
+        ctx.fillText(state.mode === "split_ro_fix" ? "80% Recovery + Antiscalant" : "0.65 kWh/m³ · Low Pressure", rX + rW / 2, vY + vH * 0.78);
+
+        // Clean particles strictly OUTSIDE the RO vessel (on inlet & outlet pipes only -> ZERO text overlap!)
+        for (const p of pipeParticles) {
+          if (p.u < 0.45) {
+            const px = col2X + (p.u / 0.45) * (ufX - col2X + 12);
+            ctx.beginPath(); ctx.arc(px, pipeY + p.lane * 3, p.r * 0.85, 0, Math.PI * 2);
+            ctx.fillStyle = p.kind === "sio2" ? "#f87171" : "#38bdf8"; ctx.fill();
+          } else {
+            const px = rX + rW + ((p.u - 0.45) / 0.55) * (col3X + 10 - (rX + rW));
+            ctx.beginPath(); ctx.arc(px, pipeY + p.lane * 3.5, p.r * 0.85, 0, Math.PI * 2);
+            ctx.fillStyle = "#a7f3d0"; ctx.fill();
+          }
+        }
+
+        // Lower Zone 2: Rich Brine / Reject Permitting Gate Diagram!
+        const rejY = boxY + ufH + 22, rejH = stageTop + stageH - rejY - 12;
+        drawOrthPipe([[rX + rW / 2, vY + vH], [rX + rW / 2, rejY]], "#f59e0b", 5, true);
+        const rejHi = state.highlight === "reject";
+        rr(col2X + 14, rejY, col2W - 28, rejH, 10);
+        ctx.fillStyle = rejHi ? "rgba(146, 64, 14, 0.72)" : "rgba(120, 53, 15, 0.42)"; ctx.fill();
+        ctx.strokeStyle = rejHi ? "#fbbf24" : "#f59e0b"; ctx.lineWidth = rejHi ? 2.6 : 1.5; ctx.stroke();
+
+        ctx.fillStyle = "#fde68a"; ctx.font = "900 12.5px Inter, system-ui, sans-serif";
+        ctx.fillText(`⚠ REJECT / BRINE: ${ch.rejectPct}% (~${ch.roRejectM3d} m³/d)`, col2X + col2W / 2, rejY + 24);
+        ctx.fillStyle = "#fed7aa"; ctx.font = "700 11px Inter, system-ui, sans-serif";
+        ctx.fillText("Critical Path: Permitted Sewer / Disposal Route FIRST!", col2X + col2W / 2, rejY + 44);
+
+        // Visual Permit Gate Flow inside Reject box
+        const gBoxY = rejY + 60, gBoxH = Math.max(46, rejH - 76);
+        const bw3 = (col2W - 76) / 3;
+        const gateNodes = [
+          { t: "RO BRINE", s: `~${ch.roRejectM3d} m³/d`, c: "#f59e0b" },
+          { t: "PERMIT GATE", s: "TDS / Sewer Cap", c: "#fbbf24" },
+          { t: "DISPOSAL", s: "+Tower Blowdown", c: "#38bdf8" }
+        ];
+        gateNodes.forEach((gn, gi) => {
+          const gx = col2X + 26 + gi * (bw3 + 12);
+          rr(gx, gBoxY, bw3, gBoxH, 8);
+          ctx.fillStyle = "rgba(15, 23, 42, 0.78)"; ctx.fill();
+          ctx.strokeStyle = gn.c; ctx.lineWidth = 1.4; ctx.stroke();
+          ctx.fillStyle = gn.c; ctx.font = "900 10.5px Inter, system-ui, sans-serif";
+          ctx.fillText(gn.t, gx + bw3 / 2, gBoxY + gBoxH * 0.38);
+          ctx.fillStyle = "#e2e8f0"; ctx.font = "700 10px Inter, system-ui, sans-serif";
+          ctx.fillText(gn.s, gx + bw3 / 2, gBoxY + gBoxH * 0.72);
+        });
+      }
+    }
+
+    // ---------------------------------------------------------
+    // ZONE 3: DATA CENTER COOLING TOWER + CHILLER TUBES + 3-BAR TELEMETRY GAUGE
+    // ---------------------------------------------------------
+    const z3Hi = state.highlight === "tower" || state.highlight === "heatx";
+    rr(col3X, stageTop, col3W, stageH, 14);
+    ctx.fillStyle = ch.scaling ? "rgba(45, 18, 28, 0.90)" : "rgba(10, 38, 52, 0.92)"; ctx.fill();
+    ctx.strokeStyle = z3Hi ? "#fbbf24" : (ch.scaling ? "#ef4444" : "#10b981");
+    ctx.lineWidth = z3Hi ? 2.8 : 2.0; ctx.stroke();
+
+    ctx.fillStyle = ch.scaling ? "#fca5a5" : "#6ee7b7"; ctx.font = "900 14px Inter, system-ui, sans-serif";
+    ctx.fillText("DATA CENTER COOLING TOWER", col3X + col3W / 2, stageTop + 22);
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "700 11.5px Inter, system-ui, sans-serif";
+    ctx.fillText(`Recirculating Loop @ ${ch.coc.toFixed(1)}× Cycles (COC)`, col3X + col3W / 2, stageTop + 39);
+
+    const ctX = col3X + 16, ctW = col3W * 0.43, ctY = stageTop + 72, ctH = stageH - 94;
+    for (const v of vaporPlumes) {
+      const vx = ctX + ctW / 2 + v.xOff * ctW * 0.42;
+      const vy = ctY - 4 - v.yProg * 28;
+      ctx.beginPath(); ctx.arc(vx, vy, v.rad * (0.6 + v.yProg * 0.45), 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(224, 242, 254, ${((1 - v.yProg) * 0.34).toFixed(2)})`; ctx.fill();
+    }
+    ctx.fillStyle = "#bae6fd"; ctx.font = "800 10.5px Inter, system-ui, sans-serif";
+    ctx.fillText("PURE H₂O VAPOR ↑", ctX + ctW / 2, ctY - 10);
+
+    rr(ctX + ctW * 0.2, ctY - 2, ctW * 0.6, 14, 4); ctx.fillStyle = "#334155"; ctx.fill();
+    const fanSpan = Math.abs(Math.cos(state.time * 10)) * (ctW * 0.26);
+    ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(ctX + ctW / 2 - fanSpan, ctY + 5); ctx.lineTo(ctX + ctW / 2 + fanSpan, ctY + 5); ctx.stroke();
+
+    rr(ctX, ctY + 12, ctW, ctH - 12, 8);
+    ctx.fillStyle = "#0b2239"; ctx.fill(); ctx.strokeStyle = "#475569"; ctx.lineWidth = 2; ctx.stroke();
+
+    const fillY = ctY + 30, fillH = ctH * 0.56;
+    ctx.fillStyle = "rgba(51, 65, 85, 0.55)"; ctx.fillRect(ctX + 6, fillY, ctW - 12, fillH);
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.24)"; ctx.lineWidth = 1;
+    for (let g = 0; g < 7; g++) {
+      const gy = fillY + (g / 7) * fillH;
+      ctx.beginPath(); ctx.moveTo(ctX + 6, gy); ctx.lineTo(ctX + ctW - 6, gy); ctx.stroke();
+    }
+    for (const d of towerDrops) {
+      ctx.beginPath(); ctx.arc(ctX + 10 + d.x * (ctW - 20), fillY + d.y * (fillH + 22), d.kind === "ion" ? 2.5 : 2.0, 0, Math.PI * 2);
+      ctx.fillStyle = (d.kind === "ion" && ch.scaling) ? "#f87171" : "#38bdf8"; ctx.fill();
+    }
+    const sumpY = ctY + ctH - 36;
+    ctx.fillStyle = ch.scaling ? "rgba(239, 68, 68, 0.38)" : "rgba(14, 165, 233, 0.40)";
+    ctx.fillRect(ctX + 3, sumpY, ctW - 6, 33);
+    ctx.fillStyle = "#f8fafc"; ctx.font = "800 10.5px Inter, system-ui, sans-serif";
+    ctx.fillText(`Blowdown: ${ch.blowdownM3d} m³/d`, ctX + ctW / 2, sumpY + 20);
+
+    // Chiller Condenser Tubes
+    const hxX = ctX + ctW + 14, hxW = col3X + col3W - hxX - 14;
+    const hxY = stageTop + 56, hxH = (stageH - 72) * 0.50;
+    rr(hxX, hxY, hxW, hxH, 10);
+    ctx.fillStyle = "#0d1f33"; ctx.fill();
+    ctx.strokeStyle = state.highlight === "heatx" ? "#fbbf24" : (ch.scaling ? "#ef4444" : "#34d399");
+    ctx.lineWidth = state.highlight === "heatx" ? 2.6 : 1.8; ctx.stroke();
+
+    ctx.fillStyle = "#e2e8f0"; ctx.font = "900 12px Inter, system-ui, sans-serif";
+    ctx.fillText("CHILLER CONDENSER TUBES", hxX + hxW / 2, hxY + 20);
+    const scaleThick = ch.scaling ? Math.min(7, 2.2 + (ch.scaleSeverity - 0.85) * 7.5) : 0;
+    for (let t = 0; t < 4; t++) {
+      const ty = hxY + 38 + t * ((hxH - 54) / 4), th = 14;
+      ctx.fillStyle = "#b45309"; ctx.fillRect(hxX + 14, ty, hxW - 28, th);
+      ctx.fillStyle = ch.scaling ? "#7f1d1d" : "#0284c7"; ctx.fillRect(hxX + 14, ty + 2.5, hxW - 28, th - 5);
+      if (scaleThick > 0.4) {
+        const pulse = 0.82 + 0.18 * Math.sin(state.time * 5 + t);
+        ctx.fillStyle = `rgba(254, 243, 199, ${pulse.toFixed(2)})`;
+        ctx.fillRect(hxX + 14, ty + 2, hxW - 28, Math.min(4, scaleThick * 0.5));
+        ctx.fillRect(hxX + 14, ty + th - 2 - Math.min(4, scaleThick * 0.5), hxW - 28, Math.min(4, scaleThick * 0.5));
+      }
+    }
+    ctx.fillStyle = ch.scaling ? "#fca5a5" : "#6ee7b7"; ctx.font = "800 11px Inter, system-ui, sans-serif";
+    ctx.fillText(ch.scaling ? "WHITE SILICA + Ca₃(PO₄)₂ SCALE!" : "CLEAN TUBES · HIGH EFFICIENCY", hxX + hxW / 2, hxY + hxH - 10);
+
+    // 3-Bar Live Loop Water Chemistry Telemetry (fills lower-right box cleanly!)
+    const gY = hxY + hxH + 14, gH = stageTop + stageH - gY - 12;
+    rr(hxX, gY, hxW, gH, 10);
+    ctx.fillStyle = "rgba(15, 35, 58, 0.92)"; ctx.fill();
+    ctx.strokeStyle = "#2b567f"; ctx.lineWidth = 1.3; ctx.stroke();
+
+    const bars = [
+      { lbl: `SiO₂: ${ch.recSio2} / 150 mg/L`, val: ch.recSio2, max: 220, lim: 150, col: ch.recSio2 > 150 ? "#ef4444" : "#10b981" },
+      { lbl: `Hardness: ${ch.recHard} / 650 mg/L`, val: ch.recHard, max: 1100, lim: 650, col: ch.recHard > 650 ? "#f59e0b" : "#38bdf8" },
+      { lbl: `PO₄-P: ${ch.recPo4} / 15 mg/L`, val: ch.recPo4, max: 45, lim: 15, col: ch.recPo4 > 15 ? "#ef4444" : "#a78bfa" }
+    ];
+    const barX = hxX + 14, barW = hxW - 28;
+    const stepB = (gH - 36) / 3;
+    bars.forEach((b, bi) => {
+      const by = gY + 18 + bi * stepB;
+      ctx.textAlign = "left"; ctx.fillStyle = "#e2e8f0"; ctx.font = "800 11px Inter, system-ui, sans-serif";
+      ctx.fillText(b.lbl, barX, by);
+      const rY = by + 6, rH = 11;
+      rr(barX, rY, barW, rH, 5); ctx.fillStyle = "#1e293b"; ctx.fill();
+      rr(barX, rY, Math.max(6, barW * Math.min(1, b.val / b.max)), rH, 5); ctx.fillStyle = b.col; ctx.fill();
+      const lx = barX + (b.lim / b.max) * barW;
+      ctx.strokeStyle = "#fef08a"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(lx, rY - 3); ctx.lineTo(lx, rY + rH + 3); ctx.stroke();
+    });
+    ctx.textAlign = "center"; ctx.fillStyle = "#94a3b8"; ctx.font = "800 10.5px Inter, system-ui, sans-serif";
+    ctx.fillText(`Max Safe COC: ${ch.maxSafeCoc}× · Makeup: ${ch.makeupM3d} m³/d`, hxX + hxW / 2, gY + gH - 9);
+
+    // Bottom 4 KPI cards
+    const kpiY = stageBot + 10, gap = 10, cw = (availW - gap * 3) / 4;
+    const cards = [
+      { lbl: "MAKEUP SILICA (SiO₂)", val: `${ch.sio2} mg/L`, sub: `Loop: ${ch.recSio2} / 150 cap`, col: ch.recSio2 > 150 ? "#f87171" : "#34d399" },
+      { lbl: "LOOP HARDNESS (CaCO₃)", val: `${ch.recHard} mg/L`, sub: `Makeup: ${ch.hard} mg/L`, col: ch.recHard > 650 ? "#f87171" : "#38bdf8" },
+      { lbl: "LOOP PHOSPHATE (PO₄-P)", val: `${ch.recPo4} mg/L`, sub: ch.po4 > 2 ? "Ca₃(PO₄)₂ Scale Risk!" : "Trimmed < 1 mg/L", col: ch.recPo4 > 12 ? "#f87171" : "#a78bfa" },
+      { lbl: "REJECT & ENERGY", val: `${ch.rejectPct}% Reject`, sub: `${ch.energy} kWh/m³ · Permit Req`, col: ch.rejectPct > 10 ? "#fbbf24" : "#34d399" }
+    ];
+    cards.forEach((c, idx) => {
+      const rx = padX + idx * (cw + gap);
+      rr(rx, kpiY, cw, kpiH, 10);
+      ctx.fillStyle = "rgba(12, 31, 54, 0.94)"; ctx.fill();
+      ctx.strokeStyle = c.col; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#94a3b8"; ctx.font = "800 11px Inter, system-ui, sans-serif";
+      ctx.fillText(c.lbl, rx + 14, kpiY + 20);
+      ctx.fillStyle = c.col; ctx.font = "900 23px Inter, system-ui, sans-serif";
+      ctx.fillText(c.val, rx + 14, kpiY + 49);
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "700 11.5px Inter, system-ui, sans-serif";
+      ctx.fillText(c.sub, rx + 14, kpiY + kpiH - 11);
+    });
+  }
+
+  // SCENE 2: COC CONCENTRATION & 150 mg/L SILICA CEILING VISUALIZER
+  function drawCocMathScene(ch, topY, botY, padX, portrait) {
+    const availW = W - padX * 2;
+    const availH = botY - topY;
+    const bx = padX + 10, by = topY + 14, bw = availW - 20, bh = availH - 28;
+    rr(bx, by, bw, bh, 16);
+    ctx.fillStyle = "rgba(11, 29, 50, 0.94)"; ctx.fill();
+    ctx.strokeStyle = "#2b5b88"; ctx.lineWidth = 1.8; ctx.stroke();
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#38bdf8";
+    ctx.font = `900 ${portrait ? 20 : 23}px Inter, system-ui, sans-serif`;
+    ctx.fillText("THE EVAPORATION TRAP: CYCLES OF CONCENTRATION (COC) vs. 150 mg/L SiO₂", bx + bw / 2, by + 36);
+    ctx.fillStyle = "#fbbf24";
+    ctx.font = `800 ${portrait ? 14 : 16}px Inter, system-ui, sans-serif`;
+    ctx.fillText("Pure H₂O evaporates → Salts stay trapped → Loop SiO₂ = Makeup SiO₂ × COC", bx + bw / 2, by + 62);
+
+    const px = bx + 68, py = by + 94, pw = bw - 104, ph = bh - (portrait ? 230 : 170);
+    const xC = (c) => px + ((c - 1) / 6) * pw;
+    const yS = (s) => py + ph - (Math.min(260, s) / 260) * ph;
+
+    for (const s of [0, 50, 100, 150, 200, 250]) {
+      const yy = yS(s);
+      ctx.strokeStyle = s === 150 ? "#ef4444" : "rgba(148,163,184,0.18)";
+      ctx.lineWidth = s === 150 ? 2.6 : 1;
+      if (s === 150) ctx.setLineDash([8, 6]); else ctx.setLineDash([]);
+      ctx.beginPath(); ctx.moveTo(px, yy); ctx.lineTo(px + pw, yy); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = s === 150 ? "#fca5a5" : "#94a3b8";
+      ctx.font = `800 ${portrait ? 13 : 13}px Inter, system-ui, sans-serif`;
+      ctx.textAlign = "right";
+      ctx.fillText(`${s}`, px - 10, yy + 4);
+    }
+    ctx.fillStyle = "rgba(239, 68, 68, 0.14)";
+    ctx.fillRect(px, py, pw, yS(150) - py);
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#fca5a5";
+    ctx.font = `900 ${portrait ? 15 : 15}px Inter, system-ui, sans-serif`;
+    ctx.fillText("⚠ GLASS-HARD SILICA SCALING ZONE (>150 mg/L SiO₂)", px + 14, yS(150) - 10);
+
+    ctx.textAlign = "center";
+    for (let c = 1; c <= 7; c++) {
+      const xx = xC(c);
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = `800 ${portrait ? 14 : 13.5}px Inter, system-ui, sans-serif`;
+      ctx.fillText(`${c}× COC`, xx, py + ph + 24);
+    }
+
+    const curves = [
+      { name: "Class A / UF-Only (35 mg/L SiO₂) → Fails at 4.3×!", s0: 35, col: "#f87171" },
+      { name: "Field Benchmark (25 mg/L SiO₂) → 6.0× Max (3–5× typical)", s0: 25, col: "#fbbf24" },
+      { name: "UF + 60% Split-Stream RO (15 mg/L SiO₂) → Safe @ 6–7×!", s0: 15, col: "#34d399" }
+    ];
+    curves.forEach((cv, idx) => {
+      ctx.strokeStyle = cv.col;
+      ctx.lineWidth = 3.8;
+      ctx.beginPath();
+      for (let s = 0; s <= 30; s++) {
+        const c = 1 + (s / 30) * 6;
+        const xx = xC(c), yy = yS(cv.s0 * c);
+        if (s === 0) ctx.moveTo(xx, yy); else ctx.lineTo(xx, yy);
+      }
+      ctx.stroke();
+      const dc = Math.min(7, Math.max(1, state.coc));
+      const dx = xC(dc), dy = yS(cv.s0 * dc);
+      ctx.beginPath(); ctx.arc(dx, dy, 7, 0, Math.PI * 2);
+      ctx.fillStyle = cv.col; ctx.fill();
+      ctx.strokeStyle = "#071322"; ctx.lineWidth = 2.2; ctx.stroke();
+
+      if (portrait) {
+        drawBadge(bx + bw / 2, py + ph + 62 + idx * 38, cv.name, "rgba(15, 35, 58, 0.96)", cv.col, cv.col, 14);
+      } else {
+        const lx = bx + bw * (0.18 + idx * 0.32);
+        drawBadge(lx, by + bh - 26, cv.name, "rgba(15, 35, 58, 0.96)", cv.col, cv.col, 12.5);
+      }
+    });
+  }
+
+  // SCENE 3: ENGINEERING DECISION MATRIX (4 TRAINS + REJECT PERMIT REALITY)
+  function drawDecisionMatrixScene(topY, botY, padX, portrait) {
+    const availW = W - padX * 2, availH = botY - topY;
+    const bx = padX + 10, by = topY + 12, bw = availW - 20, bh = availH - 24;
+    rr(bx, by, bw, bh, 16);
+    ctx.fillStyle = "rgba(11, 29, 50, 0.94)"; ctx.fill();
+    ctx.strokeStyle = "#2b5b88"; ctx.lineWidth = 1.8; ctx.stroke();
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#38bdf8";
+    ctx.font = `900 ${portrait ? 19 : 23}px Inter, system-ui, sans-serif`;
+    ctx.fillText("COOLING TOWER UPGRADE DECISION MATRIX (SIDE-STREAM AFTER MBBR)", bx + bw / 2, by + 36);
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = `700 ${portrait ? 13 : 15}px Inter, system-ui, sans-serif`;
+    ctx.fillText("Keep irrigation on the existing Class A line — only polish the cooling tower side-stream!", bx + bw / 2, by + 60);
+
+    const headers = ["POLISHING TRAIN", "TURBIDITY", "HARDNESS", "SILICA (SiO₂)", "ENERGY", "REJECT / PERMIT"];
+    const rows = [
+      { id: "r1", vals: ["1. Sand Filter + Ca(OCl)₂", "< 2 NTU", "0% Cut ❌", "0% Cut ❌", "0.15 kWh/m³", "Irrigation ONLY"], col: "#f87171" },
+      { id: "r2", vals: ["2. UF Only (0.02 μm)", "< 0.2 NTU ✅", "0% Cut ❌", "0% Cut ❌", "0.35 kWh/m³", "Pre-treatment ONLY"], col: "#fbbf24" },
+      { id: "r3", vals: ["3. P-Trim + UF + Na⁺ IX/NF", "< 0.2 NTU ✅", "85–95% ✅", "Low Cut ⚠", "0.65 kWh/m³", "Low Brine (Low SiO₂)"], col: "#38bdf8" },
+      { id: "r4", vals: ["4. P-Trim + UF + Split RO", "< 0.1 NTU ✅", "95%+ ✅", "95%+ ✅", "1.2–1.6 kWh/m³", "⚠ 15–25% Brine Permit!"], col: "#34d399" }
+    ];
+    const colFrac = [0.27, 0.13, 0.14, 0.14, 0.14, 0.18];
+    const tx = bx + 20, tw = bw - 40, ty = by + 78, rh = (bh - 115) / 5;
+
+    rr(tx, ty, tw, rh * 0.78, 8);
+    ctx.fillStyle = "#163b60"; ctx.fill();
+    let cx = tx;
+    headers.forEach((h, i) => {
+      const cw = tw * colFrac[i];
+      ctx.fillStyle = "#e0f2fe";
+      ctx.font = `900 ${portrait ? 11 : 14}px Inter, system-ui, sans-serif`;
+      ctx.textAlign = i === 0 ? "left" : "center";
+      ctx.fillText(h, i === 0 ? cx + 14 : cx + cw / 2, ty + rh * 0.44);
+      cx += cw;
+    });
+
+    rows.forEach((r, ri) => {
+      const ry = ty + rh * 0.9 + ri * rh;
+      const hi = state.highlight === r.id;
+      rr(tx, ry, tw, rh * 0.84, 10);
+      ctx.fillStyle = hi ? "rgba(14, 74, 110, 0.88)" : "rgba(9, 24, 42, 0.84)"; ctx.fill();
+      ctx.strokeStyle = hi ? "#fbbf24" : r.col;
+      ctx.lineWidth = hi ? 3.0 : 1.5; ctx.stroke();
+
+      let rx = tx;
+      r.vals.forEach((v, ci) => {
+        const cw = tw * colFrac[ci];
+        ctx.fillStyle = ci === 0 ? r.col : "#f8fafc";
+        ctx.font = `${ci === 0 ? 900 : 800} ${portrait ? 11.5 : 15}px Inter, system-ui, sans-serif`;
+        ctx.textAlign = ci === 0 ? "left" : "center";
+        ctx.fillText(v, ci === 0 ? rx + 14 : rx + cw / 2, ry + rh * 0.46);
+        rx += cw;
+      });
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+    bgGrad.addColorStop(0, "#081729");
+    bgGrad.addColorStop(1, "#0b223a");
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    const portrait = W < H * 0.92;
+    const padX = portrait ? 14 : 26;
+    const topY = CAPTURE ? (portrait ? 156 : 74) : 12;
+    const botY = CAPTURE ? (portrait ? H - 248 : H - 148) : H - 10;
+
+    const ch = computeChemistry();
+    if (state.scene === "coc_math") drawCocMathScene(ch, topY, botY, padX, portrait);
+    else if (state.scene === "decision_matrix") drawDecisionMatrixScene(topY, botY, padX, portrait);
+    else drawSimScene(ch, topY, botY, padX, portrait);
+  }
+
+  function updateHUD() {
+    const ch = computeChemistry();
+    if (cocVal) {
+      cocVal.textContent = `${ch.coc.toFixed(1)}× (Loop SiO₂ ${ch.recSio2})`;
+      cocVal.style.color = ch.recSio2 > 150 ? "#f87171" : "#38bdf8";
+    }
+    if (roVal) roVal.textContent = `${Math.round(state.roSplit)}%`;
+    if (!capSub || !capMain) return;
+    if (state.mode === "class_a_fail") {
+      capSub.textContent = `CLASS A IRRIGATION (<2 NTU) · LOOP SiO₂ = ${ch.recSio2} mg/L (>150 CEILING!)`;
+      capMain.textContent = `Pressurized sand filters remove suspended solids, NOT dissolved ions. At ${ch.coc.toFixed(1)}× cycles, silica & calcium phosphate crust over Data Center chiller tubes!`;
+    } else if (state.mode === "uf_only_trap") {
+      capSub.textContent = `THE UF-ONLY MYTH · TURBIDITY <0.2 NTU, YET SILICA STILL ${ch.recSio2} mg/L!`;
+      capMain.textContent = `Ultrafiltration (0.02 μm) blocks bacteria and protects RO membranes (SDI <3) — but dissolved Ca²⁺, Mg²⁺, SiO₂ & PO₄³⁻ pass straight through UF pores!`;
+    } else if (state.mode === "split_ro_fix") {
+      capSub.textContent = `SIDE-STREAM BEFORE Ca(OCl)₂ → P-TRIM + UF + ${Math.round(state.roSplit)}% SPLIT RO · LOOP SiO₂ ${ch.recSio2} mg/L`;
+      capMain.textContent = `Blending ${Math.round(state.roSplit)}% RO permeate with UF cuts silica, hardness & phosphate together, avoids corrosive pure-RO water, and leaves irrigation untouched — just permit the ${ch.rejectPct}% brine!`;
+    } else {
+      capSub.textContent = `LOW-SILICA OPTION · P-TRIM + UF + Na⁺ SOFTENING / NF · LOOP HARDNESS ${ch.recHard} mg/L`;
+      capMain.textContent = `If source silica is already low (<20 mg/L) and hardness is the sole bottleneck, Na⁺ ion exchange or NF avoids heavy RO energy & large brine reject streams!`;
+    }
+  }
+
+  function applyStateObj(cfg) {
+    if (!cfg) return;
+    if (cfg.scene) state.scene = cfg.scene;
+    if (cfg.mode) {
+      state.mode = cfg.mode;
+      document.querySelectorAll(".btn[data-mode]").forEach(b => b.classList.toggle("active", b.dataset.mode === cfg.mode));
+    }
+    if (typeof cfg.coc === "number") {
+      state.targetCoc = cfg.coc;
+      if (cfg.instant) state.coc = cfg.coc;
+      if (cocSlider) cocSlider.value = String(cfg.coc);
+    }
+    if (typeof cfg.roSplit === "number") {
+      state.targetRoSplit = cfg.roSplit;
+      if (cfg.instant) state.roSplit = cfg.roSplit;
+      if (roSlider) roSlider.value = String(cfg.roSplit);
+    }
+    if ("highlight" in cfg) state.highlight = cfg.highlight;
+    if ("callout" in cfg) state.callout = cfg.callout;
+    if (cfg.pill && capPill) capPill.textContent = cfg.pill;
+    if (cfg.sub && capSub) capSub.textContent = cfg.sub;
+    if (cfg.caption && capMain) capMain.textContent = cfg.caption;
+    if (cfg.params) applyStateObj(cfg.params);
+    if (!cfg.caption && !CAPTURE) updateHUD();
+  }
+
+  cocSlider.addEventListener("input", () => applyStateObj({ coc: parseFloat(cocSlider.value) }));
+  roSlider.addEventListener("input", () => applyStateObj({ roSplit: parseFloat(roSlider.value) }));
+  document.querySelectorAll(".btn[data-mode]").forEach(btn => btn.addEventListener("click", () => applyStateObj({ mode: btn.dataset.mode })));
+
+  window.__SIM__ = {
+    resize() { resize(); draw(); },
+    setTargetParams(p) { applyStateObj(p); },
+    applyCue(c) { applyStateObj(c); },
+    setProgress(pct) { if (progFill) progFill.style.width = `${Math.max(0, Math.min(100, Number(pct) || 0)).toFixed(2)}%`; },
+    setChapter(p, s, t) { applyStateObj({ pill: p, sub: s, caption: t }); },
+    warmup(n, dt = 1 / 60) { for (let i = 0; i < n; i++) step(dt); draw(); },
+    step(dt = 1 / 60) { step(dt); draw(); return { tick: state.tick, recSio2: computeChemistry().recSio2 }; }
+  };
+
+  updateHUD();
+  draw();
+  if (!CAPTURE) {
+    let last = performance.now();
+    (function loop(now) {
+      const dt = Math.min(0.05, Math.max(0.005, (now - last) / 1000));
+      last = now; step(dt); draw(); requestAnimationFrame(loop);
+    })(last);
+  }
+})();
+</script>
+<script>
+  if (!/[?&]capture=1\b/.test(location.search) && location.protocol.startsWith("http")) {
+    const s = document.createElement("script");
+    s.async = true;
+    s.setAttribute("data-goatcounter", "https://watertech.goatcounter.com/count");
+    s.src = "https://gc.zgo.at/count.js";
+    document.head.appendChild(s);
+  }
+</script>
+</body>
+</html>

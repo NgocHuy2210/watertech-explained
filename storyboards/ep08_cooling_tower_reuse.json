@@ -1,0 +1,299 @@
+{
+  "sim_file": "simulations/cooling_tower_reuse_lab.html",
+  "title": "EP #08 — Why Class A Reclaimed Water Still Destroys Data Center Cooling Towers (UF vs. Split-Stream RO)",
+  "modes": {
+    "full_episode": {
+      "label": "EP #08 Season 2 Opener (~9.2 min · 8 Chapters · Data Center Cooling Tower Reuse CAD · Kokoro-82M)",
+      "warmup_frames": 60,
+      "chapters": [
+        {
+          "id": "ch1_hook_paradox",
+          "pill": "CHAPTER 1 · THE CLASS A COOLING TRAP",
+          "sub": "CHAPTER 1 · CRYSTAL-CLEAR CLASS A WATER (<2 NTU) CAN STILL DESTROY A DATA CENTER CHILLER",
+          "caption": "Class A reclaimed water looks crystal clear (<2 NTU) — yet at 5× cooling cycles, dissolved silica & phosphate crust condenser tubes!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "class_a_fail",
+            "coc": 5.0,
+            "roSplit": 60,
+            "instant": true,
+            "highlight": "heatx",
+            "callout": "CLASS A IRRIGATION (<2 NTU) -> 175 mg/L SiO2 SCALE AT 5x CYCLES!"
+          },
+          "cues": [
+            {
+              "at": 0.42,
+              "highlight": "tower",
+              "callout": "PURE STEAM EXITS THE FAN STACK — EVERY DISSOLVED SALT STAYS BEHIND!"
+            },
+            {
+              "at": 0.76,
+              "highlight": "heatx",
+              "callout": "GLASS-HARD SILICA + CALCIUM PHOSPHATE CHOKE CHILLER HEAT TRANSFER!"
+            }
+          ],
+          "narration": "Imagine a compact five-hundred cubic meter per day wastewater plant sitting right on a modern campus or data center site. Its final effluent passes Class A reuse standards with turbidity below two NTU—crystal clear, disinfected, and completely safe to spray onto landscape lawns. So why would pumping that exact same Class A water straight into a data center cooling tower destroy a multi-million-dollar chiller heat exchanger in a matter of weeks? Look closely at the red condenser tubes on the right. Cooling towers do not care only about clarity or suspended solids. They are giant evaporation concentrators. As pure water vapor rises out of the fan stack, every invisible dissolved ion—silica, calcium hardness, and residual orthophosphate—stays trapped inside the recirculating loop. Within five cycles of concentration, dissolved silica rockets past the one-hundred-fifty milligram per liter glass-scale ceiling, baking an insulating white mineral crust straight onto the condenser tubes. Today, we will walk through an as-built MBBR reuse plant, debunk the ultrafiltration-only myth, design a real split-stream RO upgrade, and expose the one permitting bottleneck that actually stalls data center reuse schedules."
+        },
+        {
+          "id": "ch2_as_built_train",
+          "pill": "CHAPTER 2 · AS-BUILT CLASS A TRAIN",
+          "sub": "CHAPTER 2 · WHAT MBBR + PRESSURIZED SAND FILTERS ACTUALLY REMOVE (AND WHAT SLIPS THROUGH)",
+          "caption": "Anoxic + 4-stage MBBR cuts ammonia low, but pressurized sand filters pass 650 mg/L TDS, 180 mg/L hardness, 35 mg/L SiO2 & 7.5 mg/L PO4-P!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "class_a_fail",
+            "coc": 5.0,
+            "instant": true,
+            "highlight": "sand",
+            "callout": "AS-BUILT: ANOXIC + 4-STAGE MBBR -> CLARIFIER -> 2x SAND FILTERS"
+          },
+          "cues": [
+            {
+              "at": 0.45,
+              "highlight": "caocl",
+              "callout": "HIDDEN TRAP: Ca(OCl)2 DISINFECTION ADDS EXTRA Ca2+ & FREE CHLORINE!"
+            },
+            {
+              "at": 0.78,
+              "highlight": "sand",
+              "callout": "NO WATER-LINE COAGULATION -> DISSOLVED PO4-P, SiO2 & HARDNESS PASS 100%!"
+            }
+          ],
+          "narration": "Start with the real as-built process train on the left. Domestic campus wastewater enters an anoxic basin and a four-stage moving bed biofilm reactor—MBBR—followed by a secondary clarifier, an intermediate tank, two pressurized sand filters with no chemical coagulation on the water line, and calcium hypochlorite disinfection. First, give credit where it is due: that anoxic plus four-stage MBBR biological core already solves one major cooling-tower headache by driving ammonia very low. High ammonia feeds biofouling and forms corrosive complexes that attack copper and brass condenser alloys. So nitrification is already doing heavy lifting! The problem is what happens after the clarifier. Pressurized sand filtration is strictly a physical particle filter. With typical domestic influent around six-hundred-fifty milligrams per liter of total dissolved solids, one-hundred-eighty of hardness, thirty-five of silica, and ten of orthophosphate, every single dissolved ion passes right through the sand bed untouched. Worse yet, if you draw cooling water AFTER calcium hypochlorite disinfection, you inject extra calcium hardness and free chlorine—which will rapidly oxidize polyamide reverse osmosis membranes downstream."
+        },
+        {
+          "id": "ch3_coc_evaporation_trap",
+          "pill": "CHAPTER 3 · THE 150 mg/L SILICA CEILING",
+          "sub": "CHAPTER 3 · CYCLES OF CONCENTRATION (COC) TURN HARMLESS MAKEUP INTO GLASS-HARD SCALE",
+          "caption": "Field rule: ~150 mg/L recirculating SiO2 ceiling -> 25 mg/L makeup caps at 6× cycles (3–5× typical); 35 mg/L fails at just 4.3×!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "coc_math",
+            "mode": "class_a_fail",
+            "coc": 2.0,
+            "instant": true,
+            "highlight": null,
+            "callout": null
+          },
+          "cues": [
+            { "at": 0.35, "coc": 4.5 },
+            { "at": 0.68, "coc": 6.0 }
+          ],
+          "narration": "To see how fast dissolved minerals overwhelm a cooling tower, switch to the concentration chart. Cooling engineers measure evaporation efficiency using Cycles of Concentration, or COC—the ratio of dissolved salt inside the recirculating loop compared to the incoming makeup water. Higher cycles save huge volumes of makeup water and cut blowdown discharge. Look at the horizontal red ceiling across the middle: one-hundred-fifty milligrams per liter of recirculating silica. In real data center cooling planning, water treatment vendors watch that one-hundred-fifty milligram limit like a hawk because amorphous silica precipitates as a glassy, rock-hard layer that ordinary acid cleaning cannot dissolve. Follow the yellow benchmark line: at twenty-five milligrams per liter of silica in the makeup water, you hit one-hundred-fifty at six cycles—which is why most reclaimed domestic projects land safely around three to five cycles. Now trace the red curve for unfiltered thirty-five milligram Class A effluent: you crash through the silica wall at just four point three cycles, while orthophosphate and calcium simultaneously precipitate calcium phosphate scale across hot condenser surfaces!"
+        },
+        {
+          "id": "ch4_uf_only_myth",
+          "pill": "CHAPTER 4 · THE UF-ONLY MYTH",
+          "sub": "CHAPTER 4 · WHY ULTRAFILTRATION (0.02 μm) PROTECTS RO MEMBRANES — NOT COOLING TOWERS",
+          "caption": "UF drops turbidity <0.2 NTU & SDI <3, but dissolved Ca2+, SiO2 & PO4 ions are 100× smaller than UF pores and pass 100%!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "uf_only_trap",
+            "coc": 5.0,
+            "instant": true,
+            "highlight": "uf",
+            "callout": "UF (0.02 um) BLOCKS BACTERIA & COLLOIDS — ZERO DISSOLVED ION REMOVAL!"
+          },
+          "cues": [
+            {
+              "at": 0.45,
+              "highlight": "tower",
+              "callout": "LOOP SILICA STILL 175 mg/L & HARDNESS 900 mg/L AT 5x CYCLES!"
+            },
+            {
+              "at": 0.78,
+              "highlight": "uf",
+              "callout": "REAL JOB OF UF: PRE-TREATMENT TO HOLD SDI < 3 BEFORE RO!"
+            }
+          ],
+          "narration": "Here is the most common mistake engineers make when upgrading a Class A plant for cooling reuse: they think bolting an ultrafiltration skid after the sand filters will finish the job. Watch the middle panel in our simulator. Ultrafiltration uses hollow-fiber membranes with pore sizes around zero point zero two microns—twenty nanometers. It is phenomenal at stripping suspended solids, colloids, and bacteria, dropping turbidity below zero point two NTU and holding the Silt Density Index below three. Yet look at the telemetry gauges at the bottom: total dissolved solids stay stuck at six-hundred-fifty, hardness stays at one-hundred-eighty, and silica stays at thirty-five milligrams per liter! Why? Because hydrated calcium, silica, and phosphate ions are smaller than one nanometer—dozens of times smaller than a UF pore. They sail straight through ultrafiltration like mosquitoes flying through a chain-link fence. In wastewater reuse design, UF is NOT a desalination or softening stage. Its real engineering job is strictly pre-treatment: delivering crystal-clean, low-SDI feedwater so a downstream reverse osmosis membrane does not foul."
+        },
+        {
+          "id": "ch5_split_ro_fix",
+          "pill": "CHAPTER 5 · UF + SPLIT-STREAM RO",
+          "sub": "CHAPTER 5 · TAP BEFORE Ca(OCl)2 -> P-TRIM + UF + 60% SPLIT-STREAM RO BLEND",
+          "caption": "Tap side-stream BEFORE Ca(OCl)2 -> Inline coagulant P-trim + UF + 60% RO blended with 40% UF -> Loop SiO2 drops to 90 mg/L!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "split_ro_fix",
+            "coc": 6.0,
+            "roSplit": 60,
+            "instant": true,
+            "highlight": "caocl",
+            "callout": "STEP 1: TAP SIDE-STREAM BEFORE Ca(OCl)2 — KEEP IRRIGATION ON EXISTING LINE!"
+          },
+          "cues": [
+            {
+              "at": 0.30,
+              "highlight": "uf",
+              "callout": "STEP 2: INLINE COAGULANT P-TRIM (<1 mg/L PO4-P) + UF (SDI < 3)"
+            },
+            {
+              "at": 0.62,
+              "highlight": "ro",
+              "callout": "STEP 3: 60% SPLIT-STREAM RO + 40% UF BLEND -> NON-CORROSIVE & 40% SMALLER SKID!"
+            }
+          ],
+          "narration": "Now flip the simulator into the real engineering upgrade. Notice three deliberate design choices. First, we never send the whole five-hundred cubic meter per day flow through membranes—landscape irrigation stays right on the existing Class A line so you never burn RO electricity to water grass. Instead, we tap a dedicated cooling side-stream right AFTER the pressurized sand filters and AHEAD of calcium hypochlorite disinfection, keeping extra calcium and free chlorine off the membranes. Second, because the as-built water line had no chemical coagulation, we add a compact inline coagulant dosing step ahead of ultrafiltration to knock residual orthophosphate below one milligram per liter—stopping calcium phosphate scaling before it ever reaches the tower—while UF holds SDI below three. Third, instead of pushing one-hundred percent of the side-stream through reverse osmosis, we run a Split-Stream RO: sixty percent flows through RO with antiscalant, removing ninety-six to ninety-eight percent of silica, hardness, and salts, and then blends back with forty percent clean UF permeate. Look at the result at six cycles of concentration: recirculating silica drops to roughly ninety milligrams per liter—comfortably below the one-hundred-fifty ceiling—the blended water retains enough alkalinity to stay non-corrosive to steel headers, and you slash RO skid footprint and energy consumption by forty percent!"
+        },
+        {
+          "id": "ch6_low_silica_softener",
+          "pill": "CHAPTER 6 · LOW-SILICA ALTERNATIVE",
+          "sub": "CHAPTER 6 · WHEN Na+ ION EXCHANGE OR NANOFILTRATION BEATS FULL RO",
+          "caption": "If source silica is already low (<20 mg/L) and hardness is the sole bottleneck, Na+ softening or NF halves energy & cuts brine!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "softener_nf",
+            "coc": 5.5,
+            "instant": true,
+            "highlight": "ro",
+            "callout": "LOW-SILICA SOURCE (<20 mg/L)? Na+ ION EXCHANGE OR NF SAVES CAPEX & ENERGY!"
+          },
+          "cues": [
+            {
+              "at": 0.52,
+              "highlight": "heatx",
+              "callout": "90% HARDNESS CUT AT 0.65 kWh/m3 — NO HEAVY RO HIGH-PRESSURE PUMPS!"
+            }
+          ],
+          "narration": "Good process engineers do not default to reverse osmosis blindly on every site. Always check the actual lab water chemistry first! Switch our simulator to the low-silica alternative. Suppose your site's municipal supply naturally has low silica—below eighteen to twenty milligrams per liter—so silica will not cross the one-hundred-fifty milligram ceiling even at five or six cycles, and calcium hardness is your only scaling bottleneck. In that case, pairing your phosphorus trim and UF pre-treatment with sodium ion-exchange softening or nanofiltration can strip eighty-five to ninety-five percent of calcium and magnesium hardness at roughly half the electrical energy of reverse osmosis—around zero point six five kilowatt-hours per cubic meter instead of one point five. You avoid high-pressure RO pumps and dramatically shrink your reject waste volume. The catch? Neither sodium softeners nor standard nanofiltration strip dissolved silica well—so the moment high silica or high chlorides limit your cycles, split-stream RO becomes mandatory."
+        },
+        {
+          "id": "ch7_reject_permit_trap",
+          "pill": "CHAPTER 7 · THE RO REJECT PERMIT TRAP",
+          "sub": "CHAPTER 7 · WHY BRINE DISPOSAL PERMITTING — NOT MEMBRANES — SETS THE SCHEDULE",
+          "caption": "15–25% of RO feed becomes concentrated brine! Work backward from the permitted sewer/disposal route BEFORE sizing the skid!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "decision_matrix",
+            "mode": "split_ro_fix",
+            "coc": 6.0,
+            "roSplit": 60,
+            "instant": true,
+            "highlight": "r4",
+            "callout": null
+          },
+          "cues": [
+            { "at": 0.28, "highlight": "r1" },
+            { "at": 0.45, "highlight": "r2" },
+            { "at": 0.62, "highlight": "r3" },
+            {
+              "at": 0.78,
+              "scene": "sim",
+              "mode": "split_ro_fix",
+              "highlight": "reject",
+              "callout": "REAL CRITICAL PATH: PERMITTED DISPOSAL ROUTE FOR 15-25% RO REJECT + BLOWDOWN!"
+            }
+          ],
+          "narration": "Compare all four polishing options side by side on our engineering decision matrix, and pay special attention to the right-hand column—because this is where real data center schedules slip by months. Sand filtration gives you Class A irrigation only. Ultrafiltration alone gives you crystal clarity with zero hardness or silica cut. Ion exchange and nanofiltration shine when silica is low. And split-stream RO solves hardness, silica, and TDS all at once—with one huge operational catch. Reverse osmosis typically recovers seventy-five to eighty-five percent of its feedwater. The remaining fifteen to twenty-five percent exits as high-TDS concentrated brine reject, right alongside the cooling tower's own blowdown stream! You cannot simply turn an RO skid on and dump concentrated brine into a storm drain or unpermitted sewer line. In real campus projects, securing a permitted municipal sewer discharge or brine disposal route is the true critical path. Experienced reuse engineers work strictly backward from the permitted brine and blowdown limit to choose their split-stream ratio—long before ordering a single membrane vessel."
+        },
+        {
+          "id": "ch8_interactive_cta",
+          "pill": "CHAPTER 8 · TEST THE LIVE SIMULATOR",
+          "sub": "CHAPTER 8 · INTERACTIVE DATA CENTER COOLING TOWER REUSE LAB (FREE IN DESCRIPTION)",
+          "caption": "Slide COC (1.5× to 7.5×) & RO Split Ratio (0% to 100%) yourself in our free interactive Web Lab — link in description!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "split_ro_fix",
+            "coc": 5.0,
+            "roSplit": 60,
+            "instant": true,
+            "highlight": null,
+            "callout": "TRY THE FREE INTERACTIVE COOLING REUSE LAB — LINK IN DESCRIPTION!"
+          },
+          "cues": [
+            {
+              "at": 0.35,
+              "mode": "class_a_fail",
+              "coc": 5.5,
+              "callout": "TEST CLASS A FAILURE vs. UF-ONLY vs. SPLIT-STREAM RO LIVE!"
+            },
+            {
+              "at": 0.70,
+              "mode": "split_ro_fix",
+              "coc": 6.0,
+              "roSplit": 60,
+              "callout": "SUBSCRIBE TO @WATERTECHEXPLAINED — WHAT SILICA / COC TARGETS DO YOU USE?"
+            }
+          ],
+          "narration": "Want to stress-test cooling tower water chemistry yourself? Open our free interactive Data Center Cooling Tower Reuse Lab linked right below in the description—no login required. Slide the cycles of concentration from one point five up to seven point five, toggle between direct Class A effluent, ultrafiltration only, sodium softening, and split-stream RO, and watch the silica ceiling, tube scaling, energy demand, and brine reject volume update in real time. Special shoutout to the water infrastructure engineers on LinkedIn whose real-world data center silica and reject-permitting insights inspired this deep dive! Subscribe to WaterTech Explained, tell us in the comments what silica and COC targets you run on your sites, and we will see you in the next engineering breakdown."
+        }
+      ]
+    },
+    "short_60s": {
+      "label": "EP #08 Vertical Short v2 (~46s · 9:16 60fps · High-Contrast Instant Hook · Kokoro-82M)",
+      "warmup_frames": 60,
+      "chapters": [
+        {
+          "id": "s1_hook_scale",
+          "pill": "CLASS A ≠ COOLING WATER!",
+          "sub": "175 mg/L SILICA SCALE AT 5× CYCLES!",
+          "caption": "Crystal-clear Class A irrigation water (<2 NTU) STILL destroys Data Center chillers with glass-hard silica scale!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "class_a_fail",
+            "coc": 5.0,
+            "instant": true,
+            "highlight": "heatx",
+            "callout": "CLASS A WATER (<2 NTU) -> 175 mg/L SiO2 SCALE!"
+          },
+          "cues": [
+            {
+              "at": 0.55,
+              "scene": "coc_math",
+              "coc": 5.0
+            }
+          ],
+          "narration": "Crystal-clear Class A reclaimed water can irrigate a resort lawn, yet destroy a data center cooling tower in weeks! Why? Pure steam evaporates out the top, concentrating invisible silica past the one-hundred-fifty milligram glass-scale ceiling by five cycles!"
+        },
+        {
+          "id": "s2_uf_myth",
+          "pill": "THE UF-ONLY MYTH",
+          "sub": "DISSOLVED IONS SLIP THROUGH UF PORES!",
+          "caption": "Ultrafiltration (0.02 μm) removes bacteria, NOT dissolved silica, calcium or phosphate — it only protects RO!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "uf_only_trap",
+            "coc": 5.0,
+            "instant": true,
+            "highlight": "uf",
+            "callout": "UF BLOCKS TURBIDITY — SILICA & HARDNESS PASS 100%!"
+          },
+          "narration": "Adding ultrafiltration alone will NOT save the chiller! Dissolved calcium, silica, and phosphate ions are dozens of times smaller than UF pores—they sail right through. UF's real job is protecting downstream RO membranes."
+        },
+        {
+          "id": "s3_split_ro_cta",
+          "pill": "THE FIX: SPLIT-STREAM RO",
+          "sub": "FREE COOLING REUSE LAB IN LINK",
+          "caption": "Tap before Ca(OCl)2 -> P-trim + UF + 60% Split RO cuts silica <90 mg/L — just permit the 15–25% RO brine!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "split_ro_fix",
+            "coc": 6.0,
+            "roSplit": 60,
+            "instant": true,
+            "highlight": "ro",
+            "callout": "60% SPLIT-STREAM RO + 40% UF BLEND -> SAFE AT 6x COC!"
+          },
+          "cues": [
+            {
+              "at": 0.55,
+              "highlight": "reject",
+              "callout": "PERMIT THE 15-25% RO BRINE FIRST! FULL LAB ON @WATERTECHEXPLAINED"
+            }
+          ],
+          "narration": "The real fix: tap a side-stream before chlorination, trim phosphate, run UF plus sixty percent split-stream RO blended back with UF—and lock down the fifteen to twenty-five percent brine disposal permit first! Test the free lab on WaterTech Explained!"
+        }
+      ]
+    }
+  }
+}
