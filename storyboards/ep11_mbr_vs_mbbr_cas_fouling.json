@@ -1,0 +1,285 @@
+{
+  "sim_file": "simulations/mbr_fouling_lab.html",
+  "title": "EP #11 — MBR vs. MBBR vs. CAS: Why 0.04 μm Hollow-Fiber Membranes Replace Clarifiers (And How Fouling Kills Them)",
+  "modes": {
+    "full_episode": {
+      "label": "EP #11 Season 2 (~9.6 min · 8 Chapters · MBR Hollow-Fiber Membrane & TMP Fouling CAD · Kokoro-82M)",
+      "warmup_frames": 60,
+      "chapters": [
+        {
+          "id": "ch1_hook_no_clarifier",
+          "pill": "CHAPTER 1 · 0.04 μm HOLLOW FIBERS",
+          "sub": "CHAPTER 1 · HOW MBR REPLACES AN ENTIRE SECONDARY CLARIFIER & CUTS FOOTPRINT 65%",
+          "caption": "Submerged 0.04 μm PVDF hollow fibers filter 10,000 mg/L sludge straight to crystal-clear <0.2 NTU reuse water — with zero secondary clarifier!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "optimal_mbr",
+            "flux": 18,
+            "scourPct": 100,
+            "instant": true,
+            "highlight": "fibers",
+            "callout": "0.04 μm PVDF MBR @ 18 LMH → <0.2 NTU REUSE WATER · TMP 18 kPa!"
+          },
+          "cues": [
+            {
+              "at": 0.44,
+              "highlight": "permeate",
+              "callout": "ZERO BULKING WASHOUT! PHYSICAL 40 nm PORES BLOCK 100% OF BACTERIA & FLOCS!"
+            },
+            {
+              "at": 0.78,
+              "highlight": "scour",
+              "callout": "THE HIDDEN CATCH: MEMBRANE AIR SCOURING EATS ~50% OF TOTAL MBR POWER!"
+            }
+          ],
+          "narration": "In a conventional activated sludge wastewater plant, the biological reactor is only half the story—you still need a massive circular concrete secondary clarifier just to wait hours for bacterial flocs to sink by gravity. And if filamentous bulking hits overnight, that entire clarifier can wash out into the river! So why did hospitals, downtown high-rises, and tight-footprint industrial parks invent the Membrane Bioreactor—MBR—a technology that deletes the secondary clarifier completely, shrinks total plant footprint by sixty-five percent, and delivers crystal-clear water below zero point two NTU ready for direct reuse or reverse osmosis? Look inside the center tank on your screen. Submerged directly inside thick ten-thousand milligram per liter activated sludge—three times denser than a conventional plant—sit thousands of spaghetti-thin PVDF hollow fibers pierced with zero point zero four micron pores. A gentle vacuum pump sucks clean permeate straight through the fiber walls while physically locking every bacterium and floc inside the basin. Yet MBR is NOT magic! Run it slightly too fast, skip a two-millimeter fine screen, or lose membrane scouring air, and a two-hundred-thousand-dollar cassette bank can foul solid in weeks. Today, we will break down MBR flux and Transmembrane Pressure physics, expose the three deadly failure modes, unpack the real air-scouring energy tax, and compare CAS versus MBBR versus MBR head-to-head."
+        },
+        {
+          "id": "ch2_pore_barrier_mlss",
+          "pill": "CHAPTER 2 · 0.04 μm BARRIER & 10k MLSS",
+          "sub": "CHAPTER 2 · WHY RUNNING AT 10,000 mg/L MLSS SHRINKS BIOLOGICAL TANKS BY 3×",
+          "caption": "Conventional CAS caps at ~3,500 mg/L MLSS because clarifiers overload — MBR removes gravity settling so bioreactors run at 8,000–12,000 mg/L!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "optimal_mbr",
+            "flux": 18,
+            "scourPct": 100,
+            "instant": true,
+            "highlight": "pore",
+            "callout": "0.04 μm (40 nm) PORES: 50× SMALLER THAN BACTERIA (1–5 μm) → 6-LOG BARRIER!"
+          },
+          "cues": [
+            {
+              "at": 0.48,
+              "highlight": "fibers",
+              "callout": "HIGH MLSS (10,000 mg/L) = 3× SMALLER AEROTANK + LONG SRT FOR FULL NITRIFICATION!"
+            }
+          ],
+          "narration": "To understand why MBR cuts total concrete footprint by sixty to seventy percent, look at Panel One on the left. In a conventional activated sludge plant, engineers are forced to cap Mixed Liquor Suspended Solids—MLSS—around three thousand to four thousand milligrams per liter. Not because bacteria mind living closer together, but because a gravity secondary clarifier physically chokes and blankets out if you feed it thicker sludge! MBR breaks that gravity speed limit completely. Because separation happens across a zero point zero four micron ultrafiltration pore—forty nanometers, fifty times smaller than a single wastewater bacterium—a bioreactor can safely pack eight thousand to twelve thousand milligrams per liter of active biomass! Triple the biomass concentration cuts the required biological tank volume nearly in three, while deleting the entire secondary clarifier and tertiary sand filter downstream. Even better, MBR achieves up to six-log bacterial removal and turbidity below zero point two NTU—making MBR permeate ideal low-SDI feedwater directly upstream of reverse osmosis reuse."
+        },
+        {
+          "id": "ch3_critical_flux_tmp",
+          "pill": "CHAPTER 3 · CRITICAL FLUX & TMP JUMP",
+          "sub": "CHAPTER 3 · TRANSMEMBRANE PRESSURE (TMP) vs. OPERATING DAYS — STAY BELOW 22 LMH!",
+          "caption": "Below critical flux (15–22 LMH), weekly NaOCl CEB holds TMP stable 6+ months; pushing 35 LMH triggers exponential biofouling & 45 kPa CIP alarm in 18 days!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "tmp_curve",
+            "mode": "optimal_mbr",
+            "flux": 18,
+            "scourPct": 100,
+            "instant": true,
+            "highlight": null,
+            "callout": null
+          },
+          "cues": [
+            { "at": 0.50, "mode": "high_flux_fouling", "flux": 35 }
+          ],
+          "narration": "Now switch to the Transmembrane Pressure graph—this is the heartbeat monitor of every MBR plant. Engineers measure membrane throughput as Flux, in liters per square meter of membrane area per hour, or LMH, and suction resistance as Transmembrane Pressure, or TMP, in kilopascals. Look at the green sawtooth curve along the bottom. When an MBR runs below its Critical Flux—typically fifteen to twenty-two LMH for municipal sewage—suction pressure stays gentle around fifteen to twenty-five kilopascals. Every eight minutes, the permeate pump pauses for a one-minute relaxation or gentle reverse backwash, letting air bubbles shake loose surface cake, while a weekly low-dose hypochlorite maintenance clean—CEB—resets permeability so the plant runs smoothly for six months before needing a full chemical Recovery CIP. Now look at the terrifying red cliff on the left! When a plant tries to save capital cost by undersizing membrane area and pulling thirty-five LMH, suction forces drag sticky extracellular polymeric gel irreversibly inside the forty-nanometer pores. Within eighteen days, TMP hits the sudden exponential cliff called the TMP Jump—smashing through the forty-five kilopascal CIP alarm and shutting down the train."
+        },
+        {
+          "id": "ch4_hair_braiding_screen",
+          "pill": "CHAPTER 4 · THE 2 mm SCREEN RULE",
+          "sub": "CHAPTER 4 · FAILURE #1: SKIPPING 1–2 mm FINE DRUM SCREENING = HAIR BRAIDING!",
+          "caption": "Standard 6 mm bar screens let human hair & wet-wipe fibers pass straight into the MBR tank — braiding tight ropes around cassette headers & snapping fibers!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "hair_braiding_fail",
+            "flux": 18,
+            "scourPct": 100,
+            "instant": true,
+            "highlight": "screen",
+            "callout": "FAILURE #1: 6 mm BAR SCREEN LETS HAIR BRAID AROUND HOLLOW FIBERS!"
+          },
+          "cues": [
+            {
+              "at": 0.52,
+              "highlight": "fibers",
+              "callout": "BRAIDED HAIR CREATES ANAEROBIC SLUDGE BALLS & SNAPS PVDF FIBERS (1.8 NTU!)"
+            }
+          ],
+          "narration": "Ask any experienced MBR commissioning engineer what kills more hollow-fiber cassettes in the first two years than anything else, and they will give you one answer: bad headworks screening. Watch Failure Mode One in the simulator. On a conventional or MBBR plant, a simple six-millimeter mechanical bar screen is completely fine. Put that exact same six-millimeter screen in front of an MBR, and disaster starts on day one! Human hair, dental floss, cotton swabs, and fibrous wet-wipe strands slip lengthwise right between six-millimeter bars. Inside the aerated membrane tank, turbulent coarse bubbles twist those fibers around the hollow-fiber potting headers like a textile loom—a phenomenon engineers literally call Hair Braiding or Sludging! Thick rope knots choke off air flow between fibers, trap dead anaerobic sludge pockets, spike TMP past fifty kilopascals, and physically snap hollow fibers—sending permeate turbidity shooting up from zero point two to one point eight NTU! That is why EVERY real MBR design mandates a dedicated one-to-two millimeter two-dimensional punched-hole fine drum screen with zero bypass."
+        },
+        {
+          "id": "ch5_scour_air_energy_tax",
+          "pill": "CHAPTER 5 · THE AIR-SCOUR ENERGY TAX",
+          "sub": "CHAPTER 5 · FAILURE #2: LOSE COARSE SCOURING AIR & 10k MLSS CAKES FIBERS SOLID!",
+          "caption": "Coarse scouring bubbles constantly shake biofilm off PVDF fibers — lose scour air and TMP trips at 60+ kPa; keep it on and it eats ~40–50% of total MBR power!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "scour_loss_fail",
+            "flux": 18,
+            "scourPct": 20,
+            "instant": true,
+            "highlight": "scour",
+            "callout": "FAILURE #2: SCOUR AIR DROPS TO 20% → 10,000 mg/L SLUDGE CAKES FIBERS SOLID!"
+          },
+          "cues": [
+            {
+              "at": 0.52,
+              "mode": "optimal_mbr",
+              "flux": 18,
+              "scourPct": 100,
+              "highlight": "scour",
+              "callout": "RESTORE 100% COARSE SCOUR AIR: SHAKES CAKE FREE — AT 0.80 kWh/m³ OPEX!"
+            }
+          ],
+          "narration": "Now look at the coarse-bubble manifold running right beneath the membrane cassettes—this is where MBR's biggest hidden operating cost lives. Because the membranes sit immersed in thick ten-thousand milligram per liter sludge, you cannot rely on fine-bubble biological aeration alone. Dedicated membrane air-scour blowers blast heavy coarse bubbles continuously straight up through the hanging fiber bundles, violently shaking each strand to shear away accumulating cake! Watch what happens when we drop scouring air down to twenty percent: within hours, dense mixed liquor bridges solidly between fibers into a brick of mud, slamming TMP past sixty kilopascals and tripping the suction pump! Restore full scouring air, and the fibers dance clean again—but look at the specific energy gauge at the bottom right: zero point eight to one point zero kilowatt-hours per cubic meter, roughly DOUBLE a conventional plant! Why? Because coarse membrane scouring air alone eats forty to fifty percent of an MBR's entire electric bill, AND high MLSS reduces fine-bubble oxygen transfer alpha-factor in the aeration zone. Modern plants fight back with cyclic ten-second on-off pulse aeration to cut scour power in half."
+        },
+        {
+          "id": "ch6_cleaning_ceb_cip",
+          "pill": "CHAPTER 6 · RELAXATION, CEB & CIP",
+          "sub": "CHAPTER 6 · 3-TIER ANTI-FOULING DEFENSE: RELAX → WEEKLY NaOCl CEB → CITRIC CIP",
+          "caption": "Physical relaxation strips reversible cake; weekly NaOCl CEB oxidizes organic EPS biofouling; 6-month Citric Acid CIP dissolves inorganic CaCO3/Fe scale!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "optimal_mbr",
+            "flux": 18,
+            "scourPct": 100,
+            "instant": true,
+            "highlight": "permeate",
+            "callout": "3-TIER DEFENSE: 8-MIN/1-MIN RELAX + WEEKLY NaOCl CEB + 6-MONTH CITRIC CIP!"
+          },
+          "cues": [
+            {
+              "at": 0.45,
+              "highlight": "fibers",
+              "callout": "NaOCl (200–500 mg/L) REMOVES ORGANIC BIOFILM · CITRIC ACID REMOVES MINERAL SCALE!"
+            },
+            {
+              "at": 0.78,
+              "highlight": "permeate",
+              "callout": "PROPER PROTOCOL EXTENDS PVDF CASSETTE LIFE TO 8–10 YEARS!"
+            }
+          ],
+          "narration": "So how do top-performing MBR plants keep PVDF cassettes running reliably for eight to ten years before replacement? They run a disciplined three-tier anti-fouling hierarchy. Tier One is Physical Control every ten minutes: eight to nine minutes of gentle permeate suction followed by one minute of relaxation—shutting off suction while keeping scouring bubbles active—or brief permeate backpulsing. That strips away loose reversible cake continuously. Tier Two is Chemically Enhanced Backwash, or CEB, once or twice a week: back-dosing a mild two-hundred to five-hundred milligram per liter sodium hypochlorite solution straight through the fibers for twenty minutes to oxidize sticky organic EPS biofilm before it hardens. Finally, Tier Three is a full Recovery Clean-In-Place—CIP—every three to six months: soaking cassettes first in higher-strength sodium hypochlorite to strip stubborn organics, followed by a citric or oxalic acid soak to dissolve inorganic calcium carbonate, iron, and aluminum mineral scale trapped inside the pores. Never skip the acid step if your plant doses alum or ferric for phosphorus removal!"
+        },
+        {
+          "id": "ch7_cas_mbbr_mbr_matrix",
+          "pill": "CHAPTER 7 · CAS vs. MBBR vs. MBR",
+          "sub": "CHAPTER 7 · REAL ENGINEERING DECISION MATRIX — WHEN TO PICK EACH PROCESS!",
+          "caption": "CAS wins cheap land & lowest kWh; MBBR wins shock-load simplicity & mid-footprint; MBR wins ultra-tight urban sites & direct <0.2 NTU water reuse!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "process_matrix",
+            "mode": "optimal_mbr",
+            "flux": 18,
+            "scourPct": 100,
+            "instant": true,
+            "highlight": "m3",
+            "callout": null
+          },
+          "cues": [
+            { "at": 0.28, "highlight": "m1" },
+            { "at": 0.56, "highlight": "m2" },
+            { "at": 0.82, "highlight": "m3" }
+          ],
+          "narration": "So should every new wastewater plant automatically choose MBR? Absolutely NOT! Look at the three-way engineering trade-off matrix on screen. Row One: Conventional Activated Sludge—CAS—runs at three thousand MLSS with the largest footprint, but delivers the lowest electrical bill at zero point three five to zero point four five kilowatt-hours per cubic meter and zero membrane replacement CAPEX. Whenever land is cheap and discharge only requires standard secondary limits, CAS is still king. Row Two: MBBR plus Clarifier cuts biological tank size in half using protected plastic biofilm carriers, shrugs off toxic shock loads, needs only a standard six-millimeter screen, and runs with remarkably simple operator maintenance—making it a favorite for remote resorts and mid-sized factories. Row Three: Submerged MBR shines when land is astronomically expensive—like underground city basements, hospitals, cruise ships—OR when you want direct Class A reuse and low-SDI feed straight to Reverse Osmosis! Just budget honestly for strict two-millimeter fine drum screening, double the aeration power bill, automated CEB/CIP chemical skids, and an eight-to-ten year membrane replacement reserve."
+        },
+        {
+          "id": "ch8_interactive_lab_cta",
+          "pill": "CHAPTER 8 · INTERACTIVE MBR LAB",
+          "sub": "CHAPTER 8 · TEST CRITICAL FLUX, HAIR BRAIDING & SCOUR LOSS LIVE IN YOUR BROWSER!",
+          "caption": "Open the free MBR Hollow-Fiber & Fouling Lab linked below — sweep Flux (10–40 LMH) & Scour Air live to watch TMP & membrane life update!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "optimal_mbr",
+            "flux": 18,
+            "scourPct": 100,
+            "instant": true,
+            "highlight": "fibers",
+            "callout": "OPEN FREE INTERACTIVE MBR FOULING LAB IN DESCRIPTION!"
+          },
+          "cues": [
+            {
+              "at": 0.35,
+              "mode": "hair_braiding_fail",
+              "flux": 18,
+              "highlight": "screen",
+              "callout": "TRIGGER HAIR BRAIDING, CRITICAL FLUX & SCOUR LOSS LIVE — NO LOGIN!"
+            },
+            {
+              "at": 0.70,
+              "mode": "optimal_mbr",
+              "flux": 18,
+              "scourPct": 100,
+              "highlight": "permeate",
+              "callout": "SUBSCRIBE TO @WATERTECHEXPLAINED — DO YOU PREFER MBR, MBBR OR CAS?"
+            }
+          ],
+          "narration": "Want to stress-test MBR flux, scouring air, and fouling modes yourself? Open our free interactive MBR Hollow-Fiber and Fouling Lab linked right below in the description—no login required. Slide membrane flux from ten up to forty LMH, throttle coarse scouring air down to twenty percent, switch off the two-millimeter fine screen to trigger hair braiding, inspect the TMP jump sawtooth curve, and compare CAS versus MBBR versus MBR live at sixty frames per second. Subscribe to WaterTech Explained for weekly real-world wastewater engineering breakdowns, tell us in the comments whether you prefer operating CAS, MBBR, or MBR—and how many years your hollow-fiber cassettes last—and we will see you in the next episode."
+        }
+      ]
+    },
+    "short_60s": {
+      "label": "EP #11 Vertical Short v2 (~50s · 9:16 60fps · MBR 0.04 μm Hollow Fibers & Hair Braiding · Kokoro-82M)",
+      "warmup_frames": 60,
+      "chapters": [
+        {
+          "id": "s1_hook_mbr",
+          "pill": "MBR: 0.04 μm FIBERS!",
+          "sub": "HOW MBR DELETES THE CLARIFIER & CUTS SPACE 65%",
+          "caption": "Submerged 0.04 μm hollow fibers filter 10,000 mg/L sludge straight to <0.2 NTU reuse water — cutting plant footprint by 65%!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "optimal_mbr",
+            "flux": 18,
+            "scourPct": 100,
+            "instant": true,
+            "highlight": "fibers",
+            "callout": "0.04 μm FIBERS @ 18 LMH → <0.2 NTU WATER!"
+          },
+          "cues": [
+            {
+              "at": 0.56,
+              "scene": "tmp_curve",
+              "flux": 18
+            }
+          ],
+          "narration": "How does a Membrane Bioreactor shrink a wastewater plant by sixty-five percent and delete the secondary clarifier completely? Submerged zero point zero four micron hollow fibers filter ten-thousand milligram per liter sludge straight into crystal-clear reuse water—with zero bulking washout!"
+        },
+        {
+          "id": "s2_hair_braiding",
+          "pill": "THE #1 MBR KILLER",
+          "sub": "SKIPPING THE 2 mm FINE DRUM SCREEN!",
+          "caption": "Standard 6 mm bar screens let hair & wet wipes braid ropes around hollow fibers — spiking TMP past 50 kPa & snapping cassettes!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "hair_braiding_fail",
+            "flux": 18,
+            "scourPct": 100,
+            "instant": true,
+            "highlight": "screen",
+            "callout": "NO 2 mm SCREEN → HAIR BRAIDS & SNAPS FIBERS!"
+          },
+          "narration": "The number-one MBR killer? Skipping a two-millimeter fine drum screen! Human hair slips past standard six-millimeter bars, braids tight ropes around cassettes, spikes TMP, and snaps expensive fibers!"
+        },
+        {
+          "id": "s3_mbr_tradeoff_cta",
+          "pill": "THE HIDDEN ENERGY TAX",
+          "sub": "FREE MBR FOULING LAB IN LINK!",
+          "caption": "Keep flux ≤22 LMH, run 2 mm screening & budget ~0.85 kWh/m³ for coarse air scouring! Test the free MBR Lab!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "optimal_mbr",
+            "flux": 18,
+            "scourPct": 100,
+            "instant": true,
+            "highlight": "scour",
+            "callout": "2 mm SCREEN + 18 LMH + AIR SCOUR → 8–10 YR LIFE!"
+          },
+          "narration": "Hold flux below twenty-two LMH, install two-millimeter screening, and budget double aeration power for membrane scouring! Test the free MBR Lab on WaterTech Explained!"
+        }
+      ]
+    }
+  }
+}

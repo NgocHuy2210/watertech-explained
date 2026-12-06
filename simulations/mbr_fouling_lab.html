@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MBR Hollow-Fiber Membrane &amp; Fouling (TMP) Lab — WaterTech Explained</title>
+  <link rel="stylesheet" href="sim_responsive.css" />
+  <style>
+    :root {
+      --bg: #071322;
+      --panel: #0c1f36;
+      --panel2: #102a46;
+      --border: #20496e;
+      --fg: #eef7ff;
+      --muted: #9dc2de;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --violet: #a78bfa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg); color: var(--fg);
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    .app { display: flex; flex-direction: column; width: 100vw; height: 100vh; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 10px 18px; background: #0a1b2e; border-bottom: 1px solid var(--border);
+      flex-wrap: wrap; z-index: 5;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; letter-spacing: 0.04em; color: var(--cyan); font-size: 14px; }
+    .brand .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
+    .controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--border); background: var(--panel); color: var(--fg);
+      padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 800;
+      cursor: pointer; transition: all 0.14s ease;
+    }
+    .btn:hover { border-color: var(--cyan); }
+    .btn.active { background: var(--cyan); color: #05111f; border-color: var(--cyan); }
+    .btn.danger.active { background: var(--rose); color: #fff; border-color: var(--rose); }
+    .btn.warn.active { background: var(--amber); color: #071322; border-color: var(--amber); }
+    .slider-box {
+      display: flex; align-items: center; gap: 8px; background: var(--panel);
+      border: 1px solid var(--border); padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700;
+    }
+    .slider-box input { width: 102px; accent-color: var(--cyan); cursor: pointer; }
+    .stage-wrap { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+    canvas { display: block; width: 100%; height: 100%; }
+
+    .cap-brand {
+      display: none; position: absolute; top: 18px; left: 26px; z-index: 10;
+      background: rgba(7, 20, 36, 0.88); border: 1px solid rgba(56, 189, 248, 0.45);
+      padding: 8px 16px; border-radius: 999px; font-size: 16px; font-weight: 900;
+      letter-spacing: 0.08em; color: #38bdf8; align-items: center; gap: 10px;
+    }
+    .cap-brand .dot { width: 10px; height: 10px; border-radius: 50%; background: #10b981; }
+    .cap-pill {
+      display: none; position: absolute; top: 18px; right: 26px; z-index: 10;
+      background: rgba(12, 34, 58, 0.92); border: 1px solid rgba(56, 189, 248, 0.55);
+      padding: 8px 18px; border-radius: 999px; font-size: 15px; font-weight: 900;
+      letter-spacing: 0.06em; color: #e0f2fe;
+    }
+    .caption-bar {
+      position: absolute; left: 26px; right: 26px; bottom: 20px; z-index: 10;
+      background: rgba(6, 17, 30, 0.94); border: 1px solid rgba(56, 189, 248, 0.42);
+      border-left: 5px solid var(--cyan); border-radius: 12px; padding: 12px 18px;
+      pointer-events: none;
+    }
+    .cap-sub { font-size: 13px; font-weight: 900; letter-spacing: 0.06em; color: #fbbf24; margin-bottom: 4px; }
+    .cap-main { font-size: 21px; font-weight: 800; line-height: 1.32; color: #f8fafc; }
+    .prog-track { position: absolute; left: 26px; right: 26px; bottom: 8px; height: 5px; background: rgba(148, 163, 184, 0.22); border-radius: 99px; overflow: hidden; display: none; z-index: 10; }
+    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #10b981); }
+
+    body.capture .topbar { display: none; }
+    body.capture .cap-brand { display: flex; }
+    body.capture .cap-pill { display: block; }
+    body.capture .prog-track { display: block; }
+    body.capture .caption-bar { bottom: 24px; padding: 14px 22px; }
+    body.capture .cap-sub { font-size: 14px; }
+    body.capture .cap-main { font-size: 24px; }
+    @media (max-aspect-ratio: 9/10) {
+      body.capture .cap-brand { top: 24px; left: 26px; font-size: 22px; padding: 10px 20px; }
+      body.capture .cap-pill { top: 82px; left: 26px; right: auto; font-size: 20px; padding: 8px 18px; }
+      body.capture .caption-bar { left: 26px; right: 26px; bottom: 44px; padding: 20px 26px; border-left-width: 7px; }
+      body.capture .cap-sub { font-size: 20px; margin-bottom: 8px; }
+      body.capture .cap-main { font-size: 31px; line-height: 1.3; }
+      body.capture .prog-track { left: 26px; right: 26px; bottom: 20px; height: 8px; }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="brand"><span class="dot"></span>WATERTECH EXPLAINED · MBR HOLLOW-FIBER &amp; FOULING (TMP) LAB</div>
+    <div class="controls">
+      <div class="btn-group">
+        <button class="btn active" data-mode="optimal_mbr">Optimal MBR (18 LMH · 2 mm Screen)</button>
+        <button class="btn danger" data-mode="high_flux_fouling">Over-Flux Fouling (35 LMH!)</button>
+        <button class="btn warn" data-mode="hair_braiding_fail">No 2 mm Screen (Hair Braiding!)</button>
+        <button class="btn danger" data-mode="scour_loss_fail">Scour Air Failure (Sludging!)</button>
+      </div>
+      <div class="slider-box">
+        <span>Flux (LMH):</span>
+        <input id="fluxSlider" type="range" min="10" max="40" step="1" value="18" />
+        <span id="fluxVal" style="color:#38bdf8;min-width:56px;">18 LMH</span>
+      </div>
+      <div class="slider-box">
+        <span>Scour Air:</span>
+        <input id="scourSlider" type="range" min="10" max="120" step="10" value="100" />
+        <span id="scourVal" style="color:#34d399;min-width:46px;">100%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage-wrap">
+    <canvas id="simCanvas"></canvas>
+    <div class="cap-brand"><span class="dot"></span>@WATERTECHEXPLAINED</div>
+    <div class="cap-pill" id="capPill">CHAPTER 1 · MEMBRANE BIOREACTOR (MBR)</div>
+    <div class="caption-bar">
+      <div class="cap-sub" id="capSub">0.04 μm HOLLOW FIBERS · MLSS 10,000 mg/L · ZERO SECONDARY CLARIFIER!</div>
+      <div class="cap-main" id="capMain">Submerged 0.04 μm PVDF membranes filter 10,000 mg/L sludge straight to crystal-clear &lt;0.2 NTU reuse water — cutting plant footprint by 60–70%!</div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const CAPTURE = new URLSearchParams(window.location.search).get("capture") === "1";
+  if (CAPTURE) document.body.classList.add("capture");
+
+  const canvas = document.getElementById("simCanvas");
+  const ctx = canvas.getContext("2d");
+  const fluxSlider = document.getElementById("fluxSlider");
+  const scourSlider = document.getElementById("scourSlider");
+  const fluxVal = document.getElementById("fluxVal");
+  const scourVal = document.getElementById("scourVal");
+  const capPill = document.getElementById("capPill");
+  const capSub = document.getElementById("capSub");
+  const capMain = document.getElementById("capMain");
+  const progFill = document.getElementById("progFill");
+
+  let W = 1920, H = 1080, DPR = 1;
+
+  const state = {
+    scene: "sim", // "sim" | "tmp_curve" | "process_matrix"
+    mode: "optimal_mbr", // "optimal_mbr" | "high_flux_fouling" | "hair_braiding_fail" | "scour_loss_fail"
+    flux: 18,
+    targetFlux: 18,
+    scourPct: 100,
+    targetScour: 100,
+    highlight: null, // "screen" | "fibers" | "scour" | "permeate" | "m1".."m3"
+    callout: null,
+    time: 0,
+    tick: 0
+  };
+
+  // Independent deterministic hash seeding for coarse scouring bubbles & MLSS flocs
+  const scourBubbles = [];
+  for (let i = 0; i < 95; i++) {
+    const sx = ((Math.sin(i * 19.137) * 41293.77) % 1 + 1) % 1;
+    const sy = ((Math.sin(i * 83.419 + 2.3) * 27193.51) % 1 + 1) % 1;
+    scourBubbles.push({ xFrac: sx, yFrac: sy, r: 3.2 + (i % 4) * 1.1, spd: 0.28 + (i % 6) * 0.04, seed: sx });
+  }
+  const mlssFlocs = [];
+  for (let i = 0; i < 70; i++) {
+    const sx = ((Math.sin(i * 41.731) * 18493.29) % 1 + 1) % 1;
+    const sy = ((Math.sin(i * 97.123 + 1.1) * 33181.91) % 1 + 1) % 1;
+    mlssFlocs.push({ xFrac: sx, yFrac: sy, r: 2.8 + (i % 4) * 0.9, seed: sx });
+  }
+
+  function resize() {
+    DPR = CAPTURE ? 1 : Math.min(2, window.devicePixelRatio || 1);
+    const wrap = canvas.parentElement;
+    W = (wrap && wrap.clientWidth) ? wrap.clientWidth : window.innerWidth;
+    H = (wrap && wrap.clientHeight) ? wrap.clientHeight : window.innerHeight;
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  function computePhysics() {
+    const J = state.flux; // LMH (L/m2/h) — critical flux ~24-25 LMH for municipal MBR
+    const sc = state.scourPct; // % design scouring air (SADm ~ 0.30-0.50 Nm3/m2/h)
+    let status = "optimal";
+    if (state.mode === "hair_braiding_fail") status = "braiding";
+    else if (state.mode === "scour_loss_fail" || sc < 50) status = "sludging";
+    else if (state.mode === "high_flux_fouling" || J > 25) status = "overflux";
+
+    // Transmembrane Pressure (TMP in kPa; normal 10-30 kPa, CIP alarm 45 kPa, trip 60 kPa)
+    let tmpKpa = 8 + J * 0.55;
+    if (status === "overflux") tmpKpa = 26 + (J - 22) * 2.4;
+    else if (status === "sludging") tmpKpa = 58 + (50 - Math.min(50, sc)) * 0.35;
+    else if (status === "braiding") tmpKpa = 49 + (J - 15) * 0.9;
+    tmpKpa = Math.round(Math.min(72, Math.max(10, tmpKpa)));
+
+    // Specific Energy (kWh/m3): MBR typically 0.75-0.95 kWh/m3 vs CAS 0.35-0.45 kWh/m3
+    const kwhM3 = Number((0.46 + (sc / 100) * 0.32 + (tmpKpa / 60) * 0.14).toFixed(2));
+    const cipDays = status === "optimal" ? 180 : (status === "overflux" ? 18 : (status === "braiding" ? 14 : 7));
+    const lifeYrs = status === "optimal" ? "8–10 yrs" : (status === "braiding" ? "2–3 yrs!" : "3–4 yrs!");
+    const permNtu = status === "braiding" ? "1.8 NTU (Fiber tear!)" : "< 0.2 NTU";
+    const mlss = 10000;
+
+    return { J: Math.round(J), sc: Math.round(sc), status, tmpKpa, kwhM3, cipDays, lifeYrs, permNtu, mlss };
+  }
+
+  function step(dt) {
+    state.time += dt;
+    state.tick += 1;
+    state.flux += (state.targetFlux - state.flux) * Math.min(1, dt * 6);
+    state.scourPct += (state.targetScour - state.scourPct) * Math.min(1, dt * 6);
+
+    const ph = computePhysics();
+    const sSpeed = Math.max(0.25, ph.sc / 100);
+    for (const b of scourBubbles) {
+      b.yFrac -= dt * b.spd * sSpeed;
+      if (b.yFrac < 0) { b.yFrac = 1.0; b.xFrac = (b.seed * 0.9 + (state.time * 0.07) % 0.1); }
+    }
+    for (const f of mlssFlocs) {
+      f.yFrac -= dt * 0.08 * sSpeed * Math.sin(state.time + f.seed * 12);
+      if (f.yFrac < 0.05) f.yFrac = 0.95;
+      if (f.yFrac > 0.95) f.yFrac = 0.08;
+    }
+  }
+
+  function rr(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function drawBadge(cx, cy, text, bg, border, fg, fs = 14) {
+    ctx.font = `900 ${fs}px Inter, system-ui, sans-serif`;
+    const tw = ctx.measureText(text).width + 26;
+    const th = fs + 14;
+    rr(cx - tw / 2, cy - th / 2, tw, th, 9);
+    ctx.fillStyle = bg; ctx.fill();
+    ctx.strokeStyle = border; ctx.lineWidth = 1.8; ctx.stroke();
+    ctx.fillStyle = fg; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(text, cx, cy + 1);
+    ctx.textBaseline = "alphabetic";
+  }
+
+  function drawSimScene(ph, topY, botY, padX, portrait) {
+    const availW = W - padX * 2;
+    const isFail = ph.status !== "optimal";
+
+    const calloutY = topY + (portrait ? 26 : 16);
+    const defaultCall = ph.status === "overflux"
+      ? `CRITICAL FLUX EXCEEDED (${ph.J} LMH) → TMP SPIKES TO ${ph.tmpKpa} kPa!`
+      : ph.status === "braiding"
+      ? "NO 2 mm FINE SCREEN → HAIR BRAIDS AROUND FIBERS & SNAPS CASSETTES!"
+      : ph.status === "sludging"
+      ? `SCOUR AIR FAILURE (${ph.sc}%) → 10,000 mg/L SLUDGE CAKES FIBERS SOLID!`
+      : `0.04 μm PVDF MBR @ ${ph.J} LMH → <0.2 NTU REUSE WATER · TMP ${ph.tmpKpa} kPa!`;
+
+    drawBadge(
+      W / 2, calloutY,
+      state.callout || defaultCall,
+      isFail ? "rgba(127, 29, 29, 0.94)" : "rgba(6, 78, 59, 0.94)",
+      isFail ? "#f87171" : "#34d399",
+      isFail ? "#fecaca" : "#ecfdf5",
+      portrait ? 18 : 15
+    );
+
+    const stageTop = calloutY + (portrait ? 34 : 28);
+    const kpiH = portrait ? 162 : 88;
+    const stageBot = botY - kpiH - 14;
+    const stageH = Math.max(220, stageBot - stageTop);
+
+    // =========================================================================
+    // PORTRAIT 9:16 3-TIER VERTICAL STACK
+    // =========================================================================
+    if (portrait) {
+      const gapY = 16;
+      const z1H = stageH * 0.23;
+      const z2H = stageH * 0.48;
+      const z3H = stageH - z1H - z2H - gapY * 2;
+      const zx = padX + 6, zw = availW - 12;
+      const z1Y = stageTop, z2Y = z1Y + z1H + gapY, z3Y = z2Y + z2H + gapY;
+
+      // TIER 1: 2 mm FINE SCREEN + 0.04 um PORE BARRIER
+      rr(zx, z1Y, zw, z1H, 16);
+      ctx.fillStyle = "rgba(15, 39, 66, 0.92)"; ctx.fill();
+      ctx.strokeStyle = ph.status === "braiding" ? "#ef4444" : "#38bdf8"; ctx.lineWidth = 2.2; ctx.stroke();
+      ctx.textAlign = "left"; ctx.fillStyle = "#38bdf8"; ctx.font = "900 19px Inter, system-ui, sans-serif";
+      ctx.fillText("1. MANDATORY 1–2 mm SCREEN + 0.04 μm PORE BARRIER", zx + 20, z1Y + 32);
+
+      const b1W = zw * 0.46, bY = z1Y + 46, bH = z1H - 60;
+      rr(zx + 20, bY, b1W, bH, 12);
+      ctx.fillStyle = ph.status === "braiding" ? "rgba(127,29,29,0.5)" : "#0b2239"; ctx.fill();
+      ctx.strokeStyle = ph.status === "braiding" ? "#ef4444" : "#fbbf24"; ctx.lineWidth = 1.8; ctx.stroke();
+      ctx.textAlign = "center"; ctx.fillStyle = ph.status === "braiding" ? "#fca5a5" : "#fde68a"; ctx.font = "900 16px Inter, system-ui, sans-serif";
+      ctx.fillText(ph.status === "braiding" ? "6 mm BAR SCREEN (FAIL!)" : "2 mm FINE DRUM SCREEN", zx + 20 + b1W / 2, bY + 26);
+      ctx.fillStyle = "#ffffff"; ctx.font = "900 22px Inter, system-ui, sans-serif";
+      ctx.fillText(ph.status === "braiding" ? "HAIR PASSES!" : "HAIR BLOCKED ✓", zx + 20 + b1W / 2, bY + bH * 0.60);
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "700 13.5px Inter, system-ui, sans-serif";
+      ctx.fillText(ph.status === "braiding" ? "Braids knots around fibers!" : "Protects cassette headers", zx + 20 + b1W / 2, bY + bH - 12);
+
+      const b2X = zx + 20 + b1W + 18, b2W = zx + zw - b2X - 20;
+      rr(b2X, bY, b2W, bH, 12);
+      ctx.fillStyle = "#062e3d"; ctx.fill(); ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 1.8; ctx.stroke();
+      ctx.fillStyle = "#bae6fd"; ctx.font = "900 16px Inter, system-ui, sans-serif";
+      ctx.fillText("HOLLOW-FIBER PVDF PORE", b2X + b2W / 2, bY + 26);
+      ctx.fillStyle = "#38bdf8"; ctx.font = "900 26px Inter, system-ui, sans-serif";
+      ctx.fillText("0.04 μm (40 nm)", b2X + b2W / 2, bY + bH * 0.60);
+      ctx.fillStyle = "#a7f3d0"; ctx.font = "800 13.5px Inter, system-ui, sans-serif";
+      ctx.fillText("Blocks 100% bacteria & 10k MLSS", b2X + b2W / 2, bY + bH - 12);
+
+      // TIER 2: SUBMERGED MBR CASSETTE + COARSE AIR SCOURING CUTAWAY
+      rr(zx, z2Y, zw, z2H, 16);
+      ctx.fillStyle = isFail ? "rgba(44, 15, 26, 0.92)" : "rgba(10, 32, 54, 0.94)"; ctx.fill();
+      ctx.strokeStyle = isFail ? "#ef4444" : "#34d399"; ctx.lineWidth = 2.4; ctx.stroke();
+      ctx.textAlign = "left"; ctx.fillStyle = isFail ? "#fca5a5" : "#34d399"; ctx.font = "900 19px Inter, system-ui, sans-serif";
+      ctx.fillText(isFail ? "2. SUBMERGED MBR — FOULING / TMP ALARM!" : "2. SUBMERGED MBR TANK (10,000 mg/L MLSS + AIR SCOUR)", zx + 20, z2Y + 32);
+
+      const tx = zx + 22, ty = z2Y + 50, tw = zw - 44, th = z2H - 100;
+      rr(tx, ty, tw, th, 10);
+      ctx.fillStyle = isFail ? "rgba(92, 34, 18, 0.65)" : "rgba(69, 39, 18, 0.50)"; ctx.fill();
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2; ctx.stroke();
+
+      // Draw 3 hollow-fiber cassettes hanging vertically inside tank
+      const nCas = 3, casW = tw * 0.23, casGap = (tw - nCas * casW) / (nCas + 1);
+      const casTop = ty + 34, casBot = ty + th - 64;
+      for (let c = 0; c < nCas; c++) {
+        const cx = tx + casGap + c * (casW + casGap);
+        // Top & bottom manifold headers
+        rr(cx, casTop, casW, 18, 5); ctx.fillStyle = "#38bdf8"; ctx.fill();
+        rr(cx, casBot - 16, casW, 16, 5); ctx.fillStyle = "#64748b"; ctx.fill();
+        // Hollow fiber strands swaying with air scour
+        const swayAmp = (ph.sc / 100) * 5.5;
+        for (let f = 0; f < 11; f++) {
+          const fx = cx + 12 + f * ((casW - 24) / 10);
+          const sway = Math.sin(state.time * 4.5 + f * 0.9 + c) * swayAmp;
+          ctx.strokeStyle = ph.status === "optimal" ? "#e0f2fe" : (ph.status === "braiding" ? "#f59e0b" : "#b45309");
+          ctx.lineWidth = ph.status === "optimal" ? 2.4 : 4.2;
+          ctx.beginPath();
+          ctx.moveTo(fx, casTop + 18);
+          ctx.quadraticCurveTo(fx + sway, (casTop + casBot) / 2, fx, casBot - 16);
+          ctx.stroke();
+        }
+        // Hair braiding knots or sludge cake blocks on failure
+        if (ph.status === "braiding") {
+          rr(cx + 6, casTop + 18, casW - 12, 32, 8);
+          ctx.fillStyle = "rgba(239, 68, 68, 0.78)"; ctx.fill();
+          ctx.textAlign = "center"; ctx.fillStyle = "#fff"; ctx.font = "900 12px Inter, system-ui, sans-serif";
+          ctx.fillText("HAIR BRAID!", cx + casW / 2, casTop + 39);
+        } else if (ph.status === "sludging" || ph.status === "overflux") {
+          rr(cx + 6, (casTop + casBot) / 2 - 22, casW - 12, 44, 8);
+          ctx.fillStyle = "rgba(180, 83, 9, 0.82)"; ctx.fill();
+          ctx.textAlign = "center"; ctx.fillStyle = "#fef3c7"; ctx.font = "900 12px Inter, system-ui, sans-serif";
+          ctx.fillText(ph.status === "sludging" ? "SLUDGE CAKE!" : "BIO-FOULING!", cx + casW / 2, (casTop + casBot) / 2 + 4);
+        }
+      }
+
+      // Coarse air scour diffusers along bottom
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(tx + 24, ty + th - 26); ctx.lineTo(tx + tw - 24, ty + th - 26); ctx.stroke();
+      const visBub = Math.round(scourBubbles.length * (ph.sc / 110));
+      for (let i = 0; i < visBub; i++) {
+        const b = scourBubbles[i];
+        const bx = tx + 24 + b.xFrac * (tw - 48);
+        const by = casTop + b.yFrac * (th - 62);
+        ctx.beginPath(); ctx.arc(bx, by, b.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(186, 230, 253, 0.72)"; ctx.fill();
+      }
+
+      // Bottom cycle banner inside Tier 2
+      rr(tx, z2Y + z2H - 42, tw, 32, 8);
+      ctx.fillStyle = "rgba(14, 74, 110, 0.72)"; ctx.fill(); ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.textAlign = "center"; ctx.fillStyle = "#e0f2fe"; ctx.font = "900 14.5px Inter, system-ui, sans-serif";
+      ctx.fillText(`CYCLE: 8 MIN SUCTION → 1 MIN RELAX/BACKWASH · ENERGY ${ph.kwhM3} kWh/m³ (AIR SCOUR = ~50% POWER!)`, zx + zw / 2, z2Y + z2H - 21);
+
+      // TIER 3: TMP GAUGE & FOOTPRINT SAVINGS
+      rr(zx, z3Y, zw, z3H, 16);
+      ctx.fillStyle = "rgba(12, 31, 54, 0.94)"; ctx.fill();
+      ctx.strokeStyle = isFail ? "#ef4444" : "#10b981"; ctx.lineWidth = 2.2; ctx.stroke();
+      ctx.textAlign = "left"; ctx.fillStyle = isFail ? "#fca5a5" : "#6ee7b7"; ctx.font = "900 19px Inter, system-ui, sans-serif";
+      ctx.fillText("3. TRANSMEMBRANE PRESSURE (TMP) & MEMBRANE LIFE", zx + 20, z3Y + 32);
+
+      const c1W = zw * 0.47, cY = z3Y + 46, cH = z3H - 60;
+      rr(zx + 20, cY, c1W, cH, 12);
+      ctx.fillStyle = isFail ? "rgba(127,29,29,0.45)" : "rgba(6, 78, 59, 0.45)"; ctx.fill();
+      ctx.strokeStyle = isFail ? "#ef4444" : "#34d399"; ctx.lineWidth = 1.8; ctx.stroke();
+      ctx.textAlign = "center"; ctx.fillStyle = "#cbd5e1"; ctx.font = "900 15px Inter, system-ui, sans-serif";
+      ctx.fillText("LIVE SUCTION TMP", zx + 20 + c1W / 2, cY + 26);
+      ctx.fillStyle = isFail ? "#f87171" : "#34d399"; ctx.font = "900 32px Inter, system-ui, sans-serif";
+      ctx.fillText(`${ph.tmpKpa} kPa`, zx + 20 + c1W / 2, cY + cH * 0.58);
+      ctx.fillStyle = "#fde68a"; ctx.font = "800 14px Inter, system-ui, sans-serif";
+      ctx.fillText(ph.tmpKpa >= 45 ? "⚠ CIP ALARM (>45 kPa!)" : "Healthy range: 10–30 kPa", zx + 20 + c1W / 2, cY + cH - 14);
+
+      const c2X = zx + 20 + c1W + 16, c2W = zx + zw - c2X - 20;
+      rr(c2X, cY, c2W, cH, 12);
+      ctx.fillStyle = "#0b2239"; ctx.fill(); ctx.strokeStyle = "#a78bfa"; ctx.lineWidth = 1.8; ctx.stroke();
+      ctx.fillStyle = "#d8b4fe"; ctx.font = "900 15px Inter, system-ui, sans-serif";
+      ctx.fillText("CLEANING & LIFE", c2X + c2W / 2, cY + 26);
+      ctx.fillStyle = "#ffffff"; ctx.font = "900 28px Inter, system-ui, sans-serif";
+      ctx.fillText(ph.lifeYrs, c2X + c2W / 2, cY + cH * 0.58);
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "800 14px Inter, system-ui, sans-serif";
+      ctx.fillText(`Recovery CIP every ${ph.cipDays} days`, c2X + c2W / 2, cY + cH - 14);
+
+      // Bottom 2x2 KPI cards (strictly above portrait caption box)
+      const kpiY = stageBot + 12, cw = (availW - 12) / 2, chH = (kpiH - 10) / 2;
+      const cards = [
+        { lbl: "MEMBRANE FLUX", val: `${ph.J} LMH`, sub: ph.J > 25 ? "Past critical flux!" : "Target 15–22 LMH", col: ph.J > 25 ? "#f87171" : "#38bdf8" },
+        { lbl: "SUCTION TMP", val: `${ph.tmpKpa} kPa`, sub: ph.tmpKpa >= 45 ? "CIP required now!" : "Stable permeability", col: isFail ? "#f87171" : "#34d399" },
+        { lbl: "PERMEATE CLARITY", val: ph.permNtu, sub: "Direct reuse / RO feed", col: ph.status === "braiding" ? "#f87171" : "#a78bfa" },
+        { lbl: "SPECIFIC ENERGY", val: `${ph.kwhM3} kWh/m³`, sub: `Scour air: ${ph.sc}% design`, col: "#fbbf24" }
+      ];
+      cards.forEach((c, idx) => {
+        const rx = padX + (idx % 2) * (cw + 12), ry = kpiY + Math.floor(idx / 2) * (chH + 10);
+        rr(rx, ry, cw, chH, 12); ctx.fillStyle = "rgba(12, 31, 54, 0.96)"; ctx.fill();
+        ctx.strokeStyle = c.col; ctx.lineWidth = 2; ctx.stroke();
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#94a3b8"; ctx.font = "800 13px Inter, system-ui, sans-serif"; ctx.fillText(c.lbl, rx + 16, ry + 20);
+        ctx.fillStyle = c.col; ctx.font = "900 23px Inter, system-ui, sans-serif"; ctx.fillText(c.val, rx + 16, ry + 48);
+        ctx.fillStyle = "#cbd5e1"; ctx.font = "700 13px Inter, system-ui, sans-serif"; ctx.fillText(c.sub, rx + 16, ry + chH - 9);
+      });
+      return;
+    }
+
+    // =========================================================================
+    // LANDSCAPE 16:9 BROADCAST LIVING CAD LAYOUT
+    // =========================================================================
+    const col1X = padX + 8, col1W = availW * 0.24;
+    const col2X = col1X + col1W + 20, col2W = availW * 0.51;
+    const col3X = col2X + col2W + 20, col3W = (W - padX - 8) - col3X;
+
+    // ZONE 1: 2 mm FINE DRUM SCREEN + 0.04 μm HOLLOW-FIBER PORE MICROSCOPY
+    const z1Hi = state.highlight === "screen" || state.highlight === "pore";
+    rr(col1X, stageTop, col1W, stageH, 14);
+    ctx.fillStyle = "rgba(15, 39, 66, 0.90)"; ctx.fill();
+    ctx.strokeStyle = z1Hi ? "#fbbf24" : "#255784"; ctx.lineWidth = z1Hi ? 2.8 : 1.6; ctx.stroke();
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#38bdf8"; ctx.font = "900 14px Inter, system-ui, sans-serif";
+    ctx.fillText("1. PRE-SCREEN & 0.04 μm PORE", col1X + col1W / 2, stageTop + 22);
+    ctx.fillStyle = "#94a3b8"; ctx.font = "700 11.5px Inter, system-ui, sans-serif";
+    ctx.fillText("Why MBR Demands Strict 1–2 mm Screening", col1X + col1W / 2, stageTop + 39);
+
+    // Top box: Fine Drum Screen
+    const scX = col1X + 18, scW = col1W - 36, scY = stageTop + 56, scH = stageH * 0.34;
+    const scHi = state.highlight === "screen";
+    rr(scX, scY, scW, scH, 10);
+    ctx.fillStyle = ph.status === "braiding" ? "rgba(127,29,29,0.52)" : "#0b2239"; ctx.fill();
+    ctx.strokeStyle = scHi ? "#fbbf24" : (ph.status === "braiding" ? "#ef4444" : "#fbbf24"); ctx.lineWidth = scHi ? 2.6 : 1.8; ctx.stroke();
+    ctx.fillStyle = ph.status === "braiding" ? "#fca5a5" : "#fde68a"; ctx.font = "900 12.5px Inter, system-ui, sans-serif";
+    ctx.fillText(ph.status === "braiding" ? "6 mm BAR SCREEN (TOO COARSE!)" : "1–2 mm FINE DRUM SCREEN", scX + scW / 2, scY + 24);
+    // Mesh grid visual
+    const meshStep = ph.status === "braiding" ? 26 : 10;
+    ctx.strokeStyle = ph.status === "braiding" ? "rgba(248,113,113,0.5)" : "rgba(56,189,248,0.45)"; ctx.lineWidth = 1.4;
+    for (let gx = scX + 26; gx < scX + scW - 26; gx += meshStep) {
+      ctx.beginPath(); ctx.moveTo(gx, scY + 42); ctx.lineTo(gx, scY + scH - 44); ctx.stroke();
+    }
+    for (let gy = scY + 42; gy < scY + scH - 42; gy += meshStep) {
+      ctx.beginPath(); ctx.moveTo(scX + 26, gy); ctx.lineTo(scX + scW - 26, gy); ctx.stroke();
+    }
+    ctx.fillStyle = ph.status === "braiding" ? "#fca5a5" : "#6ee7b7"; ctx.font = "800 11.5px Inter, system-ui, sans-serif";
+    ctx.fillText(ph.status === "braiding" ? "⚠ Hair & wet wipes pass → braid fibers!" : "✓ Captures hair, lint & trash before MBR", scX + scW / 2, scY + scH - 14);
+
+    // Bottom box: 0.04 μm Hollow-Fiber Wall Cross-Section Zoom
+    const pzY = scY + scH + 18, pzH = stageTop + stageH - pzY - 14;
+    rr(scX, pzY, scW, pzH, 10);
+    ctx.fillStyle = "#082238"; ctx.fill(); ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 1.8; ctx.stroke();
+    ctx.fillStyle = "#bae6fd"; ctx.font = "900 12.5px Inter, system-ui, sans-serif";
+    ctx.fillText("PVDF HOLLOW-FIBER WALL ZOOM", scX + scW / 2, pzY + 24);
+    // Draw porous vertical membrane wall in center
+    const wallX = scX + scW * 0.56;
+    ctx.fillStyle = "#38bdf8";
+    for (let k = 0; k < 6; k++) {
+      ctx.fillRect(wallX - 6, pzY + 44 + k * ((pzH - 96) / 6), 12, 16);
+    }
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fbbf24"; ctx.font = "800 11.5px Inter, system-ui, sans-serif";
+    ctx.fillText("MLSS 10,000", scX + scW * 0.27, pzY + pzH * 0.44);
+    ctx.fillStyle = "#fca5a5"; ctx.font = "700 11px Inter, system-ui, sans-serif";
+    ctx.fillText("Bacteria (1–5 μm)", scX + scW * 0.27, pzY + pzH * 0.57);
+    ctx.fillText("BLOCKED!", scX + scW * 0.27, pzY + pzH * 0.69);
+
+    ctx.fillStyle = "#34d399"; ctx.font = "900 12px Inter, system-ui, sans-serif";
+    ctx.fillText("PERMEATE", scX + scW * 0.80, pzY + pzH * 0.46);
+    ctx.fillStyle = "#a7f3d0"; ctx.font = "800 11px Inter, system-ui, sans-serif";
+    ctx.fillText("<0.2 NTU", scX + scW * 0.80, pzY + pzH * 0.59);
+    ctx.fillStyle = "#38bdf8"; ctx.font = "900 12px Inter, system-ui, sans-serif";
+    ctx.fillText("0.04 μm Pore Size · Vacuum Suction", scX + scW / 2, pzY + pzH - 14);
+
+    // ZONE 2: SUBMERGED MBR TANK + 3 HOLLOW-FIBER CASSETTES + AIR SCOUR
+    const z2Hi = state.highlight === "fibers" || state.highlight === "scour" || state.highlight === "permeate";
+    rr(col2X, stageTop, col2W, stageH, 14);
+    ctx.fillStyle = isFail ? "rgba(42, 16, 26, 0.90)" : "rgba(12, 33, 56, 0.92)"; ctx.fill();
+    ctx.strokeStyle = z2Hi ? "#fbbf24" : (isFail ? "#ef4444" : "#10b981");
+    ctx.lineWidth = z2Hi ? 2.6 : 1.8; ctx.stroke();
+
+    ctx.fillStyle = isFail ? "#fca5a5" : "#34d399"; ctx.font = "900 14px Inter, system-ui, sans-serif";
+    ctx.fillText("2. SUBMERGED MBR TANK — HOLLOW-FIBER CASSETTES & AIR SCOURING", col2X + col2W / 2, stageTop + 22);
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "700 11.5px Inter, system-ui, sans-serif";
+    ctx.fillText("MLSS 8,000–12,000 mg/L (3× CAS)  ·  8-min Suction / 1-min Relaxation + Backwash  ·  Zero Clarifier!", col2X + col2W / 2, stageTop + 39);
+
+    // Feed pipe from Pre-Screen -> MBR tank
+    ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 7;
+    ctx.beginPath(); ctx.moveTo(col1X + col1W, scY + scH * 0.6); ctx.lineTo(col2X + 26, scY + scH * 0.6); ctx.stroke();
+
+    const tx = col2X + 26, tw = col2W - 52, ty = stageTop + 62, th = stageH - 160;
+    rr(tx, ty, tw, th, 10);
+    ctx.fillStyle = isFail ? "rgba(92, 34, 18, 0.62)" : "rgba(69, 39, 18, 0.44)"; ctx.fill();
+    ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.2; ctx.stroke();
+
+    // Suspended MLSS flocs
+    for (const f of mlssFlocs) {
+      const fx = tx + 14 + f.xFrac * (tw - 28);
+      const fy = ty + 18 + f.yFrac * (th - 36);
+      ctx.beginPath(); ctx.arc(fx, fy, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(180, 83, 9, 0.55)"; ctx.fill();
+    }
+
+    // Permeate top suction header pipe going right -> Permeate Pump
+    const headY = ty + 20;
+    ctx.strokeStyle = state.highlight === "permeate" ? "#fbbf24" : "#34d399"; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(tx + tw * 0.16, headY); ctx.lineTo(col3X + 16, headY); ctx.stroke();
+
+    // 3 Immersed Hollow-Fiber Cassettes
+    const nCas = 3, casW = tw * 0.22, casGap = (tw - nCas * casW) / (nCas + 1);
+    const casTop = ty + 40, casBot = ty + th - 66;
+    for (let c = 0; c < nCas; c++) {
+      const cx = tx + casGap + c * (casW + casGap);
+      // Riser to permeate manifold
+      ctx.strokeStyle = "#34d399"; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(cx + casW / 2, casTop); ctx.lineTo(cx + casW / 2, headY); ctx.stroke();
+      // Cassette frame
+      rr(cx, casTop, casW, 18, 5); ctx.fillStyle = state.highlight === "fibers" ? "#fbbf24" : "#38bdf8"; ctx.fill();
+      rr(cx, casBot - 16, casW, 16, 5); ctx.fillStyle = "#64748b"; ctx.fill();
+      // Swaying hollow fibers
+      const swayAmp = (ph.sc / 100) * 6.0;
+      for (let f = 0; f < 12; f++) {
+        const fx = cx + 12 + f * ((casW - 24) / 11);
+        const sway = Math.sin(state.time * 4.5 + f * 0.85 + c) * swayAmp;
+        ctx.strokeStyle = ph.status === "optimal" ? "#e0f2fe" : (ph.status === "braiding" ? "#f59e0b" : "#b45309");
+        ctx.lineWidth = ph.status === "optimal" ? 2.2 : 4.0;
+        ctx.beginPath();
+        ctx.moveTo(fx, casTop + 18);
+        ctx.quadraticCurveTo(fx + sway, (casTop + casBot) / 2, fx, casBot - 16);
+        ctx.stroke();
+      }
+      if (ph.status === "braiding") {
+        rr(cx + 8, casTop + 18, casW - 16, 32, 7); ctx.fillStyle = "rgba(239, 68, 68, 0.84)"; ctx.fill();
+        ctx.fillStyle = "#fff"; ctx.font = "900 11.5px Inter, system-ui, sans-serif";
+        ctx.fillText("HAIR BRAID!", cx + casW / 2, casTop + 38);
+      } else if (ph.status === "sludging" || ph.status === "overflux") {
+        rr(cx + 8, (casTop + casBot) / 2 - 20, casW - 16, 40, 7); ctx.fillStyle = "rgba(180, 83, 9, 0.86)"; ctx.fill();
+        ctx.fillStyle = "#fef3c7"; ctx.font = "900 11.5px Inter, system-ui, sans-serif";
+        ctx.fillText(ph.status === "sludging" ? "SLUDGE CAKE!" : "FOULING LAYER!", cx + casW / 2, (casTop + casBot) / 2 + 4);
+      }
+    }
+
+    // Coarse Air Scour Manifold at tank floor
+    ctx.strokeStyle = state.highlight === "scour" ? "#fbbf24" : "#38bdf8"; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(tx + 24, ty + th - 26); ctx.lineTo(tx + tw - 24, ty + th - 26); ctx.stroke();
+    const visBub = Math.round(scourBubbles.length * (ph.sc / 110));
+    for (let i = 0; i < visBub; i++) {
+      const b = scourBubbles[i];
+      const bx = tx + 24 + b.xFrac * (tw - 48);
+      const by = casTop + b.yFrac * (th - 62);
+      ctx.beginPath(); ctx.arc(bx, by, b.r, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(186, 230, 253, 0.72)"; ctx.fill();
+    }
+
+    ctx.fillStyle = "#bae6fd"; ctx.font = "900 11.5px Inter, system-ui, sans-serif";
+    ctx.fillText(`COARSE AIR-SCOUR DIFFUSERS (${ph.sc}% DESIGN AIR · SHAKES BIOFILM OFF FIBERS)`, tx + tw / 2, ty + th - 8);
+
+    // Bottom Energy & Chemical Cleaning (CEB/CIP) Banner inside Zone 2
+    const panY = ty + th + 14, panH = stageTop + stageH - panY - 12;
+    rr(col2X + 18, panY, col2W - 36, panH, 10);
+    ctx.fillStyle = isFail ? "rgba(127, 29, 29, 0.62)" : "rgba(14, 74, 110, 0.45)"; ctx.fill();
+    ctx.strokeStyle = isFail ? "#ef4444" : "#38bdf8"; ctx.lineWidth = 1.8; ctx.stroke();
+    ctx.fillStyle = isFail ? "#fecaca" : "#bae6fd"; ctx.font = "900 12.5px Inter, system-ui, sans-serif";
+    ctx.fillText(isFail ? `⚠ RAPID FOULING: RECOVERY CIP REQUIRED EVERY ${ph.cipDays} DAYS!` : `♻ ANTI-FOULING PROTOCOL: 8-MIN SUCTION / 1-MIN RELAX + WEEKLY NaOCl CEB`, col2X + col2W / 2, panY + 26);
+    ctx.fillStyle = "#f8fafc"; ctx.font = "700 11.5px Inter, system-ui, sans-serif";
+    ctx.fillText(`Hidden OPEX Truth: Membrane air scouring eats ~40–50% of total MBR electricity (${ph.kwhM3} kWh/m³ vs. 0.40 CAS)`, col2X + col2W / 2, panY + 52);
+
+    // ZONE 3: LIVE TMP BAR + MEMBRANE LIFE & FOOTPRINT
+    rr(col3X, stageTop, col3W, stageH, 14);
+    ctx.fillStyle = isFail ? "rgba(45, 18, 28, 0.90)" : "rgba(10, 38, 52, 0.92)"; ctx.fill();
+    ctx.strokeStyle = isFail ? "#ef4444" : "#10b981"; ctx.lineWidth = 2.0; ctx.stroke();
+
+    ctx.fillStyle = isFail ? "#fca5a5" : "#6ee7b7"; ctx.font = "900 14px Inter, system-ui, sans-serif";
+    ctx.fillText("3. LIVE TMP & MEMBRANE LIFE", col3X + col3W / 2, stageTop + 22);
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "700 11.5px Inter, system-ui, sans-serif";
+    ctx.fillText("Permeate Quality & CIP Interval", col3X + col3W / 2, stageTop + 39);
+
+    // TMP Gauge Bar Box
+    const vbX = col3X + 16, vbW = col3W - 32, vbY = stageTop + 56, vbH = stageH * 0.46;
+    rr(vbX, vbY, vbW, vbH, 10);
+    ctx.fillStyle = "#0b2239"; ctx.fill(); ctx.strokeStyle = "#2b567f"; ctx.lineWidth = 1.4; ctx.stroke();
+    ctx.fillStyle = "#94a3b8"; ctx.font = "800 11px Inter, system-ui, sans-serif";
+    ctx.fillText("TRANSMEMBRANE PRESSURE (TMP)", vbX + vbW / 2, vbY + 20);
+
+    const barMaxH = vbH - 76, bW = vbW * 0.34, bX = vbX + (vbW - bW) / 2, baseLine = vbY + vbH - 34;
+    // Alarm threshold line at 45 kPa (max scale 75 kPa)
+    const alarmY = baseLine - barMaxH * (45 / 75);
+    ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 2; ctx.setLineDash([6, 4]);
+    ctx.beginPath(); ctx.moveTo(vbX + 14, alarmY); ctx.lineTo(vbX + vbW - 14, alarmY); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#fca5a5"; ctx.font = "800 10.5px Inter, system-ui, sans-serif"; ctx.textAlign = "right";
+    ctx.fillText("45 kPa CIP", vbX + vbW - 14, alarmY - 5);
+
+    ctx.textAlign = "center";
+    const tmpH = Math.max(14, barMaxH * (ph.tmpKpa / 75));
+    rr(bX, baseLine - tmpH, bW, tmpH, 6);
+    ctx.fillStyle = isFail ? "#ef4444" : "#10b981"; ctx.fill();
+    ctx.fillStyle = "#ffffff"; ctx.font = "900 18px Inter, system-ui, sans-serif";
+    ctx.fillText(`${ph.tmpKpa} kPa`, bX + bW / 2, baseLine - tmpH - 10);
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "800 11px Inter, system-ui, sans-serif";
+    ctx.fillText(`Flux: ${ph.J} LMH · ${ph.permNtu}`, vbX + vbW / 2, baseLine + 16);
+
+    // Bottom Footprint & Membrane Life Box
+    const ecY = vbY + vbH + 14, ecH = stageTop + stageH - ecY - 12;
+    rr(vbX, ecY, vbW, ecH, 10);
+    ctx.fillStyle = isFail ? "rgba(127, 29, 29, 0.35)" : "rgba(6, 78, 59, 0.38)"; ctx.fill();
+    ctx.strokeStyle = isFail ? "#f87171" : "#34d399"; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = "#a7f3d0"; ctx.font = "900 12px Inter, system-ui, sans-serif";
+    ctx.fillText("PLANT FOOTPRINT vs. CAS", vbX + vbW / 2, ecY + 24);
+    ctx.fillStyle = "#ffffff"; ctx.font = "900 26px Inter, system-ui, sans-serif";
+    ctx.fillText("-65% SPACE", vbX + vbW / 2, ecY + ecH * 0.50);
+    ctx.fillStyle = "#fde68a"; ctx.font = "800 11.5px Inter, system-ui, sans-serif";
+    ctx.fillText(`Life: ${ph.lifeYrs} · CIP: every ${ph.cipDays} d`, vbX + vbW / 2, ecY + ecH - 16);
+
+    // Bottom 4 KPI cards
+    const kpiY = stageBot + 10, gap = 10, cw = (availW - gap * 3) / 4;
+    const cards = [
+      { lbl: "MEMBRANE FLUX", val: `${ph.J} LMH`, sub: ph.J > 25 ? "Past critical flux!" : "Target 15–22 LMH", col: ph.J > 25 ? "#f87171" : "#38bdf8" },
+      { lbl: "SUCTION TMP", val: `${ph.tmpKpa} kPa`, sub: ph.tmpKpa >= 45 ? "CIP alarm (>45 kPa!)" : "Healthy 10–30 kPa", col: isFail ? "#f87171" : "#34d399" },
+      { lbl: "PERMEATE QUALITY", val: ph.permNtu, sub: "6-log bacteria removal", col: ph.status === "braiding" ? "#f87171" : "#a78bfa" },
+      { lbl: "SPECIFIC ENERGY", val: `${ph.kwhM3} kWh/m³`, sub: `Scour air: ${ph.sc}% design`, col: "#fbbf24" }
+    ];
+    cards.forEach((c, idx) => {
+      const rx = padX + idx * (cw + gap);
+      rr(rx, kpiY, cw, kpiH, 10); ctx.fillStyle = "rgba(12, 31, 54, 0.94)"; ctx.fill();
+      ctx.strokeStyle = c.col; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#94a3b8"; ctx.font = "800 11px Inter, system-ui, sans-serif"; ctx.fillText(c.lbl, rx + 14, kpiY + 20);
+      ctx.fillStyle = c.col; ctx.font = "900 22px Inter, system-ui, sans-serif"; ctx.fillText(c.val, rx + 14, kpiY + 49);
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "700 11.5px Inter, system-ui, sans-serif"; ctx.fillText(c.sub, rx + 14, kpiY + kpiH - 11);
+    });
+  }
+
+  // SCENE 2: TMP FOULING SAWTOOTH CURVE (SUB-CRITICAL vs OVER-FLUX RUNAWAY)
+  function drawTmpCurveScene(ph, topY, botY, padX, portrait) {
+    const availW = W - padX * 2, availH = botY - topY;
+    const bx = padX + 10, by = topY + 14, bw = availW - 20, bh = availH - 28;
+    rr(bx, by, bw, bh, 16);
+    ctx.fillStyle = "rgba(11, 29, 50, 0.94)"; ctx.fill();
+    ctx.strokeStyle = "#2b5b88"; ctx.lineWidth = 1.8; ctx.stroke();
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#38bdf8"; ctx.font = `900 ${portrait ? 20 : 23}px Inter, system-ui, sans-serif`;
+    ctx.fillText("TRANSMEMBRANE PRESSURE (TMP) vs. OPERATING DAYS — CRITICAL FLUX TRAP", bx + bw / 2, by + 36);
+    ctx.fillStyle = "#fbbf24"; ctx.font = `800 ${portrait ? 14 : 16}px Inter, system-ui, sans-serif`;
+    ctx.fillText("18 LMH + Weekly CEB stays stable 6+ months  ·  35 LMH triggers exponential TMP jump in 14 days!", bx + bw / 2, by + 62);
+
+    const px = bx + 84, py = by + 96, pw = bw - 130, phH = bh - (portrait ? 220 : 168);
+    const xD = (d) => px + (d / 180) * pw;
+    const yT = (t) => py + phH - (Math.min(70, t) / 70) * phH;
+
+    // CIP alarm line at 45 kPa
+    ctx.fillStyle = "rgba(239, 68, 68, 0.14)";
+    ctx.fillRect(px, py, pw, yT(45) - py);
+    ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 2.6; ctx.setLineDash([8, 6]);
+    ctx.beginPath(); ctx.moveTo(px, yT(45)); ctx.lineTo(px + pw, yT(45)); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#fca5a5"; ctx.font = "900 13px Inter, system-ui, sans-serif"; ctx.textAlign = "left";
+    ctx.fillText("⚠ 45 kPa MANDATORY RECOVERY CIP (NaOCl + CITRIC ACID)", px + 14, yT(45) - 10);
+
+    for (const t of [0, 15, 30, 45, 60]) {
+      const yy = yT(t);
+      ctx.strokeStyle = "rgba(148,163,184,0.16)"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(px, yy); ctx.lineTo(px + pw, yy); ctx.stroke();
+      ctx.fillStyle = "#94a3b8"; ctx.font = "800 13px Inter, system-ui, sans-serif"; ctx.textAlign = "right";
+      ctx.fillText(`${t} kPa`, px - 10, yy + 4);
+    }
+    ctx.textAlign = "center";
+    for (const d of [0, 30, 60, 90, 120, 150, 180]) {
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "800 13px Inter, system-ui, sans-serif";
+      ctx.fillText(`Day ${d}`, xD(d), py + phH + 24);
+    }
+
+    // Curve 1 (Red): Over-Flux 35 LMH exponential TMP jump in 18 days!
+    ctx.strokeStyle = "#f87171"; ctx.lineWidth = 4.2;
+    ctx.beginPath();
+    for (let d = 0; d <= 24; d++) {
+      const tmp = Math.min(68, 16 + d * 0.8 + Math.pow(Math.max(0, d - 10), 2.15) * 0.28);
+      if (d === 0) ctx.moveTo(xD(d), yT(tmp)); else ctx.lineTo(xD(d), yT(tmp));
+    }
+    ctx.stroke();
+    drawBadge(xD(36), yT(58), "35 LMH Over-Flux → TMP Jump in 18 days!", "rgba(69,10,10,0.95)", "#f87171", "#fecaca", portrait ? 11.5 : 12.5);
+
+    // Curve 2 (Emerald): Optimal 18 LMH gentle sawtooth with weekly CEB
+    ctx.strokeStyle = "#34d399"; ctx.lineWidth = 4.0;
+    ctx.beginPath();
+    for (let d = 0; d <= 180; d++) {
+      const base = 14 + (d / 180) * 18;
+      const saw = (d % 14) * 0.45;
+      const tmp = base + saw;
+      if (d === 0) ctx.moveTo(xD(d), yT(tmp)); else ctx.lineTo(xD(d), yT(tmp));
+    }
+    ctx.stroke();
+    drawBadge(xD(126), yT(22), "18 LMH Sub-Critical + Weekly CEB → 6+ Months Stable!", "rgba(6,78,59,0.95)", "#34d399", "#a7f3d0", portrait ? 11.5 : 12.5);
+  }
+
+  // SCENE 3: CAS vs. MBBR vs. MBR ENGINEERING DECISION MATRIX
+  function drawMatrixScene(topY, botY, padX, portrait) {
+    const availW = W - padX * 2, availH = botY - topY;
+    const bx = padX + 10, by = topY + 12, bw = availW - 20, bh = availH - 24;
+    rr(bx, by, bw, bh, 16);
+    ctx.fillStyle = "rgba(11, 29, 50, 0.94)"; ctx.fill();
+    ctx.strokeStyle = "#2b5b88"; ctx.lineWidth = 1.8; ctx.stroke();
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#38bdf8"; ctx.font = `900 ${portrait ? 19 : 23}px Inter, system-ui, sans-serif`;
+    ctx.fillText("CAS vs. MBBR vs. MBR — REAL ENGINEERING TRADE-OFF MATRIX", bx + bw / 2, by + 36);
+    ctx.fillStyle = "#94a3b8"; ctx.font = `700 ${portrait ? 13 : 15}px Inter, system-ui, sans-serif`;
+    ctx.fillText("MBR is NOT always best — choose by land cost, reuse target, pre-screening discipline & power budget", bx + bw / 2, by + 60);
+
+    const headers = ["PROCESS", "MLSS / FOOTPRINT", "EFFLUENT", "ENERGY", "BEST FIT / CATCH"];
+    const rows = [
+      { id: "m1", vals: ["1. Conventional CAS", "3,000 · 1.0× (Big)", "<15 mg/L TSS", "0.35–0.45 kWh", "Cheap land · Bulking risk"], col: "#fbbf24" },
+      { id: "m2", vals: ["2. MBBR + Clarifier", "Media · 0.5×", "<10 mg/L TSS", "0.45–0.55 kWh", "Shock-proof · Simple O&M"], col: "#38bdf8" },
+      { id: "m3", vals: ["3. Submerged MBR", "10,000 · 0.3×!", "<0.2 NTU Reuse", "0.75–1.00 kWh", "Strict 2 mm screen + CIP!"], col: "#34d399" }
+    ];
+    const colFrac = [0.22, 0.20, 0.17, 0.16, 0.25];
+    const tx = bx + 20, tw = bw - 40, ty = by + 84, rh = (bh - 128) / 4;
+
+    rr(tx, ty, tw, rh * 0.72, 8); ctx.fillStyle = "#163b60"; ctx.fill();
+    let cx = tx;
+    headers.forEach((h, i) => {
+      const cw = tw * colFrac[i];
+      ctx.fillStyle = "#e0f2fe"; ctx.font = `900 ${portrait ? 11 : 14}px Inter, system-ui, sans-serif`;
+      ctx.textAlign = i === 0 ? "left" : "center";
+      ctx.fillText(h, i === 0 ? cx + 14 : cx + cw / 2, ty + rh * 0.40);
+      cx += cw;
+    });
+
+    rows.forEach((r, ri) => {
+      const ry = ty + rh * 0.85 + ri * rh;
+      const hi = state.highlight === r.id;
+      rr(tx, ry, tw, rh * 0.82, 10);
+      ctx.fillStyle = hi ? "rgba(14, 74, 110, 0.88)" : "rgba(9, 24, 42, 0.84)"; ctx.fill();
+      ctx.strokeStyle = hi ? "#fbbf24" : r.col; ctx.lineWidth = hi ? 3.0 : 1.5; ctx.stroke();
+
+      let rx = tx;
+      r.vals.forEach((v, ci) => {
+        const cw = tw * colFrac[ci];
+        ctx.fillStyle = ci === 0 ? r.col : "#f8fafc";
+        ctx.font = `${ci === 0 ? 900 : 800} ${portrait ? 11.5 : 15}px Inter, system-ui, sans-serif`;
+        ctx.textAlign = ci === 0 ? "left" : "center";
+        ctx.fillText(v, ci === 0 ? rx + 14 : rx + cw / 2, ry + rh * 0.45);
+        rx += cw;
+      });
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+    bgGrad.addColorStop(0, "#081729"); bgGrad.addColorStop(1, "#0b223a");
+    ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, W, H);
+
+    const portrait = W < H * 0.92;
+    const padX = portrait ? 14 : 26;
+    const topY = CAPTURE ? (portrait ? 148 : 74) : 12;
+    const botY = CAPTURE ? (portrait ? H - 315 : H - 148) : H - 10;
+
+    const ph = computePhysics();
+    if (state.scene === "tmp_curve") drawTmpCurveScene(ph, topY, botY, padX, portrait);
+    else if (state.scene === "process_matrix") drawMatrixScene(topY, botY, padX, portrait);
+    else drawSimScene(ph, topY, botY, padX, portrait);
+  }
+
+  function updateHUD() {
+    const ph = computePhysics();
+    if (fluxVal) fluxVal.textContent = `${ph.J} LMH`;
+    if (scourVal) scourVal.textContent = `${ph.sc}%`;
+    if (!capSub || !capMain) return;
+    if (ph.status === "braiding") {
+      capSub.textContent = `HAIR BRAIDING FAILURE · 6 mm BAR SCREEN LETS FIBERS DESTROY CASSETTES!`;
+      capMain.textContent = `Without a strict 1–2 mm fine drum screen, hair and wet-wipe fibers braid solid ropes around hollow-fiber headers — causing dead zones, TMP spikes (${ph.tmpKpa} kPa) and snapped fibers!`;
+    } else if (ph.status === "sludging") {
+      capSub.textContent = `SCOUR AIR FAILURE (${ph.sc}%) · 10,000 mg/L SLUDGE CAKES FIBERS SOLID!`;
+      capMain.textContent = `Coarse scouring bubbles constantly shake biofilm off the fibers — lose scour air and high-MLSS sludge packs solidly between cassettes, tripping TMP at ${ph.tmpKpa} kPa!`;
+    } else if (ph.status === "overflux") {
+      capSub.textContent = `CRITICAL FLUX EXCEEDED (${ph.J} LMH) · EXPONENTIAL BIOFOULING!`;
+      capMain.textContent = `Pulling permeate harder than 25 LMH compacts sticky EPS gel straight into 0.04 μm pores — spiking TMP to ${ph.tmpKpa} kPa and slashing CIP intervals from 180 days down to ${ph.cipDays} days!`;
+    } else {
+      capSub.textContent = `0.04 μm PVDF MBR @ ${ph.J} LMH · TMP ${ph.tmpKpa} kPa · ZERO CLARIFIER NEEDED!`;
+      capMain.textContent = `Submerged hollow fibers run at 10,000 mg/L MLSS to cut footprint by 65% and deliver <0.2 NTU reuse water — at the trade-off of ${ph.kwhM3} kWh/m³ air-scouring energy!`;
+    }
+  }
+
+  function applyStateObj(cfg) {
+    if (!cfg) return;
+    if (cfg.scene) state.scene = cfg.scene;
+    if (cfg.mode) {
+      state.mode = cfg.mode;
+      document.querySelectorAll(".btn[data-mode]").forEach(b => b.classList.toggle("active", b.dataset.mode === cfg.mode));
+      if (cfg.mode === "optimal_mbr" && cfg.flux == null && cfg.scourPct == null) {
+        state.targetFlux = 18; state.targetScour = 100;
+        if (cfg.instant) { state.flux = 18; state.scourPct = 100; }
+      } else if (cfg.mode === "high_flux_fouling" && cfg.flux == null) {
+        state.targetFlux = 35; state.targetScour = 100;
+        if (cfg.instant) { state.flux = 35; state.scourPct = 100; }
+      } else if (cfg.mode === "hair_braiding_fail" && cfg.flux == null) {
+        state.targetFlux = 18; state.targetScour = 100;
+        if (cfg.instant) { state.flux = 18; state.scourPct = 100; }
+      } else if (cfg.mode === "scour_loss_fail" && cfg.scourPct == null) {
+        state.targetFlux = 18; state.targetScour = 20;
+        if (cfg.instant) { state.flux = 18; state.scourPct = 20; }
+      }
+      if (fluxSlider) fluxSlider.value = String(state.targetFlux);
+      if (scourSlider) scourSlider.value = String(state.targetScour);
+    }
+    if (typeof cfg.flux === "number") {
+      state.targetFlux = cfg.flux;
+      if (cfg.instant) state.flux = cfg.flux;
+      if (fluxSlider) fluxSlider.value = String(cfg.flux);
+    }
+    if (typeof cfg.scourPct === "number") {
+      state.targetScour = cfg.scourPct;
+      if (cfg.instant) state.scourPct = cfg.scourPct;
+      if (scourSlider) scourSlider.value = String(cfg.scourPct);
+    }
+    if ("highlight" in cfg) state.highlight = cfg.highlight;
+    if ("callout" in cfg) state.callout = cfg.callout;
+    if (cfg.pill && capPill) capPill.textContent = cfg.pill;
+    if (cfg.sub && capSub) capSub.textContent = cfg.sub;
+    if (cfg.caption && capMain) capMain.textContent = cfg.caption;
+    if (cfg.params) applyStateObj(cfg.params);
+    if (!cfg.caption && !CAPTURE) updateHUD();
+  }
+
+  fluxSlider.addEventListener("input", () => applyStateObj({ flux: parseFloat(fluxSlider.value) }));
+  scourSlider.addEventListener("input", () => applyStateObj({ scourPct: parseFloat(scourSlider.value) }));
+  document.querySelectorAll(".btn[data-mode]").forEach(btn => btn.addEventListener("click", () => applyStateObj({ mode: btn.dataset.mode })));
+
+  window.__SIM__ = {
+    resize() { resize(); draw(); },
+    setTargetParams(p) { applyStateObj(p); },
+    applyCue(c) { applyStateObj(c); },
+    setProgress(pct) { if (progFill) progFill.style.width = `${Math.max(0, Math.min(100, Number(pct) || 0)).toFixed(2)}%`; },
+    setChapter(p, s, t) { applyStateObj({ pill: p, sub: s, caption: t }); },
+    warmup(n, dt = 1 / 60) { for (let i = 0; i < n; i++) step(dt); draw(); },
+    step(dt = 1 / 60) { step(dt); draw(); return { tick: state.tick, tmpKpa: computePhysics().tmpKpa }; }
+  };
+
+  updateHUD();
+  draw();
+  if (!CAPTURE) {
+    let last = performance.now();
+    (function loop(now) {
+      const dt = Math.min(0.05, Math.max(0.005, (now - last) / 1000));
+      last = now; step(dt); draw(); requestAnimationFrame(loop);
+    })(last);
+  }
+})();
+</script>
+<script>
+  if (!/[?&]capture=1\b/.test(location.search) && location.protocol.startsWith("http")) {
+    const s = document.createElement("script");
+    s.async = true;
+    s.setAttribute("data-goatcounter", "https://watertech.goatcounter.com/count");
+    s.src = "https://gc.zgo.at/count.js";
+    document.head.appendChild(s);
+  }
+</script>
+</body>
+</html>
