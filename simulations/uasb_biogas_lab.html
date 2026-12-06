@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UASB Anaerobic Biogas Reactor &amp; 3-Phase Separator Lab — WaterTech Explained</title>
+  <link rel="stylesheet" href="sim_responsive.css" />
+  <style>
+    :root {
+      --bg: #071322;
+      --panel: #0c1f36;
+      --panel2: #102a46;
+      --border: #20496e;
+      --fg: #eef7ff;
+      --muted: #9dc2de;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --violet: #a78bfa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg); color: var(--fg);
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    .app { display: flex; flex-direction: column; width: 100vw; height: 100vh; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 10px 18px; background: #0a1b2e; border-bottom: 1px solid var(--border);
+      flex-wrap: wrap; z-index: 5;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; letter-spacing: 0.04em; color: var(--cyan); font-size: 14px; }
+    .brand .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
+    .controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--border); background: var(--panel); color: var(--fg);
+      padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 800;
+      cursor: pointer; transition: all 0.14s ease;
+    }
+    .btn:hover { border-color: var(--cyan); }
+    .btn.active { background: var(--cyan); color: #05111f; border-color: var(--cyan); }
+    .btn.danger.active { background: var(--rose); color: #fff; border-color: var(--rose); }
+    .btn.warn.active { background: var(--amber); color: #071322; border-color: var(--amber); }
+    .slider-box {
+      display: flex; align-items: center; gap: 8px; background: var(--panel);
+      border: 1px solid var(--border); padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700;
+    }
+    .slider-box input { width: 102px; accent-color: var(--cyan); cursor: pointer; }
+    .stage-wrap { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+    canvas { display: block; width: 100%; height: 100%; }
+
+    .cap-brand {
+      display: none; position: absolute; top: 18px; left: 26px; z-index: 10;
+      background: rgba(7, 20, 36, 0.88); border: 1px solid rgba(56, 189, 248, 0.45);
+      padding: 8px 16px; border-radius: 999px; font-size: 16px; font-weight: 900;
+      letter-spacing: 0.08em; color: #38bdf8; align-items: center; gap: 10px;
+    }
+    .cap-brand .dot { width: 10px; height: 10px; border-radius: 50%; background: #10b981; }
+    .cap-pill {
+      display: none; position: absolute; top: 18px; right: 26px; z-index: 10;
+      background: rgba(12, 34, 58, 0.92); border: 1px solid rgba(56, 189, 248, 0.55);
+      padding: 8px 18px; border-radius: 999px; font-size: 15px; font-weight: 900;
+      letter-spacing: 0.06em; color: #e0f2fe;
+    }
+    .caption-bar {
+      position: absolute; left: 26px; right: 26px; bottom: 20px; z-index: 10;
+      background: rgba(6, 17, 30, 0.94); border: 1px solid rgba(56, 189, 248, 0.42);
+      border-left: 5px solid var(--cyan); border-radius: 12px; padding: 12px 18px;
+      pointer-events: none;
+    }
+    .cap-sub { font-size: 13px; font-weight: 900; letter-spacing: 0.06em; color: #fbbf24; margin-bottom: 4px; }
+    .cap-main { font-size: 21px; font-weight: 800; line-height: 1.32; color: #f8fafc; }
+    .prog-track { position: absolute; left: 26px; right: 26px; bottom: 8px; height: 5px; background: rgba(148, 163, 184, 0.22); border-radius: 99px; overflow: hidden; display: none; z-index: 10; }
+    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #10b981); }
+
+    body.capture .topbar { display: none; }
+    body.capture .cap-brand { display: flex; }
+    body.capture .cap-pill { display: block; }
+    body.capture .prog-track { display: block; }
+    body.capture .caption-bar { bottom: 24px; padding: 14px 22px; }
+    body.capture .cap-sub { font-size: 14px; }
+    body.capture .cap-main { font-size: 24px; }
+    @media (max-aspect-ratio: 9/10) {
+      body.capture .cap-brand { top: 24px; left: 26px; font-size: 22px; padding: 10px 20px; }
+      body.capture .cap-pill { top: 82px; left: 26px; right: auto; font-size: 20px; padding: 8px 18px; }
+      body.capture .caption-bar { left: 26px; right: 26px; bottom: 44px; padding: 20px 26px; border-left-width: 7px; }
+      body.capture .cap-sub { font-size: 20px; margin-bottom: 8px; }
+      body.capture .cap-main { font-size: 31px; line-height: 1.3; }
+      body.capture .prog-track { left: 26px; right: 26px; bottom: 20px; height: 8px; }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="brand"><span class="dot"></span>WATERTECH EXPLAINED · UASB ANAEROBIC BIOGAS &amp; 3-PHASE SEPARATOR LAB</div>
+    <div class="controls">
+      <div class="btn-group">
+        <button class="btn active" data-mode="optimal_uasb">Optimal UASB (0.8 m/h · pH 7.1)</button>
+        <button class="btn danger" data-mode="washout_fail">Upflow Washout (2.2 m/h!)</button>
+        <button class="btn danger" data-mode="acid_crash_fail">VFA Acidification (pH 5.7!)</button>
+        <button class="btn warn" data-mode="high_cod_brewery">Brewery Surge (12,000 COD)</button>
+      </div>
+      <div class="slider-box">
+        <span>Influent COD:</span>
+        <input id="codSlider" type="range" min="1500" max="14000" step="500" value="6000" />
+        <span id="codVal" style="color:#fbbf24;min-width:74px;">6,000 mg/L</span>
+      </div>
+      <div class="slider-box">
+        <span>Upflow (m/h):</span>
+        <input id="velSlider" type="range" min="0.4" max="2.5" step="0.1" value="0.8" />
+        <span id="velVal" style="color:#38bdf8;min-width:56px;">0.8 m/h</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage-wrap">
+    <canvas id="simCanvas"></canvas>
+    <div class="cap-brand"><span class="dot"></span>@WATERTECHEXPLAINED</div>
+    <div class="cap-pill" id="capPill">CHAPTER 1 · UASB BIOGAS REACTOR</div>
+    <div class="caption-bar">
+      <div class="cap-sub" id="capSub">ZERO AERATION BLOWERS · 85% LESS SLUDGE · TURNS 6,000 mg/L COD INTO CH₄ ELECTRICITY!</div>
+      <div class="cap-main" id="capMain">Instead of burning 1 kWh per kg COD in aerobic blowers, UASB anaerobic granules convert high-strength factory sewage into methane biogas with 90% less waste sludge!</div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const CAPTURE = new URLSearchParams(window.location.search).get("capture") === "1";
+  if (CAPTURE) document.body.classList.add("capture");
+
+  const canvas = document.getElementById("simCanvas");
+  const ctx = canvas.getContext("2d");
+  const codSlider = document.getElementById("codSlider");
+  const velSlider = document.getElementById("velSlider");
+  const codVal = document.getElementById("codVal");
+  const velVal = document.getElementById("velVal");
+  const capPill = document.getElementById("capPill");
+  const capSub = document.getElementById("capSub");
+  const capMain = document.getElementById("capMain");
+  const progFill = document.getElementById("progFill");
+
+  let W = 1920, H = 1080, DPR = 1;
+
+  const state = {
+    scene: "sim", // "sim" | "energy_balance" | "anaerobic_matrix"
+    mode: "optimal_uasb", // "optimal_uasb" | "washout_fail" | "acid_crash_fail" | "high_cod_brewery"
+    codIn: 6000,
+    targetCod: 6000,
+    upflow: 0.8,
+    targetUpflow: 0.8,
+    highlight: null, // "inlet" | "bed" | "gls" | "biogas" | "m1".."m3"
+    callout: null,
+    time: 0,
+    tick: 0
+  };
+
+  // Independent deterministic hash seeding for dense 1-3 mm anaerobic granules & rising CH4 gas bubbles
+  const granules = [];
+  for (let i = 0; i < 110; i++) {
+    const sx = ((Math.sin(i * 23.173) * 43912.31) % 1 + 1) % 1;
+    const sy = ((Math.sin(i * 67.891 + 1.4) * 28419.73) % 1 + 1) % 1;
+    granules.push({ xFrac: sx, yFrac: 0.50 + sy * 0.42, r: 3.5 + (i % 4) * 1.1, seed: sx, seedY: sy });
+  }
+  const gasBubbles = [];
+  for (let i = 0; i < 90; i++) {
+    const sx = ((Math.sin(i * 37.913) * 19283.47) % 1 + 1) % 1;
+    const sy = ((Math.sin(i * 91.417 + 2.9) * 35912.19) % 1 + 1) % 1;
+    gasBubbles.push({ xFrac: sx, yFrac: sy, r: 2.8 + (i % 3) * 1.1, spd: 0.24 + (i % 6) * 0.04, seed: sx });
+  }
+
+  function resize() {
+    DPR = CAPTURE ? 1 : Math.min(2, window.devicePixelRatio || 1);
+    const wrap = canvas.parentElement;
+    W = (wrap && wrap.clientWidth) ? wrap.clientWidth : window.innerWidth;
+    H = (wrap && wrap.clientHeight) ? wrap.clientHeight : window.innerHeight;
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  // Real UASB Stoichiometry (1,000 m3/d industrial plant; 0.35 Nm3 CH4 per kg COD removed!)
+  function computePhysics() {
+    const Q = 1000; // m3/d industrial factory wastewater
+    const codIn = Math.round(state.codIn);
+    const vUp = Number(state.upflow.toFixed(1));
+    const codLoadKgD = (Q * codIn) / 1000; // kg COD/day
+
+    let status = "optimal";
+    let phVal = 7.1, codRemPct = 84, ch4Pct = 72;
+    if (state.mode === "acid_crash_fail") {
+      status = "acid";
+      phVal = 5.7; codRemPct = 28; ch4Pct = 34;
+    } else if (state.mode === "washout_fail" || vUp > 1.5) {
+      status = "washout";
+      phVal = 6.9; codRemPct = 46; ch4Pct = 58;
+    } else if (vUp > 1.2) {
+      codRemPct = 76;
+    }
+
+    const codRemKgD = codLoadKgD * (codRemPct / 100);
+    const effCod = Math.round(codIn * (1 - codRemPct / 100));
+    // Theoretical 0.35 Nm3 CH4 / kg COD removed (~0.32 practical with dissolved CH4 loss)
+    const ch4M3d = Math.round(codRemKgD * 0.32 * (status === "acid" ? 0.45 : 1.0));
+    const biogasM3d = Math.round(ch4M3d / (ch4Pct / 100));
+    // CHP Generator: 1 Nm3 CH4 = ~9.97 kWh thermal -> ~3.6 kWh electric (@36% CHP efficiency)
+    const elecKwhD = Math.round(ch4M3d * 3.6);
+    // Aerobic blower power avoided: ~1.0 kWh per kg COD removed!
+    const aeroSavedKwhD = Math.round(codRemKgD * 1.0);
+    const totalValUsdYr = Math.round(((elecKwhD + aeroSavedKwhD) * 0.11) * 365);
+    // Sludge yield: Anaerobic 0.05-0.08 kg VSS/kg COD vs Aerobic 0.45-0.55 (~85% less!)
+    const sludgeUasbKgD = Math.round(codRemKgD * 0.07);
+    const sludgeAeroKgD = Math.round(codRemKgD * 0.48);
+
+    return {
+      codIn, vUp, codLoadKgD: Math.round(codLoadKgD), status, phVal, codRemPct, effCod,
+      ch4Pct, ch4M3d, biogasM3d, elecKwhD, aeroSavedKwhD, totalValUsdYr,
+      sludgeUasbKgD, sludgeAeroKgD
+    };
+  }
+
+  function step(dt) {
+    state.time += dt;
+    state.tick += 1;
+    state.codIn += (state.targetCod - state.codIn) * Math.min(1, dt * 6);
+    state.upflow += (state.targetUpflow - state.upflow) * Math.min(1, dt * 6);
+
+    const ph = computePhysics();
+    const gSpd = ph.status === "acid" ? 0.35 : 1.0;
+    for (const b of gasBubbles) {
+      b.yFrac -= dt * b.spd * gSpd;
+      if (b.yFrac < 0.08) { b.yFrac = 0.92; b.xFrac = (b.seed * 0.84 + 0.08); }
+    }
+    for (const g of granules) {
+      if (ph.status === "washout") {
+        // High upflow drags granules straight up past the GLS settler into the effluent!
+        g.yFrac -= dt * 0.24;
+        if (g.yFrac < 0.04) g.yFrac = 0.95;
+      } else {
+        // Gentle fluidized expansion inside bottom 50%-92% blanket zone
+        const base = 0.50 + g.seedY * 0.42;
+        g.yFrac = base + Math.sin(state.time * 2.2 + g.seed * 15) * 0.03;
+      }
+    }
+  }
+
+  function rr(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function drawBadge(cx, cy, text, bg, border, fg, fs = 14) {
+    ctx.font = `900 ${fs}px Inter, system-ui, sans-serif`;
+    const tw = ctx.measureText(text).width + 26;
+    const th = fs + 14;
+    rr(cx - tw / 2, cy - th / 2, tw, th, 9);
+    ctx.fillStyle = bg; ctx.fill();
+    ctx.strokeStyle = border; ctx.lineWidth = 1.8; ctx.stroke();
+    ctx.fillStyle = fg; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(text, cx, cy + 1);
+    ctx.textBaseline = "alphabetic";
+  }
+
+  function drawSimScene(ph, topY, botY, padX, portrait) {
+    const availW = W - padX * 2;
+    const isFail = ph.status !== "optimal";
+
+    const calloutY = topY + (portrait ? 26 : 16);
+    const defaultCall = ph.status === "washout"
+      ? `UPFLOW WASHOUT (${ph.vUp} m/h > 1.5 m/h) → GRANULES ESCAPE EFFLUENT WEIR!`
+      : ph.status === "acid"
+      ? `VFA ACIDIFICATION (pH ${ph.phVal}) → METHANOGENS DIE · CH₄ CRASHES TO ${ph.ch4Pct}%!`
+      : `UASB @ ${ph.codIn.toLocaleString()} mg/L COD → ${ph.elecKwhD.toLocaleString()} kWh/d BIOGAS + 85% LESS SLUDGE!`;
+
+    drawBadge(
+      W / 2, calloutY,
+      state.callout || defaultCall,
+      isFail ? "rgba(127, 29, 29, 0.94)" : "rgba(6, 78, 59, 0.94)",
+      isFail ? "#f87171" : "#34d399",
+      isFail ? "#fecaca" : "#ecfdf5",
+      portrait ? 18 : 15
+    );
+
+    const stageTop = calloutY + (portrait ? 34 : 28);
+    const kpiH = portrait ? 162 : 88;
+    const stageBot = botY - kpiH - 14;
+    const stageH = Math.max(220, stageBot - stageTop);
+
+    // =========================================================================
+    // PORTRAIT 9:16 3-TIER VERTICAL STACK
+    // =========================================================================
+    if (portrait) {
+      const gapY = 16;
+      const z1H = stageH * 0.22;
+      const z2H = stageH * 0.50;
+      const z3H = stageH - z1H - z2H - gapY * 2;
+      const zx = padX + 6, zw = availW - 12;
+      const z1Y = stageTop, z2Y = z1Y + z1H + gapY, z3Y = z2Y + z2H + gapY;
+
+      // TIER 1: HIGH-COD FEED + 4-STEP ANAEROBIC DIGESTION
+      rr(zx, z1Y, zw, z1H, 16);
+      ctx.fillStyle = "rgba(15, 39, 66, 0.92)"; ctx.fill();
+      ctx.strokeStyle = ph.status === "acid" ? "#ef4444" : "#fbbf24"; ctx.lineWidth = 2.2; ctx.stroke();
+      ctx.textAlign = "left"; ctx.fillStyle = "#fbbf24"; ctx.font = "900 19px Inter, system-ui, sans-serif";
+      ctx.fillText("1. HIGH-COD FACTORY SEWAGE → 4-STEP METHANOGENESIS", zx + 20, z1Y + 32);
+
+      const b1W = zw * 0.46, bY = z1Y + 46, bH = z1H - 60;
+      rr(zx + 20, bY, b1W, bH, 12);
+      ctx.fillStyle = "#0b2239"; ctx.fill(); ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 1.8; ctx.stroke();
+      ctx.textAlign = "center"; ctx.fillStyle = "#fde68a"; ctx.font = "900 15px Inter, system-ui, sans-serif";
+      ctx.fillText("INDUSTRIAL FEED (1,000 m³/d)", zx + 20 + b1W / 2, bY + 26);
+      ctx.fillStyle = "#ffffff"; ctx.font = "900 26px Inter, system-ui, sans-serif";
+      ctx.fillText(`${ph.codIn.toLocaleString()} mg/L`, zx + 20 + b1W / 2, bY + bH * 0.62);
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "700 13.5px Inter, system-ui, sans-serif";
+      ctx.fillText(`Load: ${ph.codLoadKgD.toLocaleString()} kg COD/d · Zero O₂!`, zx + 20 + b1W / 2, bY + bH - 12);
+
+      const b2X = zx + 20 + b1W + 18, b2W = zx + zw - b2X - 20;
+      rr(b2X, bY, b2W, bH, 12);
+      ctx.fillStyle = ph.status === "acid" ? "rgba(127,29,29,0.5)" : "rgba(6, 78, 59, 0.42)"; ctx.fill();
+      ctx.strokeStyle = ph.status === "acid" ? "#ef4444" : "#34d399"; ctx.lineWidth = 1.8; ctx.stroke();
+      ctx.fillStyle = ph.status === "acid" ? "#fca5a5" : "#a7f3d0"; ctx.font = "900 15px Inter, system-ui, sans-serif";
+      ctx.fillText("REACTOR pH & METHANOGENS", b2X + b2W / 2, bY + 26);
+      ctx.fillStyle = ph.status === "acid" ? "#f87171" : "#34d399"; ctx.font = "900 26px Inter, system-ui, sans-serif";
+      ctx.fillText(`pH ${ph.phVal.toFixed(1)}`, b2X + b2W / 2, bY + bH * 0.62);
+      ctx.fillStyle = "#fde68a"; ctx.font = "800 13.5px Inter, system-ui, sans-serif";
+      ctx.fillText(ph.status === "acid" ? "VFA acid spike kills CH₄!" : "Target pH 6.8–7.4 · 35°C", b2X + b2W / 2, bY + bH - 12);
+
+      // TIER 2: UASB REACTOR TOWER + 3-PHASE GLS SEPARATOR CUTAWAY
+      rr(zx, z2Y, zw, z2H, 16);
+      ctx.fillStyle = isFail ? "rgba(44, 15, 26, 0.92)" : "rgba(10, 32, 54, 0.94)"; ctx.fill();
+      ctx.strokeStyle = isFail ? "#ef4444" : "#34d399"; ctx.lineWidth = 2.4; ctx.stroke();
+      ctx.textAlign = "left"; ctx.fillStyle = isFail ? "#fca5a5" : "#34d399"; ctx.font = "900 19px Inter, system-ui, sans-serif";
+      ctx.fillText(isFail ? "2. UASB REACTOR — PROCESS FAILURE!" : "2. UASB TOWER: GRANULAR BED + 3-PHASE GLS SEPARATOR", zx + 20, z2Y + 32);
+
+      const tx = zx + 24, ty = z2Y + 50, tw = zw - 48, th = z2H - 98;
+      rr(tx, ty, tw, th, 10);
+      ctx.fillStyle = "#082036"; ctx.fill(); ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.2; ctx.stroke();
+
+      // 3-Phase Gas-Liquid-Solid (GLS) Inverted Hoods at top 32% of tank
+      const glsBot = ty + th * 0.42;
+      const hoodTop = ty + 24;
+      for (let h = 0; h < 2; h++) {
+        const hx = tx + tw * (0.28 + h * 0.44);
+        ctx.fillStyle = "rgba(16, 185, 129, 0.25)";
+        ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(hx - tw * 0.17, glsBot);
+        ctx.lineTo(hx - 14, hoodTop + 18);
+        ctx.lineTo(hx + 14, hoodTop + 18);
+        ctx.lineTo(hx + tw * 0.17, glsBot);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        // Gas pipe riser
+        ctx.strokeStyle = "#34d399"; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.moveTo(hx, hoodTop + 18); ctx.lineTo(hx, ty - 6); ctx.stroke();
+      }
+      // Deflector triangle under hood gap
+      ctx.fillStyle = "#64748b";
+      ctx.beginPath(); ctx.moveTo(tx + tw * 0.5, glsBot - 16); ctx.lineTo(tx + tw * 0.42, glsBot + 22); ctx.lineTo(tx + tw * 0.58, glsBot + 22); ctx.closePath(); ctx.fill();
+
+      // Granular sludge blanket (bottom half)
+      for (const g of granules) {
+        const gx = tx + 16 + g.xFrac * (tw - 32);
+        const gy = ty + g.yFrac * (th - 16);
+        ctx.beginPath(); ctx.arc(gx, gy, g.r, 0, Math.PI * 2);
+        ctx.fillStyle = ph.status === "washout" ? "#f87171" : "#a16207"; ctx.fill();
+      }
+      // Rising CH4 biogas bubbles
+      for (const b of gasBubbles) {
+        const bx = tx + 20 + b.xFrac * (tw - 40);
+        const by = ty + 32 + b.yFrac * (th - 48);
+        ctx.beginPath(); ctx.arc(bx, by, b.r, 0, Math.PI * 2);
+        ctx.fillStyle = ph.status === "acid" ? "rgba(248,113,113,0.45)" : "rgba(52, 211, 153, 0.78)"; ctx.fill();
+      }
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#fef3c7"; ctx.font = "900 15px Inter, system-ui, sans-serif";
+      ctx.fillText("3-PHASE GLS SEPARATOR (CAPTURES CH₄ · RETURNS GRANULES)", tx + tw / 2, hoodTop + 12);
+      ctx.fillStyle = "#fde68a"; ctx.font = "900 15px Inter, system-ui, sans-serif";
+      ctx.fillText(ph.status === "washout" ? "⚠ GRANULES WASHING OUT OVER EFFLUENT WEIR!" : "DENSE 1–3 mm ANAEROBIC GRANULAR SLUDGE BED (40–60 g/L)", tx + tw / 2, ty + th - 14);
+
+      rr(tx, z2Y + z2H - 42, tw, 32, 8);
+      ctx.fillStyle = "rgba(6, 78, 59, 0.65)"; ctx.fill(); ctx.strokeStyle = "#34d399"; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.fillStyle = "#ecfdf5"; ctx.font = "900 14.5px Inter, system-ui, sans-serif";
+      ctx.fillText(`BIOGAS OUT: ${ph.biogasM3d.toLocaleString()} Nm³/d (${ph.ch4Pct}% CH₄) → ${ph.elecKwhD.toLocaleString()} kWh/d POWER!`, zx + zw / 2, z2Y + z2H - 21);
+
+      // TIER 3: ENERGY GENERATION + SLUDGE SAVINGS
+      rr(zx, z3Y, zw, z3H, 16);
+      ctx.fillStyle = "rgba(12, 31, 54, 0.94)"; ctx.fill();
+      ctx.strokeStyle = "#10b981"; ctx.lineWidth = 2.2; ctx.stroke();
+      ctx.textAlign = "left"; ctx.fillStyle = "#6ee7b7"; ctx.font = "900 19px Inter, system-ui, sans-serif";
+      ctx.fillText("3. DOUBLE WIN: CH₄ ELECTRICITY + 85% LESS WASTE SLUDGE", zx + 20, z3Y + 32);
+
+      const c1W = zw * 0.47, cY = z3Y + 46, cH = z3H - 60;
+      rr(zx + 20, cY, c1W, cH, 12);
+      ctx.fillStyle = "rgba(6, 78, 59, 0.45)"; ctx.fill(); ctx.strokeStyle = "#34d399"; ctx.lineWidth = 1.8; ctx.stroke();
+      ctx.textAlign = "center"; ctx.fillStyle = "#a7f3d0"; ctx.font = "900 15px Inter, system-ui, sans-serif";
+      ctx.fillText("ANNUAL ENERGY VALUE", zx + 20 + c1W / 2, cY + 26);
+      ctx.fillStyle = "#ffffff"; ctx.font = "900 30px Inter, system-ui, sans-serif";
+      ctx.fillText(`$${(ph.totalValUsdYr / 1000).toFixed(0)}k / yr`, zx + 20 + c1W / 2, cY + cH * 0.58);
+      ctx.fillStyle = "#fde68a"; ctx.font = "800 13.5px Inter, system-ui, sans-serif";
+      ctx.fillText(`CHP power + blower kWh avoided`, zx + 20 + c1W / 2, cY + cH - 14);
+
+      const c2X = zx + 20 + c1W + 16, c2W = zx + zw - c2X - 20;
+      rr(c2X, cY, c2W, cH, 12);
+      ctx.fillStyle = "#0b2239"; ctx.fill(); ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 1.8; ctx.stroke();
+      ctx.fillStyle = "#fde68a"; ctx.font = "900 15px Inter, system-ui, sans-serif";
+      ctx.fillText("EXCESS SLUDGE YIELD", c2X + c2W / 2, cY + 26);
+      ctx.fillStyle = "#fbbf24"; ctx.font = "900 30px Inter, system-ui, sans-serif";
+      ctx.fillText("-85% SLUDGE", c2X + c2W / 2, cY + cH * 0.58);
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "800 13.5px Inter, system-ui, sans-serif";
+      ctx.fillText(`${ph.sludgeUasbKgD} kg/d vs. ${ph.sludgeAeroKgD} aerobic!`, c2X + c2W / 2, cY + cH - 14);
+
+      // Bottom 2x2 KPI cards (strictly above portrait caption box)
+      const kpiY = stageBot + 12, cw = (availW - 12) / 2, chH = (kpiH - 10) / 2;
+      const cards = [
+        { lbl: "COD REMOVAL", val: `${ph.codRemPct}%`, sub: `Effluent ${ph.effCod} mg/L → Polish`, col: isFail ? "#f87171" : "#34d399" },
+        { lbl: "CH₄ BIOGAS OUT", val: `${ph.ch4M3d.toLocaleString()} m³/d`, sub: `${ph.ch4Pct}% CH₄ · ${ph.biogasM3d.toLocaleString()} total`, col: "#38bdf8" },
+        { lbl: "CHP ELECTRICITY", val: `${ph.elecKwhD.toLocaleString()} kWh/d`, sub: `+${ph.aeroSavedKwhD.toLocaleString()} blower kWh saved`, col: "#fbbf24" },
+        { lbl: "UPFLOW / pH", val: `${ph.vUp} m/h`, sub: `pH ${ph.phVal.toFixed(1)} · Target <1.2 m/h`, col: isFail ? "#f87171" : "#a78bfa" }
+      ];
+      cards.forEach((c, idx) => {
+        const rx = padX + (idx % 2) * (cw + 12), ry = kpiY + Math.floor(idx / 2) * (chH + 10);
+        rr(rx, ry, cw, chH, 12); ctx.fillStyle = "rgba(12, 31, 54, 0.96)"; ctx.fill();
+        ctx.strokeStyle = c.col; ctx.lineWidth = 2; ctx.stroke();
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#94a3b8"; ctx.font = "800 13px Inter, system-ui, sans-serif"; ctx.fillText(c.lbl, rx + 16, ry + 20);
+        ctx.fillStyle = c.col; ctx.font = "900 23px Inter, system-ui, sans-serif"; ctx.fillText(c.val, rx + 16, ry + 48);
+        ctx.fillStyle = "#cbd5e1"; ctx.font = "700 13px Inter, system-ui, sans-serif"; ctx.fillText(c.sub, rx + 16, ry + chH - 9);
+      });
+      return;
+    }
+
+    // =========================================================================
+    // LANDSCAPE 16:9 BROADCAST LIVING CAD LAYOUT
+    // =========================================================================
+    const col1X = padX + 8, col1W = availW * 0.24;
+    const col2X = col1X + col1W + 20, col2W = availW * 0.51;
+    const col3X = col2X + col2W + 20, col3W = (W - padX - 8) - col3X;
+
+    // ZONE 1: PRE-ACIDIFICATION / pH BUFFER + 4-STEP ANAEROBIC LADDER
+    const z1Hi = state.highlight === "inlet";
+    rr(col1X, stageTop, col1W, stageH, 14);
+    ctx.fillStyle = "rgba(15, 39, 66, 0.90)"; ctx.fill();
+    ctx.strokeStyle = z1Hi ? "#fbbf24" : "#255784"; ctx.lineWidth = z1Hi ? 2.8 : 1.6; ctx.stroke();
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fbbf24"; ctx.font = "900 14px Inter, system-ui, sans-serif";
+    ctx.fillText("1. FEED CONDITIONING & VFA", col1X + col1W / 2, stageTop + 22);
+    ctx.fillStyle = "#94a3b8"; ctx.font = "700 11.5px Inter, system-ui, sans-serif";
+    ctx.fillText(`1,000 m³/d Factory Feed · ${ph.codLoadKgD.toLocaleString()} kg COD/d`, col1X + col1W / 2, stageTop + 39);
+
+    // Top box: Pre-Acidification & NaOH Buffer Tank
+    const acX = col1X + 18, acW = col1W - 36, acY = stageTop + 56, acH = stageH * 0.34;
+    rr(acX, acY, acW, acH, 10);
+    ctx.fillStyle = ph.status === "acid" ? "rgba(127,29,29,0.52)" : "#0b2239"; ctx.fill();
+    ctx.strokeStyle = ph.status === "acid" ? "#ef4444" : "#38bdf8"; ctx.lineWidth = 1.8; ctx.stroke();
+    ctx.fillStyle = ph.status === "acid" ? "#fca5a5" : "#bae6fd"; ctx.font = "900 12.5px Inter, system-ui, sans-serif";
+    ctx.fillText("PRE-ACIDIFICATION & pH BUFFER", acX + acW / 2, acY + 24);
+    ctx.fillStyle = ph.status === "acid" ? "#f87171" : "#34d399"; ctx.font = "900 28px Inter, system-ui, sans-serif";
+    ctx.fillText(`pH ${ph.phVal.toFixed(1)}`, acX + acW / 2, acY + acH * 0.58);
+    ctx.fillStyle = "#fde68a"; ctx.font = "800 11px Inter, system-ui, sans-serif";
+    ctx.fillText(ph.status === "acid" ? "⚠ VFA Acid Crash! Methanogens stall!" : "Target pH 6.8–7.4 · Mesophilic 35°C", acX + acW / 2, acY + acH - 14);
+
+    // Bottom box: 4-Stage Anaerobic Biochemistry Pathway
+    const stY = acY + acH + 18, stH = stageTop + stageH - stY - 14;
+    rr(acX, stY, acW, stH, 10);
+    ctx.fillStyle = "#082238"; ctx.fill(); ctx.strokeStyle = "#10b981"; ctx.lineWidth = 1.8; ctx.stroke();
+    ctx.fillStyle = "#a7f3d0"; ctx.font = "900 12.5px Inter, system-ui, sans-serif";
+    ctx.fillText("4-STEP ANAEROBIC CONVERSION", acX + acW / 2, stY + 24);
+    const steps = [
+      { lbl: "1. Hydrolysis (Polymers → Sugars)", col: "#38bdf8" },
+      { lbl: "2. Acidogenesis (Sugars → VFAs)", col: "#fbbf24" },
+      { lbl: "3. Acetogenesis (VFAs → Acetate)", col: "#a78bfa" },
+      { lbl: "4. Methanogenesis → CH₄ + CO₂!", col: ph.status === "acid" ? "#ef4444" : "#34d399" }
+    ];
+    steps.forEach((st, idx) => {
+      const sy = stY + 46 + idx * ((stH - 72) / 4);
+      rr(acX + 12, sy, acW - 24, 34, 7);
+      ctx.fillStyle = "rgba(15, 39, 66, 0.85)"; ctx.fill();
+      ctx.strokeStyle = st.col; ctx.lineWidth = 1.4; ctx.stroke();
+      ctx.fillStyle = st.col; ctx.font = "800 11.5px Inter, system-ui, sans-serif";
+      ctx.fillText(st.lbl, acX + acW / 2, sy + 21);
+    });
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "700 11px Inter, system-ui, sans-serif";
+    ctx.fillText("0.35 Nm³ CH₄ per kg COD removed!", acX + acW / 2, stY + stH - 12);
+
+    // ZONE 2: UASB REACTOR TOWER CUTAWAY + 3-PHASE GLS SEPARATOR
+    const z2Hi = state.highlight === "bed" || state.highlight === "gls" || state.highlight === "biogas";
+    rr(col2X, stageTop, col2W, stageH, 14);
+    ctx.fillStyle = isFail ? "rgba(42, 16, 26, 0.90)" : "rgba(12, 33, 56, 0.92)"; ctx.fill();
+    ctx.strokeStyle = z2Hi ? "#fbbf24" : (isFail ? "#ef4444" : "#10b981");
+    ctx.lineWidth = z2Hi ? 2.6 : 1.8; ctx.stroke();
+
+    ctx.fillStyle = isFail ? "#fca5a5" : "#34d399"; ctx.font = "900 14px Inter, system-ui, sans-serif";
+    ctx.fillText("2. UASB REACTOR TOWER — GRANULAR BED & 3-PHASE GLS SEPARATOR", col2X + col2W / 2, stageTop + 22);
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "700 11.5px Inter, system-ui, sans-serif";
+    ctx.fillText("Bottom Upflow Header → 1–3 mm Dense Granular Blanket → Gas-Liquid-Solid Hoods → Clean Effluent Weir", col2X + col2W / 2, stageTop + 39);
+
+    const tx = col2X + 34, tw = col2W - 68, ty = stageTop + 62, th = stageH - 160;
+    // Bottom feed pipe entering floor header
+    ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.moveTo(col1X + col1W, ty + th - 20); ctx.lineTo(tx + 12, ty + th - 20); ctx.stroke();
+
+    // Reactor tower shell
+    rr(tx, ty, tw, th, 10);
+    ctx.fillStyle = "#082036"; ctx.fill(); ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.4; ctx.stroke();
+
+    // Bottom inlet distribution header
+    ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(tx + 16, ty + th - 16); ctx.lineTo(tx + tw - 16, ty + th - 16); ctx.stroke();
+
+    // 3-Phase GLS Inverted Gas Collector Hoods (top 38%)
+    const glsHi = state.highlight === "gls" || state.highlight === "biogas";
+    const glsBot = ty + th * 0.42;
+    const hoodTop = ty + 28;
+    // Top biogas header manifold going right -> CHP Generator
+    ctx.strokeStyle = state.highlight === "biogas" ? "#fbbf24" : "#34d399"; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(tx + tw * 0.28, ty + 8); ctx.lineTo(col3X + 16, ty + 8); ctx.stroke();
+
+    for (let h = 0; h < 2; h++) {
+      const hx = tx + tw * (0.28 + h * 0.44);
+      ctx.fillStyle = glsHi ? "rgba(251, 191, 36, 0.22)" : "rgba(16, 185, 129, 0.22)";
+      ctx.strokeStyle = glsHi ? "#fbbf24" : "#34d399"; ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(hx - tw * 0.17, glsBot);
+      ctx.lineTo(hx - 14, hoodTop + 14);
+      ctx.lineTo(hx + 14, hoodTop + 14);
+      ctx.lineTo(hx + tw * 0.17, glsBot);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      // Gas riser into manifold
+      ctx.strokeStyle = "#34d399"; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(hx, hoodTop + 14); ctx.lineTo(hx, ty + 8); ctx.stroke();
+    }
+    // Center gas deflector baffle forcing bubbles into hoods (not settling zone!)
+    ctx.fillStyle = "#64748b";
+    ctx.beginPath(); ctx.moveTo(tx + tw * 0.5, glsBot - 16); ctx.lineTo(tx + tw * 0.42, glsBot + 24); ctx.lineTo(tx + tw * 0.58, glsBot + 24); ctx.closePath(); ctx.fill();
+
+    // Dense 1-3 mm anaerobic sludge granules
+    for (const g of granules) {
+      const gx = tx + 18 + g.xFrac * (tw - 36);
+      const gy = ty + g.yFrac * (th - 24);
+      ctx.beginPath(); ctx.arc(gx, gy, g.r, 0, Math.PI * 2);
+      ctx.fillStyle = ph.status === "washout" ? "#f87171" : "#a16207"; ctx.fill();
+    }
+    // Rising CH4 gas bubbles
+    for (const b of gasBubbles) {
+      const bx = tx + 22 + b.xFrac * (tw - 44);
+      const by = ty + 36 + b.yFrac * (th - 54);
+      ctx.beginPath(); ctx.arc(bx, by, b.r, 0, Math.PI * 2);
+      ctx.fillStyle = ph.status === "acid" ? "rgba(248,113,113,0.45)" : "rgba(52, 211, 153, 0.78)"; ctx.fill();
+    }
+
+    ctx.fillStyle = "#fef3c7"; ctx.font = "900 12px Inter, system-ui, sans-serif";
+    ctx.fillText("3-PHASE GLS SEPARATOR (GAS → HOOD · GRANULES → SINK BACK · WATER → WEIR)", tx + tw / 2, ty + 24);
+    ctx.fillStyle = ph.status === "washout" ? "#fca5a5" : "#fde68a"; ctx.font = "900 12px Inter, system-ui, sans-serif";
+    ctx.fillText(ph.status === "washout" ? `⚠ UPFLOW ${ph.vUp} m/h > 1.5 m/h: GRANULES WASHING OUT!` : `FLUIDIZED 1–3 mm GRANULAR SLUDGE BED (40–60 g/L · UPFLOW ${ph.vUp} m/h)`, tx + tw / 2, ty + th - 26);
+
+    // Bottom Post-Polishing Reality Banner inside Zone 2
+    const panY = ty + th + 14, panH = stageTop + stageH - panY - 12;
+    rr(col2X + 18, panY, col2W - 36, panH, 10);
+    ctx.fillStyle = isFail ? "rgba(127, 29, 29, 0.62)" : "rgba(14, 74, 110, 0.45)"; ctx.fill();
+    ctx.strokeStyle = isFail ? "#ef4444" : "#38bdf8"; ctx.lineWidth = 1.8; ctx.stroke();
+    ctx.fillStyle = isFail ? "#fecaca" : "#bae6fd"; ctx.font = "900 12.5px Inter, system-ui, sans-serif";
+    ctx.fillText(`⚠ IMPORTANT DESIGN RULE: UASB IS A ROUGHING WORKHORSE (80–85% COD) — ALWAYS FOLLOW WITH AEROBIC POLISH!`, col2X + col2W / 2, panY + 26);
+    ctx.fillStyle = "#f8fafc"; ctx.font = "700 11.5px Inter, system-ui, sans-serif";
+    ctx.fillText(`Effluent leaves at ~${ph.effCod} mg/L COD + NH₄-N (anaerobic does NOT nitrify!) → Tiny aerobic MBBR/CAS finishes to Class A!`, col2X + col2W / 2, panY + 52);
+
+    // ZONE 3: BIOGAS CHP ELECTRICITY & 85% SLUDGE REDUCTION
+    rr(col3X, stageTop, col3W, stageH, 14);
+    ctx.fillStyle = isFail ? "rgba(45, 18, 28, 0.90)" : "rgba(10, 38, 52, 0.92)"; ctx.fill();
+    ctx.strokeStyle = isFail ? "#ef4444" : "#10b981"; ctx.lineWidth = 2.0; ctx.stroke();
+
+    ctx.fillStyle = isFail ? "#fca5a5" : "#6ee7b7"; ctx.font = "900 14px Inter, system-ui, sans-serif";
+    ctx.fillText("3. BIOGAS POWER & SLUDGE CUT", col3X + col3W / 2, stageTop + 22);
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "700 11.5px Inter, system-ui, sans-serif";
+    ctx.fillText("Net Energy Producer vs. Aerobic", col3X + col3W / 2, stageTop + 39);
+
+    // Top Box: Biogas CHP Electricity Output
+    const vbX = col3X + 16, vbW = col3W - 32, vbY = stageTop + 56, vbH = stageH * 0.46;
+    rr(vbX, vbY, vbW, vbH, 10);
+    ctx.fillStyle = "#0b2239"; ctx.fill(); ctx.strokeStyle = "#34d399"; ctx.lineWidth = 1.6; ctx.stroke();
+    ctx.fillStyle = "#a7f3d0"; ctx.font = "900 11.5px Inter, system-ui, sans-serif";
+    ctx.fillText("CHP BIOGAS GENERATOR OUTPUT", vbX + vbW / 2, vbY + 22);
+    ctx.fillStyle = isFail ? "#f87171" : "#34d399"; ctx.font = "900 28px Inter, system-ui, sans-serif";
+    ctx.fillText(`${ph.elecKwhD.toLocaleString()} kWh/d`, vbX + vbW / 2, vbY + vbH * 0.46);
+    ctx.fillStyle = "#38bdf8"; ctx.font = "800 12.5px Inter, system-ui, sans-serif";
+    ctx.fillText(`+ ${ph.aeroSavedKwhD.toLocaleString()} kWh/d blower saved`, vbX + vbW / 2, vbY + vbH * 0.66);
+    ctx.fillStyle = "#fde68a"; ctx.font = "800 11.5px Inter, system-ui, sans-serif";
+    ctx.fillText(`CH₄: ${ph.ch4M3d.toLocaleString()} Nm³/d (${ph.ch4Pct}%)`, vbX + vbW / 2, vbY + vbH - 16);
+
+    // Bottom Box: Annual Value & Sludge Reduction
+    const ecY = vbY + vbH + 14, ecH = stageTop + stageH - ecY - 12;
+    rr(vbX, ecY, vbW, ecH, 10);
+    ctx.fillStyle = isFail ? "rgba(127, 29, 29, 0.35)" : "rgba(6, 78, 59, 0.38)"; ctx.fill();
+    ctx.strokeStyle = isFail ? "#f87171" : "#fbbf24"; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = "#fde68a"; ctx.font = "900 12px Inter, system-ui, sans-serif";
+    ctx.fillText("COMBINED ANNUAL ENERGY SWING", vbX + vbW / 2, ecY + 24);
+    ctx.fillStyle = "#ffffff"; ctx.font = "900 26px Inter, system-ui, sans-serif";
+    ctx.fillText(`$${(ph.totalValUsdYr / 1000).toFixed(0)}k / yr`, vbX + vbW / 2, ecY + ecH * 0.50);
+    ctx.fillStyle = "#a7f3d0"; ctx.font = "800 11.5px Inter, system-ui, sans-serif";
+    ctx.fillText(`Sludge: ${ph.sludgeUasbKgD} vs. ${ph.sludgeAeroKgD} kg/d (-85%!)`, vbX + vbW / 2, ecY + ecH - 16);
+
+    // Bottom 4 KPI cards
+    const kpiY = stageBot + 10, gap = 10, cw = (availW - gap * 3) / 4;
+    const cards = [
+      { lbl: "COD REMOVAL", val: `${ph.codRemPct}%`, sub: `${ph.codIn.toLocaleString()} → ${ph.effCod} mg/L`, col: isFail ? "#f87171" : "#34d399" },
+      { lbl: "METHANE GAS OUT", val: `${ph.ch4M3d.toLocaleString()} Nm³/d`, sub: `${ph.ch4Pct}% CH₄ · ${ph.biogasM3d.toLocaleString()} biogas`, col: "#38bdf8" },
+      { lbl: "NET POWER SWING", val: `+${(ph.elecKwhD + ph.aeroSavedKwhD).toLocaleString()} kWh/d`, sub: `${ph.elecKwhD.toLocaleString()} CHP + ${ph.aeroSavedKwhD.toLocaleString()} saved`, col: "#fbbf24" },
+      { lbl: "UPFLOW / pH", val: `${ph.vUp} m/h · pH ${ph.phVal.toFixed(1)}`, sub: ph.status === "optimal" ? "Healthy granular bed" : "Washout / VFA crash!", col: isFail ? "#f87171" : "#a78bfa" }
+    ];
+    cards.forEach((c, idx) => {
+      const rx = padX + idx * (cw + gap);
+      rr(rx, kpiY, cw, kpiH, 10); ctx.fillStyle = "rgba(12, 31, 54, 0.94)"; ctx.fill();
+      ctx.strokeStyle = c.col; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#94a3b8"; ctx.font = "800 11px Inter, system-ui, sans-serif"; ctx.fillText(c.lbl, rx + 14, kpiY + 20);
+      ctx.fillStyle = c.col; ctx.font = "900 20px Inter, system-ui, sans-serif"; ctx.fillText(c.val, rx + 14, kpiY + 49);
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "700 11.5px Inter, system-ui, sans-serif"; ctx.fillText(c.sub, rx + 14, kpiY + kpiH - 11);
+    });
+  }
+
+  // SCENE 2: AEROBIC ENERGY TAX vs UASB ENERGY PROFIT CURVE (COD 500 -> 12,000 mg/L)
+  function drawEnergyBalanceScene(ph, topY, botY, padX, portrait) {
+    const availW = W - padX * 2, availH = botY - topY;
+    const bx = padX + 10, by = topY + 14, bw = availW - 20, bh = availH - 28;
+    rr(bx, by, bw, bh, 16);
+    ctx.fillStyle = "rgba(11, 29, 50, 0.94)"; ctx.fill();
+    ctx.strokeStyle = "#2b5b88"; ctx.lineWidth = 1.8; ctx.stroke();
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#38bdf8"; ctx.font = `900 ${portrait ? 20 : 23}px Inter, system-ui, sans-serif`;
+    ctx.fillText("AEROBIC BLOWER TAX vs. UASB BIOGAS PROFIT (1,000 m³/d PLANT)", bx + bw / 2, by + 36);
+    ctx.fillStyle = "#fbbf24"; ctx.font = `800 ${portrait ? 14 : 16}px Inter, system-ui, sans-serif`;
+    ctx.fillText("Above ~1,500–2,000 mg/L COD, aerobic aeration burns cash while UASB flips wastewater into a power plant!", bx + bw / 2, by + 62);
+
+    const px = bx + 92, py = by + 98, pw = bw - 140, phH = bh - (portrait ? 220 : 168);
+    const xC = (c) => px + (c / 14000) * pw;
+    const yK = (k) => py + phH / 2 - (k / 14000) * (phH / 2);
+
+    // Zero energy line in middle
+    const zeroY = yK(0);
+    ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2; ctx.setLineDash([6, 4]);
+    ctx.beginPath(); ctx.moveTo(px, zeroY); ctx.lineTo(px + pw, zeroY); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Shaded profit (top) vs cost (bottom)
+    ctx.fillStyle = "rgba(16, 185, 129, 0.12)"; ctx.fillRect(px, py, pw, zeroY - py);
+    ctx.fillStyle = "rgba(239, 68, 68, 0.10)"; ctx.fillRect(px, zeroY, pw, phH / 2);
+    ctx.textAlign = "left"; ctx.fillStyle = "#6ee7b7"; ctx.font = "900 13px Inter, system-ui, sans-serif";
+    ctx.fillText("▲ NET ELECTRICITY PRODUCED (+kWh/d)", px + 14, py + 24);
+    ctx.fillStyle = "#fca5a5";
+    ctx.fillText("▼ AEROBIC BLOWER ELECTRICITY BURNED (-kWh/d)", px + 14, py + phH - 14);
+
+    for (const k of [-12000, -6000, 0, 6000, 12000]) {
+      const yy = yK(k);
+      ctx.fillStyle = "#94a3b8"; ctx.font = "800 12.5px Inter, system-ui, sans-serif"; ctx.textAlign = "right";
+      ctx.fillText(`${k > 0 ? "+" : ""}${(k / 1000).toFixed(0)}k kWh`, px - 10, yy + 4);
+    }
+    ctx.textAlign = "center";
+    for (const c of [0, 2000, 4000, 6000, 8000, 10000, 12000, 14000]) {
+      ctx.fillStyle = c === 6000 ? "#34d399" : "#cbd5e1"; ctx.font = "800 12.5px Inter, system-ui, sans-serif";
+      ctx.fillText(`${c / 1000}k`, xC(c), py + phH + 22);
+    }
+
+    // Green line: UASB CHP electricity produced (~0.84 * 0.32 * 3.6 = +0.97 kWh/kg COD)
+    ctx.strokeStyle = "#34d399"; ctx.lineWidth = 4.5;
+    ctx.beginPath(); ctx.moveTo(xC(0), zeroY); ctx.lineTo(xC(14000), yK(14000 * 0.97)); ctx.stroke();
+    drawBadge(xC(9500), yK(10600), "UASB Biogas CHP: +1.0 kWh / kg COD", "rgba(6,78,59,0.95)", "#34d399", "#a7f3d0", portrait ? 11.5 : 12.5);
+
+    // Red line: Direct Aerobic Blower tax (-1.0 kWh/kg COD)
+    ctx.strokeStyle = "#f87171"; ctx.lineWidth = 4.5;
+    ctx.beginPath(); ctx.moveTo(xC(0), zeroY); ctx.lineTo(xC(14000), yK(-14000 * 0.95)); ctx.stroke();
+    drawBadge(xC(9500), yK(-10600), "Direct Aerobic Blowers: -1.0 kWh / kg COD", "rgba(69,10,10,0.95)", "#f87171", "#fecaca", portrait ? 11.5 : 12.5);
+
+    // Active dot on UASB line
+    const cx = xC(ph.codIn), cy = yK(ph.elecKwhD);
+    ctx.beginPath(); ctx.arc(cx, cy, 10, 0, Math.PI * 2);
+    ctx.fillStyle = "#34d399"; ctx.fill(); ctx.strokeStyle = "#fef08a"; ctx.lineWidth = 3; ctx.stroke();
+  }
+
+  // SCENE 3: HIGH-STRENGTH INDUSTRIAL ANAEROBIC DECISION MATRIX
+  function drawMatrixScene(topY, botY, padX, portrait) {
+    const availW = W - padX * 2, availH = botY - topY;
+    const bx = padX + 10, by = topY + 12, bw = availW - 20, bh = availH - 24;
+    rr(bx, by, bw, bh, 16);
+    ctx.fillStyle = "rgba(11, 29, 50, 0.94)"; ctx.fill();
+    ctx.strokeStyle = "#2b5b88"; ctx.lineWidth = 1.8; ctx.stroke();
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#38bdf8"; ctx.font = `900 ${portrait ? 19 : 23}px Inter, system-ui, sans-serif`;
+    ctx.fillText("HIGH-STRENGTH WASTEWATER DECISION MATRIX (AEROBIC vs. UASB vs. IC)", bx + bw / 2, by + 36);
+    ctx.fillStyle = "#94a3b8"; ctx.font = `700 ${portrait ? 13 : 15}px Inter, system-ui, sans-serif`;
+    ctx.fillText("Match reactor type to influent COD, suspended solids/FOG, and tower footprint", bx + bw / 2, by + 60);
+
+    const headers = ["REACTOR TYPE", "IDEAL COD", "OLR LOAD", "ENERGY / SLUDGE", "KEY LIMITATION"];
+    const rows = [
+      { id: "m1", vals: ["1. Direct Aerobic (CAS)", "< 1,500 mg/L", "0.5–1.5 kg/m³·d", "Burns 1 kWh · High WAS", "Bankrupt on >3k COD!"], col: "#fbbf24" },
+      { id: "m2", vals: ["2. UASB + Aerobic Polish", "2,000–15,000", "5–12 kg/m³·d", "+CH₄ Power · -85% sludge", "Low TSS/FOG (<300) · Needs polish"], col: "#34d399" },
+      { id: "m3", vals: ["3. IC / EGSB High-Rate", "4,000–25,000", "15–30 kg/m³·d", "Ultra-tall 20m tower", "Higher capex · Sensitive to FOG"], col: "#38bdf8" }
+    ];
+    const colFrac = [0.23, 0.16, 0.16, 0.21, 0.24];
+    const tx = bx + 20, tw = bw - 40, ty = by + 84, rh = (bh - 128) / 4;
+
+    rr(tx, ty, tw, rh * 0.72, 8); ctx.fillStyle = "#163b60"; ctx.fill();
+    let cx = tx;
+    headers.forEach((h, i) => {
+      const cw = tw * colFrac[i];
+      ctx.fillStyle = "#e0f2fe"; ctx.font = `900 ${portrait ? 11 : 14}px Inter, system-ui, sans-serif`;
+      ctx.textAlign = i === 0 ? "left" : "center";
+      ctx.fillText(h, i === 0 ? cx + 14 : cx + cw / 2, ty + rh * 0.40);
+      cx += cw;
+    });
+
+    rows.forEach((r, ri) => {
+      const ry = ty + rh * 0.85 + ri * rh;
+      const hi = state.highlight === r.id;
+      rr(tx, ry, tw, rh * 0.82, 10);
+      ctx.fillStyle = hi ? "rgba(14, 74, 110, 0.88)" : "rgba(9, 24, 42, 0.84)"; ctx.fill();
+      ctx.strokeStyle = hi ? "#fbbf24" : r.col; ctx.lineWidth = hi ? 3.0 : 1.5; ctx.stroke();
+
+      let rx = tx;
+      r.vals.forEach((v, ci) => {
+        const cw = tw * colFrac[ci];
+        ctx.fillStyle = ci === 0 ? r.col : "#f8fafc";
+        ctx.font = `${ci === 0 ? 900 : 800} ${portrait ? 11.5 : 15}px Inter, system-ui, sans-serif`;
+        ctx.textAlign = ci === 0 ? "left" : "center";
+        ctx.fillText(v, ci === 0 ? rx + 14 : rx + cw / 2, ry + rh * 0.45);
+        rx += cw;
+      });
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+    bgGrad.addColorStop(0, "#081729"); bgGrad.addColorStop(1, "#0b223a");
+    ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, W, H);
+
+    const portrait = W < H * 0.92;
+    const padX = portrait ? 14 : 26;
+    const topY = CAPTURE ? (portrait ? 148 : 74) : 12;
+    const botY = CAPTURE ? (portrait ? H - 315 : H - 148) : H - 10;
+
+    const ph = computePhysics();
+    if (state.scene === "energy_balance") drawEnergyBalanceScene(ph, topY, botY, padX, portrait);
+    else if (state.scene === "anaerobic_matrix") drawMatrixScene(topY, botY, padX, portrait);
+    else drawSimScene(ph, topY, botY, padX, portrait);
+  }
+
+  function updateHUD() {
+    const ph = computePhysics();
+    if (codVal) codVal.textContent = `${ph.codIn.toLocaleString()} mg/L`;
+    if (velVal) velVal.textContent = `${ph.vUp} m/h`;
+    if (!capSub || !capMain) return;
+    if (ph.status === "washout") {
+      capSub.textContent = `UPFLOW WASHOUT (${ph.vUp} m/h > 1.5 m/h) · GRANULAR BED ESCAPES WEIR!`;
+      capMain.textContent = `Pushing hydraulic upflow past 1.5 m/h drags priceless 1–3 mm anaerobic granules straight past the GLS separator and destroys COD removal (${ph.codRemPct}%)!`;
+    } else if (ph.status === "acid") {
+      capSub.textContent = `VFA ACIDIFICATION CRASH (pH ${ph.phVal.toFixed(1)}) · METHANOGENS POISONED!`;
+      capMain.textContent = `Fast acid-forming bacteria outpace slow methanogens during COD shocks — without alkalinity/pH buffer, pH crashes below 6.5 and methane production collapses to ${ph.ch4Pct}%!`;
+    } else {
+      capSub.textContent = `UASB @ ${ph.codIn.toLocaleString()} mg/L COD · ${ph.elecKwhD.toLocaleString()} kWh/d CHP POWER + 85% LESS SLUDGE!`;
+      capMain.textContent = `Anaerobic granules remove ${ph.codRemPct}% COD with zero blower air — producing ${ph.ch4M3d.toLocaleString()} Nm³/d methane worth $${(ph.totalValUsdYr/1000).toFixed(0)}k/yr before a compact aerobic polish!`;
+    }
+  }
+
+  function applyStateObj(cfg) {
+    if (!cfg) return;
+    if (cfg.scene) state.scene = cfg.scene;
+    if (cfg.mode) {
+      state.mode = cfg.mode;
+      document.querySelectorAll(".btn[data-mode]").forEach(b => b.classList.toggle("active", b.dataset.mode === cfg.mode));
+      if (cfg.mode === "optimal_uasb" && cfg.codIn == null && cfg.upflow == null) {
+        state.targetCod = 6000; state.targetUpflow = 0.8;
+        if (cfg.instant) { state.codIn = 6000; state.upflow = 0.8; }
+      } else if (cfg.mode === "washout_fail" && cfg.upflow == null) {
+        state.targetUpflow = 2.2; if (cfg.instant) state.upflow = 2.2;
+      } else if (cfg.mode === "acid_crash_fail" && cfg.codIn == null) {
+        state.targetCod = 9000; state.targetUpflow = 0.9;
+        if (cfg.instant) { state.codIn = 9000; state.upflow = 0.9; }
+      } else if (cfg.mode === "high_cod_brewery" && cfg.codIn == null) {
+        state.targetCod = 12000; state.targetUpflow = 0.9;
+        if (cfg.instant) { state.codIn = 12000; state.upflow = 0.9; }
+      }
+      if (codSlider) codSlider.value = String(state.targetCod);
+      if (velSlider) velSlider.value = String(state.targetUpflow);
+    }
+    if (typeof cfg.codIn === "number") {
+      state.targetCod = cfg.codIn;
+      if (cfg.instant) state.codIn = cfg.codIn;
+      if (codSlider) codSlider.value = String(cfg.codIn);
+    }
+    if (typeof cfg.upflow === "number") {
+      state.targetUpflow = cfg.upflow;
+      if (cfg.instant) state.upflow = cfg.upflow;
+      if (velSlider) velSlider.value = String(cfg.upflow);
+    }
+    if ("highlight" in cfg) state.highlight = cfg.highlight;
+    if ("callout" in cfg) state.callout = cfg.callout;
+    if (cfg.pill && capPill) capPill.textContent = cfg.pill;
+    if (cfg.sub && capSub) capSub.textContent = cfg.sub;
+    if (cfg.caption && capMain) capMain.textContent = cfg.caption;
+    if (cfg.params) applyStateObj(cfg.params);
+    if (!cfg.caption && !CAPTURE) updateHUD();
+  }
+
+  codSlider.addEventListener("input", () => applyStateObj({ codIn: parseFloat(codSlider.value) }));
+  velSlider.addEventListener("input", () => applyStateObj({ upflow: parseFloat(velSlider.value) }));
+  document.querySelectorAll(".btn[data-mode]").forEach(btn => btn.addEventListener("click", () => applyStateObj({ mode: btn.dataset.mode })));
+
+  window.__SIM__ = {
+    resize() { resize(); draw(); },
+    setTargetParams(p) { applyStateObj(p); },
+    applyCue(c) { applyStateObj(c); },
+    setProgress(pct) { if (progFill) progFill.style.width = `${Math.max(0, Math.min(100, Number(pct) || 0)).toFixed(2)}%`; },
+    setChapter(p, s, t) { applyStateObj({ pill: p, sub: s, caption: t }); },
+    warmup(n, dt = 1 / 60) { for (let i = 0; i < n; i++) step(dt); draw(); },
+    step(dt = 1 / 60) { step(dt); draw(); return { tick: state.tick, elecKwhD: computePhysics().elecKwhD }; }
+  };
+
+  updateHUD();
+  draw();
+  if (!CAPTURE) {
+    let last = performance.now();
+    (function loop(now) {
+      const dt = Math.min(0.05, Math.max(0.005, (now - last) / 1000));
+      last = now; step(dt); draw(); requestAnimationFrame(loop);
+    })(last);
+  }
+})();
+</script>
+<script>
+  if (!/[?&]capture=1\b/.test(location.search) && location.protocol.startsWith("http")) {
+    const s = document.createElement("script");
+    s.async = true;
+    s.setAttribute("data-goatcounter", "https://watertech.goatcounter.com/count");
+    s.src = "https://gc.zgo.at/count.js";
+    document.head.appendChild(s);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,284 @@
+{
+  "sim_file": "simulations/uasb_biogas_lab.html",
+  "title": "EP #12 — UASB Anaerobic Biogas Reactor: How Wastewater Plants Turn High-COD Factory Sewage Into Electricity (3-Phase Separator)",
+  "modes": {
+    "full_episode": {
+      "label": "EP #12 Season 2 (~9.2 min · 8 Chapters · UASB Biogas & 3-Phase GLS Separator CAD · Kokoro-82M)",
+      "warmup_frames": 60,
+      "chapters": [
+        {
+          "id": "ch1_hook_power_plant",
+          "pill": "CHAPTER 1 · UASB BIOGAS REACTOR",
+          "sub": "CHAPTER 1 · HOW FACTORY WASTEWATER TURNS INTO 5,800 kWh/d OF ELECTRICITY",
+          "caption": "Instead of burning 1 kWh per kg COD in aerobic blowers, UASB granules convert 6,000 mg/L factory sewage into methane power & 85% less waste sludge!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "optimal_uasb",
+            "codIn": 6000,
+            "upflow": 0.8,
+            "instant": true,
+            "highlight": "gls",
+            "callout": "UASB @ 6,000 mg/L COD → 5,806 kWh/d BIOGAS + 85% LESS SLUDGE!"
+          },
+          "cues": [
+            {
+              "at": 0.44,
+              "highlight": "bed",
+              "callout": "ZERO AERATION BLOWERS! 1–3 mm ANAEROBIC GRANULES THRIVE WITHOUT OXYGEN!"
+            },
+            {
+              "at": 0.78,
+              "highlight": "biogas",
+              "callout": "COMBINED VALUE: +$435k/YR IN CHP ELECTRICITY + AVOIDED BLOWER POWER!"
+            }
+          ],
+          "narration": "Imagine a brewery, starch mill, or paper factory discharging one thousand cubic meters of high-strength wastewater every day at six thousand milligrams per liter of COD—twenty times stronger than household sewage. If you try to treat that factory effluent directly in a conventional aerobic activated sludge tank, your aeration blowers will burn over five thousand kilowatt-hours of electricity every single day—and generate nearly two and a half tons of wet excess sludge daily! Now look at the reactor tower in the center of your screen. An Upflow Anaerobic Sludge Blanket—UASB—flips that energy nightmare completely upside down. With ZERO aeration blowers, zero mechanical mixers, and eighty-five percent less waste sludge, dense one-to-three millimeter anaerobic bacterial granules digest eighty-four percent of that COD directly into methane-rich biogas—generating nearly six thousand kilowatt-hours of clean electricity every single day! Today, we will break down the aerobic versus anaerobic energy crossover curve, dive inside the genius three-phase Gas-Liquid-Solid separator, expose the two fatal operator crashes—Upflow Granule Washout and VFA Acidification—and explain why every UASB STILL needs a compact aerobic polishing stage downstream."
+        },
+        {
+          "id": "ch2_energy_crossover",
+          "pill": "CHAPTER 2 · AEROBIC TAX vs. BIOGAS PROFIT",
+          "sub": "CHAPTER 2 · ABOVE ~2,000 mg/L COD, ANAEROBIC FLIPS WASTEWATER INTO A POWER PLANT",
+          "caption": "Direct aerobic blowers burn ~1 kWh per kg COD removed; UASB converts each kg COD into ~0.32 Nm³ CH₄ (~+1.0 kWh electric) with zero blower air!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "energy_balance",
+            "mode": "optimal_uasb",
+            "codIn": 2000,
+            "upflow": 0.8,
+            "instant": true,
+            "highlight": null,
+            "callout": null
+          },
+          "cues": [
+            { "at": 0.40, "codIn": 6000 },
+            { "at": 0.75, "codIn": 12000 }
+          ],
+          "narration": "Switch to the energy balance chart to see why industrial engineers draw a bright red line around one thousand five hundred to two thousand milligrams per liter of COD. Below one thousand milligrams—like normal municipal sewage—organic energy is too dilute to heat a reactor and capture useful methane, so aerobic treatment wins. Now drag influent COD up to six thousand—or twelve thousand for a brewery! Follow the downward red line: aerobic bacteria require roughly one kilowatt-hour of blower electricity for every single kilogram of COD removed, turning high-strength sewage into a massive electric bill AND converting almost half of all COD into new bacterial sludge you have to dewater and haul away! Now follow the rising green UASB curve: anaerobic microbes route over eighty percent of the organic chemical energy directly into methane gas—zero point three five normal cubic meters of pure methane per kilogram of COD destroyed—while turning only five to eight percent into new sludge! Run that biogas through a combined heat and power engine, and the factory swings from burning five thousand kilowatt-hours a day to generating nearly six thousand kilowatt-hours of renewable power!"
+        },
+        {
+          "id": "ch3_four_step_granules",
+          "pill": "CHAPTER 3 · 4-STEP GRANULE BIOLOGY",
+          "sub": "CHAPTER 3 · WHY 1–3 mm ANAEROBIC GRANULES ARE SELF-IMMOBILIZED MICRO-FACTORIES",
+          "caption": "Four cooperative anaerobic groups pack inside dense 1–3 mm granules (40–60 g/L) — settling at 30–60 m/h so biomass stays inside without plastic media!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "optimal_uasb",
+            "codIn": 6000,
+            "upflow": 0.8,
+            "instant": true,
+            "highlight": "bed",
+            "callout": "1–3 mm GRANULES = SYNTROPHIC MICRO-ECOSYSTEMS SETTLING AT 30–60 m/h!"
+          },
+          "cues": [
+            {
+              "at": 0.48,
+              "highlight": "inlet",
+              "callout": "HYDROLYSIS → ACIDOGENESIS → ACETOGENESIS → METHANOGENESIS (CH₄ + CO₂)!"
+            }
+          ],
+          "narration": "Look at Panel One and the dense brown bed at the bottom of the UASB tower. How does a UASB pack forty to sixty grams per liter of active biomass—fifteen times denser than an aerobic aerotank—without buying a single ton of plastic MBBR carriers? The secret is granular sludge! Under gentle steady upflow velocity, anaerobic microbes naturally self-assemble into dense, caviar-like one-to-three millimeter spheres that settle at thirty to sixty meters per hour! Inside each tiny granule, a four-step biochemical assembly line runs in microscopic harmony. Outer layers carry out Hydrolysis and Acidogenesis, breaking complex starches and sugars into Volatile Fatty Acids, or VFAs. Middle layers perform Acetogenesis, converting those acids into acetate and hydrogen. And deep in the strictly oxygen-free core, slow-growing Methanogenic Archaea convert acetate and hydrogen straight into rising bubbles of seventy-two percent methane biogas! Even the rising biogas bubbles themselves act as free natural mixers, gently fluidizing the sludge bed with zero electric stirrers."
+        },
+        {
+          "id": "ch4_three_phase_gls",
+          "pill": "CHAPTER 4 · THE 3-PHASE GLS SEPARATOR",
+          "sub": "CHAPTER 4 · GAS-LIQUID-SOLID HOODS: THE GENIUS HEART OF EVERY UASB TOWER",
+          "caption": "Inverted gas hoods capture CH₄, sloped gas deflectors shield the top settling zone, and degassed granules sink cleanly back into the active bed!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "optimal_uasb",
+            "codIn": 6000,
+            "upflow": 0.8,
+            "instant": true,
+            "highlight": "gls",
+            "callout": "3-PHASE GLS SEPARATOR: GAS UP → CLEAN WATER OVER WEIR → GRANULES SINK BACK!"
+          },
+          "cues": [
+            {
+              "at": 0.50,
+              "highlight": "biogas",
+              "callout": "OVERLAPPING DEFLECTOR BLOCKS RISING GAS FROM TURNING SETTLER TURBULENT!"
+            }
+          ],
+          "narration": "Now zoom into the top third of the UASB tower—this inverted triangular steel structure is the famous Three-Phase Gas-Liquid-Solid, or GLS, Separator invented by Professor Gatze Lettinga in the Netherlands. Why is it so brilliant? As methane bubbles rise rapidly out of the granular blanket, many sticky granules ride the bubbles straight upward like tiny hot-air balloons. Without a separator, your priceless anaerobic biomass would wash straight out the top weir in days! Watch how the GLS geometry solves all three phases simultaneously with zero moving parts. First, overlapping triangular gas deflectors sit beneath the gaps between inverted gas collector hoods, forcing rising methane bubbles sideways underneath the hoods so they never enter the calm settling zone above! Second, trapped biogas collects inside the hood domes and flows cleanly out to the desulfurizer and CHP generator. Third, the instant a buoyant granule hits the hood underside and sheds its attached gas bubble, it loses lift and slides cleanly back down the steep fifty-degree sloped walls right into the active blanket, while clear degassed liquid rises smoothly over the top V-notch effluent weirs."
+        },
+        {
+          "id": "ch5_washout_and_acid_crash",
+          "pill": "CHAPTER 5 · TWO FATAL UASB CRASHES",
+          "sub": "CHAPTER 5 · FAILURE #1: UPFLOW WASHOUT (>1.5 m/h) · FAILURE #2: VFA ACID CRASH (pH <6.5)",
+          "caption": "Push upflow past 1.5 m/h and granules wash over the weir; let VFA acids outpace slow methanogens without buffer and pH crashes to 5.7, killing CH₄!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "washout_fail",
+            "codIn": 6000,
+            "upflow": 2.2,
+            "instant": true,
+            "highlight": "bed",
+            "callout": "FAILURE #1: UPFLOW 2.2 m/h DRAGS GRANULES RIGHT OVER THE EFFLUENT WEIR!"
+          },
+          "cues": [
+            {
+              "at": 0.52,
+              "mode": "acid_crash_fail",
+              "codIn": 9000,
+              "upflow": 0.9,
+              "highlight": "inlet",
+              "callout": "FAILURE #2: VFA ACIDIFICATION (pH 5.7) POISONS SLOW METHANOGENS!"
+            }
+          ],
+          "narration": "Because anaerobic methanogens grow ten times slower than aerobic bacteria, two operational mistakes can take a UASB offline for months. Watch Failure Mode One: Upflow Granule Washout. Conventional UASB towers are designed around zero point five to one point zero meters per hour of upflow velocity. Crank feed flow during a factory clean-in-place surge up to two point two meters per hour, and upward drag overwhelms the settling zone—flushing black granular biomass straight out the effluent weir! Remember: buying seed granular sludge to re-inoculate a large industrial UASB costs tens of thousands of dollars! Now watch Failure Mode Two: VFA Acidification, also called souring the digester. During a sudden nine-thousand milligram COD sugar spike, fast-growing acid-forming bacteria multiply in hours and dump massive waves of Volatile Fatty Acids into the reactor. Slow-growing methanogens cannot eat those acids fast enough! Without bicarbonate alkalinity dosing in the pre-acidification buffer tank, reactor pH crashes below six point five down to five point seven—poisoning methanogens completely, collapsing methane percentage from seventy-two down to thirty-four percent, and sending pungent sour-vinegar effluent downstream."
+        },
+        {
+          "id": "ch6_aerobic_polish_truth",
+          "pill": "CHAPTER 6 · WHY AEROBIC POLISH IS MANDATORY",
+          "sub": "CHAPTER 6 · UASB REMOVES 80–85% COD — IT DOES NOT NITRIFY AMMONIA OR HIT CLASS A!",
+          "caption": "UASB effluent still exits at ~800–1,000 mg/L COD + full NH₄-N — pair UASB roughing with a compact aerobic MBBR/CAS polisher to cut total OPEX 75%!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "optimal_uasb",
+            "codIn": 6000,
+            "upflow": 0.8,
+            "instant": true,
+            "highlight": "gls",
+            "callout": "WINNING TRAIN: DAF (CUT FOG) → UASB (CUT 85% COD) → TINY AEROBIC POLISH!"
+          },
+          "cues": [
+            {
+              "at": 0.48,
+              "mode": "high_cod_brewery",
+              "codIn": 12000,
+              "upflow": 0.9,
+              "highlight": "biogas",
+              "callout": "AT 12,000 COD BREWERY LOAD: UASB GENERATES +11,600 kWh/d CLEAN POWER!"
+            }
+          ],
+          "narration": "Here is the engineering reality check every client needs to hear before signing a UASB contract: a UASB is NEVER a standalone discharge plant for strict river limits! Look at the effluent telemetry in our simulator. Starting from six thousand milligrams per liter of COD, an optimal UASB strips eighty-four percent—sending effluent out around nine hundred sixty milligrams per liter of residual COD, plus almost all of the incoming ammonia nitrogen untouched, because nitrification strictly requires dissolved oxygen! And remember one more critical rule: never feed heavy fats, oils, and grease above three hundred milligrams per liter directly into a UASB, or grease coats the granules and floats them out! That is why the gold-standard industrial treatment train for breweries, food factories, and starch mills combines THREE stages we have covered on this channel: upstream DAF to strip oil and grease, a UASB core to harvest eighty-five percent of the COD as methane electricity, and a compact aerobic MBBR or activated sludge polisher at the tail end to finish the remaining COD and nitrify ammonia cleanly to Class A discharge!"
+        },
+        {
+          "id": "ch7_anaerobic_matrix",
+          "pill": "CHAPTER 7 · HIGH-STRENGTH MATRIX",
+          "sub": "CHAPTER 7 · DIRECT AEROBIC vs. UASB + POLISH vs. HIGH-RATE IC / EGSB TOWER",
+          "caption": "Direct Aerobic fits <1,500 COD; UASB dominates 2,000–15,000 COD (OLR 5–12 kg/m³·d); tall 20m IC/EGSB towers hit 15–30 kg/m³·d on tiny factory plots!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "anaerobic_matrix",
+            "mode": "optimal_uasb",
+            "codIn": 6000,
+            "upflow": 0.8,
+            "instant": true,
+            "highlight": "m2",
+            "callout": null
+          },
+          "cues": [
+            { "at": 0.28, "highlight": "m1" },
+            { "at": 0.56, "highlight": "m2" },
+            { "at": 0.82, "highlight": "m3" }
+          ],
+          "narration": "Compare all three high-strength industrial reactor architectures in our decision matrix. Row One: Direct Aerobic Activated Sludge is unbeatable below one thousand five hundred milligrams per liter of COD, but becomes financially crippling past three thousand COD due to blower electricity and massive sludge hauling. Row Two: Conventional UASB followed by compact aerobic polishing is the proven global workhorse for two thousand to fifteen thousand COD at organic loading rates of five to twelve kilograms of COD per cubic meter per day—turning waste into CHP power with eighty-five percent less sludge and modest six-to-eight meter concrete tanks. Finally, Row Three: Internal Circulation—IC—and Expanded Granular Sludge Bed—EGSB—towers stack TWO three-phase separators vertically inside slender twenty-meter-tall steel silos, using internal gas-lift recirculation to handle extreme loading rates of fifteen to thirty kilograms of COD per cubic meter per day on ultra-tight brewery and paper-mill footprints!"
+        },
+        {
+          "id": "ch8_interactive_lab_cta",
+          "pill": "CHAPTER 8 · INTERACTIVE UASB LAB",
+          "sub": "CHAPTER 8 · SWEEP COD (1.5k–14k) & UPFLOW VELOCITY LIVE IN YOUR BROWSER!",
+          "caption": "Open the free UASB Anaerobic Biogas Lab linked below — trigger Granule Washout & VFA pH Crash live and calculate real CH₄ CHP power!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "optimal_uasb",
+            "codIn": 6000,
+            "upflow": 0.8,
+            "instant": true,
+            "highlight": "biogas",
+            "callout": "OPEN FREE INTERACTIVE UASB BIOGAS LAB IN DESCRIPTION!"
+          },
+          "cues": [
+            {
+              "at": 0.35,
+              "mode": "washout_fail",
+              "upflow": 2.2,
+              "highlight": "bed",
+              "callout": "TRIGGER GRANULE WASHOUT & VFA ACIDIFICATION LIVE — NO LOGIN!"
+            },
+            {
+              "at": 0.70,
+              "mode": "high_cod_brewery",
+              "codIn": 12000,
+              "upflow": 0.9,
+              "highlight": "gls",
+              "callout": "SUBSCRIBE TO @WATERTECHEXPLAINED — DO YOU RUN UASB, IC OR EGSB?"
+            }
+          ],
+          "narration": "Want to test anaerobic biogas yield, upflow washout, and VFA acidification physics yourself? Open our free interactive UASB Biogas and Three-Phase Separator Lab linked right below in the description—no login required. Slide influent COD from one thousand five hundred up to fourteen thousand milligrams per liter, push upflow velocity past one point five meters per hour to trigger granule washout, simulate a pH five point seven VFA crash, and inspect the aerobic-versus-UASB energy profit curve live at sixty frames per second. Subscribe to WaterTech Explained for weekly real-world water and wastewater engineering breakdowns, tell us in the comments whether your industrial plant runs UASB, EGSB, or IC anaerobic towers—and how much biogas power you recover—and we will see you in the next episode."
+        }
+      ]
+    },
+    "short_60s": {
+      "label": "EP #12 Vertical Short v2 (~48s · 9:16 60fps · UASB Biogas Power & 3-Phase Separator · Kokoro-82M)",
+      "warmup_frames": 60,
+      "chapters": [
+        {
+          "id": "s1_hook_uasb",
+          "pill": "UASB BIOGAS POWER!",
+          "sub": "TURN FACTORY SEWAGE INTO ELECTRICITY",
+          "caption": "Zero blowers & 85% less sludge: UASB granules turn 6,000 mg/L factory COD into 5,800 kWh/d of methane electricity!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "optimal_uasb",
+            "codIn": 6000,
+            "upflow": 0.8,
+            "instant": true,
+            "highlight": "gls",
+            "callout": "6,000 COD → 5,806 kWh/d POWER + -85% SLUDGE!"
+          },
+          "cues": [
+            {
+              "at": 0.56,
+              "scene": "energy_balance",
+              "codIn": 6000
+            }
+          ],
+          "narration": "How do breweries and food factories turn high-COD wastewater into electricity instead of a giant electric bill? A UASB anaerobic reactor uses zero blowers—dense granular bacteria digest eighty-five percent of COD straight into methane biogas while cutting waste sludge by eighty-five percent!"
+        },
+        {
+          "id": "s2_gls_and_crash",
+          "pill": "3-PHASE SEPARATOR",
+          "sub": "STOP WASHOUT & VFA ACID CRASH!",
+          "caption": "Inverted GLS hoods capture CH₄ & sink granules back — push upflow >1.5 m/h or let pH drop <6.5 and the reactor crashes!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "washout_fail",
+            "codIn": 6000,
+            "upflow": 2.2,
+            "instant": true,
+            "highlight": "bed",
+            "callout": "UPFLOW >1.5 m/h WASHES GRANULES OVER THE WEIR!"
+          },
+          "narration": "Its genius heart is the three-phase GLS separator—capturing methane while sinking granules back down. Just keep upflow below one point two meters per hour and buffer pH above six point eight so VFA acid never kills methanogens!"
+        },
+        {
+          "id": "s3_uasb_cta",
+          "pill": "DAF → UASB → POLISH",
+          "sub": "FREE UASB BIOGAS LAB IN LINK!",
+          "caption": "Strip FOG with DAF, harvest 85% COD power in UASB, then finish cleanly with compact aerobic polish! Try the free lab!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "high_cod_brewery",
+            "codIn": 12000,
+            "upflow": 0.9,
+            "instant": true,
+            "highlight": "biogas",
+            "callout": "BREWERY 12k COD → +11,600 kWh/d CLEAN BIOGAS POWER!"
+          },
+          "narration": "Pair upstream DAF with UASB and a tiny aerobic polisher to turn factory sewage into clean power! Test the free UASB Lab on WaterTech Explained!"
+        }
+      ]
+    }
+  }
+}
