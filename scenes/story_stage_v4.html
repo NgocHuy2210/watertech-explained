@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WaterTech Engine v4 — Multi-Scene Documentary &amp; Intuition Stage</title>
+<style>
+  :root {
+    --bg-dark: #07111e;
+    --bg-paper: #f6f8fb;
+    --ink-light: #e8f1fb;
+    --ink-muted: #93adc9;
+    --ink-dark: #0f172a;
+    --ink-sub: #475569;
+    --cyan: #0ea5e9;
+    --sky: #38bdf8;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --violet: #8b5cf6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg-dark); color: var(--ink-light);
+    user-select: none;
+  }
+  #stage {
+    position: relative; width: 100vw; height: 100vh; overflow: hidden;
+  }
+  canvas#c {
+    position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  }
+  /* Subtle editorial header (minimal, shifts palette automatically for light/dark themes) */
+  .top-chrome {
+    position: absolute; top: 24px; left: 36px; right: 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    pointer-events: none; z-index: 10;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 8px 18px; border-radius: 999px;
+    font-size: 15px; font-weight: 800; letter-spacing: 0.05em;
+    background: rgba(14, 165, 233, 0.14); border: 1.5px solid rgba(56, 189, 248, 0.45);
+    color: #bae6fd; backdrop-filter: blur(8px);
+  }
+  .pill-dot {
+    width: 9px; height: 9px; border-radius: 50%; background: #38bdf8;
+    box-shadow: 0 0 10px #38bdf8;
+  }
+  .sub-tag {
+    font-size: 15px; font-weight: 700; letter-spacing: 0.03em;
+    color: #94a3b8; background: rgba(7, 17, 30, 0.55);
+    padding: 7px 14px; border-radius: 8px; border: 1px solid rgba(148,163,184,0.22);
+  }
+  .theme-light .pill {
+    background: rgba(15, 23, 42, 0.92); border-color: rgba(15, 23, 42, 0.92); color: #f8fafc;
+  }
+  .theme-light .sub-tag {
+    background: rgba(255, 255, 255, 0.92); color: #334155; border-color: rgba(15,23,42,0.14);
+  }
+  /* Clean bottom caption bar (hidden if caption is empty so pure visual moments breathe) */
+  .cap-wrap {
+    position: absolute; left: 48px; right: 48px; bottom: 26px;
+    display: flex; justify-content: center; pointer-events: none; z-index: 12;
+  }
+  .cap-box {
+    max-width: 1280px; width: fit-content;
+    padding: 13px 26px; border-radius: 12px;
+    background: rgba(6, 14, 26, 0.84); border: 1.5px solid rgba(56, 189, 248, 0.3);
+    color: #f1f5f9; font-size: 21px; font-weight: 600; line-height: 1.38;
+    text-align: center; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  }
+  .theme-light .cap-box {
+    background: rgba(15, 23, 42, 0.92); border-color: rgba(14, 165, 233, 0.45); color: #f8fafc;
+  }
+  .cap-box:empty { display: none; }
+  /* Top progress hairline */
+  .prog-track {
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: rgba(148, 163, 184, 0.16); z-index: 20;
+  }
+  .prog-fill {
+    height: 100%; width: 0%; background: linear-gradient(90deg, #0ea5e9, #10b981);
+  }
+  @media (max-aspect-ratio: 1/1) {
+    .top-chrome { top: 44px; left: 28px; right: 28px; flex-direction: column; align-items: flex-start; gap: 10px; }
+    .cap-wrap { left: 26px; right: 26px; bottom: 72px; }
+    .cap-box { font-size: 23px; padding: 16px 22px; }
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+  <canvas id="c"></canvas>
+  <div class="top-chrome">
+    <div class="pill"><span class="pill-dot"></span><span id="pillText">WATERTECH ENGINE V4</span></div>
+    <div class="sub-tag" id="subText">MULTI-SCENE DOCUMENTARY STAGE</div>
+  </div>
+  <div class="cap-wrap"><div class="cap-box" id="capText"></div></div>
+</div>
+
+<script>
+(() => {
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  const stageEl = document.getElementById('stage');
+  const pillEl = document.getElementById('pillText');
+  const subEl = document.getElementById('subText');
+  const capEl = document.getElementById('capText');
+  const progEl = document.getElementById('progFill');
+
+  let W = 1920, H = 1080;
+  let chapterTime = 0;
+  let globalTime = 0;
+  const imgCache = {};
+
+  const state = {
+    stage_mode: 'exam_intuition', // exam_intuition | dossier_case | forensic_quiz | photo_callout
+    theme: 'light',               // 'light' (clean architectural paper) | 'dark' (slate chalkboard)
+    headline: 'Stop Memorizing 8.34',
+    subhead: 'Why one gallon of water unlocks every wastewater math formula',
+    accent: '#0ea5e9',
+    // exam_intuition data
+    equation: 'lbs/day  =  Flow (MGD)  ×  Conc (mg/L)  ×  8.34',
+    blocks: [
+      { label: '1 GALLON', big: '8.34 lbs', sub: 'Physical weight of water', color: '#0ea5e9' },
+      { label: '1 mg/L', big: '1 / 1,000,000', sub: '1 part per million (ppm)', color: '#10b981' },
+      { label: '1 MGD', big: '1,000,000 gal', sub: 'Cancels the million!', color: '#f59e0b' }
+    ],
+    highlight_idx: -1,
+    reveal_text: '',
+    // dossier_case data
+    case_badge: 'ANONYMIZED FIELD DOSSIER · 450 m³/d BASEMENT PLANT',
+    constraints: [
+      { label: 'Available Footprint', value: '185 m²', note: 'Fixed under 7-story slab', status: 'warn' },
+      { label: 'Headroom Clearance', value: '4.1 m', note: 'Zero crane pull space!', status: 'bad' },
+      { label: 'Effluent Target', value: 'Class A', note: 'BOD < 10 · NH₄ < 5 mg/L', status: 'ok' }
+    ],
+    bars: [
+      { label: 'Civil Concrete & Waterproofing', pct: 46, val: '46%', color: '#0ea5e9' },
+      { label: 'Mechanical (Blowers, Pumps, Media)', pct: 32, val: '32%', color: '#10b981' },
+      { label: 'Electrical, PLC & Odor Control', pct: 22, val: '22%', color: '#f59e0b' }
+    ],
+    // forensic_quiz data
+    question: 'Clarifier shows dark floating clumps + rising gas bubbles. What do you adjust FIRST?',
+    options: [
+      { key: 'A', text: 'Crank aeration blowers to 5.0 mg/L DO', correct: false },
+      { key: 'B', text: 'Increase RAS return rate to shorten sludge blanket age', correct: true },
+      { key: 'C', text: 'Shut off wasting (WAS) for 48 hours', correct: false },
+      { key: 'D', text: 'Dose alum directly into the aerotank', correct: false }
+    ],
+    countdown_sec: 8,
+    reveal_answer: false,
+    explanation: 'Rising denitrification clumps mean nitrates are turning into N₂ gas inside a stale clarifier blanket — speed up RAS first!',
+    // photo_callout data
+    image_src: '',
+    ken_burns: { startScale: 1.02, endScale: 1.12, startX: 0.5, endX: 0.52, startY: 0.5, endY: 0.48 },
+    callouts: [],
+    lower_third_title: '',
+    lower_third_sub: ''
+  };
+
+  function preloadImage(src) {
+    if (!src) return null;
+    if (imgCache[src]) return imgCache[src];
+    const im = new Image();
+    im.src = src;
+    imgCache[src] = im;
+    return im;
+  }
+
+  function applyTheme() {
+    stageEl.classList.toggle('theme-light', state.theme === 'light');
+  }
+
+  function resize() {
+    W = window.innerWidth || 1920;
+    H = window.innerHeight || 1080;
+    canvas.width = W;
+    canvas.height = H;
+    render();
+  }
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawWrapped(text, x, y, maxW, lineH, align = 'left') {
+    if (!text) return y;
+    ctx.textAlign = align;
+    const words = String(text).split(/\s+/);
+    let line = '';
+    let cy = y;
+    for (let i = 0; i < words.length; i++) {
+      const test = line ? line + ' ' + words[i] : words[i];
+      if (ctx.measureText(test).width > maxW && line) {
+        ctx.fillText(line, x, cy);
+        line = words[i];
+        cy += lineH;
+      } else {
+        line = test;
+      }
+    }
+    if (line) {
+      ctx.fillText(line, x, cy);
+      cy += lineH;
+    }
+    return cy;
+  }
+
+  function drawGridBg() {
+    const isLight = state.theme === 'light';
+    ctx.fillStyle = isLight ? '#f4f7fb' : '#071220';
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = isLight ? 'rgba(15, 23, 42, 0.055)' : 'rgba(56, 189, 248, 0.065)';
+    ctx.lineWidth = 1;
+    const step = 48;
+    for (let x = 0; x < W; x += step) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+    }
+    for (let y = 0; y < H; y += step) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+    // Subtle corner radial glow
+    const g = ctx.createRadialGradient(W * 0.85, H * 0.15, 20, W * 0.85, H * 0.15, W * 0.55);
+    g.addColorStop(0, isLight ? 'rgba(14,165,233,0.10)' : 'rgba(14,165,233,0.15)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  function easeOutCubic(t) {
+    const c = Math.max(0, Math.min(1, t));
+    return 1 - Math.pow(1 - c, 3);
+  }
+
+  function drawExamIntuition() {
+    const isLight = state.theme === 'light';
+    const isPortrait = H > W;
+    const padX = isPortrait ? 44 : 110;
+    const topY = isPortrait ? 190 : 138;
+    const ink = isLight ? '#0f172a' : '#f8fafc';
+    const muted = isLight ? '#475569' : '#94a3b8';
+
+    const titleAlpha = easeOutCubic(chapterTime / 0.45);
+    ctx.save();
+    ctx.globalAlpha = titleAlpha;
+    ctx.fillStyle = ink;
+    ctx.font = `900 ${isPortrait ? 52 : 62}px Inter, sans-serif`;
+    ctx.textAlign = 'left';
+    const afterHead = drawWrapped(state.headline, padX, topY, W - padX * 2, isPortrait ? 62 : 72, 'left');
+    ctx.fillStyle = muted;
+    ctx.font = `500 ${isPortrait ? 26 : 26}px Inter, sans-serif`;
+    const afterSub = drawWrapped(state.subhead, padX, afterHead + 6, W - padX * 2, 36, 'left');
+    ctx.restore();
+
+    // Formula hero ribbon
+    const eqY = afterSub + (isPortrait ? 34 : 26);
+    const eqH = isPortrait ? 108 : 96;
+    const eqReveal = easeOutCubic((chapterTime - 0.18) / 0.5);
+    ctx.save();
+    ctx.globalAlpha = eqReveal;
+    roundRect(padX, eqY, W - padX * 2, eqH, 16);
+    ctx.fillStyle = isLight ? '#0f172a' : '#0d2238';
+    ctx.fill();
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = state.accent || '#0ea5e9';
+    ctx.stroke();
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = `800 ${isPortrait ? 30 : 38}px "JetBrains Mono", Consolas, monospace`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(state.equation || '', W / 2, eqY + eqH / 2);
+    ctx.textBaseline = 'alphabetic';
+    ctx.restore();
+
+    // Animated intuition blocks
+    const blocks = state.blocks || [];
+    const blkTop = eqY + eqH + (isPortrait ? 44 : 44);
+    const gap = isPortrait ? 24 : 32;
+    const cols = isPortrait ? 1 : Math.max(1, blocks.length);
+    const cardW = isPortrait ? (W - padX * 2) : ((W - padX * 2 - gap * (cols - 1)) / cols);
+    const cardH = isPortrait ? 220 : 300;
+
+    blocks.forEach((b, i) => {
+      const t = easeOutCubic((chapterTime - (0.35 + i * 0.22)) / 0.55);
+      const bx = isPortrait ? padX : padX + i * (cardW + gap);
+      const by = (isPortrait ? blkTop + i * (cardH + gap) : blkTop) + (1 - t) * 28;
+      const isHi = state.highlight_idx === i;
+      const col = b.color || '#0ea5e9';
+
+      ctx.save();
+      ctx.globalAlpha = t;
+      roundRect(bx, by, cardW, cardH, 18);
+      ctx.fillStyle = isLight ? '#ffffff' : '#0c1c30';
+      ctx.fill();
+      ctx.lineWidth = isHi ? 4.5 : 2;
+      ctx.strokeStyle = isHi ? col : (isLight ? 'rgba(15,23,42,0.12)' : 'rgba(148,163,184,0.22)');
+      ctx.stroke();
+
+      // Top accent strip
+      roundRect(bx, by, cardW, 10, 6);
+      ctx.fillStyle = col;
+      ctx.fill();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = muted;
+      ctx.font = `800 18px Inter, sans-serif`;
+      ctx.fillText((b.label || '').toUpperCase(), bx + cardW / 2, by + 56);
+
+      ctx.fillStyle = isHi ? col : ink;
+      ctx.font = `900 ${isPortrait ? 52 : 54}px Inter, sans-serif`;
+      ctx.fillText(b.big || '', bx + cardW / 2, by + (isPortrait ? 132 : 162));
+
+      ctx.fillStyle = muted;
+      ctx.font = `600 21px Inter, sans-serif`;
+      drawWrapped(b.sub || '', bx + cardW / 2, by + (isPortrait ? 174 : 222), cardW - 44, 28, 'center');
+      ctx.restore();
+    });
+
+    // Optional AHA reveal banner
+    if (state.reveal_text) {
+      const ry = isPortrait ? (blkTop + blocks.length * (cardH + gap) + 18) : (blkTop + cardH + 34);
+      const rt = easeOutCubic((chapterTime - 0.3) / 0.4);
+      ctx.save();
+      ctx.globalAlpha = rt;
+      roundRect(padX, ry, W - padX * 2, 84, 14);
+      ctx.fillStyle = isLight ? 'rgba(16, 185, 129, 0.12)' : 'rgba(16, 185, 129, 0.16)';
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = '#10b981';
+      ctx.stroke();
+      ctx.fillStyle = isLight ? '#065f46' : '#6ee7b7';
+      ctx.font = `800 ${isPortrait ? 24 : 26}px Inter, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(state.reveal_text, W / 2, ry + 42);
+      ctx.restore();
+    }
+  }
+
+  function drawDossierCase() {
+    const isLight = state.theme === 'light';
+    const isPortrait = H > W;
+    const padX = isPortrait ? 40 : 96;
+    const topY = isPortrait ? 185 : 132;
+    const ink = isLight ? '#0f172a' : '#f8fafc';
+    const muted = isLight ? '#475569' : '#94a3b8';
+
+    // Dossier header stamp
+    roundRect(padX, topY - 40, Math.min(W - padX * 2, 760), 34, 8);
+    ctx.fillStyle = isLight ? '#e0f2fe' : 'rgba(14,165,233,0.16)';
+    ctx.fill();
+    ctx.fillStyle = isLight ? '#0369a1' : '#7dd3fc';
+    ctx.font = '800 15px "JetBrains Mono", monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText(state.case_badge || 'ANONYMIZED ENGINEERING DOSSIER', padX + 14, topY - 18);
+
+    ctx.fillStyle = ink;
+    ctx.font = `900 ${isPortrait ? 48 : 56}px Inter, sans-serif`;
+    const afterHead = drawWrapped(state.headline, padX, topY + 42, W - padX * 2, isPortrait ? 58 : 66, 'left');
+    ctx.fillStyle = muted;
+    ctx.font = `500 24px Inter, sans-serif`;
+    const afterSub = drawWrapped(state.subhead, padX, afterHead + 6, W - padX * 2, 34, 'left');
+
+    const bodyY = afterSub + 30;
+    const colGap = 36;
+    const leftW = isPortrait ? (W - padX * 2) : (W - padX * 2 - colGap) * 0.46;
+    const rightX = isPortrait ? padX : padX + leftW + colGap;
+    const rightW = isPortrait ? (W - padX * 2) : (W - padX * 2 - colGap) * 0.54;
+
+    // Left column: Real-world site constraints
+    const constraints = state.constraints || [];
+    const cH = 124;
+    constraints.forEach((c, i) => {
+      const t = easeOutCubic((chapterTime - (0.2 + i * 0.18)) / 0.45);
+      const cy = bodyY + i * (cH + 18) + (1 - t) * 20;
+      const col = c.status === 'bad' ? '#ef4444' : c.status === 'warn' ? '#f59e0b' : '#10b981';
+      ctx.save();
+      ctx.globalAlpha = t;
+      roundRect(padX, cy, leftW, cH, 14);
+      ctx.fillStyle = isLight ? '#ffffff' : '#0d1f35';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = isLight ? 'rgba(15,23,42,0.12)' : 'rgba(148,163,184,0.22)';
+      ctx.stroke();
+      roundRect(padX, cy, 10, cH, 6);
+      ctx.fillStyle = col;
+      ctx.fill();
+
+      ctx.fillStyle = muted;
+      ctx.font = '800 16px Inter, sans-serif';
+      ctx.fillText((c.label || '').toUpperCase(), padX + 28, cy + 36);
+      ctx.fillStyle = col;
+      ctx.font = '900 38px Inter, sans-serif';
+      ctx.fillText(c.value || '', padX + 28, cy + 84);
+      ctx.fillStyle = muted;
+      ctx.font = '600 18px Inter, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(c.note || '', padX + leftW - 22, cy + 78);
+      ctx.textAlign = 'left';
+      ctx.restore();
+    });
+
+    // Right column: Anonymized cost / performance bars
+    const rTop = isPortrait ? (bodyY + constraints.length * (cH + 18) + 26) : bodyY;
+    const panelH = isPortrait ? 380 : 410;
+    roundRect(rightX, rTop, rightW, panelH, 16);
+    ctx.fillStyle = isLight ? '#ffffff' : '#0b1b2e';
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = isLight ? 'rgba(15,23,42,0.12)' : 'rgba(56,189,248,0.22)';
+    ctx.stroke();
+
+    ctx.fillStyle = ink;
+    ctx.font = '800 22px Inter, sans-serif';
+    ctx.fillText('REAL-PROJECT ENGINEERING BREAKDOWN', rightX + 30, rTop + 46);
+
+    const bars = state.bars || [];
+    bars.forEach((bar, i) => {
+      const t = easeOutCubic((chapterTime - (0.35 + i * 0.2)) / 0.7);
+      const by = rTop + 92 + i * 100;
+      const bw = rightW - 60;
+      ctx.fillStyle = muted;
+      ctx.font = '700 19px Inter, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(bar.label || '', rightX + 30, by);
+      ctx.fillStyle = bar.color || '#0ea5e9';
+      ctx.font = '900 22px Inter, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(bar.val || '', rightX + rightW - 30, by);
+      ctx.textAlign = 'left';
+
+      roundRect(rightX + 30, by + 16, bw, 30, 8);
+      ctx.fillStyle = isLight ? '#e2e8f0' : '#1e293b';
+      ctx.fill();
+
+      const fillW = Math.max(12, bw * (Math.min(100, Number(bar.pct || 0)) / 100) * t);
+      roundRect(rightX + 30, by + 16, fillW, 30, 8);
+      ctx.fillStyle = bar.color || '#0ea5e9';
+      ctx.fill();
+    });
+  }
+
+  function drawForensicQuiz() {
+    const isLight = state.theme === 'light';
+    const isPortrait = H > W;
+    const padX = isPortrait ? 40 : 120;
+    const topY = isPortrait ? 190 : 135;
+    const ink = isLight ? '#0f172a' : '#f8fafc';
+    const muted = isLight ? '#475569' : '#94a3b8';
+
+    // Countdown ring or VERDICT badge
+    const rem = Math.max(0, Math.ceil((state.countdown_sec || 8) - chapterTime));
+    const showAns = !!state.reveal_answer;
+
+    ctx.fillStyle = ink;
+    ctx.font = `900 ${isPortrait ? 44 : 50}px Inter, sans-serif`;
+    const afterQ = drawWrapped(state.question || state.headline, padX, topY, W - padX * 2 - (isPortrait ? 0 : 140), isPortrait ? 54 : 62, 'left');
+
+    if (!isPortrait) {
+      const cx = W - padX - 54, cy = topY + 22;
+      ctx.beginPath(); ctx.arc(cx, cy, 46, 0, Math.PI * 2);
+      ctx.fillStyle = showAns ? '#10b981' : (isLight ? '#0f172a' : '#1e293b');
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 32px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(showAns ? '✓' : `${rem}s`, cx, cy);
+      ctx.textBaseline = 'alphabetic';
+      ctx.textAlign = 'left';
+    }
+
+    const opts = state.options || [];
+    const oTop = afterQ + 34;
+    const oH = isPortrait ? 116 : 96;
+    const oGap = 18;
+    opts.forEach((o, i) => {
+      const t = easeOutCubic((chapterTime - (0.15 + i * 0.14)) / 0.4);
+      const oy = oTop + i * (oH + oGap) + (1 - t) * 18;
+      let bg = isLight ? '#ffffff' : '#0d1f35';
+      let border = isLight ? 'rgba(15,23,42,0.14)' : 'rgba(148,163,184,0.25)';
+      let badgeCol = '#0ea5e9';
+      let alpha = t;
+      if (showAns) {
+        if (o.correct) {
+          bg = isLight ? '#ecfdf5' : 'rgba(16,185,129,0.18)';
+          border = '#10b981';
+          badgeCol = '#10b981';
+        } else {
+          alpha = t * 0.42;
+          badgeCol = '#64748b';
+        }
+      }
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      roundRect(padX, oy, W - padX * 2, oH, 14);
+      ctx.fillStyle = bg; ctx.fill();
+      ctx.lineWidth = showAns && o.correct ? 4 : 2;
+      ctx.strokeStyle = border; ctx.stroke();
+
+      roundRect(padX + 20, oy + (oH - 52) / 2, 52, 52, 12);
+      ctx.fillStyle = badgeCol; ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 26px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(o.key || String.fromCharCode(65 + i), padX + 46, oy + oH / 2);
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = ink;
+      ctx.font = `700 ${isPortrait ? 24 : 26}px Inter, sans-serif`;
+      ctx.fillText(o.text || '', padX + 94, oy + oH / 2);
+      ctx.textBaseline = 'alphabetic';
+      ctx.restore();
+    });
+
+    if (showAns && state.explanation) {
+      const ey = oTop + opts.length * (oH + oGap) + 18;
+      roundRect(padX, ey, W - padX * 2, isPortrait ? 136 : 96, 14);
+      ctx.fillStyle = isLight ? '#0f172a' : 'rgba(16,185,129,0.14)';
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = '#10b981';
+      ctx.stroke();
+      ctx.fillStyle = '#6ee7b7';
+      ctx.font = '700 22px Inter, sans-serif';
+      drawWrapped(state.explanation, padX + 28, ey + 38, W - padX * 2 - 56, 30, 'left');
+    }
+  }
+
+  function drawPhotoCallout() {
+    const im = preloadImage(state.image_src);
+    ctx.fillStyle = '#050b14';
+    ctx.fillRect(0, 0, W, H);
+    const kb = state.ken_burns || {};
+    const prog = Math.min(1, chapterTime / 14.0);
+    const scale = (kb.startScale || 1.02) + ((kb.endScale || 1.12) - (kb.startScale || 1.02)) * prog;
+    if (im && im.complete && im.naturalWidth > 0) {
+      const imgRatio = im.naturalWidth / im.naturalHeight;
+      const vpRatio = W / H;
+      let dw, dh;
+      if (imgRatio > vpRatio) { dh = H * scale; dw = dh * imgRatio; }
+      else { dw = W * scale; dh = dw / imgRatio; }
+      const fx = (kb.startX ?? 0.5) + ((kb.endX ?? 0.5) - (kb.startX ?? 0.5)) * prog;
+      const fy = (kb.startY ?? 0.5) + ((kb.endY ?? 0.5) - (kb.startY ?? 0.5)) * prog;
+      ctx.drawImage(im, W * 0.5 - dw * fx, H * 0.5 - dh * fy, dw, dh);
+      // Editorial vignette for crisp callouts
+      const g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, 'rgba(5,11,20,0.48)');
+      g.addColorStop(0.25, 'rgba(5,11,20,0.08)');
+      g.addColorStop(0.72, 'rgba(5,11,20,0.12)');
+      g.addColorStop(1, 'rgba(5,11,20,0.72)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+    } else {
+      drawGridBg();
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = '800 32px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(state.headline || 'MEDIA CALLOUT STAGE', W / 2, H / 2);
+    }
+
+    // Animated vector callouts
+    (state.callouts || []).forEach((co, i) => {
+      const t = easeOutCubic((chapterTime - (0.3 + i * 0.35)) / 0.45);
+      const tx = (co.x || 0.5) * W, ty = (co.y || 0.5) * H;
+      const lx = (co.lx ?? ((co.x || 0.5) + 0.14)) * W, ly = (co.ly ?? ((co.y || 0.5) - 0.12)) * H;
+      const col = co.color || '#ef4444';
+      ctx.save();
+      ctx.globalAlpha = t;
+      ctx.beginPath(); ctx.arc(tx, ty, 16 + Math.sin(globalTime * 4) * 3, 0, Math.PI * 2);
+      ctx.strokeStyle = col; ctx.lineWidth = 4; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(lx, ly);
+      ctx.strokeStyle = col; ctx.lineWidth = 3.5; ctx.stroke();
+      const lbl = co.label || '';
+      ctx.font = '800 22px Inter, sans-serif';
+      const tw = ctx.measureText(lbl).width + 32;
+      roundRect(lx - tw / 2, ly - 24, tw, 48, 10);
+      ctx.fillStyle = 'rgba(7, 17, 30, 0.90)'; ctx.fill();
+      ctx.strokeStyle = col; ctx.lineWidth = 2.5; ctx.stroke();
+      ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(lbl, lx, ly);
+      ctx.restore();
+    });
+
+    // Documentary lower-third location/date plate
+    if (state.lower_third_title) {
+      const t = easeOutCubic(chapterTime / 0.5);
+      ctx.save();
+      ctx.globalAlpha = t;
+      const bx = 48, by = H - 220;
+      roundRect(bx, by, 580, 96, 12);
+      ctx.fillStyle = 'rgba(7, 17, 30, 0.88)'; ctx.fill();
+      roundRect(bx, by, 8, 96, 4);
+      ctx.fillStyle = state.accent || '#f59e0b'; ctx.fill();
+      ctx.fillStyle = '#ffffff'; ctx.font = '900 28px Inter, sans-serif'; ctx.textAlign = 'left';
+      ctx.fillText(state.lower_third_title, bx + 26, by + 42);
+      ctx.fillStyle = '#cbd5e1'; ctx.font = '600 19px Inter, sans-serif';
+      ctx.fillText(state.lower_third_sub || '', bx + 26, by + 74);
+      ctx.restore();
+    }
+  }
+
+  function render() {
+    applyTheme();
+    if (state.stage_mode === 'photo_callout') {
+      drawPhotoCallout();
+      return;
+    }
+    drawGridBg();
+    if (state.stage_mode === 'dossier_case') drawDossierCase();
+    else if (state.stage_mode === 'forensic_quiz') drawForensicQuiz();
+    else drawExamIntuition();
+  }
+
+  window.__SIM__ = {
+    resize,
+    setChapter(pill, sub, cap) {
+      chapterTime = 0;
+      pillEl.textContent = pill || '';
+      subEl.textContent = sub || '';
+      capEl.textContent = cap || '';
+    },
+    setTargetParams(params) {
+      if (!params) return;
+      Object.assign(state, params);
+      if (params.image_src) preloadImage(params.image_src);
+      applyTheme();
+    },
+    applyCue(cue) {
+      if (!cue) return;
+      if (cue.caption !== undefined) capEl.textContent = cue.caption;
+      if (cue.params) Object.assign(state, cue.params);
+      if (cue.reveal_answer !== undefined) state.reveal_answer = !!cue.reveal_answer;
+      if (cue.highlight_idx !== undefined) state.highlight_idx = cue.highlight_idx;
+      if (cue.reveal_text !== undefined) state.reveal_text = cue.reveal_text;
+      applyTheme();
+    },
+    setProgress(pct) {
+      progEl.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+    },
+    warmup(frames, dt) {
+      for (let i = 0; i < (frames || 0); i++) {
+        globalTime += dt || (1 / 60);
+      }
+      render();
+    },
+    step(dt) {
+      const d = dt || (1 / 60);
+      chapterTime += d;
+      globalTime += d;
+      render();
+      return true;
+    }
+  };
+
+  window.addEventListener('resize', resize);
+  resize();
+})();
+</script>
+</body>
+</html>

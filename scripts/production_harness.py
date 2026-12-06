@@ -526,6 +526,24 @@ def cmd_audit_ypp(_args):
     print("  -> " + ", ".join(unique_sims))
     if len(unique_sims) < max(3, modern_total // 2):
         warnings.append("Low visual diversity across uploads — add more distinct simulators/Blender angles.")
+
+    # Check 4-Pillar Rotation & Engine v4 Multi-Scene Diversity on Long-Form episodes
+    lf_tasks = [t for t in yt_tasks if t.get("pillar") == "long_form" and t.get("status") != "planned"]
+    prev_arch = None
+    for t in lf_tasks:
+        sb_rel = next((a for a in (t.get("source_assets") or []) if a.startswith("storyboards/") and a.endswith(".json")), "")
+        if not sb_rel or not (ROOT / sb_rel).is_file():
+            continue
+        sb = load_json(ROOT / sb_rel)
+        arch = sb.get("pillar_archetype", "process_lab")
+        chs = ((sb.get("modes") or {}).get("full_episode") or {}).get("chapters") or []
+        scene_files = sorted(set(c.get("scene_html") or sb.get("sim_file", "") for c in chs))
+        if prev_arch and arch == prev_arch and t["id"] not in ("W1-T3", "W3-T1", "W3-T6", "W4-T6", "W5-T1", "W6-T1", "W7-T1", "W8-T1", "W9-T1", "W10-T1", "W11-T1", "W12-T1"):
+            warnings.append(f"{t['id']}: consecutive same pillar_archetype '{arch}' — violate Rule 2 (4-Pillar Rotation)!")
+        if sb.get("engine_version") == "v4_multiscene" and len(scene_files) < 2:
+            warnings.append(f"{t['id']}: marked v4_multiscene but uses only {len(scene_files)} scene_html file — add >=2 visual worlds!")
+        prev_arch = arch
+
     print(f"Modern YT Videos Passed YPP Gate: {passed}/{modern_total}")
     if warnings:
         print("\nAdvisories:")

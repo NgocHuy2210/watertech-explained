@@ -119,10 +119,12 @@ def build_audio_track(
     for idx, ch in enumerate(chapters):
         raw_src = raw_paths[idx]
         raw_dur = ffprobe_duration(raw_src)
-        lead = 0.40 if idx == 0 else 0.25
-        tail = 1.25 if idx == len(chapters) - 1 else pad_sec
+        default_lead = 0.40 if idx == 0 else 0.25
+        default_tail = 1.25 if idx == len(chapters) - 1 else pad_sec
+        lead = float(ch.get("lead_sec", default_lead))
+        tail = float(ch.get("pause_after", default_tail))
         seg_wav = str(work_dir / f"ch_{idx:02d}_seg.wav")
-        delay_ms = int(lead * 1000)
+        delay_ms = max(0, int(round(lead * 1000)))
         run_cmd(
             [
                 "ffmpeg",
@@ -132,7 +134,7 @@ def build_audio_track(
                 "-i",
                 raw_src,
                 "-af",
-                f"adelay={delay_ms}|{delay_ms},apad=pad_dur={tail:.2f}",
+                f"adelay={delay_ms}|{delay_ms},apad=pad_dur={max(0.05, tail):.2f}",
                 "-ar",
                 "48000",
                 "-ac",
@@ -148,7 +150,7 @@ def build_audio_track(
                 "index": idx,
                 "pill": ch.get("pill", f"CH {idx + 1}"),
                 "sub": ch.get("sub", ""),
-                "visual_layer": ch.get("visual_layer", "cad_v3"),
+                "visual_layer": ch.get("visual_layer", ch.get("scene_html") or "cad_v3"),
                 "start": round(cursor, 3),
                 "speech_start": round(cursor + lead, 3),
                 "speech_end": round(cursor + lead + raw_dur, 3),
@@ -158,7 +160,7 @@ def build_audio_track(
             }
         )
         cursor += seg_dur
-        print(f"      -> raw={raw_dur:.2f}s, padded={seg_dur:.2f}s", flush=True)
+        print(f"      -> raw={raw_dur:.2f}s, padded={seg_dur:.2f}s (lead={lead:.2f}s, tail={tail:.2f}s)", flush=True)
 
     concat_txt = work_dir / "audio_concat.txt"
     with open(concat_txt, "w", encoding="utf-8") as f:
@@ -314,22 +316,31 @@ def render_video(
                         "--hide-scrollbars",
                     ],
                 )
-                page = browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=1)
-                page.goto(f"file://{sim_html}?capture=1", wait_until="load")
-                page.evaluate("() => window.__SIM__.resize()")
+                repo_root = storyboard_path.parent.parent
+                page_cache = {}
 
-                # Apply chapter 0 initial state before warmup
-                ch0 = chapters[0]
-                page.evaluate(
-                    "([pill, sub, cap, params, warm, dt]) => {"
-                    "  window.__SIM__.setChapter(pill, sub, cap);"
-                    "  window.__SIM__.setTargetParams(params);"
-                    "  window.__SIM__.warmup(warm, dt);"
-                    "}",
-                    [ch0["pill"], ch0["sub"], ch0["caption"], ch0.get("params"), warmup_frames, dt],
-                )
+                def get_scene_page(rel_html: str, ch_obj: dict):
+                    target = (repo_root / (rel_html or sb["sim_file"])).resolve()
+                    if not target.is_file():
+                        raise FileNotFoundError(f"Scene HTML not found: {target}")
+                    key = str(target)
+                    if key not in page_cache:
+                        pg = browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=1)
+                        pg.goto(f"file://{target}?capture=1", wait_until="load")
+                        pg.evaluate("() => window.__SIM__.resize()")
+                        pg.evaluate(
+                            "([pill, sub, cap, params, warm, dt]) => {"
+                            "  window.__SIM__.setChapter(pill, sub, cap);"
+                            "  window.__SIM__.setTargetParams(params);"
+                            "  window.__SIM__.warmup(warm, dt);"
+                            "}",
+                            [ch_obj["pill"], ch_obj["sub"], ch_obj["caption"], ch_obj.get("params"), warmup_frames, dt],
+                        )
+                        page_cache[key] = pg
+                    return page_cache[key], target.name
 
                 for ch_idx, (ch, n_frames) in enumerate(zip(chapters, chapter_frames)):
+                    page, scene_name = get_scene_page(ch.get("scene_html") or sb["sim_file"], ch)
                     page.evaluate(
                         "([pill, sub, cap, params]) => {"
                         "  window.__SIM__.setChapter(pill, sub, cap);"
@@ -346,7 +357,7 @@ def render_video(
                     cue_ptr = 0
 
                     print(
-                        f"[CHAPTER {ch_idx + 1}/{len(chapters)}] {ch['pill']} "
+                        f"[CHAPTER {ch_idx + 1}/{len(chapters)}] {ch['pill']} [{scene_name}] "
                         f"({n_frames} frames / {n_frames / fps:.2f}s, {len(cue_schedule)} cues)",
                         flush=True,
                     )
