@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dissolved Air Flotation (DAF) Engineering Lab — WaterTech Explained</title>
+  <link rel="stylesheet" href="sim_responsive.css" />
+  <style>
+    :root {
+      --bg: #071322;
+      --panel: #0c1f36;
+      --panel2: #102a46;
+      --border: #20496e;
+      --fg: #eef7ff;
+      --muted: #9dc2de;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --violet: #a78bfa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg); color: var(--fg);
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    .app { display: flex; flex-direction: column; width: 100vw; height: 100vh; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 10px 18px; background: #0a1b2e; border-bottom: 1px solid var(--border);
+      flex-wrap: wrap; z-index: 5;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; letter-spacing: 0.04em; color: var(--cyan); font-size: 14px; }
+    .brand .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
+    .controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .btn-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--border); background: var(--panel); color: var(--fg);
+      padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 800;
+      cursor: pointer; transition: all 0.14s ease;
+    }
+    .btn:hover { border-color: var(--cyan); }
+    .btn.active { background: var(--cyan); color: #05111f; border-color: var(--cyan); }
+    .btn.danger.active { background: var(--rose); color: #fff; border-color: var(--rose); }
+    .btn.warn.active { background: var(--amber); color: #071322; border-color: var(--amber); }
+    .slider-box {
+      display: flex; align-items: center; gap: 8px; background: var(--panel);
+      border: 1px solid var(--border); padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700;
+    }
+    .slider-box input { width: 104px; accent-color: var(--cyan); cursor: pointer; }
+    .stage-wrap { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+    canvas { display: block; width: 100%; height: 100%; }
+
+    .cap-brand {
+      display: none; position: absolute; top: 18px; left: 26px; z-index: 10;
+      background: rgba(7, 20, 36, 0.88); border: 1px solid rgba(56, 189, 248, 0.45);
+      padding: 8px 16px; border-radius: 999px; font-size: 16px; font-weight: 900;
+      letter-spacing: 0.08em; color: #38bdf8; align-items: center; gap: 10px;
+    }
+    .cap-brand .dot { width: 10px; height: 10px; border-radius: 50%; background: #10b981; }
+    .cap-pill {
+      display: none; position: absolute; top: 18px; right: 26px; z-index: 10;
+      background: rgba(12, 34, 58, 0.92); border: 1px solid rgba(56, 189, 248, 0.55);
+      padding: 8px 18px; border-radius: 999px; font-size: 15px; font-weight: 900;
+      letter-spacing: 0.08em; color: #e0f2fe; text-transform: uppercase;
+    }
+    .caption-bar {
+      position: absolute; left: 26px; right: 26px; bottom: 20px; z-index: 10;
+      background: rgba(6, 17, 30, 0.94); border: 1px solid rgba(56, 189, 248, 0.42);
+      border-left: 5px solid var(--cyan); border-radius: 12px; padding: 12px 18px;
+      pointer-events: none;
+    }
+    .cap-sub { font-size: 13px; font-weight: 900; letter-spacing: 0.06em; color: #fbbf24; margin-bottom: 4px; }
+    .cap-main { font-size: 21px; font-weight: 800; line-height: 1.32; color: #f8fafc; }
+    .prog-track { position: absolute; left: 26px; right: 26px; bottom: 8px; height: 5px; background: rgba(148, 163, 184, 0.22); border-radius: 99px; overflow: hidden; display: none; z-index: 10; }
+    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #10b981); }
+
+    body.capture .topbar { display: none; }
+    body.capture .cap-brand { display: flex; }
+    body.capture .cap-pill { display: block; }
+    body.capture .prog-track { display: block; }
+    body.capture .caption-bar { bottom: 24px; padding: 14px 22px; }
+    body.capture .cap-sub { font-size: 14px; }
+    body.capture .cap-main { font-size: 24px; }
+    @media (max-aspect-ratio: 9/10) {
+      body.capture .cap-brand { top: 24px; left: 26px; font-size: 22px; padding: 10px 20px; }
+      body.capture .cap-pill { top: 82px; left: 26px; right: auto; font-size: 20px; padding: 8px 18px; }
+      body.capture .caption-bar { left: 26px; right: 26px; bottom: 44px; padding: 20px 26px; border-left-width: 7px; }
+      body.capture .cap-sub { font-size: 20px; margin-bottom: 8px; }
+      body.capture .cap-main { font-size: 31px; line-height: 1.3; }
+      body.capture .prog-track { left: 26px; right: 26px; bottom: 20px; height: 8px; }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="brand"><span class="dot"></span>WATERTECH EXPLAINED · DISSOLVED AIR FLOTATION (DAF) LAB</div>
+    <div class="controls">
+      <div class="btn-group">
+        <button class="btn active" data-mode="optimal_daf">Optimal DAF (5 bar · 30% Rec)</button>
+        <button class="btn danger" data-mode="coarse_bubble_fail">Low Pressure (1.5 bar Coarse!)</button>
+        <button class="btn warn" data-mode="raw_pressurize_fail">Pressurize Raw Feed (Emulsion!)</button>
+        <button class="btn danger" data-mode="no_coagulant_fail">No PAC/Polymer</button>
+      </div>
+      <div class="slider-box">
+        <span>Saturator Bar:</span>
+        <input id="barSlider" type="range" min="1.5" max="6.5" step="0.5" value="5.0" />
+        <span id="barVal" style="color:#38bdf8;min-width:58px;">5.0 bar</span>
+      </div>
+      <div class="slider-box">
+        <span>Recycle %Q:</span>
+        <input id="recSlider" type="range" min="10" max="50" step="5" value="30" />
+        <span id="recVal" style="color:#34d399;min-width:44px;">30%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage-wrap">
+    <canvas id="simCanvas"></canvas>
+    <div class="cap-brand"><span class="dot"></span>@WATERTECHEXPLAINED</div>
+    <div class="cap-pill" id="capPill">CHAPTER 1 · DISSOLVED AIR FLOTATION</div>
+    <div class="caption-bar">
+      <div class="cap-sub" id="capSub">5.0 BAR SATURATOR · 30–50 μm MICRO-BUBBLES LIFT 95% OF OIL &amp; FOG!</div>
+      <div class="cap-main" id="capMain">Instead of waiting hours for oil and fine solids to sink, DAF flashes 5-bar dissolved air into billions of 40 μm micro-bubbles that lift flocs to the surface in minutes!</div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const CAPTURE = new URLSearchParams(window.location.search).get("capture") === "1";
+  if (CAPTURE) document.body.classList.add("capture");
+
+  const canvas = document.getElementById("simCanvas");
+  const ctx = canvas.getContext("2d");
+  const barSlider = document.getElementById("barSlider");
+  const recSlider = document.getElementById("recSlider");
+  const barVal = document.getElementById("barVal");
+  const recVal = document.getElementById("recVal");
+  const capPill = document.getElementById("capPill");
+  const capSub = document.getElementById("capSub");
+  const capMain = document.getElementById("capMain");
+  const progFill = document.getElementById("progFill");
+
+  let W = 1920, H = 1080, DPR = 1;
+
+  const state = {
+    scene: "sim", // "sim" | "henrys_law" | "daf_matrix"
+    mode: "optimal_daf", // "optimal_daf" | "coarse_bubble_fail" | "raw_pressurize_fail" | "no_coagulant_fail"
+    satBar: 5.0,
+    targetBar: 5.0,
+    recPct: 30,
+    targetRec: 30,
+    highlight: null, // "floc" | "saturator" | "contact" | "skimmer" | "effluent" | "m1".."m4"
+    callout: null,
+    time: 0,
+    tick: 0
+  };
+
+  // Independent deterministic hash seeding for organic white-water micro-bubble cloud
+  const bubbles = [];
+  for (let i = 0; i < 180; i++) {
+    const sx = ((Math.sin(i * 12.9898) * 43758.5453) % 1 + 1) % 1;
+    const sy = ((Math.sin(i * 78.233 + 1.7) * 29471.312) % 1 + 1) % 1;
+    bubbles.push({
+      xFrac: sx * 0.96,
+      yFrac: sy,
+      spd: 0.12 + (i % 9) * 0.025,
+      seed: sx
+    });
+  }
+  const flocs = [];
+  for (let i = 0; i < 42; i++) {
+    const sx = ((Math.sin(i * 45.164) * 19381.123) % 1 + 1) % 1;
+    const sy = ((Math.sin(i * 93.719 + 3.1) * 31927.771) % 1 + 1) % 1;
+    flocs.push({
+      xFrac: sx * 0.94,
+      yFrac: 0.10 + sy * 0.78,
+      r: 4 + (i % 4) * 1.4,
+      spd: 0.09 + (i % 5) * 0.025
+    });
+  }
+
+  function resize() {
+    DPR = CAPTURE ? 1 : Math.min(2, window.devicePixelRatio || 1);
+    const wrap = canvas.parentElement;
+    W = (wrap && wrap.clientWidth) ? wrap.clientWidth : window.innerWidth;
+    H = (wrap && wrap.clientHeight) ? wrap.clientHeight : window.innerHeight;
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  // Real DAF Process Engineering Physics (Henry's Law + A/S Ratio)
+  function computePhysics() {
+    const P = state.satBar; // gauge pressure in bar
+    const R = state.recPct / 100; // recycle fraction (0.10 - 0.50)
+    const airRelMgL = Math.max(2, 23 * (0.85 * (P + 1) - 1));
+    const feedTss = 800, feedFog = 450;
+    const asRatio = (airRelMgL * R) / feedTss;
+
+    // Bubble diameter: 4.5-6.0 bar -> 34-46 um white cloud; <3.5 bar -> coarse >1000 um
+    const bubbleUm = P >= 4.5 ? Math.round(50 - (P - 4.0) * 8) : Math.round(65 + (4.5 - P) * 420);
+
+    let status = "optimal";
+    let fogRem = 95, tssRem = 92;
+    if (state.mode === "raw_pressurize_fail") {
+      status = "emulsion";
+      fogRem = 38; tssRem = 45;
+    } else if (state.mode === "no_coagulant_fail") {
+      status = "no_coag";
+      fogRem = 46; tssRem = 42;
+    } else if (state.mode === "coarse_bubble_fail" || P < 3.5) {
+      status = "coarse";
+      fogRem = 52; tssRem = 48;
+    } else {
+      const asScore = Math.min(1, asRatio / 0.025);
+      fogRem = Math.round(72 + asScore * 24);
+      tssRem = Math.round(68 + asScore * 25);
+    }
+
+    const effFog = Math.max(12, Math.round(feedFog * (1 - fogRem / 100)));
+    const effTss = Math.max(25, Math.round(feedTss * (1 - tssRem / 100)));
+    const floatDsPct = status === "optimal" ? 4.2 : 1.4;
+
+    return {
+      P, recPct: state.recPct, airRelMgL: Math.round(airRelMgL),
+      asRatio: Number(asRatio.toFixed(3)),
+      bubbleUm, status, fogRem, tssRem, effFog, effTss, floatDsPct
+    };
+  }
+
+  function step(dt) {
+    state.time += dt;
+    state.tick += 1;
+    state.satBar += (state.targetBar - state.satBar) * Math.min(1, dt * 6);
+    state.recPct += (state.targetRec - state.recPct) * Math.min(1, dt * 6);
+
+    const ph = computePhysics();
+    const bSpeedMult = ph.status === "coarse" ? 2.5 : 1.0;
+    for (const b of bubbles) {
+      b.yFrac -= dt * b.spd * bSpeedMult;
+      b.xFrac += dt * (0.045 + b.seed * 0.03);
+      if (b.yFrac < 0) { b.yFrac = 1.0; b.xFrac = (b.seed * 0.75 + (state.time * 0.11) % 0.2); }
+      if (b.xFrac > 0.98) b.xFrac = 0.02 + (b.seed * 0.18);
+    }
+    for (const f of flocs) {
+      f.xFrac += dt * 0.048;
+      if (ph.status === "optimal") {
+        // Attached micro-bubbles lift flocs smoothly to top float layer!
+        f.yFrac = Math.max(0.06, f.yFrac - dt * f.spd * 1.35);
+      } else {
+        // Unattached or sheared flocs drift horizontally straight toward effluent!
+        f.yFrac = Math.min(0.88, Math.max(0.28, f.yFrac + Math.sin(state.time * 3 + f.r) * dt * 0.14));
+      }
+      if (f.xFrac > 1) {
+        f.xFrac = 0.02;
+        f.yFrac = 0.55 + ((f.r * 13.7) % 0.35);
+      }
+    }
+  }
+
+  function rr(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function drawBadge(cx, cy, text, bg, border, fg, fs = 14) {
+    ctx.font = `900 ${fs}px Inter, system-ui, sans-serif`;
+    const tw = ctx.measureText(text).width + 26;
+    const th = fs + 14;
+    rr(cx - tw / 2, cy - th / 2, tw, th, 9);
+    ctx.fillStyle = bg; ctx.fill();
+    ctx.strokeStyle = border; ctx.lineWidth = 1.8; ctx.stroke();
+    ctx.fillStyle = fg; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(text, cx, cy + 1);
+    ctx.textBaseline = "alphabetic";
+  }
+
+  function drawSimScene(ph, topY, botY, padX, portrait) {
+    const availW = W - padX * 2;
+    const isFail = ph.status !== "optimal";
+
+    // Top banner callout
+    const calloutY = topY + (portrait ? 26 : 16);
+    const defaultCall = ph.status === "coarse"
+      ? `LOW PRESSURE (${ph.P.toFixed(1)} bar) → COARSE ${ph.bubbleUm} μm BUBBLES SHEAR FLOCS!`
+      : ph.status === "emulsion"
+      ? "ERROR: PRESSURIZING RAW FEED EMULSIFIES OIL INTO PERMANENT MILK!"
+      : ph.status === "no_coag"
+      ? "NO PAC/POLYMER → NEGATIVE OIL DROPLETS REFUSE TO ATTACH TO BUBBLES!"
+      : `5.0 BAR HENRY'S LAW → ${ph.bubbleUm} μm MICRO-BUBBLES LIFT ${ph.fogRem}% FOG & OIL!`;
+
+    drawBadge(
+      W / 2, calloutY,
+      state.callout || defaultCall,
+      isFail ? "rgba(127, 29, 29, 0.94)" : "rgba(6, 78, 59, 0.94)",
+      isFail ? "#f87171" : "#34d399",
+      isFail ? "#fecaca" : "#ecfdf5",
+      portrait ? 18 : 15
+    );
+
+    const stageTop = calloutY + (portrait ? 34 : 28);
+    const kpiH = portrait ? 162 : 88;
+    const stageBot = botY - kpiH - 14;
+    const stageH = Math.max(220, stageBot - stageTop);
+
+    // =========================================================================
+    // PORTRAIT 9:16 3-TIER VERTICAL STACK (ULTRA-CRISP MOBILE SHORT LAYOUT)
+    // =========================================================================
+    if (portrait) {
+      const gapY = 16;
+      const z1H = stageH * 0.25;
+      const z2H = stageH * 0.44;
+      const z3H = stageH - z1H - z2H - gapY * 2;
+      const zx = padX + 6, zw = availW - 12;
+      const z1Y = stageTop;
+      const z2Y = z1Y + z1H + gapY;
+      const z3Y = z2Y + z2H + gapY;
+
+      // TIER 1: CHEMICAL PIPE FLOCCULATOR + HENRY'S LAW SATURATOR
+      rr(zx, z1Y, zw, z1H, 16);
+      ctx.fillStyle = "rgba(15, 39, 66, 0.92)"; ctx.fill();
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.2; ctx.stroke();
+      ctx.textAlign = "left"; ctx.fillStyle = "#38bdf8"; ctx.font = "900 19px Inter, system-ui, sans-serif";
+      ctx.fillText("1. PAC + POLYMER FLOC TUBE & 5-BAR AIR SATURATOR", zx + 20, z1Y + 32);
+
+      const b1W = zw * 0.46, bY = z1Y + 46, bH = z1H - 62;
+      // Left: Coagulation/Flocculation serpentine pipe
+      rr(zx + 20, bY, b1W, bH, 12);
+      ctx.fillStyle = ph.status === "no_coag" ? "rgba(127,29,29,0.4)" : "#0b2239"; ctx.fill();
+      ctx.strokeStyle = ph.status === "no_coag" ? "#ef4444" : "#a78bfa"; ctx.lineWidth = 1.8; ctx.stroke();
+      ctx.textAlign = "center"; ctx.fillStyle = ph.status === "no_coag" ? "#fca5a5" : "#d8b4fe";
+      ctx.font = "900 16px Inter, system-ui, sans-serif";
+      ctx.fillText(ph.status === "no_coag" ? "COAGULANT OFF!" : "SERPENTINE FLOC TUBE", zx + 20 + b1W / 2, bY + 26);
+      ctx.fillStyle = "#e2e8f0"; ctx.font = "800 15px Inter, system-ui, sans-serif";
+      ctx.fillText("Feed: 450 mg/L FOG · 800 TSS", zx + 20 + b1W / 2, bY + bH * 0.56);
+      ctx.fillStyle = ph.status === "no_coag" ? "#f87171" : "#6ee7b7"; ctx.font = "800 14px Inter, system-ui, sans-serif";
+      ctx.fillText(ph.status === "no_coag" ? "Oil stays negatively charged!" : "PAC breaks emulsion → Flocs!", zx + 20 + b1W / 2, bY + bH - 16);
+
+      // Right: 5-bar Saturator Vessel
+      const b2X = zx + 20 + b1W + 18, b2W = zx + zw - b2X - 20;
+      rr(b2X, bY, b2W, bH, 12);
+      ctx.fillStyle = ph.status === "coarse" || ph.status === "emulsion" ? "rgba(127,29,29,0.45)" : "rgba(14, 59, 92, 0.72)"; ctx.fill();
+      ctx.strokeStyle = ph.status === "coarse" || ph.status === "emulsion" ? "#ef4444" : "#38bdf8"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = "#bae6fd"; ctx.font = "900 16px Inter, system-ui, sans-serif";
+      ctx.fillText(`AIR SATURATOR: ${ph.P.toFixed(1)} BAR`, b2X + b2W / 2, bY + 26);
+      ctx.fillStyle = "#ffffff"; ctx.font = "900 26px Inter, system-ui, sans-serif";
+      ctx.fillText(`${ph.bubbleUm} μm BUBBLES`, b2X + b2W / 2, bY + bH * 0.58);
+      ctx.fillStyle = "#fde68a"; ctx.font = "800 14px Inter, system-ui, sans-serif";
+      ctx.fillText(ph.status === "emulsion" ? "⚠ Pressurizing RAW feed!" : `Recycle ${ph.recPct}% CLARIFIED water`, b2X + b2W / 2, bY + bH - 16);
+
+      // TIER 2: DAF TANK CUTAWAY (CONTACT ZONE + SEPARATION + TOP FLOAT SKIMMER)
+      rr(zx, z2Y, zw, z2H, 16);
+      ctx.fillStyle = isFail ? "rgba(44, 15, 26, 0.92)" : "rgba(10, 32, 54, 0.94)"; ctx.fill();
+      ctx.strokeStyle = isFail ? "#ef4444" : "#34d399"; ctx.lineWidth = 2.4; ctx.stroke();
+      ctx.textAlign = "left"; ctx.fillStyle = isFail ? "#fca5a5" : "#34d399"; ctx.font = "900 19px Inter, system-ui, sans-serif";
+      ctx.fillText(isFail ? "2. DAF TANK — FLOTATION FAILURE!" : "2. DAF TANK: WHITE-WATER CLOUD & SURFACE SKIMMER", zx + 20, z2Y + 32);
+
+      const tx = zx + 22, ty = z2Y + 52, tw = zw - 44, th = z2H - 102;
+      // Tank water background
+      const wGrad = ctx.createLinearGradient(tx, ty, tx, ty + th);
+      wGrad.addColorStop(0, ph.status === "optimal" ? "rgba(224, 242, 254, 0.34)" : "rgba(120, 53, 15, 0.42)");
+      wGrad.addColorStop(0.45, ph.status === "optimal" ? "rgba(56, 189, 248, 0.22)" : "rgba(146, 64, 14, 0.32)");
+      wGrad.addColorStop(1, ph.status === "optimal" ? "rgba(6, 78, 59, 0.45)" : "rgba(127, 29, 29, 0.35)");
+      rr(tx, ty, tw, th, 10); ctx.fillStyle = wGrad; ctx.fill();
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2; ctx.stroke();
+
+      // Top float sludge blanket (thick golden-brown layer in optimal)
+      const floatH = ph.status === "optimal" ? 36 : 12;
+      rr(tx + 2, ty + 2, tw - 66, floatH, 6);
+      ctx.fillStyle = ph.status === "optimal" ? "#b45309" : "#78350f"; ctx.fill();
+      // Animated skimmer paddles sweeping left->right
+      const skimX = tx + 20 + ((state.time * 95) % (tw - 110));
+      ctx.strokeStyle = "#fde68a"; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(skimX, ty - 6); ctx.lineTo(skimX, ty + floatH - 2); ctx.stroke();
+
+      // Sloped contact baffle
+      const bafX = tx + tw * 0.24;
+      ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(bafX - 18, ty + th); ctx.lineTo(bafX + 20, ty + floatH + 22); ctx.stroke();
+      // Underflow effluent baffle on right
+      const effX = tx + tw - 54;
+      ctx.beginPath(); ctx.moveTo(effX, ty + 2); ctx.lineTo(effX, ty + th - 48); ctx.stroke();
+
+      // Animated micro-bubbles (white milk cloud in optimal vs big coarse bubbles in fail)
+      for (const b of bubbles) {
+        const bx = tx + 14 + b.xFrac * (effX - tx - 24);
+        const by = ty + floatH + 6 + b.yFrac * (th - floatH - 14);
+        const br = ph.status === "coarse" ? 6.5 : 2.6;
+        ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2);
+        ctx.fillStyle = ph.status === "coarse" ? "rgba(251, 191, 36, 0.72)" : "rgba(240, 249, 255, 0.85)";
+        ctx.fill();
+      }
+      // Animated oil/FOG flocs riding bubbles up to float blanket
+      for (const f of flocs) {
+        const fx = tx + 16 + f.xFrac * (tw - 36);
+        const fy = ty + 14 + f.yFrac * (th - 28);
+        ctx.beginPath(); ctx.arc(fx, fy, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = ph.status === "optimal" ? "#f59e0b" : "#ef4444"; ctx.fill();
+      }
+
+      ctx.textAlign = "center"; ctx.fillStyle = "#fef3c7"; ctx.font = "900 15px Inter, system-ui, sans-serif";
+      ctx.fillText(ph.status === "optimal" ? `SKIMMED FLOAT BLANKET (${ph.floatDsPct}% DS · 3–5× THICKER THAN CLARIFIER!)` : "WEAK FLOAT — OIL ESCAPING UNDER EFFLUENT BAFFLE!", tx + (tw - 60) / 2, ty + 24);
+
+      // Recycle arrow bar inside bottom of Tier 2
+      rr(tx, z2Y + z2H - 42, tw, 32, 8);
+      ctx.fillStyle = ph.status === "emulsion" ? "rgba(127,29,29,0.72)" : "rgba(14, 74, 110, 0.72)"; ctx.fill();
+      ctx.strokeStyle = ph.status === "emulsion" ? "#ef4444" : "#38bdf8"; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.fillStyle = "#e0f2fe"; ctx.font = "900 14.5px Inter, system-ui, sans-serif";
+      ctx.fillText(ph.status === "emulsion" ? "⚠ NEVER PRESSURIZE RAW OIL FEED — PUMP SHEAR CREATES PERMANENT EMULSION!" : `← ${ph.recPct}% CLARIFIED RECYCLE PUMPED TO ${ph.P.toFixed(1)} BAR SATURATOR (A/S = ${ph.asRatio})`, zx + zw / 2, z2Y + z2H - 21);
+
+      // TIER 3: EFFLUENT PERFORMANCE vs GRAVITY CLARIFIER FOOTPRINT
+      rr(zx, z3Y, zw, z3H, 16);
+      ctx.fillStyle = "rgba(12, 31, 54, 0.94)"; ctx.fill();
+      ctx.strokeStyle = "#10b981"; ctx.lineWidth = 2.2; ctx.stroke();
+      ctx.textAlign = "left"; ctx.fillStyle = "#6ee7b7"; ctx.font = "900 19px Inter, system-ui, sans-serif";
+      ctx.fillText("3. WHY DAF BEATS GRAVITY SETTLING FOR OIL & ALGAE", zx + 20, z3Y + 32);
+
+      const c1W = zw * 0.47, cY = z3Y + 46, cH = z3H - 60;
+      rr(zx + 20, cY, c1W, cH, 12);
+      ctx.fillStyle = isFail ? "rgba(127,29,29,0.4)" : "rgba(6, 78, 59, 0.45)"; ctx.fill();
+      ctx.strokeStyle = isFail ? "#ef4444" : "#34d399"; ctx.lineWidth = 1.8; ctx.stroke();
+      ctx.textAlign = "center"; ctx.fillStyle = "#a7f3d0"; ctx.font = "900 15px Inter, system-ui, sans-serif";
+      ctx.fillText("EFFLUENT FOG & OIL", zx + 20 + c1W / 2, cY + 26);
+      ctx.fillStyle = isFail ? "#fca5a5" : "#ffffff"; ctx.font = "900 32px Inter, system-ui, sans-serif";
+      ctx.fillText(`${ph.effFog} mg/L`, zx + 20 + c1W / 2, cY + cH * 0.58);
+      ctx.fillStyle = "#fde68a"; ctx.font = "800 14px Inter, system-ui, sans-serif";
+      ctx.fillText(`Down from 450 mg/L (-${ph.fogRem}%)`, zx + 20 + c1W / 2, cY + cH - 14);
+
+      const c2X = zx + 20 + c1W + 16, c2W = zx + zw - c2X - 20;
+      rr(c2X, cY, c2W, cH, 12);
+      ctx.fillStyle = "#0b2239"; ctx.fill(); ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 1.8; ctx.stroke();
+      ctx.fillStyle = "#bae6fd"; ctx.font = "900 15px Inter, system-ui, sans-serif";
+      ctx.fillText("HYDRAULIC FOOTPRINT", c2X + c2W / 2, cY + 26);
+      ctx.fillStyle = "#38bdf8"; ctx.font = "900 32px Inter, system-ui, sans-serif";
+      ctx.fillText("5× SMALLER", c2X + c2W / 2, cY + cH * 0.58);
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "800 14px Inter, system-ui, sans-serif";
+      ctx.fillText("15–20 min HRT vs. 2–4 hr Clarifier", c2X + c2W / 2, cY + cH - 14);
+
+      // Bottom 2x2 KPI cards (strictly above portrait caption box)
+      const kpiY = stageBot + 12, cw = (availW - 12) / 2, chH = (kpiH - 10) / 2;
+      const cards = [
+        { lbl: "MICRO-BUBBLE SIZE", val: `${ph.bubbleUm} μm`, sub: ph.status === "coarse" ? "Too big — rips flocs!" : "Target 30–50 μm milk cloud", col: ph.status === "coarse" ? "#f87171" : "#38bdf8" },
+        { lbl: "AIR / SOLIDS (A/S)", val: `${ph.asRatio}`, sub: `Sat ${ph.P.toFixed(1)} bar · ${ph.recPct}% recycle`, col: "#a78bfa" },
+        { lbl: "FOG REMOVAL", val: `${ph.fogRem}%`, sub: `Effluent: ${ph.effFog} mg/L FOG`, col: isFail ? "#f87171" : "#34d399" },
+        { lbl: "FLOAT CAKE SOLIDS", val: `${ph.floatDsPct}% DS`, sub: `TSS cut: ${ph.tssRem}% (${ph.effTss} mg/L)`, col: "#fbbf24" }
+      ];
+      cards.forEach((c, idx) => {
+        const rx = padX + (idx % 2) * (cw + 12), ry = kpiY + Math.floor(idx / 2) * (chH + 10);
+        rr(rx, ry, cw, chH, 12); ctx.fillStyle = "rgba(12, 31, 54, 0.96)"; ctx.fill();
+        ctx.strokeStyle = c.col; ctx.lineWidth = 2; ctx.stroke();
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#94a3b8"; ctx.font = "800 13px Inter, system-ui, sans-serif"; ctx.fillText(c.lbl, rx + 16, ry + 20);
+        ctx.fillStyle = c.col; ctx.font = "900 24px Inter, system-ui, sans-serif"; ctx.fillText(c.val, rx + 16, ry + 48);
+        ctx.fillStyle = "#cbd5e1"; ctx.font = "700 13px Inter, system-ui, sans-serif"; ctx.fillText(c.sub, rx + 16, ry + chH - 9);
+      });
+      return;
+    }
+
+    // =========================================================================
+    // LANDSCAPE 16:9 BROADCAST LIVING CAD LAYOUT
+    // =========================================================================
+    const col1X = padX + 8, col1W = availW * 0.24;
+    const col2X = col1X + col1W + 20, col2W = availW * 0.51;
+    const col3X = col2X + col2W + 20, col3W = (W - padX - 8) - col3X;
+
+    // ZONE 1: SERPENTINE PIPE FLOCCULATOR + HENRY'S LAW SATURATOR VESSEL
+    const z1Hi = state.highlight === "floc" || state.highlight === "saturator";
+    rr(col1X, stageTop, col1W, stageH, 14);
+    ctx.fillStyle = "rgba(15, 39, 66, 0.90)"; ctx.fill();
+    ctx.strokeStyle = z1Hi ? "#fbbf24" : "#255784"; ctx.lineWidth = z1Hi ? 2.8 : 1.6; ctx.stroke();
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#38bdf8"; ctx.font = "900 14px Inter, system-ui, sans-serif";
+    ctx.fillText("1. FLOC TUBE & 5-BAR SATURATOR", col1X + col1W / 2, stageTop + 22);
+    ctx.fillStyle = "#94a3b8"; ctx.font = "700 11.5px Inter, system-ui, sans-serif";
+    ctx.fillText("Feed: 450 mg/L FOG · 800 mg/L TSS", col1X + col1W / 2, stageTop + 39);
+
+    // Top sub-box: PAC + Polymer Serpentine Flocculator Pipe
+    const flX = col1X + 18, flW = col1W - 36, flY = stageTop + 56, flH = stageH * 0.36;
+    const flHi = state.highlight === "floc";
+    rr(flX, flY, flW, flH, 10);
+    ctx.fillStyle = ph.status === "no_coag" ? "rgba(127,29,29,0.45)" : "#0b2239"; ctx.fill();
+    ctx.strokeStyle = flHi ? "#fbbf24" : (ph.status === "no_coag" ? "#ef4444" : "#a78bfa"); ctx.lineWidth = flHi ? 2.6 : 1.8; ctx.stroke();
+    ctx.fillStyle = ph.status === "no_coag" ? "#fca5a5" : "#d8b4fe"; ctx.font = "900 12.5px Inter, system-ui, sans-serif";
+    ctx.fillText(ph.status === "no_coag" ? "PAC + POLYMER: OFF!" : "PAC + POLYMER FLOC TUBE", flX + flW / 2, flY + 22);
+
+    // Draw S-pipe serpentine coil inside Floc Tube box
+    ctx.strokeStyle = ph.status === "no_coag" ? "#ef4444" : "#a78bfa"; ctx.lineWidth = 10; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(flX + 26, flY + 54);
+    ctx.lineTo(flX + flW - 26, flY + 54);
+    ctx.lineTo(flX + flW - 26, flY + flH * 0.52);
+    ctx.lineTo(flX + 26, flY + flH * 0.52);
+    ctx.lineTo(flX + 26, flY + flH - 42);
+    ctx.lineTo(flX + flW - 22, flY + flH - 42);
+    ctx.stroke();
+    // Moving floc dots along coil
+    for (let k = 0; k < 6; k++) {
+      const p = ((state.time * 0.35 + k / 6) % 1);
+      const px = flX + 28 + p * (flW - 56);
+      const py = k % 2 === 0 ? flY + 54 : flY + flH - 42;
+      ctx.beginPath(); ctx.arc(px, py, ph.status === "no_coag" ? 3 : 5, 0, Math.PI * 2);
+      ctx.fillStyle = ph.status === "no_coag" ? "#fca5a5" : "#fde68a"; ctx.fill();
+    }
+    ctx.fillStyle = ph.status === "no_coag" ? "#fca5a5" : "#6ee7b7"; ctx.font = "800 11px Inter, system-ui, sans-serif";
+    ctx.fillText(ph.status === "no_coag" ? "Oil emulsion stays stable (-30 mV)" : "Breaks emulsion → hydrophobic flocs", flX + flW / 2, flY + flH - 12);
+
+    // Bottom sub-box: Pressurized Air Saturator Vessel (Henry's Law C = kH * P)
+    const satY = flY + flH + 18, satH = stageTop + stageH - satY - 14;
+    const satHi = state.highlight === "saturator";
+    rr(flX, satY, flW, satH, 10);
+    ctx.fillStyle = ph.status === "coarse" || ph.status === "emulsion" ? "rgba(127,29,29,0.42)" : "rgba(14, 59, 92, 0.55)"; ctx.fill();
+    ctx.strokeStyle = satHi ? "#fbbf24" : (ph.status === "coarse" || ph.status === "emulsion" ? "#ef4444" : "#38bdf8");
+    ctx.lineWidth = satHi ? 2.6 : 2; ctx.stroke();
+
+    ctx.fillStyle = "#bae6fd"; ctx.font = "900 12.5px Inter, system-ui, sans-serif";
+    ctx.fillText("HENRY'S LAW AIR SATURATOR", flX + flW / 2, satY + 22);
+    // Pressure tank capsule visual
+    const capX = flX + flW * 0.22, capW = flW * 0.56, capY = satY + 38, capH = satH - 96;
+    rr(capX, capY, capW, capH, 24);
+    ctx.fillStyle = "#082f49"; ctx.fill(); ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.4; ctx.stroke();
+    // Compressed air headspace + pressurized water
+    rr(capX + 3, capY + capH * 0.35, capW - 6, capH * 0.63, 18);
+    ctx.fillStyle = "rgba(56, 189, 248, 0.35)"; ctx.fill();
+    ctx.fillStyle = "#ffffff"; ctx.font = "900 24px Inter, system-ui, sans-serif";
+    ctx.fillText(`${ph.P.toFixed(1)} bar`, flX + flW / 2, capY + capH * 0.56);
+    ctx.fillStyle = "#fde68a"; ctx.font = "800 12px Inter, system-ui, sans-serif";
+    ctx.fillText(`C = kH · P (${ph.airRelMgL} mg/L air)`, flX + flW / 2, capY + capH * 0.80);
+
+    ctx.fillStyle = ph.status === "emulsion" ? "#fca5a5" : "#a7f3d0"; ctx.font = "800 11.5px Inter, system-ui, sans-serif";
+    ctx.fillText(ph.status === "emulsion" ? "⚠ ERROR: Pumping RAW oil feed!" : `Recycle: ${ph.recPct}% CLARIFIED water`, flX + flW / 2, satY + satH - 30);
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "700 11px Inter, system-ui, sans-serif";
+    ctx.fillText(`Nozzle flash → ${ph.bubbleUm} μm bubbles`, flX + flW / 2, satY + satH - 12);
+
+    // ZONE 2: DAF CONTACT & SEPARATION TANK CUTAWAY + RECYCLE LOOP
+    const z2Hi = state.highlight === "contact" || state.highlight === "skimmer" || state.highlight === "effluent";
+    rr(col2X, stageTop, col2W, stageH, 14);
+    ctx.fillStyle = isFail ? "rgba(42, 16, 26, 0.90)" : "rgba(12, 33, 56, 0.92)"; ctx.fill();
+    ctx.strokeStyle = z2Hi ? "#fbbf24" : (isFail ? "#ef4444" : "#10b981");
+    ctx.lineWidth = z2Hi ? 2.6 : 1.8; ctx.stroke();
+
+    ctx.fillStyle = isFail ? "#fca5a5" : "#34d399"; ctx.font = "900 14px Inter, system-ui, sans-serif";
+    ctx.fillText("2. DISSOLVED AIR FLOTATION (DAF) TANK CUTAWAY", col2X + col2W / 2, stageTop + 22);
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "700 11.5px Inter, system-ui, sans-serif";
+    ctx.fillText("Pressure Release Nozzle → Contact Zone (Micro-Bubble Attachment) → Separation Zone → Top Skimmer", col2X + col2W / 2, stageTop + 39);
+
+    // Connecting pipes from Zone 1 -> Zone 2
+    ctx.strokeStyle = "#a78bfa"; ctx.lineWidth = 7;
+    ctx.beginPath(); ctx.moveTo(col1X + col1W, flY + flH - 42); ctx.lineTo(col2X + 28, flY + flH - 42); ctx.stroke();
+    ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 7;
+    ctx.beginPath(); ctx.moveTo(col1X + col1W, satY + satH * 0.45); ctx.lineTo(col2X + 28, satY + satH * 0.45); ctx.stroke();
+
+    // DAF Tank geometry
+    const tx = col2X + 26, tw = col2W - 52, ty = stageTop + 62, th = stageH - 160;
+    const wGrad = ctx.createLinearGradient(tx, ty, tx, ty + th);
+    wGrad.addColorStop(0, ph.status === "optimal" ? "rgba(224, 242, 254, 0.36)" : "rgba(120, 53, 15, 0.45)");
+    wGrad.addColorStop(0.5, ph.status === "optimal" ? "rgba(56, 189, 248, 0.22)" : "rgba(146, 64, 14, 0.32)");
+    wGrad.addColorStop(1, ph.status === "optimal" ? "rgba(6, 78, 59, 0.48)" : "rgba(127, 29, 29, 0.38)");
+    rr(tx, ty, tw, th, 10); ctx.fillStyle = wGrad; ctx.fill();
+    ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.2; ctx.stroke();
+
+    // Top skimmed float blanket
+    const floatH = ph.status === "optimal" ? 40 : 14;
+    rr(tx + 2, ty + 2, tw - 76, floatH, 6);
+    ctx.fillStyle = ph.status === "optimal" ? "#b45309" : "#78350f"; ctx.fill();
+
+    // Animated chain-flight surface skimmer paddles
+    const skimHi = state.highlight === "skimmer";
+    for (let s = 0; s < 3; s++) {
+      const sx = tx + 24 + (((state.time * 75 + s * (tw - 130) / 3)) % (tw - 130));
+      ctx.strokeStyle = skimHi ? "#fef08a" : "#fbbf24"; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(sx, ty - 8); ctx.lineTo(sx, ty + floatH - 2); ctx.stroke();
+    }
+    // Float beach & sludge hopper on right side of skimmer
+    ctx.fillStyle = "#d97706";
+    ctx.beginPath(); ctx.moveTo(tx + tw - 95, ty + floatH); ctx.lineTo(tx + tw - 74, ty + 4); ctx.lineTo(tx + tw - 58, ty + 4); ctx.lineTo(tx + tw - 58, ty + floatH + 14); ctx.closePath(); ctx.fill();
+
+    // Contact zone sloped baffle
+    const bafX = tx + tw * 0.26;
+    ctx.strokeStyle = state.highlight === "contact" ? "#fbbf24" : "#94a3b8"; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(bafX - 24, ty + th); ctx.lineTo(bafX + 26, ty + floatH + 24); ctx.stroke();
+    // Effluent underflow baffle
+    const effX = tx + tw - 58;
+    ctx.strokeStyle = state.highlight === "effluent" ? "#fbbf24" : "#94a3b8"; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(effX, ty + 2); ctx.lineTo(effX, ty + th - 54); ctx.stroke();
+
+    // Pressure-release nozzle flash marker at bottom-left of Contact Zone
+    ctx.beginPath(); ctx.arc(tx + 18, ty + th - 40, 10, 0, Math.PI * 2);
+    ctx.fillStyle = ph.status === "coarse" ? "#f59e0b" : "#e0f2fe"; ctx.fill();
+    ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5; ctx.stroke();
+
+    // Animated micro-bubbles
+    for (const b of bubbles) {
+      const bx = tx + 16 + b.xFrac * (effX - tx - 26);
+      const by = ty + floatH + 6 + b.yFrac * (th - floatH - 16);
+      const br = ph.status === "coarse" ? 6.0 : 2.5;
+      ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2);
+      ctx.fillStyle = ph.status === "coarse" ? "rgba(251, 191, 36, 0.72)" : "rgba(240, 249, 255, 0.86)";
+      ctx.fill();
+    }
+    // Animated oil/FOG flocs rising to surface
+    for (const f of flocs) {
+      const fx = tx + 18 + f.xFrac * (tw - 40);
+      const fy = ty + 14 + f.yFrac * (th - 30);
+      ctx.beginPath(); ctx.arc(fx, fy, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = ph.status === "optimal" ? "#f59e0b" : "#ef4444"; ctx.fill();
+    }
+
+    // Internal Zone labels
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#fef3c7"; ctx.font = "900 12.5px Inter, system-ui, sans-serif";
+    ctx.fillText(ph.status === "optimal" ? `SURFACE FLOAT BLANKET (${ph.floatDsPct}% DS · SKIMMED TO SLUDGE HOPPER)` : "BROKEN FLOAT LAYER — OIL SLIPPING TO EFFLUENT!", tx + (tw - 80) / 2, ty + 24);
+    ctx.fillStyle = "#e0f2fe"; ctx.font = "900 11.5px Inter, system-ui, sans-serif";
+    ctx.fillText("CONTACT ZONE", tx + tw * 0.13, ty + th - 14);
+    ctx.fillText("SEPARATION ZONE (15–20 min HRT)", tx + tw * 0.56, ty + th - 14);
+
+    // Bottom Clarified Recycle Loop Banner inside Zone 2
+    const panY = ty + th + 14, panH = stageTop + stageH - panY - 12;
+    rr(col2X + 18, panY, col2W - 36, panH, 10);
+    ctx.fillStyle = ph.status === "emulsion" ? "rgba(127, 29, 29, 0.65)" : "rgba(14, 74, 110, 0.45)"; ctx.fill();
+    ctx.strokeStyle = ph.status === "emulsion" ? "#ef4444" : "#38bdf8"; ctx.lineWidth = 1.8; ctx.stroke();
+    ctx.fillStyle = ph.status === "emulsion" ? "#fecaca" : "#bae6fd"; ctx.font = "900 12.5px Inter, system-ui, sans-serif";
+    ctx.fillText(ph.status === "emulsion" ? "⚠ CRITICAL DESIGN RULE: NEVER PRESSURIZE RAW OILY INFLUENT!" : `♻ CLARIFIED RECYCLE LOOP: ${ph.recPct}% CLEAN EFFLUENT → 5-BAR SATURATOR → NOZZLES`, col2X + col2W / 2, panY + 26);
+    ctx.fillStyle = "#f8fafc"; ctx.font = "700 11.5px Inter, system-ui, sans-serif";
+    ctx.fillText(ph.status === "emulsion" ? "High-pressure pumps shear raw oil into micron emulsions that PAC cannot break & plug release nozzles!" : `Air-to-Solids Ratio A/S = ${ph.asRatio} (target 0.02–0.04) · ${ph.airRelMgL} mg/L air flashed per L recycle`, col2X + col2W / 2, panY + 52);
+
+    // ZONE 3: EFFLUENT CLARITY + FLOAT SLUDGE & FOOTPRINT ADVANTAGE
+    rr(col3X, stageTop, col3W, stageH, 14);
+    ctx.fillStyle = isFail ? "rgba(45, 18, 28, 0.90)" : "rgba(10, 38, 52, 0.92)"; ctx.fill();
+    ctx.strokeStyle = isFail ? "#ef4444" : "#10b981"; ctx.lineWidth = 2.0; ctx.stroke();
+
+    ctx.fillStyle = isFail ? "#fca5a5" : "#6ee7b7"; ctx.font = "900 14px Inter, system-ui, sans-serif";
+    ctx.fillText("3. DAF PERFORMANCE & FOOTPRINT", col3X + col3W / 2, stageTop + 22);
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "700 11.5px Inter, system-ui, sans-serif";
+    ctx.fillText("FOG, Suspended Solids & Tank Size", col3X + col3W / 2, stageTop + 39);
+
+    // Top Performance Bar Box (Feed vs Effluent FOG/TSS)
+    const vbX = col3X + 16, vbW = col3W - 32, vbY = stageTop + 56, vbH = stageH * 0.46;
+    rr(vbX, vbY, vbW, vbH, 10);
+    ctx.fillStyle = "#0b2239"; ctx.fill(); ctx.strokeStyle = "#2b567f"; ctx.lineWidth = 1.4; ctx.stroke();
+
+    ctx.fillStyle = "#94a3b8"; ctx.font = "800 11px Inter, system-ui, sans-serif";
+    ctx.fillText("OIL & GREASE (FOG): 450 mg/L IN", vbX + vbW / 2, vbY + 20);
+
+    const barMaxH = vbH - 76;
+    const c1X = vbX + vbW * 0.14, cW = vbW * 0.28, c2X = vbX + vbW * 0.58;
+    const baseLine = vbY + vbH - 34;
+
+    rr(c1X, baseLine - barMaxH, cW, barMaxH, 6);
+    ctx.fillStyle = "#b45309"; ctx.fill();
+    ctx.fillStyle = "#ffffff"; ctx.font = "900 13px Inter, system-ui, sans-serif";
+    ctx.fillText("450", c1X + cW / 2, baseLine - barMaxH / 2 + 4);
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "800 10.5px Inter, system-ui, sans-serif";
+    ctx.fillText("Raw FOG", c1X + cW / 2, baseLine + 16);
+
+    const h2 = Math.max(12, barMaxH * (ph.effFog / 450));
+    rr(c2X, baseLine - h2, cW, h2, 5);
+    ctx.fillStyle = isFail ? "#ef4444" : "#10b981"; ctx.fill();
+    ctx.fillStyle = isFail ? "#fca5a5" : "#34d399"; ctx.font = "900 15px Inter, system-ui, sans-serif";
+    ctx.fillText(`${ph.effFog}`, c2X + cW / 2, baseLine - h2 - 10);
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "800 10.5px Inter, system-ui, sans-serif";
+    ctx.fillText("Effluent mg/L", c2X + cW / 2, baseLine + 16);
+
+    drawBadge(vbX + vbW / 2, vbY + vbH * 0.44, `-${ph.fogRem}%`, "rgba(15, 23, 42, 0.96)", isFail ? "#ef4444" : "#34d399", isFail ? "#fca5a5" : "#6ee7b7", 14);
+
+    // Bottom Footprint & Float Solids Box
+    const ecY = vbY + vbH + 14, ecH = stageTop + stageH - ecY - 12;
+    rr(vbX, ecY, vbW, ecH, 10);
+    ctx.fillStyle = isFail ? "rgba(127, 29, 29, 0.35)" : "rgba(6, 78, 59, 0.38)"; ctx.fill();
+    ctx.strokeStyle = isFail ? "#f87171" : "#34d399"; ctx.lineWidth = 1.5; ctx.stroke();
+
+    ctx.fillStyle = "#a7f3d0"; ctx.font = "900 12px Inter, system-ui, sans-serif";
+    ctx.fillText("DAF vs. GRAVITY CLARIFIER", vbX + vbW / 2, ecY + 24);
+    ctx.fillStyle = "#ffffff"; ctx.font = "900 26px Inter, system-ui, sans-serif";
+    ctx.fillText("5× SMALLER TANK", vbX + vbW / 2, ecY + ecH * 0.50);
+    ctx.fillStyle = "#fde68a"; ctx.font = "800 11.5px Inter, system-ui, sans-serif";
+    ctx.fillText(`Float: ${ph.floatDsPct}% DS · Rise: 10–15 m/h`, vbX + vbW / 2, ecY + ecH - 16);
+
+    // Bottom 4 KPI cards
+    const kpiY = stageBot + 10, gap = 10, cw = (availW - gap * 3) / 4;
+    const cards = [
+      { lbl: "MICRO-BUBBLE SIZE", val: `${ph.bubbleUm} μm`, sub: ph.status === "coarse" ? "Coarse bubbles tear flocs!" : "Target 30–50 μm milk cloud", col: ph.status === "coarse" ? "#f87171" : "#38bdf8" },
+      { lbl: "AIR / SOLIDS (A/S)", val: `${ph.asRatio}`, sub: `Sat ${ph.P.toFixed(1)} bar · ${ph.recPct}% recycle`, col: "#a78bfa" },
+      { lbl: "FOG & TSS REMOVAL", val: `${ph.fogRem}% / ${ph.tssRem}%`, sub: `Effluent ${ph.effFog} FOG · ${ph.effTss} TSS`, col: isFail ? "#f87171" : "#34d399" },
+      { lbl: "FLOAT CAKE SOLIDS", val: `${ph.floatDsPct}% DS`, sub: "3–5× thicker than clarifier WAS", col: "#fbbf24" }
+    ];
+    cards.forEach((c, idx) => {
+      const rx = padX + idx * (cw + gap);
+      rr(rx, kpiY, cw, kpiH, 10); ctx.fillStyle = "rgba(12, 31, 54, 0.94)"; ctx.fill();
+      ctx.strokeStyle = c.col; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#94a3b8"; ctx.font = "800 11px Inter, system-ui, sans-serif"; ctx.fillText(c.lbl, rx + 14, kpiY + 20);
+      ctx.fillStyle = c.col; ctx.font = "900 22px Inter, system-ui, sans-serif"; ctx.fillText(c.val, rx + 14, kpiY + 49);
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "700 11.5px Inter, system-ui, sans-serif"; ctx.fillText(c.sub, rx + 14, kpiY + kpiH - 11);
+    });
+  }
+
+  // SCENE 2: HENRY'S LAW SOLUBILITY & MICRO-BUBBLE SIZE CURVE
+  function drawHenrysLawScene(ph, topY, botY, padX, portrait) {
+    const availW = W - padX * 2, availH = botY - topY;
+    const bx = padX + 10, by = topY + 14, bw = availW - 20, bh = availH - 28;
+    rr(bx, by, bw, bh, 16);
+    ctx.fillStyle = "rgba(11, 29, 50, 0.94)"; ctx.fill();
+    ctx.strokeStyle = "#2b5b88"; ctx.lineWidth = 1.8; ctx.stroke();
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#38bdf8"; ctx.font = `900 ${portrait ? 20 : 23}px Inter, system-ui, sans-serif`;
+    ctx.fillText("HENRY'S LAW IN DAF: C = kH · P  (PRESSURE vs. RELEASED AIR & BUBBLE SIZE)", bx + bw / 2, by + 36);
+    ctx.fillStyle = "#fbbf24"; ctx.font = `800 ${portrait ? 14 : 16}px Inter, system-ui, sans-serif`;
+    ctx.fillText("Below 3.5 bar: sparse coarse bubbles tear flocs  ·  4.5–6.0 bar: dense 30–50 μm milky cloud!", bx + bw / 2, by + 62);
+
+    const px = bx + 84, py = by + 96, pw = bw - 130, phH = bh - (portrait ? 220 : 168);
+    const xP = (p) => px + ((p - 1.0) / 5.5) * pw;
+    const yA = (a) => py + phH - (Math.min(130, a) / 130) * phH;
+
+    // Optimal pressure zone (4.5 - 6.0 bar)
+    ctx.fillStyle = "rgba(16, 185, 129, 0.16)";
+    ctx.fillRect(xP(4.5), py, xP(6.0) - xP(4.5), phH);
+    ctx.fillStyle = "#6ee7b7"; ctx.font = "900 13px Inter, system-ui, sans-serif";
+    ctx.fillText("DAF SWEET SPOT (4.5–6.0 BAR)", (xP(4.5) + xP(6.0)) / 2, py + 24);
+
+    // Danger low pressure zone (1.0 - 3.0 bar)
+    ctx.fillStyle = "rgba(239, 68, 68, 0.12)";
+    ctx.fillRect(xP(1.0), py, xP(3.0) - xP(1.0), phH);
+    ctx.fillStyle = "#fca5a5";
+    ctx.fillText("COARSE BUBBLE ZONE", (xP(1.0) + xP(3.0)) / 2, py + 24);
+
+    for (const a of [0, 30, 60, 90, 120]) {
+      const yy = yA(a);
+      ctx.strokeStyle = "rgba(148,163,184,0.16)"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(px, yy); ctx.lineTo(px + pw, yy); ctx.stroke();
+      ctx.fillStyle = "#94a3b8"; ctx.font = "800 13px Inter, system-ui, sans-serif"; ctx.textAlign = "right";
+      ctx.fillText(`${a} mg/L`, px - 10, yy + 4);
+    }
+    ctx.textAlign = "center";
+    for (const p of [1, 2, 3, 4, 5, 6]) {
+      ctx.fillStyle = p === 5 ? "#34d399" : "#cbd5e1";
+      ctx.font = "800 13.5px Inter, system-ui, sans-serif";
+      ctx.fillText(`${p}.0 bar`, xP(p), py + phH + 24);
+    }
+
+    // Linear Henry's Law released air line: 23 * (0.85*(P+1) - 1)
+    ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 4.5;
+    ctx.beginPath();
+    for (let i = 0; i <= 60; i++) {
+      const p = 1.0 + (i / 60) * 5.5;
+      const a = Math.max(0, 23 * (0.85 * (p + 1) - 1));
+      if (i === 0) ctx.moveTo(xP(p), yA(a)); else ctx.lineTo(xP(p), yA(a));
+    }
+    ctx.stroke();
+
+    const pts = [
+      { p: 1.5, lbl: "1.5 bar → 26 mg/L (>1 mm coarse!)", dx: 120, dy: -26, col: "#f87171" },
+      { p: 3.5, lbl: "3.5 bar → 65 mg/L (marginal)", dx: 0, dy: -28, col: "#fbbf24" },
+      { p: 5.0, lbl: "5.0 bar → 94 mg/L (40 μm milk cloud!)", dx: -20, dy: -28, col: "#34d399" },
+      { p: 6.0, lbl: "6.0 bar → 114 mg/L (high pump kWh)", dx: -90, dy: 28, col: "#a78bfa" }
+    ];
+    pts.forEach(pt => {
+      const a = 23 * (0.85 * (pt.p + 1) - 1);
+      const cx = xP(pt.p), cy = yA(a);
+      ctx.beginPath(); ctx.arc(cx, cy, 7, 0, Math.PI * 2);
+      ctx.fillStyle = pt.col; ctx.fill(); ctx.strokeStyle = "#071322"; ctx.lineWidth = 2; ctx.stroke();
+      drawBadge(cx + pt.dx, cy + pt.dy, pt.lbl, "rgba(15, 35, 58, 0.96)", pt.col, pt.col, portrait ? 11.5 : 12.5);
+    });
+
+    const curX = xP(ph.P), curY = yA(ph.airRelMgL);
+    ctx.beginPath(); ctx.arc(curX, curY, 11, 0, Math.PI * 2);
+    ctx.strokeStyle = "#fef08a"; ctx.lineWidth = 3; ctx.stroke();
+  }
+
+  // SCENE 3: SEPARATION HARDWARE COMPARISON MATRIX
+  function drawDafMatrixScene(topY, botY, padX, portrait) {
+    const availW = W - padX * 2, availH = botY - topY;
+    const bx = padX + 10, by = topY + 12, bw = availW - 20, bh = availH - 24;
+    rr(bx, by, bw, bh, 16);
+    ctx.fillStyle = "rgba(11, 29, 50, 0.94)"; ctx.fill();
+    ctx.strokeStyle = "#2b5b88"; ctx.lineWidth = 1.8; ctx.stroke();
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#38bdf8"; ctx.font = `900 ${portrait ? 19 : 23}px Inter, system-ui, sans-serif`;
+    ctx.fillText("SOLID-LIQUID & OIL SEPARATION DECISION MATRIX", bx + bw / 2, by + 36);
+    ctx.fillStyle = "#94a3b8"; ctx.font = `700 ${portrait ? 13 : 15}px Inter, system-ui, sans-serif`;
+    ctx.fillText("When to specify Gravity Clarifier vs. API Oil Separator vs. DAF vs. SWRO Red-Tide Pre-Treatment", bx + bw / 2, by + 60);
+
+    const headers = ["TECHNOLOGY", "LOADING RATE", "FOG / ALGAE", "SLUDGE %DS", "BEST APPLICATION"];
+    const rows = [
+      { id: "m1", vals: ["1. Gravity Clarifier", "0.8 – 1.5 m/h", "Poor (floats!)", "0.8 – 1.5%", "Dense biological flocs"], col: "#fbbf24" },
+      { id: "m2", vals: ["2. API / CPI Separator", "2 – 4 m/h", "Free oil >150 μm", "Free oil", "Refinery coarse oil pre-cut"], col: "#38bdf8" },
+      { id: "m3", vals: ["3. Dissolved Air (DAF)", "10 – 15 m/h", "90–98% (emuls.)", "3.0 – 5.0%", "Food, dairy, pulp, SWRO algae"], col: "#34d399" },
+      { id: "m4", vals: ["4. High-Rate Plate DAF", "20 – 35 m/h", "95%+ ultra-fast", "3.5 – 5.5%", "Tight-footprint desalination"], col: "#a78bfa" }
+    ];
+    const colFrac = [0.24, 0.16, 0.19, 0.15, 0.26];
+    const tx = bx + 20, tw = bw - 40, ty = by + 78, rh = (bh - 115) / 5;
+
+    rr(tx, ty, tw, rh * 0.78, 8); ctx.fillStyle = "#163b60"; ctx.fill();
+    let cx = tx;
+    headers.forEach((h, i) => {
+      const cw = tw * colFrac[i];
+      ctx.fillStyle = "#e0f2fe"; ctx.font = `900 ${portrait ? 11 : 14}px Inter, system-ui, sans-serif`;
+      ctx.textAlign = i === 0 ? "left" : "center";
+      ctx.fillText(h, i === 0 ? cx + 14 : cx + cw / 2, ty + rh * 0.44);
+      cx += cw;
+    });
+
+    rows.forEach((r, ri) => {
+      const ry = ty + rh * 0.9 + ri * rh;
+      const hi = state.highlight === r.id;
+      rr(tx, ry, tw, rh * 0.84, 10);
+      ctx.fillStyle = hi ? "rgba(14, 74, 110, 0.88)" : "rgba(9, 24, 42, 0.84)"; ctx.fill();
+      ctx.strokeStyle = hi ? "#fbbf24" : r.col; ctx.lineWidth = hi ? 3.0 : 1.5; ctx.stroke();
+
+      let rx = tx;
+      r.vals.forEach((v, ci) => {
+        const cw = tw * colFrac[ci];
+        ctx.fillStyle = ci === 0 ? r.col : "#f8fafc";
+        ctx.font = `${ci === 0 ? 900 : 800} ${portrait ? 11.5 : 15}px Inter, system-ui, sans-serif`;
+        ctx.textAlign = ci === 0 ? "left" : "center";
+        ctx.fillText(v, ci === 0 ? rx + 14 : rx + cw / 2, ry + rh * 0.46);
+        rx += cw;
+      });
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+    bgGrad.addColorStop(0, "#081729"); bgGrad.addColorStop(1, "#0b223a");
+    ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, W, H);
+
+    const portrait = W < H * 0.92;
+    const padX = portrait ? 14 : 26;
+    const topY = CAPTURE ? (portrait ? 148 : 74) : 12;
+    const botY = CAPTURE ? (portrait ? H - 315 : H - 148) : H - 10;
+
+    const ph = computePhysics();
+    if (state.scene === "henrys_law") drawHenrysLawScene(ph, topY, botY, padX, portrait);
+    else if (state.scene === "daf_matrix") drawDafMatrixScene(topY, botY, padX, portrait);
+    else drawSimScene(ph, topY, botY, padX, portrait);
+  }
+
+  function updateHUD() {
+    const ph = computePhysics();
+    if (barVal) barVal.textContent = `${ph.P.toFixed(1)} bar`;
+    if (recVal) recVal.textContent = `${ph.recPct}%`;
+    if (!capSub || !capMain) return;
+    if (ph.status === "coarse") {
+      capSub.textContent = `COARSE BUBBLE FAILURE (${ph.P.toFixed(1)} BAR -> ${ph.bubbleUm} μm) · FLOCS TORN APART!`;
+      capMain.textContent = `Below 4 bar, large millimeter bubbles race upward too fast and shear fragile oil flocs apart instead of attaching gently — FOG removal collapses to ${ph.fogRem}%!`;
+    } else if (ph.status === "emulsion") {
+      capSub.textContent = `JUNIOR ENGINEER TRAP · PRESSURIZING RAW FEED CREATES PERMANENT EMULSION!`;
+      capMain.textContent = `Never run raw oily wastewater through the 5-bar recycle pump! High impeller shear turns free oil into tiny droplets and clogs release nozzles — ALWAYS recycle clarified effluent!`;
+    } else if (ph.status === "no_coag") {
+      capSub.textContent = `NO PAC/POLYMER · NEGATIVELY CHARGED OIL DROPLETS REPEL MICRO-BUBBLES!`;
+      capMain.textContent = `Without coagulant + polymer to break the emulsion and make flocs hydrophobic, micro-bubbles rise alone while ${ph.effFog} mg/L of oil slips under the baffle!`;
+    } else {
+      capSub.textContent = `${ph.P.toFixed(1)} BAR HENRY'S LAW · ${ph.bubbleUm} μm MICRO-BUBBLES CUT FOG BY ${ph.fogRem}%!`;
+      capMain.textContent = `Flashing ${ph.recPct}% pressurized clarified recycle (A/S = ${ph.asRatio}) fills the tank with milky 40 μm bubbles, lifting oil into a thick ${ph.floatDsPct}% DS float blanket in 15 minutes!`;
+    }
+  }
+
+  function applyStateObj(cfg) {
+    if (!cfg) return;
+    if (cfg.scene) state.scene = cfg.scene;
+    if (cfg.mode) {
+      state.mode = cfg.mode;
+      document.querySelectorAll(".btn[data-mode]").forEach(b => b.classList.toggle("active", b.dataset.mode === cfg.mode));
+      if (cfg.mode === "optimal_daf" && cfg.satBar == null && cfg.recPct == null) {
+        state.targetBar = 5.0; state.targetRec = 30;
+        if (cfg.instant) { state.satBar = 5.0; state.recPct = 30; }
+      } else if (cfg.mode === "coarse_bubble_fail" && cfg.satBar == null) {
+        state.targetBar = 1.5; if (cfg.instant) state.satBar = 1.5;
+      } else if (cfg.mode === "raw_pressurize_fail" && cfg.satBar == null) {
+        state.targetBar = 5.0; if (cfg.instant) state.satBar = 5.0;
+      } else if (cfg.mode === "no_coagulant_fail" && cfg.satBar == null) {
+        state.targetBar = 5.0; if (cfg.instant) state.satBar = 5.0;
+      }
+      if (barSlider) barSlider.value = String(state.targetBar);
+      if (recSlider) recSlider.value = String(state.targetRec);
+    }
+    if (typeof cfg.satBar === "number") {
+      state.targetBar = cfg.satBar;
+      if (cfg.instant) state.satBar = cfg.satBar;
+      if (barSlider) barSlider.value = String(cfg.satBar);
+    }
+    if (typeof cfg.recPct === "number") {
+      state.targetRec = cfg.recPct;
+      if (cfg.instant) state.recPct = cfg.recPct;
+      if (recSlider) recSlider.value = String(cfg.recPct);
+    }
+    if ("highlight" in cfg) state.highlight = cfg.highlight;
+    if ("callout" in cfg) state.callout = cfg.callout;
+    if (cfg.pill && capPill) capPill.textContent = cfg.pill;
+    if (cfg.sub && capSub) capSub.textContent = cfg.sub;
+    if (cfg.caption && capMain) capMain.textContent = cfg.caption;
+    if (cfg.params) applyStateObj(cfg.params);
+    if (!cfg.caption && !CAPTURE) updateHUD();
+  }
+
+  barSlider.addEventListener("input", () => applyStateObj({ satBar: parseFloat(barSlider.value) }));
+  recSlider.addEventListener("input", () => applyStateObj({ recPct: parseFloat(recSlider.value) }));
+  document.querySelectorAll(".btn[data-mode]").forEach(btn => btn.addEventListener("click", () => applyStateObj({ mode: btn.dataset.mode })));
+
+  window.__SIM__ = {
+    resize() { resize(); draw(); },
+    setTargetParams(p) { applyStateObj(p); },
+    applyCue(c) { applyStateObj(c); },
+    setProgress(pct) { if (progFill) progFill.style.width = `${Math.max(0, Math.min(100, Number(pct) || 0)).toFixed(2)}%`; },
+    setChapter(p, s, t) { applyStateObj({ pill: p, sub: s, caption: t }); },
+    warmup(n, dt = 1 / 60) { for (let i = 0; i < n; i++) step(dt); draw(); },
+    step(dt = 1 / 60) { step(dt); draw(); return { tick: state.tick, effFog: computePhysics().effFog }; }
+  };
+
+  updateHUD();
+  draw();
+  if (!CAPTURE) {
+    let last = performance.now();
+    (function loop(now) {
+      const dt = Math.min(0.05, Math.max(0.005, (now - last) / 1000));
+      last = now; step(dt); draw(); requestAnimationFrame(loop);
+    })(last);
+  }
+})();
+</script>
+<script>
+  if (!/[?&]capture=1\b/.test(location.search) && location.protocol.startsWith("http")) {
+    const s = document.createElement("script");
+    s.async = true;
+    s.setAttribute("data-goatcounter", "https://watertech.goatcounter.com/count");
+    s.src = "https://gc.zgo.at/count.js";
+    document.head.appendChild(s);
+  }
+</script>
+</body>
+</html>

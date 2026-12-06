@@ -1,0 +1,296 @@
+{
+  "sim_file": "simulations/daf_flotation_lab.html",
+  "title": "EP #10 — Why Wastewater Plants Dissolve Air at 5 Bar to Float Oil & Grease (Dissolved Air Flotation — DAF Engineering)",
+  "modes": {
+    "full_episode": {
+      "label": "EP #10 Season 2 (~9.4 min · 8 Chapters · Dissolved Air Flotation DAF Living CAD · Kokoro-82M)",
+      "warmup_frames": 60,
+      "chapters": [
+        {
+          "id": "ch1_hook_white_water",
+          "pill": "CHAPTER 1 · 5-BAR WHITE-WATER PHYSICS",
+          "sub": "CHAPTER 1 · WHY DAF FLOATS OIL 10× FASTER THAN GRAVITY CAN SETTLE IT",
+          "caption": "Instead of waiting hours for oil & algae to sink, DAF flashes 5-bar dissolved air into billions of 40 μm micro-bubbles — cutting 95% FOG in 15 minutes!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "optimal_daf",
+            "satBar": 5.0,
+            "recPct": 30,
+            "instant": true,
+            "highlight": "contact",
+            "callout": "5.0 BAR HENRY'S LAW → 40 μm MICRO-BUBBLES LIFT 95% FOG & OIL!"
+          },
+          "cues": [
+            {
+              "at": 0.44,
+              "highlight": "skimmer",
+              "callout": "SURFACE FLOAT BLANKET HITS 4.2% DS — 3–5× THICKER THAN CLARIFIER SLUDGE!"
+            },
+            {
+              "at": 0.78,
+              "highlight": "effluent",
+              "callout": "5× SMALLER FOOTPRINT THAN GRAVITY CLARIFIERS — 15–20 MIN RETENTION!"
+            }
+          ],
+          "narration": "Walk up to the wastewater treatment plant of a dairy factory, slaughterhouse, oil refinery, or modern seawater desalination plant, and you will see something strange. Inside a compact stainless-steel tank, the water turns completely milky white—like a freshly poured glass of soda—while a thick, peanut-butter-colored blanket of oil and grease rises straight to the TOP instead of sinking to the bottom. Why on earth do engineers pump compressed air into water at FIVE bar of pressure just to float dirty solids upward? Because gravity settling fails miserably whenever particles have almost the same density as water—like emulsified fats, oils, grease, or microscopic red-tide algae. Waiting for those particles to sink in a conventional clarifier takes hours and demands massive concrete basins. Dissolved Air Flotation—DAF—flips gravity upside down. By flashing supersaturated five-bar water into billions of microscopic forty-micron bubbles, DAF attaches tiny air buoyancy jackets to every oil floc and rockets them to the surface skimmer at ten to fifteen meters per hour—cutting ninety-five percent of oil and grease inside a tank five times smaller! Today, we will break down Henry's Law inside the air saturator, explain why bubble size is everything, expose the junior-engineer piping mistake that permanently emulsifies oil, and compare DAF against gravity clarifiers and API oil separators."
+        },
+        {
+          "id": "ch2_henrys_law_physics",
+          "pill": "CHAPTER 2 · HENRY'S LAW & MICRO-BUBBLES",
+          "sub": "CHAPTER 2 · C = kH · P — WHY 4.5 TO 6.0 BAR CREATES A 30–50 μm WHITE-WATER CLOUD",
+          "caption": "At 5.0 bar, clarified water dissolves ~94 mg/L extra air — flashing across a release valve into 30–50 μm micro-bubbles instead of coarse 2 mm bubbles!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "henrys_law",
+            "mode": "optimal_daf",
+            "satBar": 1.5,
+            "recPct": 30,
+            "instant": true,
+            "highlight": null,
+            "callout": null
+          },
+          "cues": [
+            { "at": 0.36, "satBar": 3.5 },
+            { "at": 0.62, "satBar": 5.0 },
+            { "at": 0.85, "satBar": 6.0 }
+          ],
+          "narration": "The heart of every DAF system is a century-old physical chemistry equation: Henry's Law—dissolved gas concentration is directly proportional to pressure. Switch to the pressure curve on screen. At atmospheric pressure, water naturally holds only about twenty-three milligrams per liter of dissolved air. Now pump that water into a packed stainless pressure vessel—called the air saturator—and inject compressed air up to five bar gauge, six atmospheres absolute. Suddenly, the water dissolves nearly five times more air—holding roughly ninety-four milligrams per liter of extra releasable gas right in solution, completely invisible! Watch the yellow cursor climb into the green sweet spot between four point five and six bar. The magic happens milliseconds later when that pressurized water shoots through specialized pressure-release needle nozzles at the inlet of the DAF tank. Pressure drops instantaneously from five bar back to atmospheric, and the supersaturated air nucleates out of solution as billions of thirty-to-fifty micron micro-bubbles—turning the entire contact zone opaque milky white! Why not run at two bar to save pump electricity? Because low pressure releases far less air and forms coarse millimeter bubbles that rise too fast and rip flocs apart. And above six bar, diminishing returns hit pump power bills hard."
+        },
+        {
+          "id": "ch3_floc_tube_chemistry",
+          "pill": "CHAPTER 3 · SERPENTINE FLOC TUBE",
+          "sub": "CHAPTER 3 · BREAKING OIL EMULSIONS WITH PAC + POLYMER BEFORE BUBBLE CONTACT",
+          "caption": "Raw emulsified FOG carries negative charge (-30 mV) — inline PAC + anionic/cationic polymer breaks emulsions into hydrophobic flocs that grab micro-bubbles!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "no_coagulant_fail",
+            "satBar": 5.0,
+            "recPct": 30,
+            "instant": true,
+            "highlight": "floc",
+            "callout": "WITHOUT PAC + POLYMER: NEGATIVE OIL DROPLETS SLIP UNDER BAFFLE!"
+          },
+          "cues": [
+            {
+              "at": 0.50,
+              "mode": "optimal_daf",
+              "satBar": 5.0,
+              "highlight": "floc",
+              "callout": "PAC BREAKS EMULSION + POLYMER BUILDS HYDROPHOBIC FLOCS IN 3 MINUTES!"
+            }
+          ],
+          "narration": "Before a single micro-bubble can lift emulsified oil, chemistry has to win the first battle. Watch what happens in the simulator when we shut off chemical dosing. In food-processing, dairy, and wash-down wastewater, fats and oils are stabilized by detergents and carry a strong negative surface charge around minus thirty millivolts—and tiny air bubbles ALSO carry a slight negative charge! Without chemical conditioning, oil droplets and micro-bubbles electrically repel each other: the white bubbles rise peacefully to the surface alone while hundreds of milligrams per liter of milky oil sail straight under the effluent baffle! Now turn on the serpentine pipe flocculator in Panel One. Instead of giant concrete flash-mix tanks, modern DAF plants dose Polyaluminum Chloride—PAC—or ferric coagulant directly into a looped stainless pipe mixer. First, positively charged metal ions neutralize the negative emulsion charge and crack microscopic oil droplets free. Thirty seconds downstream, a tiny dose of flocculant polymer stitches those destabilized droplets into tough, water-repelling—hydrophobic—flocs. Because those flocs actively hate water, the moment they collide with a forty-micron air bubble in the Contact Zone, they snap together tightly."
+        },
+        {
+          "id": "ch4_contact_separation_skimmer",
+          "pill": "CHAPTER 4 · INSIDE THE DAF TANK",
+          "sub": "CHAPTER 4 · CONTACT ZONE → SLOPED BAFFLE → SEPARATION ZONE → TOP SKIMMER",
+          "caption": "Contact Zone pairs flocs with white-water micro-bubbles; Separation Zone floats them at 10–15 m/h into a 3–5% DS surface blanket skimmed cleanly off!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "optimal_daf",
+            "satBar": 5.0,
+            "recPct": 30,
+            "instant": true,
+            "highlight": "contact",
+            "callout": "CONTACT ZONE: GENTLE RISING MIX PAIRS FLOCS WITH 40 μm MICRO-BUBBLES!"
+          },
+          "cues": [
+            {
+              "at": 0.42,
+              "highlight": "skimmer",
+              "callout": "CHAIN-FLIGHT SKIMMER SCRAPES 4.2% DS FLOAT UP THE BEACH INTO SLUDGE HOPPER!"
+            },
+            {
+              "at": 0.76,
+              "highlight": "effluent",
+              "callout": "CLARIFIED SUBNATANT EXITS UNDER THE BAFFLE WITH 95% FOG REMOVED!"
+            }
+          ],
+          "narration": "Step inside the cutaway DAF tank in the center panel and trace the hydraulic geometry. Flocculated wastewater enters the bottom left Contact Zone right beside the white-water release manifold. A sloped internal baffle guides the rising bubble-floc mixture upward smoothly, giving micro-bubbles sixty to ninety seconds of gentle collision time to coat and trap inside every floc without violent turbulence. Once the buoyant bubble-floc clusters clear the top of the sloped baffle, they enter the wide, quiescent Separation Zone. Here, downward water velocity stays slow while the air-laden flocs rise rapidly to the water surface, building a thick, stable floating sludge blanket. Notice the huge hidden bonus for downstream sludge handling: because the floating blanket sits slightly above the waterline, free water naturally drains back down out of the float! That means DAF float routinely hits three to five percent dry solids—three to five times thicker than conventional clarifier waste sludge, slashing downstream belt-press size! Slow-moving stainless chain-flight paddles sweep the thick float gently up an inclined beach into the sludge hopper, while crystal-clear clarified effluent dips underneath the right-hand underflow baffle and over the adjustable level weir."
+        },
+        {
+          "id": "ch5_fatal_recycle_mistake",
+          "pill": "CHAPTER 5 · TWO FATAL DESIGN MISTAKES",
+          "sub": "CHAPTER 5 · NEVER PRESSURIZE RAW OIL FEED — ALWAYS RECYCLE CLARIFIED EFFLUENT!",
+          "caption": "Pressurizing raw oily feed emulsifies oil in pump impellers & clogs nozzles; dropping below 3.5 bar produces coarse bubbles that rip flocs apart!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "raw_pressurize_fail",
+            "satBar": 5.0,
+            "recPct": 30,
+            "instant": true,
+            "highlight": "saturator",
+            "callout": "MISTAKE #1: PRESSURIZING RAW FEED CREATES PERMANENT MILK EMULSION!"
+          },
+          "cues": [
+            {
+              "at": 0.52,
+              "mode": "coarse_bubble_fail",
+              "satBar": 1.5,
+              "highlight": "contact",
+              "callout": "MISTAKE #2: LOW PRESSURE (1.5 bar) → COARSE >1 mm BUBBLES SHRED FLOCS!"
+            }
+          ],
+          "narration": "Watch two classic engineering mistakes that ruin brand-new DAF installations on commissioning day. Mistake Number One is full-flow pressurization on oily or flocculated wastewater. A junior engineer thinks: why bother recycling thirty percent of the effluent when I can just pump the raw feed straight through the five-bar saturator? Look at what happens in the simulator! Passing raw oily wastewater through a high-head multistage centrifugal recycle pump acts like a commercial kitchen blender—shearing free oil droplets into micron-scale permanent emulsions that even heavy PAC doses struggle to crack, while grease and stringy solids immediately plug the narrow saturator packing and release nozzles! That is why industrial DAFs almost universally use CLARIFIED RECYCLE: pulling twenty to forty percent of clean, oil-free water from the effluent chamber to pressurize with air, keeping the saturator spotless and protecting fragile flocs from pump shear. Now watch Mistake Number Two: starving the air saturator down to one point five bar. Instead of a calm milky fog of forty-micron bubbles, giant millimeter bubbles erupt upward like boiling water, ripping fragile flocs apart and driving effluent FOG straight back past two hundred milligrams per liter!"
+        },
+        {
+          "id": "ch6_air_to_solids_ratio",
+          "pill": "CHAPTER 6 · SIZING THE A/S RATIO",
+          "sub": "CHAPTER 6 · AIR-TO-SOLIDS RATIO (A/S = 0.02–0.04) & SURFACE LOADING RATE",
+          "caption": "Engineers size DAF recycle %Q using Air-to-Solids ratio A/S = (Air Released × Recycle Flow) / Solids Load — typically 0.02–0.04 mg air per mg TSS!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "optimal_daf",
+            "satBar": 5.0,
+            "recPct": 15,
+            "instant": true,
+            "highlight": "saturator",
+            "callout": "LOW RECYCLE (15%) -> A/S DROPS TO 0.018 — NOT ENOUGH LIFT FOR HIGH TSS!"
+          },
+          "cues": [
+            {
+              "at": 0.45,
+              "recPct": 30,
+              "highlight": "contact",
+              "callout": "30% RECYCLE @ 5 BAR -> A/S = 0.035 (OPTIMAL 0.02–0.04 LIFT RANGE!)"
+            },
+            {
+              "at": 0.78,
+              "recPct": 45,
+              "highlight": "effluent",
+              "callout": "OVER-RECYCLING (>45%) WASTES PUMP kWh & OVERLOADS HYDRAULIC VELOCITY!"
+            }
+          ],
+          "narration": "How do process engineers size the exact recycle pump flow rate for a real factory? They calculate the Air-to-Solids ratio—A over S—defined as the milligrams of micro-bubble air released per milligram of incoming suspended solids and oil. For most industrial and food-processing wastewaters, the proven target is zero point zero two to zero point zero four. Watch the telemetry card as we sweep recycle flow across the simulator. At eight hundred milligrams per liter of influent solids and just fifteen percent recycle, A over S dips below zero point zero two—there simply are not enough micro-bubbles to buoy up every heavy floc, so solids start escaping into the effluent. Dial recycle up to thirty percent at five bar, and A over S locks right into zero point zero three five: complete white-water coverage and ninety-five percent FOG capture! What if an operator blindly cranks recycle up to fifty percent? You burn fifty percent more high-pressure pump power AND push too much hydraulic velocity through the Separation Zone, sweeping flocs downward toward the underflow baffle! Remember also: always include a bottom grit auger or V-hopper under every DAF tank—because heavy quartz sand and metal fines still sink even when oil floats!"
+        },
+        {
+          "id": "ch7_separation_matrix",
+          "pill": "CHAPTER 7 · SEPARATION MATRIX",
+          "sub": "CHAPTER 7 · CLARIFIER vs. API SEPARATOR vs. DAF vs. HIGH-RATE PLATE DAF",
+          "caption": "Gravity Clarifier wins dense bio-flocs; API Separator strips coarse refinery oil (>150 μm); DAF dominates emulsified FOG, dairy, pulp & SWRO red-tide algae!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "daf_matrix",
+            "mode": "optimal_daf",
+            "satBar": 5.0,
+            "recPct": 30,
+            "instant": true,
+            "highlight": "m3",
+            "callout": null
+          },
+          "cues": [
+            { "at": 0.25, "highlight": "m1" },
+            { "at": 0.48, "highlight": "m2" },
+            { "at": 0.70, "highlight": "m3" },
+            { "at": 0.88, "highlight": "m4" }
+          ],
+          "narration": "So when should you specify a DAF instead of a gravity clarifier or an API oil-water separator? Compare all four separation technologies in our engineering matrix. Row One: a Gravity Secondary Clarifier runs at just zero point eight to one point five meters per hour—ideal for dense biological activated sludge flocs that settle naturally with minimal electrical power, but helpless against floating oil and buoyant algae. Row Two: an API or corrugated-plate separator uses passive gravity buoyancy to skim free oil droplets larger than one hundred fifty microns—zero chemicals, low energy, great as a roughing pre-cut at oil refineries, yet unable to remove chemically emulsified fats. Row Three: Conventional Dissolved Air Flotation runs at ten to fifteen meters per hour—roughly five times smaller than a clarifier—removing ninety to ninety-eight percent of emulsified oil, dairy fats, slaughterhouse blood solids, and paper fibers while delivering thick three-to-five percent float sludge. Finally, Row Four: High-Rate Lamella Plate DAF packs inclined stainless plates inside the separation zone to hit twenty to thirty-five meters per hour! That ultra-compact design has become the global gold standard upstream of seawater reverse osmosis desalination plants—protecting billion-dollar RO membranes whenever toxic red-tide algae blooms hit the coastal intake."
+        },
+        {
+          "id": "ch8_interactive_lab_cta",
+          "pill": "CHAPTER 8 · INTERACTIVE DAF LAB",
+          "sub": "CHAPTER 8 · SWEEP SATURATOR PRESSURE & RECYCLE %Q LIVE IN YOUR BROWSER!",
+          "caption": "Open the free Dissolved Air Flotation Lab linked below — test 1.5–6.5 bar, coarse bubble shear, raw-feed emulsion failure & A/S ratio live!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "optimal_daf",
+            "satBar": 5.0,
+            "recPct": 30,
+            "instant": true,
+            "highlight": "contact",
+            "callout": "OPEN FREE INTERACTIVE DAF ENGINEERING LAB IN DESCRIPTION!"
+          },
+          "cues": [
+            {
+              "at": 0.35,
+              "mode": "coarse_bubble_fail",
+              "satBar": 1.5,
+              "highlight": "saturator",
+              "callout": "TRIGGER COARSE BUBBLE SHEAR & RAW-FEED EMULSION FAILURE LIVE!"
+            },
+            {
+              "at": 0.70,
+              "mode": "optimal_daf",
+              "satBar": 5.0,
+              "recPct": 30,
+              "highlight": "skimmer",
+              "callout": "SUBSCRIBE TO @WATERTECHEXPLAINED — WHAT PRESSURE & % RECYCLE DO YOU RUN?"
+            }
+          ],
+          "narration": "Want to experiment with Henry's Law and DAF flotation physics yourself? Open our free interactive Dissolved Air Flotation Lab linked right below in the description—no login required. Slide saturator pressure from one point five to six point five bar, sweep clarified recycle from ten to fifty percent, trigger coarse-bubble floc shear, raw-feed emulsion failure, or zero-coagulant breakthrough, and watch bubble diameter, Air-to-Solids ratio, float dryness, and effluent FOG update live at sixty frames per second. Subscribe to WaterTech Explained for weekly real-world water and wastewater engineering breakdowns, drop a comment telling us what saturator pressure, recycle ratio, and PAC-polymer recipe you run on your industrial or desalination DAF, and we will see you in the next episode."
+        }
+      ]
+    },
+    "short_60s": {
+      "label": "EP #10 Vertical Short v2 (~50s · 9:16 60fps · 5-Bar DAF Micro-Bubbles · Kokoro-82M)",
+      "warmup_frames": 60,
+      "chapters": [
+        {
+          "id": "s1_hook_white_water",
+          "pill": "5-BAR MICRO-BUBBLES!",
+          "sub": "WHY DAF FLOATS OIL 10× FASTER THAN GRAVITY!",
+          "caption": "DAF dissolves air at 5 bar and flashes billions of 40 μm micro-bubbles — lifting 95% of oil & grease in a 5× smaller tank!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "optimal_daf",
+            "satBar": 5.0,
+            "recPct": 30,
+            "instant": true,
+            "highlight": "contact",
+            "callout": "5.0 BAR → 40 μm MICRO-BUBBLES CUT 95% FOG!"
+          },
+          "cues": [
+            {
+              "at": 0.56,
+              "scene": "henrys_law",
+              "satBar": 5.0
+            }
+          ],
+          "narration": "Why do food factories and desalination plants dissolve air at FIVE bar of pressure? Because oil, grease, and algae refuse to sink! Flashing five-bar water creates billions of forty-micron micro-bubbles—turning water milky white and floating ninety-five percent of oil in a tank five times smaller than a clarifier!"
+        },
+        {
+          "id": "s2_fatal_mistakes",
+          "pill": "TWO FATAL DAF MISTAKES",
+          "sub": "NEVER PRESSURIZE RAW OILY FEED!",
+          "caption": "Pumping raw oil through 5-bar pumps emulsifies it into milk; dropping below 3.5 bar makes coarse bubbles that tear flocs apart!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "coarse_bubble_fail",
+            "satBar": 1.5,
+            "recPct": 30,
+            "instant": true,
+            "highlight": "saturator",
+            "callout": "1.5 BAR → COARSE BUBBLES SHRED OIL FLOCS!"
+          },
+          "narration": "Two mistakes ruin DAF plants fast: drop below three point five bar and coarse bubbles shred oil flocs; pressurize raw oily feed and pump shear blends oil into permanent milk! Always recycle clarified effluent!"
+        },
+        {
+          "id": "s3_daf_fix_cta",
+          "pill": "30% CLARIFIED RECYCLE",
+          "sub": "FREE DAF LAB IN LINK!",
+          "caption": "PAC + Polymer + 5 bar 30% Clarified Recycle hits 4.2% DS thick float & cuts 95% FOG! Try the free DAF Lab!",
+          "visual_layer": "cad_v3",
+          "params": {
+            "scene": "sim",
+            "mode": "optimal_daf",
+            "satBar": 5.0,
+            "recPct": 30,
+            "instant": true,
+            "highlight": "skimmer",
+            "callout": "PAC + 5 BAR 30% RECYCLE → 4.2% DS FLOAT & 95% FOG CUT!"
+          },
+          "narration": "Pair PAC and polymer with thirty percent clarified recycle at five bar for ninety-five percent oil removal! Test the free DAF Lab on WaterTech Explained!"
+        }
+      ]
+    }
+  }
+}
