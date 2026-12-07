@@ -27,16 +27,17 @@ on:
           - "1080x1920"
           - "1280x720"
       tts:
-        description: "Narrator TTS engine (kokoro = Kokoro-82M Apache 2.0, edge = edge-tts)"
+        description: "Narrator TTS engine (kokoro = EN Kokoro-82M Apache 2.0, vieneu = VN VieNeu-TTS v3 48kHz Apache 2.0, edge = edge-tts)"
         type: choice
         default: "kokoro"
         options:
           - kokoro
+          - vieneu
           - edge
       voice:
-        description: "Voice name (Kokoro: am_michael/bm_george | Edge: en-US-ChristopherNeural)"
+        description: "Voice (Kokoro EN: am_michael:0.6+bm_george:0.4 | VieNeu VN: Hải Đăng | Edge: en-US-ChristopherNeural)"
         type: string
-        default: "am_michael"
+        default: "am_michael:0.6+bm_george:0.4"
       send_telegram:
         description: "Send rendered MP4 directly to Telegram Studio group (skipped if >48MB)"
         type: boolean
@@ -69,6 +70,13 @@ jobs:
           path: assets/kokoro
           key: kokoro-onnx-v1.0
 
+      - name: Cache VieNeu-TTS v3 HuggingFace weights
+        if: ${{ inputs.tts == 'vieneu' }}
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: vieneu-tts-v3-${{ runner.os }}-v1
+
       - name: Install dependencies (ffmpeg, playwright, TTS)
         run: |
           sudo apt-get update -qq
@@ -76,6 +84,8 @@ jobs:
           pip install --quiet playwright edge-tts
           if [ "${{ inputs.tts }}" = "kokoro" ]; then
             pip install --quiet kokoro-onnx soundfile numpy
+          elif [ "${{ inputs.tts }}" = "vieneu" ]; then
+            pip install --quiet vieneu soundfile numpy
           fi
           if [ "${{ steps.pw-cache.outputs.cache-hit }}" != "true" ]; then
             playwright install chromium

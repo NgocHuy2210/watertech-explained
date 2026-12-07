@@ -67,17 +67,41 @@ def _download_if_missing(url: str, dst: Path):
     urllib.request.urlretrieve(url, str(dst))
 
 
-class KokoroEngine:
-    """Unified wrapper supporting PyTorch `kokoro` (GPU/CPU) and `kokoro-onnx`."""
+DEFAULT_WATERTECH_VOICE = "am_michael:0.6+bm_george:0.4"
 
-    def __init__(self, voice: str = "am_michael", speed: float = 1.02, backend: str = "auto", cache_dir: Path = None):
-        self.voice = voice
+
+def _parse_voice_blend(voice_spec: str) -> list:
+    """Parse single voice ('am_michael') or weighted blend ('am_michael:0.6+bm_george:0.4')."""
+    raw = (voice_spec or DEFAULT_WATERTECH_VOICE).strip()
+    parts = [p.strip() for p in raw.split("+") if p.strip()]
+    parsed = []
+    for p in parts:
+        if ":" in p:
+            name, w_str = p.split(":", 1)
+            parsed.append((name.strip(), float(w_str.strip())))
+        else:
+            parsed.append((p, 1.0))
+    if not parsed:
+        return [("am_michael", 0.6), ("bm_george", 0.4)]
+    total = sum(w for _, w in parsed) or 1.0
+    return [(n, w / total) for n, w in parsed]
+
+
+class KokoroEngine:
+    """Unified wrapper supporting PyTorch `kokoro` (GPU/CPU) and `kokoro-onnx`, including custom blended voices."""
+
+    def __init__(self, voice: str = DEFAULT_WATERTECH_VOICE, speed: float = 1.02, backend: str = "auto", cache_dir: Path = None):
+        self.voice = voice or DEFAULT_WATERTECH_VOICE
+        self.voice_parts = _parse_voice_blend(self.voice)
         self.speed = float(speed)
-        self.lang_code = "b" if voice.startswith(("bf_", "bm_")) else "a"
+        # Use primary (heaviest) voice prefix for phonemizer language
+        primary_voice = max(self.voice_parts, key=lambda x: x[1])[0]
+        self.lang_code = "b" if primary_voice.startswith(("bf_", "bm_")) else "a"
         self.onnx_lang = "en-gb" if self.lang_code == "b" else "en-us"
         self.backend = None
         self._pipe = None
         self._onnx = None
+        self._resolved_voice = None
         self.cache_dir = cache_dir or (Path(__file__).resolve().parent.parent / "assets" / "kokoro")
 
         order = ["torch", "onnx"] if backend == "auto" else [backend]
@@ -89,6 +113,14 @@ class KokoroEngine:
 
                     self._pipe = KPipeline(lang_code=self.lang_code)
                     self.backend = "torch"
+                    if len(self.voice_parts) == 1:
+                        self._resolved_voice = self.voice_parts[0][0]
+                    else:
+                        blended = None
+                        for vname, w in self.voice_parts:
+                            vt = self._pipe.load_voice(vname)
+                            blended = (vt * w) if blended is None else (blended + vt * w)
+                        self._resolved_voice = blended
                     print(f"[KOKORO] Loaded PyTorch KPipeline (lang={self.lang_code}, voice={self.voice})", flush=True)
                     return
                 except Exception as exc:
@@ -103,6 +135,14 @@ class KokoroEngine:
                     _download_if_missing(ONNX_VOICES_URL, voices_p)
                     self._onnx = Kokoro(str(model_p), str(voices_p))
                     self.backend = "onnx"
+                    if len(self.voice_parts) == 1:
+                        self._resolved_voice = self.voice_parts[0][0]
+                    else:
+                        blended = None
+                        for vname, w in self.voice_parts:
+                            vs = self._onnx.get_voice_style(vname)
+                            blended = (vs * w) if blended is None else (blended + vs * w)
+                        self._resolved_voice = blended
                     print(f"[KOKORO] Loaded kokoro-onnx (lang={self.onnx_lang}, voice={self.voice})", flush=True)
                     return
                 except Exception as exc:
@@ -126,7 +166,7 @@ class KokoroEngine:
 
         if self.backend == "torch":
             chunks = []
-            for _, _, audio in self._pipe(clean_text, voice=self.voice, speed=self.speed, split_pattern=r"\n+"):
+            for _, _, audio in self._pipe(clean_text, voice=self._resolved_voice, speed=self.speed, split_pattern=r"\n+"):
                 if audio is not None and len(audio) > 0:
                     chunks.append(np.asarray(audio, dtype=np.float32))
             if not chunks:
@@ -135,7 +175,7 @@ class KokoroEngine:
             sr = 24000
         else:
             full_audio, sr = self._onnx.create(
-                clean_text, voice=self.voice, speed=self.speed, lang=self.onnx_lang
+                clean_text, voice=self._resolved_voice, speed=self.speed, lang=self.onnx_lang
             )
             full_audio = np.asarray(full_audio, dtype=np.float32)
 
@@ -307,7 +347,7 @@ def main():
     parser.add_argument("--storyboard", required=True, help="Path to storyboard JSON")
     parser.add_argument("--mode", default="full_episode", help="Storyboard mode key")
     parser.add_argument("--out-dir", default="output/ep01_audio", help="Output folder for WAVs, M4A, SRT, timing.json")
-    parser.add_argument("--voice", default="am_michael", help="Kokoro voice (am_michael, am_adam, bm_george, af_heart)")
+    parser.add_argument("--voice", default=DEFAULT_WATERTECH_VOICE, help="Kokoro voice or weighted blend (e.g. am_michael:0.6+bm_george:0.4)")
     parser.add_argument("--speed", type=float, default=1.02, help="Speaking speed (default 1.02)")
     parser.add_argument("--backend", choices=["auto", "torch", "onnx"], default="auto", help="Kokoro backend")
     parser.add_argument("--pad", type=float, default=0.65, help="Pause seconds between chapters")

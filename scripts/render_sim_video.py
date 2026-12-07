@@ -96,15 +96,28 @@ def build_audio_track(
                 raise FileNotFoundError(f"Missing chapter audio ch_{idx:02d}_raw.(wav|mp3) in {audio_dir}")
     elif tts_engine == "kokoro":
         sys.path.insert(0, str(Path(__file__).resolve().parent))
-        from synth_kokoro_narration import KokoroEngine
+        from synth_kokoro_narration import DEFAULT_WATERTECH_VOICE, KokoroEngine
 
-        k_voice = voice if "_" in voice else "am_michael"
+        k_voice = voice if ("_" in voice or "+" in voice) else DEFAULT_WATERTECH_VOICE
         engine = KokoroEngine(voice=k_voice, speed=kokoro_speed)
         for idx, ch in enumerate(chapters):
             raw_wav = work_dir / f"ch_{idx:02d}_raw.wav"
             print(f"[KOKORO] Synthesizing chapter {idx + 1}/{len(chapters)}: {ch['pill']}", flush=True)
             engine.synthesize(ch["narration"], raw_wav)
             raw_paths.append(str(raw_wav))
+    elif tts_engine == "vieneu":
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from synth_vieneu_narration import VieNeuEngine
+
+        engine = VieNeuEngine(voice=voice)
+        try:
+            for idx, ch in enumerate(chapters):
+                raw_wav = work_dir / f"ch_{idx:02d}_raw.wav"
+                print(f"[VIENEU] Synthesizing chapter {idx + 1}/{len(chapters)}: {ch['pill']}", flush=True)
+                engine.synthesize(ch["narration"], raw_wav)
+                raw_paths.append(str(raw_wav))
+        finally:
+            engine.close()
     else:
         async def _gen_all():
             for idx, ch in enumerate(chapters):
@@ -500,8 +513,8 @@ def main():
     parser.add_argument("--out", default="output/sim_video.mp4", help="Output MP4 path")
     parser.add_argument("--resolution", default="1920x1080", help="WxH resolution, e.g. 1920x1080 or 1280x720")
     parser.add_argument("--fps", type=int, default=60, help="Target locked framerate (30 or 60)")
-    parser.add_argument("--tts", choices=["edge", "kokoro"], default="edge", help="TTS provider (edge or kokoro)")
-    parser.add_argument("--voice", default="en-US-ChristopherNeural", help="Voice name (edge-tts or kokoro e.g. am_michael)")
+    parser.add_argument("--tts", choices=["edge", "kokoro", "vieneu"], default="kokoro", help="TTS provider (kokoro EN, vieneu VN 48kHz, or edge)")
+    parser.add_argument("--voice", default="am_michael:0.6+bm_george:0.4", help="Voice (Kokoro EN blend, VieNeu VN e.g. Hải Đăng, or edge-tts)")
     parser.add_argument("--rate", default="+4%", help="edge-tts speaking rate")
     parser.add_argument("--kokoro-speed", type=float, default=1.02, help="Kokoro-82M speaking speed")
     parser.add_argument("--audio-dir", default="", help="Optional folder with pre-rendered ch_00_raw.wav files")
