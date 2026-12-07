@@ -1,36 +1,41 @@
-# Reddit Organic Post (`EP #13`) — Stop Memorizing 8.34 (Native 47s Video + Free Interactive Lab)
+# Reddit Organic Post (`EP #13`) — Grade 1–2 Exam Math 3-Slide Visual Cheat Sheet
 
 > **Target Subreddit:** `r/Wastewater`
-> **Post Type:** **NATIVE VIDEO POST** (upload `ep13_short_834_en.mp4` directly to Reddit — **NO YouTube link!**)
+> **Post Type:** **NATIVE IMAGE GALLERY (3 slides)** — *Verified 2026-12-07: `r/Wastewater` disables native Video uploads (`VIDEO enabled=false`), so use 3 crisp high-res PNG slides instead!*
 > **Post Flair:** `Study tips / ?s`
-> **User Flair:** `VN | Wastewater Engineer` (`u/Huyday2210`)
+> **User Flair:** `VN | Wastewater Engineer` (`u/Huyday2210`, REQUIRED by Rule #5)
 > **Best Posting Window:** **20:00–22:00 GMT+7** (`08:00–10:00 EST`, US morning shift/study window)
-> **Zero Self-Promo Rule:** Do NOT drop a YouTube link in the body or first comment. Share ONLY the free no-login interactive lab link in the post body and ask operators which exam math topic trips people up next.
+> **STRICT ZERO-LINK RULE (Verified 2026-12-07):** `r/Wastewater` Rule #3 (`Ads, Spam, Links, Jobs`) AutoModerator immediately removes posts containing **ANY external URL** (even free `github.io` browser labs) from low-karma accounts (`<15–20` sub karma). **Put ZERO URLs in the post body or comment #1!** Share the free sandbox URL ONLY when an operator explicitly replies asking for it, or after a moderator approves via Modmail.
 
 ---
 
-## Title (Copy-Paste)
+## Images to Attach (Exact Order 1 → 3)
+1. `01_pounds_834.png` — *Why 8.34 Works (Million-Cancels-Million + Davidson Pie + 12.5% Bleach Trap)*
+2. `02_hydraulics_748_231.png` — *The Only 2 Hydraulic Numbers You Need: 7.48 & 2.31*
+3. `03_fm_ratio.png` — *F/M Ratio Is Just The Pounds Formula Twice!*
+
+---
+
+## Title (Copy-Paste — Zero Link / Zero Promo)
 
 ```text
-For anyone studying for Grade 1–2 wastewater math: 47-second visual breakdown of why 8.34 works + the 12.5% bleach exam trap (plus a free browser sandbox)
+For anyone studying for Grade 1-2 wastewater math: 3 visual cheat sheets for 8.34 (+ 12.5% bleach trap), 7.48/2.31, and F/M ratio
 ```
 
 ---
 
-## Body / Video Caption (Copy-Paste)
+## Body / Image Caption (Copy-Paste — STRICTLY ZERO URLs!)
 
 ```text
-Saw a few posts here this week asking which wastewater math formulas to focus on for Grade 1/2 exams, so I put together a quick visual breakdown of the Pounds Formula (why the two "millions" in MGD and mg/L cancel out so only 8.34 survives) and the classic 12.5% sodium hypochlorite divide-vs-multiply trap.
+Saw a few posts here this week asking which wastewater math formulas to focus on for Grade 1-2 exams, so I put together 3 visual breakdowns covering why the two millions cancel out in 8.34 (plus the classic 12.5% sodium hypochlorite divide-vs-multiply trap), how 7.48 and 2.31 actually work, and why F/M ratio is just the Pounds Formula twice.
 
-If you want to drag the flow, concentration, purity %, tank detention time, or F/M sliders yourself, I also put the interactive visual sandbox up for free (runs right in browser, no sign-up, no paywall):
-https://ngochuy2210.github.io/watertech-explained/simulations/exam_math_intuition_lab.html
-
-For operators who recently sat Grade 1–3 (ABC / CA / FL / state exams): which math topic tripped you up the most on test day — MCRT/WAS wasting, State Point/clarifier loading, pump TDH, or anaerobic digester VSR%? Happy to build the next visual sandbox around whichever one helps most.
+For operators who recently sat Grade 1-3 (ABC / CA / FL / state exams): which math topic tripped you up the most on test day - MCRT/WAS wasting, State Point/clarifier loading, pump TDH, or anaerobic digester VSR%? Happy to put together the next visual cheat sheet around whichever one helps most.
 ```
 
 ---
 
 ## Engagement Guardrails (Critical for Karma & Real Feedback)
-1. **DO NOT** post a YouTube link in the first comment!
-2. If anyone asks *"Do you have a longer video walkthrough?"*, ONLY THEN reply politely with `https://www.youtube.com/watch?v=Tu4mH9SFV-g` (once public) or share the next breakdown.
-3. Reply thoughtfully to every comment within 12 hours — the top-voted comment topic (`MCRT`, `State Point`, `Pump TDH`, `Lagoon/Digester`) will directly guide `EP #14`!
+1. **ZERO external URLs** (no `github.io`, no `youtube.com`) in the post body or first comment!
+2. Build `15–20+` genuine comment karma on `r/Wastewater` first by answering operator exam & process questions with zero links.
+3. ONLY if someone asks *"Do you have an interactive calculator / longer walkthrough?"*, reply politely with `https://ngochuy2210.github.io/watertech-explained/simulations/exam_math_intuition_lab.html` (and never drop YouTube links unless specifically requested).
+4. Reply thoughtfully to every comment within 12 hours — the top-voted comment topic (`MCRT`, `State Point`, `Pump TDH`, `Lagoon/Digester`) will directly guide `EP #14`!
