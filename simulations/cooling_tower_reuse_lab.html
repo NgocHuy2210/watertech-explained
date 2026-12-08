@@ -332,6 +332,133 @@
     }
     ctx.restore();
 
+    const narrow = portrait && W < 620;
+
+    // =========================================================================
+    // NARROW MOBILE PHONE LAYOUT (360-619px — 100% CRISP, ZERO OVERLAP!)
+    // =========================================================================
+    if (narrow) {
+      const mPad = 8;
+      const mW = W - mPad * 2;
+      const banY = topY + 14;
+      const isWarn = ch.scaling;
+      const banTxt = ch.scaling
+        ? `ALARM: ${ch.limitingIon} BITES @ ${ch.maxSafeCoc}× · SiO₂ ${ch.recSio2} · NH₃ ${ch.recNh3}`
+        : `SAFE @ ${ch.coc.toFixed(1)}× · SiO₂ ${ch.recSio2}/150 · NH₃ ${ch.recNh3}/5.0`;
+      rr(mPad, banY - 12, mW, 24, 7);
+      ctx.fillStyle = isWarn ? "rgba(153, 27, 27, 0.94)" : "rgba(6, 78, 59, 0.94)"; ctx.fill();
+      ctx.strokeStyle = isWarn ? "#f87171" : "#34d399"; ctx.lineWidth = 1.4; ctx.stroke();
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillStyle = isWarn ? "#fecaca" : "#a7f3d0"; ctx.font = "900 10.5px Inter, system-ui, sans-serif";
+      ctx.fillText(banTxt, W / 2, banY, mW - 14);
+      ctx.textBaseline = "alphabetic";
+
+      const mTop = banY + 18;
+      const mKpiH = 92;
+      const mStageBot = botY - mKpiH - 8;
+      const mStageH = Math.max(180, mStageBot - mTop);
+      const gapY = 8;
+      const z1H = Math.max(46, mStageH * 0.20);
+      const z2H = Math.max(54, mStageH * 0.24);
+      const z3H = mStageH - z1H - z2H - gapY * 2;
+      const z1Y = mTop, z2Y = z1Y + z1H + gapY, z3Y = z2Y + z2H + gapY;
+
+      // 1. AS-BUILT WWTP
+      rr(mPad, z1Y, mW, z1H, 10);
+      ctx.fillStyle = "rgba(15, 39, 66, 0.92)"; ctx.fill();
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 1.4; ctx.stroke();
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#38bdf8"; ctx.font = "900 10.5px Inter, system-ui, sans-serif";
+      ctx.fillText("1. AS-BUILT CLASS A WWTP (500 m³/d)", mPad + 10, z1Y + 16, mW - 20);
+      ctx.fillStyle = "#cbd5e1"; ctx.font = "700 9.5px Inter, system-ui, sans-serif";
+      ctx.fillText(
+        state.mode === "class_a_fail"
+          ? "MBBR → 2× Sand Filters → Ca(OCl)₂ → Direct to Tower (+Ca²⁺/Cl₂)"
+          : "MBBR → 2× Sand Filters (<2 NTU) · Side-stream tapped BEFORE Cl₂",
+        mPad + 10, z1Y + z1H - 10, mW - 20
+      );
+
+      // Connector 1 -> 2
+      drawOrthPipe([[W / 2, z1Y + z1H], [W / 2, z2Y]], state.mode === "class_a_fail" ? "#f59e0b" : "#38bdf8", 4);
+
+      // 2. POLISHING SKID
+      rr(mPad, z2Y, mW, z2H, 10);
+      ctx.fillStyle = "rgba(13, 35, 60, 0.94)"; ctx.fill();
+      ctx.strokeStyle = state.mode === "split_ro_fix" ? "#34d399" : (state.mode === "softener_nf" ? "#38bdf8" : "#f59e0b");
+      ctx.lineWidth = 1.5; ctx.stroke();
+      const m2Map = {
+        class_a_fail: ["2. DIRECT PIPE — 0% ION REMOVAL", "#fbbf24", "SiO₂ 35 · CaCO₃ 192 · PO₄ 7.5 · NH₃ 1.5 mg/L pass 100%"],
+        uf_only_trap: ["2. UF ONLY (0.02 μm) — IONS SLIP THROUGH", "#f87171", "Turbidity <0.2 NTU, but SiO₂ 35 · Ca 180 · NH₃ 1.5 pass!"],
+        split_ro_fix: [`2. P-TRIM + UF + ${Math.round(state.roSplit)}% SPLIT-STREAM RO`, "#34d399", `96–98% SiO₂/Ca & 88% NH₄⁺ cut · Reject ${ch.rejectPct}% (~${ch.roRejectM3d} m³/d)`],
+        softener_nf: ["2. P-TRIM + UF + Na⁺ IX / NF (LOW SiO₂)", "#38bdf8", `90% Hardness + ~50% NH₄⁺ cut · Low Reject ${ch.rejectPct}%`]
+      };
+      const [m2T, m2C, m2S] = m2Map[state.mode];
+      ctx.textAlign = "left";
+      ctx.fillStyle = m2C; ctx.font = "900 10.5px Inter, system-ui, sans-serif";
+      ctx.fillText(m2T, mPad + 10, z2Y + 17, mW - 20);
+      ctx.fillStyle = "#e2e8f0"; ctx.font = "700 9.5px Inter, system-ui, sans-serif";
+      ctx.fillText(m2S, mPad + 10, z2Y + z2H - 11, mW - 20);
+
+      // Connector 2 -> 3
+      drawOrthPipe([[W / 2, z2Y + z2H], [W / 2, z3Y]], ch.scaling ? "#ef4444" : "#34d399", 4);
+
+      // 3. DATA CENTER COOLING TOWER + 4-BAR LOOP CHEMISTRY
+      rr(mPad, z3Y, mW, z3H, 10);
+      ctx.fillStyle = ch.scaling ? "rgba(48, 16, 28, 0.92)" : "rgba(10, 40, 54, 0.92)"; ctx.fill();
+      ctx.strokeStyle = ch.scaling ? "#ef4444" : "#34d399"; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.textAlign = "left";
+      ctx.fillStyle = ch.scaling ? "#fca5a5" : "#6ee7b7"; ctx.font = "900 10.5px Inter, system-ui, sans-serif";
+      ctx.fillText(`3. COOLING TOWER @ ${ch.coc.toFixed(1)}× COC`, mPad + 10, z3Y + 16, mW * 0.62);
+      ctx.textAlign = "right";
+      ctx.fillStyle = ch.scaling ? "#fca5a5" : "#a7f3d0"; ctx.font = "800 9.5px Inter, system-ui, sans-serif";
+      ctx.fillText(ch.scaling ? "⚠ TUBE SCALE/SCC!" : "✓ CLEAN TUBES", mPad + mW - 10, z3Y + 16, mW * 0.36);
+
+      const mBars = [
+        { lbl: `SiO₂: ${ch.recSio2} / 150 mg/L`, val: ch.recSio2, max: 220, lim: 150, col: ch.recSio2 > 150 ? "#ef4444" : "#10b981" },
+        { lbl: `Hardness: ${ch.recHard} / 650 mg/L`, val: ch.recHard, max: 1100, lim: 650, col: ch.recHard > 650 ? "#f59e0b" : "#38bdf8" },
+        { lbl: `PO₄-P: ${ch.recPo4} / 15 mg/L`, val: ch.recPo4, max: 45, lim: 15, col: ch.recPo4 > 15 ? "#ef4444" : "#a78bfa" },
+        { lbl: `NH₃-N: ${ch.recNh3} / 5.0 mg/L (Cu/Cl₂)`, val: ch.recNh3, max: 12, lim: 5.0, col: ch.recNh3 > 5.0 ? "#ef4444" : "#22d3ee" }
+      ];
+      const mbX = mPad + 10, mbW = mW - 20;
+      const mbStep = Math.max(20, (z3H - 26) / 4);
+      mBars.forEach((b, bi) => {
+        const by = z3Y + 28 + bi * mbStep;
+        ctx.textAlign = "left"; ctx.fillStyle = "#e2e8f0"; ctx.font = "800 9.5px Inter, system-ui, sans-serif";
+        ctx.fillText(b.lbl, mbX, by, mbW);
+        const rY = by + 4, rH = Math.max(6, Math.min(8, mbStep - 14));
+        rr(mbX, rY, mbW, rH, 4); ctx.fillStyle = "#1e293b"; ctx.fill();
+        rr(mbX, rY, Math.max(5, mbW * Math.min(1, b.val / b.max)), rH, 4); ctx.fillStyle = b.col; ctx.fill();
+        const lx = mbX + (b.lim / b.max) * mbW;
+        ctx.strokeStyle = "#fef08a"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(lx, rY - 2); ctx.lineTo(lx, rY + rH + 2); ctx.stroke();
+      });
+
+      // Compact 2x2 KPI Cards
+      const kpiY = mStageBot + 6;
+      const mCards = [
+        { lbl: "LOOP SiO₂", val: `${ch.recSio2} mg/L`, sub: `MU ${ch.sio2} · Cap 150`, col: ch.recSio2 > 150 ? "#f87171" : "#34d399" },
+        { lbl: "HARD / PO₄", val: `${ch.recHard} / ${ch.recPo4}`, sub: `Cap 650 / 15 mg/L`, col: (ch.recHard > 650 || ch.recPo4 > 15) ? "#f87171" : "#38bdf8" },
+        { lbl: "LOOP NH₃-N", val: `${ch.recNh3} mg/L`, sub: ch.recNh3 > 5.0 ? "⚠ >5.0 Cu SCC!" : "Safe < 5.0 mg/L", col: ch.recNh3 > 5.0 ? "#f87171" : "#22d3ee" },
+        { lbl: "MU / BD (m³/d)", val: `${ch.makeupM3d} / ${ch.blowdownM3d}`, sub: `Rej ${ch.rejectPct}% · ${ch.energy} kWh`, col: ch.rejectPct > 10 ? "#fbbf24" : "#34d399" }
+      ];
+      const cw = (mW - 8) / 2, chH = (mKpiH - 8) / 2;
+      mCards.forEach((c, idx) => {
+        const rx = mPad + (idx % 2) * (cw + 8);
+        const ry = kpiY + Math.floor(idx / 2) * (chH + 8);
+        rr(rx, ry, cw, chH, 8);
+        ctx.fillStyle = "rgba(12, 31, 54, 0.96)"; ctx.fill();
+        ctx.strokeStyle = c.col; ctx.lineWidth = 1.3; ctx.stroke();
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#94a3b8"; ctx.font = "800 8.5px Inter, system-ui, sans-serif";
+        ctx.fillText(c.lbl, rx + 8, ry + 12, cw - 16);
+        ctx.fillStyle = c.col; ctx.font = "900 13.5px Inter, system-ui, sans-serif";
+        ctx.fillText(c.val, rx + 8, ry + 27, cw - 16);
+        ctx.fillStyle = "#cbd5e1"; ctx.font = "700 8.5px Inter, system-ui, sans-serif";
+        ctx.fillText(c.sub, rx + 8, ry + chH - 5, cw - 16);
+      });
+      return;
+    }
+
     // Top callout banner (bright & legible right at Frame 0!)
     const calloutY = topY + (portrait ? 28 : 24);
     const defaultCallout = ch.scaling
