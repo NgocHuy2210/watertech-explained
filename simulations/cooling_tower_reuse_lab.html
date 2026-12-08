@@ -45,6 +45,22 @@
   }
 </style>
 <link rel="stylesheet" href="sim_responsive.css?v=2" />
+<style>
+  @media (max-width: 920px), (max-height: 560px) {
+    html:has(body:not(.capture-mode)),
+    body:not(.capture-mode) {
+      height: auto !important;
+      max-height: none !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch;
+    }
+    body:not(.capture-mode) .stage-wrap {
+      flex: 0 0 auto !important;
+      height: 500px !important;
+      min-height: 500px !important;
+    }
+  }
+</style>
 </head>
 <body>
 <div class="hud-top">
@@ -332,7 +348,7 @@
     }
     ctx.restore();
 
-    const narrow = portrait && W < 620;
+    const narrow = !CAPTURE && W < 960;
 
     // =========================================================================
     // NARROW MOBILE PHONE LAYOUT (360-619px — 100% CRISP, ZERO OVERLAP!)
@@ -1466,7 +1482,7 @@
     ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, W, H);
 
-    const portrait = W < H * 0.92;
+    const portrait = (W < H * 0.92) || (!CAPTURE && W < 700);
     const padX = portrait ? 14 : 26;
     const topY = CAPTURE ? (portrait ? 156 : 74) : 12;
     const botY = CAPTURE ? (portrait ? H - 248 : H - 148) : H - 10;
