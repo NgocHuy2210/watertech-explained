@@ -823,7 +823,11 @@
         if (d && d.ok && d.paid && d.pro_key) {
           stopVnPoll();
           saveVnOrder(null);
-          vnPaidResult = { pro_key: d.pro_key, email: d.email || ord.email || "" };
+          vnPaidResult = {
+            pro_key: d.pro_key,
+            email: d.email || ord.email || "",
+            email_sent: Boolean(d.email_sent),
+          };
           activateProKeyLocally(d.pro_key, "hmac_vip");
           trackEvent("vip-vn-paid");
           if (backdrop.classList.contains("open")) renderModal();
@@ -930,6 +934,10 @@
 
       function renderVnCheckoutHtml() {
         if (vnPaidResult) {
+          const emailNote =
+            vnPaidResult.email_sent && vnPaidResult.email
+              ? `<div class="wt-vm-msg ok" style="margin-top:8px;">📧 Email biên lai kèm mã VIP Key đã được gửi tự động tới <b>${escHtml(vnPaidResult.email)}</b> (kiểm tra thêm hộp thư Spam/Quảng cáo nếu chưa thấy).</div>`
+              : `<div class="wt-vm-msg" style="margin-top:8px;background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.4);color:#fde68a;">💡 Hãy bấm <b>Sao chép</b> để lưu lại mã VIP Key ở trên (email tới <b>${escHtml(vnPaidResult.email || "bạn")}</b> chưa gửi tự động được ở phiên này).</div>`;
           return `
             <div class="wt-vn-card" style="border-color:#10b981;background:rgba(6,78,59,0.28);">
               <div style="font-size:15px;font-weight:800;color:#6ee7b7;">🎉 Thanh Toán Thành Công · VIP Đã Kích Hoạt!</div>
@@ -943,6 +951,7 @@
                   <button type="button" class="wt-copy-btn" data-copy="${escHtml(vnPaidResult.pro_key)}">Sao chép</button>
                 </span>
               </div>
+              ${emailNote}
               <div class="wt-vm-actions">
                 <button class="wt-vm-primary" id="wt-vn-open-builder" type="button" style="margin-top:0;flex:1;">⚡ Mở Process Builder →</button>
                 <button class="wt-vm-sec" id="wt-vn-back" type="button">Quay lại</button>
@@ -1009,7 +1018,7 @@
             </p>
             <form id="wt-vn-order-form">
               <div class="wt-vm-field">
-                <label for="wt-vn-email">Email nhận thông tin đơn &amp; VIP Key dự phòng</label>
+                <label for="wt-vn-email">Email nhận biên lai &amp; mã VIP Key (tự động gửi sau thanh toán)</label>
                 <input id="wt-vn-email" type="email" required placeholder="ky.su@example.com" value="${escHtml(savedEmail)}" />
               </div>
               <button class="wt-vm-primary gold" id="wt-vn-create-btn" type="submit" ${vnBusy ? "disabled" : ""}>
