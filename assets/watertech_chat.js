@@ -394,8 +394,8 @@
     });
 
     // 2. Render [Label](url) links safely
-    out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|simulations\/[^\s)]+)\)/g, function (_, label, url) {
-      const target = url.startsWith("http") ? url : LAB_PREFIX + url;
+    out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|(?:\.\.\/)?simulations\/[^\s)]+|index\.html[^\s)]*)\)/g, function (_, label, url) {
+      const target = url.startsWith("http") ? url : LAB_PREFIX + url.replace(/^\.\.\//, "");
       return `<a href="${target}" target="_blank" rel="noopener">${label}</a>`;
     });
 
