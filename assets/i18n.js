@@ -724,7 +724,7 @@
   };
 
   // ── 3. Lazy-Loaded Engineering Phrase Packs (assets/i18n/{vi,es,ja,zh}.json) ──
-  const PACK_VER = "10";
+  const PACK_VER = "11";
   const SIM_GLOSSARY = {};
   const PACK_PROMISES = {};
   let clearCanvasTxCache = null;
@@ -1369,6 +1369,14 @@
       node._wtLast = node.nodeValue;
     });
 
+    // Translate placeholder text on inputs / textareas outside ignored chrome
+    document.querySelectorAll("input[placeholder], textarea[placeholder]").forEach((el) => {
+      if (el.closest("#wt-chat-drawer") || el.closest(".wt-lang-bar") || el.closest("#wt-sim-topbar")) return;
+      if (el.dataset.wtOrigPh === undefined) el.dataset.wtOrigPh = el.getAttribute("placeholder") || "";
+      const nextPh = lang === "en" ? el.dataset.wtOrigPh : applyGlossaryToText(el.dataset.wtOrigPh, lang);
+      if (nextPh !== el.getAttribute("placeholder")) el.setAttribute("placeholder", nextPh);
+    });
+
     // Show localized summary in #capMain on initial load if non-EN
     const capMain = document.getElementById("capMain");
     if (capMain && loc) {
@@ -1381,13 +1389,24 @@
       }
     }
 
-    // Observe dynamic DOM updates and translate mutated text nodes synchronously before browser paint (0 flicker)
+    // Observe dynamic DOM updates and translate all descendant text nodes synchronously (0 flicker)
     if (!window.__WT_SIM_OBS_INSTALLED__) {
       window.__WT_SIM_OBS_INSTALLED__ = true;
       const translateSingleNode = (node) => {
         if (!node || node.nodeType !== Node.TEXT_NODE) return;
         const p = node.parentElement;
-        if (!p || p.tagName === "SCRIPT" || p.tagName === "STYLE" || p.closest("#wt-chat-drawer") || p.closest(".wt-lang-bar") || p.closest("#wt-sim-topbar")) return;
+        if (
+          !p ||
+          p.tagName === "SCRIPT" ||
+          p.tagName === "STYLE" ||
+          p.tagName === "NOSCRIPT" ||
+          p.tagName === "TEXTAREA" ||
+          p.closest("#wt-chat-drawer") ||
+          p.closest(".wt-lang-bar") ||
+          p.closest("#wt-sim-topbar")
+        ) {
+          return;
+        }
         const raw = node.nodeValue || "";
         if (!raw.trim() || raw === node._wtLast) return;
         node._wtOrig = raw;
@@ -1395,6 +1414,24 @@
         if (next !== raw) {
           node.nodeValue = next;
           node._wtLast = next;
+        }
+      };
+      const translateSubtree = (rootEl) => {
+        if (!rootEl || rootEl.nodeType !== Node.ELEMENT_NODE) return;
+        if (
+          rootEl.tagName === "SCRIPT" ||
+          rootEl.tagName === "STYLE" ||
+          rootEl.tagName === "TEXTAREA" ||
+          rootEl.closest("#wt-chat-drawer") ||
+          rootEl.closest(".wt-lang-bar") ||
+          rootEl.closest("#wt-sim-topbar")
+        ) {
+          return;
+        }
+        const w = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT);
+        let tNode;
+        while ((tNode = w.nextNode())) {
+          translateSingleNode(tNode);
         }
       };
       const obs = new MutationObserver((mutations) => {
@@ -1405,11 +1442,7 @@
           } else if (m.type === "childList") {
             m.addedNodes.forEach((n) => {
               if (n.nodeType === Node.TEXT_NODE) translateSingleNode(n);
-              else if (n.nodeType === Node.ELEMENT_NODE && n.childNodes) {
-                n.childNodes.forEach((c) => {
-                  if (c.nodeType === Node.TEXT_NODE) translateSingleNode(c);
-                });
-              }
+              else if (n.nodeType === Node.ELEMENT_NODE) translateSubtree(n);
             });
           }
         }
