@@ -391,6 +391,67 @@
       border-top: 1px solid #1a3550;
       display: flex;
       gap: 8px;
+      align-items: center;
+    }
+    .wt-mic {
+      background: var(--bg, #050d17);
+      border: 1px solid var(--border, #1a3550);
+      color: var(--fg, #eaf4fc);
+      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+    }
+    .wt-mic:hover {
+      border-color: var(--primary, #38bdf8);
+      color: var(--primary, #38bdf8);
+    }
+    .wt-mic.recording {
+      background: rgba(239, 68, 68, 0.22);
+      border-color: #ef4444;
+      color: #ef4444;
+      animation: wt-pulse 1.1s ease-in-out infinite;
+    }
+    .wt-mic:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    @keyframes wt-pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45); }
+      50% { box-shadow: 0 0 0 5px rgba(239, 68, 68, 0); }
+    }
+    .wt-voice-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 14px;
+      background: var(--bg-elev, #081526);
+      border-top: 1px solid var(--border, #1a3550);
+      font-size: 11.5px;
+      color: var(--muted, #8fb1cc);
+    }
+    .wt-voice-bar.open {
+      display: flex;
+    }
+    .wt-voice-bar.rec {
+      color: #ef4444;
+      font-weight: 600;
+    }
+    .wt-voice-bar.err {
+      color: #f59e0b;
+      font-weight: 600;
+    }
+    .wt-icon-btn.tts-on {
+      border-color: var(--primary, #38bdf8);
+      color: var(--primary, #38bdf8);
+      background: var(--ai-btn-bg, rgba(56, 189, 248, 0.16));
     }
     .wt-input {
       flex: 1;
@@ -506,6 +567,197 @@
       }
     }
   `;
+
+  const VOICE_UI_TEXT = {
+    en: {
+      micTitle: "Ask by voice (Whisper AI)",
+      micStop: "Stop & transcribe",
+      ttsOff: "Voice reply: OFF (click to speak answers)",
+      ttsOn: "Voice reply: ON (click to mute)",
+      recStatus: (sec) => `🎙️ Listening... 0:${String(sec).padStart(2, "0")} / 0:25 (tap mic to send)`,
+      transcribing: "⏳ Transcribing with Whisper AI...",
+      noMic: "Microphone unavailable or blocked by browser permission.",
+      emptyVoice: "Couldn't catch clear speech — try speaking closer to the mic.",
+      sttErr: "Voice transcription failed",
+      ttsLocale: "en-US",
+    },
+    vi: {
+      micTitle: "Hỏi bằng giọng nói (Whisper AI)",
+      micStop: "Bấm dừng & nhận diện",
+      ttsOff: "Đọc trả lời tự động: ĐANG TẮT (bấm để bật)",
+      ttsOn: "Đọc trả lời tự động: ĐANG BẬT (bấm để tắt)",
+      recStatus: (sec) => `🎙️ Đang nghe... 0:${String(sec).padStart(2, "0")} / 0:25 (bấm mic để gửi)`,
+      transcribing: "⏳ Đang dịch giọng nói bằng Whisper AI...",
+      noMic: "Không mở được micro (kiểm tra quyền mic trên trình duyệt).",
+      emptyVoice: "Chưa nghe rõ lời nói — bạn thử nói sát mic hơn nhé.",
+      sttErr: "Lỗi nhận diện giọng nói",
+      ttsLocale: "vi-VN",
+    },
+    es: {
+      micTitle: "Preguntar por voz (Whisper AI)",
+      micStop: "Detener y transcribir",
+      ttsOff: "Respuesta por voz: APAGADA",
+      ttsOn: "Respuesta por voz: ACTIVADA",
+      recStatus: (sec) => `🎙️ Escuchando... 0:${String(sec).padStart(2, "0")} / 0:25`,
+      transcribing: "⏳ Transcribiendo con Whisper AI...",
+      noMic: "Micrófono no disponible o sin permiso.",
+      emptyVoice: "No se detectó voz clara; intenta hablar más cerca.",
+      sttErr: "Error de transcripción",
+      ttsLocale: "es-ES",
+    },
+    ja: {
+      micTitle: "音声で質問 (Whisper AI)",
+      micStop: "停止して文字起こし",
+      ttsOff: "音声読み上げ: オフ",
+      ttsOn: "音声読み上げ: オン",
+      recStatus: (sec) => `🎙️ 録音中... 0:${String(sec).padStart(2, "0")} / 0:25`,
+      transcribing: "⏳ Whisper AIで文字起こし中...",
+      noMic: "マイクにアクセスできません（ブラウザの許可を確認してください）。",
+      emptyVoice: "音声を聞き取れませんでした。もう一度お試しください。",
+      sttErr: "音声認識エラー",
+      ttsLocale: "ja-JP",
+    },
+    zh: {
+      micTitle: "语音提问 (Whisper AI)",
+      micStop: "停止并识别",
+      ttsOff: "语音播报: 关闭",
+      ttsOn: "语音播报: 开启",
+      recStatus: (sec) => `🎙️ 正在聆听... 0:${String(sec).padStart(2, "0")} / 0:25`,
+      transcribing: "⏳ Whisper AI 正在识别语音...",
+      noMic: "无法访问麦克风，请检查浏览器权限。",
+      emptyVoice: "未识别到清晰语音，请靠近麦克风重试。",
+      sttErr: "语音识别失败",
+      ttsLocale: "zh-CN",
+    },
+  };
+
+  function getVoiceText(lang) {
+    return VOICE_UI_TEXT[lang] || VOICE_UI_TEXT.en;
+  }
+
+  function pickRecorderMime() {
+    if (typeof MediaRecorder === "undefined" || typeof MediaRecorder.isTypeSupported !== "function") return "";
+    const candidates = [
+      "audio/webm;codecs=opus",
+      "audio/webm",
+      "audio/mp4;codecs=mp4a.40.2",
+      "audio/mp4",
+      "audio/ogg;codecs=opus",
+    ];
+    return candidates.find((m) => MediaRecorder.isTypeSupported(m)) || "";
+  }
+
+  function encodeWav16kMono(samples, inputRate) {
+    const targetRate = 16000;
+    const ratio = inputRate / targetRate;
+    const outLen = Math.max(1, Math.floor(samples.length / ratio));
+    const buf = new ArrayBuffer(44 + outLen * 2);
+    const view = new DataView(buf);
+    const writeStr = (off, str) => {
+      for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i));
+    };
+    writeStr(0, "RIFF");
+    view.setUint32(4, 36 + outLen * 2, true);
+    writeStr(8, "WAVE");
+    writeStr(12, "fmt ");
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, 1, true);
+    view.setUint32(24, targetRate, true);
+    view.setUint32(28, targetRate * 2, true);
+    view.setUint16(32, 2, true);
+    view.setUint16(34, 16, true);
+    writeStr(36, "data");
+    view.setUint32(40, outLen * 2, true);
+    let offset = 44;
+    for (let i = 0; i < outLen; i++) {
+      const pos = i * ratio;
+      const idx = Math.floor(pos);
+      const frac = pos - idx;
+      const s0 = samples[idx] || 0;
+      const s1 = samples[Math.min(samples.length - 1, idx + 1)] || s0;
+      const s = Math.max(-1, Math.min(1, s0 + (s1 - s0) * frac));
+      view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+      offset += 2;
+    }
+    return new Blob([buf], { type: "audio/wav" });
+  }
+
+  async function prepareWhisperBlob(blob, mimeType) {
+    if (/webm|ogg/i.test(mimeType || blob.type || "") && blob.size <= 1200000) {
+      return { blob, mime: mimeType || blob.type || "audio/webm" };
+    }
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return { blob, mime: mimeType || blob.type || "audio/mp4" };
+    let actx = null;
+    try {
+      actx = new AudioCtx();
+      const arr = await blob.arrayBuffer();
+      const decoded = await actx.decodeAudioData(arr);
+      const len = decoded.length;
+      const mono = new Float32Array(len);
+      const chCount = decoded.numberOfChannels || 1;
+      for (let c = 0; c < chCount; c++) {
+        const chData = decoded.getChannelData(c);
+        for (let i = 0; i < len; i++) mono[i] += chData[i] / chCount;
+      }
+      const wavBlob = encodeWav16kMono(mono, decoded.sampleRate || 44100);
+      if (wavBlob.size <= 1550000) {
+        return { blob: wavBlob, mime: "audio/wav" };
+      }
+    } catch (_) {
+    } finally {
+      if (actx && typeof actx.close === "function") {
+        try { await actx.close(); } catch (_) {}
+      }
+    }
+    return { blob, mime: mimeType || blob.type || "audio/mp4" };
+  }
+
+  function blobToBase64(blob) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const s = String(reader.result || "");
+        const idx = s.indexOf(",");
+        resolve(idx >= 0 ? s.slice(idx + 1) : s);
+      };
+      reader.onerror = () => reject(reader.error || new Error("FileReader failed"));
+      reader.readAsDataURL(blob);
+    });
+  }
+
+  function toSpeakableText(rawMd, lang) {
+    let s = String(rawMd || "");
+    // Trim trailing References / Nguồn tham khảo lists so TTS stays concise
+    s = s.replace(/\n+(?:\*\*|#{1,4}\s*)?(?:Nguồn tham khảo|References|Referencias|参考文献|参考资料)[:\s\S]*$/i, "");
+    s = s.replace(/```[\s\S]*?```/g, " ");
+    s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1");
+    s = s.replace(/`([^`]+)`/g, "$1");
+    s = s.replace(/[*_#>]/g, " ");
+    const isVi = lang === "vi";
+    s = s
+      .replace(/m³\/ngày|m3\/ngày|m³\/d|m3\/d/gi, isVi ? " mét khối mỗi ngày " : " cubic meters per day ")
+      .replace(/m³|m3/gi, isVi ? " mét khối " : " cubic meters ")
+      .replace(/m²|m2/gi, isVi ? " mét vuông " : " square meters ")
+      .replace(/mg\/L/gi, isVi ? " miligam trên lít " : " milligrams per liter ")
+      .replace(/NO₃⁻|NO3-/g, isVi ? " nitrat " : " nitrate ")
+      .replace(/NH₄⁺|NH4\+/g, isVi ? " amoni " : " ammonium ")
+      .replace(/O₂/g, " oxy ")
+      .replace(/CH₄/g, isVi ? " mêtan " : " methane ")
+      .replace(/CO₂/g, " CO2 ")
+      .replace(/≈/g, isVi ? " xấp xỉ " : " approximately ")
+      .replace(/≥/g, isVi ? " lớn hơn hoặc bằng " : " greater than or equal to ")
+      .replace(/≤/g, isVi ? " nhỏ hơn hoặc bằng " : " less than or equal to ")
+      .replace(/[•·|→←↗⚡🧪🫧🔥📍]+/g, ", ");
+    s = s.replace(/\s+/g, " ").trim();
+    if (s.length > 720) {
+      const cut = s.slice(0, 720);
+      const endPunc = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("! "), cut.lastIndexOf("? "));
+      s = endPunc > 260 ? cut.slice(0, endPunc + 1) : cut;
+    }
+    return s;
+  }
 
   function escapeHtml(str) {
     return str
@@ -870,6 +1122,7 @@
           <span id="wt-mode-label">Engineering Knowledge Base · @WaterTechExplained</span>
         </div>
         <div class="wt-head-actions">
+          <button class="wt-icon-btn" id="wt-tts-btn" type="button" title="Voice reply: OFF" aria-label="Toggle voice reply">🔇</button>
           <button class="wt-icon-btn" id="wt-new-btn" type="button" title="New chat / Clear" aria-label="New chat">＋</button>
           <button class="wt-icon-btn" id="wt-hist-btn" type="button" title="Saved chat history (VIP)" aria-label="Chat history">🕘</button>
           <button class="wt-icon-btn" id="wt-expand-btn" type="button" title="Expand / Compact width" aria-label="Toggle width">⤢</button>
@@ -880,7 +1133,9 @@
       <div class="wt-hist-panel" id="wt-hist-panel"></div>
       <div class="wt-messages" id="wt-messages"></div>
       <div class="wt-starters" id="wt-starters"></div>
+      <div class="wt-voice-bar" id="wt-voice-bar"></div>
       <form class="wt-form" id="wt-form">
+        <button class="wt-mic" id="wt-mic-btn" type="button" title="Ask by voice (Whisper AI)" aria-label="Ask by voice">🎙️</button>
         <input class="wt-input" id="wt-input" type="text" placeholder="Ask about SVI, 8.34, MBBR, DAF, UASB..." autocomplete="off" maxlength="400" />
         <button class="wt-send" id="wt-send" type="submit">Ask</button>
       </form>
@@ -898,9 +1153,12 @@
 
     const msgBox = drawer.querySelector("#wt-messages");
     const ctxBar = drawer.querySelector("#wt-ctx-bar");
+    const voiceBar = drawer.querySelector("#wt-voice-bar");
     const startersBox = drawer.querySelector("#wt-starters");
     const form = drawer.querySelector("#wt-form");
     const input = drawer.querySelector("#wt-input");
+    const micBtn = drawer.querySelector("#wt-mic-btn");
+    const ttsBtn = drawer.querySelector("#wt-tts-btn");
     const sendBtn = drawer.querySelector("#wt-send");
     const closeBtn = drawer.querySelector(".wt-close");
     const expandBtn = drawer.querySelector("#wt-expand-btn");
@@ -1139,7 +1397,10 @@
     }
 
     if (newBtn) {
-      newBtn.addEventListener("click", () => startNewSession(true));
+      newBtn.addEventListener("click", () => {
+        stopSpeaking();
+        startNewSession(true);
+      });
     }
     if (histBtn && histPanel) {
       histBtn.addEventListener("click", () => {
@@ -1266,6 +1527,7 @@
       const langNow = window.WaterTechI18n ? window.WaterTechI18n.getLang() : "en";
       if (newBtn) newBtn.title = langNow === "vi" ? "Tạo phiên chat mới / Xóa màn hình" : "New chat / Clear";
       if (histBtn) histBtn.title = langNow === "vi" ? "Lịch sử chat đã lưu (VIP)" : "Saved chat history (VIP)";
+      syncVoiceButtons();
       renderHistoryPanel();
       if (history.length === 0 && ui.chatWelcome) {
         welcomeDiv.innerHTML = renderRichText(ui.chatWelcome);
@@ -1300,8 +1562,245 @@
           syncCloudHistory("get");
         }
         setTimeout(() => input.focus(), 180);
+      } else {
+        stopSpeaking();
       }
     }
+
+    // Cross-browser Voice Q&A: MediaRecorder -> Cloudflare Whisper STT + optional SpeechSynthesis TTS
+    let ttsEnabled = localStorage.getItem("wt_tts_on") === "1";
+    let isRecording = false;
+    let isTranscribing = false;
+    let activeRecorder = null;
+    let activeStream = null;
+    let recChunks = [];
+    let recTimerId = null;
+    let voiceNoticeTimer = null;
+    let recSeconds = 0;
+
+    function stopSpeaking() {
+      try {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      } catch (_) {}
+    }
+
+    function speakAnswer(rawMd, lang) {
+      if (!ttsEnabled || !("speechSynthesis" in window)) return;
+      const spoken = toSpeakableText(rawMd, lang);
+      if (!spoken) return;
+      stopSpeaking();
+      try {
+        const vt = getVoiceText(lang);
+        const u = new SpeechSynthesisUtterance(spoken);
+        u.lang = vt.ttsLocale;
+        u.rate = lang === "vi" ? 1.03 : 1.0;
+        const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+        const match =
+          voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(lang)) ||
+          voices.find((v) => v.lang && v.lang.toLowerCase() === vt.ttsLocale.toLowerCase());
+        if (match) u.voice = match;
+        window.speechSynthesis.speak(u);
+      } catch (_) {}
+    }
+
+    function showVoiceBar(msg, mode = "", autoClearMs = 0) {
+      if (!voiceBar) return;
+      if (voiceNoticeTimer) {
+        clearTimeout(voiceNoticeTimer);
+        voiceNoticeTimer = null;
+      }
+      if (!msg) {
+        voiceBar.textContent = "";
+        voiceBar.className = "wt-voice-bar";
+        return;
+      }
+      voiceBar.textContent = msg;
+      voiceBar.className = `wt-voice-bar open${mode ? " " + mode : ""}`;
+      if (autoClearMs > 0) {
+        voiceNoticeTimer = setTimeout(() => showVoiceBar(""), autoClearMs);
+      }
+    }
+
+    function syncVoiceButtons() {
+      const langNow = window.WaterTechI18n ? window.WaterTechI18n.getLang() : "en";
+      const vt = getVoiceText(langNow);
+      if (ttsBtn) {
+        ttsBtn.textContent = ttsEnabled ? "🔊" : "🔇";
+        ttsBtn.title = ttsEnabled ? vt.ttsOn : vt.ttsOff;
+        ttsBtn.classList.toggle("tts-on", ttsEnabled);
+      }
+      if (micBtn) {
+        micBtn.textContent = isRecording ? "⏹" : "🎙️";
+        micBtn.title = isRecording ? vt.micStop : vt.micTitle;
+        micBtn.classList.toggle("recording", isRecording);
+        micBtn.disabled = isSending || isTranscribing || !DEFAULT_ENDPOINT;
+      }
+    }
+
+    if (ttsBtn) {
+      if (!("speechSynthesis" in window)) {
+        ttsBtn.style.display = "none";
+      } else {
+        ttsBtn.addEventListener("click", () => {
+          ttsEnabled = !ttsEnabled;
+          localStorage.setItem("wt_tts_on", ttsEnabled ? "1" : "0");
+          if (!ttsEnabled) stopSpeaking();
+          syncVoiceButtons();
+        });
+      }
+    }
+
+    function stopStreamTracks() {
+      if (recTimerId) {
+        clearInterval(recTimerId);
+        recTimerId = null;
+      }
+      if (activeStream) {
+        try {
+          activeStream.getTracks().forEach((tr) => tr.stop());
+        } catch (_) {}
+        activeStream = null;
+      }
+    }
+
+    async function sendAudioToWhisper(rawBlob, mimeType) {
+      const uiLang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : (localStorage.getItem("wt_lang") || "en");
+      const vt = getVoiceText(uiLang);
+      isTranscribing = true;
+      syncVoiceButtons();
+      showVoiceBar(vt.transcribing);
+
+      try {
+        const prepared = await prepareWhisperBlob(rawBlob, mimeType);
+        const audioB64 = await blobToBase64(prepared.blob);
+        const { doc: activeDoc, file: activePage } = getActiveLabDocAndFile();
+        const activeLabTitle = getActiveLabTitle(activePage, activeDoc);
+        const proKey = (localStorage.getItem("wt_pro_key") || "").trim();
+        const devId = getDeviceIdSafe();
+
+        const res = await fetch(DEFAULT_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "voice_stt",
+            audio_base64: audioB64,
+            mime_type: prepared.mime,
+            lang: uiLang,
+            page: activePage,
+            lab_title: activeLabTitle,
+            pro_key: proKey,
+            device_id: devId,
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          showVoiceBar(data.error || `${vt.sttErr} (${res.status})`, "err", 4800);
+          return;
+        }
+        const transcript = String(data.text || "").trim();
+        if (transcript.length < 2) {
+          showVoiceBar(vt.emptyVoice, "err", 4000);
+          return;
+        }
+        showVoiceBar("");
+        input.value = transcript.slice(0, 400);
+        input.focus();
+        form.dispatchEvent(new Event("submit", { cancelable: true }));
+      } catch (err) {
+        showVoiceBar(`${vt.sttErr}: ${err.message || "network"}`, "err", 4800);
+      } finally {
+        isTranscribing = false;
+        syncVoiceButtons();
+      }
+    }
+
+    async function toggleVoiceRecording() {
+      const uiLang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : (localStorage.getItem("wt_lang") || "en");
+      const vt = getVoiceText(uiLang);
+
+      if (isRecording && activeRecorder) {
+        isRecording = false;
+        syncVoiceButtons();
+        try {
+          activeRecorder.stop();
+        } catch (_) {
+          stopStreamTracks();
+        }
+        return;
+      }
+
+      if (isSending || isTranscribing || !DEFAULT_ENDPOINT) return;
+      stopSpeaking();
+
+      if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function" || typeof MediaRecorder === "undefined") {
+        showVoiceBar(vt.noMic, "err", 4500);
+        return;
+      }
+
+      try {
+        activeStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      } catch (_) {
+        showVoiceBar(vt.noMic, "err", 4500);
+        return;
+      }
+
+      const chosenMime = pickRecorderMime();
+      try {
+        activeRecorder = chosenMime ? new MediaRecorder(activeStream, { mimeType: chosenMime }) : new MediaRecorder(activeStream);
+      } catch (_) {
+        activeRecorder = new MediaRecorder(activeStream);
+      }
+
+      recChunks = [];
+      recSeconds = 0;
+      isRecording = true;
+      const startTime = Date.now();
+      syncVoiceButtons();
+      showVoiceBar(vt.recStatus(0), "rec");
+
+      recTimerId = setInterval(() => {
+        recSeconds = Math.floor((Date.now() - startTime) / 1000);
+        showVoiceBar(vt.recStatus(Math.min(25, recSeconds)), "rec");
+        if (recSeconds >= 25 && isRecording && activeRecorder) {
+          isRecording = false;
+          syncVoiceButtons();
+          try { activeRecorder.stop(); } catch (_) {}
+        }
+      }, 450);
+
+      activeRecorder.ondataavailable = (ev) => {
+        if (ev.data && ev.data.size > 0) recChunks.push(ev.data);
+      };
+
+      activeRecorder.onstop = () => {
+        const mimeUsed = (activeRecorder && activeRecorder.mimeType) || chosenMime || "audio/webm";
+        const dur = Date.now() - startTime;
+        const chunks = recChunks.slice();
+        recChunks = [];
+        activeRecorder = null;
+        isRecording = false;
+        stopStreamTracks();
+        syncVoiceButtons();
+
+        const rawBlob = new Blob(chunks, { type: mimeUsed });
+        if (dur < 450 || rawBlob.size < 400) {
+          showVoiceBar(vt.emptyVoice, "err", 3500);
+          return;
+        }
+        sendAudioToWhisper(rawBlob, mimeUsed);
+      };
+
+      activeRecorder.start();
+    }
+
+    if (micBtn) {
+      if (!DEFAULT_ENDPOINT) {
+        micBtn.style.display = "none";
+      } else {
+        micBtn.addEventListener("click", toggleVoiceRecording);
+      }
+    }
+    syncVoiceButtons();
 
     fab.addEventListener("click", () => toggleDrawer(true));
     closeBtn.addEventListener("click", () => toggleDrawer(false));
@@ -1409,6 +1908,7 @@
 
       isSending = true;
       sendBtn.disabled = true;
+      syncVoiceButtons();
       const thinking = appendMsg("bot", (window.WaterTechI18n && window.WaterTechI18n.getUI().chatThinking) || "Thinking...");
 
       const { doc: activeDoc, file: activePage } = getActiveLabDocAndFile();
@@ -1498,6 +1998,7 @@
           wireLabLinks(thinking);
           history.push({ role: "user", text: q }, { role: "assistant", text: ans });
           saveActiveVipSession(true);
+          speakAnswer(ans, uiLang);
         } else {
           const kb = await loadKB();
           const hits = localSearchKB(kb, q);
@@ -1523,6 +2024,7 @@
       } finally {
         isSending = false;
         sendBtn.disabled = false;
+        syncVoiceButtons();
         msgBox.scrollTop = msgBox.scrollHeight;
       }
     });
