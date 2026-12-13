@@ -14,7 +14,7 @@
 
   const ENDPOINT =
     window.WATERTECH_CHAT_ENDPOINT || "https://watertech-chat.wonderful19922.workers.dev";
-  const GUMROAD_URL = ""; // Optional: set Gumroad Study Pack / Pro Pass URL when live
+  const GUMROAD_URL = "https://wonderfulsoul.gumroad.com/l/watertech-vip";
 
   const KEY_STORAGE = "wt_pro_key";
   const PLAN_STORAGE = "wt_pro_plan";
@@ -120,15 +120,15 @@
       invalidEmail: "Please enter a valid email address.",
       vipHeadline: "One Central Hub. Built for Real Water Engineering.",
       vipFreeCol: "Free Tier (Forever Free)",
-      vipProCol: "VIP / Pro Member ($9–$19/mo or Pass)",
+      vipProCol: "VIP / Pro Member ($17 Pass)",
       vipRows: [
         ["Interactive 60fps Labs", "All 20 Labs (5 languages)", "All 20 Labs + Early EP #14+ Labs"],
         ["AI Engineering Tutor", "15 questions/day · 43 cards", "200 Q/day · Deep RAG (105+ cards)"],
         ["Custom Plant Builder", "2 AI builds/day (preview)", "50 AI builds/day + 1-Page BOD PDF"],
         ["Formula Map & Tools", "1-Page Formula Map (Free)", "Priority Tools + Early Study Pack Access"],
       ],
-      vipJoinBtn: "Join Priority Waitlist & Grab Free Map →",
-      vipBuyBtn: "Get Study Pack / Pro Pass →",
+      vipJoinBtn: "Grab Free 1-Page Formula Map →",
+      vipBuyBtn: "Unlock WaterTech VIP ($17 Pro Pass) →",
       vipHaveKeyBtn: "Already have a VIP Key?",
       keyLabel: "Enter your WaterTech VIP / Gumroad License Key",
       keyPlaceholder: "e.g. WTPRO-XXXX-XXXX",
@@ -178,15 +178,15 @@
       invalidEmail: "Vui lòng nhập đúng địa chỉ Email.",
       vipHeadline: "Một Trang Duy Nhất — Đủ Công Cụ Từ Học Tập Tới Thiết Kế.",
       vipFreeCol: "Bản Miễn Phí (Mãi mãi Free)",
-      vipProCol: "Member VIP / Pro",
+      vipProCol: "Member VIP / Pro ($17 Trọn Đời)",
       vipRows: [
         ["20 Phòng Lab 60fps", "Đầy đủ 20 Lab (5 ngôn ngữ)", "Toàn bộ + truy cập sớm Lab EP #14+"],
         ["Trợ Lý AI Kỹ Thuật", "15 câu/ngày · 43 thẻ cơ bản", "200 câu/ngày · Deep RAG (105+ thẻ QCVN/EPA)"],
         ["Dựng Sơ Đồ Tự Động", "Dùng thử AI 2 lượt/ngày", "50 lượt AI/ngày + Xuất Concept BOD PDF"],
         ["Tài Liệu & Bảng Tính", "Bản đồ 1 trang (Miễn phí)", "Ưu tiên tải Checklist & Tài liệu mới"],
       ],
-      vipJoinBtn: "Nhận PDF Free & Vào Danh Sách Chờ VIP →",
-      vipBuyBtn: "Sở Hữu Study Pack / VIP Pass →",
+      vipJoinBtn: "Nhận Bản Đồ Công Thức Free →",
+      vipBuyBtn: "Sở Hữu Study Pack / VIP Pass ($17) →",
       vipHaveKeyBtn: "Đã có mã VIP Key?",
       keyLabel: "Nhập mã WaterTech VIP / License Key của bạn",
       keyPlaceholder: "Ví dụ: WTPRO-XXXX-XXXX",
@@ -812,13 +812,13 @@
               </tbody>
             </table>
             <div class="wt-vm-actions">
-              <button class="wt-vm-primary gold" id="wt-vip-join-btn" type="button">${s.vipJoinBtn}</button>
-              <button class="wt-vm-sec" id="wt-vip-open-builder" type="button">⚡ Process Builder →</button>
               ${
                 GUMROAD_URL
-                  ? `<a class="wt-vm-sec" href="${GUMROAD_URL}" target="_blank" rel="noopener">${s.vipBuyBtn}</a>`
+                  ? `<a class="wt-vm-primary gold" id="wt-vip-buy-btn" href="${GUMROAD_URL}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;">${s.vipBuyBtn}</a>`
                   : ""
               }
+              <button class="wt-vm-sec" id="wt-vip-join-btn" type="button">${s.vipJoinBtn}</button>
+              <button class="wt-vm-sec" id="wt-vip-open-builder" type="button">⚡ Process Builder →</button>
               <button class="wt-vm-sec" id="wt-vip-goto-key" type="button">${s.vipHaveKeyBtn}</button>
             </div>
           </section>
@@ -900,6 +900,10 @@
         statusEl.innerHTML = `<div>${s.leadSuccess}</div>${renderMapLinksHtml(s, langNow)}`;
       });
 
+      const buyBtn = modal.querySelector("#wt-vip-buy-btn");
+      if (buyBtn) {
+        buyBtn.addEventListener("click", () => trackEvent("vip-buy-click"));
+      }
       modal.querySelector("#wt-vip-join-btn").addEventListener("click", () => {
         activeTab = "lead";
         renderModal();
