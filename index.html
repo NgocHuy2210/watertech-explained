@@ -1042,6 +1042,12 @@
       }
       window.addEventListener("resize", syncStageTop);
 
+      function emitLabChange(file, open, loaded) {
+        try {
+          window.dispatchEvent(new CustomEvent("watertech:labchange", { detail: { file, open, loaded: Boolean(loaded) } }));
+        } catch (_) {}
+      }
+
       function openLabOverlay(href, pushHistory) {
         const fname = href.split("/").pop();
         const lang =
@@ -1054,6 +1060,7 @@
         stageOverlay.classList.add("open");
         document.body.classList.add("lab-open");
         requestAnimationFrame(syncStageTop);
+        emitLabChange(fname, true, false);
         if (pushHistory) {
           const u = new URL(location.href);
           u.searchParams.set("lab", fname);
@@ -1067,12 +1074,19 @@
         document.body.classList.remove("lab-open");
         labIframe.src = "about:blank";
         labIframe.dataset.labFile = "";
+        emitLabChange("index.html", false, true);
         if (pushHistory) {
           const u = new URL(location.href);
           u.searchParams.delete("lab");
           history.pushState({}, "", u.toString());
         }
       }
+
+      window.WaterTechOpenLab = (labHref) => {
+        if (typeof labHref === "string" && /^simulations\/[a-z0-9_]+\.html$/i.test(labHref)) {
+          openLabOverlay(labHref, true);
+        }
+      };
 
       document.querySelectorAll('#lab-grid a[href^="simulations/"]').forEach((a) => {
         a.addEventListener("click", (e) => {
@@ -1104,6 +1118,10 @@
           try {
             labIframe.contentWindow.postMessage({ type: "wt:theme", theme: window.WaterTechTheme.getTheme() }, "*");
           } catch (_) {}
+        }
+        const curFile = (labIframe.dataset.labFile || "").trim();
+        if (stageOverlay.classList.contains("open") && curFile) {
+          emitLabChange(curFile, true, true);
         }
       });
 
@@ -1154,6 +1172,6 @@
   <script defer src="assets/i18n.js?v=10"></script>
   <script defer src="assets/focus_audio.js?v=2"></script>
   <script defer src="assets/vip_hub.js?v=6"></script>
-  <script defer src="assets/watertech_chat.js?v=4"></script>
+  <script defer src="assets/watertech_chat.js?v=5"></script>
 </body>
 </html>

@@ -26,6 +26,7 @@
   let isOpen = false;
   let isSending = false;
   const history = [];
+  let getActiveFileFn = () => currentFile;
 
   const MIN_W = 340;
   const MAX_W = 780;
@@ -231,6 +232,31 @@
     .wt-hist-del:hover {
       color: #ef4444;
       background: rgba(239, 68, 68, 0.12);
+    }
+    .wt-ctx-bar {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      background: var(--bg, rgba(13, 32, 54, 0.85));
+      border-bottom: 1px solid var(--border, #1a3550);
+      font-size: 11.5px;
+      color: var(--primary, #38bdf8);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .wt-ctx-bar.active {
+      display: flex;
+    }
+    .wt-ctx-bar span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .wt-self-lab {
+      font-weight: 600;
+      color: inherit;
     }
     .wt-messages {
       flex: 1;
@@ -730,10 +756,24 @@
     }
 
     // 5. Render [Label](url) links safely before inline emphasis
+    const activeLabFile = String(getActiveFileFn() || "").trim();
     out = out.replace(
       /\[([^\]]+)\]\((https?:\/\/[^\s)]+|(?:\.\.\/)?simulations\/[^\s)]+|index\.html[^\s)]*)\)/g,
       (_, label, url) => {
         const target = url.startsWith("http") ? url : LAB_PREFIX + url.replace(/^\.\.\//, "");
+        const labMatch = target.match(/(?:simulations\/|[?&]lab=)([a-z0-9_]+\.html)/i);
+        const linkedFile = labMatch ? labMatch[1] : "";
+        if (
+          activeLabFile &&
+          activeLabFile !== "index.html" &&
+          linkedFile &&
+          linkedFile.toLowerCase() === activeLabFile.toLowerCase()
+        ) {
+          return stash(`<span class="wt-self-lab">${label}</span>`);
+        }
+        if (linkedFile) {
+          return stash(`<a href="${target}" data-wt-lab="${escapeHtml(linkedFile)}" target="_blank" rel="noopener">${label}</a>`);
+        }
         return stash(`<a href="${target}" target="_blank" rel="noopener">${label}</a>`);
       }
     );
@@ -788,8 +828,9 @@
       .map((x) => x.card);
   }
 
-  function getStarterQuestions(kb) {
-    const match = (kb.cards || []).find((c) => c.lab_url && c.lab_url.endsWith(currentFile));
+  function getStarterQuestions(kb, targetFile) {
+    const fileToCheck = targetFile || getActiveFileFn() || currentFile;
+    const match = (kb.cards || []).find((c) => c.lab_url && c.lab_url.endsWith(fileToCheck));
     if (match && match.starter_questions && match.starter_questions.length) {
       return match.starter_questions.slice(0, 3);
     }
@@ -835,6 +876,7 @@
           <button class="wt-icon-btn wt-close" type="button" aria-label="Close chat">×</button>
         </div>
       </div>
+      <div class="wt-ctx-bar" id="wt-ctx-bar"></div>
       <div class="wt-hist-panel" id="wt-hist-panel"></div>
       <div class="wt-messages" id="wt-messages"></div>
       <div class="wt-starters" id="wt-starters"></div>
@@ -855,6 +897,7 @@
     document.body.appendChild(drawer);
 
     const msgBox = drawer.querySelector("#wt-messages");
+    const ctxBar = drawer.querySelector("#wt-ctx-bar");
     const startersBox = drawer.querySelector("#wt-starters");
     const form = drawer.querySelector("#wt-form");
     const input = drawer.querySelector("#wt-input");
@@ -1131,10 +1174,25 @@
     });
     syncVipHeader();
 
+    function wireLabLinks(container) {
+      if (!container || typeof window.WaterTechOpenLab !== "function") return;
+      container.querySelectorAll("a[data-wt-lab]").forEach((a) => {
+        a.addEventListener("click", (e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+          const lf = a.getAttribute("data-wt-lab");
+          if (lf) {
+            e.preventDefault();
+            window.WaterTechOpenLab(`simulations/${lf}`);
+          }
+        });
+      });
+    }
+
     function appendMsg(role, text) {
       const div = document.createElement("div");
       div.className = `wt-msg ${role}`;
       div.innerHTML = role === "bot" ? renderRichText(text) : escapeHtml(text);
+      if (role === "bot") wireLabLinks(div);
       msgBox.appendChild(div);
       msgBox.scrollTop = msgBox.scrollHeight;
       return div;
@@ -1144,6 +1202,54 @@
       "bot",
       "Hi! I'm the **WaterTech Engineering Tutor**. Ask me about wastewater formulas (8.34, 7.14, F/M, SVI), unit processes, or any simulation lab on this page."
     );
+
+    function refreshStarters(uiOpt, kbOpt) {
+      if (!startersBox || startersBox.style.display === "none") return;
+      const activeFile = getActiveLabDocAndFile().file;
+      const lang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : "en";
+      const ui = uiOpt || (window.WaterTechI18n ? window.WaterTechI18n.getUI() : null);
+      const labLoc = window.WaterTechI18n ? window.WaterTechI18n.getLabInfo(activeFile, lang) : null;
+      let qs = null;
+      if (labLoc && labLoc.ask) {
+        const base = ui && ui.chatStarters ? ui.chatStarters.slice(0, 2) : [];
+        qs = [labLoc.ask, ...base];
+      } else if (ui && ui.chatStarters) {
+        qs = ui.chatStarters;
+      } else if (kbOpt || kbCache) {
+        qs = getStarterQuestions(kbOpt || kbCache, activeFile);
+      }
+      if (!qs || !qs.length) return;
+      startersBox.innerHTML = "";
+      qs.forEach((q) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "wt-chip";
+        btn.textContent = q;
+        btn.addEventListener("click", () => {
+          input.value = q;
+          form.dispatchEvent(new Event("submit", { cancelable: true }));
+        });
+        startersBox.appendChild(btn);
+      });
+    }
+
+    function syncActiveLabUI() {
+      const { doc, file } = getActiveLabDocAndFile();
+      const lang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : "en";
+      if (ctxBar) {
+        if (file && file !== "index.html") {
+          const title = getActiveLabTitle(file, doc) || file;
+          const prefix = lang === "vi" ? "📍 Đang xem:" : "📍 Active lab:";
+          ctxBar.innerHTML = `<span>${escapeHtml(prefix)} ${escapeHtml(title)}</span>`;
+          ctxBar.title = title;
+          ctxBar.classList.add("active");
+        } else {
+          ctxBar.innerHTML = "";
+          ctxBar.classList.remove("active");
+        }
+      }
+      refreshStarters();
+    }
 
     function applyChatLang(ui) {
       if (!ui) return;
@@ -1164,28 +1270,15 @@
       if (history.length === 0 && ui.chatWelcome) {
         welcomeDiv.innerHTML = renderRichText(ui.chatWelcome);
       }
-      if (startersBox.style.display !== "none" && ui.chatStarters) {
-        const lang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : "en";
-        const labLoc = window.WaterTechI18n ? window.WaterTechI18n.getLabInfo(currentFile, lang) : null;
-        const qs = labLoc && labLoc.ask ? [labLoc.ask, ...ui.chatStarters.slice(0, 2)] : ui.chatStarters;
-        startersBox.innerHTML = "";
-        qs.forEach((q) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "wt-chip";
-          btn.textContent = q;
-          btn.addEventListener("click", () => {
-            input.value = q;
-            form.dispatchEvent(new Event("submit", { cancelable: true }));
-          });
-          startersBox.appendChild(btn);
-        });
-      }
+      syncActiveLabUI();
     }
 
     window.addEventListener("watertech:langchange", (e) => {
       if (e.detail && e.detail.ui) applyChatLang(e.detail.ui);
       syncVipHeader();
+    });
+    window.addEventListener("watertech:labchange", () => {
+      syncActiveLabUI();
     });
 
     loadKB().then((kb) => {
@@ -1193,19 +1286,8 @@
         applyChatLang(window.WaterTechI18n.getUI());
         return;
       }
-      const qs = getStarterQuestions(kb);
-      startersBox.innerHTML = "";
-      qs.forEach((q) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "wt-chip";
-        btn.textContent = q;
-        btn.addEventListener("click", () => {
-          input.value = q;
-          form.dispatchEvent(new Event("submit", { cancelable: true }));
-        });
-        startersBox.appendChild(btn);
-      });
+      syncActiveLabUI();
+      refreshStarters(null, kb);
     });
 
     function toggleDrawer(force) {
@@ -1213,6 +1295,7 @@
       drawer.classList.toggle("open", isOpen);
       document.body.classList.toggle("wt-chat-open", isOpen);
       if (isOpen) {
+        syncActiveLabUI();
         if (isVipNow() && !cloudSyncedOnce) {
           syncCloudHistory("get");
         }
@@ -1256,36 +1339,65 @@
       const frame = document.getElementById("lab-iframe");
       if (overlay && overlay.classList.contains("open") && frame) {
         try {
-          const fName = (frame.dataset.labFile || "").trim() || currentFile;
+          const urlLab = new URLSearchParams(location.search).get("lab") || "";
+          const fName = (frame.dataset.labFile || urlLab || "").trim() || currentFile;
           return { doc: frame.contentDocument || document, file: fName };
         } catch (_) {}
       }
       return { doc: null, file: currentFile };
     }
 
+    getActiveFileFn = () => getActiveLabDocAndFile().file;
+
+    function getActiveLabTitle(file, doc) {
+      if (!file || file === "index.html") return "";
+      const lang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : "en";
+      const labLoc = window.WaterTechI18n ? window.WaterTechI18n.getLabInfo(file, lang) : null;
+      if (labLoc && labLoc.title) return labLoc.title;
+      const rawTitle = doc && doc.title ? String(doc.title) : "";
+      return rawTitle.replace(/\s*[—–-]\s*WaterTech Explained.*$/i, "").trim();
+    }
+
     function collectLiveLabState() {
       const { doc } = getActiveLabDocAndFile();
       if (!doc) return "";
       const parts = [];
-      const activeBtns = Array.from(doc.querySelectorAll(".controls button.active, .presets button.active, .btn-row button.active"))
-        .map((b) => b.textContent.trim())
+      const activeBtns = Array.from(
+        doc.querySelectorAll(
+          ".controls button.active, .presets button.active, .btn-row button.active, .bar button.active, .bio-btn.active, .tab-btn.active, button.btn.active"
+        )
+      )
+        .map((b) => b.textContent.trim().replace(/\s+/g, " "))
         .filter(Boolean);
-      if (activeBtns.length) parts.push("Active mode: " + activeBtns.join(", "));
+      if (activeBtns.length) parts.push("Active mode: " + [...new Set(activeBtns)].join(", "));
+
+      const selects = Array.from(doc.querySelectorAll("select")).slice(0, 3);
+      selects.forEach((sel) => {
+        const lbl =
+          (sel.id && doc.querySelector(`label[for="${sel.id}"]`)?.textContent?.trim()) || sel.id || "Option";
+        const valText = sel.options && sel.selectedIndex >= 0 ? sel.options[sel.selectedIndex].text : sel.value;
+        if (valText) parts.push(`${lbl.replace(/\s+/g, " ")} = ${valText}`);
+      });
 
       const sliders = Array.from(doc.querySelectorAll('input[type="range"]')).slice(0, 5);
       sliders.forEach((s) => {
         const lbl =
           (s.id && doc.querySelector(`label[for="${s.id}"]`)?.textContent?.trim()) ||
-          s.closest(".ctrl-group, .slider-row, .param-row")?.querySelector("label, .slider-head, .param-head")?.textContent?.trim() ||
+          s.closest(".ctrl-group, .slider-row, .param-row, .ctrl-g")?.querySelector("label, .slider-head, .param-head")?.textContent?.trim() ||
           s.id ||
           "Slider";
         parts.push(`${lbl.replace(/\s+/g, " ")} = ${s.value}`);
       });
 
+      const pill = doc.getElementById("capPill")?.textContent?.trim();
       const sub = doc.getElementById("capSub")?.textContent?.trim();
-      if (sub) parts.push("Status: " + sub.slice(0, 120));
-      return parts.join(" | ").slice(0, 320);
+      const mainCap = doc.getElementById("capMain")?.textContent?.trim();
+      const capBits = [pill, sub, mainCap].filter(Boolean).join(" · ");
+      if (capBits) parts.push("Screen readout: " + capBits.slice(0, 220));
+      return parts.join(" | ").slice(0, 480);
     }
+
+    syncActiveLabUI();
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -1299,9 +1411,9 @@
       sendBtn.disabled = true;
       const thinking = appendMsg("bot", (window.WaterTechI18n && window.WaterTechI18n.getUI().chatThinking) || "Thinking...");
 
-      const { file: activePage } = getActiveLabDocAndFile();
+      const { doc: activeDoc, file: activePage } = getActiveLabDocAndFile();
+      const activeLabTitle = getActiveLabTitle(activePage, activeDoc);
       const liveState = collectLiveLabState();
-      const enrichedQ = liveState ? `${q}\n[Live lab settings on screen: ${liveState}]` : q;
       const proKey = (localStorage.getItem("wt_pro_key") || "").trim();
       const uiLang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : (localStorage.getItem("wt_lang") || "en");
       const refSrc = sessionStorage.getItem("wt_ref") || localStorage.getItem("wt_first_ref") || "direct";
@@ -1317,8 +1429,10 @@
       try {
         if (DEFAULT_ENDPOINT) {
           const payload = JSON.stringify({
-            question: enrichedQ,
+            question: q,
             page: activePage,
+            lab_title: activeLabTitle,
+            live_state: liveState,
             history: history.slice(-4),
             pro_key: proKey,
             device_id: deviceId,
@@ -1381,6 +1495,7 @@
           }
           const ans = data.answer || "No response.";
           thinking.innerHTML = renderRichText(ans);
+          wireLabLinks(thinking);
           history.push({ role: "user", text: q }, { role: "assistant", text: ans });
           saveActiveVipSession(true);
         } else {
@@ -1394,10 +1509,13 @@
             const parts = hits.map((h) => {
               let block = `**${h.title}**\n${h.summary}`;
               if (h.constants) block += `\nKey numbers: ${h.constants}`;
-              if (h.lab_url) block += `\n→ [Open Interactive Lab](${h.lab_url})`;
+              if (h.lab_url && (!activePage || activePage === "index.html" || !h.lab_url.endsWith(activePage))) {
+                block += `\n→ [Open Interactive Lab](${h.lab_url})`;
+              }
               return block;
             });
             thinking.innerHTML = renderRichText(parts.join("\n\n"));
+            wireLabLinks(thinking);
           }
         }
       } catch (err) {
