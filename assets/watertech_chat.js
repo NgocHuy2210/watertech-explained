@@ -258,6 +258,83 @@
       font-weight: 600;
       color: inherit;
     }
+    .wt-builder-guard {
+      display: none;
+      flex-direction: column;
+      gap: 7px;
+      padding: 10px 14px;
+      background: rgba(245, 158, 11, 0.13);
+      border-bottom: 1px solid rgba(245, 158, 11, 0.38);
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--fg, #fef3c7);
+    }
+    .wt-builder-guard.open {
+      display: flex;
+    }
+    .wt-bg-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .wt-bg-btn {
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      background: #f59e0b;
+      color: #1f1302;
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .wt-bg-btn.sec {
+      background: transparent;
+      color: var(--fg, #fde68a);
+      border-color: var(--border, rgba(245, 158, 11, 0.45));
+    }
+    .wt-spec-card {
+      margin-top: 9px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: rgba(16, 185, 129, 0.13);
+      border: 1px solid rgba(16, 185, 129, 0.42);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 11.8px;
+      line-height: 1.4;
+    }
+    .wt-spec-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 800;
+      color: #10b981;
+    }
+    .wt-spec-apply-btn {
+      align-self: flex-start;
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      background: #10b981;
+      color: #03221a;
+      border-radius: 7px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .wt-hist-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.18);
+      color: #f59e0b;
+      margin-right: 4px;
+    }
     .wt-messages {
       flex: 1;
       overflow-y: auto;
@@ -1130,6 +1207,7 @@
         </div>
       </div>
       <div class="wt-ctx-bar" id="wt-ctx-bar"></div>
+      <div class="wt-builder-guard" id="wt-builder-guard"></div>
       <div class="wt-hist-panel" id="wt-hist-panel"></div>
       <div class="wt-messages" id="wt-messages"></div>
       <div class="wt-starters" id="wt-starters"></div>
@@ -1153,6 +1231,7 @@
 
     const msgBox = drawer.querySelector("#wt-messages");
     const ctxBar = drawer.querySelector("#wt-ctx-bar");
+    const builderGuard = drawer.querySelector("#wt-builder-guard");
     const voiceBar = drawer.querySelector("#wt-voice-bar");
     const startersBox = drawer.querySelector("#wt-starters");
     const form = drawer.querySelector("#wt-form");
@@ -1170,9 +1249,51 @@
 
     const VIP_SESS_KEY = "wt_vip_sessions_v1";
     let activeSessionId = "s_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6);
+    let activeSessionMode = "general";
+    let builderGuardDismissed = false;
+    let latestBuilderSpec = null;
+    let latestBuilderSummary = null;
     let vipSessions = [];
     let cloudSyncedOnce = false;
     let cloudSyncState = "";
+
+    function isOnBuilderPage() {
+      return getActiveLabDocAndFile().file === "custom_process_builder.html";
+    }
+
+    function getCurrentBuilderSpec() {
+      if (typeof window.__WT_GET_SPEC === "function") {
+        try { return window.__WT_GET_SPEC(); } catch (_) {}
+      }
+      const frame = document.getElementById("lab-iframe");
+      if (frame && frame.contentWindow && typeof frame.contentWindow.__WT_GET_SPEC === "function") {
+        try { return frame.contentWindow.__WT_GET_SPEC(); } catch (_) {}
+      }
+      return latestBuilderSpec;
+    }
+
+    function applyBuilderSpecToPage(spec) {
+      if (!spec || typeof spec !== "object") return false;
+      latestBuilderSpec = spec;
+      if (typeof window.__WT_APPLY_SPEC === "function") {
+        try { window.__WT_APPLY_SPEC(spec); return true; } catch (_) {}
+      }
+      const frame = document.getElementById("lab-iframe");
+      if (frame && frame.contentWindow) {
+        try {
+          frame.contentWindow.postMessage({ type: "wt:apply_spec", spec }, "*");
+          return true;
+        } catch (_) {}
+      }
+      return false;
+    }
+
+    window.addEventListener("message", (ev) => {
+      if (ev.data && ev.data.type === "wt:builder_state" && ev.data.spec) {
+        latestBuilderSpec = ev.data.spec;
+        latestBuilderSummary = ev.data.summary || null;
+      }
+    });
 
     function getDeviceIdSafe() {
       let id = (localStorage.getItem("wt_device_id") || "").trim();
@@ -1248,15 +1369,22 @@
       } catch (_) {}
     }
 
-    function saveActiveVipSession(syncRemote = false) {
+    function saveActiveVipSession(syncRemote = false, specOverride = null) {
       if (!isVipNow() || !history.length) return;
       const firstUser = history.find((m) => m.role === "user");
-      const title = (firstUser ? firstUser.text : "WaterTech Chat").slice(0, 68);
       const { file: activePage } = getActiveLabDocAndFile();
+      const onBuilder = activePage === "custom_process_builder.html" || activeSessionMode === "builder";
+      const snapSpec = specOverride || (onBuilder ? getCurrentBuilderSpec() : null);
+      const rawTitle = (snapSpec && snapSpec.name && onBuilder)
+        ? snapSpec.name
+        : (firstUser ? firstUser.text : "WaterTech Chat");
+      const title = String(rawTitle || "WaterTech Chat").slice(0, 68);
       const rec = {
         id: activeSessionId,
         title,
         page: activePage,
+        mode: onBuilder ? "builder" : "general",
+        builderSpec: snapSpec || null,
         updatedAt: Date.now(),
         messages: history.slice(-24),
       };
@@ -1302,10 +1430,12 @@
           const dt = new Date(s.updatedAt || Date.now());
           const tm = dt.toLocaleDateString(isVi ? "vi-VN" : "en-US", { month: "short", day: "numeric" }) + " " + dt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
           const cnt = Math.ceil((s.messages || []).length / 2);
+          const isBld = s.mode === "builder" || s.page === "custom_process_builder.html";
+          const bldBadge = isBld ? `<span class="wt-hist-badge">${isVi ? "🏗️ Thiết kế" : "🏗️ Builder"}</span>` : "";
           return `
             <div class="wt-hist-item ${isCur ? "active" : ""}" data-sid="${escapeHtml(s.id)}">
               <div class="wt-hist-meta">
-                <strong>${escapeHtml(s.title || "Chat")}</strong>
+                <strong>${bldBadge}${escapeHtml(s.title || "Chat")}</strong>
                 <span>${tm} · ${cnt} ${isVi ? "lượt hỏi" : "Q&A"}</span>
               </div>
               <button type="button" class="wt-hist-del" data-del-sid="${escapeHtml(s.id)}" title="${isVi ? "Xóa phiên này" : "Delete"}">×</button>
@@ -1361,21 +1491,92 @@
       }
     }
 
-    function startNewSession(focusInput = true) {
+    function getWelcomeMarkdown(ui, lang, mode) {
+      if (mode === "builder") {
+        return lang === "vi"
+          ? "Chào bạn! Bạn đang ở **Phiên Tư Vấn Thiết Kế Trạm XLNT riêng**.\nHãy gõ hoặc bấm **🎙️ Micro** mô tả nguồn nước thải (**công nghiệp** dệt nhuộm, thủy sản, bia, xi mạ... hoặc **sinh hoạt**) + lưu lượng — tôi sẽ trao đổi làm rõ đầu bài, **in công thức tính toán từng bể** và **tự điền toàn bộ thông số vào sơ đồ bên trái**."
+          : "Welcome to your dedicated **WWTP Process Design Consultant** session.\nType or tap **🎙️ Mic** to describe your industrial or municipal wastewater stream — I will clarify the basis of design, **print step-by-step sizing formulas**, and **auto-sync the plant flowsheet & CAD on the left**.";
+      }
+      return (
+        (ui && ui.chatWelcome) ||
+        "Hi! I'm the **WaterTech Engineering Tutor**. Ask me about wastewater formulas (8.34, 7.14, F/M, SVI), unit processes, or any simulation lab on this page."
+      );
+    }
+
+    function syncBuilderGuard() {
+      if (!builderGuard) return;
+      const onBuilder = isOnBuilderPage();
+      if (!onBuilder) {
+        builderGuard.classList.remove("open");
+        builderGuard.innerHTML = "";
+        return;
+      }
+      if (history.length === 0) {
+        activeSessionMode = "builder";
+        builderGuardDismissed = false;
+        builderGuard.classList.remove("open");
+        builderGuard.innerHTML = "";
+        return;
+      }
+      if (activeSessionMode === "builder" || builderGuardDismissed) {
+        builderGuard.classList.remove("open");
+        builderGuard.innerHTML = "";
+        return;
+      }
+      const lang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : "en";
+      const isVi = lang === "vi";
+      const latestSavedBld = vipSessions.find((s) => s.mode === "builder" || s.page === "custom_process_builder.html");
+      builderGuard.innerHTML = `
+        <div>
+          <b>${isVi ? "⚠️ Khuyến nghị tạo Phiên Thiết Kế Trạm riêng" : "⚠️ Dedicated Design Session Recommended"}</b><br/>
+          ${
+            isVi
+              ? "Phiên chat hiện tại đang chứa nội dung từ bài Lab khác. Hãy mở 1 phiên riêng hoàn toàn cho Bộ Thiết Kế để AI tính công thức chuẩn và tự đồng bộ thông số vào sơ đồ công nghiệp/sinh hoạt."
+              : "Your current chat thread holds context from another lab. Start a clean Process Builder session so sizing formulas & plant parameters stay isolated and synced."
+          }
+        </div>
+        <div class="wt-bg-actions">
+          <button type="button" class="wt-bg-btn" id="wt-bg-new">${isVi ? "⚡ Tạo Phiên Thiết Kế Mới" : "⚡ Start Clean Design Session"}</button>
+          ${
+            latestSavedBld
+              ? `<button type="button" class="wt-bg-btn sec" id="wt-bg-restore">${isVi ? "📂 Mở Phiên Thiết Kế Gần Nhất" : "📂 Resume Last Design"}</button>`
+              : ""
+          }
+          <button type="button" class="wt-bg-btn sec" id="wt-bg-keep">${isVi ? "Để sau" : "Keep Current"}</button>
+        </div>
+      `;
+      builderGuard.classList.add("open");
+      const newBldBtn = builderGuard.querySelector("#wt-bg-new");
+      if (newBldBtn) newBldBtn.addEventListener("click", () => startNewSession(true, "builder"));
+      const restBtn = builderGuard.querySelector("#wt-bg-restore");
+      if (restBtn && latestSavedBld) restBtn.addEventListener("click", () => loadSessionIntoUI(latestSavedBld));
+      const keepBtn = builderGuard.querySelector("#wt-bg-keep");
+      if (keepBtn) {
+        keepBtn.addEventListener("click", () => {
+          builderGuardDismissed = true;
+          activeSessionMode = "builder";
+          syncBuilderGuard();
+        });
+      }
+    }
+
+    function startNewSession(focusInput = true, forcedMode = null) {
       if (isSending) return;
       saveActiveVipSession(false);
       history.length = 0;
       activeSessionId = "s_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6);
+      activeSessionMode = forcedMode || (isOnBuilderPage() ? "builder" : "general");
+      builderGuardDismissed = false;
       msgBox.innerHTML = "";
       msgBox.appendChild(welcomeDiv);
       const ui = window.WaterTechI18n ? window.WaterTechI18n.getUI() : null;
-      welcomeDiv.innerHTML = renderRichText(
-        (ui && ui.chatWelcome) ||
-          "Hi! I'm the **WaterTech Engineering Tutor**. Ask me about wastewater formulas (8.34, 7.14, F/M, SVI), unit processes, or any simulation lab on this page."
-      );
+      const lang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : "en";
+      welcomeDiv.innerHTML = renderRichText(getWelcomeMarkdown(ui, lang, activeSessionMode));
       startersBox.style.display = "flex";
       if (histPanel) histPanel.classList.remove("open");
       if (histBtn) histBtn.classList.remove("active");
+      syncBuilderGuard();
+      refreshStarters();
       renderHistoryPanel();
       if (focusInput) input.focus();
     }
@@ -1383,6 +1584,8 @@
     function loadSessionIntoUI(sess) {
       if (!sess || isSending) return;
       activeSessionId = sess.id;
+      activeSessionMode = sess.mode || (sess.page === "custom_process_builder.html" ? "builder" : "general");
+      builderGuardDismissed = false;
       history.length = 0;
       msgBox.innerHTML = "";
       (sess.messages || []).forEach((m) => {
@@ -1390,9 +1593,13 @@
         appendMsg(uiRole, m.text);
         history.push({ role: m.role, text: m.text });
       });
+      if (sess.builderSpec && isOnBuilderPage()) {
+        applyBuilderSpecToPage(sess.builderSpec);
+      }
       startersBox.style.display = history.length ? "none" : "flex";
       if (histPanel) histPanel.classList.remove("open");
       if (histBtn) histBtn.classList.remove("active");
+      syncBuilderGuard();
       renderHistoryPanel();
     }
 
@@ -1471,7 +1678,20 @@
       const ui = uiOpt || (window.WaterTechI18n ? window.WaterTechI18n.getUI() : null);
       const labLoc = window.WaterTechI18n ? window.WaterTechI18n.getLabInfo(activeFile, lang) : null;
       let qs = null;
-      if (labLoc && labLoc.ask) {
+      if (activeFile === "custom_process_builder.html") {
+        qs =
+          lang === "vi"
+            ? [
+                "Thiết kế HTXLNT dệt nhuộm 800 m³/ngày, pH 10.5, độ màu cao đạt QCVN 40 Cột A",
+                "Thiết kế trạm XLNT chế biến thủy sản 600 m³/ngày nhiều dầu mỡ & COD 2800",
+                "Kiểm tra & tự cân chỉnh các cảnh báo trên sơ đồ trạm hiện tại",
+              ]
+            : [
+                "Design an 800 m³/d textile dyeing WWTP (pH 10.5, high color) to Class A",
+                "Design a 600 m³/d seafood processing plant (high FOG & COD 2800 mg/L)",
+                "Audit & fix all engineering warnings on the current flowsheet",
+              ];
+      } else if (labLoc && labLoc.ask) {
         const base = ui && ui.chatStarters ? ui.chatStarters.slice(0, 2) : [];
         qs = [labLoc.ask, ...base];
       } else if (ui && ui.chatStarters) {
@@ -1497,10 +1717,18 @@
     function syncActiveLabUI() {
       const { doc, file } = getActiveLabDocAndFile();
       const lang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : "en";
+      const onBuilder = file === "custom_process_builder.html";
+      if (onBuilder && history.length === 0) {
+        activeSessionMode = "builder";
+      } else if (!onBuilder && history.length === 0) {
+        activeSessionMode = "general";
+      }
       if (ctxBar) {
         if (file && file !== "index.html") {
           const title = getActiveLabTitle(file, doc) || file;
-          const prefix = lang === "vi" ? "📍 Đang xem:" : "📍 Active lab:";
+          const prefix = onBuilder
+            ? (lang === "vi" ? "🏗️ Chế độ Tư Vấn Thiết Kế:" : "🏗️ Process Design Copilot:")
+            : (lang === "vi" ? "📍 Đang xem:" : "📍 Active lab:");
           ctxBar.innerHTML = `<span>${escapeHtml(prefix)} ${escapeHtml(title)}</span>`;
           ctxBar.title = title;
           ctxBar.classList.add("active");
@@ -1509,6 +1737,11 @@
           ctxBar.classList.remove("active");
         }
       }
+      if (history.length === 0) {
+        const ui = window.WaterTechI18n ? window.WaterTechI18n.getUI() : null;
+        welcomeDiv.innerHTML = renderRichText(getWelcomeMarkdown(ui, lang, activeSessionMode));
+      }
+      syncBuilderGuard();
       refreshStarters();
     }
 
@@ -1966,8 +2199,14 @@
       const thinking = appendMsg("bot", (window.WaterTechI18n && window.WaterTechI18n.getUI().chatThinking) || "Thinking...");
 
       const { doc: activeDoc, file: activePage } = getActiveLabDocAndFile();
+      const onBuilder = activePage === "custom_process_builder.html";
       const activeLabTitle = getActiveLabTitle(activePage, activeDoc);
-      const liveState = collectLiveLabState();
+      const rawLive = collectLiveLabState();
+      const bldFlags = onBuilder && latestBuilderSummary && Array.isArray(latestBuilderSummary.flags)
+        ? " | Warnings: " + latestBuilderSummary.flags.slice(0, 4).join("; ")
+        : "";
+      const liveState = (rawLive + bldFlags).slice(0, 490);
+      const builderState = onBuilder ? getCurrentBuilderSpec() : null;
       const proKey = (localStorage.getItem("wt_pro_key") || "").trim();
       const uiLang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : (localStorage.getItem("wt_lang") || "en");
       const refSrc = sessionStorage.getItem("wt_ref") || localStorage.getItem("wt_first_ref") || "direct";
@@ -1987,7 +2226,9 @@
             page: activePage,
             lab_title: activeLabTitle,
             live_state: liveState,
-            history: history.slice(-4),
+            builder_mode: onBuilder,
+            builder_state: builderState,
+            history: history.slice(onBuilder ? -8 : -4),
             pro_key: proKey,
             device_id: deviceId,
             lang: uiLang,
@@ -2052,8 +2293,27 @@
           const ans = data.answer || "No response.";
           thinking.innerHTML = renderRichText(ans);
           wireLabLinks(thinking);
+          if (data.builder_spec && onBuilder) {
+            const sp = data.builder_spec;
+            applyBuilderSpecToPage(sp);
+            const isVi = uiLang === "vi";
+            const card = document.createElement("div");
+            card.className = "wt-spec-card";
+            card.innerHTML = `
+              <div class="wt-spec-card-head">
+                <span>${isVi ? "✅ Đã tự động đồng bộ vào sơ đồ trạm" : "✅ Auto-Synced to Plant Model"}</span>
+              </div>
+              <div>
+                <b>${escapeHtml(sp.name || "Custom Plant")}</b><br/>
+                Q = ${Number(sp.flow_m3d || 0).toLocaleString()} m³/${isVi ? "ngày" : "d"} · COD ${sp.cod_mgl} / BOD ${sp.bod_mgl} · pH ${sp.ph_in} · ${escapeHtml(sp.bio_mode)} (${(sp.stages || []).length} ${isVi ? "công đoạn" : "stages"})
+              </div>
+              <button type="button" class="wt-spec-apply-btn">${isVi ? "🔄 Áp dụng lại vào mô hình" : "🔄 Re-apply to Model"}</button>
+            `;
+            card.querySelector(".wt-spec-apply-btn").addEventListener("click", () => applyBuilderSpecToPage(sp));
+            thinking.appendChild(card);
+          }
           history.push({ role: "user", text: q }, { role: "assistant", text: ans });
-          saveActiveVipSession(true);
+          saveActiveVipSession(true, data.builder_spec || null);
           speakAnswer(ans, uiLang);
         } else {
           const kb = await loadKB();

@@ -375,7 +375,7 @@
         <button class="ai-btn" id="aiBuildBtn" type="button">⚡ AI Build Flowsheet</button>
         <span class="ai-quota" id="aiQuotaLbl">2 free/day</span>
       </div>
-      <div class="ai-status" id="aiStatus"></div>
+      <div class="ai-status" id="aiStatus">💬 Tip: Use AI Chat + Voice on right for full Q&amp;A &amp; auto-sync</div>
     </div>
 
     <div>
@@ -383,6 +383,8 @@
       <div class="preset-row" id="presetRow">
         <button class="preset-btn active" type="button" data-preset="resort_mbbr">Resort MBBR</button>
         <button class="preset-btn" type="button" data-preset="ind_uasb">Brewery UASB</button>
+        <button class="preset-btn" type="button" data-preset="ind_seafood">Seafood DAF+UASB</button>
+        <button class="preset-btn" type="button" data-preset="ind_textile">Textile Coag+AOP</button>
         <button class="preset-btn" type="button" data-preset="dc_reuse">Data Center RO</button>
         <button class="preset-btn" type="button" data-preset="ind_park_sbr">5k Ind. SBR</button>
         <button class="preset-btn" type="button" data-preset="hospital_mbr">Hospital MBR</button>
@@ -450,6 +452,18 @@
         <label for="slSio2">Silica (SiO₂) <span id="vSio2">28 mg/L</span></label>
         <input id="slSio2" type="range" min="5" max="100" step="1" value="28" />
       </div>
+      <div class="ctrl-g">
+        <label for="slPh">Influent pH <span id="vPh">7.2</span></label>
+        <input id="slPh" type="range" min="2.0" max="12.5" step="0.1" value="7.2" />
+      </div>
+      <div class="ctrl-g">
+        <label for="slFog">Oil &amp; Grease (FOG) <span id="vFog">25 mg/L</span></label>
+        <input id="slFog" type="range" min="0" max="800" step="10" value="25" />
+      </div>
+      <div class="ctrl-g full">
+        <label for="slColor">Influent Color <span id="vColor">40 Pt-Co</span></label>
+        <input id="slColor" type="range" min="10" max="1500" step="10" value="40" />
+      </div>
     </div>
 
     <div class="actions-row">
@@ -479,50 +493,67 @@
   };
 
   const STAGE_DEFS = [
-    { id: "screen", code: "TK-01", short: "SCR", label: "Fine Screen & Grit", color: "#64748b", dh: 0.22 },
-    { id: "eq",     code: "TK-02", short: "EQ",  label: "Equalization",       color: "#0284c7", dh: 0.00 }, // pumped transfer sets HGL datum
-    { id: "daf",    code: "TK-03", short: "DAF", label: "5-Bar DAF",          color: "#0ea5e9", dh: 0.28 },
-    { id: "uasb",   code: "TK-04", short: "UASB",label: "UASB Biogas",        color: "#d97706", dh: 0.35 },
-    { id: "anoxic", code: "TK-05", short: "ANOX",label: "Anoxic Selector",    color: "#6366f1", dh: 0.14 },
-    { id: "bio",    code: "TK-06", short: "BIO", label: "Aerobic Core",       color: "#10b981", dh: 0.16 },
-    { id: "clar",   code: "TK-07", short: "CLAR",label: "Secondary Clarifier",color: "#14b8a6", dh: 0.24 },
-    { id: "reuse",  code: "TK-08", short: "UF+RO",label: "UF + Split RO",     color: "#38bdf8", dh: 0.18 },
-    { id: "disinf", code: "TK-09", short: "CL2/UV",label: "Disinfection",      color: "#a855f7", dh: 0.20 },
+    { id: "screen", code: "TK-01",  short: "SCR",    label: "Fine Screen & Grit",   color: "#64748b", dh: 0.22 },
+    { id: "neut",   code: "TK-01N", short: "NEUT",   label: "pH Neutralization",    color: "#ec4899", dh: 0.14 },
+    { id: "eq",     code: "TK-02",  short: "EQ",     label: "Equalization",         color: "#0284c7", dh: 0.00 }, // pumped transfer sets HGL datum
+    { id: "coag",   code: "TK-02C", short: "COAG",   label: "Coag/Floc + Settler",  color: "#f59e0b", dh: 0.24 },
+    { id: "daf",    code: "TK-03",  short: "DAF",    label: "5-Bar DAF",            color: "#0ea5e9", dh: 0.28 },
+    { id: "uasb",   code: "TK-04",  short: "UASB",   label: "UASB Biogas",          color: "#d97706", dh: 0.35 },
+    { id: "anoxic", code: "TK-05",  short: "ANOX",   label: "Anoxic Selector",      color: "#6366f1", dh: 0.14 },
+    { id: "bio",    code: "TK-06",  short: "BIO",    label: "Aerobic Core",         color: "#10b981", dh: 0.16 },
+    { id: "clar",   code: "TK-07",  short: "CLAR",   label: "Secondary Clarifier",  color: "#14b8a6", dh: 0.24 },
+    { id: "aop",    code: "TK-08A", short: "AOP",    label: "Fenton / Ozone AOP",   color: "#e879f9", dh: 0.20 },
+    { id: "reuse",  code: "TK-08",  short: "UF+RO",  label: "UF + Split RO",        color: "#38bdf8", dh: 0.18 },
+    { id: "disinf", code: "TK-09",  short: "CL2/UV", label: "Disinfection",         color: "#a855f7", dh: 0.20 },
   ];
 
   const PRESETS = {
     resort_mbbr: {
       name: "500 m³/d Coastal Resort Underground MBBR",
-      flow_m3d: 500, peak_factor: 1.8, temp_c: 26,
-      cod_mgl: 480, bod_mgl: 260, tss_mgl: 220, nh4_mgl: 42, alk_mgl: 180, sio2_mgl: 28,
+      flow_m3d: 500, peak_factor: 1.8, temp_c: 26, ph_in: 7.2,
+      cod_mgl: 480, bod_mgl: 260, tss_mgl: 220, nh4_mgl: 42, fog_mgl: 25, color_ptco: 40, alk_mgl: 180, sio2_mgl: 28,
       bio_mode: "MBBR", standard: "qcvn14_a", underground: true,
       stages: ["screen", "eq", "anoxic", "bio", "clar", "disinf"],
     },
     ind_uasb: {
       name: "2,000 m³/d Beverage & Brewery UASB + A/O",
-      flow_m3d: 2000, peak_factor: 1.5, temp_c: 30,
-      cod_mgl: 4200, bod_mgl: 2500, tss_mgl: 680, nh4_mgl: 48, alk_mgl: 340, sio2_mgl: 30,
+      flow_m3d: 2000, peak_factor: 1.5, temp_c: 30, ph_in: 5.4,
+      cod_mgl: 4200, bod_mgl: 2500, tss_mgl: 680, nh4_mgl: 48, fog_mgl: 60, color_ptco: 120, alk_mgl: 340, sio2_mgl: 30,
+      bio_mode: "MBBR", standard: "qcvn40_a", underground: false,
+      stages: ["screen", "neut", "eq", "daf", "uasb", "anoxic", "bio", "clar", "disinf"],
+    },
+    ind_seafood: {
+      name: "600 m³/d Seafood Processing DAF + UASB + A/O",
+      flow_m3d: 600, peak_factor: 1.7, temp_c: 28, ph_in: 6.9,
+      cod_mgl: 2800, bod_mgl: 1750, tss_mgl: 650, nh4_mgl: 125, fog_mgl: 380, color_ptco: 140, alk_mgl: 260, sio2_mgl: 24,
       bio_mode: "MBBR", standard: "qcvn40_a", underground: false,
       stages: ["screen", "eq", "daf", "uasb", "anoxic", "bio", "clar", "disinf"],
     },
+    ind_textile: {
+      name: "800 m³/d Textile Dyeing Neut + Coag + MBBR + AOP",
+      flow_m3d: 800, peak_factor: 1.5, temp_c: 32, ph_in: 10.8,
+      cod_mgl: 1450, bod_mgl: 340, tss_mgl: 320, nh4_mgl: 35, fog_mgl: 40, color_ptco: 850, alk_mgl: 290, sio2_mgl: 35,
+      bio_mode: "MBBR", standard: "qcvn40_a", underground: false,
+      stages: ["screen", "neut", "eq", "coag", "anoxic", "bio", "clar", "aop", "disinf"],
+    },
     dc_reuse: {
       name: "500 m³/d Data Center Cooling Reuse (MBR + UF/RO)",
-      flow_m3d: 500, peak_factor: 1.4, temp_c: 25,
-      cod_mgl: 110, bod_mgl: 45, tss_mgl: 60, nh4_mgl: 14, alk_mgl: 140, sio2_mgl: 42,
+      flow_m3d: 500, peak_factor: 1.4, temp_c: 25, ph_in: 7.3,
+      cod_mgl: 110, bod_mgl: 45, tss_mgl: 60, nh4_mgl: 14, fog_mgl: 10, color_ptco: 25, alk_mgl: 140, sio2_mgl: 42,
       bio_mode: "MBR", standard: "reuse_a", underground: false,
       stages: ["screen", "eq", "anoxic", "bio", "reuse", "disinf"],
     },
     ind_park_sbr: {
-      name: "5,000 m³/d Industrial Park EQ + SBR",
-      flow_m3d: 5000, peak_factor: 1.6, temp_c: 27,
-      cod_mgl: 850, bod_mgl: 420, tss_mgl: 340, nh4_mgl: 65, alk_mgl: 220, sio2_mgl: 32,
+      name: "5,000 m³/d Industrial Park EQ + Coag + SBR",
+      flow_m3d: 5000, peak_factor: 1.6, temp_c: 27, ph_in: 6.4,
+      cod_mgl: 850, bod_mgl: 420, tss_mgl: 340, nh4_mgl: 65, fog_mgl: 90, color_ptco: 180, alk_mgl: 220, sio2_mgl: 32,
       bio_mode: "SBR", standard: "qcvn40_a", underground: false,
-      stages: ["screen", "eq", "daf", "anoxic", "bio", "disinf"],
+      stages: ["screen", "neut", "eq", "coag", "anoxic", "bio", "disinf"],
     },
     hospital_mbr: {
       name: "250 m³/d Compact Hospital Underground MBR",
-      flow_m3d: 250, peak_factor: 2.0, temp_c: 25,
-      cod_mgl: 460, bod_mgl: 250, tss_mgl: 210, nh4_mgl: 40, alk_mgl: 190, sio2_mgl: 24,
+      flow_m3d: 250, peak_factor: 2.0, temp_c: 25, ph_in: 7.1,
+      cod_mgl: 460, bod_mgl: 250, tss_mgl: 210, nh4_mgl: 40, fog_mgl: 30, color_ptco: 45, alk_mgl: 190, sio2_mgl: 24,
       bio_mode: "MBR", standard: "qcvn14_a", underground: true,
       stages: ["screen", "eq", "anoxic", "bio", "disinf"],
     },
@@ -561,6 +592,9 @@
   const slNh4 = document.getElementById("slNh4");
   const slAlk = document.getElementById("slAlk");
   const slSio2 = document.getElementById("slSio2");
+  const slPh = document.getElementById("slPh");
+  const slFog = document.getElementById("slFog");
+  const slColor = document.getElementById("slColor");
 
   const isVi = () =>
     ((window.WaterTechI18n && window.WaterTechI18n.getLang && window.WaterTechI18n.getLang()) ||
@@ -617,26 +651,40 @@
     const tempFactor = Math.pow(1.045, state.temp_c - 20); // Arrhenius biological activity
     const std = STANDARDS[state.standard] || STANDARDS.qcvn40_a;
 
-    const isIndustrial = state.cod_mgl > 700 || state.stages.includes("uasb");
-    const isMBR = state.bio_mode === "MBR";
-    const isSBR = state.bio_mode === "SBR";
-    const isMBBR = state.bio_mode === "MBBR";
+    const phIn = Number.isFinite(Number(state.ph_in)) ? Number(state.ph_in) : 7.2;
+    const fogIn = Number.isFinite(Number(state.fog_mgl)) ? Number(state.fog_mgl) : 25;
+    const colorIn = Number.isFinite(Number(state.color_ptco)) ? Number(state.color_ptco) : 40;
+    const biodegRatio = state.bod_mgl / Math.max(1, state.cod_mgl);
+
+    const hasNeut = state.stages.includes("neut");
+    const hasCoag = state.stages.includes("coag");
+    const hasDAF = state.stages.includes("daf");
     const hasUASB = state.stages.includes("uasb");
     const hasAnoxic = state.stages.includes("anoxic");
     const hasClar = state.stages.includes("clar");
+    const hasAop = state.stages.includes("aop");
     const hasReuse = state.stages.includes("reuse");
+    const isIndustrial = state.cod_mgl > 700 || hasUASB || hasCoag || hasAop || fogIn > 80 || colorIn > 150 || phIn < 6.0 || phIn > 8.8 || biodegRatio < 0.38;
+    const isMBR = state.bio_mode === "MBR";
+    const isSBR = state.bio_mode === "SBR";
+    const isMBBR = state.bio_mode === "MBBR";
+    const phStress = !hasNeut && (phIn < 6.0 || phIn > 9.0);
+    const fogInhibit = !hasDAF && !hasCoag && fogIn > 100;
 
-    // Step-by-step sizing & kinetic removal
+    // Step-by-step sizing & kinetic removal (including industrial refractory COD, FOG, Color, pH)
     let cod = state.cod_mgl;
     let bod = state.bod_mgl;
     let tss = state.tss_mgl;
     let nh4 = state.nh4_mgl;
+    let fog = fogIn;
+    let color = colorIn;
+    let phCur = phIn;
     let totalVol = 0;
     let totalArea = 0;
 
     // Hydraulic Grade Line (datum: receiving stream HWL = 0.00 m; gravity train backs up from outfall)
     const dhTotalGravity = state.stages
-      .filter((s) => s !== "screen" && s !== "eq")
+      .filter((s) => s !== "screen" && s !== "neut" && s !== "eq")
       .reduce((acc, sid) => acc + ((STAGE_DEFS.find((d) => d.id === sid) || {}).dh || 0.15) * Math.pow(Kh / 1.5, 1.3), 0);
     let hglCursor = 0.45 + dhTotalGravity; // start elevation downstream of EQ lift pump
 
@@ -647,28 +695,45 @@
       let depth = 4.0;
       let note = "";
       let isRound = false;
-      let codDrop = 0, bodDrop = 0, tssDrop = 0, nh4Drop = 0;
+      let codDrop = 0, bodDrop = 0, tssDrop = 0, nh4Drop = 0, fogDrop = 0, colorDrop = 0;
 
       if (sid === "screen") {
         vol = Math.max(4, Math.round(QpeakH * 0.25));
         hrt = Number((vol / Math.max(1, QavgH)).toFixed(2));
         depth = 1.6;
-        codDrop = 0.04; bodDrop = 0.03; tssDrop = isMBR ? 0.14 : 0.09;
+        codDrop = 0.04; bodDrop = 0.03; tssDrop = isMBR ? 0.14 : 0.09; fogDrop = 0.05;
         note = isMBR ? "1–2 mm drum + grit" : "6 mm fine screen";
+      } else if (sid === "neut") {
+        hrt = 0.45;
+        vol = Math.max(6, Math.round(QpeakH * 0.45));
+        depth = 2.8;
+        phCur = 7.2;
+        note = phIn < 6.2 ? `Dose NaOH (${phIn.toFixed(1)}→7.2)` : phIn > 8.5 ? `Dose H₂SO₄ (${phIn.toFixed(1)}→7.2)` : "pH 6.8–7.6 buffer";
       } else if (sid === "eq") {
         hrt = isIndustrial ? 10 : 6.5;
         vol = Math.max(18, Math.round((Q * hrt) / 24));
         depth = state.underground ? 4.3 : 4.2;
-        codDrop = 0.02; bodDrop = 0.02; tssDrop = 0.05;
+        codDrop = 0.02; bodDrop = 0.02; tssDrop = 0.05; fogDrop = 0.05;
         note = `Qpeak ${Math.round(QpeakH)} m³/h buffer`;
+      } else if (sid === "coag") {
+        // Rapid mix + Flocculation + Lamella Physical-Chemical Settler (essential for dye/textile/metal/colloids)
+        hrt = 1.4;
+        vol = Math.max(14, Math.round((QavgH * 1.4) + (QpeakH * 0.35)));
+        depth = 3.6;
+        codDrop = biodegRatio < 0.35 ? 0.48 : 0.36;
+        bodDrop = 0.24;
+        tssDrop = 0.78;
+        fogDrop = 0.45;
+        colorDrop = 0.68;
+        nh4Drop = 0.03;
+        note = "PAC+Polymer · Lamella 22 m/d";
       } else if (sid === "daf") {
-        hrt = Number((0.55 * Kh).toFixed(1));
         const sorDaf = 120; // m3/m2.d
         const areaDaf = Math.max(3, (QpeakH * 24) / sorDaf);
         depth = 2.4;
         vol = Math.max(10, Math.round(areaDaf * depth));
         hrt = Number((vol / QavgH).toFixed(2));
-        codDrop = 0.34; bodDrop = 0.28; tssDrop = 0.72; nh4Drop = 0.02;
+        codDrop = 0.35; bodDrop = 0.28; tssDrop = 0.74; fogDrop = 0.82; colorDrop = 0.25; nh4Drop = 0.02;
         note = "5 bar recycle · 40µm";
       } else if (sid === "uasb") {
         const olr = Math.min(10, 6.5 * tempFactor);
@@ -677,19 +742,23 @@
         hrt = Number((vol / QavgH).toFixed(1));
         depth = 5.6;
         isRound = true;
-        codDrop = 0.76; bodDrop = 0.80; tssDrop = 0.35;
+        const bioFactor = phStress ? 0.55 : biodegRatio < 0.32 ? 0.45 : 1.0;
+        codDrop = Math.min(0.76, 0.76 * bioFactor * (fog > 120 ? 0.82 : 1.0));
+        bodDrop = Math.min(0.80, 0.80 * bioFactor);
+        tssDrop = 0.35; colorDrop = 0.15;
         note = `OLR ${olr.toFixed(1)} kg/m³·d · GLS`;
       } else if (sid === "anoxic") {
         hrt = Number((2.8 / Math.min(1.25, tempFactor)).toFixed(1));
         vol = Math.max(14, Math.round((Q * hrt) / 24));
         depth = 4.3;
-        codDrop = 0.14; bodDrop = 0.18; nh4Drop = 0.08;
+        codDrop = biodegRatio < 0.35 ? 0.08 : 0.14;
+        bodDrop = 0.18; nh4Drop = 0.08; colorDrop = 0.12;
         note = `IR 200% Q · DO <0.2`;
       } else if (sid === "bio") {
         const bodLoad = (Q * bod) / 1000;
         const nh4LoadKg = (Q * nh4) / 1000;
         const bodRate = (isMBBR ? 1.15 : isMBR ? 1.05 : isSBR ? 0.65 : 0.55) * Math.min(1.3, tempFactor);
-        const minHrt = isMBR ? 4.5 : isMBBR ? 5.0 : isSBR ? 8.5 : 7.0;
+        const minHrt = isIndustrial ? (isMBR ? 6.0 : isMBBR ? 6.5 : isSBR ? 10.0 : 8.5) : (isMBR ? 4.5 : isMBBR ? 5.0 : isSBR ? 8.5 : 7.0);
         const nitTemp = Math.max(0.55, Math.min(1.45, Math.pow(1.06, state.temp_c - 20)));
         const nitRate = (isMBBR ? 0.25 : isMBR ? 0.32 : isSBR ? 0.20 : 0.16) * nitTemp;
 
@@ -706,10 +775,15 @@
         hrt = Number((vol / QavgH).toFixed(1));
         depth = 4.5;
         const effTemp = Math.min(1.06, Math.max(0.75, tempFactor));
-        codDrop = Math.min(0.87, (isMBR ? 0.84 : isSBR ? 0.82 : isMBBR ? 0.79 : 0.77) * effTemp);
-        bodDrop = Math.min(0.95, (isMBR ? 0.94 : isSBR ? 0.92 : isMBBR ? 0.90 : 0.89) * effTemp);
-        nh4Drop = Math.min(0.94, (isMBR ? 0.92 : isSBR ? 0.89 : isMBBR ? 0.88 : 0.85) * effTemp);
+        const stressPenalty = (phStress ? 0.52 : 1.0) * (fog > 120 ? 0.78 : 1.0);
+        // Refractory nbCOD caps biological COD removal when BOD/COD < 0.35 and no chemical/AOP!
+        const refracFactor = biodegRatio < 0.32 ? 0.58 : biodegRatio < 0.42 ? 0.76 : 1.0;
+        codDrop = Math.min(0.87, (isMBR ? 0.84 : isSBR ? 0.82 : isMBBR ? 0.79 : 0.77) * effTemp * refracFactor * stressPenalty);
+        bodDrop = Math.min(0.95, (isMBR ? 0.94 : isSBR ? 0.92 : isMBBR ? 0.90 : 0.89) * effTemp * stressPenalty);
+        nh4Drop = Math.min(0.94, (isMBR ? 0.92 : isSBR ? 0.89 : isMBBR ? 0.88 : 0.85) * effTemp * stressPenalty);
         tssDrop = isMBR ? 0.96 : isSBR ? 0.91 : 0.0;
+        fogDrop = 0.45;
+        colorDrop = 0.20;
         note = `${bioDriver} · ` + (isMBR
           ? "MLSS 10g/L"
           : isMBBR
@@ -724,20 +798,26 @@
         isRound = true;
         vol = Math.round(areaClar * depth);
         hrt = Number((vol / QavgH).toFixed(1));
-        codDrop = 0.16; bodDrop = 0.20; tssDrop = 0.85; nh4Drop = 0.05;
+        codDrop = 0.14; bodDrop = 0.18; tssDrop = 0.85; nh4Drop = 0.05; fogDrop = 0.20; colorDrop = 0.10;
         note = `SOR ${Math.round((Q * 24) / (24 * areaClar))} m/d avg`;
+      } else if (sid === "aop") {
+        hrt = 1.1;
+        vol = Math.max(10, Math.round((Q * hrt) / 24));
+        depth = 3.2;
+        codDrop = 0.58; bodDrop = 0.35; tssDrop = 0.50; colorDrop = 0.82; nh4Drop = 0.05;
+        note = "H₂O₂/O₃ Color & nbCOD Polish";
       } else if (sid === "reuse") {
         hrt = 1.0;
         vol = Math.max(12, Math.round((Q * hrt) / 24));
         depth = 3.0;
-        codDrop = 0.72; bodDrop = 0.76; tssDrop = 0.96; nh4Drop = 0.80;
+        codDrop = 0.72; bodDrop = 0.76; tssDrop = 0.96; nh4Drop = 0.80; colorDrop = 0.75; fogDrop = 0.80;
         note = "UF 50 LMH + Split RO";
       } else if (sid === "disinf") {
         const peakMult = isSBR ? 2.1 : Kh;
         hrt = Number((0.55 * (peakMult / 1.5)).toFixed(2));
         vol = Math.max(8, Math.round((QavgH * peakMult * 0.5))); // >=30 min CT at peak flow!
         depth = 2.8;
-        codDrop = 0.04; bodDrop = 0.05; tssDrop = 0.06; nh4Drop = 0.04;
+        codDrop = 0.04; bodDrop = 0.05; tssDrop = 0.06; nh4Drop = 0.04; colorDrop = 0.10;
         note = isSBR ? "SBR decant CT ≥30m" : "Baffled CT ≥30 min";
       }
 
@@ -745,6 +825,8 @@
       bod = Math.max(2, Math.round(bod * (1 - bodDrop)));
       tss = Math.max(1, Math.round(tss * (1 - tssDrop)));
       nh4 = Math.max(0.4, Number((nh4 * (1 - nh4Drop)).toFixed(1)));
+      fog = Math.max(1, Math.round(fog * (1 - fogDrop)));
+      color = Math.max(5, Math.round(color * (1 - colorDrop)));
 
       const dims = formatTankDim(vol, depth, isRound);
       totalVol += vol;
@@ -752,7 +834,9 @@
 
       let wsel;
       if (sid === "screen") {
-        wsel = -1.65; // incoming gravity sewer sump level
+        wsel = -1.65;
+      } else if (sid === "neut") {
+        wsel = -1.80;
       } else if (sid === "eq") {
         wsel = -1.95; // low-level EQ buffer before main lift pump
       } else {
@@ -766,12 +850,12 @@
         label: sid === "bio" ? `${state.bio_mode} Biological` : def.label,
         vol, hrt, hrtPeak: Number((vol / Math.max(1, QpeakH)).toFixed(2)),
         dims, wsel, note,
-        effCod: cod, effBod: bod, effTss: tss, effNh4: nh4,
+        effCod: cod, effBod: bod, effTss: tss, effNh4: nh4, effColor: color, effFog: fog,
       };
     });
 
     // Mass balance, O2 demand (10-11% SOTE), blower kW, pumps & chemicals
-    const bodAfterPre = state.bod_mgl * (hasUASB ? 0.22 : state.stages.includes("daf") ? 0.68 : 0.90);
+    const bodAfterPre = state.bod_mgl * (hasUASB ? 0.22 : (hasDAF || hasCoag) ? 0.68 : 0.90);
     const bodKg = (Q * Math.max(0, bodAfterPre - bod)) / 1000;
     const nh4RemKg = (Q * Math.max(0, state.nh4_mgl - nh4)) / 1000;
     const denitCredit = hasAnoxic ? nh4RemKg * 0.62 * 2.86 : 0;
@@ -783,20 +867,25 @@
     const airNm3h = bioAirNm3h + mbrScourNm3h + eqMixAirNm3h;
     const blowerKw = Number((airNm3h * 0.022).toFixed(1));
 
-    // Pump & process power
+    // Pump, AOP & process power
     const liftPumpQ = Math.round(QpeakH * 10) / 10;
     const liftPumpKw = Number(((liftPumpQ * 1000 * 9.81 * 9.5) / (3600000 * 0.62)).toFixed(1));
     const rasFlowH = hasClar ? Math.round(QavgH * 0.8) : 0;
     const irFlowH = hasAnoxic ? Math.round(QavgH * 2.0) : 0;
     const mbrPermeateKw = isMBR ? Number((Q * 0.012).toFixed(1)) : 0;
     const roKw = hasReuse ? Number((Q * 0.024).toFixed(1)) : 0;
-    const installedProcessKw = Number((blowerKw + liftPumpKw + mbrPermeateKw + roKw + 1.5).toFixed(1));
-    const totalKwhDay = Math.round((blowerKw * 21.5) + (liftPumpKw * 18) + (mbrPermeateKw * 22) + (roKw * 20) + 18);
+    const aopKw = hasAop ? Number((Q * 0.018).toFixed(1)) : 0;
+    const installedProcessKw = Number((blowerKw + liftPumpKw + mbrPermeateKw + roKw + aopKw + 1.8).toFixed(1));
+    const totalKwhDay = Math.round((blowerKw * 21.5) + (liftPumpKw * 18) + (mbrPermeateKw * 22) + (roKw * 20) + (aopKw * 20) + 18);
     const kwhPerM3 = Number((totalKwhDay / Math.max(1, Q)).toFixed(2));
 
-    // Biogas & Sludge @ 20% cake DS
+    // Biogas & Bio + Chemical Sludge @ 20% cake DS
     const biogasCh4 = hasUASB ? Math.round(((Q * (state.cod_mgl * 0.72)) / 1000) * 0.32) : 0;
-    const sludgeKgDs = Math.round(bodKg * 0.44 + (hasUASB ? (Q * state.cod_mgl * 0.075) / 1000 : 0) + (Q * state.tss_mgl * 0.25) / 1000);
+    const pacKgD = hasCoag ? Number(((Q * 140) / 1000).toFixed(1)) : 0; // ~140 mg/L PAC
+    const h2o2KgD = hasAop ? Number(((Q * 80) / 1000).toFixed(1)) : 0;
+    const phChemKgD = hasNeut ? Number(((Q * Math.abs(phIn - 7.0) * 18) / 1000).toFixed(1)) : 0;
+    const chemSludgeDs = hasCoag ? Math.round((Q * state.tss_mgl * 0.78) / 1000 + pacKgD * 0.38) : 0;
+    const sludgeKgDs = Math.round(bodKg * 0.44 + (hasUASB ? (Q * state.cod_mgl * 0.075) / 1000 : 0) + (Q * state.tss_mgl * 0.22) / 1000 + chemSludgeDs);
     const sludgeCakeM3d = Number(((sludgeKgDs / 0.20) / 1000).toFixed(2));
     const liquidSludgeM3d = Number((sludgeKgDs / 10).toFixed(1)); // @ 1% WAS DS
 
@@ -805,12 +894,11 @@
     const alkRecovered = hasAnoxic ? 3.57 * Math.max(0, state.nh4_mgl - nh4) * 0.62 : 0;
     const alkResidual = Math.round(state.alk_mgl - alkConsumed + alkRecovered);
     const alkDeficitMgl = Math.max(0, 55 - alkResidual);
-    const nahco3KgD = Number((((alkDeficitMgl * 1.68) * Q) / 1000).toFixed(1)); // 1.68 kg NaHCO3 per kg CaCO3
-    const polymerKgD = Number(((sludgeKgDs * 0.006)).toFixed(2)); // 6 kg/t DS
-    const naoclLDay = state.stages.includes("disinf") ? Number((((Q * 5) / 100) * 1.0).toFixed(1)) : 0; // 5 mg/L Cl2 via 10% NaOCl
+    const nahco3KgD = Number((((alkDeficitMgl * 1.68) * Q) / 1000).toFixed(1));
+    const polymerKgD = Number((((sludgeKgDs * 0.006) + (hasCoag ? (Q * 2.5) / 1000 : 0))).toFixed(2));
+    const naoclLDay = state.stages.includes("disinf") ? Number((((Q * 5) / 100) * 1.0).toFixed(1)) : 0;
     const sio2Basin = hasReuse ? Math.round(state.sio2_mgl * 0.55 * 5) : Math.round(state.sio2_mgl * 5);
 
-    // Compliance checks against selected standard
     const comp = {
       codOk: cod <= std.cod,
       bodOk: bod <= std.bod,
@@ -824,6 +912,12 @@
       { tag: "P-101 A/B", name: "EQ Feed Pumps (1W+1S)", spec: `Q = ${liftPumpQ} m³/h · H = 9.5 m`, power: `${liftPumpKw} kW × 2` },
       { tag: "BL-201 A/B", name: "Roots / Turbo Blowers (1W+1S)", spec: `${airNm3h.toLocaleString()} Nm³/h · ΔP 58 kPa`, power: `${blowerKw} kW × 2` },
     ];
+    if (hasNeut) {
+      equipment.push({ tag: "MX-102", name: "pH Neutralization Agitator + Dosing", spec: `NaOH / H₂SO₄ ${phChemKgD} kg/d · pH sensor`, power: "1.5 kW" });
+    }
+    if (hasCoag) {
+      equipment.push({ tag: "FL-105", name: "Coag/Floc Mixers + Lamella Plate", spec: `PAC ${pacKgD} kg/d + Lamella 22 m/d`, power: "2.2 kW" });
+    }
     if (hasAnoxic) {
       equipment.push({ tag: "P-202 A/B", name: "Internal Recycle (IR) Pumps", spec: `Q = ${irFlowH} m³/h (200% Q) · H = 2.5 m`, power: `${Math.max(0.75, Number((irFlowH * 0.03).toFixed(1)))} kW` });
     }
@@ -833,12 +927,15 @@
     if (isMBR) {
       equipment.push({ tag: "MBR-401", name: "0.04 µm PVDF Cassette + Permeate Pump", spec: `Flux 15–18 LMH · ${Math.round(Q * 2.5)} m²`, power: `${mbrPermeateKw} kW` });
     }
+    if (hasAop) {
+      equipment.push({ tag: "AOP-505", name: "Fenton / Ozone Polishing Skid", spec: `H₂O₂/O₃ ${h2o2KgD} kg/d · Color & nbCOD`, power: `${aopKw} kW` });
+    }
     if (hasReuse) {
       equipment.push({ tag: "RO-501", name: "UF + Split-Stream RO Skid", spec: `50 LMH UF + 75% Rec RO`, power: `${roKw} kW` });
     }
     equipment.push({ tag: "SD-601", name: "Sludge Dewatering Screw/Belt Press", spec: `${sludgeKgDs} kg DS/d → ${sludgeCakeM3d} m³/d @ 20%`, power: `${Math.max(1.5, Number((sludgeKgDs * 0.008).toFixed(1)))} kW` });
 
-    // Engineering Design-Trap Flags
+    // Engineering Design-Trap Flags (Domestic + Industrial)
     const flags = [];
     flags.push({
       level: allPass ? "ok" : "crit",
@@ -846,6 +943,18 @@
         ? `✓ Compliant with ${std.label}: Eff COD ${cod} / BOD ${bod} / TSS ${tss} / NH₄ ${nh4}`
         : `⚠️ Exceeds ${std.label}: Eff COD ${cod}(≤${std.cod}) · BOD ${bod}(≤${std.bod}) · NH₄ ${nh4}(≤${std.nh4})`,
     });
+    if (phStress) {
+      flags.push({ level: "crit", text: `⚠️ pH Shock (${phIn.toFixed(1)}): Add pH Neutralization (TK-01N) before biological tanks!` });
+    }
+    if (fogInhibit) {
+      flags.push({ level: "crit", text: `⚠️ FOG Trap (${fogIn} mg/L): Add 5-Bar DAF (TK-03) to remove grease before Bio/UASB!` });
+    }
+    if (biodegRatio < 0.35 && !hasCoag && !hasAop) {
+      flags.push({ level: "warn", text: `⚠️ Refractory Industrial COD (BOD/COD = ${biodegRatio.toFixed(2)}): Add Coag/Floc or AOP to cut non-bio COD & Color` });
+    }
+    if (color > 50) {
+      flags.push({ level: "warn", text: `⚠️ High Effluent Color (${color} Pt-Co > 50): Add Coag/Floc or AOP polishing` });
+    }
     if (alkResidual < 50) {
       flags.push({ level: "crit", text: `⚠️ 7.14 Alk Crash (${alkResidual} mg/L): Dose ${nahco3KgD} kg/d NaHCO₃ to hold pH ≥ 6.8` });
     } else {
@@ -885,16 +994,16 @@
     return {
       QavgH: Number(QavgH.toFixed(1)),
       QpeakH: Number(QpeakH.toFixed(1)),
-      std, comp, allPass,
+      std, comp, allPass, isIndustrial, biodegRatio: Number(biodegRatio.toFixed(2)),
       unitMetrics,
       totalVol,
-      totalArea: Math.round(totalArea * 1.25), // +25% pipe gallery, walls & pump bay
+      totalArea: Math.round(totalArea * 1.25),
       o2KgDay: Math.round(o2KgDay),
       airNm3h, blowerKw,
       installedProcessKw, kwhPerM3, totalKwhDay,
       sludgeKgDs, sludgeCakeM3d, liquidSludgeM3d,
-      effCod: cod, effBod: bod, effTss: tss, effNh4: nh4,
-      alkResidual, nahco3KgD, polymerKgD, naoclLDay,
+      effCod: cod, effBod: bod, effTss: tss, effNh4: nh4, effFog: fog, effColor: color,
+      alkResidual, nahco3KgD, pacKgD, phChemKgD, h2o2KgD, polymerKgD, naoclLDay,
       biogasCh4, sio2Basin, fmRatio, bioSrtDays, bioSizingDriver,
       equipment, flags,
     };
@@ -935,6 +1044,9 @@
     slNh4.value = state.nh4_mgl;
     slAlk.value = state.alk_mgl;
     slSio2.value = state.sio2_mgl;
+    slPh.value = state.ph_in ?? 7.2;
+    slFog.value = state.fog_mgl ?? 25;
+    slColor.value = state.color_ptco ?? 40;
 
     document.getElementById("vFlow").textContent = `${state.flow_m3d.toLocaleString()} m³/d`;
     document.getElementById("vPeak").textContent = `${state.peak_factor.toFixed(1)}× (${Math.round((state.flow_m3d * state.peak_factor) / 24)} m³/h)`;
@@ -945,6 +1057,9 @@
     document.getElementById("vNh4").textContent = `${state.nh4_mgl} mg/L`;
     document.getElementById("vAlk").textContent = `${state.alk_mgl} mg/L`;
     document.getElementById("vSio2").textContent = `${state.sio2_mgl} mg/L`;
+    document.getElementById("vPh").textContent = `${Number(slPh.value).toFixed(1)}`;
+    document.getElementById("vFog").textContent = `${slFog.value} mg/L`;
+    document.getElementById("vColor").textContent = `${slColor.value} Pt-Co`;
 
     document.querySelectorAll("#bioRow .bio-btn").forEach((b) => {
       b.classList.toggle("active", b.dataset.bio === state.bio_mode);
@@ -1031,11 +1146,13 @@
           </div>
           <div class="wb-card">
             <h4>Daily Chemical &amp; Sludge Handling</h4>
+            <div class="wb-row-kv"><span>NaOH / H₂SO₄ (pH)</span><span>${eng.phChemKgD} kg/d</span></div>
+            <div class="wb-row-kv"><span>PAC (Coagulant)</span><span>${eng.pacKgD} kg/d</span></div>
+            <div class="wb-row-kv"><span>H₂O₂ / O₃ (AOP)</span><span>${eng.h2o2KgD} kg/d</span></div>
             <div class="wb-row-kv"><span>NaHCO₃ Alk Dose</span><span>${eng.nahco3KgD} kg/d</span></div>
-            <div class="wb-row-kv"><span>Cationic Polymer</span><span>${eng.polymerKgD} kg/d</span></div>
+            <div class="wb-row-kv"><span>Polymer Flocculant</span><span>${eng.polymerKgD} kg/d</span></div>
             <div class="wb-row-kv"><span>NaOCl 10% (Cl₂)</span><span>${eng.naoclLDay} L/d</span></div>
             <div class="wb-row-kv"><span>Dry Sludge (DS)</span><span>${eng.sludgeKgDs} kg/d</span></div>
-            <div class="wb-row-kv"><span>Liquid WAS (1% DS)</span><span>${eng.liquidSludgeM3d} m³/d</span></div>
             <div class="wb-row-kv"><span>20% Cake Disposal</span><span>${eng.sludgeCakeM3d} m³/d</span></div>
           </div>
         </div>
@@ -1100,18 +1217,32 @@
       flow_m3d: state.flow_m3d,
       peak_factor: state.peak_factor,
       temp_c: state.temp_c,
-      influent_mgl: { COD: state.cod_mgl, BOD5: state.bod_mgl, TSS: state.tss_mgl, NH4_N: state.nh4_mgl, Alk: state.alk_mgl, SiO2: state.sio2_mgl },
+      ph_in: state.ph_in,
+      influent_mgl: { COD: state.cod_mgl, BOD5: state.bod_mgl, TSS: state.tss_mgl, NH4_N: state.nh4_mgl, FOG: state.fog_mgl, Color_PtCo: state.color_ptco, Alk: state.alk_mgl, SiO2: state.sio2_mgl },
       bio_mode: state.bio_mode,
       underground: Boolean(state.underground),
       stages: state.stages,
-      effluent_est_mgl: { COD: eng.effCod, BOD5: eng.effBod, TSS: eng.effTss, NH4_N: eng.effNh4 },
+      effluent_est_mgl: { COD: eng.effCod, BOD5: eng.effBod, TSS: eng.effTss, NH4_N: eng.effNh4, FOG: eng.effFog, Color_PtCo: eng.effColor },
       tanks: eng.unitMetrics.map((u) => ({ code: u.code, unit: u.short, dims: u.dims.dimStr, vol_m3: u.vol, hrt_h: u.hrt, wsel_m: u.wsel })),
       equipment_n_plus_1: eng.equipment,
-      chemicals_per_day: { NaHCO3_kg: eng.nahco3KgD, Polymer_kg: eng.polymerKgD, NaOCl_10pct_L: eng.naoclLDay },
+      chemicals_per_day: { PAC_kg: eng.pacKgD, pH_Chem_kg: eng.phChemKgD, H2O2_kg: eng.h2o2KgD, NaHCO3_kg: eng.nahco3KgD, Polymer_kg: eng.polymerKgD, NaOCl_10pct_L: eng.naoclLDay },
     };
     jsonDrawer.textContent = JSON.stringify(compactSpec, null, 2);
     window.__LAST_ENG__ = eng;
     refreshCadBlueprint(eng);
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({
+          type: "wt:builder_state",
+          spec: JSON.parse(JSON.stringify(state)),
+          summary: {
+            effCod: eng.effCod, effBod: eng.effBod, effTss: eng.effTss, effNh4: eng.effNh4,
+            effFog: eng.effFog, effColor: eng.effColor, allPass: eng.allPass,
+            biodegRatio: eng.biodegRatio, flags: eng.flags.map((f) => f.text),
+          },
+        }, "*");
+      }
+    } catch (_) {}
   }
 
   let bpRenderer = null;
@@ -1133,7 +1264,7 @@
       visArea: Math.max(12, Math.sqrt(Math.max(4, u.dims.area)) * 6.5),
     }));
 
-    const hasSludge = st.stages.some((s) => s === "clar" || s === "bio" || s === "daf");
+    const hasSludge = st.stages.some((s) => s === "clar" || s === "bio" || s === "daf" || s === "coag");
     const auxSludge = hasSludge
       ? (() => {
           const sVol = Math.max(18, Math.round(eng.liquidSludgeM3d * 2.5));
@@ -1154,8 +1285,8 @@
         })()
       : null;
 
-    // Partition flow train: Pre-treatment in Top Row (R->L), Biological/Clarifier/Polish in Bottom Row (L->R)
-    const botSet = new Set(["anoxic", "bio", "clar", "reuse", "disinf"]);
+    // Partition flow train: Pre-treatment / Phys-Chem in Top Row (R->L), Biological/Clarifier/AOP/Polish in Bottom Row (L->R)
+    const botSet = new Set(["anoxic", "bio", "clar", "aop", "reuse", "disinf"]);
     let topFlow = rawUnits.filter((u) => !botSet.has(u.id));
     let botFlow = rawUnits.filter((u) => botSet.has(u.id));
     if (!topFlow.length && botFlow.length > 1) {
@@ -1325,11 +1456,11 @@
     const secCells = botRow.map((u) => {
       const tk = botPosById[u.id];
       let cType = "anoxic_mix";
-      if (u.id === "clar") cType = "hopper_clarifier";
+      if (u.id === "clar" || u.id === "coag") cType = "hopper_clarifier";
       else if (u.id === "sludge_hold") cType = "hopper_sludge";
-      else if (u.id === "disinf" || u.id === "reuse") cType = "clean";
+      else if (u.id === "disinf" || u.id === "reuse" || u.id === "aop") cType = "clean";
       else if (u.id === "bio" && st.bio_mode === "MBR") cType = "mbr_cells";
-      else if (u.id === "screen" || u.id === "eq" || u.id === "uasb") cType = "septic";
+      else if (u.id === "screen" || u.id === "neut" || u.id === "eq" || u.id === "uasb") cType = "septic";
       return {
         id: u.id, code: u.code, label: u.label,
         x: tk.x, w: tk.w, type: cType,
@@ -1433,29 +1564,40 @@
     if (nh4Match) out.nh4_mgl = Math.max(4, Math.min(200, parseInt(nh4Match[1], 10)));
 
     const isReuse = /(reuse|data center|cooling|sio2|tái sử dụng|tháp giải nhiệt)/i.test(p);
-    const isHighCod = out.cod_mgl >= 1800 || /(brewery|food|bia|thực phẩm|uasb|biogas)/i.test(p);
+    const isTextile = /(textile|dye|dệt|nhuộm|color|màu|mực in|aop|fenton)/i.test(p);
+    const isSeafood = /(seafood|thủy sản|giết mổ|slaughter|fog|dầu mỡ|daf|oil)/i.test(p);
+    const isAcidAlkali = /(plating|xi mạ|acid|axit|alkali|kiềm|trung hòa|neutral|ph\s*[2-59]|ph\s*1[0-2])/i.test(p);
+    const isHighCod = out.cod_mgl >= 1800 || isSeafood || /(brewery|food|bia|thực phẩm|uasb|biogas)/i.test(p);
     const isMBR = /(mbr|hospital|bệnh viện|tight|chật|nhỏ)/i.test(p);
     const isSBR = /(sbr|industrial park|kcn|khu công nghiệp)/i.test(p);
     const isCAS = /(cas|activated sludge|bùn hoạt tính|aerotank)/i.test(p);
     out.underground = /(underground|ngầm|resort|basement|hầm)/i.test(p);
 
+    if (isTextile) { out.bod_mgl = Math.round(out.cod_mgl * 0.25); out.color_ptco = 850; out.ph_in = 10.6; }
+    if (isSeafood) { out.fog_mgl = 380; out.nh4_mgl = Math.max(out.nh4_mgl, 110); }
+    if (isAcidAlkali && !isTextile) { out.ph_in = 4.2; }
+
     if (isReuse) out.standard = "reuse_a";
-    else if (/(qcvn\s*40|công nghiệp|industrial|brewery)/i.test(p)) out.standard = "qcvn40_a";
+    else if (isTextile || isSeafood || isAcidAlkali || isHighCod || /(qcvn\s*40|công nghiệp|industrial|brewery)/i.test(p)) out.standard = "qcvn40_a";
     else if (/(qcvn\s*14|sinh hoạt|domestic|resort|hospital)/i.test(p)) out.standard = "qcvn14_a";
 
-    const stages = ["screen", "eq"];
-    if (isHighCod || /(daf|oil|fog|dầu mỡ)/i.test(p)) stages.push("daf");
+    const stages = ["screen"];
+    if (isTextile || isAcidAlkali || out.ph_in < 6.0 || out.ph_in > 8.8) stages.push("neut");
+    stages.push("eq");
+    if (isTextile || isAcidAlkali || /(coag|keo tụ|hóa lý)/i.test(p)) stages.push("coag");
+    if (isHighCod || isSeafood || /(daf|oil|fog|dầu mỡ)/i.test(p)) stages.push("daf");
     if (isHighCod) stages.push("uasb");
     stages.push("anoxic", "bio");
     if (isMBR) out.bio_mode = "MBR";
     else if (isSBR) out.bio_mode = "SBR";
     else if (isCAS) { out.bio_mode = "CAS"; stages.push("clar"); }
     else { out.bio_mode = "MBBR"; stages.push("clar"); }
+    if (isTextile) stages.push("aop");
     if (isReuse) stages.push("reuse");
     stages.push("disinf");
 
     out.stages = STAGE_DEFS.map((d) => d.id).filter((id) => stages.includes(id));
-    out.name = `${out.flow_m3d.toLocaleString()} m³/d Custom ${out.bio_mode}${isReuse ? " + Reuse" : ""}`;
+    out.name = `${out.flow_m3d.toLocaleString()} m³/d Custom ${isTextile ? "Textile" : isSeafood ? "Seafood" : out.bio_mode}${isReuse ? " + Reuse" : ""}`;
     return out;
   }
 
@@ -1465,10 +1607,13 @@
     if (Number.isFinite(Number(spec.flow_m3d))) state.flow_m3d = Math.max(50, Math.min(10000, Math.round(Number(spec.flow_m3d))));
     if (Number.isFinite(Number(spec.peak_factor))) state.peak_factor = Math.max(1.2, Math.min(2.8, Number(Number(spec.peak_factor).toFixed(1))));
     if (Number.isFinite(Number(spec.temp_c))) state.temp_c = Math.max(12, Math.min(38, Math.round(Number(spec.temp_c))));
+    if (Number.isFinite(Number(spec.ph_in))) state.ph_in = Math.max(2.0, Math.min(12.5, Number(Number(spec.ph_in).toFixed(1))));
     if (Number.isFinite(Number(spec.cod_mgl))) state.cod_mgl = Math.max(80, Math.min(8000, Math.round(Number(spec.cod_mgl))));
     if (Number.isFinite(Number(spec.bod_mgl))) state.bod_mgl = Math.max(40, Math.min(4500, Math.round(Number(spec.bod_mgl))));
     if (Number.isFinite(Number(spec.tss_mgl))) state.tss_mgl = Math.max(30, Math.min(2500, Math.round(Number(spec.tss_mgl))));
     if (Number.isFinite(Number(spec.nh4_mgl))) state.nh4_mgl = Math.max(2, Math.min(200, Math.round(Number(spec.nh4_mgl))));
+    if (Number.isFinite(Number(spec.fog_mgl))) state.fog_mgl = Math.max(0, Math.min(800, Math.round(Number(spec.fog_mgl))));
+    if (Number.isFinite(Number(spec.color_ptco))) state.color_ptco = Math.max(10, Math.min(1500, Math.round(Number(spec.color_ptco))));
     if (Number.isFinite(Number(spec.alk_mgl))) state.alk_mgl = Math.max(30, Math.min(500, Math.round(Number(spec.alk_mgl))));
     if (Number.isFinite(Number(spec.sio2_mgl))) state.sio2_mgl = Math.max(5, Math.min(100, Math.round(Number(spec.sio2_mgl))));
     if (spec.bio_mode && ["MBBR", "MBR", "SBR", "CAS"].includes(spec.bio_mode)) state.bio_mode = spec.bio_mode;
@@ -1482,6 +1627,18 @@
     selectedStageId = null;
     syncUI();
   }
+
+  window.__WT_GET_SPEC = () => JSON.parse(JSON.stringify(state));
+  window.__WT_APPLY_SPEC = (spec) => {
+    clearActivePreset();
+    applySpec(spec);
+  };
+  window.addEventListener("message", (ev) => {
+    if (ev.data && ev.data.type === "wt:apply_spec" && ev.data.spec) {
+      clearActivePreset();
+      applySpec(ev.data.spec);
+    }
+  });
 
   // Wire AI Builder button
   document.getElementById("aiBuildBtn").addEventListener("click", async () => {
@@ -1639,6 +1796,9 @@
     [slNh4, "nh4_mgl"],
     [slAlk, "alk_mgl"],
     [slSio2, "sio2_mgl"],
+    [slPh, "ph_in"],
+    [slFog, "fog_mgl"],
+    [slColor, "color_ptco"],
   ].forEach(([el, key]) => {
     el.addEventListener("input", () => {
       state[key] = Number(el.value);
@@ -1832,6 +1992,25 @@
       ctx.moveTo(bx + bw * 0.25, by + bh - 6);
       ctx.lineTo(bx + bw * 0.65, by + 22);
       ctx.stroke();
+    } else if (u.id === "neut") {
+      const mx = bx + bw * 0.5, my = by + bh - wh * 0.45;
+      ctx.strokeStyle = "#f472b6"; ctx.lineWidth = 1.6;
+      const dx = Math.sin(simTime * 10) * 8;
+      ctx.beginPath(); ctx.moveTo(mx, waterTopY + 4); ctx.lineTo(mx, my); ctx.moveTo(mx - dx, my); ctx.lineTo(mx + dx, my + 2); ctx.stroke();
+    } else if (u.id === "coag") {
+      // Inclined Lamella settler plates
+      ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 1.2;
+      for (let p = 0; p < 5; p++) {
+        const px = bx + 10 + p * ((bw - 24) / 4);
+        ctx.beginPath(); ctx.moveTo(px, waterTopY + 8); ctx.lineTo(px + 9, by + bh - 12); ctx.stroke();
+      }
+    } else if (u.id === "aop") {
+      // UV/Ozone luminous oxidation band
+      ctx.strokeStyle = "#e879f9"; ctx.lineWidth = 1.6;
+      for (let r = 0; r < 3; r++) {
+        const rx = bx + 10 + r * ((bw - 20) / 2);
+        ctx.beginPath(); ctx.moveTo(rx, waterTopY + 6); ctx.lineTo(rx, by + bh - 8); ctx.stroke();
+      }
     } else if (u.id === "daf") {
       // Microbubble cloud + float scum top layer
       ctx.fillStyle = "rgba(251, 191, 36, 0.35)";
@@ -2204,7 +2383,7 @@
   }
 })();
 </script>
-<script defer src="../assets/i18n.js?v=13"></script>
-<script defer src="../assets/watertech_chat.js?v=7"></script>
+<script defer src="../assets/i18n.js?v=14"></script>
+<script defer src="../assets/watertech_chat.js?v=8"></script>
 </body>
 </html>
