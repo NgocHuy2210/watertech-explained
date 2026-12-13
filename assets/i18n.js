@@ -1358,6 +1358,7 @@
         <span class="wt-sim-brand"><span class="wt-sim-brand-dot"></span>WaterTech Explained</span>
       </div>
       <div class="wt-sim-nav-right">
+        <div id="wt-sim-theme-slot"></div>
         <div id="wt-sim-audio-slot"></div>
         <div id="wt-sim-lang-slot"></div>
         <a class="wt-sim-nav-btn wt-sim-yt-btn" href="https://www.youtube.com/@WaterTechExplained" target="_blank" rel="noopener">YouTube ↗</a>
@@ -1371,6 +1372,12 @@
     document.body.classList.add("wt-has-sim-topbar");
     document.body.insertBefore(bar, document.body.firstChild);
 
+    if (!window.WaterTechTheme && !document.querySelector('script[src*="theme.js"]')) {
+      const ts = document.createElement("script");
+      ts.src = "../assets/theme.js?v=1";
+      ts.defer = true;
+      document.body.appendChild(ts);
+    }
     if (!window.WaterTechAudio && !document.querySelector('script[src*="focus_audio.js?v=2"]')) {
       const s = document.createElement("script");
       s.src = "../assets/focus_audio.js?v=2";
