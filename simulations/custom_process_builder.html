@@ -10,7 +10,8 @@
   html, body {
     width: 100%; height: 100%; overflow: hidden;
     font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: #050d17; color: #eaf4fc;
+    background: var(--bg, #050d17);
+    color: var(--fg, #eaf4fc);
   }
   #wrap {
     display: flex; flex-direction: row; width: 100vw; height: 100vh; overflow: hidden;
@@ -18,65 +19,189 @@
   body.wt-has-sim-topbar #wrap {
     height: calc(100vh - 48px);
   }
+
+  /* ── Left Engineering Workbench Stage ── */
   #stageBox {
     position: relative; flex: 1 1 auto; min-width: 0; min-height: 0;
-    height: 100%; overflow: hidden; background: #050d17;
+    height: 100%; overflow: hidden;
+    background: var(--bg, #050d17);
     display: flex; flex-direction: column;
   }
   .canvas-area {
-    position: relative; flex: 1 1 auto; min-height: 220px; width: 100%;
+    position: relative; flex: 1 1 58%; min-height: 270px; width: 100%;
+    border-bottom: 1px solid var(--border, #1a3550);
   }
-  canvas#sim { width: 100%; height: 100%; display: block; }
+  canvas#sim { width: 100%; height: 100%; display: block; cursor: pointer; }
 
+  .canvas-top-tools {
+    position: absolute; top: 10px; right: 14px; z-index: 13;
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  }
+  .cv-pill-btn {
+    border: 1px solid var(--border, #1f4062);
+    background: var(--card, rgba(8, 21, 38, 0.92));
+    color: var(--muted, #93c5fd);
+    border-radius: 8px; padding: 5px 10px;
+    font-size: 11px; font-weight: 800; cursor: pointer; font-family: inherit;
+    transition: border-color 0.14s ease, color 0.14s ease;
+  }
+  .cv-pill-btn:hover { border-color: var(--primary, #38bdf8); color: var(--fg, #f8fafc); }
+  .cv-pill-btn.active {
+    background: var(--primary, #0284c7);
+    border-color: var(--primary, #38bdf8);
+    color: var(--on-primary, #fff);
+  }
+
+  .cap-wrap {
+    position: absolute; left: 14px; right: 14px; bottom: 8px;
+    display: flex; justify-content: center; pointer-events: none; z-index: 12;
+  }
+  .cap-box {
+    max-width: 980px; padding: 6px 14px; border-radius: 9px;
+    background: var(--card, rgba(5, 13, 23, 0.9));
+    border: 1px solid var(--border-hi, rgba(56, 189, 248, 0.38));
+    color: var(--fg, #e2effa); font-size: 11.5px; font-weight: 600; text-align: center;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  }
+
+  /* ── Dual-View Engineering Schedule Deck (fills wide screens usefully) ── */
+  .wb-deck {
+    flex: 0 0 auto;
+    height: clamp(148px, 24vh, 255px);
+    background: var(--bg-elev, #071322);
+    border-top: 1px solid var(--border, #1a3550);
+    display: flex; flex-direction: column;
+    min-height: 0;
+  }
+  .wb-deck-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 6px 12px;
+    background: var(--card, #081526);
+    border-bottom: 1px solid var(--border, #1a3550);
+    flex-wrap: wrap;
+  }
+  .wb-tabs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .wb-tab {
+    border: 1px solid var(--border, #1f4062);
+    background: var(--card2, #0a1829);
+    color: var(--muted, #8fb1cc);
+    border-radius: 7px; padding: 4px 10px;
+    font-size: 11.5px; font-weight: 800; cursor: pointer; font-family: inherit;
+  }
+  .wb-tab.active {
+    background: var(--primary, #0284c7);
+    border-color: var(--primary, #38bdf8);
+    color: var(--on-primary, #fff);
+  }
+  .wb-badge-strip {
+    display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--muted, #8fb1cc);
+    font-weight: 700; flex-wrap: wrap;
+  }
+  .wb-badge-chip {
+    padding: 2px 8px; border-radius: 999px;
+    border: 1px solid var(--border, #1f4062);
+    background: var(--input-bg, #050d17);
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 10.5px;
+    color: var(--fg, #eaf4fc);
+  }
+  .wb-badge-chip.pass { border-color: rgba(16, 185, 129, 0.5); color: #10b981; }
+  .wb-badge-chip.fail { border-color: rgba(239, 68, 68, 0.55); color: #f87171; }
+  .wb-deck-body {
+    flex: 1 1 auto; min-height: 0; overflow: auto;
+    padding: 8px 12px;
+  }
+  .wb-tbl {
+    width: 100%; border-collapse: collapse; font-size: 11.5px;
+  }
+  .wb-tbl th, .wb-tbl td {
+    border-bottom: 1px solid var(--border, #1a3550);
+    padding: 5px 8px; text-align: left; vertical-align: middle;
+  }
+  .wb-tbl th {
+    position: sticky; top: -8px; z-index: 2;
+    background: var(--card, #091728);
+    color: var(--muted, #8fb1cc);
+    font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em;
+  }
+  .wb-tbl td.mono { font-family: "JetBrains Mono", Consolas, monospace; font-weight: 700; color: var(--primary, #38bdf8); }
+  .wb-tbl tr { cursor: pointer; }
+  .wb-tbl tr:hover td { background: rgba(56, 189, 248, 0.06); }
+  .wb-tbl tr.sel td { background: rgba(245, 158, 11, 0.12); }
+  .wb-split-cards {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+  }
+  .wb-card {
+    background: var(--card, #0a1829);
+    border: 1px solid var(--border, #1a3550);
+    border-radius: 9px; padding: 8px 10px; font-size: 11.5px; line-height: 1.45;
+  }
+  .wb-card h4 {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em;
+    color: var(--primary, #38bdf8); margin-bottom: 5px;
+  }
+  .wb-row-kv {
+    display: flex; justify-content: space-between; gap: 8px;
+    padding: 2px 0; border-bottom: 1px dashed rgba(148, 163, 184, 0.16);
+  }
+  .wb-row-kv span:last-child {
+    font-family: "JetBrains Mono", Consolas, monospace; font-weight: 700;
+  }
+
+  /* ── Bottom KPIs & Alerts ── */
   .stage-hud {
     flex: 0 0 auto;
-    background: #081526;
-    border-top: 1px solid #1a3550;
-    padding: 10px 14px;
+    background: var(--card, #081526);
+    border-top: 1px solid var(--border, #1a3550);
+    padding: 8px 12px;
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 8px;
   }
   .kpi {
-    background: #0b1c31; border: 1px solid #1a3550; border-radius: 9px;
-    padding: 7px 9px;
+    background: var(--card2, #0b1c31);
+    border: 1px solid var(--border, #1a3550);
+    border-radius: 9px; padding: 6px 9px;
   }
-  .kpi-lbl { font-size: 10.5px; color: #8fb1cc; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
-  .kpi-val { font-size: 14.5px; color: #38bdf8; font-weight: 900; margin-top: 2px; font-family: "JetBrains Mono", Consolas, monospace; }
+  .kpi-lbl { font-size: 10px; color: var(--muted, #8fb1cc); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+  .kpi-val { font-size: 13.5px; color: var(--primary, #38bdf8); font-weight: 900; margin-top: 2px; font-family: "JetBrains Mono", Consolas, monospace; }
   .kpi-val.warn { color: #fbbf24; }
-  .kpi-val.ok { color: #34d399; }
+  .kpi-val.ok { color: #10b981; }
   .kpi-val.crit { color: #f87171; }
 
   .alerts-bar {
     flex: 0 0 auto;
-    background: #06101e;
-    border-top: 1px solid #132840;
-    padding: 7px 14px;
+    background: var(--bg-elev, #06101e);
+    border-top: 1px solid var(--border, #132840);
+    padding: 6px 12px;
     display: flex; flex-wrap: wrap; gap: 6px;
-    max-height: 76px; overflow-y: auto;
+    max-height: 70px; overflow-y: auto;
   }
   .flag-pill {
-    font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+    font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
     border: 1px solid transparent; line-height: 1.25;
   }
   .flag-ok { background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); }
   .flag-warn { background: rgba(245, 158, 11, 0.14); color: #fcd34d; border-color: rgba(245, 158, 11, 0.4); }
   .flag-crit { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border-color: rgba(248, 113, 113, 0.45); }
 
+  /* ── Right Control Panel ── */
   #controls {
-    width: 344px; flex: 0 0 344px; height: 100%;
-    background: #091728; color: #eaf4fc;
-    border-left: 1px solid #1a3550;
-    padding: 14px; overflow-y: auto;
-    display: flex; flex-direction: column; gap: 11px;
+    width: 360px; flex: 0 0 360px; height: 100%;
+    background: var(--card, #091728); color: var(--fg, #eaf4fc);
+    border-left: 1px solid var(--border, #1a3550);
+    padding: 12px 14px; overflow-y: auto;
+    display: flex; flex-direction: column; gap: 10px;
     font-size: 12.5px; z-index: 18;
   }
   body.capture #controls,
   body.capture .alerts-bar,
-  body.capture .stage-hud { display: none !important; }
+  body.capture .stage-hud,
+  body.capture .wb-deck,
+  body.capture .canvas-top-tools { display: none !important; }
 
   .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .brand-mini { font-size: 10.5px; font-weight: 900; letter-spacing: 0.08em; color: #38bdf8; text-transform: uppercase; }
+  .brand-mini { font-size: 10.5px; font-weight: 900; letter-spacing: 0.08em; color: var(--primary, #38bdf8); text-transform: uppercase; }
   .vip-badge {
     font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
     background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4);
@@ -84,101 +209,119 @@
   .vip-badge.pro {
     background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border-color: rgba(52, 211, 153, 0.45);
   }
-  .ctrl-title { font-size: 15.5px; font-weight: 900; color: #f8fafc; line-height: 1.25; }
+  .ctrl-title { font-size: 15px; font-weight: 900; color: var(--fg, #f8fafc); line-height: 1.25; }
 
   .ai-box {
-    background: #0d2036; border: 1px solid #24486b; border-radius: 10px; padding: 10px;
-    display: flex; flex-direction: column; gap: 7px;
+    background: var(--card2, #0d2036); border: 1px solid var(--border-hi, #24486b); border-radius: 10px; padding: 9px;
+    display: flex; flex-direction: column; gap: 6px;
   }
   .ai-box textarea {
-    width: 100%; min-height: 54px; resize: vertical;
-    background: #050d17; border: 1px solid #1a3550; border-radius: 8px;
-    color: #f8fafc; padding: 7px 9px; font-size: 12px; font-family: inherit; outline: none;
+    width: 100%; min-height: 50px; resize: vertical;
+    background: var(--input-bg, #050d17); border: 1px solid var(--border, #1a3550); border-radius: 8px;
+    color: var(--fg, #f8fafc); padding: 7px 9px; font-size: 12px; font-family: inherit; outline: none;
   }
-  .ai-box textarea:focus { border-color: #38bdf8; }
+  .ai-box textarea:focus { border-color: var(--primary, #38bdf8); }
   .ai-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
   .ai-btn {
     flex: 1; background: linear-gradient(135deg, #f59e0b, #d97706); color: #1f1302;
-    border: none; border-radius: 8px; padding: 8px 10px; font-weight: 800; font-size: 12px;
+    border: none; border-radius: 8px; padding: 7px 10px; font-weight: 800; font-size: 12px;
     cursor: pointer; font-family: inherit;
   }
   .ai-btn:disabled { opacity: 0.55; cursor: not-allowed; }
-  .ai-quota { font-size: 10.5px; color: #8fb1cc; white-space: nowrap; }
-  .ai-status { font-size: 11px; color: #7dd3fc; min-height: 14px; }
+  .ai-quota { font-size: 10.5px; color: var(--muted, #8fb1cc); white-space: nowrap; }
+  .ai-status { font-size: 11px; color: var(--primary, #7dd3fc); min-height: 14px; }
 
-  .sec-lbl { font-size: 11px; font-weight: 800; color: #8fb1cc; text-transform: uppercase; letter-spacing: 0.04em; }
-  .preset-row { display: flex; flex-wrap: wrap; gap: 5px; }
-  .preset-btn {
-    border: 1px solid #1f4062; background: #0a1829; color: #bae6fd;
-    font-weight: 700; font-size: 11px; padding: 5px 8px; border-radius: 7px; cursor: pointer;
-    font-family: inherit;
+  .sec-lbl { font-size: 10.5px; font-weight: 800; color: var(--muted, #8fb1cc); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
+  .preset-row, .bio-row, .stage-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .preset-btn, .bio-btn {
+    border: 1px solid var(--border, #1f4062); background: var(--card2, #0a1829); color: var(--fg, #bae6fd);
+    font-weight: 700; font-size: 11px; padding: 5px 8px; border-radius: 7px; cursor: pointer; font-family: inherit;
   }
-  .preset-btn:hover, .preset-btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
-
-  .stage-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .preset-btn:hover, .bio-btn:hover, .preset-btn.active, .bio-btn.active {
+    background: var(--primary, #0284c7); border-color: var(--primary, #38bdf8); color: var(--on-primary, #fff);
+  }
   .stage-chip {
-    border: 1px solid #1f4062; background: #071322; color: #6484a1;
-    font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 999px; cursor: pointer;
-    font-family: inherit;
+    border: 1px solid var(--border, #1f4062); background: var(--input-bg, #071322); color: var(--muted, #6484a1);
+    font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 999px; cursor: pointer; font-family: inherit;
   }
-  .stage-chip.on { background: rgba(16, 185, 129, 0.16); border-color: #10b981; color: #6ee7b7; }
+  .stage-chip.on { background: rgba(16, 185, 129, 0.16); border-color: #10b981; color: #10b981; }
 
-  .ctrl-g { display: flex; flex-direction: column; gap: 3px; }
-  .ctrl-g label { display: flex; justify-content: space-between; font-weight: 700; color: #cbd5e1; font-size: 11.5px; }
-  .ctrl-g label span { color: #38bdf8; font-family: "JetBrains Mono", Consolas, monospace; }
-  .ctrl-g input[type="range"] { width: 100%; accent-color: #38bdf8; cursor: pointer; }
+  .basis-row {
+    display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: center;
+  }
+  .basis-select {
+    width: 100%; background: var(--input-bg, #050d17); border: 1px solid var(--border, #1f4062);
+    color: var(--fg, #eaf4fc); border-radius: 8px; padding: 6px 8px; font-size: 11.5px; font-weight: 700;
+    font-family: inherit; outline: none;
+  }
+  .ug-toggle {
+    border: 1px solid var(--border, #1f4062); background: var(--card2, #0a1829); color: var(--muted, #8fb1cc);
+    border-radius: 8px; padding: 6px 9px; font-size: 11px; font-weight: 800; cursor: pointer; font-family: inherit;
+    white-space: nowrap;
+  }
+  .ug-toggle.on {
+    background: rgba(245, 158, 11, 0.16); border-color: #f59e0b; color: #f59e0b;
+  }
 
-  .actions-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 4px; }
+  .sliders-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 7px 10px;
+  }
+  .ctrl-g { display: flex; flex-direction: column; gap: 2px; }
+  .ctrl-g.full { grid-column: 1 / -1; }
+  .ctrl-g label { display: flex; justify-content: space-between; font-weight: 700; color: var(--muted, #cbd5e1); font-size: 11px; }
+  .ctrl-g label span { color: var(--primary, #38bdf8); font-family: "JetBrains Mono", Consolas, monospace; }
+  .ctrl-g input[type="range"] { width: 100%; accent-color: var(--primary, #38bdf8); cursor: pointer; }
+
+  .actions-row { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 7px; margin-top: 2px; }
   .act-btn {
-    border: 1px solid #2b547c; background: #0d2036; color: #eaf4fc;
-    border-radius: 8px; padding: 8px 9px; font-size: 11.5px; font-weight: 800;
-    cursor: pointer; font-family: inherit;
+    border: 1px solid var(--border-hi, #2b547c); background: var(--card2, #0d2036); color: var(--fg, #eaf4fc);
+    border-radius: 8px; padding: 8px 9px; font-size: 11.5px; font-weight: 800; cursor: pointer; font-family: inherit;
   }
   .act-btn.print-btn { background: #10b981; border-color: #34d399; color: #03221a; }
   .act-btn:hover { filter: brightness(1.08); }
 
   .json-drawer {
-    display: none; background: #050d17; border: 1px solid #1a3550; border-radius: 8px;
+    display: none; background: var(--input-bg, #050d17); border: 1px solid var(--border, #1a3550); border-radius: 8px;
     padding: 8px; font-family: "JetBrains Mono", Consolas, monospace; font-size: 10.5px;
-    color: #93c5fd; white-space: pre-wrap; max-height: 150px; overflow-y: auto;
+    color: var(--primary, #93c5fd); white-space: pre-wrap; max-height: 165px; overflow-y: auto;
   }
   .json-drawer.open { display: block; }
 
-  .cap-wrap {
-    position: absolute; left: 16px; right: 16px; bottom: 12px;
-    display: flex; justify-content: center; pointer-events: none; z-index: 12;
-  }
-  .cap-box {
-    max-width: 900px; padding: 7px 14px; border-radius: 10px;
-    background: rgba(5, 13, 23, 0.88); border: 1px solid rgba(56, 189, 248, 0.38);
-    color: #e2effa; font-size: 12px; font-weight: 600; text-align: center;
-  }
-
-  /* Print-only 1-page Concept BOD sheet */
+  /* ── Print-Only One-Page Concept Design Dossier (A4 Landscape) ── */
   #print-bod { display: none; }
-  @page { size: A4 landscape; margin: 10mm; }
+  @page { size: A4 landscape; margin: 7mm 8mm; }
   @media print {
     html, body { background: #fff !important; color: #0f172a !important; height: auto !important; overflow: visible !important; }
     #wt-sim-topbar, #wt-chat-fab, #wt-chat-drawer, #wrap { display: none !important; }
-    #print-bod { display: block !important; font-family: Inter, Arial, sans-serif; color: #0f172a; }
-    .pb-head { display: flex; justify-content: space-between; border-bottom: 2px solid #0f172a; padding-bottom: 8px; margin-bottom: 10px; }
-    .pb-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; }
-    .pb-img { width: 100%; border: 1px solid #cbd5e1; border-radius: 6px; }
-    .pb-tbl { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 8px; }
-    .pb-tbl th, .pb-tbl td { border: 1px solid #cbd5e1; padding: 5px 7px; text-align: left; }
-    .pb-tbl th { background: #f1f5f9; }
-    .pb-flags { margin-top: 8px; font-size: 11px; line-height: 1.45; }
+    #print-bod { display: block !important; font-family: Inter, "Be Vietnam Pro", Arial, sans-serif; color: #0f172a; font-size: 9.5px; line-height: 1.32; }
+    .pb-sheet { border: 1.5px solid #0f172a; padding: 7px 9px; }
+    .pb-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #0f172a; padding-bottom: 5px; margin-bottom: 6px; gap: 12px; }
+    .pb-head h2 { font-size: 13.5px; font-weight: 900; color: #0f172a; }
+    .pb-meta-box { border: 1px solid #475569; padding: 4px 7px; font-size: 9px; background: #f8fafc; min-width: 245px; }
+    .pb-top-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 8px; margin-bottom: 6px; }
+    .pb-img { width: 100%; max-height: 225px; object-fit: contain; border: 1px solid #cbd5e1; border-radius: 4px; background: #fff; }
+    .pb-bot-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 8px; }
+    .pb-sec-title { font-size: 9.5px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; background: #e2e8f0; color: #0f172a; padding: 2px 6px; border: 1px solid #94a3b8; border-bottom: none; }
+    .pb-tbl { width: 100%; border-collapse: collapse; font-size: 8.8px; margin-bottom: 5px; }
+    .pb-tbl th, .pb-tbl td { border: 1px solid #94a3b8; padding: 3px 5px; text-align: left; }
+    .pb-tbl th { background: #f1f5f9; font-weight: 800; }
+    .pb-ok { color: #047857; font-weight: 800; }
+    .pb-bad { color: #b91c1c; font-weight: 800; }
+    .pb-flags { border: 1px solid #94a3b8; padding: 4px 7px; background: #f8fafc; font-size: 8.5px; columns: 2; column-gap: 14px; }
   }
 
-  @media (max-width: 1024px) {
+  @media (max-width: 1120px) {
+    .wb-split-cards { grid-template-columns: 1fr 1fr; }
     .stage-hud { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
-  @media (max-width: 900px) {
+  @media (max-width: 920px) {
     #wrap { flex-direction: column; overflow-y: auto; height: auto !important; }
     body { overflow-y: auto; height: auto; }
     #stageBox { height: auto; flex: none; }
-    .canvas-area { height: 320px; }
-    #controls { width: 100%; flex: none; height: auto; border-left: none; border-top: 1px solid #1a3550; }
+    .canvas-area { height: 390px; }
+    .wb-deck { height: auto; max-height: 360px; }
+    .wb-split-cards { grid-template-columns: 1fr; }
+    #controls { width: 100%; flex: none; height: auto; border-left: none; border-top: 1px solid var(--border, #1a3550); }
   }
 </style>
 </head>
@@ -187,22 +330,42 @@
   <div id="stageBox">
     <div class="canvas-area">
       <canvas id="sim"></canvas>
-      <div class="cap-wrap"><div class="cap-box" id="capSub">Parametric Process Flowsheet Ready — Click any unit stage or adjust influent sliders.</div></div>
+      <div class="canvas-top-tools" id="canvasTools">
+        <button class="cv-pill-btn active" type="button" data-chart="split">Dual View: HGL + Quality</button>
+        <button class="cv-pill-btn" type="button" data-chart="hgl">HGL Elevation Only</button>
+        <button class="cv-pill-btn" type="button" data-chart="profile">Removal &amp; Limits Only</button>
+      </div>
+      <div class="cap-wrap">
+        <div class="cap-box" id="capSub">Living PFD + HGL Hydraulic Profile Ready — Click any treatment structure to inspect dimensions, loading &amp; effluent quality.</div>
+      </div>
     </div>
+
+    <div class="wb-deck" id="wbDeck">
+      <div class="wb-deck-head">
+        <div class="wb-tabs" role="tablist">
+          <button class="wb-tab active" type="button" data-wbtab="tanks">📐 Tank Sizing &amp; Mass Balance</button>
+          <button class="wb-tab" type="button" data-wbtab="equip">⚙️ Equipment (N+1) &amp; Chemicals</button>
+          <button class="wb-tab" type="button" data-wbtab="basis">🧪 Kinetics, Standards &amp; OPEX</button>
+        </div>
+        <div class="wb-badge-strip" id="wbComplianceStrip"></div>
+      </div>
+      <div class="wb-deck-body" id="wbDeckBody"></div>
+    </div>
+
     <div class="stage-hud" id="stageHud"></div>
     <div class="alerts-bar" id="alertsBar"></div>
   </div>
 
   <aside id="controls">
     <div class="panel-head">
-      <span class="brand-mini">Parametric Lab Builder</span>
+      <span class="brand-mini">Engineering BOD Workbench</span>
       <span class="vip-badge" id="vipModeBadge">Free Preview</span>
     </div>
-    <div class="ctrl-title" id="plantTitle">500 m³/d Resort MBBR + Reuse</div>
+    <div class="ctrl-title" id="plantTitle">500 m³/d Resort Underground MBBR</div>
 
     <div class="ai-box">
-      <span class="sec-lbl">Describe Plant Requirements (AI → JSON)</span>
-      <textarea id="aiPrompt" placeholder="e.g. 800 m3/d brewery wastewater, COD 3500 mg/L, NH4 55 mg/L, tight footprint, Class A reuse"></textarea>
+      <span class="sec-lbl" style="margin-bottom:0;">Describe Plant Requirements (AI → JSON)</span>
+      <textarea id="aiPrompt" placeholder="e.g. 800 m3/d brewery wastewater, COD 3500 mg/L, NH4 55 mg/L, underground, QCVN 40 Column A"></textarea>
       <div class="ai-row">
         <button class="ai-btn" id="aiBuildBtn" type="button">⚡ AI Build Flowsheet</button>
         <span class="ai-quota" id="aiQuotaLbl">2 free/day</span>
@@ -211,7 +374,7 @@
     </div>
 
     <div>
-      <div class="sec-lbl" style="margin-bottom:5px;">Quick Engineering Presets</div>
+      <div class="sec-lbl">Quick Engineering Presets</div>
       <div class="preset-row" id="presetRow">
         <button class="preset-btn active" type="button" data-preset="resort_mbbr">Resort MBBR</button>
         <button class="preset-btn" type="button" data-preset="ind_uasb">Brewery UASB</button>
@@ -222,38 +385,71 @@
     </div>
 
     <div>
-      <div class="sec-lbl" style="margin-bottom:5px;">Toggle Process Train Stages</div>
+      <div class="sec-lbl">Biological Core &amp; Discharge Standard</div>
+      <div class="bio-row" id="bioRow" style="margin-bottom:6px;">
+        <button class="bio-btn active" type="button" data-bio="MBBR">MBBR</button>
+        <button class="bio-btn" type="button" data-bio="MBR">MBR (0.04µm)</button>
+        <button class="bio-btn" type="button" data-bio="SBR">SBR</button>
+        <button class="bio-btn" type="button" data-bio="CAS">CAS (A/O)</button>
+      </div>
+      <div class="basis-row">
+        <select class="basis-select" id="stdSelect" aria-label="Effluent Discharge Standard">
+          <option value="qcvn40_a">QCVN 40 Col A (COD≤75 · BOD≤30 · NH₄≤5)</option>
+          <option value="qcvn14_a">QCVN 14 Col A (BOD≤30 · TSS≤50 · NH₄≤5)</option>
+          <option value="reuse_a">Class A Reuse (COD≤40 · BOD≤10 · TSS≤5)</option>
+          <option value="col_b">Secondary Col B (COD≤150 · BOD≤50 · NH₄≤10)</option>
+        </select>
+        <button class="ug-toggle on" id="ugToggle" type="button" title="Toggle Underground Monolith Concrete Check">Underground</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-lbl">Toggle Process Train Stages</div>
       <div class="stage-chips" id="stageChips"></div>
     </div>
 
-    <div class="ctrl-g">
-      <label for="slFlow">Design Flow Q <span id="vFlow">500 m³/d</span></label>
-      <input id="slFlow" type="range" min="50" max="10000" step="50" value="500" />
-    </div>
-    <div class="ctrl-g">
-      <label for="slCod">Influent COD <span id="vCod">480 mg/L</span></label>
-      <input id="slCod" type="range" min="80" max="8000" step="20" value="480" />
-    </div>
-    <div class="ctrl-g">
-      <label for="slBod">Influent BOD₅ <span id="vBod">260 mg/L</span></label>
-      <input id="slBod" type="range" min="40" max="4500" step="10" value="260" />
-    </div>
-    <div class="ctrl-g">
-      <label for="slNh4">Influent NH₄⁺-N <span id="vNh4">42 mg/L</span></label>
-      <input id="slNh4" type="range" min="2" max="200" step="2" value="42" />
-    </div>
-    <div class="ctrl-g">
-      <label for="slAlk">Alkalinity (CaCO₃) <span id="vAlk">180 mg/L</span></label>
-      <input id="slAlk" type="range" min="30" max="500" step="10" value="180" />
-    </div>
-    <div class="ctrl-g">
-      <label for="slSio2">Feed Silica (SiO₂) <span id="vSio2">28 mg/L</span></label>
-      <input id="slSio2" type="range" min="5" max="100" step="1" value="28" />
+    <div class="sliders-grid">
+      <div class="ctrl-g full">
+        <label for="slFlow">Design Flow Q_avg <span id="vFlow">500 m³/d</span></label>
+        <input id="slFlow" type="range" min="50" max="10000" step="50" value="500" />
+      </div>
+      <div class="ctrl-g">
+        <label for="slPeak">Peak Factor K_h <span id="vPeak">1.8×</span></label>
+        <input id="slPeak" type="range" min="1.2" max="2.8" step="0.1" value="1.8" />
+      </div>
+      <div class="ctrl-g">
+        <label for="slTemp">Water Temp T <span id="vTemp">25 °C</span></label>
+        <input id="slTemp" type="range" min="12" max="38" step="1" value="25" />
+      </div>
+      <div class="ctrl-g">
+        <label for="slCod">Influent COD <span id="vCod">480 mg/L</span></label>
+        <input id="slCod" type="range" min="80" max="8000" step="20" value="480" />
+      </div>
+      <div class="ctrl-g">
+        <label for="slBod">Influent BOD₅ <span id="vBod">260 mg/L</span></label>
+        <input id="slBod" type="range" min="40" max="4500" step="10" value="260" />
+      </div>
+      <div class="ctrl-g">
+        <label for="slTss">Influent TSS <span id="vTss">220 mg/L</span></label>
+        <input id="slTss" type="range" min="30" max="2500" step="10" value="220" />
+      </div>
+      <div class="ctrl-g">
+        <label for="slNh4">Influent NH₄⁺-N <span id="vNh4">42 mg/L</span></label>
+        <input id="slNh4" type="range" min="2" max="200" step="2" value="42" />
+      </div>
+      <div class="ctrl-g">
+        <label for="slAlk">Alkalinity <span id="vAlk">180 mg/L</span></label>
+        <input id="slAlk" type="range" min="30" max="500" step="10" value="180" />
+      </div>
+      <div class="ctrl-g">
+        <label for="slSio2">Silica (SiO₂) <span id="vSio2">28 mg/L</span></label>
+        <input id="slSio2" type="range" min="5" max="100" step="1" value="28" />
+      </div>
     </div>
 
     <div class="actions-row">
-      <button class="act-btn print-btn" id="btnPrintBod" type="button">📄 Export Concept PDF</button>
-      <button class="act-btn" id="btnToggleJson" type="button">{ } View JSON</button>
+      <button class="act-btn print-btn" id="btnPrintBod" type="button">📄 Export Concept BOD PDF</button>
+      <button class="act-btn" id="btnToggleJson" type="button">{ } Spec JSON</button>
     </div>
     <pre class="json-drawer" id="jsonDrawer"></pre>
   </aside>
@@ -268,58 +464,70 @@
   const isCapture = location.search.includes("capture=1");
   if (isCapture) document.body.classList.add("capture");
 
-  const STAGE_DEFS = [
-    { id: "screen", code: "SCR", label: "Fine Screen", color: "#64748b", codDrop: 0.04, bodDrop: 0.03, nh4Drop: 0.0, tssDrop: 0.08 },
-    { id: "eq", code: "EQ", label: "Equalization", color: "#0284c7", codDrop: 0.02, bodDrop: 0.02, nh4Drop: 0.0, tssDrop: 0.04 },
-    { id: "daf", code: "DAF", label: "5-Bar DAF", color: "#0ea5e9", codDrop: 0.35, bodDrop: 0.30, nh4Drop: 0.02, tssDrop: 0.72 },
-    { id: "uasb", code: "UASB", label: "UASB Biogas", color: "#d97706", codDrop: 0.76, bodDrop: 0.80, nh4Drop: 0.0, tssDrop: 0.35 },
-    { id: "anoxic", code: "ANOX", label: "Anoxic Selector", color: "#6366f1", codDrop: 0.14, bodDrop: 0.18, nh4Drop: 0.08, tssDrop: 0.0 },
-    { id: "bio", code: "BIO", label: "MBBR / Oxic", color: "#10b981", codDrop: 0.78, bodDrop: 0.88, nh4Drop: 0.88, tssDrop: 0.0 },
-    { id: "clar", code: "CLAR", label: "Clarifier", color: "#14b8a6", codDrop: 0.18, bodDrop: 0.20, nh4Drop: 0.05, tssDrop: 0.86 },
-    { id: "reuse", code: "UF+RO", label: "UF + Split RO", color: "#38bdf8", codDrop: 0.72, bodDrop: 0.75, nh4Drop: 0.80, tssDrop: 0.96 },
-    { id: "disinf", code: "CL2/UV", label: "Disinfection", color: "#a855f7", codDrop: 0.05, bodDrop: 0.05, nh4Drop: 0.05, tssDrop: 0.05 },
-  ];
+  const STANDARDS = {
+    qcvn40_a: { label: "QCVN 40 Col A", cod: 75, bod: 30, tss: 50, nh4: 5.0 },
+    qcvn14_a: { label: "QCVN 14 Col A", cod: 90, bod: 30, tss: 50, nh4: 5.0 },
+    reuse_a:  { label: "Class A Reuse", cod: 40, bod: 10, tss: 5,  nh4: 2.0 },
+    col_b:    { label: "Secondary Col B", cod: 150, bod: 50, tss: 100, nh4: 10.0 },
+  };
 
-  const isViLang = () =>
-    (new URLSearchParams(location.search).get("lang") || localStorage.getItem("wt_lang") || document.documentElement.lang || "").toLowerCase() === "vi";
+  const STAGE_DEFS = [
+    { id: "screen", code: "TK-01", short: "SCR", label: "Fine Screen & Grit", color: "#64748b", dh: 0.22 },
+    { id: "eq",     code: "TK-02", short: "EQ",  label: "Equalization",       color: "#0284c7", dh: 0.00 }, // pumped transfer sets HGL datum
+    { id: "daf",    code: "TK-03", short: "DAF", label: "5-Bar DAF",          color: "#0ea5e9", dh: 0.28 },
+    { id: "uasb",   code: "TK-04", short: "UASB",label: "UASB Biogas",        color: "#d97706", dh: 0.35 },
+    { id: "anoxic", code: "TK-05", short: "ANOX",label: "Anoxic Selector",    color: "#6366f1", dh: 0.14 },
+    { id: "bio",    code: "TK-06", short: "BIO", label: "Aerobic Core",       color: "#10b981", dh: 0.16 },
+    { id: "clar",   code: "TK-07", short: "CLAR",label: "Secondary Clarifier",color: "#14b8a6", dh: 0.24 },
+    { id: "reuse",  code: "TK-08", short: "UF+RO",label: "UF + Split RO",     color: "#38bdf8", dh: 0.18 },
+    { id: "disinf", code: "TK-09", short: "CL2/UV",label: "Disinfection",      color: "#a855f7", dh: 0.20 },
+  ];
 
   const PRESETS = {
     resort_mbbr: {
       name: "500 m³/d Coastal Resort Underground MBBR",
-      flow_m3d: 500, cod_mgl: 480, bod_mgl: 260, nh4_mgl: 42, alk_mgl: 180, sio2_mgl: 28,
-      bio_mode: "MBBR", underground: true, target: isViLang() ? "Tái sử dụng / QCVN 14 Cột A" : "Class A Reuse / Secondary Effluent",
+      flow_m3d: 500, peak_factor: 1.8, temp_c: 26,
+      cod_mgl: 480, bod_mgl: 260, tss_mgl: 220, nh4_mgl: 42, alk_mgl: 180, sio2_mgl: 28,
+      bio_mode: "MBBR", standard: "qcvn14_a", underground: true,
       stages: ["screen", "eq", "anoxic", "bio", "clar", "disinf"],
     },
     ind_uasb: {
-      name: "2,000 m³/d Food & Brewery UASB + A/O",
-      flow_m3d: 2000, cod_mgl: 4200, bod_mgl: 2500, nh4_mgl: 48, alk_mgl: 320, sio2_mgl: 30,
-      bio_mode: "UASB+AS", underground: false, target: isViLang() ? "QCVN 40 Cột A + Thu Biogas" : "Industrial Effluent (<50 BOD) + Biogas",
+      name: "2,000 m³/d Beverage & Brewery UASB + A/O",
+      flow_m3d: 2000, peak_factor: 1.5, temp_c: 30,
+      cod_mgl: 4200, bod_mgl: 2500, tss_mgl: 680, nh4_mgl: 48, alk_mgl: 340, sio2_mgl: 30,
+      bio_mode: "MBBR", standard: "qcvn40_a", underground: false,
       stages: ["screen", "eq", "daf", "uasb", "anoxic", "bio", "clar", "disinf"],
     },
     dc_reuse: {
-      name: "500 m³/d Data Center Cooling Reuse (UF + Split RO)",
-      flow_m3d: 500, cod_mgl: 90, bod_mgl: 35, nh4_mgl: 12, alk_mgl: 140, sio2_mgl: 42,
-      bio_mode: "MBR/UF", underground: false, target: "ASHRAE/CTI COC 5x (<150 mg/L SiO2)",
+      name: "500 m³/d Data Center Cooling Reuse (MBR + UF/RO)",
+      flow_m3d: 500, peak_factor: 1.4, temp_c: 25,
+      cod_mgl: 110, bod_mgl: 45, tss_mgl: 60, nh4_mgl: 14, alk_mgl: 140, sio2_mgl: 42,
+      bio_mode: "MBR", standard: "reuse_a", underground: false,
       stages: ["screen", "eq", "anoxic", "bio", "reuse", "disinf"],
     },
     ind_park_sbr: {
-      name: "5,000 m³/d Industrial Park EQ + SBR + Disinfection",
-      flow_m3d: 5000, cod_mgl: 850, bod_mgl: 420, nh4_mgl: 65, alk_mgl: 220, sio2_mgl: 32,
-      bio_mode: "SBR", underground: false, target: isViLang() ? "QCVN 40 Cột A (Thẩm tra)" : "EPA NPDES Industrial (Peer-Reviewed)",
+      name: "5,000 m³/d Industrial Park EQ + SBR",
+      flow_m3d: 5000, peak_factor: 1.6, temp_c: 27,
+      cod_mgl: 850, bod_mgl: 420, tss_mgl: 340, nh4_mgl: 65, alk_mgl: 220, sio2_mgl: 32,
+      bio_mode: "SBR", standard: "qcvn40_a", underground: false,
       stages: ["screen", "eq", "daf", "anoxic", "bio", "disinf"],
     },
     hospital_mbr: {
-      name: "250 m³/d Compact Hospital MBR + UV/Cl₂",
-      flow_m3d: 250, cod_mgl: 460, bod_mgl: 250, nh4_mgl: 40, alk_mgl: 190, sio2_mgl: 24,
-      bio_mode: "MBR", underground: true, target: "Strict Class A Pathogen Shield",
+      name: "250 m³/d Compact Hospital Underground MBR",
+      flow_m3d: 250, peak_factor: 2.0, temp_c: 25,
+      cod_mgl: 460, bod_mgl: 250, tss_mgl: 210, nh4_mgl: 40, alk_mgl: 190, sio2_mgl: 24,
+      bio_mode: "MBR", standard: "qcvn14_a", underground: true,
       stages: ["screen", "eq", "anoxic", "bio", "disinf"],
     },
   };
 
   let state = JSON.parse(JSON.stringify(PRESETS.resort_mbbr));
   let selectedStageId = null;
+  let chartMode = "split"; // split | hgl | profile
+  let activeWbTab = "tanks"; // tanks | equip | basis
   let simTime = 0;
   let particles = [];
+  let unitBoxes = [];
 
   const canvas = document.getElementById("sim");
   const ctx = canvas.getContext("2d");
@@ -332,13 +540,26 @@
   const aiStatus = document.getElementById("aiStatus");
   const aiQuotaLbl = document.getElementById("aiQuotaLbl");
   const vipBadge = document.getElementById("vipModeBadge");
+  const wbDeckBody = document.getElementById("wbDeckBody");
+  const wbComplianceStrip = document.getElementById("wbComplianceStrip");
+  const stdSelect = document.getElementById("stdSelect");
+  const ugToggle = document.getElementById("ugToggle");
 
   const slFlow = document.getElementById("slFlow");
+  const slPeak = document.getElementById("slPeak");
+  const slTemp = document.getElementById("slTemp");
   const slCod = document.getElementById("slCod");
   const slBod = document.getElementById("slBod");
+  const slTss = document.getElementById("slTss");
   const slNh4 = document.getElementById("slNh4");
   const slAlk = document.getElementById("slAlk");
   const slSio2 = document.getElementById("slSio2");
+
+  const isVi = () =>
+    ((window.WaterTechI18n && window.WaterTechI18n.getLang && window.WaterTechI18n.getLang()) ||
+      new URLSearchParams(location.search).get("lang") ||
+      localStorage.getItem("wt_lang") ||
+      "en").toLowerCase() === "vi";
 
   function syncVipState() {
     const hasKey = Boolean((localStorage.getItem("wt_pro_key") || "").trim());
@@ -349,22 +570,68 @@
   window.addEventListener("watertech:vipchange", syncVipState);
   syncVipState();
 
+  function formatTankDim(vol, depth, isRoundTank) {
+    const safeDepth = Math.max(1.5, depth);
+    const totalArea = Math.max(2, vol / safeDepth);
+    // Split into parallel trains for large industrial plants (>900 m2 or >1600 m3)
+    const trains = totalArea > 900 ? 3 : totalArea > 320 ? 2 : 1;
+    const cellArea = totalArea / trains;
+    if (isRoundTank && !state.underground) {
+      const dia = Math.max(2.2, Math.sqrt((4 * cellArea) / Math.PI));
+      return {
+        trains,
+        L: Number(dia.toFixed(1)),
+        W: Number(dia.toFixed(1)),
+        H: Number((safeDepth + 0.5).toFixed(1)), // +0.5 m freeboard
+        Hw: Number(safeDepth.toFixed(1)),
+        area: Math.round(totalArea),
+        dimStr: `${trains}×Ø${dia.toFixed(1)}×${(safeDepth + 0.5).toFixed(1)}m`,
+      };
+    }
+    const aspect = trains === 1 ? 1.55 : 1.75;
+    const w = Math.max(1.8, Math.sqrt(cellArea / aspect));
+    const l = Math.max(2.2, cellArea / w);
+    return {
+      trains,
+      L: Number(l.toFixed(1)),
+      W: Number(w.toFixed(1)),
+      H: Number((safeDepth + 0.5).toFixed(1)),
+      Hw: Number(safeDepth.toFixed(1)),
+      area: Math.round(totalArea),
+      dimStr: `${trains}×${l.toFixed(1)}×${w.toFixed(1)}×${(safeDepth + 0.5).toFixed(1)}m`,
+    };
+  }
+
   function computeEngineering() {
     const Q = state.flow_m3d;
+    const Kh = state.peak_factor;
+    const QavgH = Q / 24;
+    const QpeakH = QavgH * Kh;
+    const tempFactor = Math.pow(1.045, state.temp_c - 20); // Arrhenius biological activity
+    const std = STANDARDS[state.standard] || STANDARDS.qcvn40_a;
+
     const isIndustrial = state.cod_mgl > 700 || state.stages.includes("uasb");
     const isMBR = state.bio_mode === "MBR";
     const isSBR = state.bio_mode === "SBR";
+    const isMBBR = state.bio_mode === "MBBR";
     const hasUASB = state.stages.includes("uasb");
     const hasAnoxic = state.stages.includes("anoxic");
+    const hasClar = state.stages.includes("clar");
     const hasReuse = state.stages.includes("reuse");
 
-    // Step-by-step stage sizing & mass removal
+    // Step-by-step sizing & kinetic removal
     let cod = state.cod_mgl;
     let bod = state.bod_mgl;
+    let tss = state.tss_mgl;
     let nh4 = state.nh4_mgl;
-    let tss = Math.round(state.bod_mgl * 0.85);
     let totalVol = 0;
     let totalArea = 0;
+
+    // Hydraulic Grade Line (datum: receiving stream HWL = 0.00 m; gravity train backs up from outfall)
+    const dhTotalGravity = state.stages
+      .filter((s) => s !== "screen" && s !== "eq")
+      .reduce((acc, sid) => acc + ((STAGE_DEFS.find((d) => d.id === sid) || {}).dh || 0.15) * Math.pow(Kh / 1.5, 1.3), 0);
+    let hglCursor = 0.45 + dhTotalGravity; // start elevation downstream of EQ lift pump
 
     const unitMetrics = state.stages.map((sid) => {
       const def = STAGE_DEFS.find((d) => d.id === sid) || STAGE_DEFS[0];
@@ -372,159 +639,246 @@
       let hrt = 0;
       let depth = 4.0;
       let note = "";
+      let isRound = false;
+      let codDrop = 0, bodDrop = 0, tssDrop = 0, nh4Drop = 0;
 
       if (sid === "screen") {
-        vol = Math.max(4, Math.round(Q * 0.015));
-        hrt = 0.25; depth = 1.5;
-        note = isMBR ? "1-2 mm mesh" : "6 mm bar + grit";
+        vol = Math.max(4, Math.round(QpeakH * 0.25));
+        hrt = Number((vol / Math.max(1, QavgH)).toFixed(2));
+        depth = 1.6;
+        codDrop = 0.04; bodDrop = 0.03; tssDrop = isMBR ? 0.14 : 0.09;
+        note = isMBR ? "1–2 mm drum + grit" : "6 mm fine screen";
       } else if (sid === "eq") {
-        hrt = isIndustrial ? 10 : 6;
-        vol = Math.round((Q * hrt) / 24);
-        depth = 4.0;
-        note = `HRT ${hrt}h`;
+        hrt = isIndustrial ? 10 : 6.5;
+        vol = Math.max(18, Math.round((Q * hrt) / 24));
+        depth = state.underground ? 4.3 : 4.2;
+        codDrop = 0.02; bodDrop = 0.02; tssDrop = 0.05;
+        note = `Qpeak ${Math.round(QpeakH)} m³/h buffer`;
       } else if (sid === "daf") {
-        hrt = 0.6;
-        vol = Math.max(10, Math.round((Q * hrt) / 24));
-        depth = 2.5;
-        note = "5 bar recycle";
+        hrt = Number((0.55 * Kh).toFixed(1));
+        const sorDaf = 120; // m3/m2.d
+        const areaDaf = Math.max(3, (QpeakH * 24) / sorDaf);
+        depth = 2.4;
+        vol = Math.max(10, Math.round(areaDaf * depth));
+        hrt = Number((vol / QavgH).toFixed(2));
+        codDrop = 0.34; bodDrop = 0.28; tssDrop = 0.72; nh4Drop = 0.02;
+        note = "5 bar recycle · 40µm";
       } else if (sid === "uasb") {
-        const olr = 8.0;
+        const olr = Math.min(10, 6.5 * tempFactor);
         const codLoadKg = (Q * cod) / 1000;
-        vol = Math.max(30, Math.round(codLoadKg / olr));
-        hrt = Number(((vol * 24) / Q).toFixed(1));
-        depth = 5.5;
-        note = `OLR ${olr} kg/m³·d`;
+        vol = Math.max(35, Math.round(codLoadKg / olr));
+        hrt = Number((vol / QavgH).toFixed(1));
+        depth = 5.6;
+        isRound = true;
+        codDrop = 0.76; bodDrop = 0.80; tssDrop = 0.35;
+        note = `OLR ${olr.toFixed(1)} kg/m³·d · GLS`;
       } else if (sid === "anoxic") {
-        hrt = 2.5;
-        vol = Math.max(12, Math.round((Q * hrt) / 24));
-        depth = 4.2;
-        note = "DO <0.2 mg/L";
+        hrt = Number((2.8 / Math.min(1.25, tempFactor)).toFixed(1));
+        vol = Math.max(14, Math.round((Q * hrt) / 24));
+        depth = 4.3;
+        codDrop = 0.14; bodDrop = 0.18; nh4Drop = 0.08;
+        note = `IR 200% Q · DO <0.2`;
       } else if (sid === "bio") {
-        const bioRate = state.bio_mode === "MBBR" ? 1.2 : isMBR ? 1.0 : 0.55;
         const bodLoad = (Q * bod) / 1000;
-        vol = Math.max(20, Math.round(bodLoad / bioRate));
-        if (state.bio_mode === "MBBR") vol = Math.max(vol, Math.round((Q * 5) / 24));
-        hrt = Number(((vol * 24) / Q).toFixed(1));
+        const rate = isMBBR ? 1.15 * tempFactor : isMBR ? 1.05 * tempFactor : isSBR ? 0.65 * tempFactor : 0.55 * tempFactor;
+        const minHrt = isMBR ? 4.5 : isMBBR ? 5.0 : isSBR ? 8.5 : 7.0;
+        vol = Math.max(Math.round((Q * minHrt) / 24), Math.round(bodLoad / Math.max(0.35, rate)));
+        hrt = Number((vol / QavgH).toFixed(1));
         depth = 4.5;
-        note = state.bio_mode + (isMBR ? " 10g/L MLSS" : "");
+        const effTemp = Math.min(1.06, Math.max(0.75, tempFactor));
+        codDrop = Math.min(0.87, (isMBR ? 0.84 : isSBR ? 0.82 : isMBBR ? 0.79 : 0.77) * effTemp);
+        bodDrop = Math.min(0.95, (isMBR ? 0.94 : isSBR ? 0.92 : isMBBR ? 0.90 : 0.89) * effTemp);
+        nh4Drop = Math.min(0.94, (isMBR ? 0.92 : isSBR ? 0.89 : isMBBR ? 0.88 : 0.85) * effTemp);
+        tssDrop = isMBR ? 0.96 : isSBR ? 0.91 : 0.0;
+        note = isMBR
+          ? "MLSS 10g/L · 0.04µm"
+          : isMBBR
+          ? "50% media · 500 m²/m³"
+          : isSBR
+          ? "4-cycle batch · Decant"
+          : "MLSS 3.5g/L · RAS 80%";
       } else if (sid === "clar") {
-        const sor = 22;
-        const area = Math.max(6, Q / sor);
+        const sorPeak = 28; // m3/m2.d at Qpeak
+        const areaClar = Math.max(6, (QpeakH * 24) / sorPeak);
         depth = 3.8;
-        vol = Math.round(area * depth);
-        hrt = Number(((vol * 24) / Q).toFixed(1));
-        note = `SOR ${sor} m/d`;
+        isRound = true;
+        vol = Math.round(areaClar * depth);
+        hrt = Number((vol / QavgH).toFixed(1));
+        codDrop = 0.16; bodDrop = 0.20; tssDrop = 0.85; nh4Drop = 0.05;
+        note = `SOR ${Math.round((Q * 24) / (24 * areaClar))} m/d avg`;
       } else if (sid === "reuse") {
         hrt = 1.0;
         vol = Math.max(12, Math.round((Q * hrt) / 24));
         depth = 3.0;
-        note = "UF + 40% Split RO";
+        codDrop = 0.72; bodDrop = 0.76; tssDrop = 0.96; nh4Drop = 0.80;
+        note = "UF 50 LMH + Split RO";
       } else if (sid === "disinf") {
-        hrt = isSBR ? 1.2 : 0.6;
-        vol = Math.max(8, Math.round((Q * hrt) / 24));
+        const peakMult = isSBR ? 2.1 : Kh;
+        hrt = Number((0.55 * (peakMult / 1.5)).toFixed(2));
+        vol = Math.max(8, Math.round((QavgH * peakMult * 0.5))); // >=30 min CT at peak flow!
         depth = 2.8;
-        note = isSBR ? "SBR Peak CT" : "CT ≥30 min";
+        codDrop = 0.04; bodDrop = 0.05; tssDrop = 0.06; nh4Drop = 0.04;
+        note = isSBR ? "SBR decant CT ≥30m" : "Baffled CT ≥30 min";
       }
 
-      cod = Math.max(8, Math.round(cod * (1 - def.codDrop)));
-      bod = Math.max(3, Math.round(bod * (1 - def.bodDrop)));
-      nh4 = Math.max(0.5, Number((nh4 * (1 - def.nh4Drop)).toFixed(1)));
-      tss = Math.max(1, Math.round(tss * (1 - def.tssDrop)));
+      cod = Math.max(6, Math.round(cod * (1 - codDrop)));
+      bod = Math.max(2, Math.round(bod * (1 - bodDrop)));
+      tss = Math.max(1, Math.round(tss * (1 - tssDrop)));
+      nh4 = Math.max(0.4, Number((nh4 * (1 - nh4Drop)).toFixed(1)));
 
-      const area = Math.max(2, Math.round(vol / depth));
+      const dims = formatTankDim(vol, depth, isRound);
       totalVol += vol;
-      totalArea += area;
+      totalArea += dims.area;
+
+      let wsel;
+      if (sid === "screen") {
+        wsel = -1.65; // incoming gravity sewer sump level
+      } else if (sid === "eq") {
+        wsel = -1.95; // low-level EQ buffer before main lift pump
+      } else {
+        const stepDh = def.dh * Math.pow(Kh / 1.5, 1.3);
+        wsel = Number(hglCursor.toFixed(2));
+        hglCursor -= stepDh;
+      }
 
       return {
         ...def,
-        label: sid === "bio" ? state.bio_mode : def.label,
-        vol, hrt, area, depth, note,
-        effCod: cod, effBod: bod, effNh4: nh4, effTss: tss,
+        label: sid === "bio" ? `${state.bio_mode} Biological` : def.label,
+        vol, hrt, hrtPeak: Number((vol / Math.max(1, QpeakH)).toFixed(2)),
+        dims, wsel, note,
+        effCod: cod, effBod: bod, effTss: tss, effNh4: nh4,
       };
     });
 
-    // Oxygen demand & blower power (10% SOTE reality)
-    const bodAfterPre = state.bod_mgl * (hasUASB ? 0.2 : 0.85);
+    // Mass balance, O2 demand (10-11% SOTE), blower kW, pumps & chemicals
+    const bodAfterPre = state.bod_mgl * (hasUASB ? 0.22 : state.stages.includes("daf") ? 0.68 : 0.90);
     const bodKg = (Q * Math.max(0, bodAfterPre - bod)) / 1000;
     const nh4RemKg = (Q * Math.max(0, state.nh4_mgl - nh4)) / 1000;
-    const denitCredit = hasAnoxic ? nh4RemKg * 0.6 * 2.86 : 0;
-    const o2KgDay = Math.max(10, 1.15 * bodKg + 4.57 * nh4RemKg - denitCredit);
-    const airNm3h = Math.round((o2KgDay / 24) / (0.232 * 1.2 * 0.11));
-    const blowerKw = Number((airNm3h * 0.021).toFixed(1));
-    const totalKwhDay = Math.round(blowerKw * 24 + Q * (hasReuse ? 0.65 : 0.25));
+    const denitCredit = hasAnoxic ? nh4RemKg * 0.62 * 2.86 : 0;
+    const sote = isMBBR ? 0.095 : isMBR ? 0.115 : 0.11;
+    const o2KgDay = Math.max(12, 1.15 * bodKg + 4.57 * nh4RemKg - denitCredit);
+    const bioAirNm3h = Math.round((o2KgDay / 24) / (0.232 * 1.2 * sote));
+    const mbrScourNm3h = isMBR ? Math.round(Q * 0.18) : 0;
+    const eqMixAirNm3h = state.stages.includes("eq") ? Math.round((unitMetrics.find((u) => u.id === "eq")?.vol || 0) * 0.6) : 0;
+    const airNm3h = bioAirNm3h + mbrScourNm3h + eqMixAirNm3h;
+    const blowerKw = Number((airNm3h * 0.022).toFixed(1));
+
+    // Pump & process power
+    const liftPumpQ = Math.round(QpeakH * 10) / 10;
+    const liftPumpKw = Number(((liftPumpQ * 1000 * 9.81 * 9.5) / (3600000 * 0.62)).toFixed(1));
+    const rasFlowH = hasClar ? Math.round(QavgH * 0.8) : 0;
+    const irFlowH = hasAnoxic ? Math.round(QavgH * 2.0) : 0;
+    const mbrPermeateKw = isMBR ? Number((Q * 0.012).toFixed(1)) : 0;
+    const roKw = hasReuse ? Number((Q * 0.024).toFixed(1)) : 0;
+    const installedProcessKw = Number((blowerKw + liftPumpKw + mbrPermeateKw + roKw + 1.5).toFixed(1));
+    const totalKwhDay = Math.round((blowerKw * 21.5) + (liftPumpKw * 18) + (mbrPermeateKw * 22) + (roKw * 20) + 18);
     const kwhPerM3 = Number((totalKwhDay / Math.max(1, Q)).toFixed(2));
 
-    // Biogas credit if UASB active
+    // Biogas & Sludge @ 20% cake DS
     const biogasCh4 = hasUASB ? Math.round(((Q * (state.cod_mgl * 0.72)) / 1000) * 0.32) : 0;
-
-    // Dewatered sludge m3/d @ 20% DS
-    const sludgeKgDs = bodKg * 0.45 + (hasUASB ? (Q * state.cod_mgl * 0.08) / 1000 : 0);
+    const sludgeKgDs = Math.round(bodKg * 0.44 + (hasUASB ? (Q * state.cod_mgl * 0.075) / 1000 : 0) + (Q * state.tss_mgl * 0.25) / 1000);
     const sludgeCakeM3d = Number(((sludgeKgDs / 0.20) / 1000).toFixed(2));
+    const liquidSludgeM3d = Number((sludgeKgDs / 10).toFixed(1)); // @ 1% WAS DS
 
-    // Alkalinity balance (7.14 consumed, 3.57 recovered)
+    // Alkalinity balance & chemical dosing (kg/d)
     const alkConsumed = 7.14 * Math.max(0, state.nh4_mgl - nh4);
-    const alkRecovered = hasAnoxic ? 3.57 * Math.max(0, state.nh4_mgl - nh4) * 0.6 : 0;
+    const alkRecovered = hasAnoxic ? 3.57 * Math.max(0, state.nh4_mgl - nh4) * 0.62 : 0;
     const alkResidual = Math.round(state.alk_mgl - alkConsumed + alkRecovered);
-
-    // Silica @ 5x COC if reuse active
+    const alkDeficitMgl = Math.max(0, 55 - alkResidual);
+    const nahco3KgD = Number((((alkDeficitMgl * 1.68) * Q) / 1000).toFixed(1)); // 1.68 kg NaHCO3 per kg CaCO3
+    const polymerKgD = Number(((sludgeKgDs * 0.006)).toFixed(2)); // 6 kg/t DS
+    const naoclLDay = state.stages.includes("disinf") ? Number((((Q * 5) / 100) * 1.0).toFixed(1)) : 0; // 5 mg/L Cl2 via 10% NaOCl
     const sio2Basin = hasReuse ? Math.round(state.sio2_mgl * 0.55 * 5) : Math.round(state.sio2_mgl * 5);
 
-    // Automated Engineering Design-Trap Flags
-    const flags = [];
-    if (alkResidual < 50) {
-      flags.push({ level: "crit", text: `⚠️ 7.14 Alkalinity Crash: Residual ${alkResidual} mg/L (<50) — dose NaHCO₃/lime or pH drops <6.5` });
-    } else {
-      flags.push({ level: "ok", text: `✓ Alkalinity OK (${alkResidual} mg/L CaCO₃ residual)` });
-    }
+    // Compliance checks against selected standard
+    const comp = {
+      codOk: cod <= std.cod,
+      bodOk: bod <= std.bod,
+      tssOk: tss <= std.tss,
+      nh4Ok: nh4 <= std.nh4,
+    };
+    const allPass = comp.codOk && comp.bodOk && comp.tssOk && comp.nh4Ok;
 
-    if (state.bod_mgl / Math.max(1, state.nh4_mgl) > 25) {
-      flags.push({ level: "warn", text: `⚠️ Nutrient Trap (BOD:N:P): Carbon-rich sewage needs Urea/DAP to avoid filamentous bulking` });
+    // Equipment schedule (N+1)
+    const equipment = [
+      { tag: "P-101 A/B", name: "EQ Feed Pumps (1W+1S)", spec: `Q = ${liftPumpQ} m³/h · H = 9.5 m`, power: `${liftPumpKw} kW × 2` },
+      { tag: "BL-201 A/B", name: "Roots / Turbo Blowers (1W+1S)", spec: `${airNm3h.toLocaleString()} Nm³/h · ΔP 58 kPa`, power: `${blowerKw} kW × 2` },
+    ];
+    if (hasAnoxic) {
+      equipment.push({ tag: "P-202 A/B", name: "Internal Recycle (IR) Pumps", spec: `Q = ${irFlowH} m³/h (200% Q) · H = 2.5 m`, power: `${Math.max(0.75, Number((irFlowH * 0.03).toFixed(1)))} kW` });
     }
-    if (state.cod_mgl > 1800 && !hasUASB) {
-      flags.push({ level: "warn", text: `⚠️ High COD (${state.cod_mgl} mg/L) without UASB — aerobic blower power surges!` });
-    }
-    if (hasUASB) {
-      flags.push({ level: "ok", text: `🔥 UASB Biogas ≈ ${biogasCh4} Nm³ CH₄/d (85% less sludge)` });
-    }
-    if (sio2Basin > 150) {
-      flags.push({ level: "warn", text: `⚠️ Cooling 5× COC Silica = ${sio2Basin} mg/L (>150 ceiling!) — add Split-Stream RO` });
-    } else if (hasReuse) {
-      flags.push({ level: "ok", text: `✓ Cooling 5× Silica Safe (${sio2Basin} mg/L ≤ 150) — verify Stream S4 brine permit` });
+    if (hasClar) {
+      equipment.push({ tag: "P-301 A/B", name: "RAS Sludge Return (1W+1S)", spec: `Q = ${rasFlowH} m³/h (80% Q) · H = 4.0 m`, power: `${Math.max(0.75, Number((rasFlowH * 0.04).toFixed(1)))} kW` });
     }
     if (isMBR) {
-      flags.push({ level: "warn", text: `ℹ️ MBR Mandatory: ≤2 mm fine screen + scour air to prevent hair braiding` });
+      equipment.push({ tag: "MBR-401", name: "0.04 µm PVDF Cassette + Permeate Pump", spec: `Flux 15–18 LMH · ${Math.round(Q * 2.5)} m²`, power: `${mbrPermeateKw} kW` });
+    }
+    if (hasReuse) {
+      equipment.push({ tag: "RO-501", name: "UF + Split-Stream RO Skid", spec: `50 LMH UF + 75% Rec RO`, power: `${roKw} kW` });
+    }
+    equipment.push({ tag: "SD-601", name: "Sludge Dewatering Screw/Belt Press", spec: `${sludgeKgDs} kg DS/d → ${sludgeCakeM3d} m³/d @ 20%`, power: `${Math.max(1.5, Number((sludgeKgDs * 0.008).toFixed(1)))} kW` });
+
+    // Engineering Design-Trap Flags
+    const flags = [];
+    flags.push({
+      level: allPass ? "ok" : "crit",
+      text: allPass
+        ? `✓ Compliant with ${std.label}: Eff COD ${cod} / BOD ${bod} / TSS ${tss} / NH₄ ${nh4}`
+        : `⚠️ Exceeds ${std.label}: Eff COD ${cod}(≤${std.cod}) · BOD ${bod}(≤${std.bod}) · NH₄ ${nh4}(≤${std.nh4})`,
+    });
+    if (alkResidual < 50) {
+      flags.push({ level: "crit", text: `⚠️ 7.14 Alk Crash (${alkResidual} mg/L): Dose ${nahco3KgD} kg/d NaHCO₃ to hold pH ≥ 6.8` });
+    } else {
+      flags.push({ level: "ok", text: `✓ Alkalinity Reserve OK (${alkResidual} mg/L CaCO₃ residual)` });
+    }
+    if (state.bod_mgl / Math.max(1, state.nh4_mgl) > 25) {
+      flags.push({ level: "warn", text: `⚠️ Nutrient Trap (BOD:N > 25): Add Urea/DAP for 100:5:1 ratio to stop bulking` });
+    }
+    if (state.cod_mgl > 1800 && !hasUASB) {
+      flags.push({ level: "warn", text: `⚠️ High COD (${state.cod_mgl} mg/L) without UASB — aeration power jumps to ${blowerKw} kW!` });
+    }
+    if (hasUASB) {
+      flags.push({ level: "ok", text: `🔥 UASB Biogas ≈ ${biogasCh4.toLocaleString()} Nm³ CH₄/d (−85% waste sludge)` });
+    }
+    if (sio2Basin > 150) {
+      flags.push({ level: "warn", text: `⚠️ Cooling 5× Silica = ${sio2Basin} mg/L (>150 ceiling) — Split-Stream RO advised` });
+    } else if (hasReuse) {
+      flags.push({ level: "ok", text: `✓ 5× Cooling Silica Safe (${sio2Basin} mg/L) — verify RO brine stream permit` });
+    }
+    if (isMBR) {
+      flags.push({ level: "warn", text: `ℹ️ MBR Shield: Mandatory ≤2 mm fine screen + scour air (${mbrScourNm3h} Nm³/h)` });
     }
     if (isSBR) {
-      flags.push({ level: "warn", text: `ℹ️ SBR Trap: Size Cl₂ tank for rapid decant peak (NOT Q_avg) + dedicated blower header` });
+      flags.push({ level: "warn", text: `ℹ️ SBR Peak Trap: Disinfection sized for decant surge (${Math.round(QavgH * 2.1)} m³/h), NOT Q_avg` });
     }
     if (state.underground) {
-      flags.push({ level: "warn", text: `ℹ️ Underground Tank: Check empty-tank buoyancy SF ≥ 1.20 (ACI 350.4R)` });
+      flags.push({ level: "warn", text: `ℹ️ Monolith ACI 350.4R: Verify empty-tank uplift SF ≥ 1.20 & top-wall freeboard ≥ 0.50 m` });
     }
-    flags.push({ level: "ok", text: `ℹ️ Pump Redundancy: Enforce N+1 firm capacity at peak flow` });
+
+    const fmRatio = Number(((Q * bodAfterPre) / Math.max(1, (unitMetrics.find((u) => u.id === "bio")?.vol || 50) * (isMBR ? 10 : isMBBR ? 6 : 3.5))).toFixed(2));
 
     return {
+      QavgH: Number(QavgH.toFixed(1)),
+      QpeakH: Number(QpeakH.toFixed(1)),
+      std, comp, allPass,
       unitMetrics,
       totalVol,
-      totalArea: Math.round(totalArea * 1.25), // +25% corridors/walls
-      airNm3h,
-      blowerKw,
-      kwhPerM3,
-      sludgeCakeM3d,
-      effCod: cod,
-      effBod: bod,
-      effNh4: nh4,
-      effTss: tss,
-      alkResidual,
-      flags,
+      totalArea: Math.round(totalArea * 1.25), // +25% pipe gallery, walls & pump bay
+      o2KgDay: Math.round(o2KgDay),
+      airNm3h, blowerKw,
+      installedProcessKw, kwhPerM3, totalKwhDay,
+      sludgeKgDs, sludgeCakeM3d, liquidSludgeM3d,
+      effCod: cod, effBod: bod, effTss: tss, effNh4: nh4,
+      alkResidual, nahco3KgD, polymerKgD, naoclLDay,
+      biogasCh4, sio2Basin, fmRatio,
+      equipment, flags,
     };
   }
-
-  let unitBoxes = [];
 
   function renderStageChips() {
     stageChips.innerHTML = STAGE_DEFS.map((d) => {
       const on = state.stages.includes(d.id);
-      return `<button type="button" class="stage-chip ${on ? "on" : ""}" data-sid="${d.id}">${d.code}</button>`;
+      return `<button type="button" class="stage-chip ${on ? "on" : ""}" data-sid="${d.id}">${d.short}</button>`;
     }).join("");
     stageChips.querySelectorAll(".stage-chip").forEach((b) => {
       b.addEventListener("click", () => {
@@ -532,30 +886,157 @@
         if (state.stages.includes(sid)) {
           if (state.stages.length > 2) state.stages = state.stages.filter((x) => x !== sid);
         } else {
-          // Keep canonical process sequence order
           const next = new Set([...state.stages, sid]);
           state.stages = STAGE_DEFS.map((d) => d.id).filter((id) => next.has(id));
         }
         selectedStageId = null;
+        clearActivePreset();
         syncUI();
       });
     });
   }
 
+  function clearActivePreset() {
+    document.querySelectorAll("#presetRow .preset-btn").forEach((x) => x.classList.remove("active"));
+  }
+
   function syncSliders() {
     slFlow.value = state.flow_m3d;
+    slPeak.value = state.peak_factor;
+    slTemp.value = state.temp_c;
     slCod.value = state.cod_mgl;
     slBod.value = state.bod_mgl;
+    slTss.value = state.tss_mgl;
     slNh4.value = state.nh4_mgl;
     slAlk.value = state.alk_mgl;
     slSio2.value = state.sio2_mgl;
 
     document.getElementById("vFlow").textContent = `${state.flow_m3d.toLocaleString()} m³/d`;
+    document.getElementById("vPeak").textContent = `${state.peak_factor.toFixed(1)}× (${Math.round((state.flow_m3d * state.peak_factor) / 24)} m³/h)`;
+    document.getElementById("vTemp").textContent = `${state.temp_c} °C`;
     document.getElementById("vCod").textContent = `${state.cod_mgl} mg/L`;
     document.getElementById("vBod").textContent = `${state.bod_mgl} mg/L`;
+    document.getElementById("vTss").textContent = `${state.tss_mgl} mg/L`;
     document.getElementById("vNh4").textContent = `${state.nh4_mgl} mg/L`;
     document.getElementById("vAlk").textContent = `${state.alk_mgl} mg/L`;
     document.getElementById("vSio2").textContent = `${state.sio2_mgl} mg/L`;
+
+    document.querySelectorAll("#bioRow .bio-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.bio === state.bio_mode);
+    });
+    stdSelect.value = state.standard;
+    ugToggle.classList.toggle("on", Boolean(state.underground));
+    ugToggle.textContent = state.underground ? "Underground ✓" : "Above Ground";
+  }
+
+  function renderWorkbenchDeck(eng) {
+    const std = eng.std;
+    wbComplianceStrip.innerHTML = `
+      <span class="wb-badge-chip ${eng.comp.codOk ? "pass" : "fail"}">COD ${eng.effCod}/${std.cod}</span>
+      <span class="wb-badge-chip ${eng.comp.bodOk ? "pass" : "fail"}">BOD ${eng.effBod}/${std.bod}</span>
+      <span class="wb-badge-chip ${eng.comp.tssOk ? "pass" : "fail"}">TSS ${eng.effTss}/${std.tss}</span>
+      <span class="wb-badge-chip ${eng.comp.nh4Ok ? "pass" : "fail"}">NH₄ ${eng.effNh4}/${std.nh4}</span>
+    `;
+
+    if (activeWbTab === "tanks") {
+      wbDeckBody.innerHTML = `
+        <table class="wb-tbl">
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Treatment Unit</th>
+              <th>Dimensions (Qty×L×W×H)</th>
+              <th>Vol (m³)</th>
+              <th>HRT avg / peak</th>
+              <th>WSEL (m)</th>
+              <th>Eff COD / BOD / NH₄ / TSS</th>
+              <th>Design Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${eng.unitMetrics
+              .map(
+                (u) => `<tr class="${selectedStageId === u.id ? "sel" : ""}" data-sid="${u.id}">
+                  <td class="mono">${u.code}</td>
+                  <td><b>${u.label}</b></td>
+                  <td class="mono">${u.dims.dimStr}</td>
+                  <td class="mono">${u.vol.toLocaleString()}</td>
+                  <td>${u.hrt}h / ${u.hrtPeak}h</td>
+                  <td class="mono">${u.wsel >= 0 ? "+" : ""}${u.wsel.toFixed(2)}</td>
+                  <td class="mono">${u.effCod} / ${u.effBod} / ${u.effNh4} / ${u.effTss}</td>
+                  <td>${u.note}</td>
+                </tr>`
+              )
+              .join("")}
+          </tbody>
+        </table>
+      `;
+      wbDeckBody.querySelectorAll("tr[data-sid]").forEach((row) => {
+        row.addEventListener("click", () => {
+          const sid = row.getAttribute("data-sid");
+          selectedStageId = selectedStageId === sid ? null : sid;
+          const hit = eng.unitMetrics.find((u) => u.id === selectedStageId);
+          capSub.textContent = hit
+            ? `${hit.code} ${hit.label} — ${hit.dims.dimStr} (${hit.vol} m³) · HRT ${hit.hrt}h (peak ${hit.hrtPeak}h) · WSEL ${hit.wsel >= 0 ? "+" : ""}${hit.wsel.toFixed(2)} m · Out COD ${hit.effCod}, NH₄ ${hit.effNh4} mg/L`
+            : "Living PFD + HGL Hydraulic Profile Ready — Click any treatment structure to inspect dimensions, loading & effluent quality.";
+          renderWorkbenchDeck(eng);
+        });
+      });
+    } else if (activeWbTab === "equip") {
+      wbDeckBody.innerHTML = `
+        <div class="wb-split-cards">
+          <div class="wb-card" style="grid-column: span 2;">
+            <h4>Main Mechanical Equipment Schedule (N+1)</h4>
+            <table class="wb-tbl">
+              <thead><tr><th>Tag</th><th>Equipment</th><th>Duty / Capacity</th><th>Power</th></tr></thead>
+              <tbody>
+                ${eng.equipment
+                  .map((e) => `<tr><td class="mono">${e.tag}</td><td><b>${e.name}</b></td><td>${e.spec}</td><td class="mono">${e.power}</td></tr>`)
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+          <div class="wb-card">
+            <h4>Daily Chemical &amp; Sludge Handling</h4>
+            <div class="wb-row-kv"><span>NaHCO₃ Alk Dose</span><span>${eng.nahco3KgD} kg/d</span></div>
+            <div class="wb-row-kv"><span>Cationic Polymer</span><span>${eng.polymerKgD} kg/d</span></div>
+            <div class="wb-row-kv"><span>NaOCl 10% (Cl₂)</span><span>${eng.naoclLDay} L/d</span></div>
+            <div class="wb-row-kv"><span>Dry Sludge (DS)</span><span>${eng.sludgeKgDs} kg/d</span></div>
+            <div class="wb-row-kv"><span>Liquid WAS (1% DS)</span><span>${eng.liquidSludgeM3d} m³/d</span></div>
+            <div class="wb-row-kv"><span>20% Cake Disposal</span><span>${eng.sludgeCakeM3d} m³/d</span></div>
+          </div>
+        </div>
+      `;
+    } else {
+      wbDeckBody.innerHTML = `
+        <div class="wb-split-cards">
+          <div class="wb-card">
+            <h4>Hydraulic &amp; Load Basis</h4>
+            <div class="wb-row-kv"><span>Q_avg Design</span><span>${state.flow_m3d.toLocaleString()} m³/d (${eng.QavgH} m³/h)</span></div>
+            <div class="wb-row-kv"><span>Q_peak (${state.peak_factor.toFixed(1)}×)</span><span>${eng.QpeakH} m³/h</span></div>
+            <div class="wb-row-kv"><span>BOD/COD Ratio</span><span>${(state.bod_mgl / Math.max(1, state.cod_mgl)).toFixed(2)}</span></div>
+            <div class="wb-row-kv"><span>BOD : N Ratio</span><span>100 : ${Math.round((state.nh4_mgl / Math.max(1, state.bod_mgl)) * 100)}</span></div>
+            <div class="wb-row-kv"><span>Bio F/M Loading</span><span>${eng.fmRatio} kg/kg·d</span></div>
+          </div>
+          <div class="wb-card">
+            <h4>Aeration &amp; Energy Balance</h4>
+            <div class="wb-row-kv"><span>O₂ Demand</span><span>${eng.o2KgDay.toLocaleString()} kg O₂/d</span></div>
+            <div class="wb-row-kv"><span>Total Blower Air</span><span>${eng.airNm3h.toLocaleString()} Nm³/h</span></div>
+            <div class="wb-row-kv"><span>Duty Power</span><span>${eng.installedProcessKw} kW</span></div>
+            <div class="wb-row-kv"><span>Daily Energy</span><span>${eng.totalKwhDay.toLocaleString()} kWh/d</span></div>
+            <div class="wb-row-kv"><span>Specific Energy</span><span>${eng.kwhPerM3} kWh/m³</span></div>
+          </div>
+          <div class="wb-card">
+            <h4>Compliance (${std.label})</h4>
+            <div class="wb-row-kv"><span>Effluent COD</span><span>${eng.effCod} / ≤${std.cod} mg/L ${eng.comp.codOk ? "✓" : "✗"}</span></div>
+            <div class="wb-row-kv"><span>Effluent BOD₅</span><span>${eng.effBod} / ≤${std.bod} mg/L ${eng.comp.bodOk ? "✓" : "✗"}</span></div>
+            <div class="wb-row-kv"><span>Effluent TSS</span><span>${eng.effTss} / ≤${std.tss} mg/L ${eng.comp.tssOk ? "✓" : "✗"}</span></div>
+            <div class="wb-row-kv"><span>Effluent NH₄⁺-N</span><span>${eng.effNh4} / ≤${std.nh4} mg/L ${eng.comp.nh4Ok ? "✓" : "✗"}</span></div>
+            <div class="wb-row-kv"><span>Alk Residual</span><span>${eng.alkResidual} mg/L CaCO₃</span></div>
+          </div>
+        </div>
+      `;
+    }
   }
 
   function syncUI() {
@@ -564,35 +1045,41 @@
     renderStageChips();
     const eng = computeEngineering();
 
-    const effOk = eng.effCod <= 65 && eng.effNh4 <= 5.0;
     stageHud.innerHTML = `
+      <div class="kpi"><div class="kpi-lbl">Q_avg / Q_peak</div><div class="kpi-val">${state.flow_m3d.toLocaleString()} / ${eng.QpeakH}h</div></div>
       <div class="kpi"><div class="kpi-lbl">Total Tank Vol</div><div class="kpi-val">${eng.totalVol.toLocaleString()} m³</div></div>
-      <div class="kpi"><div class="kpi-lbl">Footprint</div><div class="kpi-val">${eng.totalArea.toLocaleString()} m²</div></div>
-      <div class="kpi"><div class="kpi-lbl">Blower Air</div><div class="kpi-val">${eng.airNm3h.toLocaleString()} Nm³/h</div></div>
-      <div class="kpi"><div class="kpi-lbl">Energy Use</div><div class="kpi-val ${eng.kwhPerM3 > 1.2 ? "warn" : "ok"}">${eng.kwhPerM3} kWh/m³</div></div>
-      <div class="kpi"><div class="kpi-lbl">Effluent COD / NH₄</div><div class="kpi-val ${effOk ? "ok" : "warn"}">${eng.effCod} / ${eng.effNh4}</div></div>
-      <div class="kpi"><div class="kpi-lbl">20% Cake Sludge</div><div class="kpi-val">${eng.sludgeCakeM3d} m³/d</div></div>
+      <div class="kpi"><div class="kpi-lbl">Footprint (+25%)</div><div class="kpi-val">${eng.totalArea.toLocaleString()} m²</div></div>
+      <div class="kpi"><div class="kpi-lbl">Blower / Duty kW</div><div class="kpi-val">${eng.airNm3h.toLocaleString()} / ${eng.installedProcessKw}kW</div></div>
+      <div class="kpi"><div class="kpi-lbl">Energy Use</div><div class="kpi-val ${eng.kwhPerM3 > 1.3 ? "warn" : "ok"}">${eng.kwhPerM3} kWh/m³</div></div>
+      <div class="kpi"><div class="kpi-lbl">Effluent COD / NH₄</div><div class="kpi-val ${eng.allPass ? "ok" : "crit"}">${eng.effCod} / ${eng.effNh4}</div></div>
     `;
 
     alertsBar.innerHTML = eng.flags
       .map((f) => `<span class="flag-pill flag-${f.level}">${f.text}</span>`)
       .join("");
 
+    renderWorkbenchDeck(eng);
+
     const compactSpec = {
       name: state.name,
+      standard: eng.std.label,
       flow_m3d: state.flow_m3d,
-      influent_mgl: { COD: state.cod_mgl, BOD5: state.bod_mgl, NH4_N: state.nh4_mgl, Alk: state.alk_mgl, SiO2: state.sio2_mgl },
+      peak_factor: state.peak_factor,
+      temp_c: state.temp_c,
+      influent_mgl: { COD: state.cod_mgl, BOD5: state.bod_mgl, TSS: state.tss_mgl, NH4_N: state.nh4_mgl, Alk: state.alk_mgl, SiO2: state.sio2_mgl },
       bio_mode: state.bio_mode,
       underground: Boolean(state.underground),
       stages: state.stages,
-      effluent_est_mgl: { COD: eng.effCod, BOD5: eng.effBod, NH4_N: eng.effNh4, TSS: eng.effTss },
-      sizing: eng.unitMetrics.map((u) => ({ unit: u.code, vol_m3: u.vol, hrt_h: u.hrt })),
+      effluent_est_mgl: { COD: eng.effCod, BOD5: eng.effBod, TSS: eng.effTss, NH4_N: eng.effNh4 },
+      tanks: eng.unitMetrics.map((u) => ({ code: u.code, unit: u.short, dims: u.dims.dimStr, vol_m3: u.vol, hrt_h: u.hrt, wsel_m: u.wsel })),
+      equipment_n_plus_1: eng.equipment,
+      chemicals_per_day: { NaHCO3_kg: eng.nahco3KgD, Polymer_kg: eng.polymerKgD, NaOCl_10pct_L: eng.naoclLDay },
     };
     jsonDrawer.textContent = JSON.stringify(compactSpec, null, 2);
     window.__LAST_ENG__ = eng;
   }
 
-  // Deterministic local NL parser fallback so AI Build always works cleanly even offline
+  // Deterministic local NL parser fallback so AI Build always extracts rich parameters even offline
   function localParsePrompt(raw) {
     const p = raw.toLowerCase();
     const out = JSON.parse(JSON.stringify(PRESETS.resort_mbbr));
@@ -603,6 +1090,8 @@
     const bodMatch = p.match(/bod\s*5?\s*[:=]?\s*(\d+)/i);
     if (bodMatch) out.bod_mgl = Math.max(40, Math.min(4500, parseInt(bodMatch[1], 10)));
     else out.bod_mgl = Math.round(out.cod_mgl * 0.55);
+    const tssMatch = p.match(/tss\s*[:=]?\s*(\d+)/i);
+    if (tssMatch) out.tss_mgl = Math.max(30, Math.min(2500, parseInt(tssMatch[1], 10)));
     const nh4Match = p.match(/(?:nh4|amoni|ammonia)\s*[:=]?\s*(\d+)/i);
     if (nh4Match) out.nh4_mgl = Math.max(4, Math.min(200, parseInt(nh4Match[1], 10)));
 
@@ -610,20 +1099,21 @@
     const isHighCod = out.cod_mgl >= 1800 || /(brewery|food|bia|thực phẩm|uasb|biogas)/i.test(p);
     const isMBR = /(mbr|hospital|bệnh viện|tight|chật|nhỏ)/i.test(p);
     const isSBR = /(sbr|industrial park|kcn|khu công nghiệp)/i.test(p);
+    const isCAS = /(cas|activated sludge|bùn hoạt tính|aerotank)/i.test(p);
     out.underground = /(underground|ngầm|resort|basement|hầm)/i.test(p);
+
+    if (isReuse) out.standard = "reuse_a";
+    else if (/(qcvn\s*40|công nghiệp|industrial|brewery)/i.test(p)) out.standard = "qcvn40_a";
+    else if (/(qcvn\s*14|sinh hoạt|domestic|resort|hospital)/i.test(p)) out.standard = "qcvn14_a";
 
     const stages = ["screen", "eq"];
     if (isHighCod || /(daf|oil|fog|dầu mỡ)/i.test(p)) stages.push("daf");
     if (isHighCod) stages.push("uasb");
     stages.push("anoxic", "bio");
-    if (isMBR) {
-      out.bio_mode = "MBR";
-    } else if (isSBR) {
-      out.bio_mode = "SBR";
-    } else {
-      out.bio_mode = "MBBR";
-      stages.push("clar");
-    }
+    if (isMBR) out.bio_mode = "MBR";
+    else if (isSBR) out.bio_mode = "SBR";
+    else if (isCAS) { out.bio_mode = "CAS"; stages.push("clar"); }
+    else { out.bio_mode = "MBBR"; stages.push("clar"); }
     if (isReuse) stages.push("reuse");
     stages.push("disinf");
 
@@ -636,12 +1126,16 @@
     if (!spec || typeof spec !== "object") return;
     if (spec.name) state.name = String(spec.name).slice(0, 72);
     if (Number.isFinite(Number(spec.flow_m3d))) state.flow_m3d = Math.max(50, Math.min(10000, Math.round(Number(spec.flow_m3d))));
+    if (Number.isFinite(Number(spec.peak_factor))) state.peak_factor = Math.max(1.2, Math.min(2.8, Number(Number(spec.peak_factor).toFixed(1))));
+    if (Number.isFinite(Number(spec.temp_c))) state.temp_c = Math.max(12, Math.min(38, Math.round(Number(spec.temp_c))));
     if (Number.isFinite(Number(spec.cod_mgl))) state.cod_mgl = Math.max(80, Math.min(8000, Math.round(Number(spec.cod_mgl))));
     if (Number.isFinite(Number(spec.bod_mgl))) state.bod_mgl = Math.max(40, Math.min(4500, Math.round(Number(spec.bod_mgl))));
+    if (Number.isFinite(Number(spec.tss_mgl))) state.tss_mgl = Math.max(30, Math.min(2500, Math.round(Number(spec.tss_mgl))));
     if (Number.isFinite(Number(spec.nh4_mgl))) state.nh4_mgl = Math.max(2, Math.min(200, Math.round(Number(spec.nh4_mgl))));
     if (Number.isFinite(Number(spec.alk_mgl))) state.alk_mgl = Math.max(30, Math.min(500, Math.round(Number(spec.alk_mgl))));
     if (Number.isFinite(Number(spec.sio2_mgl))) state.sio2_mgl = Math.max(5, Math.min(100, Math.round(Number(spec.sio2_mgl))));
-    if (spec.bio_mode) state.bio_mode = String(spec.bio_mode).slice(0, 16);
+    if (spec.bio_mode && ["MBBR", "MBR", "SBR", "CAS"].includes(spec.bio_mode)) state.bio_mode = spec.bio_mode;
+    if (spec.standard && STANDARDS[spec.standard]) state.standard = spec.standard;
     if (typeof spec.underground === "boolean") state.underground = spec.underground;
     if (Array.isArray(spec.stages) && spec.stages.length >= 2) {
       const valid = new Set(STAGE_DEFS.map((d) => d.id));
@@ -686,9 +1180,11 @@
       if (r.status === 429) {
         aiStatus.textContent = (data.error || "Daily AI Builder limit reached.") + " (Using local sizing fallback)";
         applySpec(localParsePrompt(prompt));
+        clearActivePreset();
         usedLocal = true;
       } else if (r.ok && data.spec) {
         applySpec(data.spec);
+        clearActivePreset();
         aiStatus.textContent = `✓ Built via AI (${data.remaining ?? ""} builds left today)`;
       } else {
         usedLocal = true;
@@ -699,15 +1195,16 @@
 
     if (usedLocal && !aiStatus.textContent.includes("Daily")) {
       applySpec(localParsePrompt(prompt));
-      aiStatus.textContent = "✓ Built via deterministic sizing engine";
+      clearActivePreset();
+      aiStatus.textContent = "✓ Built via deterministic engineering engine";
     }
     btn.disabled = false;
   });
 
-  // Wire Presets & Sliders
+  // Wire Presets, Bio Mode, Standard, Underground, Tabs & Sliders
   document.getElementById("presetRow").querySelectorAll(".preset-btn").forEach((b) => {
     b.addEventListener("click", () => {
-      document.querySelectorAll("#presetRow .preset-btn").forEach((x) => x.classList.remove("active"));
+      clearActivePreset();
       b.classList.add("active");
       const key = b.dataset.preset;
       if (PRESETS[key]) {
@@ -718,16 +1215,63 @@
     });
   });
 
+  document.getElementById("bioRow").querySelectorAll(".bio-btn").forEach((b) => {
+    b.addEventListener("click", () => {
+      state.bio_mode = b.dataset.bio;
+      // Clarifier required for MBBR / CAS, omitted cleanly for MBR / SBR
+      if ((state.bio_mode === "MBR" || state.bio_mode === "SBR") && state.stages.includes("clar")) {
+        state.stages = state.stages.filter((s) => s !== "clar");
+      } else if ((state.bio_mode === "MBBR" || state.bio_mode === "CAS") && !state.stages.includes("clar")) {
+        const next = new Set([...state.stages, "clar"]);
+        state.stages = STAGE_DEFS.map((d) => d.id).filter((id) => next.has(id));
+      }
+      clearActivePreset();
+      syncUI();
+    });
+  });
+
+  stdSelect.addEventListener("change", () => {
+    state.standard = stdSelect.value;
+    syncUI();
+  });
+
+  ugToggle.addEventListener("click", () => {
+    state.underground = !state.underground;
+    syncUI();
+  });
+
+  document.getElementById("canvasTools").querySelectorAll(".cv-pill-btn").forEach((b) => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll("#canvasTools .cv-pill-btn").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+      chartMode = b.dataset.chart;
+      drawScene();
+    });
+  });
+
+  document.querySelectorAll("#wbDeck .wb-tab").forEach((b) => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll("#wbDeck .wb-tab").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+      activeWbTab = b.dataset.wbtab;
+      if (window.__LAST_ENG__) renderWorkbenchDeck(window.__LAST_ENG__);
+    });
+  });
+
   [
     [slFlow, "flow_m3d"],
+    [slPeak, "peak_factor"],
+    [slTemp, "temp_c"],
     [slCod, "cod_mgl"],
     [slBod, "bod_mgl"],
+    [slTss, "tss_mgl"],
     [slNh4, "nh4_mgl"],
     [slAlk, "alk_mgl"],
     [slSio2, "sio2_mgl"],
   ].forEach(([el, key]) => {
     el.addEventListener("input", () => {
       state[key] = Number(el.value);
+      clearActivePreset();
       syncUI();
     });
   });
@@ -736,50 +1280,111 @@
     jsonDrawer.classList.toggle("open");
   });
 
+  // One-Page Concept Design Dossier PDF (A4 Landscape, synchronous EN/VI)
   document.getElementById("btnPrintBod").addEventListener("click", () => {
     const eng = window.__LAST_ENG__ || computeEngineering();
     const imgUrl = canvas.toDataURL("image/png");
     const root = document.getElementById("print-bod");
+    const vi = isVi();
+    const L = vi
+      ? {
+          title: `HỒ SƠ THIẾT KẾ CƠ SỞ 1 TRANG (CONCEPT BOD) — ${state.name}`,
+          sub: `Lập tại WaterTech Explained Workbench · Tiêu chuẩn: ${eng.std.label} · ${state.bio_mode} (${state.underground ? "Bể ngầm ACI 350.4R" : "Nổi"})`,
+          qAvg: `Lưu lượng TB Q_avg: ${state.flow_m3d.toLocaleString()} m³/ngày (${eng.QavgH} m³/h)`,
+          qPeak: `Lưu lượng đỉnh Q_peak (${state.peak_factor}×): ${eng.QpeakH} m³/h · T = ${state.temp_c}°C`,
+          secQual: "1. Cân Bằng Chất Lượng & Kiểm Tra Chuẩn Xả",
+          secTanks: "2. Thông Số Bể & Kích Thước Kết Cấu Đề Xuất",
+          secEquip: "3. Thiết Bị Chính (N+1) & Hóa Chất / Điện Năng",
+          secFlags: "4. Kiểm Tra Bẫy Kỹ Thuật & Lưu Ý Vận Hành",
+          param: "Chỉ tiêu", inf: "Đầu vào", eff: "Đầu ra", lim: "Giới hạn", status: "Đánh giá",
+          pass: "ĐẠT", fail: "VƯỢT",
+          uCol: "Hạng mục", dimCol: "Số lượng × D×R×H", vCol: "Vol", hrtCol: "HRT", outCol: "COD / NH₄",
+          eqCol: "Thiết bị", dutyCol: "Thông số kỹ thuật", kwCol: "Công suất",
+          totalVol: "Tổng thể tích", area: "Diện tích (+25%)", air: "Khí thổi / Điện", sludge: "Bùn ép 20% / Hóa chất",
+        }
+      : {
+          title: `ONE-PAGE CONCEPT BASIS OF DESIGN (BOD) — ${state.name}`,
+          sub: `Generated via WaterTech Explained Workbench · Standard: ${eng.std.label} · ${state.bio_mode} (${state.underground ? "Underground Monolith" : "Above Ground"})`,
+          qAvg: `Design Flow Q_avg: ${state.flow_m3d.toLocaleString()} m³/d (${eng.QavgH} m³/h)`,
+          qPeak: `Peak Flow Q_peak (${state.peak_factor}×): ${eng.QpeakH} m³/h · Temp = ${state.temp_c}°C`,
+          secQual: "1. Mass Balance & Effluent Compliance",
+          secTanks: "2. Tank Sizing & Structural Geometry",
+          secEquip: "3. Main Equipment (N+1) & Daily Chemicals",
+          secFlags: "4. Engineering Design-Trap Audit",
+          param: "Parameter", inf: "Influent", eff: "Effluent", lim: "Limit", status: "Status",
+          pass: "PASS", fail: "EXCEEDS",
+          uCol: "Unit Stage", dimCol: "Qty × L×W×H", vCol: "Vol", hrtCol: "HRT", outCol: "COD / NH₄",
+          eqCol: "Equipment (N+1)", dutyCol: "Duty Spec", kwCol: "Power",
+          totalVol: "Total Volume", area: "Footprint (+25%)", air: "Blower / Energy", sludge: "20% Cake / Chemicals",
+        };
+
     root.innerHTML = `
-      <div class="pb-head">
-        <div>
-          <h2 style="font-size:17px;">Concept Basis of Design (BOD) — ${state.name}</h2>
-          <div style="font-size:11px;color:#475569;">Generated via WaterTech Explained Parametric Lab Builder · https://ngochuy2210.github.io/watertech-explained/</div>
-        </div>
-        <div style="text-align:right;font-size:11px;">
-          <b>Q = ${state.flow_m3d.toLocaleString()} m³/d</b><br/>
-          COD ${state.cod_mgl} · BOD₅ ${state.bod_mgl} · NH₄⁺ ${state.nh4_mgl} mg/L
-        </div>
-      </div>
-      <div class="pb-grid">
-        <div>
-          <img class="pb-img" src="${imgUrl}" alt="Process Flowsheet" />
-          <div class="pb-flags">
-            <b>Engineering Design-Trap Checks:</b><br/>
-            ${eng.flags.map((f) => `• ${f.text}`).join("<br/>")}
+      <div class="pb-sheet">
+        <div class="pb-head">
+          <div>
+            <h2>${L.title}</h2>
+            <div style="color:#334155;font-size:9px;margin-top:2px;">${L.sub}</div>
+          </div>
+          <div class="pb-meta-box">
+            <b>${L.qAvg}</b><br/>
+            ${L.qPeak}<br/>
+            COD ${state.cod_mgl} · BOD₅ ${state.bod_mgl} · TSS ${state.tss_mgl} · NH₄⁺ ${state.nh4_mgl} mg/L
           </div>
         </div>
-        <div>
-          <table class="pb-tbl">
-            <thead><tr><th>Unit</th><th>Vol (m³)</th><th>HRT (h)</th><th>Eff COD / NH₄</th></tr></thead>
-            <tbody>
-              ${eng.unitMetrics
-                .map((u) => `<tr><td><b>${u.label}</b><br/><span style="color:#64748b;font-size:10px;">${u.note}</span></td><td>${u.vol}</td><td>${u.hrt}</td><td>${u.effCod} / ${u.effNh4}</td></tr>`)
-                .join("")}
-            </tbody>
-          </table>
-          <table class="pb-tbl">
-            <tr><th>Total Volume</th><td>${eng.totalVol.toLocaleString()} m³</td><th>Footprint</th><td>${eng.totalArea.toLocaleString()} m²</td></tr>
-            <tr><th>Blower Air</th><td>${eng.airNm3h.toLocaleString()} Nm³/h (${eng.blowerKw} kW)</td><th>Est. Energy</th><td>${eng.kwhPerM3} kWh/m³</td></tr>
-            <tr><th>20% Cake Sludge</th><td>${eng.sludgeCakeM3d} m³/d</td><th>Alk Residual</th><td>${eng.alkResidual} mg/L CaCO₃</td></tr>
-          </table>
+
+        <div class="pb-top-grid">
+          <div><img class="pb-img" src="${imgUrl}" alt="Process Flowsheet & HGL" /></div>
+          <div>
+            <div class="pb-sec-title">${L.secQual}</div>
+            <table class="pb-tbl">
+              <thead><tr><th>${L.param}</th><th>${L.inf}</th><th>${L.eff}</th><th>${L.lim}</th><th>${L.status}</th></tr></thead>
+              <tbody>
+                <tr><td><b>COD</b></td><td>${state.cod_mgl}</td><td>${eng.effCod}</td><td>≤ ${eng.std.cod}</td><td class="${eng.comp.codOk ? "pb-ok" : "pb-bad"}">${eng.comp.codOk ? L.pass : L.fail}</td></tr>
+                <tr><td><b>BOD₅</b></td><td>${state.bod_mgl}</td><td>${eng.effBod}</td><td>≤ ${eng.std.bod}</td><td class="${eng.comp.bodOk ? "pb-ok" : "pb-bad"}">${eng.comp.bodOk ? L.pass : L.fail}</td></tr>
+                <tr><td><b>TSS</b></td><td>${state.tss_mgl}</td><td>${eng.effTss}</td><td>≤ ${eng.std.tss}</td><td class="${eng.comp.tssOk ? "pb-ok" : "pb-bad"}">${eng.comp.tssOk ? L.pass : L.fail}</td></tr>
+                <tr><td><b>NH₄⁺-N</b></td><td>${state.nh4_mgl}</td><td>${eng.effNh4}</td><td>≤ ${eng.std.nh4}</td><td class="${eng.comp.nh4Ok ? "pb-ok" : "pb-bad"}">${eng.comp.nh4Ok ? L.pass : L.fail}</td></tr>
+                <tr><td><b>Alkalinity</b></td><td>${state.alk_mgl}</td><td>${eng.alkResidual}</td><td>≥ 50 CaCO₃</td><td class="${eng.alkResidual >= 50 ? "pb-ok" : "pb-bad"}">${eng.alkResidual >= 50 ? L.pass : L.fail}</td></tr>
+              </tbody>
+            </table>
+            <table class="pb-tbl">
+              <tr><th>${L.totalVol}</th><td><b>${eng.totalVol.toLocaleString()} m³</b></td><th>${L.area}</th><td><b>${eng.totalArea.toLocaleString()} m²</b></td></tr>
+              <tr><th>${L.air}</th><td>${eng.airNm3h.toLocaleString()} Nm³/h · ${eng.kwhPerM3} kWh/m³</td><th>${L.sludge}</th><td>${eng.sludgeCakeM3d} m³/d · Alk ${eng.nahco3KgD} kg/d</td></tr>
+            </table>
+          </div>
         </div>
+
+        <div class="pb-bot-grid">
+          <div>
+            <div class="pb-sec-title">${L.secTanks}</div>
+            <table class="pb-tbl">
+              <thead><tr><th>${L.uCol}</th><th>${L.dimCol}</th><th>${L.vCol}</th><th>${L.hrtCol}</th><th>${L.outCol}</th></tr></thead>
+              <tbody>
+                ${eng.unitMetrics
+                  .map((u) => `<tr><td><b>${u.code} ${u.label}</b></td><td>${u.dims.dimStr}</td><td>${u.vol} m³</td><td>${u.hrt}h</td><td>${u.effCod}/${u.effNh4}</td></tr>`)
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <div class="pb-sec-title">${L.secEquip}</div>
+            <table class="pb-tbl">
+              <thead><tr><th>${L.eqCol}</th><th>${L.dutyCol}</th><th>${L.kwCol}</th></tr></thead>
+              <tbody>
+                ${eng.equipment.map((e) => `<tr><td><b>${e.tag}</b> ${e.name}</td><td>${e.spec}</td><td>${e.power}</td></tr>`).join("")}
+                <tr><td><b>CHEM</b></td><td colspan="2">NaHCO₃ ${eng.nahco3KgD} kg/d · Polymer ${eng.polymerKgD} kg/d · NaOCl ${eng.naoclLDay} L/d</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="pb-sec-title">${L.secFlags}</div>
+        <div class="pb-flags">${eng.flags.map((f) => `<div>• ${f.text}</div>`).join("")}</div>
       </div>
     `;
-    window.print();
+    requestAnimationFrame(() => window.print());
   });
 
-  // Canvas interaction: click unit stage to inspect
+  // Canvas interaction: click unit tank to inspect geometry, loading & effluent
   canvas.addEventListener("click", (e) => {
     const rect = canvas.getBoundingClientRect();
     const x = e.clientX - rect.left;
@@ -787,85 +1392,313 @@
     const hit = unitBoxes.find((b) => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h);
     if (hit) {
       selectedStageId = selectedStageId === hit.id ? null : hit.id;
-      capSub.textContent = `${hit.label} — Vol: ${hit.vol} m³ · HRT: ${hit.hrt} h · Outlet COD ${hit.effCod} mg/L, NH₄⁺ ${hit.effNh4} mg/L (${hit.note})`;
+      capSub.textContent = `${hit.code} ${hit.label} — ${hit.dims.dimStr} (${hit.vol} m³) · HRT ${hit.hrt}h (peak ${hit.hrtPeak}h) · WSEL ${hit.wsel >= 0 ? "+" : ""}${hit.wsel.toFixed(2)} m · Out COD ${hit.effCod}, NH₄ ${hit.effNh4} mg/L`;
     } else {
       selectedStageId = null;
-      capSub.textContent = "Click any treatment tank to inspect sizing & effluent quality, or test AI Flowsheet Builder.";
+      capSub.textContent = "Living PFD + HGL Hydraulic Profile Ready — Click any treatment structure to inspect dimensions, loading & effluent quality.";
     }
+    if (window.__LAST_ENG__) renderWorkbenchDeck(window.__LAST_ENG__);
   });
 
   function resizeCanvas() {
     const parent = canvas.parentElement;
     if (!parent) return;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
-    const w = Math.max(320, parent.clientWidth);
-    const h = Math.max(220, parent.clientHeight);
+    const w = Math.max(360, parent.clientWidth);
+    const h = Math.max(250, parent.clientHeight);
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   window.addEventListener("resize", resizeCanvas);
 
+  // Draw process-specific CAD internal details inside each unit tank
+  function drawTankInternals(u, bx, by, bw, bh, waterTopY) {
+    const wh = Math.max(10, by + bh - waterTopY);
+    if (u.id === "screen") {
+      ctx.strokeStyle = "#94a3b8";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(bx + bw * 0.25, by + bh - 6);
+      ctx.lineTo(bx + bw * 0.65, by + 22);
+      ctx.stroke();
+    } else if (u.id === "daf") {
+      // Microbubble cloud + float scum top layer
+      ctx.fillStyle = "rgba(251, 191, 36, 0.35)";
+      ctx.fillRect(bx + 3, waterTopY, bw - 6, 5);
+      ctx.fillStyle = "rgba(186, 230, 253, 0.55)";
+      for (let i = 0; i < 7; i++) {
+        const px = bx + 8 + ((i * 17) % Math.max(12, bw - 16));
+        const py = by + bh - 8 - (((simTime * 34 + i * 11) % Math.max(12, wh - 10)));
+        ctx.beginPath(); ctx.arc(px, py, 1.5, 0, Math.PI * 2); ctx.fill();
+      }
+    } else if (u.id === "uasb") {
+      // Granular sludge blanket + 3-phase GLS cone
+      ctx.fillStyle = "rgba(180, 83, 9, 0.45)";
+      ctx.fillRect(bx + 3, by + bh - wh * 0.42, bw - 6, wh * 0.42 - 3);
+      ctx.strokeStyle = "#fbbf24";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(bx + 6, waterTopY + 12);
+      ctx.lineTo(bx + bw / 2, waterTopY + 3);
+      ctx.lineTo(bx + bw - 6, waterTopY + 12);
+      ctx.stroke();
+    } else if (u.id === "anoxic") {
+      // Submerged mixer impeller
+      const mx = bx + bw * 0.5, my = by + bh - wh * 0.42;
+      ctx.strokeStyle = "#818cf8";
+      ctx.lineWidth = 1.6;
+      const dx = Math.cos(simTime * 8) * 7;
+      ctx.beginPath(); ctx.moveTo(mx - dx, my - 3); ctx.lineTo(mx + dx, my + 3); ctx.stroke();
+    } else if (u.id === "bio") {
+      // MBBR carriers, MBR hollow-fiber modules, or CAS/SBR fine bubbles
+      if (state.bio_mode === "MBR") {
+        ctx.strokeStyle = "#34d399";
+        ctx.lineWidth = 1.4;
+        for (let k = 0; k < 5; k++) {
+          const fx = bx + 10 + k * ((bw - 20) / 4);
+          ctx.beginPath(); ctx.moveTo(fx, waterTopY + 6); ctx.lineTo(fx, by + bh - 12); ctx.stroke();
+        }
+      } else if (state.bio_mode === "MBBR") {
+        ctx.strokeStyle = "#34d399";
+        ctx.lineWidth = 1.2;
+        for (let k = 0; k < 8; k++) {
+          const cx = bx + 10 + ((k * 19 + Math.sin(simTime * 2 + k) * 5) % Math.max(12, bw - 20));
+          const cy = waterTopY + 8 + ((k * 13 + Math.cos(simTime * 2.2 + k) * 6) % Math.max(12, wh - 18));
+          ctx.beginPath(); ctx.arc(cx, cy, 3.0, 0, Math.PI * 2); ctx.stroke();
+        }
+      }
+      ctx.fillStyle = "rgba(186, 230, 253, 0.55)";
+      for (let b = 0; b < 6; b++) {
+        const rx = bx + 8 + ((b * 18) % Math.max(12, bw - 16));
+        const ry = by + bh - 8 - (((simTime * 32 + b * 14) % Math.max(14, wh - 12)));
+        ctx.beginPath(); ctx.arc(rx, ry, 1.8, 0, Math.PI * 2); ctx.fill();
+      }
+    } else if (u.id === "clar") {
+      // Hopper bottom + sludge rake cone
+      ctx.fillStyle = "rgba(20, 184, 166, 0.35)";
+      ctx.beginPath();
+      ctx.moveTo(bx + 4, by + bh - 12);
+      ctx.lineTo(bx + bw / 2, by + bh - 3);
+      ctx.lineTo(bx + bw - 4, by + bh - 12);
+      ctx.closePath(); ctx.fill();
+    } else if (u.id === "reuse") {
+      // RO pressure vessels
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 1.5;
+      for (let r = 0; r < 2; r++) {
+        ctx.strokeRect(bx + 8, waterTopY + 8 + r * 14, bw - 16, 8);
+      }
+    }
+  }
+
+  function drawHglPanel(px, py, pw, ph, eng) {
+    const units = eng.unitMetrics;
+    ctx.fillStyle = "rgba(10, 24, 41, 0.72)";
+    ctx.strokeStyle = "#1a3550";
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 9); ctx.fill(); ctx.stroke();
+
+    ctx.fillStyle = "#eaf4fc";
+    ctx.font = "800 11px Inter, sans-serif";
+    ctx.fillText("Hydraulic Grade Line (HGL @ Q_peak)", px + 10, py + 17);
+    ctx.fillStyle = "#38bdf8";
+    ctx.font = "700 10px monospace";
+    ctx.fillText(`Qpeak ${eng.QpeakH} m³/h`, px + pw - 96, py + 17);
+
+    const plotL = px + 36, plotR = px + pw - 16, plotT = py + 28, plotB = py + ph - 22;
+    const plotW = Math.max(60, plotR - plotL), plotH = Math.max(30, plotB - plotT);
+    const minEl = -2.4, maxEl = Math.max(2.0, ...units.map((u) => u.wsel + 0.5));
+    const elToY = (el) => plotB - ((el - minEl) / (maxEl - minEl)) * plotH;
+
+    // Reference +0.00 m datum line (receiving flood level / monolith coping)
+    const zeroY = elToY(0);
+    ctx.strokeStyle = "rgba(248, 113, 113, 0.5)";
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(plotL, zeroY); ctx.lineTo(plotR, zeroY); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#f87171";
+    ctx.font = "700 9px monospace";
+    ctx.fillText("0.0m", px + 6, zeroY + 3);
+
+    const n = units.length;
+    const stepX = plotW / Math.max(1, n);
+    // Gravity water profile line + markers
+    ctx.strokeStyle = "#38bdf8";
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    units.forEach((u, i) => {
+      const cx = plotL + i * stepX + stepX * 0.5;
+      const cy = elToY(u.wsel);
+      if (i === 0) ctx.moveTo(cx, cy);
+      else ctx.lineTo(cx, cy);
+    });
+    ctx.stroke();
+
+    units.forEach((u, i) => {
+      const cx = plotL + i * stepX + stepX * 0.5;
+      const cy = elToY(u.wsel);
+      ctx.fillStyle = u.id === "eq" ? "#f59e0b" : "#38bdf8";
+      ctx.beginPath(); ctx.arc(cx, cy, 3.6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#bae6fd";
+      ctx.font = "700 9px monospace";
+      ctx.fillText(`${u.wsel >= 0 ? "+" : ""}${u.wsel.toFixed(2)}`, cx - 14, cy - 6);
+      ctx.fillStyle = "#8fb1cc";
+      ctx.font = "700 9px Inter, sans-serif";
+      ctx.fillText(u.short, cx - 11, plotB + 12);
+    });
+  }
+
+  function drawRemovalPanel(px, py, pw, ph, eng) {
+    const units = eng.unitMetrics;
+    ctx.fillStyle = "rgba(10, 24, 41, 0.72)";
+    ctx.strokeStyle = "#1a3550";
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 9); ctx.fill(); ctx.stroke();
+
+    ctx.fillStyle = "#eaf4fc";
+    ctx.font = "800 11px Inter, sans-serif";
+    ctx.fillText(`Removal Profile vs ${eng.std.label}`, px + 10, py + 17);
+    ctx.fillStyle = "#38bdf8"; ctx.fillText("● COD", px + pw - 118, py + 17);
+    ctx.fillStyle = "#10b981"; ctx.fillText("● NH₄⁺", px + pw - 66, py + 17);
+
+    const plotL = px + 34, plotR = px + pw - 16, plotT = py + 28, plotB = py + ph - 22;
+    const plotW = Math.max(60, plotR - plotL), plotH = Math.max(30, plotB - plotT);
+
+    // COD Target dashed ceiling
+    const limCodY = plotB - Math.min(1, eng.std.cod / Math.max(1, state.cod_mgl)) * plotH;
+    ctx.strokeStyle = "rgba(245, 158, 11, 0.55)";
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(plotL, limCodY); ctx.lineTo(plotR, limCodY); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#fbbf24";
+    ctx.font = "700 8.5px monospace";
+    ctx.fillText(`≤${eng.std.cod}`, px + 6, limCodY + 3);
+
+    const n = units.length;
+    const stepX = plotW / Math.max(1, n);
+
+    // COD curve
+    ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    units.forEach((u, i) => {
+      const cx = plotL + i * stepX + stepX * 0.5;
+      const cy = plotB - (u.effCod / Math.max(1, state.cod_mgl)) * plotH;
+      if (i === 0) ctx.moveTo(cx, cy); else ctx.lineTo(cx, cy);
+    });
+    ctx.stroke();
+
+    // NH4 curve
+    ctx.strokeStyle = "#10b981"; ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    units.forEach((u, i) => {
+      const cx = plotL + i * stepX + stepX * 0.5;
+      const cy = plotB - (u.effNh4 / Math.max(1, state.nh4_mgl)) * plotH;
+      if (i === 0) ctx.moveTo(cx, cy); else ctx.lineTo(cx, cy);
+    });
+    ctx.stroke();
+
+    units.forEach((u, i) => {
+      const cx = plotL + i * stepX + stepX * 0.5;
+      const cyCod = plotB - (u.effCod / Math.max(1, state.cod_mgl)) * plotH;
+      ctx.fillStyle = "#bae6fd";
+      ctx.font = "700 9px monospace";
+      ctx.fillText(String(u.effCod), cx - 10, Math.max(plotT + 8, cyCod - 5));
+      ctx.fillStyle = "#8fb1cc";
+      ctx.font = "700 9px Inter, sans-serif";
+      ctx.fillText(u.short, cx - 11, plotB + 12);
+    });
+  }
+
   function drawScene() {
     const parent = canvas.parentElement;
-    const W = parent ? parent.clientWidth : 900;
-    const H = parent ? parent.clientHeight : 420;
+    const W = parent ? parent.clientWidth : 1000;
+    const H = parent ? parent.clientHeight : 440;
     const eng = window.__LAST_ENG__ || computeEngineering();
     const units = eng.unitMetrics;
 
     ctx.clearRect(0, 0, W, H);
-
-    // Blueprint dark grid
     ctx.fillStyle = "#050d17";
     ctx.fillRect(0, 0, W, H);
+
+    // CAD Grid
     ctx.strokeStyle = "rgba(56, 189, 248, 0.05)";
     ctx.lineWidth = 1;
-    for (let gx = 0; gx < W; gx += 32) {
-      ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
-    }
-    for (let gy = 0; gy < H; gy += 32) {
-      ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
-    }
+    for (let gx = 0; gx < W; gx += 32) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
+    for (let gy = 0; gy < H; gy += 32) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
 
-    // Header
+    // Title Banner
     ctx.fillStyle = "#eaf4fc";
     ctx.font = "800 15px Inter, sans-serif";
-    ctx.fillText(state.name, 20, 26);
+    ctx.fillText(state.name, 18, 24);
     ctx.fillStyle = "#8fb1cc";
     ctx.font = "600 11.5px Inter, sans-serif";
-    ctx.fillText(`Q = ${state.flow_m3d.toLocaleString()} m³/d · Influent COD ${state.cod_mgl} mg/L · NH₄⁺-N ${state.nh4_mgl} mg/L · Target: ${state.target}`, 20, 44);
+    ctx.fillText(
+      `Q_avg ${state.flow_m3d.toLocaleString()} m³/d · Q_peak ${eng.QpeakH} m³/h (${state.peak_factor}×) · ${state.bio_mode} · ${eng.std.label}`,
+      18,
+      42
+    );
 
-    // Draw connected PFD train across middle
+    // Full-Width Living PFD Layout (uses ~94% canvas width on wide 27" monitors)
     const padX = 24;
     const n = Math.max(1, units.length);
-    const gap = Math.max(10, Math.min(24, (W - 2 * padX) * 0.025));
-    const boxW = Math.max(54, Math.min(132, (W - 2 * padX - gap * (n - 1)) / n));
+    const gap = Math.max(12, Math.min(28, (W - 2 * padX) * 0.022));
+    const boxW = Math.max(76, (W - 2 * padX - gap * (n - 1)) / n);
     const totalTrainW = n * boxW + (n - 1) * gap;
-    const startX = Math.max(padX, (W - totalTrainW) / 2);
-    const boxY = Math.round(H * 0.20);
-    const boxH = Math.max(88, Math.min(138, Math.round(H * 0.34)));
+    const startX = (W - totalTrainW) / 2;
+    const boxY = Math.round(H * 0.14);
+    const boxH = Math.max(96, Math.min(166, Math.round(H * 0.35)));
 
-    // Pipe rail behind tanks
-    const pipeY = boxY + Math.round(boxH * 0.45);
+    // Main Gravity / Pumped Transfer Rail
+    const pipeY = boxY + Math.round(boxH * 0.44);
     ctx.strokeStyle = "#1e3f5e";
-    ctx.lineWidth = 5;
+    ctx.lineWidth = 6;
     ctx.beginPath();
-    ctx.moveTo(Math.max(8, startX - 18), pipeY);
-    ctx.lineTo(Math.min(W - 8, startX + totalTrainW + 18), pipeY);
+    ctx.moveTo(Math.max(8, startX - 16), pipeY);
+    ctx.lineTo(Math.min(W - 8, startX + totalTrainW + 16), pipeY);
     ctx.stroke();
 
-    // Animated water particles along pipe
-    if (particles.length < 28) {
-      particles.push({ t: Math.random() });
-    }
+    // Animated water tracer particles
+    while (particles.length < 32) particles.push({ t: Math.random() });
     particles.forEach((p) => {
-      const px = startX - 14 + p.t * (totalTrainW + 28);
-      const frac = Math.max(0, Math.min(1, p.t));
-      ctx.fillStyle = frac < 0.3 ? "#f59e0b" : frac < 0.7 ? "#38bdf8" : "#10b981";
-      ctx.beginPath();
-      ctx.arc(px, pipeY, 3.2, 0, Math.PI * 2);
-      ctx.fill();
+      const px = startX - 12 + p.t * (totalTrainW + 24);
+      const f = Math.max(0, Math.min(1, p.t));
+      ctx.fillStyle = f < 0.3 ? "#f59e0b" : f < 0.72 ? "#38bdf8" : "#10b981";
+      ctx.beginPath(); ctx.arc(px, pipeY, 3.2, 0, Math.PI * 2); ctx.fill();
     });
+
+    // Overhead / Under-tank Recycle Loops: IR (BIO -> ANOX) & RAS (CLAR -> ANOX/BIO)
+    const anoxUnitIdx = units.findIndex((u) => u.id === "anoxic");
+    const bioUnitIdx = units.findIndex((u) => u.id === "bio");
+    const clarUnitIdx = units.findIndex((u) => u.id === "clar");
+
+    if (anoxUnitIdx >= 0 && bioUnitIdx > anoxUnitIdx) {
+      const xA = startX + anoxUnitIdx * (boxW + gap) + boxW * 0.5;
+      const xB = startX + bioUnitIdx * (boxW + gap) + boxW * 0.45;
+      const yLoop = boxY - 12;
+      ctx.strokeStyle = "#818cf8";
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.moveTo(xB, boxY); ctx.lineTo(xB, yLoop); ctx.lineTo(xA, yLoop); ctx.lineTo(xA, boxY);
+      ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = "#818cf8"; ctx.font = "700 9.5px monospace";
+      ctx.fillText("IR 200% Q", (xA + xB) / 2 - 24, yLoop - 4);
+    }
+
+    if (clarUnitIdx >= 0 && (anoxUnitIdx >= 0 || bioUnitIdx >= 0)) {
+      const targetIdx = anoxUnitIdx >= 0 ? anoxUnitIdx : bioUnitIdx;
+      const xSrc = startX + clarUnitIdx * (boxW + gap) + boxW * 0.5;
+      const xDst = startX + targetIdx * (boxW + gap) + boxW * 0.65;
+      const yBot = boxY + boxH + 12;
+      ctx.strokeStyle = "#14b8a6";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(xSrc, boxY + boxH); ctx.lineTo(xSrc, yBot); ctx.lineTo(xDst, yBot); ctx.lineTo(xDst, boxY + boxH);
+      ctx.stroke();
+      ctx.fillStyle = "#14b8a6"; ctx.font = "700 9.5px monospace";
+      ctx.fillText("RAS 80% Q", (xSrc + xDst) / 2 - 24, yBot + 11);
+    }
 
     unitBoxes = [];
     units.forEach((u, idx) => {
@@ -873,108 +1706,59 @@
       const isSel = selectedStageId === u.id;
       unitBoxes.push({ ...u, x: bx, y: boxY, w: boxW, h: boxH });
 
-      // Tank shadow & body
+      // Concrete tank shell
       ctx.fillStyle = "#0a1829";
       ctx.strokeStyle = isSel ? "#fbbf24" : u.color;
-      ctx.lineWidth = isSel ? 2.5 : 1.5;
-      ctx.beginPath();
-      ctx.roundRect(bx, boxY, boxW, boxH, 9);
-      ctx.fill();
-      ctx.stroke();
+      ctx.lineWidth = isSel ? 2.6 : 1.7;
+      ctx.beginPath(); ctx.roundRect(bx, boxY, boxW, boxH, 9); ctx.fill(); ctx.stroke();
 
-      // Animated water fill inside tank
-      const waterH = Math.round(boxH * 0.56);
-      const waveOffset = Math.sin(simTime * 3 + idx * 0.9) * 2;
-      ctx.fillStyle = u.color + "28";
-      ctx.fillRect(bx + 3, boxY + boxH - waterH + waveOffset, boxW - 6, waterH - 4 - waveOffset);
+      // Water column & animated wave
+      const waterH = Math.round(boxH * 0.58);
+      const wave = Math.sin(simTime * 2.8 + idx * 0.8) * 1.8;
+      const waterTopY = boxY + boxH - waterH + wave;
+      ctx.fillStyle = u.color + "26";
+      ctx.fillRect(bx + 3, waterTopY, boxW - 6, boxH - (waterTopY - boxY) - 3);
 
-      // Bubbles in aerobic/DAF/UASB units
-      if (["bio", "daf", "uasb", "eq"].includes(u.id)) {
-        ctx.fillStyle = u.id === "uasb" ? "rgba(251,191,36,0.55)" : "rgba(186,230,253,0.45)";
-        for (let b = 0; b < 4; b++) {
-          const rx = bx + 10 + ((b * 23 + idx * 7) % Math.max(12, boxW - 20));
-          const ry = boxY + boxH - 10 - (((simTime * 28 + b * 17 + idx * 11) % Math.max(18, waterH - 12)));
-          ctx.beginPath();
-          ctx.arc(rx, ry, 2, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
+      drawTankInternals(u, bx, boxY, boxW, boxH, waterTopY);
 
-      // Labels inside tank
+      // Header inside box
       ctx.fillStyle = "#f8fafc";
-      ctx.font = "800 11px Inter, sans-serif";
-      ctx.fillText(u.code, bx + 7, boxY + 17);
+      ctx.font = "800 10.5px monospace";
+      ctx.fillText(`${u.code} · ${u.short}`, bx + 7, boxY + 16);
+
+      ctx.fillStyle = "#38bdf8";
+      ctx.font = "700 9.5px monospace";
+      const wselStr = `${u.wsel >= 0 ? "+" : ""}${u.wsel.toFixed(2)}m`;
+      ctx.fillText(wselStr, bx + boxW - ctx.measureText(wselStr).width - 6, boxY + 16);
 
       ctx.fillStyle = "#93c5fd";
-      ctx.font = "700 10px Inter, sans-serif";
-      ctx.fillText(u.label.slice(0, 12), bx + 7, boxY + 32);
+      ctx.font = "700 10.5px Inter, sans-serif";
+      ctx.fillText(u.label, bx + 7, boxY + 31, boxW - 14);
 
-      ctx.fillStyle = "#38bdf8";
-      ctx.font = "700 10.5px JetBrains Mono, Consolas, monospace";
-      ctx.fillText(`${u.vol} m³`, bx + 7, boxY + boxH - 22);
+      // Structural Geometry & Volume footer inside tank
+      ctx.fillStyle = "#eaf4fc";
+      ctx.font = "800 10.5px monospace";
+      ctx.fillText(`${u.vol.toLocaleString()} m³ (${u.hrt}h)`, bx + 7, boxY + boxH - 22, boxW - 14);
 
       ctx.fillStyle = "#8fb1cc";
-      ctx.font = "600 9.5px Inter, sans-serif";
-      ctx.fillText(`HRT ${u.hrt}h`, bx + 7, boxY + boxH - 8);
+      ctx.font = "600 9.5px monospace";
+      ctx.fillText(u.dims.dimStr, bx + 7, boxY + boxH - 8, boxW - 14);
     });
 
-    // Bottom Removal Curve Chart (COD & NH4 across stages)
-    const chartY = boxY + boxH + 26;
-    const chartH = Math.max(58, H - chartY - 56);
-    if (chartH > 45) {
-      ctx.fillStyle = "rgba(10, 24, 41, 0.72)";
-      ctx.strokeStyle = "#1a3550";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.roundRect(startX, chartY, totalTrainW, chartH, 9);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = "#8fb1cc";
-      ctx.font = "700 10.5px Inter, sans-serif";
-      ctx.fillText("Pollutant Removal Profile (mg/L)", startX + 10, chartY + 16);
-
-      // Legend
-      ctx.fillStyle = "#38bdf8";
-      ctx.fillText("● COD", startX + totalTrainW - 115, chartY + 16);
-      ctx.fillStyle = "#34d399";
-      ctx.fillText("● NH₄⁺-N", startX + totalTrainW - 65, chartY + 16);
-
-      const plotTop = chartY + 24;
-      const plotBot = chartY + chartH - 12;
-      const plotH = Math.max(16, plotBot - plotTop);
-
-      // COD line
-      ctx.strokeStyle = "#38bdf8";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      units.forEach((u, i) => {
-        const cx = startX + i * (boxW + gap) + boxW / 2;
-        const cy = plotBot - (u.effCod / Math.max(1, state.cod_mgl)) * plotH;
-        if (i === 0) ctx.moveTo(cx, cy);
-        else ctx.lineTo(cx, cy);
-      });
-      ctx.stroke();
-
-      // NH4 line
-      ctx.strokeStyle = "#34d399";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      units.forEach((u, i) => {
-        const cx = startX + i * (boxW + gap) + boxW / 2;
-        const cy = plotBot - (u.effNh4 / Math.max(1, state.nh4_mgl)) * plotH;
-        if (i === 0) ctx.moveTo(cx, cy);
-        else ctx.lineTo(cx, cy);
-      });
-      ctx.stroke();
-
-      units.forEach((u, i) => {
-        const cx = startX + i * (boxW + gap) + boxW / 2;
-        const cyCod = plotBot - (u.effCod / Math.max(1, state.cod_mgl)) * plotH;
-        ctx.fillStyle = "#bae6fd";
-        ctx.font = "700 9.5px monospace";
-        ctx.fillText(String(u.effCod), cx - 10, Math.max(plotTop + 8, cyCod - 5));
-      });
+    // Lower Half Telemetry Charts: Dual Split View (HGL Left + Removal Right) or Single Focused View
+    const chartTop = boxY + boxH + 30;
+    const chartH = H - chartTop - 42;
+    if (chartH > 70) {
+      const innerW = W - padX * 2;
+      if (chartMode === "split" && W >= 760) {
+        const halfW = (innerW - 14) / 2;
+        drawHglPanel(padX, chartTop, halfW, chartH, eng);
+        drawRemovalPanel(padX + halfW + 14, chartTop, halfW, chartH, eng);
+      } else if (chartMode === "hgl") {
+        drawHglPanel(padX, chartTop, innerW, chartH, eng);
+      } else {
+        drawRemovalPanel(padX, chartTop, innerW, chartH, eng);
+      }
     }
   }
 
@@ -1005,7 +1789,7 @@
   }
 })();
 </script>
-<script defer src="../assets/i18n.js?v=9"></script>
+<script defer src="../assets/i18n.js?v=10"></script>
 <script defer src="../assets/watertech_chat.js?v=4"></script>
 </body>
 </html>
