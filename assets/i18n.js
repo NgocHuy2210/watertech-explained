@@ -1001,6 +1001,63 @@
     html[lang="zh"] textarea {
       font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
     }
+    /* Language switch confirmation modal (when chat session has messages) */
+    #wt-lang-confirm-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10200;
+      background: rgba(2, 8, 17, 0.72);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+    }
+    #wt-lang-confirm-card {
+      width: min(440px, 100%);
+      background: var(--bg-elev, #081526);
+      border: 1px solid var(--border-hi, #2b547c);
+      border-radius: 15px;
+      padding: 18px 20px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
+      color: var(--fg, #eaf4fc);
+    }
+    #wt-lang-confirm-card h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--fg, #eaf4fc);
+      margin-bottom: 8px;
+    }
+    #wt-lang-confirm-card p {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--muted, #8fb1cc);
+      margin-bottom: 16px;
+    }
+    .wt-lc-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .wt-lc-btn {
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border, #1a3550);
+      background: var(--card, #0a1829);
+      color: var(--fg, #eaf4fc);
+    }
+    .wt-lc-btn:hover { border-color: var(--primary, #38bdf8); }
+    .wt-lc-btn.primary {
+      background: var(--primary, #38bdf8);
+      border-color: var(--primary, #38bdf8);
+      color: var(--on-primary, #04101d);
+    }
   `;
 
   function createSwitcherWidget(extraClass) {
@@ -1026,13 +1083,97 @@
     `;
 
     wrap.querySelectorAll(".wt-lang-opt").forEach((btn) => {
-      btn.addEventListener("click", () => setLang(btn.dataset.lang));
+      btn.addEventListener("click", () => requestLangSwitch(btn.dataset.lang));
     });
     const sel = wrap.querySelector(".wt-lang-more");
     sel.addEventListener("change", () => {
-      if (sel.value) setLang(sel.value);
+      if (sel.value) requestLangSwitch(sel.value);
     });
     return wrap;
+  }
+
+  function getActiveChatApi() {
+    if (window.WaterTechChat) return window.WaterTechChat;
+    try {
+      if (window.top && window.top !== window && window.top.WaterTechChat) {
+        return window.top.WaterTechChat;
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  function requestLangSwitch(nextLang) {
+    if (!SUPPORTED.includes(nextLang) || nextLang === currentLang) return;
+    const chatApi = getActiveChatApi();
+    const hasChat = chatApi && typeof chatApi.hasMessages === "function" && chatApi.hasMessages();
+    if (!hasChat) {
+      setLang(nextLang);
+      return;
+    }
+
+    // Revert dropdown/pill visually until user confirms
+    syncAllSwitchers();
+
+    const old = document.getElementById("wt-lang-confirm-backdrop");
+    if (old) old.remove();
+
+    const isFromVi = currentLang === "vi";
+    const isToVi = nextLang === "vi";
+    const copy = isFromVi
+      ? {
+          title: "Đổi ngôn ngữ & Tạo phiên chat mới?",
+          body: "Bạn đang có cuộc trò chuyện bằng Tiếng Việt (tham chiếu TCVN / QCVN). Khi chuyển sang ngôn ngữ khác, hệ thống quy chuẩn Việt Nam không còn áp dụng — xác nhận đổi ngôn ngữ và mở phiên chat mới? (Phiên cũ của VIP vẫn được lưu trong Lịch sử 🕘)",
+          cancel: "Giữ Tiếng Việt",
+          ok: "Đổi & Tạo chat mới",
+        }
+      : isToVi
+      ? {
+          title: "Switch to Vietnamese & Start New Chat?",
+          body: "Switching to Vietnamese updates the AI Tutor to Vietnam standards (TCVN / QCVN) and starts a new chat session so standards don't mix. Continue? (VIP sessions stay saved in History 🕘)",
+          cancel: "Cancel",
+          ok: "Switch & New Chat",
+        }
+      : {
+          title: "Switch Language & Start New Chat?",
+          body: "Switching languages updates the AI Tutor language & standards context and starts a fresh chat session. Continue? (VIP sessions remain saved in History 🕘)",
+          cancel: "Cancel",
+          ok: "Switch & New Chat",
+        };
+
+    const bd = document.createElement("div");
+    bd.id = "wt-lang-confirm-backdrop";
+    bd.innerHTML = `
+      <div id="wt-lang-confirm-card" role="dialog" aria-modal="true" aria-labelledby="wt-lc-title">
+        <h3 id="wt-lc-title">${copy.title}</h3>
+        <p>${copy.body}</p>
+        <div class="wt-lc-actions">
+          <button type="button" class="wt-lc-btn" id="wt-lc-cancel">${copy.cancel}</button>
+          <button type="button" class="wt-lc-btn primary" id="wt-lc-ok">${copy.ok}</button>
+        </div>
+      </div>
+    `;
+
+    const closeModal = () => {
+      bd.remove();
+      document.removeEventListener("keydown", onEsc);
+    };
+    const onEsc = (e) => {
+      if (e.key === "Escape") closeModal();
+    };
+    document.addEventListener("keydown", onEsc);
+    bd.addEventListener("click", (e) => {
+      if (e.target === bd) closeModal();
+    });
+    bd.querySelector("#wt-lc-cancel").addEventListener("click", closeModal);
+    bd.querySelector("#wt-lc-ok").addEventListener("click", () => {
+      closeModal();
+      setLang(nextLang);
+      if (chatApi && typeof chatApi.newSession === "function") {
+        chatApi.newSession(false);
+      }
+    });
+
+    document.body.appendChild(bd);
   }
 
   function syncAllSwitchers() {

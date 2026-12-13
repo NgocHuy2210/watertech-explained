@@ -1152,6 +1152,8 @@
       open: () => toggleDrawer(true),
       close: () => toggleDrawer(false),
       toggle: () => toggleDrawer(),
+      hasMessages: () => history.length > 0,
+      newSession: (focus = false) => startNewSession(focus),
       ask: (question) => {
         toggleDrawer(true);
         if (question && typeof question === "string") {
