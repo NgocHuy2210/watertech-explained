@@ -87,7 +87,7 @@
     }
     .search-wrap {
       flex: 1;
-      max-width: 420px;
+      max-width: clamp(320px, 28vw, 560px);
       position: relative;
       display: flex;
       align-items: center;
@@ -156,9 +156,13 @@
 
     /* ── Main Container ── */
     .wrap {
-      max-width: 1120px;
+      max-width: min(1720px, 95vw);
       margin: 0 auto;
-      padding: 28px 20px 64px;
+      padding: 28px clamp(16px, 2.5vw, 40px) 64px;
+    }
+    body.wt-chat-open .wrap {
+      max-width: min(1680px, 96%);
+      padding: 24px clamp(14px, 2vw, 28px) 64px;
     }
 
     /* ── 2. Compact Hero + Start Here Paths ── */
@@ -184,7 +188,7 @@
       font-size: 15px;
       line-height: 1.55;
       color: var(--muted);
-      max-width: 660px;
+      max-width: 780px;
     }
     .paths-label {
       font-size: 11px;
@@ -284,8 +288,8 @@
     /* ── 4. Lab Cards Grid ── */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 305px), 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+      gap: clamp(14px, 1.3vw, 20px);
     }
     .card {
       background: var(--card);
