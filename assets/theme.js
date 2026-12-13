@@ -916,39 +916,60 @@
       color: var(--chat-user-fg) !important;
     }
     html[data-wt-theme] #wt-chat-drawer .wt-msg a { color: var(--primary) !important; }
+    html[data-wt-theme] #wt-chat-drawer .wt-msg .wt-h { color: var(--primary) !important; }
     html[data-wt-theme] #wt-chat-drawer .wt-msg code,
     html[data-wt-theme] #wt-chat-drawer .wt-msg .wt-math {
       background: var(--chat-code-bg) !important;
       color: var(--chat-code-fg) !important;
     }
+    html[data-wt-theme] #wt-chat-drawer .wt-starters {
+      background: transparent !important;
+    }
+    html[data-wt-theme] #wt-chat-drawer .wt-chip {
+      background: var(--ai-btn-bg) !important;
+      border-color: var(--ai-btn-border) !important;
+      color: var(--ai-btn-fg) !important;
+    }
+    html[data-wt-theme] #wt-chat-drawer .wt-chip:hover {
+      background: var(--primary) !important;
+      border-color: var(--primary) !important;
+      color: var(--on-primary) !important;
+    }
+    html[data-wt-theme] #wt-chat-drawer .wt-form,
     html[data-wt-theme] #wt-chat-drawer .wt-input-wrap,
     html[data-wt-theme] #wt-chat-drawer .wt-foot {
       background: var(--card) !important;
       border-top-color: var(--border) !important;
       color: var(--muted) !important;
     }
+    html[data-wt-theme] #wt-chat-drawer .wt-input,
     html[data-wt-theme] #wt-chat-input {
       background: var(--input-bg) !important;
       border-color: var(--border) !important;
       color: var(--fg) !important;
     }
+    html[data-wt-theme] #wt-chat-drawer .wt-input::placeholder {
+      color: var(--dim) !important;
+    }
+    html[data-wt-theme] #wt-chat-drawer .wt-send,
     html[data-wt-theme] #wt-chat-send {
       background: var(--primary) !important;
       color: var(--on-primary) !important;
+    }
+    html[data-wt-mode="light"] #wt-chat-drawer .wt-vip-link {
+      background: rgba(245, 158, 11, 0.14) !important;
+      border-color: rgba(217, 119, 6, 0.45) !important;
+      color: #b45309 !important;
+    }
+    html[data-wt-theme] #wt-chat-drawer .wt-vip-card-btn.sec {
+      background: var(--card) !important;
+      border-color: var(--border) !important;
+      color: var(--fg) !important;
     }
     html[data-wt-theme] #wt-chat-fab {
       background: linear-gradient(180deg, var(--primary) 0%, var(--primary-deep) 100%) !important;
       color: var(--on-primary) !important;
       border-color: var(--primary) !important;
-    }
-    html[data-wt-mode="light"] #wt-chat-drawer .wt-starter-btn {
-      background: var(--card) !important;
-      border-color: var(--border) !important;
-      color: var(--fg) !important;
-    }
-    html[data-wt-mode="light"] #wt-chat-drawer .wt-starter-btn:hover {
-      border-color: var(--primary) !important;
-      background: var(--path-hover) !important;
     }
 
     /* ── Focus Audio, Language Switcher & Sim Topbar Adaptation ── */
@@ -969,17 +990,56 @@
       border-color: var(--ai-btn-border) !important;
       color: var(--ai-btn-fg) !important;
     }
-    html[data-wt-mode="light"] .wt-audio-pill,
-    html[data-wt-mode="light"] .wt-lang-toggle,
-    html[data-wt-mode="light"] .wt-lang-more {
+    html[data-wt-theme] .wt-audio-pill {
+      background: var(--input-bg) !important;
+      border-color: var(--border) !important;
+      color: var(--fg) !important;
+    }
+    html[data-wt-theme] .wt-audio-btn {
+      background: var(--card) !important;
+      border-color: var(--border) !important;
+      color: var(--muted) !important;
+    }
+    html[data-wt-theme] .wt-audio-btn:hover {
+      border-color: var(--primary) !important;
+      color: var(--fg) !important;
+    }
+    html[data-wt-mode="light"] .wt-audio-btn.playing {
+      background: rgba(16, 185, 129, 0.14) !important;
+      border-color: rgba(5, 150, 105, 0.45) !important;
+      color: #047857 !important;
+    }
+    html[data-wt-theme] .wt-audio-skip { color: var(--muted) !important; }
+    html[data-wt-theme] .wt-audio-skip:hover { color: var(--primary) !important; }
+    html[data-wt-theme] .wt-audio-vol { accent-color: var(--primary) !important; }
+
+    html[data-wt-theme] .wt-lang-bar {
+      background: var(--input-bg) !important;
+      border-color: var(--border) !important;
+    }
+    html[data-wt-theme] .wt-lang-pill {
+      background: var(--card2, var(--bg-elev)) !important;
+    }
+    html[data-wt-theme] .wt-lang-opt {
+      background: transparent !important;
+      color: var(--muted) !important;
+    }
+    html[data-wt-theme] .wt-lang-opt.active {
+      background: transparent !important;
+      color: var(--on-primary) !important;
+    }
+    html[data-wt-theme] .wt-lang-slider {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--emerald) 100%) !important;
+    }
+    html[data-wt-theme] .wt-lang-more {
       background: var(--card) !important;
       border-color: var(--border) !important;
       color: var(--fg) !important;
     }
-    html[data-wt-mode="light"] .wt-lang-opt { color: var(--muted) !important; }
-    html[data-wt-mode="light"] .wt-lang-opt.active {
-      background: var(--primary) !important;
-      color: var(--on-primary) !important;
+    html[data-wt-theme] .wt-lang-more:hover,
+    html[data-wt-theme] .wt-lang-more.active {
+      border-color: var(--primary) !important;
+      color: var(--primary) !important;
     }
     html[data-wt-mode="light"] #hub-back-btn {
       background: var(--card) !important;
