@@ -25,10 +25,11 @@
       background: var(--bg); color: var(--fg);
       font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
     }
-    .app { display: flex; flex-direction: column; width: 100vw; height: 100vh; }
+    .app { display: flex; flex-direction: column; width: 100vw; height: 100%; height: 100dvh; position: relative; }
     .topbar {
+      flex: 0 0 auto;
       display: flex; align-items: center; justify-content: space-between; gap: 14px;
-      padding: 10px 18px; background: #0a1b2e; border-bottom: 1px solid var(--border);
+      padding: 8px 16px; background: #0a1b2e; border-bottom: 1px solid var(--border);
       flex-wrap: wrap; z-index: 5;
     }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; letter-spacing: 0.04em; color: var(--cyan); font-size: 14px; }
@@ -49,7 +50,7 @@
       border: 1px solid var(--border); padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700;
     }
     .slider-box input { width: 102px; accent-color: var(--cyan); cursor: pointer; }
-    .stage-wrap { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+    .stage-wrap { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; }
     canvas { display: block; width: 100%; height: 100%; }
 
     .cap-brand {
@@ -66,23 +67,43 @@
       letter-spacing: 0.06em; color: #e0f2fe;
     }
     .caption-bar {
-      position: absolute; left: 26px; right: 26px; bottom: 20px; z-index: 10;
+      position: relative; left: auto; right: auto; bottom: auto; z-index: 10;
+      flex: 0 0 auto; margin: 4px 12px 10px;
       background: rgba(6, 17, 30, 0.94); border: 1px solid rgba(56, 189, 248, 0.42);
-      border-left: 5px solid var(--cyan); border-radius: 12px; padding: 12px 18px;
-      pointer-events: none;
+      border-left: 4px solid var(--cyan); border-radius: 10px; padding: 8px 14px;
     }
-    .cap-sub { font-size: 13px; font-weight: 900; letter-spacing: 0.06em; color: #fbbf24; margin-bottom: 4px; }
-    .cap-main { font-size: 21px; font-weight: 800; line-height: 1.32; color: #f8fafc; }
+    .cap-sub { font-size: clamp(10.5px, 1.05vw, 12px); font-weight: 900; letter-spacing: 0.06em; color: #fbbf24; margin-bottom: 2px; }
+    .cap-main { font-size: clamp(12px, 1.3vw, 15px); font-weight: 700; line-height: 1.32; color: #f8fafc; }
     .prog-track { position: absolute; left: 26px; right: 26px; bottom: 8px; height: 5px; background: rgba(148, 163, 184, 0.22); border-radius: 99px; overflow: hidden; display: none; z-index: 10; }
     .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #10b981); }
+
+    @media (max-width: 920px), (max-height: 540px) {
+      html:has(body:not(.capture)),
+      body:not(.capture),
+      body:not(.capture) .app {
+        height: auto !important;
+        min-height: 100dvh;
+        max-height: none !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+      }
+      body:not(.capture) .stage-wrap {
+        flex: 0 0 auto !important;
+        height: clamp(440px, 74dvh, 620px) !important;
+        min-height: 440px !important;
+      }
+    }
 
     body.capture .topbar { display: none; }
     body.capture .cap-brand { display: flex; }
     body.capture .cap-pill { display: block; }
     body.capture .prog-track { display: block; }
-    body.capture .caption-bar { bottom: 24px; padding: 14px 22px; }
-    body.capture .cap-sub { font-size: 14px; }
-    body.capture .cap-main { font-size: 24px; }
+    body.capture .caption-bar {
+      position: absolute; left: 26px; right: 26px; bottom: 24px; margin: 0;
+      border-left-width: 5px; border-radius: 12px; padding: 14px 22px; pointer-events: none;
+    }
+    body.capture .cap-sub { font-size: 14px; margin-bottom: 4px; }
+    body.capture .cap-main { font-size: 24px; font-weight: 800; }
     @media (max-aspect-ratio: 9/10) {
       body.capture .cap-brand { top: 24px; left: 26px; font-size: 22px; padding: 10px 20px; }
       body.capture .cap-pill { top: 82px; left: 26px; right: auto; font-size: 20px; padding: 8px 18px; }
@@ -121,18 +142,18 @@
     <canvas id="simCanvas"></canvas>
     <div class="cap-brand"><span class="dot"></span>@WATERTECHEXPLAINED</div>
     <div class="cap-pill" id="capPill">CHAPTER 1 · MEMBRANE BIOREACTOR (MBR)</div>
-    <div class="caption-bar">
-      <div class="cap-sub" id="capSub">0.04 μm HOLLOW FIBERS · MLSS 10,000 mg/L · ZERO SECONDARY CLARIFIER!</div>
-      <div class="cap-main" id="capMain">Submerged 0.04 μm PVDF membranes filter 10,000 mg/L sludge straight to crystal-clear &lt;0.2 NTU reuse water — cutting plant footprint by 60–70%!</div>
-    </div>
-    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
   </div>
+  <div class="caption-bar">
+    <div class="cap-sub" id="capSub">0.04 μm HOLLOW FIBERS · MLSS 10,000 mg/L · ZERO SECONDARY CLARIFIER!</div>
+    <div class="cap-main" id="capMain">Submerged 0.04 μm PVDF membranes filter 10,000 mg/L sludge straight to crystal-clear &lt;0.2 NTU reuse water — cutting plant footprint by 60–70%!</div>
+  </div>
+  <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
 </div>
 
 <script>
 (() => {
   const CAPTURE = new URLSearchParams(window.location.search).get("capture") === "1";
-  if (CAPTURE) document.body.classList.add("capture");
+  if (CAPTURE) document.body.classList.add("capture", "capture-mode");
 
   const canvas = document.getElementById("simCanvas");
   const ctx = canvas.getContext("2d");
@@ -182,6 +203,9 @@
     canvas.width = Math.round(W * DPR);
     canvas.height = Math.round(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  if (typeof ResizeObserver !== "undefined" && canvas.parentElement) {
+    new ResizeObserver(resize).observe(canvas.parentElement);
   }
   window.addEventListener("resize", resize);
   resize();
@@ -239,23 +263,25 @@
     ctx.closePath();
   }
 
-  function drawBadge(cx, cy, text, bg, border, fg, fs = 14) {
+  function drawBadge(cx, cy, text, bg, border, fg, fs = 14, maxW = null) {
     ctx.font = `900 ${fs}px Inter, system-ui, sans-serif`;
-    const tw = ctx.measureText(text).width + 26;
+    const rawW = ctx.measureText(text).width + 26;
+    const tw = maxW ? Math.min(maxW, rawW) : rawW;
     const th = fs + 14;
     rr(cx - tw / 2, cy - th / 2, tw, th, 9);
     ctx.fillStyle = bg; ctx.fill();
     ctx.strokeStyle = border; ctx.lineWidth = 1.8; ctx.stroke();
     ctx.fillStyle = fg; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillText(text, cx, cy + 1);
+    ctx.fillText(text, cx, cy + 1, tw - 16);
     ctx.textBaseline = "alphabetic";
   }
 
   function drawSimScene(ph, topY, botY, padX, portrait) {
     const availW = W - padX * 2;
     const isFail = ph.status !== "optimal";
+    const compact = !portrait && H < 540;
 
-    const calloutY = topY + (portrait ? 26 : 16);
+    const calloutY = topY + (portrait ? 26 : (compact ? 13 : 16));
     const defaultCall = ph.status === "overflux"
       ? `CRITICAL FLUX EXCEEDED (${ph.J} LMH) → TMP SPIKES TO ${ph.tmpKpa} kPa!`
       : ph.status === "braiding"
@@ -270,13 +296,14 @@
       isFail ? "rgba(127, 29, 29, 0.94)" : "rgba(6, 78, 59, 0.94)",
       isFail ? "#f87171" : "#34d399",
       isFail ? "#fecaca" : "#ecfdf5",
-      portrait ? 18 : 15
+      portrait ? 18 : (compact ? 12.5 : 15),
+      availW - 8
     );
 
-    const stageTop = calloutY + (portrait ? 34 : 28);
-    const kpiH = portrait ? 162 : 88;
-    const stageBot = botY - kpiH - 14;
-    const stageH = Math.max(220, stageBot - stageTop);
+    const stageTop = calloutY + (portrait ? 34 : (compact ? 22 : 28));
+    const kpiH = portrait ? Math.min(162, Math.max(118, H * 0.16)) : (compact ? Math.max(66, Math.round(H * 0.165)) : 88);
+    const stageBot = botY - kpiH - (compact ? 8 : 14);
+    const stageH = Math.max(160, stageBot - stageTop);
 
     // =========================================================================
     // PORTRAIT 9:16 3-TIER VERTICAL STACK
@@ -443,56 +470,72 @@
     ctx.strokeStyle = z1Hi ? "#fbbf24" : "#255784"; ctx.lineWidth = z1Hi ? 2.8 : 1.6; ctx.stroke();
 
     ctx.textAlign = "center";
-    ctx.fillStyle = "#38bdf8"; ctx.font = "900 14px Inter, system-ui, sans-serif";
-    ctx.fillText("1. PRE-SCREEN & 0.04 μm PORE", col1X + col1W / 2, stageTop + 22);
-    ctx.fillStyle = "#94a3b8"; ctx.font = "700 11.5px Inter, system-ui, sans-serif";
-    ctx.fillText("Why MBR Demands Strict 1–2 mm Screening", col1X + col1W / 2, stageTop + 39);
+    const hdrY1 = stageTop + (compact ? 18 : 22);
+    const hdrY2 = stageTop + (compact ? 33 : 39);
+    const bodyTop = stageTop + (compact ? 43 : 56);
+    ctx.fillStyle = "#38bdf8"; ctx.font = `900 ${compact ? 12.5 : 14}px Inter, system-ui, sans-serif`;
+    ctx.fillText("1. PRE-SCREEN & 0.04 μm PORE", col1X + col1W / 2, hdrY1, col1W - 14);
+    ctx.fillStyle = "#94a3b8"; ctx.font = `700 ${compact ? 10.5 : 11.5}px Inter, system-ui, sans-serif`;
+    ctx.fillText("Why MBR Demands Strict 1–2 mm Screening", col1X + col1W / 2, hdrY2, col1W - 14);
 
     // Top box: Fine Drum Screen
-    const scX = col1X + 18, scW = col1W - 36, scY = stageTop + 56, scH = stageH * 0.34;
+    const scX = col1X + (compact ? 12 : 18), scW = col1W - (compact ? 24 : 36), scY = bodyTop;
+    const scH = Math.max(66, (stageH - (bodyTop - stageTop) - 22) * 0.42);
     const scHi = state.highlight === "screen";
     rr(scX, scY, scW, scH, 10);
     ctx.fillStyle = ph.status === "braiding" ? "rgba(127,29,29,0.52)" : "#0b2239"; ctx.fill();
     ctx.strokeStyle = scHi ? "#fbbf24" : (ph.status === "braiding" ? "#ef4444" : "#fbbf24"); ctx.lineWidth = scHi ? 2.6 : 1.8; ctx.stroke();
-    ctx.fillStyle = ph.status === "braiding" ? "#fca5a5" : "#fde68a"; ctx.font = "900 12.5px Inter, system-ui, sans-serif";
-    ctx.fillText(ph.status === "braiding" ? "6 mm BAR SCREEN (TOO COARSE!)" : "1–2 mm FINE DRUM SCREEN", scX + scW / 2, scY + 24);
+    ctx.fillStyle = ph.status === "braiding" ? "#fca5a5" : "#fde68a"; ctx.font = `900 ${compact ? 11 : 12.5}px Inter, system-ui, sans-serif`;
+    ctx.fillText(ph.status === "braiding" ? "6 mm BAR SCREEN (TOO COARSE!)" : "1–2 mm FINE DRUM SCREEN", scX + scW / 2, scY + (compact ? 16 : 22), scW - 12);
     // Mesh grid visual
     const meshStep = ph.status === "braiding" ? 26 : 10;
+    const meshTop = scY + (compact ? 25 : 36);
+    const meshBot = scY + scH - (compact ? 22 : 32);
     ctx.strokeStyle = ph.status === "braiding" ? "rgba(248,113,113,0.5)" : "rgba(56,189,248,0.45)"; ctx.lineWidth = 1.4;
-    for (let gx = scX + 26; gx < scX + scW - 26; gx += meshStep) {
-      ctx.beginPath(); ctx.moveTo(gx, scY + 42); ctx.lineTo(gx, scY + scH - 44); ctx.stroke();
+    for (let gx = scX + 22; gx < scX + scW - 22; gx += meshStep) {
+      ctx.beginPath(); ctx.moveTo(gx, meshTop); ctx.lineTo(gx, meshBot); ctx.stroke();
     }
-    for (let gy = scY + 42; gy < scY + scH - 42; gy += meshStep) {
-      ctx.beginPath(); ctx.moveTo(scX + 26, gy); ctx.lineTo(scX + scW - 26, gy); ctx.stroke();
+    for (let gy = meshTop; gy <= meshBot; gy += meshStep) {
+      ctx.beginPath(); ctx.moveTo(scX + 22, gy); ctx.lineTo(scX + scW - 22, gy); ctx.stroke();
     }
-    ctx.fillStyle = ph.status === "braiding" ? "#fca5a5" : "#6ee7b7"; ctx.font = "800 11.5px Inter, system-ui, sans-serif";
-    ctx.fillText(ph.status === "braiding" ? "⚠ Hair & wet wipes pass → braid fibers!" : "✓ Captures hair, lint & trash before MBR", scX + scW / 2, scY + scH - 14);
+    ctx.fillStyle = ph.status === "braiding" ? "#fca5a5" : "#6ee7b7"; ctx.font = `800 ${compact ? 9.8 : 11.5}px Inter, system-ui, sans-serif`;
+    ctx.fillText(ph.status === "braiding" ? "⚠ Hair & wet wipes pass → braid fibers!" : "✓ Captures hair, lint & trash before MBR", scX + scW / 2, scY + scH - (compact ? 8 : 12), scW - 10);
 
     // Bottom box: 0.04 μm Hollow-Fiber Wall Cross-Section Zoom
-    const pzY = scY + scH + 18, pzH = stageTop + stageH - pzY - 14;
+    const pzY = scY + scH + (compact ? 10 : 18), pzH = stageTop + stageH - pzY - (compact ? 8 : 14);
     rr(scX, pzY, scW, pzH, 10);
     ctx.fillStyle = "#082238"; ctx.fill(); ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 1.8; ctx.stroke();
-    ctx.fillStyle = "#bae6fd"; ctx.font = "900 12.5px Inter, system-ui, sans-serif";
-    ctx.fillText("PVDF HOLLOW-FIBER WALL ZOOM", scX + scW / 2, pzY + 24);
+    const pzHdrY = pzY + Math.max(15, Math.min(24, pzH * 0.16));
+    ctx.fillStyle = "#bae6fd"; ctx.font = `900 ${compact ? 11 : 12.5}px Inter, system-ui, sans-serif`;
+    ctx.fillText("PVDF HOLLOW-FIBER WALL ZOOM", scX + scW / 2, pzHdrY, scW - 12);
     // Draw porous vertical membrane wall in center
     const wallX = scX + scW * 0.56;
+    const wallTop = pzHdrY + 10;
+    const wallBot = pzY + pzH - (compact ? 22 : 28);
     ctx.fillStyle = "#38bdf8";
-    for (let k = 0; k < 6; k++) {
-      ctx.fillRect(wallX - 6, pzY + 44 + k * ((pzH - 96) / 6), 12, 16);
+    const segSpan = Math.max(24, wallBot - wallTop);
+    for (let k = 0; k < 5; k++) {
+      ctx.fillRect(wallX - 5, wallTop + k * (segSpan / 5), 10, Math.max(4, segSpan / 9));
     }
+    const leftCx = scX + scW * 0.27, leftMaxW = scW * 0.44;
+    const rightCx = scX + scW * 0.79, rightMaxW = scW * 0.36;
+    const midTop = wallTop + segSpan * 0.28;
+    const midCenter = wallTop + segSpan * 0.58;
+    const midBot = wallTop + segSpan * 0.88;
+    const sFs = Math.min(11.5, Math.max(9.2, segSpan * 0.18));
     ctx.textAlign = "center";
-    ctx.fillStyle = "#fbbf24"; ctx.font = "800 11.5px Inter, system-ui, sans-serif";
-    ctx.fillText("MLSS 10,000", scX + scW * 0.27, pzY + pzH * 0.44);
-    ctx.fillStyle = "#fca5a5"; ctx.font = "700 11px Inter, system-ui, sans-serif";
-    ctx.fillText("Bacteria (1–5 μm)", scX + scW * 0.27, pzY + pzH * 0.57);
-    ctx.fillText("BLOCKED!", scX + scW * 0.27, pzY + pzH * 0.69);
+    ctx.fillStyle = "#fbbf24"; ctx.font = `800 ${sFs}px Inter, system-ui, sans-serif`;
+    ctx.fillText("MLSS 10,000", leftCx, midTop, leftMaxW);
+    ctx.fillStyle = "#fca5a5"; ctx.font = `700 ${Math.max(8.8, sFs - 0.5)}px Inter, system-ui, sans-serif`;
+    ctx.fillText("Bacteria (1–5 μm)", leftCx, midCenter, leftMaxW);
+    ctx.fillText("BLOCKED!", leftCx, midBot, leftMaxW);
 
-    ctx.fillStyle = "#34d399"; ctx.font = "900 12px Inter, system-ui, sans-serif";
-    ctx.fillText("PERMEATE", scX + scW * 0.80, pzY + pzH * 0.46);
-    ctx.fillStyle = "#a7f3d0"; ctx.font = "800 11px Inter, system-ui, sans-serif";
-    ctx.fillText("<0.2 NTU", scX + scW * 0.80, pzY + pzH * 0.59);
-    ctx.fillStyle = "#38bdf8"; ctx.font = "900 12px Inter, system-ui, sans-serif";
-    ctx.fillText("0.04 μm Pore Size · Vacuum Suction", scX + scW / 2, pzY + pzH - 14);
+    ctx.fillStyle = "#34d399"; ctx.font = `900 ${sFs}px Inter, system-ui, sans-serif`;
+    ctx.fillText("PERMEATE", rightCx, wallTop + segSpan * 0.36, rightMaxW);
+    ctx.fillStyle = "#a7f3d0"; ctx.font = `800 ${Math.max(9, sFs - 0.5)}px Inter, system-ui, sans-serif`;
+    ctx.fillText("<0.2 NTU", rightCx, wallTop + segSpan * 0.70, rightMaxW);
+    ctx.fillStyle = "#38bdf8"; ctx.font = `900 ${compact ? 10 : 12}px Inter, system-ui, sans-serif`;
+    ctx.fillText("0.04 μm Pore Size · Vacuum Suction", scX + scW / 2, pzY + pzH - (compact ? 8 : 12), scW - 10);
 
     // ZONE 2: SUBMERGED MBR TANK + 3 HOLLOW-FIBER CASSETTES + AIR SCOUR
     const z2Hi = state.highlight === "fibers" || state.highlight === "scour" || state.highlight === "permeate";
@@ -501,18 +544,20 @@
     ctx.strokeStyle = z2Hi ? "#fbbf24" : (isFail ? "#ef4444" : "#10b981");
     ctx.lineWidth = z2Hi ? 2.6 : 1.8; ctx.stroke();
 
-    ctx.fillStyle = isFail ? "#fca5a5" : "#34d399"; ctx.font = "900 14px Inter, system-ui, sans-serif";
-    ctx.fillText("2. SUBMERGED MBR TANK — HOLLOW-FIBER CASSETTES & AIR SCOURING", col2X + col2W / 2, stageTop + 22);
-    ctx.fillStyle = "#cbd5e1"; ctx.font = "700 11.5px Inter, system-ui, sans-serif";
-    ctx.fillText("MLSS 8,000–12,000 mg/L (3× CAS)  ·  8-min Suction / 1-min Relaxation + Backwash  ·  Zero Clarifier!", col2X + col2W / 2, stageTop + 39);
+    ctx.fillStyle = isFail ? "#fca5a5" : "#34d399"; ctx.font = `900 ${compact ? 12.5 : 14}px Inter, system-ui, sans-serif`;
+    ctx.fillText("2. SUBMERGED MBR TANK — HOLLOW-FIBER CASSETTES & AIR SCOURING", col2X + col2W / 2, hdrY1, col2W - 18);
+    ctx.fillStyle = "#cbd5e1"; ctx.font = `700 ${compact ? 10.5 : 11.5}px Inter, system-ui, sans-serif`;
+    ctx.fillText("MLSS 8,000–12,000 mg/L (3× CAS)  ·  8-min Suction / 1-min Relaxation + Backwash  ·  Zero Clarifier!", col2X + col2W / 2, hdrY2, col2W - 18);
 
     // Feed pipe from Pre-Screen -> MBR tank
     ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 7;
     ctx.beginPath(); ctx.moveTo(col1X + col1W, scY + scH * 0.6); ctx.lineTo(col2X + 26, scY + scH * 0.6); ctx.stroke();
 
-    const tx = col2X + 26, tw = col2W - 52, ty = stageTop + 62, th = stageH - 160;
+    const panHTarget = compact ? Math.max(40, Math.round(stageH * 0.18)) : Math.max(66, Math.round(stageH * 0.15));
+    const tx = col2X + (compact ? 18 : 26), tw = col2W - (compact ? 36 : 52), ty = bodyTop + (compact ? 3 : 6);
+    const th = Math.max(88, stageTop + stageH - ty - panHTarget - (compact ? 18 : 24));
     rr(tx, ty, tw, th, 10);
-    ctx.fillStyle = isFail ? "rgba(92, 34, 18, 0.62)" : "rgba(69, 39, 18, 0.44)"; ctx.fill();
+    ctx.fillStyle = isFail ? "rgba(92, 34, 18, 0.65)" : "rgba(69, 39, 18, 0.44)"; ctx.fill();
     ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.2; ctx.stroke();
 
     // Suspended MLSS flocs
@@ -524,21 +569,21 @@
     }
 
     // Permeate top suction header pipe going right -> Permeate Pump
-    const headY = ty + 20;
+    const headY = ty + Math.min(20, th * 0.12);
     ctx.strokeStyle = state.highlight === "permeate" ? "#fbbf24" : "#34d399"; ctx.lineWidth = 6;
     ctx.beginPath(); ctx.moveTo(tx + tw * 0.16, headY); ctx.lineTo(col3X + 16, headY); ctx.stroke();
 
     // 3 Immersed Hollow-Fiber Cassettes
     const nCas = 3, casW = tw * 0.22, casGap = (tw - nCas * casW) / (nCas + 1);
-    const casTop = ty + 40, casBot = ty + th - 66;
+    const casTop = ty + Math.min(40, th * 0.24), casBot = ty + th - Math.min(64, th * 0.28);
     for (let c = 0; c < nCas; c++) {
       const cx = tx + casGap + c * (casW + casGap);
       // Riser to permeate manifold
       ctx.strokeStyle = "#34d399"; ctx.lineWidth = 4;
       ctx.beginPath(); ctx.moveTo(cx + casW / 2, casTop); ctx.lineTo(cx + casW / 2, headY); ctx.stroke();
       // Cassette frame
-      rr(cx, casTop, casW, 18, 5); ctx.fillStyle = state.highlight === "fibers" ? "#fbbf24" : "#38bdf8"; ctx.fill();
-      rr(cx, casBot - 16, casW, 16, 5); ctx.fillStyle = "#64748b"; ctx.fill();
+      rr(cx, casTop, casW, 14, 4); ctx.fillStyle = state.highlight === "fibers" ? "#fbbf24" : "#38bdf8"; ctx.fill();
+      rr(cx, casBot - 12, casW, 12, 4); ctx.fillStyle = "#64748b"; ctx.fill();
       // Swaying hollow fibers
       const swayAmp = (ph.sc / 100) * 6.0;
       for (let f = 0; f < 12; f++) {
@@ -547,95 +592,101 @@
         ctx.strokeStyle = ph.status === "optimal" ? "#e0f2fe" : (ph.status === "braiding" ? "#f59e0b" : "#b45309");
         ctx.lineWidth = ph.status === "optimal" ? 2.2 : 4.0;
         ctx.beginPath();
-        ctx.moveTo(fx, casTop + 18);
-        ctx.quadraticCurveTo(fx + sway, (casTop + casBot) / 2, fx, casBot - 16);
+        ctx.moveTo(fx, casTop + 14);
+        ctx.quadraticCurveTo(fx + sway, (casTop + casBot) / 2, fx, casBot - 12);
         ctx.stroke();
       }
       if (ph.status === "braiding") {
-        rr(cx + 8, casTop + 18, casW - 16, 32, 7); ctx.fillStyle = "rgba(239, 68, 68, 0.84)"; ctx.fill();
-        ctx.fillStyle = "#fff"; ctx.font = "900 11.5px Inter, system-ui, sans-serif";
-        ctx.fillText("HAIR BRAID!", cx + casW / 2, casTop + 38);
+        rr(cx + 8, casTop + 14, casW - 16, Math.min(30, casBot - casTop - 20), 7); ctx.fillStyle = "rgba(239, 68, 68, 0.84)"; ctx.fill();
+        ctx.fillStyle = "#fff"; ctx.font = "900 10.5px Inter, system-ui, sans-serif";
+        ctx.fillText("HAIR BRAID!", cx + casW / 2, casTop + 28, casW - 20);
       } else if (ph.status === "sludging" || ph.status === "overflux") {
-        rr(cx + 8, (casTop + casBot) / 2 - 20, casW - 16, 40, 7); ctx.fillStyle = "rgba(180, 83, 9, 0.86)"; ctx.fill();
-        ctx.fillStyle = "#fef3c7"; ctx.font = "900 11.5px Inter, system-ui, sans-serif";
-        ctx.fillText(ph.status === "sludging" ? "SLUDGE CAKE!" : "FOULING LAYER!", cx + casW / 2, (casTop + casBot) / 2 + 4);
+        rr(cx + 8, (casTop + casBot) / 2 - 16, casW - 16, 32, 7); ctx.fillStyle = "rgba(180, 83, 9, 0.86)"; ctx.fill();
+        ctx.fillStyle = "#fef3c7"; ctx.font = "900 10.5px Inter, system-ui, sans-serif";
+        ctx.fillText(ph.status === "sludging" ? "SLUDGE CAKE!" : "FOULING LAYER!", cx + casW / 2, (casTop + casBot) / 2 + 4, casW - 20);
       }
     }
 
     // Coarse Air Scour Manifold at tank floor
     ctx.strokeStyle = state.highlight === "scour" ? "#fbbf24" : "#38bdf8"; ctx.lineWidth = 6;
-    ctx.beginPath(); ctx.moveTo(tx + 24, ty + th - 26); ctx.lineTo(tx + tw - 24, ty + th - 26); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(tx + 24, ty + th - 22); ctx.lineTo(tx + tw - 24, ty + th - 22); ctx.stroke();
     const visBub = Math.round(scourBubbles.length * (ph.sc / 110));
     for (let i = 0; i < visBub; i++) {
       const b = scourBubbles[i];
       const bx = tx + 24 + b.xFrac * (tw - 48);
-      const by = casTop + b.yFrac * (th - 62);
+      const by = casTop + b.yFrac * Math.max(20, th - 58);
       ctx.beginPath(); ctx.arc(bx, by, b.r, 0, Math.PI * 2);
       ctx.fillStyle = "rgba(186, 230, 253, 0.72)"; ctx.fill();
     }
 
-    ctx.fillStyle = "#bae6fd"; ctx.font = "900 11.5px Inter, system-ui, sans-serif";
-    ctx.fillText(`COARSE AIR-SCOUR DIFFUSERS (${ph.sc}% DESIGN AIR · SHAKES BIOFILM OFF FIBERS)`, tx + tw / 2, ty + th - 8);
+    ctx.fillStyle = "#bae6fd"; ctx.font = `900 ${compact ? 10 : 11.5}px Inter, system-ui, sans-serif`;
+    ctx.fillText(`COARSE AIR-SCOUR DIFFUSERS (${ph.sc}% DESIGN AIR · SHAKES BIOFILM OFF FIBERS)`, tx + tw / 2, ty + th - 6, tw - 20);
 
     // Bottom Energy & Chemical Cleaning (CEB/CIP) Banner inside Zone 2
-    const panY = ty + th + 14, panH = stageTop + stageH - panY - 12;
-    rr(col2X + 18, panY, col2W - 36, panH, 10);
+    const panY = ty + th + (compact ? 8 : 14), panH = stageTop + stageH - panY - (compact ? 8 : 12);
+    rr(col2X + (compact ? 12 : 18), panY, col2W - (compact ? 24 : 36), panH, 10);
     ctx.fillStyle = isFail ? "rgba(127, 29, 29, 0.62)" : "rgba(14, 74, 110, 0.45)"; ctx.fill();
     ctx.strokeStyle = isFail ? "#ef4444" : "#38bdf8"; ctx.lineWidth = 1.8; ctx.stroke();
-    ctx.fillStyle = isFail ? "#fecaca" : "#bae6fd"; ctx.font = "900 12.5px Inter, system-ui, sans-serif";
-    ctx.fillText(isFail ? `⚠ RAPID FOULING: RECOVERY CIP REQUIRED EVERY ${ph.cipDays} DAYS!` : `♻ ANTI-FOULING PROTOCOL: 8-MIN SUCTION / 1-MIN RELAX + WEEKLY NaOCl CEB`, col2X + col2W / 2, panY + 26);
-    ctx.fillStyle = "#f8fafc"; ctx.font = "700 11.5px Inter, system-ui, sans-serif";
-    ctx.fillText(`Hidden OPEX Truth: Membrane air scouring eats ~40–50% of total MBR electricity (${ph.kwhM3} kWh/m³ vs. 0.40 CAS)`, col2X + col2W / 2, panY + 52);
+    ctx.fillStyle = isFail ? "#fecaca" : "#bae6fd"; ctx.font = `900 ${compact ? 10.5 : 12.5}px Inter, system-ui, sans-serif`;
+    ctx.fillText(isFail ? `⚠ RAPID FOULING: RECOVERY CIP REQUIRED EVERY ${ph.cipDays} DAYS!` : `♻ ANTI-FOULING PROTOCOL: 8-MIN SUCTION / 1-MIN RELAX + WEEKLY NaOCl CEB`, col2X + col2W / 2, panY + panH * 0.36, col2W - 44);
+    ctx.fillStyle = "#f8fafc"; ctx.font = `700 ${compact ? 9.5 : 11.5}px Inter, system-ui, sans-serif`;
+    ctx.fillText(`Hidden OPEX Truth: Membrane air scouring eats ~40–50% of total MBR electricity (${ph.kwhM3} kWh/m³ vs. 0.40 CAS)`, col2X + col2W / 2, panY + panH * 0.74, col2W - 44);
 
     // ZONE 3: LIVE TMP BAR + MEMBRANE LIFE & FOOTPRINT
     rr(col3X, stageTop, col3W, stageH, 14);
     ctx.fillStyle = isFail ? "rgba(45, 18, 28, 0.90)" : "rgba(10, 38, 52, 0.92)"; ctx.fill();
     ctx.strokeStyle = isFail ? "#ef4444" : "#10b981"; ctx.lineWidth = 2.0; ctx.stroke();
 
-    ctx.fillStyle = isFail ? "#fca5a5" : "#6ee7b7"; ctx.font = "900 14px Inter, system-ui, sans-serif";
-    ctx.fillText("3. LIVE TMP & MEMBRANE LIFE", col3X + col3W / 2, stageTop + 22);
-    ctx.fillStyle = "#cbd5e1"; ctx.font = "700 11.5px Inter, system-ui, sans-serif";
-    ctx.fillText("Permeate Quality & CIP Interval", col3X + col3W / 2, stageTop + 39);
+    ctx.fillStyle = isFail ? "#fca5a5" : "#6ee7b7"; ctx.font = `900 ${compact ? 12.5 : 14}px Inter, system-ui, sans-serif`;
+    ctx.fillText("3. LIVE TMP & MEMBRANE LIFE", col3X + col3W / 2, hdrY1, col3W - 14);
+    ctx.fillStyle = "#cbd5e1"; ctx.font = `700 ${compact ? 10.5 : 11.5}px Inter, system-ui, sans-serif`;
+    ctx.fillText("Permeate Quality & CIP Interval", col3X + col3W / 2, hdrY2, col3W - 14);
 
     // TMP Gauge Bar Box
-    const vbX = col3X + 16, vbW = col3W - 32, vbY = stageTop + 56, vbH = stageH * 0.46;
+    const vbX = col3X + (compact ? 12 : 16), vbW = col3W - (compact ? 24 : 32), vbY = bodyTop;
+    const vbH = Math.max(82, (stageH - (bodyTop - stageTop) - 20) * 0.56);
     rr(vbX, vbY, vbW, vbH, 10);
     ctx.fillStyle = "#0b2239"; ctx.fill(); ctx.strokeStyle = "#2b567f"; ctx.lineWidth = 1.4; ctx.stroke();
-    ctx.fillStyle = "#94a3b8"; ctx.font = "800 11px Inter, system-ui, sans-serif";
-    ctx.fillText("TRANSMEMBRANE PRESSURE (TMP)", vbX + vbW / 2, vbY + 20);
+    ctx.fillStyle = "#94a3b8"; ctx.font = `800 ${compact ? 10 : 11}px Inter, system-ui, sans-serif`;
+    ctx.fillText("TRANSMEMBRANE PRESSURE (TMP)", vbX + vbW / 2, vbY + (compact ? 16 : 20), vbW - 12);
 
-    const barMaxH = vbH - 76, bW = vbW * 0.34, bX = vbX + (vbW - bW) / 2, baseLine = vbY + vbH - 34;
+    const barTopPad = compact ? 30 : 42;
+    const barBotPad = compact ? 24 : 32;
+    const barMaxH = Math.max(24, vbH - barTopPad - barBotPad), bW = vbW * 0.34, bX = vbX + (vbW - bW) / 2, baseLine = vbY + vbH - barBotPad;
     // Alarm threshold line at 45 kPa (max scale 75 kPa)
     const alarmY = baseLine - barMaxH * (45 / 75);
     ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 2; ctx.setLineDash([6, 4]);
     ctx.beginPath(); ctx.moveTo(vbX + 14, alarmY); ctx.lineTo(vbX + vbW - 14, alarmY); ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = "#fca5a5"; ctx.font = "800 10.5px Inter, system-ui, sans-serif"; ctx.textAlign = "right";
-    ctx.fillText("45 kPa CIP", vbX + vbW - 14, alarmY - 5);
+    ctx.fillStyle = "#fca5a5"; ctx.font = `800 ${compact ? 9.5 : 10.5}px Inter, system-ui, sans-serif`; ctx.textAlign = "right";
+    ctx.fillText("45 kPa CIP", vbX + vbW - 10, alarmY - 4);
 
     ctx.textAlign = "center";
-    const tmpH = Math.max(14, barMaxH * (ph.tmpKpa / 75));
+    const tmpH = Math.max(10, barMaxH * (ph.tmpKpa / 75));
     rr(bX, baseLine - tmpH, bW, tmpH, 6);
     ctx.fillStyle = isFail ? "#ef4444" : "#10b981"; ctx.fill();
-    ctx.fillStyle = "#ffffff"; ctx.font = "900 18px Inter, system-ui, sans-serif";
-    ctx.fillText(`${ph.tmpKpa} kPa`, bX + bW / 2, baseLine - tmpH - 10);
-    ctx.fillStyle = "#cbd5e1"; ctx.font = "800 11px Inter, system-ui, sans-serif";
-    ctx.fillText(`Flux: ${ph.J} LMH · ${ph.permNtu}`, vbX + vbW / 2, baseLine + 16);
+    ctx.fillStyle = "#ffffff"; ctx.font = `900 ${compact ? 13 : 17}px Inter, system-ui, sans-serif`;
+    ctx.fillText(`${ph.tmpKpa} kPa`, bX + bW / 2, Math.max(vbY + 28, baseLine - tmpH - (compact ? 6 : 9)));
+    ctx.fillStyle = "#cbd5e1"; ctx.font = `800 ${compact ? 9.5 : 11}px Inter, system-ui, sans-serif`;
+    ctx.fillText(`Flux: ${ph.J} LMH · ${ph.permNtu}`, vbX + vbW / 2, baseLine + (compact ? 14 : 16), vbW - 12);
 
     // Bottom Footprint & Membrane Life Box
-    const ecY = vbY + vbH + 14, ecH = stageTop + stageH - ecY - 12;
+    const ecY = vbY + vbH + (compact ? 10 : 14), ecH = stageTop + stageH - ecY - (compact ? 8 : 12);
     rr(vbX, ecY, vbW, ecH, 10);
     ctx.fillStyle = isFail ? "rgba(127, 29, 29, 0.35)" : "rgba(6, 78, 59, 0.38)"; ctx.fill();
     ctx.strokeStyle = isFail ? "#f87171" : "#34d399"; ctx.lineWidth = 1.5; ctx.stroke();
-    ctx.fillStyle = "#a7f3d0"; ctx.font = "900 12px Inter, system-ui, sans-serif";
-    ctx.fillText("PLANT FOOTPRINT vs. CAS", vbX + vbW / 2, ecY + 24);
-    ctx.fillStyle = "#ffffff"; ctx.font = "900 26px Inter, system-ui, sans-serif";
-    ctx.fillText("-65% SPACE", vbX + vbW / 2, ecY + ecH * 0.50);
-    ctx.fillStyle = "#fde68a"; ctx.font = "800 11.5px Inter, system-ui, sans-serif";
-    ctx.fillText(`Life: ${ph.lifeYrs} · CIP: every ${ph.cipDays} d`, vbX + vbW / 2, ecY + ecH - 16);
+    const ecTopFs = Math.min(12, Math.max(9.2, ecH * 0.13));
+    const ecBigFs = Math.min(25, Math.max(14, Math.min(vbW / 9.5, ecH * 0.25)));
+    const ecSubFs = Math.min(11.5, Math.max(9, ecH * 0.12));
+    ctx.fillStyle = "#a7f3d0"; ctx.font = `900 ${ecTopFs}px Inter, system-ui, sans-serif`;
+    ctx.fillText("PLANT FOOTPRINT vs. CAS", vbX + vbW / 2, ecY + Math.max(14, ecH * 0.22), vbW - 12);
+    ctx.fillStyle = "#ffffff"; ctx.font = `900 ${ecBigFs}px Inter, system-ui, sans-serif`;
+    ctx.fillText("-65% SPACE", vbX + vbW / 2, ecY + ecH * 0.57, vbW - 14);
+    ctx.fillStyle = "#fde68a"; ctx.font = `800 ${ecSubFs}px Inter, system-ui, sans-serif`;
+    ctx.fillText(`Life: ${ph.lifeYrs} · CIP: every ${ph.cipDays} d`, vbX + vbW / 2, ecY + ecH - Math.max(8, ecH * 0.13), vbW - 12);
 
     // Bottom 4 KPI cards
-    const kpiY = stageBot + 10, gap = 10, cw = (availW - gap * 3) / 4;
+    const kpiY = stageBot + (compact ? 6 : 10), gap = 10, cw = (availW - gap * 3) / 4;
     const cards = [
       { lbl: "MEMBRANE FLUX", val: `${ph.J} LMH`, sub: ph.J > 25 ? "Past critical flux!" : "Target 15–22 LMH", col: ph.J > 25 ? "#f87171" : "#38bdf8" },
       { lbl: "SUCTION TMP", val: `${ph.tmpKpa} kPa`, sub: ph.tmpKpa >= 45 ? "CIP alarm (>45 kPa!)" : "Healthy 10–30 kPa", col: isFail ? "#f87171" : "#34d399" },
@@ -647,9 +698,9 @@
       rr(rx, kpiY, cw, kpiH, 10); ctx.fillStyle = "rgba(12, 31, 54, 0.94)"; ctx.fill();
       ctx.strokeStyle = c.col; ctx.lineWidth = 1.6; ctx.stroke();
       ctx.textAlign = "left";
-      ctx.fillStyle = "#94a3b8"; ctx.font = "800 11px Inter, system-ui, sans-serif"; ctx.fillText(c.lbl, rx + 14, kpiY + 20);
-      ctx.fillStyle = c.col; ctx.font = "900 22px Inter, system-ui, sans-serif"; ctx.fillText(c.val, rx + 14, kpiY + 49);
-      ctx.fillStyle = "#cbd5e1"; ctx.font = "700 11.5px Inter, system-ui, sans-serif"; ctx.fillText(c.sub, rx + 14, kpiY + kpiH - 11);
+      ctx.fillStyle = "#94a3b8"; ctx.font = `800 ${compact ? 10 : 11}px Inter, system-ui, sans-serif`; ctx.fillText(c.lbl, rx + 12, kpiY + Math.max(15, kpiH * 0.24), cw - 24);
+      ctx.fillStyle = c.col; ctx.font = `900 ${compact ? 18 : 22}px Inter, system-ui, sans-serif`; ctx.fillText(c.val, rx + 12, kpiY + kpiH * 0.58, cw - 24);
+      ctx.fillStyle = "#cbd5e1"; ctx.font = `700 ${compact ? 10 : 11.5}px Inter, system-ui, sans-serif`; ctx.fillText(c.sub, rx + 12, kpiY + kpiH - Math.max(9, kpiH * 0.13), cw - 24);
     });
   }
 
@@ -775,6 +826,15 @@
     ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, W, H);
 
     const portrait = W < H * 0.92;
+    const rawW = W, rawH = H;
+    const pScale = (portrait && !CAPTURE && (W < 880 || H < 1280)) ? Math.min(1, W / 880, H / 1280) : 1;
+    ctx.save();
+    if (pScale < 1) {
+      W = rawW / pScale;
+      H = rawH / pScale;
+      ctx.scale(pScale, pScale);
+    }
+
     const padX = portrait ? 14 : 26;
     const topY = CAPTURE ? (portrait ? 148 : 74) : 12;
     const botY = CAPTURE ? (portrait ? H - 315 : H - 148) : H - 10;
@@ -783,6 +843,10 @@
     if (state.scene === "tmp_curve") drawTmpCurveScene(ph, topY, botY, padX, portrait);
     else if (state.scene === "process_matrix") drawMatrixScene(topY, botY, padX, portrait);
     else drawSimScene(ph, topY, botY, padX, portrait);
+
+    ctx.restore();
+    W = rawW;
+    H = rawH;
   }
 
   function updateHUD() {

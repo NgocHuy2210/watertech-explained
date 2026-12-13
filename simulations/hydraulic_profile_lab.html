@@ -195,6 +195,9 @@
     canvas.height = Math.max(240, Math.round(H * DPR));
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   }
+  if (typeof ResizeObserver !== "undefined" && canvas.parentElement) {
+    new ResizeObserver(() => { resize(); draw(); }).observe(canvas.parentElement);
+  }
   window.addEventListener("resize", () => { resize(); draw(); });
   resize();
 
@@ -334,13 +337,13 @@
     ctx.font = `800 ${portrait ? 9.5 : 12}px Inter, sans-serif`;
     ctx.textAlign = "left";
     ctx.fillStyle = "#94a3b8";
-    ctx.fillText("CAD SECTION · WALL +0.00m · MONOLITHIC SLAB -4.70m", stageLeft + 10, plotTop + 16);
+    ctx.fillText("CAD SECTION · WALL +0.00m · MONOLITHIC SLAB -4.70m", stageLeft + 10, plotTop + 16, stageW * 0.45);
     ctx.textAlign = "right";
     ctx.fillStyle = state.mode === "gravity_clean" ? "#10b981" : "#f87171";
     ctx.fillText(
       state.mode === "gravity_clean" ? "WATER SURFACE STEPS DOWNHILL 10–15 CM/STAGE →"
       : (state.mode === "submerged_weir" ? "← BACKWATER SURGE DROWNS WEIRS & OVERTOPS +0.00m!" : "⚠ BAD PUMP P2 SHREDS FLOCS BEFORE CLARIFIER!"),
-      stageLeft + stageW - 10, plotTop + 16
+      stageLeft + stageW - 10, plotTop + 16, stageW * 0.48
     );
 
     const sx = (u) => stageLeft + u * stageW;
@@ -646,8 +649,8 @@
 
     // CAD Datum callouts on left edge of monolithic block (+0.00m wall & -4.70m base slab)
     if (!portrait) {
-      drawElevMarker(monoL + 10, yWallTop, "+0.00m WALL", "#fbbf24");
-      drawElevMarker(monoL + 10, ySlabTop, "-4.70m SLAB", "#94a3b8");
+      drawElevMarker(monoL + 8, yWallTop + 14, "+0.00m WALL", "#fbbf24");
+      drawElevMarker(monoL + 8, ySlabTop, "-4.70m SLAB", "#94a3b8");
     }
 
     // Animated tracer particles along gravity train (Anoxic -> Outfall)

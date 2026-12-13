@@ -413,15 +413,16 @@
     }
 
     // Layout geometry for Portrait (1080x1920) vs Landscape (1920x1080)
-    const padX = CAPTURE ? (portrait ? 54 : 80) : (portrait ? 44 : 56);
-    const titleY = CAPTURE ? (portrait ? 228 : 108) : (portrait ? 64 : 46);
-    const kpiY = CAPTURE ? (portrait ? 326 : 145) : (portrait ? 156 : 74);
-    const kpiH = portrait ? 120 : 92;
+    const compact = !portrait && H < 540;
+    const padX = CAPTURE ? (portrait ? 54 : 80) : (portrait ? 44 : (compact ? 28 : 56));
+    const titleY = CAPTURE ? (portrait ? 228 : 108) : (portrait ? 64 : (compact ? 26 : 46));
+    const kpiY = CAPTURE ? (portrait ? 326 : 145) : (portrait ? 156 : (compact ? 40 : 74));
+    const kpiH = portrait ? 120 : (compact ? 56 : 92);
 
     // Big Engineering Title
     ctx.textAlign = "left";
     ctx.fillStyle = "#f8fafc";
-    ctx.font = `900 ${portrait ? 48 : 34}px Inter, Segoe UI, sans-serif`;
+    ctx.font = `900 ${portrait ? 48 : (compact ? 21 : 34)}px Inter, Segoe UI, sans-serif`;
     ctx.fillText(portrait ? "Why Grit Chambers Spin" : "Aerated Grit Chamber · The 0.30 m/s Separation Window", padX, titleY);
     if (portrait) {
       ctx.fillStyle = reg.color;
@@ -441,21 +442,21 @@
       ctx.fillStyle = "rgba(10, 26, 44, 0.92)";
       ctx.strokeStyle = i === 0 ? reg.color : "#1e4466";
       ctx.lineWidth = i === 0 ? 3 : 2;
-      roundRect(cx, kpiY, cardW, kpiH, 16);
+      roundRect(cx, kpiY, cardW, kpiH, compact ? 12 : 16);
       ctx.fill(); ctx.stroke();
 
       ctx.textAlign = "center";
       ctx.fillStyle = c.color;
-      ctx.font = `900 ${portrait ? 44 : 34}px Inter, Segoe UI, sans-serif`;
-      ctx.fillText(c.val, cx + cardW / 2, kpiY + (portrait ? 60 : 48));
+      ctx.font = `900 ${portrait ? 44 : (compact ? 23 : 34)}px Inter, Segoe UI, sans-serif`;
+      ctx.fillText(c.val, cx + cardW / 2, kpiY + (portrait ? 60 : (compact ? 30 : 48)));
       ctx.fillStyle = "#94a3b8";
-      ctx.font = `800 ${portrait ? 17 : 13}px Inter, Segoe UI, sans-serif`;
-      ctx.fillText(c.label, cx + cardW / 2, kpiY + (portrait ? 96 : 76));
+      ctx.font = `800 ${portrait ? 17 : (compact ? 11 : 13)}px Inter, Segoe UI, sans-serif`;
+      ctx.fillText(c.label, cx + cardW / 2, kpiY + (portrait ? 96 : (compact ? 47 : 76)));
     });
 
     // Status Banner right above Tank
-    const statusY = kpiY + kpiH + (portrait ? 20 : 18);
-    const statusH = portrait ? 52 : 40;
+    const statusY = kpiY + kpiH + (portrait ? 20 : (compact ? 8 : 18));
+    const statusH = portrait ? 52 : (compact ? 28 : 40);
     ctx.fillStyle = "rgba(9, 25, 43, 0.94)";
     ctx.strokeStyle = reg.color;
     ctx.lineWidth = 2.5;
@@ -463,13 +464,14 @@
     ctx.fill(); ctx.stroke();
     ctx.textAlign = "center";
     ctx.fillStyle = reg.color;
-    ctx.font = `900 ${portrait ? 23 : 18}px Inter, Segoe UI, sans-serif`;
-    ctx.fillText(reg.label, W / 2, statusY + (portrait ? 34 : 26));
+    ctx.font = `900 ${portrait ? 23 : (compact ? 14 : 18)}px Inter, Segoe UI, sans-serif`;
+    ctx.fillText(reg.label, W / 2, statusY + (portrait ? 34 : (compact ? 19 : 26)));
 
     // Main Tank Cross-Section Box
-    const tankTop = statusY + statusH + (portrait ? 26 : 24);
-    const tankBottom = H - (CAPTURE ? (portrait ? 470 : 205) : (portrait ? 28 : 24));
-    const tankH = Math.max(300, tankBottom - tankTop);
+    const tankTop = statusY + statusH + (portrait ? 26 : (compact ? 12 : 24));
+    const footerH = CAPTURE ? (portrait ? 470 : 205) : (portrait ? 140 : (compact ? 84 : 96));
+    const tankBottom = H - footerH;
+    const tankH = Math.max(105, tankBottom - tankTop);
     const tankLeft = padX + (portrait ? 16 : 60);
     const tankRight = W - padX - (portrait ? 16 : 60);
     const tankW = tankRight - tankLeft;
@@ -622,9 +624,9 @@
     ctx.fillText("OUTLET → PRIMARY CLARIFIER (ORGANICS ρ≈1.03)", tankRight - 8, tankTop + 14);
 
     // Legend Row below hopper
-    const legY = hopperFloorY + (portrait ? 78 : 54);
+    const legY = Math.min(H - (compact ? 30 : 42), hopperFloorY + (portrait ? 78 : (compact ? 44 : 54)));
     ctx.textAlign = "left";
-    ctx.font = `800 ${portrait ? 20 : 14}px Inter, Segoe UI, sans-serif`;
+    ctx.font = `800 ${portrait ? 20 : (compact ? 12 : 14)}px Inter, Segoe UI, sans-serif`;
     const lx1 = tankLeft + 10;
     ctx.fillStyle = "#fbbf24";
     ctx.fillText("▲ Heavy Sand / Grit (Sinks)", lx1, legY);
@@ -632,13 +634,13 @@
     ctx.fillText("● Organic Flocs (Stay Suspended)", lx1 + (portrait ? 360 : 300), legY);
     if (!portrait) {
       ctx.fillStyle = "#94a3b8";
-      ctx.fillText("B:H Ratio = 1:1 – 1.5:1 · Forward Velocity 0.08–0.12 m/s", lx1 + 620, legY);
+      ctx.fillText("B:H Ratio = 1:1 – 1.5:1 · Forward Velocity 0.08–0.12 m/s", lx1 + 620, legY, Math.max(120, tankRight - (lx1 + 620)));
     }
 
     // Velocity Sweet-Spot Gauge Bar
-    const gaugeY = legY + (portrait ? 34 : 22);
+    const gaugeY = Math.min(H - 20, legY + (portrait ? 34 : (compact ? 12 : 22)));
     const gaugeW = tankW;
-    const gaugeH = portrait ? 24 : 18;
+    const gaugeH = portrait ? 24 : (compact ? 12 : 18);
     // Zones: 0.08..0.20 Red | 0.20..0.35 Green | 0.35..0.65 Amber
     const norm = (val) => Math.max(0, Math.min(1, (val - 0.08) / (0.65 - 0.08)));
     const z1 = norm(0.20) * gaugeW;
