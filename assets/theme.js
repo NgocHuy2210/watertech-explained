@@ -744,15 +744,18 @@
     html[data-wt-theme] .alerts-bar,
     html[data-wt-theme] .caption-card,
     html[data-wt-theme] .caption-bar,
+    html[data-wt-theme] .cinema-bar,
     html[data-wt-theme] .cap-box,
     html[data-wt-theme] .brand-pill,
     html[data-wt-theme] .chap-pill,
+    html[data-wt-theme] .chapter-pill,
     html[data-wt-theme] .slider-box,
     html[data-wt-theme] .kpi,
     html[data-wt-theme] .sub-link,
     html[data-wt-theme] .inspector,
     html[data-wt-theme] .legend,
     html[data-wt-theme] .hud-card,
+    html[data-wt-theme] .ai-box,
     html[data-wt-theme] #controls,
     html[data-wt-theme] .sidebar {
       background: var(--card) !important;
@@ -760,7 +763,8 @@
       color: var(--fg) !important;
     }
     html[data-wt-theme] .caption-card,
-    html[data-wt-theme] .caption-bar {
+    html[data-wt-theme] .caption-bar,
+    html[data-wt-theme] .cinema-bar {
       border-left-color: var(--primary) !important;
     }
     html[data-wt-theme] .caption-main,
@@ -772,32 +776,53 @@
       color: var(--fg) !important;
     }
     html[data-wt-theme] .chap-pill,
+    html[data-wt-theme] .chapter-pill,
     html[data-wt-theme] .brand-pill,
     html[data-wt-theme] .brand-mini,
+    html[data-wt-theme] .ai-status,
+    html[data-wt-theme] .ctrl-g label span,
     html[data-wt-theme] .kpi-val:not(.warn):not(.ok):not(.crit) {
       color: var(--primary) !important;
     }
     html[data-wt-theme] .kpi-lbl,
+    html[data-wt-theme] .sec-lbl,
+    html[data-wt-theme] .ai-quota,
     html[data-wt-theme] .controls label,
     html[data-wt-theme] .ctrl-g label,
     html[data-wt-theme] .legend-item {
       color: var(--muted) !important;
     }
     html[data-wt-theme] .btn,
-    html[data-wt-theme] .tab-btn {
+    html[data-wt-theme] .tab-btn,
+    html[data-wt-theme] .preset-btn,
+    html[data-wt-theme] .stage-chip,
+    html[data-wt-theme] .act-btn:not(.print-btn) {
       background: var(--card2, var(--bg-elev)) !important;
       border-color: var(--border) !important;
       color: var(--fg) !important;
     }
     html[data-wt-theme] .btn:hover,
-    html[data-wt-theme] .tab-btn:hover {
+    html[data-wt-theme] .tab-btn:hover,
+    html[data-wt-theme] .preset-btn:hover,
+    html[data-wt-theme] .stage-chip:hover {
       border-color: var(--primary) !important;
     }
     html[data-wt-theme] .btn.active,
-    html[data-wt-theme] .tab-btn.active {
+    html[data-wt-theme] .tab-btn.active,
+    html[data-wt-theme] .preset-btn.active {
       background: var(--primary) !important;
       border-color: var(--primary) !important;
       color: var(--on-primary) !important;
+    }
+    html[data-wt-theme] .stage-chip.on {
+      background: rgba(16, 185, 129, 0.14) !important;
+      border-color: var(--emerald) !important;
+      color: var(--emerald) !important;
+    }
+    html[data-wt-theme] .json-drawer {
+      background: var(--input-bg) !important;
+      border-color: var(--border) !important;
+      color: var(--primary) !important;
     }
     html[data-wt-theme] .btn.danger.active {
       background: #dc2626 !important;
@@ -996,6 +1021,14 @@
       border-color: rgba(217, 119, 6, 0.45) !important;
       color: #b45309 !important;
     }
+    html[data-wt-mode="light"] #wt-chat-drawer .wt-vip-card {
+      background: rgba(245, 158, 11, 0.09) !important;
+      border-color: rgba(217, 119, 6, 0.42) !important;
+      color: var(--fg) !important;
+    }
+    html[data-wt-mode="light"] #wt-chat-drawer .wt-vip-card strong {
+      color: #b45309 !important;
+    }
     html[data-wt-theme] #wt-chat-drawer .wt-vip-card-btn.sec {
       background: var(--card) !important;
       border-color: var(--border) !important;
@@ -1076,14 +1109,19 @@
       border-color: var(--primary) !important;
       color: var(--primary) !important;
     }
-    html[data-wt-mode="light"] #hub-back-btn {
+    html[data-wt-theme] #hub-back-btn {
       background: var(--card) !important;
       border-color: var(--border) !important;
       color: var(--fg) !important;
     }
-    html[data-wt-mode="light"] #hub-back-btn:hover {
+    html[data-wt-theme] #hub-back-btn:hover {
       border-color: var(--primary) !important;
       color: var(--primary) !important;
+    }
+    html[data-wt-theme] .nav-btn:not(.nav-btn-ai):not(.nav-btn-vip) {
+      background: var(--card) !important;
+      border-color: var(--border) !important;
+      color: var(--fg) !important;
     }
   `;
 
