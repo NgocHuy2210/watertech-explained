@@ -152,9 +152,85 @@
       align-items: center;
       justify-content: center;
     }
-    .wt-icon-btn:hover {
-      color: #fff;
-      border-color: #38bdf8;
+    .wt-icon-btn:hover,
+    .wt-icon-btn.active {
+      color: var(--primary, #38bdf8);
+      border-color: var(--primary, #38bdf8);
+      background: var(--ai-btn-bg, rgba(56, 189, 248, 0.14));
+    }
+    .wt-hist-panel {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 250px;
+      overflow-y: auto;
+      padding: 10px 14px;
+      background: var(--bg-elev, #081526);
+      border-bottom: 1px solid var(--border, #1a3550);
+    }
+    .wt-hist-panel.open {
+      display: flex;
+    }
+    .wt-hist-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted, #8fb1cc);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .wt-hist-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 9px;
+      background: var(--card, #0a1829);
+      border: 1px solid var(--border, #1a3550);
+      cursor: pointer;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+    .wt-hist-item:hover {
+      border-color: var(--primary, #38bdf8);
+    }
+    .wt-hist-item.active {
+      border-color: var(--primary, #38bdf8);
+      background: var(--ai-btn-bg, rgba(56, 189, 248, 0.14));
+    }
+    .wt-hist-meta {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .wt-hist-meta strong {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--fg, #eaf4fc);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .wt-hist-meta span {
+      font-size: 10.5px;
+      color: var(--muted, #8fb1cc);
+    }
+    .wt-hist-del {
+      background: transparent;
+      border: none;
+      color: var(--dim, #6484a1);
+      font-size: 14px;
+      cursor: pointer;
+      padding: 2px 5px;
+      border-radius: 6px;
+    }
+    .wt-hist-del:hover {
+      color: #ef4444;
+      background: rgba(239, 68, 68, 0.12);
     }
     .wt-messages {
       flex: 1;
@@ -492,10 +568,13 @@
           <span id="wt-mode-label">Engineering Knowledge Base · @WaterTechExplained</span>
         </div>
         <div class="wt-head-actions">
+          <button class="wt-icon-btn" id="wt-new-btn" type="button" title="New chat / Clear" aria-label="New chat">＋</button>
+          <button class="wt-icon-btn" id="wt-hist-btn" type="button" title="Saved chat history (VIP)" aria-label="Chat history">🕘</button>
           <button class="wt-icon-btn" id="wt-expand-btn" type="button" title="Expand / Compact width" aria-label="Toggle width">⤢</button>
           <button class="wt-icon-btn wt-close" type="button" aria-label="Close chat">×</button>
         </div>
       </div>
+      <div class="wt-hist-panel" id="wt-hist-panel"></div>
       <div class="wt-messages" id="wt-messages"></div>
       <div class="wt-starters" id="wt-starters"></div>
       <form class="wt-form" id="wt-form">
@@ -521,8 +600,183 @@
     const sendBtn = drawer.querySelector("#wt-send");
     const closeBtn = drawer.querySelector(".wt-close");
     const expandBtn = drawer.querySelector("#wt-expand-btn");
+    const newBtn = drawer.querySelector("#wt-new-btn");
+    const histBtn = drawer.querySelector("#wt-hist-btn");
+    const histPanel = drawer.querySelector("#wt-hist-panel");
     const resizeHandle = drawer.querySelector("#wt-resize-handle");
     const footVipBtn = drawer.querySelector("#wt-foot-vip-btn");
+
+    const VIP_SESS_KEY = "wt_vip_sessions_v1";
+    let activeSessionId = "s_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6);
+    let vipSessions = [];
+    let cloudSyncedOnce = false;
+    let cloudSyncState = "";
+
+    function getDeviceIdSafe() {
+      let id = (localStorage.getItem("wt_device_id") || "").trim();
+      if (!id || id.length < 8) {
+        id =
+          typeof crypto !== "undefined" && crypto.randomUUID
+            ? crypto.randomUUID()
+            : "dev_" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+        localStorage.setItem("wt_device_id", id);
+      }
+      return id;
+    }
+
+    function isVipNow() {
+      return Boolean((localStorage.getItem("wt_pro_key") || "").trim());
+    }
+
+    function loadLocalSessions() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(VIP_SESS_KEY) || "[]");
+        return Array.isArray(raw) ? raw.slice(0, 15) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLocalSessions() {
+      try {
+        localStorage.setItem(VIP_SESS_KEY, JSON.stringify(vipSessions.slice(0, 15)));
+      } catch (_) {}
+    }
+
+    function mergeSessions(localList, cloudList) {
+      const map = new Map();
+      [...(cloudList || []), ...(localList || [])].forEach((s) => {
+        if (!s || !s.id || !Array.isArray(s.messages) || !s.messages.length) return;
+        const prev = map.get(s.id);
+        if (!prev || (s.updatedAt || 0) > (prev.updatedAt || 0)) {
+          map.set(s.id, s);
+        }
+      });
+      return Array.from(map.values())
+        .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))
+        .slice(0, 15);
+    }
+
+    async function syncCloudHistory(mode) {
+      const proKey = (localStorage.getItem("wt_pro_key") || "").trim();
+      if (!proKey || !DEFAULT_ENDPOINT) return;
+      try {
+        const res = await fetch(DEFAULT_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: mode === "save" ? "chat_history_save" : "chat_history_get",
+            pro_key: proKey,
+            device_id: getDeviceIdSafe(),
+            sessions: mode === "save" ? vipSessions.slice(0, 15) : undefined,
+          }),
+        });
+        if (!res.ok) return;
+        const d = await res.json();
+        if (mode === "get" && Array.isArray(d.sessions)) {
+          vipSessions = mergeSessions(vipSessions, d.sessions);
+          saveLocalSessions();
+          cloudSyncedOnce = true;
+          cloudSyncState = d.cloud_enabled ? "☁️" : "";
+          renderHistoryPanel();
+        } else if (mode === "save" && d.ok) {
+          cloudSyncState = "☁️";
+          renderHistoryPanel();
+        }
+      } catch (_) {}
+    }
+
+    function saveActiveVipSession(syncRemote = false) {
+      if (!isVipNow() || !history.length) return;
+      const firstUser = history.find((m) => m.role === "user");
+      const title = (firstUser ? firstUser.text : "WaterTech Chat").slice(0, 68);
+      const { file: activePage } = getActiveLabDocAndFile();
+      const rec = {
+        id: activeSessionId,
+        title,
+        page: activePage,
+        updatedAt: Date.now(),
+        messages: history.slice(-24),
+      };
+      vipSessions = [rec, ...vipSessions.filter((s) => s.id !== activeSessionId)].slice(0, 15);
+      saveLocalSessions();
+      renderHistoryPanel();
+      if (syncRemote) syncCloudHistory("save");
+    }
+
+    function renderHistoryPanel() {
+      if (!histPanel) return;
+      const lang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : (localStorage.getItem("wt_lang") || "en");
+      const isVi = lang === "vi";
+      if (!isVipNow()) {
+        histPanel.innerHTML = `
+          <div class="wt-hist-head"><span>${isVi ? "Lịch sử trò chuyện (VIP)" : "Chat History (VIP)"}</span></div>
+          <div style="font-size:12px;color:var(--muted,#8fb1cc);line-height:1.45;">
+            ${isVi ? "Thành viên VIP được tự động lưu tối đa 15 phiên hỏi đáp và đồng bộ đám mây trên 3 thiết bị." : "VIP members unlock auto-saved multi-session history (up to 15 threads) & cross-device cloud sync."}
+          </div>
+          <button type="button" class="wt-vip-card-btn" id="wt-hist-vip-cta" style="align-self:flex-start;">
+            ${isVi ? "⚡ Mở khóa / Nhập VIP Key" : "⚡ Unlock / Enter VIP Key"}
+          </button>
+        `;
+        const cta = histPanel.querySelector("#wt-hist-vip-cta");
+        if (cta) cta.addEventListener("click", () => openVipTarget("key"));
+        return;
+      }
+      if (!vipSessions.length) {
+        histPanel.innerHTML = `
+          <div class="wt-hist-head">
+            <span>${isVi ? "Lịch sử VIP" : "VIP History"} ${cloudSyncState}</span>
+            <span>0/15</span>
+          </div>
+          <div style="font-size:12px;color:var(--muted,#8fb1cc);">
+            ${isVi ? "Chưa có phiên chat nào được lưu. Đặt câu hỏi đầu tiên để tự động lưu!" : "No saved chats yet. Ask your first question to save automatically!"}
+          </div>
+        `;
+        return;
+      }
+      const itemsHtml = vipSessions
+        .map((s) => {
+          const isCur = s.id === activeSessionId;
+          const dt = new Date(s.updatedAt || Date.now());
+          const tm = dt.toLocaleDateString(isVi ? "vi-VN" : "en-US", { month: "short", day: "numeric" }) + " " + dt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+          const cnt = Math.ceil((s.messages || []).length / 2);
+          return `
+            <div class="wt-hist-item ${isCur ? "active" : ""}" data-sid="${escapeHtml(s.id)}">
+              <div class="wt-hist-meta">
+                <strong>${escapeHtml(s.title || "Chat")}</strong>
+                <span>${tm} · ${cnt} ${isVi ? "lượt hỏi" : "Q&A"}</span>
+              </div>
+              <button type="button" class="wt-hist-del" data-del-sid="${escapeHtml(s.id)}" title="${isVi ? "Xóa phiên này" : "Delete"}">×</button>
+            </div>`;
+        })
+        .join("");
+      histPanel.innerHTML = `
+        <div class="wt-hist-head">
+          <span>${isVi ? "Lịch sử VIP" : "VIP History"} ${cloudSyncState}</span>
+          <span>${vipSessions.length}/15</span>
+        </div>
+        ${itemsHtml}
+      `;
+      histPanel.querySelectorAll(".wt-hist-item").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          if (e.target && e.target.closest("[data-del-sid]")) return;
+          const sid = el.getAttribute("data-sid");
+          const target = vipSessions.find((x) => x.id === sid);
+          if (target) loadSessionIntoUI(target);
+        });
+      });
+      histPanel.querySelectorAll("[data-del-sid]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const sid = btn.getAttribute("data-del-sid");
+          vipSessions = vipSessions.filter((x) => x.id !== sid);
+          saveLocalSessions();
+          if (sid === activeSessionId) startNewSession(false);
+          renderHistoryPanel();
+          syncCloudHistory("save");
+        });
+      });
+    }
 
     function openVipTarget(tab) {
       if (window.WaterTechVIP && typeof window.WaterTechVIP.openModal === "function") {
@@ -545,13 +799,75 @@
       }
     }
 
+    function startNewSession(focusInput = true) {
+      if (isSending) return;
+      saveActiveVipSession(false);
+      history.length = 0;
+      activeSessionId = "s_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6);
+      msgBox.innerHTML = "";
+      msgBox.appendChild(welcomeDiv);
+      const ui = window.WaterTechI18n ? window.WaterTechI18n.getUI() : null;
+      welcomeDiv.innerHTML = renderRichText(
+        (ui && ui.chatWelcome) ||
+          "Hi! I'm the **WaterTech Engineering Tutor**. Ask me about wastewater formulas (8.34, 7.14, F/M, SVI), unit processes, or any simulation lab on this page."
+      );
+      startersBox.style.display = "flex";
+      if (histPanel) histPanel.classList.remove("open");
+      if (histBtn) histBtn.classList.remove("active");
+      renderHistoryPanel();
+      if (focusInput) input.focus();
+    }
+
+    function loadSessionIntoUI(sess) {
+      if (!sess || isSending) return;
+      activeSessionId = sess.id;
+      history.length = 0;
+      msgBox.innerHTML = "";
+      (sess.messages || []).forEach((m) => {
+        const uiRole = m.role === "user" ? "user" : "bot";
+        appendMsg(uiRole, m.text);
+        history.push({ role: m.role, text: m.text });
+      });
+      startersBox.style.display = history.length ? "none" : "flex";
+      if (histPanel) histPanel.classList.remove("open");
+      if (histBtn) histBtn.classList.remove("active");
+      renderHistoryPanel();
+    }
+
+    if (newBtn) {
+      newBtn.addEventListener("click", () => startNewSession(true));
+    }
+    if (histBtn && histPanel) {
+      histBtn.addEventListener("click", () => {
+        const willOpen = !histPanel.classList.contains("open");
+        histPanel.classList.toggle("open", willOpen);
+        histBtn.classList.toggle("active", willOpen);
+        renderHistoryPanel();
+        if (willOpen && isVipNow() && !cloudSyncedOnce) {
+          syncCloudHistory("get");
+        }
+      });
+    }
+
+    if (isVipNow()) {
+      vipSessions = loadLocalSessions();
+      renderHistoryPanel();
+    }
+
     if (footVipBtn) {
       footVipBtn.addEventListener("click", () => {
         const active = Boolean((localStorage.getItem("wt_pro_key") || "").trim());
         openVipTarget(active ? "key" : "vip");
       });
     }
-    window.addEventListener("watertech:vipchange", syncVipHeader);
+    window.addEventListener("watertech:vipchange", () => {
+      syncVipHeader();
+      if (isVipNow()) {
+        vipSessions = loadLocalSessions();
+        syncCloudHistory("get");
+      }
+      renderHistoryPanel();
+    });
     syncVipHeader();
 
     function appendMsg(role, text) {
@@ -580,6 +896,10 @@
       if (ui.chatSend) sendBtn.textContent = ui.chatSend;
       const footSpan = drawer.querySelector(".wt-foot > span");
       if (footSpan && DEFAULT_ENDPOINT && ui.chatFootOnline) footSpan.textContent = ui.chatFootOnline;
+      const langNow = window.WaterTechI18n ? window.WaterTechI18n.getLang() : "en";
+      if (newBtn) newBtn.title = langNow === "vi" ? "Tạo phiên chat mới / Xóa màn hình" : "New chat / Clear";
+      if (histBtn) histBtn.title = langNow === "vi" ? "Lịch sử chat đã lưu (VIP)" : "Saved chat history (VIP)";
+      renderHistoryPanel();
       if (history.length === 0 && ui.chatWelcome) {
         welcomeDiv.innerHTML = renderRichText(ui.chatWelcome);
       }
@@ -632,6 +952,9 @@
       drawer.classList.toggle("open", isOpen);
       document.body.classList.toggle("wt-chat-open", isOpen);
       if (isOpen) {
+        if (isVipNow() && !cloudSyncedOnce) {
+          syncCloudHistory("get");
+        }
         setTimeout(() => input.focus(), 180);
       }
     }
@@ -798,6 +1121,7 @@
           const ans = data.answer || "No response.";
           thinking.innerHTML = renderRichText(ans);
           history.push({ role: "user", text: q }, { role: "assistant", text: ans });
+          saveActiveVipSession(true);
         } else {
           const kb = await loadKB();
           const hits = localSearchKB(kb, q);
