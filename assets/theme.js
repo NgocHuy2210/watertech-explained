@@ -879,11 +879,46 @@
       border-color: var(--border) !important;
       color: var(--fg) !important;
     }
-    html[data-wt-mode="light"] #wt-vip-modal input,
-    html[data-wt-mode="light"] #wt-vip-modal select {
+    html[data-wt-theme] #wt-vip-modal input,
+    html[data-wt-theme] #wt-vip-modal select {
       background: var(--input-bg) !important;
       color: var(--fg) !important;
       border-color: var(--border) !important;
+    }
+    html[data-wt-theme] #wt-vip-modal .wt-vm-field label {
+      color: var(--primary) !important;
+    }
+    html[data-wt-theme] #wt-vip-modal .wt-vm-panel p {
+      color: var(--muted) !important;
+    }
+    html[data-wt-theme] #wt-vip-modal .wt-cmp-table th,
+    html[data-wt-theme] #wt-vip-modal .wt-cmp-table td {
+      border-color: var(--border) !important;
+    }
+    html[data-wt-theme] #wt-vip-modal .wt-cmp-table th {
+      background: var(--card2, var(--input-bg)) !important;
+      color: var(--primary) !important;
+    }
+    html[data-wt-theme] #wt-vip-modal .wt-cmp-table td {
+      color: var(--fg) !important;
+    }
+    html[data-wt-mode="light"] #wt-vip-modal .wt-cmp-table td:last-child {
+      color: #b45309 !important;
+    }
+    html[data-wt-theme] #wt-vip-modal .wt-vm-sec {
+      background: var(--card2, var(--input-bg)) !important;
+      border-color: var(--border-hi) !important;
+      color: var(--primary) !important;
+    }
+    html[data-wt-theme] #wt-vip-modal .wt-vm-sec:hover {
+      background: var(--ai-btn-bg) !important;
+      border-color: var(--primary) !important;
+    }
+    html[data-wt-mode="light"] #wt-vip-modal .wt-vm-msg.ok {
+      color: #065f46 !important;
+    }
+    html[data-wt-mode="light"] #wt-vip-modal .wt-vm-msg.err {
+      color: #991b1b !important;
     }
 
     /* ── AI Chat Drawer Theme Adaptation ── */
