@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Parametric Process Lab Builder (AI Sizing + Concept BOD PDF) — WaterTech Explained</title>
 <link rel="stylesheet" href="sim_responsive.css?v=2" />
+<script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+</script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
@@ -32,6 +40,11 @@
     border-bottom: 1px solid var(--border, #1a3550);
   }
   canvas#sim { width: 100%; height: 100%; display: block; cursor: pointer; }
+  #stage3d {
+    display: none; position: absolute; inset: 0; width: 100%; height: 100%;
+    z-index: 6; background: var(--bg, #050d17);
+  }
+  #stage3d.active { display: block; }
 
   .canvas-top-tools {
     position: absolute; top: 10px; right: 14px; z-index: 13;
@@ -287,27 +300,154 @@
   }
   .json-drawer.open { display: block; }
 
-  /* ── Print-Only One-Page Concept Design Dossier (A4 Landscape) ── */
+  /* ── Print-Only Consultant One-Page Concept BOD Showcase (A4 Landscape) ── */
   #print-bod { display: none; }
-  @page { size: A4 landscape; margin: 7mm 8mm; }
+  @page { size: A4 landscape; margin: 5.5mm 6.5mm; }
   @media print {
-    html, body { background: #fff !important; color: #0f172a !important; height: auto !important; overflow: visible !important; }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    html, body { background: #ffffff !important; color: #0f172a !important; height: auto !important; overflow: visible !important; }
     #wt-sim-topbar, #wt-chat-fab, #wt-chat-drawer, #wrap { display: none !important; }
-    #print-bod { display: block !important; font-family: Inter, "Be Vietnam Pro", Arial, sans-serif; color: #0f172a; font-size: 9.5px; line-height: 1.32; }
-    .pb-sheet { border: 1.5px solid #0f172a; padding: 7px 9px; }
-    .pb-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #0f172a; padding-bottom: 5px; margin-bottom: 6px; gap: 12px; }
-    .pb-head h2 { font-size: 13.5px; font-weight: 900; color: #0f172a; }
-    .pb-meta-box { border: 1px solid #475569; padding: 4px 7px; font-size: 9px; background: #f8fafc; min-width: 245px; }
-    .pb-top-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 8px; margin-bottom: 6px; }
-    .pb-img { width: 100%; max-height: 225px; object-fit: contain; border: 1px solid #cbd5e1; border-radius: 4px; background: #fff; }
-    .pb-bot-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 8px; }
-    .pb-sec-title { font-size: 9.5px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; background: #e2e8f0; color: #0f172a; padding: 2px 6px; border: 1px solid #94a3b8; border-bottom: none; }
-    .pb-tbl { width: 100%; border-collapse: collapse; font-size: 8.8px; margin-bottom: 5px; }
-    .pb-tbl th, .pb-tbl td { border: 1px solid #94a3b8; padding: 3px 5px; text-align: left; }
-    .pb-tbl th { background: #f1f5f9; font-weight: 800; }
-    .pb-ok { color: #047857; font-weight: 800; }
-    .pb-bad { color: #b91c1c; font-weight: 800; }
-    .pb-flags { border: 1px solid #94a3b8; padding: 4px 7px; background: #f8fafc; font-size: 8.5px; columns: 2; column-gap: 14px; }
+    #print-bod {
+      display: block !important;
+      font-family: Inter, "Be Vietnam Pro", Arial, sans-serif;
+      color: #0f172a;
+      font-size: 8.6px;
+      line-height: 1.28;
+      background: #f4f7fb;
+    }
+    .pb-sheet {
+      border: 1.5px solid #0f2744;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #f4f7fb;
+    }
+    .pb-hero-bar {
+      background: linear-gradient(135deg, #0b223d 0%, #103761 60%, #0e5a7a 100%);
+      color: #ffffff;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .pb-eyebrow {
+      font-size: 7.4px;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      margin-bottom: 2px;
+    }
+    .pb-hero-bar h2 { font-size: 13.5px; font-weight: 900; color: #ffffff; margin: 0; line-height: 1.2; }
+    .pb-sub { font-size: 8.2px; color: #bae6fd; margin-top: 2px; }
+    .pb-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(92px, 1fr));
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .pb-kpi {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(186, 230, 253, 0.35);
+      border-radius: 5px;
+      padding: 4px 7px;
+    }
+    .pb-kpi-lbl { font-size: 7px; font-weight: 700; text-transform: uppercase; color: #bae6fd; letter-spacing: 0.04em; }
+    .pb-kpi-val { font-size: 10.5px; font-weight: 900; color: #ffffff; margin-top: 1px; font-family: "JetBrains Mono", Consolas, monospace; }
+    .pb-body { padding: 7px 9px 6px; display: flex; flex-direction: column; gap: 6px; }
+    .pb-dwg-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 7px;
+    }
+    .pb-dwg-card {
+      background: #ffffff;
+      border: 1.3px solid #0f2744;
+      border-radius: 5px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .pb-dwg-bar {
+      background: #0f2744;
+      color: #f8fafc;
+      font-size: 7.8px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .pb-dwg-bar span { color: #7dd3fc; font-weight: 700; }
+    .pb-img {
+      width: 100%;
+      height: 222px;
+      object-fit: contain;
+      background: #ffffff;
+      display: block;
+      padding: 2px;
+    }
+    .pb-proof-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.16fr 1.02fr;
+      gap: 7px;
+      align-items: start;
+    }
+    .pb-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    .pb-sec-title {
+      font-size: 8.2px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: #e0f2fe;
+      color: #0f2744;
+      padding: 3px 7px;
+      border-bottom: 1px solid #bae6fd;
+    }
+    .pb-tbl { width: 100%; border-collapse: collapse; font-size: 7.9px; }
+    .pb-tbl th, .pb-tbl td { border-bottom: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; padding: 2.3px 4.5px; text-align: left; }
+    .pb-tbl th:last-child, .pb-tbl td:last-child { border-right: none; }
+    .pb-tbl tr:last-child td { border-bottom: none; }
+    .pb-tbl th { background: #f8fafc; font-weight: 800; color: #334155; }
+    .pb-mono { font-family: "JetBrains Mono", Consolas, monospace; font-weight: 700; }
+    .pb-pill { display: inline-block; padding: 0.5px 4.5px; border-radius: 3px; font-weight: 800; font-size: 7.3px; }
+    .pb-ok { background: #ecfdf5; color: #047857; border: 1px solid #6ee7b7; }
+    .pb-bad { background: #fef2f2; color: #b91c1c; border: 1px solid #fca5a5; }
+    .pb-chem-bar {
+      padding: 3.5px 6px;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      font-size: 7.6px;
+      color: #334155;
+      line-height: 1.32;
+    }
+    .pb-flags {
+      padding: 4px 7px;
+      background: #fffbeb;
+      border-top: 1px solid #fcd34d;
+      font-size: 7.6px;
+      color: #78350f;
+      line-height: 1.3;
+    }
+    .pb-flags div { margin-bottom: 1.5px; }
+    .pb-flags div:last-child { margin-bottom: 0; }
+    .pb-footer {
+      background: #0b223d;
+      color: #cbd5e1;
+      padding: 4px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 7.5px;
+    }
+    .pb-footer b { color: #7dd3fc; }
   }
 
   @media (max-width: 1120px) {
@@ -330,6 +470,7 @@
   <div id="stageBox">
     <div class="canvas-area">
       <canvas id="sim"></canvas>
+      <div id="stage3d" aria-label="Interactive 3D Cutaway"></div>
       <div class="canvas-top-tools" id="canvasTools">
         <button class="cv-pill-btn active" type="button" data-chart="split">Dual View: HGL + Quality</button>
         <button class="cv-pill-btn" type="button" data-chart="hgl">HGL Only</button>
@@ -337,8 +478,13 @@
         <button class="cv-pill-btn" type="button" data-chart="cad_split">📐 CAD Plan + Section</button>
         <button class="cv-pill-btn" type="button" data-chart="cad_plan">🗺️ CAD Plan</button>
         <button class="cv-pill-btn" type="button" data-chart="cad_section">✂️ Section A–A</button>
+        <button class="cv-pill-btn" type="button" data-chart="cutaway_3d">🧊 3D Cutaway</button>
         <button class="cv-pill-btn" type="button" id="cadRerenderBtn" style="display:none;">🔄 Re-render CAD</button>
         <button class="cv-pill-btn" type="button" id="cadResetCamBtn" style="display:none;">↺ Wide View</button>
+        <button class="cv-pill-btn active" type="button" id="btn3dXray" style="display:none;">🧱 X-Ray Walls</button>
+        <button class="cv-pill-btn" type="button" id="btn3dRoof" style="display:none;">🏠 Lift Roof</button>
+        <button class="cv-pill-btn" type="button" id="btn3dSnap" style="display:none;">📷 Save 3D PNG</button>
+        <button class="cv-pill-btn" type="button" id="btn3dReset" style="display:none;">↺ Reset 3D</button>
       </div>
       <div class="cap-wrap">
         <div class="cap-box" id="capSub">Living PFD + HGL Hydraulic Profile Ready — Click any treatment structure to inspect dimensions, loading &amp; effluent quality.</div>
@@ -478,6 +624,7 @@
 
 <script src="../engine/camera.js?v=2"></script>
 <script src="../engine/blueprint_renderer.js?v=4"></script>
+<script src="../engine/plant_3d_cutaway.js?v=1"></script>
 <script>
 (function () {
   const WORKER_ENDPOINT =
@@ -1246,8 +1393,21 @@
   }
 
   let bpRenderer = null;
+  let stage3dCtrl = null;
+  let stage3dXray = true;
+  let stage3dRoofLifted = false;
   let lastStageSignature = "";
   const isCadMode = () => chartMode.startsWith("cad_");
+  const is3dMode = () => chartMode === "cutaway_3d";
+  const stage3dEl = document.getElementById("stage3d");
+
+  function getThemeContext() {
+    const cs = getComputedStyle(document.documentElement);
+    const bg = (cs.getPropertyValue("--bg") || "").trim() || "#050d17";
+    const mode = document.documentElement.getAttribute("data-theme-mode") || "";
+    const isLight = mode === "light" || /^#(f|e|d)/i.test(bg);
+    return { bg, isLight };
+  }
 
   function hexToRgba(hex, a) {
     const clean = String(hex || "#38bdf8").replace("#", "");
@@ -1526,6 +1686,7 @@
     if (!window.WaterTechEngine || !window.WaterTechEngine.BlueprintRenderer) return;
     const bp = buildDynamicBlueprint(eng, state);
     const sig = state.stages.join(",") + "|" + state.bio_mode + "|" + state.underground;
+    const stageChanged = sig !== lastStageSignature;
     if (!bpRenderer) {
       bpRenderer = new window.WaterTechEngine.BlueprintRenderer(bp, canvas);
       bpRenderer.flowMult = state.peak_factor;
@@ -1535,7 +1696,7 @@
       bpRenderer.flowMult = state.peak_factor;
       bpRenderer._precomputePaths();
       bpRenderer._seedParticles();
-      if (sig !== lastStageSignature) {
+      if (stageChanged) {
         bpRenderer.selectedTankId = null;
         bpRenderer.camera.reset();
         bpRenderer.camera.setCallout(null);
@@ -1545,6 +1706,13 @@
     if (chartMode === "cad_plan") bpRenderer.viewMode = "plan";
     else if (chartMode === "cad_section") bpRenderer.viewMode = "section";
     else bpRenderer.viewMode = "split";
+    if (stage3dCtrl) {
+      stage3dCtrl.updateBlueprint(bp, stageChanged);
+    }
+    const btn3dRoofEl = document.getElementById("btn3dRoof");
+    if (btn3dRoofEl && is3dMode()) {
+      btn3dRoofEl.style.display = state.underground ? "inline-flex" : "none";
+    }
   }
 
   // Deterministic local NL parser fallback so AI Build always extracts rich parameters even offline
@@ -1736,14 +1904,60 @@
 
   const cadResetCamBtn = document.getElementById("cadResetCamBtn");
   const cadRerenderBtn = document.getElementById("cadRerenderBtn");
+  const btn3dXray = document.getElementById("btn3dXray");
+  const btn3dRoof = document.getElementById("btn3dRoof");
+  const btn3dSnap = document.getElementById("btn3dSnap");
+  const btn3dReset = document.getElementById("btn3dReset");
+
+  function syncCanvasToolButtons() {
+    const inCad = isCadMode();
+    const in3d = is3dMode();
+    cadResetCamBtn.style.display = inCad ? "inline-flex" : "none";
+    cadRerenderBtn.style.display = inCad ? "inline-flex" : "none";
+    btn3dXray.style.display = in3d ? "inline-flex" : "none";
+    btn3dRoof.style.display = in3d && state.underground ? "inline-flex" : "none";
+    btn3dSnap.style.display = in3d ? "inline-flex" : "none";
+    btn3dReset.style.display = in3d ? "inline-flex" : "none";
+    stage3dEl.classList.toggle("active", in3d);
+  }
+
+  function ensure3dMounted() {
+    if (!window.WaterTech3D) return;
+    const eng = window.__LAST_ENG__ || computeEngineering();
+    const bp = buildDynamicBlueprint(eng, state);
+    if (!stage3dCtrl) {
+      const th = getThemeContext();
+      stage3dCtrl = window.WaterTech3D.mountInteractive(stage3dEl, bp, {
+        bgHex: th.bg,
+        isLight: th.isLight,
+      });
+      stage3dCtrl.setXray(stage3dXray);
+      stage3dCtrl.setRoofLifted(stage3dRoofLifted);
+    } else {
+      stage3dCtrl.updateBlueprint(bp, false);
+    }
+  }
+
+  window.addEventListener("watertech:themechange", (e) => {
+    if (!stage3dCtrl) return;
+    const th = getThemeContext();
+    const bg = (e && e.detail && e.detail.bg) || th.bg;
+    const isLight = e && e.detail && e.detail.mode ? e.detail.mode === "light" : th.isLight;
+    stage3dCtrl.setTheme(bg, isLight);
+  });
+
   document.getElementById("canvasTools").querySelectorAll(".cv-pill-btn[data-chart]").forEach((b) => {
     b.addEventListener("click", () => {
       document.querySelectorAll("#canvasTools .cv-pill-btn[data-chart]").forEach((x) => x.classList.remove("active"));
       b.classList.add("active");
       chartMode = b.dataset.chart;
-      cadResetCamBtn.style.display = isCadMode() ? "inline-flex" : "none";
-      cadRerenderBtn.style.display = isCadMode() ? "inline-flex" : "none";
-      if (isCadMode()) {
+      syncCanvasToolButtons();
+      if (is3dMode()) {
+        ensure3dMounted();
+        capSub.textContent = isVi()
+          ? "Phối cảnh 3D Cutaway động — Kéo chuột để xoay 360°, cuộn để thu phóng; kích thước bể tự động cập nhật theo thông số."
+          : "Interactive Parametric 3D Cutaway — Drag to orbit 360°, scroll to zoom; tank geometry scales live with flow & stages.";
+      } else if (isCadMode()) {
         if (window.__LAST_ENG__) refreshCadBlueprint(window.__LAST_ENG__);
         if (bpRenderer) {
           bpRenderer.viewMode = chartMode === "cad_plan" ? "plan" : chartMode === "cad_section" ? "section" : "split";
@@ -1756,6 +1970,28 @@
         drawScene();
       }
     });
+  });
+
+  btn3dXray.addEventListener("click", () => {
+    stage3dXray = !stage3dXray;
+    btn3dXray.classList.toggle("active", stage3dXray);
+    if (stage3dCtrl) stage3dCtrl.setXray(stage3dXray);
+  });
+  btn3dRoof.addEventListener("click", () => {
+    stage3dRoofLifted = !stage3dRoofLifted;
+    btn3dRoof.classList.toggle("active", stage3dRoofLifted);
+    if (stage3dCtrl) stage3dCtrl.setRoofLifted(stage3dRoofLifted);
+  });
+  btn3dReset.addEventListener("click", () => {
+    if (stage3dCtrl) stage3dCtrl.resetCamera();
+  });
+  btn3dSnap.addEventListener("click", () => {
+    if (!stage3dCtrl) return;
+    const pngUrl = stage3dCtrl.capturePng();
+    const a = document.createElement("a");
+    a.href = pngUrl;
+    a.download = `watertech_3d_cutaway_${state.flow_m3d}m3d.png`;
+    a.click();
   });
   cadRerenderBtn.addEventListener("click", () => {
     selectedStageId = null;
@@ -1811,108 +2047,197 @@
     jsonDrawer.classList.toggle("open");
   });
 
-  // One-Page Concept Design Dossier PDF (A4 Landscape, synchronous EN/VI)
-  document.getElementById("btnPrintBod").addEventListener("click", () => {
-    const eng = window.__LAST_ENG__ || computeEngineering();
-    const imgUrl = canvas.toDataURL("image/png");
-    const root = document.getElementById("print-bod");
+  // Consultant-Grade One-Page Concept BOD Showcase PDF (A4 Landscape, Light CAD + 3D Cutaway, EN/VI)
+  document.getElementById("btnPrintBod").addEventListener("click", async () => {
+    const btn = document.getElementById("btnPrintBod");
+    const origLabel = btn.textContent;
     const vi = isVi();
-    const L = vi
-      ? {
-          title: `HỒ SƠ THIẾT KẾ CƠ SỞ 1 TRANG (CONCEPT BOD) — ${state.name}`,
-          sub: `Lập tại WaterTech Explained Workbench · Tiêu chuẩn: ${eng.std.label} · ${state.bio_mode} (${state.underground ? "Bể ngầm ACI 350.4R" : "Nổi"})`,
-          qAvg: `Lưu lượng TB Q_avg: ${state.flow_m3d.toLocaleString()} m³/ngày (${eng.QavgH} m³/h)`,
-          qPeak: `Lưu lượng đỉnh Q_peak (${state.peak_factor}×): ${eng.QpeakH} m³/h · T = ${state.temp_c}°C`,
-          secQual: "1. Cân Bằng Chất Lượng & Kiểm Tra Chuẩn Xả",
-          secTanks: "2. Thông Số Bể & Kích Thước Kết Cấu Đề Xuất",
-          secEquip: "3. Thiết Bị Chính (N+1) & Hóa Chất / Điện Năng",
-          secFlags: "4. Kiểm Tra Bẫy Kỹ Thuật & Lưu Ý Vận Hành",
-          param: "Chỉ tiêu", inf: "Đầu vào", eff: "Đầu ra", lim: "Giới hạn", status: "Đánh giá",
-          pass: "ĐẠT", fail: "VƯỢT",
-          uCol: "Hạng mục", dimCol: "Số lượng × D×R×H", vCol: "Vol", hrtCol: "HRT", outCol: "COD / NH₄",
-          eqCol: "Thiết bị", dutyCol: "Thông số kỹ thuật", kwCol: "Công suất",
-          totalVol: "Tổng thể tích", area: "Diện tích (+25%)", air: "Khí thổi / Điện", sludge: "Bùn ép 20% / Hóa chất",
-        }
-      : {
-          title: `ONE-PAGE CONCEPT BASIS OF DESIGN (BOD) — ${state.name}`,
-          sub: `Generated via WaterTech Explained Workbench · Standard: ${eng.std.label} · ${state.bio_mode} (${state.underground ? "Underground Monolith" : "Above Ground"})`,
-          qAvg: `Design Flow Q_avg: ${state.flow_m3d.toLocaleString()} m³/d (${eng.QavgH} m³/h)`,
-          qPeak: `Peak Flow Q_peak (${state.peak_factor}×): ${eng.QpeakH} m³/h · Temp = ${state.temp_c}°C`,
-          secQual: "1. Mass Balance & Effluent Compliance",
-          secTanks: "2. Tank Sizing & Structural Geometry",
-          secEquip: "3. Main Equipment (N+1) & Daily Chemicals",
-          secFlags: "4. Engineering Design-Trap Audit",
-          param: "Parameter", inf: "Influent", eff: "Effluent", lim: "Limit", status: "Status",
-          pass: "PASS", fail: "EXCEEDS",
-          uCol: "Unit Stage", dimCol: "Qty × L×W×H", vCol: "Vol", hrtCol: "HRT", outCol: "COD / NH₄",
-          eqCol: "Equipment (N+1)", dutyCol: "Duty Spec", kwCol: "Power",
-          totalVol: "Total Volume", area: "Footprint (+25%)", air: "Blower / Energy", sludge: "20% Cake / Chemicals",
-        };
+    btn.disabled = true;
+    btn.textContent = vi ? "⏳ Đang dựng CAD 2D + 3D…" : "⏳ Rendering 2D CAD + 3D…";
 
-    root.innerHTML = `
-      <div class="pb-sheet">
-        <div class="pb-head">
-          <div>
-            <h2>${L.title}</h2>
-            <div style="color:#334155;font-size:9px;margin-top:2px;">${L.sub}</div>
+    try {
+      const eng = window.__LAST_ENG__ || computeEngineering();
+      const bp = buildDynamicBlueprint(eng, state);
+      const cadImgUrl = window.WaterTech3D
+        ? window.WaterTech3D.renderLightCadSnapshot(bp, eng, state, { width: 1440, height: 820 })
+        : canvas.toDataURL("image/png");
+      const snap3d = window.WaterTech3D
+        ? await window.WaterTech3D.renderPrintSnapshot(bp, { width: 1280, height: 740, isLight: true })
+        : { dataUrl: canvas.toDataURL("image/png"), engine: "canvas" };
+
+      const root = document.getElementById("print-bod");
+      const now = new Date();
+      const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+      const docCode = `WTE-BOD-${dateStr.replace(/-/g, "")}-${state.flow_m3d}`;
+      const effPh = state.stages.includes("neut") ? 7.0 : Number(state.ph_in.toFixed(1));
+      const phOk = effPh >= 6.0 && effPh <= 9.0;
+      const fogLim = state.standard === "reuse_a" ? 5 : 10;
+      const fogOk = eng.effFog <= fogLim;
+      const colorLim = state.standard === "reuse_a" ? 20 : 50;
+      const colorOk = eng.effColor <= colorLim;
+
+      const L = vi
+        ? {
+            eyebrow: "WATERTECH EXPLAINED · HỒ SƠ THIẾT KẾ CƠ SỞ 1 TRANG (CONCEPT BOD)",
+            sub: `Tiêu chuẩn: ${eng.std.label} · Công nghệ: ${state.bio_mode} (${state.underground ? "Bể ngầm nguyên khối ACI 350.4R" : "Bể đặt nổi"}) · T = ${state.temp_c}°C · Ngày lập: ${dateStr}`,
+            kFlow: "Lưu lượng TB / Đỉnh",
+            kVol: "Tổng Thể Tích Bể",
+            kArea: "Diện Tích (+25%)",
+            kPwr: "Khí Thổi / Điện Năng",
+            dwg1: "BẢN VẼ 01 · MẶT BẰNG & MẶT CẮT A–A (CAD ĐỘNG)",
+            dwg2: "BẢN VẼ 02 · PHỐI CẢNH 3D CUTAWAY (KÍCH THƯỚC THỰC)",
+            secQual: "1. Cân Bằng Chất Lượng & Kiểm Tra Chuẩn Xả",
+            secTanks: "2. Quy Mô Bể & Kích Thước Kết Cấu Đề Xuất",
+            secEquip: "3. Thiết Bị Chính (N+1), Hóa Chất & Bẫy Kỹ Thuật",
+            param: "Chỉ tiêu", inf: "Vào", eff: "Ra", lim: "Chuẩn", status: "KQ",
+            pass: "ĐẠT", fail: "VƯỢT",
+            uCol: "Hạng mục", dimCol: "SL × D×R×H", vCol: "Vol", hrtCol: "HRT", outCol: "COD/NH₄",
+            eqCol: "Thiết bị (N+1)", dutyCol: "Thông số kỹ thuật", kwCol: "CS",
+            chemLbl: "Hóa chất & Bùn/ngày:",
+            auditLbl: "Kiểm tra bẫy kỹ thuật & thẩm tra:",
+            footerLeft: "WaterTech Explained Engineering Workbench · Hồ sơ khái toán cơ sở — Cần thẩm tra thủy lực & kết cấu chi tiết trước thi công.",
+          }
+        : {
+            eyebrow: "WATERTECH EXPLAINED · ONE-PAGE CONCEPT BASIS OF DESIGN (BOD)",
+            sub: `Standard: ${eng.std.label} · Core: ${state.bio_mode} (${state.underground ? "Underground Monolith ACI 350.4R" : "Above Ground"}) · T = ${state.temp_c}°C · Date: ${dateStr}`,
+            kFlow: "Design Q_avg / Q_peak",
+            kVol: "Total Tank Volume",
+            kArea: "Footprint (+25%)",
+            kPwr: "Blower / Energy",
+            dwg1: "DWG 01 · 2D PLAN VIEW & CROSS-SECTION A–A (PARAMETRIC CAD)",
+            dwg2: "DWG 02 · 3D ISOMETRIC CUTAWAY (DYNAMIC GEOMETRY)",
+            secQual: "1. Mass Balance & Effluent Compliance",
+            secTanks: "2. Tank Sizing & Structural Geometry",
+            secEquip: "3. Equipment (N+1), Chemicals & Design-Trap Audit",
+            param: "Param", inf: "In", eff: "Out", lim: "Limit", status: "Eval",
+            pass: "PASS", fail: "FAIL",
+            uCol: "Unit Stage", dimCol: "Qty × L×W×H", vCol: "Vol", hrtCol: "HRT", outCol: "COD/NH₄",
+            eqCol: "Equipment (N+1)", dutyCol: "Duty Spec", kwCol: "Power",
+            chemLbl: "Daily Chemicals & Sludge:",
+            auditLbl: "Engineering Design-Trap Audit:",
+            footerLeft: "WaterTech Explained Engineering Workbench · Preliminary Concept BOD — Verify with detailed hydraulic & structural engineering prior to construction.",
+          };
+
+      const chemParts = [];
+      if (eng.phChemKgD > 0) chemParts.push(`NaOH/H₂SO₄ ${eng.phChemKgD} kg/d`);
+      if (eng.pacKgD > 0) chemParts.push(`PAC ${eng.pacKgD} kg/d`);
+      if (eng.h2o2KgD > 0) chemParts.push(`H₂O₂/O₃ ${eng.h2o2KgD} kg/d`);
+      chemParts.push(`NaHCO₃ ${eng.nahco3KgD} kg/d`, `Polymer ${eng.polymerKgD} kg/d`, `NaOCl ${eng.naoclLDay} L/d`, `Cake 20% ${eng.sludgeCakeM3d} m³/d`);
+
+      root.innerHTML = `
+        <div class="pb-sheet">
+          <div class="pb-hero-bar">
+            <div>
+              <div class="pb-eyebrow">${L.eyebrow}</div>
+              <h2>${state.name}</h2>
+              <div class="pb-sub">${L.sub}</div>
+            </div>
+            <div class="pb-kpi-strip">
+              <div class="pb-kpi">
+                <div class="pb-kpi-lbl">${L.kFlow}</div>
+                <div class="pb-kpi-val">${state.flow_m3d.toLocaleString()} m³/d · ${eng.QpeakH} m³/h</div>
+              </div>
+              <div class="pb-kpi">
+                <div class="pb-kpi-lbl">${L.kVol}</div>
+                <div class="pb-kpi-val">${eng.totalVol.toLocaleString()} m³</div>
+              </div>
+              <div class="pb-kpi">
+                <div class="pb-kpi-lbl">${L.kArea}</div>
+                <div class="pb-kpi-val">${eng.totalArea.toLocaleString()} m²</div>
+              </div>
+              <div class="pb-kpi">
+                <div class="pb-kpi-lbl">${L.kPwr}</div>
+                <div class="pb-kpi-val">${eng.airNm3h.toLocaleString()} Nm³/h · ${eng.kwhPerM3} kWh/m³</div>
+              </div>
+            </div>
           </div>
-          <div class="pb-meta-box">
-            <b>${L.qAvg}</b><br/>
-            ${L.qPeak}<br/>
-            COD ${state.cod_mgl} · BOD₅ ${state.bod_mgl} · TSS ${state.tss_mgl} · NH₄⁺ ${state.nh4_mgl} mg/L
+
+          <div class="pb-body">
+            <div class="pb-dwg-grid">
+              <div class="pb-dwg-card">
+                <div class="pb-dwg-bar">${L.dwg1} <span>SCALE: PARAMETRIC</span></div>
+                <img class="pb-img" id="pbImgCad" src="${cadImgUrl}" alt="2D CAD Plan and Section" />
+              </div>
+              <div class="pb-dwg-card">
+                <div class="pb-dwg-bar">${L.dwg2} <span>${snap3d.engine === "webgl" ? "3D WEBGL" : "3D ISO"}</span></div>
+                <img class="pb-img" id="pbImg3d" src="${snap3d.dataUrl}" alt="3D Cutaway Perspective" />
+              </div>
+            </div>
+
+            <div class="pb-proof-grid">
+              <div class="pb-card">
+                <div class="pb-sec-title">${L.secQual}</div>
+                <table class="pb-tbl">
+                  <thead><tr><th>${L.param}</th><th>${L.inf}</th><th>${L.eff}</th><th>${L.lim}</th><th>${L.status}</th></tr></thead>
+                  <tbody>
+                    <tr><td><b>COD</b></td><td class="pb-mono">${state.cod_mgl}</td><td class="pb-mono">${eng.effCod}</td><td>≤${eng.std.cod}</td><td><span class="pb-pill ${eng.comp.codOk ? "pb-ok" : "pb-bad"}">${eng.comp.codOk ? L.pass : L.fail}</span></td></tr>
+                    <tr><td><b>BOD₅</b></td><td class="pb-mono">${state.bod_mgl}</td><td class="pb-mono">${eng.effBod}</td><td>≤${eng.std.bod}</td><td><span class="pb-pill ${eng.comp.bodOk ? "pb-ok" : "pb-bad"}">${eng.comp.bodOk ? L.pass : L.fail}</span></td></tr>
+                    <tr><td><b>TSS</b></td><td class="pb-mono">${state.tss_mgl}</td><td class="pb-mono">${eng.effTss}</td><td>≤${eng.std.tss}</td><td><span class="pb-pill ${eng.comp.tssOk ? "pb-ok" : "pb-bad"}">${eng.comp.tssOk ? L.pass : L.fail}</span></td></tr>
+                    <tr><td><b>NH₄⁺-N</b></td><td class="pb-mono">${state.nh4_mgl}</td><td class="pb-mono">${eng.effNh4}</td><td>≤${eng.std.nh4}</td><td><span class="pb-pill ${eng.comp.nh4Ok ? "pb-ok" : "pb-bad"}">${eng.comp.nh4Ok ? L.pass : L.fail}</span></td></tr>
+                    <tr><td><b>pH</b></td><td class="pb-mono">${state.ph_in.toFixed(1)}</td><td class="pb-mono">${effPh.toFixed(1)}</td><td>6–9</td><td><span class="pb-pill ${phOk ? "pb-ok" : "pb-bad"}">${phOk ? L.pass : L.fail}</span></td></tr>
+                    <tr><td><b>FOG</b></td><td class="pb-mono">${state.fog_mgl}</td><td class="pb-mono">${eng.effFog}</td><td>≤${fogLim}</td><td><span class="pb-pill ${fogOk ? "pb-ok" : "pb-bad"}">${fogOk ? L.pass : L.fail}</span></td></tr>
+                    <tr><td><b>Color</b></td><td class="pb-mono">${state.color_ptco}</td><td class="pb-mono">${eng.effColor}</td><td>≤${colorLim}</td><td><span class="pb-pill ${colorOk ? "pb-ok" : "pb-bad"}">${colorOk ? L.pass : L.fail}</span></td></tr>
+                    <tr><td><b>Alk</b></td><td class="pb-mono">${state.alk_mgl}</td><td class="pb-mono">${eng.alkResidual}</td><td>≥50</td><td><span class="pb-pill ${eng.alkResidual >= 50 ? "pb-ok" : "pb-bad"}">${eng.alkResidual >= 50 ? L.pass : L.fail}</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="pb-card">
+                <div class="pb-sec-title">${L.secTanks}</div>
+                <table class="pb-tbl">
+                  <thead><tr><th>${L.uCol}</th><th>${L.dimCol}</th><th>${L.vCol}</th><th>${L.hrtCol}</th><th>${L.outCol}</th></tr></thead>
+                  <tbody>
+                    ${eng.unitMetrics
+                      .map((u) => `<tr><td><b>${u.code}</b> ${u.short}</td><td class="pb-mono">${u.dims.dimStr}</td><td class="pb-mono">${u.vol}</td><td>${u.hrt}h</td><td class="pb-mono">${u.effCod}/${u.effNh4}</td></tr>`)
+                      .join("")}
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="pb-card">
+                <div class="pb-sec-title">${L.secEquip}</div>
+                <table class="pb-tbl">
+                  <thead><tr><th>${L.eqCol}</th><th>${L.dutyCol}</th><th>${L.kwCol}</th></tr></thead>
+                  <tbody>
+                    ${eng.equipment.slice(0, 6).map((e) => `<tr><td><b>${e.tag}</b> ${e.name}</td><td>${e.spec}</td><td class="pb-mono">${e.power}</td></tr>`).join("")}
+                  </tbody>
+                </table>
+                <div class="pb-chem-bar"><b>${L.chemLbl}</b> ${chemParts.join(" · ")}</div>
+                <div class="pb-flags">
+                  <b>${L.auditLbl}</b>
+                  ${eng.flags.slice(0, 4).map((f) => `<div>• ${f.text}</div>`).join("")}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pb-footer">
+            <span>${L.footerLeft}</span>
+            <span><b>${docCode}</b> · ${eng.std.label}</span>
           </div>
         </div>
+      `;
 
-        <div class="pb-top-grid">
-          <div><img class="pb-img" src="${imgUrl}" alt="Process Flowsheet & HGL" /></div>
-          <div>
-            <div class="pb-sec-title">${L.secQual}</div>
-            <table class="pb-tbl">
-              <thead><tr><th>${L.param}</th><th>${L.inf}</th><th>${L.eff}</th><th>${L.lim}</th><th>${L.status}</th></tr></thead>
-              <tbody>
-                <tr><td><b>COD</b></td><td>${state.cod_mgl}</td><td>${eng.effCod}</td><td>≤ ${eng.std.cod}</td><td class="${eng.comp.codOk ? "pb-ok" : "pb-bad"}">${eng.comp.codOk ? L.pass : L.fail}</td></tr>
-                <tr><td><b>BOD₅</b></td><td>${state.bod_mgl}</td><td>${eng.effBod}</td><td>≤ ${eng.std.bod}</td><td class="${eng.comp.bodOk ? "pb-ok" : "pb-bad"}">${eng.comp.bodOk ? L.pass : L.fail}</td></tr>
-                <tr><td><b>TSS</b></td><td>${state.tss_mgl}</td><td>${eng.effTss}</td><td>≤ ${eng.std.tss}</td><td class="${eng.comp.tssOk ? "pb-ok" : "pb-bad"}">${eng.comp.tssOk ? L.pass : L.fail}</td></tr>
-                <tr><td><b>NH₄⁺-N</b></td><td>${state.nh4_mgl}</td><td>${eng.effNh4}</td><td>≤ ${eng.std.nh4}</td><td class="${eng.comp.nh4Ok ? "pb-ok" : "pb-bad"}">${eng.comp.nh4Ok ? L.pass : L.fail}</td></tr>
-                <tr><td><b>Alkalinity</b></td><td>${state.alk_mgl}</td><td>${eng.alkResidual}</td><td>≥ 50 CaCO₃</td><td class="${eng.alkResidual >= 50 ? "pb-ok" : "pb-bad"}">${eng.alkResidual >= 50 ? L.pass : L.fail}</td></tr>
-              </tbody>
-            </table>
-            <table class="pb-tbl">
-              <tr><th>${L.totalVol}</th><td><b>${eng.totalVol.toLocaleString()} m³</b></td><th>${L.area}</th><td><b>${eng.totalArea.toLocaleString()} m²</b></td></tr>
-              <tr><th>${L.air}</th><td>${eng.airNm3h.toLocaleString()} Nm³/h · ${eng.kwhPerM3} kWh/m³</td><th>${L.sludge}</th><td>${eng.sludgeCakeM3d} m³/d · Alk ${eng.nahco3KgD} kg/d</td></tr>
-            </table>
-          </div>
-        </div>
-
-        <div class="pb-bot-grid">
-          <div>
-            <div class="pb-sec-title">${L.secTanks}</div>
-            <table class="pb-tbl">
-              <thead><tr><th>${L.uCol}</th><th>${L.dimCol}</th><th>${L.vCol}</th><th>${L.hrtCol}</th><th>${L.outCol}</th></tr></thead>
-              <tbody>
-                ${eng.unitMetrics
-                  .map((u) => `<tr><td><b>${u.code} ${u.label}</b></td><td>${u.dims.dimStr}</td><td>${u.vol} m³</td><td>${u.hrt}h</td><td>${u.effCod}/${u.effNh4}</td></tr>`)
-                  .join("")}
-              </tbody>
-            </table>
-          </div>
-          <div>
-            <div class="pb-sec-title">${L.secEquip}</div>
-            <table class="pb-tbl">
-              <thead><tr><th>${L.eqCol}</th><th>${L.dutyCol}</th><th>${L.kwCol}</th></tr></thead>
-              <tbody>
-                ${eng.equipment.map((e) => `<tr><td><b>${e.tag}</b> ${e.name}</td><td>${e.spec}</td><td>${e.power}</td></tr>`).join("")}
-                <tr><td><b>CHEM</b></td><td colspan="2">NaHCO₃ ${eng.nahco3KgD} kg/d · Polymer ${eng.polymerKgD} kg/d · NaOCl ${eng.naoclLDay} L/d</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="pb-sec-title">${L.secFlags}</div>
-        <div class="pb-flags">${eng.flags.map((f) => `<div>• ${f.text}</div>`).join("")}</div>
-      </div>
-    `;
-    requestAnimationFrame(() => window.print());
+      // Ensure both raster images finish decoding before launching browser print dialog
+      const imgs = Array.from(root.querySelectorAll("img"));
+      await Promise.all(
+        imgs.map((img) =>
+          img.decode
+            ? img.decode().catch(() => {})
+            : new Promise((res) => {
+                if (img.complete) res();
+                else {
+                  img.onload = res;
+                  img.onerror = res;
+                }
+              })
+        )
+      );
+      requestAnimationFrame(() => window.print());
+    } finally {
+      btn.disabled = false;
+      btn.textContent = origLabel;
+    }
   });
 
   // Canvas interaction: hover & click unit tank (in both PFD & Living CAD modes)
@@ -2352,6 +2677,7 @@
   }
 
   function step(dt) {
+    if (is3dMode()) return;
     if (isCadMode() && bpRenderer) {
       bpRenderer.step(dt);
       bpRenderer.draw();
@@ -2383,7 +2709,7 @@
   }
 })();
 </script>
-<script defer src="../assets/i18n.js?v=14"></script>
+<script defer src="../assets/i18n.js?v=15"></script>
 <script defer src="../assets/watertech_chat.js?v=8"></script>
 </body>
 </html>
