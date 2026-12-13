@@ -357,7 +357,7 @@
     .pb-body { padding: 7px 9px 6px; display: flex; flex-direction: column; gap: 6px; }
     .pb-dwg-grid {
       display: grid;
-      grid-template-columns: 1.18fr 0.82fr;
+      grid-template-columns: 1.24fr 0.76fr;
       gap: 7px;
     }
     .pb-dwg-card {
@@ -383,7 +383,7 @@
     .pb-dwg-bar span { color: #7dd3fc; font-weight: 700; }
     .pb-img {
       width: 100%;
-      height: 222px;
+      height: 264px;
       object-fit: contain;
       background: #ffffff;
       display: block;
@@ -624,7 +624,7 @@
 
 <script src="../engine/camera.js?v=2"></script>
 <script src="../engine/blueprint_renderer.js?v=4"></script>
-<script src="../engine/plant_3d_cutaway.js?v=1"></script>
+<script src="../engine/plant_3d_cutaway.js?v=2"></script>
 <script>
 (function () {
   const WORKER_ENDPOINT =
@@ -2059,10 +2059,10 @@
       const eng = window.__LAST_ENG__ || computeEngineering();
       const bp = buildDynamicBlueprint(eng, state);
       const cadImgUrl = window.WaterTech3D
-        ? window.WaterTech3D.renderLightCadSnapshot(bp, eng, state, { width: 1440, height: 820 })
+        ? window.WaterTech3D.renderLightCadSnapshot(bp, eng, state, { width: 1560, height: 680 })
         : canvas.toDataURL("image/png");
       const snap3d = window.WaterTech3D
-        ? await window.WaterTech3D.renderPrintSnapshot(bp, { width: 1280, height: 740, isLight: true })
+        ? await window.WaterTech3D.renderPrintSnapshot(bp, { width: 1200, height: 760, isLight: true })
         : { dataUrl: canvas.toDataURL("image/png"), engine: "canvas" };
 
       const root = document.getElementById("print-bod");
@@ -2091,6 +2091,7 @@
             secEquip: "3. Thiết Bị Chính (N+1), Hóa Chất & Bẫy Kỹ Thuật",
             param: "Chỉ tiêu", inf: "Vào", eff: "Ra", lim: "Chuẩn", status: "KQ",
             pass: "ĐẠT", fail: "VƯỢT",
+            lblFog: "Dầu mỡ (FOG)", lblColor: "Độ màu", lblAlk: "Độ kiềm",
             uCol: "Hạng mục", dimCol: "SL × D×R×H", vCol: "Vol", hrtCol: "HRT", outCol: "COD/NH₄",
             eqCol: "Thiết bị (N+1)", dutyCol: "Thông số kỹ thuật", kwCol: "CS",
             chemLbl: "Hóa chất & Bùn/ngày:",
@@ -2111,6 +2112,7 @@
             secEquip: "3. Equipment (N+1), Chemicals & Design-Trap Audit",
             param: "Param", inf: "In", eff: "Out", lim: "Limit", status: "Eval",
             pass: "PASS", fail: "FAIL",
+            lblFog: "FOG", lblColor: "Color", lblAlk: "Alkalinity",
             uCol: "Unit Stage", dimCol: "Qty × L×W×H", vCol: "Vol", hrtCol: "HRT", outCol: "COD/NH₄",
             eqCol: "Equipment (N+1)", dutyCol: "Duty Spec", kwCol: "Power",
             chemLbl: "Daily Chemicals & Sludge:",
@@ -2175,9 +2177,9 @@
                     <tr><td><b>TSS</b></td><td class="pb-mono">${state.tss_mgl}</td><td class="pb-mono">${eng.effTss}</td><td>≤${eng.std.tss}</td><td><span class="pb-pill ${eng.comp.tssOk ? "pb-ok" : "pb-bad"}">${eng.comp.tssOk ? L.pass : L.fail}</span></td></tr>
                     <tr><td><b>NH₄⁺-N</b></td><td class="pb-mono">${state.nh4_mgl}</td><td class="pb-mono">${eng.effNh4}</td><td>≤${eng.std.nh4}</td><td><span class="pb-pill ${eng.comp.nh4Ok ? "pb-ok" : "pb-bad"}">${eng.comp.nh4Ok ? L.pass : L.fail}</span></td></tr>
                     <tr><td><b>pH</b></td><td class="pb-mono">${state.ph_in.toFixed(1)}</td><td class="pb-mono">${effPh.toFixed(1)}</td><td>6–9</td><td><span class="pb-pill ${phOk ? "pb-ok" : "pb-bad"}">${phOk ? L.pass : L.fail}</span></td></tr>
-                    <tr><td><b>FOG</b></td><td class="pb-mono">${state.fog_mgl}</td><td class="pb-mono">${eng.effFog}</td><td>≤${fogLim}</td><td><span class="pb-pill ${fogOk ? "pb-ok" : "pb-bad"}">${fogOk ? L.pass : L.fail}</span></td></tr>
-                    <tr><td><b>Color</b></td><td class="pb-mono">${state.color_ptco}</td><td class="pb-mono">${eng.effColor}</td><td>≤${colorLim}</td><td><span class="pb-pill ${colorOk ? "pb-ok" : "pb-bad"}">${colorOk ? L.pass : L.fail}</span></td></tr>
-                    <tr><td><b>Alk</b></td><td class="pb-mono">${state.alk_mgl}</td><td class="pb-mono">${eng.alkResidual}</td><td>≥50</td><td><span class="pb-pill ${eng.alkResidual >= 50 ? "pb-ok" : "pb-bad"}">${eng.alkResidual >= 50 ? L.pass : L.fail}</span></td></tr>
+                    <tr><td><b>${L.lblFog}</b></td><td class="pb-mono">${state.fog_mgl}</td><td class="pb-mono">${eng.effFog}</td><td>≤${fogLim}</td><td><span class="pb-pill ${fogOk ? "pb-ok" : "pb-bad"}">${fogOk ? L.pass : L.fail}</span></td></tr>
+                    <tr><td><b>${L.lblColor}</b></td><td class="pb-mono">${state.color_ptco}</td><td class="pb-mono">${eng.effColor}</td><td>≤${colorLim}</td><td><span class="pb-pill ${colorOk ? "pb-ok" : "pb-bad"}">${colorOk ? L.pass : L.fail}</span></td></tr>
+                    <tr><td><b>${L.lblAlk}</b></td><td class="pb-mono">${state.alk_mgl}</td><td class="pb-mono">${eng.alkResidual}</td><td>≥50</td><td><span class="pb-pill ${eng.alkResidual >= 50 ? "pb-ok" : "pb-bad"}">${eng.alkResidual >= 50 ? L.pass : L.fail}</span></td></tr>
                   </tbody>
                 </table>
               </div>
