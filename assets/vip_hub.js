@@ -22,6 +22,8 @@
   const REF_STORAGE = "wt_ref";
   const LEAD_EMAIL_STORAGE = "wt_waitlist_email";
   const LEAD_INTEREST_STORAGE = "wt_waitlist_interest";
+  const VN_ORDER_STORAGE = "wt_vn_pending_order";
+  const VN_PRICE_VND = 249000;
 
   function getDeviceId() {
     let id = (localStorage.getItem(DEVICE_STORAGE) || "").trim();
@@ -167,7 +169,7 @@
         ["custom_builder", "Parametric Process Builder (Nhập Q, COD → Sơ đồ + PDF · Đã mở)"],
         ["deep_rag", "AI Tutor Chuyên Sâu (200 câu/ngày + 105+ thẻ QCVN/EPA · Đã mở)"],
         ["vn_toolkit", "Bộ Bảng Tính & Checklist Thẩm Tra QCVN/TCVN (Bình chọn ra mắt sớm)"],
-        ["study_pack", "Study Pack Ôn Thi Công Thức ($12 Trọn Đời · Đã mở)"],
+        ["study_pack", "Study Pack Ôn Thi Công Thức (249.000đ / $12 Trọn Đời · Đã mở)"],
       ],
       langPrefLabel: "Phiên bản ưu tiên",
       leadSubmit: "Mở Bản Đồ PDF & Đăng Ký Danh Sách VIP →",
@@ -178,7 +180,7 @@
       invalidEmail: "Vui lòng nhập đúng địa chỉ Email.",
       vipHeadline: "Một Trang Duy Nhất — Đủ Công Cụ Từ Học Tập Tới Thiết Kế.",
       vipFreeCol: "Bản Miễn Phí (Mãi mãi Free)",
-      vipProCol: "Member VIP / Pro ($12 Trọn Đời)",
+      vipProCol: "Member VIP / Pro (249k / $12 Trọn Đời)",
       vipRows: [
         ["20 Phòng Lab 60fps", "Đầy đủ 20 Lab (5 ngôn ngữ)", "Toàn bộ + truy cập sớm Lab EP #14+"],
         ["Trợ Lý AI Kỹ Thuật", "15 câu/ngày · 43 thẻ cơ bản", "200 câu/ngày · Deep RAG (105+ thẻ QCVN/EPA)"],
@@ -186,7 +188,8 @@
         ["Tài Liệu & Bảng Tính", "Bản đồ 1 trang (Miễn phí)", "Ưu tiên tải Checklist & Tài liệu mới"],
       ],
       vipJoinBtn: "Nhận Bản Đồ Công Thức Free →",
-      vipBuyBtn: "Sở Hữu Study Pack / VIP Pass ($12) →",
+      vipBuyVnBtn: "🇻🇳 Mua Ngay qua VietQR (249.000đ · Tự Động Mở VIP) →",
+      vipBuyBtn: "🌍 Hoặc Thanh Toán Thẻ Visa / PayPal ($12 · Gumroad) →",
       vipHaveKeyBtn: "Đã có mã VIP Key?",
       keyLabel: "Nhập mã WaterTech VIP / License Key của bạn",
       keyPlaceholder: "Ví dụ: WTPRO-XXXX-XXXX",
@@ -666,6 +669,60 @@
       text-decoration: none;
       font-family: inherit;
     }
+    .wt-vn-card {
+      background: #0a1829;
+      border: 1px solid #2b547c;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 8px;
+    }
+    .wt-vn-grid {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+      margin-top: 10px;
+    }
+    .wt-vn-qr {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+    }
+    .wt-vn-qr img {
+      display: block;
+      width: 100%;
+      max-width: 204px;
+      height: auto;
+      margin: 0 auto;
+    }
+    .wt-vn-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px dashed rgba(43, 84, 124, 0.5);
+      font-size: 12.5px;
+    }
+    .wt-vn-row:last-child { border-bottom: none; }
+    .wt-vn-lbl { color: #8fb1cc; }
+    .wt-vn-val { color: #f8fafc; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    .wt-copy-btn {
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #7dd3fc;
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    @media (max-width: 580px) {
+      .wt-vn-grid { grid-template-columns: 1fr; }
+      .wt-vn-qr img { max-width: 190px; }
+    }
   `;
 
   function init() {
@@ -690,6 +747,122 @@
 
     const modal = backdrop.querySelector("#wt-vip-modal");
     let activeTab = "lead";
+    let vnCheckoutMode = false;
+    let vnPaidResult = null;
+    let vnPollTimer = null;
+    let vnBusy = false;
+    let vnErrorMsg = "";
+
+    function escHtml(val) {
+      return String(val || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getSavedVnOrder() {
+      try {
+        const raw = localStorage.getItem(VN_ORDER_STORAGE);
+        if (!raw) return null;
+        const obj = JSON.parse(raw);
+        if (!obj || !obj.order_code || !obj.order_token) return null;
+        if (obj.expired_at && Date.now() / 1000 > obj.expired_at) {
+          localStorage.removeItem(VN_ORDER_STORAGE);
+          return null;
+        }
+        return obj;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function saveVnOrder(obj) {
+      try {
+        if (obj) localStorage.setItem(VN_ORDER_STORAGE, JSON.stringify(obj));
+        else localStorage.removeItem(VN_ORDER_STORAGE);
+      } catch (_) {}
+    }
+
+    function stopVnPoll() {
+      if (vnPollTimer) {
+        clearInterval(vnPollTimer);
+        vnPollTimer = null;
+      }
+    }
+
+    function activateProKeyLocally(rawKey, plan) {
+      localStorage.setItem(KEY_STORAGE, rawKey);
+      if (plan) localStorage.setItem(PLAN_STORAGE, String(plan));
+      trackEvent("vip-key-activate");
+      syncTopBtn();
+      renderStrip();
+      window.dispatchEvent(new CustomEvent("watertech:vipchange", { detail: { active: true } }));
+    }
+
+    async function pollVnOrderStatus(silent) {
+      const ord = getSavedVnOrder();
+      if (!ord || vnPaidResult) {
+        stopVnPoll();
+        return;
+      }
+      if (!silent) {
+        vnErrorMsg = "";
+      }
+      try {
+        const r = await fetch(ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "vn_check_order",
+            order_code: ord.order_code,
+            order_token: ord.order_token,
+          }),
+        });
+        const d = await r.json().catch(() => ({}));
+        if (d && d.ok && d.paid && d.pro_key) {
+          stopVnPoll();
+          saveVnOrder(null);
+          vnPaidResult = { pro_key: d.pro_key, email: d.email || ord.email || "" };
+          activateProKeyLocally(d.pro_key, "hmac_vip");
+          trackEvent("vip-vn-paid");
+          if (backdrop.classList.contains("open")) renderModal();
+          return;
+        }
+        if (d && (d.status === "CANCELLED" || d.status === "EXPIRED")) {
+          stopVnPoll();
+          saveVnOrder(null);
+          vnErrorMsg =
+            d.status === "EXPIRED"
+              ? "Mã QR đã hết hạn (30 phút). Vui lòng bấm tạo mã mới."
+              : "Đơn thanh toán đã bị hủy. Bạn có thể tạo mã QR mới bên dưới.";
+          if (backdrop.classList.contains("open")) renderModal();
+          return;
+        }
+        if (!silent && !d?.paid) {
+          vnErrorMsg = "Hệ thống chưa ghi nhận tiền vào (nếu bạn vừa chuyển xong, đợi thêm ~3–5 giây rồi bấm lại).";
+          if (backdrop.classList.contains("open")) renderModal();
+        }
+      } catch (_) {
+        if (!silent) {
+          vnErrorMsg = "Không kiểm tra được trạng thái lúc này. Thử lại sau vài giây.";
+          if (backdrop.classList.contains("open")) renderModal();
+        }
+      }
+    }
+
+    function startVnPoll() {
+      stopVnPoll();
+      const ord = getSavedVnOrder();
+      if (!ord || vnPaidResult) return;
+      vnPollTimer = setInterval(() => {
+        if (!backdrop.classList.contains("open")) {
+          stopVnPoll();
+          return;
+        }
+        pollVnOrderStatus(true);
+      }, 3500);
+    }
 
     function syncTopBtn() {
       const btn = document.getElementById("topbar-vip-btn");
@@ -753,6 +926,100 @@
       const savedInt = localStorage.getItem(LEAD_INTEREST_STORAGE) || s.interests[0][0];
       const savedKey = getProKey();
       const langNow = getLang();
+      const vnOrder = getSavedVnOrder();
+
+      function renderVnCheckoutHtml() {
+        if (vnPaidResult) {
+          return `
+            <div class="wt-vn-card" style="border-color:#10b981;background:rgba(6,78,59,0.28);">
+              <div style="font-size:15px;font-weight:800;color:#6ee7b7;">🎉 Thanh Toán Thành Công · VIP Đã Kích Hoạt!</div>
+              <p style="font-size:12.5px;color:#d1fae5;margin-top:6px;">
+                Tài khoản VIP Trọn Đời đã được tự động bật trên trình duyệt này (200 câu AI/ngày + 105+ thẻ QCVN/EPA + 50 lượt Process Builder/ngày). Hãy lưu lại mã bên dưới nếu bạn muốn dùng thêm trên thiết bị khác (tối đa 3 thiết bị):
+              </p>
+              <div class="wt-vn-row" style="margin-top:8px;">
+                <span class="wt-vn-lbl">Mã VIP Key của bạn</span>
+                <span class="wt-vn-val">
+                  <code style="color:#fde68a;font-size:13px;">${escHtml(vnPaidResult.pro_key)}</code>
+                  <button type="button" class="wt-copy-btn" data-copy="${escHtml(vnPaidResult.pro_key)}">Sao chép</button>
+                </span>
+              </div>
+              <div class="wt-vm-actions">
+                <button class="wt-vm-primary" id="wt-vn-open-builder" type="button" style="margin-top:0;flex:1;">⚡ Mở Process Builder →</button>
+                <button class="wt-vm-sec" id="wt-vn-back" type="button">Quay lại</button>
+              </div>
+            </div>
+          `;
+        }
+        if (vnOrder) {
+          const amtText = Number(vnOrder.amount_vnd || VN_PRICE_VND).toLocaleString("vi-VN") + "đ";
+          const qrQuick = vnOrder.qr_code
+            ? `https://quickchart.io/qr?size=240&margin=1&ecLevel=M&text=${encodeURIComponent(vnOrder.qr_code)}`
+            : "";
+          const qrVietQr =
+            vnOrder.bin && vnOrder.account_number
+              ? `https://img.vietqr.io/image/${encodeURIComponent(vnOrder.bin)}-${encodeURIComponent(vnOrder.account_number)}-compact2.png?amount=${encodeURIComponent(vnOrder.amount_vnd || VN_PRICE_VND)}&addInfo=${encodeURIComponent(vnOrder.description || "")}&accountName=${encodeURIComponent(vnOrder.account_name || "")}`
+              : "";
+          const imgSrc = qrQuick || qrVietQr;
+          return `
+            <div class="wt-vn-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <strong style="color:#fde68a;font-size:14px;">Quét Mã VietQR PayOS · ${amtText}</strong>
+                <button type="button" class="wt-copy-btn" id="wt-vn-back">← Đổi phương thức</button>
+              </div>
+              <div class="wt-vn-grid">
+                <div class="wt-vn-qr">
+                  ${
+                    imgSrc
+                      ? `<img src="${imgSrc}" ${qrQuick && qrVietQr ? `onerror="this.onerror=null;this.src='${qrVietQr}'"` : ""} alt="VietQR PayOS" />`
+                      : `<div style="padding:20px;color:#0f172a;font-size:12px;">Bấm nút Mở Cổng PayOS bên dưới để quét QR</div>`
+                  }
+                  <div style="font-size:11px;color:#334155;font-weight:700;margin-top:4px;">Hỗ trợ mọi app Ngân hàng &amp; MoMo</div>
+                </div>
+                <div>
+                  ${vnOrder.account_number ? `<div class="wt-vn-row"><span class="wt-vn-lbl">Số tài khoản (PayOS)</span><span class="wt-vn-val"><code>${escHtml(vnOrder.account_number)}</code><button type="button" class="wt-copy-btn" data-copy="${escHtml(vnOrder.account_number)}">Copy</button></span></div>` : ""}
+                  ${vnOrder.account_name ? `<div class="wt-vn-row"><span class="wt-vn-lbl">Chủ tài khoản</span><span class="wt-vn-val">${escHtml(vnOrder.account_name)}</span></div>` : ""}
+                  <div class="wt-vn-row"><span class="wt-vn-lbl">Số tiền</span><span class="wt-vn-val" style="color:#34d399;">${amtText}</span></div>
+                  <div class="wt-vn-row"><span class="wt-vn-lbl">Nội dung CK</span><span class="wt-vn-val"><code style="color:#fbbf24;">${escHtml(vnOrder.description)}</code><button type="button" class="wt-copy-btn" data-copy="${escHtml(vnOrder.description)}">Copy</button></span></div>
+                </div>
+              </div>
+              <div class="wt-vm-msg ok" style="margin-top:10px;">
+                ⏳ Đang tự động chờ xác nhận từ PayOS (hệ thống tự mở VIP ngay sau 3–5 giây kể từ lúc chuyển khoản xong).
+              </div>
+              ${vnErrorMsg ? `<div class="wt-vm-msg err">${escHtml(vnErrorMsg)}</div>` : ""}
+              <div class="wt-vm-actions">
+                ${
+                  vnOrder.checkout_url
+                    ? `<a class="wt-vm-primary gold" href="${escHtml(vnOrder.checkout_url)}" target="_blank" rel="noopener" style="flex:1;margin-top:0;text-align:center;text-decoration:none;">🔗 Mở Trang PayOS ↗</a>`
+                    : ""
+                }
+                <button class="wt-vm-sec" id="wt-vn-check-now" type="button">🔄 Kiểm tra ngay</button>
+                <button class="wt-vm-sec" id="wt-vn-reset" type="button">Tạo đơn mới</button>
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="wt-vn-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <strong style="color:#fde68a;font-size:14.5px;">🇻🇳 Thanh Toán VietQR Ngân Hàng VN (249.000đ Trọn Đời)</strong>
+              <button type="button" class="wt-copy-btn" id="wt-vn-back">← Quay lại</button>
+            </div>
+            <p style="font-size:12.5px;color:#9dc2de;margin-top:6px;">
+              Chuyển khoản qua QR Ngân hàng / MoMo qua cổng <b>PayOS</b>. Hệ thống tự động cấp VIP Key &amp; kích hoạt trong <b>3–5 giây</b> (không cần thẻ Visa).
+            </p>
+            <form id="wt-vn-order-form">
+              <div class="wt-vm-field">
+                <label for="wt-vn-email">Email nhận thông tin đơn &amp; VIP Key dự phòng</label>
+                <input id="wt-vn-email" type="email" required placeholder="ky.su@example.com" value="${escHtml(savedEmail)}" />
+              </div>
+              <button class="wt-vm-primary gold" id="wt-vn-create-btn" type="submit" ${vnBusy ? "disabled" : ""}>
+                ${vnBusy ? "Đang tạo mã QR PayOS..." : "Tạo Mã QR Thanh Toán (249.000đ) →"}
+              </button>
+            </form>
+            ${vnErrorMsg ? `<div class="wt-vm-msg err">${escHtml(vnErrorMsg)}</div>` : ""}
+          </div>
+        `;
+      }
 
       modal.innerHTML = `
         <div class="wt-vm-head">
@@ -802,6 +1069,10 @@
           </section>
 
           <section class="wt-vm-panel ${activeTab === "vip" ? "active" : ""}" data-panel="vip">
+            ${
+              vnCheckoutMode
+                ? renderVnCheckoutHtml()
+                : `
             <strong>${s.vipHeadline}</strong>
             <table class="wt-cmp-table">
               <thead>
@@ -813,14 +1084,21 @@
             </table>
             <div class="wt-vm-actions">
               ${
+                langNow === "vi"
+                  ? `<button class="wt-vm-primary gold" id="wt-vip-buy-vn-btn" type="button" style="margin-top:0;">${s.vipBuyVnBtn}</button>`
+                  : ""
+              }
+              ${
                 GUMROAD_URL
-                  ? `<a class="wt-vm-primary gold" id="wt-vip-buy-btn" href="${GUMROAD_URL}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;">${s.vipBuyBtn}</a>`
+                  ? `<a class="${langNow === "vi" ? "wt-vm-sec" : "wt-vm-primary gold"}" id="wt-vip-buy-btn" href="${GUMROAD_URL}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;${langNow === "vi" ? "flex:1 1 100%;" : ""}">${s.vipBuyBtn}</a>`
                   : ""
               }
               <button class="wt-vm-sec" id="wt-vip-join-btn" type="button">${s.vipJoinBtn}</button>
               <button class="wt-vm-sec" id="wt-vip-open-builder" type="button">⚡ Process Builder →</button>
               <button class="wt-vm-sec" id="wt-vip-goto-key" type="button">${s.vipHaveKeyBtn}</button>
             </div>
+            `
+            }
           </section>
 
           <section class="wt-vm-panel ${activeTab === "key" ? "active" : ""}" data-panel="key">
@@ -900,22 +1178,124 @@
         statusEl.innerHTML = `<div>${s.leadSuccess}</div>${renderMapLinksHtml(s, langNow)}`;
       });
 
+      const buyVnBtn = modal.querySelector("#wt-vip-buy-vn-btn");
+      if (buyVnBtn) {
+        buyVnBtn.addEventListener("click", () => {
+          trackEvent("vip-vn-open");
+          vnCheckoutMode = true;
+          vnErrorMsg = "";
+          renderModal();
+          startVnPoll();
+        });
+      }
+      const vnBackBtn = modal.querySelector("#wt-vn-back");
+      if (vnBackBtn) {
+        vnBackBtn.addEventListener("click", () => {
+          stopVnPoll();
+          vnCheckoutMode = false;
+          vnPaidResult = null;
+          vnErrorMsg = "";
+          renderModal();
+        });
+      }
+      const vnOrderForm = modal.querySelector("#wt-vn-order-form");
+      if (vnOrderForm) {
+        vnOrderForm.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const email = (modal.querySelector("#wt-vn-email").value || "").trim();
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            vnErrorMsg = s.invalidEmail;
+            renderModal();
+            return;
+          }
+          localStorage.setItem(LEAD_EMAIL_STORAGE, email);
+          vnBusy = true;
+          vnErrorMsg = "";
+          renderModal();
+          try {
+            const r = await fetch(ENDPOINT, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                action: "vn_create_order",
+                email,
+                ref: getRef(),
+                lang: langNow,
+              }),
+            });
+            const d = await r.json().catch(() => ({}));
+            if (d && d.ok && d.order_code) {
+              saveVnOrder({ ...d, email });
+              trackEvent("vip-vn-qr-created");
+            } else if (d && d.not_configured) {
+              vnErrorMsg = "Cổng VietQR PayOS đang hoàn tất cấu hình — bạn có thể thanh toán tạm bằng nút Gumroad ($12) hoặc quay lại sau ít phút.";
+            } else {
+              vnErrorMsg = d?.error || "Không thể khởi tạo mã QR lúc này. Vui lòng thử lại.";
+            }
+          } catch (_) {
+            vnErrorMsg = "Mất kết nối tới máy chủ tạo đơn. Vui lòng thử lại.";
+          }
+          vnBusy = false;
+          renderModal();
+          if (getSavedVnOrder()) startVnPoll();
+        });
+      }
+      const vnCheckBtn = modal.querySelector("#wt-vn-check-now");
+      if (vnCheckBtn) {
+        vnCheckBtn.addEventListener("click", () => {
+          vnCheckBtn.disabled = true;
+          vnCheckBtn.textContent = "Đang kiểm tra...";
+          pollVnOrderStatus(false);
+        });
+      }
+      const vnResetBtn = modal.querySelector("#wt-vn-reset");
+      if (vnResetBtn) {
+        vnResetBtn.addEventListener("click", () => {
+          stopVnPoll();
+          saveVnOrder(null);
+          vnErrorMsg = "";
+          renderModal();
+        });
+      }
+      const vnOpenBld = modal.querySelector("#wt-vn-open-builder");
+      if (vnOpenBld) {
+        vnOpenBld.addEventListener("click", openProcessBuilder);
+      }
+      modal.querySelectorAll(".wt-copy-btn[data-copy]").forEach((cb) => {
+        cb.addEventListener("click", () => {
+          const val = cb.dataset.copy || "";
+          if (navigator.clipboard && val) {
+            navigator.clipboard.writeText(val).catch(() => {});
+            const prev = cb.textContent;
+            cb.textContent = "Đã chép ✓";
+            setTimeout(() => {
+              cb.textContent = prev;
+            }, 1400);
+          }
+        });
+      });
       const buyBtn = modal.querySelector("#wt-vip-buy-btn");
       if (buyBtn) {
         buyBtn.addEventListener("click", () => trackEvent("vip-buy-click"));
       }
-      modal.querySelector("#wt-vip-join-btn").addEventListener("click", () => {
-        activeTab = "lead";
-        renderModal();
-      });
+      const joinBtn = modal.querySelector("#wt-vip-join-btn");
+      if (joinBtn) {
+        joinBtn.addEventListener("click", () => {
+          activeTab = "lead";
+          renderModal();
+        });
+      }
       const bldBtn = modal.querySelector("#wt-vip-open-builder");
       if (bldBtn) {
         bldBtn.addEventListener("click", openProcessBuilder);
       }
-      modal.querySelector("#wt-vip-goto-key").addEventListener("click", () => {
-        activeTab = "key";
-        renderModal();
-      });
+      const gotoKeyBtn = modal.querySelector("#wt-vip-goto-key");
+      if (gotoKeyBtn) {
+        gotoKeyBtn.addEventListener("click", () => {
+          activeTab = "key";
+          renderModal();
+        });
+      }
 
       const keyForm = modal.querySelector("#wt-key-form");
       keyForm.addEventListener("submit", async (e) => {
@@ -968,12 +1348,8 @@
           return;
         }
 
-        localStorage.setItem(KEY_STORAGE, rawKey);
-        trackEvent("vip-key-activate");
-        syncTopBtn();
-        renderStrip();
+        activateProKeyLocally(rawKey);
         renderModal();
-        window.dispatchEvent(new CustomEvent("watertech:vipchange", { detail: { active: true } }));
       });
 
       const rmBtn = modal.querySelector("#wt-key-remove-btn");
@@ -999,9 +1375,13 @@
       renderModal();
       backdrop.classList.add("open");
       trackEvent(`vip-open-${activeTab}`);
+      if (activeTab === "vip" && vnCheckoutMode && getSavedVnOrder()) {
+        startVnPoll();
+      }
     }
 
     function closeModal() {
+      stopVnPoll();
       backdrop.classList.remove("open");
     }
 
@@ -1010,6 +1390,11 @@
     });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && backdrop.classList.contains("open")) closeModal();
+    });
+    window.addEventListener("focus", () => {
+      if (vnCheckoutMode && backdrop.classList.contains("open") && getSavedVnOrder()) {
+        pollVnOrderStatus(true);
+      }
     });
 
     const topBtn = document.getElementById("topbar-vip-btn");
@@ -1035,8 +1420,16 @@
     syncTopBtn();
     renderStrip();
 
-    const vipParam = new URLSearchParams(location.search).get("vip");
-    if (vipParam && ["lead", "vip", "key"].includes(vipParam.toLowerCase())) {
+    const urlParams = new URLSearchParams(location.search);
+    const vipParam = urlParams.get("vip");
+    if (vipParam && vipParam.toLowerCase() === "payos") {
+      vnCheckoutMode = true;
+      if (urlParams.get("status") === "cancel") {
+        vnErrorMsg = "Bạn đã hủy trên trang PayOS. Bạn vẫn có thể quét lại mã QR bên dưới hoặc tạo đơn mới.";
+      }
+      openModal("vip");
+      pollVnOrderStatus(true);
+    } else if (vipParam && ["lead", "vip", "key"].includes(vipParam.toLowerCase())) {
       openModal(vipParam.toLowerCase());
     }
   }
