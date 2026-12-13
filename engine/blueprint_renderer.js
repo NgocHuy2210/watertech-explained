@@ -72,6 +72,8 @@
     }
 
     _samplePolyline(pts, tNorm) {
+      if (!pts || !pts.length) return null;
+      if (pts.length === 1) return pts[0];
       let total = 0;
       const lens = [];
       for (let i = 0; i < pts.length - 1; i++) {
@@ -94,6 +96,7 @@
     }
 
     _sampleFlow(tNorm) {
+      if (!this.flowSegs || !this.flowSegs.length) return (this.bp.flowPath && this.bp.flowPath[0]) || null;
       const dist = ((tNorm % 1) + 1) % 1 * this.flowTotalLen;
       for (const s of this.flowSegs) {
         if (dist <= s.start + s.len) {
@@ -139,12 +142,17 @@
 
       // Cross-Section settling flocs & bubbles
       this.secFlocs = [];
+      const clarCell = (this.bp.sectionProfile?.cells || []).find((c) => c.type === "hopper_clarifier");
+      const sludgeCell = (this.bp.sectionProfile?.cells || []).find((c) => c.type === "hopper_sludge");
       for (let i = 0; i < 38; i++) {
+        const target = i < 24 ? (clarCell || sludgeCell) : (sludgeCell || clarCell);
+        if (!target) break;
         this.secFlocs.push({
-          u: 0.1 + this.rand() * 0.8, // normalized x inside hopper cell
-          v: 0.15 + this.rand() * 0.78, // normalized depth
+          u: 0.1 + this.rand() * 0.8,
+          v: 0.15 + this.rand() * 0.78,
           vy: 0.05 + this.rand() * 0.08,
-          cell: i < 24 ? "settling" : "sludge_hold",
+          cell: target.id,
+          isClar: target.type === "hopper_clarifier",
         });
       }
       this.secBubbles = [];
@@ -393,7 +401,7 @@
       ctx.fillStyle = "#38bdf8";
       ctx.font = `800 11.5px "Inter", sans-serif`;
       ctx.fillText(
-        `PLAN VIEW · MONOLITHIC CONCRETE BLOCK (${this.bp.dimensions.L}m × ${this.bp.dimensions.B}m · DEPTH ${this.bp.dimensions.depth}m)`,
+        this.bp.planTitle || `PLAN VIEW · MONOLITHIC CONCRETE BLOCK (${this.bp.dimensions.L}m × ${this.bp.dimensions.B}m · DEPTH ${this.bp.dimensions.depth}m)`,
         reg.x + 2,
         reg.y - 4
       );
@@ -502,7 +510,7 @@
       }
 
       // Above-Deck Control House Footprint (translucent dashed architectural outline)
-      if (this.layers.house) {
+      if (this.layers.house && this.bp.controlHouse) {
         const ch = this.bp.controlHouse;
         ctx.save();
         ctx.strokeStyle = "rgba(248, 250, 252, 0.42)";
@@ -527,7 +535,7 @@
       }
 
       // Air Header Layer (D114 SSP)
-      if (this.layers.air) {
+      if (this.layers.air && this.bp.airHeader && this.bp.airHeader.length >= 2) {
         ctx.save();
         ctx.strokeStyle = "rgba(56, 189, 248, 0.65)";
         ctx.lineWidth = 2.4;
@@ -542,37 +550,41 @@
       }
 
       // RAS & WAS Sludge Pipe Layer
-      if (this.layers.sludge) {
+      if (this.layers.sludge && ((this.bp.rasPath && this.bp.rasPath.length >= 2) || (this.bp.wasPath && this.bp.wasPath.length >= 2))) {
         ctx.save();
-        ctx.strokeStyle = "#eab308";
-        ctx.lineWidth = 2.6;
-        ctx.beginPath();
-        this.bp.rasPath.forEach((p, i) => {
-          if (i === 0) ctx.moveTo(px(p.x), py(p.y));
-          else ctx.lineTo(px(p.x), py(p.y));
-        });
-        ctx.stroke();
+        if (this.bp.rasPath && this.bp.rasPath.length >= 2) {
+          ctx.strokeStyle = "#eab308";
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          this.bp.rasPath.forEach((p, i) => {
+            if (i === 0) ctx.moveTo(px(p.x), py(p.y));
+            else ctx.lineTo(px(p.x), py(p.y));
+          });
+          ctx.stroke();
 
-        ctx.strokeStyle = "rgba(202, 138, 4, 0.65)";
-        ctx.setLineDash([5, 4]);
-        ctx.beginPath();
-        this.bp.wasPath.forEach((p, i) => {
-          if (i === 0) ctx.moveTo(px(p.x), py(p.y));
-          else ctx.lineTo(px(p.x), py(p.y));
-        });
-        ctx.stroke();
-        ctx.setLineDash([]);
+          ctx.fillStyle = "#fde047";
+          for (const d of this.rasDots) {
+            const pos = this._samplePolyline(this.bp.rasPath, d.t);
+            if (pos) { ctx.beginPath(); ctx.arc(px(pos.x), py(pos.y), 3.0, 0, Math.PI * 2); ctx.fill(); }
+          }
+        }
 
-        ctx.fillStyle = "#fde047";
-        for (const d of this.rasDots) {
-          const pos = this._samplePolyline(this.bp.rasPath, d.t);
-          ctx.beginPath(); ctx.arc(px(pos.x), py(pos.y), 3.0, 0, Math.PI * 2); ctx.fill();
+        if (this.bp.wasPath && this.bp.wasPath.length >= 2) {
+          ctx.strokeStyle = "rgba(202, 138, 4, 0.65)";
+          ctx.setLineDash([5, 4]);
+          ctx.beginPath();
+          this.bp.wasPath.forEach((p, i) => {
+            if (i === 0) ctx.moveTo(px(p.x), py(p.y));
+            else ctx.lineTo(px(p.x), py(p.y));
+          });
+          ctx.stroke();
+          ctx.setLineDash([]);
         }
         ctx.restore();
       }
 
       // Animated 60fps Serpentine Wastewater Flow Streamline
-      if (this.layers.flow) {
+      if (this.layers.flow && this.bp.flowPath && this.bp.flowPath.length >= 2) {
         ctx.save();
         ctx.strokeStyle = "rgba(56, 189, 248, 0.18)";
         ctx.lineWidth = 2;
@@ -585,6 +597,7 @@
 
         for (const p of this.flowParticles) {
           const s = this._sampleFlow(p.t);
+          if (!s) continue;
           ctx.fillStyle = clarityColor(s.clarity);
           ctx.beginPath();
           ctx.arc(px(s.x + p.jitterX * 0.45), py(s.y + p.jitterY * 0.45), p.r, 0, Math.PI * 2);
@@ -594,11 +607,15 @@
       }
 
       // Influent & Effluent Arrows
+      const inPos = this.bp.inletPos;
+      const outPos = this.bp.outletPos;
       ctx.fillStyle = "#f59e0b";
       ctx.font = "800 10.5px sans-serif";
-      ctx.fillText("◀ IN (RAW)", pt.ox + pt.drawW + 8, py(1.9));
+      if (inPos) ctx.fillText(inPos.label, px(inPos.x) + (inPos.dx || 6), py(inPos.y));
+      else ctx.fillText("◀ IN (RAW)", pt.ox + pt.drawW + 8, py(1.9));
       ctx.fillStyle = "#38bdf8";
-      ctx.fillText("CLASS A OUT ◀", pt.ox - 46, py(14.3));
+      if (outPos) ctx.fillText(outPos.label, px(outPos.x) + (outPos.dx || -58), py(outPos.y));
+      else ctx.fillText("CLASS A OUT ◀", pt.ox - 46, py(14.3));
 
       // Section A-A Cut Line Indicator
       if (this.viewMode === "split" || this.layers.dims) {
@@ -630,54 +647,57 @@
       ctx.fillStyle = "#38bdf8";
       ctx.font = `800 11.5px "Inter", sans-serif`;
       ctx.fillText(
-        `CROSS-SECTION A–A · ELEVATION (+0.30 DECK TO -4.70 BASE SLAB · 30° SLUDGE HOPPERS & SUBMERGED WALL OPENINGS)`,
+        this.bp.sectionTitle || `CROSS-SECTION A–A · ELEVATION (+0.30 DECK TO -4.70 BASE SLAB · 30° SLUDGE HOPPERS & SUBMERGED WALL OPENINGS)`,
         reg.x + 2,
         reg.y + 8
       );
 
-      // Above-Deck Control & Blower House (mirrors STP-TE-07!)
+      // Above-Deck Control & Blower House (optional)
       const bSpan = this.bp.sectionProfile.buildingSpan;
-      const bx = sx(bSpan.x1);
-      const bw = (bSpan.x2 - bSpan.x1) * st.scale;
+      const bx = bSpan ? sx(bSpan.x1) : st.ox;
+      const bw = bSpan ? (bSpan.x2 - bSpan.x1) * st.scale : st.drawW * 0.4;
       const bh = this.bp.sectionProfile.deckHeightAbove * st.scale * 0.86;
       const by = st.deckY - bh;
 
-      ctx.fillStyle = "rgba(15, 34, 56, 0.85)";
-      ctx.fillRect(bx, by, bw, bh);
-      ctx.strokeStyle = "#47759e";
-      ctx.lineWidth = 2;
-      ctx.strokeRect(bx, by, bw, bh);
+      if (bSpan && this.layers.house) {
+        ctx.fillStyle = "rgba(15, 34, 56, 0.85)";
+        ctx.fillRect(bx, by, bw, bh);
+        ctx.strokeStyle = "#47759e";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(bx, by, bw, bh);
 
-      // Sloped roof overhang
-      ctx.beginPath();
-      ctx.moveTo(bx - 6, by);
-      ctx.lineTo(bx + bw * 0.5, by - 10);
-      ctx.lineTo(bx + bw + 6, by);
-      ctx.strokeStyle = "#6495bd";
-      ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(bx - 6, by);
+        ctx.lineTo(bx + bw * 0.5, by - 10);
+        ctx.lineTo(bx + bw + 6, by);
+        ctx.strokeStyle = "#6495bd";
+        ctx.stroke();
 
-      // Miniature Control Room Windows + Blowers inside house
-      ctx.fillStyle = "rgba(56, 189, 248, 0.22)";
-      ctx.fillRect(bx + bw * 0.08, by + bh * 0.28, bw * 0.14, bh * 0.36);
-      ctx.fillRect(bx + bw * 0.28, by + bh * 0.28, bw * 0.14, bh * 0.36);
-      ctx.fillStyle = "#cbd5e1";
-      ctx.font = "700 9.5px sans-serif";
-      ctx.fillText("CONTROL ROOM · 2+1×10HP BLOWERS · LAB", bx + bw * 0.46, by + bh * 0.48);
+        ctx.fillStyle = "rgba(56, 189, 248, 0.22)";
+        ctx.fillRect(bx + bw * 0.08, by + bh * 0.28, bw * 0.14, bh * 0.36);
+        ctx.fillRect(bx + bw * 0.28, by + bh * 0.28, bw * 0.14, bh * 0.36);
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "700 9.5px sans-serif";
+        ctx.fillText(this.bp.sectionProfile.buildingLabel || "CONTROL ROOM · BLOWERS · PANEL", bx + bw * 0.46, by + bh * 0.48, bw * 0.52);
+      }
 
       // Overhead Air Header D114 SSP + drop pipes
       if (this.layers.air) {
         const hdrY = st.deckY - bh * 0.18;
+        const airEnd = sx(this.bp.sectionProfile.airEndX !== undefined ? this.bp.sectionProfile.airEndX : 24.0);
+        const dropList = Array.isArray(this.bp.sectionProfile.airDrops) ? this.bp.sectionProfile.airDrops : [13.6];
         ctx.strokeStyle = "#38bdf8";
         ctx.lineWidth = 2.4;
         ctx.beginPath();
-        ctx.moveTo(bx + bw * 0.55, hdrY);
-        ctx.lineTo(sx(24.0), hdrY);
+        ctx.moveTo(bx + bw * 0.5, hdrY);
+        ctx.lineTo(airEnd, hdrY);
         ctx.stroke();
-        // Drop pipe into Anoxic/MBBR zone
-        ctx.beginPath();
-        ctx.moveTo(sx(13.6), hdrY);
-        ctx.lineTo(sx(13.6), sy(tankDepth - 0.3));
-        ctx.stroke();
+        for (const dxM of dropList) {
+          ctx.beginPath();
+          ctx.moveTo(sx(dxM), hdrY);
+          ctx.lineTo(sx(dxM), sy(tankDepth - 0.3));
+          ctx.stroke();
+        }
       }
 
       // Ground grade line (+0.30)
@@ -765,13 +785,21 @@
           }
         }
 
-        // Animated rising bubbles in Anoxic/MBBR cutaway
-        if (cell.type === "anoxic_mix" && this.layers.air) {
+        // Animated rising bubbles in Anoxic/Aerobic/MBR cutaway
+        if ((cell.type === "anoxic_mix" || cell.type === "mbr_cells") && this.layers.air) {
           ctx.fillStyle = "rgba(125, 211, 252, 0.55)";
           for (const b of this.secBubbles) {
             ctx.beginPath();
             ctx.arc(cx + b.u * cw, wy + b.v * (slabY - wy), b.r * 0.85, 0, Math.PI * 2);
             ctx.fill();
+          }
+          if (cell.type === "mbr_cells") {
+            ctx.strokeStyle = "#34d399";
+            ctx.lineWidth = 1.6;
+            for (let m = 1; m <= 5; m++) {
+              const mx = cx + (cw * m) / 6;
+              ctx.beginPath(); ctx.moveTo(mx, wy + 5); ctx.lineTo(mx, slabY - 12); ctx.stroke();
+            }
           }
         }
 
@@ -828,7 +856,7 @@
         const cell = this.bp.sectionProfile.cells.find((c) => c.id === f.cell);
         if (!cell) continue;
         const cx = sx(cell.x), cw = cell.w * st.scale, wy = sy(cell.waterLevel);
-        ctx.fillStyle = f.cell === "settling" ? "#10b981" : "#b45309";
+        ctx.fillStyle = f.isClar ? "#10b981" : "#b45309";
         ctx.beginPath();
         ctx.arc(cx + f.u * cw, wy + f.v * (slabY - wy), 2.3, 0, Math.PI * 2);
         ctx.fill();
@@ -836,31 +864,35 @@
 
       // Animated RAS Sludge Return Pipe from Settling Cone -> Sludge Pit -> Anoxic
       if (this.layers.sludge) {
-        const rasPts = [
-          { x: sx(6.5), y: slabY - 4 },
-          { x: sx(10.2), y: slabY - 4 },
-          { x: sx(10.2), y: sy(0.8) },
-          { x: sx(13.6), y: sy(0.8) },
+        const srcPts = this.bp.sectionProfile.secRasPts || [
+          { x: 6.5, d: tankDepth - 0.08 },
+          { x: 10.2, d: tankDepth - 0.08 },
+          { x: 10.2, d: 0.8 },
+          { x: 13.6, d: 0.8 },
         ];
-        ctx.strokeStyle = "#eab308";
-        ctx.lineWidth = 2.4;
-        ctx.beginPath();
-        rasPts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
-        ctx.stroke();
-        ctx.fillStyle = "#fde047";
-        for (const d of this.rasDots) {
-          const p = this._samplePolyline(rasPts, d.t);
-          ctx.beginPath(); ctx.arc(p.x, p.y, 2.8, 0, Math.PI * 2); ctx.fill();
+        if (srcPts.length >= 2) {
+          const rasPts = srcPts.map((pt) => ({ x: sx(pt.x), y: sy(pt.d !== undefined ? pt.d : 0.8) }));
+          ctx.strokeStyle = "#eab308";
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          rasPts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+          ctx.stroke();
+          ctx.fillStyle = "#fde047";
+          for (const d of this.rasDots) {
+            const p = this._samplePolyline(rasPts, d.t);
+            ctx.beginPath(); ctx.arc(p.x, p.y, 2.8, 0, Math.PI * 2); ctx.fill();
+          }
         }
       }
 
       // Elevation Ruler on Left Edge
       if (this.layers.dims) {
+        const el = this.bp.sectionProfile.elevLabels || { top: "+0.30", mid: "-3.00", bot: "-4.70" };
         ctx.fillStyle = "#94a3b8";
         ctx.font = "700 9px monospace";
-        ctx.fillText("+0.30", st.ox - 42, st.deckY + 3);
-        ctx.fillText("-3.00", st.ox - 42, sy(3.0) + 3);
-        ctx.fillText("-4.70", st.ox - 42, slabY + 3);
+        ctx.fillText(el.top, st.ox - 42, st.deckY + 3);
+        ctx.fillText(el.mid, st.ox - 42, sy(3.0) + 3);
+        ctx.fillText(el.bot, st.ox - 42, slabY + 3);
       }
     }
   }
