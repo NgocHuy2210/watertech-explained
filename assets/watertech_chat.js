@@ -1,0 +1,846 @@
+/**
+ * WaterTech Explained — Right-Side Slide-Over Engineering AI Tutor
+ * - Auto-disabled during headless video capture (`?capture=1`) and `file://` renders.
+ * - Desktop (>=960px): pushes page content left + supports dragging left edge to resize (340px–780px) or 1-click expand.
+ * - Renders chemistry/engineering formulas (subscripts, superscripts, Unicode math, markdown) cleanly.
+ */
+(function () {
+  if (
+    location.search.includes("capture=1") ||
+    location.search.includes("embed=1") ||
+    window.self !== window.top ||
+    location.protocol === "file:"
+  ) {
+    return;
+  }
+
+  const DEFAULT_ENDPOINT =
+    window.WATERTECH_CHAT_ENDPOINT || "https://watertech-chat.wonderful19922.workers.dev";
+
+  const isInSimDir = location.pathname.includes("/simulations/");
+  const KB_URL = isInSimDir ? "../assets/public_kb.json" : "assets/public_kb.json";
+  const LAB_PREFIX = isInSimDir ? "../" : "";
+  const currentFile = location.pathname.split("/").pop() || "index.html";
+
+  let kbCache = null;
+  let isOpen = false;
+  let isSending = false;
+  const history = [];
+
+  const MIN_W = 340;
+  const MAX_W = 780;
+  const DEFAULT_W = 400;
+  let savedWidth = parseInt(localStorage.getItem("wt_chat_width") || String(DEFAULT_W), 10);
+  if (Number.isNaN(savedWidth) || savedWidth < MIN_W || savedWidth > MAX_W) {
+    savedWidth = DEFAULT_W;
+  }
+  document.documentElement.style.setProperty("--wt-chat-w", `${savedWidth}px`);
+
+  const STYLE = `
+    #wt-chat-fab {
+      position: fixed;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 9998;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%);
+      color: #03111d;
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      border-right: none;
+      border-radius: 12px 0 0 12px;
+      padding: 14px 10px;
+      font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: -4px 6px 24px rgba(2, 132, 199, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.16s ease, padding 0.16s ease;
+    }
+    #wt-chat-fab:hover {
+      padding-right: 14px;
+      filter: brightness(1.06);
+    }
+    #wt-chat-fab .wt-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+      flex-shrink: 0;
+    }
+    #wt-chat-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(var(--wt-chat-w, 400px), 100vw);
+      height: 100vh;
+      height: 100dvh;
+      z-index: 9999;
+      background: #071322;
+      color: #eaf4fc;
+      border-left: 1px solid #1a3550;
+      box-shadow: -12px 0 40px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+      transform: translateX(102%);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #wt-chat-drawer.open {
+      transform: translateX(0);
+    }
+    #wt-resize-handle {
+      position: absolute;
+      left: -4px;
+      top: 0;
+      width: 8px;
+      height: 100%;
+      cursor: ew-resize;
+      z-index: 10000;
+      background: transparent;
+      transition: background 0.15s ease;
+    }
+    #wt-resize-handle:hover,
+    #wt-resize-handle.dragging {
+      background: rgba(56, 189, 248, 0.45);
+    }
+    .wt-head {
+      padding: 12px 16px;
+      background: #0a1829;
+      border-bottom: 1px solid #1a3550;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .wt-head-title {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .wt-head-title strong {
+      font-size: 15px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .wt-head-title span {
+      font-size: 11px;
+      color: #8fb1cc;
+    }
+    .wt-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .wt-icon-btn {
+      background: transparent;
+      border: 1px solid #1a3550;
+      color: #8fb1cc;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 15px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .wt-icon-btn:hover {
+      color: #fff;
+      border-color: #38bdf8;
+    }
+    .wt-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .wt-msg {
+      max-width: 94%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .wt-msg.bot {
+      align-self: flex-start;
+      background: #0d2036;
+      border: 1px solid #1a3550;
+      color: #e2effa;
+    }
+    .wt-msg.user {
+      align-self: flex-end;
+      background: #0284c7;
+      color: #f8fafc;
+      font-weight: 500;
+    }
+    .wt-msg a {
+      color: #38bdf8;
+      text-decoration: underline;
+    }
+    .wt-msg code,
+    .wt-msg .wt-math {
+      font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+      background: rgba(56, 189, 248, 0.1);
+      color: #bae6fd;
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 0.93em;
+    }
+    .wt-msg sub,
+    .wt-msg sup {
+      font-size: 0.75em;
+      line-height: 0;
+    }
+    .wt-msg .wt-h {
+      font-weight: 800;
+      color: #7dd3fc;
+      margin: 6px 0 2px;
+      font-size: 14px;
+    }
+    .wt-starters {
+      padding: 0 14px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .wt-chip {
+      background: #0a1829;
+      border: 1px solid #1e3f5e;
+      color: #93c5fd;
+      font-size: 11.5px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+    .wt-chip:hover {
+      border-color: #38bdf8;
+      background: #102742;
+      color: #fff;
+    }
+    .wt-form {
+      padding: 12px 14px;
+      background: #0a1829;
+      border-top: 1px solid #1a3550;
+      display: flex;
+      gap: 8px;
+    }
+    .wt-input {
+      flex: 1;
+      background: #050d17;
+      border: 1px solid #1a3550;
+      border-radius: 10px;
+      color: #eaf4fc;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      outline: none;
+      font-family: inherit;
+    }
+    .wt-input:focus {
+      border-color: #38bdf8;
+    }
+    .wt-send {
+      background: #38bdf8;
+      color: #04101d;
+      border: none;
+      border-radius: 10px;
+      padding: 0 15px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .wt-send:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .wt-foot {
+      padding: 6px 14px 10px;
+      background: #0a1829;
+      font-size: 11px;
+      color: #6b8ba8;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .wt-foot-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .wt-vip-link {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .wt-vip-link:hover { filter: brightness(1.12); }
+    .wt-vip-card {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      border-radius: 10px;
+    }
+    .wt-vip-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .wt-vip-card-btn {
+      border: none;
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      background: #f59e0b;
+      color: #1f1302;
+    }
+    .wt-vip-card-btn.sec {
+      background: #0d2036;
+      border: 1px solid #2b547c;
+      color: #bae6fd;
+    }
+    body {
+      transition: padding-right 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.wt-resizing {
+      transition: none !important;
+      user-select: none;
+    }
+    @media (min-width: 960px) {
+      body.wt-chat-open {
+        padding-right: var(--wt-chat-w, 400px) !important;
+      }
+    }
+    @media (max-width: 640px) {
+      #wt-resize-handle,
+      #wt-expand-btn {
+        display: none;
+      }
+      #wt-chat-fab {
+        top: auto;
+        bottom: 18px;
+        right: 14px;
+        transform: none;
+        writing-mode: horizontal-tb;
+        border-right: 1px solid rgba(56, 189, 248, 0.55);
+        border-radius: 999px;
+        padding: 10px 14px;
+      }
+    }
+  `;
+
+  function escapeHtml(str) {
+    return str
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function formatInlineLatex(expr) {
+    let s = expr
+      .replace(/\\text\{([^}]*)\}/g, "$1")
+      .replace(/\\mathrm\{([^}]*)\}/g, "$1")
+      .replace(/\\times/g, "×")
+      .replace(/\\div/g, "÷")
+      .replace(/\\cdot/g, "·")
+      .replace(/\\approx/g, "≈")
+      .replace(/\\le(?:q)?/g, "≤")
+      .replace(/\\ge(?:q)?/g, "≥")
+      .replace(/\\rightarrow|\\to/g, "→")
+      .replace(/\\leftrightarrow/g, "↔")
+      .replace(/\^\s*\\circ/g, "°")
+      .replace(/\\circ/g, "°")
+      .replace(/\\mu/g, "μ")
+      .replace(/\\alpha/g, "α")
+      .replace(/\\Delta/g, "Δ")
+      .replace(/_\{([^}]+)\}/g, "<sub>$1</sub>")
+      .replace(/\^\{([^}]+)\}/g, "<sup>$1</sup>")
+      .replace(/_([A-Za-z0-9]+)/g, "<sub>$1</sub>")
+      .replace(/\^([0-9+\-]+)/g, "<sup>$1</sup>");
+    return `<span class="wt-math">${s.trim()}</span>`;
+  }
+
+  function renderRichText(text) {
+    let out = escapeHtml(text);
+
+    // 1. Convert inline LaTeX ($...$) before italic/bold parsing so underscores inside math don't break
+    out = out.replace(/\$([^$\n]{1,140})\$/g, function (_, expr) {
+      return formatInlineLatex(expr);
+    });
+
+    // 2. Render [Label](url) links safely
+    out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|simulations\/[^\s)]+)\)/g, function (_, label, url) {
+      const target = url.startsWith("http") ? url : LAB_PREFIX + url;
+      return `<a href="${target}" target="_blank" rel="noopener">${label}</a>`;
+    });
+
+    // 3. Headings (### / ##)
+    out = out.replace(/^#{2,4}\s+(.+)$/gm, '<div class="wt-h">$1</div>');
+
+    // 4. Inline code `...`
+    out = out.replace(/`([^`\n]+)`/g, "<code>$1</code>");
+
+    // 5. Bold **text** and italic *text*
+    out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    out = out.replace(/(^|[\s(>])\*([^*\n]+)\*(?=[\s.,;:!?<)]|$)/gm, "$1<em>$2</em>");
+
+    // 6. Clean markdown list bullets (* or -)
+    out = out.replace(/^[ \t]*[*-]\s+/gm, "• ");
+
+    return out;
+  }
+
+  async function loadKB() {
+    if (kbCache) return kbCache;
+    try {
+      const res = await fetch(KB_URL);
+      if (res.ok) {
+        kbCache = await res.json();
+        return kbCache;
+      }
+    } catch (_) {}
+    kbCache = { cards: [] };
+    return kbCache;
+  }
+
+  function localSearchKB(kb, query) {
+    const tokens = (query.toLowerCase().match(/[a-z0-9.]+/g) || []).filter((w) => w.length >= 2);
+    if (!tokens.length || !kb.cards || !kb.cards.length) return [];
+
+    const scored = kb.cards.map((c) => {
+      const hay = `${c.title} ${c.title_vi || ""} ${c.summary} ${c.constants || ""} ${(c.tags || []).join(" ")}`.toLowerCase();
+      let score = 0;
+      for (const t of tokens) {
+        if (c.title.toLowerCase().includes(t)) score += 4;
+        if ((c.constants || "").toLowerCase().includes(t)) score += 3;
+        if (hay.includes(t)) score += 1.5;
+      }
+      if (c.lab_url && c.lab_url.endsWith(currentFile)) score += 2;
+      return { card: c, score };
+    });
+
+    return scored
+      .filter((x) => x.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 3)
+      .map((x) => x.card);
+  }
+
+  function getStarterQuestions(kb) {
+    const match = (kb.cards || []).find((c) => c.lab_url && c.lab_url.endsWith(currentFile));
+    if (match && match.starter_questions && match.starter_questions.length) {
+      return match.starter_questions.slice(0, 3);
+    }
+    return [
+      "Why is 8.34 used in wastewater math?",
+      "Why do grit chambers spin at 0.3 m/s?",
+      "Anoxic vs. Anaerobic — what is the difference?",
+    ];
+  }
+
+  function setDrawerWidth(w) {
+    const clamped = Math.max(MIN_W, Math.min(MAX_W, Math.round(w)));
+    savedWidth = clamped;
+    document.documentElement.style.setProperty("--wt-chat-w", `${clamped}px`);
+    localStorage.setItem("wt_chat_width", String(clamped));
+  }
+
+  function initUI() {
+    const styleEl = document.createElement("style");
+    styleEl.textContent = STYLE;
+    document.head.appendChild(styleEl);
+
+    const fab = document.createElement("button");
+    fab.id = "wt-chat-fab";
+    fab.type = "button";
+    fab.setAttribute("aria-label", "Open WaterTech AI Engineering Tutor");
+    fab.innerHTML = `<span class="wt-dot"></span><span>Ask WaterTech AI</span>`;
+
+    const drawer = document.createElement("aside");
+    drawer.id = "wt-chat-drawer";
+    drawer.setAttribute("aria-label", "WaterTech AI Engineering Tutor");
+    drawer.innerHTML = `
+      <div id="wt-resize-handle" title="Drag to resize chat panel"></div>
+      <div class="wt-head">
+        <div class="wt-head-title">
+          <strong>WaterTech AI Tutor</strong>
+          <span id="wt-mode-label">Engineering Knowledge Base · @WaterTechExplained</span>
+        </div>
+        <div class="wt-head-actions">
+          <button class="wt-icon-btn" id="wt-expand-btn" type="button" title="Expand / Compact width" aria-label="Toggle width">⤢</button>
+          <button class="wt-icon-btn wt-close" type="button" aria-label="Close chat">×</button>
+        </div>
+      </div>
+      <div class="wt-messages" id="wt-messages"></div>
+      <div class="wt-starters" id="wt-starters"></div>
+      <form class="wt-form" id="wt-form">
+        <input class="wt-input" id="wt-input" type="text" placeholder="Ask about SVI, 8.34, MBBR, DAF, UASB..." autocomplete="off" maxlength="400" />
+        <button class="wt-send" id="wt-send" type="submit">Ask</button>
+      </form>
+      <div class="wt-foot">
+        <span>${DEFAULT_ENDPOINT ? "AI + RAG Online · Drag left edge to resize" : "Instant KB Search Mode"}</span>
+        <div class="wt-foot-links">
+          <button class="wt-vip-link" id="wt-foot-vip-btn" type="button">⚡ VIP</button>
+          <a href="https://www.youtube.com/@WaterTechExplained" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:none;">YouTube ↗</a>
+        </div>
+      </div>
+    `;
+
+    document.body.appendChild(fab);
+    document.body.appendChild(drawer);
+
+    const msgBox = drawer.querySelector("#wt-messages");
+    const startersBox = drawer.querySelector("#wt-starters");
+    const form = drawer.querySelector("#wt-form");
+    const input = drawer.querySelector("#wt-input");
+    const sendBtn = drawer.querySelector("#wt-send");
+    const closeBtn = drawer.querySelector(".wt-close");
+    const expandBtn = drawer.querySelector("#wt-expand-btn");
+    const resizeHandle = drawer.querySelector("#wt-resize-handle");
+    const footVipBtn = drawer.querySelector("#wt-foot-vip-btn");
+
+    function openVipTarget(tab) {
+      if (window.WaterTechVIP && typeof window.WaterTechVIP.openModal === "function") {
+        window.WaterTechVIP.openModal(tab || "vip");
+        return;
+      }
+      const target = `${LAB_PREFIX}index.html?vip=${encodeURIComponent(tab || "vip")}`;
+      window.open(target, "_blank", "noopener");
+    }
+
+    function syncVipHeader() {
+      const subEl = drawer.querySelector("#wt-mode-label");
+      const active = Boolean((localStorage.getItem("wt_pro_key") || "").trim());
+      const lang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : "en";
+      if (footVipBtn) {
+        footVipBtn.textContent = active ? (lang === "vi" ? "⚡ VIP Đang Bật" : "⚡ VIP Active") : "⚡ VIP";
+      }
+      if (subEl && active) {
+        subEl.textContent = lang === "vi" ? "⚡ Chế độ Thành viên VIP · 200 câu/ngày" : "⚡ VIP Pro Active · 200 Q/day Priority";
+      }
+    }
+
+    if (footVipBtn) {
+      footVipBtn.addEventListener("click", () => {
+        const active = Boolean((localStorage.getItem("wt_pro_key") || "").trim());
+        openVipTarget(active ? "key" : "vip");
+      });
+    }
+    window.addEventListener("watertech:vipchange", syncVipHeader);
+    syncVipHeader();
+
+    function appendMsg(role, text) {
+      const div = document.createElement("div");
+      div.className = `wt-msg ${role}`;
+      div.innerHTML = role === "bot" ? renderRichText(text) : escapeHtml(text);
+      msgBox.appendChild(div);
+      msgBox.scrollTop = msgBox.scrollHeight;
+      return div;
+    }
+
+    const welcomeDiv = appendMsg(
+      "bot",
+      "Hi! I'm the **WaterTech Engineering Tutor**. Ask me about wastewater formulas (8.34, 7.14, F/M, SVI), unit processes, or any simulation lab on this page."
+    );
+
+    function applyChatLang(ui) {
+      if (!ui) return;
+      const fabSpan = fab.querySelector("span:last-child");
+      if (fabSpan && ui.chatFab) fabSpan.textContent = ui.chatFab;
+      const headStrong = drawer.querySelector(".wt-head-title strong");
+      const headSub = drawer.querySelector("#wt-mode-label");
+      if (headStrong && ui.chatTitle) headStrong.textContent = ui.chatTitle;
+      if (headSub && ui.chatSub) headSub.textContent = ui.chatSub;
+      if (ui.chatPlaceholder) input.placeholder = ui.chatPlaceholder;
+      if (ui.chatSend) sendBtn.textContent = ui.chatSend;
+      const footSpan = drawer.querySelector(".wt-foot > span");
+      if (footSpan && DEFAULT_ENDPOINT && ui.chatFootOnline) footSpan.textContent = ui.chatFootOnline;
+      if (history.length === 0 && ui.chatWelcome) {
+        welcomeDiv.innerHTML = renderRichText(ui.chatWelcome);
+      }
+      if (startersBox.style.display !== "none" && ui.chatStarters) {
+        const lang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : "en";
+        const labLoc = window.WaterTechI18n ? window.WaterTechI18n.getLabInfo(currentFile, lang) : null;
+        const qs = labLoc && labLoc.ask ? [labLoc.ask, ...ui.chatStarters.slice(0, 2)] : ui.chatStarters;
+        startersBox.innerHTML = "";
+        qs.forEach((q) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "wt-chip";
+          btn.textContent = q;
+          btn.addEventListener("click", () => {
+            input.value = q;
+            form.dispatchEvent(new Event("submit", { cancelable: true }));
+          });
+          startersBox.appendChild(btn);
+        });
+      }
+    }
+
+    window.addEventListener("watertech:langchange", (e) => {
+      if (e.detail && e.detail.ui) applyChatLang(e.detail.ui);
+      syncVipHeader();
+    });
+
+    loadKB().then((kb) => {
+      if (window.WaterTechI18n) {
+        applyChatLang(window.WaterTechI18n.getUI());
+        return;
+      }
+      const qs = getStarterQuestions(kb);
+      startersBox.innerHTML = "";
+      qs.forEach((q) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "wt-chip";
+        btn.textContent = q;
+        btn.addEventListener("click", () => {
+          input.value = q;
+          form.dispatchEvent(new Event("submit", { cancelable: true }));
+        });
+        startersBox.appendChild(btn);
+      });
+    });
+
+    function toggleDrawer(force) {
+      isOpen = typeof force === "boolean" ? force : !isOpen;
+      drawer.classList.toggle("open", isOpen);
+      document.body.classList.toggle("wt-chat-open", isOpen);
+      if (isOpen) {
+        setTimeout(() => input.focus(), 180);
+      }
+    }
+
+    fab.addEventListener("click", () => toggleDrawer(true));
+    closeBtn.addEventListener("click", () => toggleDrawer(false));
+    expandBtn.addEventListener("click", () => {
+      setDrawerWidth(savedWidth > 500 ? DEFAULT_W : 620);
+    });
+
+    // Smooth drag-to-resize on left edge
+    let dragging = false;
+    resizeHandle.addEventListener("mousedown", (e) => {
+      e.preventDefault();
+      dragging = true;
+      resizeHandle.classList.add("dragging");
+      document.body.classList.add("wt-resizing");
+    });
+    window.addEventListener("mousemove", (e) => {
+      if (!dragging) return;
+      const newW = window.innerWidth - e.clientX;
+      setDrawerWidth(newW);
+    });
+    window.addEventListener("mouseup", () => {
+      if (!dragging) return;
+      dragging = false;
+      resizeHandle.classList.remove("dragging");
+      document.body.classList.remove("wt-resizing");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isOpen) toggleDrawer(false);
+    });
+
+    function getActiveLabDocAndFile() {
+      if (isInSimDir) return { doc: document, file: currentFile };
+      const overlay = document.getElementById("lab-stage-overlay");
+      const frame = document.getElementById("lab-iframe");
+      if (overlay && overlay.classList.contains("open") && frame) {
+        try {
+          const fName = (frame.dataset.labFile || "").trim() || currentFile;
+          return { doc: frame.contentDocument || document, file: fName };
+        } catch (_) {}
+      }
+      return { doc: null, file: currentFile };
+    }
+
+    function collectLiveLabState() {
+      const { doc } = getActiveLabDocAndFile();
+      if (!doc) return "";
+      const parts = [];
+      const activeBtns = Array.from(doc.querySelectorAll(".controls button.active, .presets button.active, .btn-row button.active"))
+        .map((b) => b.textContent.trim())
+        .filter(Boolean);
+      if (activeBtns.length) parts.push("Active mode: " + activeBtns.join(", "));
+
+      const sliders = Array.from(doc.querySelectorAll('input[type="range"]')).slice(0, 5);
+      sliders.forEach((s) => {
+        const lbl =
+          (s.id && doc.querySelector(`label[for="${s.id}"]`)?.textContent?.trim()) ||
+          s.closest(".ctrl-group, .slider-row, .param-row")?.querySelector("label, .slider-head, .param-head")?.textContent?.trim() ||
+          s.id ||
+          "Slider";
+        parts.push(`${lbl.replace(/\s+/g, " ")} = ${s.value}`);
+      });
+
+      const sub = doc.getElementById("capSub")?.textContent?.trim();
+      if (sub) parts.push("Status: " + sub.slice(0, 120));
+      return parts.join(" | ").slice(0, 320);
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const q = input.value.trim();
+      if (!q || isSending) return;
+      input.value = "";
+      appendMsg("user", q);
+      startersBox.style.display = "none";
+
+      isSending = true;
+      sendBtn.disabled = true;
+      const thinking = appendMsg("bot", (window.WaterTechI18n && window.WaterTechI18n.getUI().chatThinking) || "Thinking...");
+
+      const { file: activePage } = getActiveLabDocAndFile();
+      const liveState = collectLiveLabState();
+      const enrichedQ = liveState ? `${q}\n[Live lab settings on screen: ${liveState}]` : q;
+      const proKey = (localStorage.getItem("wt_pro_key") || "").trim();
+      const uiLang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : (localStorage.getItem("wt_lang") || "en");
+      const refSrc = sessionStorage.getItem("wt_ref") || localStorage.getItem("wt_first_ref") || "direct";
+      let deviceId = (localStorage.getItem("wt_device_id") || "").trim();
+      if (!deviceId || deviceId.length < 8) {
+        deviceId =
+          typeof crypto !== "undefined" && crypto.randomUUID
+            ? crypto.randomUUID()
+            : "dev_" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+        localStorage.setItem("wt_device_id", deviceId);
+      }
+
+      try {
+        if (DEFAULT_ENDPOINT) {
+          const payload = JSON.stringify({
+            question: enrichedQ,
+            page: activePage,
+            history: history.slice(-4),
+            pro_key: proKey,
+            device_id: deviceId,
+            lang: uiLang,
+            ref: refSrc,
+          });
+          let res;
+          try {
+            res = await fetch(DEFAULT_ENDPOINT, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: payload,
+            });
+          } catch (netErr) {
+            await new Promise((r) => setTimeout(r, 600));
+            res = await fetch(DEFAULT_ENDPOINT, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: payload,
+            });
+          }
+          const data = await res.json();
+          if (res.status === 403 && data.code === "VIP_BLOCKED") {
+            const isVi = uiLang === "vi";
+            localStorage.removeItem("wt_pro_key");
+            localStorage.removeItem("wt_pro_plan");
+            window.dispatchEvent(new CustomEvent("watertech:vipchange", { detail: { active: false } }));
+            thinking.innerHTML = `
+              <div>${escapeHtml(data.error || (isVi ? "Mã VIP Key đã hết hiệu lực hoặc vượt quá số thiết bị cho phép." : "VIP Key blocked or exceeded device limit."))}</div>
+              <div class="wt-vip-card">
+                <div class="wt-vip-card-actions">
+                  <button type="button" class="wt-vip-card-btn" data-vip-act="key">${isVi ? "🔑 Nhập VIP Key khác" : "🔑 Enter Another Key"}</button>
+                </div>
+              </div>
+            `;
+            thinking.querySelectorAll("[data-vip-act]").forEach((btn) => {
+              btn.addEventListener("click", () => openVipTarget(btn.getAttribute("data-vip-act")));
+            });
+            return;
+          }
+          if (res.status === 429) {
+            const isVi = uiLang === "vi";
+            thinking.innerHTML = `
+              <div>${escapeHtml(data.error || (isVi ? "Bạn đã dùng hết 15 câu miễn phí hôm nay." : "Daily free limit reached (15 questions/day)."))}</div>
+              <div class="wt-vip-card">
+                <strong style="color:#fde68a;font-size:12.5px;">${isVi ? "⚡ Mở khóa 200 câu/ngày + Bản đồ Công thức PDF" : "⚡ Unlock 200 Q/day + Free Formula Map PDF"}</strong>
+                <div class="wt-vip-card-actions">
+                  <button type="button" class="wt-vip-card-btn" data-vip-act="lead">${isVi ? "🎁 Nhận PDF & Đăng Ký VIP" : "🎁 Free PDF & Join VIP"}</button>
+                  <button type="button" class="wt-vip-card-btn sec" data-vip-act="key">${isVi ? "🔑 Nhập VIP Key" : "🔑 Enter VIP Key"}</button>
+                </div>
+              </div>
+            `;
+            thinking.querySelectorAll("[data-vip-act]").forEach((btn) => {
+              btn.addEventListener("click", () => openVipTarget(btn.getAttribute("data-vip-act")));
+            });
+            return;
+          }
+          if (!res.ok) {
+            throw new Error(data.error || `HTTP ${res.status}`);
+          }
+          const ans = data.answer || "No response.";
+          thinking.innerHTML = renderRichText(ans);
+          history.push({ role: "user", text: q }, { role: "assistant", text: ans });
+        } else {
+          const kb = await loadKB();
+          const hits = localSearchKB(kb, q);
+          if (!hits.length) {
+            thinking.innerHTML = renderRichText(
+              "I couldn't find an exact card for that yet. Try keywords like **8.34**, **7.14**, **SVI**, **grit**, **MBBR**, **UASB**, **DAF**, or **cooling tower**."
+            );
+          } else {
+            const parts = hits.map((h) => {
+              let block = `**${h.title}**\n${h.summary}`;
+              if (h.constants) block += `\nKey numbers: ${h.constants}`;
+              if (h.lab_url) block += `\n→ [Open Interactive Lab](${h.lab_url})`;
+              return block;
+            });
+            thinking.innerHTML = renderRichText(parts.join("\n\n"));
+          }
+        }
+      } catch (err) {
+        thinking.innerHTML = renderRichText(`Sorry, I hit a snag: ${err.message}`);
+      } finally {
+        isSending = false;
+        sendBtn.disabled = false;
+        msgBox.scrollTop = msgBox.scrollHeight;
+      }
+    });
+
+    window.WaterTechChat = {
+      open: () => toggleDrawer(true),
+      close: () => toggleDrawer(false),
+      toggle: () => toggleDrawer(),
+      ask: (question) => {
+        toggleDrawer(true);
+        if (question && typeof question === "string") {
+          input.value = question.trim();
+          form.dispatchEvent(new Event("submit", { cancelable: true }));
+        }
+      },
+    };
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initUI);
+  } else {
+    initUI();
+  }
+})();

@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>WWTP Hydraulic Profile Blueprint Lab — WaterTech Explained</title>
+<style>
+  :root {
+    --bg: #050d17; --panel: rgba(9, 24, 42, 0.92); --border: #1d4368;
+    --cyan: #38bdf8; --green: #10b981; --amber: #f59e0b; --red: #ef4444; --purple: #a78bfa;
+    --text: #f1f5f9; --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; background: var(--bg); color: var(--text); font-family: "Inter", "Segoe UI", system-ui, sans-serif; overflow: hidden; }
+  canvas#sim { display: block; width: 100%; height: 100%; }
+  .hud-top { position: fixed; top: 20px; left: 24px; right: 24px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; z-index: 10; }
+  .brand-pill { display: inline-flex; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--border); border-radius: 999px; padding: 10px 18px; font-weight: 800; font-size: 16px; color: var(--cyan); box-shadow: 0 8px 24px rgba(0,0,0,0.45); pointer-events: auto; text-decoration: none; }
+  .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
+  .chap-pill { background: rgba(14, 42, 68, 0.92); border: 1px solid var(--cyan); border-radius: 999px; padding: 10px 18px; font-weight: 900; font-size: 15px; letter-spacing: 0.8px; color: #e0f2fe; text-transform: uppercase; }
+  .hud-bottom { position: fixed; left: 24px; right: 24px; bottom: 26px; display: flex; flex-direction: column; gap: 12px; pointer-events: none; z-index: 10; }
+  .caption-card { background: rgba(6, 17, 30, 0.92); border: 1px solid var(--border); border-left: 5px solid var(--cyan); border-radius: 14px; padding: 16px 22px; box-shadow: 0 12px 32px rgba(0,0,0,0.55); }
+  .caption-sub { font-size: 14px; font-weight: 900; letter-spacing: 0.9px; color: var(--amber); text-transform: uppercase; margin-bottom: 6px; }
+  .caption-main { font-size: 22px; font-weight: 700; line-height: 1.35; color: #f8fafc; }
+  .prog-track { width: 100%; height: 6px; border-radius: 999px; background: rgba(148, 163, 184, 0.22); overflow: hidden; }
+  .prog-fill { width: 0%; height: 100%; background: linear-gradient(90deg, var(--cyan), var(--green)); }
+  .controls { position: fixed; left: 24px; right: 24px; bottom: 138px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 12px 18px; z-index: 20; }
+  body.capture-mode .controls { display: none !important; }
+  .ctrl-group { display: inline-flex; align-items: center; gap: 8px; flex: 1 1 200px; }
+  .controls label { font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .controls input[type=range] { flex: 1; min-width: 90px; accent-color: var(--cyan); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .btn { background: #0f2942; color: #e2e8f0; border: 1px solid #2b547e; border-radius: 8px; padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .btn:hover { border-color: var(--cyan); color: #fff; }
+  .btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  .btn.danger.active { background: #b91c1c; border-color: #f87171; }
+  @media (max-aspect-ratio: 3/4) {
+    body.capture-mode .hud-top { top: 48px; left: 36px; right: 36px; flex-direction: column; align-items: flex-start; gap: 12px; }
+    body.capture-mode .brand-pill { font-size: 22px; padding: 12px 22px; }
+    body.capture-mode .chap-pill { font-size: 20px; padding: 10px 20px; }
+    body.capture-mode .hud-bottom { bottom: 64px; left: 36px; right: 36px; }
+    body.capture-mode .caption-card { padding: 24px 28px; border-left-width: 7px; }
+    body.capture-mode .caption-sub { font-size: 20px; margin-bottom: 10px; }
+    body.capture-mode .caption-main { font-size: 32px; line-height: 1.32; }
+  }
+</style>
+<link rel="stylesheet" href="sim_responsive.css?v=2" />
+</head>
+<body>
+<div class="hud-top">
+  <a class="brand-pill" href="../index.html" title="Back to WaterTech Web Lab"><span class="brand-dot"></span><span class="back-txt">← WEB LAB · </span>@WATERTECHEXPLAINED</a>
+  <div class="chap-pill" id="capPill">HYDRAULIC PROFILE CAD SECTION · STRICTLY DOWNHILL</div>
+</div>
+<div class="stage-wrap"><canvas id="sim"></canvas></div>
+<div class="bottom-dock">
+  <div class="controls" id="controls">
+    <div class="ctrl-group">
+      <label for="flowSlider">Flow Factor: <strong id="flowVal" style="color:#38bdf8">1.0× Avg (10,000 m³/d)</strong></label>
+      <input id="flowSlider" type="range" min="1.0" max="2.5" step="0.1" value="1.0" />
+    </div>
+    <div class="btn-row">
+      <button class="btn active" data-mode="gravity_clean">⬇️ Monolithic Gravity CAD</button>
+      <button class="btn danger" data-mode="submerged_weir">🌊 15cm Error / Backwater Flood</button>
+      <button class="btn danger" data-mode="double_pump">⚙️ Bad Re-Pump Before Clarifier</button>
+    </div>
+  </div>
+  <div class="hud-bottom">
+    <div class="caption-card">
+      <div class="caption-sub" id="capSub">MONOLITHIC CONCRETE BLOCK (+0.00 M WALL · -4.70 M SLAB) · WATER STEPS DOWNHILL 5–15 CM/STAGE</div>
+      <div class="caption-main" id="capMain">Real plants pour ONE flat monolithic slab (-4.70 m) &amp; uniform top wall (+0.00 m) — while pipe inverts and V-notch weirs step the water level strictly downhill!</div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const CAPTURE = new URLSearchParams(window.location.search).get("capture") === "1";
+  if (CAPTURE) document.body.classList.add("capture-mode");
+  const canvas = document.getElementById("sim"), ctx = canvas.getContext("2d");
+  const capPill = document.getElementById("capPill"), capSub = document.getElementById("capSub"), capMain = document.getElementById("capMain"), progFill = document.getElementById("progFill");
+  const flowSlider = document.getElementById("flowSlider"), flowVal = document.getElementById("flowVal");
+
+  let seed = 88421;
+  const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+
+  const state = {
+    scene: "sim",             // sim | backwards_calc | cost_matrix
+    mode: "gravity_clean",    // gravity_clean | submerged_weir | double_pump
+    flowFactor: 1.0,          // 1.0 (average) .. 2.5 (peak storm)
+    targetFlow: 1.0,
+    highlight: null,
+    callout: null,
+    time: 0,
+    tick: 0
+  };
+
+  // Water tracer particles across biological gravity train (Anoxic -> Aero1 -> Aero2 -> Clarifier -> Disinfection -> Outfall)
+  const particles = [];
+  for (let i = 0; i < 120; i++) {
+    particles.push({
+      u: rand(),
+      depth: 0.12 + rand() * 0.72,
+      spd: 0.048 + rand() * 0.032,
+      size: 2.0 + rand() * 2.0
+    });
+  }
+
+  // Reusable architectural concrete 45-degree hatch pattern
+  let concretePat = null;
+  function getConcretePattern() {
+    if (concretePat) return concretePat;
+    const p = document.createElement("canvas");
+    p.width = 10; p.height = 10;
+    const pc = p.getContext("2d");
+    pc.fillStyle = "#1e293b";
+    pc.fillRect(0, 0, 10, 10);
+    pc.strokeStyle = "rgba(148, 163, 184, 0.28)";
+    pc.lineWidth = 1;
+    pc.beginPath(); pc.moveTo(0, 10); pc.lineTo(10, 0); pc.stroke();
+    concretePat = ctx.createPattern(p, "repeat");
+    return concretePat;
+  }
+
+  function computeHydraulics() {
+    // Authentic Monolithic Reinforced Concrete WWTP Hydraulic Profile (Datum +0.00 m Top of Wall, -4.70 m Flat Base Slab)
+    // 10,000 m^3/day Average Design Flow -> 25,000 m^3/day Peak Storm Flow (PF = 2.5x)
+    // Note: Real tanks share uniform +0.00 m coping and -4.70 m base slab; WATER SURFACE steps downhill cleanly by 10-20 cm per stage!
+    const pf = state.flowFactor;
+    const flowM3d = Math.round(10000 * pf);
+    const qScale = (pf - 1.0) / 1.5; // 0..1
+
+    // Equalization tank buffers variable incoming flow (-2.80m avg -> -0.75m peak storm)
+    const eqWsel = +(-2.60 + qScale * 1.85).toFixed(2);
+
+    // Receiving outfall / river HWL
+    const riverWsel = state.mode === "submerged_weir"
+      ? +(-0.62 + qScale * 0.24).toFixed(2)  // High flood tailwater above outfall (-0.38m at peak!)
+      : +(-1.65 + qScale * 0.30).toFixed(2); // Properly designed below outfall (-1.35m at 100-yr HWL)
+
+    // Inter-stage hydraulic headlosses scale with Q^2 (small 5-15 cm at avg, rising at 2.5x peak!)
+    const dhFlume = 0.16 + qScale * 0.10;
+    const dhClar  = 0.20 + qScale * 0.12; // V-notch weir free-fall (>=12 cm air gap) + launder + D300 pipe
+    const dhAero  = 0.12 + qScale * 0.08; // Multi-cell baffle screens & D250 transfer pipes
+    const dhAnox  = 0.08 + qScale * 0.06;
+
+    let wsel, submerged = false, flocBroken = false, pumpKw = 36, cost30YrUsd = 740000;
+
+    if (state.mode === "gravity_clean") {
+      // Calculated BACKWARDS from Outfall (-1.35m) -> Disinfection (-0.95m) -> Clarifier (-0.65m) -> Aero (-0.50m) -> Anoxic (-0.38m)
+      // Freeboard stays safely below +0.00 m Top of Wall even at 2.5x storm peak!
+      const dis = +Math.max(-1.08, riverWsel + dhFlume + 0.25).toFixed(2);
+      const clar = +Math.max(-0.78, dis + dhClar).toFixed(2);
+      const aero2 = +Math.max(-0.62, clar + 0.12 + qScale * 0.04).toFixed(2);
+      const aero1 = +Math.max(-0.52, aero2 + dhAero * 0.65).toFixed(2);
+      const anox = +Math.max(-0.42, aero1 + dhAnox).toFixed(2);
+      wsel = { eq: eqWsel, anox, aero1, aero2, clar, dis, river: riverWsel };
+      pumpKw = Math.round(24 + pf * 12);
+      cost30YrUsd = 740000;
+    } else if (state.mode === "submerged_weir") {
+      // River flood tailwater (-0.62m..-0.38m) propagates BACKWATER UPSTREAM, drowning Parshall flume, Clarifier V-notch weir (-0.65m), and overtopping +0.00m wall!
+      const dis = +(riverWsel + 0.16 + qScale * 0.08).toFixed(2);
+      const clar = +(dis + 0.18 + qScale * 0.08).toFixed(2);
+      const aero2 = +(clar + 0.14 + qScale * 0.06).toFixed(2);
+      const aero1 = +(aero2 + 0.12 + qScale * 0.05).toFixed(2);
+      const anox = +(aero1 + 0.10 + qScale * 0.05).toFixed(2); // Overtops +0.00 m concrete wall!
+      wsel = { eq: eqWsel, anox, aero1, aero2, clar, dis, river: riverWsel };
+      submerged = true;
+      pumpKw = Math.round(28 + pf * 14);
+      cost30YrUsd = 1480000;
+    } else {
+      // Bad flat design: forgot 15-20 cm elevation allowance between Aero & Clarifier -> forced to drop Intermediate Pump P2 between Aero2 & Clarifier!
+      const dis = +(-0.98 + qScale * 0.10).toFixed(2);
+      const clar = +(-0.58 + qScale * 0.10).toFixed(2);   // Re-lifted into Clarifier!
+      const aero2 = +(-1.35 + qScale * 0.12).toFixed(2);  // Too low to gravity-feed Clarifier!
+      const aero1 = +(-1.22 + qScale * 0.10).toFixed(2);
+      const anox = +(-1.10 + qScale * 0.10).toFixed(2);
+      wsel = { eq: eqWsel, anox, aero1, aero2, clar, dis, river: riverWsel };
+      flocBroken = true;
+      pumpKw = Math.round(44 + pf * 22);
+      cost30YrUsd = 1280000;
+    }
+
+    const totalDrop = +(wsel.anox - wsel.river).toFixed(2);
+    const freeboard = +(0.0 - wsel.anox).toFixed(2);
+    return { pf, flowM3d, wsel, totalDrop, freeboard, submerged, flocBroken, pumpKw, cost30YrUsd };
+  }
+
+  let W = 1920, H = 1080, DPR = 1;
+  function resize() {
+    DPR = CAPTURE ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+    const wrap = canvas.parentElement;
+    W = CAPTURE ? window.innerWidth : (wrap ? wrap.clientWidth : window.innerWidth);
+    H = CAPTURE ? window.innerHeight : (wrap ? wrap.clientHeight : window.innerHeight);
+    canvas.width = Math.max(320, Math.round(W * DPR));
+    canvas.height = Math.max(240, Math.round(H * DPR));
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  window.addEventListener("resize", () => { resize(); draw(); });
+  resize();
+
+  function rr(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+
+  // Standard engineering CAD elevation triangle marker (▽ -0.45)
+  function drawElevMarker(x, y, valStr, col, alignRight = false) {
+    ctx.save();
+    ctx.strokeStyle = col;
+    ctx.fillStyle = col;
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.lineTo(x - 4.5, y - 7);
+    ctx.lineTo(x + 4.5, y - 7);
+    ctx.closePath();
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x - 6, y);
+    ctx.lineTo(x + 6, y);
+    ctx.stroke();
+    ctx.font = "800 10.5px Inter, monospace";
+    ctx.textAlign = alignRight ? "right" : "left";
+    ctx.fillText(valStr, alignRight ? x - 8 : x + 8, y - 2);
+    ctx.restore();
+  }
+
+  function step(dt) {
+    state.time += dt;
+    state.tick++;
+    state.flowFactor += (state.targetFlow - state.flowFactor) * Math.min(1, dt * 6);
+    const speedMult = 0.72 + (state.flowFactor - 1.0) * 0.55;
+    for (const p of particles) {
+      p.u += p.spd * speedMult * dt;
+      if (p.u > 1.0) { p.u = 0.0; p.depth = 0.14 + rand() * 0.68; }
+    }
+  }
+
+  function drawTopHUDCards(ph, x0, y0, totalW, portrait) {
+    const gap = portrait ? 8 : 12;
+    const cols = portrait ? 2 : 4;
+    const rows = portrait ? 2 : 1;
+    const cw = (totalW - gap * (cols - 1)) / cols;
+    const ch = portrait ? 54 : 62;
+    const items = [
+      {
+        label: "ANOXIC INLET WSEL",
+        val: `${ph.wsel.anox >= 0 ? "+" : ""}${ph.wsel.anox.toFixed(2)} m`,
+        sub: ph.freeboard < 0 ? "OVERTOPPING +0.00m!" : `Freeboard ${Math.round(ph.freeboard * 100)} cm`,
+        col: ph.freeboard < 0.08 ? "#ef4444" : "#38bdf8"
+      },
+      {
+        label: "GRAVITY DROP (ΔH)",
+        val: `${ph.totalDrop.toFixed(2)} m`,
+        sub: `Outfall: ${ph.wsel.river.toFixed(2)} m`,
+        col: state.mode === "gravity_clean" ? "#10b981" : "#f59e0b"
+      },
+      {
+        label: "CLARIFIER V-NOTCH",
+        val: ph.submerged ? "DROWNED!" : (ph.flocBroken ? "FLOC SHEAR!" : "FREE-FALL OK"),
+        sub: ph.submerged ? "Backwater washout" : (ph.flocBroken ? "Pump P2 shreds MLSS" : "≥12 cm air drop"),
+        col: ph.submerged || ph.flocBroken ? "#ef4444" : "#10b981"
+      },
+      {
+        label: "30-YR PUMP OPEX",
+        val: `$${(ph.cost30YrUsd / 1e6).toFixed(2)}M`,
+        sub: `${ph.pumpKw} kW @ ${ph.pf.toFixed(1)}× flow`,
+        col: state.mode === "gravity_clean" ? "#10b981" : "#f59e0b"
+      }
+    ];
+
+    items.forEach((it, idx) => {
+      const col = idx % cols, row = Math.floor(idx / cols);
+      const cx = x0 + col * (cw + gap), cy = y0 + row * (ch + gap);
+      ctx.fillStyle = "rgba(9, 25, 44, 0.90)";
+      ctx.strokeStyle = it.col;
+      ctx.lineWidth = 1.6;
+      rr(cx, cy, cw, ch, 10); ctx.fill(); ctx.stroke();
+
+      ctx.textAlign = "left";
+      ctx.font = `800 ${portrait ? 9.5 : 11}px Inter, sans-serif`;
+      ctx.fillStyle = "#94a3b8";
+      ctx.fillText(it.label, cx + 10, cy + 15);
+      ctx.font = `900 ${portrait ? 16 : 20}px Inter, sans-serif`;
+      ctx.fillStyle = it.col;
+      ctx.fillText(it.val, cx + 10, cy + (portrait ? 34 : 39));
+      ctx.font = `700 ${portrait ? 9.5 : 11}px Inter, sans-serif`;
+      ctx.fillStyle = "#cbd5e1";
+      ctx.fillText(it.sub, cx + 10, cy + ch - 6);
+    });
+    return y0 + rows * ch + (rows - 1) * gap;
+  }
+
+  function drawSimScene(ph, topY, botY, padX, portrait) {
+    const innerW = W - padX * 2;
+    const kpiEnd = drawTopHUDCards(ph, padX, topY, innerW, portrait);
+
+    const plotTop = kpiEnd + (portrait ? 16 : 14);
+    const legendH = portrait ? 42 : 24;
+    const plotBot = botY - legendH - 6;
+    const plotH = Math.max(200, plotBot - plotTop);
+
+    const datumAxisW = portrait ? 44 : 56;
+    const stageLeft = padX + datumAxisW;
+    const stageW = innerW - datumAxisW;
+
+    // Elevation mapping: +1.35 m (top sky for overhead header, FM, bridge scraper & Lane 2 labels) down to -5.45 m (below -4.70m/-5.10m monolithic slab + RAS line)
+    const elevMax = 1.45, elevMin = -5.55;
+    const yOf = (m) => plotTop + ((elevMax - m) / (elevMax - elevMin)) * plotH;
+
+    // CAD Blueprint Dark Background
+    ctx.fillStyle = "rgba(6, 18, 32, 0.90)";
+    ctx.strokeStyle = "#1d4368";
+    ctx.lineWidth = 1.5;
+    rr(stageLeft, plotTop, stageW, plotH, 12); ctx.fill(); ctx.stroke();
+
+    // Horizontal CAD elevation gridlines (+0.00 m Datum highlighted in amber!)
+    ctx.font = `700 ${portrait ? 9.5 : 11}px Inter, monospace`;
+    for (let m = -5; m <= 1; m += 1) {
+      const gy = yOf(m);
+      ctx.strokeStyle = m === 0 ? "rgba(245, 158, 11, 0.42)" : "rgba(56, 189, 248, 0.09)";
+      ctx.lineWidth = m === 0 ? 1.5 : 1;
+      ctx.setLineDash(m === 0 ? [6, 4] : []);
+      ctx.beginPath(); ctx.moveTo(stageLeft, gy); ctx.lineTo(stageLeft + stageW, gy); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = m === 0 ? "#fbbf24" : "#64748b";
+      ctx.textAlign = "right";
+      ctx.fillText(`${m >= 0 ? "+" : ""}${m.toFixed(0)}m`, stageLeft - 6, gy + 4);
+    }
+
+    // Lane 1 Header Strip (strictly separated at top edge!)
+    ctx.font = `800 ${portrait ? 9.5 : 12}px Inter, sans-serif`;
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#94a3b8";
+    ctx.fillText("CAD SECTION · WALL +0.00m · MONOLITHIC SLAB -4.70m", stageLeft + 10, plotTop + 16);
+    ctx.textAlign = "right";
+    ctx.fillStyle = state.mode === "gravity_clean" ? "#10b981" : "#f87171";
+    ctx.fillText(
+      state.mode === "gravity_clean" ? "WATER SURFACE STEPS DOWNHILL 10–15 CM/STAGE →"
+      : (state.mode === "submerged_weir" ? "← BACKWATER SURGE DROWNS WEIRS & OVERTOPS +0.00m!" : "⚠ BAD PUMP P2 SHREDS FLOCS BEFORE CLARIFIER!"),
+      stageLeft + stageW - 10, plotTop + 16
+    );
+
+    const sx = (u) => stageLeft + u * stageW;
+
+    // Monolithic Concrete Block Geometry (EQ | ANOXIC | AERO-1 | AERO-2 | CLARIFIER | DISINF/FLUME) + Outfall Channel on right
+    // Shared uniform top wall = +0.00 m, shared flat interior base slab = -4.70 m, slab underside = -5.10 m!
+    const wallT = portrait ? 6 : 9;
+    const monoL = sx(0.03), monoR = sx(0.865);
+    const yWallTop = yOf(0.00);
+    const ySlabTop = yOf(-4.70);
+    const ySlabBot = yOf(-5.10);
+
+    // Sub-compartment inner boundaries (normalized u)
+    const cells = [
+      { id: "eq",    u0: 0.030, u1: 0.175, name: portrait ? "EQ" : "1. EQUALIZATION",     wsel: ph.wsel.eq,    pipeOut: null },
+      { id: "anox",  u0: 0.175, u1: 0.305, name: portrait ? "ANOX" : "2. ANOXIC",         wsel: ph.wsel.anox,  pipeOut: { d: "D250", elev: -0.46 } },
+      { id: "aero1", u0: 0.305, u1: 0.440, name: portrait ? "AERO 1" : "3A. AERO-1",      wsel: ph.wsel.aero1, pipeOut: { d: "D250", elev: -0.52 } },
+      { id: "aero2", u0: 0.440, u1: 0.575, name: portrait ? "AERO 2" : "3B. AERO-2",      wsel: ph.wsel.aero2, pipeOut: { d: "D300", elev: -0.60 } },
+      { id: "clar",  u0: 0.575, u1: 0.755, name: portrait ? "CLARIF" : "4. CLARIFIER",    wsel: ph.wsel.clar,  pipeOut: { d: "D250", elev: -0.78 } },
+      { id: "dis",   u0: 0.755, u1: 0.865, name: portrait ? "UV/FLM" : "5. UV+FLUME",     wsel: ph.wsel.dis,   pipeOut: { d: "D300", elev: -1.10 } }
+    ];
+    const riverX0 = sx(0.895), riverX1 = sx(0.985);
+
+    // 1) Draw Water Bodies inside every monolithic concrete cell FIRST (so crisp concrete walls & equipment draw cleanly over them!)
+    cells.forEach((c, idx) => {
+      const xA = sx(c.u0) + wallT * 0.5, xB = sx(c.u1) - wallT * 0.5;
+      const bw = xB - xA;
+      const overtop = c.wsel > 0.0;
+      const yW = yOf(c.wsel);
+      const yBot = c.id === "clar" ? ySlabTop : ySlabTop;
+
+      const grad = ctx.createLinearGradient(0, yW, 0, yBot);
+      if (c.id === "eq") {
+        grad.addColorStop(0, "rgba(133, 102, 72, 0.80)");
+        grad.addColorStop(1, "rgba(68, 50, 34, 0.92)");
+      } else if (overtop || (state.mode === "submerged_weir" && idx >= 4)) {
+        grad.addColorStop(0, "rgba(239, 68, 68, 0.78)");
+        grad.addColorStop(1, "rgba(127, 29, 29, 0.90)");
+      } else if (c.id === "dis") {
+        grad.addColorStop(0, "rgba(167, 139, 250, 0.72)");
+        grad.addColorStop(1, "rgba(76, 29, 149, 0.88)");
+      } else {
+        const cl = idx / 5;
+        grad.addColorStop(0, `rgba(${Math.round(78 - cl * 48)}, ${Math.round(165 + cl * 50)}, ${Math.round(215 + cl * 35)}, 0.78)`);
+        grad.addColorStop(1, `rgba(${Math.round(20 - cl * 12)}, ${Math.round(68 + cl * 35)}, ${Math.round(122 + cl * 38)}, 0.92)`);
+      }
+      ctx.fillStyle = grad;
+      ctx.fillRect(xA, yW, bw, Math.max(4, yBot - yW));
+
+      // Animated surface wave line
+      ctx.strokeStyle = overtop ? "#fca5a5" : "#bae6fd";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let rx = xA; rx <= xB; rx += 5) {
+        const wy = yW + Math.sin(rx * 0.14 - state.time * 5.2) * 1.6;
+        if (rx === xA) ctx.moveTo(rx, wy); else ctx.lineTo(rx, wy);
+      }
+      ctx.stroke();
+
+      // Clarifier V-notch effluent launder pocket on right edge of clarifier
+      if (c.id === "clar") {
+        const launderW = portrait ? 14 : 22;
+        const weirY = yOf(-0.68);
+        const launderBotY = yOf(-1.15);
+        // Effluent launder box
+        ctx.fillStyle = ph.submerged ? "rgba(239,68,68,0.65)" : "rgba(56,189,248,0.45)";
+        ctx.fillRect(xB - launderW, ph.submerged ? yW : yOf(-0.84), launderW, launderBotY - (ph.submerged ? yW : yOf(-0.84)));
+        ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(xB - launderW, weirY); ctx.lineTo(xB - launderW, launderBotY); ctx.lineTo(xB, launderBotY);
+        ctx.stroke();
+        // V-notch teeth
+        ctx.strokeStyle = ph.submerged ? "#ef4444" : "#34d399"; ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(xB - launderW - 3, weirY - 3);
+        ctx.lineTo(xB - launderW, weirY + 3);
+        ctx.lineTo(xB - launderW + 3, weirY - 3);
+        ctx.stroke();
+      }
+    });
+
+    // Receiving Outfall / River Water Body on far right
+    const yRivW = yOf(ph.wsel.river);
+    const rivGrad = ctx.createLinearGradient(0, yRivW, 0, yOf(-2.8));
+    rivGrad.addColorStop(0, state.mode === "submerged_weir" ? "rgba(239,68,68,0.72)" : "rgba(16,185,129,0.78)");
+    rivGrad.addColorStop(1, state.mode === "submerged_weir" ? "rgba(127,29,29,0.88)" : "rgba(6,78,59,0.90)");
+    ctx.fillStyle = rivGrad;
+    ctx.fillRect(riverX0, yRivW, riverX1 - riverX0, yOf(-2.8) - yRivW);
+    ctx.strokeStyle = "#6ee7b7"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(riverX0, yRivW); ctx.lineTo(riverX1, yRivW); ctx.stroke();
+
+    // 2) Draw MONOLITHIC REINFORCED CONCRETE STRUCTURE (Hatched Flat Base Slab + Uniform +0.00m Partition Walls + Clarifier Sloped Hopper!)
+    const pat = getConcretePattern();
+    ctx.fillStyle = pat;
+    ctx.strokeStyle = "#94a3b8";
+    ctx.lineWidth = 1.6;
+
+    // Continuous flat monolithic foundation base slab (-4.70 m to -5.10 m) with anti-buoyancy toe flanges!
+    const toe = portrait ? 10 : 18;
+    ctx.fillRect(monoL - toe, ySlabTop, (monoR - monoL) + toe * 2, ySlabBot - ySlabTop);
+    ctx.strokeRect(monoL - toe, ySlabTop, (monoR - monoL) + toe * 2, ySlabBot - ySlabTop);
+
+    // Clarifier 30-degree sloped conical sludge hopper (just like real STP-CO04/CO05!)
+    const clarC = cells[4];
+    const clX0 = sx(clarC.u0) + wallT * 0.5, clX1 = sx(clarC.u1) - wallT * 0.5;
+    const clMid = (clX0 + clX1) * 0.5;
+    const hopTopY = yOf(-3.45);
+    ctx.beginPath();
+    ctx.moveTo(clX0, hopTopY);
+    ctx.lineTo(clMid - (portrait ? 7 : 12), ySlabTop);
+    ctx.lineTo(clX0, ySlabTop);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(clX1, hopTopY);
+    ctx.lineTo(clMid + (portrait ? 7 : 12), ySlabTop);
+    ctx.lineTo(clX1, ySlabTop);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    // Disinfection / Monitoring Flume raised bench floor (typical shallower effluent channel -2.10m on monolithic fill)
+    const disC = cells[5];
+    const dX0 = sx(disC.u0) + wallT * 0.5, dX1 = sx(disC.u1) - wallT * 0.5;
+    ctx.fillRect(dX0, yOf(-2.20), dX1 - dX0, ySlabTop - yOf(-2.20));
+    ctx.strokeRect(dX0, yOf(-2.20), dX1 - dX0, ySlabTop - yOf(-2.20));
+
+    // Uniform vertical reinforced concrete walls (+0.00 m down to -4.70 m)
+    const wallUs = [0.030, 0.175, 0.305, 0.440, 0.575, 0.755, 0.865];
+    wallUs.forEach((u, i) => {
+      const wx = sx(u) - wallT * 0.5;
+      const isHi = (state.highlight === "clar" && (i === 4 || i === 5)) || (state.highlight === "eq" && i <= 1);
+      ctx.fillStyle = pat;
+      ctx.fillRect(wx, yWallTop, wallT, ySlabTop - yWallTop);
+      ctx.strokeStyle = isHi ? "#fbbf24" : "#94a3b8";
+      ctx.lineWidth = isHi ? 2.2 : 1.5;
+      ctx.strokeRect(wx, yWallTop, wallT, ySlabTop - yWallTop);
+    });
+
+    // Riverbank concrete outfall headwall
+    ctx.fillStyle = pat; ctx.strokeStyle = "#64748b"; ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(riverX0 - 6, yOf(-0.20));
+    ctx.lineTo(riverX0, yOf(-0.20));
+    ctx.lineTo(riverX0 + 14, yOf(-2.80));
+    ctx.lineTo(riverX1, yOf(-2.80));
+    ctx.lineTo(riverX1, yOf(-3.10));
+    ctx.lineTo(riverX0 - 6, yOf(-3.10));
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    // 3) Draw Authentic Internal Process & Mechanical Equipment (matching real CAD drawings!)
+    // 3a. Equalization Tank: Incoming Sewer (-0.80m) + Twin Submersible Lift Pumps + Overhead Discharge Header (+0.35m) + Flowmeter (FM)!
+    const eqX0 = sx(cells[0].u0), eqX1 = sx(cells[0].u1), eqMid = (eqX0 + eqX1) * 0.5;
+    const anoxInX = sx(cells[1].u0) + (portrait ? 12 : 22);
+    // Incoming gravity pipe from Headworks/Screens into EQ
+    ctx.fillStyle = "#475569"; ctx.fillRect(stageLeft + 2, yOf(-0.75) - 6, eqX0 - stageLeft, 12);
+    ctx.fillStyle = "#92663a"; ctx.fillRect(stageLeft + 2, yOf(-0.75) - 2, eqX0 - stageLeft, 6);
+
+    // Submersible lift pump inside EQ bottom
+    const p1X = eqMid + (portrait ? 6 : 12), p1Y = ySlabTop - (portrait ? 12 : 16);
+    const headerY = yOf(0.40);
+    ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = portrait ? 3.5 : 5;
+    ctx.beginPath();
+    ctx.moveTo(p1X, p1Y);
+    ctx.lineTo(p1X, headerY);
+    ctx.lineTo(anoxInX, headerY);
+    ctx.lineTo(anoxInX, yOf(ph.wsel.anox - 0.15));
+    ctx.stroke();
+
+    // Pump icon + spinning impeller
+    ctx.fillStyle = "#f59e0b";
+    ctx.beginPath(); ctx.arc(p1X, p1Y, portrait ? 8 : 11, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.8;
+    for (let b = 0; b < 4; b++) {
+      const a = state.time * 8 + b * Math.PI * 0.5;
+      ctx.beginPath(); ctx.moveTo(p1X, p1Y); ctx.lineTo(p1X + Math.cos(a) * (portrait ? 6 : 8), p1Y + Math.sin(a) * (portrait ? 6 : 8)); ctx.stroke();
+    }
+    // Flowmeter (FM) symbol on overhead pump discharge header!
+    const fmX = (p1X + anoxInX) * 0.5;
+    ctx.fillStyle = "#0f172a"; ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.arc(fmX, headerY, portrait ? 8 : 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "#fef08a"; ctx.font = `900 ${portrait ? 8 : 10}px Inter, sans-serif`; ctx.textAlign = "center";
+    ctx.fillText("FM", fmX, headerY + 3.5);
+
+    // Animated pressure dots along lift riser
+    ctx.fillStyle = "#fef08a";
+    for (let k = 0; k < 4; k++) {
+      const fr = (state.time * 0.8 + k * 0.25) % 1;
+      const py = p1Y - fr * (p1Y - headerY);
+      ctx.beginPath(); ctx.arc(p1X, py, 2.2, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // 3b. Anoxic Tank: Submersible Mixer
+    const anX = sx((cells[1].u0 + cells[1].u1) * 0.5), mixY = yOf(-3.4);
+    ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(anX, yWallTop); ctx.lineTo(anX, mixY); ctx.stroke();
+    ctx.fillStyle = "#38bdf8"; ctx.fillRect(anX - 8, mixY - 5, 16, 10);
+
+    // 3c. Aeration / MBBR Cells (3A & 3B): Fine EPDM Diffuser grid on floor + rising bubbles + submerged perforated screen
+    [cells[2], cells[3]].forEach((ac, ci) => {
+      const xA = sx(ac.u0) + wallT, xB = sx(ac.u1) - wallT;
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(xA + 6, ySlabTop - 7); ctx.lineTo(xB - 6, ySlabTop - 7); ctx.stroke();
+      ctx.fillStyle = "rgba(186, 230, 253, 0.65)";
+      for (let b = 0; b < 11; b++) {
+        const bx = xA + 10 + ((b * 19 + ci * 7) % Math.max(18, xB - xA - 20));
+        const by = ySlabTop - 10 - (((state.time * 44 + b * 23) % Math.max(24, ySlabTop - yOf(ac.wsel) - 16)));
+        ctx.beginPath(); ctx.arc(bx, by, 1.7, 0, Math.PI * 2); ctx.fill();
+      }
+    });
+
+    // 3d. Secondary Clarifier: Top Scraper Bridge + Drive Motor + Center Feed Well + Bottom RAS Return Pipe!
+    const bridgeY = yWallTop - (portrait ? 6 : 8);
+    ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 2.4;
+    ctx.beginPath(); ctx.moveTo(clX0 - 2, bridgeY); ctx.lineTo(clX1 + 2, bridgeY); ctx.stroke();
+    // Drive motor at center of bridge
+    ctx.fillStyle = "#38bdf8"; ctx.fillRect(clMid - 6, bridgeY - 12, 12, 12);
+    // Center shaft + bottom scraper blades + cylindrical center feed well
+    ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(clMid, bridgeY); ctx.lineTo(clMid, ySlabTop - 4); ctx.stroke();
+    ctx.strokeRect(clMid - (portrait ? 11 : 16), yOf(-0.20), portrait ? 22 : 32, yOf(-2.40) - yOf(-0.20));
+    // RAS sludge return pipe underneath monolithic slab (Clarifier hopper -> Anoxic)
+    const rasY = ySlabBot + (portrait ? 10 : 14);
+    ctx.strokeStyle = "rgba(245, 158, 11, 0.55)"; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
+    ctx.beginPath();
+    ctx.moveTo(clMid, ySlabTop); ctx.lineTo(clMid, rasY); ctx.lineTo(anX, rasY); ctx.lineTo(anX, ySlabBot);
+    ctx.stroke(); ctx.setLineDash([]);
+    if (!portrait && !state.callout) {
+      ctx.fillStyle = "#fbbf24"; ctx.font = "700 10px Inter, sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("← RAS SLUDGE RETURN (D150) — GRAVITY HOPPER TO ANOXIC", (clMid + anX) * 0.5, rasY - 3);
+    }
+
+    // 3e. Disinfection + Outfall Pipe (with UV sleeves & gravity discharge into river!)
+    const uvY0 = yOf(ph.wsel.dis) + 10;
+    ctx.strokeStyle = "#c084fc"; ctx.lineWidth = 2.2;
+    for (let l = 0; l < 3; l++) {
+      const ly = uvY0 + l * 7;
+      if (ly < yOf(-2.20) - 5) { ctx.beginPath(); ctx.moveTo(dX0 + 8, ly); ctx.lineTo(dX1 - 8, ly); ctx.stroke(); }
+    }
+    // Gravity outfall pipe through wall -> River
+    const outY = yOf(-1.12);
+    ctx.strokeStyle = ph.submerged ? "#ef4444" : "#34d399"; ctx.lineWidth = portrait ? 5 : 7;
+    ctx.beginPath(); ctx.moveTo(dX1 - 2, outY); ctx.lineTo(riverX0 + 8, outY); ctx.stroke();
+
+    // 3f. Inter-tank Horizontal Gravity Transfer Pipes through partition walls (D250/D300!)
+    for (let i = 1; i <= 4; i++) {
+      const c = cells[i];
+      if (!c.pipeOut) continue;
+      const wx = sx(c.u1);
+      const effElev = state.mode === "double_pump" && i <= 2 ? (c.wsel - 0.05) : c.pipeOut.elev;
+      const py = yOf(effElev);
+      if (state.mode === "double_pump" && c.id === "aero2") {
+        // Bad Intermediate Centrifugal Pump P2 between Aero-2 and Clarifier!
+        const p2X = wx, p2Y = yOf(-0.25);
+        ctx.strokeStyle = "#ef4444"; ctx.lineWidth = portrait ? 4 : 5.5;
+        ctx.beginPath();
+        ctx.moveTo(wx - 16, yOf(c.wsel - 0.15)); ctx.lineTo(wx - 16, p2Y);
+        ctx.lineTo(wx + 16, p2Y); ctx.lineTo(wx + 16, yOf(cells[4].wsel - 0.10));
+        ctx.stroke();
+        ctx.fillStyle = "#dc2626";
+        ctx.beginPath(); ctx.arc(p2X, p2Y, portrait ? 9 : 11, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#fff"; ctx.font = `900 ${portrait ? 9 : 10}px Inter, sans-serif`; ctx.textAlign = "center";
+        ctx.fillText("P2", p2X, p2Y + 3.5);
+      } else {
+        ctx.fillStyle = ph.submerged && i >= 4 ? "#ef4444" : "#38bdf8";
+        ctx.fillRect(wx - wallT * 1.3, py - 3.5, wallT * 2.6, 7);
+      }
+    }
+
+    // 4) Bold Dashed HYDRAULIC GRADE LINE (HGL) across the Biological Gravity Train (Anoxic -> River)
+    ctx.strokeStyle = state.mode === "gravity_clean" ? "#fef08a" : "#f87171";
+    ctx.lineWidth = portrait ? 2.4 : 3.2;
+    ctx.setLineDash([8, 5]);
+    ctx.beginPath();
+    for (let i = 1; i < cells.length; i++) {
+      const cx = sx((cells[i].u0 + cells[i].u1) * 0.5);
+      const cy = yOf(cells[i].wsel);
+      if (i === 1) ctx.moveTo(cx, cy); else ctx.lineTo(cx, cy);
+    }
+    ctx.lineTo((riverX0 + riverX1) * 0.5, yRivW);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // 5) Lane 2 Stage Names + Clean CAD Elevation Badges strictly in Sky Lane above +0.00m wall & header!
+    const allLabels = [
+      ...cells.map(c => ({ cx: sx((c.u0 + c.u1) * 0.5), name: c.name, wsel: c.wsel, id: c.id })),
+      { cx: (riverX0 + riverX1) * 0.5, name: portrait ? "OUT" : "6. OUTFALL", wsel: ph.wsel.river, id: "river" }
+    ];
+    const badgeY = Math.max(plotTop + 34, yOf(0.86));
+    allLabels.forEach(lb => {
+      const hi = state.highlight === lb.id;
+      const bw = portrait ? 54 : 102;
+      ctx.fillStyle = "rgba(5, 13, 23, 0.84)";
+      rr(lb.cx - bw * 0.5, badgeY - 12, bw, portrait ? 27 : 31, 6); ctx.fill();
+
+      ctx.textAlign = "center";
+      ctx.font = `900 ${portrait ? 9 : 11}px Inter, sans-serif`;
+      ctx.fillStyle = hi ? "#fbbf24" : "#e2e8f0";
+      ctx.fillText(lb.name, lb.cx, badgeY);
+
+      ctx.font = `800 ${portrait ? 9.5 : 11}px Inter, monospace`;
+      ctx.fillStyle = lb.wsel > 0 ? "#f87171" : (lb.id === "eq" ? "#fbbf24" : "#38bdf8");
+      ctx.fillText(`▽ ${lb.wsel >= 0 ? "+" : ""}${lb.wsel.toFixed(2)}m`, lb.cx, badgeY + (portrait ? 12 : 14));
+    });
+
+    // CAD Datum callouts on left edge of monolithic block (+0.00m wall & -4.70m base slab)
+    if (!portrait) {
+      drawElevMarker(monoL + 10, yWallTop, "+0.00m WALL", "#fbbf24");
+      drawElevMarker(monoL + 10, ySlabTop, "-4.70m SLAB", "#94a3b8");
+    }
+
+    // Animated tracer particles along gravity train (Anoxic -> Outfall)
+    for (const p of particles) {
+      const worldU = 0.18 + p.u * 0.79;
+      const cell = cells.find(c => worldU >= c.u0 + 0.008 && worldU <= c.u1 - 0.008);
+      if (!cell) continue;
+      const px = sx(worldU);
+      const topW = yOf(cell.wsel) + 8;
+      const botW = (cell.id === "dis" ? yOf(-2.20) : (cell.id === "clar" ? hopTopY : ySlabTop)) - 8;
+      if (botW <= topW + 4) continue;
+      const py = topW + p.depth * (botW - topW);
+      const shattered = state.mode === "double_pump" && cell.id === "clar";
+      ctx.fillStyle = shattered ? "rgba(248, 113, 113, 0.88)" : (cell.id === "dis" ? "rgba(196, 181, 253, 0.85)" : "rgba(224, 242, 254, 0.72)");
+      ctx.beginPath(); ctx.arc(px, py, shattered ? 1.4 : p.size, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Center callout pill — auto-measured width so text NEVER overflows pill border!
+    if (state.callout) {
+      let fontSize = portrait ? 10.5 : 13;
+      ctx.font = `800 ${fontSize}px Inter, sans-serif`;
+      const maxPillW = stageW - 24;
+      while (fontSize > 8.5 && ctx.measureText(state.callout).width + 28 > maxPillW) {
+        fontSize -= 0.5;
+        ctx.font = `800 ${fontSize}px Inter, sans-serif`;
+      }
+      const cw = Math.min(maxPillW, Math.max(portrait ? 260 : 420, ctx.measureText(state.callout).width + 32));
+      const cx = stageLeft + (stageW - cw) * 0.5;
+      const cy = plotBot - (portrait ? 38 : 42);
+      ctx.fillStyle = "rgba(15, 23, 42, 0.96)";
+      ctx.strokeStyle = state.mode === "gravity_clean" ? "#10b981" : "#f59e0b";
+      ctx.lineWidth = 2;
+      rr(cx, cy, cw, portrait ? 30 : 34, 10); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#f8fafc";
+      ctx.textAlign = "center";
+      ctx.fillText(state.callout, cx + cw * 0.5, cy + (portrait ? 19 : 21));
+    }
+
+    // Bottom Legend (2 rows on portrait tablet, 1 row on landscape)
+    const legItems = [
+      { col: "#fef08a", txt: "Hydraulic Grade Line (HGL)" },
+      { col: "#f59e0b", txt: "EQ Lift Pump + Flowmeter (FM)" },
+      { col: "#34d399", txt: "V-Notch Weir (≥12cm Free-Fall)" },
+      { col: "#ef4444", txt: "Backwater Flood / Floc Shear" }
+    ];
+    ctx.font = `700 ${portrait ? 10 : 12}px Inter, sans-serif`;
+    ctx.textAlign = "left";
+    if (portrait) {
+      const halfW = innerW / 2;
+      legItems.forEach((it, i) => {
+        const col = i % 2, row = Math.floor(i / 2);
+        const lx = padX + col * halfW + 4, ly = plotBot + 15 + row * 18;
+        ctx.fillStyle = it.col; ctx.fillRect(lx, ly - 8, 12, 8);
+        ctx.fillStyle = "#cbd5e1"; ctx.fillText(it.txt, lx + 17, ly);
+      });
+    } else {
+      const stepW = innerW / legItems.length;
+      legItems.forEach((it, i) => {
+        const lx = padX + i * stepW + 8, ly = plotBot + 18;
+        ctx.fillStyle = it.col; ctx.fillRect(lx, ly - 9, 14, 9);
+        ctx.fillStyle = "#cbd5e1"; ctx.fillText(it.txt, lx + 20, ly);
+      });
+    }
+  }
+
+  function drawBackwardsCalcScene(topY, botY, padX, portrait) {
+    const innerW = W - padX * 2;
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#38bdf8";
+    ctx.font = `900 ${portrait ? 16 : 26}px Inter, sans-serif`;
+    ctx.fillText("RULE #1: ALWAYS CALCULATE WATER ELEVATIONS BACKWARDS!", W * 0.5, topY + (portrait ? 22 : 30));
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = `700 ${portrait ? 11.5 : 15}px Inter, sans-serif`;
+    ctx.fillText("Keep Monolithic Slab Flat (-4.70m) & Top Wall Uniform (+0.00m) — Step WATER LEVEL Up From Outfall!", W * 0.5, topY + (portrait ? 42 : 56));
+
+    const steps = [
+      { id: "s1", num: "STEP 1 (ANCHOR)", title: "Outfall 100-Yr HWL", val: "-1.35 m", detail: "Fixed receiving river / storm drain flood elevation!", col: "#10b981" },
+      { id: "s2", num: "STEP 2 (+0.35 m)", title: "UV & Parshall Flume", val: "-1.00 m", detail: "Free-discharge monitoring flume + outfall pipe loss", col: "#a78bfa" },
+      { id: "s3", num: "STEP 3 (+0.35 m)", title: "Clarifier V-Notch", val: "-0.65 m", detail: "D250 launder + ≥12 cm air drop over V-notch teeth!", col: "#22d3ee" },
+      { id: "s4", num: "STEP 4 (+0.15 m)", title: "Aeration / MBBR", val: "-0.50 m", detail: "D300 transfer pipe + perforated screen headloss", col: "#38bdf8" },
+      { id: "s5", num: "STEP 5 (+0.12 m)", title: "Anoxic Inlet WSEL", val: "-0.38 m", detail: "Leaves 38 cm safe freeboard below +0.00 m coping!", col: "#f59e0b" }
+    ];
+
+    const startY = topY + (portrait ? 58 : 80);
+    const availH = botY - startY - 12;
+
+    if (portrait) {
+      const gap = 10, ch = Math.min(92, (availH - gap * 4) / 5);
+      steps.forEach((st, idx) => {
+        const cy = startY + idx * (ch + gap);
+        const hi = state.highlight === st.id;
+        ctx.fillStyle = hi ? "rgba(14, 48, 78, 0.96)" : "rgba(9, 24, 42, 0.90)";
+        ctx.strokeStyle = hi ? "#fbbf24" : st.col; ctx.lineWidth = hi ? 3 : 1.6;
+        rr(padX, cy, innerW, ch, 12); ctx.fill(); ctx.stroke();
+
+        ctx.textAlign = "left";
+        ctx.fillStyle = st.col; ctx.font = "900 11px Inter, sans-serif";
+        ctx.fillText(st.num, padX + 14, cy + 20);
+        ctx.fillStyle = "#f8fafc"; ctx.font = "900 16px Inter, sans-serif";
+        ctx.fillText(st.title, padX + 14, cy + 42);
+        ctx.fillStyle = "#cbd5e1"; ctx.font = "600 12px Inter, sans-serif";
+        ctx.fillText(st.detail, padX + 14, cy + ch - 12);
+
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#fef08a"; ctx.font = "900 22px Inter, monospace";
+        ctx.fillText(st.val, padX + innerW - 14, cy + 44);
+      });
+    } else {
+      const gap = 34, cw = (innerW - gap * 4) / 5;
+      const ch = Math.min(280, availH * 0.78), cy = startY + (availH - ch) * 0.42;
+      const ordered = [...steps].reverse();
+      ordered.forEach((st, pos) => {
+        const cx = padX + pos * (cw + gap);
+        const hi = state.highlight === st.id;
+        ctx.fillStyle = hi ? "rgba(14, 48, 78, 0.96)" : "rgba(9, 24, 42, 0.90)";
+        ctx.strokeStyle = hi ? "#fbbf24" : st.col; ctx.lineWidth = hi ? 3.5 : 1.8;
+        rr(cx, cy, cw, ch, 14); ctx.fill(); ctx.stroke();
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = st.col; ctx.font = "900 13px Inter, sans-serif";
+        ctx.fillText(st.num, cx + cw * 0.5, cy + 32);
+        ctx.fillStyle = "#f8fafc"; ctx.font = "900 19px Inter, sans-serif";
+        ctx.fillText(st.title, cx + cw * 0.5, cy + 72);
+        ctx.fillStyle = "#fef08a"; ctx.font = "900 34px Inter, monospace";
+        ctx.fillText(st.val, cx + cw * 0.5, cy + 132);
+
+        ctx.fillStyle = "#cbd5e1"; ctx.font = "600 13.5px Inter, sans-serif";
+        const words = st.detail.split(" ");
+        let line = "", ly = cy + 178;
+        for (const w of words) {
+          const test = line ? line + " " + w : w;
+          if (ctx.measureText(test).width > cw - 24) {
+            ctx.fillText(line, cx + cw * 0.5, ly); line = w; ly += 20;
+          } else line = test;
+        }
+        if (line) ctx.fillText(line, cx + cw * 0.5, ly);
+
+        if (pos > 0) {
+          ctx.fillStyle = "#fbbf24"; ctx.font = "900 28px Inter, sans-serif";
+          ctx.fillText("←", cx - gap * 0.5, cy + ch * 0.5 + 8);
+        }
+      });
+      ctx.fillStyle = "#94a3b8"; ctx.font = "800 14px Inter, sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("← CALCULATION DIRECTION (BACKWARDS FROM OUTFALL)   |   WATER FLOW DIRECTION (5–15 CM STEPS DOWNHILL) →", W * 0.5, cy + ch + 34);
+    }
+  }
+
+  function drawCostMatrixScene(topY, botY, padX, portrait) {
+    const innerW = W - padX * 2;
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#38bdf8";
+    ctx.font = `900 ${portrait ? 17 : 26}px Inter, sans-serif`;
+    ctx.fillText("30-YEAR LIFECYCLE IMPACT · 10,000 m³/DAY PLANT", W * 0.5, topY + (portrait ? 22 : 30));
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = `700 ${portrait ? 12 : 15}px Inter, sans-serif`;
+    ctx.fillText("Why 15 cm of pipe-invert or weir error on a CAD drawing costs over $500,000 across 30 years", W * 0.5, topY + (portrait ? 42 : 56));
+
+    const cols = [
+      {
+        id: "gravity", title: "MONOLITHIC GRAVITY CAD", badge: "DESIGN ENGINEER STANDARD", col: "#10b981",
+        rows: [
+          ["Structure", "1 Flat Slab (-4.7m), Wall +0.0m"],
+          ["Pumping", "Lift ONCE from EQ (+ optional post-clarifier filter)"],
+          ["30-Yr Pump OPEX", "$740,000 (Baseline)"],
+          ["Biological Flocs", "100% Intact (Zero shear!)"],
+          ["2.5× Storm Peak", "38 cm freeboard & V-notch OK"]
+        ]
+      },
+      {
+        id: "error", title: "15 CM UNDER-DESIGNED", badge: "BACKWATER FLOOD", col: "#ef4444",
+        rows: [
+          ["Root Cause", "Ignored 100-yr HWL / screen fouling"],
+          ["Clarifier Weir", "Submerged -> sludge washout!"],
+          ["30-Yr Cost Hit", "$1.48M (Retrofits + Fines)"],
+          ["Flow Metering", "Parshall flume drowned"],
+          ["Concrete Reality", "Cannot jack up poured tanks!"]
+        ]
+      },
+      {
+        id: "repump", title: "RE-PUMP BEFORE CLARIFIER", badge: "FLOC-SHREDDER TRAP", col: "#f59e0b",
+        rows: [
+          ["Pumping", "Extra Pump P2 (Aero -> Clarifier)"],
+          ["Biological Flocs", "SHREDDED by impeller -> turbid!"],
+          ["30-Yr Pump OPEX", "$1.28M (+$540k wasted!)"],
+          ["Valid Re-Pump?", "ONLY AFTER clarifier (clean water)"],
+          ["Storm Risk", "P2 trip floods aerotank!"]
+        ]
+      }
+    ];
+
+    const startY = topY + (portrait ? 58 : 78), availH = botY - startY - 10;
+    if (portrait) {
+      const gap = 10, ch = Math.min(165, (availH - gap * 2) / 3);
+      cols.forEach((c, idx) => {
+        const cy = startY + idx * (ch + gap), hi = state.highlight === c.id;
+        ctx.fillStyle = hi ? "rgba(15, 42, 68, 0.96)" : "rgba(9, 24, 42, 0.90)";
+        ctx.strokeStyle = hi ? "#fbbf24" : c.col; ctx.lineWidth = hi ? 3 : 1.6;
+        rr(padX, cy, innerW, ch, 12); ctx.fill(); ctx.stroke();
+
+        ctx.textAlign = "left";
+        ctx.fillStyle = c.col; ctx.font = "900 12.5px Inter, sans-serif";
+        ctx.fillText(`${c.title} · ${c.badge}`, padX + 12, cy + 21);
+        c.rows.forEach((r, ri) => {
+          const ry = cy + 43 + ri * 22;
+          if (ry > cy + ch - 6) return;
+          ctx.fillStyle = "#94a3b8"; ctx.font = "700 10.5px Inter, sans-serif";
+          ctx.fillText(r[0] + ":", padX + 12, ry);
+          ctx.fillStyle = "#f1f5f9"; ctx.font = "800 11px Inter, sans-serif";
+          ctx.fillText(r[1], padX + 122, ry);
+        });
+      });
+    } else {
+      const gap = 18, cw = (innerW - gap * 2) / 3, ch = Math.min(345, availH * 0.88), cy = startY + (availH - ch) * 0.4;
+      cols.forEach((c, idx) => {
+        const cx = padX + idx * (cw + gap), hi = state.highlight === c.id;
+        ctx.fillStyle = hi ? "rgba(15, 42, 68, 0.96)" : "rgba(9, 24, 42, 0.90)";
+        ctx.strokeStyle = hi ? "#fbbf24" : c.col; ctx.lineWidth = hi ? 3.5 : 2;
+        rr(cx, cy, cw, ch, 14); ctx.fill(); ctx.stroke();
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = c.col; ctx.font = "900 13px Inter, sans-serif";
+        ctx.fillText(c.badge, cx + cw * 0.5, cy + 28);
+        ctx.fillStyle = "#f8fafc"; ctx.font = "900 18px Inter, sans-serif";
+        ctx.fillText(c.title, cx + cw * 0.5, cy + 56);
+
+        ctx.strokeStyle = "rgba(148,163,184,0.22)"; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(cx + 18, cy + 72); ctx.lineTo(cx + cw - 18, cy + 72); ctx.stroke();
+
+        c.rows.forEach((r, ri) => {
+          const ry = cy + 102 + ri * 46;
+          ctx.textAlign = "left";
+          ctx.fillStyle = "#94a3b8"; ctx.font = "700 11.5px Inter, sans-serif";
+          ctx.fillText(r[0].toUpperCase(), cx + 18, ry);
+          ctx.fillStyle = ri === 2 || ri === 1 ? c.col : "#f1f5f9";
+          ctx.font = "800 14px Inter, sans-serif";
+          ctx.fillText(r[1], cx + 18, ry + 18);
+        });
+      });
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+    bgGrad.addColorStop(0, "#050d17"); bgGrad.addColorStop(1, "#081728");
+    ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, W, H);
+
+    const portrait = W < H * 0.92;
+    const padX = portrait ? 14 : 28;
+    const topY = CAPTURE ? (portrait ? 165 : 82) : 12;
+    const botY = CAPTURE ? (portrait ? H - 255 : H - 155) : H - 10;
+
+    const ph = computeHydraulics();
+    if (state.scene === "backwards_calc") drawBackwardsCalcScene(topY, botY, padX, portrait);
+    else if (state.scene === "cost_matrix") drawCostMatrixScene(topY, botY, padX, portrait);
+    else drawSimScene(ph, topY, botY, padX, portrait);
+  }
+
+  function updateHUD() {
+    const ph = computeHydraulics();
+    if (flowVal) {
+      const tag = ph.pf >= 2.2 ? "Storm Peak!" : (ph.pf >= 1.6 ? "Wet Weather" : "Avg Dry");
+      flowVal.textContent = `${ph.pf.toFixed(1)}× (${ph.flowM3d.toLocaleString()} m³/d · ${tag})`;
+      flowVal.style.color = ph.pf >= 2.1 ? "#f87171" : "#38bdf8";
+    }
+    if (!capSub || !capMain) return;
+    if (state.mode === "gravity_clean") {
+      capSub.textContent = `MONOLITHIC CAD (+0.00M WALL · -4.70M SLAB) · WATER ${ph.wsel.anox.toFixed(2)}M → ${ph.wsel.river.toFixed(2)}M`;
+      capMain.textContent = `One flat concrete slab (-4.70 m) & uniform +0.00 m top wall — EQ lifts once via FM header, then pipe inverts & V-notch weirs step water strictly downhill 10–15 cm/stage!`;
+    } else if (state.mode === "submerged_weir") {
+      capSub.textContent = `BACKWATER SURGE · OUTFALL ${ph.wsel.river.toFixed(2)}M DROWNS CLARIFIER V-NOTCH WEIR!`;
+      capMain.textContent = `Missing 15–50 cm of flood margin lets tailwater surge upstream, drowning the Parshall flume & Clarifier V-notch weir and overtopping the +0.00 m wall!`;
+    } else {
+      capSub.textContent = `BAD INTERMEDIATE PUMP P2 · SHREDS BIOLOGICAL FLOCS & WASTES +$540K!`;
+      capMain.textContent = `Never put a centrifugal pump between Aeration and Clarifier (it shreds flocs before settling!). Pumping is only valid in EQ (inlet) or AFTER the clarifier for pressure filters!`;
+    }
+  }
+
+  function applyStateObj(cfg) {
+    if (!cfg) return;
+    if (cfg.scene) state.scene = cfg.scene;
+    if (cfg.mode) {
+      state.mode = cfg.mode;
+      document.querySelectorAll(".btn[data-mode]").forEach(b => b.classList.toggle("active", b.dataset.mode === cfg.mode));
+    }
+    if (typeof cfg.flowFactor === "number") {
+      state.targetFlow = cfg.flowFactor;
+      if (cfg.instant) state.flowFactor = cfg.flowFactor;
+      if (flowSlider) flowSlider.value = String(cfg.flowFactor);
+    }
+    if ("highlight" in cfg) state.highlight = cfg.highlight;
+    if ("callout" in cfg) state.callout = cfg.callout;
+    if (cfg.pill && capPill) capPill.textContent = cfg.pill;
+    if (cfg.sub && capSub) capSub.textContent = cfg.sub;
+    if (cfg.caption && capMain) capMain.textContent = cfg.caption;
+    if (cfg.params) applyStateObj(cfg.params);
+    if (!cfg.caption && !CAPTURE) updateHUD();
+  }
+
+  flowSlider.addEventListener("input", () => applyStateObj({ flowFactor: parseFloat(flowSlider.value) }));
+  document.querySelectorAll(".btn[data-mode]").forEach(btn => btn.addEventListener("click", () => applyStateObj({ mode: btn.dataset.mode })));
+
+  window.__SIM__ = {
+    resize() { resize(); draw(); },
+    setTargetParams(p) { applyStateObj(p); },
+    applyCue(c) { applyStateObj(c); },
+    setProgress(pct) { if (progFill) progFill.style.width = `${Math.max(0, Math.min(100, Number(pct) || 0)).toFixed(2)}%`; },
+    setChapter(p, s, t) { applyStateObj({ pill: p, sub: s, caption: t }); },
+    warmup(n, dt = 1 / 60) { for (let i = 0; i < n; i++) step(dt); draw(); },
+    step(dt = 1 / 60) { step(dt); draw(); return { tick: state.tick, anox: computeHydraulics().wsel.anox }; }
+  };
+
+  updateHUD();
+  draw();
+  if (!CAPTURE) {
+    let last = performance.now();
+    (function loop(now) {
+      const dt = Math.min(0.05, Math.max(0.005, (now - last) / 1000));
+      last = now; step(dt); draw(); requestAnimationFrame(loop);
+    })(last);
+  }
+})();
+</script>
+<script>
+  if (!/[?&]capture=1\b/.test(location.search) && location.protocol.startsWith("http")) {
+    const s = document.createElement("script");
+    s.async = true;
+    s.setAttribute("data-goatcounter", "https://watertech.goatcounter.com/count");
+    s.src = "https://gc.zgo.at/count.js";
+    document.head.appendChild(s);
+  }
+</script>
+<script defer src="../assets/i18n.js?v=7"></script>
+<script defer src="../assets/watertech_chat.js"></script>
+</body>
+</html>

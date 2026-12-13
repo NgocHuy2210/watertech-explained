@@ -1,0 +1,1020 @@
+/**
+ * WaterTech Explained — Central Hub Conversion, VIP Membership & Attribution Layer
+ * - Auto-disabled during headless video capture (?capture=1) and file:// renders.
+ * - Captures ?ref= / ?utm_source= attribution across platforms & tracks GoatCounter events.
+ * - Renders:
+ *   1. Topbar VIP button (#topbar-vip-btn)
+ *   2. Compact Lead Magnet + VIP Member strip inside .hero (#wt-vip-strip)
+ *   3. 3-tab Modal (Free 1-Page Formula Map + VIP Waitlist | VIP Benefits | Activate VIP Key)
+ */
+(function () {
+  if (location.search.includes("capture=1") || location.protocol === "file:") {
+    return;
+  }
+
+  const ENDPOINT =
+    window.WATERTECH_CHAT_ENDPOINT || "https://watertech-chat.wonderful19922.workers.dev";
+  const GUMROAD_URL = ""; // Optional: set Gumroad Study Pack / Pro Pass URL when live
+
+  const KEY_STORAGE = "wt_pro_key";
+  const PLAN_STORAGE = "wt_pro_plan";
+  const DEVICE_STORAGE = "wt_device_id";
+  const REF_STORAGE = "wt_ref";
+  const LEAD_EMAIL_STORAGE = "wt_waitlist_email";
+  const LEAD_INTEREST_STORAGE = "wt_waitlist_interest";
+
+  function getDeviceId() {
+    let id = (localStorage.getItem(DEVICE_STORAGE) || "").trim();
+    if (!id || id.length < 8) {
+      id =
+        (typeof crypto !== "undefined" && crypto.randomUUID
+          ? crypto.randomUUID()
+          : "dev_" + Math.random().toString(36).slice(2) + Date.now().toString(36));
+      localStorage.setItem(DEVICE_STORAGE, id);
+    }
+    return id;
+  }
+
+  // Persist inbound platform attribution (?ref=yt|fb|tt|li|rd or ?utm_source=...)
+  (function captureAttribution() {
+    const params = new URLSearchParams(location.search);
+    const raw = (params.get("ref") || params.get("utm_source") || "").trim().toLowerCase();
+    if (raw && /^[a-z0-9_-]{1,32}$/.test(raw)) {
+      sessionStorage.setItem(REF_STORAGE, raw);
+      if (!localStorage.getItem("wt_first_ref")) {
+        localStorage.setItem("wt_first_ref", raw);
+      }
+    }
+  })();
+
+  function getRef() {
+    return sessionStorage.getItem(REF_STORAGE) || localStorage.getItem("wt_first_ref") || "direct";
+  }
+
+  function getProKey() {
+    return (localStorage.getItem(KEY_STORAGE) || "").trim();
+  }
+
+  function isProActive() {
+    return Boolean(getProKey());
+  }
+
+  function getLang() {
+    if (window.WaterTechI18n && typeof window.WaterTechI18n.getLang === "function") {
+      return window.WaterTechI18n.getLang();
+    }
+    const u = new URLSearchParams(location.search).get("lang");
+    if (u && ["en", "vi", "es", "ja", "zh"].includes(u)) return u;
+    return localStorage.getItem("wt_lang") || "en";
+  }
+
+  function trackEvent(name) {
+    try {
+      if (window.goatcounter && typeof window.goatcounter.count === "function") {
+        const ref = getRef();
+        window.goatcounter.count({
+          path: `event/${name}` + (ref && ref !== "direct" ? `?ref=${ref}` : ""),
+          title: `Event: ${name}`,
+          event: true,
+        });
+      }
+    } catch (_) {}
+  }
+
+  const STRINGS = {
+    en: {
+      topBtn: "⚡ VIP / Pro",
+      topBtnActive: "⚡ VIP Active",
+      stripLeadBadge: "FREE DOWNLOAD",
+      stripLeadTitle: "1-Page Wastewater Formula & Design Map (PDF)",
+      stripLeadDesc: "8.34 Pie, 7.14 Alkalinity, SVI, 0.3 m/s Grit, SiO₂ & HGL traps — printable Formula & Design Map.",
+      stripLeadBtn: "Get Free Map →",
+      stripVipBadge: "WATERTECH VIP",
+      stripVipTitle: "Deep Engineering RAG + Parametric Process Builder",
+      stripVipDesc: "Unlock 200 AI Q/day, Deep RAG (105+ EPA / WEF / ISO cards), Parametric Lab Builder & PDF export.",
+      stripVipBtn: "Explore VIP →",
+      stripVipBtnActive: "Manage VIP Key ✓",
+      modalTitle: "WaterTech VIP Member Hub",
+      modalSub: "Central engineering workbench for students, operators & design engineers",
+      tabLead: "🎁 Free Formula Map",
+      tabVip: "⚡ VIP Benefits",
+      tabKey: "🔑 VIP Key",
+      leadIntro:
+        "Get instant access to the printable **1-Page Wastewater Formula & Design Map** and vote for which feature or study guide you want us to prioritize next:",
+      emailLabel: "Your Email (for updates & early release notes)",
+      emailPlaceholder: "engineer@company.com",
+      interestLabel: "Which tool or roadmap feature interests you most?",
+      interests: [
+        ["custom_builder", "Parametric Process Builder (Live Beta — AI Sizing + PDF)"],
+        ["deep_rag", "Deep RAG AI Tutor (200 Q/day + 105+ EPA / WEF / ISO Design Cards — Live)"],
+        ["study_pack", "Grade 1–4 / FE Exam Visual Study Pack (Waitlist Vote · Est. $12–$15)"],
+        ["design_toolkit", "Plant Sizing Spreadsheets & Commissioning Checklists (Waitlist Vote)"],
+      ],
+      langPrefLabel: "Preferred Edition",
+      leadSubmit: "Unlock Free Formula Map & Join Waitlist →",
+      leadSending: "Saving...",
+      leadSuccess: "Unlocked! Open your printable 1-Page Formula Map below (Ctrl+P → Save as PDF):",
+      openMapEn: "📄 Open Formula Map (Imperial + Metric)",
+      openMapVi: "🇻🇳 Open Vietnamese Map",
+      invalidEmail: "Please enter a valid email address.",
+      vipHeadline: "One Central Hub. Built for Real Water Engineering.",
+      vipFreeCol: "Free Tier (Forever Free)",
+      vipProCol: "VIP / Pro Member ($9–$19/mo or Pass)",
+      vipRows: [
+        ["Interactive 60fps Labs", "All 20 Labs (5 languages)", "All 20 Labs + Early EP #14+ Labs"],
+        ["AI Engineering Tutor", "15 questions/day · 43 cards", "200 Q/day · Deep RAG (105+ cards)"],
+        ["Custom Plant Builder", "2 AI builds/day (preview)", "50 AI builds/day + 1-Page BOD PDF"],
+        ["Formula Map & Tools", "1-Page Formula Map (Free)", "Priority Tools + Early Study Pack Access"],
+      ],
+      vipJoinBtn: "Join Priority Waitlist & Grab Free Map →",
+      vipBuyBtn: "Get Study Pack / Pro Pass →",
+      vipHaveKeyBtn: "Already have a VIP Key?",
+      keyLabel: "Enter your WaterTech VIP / Gumroad License Key",
+      keyPlaceholder: "e.g. WTPRO-XXXX-XXXX",
+      keyHint: "Stored securely in your browser. Bypasses shared IP limits and unlocks 200 AI questions/day.",
+      keyActivate: "Activate VIP Key",
+      keyRemove: "Deactivate",
+      keyVerifying: "Verifying key...",
+      keySuccess: "VIP Key activated! Your AI Tutor now runs with Priority Pro limits.",
+      keyEmpty: "Please paste a valid VIP Key first.",
+      keyRemoved: "VIP Key removed from this browser.",
+    },
+    vi: {
+      topBtn: "⚡ Thành Viên VIP",
+      topBtnActive: "⚡ VIP Đang Bật",
+      stripLeadBadge: "TẶNG MIỄN PHÍ",
+      stripLeadTitle: "Bản Đồ Công Thức & Bẫy Thiết Kế XLNT (PDF 1 Trang)",
+      stripLeadDesc: "Tải lượng, 7,14 độ kiềm, SVI, lắng cát 0,3 m/s, SiO₂ & HGL — bản in tiếng Việt & Anh.",
+      stripLeadBtn: "Nhận Bản Đồ PDF →",
+      stripVipBadge: "MEMBER VIP / PRO",
+      stripVipTitle: "Trợ Lý Deep RAG + Bộ Dựng Sơ Đồ Công Nghệ Tự Động",
+      stripVipDesc: "Mở khóa 200 câu AI/ngày, Deep RAG (105+ thẻ công thức & QCVN/EPA), Bộ Dựng Sơ Đồ & xuất PDF.",
+      stripVipBtn: "Xem Quyền Lợi VIP →",
+      stripVipBtnActive: "Quản Lý VIP Key ✓",
+      modalTitle: "Cổng Thành Viên VIP · WaterTech",
+      modalSub: "Quy tụ toàn bộ phòng Lab, AI tra cứu công thức/quy chuẩn & công cụ kỹ sư về 1 mối",
+      tabLead: "🎁 Nhận PDF Miễn Phí",
+      tabVip: "⚡ Quyền Lợi VIP",
+      tabKey: "🔑 Nhập VIP Key",
+      leadIntro:
+        "Mở ngay **Bản Đồ Công Thức & Bẫy Thiết Kế 1 Trang** (tiếng Việt + tiếng Anh) và bình chọn công cụ bạn muốn WaterTech ưu tiên:",
+      emailLabel: "Email của bạn (nhận tài liệu & thông báo khi ra mắt)",
+      emailPlaceholder: "ky.su@example.com",
+      interestLabel: "Bạn muốn bình chọn / quan tâm tính năng nào nhất?",
+      interests: [
+        ["custom_builder", "Parametric Process Builder (Nhập Q, COD → Sơ đồ + PDF · Đã mở)"],
+        ["deep_rag", "AI Tutor Chuyên Sâu (200 câu/ngày + 105+ thẻ QCVN/EPA · Đã mở)"],
+        ["vn_toolkit", "Bộ Bảng Tính & Checklist Thẩm Tra QCVN/TCVN (Bình chọn ra mắt sớm)"],
+        ["study_pack", "Study Pack Ôn Thi Công Thức ($12–$15 bản EN · Bình chọn ra mắt sớm)"],
+      ],
+      langPrefLabel: "Phiên bản ưu tiên",
+      leadSubmit: "Mở Bản Đồ PDF & Đăng Ký Danh Sách VIP →",
+      leadSending: "Đang lưu...",
+      leadSuccess: "Đã mở khóa! Bấm mở bản đồ bên dưới rồi nhấn Ctrl+P → Lưu thành PDF 1 trang:",
+      openMapVi: "🇻🇳 Mở Bản Tiếng Việt (TCVN/QCVN)",
+      openMapEn: "🇺🇸 Mở Bản Tiếng Anh (Imperial + Metric)",
+      invalidEmail: "Vui lòng nhập đúng địa chỉ Email.",
+      vipHeadline: "Một Trang Duy Nhất — Đủ Công Cụ Từ Học Tập Tới Thiết Kế.",
+      vipFreeCol: "Bản Miễn Phí (Mãi mãi Free)",
+      vipProCol: "Member VIP / Pro",
+      vipRows: [
+        ["20 Phòng Lab 60fps", "Đầy đủ 20 Lab (5 ngôn ngữ)", "Toàn bộ + truy cập sớm Lab EP #14+"],
+        ["Trợ Lý AI Kỹ Thuật", "15 câu/ngày · 43 thẻ cơ bản", "200 câu/ngày · Deep RAG (105+ thẻ QCVN/EPA)"],
+        ["Dựng Sơ Đồ Tự Động", "Dùng thử AI 2 lượt/ngày", "50 lượt AI/ngày + Xuất Concept BOD PDF"],
+        ["Tài Liệu & Bảng Tính", "Bản đồ 1 trang (Miễn phí)", "Ưu tiên tải Checklist & Tài liệu mới"],
+      ],
+      vipJoinBtn: "Nhận PDF Free & Vào Danh Sách Chờ VIP →",
+      vipBuyBtn: "Sở Hữu Study Pack / VIP Pass →",
+      vipHaveKeyBtn: "Đã có mã VIP Key?",
+      keyLabel: "Nhập mã WaterTech VIP / License Key của bạn",
+      keyPlaceholder: "Ví dụ: WTPRO-XXXX-XXXX",
+      keyHint: "Lưu an toàn trên trình duyệt. Tách khỏi giới hạn IP chung và mở mức 200 câu AI/ngày.",
+      keyActivate: "Kích Hoạt VIP Key",
+      keyRemove: "Hủy Kích Hoạt",
+      keyVerifying: "Đang kiểm tra mã...",
+      keySuccess: "Đã kích hoạt VIP Key! Trợ lý AI của bạn đang chạy ở chế độ VIP.",
+      keyEmpty: "Vui lòng nhập mã VIP Key trước.",
+      keyRemoved: "Đã gỡ VIP Key khỏi trình duyệt này.",
+    },
+    es: {
+      topBtn: "⚡ VIP / Pro",
+      topBtnActive: "⚡ VIP Activo",
+      stripLeadBadge: "DESCARGA GRATIS",
+      stripLeadTitle: "Mapa de Fórmulas y Diseño en 1 Página (PDF)",
+      stripLeadDesc: "Fórmula 8.34, alcalinidad 7.14, SVI, desarenador 0.3 m/s, SiO₂ y HGL.",
+      stripLeadBtn: "Obtener Mapa Gratis →",
+      stripVipBadge: "MEMBRESÍA VIP",
+      stripVipTitle: "RAG Profundo + Constructor Paramétrico de Plantas",
+      stripVipDesc: "200 consultas IA/día, Deep RAG (105+ fichas técnicas EPA / ISO / WEF) y exportación PDF.",
+      stripVipBtn: "Ver Beneficios VIP →",
+      stripVipBtnActive: "Gestionar Clave VIP ✓",
+      modalTitle: "Centro de Miembros VIP · WaterTech",
+      modalSub: "Un solo punto central para simuladores, Tutor IA y herramientas de diseño",
+      tabLead: "🎁 Mapa PDF Gratis",
+      tabVip: "⚡ Beneficios VIP",
+      tabKey: "🔑 Clave VIP",
+      leadIntro: "Desbloquea el **Mapa de Fórmulas en 1 Página** y vota por la herramienta que prefieres:",
+      emailLabel: "Tu correo electrónico",
+      emailPlaceholder: "ingeniero@empresa.com",
+      interestLabel: "¿Qué herramienta o lanzamiento prefieres votar?",
+      interests: [
+        ["custom_builder", "Constructor Paramétrico de Procesos (IA + PDF · Activo)"],
+        ["deep_rag", "Tutor IA Profundo (200 consultas/día + 105+ fichas técnicas · Activo)"],
+        ["study_pack", "Study Pack Visual de Examen (Lista de espera · Est. $12–$15)"],
+        ["design_toolkit", "Hojas de Cálculo y Checklists de Diseño (Lista de espera)"],
+      ],
+      langPrefLabel: "Idioma preferido",
+      leadSubmit: "Desbloquear Mapa Gratis y Unirse a Lista VIP →",
+      leadSending: "Guardando...",
+      leadSuccess: "¡Desbloqueado! Abre el mapa e imprime o guarda como PDF (Ctrl+P):",
+      openMapEn: "🇺🇸 Abrir Mapa en Inglés",
+      openMapVi: "🇻🇳 Abrir Mapa en Vietnamita",
+      invalidEmail: "Introduce un correo válido.",
+      vipHeadline: "Un Centro Único para Aprender y Diseñar Plantas.",
+      vipFreeCol: "Gratis (Para siempre)",
+      vipProCol: "Miembro VIP / Pro",
+      vipRows: [
+        ["20 Laboratorios 60fps", "Acceso completo (5 idiomas)", "Todo + acceso anticipado EP #14+"],
+        ["Tutor IA de Ingeniería", "15 preguntas/día · 43 fichas", "200 preguntas/día · Deep RAG (105+)"],
+        ["Constructor de Planta", "2 pruebas IA/día", "50/día + Exportar PDF BOD 1 pág."],
+        ["Guías y Herramientas", "Mapa 1 página (Gratis)", "Acceso anticipado a herramientas nuevas"],
+      ],
+      vipJoinBtn: "Obtener Mapa Gratis y Lista VIP →",
+      vipBuyBtn: "Obtener Study Pack / Pase Pro →",
+      vipHaveKeyBtn: "¿Ya tienes una Clave VIP?",
+      keyLabel: "Introduce tu Clave de Licencia WaterTech VIP",
+      keyPlaceholder: "ej. WTPRO-XXXX-XXXX",
+      keyHint: "Se guarda localmente en tu navegador y desbloquea 200 consultas/día.",
+      keyActivate: "Activar Clave VIP",
+      keyRemove: "Desactivar",
+      keyVerifying: "Verificando...",
+      keySuccess: "¡Clave VIP activada!",
+      keyEmpty: "Introduce una clave válida.",
+      keyRemoved: "Clave VIP eliminada.",
+    },
+    ja: {
+      topBtn: "⚡ VIP / Pro",
+      topBtnActive: "⚡ VIP 有効",
+      stripLeadBadge: "無料ダウンロード",
+      stripLeadTitle: "1ページ排水処理公式＆設計マップ (PDF)",
+      stripLeadDesc: "8.34公式、硝化7.14、SVI、沈砂池0.3 m/s、SiO₂上限・HGLを1枚に凝縮。",
+      stripLeadBtn: "無料マップを入手 →",
+      stripVipBadge: "WATERTECH VIP",
+      stripVipTitle: "Deep RAG + パラメトリック処理フロー生成",
+      stripVipDesc: "1日200回のAI質問、105+専門カード、パラメトリックフロー生成・PDF出力を解放。",
+      stripVipBtn: "VIP特典を見る →",
+      stripVipBtnActive: "VIPキー管理 ✓",
+      modalTitle: "WaterTech VIP メンバーハブ",
+      modalSub: "全プラットフォームから集約した水処理エンジニアリング拠点",
+      tabLead: "🎁 無料公式マップ",
+      tabVip: "⚡ VIP特典",
+      tabKey: "🔑 VIPキー",
+      leadIntro: "印刷用**1ページ公式＆設計マップ**を今すぐ解放し、優先開発してほしい機能に投票してください:",
+      emailLabel: "メールアドレス",
+      emailPlaceholder: "engineer@example.com",
+      interestLabel: "最も関心のある機能・優先開発投票は？",
+      interests: [
+        ["custom_builder", "パラメトリック処理フロー生成 (AI計算 + PDF・公開中)"],
+        ["deep_rag", "Deep RAG AIチューター (200回/日 + 105+技術カード・公開中)"],
+        ["study_pack", "試験・公式ビジュアル Study Pack (先行投票・予定 $12–$15)"],
+        ["design_toolkit", "設計計算シート＆実務チェックリスト (先行投票)"],
+      ],
+      langPrefLabel: "言語版",
+      leadSubmit: "無料マップを解放してVIP登録 →",
+      leadSending: "送信中...",
+      leadSuccess: "解放されました！下のボタンから開き、Ctrl+PでPDF保存できます:",
+      openMapEn: "🇺🇸 英語版マップを開く",
+      openMapVi: "🇻🇳 ベトナム語版を開く",
+      invalidEmail: "有効なメールアドレスを入力してください。",
+      vipHeadline: "学習から概略設計まで1つのハブで完結。",
+      vipFreeCol: "無料プラン (永久無料)",
+      vipProCol: "VIP / Pro メンバー",
+      vipRows: [
+        ["20種の60fpsラボ", "全20ラボ利用可 (5言語)", "全ラボ + 新作EP #14+先行公開"],
+        ["AIチューター", "1日15回・43カード", "1日200回・Deep RAG (105+カード)"],
+        ["処理フロー生成", "1日2回プレビュー", "1日50回 + 1ページBOD PDF出力"],
+        ["資料・計算ツール", "1ページ公式マップ (無料)", "新ツール・実務シート先行アクセス"],
+      ],
+      vipJoinBtn: "無料マップ取得 & VIP先行登録 →",
+      vipBuyBtn: "Study Pack / Proパスを入手 →",
+      vipHaveKeyBtn: "VIPキーをお持ちですか？",
+      keyLabel: "WaterTech VIP ライセンスキーを入力",
+      keyPlaceholder: "例: WTPRO-XXXX-XXXX",
+      keyHint: "ブラウザに保存され、共有IP制限を解除して1日200回まで質問できます。",
+      keyActivate: "VIPキーを有効化",
+      keyRemove: "解除",
+      keyVerifying: "確認中...",
+      keySuccess: "VIPキーが有効になりました！",
+      keyEmpty: "キーを入力してください。",
+      keyRemoved: "VIPキーを削除しました。",
+    },
+    zh: {
+      topBtn: "⚡ VIP 会员",
+      topBtnActive: "⚡ VIP 已激活",
+      stripLeadBadge: "免费领取",
+      stripLeadTitle: "1页污水处理核心公式与设计避坑图 (PDF)",
+      stripLeadDesc: "8.34、7.14 硝化耗碱、SVI、0.3 m/s 沉砂、SiO₂ 上限与 HGL 要点速查。",
+      stripLeadBtn: "免费领取公式图 →",
+      stripVipBadge: "WATERTECH VIP",
+      stripVipTitle: "深度工程 RAG + 参数化工艺流程图生成器",
+      stripVipDesc: "解锁每日 200 次 AI 提问、105+ 标准参数卡片、工艺流程生成与概略设计 PDF 导出。",
+      stripVipBtn: "查看 VIP 权益 →",
+      stripVipBtnActive: "管理 VIP 密钥 ✓",
+      modalTitle: "WaterTech VIP 会员中心",
+      modalSub: "将所有平台的流量沉淀到一个工程仿真与 AI 工具中心",
+      tabLead: "🎁 免费公式图",
+      tabVip: "⚡ VIP 权益",
+      tabKey: "🔑 激活密钥",
+      leadIntro: "立即解锁可打印的 **1页公式与设计速查图**，并投票选择你最希望优先推出的功能：",
+      emailLabel: "你的邮箱（接收更新与新功能优先通知）",
+      emailPlaceholder: "engineer@example.com",
+      interestLabel: "你目前最需要或最期待哪项功能？",
+      interests: [
+        ["custom_builder", "参数化工艺流程生成器 (AI 计算 + PDF · 已上线)"],
+        ["deep_rag", "深度 RAG AI 导师 (200次/天 + 105+标准卡片 · 已上线)"],
+        ["study_pack", "考试与工程公式视觉包 Study Pack (候补投票 · 预计 $12–$15)"],
+        ["design_toolkit", "设计校核与计算工具表 (候补投票)"],
+      ],
+      langPrefLabel: "优先版本",
+      leadSubmit: "解锁免费公式图并加入 VIP 候补 →",
+      leadSending: "提交中...",
+      leadSuccess: "已解锁！点击下方打开页面后按 Ctrl+P 即可保存为 1 页 PDF：",
+      openMapEn: "🇺🇸 打开英文版公式图",
+      openMapVi: "🇻🇳 打开越南语版公式图",
+      invalidEmail: "请输入有效的邮箱地址。",
+      vipHeadline: "一个中心枢纽，覆盖从学习到初步设计的全流程。",
+      vipFreeCol: "免费版 (永久免费)",
+      vipProCol: "VIP / Pro 会员",
+      vipRows: [
+        ["20 个 60fps 实验室", "全部 20 个免费使用 (5语言)", "全部 + 抢先体验 EP #14+ 新实验"],
+        ["AI 工程导师", "15 次/天 · 43 张基础卡", "200 次/天 · 深度 RAG (105+ 张卡)"],
+        ["工艺流程生成器", "每天试用 2 次", "每天 50 次 + 一键导出 1 页 BOD PDF"],
+        ["公式图与工具包", "1 页公式速查图 (免费)", "新工具与设计校核表抢先体验"],
+      ],
+      vipJoinBtn: "领取免费公式图并加入候补 →",
+      vipBuyBtn: "获取 Study Pack / Pro 密钥 →",
+      vipHaveKeyBtn: "已有 VIP 密钥？",
+      keyLabel: "输入你的 WaterTech VIP / Gumroad 授权密钥",
+      keyPlaceholder: "例如: WTPRO-XXXX-XXXX",
+      keyHint: "保存在本地浏览器中，可绕过共享 IP 限制并解锁每日 200 次提问。",
+      keyActivate: "激活 VIP 密钥",
+      keyRemove: "取消激活",
+      keyVerifying: "正在验证...",
+      keySuccess: "VIP 密钥已激活！",
+      keyEmpty: "请先输入有效的 VIP 密钥。",
+      keyRemoved: "已清除本地 VIP 密钥。",
+    },
+  };
+
+  function t() {
+    return STRINGS[getLang()] || STRINGS.en;
+  }
+
+  const STYLE = `
+    .nav-btn-vip {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(217, 119, 6, 0.28)) !important;
+      border-color: rgba(245, 158, 11, 0.55) !important;
+      color: #fde68a !important;
+      font-weight: 800 !important;
+    }
+    .nav-btn-vip:hover {
+      border-color: #fbbf24 !important;
+      color: #fff !important;
+    }
+    .nav-btn-vip.is-pro {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(5, 150, 105, 0.3)) !important;
+      border-color: rgba(52, 211, 153, 0.65) !important;
+      color: #a7f3d0 !important;
+    }
+    @media (max-width: 640px) {
+      .topbar .nav-btn-vip {
+        display: inline-flex !important;
+        padding: 5px 9px !important;
+        font-size: 11.5px !important;
+      }
+    }
+    #wt-vip-strip {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .wt-strip-card {
+      background: linear-gradient(145deg, rgba(10, 26, 46, 0.96), rgba(7, 19, 34, 0.96));
+      border: 1px solid #1a3550;
+      border-radius: 13px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .wt-strip-card.vip {
+      border-color: rgba(245, 158, 11, 0.38);
+      background: linear-gradient(145deg, rgba(31, 24, 10, 0.62), rgba(9, 20, 36, 0.96));
+    }
+    .wt-strip-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .wt-strip-card.vip .wt-strip-badge {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+    .wt-strip-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.3;
+    }
+    .wt-strip-desc {
+      font-size: 12px;
+      color: #8fb1cc;
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+    .wt-strip-btn {
+      flex-shrink: 0;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+      background: #10b981;
+      color: #03221a;
+    }
+    .wt-strip-card.vip .wt-strip-btn {
+      background: #f59e0b;
+      color: #1f1302;
+    }
+    .wt-strip-btn:hover { filter: brightness(1.08); }
+    @media (max-width: 860px) {
+      #wt-vip-strip { grid-template-columns: 1fr; }
+      .wt-strip-card { flex-direction: column; align-items: flex-start; }
+    }
+
+    #wt-vip-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10050;
+      background: rgba(2, 8, 17, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    #wt-vip-backdrop.open { display: flex; }
+    #wt-vip-modal {
+      width: min(680px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #081526;
+      border: 1px solid #2b547c;
+      border-radius: 16px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      color: #eaf4fc;
+      font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+    }
+    .wt-vm-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid #1a3550;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .wt-vm-head h2 { font-size: 17px; font-weight: 800; color: #f8fafc; }
+    .wt-vm-head p { font-size: 12px; color: #8fb1cc; margin-top: 2px; }
+    .wt-vm-close {
+      background: #0d2036;
+      border: 1px solid #1f4062;
+      color: #cbd5e1;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .wt-vm-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 10px 20px;
+      border-bottom: 1px solid #1a3550;
+      background: #06101e;
+      flex-wrap: wrap;
+    }
+    .wt-vm-tab {
+      background: transparent;
+      border: 1px solid #1a3550;
+      color: #8fb1cc;
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .wt-vm-tab.active {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: #38bdf8;
+      color: #f8fafc;
+    }
+    .wt-vm-body { padding: 18px 20px 22px; font-size: 13.5px; line-height: 1.5; }
+    .wt-vm-panel { display: none; }
+    .wt-vm-panel.active { display: block; }
+    .wt-vm-field { margin-top: 12px; }
+    .wt-vm-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #93c5fd;
+      margin-bottom: 5px;
+    }
+    .wt-vm-field input,
+    .wt-vm-field select {
+      width: 100%;
+      background: #050d17;
+      border: 1px solid #1f4062;
+      border-radius: 9px;
+      color: #f8fafc;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+    }
+    .wt-vm-field input:focus,
+    .wt-vm-field select:focus { border-color: #38bdf8; }
+    .wt-vm-primary {
+      margin-top: 14px;
+      width: 100%;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #03221a;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .wt-vm-primary.gold {
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #1f1302;
+    }
+    .wt-vm-msg {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      display: none;
+    }
+    .wt-vm-msg.ok {
+      display: block;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #a7f3d0;
+    }
+    .wt-vm-msg.err {
+      display: block;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fecaca;
+    }
+    .wt-map-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .wt-map-links a {
+      display: inline-block;
+      background: #0284c7;
+      color: #fff;
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .wt-cmp-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 12.5px;
+    }
+    .wt-cmp-table th,
+    .wt-cmp-table td {
+      border: 1px solid #1a3550;
+      padding: 8px 10px;
+      text-align: left;
+    }
+    .wt-cmp-table th {
+      background: #0a1829;
+      color: #7dd3fc;
+      font-weight: 800;
+    }
+    .wt-cmp-table td:last-child {
+      color: #fde68a;
+      font-weight: 600;
+    }
+    .wt-vm-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .wt-vm-sec {
+      background: #0d2036;
+      border: 1px solid #2b547c;
+      color: #bae6fd;
+      border-radius: 9px;
+      padding: 9px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: inherit;
+    }
+  `;
+
+  function init() {
+    const styleEl = document.createElement("style");
+    styleEl.textContent = STYLE;
+    document.head.appendChild(styleEl);
+
+    // 1. Mount Strip below .paths-grid inside .hero (if on index.html)
+    const hero = document.querySelector(".hero");
+    let stripEl = null;
+    if (hero) {
+      stripEl = document.createElement("div");
+      stripEl.id = "wt-vip-strip";
+      hero.appendChild(stripEl);
+    }
+
+    // 2. Mount Modal
+    const backdrop = document.createElement("div");
+    backdrop.id = "wt-vip-backdrop";
+    backdrop.innerHTML = `<div id="wt-vip-modal" role="dialog" aria-modal="true" aria-labelledby="wt-vm-title"></div>`;
+    document.body.appendChild(backdrop);
+
+    const modal = backdrop.querySelector("#wt-vip-modal");
+    let activeTab = "lead";
+
+    function syncTopBtn() {
+      const btn = document.getElementById("topbar-vip-btn");
+      if (!btn) return;
+      const s = t();
+      const active = isProActive();
+      btn.textContent = active ? s.topBtnActive : s.topBtn;
+      btn.classList.toggle("is-pro", active);
+    }
+
+    function renderStrip() {
+      if (!stripEl) return;
+      const s = t();
+      const active = isProActive();
+      stripEl.innerHTML = `
+        <div class="wt-strip-card">
+          <div>
+            <span class="wt-strip-badge">${s.stripLeadBadge}</span>
+            <div class="wt-strip-title">${s.stripLeadTitle}</div>
+            <div class="wt-strip-desc">${s.stripLeadDesc}</div>
+          </div>
+          <button class="wt-strip-btn" id="wt-strip-lead-btn" type="button">${s.stripLeadBtn}</button>
+        </div>
+        <div class="wt-strip-card vip">
+          <div>
+            <span class="wt-strip-badge">${s.stripVipBadge}</span>
+            <div class="wt-strip-title">${s.stripVipTitle}</div>
+            <div class="wt-strip-desc">${s.stripVipDesc}</div>
+          </div>
+          <button class="wt-strip-btn" id="wt-strip-vip-btn" type="button">${active ? s.stripVipBtnActive : s.stripVipBtn}</button>
+        </div>
+      `;
+      stripEl.querySelector("#wt-strip-lead-btn").addEventListener("click", () => openModal("lead"));
+      stripEl
+        .querySelector("#wt-strip-vip-btn")
+        .addEventListener("click", () => openModal(active ? "key" : "vip"));
+    }
+
+    function renderMapLinksHtml(s, lang) {
+      if (lang === "vi") {
+        return `<div class="wt-map-links"><a href="assets/formula_map.html?lang=vi" target="_blank" rel="noopener">${s.openMapVi}</a><a href="assets/formula_map.html?lang=en" target="_blank" rel="noopener">${s.openMapEn}</a></div>`;
+      }
+      return `<div class="wt-map-links"><a href="assets/formula_map.html?lang=en" target="_blank" rel="noopener">${s.openMapEn}</a></div>`;
+    }
+
+    function renderModal() {
+      const s = t();
+      const savedEmail = localStorage.getItem(LEAD_EMAIL_STORAGE) || "";
+      const savedInt = localStorage.getItem(LEAD_INTEREST_STORAGE) || s.interests[0][0];
+      const savedKey = getProKey();
+      const langNow = getLang();
+
+      modal.innerHTML = `
+        <div class="wt-vm-head">
+          <div>
+            <h2 id="wt-vm-title">${s.modalTitle}</h2>
+            <p>${s.modalSub}</p>
+          </div>
+          <button class="wt-vm-close" type="button" aria-label="Close">×</button>
+        </div>
+        <div class="wt-vm-tabs">
+          <button class="wt-vm-tab ${activeTab === "lead" ? "active" : ""}" data-tab="lead" type="button">${s.tabLead}</button>
+          <button class="wt-vm-tab ${activeTab === "vip" ? "active" : ""}" data-tab="vip" type="button">${s.tabVip}</button>
+          <button class="wt-vm-tab ${activeTab === "key" ? "active" : ""}" data-tab="key" type="button">${s.tabKey}</button>
+        </div>
+        <div class="wt-vm-body">
+          <section class="wt-vm-panel ${activeTab === "lead" ? "active" : ""}" data-panel="lead">
+            <p>${s.leadIntro.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")}</p>
+            <form id="wt-lead-form">
+              <div class="wt-vm-field">
+                <label for="wt-lead-email">${s.emailLabel}</label>
+                <input id="wt-lead-email" type="email" required placeholder="${s.emailPlaceholder}" value="${savedEmail.replace(/"/g, "&quot;")}" />
+              </div>
+              <div class="wt-vm-field">
+                <label for="wt-lead-interest">${s.interestLabel}</label>
+                <select id="wt-lead-interest">
+                  ${s.interests
+                    .map(([val, lbl]) => `<option value="${val}" ${val === savedInt ? "selected" : ""}>${lbl}</option>`)
+                    .join("")}
+                </select>
+              </div>
+              ${
+                langNow === "vi"
+                  ? `<div class="wt-vm-field">
+                <label for="wt-lead-lang">${s.langPrefLabel}</label>
+                <select id="wt-lead-lang">
+                  <option value="vi" selected>Tiếng Việt (TCVN / QCVN)</option>
+                  <option value="en">English (Imperial + Metric)</option>
+                </select>
+              </div>`
+                  : ""
+              }
+              <button class="wt-vm-primary" id="wt-lead-submit" type="submit">${s.leadSubmit}</button>
+            </form>
+            <div class="wt-vm-msg ${savedEmail ? "ok" : ""}" id="wt-lead-status">
+              ${savedEmail ? `<div>${s.leadSuccess}</div>${renderMapLinksHtml(s, langNow)}` : ""}
+            </div>
+          </section>
+
+          <section class="wt-vm-panel ${activeTab === "vip" ? "active" : ""}" data-panel="vip">
+            <strong>${s.vipHeadline}</strong>
+            <table class="wt-cmp-table">
+              <thead>
+                <tr><th></th><th>${s.vipFreeCol}</th><th>${s.vipProCol}</th></tr>
+              </thead>
+              <tbody>
+                ${s.vipRows.map((r) => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}
+              </tbody>
+            </table>
+            <div class="wt-vm-actions">
+              <button class="wt-vm-primary gold" id="wt-vip-join-btn" type="button">${s.vipJoinBtn}</button>
+              <button class="wt-vm-sec" id="wt-vip-open-builder" type="button">⚡ Process Builder →</button>
+              ${
+                GUMROAD_URL
+                  ? `<a class="wt-vm-sec" href="${GUMROAD_URL}" target="_blank" rel="noopener">${s.vipBuyBtn}</a>`
+                  : ""
+              }
+              <button class="wt-vm-sec" id="wt-vip-goto-key" type="button">${s.vipHaveKeyBtn}</button>
+            </div>
+          </section>
+
+          <section class="wt-vm-panel ${activeTab === "key" ? "active" : ""}" data-panel="key">
+            <form id="wt-key-form">
+              <div class="wt-vm-field">
+                <label for="wt-pro-key-input">${s.keyLabel}</label>
+                <input id="wt-pro-key-input" type="text" placeholder="${s.keyPlaceholder}" value="${savedKey.replace(/"/g, "&quot;")}" autocomplete="off" />
+              </div>
+              <p style="font-size:12px;color:#8fb1cc;margin-top:6px;">${s.keyHint}</p>
+              <div class="wt-vm-actions">
+                <button class="wt-vm-primary gold" style="flex:1;margin-top:0;" id="wt-key-activate-btn" type="submit">${s.keyActivate}</button>
+                ${
+                  savedKey
+                    ? `<button class="wt-vm-sec" id="wt-key-remove-btn" type="button">${s.keyRemove}</button>`
+                    : ""
+                }
+              </div>
+            </form>
+            <div class="wt-vm-msg ${savedKey ? "ok" : ""}" id="wt-key-status">
+              ${savedKey ? s.keySuccess : ""}
+            </div>
+          </section>
+        </div>
+      `;
+
+      modal.querySelector(".wt-vm-close").addEventListener("click", closeModal);
+      modal.querySelectorAll(".wt-vm-tab").forEach((tb) => {
+        tb.addEventListener("click", () => {
+          activeTab = tb.dataset.tab;
+          renderModal();
+        });
+      });
+
+      const leadForm = modal.querySelector("#wt-lead-form");
+      leadForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = (modal.querySelector("#wt-lead-email").value || "").trim();
+        const interest = modal.querySelector("#wt-lead-interest").value;
+        const langEl = modal.querySelector("#wt-lead-lang");
+        const prefLang = langEl ? langEl.value : langNow;
+        const statusEl = modal.querySelector("#wt-lead-status");
+        const submitBtn = modal.querySelector("#wt-lead-submit");
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          statusEl.className = "wt-vm-msg err";
+          statusEl.textContent = s.invalidEmail;
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = s.leadSending;
+
+        localStorage.setItem(LEAD_EMAIL_STORAGE, email);
+        localStorage.setItem(LEAD_INTEREST_STORAGE, interest);
+        trackEvent(`lead-${interest}`);
+
+        try {
+          await fetch(ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "waitlist",
+              email,
+              interest,
+              lang: prefLang,
+              ref: getRef(),
+              page: location.pathname.split("/").pop() || "index.html",
+            }),
+          });
+        } catch (_) {
+          // Non-blocking: formula map unlocks immediately even offline / before Worker update
+        }
+
+        submitBtn.disabled = false;
+        submitBtn.textContent = s.leadSubmit;
+        statusEl.className = "wt-vm-msg ok";
+        statusEl.innerHTML = `<div>${s.leadSuccess}</div>${renderMapLinksHtml(s, langNow)}`;
+      });
+
+      modal.querySelector("#wt-vip-join-btn").addEventListener("click", () => {
+        activeTab = "lead";
+        renderModal();
+      });
+      const bldBtn = modal.querySelector("#wt-vip-open-builder");
+      if (bldBtn) {
+        bldBtn.addEventListener("click", () => {
+          closeModal();
+          const cardLink = document.querySelector('#lab-grid a[href="simulations/custom_process_builder.html"]');
+          if (cardLink) cardLink.click();
+          else location.href = "index.html?lab=custom_process_builder.html";
+        });
+      }
+      modal.querySelector("#wt-vip-goto-key").addEventListener("click", () => {
+        activeTab = "key";
+        renderModal();
+      });
+
+      const keyForm = modal.querySelector("#wt-key-form");
+      keyForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const rawKey = (modal.querySelector("#wt-pro-key-input").value || "").trim();
+        const statusEl = modal.querySelector("#wt-key-status");
+        const actBtn = modal.querySelector("#wt-key-activate-btn");
+        if (!rawKey || rawKey.length < 6) {
+          statusEl.className = "wt-vm-msg err";
+          statusEl.textContent = s.keyEmpty;
+          return;
+        }
+        actBtn.disabled = true;
+        actBtn.textContent = s.keyVerifying;
+
+        let verified = true;
+        let msg = s.keySuccess;
+        try {
+          const r = await fetch(ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "verify_key", pro_key: rawKey, device_id: getDeviceId() }),
+          });
+          if (r.status === 401 || r.status === 403 || r.status === 503) {
+            const d = await r.json().catch(() => ({}));
+            verified = false;
+            msg = d.error || "Invalid VIP Key.";
+          } else if (r.status === 400) {
+            verified = false;
+            msg = "VIP Key verifier is not deployed on the Worker yet (update worker/src/index.js).";
+          } else if (r.ok) {
+            const d = await r.json().catch(() => ({}));
+            if (d.valid === false) {
+              verified = false;
+              msg = d.error || "Invalid VIP Key.";
+            } else if (d.plan) {
+              localStorage.setItem(PLAN_STORAGE, String(d.plan));
+            }
+          }
+        } catch (_) {
+          // Graceful fallback if Worker isn't updated yet
+        }
+
+        actBtn.disabled = false;
+        actBtn.textContent = s.keyActivate;
+
+        if (!verified) {
+          statusEl.className = "wt-vm-msg err";
+          statusEl.textContent = msg;
+          return;
+        }
+
+        localStorage.setItem(KEY_STORAGE, rawKey);
+        trackEvent("vip-key-activate");
+        syncTopBtn();
+        renderStrip();
+        renderModal();
+        window.dispatchEvent(new CustomEvent("watertech:vipchange", { detail: { active: true } }));
+      });
+
+      const rmBtn = modal.querySelector("#wt-key-remove-btn");
+      if (rmBtn) {
+        rmBtn.addEventListener("click", () => {
+          localStorage.removeItem(KEY_STORAGE);
+          localStorage.removeItem(PLAN_STORAGE);
+          syncTopBtn();
+          renderStrip();
+          renderModal();
+          const st = modal.querySelector("#wt-key-status");
+          if (st) {
+            st.className = "wt-vm-msg ok";
+            st.textContent = s.keyRemoved;
+          }
+          window.dispatchEvent(new CustomEvent("watertech:vipchange", { detail: { active: false } }));
+        });
+      }
+    }
+
+    function openModal(tab) {
+      activeTab = ["lead", "vip", "key"].includes(tab) ? tab : "vip";
+      renderModal();
+      backdrop.classList.add("open");
+      trackEvent(`vip-open-${activeTab}`);
+    }
+
+    function closeModal() {
+      backdrop.classList.remove("open");
+    }
+
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && backdrop.classList.contains("open")) closeModal();
+    });
+
+    const topBtn = document.getElementById("topbar-vip-btn");
+    if (topBtn) {
+      topBtn.addEventListener("click", () => openModal(isProActive() ? "key" : "vip"));
+    }
+
+    window.addEventListener("watertech:langchange", () => {
+      syncTopBtn();
+      renderStrip();
+      if (backdrop.classList.contains("open")) renderModal();
+    });
+
+    window.WaterTechVIP = {
+      openModal,
+      closeModal,
+      getProKey,
+      isProActive,
+      getRef,
+      trackEvent,
+    };
+
+    syncTopBtn();
+    renderStrip();
+
+    const vipParam = new URLSearchParams(location.search).get("vip");
+    if (vipParam && ["lead", "vip", "key"].includes(vipParam.toLowerCase())) {
+      openModal(vipParam.toLowerCase());
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();

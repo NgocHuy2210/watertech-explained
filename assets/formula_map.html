@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WaterTech Explained — 1-Page Wastewater Math & Design Cheat Sheet</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --paper: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --ok: #047857;
+      --ok-soft: #d1fae5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #e2e8f0;
+      color: var(--ink);
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      padding: 16px;
+      line-height: 1.38;
+    }
+    .toolbar {
+      max-width: 1120px;
+      margin: 0 auto 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 16px;
+      border-radius: 12px;
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .toolbar-right { display: flex; align-items: center; gap: 8px; }
+    .tb-btn {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .tb-btn:hover { border-color: #38bdf8; color: #fff; }
+    .tb-btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    .tb-btn.print { background: #10b981; border-color: #34d399; color: #042f2e; }
+
+    .sheet {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+    }
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      gap: 12px;
+    }
+    .sheet-head h1 {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .sheet-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .sheet-brand {
+      text-align: right;
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .sheet-brand strong {
+      display: block;
+      color: var(--accent);
+      font-size: 12.5px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      background: var(--bg);
+      break-inside: avoid;
+    }
+    .box h2 {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+    }
+    .formula {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: #0c4a6e;
+      padding: 4px 7px;
+      border-radius: 5px;
+      margin: 4px 0 6px;
+    }
+    ul {
+      padding-left: 15px;
+      font-size: 11.3px;
+      color: var(--ink);
+    }
+    li { margin-bottom: 3.5px; }
+    .trap {
+      margin-top: 6px;
+      font-size: 11px;
+      background: var(--warn-soft);
+      color: var(--warn);
+      border-left: 3px solid #d97706;
+      padding: 4px 7px;
+      border-radius: 0 5px 5px 0;
+      font-weight: 600;
+    }
+    .ok-note {
+      margin-top: 6px;
+      font-size: 11px;
+      background: var(--ok-soft);
+      color: var(--ok);
+      border-left: 3px solid #059669;
+      padding: 4px 7px;
+      border-radius: 0 5px 5px 0;
+      font-weight: 600;
+    }
+    .sheet-foot {
+      margin-top: 10px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      color: var(--muted);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+      .sheet-head { flex-direction: column; align-items: flex-start; }
+      .sheet-brand { text-align: left; }
+    }
+    @page {
+      size: A4 landscape;
+      margin: 8mm;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none !important; }
+      .sheet {
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        max-width: none;
+      }
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .box { background: #fff; padding: 7px 9px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <a class="tb-btn" href="../index.html">← Back to Web Labs</a>
+      <span style="font-size:12px;color:#94a3b8;">Free 1-Page Reference Sheet</span>
+    </div>
+    <div class="toolbar-right">
+      <button class="tb-btn" id="btn-en" type="button">🇺🇸 English (Imperial + Metric)</button>
+      <button class="tb-btn" id="btn-vi" type="button">🇻🇳 Tiếng Việt (TCVN / QCVN)</button>
+      <button class="tb-btn print" id="btn-print" type="button">🖨️ Print / Save PDF</button>
+    </div>
+  </div>
+
+  <main class="sheet" id="sheet-root"></main>
+
+  <script>
+    (function () {
+      const DATA = {
+        en: {
+          title: "The 1-Page Wastewater Math & Design Field Map",
+          sub: "Core operator exam formulas + real plant design ceilings (Imperial & Metric)",
+          brandTitle: "WaterTech Explained",
+          brandUrl: "ngochuy2210.github.io/watertech-explained",
+          cards: [
+            {
+              h: "1. Loading & Unit Conversions (8.34 Pie)",
+              f: "lbs/day = Flow (MGD) × Conc (mg/L) × 8.34",
+              bullets: [
+                "<b>SI Metric:</b> kg/day = Q (m³/d) × C (mg/L) ÷ 1,000",
+                "<b>Volume:</b> 1 ft³ = 7.48 gal · 1 m³ = 1,000 L",
+                "<b>Head ↔ Pressure:</b> 1 PSI = 2.31 ft = 0.703 m H₂O",
+                "<b>Cylinder Area:</b> A = 0.785 × D² (π/4 × D²)",
+              ],
+              trap: "12.5% Bleach Trap: Divide required Cl₂ lbs/day by 0.125 (and adjust for 1.20 SG if dosing by gal).",
+            },
+            {
+              h: "2. Nutrients & 7.14 Alkalinity Crash",
+              f: "BOD₅ : N : P = 100 : 5 : 1  |  7.14 mg CaCO₃ / mg NH₄-N",
+              bullets: [
+                "<b>Low N/P:</b> Carbon-heavy food/brewery sewage triggers filamentous bulking; hold residual NH₄⁺ >1, PO₄ >0.5 mg/L.",
+                "<b>Nitrification Acid:</b> Oxidizing 40 mg/L NH₄⁺-N consumes ~286 mg/L alkalinity; hold >50 mg/L CaCO₃ residual.",
+                "<b>Denitrification Credit:</b> Recovers ~3.57 mg CaCO₃ per mg NO₃⁻-N reduced in Anoxic zone.",
+              ],
+              trap: "pH Drop Trap: Blowers running at DO 3 mg/L will STILL fail ammonia if alkalinity hits zero and pH < 6.5.",
+            },
+            {
+              h: "3. Activated Sludge, SVI & 20× Dewatering",
+              f: "SVI (mL/g) = (SV₃₀ [mL/L] × 1,000) / MLSS [mg/L]",
+              bullets: [
+                "<b>Healthy SVI:</b> 80–150 mL/g. <b>SVI > 200:</b> Filamentous bulking (check low DO, F/M, N/P).",
+                "<b>Rising Sludge:</b> Dark blanket + gas bubbles = denitrification (N₂) in clarifier (check high SRT / low RAS).",
+                "<b>99% → 80% Cake:</b> Dewatering 1% TS to 20% DS cuts sludge volume 20× (100 m³ → 5 m³).",
+              ],
+              trap: "Filtrate Trap: Sludge press centrate/filtrate recycles high NH₄⁺ & polymer load back to headworks.",
+            },
+            {
+              h: "4. Redox Ladder & Headworks Velocity",
+              f: "Grit Chamber: v = 0.30 m/s (1.0 ft/s)  |  0.785 × D²",
+              bullets: [
+                "<b>Aerobic (DO > 1.5):</b> Free O₂ respiration (BOD removal + nitrification).",
+                "<b>Anoxic (DO < 0.2, NO₃⁻ present):</b> Bound nitrate reduction (NO₃⁻ → N₂ gas).",
+                "<b>Anaerobic (No O₂, No NO₃⁻):</b> UASB/digester produces CH₄ biogas (~85% less sludge).",
+              ],
+              trap: "MBR Hair Braiding: Fine screens MUST be ≤ 2 mm (never 6 mm bar screens) ahead of hollow-fiber membranes.",
+            },
+            {
+              h: "5. Industrial Reuse & Membrane Ceilings",
+              f: "Cooling Tower: SiO₂ ≤ 150 mg/L  |  COC = Makeup / Blowdown",
+              bullets: [
+                "<b>Class A (<2 NTU):</b> Safe for turbidity, but still carries dissolved SiO₂, hardness, NH₃ & PO₄.",
+                "<b>Split-Stream RO:</b> Treat 30–50% of UF permeate via RO to hold COC 5× while capping brine reject (15–25%).",
+                "<b>5-Bar DAF:</b> Pressurize clarified recycle (not raw oily feed) at 4–6 bar to flash 40 μm micro-bubbles.",
+              ],
+              trap: "Phase 0 Lag: Data centers need potable/truck first-fill & loop flush water before reclaimed mains stabilize.",
+            },
+            {
+              h: "6. Civil Hydraulics, Buoyancy & Plant Checks",
+              f: "Buoyancy SF = W_down / F_uplift ≥ 1.20 (empty tank)",
+              bullets: [
+                "<b>HGL Rule:</b> Flow strictly downhill by gravity (~2.5–3.0 m drop headworks → river); avoid intermediate floc-shearing pumps.",
+                "<b>Submerged Slots:</b> Cut -3.0 m wall slots instead of top weirs to trap FOG scum & sludge cleanly.",
+                "<b>Blower Power:</b> Aeration draws 55–65% of plant kWh; fine-bubble SOTE in real sewage ≈ 10%.",
+              ],
+              trap: "N+1 Wet-Well Check: Verify firm capacity with largest pump out of service AND check SBR decant peak downstream.",
+            },
+          ],
+          footLeft: "Interactive 60fps Sims & AI Tutor: https://ngochuy2210.github.io/watertech-explained/",
+          footRight: "YouTube: @WaterTechExplained · Print this page (Ctrl+P → Save as PDF)",
+        },
+        vi: {
+          title: "Bản Đồ 1 Trang: Công Thức & Bẫy Thiết Kế Xử Lý Nước Thải",
+          sub: "Tổng hợp hằng số vận hành, quy chuẩn thiết kế & kiểm tra lỗi công trình (TCVN / QCVN)",
+          brandTitle: "WaterTech Explained (VN)",
+          brandUrl: "ngochuy2210.github.io/watertech-explained/?lang=vi",
+          cards: [
+            {
+              h: "1. Tải Lượng & Quy Đổi Cốt Lõi",
+              f: "Tải lượng (kg/ngày) = Q (m³/ng.đ) × C (mg/L) ÷ 1.000",
+              bullets: [
+                "<b>Thủy lực cột áp:</b> 1 bar ≈ 10,2 m H₂O · 1 PSI ≈ 0,703 m H₂O",
+                "<b>Diện tích ống/bể tròn:</b> A = 0,785 × D² (π/4 × D²)",
+                "<b>Thời gian lưu nước (HRT):</b> HRT (giờ) = V (m³) × 24 / Q (m³/ng.đ)",
+                "<b>Quy đổi Mỹ (tham khảo):</b> lbs/d = MGD × mg/L × 8,34",
+              ],
+              trap: "Bẫy Clo Javen 12,5%: Phải chia cho 0,125 và nhân khối lượng riêng (~1,20) nếu bơm định lượng theo lít.",
+            },
+            {
+              h: "2. Dinh Dưỡng & Quy Tắc Tụt pH 7,14",
+              f: "BOD₅ : N : P = 100 : 5 : 1  |  7,14 mg CaCO₃ / mg NH₄⁺-N",
+              bullets: [
+                "<b>Thiếu N/P (bia, thực phẩm):</b> Bùng phát vi khuẩn sợi; cần châm Urê/DAP giữ dư nhẹ NH₄⁺ >1, PO₄ >0,5 mg/L.",
+                "<b>Nitrat hóa ăn kiềm:</b> Khử 40 mg/L NH₄⁺-N tiêu thụ ~286 mg/L CaCO₃; giữ độ kiềm dư >50 mg/L.",
+                "<b>Khử Nitrat (Anoxic):</b> Hoàn trả lại ~3,57 mg CaCO₃ cho mỗi mg NO₃⁻-N bị khử.",
+              ],
+              trap: "Bẫy pH tụt: Máy thổi khí chạy hết công suất (DO 3 mg/L) vẫn không xử lý được Amoni nếu hết kiềm làm pH < 6,5.",
+            },
+            {
+              h: "3. Bùn Hoạt Tính, SVI & Nghịch Lý Ép Bùn 20×",
+              f: "SVI (mL/g) = (SV₃₀ [mL/L] × 1.000) / MLSS [mg/L]",
+              bullets: [
+                "<b>SVI chuẩn:</b> 80–150 mL/g. <b>SVI > 200:</b> Bùn trương nở sợi (thiếu DO, lệch F/M hoặc thiếu N/P).",
+                "<b>Bùn nổi từng mảng (Rising Sludge):</b> Do khử nitrat sinh bọt khí N₂ kéo bùn lên mặt bể lắng (tăng tuần hoàn RAS / giảm SRT).",
+                "<b>99% → 80% ẩm:</b> Ép bùn từ 1% lên 20% chất khô làm thể tích bùn giảm 20 lần (100 m³ → 5 m³).",
+              ],
+              trap: "Bẫy nước tách bùn: Nước ép bùn tuần hoàn về đầu trạm mang theo Amoni & dư lượng Polymer rất cao.",
+            },
+            {
+              h: "4. Lắng Cát 0,3 m/s & Bậc Oxy Hóa Khử",
+              f: "Bể lắng cát: v = 0,25–0,30 m/s  |  Tách cát, giữ hữu cơ",
+              bullets: [
+                "<b>Hiếu khí (Aerobic, DO > 1,5):</b> Hô hấp oxy tự do (khử BOD + nitrat hóa).",
+                "<b>Thiếu khí (Anoxic, DO < 0,2, có NO₃⁻):</b> Vi khuẩn lấy oxy từ Nitrat nhả khí N₂.",
+                "<b>Kỵ khí (Anaerobic / UASB):</b> Không O₂, không NO₃⁻ → sinh khí Biogas CH₄ (giảm ~85% bùn dư).",
+              ],
+              trap: "Bẫy rác tinh MBR: Trước màng MBR sợi rỗng BẮT BUỘC dùng lược rác tinh ≤ 2 mm (không dùng song thô 6 mm).",
+            },
+            {
+              h: "5. Tái Sử Dụng Nước & Tuyển Nổi DAF 5 Bar",
+              f: "Tháp giải nhiệt: SiO₂ ≤ 150 mg/L  |  COC = Nước cấp bù / Xả đáy",
+              bullets: [
+                "<b>Nước tái sử dụng (<2 NTU):</b> Đạt độ đục nhưng vẫn mang SiO₂, độ cứng, NH₃ & PO₄ gây cáu cặn ở chu kỳ cô đặc 5×.",
+                "<b>Split-Stream RO:</b> Tách 30–50% dòng sau UF qua RO để giữ COC 5× và khống chế lưu lượng nước thải cô đặc (15–25%).",
+                "<b>DAF 5 bar:</b> Bão hòa khí vào dòng nước trong tuần hoàn (không bơm trực tiếp nước dầu mỡ thô vào bồn áp lực).",
+              ],
+              trap: "Kiểm tra xả thải brine: Nước cô đặc RO chứa TDS cao cần tính đường đấu nối/giấy phép xả thải trước khi chốt phương án.",
+            },
+            {
+              h: "6. Thủy Lực Toàn Trạm, Đẩy Nổi & Thẩm Tra",
+              f: "Hệ số an toàn chống đẩy nổi (bể rỗng): SF = W_xuống / F_nổi ≥ 1,20",
+              bullets: [
+                "<b>Trắc dọc thủy lực (HGL):</b> Tự chảy 1 chiều từ cụm đầu vào tới nguồn tiếp nhận (tránh bơm trung gian làm vỡ bông bùn).",
+                "<b>Khe thông vách ngầm (-3,0 m):</b> Khóa váng dầu mỡ & bùn cặn ở hai đầu, chỉ rút tầng nước trong ở giữa.",
+                "<b>Điện năng thổi khí:</b> Chiếm 55–65% tiền điện trạm; hiệu suất hòa tan O₂ thực tế đĩa mịn ≈ 10%.",
+              ],
+              trap: "Checklist thẩm tra nhanh: Bơm hố thu phải đạt N+1 khi 1 bơm hỏng; kiểm tra lưu lượng đỉnh xả gạn bể SBR xuống bể khử trùng.",
+            },
+          ],
+          footLeft: "Mở 19 Lab tương tác & Hỏi Trợ Lý AI: https://ngochuy2210.github.io/watertech-explained/?lang=vi",
+          footRight: "YouTube: @WaterTechExplained · Bấm Ctrl+P → Lưu thành PDF 1 trang",
+        },
+      };
+
+      const root = document.getElementById("sheet-root");
+      const btnEn = document.getElementById("btn-en");
+      const btnVi = document.getElementById("btn-vi");
+      const btnPrint = document.getElementById("btn-print");
+
+      function detectLang() {
+        const p = new URLSearchParams(location.search).get("lang");
+        if (p === "vi" || p === "en") return p;
+        return localStorage.getItem("wt_lang") === "vi" ? "vi" : "en";
+      }
+
+      function render(lang) {
+        const d = DATA[lang] || DATA.en;
+        document.documentElement.lang = lang;
+        btnEn.classList.toggle("active", lang === "en");
+        btnVi.classList.toggle("active", lang === "vi");
+        root.innerHTML = `
+          <div class="sheet-head">
+            <div>
+              <h1>${d.title}</h1>
+              <div class="sheet-sub">${d.sub}</div>
+            </div>
+            <div class="sheet-brand">
+              <strong>${d.brandTitle}</strong>
+              <span>${d.brandUrl}</span>
+            </div>
+          </div>
+          <div class="grid">
+            ${d.cards
+              .map(
+                (c) => `
+              <section class="box">
+                <h2>${c.h}</h2>
+                <div class="formula">${c.f}</div>
+                <ul>${c.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>
+                <div class="trap">${c.trap}</div>
+              </section>`
+              )
+              .join("")}
+          </div>
+          <div class="sheet-foot">
+            <span>${d.footLeft}</span>
+            <span>${d.footRight}</span>
+          </div>
+        `;
+      }
+
+      btnEn.addEventListener("click", () => render("en"));
+      btnVi.addEventListener("click", () => render("vi"));
+      btnPrint.addEventListener("click", () => window.print());
+      render(detectLang());
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WaterTech Explained — Interactive Wastewater &amp; Water Reuse Engineering Labs</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <meta name="theme-color" content="#050d17" />
+  <meta name="description" content="20 interactive 60fps wastewater treatment, hydraulics, membrane reuse, and operator exam math simulations built by practicing environmental engineers." />
+  <style>
+    :root {
+      --bg: #050d17;
+      --bg-elev: #081526;
+      --card: #0a1829;
+      --card-hover: #0e2038;
+      --fg: #eaf4fc;
+      --muted: #8fb1cc;
+      --dim: #6484a1;
+      --border: #1a3550;
+      --border-hi: #2b547c;
+      --primary: #38bdf8;
+      --primary-deep: #0284c7;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: radial-gradient(circle at top right, #0c2744 0%, var(--bg) 52%);
+      color: var(--fg);
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ── 1. Sticky Top Bar ── */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      min-height: 58px;
+      background: rgba(5, 13, 23, 0.90);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      container-type: inline-size;
+      container-name: topbar;
+    }
+    .topbar-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--fg);
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      flex-shrink: 0;
+    }
+    .brand-count {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .search-wrap {
+      flex: 1;
+      max-width: 420px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      color: var(--dim);
+      font-size: 14px;
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      background: #071322;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--fg);
+      padding: 8px 34px 8px 32px;
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .search-input:focus { border-color: var(--primary); }
+    .search-input::placeholder { color: var(--dim); }
+    .search-kbd {
+      position: absolute;
+      right: 9px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--dim);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 6px;
+      pointer-events: none;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      font-family: inherit;
+      transition: border-color 0.14s ease, transform 0.12s ease, background 0.14s ease;
+    }
+    .nav-btn:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .nav-btn-ai {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+    }
+    .nav-btn-ai:hover { background: rgba(56, 189, 248, 0.24); color: #fff; }
+
+    /* ── Main Container ── */
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* ── 2. Compact Hero + Start Here Paths ── */
+    .hero {
+      margin-bottom: 24px;
+    }
+    .hero-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(24px, 3.2vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .hero-sub {
+      margin-top: 8px;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 660px;
+    }
+    .paths-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 10px;
+    }
+    .paths-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .path-card {
+      background: linear-gradient(145deg, #0b1b2f 0%, #071322 100%);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px 16px;
+      text-align: left;
+      color: inherit;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: border-color 0.15s ease, transform 0.14s ease, background 0.15s ease;
+    }
+    .path-card:hover,
+    .path-card.active {
+      border-color: var(--primary);
+      background: #0e233c;
+      transform: translateY(-2px);
+    }
+    .path-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--fg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .path-title span { font-size: 11px; font-weight: 700; color: var(--primary); }
+    .path-desc {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    /* ── 3. Topic Category Tabs ── */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 0 18px;
+      border-top: 1px solid var(--border);
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.14s ease;
+    }
+    .tab-btn:hover { border-color: var(--border-hi); color: var(--fg); }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #04101d;
+    }
+    .tab-count {
+      font-size: 11px;
+      opacity: 0.78;
+    }
+    .result-meta {
+      font-size: 12.5px;
+      color: var(--dim);
+      white-space: nowrap;
+    }
+
+    /* ── 4. Lab Cards Grid ── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 305px), 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 19px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+    }
+    .card:hover {
+      border-color: var(--primary);
+      background: var(--card-hover);
+      transform: translateY(-2px);
+    }
+    .card.hidden { display: none; }
+    .card-badges {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .pill-flagship {
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+    .card h2 {
+      font-size: 17.5px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .card h2 a {
+      color: var(--fg);
+      text-decoration: none;
+    }
+    .card h2 a:hover { color: var(--primary); }
+    .card p {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(26, 53, 80, 0.7);
+    }
+    .card-launch {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .card-launch:hover { text-decoration: underline; }
+    .card-ask {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #93c5fd;
+      font-size: 11.5px;
+      font-weight: 700;
+      font-family: inherit;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+    }
+    .card-ask:hover {
+      background: rgba(56, 189, 248, 0.24);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      color: var(--muted);
+    }
+    .empty-state.show { display: block; }
+    .empty-state button {
+      margin-top: 14px;
+      background: var(--primary);
+      color: #04101d;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer a { color: var(--primary); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .foot-links { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    @media (max-width: 860px) {
+      .paths-grid { grid-template-columns: 1fr; }
+      .brand-count, .search-kbd { display: none; }
+    }
+    @media (max-width: 640px) {
+      .topbar {
+        height: auto;
+        padding: 8px 12px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .nav-actions {
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .topbar .nav-btn {
+        display: none;
+      }
+      .search-wrap {
+        order: 3;
+        max-width: none;
+        flex: 1 1 100%;
+      }
+      .wrap { padding: 20px 14px 76px; }
+    }
+    #hub-back-btn {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      background: #0a1829;
+      border: 1px solid #1f4062;
+      color: #7dd3fc;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    #hub-back-btn:hover { border-color: var(--primary); color: #fff; background: #0f253d; }
+    body.lab-open #hub-back-btn { display: inline-flex; }
+    body.lab-open .search-wrap { display: none; }
+    body.lab-open { overflow: hidden; }
+    #lab-stage-overlay {
+      display: none;
+      position: fixed;
+      top: 58px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 95;
+      background: #050d17;
+      transition: right 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #lab-stage-overlay.open { display: block; }
+    #lab-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      background: #050d17;
+    }
+    @media (min-width: 960px) {
+      body.wt-chat-open #lab-stage-overlay {
+        right: var(--wt-chat-w, 400px);
+      }
+    }
+    /* Responsive to actual remaining topbar width (e.g. when right AI chat drawer is dragged wide) */
+    @container topbar (max-width: 1120px) {
+      .brand-count,
+      .nav-actions > a.nav-btn {
+        display: none;
+      }
+      .nav-btn {
+        padding: 6px 10px;
+        font-size: 12.5px;
+      }
+    }
+    @container topbar (max-width: 900px) {
+      .wt-audio-name,
+      .wt-audio-vol {
+        display: none !important;
+      }
+      .search-wrap {
+        order: 3;
+        flex: 1 0 100%;
+        max-width: none;
+      }
+    }
+    @container topbar (max-width: 600px) {
+      .wt-lang-more,
+      #open-ai-btn {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. Compact Sticky Top Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="hub-back-btn" type="button">← All Labs</button>
+      <a class="brand" href="index.html" id="hub-brand-link">
+        <span class="dot"></span>
+        <span>WaterTech Explained</span>
+        <span class="brand-count">20 Labs</span>
+      </a>
+    </div>
+
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input
+        id="lab-search"
+        class="search-input"
+        type="search"
+        placeholder="Search labs, formulas (8.34, SVI, MBBR, SiO₂, H₂S)..."
+        autocomplete="off"
+        aria-label="Search interactive labs"
+      />
+      <span class="search-kbd">/</span>
+    </div>
+
+    <div class="nav-actions">
+      <div id="audio-switcher-mount"></div>
+      <div id="lang-switcher-mount"></div>
+      <a class="nav-btn" href="https://www.youtube.com/@WaterTechExplained" target="_blank" rel="noopener">YouTube ↗</a>
+      <button class="nav-btn nav-btn-vip" id="topbar-vip-btn" type="button">⚡ VIP / Pro</button>
+      <button class="nav-btn nav-btn-ai" id="topbar-ai-btn" type="button">Ask AI Tutor</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 2. Tight Hero + Start Here Paths -->
+    <section class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>See How Water Infrastructure Actually Works</h1>
+          <p class="hero-sub">
+            Interactive 60fps process simulations built by practicing environmental engineers. Drag real operating controls, trigger plant failures, or ask the AI Tutor on the right for design formulas &amp; standard criteria.
+          </p>
+        </div>
+      </div>
+
+      <div class="paths-label">Start Here — Choose Your Track</div>
+      <div class="paths-grid">
+        <button class="path-card" type="button" data-path="exam">
+          <div class="path-title">Operator &amp; FE Exam Prep <span>4 Labs →</span></div>
+          <div class="path-desc">8.34 Davidson Pie, 7.14 Alkalinity pH crash, SVI/F:M bulking, and Anoxic vs. Anaerobic redox.</div>
+        </button>
+        <button class="path-card" type="button" data-path="reuse">
+          <div class="path-title">Industrial &amp; Data Center Reuse <span>5 Labs →</span></div>
+          <div class="path-desc">Cooling tower SiO₂ ceilings, Split-Stream RO, Singapore NEWater, MBR TMP fouling, DAF &amp; UASB.</div>
+        </button>
+        <button class="path-card" type="button" data-path="design">
+          <div class="path-title">Plant Design &amp; Civil CAD <span>5 Labs →</span></div>
+          <div class="path-desc">500 m³/d Underground MBBR (2D + 3D), Plant Hydraulic Profile HGL, Tank Buoyancy &amp; Sewers.</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. Topic Category Tabs -->
+    <section class="filter-bar" id="labs-section" aria-label="Filter labs by engineering topic">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" type="button" data-cat="all">All <span class="tab-count">(20)</span></button>
+        <button class="tab-btn" type="button" data-cat="hydraulics">Headworks &amp; Hydraulics <span class="tab-count">(5)</span></button>
+        <button class="tab-btn" type="button" data-cat="biology">Biology &amp; Aeration <span class="tab-count">(5)</span></button>
+        <button class="tab-btn" type="button" data-cat="reuse">Reuse &amp; Membranes <span class="tab-count">(3)</span></button>
+        <button class="tab-btn" type="button" data-cat="plant">Solids, Civil &amp; Full Plant <span class="tab-count">(6)</span></button>
+        <button class="tab-btn" type="button" data-cat="exam">Exam Math <span class="tab-count">(1)</span></button>
+      </div>
+      <div class="result-meta" id="result-meta">Showing 20 of 20 interactive labs</div>
+    </section>
+
+    <!-- 4. Categorized Interactive Lab Grid -->
+    <section class="grid" id="lab-grid">
+      <article class="card" data-cat="plant" data-paths="design reuse" data-tags="parametric process builder ai json sizing bod pdf custom plant mbbr mbr uasb sbr daf ro">
+        <div>
+          <div class="card-badges">
+            <span class="pill pill-flagship">★ Flagship</span>
+            <span class="pill">VIP Workbench · AI → JSON Flowsheet</span>
+          </div>
+          <h2><a href="simulations/custom_process_builder.html">Parametric Process Lab Builder (AI Sizing + Concept BOD PDF)</a></h2>
+          <p>
+            Describe any wastewater plant requirements — generate a live 60fps animated Process Flow Diagram, compute tank volumes, blower kW, 7.14 alkalinity &amp; SiO₂ traps, and export a 1-page Concept BOD PDF.
+          </p>
+        </div>
+        <div class="card-actions">
+          <a class="card-launch" href="simulations/custom_process_builder.html">Launch Process Builder →</a>
+          <button class="card-ask" type="button" data-ask="How should I choose between MBBR, MBR, SBR, and UASB+A/O when sizing a new wastewater plant?">Ask AI</button>
+        </div>
+      </article>
+      <article class="card" data-cat="biology" data-paths="exam" data-tags="activated sludge do srt bod bulking rising sludge svi fm rescue game clarifier">
+        <div>
+          <div class="card-badges">
+            <span class="pill pill-flagship">★ Flagship</span>
+            <span class="pill">Engine v2.5 · + 60s Rescue Game</span>
+          </div>
+          <h2><a href="simulations/aerotank_ecosystem.html">Activated Sludge &amp; Secondary Clarifier Ecosystem</a></h2>
+          <p>
+            Simulate Dissolved Oxygen (DO), Clarifier SRT, and BOD₅ shocks to trigger Filamentous Bulking vs. Rising Sludge (N₂), inspect the live 30-min SVI cylinder &amp; F/M curve, or play the 60s Night-Shift Rescue Challenge.
+          </p>
+        </div>
+        <div class="card-actions">
+          <a class="card-launch" href="simulations/aerotank_ecosystem.html">Launch Lab &amp; Rescue Game →</a>
+          <button class="card-ask" type="button" data-ask="Explain Filamentous Bulking vs. Rising Sludge (N2) and how SVI + F/M diagnose them.">Ask AI</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="plant" data-paths="design" data-tags="500 m3 underground monolithic mbbr 2d cad blueprint plan section hopper -3.0m d10 screen">
+        <div>
+          <div class="card-badges">
+            <span class="pill pill-flagship">★ Flagship</span>
+            <span class="pill">Engine v3 · Living CAD 2D</span>
+          </div>
+          <h2><a href="simulations/monolithic_plant_v3.html">500 m³/day Underground Monolithic MBBR Plant (2D)</a></h2>
+          <p>
+            Interactive Plan View + Cross-Section A–A synchronized at 60fps. Click any compartment to inspect submerged -3.0m openings, drilled D10 media screens, serpentine baffles, and 30° concrete sludge hoppers.
+          </p>
+        </div>
+        <div class="card-actions">
+          <a class="card-launch" href="simulations/monolithic_plant_v3.html">Open 2D CAD Blueprint →</a>
+          <button class="card-ask" type="button" data-ask="Why does a 500 m3/day underground MBBR plant use -3.0m submerged wall slots and 30-degree concrete hoppers?">Ask AI</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="reuse" data-paths="reuse" data-tags="data center cooling tower reuse class a uf split ro silica sio2 coc brine ashrae cti">
+        <div>
+          <div class="card-badges">
+            <span class="pill pill-flagship">★ Flagship</span>
+            <span class="pill">Industrial Reuse · Data Center HVAC</span>
+          </div>
+          <h2><a href="simulations/cooling_tower_reuse_lab.html">Data Center Cooling Tower Reuse Lab (Class A vs. UF + Split RO)</a></h2>
+          <p>
+            Test why crystal-clear Class A reclaimed water (&lt;2 NTU) still crusts chiller tubes past the 150 mg/L SiO₂ ceiling at 5× cycles — then compare UF-only, Na⁺ softening/NF, Split-Stream RO blending, and the 15–25% RO brine permit bottleneck.
+          </p>
+        </div>
+        <div class="card-actions">
+          <a class="card-launch" href="simulations/cooling_tower_reuse_lab.html">Open Cooling Tower Lab →</a>
+          <button class="card-ask" type="button" data-ask="Why does Class A reclaimed water (<2 NTU) still scale data center cooling towers past 150 mg/L SiO2?">Ask AI</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="exam" data-paths="exam" data-tags="exam math 8.34 7.48 2.31 davidson pie grade 1 2 3 4 fe operator formula detention time fm">
+        <div>
+          <div class="card-badges">
+            <span class="pill">Exam Intuition · 8.34 · 7.48 · 2.31</span>
+          </div>
+          <h2><a href="simulations/exam_math_intuition_lab.html">Wastewater Exam Math Visual Intuition Lab (Grade 1–4 &amp; FE)</a></h2>
+          <p>
+            Stop memorizing 30 operator exam formulas blindly: watch 1 MGD cancel 1 mg/L live on the 8.34 Davidson Pie, test the 12.5% bleach trap, see settled sludge steal detention time (7.48 gal/ft³ &amp; 2.31 ft/PSI), and balance the F/M Ratio seesaw.
+          </p>
+        </div>
+        <div class="card-actions">
+          <a class="card-launch" href="simulations/exam_math_intuition_lab.html">Open Exam Math Lab →</a>
+          <button class="card-ask" type="button" data-ask="Why is 8.34 used in wastewater loading formulas, and how do 7.48 gal/ft3 and 2.31 ft/PSI work?">Ask AI</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="plant" data-paths="design" data-tags="3d webgl cutaway orbit underground mbbr 500 m3 xray concrete roof lift">
+        <div>
+          <div class="card-badges">
+            <span class="pill">Engine v3 · Interactive 3D</span>
+          </div>
+          <h2><a href="simulations/monolithic_plant_3d.html">500 m³/day Underground Monolithic MBBR Plant (3D)</a></h2>
+          <p>
+            Orbit 360° in WebGL 3D. Lift the above-deck control house, toggle X-Ray concrete walls, inspect 30° hopper cones, overhead D114 air pipes, and watch 3D flow particles clear from raw sewage to Class A.
+          </p>
+        </div>
+        <div class="card-actions">
+          <a class="card-launch" href="simulations/monolithic_plant_3d.html">Launch 3D Cutaway Model →</a>
+          <button class="card-ask" type="button" data-ask="How does a monolithic underground MBBR plant fit under a resort footprint and control odor?">Ask AI</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="biology" data-paths="exam" data-tags="7.14 alkalinity nitrification ph crash caco3 ammonia nh4 nitrosomonas nitrobacter">
+        <div>
+          <div class="card-badges">
+            <span class="pill">Chemistry Lab · 7.14 Rule</span>
+          </div>
+          <h2><a href="simulations/alkalinity_nitrification_lab.html">The 7.14 Alkalinity Rule &amp; Nitrification pH Crash Lab</a></h2>
+          <p>
+            Adjust influent CaCO₃ buffer against a 40 mg/L ammonia load and watch H⁺ acid release collapse aerotank pH below 6.5 — stalling nitrification even with blowers running full blast.
+          </p>
+        </div>
+        <div class="card-actions">
+          <a class="card-launch" href="simulations/alkalinity_nitrification_lab.html">Open 7.14 Alkalinity Lab →</a>
+          <button class="card-ask" type="button" data-ask="Why does nitrification consume 7.14 mg CaCO3 alkalinity per mg NH4-N and crash aerotank pH?">Ask AI</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="biology" data-paths="exam" data-tags="aerobic anoxic anaerobic redox ladder nitrate no3 n2 ch4 biogas interview">
+        <div>
+          <div class="card-badges">
+            <span class="pill">Biology Lab · Redox Ladder</span>
+          </div>
+          <h2><a href="simulations/oxygen_zones_triad.html">Aerobic vs. Anoxic vs. Anaerobic — The 1-Second Rule</a></h2>
+          <p>
+            Inspect free O₂ aeration, bound-nitrate NO₃⁻ → N₂ denitrification, and strict anaerobic CH₄ biogas production side by side on the biological redox ladder.
+          </p>
+        </div>
+        <div class="card-actions">
+          <a class="card-launch" href="simulations/oxygen_zones_triad.html">Open 3-Zone Redox Ladder →</a>
+          <button class="card-ask" type="button" data-ask="What is the exact difference between Aerobic, Anoxic, and Anaerobic zones on the redox ladder?">Ask AI</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="hydraulics" data-paths="design" data-tags="hydraulic profile hgl gravity headworks river backwater flooding intermediate pump floc">
+        <div>
+          <div class="card-badges">
+            <span class="pill">Hydraulics &amp; Civil · Plant HGL</span>
+          </div>
+          <h2><a href="simulations/hydraulic_profile_lab.html">WWTP Hydraulic Profile Blueprint Lab (Strictly Downhill)</a></h2>
+          <p>
+            Push storm flow to 2.5× peak to trace the 6-stage Hydraulic Grade Line from Headworks (+4.0 m) to River (+1.2 m) — and watch how a 15 cm error triggers backwater flooding or how intermediate pumps shred flocs.
+          </p>
+        </div>
+        <div class="card-actions">
+          <a class="card-launch" href="simulations/hydraulic_profile_lab.html">Open Hydraulic Profile Lab →</a>
+          <button class="card-ask" type="button" data-ask="Why must a WWTP Hydraulic Grade Line (HGL) flow strictly downhill by gravity without intermediate pumping?">Ask AI</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="plant" data-paths="design" data-tags="tank buoyancy flotation groundwater archimedes uplift aci 350.4r toe slab tension piles prv">
+        <div>
+          <div class="card-badges">
+            <span class="pill">Structural Lab · ACI 350.4R</span>
+          </div>
+          <h2><a href="simulations/tank_buoyancy_lab.html">Underground Concrete Tank Buoyancy &amp; Anti-Flotation Lab</a></h2>
+          <p>
+            Drain a 480-ton buried concrete wastewater tank in high groundwater to watch 1,041 tons of Archimedes uplift pop it out of the soil — then test Extended Toe Slabs, 16 Tension Anchor Piles, and Floor Hydrostatic PRV Valves.
+          </p>
+        </div>
+        <div class="card-actions">
+          <a class="card-launch" href="simulations/tank_buoyancy_lab.html">Open Tank Buoyancy Lab →</a>
+          <button class="card-ask" type="button" data-ask="How do engineers prevent empty underground concrete wastewater tanks from floating in high groundwater?">Ask AI</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="reuse" data-paths="reuse" data-tags="singapore newater multibarrier mf uf ro uv aop potable reuse desalination energy">
+        <div>
+          <div class="card-badges">
+            <span class="pill">Reuse Lab · 3-Barrier NEWater</span>
+          </div>
+          <h2><a href="simulations/newater_multibarrier_lab.html">Singapore NEWater Multi-Barrier Purification Lab</a></h2>
+          <p>
+            Toggle MF/UF hollow fibers (0.04 μm), high-pressure Reverse Osmosis (0.0001 μm), and 254 nm UV-AOP live to see which contaminants slip through — and why municipal reuse uses 3× less energy than seawater desalination.
+          </p>
+        </div>
+        <div class="card-actions">
+          <a class="card-launch" href="simulations/newater_multibarrier_lab.html">Open NEWater Lab →</a>
+          <button class="card-ask" type="button" data-ask="How does Singapore NEWater combine MF/UF, RO, and UV-AOP, and why does it use 3x less energy than seawater desalination?">Ask AI</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="reuse" data-paths="reuse" data-tags="mbr hollow fiber pvdf 0.04 membrane fouling tmp critical flux mlss hair braiding scour air">
+        <div>
+          <div class="card-badges">
+            <span class="pill">Membrane Bioreactor · 0.04 μm PVDF</span>
+          </div>
+          <h2><a href="simulations/mbr_fouling_lab.html">MBR Hollow-Fiber Membrane &amp; Fouling (TMP) Lab</a></h2>
+          <p>
+            Sweep membrane flux (10–40 LMH) and coarse scouring air live inside 10,000 mg/L MLSS sludge — trigger Critical Flux TMP jumps, 6 mm screen Hair Braiding, and scour loss, then compare CAS vs. MBBR vs. MBR trade-offs.
+          </p>
+        </div>
+        <div class="card-actions">
+          <a class="card-launch" href="simulations/mbr_fouling_lab.html">Open MBR Fouling Lab →</a>
+          <button class="card-ask" type="button" data-ask="What is Critical Flux in an MBR system, why does TMP spike above it, and how does coarse scour air control fouling?">Ask AI</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="biology" data-paths="reuse" data-tags="uasb anaerobic biogas ch4 methane 3-phase gls separator granule cod washout vfa">
+        <div>
+          <div class="card-badges">
+            <span class="pill">Anaerobic Energy · 3-Phase GLS</span>
+          </div>
+          <h2><a href="simulations/uasb_biogas_lab.html">UASB Anaerobic Biogas Reactor &amp; 3-Phase Separator Lab</a></h2>
+          <p>
+            Sweep industrial COD (1,500–14,000 mg/L) and hydraulic upflow (0.4–2.5 m/h) to watch 1–3 mm granules turn factory sewage into CH₄ CHP electricity with 85% less sludge — or trigger Upflow Washout &amp; VFA pH Acidification crashes.
+          </p>
+        </div>
+        <div class="card-actions">
+          <a class="card-launch" href="simulations/uasb_biogas_lab.html">Open UASB Biogas Lab →</a>
+          <button class="card-ask" type="button" data-ask="How does a UASB 3-phase GLS separator retain granular sludge and avoid upflow washout or VFA acidification?">Ask AI</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="biology" data-paths="design" data-tags="10% oxygen tax roots blower vfd fine bubble epdm diffuser sote alpha factor energy">
+        <div>
+          <div class="card-badges">
+            <span class="pill">Process &amp; Electrical · Roots Blower</span>
+          </div>
+          <h2><a href="simulations/aeration_vfd_lab.html">The 10% Oxygen Tax &amp; Tri-Lobe Roots Blower Lab</a></h2>
+          <p>
+            Sweep diurnal plant load from 3 AM troughs to 7 PM peaks with an animated Longtech-style Tri-Lobe Roots blower (P ∝ N) — comparing Fine EPDM diffusers, small-plant manual valves, and large-plant VFD control.
+          </p>
+        </div>
+        <div class="card-actions">
+          <a class="card-launch" href="simulations/aeration_vfd_lab.html">Open Roots Blower Lab →</a>
+          <button class="card-ask" type="button" data-ask="Why do fine-bubble diffusers only transfer ~10% of blown oxygen in real sewage, and how do VFDs cut blower power?">Ask AI</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="plant" data-paths="reuse" data-tags="daf dissolved air flotation 5-bar microbubble henry law fog oil algae saturator recycle">
+        <div>
+          <div class="card-badges">
+            <span class="pill">Industrial &amp; Desal · 5-Bar DAF</span>
+          </div>
+          <h2><a href="simulations/daf_flotation_lab.html">Dissolved Air Flotation (DAF) &amp; 5-Bar Micro-Bubble Lab</a></h2>
+          <p>
+            Sweep Henry's Law saturator pressure (1.5–6.5 bar) and clarified recycle (10–50% Q) to flash billions of 40 μm micro-bubbles lifting 95% FOG &amp; algae — trigger coarse-bubble shear, raw-feed emulsion failure, and compare Gravity Clarifier vs. API vs. Plate DAF.
+          </p>
+        </div>
+        <div class="card-actions">
+          <a class="card-launch" href="simulations/daf_flotation_lab.html">Open DAF Flotation Lab →</a>
+          <button class="card-ask" type="button" data-ask="Why does a DAF saturator run at 4 to 6 bar and pressurize clarified recycle instead of raw wastewater?">Ask AI</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="plant" data-paths="" data-tags="sludge dewatering 99% 80% 20x paradox polymer belt filter press centrifuge blinding cake solids">
+        <div>
+          <div class="card-badges">
+            <span class="pill">Solids Handling · 20× Volume Paradox</span>
+          </div>
+          <h2><a href="simulations/sludge_dewatering_lab.html">The 99% → 80% Sludge Paradox &amp; Belt Filter Press Lab</a></h2>
+          <p>
+            Sweep target cake solids (1–35% DS) and cationic polymer dose (0–12 kg/t) to watch 100 m³ of liquid sludge collapse 20× into 5 m³ of cake — trigger Belt Blinding vs. Overdose Slip, trace the hidden filtrate recycle loop, and compare Belt Press vs. Centrifuge vs. Plate-Frame Press.
+          </p>
+        </div>
+        <div class="card-actions">
+          <a class="card-launch" href="simulations/sludge_dewatering_lab.html">Open Sludge Dewatering Lab →</a>
+          <button class="card-ask" type="button" data-ask="Explain the math behind why dewatering sludge from 99% to 80% water cuts truck volume by 95% (20x).">Ask AI</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="hydraulics" data-paths="" data-tags="grit chamber 0.3 m/s helical vortex aerated sand organic floc velocity">
+        <div>
+          <div class="card-badges">
+            <span class="pill">Standard Design Lab · 0.30 m/s Vortex</span>
+          </div>
+          <h2><a href="simulations/grit_chamber_vortex.html">Aerated Grit Chamber Helical Velocity Simulator</a></h2>
+          <p>
+            Sweep the helical roll velocity across 0.15–0.45 m/s to watch why engineers target exactly 0.30 m/s — sinking abrasive quartz sand into the bottom hopper while keeping lighter organic flocs suspended.
+          </p>
+        </div>
+        <div class="card-actions">
+          <a class="card-launch" href="simulations/grit_chamber_vortex.html">Open Helical Vortex Lab →</a>
+          <button class="card-ask" type="button" data-ask="Why do aerated grit chambers target exactly 0.30 m/s helical velocity?">Ask AI</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="hydraulics" data-paths="design" data-tags="egg shaped sewer circular pipe partial fill 93% 0.70 m/s self cleaning velocity">
+        <div>
+          <div class="card-badges">
+            <span class="pill">Hydraulics Lab · Egg vs. Circle</span>
+          </div>
+          <h2><a href="simulations/egg_sewer_hydraulics.html">Egg-Shaped Municipal Sewer &amp; Partial-Fill Flow Simulator</a></h2>
+          <p>
+            Sweep pipe fill ratio from 15% 3 AM trickle flow to 93% max capacity and 100% full crown friction to see why egg-shaped sewers stay self-cleansing above 0.70 m/s.
+          </p>
+        </div>
+        <div class="card-actions">
+          <a class="card-launch" href="simulations/egg_sewer_hydraulics.html">Open Sewer Hydraulics Lab →</a>
+          <button class="card-ask" type="button" data-ask="Why does a circular sewer carry more flow at 93% full than 100% full, and why use egg-shaped sewers?">Ask AI</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="hydraulics" data-paths="" data-tags="h2s sewer crown corrosion sulfuric acid thiobacillus mic concrete hdpe calcium nitrate">
+        <div>
+          <div class="card-badges">
+            <span class="pill">Materials &amp; Hydraulics · MIC H₂S</span>
+          </div>
+          <h2><a href="simulations/h2s_sewer_corrosion_lab.html">H₂S Sewer Crown Corrosion &amp; Protection Lab</a></h2>
+          <p>
+            Slow down municipal sewage below 0.60 m/s to watch anaerobic H₂S gas turn into pH 1.5 sulfuric acid eating the concrete ceiling — then test Egg-Shaped hydraulics, HDPE T-Lock crown liners, and Calcium Nitrate dosing.
+          </p>
+        </div>
+        <div class="card-actions">
+          <a class="card-launch" href="simulations/h2s_sewer_corrosion_lab.html">Open Sewer Corrosion Lab →</a>
+          <button class="card-ask" type="button" data-ask="Why do concrete sewer pipes corrode from the top crown down via H2S and Thiobacillus?">Ask AI</button>
+        </div>
+      </article>
+
+      <article class="card" data-cat="hydraulics" data-paths="" data-tags="septic tank submerged slots -3.0m baffle grease fog scum overflow weir">
+        <div>
+          <div class="card-badges">
+            <span class="pill">Hydraulic Detail · -3.0m Slots</span>
+          </div>
+          <h2><a href="simulations/septic_slots_cutaway.html">Why Underground Septic Tanks Never Overflow Over the Top Wall</a></h2>
+          <p>
+            Compare a flawed top overflow weir against submerged 500×400 mm slots at -3.0 m depth — blocking floating kitchen grease and settled sludge with zero electricity.
+          </p>
+        </div>
+        <div class="card-actions">
+          <a class="card-launch" href="simulations/septic_slots_cutaway.html">Open Submerged Slots Lab →</a>
+          <button class="card-ask" type="button" data-ask="Why do underground septic and baffled tanks use submerged wall slots instead of top overflow weirs?">Ask AI</button>
+        </div>
+      </article>
+    </section>
+
+    <div class="empty-state" id="empty-state">
+      <div>No simulations matched your filter. Try keywords like <strong>8.34</strong>, <strong>MBBR</strong>, <strong>SVI</strong>, <strong>SiO₂</strong>, or ask the AI Tutor on the right.</div>
+      <button type="button" id="reset-filters-btn">Show All 20 Labs</button>
+    </div>
+
+    <footer>
+      <span>© WaterTech Explained · Open Interactive Engineering Labs</span>
+      <div class="foot-links">
+        <a href="https://www.youtube.com/@WaterTechExplained" target="_blank" rel="noopener">YouTube Channel</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Seamless Embedded Lab Stage (keeps Focus Audio & AI Chat alive!) -->
+  <div id="lab-stage-overlay" aria-label="Interactive Lab Viewer">
+    <iframe id="lab-iframe" title="WaterTech Interactive Simulation" allow="autoplay"></iframe>
+  </div>
+
+  <script>
+    (function () {
+      const cards = Array.from(document.querySelectorAll("#lab-grid .card"));
+      const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
+      const pathCards = Array.from(document.querySelectorAll(".path-card"));
+      const searchInput = document.getElementById("lab-search");
+      const resultMeta = document.getElementById("result-meta");
+      const emptyState = document.getElementById("empty-state");
+      const resetBtn = document.getElementById("reset-filters-btn");
+      const topbarAiBtn = document.getElementById("topbar-ai-btn");
+
+      let activeCat = "all";
+      let activePath = "";
+
+      function applyFilters() {
+        const q = (searchInput.value || "").trim().toLowerCase();
+        let shown = 0;
+
+        cards.forEach((card) => {
+          const catOk = activeCat === "all" || card.dataset.cat === activeCat;
+          const pathList = (card.dataset.paths || "").split(/\s+/).filter(Boolean);
+          const pathOk = !activePath || pathList.includes(activePath);
+          const hay = (card.textContent + " " + (card.dataset.tags || "")).toLowerCase();
+          const qOk = !q || hay.includes(q);
+          const visible = catOk && pathOk && qOk;
+          card.classList.toggle("hidden", !visible);
+          if (visible) shown++;
+        });
+
+        const ui = window.WaterTechI18n ? window.WaterTechI18n.getUI() : null;
+        resultMeta.textContent = ui
+          ? ui.showingMeta(shown, cards.length)
+          : `Showing ${shown} of ${cards.length} interactive labs`;
+        emptyState.classList.toggle("show", shown === 0);
+      }
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCat = btn.dataset.cat;
+          activePath = "";
+          tabBtns.forEach((b) => b.classList.toggle("active", b === btn));
+          pathCards.forEach((p) => p.classList.remove("active"));
+          applyFilters();
+        });
+      });
+
+      pathCards.forEach((pCard) => {
+        pCard.addEventListener("click", () => {
+          const target = pCard.dataset.path;
+          activePath = activePath === target ? "" : target;
+          activeCat = "all";
+          tabBtns.forEach((b) => b.classList.toggle("active", b.dataset.cat === "all"));
+          pathCards.forEach((p) => p.classList.toggle("active", p.dataset.path === activePath));
+          applyFilters();
+          document.getElementById("labs-section").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      searchInput.addEventListener("input", applyFilters);
+
+      resetBtn.addEventListener("click", () => {
+        activeCat = "all";
+        activePath = "";
+        searchInput.value = "";
+        tabBtns.forEach((b) => b.classList.toggle("active", b.dataset.cat === "all"));
+        pathCards.forEach((p) => p.classList.remove("active"));
+        applyFilters();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "/" && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      });
+
+      topbarAiBtn.addEventListener("click", () => {
+        if (window.WaterTechChat) window.WaterTechChat.toggle();
+      });
+
+      document.querySelectorAll(".card-ask").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const q = btn.getAttribute("data-ask") || "";
+          if (window.WaterTechChat) window.WaterTechChat.ask(q);
+        });
+      });
+
+      // ── Seamless SPA Lab Viewer (keeps Focus Audio continuous & AI Chat persistent!) ──
+      const topbarEl = document.querySelector(".topbar");
+      const stageOverlay = document.getElementById("lab-stage-overlay");
+      const labIframe = document.getElementById("lab-iframe");
+      const hubBackBtn = document.getElementById("hub-back-btn");
+      const hubBrandLink = document.getElementById("hub-brand-link");
+
+      function syncStageTop() {
+        if (topbarEl && stageOverlay) {
+          stageOverlay.style.top = `${topbarEl.offsetHeight}px`;
+        }
+      }
+      if (topbarEl && typeof ResizeObserver !== "undefined") {
+        new ResizeObserver(syncStageTop).observe(topbarEl);
+      }
+      window.addEventListener("resize", syncStageTop);
+
+      function openLabOverlay(href, pushHistory) {
+        const fname = href.split("/").pop();
+        const lang =
+          (window.WaterTechI18n && window.WaterTechI18n.getLang()) ||
+          new URLSearchParams(location.search).get("lang") ||
+          localStorage.getItem("wt_lang") ||
+          "en";
+        labIframe.dataset.labFile = fname;
+        labIframe.src = `${href}?embed=1&lang=${encodeURIComponent(lang)}`;
+        stageOverlay.classList.add("open");
+        document.body.classList.add("lab-open");
+        requestAnimationFrame(syncStageTop);
+        if (pushHistory) {
+          const u = new URL(location.href);
+          u.searchParams.set("lab", fname);
+          history.pushState({ lab: fname }, "", u.toString());
+        }
+      }
+
+      function closeLabOverlay(pushHistory) {
+        if (!stageOverlay.classList.contains("open")) return;
+        stageOverlay.classList.remove("open");
+        document.body.classList.remove("lab-open");
+        labIframe.src = "about:blank";
+        labIframe.dataset.labFile = "";
+        if (pushHistory) {
+          const u = new URL(location.href);
+          u.searchParams.delete("lab");
+          history.pushState({}, "", u.toString());
+        }
+      }
+
+      document.querySelectorAll('#lab-grid a[href^="simulations/"]').forEach((a) => {
+        a.addEventListener("click", (e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+          e.preventDefault();
+          openLabOverlay(a.getAttribute("href"), true);
+        });
+      });
+
+      hubBackBtn.addEventListener("click", () => closeLabOverlay(true));
+      hubBrandLink.addEventListener("click", (e) => {
+        if (stageOverlay.classList.contains("open")) {
+          e.preventDefault();
+          closeLabOverlay(true);
+        }
+      });
+
+      window.addEventListener("popstate", () => {
+        const labParam = new URLSearchParams(location.search).get("lab");
+        if (labParam) {
+          openLabOverlay(`simulations/${labParam}`, false);
+        } else {
+          closeLabOverlay(false);
+        }
+      });
+
+      window.addEventListener("watertech:langchange", (e) => {
+        const lang = e.detail && e.detail.lang;
+        if (e.detail && e.detail.ui && hubBackBtn) {
+          hubBackBtn.textContent = e.detail.ui.backHome || "← All Labs";
+        }
+        if (lang && stageOverlay.classList.contains("open") && labIframe.contentWindow) {
+          try {
+            if (labIframe.contentWindow.WaterTechI18n) {
+              labIframe.contentWindow.WaterTechI18n.setLang(lang);
+            }
+          } catch (_) {}
+        }
+      });
+
+      // Optional deep-link via ?lab=..., ?cat=..., or ?path=...
+      const params = new URLSearchParams(location.search);
+      const initLab = params.get("lab");
+      const initCat = params.get("cat");
+      const initPath = params.get("path");
+      if (initCat && tabBtns.some((b) => b.dataset.cat === initCat)) {
+        activeCat = initCat;
+        tabBtns.forEach((b) => b.classList.toggle("active", b.dataset.cat === initCat));
+      } else if (initPath && pathCards.some((p) => p.dataset.path === initPath)) {
+        activePath = initPath;
+        pathCards.forEach((p) => p.classList.toggle("active", p.dataset.path === initPath));
+      }
+      applyFilters();
+      if (initLab && /^[a-z0-9_]+\.html$/i.test(initLab)) {
+        openLabOverlay(`simulations/${initLab}`, false);
+      }
+    })();
+  </script>
+
+  <!-- Privacy-friendly Web Lab analytics (auto-disabled during headless capture=1 & local file:// renders) -->
+  <script>
+    if (!location.search.includes("capture=1") && location.protocol.startsWith("http")) {
+      var gc = document.createElement("script");
+      gc.setAttribute("data-goatcounter", "https://watertech.goatcounter.com/count");
+      gc.async = true;
+      gc.src = "https://gc.zgo.at/count.js";
+      document.head.appendChild(gc);
+    }
+  </script>
+  <script defer src="assets/i18n.js?v=7"></script>
+  <script defer src="assets/focus_audio.js?v=2"></script>
+  <script defer src="assets/vip_hub.js"></script>
+  <script defer src="assets/watertech_chat.js"></script>
+</body>
+</html>
