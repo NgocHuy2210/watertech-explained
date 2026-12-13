@@ -1372,12 +1372,6 @@
     document.body.classList.add("wt-has-sim-topbar");
     document.body.insertBefore(bar, document.body.firstChild);
 
-    if (!window.WaterTechTheme && !document.querySelector('script[src*="theme.js"]')) {
-      const ts = document.createElement("script");
-      ts.src = "../assets/theme.js?v=1";
-      ts.defer = true;
-      document.body.appendChild(ts);
-    }
     if (!window.WaterTechAudio && !document.querySelector('script[src*="focus_audio.js?v=2"]')) {
       const s = document.createElement("script");
       s.src = "../assets/focus_audio.js?v=2";
@@ -1461,6 +1455,11 @@
     const isSim = location.pathname.includes("/simulations/");
     const isEmbed = location.search.includes("embed=1");
     if (isSim) {
+      if (!window.WaterTechTheme && !document.querySelector('script[src*="theme.js"]')) {
+        const ts = document.createElement("script");
+        ts.src = "../assets/theme.js?v=2";
+        document.head.appendChild(ts);
+      }
       installCanvasTranslator();
       if (!isEmbed) {
         mountSimTopbar();

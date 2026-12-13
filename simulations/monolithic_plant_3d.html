@@ -250,6 +250,19 @@
     scene.background = new THREE.Color(0x040b14);
     scene.fog = new THREE.FogExp2(0x040b14, 0.011);
 
+    function syncThreeTheme(bgHex) {
+      if (!bgHex || location.search.includes("capture=1")) return;
+      try {
+        scene.background.set(bgHex);
+        if (scene.fog) scene.fog.color.set(bgHex);
+      } catch (_) {}
+    }
+    const initBg = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
+    if (initBg) syncThreeTheme(initBg);
+    window.addEventListener("watertech:themechange", (e) => {
+      syncThreeTheme(e && e.detail && e.detail.bg);
+    });
+
     const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.2, 220);
     camera.position.set(19, 21, 25);
 
@@ -770,7 +783,7 @@
     document.head.appendChild(gc);
   }
 </script>
-<script defer src="../assets/i18n.js?v=7"></script>
+<script defer src="../assets/i18n.js?v=8"></script>
 <script defer src="../assets/watertech_chat.js"></script>
 </body>
 </html>

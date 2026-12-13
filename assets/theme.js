@@ -1,8 +1,8 @@
 /**
- * WaterTech Explained — Multi-Theme Engine (Dark & Light Presets)
+ * WaterTech Explained — Multi-Theme Engine v2 (Hub + VIP + Chat + All 20 Simulation Labs & Canvas)
  * - Auto-disabled during headless video capture (?capture=1) and file:// renders.
  * - Provides 1-click Light/Dark toggle + 6 curated presets (Engineering, Masculine, Feminine, Calm Study).
- * - Persists choice in localStorage ("wt_theme") and syncs live across SPA lab iframes and open tabs.
+ * - Adapts BOTH DOM panels and 2D <canvas> colors across Dark & Light themes in real time.
  */
 (function () {
   if (location.search.includes("capture=1") || location.protocol === "file:") {
@@ -27,17 +27,23 @@
         "--bg-grad": "radial-gradient(circle at top right, #0c2744 0%, #050d17 52%)",
         "--bg-elev": "#081526",
         "--card": "#0a1829",
+        "--card2": "#081322",
         "--card-hover": "#0e2038",
+        "--panel": "rgba(9, 24, 42, 0.94)",
+        "--panel2": "#102a46",
         "--fg": "#eaf4fc",
+        "--text": "#f1f5f9",
         "--muted": "#8fb1cc",
         "--dim": "#6484a1",
         "--border": "#1a3550",
         "--border-hi": "#2b547c",
         "--primary": "#38bdf8",
+        "--cyan": "#38bdf8",
         "--primary-deep": "#0284c7",
         "--emerald": "#10b981",
+        "--green": "#10b981",
         "--amber": "#f59e0b",
-        "--topbar-bg": "rgba(5, 13, 23, 0.90)",
+        "--topbar-bg": "rgba(5, 13, 23, 0.92)",
         "--input-bg": "#071322",
         "--path-bg": "linear-gradient(145deg, #0b1b2f 0%, #071322 100%)",
         "--path-hover": "#0e233c",
@@ -52,6 +58,7 @@
         "--chat-code-bg": "rgba(56, 189, 248, 0.12)",
         "--chat-code-fg": "#bae6fd",
       },
+      canvas: { bg: "#050d17", panel: "#0a1829", panel2: "#0f2942", grid: "#1a3550", fg: "#eaf4fc", muted: "#8fb1cc", accent: "#38bdf8" },
     },
     {
       id: "carbon-slate",
@@ -65,17 +72,23 @@
         "--bg-grad": "radial-gradient(circle at top right, #1f2430 0%, #0b0e14 55%)",
         "--bg-elev": "#121620",
         "--card": "#151a24",
+        "--card2": "#10141c",
         "--card-hover": "#1c2230",
+        "--panel": "rgba(21, 26, 36, 0.94)",
+        "--panel2": "#1d2433",
         "--fg": "#f1f5f9",
+        "--text": "#f1f5f9",
         "--muted": "#9aa6b8",
         "--dim": "#6e7a8c",
         "--border": "#273040",
         "--border-hi": "#3f4c63",
         "--primary": "#f59e0b",
+        "--cyan": "#f59e0b",
         "--primary-deep": "#d97706",
         "--emerald": "#10b981",
+        "--green": "#10b981",
         "--amber": "#fbbf24",
-        "--topbar-bg": "rgba(11, 14, 20, 0.92)",
+        "--topbar-bg": "rgba(11, 14, 20, 0.94)",
         "--input-bg": "#10141c",
         "--path-bg": "linear-gradient(145deg, #181e2a 0%, #10141c 100%)",
         "--path-hover": "#212838",
@@ -90,6 +103,7 @@
         "--chat-code-bg": "rgba(245, 158, 11, 0.14)",
         "--chat-code-fg": "#fde68a",
       },
+      canvas: { bg: "#0b0e14", panel: "#151a24", panel2: "#1f2635", grid: "#2a3345", fg: "#f1f5f9", muted: "#9aa6b8", accent: "#f59e0b" },
     },
     {
       id: "midnight-rose",
@@ -103,17 +117,23 @@
         "--bg-grad": "radial-gradient(circle at top right, #31143e 0%, #130a18 55%)",
         "--bg-elev": "#1b0f22",
         "--card": "#201229",
+        "--card2": "#180d20",
         "--card-hover": "#2b1838",
+        "--panel": "rgba(32, 18, 41, 0.94)",
+        "--panel2": "#2d193a",
         "--fg": "#fdf2f8",
+        "--text": "#fdf2f8",
         "--muted": "#cbb2d6",
         "--dim": "#967aa6",
         "--border": "#3b224a",
         "--border-hi": "#5c3473",
         "--primary": "#f472b6",
+        "--cyan": "#f472b6",
         "--primary-deep": "#db2777",
         "--emerald": "#34d399",
+        "--green": "#34d399",
         "--amber": "#fbbf24",
-        "--topbar-bg": "rgba(19, 10, 24, 0.92)",
+        "--topbar-bg": "rgba(19, 10, 24, 0.94)",
         "--input-bg": "#190d20",
         "--path-bg": "linear-gradient(145deg, #271533 0%, #180c20 100%)",
         "--path-hover": "#311a40",
@@ -128,6 +148,7 @@
         "--chat-code-bg": "rgba(244, 114, 182, 0.15)",
         "--chat-code-fg": "#fbcfe8",
       },
+      canvas: { bg: "#130a18", panel: "#201229", panel2: "#2f1a3c", grid: "#462859", fg: "#fdf2f8", muted: "#cbb2d6", accent: "#f472b6" },
     },
     {
       id: "daylight-clean",
@@ -141,17 +162,23 @@
         "--bg-grad": "radial-gradient(circle at top right, #dcecfc 0%, #f2f6fb 52%)",
         "--bg-elev": "#ffffff",
         "--card": "#ffffff",
-        "--card-hover": "#f8fbff",
+        "--card2": "#f8fbff",
+        "--card-hover": "#f0f7ff",
+        "--panel": "rgba(255, 255, 255, 0.95)",
+        "--panel2": "#e8f2fc",
         "--fg": "#0f172a",
+        "--text": "#0f172a",
         "--muted": "#475569",
         "--dim": "#64748b",
         "--border": "#cbd9e8",
         "--border-hi": "#7cb4dc",
         "--primary": "#0284c7",
+        "--cyan": "#0284c7",
         "--primary-deep": "#0369a1",
         "--emerald": "#059669",
+        "--green": "#059669",
         "--amber": "#d97706",
-        "--topbar-bg": "rgba(255, 255, 255, 0.92)",
+        "--topbar-bg": "rgba(255, 255, 255, 0.94)",
         "--input-bg": "#f8fafc",
         "--path-bg": "linear-gradient(145deg, #ffffff 0%, #f1f7fd 100%)",
         "--path-hover": "#e8f3fd",
@@ -166,6 +193,7 @@
         "--chat-code-bg": "rgba(2, 132, 199, 0.10)",
         "--chat-code-fg": "#075985",
       },
+      canvas: { bg: "#f4f7fb", panel: "#ffffff", panel2: "#e8f1fa", grid: "#cbd8e6", fg: "#0f172a", muted: "#475569", accent: "#0284c7" },
     },
     {
       id: "blossom-light",
@@ -179,17 +207,23 @@
         "--bg-grad": "radial-gradient(circle at top right, #fce2ee 0%, #fdf6f9 55%)",
         "--bg-elev": "#ffffff",
         "--card": "#ffffff",
-        "--card-hover": "#fff9fc",
+        "--card2": "#fff9fc",
+        "--card-hover": "#fdf0f6",
+        "--panel": "rgba(255, 255, 255, 0.95)",
+        "--panel2": "#fce7f2",
         "--fg": "#2b1423",
+        "--text": "#2b1423",
         "--muted": "#6e4660",
         "--dim": "#916882",
         "--border": "#efd2e1",
         "--border-hi": "#e59bc0",
         "--primary": "#db2777",
+        "--cyan": "#db2777",
         "--primary-deep": "#be185d",
         "--emerald": "#0d9488",
+        "--green": "#0d9488",
         "--amber": "#d97706",
-        "--topbar-bg": "rgba(255, 251, 253, 0.93)",
+        "--topbar-bg": "rgba(255, 251, 253, 0.94)",
         "--input-bg": "#fff7fa",
         "--path-bg": "linear-gradient(145deg, #ffffff 0%, #fdf0f6 100%)",
         "--path-hover": "#fce7f2",
@@ -204,6 +238,7 @@
         "--chat-code-bg": "rgba(219, 39, 119, 0.10)",
         "--chat-code-fg": "#9d174d",
       },
+      canvas: { bg: "#fdf6f9", panel: "#ffffff", panel2: "#fcebf4", grid: "#ead0de", fg: "#2b1423", muted: "#6e4660", accent: "#db2777" },
     },
     {
       id: "sage-nordic",
@@ -217,17 +252,23 @@
         "--bg-grad": "radial-gradient(circle at top right, #d7efe4 0%, #f1f7f4 55%)",
         "--bg-elev": "#ffffff",
         "--card": "#ffffff",
-        "--card-hover": "#f7fcfa",
+        "--card2": "#f7fcfa",
+        "--card-hover": "#edf7f2",
+        "--panel": "rgba(255, 255, 255, 0.95)",
+        "--panel2": "#e2f3eb",
         "--fg": "#0f2922",
+        "--text": "#0f2922",
         "--muted": "#3f6258",
         "--dim": "#63857b",
         "--border": "#c9e2d8",
         "--border-hi": "#6cc4a8",
         "--primary": "#059669",
+        "--cyan": "#059669",
         "--primary-deep": "#047857",
         "--emerald": "#059669",
+        "--green": "#059669",
         "--amber": "#d97706",
-        "--topbar-bg": "rgba(249, 253, 251, 0.93)",
+        "--topbar-bg": "rgba(249, 253, 251, 0.94)",
         "--input-bg": "#f5fbf8",
         "--path-bg": "linear-gradient(145deg, #ffffff 0%, #edf7f2 100%)",
         "--path-hover": "#e2f3eb",
@@ -242,6 +283,7 @@
         "--chat-code-bg": "rgba(5, 150, 105, 0.10)",
         "--chat-code-fg": "#065f46",
       },
+      canvas: { bg: "#f1f7f4", panel: "#ffffff", panel2: "#e6f4ed", grid: "#c6dfd4", fg: "#0f2922", muted: "#3f6258", accent: "#059669" },
     },
   ];
 
@@ -249,7 +291,6 @@
     vi: {
       btnTitle: "Đổi giao diện (Sáng / Tối / Phong cách)",
       quickTitle: "Chuyển nhanh Sáng / Tối",
-      menuTitle: "Chọn Giao Diện",
       darkGroup: "🌙 Giao diện Tối",
       lightGroup: "☀️ Giao diện Sáng",
       btnLabel: "Giao diện",
@@ -257,7 +298,6 @@
     en: {
       btnTitle: "Switch theme (Light / Dark / Style)",
       quickTitle: "Quick Light / Dark toggle",
-      menuTitle: "Choose Theme",
       darkGroup: "🌙 Dark Themes",
       lightGroup: "☀️ Light Themes",
       btnLabel: "Theme",
@@ -265,7 +305,6 @@
     es: {
       btnTitle: "Cambiar tema (Claro / Oscuro)",
       quickTitle: "Alternar Claro / Oscuro",
-      menuTitle: "Elegir Tema",
       darkGroup: "🌙 Temas Oscuros",
       lightGroup: "☀️ Temas Claros",
       btnLabel: "Tema",
@@ -273,7 +312,6 @@
     ja: {
       btnTitle: "テーマ切替 (ライト / ダーク)",
       quickTitle: "ライト / ダーク切替",
-      menuTitle: "テーマを選択",
       darkGroup: "🌙 ダークテーマ",
       lightGroup: "☀️ ライトテーマ",
       btnLabel: "テーマ",
@@ -281,7 +319,6 @@
     zh: {
       btnTitle: "切换主题（浅色 / 深色 / 风格）",
       quickTitle: "快速切换深浅模式",
-      menuTitle: "选择界面主题",
       darkGroup: "🌙 深色主题",
       lightGroup: "☀️ 浅色主题",
       btnLabel: "主题",
@@ -303,7 +340,215 @@
     return THEMES.find((t) => t.id === id) || THEMES[0];
   }
 
+  const isSim = location.pathname.includes("/simulations/");
+  const isLightAuthored = location.pathname.includes("exam_math_intuition_lab");
   let currentTheme = findTheme(localStorage.getItem(STORAGE_KEY) || DEFAULT_THEME);
+
+  /* ── Canvas 2D Smart Color Remapper ── */
+  const colorCache = new Map();
+
+  function parseCssColor(raw) {
+    if (typeof raw !== "string") return null;
+    const s = raw.trim().toLowerCase();
+    if (!s || s === "none" || s === "transparent") return null;
+    if (s === "white") return [255, 255, 255, 1];
+    if (s === "black") return [0, 0, 0, 1];
+    if (s[0] === "#") {
+      const hex = s.slice(1);
+      if (hex.length === 3 || hex.length === 4) {
+        const r = parseInt(hex[0] + hex[0], 16);
+        const g = parseInt(hex[1] + hex[1], 16);
+        const b = parseInt(hex[2] + hex[2], 16);
+        const a = hex.length === 4 ? parseInt(hex[3] + hex[3], 16) / 255 : 1;
+        return [r, g, b, a];
+      }
+      if (hex.length === 6 || hex.length === 8) {
+        const r = parseInt(hex.slice(0, 2), 16);
+        const g = parseInt(hex.slice(2, 4), 16);
+        const b = parseInt(hex.slice(4, 6), 16);
+        const a = hex.length === 8 ? parseInt(hex.slice(6, 8), 16) / 255 : 1;
+        return [r, g, b, a];
+      }
+    }
+    const m = s.match(/^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)(?:\s*,\s*([\d.]+))?\s*\)$/);
+    if (m) {
+      return [Number(m[1]), Number(m[2]), Number(m[3]), m[4] !== undefined ? Number(m[4]) : 1];
+    }
+    return null;
+  }
+
+  function rgbToHsl(r, g, b) {
+    r /= 255; g /= 255; b /= 255;
+    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+    let h = 0, s = 0;
+    const l = (max + min) / 2;
+    if (max !== min) {
+      const d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      switch (max) {
+        case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+        case g: h = (b - r) / d + 2; break;
+        default: h = (r - g) / d + 4; break;
+      }
+      h /= 6;
+    }
+    return [h, s, l];
+  }
+
+  function hslToRgb(h, s, l) {
+    if (s === 0) {
+      const v = Math.round(l * 255);
+      return [v, v, v];
+    }
+    const hue2rgb = (p, q, t) => {
+      if (t < 0) t += 1;
+      if (t > 1) t -= 1;
+      if (t < 1 / 6) return p + (q - p) * 6 * t;
+      if (t < 1 / 2) return q;
+      if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+      return p;
+    };
+    const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+    const p = 2 * l - q;
+    return [
+      Math.round(hue2rgb(p, q, h + 1 / 3) * 255),
+      Math.round(hue2rgb(p, q, h) * 255),
+      Math.round(hue2rgb(p, q, h - 1 / 3) * 255),
+    ];
+  }
+
+  function formatColor(r, g, b, a) {
+    if (a >= 0.999) return `rgb(${r},${g},${b})`;
+    return `rgba(${r},${g},${b},${Number(a.toFixed(3))})`;
+  }
+
+  function blendRgb(hexA, hexB, t) {
+    const a = parseCssColor(hexA) || [0, 0, 0, 1];
+    const b = parseCssColor(hexB) || [255, 255, 255, 1];
+    return [
+      Math.round(a[0] + (b[0] - a[0]) * t),
+      Math.round(a[1] + (b[1] - a[1]) * t),
+      Math.round(a[2] + (b[2] - a[2]) * t),
+    ];
+  }
+
+  function remapCanvasColor(raw) {
+    if (typeof raw !== "string") return raw;
+    if (!isLightAuthored && currentTheme.id === "ocean-dark") return raw;
+    if (isLightAuthored && currentTheme.id === "daylight-clean") return raw;
+
+    const ck = `${currentTheme.id}|${raw}`;
+    if (colorCache.has(ck)) return colorCache.get(ck);
+
+    const parsed = parseCssColor(raw);
+    if (!parsed) return raw;
+    const [r, g, b, a] = parsed;
+    const [h, s, l] = rgbToHsl(r, g, b);
+    const pal = currentTheme.canvas;
+    let out = raw;
+
+    if (!isLightAuthored) {
+      // Source canvas is dark-authored (Ocean Navy #050d17 base)
+      if (currentTheme.mode === "dark") {
+        // Shift dark navy/slate surfaces to active dark preset (Carbon Steel / Midnight Rose)
+        if (l <= 0.16 && s < 0.72) {
+          const t = Math.min(1, l / 0.14);
+          const [nr, ng, nb] = blendRgb(pal.bg, pal.panel2, t);
+          out = formatColor(nr, ng, nb, a);
+        } else if (l > 0.16 && l <= 0.30 && s < 0.65) {
+          const t = (l - 0.16) / 0.14;
+          const [nr, ng, nb] = blendRgb(pal.panel2, pal.grid, t);
+          out = formatColor(nr, ng, nb, a);
+        }
+      } else {
+        // Light Theme on dark-authored canvas
+        if (l <= 0.12 && s < 0.75) {
+          // Deep background / dark panels -> crisp light canvas / elevated card
+          const t = Math.min(1, Math.max(0, (l - 0.03) / 0.09));
+          const [nr, ng, nb] = blendRgb(pal.bg, pal.panel, t);
+          out = formatColor(nr, ng, nb, a);
+        } else if (l > 0.12 && l <= 0.25 && s < 0.70) {
+          // Subtle tank panels / borders
+          const t = (l - 0.12) / 0.13;
+          const [nr, ng, nb] = blendRgb(pal.panel2, pal.grid, t);
+          out = formatColor(nr, ng, nb, a);
+        } else if (l >= 0.68 && (s < 0.45 || (h > 0.50 && h < 0.65 && l >= 0.80))) {
+          // Light text / ice-blue labels -> crisp dark theme ink
+          const t = Math.min(1, Math.max(0, (0.98 - l) / 0.30));
+          const [nr, ng, nb] = blendRgb(pal.fg, pal.muted, t);
+          out = formatColor(nr, ng, nb, a);
+        } else if (l > 0.54 && s >= 0.45 && a >= 0.65) {
+          // Opaque neon colors (cyan/emerald/amber/red) -> richer contrast on bright paper
+          const targetL = Math.min(l, 0.42);
+          const [nr, ng, nb] = hslToRgb(h, Math.min(1, s * 1.05), targetL);
+          out = formatColor(nr, ng, nb, a);
+        }
+      }
+    } else {
+      // Source canvas is light-authored (exam_math_intuition_lab.html)
+      if (currentTheme.mode === "dark") {
+        if (l >= 0.88 && s < 0.45) {
+          const t = Math.min(1, Math.max(0, (1.0 - l) / 0.12));
+          const [nr, ng, nb] = blendRgb(pal.bg, pal.panel, t);
+          out = formatColor(nr, ng, nb, a);
+        } else if (l >= 0.74 && l < 0.88 && s < 0.40) {
+          const t = (0.88 - l) / 0.14;
+          const [nr, ng, nb] = blendRgb(pal.panel2, pal.grid, t);
+          out = formatColor(nr, ng, nb, a);
+        } else if (l <= 0.35 && s < 0.50) {
+          const t = Math.min(1, Math.max(0, l / 0.35));
+          const [nr, ng, nb] = blendRgb(pal.fg, pal.muted, t);
+          out = formatColor(nr, ng, nb, a);
+        } else if (l < 0.50 && s >= 0.45 && a >= 0.65) {
+          const [nr, ng, nb] = hslToRgb(h, s, Math.max(l, 0.58));
+          out = formatColor(nr, ng, nb, a);
+        }
+      } else if (currentTheme.id !== "daylight-clean") {
+        // Tint light backgrounds softly to Blossom / Nordic Sage
+        if (l >= 0.90 && s < 0.35) {
+          const t = Math.min(1, Math.max(0, (1.0 - l) / 0.10));
+          const [nr, ng, nb] = blendRgb(pal.bg, pal.panel, t);
+          out = formatColor(nr, ng, nb, a);
+        }
+      }
+    }
+
+    if (colorCache.size > 1200) colorCache.clear();
+    colorCache.set(ck, out);
+    return out;
+  }
+
+  function installCanvasThemeHook() {
+    if (!isSim || window.__WT_CANVAS_THEME_HOOKED__) return;
+    window.__WT_CANVAS_THEME_HOOKED__ = true;
+
+    const proto = window.CanvasRenderingContext2D && window.CanvasRenderingContext2D.prototype;
+    if (proto) {
+      for (const prop of ["fillStyle", "strokeStyle", "shadowColor"]) {
+        const desc = Object.getOwnPropertyDescriptor(proto, prop);
+        if (desc && desc.set && desc.get) {
+          Object.defineProperty(proto, prop, {
+            configurable: true,
+            enumerable: desc.enumerable,
+            get: function () {
+              return desc.get.call(this);
+            },
+            set: function (val) {
+              return desc.set.call(this, typeof val === "string" ? remapCanvasColor(val) : val);
+            },
+          });
+        }
+      }
+    }
+
+    const gradProto = window.CanvasGradient && window.CanvasGradient.prototype;
+    if (gradProto && gradProto.addColorStop) {
+      const origStop = gradProto.addColorStop;
+      gradProto.addColorStop = function (offset, color) {
+        return origStop.call(this, offset, typeof color === "string" ? remapCanvasColor(color) : color);
+      };
+    }
+  }
 
   const THEME_STYLE = `
     /* ── Theme Switcher Widget ── */
@@ -331,10 +576,7 @@
       white-space: nowrap;
       transition: border-color 0.14s ease, background 0.14s ease, transform 0.12s ease;
     }
-    .wt-theme-quick {
-      padding: 0 8px;
-      font-size: 14px;
-    }
+    .wt-theme-quick { padding: 0 8px; font-size: 14px; }
     .wt-theme-quick:hover,
     .wt-theme-trigger:hover {
       border-color: var(--primary, #38bdf8);
@@ -396,12 +638,7 @@
       background: var(--ai-btn-bg, rgba(56, 189, 248, 0.14));
       border-color: var(--primary, #38bdf8);
     }
-    .wt-theme-item-left {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-    }
+    .wt-theme-item-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
     .wt-swatch {
       width: 22px;
       height: 22px;
@@ -420,33 +657,13 @@
       height: 100%;
       background: var(--sw-accent, #38bdf8);
     }
-    .wt-theme-meta {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.25;
-      min-width: 0;
-    }
-    .wt-theme-meta strong {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--fg, #eaf4fc);
-    }
-    .wt-theme-meta span {
-      font-size: 10.5px;
-      color: var(--muted, #8fb1cc);
-    }
-    .wt-theme-check {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--primary, #38bdf8);
-    }
+    .wt-theme-meta { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+    .wt-theme-meta strong { font-size: 12.5px; font-weight: 700; color: var(--fg, #eaf4fc); }
+    .wt-theme-meta span { font-size: 10.5px; color: var(--muted, #8fb1cc); }
+    .wt-theme-check { font-size: 13px; font-weight: 800; color: var(--primary, #38bdf8); }
 
-    @container topbar (max-width: 960px) {
-      .wt-theme-label { display: none; }
-    }
-    @media (max-width: 720px) {
-      .wt-theme-label { display: none; }
-    }
+    @container topbar (max-width: 960px) { .wt-theme-label { display: none; } }
+    @media (max-width: 720px) { .wt-theme-label { display: none; } }
 
     /* ── Global Surface Bindings (Hub, VIP, Chat, Topbar) ── */
     html[data-wt-theme] body {
@@ -480,9 +697,7 @@
       background: var(--card-hover) !important;
       border-color: var(--primary) !important;
     }
-    html[data-wt-theme] .card-actions {
-      border-top-color: var(--border) !important;
-    }
+    html[data-wt-theme] .card-actions { border-top-color: var(--border) !important; }
     html[data-wt-theme] .tab-btn.active,
     html[data-wt-theme] .empty-state button {
       background: var(--primary) !important;
@@ -501,18 +716,120 @@
       border-color: var(--primary) !important;
       color: var(--on-primary) !important;
     }
-    html[data-wt-theme="light"] .pill-flagship,
     html[data-wt-mode="light"] .pill-flagship {
       color: #b45309 !important;
       background: rgba(245, 158, 11, 0.14) !important;
       border-color: rgba(217, 119, 6, 0.45) !important;
     }
-    html[data-wt-mode="light"] .card {
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    html[data-wt-mode="light"] .card { box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05); }
+    html[data-wt-mode="light"] .path-card { box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); }
+
+    /* ── Simulation Labs Full-Surface Adaptation (All 20 Labs) ── */
+    html[data-wt-theme] #stageBox,
+    html[data-wt-theme] .stage-wrap,
+    html[data-wt-theme] .canvas-area,
+    html[data-wt-theme] #viewport,
+    html[data-wt-theme] #lab-iframe {
+      background: var(--bg) !important;
     }
-    html[data-wt-mode="light"] .path-card {
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    html[data-wt-theme] .hud-top,
+    html[data-wt-theme] .bottom-dock {
+      background: var(--topbar-bg) !important;
+      border-color: var(--border) !important;
     }
+    html[data-wt-theme] .controls,
+    html[data-wt-theme] .panel,
+    html[data-wt-theme] .card2,
+    html[data-wt-theme] .stage-hud,
+    html[data-wt-theme] .alerts-bar,
+    html[data-wt-theme] .caption-card,
+    html[data-wt-theme] .caption-bar,
+    html[data-wt-theme] .cap-box,
+    html[data-wt-theme] .brand-pill,
+    html[data-wt-theme] .chap-pill,
+    html[data-wt-theme] .slider-box,
+    html[data-wt-theme] .kpi,
+    html[data-wt-theme] .sub-link,
+    html[data-wt-theme] .inspector,
+    html[data-wt-theme] .legend,
+    html[data-wt-theme] .hud-card,
+    html[data-wt-theme] #controls,
+    html[data-wt-theme] .sidebar {
+      background: var(--card) !important;
+      border-color: var(--border) !important;
+      color: var(--fg) !important;
+    }
+    html[data-wt-theme] .caption-card,
+    html[data-wt-theme] .caption-bar {
+      border-left-color: var(--primary) !important;
+    }
+    html[data-wt-theme] .caption-main,
+    html[data-wt-theme] .cap-main,
+    html[data-wt-theme] .ctrl-title,
+    html[data-wt-theme] h1,
+    html[data-wt-theme] h2,
+    html[data-wt-theme] h3 {
+      color: var(--fg) !important;
+    }
+    html[data-wt-theme] .chap-pill,
+    html[data-wt-theme] .brand-pill,
+    html[data-wt-theme] .brand-mini,
+    html[data-wt-theme] .kpi-val:not(.warn):not(.ok):not(.crit) {
+      color: var(--primary) !important;
+    }
+    html[data-wt-theme] .kpi-lbl,
+    html[data-wt-theme] .controls label,
+    html[data-wt-theme] .ctrl-g label,
+    html[data-wt-theme] .legend-item {
+      color: var(--muted) !important;
+    }
+    html[data-wt-theme] .btn,
+    html[data-wt-theme] .tab-btn {
+      background: var(--card2, var(--bg-elev)) !important;
+      border-color: var(--border) !important;
+      color: var(--fg) !important;
+    }
+    html[data-wt-theme] .btn:hover,
+    html[data-wt-theme] .tab-btn:hover {
+      border-color: var(--primary) !important;
+    }
+    html[data-wt-theme] .btn.active,
+    html[data-wt-theme] .tab-btn.active {
+      background: var(--primary) !important;
+      border-color: var(--primary) !important;
+      color: var(--on-primary) !important;
+    }
+    html[data-wt-theme] .btn.danger.active {
+      background: #dc2626 !important;
+      border-color: #ef4444 !important;
+      color: #ffffff !important;
+    }
+    html[data-wt-theme] .btn.warn.active {
+      background: #d97706 !important;
+      border-color: #f59e0b !important;
+      color: #ffffff !important;
+    }
+    html[data-wt-theme] .controls input[type="range"],
+    html[data-wt-theme] .ctrl-g input[type="range"],
+    html[data-wt-theme] .slider-box input[type="range"] {
+      accent-color: var(--primary) !important;
+    }
+    html[data-wt-theme] select,
+    html[data-wt-theme] input[type="text"],
+    html[data-wt-theme] input[type="number"],
+    html[data-wt-theme] textarea {
+      background: var(--input-bg) !important;
+      border-color: var(--border) !important;
+      color: var(--fg) !important;
+    }
+    html[data-wt-mode="light"] .caption-sub,
+    html[data-wt-mode="light"] .cap-sub { color: #b45309 !important; }
+    html[data-wt-mode="light"] .kpi-val.ok { color: #047857 !important; }
+    html[data-wt-mode="light"] .kpi-val.warn { color: #b45309 !important; }
+    html[data-wt-mode="light"] .kpi-val.crit { color: #b91c1c !important; }
+    html[data-wt-mode="light"] .flag-ok { color: #065f46 !important; }
+    html[data-wt-mode="light"] .flag-warn { color: #92400e !important; }
+    html[data-wt-mode="light"] .flag-crit { color: #991b1b !important; }
 
     /* ── VIP Hub Strip & Modal Theme Adaptation ── */
     html[data-wt-mode="light"] .wt-strip-card {
@@ -544,16 +861,10 @@
       color: var(--fg) !important;
     }
     html[data-wt-theme] .wt-vm-head,
-    html[data-wt-theme] .wt-vm-tabs {
-      border-color: var(--border) !important;
-    }
-    html[data-wt-theme] .wt-vm-tabs {
-      background: var(--input-bg) !important;
-    }
+    html[data-wt-theme] .wt-vm-tabs { border-color: var(--border) !important; }
+    html[data-wt-theme] .wt-vm-tabs { background: var(--input-bg) !important; }
     html[data-wt-theme] .wt-vm-head h2,
-    html[data-wt-theme] .wt-vm-tab.active {
-      color: var(--fg) !important;
-    }
+    html[data-wt-theme] .wt-vm-tab.active { color: var(--fg) !important; }
     html[data-wt-theme] .wt-vm-head p,
     html[data-wt-theme] .wt-vm-tab {
       color: var(--muted) !important;
@@ -665,9 +976,7 @@
       border-color: var(--border) !important;
       color: var(--fg) !important;
     }
-    html[data-wt-mode="light"] .wt-lang-opt {
-      color: var(--muted) !important;
-    }
+    html[data-wt-mode="light"] .wt-lang-opt { color: var(--muted) !important; }
     html[data-wt-mode="light"] .wt-lang-opt.active {
       background: var(--primary) !important;
       color: var(--on-primary) !important;
@@ -694,6 +1003,7 @@
   function applyTheme(themeId, persist = true) {
     const t = findTheme(themeId);
     currentTheme = t;
+    colorCache.clear();
     const root = document.documentElement;
     root.setAttribute("data-wt-theme", t.id);
     root.setAttribute("data-wt-mode", t.mode);
@@ -722,7 +1032,10 @@
     }
 
     refreshWidgetUI();
-    window.dispatchEvent(new CustomEvent("watertech:themechange", { detail: { theme: t.id, mode: t.mode } }));
+    window.dispatchEvent(new CustomEvent("watertech:themechange", { detail: { theme: t.id, mode: t.mode, bg: t.vars["--bg"] } }));
+    if (isSim) {
+      requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
+    }
   }
 
   function toggleLightDark() {
@@ -802,15 +1115,9 @@
       quick.title = s.quickTitle;
       quick.setAttribute("aria-label", s.quickTitle);
     }
-    if (trig) {
-      trig.title = s.btnTitle;
-    }
-    if (dot) {
-      dot.style.background = currentTheme.swatchAccent;
-    }
-    if (lbl) {
-      lbl.textContent = s.btnLabel;
-    }
+    if (trig) trig.title = s.btnTitle;
+    if (dot) dot.style.background = currentTheme.swatchAccent;
+    if (lbl) lbl.textContent = s.btnLabel;
     if (menu) {
       const darkItems = THEMES.filter((t) => t.mode === "dark");
       const lightItems = THEMES.filter((t) => t.mode === "light");
@@ -854,7 +1161,6 @@
       return;
     }
 
-    // 1. Hub mount point (index.html)
     const hubSlot = document.getElementById("theme-switcher-mount");
     if (hubSlot) {
       hubSlot.appendChild(buildWidget());
@@ -862,7 +1168,6 @@
       return;
     }
 
-    // 2. Simulation topbar mount point (injected by i18n.js)
     const simSlot = document.getElementById("wt-sim-theme-slot");
     if (simSlot) {
       simSlot.appendChild(buildWidget());
@@ -870,7 +1175,6 @@
       return;
     }
 
-    // 3. Fallback if i18n topbar mounted before slot existed
     const simRight = document.querySelector("#wt-sim-topbar .wt-sim-nav-right");
     if (simRight) {
       const slot = document.createElement("div");
@@ -881,14 +1185,13 @@
     }
   }
 
-  // Apply immediately to avoid flash
   injectStyle();
+  installCanvasThemeHook();
   applyTheme(currentTheme.id, false);
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", () => {
       mountWidget();
-      // Retry shortly in case i18n mounts sim topbar on DOMContentLoaded
       setTimeout(mountWidget, 250);
     });
   } else {

@@ -466,7 +466,7 @@
       right: 0;
       bottom: 0;
       z-index: 95;
-      background: #050d17;
+      background: var(--bg, #050d17);
       transition: right 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
     #lab-stage-overlay.open { display: block; }
@@ -475,7 +475,7 @@
       height: 100%;
       border: none;
       display: block;
-      background: #050d17;
+      background: var(--bg, #050d17);
     }
     @media (min-width: 960px) {
       body.wt-chat-open #lab-stage-overlay {
@@ -1095,6 +1095,14 @@
         }
       });
 
+      labIframe.addEventListener("load", () => {
+        if (window.WaterTechTheme && labIframe.contentWindow) {
+          try {
+            labIframe.contentWindow.postMessage({ type: "wt:theme", theme: window.WaterTechTheme.getTheme() }, "*");
+          } catch (_) {}
+        }
+      });
+
       window.addEventListener("watertech:langchange", (e) => {
         const lang = e.detail && e.detail.lang;
         if (e.detail && e.detail.ui && hubBackBtn) {
@@ -1138,8 +1146,8 @@
       document.head.appendChild(gc);
     }
   </script>
-  <script defer src="assets/theme.js?v=1"></script>
-  <script defer src="assets/i18n.js?v=7"></script>
+  <script defer src="assets/theme.js?v=2"></script>
+  <script defer src="assets/i18n.js?v=8"></script>
   <script defer src="assets/focus_audio.js?v=2"></script>
   <script defer src="assets/vip_hub.js"></script>
   <script defer src="assets/watertech_chat.js"></script>
