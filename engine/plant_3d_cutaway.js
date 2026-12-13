@@ -1024,9 +1024,12 @@
     ctx.fillText("CROSS-SECTION A–A · ELEVATION", splitX + 22, 28);
 
     const sp = bp.sectionProfile || {};
-    const groundY = sp.buildingSpan ? 196 : 112;
-    const slabTopY = H - 96;
-    const tankDrawH = slabTopY - groundY;
+    const bh = sp.buildingSpan ? 84 : 0;
+    const tankDrawH = Math.min(235, Math.max(150, Math.round(D * sScX * 1.48)));
+    const totalSecH = bh + tankDrawH + 22;
+    const secStartY = Math.max(66, Math.round((H - totalSecH) * 0.5) + 12);
+    const groundY = secStartY + bh;
+    const slabTopY = groundY + tankDrawH;
 
     // Ground grade line
     ctx.save();
@@ -1043,18 +1046,17 @@
     if (sp.buildingSpan) {
       const bx1 = sx(sp.buildingSpan.x1);
       const bx2 = sx(sp.buildingSpan.x2);
-      const bh = 96;
       ctx.fillStyle = "#f8fafc";
       ctx.strokeStyle = "#0f2744";
       ctx.lineWidth = 2.2;
       ctx.fillRect(bx1, groundY - bh, bx2 - bx1, bh);
       ctx.strokeRect(bx1, groundY - bh, bx2 - bx1, bh);
       ctx.fillStyle = "#0f2744";
-      ctx.fillRect(bx1 - 8, groundY - bh - 10, (bx2 - bx1) + 16, 10);
+      ctx.fillRect(bx1 - 8, groundY - bh - 9, (bx2 - bx1) + 16, 9);
       ctx.fillStyle = "#0f2744";
       ctx.font = '800 12px "JetBrains Mono", Consolas, monospace';
       ctx.textAlign = "center";
-      ctx.fillText("BLOWER & MCC HOUSE", (bx1 + bx2) * 0.5, groundY - bh * 0.52);
+      ctx.fillText("BLOWER & MCC HOUSE", (bx1 + bx2) * 0.5, groundY - bh * 0.54);
       ctx.fillStyle = "#475569";
       ctx.font = '700 11px "JetBrains Mono", Consolas, monospace';
       ctx.fillText(`${eng ? eng.airNm3h : ""} Nm³/h · N+1`, (bx1 + bx2) * 0.5, groundY - bh * 0.28);
