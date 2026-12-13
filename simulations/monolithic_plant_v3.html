@@ -17,19 +17,32 @@
       --amber: #f59e0b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
     body {
       background: var(--bg);
       color: var(--fg);
       font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
       -webkit-font-smoothing: antialiased;
-      padding: 16px 20px;
+      padding: 12px 16px;
+    }
+    body:not(.capture-mode) {
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    body.wt-has-sim-topbar:not(.capture-mode) {
+      padding-top: 56px !important;
     }
     .app {
-      max-width: min(1760px, 96vw);
+      width: 100%;
+      max-width: none;
+      height: 100%;
+      min-height: 0;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
     body.capture-mode {
       padding: 1.8vh 2.2vw;
@@ -42,11 +55,12 @@
     body:not(.capture-mode) .capture-only { display: none !important; }
 
     .header {
+      flex: 0 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      padding-bottom: 10px;
+      padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
       flex-wrap: wrap;
     }
@@ -81,6 +95,7 @@
     .sub-link:hover { border-color: var(--primary); color: var(--fg); }
 
     .toolbar {
+      flex: 0 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -123,9 +138,11 @@
     }
 
     .main-grid {
+      flex: 1 1 auto;
+      min-height: 0;
       display: grid;
-      grid-template-columns: 1fr 310px;
-      gap: 14px;
+      grid-template-columns: minmax(0, 1fr) clamp(290px, 21vw, 370px);
+      gap: 12px;
       align-items: stretch;
     }
     body.capture-mode .main-grid {
@@ -133,10 +150,6 @@
       flex: 1 1 auto;
       min-height: 0;
     }
-    @media (max-width: 980px) {
-      .main-grid { grid-template-columns: 1fr; }
-    }
-
     .canvas-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -144,10 +157,14 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      min-height: 0;
+      height: 100%;
     }
     .canvas-wrap {
+      flex: 1 1 auto;
+      min-height: 300px;
       width: 100%;
-      height: 580px;
+      height: 100%;
       position: relative;
       cursor: crosshair;
     }
@@ -155,6 +172,12 @@
       height: 100%;
       flex: 1 1 auto;
       min-height: 0;
+    }
+    @media (max-width: 980px) {
+      html, body:not(.capture-mode) { height: auto; overflow-y: auto; }
+      .app { height: auto; }
+      .main-grid { grid-template-columns: 1fr; flex: none; }
+      .canvas-wrap { height: clamp(320px, 55vh, 520px); }
     }
     #bpCanvas {
       display: block;
@@ -186,6 +209,12 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
+      min-height: 0;
+      height: 100%;
+      overflow-y: auto;
+    }
+    @media (max-width: 980px) {
+      .inspector { height: auto; overflow: visible; }
     }
     .ins-tag {
       font-size: 11px;
@@ -381,7 +410,7 @@
 
   <!-- Modular Engine v3 Core + Declarative Blueprint -->
   <script src="../engine/camera.js"></script>
-  <script src="../engine/blueprint_renderer.js"></script>
+  <script src="../engine/blueprint_renderer.js?v=2"></script>
   <script src="../blueprints/compact_mbbr_plant.js"></script>
   <script>
   (() => {
@@ -391,8 +420,15 @@
     const bp = window.WATERTECH_BLUEPRINTS.compact_mbbr_plant;
     const canvas = document.getElementById("bpCanvas");
     const renderer = new window.WaterTechEngine.BlueprintRenderer(bp, canvas);
-    renderer.resize(CAPTURE);
-    window.addEventListener("resize", () => renderer.resize(CAPTURE));
+    const syncSize = () => {
+      renderer.resize(CAPTURE);
+      renderer.draw();
+    };
+    syncSize();
+    window.addEventListener("resize", syncSize);
+    if (typeof ResizeObserver !== "undefined" && canvas.parentElement) {
+      new ResizeObserver(syncSize).observe(canvas.parentElement);
+    }
 
     const insCode = document.getElementById("insCode");
     const insName = document.getElementById("insName");

@@ -169,12 +169,18 @@
     resize(captureMode = false) {
       const dpr = captureMode ? 1 : Math.min(global.devicePixelRatio || 1, 2);
       const rect = this.canvas.parentElement.getBoundingClientRect();
-      this.w = Math.max(660, Math.round(rect.width));
-      this.h = Math.max(440, Math.round(rect.height));
+      this.w = Math.max(320, Math.round(rect.width));
+      this.h = Math.max(240, Math.round(rect.height));
       this.canvas.width = this.w * dpr;
       this.canvas.height = this.h * dpr;
       this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      this.camera.resize(this.w, this.h, true);
+      if (this.selectedTankId && this.camera.tz > 1.1) {
+        this.camera.resize(this.w, this.h, false);
+        const center = this.getTankWorldCenter(this.selectedTankId);
+        this.camera.setTarget(center.x, center.y, this.camera.tz, 4.0, true);
+      } else {
+        this.camera.resize(this.w, this.h, true);
+      }
     }
 
     getRegions() {
