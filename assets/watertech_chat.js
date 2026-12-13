@@ -1569,6 +1569,7 @@
 
     // Cross-browser Voice Q&A: MediaRecorder -> Cloudflare Whisper STT + optional SpeechSynthesis TTS
     let ttsEnabled = localStorage.getItem("wt_tts_on") === "1";
+    let pausedBgForVoice = false;
     let isRecording = false;
     let isTranscribing = false;
     let activeRecorder = null;
@@ -1578,17 +1579,42 @@
     let voiceNoticeTimer = null;
     let recSeconds = 0;
 
-    function stopSpeaking() {
+    function pauseBgAudio() {
+      try {
+        const audioApi = window.WaterTechAudio;
+        if (audioApi && typeof audioApi.pauseForVoice === "function" && audioApi.pauseForVoice()) {
+          pausedBgForVoice = true;
+        }
+      } catch (_) {}
+    }
+
+    function resumeBgAudio() {
+      if (!pausedBgForVoice) return;
+      pausedBgForVoice = false;
+      try {
+        const audioApi = window.WaterTechAudio;
+        if (audioApi && typeof audioApi.resumeFromVoice === "function") {
+          audioApi.resumeFromVoice();
+        }
+      } catch (_) {}
+    }
+
+    function stopSpeaking(resumeBg = true) {
       try {
         if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       } catch (_) {}
+      if (resumeBg) resumeBgAudio();
     }
 
     function speakAnswer(rawMd, lang) {
       if (!ttsEnabled || !("speechSynthesis" in window)) return;
       const spoken = toSpeakableText(rawMd, lang);
-      if (!spoken) return;
-      stopSpeaking();
+      if (!spoken) {
+        resumeBgAudio();
+        return;
+      }
+      stopSpeaking(false);
+      pauseBgAudio();
       try {
         const vt = getVoiceText(lang);
         const u = new SpeechSynthesisUtterance(spoken);
@@ -1599,8 +1625,12 @@
           voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(lang)) ||
           voices.find((v) => v.lang && v.lang.toLowerCase() === vt.ttsLocale.toLowerCase());
         if (match) u.voice = match;
+        u.onend = () => resumeBgAudio();
+        u.onerror = () => resumeBgAudio();
         window.speechSynthesis.speak(u);
-      } catch (_) {}
+      } catch (_) {
+        resumeBgAudio();
+      }
     }
 
     function showVoiceBar(msg, mode = "", autoClearMs = 0) {
@@ -1695,11 +1725,13 @@
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok) {
           showVoiceBar(data.error || `${vt.sttErr} (${res.status})`, "err", 4800);
+          resumeBgAudio();
           return;
         }
         const transcript = String(data.text || "").trim();
         if (transcript.length < 2) {
           showVoiceBar(vt.emptyVoice, "err", 4000);
+          resumeBgAudio();
           return;
         }
         showVoiceBar("");
@@ -1708,6 +1740,7 @@
         form.dispatchEvent(new Event("submit", { cancelable: true }));
       } catch (err) {
         showVoiceBar(`${vt.sttErr}: ${err.message || "network"}`, "err", 4800);
+        resumeBgAudio();
       } finally {
         isTranscribing = false;
         syncVoiceButtons();
@@ -1730,10 +1763,12 @@
       }
 
       if (isSending || isTranscribing || !DEFAULT_ENDPOINT) return;
-      stopSpeaking();
+      stopSpeaking(false);
+      pauseBgAudio();
 
       if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function" || typeof MediaRecorder === "undefined") {
         showVoiceBar(vt.noMic, "err", 4500);
+        resumeBgAudio();
         return;
       }
 
@@ -1741,6 +1776,7 @@
         activeStream = await navigator.mediaDevices.getUserMedia({ audio: true });
       } catch (_) {
         showVoiceBar(vt.noMic, "err", 4500);
+        resumeBgAudio();
         return;
       }
 
@@ -1748,7 +1784,14 @@
       try {
         activeRecorder = chosenMime ? new MediaRecorder(activeStream, { mimeType: chosenMime }) : new MediaRecorder(activeStream);
       } catch (_) {
-        activeRecorder = new MediaRecorder(activeStream);
+        try {
+          activeRecorder = new MediaRecorder(activeStream);
+        } catch (err) {
+          stopStreamTracks();
+          resumeBgAudio();
+          showVoiceBar(vt.noMic, "err", 4500);
+          return;
+        }
       }
 
       recChunks = [];
@@ -1785,12 +1828,23 @@
         const rawBlob = new Blob(chunks, { type: mimeUsed });
         if (dur < 450 || rawBlob.size < 400) {
           showVoiceBar(vt.emptyVoice, "err", 3500);
+          resumeBgAudio();
           return;
         }
+        if (!ttsEnabled) resumeBgAudio();
         sendAudioToWhisper(rawBlob, mimeUsed);
       };
 
-      activeRecorder.start();
+      try {
+        activeRecorder.start();
+      } catch (_) {
+        isRecording = false;
+        activeRecorder = null;
+        stopStreamTracks();
+        resumeBgAudio();
+        syncVoiceButtons();
+        showVoiceBar(vt.noMic, "err", 4500);
+      }
     }
 
     if (micBtn) {
@@ -1971,6 +2025,7 @@
             thinking.querySelectorAll("[data-vip-act]").forEach((btn) => {
               btn.addEventListener("click", () => openVipTarget(btn.getAttribute("data-vip-act")));
             });
+            resumeBgAudio();
             return;
           }
           if (res.status === 429) {
@@ -1988,6 +2043,7 @@
             thinking.querySelectorAll("[data-vip-act]").forEach((btn) => {
               btn.addEventListener("click", () => openVipTarget(btn.getAttribute("data-vip-act")));
             });
+            resumeBgAudio();
             return;
           }
           if (!res.ok) {
@@ -2021,6 +2077,7 @@
         }
       } catch (err) {
         thinking.innerHTML = renderRichText(`Sorry, I hit a snag: ${err.message}`);
+        resumeBgAudio();
       } finally {
         isSending = false;
         sendBtn.disabled = false;

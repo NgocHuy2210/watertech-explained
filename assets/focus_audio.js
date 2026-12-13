@@ -89,6 +89,7 @@
 
   let isPlaying = false;
   let isMuted = localStorage.getItem("wt_audio_muted") === "1";
+  let pausedByVoice = false;
   let volume = parseFloat(localStorage.getItem("wt_audio_vol") || "0.24");
   if (Number.isNaN(volume) || volume < 0.02 || volume > 1) volume = 0.24;
 
@@ -313,6 +314,7 @@
   }
 
   function startAudio() {
+    pausedByVoice = false;
     ensureAudioGraph();
     if (!ctx) return;
     ctx.resume().then(() => {
@@ -327,9 +329,10 @@
     }).catch(() => {});
   }
 
-  function stopAudio(explicitMute) {
+  function stopAudio(explicitMute, fadeSec = 0.35) {
     isPlaying = false;
     if (explicitMute) {
+      pausedByVoice = false;
       isMuted = true;
       localStorage.setItem("wt_audio_muted", "1");
     }
@@ -337,9 +340,23 @@
     clearTimeout(rotateTimer);
     if (ctx && masterGain) {
       masterGain.gain.cancelScheduledValues(ctx.currentTime);
-      masterGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.35);
+      masterGain.gain.setTargetAtTime(0.0001, ctx.currentTime, fadeSec);
     }
     syncUI();
+  }
+
+  function pauseForVoice() {
+    if (!isPlaying || isMuted) return false;
+    pausedByVoice = true;
+    stopAudio(false, 0.03);
+    return true;
+  }
+
+  function resumeFromVoice() {
+    if (!pausedByVoice || isMuted) return false;
+    pausedByVoice = false;
+    startAudio();
+    return true;
   }
 
   function nextTrack(fromAuto) {
@@ -445,7 +462,7 @@
       return;
     }
     const unlock = (e) => {
-      if (e.target && e.target.closest && e.target.closest(".wt-audio-pill")) {
+      if (e.target && e.target.closest && e.target.closest(".wt-audio-pill, .wt-mic")) {
         cleanup();
         return;
       }
@@ -479,6 +496,10 @@
   window.WaterTechAudio = {
     start: startAudio,
     stop: () => stopAudio(true),
+    pauseForVoice,
+    resumeFromVoice,
+    isPlaying: () => isPlaying,
+    isMuted: () => isMuted,
     next: () => nextTrack(false),
     setVolume,
     tracks: TRACKS.map((t) => t.name),

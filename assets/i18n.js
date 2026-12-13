@@ -1513,9 +1513,9 @@
     document.body.classList.add("wt-has-sim-topbar");
     document.body.insertBefore(bar, document.body.firstChild);
 
-    if (!window.WaterTechAudio && !document.querySelector('script[src*="focus_audio.js?v=2"]')) {
+    if (!window.WaterTechAudio && !document.querySelector('script[src*="focus_audio.js"]')) {
       const s = document.createElement("script");
-      s.src = "../assets/focus_audio.js?v=2";
+      s.src = "../assets/focus_audio.js?v=3";
       s.defer = true;
       document.body.appendChild(s);
     }
