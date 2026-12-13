@@ -870,6 +870,11 @@
     html[data-wt-mode="light"] .wt-strip-desc { color: var(--muted) !important; }
     html[data-wt-mode="light"] .wt-strip-badge { color: #047857 !important; }
     html[data-wt-mode="light"] .wt-strip-card.vip .wt-strip-badge { color: #b45309 !important; }
+    html[data-wt-mode="light"] .wt-strip-card.vip .wt-strip-btn-sec {
+      background: var(--ai-btn-bg, rgba(2, 132, 199, 0.1)) !important;
+      border-color: var(--ai-btn-border, rgba(2, 132, 199, 0.4)) !important;
+      color: var(--ai-btn-fg, #0369a1) !important;
+    }
     html[data-wt-mode="light"] .nav-btn-vip {
       background: rgba(245, 158, 11, 0.14) !important;
       border-color: rgba(217, 119, 6, 0.5) !important;

@@ -94,6 +94,7 @@
       stripVipDesc: "Unlock 200 AI Q/day, Deep RAG (105+ EPA / WEF / ISO cards), Parametric Lab Builder & PDF export.",
       stripVipBtn: "Explore VIP →",
       stripVipBtnActive: "Manage VIP Key ✓",
+      stripBuilderBtn: "⚡ Process Builder →",
       modalTitle: "WaterTech VIP Member Hub",
       modalSub: "Central engineering workbench for students, operators & design engineers",
       tabLead: "🎁 Free Formula Map",
@@ -151,6 +152,7 @@
       stripVipDesc: "Mở khóa 200 câu AI/ngày, Deep RAG (105+ thẻ công thức & QCVN/EPA), Bộ Dựng Sơ Đồ & xuất PDF.",
       stripVipBtn: "Xem Quyền Lợi VIP →",
       stripVipBtnActive: "Quản Lý VIP Key ✓",
+      stripBuilderBtn: "⚡ Process Builder →",
       modalTitle: "Cổng Thành Viên VIP · WaterTech",
       modalSub: "Quy tụ toàn bộ phòng Lab, AI tra cứu công thức/quy chuẩn & công cụ kỹ sư về 1 mối",
       tabLead: "🎁 Nhận PDF Miễn Phí",
@@ -208,6 +210,7 @@
       stripVipDesc: "200 consultas IA/día, Deep RAG (105+ fichas técnicas EPA / ISO / WEF) y exportación PDF.",
       stripVipBtn: "Ver Beneficios VIP →",
       stripVipBtnActive: "Gestionar Clave VIP ✓",
+      stripBuilderBtn: "⚡ Process Builder →",
       modalTitle: "Centro de Miembros VIP · WaterTech",
       modalSub: "Un solo punto central para simuladores, Tutor IA y herramientas de diseño",
       tabLead: "🎁 Mapa PDF Gratis",
@@ -264,6 +267,7 @@
       stripVipDesc: "1日200回のAI質問、105+専門カード、パラメトリックフロー生成・PDF出力を解放。",
       stripVipBtn: "VIP特典を見る →",
       stripVipBtnActive: "VIPキー管理 ✓",
+      stripBuilderBtn: "⚡ Process Builder →",
       modalTitle: "WaterTech VIP メンバーハブ",
       modalSub: "全プラットフォームから集約した水処理エンジニアリング拠点",
       tabLead: "🎁 無料公式マップ",
@@ -320,6 +324,7 @@
       stripVipDesc: "解锁每日 200 次 AI 提问、105+ 标准参数卡片、工艺流程生成与概略设计 PDF 导出。",
       stripVipBtn: "查看 VIP 权益 →",
       stripVipBtnActive: "管理 VIP 密钥 ✓",
+      stripBuilderBtn: "⚡ Process Builder →",
       modalTitle: "WaterTech VIP 会员中心",
       modalSub: "将所有平台的流量沉淀到一个工程仿真与 AI 工具中心",
       tabLead: "🎁 免费公式图",
@@ -442,6 +447,13 @@
       margin-top: 3px;
       line-height: 1.4;
     }
+    .wt-strip-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
     .wt-strip-btn {
       flex-shrink: 0;
       border: none;
@@ -459,10 +471,16 @@
       background: #f59e0b;
       color: #1f1302;
     }
+    .wt-strip-card.vip .wt-strip-btn.wt-strip-btn-sec {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
+    }
     .wt-strip-btn:hover { filter: brightness(1.08); }
     @media (max-width: 860px) {
       #wt-vip-strip { grid-template-columns: 1fr; }
       .wt-strip-card { flex-direction: column; align-items: flex-start; }
+      .wt-strip-actions { width: 100%; }
     }
 
     #wt-vip-backdrop {
@@ -682,6 +700,14 @@
       btn.classList.toggle("is-pro", active);
     }
 
+    function openProcessBuilder() {
+      trackEvent("vip-open-process-builder");
+      closeModal();
+      const cardLink = document.querySelector('#lab-grid a[href="simulations/custom_process_builder.html"]');
+      if (cardLink) cardLink.click();
+      else location.href = "index.html?lab=custom_process_builder.html";
+    }
+
     function renderStrip() {
       if (!stripEl) return;
       const s = t();
@@ -701,10 +727,14 @@
             <div class="wt-strip-title">${s.stripVipTitle}</div>
             <div class="wt-strip-desc">${s.stripVipDesc}</div>
           </div>
-          <button class="wt-strip-btn" id="wt-strip-vip-btn" type="button">${active ? s.stripVipBtnActive : s.stripVipBtn}</button>
+          <div class="wt-strip-actions">
+            <button class="wt-strip-btn wt-strip-btn-sec" id="wt-strip-builder-btn" type="button">${s.stripBuilderBtn}</button>
+            <button class="wt-strip-btn" id="wt-strip-vip-btn" type="button">${active ? s.stripVipBtnActive : s.stripVipBtn}</button>
+          </div>
         </div>
       `;
       stripEl.querySelector("#wt-strip-lead-btn").addEventListener("click", () => openModal("lead"));
+      stripEl.querySelector("#wt-strip-builder-btn").addEventListener("click", openProcessBuilder);
       stripEl
         .querySelector("#wt-strip-vip-btn")
         .addEventListener("click", () => openModal(active ? "key" : "vip"));
@@ -876,12 +906,7 @@
       });
       const bldBtn = modal.querySelector("#wt-vip-open-builder");
       if (bldBtn) {
-        bldBtn.addEventListener("click", () => {
-          closeModal();
-          const cardLink = document.querySelector('#lab-grid a[href="simulations/custom_process_builder.html"]');
-          if (cardLink) cardLink.click();
-          else location.href = "index.html?lab=custom_process_builder.html";
-        });
+        bldBtn.addEventListener("click", openProcessBuilder);
       }
       modal.querySelector("#wt-vip-goto-key").addEventListener("click", () => {
         activeTab = "key";
