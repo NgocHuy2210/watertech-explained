@@ -983,9 +983,15 @@
     html[data-wt-theme] #wt-chat-drawer .wt-msg a { color: var(--primary) !important; }
     html[data-wt-theme] #wt-chat-drawer .wt-msg .wt-h { color: var(--primary) !important; }
     html[data-wt-theme] #wt-chat-drawer .wt-msg code,
-    html[data-wt-theme] #wt-chat-drawer .wt-msg .wt-math {
+    html[data-wt-theme] #wt-chat-drawer .wt-msg .wt-math,
+    html[data-wt-theme] #wt-chat-drawer .wt-msg .wt-math-block,
+    html[data-wt-theme] #wt-chat-drawer .wt-msg pre.wt-code-block {
       background: var(--chat-code-bg) !important;
       color: var(--chat-code-fg) !important;
+      border-color: var(--border) !important;
+    }
+    html[data-wt-theme] #wt-chat-drawer .wt-msg hr.wt-hr {
+      border-top-color: var(--border) !important;
     }
     html[data-wt-theme] #wt-chat-drawer .wt-starters {
       background: transparent !important;

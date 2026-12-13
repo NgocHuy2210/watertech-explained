@@ -274,6 +274,58 @@
       border-radius: 5px;
       font-size: 0.93em;
     }
+    .wt-msg .wt-math-block {
+      display: block;
+      margin: 8px 0;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      color: #e0f2fe;
+      font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+      font-size: 0.92em;
+      line-height: 1.5;
+      overflow-x: auto;
+      white-space: normal;
+    }
+    .wt-msg pre.wt-code-block {
+      margin: 8px 0;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: rgba(2, 8, 17, 0.7);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      color: #bae6fd;
+      font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+      font-size: 0.86em;
+      line-height: 1.45;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .wt-msg .wt-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      padding: 0 2px;
+      line-height: 1.18;
+      font-size: 0.92em;
+      white-space: normal;
+    }
+    .wt-msg .wt-frac-num {
+      border-bottom: 1px solid currentColor;
+      padding: 0 4px 2px;
+      text-align: center;
+    }
+    .wt-msg .wt-frac-den {
+      padding: 2px 4px 0;
+      text-align: center;
+    }
+    .wt-msg hr.wt-hr {
+      border: none;
+      border-top: 1px solid rgba(148, 163, 184, 0.28);
+      margin: 8px 0;
+    }
     .wt-msg sub,
     .wt-msg sup {
       font-size: 0.75em;
@@ -437,56 +489,265 @@
       .replace(/"/g, "&quot;");
   }
 
-  function formatInlineLatex(expr) {
-    let s = expr
-      .replace(/\\text\{([^}]*)\}/g, "$1")
-      .replace(/\\mathrm\{([^}]*)\}/g, "$1")
-      .replace(/\\times/g, "×")
-      .replace(/\\div/g, "÷")
-      .replace(/\\cdot/g, "·")
-      .replace(/\\approx/g, "≈")
-      .replace(/\\le(?:q)?/g, "≤")
-      .replace(/\\ge(?:q)?/g, "≥")
-      .replace(/\\rightarrow|\\to/g, "→")
-      .replace(/\\leftrightarrow/g, "↔")
-      .replace(/\^\s*\\circ/g, "°")
-      .replace(/\\circ/g, "°")
-      .replace(/\\mu/g, "μ")
-      .replace(/\\alpha/g, "α")
-      .replace(/\\Delta/g, "Δ")
-      .replace(/_\{([^}]+)\}/g, "<sub>$1</sub>")
-      .replace(/\^\{([^}]+)\}/g, "<sup>$1</sup>")
-      .replace(/_([A-Za-z0-9]+)/g, "<sub>$1</sub>")
-      .replace(/\^([0-9+\-]+)/g, "<sup>$1</sup>");
-    return `<span class="wt-math">${s.trim()}</span>`;
+  const LATEX_SYMS = {
+    times: "×",
+    div: "÷",
+    cdot: "·",
+    ast: "*",
+    pm: "±",
+    mp: "∓",
+    approx: "≈",
+    sim: "~",
+    simeq: "≃",
+    cong: "≅",
+    equiv: "≡",
+    neq: "≠",
+    ne: "≠",
+    leq: "≤",
+    le: "≤",
+    leqslant: "≤",
+    geq: "≥",
+    ge: "≥",
+    geqslant: "≥",
+    ll: "≪",
+    gg: "≫",
+    propto: "∝",
+    infty: "∞",
+    rightarrow: "→",
+    to: "→",
+    longrightarrow: "→",
+    leftarrow: "←",
+    leftrightarrow: "↔",
+    rightleftharpoons: "⇌",
+    Rightarrow: "⇒",
+    implies: "⇒",
+    uparrow: "↑",
+    downarrow: "↓",
+    circ: "°",
+    degree: "°",
+    alpha: "α",
+    beta: "β",
+    gamma: "γ",
+    delta: "δ",
+    Delta: "Δ",
+    epsilon: "ε",
+    varepsilon: "ε",
+    zeta: "ζ",
+    eta: "η",
+    theta: "θ",
+    Theta: "Θ",
+    lambda: "λ",
+    mu: "μ",
+    nu: "ν",
+    pi: "π",
+    rho: "ρ",
+    sigma: "σ",
+    Sigma: "Σ",
+    tau: "τ",
+    phi: "φ",
+    varphi: "φ",
+    Phi: "Φ",
+    chi: "χ",
+    psi: "ψ",
+    omega: "ω",
+    Omega: "Ω",
+    sum: "∑",
+    prod: "∏",
+    int: "∫",
+    partial: "∂",
+    nabla: "∇",
+    ln: "ln",
+    log: "log",
+    exp: "exp",
+    max: "max",
+    min: "min",
+    limits: "",
+    nolimits: "",
+  };
+
+  function readBracedGroup(str, idx) {
+    let i = idx;
+    while (i < str.length && /\s/.test(str[i])) i++;
+    if (i >= str.length) return null;
+    if (str[i] === "{") {
+      let depth = 1;
+      let j = i + 1;
+      while (j < str.length && depth > 0) {
+        if (str[j] === "\\" && j + 1 < str.length) {
+          j += 2;
+          continue;
+        }
+        if (str[j] === "{") depth++;
+        else if (str[j] === "}") depth--;
+        j++;
+      }
+      if (depth !== 0) return null;
+      return { text: str.slice(i + 1, j - 1), next: j };
+    }
+    const rest = str.slice(i);
+    const m = rest.match(/^(\\[A-Za-z]+|[^\s{}])/);
+    if (!m) return null;
+    return { text: m[1], next: i + m[1].length };
+  }
+
+  function replaceLatexCmd(str, cmdRe, argCount, fn) {
+    let out = "";
+    let pos = 0;
+    cmdRe.lastIndex = 0;
+    let m;
+    while ((m = cmdRe.exec(str)) !== null) {
+      out += str.slice(pos, m.index);
+      const cmd = m[1];
+      const g1 = readBracedGroup(str, cmdRe.lastIndex);
+      if (!g1) {
+        out += m[0];
+        pos = cmdRe.lastIndex;
+        continue;
+      }
+      if (argCount === 1) {
+        out += fn(cmd, g1.text);
+        pos = g1.next;
+        cmdRe.lastIndex = pos;
+      } else {
+        const g2 = readBracedGroup(str, g1.next);
+        if (!g2) {
+          out += m[0];
+          pos = cmdRe.lastIndex;
+          continue;
+        }
+        out += fn(cmd, g1.text, g2.text);
+        pos = g2.next;
+        cmdRe.lastIndex = pos;
+      }
+    }
+    return out + str.slice(pos);
+  }
+
+  function formatMathExpr(expr, sharedStash) {
+    const isRoot = !sharedStash;
+    const stash = sharedStash || [];
+    const put = (html) => {
+      const id = stash.length;
+      stash.push(html);
+      return `\u0001M${id}\u0001`;
+    };
+
+    let s = String(expr || "");
+    if (isRoot) s = s.replace(/[\u0000\u0001]/g, "");
+    s = s
+      .replace(/\\begin\{(?:aligned|align\*?|cases|gather\*?)\}|\\end\{(?:aligned|align\*?|cases|gather\*?)\}/g, "")
+      .replace(/\\\\/g, () => put("<br/>"))
+      .replace(/&amp;/g, " ");
+
+    // 1. Recursive structures FIRST (while raw braces/text inside arguments are intact)
+    s = replaceLatexCmd(s, /\\(dfrac|tfrac|cfrac|frac)\b/g, 2, (_, num, den) => {
+      return put(
+        `<span class="wt-frac"><span class="wt-frac-num">${formatMathExpr(num, stash)}</span><span class="wt-frac-den">${formatMathExpr(den, stash)}</span></span>`
+      );
+    });
+    s = replaceLatexCmd(s, /\\(sqrt|overline|bar)\b/g, 1, (cmd, arg) => {
+      const inner = formatMathExpr(arg, stash);
+      if (cmd === "sqrt") return put(`√(${inner})`);
+      return put(`<span style="text-decoration:overline">${inner}</span>`);
+    });
+
+    // 2. Text wrappers (stashed so literal text inside \text{...} stays untouched by _ / ^ rules)
+    s = replaceLatexCmd(s, /\\(text|mathrm|textbf|mathbf|mathit|mathsf|operatorname)\b/g, 1, (cmd, txt) => {
+      const clean = txt
+        .replace(/\\([%&_$#{}])/g, "$1")
+        .replace(/\\(?:quad|qquad|,|;|:|\s)/g, " ");
+      return put(cmd === "textbf" || cmd === "mathbf" ? `<strong>${clean}</strong>` : clean);
+    });
+
+    // 3. Sizing/delimiters, LaTeX escapes/spacing & symbol lookup
+    s = s
+      .replace(/\\(?:left|right)\./g, "")
+      .replace(/\\(?:left|right|bigl?|Bigl?|biggl?|Biggl?|bigr?|Bigr?|biggr?|Biggr?|displaystyle|textstyle)\b/g, "")
+      .replace(/\\([%&_$#{}])/g, "$1")
+      .replace(/\\(?:quad|qquad|,|;|:| )/g, " ")
+      .replace(/\\!/g, "")
+      .replace(/\^\s*\\circ(?![A-Za-z])/g, "°")
+      .replace(/\\([A-Za-z]+)(?![A-Za-z])/g, (full, name) => (name in LATEX_SYMS ? LATEX_SYMS[name] : full));
+
+    // 4. Subscripts & superscripts (stashed so HTML tags stay isolated)
+    s = s
+      .replace(/_\{([^}]+)\}/g, (_, g) => put(`<sub>${formatMathExpr(g, stash)}</sub>`))
+      .replace(/\^\{([^}]+)\}/g, (_, g) => put(`<sup>${formatMathExpr(g, stash)}</sup>`))
+      .replace(/_([A-Za-z0-9+\-]+)/g, (_, g) => put(`<sub>${g}</sub>`))
+      .replace(/\^([A-Za-z0-9+\-]+)/g, (_, g) => put(`<sup>${g}</sup>`));
+
+    if (isRoot) {
+      while (/\u0001M\d+\u0001/.test(s)) {
+        s = s.replace(/\u0001M(\d+)\u0001/g, (_, idx) => stash[Number(idx)] ?? "");
+      }
+    }
+    return s.replace(/[ \t]{2,}/g, " ").trim();
   }
 
   function renderRichText(text) {
-    let out = escapeHtml(text);
+    const slots = [];
+    const stash = (html) => {
+      const id = slots.length;
+      slots.push(html);
+      return `\u0000S${id}\u0000`;
+    };
 
-    // 1. Convert inline LaTeX ($...$) before italic/bold parsing so underscores inside math don't break
-    out = out.replace(/\$([^$\n]{1,140})\$/g, function (_, expr) {
-      return formatInlineLatex(expr);
+    let out = escapeHtml(String(text || "").replace(/[\u0000\u0001]/g, ""));
+
+    // 1. Protect fenced code blocks & inline code first
+    out = out.replace(/```[a-zA-Z0-9_-]*\n?([\s\S]*?)```/g, (_, code) => {
+      return stash(`<pre class="wt-code-block">${code.replace(/^\n+|\n+$/g, "")}</pre>`);
+    });
+    out = out.replace(/`([^`\n]+)`/g, (_, code) => stash(`<code>${code}</code>`));
+
+    // 2. Display math: $$...$$ and \[...\]
+    out = out.replace(/\$\$([\s\S]+?)\$\$/g, (_, expr) => {
+      return stash(`<div class="wt-math-block">${formatMathExpr(expr)}</div>`);
+    });
+    out = out.replace(/\\\[([\s\S]+?)\\\]/g, (_, expr) => {
+      return stash(`<div class="wt-math-block">${formatMathExpr(expr)}</div>`);
     });
 
-    // 2. Render [Label](url) links safely
-    out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|(?:\.\.\/)?simulations\/[^\s)]+|index\.html[^\s)]*)\)/g, function (_, label, url) {
-      const target = url.startsWith("http") ? url : LAB_PREFIX + url.replace(/^\.\.\//, "");
-      return `<a href="${target}" target="_blank" rel="noopener">${label}</a>`;
+    // 3. Inline math: \(...\) and $...$ (avoid matching currency ranges like $9–$19)
+    out = out.replace(/\\\(([\s\S]+?)\\\)/g, (_, expr) => {
+      return stash(`<span class="wt-math">${formatMathExpr(expr)}</span>`);
+    });
+    out = out.replace(/\$(?!\s)([^$\n]{1,600}?)(?<!\s)\$(?![0-9])/g, (_, expr) => {
+      return stash(`<span class="wt-math">${formatMathExpr(expr)}</span>`);
     });
 
-    // 3. Headings (### / ##)
-    out = out.replace(/^#{2,4}\s+(.+)$/gm, '<div class="wt-h">$1</div>');
+    // 4. Fallback for bare LaTeX commands emitted outside $...$
+    if (/\\(?:dfrac|tfrac|cfrac|frac|text|mathrm|sqrt|times|approx|cdot|leq|geq|rightarrow|pm|Delta|mu)\b/.test(out)) {
+      out = replaceLatexCmd(out, /\\(dfrac|tfrac|cfrac|frac)\b/g, 2, (_, num, den) => {
+        return stash(
+          `<span class="wt-frac"><span class="wt-frac-num">${formatMathExpr(num)}</span><span class="wt-frac-den">${formatMathExpr(den)}</span></span>`
+        );
+      });
+      out = replaceLatexCmd(out, /\\(text|mathrm|textbf|mathbf)\b/g, 1, (cmd, txt) => {
+        return cmd === "textbf" || cmd === "mathbf" ? `<strong>${txt}</strong>` : txt;
+      });
+      out = out.replace(/\\([A-Za-z]+)\b/g, (full, name) => (name in LATEX_SYMS ? LATEX_SYMS[name] : full));
+    }
 
-    // 4. Inline code `...`
-    out = out.replace(/`([^`\n]+)`/g, "<code>$1</code>");
+    // 5. Render [Label](url) links safely before inline emphasis
+    out = out.replace(
+      /\[([^\]]+)\]\((https?:\/\/[^\s)]+|(?:\.\.\/)?simulations\/[^\s)]+|index\.html[^\s)]*)\)/g,
+      (_, label, url) => {
+        const target = url.startsWith("http") ? url : LAB_PREFIX + url.replace(/^\.\.\//, "");
+        return stash(`<a href="${target}" target="_blank" rel="noopener">${label}</a>`);
+      }
+    );
 
-    // 5. Bold **text** and italic *text*
+    // 6. Horizontal rules, headings, bullets, bold & italic
+    out = out.replace(/^[ \t]*---+[ \t]*$/gm, '<hr class="wt-hr" />');
+    out = out.replace(/^[ \t]*#{1,5}\s+(.+)$/gm, '<div class="wt-h">$1</div>');
+    out = out.replace(/^[ \t]*[*-]\s+/gm, "• ");
+    out = out.replace(/\*\*\*([^*]+)\*\*\*/g, "<strong><em>$1</em></strong>");
     out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
     out = out.replace(/(^|[\s(>])\*([^*\n]+)\*(?=[\s.,;:!?<)]|$)/gm, "$1<em>$2</em>");
 
-    // 6. Clean markdown list bullets (* or -)
-    out = out.replace(/^[ \t]*[*-]\s+/gm, "• ");
+    // 7. Restore stashed code/math/link tokens
+    out = out.replace(/\u0000S(\d+)\u0000/g, (_, idx) => slots[Number(idx)] ?? "");
 
     return out;
   }
