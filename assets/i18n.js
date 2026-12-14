@@ -85,52 +85,52 @@
       ],
     },
     vi: {
-      labsCount: "20 Bài Lab",
-      searchPlaceholder: "Tìm bài lab, công thức (8.34, SVI, MBBR, SiO₂, H₂S)...",
-      askAiTutor: "Hỏi Trợ Lý AI",
-      heroTitle: "Hiểu Bản Chất Công Trình Xử Lý Nước Bằng Mô Phỏng 60fps",
+      labsCount: "20 bài lab",
+      searchPlaceholder: "Tìm bài mô phỏng, công thức (8,34, SVI, MBBR, SiO₂, H₂S)...",
+      askAiTutor: "Hỏi trợ lý AI",
+      heroTitle: "Hiểu bản chất công trình xử lý nước qua mô phỏng 60fps",
       heroSub:
-        "20 phòng lab kỹ thuật tương tác do kỹ sư môi trường thực chiến xây dựng. Kéo trực tiếp thông số vận hành, kích hoạt sự cố trạm, hoặc hỏi Trợ Lý AI bên phải về công thức thiết kế & quy chuẩn QCVN/EPA.",
-      startHere: "Bắt Đầu Nhanh — Chọn Lộ Trình Của Bạn",
-      pathExamTitle: "Ôn Thi Vận Hành & Công Thức Cốt Lõi",
-      pathExamCount: "4 Bài Lab →",
-      pathExamDesc: "Hệ số 8,34, tụt pH do độ kiềm 7,14, bùn trương nở SVI/F:M và phân biệt Hiếu khí / Thiếu khí / Kỵ khí.",
-      pathReuseTitle: "Tái Sử Dụng Nước & Màng Lọc Công Nghiệp",
-      pathReuseCount: "5 Bài Lab →",
-      pathReuseDesc: "Tháp giải nhiệt Data Center (SiO₂ 150 mg/L), RO tách dòng, NEWater, màng MBR, DAF & UASB.",
-      pathDesignTitle: "Thiết Kế Trạm & Bản Vẽ CAD / Thủy Lực",
-      pathDesignCount: "5 Bài Lab →",
-      pathDesignDesc: "Trạm MBBR hợp khối ngầm 500 m³/ngày (2D + 3D), Trắc dọc thủy lực HGL, Chống đẩy nổi bể ngầm & Cống.",
+        "20 mô phỏng kỹ thuật tương tác do kỹ sư môi trường thực chiến xây dựng. Trực tiếp điều chỉnh thông số vận hành, tái hiện sự cố công trình hoặc trao đổi với Trợ lý AI bên phải theo TCVN/QCVN.",
+      startHere: "Chọn nhanh theo mục tiêu học tập",
+      pathExamTitle: "Ôn thi vận hành & công thức cốt lõi",
+      pathExamCount: "4 bài lab →",
+      pathExamDesc: "Hiểu bản chất hệ số 8,34, sự cố tụt pH do thiếu độ kiềm (7,14), trương nở bùn (SVI, F/M) và phân biệt Hiếu khí – Thiếu khí – Kỵ khí.",
+      pathReuseTitle: "Tái sử dụng nước & công nghệ màng",
+      pathReuseCount: "5 bài lab →",
+      pathReuseDesc: "Xử lý nước cấp tháp giải nhiệt Data Center (giới hạn SiO₂ 150 mg/L), RO tách dòng, NEWater, màng MBR, tuyển nổi DAF và bể kỵ khí UASB.",
+      pathDesignTitle: "Thiết kế trạm & bản vẽ CAD / thủy lực",
+      pathDesignCount: "5 bài lab →",
+      pathDesignDesc: "Trạm MBBR hợp khối ngầm 500 m³/ngày (2D & 3D), trắc dọc thủy lực HGL, tính toán chống đẩy nổi bể ngầm và thủy lực cống.",
       tabAll: "Tất cả",
       tabHydraulics: "Tiền xử lý & Thủy lực",
       tabBiology: "Sinh học & Sục khí",
       tabReuse: "Tái sử dụng & Màng",
       tabPlant: "Bùn, Kết cấu & Toàn trạm",
       tabExam: "Toán & Công thức",
-      showingMeta: (n, total) => `Đang hiển thị ${n} / ${total} bài lab tương tác`,
-      flagship: "★ Nổi bật",
-      openLab: "Mở Bài Lab →",
+      showingMeta: (n, total) => `Đang hiển thị ${n} / ${total} mô phỏng tương tác`,
+      flagship: "★ Tiêu biểu",
+      openLab: "Mở mô phỏng →",
       askAi: "Hỏi AI",
-      emptyMsg: "Không tìm thấy bài lab khớp từ khóa. Thử tìm 8.34, MBBR, SVI, SiO₂ hoặc hỏi Trợ Lý AI bên phải.",
-      resetBtn: "Xem Tất Cả 20 Bài Lab",
-      footerCopy: "© WaterTech Explained · Phòng Lab Kỹ Thuật Nước Tương Tác Mở",
+      emptyMsg: "Không tìm thấy bài mô phỏng phù hợp. Hãy thử từ khóa 8.34, MBBR, SVI, SiO₂ hoặc hỏi trực tiếp Trợ lý AI bên phải.",
+      resetBtn: "Xem đủ 20 bài mô phỏng",
+      footerCopy: "© WaterTech Explained · Thư viện mô phỏng kỹ thuật xử lý nước",
       footerYt: "Kênh YouTube",
-      footerPrivacy: "Quyền riêng tư",
-      backWebLab: "← TRANG CHỦ LAB · ",
-      backHome: "← Trang chủ Lab",
-      chatFab: "Hỏi Trợ Lý AI",
-      chatTitle: "Trợ Lý Kỹ Thuật WaterTech",
-      chatSub: "Kho Tri Thức Kỹ Thuật & Quy Chuẩn · @WaterTechExplained",
+      footerPrivacy: "Chính sách bảo mật",
+      backWebLab: "← Trang chủ · ",
+      backHome: "← Trang chủ",
+      chatFab: "Hỏi trợ lý AI",
+      chatTitle: "Trợ lý kỹ thuật WaterTech",
+      chatSub: "Tra cứu công thức & quy chuẩn · @WaterTechExplained",
       chatWelcome:
-        "Chào bạn! Tôi là **Trợ Lý Kỹ Thuật WaterTech**. Hãy hỏi tôi về công thức (7,14, SVI, F/M, 8,34), thiết kế công trình XLNT, hoặc bất kỳ bài lab nào trên trang (tham chiếu quy chuẩn QCVN/TCVN & tiêu chuẩn thiết kế quốc tế).",
-      chatPlaceholder: "Hỏi về SVI, 7.14, MBBR, DAF, UASB, TCVN...",
-      chatSend: "Hỏi",
+        "Chào bạn! Tôi là **Trợ lý kỹ thuật WaterTech**. Bạn có thể hỏi về công thức tính toán (7,14, SVI, F/M, 8,34), thiết kế công trình XLNT hoặc bất kỳ mô phỏng nào trên trang (đối chiếu QCVN/TCVN và tiêu chuẩn quốc tế).",
+      chatPlaceholder: "Hỏi về SVI, độ kiềm 7,14, MBBR, DAF, UASB, TCVN...",
+      chatSend: "Gửi",
       chatThinking: "Đang tra cứu...",
-      chatFootOnline: "AI + RAG Đang bật · Kéo mép trái để mở rộng",
+      chatFootOnline: "AI + RAG sẵn sàng · Kéo mép trái để đổi độ rộng",
       chatStarters: [
-        "Vì sao bể lắng cát thổi khí giữ vận tốc dòng xoắn 0,3 m/s?",
-        "Quy tắc 7,14 mg CaCO3 khi nitrat hóa làm tụt pH ra sao?",
-        "Phân biệt Thiếu khí (Anoxic) và Kỵ khí (Anaerobic)?",
+        "Vì sao bể lắng cát thổi khí duy trì vận tốc dòng xoắn 0,3 m/s?",
+        "Tại sao nitrat hóa tiêu thụ 7,14 mg CaCO3 lại làm tụt pH?",
+        "Phân biệt chế độ Thiếu khí (Anoxic) và Kỵ khí (Anaerobic)?",
       ],
     },
     es: {
@@ -283,9 +283,10 @@
   const LAB_CARDS = {
     "aerotank_ecosystem.html": {
       vi: {
-        title: "Hệ Sinh Thái Bùn Hoạt Tính & Bể Lắng Thứ Cấp",
-        desc: "Điều chỉnh DO, thời gian lưu bùn bể lắng và tải trọng BOD₅ để kích hoạt Bùn trương nở dạng sợi vs. Bùn nổi do khử nitrat (N₂), quan sát chỉ số SVI 30 phút & đồ thị F/M hoặc thử thách cứu trạm 60 giây.",
-        ask: "Giải thích sự khác nhau giữa bùn trương nở dạng sợi (Filamentous Bulking) và bùn nổi do khử nitrat (Rising Sludge), cách chẩn đoán bằng SVI và F/M?",
+        badge: "Mô phỏng v2.5 · Thử thách cứu trạm 60s",
+        title: "Hệ sinh thái bùn hoạt tính và bể lắng thứ cấp",
+        desc: "Thay đổi nồng độ DO, thời gian lưu bùn bể lắng và tải lượng BOD₅ để quan sát bùn trương nở dạng sợi cũng như bùn nổi do khử nitrat (N₂). Đi kèm ống đong SVI 30 phút, đồ thị F/M và chế độ cứu trạm 60 giây.",
+        ask: "Phân biệt bùn trương nở dạng sợi (Filamentous Bulking) và bùn nổi do khử nitrat (Rising Sludge), cách chẩn đoán qua chỉ số SVI và tỷ số F/M?",
       },
       es: {
         title: "Ecosistema de Lodos Activados y Clarificador Secundario",
@@ -305,9 +306,10 @@
     },
     "monolithic_plant_v3.html": {
       vi: {
-        title: "Trạm Xử Lý MBBR Hợp Khối Ngầm 500 m³/ngày (CAD 2D)",
-        desc: "Mặt bằng + Mặt cắt A–A đồng bộ 60fps. Bấm từng ngăn để soi khe thông vách ngầm -3,0 m, lưới chắn giá thể khoan lỗ D10, vách hướng dòng và hố thu bùn BTCT vát 30°.",
-        ask: "Vì sao trạm xử lý MBBR hợp khối ngầm 500 m³/ngày dùng khe thông vách ngầm -3,0 m và hố thu bùn vát 30 độ?",
+        badge: "Bản vẽ CAD 2D tương tác · v3",
+        title: "Trạm MBBR hợp khối ngầm 500 m³/ngày (CAD 2D)",
+        desc: "Đồng bộ mặt bằng công nghệ và mặt cắt A–A ở 60fps. Bấm vào từng ngăn bể để xem chi tiết khe thông vách ngầm -3,0 m, lưới chắn giá thể D10, vách hướng dòng và hố thu bùn BTCT vát 30°.",
+        ask: "Vì sao trạm xử lý MBBR hợp khối ngầm 500 m³/ngày bố trí khe thông vách ở cao độ -3,0 m và hố thu bùn vát 30 độ?",
       },
       es: {
         title: "Planta MBBR Monolítica Subterránea 500 m³/día (CAD 2D)",
@@ -327,9 +329,10 @@
     },
     "cooling_tower_reuse_lab.html": {
       vi: {
-        title: "Tái Sử Dụng Nước Tháp Giải Nhiệt Data Center (Loại A vs. UF + RO Tách Dòng)",
-        desc: "Kiểm chứng vì sao nước Loại A trong vắt (<2 NTU) vẫn đóng cáu ống chiller vượt ngưỡng 150 mg/L SiO₂ ở hệ số cô đặc COC = 5× — so sánh lọc UF, làm mềm/NF, RO tách dòng và bài toán xả dòng cô đặc.",
-        ask: "Vì sao nước tái sử dụng Loại A (<2 NTU) vẫn gây đóng cáu SiO2 ở tháp giải nhiệt Data Center khi tăng hệ số cô đặc COC và khi nào cần RO tách dòng?",
+        badge: "Tái sử dụng công nghiệp · Tháp giải nhiệt Data Center",
+        title: "Tái sử dụng nước cấp tháp giải nhiệt Data Center",
+        desc: "Nước sau xử lý đạt độ đục dưới 2 NTU vẫn có thể đóng cáu dàn ngưng khi cô đặc 5 lần (SiO₂ vượt 150 mg/L). So sánh các phương án lọc UF, làm mềm/NF, RO tách dòng và bài toán xả dòng cô đặc.",
+        ask: "Vì sao nước tái sử dụng đạt < 2 NTU vẫn gây đóng cáu SiO2 ở tháp giải nhiệt Data Center khi tăng hệ số cô đặc COC, và khi nào cần RO tách dòng?",
       },
       es: {
         title: "Reúso en Torres de Enfriamiento de Data Centers (Clase A vs. UF + RO)",
@@ -349,8 +352,9 @@
     },
     "exam_math_intuition_lab.html": {
       vi: {
-        title: "Trực Quan Hóa Công Thức Tải Lượng & Thủy Lực (8,34 · 7,48 · 2,31)",
-        desc: "Không cần học thuộc 30 công thức: xem trực tiếp MGD triệt tiêu mg/L trên vòng tròn Davidson 8,34, bẫy nồng độ Javen 12,5%, quy đổi 7,48 gal/ft³, 2,31 ft/PSI và cân bằng tỷ số F/M.",
+        badge: "Công thức cốt lõi · 8,34 · 7,48 · 2,31",
+        title: "Trực quan hóa công thức tải lượng và thủy lực",
+        desc: "Hiểu bản chất thay vì học thuộc 30 công thức tính toán. Mô phỏng cách triệt tiêu đơn vị trên vòng tròn Davidson (8,34), lưu ý pha Javen 12,5%, quy đổi 7,48 gal/ft³, 2,31 ft/PSI và cân bằng F/M.",
         ask: "Giải thích bản chất hệ số 8,34 trong công thức tải lượng nước thải và cách quy đổi sang hệ mét kg/ngày?",
       },
       es: {
@@ -371,8 +375,9 @@
     },
     "monolithic_plant_3d.html": {
       vi: {
-        title: "Mặt Cắt 3D Trạm MBBR Hợp Khối Ngầm 500 m³/ngày (WebGL)",
-        desc: "Xoay 360° trong không gian 3D. Nhấc mái nhà điều hành, bật xuyên thấu thành bê tông, soi hố thu bùn vát 30°, tuyến ống khí D114 và dòng nước thải xử lý tới đạt Loại A.",
+        badge: "Mô hình 3D tương tác · WebGL",
+        title: "Mặt cắt 3D trạm MBBR hợp khối ngầm 500 m³/ngày",
+        desc: "Xoay quan sát 360° toàn bộ công trình ngầm. Có thể nâng mái nhà điều hành, bật chế độ xuyên thấu thành bê tông để xem hố thu bùn 30°, tuyến ống khí D114 và dòng chảy qua 15 ngăn bể.",
         ask: "Trạm xử lý nước thải MBBR hợp khối ngầm 500 m³/ngày bố trí nhà điều hành và hệ thống thu gom xử lý mùi như thế nào?",
       },
       es: {
@@ -393,9 +398,10 @@
     },
     "alkalinity_nitrification_lab.html": {
       vi: {
-        title: "Quy Tắc 7,14 Độ Kiềm & Sự Cố Tụt pH Khi Nitrat Hóa",
-        desc: "Điều chỉnh độ kiềm CaCO₃ đầu vào trước tải 40 mg/L NH₄⁺-N và quan sát ion H⁺ kéo pH bể Aerotank xuống dưới 6,5 — làm đình trệ nitrat hóa dù vẫn duy trì sục khí đầy đủ.",
-        ask: "Vì sao quá trình nitrat hóa tiêu thụ 7,14 mg CaCO3 cho mỗi mg NH4-N và làm tụt pH bể Aerotank?",
+        badge: "Hóa sinh học · Hệ số độ kiềm 7,14",
+        title: "Quy tắc 7,14 độ kiềm và sự cố tụt pH khi nitrat hóa",
+        desc: "Điều chỉnh độ kiềm CaCO₃ đầu vào ứng với tải 40 mg/L NH₄⁺-N. Quan sát ion H⁺ sinh ra làm pH bể Aerotank giảm dưới 6,5 khiến quá trình nitrat hóa đình trệ dù vẫn sục khí đầy đủ.",
+        ask: "Vì sao quá trình nitrat hóa tiêu thụ 7,14 mg CaCO3 cho mỗi mg NH4-N và gây tụt pH bể Aerotank?",
       },
       es: {
         title: "La Regla de 7.14 de Alcalinidad y Caída de pH en Nitrificación",
@@ -415,9 +421,10 @@
     },
     "oxygen_zones_triad.html": {
       vi: {
-        title: "Phân Biệt Hiếu Khí · Thiếu Khí (Anoxic) · Kỵ Khí (Anaerobic)",
-        desc: "So sánh trực diện oxy tự do O₂, oxy liên kết trong nitrat (NO₃⁻ → N₂) và vùng kỵ khí sinh khí mêtan CH₄ trên bậc thang oxy hóa - khử sinh học.",
-        ask: "Phân biệt chính xác Hiếu khí (Aerobic), Thiếu khí (Anoxic) và Kỵ khí (Anaerobic) trên bậc thang oxy hóa khử?",
+        badge: "Sinh học · Bậc thang oxy hóa khử",
+        title: "Phân biệt Hiếu khí, Thiếu khí (Anoxic) và Kỵ khí (Anaerobic)",
+        desc: "Đặt cạnh nhau ba môi trường phản ứng trên bậc thang oxy hóa – khử: dùng oxy tự do O₂, dùng oxy liên kết trong nitrat (NO₃⁻ → N₂) và phân hủy kỵ khí sinh khí mêtan CH₄.",
+        ask: "Phân biệt chính xác Hiếu khí (Aerobic), Thiếu khí (Anoxic) và Kỵ khí (Anaerobic) theo DO và thế oxy hóa khử ORP?",
       },
       es: {
         title: "Aerobio vs. Anóxico vs. Anaerobio — La Regla de 1 Segundo",
@@ -437,9 +444,10 @@
     },
     "hydraulic_profile_lab.html": {
       vi: {
-        title: "Trắc Dọc Thủy Lực Toàn Trạm XLNT (Nguyên Tắc Tự Chảy)",
-        desc: "Tăng hệ số không điều hòa lên 2,5× để theo dõi đường đo áp thủy lực HGL qua 6 công trình từ đầu vào (+4,0 m) ra nguồn tiếp nhận (+1,2 m) — xem lỗi sai 15 cm gây dềnh nước và bơm trung gian phá vỡ bông bùn.",
-        ask: "Vì sao trắc dọc thủy lực trạm XLNT phải tự chảy liên tục từ trên xuống dưới và tránh đặt bơm trung gian sau bể sinh học?",
+        badge: "Thủy lực & Xây dựng · Trắc dọc HGL",
+        title: "Trắc dọc thủy lực toàn trạm XLNT (nguyên tắc tự chảy)",
+        desc: "Tăng hệ số không điều hòa lên 2,5× để theo dõi mực nước qua 6 công trình từ đầu vào (+4,0 m) ra nguồn tiếp nhận (+1,2 m). Thấy rõ hậu quả của sai số 15 cm gây dềnh nước và lỗi đặt bơm trung gian.",
+        ask: "Vì sao trắc dọc thủy lực trạm XLNT phải ưu tiên tự chảy liên tục và tránh đặt bơm trung gian sau bể sinh học?",
       },
       es: {
         title: "Perfil Hidráulico de PTAR (Flujo Estrictamente por Gravedad)",
@@ -459,9 +467,10 @@
     },
     "tank_buoyancy_lab.html": {
       vi: {
-        title: "Lực Đẩy Nổi Ác-si-mét & Chống Đẩy Nổi Bể BTCT Ngầm",
-        desc: "Rút cạn bể BTCT ngầm 480 tấn khi mực nước ngầm cao để chứng kiến 1.041 tấn lực đẩy nổi thủy tĩnh — thử nghiệm bản đáy mở rộng, cọc neo chịu kéo và van giảm áp đáy bể.",
-        ask: "Làm sao tính toán hệ số ổn định và chống đẩy nổi cho bể bê tông xử lý nước thải chôn ngầm khi mực nước ngầm cao?",
+        badge: "Kết cấu công trình · ACI 350.4R",
+        title: "Tính toán chống đẩy nổi cho bể BTCT ngầm",
+        desc: "Mô phỏng sự cố đẩy nổi khi rút cạn bể BTCT ngầm 480 tấn trong khu vực mực nước ngầm cao (lực đẩy nổi tới 1.041 tấn). So sánh hiệu quả của bản đáy mở rộng, cọc neo chịu kéo và van giảm áp đáy bể.",
+        ask: "Làm sao tính toán hệ số ổn định và chọn giải pháp chống đẩy nổi cho bể bê tông xử lý nước thải chôn ngầm?",
       },
       es: {
         title: "Flotación de Tanques Subterráneos y Diseño Anti-Flotación",
@@ -481,8 +490,9 @@
     },
     "newater_multibarrier_lab.html": {
       vi: {
-        title: "Quy Trình 3 Rào Chắn Tái Sử Dụng Nước NEWater Singapore",
-        desc: "Bật/tắt màng vi lọc/siêu lọc MF/UF (0,04 μm), Thẩm thấu ngược RO (0,0001 μm) và UV-AOP 254 nm để xem thành phần nào lọt qua — và vì sao tái sử dụng tiết kiệm điện gấp 3× khử mặn nước biển.",
+        badge: "Tái sử dụng nước · 3 rào chắn NEWater",
+        title: "Quy trình 3 rào chắn tái sử dụng nước NEWater Singapore",
+        desc: "Bật tắt từng bậc màng vi lọc/siêu lọc MF/UF (0,04 μm), thẩm thấu ngược RO (0,0001 μm) và UV-AOP 254 nm để kiểm tra thành phần bị giữ lại. Lý giải vì sao quy trình này tiết kiệm điện gấp 3 lần khử mặn nước biển.",
         ask: "Quy trình NEWater Singapore kết hợp MF/UF, RO và UV-AOP như thế nào và vì sao tiết kiệm điện gấp 3 lần khử mặn nước biển?",
       },
       es: {
@@ -503,8 +513,9 @@
     },
     "mbr_fouling_lab.html": {
       vi: {
-        title: "Màng Sợi Rỗng MBR (0,04 μm) & Áp Suất Xuyên Màng TMP",
-        desc: "Kéo thông lượng màng (10–40 LMH) và khí thổi rửa màng trong bùn 10.000 mg/L MLSS — kích hoạt tăng vọt áp suất xuyên màng TMP quá thông lượng tới hạn, bện tóc do song chắn rác 6 mm và so sánh CAS/MBBR/MBR.",
+        badge: "Công nghệ màng · MBR 0,04 μm PVDF",
+        title: "Màng sợi rỗng MBR và hiện tượng tăng áp suất xuyên màng TMP",
+        desc: "Điều chỉnh thông lượng màng (10–40 LMH) và khí thổi rửa trong môi trường MLSS 10.000 mg/L. Quan sát TMP tăng vọt khi vượt thông lượng tới hạn, lỗi bện tóc do thiếu lọc tinh và so sánh CAS, MBBR, MBR.",
         ask: "Thông lượng tới hạn (Critical Flux) trong bể MBR là gì, vì sao TMP tăng vọt và khí thổi rửa màng hoạt động ra sao?",
       },
       es: {
@@ -525,9 +536,10 @@
     },
     "uasb_biogas_lab.html": {
       vi: {
-        title: "Bể Kỵ Khí UASB Thu Khí Sinh Học & Bộ Tách 3 Pha GLS",
-        desc: "Kéo COD nước thải công nghiệp (1.500–14.000 mg/L) và vận tốc nước đi lên (0,4–2,5 m/h) xem tầng bùn hạt 1–3 mm sinh khí CH₄ phát điện, giảm 85% bùn dư — hoặc gây rửa trôi bùn hạt & quá tải axit hóa VFA.",
-        ask: "Bộ tách 3 pha GLS trong bể UASB hoạt động thế nào và nguyên nhân nào gây rửa trôi bùn hạt hoặc axit hóa VFA?",
+        badge: "Kỵ khí & Năng lượng · Bộ tách 3 pha GLS",
+        title: "Bể kỵ khí UASB thu hồi biogas và bộ tách 3 pha GLS",
+        desc: "Thay đổi COD nước thải công nghiệp (1.500–14.000 mg/L) và vận tốc nước đi lên (0,4–2,5 m/h). Theo dõi tầng bùn hạt 1–3 mm sinh khí CH₄, giảm 85% bùn dư cũng như nguy cơ rửa trôi bùn và axit hóa VFA.",
+        ask: "Bộ tách 3 pha GLS trong bể UASB làm việc thế nào và nguyên nhân nào gây rửa trôi bùn hạt hoặc axit hóa VFA?",
       },
       es: {
         title: "Reactor Anaerobio UASB de Biogás y Separador Trifásico GLS",
@@ -547,9 +559,10 @@
     },
     "aeration_vfd_lab.html": {
       vi: {
-        title: "Hiệu Suất Hòa Tan Oxy 10% & Máy Thổi Khí Roots + Biến Tần VFD",
-        desc: "Mô phỏng biến thiên phụ tải theo giờ (3h sáng – 19h tối) với máy thổi khí Roots 3 thùy (P ∝ N) — so sánh đĩa phân phối khí tinh EPDM, xả van tay và điều khiển biến tần VFD tiết kiệm điện năng.",
-        ask: "Vì sao đĩa phân phối khí tinh chỉ đạt hiệu suất hòa tan oxy thực tế khoảng 10% và biến tần VFD tiết kiệm điện cho máy thổi khí Roots thế nào?",
+        badge: "Công nghệ & Điện năng · Máy thổi khí Roots",
+        title: "Hiệu suất hòa tan oxy 10% và tiết kiệm điện bằng biến tần VFD",
+        desc: "Mô phỏng phụ tải theo giờ (3h sáng – 19h tối) của cụm máy thổi khí Roots 3 thùy (P ∝ N). So sánh trực tiếp điện năng tiêu thụ giữa đĩa phân phối khí tinh EPDM, xả van tay và biến tần VFD.",
+        ask: "Vì sao đĩa phân phối khí tinh chỉ đạt hiệu suất hòa tan oxy thực tế khoảng 10% và biến tần VFD giúp tiết kiệm điện cho máy thổi khí Roots thế nào?",
       },
       es: {
         title: "El Impuesto del 10% de Oxígeno y Soplador Roots con VFD",
@@ -569,9 +582,10 @@
     },
     "daf_flotation_lab.html": {
       vi: {
-        title: "Tuyển Nổi Khí Hòa Tan (DAF) & Vi Bọt Áp Lực 5 Bar",
-        desc: "Điều chỉnh áp suất bình bão hòa khí theo định luật Henry (1,5–6,5 bar) và tỷ lệ tuần hoàn nước trong (10–50% Q) tạo vi bọt 40 μm tách 95% dầu mỡ (FOG) & tảo — so sánh bể lắng trọng lực, tách dầu API và DAF.",
-        ask: "Vì sao bình bão hòa khí của bể tuyển nổi DAF vận hành ở áp suất 4–6 bar và phải tuần hoàn nước sau lắng thay vì bơm áp lực trực tiếp nước thải thô?",
+        badge: "Xử lý hóa lý · Tuyển nổi DAF 5 bar",
+        title: "Tuyển nổi khí hòa tan (DAF) và vi bọt áp lực 5 bar",
+        desc: "Điều chỉnh áp suất bình bão hòa (1,5–6,5 bar) và tỷ lệ tuần hoàn nước trong (10–50% Q) để tạo vi bọt 40 μm tách 95% dầu mỡ (FOG) và tảo. Đối chiếu diện tích bể với lắng trọng lực và tách dầu API.",
+        ask: "Vì sao bình bão hòa khí của bể tuyển nổi DAF vận hành ở 4–6 bar và phải tuần hoàn nước sau lắng thay vì bơm áp lực trực tiếp nước thải thô?",
       },
       es: {
         title: "Flotación por Aire Disuelto (DAF) y Microburbujas a 5 Bar",
@@ -591,8 +605,9 @@
     },
     "sludge_dewatering_lab.html": {
       vi: {
-        title: "Nghịch Lý Độ Ẩm Bùn 99% → 80% & Máy Ép Bùn Băng Tải",
-        desc: "Kéo hàm lượng chất khô bùn bánh (1–35% DS) và liều polymer cation điều hòa bùn (0–12 kg/tấn) xem 100 m³ bùn lỏng co 20 lần còn 5 m³ bùn bánh — kích hoạt bí vải lọc vs. trượt bùn do quá liều polymer.",
+        badge: "Xử lý bùn · Giảm 20 lần thể tích bùn",
+        title: "Nghịch lý độ ẩm bùn 99% → 80% và máy ép bùn băng tải",
+        desc: "Thay đổi độ khô bùn bánh (1–35% DS) và liều polymer cation (0–12 kg/tấn) để thấy 100 m³ bùn lỏng giảm 20 lần còn 5 m³ bùn bánh. Quan sát sự cố bí vải lọc khi thiếu polymer và trượt bùn khi quá liều.",
         ask: "Giải thích theo cân bằng khối lượng vì sao ép bùn giảm độ ẩm từ 99% xuống 80% lại cắt giảm tới 95% thể tích bùn vận chuyển?",
       },
       es: {
@@ -613,8 +628,9 @@
     },
     "grit_chamber_vortex.html": {
       vi: {
-        title: "Vận Tốc Dòng Xoắn 0,30 m/s Trong Bể Lắng Cát Thổi Khí",
-        desc: "Điều chỉnh vận tốc dòng xoắn từ 0,15–0,45 m/s để thấy vì sao thiết kế luôn giữ đúng 0,30 m/s — tách hạt cát vô cơ nặng xuống hố thu cát trong khi giữ cặn hữu cơ nhẹ lơ lửng.",
+        badge: "Thiết kế cơ sở · Dòng xoắn 0,30 m/s",
+        title: "Vận tốc dòng xoắn 0,30 m/s trong bể lắng cát thổi khí",
+        desc: "Thay đổi vận tốc dòng xoắn từ 0,15 đến 0,45 m/s để lý giải ngưỡng thiết kế 0,30 m/s: đủ để tách hạt cát vô cơ xuống hố thu cát nhưng vẫn giữ cặn hữu cơ lơ lửng đi tiếp sang bể lắng I.",
         ask: "Vì sao bể lắng cát thổi khí luôn phải duy trì vận tốc dòng xoắn 0,25–0,30 m/s theo TCVN 7957?",
       },
       es: {
@@ -635,9 +651,10 @@
     },
     "egg_sewer_hydraulics.html": {
       vi: {
-        title: "Thủy Lực Cống Hình Trứng & Chế Độ Chảy Đầy Một Phần (h/D)",
-        desc: "Quét độ đầy cống từ 15% lúc thấp điểm 3h sáng đến 93% lưu lượng cực đại và 100% chảy đầy để thấy vì sao cống hình trứng giữ được vận tốc tự làm sạch ≥ 0,70 m/s.",
-        ask: "Vì sao cống tròn ở độ đầy h/D = 93% lại dẫn lưu lượng lớn hơn chảy đầy 100%, và ưu điểm của cống tiết diện hình trứng là gì?",
+        badge: "Thủy lực mạng lưới · Cống hình trứng & cống tròn",
+        title: "Thủy lực cống hình trứng và chế độ chảy đầy một phần",
+        desc: "Thay đổi độ đầy h/D từ 15% (giờ thấp điểm 3h sáng) tới 93% (lưu lượng cực đại) và 100% chảy đầy. Minh họa cách cống tiết diện hình trứng duy trì vận tốc tự làm sạch ≥ 0,70 m/s.",
+        ask: "Vì sao cống tròn ở độ đầy h/D = 93% lại dẫn lưu lượng lớn hơn chảy đầy 100%, và ưu điểm của cống hình trứng là gì?",
       },
       es: {
         title: "Alcantarilla Ovoide y Simulador de Flujo Parcial",
@@ -657,9 +674,10 @@
     },
     "h2s_sewer_corrosion_lab.html": {
       vi: {
-        title: "Ăn Mòn Đỉnh Cống Bê Tông Do Khí H₂S & Biện Pháp Bảo Vệ",
-        desc: "Giảm vận tốc dòng chảy dưới 0,60 m/s xem khí H₂S chuyển hóa thành axit sunfuric pH 1,5 ăn mòn vòm cống — thử nghiệm cống hình trứng, lớp lót HDPE T-Lock và châm Canxi Nitrat.",
-        ask: "Vì sao cống bê tông thoát nước bị ăn mòn từ đỉnh cống xuống do khí H2S và vi khuẩn Thiobacillus?",
+        badge: "Vật liệu & Thủy lực · Ăn mòn sinh học H₂S",
+        title: "Ăn mòn đỉnh cống bê tông do khí H₂S và giải pháp bảo vệ",
+        desc: "Khi vận tốc dòng chảy giảm dưới 0,60 m/s, khí H₂S oxy hóa thành axit sunfuric (pH 1,5) ăn mòn vòm cống bê tông. So sánh các giải pháp: cống hình trứng, lớp lót HDPE T-Lock và châm Canxi Nitrat.",
+        ask: "Vì sao cống bê tông thoát nước bị ăn mòn từ vòm cống xuống do khí H2S và vi khuẩn Thiobacillus?",
       },
       es: {
         title: "Corrosión de Corona de Alcantarilla por H₂S y Protección",
@@ -679,9 +697,10 @@
     },
     "septic_slots_cutaway.html": {
       vi: {
-        title: "Cấu Tạo Khe Thông Vách Ngầm (-3,0 m) Trong Bể Tự Hoại Hợp Khối",
-        desc: "So sánh máng tràn đỉnh bị lỗi với khe thông vách ngầm 500×400 mm ở cao độ -3,0 m — tách giữ váng dầu mỡ nổi và bùn lắng đáy hoàn toàn tự chảy, không tiêu hao điện năng.",
-        ask: "Vì sao bể tự hoại và bể tách mỡ hợp khối ngầm phải dùng khe thông vách chìm thay vì cho nước tràn qua đỉnh tường ngăn?",
+        badge: "Chi tiết thủy lực · Khe thông vách -3,0 m",
+        title: "Cấu tạo khe thông vách ngầm (-3,0 m) trong bể tự hoại hợp khối",
+        desc: "So sánh máng tràn đỉnh vách (dễ cuốn trôi dầu mỡ) với khe thông vách chìm 500×400 mm ở cao độ -3,0 m. Tách giữ hiệu quả lớp váng mỡ nổi và bùn lắng đáy hoàn toàn tự chảy, không tốn điện năng.",
+        ask: "Vì sao bể tự hoại và bể tách mỡ hợp khối ngầm dùng khe thông vách chìm thay vì cho nước tràn qua đỉnh tường ngăn?",
       },
       es: {
         title: "Por Qué las Fosas Sépticas Usan Ranuras Sumergidas (-3.0m)",
@@ -701,9 +720,10 @@
     },
     "custom_process_builder.html": {
       vi: {
-        title: "Bộ Dựng Sơ Đồ Công Nghệ Tự Động (Tính Bể + Xuất Hồ Sơ BOD PDF)",
-        desc: "Nhập thông số nước thải bằng tiếng Việt hoặc tiếng Anh — AI dựng sơ đồ PFD & CAD 2D/3D tương tác, tính thể tích bể, công suất thổi khí, kiểm tra bẫy kiềm 7,14 & SiO₂ và xuất hồ sơ Cơ Sở Thiết Kế (BOD) 1 trang.",
-        ask: "Khi thiết kế mới trạm xử lý nước thải, làm sao chọn đúng công nghệ MBBR, MBR, SBR hay UASB+A/O?",
+        badge: "Công cụ thiết kế VIP · AI dựng sơ đồ công nghệ",
+        title: "Bộ dựng sơ đồ công nghệ tự động (tính bể và xuất BOD PDF)",
+        desc: "Nhập thông số nước thải bằng tiếng Việt hoặc tiếng Anh để AI dựng sơ đồ PFD và bản vẽ CAD 2D/3D tương tác. Tự động tính thể tích bể, công suất thổi khí, kiểm tra bẫy kiềm 7,14, SiO₂ và xuất hồ sơ BOD 1 trang.",
+        ask: "Khi thiết kế mới trạm xử lý nước thải, làm sao chọn đúng công nghệ MBBR, MBR, SBR hay UASB kết hợp A/O?",
       },
       es: {
         title: "Constructor Paramétrico de Plantas (IA + PDF Concept BOD)",
@@ -724,7 +744,7 @@
   };
 
   // ── 3. Lazy-Loaded Engineering Phrase Packs (assets/i18n/{vi,es,ja,zh}.json) ──
-  const PACK_VER = "14";
+  const PACK_VER = "15";
   const SIM_GLOSSARY = {};
   const PACK_PROMISES = {};
   let clearCanvasTxCache = null;
@@ -1240,13 +1260,14 @@
       }
     });
 
-    // Translate all 19 lab cards (preserving original English in dataset)
+    // Translate all 20 lab cards (preserving original English in dataset)
     document.querySelectorAll("#lab-grid .card").forEach((card) => {
       const link = card.querySelector("h2 a");
       const desc = card.querySelector("p");
       const launch = card.querySelector(".card-launch");
       const askBtn = card.querySelector(".card-ask");
       const flagPill = card.querySelector(".pill-flagship");
+      const topicPill = card.querySelector(".pill:not(.pill-flagship)");
       if (!link) return;
 
       const href = link.getAttribute("href") || "";
@@ -1257,6 +1278,7 @@
         card.dataset.origDesc = desc ? desc.textContent : "";
         card.dataset.origLaunch = launch ? launch.textContent : "";
         card.dataset.origAsk = askBtn ? askBtn.getAttribute("data-ask") || "" : "";
+        card.dataset.origBadge = topicPill ? topicPill.textContent : "";
       }
 
       if (flagPill) flagPill.textContent = t.flagship;
@@ -1268,11 +1290,13 @@
         if (desc) desc.textContent = card.dataset.origDesc;
         if (launch) launch.textContent = card.dataset.origLaunch;
         if (askBtn) askBtn.setAttribute("data-ask", card.dataset.origAsk);
+        if (topicPill && card.dataset.origBadge) topicPill.textContent = card.dataset.origBadge;
       } else {
         link.textContent = loc.title;
         if (desc) desc.textContent = loc.desc;
         if (launch) launch.textContent = t.openLab;
         if (askBtn) askBtn.setAttribute("data-ask", loc.ask);
+        if (topicPill) topicPill.textContent = loc.badge || card.dataset.origBadge;
       }
     });
 
