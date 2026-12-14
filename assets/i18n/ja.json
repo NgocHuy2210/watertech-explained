@@ -1,5 +1,1190 @@
 [
   [
+    "Power: ~\\$([\\d.,]+)/mo",
+    "g",
+    "電力費：約$$$1/月"
+  ],
+  [
+    "⚠ FILAMENTOUS BULKING · SVI ([\\d.,]+)",
+    "g",
+    "⚠ 糸状性バルキング・SVI $1"
+  ],
+  [
+    "SAND FILTER (\\d+)",
+    "g",
+    "砂ろ過塔 $1"
+  ],
+  [
+    "CYCLES TRADE-OFF @ ([\\d.,]+)× · MAKEUP ([\\d.,]+) m³/d · BLOWDOWN ([\\d.,]+) m³/d · FIRST LIMIT: ([^@]+) @ ([\\d.,]+)×",
+    "g",
+    "濃縮倍数トレードオフ $1倍・補給$2 m³/日・ブロー$3 m³/日・先行上限：$4（$5倍）"
+  ],
+  [
+    "Current ([\\d.,]+)× COC → Makeup ([\\d.,]+) m³/d · Blowdown ([\\d.,]+) m³/d · First Limit to Bite: ([^@]+) @ ([\\d.,]+)×",
+    "g",
+    "現在 $1倍COC → 補給 $2 m³/日・ブロー $3 m³/日・最初の制限：$4（$5倍）"
+  ],
+  [
+    "THE UF-ONLY MYTH · TURBIDITY <0\\.2 NTU, YET SiO₂ ([\\d.,]+) & NH₃-N ([\\d.,]+) mg/L!",
+    "g",
+    "UF単独の神話・濁度0.2 NTU未満でもSiO₂ $1・NH₃-N $2 mg/Lが残留！"
+  ],
+  [
+    "LOW-SILICA OPTION · P-TRIM \\+ UF \\+ Na⁺ IX / NF · HARDNESS ([\\d.,]+) · NH₃-N ([\\d.,]+) mg/L",
+    "g",
+    "低シリカ案・リン除去＋UF＋Na⁺軟化/NF・硬度 $1・NH₃-N $2 mg/L"
+  ],
+  [
+    "Makeup: ([\\d.,]+) mg/L CaCO₃",
+    "g",
+    "補給水：$1 mg/L CaCO₃"
+  ],
+  [
+    "Makeup ([\\d.,]+) · Safe < 5\\.0",
+    "g",
+    "補給水 $1・安全 < 5.0"
+  ],
+  [
+    "Polymer ([\\d.,]+) kg/d",
+    "g",
+    "高分子 $1 kg/日"
+  ],
+  [
+    "POLYMER: ([\\d.,]+) kg/t DS",
+    "g",
+    "高分子：$1 kg/t DS"
+  ],
+  [
+    "AIR SATURATOR: ([\\d.,]+) BAR",
+    "g",
+    "加圧空気飽和槽：$1 bar"
+  ],
+  [
+    "Effluent: ([\\d.,]+) mg/L FOG",
+    "g",
+    "処理水：$1 mg/L FOG"
+  ],
+  [
+    "Recycle:? ([\\d.,]+)% CLARIFIED water",
+    "g",
+    "清澄処理水 $1% を循環"
+  ],
+  [
+    "\\+([\\d.,]+) blower kWh saved",
+    "g",
+    "+$1 kWh ブロワ電力削減"
+  ],
+  [
+    "THE 10% OXYGEN TAX · ROOTS BLOWER & VFD LAB",
+    "g",
+    "10%酸素税・ルーツブロワ＆インバータ（VFD）ラボ"
+  ],
+  [
+    "REAL-WORLD ROOTS BLOWER & AERATION DESIGN CHECKLIST",
+    "g",
+    "実務向けルーツブロワ・曝気設計チェックリスト"
+  ],
+  [
+    "Small plants trim flow via manual branch/bleed valves — choking the main discharge trips PRV!",
+    "g",
+    "小規模処理場では分岐逃がし弁で風量を調整します。主吐出弁を絞ると安全弁（PRV）が作動します。"
+  ],
+  [
+    "Large 15 mm bubbles dissolve only ([\\d.,]+)% of pumped O₂ while a fixed-speed Roots blower burns full 220 kW — trimming air with a manual bleed valve still burns full power!",
+    "g",
+    "15 mmの粗大気泡では供給O₂の$1%しか溶解せず、定速ルーツブロワは220 kWを全消費します。手動逃がし弁で絞っても電力は減りません。"
+  ],
+  [
+    "CHAPTER 1 · OPTIMAL FLOCS",
+    "g",
+    "第1章・健全な活性汚泥フロック"
+  ],
+  [
+    "🚨 NIGHT-SHIFT OPERATOR RESCUE:",
+    "g",
+    "🚨 夜勤運転員レスキュー："
+  ],
+  [
+    "Healthy emerald flocs digest organic waste and settle cleanly to produce crystal-clear effluent\\.",
+    "g",
+    "健全なフロックが有機物を分解し速やかに沈降することで、清澄な処理水が得られます。"
+  ],
+  [
+    "FIELD ENGINEERING REALITY · TYPICAL 1,000 m³/DAY ACTIVATED SLUDGE PLANT",
+    "g",
+    "実務運転データ・標準1,000 m³/日 活性汚泥処理場"
+  ],
+  [
+    "Why Operators Never Max Out Aeration: DO vs\\. Blower Power Bill",
+    "g",
+    "運転員が曝気を最大にしない理由：DO濃度とブロワ電力費の関係"
+  ],
+  [
+    "F/M DANGER ZONE & NUTRIENT RATIO",
+    "g",
+    "F/M危険領域と栄養塩バランス"
+  ],
+  [
+    "Sugar-rich food/beverage waste without Nitrogen & Phosphorus starves floc-formers →",
+    "g",
+    "糖分が多く窒素・リンが不足する食品排水ではフロック形成菌が飢餓状態となり→"
+  ],
+  [
+    "Both spill brown solids over the effluent weir — but using the WRONG fix makes failure worse!",
+    "g",
+    "どちらも越流堰から褐色汚泥が流出しますが、誤った対策をとると異常がさらに悪化します。"
+  ],
+  [
+    "⚠️ THE #1 FATAL OPERATOR MISTAKE:",
+    "g",
+    "⚠️ 最も致命的な運転ミス："
+  ],
+  [
+    "⏹ Stop Challenge",
+    "g",
+    "⏹ チャレンジ終了"
+  ],
+  [
+    "Phase 4/4: Shock wave passed! Trim blowers back near 2\\.0 mg/L & hold clean discharge to finish your shift!",
+    "g",
+    "フェーズ4/4：衝撃負荷を通過！ブロワをDO 2.0 mg/L付近へ戻し清澄放流を維持してシフトを完了しましょう。"
+  ],
+  [
+    "FINE-BUBBLE O₂ DIFFUSERS",
+    "g",
+    "微細気泡O₂散気装置"
+  ],
+  [
+    "Maintain 1\\.8–2\\.2 mg/L DO for dense aerobic flocs",
+    "g",
+    "緻密な好気性フロック維持のためDO 1.8〜2.2 mg/Lを保持"
+  ],
+  [
+    "SRT > 2\\.5h triggers NO₃⁻ → N₂ gas buoyancy",
+    "g",
+    "滞留2.5時間超で脱窒（NO₃⁻→N₂ガス）による汚泥浮上が発生"
+  ],
+  [
+    "Low DO \\(([\\d.,]+) mg/L\\)! Filamentous bacteria outcompete healthy flocs — SVI spikes above 220 mL/g and fluffy sludge spills out the weir\\.",
+    "g",
+    "低DO（$1 mg/L）！糸状性細菌が優勢となりSVIが220 mL/g超へ急上昇、膨化汚泥が越流堰から流出します。"
+  ],
+  [
+    "High Clarifier SRT \\(([\\d.,]+)h\\)! Bottom layers go anoxic → Denitrification releases N₂ bubbles that lift brown sludge mats to the surface\\.",
+    "g",
+    "沈殿池滞留時間過大（$1時間）！底部が無酸素化し脱窒N₂気泡が褐色汚泥塊を水面へ押し上げます。"
+  ],
+  [
+    "Organic Shock Load \\(([\\d.,]+) mg/L BOD\\)! Unreacted amber BOD overwhelms aerobic microbes and escapes into effluent\\.",
+    "g",
+    "有機物衝撃負荷（BOD $1 mg/L）！未分解BODが好気性微生物の処理能力を超え処理水へ流出します。"
+  ],
+  [
+    "\\bTURBID\\b",
+    "g",
+    "濁り"
+  ],
+  [
+    "THE 7\\.14 ALKALINITY RULE · NITRIFICATION",
+    "g",
+    "アルカリ度7.14の法則・硝化プロセス"
+  ],
+  [
+    "Every 1 mg of ammonia oxidized releases acid that eats 7\\.14 mg of CaCO₃ alkalinity\\. Run out of buffer below 50 mg/L and pH crashes!",
+    "g",
+    "アンモニア1 mgの酸化で酸が生成し、CaCO₃換算7.14 mgのアルカリ度を消費します。50 mg/L未満でpHが急落します。"
+  ],
+  [
+    "🚨 ACID CRASH — NITRIFIERS STALLED!",
+    "g",
+    "🚨 酸低下クラッシュ — 硝化菌が活性停止！"
+  ],
+  [
+    "Evaporation leaves dissolved silica, calcium & phosphate behind — at 5× cycles, clear Class A water crosses the 150 mg/L SiO₂ glass-scale ceiling!",
+    "g",
+    "蒸発により溶存シリカ・カルシウム・リン酸が濃縮され、濃縮倍数5倍で清澄なAクラス水もSiO₂上限150 mg/Lを超過します。"
+  ],
+  [
+    "Sand filters trap suspended dirt — NEVER dissolved silica or hardness!",
+    "g",
+    "砂ろ過は懸濁物質のみを除去し、溶存シリカや硬度は一切除去できません。"
+  ],
+  [
+    "UF'S REAL JOB: PRE-TREATMENT FOR RO",
+    "g",
+    "UFの本来の役割：RO膜の前処理保護"
+  ],
+  [
+    "Critical Path: Permitted Sewer / Disposal Route FIRST!",
+    "g",
+    "重要工程：濃縮排水の放流許可・処分ルート確保が最優先！"
+  ],
+  [
+    "PHASE 0 REALITY: FIRST FILL & LOOP FLUSH BEFORE RECLAIMED WATER IS ONLINE",
+    "g",
+    "フェーズ0の現実：再生水供給前の初期充填および配管フラッシング"
+  ],
+  [
+    "• Equivalent to ([\\d.,]+) full days of steady makeup compressed into 3–5d",
+    "g",
+    "・定常補給水$1日分に相当する水量が3〜5日間に集中"
+  ],
+  [
+    "Each staged building needs ~3\\.5× loop volume \\(([\\d.,]+) m³ flush \\+ ([\\d.,]+) m³ clean fill\\) before steady reclaimed ops \\(([\\d.,]+) m³/d @ ([\\d.,]+)× COC\\) — often before the reclaimed pipe even arrives!",
+    "g",
+    "各棟立上げには系統容量の約3.5倍（洗浄$1 m³＋初期充填$2 m³）が定常運転（$3 m³/日・濃縮$4倍）前に必要で、再生水管接続前に発生しがちです。"
+  ],
+  [
+    "Blending ([\\d.,]+)% RO permeate with UF trims silica, hardness, phosphate & ammonia together, pushing safe cycles to ([\\d.,]+)× while cutting blowdown to ([\\d.,]+) m³/d — just permit the ([\\d.,]+)% reject!",
+    "g",
+    "UF水へRO透過水を$1%混合するとシリカ・硬度・リン酸・アンモニアを一括低減でき、安全濃縮倍数を$2倍へ向上しブロー水を$3 m³/日へ削減（濃縮水$4%の排水許可が必須）。"
+  ],
+  [
+    "Sewer Permit Req!",
+    "g",
+    "下水放流許可必須！"
+  ],
+  [
+    "⚠ TUBE SCALE/SCC!",
+    "g",
+    "⚠ 伝熱管スケール/SCC！"
+  ],
+  [
+    "✓ CLEAN TUBES",
+    "g",
+    "✓ 伝熱管清浄"
+  ],
+  [
+    "CLEAN TUBES · HIGH EFFICIENCY",
+    "g",
+    "伝熱管清浄・高効率運転"
+  ],
+  [
+    "Safe < 5\\.0 mg/L",
+    "g",
+    "安全 < 5.0 mg/L"
+  ],
+  [
+    "80% Recovery \\+ Antiscalant",
+    "g",
+    "回収率80%＋スケール防止剤"
+  ],
+  [
+    "0\\.65 kWh/m³ · Low Pressure",
+    "g",
+    "0.65 kWh/m³・低圧運転"
+  ],
+  [
+    "⚠ 100% LIMIT CEILING",
+    "g",
+    "⚠ 許容上限100%到達"
+  ],
+  [
+    "\\bm³ clean\\b",
+    "g",
+    "m³ 清浄水"
+  ],
+  [
+    "Effluent Discharge Standard",
+    "g",
+    "放流水質基準"
+  ],
+  [
+    "Toggle Underground Monolith Concrete Check",
+    "g",
+    "地中一体コンクリート照査切替"
+  ],
+  [
+    "Enter flow, COD, NH4\\+ or plant type first\\.",
+    "g",
+    "先に流量・COD・NH4+または施設種別を入力してください。"
+  ],
+  [
+    "Synthesizing JSON process config\\.\\.\\.",
+    "g",
+    "プロセス構成JSONを生成中..."
+  ],
+  [
+    "0\\.04 µm PVDF Cassette \\+ Permeate Pump",
+    "g",
+    "0.04 µm PVDF膜モジュール＋透過水ポンプ"
+  ],
+  [
+    "ABOVE-DECK BLOWER, PANEL & DEWATERING HOUSE",
+    "g",
+    "上部スラブ ブロワ・制御盤・脱水棟"
+  ],
+  [
+    "\\bBOD Load\\b",
+    "g",
+    "BOD負荷"
+  ],
+  [
+    "Instead of waiting hours for oil and fine solids to sink, DAF flashes 5-bar dissolved air into billions of 40 μm micro-bubbles that lift flocs to the surface in minutes!",
+    "g",
+    "油分や微細SSの沈降を何時間も待つ代わりに、DAFは5 bar加圧溶解空気を無数の40 μmマイクロバブルへ放出し数分で浮上分離します。"
+  ],
+  [
+    "1\\. PAC \\+ POLYMER FLOC TUBE & 5-BAR AIR SATURATOR",
+    "g",
+    "1. PAC＋高分子凝集管および5 bar加圧空気飽和槽"
+  ],
+  [
+    "3\\. WHY DAF BEATS GRAVITY SETTLING FOR OIL & ALGAE",
+    "g",
+    "3. 油分・藻類分離でDAFが重力沈殿に勝る理由"
+  ],
+  [
+    "EFFLUENT FOG & OIL",
+    "g",
+    "処理水油脂分（FOG）"
+  ],
+  [
+    "Below 3\\.5 bar: sparse coarse bubbles tear flocs · 4\\.5–6\\.0 bar: dense 30–50 μm milky cloud!",
+    "g",
+    "3.5 bar未満：粗大気泡がフロックを破壊・4.5〜6.0 bar：緻密な30〜50 μm白濁気泡層を形成。"
+  ],
+  [
+    "COARSE BUBBLE ZONE",
+    "g",
+    "粗大気泡ゾーン"
+  ],
+  [
+    "When to specify Gravity Clarifier vs\\. API Oil Separator vs\\. DAF vs\\. SWRO Red-Tide Pre-Treatment",
+    "g",
+    "重力沈殿池・API油水分離槽・DAF・SWRO赤潮前処理の選定基準"
+  ],
+  [
+    "JUNIOR ENGINEER TRAP · PRESSURIZING RAW FEED CREATES PERMANENT EMULSION!",
+    "g",
+    "若手設計者の落とし穴・原水直接加圧は恒久的なエマルション化を招く！"
+  ],
+  [
+    "Never run raw oily wastewater through the 5-bar recycle pump! High impeller shear turns free oil into tiny droplets and clogs release nozzles — ALWAYS recycle clarified effluent!",
+    "g",
+    "含油原水を5 bar加圧循環ポンプへ通してはいけません。羽根車せん断で油が微細乳化し放出ノズルが閉塞するため、必ず清澄処理水を循環してください。"
+  ],
+  [
+    "NO PAC/POLYMER · NEGATIVELY CHARGED OIL DROPLETS REPEL MICRO-BUBBLES!",
+    "g",
+    "PAC/高分子なし・負帯電油滴がマイクロバブルを反発！"
+  ],
+  [
+    "NO PAC/POLYMER → NEGATIVE OIL DROPLETS REFUSE TO ATTACH TO BUBBLES!",
+    "g",
+    "PAC/高分子なし → 負帯電油滴が気泡に付着しません！"
+  ],
+  [
+    "Oil stays negatively charged!",
+    "g",
+    "油滴は負帯電のまま！"
+  ],
+  [
+    "⚠ Pressurizing RAW feed!",
+    "g",
+    "⚠ 原水を直接加圧中！"
+  ],
+  [
+    "2\\. DAF TANK — FLOTATION FAILURE!",
+    "g",
+    "2. DAF槽 — 浮上分離異常！"
+  ],
+  [
+    "2\\. DAF TANK: WHITE-WATER CLOUD & SURFACE SKIMMER",
+    "g",
+    "2. DAF槽：白濁気泡層＆表面スカム掻寄機"
+  ],
+  [
+    "⚠ NEVER PRESSURIZE RAW OIL FEED — PUMP SHEAR CREATES PERMANENT EMULSION!",
+    "g",
+    "⚠ 含油原水の直接加圧厳禁 — ポンプせん断で恒久乳化！"
+  ],
+  [
+    "PAC \\+ POLYMER: OFF!",
+    "g",
+    "PAC＋高分子：停止中！"
+  ],
+  [
+    "⚠ ERROR: Pumping RAW oil feed!",
+    "g",
+    "⚠ エラー：含油原水を直接圧送中！"
+  ],
+  [
+    "⚠ CRITICAL DESIGN RULE: NEVER PRESSURIZE RAW OILY INFLUENT!",
+    "g",
+    "⚠ 重要設計原則：含油原水を直接加圧しないこと！"
+  ],
+  [
+    "High-pressure pumps shear raw oil into micron emulsions that PAC cannot break & plug release nozzles!",
+    "g",
+    "高圧ポンプが原油をミクロン乳化しPACでも破壊できず放出ノズルを目詰まりさせます。"
+  ],
+  [
+    "Coarse bubbles tear flocs!",
+    "g",
+    "粗大気泡がフロックを破壊！"
+  ],
+  [
+    "LOW PRESSURE \\(([\\d.,]+) bar\\) → COARSE ([\\d.,]+) μm BUBBLES SHEAR FLOCS!",
+    "g",
+    "低圧（$1 bar）→ $2 μm粗大気泡がフロックを破壊！"
+  ],
+  [
+    "([\\d.,]+) μm BUBBLES",
+    "g",
+    "$1 μm 気泡"
+  ],
+  [
+    "COARSE BUBBLE FAILURE \\(([\\d.,]+) BAR -> ([\\d.,]+) μm\\) · FLOCS TORN APART!",
+    "g",
+    "粗大気泡異常（$1 bar → $2 μm）・フロック破壊！"
+  ],
+  [
+    "Below 4 bar, large millimeter bubbles race upward too fast and shear fragile oil flocs apart instead of attaching gently — FOG removal collapses to ([\\d.,]+)%!",
+    "g",
+    "4 bar未満ではミリ径の大型気泡が急上昇し脆弱な油フロックを破壊するため、油脂除去率が$1%へ急落します。"
+  ],
+  [
+    "Without coagulant \\+ polymer to break the emulsion and make flocs hydrophobic, micro-bubbles rise alone while ([\\d.,]+) mg/L of oil slips under the baffle!",
+    "g",
+    "凝集剤＋高分子なしで乳化破壊・疎水化できないと、気泡だけ浮上し$1 mg/Lの油分がバッフル下から流出します。"
+  ],
+  [
+    "Flashing ([\\d.,]+)% pressurized clarified recycle \\(A/S = ([\\d.,]+)\\) fills the tank with milky 40 μm bubbles, lifting oil into a thick ([\\d.,]+)% DS float blanket in 15 minutes!",
+    "g",
+    "清澄循環水$1%（A/S = $2）を減圧放出すると40 μm白濁気泡が槽内を満たし、15分で油分を$3% DSの厚い浮上スカム層へ分離します。"
+  ],
+  [
+    "At 3 AM low flow, circular pipes spread sewage thin so grit settles\\. Egg-shaped sewers pinch the bottom to keep velocity above 0\\.7 m/s!",
+    "g",
+    "深夜3時の低流量時、円形管は水深が浅くなり砂が堆積します。卵形管は底部を絞ることで0.7 m/s以上の流速を維持します。"
+  ],
+  [
+    "Exam Math Controls",
+    "g",
+    "試験計算コントロール"
+  ],
+  [
+    "See why 1 cubic foot holds 7\\.48 gallons — and why every 2\\.31 feet of water pushes 1 PSI\\.",
+    "g",
+    "なぜ1立方フィート＝7.48ガロン、水頭2.31フィート＝1 PSIになるのかを視覚的に理解します。"
+  ],
+  [
+    "F/M Ratio Is Just The Pounds Formula Twice!",
+    "g",
+    "F/M比はポンド負荷式を2回使うだけ！"
+  ],
+  [
+    "The Only 2 Hydraulic Numbers You Need: 7\\.48 & 2\\.31",
+    "g",
+    "覚えておくべき2つの水理定数：7.48と2.31"
+  ],
+  [
+    "⚠ WHY FECAL TESTS FAIL EVEN WITH GOOD CHLORINE:",
+    "g",
+    "⚠ 残留塩素が十分でも大腸菌群検査が不合格になる理由："
+  ],
+  [
+    "VOLUME CONVERSION SHORTCUT:",
+    "g",
+    "体積換算の早見ポイント："
+  ],
+  [
+    "Field fix: Drain & clean contact basin sludge — not just cranking bleach!",
+    "g",
+    "現場対策：塩素を増やすだけでなく、接触槽底部の堆積汚泥を抜いて清掃すること！"
+  ],
+  [
+    "SETTLED SLUDGE EATS ([\\d.,]+)% OF TANK VOLUME!",
+    "g",
+    "堆積汚泥が槽容積の$1%を占有しています！"
+  ],
+  [
+    "Sludge cuts effective volume ([\\d.,]+)% → water exits in ([\\d.,]+) min!",
+    "g",
+    "汚泥が有効容積を$1%削減 → 水はわずか$2分で流出します！"
+  ],
+  [
+    "AERATED GRIT CHAMBER · 0\\.30 m/s",
+    "g",
+    "曝気沈砂池・0.30 m/s"
+  ],
+  [
+    "At 0\\.30 m/s roll velocity, heavy quartz sand sinks into the bottom grit hopper while lighter organic flocs stay suspended\\.",
+    "g",
+    "旋回流速0.30 m/sでは重い石英砂が底ホッパーへ沈降し、軽い有機性フロックは浮遊したまま後段へ流れます。"
+  ],
+  [
+    "TOO SLOW · SEPTIC ORGANIC SETTLING!",
+    "g",
+    "遅すぎ・有機物まで沈降し腐敗！"
+  ],
+  [
+    "TOO FAST · SAND WASHOUT SHREDS PUMPS!",
+    "g",
+    "速すぎ・砂が流出しポンプを摩耗！"
+  ],
+  [
+    "Why Grit Chambers Spin",
+    "g",
+    "沈砂池で旋回流を作る理由"
+  ],
+  [
+    "H₂S SEWER CROWN CORROSION LAB",
+    "g",
+    "H₂S下水管頂部腐食ラボ"
+  ],
+  [
+    "Sewage flows along the bottom, yet concrete sewers collapse from the CEILING down — watch anaerobic H₂S gas turn into pH 1\\.5 sulfuric acid on the crown!",
+    "g",
+    "下水は底部を流れるのにコンクリート管は頂部から崩壊します。嫌気H₂Sガスが管頂でpH 1.5の硫酸へ変化する仕組みを確認しましょう。"
+  ],
+  [
+    "HDPE T-LOCK CROWN LINER · 100-YEAR ACID SHIELD",
+    "g",
+    "HDPE Tロック管頂ライナー・100年耐酸保護"
+  ],
+  [
+    "Narrowing the bottom invert keeps dry-weather velocity above 0\\.70 m/s — scouring away anaerobic slime before H₂S gas can even form!",
+    "g",
+    "管底を絞ることで晴天時流速0.70 m/s以上を保ち、H₂S発生前に嫌気スライム層を洗い流します。"
+  ],
+  [
+    "Keeping flow velocity above 0\\.70 m/s scours sediment and aerates the stream, preventing septic H₂S crown attack\\.",
+    "g",
+    "流速0.70 m/s以上を維持することで堆積を防ぎ流れを曝気し、H₂Sによる管頂腐食を防止します。"
+  ],
+  [
+    "Silt settles on the pipe invert and traps a thick anaerobic slime biofilm right beneath the sewage\\.",
+    "g",
+    "管底にシルトが堆積し、下水直下に厚い嫌気スライム層が形成されます。"
+  ],
+  [
+    "Starved of O₂, anaerobic biofilm breathes natural sulfate in wastewater and produces hydrogen sulfide\\.",
+    "g",
+    "酸素欠乏下で嫌気生物膜が下水中の硫酸イオンを還元し硫化水素（H₂S）を生成します。"
+  ],
+  [
+    "H₂S Gas Releases Into Humid Pipe Crown",
+    "g",
+    "湿潤な管頂空間へH₂Sガスが放散"
+  ],
+  [
+    "Turbulence at drop manholes or pump discharges strips H₂S gas upward into the moist air pocket above\\.",
+    "g",
+    "落差マンホールやポンプ吐出部の乱流がH₂Sガスを上部の湿潤空間へ追い出します。"
+  ],
+  [
+    "Aerobic Acidithiobacillus bacteria on the ceiling oxidize H₂S into sulfuric acid — turning concrete into soft gypsum mush!",
+    "g",
+    "管頂の好気性硫黄酸化菌がH₂Sを硫酸へ酸化し、コンクリートを脆い石膏状へ変質させます。"
+  ],
+  [
+    "Self-cleansing flow strips anaerobic slime & suppresses H₂S at the source",
+    "g",
+    "自己掃流流速で嫌気スライムを剥離しH₂S発生源を抑制"
+  ],
+  [
+    "Mechanically anchored plastic liner shields concrete crown from pH 1 acid",
+    "g",
+    "機械定着プラスチックライナーがpH 1の硫酸からコンクリート管頂を遮断"
+  ],
+  [
+    "3\\. Force-Main Calcium Nitrate / Air Injection",
+    "g",
+    "3. 圧送管への硝酸カルシウム注入・空気圧入"
+  ],
+  [
+    "Supplies anoxic nitrate so bacteria breathe NO₃⁻ instead of sulfate SO₄²⁻",
+    "g",
+    "硝酸塩を供給し硫酸イオンSO₄²⁻の代わりにNO₃⁻を呼吸させてH₂Sを抑制"
+  ],
+  [
+    "Neutral Concrete",
+    "g",
+    "中性コンクリート"
+  ],
+  [
+    "LOW H₂S · CROWN SAFE",
+    "g",
+    "低H₂S・管頂安全"
+  ],
+  [
+    "Nitrate stops SRB H₂S gas",
+    "g",
+    "硝酸塩がSRBによるH₂S発生を抑制"
+  ],
+  [
+    "UPPER CROWN ZONE",
+    "g",
+    "管頂ゾーン"
+  ],
+  [
+    "Slow sewage \\(([\\d.,]+) m/s\\) builds anaerobic slime releasing ([\\d.,]+) ppm H₂S — Thiobacillus bacteria oxidize it into pH ([\\d.,]+) sulfuric acid eating the ceiling!",
+    "g",
+    "低流速（$1 m/s）で嫌気スライムが$2 ppmのH₂Sを発生し、硫黄酸化菌がpH $3の硫酸へ変えて管頂を腐食します。"
+  ],
+  [
+    "RULE #1: ALWAYS CALCULATE WATER ELEVATIONS BACKWARDS!",
+    "g",
+    "鉄則#1：水位縦断（HGL）は必ず放流側から逆算する！"
+  ],
+  [
+    "30-YEAR LIFECYCLE IMPACT · 10,000 m³/DAY PLANT",
+    "g",
+    "30年ライフサイクル影響・10,000 m³/日 処理場"
+  ],
+  [
+    "Why 15 cm of pipe-invert or weir error on a CAD drawing costs over \\$500,000 across 30 years",
+    "g",
+    "CAD図面の管底高・越流堰15 cm誤差が30年間で50万ドル超の損失になる理由"
+  ],
+  [
+    "Missing 15–50 cm of flood margin lets tailwater surge upstream, drowning the Parshall flume & Clarifier V-notch weir and overtopping the \\+0\\.00 m wall!",
+    "g",
+    "15〜50 cmの余裕高不足により放流先水位が逆流し、パーシャルフリュームや沈殿池Vノッチ堰が水没、+0.00 m壁を越流します。"
+  ],
+  [
+    "BAD INTERMEDIATE PUMP P2 · SHREDS BIOLOGICAL FLOCS & WASTES \\+\\$540K!",
+    "g",
+    "誤配置の中間ポンプP2・生物フロック破壊＆+54万ドル浪費！"
+  ],
+  [
+    "Aeration / MBBR",
+    "g",
+    "曝気槽 / MBBR"
+  ],
+  [
+    "D300 transfer pipe \\+ perforated screen headloss",
+    "g",
+    "D300移送管＋穿孔スクリーン水頭損失"
+  ],
+  [
+    "Leaves 38 cm safe freeboard below \\+0\\.00 m coping!",
+    "g",
+    "+0.00 m天端下に38 cmの安全な余裕高を確保！"
+  ],
+  [
+    "DESIGN ENGINEER STANDARD",
+    "g",
+    "設計エンジニア標準"
+  ],
+  [
+    "15 CM UNDER-DESIGNED",
+    "g",
+    "15 cm 余裕高不足"
+  ],
+  [
+    "BACKWATER FLOOD",
+    "g",
+    "背水冠水"
+  ],
+  [
+    "RE-PUMP BEFORE CLARIFIER",
+    "g",
+    "沈殿池前の再揚水"
+  ],
+  [
+    "Pump P2 shreds MLSS",
+    "g",
+    "ポンプP2がMLSSフロックを破壊"
+  ],
+  [
+    "⚠ BAD PUMP P2 SHREDS FLOCS BEFORE CLARIFIER!",
+    "g",
+    "⚠ 不適切ポンプP2が沈殿池前でフロックを破壊！"
+  ],
+  [
+    "\\bWet Weather\\b",
+    "g",
+    "雨天時"
+  ],
+  [
+    "\\bAvg Dry\\b",
+    "g",
+    "晴天平均"
+  ],
+  [
+    "Submerged 0\\.04 μm PVDF membranes filter 10,000 mg/L sludge straight to crystal-clear <0\\.2 NTU reuse water — cutting plant footprint by 60–70%!",
+    "g",
+    "浸漬型0.04 μm PVDF膜が10,000 mg/L汚泥を直接0.2 NTU未満の再利用水へろ過し、敷地面積を60〜70%削減します。"
+  ],
+  [
+    "MBR is NOT always best — choose by land cost, reuse target, pre-screening discipline & power budget",
+    "g",
+    "MBRは万能ではありません。地価・再利用目標・微細目スクリーン管理・電力予算から最適選定します"
+  ],
+  [
+    "HAIR BRAIDING FAILURE · 6 mm BAR SCREEN LETS FIBERS DESTROY CASSETTES!",
+    "g",
+    "毛髪絡み異常・6 mmスクリーンでは繊維が膜モジュールを破壊！"
+  ],
+  [
+    "Braids knots around fibers!",
+    "g",
+    "膜繊維へ強固に絡み付き！"
+  ],
+  [
+    "Protects cassette headers",
+    "g",
+    "膜モジュールヘッダーを保護"
+  ],
+  [
+    "SLUDGE CAKE!",
+    "g",
+    "汚泥ケーキ閉塞！"
+  ],
+  [
+    "BIO-FOULING!",
+    "g",
+    "バイオファウリング！"
+  ],
+  [
+    "Healthy range: 10–30 kPa",
+    "g",
+    "正常範囲：10〜30 kPa"
+  ],
+  [
+    "Healthy 10–30 kPa",
+    "g",
+    "正常 10〜30 kPa"
+  ],
+  [
+    "Past critical flux!",
+    "g",
+    "限界フラックス超過！"
+  ],
+  [
+    "CIP required now!",
+    "g",
+    "直ちにCIP洗浄が必要！"
+  ],
+  [
+    "Stable permeability",
+    "g",
+    "透水性能安定"
+  ],
+  [
+    "FOULING LAYER!",
+    "g",
+    "ファウリング層！"
+  ],
+  [
+    "SCOUR AIR FAILURE \\(([\\d.,]+)%\\) → 10,000 mg/L SLUDGE CAKES FIBERS SOLID!",
+    "g",
+    "膜洗浄空気異常（$1%）→ 10,000 mg/L汚泥が膜繊維を固着閉塞！"
+  ],
+  [
+    "SCOUR AIR FAILURE \\(([\\d.,]+)%\\) · 10,000 mg/L SLUDGE CAKES FIBERS SOLID!",
+    "g",
+    "膜洗浄空気異常（$1%）・10,000 mg/L汚泥が膜繊維を固着閉塞！"
+  ],
+  [
+    "CYCLE: 8 MIN SUCTION → 1 MIN RELAX/BACKWASH · ENERGY ([\\d.,]+) kWh/m³ \\(AIR SCOUR = ~50% POWER!\\)",
+    "g",
+    "運転周期：8分吸引→1分停止/逆洗・消費電力 $1 kWh/m³（膜洗浄空気＝約50%）"
+  ],
+  [
+    "Recovery CIP every ([\\d.,]+) days",
+    "g",
+    "$1日ごとに回復CIP洗浄"
+  ],
+  [
+    "⚠ RAPID FOULING: RECOVERY CIP REQUIRED EVERY ([\\d.,]+) DAYS!",
+    "g",
+    "⚠ 急速ファウリング：$1日ごとに回復CIP洗浄が必要！"
+  ],
+  [
+    "Without a strict 1–2 mm fine drum screen, hair and wet-wipe fibers braid solid ropes around hollow-fiber headers — causing dead zones, TMP spikes \\(([\\d.,]+) kPa\\) and snapped fibers!",
+    "g",
+    "厳格な1〜2 mmドラムスクリーンがないと毛髪・繊維が膜ヘッダーへ絡み付き、死水域・TMP急上昇（$1 kPa）・膜糸破断を引き起こします。"
+  ],
+  [
+    "Coarse scouring bubbles constantly shake biofilm off the fibers — lose scour air and high-MLSS sludge packs solidly between cassettes, tripping TMP at ([\\d.,]+) kPa!",
+    "g",
+    "粗大洗浄気泡が常時膜糸を揺動させます。洗浄空気を失うと高MLSS汚泥がモジュール間へ固着しTMPが$1 kPaへ急上昇します。"
+  ],
+  [
+    "Pulling permeate harder than 25 LMH compacts sticky EPS gel straight into 0\\.04 μm pores — spiking TMP to ([\\d.,]+) kPa and slashing CIP intervals from 180 days down to ([\\d.,]+) days!",
+    "g",
+    "25 LMH超の過大吸引は粘着性EPSゲルを0.04 μm細孔へ圧密し、TMPを$1 kPaへ急上昇させCIP間隔を180日から$2日へ短縮させます。"
+  ],
+  [
+    "Submerged hollow fibers run at 10,000 mg/L MLSS to cut footprint by 65% and deliver <0\\.2 NTU reuse water — at the trade-off of ([\\d.,]+) kWh/m³ air-scouring energy!",
+    "g",
+    "浸漬中空糸膜は10,000 mg/L MLSSで敷地65%削減・0.2 NTU未満を達成する一方、膜洗浄に$1 kWh/m³の電力を要します。"
+  ],
+  [
+    "Plan View and Cross-Section A-A synchronized at 60fps directly from declarative tank geometry\\.",
+    "g",
+    "平面図とA-A断面図を槽形状データから60fpsで完全同期描画しています。"
+  ],
+  [
+    "Toggle any barrier OFF to watch which contaminants break through — or adjust RO pressure to see why NEWater uses 3× less energy than seawater desalination!",
+    "g",
+    "各バリアをOFFにして通過する汚染物質を確認し、RO圧力を調整してNEWaterが海水淡水化より3倍省エネな理由を体感しましょう。"
+  ],
+  [
+    "LOGARITHMIC PORE-SIZE SPECTRUM · WHY 1 MEMBRANE IS NEVER ENOUGH",
+    "g",
+    "対数孔径スペクトル・1段膜だけでは不十分な理由"
+  ],
+  [
+    "Without MF/UF pre-filtration, suspended flocs & bacteria clog the spiral RO spacers immediately — slashing water recovery and spiking pump energy!",
+    "g",
+    "MF/UF前ろ過なしでは懸濁フロックや細菌がスパイラルROスペーサーを即座に閉塞し、回収率低下とポンプ電力急増を招きます。"
+  ],
+  [
+    "WARNING: REVERSE OSMOSIS OFF — VIRUSES & SALTS BREAKING THROUGH!",
+    "g",
+    "警告：逆浸透（RO）停止中 — ウイルスと溶解塩類が流出！"
+  ],
+  [
+    "Increase RO pressure to 10–14 bar to overcome osmotic resistance and achieve 75–85% recovery at ~0\\.9 kWh/m³\\.",
+    "g",
+    "RO圧力を10〜14 barへ上げて浸透圧を上回らせ、約0.9 kWh/m³で75〜85%の回収率を達成しましょう。"
+  ],
+  [
+    "Protects RO from fouling — but viruses & salts slip through!",
+    "g",
+    "RO膜の目詰まりを防ぎますが、ウイルスと塩類は通過します。"
+  ],
+  [
+    "Supplies 40%\\+ of Singapore's demand & direct ultra-pure water for wafer fabs!",
+    "g",
+    "シンガポール水需要の40%超および半導体工場向け超純水を供給！"
+  ],
+  [
+    "HIGH OSMOTIC PENALTY",
+    "g",
+    "高い浸透圧エネルギー負荷"
+  ],
+  [
+    "Vital drought backup, but pushing water past 27 bar osmotic pressure costs 3× more kWh\\.",
+    "g",
+    "渇水時の重要水源ですが、27 barの浸透圧を超えるため電力量が3倍かかります。"
+  ],
+  [
+    "LOW RO PRESSURE",
+    "g",
+    "RO圧力不足"
+  ],
+  [
+    "OUTLET · UNSAFE EFFLUENT!",
+    "g",
+    "出口・処理水不適合！"
+  ],
+  [
+    "2\\. RO FOULING!",
+    "g",
+    "2. RO膜目詰まり！"
+  ],
+  [
+    "MF/UF strips solids & bacteria, 12-bar RO rejects 99\\.5% of dissolved salts & viruses \\(TDS ([\\d.,]+) mg/L\\), and 254 nm UV-AOP destroys trace organics — cleaner than tap water!",
+    "g",
+    "MF/UFが固形物・細菌を除去し、12 bar ROが溶解塩類・ウイルスを99.5%阻止（TDS $1 mg/L）、254 nm UV-AOPが微量有機物を分解します。"
+  ],
+  [
+    "ANOXIC vs\\. ANAEROBIC · THE 1-SECOND RULE",
+    "g",
+    "無酸素 vs 嫌気・1秒判別ルール"
+  ],
+  [
+    "GAS / OUTPUT",
+    "g",
+    "発生ガス／出力"
+  ],
+  [
+    "ZERO-POWER PRE-TREATMENT · -3\\.0 m SLOTS",
+    "g",
+    "無動力前処理・-3.0 m水中スリット"
+  ],
+  [
+    "Submerged -3\\.0 m wall slots pull only clarified mid-zone water, locking floating grease on top and heavy sludge below with zero electricity\\.",
+    "g",
+    "-3.0 mの水中壁スリットが中間層の清澄水のみを引き抜き、無電力で上部の浮遊油脂と底部の重汚泥を分離保持します。"
+  ],
+  [
+    "OIL FLOODS AERATION!",
+    "g",
+    "油脂が曝気槽へ流出！"
+  ],
+  [
+    "THE 99% → 80% SLUDGE PARADOX · 20× VOLUME REDUCTION",
+    "g",
+    "含水率99%→80%のパラドックス・容積20分の1削減"
+  ],
+  [
+    "99 m³ WATER \\+ 1 m³ DRY SOLIDS",
+    "g",
+    "水99 m³＋乾燥固形物1 m³"
+  ],
+  [
+    "ZONE 3: SHEAR ROLLERS",
+    "g",
+    "ゾーン3：高圧せん断ローラー"
+  ],
+  [
+    "3\\. WHY POLYMER IS MANDATORY \\+ HAULING SAVINGS",
+    "g",
+    "3. 高分子凝集剤が必須な理由と搬出費削減"
+  ],
+  [
+    "ANNUAL HAULING IMPACT",
+    "g",
+    "年間汚泥搬出コスト影響"
+  ],
+  [
+    "BELT PRESS SWEET SPOT",
+    "g",
+    "ベルトプレス最適運転域"
+  ],
+  [
+    "Why 90% of small-to-medium WWTPs stop at 18–25% DS mechanical dewatering instead of thermal drying",
+    "g",
+    "中小処理場の90%が熱乾燥ではなく18〜25% DSの機械脱水で止める理由"
+  ],
+  [
+    "Without cationic polymer to neutralize negative colloidal charge, fine sludge particles plug filter-cloth pores immediately and send 2,800 mg/L TSS back to Equalization!",
+    "g",
+    "カチオン系高分子で負帯電コロイドを中和しないと微細汚泥がろ布目を即座に目詰まりさせ、SS 2,800 mg/Lのろ液が調整槽へ逆流します。"
+  ],
+  [
+    "Over-dosing polymer coats the belt mesh with slippery gel, squeezing wet sludge sideways off the shear rollers and burning thousands of dollars in chemical cost!",
+    "g",
+    "高分子の過剰注入はろ布へ粘滑ゲル膜を作り、ローラー横から湿汚泥が押し出され多額の薬品費を浪費します。"
+  ],
+  [
+    "2\\. BELT FILTER PRESS — MECHANICAL FAILURE!",
+    "g",
+    "2. ベルトプレス脱水機 — 運転異常！"
+  ],
+  [
+    "2\\. POLYMER FLOC \\+ 3-ZONE BELT FILTER PRESS",
+    "g",
+    "2. 高分子凝集＋3ゾーンベルトプレス脱水機"
+  ],
+  [
+    "TOO HIGH! Slimy film",
+    "g",
+    "過多！粘滑ゲル膜"
+  ],
+  [
+    "NO FREE WATER RELEASE!",
+    "g",
+    "自由水が抜けない！"
+  ],
+  [
+    "Blinded belt sends muddy 2,800 mg/L TSS back into your biological train!",
+    "g",
+    "目詰まりろ布からSS 2,800 mg/Lの濁水が生物処理系へ逆流します！"
+  ],
+  [
+    "Belt blinding / slip!",
+    "g",
+    "ろ布目詰まり／スリップ！"
+  ],
+  [
+    "BELT BLINDING! ZERO POLYMER -> COLLOIDS CLOG MESH \\(([\\d.,]+)% SOUPY SLUDGE!\\)",
+    "g",
+    "ろ布目詰まり！高分子ゼロ → コロイド閉塞（含固率$1%の泥水！）"
+  ],
+  [
+    "BELT BLINDING FAILURE · ZERO POLYMER -> ONLY ([\\d.,]+)% DS SOUP!",
+    "g",
+    "ろ布閉塞異常・高分子ゼロ → 含固率わずか$1% DS！"
+  ],
+  [
+    "POLYMER OVERDOSE \\(([\\d.,]+) kg/t\\) -> SLIMY CAKE SQUEEZE-OUT & WASTED OPEX!",
+    "g",
+    "高分子過剰（$1 kg/t）→ 粘滑ケーキ横漏れ＆薬品費浪費！"
+  ],
+  [
+    "POLYMER OVERDOSE \\(([\\d.,]+) kg/t\\) · SLIMY CAKE EXTRUSION & WASTED OPEX!",
+    "g",
+    "高分子過剰（$1 kg/t）・ケーキ横漏れ＆運転費浪費！"
+  ],
+  [
+    "DEWATERED CAKE \\(([\\d.,]+)% WATER · ([\\d.,]+)% DS\\) = ([\\d.,]+) m³/d \\(([\\d.,]+) (trucks?|dump truck)\\)",
+    "g",
+    "脱水ケーキ（含水率$1%・$2% DS）＝ $3 m³/日（$4台）"
+  ],
+  [
+    "Dry solids stay constant at 1 ton/day — stripping ([\\d.,]+) m³ of water shrinks 20 tanker trucks down to ([\\d.,]+) dump truck\\(s\\) and saves \\$([\\d.,]+)k/year!",
+    "g",
+    "乾燥固形物は1 t/日のまま、$1 m³の水分を分離することでバキューム車20台分をダンプ$2台へ圧縮し年間$$$3kを削減します。"
+  ],
+  [
+    "HYDROSTATIC UPLIFT · ANTI-FLOTATION DESIGN",
+    "g",
+    "静水圧揚圧力・地中槽浮上防止設計"
+  ],
+  [
+    "Drain an unprotected 480-ton underground concrete tank in high groundwater and 1,040 tons of hydrostatic uplift pops it out of the ground like a submarine!",
+    "g",
+    "高地下水位で無対策の480トン地中槽を空にすると、1,040トンの浮力が潜水艦のように槽ごと押し上げます。"
+  ],
+  [
+    "DRY EXCAVATION · PUMPS RUN 24/7",
+    "g",
+    "ドライ掘削・24時間連続排水"
+  ],
+  [
+    "TWO DISTINCT GROUNDWATER FAILURE MODES",
+    "g",
+    "地下水による2つの異なる破壊モード"
+  ],
+  [
+    "FLOOR HYDROSTATIC PRV · CLARIFIERS & CLEAN-WATER BASINS",
+    "g",
+    "底部揚圧力逃がし弁（PRV）・沈殿池および清水槽"
+  ],
+  [
+    "Spring-loaded floor valves flood empty basins to equalize uplift — used mainly in oversized clarifiers or clean-water/stormwater tanks, and usually avoided in raw sewage tanks due to grit fouling and aquifer risk\\.",
+    "g",
+    "バネ式底弁が槽内へ地下水を導入し揚圧力を平衡化します。大型沈殿池や清水槽向きで、生下水槽では砂詰まりと帯水層汚染リスクから通常避けられます。"
+  ],
+  [
+    "Projecting the base slab 1\\.5 m beyond the walls recruits 555 tons of submerged backfill soil above the flange — the go-to permanent solution for small-to-medium tanks\\.",
+    "g",
+    "底版を壁外へ1.5 m張り出すことでフランジ上部の水中埋戻し土555トンを重しとして活用でき、中小型槽の標準的な恒久対策です。"
+  ],
+  [
+    "On large 10,000\\+ m³/day equalization/aeration basins or tight urban lots, deep piles carry full-tank weight in compression — then flip into tension via skin friction when drained empty!",
+    "g",
+    "10,000 m³/日超の大型調整・曝気槽や狭小都市敷地では、満水時に圧縮支持する深層杭が空槽時には周面摩擦による引抜き抵抗へ反転します。"
+  ],
+  [
+    "With ([\\d.,]+) tons of groundwater uplift overpowering ([\\d.,]+) tons of dead weight, the empty tank literally pops out of the soil and shears buried pipes!",
+    "g",
+    "$1トンの地下水浮力が$2トンの自重を上回り、空槽が地盤から浮き上がって埋設配管をせん断破壊します。"
+  ],
+  [
+    "Displaced groundwater",
+    "g",
+    "排除地下水量"
+  ],
+  [
+    "Min required hold-down",
+    "g",
+    "最小必要押さえ荷重"
+  ],
+  [
+    "Passive Floor Valves Equalize Groundwater Head",
+    "g",
+    "受動底弁による地下水位圧の平衡化"
+  ],
+  [
+    "Instead of burning 1 kWh per kg COD in aerobic blowers, UASB anaerobic granules convert high-strength factory sewage into methane biogas with 90% less waste sludge!",
+    "g",
+    "好気ブロワでCOD 1 kg当たり1 kWh消費する代わりに、UASB嫌気グラニュールが高濃度工場排水をメタンバイオガスへ転換し余剰汚泥を90%削減します。"
+  ],
+  [
+    "1\\. HIGH-COD FACTORY SEWAGE → 4-STEP METHANOGENESIS",
+    "g",
+    "1. 高COD工場排水 → 4段階メタン発酵"
+  ],
+  [
+    "ANNUAL ENERGY VALUE",
+    "g",
+    "年間エネルギー回収価値"
+  ],
+  [
+    "CHP power \\+ blower kWh avoided",
+    "g",
+    "CHP発電＋ブロワ削減電力量"
+  ],
+  [
+    "EXCESS SLUDGE YIELD",
+    "g",
+    "余剰汚泥発生量"
+  ],
+  [
+    "Above ~1,500–2,000 mg/L COD, aerobic aeration burns cash while UASB flips wastewater into a power plant!",
+    "g",
+    "COD 約1,500〜2,000 mg/L超では好気曝気が電力を浪費する一方、UASBは排水を発電資源へ変えます。"
+  ],
+  [
+    "2\\. UASB REACTOR — PROCESS FAILURE!",
+    "g",
+    "2. UASB反応槽 — プロセス異常！"
+  ],
+  [
+    "⚠ GRANULES WASHING OUT OVER EFFLUENT WEIR!",
+    "g",
+    "⚠ グラニュール汚泥が越流堰から流出中！"
+  ],
+  [
+    "⚠ VFA Acid Crash! Methanogens stall!",
+    "g",
+    "⚠ VFA酸敗クラッシュ！メタン生成菌が停止！"
+  ],
+  [
+    "Washout / VFA crash!",
+    "g",
+    "流出／VFA酸敗！"
+  ],
+  [
+    "UPFLOW WASHOUT \\(([\\d.,]+) m/h > 1\\.5 m/h\\) → GRANULES ESCAPE EFFLUENT WEIR!",
+    "g",
+    "上昇流ウォッシュアウト（$1 m/h > 1.5 m/h）→ グラニュールが越流堰へ流出！"
+  ],
+  [
+    "Pushing hydraulic upflow past 1\\.5 m/h drags priceless 1–3 mm anaerobic granules straight past the GLS separator and destroys COD removal \\(([\\d.,]+)%\\)\\!",
+    "g",
+    "上昇流速1.5 m/h超は貴重な1〜3 mm嫌気グラニュールを三相分離器（GLS）外へ押し流し、COD除去率を$1%へ低下させます。"
+  ],
+  [
+    "Fast acid-forming bacteria outpace slow methanogens during COD shocks — without alkalinity/pH buffer, pH crashes below 6\\.5 and methane production collapses to ([\\d.,]+)%!",
+    "g",
+    "COD衝撃時に酸生成菌がメタン生成菌を上回り、アルカリ度緩衝がないとpH 6.5未満へ急落してメタン発生が$1%へ崩壊します。"
+  ],
+  [
+    "Anaerobic granules remove ([\\d.,]+)% COD with zero blower air — producing ([\\d.,]+) Nm³/d methane worth \\$([\\d.,]+)k/yr before a compact aerobic polish!",
+    "g",
+    "嫌気グラニュールはブロワ無曝気でCODの$1%を除去し、メタン$2 Nm³/日（年間$$$3k相当）を回収後、小型好気仕上げへ送ります。"
+  ],
+  [
+    "EQ PUMP → ANOXIC",
+    "g",
+    "調整ポンプ → 無酸素槽"
+  ],
+  [
+    "OVERFLOW WEIR",
+    "g",
+    "越流堰"
+  ],
+  [
+    "D10 MEDIA SCREEN",
+    "g",
+    "D10担体スクリーン"
+  ],
+  [
+    "EFFLUENT WEIR D250",
+    "g",
+    "処理水越流堰 D250"
+  ],
+  [
+    "SAND FILTER → CL₂",
+    "g",
+    "砂ろ過 → 塩素消毒"
+  ],
+  [
+    "BLOWER & MCC CONTROL HOUSE",
+    "g",
+    "ブロワ・MCC制御棟"
+  ],
+  [
+    "BLOWER & MCC HOUSE",
+    "g",
+    "ブロワ・MCC棟"
+  ],
+  [
+    "ABOVE-GROUND RC",
+    "g",
+    "地上RC構造"
+  ],
+  [
     "Passive anaerobic pre-treatment cuts incoming BOD & settles heavy grit BEFORE electricity-hungry blowers turn on\\.",
     "g",
     "無動力嫌気前処理により、電力消費の大きいブロワ稼働前に流入BODを低減し重い砂礫を沈降させます。"
@@ -3975,7 +5160,7 @@
     "⚠️ 処理水色度超過 ($1)：凝集沈殿またはAOPによる仕上げ脱色を追加してください。"
   ],
   [
-    "m³\\/d",
+    "m³\\/d(?:ay)?\\b",
     "gi",
     "m³/d"
   ],

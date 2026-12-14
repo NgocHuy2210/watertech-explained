@@ -1,5 +1,1190 @@
 [
   [
+    "Power: ~\\$([\\d.,]+)/mo",
+    "g",
+    "Energía: ~$$$1/mes"
+  ],
+  [
+    "⚠ FILAMENTOUS BULKING · SVI ([\\d.,]+)",
+    "g",
+    "⚠ ESPONJAMIENTO FILAMENTOSO · IVL $1"
+  ],
+  [
+    "SAND FILTER (\\d+)",
+    "g",
+    "FILTRO ARENA $1"
+  ],
+  [
+    "CYCLES TRADE-OFF @ ([\\d.,]+)× · MAKEUP ([\\d.,]+) m³/d · BLOWDOWN ([\\d.,]+) m³/d · FIRST LIMIT: ([^@]+) @ ([\\d.,]+)×",
+    "g",
+    "BALANCE DE CICLOS @ $1× · REPOSICIÓN $2 m³/d · PURGA $3 m³/d · PRIMER LÍMITE: $4 @ $5×"
+  ],
+  [
+    "Current ([\\d.,]+)× COC → Makeup ([\\d.,]+) m³/d · Blowdown ([\\d.,]+) m³/d · First Limit to Bite: ([^@]+) @ ([\\d.,]+)×",
+    "g",
+    "Actual $1× COC → Reposición $2 m³/d · Purga $3 m³/d · Primer límite: $4 @ $5×"
+  ],
+  [
+    "THE UF-ONLY MYTH · TURBIDITY <0\\.2 NTU, YET SiO₂ ([\\d.,]+) & NH₃-N ([\\d.,]+) mg/L!",
+    "g",
+    "EL MITO DE SOLO UF · TURBIEDAD <0,2 NTU, PERO SiO₂ $1 Y NH₃-N $2 mg/L"
+  ],
+  [
+    "LOW-SILICA OPTION · P-TRIM \\+ UF \\+ Na⁺ IX / NF · HARDNESS ([\\d.,]+) · NH₃-N ([\\d.,]+) mg/L",
+    "g",
+    "OPCIÓN BAJA SÍLICE · P-TRIM + UF + IX Na⁺ / NF · DUREZA $1 · NH₃-N $2 mg/L"
+  ],
+  [
+    "Makeup: ([\\d.,]+) mg/L CaCO₃",
+    "g",
+    "Reposición: $1 mg/L CaCO₃"
+  ],
+  [
+    "Makeup ([\\d.,]+) · Safe < 5\\.0",
+    "g",
+    "Reposición $1 · Seguro < 5,0"
+  ],
+  [
+    "Polymer ([\\d.,]+) kg/d",
+    "g",
+    "Polímero $1 kg/d"
+  ],
+  [
+    "POLYMER: ([\\d.,]+) kg/t DS",
+    "g",
+    "POLÍMERO: $1 kg/t MS"
+  ],
+  [
+    "AIR SATURATOR: ([\\d.,]+) BAR",
+    "g",
+    "SATURADOR DE AIRE: $1 BAR"
+  ],
+  [
+    "Effluent: ([\\d.,]+) mg/L FOG",
+    "g",
+    "Efluente: $1 mg/L FOG"
+  ],
+  [
+    "Recycle:? ([\\d.,]+)% CLARIFIED water",
+    "g",
+    "Recirculación $1% agua CLARIFICADA"
+  ],
+  [
+    "\\+([\\d.,]+) blower kWh saved",
+    "g",
+    "+$1 kWh ahorrados en sopladores"
+  ],
+  [
+    "THE 10% OXYGEN TAX · ROOTS BLOWER & VFD LAB",
+    "g",
+    "EL IMPUESTO DEL 10% DE OXÍGENO · SOPLADOR ROOTS Y VFD"
+  ],
+  [
+    "REAL-WORLD ROOTS BLOWER & AERATION DESIGN CHECKLIST",
+    "g",
+    "LISTA DE VERIFICACIÓN REAL DE SOPLADORES ROOTS Y AIREACIÓN"
+  ],
+  [
+    "Small plants trim flow via manual branch/bleed valves — choking the main discharge trips PRV!",
+    "g",
+    "Las plantas pequeñas regulan el caudal con válvulas de purga manuales; estrangular la descarga principal dispara la válvula PRV."
+  ],
+  [
+    "Large 15 mm bubbles dissolve only ([\\d.,]+)% of pumped O₂ while a fixed-speed Roots blower burns full 220 kW — trimming air with a manual bleed valve still burns full power!",
+    "g",
+    "Las burbujas gruesas de 15 mm solo disuelven el $1% del O₂ inyectado mientras el soplador Roots a velocidad fija consume los 220 kW completos; purgar aire con válvula manual sigue gastando toda la potencia."
+  ],
+  [
+    "CHAPTER 1 · OPTIMAL FLOCS",
+    "g",
+    "CAPÍTULO 1 · FLÓCULOS ÓPTIMOS"
+  ],
+  [
+    "🚨 NIGHT-SHIFT OPERATOR RESCUE:",
+    "g",
+    "🚨 RESCATE DE OPERADOR EN TURNO NOCTURNO:"
+  ],
+  [
+    "Healthy emerald flocs digest organic waste and settle cleanly to produce crystal-clear effluent\\.",
+    "g",
+    "Los flóculos sanos digieren la materia orgánica y sedimentan con claridad produciendo un efluente cristalino."
+  ],
+  [
+    "FIELD ENGINEERING REALITY · TYPICAL 1,000 m³/DAY ACTIVATED SLUDGE PLANT",
+    "g",
+    "REALIDAD OPERATIVA · PLANTA TÍPICA DE LODOS ACTIVADOS DE 1.000 m³/DÍA"
+  ],
+  [
+    "Why Operators Never Max Out Aeration: DO vs\\. Blower Power Bill",
+    "g",
+    "Por qué los operadores nunca llevan la aireación al máximo: OD frente a la factura eléctrica"
+  ],
+  [
+    "F/M DANGER ZONE & NUTRIENT RATIO",
+    "g",
+    "ZONA DE RIESGO F/M Y RELACIÓN DE NUTRIENTES"
+  ],
+  [
+    "Sugar-rich food/beverage waste without Nitrogen & Phosphorus starves floc-formers →",
+    "g",
+    "El agua residual azucarada de alimentos y bebidas sin nitrógeno ni fósforo debilita a las bacterias formadoras de flóculos →"
+  ],
+  [
+    "Both spill brown solids over the effluent weir — but using the WRONG fix makes failure worse!",
+    "g",
+    "Ambos arrastran sólidos marrones por el vertedero de salida, pero aplicar la solución EQUIVOCADA empeora la falla."
+  ],
+  [
+    "⚠️ THE #1 FATAL OPERATOR MISTAKE:",
+    "g",
+    "⚠️ EL ERROR OPERATIVO FATAL N.º 1:"
+  ],
+  [
+    "⏹ Stop Challenge",
+    "g",
+    "⏹ Detener desafío"
+  ],
+  [
+    "Phase 4/4: Shock wave passed! Trim blowers back near 2\\.0 mg/L & hold clean discharge to finish your shift!",
+    "g",
+    "Fase 4/4: ¡Pasó la onda de choque! Ajusta los sopladores cerca de 2,0 mg/L y mantén el efluente limpio para terminar tu turno."
+  ],
+  [
+    "FINE-BUBBLE O₂ DIFFUSERS",
+    "g",
+    "DIFUSORES DE BURBUJA FINA DE O₂"
+  ],
+  [
+    "Maintain 1\\.8–2\\.2 mg/L DO for dense aerobic flocs",
+    "g",
+    "Mantener OD entre 1,8 y 2,2 mg/L para flóculos aerobios densos"
+  ],
+  [
+    "SRT > 2\\.5h triggers NO₃⁻ → N₂ gas buoyancy",
+    "g",
+    "Retención > 2,5 h activa NO₃⁻ → gas N₂ que hace flotar el lodo"
+  ],
+  [
+    "Low DO \\(([\\d.,]+) mg/L\\)! Filamentous bacteria outcompete healthy flocs — SVI spikes above 220 mL/g and fluffy sludge spills out the weir\\.",
+    "g",
+    "¡OD bajo ($1 mg/L)! Las bacterias filamentosas desplazan a los flóculos sanos: el IVL supera 220 mL/g y el lodo esponjoso rebosa el vertedero."
+  ],
+  [
+    "High Clarifier SRT \\(([\\d.,]+)h\\)! Bottom layers go anoxic → Denitrification releases N₂ bubbles that lift brown sludge mats to the surface\\.",
+    "g",
+    "¡Alta retención en el sedimentador ($1 h)! El fondo se vuelve anóxico → la desnitrificación libera burbujas de N₂ que levantan mantos de lodo marrón."
+  ],
+  [
+    "Organic Shock Load \\(([\\d.,]+) mg/L BOD\\)! Unreacted amber BOD overwhelms aerobic microbes and escapes into effluent\\.",
+    "g",
+    "¡Carga de choque orgánica ($1 mg/L DBO)! La DBO sin oxidar satura la biomasa aerobia y escapa en el efluente."
+  ],
+  [
+    "\\bTURBID\\b",
+    "g",
+    "TURBIO"
+  ],
+  [
+    "THE 7\\.14 ALKALINITY RULE · NITRIFICATION",
+    "g",
+    "LA REGLA 7,14 DE ALCALINIDAD · NITRIFICACIÓN"
+  ],
+  [
+    "Every 1 mg of ammonia oxidized releases acid that eats 7\\.14 mg of CaCO₃ alkalinity\\. Run out of buffer below 50 mg/L and pH crashes!",
+    "g",
+    "Cada 1 mg de amonio oxidado libera ácido que consume 7,14 mg de alcalinidad como CaCO₃. Al caer el tampón bajo 50 mg/L, el pH se desploma."
+  ],
+  [
+    "🚨 ACID CRASH — NITRIFIERS STALLED!",
+    "g",
+    "🚨 CAÍDA ÁCIDA DE pH — ¡NITRIFICANTES DETENIDAS!"
+  ],
+  [
+    "Evaporation leaves dissolved silica, calcium & phosphate behind — at 5× cycles, clear Class A water crosses the 150 mg/L SiO₂ glass-scale ceiling!",
+    "g",
+    "La evaporación concentra sílice disuelta, calcio y fosfato: a 5× ciclos, el agua clase A supera el límite de incrustación de 150 mg/L de SiO₂."
+  ],
+  [
+    "Sand filters trap suspended dirt — NEVER dissolved silica or hardness!",
+    "g",
+    "Los filtros de arena retienen sólidos suspendidos, ¡NUNCA sílice disuelta ni dureza!"
+  ],
+  [
+    "UF'S REAL JOB: PRE-TREATMENT FOR RO",
+    "g",
+    "EL VERDADERO ROL DE LA UF: PRETRATAMIENTO PARA OI"
+  ],
+  [
+    "Critical Path: Permitted Sewer / Disposal Route FIRST!",
+    "g",
+    "Ruta crítica: ¡asegurar primero el permiso de descarga o disposición del rechazo!"
+  ],
+  [
+    "PHASE 0 REALITY: FIRST FILL & LOOP FLUSH BEFORE RECLAIMED WATER IS ONLINE",
+    "g",
+    "REALIDAD FASE 0: LLENADO INICIAL Y LAVADO DEL CIRCUITO ANTES DEL AGUA REGENERADA"
+  ],
+  [
+    "• Equivalent to ([\\d.,]+) full days of steady makeup compressed into 3–5d",
+    "g",
+    "• Equivalente a $1 días completos de agua de reposición concentrados en 3–5 días"
+  ],
+  [
+    "Each staged building needs ~3\\.5× loop volume \\(([\\d.,]+) m³ flush \\+ ([\\d.,]+) m³ clean fill\\) before steady reclaimed ops \\(([\\d.,]+) m³/d @ ([\\d.,]+)× COC\\) — often before the reclaimed pipe even arrives!",
+    "g",
+    "Cada fase requiere ~3,5× el volumen del circuito ($1 m³ lavado + $2 m³ llenado limpio) antes de operar con agua regenerada ($3 m³/d a $4× COC), a menudo antes de que llegue la tubería regenerada."
+  ],
+  [
+    "Blending ([\\d.,]+)% RO permeate with UF trims silica, hardness, phosphate & ammonia together, pushing safe cycles to ([\\d.,]+)× while cutting blowdown to ([\\d.,]+) m³/d — just permit the ([\\d.,]+)% reject!",
+    "g",
+    "Mezclar $1% de permeado de OI con UF reduce sílice, dureza, fosfato y amonio, elevando los ciclos seguros a $2× y bajando la purga a $3 m³/d (gestionando el permiso del $4% de rechazo)."
+  ],
+  [
+    "Sewer Permit Req!",
+    "g",
+    "¡Requiere permiso!"
+  ],
+  [
+    "⚠ TUBE SCALE/SCC!",
+    "g",
+    "⚠ ¡INCRUSTACIÓN / SCC!"
+  ],
+  [
+    "✓ CLEAN TUBES",
+    "g",
+    "✓ TUBOS LIMPIOS"
+  ],
+  [
+    "CLEAN TUBES · HIGH EFFICIENCY",
+    "g",
+    "TUBOS LIMPIOS · ALTA EFICIENCIA"
+  ],
+  [
+    "Safe < 5\\.0 mg/L",
+    "g",
+    "Seguro < 5,0 mg/L"
+  ],
+  [
+    "80% Recovery \\+ Antiscalant",
+    "g",
+    "80% recuperación + antiincrustante"
+  ],
+  [
+    "0\\.65 kWh/m³ · Low Pressure",
+    "g",
+    "0,65 kWh/m³ · Baja presión"
+  ],
+  [
+    "⚠ 100% LIMIT CEILING",
+    "g",
+    "⚠ LÍMITE MÁXIMO 100%"
+  ],
+  [
+    "\\bm³ clean\\b",
+    "g",
+    "m³ limpia"
+  ],
+  [
+    "Effluent Discharge Standard",
+    "g",
+    "Norma de descarga del efluente"
+  ],
+  [
+    "Toggle Underground Monolith Concrete Check",
+    "g",
+    "Alternar verificación de bloque subterráneo"
+  ],
+  [
+    "Enter flow, COD, NH4\\+ or plant type first\\.",
+    "g",
+    "Ingresa primero caudal, DQO, NH4+ o tipo de planta."
+  ],
+  [
+    "Synthesizing JSON process config\\.\\.\\.",
+    "g",
+    "Sintetizando configuración de proceso JSON..."
+  ],
+  [
+    "0\\.04 µm PVDF Cassette \\+ Permeate Pump",
+    "g",
+    "Módulo PVDF 0,04 µm + bomba de permeado"
+  ],
+  [
+    "ABOVE-DECK BLOWER, PANEL & DEWATERING HOUSE",
+    "g",
+    "SALA SUPERIOR DE SOPLADORES, TABLERO Y DESHIDRATACIÓN"
+  ],
+  [
+    "\\bBOD Load\\b",
+    "g",
+    "Carga de DBO"
+  ],
+  [
+    "Instead of waiting hours for oil and fine solids to sink, DAF flashes 5-bar dissolved air into billions of 40 μm micro-bubbles that lift flocs to the surface in minutes!",
+    "g",
+    "En lugar de esperar horas a que decanten aceites y sólidos finos, el DAF despresuriza aire disuelto a 5 bar en miles de millones de microburbujas de 40 μm que flotan los flóculos en minutos."
+  ],
+  [
+    "1\\. PAC \\+ POLYMER FLOC TUBE & 5-BAR AIR SATURATOR",
+    "g",
+    "1. TUBO FLOCULADOR PAC + POLÍMERO Y SATURADOR DE 5 BAR"
+  ],
+  [
+    "3\\. WHY DAF BEATS GRAVITY SETTLING FOR OIL & ALGAE",
+    "g",
+    "3. POR QUÉ EL DAF SUPERA A LA DECANTACIÓN EN ACEITES Y ALGAS"
+  ],
+  [
+    "EFFLUENT FOG & OIL",
+    "g",
+    "ACEITES Y GRASAS EFLUENTE (FOG)"
+  ],
+  [
+    "Below 3\\.5 bar: sparse coarse bubbles tear flocs · 4\\.5–6\\.0 bar: dense 30–50 μm milky cloud!",
+    "g",
+    "Bajo 3,5 bar: burbujas gruesas rompen flóculos · 4,5–6,0 bar: nube lechosa densa de 30–50 μm."
+  ],
+  [
+    "COARSE BUBBLE ZONE",
+    "g",
+    "ZONA DE BURBUJA GRUESA"
+  ],
+  [
+    "When to specify Gravity Clarifier vs\\. API Oil Separator vs\\. DAF vs\\. SWRO Red-Tide Pre-Treatment",
+    "g",
+    "Cuándo especificar sedimentador por gravedad, separador API, DAF o pretratamiento SWRO para marea roja"
+  ],
+  [
+    "JUNIOR ENGINEER TRAP · PRESSURIZING RAW FEED CREATES PERMANENT EMULSION!",
+    "g",
+    "TRAMPA DE INGENIERO JUNIOR · ¡PRESURIZAR EL AFLUENTE CRUDO CREA EMULSIÓN PERMANENTE!"
+  ],
+  [
+    "Never run raw oily wastewater through the 5-bar recycle pump! High impeller shear turns free oil into tiny droplets and clogs release nozzles — ALWAYS recycle clarified effluent!",
+    "g",
+    "¡Nunca pases agua aceitosa cruda por la bomba de recirculación de 5 bar! El cizallamiento del impulsor emulsiona el aceite y tapa las boquillas: recircula SIEMPRE efluente clarificado."
+  ],
+  [
+    "NO PAC/POLYMER · NEGATIVELY CHARGED OIL DROPLETS REPEL MICRO-BUBBLES!",
+    "g",
+    "SIN PAC/POLÍMERO · ¡LAS GOTAS DE ACEITE CON CARGA NEGATIVA REPELEN LAS MICROBURBUJAS!"
+  ],
+  [
+    "NO PAC/POLYMER → NEGATIVE OIL DROPLETS REFUSE TO ATTACH TO BUBBLES!",
+    "g",
+    "SIN PAC/POLÍMERO → ¡LAS GOTAS NEGATIVAS NO SE ADHIEREN A LAS BURBUJAS!"
+  ],
+  [
+    "Oil stays negatively charged!",
+    "g",
+    "¡El aceite mantiene carga negativa!"
+  ],
+  [
+    "⚠ Pressurizing RAW feed!",
+    "g",
+    "⚠ ¡Presurizando afluente CRUDO!"
+  ],
+  [
+    "2\\. DAF TANK — FLOTATION FAILURE!",
+    "g",
+    "2. TANQUE DAF — ¡FALLA DE FLOTACIÓN!"
+  ],
+  [
+    "2\\. DAF TANK: WHITE-WATER CLOUD & SURFACE SKIMMER",
+    "g",
+    "2. TANQUE DAF: NUBE BLANCA Y DESNATADOR SUPERFICIAL"
+  ],
+  [
+    "⚠ NEVER PRESSURIZE RAW OIL FEED — PUMP SHEAR CREATES PERMANENT EMULSION!",
+    "g",
+    "⚠ ¡NUNCA PRESURIZAR ACEITE CRUDO — LA BOMBA CREA EMULSIÓN PERMANENTE!"
+  ],
+  [
+    "PAC \\+ POLYMER: OFF!",
+    "g",
+    "PAC + POLÍMERO: ¡APAGADO!"
+  ],
+  [
+    "⚠ ERROR: Pumping RAW oil feed!",
+    "g",
+    "⚠ ERROR: ¡Bombeando aceite CRUDO!"
+  ],
+  [
+    "⚠ CRITICAL DESIGN RULE: NEVER PRESSURIZE RAW OILY INFLUENT!",
+    "g",
+    "⚠ REGLA CRÍTICA DE DISEÑO: ¡NUNCA PRESURIZAR AFLUENTE ACEITOSO CRUDO!"
+  ],
+  [
+    "High-pressure pumps shear raw oil into micron emulsions that PAC cannot break & plug release nozzles!",
+    "g",
+    "Las bombas de alta presión rompen el aceite en emulsiones micrónicas que el PAC no rompe y obstruyen las boquillas."
+  ],
+  [
+    "Coarse bubbles tear flocs!",
+    "g",
+    "¡Burbujas gruesas rompen flóculos!"
+  ],
+  [
+    "LOW PRESSURE \\(([\\d.,]+) bar\\) → COARSE ([\\d.,]+) μm BUBBLES SHEAR FLOCS!",
+    "g",
+    "BAJA PRESIÓN ($1 bar) → ¡BURBUJAS GRUESAS DE $2 μm ROMPEN FLÓCULOS!"
+  ],
+  [
+    "([\\d.,]+) μm BUBBLES",
+    "g",
+    "BURBUJAS DE $1 μm"
+  ],
+  [
+    "COARSE BUBBLE FAILURE \\(([\\d.,]+) BAR -> ([\\d.,]+) μm\\) · FLOCS TORN APART!",
+    "g",
+    "FALLA POR BURBUJA GRUESA ($1 BAR → $2 μm) · ¡FLÓCULOS DESGARRADOS!"
+  ],
+  [
+    "Below 4 bar, large millimeter bubbles race upward too fast and shear fragile oil flocs apart instead of attaching gently — FOG removal collapses to ([\\d.,]+)%!",
+    "g",
+    "Por debajo de 4 bar, las burbujas milimétricas ascienden demasiado rápido y rompen los flóculos de aceite: la remoción de FOG cae al $1%."
+  ],
+  [
+    "Without coagulant \\+ polymer to break the emulsion and make flocs hydrophobic, micro-bubbles rise alone while ([\\d.,]+) mg/L of oil slips under the baffle!",
+    "g",
+    "Sin coagulante ni polímero para romper la emulsión e hidrofobizar los flóculos, las microburbujas suben solas mientras $1 mg/L de aceite escapa bajo la mampara."
+  ],
+  [
+    "Flashing ([\\d.,]+)% pressurized clarified recycle \\(A/S = ([\\d.,]+)\\) fills the tank with milky 40 μm bubbles, lifting oil into a thick ([\\d.,]+)% DS float blanket in 15 minutes!",
+    "g",
+    "Al despresurizar $1% de recirculación clarificada (A/S = $2), una nube de burbujas de 40 μm eleva el aceite en una capa flotante de $3% MS en 15 minutos."
+  ],
+  [
+    "At 3 AM low flow, circular pipes spread sewage thin so grit settles\\. Egg-shaped sewers pinch the bottom to keep velocity above 0\\.7 m/s!",
+    "g",
+    "A las 3 AM con caudal mínimo, la tubería circular extiende el flujo y sedimenta arenas; la sección ovoide estrecha la solera manteniendo > 0,7 m/s."
+  ],
+  [
+    "Exam Math Controls",
+    "g",
+    "Controles de cálculo"
+  ],
+  [
+    "See why 1 cubic foot holds 7\\.48 gallons — and why every 2\\.31 feet of water pushes 1 PSI\\.",
+    "g",
+    "Comprende por qué 1 pie cúbico contiene 7,48 galones y por qué cada 2,31 pies de columna de agua generan 1 PSI."
+  ],
+  [
+    "F/M Ratio Is Just The Pounds Formula Twice!",
+    "g",
+    "¡La relación F/M es solo la fórmula de libras aplicada dos veces!"
+  ],
+  [
+    "The Only 2 Hydraulic Numbers You Need: 7\\.48 & 2\\.31",
+    "g",
+    "Los únicos 2 números hidráulicos que necesitas: 7,48 y 2,31"
+  ],
+  [
+    "⚠ WHY FECAL TESTS FAIL EVEN WITH GOOD CHLORINE:",
+    "g",
+    "⚠ POR QUÉ FALLAN LOS COLIFORMES AUN CON BUEN CLORO:"
+  ],
+  [
+    "VOLUME CONVERSION SHORTCUT:",
+    "g",
+    "ATAJO DE CONVERSIÓN DE VOLUMEN:"
+  ],
+  [
+    "Field fix: Drain & clean contact basin sludge — not just cranking bleach!",
+    "g",
+    "Solución en campo: vaciar y limpiar el lodo del tanque de contacto, no solo subir el hipoclorito."
+  ],
+  [
+    "SETTLED SLUDGE EATS ([\\d.,]+)% OF TANK VOLUME!",
+    "g",
+    "¡EL LODO SEDIMENTADO CONSUME EL $1% DEL VOLUMEN DEL TANQUE!"
+  ],
+  [
+    "Sludge cuts effective volume ([\\d.,]+)% → water exits in ([\\d.,]+) min!",
+    "g",
+    "El lodo reduce $1% el volumen útil → ¡el agua sale en solo $2 min!"
+  ],
+  [
+    "AERATED GRIT CHAMBER · 0\\.30 m/s",
+    "g",
+    "DESARENADOR AIREADO · 0,30 m/s"
+  ],
+  [
+    "At 0\\.30 m/s roll velocity, heavy quartz sand sinks into the bottom grit hopper while lighter organic flocs stay suspended\\.",
+    "g",
+    "A 0,30 m/s de velocidad helicoidal, la arena de cuarzo pesada cae a la tolva mientras los flóculos orgánicos ligeros permanecen en suspensión."
+  ],
+  [
+    "TOO SLOW · SEPTIC ORGANIC SETTLING!",
+    "g",
+    "MUY LENTO · ¡SEDIMENTACIÓN ORGÁNICA SÉPTICA!"
+  ],
+  [
+    "TOO FAST · SAND WASHOUT SHREDS PUMPS!",
+    "g",
+    "MUY RÁPIDO · ¡ARRASTRE DE ARENA DAÑA BOMBAS!"
+  ],
+  [
+    "Why Grit Chambers Spin",
+    "g",
+    "Por qué giran los desarenadores"
+  ],
+  [
+    "H₂S SEWER CROWN CORROSION LAB",
+    "g",
+    "LABORATORIO DE CORROSIÓN DE BÓVEDA POR H₂S"
+  ],
+  [
+    "Sewage flows along the bottom, yet concrete sewers collapse from the CEILING down — watch anaerobic H₂S gas turn into pH 1\\.5 sulfuric acid on the crown!",
+    "g",
+    "El agua circula por el fondo, pero el colector colapsa desde la BÓVEDA: observa cómo el gas H₂S anaerobio se convierte en ácido sulfúrico pH 1,5."
+  ],
+  [
+    "HDPE T-LOCK CROWN LINER · 100-YEAR ACID SHIELD",
+    "g",
+    "REVESTIMIENTO HDPE T-LOCK · ESCUDO ÁCIDO 100 AÑOS"
+  ],
+  [
+    "Narrowing the bottom invert keeps dry-weather velocity above 0\\.70 m/s — scouring away anaerobic slime before H₂S gas can even form!",
+    "g",
+    "Estrechar la solera mantiene > 0,70 m/s en tiempo seco, arrastrando la biopelícula anaerobia antes de que se forme H₂S."
+  ],
+  [
+    "Keeping flow velocity above 0\\.70 m/s scours sediment and aerates the stream, preventing septic H₂S crown attack\\.",
+    "g",
+    "Mantener la velocidad por encima de 0,70 m/s arrastra sedimentos y oxigena el flujo, previniendo el ataque de H₂S en la bóveda."
+  ],
+  [
+    "Silt settles on the pipe invert and traps a thick anaerobic slime biofilm right beneath the sewage\\.",
+    "g",
+    "El limo se deposita en la solera y atrapa una gruesa biopelícula anaerobia bajo el agua residual."
+  ],
+  [
+    "Starved of O₂, anaerobic biofilm breathes natural sulfate in wastewater and produces hydrogen sulfide\\.",
+    "g",
+    "Sin O₂, la biopelícula anaerobia respira el sulfato del agua residual y genera sulfuro de hidrógeno (H₂S)."
+  ],
+  [
+    "H₂S Gas Releases Into Humid Pipe Crown",
+    "g",
+    "El gas H₂S se libera hacia la bóveda húmeda"
+  ],
+  [
+    "Turbulence at drop manholes or pump discharges strips H₂S gas upward into the moist air pocket above\\.",
+    "g",
+    "La turbulencia en pozos de caída o descargas de bombeo libera H₂S hacia la cámara de aire húmedo superior."
+  ],
+  [
+    "Aerobic Acidithiobacillus bacteria on the ceiling oxidize H₂S into sulfuric acid — turning concrete into soft gypsum mush!",
+    "g",
+    "Las bacterias aerobias Acidithiobacillus en la bóveda oxidan H₂S en ácido sulfúrico, convirtiendo el hormigón en yeso blando."
+  ],
+  [
+    "Self-cleansing flow strips anaerobic slime & suppresses H₂S at the source",
+    "g",
+    "El flujo autolimpiante elimina la biopelícula anaerobia y suprime el H₂S desde el origen"
+  ],
+  [
+    "Mechanically anchored plastic liner shields concrete crown from pH 1 acid",
+    "g",
+    "Revestimiento plástico anclado mecánicamente que protege la bóveda frente a ácido pH 1"
+  ],
+  [
+    "3\\. Force-Main Calcium Nitrate / Air Injection",
+    "g",
+    "3. Inyección de nitrato de calcio o aire en impulsión"
+  ],
+  [
+    "Supplies anoxic nitrate so bacteria breathe NO₃⁻ instead of sulfate SO₄²⁻",
+    "g",
+    "Aporta nitrato anóxico para que las bacterias respiren NO₃⁻ en lugar de sulfato SO₄²⁻"
+  ],
+  [
+    "Neutral Concrete",
+    "g",
+    "Hormigón neutro"
+  ],
+  [
+    "LOW H₂S · CROWN SAFE",
+    "g",
+    "H₂S BAJO · BÓVEDA SEGURA"
+  ],
+  [
+    "Nitrate stops SRB H₂S gas",
+    "g",
+    "El nitrato frena el H₂S de bacterias SRB"
+  ],
+  [
+    "UPPER CROWN ZONE",
+    "g",
+    "ZONA DE BÓVEDA SUPERIOR"
+  ],
+  [
+    "Slow sewage \\(([\\d.,]+) m/s\\) builds anaerobic slime releasing ([\\d.,]+) ppm H₂S — Thiobacillus bacteria oxidize it into pH ([\\d.,]+) sulfuric acid eating the ceiling!",
+    "g",
+    "El flujo lento ($1 m/s) forma biopelícula anaerobia liberando $2 ppm de H₂S; Thiobacillus lo oxida a ácido sulfúrico pH $3 que corroe la bóveda."
+  ],
+  [
+    "RULE #1: ALWAYS CALCULATE WATER ELEVATIONS BACKWARDS!",
+    "g",
+    "REGLA N.º 1: ¡CALCULAR SIEMPRE LA LÍNEA PIEZOMÉTRICA DE AGUAS ABAJO HACIA ARRIBA!"
+  ],
+  [
+    "30-YEAR LIFECYCLE IMPACT · 10,000 m³/DAY PLANT",
+    "g",
+    "IMPACTO EN 30 AÑOS · PLANTA DE 10.000 m³/DÍA"
+  ],
+  [
+    "Why 15 cm of pipe-invert or weir error on a CAD drawing costs over \\$500,000 across 30 years",
+    "g",
+    "Por qué un error de 15 cm en la rasante o vertedero en un plano CAD cuesta más de 500.000 USD en 30 años"
+  ],
+  [
+    "Missing 15–50 cm of flood margin lets tailwater surge upstream, drowning the Parshall flume & Clarifier V-notch weir and overtopping the \\+0\\.00 m wall!",
+    "g",
+    "Faltar 15–50 cm de resguardo hace retroceder el nivel de descarga, ahogando el canal Parshall, el vertedero del sedimentador y desbordando el muro +0,00 m."
+  ],
+  [
+    "BAD INTERMEDIATE PUMP P2 · SHREDS BIOLOGICAL FLOCS & WASTES \\+\\$540K!",
+    "g",
+    "BOMBA INTERMEDIA P2 ERRÓNEA · ¡DESTROZA FLÓCULOS Y DESPERDICIA +540K USD!"
+  ],
+  [
+    "Aeration / MBBR",
+    "g",
+    "Aireación / MBBR"
+  ],
+  [
+    "D300 transfer pipe \\+ perforated screen headloss",
+    "g",
+    "Pérdida de carga en tubería D300 + tamiz perforado"
+  ],
+  [
+    "Leaves 38 cm safe freeboard below \\+0\\.00 m coping!",
+    "g",
+    "¡Mantiene 38 cm de borde libre seguro bajo la coronación +0,00 m!"
+  ],
+  [
+    "DESIGN ENGINEER STANDARD",
+    "g",
+    "ESTÁNDAR DE INGENIERÍA"
+  ],
+  [
+    "15 CM UNDER-DESIGNED",
+    "g",
+    "15 CM SUBDISEÑADO"
+  ],
+  [
+    "BACKWATER FLOOD",
+    "g",
+    "INUNDACIÓN POR REMANSO"
+  ],
+  [
+    "RE-PUMP BEFORE CLARIFIER",
+    "g",
+    "REBOMBEO ANTES DEL SEDIMENTADOR"
+  ],
+  [
+    "Pump P2 shreds MLSS",
+    "g",
+    "La bomba P2 tritura el MLSS"
+  ],
+  [
+    "⚠ BAD PUMP P2 SHREDS FLOCS BEFORE CLARIFIER!",
+    "g",
+    "⚠ ¡LA BOMBA P2 TRITURA FLÓCULOS ANTES DEL SEDIMENTADOR!"
+  ],
+  [
+    "\\bWet Weather\\b",
+    "g",
+    "Tiempo húmedo"
+  ],
+  [
+    "\\bAvg Dry\\b",
+    "g",
+    "Estiaje promedio"
+  ],
+  [
+    "Submerged 0\\.04 μm PVDF membranes filter 10,000 mg/L sludge straight to crystal-clear <0\\.2 NTU reuse water — cutting plant footprint by 60–70%!",
+    "g",
+    "Las membranas PVDF sumergidas de 0,04 μm filtran lodo de 10.000 mg/L a agua de reúso < 0,2 NTU, reduciendo la huella de la planta en 60–70%."
+  ],
+  [
+    "MBR is NOT always best — choose by land cost, reuse target, pre-screening discipline & power budget",
+    "g",
+    "El MBR no siempre es la mejor opción: decide según costo de terreno, meta de reúso, tamizado fino y presupuesto eléctrico"
+  ],
+  [
+    "HAIR BRAIDING FAILURE · 6 mm BAR SCREEN LETS FIBERS DESTROY CASSETTES!",
+    "g",
+    "FALLA POR TRENZADO DE CABELLO · ¡REJA DE 6 mm DESTRUYE LOS MÓDULOS!"
+  ],
+  [
+    "Braids knots around fibers!",
+    "g",
+    "¡Forma nudos alrededor de las fibras!"
+  ],
+  [
+    "Protects cassette headers",
+    "g",
+    "Protege los cabezales de los módulos"
+  ],
+  [
+    "SLUDGE CAKE!",
+    "g",
+    "¡TORTA DE LODO!"
+  ],
+  [
+    "BIO-FOULING!",
+    "g",
+    "¡BIOENSUCIAMIENTO!"
+  ],
+  [
+    "Healthy range: 10–30 kPa",
+    "g",
+    "Rango sano: 10–30 kPa"
+  ],
+  [
+    "Healthy 10–30 kPa",
+    "g",
+    "Sano 10–30 kPa"
+  ],
+  [
+    "Past critical flux!",
+    "g",
+    "¡Superó el flujo crítico!"
+  ],
+  [
+    "CIP required now!",
+    "g",
+    "¡Requiere CIP inmediato!"
+  ],
+  [
+    "Stable permeability",
+    "g",
+    "Permeabilidad estable"
+  ],
+  [
+    "FOULING LAYER!",
+    "g",
+    "¡CAPA DE ENSUCIAMIENTO!"
+  ],
+  [
+    "SCOUR AIR FAILURE \\(([\\d.,]+)%\\) → 10,000 mg/L SLUDGE CAKES FIBERS SOLID!",
+    "g",
+    "FALLA DE AIRE DE LAVADO ($1%) → ¡LODO DE 10.000 mg/L APELMAZA LAS FIBRAS!"
+  ],
+  [
+    "SCOUR AIR FAILURE \\(([\\d.,]+)%\\) · 10,000 mg/L SLUDGE CAKES FIBERS SOLID!",
+    "g",
+    "FALLA DE AIRE DE LAVADO ($1%) · ¡LODO DE 10.000 mg/L APELMAZA LAS FIBRAS!"
+  ],
+  [
+    "CYCLE: 8 MIN SUCTION → 1 MIN RELAX/BACKWASH · ENERGY ([\\d.,]+) kWh/m³ \\(AIR SCOUR = ~50% POWER!\\)",
+    "g",
+    "CICLO: 8 MIN SUCCIÓN → 1 MIN RELAJACIÓN/RETROLAVADO · ENERGÍA $1 kWh/m³ (AIRE DE LAVADO ≈ 50%)"
+  ],
+  [
+    "Recovery CIP every ([\\d.,]+) days",
+    "g",
+    "CIP de recuperación cada $1 días"
+  ],
+  [
+    "⚠ RAPID FOULING: RECOVERY CIP REQUIRED EVERY ([\\d.,]+) DAYS!",
+    "g",
+    "⚠ ENSUCIAMIENTO RÁPIDO: ¡CIP DE RECUPERACIÓN CADA $1 DÍAS!"
+  ],
+  [
+    "Without a strict 1–2 mm fine drum screen, hair and wet-wipe fibers braid solid ropes around hollow-fiber headers — causing dead zones, TMP spikes \\(([\\d.,]+) kPa\\) and snapped fibers!",
+    "g",
+    "Sin un tamiz rotativo fino de 1–2 mm, cabellos y fibras trenzan cuerdas en los cabezales, generando zonas muertas, picos de TMP ($1 kPa) y rotura de fibras."
+  ],
+  [
+    "Coarse scouring bubbles constantly shake biofilm off the fibers — lose scour air and high-MLSS sludge packs solidly between cassettes, tripping TMP at ([\\d.,]+) kPa!",
+    "g",
+    "Las burbujas gruesas de lavado agitan la biopelícula: sin aire de lavado, el lodo de alto MLSS se compacta entre módulos disparando la TMP a $1 kPa."
+  ],
+  [
+    "Pulling permeate harder than 25 LMH compacts sticky EPS gel straight into 0\\.04 μm pores — spiking TMP to ([\\d.,]+) kPa and slashing CIP intervals from 180 days down to ([\\d.,]+) days!",
+    "g",
+    "Operar por encima de 25 LMH compacta el gel EPS en los poros de 0,04 μm, disparando la TMP a $1 kPa y reduciendo el intervalo de CIP de 180 a $2 días."
+  ],
+  [
+    "Submerged hollow fibers run at 10,000 mg/L MLSS to cut footprint by 65% and deliver <0\\.2 NTU reuse water — at the trade-off of ([\\d.,]+) kWh/m³ air-scouring energy!",
+    "g",
+    "Las fibras huecas sumergidas operan a 10.000 mg/L MLSS reduciendo 65% la huella y entregando < 0,2 NTU, a cambio de $1 kWh/m³ en aire de lavado."
+  ],
+  [
+    "Plan View and Cross-Section A-A synchronized at 60fps directly from declarative tank geometry\\.",
+    "g",
+    "Vista en planta y corte A-A sincronizados a 60 fps directamente desde la geometría declarativa de tanques."
+  ],
+  [
+    "Toggle any barrier OFF to watch which contaminants break through — or adjust RO pressure to see why NEWater uses 3× less energy than seawater desalination!",
+    "g",
+    "Apaga cualquier barrera para ver qué contaminantes atraviesan, o ajusta la presión de OI para ver por qué NEWater usa 3× menos energía que desalar agua de mar."
+  ],
+  [
+    "LOGARITHMIC PORE-SIZE SPECTRUM · WHY 1 MEMBRANE IS NEVER ENOUGH",
+    "g",
+    "ESPECTRO LOGARÍTMICO DE POROS · POR QUÉ 1 MEMBRANA NUNCA BASTA"
+  ],
+  [
+    "Without MF/UF pre-filtration, suspended flocs & bacteria clog the spiral RO spacers immediately — slashing water recovery and spiking pump energy!",
+    "g",
+    "Sin prefiltración MF/UF, los flóculos y bacterias obstruyen los espaciadores de la OI espiral al instante, desplomando la recuperación y disparando la energía."
+  ],
+  [
+    "WARNING: REVERSE OSMOSIS OFF — VIRUSES & SALTS BREAKING THROUGH!",
+    "g",
+    "ADVERTENCIA: OI APAGADA — ¡VIRUS Y SALES ATRAVESANDO!"
+  ],
+  [
+    "Increase RO pressure to 10–14 bar to overcome osmotic resistance and achieve 75–85% recovery at ~0\\.9 kWh/m³\\.",
+    "g",
+    "Aumenta la presión de OI a 10–14 bar para vencer la presión osmótica y lograr 75–85% de recuperación con ~0,9 kWh/m³."
+  ],
+  [
+    "Protects RO from fouling — but viruses & salts slip through!",
+    "g",
+    "Protege la OI del ensuciamiento, ¡pero virus y sales logran pasar!"
+  ],
+  [
+    "Supplies 40%\\+ of Singapore's demand & direct ultra-pure water for wafer fabs!",
+    "g",
+    "¡Abastece más del 40% de Singapur y agua ultrapura directa para fábricas de semiconductores!"
+  ],
+  [
+    "HIGH OSMOTIC PENALTY",
+    "g",
+    "ALTA PENALIZACIÓN OSMÓTICA"
+  ],
+  [
+    "Vital drought backup, but pushing water past 27 bar osmotic pressure costs 3× more kWh\\.",
+    "g",
+    "Respaldo vital ante sequías, pero superar 27 bar de presión osmótica consume 3× más kWh."
+  ],
+  [
+    "LOW RO PRESSURE",
+    "g",
+    "BAJA PRESIÓN DE OI"
+  ],
+  [
+    "OUTLET · UNSAFE EFFLUENT!",
+    "g",
+    "SALIDA · ¡EFLUENTE NO SEGURO!"
+  ],
+  [
+    "2\\. RO FOULING!",
+    "g",
+    "2. ¡ENSUCIAMIENTO OI!"
+  ],
+  [
+    "MF/UF strips solids & bacteria, 12-bar RO rejects 99\\.5% of dissolved salts & viruses \\(TDS ([\\d.,]+) mg/L\\), and 254 nm UV-AOP destroys trace organics — cleaner than tap water!",
+    "g",
+    "MF/UF elimina sólidos y bacterias, la OI de 12 bar rechaza 99,5% de sales y virus (SDT $1 mg/L) y UV-AOP de 254 nm destruye trazas orgánicas."
+  ],
+  [
+    "ANOXIC vs\\. ANAEROBIC · THE 1-SECOND RULE",
+    "g",
+    "ANÓXICO vs. ANAEROBIO · REGLA DE 1 SEGUNDO"
+  ],
+  [
+    "GAS / OUTPUT",
+    "g",
+    "GAS / PRODUCTO"
+  ],
+  [
+    "ZERO-POWER PRE-TREATMENT · -3\\.0 m SLOTS",
+    "g",
+    "PRETRATAMIENTO SIN ENERGÍA · RANURAS A -3,0 m"
+  ],
+  [
+    "Submerged -3\\.0 m wall slots pull only clarified mid-zone water, locking floating grease on top and heavy sludge below with zero electricity\\.",
+    "g",
+    "Las ranuras sumergidas a -3,0 m extraen solo agua clarificada intermedia, reteniendo grasas arriba y lodo pesado abajo sin electricidad."
+  ],
+  [
+    "OIL FLOODS AERATION!",
+    "g",
+    "¡EL ACEITE INUNDA LA AIREACIÓN!"
+  ],
+  [
+    "THE 99% → 80% SLUDGE PARADOX · 20× VOLUME REDUCTION",
+    "g",
+    "LA PARADOJA DEL LODO 99% → 80% · REDUCCIÓN 20×"
+  ],
+  [
+    "99 m³ WATER \\+ 1 m³ DRY SOLIDS",
+    "g",
+    "99 m³ AGUA + 1 m³ SÓLIDOS SECOS"
+  ],
+  [
+    "ZONE 3: SHEAR ROLLERS",
+    "g",
+    "ZONA 3: RODILLOS DE CIZALLAMIENTO"
+  ],
+  [
+    "3\\. WHY POLYMER IS MANDATORY \\+ HAULING SAVINGS",
+    "g",
+    "3. POR QUÉ EL POLÍMERO ES OBLIGATORIO Y AHORRO EN TRANSPORTE"
+  ],
+  [
+    "ANNUAL HAULING IMPACT",
+    "g",
+    "IMPACTO ANUAL EN TRANSPORTE"
+  ],
+  [
+    "BELT PRESS SWEET SPOT",
+    "g",
+    "ZONA ÓPTIMA DEL FILTRO BANDA"
+  ],
+  [
+    "Why 90% of small-to-medium WWTPs stop at 18–25% DS mechanical dewatering instead of thermal drying",
+    "g",
+    "Por qué el 90% de las PTAR medianas se detienen en 18–25% MS mecánico en lugar de secado térmico"
+  ],
+  [
+    "Without cationic polymer to neutralize negative colloidal charge, fine sludge particles plug filter-cloth pores immediately and send 2,800 mg/L TSS back to Equalization!",
+    "g",
+    "Sin polímero catiónico para neutralizar la carga coloidal negativa, los finos tapan la tela filtrante al instante y devuelven 2.800 mg/L de SST a ecualización."
+  ],
+  [
+    "Over-dosing polymer coats the belt mesh with slippery gel, squeezing wet sludge sideways off the shear rollers and burning thousands of dollars in chemical cost!",
+    "g",
+    "Sobredosificar polímero recubre la banda con un gel resbaloso, expulsando lodo húmedo por los bordes de los rodillos y malgastando miles de dólares."
+  ],
+  [
+    "2\\. BELT FILTER PRESS — MECHANICAL FAILURE!",
+    "g",
+    "2. FILTRO BANDA — ¡FALLA MECÁNICA!"
+  ],
+  [
+    "2\\. POLYMER FLOC \\+ 3-ZONE BELT FILTER PRESS",
+    "g",
+    "2. FLOCULACIÓN CON POLÍMERO + FILTRO BANDA DE 3 ZONAS"
+  ],
+  [
+    "TOO HIGH! Slimy film",
+    "g",
+    "¡MUY ALTO! Película viscosa"
+  ],
+  [
+    "NO FREE WATER RELEASE!",
+    "g",
+    "¡SIN LIBERACIÓN DE AGUA LIBRE!"
+  ],
+  [
+    "Blinded belt sends muddy 2,800 mg/L TSS back into your biological train!",
+    "g",
+    "¡La banda cegada devuelve agua turbia de 2.800 mg/L SST al tren biológico!"
+  ],
+  [
+    "Belt blinding / slip!",
+    "g",
+    "¡Cegado / deslizamiento de banda!"
+  ],
+  [
+    "BELT BLINDING! ZERO POLYMER -> COLLOIDS CLOG MESH \\(([\\d.,]+)% SOUPY SLUDGE!\\)",
+    "g",
+    "¡BANDA CEGADA! SIN POLÍMERO → LOS COLOIDES TAPAN LA MALLA (LODO LÍQUIDO $1%)"
+  ],
+  [
+    "BELT BLINDING FAILURE · ZERO POLYMER -> ONLY ([\\d.,]+)% DS SOUP!",
+    "g",
+    "FALLA DE CEGADO · SIN POLÍMERO → ¡SOLO $1% MS LÍQUIDO!"
+  ],
+  [
+    "POLYMER OVERDOSE \\(([\\d.,]+) kg/t\\) -> SLIMY CAKE SQUEEZE-OUT & WASTED OPEX!",
+    "g",
+    "SOBREDOSIS DE POLÍMERO ($1 kg/t) → ¡EXTRUDADO VISCOSO Y OPEX DESPERDICIADO!"
+  ],
+  [
+    "POLYMER OVERDOSE \\(([\\d.,]+) kg/t\\) · SLIMY CAKE EXTRUSION & WASTED OPEX!",
+    "g",
+    "SOBREDOSIS DE POLÍMERO ($1 kg/t) · ¡EXTRUSIÓN VISCOSA Y GASTO EXCESSIVO!"
+  ],
+  [
+    "DEWATERED CAKE \\(([\\d.,]+)% WATER · ([\\d.,]+)% DS\\) = ([\\d.,]+) m³/d \\(([\\d.,]+) (trucks?|dump truck)\\)",
+    "g",
+    "TORTA DESHIDRATADA ($1% AGUA · $2% MS) = $3 m³/d ($4 camiones)"
+  ],
+  [
+    "Dry solids stay constant at 1 ton/day — stripping ([\\d.,]+) m³ of water shrinks 20 tanker trucks down to ([\\d.,]+) dump truck\\(s\\) and saves \\$([\\d.,]+)k/year!",
+    "g",
+    "Los sólidos secos siguen en 1 t/día: retirar $1 m³ de agua reduce 20 camiones cisterna a solo $2 volquete(s) y ahorra $$$3k/año."
+  ],
+  [
+    "HYDROSTATIC UPLIFT · ANTI-FLOTATION DESIGN",
+    "g",
+    "SUBPRESIÓN HIDROSTÁTICA · DISEÑO ANTIFLOTACIÓN"
+  ],
+  [
+    "Drain an unprotected 480-ton underground concrete tank in high groundwater and 1,040 tons of hydrostatic uplift pops it out of the ground like a submarine!",
+    "g",
+    "Vacía un tanque enterrado de 480 toneladas sin protección con nivel freático alto y 1.040 toneladas de subpresión lo elevarán como un submarino."
+  ],
+  [
+    "DRY EXCAVATION · PUMPS RUN 24/7",
+    "g",
+    "EXCAVACIÓN SECA · BOMBAS 24/7"
+  ],
+  [
+    "TWO DISTINCT GROUNDWATER FAILURE MODES",
+    "g",
+    "DOS MODOS DISTINTOS DE FALLA POR AGUA FREÁTICA"
+  ],
+  [
+    "FLOOR HYDROSTATIC PRV · CLARIFIERS & CLEAN-WATER BASINS",
+    "g",
+    "VÁLVULAS DE ALIVIO DE PISO · SEDIMENTADORES Y AGUA LIMPIA"
+  ],
+  [
+    "Spring-loaded floor valves flood empty basins to equalize uplift — used mainly in oversized clarifiers or clean-water/stormwater tanks, and usually avoided in raw sewage tanks due to grit fouling and aquifer risk\\.",
+    "g",
+    "Válvulas de piso con resorte inundan tanques vacíos para equilibrar la subpresión; usadas en grandes sedimentadores o agua limpia, evitadas en agua residual cruda por obstrucción de arena y riesgo al acuífero."
+  ],
+  [
+    "Projecting the base slab 1\\.5 m beyond the walls recruits 555 tons of submerged backfill soil above the flange — the go-to permanent solution for small-to-medium tanks\\.",
+    "g",
+    "Proyectar la losa de fondo 1,5 m más allá de los muros moviliza 555 toneladas de relleno sumergido sobre la pestaña: solución permanente estándar en tanques medianos."
+  ],
+  [
+    "On large 10,000\\+ m³/day equalization/aeration basins or tight urban lots, deep piles carry full-tank weight in compression — then flip into tension via skin friction when drained empty!",
+    "g",
+    "En grandes tanques de ecualización o aireación (>10.000 m³/día) o terrenos urbanos estrechos, los pilotes trabajan a compresión llenos y a tracción por fricción al vaciarse."
+  ],
+  [
+    "With ([\\d.,]+) tons of groundwater uplift overpowering ([\\d.,]+) tons of dead weight, the empty tank literally pops out of the soil and shears buried pipes!",
+    "g",
+    "Con $1 toneladas de subpresión superando las $2 toneladas de peso propio, el tanque vacío se eleva del suelo y cizalla las tuberías enterradas."
+  ],
+  [
+    "Displaced groundwater",
+    "g",
+    "Agua freática desplazada"
+  ],
+  [
+    "Min required hold-down",
+    "g",
+    "Peso mínimo requerido"
+  ],
+  [
+    "Passive Floor Valves Equalize Groundwater Head",
+    "g",
+    "Válvulas de piso pasivas equilibran la carga freática"
+  ],
+  [
+    "Instead of burning 1 kWh per kg COD in aerobic blowers, UASB anaerobic granules convert high-strength factory sewage into methane biogas with 90% less waste sludge!",
+    "g",
+    "En lugar de gastar 1 kWh por kg de DQO en sopladores aerobios, los gránulos anaerobios UASB convierten agua industrial concentrada en biogás metano con 90% menos lodo."
+  ],
+  [
+    "1\\. HIGH-COD FACTORY SEWAGE → 4-STEP METHANOGENESIS",
+    "g",
+    "1. AGUA INDUSTRIAL ALTA DQO → METANOGÉNESIS EN 4 PASOS"
+  ],
+  [
+    "ANNUAL ENERGY VALUE",
+    "g",
+    "VALOR ENERGÉTICO ANUAL"
+  ],
+  [
+    "CHP power \\+ blower kWh avoided",
+    "g",
+    "Energía CHP + kWh de soplador ahorrados"
+  ],
+  [
+    "EXCESS SLUDGE YIELD",
+    "g",
+    "PRODUCCIÓN DE LODO EN EXCESO"
+  ],
+  [
+    "Above ~1,500–2,000 mg/L COD, aerobic aeration burns cash while UASB flips wastewater into a power plant!",
+    "g",
+    "Por encima de ~1.500–2.000 mg/L de DQO, la aireación aerobia quema dinero mientras el UASB convierte el agua residual en una central energética."
+  ],
+  [
+    "2\\. UASB REACTOR — PROCESS FAILURE!",
+    "g",
+    "2. REACTOR UASB — ¡FALLA DE PROCESO!"
+  ],
+  [
+    "⚠ GRANULES WASHING OUT OVER EFFLUENT WEIR!",
+    "g",
+    "⚠ ¡ARRASTRE DE GRÁNULOS POR EL VERTEDERO DE SALIDA!"
+  ],
+  [
+    "⚠ VFA Acid Crash! Methanogens stall!",
+    "g",
+    "⚠ ¡Colapso ácido por AGV! ¡Metanógenos detenidos!"
+  ],
+  [
+    "Washout / VFA crash!",
+    "g",
+    "¡Arrastre / colapso por AGV!"
+  ],
+  [
+    "UPFLOW WASHOUT \\(([\\d.,]+) m/h > 1\\.5 m/h\\) → GRANULES ESCAPE EFFLUENT WEIR!",
+    "g",
+    "ARRASTRE ASCENDENTE ($1 m/h > 1,5 m/h) → ¡LOS GRÁNULOS ESCAPAN POR EL VERTEDERO!"
+  ],
+  [
+    "Pushing hydraulic upflow past 1\\.5 m/h drags priceless 1–3 mm anaerobic granules straight past the GLS separator and destroys COD removal \\(([\\d.,]+)%\\)\\!",
+    "g",
+    "Superar 1,5 m/h de velocidad ascendente arrastra los valiosos gránulos de 1–3 mm más allá del separador GLS y desploma la remoción de DQO ($1%)."
+  ],
+  [
+    "Fast acid-forming bacteria outpace slow methanogens during COD shocks — without alkalinity/pH buffer, pH crashes below 6\\.5 and methane production collapses to ([\\d.,]+)%!",
+    "g",
+    "Durante choques de DQO, las bacterias acidogénicas superan a los metanógenos: sin tampón de alcalinidad, el pH cae bajo 6,5 y el metano se desploma al $1%."
+  ],
+  [
+    "Anaerobic granules remove ([\\d.,]+)% COD with zero blower air — producing ([\\d.,]+) Nm³/d methane worth \\$([\\d.,]+)k/yr before a compact aerobic polish!",
+    "g",
+    "Los gránulos anaerobios eliminan $1% de DQO sin aire de soplador, produciendo $2 Nm³/d de metano por valor de $$$3k/año antes del pulido aerobio."
+  ],
+  [
+    "EQ PUMP → ANOXIC",
+    "g",
+    "BOMBA EQ → ANÓXICO"
+  ],
+  [
+    "OVERFLOW WEIR",
+    "g",
+    "VERTEDERO DE REBOSE"
+  ],
+  [
+    "D10 MEDIA SCREEN",
+    "g",
+    "TAMIZ DE RELLENO D10"
+  ],
+  [
+    "EFFLUENT WEIR D250",
+    "g",
+    "VERTEDERO EFLUENTE D250"
+  ],
+  [
+    "SAND FILTER → CL₂",
+    "g",
+    "FILTRO ARENA → CL₂"
+  ],
+  [
+    "BLOWER & MCC CONTROL HOUSE",
+    "g",
+    "SALA DE SOPLADORES Y TABLERO MCC"
+  ],
+  [
+    "BLOWER & MCC HOUSE",
+    "g",
+    "SALA SOPLADORES Y MCC"
+  ],
+  [
+    "ABOVE-GROUND RC",
+    "g",
+    "HORMIGÓN ARMADO SUPERFICIAL"
+  ],
+  [
     "Passive anaerobic pre-treatment cuts incoming BOD & settles heavy grit BEFORE electricity-hungry blowers turn on\\.",
     "g",
     "El pretratamiento anaerobio pasivo reduce la DBO afluente y sedimenta arenas pesadas ANTES de encender los sopladores."
@@ -3975,7 +5160,7 @@
     "⚠️ Color efluente elevado ($1): agregar pulido por coag./floc. o AOP"
   ],
   [
-    "m³\\/d",
+    "m³\\/d(?:ay)?\\b",
     "gi",
     "m³/d"
   ],

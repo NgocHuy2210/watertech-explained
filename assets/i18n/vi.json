@@ -1,5 +1,1190 @@
 [
   [
+    "Power: ~\\$([\\d.,]+)/mo",
+    "g",
+    "Tiền điện: ~$$$1/tháng"
+  ],
+  [
+    "⚠ FILAMENTOUS BULKING · SVI ([\\d.,]+)",
+    "g",
+    "⚠ TRƯƠNG NỞ BÙN DẠNG SỢI · SVI $1"
+  ],
+  [
+    "SAND FILTER (\\d+)",
+    "g",
+    "BỒN LỌC CÁT $1"
+  ],
+  [
+    "CYCLES TRADE-OFF @ ([\\d.,]+)× · MAKEUP ([\\d.,]+) m³/d · BLOWDOWN ([\\d.,]+) m³/d · FIRST LIMIT: ([^@]+) @ ([\\d.,]+)×",
+    "g",
+    "ĐÁNH ĐỔI CHU KỲ @ $1× · CẤP BÙ $2 m³/ngày · XẢ ĐÁY $3 m³/ngày · NGƯỠNG CHẠM TRƯỚC: $4 @ $5×"
+  ],
+  [
+    "Current ([\\d.,]+)× COC → Makeup ([\\d.,]+) m³/d · Blowdown ([\\d.,]+) m³/d · First Limit to Bite: ([^@]+) @ ([\\d.,]+)×",
+    "g",
+    "Hiện tại $1× COC → Cấp bù $2 m³/ngày · Xả đáy $3 m³/ngày · Ngưỡng chạm đầu tiên: $4 @ $5×"
+  ],
+  [
+    "THE UF-ONLY MYTH · TURBIDITY <0\\.2 NTU, YET SiO₂ ([\\d.,]+) & NH₃-N ([\\d.,]+) mg/L!",
+    "g",
+    "NGỘ NHẬN CHỈ LỌC UF · ĐỘ ĐỤC < 0,2 NTU NHƯNG SiO₂ $1 & NH₃-N $2 mg/L!"
+  ],
+  [
+    "LOW-SILICA OPTION · P-TRIM \\+ UF \\+ Na⁺ IX / NF · HARDNESS ([\\d.,]+) · NH₃-N ([\\d.,]+) mg/L",
+    "g",
+    "PHƯƠNG ÁN SILIC THẤP · KHỬ P + UF + TRAO ĐỔI Na⁺ / NF · ĐỘ CỨNG $1 · NH₃-N $2 mg/L"
+  ],
+  [
+    "Makeup: ([\\d.,]+) mg/L CaCO₃",
+    "g",
+    "Nước cấp bù: $1 mg/L CaCO₃"
+  ],
+  [
+    "Makeup ([\\d.,]+) · Safe < 5\\.0",
+    "g",
+    "Cấp bù $1 · An toàn < 5,0"
+  ],
+  [
+    "Polymer ([\\d.,]+) kg/d",
+    "g",
+    "Polymer $1 kg/ngày"
+  ],
+  [
+    "POLYMER: ([\\d.,]+) kg/t DS",
+    "g",
+    "POLYMER: $1 kg/tấn bùn khô"
+  ],
+  [
+    "AIR SATURATOR: ([\\d.,]+) BAR",
+    "g",
+    "BÌNH BÃO HÒA KHÍ: $1 BAR"
+  ],
+  [
+    "Effluent: ([\\d.,]+) mg/L FOG",
+    "g",
+    "Đầu ra: $1 mg/L dầu mỡ (FOG)"
+  ],
+  [
+    "Recycle:? ([\\d.,]+)% CLARIFIED water",
+    "g",
+    "Tuần hoàn $1% nước ĐÃ LÀM TRONG"
+  ],
+  [
+    "\\+([\\d.,]+) blower kWh saved",
+    "g",
+    "+$1 kWh điện máy thổi khí tiết kiệm"
+  ],
+  [
+    "THE 10% OXYGEN TAX · ROOTS BLOWER & VFD LAB",
+    "g",
+    "THUẾ OXY 10% · MÔ PHỎNG MÁY THỔI KHÍ ROOTS & BIẾN TẦN VFD"
+  ],
+  [
+    "REAL-WORLD ROOTS BLOWER & AERATION DESIGN CHECKLIST",
+    "g",
+    "DANH MỤC KIỂM TRA THIẾT KẾ MÁY THỔI KHÍ ROOTS & SỤC KHÍ THỰC TẾ"
+  ],
+  [
+    "Small plants trim flow via manual branch/bleed valves — choking the main discharge trips PRV!",
+    "g",
+    "Trạm nhỏ thường xả bớt gió qua van nhánh thủ công — siết van đẩy chính sẽ làm bật van xả áp PRV!"
+  ],
+  [
+    "Large 15 mm bubbles dissolve only ([\\d.,]+)% of pumped O₂ while a fixed-speed Roots blower burns full 220 kW — trimming air with a manual bleed valve still burns full power!",
+    "g",
+    "Bọt khí thô 15 mm chỉ hòa tan được $1% lượng O₂ cấp vào trong khi máy thổi khí Roots tốc độ cố định vẫn đốt trọn 220 kW — xả bớt gió bằng van tay vẫn tốn đủ 100% điện!"
+  ],
+  [
+    "CHAPTER 1 · OPTIMAL FLOCS",
+    "g",
+    "CHƯƠNG 1 · BÔNG BÙN TỐI ƯU"
+  ],
+  [
+    "🚨 NIGHT-SHIFT OPERATOR RESCUE:",
+    "g",
+    "🚨 GIẢI CỨU CA TRỰC ĐÊM:"
+  ],
+  [
+    "Healthy emerald flocs digest organic waste and settle cleanly to produce crystal-clear effluent\\.",
+    "g",
+    "Các bông bùn khỏe phân hủy chất hữu cơ hiệu quả và lắng gọn, tạo nước sau lắng trong vắt."
+  ],
+  [
+    "FIELD ENGINEERING REALITY · TYPICAL 1,000 m³/DAY ACTIVATED SLUDGE PLANT",
+    "g",
+    "THỰC TẾ VẬN HÀNH · TRẠM BÙN HOẠT TÍNH ĐIỂN HÌNH 1.000 m³/NGÀY"
+  ],
+  [
+    "Why Operators Never Max Out Aeration: DO vs\\. Blower Power Bill",
+    "g",
+    "Vì sao kỹ sư vận hành không bao giờ mở sục khí tối đa: DO so với tiền điện máy thổi khí"
+  ],
+  [
+    "F/M DANGER ZONE & NUTRIENT RATIO",
+    "g",
+    "VÙNG NGUY HIỂM TỶ LỆ F/M & DINH DƯỠNG"
+  ],
+  [
+    "Sugar-rich food/beverage waste without Nitrogen & Phosphorus starves floc-formers →",
+    "g",
+    "Nước thải thực phẩm/đồ uống giàu đường nhưng thiếu Nitơ và Photpho làm vi khuẩn tạo bông suy kiệt →"
+  ],
+  [
+    "Both spill brown solids over the effluent weir — but using the WRONG fix makes failure worse!",
+    "g",
+    "Cả hai đều làm trôi cặn nâu qua máng tràn đầu ra — nhưng xử lý SAI nguyên nhân sẽ làm sự cố trầm trọng hơn!"
+  ],
+  [
+    "⚠️ THE #1 FATAL OPERATOR MISTAKE:",
+    "g",
+    "⚠️ SAI LẦM VẬN HÀNH CHÍ MẠNG SỐ 1:"
+  ],
+  [
+    "⏹ Stop Challenge",
+    "g",
+    "⏹ Dừng thử thách"
+  ],
+  [
+    "Phase 4/4: Shock wave passed! Trim blowers back near 2\\.0 mg/L & hold clean discharge to finish your shift!",
+    "g",
+    "Giai đoạn 4/4: Đợt sốc tải đã qua! Hạ máy thổi khí về quanh 2,0 mg/L và giữ nước ra trong để hoàn thành ca trực!"
+  ],
+  [
+    "FINE-BUBBLE O₂ DIFFUSERS",
+    "g",
+    "ĐĨA PHÂN PHỐI KHÍ MỊN O₂"
+  ],
+  [
+    "Maintain 1\\.8–2\\.2 mg/L DO for dense aerobic flocs",
+    "g",
+    "Duy trì DO 1,8–2,2 mg/L để bông bùn hiếu khí chắc và lắng tốt"
+  ],
+  [
+    "SRT > 2\\.5h triggers NO₃⁻ → N₂ gas buoyancy",
+    "g",
+    "Lưu bùn lắng > 2,5 giờ gây khử NO₃⁻ → sinh khí N₂ làm nổi bùn"
+  ],
+  [
+    "Low DO \\(([\\d.,]+) mg/L\\)! Filamentous bacteria outcompete healthy flocs — SVI spikes above 220 mL/g and fluffy sludge spills out the weir\\.",
+    "g",
+    "DO thấp ($1 mg/L)! Vi khuẩn dạng sợi lấn át bông bùn khỏe — SVI vọt trên 220 mL/g khiến bùn xốp trôi tràn qua máng lắng."
+  ],
+  [
+    "High Clarifier SRT \\(([\\d.,]+)h\\)! Bottom layers go anoxic → Denitrification releases N₂ bubbles that lift brown sludge mats to the surface\\.",
+    "g",
+    "Thời gian lưu bùn bể lắng cao ($1 giờ)! Lớp đáy chuyển thiếu khí → khử nitrat sinh bọt khí N₂ kéo từng mảng bùn nâu nổi lên mặt bể."
+  ],
+  [
+    "Organic Shock Load \\(([\\d.,]+) mg/L BOD\\)! Unreacted amber BOD overwhelms aerobic microbes and escapes into effluent\\.",
+    "g",
+    "Sốc tải hữu cơ ($1 mg/L BOD)! Lượng BOD chưa kịp phân hủy làm quá tải vi sinh hiếu khí và thoát ra nước đầu ra."
+  ],
+  [
+    "\\bTURBID\\b",
+    "g",
+    "ĐỤC"
+  ],
+  [
+    "THE 7\\.14 ALKALINITY RULE · NITRIFICATION",
+    "g",
+    "QUY TẮC 7,14 ĐỘ KIỀM · QUÁ TRÌNH NITRAT HÓA"
+  ],
+  [
+    "Every 1 mg of ammonia oxidized releases acid that eats 7\\.14 mg of CaCO₃ alkalinity\\. Run out of buffer below 50 mg/L and pH crashes!",
+    "g",
+    "Mỗi 1 mg amoni bị oxy hóa sẽ giải phóng axit tiêu hao 7,14 mg độ kiềm CaCO₃. Khi đệm kiềm tụt dưới 50 mg/L, pH sẽ sụp đổ đột ngột!"
+  ],
+  [
+    "🚨 ACID CRASH — NITRIFIERS STALLED!",
+    "g",
+    "🚨 SỤP ĐỔ pH AXIT — VI KHUẨN NITRAT HÓA NGỪNG HOẠT ĐỘNG!"
+  ],
+  [
+    "Evaporation leaves dissolved silica, calcium & phosphate behind — at 5× cycles, clear Class A water crosses the 150 mg/L SiO₂ glass-scale ceiling!",
+    "g",
+    "Bay hơi giữ lại silic hòa tan, canxi và photphat — ở chu kỳ cô đặc 5×, nước loại A trong vắt vẫn vượt trần đóng cáu thủy tinh 150 mg/L SiO₂!"
+  ],
+  [
+    "Sand filters trap suspended dirt — NEVER dissolved silica or hardness!",
+    "g",
+    "Lọc cát chỉ giữ cặn lơ lửng — KHÔNG BAO GIỜ khử được silic hòa tan hay độ cứng!"
+  ],
+  [
+    "UF'S REAL JOB: PRE-TREATMENT FOR RO",
+    "g",
+    "VAI TRÒ THỰC SỰ CỦA UF: TIỀN XỬ LÝ BẢO VỆ MÀNG RO"
+  ],
+  [
+    "Critical Path: Permitted Sewer / Disposal Route FIRST!",
+    "g",
+    "Đường găng pháp lý: Chốt giấy phép xả thải / tiếp nhận dòng thải đậm đặc TRƯỚC TIÊN!"
+  ],
+  [
+    "PHASE 0 REALITY: FIRST FILL & LOOP FLUSH BEFORE RECLAIMED WATER IS ONLINE",
+    "g",
+    "THỰC TẾ PHA 0: CẤP ĐẦY LẦN ĐẦU & XÚC XẢ VÒNG TUẦN HOÀN TRƯỚC KHI CÓ NƯỚC TÁI SỬ DỤNG"
+  ],
+  [
+    "• Equivalent to ([\\d.,]+) full days of steady makeup compressed into 3–5d",
+    "g",
+    "• Tương đương $1 ngày nước cấp bù ổn định bị dồn vào chỉ 3–5 ngày"
+  ],
+  [
+    "Each staged building needs ~3\\.5× loop volume \\(([\\d.,]+) m³ flush \\+ ([\\d.,]+) m³ clean fill\\) before steady reclaimed ops \\(([\\d.,]+) m³/d @ ([\\d.,]+)× COC\\) — often before the reclaimed pipe even arrives!",
+    "g",
+    "Mỗi tòa nhà giai đoạn đầu cần ~3,5× thể tích vòng ống ($1 m³ xúc xả + $2 m³ nạp sạch) trước khi chạy nước tái sử dụng ổn định ($3 m³/ngày @ $4× COC) — thường trước cả khi tuyến ống nước tái sử dụng đấu nối xong!"
+  ],
+  [
+    "Blending ([\\d.,]+)% RO permeate with UF trims silica, hardness, phosphate & ammonia together, pushing safe cycles to ([\\d.,]+)× while cutting blowdown to ([\\d.,]+) m³/d — just permit the ([\\d.,]+)% reject!",
+    "g",
+    "Pha trộn $1% nước thấm RO với UF giúp hạ đồng thời silic, độ cứng, photphat và amoni, nâng chu kỳ an toàn lên $2× và giảm xả đáy xuống $3 m³/ngày — chỉ cần xin phép xả dòng đậm đặc $4%!"
+  ],
+  [
+    "Sewer Permit Req!",
+    "g",
+    "Cần phép xả cống!"
+  ],
+  [
+    "⚠ TUBE SCALE/SCC!",
+    "g",
+    "⚠ CÁU CẶN / ĂN MÒN ỐNG!"
+  ],
+  [
+    "✓ CLEAN TUBES",
+    "g",
+    "✓ ỐNG TRAO ĐỔI NHIỆT SẠCH"
+  ],
+  [
+    "CLEAN TUBES · HIGH EFFICIENCY",
+    "g",
+    "ỐNG SẠCH · HIỆU SUẤT TRAO ĐỔI NHIỆT CAO"
+  ],
+  [
+    "Safe < 5\\.0 mg/L",
+    "g",
+    "An toàn < 5,0 mg/L"
+  ],
+  [
+    "80% Recovery \\+ Antiscalant",
+    "g",
+    "Thu hồi 80% + Hóa chất chống cáu cặn"
+  ],
+  [
+    "0\\.65 kWh/m³ · Low Pressure",
+    "g",
+    "0,65 kWh/m³ · Áp suất thấp"
+  ],
+  [
+    "⚠ 100% LIMIT CEILING",
+    "g",
+    "⚠ CHẠM TRẦN GIỚI HẠN 100%"
+  ],
+  [
+    "\\bm³ clean\\b",
+    "g",
+    "m³ nước sạch"
+  ],
+  [
+    "Effluent Discharge Standard",
+    "g",
+    "Quy chuẩn nước thải đầu ra"
+  ],
+  [
+    "Toggle Underground Monolith Concrete Check",
+    "g",
+    "Bật/tắt kiểm tra khối bê tông hợp khối ngầm"
+  ],
+  [
+    "Enter flow, COD, NH4\\+ or plant type first\\.",
+    "g",
+    "Vui lòng nhập lưu lượng, COD, NH4+ hoặc loại trạm trước."
+  ],
+  [
+    "Synthesizing JSON process config\\.\\.\\.",
+    "g",
+    "Đang tổng hợp cấu hình sơ đồ công nghệ JSON..."
+  ],
+  [
+    "0\\.04 µm PVDF Cassette \\+ Permeate Pump",
+    "g",
+    "Module màng PVDF 0,04 µm + Bơm hút nước lọc"
+  ],
+  [
+    "ABOVE-DECK BLOWER, PANEL & DEWATERING HOUSE",
+    "g",
+    "NHÀ MÁY THỔI KHÍ, TỦ ĐIỆN & ÉP BÙN TRÊN SÀN NẮP"
+  ],
+  [
+    "\\bBOD Load\\b",
+    "g",
+    "Tải lượng BOD"
+  ],
+  [
+    "Instead of waiting hours for oil and fine solids to sink, DAF flashes 5-bar dissolved air into billions of 40 μm micro-bubbles that lift flocs to the surface in minutes!",
+    "g",
+    "Thay vì chờ hàng giờ cho dầu mỡ và cặn mịn lắng xuống, DAF giải áp khí hòa tan 5 bar thành hàng tỷ bọt khí siêu mịn 40 μm kéo bông cặn nổi lên mặt chỉ trong vài phút!"
+  ],
+  [
+    "1\\. PAC \\+ POLYMER FLOC TUBE & 5-BAR AIR SATURATOR",
+    "g",
+    "1. ỐNG TẠO BÔNG PAC + POLYMER & BÌNH BÃO HÒA KHÍ 5 BAR"
+  ],
+  [
+    "3\\. WHY DAF BEATS GRAVITY SETTLING FOR OIL & ALGAE",
+    "g",
+    "3. VÌ SAO TUYỂN NỔI DAF VƯỢT TRỘI LẮNG TRỌNG LỰC VỚI DẦU MỠ & TẢO"
+  ],
+  [
+    "EFFLUENT FOG & OIL",
+    "g",
+    "DẦU MỠ ĐẦU RA (FOG)"
+  ],
+  [
+    "Below 3\\.5 bar: sparse coarse bubbles tear flocs · 4\\.5–6\\.0 bar: dense 30–50 μm milky cloud!",
+    "g",
+    "Dưới 3,5 bar: bọt thô thưa làm vỡ bông cặn · 4,5–6,0 bar: mây bọt sữa siêu mịn 30–50 μm dày đặc!"
+  ],
+  [
+    "COARSE BUBBLE ZONE",
+    "g",
+    "VÙNG BỌT KHÍ THÔ"
+  ],
+  [
+    "When to specify Gravity Clarifier vs\\. API Oil Separator vs\\. DAF vs\\. SWRO Red-Tide Pre-Treatment",
+    "g",
+    "Khi nào chọn Bể lắng trọng lực, Bể tách dầu API, Tuyển nổi DAF hay Tiền xử lý tảo đỏ SWRO"
+  ],
+  [
+    "JUNIOR ENGINEER TRAP · PRESSURIZING RAW FEED CREATES PERMANENT EMULSION!",
+    "g",
+    "BẪY KỸ SƯ TRẺ · BƠM TĂNG ÁP NƯỚC THẢI THÔ TẠO NHŨ TƯƠNG VĨNH VIỄN!"
+  ],
+  [
+    "Never run raw oily wastewater through the 5-bar recycle pump! High impeller shear turns free oil into tiny droplets and clogs release nozzles — ALWAYS recycle clarified effluent!",
+    "g",
+    "Tuyệt đối không cho nước thải nhiễm dầu thô qua bơm tuần hoàn 5 bar! Lực cắt cánh bơm đánh tan dầu thành hạt nhũ tương siêu nhỏ và gây nghẹt vòi giải áp — LUÔN tuần hoàn nước đã làm trong!"
+  ],
+  [
+    "NO PAC/POLYMER · NEGATIVELY CHARGED OIL DROPLETS REPEL MICRO-BUBBLES!",
+    "g",
+    "KHÔNG CHÂM PAC/POLYMER · HẠT DẦU MANG ĐIỆN TÍCH ÂM ĐẨY BỌT KHÍ SIÊU MỊN!"
+  ],
+  [
+    "NO PAC/POLYMER → NEGATIVE OIL DROPLETS REFUSE TO ATTACH TO BUBBLES!",
+    "g",
+    "KHÔNG CHÂM PAC/POLYMER → HẠT DẦU TÍCH ĐIỆN ÂM KHÔNG BÁM VÀO BỌT KHÍ!"
+  ],
+  [
+    "Oil stays negatively charged!",
+    "g",
+    "Dầu vẫn giữ điện tích âm!"
+  ],
+  [
+    "⚠ Pressurizing RAW feed!",
+    "g",
+    "⚠ Đang tăng áp nước thải THÔ!"
+  ],
+  [
+    "2\\. DAF TANK — FLOTATION FAILURE!",
+    "g",
+    "2. BỂ DAF — SỰ CỐ TUYỂN NỔI!"
+  ],
+  [
+    "2\\. DAF TANK: WHITE-WATER CLOUD & SURFACE SKIMMER",
+    "g",
+    "2. BỂ DAF: ĐÁM MÂY BỌT SỮA & GẠT VÁNG BỀ MẶT"
+  ],
+  [
+    "⚠ NEVER PRESSURIZE RAW OIL FEED — PUMP SHEAR CREATES PERMANENT EMULSION!",
+    "g",
+    "⚠ KHÔNG BAO GIỜ TĂNG ÁP NƯỚC DẦU THÔ — CÁNH BƠM ĐÁNH THÀNH NHŨ TƯƠNG VĨNH VIỄN!"
+  ],
+  [
+    "PAC \\+ POLYMER: OFF!",
+    "g",
+    "PAC + POLYMER: ĐANG TẮT!"
+  ],
+  [
+    "⚠ ERROR: Pumping RAW oil feed!",
+    "g",
+    "⚠ LỖI: Đang bơm nước dầu THÔ!"
+  ],
+  [
+    "⚠ CRITICAL DESIGN RULE: NEVER PRESSURIZE RAW OILY INFLUENT!",
+    "g",
+    "⚠ QUY TẮC THIẾT KẾ CỐT TỬ: KHÔNG TĂNG ÁP NƯỚC THẢI DẦU THÔ!"
+  ],
+  [
+    "High-pressure pumps shear raw oil into micron emulsions that PAC cannot break & plug release nozzles!",
+    "g",
+    "Bơm áp cao đánh vỡ dầu thô thành nhũ tương cỡ micron mà PAC không phá nổi và làm tắc vòi giải áp!"
+  ],
+  [
+    "Coarse bubbles tear flocs!",
+    "g",
+    "Bọt khí thô xé vỡ bông cặn!"
+  ],
+  [
+    "LOW PRESSURE \\(([\\d.,]+) bar\\) → COARSE ([\\d.,]+) μm BUBBLES SHEAR FLOCS!",
+    "g",
+    "ÁP SUẤT THẤP ($1 bar) → BỌT THÔ $2 μm XÉ VỠ BÔNG CẶN!"
+  ],
+  [
+    "([\\d.,]+) μm BUBBLES",
+    "g",
+    "BỌT KHÍ $1 μm"
+  ],
+  [
+    "COARSE BUBBLE FAILURE \\(([\\d.,]+) BAR -> ([\\d.,]+) μm\\) · FLOCS TORN APART!",
+    "g",
+    "SỰ CỐ BỌT KHÍ THÔ ($1 BAR → $2 μm) · BÔNG CẶN BỊ XÉ TAN!"
+  ],
+  [
+    "Below 4 bar, large millimeter bubbles race upward too fast and shear fragile oil flocs apart instead of attaching gently — FOG removal collapses to ([\\d.,]+)%!",
+    "g",
+    "Dưới 4 bar, bọt khí cỡ milimet nổi lên quá nhanh và xé tan bông dầu mỏng manh thay vì bám nhẹ nhàng — hiệu suất tách dầu mỡ tụt xuống còn $1%!"
+  ],
+  [
+    "Without coagulant \\+ polymer to break the emulsion and make flocs hydrophobic, micro-bubbles rise alone while ([\\d.,]+) mg/L of oil slips under the baffle!",
+    "g",
+    "Thiếu keo tụ + tạo bông để phá nhũ tương và làm kỵ nước bề mặt cặn, bọt khí siêu mịn nổi trơ trọi trong khi $1 mg/L dầu lọt dưới vách ngăn ra ngoài!"
+  ],
+  [
+    "Flashing ([\\d.,]+)% pressurized clarified recycle \\(A/S = ([\\d.,]+)\\) fills the tank with milky 40 μm bubbles, lifting oil into a thick ([\\d.,]+)% DS float blanket in 15 minutes!",
+    "g",
+    "Giải áp $1% dòng tuần hoàn nước trong có áp (A/S = $2) phủ kín bể bằng mây bọt sữa 40 μm, nâng dầu mỡ thành lớp váng đặc $3% DS chỉ trong 15 phút!"
+  ],
+  [
+    "At 3 AM low flow, circular pipes spread sewage thin so grit settles\\. Egg-shaped sewers pinch the bottom to keep velocity above 0\\.7 m/s!",
+    "g",
+    "Lúc 3 giờ sáng lưu lượng thấp, cống tròn làm dòng chảy dàn mỏng khiến cát lắng đọng. Cống hình trứng thu hẹp đáy để giữ vận tốc tự làm sạch trên 0,7 m/s!"
+  ],
+  [
+    "Exam Math Controls",
+    "g",
+    "Điều khiển toán ôn thi"
+  ],
+  [
+    "See why 1 cubic foot holds 7\\.48 gallons — and why every 2\\.31 feet of water pushes 1 PSI\\.",
+    "g",
+    "Hiểu trực quan vì sao 1 ft³ chứa 7,48 gallon — và vì sao mỗi cột nước cao 2,31 ft tạo ra đúng 1 PSI."
+  ],
+  [
+    "F/M Ratio Is Just The Pounds Formula Twice!",
+    "g",
+    "Tỷ lệ F/M thực chất chỉ là công thức 8,34 áp dụng 2 lần!"
+  ],
+  [
+    "The Only 2 Hydraulic Numbers You Need: 7\\.48 & 2\\.31",
+    "g",
+    "2 hằng số thủy lực duy nhất cần nhớ: 7,48 & 2,31"
+  ],
+  [
+    "⚠ WHY FECAL TESTS FAIL EVEN WITH GOOD CHLORINE:",
+    "g",
+    "⚠ VÌ SAO MẪU COLIFORM VẪN RỚT DÙ DƯ CLO ĐẠT CHUẨN:"
+  ],
+  [
+    "VOLUME CONVERSION SHORTCUT:",
+    "g",
+    "MẸO QUY ĐỔI THỂ TÍCH NHANH:"
+  ],
+  [
+    "Field fix: Drain & clean contact basin sludge — not just cranking bleach!",
+    "g",
+    "Cách xử lý thực tế: Xả cạn và nạo vét bùn đáy bể tiếp xúc — đừng chỉ tăng liều javen!"
+  ],
+  [
+    "SETTLED SLUDGE EATS ([\\d.,]+)% OF TANK VOLUME!",
+    "g",
+    "BÙN LẮNG ĐÁY CHIẾM MẤT $1% THỂ TÍCH HỮU ÍCH CỦA BỂ!"
+  ],
+  [
+    "Sludge cuts effective volume ([\\d.,]+)% → water exits in ([\\d.,]+) min!",
+    "g",
+    "Bùn chiếm mất $1% thể tích hữu ích → nước thoát ra chỉ sau $2 phút!"
+  ],
+  [
+    "AERATED GRIT CHAMBER · 0\\.30 m/s",
+    "g",
+    "BỂ LẮNG CÁT THỔI KHÍ · 0,30 m/s"
+  ],
+  [
+    "At 0\\.30 m/s roll velocity, heavy quartz sand sinks into the bottom grit hopper while lighter organic flocs stay suspended\\.",
+    "g",
+    "Ở vận tốc xoáy 0,30 m/s, hạt cát thạch anh nặng chìm xuống hố thu cát đáy trong khi cặn hữu cơ nhẹ tiếp tục lơ lửng sang cụm sinh học."
+  ],
+  [
+    "TOO SLOW · SEPTIC ORGANIC SETTLING!",
+    "g",
+    "QUÁ CHẬM · LẮNG CẢ CẶN HỮU CƠ GÂY THỐI!"
+  ],
+  [
+    "TOO FAST · SAND WASHOUT SHREDS PUMPS!",
+    "g",
+    "QUÁ NHANH · CÁT BỊ CUỐN TRÔI MÀI MÒN CÁNH BƠM!"
+  ],
+  [
+    "Why Grit Chambers Spin",
+    "g",
+    "Vì sao bể lắng cát phải tạo dòng xoáy"
+  ],
+  [
+    "H₂S SEWER CROWN CORROSION LAB",
+    "g",
+    "MÔ PHỎNG ĂN MÒN VÒM CỐNG BÊ TÔNG DO KHÍ H₂S"
+  ],
+  [
+    "Sewage flows along the bottom, yet concrete sewers collapse from the CEILING down — watch anaerobic H₂S gas turn into pH 1\\.5 sulfuric acid on the crown!",
+    "g",
+    "Nước thải chảy ở đáy nhưng cống bê tông lại sập từ ĐỈNH VÒM xuống — xem khí H₂S kỵ khí chuyển hóa thành axit sunfuric pH 1,5 ăn mòn trần cống!"
+  ],
+  [
+    "HDPE T-LOCK CROWN LINER · 100-YEAR ACID SHIELD",
+    "g",
+    "LỚP LÓT VÒM HDPE T-LOCK · LÁ CHẮN AXIT TUỔI THỌ 100 NĂM"
+  ],
+  [
+    "Narrowing the bottom invert keeps dry-weather velocity above 0\\.70 m/s — scouring away anaerobic slime before H₂S gas can even form!",
+    "g",
+    "Thu hẹp đáy cống giúp giữ vận tốc mùa khô trên 0,70 m/s — cuốn trôi lớp màng nhầy kỵ khí trước khi khí H₂S kịp hình thành!"
+  ],
+  [
+    "Keeping flow velocity above 0\\.70 m/s scours sediment and aerates the stream, preventing septic H₂S crown attack\\.",
+    "g",
+    "Giữ vận tốc dòng chảy trên 0,70 m/s giúp tự làm sạch cặn lắng và tái oxy hóa mặt thoáng, ngăn ăn mòn vòm cống do H₂S."
+  ],
+  [
+    "Silt settles on the pipe invert and traps a thick anaerobic slime biofilm right beneath the sewage\\.",
+    "g",
+    "Bùn cát lắng đọng ở đáy cống, hình thành lớp màng nhầy kỵ khí dày ngay dưới dòng nước thải."
+  ],
+  [
+    "Starved of O₂, anaerobic biofilm breathes natural sulfate in wastewater and produces hydrogen sulfide\\.",
+    "g",
+    "Khi thiếu O₂, vi khuẩn kỵ khí khử sunfat (SO₄²⁻) tự nhiên trong nước thải và sinh ra khí hydro sunfua (H₂S)."
+  ],
+  [
+    "H₂S Gas Releases Into Humid Pipe Crown",
+    "g",
+    "Khí H₂S thoát lên vòm cống ẩm ướt"
+  ],
+  [
+    "Turbulence at drop manholes or pump discharges strips H₂S gas upward into the moist air pocket above\\.",
+    "g",
+    "Dòng chảy xáo trộn tại hố ga giật cấp hoặc miệng xả bơm đẩy tách khí H₂S bay lên túi khí ẩm phía trên."
+  ],
+  [
+    "Aerobic Acidithiobacillus bacteria on the ceiling oxidize H₂S into sulfuric acid — turning concrete into soft gypsum mush!",
+    "g",
+    "Vi khuẩn hiếu khí Acidithiobacillus bám trên trần cống oxy hóa H₂S thành axit sunfuric — biến bê tông cứng thành bùn thạch cao bở rục!"
+  ],
+  [
+    "Self-cleansing flow strips anaerobic slime & suppresses H₂S at the source",
+    "g",
+    "Vận tốc tự làm sạch cuốn trôi màng nhầy kỵ khí và triệt tiêu H₂S từ gốc"
+  ],
+  [
+    "Mechanically anchored plastic liner shields concrete crown from pH 1 acid",
+    "g",
+    "Tấm lót nhựa neo cơ học bảo vệ tuyệt đối vòm bê tông khỏi axit pH 1"
+  ],
+  [
+    "3\\. Force-Main Calcium Nitrate / Air Injection",
+    "g",
+    "3. Châm canxi nitrat / sục khí trên tuyến cống áp lực"
+  ],
+  [
+    "Supplies anoxic nitrate so bacteria breathe NO₃⁻ instead of sulfate SO₄²⁻",
+    "g",
+    "Cấp nitrat thiếu khí để vi khuẩn ưu tiên hô hấp NO₃⁻ thay vì khử sunfat SO₄²⁻"
+  ],
+  [
+    "Neutral Concrete",
+    "g",
+    "Bê tông trung tính"
+  ],
+  [
+    "LOW H₂S · CROWN SAFE",
+    "g",
+    "H₂S THẤP · VÒM CỐNG AN TOÀN"
+  ],
+  [
+    "Nitrate stops SRB H₂S gas",
+    "g",
+    "Nitrat ức chế vi khuẩn khử sunfat sinh H₂S"
+  ],
+  [
+    "UPPER CROWN ZONE",
+    "g",
+    "VÙNG VÒM TRÊN"
+  ],
+  [
+    "Slow sewage \\(([\\d.,]+) m/s\\) builds anaerobic slime releasing ([\\d.,]+) ppm H₂S — Thiobacillus bacteria oxidize it into pH ([\\d.,]+) sulfuric acid eating the ceiling!",
+    "g",
+    "Dòng chảy chậm ($1 m/s) tạo màng nhầy kỵ khí phát thải $2 ppm H₂S — vi khuẩn Thiobacillus oxy hóa thành axit sunfuric pH $3 ăn mòn trần cống!"
+  ],
+  [
+    "RULE #1: ALWAYS CALCULATE WATER ELEVATIONS BACKWARDS!",
+    "g",
+    "NGUYÊN TẮC #1: LUÔN TÍNH TRẮC DỌC CAO ĐỘ NƯỚC NGƯỢC TỪ ĐẦU RA VỀ ĐẦU VÀO!"
+  ],
+  [
+    "30-YEAR LIFECYCLE IMPACT · 10,000 m³/DAY PLANT",
+    "g",
+    "TÁC ĐỘNG VÒNG ĐỜI 30 NĂM · TRẠM 10.000 m³/NGÀY"
+  ],
+  [
+    "Why 15 cm of pipe-invert or weir error on a CAD drawing costs over \\$500,000 across 30 years",
+    "g",
+    "Vì sao sai lệch chỉ 15 cm cao độ đáy ống hay máng tràn trên bản vẽ CAD tiêu tốn hơn 500.000 USD trong 30 năm"
+  ],
+  [
+    "Missing 15–50 cm of flood margin lets tailwater surge upstream, drowning the Parshall flume & Clarifier V-notch weir and overtopping the \\+0\\.00 m wall!",
+    "g",
+    "Thiếu 15–50 cm khoảng dự phòng ngập lũ làm mực nước hạ lưu dềnh ngược, nhấn chìm máng đo Parshall, máng răng cưa bể lắng và tràn qua đỉnh tường +0,00 m!"
+  ],
+  [
+    "BAD INTERMEDIATE PUMP P2 · SHREDS BIOLOGICAL FLOCS & WASTES \\+\\$540K!",
+    "g",
+    "BƠM TRUNG GIAN P2 ĐẶT SAI CHỖ · XÉ NÁT BÔNG BÙN SINH HỌC & LÃNG PHÍ +540.000 USD!"
+  ],
+  [
+    "Aeration / MBBR",
+    "g",
+    "Hiếu khí / MBBR"
+  ],
+  [
+    "D300 transfer pipe \\+ perforated screen headloss",
+    "g",
+    "Tổn thất cục bộ ống chuyển D300 + lưới chắn giá thể"
+  ],
+  [
+    "Leaves 38 cm safe freeboard below \\+0\\.00 m coping!",
+    "g",
+    "Giữ nguyên 38 cm chiều cao an toàn dưới đỉnh thành bể +0,00 m!"
+  ],
+  [
+    "DESIGN ENGINEER STANDARD",
+    "g",
+    "CHUẨN KỸ SƯ THIẾT KẾ"
+  ],
+  [
+    "15 CM UNDER-DESIGNED",
+    "g",
+    "THIẾU 15 CM CAO ĐỘ"
+  ],
+  [
+    "BACKWATER FLOOD",
+    "g",
+    "NGẬP DỀNH NGƯỢC"
+  ],
+  [
+    "RE-PUMP BEFORE CLARIFIER",
+    "g",
+    "BƠM LẠI TRƯỚC BỂ LẮNG"
+  ],
+  [
+    "Pump P2 shreds MLSS",
+    "g",
+    "Bơm P2 xé vụn bông bùn MLSS"
+  ],
+  [
+    "⚠ BAD PUMP P2 SHREDS FLOCS BEFORE CLARIFIER!",
+    "g",
+    "⚠ BƠM P2 ĐẶT SAI XÉ VỤN BÔNG BÙN TRƯỚC BỂ LẮNG!"
+  ],
+  [
+    "\\bWet Weather\\b",
+    "g",
+    "Mùa mưa (Đỉnh lũ)"
+  ],
+  [
+    "\\bAvg Dry\\b",
+    "g",
+    "Mùa khô (Trung bình)"
+  ],
+  [
+    "Submerged 0\\.04 μm PVDF membranes filter 10,000 mg/L sludge straight to crystal-clear <0\\.2 NTU reuse water — cutting plant footprint by 60–70%!",
+    "g",
+    "Màng PVDF ngập 0,04 μm lọc trực tiếp bùn 10.000 mg/L thành nước tái sử dụng trong vắt < 0,2 NTU — cắt giảm 60–70% diện tích xây dựng!"
+  ],
+  [
+    "MBR is NOT always best — choose by land cost, reuse target, pre-screening discipline & power budget",
+    "g",
+    "MBR không phải lúc nào cũng là lựa chọn tốt nhất — cần cân nhắc giá đất, mục tiêu tái sử dụng, kỷ luật lược rác tinh và ngân sách điện năng"
+  ],
+  [
+    "HAIR BRAIDING FAILURE · 6 mm BAR SCREEN LETS FIBERS DESTROY CASSETTES!",
+    "g",
+    "SỰ CỐ BỆN TÓC · SONG RÁC 6 mm ĐỂ LỌT SỢI PHÁ HỎNG MODULE MÀNG!"
+  ],
+  [
+    "Braids knots around fibers!",
+    "g",
+    "Bện thành nút thắt quanh sợi màng!"
+  ],
+  [
+    "Protects cassette headers",
+    "g",
+    "Bảo vệ cổ góp module màng"
+  ],
+  [
+    "SLUDGE CAKE!",
+    "g",
+    "ĐÓNG BÁNH BÙN!"
+  ],
+  [
+    "BIO-FOULING!",
+    "g",
+    "TẮC NGHẼN SINH HỌC!"
+  ],
+  [
+    "Healthy range: 10–30 kPa",
+    "g",
+    "Vùng an toàn: 10–30 kPa"
+  ],
+  [
+    "Healthy 10–30 kPa",
+    "g",
+    "An toàn 10–30 kPa"
+  ],
+  [
+    "Past critical flux!",
+    "g",
+    "Vượt thông lượng tới hạn!"
+  ],
+  [
+    "CIP required now!",
+    "g",
+    "Cần rửa hóa chất CIP ngay!"
+  ],
+  [
+    "Stable permeability",
+    "g",
+    "Độ thấm ổn định"
+  ],
+  [
+    "FOULING LAYER!",
+    "g",
+    "LỚP BÁM BẨN MÀNG!"
+  ],
+  [
+    "SCOUR AIR FAILURE \\(([\\d.,]+)%\\) → 10,000 mg/L SLUDGE CAKES FIBERS SOLID!",
+    "g",
+    "MẤT KHÍ RỬA MÀNG ($1%) → BÙN 10.000 mg/L BẾT ĐẶC QUANH SỢI MÀNG!"
+  ],
+  [
+    "SCOUR AIR FAILURE \\(([\\d.,]+)%\\) · 10,000 mg/L SLUDGE CAKES FIBERS SOLID!",
+    "g",
+    "MẤT KHÍ RỬA MÀNG ($1%) · BÙN 10.000 mg/L BẾT ĐẶC QUANH SỢI MÀNG!"
+  ],
+  [
+    "CYCLE: 8 MIN SUCTION → 1 MIN RELAX/BACKWASH · ENERGY ([\\d.,]+) kWh/m³ \\(AIR SCOUR = ~50% POWER!\\)",
+    "g",
+    "CHU KỲ: 8 PHÚT HÚT → 1 PHÚT NGHỈ/RỬA NGƯỢC · ĐIỆN NĂNG $1 kWh/m³ (KHÍ RỬA MÀNG ≈ 50% CÔNG SUẤT!)"
+  ],
+  [
+    "Recovery CIP every ([\\d.,]+) days",
+    "g",
+    "Rửa hóa chất phục hồi CIP mỗi $1 ngày"
+  ],
+  [
+    "⚠ RAPID FOULING: RECOVERY CIP REQUIRED EVERY ([\\d.,]+) DAYS!",
+    "g",
+    "⚠ TẮC MÀNG NHANH: PHẢI RỬA HÓA CHẤT CIP MỖI $1 NGÀY!"
+  ],
+  [
+    "Without a strict 1–2 mm fine drum screen, hair and wet-wipe fibers braid solid ropes around hollow-fiber headers — causing dead zones, TMP spikes \\(([\\d.,]+) kPa\\) and snapped fibers!",
+    "g",
+    "Thiếu lưới lọc tinh dạng trống 1–2 mm, tóc và sợi khăn ướt sẽ bện thành dây thừng quanh cổ góp sợi màng — tạo vùng chết bùn, vọt TMP ($1 kPa) và đứt sợi màng!"
+  ],
+  [
+    "Coarse scouring bubbles constantly shake biofilm off the fibers — lose scour air and high-MLSS sludge packs solidly between cassettes, tripping TMP at ([\\d.,]+) kPa!",
+    "g",
+    "Bọt khí rửa màng thô rung lắc liên tục để tách lớp bùn bám sợi màng — mất khí rửa màng khiến bùn MLSS cao bết chặt giữa các module, báo động TMP ở $1 kPa!"
+  ],
+  [
+    "Pulling permeate harder than 25 LMH compacts sticky EPS gel straight into 0\\.04 μm pores — spiking TMP to ([\\d.,]+) kPa and slashing CIP intervals from 180 days down to ([\\d.,]+) days!",
+    "g",
+    "Hút nước lọc vượt 25 LMH ép lớp gel EPS dính chặt vào lỗ màng 0,04 μm — đẩy TMP vọt lên $1 kPa và rút ngắn chu kỳ rửa CIP từ 180 ngày xuống chỉ còn $2 ngày!"
+  ],
+  [
+    "Submerged hollow fibers run at 10,000 mg/L MLSS to cut footprint by 65% and deliver <0\\.2 NTU reuse water — at the trade-off of ([\\d.,]+) kWh/m³ air-scouring energy!",
+    "g",
+    "Màng sợi rỗng ngập chạy ở 10.000 mg/L MLSS giúp giảm 65% diện tích đất và cho nước tái sử dụng < 0,2 NTU — đánh đổi bằng $1 kWh/m³ điện năng khí rửa màng!"
+  ],
+  [
+    "Plan View and Cross-Section A-A synchronized at 60fps directly from declarative tank geometry\\.",
+    "g",
+    "Mặt bằng và Mặt cắt A–A đồng bộ trực tiếp 60fps từ dữ liệu hình học chuẩn của khối bể."
+  ],
+  [
+    "Toggle any barrier OFF to watch which contaminants break through — or adjust RO pressure to see why NEWater uses 3× less energy than seawater desalination!",
+    "g",
+    "Thử tắt từng rào cản để xem chất ô nhiễm nào lọt qua — hoặc chỉnh áp suất RO để thấy vì sao NEWater tốn điện ít hơn 3× so với khử mặn nước biển!"
+  ],
+  [
+    "LOGARITHMIC PORE-SIZE SPECTRUM · WHY 1 MEMBRANE IS NEVER ENOUGH",
+    "g",
+    "PHỔ KÍCH THƯỚC LỖ LỌC LOGARIT · VÌ SAO 1 CẤP MÀNG KHÔNG BAO GIỜ ĐỦ"
+  ],
+  [
+    "Without MF/UF pre-filtration, suspended flocs & bacteria clog the spiral RO spacers immediately — slashing water recovery and spiking pump energy!",
+    "g",
+    "Thiếu tiền lọc MF/UF, bông cặn lơ lửng và vi khuẩn sẽ làm bít tắc lưới dẫn dòng màng RO cuộn xoắn ngay lập tức — kéo tụt tỷ lệ thu hồi và vọt tiền điện bơm!"
+  ],
+  [
+    "WARNING: REVERSE OSMOSIS OFF — VIRUSES & SALTS BREAKING THROUGH!",
+    "g",
+    "CẢNH BÁO: MÀNG RO ĐANG TẮT — VIRUS & MUỐI HÒA TAN ĐANG LỌT QUA!"
+  ],
+  [
+    "Increase RO pressure to 10–14 bar to overcome osmotic resistance and achieve 75–85% recovery at ~0\\.9 kWh/m³\\.",
+    "g",
+    "Tăng áp suất RO lên 10–14 bar để thắng áp suất thẩm thấu, đạt tỷ lệ thu hồi 75–85% ở mức chỉ ~0,9 kWh/m³."
+  ],
+  [
+    "Protects RO from fouling — but viruses & salts slip through!",
+    "g",
+    "Bảo vệ màng RO khỏi tắc nghẽn — nhưng virus và muối hòa tan vẫn lọt qua!"
+  ],
+  [
+    "Supplies 40%\\+ of Singapore's demand & direct ultra-pure water for wafer fabs!",
+    "g",
+    "Đáp ứng trên 40% nhu cầu nước Singapore và cấp nước siêu tinh khiết cho nhà máy bán dẫn!"
+  ],
+  [
+    "HIGH OSMOTIC PENALTY",
+    "g",
+    "CHI PHÍ ÁP SUẤT THẨM THẤU RẤT CAO"
+  ],
+  [
+    "Vital drought backup, but pushing water past 27 bar osmotic pressure costs 3× more kWh\\.",
+    "g",
+    "Nguồn dự phòng hạn hán sống còn, nhưng thắng áp suất thẩm thấu > 27 bar tốn gấp 3× điện năng."
+  ],
+  [
+    "LOW RO PRESSURE",
+    "g",
+    "ÁP SUẤT RO QUÁ THẤP"
+  ],
+  [
+    "OUTLET · UNSAFE EFFLUENT!",
+    "g",
+    "ĐẦU RA · NƯỚC KHÔNG AN TOÀN!"
+  ],
+  [
+    "2\\. RO FOULING!",
+    "g",
+    "2. TẮC MÀNG RO!"
+  ],
+  [
+    "MF/UF strips solids & bacteria, 12-bar RO rejects 99\\.5% of dissolved salts & viruses \\(TDS ([\\d.,]+) mg/L\\), and 254 nm UV-AOP destroys trace organics — cleaner than tap water!",
+    "g",
+    "MF/UF loại sạch cặn và vi khuẩn, RO 12 bar chặn 99,5% muối hòa tan & virus (TDS $1 mg/L), và UV-AOP 254 nm phá hủy hợp chất hữu cơ vết — tinh khiết hơn cả nước máy!"
+  ],
+  [
+    "ANOXIC vs\\. ANAEROBIC · THE 1-SECOND RULE",
+    "g",
+    "THIẾU KHÍ & KỴ KHÍ · QUY TẮC PHÂN BIỆT 1 GIÂY"
+  ],
+  [
+    "GAS / OUTPUT",
+    "g",
+    "KHÍ SINH RA / ĐẦU RA"
+  ],
+  [
+    "ZERO-POWER PRE-TREATMENT · -3\\.0 m SLOTS",
+    "g",
+    "TIỀN XỬ LÝ 0 ĐIỆN NĂNG · KHE THÔNG VÁCH -3,0 m"
+  ],
+  [
+    "Submerged -3\\.0 m wall slots pull only clarified mid-zone water, locking floating grease on top and heavy sludge below with zero electricity\\.",
+    "g",
+    "Khe thông vách ngầm cao độ -3,0 m chỉ rút nước trong tầng giữa, giữ chặt váng mỡ nổi phía trên và bùn nặng dưới đáy mà không tốn một đồng điện năng."
+  ],
+  [
+    "OIL FLOODS AERATION!",
+    "g",
+    "DẦU MỠ TRÀN SANG BỂ HIẾU KHÍ!"
+  ],
+  [
+    "THE 99% → 80% SLUDGE PARADOX · 20× VOLUME REDUCTION",
+    "g",
+    "NGHỊCH LÝ ĐỘ ẨM BÙN 99% → 80% · GIẢM 20× THỂ TÍCH"
+  ],
+  [
+    "99 m³ WATER \\+ 1 m³ DRY SOLIDS",
+    "g",
+    "99 m³ NƯỚC + 1 m³ CHẤT RẮN KHÔ"
+  ],
+  [
+    "ZONE 3: SHEAR ROLLERS",
+    "g",
+    "VÙNG 3: TRỤC ÉP CẮT ÁP LỰC CAO"
+  ],
+  [
+    "3\\. WHY POLYMER IS MANDATORY \\+ HAULING SAVINGS",
+    "g",
+    "3. VÌ SAO BẮT BUỘC CHÂM POLYMER & HIỆU QUẢ GIẢM CHI PHÍ VẬN CHUYỂN"
+  ],
+  [
+    "ANNUAL HAULING IMPACT",
+    "g",
+    "TÁC ĐỘNG CHI PHÍ VẬN CHUYỂN NĂM"
+  ],
+  [
+    "BELT PRESS SWEET SPOT",
+    "g",
+    "VÙNG TỐI ƯU MÁY ÉP BÙN BĂNG TẢI"
+  ],
+  [
+    "Why 90% of small-to-medium WWTPs stop at 18–25% DS mechanical dewatering instead of thermal drying",
+    "g",
+    "Vì sao 90% trạm XLNT vừa và nhỏ dừng ở ép cơ học 18–25% DS thay vì sấy nhiệt"
+  ],
+  [
+    "Without cationic polymer to neutralize negative colloidal charge, fine sludge particles plug filter-cloth pores immediately and send 2,800 mg/L TSS back to Equalization!",
+    "g",
+    "Thiếu polymer cation để trung hòa điện tích âm của hạt keo, cặn bùn mịn lập tức bịt kín lỗ vải lọc và xả ngược 2.800 mg/L TSS về bể điều hòa!"
+  ],
+  [
+    "Over-dosing polymer coats the belt mesh with slippery gel, squeezing wet sludge sideways off the shear rollers and burning thousands of dollars in chemical cost!",
+    "g",
+    "Châm dư polymer phủ một lớp gel trơn nhớt lên lưới ép, làm bùn ướt bị ép phòi sang hai bên trục lăn và đốt hàng nghìn USD hóa chất vô ích!"
+  ],
+  [
+    "2\\. BELT FILTER PRESS — MECHANICAL FAILURE!",
+    "g",
+    "2. MÁY ÉP BÙN BĂNG TẢI — SỰ CỐ ÉP TÁCH NƯỚC!"
+  ],
+  [
+    "2\\. POLYMER FLOC \\+ 3-ZONE BELT FILTER PRESS",
+    "g",
+    "2. TẠO BÔNG POLYMER + MÁY ÉP BÙN BĂNG TẢI 3 VÙNG"
+  ],
+  [
+    "TOO HIGH! Slimy film",
+    "g",
+    "QUÁ CAO! Lớp gel trơn nhớt"
+  ],
+  [
+    "NO FREE WATER RELEASE!",
+    "g",
+    "KHÔNG TÁCH ĐƯỢC NƯỚC TỰ DO!"
+  ],
+  [
+    "Blinded belt sends muddy 2,800 mg/L TSS back into your biological train!",
+    "g",
+    "Lưới lọc bị bít trả ngược nước đục 2.800 mg/L TSS về lại cụm sinh học!"
+  ],
+  [
+    "Belt blinding / slip!",
+    "g",
+    "Bít lưới / trượt bùn!"
+  ],
+  [
+    "BELT BLINDING! ZERO POLYMER -> COLLOIDS CLOG MESH \\(([\\d.,]+)% SOUPY SLUDGE!\\)",
+    "g",
+    "BÍT LƯỚI LỌC! KHÔNG CÓ POLYMER → HẠT KEO BỊT KÍN VẢI LỌC (BÙN LOÃNG $1%!)"
+  ],
+  [
+    "BELT BLINDING FAILURE · ZERO POLYMER -> ONLY ([\\d.,]+)% DS SOUP!",
+    "g",
+    "SỰ CỐ BÍT LƯỚI · KHÔNG POLYMER → CHỈ ĐẠT $1% DS BÙN LOÃNG!"
+  ],
+  [
+    "POLYMER OVERDOSE \\(([\\d.,]+) kg/t\\) -> SLIMY CAKE SQUEEZE-OUT & WASTED OPEX!",
+    "g",
+    "DƯ LIỀU POLYMER ($1 kg/tấn) → BÙN NHỚT PHÒI MÉP BĂNG TẢI & TỐN OPEX!"
+  ],
+  [
+    "POLYMER OVERDOSE \\(([\\d.,]+) kg/t\\) · SLIMY CAKE EXTRUSION & WASTED OPEX!",
+    "g",
+    "DƯ LIỀU POLYMER ($1 kg/tấn) · BÙN NHỚT PHÒI MÉP & LÃNG PHÍ CHI PHÍ!"
+  ],
+  [
+    "DEWATERED CAKE \\(([\\d.,]+)% WATER · ([\\d.,]+)% DS\\) = ([\\d.,]+) m³/d \\(([\\d.,]+) (trucks?|dump truck)\\)",
+    "g",
+    "BÁNH BÙN SAU ÉP ($1% ẨM · $2% DS) = $3 m³/ngày ($4 xe ben)"
+  ],
+  [
+    "Dry solids stay constant at 1 ton/day — stripping ([\\d.,]+) m³ of water shrinks 20 tanker trucks down to ([\\d.,]+) dump truck\\(s\\) and saves \\$([\\d.,]+)k/year!",
+    "g",
+    "Lượng chất rắn khô không đổi ở 1 tấn/ngày — tách bớt $1 m³ nước rút gọn từ 20 xe bồn xuống chỉ còn $2 xe ben và tiết kiệm $$$3k/năm!"
+  ],
+  [
+    "HYDROSTATIC UPLIFT · ANTI-FLOTATION DESIGN",
+    "g",
+    "LỰC ĐẨY NỔI THỦY TĨNH · THIẾT KẾ CHỐNG ĐẨY NỔI BỂ NGẦM"
+  ],
+  [
+    "Drain an unprotected 480-ton underground concrete tank in high groundwater and 1,040 tons of hydrostatic uplift pops it out of the ground like a submarine!",
+    "g",
+    "Rút cạn một bể bê tông ngầm 480 tấn không có giải pháp chống nổi khi mực nước ngầm cao: 1.040 tấn lực đẩy nổi sẽ đẩy trồi cả bể khỏi mặt đất như tàu ngầm!"
+  ],
+  [
+    "DRY EXCAVATION · PUMPS RUN 24/7",
+    "g",
+    "HỐ ĐÀO KHÔ · BƠM HẠ MỰC NƯỚC NGẦM 24/7"
+  ],
+  [
+    "TWO DISTINCT GROUNDWATER FAILURE MODES",
+    "g",
+    "HAI CƠ CHẾ HƯ HỎNG KHÁC NHAU DO NƯỚC NGẦM"
+  ],
+  [
+    "FLOOR HYDROSTATIC PRV · CLARIFIERS & CLEAN-WATER BASINS",
+    "g",
+    "VAN GIẢM ÁP ĐÁY BỂ (PRV) · BỂ LẮNG & BỂ NƯỚC SẠCH"
+  ],
+  [
+    "Spring-loaded floor valves flood empty basins to equalize uplift — used mainly in oversized clarifiers or clean-water/stormwater tanks, and usually avoided in raw sewage tanks due to grit fouling and aquifer risk\\.",
+    "g",
+    "Van đáy lò xo cho nước ngầm tự tràn vào cân bằng lực đẩy nổi khi bể rỗng — chủ yếu dùng cho bể lắng lớn hoặc bể nước sạch/nước mưa, thường tránh dùng ở bể nước thải thô do cát kẹt van và nguy cơ ô nhiễm tầng chứa nước."
+  ],
+  [
+    "Projecting the base slab 1\\.5 m beyond the walls recruits 555 tons of submerged backfill soil above the flange — the go-to permanent solution for small-to-medium tanks\\.",
+    "g",
+    "Mở rộng bản đáy vươn ra 1,5 m ngoài thành bể giúp huy động thêm 555 tấn đất đắp ngập nước đè lên cánh đáy — giải pháp chống nổi vĩnh cửu tiêu chuẩn cho bể quy mô vừa và nhỏ."
+  ],
+  [
+    "On large 10,000\\+ m³/day equalization/aeration basins or tight urban lots, deep piles carry full-tank weight in compression — then flip into tension via skin friction when drained empty!",
+    "g",
+    "Với bể điều hòa/hiếu khí lớn trên 10.000 m³/ngày hoặc khu đất đô thị chật hẹp, cọc sâu chịu nén khi bể đầy nước — và đảo chiều sang chịu nhổ nhờ ma sát thành cọc khi rút cạn bể!"
+  ],
+  [
+    "With ([\\d.,]+) tons of groundwater uplift overpowering ([\\d.,]+) tons of dead weight, the empty tank literally pops out of the soil and shears buried pipes!",
+    "g",
+    "Với $1 tấn lực đẩy nổi nước ngầm áp đảo $2 tấn trọng lượng bản thân, bể rỗng bị đẩy trồi thẳng lên khỏi nền đất và cắt đứt toàn bộ tuyến ống ngầm!"
+  ],
+  [
+    "Displaced groundwater",
+    "g",
+    "Khối nước ngầm bị chiếm chỗ"
+  ],
+  [
+    "Min required hold-down",
+    "g",
+    "Trọng lượng giữ tối thiểu"
+  ],
+  [
+    "Passive Floor Valves Equalize Groundwater Head",
+    "g",
+    "Van đáy thụ động cân bằng cột áp nước ngầm"
+  ],
+  [
+    "Instead of burning 1 kWh per kg COD in aerobic blowers, UASB anaerobic granules convert high-strength factory sewage into methane biogas with 90% less waste sludge!",
+    "g",
+    "Thay vì đốt 1 kWh điện cho mỗi kg COD ở máy thổi khí hiếu khí, bùn hạt kỵ khí UASB chuyển hóa nước thải công nghiệp tải cao thành khí sinh học metan và giảm 90% bùn dư!"
+  ],
+  [
+    "1\\. HIGH-COD FACTORY SEWAGE → 4-STEP METHANOGENESIS",
+    "g",
+    "1. NƯỚC THẢI NHÀ MÁY COD CAO → 4 BƯỚC SINH KHÍ METAN"
+  ],
+  [
+    "ANNUAL ENERGY VALUE",
+    "g",
+    "GIÁ TRỊ NĂNG LƯỢNG HẰNG NĂM"
+  ],
+  [
+    "CHP power \\+ blower kWh avoided",
+    "g",
+    "Điện phát CHP + kWh máy thổi khí tiết kiệm"
+  ],
+  [
+    "EXCESS SLUDGE YIELD",
+    "g",
+    "LƯỢNG BÙN DƯ PHÁT SINH"
+  ],
+  [
+    "Above ~1,500–2,000 mg/L COD, aerobic aeration burns cash while UASB flips wastewater into a power plant!",
+    "g",
+    "Trên ngưỡng ~1.500–2.000 mg/L COD, sục khí hiếu khí đốt tiền điện liên tục trong khi UASB biến nước thải thành nhà máy phát điện!"
+  ],
+  [
+    "2\\. UASB REACTOR — PROCESS FAILURE!",
+    "g",
+    "2. BỂ PHẢN ỨNG UASB — SỰ CỐ CÔNG NGHỆ!"
+  ],
+  [
+    "⚠ GRANULES WASHING OUT OVER EFFLUENT WEIR!",
+    "g",
+    "⚠ BÙN HẠT ĐANG BỊ RỬA TRÔI QUA MÁNG TRÀN ĐẦU RA!"
+  ],
+  [
+    "⚠ VFA Acid Crash! Methanogens stall!",
+    "g",
+    "⚠ Sốc axit bay hơi VFA! Vi khuẩn sinh metan ngừng hoạt động!"
+  ],
+  [
+    "Washout / VFA crash!",
+    "g",
+    "Rửa trôi bùn / Sốc axit VFA!"
+  ],
+  [
+    "UPFLOW WASHOUT \\(([\\d.,]+) m/h > 1\\.5 m/h\\) → GRANULES ESCAPE EFFLUENT WEIR!",
+    "g",
+    "RỬA TRÔI DÒNG DÂNG ($1 m/h > 1,5 m/h) → BÙN HẠT THOÁT QUA MÁNG TRÀN!"
+  ],
+  [
+    "Pushing hydraulic upflow past 1\\.5 m/h drags priceless 1–3 mm anaerobic granules straight past the GLS separator and destroys COD removal \\(([\\d.,]+)%\\)\\!",
+    "g",
+    "Đẩy vận tốc dòng dâng vượt 1,5 m/h cuốn thẳng bùn hạt kỵ khí 1–3 mm quý giá vượt qua bộ tách 3 pha GLS và phá hủy hiệu suất khử COD (còn $1%)!"
+  ],
+  [
+    "Fast acid-forming bacteria outpace slow methanogens during COD shocks — without alkalinity/pH buffer, pH crashes below 6\\.5 and methane production collapses to ([\\d.,]+)%!",
+    "g",
+    "Khi sốc tải COD, vi khuẩn tạo axit phát triển nhanh vượt xa vi khuẩn sinh metan chậm chạp — thiếu đệm kiềm/pH sẽ làm pH tụt dưới 6,5 và sản lượng metan sụp về $1%!"
+  ],
+  [
+    "Anaerobic granules remove ([\\d.,]+)% COD with zero blower air — producing ([\\d.,]+) Nm³/d methane worth \\$([\\d.,]+)k/yr before a compact aerobic polish!",
+    "g",
+    "Bùn hạt kỵ khí khử $1% COD mà không tốn khí thổi — tạo ra $2 Nm³/ngày khí metan trị giá $$$3k/năm trước khi qua bước hoàn thiện hiếu khí gọn nhẹ!"
+  ],
+  [
+    "EQ PUMP → ANOXIC",
+    "g",
+    "BƠM ĐIỀU HÒA → THIẾU KHÍ"
+  ],
+  [
+    "OVERFLOW WEIR",
+    "g",
+    "MÁNG TRÀN"
+  ],
+  [
+    "D10 MEDIA SCREEN",
+    "g",
+    "LƯỚI CHẮN GIÁ THỂ D10"
+  ],
+  [
+    "EFFLUENT WEIR D250",
+    "g",
+    "MÁNG THU NƯỚC RA D250"
+  ],
+  [
+    "SAND FILTER → CL₂",
+    "g",
+    "LỌC CÁT → KHỬ TRÙNG CL₂"
+  ],
+  [
+    "BLOWER & MCC CONTROL HOUSE",
+    "g",
+    "NHÀ MÁY THỔI KHÍ & TỦ ĐIỆN MCC"
+  ],
+  [
+    "BLOWER & MCC HOUSE",
+    "g",
+    "NHÀ MÁY THỔI KHÍ & MCC"
+  ],
+  [
+    "ABOVE-GROUND RC",
+    "g",
+    "BTCT NỔI TRÊN MẶT ĐẤT"
+  ],
+  [
     "Passive anaerobic pre-treatment cuts incoming BOD & settles heavy grit BEFORE electricity-hungry blowers turn on\\.",
     "g",
     "Tiền xử lý kỵ khí thụ động giúp giảm BOD đầu vào và lắng cát nặng TRƯỚC khi chạy máy thổi khí tốn điện."
@@ -3975,7 +5160,7 @@
     "⚠️ Độ màu đầu ra cao ($1): cần bổ sung keo tụ hóa lý hoặc oxy hóa nâng cao AOP."
   ],
   [
-    "m³\\/d",
+    "m³\\/d(?:ay)?\\b",
     "gi",
     "m³/ngày"
   ],
