@@ -566,16 +566,18 @@
     .wt-ci-canvas {
       transform-origin: 0 0 !important;
       will-change: transform;
-      touch-action: none;
+      touch-action: pan-y;
     }
     .wt-ci-canvas.wt-ci-zoomed {
       cursor: grab;
+      touch-action: none;
     }
     .wt-ci-canvas.wt-ci-zoomed.wt-ci-panning {
       cursor: grabbing;
     }
     .wt-ci-canvas.wt-ci-inspect {
       cursor: crosshair !important;
+      touch-action: none;
     }
     .wt-ci-bar {
       position: absolute;
@@ -1206,7 +1208,7 @@
       }
     });
 
-    // --- Canvas Multi-Touch Pinch-Zoom, 1-Finger Pan, Double-Tap, Long-Press & Inspect ---
+    // --- iOS Safari & Mobile Touch Engine (non-passive touch + gesture events prevent whole-page zoom!) ---
     function clearLongPress() {
       if (longPressTimer) {
         clearTimeout(longPressTimer);
@@ -1214,29 +1216,194 @@
       }
     }
 
+    // Block Safari proprietary pinch-zoom gesture events inside the canvas container
+    ["gesturestart", "gesturechange", "gestureend"].forEach((evName) => {
+      host.addEventListener(
+        evName,
+        (e) => {
+          if (bar.contains(e.target)) return;
+          e.preventDefault();
+        },
+        { passive: false }
+      );
+    });
+
+    let touchPinching = false;
+    let touchDrag = null;
+    let touchMoved = false;
+
+    function startTouchPinch(t0, t1) {
+      const hostRect = host.getBoundingClientRect();
+      pinchStartDist = Math.hypot(t0.clientX - t1.clientX, t0.clientY - t1.clientY) || 1;
+      pinchStartScale = scale;
+      pinchStartTx = tx;
+      pinchStartTy = ty;
+      pinchMidStart = {
+        x: (t0.clientX + t1.clientX) / 2 - hostRect.left,
+        y: (t0.clientY + t1.clientY) / 2 - hostRect.top,
+      };
+      touchPinching = true;
+      touchDrag = null;
+      touchMoved = true;
+      dragMoved = true;
+      clearLongPress();
+      closeCard();
+    }
+
+    host.addEventListener(
+      "touchstart",
+      (e) => {
+        if (bar.contains(e.target)) return;
+        longPressTriggered = false;
+        clearLongPress();
+
+        if (e.touches.length >= 2) {
+          // Crucial on iOS Safari: preventDefault on multi-touch touchstart stops page zoom
+          e.preventDefault();
+          startTouchPinch(e.touches[0], e.touches[1]);
+          return;
+        }
+
+        if (e.touches.length === 1) {
+          const t = e.touches[0];
+          touchPinching = false;
+          touchMoved = false;
+          touchDrag = { x: t.clientX, y: t.clientY, tx, ty };
+          if (scale > 1.01) {
+            canvas.classList.add("wt-ci-panning");
+          }
+          if (!inspectMode) {
+            const sx = t.clientX;
+            const sy = t.clientY;
+            longPressTimer = setTimeout(() => {
+              if (!touchMoved && !touchPinching && touchDrag) {
+                longPressTriggered = true;
+                openInspectCard(sx, sy);
+              }
+            }, 460);
+          }
+        }
+      },
+      { passive: false }
+    );
+
+    host.addEventListener(
+      "touchmove",
+      (e) => {
+        if (bar.contains(e.target)) return;
+
+        if (e.touches.length >= 2) {
+          e.preventDefault();
+          clearLongPress();
+          const t0 = e.touches[0];
+          const t1 = e.touches[1];
+          if (!touchPinching || pinchStartDist <= 0) {
+            startTouchPinch(t0, t1);
+            return;
+          }
+          const hostRect = host.getBoundingClientRect();
+          const dist = Math.hypot(t0.clientX - t1.clientX, t0.clientY - t1.clientY) || 1;
+          const midX = (t0.clientX + t1.clientX) / 2 - hostRect.left;
+          const midY = (t0.clientY + t1.clientY) / 2 - hostRect.top;
+          const rawScale = pinchStartScale * (dist / pinchStartDist);
+          const clampedS = Math.max(MIN_SCALE, Math.min(MAX_SCALE, rawScale));
+          const ratio = clampedS / pinchStartScale;
+          const nextTx = midX - (pinchMidStart.x - pinchStartTx) * ratio;
+          const nextTy = midY - (pinchMidStart.y - pinchStartTy) * ratio;
+          const next = clampTransform(clampedS, nextTx, nextTy);
+          scale = next.s;
+          tx = next.x;
+          ty = next.y;
+          applyTransform(false);
+          touchMoved = true;
+          dragMoved = true;
+          return;
+        }
+
+        if (e.touches.length === 1 && touchDrag && !touchPinching) {
+          const t = e.touches[0];
+          const dx = t.clientX - touchDrag.x;
+          const dy = t.clientY - touchDrag.y;
+          if (Math.hypot(dx, dy) > 7) {
+            touchMoved = true;
+            dragMoved = true;
+            clearLongPress();
+          }
+          if (scale > 1.01) {
+            e.preventDefault();
+            const next = clampTransform(scale, touchDrag.tx + dx, touchDrag.ty + dy);
+            tx = next.x;
+            ty = next.y;
+            applyTransform(false);
+          }
+        }
+      },
+      { passive: false }
+    );
+
+    function onTouchEnd(e) {
+      if (bar.contains(e.target)) return;
+      clearLongPress();
+      canvas.classList.remove("wt-ci-panning");
+
+      if (e.touches.length >= 2) {
+        startTouchPinch(e.touches[0], e.touches[1]);
+        return;
+      }
+
+      if (e.touches.length === 1) {
+        // Smooth handoff from 2-finger pinch to 1-finger pan without jumping
+        const t = e.touches[0];
+        touchPinching = false;
+        pinchStartDist = 0;
+        touchDrag = { x: t.clientX, y: t.clientY, tx, ty };
+        touchMoved = true;
+        return;
+      }
+
+      // All fingers lifted
+      const wasCleanTap = !touchPinching && touchDrag && !touchMoved && !longPressTriggered;
+      const changed = e.changedTouches && e.changedTouches[0];
+      touchPinching = false;
+      pinchStartDist = 0;
+      touchDrag = null;
+
+      if (wasCleanTap && changed) {
+        if (inspectMode) {
+          e.preventDefault();
+          openInspectCard(changed.clientX, changed.clientY);
+        } else {
+          const now = Date.now();
+          const distPrev = Math.hypot(changed.clientX - lastTapPos.x, changed.clientY - lastTapPos.y);
+          if (now - lastTapTime < 300 && distPrev < 34) {
+            e.preventDefault(); // Block Safari native double-tap page zoom
+            lastTapTime = 0;
+            const hostRect = host.getBoundingClientRect();
+            const hx = changed.clientX - hostRect.left;
+            const hy = changed.clientY - hostRect.top;
+            if (scale > 1.2) {
+              resetZoom();
+            } else {
+              zoomAroundHostPoint(2.5, hx, hy, true);
+            }
+          } else {
+            lastTapTime = now;
+            lastTapPos = { x: changed.clientX, y: changed.clientY };
+          }
+        }
+      }
+    }
+
+    host.addEventListener("touchend", onTouchEnd, { passive: false });
+    host.addEventListener("touchcancel", onTouchEnd, { passive: false });
+
+    // --- Desktop Mouse / Pen Pointer Events (touch handled natively above to avoid double-firing) ---
     canvas.addEventListener("pointerdown", (e) => {
-      // Only handle primary mouse button or touch/pen
+      if (e.pointerType === "touch") return;
       if (e.pointerType === "mouse" && e.button !== 0) return;
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       longPressTriggered = false;
       clearLongPress();
-
-      if (pointers.size === 2) {
-        // Start 2-finger pinch-to-zoom
-        const pts = Array.from(pointers.values());
-        const hostRect = host.getBoundingClientRect();
-        pinchStartDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1;
-        pinchStartScale = scale;
-        pinchStartTx = tx;
-        pinchStartTy = ty;
-        pinchMidStart = {
-          x: (pts[0].x + pts[1].x) / 2 - hostRect.left,
-          y: (pts[0].y + pts[1].y) / 2 - hostRect.top,
-        };
-        dragStart = null;
-        closeCard();
-        return;
-      }
 
       if (pointers.size === 1) {
         dragStart = { x: e.clientX, y: e.clientY, tx, ty, time: Date.now() };
@@ -1245,7 +1412,6 @@
           canvas.classList.add("wt-ci-panning");
           try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
         }
-        // Long-press (~450ms hold without moving) opens Inspect card anytime
         if (!inspectMode) {
           const sx = e.clientX;
           const sy = e.clientY;
@@ -1260,30 +1426,8 @@
     });
 
     canvas.addEventListener("pointermove", (e) => {
-      if (!pointers.has(e.pointerId)) return;
+      if (e.pointerType === "touch" || !pointers.has(e.pointerId)) return;
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-
-      if (pointers.size === 2 && pinchStartDist > 0) {
-        e.preventDefault();
-        clearLongPress();
-        const pts = Array.from(pointers.values());
-        const hostRect = host.getBoundingClientRect();
-        const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1;
-        const midX = (pts[0].x + pts[1].x) / 2 - hostRect.left;
-        const midY = (pts[0].y + pts[1].y) / 2 - hostRect.top;
-        const rawScale = pinchStartScale * (dist / pinchStartDist);
-        const clampedS = Math.max(MIN_SCALE, Math.min(MAX_SCALE, rawScale));
-        const ratio = clampedS / pinchStartScale;
-        const nextTx = midX - (pinchMidStart.x - pinchStartTx) * ratio;
-        const nextTy = midY - (pinchMidStart.y - pinchStartTy) * ratio;
-        const next = clampTransform(clampedS, nextTx, nextTy);
-        scale = next.s;
-        tx = next.x;
-        ty = next.y;
-        applyTransform(false);
-        dragMoved = true;
-        return;
-      }
 
       if (pointers.size === 1 && dragStart) {
         const dx = e.clientX - dragStart.x;
@@ -1303,11 +1447,11 @@
     });
 
     function onPointerEnd(e) {
+      if (e.pointerType === "touch") return;
       clearLongPress();
       const wasSingle = pointers.size === 1;
       pointers.delete(e.pointerId);
       canvas.classList.remove("wt-ci-panning");
-      if (pointers.size < 2) pinchStartDist = 0;
 
       if (wasSingle && dragStart && !dragMoved && !longPressTriggered) {
         if (inspectMode) {
@@ -1315,7 +1459,6 @@
           e.stopPropagation();
           openInspectCard(e.clientX, e.clientY);
         } else {
-          // Double-tap toggles 1x <-> 2.5x centered at tap position
           const now = Date.now();
           const distPrev = Math.hypot(e.clientX - lastTapPos.x, e.clientY - lastTapPos.y);
           if (now - lastTapTime < 300 && distPrev < 32) {
