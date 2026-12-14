@@ -177,7 +177,7 @@
         "--primary-deep": "#0369a1",
         "--emerald": "#059669",
         "--green": "#059669",
-        "--amber": "#d97706",
+        "--amber": "#b45309",
         "--topbar-bg": "rgba(255, 255, 255, 0.94)",
         "--input-bg": "#f8fafc",
         "--path-bg": "linear-gradient(145deg, #ffffff 0%, #f1f7fd 100%)",
@@ -222,7 +222,7 @@
         "--primary-deep": "#be185d",
         "--emerald": "#0d9488",
         "--green": "#0d9488",
-        "--amber": "#d97706",
+        "--amber": "#b45309",
         "--topbar-bg": "rgba(255, 251, 253, 0.94)",
         "--input-bg": "#fff7fa",
         "--path-bg": "linear-gradient(145deg, #ffffff 0%, #fdf0f6 100%)",
@@ -267,7 +267,7 @@
         "--primary-deep": "#047857",
         "--emerald": "#059669",
         "--green": "#059669",
-        "--amber": "#d97706",
+        "--amber": "#b45309",
         "--topbar-bg": "rgba(249, 253, 251, 0.94)",
         "--input-bg": "#f5fbf8",
         "--path-bg": "linear-gradient(145deg, #ffffff 0%, #edf7f2 100%)",
@@ -590,16 +590,19 @@
       flex-shrink: 0;
     }
     .wt-theme-menu {
-      position: absolute;
-      top: calc(100% + 8px);
-      right: 0;
+      position: fixed;
+      top: 56px;
+      left: 8px;
       width: 248px;
+      max-width: calc(100vw - 16px);
+      max-height: calc(100vh - 24px);
+      overflow-y: auto;
       background: var(--bg-elev, #081526);
       border: 1px solid var(--border-hi, #2b547c);
       border-radius: 13px;
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
       padding: 10px;
-      z-index: 10100;
+      z-index: 10150;
       display: none;
       color: var(--fg, #eaf4fc);
       font-family: "Inter", "Segoe UI", system-ui, sans-serif;
@@ -855,6 +858,62 @@
     html[data-wt-mode="light"] .flag-ok { color: #065f46 !important; }
     html[data-wt-mode="light"] .flag-warn { color: #92400e !important; }
     html[data-wt-mode="light"] .flag-crit { color: #991b1b !important; }
+
+    /* High-contrast Inspector, Note Boxes, Chips & Status Badges across all 20 Labs */
+    html[data-wt-theme] .note-box,
+    html[data-wt-theme] .ins-desc,
+    html[data-wt-theme] .spec-box {
+      color: var(--fg) !important;
+      border-color: var(--border) !important;
+    }
+    html[data-wt-theme] .note-box {
+      background: var(--card2, var(--bg)) !important;
+    }
+    html[data-wt-theme] .note-box strong {
+      color: var(--primary) !important;
+    }
+    html[data-wt-theme] .note-box.amber strong,
+    html[data-wt-theme] .ins-cad {
+      color: var(--amber) !important;
+    }
+    html[data-wt-theme] .chip {
+      background: var(--card2, var(--bg)) !important;
+      border-color: var(--border) !important;
+      color: var(--fg) !important;
+    }
+    html[data-wt-theme] .chip:hover,
+    html[data-wt-theme] .chip.active {
+      background: var(--primary) !important;
+      border-color: var(--primary) !important;
+      color: var(--on-primary) !important;
+    }
+    html[data-wt-mode="light"] .btn.surge-on,
+    html[data-wt-mode="light"] .btn.amber-on,
+    html[data-wt-mode="light"] .vip-badge,
+    html[data-wt-mode="light"] .ug-toggle.on {
+      background: rgba(217, 119, 6, 0.14) !important;
+      border-color: #d97706 !important;
+      color: #92400e !important;
+    }
+    html[data-wt-mode="light"] .wb-badge-chip.fail,
+    html[data-wt-mode="light"] .btn.off {
+      background: rgba(220, 38, 38, 0.10) !important;
+      border-color: rgba(220, 38, 38, 0.45) !important;
+      color: #b91c1c !important;
+    }
+    html[data-wt-mode="light"] .wb-badge-chip.pass {
+      background: rgba(5, 150, 105, 0.10) !important;
+      border-color: rgba(5, 150, 105, 0.42) !important;
+      color: #047857 !important;
+    }
+    html[data-wt-mode="light"] .challenge-bar {
+      background: rgba(225, 29, 72, 0.08) !important;
+      border-color: rgba(225, 29, 72, 0.35) !important;
+      color: #881337 !important;
+    }
+    html[data-wt-mode="light"] .challenge-bar strong {
+      color: #be123c !important;
+    }
 
     /* ── VIP Hub Strip & Modal Theme Adaptation ── */
     html[data-wt-mode="light"] .wt-strip-card {
@@ -1218,16 +1277,46 @@
     menu.className = "wt-theme-menu";
     menu.id = "wt-theme-menu";
     menu.setAttribute("role", "menu");
+    (document.body || document.documentElement).appendChild(menu);
+
+    function positionMenu() {
+      if (!menu.classList.contains("open")) return;
+      const rect = trig.getBoundingClientRect();
+      const vw = window.innerWidth || document.documentElement.clientWidth || 360;
+      const vh = window.innerHeight || document.documentElement.clientHeight || 640;
+      const menuW = Math.min(252, Math.max(200, vw - 16));
+      menu.style.width = `${menuW}px`;
+      let left = rect.right - menuW;
+      if (left < 8) left = Math.max(8, rect.left);
+      if (left + menuW > vw - 8) left = Math.max(8, vw - menuW - 8);
+      let top = rect.bottom + 8;
+      const estH = menu.offsetHeight || 340;
+      if (top + estH > vh - 8 && rect.top - estH - 8 >= 8) {
+        top = rect.top - estH - 8;
+      } else if (top + estH > vh - 8) {
+        top = Math.max(8, vh - estH - 8);
+      }
+      menu.style.left = `${Math.round(left)}px`;
+      menu.style.top = `${Math.round(top)}px`;
+      menu.style.right = "auto";
+    }
 
     trig.addEventListener("click", (e) => {
       e.stopPropagation();
       const willOpen = !menu.classList.contains("open");
       menu.classList.toggle("open", willOpen);
       trig.setAttribute("aria-expanded", String(willOpen));
+      if (willOpen) {
+        positionMenu();
+        requestAnimationFrame(positionMenu);
+      }
     });
 
+    window.addEventListener("resize", positionMenu);
+    window.addEventListener("scroll", positionMenu, true);
+
     document.addEventListener("click", (e) => {
-      if (!wrap.contains(e.target)) {
+      if (!wrap.contains(e.target) && !menu.contains(e.target)) {
         menu.classList.remove("open");
         trig.setAttribute("aria-expanded", "false");
       }
@@ -1241,7 +1330,6 @@
 
     wrap.appendChild(quick);
     wrap.appendChild(trig);
-    wrap.appendChild(menu);
     return wrap;
   }
 

@@ -243,14 +243,14 @@
     .spec-v { font-size: 14px; font-weight: 800; font-family: ui-monospace, monospace; margin-top: 2px; color: var(--emerald); }
 
     .note-box {
-      background: var(--bg);
+      background: var(--card2, var(--bg));
       border: 1px solid var(--border);
       border-left: 3px solid var(--primary);
       border-radius: 9px;
       padding: 10px 12px;
       font-size: 12.5px;
       line-height: 1.52;
-      color: #d6e6f5;
+      color: var(--fg);
     }
     .note-box strong {
       display: block;
@@ -281,8 +281,8 @@
     }
     .chip:hover, .chip.active {
       border-color: var(--primary);
-      color: #f0f9ff;
-      background: rgba(56, 189, 248, 0.16);
+      color: var(--on-primary, #f0f9ff);
+      background: var(--primary);
     }
 
     .cinema-bar {

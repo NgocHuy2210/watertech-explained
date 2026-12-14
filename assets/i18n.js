@@ -1631,7 +1631,7 @@
     if (isSim) {
       if (!window.WaterTechTheme && !document.querySelector('script[src*="theme.js"]')) {
         const ts = document.createElement("script");
-        ts.src = "../assets/theme.js?v=6";
+        ts.src = "../assets/theme.js?v=7";
         document.head.appendChild(ts);
       }
       installCanvasTranslator();
