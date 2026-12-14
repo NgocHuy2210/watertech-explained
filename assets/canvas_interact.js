@@ -10,8 +10,6 @@
 (function () {
   if (
     location.search.includes("capture=1") ||
-    location.search.includes("embed=1") ||
-    window.self !== window.top ||
     location.protocol === "file:"
   ) {
     return;
@@ -1129,6 +1127,11 @@
       }
       resetZoom();
       syncLabels();
+      if (window.parent && window.parent !== window) {
+        try {
+          window.parent.postMessage({ type: "wt:canvas-fs", active: isFullscreen }, "*");
+        } catch (_) {}
+      }
       requestAnimationFrame(() => {
         window.dispatchEvent(new Event("resize"));
         if (window.__SIM__ && typeof window.__SIM__.resize === "function") {
@@ -1288,10 +1291,14 @@
       closeCard();
       setInspectMode(false);
       if (isFullscreen) setFullscreen(false);
-      if (window.WaterTechChat && typeof window.WaterTechChat.ask === "function") {
-        window.WaterTechChat.ask(question);
-      } else if (window.WaterTechChat && typeof window.WaterTechChat.open === "function") {
-        window.WaterTechChat.open();
+      let chatApi = window.WaterTechChat;
+      if (!chatApi && window.parent && window.parent !== window) {
+        try { chatApi = window.parent.WaterTechChat; } catch (_) {}
+      }
+      if (chatApi && typeof chatApi.ask === "function") {
+        chatApi.ask(question);
+      } else if (chatApi && typeof chatApi.open === "function") {
+        chatApi.open();
       }
     }
 

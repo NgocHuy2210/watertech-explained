@@ -1663,12 +1663,6 @@
       s.defer = true;
       document.body.appendChild(s);
     }
-    if (!window.WaterTechCanvasInteract && !document.querySelector('script[src*="canvas_interact.js"]')) {
-      const ci = document.createElement("script");
-      ci.src = "../assets/canvas_interact.js?v=3";
-      ci.defer = true;
-      document.body.appendChild(ci);
-    }
   }
 
   function installCanvasTranslator() {
@@ -1802,6 +1796,16 @@
         document.head.appendChild(ts);
       }
       installCanvasTranslator();
+      if (
+        location.protocol !== "file:" &&
+        !window.WaterTechCanvasInteract &&
+        !document.querySelector('script[src*="canvas_interact.js"]')
+      ) {
+        const ci = document.createElement("script");
+        ci.src = "../assets/canvas_interact.js?v=4";
+        ci.defer = true;
+        document.body.appendChild(ci);
+      }
       if (!isEmbed) {
         mountSimTopbar();
       }
