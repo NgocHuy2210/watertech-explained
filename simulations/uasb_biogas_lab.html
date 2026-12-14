@@ -196,7 +196,7 @@
   }
 
   function resize() {
-    DPR = CAPTURE ? 1 : Math.min(2, window.devicePixelRatio || 1);
+    DPR = CAPTURE ? 1 : Math.min(4, window.__WT_ZOOM_DPR__ || Math.min(2, window.devicePixelRatio || 1));
     const wrap = canvas.parentElement;
     W = (wrap && wrap.clientWidth) ? wrap.clientWidth : window.innerWidth;
     H = (wrap && wrap.clientHeight) ? wrap.clientHeight : window.innerHeight;
@@ -908,7 +908,7 @@
     document.head.appendChild(s);
   }
 </script>
-<script defer src="../assets/i18n.js?v=22"></script>
+<script defer src="../assets/i18n.js?v=23"></script>
 <script defer src="../assets/watertech_chat.js?v=9"></script>
 </body>
 </html>

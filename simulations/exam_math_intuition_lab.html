@@ -631,7 +631,7 @@
     const rect = stageBox.getBoundingClientRect();
     cssW = Math.max(200, Math.round(rect.width || window.innerWidth));
     cssH = Math.max(200, Math.round(rect.height || window.innerHeight));
-    dpr = isCapture ? 1 : Math.min(2, window.devicePixelRatio || 1);
+    dpr = isCapture ? 1 : Math.min(4, window.__WT_ZOOM_DPR__ || Math.min(2, window.devicePixelRatio || 1));
     canvas.width = Math.round(cssW * dpr);
     canvas.height = Math.round(cssH * dpr);
     render();
@@ -736,7 +736,7 @@
   }
 })();
 </script>
-<script defer src="../assets/i18n.js?v=22"></script>
+<script defer src="../assets/i18n.js?v=23"></script>
 <script defer src="../assets/watertech_chat.js?v=9"></script>
 </body>
 </html>

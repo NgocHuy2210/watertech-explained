@@ -187,7 +187,7 @@
 
   let W = 1920, H = 1080, DPR = 1;
   function resize() {
-    DPR = CAPTURE ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+    DPR = CAPTURE ? 1 : Math.min(window.__WT_ZOOM_DPR__ || Math.min(window.devicePixelRatio || 1, 2), 4);
     const wrap = canvas.parentElement;
     W = CAPTURE ? window.innerWidth : (wrap ? wrap.clientWidth : window.innerWidth);
     H = CAPTURE ? window.innerHeight : (wrap ? wrap.clientHeight : window.innerHeight);
@@ -983,7 +983,7 @@
     document.head.appendChild(s);
   }
 </script>
-<script defer src="../assets/i18n.js?v=22"></script>
+<script defer src="../assets/i18n.js?v=23"></script>
 <script defer src="../assets/watertech_chat.js?v=9"></script>
 </body>
 </html>

@@ -175,7 +175,7 @@
     }
 
     resize(captureMode = false) {
-      const dpr = captureMode ? 1 : Math.min(global.devicePixelRatio || 1, 2);
+      const dpr = captureMode ? 1 : Math.min(global.__WT_ZOOM_DPR__ || Math.min(global.devicePixelRatio || 1, 2), 4);
       const rect = this.canvas.parentElement.getBoundingClientRect();
       this.w = Math.max(320, Math.round(rect.width));
       this.h = Math.max(240, Math.round(rect.height));

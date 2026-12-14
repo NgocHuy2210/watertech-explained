@@ -1377,6 +1377,46 @@
       };
     }
 
+    let appliedZoomDpr = Math.min(window.devicePixelRatio || 1, 2);
+    let supersampleTimer = null;
+    let internalResizing = false;
+
+    function computeSafeZoomDpr(targetScale) {
+      const nativeDpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (targetScale <= 1.05) return nativeDpr;
+      const w = Math.max(320, host.clientWidth || canvas.clientWidth || 320);
+      const h = Math.max(220, host.clientHeight || canvas.clientHeight || 220);
+      const desired = Math.min(4, nativeDpr * targetScale);
+      const byDim = 4096 / Math.max(w, h);
+      const byArea = Math.sqrt(10500000 / (w * h));
+      return Math.max(nativeDpr, Number(Math.min(desired, byDim, byArea).toFixed(2)));
+    }
+
+    function applySupersampleNow() {
+      const nextDpr = computeSafeZoomDpr(scale);
+      if (Math.abs(nextDpr - appliedZoomDpr) < 0.18) return;
+      appliedZoomDpr = nextDpr;
+      window.__WT_ZOOM_DPR__ = nextDpr;
+      internalResizing = true;
+      try {
+        window.dispatchEvent(new Event("resize"));
+        if (window.__SIM__ && typeof window.__SIM__.resize === "function") {
+          window.__SIM__.resize();
+        }
+      } catch (_) {
+      } finally {
+        internalResizing = false;
+      }
+    }
+
+    function scheduleSupersample() {
+      if (supersampleTimer) clearTimeout(supersampleTimer);
+      supersampleTimer = setTimeout(() => {
+        supersampleTimer = null;
+        applySupersampleNow();
+      }, 110);
+    }
+
     function applyTransform(smooth) {
       canvas.style.transition = smooth ? "transform 0.16s cubic-bezier(0.22, 1, 0.36, 1)" : "none";
       if (scale <= 1.001) {
@@ -1390,6 +1430,7 @@
         btnReset.textContent = `${scale.toFixed(1)}×`;
         slider.value = scale.toFixed(2);
       }
+      scheduleSupersample();
     }
 
     function zoomAroundHostPoint(targetScale, hx, hy, smooth) {
@@ -2130,8 +2171,9 @@
       { passive: false }
     );
 
-    // Re-clamp transform smoothly on orientation / window resize
+    // Re-clamp transform smoothly on orientation / window resize (ignore internal DPR supersample triggers)
     window.addEventListener("resize", () => {
+      if (internalResizing) return;
       if (scale > 1.01) {
         const next = clampTransform(scale, tx, ty);
         scale = next.s;
@@ -2147,6 +2189,7 @@
       zoomOut: () => zoomByStep(1 / 1.45),
       reset: resetZoom,
       getScale: () => scale,
+      getAppliedDpr: () => appliedZoomDpr,
       setInspectMode,
       setFullscreen,
       isFullscreen: () => isFullscreen,

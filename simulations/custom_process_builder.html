@@ -2296,7 +2296,7 @@
       bpRenderer.draw();
       return;
     }
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const dpr = Math.min(4, window.__WT_ZOOM_DPR__ || Math.min(2, window.devicePixelRatio || 1));
     const w = Math.max(360, parent.clientWidth);
     const h = Math.max(250, parent.clientHeight);
     canvas.width = Math.round(w * dpr);
@@ -2711,7 +2711,7 @@
   }
 })();
 </script>
-<script defer src="../assets/i18n.js?v=22"></script>
+<script defer src="../assets/i18n.js?v=23"></script>
 <script defer src="../assets/watertech_chat.js?v=9"></script>
 </body>
 </html>
