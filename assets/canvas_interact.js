@@ -1424,11 +1424,13 @@
         canvas.classList.remove("wt-ci-zoomed");
         btnReset.textContent = "1.0×";
         slider.value = "1";
+        window.__WT_ZOOM_SCALE__ = 1;
       } else {
         canvas.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
         canvas.classList.add("wt-ci-zoomed");
         btnReset.textContent = `${scale.toFixed(1)}×`;
         slider.value = scale.toFixed(2);
+        window.__WT_ZOOM_SCALE__ = Number(scale.toFixed(3));
       }
       scheduleSupersample();
     }

@@ -1802,7 +1802,7 @@
         !document.querySelector('script[src*="canvas_interact.js"]')
       ) {
         const ci = document.createElement("script");
-        ci.src = "../assets/canvas_interact.js?v=6";
+        ci.src = "../assets/canvas_interact.js?v=7";
         ci.defer = true;
         document.body.appendChild(ci);
       }

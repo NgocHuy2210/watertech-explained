@@ -396,10 +396,14 @@
       const pt = this.getPlanTransform(reg);
       const px = (mx) => pt.ox + mx * pt.scale;
       const py = (my) => pt.oy + my * pt.scale;
+      const effZoom = Math.max(1, (this.camera.zoom || 1) * (global.__WT_ZOOM_SCALE__ || 1));
+      const zComp = 1 / Math.pow(effZoom, 0.64);
+      const lineComp = 1 / Math.pow(effZoom, 0.5);
+      const lblComp = 1 / Math.pow(effZoom, 0.38);
 
       // Region Frame & Title
       ctx.fillStyle = "#38bdf8";
-      ctx.font = `800 11.5px "Inter", sans-serif`;
+      ctx.font = `800 ${Math.max(8, 11.5 * lblComp).toFixed(2)}px "Inter", sans-serif`;
       ctx.fillText(
         this.bp.planTitle || `PLAN VIEW · MONOLITHIC CONCRETE BLOCK (${this.bp.dimensions.L}m × ${this.bp.dimensions.B}m · DEPTH ${this.bp.dimensions.depth}m)`,
         reg.x + 2,
@@ -410,30 +414,37 @@
       if (this.layers.dims) {
         ctx.save();
         ctx.strokeStyle = "rgba(148, 163, 184, 0.22)";
-        ctx.lineWidth = 1;
-        ctx.setLineDash([5, 5]);
+        ctx.lineWidth = Math.max(0.45, 1 * lineComp);
+        const dash = Math.max(2.2, 5 * lineComp);
+        ctx.setLineDash([dash, dash]);
+        const axisR = Math.max(5.2, 8.5 * lblComp);
+        const axisFont = Math.max(6.2, 9.5 * lblComp);
         for (const ax of this.bp.axesX) {
           const x = px(ax.x);
           ctx.beginPath(); ctx.moveTo(x, pt.oy - 14); ctx.lineTo(x, pt.oy + pt.drawH + 14); ctx.stroke();
           ctx.setLineDash([]);
-          ctx.beginPath(); ctx.arc(x, pt.oy - 22, 8.5, 0, Math.PI * 2);
+          ctx.beginPath(); ctx.arc(x, pt.oy - 22, axisR, 0, Math.PI * 2);
           ctx.fillStyle = "#0a1829"; ctx.fill();
           ctx.strokeStyle = "#64748b"; ctx.stroke();
-          ctx.fillStyle = "#cbd5e1"; ctx.font = "700 9.5px monospace";
-          ctx.fillText(ax.label, x - 3, pt.oy - 18.5);
-          ctx.setLineDash([5, 5]);
+          ctx.fillStyle = "#cbd5e1"; ctx.font = `700 ${axisFont.toFixed(2)}px monospace`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(ax.label, x, pt.oy - 22);
+          ctx.setLineDash([dash, dash]);
           ctx.strokeStyle = "rgba(148, 163, 184, 0.22)";
         }
         for (const ay of this.bp.axesY) {
           const y = py(ay.y);
           ctx.beginPath(); ctx.moveTo(pt.ox - 14, y); ctx.lineTo(pt.ox + pt.drawW + 14, y); ctx.stroke();
           ctx.setLineDash([]);
-          ctx.beginPath(); ctx.arc(pt.ox - 22, y, 8.5, 0, Math.PI * 2);
+          ctx.beginPath(); ctx.arc(pt.ox - 22, y, axisR, 0, Math.PI * 2);
           ctx.fillStyle = "#0a1829"; ctx.fill();
           ctx.strokeStyle = "#64748b"; ctx.stroke();
-          ctx.fillStyle = "#cbd5e1"; ctx.font = "700 9.5px monospace";
-          ctx.fillText(ay.label, pt.ox - 25.2, y + 3.3);
-          ctx.setLineDash([5, 5]);
+          ctx.fillStyle = "#cbd5e1"; ctx.font = `700 ${axisFont.toFixed(2)}px monospace`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(ay.label, pt.ox - 22, y);
+          ctx.setLineDash([dash, dash]);
           ctx.strokeStyle = "rgba(148, 163, 184, 0.22)";
         }
         ctx.restore();
@@ -443,10 +454,10 @@
       ctx.fillStyle = "#0e2236";
       ctx.fillRect(pt.ox - 5, pt.oy - 5, pt.drawW + 10, pt.drawH + 10);
       ctx.strokeStyle = "#47759e";
-      ctx.lineWidth = 3;
+      ctx.lineWidth = Math.max(1.2, 2.8 * lineComp);
       ctx.strokeRect(pt.ox - 5, pt.oy - 5, pt.drawW + 10, pt.drawH + 10);
 
-      // Draw Tank Compartments
+      // Pass 1: Draw Tank Compartments (water fills, hoppers, baffles, partition walls)
       for (const tk of this.bp.tanks) {
         const x = px(tk.x), y = py(tk.y), w = tk.w * pt.scale, h = tk.h * pt.scale;
         const isSel = this.selectedTankId === tk.id;
@@ -458,7 +469,7 @@
         // 30° Sloped Hopper X-lines in Plan View (CAD symbol!)
         if (tk.hopper) {
           ctx.strokeStyle = "rgba(226, 232, 240, 0.22)";
-          ctx.lineWidth = 1;
+          ctx.lineWidth = Math.max(0.45, 1 * lineComp);
           ctx.beginPath();
           ctx.moveTo(x, y); ctx.lineTo(x + w, y + h);
           ctx.moveTo(x + w, y); ctx.lineTo(x, y + h);
@@ -469,7 +480,7 @@
         // Internal serpentine baffle walls
         if (tk.baffles) {
           ctx.strokeStyle = "#648cb0";
-          ctx.lineWidth = 2.6;
+          ctx.lineWidth = Math.max(1.0, 2.4 * lineComp);
           for (const bf of tk.baffles) {
             ctx.beginPath();
             ctx.moveTo(px(bf.x1), py(bf.y1));
@@ -480,66 +491,70 @@
 
         // Concrete partition walls
         ctx.strokeStyle = isSel ? "#ffffff" : (isHov ? "#38bdf8" : "#3a658c");
-        ctx.lineWidth = isSel ? 2.8 : (isHov ? 2.2 : 1.8);
+        ctx.lineWidth = Math.max(0.85, (isSel ? 2.6 : (isHov ? 2.1 : 1.7)) * lineComp);
         ctx.strokeRect(x, y, w, h);
 
         if (isSel) {
           ctx.fillStyle = "rgba(56, 189, 248, 0.16)";
           ctx.fillRect(x, y, w, h);
         }
-
-        // Compartment Code & Label
-        const fontSize = Math.max(8.5, Math.min(11.5, pt.scale * 0.44));
-        ctx.fillStyle = "#f1f5f9";
-        ctx.font = `800 ${fontSize}px "Inter", sans-serif`;
-        ctx.fillText(tk.code, x + 5, y + fontSize + 4);
-        if (w > 54 && h > 30) {
-          ctx.fillStyle = "#b8d4ea";
-          ctx.font = `600 ${Math.max(8, fontSize - 1.2)}px "Inter", sans-serif`;
-          ctx.fillText(tk.name, x + 5, y + fontSize * 2 + 6);
-        }
       }
 
-      // Tumbling MBBR Plastic Media Carriers
-      ctx.strokeStyle = "rgba(167, 243, 208, 0.65)";
-      ctx.lineWidth = 1.2;
+      // Pass 2: Tumbling MBBR Plastic Media Carriers (delicate, zoom-harmonized rings)
+      const carrierR = Math.max(0.85, Math.min(2.3, pt.scale * 0.088) * zComp);
+      ctx.save();
+      ctx.strokeStyle = "rgba(167, 243, 208, 0.52)";
+      ctx.lineWidth = Math.max(0.42, 0.95 * lineComp);
       for (const c of this.mbbrCarriers) {
         ctx.beginPath();
-        ctx.arc(px(c.x), py(c.y), Math.max(2.0, pt.scale * 0.11), 0, Math.PI * 2);
+        ctx.arc(px(c.x), py(c.y), carrierR, 0, Math.PI * 2);
         ctx.stroke();
       }
+      ctx.restore();
 
-      // Above-Deck Control House Footprint (translucent dashed architectural outline)
+      // Pass 3: Above-Deck Control House Footprint (dashed roof outline + cleanly bounded label)
       if (this.layers.house && this.bp.controlHouse) {
         const ch = this.bp.controlHouse;
+        const chX = px(ch.x) + 2;
+        const chY = py(ch.y) + 2;
+        const chW = ch.w * pt.scale - 4;
+        const chH = ch.h * pt.scale - 4;
         ctx.save();
-        ctx.strokeStyle = "rgba(248, 250, 252, 0.42)";
-        ctx.lineWidth = 1.6;
-        ctx.setLineDash([7, 4]);
-        ctx.strokeRect(px(ch.x) + 2, py(ch.y) + 2, ch.w * pt.scale - 4, ch.h * pt.scale - 4);
-        ctx.fillStyle = "rgba(248, 250, 252, 0.65)";
-        ctx.font = `700 9px monospace`;
-        ctx.fillText(ch.label, px(ch.x) + 8, py(ch.y) + ch.h * pt.scale - 7);
+        ctx.strokeStyle = "rgba(248, 250, 252, 0.36)";
+        ctx.lineWidth = Math.max(0.7, 1.45 * lineComp);
+        ctx.setLineDash([Math.max(3, 6.5 * lineComp), Math.max(2, 3.8 * lineComp)]);
+        ctx.strokeRect(chX, chY, chW, chH);
+        ctx.setLineDash([]);
+        const chFont = Math.max(4.8, Math.min(7.4, pt.scale * 0.34) * lblComp);
+        ctx.font = `700 ${chFont.toFixed(2)}px monospace`;
+        ctx.textAlign = "right";
+        ctx.fillStyle = "rgba(241, 245, 249, 0.58)";
+        ctx.strokeStyle = "rgba(5, 13, 23, 0.72)";
+        ctx.lineWidth = Math.max(0.9, 1.8 * lineComp);
+        const chMaxW = Math.max(24, chW - 44);
+        ctx.strokeText(ch.label, chX + chW - 5, chY + chH - Math.max(3.5, 5 * lblComp), chMaxW);
+        ctx.fillText(ch.label, chX + chW - 5, chY + chH - Math.max(3.5, 5 * lblComp), chMaxW);
         ctx.restore();
       }
 
-      // CAD Wall Openings & Drilled D10 Screen Tees
+      // Pass 4: CAD Wall Openings & Drilled D10 Screen Tees
       if (this.layers.dims) {
+        const openR = Math.max(1.2, Math.min(3.2, pt.scale * 0.14) * zComp);
         for (const op of this.bp.openings) {
           const ox = px(op.x), oy = py(op.y);
           ctx.fillStyle = op.type === "hole" ? "#f59e0b" : (op.type === "screen_tee" ? "#10b981" : "#38bdf8");
           ctx.beginPath();
-          ctx.arc(ox, oy, 3.6, 0, Math.PI * 2);
+          ctx.arc(ox, oy, openR, 0, Math.PI * 2);
           ctx.fill();
         }
       }
 
-      // Air Header Layer (D114 SSP)
+      // Pass 5: Air Header Layer (D114 SSP)
       if (this.layers.air && this.bp.airHeader && this.bp.airHeader.length >= 2) {
         ctx.save();
-        ctx.strokeStyle = "rgba(56, 189, 248, 0.65)";
-        ctx.lineWidth = 2.4;
-        ctx.setLineDash([4, 3]);
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.62)";
+        ctx.lineWidth = Math.max(0.85, 2.1 * lineComp);
+        ctx.setLineDash([Math.max(2, 4 * lineComp), Math.max(1.5, 3 * lineComp)]);
         ctx.beginPath();
         this.bp.airHeader.forEach((p, i) => {
           if (i === 0) ctx.moveTo(px(p.x), py(p.y));
@@ -549,12 +564,12 @@
         ctx.restore();
       }
 
-      // RAS & WAS Sludge Pipe Layer
+      // Pass 6: RAS & WAS Sludge Pipe Layer
       if (this.layers.sludge && ((this.bp.rasPath && this.bp.rasPath.length >= 2) || (this.bp.wasPath && this.bp.wasPath.length >= 2))) {
         ctx.save();
         if (this.bp.rasPath && this.bp.rasPath.length >= 2) {
           ctx.strokeStyle = "#eab308";
-          ctx.lineWidth = 2.6;
+          ctx.lineWidth = Math.max(0.95, 2.2 * lineComp);
           ctx.beginPath();
           this.bp.rasPath.forEach((p, i) => {
             if (i === 0) ctx.moveTo(px(p.x), py(p.y));
@@ -562,16 +577,18 @@
           });
           ctx.stroke();
 
+          const rasR = Math.max(1.0, Math.min(2.4, pt.scale * 0.11) * zComp);
           ctx.fillStyle = "#fde047";
           for (const d of this.rasDots) {
             const pos = this._samplePolyline(this.bp.rasPath, d.t);
-            if (pos) { ctx.beginPath(); ctx.arc(px(pos.x), py(pos.y), 3.0, 0, Math.PI * 2); ctx.fill(); }
+            if (pos) { ctx.beginPath(); ctx.arc(px(pos.x), py(pos.y), rasR, 0, Math.PI * 2); ctx.fill(); }
           }
         }
 
         if (this.bp.wasPath && this.bp.wasPath.length >= 2) {
           ctx.strokeStyle = "rgba(202, 138, 4, 0.65)";
-          ctx.setLineDash([5, 4]);
+          ctx.lineWidth = Math.max(0.85, 1.9 * lineComp);
+          ctx.setLineDash([Math.max(2.2, 5 * lineComp), Math.max(1.8, 4 * lineComp)]);
           ctx.beginPath();
           this.bp.wasPath.forEach((p, i) => {
             if (i === 0) ctx.moveTo(px(p.x), py(p.y));
@@ -583,11 +600,11 @@
         ctx.restore();
       }
 
-      // Animated 60fps Serpentine Wastewater Flow Streamline
+      // Pass 7: Animated 60fps Serpentine Wastewater Flow Streamline (harmonious, non-bloated droplets)
       if (this.layers.flow && this.bp.flowPath && this.bp.flowPath.length >= 2) {
         ctx.save();
         ctx.strokeStyle = "rgba(56, 189, 248, 0.18)";
-        ctx.lineWidth = 2;
+        ctx.lineWidth = Math.max(0.75, 1.7 * lineComp);
         ctx.beginPath();
         this.bp.flowPath.forEach((p, i) => {
           if (i === 0) ctx.moveTo(px(p.x), py(p.y));
@@ -595,22 +612,61 @@
         });
         ctx.stroke();
 
+        const scaleNorm = Math.max(0.72, Math.min(1.18, pt.scale / 14.5));
+        ctx.globalAlpha = 0.84;
         for (const p of this.flowParticles) {
           const s = this._sampleFlow(p.t);
           if (!s) continue;
+          const pr = Math.max(0.8, (1.1 + p.r * 0.34) * scaleNorm * zComp);
           ctx.fillStyle = clarityColor(s.clarity);
           ctx.beginPath();
-          ctx.arc(px(s.x + p.jitterX * 0.45), py(s.y + p.jitterY * 0.45), p.r, 0, Math.PI * 2);
+          ctx.arc(px(s.x + p.jitterX * 0.38), py(s.y + p.jitterY * 0.38), pr, 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.restore();
       }
 
+      // Pass 8: Compartment Codes & Names (drawn ABOVE flow/bubbles with crisp halo + strict cell bounds)
+      ctx.save();
+      ctx.lineJoin = "round";
+      const baseFont = Math.max(7.6, Math.min(11.2, pt.scale * 0.44)) * lblComp;
+      for (const tk of this.bp.tanks) {
+        const x = px(tk.x), y = py(tk.y), w = tk.w * pt.scale, h = tk.h * pt.scale;
+        const padX = Math.max(3, 4.5 * lblComp);
+        const maxW = Math.max(12, w - padX * 2);
+        const cellCodeFont = Math.max(5.8, Math.min(baseFont, w * 0.24));
+        const codeY = y + cellCodeFont + Math.max(2.5, 3.5 * lblComp);
+
+        ctx.font = `800 ${cellCodeFont.toFixed(2)}px "Inter", sans-serif`;
+        ctx.strokeStyle = "rgba(5, 13, 23, 0.84)";
+        ctx.lineWidth = Math.max(1.2, 2.6 * lineComp);
+        ctx.strokeText(tk.code, x + padX, codeY, maxW);
+        ctx.fillStyle = "#f8fafc";
+        ctx.fillText(tk.code, x + padX, codeY, maxW);
+
+        // Show tank subtitle when cell is wide enough visually (including when user zooms in!)
+        const effW = w * effZoom;
+        const effH = h * effZoom;
+        if ((w > 50 && h > 28) || (effW > 110 && effH > 58)) {
+          const subFont = Math.max(4.8, Math.min(cellCodeFont * 0.84, w * 0.17));
+          const subY = codeY + subFont + Math.max(2, 2.8 * lblComp);
+          if (subY < y + h - 3) {
+            ctx.font = `600 ${subFont.toFixed(2)}px "Inter", sans-serif`;
+            ctx.strokeStyle = "rgba(5, 13, 23, 0.82)";
+            ctx.lineWidth = Math.max(1.0, 2.1 * lineComp);
+            ctx.strokeText(tk.name, x + padX, subY, maxW);
+            ctx.fillStyle = "#cbe2f5";
+            ctx.fillText(tk.name, x + padX, subY, maxW);
+          }
+        }
+      }
+      ctx.restore();
+
       // Influent & Effluent Arrows
       const inPos = this.bp.inletPos;
       const outPos = this.bp.outletPos;
       ctx.fillStyle = "#f59e0b";
-      ctx.font = "800 10.5px sans-serif";
+      ctx.font = `800 ${Math.max(7.2, 10.5 * lblComp).toFixed(2)}px sans-serif`;
       if (inPos) ctx.fillText(inPos.label, px(inPos.x) + (inPos.dx || 6), py(inPos.y));
       else ctx.fillText("◀ IN (RAW)", pt.ox + pt.drawW + 8, py(1.9));
       ctx.fillStyle = "#38bdf8";
@@ -622,15 +678,15 @@
         const sy = py(this.bp.sectionCutY);
         ctx.save();
         ctx.strokeStyle = "rgba(56, 189, 248, 0.72)";
-        ctx.lineWidth = 1.6;
-        ctx.setLineDash([10, 4, 2, 4]);
+        ctx.lineWidth = Math.max(0.75, 1.5 * lineComp);
+        ctx.setLineDash([Math.max(4, 10 * lineComp), Math.max(2, 4 * lineComp), Math.max(1, 2 * lineComp), Math.max(2, 4 * lineComp)]);
         ctx.beginPath();
         ctx.moveTo(pt.ox - 16, sy);
         ctx.lineTo(pt.ox + pt.drawW + 16, sy);
         ctx.stroke();
         ctx.setLineDash([]);
         ctx.fillStyle = "#38bdf8";
-        ctx.font = "800 11px monospace";
+        ctx.font = `800 ${Math.max(7.5, 11 * lblComp).toFixed(2)}px monospace`;
         ctx.fillText("A", pt.ox - 26, sy + 4);
         ctx.fillText("A", pt.ox + pt.drawW + 20, sy + 4);
         ctx.restore();
@@ -643,9 +699,13 @@
       const sx = (mx) => st.ox + mx * st.scale;
       const sy = (depthM) => st.deckY + depthM * st.scale;
       const tankDepth = this.bp.dimensions.depth;
+      const effZoom = Math.max(1, (this.camera.zoom || 1) * (global.__WT_ZOOM_SCALE__ || 1));
+      const zComp = 1 / Math.pow(effZoom, 0.64);
+      const lineComp = 1 / Math.pow(effZoom, 0.5);
+      const lblComp = 1 / Math.pow(effZoom, 0.38);
 
       ctx.fillStyle = "#38bdf8";
-      ctx.font = `800 11.5px "Inter", sans-serif`;
+      ctx.font = `800 ${Math.max(8, 11.5 * lblComp).toFixed(2)}px "Inter", sans-serif`;
       ctx.fillText(
         this.bp.sectionTitle || `CROSS-SECTION A–A · ELEVATION (+0.30 DECK TO -4.70 BASE SLAB · 30° SLUDGE HOPPERS & SUBMERGED WALL OPENINGS)`,
         reg.x + 2,
@@ -663,7 +723,7 @@
         ctx.fillStyle = "rgba(15, 34, 56, 0.85)";
         ctx.fillRect(bx, by, bw, bh);
         ctx.strokeStyle = "#47759e";
-        ctx.lineWidth = 2;
+        ctx.lineWidth = Math.max(0.85, 1.8 * lineComp);
         ctx.strokeRect(bx, by, bw, bh);
 
         ctx.beginPath();
@@ -677,8 +737,8 @@
         ctx.fillRect(bx + bw * 0.08, by + bh * 0.28, bw * 0.14, bh * 0.36);
         ctx.fillRect(bx + bw * 0.28, by + bh * 0.28, bw * 0.14, bh * 0.36);
         ctx.fillStyle = "#cbd5e1";
-        ctx.font = "700 9.5px sans-serif";
-        ctx.fillText(this.bp.sectionProfile.buildingLabel || "CONTROL ROOM · BLOWERS · PANEL", bx + bw * 0.46, by + bh * 0.48, bw * 0.52);
+        ctx.font = `700 ${Math.max(6.2, 9.2 * lblComp).toFixed(2)}px sans-serif`;
+        ctx.fillText(this.bp.sectionProfile.buildingLabel || "CONTROL ROOM · BLOWERS · PANEL", bx + bw * 0.46, by + bh * 0.48, bw * 0.50);
       }
 
       // Overhead Air Header D114 SSP + drop pipes
@@ -687,7 +747,7 @@
         const airEnd = sx(this.bp.sectionProfile.airEndX !== undefined ? this.bp.sectionProfile.airEndX : 24.0);
         const dropList = Array.isArray(this.bp.sectionProfile.airDrops) ? this.bp.sectionProfile.airDrops : [13.6];
         ctx.strokeStyle = "#38bdf8";
-        ctx.lineWidth = 2.4;
+        ctx.lineWidth = Math.max(0.95, 2.2 * lineComp);
         ctx.beginPath();
         ctx.moveTo(bx + bw * 0.5, hdrY);
         ctx.lineTo(airEnd, hdrY);
@@ -702,7 +762,7 @@
 
       // Ground grade line (+0.30)
       ctx.strokeStyle = "rgba(16, 185, 129, 0.45)";
-      ctx.lineWidth = 2;
+      ctx.lineWidth = Math.max(0.85, 1.8 * lineComp);
       ctx.beginPath();
       ctx.moveTo(st.ox - 28, st.deckY);
       ctx.lineTo(st.ox + st.drawW + 28, st.deckY);
@@ -733,11 +793,11 @@
 
         // Animated water surface ripple
         ctx.strokeStyle = "rgba(125, 211, 252, 0.65)";
-        ctx.lineWidth = 1.6;
+        ctx.lineWidth = Math.max(0.7, 1.5 * lineComp);
         ctx.beginPath();
         for (let i = 0; i <= 12; i++) {
           const rx = cx + (cw / 12) * i;
-          const ry = wy + Math.sin(i * 0.9 + this.tick * 0.08) * 1.6;
+          const ry = wy + Math.sin(i * 0.9 + this.tick * 0.08) * 1.4;
           if (i === 0) ctx.moveTo(rx, ry); else ctx.lineTo(rx, ry);
         }
         ctx.stroke();
@@ -762,7 +822,7 @@
           ctx.fill();
 
           ctx.strokeStyle = "#4d7fa8";
-          ctx.lineWidth = 2;
+          ctx.lineWidth = Math.max(0.85, 1.8 * lineComp);
           ctx.beginPath();
           ctx.moveTo(cx, coneTopY);
           ctx.lineTo(cx + cw * 0.5 - pitW * 0.5, slabY);
@@ -773,29 +833,30 @@
           // Center feed stilling well in Clarifier
           if (cell.type === "hopper_clarifier") {
             ctx.strokeStyle = "#38bdf8";
-            ctx.lineWidth = 2;
+            ctx.lineWidth = Math.max(0.85, 1.8 * lineComp);
             ctx.strokeRect(cx + cw * 0.42, wy - 4, cw * 0.16, (slabY - wy) * 0.48);
           }
 
           // Label 30° slope
           if (this.layers.dims) {
             ctx.fillStyle = "#94a3b8";
-            ctx.font = "700 8.5px monospace";
+            ctx.font = `700 ${Math.max(5.8, 8.5 * lblComp).toFixed(2)}px monospace`;
             ctx.fillText("30°", cx + 4, slabY - 4);
           }
         }
 
-        // Animated rising bubbles in Anoxic/Aerobic/MBR cutaway
+        // Animated rising bubbles in Anoxic/Aerobic/MBR cutaway (delicate & zoom-harmonized)
         if ((cell.type === "anoxic_mix" || cell.type === "mbr_cells") && this.layers.air) {
-          ctx.fillStyle = "rgba(125, 211, 252, 0.55)";
+          ctx.fillStyle = "rgba(125, 211, 252, 0.50)";
           for (const b of this.secBubbles) {
+            const br = Math.max(0.75, b.r * 0.66 * zComp);
             ctx.beginPath();
-            ctx.arc(cx + b.u * cw, wy + b.v * (slabY - wy), b.r * 0.85, 0, Math.PI * 2);
+            ctx.arc(cx + b.u * cw, wy + b.v * (slabY - wy), br, 0, Math.PI * 2);
             ctx.fill();
           }
           if (cell.type === "mbr_cells") {
             ctx.strokeStyle = "#34d399";
-            ctx.lineWidth = 1.6;
+            ctx.lineWidth = Math.max(0.75, 1.5 * lineComp);
             for (let m = 1; m <= 5; m++) {
               const mx = cx + (cw * m) / 6;
               ctx.beginPath(); ctx.moveTo(mx, wy + 5); ctx.lineTo(mx, slabY - 12); ctx.stroke();
@@ -811,7 +872,7 @@
 
         // Concrete vertical walls
         ctx.strokeStyle = isSel ? "#ffffff" : "#47759e";
-        ctx.lineWidth = isSel ? 2.6 : 2.0;
+        ctx.lineWidth = Math.max(0.9, (isSel ? 2.4 : 1.8) * lineComp);
         ctx.strokeRect(cx, st.deckY, cw, ch);
 
         if (isSel) {
@@ -826,39 +887,48 @@
           ctx.fillRect(cx + cw - 4, holeY - 8, 8, 16);
           if (this.layers.dims) {
             ctx.fillStyle = "#fbbf24";
-            ctx.font = "700 8.5px monospace";
+            ctx.font = `700 ${Math.max(5.8, 8.5 * lblComp).toFixed(2)}px monospace`;
             ctx.fillText("HOLE -3.00", cx + cw - 30, holeY - 12);
           }
           // Particles dipping under scum through submerged opening!
           if (this.layers.flow) {
+            const hDotR = Math.max(0.85, 1.9 * zComp);
             ctx.fillStyle = "#f59e0b";
             for (const d of this.secHoleDots) {
               const hx = (cx + cw + 26) - d.t * 52;
               const hy = holeY + Math.sin(d.t * Math.PI) * 5;
-              ctx.beginPath(); ctx.arc(hx, hy, 2.3, 0, Math.PI * 2); ctx.fill();
+              ctx.beginPath(); ctx.arc(hx, hy, hDotR, 0, Math.PI * 2); ctx.fill();
             }
           }
         }
 
-        // Cell label
+        // Cell label (strictly bounded inside cell width with crisp dark halo)
+        const cellCodeFont = Math.max(5.5, Math.min(9.5 * lblComp, cw * 0.24));
+        ctx.save();
+        ctx.lineJoin = "round";
+        ctx.font = `800 ${cellCodeFont.toFixed(2)}px sans-serif`;
+        ctx.strokeStyle = "rgba(5, 13, 23, 0.85)";
+        ctx.lineWidth = Math.max(1.0, 2.2 * lineComp);
+        ctx.strokeText(cell.code, cx + 3, st.deckY + cellCodeFont + 3, Math.max(10, cw - 6));
         ctx.fillStyle = "#f1f5f9";
-        ctx.font = "800 9.5px sans-serif";
-        ctx.fillText(cell.code, cx + 4, st.deckY + 13);
-        if (cw > 62) {
+        ctx.fillText(cell.code, cx + 3, st.deckY + cellCodeFont + 3, Math.max(10, cw - 6));
+        if (cw > 62 || cw * effZoom > 110) {
           ctx.fillStyle = "#94a3b8";
-          ctx.font = "600 8.5px sans-serif";
-          ctx.fillText(cell.label, cx + 4, slabY + 21);
+          ctx.font = `600 ${Math.max(5.4, 8.2 * lblComp).toFixed(2)}px sans-serif`;
+          ctx.fillText(cell.label, cx + 3, slabY + 20, Math.max(14, cw - 6));
         }
+        ctx.restore();
       }
 
       // Draw Settling Flocs inside Hoppers
+      const flocR = Math.max(0.85, 1.85 * zComp);
       for (const f of this.secFlocs) {
         const cell = this.bp.sectionProfile.cells.find((c) => c.id === f.cell);
         if (!cell) continue;
         const cx = sx(cell.x), cw = cell.w * st.scale, wy = sy(cell.waterLevel);
         ctx.fillStyle = f.isClar ? "#10b981" : "#b45309";
         ctx.beginPath();
-        ctx.arc(cx + f.u * cw, wy + f.v * (slabY - wy), 2.3, 0, Math.PI * 2);
+        ctx.arc(cx + f.u * cw, wy + f.v * (slabY - wy), flocR, 0, Math.PI * 2);
         ctx.fill();
       }
 
@@ -873,14 +943,15 @@
         if (srcPts.length >= 2) {
           const rasPts = srcPts.map((pt) => ({ x: sx(pt.x), y: sy(pt.d !== undefined ? pt.d : 0.8) }));
           ctx.strokeStyle = "#eab308";
-          ctx.lineWidth = 2.4;
+          ctx.lineWidth = Math.max(0.95, 2.2 * lineComp);
           ctx.beginPath();
           rasPts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
           ctx.stroke();
+          const secRasR = Math.max(0.95, 2.2 * zComp);
           ctx.fillStyle = "#fde047";
           for (const d of this.rasDots) {
             const p = this._samplePolyline(rasPts, d.t);
-            ctx.beginPath(); ctx.arc(p.x, p.y, 2.8, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(p.x, p.y, secRasR, 0, Math.PI * 2); ctx.fill();
           }
         }
       }
@@ -889,7 +960,7 @@
       if (this.layers.dims) {
         const el = this.bp.sectionProfile.elevLabels || { top: "+0.30", mid: "-3.00", bot: "-4.70" };
         ctx.fillStyle = "#94a3b8";
-        ctx.font = "700 9px monospace";
+        ctx.font = `700 ${Math.max(6.0, 9 * lblComp).toFixed(2)}px monospace`;
         ctx.fillText(el.top, st.ox - 42, st.deckY + 3);
         ctx.fillText(el.mid, st.ox - 42, sy(3.0) + 3);
         ctx.fillText(el.bot, st.ox - 42, slabY + 3);
