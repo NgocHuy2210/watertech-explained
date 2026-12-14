@@ -96,11 +96,15 @@
 
   function resize() {
     const dpr = CAPTURE ? 1 : Math.min(window.devicePixelRatio || 1, 2);
-    const rect = CAPTURE ? { width: window.innerWidth, height: window.innerHeight } : canvas.getBoundingClientRect();
+    const rect = CAPTURE ? { width: window.innerWidth, height: window.innerHeight } : (canvas.parentElement || canvas).getBoundingClientRect();
     const cw = Math.max(320, rect.width || window.innerWidth);
     const ch = Math.max(220, rect.height || window.innerHeight);
-    canvas.width = Math.floor(cw * dpr);
-    canvas.height = Math.floor(ch * dpr);
+    const nw = Math.floor(cw * dpr), nh = Math.floor(ch * dpr);
+    if (canvas.width !== nw || canvas.height !== nh) {
+      canvas.width = nw;
+      canvas.height = nh;
+      if (typeof draw === "function") try { draw(); } catch (_) {}
+    }
   }
   window.addEventListener("resize", resize);
   if (typeof ResizeObserver !== "undefined" && canvas.parentElement) {
@@ -256,7 +260,7 @@
     document.head.appendChild(gc);
   }
 </script>
-<script defer src="../assets/i18n.js?v=19"></script>
+<script defer src="../assets/i18n.js?v=20"></script>
 <script defer src="../assets/watertech_chat.js?v=8"></script>
 </body>
 </html>

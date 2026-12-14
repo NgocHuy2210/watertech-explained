@@ -43,6 +43,9 @@
       genericNote: "Tap a quick question below or ask the AI Tutor with live simulation parameters attached.",
       detectedLabel: "Selected element",
       pinchTip: "Pinch with 2 fingers or double-tap to zoom",
+      fullscreen: "Full Screen",
+      exitFullscreen: "Exit",
+      zoomSlider: "Zoom level",
     },
     vi: {
       zoomIn: "Phóng to",
@@ -63,6 +66,9 @@
       genericNote: "Chọn nhanh một câu hỏi bên dưới hoặc mở trợ lý AI — hệ thống tự gửi kèm thông số hiện tại của bài lab.",
       detectedLabel: "Khối / ký hiệu đã chọn",
       pinchTip: "Chụm 2 ngón tay hoặc chạm đúp để phóng to",
+      fullscreen: "Toàn màn",
+      exitFullscreen: "Thoát",
+      zoomSlider: "Thanh phóng to/thu nhỏ",
     },
     es: {
       zoomIn: "Acercar",
@@ -83,6 +89,9 @@
       genericNote: "Elige una pregunta rápida o abre el tutor de IA con los parámetros actuales del laboratorio.",
       detectedLabel: "Elemento seleccionado",
       pinchTip: "Pellizca con 2 dedos o toca dos veces para hacer zoom",
+      fullscreen: "Pantalla",
+      exitFullscreen: "Salir",
+      zoomSlider: "Nivel de zoom",
     },
     ja: {
       zoomIn: "拡大",
@@ -103,6 +112,9 @@
       genericNote: "下のボタンからそのままAI講師へ質問できます（現在の運転条件も自動送信されます）。",
       detectedLabel: "選択した要素",
       pinchTip: "2本指ピンチまたはダブルタップで拡大",
+      fullscreen: "全画面",
+      exitFullscreen: "閉じる",
+      zoomSlider: "ズーム倍率",
     },
     zh: {
       zoomIn: "放大",
@@ -123,6 +135,9 @@
       genericNote: "点击下方快捷问题即可向 AI 提问，系统会自动附带当前仿真参数。",
       detectedLabel: "已选对象",
       pinchTip: "双指捏合或双击画面即可缩放",
+      fullscreen: "全屏",
+      exitFullscreen: "退出",
+      zoomSlider: "缩放滑块",
     },
   };
 
@@ -563,54 +578,112 @@
       position: relative !important;
       overflow: hidden !important;
     }
+    html.wt-ci-fs-lock,
+    html.wt-ci-fs-lock body {
+      overflow: hidden !important;
+      overscroll-behavior: none !important;
+    }
+    .wt-ci-host.wt-ci-fs {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 99980 !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      max-width: none !important;
+      max-height: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      background: var(--bg, #050d17) !important;
+    }
+    html[data-theme="light"] .wt-ci-host.wt-ci-fs {
+      background: #f8fafc !important;
+    }
     .wt-ci-canvas {
       transform-origin: 0 0 !important;
       will-change: transform;
       touch-action: pan-y;
     }
+    .wt-ci-host.wt-ci-fs .wt-ci-canvas,
+    .wt-ci-canvas.wt-ci-zoomed,
+    .wt-ci-canvas.wt-ci-inspect {
+      touch-action: none;
+    }
     .wt-ci-canvas.wt-ci-zoomed {
       cursor: grab;
-      touch-action: none;
     }
     .wt-ci-canvas.wt-ci-zoomed.wt-ci-panning {
       cursor: grabbing;
     }
     .wt-ci-canvas.wt-ci-inspect {
       cursor: crosshair !important;
-      touch-action: none;
     }
     .wt-ci-bar {
-      position: absolute;
-      bottom: 8px;
-      right: 8px;
-      z-index: 45;
-      display: inline-flex;
+      flex: 0 0 auto;
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
       align-items: center;
-      gap: 4px;
-      padding: 4px;
-      border-radius: 999px;
-      background: rgba(6, 17, 31, 0.86);
-      border: 1px solid rgba(56, 189, 248, 0.36);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.38);
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 10px;
+      background: rgba(6, 17, 31, 0.94);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.24);
       user-select: none;
       -webkit-user-select: none;
       touch-action: manipulation;
+      z-index: 45;
     }
-    .wt-ci-bar.wt-ci-bottom-left {
-      top: auto;
-      right: auto;
-      bottom: 10px;
-      left: 10px;
+    .wt-ci-bar.wt-ci-bar-fs {
+      position: fixed !important;
+      left: max(10px, env(safe-area-inset-left, 0px));
+      right: max(10px, env(safe-area-inset-right, 0px));
+      bottom: max(10px, env(safe-area-inset-bottom, 0px));
+      width: auto !important;
+      max-width: 560px;
+      margin: 0 auto;
+      z-index: 99985 !important;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(6, 17, 31, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
     }
     html[data-theme="light"] .wt-ci-bar {
-      background: rgba(255, 255, 255, 0.92);
-      border-color: rgba(2, 132, 199, 0.34);
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+      background: rgba(248, 250, 252, 0.96);
+      border-color: rgba(2, 132, 199, 0.22);
+    }
+    html[data-theme="light"] .wt-ci-bar.wt-ci-bar-fs {
+      background: rgba(255, 255, 255, 0.95);
+      border-color: rgba(2, 132, 199, 0.36);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18);
+    }
+    .wt-ci-zoom-grp {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex: 1 1 auto;
+      min-width: 0;
+      max-width: 240px;
+    }
+    .wt-ci-slider {
+      flex: 1 1 60px;
+      min-width: 48px;
+      height: 24px;
+      margin: 0;
+      accent-color: #38bdf8;
+      cursor: pointer;
+      touch-action: pan-x;
+    }
+    html[data-theme="light"] .wt-ci-slider {
+      accent-color: #0284c7;
     }
     .wt-ci-btn {
       position: relative;
+      flex: 0 0 auto;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -619,11 +692,12 @@
       min-height: 28px;
       padding: 0 8px;
       border-radius: 999px;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      background: rgba(15, 36, 61, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(15, 36, 61, 0.9);
       color: #e2e8f0;
-      font: 700 12px/1 "Inter", "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+      font: 700 11.5px/1 "Inter", "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
       cursor: pointer;
+      white-space: nowrap;
       transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
     }
     .wt-ci-btn:hover {
@@ -644,15 +718,17 @@
     }
     .wt-ci-btn.wt-ci-reset {
       font-size: 11px;
-      padding: 0 7px;
+      padding: 0 6px;
+      min-width: 38px;
       color: #7dd3fc;
-      display: none;
     }
-    .wt-ci-btn.wt-ci-reset.show {
-      display: inline-flex;
+    .wt-ci-btn.wt-ci-fs-btn.wt-ci-fs-on {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: rgba(248, 113, 113, 0.65);
+      color: #fecaca;
     }
     html[data-theme="light"] .wt-ci-btn {
-      background: #f1f5f9;
+      background: #ffffff;
       color: #0f172a;
       border-color: #cbd5e1;
     }
@@ -668,27 +744,31 @@
     html[data-theme="light"] .wt-ci-btn.wt-ci-reset {
       color: #0369a1;
     }
+    html[data-theme="light"] .wt-ci-btn.wt-ci-fs-btn.wt-ci-fs-on {
+      background: #fef2f2;
+      border-color: #ef4444;
+      color: #b91c1c;
+    }
+    @media (max-width: 420px) {
+      .wt-ci-bar { padding: 4px 6px; gap: 4px; }
+      .wt-ci-btn { padding: 0 6px; font-size: 11px; }
+      .wt-ci-btn.wt-ci-fs-btn .wt-ci-fs-lbl { display: none; }
+      .wt-ci-bar.wt-ci-bar-fs .wt-ci-fs-btn .wt-ci-fs-lbl { display: inline; }
+    }
     @media (pointer: coarse) {
       .wt-ci-btn {
-        min-height: 34px;
-        min-width: 34px;
-        padding: 0 10px;
-        font-size: 12.5px;
+        min-height: 32px;
+        min-width: 32px;
       }
       .wt-ci-btn.wt-ci-icon {
-        width: 34px;
-        font-size: 17px;
-      }
-      .wt-ci-btn::after {
-        content: "";
-        position: absolute;
-        inset: -4px;
+        width: 32px;
+        font-size: 16px;
       }
     }
     .wt-ci-banner {
       position: absolute;
       left: 50%;
-      top: 8px;
+      top: 10px;
       transform: translateX(-50%);
       z-index: 44;
       max-width: calc(100% - 20px);
@@ -877,6 +957,7 @@
     let tx = 0;
     let ty = 0;
     let inspectMode = false;
+    let isFullscreen = false;
 
     // Pointer tracking
     const pointers = new Map();
@@ -892,20 +973,26 @@
     let longPressTimer = null;
     let longPressTriggered = false;
 
-    // --- Build Floating Toolbar ---
+    // --- Build Docked Slim Control Strip (sits cleanly ABOVE canvas; docks at bottom in Full-Screen) ---
     const bar = document.createElement("div");
     bar.className = "wt-ci-bar";
-    if (host.querySelector(".canvas-top-tools")) {
-      bar.classList.add("wt-ci-bottom-left");
-    }
     bar.setAttribute("role", "toolbar");
     bar.innerHTML = `
-      <button type="button" class="wt-ci-btn wt-ci-icon" data-act="out">−</button>
-      <button type="button" class="wt-ci-btn wt-ci-reset" data-act="reset">1:1</button>
-      <button type="button" class="wt-ci-btn wt-ci-icon" data-act="in">+</button>
+      <button type="button" class="wt-ci-btn wt-ci-fs-btn" data-act="fs"><span class="wt-ci-fs-ico" aria-hidden="true">⛶</span><span class="wt-ci-fs-lbl"></span></button>
+      <div class="wt-ci-zoom-grp">
+        <button type="button" class="wt-ci-btn wt-ci-icon" data-act="out">−</button>
+        <input type="range" class="wt-ci-slider" min="1" max="4" step="0.05" value="1" />
+        <button type="button" class="wt-ci-btn wt-ci-icon" data-act="in">+</button>
+        <button type="button" class="wt-ci-btn wt-ci-reset" data-act="reset">1.0×</button>
+      </div>
       <button type="button" class="wt-ci-btn" data-act="inspect"><span aria-hidden="true">🎯</span><span class="wt-ci-lbl"></span></button>
     `;
-    host.appendChild(bar);
+    const barOrigParent = host.parentElement;
+    if (barOrigParent) {
+      barOrigParent.insertBefore(bar, host);
+    } else {
+      host.appendChild(bar);
+    }
 
     const banner = document.createElement("div");
     banner.className = "wt-ci-banner";
@@ -933,8 +1020,12 @@
     `;
     document.body.appendChild(card);
 
+    const btnFs = bar.querySelector('[data-act="fs"]');
+    const icoFs = bar.querySelector(".wt-ci-fs-ico");
+    const lblFs = bar.querySelector(".wt-ci-fs-lbl");
     const btnOut = bar.querySelector('[data-act="out"]');
     const btnIn = bar.querySelector('[data-act="in"]');
+    const slider = bar.querySelector(".wt-ci-slider");
     const btnReset = bar.querySelector('[data-act="reset"]');
     const btnInspect = bar.querySelector('[data-act="inspect"]');
     const lblInspect = bar.querySelector(".wt-ci-lbl");
@@ -942,10 +1033,16 @@
 
     function syncLabels() {
       const u = getUI();
+      btnFs.setAttribute("aria-label", isFullscreen ? u.exitFullscreen : u.fullscreen);
+      btnFs.title = isFullscreen ? u.exitFullscreen : u.fullscreen;
+      icoFs.textContent = isFullscreen ? "✕" : "⛶";
+      lblFs.textContent = isFullscreen ? u.exitFullscreen : u.fullscreen;
       btnIn.setAttribute("aria-label", u.zoomIn);
       btnIn.title = u.zoomIn;
       btnOut.setAttribute("aria-label", u.zoomOut);
       btnOut.title = u.zoomOut;
+      slider.setAttribute("aria-label", u.zoomSlider);
+      slider.title = u.zoomSlider;
       btnReset.setAttribute("aria-label", u.resetZoom);
       btnReset.title = u.resetZoom;
       btnInspect.setAttribute("aria-label", u.inspectTitle);
@@ -974,26 +1071,27 @@
     }
 
     function applyTransform(smooth) {
-      canvas.style.transition = smooth ? "transform 0.18s cubic-bezier(0.22, 1, 0.36, 1)" : "none";
+      canvas.style.transition = smooth ? "transform 0.16s cubic-bezier(0.22, 1, 0.36, 1)" : "none";
       if (scale <= 1.001) {
         canvas.style.transform = "";
         canvas.classList.remove("wt-ci-zoomed");
-        btnReset.classList.remove("show");
-        btnReset.textContent = "1:1";
+        btnReset.textContent = "1.0×";
+        slider.value = "1";
       } else {
         canvas.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
         canvas.classList.add("wt-ci-zoomed");
-        btnReset.classList.add("show");
         btnReset.textContent = `${scale.toFixed(1)}×`;
+        slider.value = scale.toFixed(2);
       }
     }
 
     function zoomAroundHostPoint(targetScale, hx, hy, smooth) {
       const prevS = scale;
+      const clampedTarget = Math.max(MIN_SCALE, Math.min(MAX_SCALE, targetScale));
       const next = clampTransform(
-        targetScale,
-        hx - ((hx - tx) / prevS) * Math.max(MIN_SCALE, Math.min(MAX_SCALE, targetScale)),
-        hy - ((hy - ty) / prevS) * Math.max(MIN_SCALE, Math.min(MAX_SCALE, targetScale))
+        clampedTarget,
+        hx - ((hx - tx) / prevS) * clampedTarget,
+        hy - ((hy - ty) / prevS) * clampedTarget
       );
       scale = next.s;
       tx = next.x;
@@ -1013,6 +1111,30 @@
       tx = 0;
       ty = 0;
       applyTransform(true);
+    }
+
+    function setFullscreen(on) {
+      const next = !!on;
+      if (next === isFullscreen) return;
+      isFullscreen = next;
+      closeCard();
+      host.classList.toggle("wt-ci-fs", isFullscreen);
+      bar.classList.toggle("wt-ci-bar-fs", isFullscreen);
+      btnFs.classList.toggle("wt-ci-fs-on", isFullscreen);
+      document.documentElement.classList.toggle("wt-ci-fs-lock", isFullscreen);
+      if (isFullscreen) {
+        document.body.appendChild(bar);
+      } else if (barOrigParent) {
+        barOrigParent.insertBefore(bar, host);
+      }
+      resetZoom();
+      syncLabels();
+      requestAnimationFrame(() => {
+        window.dispatchEvent(new Event("resize"));
+        if (window.__SIM__ && typeof window.__SIM__.resize === "function") {
+          try { window.__SIM__.resize(); } catch (_) {}
+        }
+      });
     }
 
     function setInspectMode(on) {
@@ -1165,6 +1287,7 @@
     function sendToChat(question) {
       closeCard();
       setInspectMode(false);
+      if (isFullscreen) setFullscreen(false);
       if (window.WaterTechChat && typeof window.WaterTechChat.ask === "function") {
         window.WaterTechChat.ask(question);
       } else if (window.WaterTechChat && typeof window.WaterTechChat.open === "function") {
@@ -1174,6 +1297,19 @@
 
     // --- Toolbar events ---
     bar.addEventListener("pointerdown", (e) => e.stopPropagation());
+    bar.addEventListener("touchstart", (e) => e.stopPropagation(), { passive: true });
+    btnFs.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setFullscreen(!isFullscreen);
+    });
+    slider.addEventListener("input", (e) => {
+      e.stopPropagation();
+      const val = parseFloat(slider.value) || 1;
+      const cx = (host.clientWidth || 320) / 2;
+      const cy = (host.clientHeight || 240) / 2;
+      zoomAroundHostPoint(val, cx, cy, false);
+      closeCard();
+    });
     btnIn.addEventListener("click", (e) => {
       e.stopPropagation();
       zoomByStep(1.45);
@@ -1203,8 +1339,13 @@
     });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        closeCard();
-        if (inspectMode) setInspectMode(false);
+        if (card.classList.contains("open")) {
+          closeCard();
+        } else if (inspectMode) {
+          setInspectMode(false);
+        } else if (isFullscreen) {
+          setFullscreen(false);
+        }
       }
     });
 
@@ -1532,6 +1673,8 @@
       reset: resetZoom,
       getScale: () => scale,
       setInspectMode,
+      setFullscreen,
+      isFullscreen: () => isFullscreen,
       inspectAt: (clientX, clientY) => openInspectCard(clientX, clientY),
     };
   }

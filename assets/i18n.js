@@ -1645,7 +1645,14 @@
     syncTopbarH();
     requestAnimationFrame(syncTopbarH);
     if (typeof ResizeObserver !== "undefined") {
-      new ResizeObserver(syncTopbarH).observe(bar);
+      let roRaf = 0;
+      new ResizeObserver(() => {
+        if (roRaf) return;
+        roRaf = requestAnimationFrame(() => {
+          roRaf = 0;
+          syncTopbarH();
+        });
+      }).observe(bar);
     } else {
       window.addEventListener("resize", syncTopbarH);
     }
@@ -1658,7 +1665,7 @@
     }
     if (!window.WaterTechCanvasInteract && !document.querySelector('script[src*="canvas_interact.js"]')) {
       const ci = document.createElement("script");
-      ci.src = "../assets/canvas_interact.js?v=2";
+      ci.src = "../assets/canvas_interact.js?v=3";
       ci.defer = true;
       document.body.appendChild(ci);
     }
