@@ -1816,6 +1816,18 @@
       }
     }
 
+    if (
+      window.self === window.top &&
+      location.protocol !== "file:" &&
+      !window.__WT_PRESENCE_ACTIVE__ &&
+      !document.querySelector('script[src*="presence_ping.js"]')
+    ) {
+      const pp = document.createElement("script");
+      pp.src = isSim ? "../assets/presence_ping.js?v=1" : "assets/presence_ping.js?v=1";
+      pp.defer = true;
+      document.body.appendChild(pp);
+    }
+
     setLang(currentLang);
   }
 
