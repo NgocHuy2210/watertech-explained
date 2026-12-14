@@ -370,9 +370,10 @@
 
   function draw() {
     const portrait = (canvas.height > canvas.width * 1.05) || (!CAPTURE && window.innerWidth < 700 && window.innerHeight > window.innerWidth);
-    const W = CAPTURE ? canvas.width : (portrait ? 1080 : 1600);
-    const minH = portrait ? 1150 : 760;
-    const H = CAPTURE ? canvas.height : Math.max(minH, Math.round(W * (canvas.height / canvas.width)));
+    const aspect = canvas.width / Math.max(1, canvas.height);
+    const minH = portrait ? 1150 : 600;
+    const H = CAPTURE ? canvas.height : (portrait ? Math.max(minH, Math.round(1080 / aspect)) : Math.max(minH, Math.min(760, Math.round(1380 / aspect))));
+    const W = CAPTURE ? canvas.width : (portrait ? 1080 : Math.max(1220, Math.min(1820, Math.round(H * aspect))));
     const vScale = CAPTURE ? 1 : Math.min(canvas.width / W, canvas.height / H);
     const offX = CAPTURE ? 0 : Math.round((canvas.width - W * vScale) / 2);
     const offY = CAPTURE ? 0 : Math.round((canvas.height - H * vScale) / 2);
@@ -385,9 +386,9 @@
     for (let x = 0; x < W; x += gs) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
     for (let y = 0; y < H; y += gs) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
 
-    const padX = CAPTURE ? (portrait ? 44 : 64) : (portrait ? 38 : 50);
-    const topY = CAPTURE ? (portrait ? 186 : 92) : (portrait ? 24 : 18);
-    const botY = CAPTURE ? (portrait ? H - 350 : H - 175) : (H - (portrait ? 24 : 20));
+    const padX = CAPTURE ? (portrait ? 44 : 64) : (portrait ? 34 : 32);
+    const topY = CAPTURE ? (portrait ? 186 : 92) : (portrait ? 22 : 14);
+    const botY = CAPTURE ? (portrait ? H - 350 : H - 175) : (H - (portrait ? 22 : 14));
 
     if (state.scene === "pore_scale") {
       drawPoreScaleScene(W, H, padX, topY, botY, portrait);
@@ -402,7 +403,7 @@
     const statusCol = m.ok ? "#10b981" : (m.roFouling || !state.ro ? "#ef4444" : "#f59e0b");
 
     // Top 4 Telemetry KPIs
-    const kpiH = portrait ? 118 : 86;
+    const kpiH = portrait ? 124 : 92;
     const gap = portrait ? 12 : 16;
     const cardW = (W - padX * 2 - gap * 3) / 4;
     const kpis = [
@@ -418,16 +419,16 @@
       ctx.lineWidth = i === 3 ? 3 : 2;
       rrect(cx, topY, cardW, kpiH, 14); ctx.fill(); ctx.stroke();
       ctx.textAlign = "center";
-      ctx.fillStyle = "#94a3b8"; ctx.font = `800 ${portrait ? 13 : 12.5}px Inter, sans-serif`;
-      ctx.fillText(k.lbl, cx + cardW / 2, topY + (portrait ? 26 : 21));
-      ctx.fillStyle = k.col; ctx.font = `900 ${portrait ? 30 : 27}px Inter, sans-serif`;
-      ctx.fillText(k.val, cx + cardW / 2, topY + (portrait ? 68 : 54));
-      ctx.fillStyle = "#cbd5e1"; ctx.font = `700 ${portrait ? 13 : 12}px Inter, sans-serif`;
-      ctx.fillText(k.sub, cx + cardW / 2, topY + (portrait ? 98 : 74));
+      ctx.fillStyle = "#94a3b8"; ctx.font = `800 ${portrait ? 15 : 14.5}px Inter, sans-serif`;
+      ctx.fillText(k.lbl, cx + cardW / 2, topY + (portrait ? 28 : 23), cardW - 18);
+      ctx.fillStyle = k.col; ctx.font = `900 ${portrait ? 34 : 31}px Inter, sans-serif`;
+      ctx.fillText(k.val, cx + cardW / 2, topY + (portrait ? 72 : 58), cardW - 18);
+      ctx.fillStyle = "#cbd5e1"; ctx.font = `700 ${portrait ? 15 : 14.5}px Inter, sans-serif`;
+      ctx.fillText(k.sub, cx + cardW / 2, topY + (portrait ? 104 : 80), cardW - 18);
     });
 
     // Main Multi-Barrier Flow Train Viewport
-    const sceneTop = topY + kpiH + (portrait ? 20 : 16);
+    const sceneTop = topY + kpiH + (portrait ? 18 : 14);
     const sceneH = botY - sceneTop;
     const sceneW = W - padX * 2;
     ctx.save();
@@ -435,8 +436,8 @@
 
     // Water channel geometry with dedicated non-overlapping Y-lanes:
     // Lane 1 (top): Inlet & Outlet banners | Lane 2: 3 Barrier headers | Channel | Lane 3: Rejects + Legend
-    const chanTop = sceneTop + sceneH * (portrait ? (state.callout ? 0.34 : 0.27) : (state.callout ? 0.30 : 0.28));
-    const chanH = sceneH * (portrait ? (state.callout ? 0.44 : 0.50) : 0.48);
+    const chanTop = sceneTop + sceneH * (portrait ? (state.callout ? 0.34 : 0.27) : (state.callout ? 0.31 : 0.29));
+    const chanH = sceneH * (portrait ? (state.callout ? 0.44 : 0.50) : 0.45);
     const waterG = ctx.createLinearGradient(padX, 0, padX + sceneW, 0);
     waterG.addColorStop(0.00, "rgba(120, 82, 42, 0.65)");
     waterG.addColorStop(0.22, state.uf ? "rgba(24, 90, 128, 0.55)" : "rgba(120, 82, 42, 0.55)");
@@ -453,26 +454,27 @@
 
     // Lane 1: Inlet & Outlet Banners strictly in top header strip (NEVER collides with Barrier labels!)
     const hdrY1 = sceneTop + (portrait ? 30 : 28);
-    const hdrY2 = sceneTop + (portrait ? 52 : 48);
+    const hdrY2 = sceneTop + (portrait ? 54 : 50);
     ctx.textAlign = "left";
-    ctx.fillStyle = "#fcd34d"; ctx.font = `900 ${portrait ? 16 : 14.5}px Inter, sans-serif`;
+    ctx.fillStyle = "#fcd34d"; ctx.font = `900 ${portrait ? 18 : 17.5}px Inter, sans-serif`;
     ctx.fillText("INLET · SECONDARY SEWAGE", padX + 20, hdrY1);
-    ctx.fillStyle = "#94a3b8"; ctx.font = `700 ${portrait ? 14 : 12.5}px Inter, sans-serif`;
+    ctx.fillStyle = "#94a3b8"; ctx.font = `700 ${portrait ? 15.5 : 15}px Inter, sans-serif`;
     ctx.fillText("12 NTU · 520 mg/L TDS", padX + 20, hdrY2);
 
     ctx.textAlign = "right";
-    ctx.fillStyle = m.ok ? "#34d399" : "#f87171"; ctx.font = `900 ${portrait ? 16 : 14.5}px Inter, sans-serif`;
+    ctx.fillStyle = m.ok ? "#34d399" : "#f87171"; ctx.font = `900 ${portrait ? 18 : 17.5}px Inter, sans-serif`;
     ctx.fillText(m.ok ? "OUTLET · ULTRA-PURE NEWATER" : "OUTLET · UNSAFE EFFLUENT!", padX + sceneW - 20, hdrY1);
-    ctx.fillStyle = "#94a3b8"; ctx.font = `700 ${portrait ? 14 : 12.5}px Inter, sans-serif`;
+    ctx.fillStyle = "#94a3b8"; ctx.font = `700 ${portrait ? 15.5 : 15}px Inter, sans-serif`;
     ctx.fillText(m.ok ? "0.05 NTU · Wafer-Fab & Reservoir" : "Barrier Compromised!", padX + sceneW - 20, hdrY2);
 
     // Stage X positions (evenly spaced across 22% / 50% / 78%)
     const ufX = padX + sceneW * 0.22;
     const roX = padX + sceneW * 0.50;
     const uvX = padX + sceneW * 0.78;
+    const rejY = chanTop + chanH + (portrait ? 44 : 40);
 
     // Draw Barrier #1: MF/UF Hollow-Fiber Module
-    const bW = portrait ? 44 : 52;
+    const bW = portrait ? 46 : 54;
     ctx.save();
     ctx.fillStyle = state.uf ? "rgba(56, 189, 248, 0.22)" : "rgba(239, 68, 68, 0.14)";
     ctx.strokeStyle = state.uf ? "#38bdf8" : "#ef4444"; ctx.lineWidth = 3;
@@ -485,16 +487,16 @@
     }
     ctx.textAlign = "center";
     ctx.fillStyle = state.uf ? "#7dd3fc" : "#fca5a5";
-    ctx.font = `900 ${portrait ? 16 : 15}px Inter, sans-serif`;
-    ctx.fillText(state.uf ? "1. MF / UF" : "1. UF BYPASSED!", ufX, chanTop - 42);
-    ctx.fillStyle = "#94a3b8"; ctx.font = `700 ${portrait ? 13 : 12.5}px Inter, sans-serif`;
+    ctx.font = `900 ${portrait ? 19 : 19}px Inter, sans-serif`;
+    ctx.fillText(state.uf ? "1. MF / UF" : "1. UF BYPASSED!", ufX, chanTop - 46);
+    ctx.fillStyle = "#94a3b8"; ctx.font = `700 ${portrait ? 15.5 : 15.5}px Inter, sans-serif`;
     ctx.fillText("0.04 μm Hollow Fiber", ufX, chanTop - 22);
-    ctx.fillStyle = "#cbd5e1";
-    ctx.fillText("Backwash Reject ↓", ufX, chanTop + chanH + 34);
+    ctx.fillStyle = "#e2e8f0"; ctx.font = `800 ${portrait ? 17 : 17}px Inter, sans-serif`;
+    ctx.fillText("Backwash Reject ↓", ufX, rejY);
     ctx.restore();
 
     // Draw Barrier #2: High-Pressure Reverse Osmosis Vessel
-    const roW = portrait ? 56 : 68;
+    const roW = portrait ? 58 : 70;
     ctx.save();
     ctx.fillStyle = state.ro ? (m.roFouling ? "rgba(245, 158, 11, 0.30)" : "rgba(16, 185, 129, 0.22)") : "rgba(239, 68, 68, 0.14)";
     ctx.strokeStyle = state.ro ? (m.roFouling ? "#f59e0b" : "#10b981") : "#ef4444"; ctx.lineWidth = 3;
@@ -507,16 +509,16 @@
     }
     ctx.textAlign = "center";
     ctx.fillStyle = state.ro ? (m.roFouling ? "#fbbf24" : "#34d399") : "#fca5a5";
-    ctx.font = `900 ${portrait ? 16 : 15}px Inter, sans-serif`;
-    ctx.fillText(state.ro ? (m.roFouling ? "2. RO FOULING!" : `2. RO (${Math.round(state.pressure)} bar)`) : "2. RO BYPASSED!", roX, chanTop - 44);
-    ctx.fillStyle = "#94a3b8"; ctx.font = `700 ${portrait ? 13 : 12.5}px Inter, sans-serif`;
+    ctx.font = `900 ${portrait ? 19 : 19}px Inter, sans-serif`;
+    ctx.fillText(state.ro ? (m.roFouling ? "2. RO FOULING!" : `2. RO (${Math.round(state.pressure)} bar)`) : "2. RO BYPASSED!", roX, chanTop - 48);
+    ctx.fillStyle = "#94a3b8"; ctx.font = `700 ${portrait ? 15.5 : 15.5}px Inter, sans-serif`;
     ctx.fillText("0.0001 μm · Rejects Salts/Viruses", roX, chanTop - 24);
-    ctx.fillStyle = "#cbd5e1";
-    ctx.fillText(`Brine Reject (${Math.round(100 - m.recovery)}%) ↓`, roX, chanTop + chanH + 34);
+    ctx.fillStyle = "#e2e8f0"; ctx.font = `800 ${portrait ? 17 : 17}px Inter, sans-serif`;
+    ctx.fillText(`Brine Reject (${Math.round(100 - m.recovery)}%) ↓`, roX, rejY);
     ctx.restore();
 
     // Draw Barrier #3: UV-C + AOP Chamber (254 nm)
-    const uvW = portrait ? 52 : 62;
+    const uvW = portrait ? 54 : 64;
     ctx.save();
     const uvGlow = 0.22 + Math.sin(state.time * 6) * 0.08;
     ctx.fillStyle = state.uv ? `rgba(139, 92, 246, ${uvGlow + 0.14})` : "rgba(239, 68, 68, 0.14)";
@@ -530,9 +532,9 @@
     }
     ctx.textAlign = "center";
     ctx.fillStyle = state.uv ? "#c4b5fd" : "#fca5a5";
-    ctx.font = `900 ${portrait ? 16 : 15}px Inter, sans-serif`;
-    ctx.fillText(state.uv ? "3. UV-AOP" : "3. UV OFF!", uvX, chanTop - 42);
-    ctx.fillStyle = "#94a3b8"; ctx.font = `700 ${portrait ? 13 : 12.5}px Inter, sans-serif`;
+    ctx.font = `900 ${portrait ? 19 : 19}px Inter, sans-serif`;
+    ctx.fillText(state.uv ? "3. UV-AOP" : "3. UV OFF!", uvX, chanTop - 46);
+    ctx.fillStyle = "#94a3b8"; ctx.font = `700 ${portrait ? 15.5 : 15.5}px Inter, sans-serif`;
     ctx.fillText("254 nm + H₂O₂ Safety Lock", uvX, chanTop - 22);
     ctx.restore();
 
@@ -567,12 +569,12 @@
       legend.forEach((lg, i) => {
         const col = i % cols, row = Math.floor(i / cols);
         const lx = padX + 26 + col * colW;
-        const ly = sceneTop + sceneH - (row === 0 ? 44 : 18);
+        const ly = sceneTop + sceneH - (row === 0 ? 48 : 18);
         ctx.fillStyle = lg[0];
-        ctx.beginPath(); ctx.arc(lx, ly - 4, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(lx, ly - 5, 6, 0, Math.PI * 2); ctx.fill();
         ctx.textAlign = "left";
-        ctx.fillStyle = "#cbd5e1"; ctx.font = `700 14px Inter, sans-serif`;
-        ctx.fillText(lg[1], lx + 11, ly);
+        ctx.fillStyle = "#cbd5e1"; ctx.font = `700 16px Inter, sans-serif`;
+        ctx.fillText(lg[1], lx + 12, ly, colW - 22);
       });
     } else {
       const legY = sceneTop + sceneH - 22;
@@ -580,10 +582,10 @@
       legend.forEach((lg, i) => {
         const lx = padX + 24 + i * legStep;
         ctx.fillStyle = lg[0];
-        ctx.beginPath(); ctx.arc(lx, legY - 4, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(lx, legY - 5, 6, 0, Math.PI * 2); ctx.fill();
         ctx.textAlign = "left";
-        ctx.fillStyle = "#cbd5e1"; ctx.font = `700 12.5px Inter, sans-serif`;
-        ctx.fillText(lg[1], lx + 10, legY);
+        ctx.fillStyle = "#cbd5e1"; ctx.font = `700 15.5px Inter, sans-serif`;
+        ctx.fillText(lg[1], lx + 12, legY, legStep - 20);
       });
     }
 
@@ -684,7 +686,7 @@
     document.head.appendChild(s);
   }
 </script>
-<script defer src="../assets/i18n.js?v=27"></script>
+<script defer src="../assets/i18n.js?v=28"></script>
 <script defer src="../assets/watertech_chat.js?v=9"></script>
 </body>
 </html>
