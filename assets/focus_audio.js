@@ -393,35 +393,78 @@
     });
   }
 
+  const AUDIO_I18N = {
+    en: {
+      off: "Audio Off",
+      ready: "Focus Audio",
+      playingTitle: (n) => `Playing: ${n} (Click to mute)`,
+      mutedTitle: "Focus Audio Muted (Click to play)",
+      readyTitle: (n) => `Focus Audio Ready: ${n} (Auto-starts on first click)`,
+      skipTitle: "Next ambient track",
+      volTitle: "Volume",
+    },
+    vi: {
+      off: "Tắt nhạc",
+      ready: "Nhạc tập trung",
+      playingTitle: (n) => `Đang phát: ${n} (Bấm để tắt)`,
+      mutedTitle: "Đã tắt nhạc nền (Bấm để bật)",
+      readyTitle: (n) => `Nhạc tập trung: ${n} (Tự bật khi bấm chuột)`,
+      skipTitle: "Chuyển bản nhạc nền tiếp theo",
+      volTitle: "Âm lượng",
+    },
+    es: {
+      off: "Audio apagado",
+      ready: "Audio ambiental",
+      playingTitle: (n) => `Reproduciendo: ${n} (Clic para silenciar)`,
+      mutedTitle: "Audio ambiental silenciado (Clic para reproducir)",
+      readyTitle: (n) => `Audio ambiental listo: ${n} (Se inicia al primer clic)`,
+      skipTitle: "Siguiente pista ambiental",
+      volTitle: "Volumen",
+    },
+    ja: {
+      off: "BGMオフ",
+      ready: "集中BGM",
+      playingTitle: (n) => `再生中: ${n}（クリックでミュート）`,
+      mutedTitle: "集中BGMミュート中（クリックで再生）",
+      readyTitle: (n) => `集中BGM待機中: ${n}（初回クリックで自動再生）`,
+      skipTitle: "次の環境トラックへ",
+      volTitle: "音量",
+    },
+    zh: {
+      off: "关闭音乐",
+      ready: "专注音频",
+      playingTitle: (n) => `正在播放: ${n}（点击静音）`,
+      mutedTitle: "专注音频已静音（点击播放）",
+      readyTitle: (n) => `专注音频就绪: ${n}（首次点击自动播放）`,
+      skipTitle: "下一首环境音轨",
+      volTitle: "音量",
+    },
+  };
+
   function syncUI() {
     const track = TRACKS[trackIdx];
-    const isVi = (window.WaterTechI18n && typeof window.WaterTechI18n.getLang === "function")
-      ? window.WaterTechI18n.getLang() === "vi"
-      : (document.documentElement.lang === "vi");
+    const lang = (window.WaterTechI18n && typeof window.WaterTechI18n.getLang === "function")
+      ? window.WaterTechI18n.getLang()
+      : (document.documentElement.lang || "en");
+    const L = AUDIO_I18N[lang] || AUDIO_I18N.en;
     document.querySelectorAll(".wt-audio-pill").forEach((pill) => {
       const btn = pill.querySelector(".wt-audio-btn");
       const nameEl = pill.querySelector(".wt-audio-name");
+      const skipBtn = pill.querySelector(".wt-audio-skip");
+      const volEl = pill.querySelector(".wt-audio-vol");
       if (btn) {
         btn.classList.toggle("playing", isPlaying);
-        btn.title = isVi
-          ? (isPlaying
-              ? `Đang phát: ${track.name} (Bấm để tắt)`
-              : isMuted
-                ? "Đã tắt nhạc nền (Bấm để bật)"
-                : `Nhạc tập trung: ${track.name} (Tự bật khi bấm chuột)`)
-          : (isPlaying
-              ? `Playing: ${track.name} (Click to mute)`
-              : isMuted
-                ? "Focus Audio Muted (Click to play)"
-                : `Focus Audio Ready: ${track.name} (Auto-starts on first click)`);
+        btn.title = isPlaying
+          ? L.playingTitle(track.name)
+          : isMuted
+            ? L.mutedTitle
+            : L.readyTitle(track.name);
       }
       if (nameEl) {
-        nameEl.textContent = isPlaying
-          ? track.name
-          : isMuted
-            ? (isVi ? "Tắt nhạc" : "Audio Off")
-            : (isVi ? "Nhạc tập trung" : "Focus Audio");
+        nameEl.textContent = isPlaying ? track.name : isMuted ? L.off : L.ready;
       }
+      if (skipBtn) skipBtn.title = L.skipTitle;
+      if (volEl) volEl.title = L.volTitle;
     });
   }
   window.addEventListener("watertech:langchange", () => syncUI());
