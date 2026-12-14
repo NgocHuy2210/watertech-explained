@@ -44,6 +44,13 @@
       fullscreen: "Full Screen",
       exitFullscreen: "Exit",
       zoomSlider: "Zoom level",
+      expand: "Expand",
+      collapse: "Compact",
+      thinking: "Analyzing engineering physics...",
+      askPlaceholder: "Ask anything about this block...",
+      detailBtn: "Deep dive",
+      openChatLink: "Open full chat ↗",
+      sendLabel: "Send",
     },
     vi: {
       zoomIn: "Phóng to",
@@ -61,12 +68,19 @@
       chipMech: "Cơ chế?",
       chipDesign: "Thông số chuẩn?",
       chipTrouble: "Sự cố & xử lý?",
-      genericNote: "Chọn nhanh một câu hỏi bên dưới hoặc mở trợ lý AI — hệ thống tự gửi kèm thông số hiện tại của bài lab.",
+      genericNote: "Chọn nhanh một câu hỏi bên dưới hoặc nhập câu hỏi trực tiếp — không làm tắt chế độ toàn màn hình.",
       detectedLabel: "Khối / ký hiệu đã chọn",
       pinchTip: "Chụm 2 ngón tay hoặc chạm đúp để phóng to",
       fullscreen: "Toàn màn",
       exitFullscreen: "Thoát",
       zoomSlider: "Thanh phóng to/thu nhỏ",
+      expand: "Mở rộng",
+      collapse: "Thu gọn",
+      thinking: "Đang phân tích kỹ thuật...",
+      askPlaceholder: "Hỏi thêm về khối này...",
+      detailBtn: "Xem chi tiết sâu",
+      openChatLink: "Mở khung Chat ↗",
+      sendLabel: "Gửi",
     },
     es: {
       zoomIn: "Acercar",
@@ -84,12 +98,19 @@
       chipMech: "¿Cómo funciona?",
       chipDesign: "¿Parámetros?",
       chipTrouble: "¿Fallos típicos?",
-      genericNote: "Elige una pregunta rápida o abre el tutor de IA con los parámetros actuales del laboratorio.",
+      genericNote: "Elige una pregunta rápida o escribe tu consulta aquí mismo sin salir de pantalla completa.",
       detectedLabel: "Elemento seleccionado",
       pinchTip: "Pellizca con 2 dedos o toca dos veces para hacer zoom",
       fullscreen: "Pantalla",
       exitFullscreen: "Salir",
       zoomSlider: "Nivel de zoom",
+      expand: "Ampliar",
+      collapse: "Compacto",
+      thinking: "Analizando ingeniería...",
+      askPlaceholder: "Pregunta sobre este bloque...",
+      detailBtn: "Ver en detalle",
+      openChatLink: "Abrir chat ↗",
+      sendLabel: "Enviar",
     },
     ja: {
       zoomIn: "拡大",
@@ -107,12 +128,19 @@
       chipMech: "仕組みは？",
       chipDesign: "設計基準は？",
       chipTrouble: "トラブル対策",
-      genericNote: "下のボタンからそのままAI講師へ質問できます（現在の運転条件も自動送信されます）。",
+      genericNote: "全画面のまま下のボタンまたは入力欄からその場でAI解説を表示できます。",
       detectedLabel: "選択した要素",
       pinchTip: "2本指ピンチまたはダブルタップで拡大",
       fullscreen: "全画面",
       exitFullscreen: "閉じる",
       zoomSlider: "ズーム倍率",
+      expand: "拡大表示",
+      collapse: "縮小",
+      thinking: "技術解析中...",
+      askPlaceholder: "この要素について質問...",
+      detailBtn: "詳細解説",
+      openChatLink: "チャットで開く ↗",
+      sendLabel: "送信",
     },
     zh: {
       zoomIn: "放大",
@@ -130,12 +158,19 @@
       chipMech: "作用机理？",
       chipDesign: "设计参数？",
       chipTrouble: "常见故障？",
-      genericNote: "点击下方快捷问题即可向 AI 提问，系统会自动附带当前仿真参数。",
+      genericNote: "可直接在全屏弹窗内获取 AI 解析，无需跳出当前视角。",
       detectedLabel: "已选对象",
       pinchTip: "双指捏合或双击画面即可缩放",
       fullscreen: "全屏",
       exitFullscreen: "退出",
       zoomSlider: "缩放滑块",
+      expand: "展开详情",
+      collapse: "收起",
+      thinking: "正在进行工艺解析...",
+      askPlaceholder: "继续追问该构筑物...",
+      detailBtn: "深度解析",
+      openChatLink: "在主对话打开 ↗",
+      sendLabel: "发送",
     },
   };
 
@@ -232,8 +267,103 @@
       badge: "DO > 1.5 mg/L · NH₄⁺ → NO₃⁻",
     },
     {
+      id: "mbbr_cell",
+      match: /(?:MBBR|TK-05|BIOFILM|GIÁ THỂ|MEDIA SCREEN|D10|LECHO MÓVIL|流動床|移动床生物膜)/i,
+      titles: {
+        en: "MBBR Biofilm Reactor Cell (TK-05)",
+        vi: "Bể sinh học MBBR — Giá thể di động (TK-05)",
+        es: "Reactor biológico MBBR (TK-05)",
+        ja: "MBBR流動床生物膜槽（TK-05）",
+        zh: "MBBR 移动床生物膜池（TK-05）",
+      },
+      facts: {
+        en: "Uses 30–50% fill of HDPE carriers (SSA 500–800 m²/m³) kept rolling by coarse/medium aeration. Staged cells (TK-05A→C + backup) boost nitrification without sludge bulking.",
+        vi: "Chứa 30–50% giá thể HDPE lơ lửng (SSA 500–800 m²/m³) đảo trộn bằng khí nén. Chia ngăn nối tiếp (TK-05A→C + dự phòng) giúp tăng hiệu suất nitrat hóa và chống bùn khó lắng.",
+        es: "Emplea 30–50% de relleno de soportes HDPE (500–800 m²/m³) en movimiento continuo. Las celdas en serie mejoran la nitrificación sin bulking filamentoso.",
+        ja: "HDPE担体を30〜50%充填（比表面積500〜800 m²/m³）し曝気流動させます。多段セル構成によりバルキングを防ぎつつ高い硝化性能を実現します。",
+        zh: "投加 30–50% HDPE 悬浮填料（比表面积 500–800 m²/m³），多格串联兼顾高容积负荷与稳定硝化，避免污泥膨胀。",
+      },
+      badge: "30–50% HDPE Fill · SSA 500–800 m²/m³",
+    },
+    {
+      id: "eq_tank",
+      match: /(?:EQUALIZATION|TK-01|EQ TANK|BỂ ĐIỀU HÒA|ĐIỀU HÒA|ECUALIZACIÓN|流量調整槽|调节池)/i,
+      titles: {
+        en: "Equalization Basin (EQ · TK-01)",
+        vi: "Bể điều hòa lưu lượng & nồng độ (EQ · TK-01)",
+        es: "Tanque de ecualización (EQ · TK-01)",
+        ja: "流量調整槽（EQ · TK-01）",
+        zh: "调节池（EQ · TK-01）",
+      },
+      facts: {
+        en: "Buffers diurnal flow & COD surges (HRT 6–12 h, K_h = 1.5–2.5) with coarse-bubble mixing so downstream biological & membrane units see a steady hydraulic load.",
+        vi: "San phẳng dao động lưu lượng và tải COD theo giờ (HRT 6–12 h, K_h = 1,5–2,5) kèm sục khí xáo trộn đáy để cụm sinh học phía sau chạy ổn định, tránh sốc tải.",
+        es: "Amortigua picos diarios de caudal y COD (HRT 6–12 h, K_h = 1,5–2,5) con mezcla neumática para proteger el reactor biológico posterior.",
+        ja: "日内流量・負荷変動（HRT 6〜12時間、ピーク係数1.5〜2.5）を平準化し、後段の生物処理槽へのショック負荷を防ぎます。",
+        zh: "均质均量缓冲日内流量与 COD 波动（HRT 6–12 h，K_h = 1.5–2.5），池底穿孔曝气防沉积，保障生化系统稳定运行。",
+      },
+      badge: "HRT 6–12 h · Buffers Peak K_h",
+    },
+    {
+      id: "disinfection",
+      match: /(?:DISINFECTION|TK-08|KHỬ TRÙNG|CLASS A OUT|DESINFECCIÓN|消毒槽|消毒池)/i,
+      titles: {
+        en: "Disinfection & Class A Contact Tank (TK-08)",
+        vi: "Bể khử trùng & tiếp xúc đầu ra (TK-08)",
+        es: "Tanque de desinfección y contacto (TK-08)",
+        ja: "消毒槽・接触槽（TK-08）",
+        zh: "消毒接触池（TK-08）",
+      },
+      facts: {
+        en: "Provides serpentine baffle contact time (≥ 30 min at Q_peak for NaOCl, or UV 254 nm ≥ 40–100 mJ/cm²) to inactivate coliforms & pathogens before discharge/reuse.",
+        vi: "Bố trí vách ngăn zích-zắc đảm bảo thời gian tiếp xúc (≥ 30 phút ở Q_max với NaOCl, hoặc UV ≥ 40–100 mJ/cm²) nhằm diệt Coliform đạt chuẩn xả thải/tái sử dụng.",
+        es: "Bafles serpentinos garantizan ≥ 30 min de contacto a Q_max (NaOCl) o dosis UV ≥ 40–100 mJ/cm² para eliminar coliformes y patógenos.",
+        ja: "迂流バッフルでピーク時30分以上の接触時間（次亜塩素酸）またはUV照射を確保し、大腸菌群を確実に不活化します。",
+        zh: "折流隔墙保证峰值流量下 ≥ 30 min 接触时间（次氯酸钠）或 UV 剂量 ≥ 40–100 mJ/cm²，确保粪大肠菌群达标。",
+      },
+      badge: "CT ≥ 30 min @ Q_peak · UV / NaOCl",
+    },
+    {
+      id: "sludge_holding",
+      match: /(?:TK-10|SLUDGE HOLD|BỂ CHỨA BÙN|THICKENER|NÉN BÙN|ESPESADOR|汚泥貯留|贮泥池|浓缩池)/i,
+      titles: {
+        en: "Sludge Holding & Thickening Tank (TK-10)",
+        vi: "Bể chứa & nén bùn (TK-10)",
+        es: "Tanque espesador y retención de lodos (TK-10)",
+        ja: "汚泥濃縮・貯留槽（TK-10）",
+        zh: "污泥浓缩与贮泥池（TK-10）",
+      },
+      facts: {
+        en: "Concentrates waste sludge from ~0.8–1% to 2.5–3.5% DS (cutting volume by ~65%) before pumping to the dewatering press; supernatant returns to the EQ tank.",
+        vi: "Nén bùn dư từ ~0,8–1% lên 2,5–3,5% chất khô (giảm ~65% thể tích bơm ép) trước khi đưa lên máy ép bùn; nước tách bùn hồi về bể điều hòa.",
+        es: "Espesa el lodo purgado de ~1% a 2,5–3,5% MS (reduciendo ~65% el volumen) antes de la deshidratación; el sobrenadante retorna a ecualización.",
+        ja: "余剰汚泥を約1%から2.5〜3.5% DSへ濃縮（容積約65%削減）してから脱水機へ送泥し、上澄水は調整槽へ返送します。",
+        zh: "将剩余污泥由约 1% 浓缩至 2.5–3.5% 含固率（体积缩减约 65%）后再送入脱水机，上清液回流至调节池。",
+      },
+      badge: "1% → 3% DS · −65% Sludge Volume",
+    },
+    {
+      id: "control_room",
+      match: /(?:CONTROL ROOM|DEWATERING HOUSE|BLOWER HOUSE|PHÒNG ĐIỀU KHIỂN|NHÀ ĐIỀU HÀNH|SALA DE CONTROL|管理棟|控制室)/i,
+      titles: {
+        en: "Above-Deck Control, Blower & Dewatering House",
+        vi: "Nhà điều hành, máy thổi khí & ép bùn trên sàn",
+        es: "Sala de control, sopladores y deshidratación",
+        ja: "上部管理室・ブロワ室・脱水機室",
+        zh: "池顶控制室、鼓风机与脱水机房",
+      },
+      facts: {
+        en: "Mounted directly on the +0.30 m reinforced concrete top slab to save footprint: houses 2W+1S blowers, MCC/PLC panel, chemical dosing skids, and sludge dewatering.",
+        vi: "Bố trí ngay trên sàn nắp bê tông cốt thép cao độ +0,30 m để tối ưu diện tích đất: đặt máy thổi khí 2C+1D, tủ điện PLC/MCC, cụm bơm định lượng và máy ép bùn.",
+        es: "Ubicada sobre la losa superior (+0,30 m) para ahorrar terreno: aloja sopladores 2Op+1Res, tablero PLC/MCC, dosificación química y deshidratación.",
+        ja: "躯体上部スラブ（+0.30 m）上に集約配置し省スペース化を実現。ブロワ（常用2・予備1）、PLC制御盤、薬注・脱水設備を収容します。",
+        zh: "建于地下池体顶板（+0.30 m）上方集约省地，集中布置 2用1备鼓风机、PLC/MCC 控电柜、加药系统与污泥脱水机。",
+      },
+      badge: "+0.30 m Deck · 2W+1S Blowers + PLC",
+    },
+    {
       id: "anoxic_zone",
-      match: /(?:ANOXIC|THIẾU KHÍ|ANÓXICO|ANÓXICA|無酸素|缺氧|DENITRIFICATION|KHỬ NITRAT)/i,
+      match: /(?:ANOXIC|TK-04|THIẾU KHÍ|ANÓXICO|ANÓXICA|無酸素|缺氧|DENITRIFICATION|KHỬ NITRAT)/i,
       titles: {
         en: "Anoxic Zone (Denitrification)",
         vi: "Bể Thiếu khí (Anoxic · Khử nitrat)",
@@ -309,7 +439,7 @@
     },
     {
       id: "clarifier",
-      match: /(?:CLARIFIER|BỂ LẮNG|HOPPER|HỐ THU BÙN|SVI|RAS|SLUDGE BLANKET|CLARIFICADOR|沈殿池|二沉池|沉淀池)/i,
+      match: /(?:CLARIFIER|TK-06|SETTLING|BỂ LẮNG|HOPPER|HỐ THU BÙN|SVI|RAS|SLUDGE BLANKET|CLARIFICADOR|沈殿池|二沉池|沉淀池)/i,
       titles: {
         en: "Secondary Clarifier & Sludge Settling",
         vi: "Bể lắng thứ cấp & cơ chế lắng bùn",
@@ -802,24 +932,47 @@
       0% { transform: scale(0.5); opacity: 1; }
       100% { transform: scale(2.1); opacity: 0; }
     }
+    .wt-ci-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 99991;
+      background: rgba(2, 6, 18, 0.52);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+    }
+    .wt-ci-backdrop.open { display: block; }
     .wt-ci-card {
       position: fixed;
       z-index: 99992;
-      width: min(332px, calc(100vw - 24px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+      width: min(352px, calc(100vw - 24px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+      max-height: min(64dvh, 470px);
       background: rgba(7, 19, 34, 0.96);
       color: #f1f5f9;
-      border: 1px solid rgba(56, 189, 248, 0.52);
-      border-radius: 14px;
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      border-radius: 15px;
       padding: 12px 13px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       font-family: "Inter", "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
       display: none;
+      flex-direction: column;
+      overflow: hidden;
     }
     .wt-ci-card.open {
-      display: block;
+      display: flex;
       animation: wtCiPop 0.16s ease-out;
+    }
+    .wt-ci-card.expanded {
+      left: 50% !important;
+      top: 50% !important;
+      transform: translate(-50%, -50%) !important;
+      width: min(680px, calc(100vw - 24px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+      max-height: min(82dvh, 720px);
+      padding: 16px 18px;
+      border-color: rgba(56, 189, 248, 0.72);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
     }
     @keyframes wtCiPop {
       from { opacity: 0; transform: translateY(6px) scale(0.97); }
@@ -829,14 +982,21 @@
       background: rgba(255, 255, 255, 0.98);
       color: #0f172a;
       border-color: rgba(2, 132, 199, 0.45);
-      box-shadow: 0 16px 38px rgba(15, 23, 42, 0.2);
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.22);
     }
     .wt-ci-card-head {
+      flex: 0 0 auto;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 6px;
+    }
+    .wt-ci-head-acts {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
     .wt-ci-card-kicker {
       font-size: 10px;
@@ -848,24 +1008,40 @@
     }
     html[data-theme="light"] .wt-ci-card-kicker { color: #0284c7; }
     .wt-ci-card-title {
-      font-size: 14px;
+      font-size: 14.5px;
       font-weight: 800;
       line-height: 1.28;
       text-wrap: balance;
     }
-    .wt-ci-card-close {
+    .wt-ci-card.expanded .wt-ci-card-title { font-size: 17px; }
+    .wt-ci-card-iconbtn {
       flex: 0 0 auto;
       width: 28px;
       height: 28px;
       border-radius: 8px;
       border: 1px solid rgba(148, 163, 184, 0.28);
-      background: transparent;
+      background: rgba(15, 36, 61, 0.55);
       color: inherit;
-      font-size: 15px;
+      font-size: 14px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+    }
+    .wt-ci-card-iconbtn:hover {
+      border-color: #38bdf8;
+      background: rgba(2, 132, 199, 0.28);
+    }
+    html[data-theme="light"] .wt-ci-card-iconbtn {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+    .wt-ci-card-scroll {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding-right: 2px;
     }
     .wt-ci-card-badge {
       display: inline-block;
@@ -885,11 +1061,12 @@
     }
     .wt-ci-card-fact {
       font-size: 12.5px;
-      line-height: 1.45;
+      line-height: 1.48;
       color: #cbd5e1;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
       text-wrap: pretty;
     }
+    .wt-ci-card.expanded .wt-ci-card-fact { font-size: 13.5px; }
     html[data-theme="light"] .wt-ci-card-fact { color: #334155; }
     .wt-ci-chips {
       display: flex;
@@ -907,31 +1084,121 @@
       cursor: pointer;
       transition: background 0.14s ease, border-color 0.14s ease;
     }
-    .wt-ci-chip:hover {
-      background: rgba(2, 132, 199, 0.38);
+    .wt-ci-chip:hover,
+    .wt-ci-chip.active {
+      background: rgba(2, 132, 199, 0.42);
       border-color: #38bdf8;
+      color: #ffffff;
     }
     html[data-theme="light"] .wt-ci-chip {
       background: #f0f9ff;
       color: #0369a1;
       border-color: #7dd3fc;
     }
-    html[data-theme="light"] .wt-ci-chip:hover { background: #e0f2fe; }
-    .wt-ci-cta {
-      width: 100%;
-      padding: 9px 12px;
+    html[data-theme="light"] .wt-ci-chip:hover,
+    html[data-theme="light"] .wt-ci-chip.active {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #0284c7;
+    }
+    .wt-ci-ans-wrap {
+      display: none;
+      margin-bottom: 9px;
+      padding: 10px 11px;
+      border-radius: 11px;
+      background: rgba(11, 29, 51, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .wt-ci-ans-wrap.show { display: block; }
+    html[data-theme="light"] .wt-ci-ans-wrap {
+      background: #f8fafc;
+      border-color: #bae6fd;
+    }
+    .wt-ci-ans-q {
+      font-size: 11px;
+      font-weight: 700;
+      color: #7dd3fc;
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+    html[data-theme="light"] .wt-ci-ans-q { color: #0284c7; }
+    .wt-ci-ans-body {
+      font-size: 12.5px;
+      line-height: 1.54;
+      color: #e2e8f0;
+      word-break: break-word;
+    }
+    .wt-ci-card.expanded .wt-ci-ans-body {
+      font-size: 13.8px;
+      line-height: 1.62;
+    }
+    html[data-theme="light"] .wt-ci-ans-body { color: #1e293b; }
+    .wt-ci-ans-body p { margin: 0 0 7px; }
+    .wt-ci-ans-body p:last-child { margin-bottom: 0; }
+    .wt-ci-ans-body ul, .wt-ci-ans-body ol { margin: 4px 0 7px 17px; padding: 0; }
+    .wt-ci-ans-body li { margin-bottom: 4px; }
+    .wt-ci-ans-body strong { color: #7dd3fc; }
+    html[data-theme="light"] .wt-ci-ans-body strong { color: #0369a1; }
+    .wt-ci-ans-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .wt-ci-link-btn {
+      background: transparent;
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      border-radius: 999px;
+      padding: 4px 9px;
+      color: #7dd3fc;
+      font: 700 11px/1.2 "Inter", "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .wt-ci-link-btn:hover { background: rgba(56, 189, 248, 0.18); }
+    html[data-theme="light"] .wt-ci-link-btn {
+      color: #0369a1;
+      border-color: #7dd3fc;
+    }
+    .wt-ci-ask-form {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .wt-ci-ask-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(15, 36, 61, 0.85);
+      color: #f8fafc;
+      font: 500 12.5px/1.2 "Inter", "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+      outline: none;
+    }
+    .wt-ci-ask-input:focus { border-color: #38bdf8; }
+    .wt-ci-ask-input::placeholder { color: #94a3b8; }
+    html[data-theme="light"] .wt-ci-ask-input {
+      background: #f8fafc;
+      color: #0f172a;
+      border-color: #cbd5e1;
+    }
+    .wt-ci-ask-send {
+      flex: 0 0 auto;
+      padding: 8px 12px;
       border-radius: 10px;
       border: 0;
       background: linear-gradient(135deg, #0284c7, #10b981);
       color: #ffffff;
-      font: 700 12.5px/1.2 "Inter", "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+      font: 700 12px/1.2 "Inter", "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
     }
-    .wt-ci-cta:hover { filter: brightness(1.08); }
+    .wt-ci-ask-send:disabled { opacity: 0.55; cursor: wait; }
   `;
 
   function init() {
@@ -998,23 +1265,43 @@
     banner.setAttribute("aria-live", "polite");
     host.appendChild(banner);
 
-    // --- Build Inspect Popover Card ---
+    // --- Build Diablo-Style In-Place Inspect Card + Expandable Detail Reader ---
+    const backdrop = document.createElement("div");
+    backdrop.className = "wt-ci-backdrop";
+    document.body.appendChild(backdrop);
+
     const card = document.createElement("div");
     card.className = "wt-ci-card";
     card.setAttribute("role", "dialog");
     card.setAttribute("aria-modal", "false");
     card.innerHTML = `
       <div class="wt-ci-card-head">
-        <div>
+        <div style="min-width:0;">
           <div class="wt-ci-card-kicker"></div>
           <div class="wt-ci-card-title"></div>
         </div>
-        <button type="button" class="wt-ci-card-close" aria-label="Close">✕</button>
+        <div class="wt-ci-head-acts">
+          <button type="button" class="wt-ci-card-iconbtn wt-ci-card-expand" aria-label="Expand">⤢</button>
+          <button type="button" class="wt-ci-card-iconbtn wt-ci-card-close" aria-label="Close">✕</button>
+        </div>
       </div>
-      <div class="wt-ci-card-badge"></div>
-      <div class="wt-ci-card-fact"></div>
-      <div class="wt-ci-chips"></div>
-      <button type="button" class="wt-ci-cta"></button>
+      <div class="wt-ci-card-scroll">
+        <div class="wt-ci-card-badge"></div>
+        <div class="wt-ci-card-fact"></div>
+        <div class="wt-ci-chips"></div>
+        <div class="wt-ci-ans-wrap">
+          <div class="wt-ci-ans-q"></div>
+          <div class="wt-ci-ans-body"></div>
+          <div class="wt-ci-ans-foot">
+            <button type="button" class="wt-ci-link-btn wt-ci-deep-btn"></button>
+            <button type="button" class="wt-ci-link-btn wt-ci-chat-link"></button>
+          </div>
+        </div>
+      </div>
+      <form class="wt-ci-ask-form">
+        <input type="text" class="wt-ci-ask-input" autocomplete="off" />
+        <button type="submit" class="wt-ci-ask-send">➤</button>
+      </form>
     `;
     document.body.appendChild(card);
 
@@ -1027,7 +1314,22 @@
     const btnReset = bar.querySelector('[data-act="reset"]');
     const btnInspect = bar.querySelector('[data-act="inspect"]');
     const lblInspect = bar.querySelector(".wt-ci-lbl");
+    const expandCardBtn = card.querySelector(".wt-ci-card-expand");
     const closeCardBtn = card.querySelector(".wt-ci-card-close");
+    const ansWrap = card.querySelector(".wt-ci-ans-wrap");
+    const ansQEl = card.querySelector(".wt-ci-ans-q");
+    const ansBodyEl = card.querySelector(".wt-ci-ans-body");
+    const deepBtn = card.querySelector(".wt-ci-deep-btn");
+    const chatLinkBtn = card.querySelector(".wt-ci-chat-link");
+    const askForm = card.querySelector(".wt-ci-ask-form");
+    const askInput = card.querySelector(".wt-ci-ask-input");
+    const askSendBtn = card.querySelector(".wt-ci-ask-send");
+
+    let cardExpanded = false;
+    let currentElementName = "";
+    let lastInlineQuestion = "";
+    let cardHistory = [];
+    let inlineReqSeq = 0;
 
     function syncLabels() {
       const u = getUI();
@@ -1048,6 +1350,13 @@
       lblInspect.textContent = u.inspectBtn;
       banner.textContent = u.inspectHint;
       closeCardBtn.setAttribute("aria-label", u.close);
+      expandCardBtn.setAttribute("aria-label", cardExpanded ? u.collapse : u.expand);
+      expandCardBtn.title = cardExpanded ? u.collapse : u.expand;
+      expandCardBtn.textContent = cardExpanded ? "⤡" : "⤢";
+      askInput.placeholder = u.askPlaceholder;
+      askSendBtn.setAttribute("aria-label", u.sendLabel);
+      deepBtn.textContent = `⤢ ${u.detailBtn}`;
+      chatLinkBtn.textContent = u.openChatLink;
     }
     syncLabels();
     window.addEventListener("watertech:langchange", syncLabels);
@@ -1149,8 +1458,19 @@
       if (!inspectMode) closeCard();
     }
 
+    function setCardExpanded(on) {
+      cardExpanded = !!on;
+      card.classList.toggle("expanded", cardExpanded);
+      backdrop.classList.toggle("open", cardExpanded && card.classList.contains("open"));
+      syncLabels();
+    }
+
     function closeCard() {
-      card.classList.remove("open");
+      inlineReqSeq++;
+      card.classList.remove("open", "expanded");
+      backdrop.classList.remove("open");
+      cardExpanded = false;
+      syncLabels();
     }
 
     function showPulse(clientX, clientY) {
@@ -1227,11 +1547,139 @@
       return { hit: { disp: fallbackTitle, raw: fallbackTitle }, concept: null, nx, ny };
     }
 
+    function getChatApi() {
+      let api = window.WaterTechChat;
+      if (!api && window.parent && window.parent !== window) {
+        try { api = window.parent.WaterTechChat; } catch (_) {}
+      }
+      return api || null;
+    }
+
+    function basicMarkdownToHtml(md) {
+      const esc = String(md || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+      return esc
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+        .replace(/\n{2,}/g, "</p><p>")
+        .replace(/\n/g, "<br/>")
+        .replace(/^/, "<p>")
+        .replace(/$/, "</p>");
+    }
+
+    function positionCompactCard(clientX, clientY) {
+      if (cardExpanded) return;
+      const cw = card.offsetWidth || 340;
+      const ch = card.offsetHeight || 240;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      let left = clientX - cw / 2;
+      left = Math.max(12, Math.min(vw - cw - 12, left));
+      const bottomMargin = isFullscreen ? 68 : 16;
+      let top = clientY + 18;
+      if (top + ch > vh - bottomMargin) {
+        top = Math.max(12, clientY - ch - 18);
+      }
+      if (top + ch > vh - bottomMargin) {
+        top = Math.max(12, vh - bottomMargin - ch);
+      }
+      card.style.left = `${Math.round(left)}px`;
+      card.style.top = `${Math.round(top)}px`;
+    }
+
+    let lastAnchorPos = { x: 180, y: 200 };
+
+    async function askInline(question, opts = {}) {
+      const q = String(question || "").trim();
+      if (!q) return;
+      const u = getUI();
+      const mySeq = ++inlineReqSeq;
+      lastInlineQuestion = q;
+
+      ansWrap.classList.add("show");
+      ansQEl.textContent = `❓ ${q}`;
+      ansBodyEl.innerHTML = `<p style="opacity:0.78;">🤖 ${u.thinking}</p>`;
+      askSendBtn.disabled = true;
+
+      if (opts.expand) {
+        setCardExpanded(true);
+      } else {
+        requestAnimationFrame(() => positionCompactCard(lastAnchorPos.x, lastAnchorPos.y));
+      }
+
+      const chatApi = getChatApi();
+      let res = null;
+      if (chatApi && typeof chatApi.queryInline === "function") {
+        res = await chatApi.queryInline(q, {
+          elementName: currentElementName,
+          concise: !opts.detailed && !cardExpanded,
+          history: cardHistory,
+        });
+      } else {
+        // Direct lightweight fallback if watertech_chat.js hasn't loaded yet
+        try {
+          const ep = window.WATERTECH_CHAT_ENDPOINT || "https://watertech-chat.wonderful19922.workers.dev";
+          const r = await fetch(ep, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              question: q,
+              page: FILE,
+              lab_title: document.title,
+              live_state: `Selected element: ${currentElementName}`,
+              history: cardHistory.slice(-4),
+              pro_key: (localStorage.getItem("wt_pro_key") || "").trim(),
+              device_id: (localStorage.getItem("wt_device_id") || "inline_dev").trim(),
+              lang: getLang(),
+            }),
+          });
+          const data = await r.json();
+          if (r.ok && data.answer) {
+            res = { ok: true, answer: data.answer, html: basicMarkdownToHtml(data.answer) };
+          } else {
+            res = { ok: false, error: data.error || `HTTP ${r.status}` };
+          }
+        } catch (err) {
+          res = { ok: false, error: err.message || "Network error" };
+        }
+      }
+
+      if (mySeq !== inlineReqSeq) return; // Stale request (user tapped another tank or closed card)
+      askSendBtn.disabled = false;
+
+      if (res && res.ok) {
+        ansBodyEl.innerHTML = res.html || basicMarkdownToHtml(res.answer);
+        cardHistory.push({ role: "user", text: q }, { role: "assistant", text: res.answer || "" });
+        if (cardHistory.length > 6) cardHistory = cardHistory.slice(-6);
+      } else {
+        const errMsg = (res && res.error) || "Unable to fetch AI answer right now.";
+        ansBodyEl.innerHTML = `<p style="color:#fca5a5;">⚠️ ${errMsg}</p>`;
+      }
+
+      requestAnimationFrame(() => {
+        positionCompactCard(lastAnchorPos.x, lastAnchorPos.y);
+        const scrollBox = card.querySelector(".wt-ci-card-scroll");
+        if (scrollBox) scrollBox.scrollTop = scrollBox.scrollHeight;
+      });
+    }
+
     function openInspectCard(clientX, clientY) {
       const res = hitTestCanvas(clientX, clientY);
       if (!res) return;
       banner.classList.remove("show");
       showPulse(clientX, clientY);
+
+      inlineReqSeq++;
+      lastAnchorPos = { x: clientX, y: clientY };
+      cardHistory = [];
+      lastInlineQuestion = "";
+      ansWrap.classList.remove("show");
+      ansQEl.textContent = "";
+      ansBodyEl.innerHTML = "";
+      askInput.value = "";
+      askSendBtn.disabled = false;
+      setCardExpanded(false);
 
       const lang = getLang();
       const u = getUI();
@@ -1239,6 +1687,7 @@
       const displayName = concept
         ? concept.titles[lang] || concept.titles.en
         : (res.hit && (res.hit.disp || res.hit.raw)) || "Process Unit";
+      currentElementName = displayName;
       const factText = concept
         ? concept.facts[lang] || concept.facts.en
         : u.genericNote;
@@ -1263,38 +1712,23 @@
         b.type = "button";
         b.className = "wt-ci-chip";
         b.textContent = item.label;
-        b.addEventListener("click", () => sendToChat(item.q));
+        b.addEventListener("click", () => {
+          chipsEl.querySelectorAll(".wt-ci-chip").forEach((c) => c.classList.remove("active"));
+          b.classList.add("active");
+          askInline(item.q, { detailed: false });
+        });
         chipsEl.appendChild(b);
       });
 
-      const cta = card.querySelector(".wt-ci-cta");
-      cta.textContent = u.askAiBtn;
-      cta.onclick = () => sendToChat(u.qMech(displayName));
-
-      // Position card cleanly inside viewport
       card.classList.add("open");
-      const cw = card.offsetWidth || 310;
-      const ch = card.offsetHeight || 210;
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      let left = clientX - cw / 2;
-      left = Math.max(12, Math.min(vw - cw - 12, left));
-      let top = clientY + 18;
-      if (top + ch > vh - 16) {
-        top = Math.max(12, clientY - ch - 18);
-      }
-      card.style.left = `${Math.round(left)}px`;
-      card.style.top = `${Math.round(top)}px`;
+      positionCompactCard(clientX, clientY);
     }
 
     function sendToChat(question) {
       closeCard();
       setInspectMode(false);
       if (isFullscreen) setFullscreen(false);
-      let chatApi = window.WaterTechChat;
-      if (!chatApi && window.parent && window.parent !== window) {
-        try { chatApi = window.parent.WaterTechChat; } catch (_) {}
-      }
+      const chatApi = getChatApi();
       if (chatApi && typeof chatApi.ask === "function") {
         chatApi.ask(question);
       } else if (chatApi && typeof chatApi.open === "function") {
@@ -1302,9 +1736,37 @@
       }
     }
 
-    // --- Toolbar events ---
+    // --- Card & Toolbar events ---
     bar.addEventListener("pointerdown", (e) => e.stopPropagation());
     bar.addEventListener("touchstart", (e) => e.stopPropagation(), { passive: true });
+    card.addEventListener("pointerdown", (e) => e.stopPropagation());
+    card.addEventListener("touchstart", (e) => e.stopPropagation(), { passive: true });
+    backdrop.addEventListener("click", () => closeCard());
+
+    expandCardBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setCardExpanded(!cardExpanded);
+      if (!cardExpanded) positionCompactCard(lastAnchorPos.x, lastAnchorPos.y);
+    });
+    deepBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (!cardExpanded) setCardExpanded(true);
+      const u = getUI();
+      const q = lastInlineQuestion || u.qMech(currentElementName);
+      askInline(q, { detailed: true, expand: true });
+    });
+    chatLinkBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const u = getUI();
+      sendToChat(lastInlineQuestion || u.qMech(currentElementName));
+    });
+    askForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = askInput.value.trim();
+      if (!q) return;
+      askInput.value = "";
+      askInline(q, { detailed: cardExpanded });
+    });
     btnFs.addEventListener("click", (e) => {
       e.stopPropagation();
       setFullscreen(!isFullscreen);
@@ -1338,15 +1800,21 @@
       closeCard();
     });
 
-    // Light dismiss card on outside tap or Escape
+    // Light dismiss card on outside tap (while inspectMode + compact card allows tapping straight onto the next tank!)
     document.addEventListener("pointerdown", (e) => {
-      if (card.classList.contains("open") && !card.contains(e.target) && !bar.contains(e.target)) {
-        closeCard();
+      if (!card.classList.contains("open")) return;
+      if (card.contains(e.target) || bar.contains(e.target)) return;
+      if (inspectMode && !cardExpanded && host.contains(e.target)) {
+        // Let canvas tap handler open the newly tapped block seamlessly (Diablo NPC walk-around feel)
+        return;
       }
+      closeCard();
     });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        if (card.classList.contains("open")) {
+        if (cardExpanded) {
+          setCardExpanded(false);
+        } else if (card.classList.contains("open")) {
           closeCard();
         } else if (inspectMode) {
           setInspectMode(false);

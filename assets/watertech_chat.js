@@ -2346,12 +2346,100 @@
       }
     });
 
+    async function queryInline(question, opts = {}) {
+      const q = String(question || "").trim();
+      if (!q) return { ok: false, error: "Empty question" };
+      const { doc: activeDoc, file: activePage } = getActiveLabDocAndFile();
+      const onBuilder = activePage === "custom_process_builder.html";
+      const activeLabTitle = getActiveLabTitle(activePage, activeDoc);
+      const rawLive = collectLiveLabState();
+      const focusNote = opts.elementName ? `Selected element: ${opts.elementName}` : "";
+      const liveState = [focusNote, rawLive].filter(Boolean).join(" | ").slice(0, 490);
+      const proKey = (localStorage.getItem("wt_pro_key") || "").trim();
+      const uiLang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : (localStorage.getItem("wt_lang") || "en");
+      const refSrc = sessionStorage.getItem("wt_ref") || localStorage.getItem("wt_first_ref") || "direct";
+      let deviceId = (localStorage.getItem("wt_device_id") || "").trim();
+      if (!deviceId || deviceId.length < 8) {
+        deviceId =
+          typeof crypto !== "undefined" && crypto.randomUUID
+            ? crypto.randomUUID()
+            : "dev_" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+        localStorage.setItem("wt_device_id", deviceId);
+      }
+
+      const inlineHist = Array.isArray(opts.history) ? opts.history.slice(-4) : [];
+      const promptQ = opts.concise
+        ? `${q}\n(Keep the answer concise and practical: 3–5 short bullet points with key engineering numbers/formulas, easy to scan in a compact inspector popup.)`
+        : q;
+
+      try {
+        if (DEFAULT_ENDPOINT) {
+          const payload = JSON.stringify({
+            question: promptQ,
+            page: activePage,
+            lab_title: activeLabTitle,
+            live_state: liveState,
+            builder_mode: false,
+            builder_state: null,
+            history: inlineHist,
+            pro_key: proKey,
+            device_id: deviceId,
+            lang: uiLang,
+            ref: refSrc,
+          });
+          let res;
+          try {
+            res = await fetch(DEFAULT_ENDPOINT, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: payload,
+            });
+          } catch (_) {
+            await new Promise((r) => setTimeout(r, 500));
+            res = await fetch(DEFAULT_ENDPOINT, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: payload,
+            });
+          }
+          const data = await res.json();
+          if (res.status === 429) {
+            return {
+              ok: false,
+              rateLimited: true,
+              error: data.error || (uiLang === "vi" ? "Bạn đã dùng hết 15 câu miễn phí hôm nay." : "Daily free limit reached."),
+            };
+          }
+          if (!res.ok) {
+            throw new Error(data.error || `HTTP ${res.status}`);
+          }
+          const ans = data.answer || "No response.";
+          return { ok: true, answer: ans, html: renderRichText(ans) };
+        }
+      } catch (err) {
+        // Graceful fallback to local public_kb.json if offline/CORS
+        try {
+          const kb = await loadKB();
+          const hits = localSearchKB(kb, opts.elementName || q);
+          if (hits.length) {
+            const parts = hits.slice(0, 2).map((h) => `**${h.title}**\n${h.summary}${h.constants ? `\nKey numbers: ${h.constants}` : ""}`);
+            const ans = parts.join("\n\n");
+            return { ok: true, answer: ans, html: renderRichText(ans), fromLocalKB: true };
+          }
+        } catch (_) {}
+        return { ok: false, error: err.message || "Network error" };
+      }
+      return { ok: false, error: "Unavailable" };
+    }
+
     window.WaterTechChat = {
       open: () => toggleDrawer(true),
       close: () => toggleDrawer(false),
       toggle: () => toggleDrawer(),
       hasMessages: () => history.length > 0,
       newSession: (focus = false) => startNewSession(focus),
+      queryInline,
+      renderRichText,
       ask: (question) => {
         toggleDrawer(true);
         if (question && typeof question === "string") {
