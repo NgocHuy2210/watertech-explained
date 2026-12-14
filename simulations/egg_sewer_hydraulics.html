@@ -192,7 +192,7 @@
   }
 
   function draw() {
-    const portrait = canvas.height > canvas.width * 1.05;
+    const portrait = (canvas.height > canvas.width * 1.05) || (!CAPTURE && window.innerWidth < 700 && window.innerHeight > window.innerWidth);
     const W = CAPTURE ? canvas.width : (portrait ? 1080 : 1600);
     const minH = portrait ? 1150 : 760;
     const H = CAPTURE ? canvas.height : Math.max(minH, Math.round(W * (canvas.height / canvas.width)));
@@ -287,7 +287,7 @@
     document.head.appendChild(gc);
   }
 </script>
-<script defer src="../assets/i18n.js?v=17"></script>
+<script defer src="../assets/i18n.js?v=18"></script>
 <script defer src="../assets/watertech_chat.js?v=8"></script>
 </body>
 </html>

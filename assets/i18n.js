@@ -910,7 +910,7 @@
     /* Unified edge-to-edge fixed top header bar injected into simulations/*.html (hidden in ?capture=1) */
     body.wt-has-sim-topbar:not(.capture-mode) {
       box-sizing: border-box !important;
-      padding-top: 54px !important;
+      padding-top: var(--wt-topbar-h, 54px) !important;
     }
     #wt-sim-topbar {
       position: fixed;
@@ -928,7 +928,7 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 8px 12px;
+      gap: 6px 10px;
       font-family: "Inter", "Segoe UI", system-ui, sans-serif;
       box-sizing: border-box;
       transition: right 0.22s cubic-bezier(0.22, 1, 0.36, 1);
@@ -944,6 +944,11 @@
     @container simbar (max-width: 720px) {
       .wt-sim-brand,
       .wt-audio-name {
+        display: none !important;
+      }
+    }
+    @container simbar (max-width: 680px) {
+      .wt-sim-nav-btn-ai {
         display: none !important;
       }
     }
@@ -1633,11 +1638,29 @@
     document.body.classList.add("wt-has-sim-topbar");
     document.body.insertBefore(bar, document.body.firstChild);
 
+    const syncTopbarH = () => {
+      const h = Math.ceil(bar.getBoundingClientRect().height || 52);
+      if (h > 0) document.documentElement.style.setProperty("--wt-topbar-h", `${h}px`);
+    };
+    syncTopbarH();
+    requestAnimationFrame(syncTopbarH);
+    if (typeof ResizeObserver !== "undefined") {
+      new ResizeObserver(syncTopbarH).observe(bar);
+    } else {
+      window.addEventListener("resize", syncTopbarH);
+    }
+
     if (!window.WaterTechAudio && !document.querySelector('script[src*="focus_audio.js"]')) {
       const s = document.createElement("script");
       s.src = "../assets/focus_audio.js?v=4";
       s.defer = true;
       document.body.appendChild(s);
+    }
+    if (!window.WaterTechCanvasInteract && !document.querySelector('script[src*="canvas_interact.js"]')) {
+      const ci = document.createElement("script");
+      ci.src = "../assets/canvas_interact.js?v=1";
+      ci.defer = true;
+      document.body.appendChild(ci);
     }
   }
 
@@ -1652,6 +1675,9 @@
     const origMeasure = proto.measureText;
     const cache = new Map();
     const fontCache = new Map();
+    const hitStore = new WeakMap();
+    const hitMeta = new WeakMap();
+    window.__WT_CANVAS_HITS__ = hitStore;
     clearCanvasTxCache = () => cache.clear();
 
     function tx(raw) {
@@ -1681,9 +1707,56 @@
       if (mapped !== f) ctx.font = mapped;
     }
 
+    function recordHit(ctx, raw, disp, x, y) {
+      const cv = ctx.canvas;
+      if (!cv || !cv.width || !cv.height) return;
+      const s = disp.trim();
+      if (!s || s.length < 2) return;
+      const now = performance.now();
+      let meta = hitMeta.get(cv);
+      if (!meta) {
+        meta = { recUntil: 0, nextRec: 0 };
+        hitMeta.set(cv, meta);
+      }
+      let arr = hitStore.get(cv);
+      if (!arr || now >= meta.nextRec) {
+        arr = [];
+        hitStore.set(cv, arr);
+        meta.recUntil = now + 26;
+        meta.nextRec = now + 180;
+      } else if (now > meta.recUntil || arr.length > 220) {
+        return;
+      }
+      if (typeof ctx.getTransform !== "function") return;
+      const m = ctx.getTransform();
+      const px = m.a * x + m.c * y + m.e;
+      const py = m.b * x + m.d * y + m.f;
+      const sx = Math.hypot(m.a, m.b) || 1;
+      const sy = Math.hypot(m.c, m.d) || 1;
+      const fm = (ctx.font || "").match(/(\d+(?:\.\d+)?)px/);
+      const fpx = fm ? parseFloat(fm[1]) : 14;
+      const w = (origMeasure.call(ctx, disp).width || fpx * s.length * 0.55) * sx;
+      const h = fpx * sy;
+      let left = px;
+      if (ctx.textAlign === "center") left = px - w * 0.5;
+      else if (ctx.textAlign === "right" || ctx.textAlign === "end") left = px - w;
+      const cw = cv.width;
+      const ch = cv.height;
+      arr.push({
+        raw: raw.trim(),
+        disp: s,
+        x0: left / cw,
+        y0: (py - h * 0.9) / ch,
+        x1: (left + w) / cw,
+        y1: (py + h * 0.3) / ch,
+      });
+    }
+
     proto.fillText = function (text, x, y, maxWidth) {
       normalizeLangFont(this);
-      const t = tx(String(text));
+      const raw = String(text);
+      const t = tx(raw);
+      recordHit(this, raw, t, x, y);
       return maxWidth !== undefined ? origFill.call(this, t, x, y, maxWidth) : origFill.call(this, t, x, y);
     };
     proto.strokeText = function (text, x, y, maxWidth) {
