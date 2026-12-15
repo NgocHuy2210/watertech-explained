@@ -530,6 +530,69 @@
       color: var(--primary, #38bdf8);
       background: var(--ai-btn-bg, rgba(56, 189, 248, 0.16));
     }
+    .wt-icon-btn.hf-on {
+      color: #34d399;
+      border-color: rgba(52, 211, 153, 0.7);
+      background: rgba(16, 185, 129, 0.18);
+      animation: wt-hf-pulse 1.5s infinite;
+    }
+    @keyframes wt-hf-pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.45); }
+      50% { box-shadow: 0 0 0 6px rgba(52, 211, 153, 0); }
+    }
+    .wt-hf-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 11px;
+      background: linear-gradient(90deg, rgba(6, 78, 59, 0.92), rgba(12, 74, 110, 0.92));
+      border-top: 1px solid rgba(52, 211, 153, 0.45);
+      color: #ecfdf5;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+    .wt-hf-bar.open { display: flex; }
+    .wt-hf-bar.speaking { background: linear-gradient(90deg, rgba(12, 74, 110, 0.95), rgba(30, 58, 138, 0.95)); border-top-color: rgba(56, 189, 248, 0.55); }
+    .wt-hf-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+    .wt-hf-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .wt-hf-meter { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; flex-shrink: 0; }
+    .wt-hf-meter i { display: block; width: 3px; height: 4px; border-radius: 2px; background: #34d399; transition: height 0.09s ease; }
+    .wt-hf-bar.speaking .wt-hf-meter i { background: #38bdf8; }
+    .wt-hf-stop {
+      flex-shrink: 0;
+      background: rgba(239, 68, 68, 0.22);
+      border: 1px solid rgba(248, 113, 113, 0.65);
+      color: #fecaca;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .wt-hf-stop:hover { background: rgba(239, 68, 68, 0.4); color: #fff; }
+    .wt-speak-btn {
+      background: transparent;
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #7dd3fc;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .wt-speak-btn:hover, .wt-speak-btn.playing {
+      color: #e0f2fe;
+      border-color: rgba(56, 189, 248, 0.7);
+      background: rgba(56, 189, 248, 0.16);
+    }
+    html[data-theme="light"] .wt-speak-btn { color: #0369a1; border-color: #bae6fd; }
+    html[data-theme="light"] .wt-speak-btn:hover, html[data-theme="light"] .wt-speak-btn.playing { background: #e0f2fe; color: #0c4a6e; }
     .wt-input {
       flex: 1;
       background: #050d17;
@@ -746,8 +809,20 @@
     en: {
       micTitle: "Ask by voice (Whisper AI)",
       micStop: "Stop & transcribe",
-      ttsOff: "Voice reply: OFF (click to speak answers)",
-      ttsOn: "Voice reply: ON (click to mute)",
+      ttsOff: "Neural voice reply: OFF (click to enable)",
+      ttsOn: "Neural voice reply: ON (click to mute)",
+      hfOff: "Hands-Free 2-Way Voice Mode (auto-listen & speak)",
+      hfOn: "Stop Hands-Free 2-Way Voice Mode",
+      hfListening: "🎙️ Hands-Free listening... (auto-sends on pause)",
+      hfThinking: "🧠 Thinking...",
+      hfSynthesizing: "✨ Generating Neural Voice...",
+      hfSpeaking: "🔊 Neural Voice speaking — tap bar to interrupt",
+      hfStopBtn: "Stop",
+      hfIdlePause: "🎧 Hands-Free paused after silence — tap 🎧 to resume.",
+      hfFreeDone: "⚡ Free 1-turn Hands-Free preview done. Unlock VIP for unlimited 2-way field voice + 100 Neural TTS/day!",
+      ttsFallbackNote: "ℹ️ Daily free Neural Voice preview used — switched to browser voice (VIP unlocks 100/day).",
+      speakBtn: "🔊 Listen",
+      stopSpeakBtn: "⏹ Stop",
       recStatus: (sec) => `🎙️ Listening... 0:${String(sec).padStart(2, "0")} / 0:25 (tap mic to send)`,
       transcribing: "⏳ Transcribing with Whisper AI...",
       noMic: "Microphone unavailable or blocked by browser permission.",
@@ -758,8 +833,20 @@
     vi: {
       micTitle: "Hỏi bằng giọng nói (Whisper AI)",
       micStop: "Bấm dừng & nhận diện",
-      ttsOff: "Đọc trả lời tự động: ĐANG TẮT (bấm để bật)",
-      ttsOn: "Đọc trả lời tự động: ĐANG BẬT (bấm để tắt)",
+      ttsOff: "Giọng đọc Neural tự động: ĐANG TẮT (bấm để bật)",
+      ttsOn: "Giọng đọc Neural tự động: ĐANG BẬT (bấm để tắt)",
+      hfOff: "Đàm thoại 2 chiều rảnh tay ngoài công trường (tự nghe & tự đọc)",
+      hfOn: "Tắt đàm thoại 2 chiều rảnh tay",
+      hfListening: "🎙️ Đang nghe rảnh tay... (ngừng nói 1.5s sẽ tự gửi)",
+      hfThinking: "🧠 AI đang phân tích...",
+      hfSynthesizing: "✨ Đang tạo giọng tiếng Việt tự nhiên...",
+      hfSpeaking: "🔊 Đang đọc bằng giọng Neural — chạm thanh này để ngắt & hỏi tiếp",
+      hfStopBtn: "Dừng",
+      hfIdlePause: "🎧 Đã tạm nghỉ vì không thấy tiếng nói — bấm 🎧 để nghe tiếp.",
+      hfFreeDone: "⚡ Đã xong 1 lượt nghe thử rảnh tay. Mở khóa VIP để đàm thoại 2 chiều liên tục + 100 lượt giọng Neural/ngày!",
+      ttsFallbackNote: "ℹ️ Hết 6 lượt nghe thử giọng Neural/ngày — đang dùng giọng trình duyệt (VIP mở 100 lượt/ngày).",
+      speakBtn: "🔊 Nghe",
+      stopSpeakBtn: "⏹ Dừng",
       recStatus: (sec) => `🎙️ Đang nghe... 0:${String(sec).padStart(2, "0")} / 0:25 (bấm mic để gửi)`,
       transcribing: "⏳ Đang dịch giọng nói bằng Whisper AI...",
       noMic: "Không mở được micro (kiểm tra quyền mic trên trình duyệt).",
@@ -770,8 +857,20 @@
     es: {
       micTitle: "Preguntar por voz (Whisper AI)",
       micStop: "Detener y transcribir",
-      ttsOff: "Respuesta por voz: APAGADA",
-      ttsOn: "Respuesta por voz: ACTIVADA",
+      ttsOff: "Voz Neural automática: APAGADA",
+      ttsOn: "Voz Neural automática: ACTIVADA",
+      hfOff: "Modo voz manos libres bidireccional",
+      hfOn: "Detener modo manos libres",
+      hfListening: "🎙️ Escuchando manos libres... (envía al pausar)",
+      hfThinking: "🧠 Pensando...",
+      hfSynthesizing: "✨ Generando voz Neural...",
+      hfSpeaking: "🔊 Hablando (Voz Neural) — toca para interrumpir",
+      hfStopBtn: "Parar",
+      hfIdlePause: "🎧 En pausa por silencio — toca 🎧 para reanudar.",
+      hfFreeDone: "⚡ Vista previa de 1 turno completada. ¡Desbloquea VIP para voz continua + 100 clips Neural/día!",
+      ttsFallbackNote: "ℹ️ Límite gratuito de voz Neural alcanzado — usando voz del navegador (VIP: 100/día).",
+      speakBtn: "🔊 Escuchar",
+      stopSpeakBtn: "⏹ Parar",
       recStatus: (sec) => `🎙️ Escuchando... 0:${String(sec).padStart(2, "0")} / 0:25`,
       transcribing: "⏳ Transcribiendo con Whisper AI...",
       noMic: "Micrófono no disponible o sin permiso.",
@@ -782,21 +881,45 @@
     ja: {
       micTitle: "音声で質問 (Whisper AI)",
       micStop: "停止して文字起こし",
-      ttsOff: "音声読み上げ: オフ",
-      ttsOn: "音声読み上げ: オン",
+      ttsOff: "ニューラル音声読み上げ: オフ",
+      ttsOn: "ニューラル音声読み上げ: オン",
+      hfOff: "ハンズフリー双方向音声モード（自動聞き取り＆読み上げ）",
+      hfOn: "ハンズフリー音声モードを停止",
+      hfListening: "🎙️ ハンズフリー待機中...（話し終えると自動送信）",
+      hfThinking: "🧠 回答を生成中...",
+      hfSynthesizing: "✨ ニューラル音声を生成中...",
+      hfSpeaking: "🔊 音声再生中 — タップして割り込み質問",
+      hfStopBtn: "停止",
+      hfIdlePause: "🎧 無音のため一時停止しました — 🎧 で再開。",
+      hfFreeDone: "⚡ 無料1ターン試用完了。VIPで連続ハンズフリー＆1日100回ニューラル音声を解放！",
+      ttsFallbackNote: "ℹ️ 無料ニューラル音声上限に達しました — ブラウザ音声に切替（VIPは1日100回）。",
+      speakBtn: "🔊 聞く",
+      stopSpeakBtn: "⏹ 停止",
       recStatus: (sec) => `🎙️ 録音中... 0:${String(sec).padStart(2, "0")} / 0:25`,
       transcribing: "⏳ Whisper AIで文字起こし中...",
       noMic: "マイクにアクセスできません（ブラウザの許可を確認してください）。",
       emptyVoice: "音声を聞き取れませんでした。もう一度お試しください。",
-      sttErr: "音声認識エラー",
+      sttErr: "音声認識に失敗しました",
       ttsLocale: "ja-JP",
     },
     zh: {
       micTitle: "语音提问 (Whisper AI)",
       micStop: "停止并识别",
-      ttsOff: "语音播报: 关闭",
-      ttsOn: "语音播报: 开启",
-      recStatus: (sec) => `🎙️ 正在聆听... 0:${String(sec).padStart(2, "0")} / 0:25`,
+      ttsOff: "神经网络语音播报: 关闭",
+      ttsOn: "神经网络语音播报: 开启",
+      hfOff: "免提双向语音对话模式（自动收音与播报）",
+      hfOn: "停止免提双向语音模式",
+      hfListening: "🎙️ 免提收音中...（停顿 1.5 秒自动发送）",
+      hfThinking: "🧠 AI 思考中...",
+      hfSynthesizing: "✨ 正在合成自然语音...",
+      hfSpeaking: "🔊 神经网络语音播报中 — 点击打断并继续提问",
+      hfStopBtn: "停止",
+      hfIdlePause: "🎧 检测到静音已暂停 — 点击 🎧 继续。",
+      hfFreeDone: "⚡ 免费 1 轮免提体验已完成。解锁 VIP 享无限双向对话 + 每日 100 次自然语音！",
+      ttsFallbackNote: "ℹ️ 每日免费自然语音试用已达上限，已切换浏览器语音（VIP 每日 100 次）。",
+      speakBtn: "🔊 收听",
+      stopSpeakBtn: "⏹ 停止",
+      recStatus: (sec) => `🎙️ 正在录音... 0:${String(sec).padStart(2, "0")} / 0:25`,
       transcribing: "⏳ Whisper AI 正在识别语音...",
       noMic: "无法访问麦克风，请检查浏览器权限。",
       emptyVoice: "未识别到清晰语音，请靠近麦克风重试。",
@@ -1296,6 +1419,7 @@
           <span id="wt-mode-label">Engineering Knowledge Base · @WaterTechExplained</span>
         </div>
         <div class="wt-head-actions">
+          <button class="wt-icon-btn" id="wt-hf-btn" type="button" title="Hands-Free 2-Way Voice Mode" aria-label="Hands-Free 2-Way Voice Mode">🎧</button>
           <button class="wt-icon-btn" id="wt-tts-btn" type="button" title="Voice reply: OFF" aria-label="Toggle voice reply">🔇</button>
           <button class="wt-icon-btn" id="wt-new-btn" type="button" title="New chat / Clear" aria-label="New chat">＋</button>
           <button class="wt-icon-btn" id="wt-hist-btn" type="button" title="Saved chat history (VIP)" aria-label="Chat history">🕘</button>
@@ -1308,6 +1432,13 @@
       <div class="wt-hist-panel" id="wt-hist-panel"></div>
       <div class="wt-messages" id="wt-messages"></div>
       <div class="wt-starters" id="wt-starters"></div>
+      <div class="wt-hf-bar" id="wt-hf-bar">
+        <div class="wt-hf-left">
+          <span class="wt-hf-meter" id="wt-hf-meter"><i></i><i></i><i></i><i></i></span>
+          <span class="wt-hf-text" id="wt-hf-text"></span>
+        </div>
+        <button class="wt-hf-stop" id="wt-hf-stop" type="button">Stop</button>
+      </div>
       <div class="wt-voice-bar" id="wt-voice-bar"></div>
       <form class="wt-form" id="wt-form">
         <button class="wt-mic" id="wt-mic-btn" type="button" title="Ask by voice (Whisper AI)" aria-label="Ask by voice">🎙️</button>
@@ -1335,6 +1466,11 @@
     const input = drawer.querySelector("#wt-input");
     const micBtn = drawer.querySelector("#wt-mic-btn");
     const ttsBtn = drawer.querySelector("#wt-tts-btn");
+    const hfBtn = drawer.querySelector("#wt-hf-btn");
+    const hfBar = drawer.querySelector("#wt-hf-bar");
+    const hfText = drawer.querySelector("#wt-hf-text");
+    const hfMeter = drawer.querySelector("#wt-hf-meter");
+    const hfStopBtn = drawer.querySelector("#wt-hf-stop");
     const sendBtn = drawer.querySelector("#wt-send");
     const closeBtn = drawer.querySelector(".wt-close");
     const expandBtn = drawer.querySelector("#wt-expand-btn");
@@ -1899,52 +2035,208 @@
 
     // Cross-browser Voice Q&A: MediaRecorder -> Cloudflare Whisper STT + optional SpeechSynthesis TTS
     let ttsEnabled = localStorage.getItem("wt_tts_on") === "1";
-    let pausedBgForVoice = false;
+    let handsFreeMode = false;
+    let handsFreeFreeTurns = 0;
     let isRecording = false;
     let isTranscribing = false;
+    let isSpeaking = false;
     let activeRecorder = null;
     let activeStream = null;
     let recChunks = [];
     let recTimerId = null;
-    let voiceNoticeTimer = null;
     let recSeconds = 0;
+    let voiceNoticeTimer = null;
+    let vadAudioCtx = null;
+    let vadTimerId = null;
+    let hfLoopTimer = null;
+    let activeTtsAbort = null;
+    let activeAudioUrl = null;
+    let activeSpeakBtn = null;
+    let speakPulseTimer = null;
+    const neuralAudio = new Audio();
+    neuralAudio.preload = "auto";
+    try { neuralAudio.playsInline = true; } catch (_) {}
+
+    function hasActiveVipKey() {
+      const k = (localStorage.getItem("wt_pro_key") || "").trim();
+      return k.length >= 6;
+    }
+
+    function unlockAudioElement() {
+      try {
+        if (!neuralAudio.src) {
+          neuralAudio.src = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+        }
+        const p = neuralAudio.play();
+        if (p && typeof p.then === "function") {
+          p.then(() => { try { neuralAudio.pause(); neuralAudio.currentTime = 0; } catch (_) {} }).catch(() => {});
+        }
+      } catch (_) {}
+    }
 
     function pauseBgAudio() {
       try {
-        const audioApi = window.WaterTechAudio;
-        if (audioApi && typeof audioApi.pauseForVoice === "function" && audioApi.pauseForVoice()) {
-          pausedBgForVoice = true;
+        const audioApi =
+          window.WaterTechAudio ||
+          (window.parent && window.parent !== window && window.parent.WaterTechAudio);
+        if (audioApi && typeof audioApi.pauseForVoice === "function") {
+          audioApi.pauseForVoice();
         }
       } catch (_) {}
     }
 
     function resumeBgAudio() {
-      if (!pausedBgForVoice) return;
-      pausedBgForVoice = false;
       try {
-        const audioApi = window.WaterTechAudio;
+        const audioApi =
+          window.WaterTechAudio ||
+          (window.parent && window.parent !== window && window.parent.WaterTechAudio);
         if (audioApi && typeof audioApi.resumeFromVoice === "function") {
           audioApi.resumeFromVoice();
         }
       } catch (_) {}
     }
 
+    function setMeterBars(levels) {
+      if (!hfMeter) return;
+      const bars = hfMeter.querySelectorAll("i");
+      bars.forEach((b, idx) => {
+        const h = Math.max(3, Math.min(14, Math.round(levels[idx] || 4)));
+        b.style.height = h + "px";
+      });
+    }
+
+    function stopSpeakPulse() {
+      if (speakPulseTimer) {
+        clearInterval(speakPulseTimer);
+        speakPulseTimer = null;
+      }
+      setMeterBars([4, 4, 4, 4]);
+    }
+
+    function startSpeakPulse() {
+      stopSpeakPulse();
+      speakPulseTimer = setInterval(() => {
+        setMeterBars([
+          4 + Math.random() * 10,
+          5 + Math.random() * 9,
+          4 + Math.random() * 10,
+          3 + Math.random() * 8,
+        ]);
+      }, 130);
+    }
+
+    function updateHandsFreeBar(phase = "") {
+      if (!hfBar || !hfText) return;
+      const langNow = window.WaterTechI18n ? window.WaterTechI18n.getLang() : (localStorage.getItem("wt_lang") || "en");
+      const vt = getVoiceText(langNow);
+      if (hfStopBtn) hfStopBtn.textContent = vt.hfStopBtn || "Stop";
+      if (!handsFreeMode) {
+        hfBar.className = "wt-hf-bar";
+        stopSpeakPulse();
+        return;
+      }
+      hfBar.className = "wt-hf-bar open" + (phase === "speaking" ? " speaking" : "");
+      if (phase === "listening") hfText.textContent = vt.hfListening;
+      else if (phase === "transcribing") hfText.textContent = vt.transcribing;
+      else if (phase === "thinking") hfText.textContent = vt.hfThinking;
+      else if (phase === "synthesizing") hfText.textContent = vt.hfSynthesizing;
+      else if (phase === "speaking") hfText.textContent = vt.hfSpeaking;
+      else hfText.textContent = vt.hfListening;
+    }
+
+    function stopVadMonitor() {
+      if (vadTimerId) {
+        clearInterval(vadTimerId);
+        vadTimerId = null;
+      }
+      if (vadAudioCtx) {
+        try { vadAudioCtx.close(); } catch (_) {}
+        vadAudioCtx = null;
+      }
+      setMeterBars([4, 4, 4, 4]);
+    }
+
+    function clearSpeakBtnState() {
+      if (activeSpeakBtn) {
+        const langNow = window.WaterTechI18n ? window.WaterTechI18n.getLang() : "en";
+        activeSpeakBtn.textContent = getVoiceText(langNow).speakBtn || "🔊 Listen";
+        activeSpeakBtn.classList.remove("playing");
+        activeSpeakBtn = null;
+      }
+    }
+
     function stopSpeaking(resumeBg = true) {
+      isSpeaking = false;
+      stopSpeakPulse();
+      if (hfLoopTimer) {
+        clearTimeout(hfLoopTimer);
+        hfLoopTimer = null;
+      }
+      if (activeTtsAbort) {
+        try { activeTtsAbort.abort(); } catch (_) {}
+        activeTtsAbort = null;
+      }
+      try {
+        neuralAudio.onended = null;
+        neuralAudio.onerror = null;
+        neuralAudio.pause();
+        neuralAudio.currentTime = 0;
+      } catch (_) {}
+      if (activeAudioUrl) {
+        try { URL.revokeObjectURL(activeAudioUrl); } catch (_) {}
+        activeAudioUrl = null;
+      }
       try {
         if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       } catch (_) {}
-      if (resumeBg) resumeBgAudio();
+      clearSpeakBtnState();
+      if (resumeBg && !handsFreeMode) resumeBgAudio();
     }
 
-    function speakAnswer(rawMd, lang) {
-      if (!ttsEnabled || !("speechSynthesis" in window)) return;
-      const spoken = toSpeakableText(rawMd, lang);
-      if (!spoken) {
-        resumeBgAudio();
+    function stopHandsFreeMode(notice = "", noticeMode = "") {
+      handsFreeMode = false;
+      if (hfLoopTimer) {
+        clearTimeout(hfLoopTimer);
+        hfLoopTimer = null;
+      }
+      stopVadMonitor();
+      if (isRecording && activeRecorder) {
+        isRecording = false;
+        try { activeRecorder.onstop = null; activeRecorder.stop(); } catch (_) {}
+        activeRecorder = null;
+      }
+      stopStreamTracks();
+      stopSpeaking(true);
+      updateHandsFreeBar("");
+      syncVoiceButtons();
+      if (notice) showVoiceBar(notice, noticeMode, 5200);
+    }
+
+    function scheduleNextHandsFreeTurn() {
+      if (!handsFreeMode || !drawer.classList.contains("open")) return;
+      const langNow = window.WaterTechI18n ? window.WaterTechI18n.getLang() : (localStorage.getItem("wt_lang") || "en");
+      const vt = getVoiceText(langNow);
+      if (!hasActiveVipKey()) {
+        handsFreeFreeTurns += 1;
+        if (handsFreeFreeTurns >= 1) {
+          stopHandsFreeMode(vt.hfFreeDone, "");
+          return;
+        }
+      }
+      updateHandsFreeBar("listening");
+      hfLoopTimer = setTimeout(() => {
+        hfLoopTimer = null;
+        if (handsFreeMode && !isRecording && !isSending && !isTranscribing && drawer.classList.contains("open")) {
+          startRecordingInternal(true);
+        }
+      }, 480);
+    }
+
+    function speakWithBrowserFallback(spoken, lang, onDone) {
+      if (!("speechSynthesis" in window)) {
+        onDone();
         return;
       }
-      stopSpeaking(false);
-      pauseBgAudio();
       try {
         const vt = getVoiceText(lang);
         const u = new SpeechSynthesisUtterance(spoken);
@@ -1955,12 +2247,118 @@
           voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(lang)) ||
           voices.find((v) => v.lang && v.lang.toLowerCase() === vt.ttsLocale.toLowerCase());
         if (match) u.voice = match;
-        u.onend = () => resumeBgAudio();
-        u.onerror = () => resumeBgAudio();
+        isSpeaking = true;
+        if (handsFreeMode) {
+          updateHandsFreeBar("speaking");
+          startSpeakPulse();
+        }
+        u.onend = () => onDone();
+        u.onerror = () => onDone();
         window.speechSynthesis.speak(u);
       } catch (_) {
-        resumeBgAudio();
+        onDone();
       }
+    }
+
+    async function speakAnswer(rawMd, lang, opts = {}) {
+      const forcePlay = Boolean(opts.force);
+      const triggerBtn = opts.btn || null;
+      if (!forcePlay && !ttsEnabled && !handsFreeMode) return;
+      const spoken = toSpeakableText(rawMd, lang);
+      if (!spoken) {
+        if (handsFreeMode) scheduleNextHandsFreeTurn();
+        else resumeBgAudio();
+        return;
+      }
+      stopSpeaking(false);
+      pauseBgAudio();
+
+      const vt = getVoiceText(lang);
+      if (triggerBtn) {
+        activeSpeakBtn = triggerBtn;
+        triggerBtn.textContent = vt.stopSpeakBtn || "⏹ Stop";
+        triggerBtn.classList.add("playing");
+      }
+
+      let finished = false;
+      const onFinish = () => {
+        if (finished) return;
+        finished = true;
+        isSpeaking = false;
+        stopSpeakPulse();
+        clearSpeakBtnState();
+        if (activeAudioUrl) {
+          try { URL.revokeObjectURL(activeAudioUrl); } catch (_) {}
+          activeAudioUrl = null;
+        }
+        if (handsFreeMode && !forcePlay) {
+          scheduleNextHandsFreeTurn();
+        } else {
+          resumeBgAudio();
+        }
+      };
+
+      if (DEFAULT_ENDPOINT) {
+        if (handsFreeMode) updateHandsFreeBar("synthesizing");
+        const ac = typeof AbortController !== "undefined" ? new AbortController() : null;
+        activeTtsAbort = ac;
+        const abortTimer = ac ? setTimeout(() => { try { ac.abort(); } catch (_) {} }, 14000) : null;
+        try {
+          const proKey = (localStorage.getItem("wt_pro_key") || "").trim();
+          const devId = getDeviceIdSafe();
+          const res = await fetch(DEFAULT_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            signal: ac ? ac.signal : undefined,
+            body: JSON.stringify({
+              action: "voice_tts",
+              text: spoken,
+              lang,
+              pro_key: proKey,
+              device_id: devId,
+            }),
+          });
+          if (abortTimer) clearTimeout(abortTimer);
+          if (activeTtsAbort !== ac) return;
+          activeTtsAbort = null;
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data.ok && data.audio_base64) {
+            const bin = atob(data.audio_base64);
+            const arr = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+            const blob = new Blob([arr], { type: data.mime_type || "audio/wav" });
+            activeAudioUrl = URL.createObjectURL(blob);
+            neuralAudio.src = activeAudioUrl;
+            neuralAudio.onended = () => onFinish();
+            neuralAudio.onerror = () => {
+              if (activeAudioUrl) {
+                try { URL.revokeObjectURL(activeAudioUrl); } catch (_) {}
+                activeAudioUrl = null;
+              }
+              speakWithBrowserFallback(spoken, lang, onFinish);
+            };
+            isSpeaking = true;
+            if (handsFreeMode) {
+              updateHandsFreeBar("speaking");
+              startSpeakPulse();
+            }
+            const playPromise = neuralAudio.play();
+            if (playPromise && typeof playPromise.catch === "function") {
+              playPromise.catch(() => speakWithBrowserFallback(spoken, lang, onFinish));
+            }
+            return;
+          }
+          if (res.status === 429 && data.code === "TTS_LIMIT" && !hasActiveVipKey()) {
+            showVoiceBar(vt.ttsFallbackNote, "", 5500);
+          }
+        } catch (err) {
+          if (abortTimer) clearTimeout(abortTimer);
+          if (err && err.name === "AbortError" && activeTtsAbort !== ac) return;
+          activeTtsAbort = null;
+        }
+      }
+
+      speakWithBrowserFallback(spoken, lang, onFinish);
     }
 
     function showVoiceBar(msg, mode = "", autoClearMs = 0) {
@@ -1989,6 +2387,11 @@
         ttsBtn.title = ttsEnabled ? vt.ttsOn : vt.ttsOff;
         ttsBtn.classList.toggle("tts-on", ttsEnabled);
       }
+      if (hfBtn) {
+        hfBtn.title = handsFreeMode ? vt.hfOn : vt.hfOff;
+        hfBtn.classList.toggle("hf-on", handsFreeMode);
+        hfBtn.disabled = !DEFAULT_ENDPOINT;
+      }
       if (micBtn) {
         micBtn.textContent = isRecording ? "⏹" : "🎙️";
         micBtn.title = isRecording ? vt.micStop : vt.micTitle;
@@ -1998,19 +2401,64 @@
     }
 
     if (ttsBtn) {
-      if (!("speechSynthesis" in window)) {
-        ttsBtn.style.display = "none";
+      ttsBtn.addEventListener("click", () => {
+        unlockAudioElement();
+        ttsEnabled = !ttsEnabled;
+        localStorage.setItem("wt_tts_on", ttsEnabled ? "1" : "0");
+        if (!ttsEnabled) {
+          if (handsFreeMode) stopHandsFreeMode();
+          else stopSpeaking();
+        }
+        syncVoiceButtons();
+      });
+    }
+
+    if (hfBtn) {
+      if (!DEFAULT_ENDPOINT) {
+        hfBtn.style.display = "none";
       } else {
-        ttsBtn.addEventListener("click", () => {
-          ttsEnabled = !ttsEnabled;
-          localStorage.setItem("wt_tts_on", ttsEnabled ? "1" : "0");
-          if (!ttsEnabled) stopSpeaking();
+        hfBtn.addEventListener("click", () => {
+          unlockAudioElement();
+          if (handsFreeMode) {
+            stopHandsFreeMode();
+            return;
+          }
+          handsFreeMode = true;
+          handsFreeFreeTurns = 0;
+          ttsEnabled = true;
+          localStorage.setItem("wt_tts_on", "1");
           syncVoiceButtons();
+          updateHandsFreeBar("listening");
+          startRecordingInternal(true);
         });
       }
     }
 
+    if (hfStopBtn) {
+      hfStopBtn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        stopHandsFreeMode();
+      });
+    }
+
+    if (hfBar) {
+      hfBar.addEventListener("click", () => {
+        if (!handsFreeMode) return;
+        unlockAudioElement();
+        if (isSpeaking || activeTtsAbort) {
+          stopSpeaking(false);
+          startRecordingInternal(true);
+        } else if (isRecording && activeRecorder) {
+          isRecording = false;
+          stopVadMonitor();
+          syncVoiceButtons();
+          try { activeRecorder.stop(); } catch (_) { stopStreamTracks(); }
+        }
+      });
+    }
+
     function stopStreamTracks() {
+      stopVadMonitor();
       if (recTimerId) {
         clearInterval(recTimerId);
         recTimerId = null;
@@ -2028,7 +2476,8 @@
       const vt = getVoiceText(uiLang);
       isTranscribing = true;
       syncVoiceButtons();
-      showVoiceBar(vt.transcribing);
+      if (handsFreeMode) updateHandsFreeBar("transcribing");
+      else showVoiceBar(vt.transcribing);
 
       try {
         const prepared = await prepareWhisperBlob(rawBlob, mimeType);
@@ -2054,59 +2503,64 @@
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok) {
-          showVoiceBar(data.error || `${vt.sttErr} (${res.status})`, "err", 4800);
-          resumeBgAudio();
+          if (handsFreeMode) stopHandsFreeMode(data.error || `${vt.sttErr} (${res.status})`, "err");
+          else {
+            showVoiceBar(data.error || `${vt.sttErr} (${res.status})`, "err", 4800);
+            resumeBgAudio();
+          }
           return;
         }
         const transcript = String(data.text || "").trim();
         if (transcript.length < 2) {
-          showVoiceBar(vt.emptyVoice, "err", 4000);
-          resumeBgAudio();
+          if (handsFreeMode) stopHandsFreeMode(vt.hfIdlePause, "");
+          else {
+            showVoiceBar(vt.emptyVoice, "err", 4000);
+            resumeBgAudio();
+          }
           return;
         }
         showVoiceBar("");
+        if (handsFreeMode) updateHandsFreeBar("thinking");
         input.value = transcript.slice(0, 400);
         input.focus();
         form.dispatchEvent(new Event("submit", { cancelable: true }));
       } catch (err) {
-        showVoiceBar(`${vt.sttErr}: ${err.message || "network"}`, "err", 4800);
-        resumeBgAudio();
+        if (handsFreeMode) stopHandsFreeMode(`${vt.sttErr}: ${err.message || "network"}`, "err");
+        else {
+          showVoiceBar(`${vt.sttErr}: ${err.message || "network"}`, "err", 4800);
+          resumeBgAudio();
+        }
       } finally {
         isTranscribing = false;
         syncVoiceButtons();
       }
     }
 
-    async function toggleVoiceRecording() {
+    async function startRecordingInternal(useVad = false) {
       const uiLang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : (localStorage.getItem("wt_lang") || "en");
       const vt = getVoiceText(uiLang);
 
-      if (isRecording && activeRecorder) {
-        isRecording = false;
-        syncVoiceButtons();
-        try {
-          activeRecorder.stop();
-        } catch (_) {
-          stopStreamTracks();
-        }
-        return;
-      }
-
-      if (isSending || isTranscribing || !DEFAULT_ENDPOINT) return;
+      if (isSending || isTranscribing || isRecording || !DEFAULT_ENDPOINT) return;
       stopSpeaking(false);
       pauseBgAudio();
 
       if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function" || typeof MediaRecorder === "undefined") {
-        showVoiceBar(vt.noMic, "err", 4500);
-        resumeBgAudio();
+        if (handsFreeMode) stopHandsFreeMode(vt.noMic, "err");
+        else {
+          showVoiceBar(vt.noMic, "err", 4500);
+          resumeBgAudio();
+        }
         return;
       }
 
       try {
         activeStream = await navigator.mediaDevices.getUserMedia({ audio: true });
       } catch (_) {
-        showVoiceBar(vt.noMic, "err", 4500);
-        resumeBgAudio();
+        if (handsFreeMode) stopHandsFreeMode(vt.noMic, "err");
+        else {
+          showVoiceBar(vt.noMic, "err", 4500);
+          resumeBgAudio();
+        }
         return;
       }
 
@@ -2118,8 +2572,11 @@
           activeRecorder = new MediaRecorder(activeStream);
         } catch (err) {
           stopStreamTracks();
-          resumeBgAudio();
-          showVoiceBar(vt.noMic, "err", 4500);
+          if (handsFreeMode) stopHandsFreeMode(vt.noMic, "err");
+          else {
+            resumeBgAudio();
+            showVoiceBar(vt.noMic, "err", 4500);
+          }
           return;
         }
       }
@@ -2127,15 +2584,72 @@
       recChunks = [];
       recSeconds = 0;
       isRecording = true;
+      let vadSpeechDetected = false;
+      let vadLastSpeechTs = Date.now();
+      let vadTimedOutSilent = false;
       const startTime = Date.now();
       syncVoiceButtons();
-      showVoiceBar(vt.recStatus(0), "rec");
+      if (useVad && handsFreeMode) {
+        updateHandsFreeBar("listening");
+        showVoiceBar("");
+      } else {
+        showVoiceBar(vt.recStatus(0), "rec");
+      }
+
+      if (useVad && handsFreeMode) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          try {
+            vadAudioCtx = new AudioCtx();
+            const srcNode = vadAudioCtx.createMediaStreamSource(activeStream);
+            const analyser = vadAudioCtx.createAnalyser();
+            analyser.fftSize = 1024;
+            srcNode.connect(analyser);
+            const buf = new Float32Array(analyser.fftSize);
+            vadTimerId = setInterval(() => {
+              if (!isRecording || !activeRecorder) return;
+              analyser.getFloatTimeDomainData(buf);
+              let sumSq = 0;
+              for (let i = 0; i < buf.length; i++) sumSq += buf[i] * buf[i];
+              const rms = Math.sqrt(sumSq / buf.length);
+              const amp = Math.min(1, rms * 14);
+              setMeterBars([
+                3 + amp * 10 * (0.7 + Math.random() * 0.3),
+                3 + amp * 11,
+                3 + amp * 11 * (0.8 + Math.random() * 0.2),
+                3 + amp * 9,
+              ]);
+              const now = Date.now();
+              if (rms > 0.022) {
+                vadSpeechDetected = true;
+                vadLastSpeechTs = now;
+              }
+              const elapsed = now - startTime;
+              if (vadSpeechDetected && elapsed >= 1100 && now - vadLastSpeechTs >= 1550) {
+                isRecording = false;
+                stopVadMonitor();
+                syncVoiceButtons();
+                try { activeRecorder.stop(); } catch (_) {}
+              } else if (!vadSpeechDetected && elapsed >= 8500) {
+                vadTimedOutSilent = true;
+                isRecording = false;
+                stopVadMonitor();
+                syncVoiceButtons();
+                try { activeRecorder.stop(); } catch (_) {}
+              }
+            }, 85);
+          } catch (_) {}
+        }
+      }
 
       recTimerId = setInterval(() => {
         recSeconds = Math.floor((Date.now() - startTime) / 1000);
-        showVoiceBar(vt.recStatus(Math.min(25, recSeconds)), "rec");
+        if (!useVad || !handsFreeMode) {
+          showVoiceBar(vt.recStatus(Math.min(25, recSeconds)), "rec");
+        }
         if (recSeconds >= 25 && isRecording && activeRecorder) {
           isRecording = false;
+          stopVadMonitor();
           syncVoiceButtons();
           try { activeRecorder.stop(); } catch (_) {}
         }
@@ -2155,13 +2669,20 @@
         stopStreamTracks();
         syncVoiceButtons();
 
-        const rawBlob = new Blob(chunks, { type: mimeUsed });
-        if (dur < 450 || rawBlob.size < 400) {
-          showVoiceBar(vt.emptyVoice, "err", 3500);
-          resumeBgAudio();
+        if (vadTimedOutSilent) {
+          stopHandsFreeMode(vt.hfIdlePause, "");
           return;
         }
-        if (!ttsEnabled) resumeBgAudio();
+        const rawBlob = new Blob(chunks, { type: mimeUsed });
+        if (dur < 450 || rawBlob.size < 400) {
+          if (handsFreeMode) stopHandsFreeMode(vt.hfIdlePause, "");
+          else {
+            showVoiceBar(vt.emptyVoice, "err", 3500);
+            resumeBgAudio();
+          }
+          return;
+        }
+        if (!ttsEnabled && !handsFreeMode) resumeBgAudio();
         sendAudioToWhisper(rawBlob, mimeUsed);
       };
 
@@ -2171,10 +2692,30 @@
         isRecording = false;
         activeRecorder = null;
         stopStreamTracks();
-        resumeBgAudio();
+        if (handsFreeMode) stopHandsFreeMode(vt.noMic, "err");
+        else {
+          resumeBgAudio();
+          showVoiceBar(vt.noMic, "err", 4500);
+        }
         syncVoiceButtons();
-        showVoiceBar(vt.noMic, "err", 4500);
       }
+    }
+
+    async function toggleVoiceRecording() {
+      unlockAudioElement();
+      if (isRecording && activeRecorder) {
+        isRecording = false;
+        stopVadMonitor();
+        syncVoiceButtons();
+        try { activeRecorder.stop(); } catch (_) { stopStreamTracks(); }
+        return;
+      }
+      if (isSpeaking && handsFreeMode) {
+        stopSpeaking(false);
+        startRecordingInternal(true);
+        return;
+      }
+      await startRecordingInternal(handsFreeMode);
     }
 
     if (micBtn) {
@@ -2330,6 +2871,7 @@
             device_id: deviceId,
             lang: uiLang,
             ref: refSrc,
+            voice_mode: handsFreeMode,
           });
           let res;
           try {
@@ -2577,6 +3119,21 @@
       btn.type = "button";
       btn.className = "wt-fb-btn";
       btn.textContent = str.btn;
+      const speakBtn = document.createElement("button");
+      speakBtn.type = "button";
+      speakBtn.className = "wt-speak-btn";
+      const spTxt = getVoiceText(window.WaterTechI18n ? window.WaterTechI18n.getLang() : lang);
+      speakBtn.textContent = spTxt.speakBtn || "🔊 Listen";
+      speakBtn.addEventListener("click", () => {
+        unlockAudioElement();
+        if (activeSpeakBtn === speakBtn && (isSpeaking || activeTtsAbort)) {
+          stopSpeaking(true);
+          return;
+        }
+        const curL = window.WaterTechI18n ? window.WaterTechI18n.getLang() : lang;
+        speakAnswer(answer, curL, { force: true, btn: speakBtn });
+      });
+      row.appendChild(speakBtn);
       row.appendChild(btn);
       msgEl.appendChild(row);
 
