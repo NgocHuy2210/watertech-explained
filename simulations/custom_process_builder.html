@@ -47,12 +47,21 @@
   #stage3d.active { display: block; }
 
   .canvas-top-tools {
-    position: absolute; top: 10px; right: 14px; z-index: 13;
-    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    flex: 0 0 auto;
+    display: flex; align-items: center; gap: 6px;
+    padding: 6px 12px;
+    background: var(--card, #081526);
+    border-bottom: 1px solid var(--border, #1a3550);
+    overflow-x: auto; flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    z-index: 13;
   }
+  .canvas-top-tools::-webkit-scrollbar { display: none; }
   .cv-pill-btn {
+    flex: 0 0 auto; white-space: nowrap;
     border: 1px solid var(--border, #1f4062);
-    background: var(--card, rgba(8, 21, 38, 0.92));
+    background: var(--card2, #0a1829);
     color: var(--muted, #93c5fd);
     border-radius: 8px; padding: 5px 10px;
     font-size: 11px; font-weight: 800; cursor: pointer; font-family: inherit;
@@ -66,15 +75,16 @@
   }
 
   .cap-wrap {
-    position: absolute; left: 14px; right: 14px; bottom: 8px;
-    display: flex; justify-content: center; pointer-events: none; z-index: 12;
+    flex: 0 0 auto;
+    padding: 5px 12px;
+    background: var(--bg-elev, #061120);
+    border-bottom: 1px solid var(--border, #1a3550);
+    display: flex; justify-content: center;
   }
   .cap-box {
-    max-width: 980px; padding: 6px 14px; border-radius: 9px;
-    background: var(--card, rgba(5, 13, 23, 0.9));
-    border: 1px solid var(--border-hi, rgba(56, 189, 248, 0.38));
-    color: var(--fg, #e2effa); font-size: 11.5px; font-weight: 600; text-align: center;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    max-width: 100%; padding: 2px 6px;
+    color: var(--muted, #b9d7ee); font-size: 11.5px; font-weight: 600; text-align: center;
+    line-height: 1.35;
   }
 
   /* ── Dual-View Engineering Schedule Deck (fills wide screens usefully) ── */
@@ -303,6 +313,7 @@
   body.capture .alerts-bar,
   body.capture .stage-hud,
   body.capture .wb-deck,
+  body.capture #mobQuickBar,
   body.capture .canvas-top-tools { display: none !important; }
 
   .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -544,48 +555,149 @@
     .pb-footer b { color: #7dd3fc; }
   }
 
+  /* ── Mobile Progressive Disclosure (hidden on desktop > 920px) ── */
+  .mob-quick-bar { display: none; }
+  .mob-acc-btn { display: none; }
+
   @media (max-width: 1120px) {
     .wb-split-cards { grid-template-columns: 1fr 1fr; }
     .stage-hud { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (max-width: 920px) {
-    #wrap { flex-direction: column; overflow-y: auto; height: auto !important; }
-    body { overflow-y: auto; height: auto; }
-    #stageBox { height: auto; flex: none; }
-    .canvas-area { height: 390px; }
-    .wb-deck { height: auto; max-height: 360px; }
+    html, body { overflow-x: hidden; overflow-y: auto; height: auto !important; }
+    #wrap { flex-direction: column; width: 100%; max-width: 100%; overflow-x: hidden; overflow-y: visible; height: auto !important; padding-bottom: 84px; }
+    #stageBox { width: 100%; max-width: 100%; height: auto; flex: none; overflow-x: hidden; overflow-y: visible; }
+    .canvas-top-tools { width: 100%; max-width: 100%; padding: 6px 8px; gap: 5px; }
+    .cv-pill-btn { padding: 5px 9px; font-size: 11px; }
+    .canvas-area { height: 320px; min-height: 280px; flex: none; }
+    .cap-wrap { padding: 5px 10px; }
+    .cap-box { font-size: 10.5px; text-align: left; }
+
+    .mob-quick-bar {
+      display: flex; flex-direction: column; gap: 7px;
+      width: 100%; max-width: 100%;
+      padding: 8px 10px;
+      background: var(--card, #081526);
+      border-bottom: 1px solid var(--border, #1a3550);
+    }
+    .mob-kpi-strip {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+    }
+    .mob-kpi-pill {
+      background: var(--card2, #0b1c31);
+      border: 1px solid var(--border, #1a3550);
+      border-radius: 8px; padding: 5px 7px; min-width: 0;
+    }
+    .mob-kpi-pill span {
+      display: block; font-size: 9.5px; font-weight: 700;
+      color: var(--muted, #8fb1cc); text-transform: uppercase;
+    }
+    .mob-kpi-pill b {
+      display: block; font-size: 12px; font-weight: 900;
+      color: var(--primary, #38bdf8); font-family: "JetBrains Mono", Consolas, monospace;
+      margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .mob-kpi-pill b.ok { color: #10b981; }
+    .mob-kpi-pill b.crit { color: #f87171; }
+    .mob-toggles {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+    }
+    .mob-tog-btn {
+      border: 1px solid var(--border-hi, #24486b);
+      background: var(--card2, #0d2036);
+      color: var(--fg, #e2effa);
+      border-radius: 8px; padding: 6px 6px;
+      font-size: 10.5px; font-weight: 800; cursor: pointer; font-family: inherit;
+      text-align: center; line-height: 1.25;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .mob-tog-btn.active {
+      background: var(--primary, #0284c7);
+      border-color: var(--primary, #38bdf8);
+      color: var(--on-primary, #fff);
+    }
+
+    .wb-deck, .wb-deck.compare-open { width: 100%; max-width: 100%; height: auto; max-height: none; border-top: none; overflow-x: hidden; }
+    .wb-deck.mob-hidden,
+    .stage-hud.mob-hidden,
+    .alerts-bar.mob-hidden,
+    #controls.mob-hidden { display: none !important; }
+    .wb-deck-head { width: 100%; max-width: 100%; min-width: 0; padding: 6px 8px; flex-direction: column; align-items: stretch; gap: 6px; }
+    .wb-tabs {
+      width: 100%; max-width: 100%; min-width: 0;
+      flex-wrap: nowrap; overflow-x: auto;
+      -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .wb-tabs::-webkit-scrollbar { display: none; }
+    .wb-tab { flex: 0 0 auto; white-space: nowrap; font-size: 11px; padding: 5px 9px; }
+    .wb-badge-strip { gap: 5px; }
+    .wb-deck-body { width: 100%; max-width: 100%; max-height: 480px; overflow-x: auto; overflow-y: auto; padding: 8px; }
     .wb-split-cards { grid-template-columns: 1fr; }
-    #controls { width: 100%; flex: none; height: auto; border-left: none; border-top: 1px solid var(--border, #1a3550); }
+    .wb-tbl { font-size: 10.5px; }
+    .wb-tbl th, .wb-tbl td { padding: 4px 6px; }
+    .stage-hud { width: 100%; max-width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 8px 10px; gap: 6px; }
+    .alerts-bar { width: 100%; max-width: 100%; max-height: none; overflow: visible; padding: 8px 10px; }
+
+    #controls {
+      width: 100%; max-width: 100%; flex: none; height: auto; overflow: visible;
+      border-left: none; border-top: 1px solid var(--border, #1a3550);
+      padding: 10px 12px 24px;
+    }
+    .mob-acc-btn {
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%;
+      border: 1px solid var(--border, #1f4062);
+      background: var(--card2, #0b1c31);
+      color: var(--fg, #e2effa);
+      border-radius: 8px; padding: 8px 10px;
+      font-size: 11.5px; font-weight: 800; cursor: pointer; font-family: inherit;
+    }
+    .mob-acc-btn::after { content: "▸"; color: var(--primary, #38bdf8); font-size: 12px; }
+    .mob-acc-btn.open::after { content: "▾"; }
+    .mob-acc-body.mob-collapsed { display: none !important; }
+    .mob-acc-body { margin-top: 6px; }
   }
 </style>
 </head>
 <body>
 <div id="wrap">
   <div id="stageBox">
+    <div class="canvas-top-tools" id="canvasTools">
+      <button class="cv-pill-btn active" type="button" data-chart="split">Dual View: HGL + Quality</button>
+      <button class="cv-pill-btn" type="button" data-chart="hgl">HGL Only</button>
+      <button class="cv-pill-btn" type="button" data-chart="profile">Limits Only</button>
+      <button class="cv-pill-btn" type="button" data-chart="cad_split">📐 CAD Plan + Section</button>
+      <button class="cv-pill-btn" type="button" data-chart="cad_plan">🗺️ CAD Plan</button>
+      <button class="cv-pill-btn" type="button" data-chart="cad_section">✂️ Section A–A</button>
+      <button class="cv-pill-btn" type="button" data-chart="cutaway_3d">🧊 3D Cutaway</button>
+      <button class="cv-pill-btn" type="button" id="cadRerenderBtn" style="display:none;">🔄 Re-render CAD</button>
+      <button class="cv-pill-btn" type="button" id="cadResetCamBtn" style="display:none;">↺ Wide View</button>
+      <button class="cv-pill-btn active" type="button" id="btn3dXray" style="display:none;">🧱 X-Ray Walls</button>
+      <button class="cv-pill-btn" type="button" id="btn3dRoof" style="display:none;">🏠 Lift Roof</button>
+      <button class="cv-pill-btn" type="button" id="btn3dSnap" style="display:none;">📷 Save 3D PNG</button>
+      <button class="cv-pill-btn" type="button" id="btn3dReset" style="display:none;">↺ Reset 3D</button>
+    </div>
+
     <div class="canvas-area">
       <canvas id="sim"></canvas>
       <div id="stage3d" aria-label="Interactive 3D Cutaway"></div>
-      <div class="canvas-top-tools" id="canvasTools">
-        <button class="cv-pill-btn active" type="button" data-chart="split">Dual View: HGL + Quality</button>
-        <button class="cv-pill-btn" type="button" data-chart="hgl">HGL Only</button>
-        <button class="cv-pill-btn" type="button" data-chart="profile">Limits Only</button>
-        <button class="cv-pill-btn" type="button" data-chart="cad_split">📐 CAD Plan + Section</button>
-        <button class="cv-pill-btn" type="button" data-chart="cad_plan">🗺️ CAD Plan</button>
-        <button class="cv-pill-btn" type="button" data-chart="cad_section">✂️ Section A–A</button>
-        <button class="cv-pill-btn" type="button" data-chart="cutaway_3d">🧊 3D Cutaway</button>
-        <button class="cv-pill-btn" type="button" id="cadRerenderBtn" style="display:none;">🔄 Re-render CAD</button>
-        <button class="cv-pill-btn" type="button" id="cadResetCamBtn" style="display:none;">↺ Wide View</button>
-        <button class="cv-pill-btn active" type="button" id="btn3dXray" style="display:none;">🧱 X-Ray Walls</button>
-        <button class="cv-pill-btn" type="button" id="btn3dRoof" style="display:none;">🏠 Lift Roof</button>
-        <button class="cv-pill-btn" type="button" id="btn3dSnap" style="display:none;">📷 Save 3D PNG</button>
-        <button class="cv-pill-btn" type="button" id="btn3dReset" style="display:none;">↺ Reset 3D</button>
-      </div>
-      <div class="cap-wrap">
-        <div class="cap-box" id="capSub">Living PFD + HGL Hydraulic Profile Ready — Click any treatment structure to inspect dimensions, loading &amp; effluent quality.</div>
+    </div>
+
+    <div class="cap-wrap">
+      <div class="cap-box" id="capSub">Living PFD + HGL Hydraulic Profile Ready — Click any treatment structure to inspect dimensions, loading &amp; effluent quality.</div>
+    </div>
+
+    <div class="mob-quick-bar" id="mobQuickBar">
+      <div class="mob-kpi-strip" id="mobKpiStrip"></div>
+      <div class="mob-toggles">
+        <button class="mob-tog-btn" type="button" id="mobTogDeck" data-mob-panel="deck">📊 Tables &amp; A/B Compare</button>
+        <button class="mob-tog-btn" type="button" id="mobTogKpi" data-mob-panel="kpi">⚠️ KPIs &amp; Alerts</button>
+        <button class="mob-tog-btn" type="button" id="mobTogCtrl" data-mob-panel="controls">⚙️ Plant Controls</button>
       </div>
     </div>
 
-    <div class="wb-deck" id="wbDeck">
+    <div class="wb-deck mob-hidden" id="wbDeck">
       <div class="wb-deck-head">
         <div class="wb-tabs" role="tablist">
           <button class="wb-tab active" type="button" data-wbtab="tanks">📐 Tank Sizing &amp; Mass Balance</button>
@@ -598,25 +710,30 @@
       <div class="wb-deck-body" id="wbDeckBody"></div>
     </div>
 
-    <div class="stage-hud" id="stageHud"></div>
-    <div class="alerts-bar" id="alertsBar"></div>
+    <div class="stage-hud mob-hidden" id="stageHud"></div>
+    <div class="alerts-bar mob-hidden" id="alertsBar"></div>
   </div>
 
-  <aside id="controls">
+  <aside id="controls" class="mob-hidden">
     <div class="panel-head">
       <span class="brand-mini">Engineering BOD Workbench</span>
       <span class="vip-badge" id="vipModeBadge">Free Preview</span>
     </div>
     <div class="ctrl-title" id="plantTitle">500 m³/d Resort Underground MBBR</div>
 
-    <div class="ai-box">
-      <span class="sec-lbl" style="margin-bottom:0;">Describe Plant Requirements (AI → JSON)</span>
-      <textarea id="aiPrompt" placeholder="e.g. 800 m3/d brewery wastewater, COD 3500 mg/L, NH4 55 mg/L, underground, QCVN 40 Column A"></textarea>
-      <div class="ai-row">
-        <button class="ai-btn" id="aiBuildBtn" type="button">⚡ AI Build Flowsheet</button>
-        <span class="ai-quota" id="aiQuotaLbl">2 free/day</span>
+    <div>
+      <button class="mob-acc-btn" type="button" data-acc-target="accAiBox">🤖 AI Flowsheet Builder</button>
+      <div class="mob-acc-body mob-collapsed" id="accAiBox">
+        <div class="ai-box">
+          <span class="sec-lbl" style="margin-bottom:0;">Describe Plant Requirements (AI → JSON)</span>
+          <textarea id="aiPrompt" placeholder="e.g. 800 m3/d brewery wastewater, COD 3500 mg/L, NH4 55 mg/L, underground, QCVN 40 Column A"></textarea>
+          <div class="ai-row">
+            <button class="ai-btn" id="aiBuildBtn" type="button">⚡ AI Build Flowsheet</button>
+            <span class="ai-quota" id="aiQuotaLbl">2 free/day</span>
+          </div>
+          <div class="ai-status" id="aiStatus">💬 Tip: Use AI Chat + Voice on right for full Q&amp;A &amp; auto-sync</div>
+        </div>
       </div>
-      <div class="ai-status" id="aiStatus">💬 Tip: Use AI Chat + Voice on right for full Q&amp;A &amp; auto-sync</div>
     </div>
 
     <div>
@@ -652,58 +769,66 @@
     </div>
 
     <div>
-      <div class="sec-lbl">Toggle Process Train Stages</div>
-      <div class="stage-chips" id="stageChips"></div>
+      <button class="mob-acc-btn" type="button" data-acc-target="accStageChips">🧩 Toggle Stages</button>
+      <div class="mob-acc-body mob-collapsed" id="accStageChips">
+        <div class="sec-lbl">Toggle Process Train Stages</div>
+        <div class="stage-chips" id="stageChips"></div>
+      </div>
     </div>
 
-    <div class="sliders-grid">
-      <div class="ctrl-g full">
-        <label for="slFlow">Design Flow Q_avg <span id="vFlow">500 m³/d</span></label>
-        <input id="slFlow" type="range" min="50" max="10000" step="50" value="500" />
-      </div>
-      <div class="ctrl-g">
-        <label for="slPeak">Peak Factor K_h <span id="vPeak">1.8×</span></label>
-        <input id="slPeak" type="range" min="1.2" max="2.8" step="0.1" value="1.8" />
-      </div>
-      <div class="ctrl-g">
-        <label for="slTemp">Water Temp T <span id="vTemp">25 °C</span></label>
-        <input id="slTemp" type="range" min="12" max="38" step="1" value="25" />
-      </div>
-      <div class="ctrl-g">
-        <label for="slCod">Influent COD <span id="vCod">480 mg/L</span></label>
-        <input id="slCod" type="range" min="80" max="8000" step="20" value="480" />
-      </div>
-      <div class="ctrl-g">
-        <label for="slBod">Influent BOD₅ <span id="vBod">260 mg/L</span></label>
-        <input id="slBod" type="range" min="40" max="4500" step="10" value="260" />
-      </div>
-      <div class="ctrl-g">
-        <label for="slTss">Influent TSS <span id="vTss">220 mg/L</span></label>
-        <input id="slTss" type="range" min="30" max="2500" step="10" value="220" />
-      </div>
-      <div class="ctrl-g">
-        <label for="slNh4">Influent NH₄⁺-N <span id="vNh4">42 mg/L</span></label>
-        <input id="slNh4" type="range" min="2" max="200" step="2" value="42" />
-      </div>
-      <div class="ctrl-g">
-        <label for="slAlk">Alkalinity <span id="vAlk">180 mg/L</span></label>
-        <input id="slAlk" type="range" min="30" max="500" step="10" value="180" />
-      </div>
-      <div class="ctrl-g">
-        <label for="slSio2">Silica (SiO₂) <span id="vSio2">28 mg/L</span></label>
-        <input id="slSio2" type="range" min="5" max="100" step="1" value="28" />
-      </div>
-      <div class="ctrl-g">
-        <label for="slPh">Influent pH <span id="vPh">7.2</span></label>
-        <input id="slPh" type="range" min="2.0" max="12.5" step="0.1" value="7.2" />
-      </div>
-      <div class="ctrl-g">
-        <label for="slFog">Oil &amp; Grease (FOG) <span id="vFog">25 mg/L</span></label>
-        <input id="slFog" type="range" min="0" max="800" step="10" value="25" />
-      </div>
-      <div class="ctrl-g full">
-        <label for="slColor">Influent Color <span id="vColor">40 Pt-Co</span></label>
-        <input id="slColor" type="range" min="10" max="1500" step="10" value="40" />
+    <div>
+      <button class="mob-acc-btn" type="button" data-acc-target="accSliders">🎚️ Influent &amp; Flow Sliders</button>
+      <div class="mob-acc-body mob-collapsed" id="accSliders">
+        <div class="sliders-grid">
+          <div class="ctrl-g full">
+            <label for="slFlow">Design Flow Q_avg <span id="vFlow">500 m³/d</span></label>
+            <input id="slFlow" type="range" min="50" max="10000" step="50" value="500" />
+          </div>
+          <div class="ctrl-g">
+            <label for="slPeak">Peak Factor K_h <span id="vPeak">1.8×</span></label>
+            <input id="slPeak" type="range" min="1.2" max="2.8" step="0.1" value="1.8" />
+          </div>
+          <div class="ctrl-g">
+            <label for="slTemp">Water Temp T <span id="vTemp">25 °C</span></label>
+            <input id="slTemp" type="range" min="12" max="38" step="1" value="25" />
+          </div>
+          <div class="ctrl-g">
+            <label for="slCod">Influent COD <span id="vCod">480 mg/L</span></label>
+            <input id="slCod" type="range" min="80" max="8000" step="20" value="480" />
+          </div>
+          <div class="ctrl-g">
+            <label for="slBod">Influent BOD₅ <span id="vBod">260 mg/L</span></label>
+            <input id="slBod" type="range" min="40" max="4500" step="10" value="260" />
+          </div>
+          <div class="ctrl-g">
+            <label for="slTss">Influent TSS <span id="vTss">220 mg/L</span></label>
+            <input id="slTss" type="range" min="30" max="2500" step="10" value="220" />
+          </div>
+          <div class="ctrl-g">
+            <label for="slNh4">Influent NH₄⁺-N <span id="vNh4">42 mg/L</span></label>
+            <input id="slNh4" type="range" min="2" max="200" step="2" value="42" />
+          </div>
+          <div class="ctrl-g">
+            <label for="slAlk">Alkalinity <span id="vAlk">180 mg/L</span></label>
+            <input id="slAlk" type="range" min="30" max="500" step="10" value="180" />
+          </div>
+          <div class="ctrl-g">
+            <label for="slSio2">Silica (SiO₂) <span id="vSio2">28 mg/L</span></label>
+            <input id="slSio2" type="range" min="5" max="100" step="1" value="28" />
+          </div>
+          <div class="ctrl-g">
+            <label for="slPh">Influent pH <span id="vPh">7.2</span></label>
+            <input id="slPh" type="range" min="2.0" max="12.5" step="0.1" value="7.2" />
+          </div>
+          <div class="ctrl-g">
+            <label for="slFog">Oil &amp; Grease (FOG) <span id="vFog">25 mg/L</span></label>
+            <input id="slFog" type="range" min="0" max="800" step="10" value="25" />
+          </div>
+          <div class="ctrl-g full">
+            <label for="slColor">Influent Color <span id="vColor">40 Pt-Co</span></label>
+            <input id="slColor" type="range" min="10" max="1500" step="10" value="40" />
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1890,6 +2015,20 @@
       <div class="kpi"><div class="kpi-lbl">Effluent COD / NH₄</div><div class="kpi-val ${eng.allPass ? "ok" : "crit"}">${eng.effCod} / ${eng.effNh4}</div></div>
     `;
 
+    const mobKpiStrip = document.getElementById("mobKpiStrip");
+    if (mobKpiStrip) {
+      const warnCount = eng.flags.filter((f) => f.level !== "ok").length;
+      mobKpiStrip.innerHTML = `
+        <div class="mob-kpi-pill"><span>Q / Core</span><b>${state.flow_m3d.toLocaleString()} · ${state.bio_mode}</b></div>
+        <div class="mob-kpi-pill"><span>Vol / Area</span><b>${eng.totalVol}m³ · ${eng.totalArea}m²</b></div>
+        <div class="mob-kpi-pill"><span>COD / NH₄</span><b class="${eng.allPass ? "ok" : "crit"}">${eng.effCod} / ${eng.effNh4} ${eng.allPass ? "✓" : "✗"}</b></div>
+      `;
+      const mobTogKpi = document.getElementById("mobTogKpi");
+      if (mobTogKpi) {
+        mobTogKpi.setAttribute("data-warn-count", String(warnCount));
+      }
+    }
+
     alertsBar.innerHTML = eng.flags
       .map((f) => `<span class="flag-pill flag-${f.level}">${f.text}</span>`)
       .join("");
@@ -2565,6 +2704,38 @@
     if (window.__LAST_ENG__) renderWorkbenchDeck(window.__LAST_ENG__);
   });
 
+  // Mobile progressive disclosure toggles (collapsed by default on <= 920px; desktop unaffected)
+  const controlsEl = document.getElementById("controls");
+  document.querySelectorAll("#mobQuickBar [data-mob-panel]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const panel = btn.getAttribute("data-mob-panel");
+      const opening = !btn.classList.contains("active");
+      btn.classList.toggle("active", opening);
+      if (panel === "deck" && wbDeck) {
+        wbDeck.classList.toggle("mob-hidden", !opening);
+        if (opening) wbDeck.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } else if (panel === "kpi") {
+        stageHud.classList.toggle("mob-hidden", !opening);
+        alertsBar.classList.toggle("mob-hidden", !opening);
+        if (opening) stageHud.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      } else if (panel === "controls" && controlsEl) {
+        controlsEl.classList.toggle("mob-hidden", !opening);
+        if (opening) controlsEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+      requestAnimationFrame(() => resizeCanvas());
+    });
+  });
+
+  document.querySelectorAll(".mob-acc-btn[data-acc-target]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = document.getElementById(btn.getAttribute("data-acc-target"));
+      if (!target) return;
+      const open = target.classList.contains("mob-collapsed");
+      target.classList.toggle("mob-collapsed", !open);
+      btn.classList.toggle("open", open);
+    });
+  });
+
   [
     [slFlow, "flow_m3d"],
     [slPeak, "peak_factor"],
@@ -2841,17 +3012,23 @@
       bpRenderer.draw();
       return;
     }
+    const rect = parent.getBoundingClientRect();
     const dpr = Math.min(4, window.__WT_ZOOM_DPR__ || Math.min(2, window.devicePixelRatio || 1));
-    const w = Math.max(360, parent.clientWidth);
-    const h = Math.max(250, parent.clientHeight);
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(h * dpr);
+    const w = Math.max(300, Math.round(rect.width || parent.clientWidth || 360));
+    const h = Math.max(240, Math.round(rect.height || parent.clientHeight || 280));
+    const nw = Math.round(w * dpr);
+    const nh = Math.round(h * dpr);
+    if (canvas.width !== nw || canvas.height !== nh) {
+      canvas.width = nw;
+      canvas.height = nh;
+    }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (bpRenderer) bpRenderer.resize(isCapture);
+    if (window.__LAST_ENG__) drawScene();
   }
-  window.addEventListener("resize", resizeCanvas);
+  window.addEventListener("resize", () => requestAnimationFrame(resizeCanvas));
   if (typeof ResizeObserver !== "undefined" && canvas.parentElement) {
-    new ResizeObserver(resizeCanvas).observe(canvas.parentElement);
+    new ResizeObserver(() => requestAnimationFrame(resizeCanvas)).observe(canvas.parentElement);
   }
 
   // Draw process-specific CAD internal details inside each unit tank
@@ -2862,25 +3039,25 @@
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(bx + bw * 0.25, by + bh - 6);
-      ctx.lineTo(bx + bw * 0.65, by + 22);
+      ctx.lineTo(bx + bw * 0.68, waterTopY + 4);
       ctx.stroke();
     } else if (u.id === "neut") {
       const mx = bx + bw * 0.5, my = by + bh - wh * 0.45;
       ctx.strokeStyle = "#f472b6"; ctx.lineWidth = 1.6;
-      const dx = Math.sin(simTime * 10) * 8;
+      const dx = Math.sin(simTime * 10) * Math.min(8, bw * 0.2);
       ctx.beginPath(); ctx.moveTo(mx, waterTopY + 4); ctx.lineTo(mx, my); ctx.moveTo(mx - dx, my); ctx.lineTo(mx + dx, my + 2); ctx.stroke();
     } else if (u.id === "coag") {
       // Inclined Lamella settler plates
       ctx.strokeStyle = "#fbbf24"; ctx.lineWidth = 1.2;
       for (let p = 0; p < 5; p++) {
-        const px = bx + 10 + p * ((bw - 24) / 4);
-        ctx.beginPath(); ctx.moveTo(px, waterTopY + 8); ctx.lineTo(px + 9, by + bh - 12); ctx.stroke();
+        const px = bx + 6 + p * (Math.max(8, bw - 16) / 4);
+        ctx.beginPath(); ctx.moveTo(px, waterTopY + 8); ctx.lineTo(Math.min(bx + bw - 4, px + 7), by + bh - 12); ctx.stroke();
       }
     } else if (u.id === "aop") {
       // UV/Ozone luminous oxidation band
       ctx.strokeStyle = "#e879f9"; ctx.lineWidth = 1.6;
       for (let r = 0; r < 3; r++) {
-        const rx = bx + 10 + r * ((bw - 20) / 2);
+        const rx = bx + 6 + r * (Math.max(8, bw - 12) / 2);
         ctx.beginPath(); ctx.moveTo(rx, waterTopY + 6); ctx.lineTo(rx, by + bh - 8); ctx.stroke();
       }
     } else if (u.id === "daf") {
@@ -2889,7 +3066,7 @@
       ctx.fillRect(bx + 3, waterTopY, bw - 6, 5);
       ctx.fillStyle = "rgba(186, 230, 253, 0.55)";
       for (let i = 0; i < 7; i++) {
-        const px = bx + 8 + ((i * 17) % Math.max(12, bw - 16));
+        const px = bx + 6 + ((i * 17) % Math.max(8, bw - 12));
         const py = by + bh - 8 - (((simTime * 34 + i * 11) % Math.max(12, wh - 10)));
         ctx.beginPath(); ctx.arc(px, py, 1.5, 0, Math.PI * 2); ctx.fill();
       }
@@ -2900,16 +3077,16 @@
       ctx.strokeStyle = "#fbbf24";
       ctx.lineWidth = 1.4;
       ctx.beginPath();
-      ctx.moveTo(bx + 6, waterTopY + 12);
+      ctx.moveTo(bx + 5, waterTopY + 12);
       ctx.lineTo(bx + bw / 2, waterTopY + 3);
-      ctx.lineTo(bx + bw - 6, waterTopY + 12);
+      ctx.lineTo(bx + bw - 5, waterTopY + 12);
       ctx.stroke();
     } else if (u.id === "anoxic") {
       // Submerged mixer impeller
       const mx = bx + bw * 0.5, my = by + bh - wh * 0.42;
       ctx.strokeStyle = "#818cf8";
       ctx.lineWidth = 1.6;
-      const dx = Math.cos(simTime * 8) * 7;
+      const dx = Math.cos(simTime * 8) * Math.min(7, bw * 0.2);
       ctx.beginPath(); ctx.moveTo(mx - dx, my - 3); ctx.lineTo(mx + dx, my + 3); ctx.stroke();
     } else if (u.id === "bio") {
       // MBBR carriers, MBR hollow-fiber modules, or CAS/SBR fine bubbles
@@ -2917,23 +3094,23 @@
         ctx.strokeStyle = "#34d399";
         ctx.lineWidth = 1.4;
         for (let k = 0; k < 5; k++) {
-          const fx = bx + 10 + k * ((bw - 20) / 4);
+          const fx = bx + 6 + k * (Math.max(8, bw - 12) / 4);
           ctx.beginPath(); ctx.moveTo(fx, waterTopY + 6); ctx.lineTo(fx, by + bh - 12); ctx.stroke();
         }
       } else if (state.bio_mode === "MBBR") {
         ctx.strokeStyle = "#34d399";
         ctx.lineWidth = 1.2;
         for (let k = 0; k < 8; k++) {
-          const cx = bx + 10 + ((k * 19 + Math.sin(simTime * 2 + k) * 5) % Math.max(12, bw - 20));
-          const cy = waterTopY + 8 + ((k * 13 + Math.cos(simTime * 2.2 + k) * 6) % Math.max(12, wh - 18));
-          ctx.beginPath(); ctx.arc(cx, cy, 3.0, 0, Math.PI * 2); ctx.stroke();
+          const cx = bx + 6 + ((k * 19 + Math.sin(simTime * 2 + k) * 4) % Math.max(8, bw - 12));
+          const cy = waterTopY + 8 + ((k * 13 + Math.cos(simTime * 2.2 + k) * 5) % Math.max(12, wh - 18));
+          ctx.beginPath(); ctx.arc(cx, cy, 2.6, 0, Math.PI * 2); ctx.stroke();
         }
       }
       ctx.fillStyle = "rgba(186, 230, 253, 0.55)";
       for (let b = 0; b < 6; b++) {
-        const rx = bx + 8 + ((b * 18) % Math.max(12, bw - 16));
+        const rx = bx + 6 + ((b * 18) % Math.max(8, bw - 12));
         const ry = by + bh - 8 - (((simTime * 32 + b * 14) % Math.max(14, wh - 12)));
-        ctx.beginPath(); ctx.arc(rx, ry, 1.8, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(rx, ry, 1.6, 0, Math.PI * 2); ctx.fill();
       }
     } else if (u.id === "clar") {
       // Hopper bottom + sludge rake cone
@@ -2948,26 +3125,28 @@
       ctx.strokeStyle = "#38bdf8";
       ctx.lineWidth = 1.5;
       for (let r = 0; r < 2; r++) {
-        ctx.strokeRect(bx + 8, waterTopY + 8 + r * 14, bw - 16, 8);
+        ctx.strokeRect(bx + 6, waterTopY + 8 + r * 14, Math.max(8, bw - 12), 8);
       }
     }
   }
 
   function drawHglPanel(px, py, pw, ph, eng) {
     const units = eng.unitMetrics;
+    const isNarrow = pw < 480;
     ctx.fillStyle = "rgba(10, 24, 41, 0.72)";
     ctx.strokeStyle = "#1a3550";
     ctx.lineWidth = 1;
     ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 9); ctx.fill(); ctx.stroke();
 
     ctx.fillStyle = "#eaf4fc";
-    ctx.font = "800 11px Inter, sans-serif";
-    ctx.fillText("Hydraulic Grade Line (HGL @ Q_peak)", px + 10, py + 17);
+    ctx.font = isNarrow ? "800 10px Inter, sans-serif" : "800 11px Inter, sans-serif";
+    ctx.fillText("Hydraulic Grade Line (HGL @ Q_peak)", px + 10, py + 16, Math.max(80, pw - 115));
     ctx.fillStyle = "#38bdf8";
-    ctx.font = "700 10px monospace";
-    ctx.fillText(`Qpeak ${eng.QpeakH} m³/h`, px + pw - 96, py + 17);
+    ctx.font = "700 9.5px monospace";
+    const qpTxt = `Qpeak ${eng.QpeakH} m³/h`;
+    ctx.fillText(qpTxt, px + pw - ctx.measureText(qpTxt).width - 8, py + 16);
 
-    const plotL = px + 36, plotR = px + pw - 16, plotT = py + 28, plotB = py + ph - 22;
+    const plotL = px + 34, plotR = px + pw - 12, plotT = py + 26, plotB = py + ph - 18;
     const plotW = Math.max(60, plotR - plotL), plotH = Math.max(30, plotB - plotT);
     const minEl = -2.4, maxEl = Math.max(2.0, ...units.map((u) => u.wsel + 0.5));
     const elToY = (el) => plotB - ((el - minEl) / (maxEl - minEl)) * plotH;
@@ -2979,8 +3158,8 @@
     ctx.beginPath(); ctx.moveTo(plotL, zeroY); ctx.lineTo(plotR, zeroY); ctx.stroke();
     ctx.setLineDash([]);
     ctx.fillStyle = "#f87171";
-    ctx.font = "700 9px monospace";
-    ctx.fillText("0.0m", px + 6, zeroY + 3);
+    ctx.font = "700 8.5px monospace";
+    ctx.fillText("0.0m", px + 5, zeroY + 3);
 
     const n = units.length;
     const stepX = plotW / Math.max(1, n);
@@ -2996,34 +3175,39 @@
     });
     ctx.stroke();
 
+    ctx.save();
+    ctx.textAlign = "center";
     units.forEach((u, i) => {
       const cx = plotL + i * stepX + stepX * 0.5;
       const cy = elToY(u.wsel);
       ctx.fillStyle = u.id === "eq" ? "#f59e0b" : "#38bdf8";
-      ctx.beginPath(); ctx.arc(cx, cy, 3.6, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx, cy, 3.2, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = "#bae6fd";
-      ctx.font = "700 9px monospace";
-      ctx.fillText(`${u.wsel >= 0 ? "+" : ""}${u.wsel.toFixed(2)}`, cx - 14, cy - 6);
+      ctx.font = isNarrow ? "700 8px monospace" : "700 9px monospace";
+      ctx.fillText(`${u.wsel >= 0 ? "+" : ""}${u.wsel.toFixed(1)}`, cx, Math.max(plotT + 7, cy - 6));
       ctx.fillStyle = "#8fb1cc";
-      ctx.font = "700 9px Inter, sans-serif";
-      ctx.fillText(u.short, cx - 11, plotB + 12);
+      ctx.font = isNarrow ? "700 8px Inter, sans-serif" : "700 9px Inter, sans-serif";
+      ctx.fillText(u.short, cx, plotB + 11, Math.max(24, stepX - 2));
     });
+    ctx.restore();
   }
 
   function drawRemovalPanel(px, py, pw, ph, eng) {
     const units = eng.unitMetrics;
+    const isNarrow = pw < 480;
     ctx.fillStyle = "rgba(10, 24, 41, 0.72)";
     ctx.strokeStyle = "#1a3550";
     ctx.lineWidth = 1;
     ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 9); ctx.fill(); ctx.stroke();
 
     ctx.fillStyle = "#eaf4fc";
-    ctx.font = "800 11px Inter, sans-serif";
-    ctx.fillText(`Removal Profile vs ${eng.std.label}`, px + 10, py + 17);
-    ctx.fillStyle = "#38bdf8"; ctx.fillText("● COD", px + pw - 118, py + 17);
-    ctx.fillStyle = "#10b981"; ctx.fillText("● NH₄⁺", px + pw - 66, py + 17);
+    ctx.font = isNarrow ? "800 10px Inter, sans-serif" : "800 11px Inter, sans-serif";
+    ctx.fillText(`Removal Profile vs ${eng.std.label}`, px + 10, py + 16, Math.max(80, pw - 118));
+    ctx.font = isNarrow ? "700 9.5px Inter, sans-serif" : "800 10.5px Inter, sans-serif";
+    ctx.fillStyle = "#38bdf8"; ctx.fillText("● COD", px + pw - 104, py + 16);
+    ctx.fillStyle = "#10b981"; ctx.fillText("● NH₄⁺", px + pw - 54, py + 16);
 
-    const plotL = px + 34, plotR = px + pw - 16, plotT = py + 28, plotB = py + ph - 22;
+    const plotL = px + 32, plotR = px + pw - 12, plotT = py + 26, plotB = py + ph - 18;
     const plotW = Math.max(60, plotR - plotL), plotH = Math.max(30, plotB - plotT);
 
     // COD Target dashed ceiling
@@ -3034,7 +3218,7 @@
     ctx.setLineDash([]);
     ctx.fillStyle = "#fbbf24";
     ctx.font = "700 8.5px monospace";
-    ctx.fillText(`≤${eng.std.cod}`, px + 6, limCodY + 3);
+    ctx.fillText(`≤${eng.std.cod}`, px + 5, limCodY + 3);
 
     const n = units.length;
     const stepX = plotW / Math.max(1, n);
@@ -3059,24 +3243,29 @@
     });
     ctx.stroke();
 
+    ctx.save();
+    ctx.textAlign = "center";
     units.forEach((u, i) => {
       const cx = plotL + i * stepX + stepX * 0.5;
       const cyCod = plotB - (u.effCod / Math.max(1, state.cod_mgl)) * plotH;
       ctx.fillStyle = "#bae6fd";
-      ctx.font = "700 9px monospace";
-      ctx.fillText(String(u.effCod), cx - 10, Math.max(plotT + 8, cyCod - 5));
+      ctx.font = isNarrow ? "700 8.5px monospace" : "700 9px monospace";
+      ctx.fillText(String(u.effCod), cx, Math.max(plotT + 8, cyCod - 5));
       ctx.fillStyle = "#8fb1cc";
-      ctx.font = "700 9px Inter, sans-serif";
-      ctx.fillText(u.short, cx - 11, plotB + 12);
+      ctx.font = isNarrow ? "700 8px Inter, sans-serif" : "700 9px Inter, sans-serif";
+      ctx.fillText(u.short, cx, plotB + 11, Math.max(24, stepX - 2));
     });
+    ctx.restore();
   }
 
   function drawScene() {
     const parent = canvas.parentElement;
-    const W = parent ? parent.clientWidth : 1000;
-    const H = parent ? parent.clientHeight : 440;
+    const rect = parent ? parent.getBoundingClientRect() : null;
+    const W = Math.max(300, Math.round((rect && rect.width) || (parent && parent.clientWidth) || 1000));
+    const H = Math.max(240, Math.round((rect && rect.height) || (parent && parent.clientHeight) || 440));
     const eng = window.__LAST_ENG__ || computeEngineering();
     const units = eng.unitMetrics;
+    const isNarrow = W < 640;
 
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = "#050d17";
@@ -3088,44 +3277,51 @@
     for (let gx = 0; gx < W; gx += 32) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
     for (let gy = 0; gy < H; gy += 32) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
 
-    // Title Banner
+    // Title Banner (clamped to viewport width so never clipped on phones)
+    const padX = isNarrow ? 8 : 24;
     ctx.fillStyle = "#eaf4fc";
-    ctx.font = "800 15px Inter, sans-serif";
-    ctx.fillText(state.name, 18, 24);
+    ctx.font = isNarrow ? "800 12.5px Inter, sans-serif" : "800 15px Inter, sans-serif";
+    ctx.fillText(state.name, padX + 4, isNarrow ? 18 : 24, W - padX * 2 - 8);
     ctx.fillStyle = "#8fb1cc";
-    ctx.font = "600 11.5px Inter, sans-serif";
+    ctx.font = isNarrow ? "600 10px Inter, sans-serif" : "600 11.5px Inter, sans-serif";
     ctx.fillText(
       `Q_avg ${state.flow_m3d.toLocaleString()} m³/d · Q_peak ${eng.QpeakH} m³/h (${state.peak_factor}×) · ${state.bio_mode} · ${eng.std.label}`,
-      18,
-      42
+      padX + 4,
+      isNarrow ? 33 : 42,
+      W - padX * 2 - 8
     );
 
-    // Full-Width Living PFD Layout (uses ~94% canvas width on wide 27" monitors)
-    const padX = 24;
+    // Responsive Living PFD Layout (100% fits inside 360–390px phones AND fills wide 27" monitors)
     const n = Math.max(1, units.length);
-    const gap = Math.max(12, Math.min(28, (W - 2 * padX) * 0.022));
-    const boxW = Math.max(76, (W - 2 * padX - gap * (n - 1)) / n);
+    const gap = isNarrow
+      ? Math.max(4, Math.min(8, Math.round((W - 2 * padX) * 0.014)))
+      : Math.max(12, Math.min(28, (W - 2 * padX) * 0.022));
+    const rawBoxW = (W - 2 * padX - gap * (n - 1)) / n;
+    const boxW = isNarrow ? Math.max(30, rawBoxW) : Math.max(76, rawBoxW);
     const totalTrainW = n * boxW + (n - 1) * gap;
     const startX = (W - totalTrainW) / 2;
-    const boxY = Math.round(H * 0.14);
-    const boxH = Math.max(96, Math.min(166, Math.round(H * 0.35)));
+    const boxY = isNarrow ? 54 : Math.round(H * 0.14);
+    const boxH = isNarrow
+      ? Math.max(82, Math.min(108, Math.round(H * 0.34)))
+      : Math.max(96, Math.min(166, Math.round(H * 0.35)));
+    const compactBox = boxW < 84;
 
     // Main Gravity / Pumped Transfer Rail
     const pipeY = boxY + Math.round(boxH * 0.44);
     ctx.strokeStyle = "#1e3f5e";
-    ctx.lineWidth = 6;
+    ctx.lineWidth = isNarrow ? 4 : 6;
     ctx.beginPath();
-    ctx.moveTo(Math.max(8, startX - 16), pipeY);
-    ctx.lineTo(Math.min(W - 8, startX + totalTrainW + 16), pipeY);
+    ctx.moveTo(Math.max(4, startX - 10), pipeY);
+    ctx.lineTo(Math.min(W - 4, startX + totalTrainW + 10), pipeY);
     ctx.stroke();
 
     // Animated water tracer particles
     while (particles.length < 32) particles.push({ t: Math.random() });
     particles.forEach((p) => {
-      const px = startX - 12 + p.t * (totalTrainW + 24);
+      const px = startX - 8 + p.t * (totalTrainW + 16);
       const f = Math.max(0, Math.min(1, p.t));
       ctx.fillStyle = f < 0.3 ? "#f59e0b" : f < 0.72 ? "#38bdf8" : "#10b981";
-      ctx.beginPath(); ctx.arc(px, pipeY, 3.2, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(px, pipeY, isNarrow ? 2.4 : 3.2, 0, Math.PI * 2); ctx.fill();
     });
 
     // Overhead / Under-tank Recycle Loops: IR (BIO -> ANOX) & RAS (CLAR -> ANOX/BIO)
@@ -3136,29 +3332,29 @@
     if (anoxUnitIdx >= 0 && bioUnitIdx > anoxUnitIdx) {
       const xA = startX + anoxUnitIdx * (boxW + gap) + boxW * 0.5;
       const xB = startX + bioUnitIdx * (boxW + gap) + boxW * 0.45;
-      const yLoop = boxY - 12;
+      const yLoop = boxY - 9;
       ctx.strokeStyle = "#818cf8";
-      ctx.lineWidth = 1.6;
-      ctx.setLineDash([5, 4]);
+      ctx.lineWidth = 1.4;
+      ctx.setLineDash([4, 3]);
       ctx.beginPath();
       ctx.moveTo(xB, boxY); ctx.lineTo(xB, yLoop); ctx.lineTo(xA, yLoop); ctx.lineTo(xA, boxY);
       ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle = "#818cf8"; ctx.font = "700 9.5px monospace";
-      ctx.fillText("IR 200% Q", (xA + xB) / 2 - 24, yLoop - 4);
+      ctx.fillStyle = "#818cf8"; ctx.font = isNarrow ? "700 8px monospace" : "700 9.5px monospace";
+      ctx.fillText("IR 200%", (xA + xB) / 2 - 18, yLoop - 3);
     }
 
     if (clarUnitIdx >= 0 && (anoxUnitIdx >= 0 || bioUnitIdx >= 0)) {
       const targetIdx = anoxUnitIdx >= 0 ? anoxUnitIdx : bioUnitIdx;
       const xSrc = startX + clarUnitIdx * (boxW + gap) + boxW * 0.5;
       const xDst = startX + targetIdx * (boxW + gap) + boxW * 0.65;
-      const yBot = boxY + boxH + 12;
+      const yBot = boxY + boxH + 9;
       ctx.strokeStyle = "#14b8a6";
-      ctx.lineWidth = 1.6;
+      ctx.lineWidth = 1.4;
       ctx.beginPath();
       ctx.moveTo(xSrc, boxY + boxH); ctx.lineTo(xSrc, yBot); ctx.lineTo(xDst, yBot); ctx.lineTo(xDst, boxY + boxH);
       ctx.stroke();
-      ctx.fillStyle = "#14b8a6"; ctx.font = "700 9.5px monospace";
-      ctx.fillText("RAS 80% Q", (xSrc + xDst) / 2 - 24, yBot + 11);
+      ctx.fillStyle = "#14b8a6"; ctx.font = isNarrow ? "700 8px monospace" : "700 9.5px monospace";
+      ctx.fillText("RAS 80%", (xSrc + xDst) / 2 - 18, yBot + 9);
     }
 
     unitBoxes = [];
@@ -3170,46 +3366,65 @@
       // Concrete tank shell
       ctx.fillStyle = "#0a1829";
       ctx.strokeStyle = isSel ? "#fbbf24" : u.color;
-      ctx.lineWidth = isSel ? 2.6 : 1.7;
-      ctx.beginPath(); ctx.roundRect(bx, boxY, boxW, boxH, 9); ctx.fill(); ctx.stroke();
+      ctx.lineWidth = isSel ? 2.4 : 1.5;
+      ctx.beginPath(); ctx.roundRect(bx, boxY, boxW, boxH, compactBox ? 6 : 9); ctx.fill(); ctx.stroke();
 
       // Water column & animated wave
-      const waterH = Math.round(boxH * 0.58);
-      const wave = Math.sin(simTime * 2.8 + idx * 0.8) * 1.8;
+      const waterH = Math.round(boxH * 0.56);
+      const wave = Math.sin(simTime * 2.8 + idx * 0.8) * 1.6;
       const waterTopY = boxY + boxH - waterH + wave;
       ctx.fillStyle = u.color + "26";
-      ctx.fillRect(bx + 3, waterTopY, boxW - 6, boxH - (waterTopY - boxY) - 3);
+      ctx.fillRect(bx + 2, waterTopY, boxW - 4, boxH - (waterTopY - boxY) - 2);
 
       drawTankInternals(u, bx, boxY, boxW, boxH, waterTopY);
 
-      // Header inside box
-      ctx.fillStyle = "#f8fafc";
-      ctx.font = "800 10.5px monospace";
-      ctx.fillText(`${u.code} · ${u.short}`, bx + 7, boxY + 16);
+      if (compactBox) {
+        // Ultra-clean mobile tank card (zero label collision; tap tank for full dims/WSEL below)
+        ctx.save();
+        ctx.textAlign = "center";
+        const cx = bx + boxW * 0.5;
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "800 9.5px Inter, sans-serif";
+        ctx.fillText(u.short, cx, boxY + 14, boxW - 6);
+        ctx.fillStyle = "#93c5fd";
+        ctx.font = "700 8px monospace";
+        ctx.fillText(u.code, cx, boxY + 25, boxW - 6);
+        ctx.fillStyle = "#eaf4fc";
+        ctx.font = "800 9px monospace";
+        ctx.fillText(`${u.vol}m³`, cx, boxY + boxH - 15, boxW - 6);
+        ctx.fillStyle = "#8fb1cc";
+        ctx.font = "600 8px monospace";
+        ctx.fillText(`${u.hrt}h`, cx, boxY + boxH - 5, boxW - 6);
+        ctx.restore();
+      } else {
+        // Full desktop tank header & dimensions
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "800 10.5px monospace";
+        ctx.fillText(`${u.code} · ${u.short}`, bx + 7, boxY + 16, boxW - 56);
 
-      ctx.fillStyle = "#38bdf8";
-      ctx.font = "700 9.5px monospace";
-      const wselStr = `${u.wsel >= 0 ? "+" : ""}${u.wsel.toFixed(2)}m`;
-      ctx.fillText(wselStr, bx + boxW - ctx.measureText(wselStr).width - 6, boxY + 16);
+        ctx.fillStyle = "#38bdf8";
+        ctx.font = "700 9.5px monospace";
+        const wselStr = `${u.wsel >= 0 ? "+" : ""}${u.wsel.toFixed(2)}m`;
+        ctx.fillText(wselStr, bx + boxW - ctx.measureText(wselStr).width - 6, boxY + 16);
 
-      ctx.fillStyle = "#93c5fd";
-      ctx.font = "700 10.5px Inter, sans-serif";
-      ctx.fillText(u.label, bx + 7, boxY + 31, boxW - 14);
+        ctx.fillStyle = "#93c5fd";
+        ctx.font = "700 10.5px Inter, sans-serif";
+        ctx.fillText(u.label, bx + 7, boxY + 31, boxW - 14);
 
-      // Structural Geometry & Volume footer inside tank
-      ctx.fillStyle = "#eaf4fc";
-      ctx.font = "800 10.5px monospace";
-      ctx.fillText(`${u.vol.toLocaleString()} m³ (${u.hrt}h)`, bx + 7, boxY + boxH - 22, boxW - 14);
+        ctx.fillStyle = "#eaf4fc";
+        ctx.font = "800 10.5px monospace";
+        ctx.fillText(`${u.vol.toLocaleString()} m³ (${u.hrt}h)`, bx + 7, boxY + boxH - 22, boxW - 14);
 
-      ctx.fillStyle = "#8fb1cc";
-      ctx.font = "600 9.5px monospace";
-      ctx.fillText(u.dims.dimStr, bx + 7, boxY + boxH - 8, boxW - 14);
+        ctx.fillStyle = "#8fb1cc";
+        ctx.font = "600 9.5px monospace";
+        ctx.fillText(u.dims.dimStr, bx + 7, boxY + boxH - 8, boxW - 14);
+      }
     });
 
-    // Lower Half Telemetry Charts: Dual Split View (HGL Left + Removal Right) or Single Focused View
-    const chartTop = boxY + boxH + 30;
-    const chartH = H - chartTop - 42;
-    if (chartH > 70) {
+    // Lower Half Telemetry Charts (no floating caption blocking bottom — full breathing room!)
+    const chartTop = boxY + boxH + (isNarrow ? 24 : 30);
+    const chartH = H - chartTop - 10;
+    if (chartH > 64) {
       const innerW = W - padX * 2;
       if (chartMode === "split" && W >= 760) {
         const halfW = (innerW - 14) / 2;
@@ -3256,7 +3471,7 @@
   }
 })();
 </script>
-<script defer src="../assets/i18n.js?v=30"></script>
+<script defer src="../assets/i18n.js?v=31"></script>
 <script defer src="../assets/watertech_chat.js?v=11"></script>
 </body>
 </html>
