@@ -160,6 +160,98 @@
   .wb-row-kv span:last-child {
     font-family: "JetBrains Mono", Consolas, monospace; font-weight: 700;
   }
+  .wb-deck.compare-open {
+    height: clamp(248px, 38vh, 370px);
+  }
+  .cmp-basis-note {
+    background: var(--card, #0a1829);
+    border: 1px solid var(--border-hi, rgba(56, 189, 248, 0.35));
+    border-left: 3px solid var(--primary, #38bdf8);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 11px;
+    line-height: 1.45;
+    color: var(--fg, #e2effa);
+    margin-bottom: 8px;
+  }
+  .cmp-basis-note b { color: var(--primary, #38bdf8); }
+  .cmp-toolbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; flex-wrap: wrap; margin-bottom: 8px;
+  }
+  .cmp-pills { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+  .cmp-lbl {
+    font-size: 10.5px; font-weight: 800; color: var(--muted, #8fb1cc);
+    text-transform: uppercase; letter-spacing: 0.03em; margin-right: 2px;
+  }
+  .cmp-pill {
+    border: 1px solid var(--border, #1f4062);
+    background: var(--card2, #0a1829);
+    color: var(--fg, #bae6fd);
+    font-size: 11px; font-weight: 800; padding: 3px 9px;
+    border-radius: 7px; cursor: pointer; font-family: inherit;
+  }
+  .cmp-pill.active {
+    background: var(--primary, #0284c7);
+    border-color: var(--primary, #38bdf8);
+    color: var(--on-primary, #fff);
+  }
+  .cmp-pill:disabled {
+    opacity: 0.45; cursor: not-allowed;
+  }
+  .cmp-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .cmp-mini-btn {
+    border: 1px solid var(--border-hi, #2b547c);
+    background: var(--card2, #0d2036);
+    color: var(--fg, #eaf4fc);
+    border-radius: 7px; padding: 4px 9px;
+    font-size: 11px; font-weight: 800; cursor: pointer; font-family: inherit;
+  }
+  .cmp-mini-btn.apply {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: rgba(16, 185, 129, 0.55);
+    color: #10b981;
+  }
+  .cmp-mini-btn.csv {
+    background: rgba(56, 189, 248, 0.14);
+    border-color: rgba(56, 189, 248, 0.55);
+    color: var(--primary, #38bdf8);
+  }
+  .cmp-mini-btn:hover { filter: brightness(1.1); }
+  .cmp-tbl th:nth-child(2), .cmp-tbl td:nth-child(2),
+  .cmp-tbl th:nth-child(3), .cmp-tbl td:nth-child(3) { width: 28%; }
+  .cmp-tbl tr { cursor: default; }
+  .cmp-win {
+    background: rgba(16, 185, 129, 0.09);
+    font-weight: 800;
+  }
+  .cmp-delta {
+    display: inline-block; padding: 1px 6px; border-radius: 999px;
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 10px; font-weight: 800;
+    border: 1px solid var(--border, #1f4062);
+    background: var(--input-bg, #050d17);
+    color: var(--muted, #93c5fd);
+  }
+  .cmp-delta.better { color: #10b981; border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.12); }
+  .cmp-delta.worse { color: #f59e0b; border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.12); }
+  .cmp-verdict {
+    margin-top: 8px;
+    background: var(--card, #0a1829);
+    border: 1px solid rgba(16, 185, 129, 0.42);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 11px;
+    line-height: 1.48;
+    color: var(--fg, #e2effa);
+  }
+  .cmp-verdict b { color: #10b981; }
+  .cmp-footnote {
+    margin-top: 5px;
+    font-size: 10px;
+    color: var(--muted, #8fb1cc);
+    line-height: 1.38;
+  }
 
   /* ── Bottom KPIs & Alerts ── */
   .stage-hud {
@@ -285,12 +377,14 @@
   .ctrl-g label span { color: var(--primary, #38bdf8); font-family: "JetBrains Mono", Consolas, monospace; }
   .ctrl-g input[type="range"] { width: 100%; accent-color: var(--primary, #38bdf8); cursor: pointer; }
 
-  .actions-row { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 7px; margin-top: 2px; }
+  .actions-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 2px; }
   .act-btn {
     border: 1px solid var(--border-hi, #2b547c); background: var(--card2, #0d2036); color: var(--fg, #eaf4fc);
     border-radius: 8px; padding: 8px 9px; font-size: 11.5px; font-weight: 800; cursor: pointer; font-family: inherit;
   }
   .act-btn.print-btn { background: #10b981; border-color: #34d399; color: #03221a; }
+  .act-btn.csv-btn { background: var(--primary, #0284c7); border-color: #38bdf8; color: #ffffff; }
+  .act-btn.json-btn { grid-column: 1 / -1; }
   .act-btn:hover { filter: brightness(1.08); }
 
   .json-drawer {
@@ -497,6 +591,7 @@
           <button class="wb-tab active" type="button" data-wbtab="tanks">📐 Tank Sizing &amp; Mass Balance</button>
           <button class="wb-tab" type="button" data-wbtab="equip">⚙️ Equipment (N+1) &amp; Chemicals</button>
           <button class="wb-tab" type="button" data-wbtab="basis">🧪 Kinetics, Standards &amp; OPEX</button>
+          <button class="wb-tab" type="button" data-wbtab="compare">⚖️ Compare A vs. B</button>
         </div>
         <div class="wb-badge-strip" id="wbComplianceStrip"></div>
       </div>
@@ -614,7 +709,8 @@
 
     <div class="actions-row">
       <button class="act-btn print-btn" id="btnPrintBod" type="button">📄 Export Concept BOD PDF</button>
-      <button class="act-btn" id="btnToggleJson" type="button">{ } Spec JSON</button>
+      <button class="act-btn csv-btn" id="btnExportCsv" type="button">📊 Export Excel / CSV</button>
+      <button class="act-btn json-btn" id="btnToggleJson" type="button">{ } Spec JSON</button>
     </div>
     <pre class="json-drawer" id="jsonDrawer"></pre>
   </aside>
@@ -709,7 +805,8 @@
   let state = JSON.parse(JSON.stringify(PRESETS.resort_mbbr));
   let selectedStageId = null;
   let chartMode = "split"; // split | hgl | profile
-  let activeWbTab = "tanks"; // tanks | equip | basis
+  let activeWbTab = "tanks"; // tanks | equip | basis | compare
+  let compareBioMode = "MBR"; // Option B biological core for A vs. B comparison
   let simTime = 0;
   let particles = [];
   let unitBoxes = [];
@@ -725,6 +822,7 @@
   const aiStatus = document.getElementById("aiStatus");
   const aiQuotaLbl = document.getElementById("aiQuotaLbl");
   const vipBadge = document.getElementById("vipModeBadge");
+  const wbDeck = document.getElementById("wbDeck");
   const wbDeckBody = document.getElementById("wbDeckBody");
   const wbComplianceStrip = document.getElementById("wbComplianceStrip");
   const stdSelect = document.getElementById("stdSelect");
@@ -758,13 +856,13 @@
   window.addEventListener("watertech:vipchange", syncVipState);
   syncVipState();
 
-  function formatTankDim(vol, depth, isRoundTank) {
+  function formatTankDim(vol, depth, isRoundTank, isUnderground = state.underground) {
     const safeDepth = Math.max(1.5, depth);
     const totalArea = Math.max(2, vol / safeDepth);
     // Split into parallel trains for large industrial plants (>900 m2 or >1600 m3)
     const trains = totalArea > 900 ? 3 : totalArea > 320 ? 2 : 1;
     const cellArea = totalArea / trains;
-    if (isRoundTank && !state.underground) {
+    if (isRoundTank && !isUnderground) {
       const dia = Math.max(2.2, Math.sqrt((4 * cellArea) / Math.PI));
       return {
         trains,
@@ -790,39 +888,40 @@
     };
   }
 
-  function computeEngineering() {
-    const Q = state.flow_m3d;
-    const Kh = state.peak_factor;
+  function computeEngineering(customState) {
+    const st = customState || state;
+    const Q = st.flow_m3d;
+    const Kh = st.peak_factor;
     const QavgH = Q / 24;
     const QpeakH = QavgH * Kh;
-    const tempFactor = Math.pow(1.045, state.temp_c - 20); // Arrhenius biological activity
-    const std = STANDARDS[state.standard] || STANDARDS.qcvn40_a;
+    const tempFactor = Math.pow(1.045, st.temp_c - 20); // Arrhenius biological activity
+    const std = STANDARDS[st.standard] || STANDARDS.qcvn40_a;
 
-    const phIn = Number.isFinite(Number(state.ph_in)) ? Number(state.ph_in) : 7.2;
-    const fogIn = Number.isFinite(Number(state.fog_mgl)) ? Number(state.fog_mgl) : 25;
-    const colorIn = Number.isFinite(Number(state.color_ptco)) ? Number(state.color_ptco) : 40;
-    const biodegRatio = state.bod_mgl / Math.max(1, state.cod_mgl);
+    const phIn = Number.isFinite(Number(st.ph_in)) ? Number(st.ph_in) : 7.2;
+    const fogIn = Number.isFinite(Number(st.fog_mgl)) ? Number(st.fog_mgl) : 25;
+    const colorIn = Number.isFinite(Number(st.color_ptco)) ? Number(st.color_ptco) : 40;
+    const biodegRatio = st.bod_mgl / Math.max(1, st.cod_mgl);
 
-    const hasNeut = state.stages.includes("neut");
-    const hasCoag = state.stages.includes("coag");
-    const hasDAF = state.stages.includes("daf");
-    const hasUASB = state.stages.includes("uasb");
-    const hasAnoxic = state.stages.includes("anoxic");
-    const hasClar = state.stages.includes("clar");
-    const hasAop = state.stages.includes("aop");
-    const hasReuse = state.stages.includes("reuse");
-    const isIndustrial = state.cod_mgl > 700 || hasUASB || hasCoag || hasAop || fogIn > 80 || colorIn > 150 || phIn < 6.0 || phIn > 8.8 || biodegRatio < 0.38;
-    const isMBR = state.bio_mode === "MBR";
-    const isSBR = state.bio_mode === "SBR";
-    const isMBBR = state.bio_mode === "MBBR";
+    const hasNeut = st.stages.includes("neut");
+    const hasCoag = st.stages.includes("coag");
+    const hasDAF = st.stages.includes("daf");
+    const hasUASB = st.stages.includes("uasb");
+    const hasAnoxic = st.stages.includes("anoxic");
+    const hasClar = st.stages.includes("clar");
+    const hasAop = st.stages.includes("aop");
+    const hasReuse = st.stages.includes("reuse");
+    const isIndustrial = st.cod_mgl > 700 || hasUASB || hasCoag || hasAop || fogIn > 80 || colorIn > 150 || phIn < 6.0 || phIn > 8.8 || biodegRatio < 0.38;
+    const isMBR = st.bio_mode === "MBR";
+    const isSBR = st.bio_mode === "SBR";
+    const isMBBR = st.bio_mode === "MBBR";
     const phStress = !hasNeut && (phIn < 6.0 || phIn > 9.0);
     const fogInhibit = !hasDAF && !hasCoag && fogIn > 100;
 
     // Step-by-step sizing & kinetic removal (including industrial refractory COD, FOG, Color, pH)
-    let cod = state.cod_mgl;
-    let bod = state.bod_mgl;
-    let tss = state.tss_mgl;
-    let nh4 = state.nh4_mgl;
+    let cod = st.cod_mgl;
+    let bod = st.bod_mgl;
+    let tss = st.tss_mgl;
+    let nh4 = st.nh4_mgl;
     let fog = fogIn;
     let color = colorIn;
     let phCur = phIn;
@@ -830,12 +929,12 @@
     let totalArea = 0;
 
     // Hydraulic Grade Line (datum: receiving stream HWL = 0.00 m; gravity train backs up from outfall)
-    const dhTotalGravity = state.stages
+    const dhTotalGravity = st.stages
       .filter((s) => s !== "screen" && s !== "neut" && s !== "eq")
       .reduce((acc, sid) => acc + ((STAGE_DEFS.find((d) => d.id === sid) || {}).dh || 0.15) * Math.pow(Kh / 1.5, 1.3), 0);
     let hglCursor = 0.45 + dhTotalGravity; // start elevation downstream of EQ lift pump
 
-    const unitMetrics = state.stages.map((sid) => {
+    const unitMetrics = st.stages.map((sid) => {
       const def = STAGE_DEFS.find((d) => d.id === sid) || STAGE_DEFS[0];
       let vol = 0;
       let hrt = 0;
@@ -859,7 +958,7 @@
       } else if (sid === "eq") {
         hrt = isIndustrial ? 10 : 6.5;
         vol = Math.max(18, Math.round((Q * hrt) / 24));
-        depth = state.underground ? 4.3 : 4.2;
+        depth = st.underground ? 4.3 : 4.2;
         codDrop = 0.02; bodDrop = 0.02; tssDrop = 0.05; fogDrop = 0.05;
         note = `Qpeak ${Math.round(QpeakH)} m³/h buffer`;
       } else if (sid === "coag") {
@@ -906,7 +1005,7 @@
         const nh4LoadKg = (Q * nh4) / 1000;
         const bodRate = (isMBBR ? 1.15 : isMBR ? 1.05 : isSBR ? 0.65 : 0.55) * Math.min(1.3, tempFactor);
         const minHrt = isIndustrial ? (isMBR ? 6.0 : isMBBR ? 6.5 : isSBR ? 10.0 : 8.5) : (isMBR ? 4.5 : isMBBR ? 5.0 : isSBR ? 8.5 : 7.0);
-        const nitTemp = Math.max(0.55, Math.min(1.45, Math.pow(1.06, state.temp_c - 20)));
+        const nitTemp = Math.max(0.55, Math.min(1.45, Math.pow(1.06, st.temp_c - 20)));
         const nitRate = (isMBBR ? 0.25 : isMBR ? 0.32 : isSBR ? 0.20 : 0.16) * nitTemp;
 
         const volHyd = Math.round((Q * minHrt) / 24);
@@ -975,7 +1074,7 @@
       fog = Math.max(1, Math.round(fog * (1 - fogDrop)));
       color = Math.max(5, Math.round(color * (1 - colorDrop)));
 
-      const dims = formatTankDim(vol, depth, isRound);
+      const dims = formatTankDim(vol, depth, isRound, Boolean(st.underground));
       totalVol += vol;
       totalArea += dims.area;
 
@@ -994,7 +1093,7 @@
 
       return {
         ...def,
-        label: sid === "bio" ? `${state.bio_mode} Biological` : def.label,
+        label: sid === "bio" ? `${st.bio_mode} Biological` : def.label,
         vol, hrt, hrtPeak: Number((vol / Math.max(1, QpeakH)).toFixed(2)),
         dims, wsel, note,
         effCod: cod, effBod: bod, effTss: tss, effNh4: nh4, effColor: color, effFog: fog,
@@ -1002,15 +1101,15 @@
     });
 
     // Mass balance, O2 demand (10-11% SOTE), blower kW, pumps & chemicals
-    const bodAfterPre = state.bod_mgl * (hasUASB ? 0.22 : (hasDAF || hasCoag) ? 0.68 : 0.90);
+    const bodAfterPre = st.bod_mgl * (hasUASB ? 0.22 : (hasDAF || hasCoag) ? 0.68 : 0.90);
     const bodKg = (Q * Math.max(0, bodAfterPre - bod)) / 1000;
-    const nh4RemKg = (Q * Math.max(0, state.nh4_mgl - nh4)) / 1000;
+    const nh4RemKg = (Q * Math.max(0, st.nh4_mgl - nh4)) / 1000;
     const denitCredit = hasAnoxic ? nh4RemKg * 0.62 * 2.86 : 0;
     const sote = isMBBR ? 0.095 : isMBR ? 0.115 : 0.11;
     const o2KgDay = Math.max(12, 1.15 * bodKg + 4.57 * nh4RemKg - denitCredit);
     const bioAirNm3h = Math.round((o2KgDay / 24) / (0.232 * 1.2 * sote));
     const mbrScourNm3h = isMBR ? Math.round(Q * 0.18) : 0;
-    const eqMixAirNm3h = state.stages.includes("eq") ? Math.round((unitMetrics.find((u) => u.id === "eq")?.vol || 0) * 0.6) : 0;
+    const eqMixAirNm3h = st.stages.includes("eq") ? Math.round((unitMetrics.find((u) => u.id === "eq")?.vol || 0) * 0.6) : 0;
     const airNm3h = bioAirNm3h + mbrScourNm3h + eqMixAirNm3h;
     const blowerKw = Number((airNm3h * 0.022).toFixed(1));
 
@@ -1020,6 +1119,7 @@
     const rasFlowH = hasClar ? Math.round(QavgH * 0.8) : 0;
     const irFlowH = hasAnoxic ? Math.round(QavgH * 2.0) : 0;
     const mbrPermeateKw = isMBR ? Number((Q * 0.012).toFixed(1)) : 0;
+    const mbrMembraneM2 = isMBR ? Math.round(Q * 2.5) : 0;
     const roKw = hasReuse ? Number((Q * 0.024).toFixed(1)) : 0;
     const aopKw = hasAop ? Number((Q * 0.018).toFixed(1)) : 0;
     const installedProcessKw = Number((blowerKw + liftPumpKw + mbrPermeateKw + roKw + aopKw + 1.8).toFixed(1));
@@ -1027,24 +1127,24 @@
     const kwhPerM3 = Number((totalKwhDay / Math.max(1, Q)).toFixed(2));
 
     // Biogas & Bio + Chemical Sludge @ 20% cake DS
-    const biogasCh4 = hasUASB ? Math.round(((Q * (state.cod_mgl * 0.72)) / 1000) * 0.32) : 0;
+    const biogasCh4 = hasUASB ? Math.round(((Q * (st.cod_mgl * 0.72)) / 1000) * 0.32) : 0;
     const pacKgD = hasCoag ? Number(((Q * 140) / 1000).toFixed(1)) : 0; // ~140 mg/L PAC
     const h2o2KgD = hasAop ? Number(((Q * 80) / 1000).toFixed(1)) : 0;
     const phChemKgD = hasNeut ? Number(((Q * Math.abs(phIn - 7.0) * 18) / 1000).toFixed(1)) : 0;
-    const chemSludgeDs = hasCoag ? Math.round((Q * state.tss_mgl * 0.78) / 1000 + pacKgD * 0.38) : 0;
-    const sludgeKgDs = Math.round(bodKg * 0.44 + (hasUASB ? (Q * state.cod_mgl * 0.075) / 1000 : 0) + (Q * state.tss_mgl * 0.22) / 1000 + chemSludgeDs);
+    const chemSludgeDs = hasCoag ? Math.round((Q * st.tss_mgl * 0.78) / 1000 + pacKgD * 0.38) : 0;
+    const sludgeKgDs = Math.round(bodKg * 0.44 + (hasUASB ? (Q * st.cod_mgl * 0.075) / 1000 : 0) + (Q * st.tss_mgl * 0.22) / 1000 + chemSludgeDs);
     const sludgeCakeM3d = Number(((sludgeKgDs / 0.20) / 1000).toFixed(2));
     const liquidSludgeM3d = Number((sludgeKgDs / 10).toFixed(1)); // @ 1% WAS DS
 
     // Alkalinity balance & chemical dosing (kg/d)
-    const alkConsumed = 7.14 * Math.max(0, state.nh4_mgl - nh4);
-    const alkRecovered = hasAnoxic ? 3.57 * Math.max(0, state.nh4_mgl - nh4) * 0.62 : 0;
-    const alkResidual = Math.round(state.alk_mgl - alkConsumed + alkRecovered);
+    const alkConsumed = 7.14 * Math.max(0, st.nh4_mgl - nh4);
+    const alkRecovered = hasAnoxic ? 3.57 * Math.max(0, st.nh4_mgl - nh4) * 0.62 : 0;
+    const alkResidual = Math.round(st.alk_mgl - alkConsumed + alkRecovered);
     const alkDeficitMgl = Math.max(0, 55 - alkResidual);
     const nahco3KgD = Number((((alkDeficitMgl * 1.68) * Q) / 1000).toFixed(1));
     const polymerKgD = Number((((sludgeKgDs * 0.006) + (hasCoag ? (Q * 2.5) / 1000 : 0))).toFixed(2));
-    const naoclLDay = state.stages.includes("disinf") ? Number((((Q * 5) / 100) * 1.0).toFixed(1)) : 0;
-    const sio2Basin = hasReuse ? Math.round(state.sio2_mgl * 0.55 * 5) : Math.round(state.sio2_mgl * 5);
+    const naoclLDay = st.stages.includes("disinf") ? Number((((Q * 5) / 100) * 1.0).toFixed(1)) : 0;
+    const sio2Basin = hasReuse ? Math.round(st.sio2_mgl * 0.55 * 5) : Math.round(st.sio2_mgl * 5);
 
     const comp = {
       codOk: cod <= std.cod,
@@ -1072,7 +1172,7 @@
       equipment.push({ tag: "P-301 A/B", name: "RAS Sludge Return (1W+1S)", spec: `Q = ${rasFlowH} m³/h (80% Q) · H = 4.0 m`, power: `${Math.max(0.75, Number((rasFlowH * 0.04).toFixed(1)))} kW` });
     }
     if (isMBR) {
-      equipment.push({ tag: "MBR-401", name: "0.04 µm PVDF Cassette + Permeate Pump", spec: `Flux 15–18 LMH · ${Math.round(Q * 2.5)} m²`, power: `${mbrPermeateKw} kW` });
+      equipment.push({ tag: "MBR-401", name: "0.04 µm PVDF Cassette + Permeate Pump", spec: `Flux 15–18 LMH · ${mbrMembraneM2} m²`, power: `${mbrPermeateKw} kW` });
     }
     if (hasAop) {
       equipment.push({ tag: "AOP-505", name: "Fenton / Ozone Polishing Skid", spec: `H₂O₂/O₃ ${h2o2KgD} kg/d · Color & nbCOD`, power: `${aopKw} kW` });
@@ -1107,11 +1207,11 @@
     } else {
       flags.push({ level: "ok", text: `✓ Alkalinity Reserve OK (${alkResidual} mg/L CaCO₃ residual)` });
     }
-    if (state.bod_mgl / Math.max(1, state.nh4_mgl) > 25) {
+    if (st.bod_mgl / Math.max(1, st.nh4_mgl) > 25) {
       flags.push({ level: "warn", text: `⚠️ Nutrient Trap (BOD:N > 25): Add Urea/DAP for 100:5:1 ratio to stop bulking` });
     }
-    if (state.cod_mgl > 1800 && !hasUASB) {
-      flags.push({ level: "warn", text: `⚠️ High COD (${state.cod_mgl} mg/L) without UASB — aeration power jumps to ${blowerKw} kW!` });
+    if (st.cod_mgl > 1800 && !hasUASB) {
+      flags.push({ level: "warn", text: `⚠️ High COD (${st.cod_mgl} mg/L) without UASB — aeration power jumps to ${blowerKw} kW!` });
     }
     if (hasUASB) {
       flags.push({ level: "ok", text: `🔥 UASB Biogas ≈ ${biogasCh4.toLocaleString()} Nm³ CH₄/d (−85% waste sludge)` });
@@ -1127,7 +1227,7 @@
     if (isSBR) {
       flags.push({ level: "warn", text: `ℹ️ SBR Peak Trap: Disinfection sized for decant surge (${Math.round(QavgH * 2.1)} m³/h), NOT Q_avg` });
     }
-    if (state.underground) {
+    if (st.underground) {
       flags.push({ level: "warn", text: `ℹ️ Monolith ACI 350.4R: Verify empty-tank uplift SF ≥ 1.20 & top-wall freeboard ≥ 0.50 m` });
     }
 
@@ -1139,14 +1239,20 @@
     const bioSizingDriver = (bioUnit && bioUnit.note.split(" · ")[0]) || "HRT";
 
     return {
+      bioMode: st.bio_mode,
+      flow_m3d: Q,
+      underground: Boolean(st.underground),
+      stages: st.stages.slice(),
+      hasClar, hasReuse, hasAop, hasUASB, hasDAF, hasCoag, hasNeut, hasAnoxic,
       QavgH: Number(QavgH.toFixed(1)),
       QpeakH: Number(QpeakH.toFixed(1)),
       std, comp, allPass, isIndustrial, biodegRatio: Number(biodegRatio.toFixed(2)),
       unitMetrics,
       totalVol,
+      bioVol,
       totalArea: Math.round(totalArea * 1.25),
       o2KgDay: Math.round(o2KgDay),
-      airNm3h, blowerKw,
+      airNm3h, blowerKw, mbrScourNm3h, mbrMembraneM2,
       installedProcessKw, kwhPerM3, totalKwhDay,
       sludgeKgDs, sludgeCakeM3d, liquidSludgeM3d,
       effCod: cod, effBod: bod, effTss: tss, effNh4: nh4, effFog: fog, effColor: color,
@@ -1154,6 +1260,273 @@
       biogasCh4, sio2Basin, fmRatio, bioSrtDays, bioSizingDriver,
       equipment, flags,
     };
+  }
+
+  function getEffectiveCompareBio() {
+    if (!["MBBR", "MBR", "SBR", "CAS"].includes(compareBioMode) || compareBioMode === state.bio_mode) {
+      compareBioMode = state.bio_mode === "MBR" ? "MBBR" : "MBR";
+    }
+    return compareBioMode;
+  }
+
+  function buildOptionBState(baseSt, altBio) {
+    const stB = JSON.parse(JSON.stringify(baseSt));
+    stB.bio_mode = altBio;
+    // Apply identical coupled solid-liquid separation rule as the main bio-mode switcher
+    if ((altBio === "MBR" || altBio === "SBR") && stB.stages.includes("clar")) {
+      stB.stages = stB.stages.filter((s) => s !== "clar");
+    } else if ((altBio === "MBBR" || altBio === "CAS") && !stB.stages.includes("clar")) {
+      const next = new Set([...stB.stages, "clar"]);
+      stB.stages = STAGE_DEFS.map((d) => d.id).filter((id) => next.has(id));
+    }
+    stB.name = `${baseSt.flow_m3d.toLocaleString()} m³/d Option B (${altBio})`;
+    return stB;
+  }
+
+  function computeLifecycleIndex(eng, st) {
+    // Transparent preliminary Concept Screening Index (kUSD, order-of-magnitude relative comparison only)
+    const Q = st.flow_m3d;
+    const isMBR = st.bio_mode === "MBR";
+    const isMBBR = st.bio_mode === "MBBR";
+    const isSBR = st.bio_mode === "SBR";
+    const civilRate = st.underground ? 0.42 : 0.28; // kUSD per m3 concrete tank
+    const civilKusd = eng.totalVol * civilRate;
+    const baseMeKusd = eng.installedProcessKw * 1.45 + eng.equipment.length * 6.5;
+    let processCoreKusd = 0;
+    if (isMBBR) {
+      processCoreKusd = eng.bioVol * 0.50 * 0.55 + (4 + eng.bioVol * 0.03); // 50% HDPE carriers + retention sieves
+    } else if (isMBR) {
+      processCoreKusd = eng.mbrMembraneM2 * 0.055 + Math.max(12, Q * 0.015); // PVDF cassettes + <=2mm fine screen
+    } else if (isSBR) {
+      processCoreKusd = Math.max(10, Q * 0.018); // floating decanters + actuated PLC valves
+    } else {
+      processCoreKusd = Math.max(8, Q * 0.012); // clarifier scraper + diffuser grid
+    }
+    const meKusd = baseMeKusd + processCoreKusd;
+    const capexKusd = Math.round(civilKusd + meKusd);
+
+    const powerYrKusd = (eng.totalKwhDay * 365 * 0.10) / 1000; // $0.10/kWh benchmark
+    const chemDayUsd =
+      eng.pacKgD * 0.45 +
+      eng.nahco3KgD * 0.40 +
+      eng.phChemKgD * 0.50 +
+      eng.h2o2KgD * 0.85 +
+      eng.polymerKgD * 3.20 +
+      eng.naoclLDay * 0.35;
+    const chemYrKusd = (chemDayUsd * 365) / 1000;
+    const sludgeYrKusd = (eng.sludgeCakeM3d * 365 * 45) / 1000; // $45/m3 cake disposal
+    const mbrReserveYrKusd = isMBR ? (eng.mbrMembraneM2 * 0.045) / 6 + (Q * 365 * 0.015) / 1000 : 0; // 6-yr PVDF replacement + CIP
+    const maintYrKusd = meKusd * 0.022;
+    const opexYrKusd = Number((powerYrKusd + chemYrKusd + sludgeYrKusd + mbrReserveYrKusd + maintYrKusd).toFixed(1));
+    const lifecycle10YrKusd = Math.round(capexKusd + opexYrKusd * 10);
+
+    return {
+      capexKusd,
+      opexYrKusd,
+      mbrReserveYrKusd: Number(mbrReserveYrKusd.toFixed(1)),
+      lifecycle10YrKusd,
+    };
+  }
+
+  function getBioSeparationSummary(mode, eng, vi) {
+    if (mode === "MBR") {
+      return vi
+        ? `Màng PVDF 0,04 µm · Bỏ bể lắng & RAS · Bắt buộc lược rác ≤2mm + khí sục màng ${eng.mbrScourNm3h} Nm³/h`
+        : `0.04 µm PVDF barrier · Omits Clarifier & RAS · Adds ≤2mm screen + ${eng.mbrScourNm3h} Nm³/h scour air`;
+    }
+    if (mode === "MBBR") {
+      return vi
+        ? "Giá thể vi sinh 50% (lơ lửng) + Bể lắng thứ cấp (TK-07) & bơm tuần hoàn RAS 80%"
+        : "50% HDPE biofilm carriers + Secondary Clarifier (TK-07) & 80% RAS return";
+    }
+    if (mode === "SBR") {
+      return vi
+        ? "Bể phản ứng theo mẻ 4 pha · Bỏ bể lắng & RAS · Khử trùng tính theo lưu lượng xả đỉnh 2,1×"
+        : "4-cycle batch basin · Omits Clarifier & RAS · Disinfection sized for 2.1× decant surge";
+    }
+    return vi
+      ? "Bùn hoạt tính lơ lửng (MLSS 3,5 g/L) + Bể lắng thứ cấp (TK-07) & bơm RAS 80%"
+      : "Suspended MLSS (3.5 g/L) + Secondary Clarifier (TK-07) & 80% RAS return";
+  }
+
+  function getBioRiskSummary(mode, eng, st, vi) {
+    if (mode === "MBR") {
+      const fogWarn = !eng.hasDAF && !eng.hasCoag && (st.fog_mgl || 0) > 80;
+      return vi
+        ? (fogWarn ? "⚠️ Nguy cơ tắc màng cao do FOG > 80 mg/L (cần DAF); thay màng 5–7 năm + CIP." : "Chi phí thay màng 5–7 năm, điện sục khí cao hơn, yêu cầu tách rác/tóc ≤2mm nghiêm ngặt.")
+        : (fogWarn ? "⚠️ High membrane fouling risk from FOG > 80 mg/L (add DAF); 5–7 yr membrane replacement + CIP." : "5–7 yr membrane replacement reserve, higher scour power, strict ≤2mm fine screening.");
+    }
+    if (mode === "MBBR") {
+      return vi
+        ? "Chịu sốc tải & lưu lượng tốt, không sợ SVI bùn nổi; cần lưới chắn giá thể & vẫn cần bể lắng."
+        : "Shock-load resilient, immune to sludge bulking; requires carrier retention sieves + secondary clarifier.";
+    }
+    if (mode === "SBR") {
+      return vi
+        ? "Tự động hóa van/decanter & PLC phức tạp; lưu lượng xả mẻ 2,1× gây tải đỉnh cho khử trùng/lọc."
+        : "PLC/decanter automation required; 2.1× batch decant peak surges downstream disinfection/filtration.";
+    }
+    return vi
+      ? "Nhạy cảm với sốc tải & bùn khó lắng (SVI > 150 mL/g); chiếm diện tích xây dựng lớn nhất."
+      : "Sensitive to shock loads & filamentous bulking (SVI > 150 mL/g); largest civil concrete footprint.";
+  }
+
+  function buildCompareVerdict(engA, engB, costA, costB, stA, stB, vi) {
+    const mA = stA.bio_mode;
+    const mB = stB.bio_mode;
+    const areaDeltaPct = Math.round(((engB.totalArea - engA.totalArea) / Math.max(1, engA.totalArea)) * 100);
+    const lccDeltaPct = Math.round(((costB.lifecycle10YrKusd - costA.lifecycle10YrKusd) / Math.max(1, costA.lifecycle10YrKusd)) * 100);
+    const notes = [];
+
+    if (engA.allPass !== engB.allPass) {
+      const winner = engA.allPass ? `A (${mA})` : `B (${mB})`;
+      notes.push(
+        vi
+          ? `Chỉ phương án <b>${winner}</b> đạt chuẩn xả ${engA.std.label} ngay ở cấu hình hiện tại.`
+          : `Only <b>Option ${winner}</b> meets ${engA.std.label} directly with the current train.`
+      );
+    }
+    if (stA.standard === "reuse_a" || engA.hasReuse) {
+      if (mA === "MBR" || mB === "MBR") {
+        notes.push(
+          vi
+            ? `Đích tái sử dụng (${engA.std.label}): <b>MBR</b> lợi thế rõ rệt vì TSS ≤ 2–5 mg/L, cấp trực tiếp sang RO mà giảm áp lực cho tiền lọc UF.`
+            : `Reuse target (${engA.std.label}): <b>MBR</b> wins on TSS ≤ 2–5 mg/L, feeding RO directly with minimal tertiary polishing.`
+        );
+      }
+    }
+    if (stA.underground && Math.abs(areaDeltaPct) >= 8) {
+      const smaller = areaDeltaPct < 0 ? `B (${mB})` : `A (${mA})`;
+      notes.push(
+        vi
+          ? `Công trình đặt ngầm: <b>${smaller}</b> tiết kiệm ~${Math.abs(areaDeltaPct)}% mặt bằng đào đắp & chống đẩy nổi.`
+          : `Underground monolith: <b>Option ${smaller}</b> cuts excavation & uplift slab footprint by ~${Math.abs(areaDeltaPct)}%.`
+      );
+    }
+    if ((stA.fog_mgl || 0) > 100 && !engA.hasDAF && !engA.hasCoag && (mA === "MBR" || mB === "MBR")) {
+      notes.push(
+        vi
+          ? `Cảnh báo dầu mỡ FOG = ${stA.fog_mgl} mg/L chưa có DAF: tránh chạy MBR trực tiếp kẻo nghẹt màng nhanh.`
+          : `FOG = ${stA.fog_mgl} mg/L without DAF: avoid direct MBR unless 5-Bar DAF pretreatment is added.`
+      );
+    }
+    const lccWin = costB.lifecycle10YrKusd < costA.lifecycle10YrKusd ? `B (${mB})` : `A (${mA})`;
+    notes.push(
+      vi
+        ? `Tổng chi phí vòng đời 10 năm (gồm dự phòng thay màng MBR 6 năm): <b>Phương án ${lccWin}</b> tối ưu hơn ~${Math.abs(lccDeltaPct)}% (${Math.min(costA.lifecycle10YrKusd, costB.lifecycle10YrKusd).toLocaleString()} vs. ${Math.max(costA.lifecycle10YrKusd, costB.lifecycle10YrKusd).toLocaleString()} kUSD khái toán).`
+        : `10-yr lifecycle index (incl. 6-yr MBR membrane reserve): <b>Option ${lccWin}</b> is ~${Math.abs(lccDeltaPct)}% lower (${Math.min(costA.lifecycle10YrKusd, costB.lifecycle10YrKusd).toLocaleString()} vs. ${Math.max(costA.lifecycle10YrKusd, costB.lifecycle10YrKusd).toLocaleString()} kUSD concept index).`
+    );
+    return notes.join(" ");
+  }
+
+  function openVipPromptForCsv() {
+    const vi = isVi();
+    aiStatus.textContent = vi
+      ? "🔒 Xuất file Excel / CSV cân bằng vật chất thuộc quyền lợi WaterTech VIP — đang mở cổng VIP..."
+      : "🔒 Excel / CSV Mass Balance export is a WaterTech VIP feature — opening VIP Hub...";
+    try {
+      if (window.WaterTechVIP && typeof window.WaterTechVIP.openModal === "function") {
+        window.WaterTechVIP.openModal("vip");
+        return;
+      }
+      if (window.parent && window.parent !== window && window.parent.WaterTechVIP && typeof window.parent.WaterTechVIP.openModal === "function") {
+        window.parent.WaterTechVIP.openModal("vip");
+        return;
+      }
+    } catch (_) {}
+    window.open("../index.html?vip=vip", "_blank", "noopener");
+  }
+
+  function csvCell(val) {
+    const s = String(val == null ? "" : val);
+    return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  }
+
+  function exportMassBalanceCsv() {
+    const hasKey = Boolean((localStorage.getItem("wt_pro_key") || "").trim());
+    if (!hasKey) {
+      openVipPromptForCsv();
+      return;
+    }
+    const vi = isVi();
+    const engA = window.__LAST_ENG__ || computeEngineering(state);
+    const altBio = getEffectiveCompareBio();
+    const stB = buildOptionBState(state, altBio);
+    const engB = computeEngineering(stB);
+    const costA = computeLifecycleIndex(engA, state);
+    const costB = computeLifecycleIndex(engB, stB);
+    const now = new Date();
+    const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+
+    const rows = [
+      ["WaterTech Explained — Parametric Mass Balance, Equipment (N+1) & Option A vs. B Export"],
+      ["Generated", dateStr, "Plant Name", state.name],
+      ["Effluent Standard", engA.std.label, "Site Layout", state.underground ? "Underground Monolith (ACI 350.4R)" : "Above Ground"],
+      [],
+      ["SECTION 1: DESIGN BASIS & EFFLUENT COMPLIANCE (OPTION A: " + state.bio_mode + ")"],
+      ["Parameter", "Influent", "Effluent (Est.)", "Limit (" + engA.std.label + ")", "Status"],
+      ["Design Flow Q_avg (m3/d)", state.flow_m3d, state.flow_m3d, "-", "Q_peak = " + engA.QpeakH + " m3/h (" + state.peak_factor + "x)"],
+      ["Water Temperature (C)", state.temp_c, state.temp_c, "-", "Bio F/M = " + engA.fmRatio + " | SRT = " + engA.bioSrtDays + " d"],
+      ["COD (mg/L)", state.cod_mgl, engA.effCod, "<=" + engA.std.cod, engA.comp.codOk ? "PASS" : "FAIL"],
+      ["BOD5 (mg/L)", state.bod_mgl, engA.effBod, "<=" + engA.std.bod, engA.comp.bodOk ? "PASS" : "FAIL"],
+      ["TSS (mg/L)", state.tss_mgl, engA.effTss, "<=" + engA.std.tss, engA.comp.tssOk ? "PASS" : "FAIL"],
+      ["NH4-N (mg/L)", state.nh4_mgl, engA.effNh4, "<=" + engA.std.nh4, engA.comp.nh4Ok ? "PASS" : "FAIL"],
+      ["FOG (mg/L)", state.fog_mgl, engA.effFog, "<=" + (state.standard === "reuse_a" ? 5 : 10), engA.effFog <= (state.standard === "reuse_a" ? 5 : 10) ? "PASS" : "FAIL"],
+      ["Color (Pt-Co)", state.color_ptco, engA.effColor, "<=" + (state.standard === "reuse_a" ? 20 : 50), engA.effColor <= (state.standard === "reuse_a" ? 20 : 50) ? "PASS" : "FAIL"],
+      ["Alkalinity (mg/L CaCO3)", state.alk_mgl, engA.alkResidual, ">=50", engA.alkResidual >= 50 ? "OK" : "DOSE NaHCO3"],
+      [],
+      ["SECTION 2: STAGE-BY-STAGE TANK SIZING & MASS BALANCE (OPTION A)"],
+      ["Code", "Unit Stage", "Dimensions (Qty x L x W x H)", "Volume (m3)", "HRT Avg (h)", "HRT Peak (h)", "WSEL (m)", "Out COD", "Out BOD5", "Out NH4-N", "Out TSS", "Design Note"],
+      ...engA.unitMetrics.map((u) => [
+        u.code, u.label, u.dims.dimStr, u.vol, u.hrt, u.hrtPeak, u.wsel.toFixed(2),
+        u.effCod, u.effBod, u.effNh4, u.effTss, u.note,
+      ]),
+      ["TOTAL", "All Active Stages", "Footprint (+25%) = " + engA.totalArea + " m2", engA.totalVol, "", "", "", engA.effCod, engA.effBod, engA.effNh4, engA.effTss, "Sizing Driver: " + engA.bioSizingDriver],
+      [],
+      ["SECTION 3: MECHANICAL EQUIPMENT SCHEDULE (N+1), CHEMICALS & SLUDGE"],
+      ["Tag", "Equipment", "Duty / Spec", "Power"],
+      ...engA.equipment.map((e) => [e.tag, e.name, e.spec, e.power]),
+      [],
+      ["Daily Consumable / Output", "Value", "Unit", "Notes"],
+      ["O2 Demand", engA.o2KgDay, "kg O2/d", "Total Blower Air = " + engA.airNm3h + " Nm3/h"],
+      ["Daily Energy Consumption", engA.totalKwhDay, "kWh/d", engA.kwhPerM3 + " kWh/m3 | Duty = " + engA.installedProcessKw + " kW"],
+      ["pH Neutralization (NaOH/H2SO4)", engA.phChemKgD, "kg/d", ""],
+      ["Coagulant (PAC)", engA.pacKgD, "kg/d", ""],
+      ["AOP Oxidant (H2O2/O3)", engA.h2o2KgD, "kg/d", ""],
+      ["Alkalinity Buffer (NaHCO3)", engA.nahco3KgD, "kg/d", "Residual Alk = " + engA.alkResidual + " mg/L"],
+      ["Polymer Flocculant", engA.polymerKgD, "kg/d", ""],
+      ["Disinfectant (NaOCl 10%)", engA.naoclLDay, "L/d", ""],
+      ["Dry Waste Sludge (DS)", engA.sludgeKgDs, "kg DS/d", "20% Cake = " + engA.sludgeCakeM3d + " m3/d"],
+      ["UASB Biogas (CH4)", engA.biogasCh4, "Nm3 CH4/d", engA.hasUASB ? "UASB" : "—"],
+      [],
+      ["SECTION 4: OPTION A (" + state.bio_mode + ") VS. OPTION B (" + altBio + ") — SAME INFLUENT, PRETREATMENT & EFFLUENT TARGET"],
+      ["Comparison Metric", "Option A (" + state.bio_mode + ")", "Option B (" + altBio + ")", "Delta (B vs A)"],
+      ["Coupled Phase Separation", getBioSeparationSummary(state.bio_mode, engA, false), getBioSeparationSummary(altBio, engB, false), "Same Q, Influent & " + engA.std.label],
+      ["Effluent COD / BOD / TSS / NH4 (mg/L)", `${engA.effCod} / ${engA.effBod} / ${engA.effTss} / ${engA.effNh4}`, `${engB.effCod} / ${engB.effBod} / ${engB.effTss} / ${engB.effNh4}`, (engA.allPass ? "A PASS" : "A FAIL") + " vs " + (engB.allPass ? "B PASS" : "B FAIL")],
+      ["Total Concrete Volume (m3)", engA.totalVol, engB.totalVol, `${engB.totalVol - engA.totalVol >= 0 ? "+" : ""}${engB.totalVol - engA.totalVol} m3 (${Math.round(((engB.totalVol - engA.totalVol) / Math.max(1, engA.totalVol)) * 100)}%)`],
+      ["Plant Footprint +25% (m2)", engA.totalArea, engB.totalArea, `${engB.totalArea - engA.totalArea >= 0 ? "+" : ""}${engB.totalArea - engA.totalArea} m2 (${Math.round(((engB.totalArea - engA.totalArea) / Math.max(1, engA.totalArea)) * 100)}%)`],
+      ["Daily Energy (kWh/d)", engA.totalKwhDay, engB.totalKwhDay, `${engB.totalKwhDay - engA.totalKwhDay >= 0 ? "+" : ""}${engB.totalKwhDay - engA.totalKwhDay} kWh/d (${Math.round(((engB.totalKwhDay - engA.totalKwhDay) / Math.max(1, engA.totalKwhDay)) * 100)}%)`],
+      ["Specific Energy (kWh/m3)", engA.kwhPerM3, engB.kwhPerM3, `${(engB.kwhPerM3 - engA.kwhPerM3).toFixed(2)} kWh/m3`],
+      ["Waste Sludge (kg DS/d)", engA.sludgeKgDs, engB.sludgeKgDs, `${engB.sludgeKgDs - engA.sludgeKgDs} kg DS/d`],
+      ["Concept CAPEX Index (kUSD)", costA.capexKusd, costB.capexKusd, `${costB.capexKusd - costA.capexKusd >= 0 ? "+" : ""}${costB.capexKusd - costA.capexKusd} kUSD`],
+      ["Concept OPEX Index (kUSD/yr, incl. 6-yr MBR reserve)", costA.opexYrKusd, costB.opexYrKusd, `${(costB.opexYrKusd - costA.opexYrKusd).toFixed(1)} kUSD/yr`],
+      ["10-Year Lifecycle Index (kUSD)", costA.lifecycle10YrKusd, costB.lifecycle10YrKusd, `${costB.lifecycle10YrKusd - costA.lifecycle10YrKusd >= 0 ? "+" : ""}${costB.lifecycle10YrKusd - costA.lifecycle10YrKusd} kUSD (${Math.round(((costB.lifecycle10YrKusd - costA.lifecycle10YrKusd) / Math.max(1, costA.lifecycle10YrKusd)) * 100)}%)`],
+      ["Preliminary Note", "Concept screening index only — verify with local vendor quotes & detailed civil/hydraulic design before EPC tendering.", "", ""],
+    ];
+
+    const csvText = "\uFEFF" + rows.map((r) => r.map(csvCell).join(",")).join("\r\n");
+    const blob = new Blob([csvText], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `watertech_mass_balance_${state.bio_mode}_vs_${altBio}_${state.flow_m3d}m3d.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    aiStatus.textContent = vi
+      ? `✓ Đã xuất file Excel / CSV (${state.bio_mode} vs. ${altBio} · ${state.flow_m3d} m³/d)`
+      : `✓ Exported Excel / CSV (${state.bio_mode} vs. ${altBio} · ${state.flow_m3d} m³/d)`;
   }
 
   function renderStageChips() {
@@ -1218,6 +1591,7 @@
 
   function renderWorkbenchDeck(eng) {
     const std = eng.std;
+    if (wbDeck) wbDeck.classList.toggle("compare-open", activeWbTab === "compare");
     wbComplianceStrip.innerHTML = `
       <span class="wb-badge-chip ${eng.comp.codOk ? "pass" : "fail"}">COD ${eng.effCod}/${std.cod}</span>
       <span class="wb-badge-chip ${eng.comp.bodOk ? "pass" : "fail"}">BOD ${eng.effBod}/${std.bod}</span>
@@ -1304,6 +1678,170 @@
           </div>
         </div>
       `;
+    } else if (activeWbTab === "compare") {
+      const vi = isVi();
+      const altBio = getEffectiveCompareBio();
+      const stB = buildOptionBState(state, altBio);
+      const engB = computeEngineering(stB);
+      const costA = computeLifecycleIndex(eng, state);
+      const costB = computeLifecycleIndex(engB, stB);
+      const mA = state.bio_mode;
+      const mB = altBio;
+
+      const fmtDelta = (vA, vB, lowerIsBetter = true) => {
+        if (!vA && !vB) return `<span class="cmp-delta">0%</span>`;
+        const pct = Math.round(((vB - vA) / Math.max(0.01, vA)) * 100);
+        const sign = pct > 0 ? "+" : "";
+        const isGood = lowerIsBetter ? pct < 0 : pct > 0;
+        const cls = pct === 0 ? "" : isGood ? "better" : "worse";
+        return `<span class="cmp-delta ${cls}">${sign}${pct}%</span>`;
+      };
+
+      const chemSummary = (e) => {
+        const parts = [];
+        if (e.pacKgD > 0) parts.push(`PAC ${e.pacKgD}kg`);
+        if (e.nahco3KgD > 0) parts.push(`NaHCO₃ ${e.nahco3KgD}kg`);
+        if (e.phChemKgD > 0) parts.push(`pH ${e.phChemKgD}kg`);
+        if (e.h2o2KgD > 0) parts.push(`AOP ${e.h2o2KgD}kg`);
+        parts.push(`Poly ${e.polymerKgD}kg`, `Cl₂ ${e.naoclLDay}L`);
+        return parts.join(" · ");
+      };
+
+      const basisHtml = vi
+        ? `<b>Cơ sở so sánh công bằng (Cùng đề bài):</b> Cả 4 phương án <b>MBBR / MBR / SBR / CAS</b> đều là công nghệ <b>xử lý sinh học hiếu khí</b> chạy trên <b>cùng lưu lượng (${state.flow_m3d.toLocaleString()} m³/d), cùng tải lượng ô nhiễm đầu vào, cùng tiền/hậu xử lý và cùng chuẩn xả (${std.label})</b>. Biến số so sánh duy nhất là <b>cơ chế lưu giữ sinh khối &amp; tách pha rắn–lỏng</b> (ví dụ: MBR bỏ bể lắng &amp; RAS nhưng cộng thêm lược rác ≤2mm, khí sục màng và quỹ thay màng 6 năm).`
+        : `<b>Fair Engineering Basis (Apples-to-Apples):</b> All 4 cores (<b>MBBR / MBR / SBR / CAS</b>) are <b>aerobic biological trains</b> evaluated on the <b>exact same flow (${state.flow_m3d.toLocaleString()} m³/d), influent loads, pretreatment/polishing train, and effluent target (${std.label})</b>. They differ strictly in <b>biomass retention &amp; solid–liquid separation</b> (e.g., MBR omits the clarifier &amp; RAS but adds ≤2mm screening, scour air &amp; a 6-yr membrane reserve).`;
+
+      const pillsHtml = ["MBBR", "MBR", "SBR", "CAS"]
+        .map((m) => {
+          const isA = m === mA;
+          const isB = m === mB;
+          const label = isA ? `${m} (A)` : m;
+          return `<button type="button" class="cmp-pill ${isB ? "active" : ""}" data-cmp-bio="${m}" ${isA ? "disabled" : ""}>${label}</button>`;
+        })
+        .join("");
+
+      const volWinA = eng.totalVol <= engB.totalVol;
+      const areaWinA = eng.totalArea <= engB.totalArea;
+      const kwhWinA = eng.totalKwhDay <= engB.totalKwhDay;
+      const sludgeWinA = eng.sludgeKgDs <= engB.sludgeKgDs;
+      const lccWinA = costA.lifecycle10YrKusd <= costB.lifecycle10YrKusd;
+
+      wbDeckBody.innerHTML = `
+        <div class="cmp-basis-note">${basisHtml}</div>
+        <div class="cmp-toolbar">
+          <div class="cmp-pills">
+            <span class="cmp-lbl">${vi ? "Phương án B:" : "Compare vs. Option B:"}</span>
+            ${pillsHtml}
+          </div>
+          <div class="cmp-actions">
+            <button type="button" class="cmp-mini-btn apply" id="cmpApplyBtn">${vi ? `⇄ Áp dụng Phương án B (${mB})` : `⇄ Apply Option B (${mB})`}</button>
+            <button type="button" class="cmp-mini-btn csv" id="cmpExportCsvBtn">${vi ? "📊 Xuất Excel / CSV (VIP)" : "📊 Export Excel / CSV (VIP)"}</button>
+          </div>
+        </div>
+        <table class="wb-tbl cmp-tbl">
+          <thead>
+            <tr>
+              <th>${vi ? "Tiêu chí kỹ thuật & kinh tế" : "Engineering & Lifecycle Metric"}</th>
+              <th>${vi ? `Phương án A (Hiện tại): ${mA}` : `Option A (Active): ${mA}`}</th>
+              <th>${vi ? `Phương án B (Đối chứng): ${mB}` : `Option B (Alternative): ${mB}`}</th>
+              <th>${vi ? "Chênh lệch (B vs A)" : "Delta (B vs A)"}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>${vi ? "Tách pha & Thiết bị đi kèm" : "Coupled Phase Separation"}</b></td>
+              <td>${getBioSeparationSummary(mA, eng, vi)}</td>
+              <td>${getBioSeparationSummary(mB, engB, vi)}</td>
+              <td><span class="cmp-delta">${vi ? "Tự động đồng bộ bể lắng" : "Clarifier auto-coupled"}</span></td>
+            </tr>
+            <tr>
+              <td><b>${vi ? `Chất lượng đầu ra (${std.label})` : `Effluent Compliance (${std.label})`}</b></td>
+              <td class="mono ${eng.allPass ? "cmp-win" : ""}">COD ${eng.effCod} · BOD ${eng.effBod} · TSS ${eng.effTss} · NH₄ ${eng.effNh4} ${eng.allPass ? "✓" : "✗"}</td>
+              <td class="mono ${engB.allPass ? "cmp-win" : ""}">COD ${engB.effCod} · BOD ${engB.effBod} · TSS ${engB.effTss} · NH₄ ${engB.effNh4} ${engB.allPass ? "✓" : "✗"}</td>
+              <td><span class="cmp-delta ${engB.allPass && !eng.allPass ? "better" : !engB.allPass && eng.allPass ? "worse" : ""}">${eng.allPass ? "A ✓" : "A ✗"} / ${engB.allPass ? "B ✓" : "B ✗"}</span></td>
+            </tr>
+            <tr>
+              <td><b>${vi ? "Tổng thể tích bê tông bể" : "Total Tank Volume"}</b></td>
+              <td class="mono ${volWinA ? "cmp-win" : ""}">${eng.totalVol.toLocaleString()} m³ (${vi ? "Sinh học" : "Bio"} ${eng.bioVol} m³)</td>
+              <td class="mono ${!volWinA ? "cmp-win" : ""}">${engB.totalVol.toLocaleString()} m³ (${vi ? "Sinh học" : "Bio"} ${engB.bioVol} m³)</td>
+              <td>${fmtDelta(eng.totalVol, engB.totalVol, true)}</td>
+            </tr>
+            <tr>
+              <td><b>${vi ? "Diện tích xây dựng (+25%)" : "Plant Footprint (+25%)"}</b></td>
+              <td class="mono ${areaWinA ? "cmp-win" : ""}">${eng.totalArea.toLocaleString()} m²</td>
+              <td class="mono ${!areaWinA ? "cmp-win" : ""}">${engB.totalArea.toLocaleString()} m²</td>
+              <td>${fmtDelta(eng.totalArea, engB.totalArea, true)}</td>
+            </tr>
+            <tr>
+              <td><b>${vi ? "Điện năng & Lưu lượng khí" : "Energy & Blower Air"}</b></td>
+              <td class="mono ${kwhWinA ? "cmp-win" : ""}">${eng.totalKwhDay.toLocaleString()} kWh/d (${eng.kwhPerM3} kWh/m³ · ${eng.airNm3h.toLocaleString()} Nm³/h)</td>
+              <td class="mono ${!kwhWinA ? "cmp-win" : ""}">${engB.totalKwhDay.toLocaleString()} kWh/d (${engB.kwhPerM3} kWh/m³ · ${engB.airNm3h.toLocaleString()} Nm³/h)</td>
+              <td>${fmtDelta(eng.totalKwhDay, engB.totalKwhDay, true)}</td>
+            </tr>
+            <tr>
+              <td><b>${vi ? "Bùn dư & Bùn ép bánh 20%" : "Waste Sludge (DS / 20% Cake)"}</b></td>
+              <td class="mono ${sludgeWinA ? "cmp-win" : ""}">${eng.sludgeKgDs} kg DS/d (${eng.sludgeCakeM3d} m³/d)</td>
+              <td class="mono ${!sludgeWinA ? "cmp-win" : ""}">${engB.sludgeKgDs} kg DS/d (${engB.sludgeCakeM3d} m³/d)</td>
+              <td>${fmtDelta(eng.sludgeKgDs, engB.sludgeKgDs, true)}</td>
+            </tr>
+            <tr>
+              <td><b>${vi ? "Hóa chất tiêu thụ / ngày" : "Daily Chemicals"}</b></td>
+              <td>${chemSummary(eng)}</td>
+              <td>${chemSummary(engB)}</td>
+              <td><span class="cmp-delta">${vi ? "Theo tải" : "Load-based"}</span></td>
+            </tr>
+            <tr>
+              <td><b>${vi ? "Chỉ số CAPEX / OPEX / 10 Năm" : "Concept CAPEX / OPEX / 10-Yr Index"}</b></td>
+              <td class="mono ${lccWinA ? "cmp-win" : ""}">CAPEX ${costA.capexKusd.toLocaleString()}k · OPEX ${costA.opexYrKusd}k/yr · <b>10Y: ${costA.lifecycle10YrKusd.toLocaleString()}k</b>${costA.mbrReserveYrKusd > 0 ? ` (${vi ? "gồm thay màng" : "incl. MBR"} +${costA.mbrReserveYrKusd}k/yr)` : ""}</td>
+              <td class="mono ${!lccWinA ? "cmp-win" : ""}">CAPEX ${costB.capexKusd.toLocaleString()}k · OPEX ${costB.opexYrKusd}k/yr · <b>10Y: ${costB.lifecycle10YrKusd.toLocaleString()}k</b>${costB.mbrReserveYrKusd > 0 ? ` (${vi ? "gồm thay màng" : "incl. MBR"} +${costB.mbrReserveYrKusd}k/yr)` : ""}</td>
+              <td>${fmtDelta(costA.lifecycle10YrKusd, costB.lifecycle10YrKusd, true)}</td>
+            </tr>
+            <tr>
+              <td><b>${vi ? "Rủi ro vận hành & Lưu ý bẫy" : "Operational Risks & Traps"}</b></td>
+              <td>${getBioRiskSummary(mA, eng, state, vi)}</td>
+              <td>${getBioRiskSummary(mB, engB, stB, vi)}</td>
+              <td><span class="cmp-delta">${vi ? "So sánh định tính" : "Trade-off"}</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="cmp-verdict">
+          <b>${vi ? "🧭 Kết luận tư vấn sơ bộ:" : "🧭 Preliminary Engineering Verdict:"}</b>
+          ${buildCompareVerdict(eng, engB, costA, costB, state, stB, vi)}
+        </div>
+        <div class="cmp-footnote">
+          ${vi
+            ? "* Chỉ số CAPEX/OPEX/10 năm (kUSD) dùng để sàng lọc tương đối giữa Phương án A và B ở bước Thiết kế Cơ sở (đơn giá chuẩn hóa $0,10/kWh, bùn $45/m³, chu kỳ thay màng MBR 6 năm) — không thay thế báo giá EPC chi tiết theo địa phương."
+            : "* CAPEX/OPEX/10-Yr index (kUSD) is a normalized concept screening benchmark ($0.10/kWh, $45/m³ cake, 6-yr MBR cassette replacement) for relative A vs. B comparison — verify with local vendor quotes before EPC tendering."}
+        </div>
+      `;
+
+      wbDeckBody.querySelectorAll("[data-cmp-bio]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const nextBio = btn.getAttribute("data-cmp-bio");
+          if (nextBio && nextBio !== state.bio_mode) {
+            compareBioMode = nextBio;
+            renderWorkbenchDeck(eng);
+          }
+        });
+      });
+
+      const applyBtn = document.getElementById("cmpApplyBtn");
+      if (applyBtn) {
+        applyBtn.addEventListener("click", () => {
+          const prevBio = state.bio_mode;
+          const nextState = buildOptionBState(state, altBio);
+          state.bio_mode = nextState.bio_mode;
+          state.stages = nextState.stages;
+          compareBioMode = prevBio;
+          clearActivePreset();
+          syncUI();
+        });
+      }
+
+      const cmpCsvBtn = document.getElementById("cmpExportCsvBtn");
+      if (cmpCsvBtn) {
+        cmpCsvBtn.addEventListener("click", exportMassBalanceCsv);
+      }
     } else {
       wbDeckBody.innerHTML = `
         <div class="wb-split-cards">
@@ -2019,7 +2557,12 @@
       b.classList.add("active");
       activeWbTab = b.dataset.wbtab;
       if (window.__LAST_ENG__) renderWorkbenchDeck(window.__LAST_ENG__);
+      requestAnimationFrame(() => resizeCanvas());
     });
+  });
+
+  window.addEventListener("watertech:langchange", () => {
+    if (window.__LAST_ENG__) renderWorkbenchDeck(window.__LAST_ENG__);
   });
 
   [
@@ -2042,6 +2585,8 @@
       syncUI();
     });
   });
+
+  document.getElementById("btnExportCsv").addEventListener("click", exportMassBalanceCsv);
 
   document.getElementById("btnToggleJson").addEventListener("click", () => {
     jsonDrawer.classList.toggle("open");
@@ -2711,7 +3256,7 @@
   }
 })();
 </script>
-<script defer src="../assets/i18n.js?v=29"></script>
+<script defer src="../assets/i18n.js?v=30"></script>
 <script defer src="../assets/watertech_chat.js?v=11"></script>
 </body>
 </html>
