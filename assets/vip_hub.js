@@ -93,7 +93,7 @@
       stripLeadBtn: "Get Free Map →",
       stripVipBadge: "WATERTECH VIP · LIFETIME",
       stripVipTitle: "Deep RAG + Visual Study Pack + 2D/3D Process Builder",
-      stripVipDesc: "Unlock 200 AI Q/day (127+ EPA/WEF/ISO cards), 12-Module Study Pack (25 traps + 25Q timed exam + 6 offline calculators), 2D/3D Builder & all future Pro tools.",
+      stripVipDesc: "Unlock 200 AI Q/day (149+ EPA/WEF/ISO cards), 12-Module Study Pack (25 traps + 25Q timed exam + 6 offline calculators), 2D/3D Builder & all future Pro tools.",
       stripVipBtn: "Explore VIP →",
       stripVipBtnActive: "Manage VIP Key ✓",
       stripBuilderBtn: "⚡ Process Builder →",
@@ -110,7 +110,7 @@
       interests: [
         ["study_pack", "Grade 1–4 / FE Visual Study Pack (12 Modules + 25 Traps + 25Q Exam · Live)"],
         ["custom_builder", "Parametric 2D/3D Process Builder (AI Sizing + Concept BOD PDF · Live)"],
-        ["deep_rag", "Deep RAG AI Tutor (200 Q/day + 127+ EPA / WEF / ISO Cards · Live)"],
+        ["deep_rag", "Deep RAG AI Tutor (200 Q/day + 149+ EPA / WEF / ISO Cards · Live)"],
         ["design_toolkit", "Plant Sizing Spreadsheets & Peer-Review Checklists (Coming Next)"],
       ],
       langPrefLabel: "Preferred Edition",
@@ -125,7 +125,7 @@
       vipProCol: "VIP / Pro ($12 Early Lifetime)",
       vipRows: [
         ["20 Interactive 60fps Labs", "All 20 Labs (5 languages)", "All 20 Labs + Early EP #14+ Labs"],
-        ["AI Tutor & Voice", "15 Q/day · 53 core cards", "200 Q/day · Deep RAG (127+ cards) · Voice + 15 cloud-synced threads (3 devices)"],
+        ["AI Tutor & Voice", "15 Q/day · 63 core cards", "200 Q/day · Deep RAG (149+ cards) · Voice + 15 cloud-synced threads (3 devices)"],
         ["Study Pack & Mock Exam", "Preview: 3 modules, 4 traps, 5Q quiz", "Full 12-module PDF handbook + 25 worked traps + 25Q timed exam + 6 offline calculators"],
         ["2D/3D Plant Builder", "2 AI builds/day (preview)", "50 AI builds/day · 2D/3D PFD + 1-Page BOD PDF"],
         ["Upcoming Pro Tools", "Core labs only", "100% included FREE forever (zero extra fees)"],
@@ -134,7 +134,7 @@
       vipRoadmapItems: [
         "📐 Plant Sizing Spreadsheets & Design Peer-Review Checklists (EPA / Title 22 / ASHRAE)",
         "⚖️ Side-by-Side Process Comparison (MBBR vs. MBR vs. SBR) + Excel/CSV Mass Balance Export",
-        "🎙️ Hands-Free 2-Way Voice AI Tutor & Expanded 150+ Deep Engineering RAG Cards",
+        "🎙️ Hands-Free 2-Way Voice AI Tutor & Expanded 200+ Deep Engineering RAG Cards",
       ],
       vipRoadmapNote: "🔥 Lock in the $12 Early Lifetime Pass today — automatically unlocks every new Pro release at $0 extra cost.",
       vipJoinBtn: "Grab Free 1-Page Formula Map →",
@@ -159,7 +159,7 @@
       stripLeadBtn: "Nhận bản đồ PDF →",
       stripVipBadge: "THÀNH VIÊN VIP · TRỌN ĐỜI",
       stripVipTitle: "Deep RAG + Visual Study Pack + Dựng sơ đồ 2D/3D",
-      stripVipDesc: "Mở khóa 200 câu AI/ngày (127+ thẻ QCVN/EPA), trọn bộ Study Pack (12 chuyên đề in PDF, 25 bài giải bẫy, đề 25 câu bấm giờ, 6 máy tính offline), bộ dựng sơ đồ 2D/3D và mọi công cụ VIP sắp ra mắt.",
+      stripVipDesc: "Mở khóa 200 câu AI/ngày (149+ thẻ QCVN/EPA), trọn bộ Study Pack (12 chuyên đề in PDF, 25 bài giải bẫy, đề 25 câu bấm giờ, 6 máy tính offline), bộ dựng sơ đồ 2D/3D và mọi công cụ VIP sắp ra mắt.",
       stripVipBtn: "Xem quyền lợi VIP →",
       stripVipBtnActive: "Quản lý mã VIP ✓",
       stripBuilderBtn: "⚡ Bộ dựng sơ đồ →",
@@ -176,7 +176,7 @@
       interests: [
         ["study_pack", "Bộ Study Pack & Thi thử (12 chuyên đề PDF + 25 bài giải bẫy + 6 máy tính · Đã mở)"],
         ["custom_builder", "Bộ dựng sơ đồ 2D/3D tự động (Nhập Q, COD → Sơ đồ + BOD PDF · Đã mở)"],
-        ["deep_rag", "Trợ lý AI chuyên sâu (200 câu/ngày + 127+ thẻ QCVN/EPA · Đã mở)"],
+        ["deep_rag", "Trợ lý AI chuyên sâu (200 câu/ngày + 149+ thẻ QCVN/EPA · Đã mở)"],
         ["vn_toolkit", "Bộ bảng tính & danh mục kiểm tra thẩm tra QCVN/TCVN/Luật XD (Sắp ra mắt)"],
       ],
       langPrefLabel: "Ngôn ngữ ưu tiên",
@@ -191,7 +191,7 @@
       vipProCol: "Thành viên VIP / Pro (249k / $12 trọn đời)",
       vipRows: [
         ["20 mô phỏng 60fps", "Đầy đủ 20 bài (5 ngôn ngữ)", "Toàn bộ + truy cập sớm các bài mới (EP #14+)"],
-        ["Trợ lý AI & Voice", "15 câu/ngày · 53 thẻ cơ bản", "200 câu/ngày · Deep RAG (127+ thẻ QCVN/EPA) · Hỏi giọng nói & lưu đồng bộ 15 phiên / 3 thiết bị"],
+        ["Trợ lý AI & Voice", "15 câu/ngày · 63 thẻ cơ bản", "200 câu/ngày · Deep RAG (149+ thẻ QCVN/EPA) · Hỏi giọng nói & lưu đồng bộ 15 phiên / 3 thiết bị"],
         ["Study Pack & Thi thử", "Xem thử 3 chuyên đề + 4 bài giải + đề 5 câu", "Trọn bộ 12 chuyên đề in PDF + 25 bài giải bẫy thi + Đề 25 câu bấm giờ + 6 máy tính offline"],
         ["Dựng sơ đồ 2D/3D", "Dùng thử AI 2 lượt/ngày", "50 lượt AI/ngày · Sơ đồ 2D/3D + xuất hồ sơ BOD PDF"],
         ["Công cụ mới tương lai", "Các bài mô phỏng cơ bản", "Tặng miễn phí trọn đời mọi tính năng VIP mới (không thu thêm phí!)"],
@@ -200,7 +200,7 @@
       vipRoadmapItems: [
         "📐 Bộ Bảng tính Thiết kế & Checklist Thẩm tra chuẩn VN (QCVN 14/40:2025, TCVN 7957, Luật XD 135/2025, TT 34/2026)",
         "⚖️ So sánh trực diện 2 phương án A vs. B (MBBR / MBR / SBR) + xuất Excel/CSV cân bằng vật chất",
-        "🎙️ Đàm thoại Voice AI 2 chiều rảnh tay ngoài công trường & mở rộng Deep RAG lên 150+ thẻ",
+        "🎙️ Đàm thoại Voice AI 2 chiều rảnh tay ngoài công trường & mở rộng Deep RAG lên 200+ thẻ",
       ],
       vipRoadmapNote: "🔥 Khóa ngay ưu đãi 249.000đ Trọn đời hôm nay — khi ra mắt thêm các công cụ thiết kế mới, tài khoản VIP được tự động mở khóa miễn phí 100%.",
       vipJoinBtn: "Nhận bản đồ công thức miễn phí →",
@@ -226,7 +226,7 @@
       stripLeadBtn: "Obtener mapa gratis →",
       stripVipBadge: "MEMBRESÍA VIP · VITALICIA",
       stripVipTitle: "Deep RAG + Study Pack Visual + Constructor 2D/3D",
-      stripVipDesc: "200 consultas IA/día (127+ fichas EPA/ISO/WEF), Study Pack (12 módulos PDF + 25 problemas + examen 25P + 6 calculadoras offline) y constructor 2D/3D.",
+      stripVipDesc: "200 consultas IA/día (149+ fichas EPA/ISO/WEF), Study Pack (12 módulos PDF + 25 problemas + examen 25P + 6 calculadoras offline) y constructor 2D/3D.",
       stripVipBtn: "Ver beneficios VIP →",
       stripVipBtnActive: "Gestionar clave VIP ✓",
       stripBuilderBtn: "⚡ Constructor PFD →",
@@ -242,7 +242,7 @@
       interests: [
         ["study_pack", "Study Pack Visual (12 módulos PDF + 25 trampas + examen 25P · Activo)"],
         ["custom_builder", "Constructor paramétrico 2D/3D (IA + BOD PDF · Activo)"],
-        ["deep_rag", "Tutor IA profundo (200 consultas/día + 127+ fichas · Activo)"],
+        ["deep_rag", "Tutor IA profundo (200 consultas/día + 149+ fichas · Activo)"],
         ["design_toolkit", "Hojas de cálculo y listas de verificación de diseño (Próximamente)"],
       ],
       langPrefLabel: "Idioma preferido",
@@ -257,7 +257,7 @@
       vipProCol: "Miembro VIP / Pro ($12 pago único)",
       vipRows: [
         ["20 simulaciones 60fps", "Acceso completo (5 idiomas)", "Todo + acceso anticipado EP #14+"],
-        ["Tutor IA y Voz", "15 preguntas/día · 53 fichas", "200 preguntas/día · Deep RAG (127+) · Voz y 15 hilos en la nube (3 equipos)"],
+        ["Tutor IA y Voz", "15 preguntas/día · 63 fichas", "200 preguntas/día · Deep RAG (149+) · Voz y 15 hilos en la nube (3 equipos)"],
         ["Study Pack y Examen", "Vista previa: 3 módulos, 4 trampas, 5P", "12 módulos PDF + 25 soluciones paso a paso + examen 25P + 6 calculadoras offline"],
         ["Constructor 2D/3D", "2 pruebas IA/día", "50/día · PFD 2D/3D + exportar BOD en PDF"],
         ["Futuras herramientas", "Solo laboratorios base", "100% incluidas GRATIS para siempre"],
@@ -266,7 +266,7 @@
       vipRoadmapItems: [
         "📐 Hojas de dimensionamiento y listas de revisión técnica (EPA / Title 22 / ASHRAE)",
         "⚖️ Comparador A vs. B (MBBR / MBR / SBR) + exportación Excel/CSV de balance de masa",
-        "🎙️ Modo voz manos libres bidireccional y ampliación Deep RAG a 150+ fichas",
+        "🎙️ Modo voz manos libres bidireccional y ampliación Deep RAG a 200+ fichas",
       ],
       vipRoadmapNote: "🔥 Asegura hoy el pase vitalicio de $12 y recibe gratis todas las próximas herramientas Pro.",
       vipJoinBtn: "Obtener mapa gratis y lista VIP →",
@@ -291,7 +291,7 @@
       stripLeadBtn: "無料マップを入手 →",
       stripVipBadge: "WATERTECH VIP・買切り",
       stripVipTitle: "Deep RAG + ビジュアル Study Pack + 2D/3D 処理フロー生成",
-      stripVipDesc: "1日200回のAI質問(127+専門カード)、12章PDF教材・25問実戦解説・模擬試験・オフライン計算機6種、2D/3D生成を完全解放。",
+      stripVipDesc: "1日200回のAI質問(149+専門カード)、12章PDF教材・25問実戦解説・模擬試験・オフライン計算機6種、2D/3D生成を完全解放。",
       stripVipBtn: "VIP特典を見る →",
       stripVipBtnActive: "VIPキー管理 ✓",
       stripBuilderBtn: "⚡ 処理フロー生成 →",
@@ -307,7 +307,7 @@
       interests: [
         ["study_pack", "ビジュアル Study Pack (12章PDF + 25問解説 + 模擬試験・公開中)"],
         ["custom_builder", "パラメトリック 2D/3D 処理フロー生成 (AI計算 + PDF・公開中)"],
-        ["deep_rag", "Deep RAG AIチューター (200回/日 + 127+カード・公開中)"],
+        ["deep_rag", "Deep RAG AIチューター (200回/日 + 149+カード・公開中)"],
         ["design_toolkit", "設計計算シート＆実務照査チェックリスト (近日公開)"],
       ],
       langPrefLabel: "言語版",
@@ -322,7 +322,7 @@
       vipProCol: "VIP / Pro ($12 先行買切り)",
       vipRows: [
         ["20種の60fpsラボ", "全20ラボ利用可 (5言語)", "全ラボ + 新作EP #14+先行公開"],
-        ["AIチューター＆音声", "1日15回・53カード", "1日200回・Deep RAG (127+)・音声入力＆15スレッド同期 (3台)"],
+        ["AIチューター＆音声", "1日15回・63カード", "1日200回・Deep RAG (149+)・音声入力＆15スレッド同期 (3台)"],
         ["Study Pack＆模試", "試用: 3章・4問解説・5問クイズ", "全12章PDF + 25問ステップ解説 + 25問制限時間模試 + 計算機6種"],
         ["2D/3D フロー生成", "1日2回プレビュー", "1日50回・2D/3D図 + 1ページBOD PDF出力"],
         ["今後の新機能", "基本ラボのみ", "今後追加されるVIPツールを永久無料で自動解放"],
@@ -331,7 +331,7 @@
       vipRoadmapItems: [
         "📐 設計計算シート＆実務照査チェックリスト (EPA / Title 22 / ASHRAE)",
         "⚖️ 処理方式 A vs. B 比較 (MBBR/MBR/SBR) + 物質収支 Excel/CSV 出力",
-        "🎙️ ハンズフリー双方向音声AI＆Deep RAG 150+カード拡充",
+        "🎙️ ハンズフリー双方向音声AI＆Deep RAG 200+カード拡充",
       ],
       vipRoadmapNote: "🔥 今$12の買切りパスを確保すると、今後リリースされるPro機能もすべて追加費用$0で利用できます。",
       vipJoinBtn: "無料マップ取得 & VIP先行登録 →",
@@ -356,7 +356,7 @@
       stripLeadBtn: "免费领取公式图 →",
       stripVipBadge: "WATERTECH VIP · 终身买断",
       stripVipTitle: "深度 RAG + Study Pack 视觉宝典 + 2D/3D 工艺生成器",
-      stripVipDesc: "解锁每日 200 次 AI 提问 (127+ 专业卡)、12 章 PDF 手册 + 25 道避坑精解 + 25 题计时模考 + 6 款离线计算器、2D/3D 工艺生成及后续全部新工具。",
+      stripVipDesc: "解锁每日 200 次 AI 提问 (149+ 专业卡)、12 章 PDF 手册 + 25 道避坑精解 + 25 题计时模考 + 6 款离线计算器、2D/3D 工艺生成及后续全部新工具。",
       stripVipBtn: "查看 VIP 权益 →",
       stripVipBtnActive: "管理 VIP 密钥 ✓",
       stripBuilderBtn: "⚡ 工艺流程生成 →",
@@ -372,7 +372,7 @@
       interests: [
         ["study_pack", "Study Pack 视觉宝典 (12章PDF + 25道精解 + 25题模考 · 已上线)"],
         ["custom_builder", "参数化 2D/3D 工艺生成器 (AI 计算 + BOD PDF · 已上线)"],
-        ["deep_rag", "深度 RAG AI 导师 (200次/天 + 127+标准卡片 · 已上线)"],
+        ["deep_rag", "深度 RAG AI 导师 (200次/天 + 149+标准卡片 · 已上线)"],
         ["design_toolkit", "设计校核计算表与审查清单 (即将上线)"],
       ],
       langPrefLabel: "优先版本",
@@ -387,7 +387,7 @@
       vipProCol: "VIP / Pro ($12 早鸟买断)",
       vipRows: [
         ["20 个 60fps 实验室", "全部 20 个免费使用 (5语言)", "全部 + 抢先体验 EP #14+ 新实验"],
-        ["AI 工程导师与语音", "15 次/天 · 53 张基础卡", "200 次/天 · 深度 RAG (127+) · 语音提问与 15 组云同步 (3台设备)"],
+        ["AI 工程导师与语音", "15 次/天 · 63 张基础卡", "200 次/天 · 深度 RAG (149+) · 语音提问与 15 组云同步 (3台设备)"],
         ["Study Pack 与模考", "试看 3 章 + 4 道例题 + 5 题小测", "完整 12 章可打印 PDF + 25 道陷阱详解 + 25 题计时模考 + 6 款离线计算器"],
         ["2D/3D 工艺生成器", "每天试用 2 次", "每天 50 次 · 2D/3D 流程图 + 一键导出 BOD PDF"],
         ["后续重磅新工具", "仅基础仿真", "终身免费自动解锁后续全部 VIP 新功能"],
@@ -396,7 +396,7 @@
       vipRoadmapItems: [
         "📐 工艺设计计算表与工程校核清单 (EPA / Title 22 / ASHRAE)",
         "⚖️ 双方案 A vs. B 对比 (MBBR / MBR / SBR) + Excel/CSV 物料衡算导出",
-        "🎙️ 免提双向语音 AI 导师 & 深度 RAG 扩充至 150+ 工程卡片",
+        "🎙️ 免提双向语音 AI 导师 & 深度 RAG 扩充至 200+ 工程卡片",
       ],
       vipRoadmapNote: "🔥 立即锁定 $12 早鸟买断价，未来所有 Pro 新工具均 $0 自动升级。",
       vipJoinBtn: "领取免费公式图并加入候补 →",
@@ -1019,7 +1019,7 @@
             <div class="wt-vn-card" style="border-color:#10b981;background:rgba(6,78,59,0.28);">
               <div style="font-size:15px;font-weight:800;color:#6ee7b7;">🎉 Thanh Toán Thành Công · VIP Đã Kích Hoạt!</div>
               <p style="font-size:12.5px;color:#d1fae5;margin-top:6px;">
-                Tài khoản VIP Trọn Đời đã được tự động bật trên trình duyệt này (200 câu AI/ngày + 127+ thẻ QCVN/EPA + 50 lượt Process Builder/ngày). Hãy lưu lại mã bên dưới nếu bạn muốn dùng thêm trên thiết bị khác (tối đa 3 thiết bị):
+                Tài khoản VIP Trọn Đời đã được tự động bật trên trình duyệt này (200 câu AI/ngày + 149+ thẻ QCVN/EPA + 50 lượt Process Builder/ngày). Hãy lưu lại mã bên dưới nếu bạn muốn dùng thêm trên thiết bị khác (tối đa 3 thiết bị):
               </p>
               <div class="wt-vn-row" style="margin-top:8px;">
                 <span class="wt-vn-lbl">Mã VIP Key của bạn</span>

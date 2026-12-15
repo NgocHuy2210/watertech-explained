@@ -783,6 +783,7 @@
         <div class="stat-chip"><strong id="st-probs">25</strong><span id="st-probs-lbl">Bài giải bẫy</span></div>
         <div class="stat-chip"><strong id="st-quiz">25</strong><span id="st-quiz-lbl">Câu thi thử</span></div>
         <div class="stat-chip"><strong id="st-calcs">6</strong><span id="st-calcs-lbl">Máy tính nhanh</span></div>
+        <div class="stat-chip"><strong id="st-kb">149+</strong><span id="st-kb-lbl">Thẻ Deep RAG</span></div>
       </div>
     </section>
 
@@ -847,7 +848,7 @@
   </main>
 
   <script src="assets/study_pack_data.js?v=1"></script>
-  <script src="assets/vip_hub.js?v=10" defer></script>
+  <script src="assets/vip_hub.js?v=11" defer></script>
   <script src="assets/watertech_chat.js?v=10" defer></script>
   <script>
     (function () {
@@ -868,7 +869,7 @@
           kicker: "★ WATERTECH VIP VISUAL STUDY PACK",
           title: "Sổ Tay Công Thức, 25 Bẫy Thi & Phòng Thi Thử XLNT",
           sub: "Trọn bộ 12 chuyên đề công thức cốt lõi, 25 bài toán bẫy thi có lời giải từng bước, đề thi thử tương tác chấm điểm ngay và 6 máy tính kỹ thuật offline (hệ SI & QCVN 14/40:2025).",
-          stMods: "Chuyên đề", stProbs: "Bài giải bẫy", stQuiz: "Câu thi thử", stCalcs: "Máy tính",
+          stMods: "Chuyên đề", stProbs: "Bài giải bẫy", stQuiz: "Câu thi thử", stCalcs: "Máy tính", stKb: "Thẻ Deep RAG",
           tabs: ["📘 Sổ tay 12 Chuyên đề", "🧠 25 Bài toán Bẫy thi", "🎯 Thi thử chấm điểm", "🧮 6 Máy tính Offline"],
           vipActive: "⭐ VIP Đã Mở Khóa Trọn Bộ",
           vipPreview: "🔒 Chế độ Xem thử · Mở khóa VIP",
@@ -1628,6 +1629,7 @@
         document.getElementById("st-probs-lbl").textContent = s.stProbs;
         document.getElementById("st-quiz-lbl").textContent = s.stQuiz;
         document.getElementById("st-calcs-lbl").textContent = s.stCalcs;
+        document.getElementById("st-kb-lbl").textContent = s.stKb || "Deep RAG Cards";
 
         tabs.forEach((t, i) => { t.textContent = s.tabs[i]; });
 
@@ -1643,6 +1645,18 @@
         renderQuiz();
         renderCalculators();
       }
+
+      // Live auto-sync Deep RAG card count directly from public_kb.json + pro_kb.json
+      Promise.all([
+        fetch("assets/public_kb.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+        fetch("assets/pro_kb.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      ]).then(([pub, pro]) => {
+        const n = ((pub && pub.cards) ? pub.cards.length : 0) + ((pro && pro.cards) ? pro.cards.length : 0);
+        if (n > 0) {
+          const el = document.getElementById("st-kb");
+          if (el) el.textContent = `${n}+`;
+        }
+      });
 
       document.getElementById("lang-vi").addEventListener("click", () => { lang = "vi"; localStorage.setItem("wt_lang", "vi"); renderAll(); });
       document.getElementById("lang-en").addEventListener("click", () => { lang = "en"; localStorage.setItem("wt_lang", "en"); renderAll(); });
