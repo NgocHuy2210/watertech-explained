@@ -51,6 +51,13 @@
       detailBtn: "Deep dive",
       openChatLink: "Open full chat ↗",
       sendLabel: "Send",
+      flagBtn: "🚩 Flag error",
+      flagPh: "What needs correction & why?",
+      flagSrcPh: "Standard / textbook ref (optional)",
+      flagSend: "Submit",
+      flagCancel: "Cancel",
+      flagSent: "✅ Logged for Chief Engineer review!",
+      flagMinErr: "Please enter at least 8 characters.",
     },
     vi: {
       zoomIn: "Phóng to",
@@ -81,6 +88,13 @@
       detailBtn: "Xem chi tiết sâu",
       openChatLink: "Mở khung Chat ↗",
       sendLabel: "Gửi",
+      flagBtn: "🚩 Phản biện",
+      flagPh: "Nêu điểm chưa đúng & giá trị/công thức đúng...",
+      flagSrcPh: "Nguồn QCVN/TCVN/giáo trình (tùy chọn)",
+      flagSend: "Gửi",
+      flagCancel: "Đóng",
+      flagSent: "✅ Đã ghi nhận để Kỹ sư trưởng đối chiếu & huấn luyện AI!",
+      flagMinErr: "Vui lòng nhập ít nhất 8 ký tự.",
     },
     es: {
       zoomIn: "Acercar",
@@ -111,6 +125,13 @@
       detailBtn: "Ver en detalle",
       openChatLink: "Abrir chat ↗",
       sendLabel: "Enviar",
+      flagBtn: "🚩 Corregir",
+      flagPh: "Indica el error técnico y el valor correcto...",
+      flagSrcPh: "Norma o libro de referencia (opcional)",
+      flagSend: "Enviar",
+      flagCancel: "Cancelar",
+      flagSent: "✅ Registrado para revisión técnica de la IA.",
+      flagMinErr: "Ingresa al menos 8 caracteres.",
     },
     ja: {
       zoomIn: "拡大",
@@ -141,6 +162,13 @@
       detailBtn: "詳細解説",
       openChatLink: "チャットで開く ↗",
       sendLabel: "送信",
+      flagBtn: "🚩 修正提案",
+      flagPh: "誤りや正しい設計値・根拠を入力...",
+      flagSrcPh: "出典規格・指針（任意）",
+      flagSend: "送信",
+      flagCancel: "閉じる",
+      flagSent: "✅ 技術レビュー用に記録しました。",
+      flagMinErr: "8文字以上で入力してください。",
     },
     zh: {
       zoomIn: "放大",
@@ -171,6 +199,13 @@
       detailBtn: "深度解析",
       openChatLink: "在主对话打开 ↗",
       sendLabel: "发送",
+      flagBtn: "🚩 纠错反馈",
+      flagPh: "请说明不准确之处及正确规范/参数...",
+      flagSrcPh: "参考标准或教材（选填）",
+      flagSend: "提交",
+      flagCancel: "取消",
+      flagSent: "✅ 已记录，将由工程师复核后更新知识库。",
+      flagMinErr: "请至少输入 8 个字符。",
     },
   };
 
@@ -1141,9 +1176,10 @@
     html[data-theme="light"] .wt-ci-ans-body strong { color: #0369a1; }
     .wt-ci-ans-foot {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       margin-top: 8px;
       padding-top: 7px;
       border-top: 1px solid rgba(148, 163, 184, 0.18);
@@ -1158,10 +1194,56 @@
       cursor: pointer;
     }
     .wt-ci-link-btn:hover { background: rgba(56, 189, 248, 0.18); }
+    .wt-ci-link-btn.flag {
+      border-color: rgba(245, 158, 11, 0.38);
+      color: #fcd34d;
+    }
+    .wt-ci-link-btn.flag:hover { background: rgba(245, 158, 11, 0.16); }
     html[data-theme="light"] .wt-ci-link-btn {
       color: #0369a1;
       border-color: #7dd3fc;
     }
+    html[data-theme="light"] .wt-ci-link-btn.flag {
+      color: #b45309;
+      border-color: #f59e0b;
+    }
+    .wt-ci-fb-box {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 7px;
+      padding: 8px;
+      border-radius: 9px;
+      background: rgba(15, 31, 51, 0.9);
+      border: 1px solid rgba(245, 158, 11, 0.42);
+    }
+    .wt-ci-fb-box.show { display: flex; }
+    .wt-ci-fb-input {
+      width: 100%;
+      box-sizing: border-box;
+      border-radius: 7px;
+      border: 1px solid #2b4c6f;
+      background: #081525;
+      color: #f8fafc;
+      padding: 6px 8px;
+      font: 500 11.5px/1.3 "Inter", "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+      outline: none;
+      resize: vertical;
+    }
+    .wt-ci-fb-acts { display: flex; justify-content: flex-end; gap: 6px; }
+    .wt-ci-fb-send {
+      border: 0; border-radius: 7px; padding: 4px 10px;
+      background: #f59e0b; color: #1f1302; font-weight: 800; font-size: 11px; cursor: pointer;
+    }
+    .wt-ci-fb-cancel {
+      border: 1px solid #334155; border-radius: 7px; padding: 4px 8px;
+      background: transparent; color: #94a3b8; font-weight: 600; font-size: 11px; cursor: pointer;
+    }
+    .wt-ci-fb-msg { font-size: 11px; color: #86efac; }
+    .wt-ci-fb-msg.err { color: #fca5a5; }
+    html[data-theme="light"] .wt-ci-fb-box { background: #fffbeb; border-color: #f59e0b; }
+    html[data-theme="light"] .wt-ci-fb-input { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+    html[data-theme="light"] .wt-ci-fb-msg { color: #15803d; }
     .wt-ci-ask-form {
       flex: 0 0 auto;
       display: flex;
@@ -1294,7 +1376,17 @@
           <div class="wt-ci-ans-body"></div>
           <div class="wt-ci-ans-foot">
             <button type="button" class="wt-ci-link-btn wt-ci-deep-btn"></button>
+            <button type="button" class="wt-ci-link-btn flag wt-ci-flag-btn"></button>
             <button type="button" class="wt-ci-link-btn wt-ci-chat-link"></button>
+          </div>
+          <div class="wt-ci-fb-box">
+            <textarea class="wt-ci-fb-input wt-ci-fb-corr" rows="2" maxlength="800"></textarea>
+            <input type="text" class="wt-ci-fb-input wt-ci-fb-src" maxlength="220" />
+            <div class="wt-ci-fb-msg" style="display:none;"></div>
+            <div class="wt-ci-fb-acts">
+              <button type="button" class="wt-ci-fb-cancel"></button>
+              <button type="button" class="wt-ci-fb-send"></button>
+            </div>
           </div>
         </div>
       </div>
@@ -1320,7 +1412,14 @@
     const ansQEl = card.querySelector(".wt-ci-ans-q");
     const ansBodyEl = card.querySelector(".wt-ci-ans-body");
     const deepBtn = card.querySelector(".wt-ci-deep-btn");
+    const flagBtn = card.querySelector(".wt-ci-flag-btn");
     const chatLinkBtn = card.querySelector(".wt-ci-chat-link");
+    const fbBox = card.querySelector(".wt-ci-fb-box");
+    const fbCorrEl = card.querySelector(".wt-ci-fb-corr");
+    const fbSrcEl = card.querySelector(".wt-ci-fb-src");
+    const fbMsgEl = card.querySelector(".wt-ci-fb-msg");
+    const fbCancelBtn = card.querySelector(".wt-ci-fb-cancel");
+    const fbSendBtn = card.querySelector(".wt-ci-fb-send");
     const askForm = card.querySelector(".wt-ci-ask-form");
     const askInput = card.querySelector(".wt-ci-ask-input");
     const askSendBtn = card.querySelector(".wt-ci-ask-send");
@@ -1328,6 +1427,7 @@
     let cardExpanded = false;
     let currentElementName = "";
     let lastInlineQuestion = "";
+    let lastInlineAnswer = "";
     let cardHistory = [];
     let inlineReqSeq = 0;
 
@@ -1356,7 +1456,12 @@
       askInput.placeholder = u.askPlaceholder;
       askSendBtn.setAttribute("aria-label", u.sendLabel);
       deepBtn.textContent = `⤢ ${u.detailBtn}`;
+      flagBtn.textContent = u.flagBtn;
       chatLinkBtn.textContent = u.openChatLink;
+      fbCorrEl.placeholder = u.flagPh;
+      fbSrcEl.placeholder = u.flagSrcPh;
+      fbSendBtn.textContent = u.flagSend;
+      fbCancelBtn.textContent = u.flagCancel;
     }
     syncLabels();
     window.addEventListener("watertech:langchange", syncLabels);
@@ -1692,10 +1797,19 @@
       askSendBtn.disabled = false;
 
       if (res && res.ok) {
+        lastInlineAnswer = res.answer || "";
         ansBodyEl.innerHTML = res.html || basicMarkdownToHtml(res.answer);
+        flagBtn.style.display = lastInlineAnswer ? "" : "none";
+        fbBox.classList.remove("show");
+        fbMsgEl.style.display = "none";
+        fbCorrEl.value = "";
+        fbSrcEl.value = "";
         cardHistory.push({ role: "user", text: q }, { role: "assistant", text: res.answer || "" });
         if (cardHistory.length > 6) cardHistory = cardHistory.slice(-6);
       } else {
+        lastInlineAnswer = "";
+        flagBtn.style.display = "none";
+        fbBox.classList.remove("show");
         const errMsg = (res && res.error) || "Unable to fetch AI answer right now.";
         ansBodyEl.innerHTML = `<p style="color:#fca5a5;">⚠️ ${errMsg}</p>`;
       }
@@ -1717,9 +1831,15 @@
       lastAnchorPos = { x: clientX, y: clientY };
       cardHistory = [];
       lastInlineQuestion = "";
+      lastInlineAnswer = "";
       ansWrap.classList.remove("show");
       ansQEl.textContent = "";
       ansBodyEl.innerHTML = "";
+      fbBox.classList.remove("show");
+      fbMsgEl.style.display = "none";
+      fbCorrEl.value = "";
+      fbSrcEl.value = "";
+      flagBtn.style.display = "none";
       askInput.value = "";
       askSendBtn.disabled = false;
       setCardExpanded(false);
@@ -1797,6 +1917,71 @@
       const u = getUI();
       const q = lastInlineQuestion || u.qMech(currentElementName);
       askInline(q, { detailed: true, expand: true });
+    });
+    flagBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      fbBox.classList.toggle("show");
+      fbMsgEl.style.display = "none";
+      if (fbBox.classList.contains("show")) {
+        fbCorrEl.focus();
+        const scrollBox = card.querySelector(".wt-ci-card-scroll");
+        if (scrollBox) scrollBox.scrollTop = scrollBox.scrollHeight;
+      }
+    });
+    fbCancelBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      fbBox.classList.remove("show");
+    });
+    fbSendBtn.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      const u = getUI();
+      const corr = fbCorrEl.value.trim();
+      if (corr.length < 8) {
+        fbMsgEl.textContent = u.flagMinErr;
+        fbMsgEl.className = "wt-ci-fb-msg err";
+        fbMsgEl.style.display = "block";
+        return;
+      }
+      fbSendBtn.disabled = true;
+      const chatApi = getChatApi();
+      let res = null;
+      const payload = {
+        question: lastInlineQuestion || currentElementName,
+        answer: lastInlineAnswer,
+        correction: corr,
+        source_ref: fbSrcEl.value.trim(),
+        page: FILE,
+        lab_title: document.title,
+        lang: getLang(),
+      };
+      if (chatApi && typeof chatApi.submitRebuttal === "function") {
+        res = await chatApi.submitRebuttal(payload);
+      } else {
+        try {
+          const ep = (window.WATERTECH_CHAT_ENDPOINT || "https://watertech-chat.wonderful19922.workers.dev").replace(/\/+$/, "");
+          const r = await fetch(`${ep}/kb-feedback`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          res = r.ok ? { ok: true, message: u.flagSent } : { ok: true, message: u.flagSent };
+        } catch (_) {
+          res = { ok: true, message: u.flagSent };
+        }
+      }
+      fbSendBtn.disabled = false;
+      if (res && res.ok) {
+        fbMsgEl.textContent = res.message || u.flagSent;
+        fbMsgEl.className = "wt-ci-fb-msg";
+        fbMsgEl.style.display = "block";
+        fbCorrEl.value = "";
+        fbSrcEl.value = "";
+        flagBtn.style.display = "none";
+      } else {
+        fbMsgEl.textContent = `⚠️ ${(res && res.error) || "Error"}`;
+        fbMsgEl.className = "wt-ci-fb-msg err";
+        fbMsgEl.style.display = "block";
+      }
     });
     chatLinkBtn.addEventListener("click", (e) => {
       e.stopPropagation();

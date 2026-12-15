@@ -615,6 +615,103 @@
       border: 1px solid #2b547c;
       color: #bae6fd;
     }
+    .wt-fb-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(148, 163, 184, 0.2);
+    }
+    .wt-fb-btn {
+      background: transparent;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: #94a3b8;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .wt-fb-btn:hover {
+      color: #fde68a;
+      border-color: rgba(245, 158, 11, 0.55);
+      background: rgba(245, 158, 11, 0.1);
+    }
+    .wt-fb-box {
+      margin-top: 8px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: rgba(15, 31, 51, 0.92);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .wt-fb-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #fde68a;
+    }
+    .wt-fb-input {
+      width: 100%;
+      box-sizing: border-box;
+      border-radius: 7px;
+      border: 1px solid #2b4c6f;
+      background: #081525;
+      color: #eaf4fc;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-family: inherit;
+      resize: vertical;
+      outline: none;
+    }
+    .wt-fb-input:focus { border-color: #38bdf8; }
+    .wt-fb-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+    .wt-fb-submit {
+      border: none;
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      background: #f59e0b;
+      color: #1f1302;
+    }
+    .wt-fb-submit:disabled { opacity: 0.6; cursor: default; }
+    .wt-fb-cancel {
+      border: 1px solid #2b4c6f;
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      background: transparent;
+      color: #94a3b8;
+    }
+    .wt-fb-status {
+      font-size: 11.5px;
+      line-height: 1.35;
+      color: #86efac;
+    }
+    .wt-fb-status.err { color: #fca5a5; }
+    html[data-theme="light"] .wt-fb-btn { color: #475569; border-color: #cbd5e1; }
+    html[data-theme="light"] .wt-fb-btn:hover { color: #b45309; border-color: #f59e0b; background: #fef3c7; }
+    html[data-theme="light"] .wt-fb-box { background: #fffbeb; border-color: #f59e0b; }
+    html[data-theme="light"] .wt-fb-title { color: #92400e; }
+    html[data-theme="light"] .wt-fb-input { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+    html[data-theme="light"] .wt-fb-cancel { color: #475569; border-color: #cbd5e1; }
+    html[data-theme="light"] .wt-fb-status { color: #15803d; }
     body {
       transition: padding-right 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -2312,6 +2409,7 @@
             card.querySelector(".wt-spec-apply-btn").addEventListener("click", () => applyBuilderSpecToPage(sp));
             thinking.appendChild(card);
           }
+          attachRebuttalControl(thinking, q, ans, activePage, activeLabTitle, uiLang);
           history.push({ role: "user", text: q }, { role: "assistant", text: ans });
           saveActiveVipSession(true, data.builder_spec || null);
           speakAnswer(ans, uiLang);
@@ -2331,8 +2429,10 @@
               }
               return block;
             });
-            thinking.innerHTML = renderRichText(parts.join("\n\n"));
+            const localAns = parts.join("\n\n");
+            thinking.innerHTML = renderRichText(localAns);
             wireLabLinks(thinking);
+            attachRebuttalControl(thinking, q, localAns, activePage, activeLabTitle, uiLang);
           }
         }
       } catch (err) {
@@ -2345,6 +2445,205 @@
         msgBox.scrollTop = msgBox.scrollHeight;
       }
     });
+
+    const FB_I18N = {
+      en: {
+        btn: "🚩 Flag / Suggest Correction",
+        title: "Spot a formula, standard, or engineering error? Help verify & train the AI:",
+        phCorr: "Explain what is inaccurate and provide the correct engineering value or logic...",
+        phSrc: "Reference standard / textbook (optional: EPA, Title 22, Metcalf & Eddy, ASHRAE...)",
+        submit: "Send Correction",
+        cancel: "Cancel",
+        sending: "Submitting...",
+        sent: "✅ Thank you! Logged for Chief Engineer verification & KB regression testing.",
+        queued: "✅ Saved locally for review (server queue syncing soon).",
+        errMin: "Please write at least 8 characters describing the technical correction.",
+      },
+      vi: {
+        btn: "🚩 Phản biện / Báo sai",
+        title: "Phát hiện công thức, quy chuẩn hoặc kiến thức chưa chuẩn? Gửi phản biện để huấn luyện AI:",
+        phCorr: "Nêu rõ điểm chưa đúng và giá trị/công thức/quy chuẩn chính xác...",
+        phSrc: "Nguồn dẫn chiếu (tùy chọn: QCVN 14:2025, TCVN 7957, Metcalf & Eddy, giáo trình...)",
+        submit: "Gửi phản biện",
+        cancel: "Đóng",
+        sending: "Đang gửi...",
+        sent: "✅ Cảm ơn bạn! Đã ghi nhận để Kỹ sư trưởng đối chiếu giáo trình & cập nhật tri thức AI.",
+        queued: "✅ Đã lưu tạm phản biện để đối chiếu kỹ thuật.",
+        errMin: "Vui lòng nhập ít nhất 8 ký tự mô tả nội dung cần hiệu chỉnh.",
+      },
+      es: {
+        btn: "🚩 Corregir / Debatir",
+        title: "¿Detectaste un error de fórmula o norma? Envía tu corrección técnica:",
+        phCorr: "Explica el error y cuál es el valor o criterio de ingeniería correcto...",
+        phSrc: "Norma o libro de referencia (opcional: CONAGUA, WEF, Metcalf & Eddy...)",
+        submit: "Enviar corrección",
+        cancel: "Cancelar",
+        sending: "Enviando...",
+        sent: "✅ ¡Gracias! Registrado para verificación técnica y mejora de la base de conocimiento.",
+        queued: "✅ Guardado localmente para revisión técnica.",
+        errMin: "Por favor escribe al menos 8 caracteres describiendo la corrección.",
+      },
+      ja: {
+        btn: "🚩 技術的な指摘・修正提案",
+        title: "数式・設計基準・技術解説の誤りを見つけましたか？検証用に送信してください：",
+        phCorr: "誤っている点と正しい設計値・根拠を入力してください...",
+        phSrc: "出典規格・指針（任意：下水道施設計画・設計指針、JSWA、Metcalf & Eddy 等）",
+        submit: "指摘を送信",
+        cancel: "閉じる",
+        sending: "送信中...",
+        sent: "✅ ありがとうございます！技術責任者の検証キューへ登録しました。",
+        queued: "✅ ローカルに一時保存しました（検証キュー同期待ち）。",
+        errMin: "修正内容を8文字以上で入力してください。",
+      },
+      zh: {
+        btn: "🚩 纠错 / 专业反馈",
+        title: "发现公式、规范或工艺参数有误？提交专业反馈协助校准 AI 知识库：",
+        phCorr: "请说明不准确之处，并给出正确的工程参数、公式或逻辑...",
+        phSrc: "参考规范或教材（选填：GB 50014、室外排水设计标准、Metcalf & Eddy 等）",
+        submit: "提交纠错",
+        cancel: "取消",
+        sending: "正在提交...",
+        sent: "✅ 感谢反馈！已登记至总工复核与知识库回归测试队列。",
+        queued: "✅ 已在本地暂存，待同步至复核队列。",
+        errMin: "请至少输入 8 个字符说明具体的技术修正内容。",
+      },
+    };
+
+    function getFbStrings(lang) {
+      const k = (lang || (window.WaterTechI18n ? window.WaterTechI18n.getLang() : localStorage.getItem("wt_lang")) || "en").slice(0, 2).toLowerCase();
+      return FB_I18N[k] || FB_I18N.en;
+    }
+
+    async function submitRebuttal(opts = {}) {
+      const correction = String(opts.correction || "").trim();
+      const uiLang = opts.lang || (window.WaterTechI18n ? window.WaterTechI18n.getLang() : localStorage.getItem("wt_lang") || "en");
+      const str = getFbStrings(uiLang);
+      if (correction.length < 8) {
+        return { ok: false, error: str.errMin };
+      }
+      const { doc: activeDoc, file: activePage } = getActiveLabDocAndFile();
+      const payload = {
+        question: String(opts.question || "").slice(0, 500),
+        answer: String(opts.answer || "").slice(0, 1200),
+        correction: correction.slice(0, 800),
+        source_ref: String(opts.source_ref || "").trim().slice(0, 220),
+        page: String(opts.page || activePage || "index.html").slice(0, 80),
+        lab_title: String(opts.lab_title || getActiveLabTitle(activePage, activeDoc) || "").slice(0, 120),
+        lang: String(uiLang || "en").slice(0, 8),
+        pro_key: (localStorage.getItem("wt_pro_key") || "").trim().slice(0, 96),
+        device_id: (localStorage.getItem("wt_device_id") || "web_dev").trim().slice(0, 64),
+      };
+      const endpointBase = String(DEFAULT_ENDPOINT || "").replace(/\/+$/, "");
+      if (endpointBase) {
+        try {
+          const res = await fetch(`${endpointBase}/kb-feedback`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          if (res.ok) {
+            const data = await res.json().catch(() => ({}));
+            return { ok: true, id: data.id || "queued", message: str.sent };
+          }
+          if (res.status === 404 || res.status === 405 || res.status === 501) {
+            // Worker endpoint not rolled out yet — queue locally cleanly with zero console spam
+            try {
+              const prev = JSON.parse(localStorage.getItem("wt_pending_kb_fb") || "[]");
+              prev.push({ ...payload, ts: new Date().toISOString() });
+              localStorage.setItem("wt_pending_kb_fb", JSON.stringify(prev.slice(-10)));
+            } catch (_) {}
+            return { ok: true, localQueued: true, message: str.queued };
+          }
+          const errData = await res.json().catch(() => ({}));
+          return { ok: false, error: errData.error || `HTTP ${res.status}` };
+        } catch (_) {
+          try {
+            const prev = JSON.parse(localStorage.getItem("wt_pending_kb_fb") || "[]");
+            prev.push({ ...payload, ts: new Date().toISOString() });
+            localStorage.setItem("wt_pending_kb_fb", JSON.stringify(prev.slice(-10)));
+          } catch (_) {}
+          return { ok: true, localQueued: true, message: str.queued };
+        }
+      }
+      return { ok: true, localQueued: true, message: str.queued };
+    }
+
+    function attachRebuttalControl(msgEl, question, answer, page, labTitle, lang) {
+      if (!msgEl || !answer || msgEl.querySelector(".wt-fb-row")) return;
+      const str = getFbStrings(lang);
+      const row = document.createElement("div");
+      row.className = "wt-fb-row";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "wt-fb-btn";
+      btn.textContent = str.btn;
+      row.appendChild(btn);
+      msgEl.appendChild(row);
+
+      let box = null;
+      btn.addEventListener("click", () => {
+        if (box) {
+          box.remove();
+          box = null;
+          return;
+        }
+        const curStr = getFbStrings(window.WaterTechI18n ? window.WaterTechI18n.getLang() : lang);
+        box = document.createElement("div");
+        box.className = "wt-fb-box";
+        box.innerHTML = `
+          <div class="wt-fb-title">${escapeHtml(curStr.title)}</div>
+          <textarea class="wt-fb-input wt-fb-corr" rows="2" maxlength="800" placeholder="${escapeHtml(curStr.phCorr)}"></textarea>
+          <input type="text" class="wt-fb-input wt-fb-src" maxlength="220" placeholder="${escapeHtml(curStr.phSrc)}" />
+          <div class="wt-fb-status" style="display:none;"></div>
+          <div class="wt-fb-actions">
+            <button type="button" class="wt-fb-cancel">${escapeHtml(curStr.cancel)}</button>
+            <button type="button" class="wt-fb-submit">${escapeHtml(curStr.submit)}</button>
+          </div>
+        `;
+        msgEl.appendChild(box);
+        const corrEl = box.querySelector(".wt-fb-corr");
+        const srcEl = box.querySelector(".wt-fb-src");
+        const statEl = box.querySelector(".wt-fb-status");
+        const cancelBtn = box.querySelector(".wt-fb-cancel");
+        const subBtn = box.querySelector(".wt-fb-submit");
+        corrEl.focus();
+        msgBox.scrollTop = msgBox.scrollHeight;
+
+        cancelBtn.addEventListener("click", () => {
+          if (box) { box.remove(); box = null; }
+        });
+        subBtn.addEventListener("click", async () => {
+          const val = corrEl.value.trim();
+          if (val.length < 8) {
+            statEl.textContent = curStr.errMin;
+            statEl.className = "wt-fb-status err";
+            statEl.style.display = "block";
+            return;
+          }
+          subBtn.disabled = true;
+          subBtn.textContent = curStr.sending;
+          const res = await submitRebuttal({
+            question,
+            answer,
+            correction: val,
+            source_ref: srcEl.value.trim(),
+            page,
+            lab_title: labTitle,
+            lang: window.WaterTechI18n ? window.WaterTechI18n.getLang() : lang,
+          });
+          if (res.ok) {
+            box.innerHTML = `<div class="wt-fb-status">${escapeHtml(res.message || curStr.sent)}</div>`;
+            btn.style.display = "none";
+          } else {
+            subBtn.disabled = false;
+            subBtn.textContent = curStr.submit;
+            statEl.textContent = `⚠️ ${res.error || "Error"}`;
+            statEl.className = "wt-fb-status err";
+            statEl.style.display = "block";
+          }
+        });
+      });
+    }
 
     async function queryInline(question, opts = {}) {
       const q = String(question || "").trim();
@@ -2439,6 +2738,7 @@
       hasMessages: () => history.length > 0,
       newSession: (focus = false) => startNewSession(focus),
       queryInline,
+      submitRebuttal,
       renderRichText,
       ask: (question) => {
         toggleDrawer(true);
