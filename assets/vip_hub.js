@@ -93,7 +93,7 @@
       stripLeadBtn: "Get Free Map →",
       stripVipBadge: "WATERTECH VIP",
       stripVipTitle: "Deep Engineering RAG + Parametric Process Builder",
-      stripVipDesc: "Unlock 200 AI Q/day, Deep RAG (105+ EPA / WEF / ISO cards), Parametric Lab Builder & PDF export.",
+      stripVipDesc: "Unlock 200 AI Q/day, Deep RAG (127+ EPA / WEF / ISO cards), Parametric Lab Builder & PDF export.",
       stripVipBtn: "Explore VIP →",
       stripVipBtnActive: "Manage VIP Key ✓",
       stripBuilderBtn: "⚡ Process Builder →",
@@ -109,7 +109,7 @@
       interestLabel: "Which tool or roadmap feature interests you most?",
       interests: [
         ["custom_builder", "Parametric Process Builder (Live Beta — AI Sizing + PDF)"],
-        ["deep_rag", "Deep RAG AI Tutor (200 Q/day + 105+ EPA / WEF / ISO Design Cards — Live)"],
+        ["deep_rag", "Deep RAG AI Tutor (200 Q/day + 127+ EPA / WEF / ISO Design Cards — Live)"],
         ["study_pack", "Grade 1–4 / FE Exam Visual Study Pack ($12 Pro Pass)"],
         ["design_toolkit", "Plant Sizing Spreadsheets & Commissioning Checklists (Waitlist Vote)"],
       ],
@@ -125,7 +125,7 @@
       vipProCol: "VIP / Pro Member ($12 Pass)",
       vipRows: [
         ["Interactive 60fps Labs", "All 20 Labs (5 languages)", "All 20 Labs + Early EP #14+ Labs"],
-        ["AI Engineering Tutor", "15 questions/day · 43 cards", "200 Q/day · Deep RAG (105+ cards)"],
+        ["AI Engineering Tutor", "15 questions/day · 43 cards", "200 Q/day · Deep RAG (127+ cards)"],
         ["Custom Plant Builder", "2 AI builds/day (preview)", "50 AI builds/day + 1-Page BOD PDF"],
         ["Formula Map & Tools", "1-Page Formula Map (Free)", "Priority Tools + Early Study Pack Access"],
       ],
@@ -151,7 +151,7 @@
       stripLeadBtn: "Nhận bản đồ PDF →",
       stripVipBadge: "THÀNH VIÊN VIP / PRO",
       stripVipTitle: "Trợ lý Deep RAG và bộ dựng sơ đồ công nghệ tự động",
-      stripVipDesc: "Mở khóa 200 câu hỏi AI/ngày, kho tri thức Deep RAG (105+ thẻ công thức & QCVN/EPA), bộ dựng sơ đồ tự động và xuất hồ sơ PDF.",
+      stripVipDesc: "Mở khóa 200 câu hỏi AI/ngày, kho tri thức Deep RAG (127+ thẻ công thức & QCVN/EPA), bộ dựng sơ đồ tự động và xuất hồ sơ PDF.",
       stripVipBtn: "Xem quyền lợi VIP →",
       stripVipBtnActive: "Quản lý mã VIP ✓",
       stripBuilderBtn: "⚡ Bộ dựng sơ đồ →",
@@ -167,7 +167,7 @@
       interestLabel: "Tính năng nào bạn quan tâm nhất?",
       interests: [
         ["custom_builder", "Bộ dựng sơ đồ công nghệ tự động (Nhập Q, COD → Sơ đồ + PDF · Đã mở)"],
-        ["deep_rag", "Trợ lý AI chuyên sâu (200 câu/ngày + 105+ thẻ QCVN/EPA · Đã mở)"],
+        ["deep_rag", "Trợ lý AI chuyên sâu (200 câu/ngày + 127+ thẻ QCVN/EPA · Đã mở)"],
         ["vn_toolkit", "Bộ bảng tính & danh mục kiểm tra thẩm tra QCVN/TCVN (Ưu tiên ra mắt)"],
         ["study_pack", "Bộ tài liệu ôn thi công thức (249.000đ / $12 trọn đời · Đã mở)"],
       ],
@@ -183,7 +183,7 @@
       vipProCol: "Thành viên VIP / Pro (249k / $12 trọn đời)",
       vipRows: [
         ["20 mô phỏng 60fps", "Đầy đủ 20 bài (5 ngôn ngữ)", "Toàn bộ + truy cập sớm các bài mới (EP #14+)"],
-        ["Trợ lý AI kỹ thuật", "15 câu/ngày · 43 thẻ cơ bản", "200 câu/ngày · Deep RAG (105+ thẻ QCVN/EPA)"],
+        ["Trợ lý AI kỹ thuật", "15 câu/ngày · 43 thẻ cơ bản", "200 câu/ngày · Deep RAG (127+ thẻ QCVN/EPA)"],
         ["Dựng sơ đồ tự động", "Dùng thử AI 2 lượt/ngày", "50 lượt AI/ngày + xuất hồ sơ BOD PDF"],
         ["Tài liệu & bảng tính", "Bản đồ 1 trang (miễn phí)", "Ưu tiên tải danh mục kiểm tra & tài liệu mới"],
       ],
@@ -210,7 +210,7 @@
       stripLeadBtn: "Obtener mapa gratis →",
       stripVipBadge: "MEMBRESÍA VIP",
       stripVipTitle: "Deep RAG y constructor paramétrico de plantas",
-      stripVipDesc: "200 consultas IA/día, Deep RAG (105+ fichas EPA / ISO / WEF) y exportación de BOD en PDF.",
+      stripVipDesc: "200 consultas IA/día, Deep RAG (127+ fichas EPA / ISO / WEF) y exportación de BOD en PDF.",
       stripVipBtn: "Ver beneficios VIP →",
       stripVipBtnActive: "Gestionar clave VIP ✓",
       stripBuilderBtn: "⚡ Constructor PFD →",
@@ -225,7 +225,7 @@
       interestLabel: "¿Qué herramienta o lanzamiento te interesa más?",
       interests: [
         ["custom_builder", "Constructor paramétrico de procesos (IA + PDF · Activo)"],
-        ["deep_rag", "Tutor IA profundo (200 consultas/día + 105+ fichas técnicas · Activo)"],
+        ["deep_rag", "Tutor IA profundo (200 consultas/día + 127+ fichas técnicas · Activo)"],
         ["study_pack", "Guía visual de examen Study Pack (Lista de espera · Est. $12–$15)"],
         ["design_toolkit", "Hojas de cálculo y listas de verificación de diseño (Lista de espera)"],
       ],
@@ -241,7 +241,7 @@
       vipProCol: "Miembro VIP / Pro ($12 pago único)",
       vipRows: [
         ["20 simulaciones 60fps", "Acceso completo (5 idiomas)", "Todo + acceso anticipado EP #14+"],
-        ["Tutor IA de ingeniería", "15 preguntas/día · 43 fichas", "200 preguntas/día · Deep RAG (105+)"],
+        ["Tutor IA de ingeniería", "15 preguntas/día · 43 fichas", "200 preguntas/día · Deep RAG (127+)"],
         ["Constructor de planta", "2 pruebas IA/día", "50/día + exportar BOD en PDF (1 pág.)"],
         ["Guías y herramientas", "Mapa de 1 página (gratis)", "Acceso anticipado a nuevas herramientas"],
       ],
@@ -267,7 +267,7 @@
       stripLeadBtn: "無料マップを入手 →",
       stripVipBadge: "WATERTECH VIP",
       stripVipTitle: "Deep RAG + パラメトリック処理フロー生成",
-      stripVipDesc: "1日200回のAI質問、105+専門カード、パラメトリックフロー生成・PDF出力を解放。",
+      stripVipDesc: "1日200回のAI質問、127+専門カード、パラメトリックフロー生成・PDF出力を解放。",
       stripVipBtn: "VIP特典を見る →",
       stripVipBtnActive: "VIPキー管理 ✓",
       stripBuilderBtn: "⚡ 処理フロー生成 →",
@@ -282,7 +282,7 @@
       interestLabel: "最も関心のある機能・優先開発投票は？",
       interests: [
         ["custom_builder", "パラメトリック処理フロー生成 (AI計算 + PDF・公開中)"],
-        ["deep_rag", "Deep RAG AIチューター (200回/日 + 105+技術カード・公開中)"],
+        ["deep_rag", "Deep RAG AIチューター (200回/日 + 127+技術カード・公開中)"],
         ["study_pack", "試験・公式ビジュアル Study Pack (先行投票・予定 $12–$15)"],
         ["design_toolkit", "設計計算シート＆実務チェックリスト (先行投票)"],
       ],
@@ -298,7 +298,7 @@
       vipProCol: "VIP / Pro メンバー ($12 買切り)",
       vipRows: [
         ["20種の60fpsラボ", "全20ラボ利用可 (5言語)", "全ラボ + 新作EP #14+先行公開"],
-        ["AIチューター", "1日15回・43カード", "1日200回・Deep RAG (105+カード)"],
+        ["AIチューター", "1日15回・43カード", "1日200回・Deep RAG (127+カード)"],
         ["処理フロー生成", "1日2回プレビュー", "1日50回 + 1ページBOD PDF出力"],
         ["資料・計算ツール", "1ページ公式マップ (無料)", "新ツール・実務シート先行アクセス"],
       ],
@@ -324,7 +324,7 @@
       stripLeadBtn: "免费领取公式图 →",
       stripVipBadge: "WATERTECH VIP",
       stripVipTitle: "深度工程 RAG + 参数化工艺流程图生成器",
-      stripVipDesc: "解锁每日 200 次 AI 提问、105+ 标准参数卡片、工艺流程生成与概略设计 PDF 导出。",
+      stripVipDesc: "解锁每日 200 次 AI 提问、127+ 标准参数卡片、工艺流程生成与概略设计 PDF 导出。",
       stripVipBtn: "查看 VIP 权益 →",
       stripVipBtnActive: "管理 VIP 密钥 ✓",
       stripBuilderBtn: "⚡ 工艺流程生成 →",
@@ -339,7 +339,7 @@
       interestLabel: "你目前最需要或最期待哪项功能？",
       interests: [
         ["custom_builder", "参数化工艺流程生成器 (AI 计算 + PDF · 已上线)"],
-        ["deep_rag", "深度 RAG AI 导师 (200次/天 + 105+标准卡片 · 已上线)"],
+        ["deep_rag", "深度 RAG AI 导师 (200次/天 + 127+标准卡片 · 已上线)"],
         ["study_pack", "考试与工程公式视觉包 Study Pack (候补投票 · 预计 $12–$15)"],
         ["design_toolkit", "设计校核与计算工具表 (候补投票)"],
       ],
@@ -355,7 +355,7 @@
       vipProCol: "VIP / Pro 会员 ($12 买断)",
       vipRows: [
         ["20 个 60fps 实验室", "全部 20 个免费使用 (5语言)", "全部 + 抢先体验 EP #14+ 新实验"],
-        ["AI 工程导师", "15 次/天 · 43 张基础卡", "200 次/天 · 深度 RAG (105+ 张卡)"],
+        ["AI 工程导师", "15 次/天 · 43 张基础卡", "200 次/天 · 深度 RAG (127+ 张卡)"],
         ["工艺流程生成器", "每天试用 2 次", "每天 50 次 + 一键导出 1 页 BOD PDF"],
         ["公式图与工具包", "1 页公式速查图 (免费)", "新工具与设计校核表抢先体验"],
       ],
@@ -731,7 +731,7 @@
     document.head.appendChild(styleEl);
 
     // 1. Mount Strip below .paths-grid inside .hero (if on index.html)
-    const hero = document.querySelector(".hero");
+    const hero = location.pathname.endsWith("study_pack.html") ? null : document.querySelector(".hero");
     let stripEl = null;
     if (hero) {
       stripEl = document.createElement("div");
@@ -905,6 +905,7 @@
             <div class="wt-strip-desc">${s.stripVipDesc}</div>
           </div>
           <div class="wt-strip-actions">
+            <a class="wt-strip-btn wt-strip-btn-sec" id="wt-strip-study-btn" href="study_pack.html?lang=${getLang() === "vi" ? "vi" : "en"}" style="text-decoration:none;display:inline-flex;align-items:center;">${getLang() === "vi" ? "📘 Study Pack & Thi thử →" : "📘 Study Pack & Exam →"}</a>
             <button class="wt-strip-btn wt-strip-btn-sec" id="wt-strip-builder-btn" type="button">${s.stripBuilderBtn}</button>
             <button class="wt-strip-btn" id="wt-strip-vip-btn" type="button">${active ? s.stripVipBtnActive : s.stripVipBtn}</button>
           </div>
@@ -918,10 +919,11 @@
     }
 
     function renderMapLinksHtml(s, lang) {
+      const spLink = `<a href="study_pack.html?lang=${lang === "vi" ? "vi" : "en"}" target="_blank" rel="noopener">${lang === "vi" ? "📘 Mở Bộ Study Pack & Thi thử (12 Chuyên đề + 25 Bẫy) →" : "📘 Open Visual Study Pack & Mock Exam (12 Modules + 25 Traps) →"}</a>`;
       if (lang === "vi") {
-        return `<div class="wt-map-links"><a href="assets/formula_map.html?lang=vi" target="_blank" rel="noopener">${s.openMapVi}</a><a href="assets/formula_map.html?lang=en" target="_blank" rel="noopener">${s.openMapEn}</a></div>`;
+        return `<div class="wt-map-links"><a href="assets/formula_map.html?lang=vi" target="_blank" rel="noopener">${s.openMapVi}</a><a href="assets/formula_map.html?lang=en" target="_blank" rel="noopener">${s.openMapEn}</a>${spLink}</div>`;
       }
-      return `<div class="wt-map-links"><a href="assets/formula_map.html?lang=en" target="_blank" rel="noopener">${s.openMapEn}</a></div>`;
+      return `<div class="wt-map-links"><a href="assets/formula_map.html?lang=en" target="_blank" rel="noopener">${s.openMapEn}</a>${spLink}</div>`;
     }
 
     function renderModal() {
@@ -942,7 +944,7 @@
             <div class="wt-vn-card" style="border-color:#10b981;background:rgba(6,78,59,0.28);">
               <div style="font-size:15px;font-weight:800;color:#6ee7b7;">🎉 Thanh Toán Thành Công · VIP Đã Kích Hoạt!</div>
               <p style="font-size:12.5px;color:#d1fae5;margin-top:6px;">
-                Tài khoản VIP Trọn Đời đã được tự động bật trên trình duyệt này (200 câu AI/ngày + 105+ thẻ QCVN/EPA + 50 lượt Process Builder/ngày). Hãy lưu lại mã bên dưới nếu bạn muốn dùng thêm trên thiết bị khác (tối đa 3 thiết bị):
+                Tài khoản VIP Trọn Đời đã được tự động bật trên trình duyệt này (200 câu AI/ngày + 127+ thẻ QCVN/EPA + 50 lượt Process Builder/ngày). Hãy lưu lại mã bên dưới nếu bạn muốn dùng thêm trên thiết bị khác (tối đa 3 thiết bị):
               </p>
               <div class="wt-vn-row" style="margin-top:8px;">
                 <span class="wt-vn-lbl">Mã VIP Key của bạn</span>
@@ -1103,6 +1105,7 @@
                   : ""
               }
               <button class="wt-vm-sec" id="wt-vip-join-btn" type="button">${s.vipJoinBtn}</button>
+              <a class="wt-vm-sec" href="study_pack.html?lang=${langNow === "vi" ? "vi" : "en"}" style="text-decoration:none;display:inline-flex;align-items:center;">${langNow === "vi" ? "📘 Study Pack & Thi thử →" : "📘 Study Pack & Exam →"}</a>
               <button class="wt-vm-sec" id="wt-vip-open-builder" type="button">⚡ Process Builder →</button>
               <button class="wt-vm-sec" id="wt-vip-goto-key" type="button">${s.vipHaveKeyBtn}</button>
             </div>

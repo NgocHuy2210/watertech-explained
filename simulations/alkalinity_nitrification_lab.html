@@ -205,11 +205,11 @@
       ctx.fillStyle = "rgba(9, 24, 42, 0.92)"; ctx.strokeStyle = c[3]; ctx.lineWidth = 2.5;
       ctx.beginPath(); ctx.roundRect(cx, gTop, gW, gH, 16); ctx.fill(); ctx.stroke();
       ctx.textAlign = "center";
-      ctx.fillStyle = "#94a3b8"; ctx.font = `800 ${portrait ? 19 : 13}px Inter, sans-serif`;
+      ctx.fillStyle = "#94a3b8"; ctx.font = `800 ${portrait ? 19 : 15}px Inter, sans-serif`;
       ctx.fillText(c[0], cx + gW / 2, gTop + (portrait ? 48 : 30));
       ctx.fillStyle = c[3]; ctx.font = `900 ${portrait ? 44 : 30}px Inter, sans-serif`;
       ctx.fillText(c[1], cx + gW / 2, gTop + (portrait ? 120 : 72));
-      ctx.fillStyle = "#cbd5e1"; ctx.font = `700 ${portrait ? 19 : 13}px Inter, sans-serif`;
+      ctx.fillStyle = "#cbd5e1"; ctx.font = `700 ${portrait ? 19 : 15}px Inter, sans-serif`;
       ctx.fillText(c[2], cx + gW / 2, gTop + (portrait ? 164 : 98));
       // Meter bar
       const bw = gW - 36, bh = portrait ? 20 : 12, by = gTop + gH - (portrait ? 56 : 26);
