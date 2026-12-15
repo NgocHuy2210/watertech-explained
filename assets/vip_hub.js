@@ -53,12 +53,20 @@
     return sessionStorage.getItem(REF_STORAGE) || localStorage.getItem("wt_first_ref") || "direct";
   }
 
+  let verifiedKey = "";
+  let verifyInFlight = null;
+
   function getProKey() {
     return (localStorage.getItem(KEY_STORAGE) || "").trim();
   }
 
+  function isVerifiedPro() {
+    const k = getProKey();
+    return Boolean(k && verifiedKey === k);
+  }
+
   function isProActive() {
-    return Boolean(getProKey());
+    return isVerifiedPro();
   }
 
   function getLang() {
@@ -860,12 +868,61 @@
     }
 
     function activateProKeyLocally(rawKey, plan) {
-      localStorage.setItem(KEY_STORAGE, rawKey);
+      const clean = String(rawKey || "").trim();
+      verifiedKey = clean;
+      localStorage.setItem(KEY_STORAGE, clean);
       if (plan) localStorage.setItem(PLAN_STORAGE, String(plan));
       trackEvent("vip-key-activate");
       syncTopBtn();
       renderStrip();
-      window.dispatchEvent(new CustomEvent("watertech:vipchange", { detail: { active: true } }));
+      window.dispatchEvent(new CustomEvent("watertech:vipchange", { detail: { active: true, verified: true } }));
+    }
+
+    async function verifyActiveKey(force = false) {
+      const key = getProKey();
+      if (!key) {
+        verifiedKey = "";
+        return { valid: false };
+      }
+      if (!force && verifiedKey === key) {
+        return { valid: true, cached: true };
+      }
+      if (verifyInFlight && !force) return verifyInFlight;
+      verifyInFlight = (async () => {
+        try {
+          const r = await fetch(ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "verify_key", pro_key: key, device_id: getDeviceId() }),
+          });
+          const d = await r.json().catch(() => ({}));
+          if (r.ok && d && d.valid === true) {
+            verifiedKey = key;
+            if (d.plan) localStorage.setItem(PLAN_STORAGE, String(d.plan));
+            syncTopBtn();
+            renderStrip();
+            window.dispatchEvent(new CustomEvent("watertech:vipchange", { detail: { active: true, verified: true } }));
+            return { valid: true, plan: d.plan || "" };
+          }
+          if (r.status === 401 || r.status === 403 || (d && d.valid === false)) {
+            verifiedKey = "";
+            localStorage.removeItem(KEY_STORAGE);
+            localStorage.removeItem(PLAN_STORAGE);
+            syncTopBtn();
+            renderStrip();
+            window.dispatchEvent(new CustomEvent("watertech:vipchange", { detail: { active: false, verified: false, evicted: true } }));
+            return { valid: false, evicted: true, error: (d && d.error) || "Invalid VIP Key." };
+          }
+          verifiedKey = "";
+          return { valid: false, error: (d && d.error) || "Verification unavailable." };
+        } catch (_) {
+          verifiedKey = "";
+          return { valid: false, offline: true };
+        } finally {
+          verifyInFlight = null;
+        }
+      })();
+      return verifyInFlight;
     }
 
     async function pollVnOrderStatus(silent) {
@@ -1402,32 +1459,28 @@
         actBtn.disabled = true;
         actBtn.textContent = s.keyVerifying;
 
-        let verified = true;
+        let verified = false;
         let msg = s.keySuccess;
+        let plan = "";
         try {
           const r = await fetch(ENDPOINT, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ action: "verify_key", pro_key: rawKey, device_id: getDeviceId() }),
           });
-          if (r.status === 401 || r.status === 403 || r.status === 503) {
-            const d = await r.json().catch(() => ({}));
+          const d = await r.json().catch(() => ({}));
+          if (r.ok && d && d.valid === true) {
+            verified = true;
+            plan = d.plan || "";
+          } else {
             verified = false;
-            msg = d.error || "Invalid VIP Key.";
-          } else if (r.status === 400) {
-            verified = false;
-            msg = "VIP Key verifier is not deployed on the Worker yet (update worker/src/index.js).";
-          } else if (r.ok) {
-            const d = await r.json().catch(() => ({}));
-            if (d.valid === false) {
-              verified = false;
-              msg = d.error || "Invalid VIP Key.";
-            } else if (d.plan) {
-              localStorage.setItem(PLAN_STORAGE, String(d.plan));
-            }
+            msg = (d && d.error) || "Invalid or expired VIP Key.";
           }
         } catch (_) {
-          // Graceful fallback if Worker isn't updated yet
+          verified = false;
+          msg = getLang() === "vi"
+            ? "Không thể kết nối máy chủ xác thực VIP Key. Vui lòng kiểm tra mạng và thử lại."
+            : "Could not reach VIP Key verification server. Please check your connection and try again.";
         }
 
         actBtn.disabled = false;
@@ -1439,13 +1492,14 @@
           return;
         }
 
-        activateProKeyLocally(rawKey);
+        activateProKeyLocally(rawKey, plan);
         renderModal();
       });
 
       const rmBtn = modal.querySelector("#wt-key-remove-btn");
       if (rmBtn) {
         rmBtn.addEventListener("click", () => {
+          verifiedKey = "";
           localStorage.removeItem(KEY_STORAGE);
           localStorage.removeItem(PLAN_STORAGE);
           syncTopBtn();
@@ -1456,7 +1510,7 @@
             st.className = "wt-vm-msg ok";
             st.textContent = s.keyRemoved;
           }
-          window.dispatchEvent(new CustomEvent("watertech:vipchange", { detail: { active: false } }));
+          window.dispatchEvent(new CustomEvent("watertech:vipchange", { detail: { active: false, verified: false } }));
         });
       }
     }
@@ -1504,12 +1558,17 @@
       closeModal,
       getProKey,
       isProActive,
+      isVerifiedPro,
+      verifyActiveKey,
       getRef,
       trackEvent,
     };
 
     syncTopBtn();
     renderStrip();
+    if (getProKey()) {
+      verifyActiveKey(true);
+    }
 
     const urlParams = new URLSearchParams(location.search);
     const vipParam = urlParams.get("vip");

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Parametric Process Lab Builder (AI Sizing + Concept BOD PDF) — WaterTech Explained</title>
 <link rel="stylesheet" href="sim_responsive.css?v=2" />
@@ -972,11 +973,74 @@
       localStorage.getItem("wt_lang") ||
       "en").toLowerCase() === "vi";
 
+  let verifiedBuilderKey = "";
+  let verifyBuilderInFlight = null;
+
+  function getBuilderDeviceId() {
+    let id = (localStorage.getItem("wt_device_id") || "").trim();
+    if (!id || id.length < 8) {
+      id = (typeof crypto !== "undefined" && crypto.randomUUID)
+        ? crypto.randomUUID()
+        : "dev_" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+      localStorage.setItem("wt_device_id", id);
+    }
+    return id;
+  }
+
+  function applyVipBadge(isVerified) {
+    vipBadge.textContent = isVerified ? "⚡ VIP Active" : "Free Preview";
+    vipBadge.classList.toggle("pro", isVerified);
+    aiQuotaLbl.textContent = isVerified ? "50 AI builds/day" : "2 free builds/day";
+  }
+
+  async function verifyBuilderVipKey(force = false) {
+    const key = (localStorage.getItem("wt_pro_key") || "").trim();
+    if (!key) {
+      verifiedBuilderKey = "";
+      applyVipBadge(false);
+      return false;
+    }
+    if (!force && verifiedBuilderKey === key) {
+      applyVipBadge(true);
+      return true;
+    }
+    if (verifyBuilderInFlight && !force) return verifyBuilderInFlight;
+    verifyBuilderInFlight = (async () => {
+      try {
+        const r = await fetch(WORKER_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "verify_key", pro_key: key, device_id: getBuilderDeviceId() }),
+        });
+        const d = await r.json().catch(() => ({}));
+        if (r.ok && d && d.valid === true) {
+          verifiedBuilderKey = key;
+          applyVipBadge(true);
+          return true;
+        }
+        if (r.status === 401 || r.status === 403 || (d && d.valid === false)) {
+          verifiedBuilderKey = "";
+          localStorage.removeItem("wt_pro_key");
+          localStorage.removeItem("wt_pro_plan");
+          applyVipBadge(false);
+          return false;
+        }
+      } catch (_) {}
+      verifiedBuilderKey = "";
+      applyVipBadge(false);
+      return false;
+    })();
+    const ok = await verifyBuilderInFlight;
+    verifyBuilderInFlight = null;
+    return ok;
+  }
+
   function syncVipState() {
-    const hasKey = Boolean((localStorage.getItem("wt_pro_key") || "").trim());
-    vipBadge.textContent = hasKey ? "⚡ VIP Active" : "Free Preview";
-    vipBadge.classList.toggle("pro", hasKey);
-    aiQuotaLbl.textContent = hasKey ? "50 AI builds/day" : "2 free builds/day";
+    const key = (localStorage.getItem("wt_pro_key") || "").trim();
+    applyVipBadge(Boolean(key && verifiedBuilderKey === key));
+    if (key && verifiedBuilderKey !== key) {
+      verifyBuilderVipKey(false);
+    }
   }
   window.addEventListener("watertech:vipchange", syncVipState);
   syncVipState();
@@ -1567,9 +1631,9 @@
     return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   }
 
-  function exportMassBalanceCsv() {
-    const hasKey = Boolean((localStorage.getItem("wt_pro_key") || "").trim());
-    if (!hasKey) {
+  async function exportMassBalanceCsv() {
+    const isOk = await verifyBuilderVipKey(false);
+    if (!isOk) {
       openVipPromptForCsv();
       return;
     }

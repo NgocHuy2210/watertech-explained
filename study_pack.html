@@ -2,7 +2,8 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WaterTech Visual Study Pack &amp; Interactive Exam Simulator — WaterTech Explained</title>
   <meta name="description" content="Complete Wastewater Math &amp; Process Design Study Pack: 12 visual formula &amp; trap modules, 25 worked step-by-step problems, 25-question scored exam simulator, and 6 offline engineering calculators." />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
@@ -848,7 +849,7 @@
   </main>
 
   <script src="assets/study_pack_data.js?v=1"></script>
-  <script src="assets/vip_hub.js?v=14" defer></script>
+  <script src="assets/vip_hub.js?v=15" defer></script>
   <script src="assets/watertech_chat.js?v=11" defer></script>
   <script>
     (function () {
@@ -967,12 +968,16 @@
       };
 
       function isVip() {
-        return Boolean((localStorage.getItem("wt_pro_key") || "").trim());
+        return Boolean(
+          window.WaterTechVIP &&
+          typeof window.WaterTechVIP.isVerifiedPro === "function" &&
+          window.WaterTechVIP.isVerifiedPro()
+        );
       }
 
       function openVip(tab) {
-        if (window.WaterTechVipHub && typeof window.WaterTechVipHub.open === "function") {
-          window.WaterTechVipHub.open(tab || "vip");
+        if (window.WaterTechVIP && typeof window.WaterTechVIP.openModal === "function") {
+          window.WaterTechVIP.openModal(tab || "vip");
         } else {
           location.href = `index.html?vip=${tab || "vip"}`;
         }
@@ -1646,17 +1651,17 @@
         renderCalculators();
       }
 
-      // Live auto-sync Deep RAG card count directly from public_kb.json + pro_kb.json
-      Promise.all([
-        fetch("assets/public_kb.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
-        fetch("assets/pro_kb.json").then((r) => (r.ok ? r.json() : null)).catch(() => null),
-      ]).then(([pub, pro]) => {
-        const n = ((pub && pub.cards) ? pub.cards.length : 0) + ((pro && pro.cards) ? pro.cards.length : 0);
-        if (n > 0) {
-          const el = document.getElementById("st-kb");
-          if (el) el.textContent = `${n}+`;
-        }
-      });
+      // Live auto-sync Deep RAG card count from public metadata (pro_kb stays strictly private in Cloudflare KV)
+      fetch("assets/kb_meta.json")
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null)
+        .then((meta) => {
+          const n = Number(meta && meta.total_cards) || 0;
+          if (n > 0) {
+            const el = document.getElementById("st-kb");
+            if (el) el.textContent = `${n}+`;
+          }
+        });
 
       document.getElementById("lang-vi").addEventListener("click", () => { lang = "vi"; localStorage.setItem("wt_lang", "vi"); renderAll(); });
       document.getElementById("lang-en").addEventListener("click", () => { lang = "en"; localStorage.setItem("wt_lang", "en"); renderAll(); });
@@ -1671,10 +1676,19 @@
 
       window.addEventListener("watertech:vipchange", renderAll);
       window.addEventListener("storage", (e) => {
-        if (e.key === "wt_pro_key") renderAll();
+        if (e.key === "wt_pro_key") {
+          if (window.WaterTechVIP && typeof window.WaterTechVIP.verifyActiveKey === "function") {
+            window.WaterTechVIP.verifyActiveKey(true).then(renderAll);
+          } else {
+            renderAll();
+          }
+        }
       });
 
       renderAll();
+      if (window.WaterTechVIP && typeof window.WaterTechVIP.verifyActiveKey === "function") {
+        window.WaterTechVIP.verifyActiveKey(false).then(renderAll);
+      }
     })();
   </script>
 </body>
