@@ -444,18 +444,22 @@
     #wt-vip-strip {
       margin-top: 14px;
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
       gap: 12px;
+      align-items: stretch;
     }
     .wt-strip-card {
       background: linear-gradient(145deg, rgba(10, 26, 46, 0.96), rgba(7, 19, 34, 0.96));
       border: 1px solid #1a3550;
       border-radius: 13px;
-      padding: 13px 15px;
+      padding: 14px 16px;
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      align-items: stretch;
       justify-content: space-between;
       gap: 12px;
+      min-width: 0;
+      overflow: hidden;
     }
     .wt-strip-card.vip {
       border-color: rgba(245, 158, 11, 0.38);
@@ -466,9 +470,9 @@
       font-size: 10px;
       font-weight: 800;
       letter-spacing: 0.06em;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
       background: rgba(16, 185, 129, 0.16);
       color: #6ee7b7;
       border: 1px solid rgba(16, 185, 129, 0.35);
@@ -479,26 +483,27 @@
       border-color: rgba(245, 158, 11, 0.4);
     }
     .wt-strip-title {
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 800;
       color: #f8fafc;
-      line-height: 1.3;
+      line-height: 1.32;
     }
     .wt-strip-desc {
-      font-size: 12px;
+      font-size: 12.2px;
       color: #8fb1cc;
-      margin-top: 3px;
-      line-height: 1.4;
+      margin-top: 4px;
+      line-height: 1.45;
     }
     .wt-strip-actions {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      flex-shrink: 0;
+      width: 100%;
     }
     .wt-strip-btn {
       flex-shrink: 0;
+      max-width: 100%;
       border: none;
       border-radius: 9px;
       padding: 8px 12px;
@@ -522,8 +527,6 @@
     .wt-strip-btn:hover { filter: brightness(1.08); }
     @media (max-width: 860px) {
       #wt-vip-strip { grid-template-columns: 1fr; }
-      .wt-strip-card { flex-direction: column; align-items: flex-start; }
-      .wt-strip-actions { width: 100%; }
     }
 
     #wt-vip-backdrop {
@@ -966,7 +969,9 @@
             <div class="wt-strip-title">${s.stripLeadTitle}</div>
             <div class="wt-strip-desc">${s.stripLeadDesc}</div>
           </div>
-          <button class="wt-strip-btn" id="wt-strip-lead-btn" type="button">${s.stripLeadBtn}</button>
+          <div class="wt-strip-actions">
+            <button class="wt-strip-btn" id="wt-strip-lead-btn" type="button">${s.stripLeadBtn}</button>
+          </div>
         </div>
         <div class="wt-strip-card vip">
           <div>
