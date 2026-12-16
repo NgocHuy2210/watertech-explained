@@ -833,7 +833,7 @@
       <div class="mob-acc-body mob-collapsed" id="accAiBox">
         <div class="ai-box">
           <span class="sec-lbl" style="margin-bottom:0;">Describe Plant Requirements (AI → JSON)</span>
-          <textarea id="aiPrompt" placeholder="e.g. 800 m3/d brewery wastewater, COD 3500 mg/L, NH4 55 mg/L, underground, QCVN 40 Column A"></textarea>
+          <textarea id="aiPrompt" placeholder="e.g. 800 m3/d brewery wastewater, COD 3500 mg/L, NH4 55 mg/L, underground, Industrial Col A"></textarea>
           <div class="ai-row">
             <button class="ai-btn" id="aiBuildBtn" type="button">⚡ AI Build Flowsheet</button>
             <span class="ai-quota" id="aiQuotaLbl">2 free/day</span>
@@ -866,10 +866,11 @@
       </div>
       <div class="basis-row">
         <select class="basis-select" id="stdSelect" aria-label="Effluent Discharge Standard">
-          <option value="qcvn40_a">QCVN 40 Col A (COD≤75 · BOD≤30 · NH₄≤5)</option>
-          <option value="qcvn14_a">QCVN 14 Col A (BOD≤30 · TSS≤50 · NH₄≤5)</option>
-          <option value="reuse_a">Class A Reuse (COD≤40 · BOD≤10 · TSS≤5)</option>
-          <option value="col_b">Secondary Col B (COD≤150 · BOD≤50 · NH₄≤10)</option>
+          <option value="qcvn40_a">Industrial Col A (COD≤65 · BOD≤40 · TSS≤40 · NH₄≤5)</option>
+          <option value="qcvn14_a">Municipal Col A (COD≤80 · BOD≤30 · TSS≤50 · NH₄≤4)</option>
+          <option value="reuse_a">Class A Reuse (COD≤40 · BOD≤10 · TSS≤5 · NH₄≤2)</option>
+          <option value="qcvn40_b">Industrial Col B (COD≤90 · BOD≤60 · TSS≤80 · NH₄≤10)</option>
+          <option value="col_b">Municipal Col B (COD≤90 · BOD≤40 · TSS≤60 · NH₄≤8)</option>
         </select>
         <button class="ug-toggle on" id="ugToggle" type="button" title="Toggle Underground Monolith Concrete Check">Underground</button>
       </div>
@@ -960,12 +961,80 @@
   const isCapture = location.search.includes("capture=1");
   if (isCapture) document.body.classList.add("capture");
 
+  // Enforced 2025/2026 Flow-Tiered Effluent Standards (QCVN 14:2025 & QCVN 40:2025 — eff. 01/09/2025, NO Kq/Kf multiplier)
   const STANDARDS = {
-    qcvn40_a: { label: "QCVN 40 Col A", cod: 75, bod: 30, tss: 50, nh4: 5.0 },
-    qcvn14_a: { label: "QCVN 14 Col A", cod: 90, bod: 30, tss: 50, nh4: 5.0 },
-    reuse_a:  { label: "Class A Reuse", cod: 40, bod: 10, tss: 5,  nh4: 2.0 },
-    col_b:    { label: "Secondary Col B", cod: 150, bod: 50, tss: 100, nh4: 10.0 },
+    qcvn40_a: {
+      viName: "QCVN 40:2025 Cột A",
+      enName: "Industrial Col A",
+      lte2000: { cod: 65, bod: 40, tss: 40, nh4: 5.0, tn: 20, tp: 4.0 },
+      gt2000:  { cod: 60, bod: 30, tss: 30, nh4: 5.0, tn: 20, tp: 4.0 },
+      viNote: "TT 06/2025 · Bỏ Kq/Kf · Hiệu lực 01/09/2025",
+      enNote: "Flow-tiered industrial permit (no K-factor)",
+    },
+    qcvn14_a: {
+      viName: "QCVN 14:2025 Cột A",
+      enName: "Municipal Col A",
+      lte2000: { cod: 80, bod: 30, tss: 50, nh4: 4.0, tn: 25, tp: 4.0 },
+      gt2000:  { cod: 60, bod: 25, tss: 40, nh4: 4.0, tn: 25, tp: 3.0 },
+      viNote: "TT 05/2025 · Hợp nhất Y tế/Sinh hoạt · Bỏ hệ số K",
+      enNote: "Flow-tiered domestic & medical permit (NH₄≤4.0)",
+    },
+    reuse_a: {
+      viName: "Tái sử dụng Cấp A",
+      enName: "Class A Reuse",
+      lte2000: { cod: 40, bod: 10, tss: 5,  nh4: 2.0, tn: 10, tp: 2.0 },
+      gt2000:  { cod: 40, bod: 10, tss: 5,  nh4: 2.0, tn: 10, tp: 2.0 },
+      viNote: "ISO 16075 / Title 22 · Làm mát & tưới",
+      enNote: "Title 22 / ISO 16075 tertiary reuse",
+    },
+    qcvn40_b: {
+      viName: "QCVN 40:2025 Cột B",
+      enName: "Industrial Col B",
+      lte2000: { cod: 90, bod: 60, tss: 80, nh4: 10.0, tn: 40, tp: 6.0 },
+      gt2000:  { cod: 70, bod: 50, tss: 60, nh4: 10.0, tn: 40, tp: 6.0 },
+      viNote: "TT 06/2025 · Bỏ Kq/Kf · Hiệu lực 01/09/2025",
+      enNote: "Flow-tiered industrial secondary permit",
+    },
+    col_b: {
+      viName: "QCVN 14:2025 Cột B",
+      enName: "Municipal Col B",
+      lte2000: { cod: 90, bod: 40, tss: 60, nh4: 8.0, tn: 30, tp: 6.0 },
+      gt2000:  { cod: 80, bod: 30, tss: 50, nh4: 8.0, tn: 30, tp: 5.0 },
+      viNote: "TT 05/2025 · Bỏ hệ số K · Hiệu lực 01/09/2025",
+      enNote: "Flow-tiered municipal secondary permit",
+    },
   };
+
+  function resolveStandard(stdKey, flowM3d, viOverride) {
+    const key = STANDARDS[stdKey] ? stdKey : "qcvn40_a";
+    const def = STANDARDS[key];
+    const gt = Number(flowM3d || 500) > 2000;
+    const lim = gt ? def.gt2000 : def.lte2000;
+    const vi = typeof viOverride === "boolean" ? viOverride : (typeof isVi === "function" ? isVi() : false);
+    const tierTag = key === "reuse_a" ? "" : (gt ? " (F>2000)" : " (F≤2000)");
+    return {
+      key,
+      label: (vi ? def.viName : def.enName) + tierTag,
+      note: vi ? def.viNote : def.enNote,
+      tier: gt ? "F > 2,000 m³/d" : "F ≤ 2,000 m³/d",
+      cod: lim.cod,
+      bod: lim.bod,
+      tss: lim.tss,
+      nh4: lim.nh4,
+      tn: lim.tn,
+      tp: lim.tp,
+    };
+  }
+
+  function syncStandardSelectLabels() {
+    if (!stdSelect) return;
+    const Q = Number(state.flow_m3d || 500);
+    const vi = typeof isVi === "function" ? isVi() : false;
+    Array.from(stdSelect.options).forEach((opt) => {
+      const s = resolveStandard(opt.value, Q, vi);
+      opt.textContent = `${s.label} (COD≤${s.cod} · BOD≤${s.bod} · TSS≤${s.tss} · NH₄≤${s.nh4})`;
+    });
+  }
 
   const STAGE_DEFS = [
     { id: "screen", code: "TK-01",  short: "SCR",    label: "Fine Screen & Grit",   color: "#64748b", dh: 0.22 },
@@ -1190,7 +1259,7 @@
     const QavgH = Q / 24;
     const QpeakH = QavgH * Kh;
     const tempFactor = Math.pow(1.045, st.temp_c - 20); // Arrhenius biological activity
-    const std = STANDARDS[st.standard] || STANDARDS.qcvn40_a;
+    const std = resolveStandard(st.standard, Q);
 
     const phIn = Number.isFinite(Number(st.ph_in)) ? Number(st.ph_in) : 7.2;
     const fogIn = Number.isFinite(Number(st.fog_mgl)) ? Number(st.fog_mgl) : 25;
@@ -1790,16 +1859,19 @@
            : `Volume ${eqUnit.vol} m³ (${eqUnit.dims.dimStr}) cleanly attenuates ${eng.QpeakH} m³/h peak surges.`);
     }
 
-    // 3. C:N Ratio & 7.14 Alkalinity Trap (Hospital / High-NH4 Catch!)
+    // 3a. C:N Ratio Check (Hospital / High-NH4 Denitrification Carbon Trap)
     if (cnRatio < 4.0) {
       add("warn", vi ? "Sinh học" : "Biology", vi ? `Bẫy tỷ lệ C:N thấp (BOD/NH₄ = ${cnRatio.toFixed(1)} < 4,0)` : `Low C:N Denitrification Trap (BOD/NH₄ = ${cnRatio.toFixed(1)})`,
         vi ? "Thường gặp ở nước thải bệnh viện / Amoni cao: thiếu nguồn carbon hữu cơ để khử Nitrat tại Anoxic — dự phòng châm Methanol/Mật rỉ & kiểm tra kiềm 7,14."
            : "Typical in hospital/high-ammonia streams: insufficient biodegradable carbon for Anoxic denitrification — provision supplemental carbon & alkalinity.");
-    } else if (eng.alkResidual < 50) {
+    }
+    // 3b. 7.14 Alkalinity Crash Check (Independent from C:N so both fire on High-NH4 streams!)
+    if (eng.alkResidual < 50) {
       add("warn", vi ? "Hóa học" : "Chemistry", vi ? `Cảnh báo tụt pH 7,14 (Kiềm dư ${eng.alkResidual} < 50 mg/L)` : `Alkalinity Crash Risk (${eng.alkResidual} < 50 mg/L CaCO₃)`,
         vi ? `Nitrat hóa tiêu thụ 7,14 mg CaCO₃/mg NH₄ — cần châm thêm ${eng.nahco3KgD} kg/d NaHCO₃ hoặc bật bể Anoxic hồi lưu hoàn trả 50% kiềm.`
            : `Nitrification consumes 7.14 mg CaCO₃/mg NH₄ — dose ${eng.nahco3KgD} kg/d NaHCO₃ or enable Anoxic recycle for 50% credit.`);
-    } else {
+    }
+    if (cnRatio >= 4.0 && eng.alkResidual >= 50) {
       add("pass", vi ? "Sinh học" : "Biology", vi ? `Cân bằng C:N (${cnRatio.toFixed(1)}) & Kiềm dư (${eng.alkResidual} mg/L)` : `C:N (${cnRatio.toFixed(1)}) & Alkalinity (${eng.alkResidual} mg/L) OK`,
         vi ? (anoxUnit ? `Có bể Anoxic (${anoxUnit.hrt}h) thu hồi 3,57 mg kiềm/mg NO₃ khử.` : "Đủ độ kiềm đệm giữ pH ổn định 6,8–7,6 trong bể hiếu khí.")
            : (anoxUnit ? `Anoxic zone (${anoxUnit.hrt}h) recovers 3.57 mg alkalinity/mg NO₃ reduced.` : "Sufficient alkalinity buffer to hold pH 6.8–7.6 during nitrification."));
@@ -2041,6 +2113,7 @@
     document.querySelectorAll("#bioRow .bio-btn").forEach((b) => {
       b.classList.toggle("active", b.dataset.bio === state.bio_mode);
     });
+    syncStandardSelectLabels();
     stdSelect.value = state.standard;
     ugToggle.classList.toggle("on", Boolean(state.underground));
     ugToggle.textContent = state.underground ? "Underground ✓" : "Above Ground";
@@ -2360,6 +2433,8 @@
             <div class="wb-row-kv"><span>Effluent BOD₅</span><span>${eng.effBod} / ≤${std.bod} mg/L ${eng.comp.bodOk ? "✓" : "✗"}</span></div>
             <div class="wb-row-kv"><span>Effluent TSS</span><span>${eng.effTss} / ≤${std.tss} mg/L ${eng.comp.tssOk ? "✓" : "✗"}</span></div>
             <div class="wb-row-kv"><span>Effluent NH₄⁺-N</span><span>${eng.effNh4} / ≤${std.nh4} mg/L ${eng.comp.nh4Ok ? "✓" : "✗"}</span></div>
+            <div class="wb-row-kv"><span>TN / TP Limit</span><span>≤${std.tn} / ≤${std.tp} mg/L</span></div>
+            <div class="wb-row-kv"><span>Permit Basis</span><span>${std.note}</span></div>
             <div class="wb-row-kv"><span>Alk Residual</span><span>${eng.alkResidual} mg/L CaCO₃</span></div>
           </div>
         </div>
@@ -3070,7 +3145,7 @@
   });
 
   window.addEventListener("watertech:langchange", () => {
-    if (window.__LAST_ENG__) renderWorkbenchDeck(window.__LAST_ENG__);
+    syncUI();
   });
 
   // Mobile progressive disclosure toggles (collapsed by default on <= 920px; desktop unaffected)
@@ -4211,7 +4286,7 @@
   }
 })();
 </script>
-<script defer src="../assets/i18n.js?v=33"></script>
+<script defer src="../assets/i18n.js?v=34"></script>
 <script defer src="../assets/watertech_chat.js?v=12"></script>
 </body>
 </html>
