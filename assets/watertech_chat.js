@@ -851,7 +851,7 @@
       }
       #wt-chat-fab {
         top: auto;
-        bottom: 18px;
+        bottom: max(14px, env(safe-area-inset-bottom, 0px));
         right: 14px;
         transform: none;
         writing-mode: horizontal-tb;
@@ -859,6 +859,92 @@
         border-radius: 999px;
         padding: 10px 14px;
       }
+      body.lab-open #wt-chat-fab,
+      body.wt-standalone-lab #wt-chat-fab {
+        display: none !important;
+      }
+      #wt-mobile-dock {
+        display: none;
+      }
+      body.lab-open #wt-mobile-dock,
+      body.wt-standalone-lab #wt-mobile-dock {
+        position: fixed;
+        left: 50%;
+        bottom: max(12px, env(safe-area-inset-bottom, 0px));
+        transform: translateX(-50%);
+        width: min(356px, calc(100vw - 24px));
+        height: 44px;
+        z-index: 9998;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        border-radius: 999px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        box-shadow: 0 10px 28px rgba(2, 6, 23, 0.52);
+        transition: opacity 0.18s ease, transform 0.18s ease;
+      }
+      body.wt-chat-open #wt-mobile-dock,
+      body.wt-tour-running #wt-mobile-dock,
+      body.wt-ci-fs-active #wt-mobile-dock {
+        opacity: 0 !important;
+        pointer-events: none !important;
+        transform: translate(-50%, 10px) !important;
+      }
+      #wt-mobile-dock .wt-md-half {
+        border: none;
+        margin: 0;
+        padding: 0 10px;
+        height: 100%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        font: 800 12.5px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        cursor: pointer;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        -webkit-tap-highlight-color: transparent;
+      }
+      #wt-mobile-dock .wt-md-half:active {
+        filter: brightness(0.92);
+      }
+      #wt-md-tour {
+        background: linear-gradient(135deg, #059669 0%, #0284c7 100%);
+        color: #ffffff;
+        border-right: 1px solid rgba(255, 255, 255, 0.24) !important;
+      }
+      #wt-md-chat {
+        background: linear-gradient(135deg, var(--primary, #0ea5e9) 0%, var(--primary-deep, #0284c7) 100%);
+        color: var(--on-primary, #ffffff);
+      }
+      #wt-mobile-dock .wt-md-ico {
+        position: relative;
+        font-size: 14px;
+        line-height: 1;
+        flex: 0 0 auto;
+      }
+      #wt-mobile-dock .wt-md-badge {
+        position: absolute;
+        top: -2px;
+        right: -3px;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #fde047;
+      }
+      #wt-mobile-dock .wt-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #10b981;
+        box-shadow: 0 0 6px #10b981;
+        flex-shrink: 0;
+        animation: wtDotPulse 2.1s infinite ease-in-out;
+      }
+    }
+    @media (min-width: 641px) {
+      #wt-mobile-dock { display: none !important; }
     }
   `;
 
@@ -1514,6 +1600,25 @@
     `;
 
     document.body.appendChild(fab);
+
+    // Unified 50/50 Split-Pill Bottom Dock on Mobile inside Labs (Tour 60s | Ask AI)
+    const isStandaloneLab = location.pathname.includes("/simulations/");
+    if (isStandaloneLab) document.body.classList.add("wt-standalone-lab");
+    const mobileDock = document.createElement("div");
+    mobileDock.id = "wt-mobile-dock";
+    mobileDock.setAttribute("role", "group");
+    mobileDock.setAttribute("aria-label", "Lab Tour and AI Tutor");
+    mobileDock.innerHTML = `
+      <button type="button" id="wt-md-tour" class="wt-md-half">
+        <span class="wt-md-ico" aria-hidden="true">🎧<span class="wt-md-badge"></span></span>
+        <span class="wt-md-tour-lbl">60s Tour</span>
+      </button>
+      <button type="button" id="wt-md-chat" class="wt-md-half">
+        <span class="wt-dot" aria-hidden="true"></span>
+        <span class="wt-md-chat-lbl">Ask AI</span>
+      </button>
+    `;
+    document.body.appendChild(mobileDock);
     document.body.appendChild(drawer);
 
     const msgBox = drawer.querySelector("#wt-messages");
@@ -2042,6 +2147,13 @@
       if (!ui) return;
       const fabSpan = fab.querySelector("span:last-child");
       if (fabSpan && ui.chatFab) fabSpan.textContent = ui.chatFab;
+      const langDock = window.WaterTechI18n ? window.WaterTechI18n.getLang() : "en";
+      const MD_TOUR = { vi: "Thuyết minh 60s", en: "60s Tour", es: "Tour 60s", ja: "60秒ガイド", zh: "60秒导览" };
+      const MD_CHAT = { vi: "Hỏi trợ lý AI", en: "Ask AI", es: "Preguntar IA", ja: "AIに質問", zh: "问AI助手" };
+      const mdTourLbl = mobileDock.querySelector(".wt-md-tour-lbl");
+      const mdChatLbl = mobileDock.querySelector(".wt-md-chat-lbl");
+      if (mdTourLbl) mdTourLbl.textContent = MD_TOUR[langDock] || MD_TOUR.en;
+      if (mdChatLbl) mdChatLbl.textContent = MD_CHAT[langDock] || MD_CHAT.en;
       const headStrong = drawer.querySelector(".wt-head-title strong");
       const headSub = drawer.querySelector("#wt-mode-label");
       if (headStrong && ui.chatTitle) headStrong.textContent = ui.chatTitle;
@@ -2788,6 +2900,38 @@
     syncVoiceButtons();
 
     fab.addEventListener("click", () => toggleDrawer(true));
+    const mdChatBtn = mobileDock.querySelector("#wt-md-chat");
+    const mdTourBtn = mobileDock.querySelector("#wt-md-tour");
+    if (mdChatBtn) mdChatBtn.addEventListener("click", () => toggleDrawer(true));
+    if (mdTourBtn) {
+      mdTourBtn.addEventListener("click", () => {
+        // Call synchronously on same-origin iframe/window to preserve iOS Safari audio gesture!
+        try {
+          if (window.WaterTechTour && typeof window.WaterTechTour.start === "function") {
+            window.WaterTechTour.start(0);
+            return;
+          }
+          const iframe = document.getElementById("lab-iframe");
+          if (iframe && iframe.contentWindow) {
+            if (iframe.contentWindow.WaterTechTour && typeof iframe.contentWindow.WaterTechTour.start === "function") {
+              iframe.contentWindow.WaterTechTour.start(0);
+              return;
+            }
+            iframe.contentWindow.postMessage({ type: "wt:start-tour" }, "*");
+          }
+        } catch (_) {}
+      });
+    }
+    window.addEventListener("message", (ev) => {
+      if (!ev.data || ev.data.type !== "wt:tour-state") return;
+      document.body.classList.toggle("wt-tour-running", Boolean(ev.data.active));
+    });
+    window.addEventListener("watertech:tourstate", (ev) => {
+      document.body.classList.toggle("wt-tour-running", Boolean(ev.detail && ev.detail.active));
+    });
+    window.addEventListener("watertech:labchange", () => {
+      document.body.classList.remove("wt-tour-running");
+    });
     closeBtn.addEventListener("click", () => toggleDrawer(false));
     expandBtn.addEventListener("click", () => {
       setDrawerWidth(savedWidth > 500 ? DEFAULT_W : 620);

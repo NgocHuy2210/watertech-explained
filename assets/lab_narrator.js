@@ -292,8 +292,11 @@
       background: rgba(0, 0, 0, 0.42);
     }
 
-    /* Mobile: mirror bottom-left opposite the bottom-right AI Chat FAB */
+    /* Mobile: hide standalone bubble when unified 50/50 split-pill dock handles it */
     @media (max-width: 640px) {
+      body.wt-has-unified-dock #wt-tour-fab {
+        display: none !important;
+      }
       #wt-tour-fab {
         right: auto;
         left: 12px;
@@ -656,6 +659,17 @@
     }
   }
 
+  function emitTourState(isOn) {
+    try {
+      window.dispatchEvent(new CustomEvent("watertech:tourstate", { detail: { active: Boolean(isOn) } }));
+    } catch (_) {}
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: "wt:tour-state", active: Boolean(isOn) }, "*");
+      }
+    } catch (_) {}
+  }
+
   function updateFab() {
     if (!fabEl) return;
     const L = T();
@@ -668,6 +682,7 @@
     if (mainEl) mainEl.textContent = L.btn;
     if (subEl) subEl.textContent = L.sub;
     if (minBtn) minBtn.title = L.collapseTitle;
+    emitTourState(active);
   }
 
   function mountFab() {
@@ -1057,6 +1072,20 @@
     }
 
     mountFab();
+
+    function syncUnifiedDockFlag() {
+      const hasParentDock = window.parent && window.parent !== window;
+      const hasLocalDock = Boolean(document.getElementById("wt-mobile-dock"));
+      document.body.classList.toggle("wt-has-unified-dock", hasParentDock || hasLocalDock);
+    }
+    syncUnifiedDockFlag();
+    setTimeout(syncUnifiedDockFlag, 700);
+
+    window.addEventListener("message", (ev) => {
+      if (ev.data && ev.data.type === "wt:start-tour") {
+        startTour(0);
+      }
+    });
 
     window.addEventListener("watertech:langchange", () => {
       updateFab();

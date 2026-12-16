@@ -1812,7 +1812,7 @@
         !document.querySelector('script[src*="lab_narrator.js"]')
       ) {
         const ln = document.createElement("script");
-        ln.src = "../assets/lab_narrator.js?v=3";
+        ln.src = "../assets/lab_narrator.js?v=4";
         ln.defer = true;
         document.body.appendChild(ln);
       }
