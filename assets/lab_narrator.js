@@ -2,6 +2,8 @@
  * WaterTech Explained — Interactive 60s Guided Lab Tour & Studio Neural Voice Narrator
  * - Auto-disabled during headless video capture (?capture=1) and file:// renders.
  * - Works in BOTH standalone lab pages and ?embed=1 iframes (including 3D WebGL lab).
+ * - Renders a prominent, draggable, collapsible Floating Action Bubble ("🎧 Thuyết minh 60s")
+ *   harmonized with the AI Chat FAB (bottom-right on desktop, bottom-left on mobile).
  * - Automatically clicks real simulation presets/sliders in sync with 4-step narration
  *   streamed from 30-day Cloudflare Edge-cached POST /tour-audio (with read-along fallback).
  */
@@ -22,11 +24,10 @@
   const UI = {
     vi: {
       btn: "Thuyết minh 60s",
-      btnShort: "60s",
-      btnPlaying: "Đang thuyết minh",
-      btnTitle: "Xem thuyết minh tương tác 60 giây — tự động chạy mô phỏng và giải thích từng kịch bản",
-      nudge: "Mới vào? Bấm xem thuyết minh 60s (tự chạy mô phỏng)",
-      kicker: "THUYẾT MINH TƯƠNG TÁC · 60S",
+      sub: "Tự chạy · 4 bước",
+      btnTitle: "Nghe thuyết minh tương tác 60 giây — tự động chạy mô phỏng và giải thích từng kịch bản (có thể kéo di chuyển)",
+      collapseTitle: "Thu gọn thành bong bóng nhỏ",
+      expandTitle: "Mở thuyết minh 60s",
       loading: "Đang tạo giọng Studio...",
       studioHd: "Giọng Studio HD",
       readAlong: "Chế độ đọc (tắt tiếng)",
@@ -44,12 +45,11 @@
       unmute: "Bật giọng đọc",
     },
     en: {
-      btn: "60s Tour",
-      btnShort: "60s",
-      btnPlaying: "Tour Active",
-      btnTitle: "Start a 60-second narrated interactive walkthrough with live auto-demo",
-      nudge: "New here? Tap for a 60s narrated walkthrough",
-      kicker: "INTERACTIVE LAB TOUR · 60S",
+      btn: "60s Guided Tour",
+      sub: "Auto-demo · 4 steps",
+      btnTitle: "Play a 60-second narrated interactive walkthrough with live auto-demo (draggable)",
+      collapseTitle: "Minimize to compact bubble",
+      expandTitle: "Start 60s Guided Tour",
       loading: "Loading Studio voice...",
       studioHd: "Studio Neural HD",
       readAlong: "Muted · Read-along",
@@ -67,12 +67,11 @@
       unmute: "Unmute voice",
     },
     es: {
-      btn: "Tour 60s",
-      btnShort: "60s",
-      btnPlaying: "En curso",
-      btnTitle: "Inicia un recorrido interactivo narrado de 60 segundos con demostración en vivo",
-      nudge: "¿Primera visita? Pulsa para ver el recorrido guiado de 60s",
-      kicker: "RECORRIDO INTERACTIVO · 60S",
+      btn: "Tour Guiado 60s",
+      sub: "Demo vivo · 4 pasos",
+      btnTitle: "Inicia un recorrido narrado de 60 segundos con demostración interactiva",
+      collapseTitle: "Minimizar burbuja",
+      expandTitle: "Iniciar Tour 60s",
       loading: "Cargando voz Studio...",
       studioHd: "Voz Studio HD",
       readAlong: "Silenciado · Lectura",
@@ -91,11 +90,10 @@
     },
     ja: {
       btn: "60秒ガイド",
-      btnShort: "60s",
-      btnPlaying: "ガイド中",
+      sub: "自動デモ · 4ステップ",
       btnTitle: "自動デモ付きの60秒音声ガイドを開始します",
-      nudge: "初めての方へ：60秒の音声ガイドで仕組みを確認",
-      kicker: "インタラクティブ解説 · 60S",
+      collapseTitle: "小さく折りたたむ",
+      expandTitle: "60秒ガイドを開始",
       loading: "音声を生成中...",
       studioHd: "Studio HD音声",
       readAlong: "ミュート・字幕モード",
@@ -113,12 +111,11 @@
       unmute: "音声オン",
     },
     zh: {
-      btn: "60秒导览",
-      btnShort: "60s",
-      btnPlaying: "导览中",
+      btn: "60秒语音导览",
+      sub: "自动演示 · 4步",
       btnTitle: "启动带实时自动演示的60秒语音互动导览",
-      nudge: "初次访问？点击观看60秒互动语音导览",
-      kicker: "互动实验室导览 · 60S",
+      collapseTitle: "收起为小气泡",
+      expandTitle: "开启60秒导览",
       loading: "正在加载语音...",
       studioHd: "Studio 高清语音",
       readAlong: "静音 · 字幕模式",
@@ -170,94 +167,148 @@
   }
 
   const STYLES = `
-    .wt-tour-trigger {
+    /* Prominent Floating Bubble FAB (mirrors AI Chat FAB polish, zero collision) */
+    #wt-tour-fab {
+      position: fixed;
+      right: 18px;
+      bottom: max(16px, env(safe-area-inset-bottom, 0px));
+      z-index: 99965;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      height: 28px;
-      padding: 0 10px;
+      gap: 9px;
+      padding: 8px 10px 8px 11px;
       border-radius: 999px;
-      border: 1px solid rgba(16, 185, 129, 0.55);
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(56, 189, 248, 0.18));
-      color: #a7f3d0;
-      font: 700 11.5px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      border: 1px solid rgba(52, 211, 153, 0.72);
+      background: linear-gradient(135deg, #059669 0%, #0284c7 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 28px rgba(2, 132, 199, 0.38), 0 0 0 0 rgba(16, 185, 129, 0.5);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       cursor: pointer;
-      white-space: nowrap;
-      transition: transform 0.14s ease, box-shadow 0.18s ease, background 0.18s ease;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      animation: wtTourFabGlow 3.2s ease-in-out infinite;
+    }
+    #wt-tour-fab:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 32px rgba(16, 185, 129, 0.48);
+    }
+    #wt-tour-fab.dragging {
+      transition: none;
+      cursor: grabbing;
+      animation: none;
+    }
+    #wt-tour-fab.hidden-active {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px) scale(0.92);
+    }
+    #wt-tour-fab.compact {
+      padding: 0;
+      width: 46px;
+      height: 46px;
+      justify-content: center;
+      gap: 0;
+    }
+    #wt-tour-fab.compact .wt-tf-txt,
+    #wt-tour-fab.compact .wt-tf-min {
+      display: none;
+    }
+    html[data-wt-mode="light"] #wt-tour-fab {
+      background: linear-gradient(135deg, #059669 0%, #0369a1 100%);
+      border-color: rgba(5, 150, 105, 0.85);
+      box-shadow: 0 10px 26px rgba(3, 105, 161, 0.32);
+    }
+    @keyframes wtTourFabGlow {
+      0%, 100% { box-shadow: 0 10px 26px rgba(2, 132, 199, 0.36), 0 0 0 0 rgba(52, 211, 153, 0.45); }
+      55%      { box-shadow: 0 12px 30px rgba(16, 185, 129, 0.46), 0 0 0 8px rgba(52, 211, 153, 0); }
+    }
+    .wt-tf-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
       position: relative;
       flex: 0 0 auto;
     }
-    .wt-tour-trigger:hover {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.34), rgba(56, 189, 248, 0.28));
-      box-shadow: 0 0 14px rgba(16, 185, 129, 0.35);
-      transform: translateY(-0.5px);
-    }
-    .wt-tour-trigger.active {
-      background: linear-gradient(135deg, #10b981, #0284c7);
-      border-color: #34d399;
-      color: #ffffff;
-      box-shadow: 0 0 16px rgba(16, 185, 129, 0.45);
-    }
-    .wt-tour-trigger.wt-tour-float {
-      position: fixed;
-      top: 12px;
-      left: 12px;
-      z-index: 99940;
+    #wt-tour-fab.compact .wt-tf-ico {
+      width: 34px;
       height: 34px;
-      padding: 0 13px;
-      font-size: 12.5px;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      box-shadow: 0 8px 22px rgba(2, 6, 23, 0.45);
+      font-size: 16px;
     }
-    html[data-wt-mode="light"] .wt-tour-trigger {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(2, 132, 199, 0.12));
-      border-color: rgba(5, 150, 105, 0.55);
-      color: #065f46;
+    .wt-tf-dot {
+      position: absolute;
+      top: 1px;
+      right: 1px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fde047;
+      border: 1.5px solid #047857;
     }
-    html[data-wt-mode="light"] .wt-tour-trigger:hover {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(2, 132, 199, 0.20));
-    }
-    html[data-wt-mode="light"] .wt-tour-trigger.active {
-      background: linear-gradient(135deg, #059669, #0284c7);
-      color: #ffffff;
-    }
-    .wt-tour-nudge {
-      position: fixed;
-      z-index: 99950;
-      max-width: 260px;
-      padding: 8px 11px;
-      border-radius: 10px;
-      background: var(--card, #0a1829);
-      color: var(--fg, #eaf4fc);
-      border: 1px solid rgba(16, 185, 129, 0.6);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
-      font: 600 12px/1.38 system-ui, -apple-system, sans-serif;
+    .wt-tf-txt {
       display: flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      animation: wtTourFadeIn 0.28s ease;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.18;
+      padding-right: 2px;
     }
-    html[data-wt-mode="light"] .wt-tour-nudge {
-      background: #ffffff;
-      color: #0f172a;
-      border-color: #059669;
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16);
-    }
-    .wt-tour-nudge-x {
-      background: transparent;
-      border: none;
-      color: var(--muted, #8fb1cc);
+    .wt-tf-main {
       font-size: 13px;
-      cursor: pointer;
-      padding: 0 2px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .wt-tf-sub {
+      font-size: 10.5px;
+      font-weight: 600;
+      opacity: 0.9;
+      white-space: nowrap;
+    }
+    .wt-tf-min {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0, 0, 0, 0.22);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
       line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin-left: 1px;
+      flex: 0 0 auto;
+      transition: background 0.15s ease;
     }
-    @keyframes wtTourFadeIn {
-      from { opacity: 0; transform: translateY(-6px); }
-      to { opacity: 1; transform: translateY(0); }
+    .wt-tf-min:hover {
+      background: rgba(0, 0, 0, 0.42);
     }
+
+    /* Mobile: mirror bottom-left opposite the bottom-right AI Chat FAB */
+    @media (max-width: 640px) {
+      #wt-tour-fab {
+        right: auto;
+        left: 12px;
+        bottom: max(18px, env(safe-area-inset-bottom, 0px));
+        padding: 7px 10px 7px 9px;
+        gap: 7px;
+      }
+      .wt-tf-ico { width: 26px; height: 26px; font-size: 13px; }
+      .wt-tf-main { font-size: 12px; }
+      .wt-tf-sub { display: none; }
+    }
+    body.wt-ci-fs-active #wt-tour-fab {
+      bottom: max(68px, calc(env(safe-area-inset-bottom, 0px) + 62px));
+    }
+
     @keyframes wtTourHiPulse {
       0%   { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.85), 0 0 16px rgba(16, 185, 129, 0.6); }
       70%  { box-shadow: 0 0 0 8px rgba(56, 189, 248, 0), 0 0 22px rgba(16, 185, 129, 0.4); }
@@ -455,25 +506,20 @@
       to { transform: scaleX(1); }
     }
     @media (max-width: 560px) {
-      .wt-tour-trigger .wt-tour-lbl-full { display: none; }
-      .wt-tour-trigger .wt-tour-lbl-short { display: inline; }
       .wt-td-status { display: none; }
       #wt-tour-dock { padding: 9px 11px 10px; }
       .wt-td-body { font-size: 12.2px; max-height: 76px; }
     }
-    @media (min-width: 561px) {
-      .wt-tour-trigger .wt-tour-lbl-short { display: none; }
-    }
   `;
 
   let tourData = null;
-  let triggerBtn = null;
-  let nudgeEl = null;
+  let fabEl = null;
   let dockEl = null;
   let active = false;
   let paused = false;
   let muted = false;
   let finished = false;
+  let compact = false;
   let stepIdx = 0;
   let playToken = 0;
   let fallbackTimer = null;
@@ -481,6 +527,10 @@
   let audioEl = null;
   const audioCache = new Map();
   const inflightFetch = new Map();
+
+  try {
+    compact = sessionStorage.getItem("wt_tour_fab_compact") === "1";
+  } catch (_) {}
 
   function injectStyles() {
     if (document.getElementById("wt-tour-style")) return;
@@ -608,12 +658,114 @@
     }
   }
 
-  function updateTriggerLabel() {
-    if (!triggerBtn) return;
+  function updateFab() {
+    if (!fabEl) return;
     const L = T();
-    triggerBtn.title = L.btnTitle;
-    triggerBtn.classList.toggle("active", active);
-    triggerBtn.innerHTML = `<span aria-hidden="true">${active ? "■" : "▶"}</span><span class="wt-tour-lbl-full">${active ? L.btnPlaying : L.btn}</span><span class="wt-tour-lbl-short">${active ? "■" : L.btnShort}</span>`;
+    fabEl.classList.toggle("hidden-active", active);
+    fabEl.classList.toggle("compact", compact);
+    fabEl.title = compact ? L.expandTitle : L.btnTitle;
+    const mainEl = fabEl.querySelector(".wt-tf-main");
+    const subEl = fabEl.querySelector(".wt-tf-sub");
+    const minBtn = fabEl.querySelector(".wt-tf-min");
+    if (mainEl) mainEl.textContent = L.btn;
+    if (subEl) subEl.textContent = L.sub;
+    if (minBtn) minBtn.title = L.collapseTitle;
+  }
+
+  function mountFab() {
+    if (fabEl && document.body.contains(fabEl)) return;
+    fabEl = document.createElement("div");
+    fabEl.id = "wt-tour-fab";
+    fabEl.setAttribute("role", "button");
+    fabEl.setAttribute("tabindex", "0");
+    fabEl.innerHTML = `
+      <span class="wt-tf-ico" aria-hidden="true">🎧<span class="wt-tf-dot"></span></span>
+      <span class="wt-tf-txt">
+        <span class="wt-tf-main"></span>
+        <span class="wt-tf-sub"></span>
+      </span>
+      <button type="button" class="wt-tf-min" aria-label="Minimize">—</button>
+    `;
+
+    // Smooth pointer drag so user can move the bubble anywhere if desired
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let origLeft = 0;
+    let origTop = 0;
+    let dragged = false;
+    let pointerActive = false;
+
+    fabEl.addEventListener("pointerdown", (e) => {
+      if (e.target.closest(".wt-tf-min")) return;
+      pointerActive = true;
+      dragged = false;
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      const r = fabEl.getBoundingClientRect();
+      origLeft = r.left;
+      origTop = r.top;
+      try { fabEl.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+
+    fabEl.addEventListener("pointermove", (e) => {
+      if (!pointerActive) return;
+      const dx = e.clientX - dragStartX;
+      const dy = e.clientY - dragStartY;
+      if (!dragged && Math.hypot(dx, dy) > 7) {
+        dragged = true;
+        fabEl.classList.add("dragging");
+      }
+      if (dragged) {
+        const w = fabEl.offsetWidth || 46;
+        const h = fabEl.offsetHeight || 46;
+        const nx = Math.max(8, Math.min(window.innerWidth - w - 8, origLeft + dx));
+        const ny = Math.max(8, Math.min(window.innerHeight - h - 8, origTop + dy));
+        fabEl.style.left = `${nx}px`;
+        fabEl.style.top = `${ny}px`;
+        fabEl.style.right = "auto";
+        fabEl.style.bottom = "auto";
+      }
+    });
+
+    fabEl.addEventListener("pointerup", (e) => {
+      if (!pointerActive) return;
+      pointerActive = false;
+      fabEl.classList.remove("dragging");
+      try { fabEl.releasePointerCapture(e.pointerId); } catch (_) {}
+      if (!dragged) {
+        if (compact) {
+          compact = false;
+          try { sessionStorage.setItem("wt_tour_fab_compact", "0"); } catch (_) {}
+          updateFab();
+        }
+        startTour(0);
+      }
+    });
+
+    fabEl.addEventListener("pointercancel", () => {
+      pointerActive = false;
+      fabEl.classList.remove("dragging");
+    });
+
+    fabEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        startTour(0);
+      }
+    });
+
+    const minBtn = fabEl.querySelector(".wt-tf-min");
+    if (minBtn) {
+      minBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        compact = true;
+        try { sessionStorage.setItem("wt_tour_fab_compact", "1"); } catch (_) {}
+        updateFab();
+      });
+    }
+
+    document.body.appendChild(fabEl);
+    updateFab();
   }
 
   function ensureDock() {
@@ -751,7 +903,7 @@
       clearTimers();
       duckRadio(false);
       renderDock("");
-      updateTriggerLabel();
+      updateFab();
     }
   }
 
@@ -766,14 +918,13 @@
 
     clearTimers();
     stopAudioNow();
-    dismissNudge();
 
     const step = steps[stepIdx];
     const { text } = getStepContent(step);
     const L = T();
 
     runStepAction(step);
-    updateTriggerLabel();
+    updateFab();
     renderDock(muted ? L.readAlong : L.loading);
 
     const readMs = Math.max(7800, Math.min(18000, text.length * 54));
@@ -841,7 +992,7 @@
     stopAudioNow();
     duckRadio(false);
     if (dockEl) dockEl.classList.remove("open", "paused");
-    updateTriggerLabel();
+    updateFab();
   }
 
   function togglePause() {
@@ -895,107 +1046,6 @@
     playStep(Math.max(0, stepIdx - 1));
   }
 
-  function dismissNudge() {
-    if (nudgeEl) {
-      nudgeEl.remove();
-      nudgeEl = null;
-    }
-    try { sessionStorage.setItem("wt_tour_nudge_seen", "1"); } catch (_) {}
-  }
-
-  function maybeShowFirstVisitNudge() {
-    if (!triggerBtn || active) return;
-    try {
-      if (sessionStorage.getItem("wt_tour_nudge_seen") === "1") return;
-    } catch (_) {}
-
-    setTimeout(() => {
-      if (!triggerBtn || active || !document.body.contains(triggerBtn)) return;
-      const rect = triggerBtn.getBoundingClientRect();
-      if (rect.width === 0 || rect.height === 0) return;
-
-      nudgeEl = document.createElement("div");
-      nudgeEl.className = "wt-tour-nudge";
-      const top = Math.min(window.innerHeight - 70, rect.bottom + 8);
-      const left = Math.max(10, Math.min(window.innerWidth - 272, rect.left - 40));
-      nudgeEl.style.top = `${top}px`;
-      nudgeEl.style.left = `${left}px`;
-      nudgeEl.innerHTML = `<span>🎧</span><span>${T().nudge}</span><button type="button" class="wt-tour-nudge-x" aria-label="Close">✕</button>`;
-      nudgeEl.addEventListener("click", (e) => {
-        if (e.target.closest(".wt-tour-nudge-x")) {
-          dismissNudge();
-          return;
-        }
-        dismissNudge();
-        startTour(0);
-      });
-      document.body.appendChild(nudgeEl);
-      try { sessionStorage.setItem("wt_tour_nudge_seen", "1"); } catch (_) {}
-      setTimeout(() => dismissNudge(), 7500);
-    }, 1100);
-  }
-
-  function mountTriggerButton() {
-    if (triggerBtn && document.body.contains(triggerBtn)) return true;
-
-    const bar = document.querySelector(".wt-ci-bar");
-    triggerBtn = document.createElement("button");
-    triggerBtn.type = "button";
-    triggerBtn.className = "wt-tour-trigger";
-    triggerBtn.addEventListener("click", () => {
-      if (active) stopTour();
-      else startTour(0);
-    });
-    updateTriggerLabel();
-
-    if (bar) {
-      const inspectBtn = bar.querySelector('[data-act="inspect"]');
-      if (inspectBtn) {
-        bar.insertBefore(triggerBtn, inspectBtn);
-      } else {
-        bar.appendChild(triggerBtn);
-      }
-      maybeShowFirstVisitNudge();
-      return true;
-    }
-
-    // 3D WebGL lab or labs without .wt-ci-bar: mount a neat floating pill top-left
-    if (FILE === "monolithic_plant_3d.html") {
-      triggerBtn.classList.add("wt-tour-float");
-      document.body.appendChild(triggerBtn);
-      maybeShowFirstVisitNudge();
-      return true;
-    }
-    return false;
-  }
-
-  function waitAndMountTrigger() {
-    if (mountTriggerButton()) return;
-    let mounted = false;
-    const obs = new MutationObserver(() => {
-      if (!mounted && document.querySelector(".wt-ci-bar")) {
-        mounted = mountTriggerButton();
-        if (mounted) obs.disconnect();
-      }
-    });
-    obs.observe(document.body, { childList: true, subtree: true });
-    setTimeout(() => {
-      obs.disconnect();
-      if (!mounted && (!triggerBtn || !document.body.contains(triggerBtn))) {
-        triggerBtn = document.createElement("button");
-        triggerBtn.type = "button";
-        triggerBtn.className = "wt-tour-trigger wt-tour-float";
-        triggerBtn.addEventListener("click", () => {
-          if (active) stopTour();
-          else startTour(0);
-        });
-        updateTriggerLabel();
-        document.body.appendChild(triggerBtn);
-        maybeShowFirstVisitNudge();
-      }
-    }, 1400);
-  }
-
   async function boot() {
     injectStyles();
     try {
@@ -1008,10 +1058,10 @@
       return;
     }
 
-    waitAndMountTrigger();
+    mountFab();
 
     window.addEventListener("watertech:langchange", () => {
-      updateTriggerLabel();
+      updateFab();
       if (active) {
         if (finished) renderDock("");
         else playStep(stepIdx);
