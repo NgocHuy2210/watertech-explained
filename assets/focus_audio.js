@@ -660,6 +660,13 @@
       border-color: #10b981;
       box-shadow: inset 3px 0 0 #10b981;
     }
+    .wt-news-body {
+      margin-top: 4px;
+      font-size: 11px;
+      line-height: 1.42;
+      color: var(--muted, #8fb1cc);
+    }
+    html[data-wt-mode="light"] .wt-news-body { color: #334155; }
     .wt-news-meta {
       display: flex;
       justify-content: space-between;
@@ -977,6 +984,50 @@
     return cfg.fallback;
   }
 
+  function splitIntoSentences(text) {
+    const clean = String(text || "").replace(/\s+/g, " ").trim();
+    if (!clean) return [];
+    const parts = clean.match(/[^.!?。！？]+[.!?。！？]+|[^.!?。！？]+$/g) || [clean];
+    const chunks = [];
+    let buf = "";
+    for (const p of parts) {
+      const s = p.trim();
+      if (!s) continue;
+      if ((buf + " " + s).trim().length > 170 && buf) {
+        chunks.push(buf.trim());
+        buf = s;
+      } else {
+        buf = buf ? `${buf} ${s}` : s;
+      }
+    }
+    if (buf.trim()) chunks.push(buf.trim());
+    return chunks;
+  }
+
+  function buildBroadcastScript(cfg, item, withIntro) {
+    const src = item.source ? String(item.source).trim() : "";
+    const leadMap = {
+      vn: withIntro
+        ? `${cfg.intro} Tin đầu tiên${src ? `, theo ${src}` : ""}:`
+        : `Tin tiếp theo${src ? `, theo ${src}` : ""}:`,
+      us: withIntro
+        ? `${cfg.intro} First up${src ? `, from ${src}` : ""}:`
+        : `Next story${src ? `, from ${src}` : ""}:`,
+      es: withIntro
+        ? `${cfg.intro} Primera noticia${src ? `, de ${src}` : ""}:`
+        : `Siguiente noticia${src ? `, de ${src}` : ""}:`,
+      ja: withIntro
+        ? `${cfg.intro} 最初のニュースです。`
+        : `次のニュースです。`,
+      zh: withIntro
+        ? `${cfg.intro} 第一条新闻：`
+        : `下一条新闻：`,
+    };
+    const lead = leadMap[cfg.code] || leadMap.us;
+    const body = item.summary && item.summary.length > 20 ? item.summary : "";
+    return [lead, item.title + ".", body].filter(Boolean).join(" ");
+  }
+
   function speakNewsQueue(withIntro) {
     stopNewsSpeech();
     if (!isPlaying || getStation().type !== "news") return;
@@ -990,18 +1041,18 @@
     if (!newsVoiceEnabled || !("speechSynthesis" in window)) return;
 
     const item = items[newsIdx];
-    const spokenText = (withIntro ? `${cfg.intro} ` : "") + `${item.title}. ${item.source ? `(${item.source})` : ""}`;
-    try {
-      const u = new SpeechSynthesisUtterance(spokenText);
-      u.lang = cfg.speechLang;
-      u.rate = cfg.code === "vn" ? 1.02 : 1.0;
-      u.volume = Math.min(1, Math.max(0.25, volume * 2.2));
-      const voices = window.speechSynthesis.getVoices() || [];
-      const prefix = cfg.speechLang.slice(0, 2).toLowerCase();
-      const hit = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(prefix));
-      if (hit) u.voice = hit;
-      u.onend = () => {
-        if (token !== newsRunToken || !isPlaying || getStation().type !== "news") return;
+    const chunks = splitIntoSentences(buildBroadcastScript(cfg, item, withIntro));
+    if (!chunks.length) return;
+
+    const voices = window.speechSynthesis.getVoices() || [];
+    const prefix = cfg.speechLang.slice(0, 2).toLowerCase();
+    const hitVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(prefix));
+
+    let chunkPos = 0;
+    const speakNextChunk = () => {
+      if (token !== newsRunToken || !isPlaying || getStation().type !== "news") return;
+      if (chunkPos >= chunks.length) {
+        // Finished full article -> play brief news chime & advance to next story
         newsIdx = (newsIdx + 1) % items.length;
         newsSpeakTimer = setTimeout(() => {
           if (token !== newsRunToken || !isPlaying || getStation().type !== "news") return;
@@ -1010,19 +1061,29 @@
             playTone(880, ctx.currentTime + 0.12, 0.18, "sine", 0.05, 1200, false);
           }
           speakNewsQueue(false);
-        }, 1600);
-      };
-      u.onerror = () => {
-        if (token !== newsRunToken) return;
-        newsSpeakTimer = setTimeout(() => {
-          if (token === newsRunToken && isPlaying && getStation().type === "news") {
-            newsIdx = (newsIdx + 1) % items.length;
-            renderRadioPanel();
-          }
-        }, 6500);
-      };
-      window.speechSynthesis.speak(u);
-    } catch (_) {}
+        }, 1800);
+        return;
+      }
+      try {
+        const u = new SpeechSynthesisUtterance(chunks[chunkPos++]);
+        u.lang = cfg.speechLang;
+        u.rate = cfg.code === "vn" ? 1.0 : 0.98;
+        u.volume = Math.min(1, Math.max(0.3, volume * 2.2));
+        if (hitVoice) u.voice = hitVoice;
+        u.onend = () => speakNextChunk();
+        u.onerror = () => {
+          if (token !== newsRunToken) return;
+          newsSpeakTimer = setTimeout(() => {
+            if (token === newsRunToken && isPlaying && getStation().type === "news") {
+              newsIdx = (newsIdx + 1) % items.length;
+              renderRadioPanel();
+            }
+          }, 6000);
+        };
+        window.speechSynthesis.speak(u);
+      } catch (_) {}
+    };
+    speakNextChunk();
   }
 
   function startSequencer() {
@@ -1226,16 +1287,20 @@
     let newsListHtml = `<div style="font-size:11px;color:var(--muted);padding:4px 2px;">${L.loadingNews}</div>`;
     if (newsItems && newsItems.length) {
       newsListHtml = newsItems
-        .map(
-          (it, idx) => `
-          <div class="wt-news-item ${newsActive && idx === newsIdx ? "now" : ""}" data-news-idx="${idx}">
-            <div>${newsActive && idx === newsIdx ? "🎙️ " : ""}${String(it.title || "").replace(/</g, "&lt;")}</div>
+        .map((it, idx) => {
+          const isCur = newsActive && idx === newsIdx;
+          const sumTxt = it.summary ? String(it.summary).replace(/</g, "&lt;") : "";
+          const preview = sumTxt ? (isCur ? sumTxt.slice(0, 240) + (sumTxt.length > 240 ? "…" : "") : sumTxt.slice(0, 110) + (sumTxt.length > 110 ? "…" : "")) : "";
+          return `
+          <div class="wt-news-item ${isCur ? "now" : ""}" data-news-idx="${idx}">
+            <div style="font-weight:700;">${isCur ? "🎙️ " : ""}${String(it.title || "").replace(/</g, "&lt;")}</div>
+            ${preview ? `<div class="wt-news-body">${preview}</div>` : ""}
             <div class="wt-news-meta">
               <span>${String(it.source || "Env News").replace(/</g, "&lt;")}</span>
               ${it.link ? `<a href="${it.link}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${L.readMore}</a>` : ""}
             </div>
-          </div>`
-        )
+          </div>`;
+        })
         .join("");
     }
 
@@ -1308,10 +1373,19 @@
     });
   }
 
+  function positionRadioPanel(panel) {
+    if (!panel) return;
+    const tb = document.querySelector(".topbar, #wt-sim-topbar");
+    const topPx = tb ? Math.max(60, Math.round(tb.getBoundingClientRect().bottom + 6)) : 62;
+    panel.style.top = `${topPx}px`;
+    panel.style.maxHeight = `calc(100dvh - ${topPx + 14}px)`;
+  }
+
   function toggleDial(force) {
     const panel = document.getElementById("wt-radio-panel");
     if (!panel) return;
     dialOpen = typeof force === "boolean" ? force : !dialOpen;
+    if (dialOpen) positionRadioPanel(panel);
     panel.classList.toggle("open", dialOpen);
     if (dialOpen) {
       renderRadioPanel();
