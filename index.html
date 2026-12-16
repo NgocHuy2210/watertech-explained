@@ -6,6 +6,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WaterTech Explained — Interactive Wastewater &amp; Water Reuse Engineering Labs</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="WaterTech" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
@@ -914,6 +920,7 @@
       <div id="audio-switcher-mount"></div>
       <div id="lang-switcher-mount"></div>
       <a class="nav-btn" href="https://www.youtube.com/@WaterTechExplained" target="_blank" rel="noopener">YouTube ↗</a>
+      <button class="nav-btn" id="topbar-install-btn" type="button" style="display:none;">📲 Install App</button>
       <button class="nav-btn nav-btn-vip" id="topbar-vip-btn" type="button">⚡ VIP / Pro</button>
       <button class="nav-btn nav-btn-ai" id="topbar-ai-btn" type="button">Ask AI Tutor</button>
     </div>
@@ -1839,6 +1846,62 @@
       applyFilters();
       if (initLab && /^[a-z0-9_]+\.html$/i.test(initLab)) {
         openLabOverlay(`simulations/${initLab}`, false);
+      }
+    })();
+  </script>
+
+  <!-- PWA Installable App (Android/iOS Home Screen, Network-First, auto-disabled on ?capture=1) -->
+  <style>
+    #topbar-install-btn {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      font-weight: 700;
+    }
+    html[data-wt-mode="light"] #topbar-install-btn {
+      border-color: rgba(5, 150, 105, 0.45);
+      background: rgba(16, 185, 129, 0.12);
+      color: #065f46;
+    }
+  </style>
+  <script>
+    (function () {
+      if (location.search.includes("capture=1") || !location.protocol.startsWith("http")) return;
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("sw.js").catch(function () {});
+        });
+      }
+      var deferredPrompt = null;
+      var btn = document.getElementById("topbar-install-btn");
+      var LABELS = { vi: "📲 Cài App", en: "📲 Install App", es: "📲 Instalar App", ja: "📲 アプリ追加", zh: "📲 安装应用" };
+      function syncInstallLabel() {
+        if (!btn) return;
+        var l = (window.WaterTechI18n && window.WaterTechI18n.getLang && window.WaterTechI18n.getLang()) || localStorage.getItem("watertech_lang") || "en";
+        btn.textContent = LABELS[l] || LABELS.en;
+      }
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (btn) {
+          syncInstallLabel();
+          btn.style.display = "inline-flex";
+        }
+      });
+      window.addEventListener("appinstalled", function () {
+        deferredPrompt = null;
+        if (btn) btn.style.display = "none";
+      });
+      window.addEventListener("watertech:langchange", syncInstallLabel);
+      if (btn) {
+        btn.addEventListener("click", function () {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.finally(function () {
+            deferredPrompt = null;
+            btn.style.display = "none";
+          });
+        });
       }
     })();
   </script>
