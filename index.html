@@ -73,7 +73,7 @@
       font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
       min-height: 100vh;
     }
-    html[data-theme-mode="light"] body {
+    html[data-wt-mode="light"] body {
       background-image:
         linear-gradient(rgba(15, 23, 42, 0.045) 1px, transparent 1px),
         linear-gradient(90deg, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
@@ -92,19 +92,20 @@
       padding: 5px 12px;
       margin-bottom: 12px;
       border-radius: 7px;
-      background: rgba(8, 22, 38, 0.85);
-      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: var(--card, #0a1829);
+      border: 1px solid var(--border-hi, rgba(56, 189, 248, 0.35));
       font-family: "JetBrains Mono", ui-monospace, monospace;
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.04em;
-      color: #7dd3fc;
+      color: var(--primary, #38bdf8);
       font-variant-numeric: tabular-nums;
     }
-    html[data-theme-mode="light"] .scada-strip {
-      background: rgba(255, 255, 255, 0.9);
-      border-color: rgba(2, 132, 199, 0.3);
+    html[data-wt-mode="light"] .scada-strip {
+      background: #ffffff;
+      border-color: #7dd3fc;
       color: #0369a1;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
     }
     .scada-led {
       width: 7px;
@@ -126,14 +127,14 @@
       margin: 14px 0 18px;
       padding: 12px 14px;
       border-radius: 12px;
-      background: linear-gradient(135deg, rgba(10, 26, 44, 0.95) 0%, rgba(7, 19, 34, 0.96) 100%);
-      border: 1px solid rgba(56, 189, 248, 0.42);
-      box-shadow: 0 10px 30px rgba(2, 132, 199, 0.14);
+      background: var(--card, #0a1829);
+      border: 1px solid var(--border-hi, rgba(56, 189, 248, 0.42));
+      box-shadow: 0 10px 28px rgba(2, 132, 199, 0.12);
     }
-    html[data-theme-mode="light"] .ai-cmd-dock {
-      background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
-      border-color: rgba(2, 132, 199, 0.38);
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    html[data-wt-mode="light"] .ai-cmd-dock {
+      background: #ffffff;
+      border-color: #7dd3fc;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
     }
     .ai-cmd-top {
       display: flex;
@@ -145,6 +146,7 @@
       font-weight: 700;
       color: var(--primary);
     }
+    html[data-wt-mode="light"] .ai-cmd-top { color: #0369a1; }
     .ai-cmd-status {
       display: inline-flex;
       align-items: center;
@@ -186,8 +188,8 @@
       width: 40px;
       height: 40px;
       border-radius: 9px;
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid var(--ai-btn-border, rgba(56, 189, 248, 0.4));
+      background: var(--ai-btn-bg, rgba(56, 189, 248, 0.12));
       color: var(--primary);
       font-size: 16px;
       cursor: pointer;
@@ -196,7 +198,7 @@
       justify-content: center;
       transition: background 0.14s ease, transform 0.12s ease;
     }
-    .ai-cmd-mic:hover { background: rgba(56, 189, 248, 0.24); transform: translateY(-1px); }
+    .ai-cmd-mic:hover { filter: brightness(1.08); transform: translateY(-1px); }
     .ai-cmd-go {
       flex-shrink: 0;
       padding: 10px 16px;
@@ -211,6 +213,10 @@
       white-space: nowrap;
       transition: filter 0.14s ease, transform 0.12s ease;
     }
+    html[data-wt-mode="light"] .ai-cmd-go {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #ffffff;
+    }
     .ai-cmd-go:hover { filter: brightness(1.08); transform: translateY(-1px); }
     .ai-cmd-chips {
       display: flex;
@@ -219,7 +225,7 @@
       margin-top: 9px;
     }
     .ai-cmd-chip {
-      background: rgba(15, 33, 54, 0.8);
+      background: var(--card2, #081322);
       border: 1px solid var(--border);
       color: var(--fg);
       border-radius: 7px;
@@ -230,13 +236,14 @@
       cursor: pointer;
       transition: border-color 0.13s ease, background 0.13s ease;
     }
-    html[data-theme-mode="light"] .ai-cmd-chip {
-      background: rgba(241, 245, 249, 0.95);
+    html[data-wt-mode="light"] .ai-cmd-chip {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
       color: #0f172a;
     }
     .ai-cmd-chip:hover {
       border-color: var(--primary);
-      background: rgba(56, 189, 248, 0.14);
+      background: var(--ai-btn-bg, rgba(56, 189, 248, 0.14));
     }
 
     /* ── Flagship 2D/3D Process Builder Workbench Spotlight ── */
@@ -248,14 +255,15 @@
       padding: 16px 18px;
       margin-bottom: 18px;
       border-radius: 12px;
-      background: linear-gradient(135deg, rgba(11, 29, 49, 0.96) 0%, rgba(7, 19, 34, 0.96) 100%);
-      border: 1px solid rgba(56, 189, 248, 0.36);
+      background: var(--path-bg, var(--card, #0a1829));
+      border: 1px solid var(--border-hi, rgba(56, 189, 248, 0.36));
       position: relative;
       overflow: hidden;
     }
-    html[data-theme-mode="light"] .wb-spotlight {
-      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
-      border-color: rgba(2, 132, 199, 0.34);
+    html[data-wt-mode="light"] .wb-spotlight {
+      background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+      border-color: #7dd3fc;
+      box-shadow: 0 6px 22px rgba(15, 23, 42, 0.07);
     }
     .wb-spot-eyebrow {
       font-family: "JetBrains Mono", ui-monospace, monospace;
@@ -266,7 +274,7 @@
       text-transform: uppercase;
       margin-bottom: 5px;
     }
-    html[data-theme-mode="light"] .wb-spot-eyebrow { color: #047857; }
+    html[data-wt-mode="light"] .wb-spot-eyebrow { color: #047857; }
     .wb-spot-title {
       font-size: clamp(16px, 2vw, 20px);
       font-weight: 800;
@@ -299,6 +307,10 @@
       text-decoration: none;
       transition: filter 0.14s ease, transform 0.12s ease;
     }
+    html[data-wt-mode="light"] .wb-spot-primary {
+      background: linear-gradient(135deg, #059669, #047857);
+      color: #ffffff;
+    }
     .wb-spot-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
     .wb-preset-btn {
       display: inline-flex;
@@ -307,7 +319,7 @@
       padding: 7px 10px;
       border-radius: 8px;
       border: 1px solid var(--border-hi, #2b547c);
-      background: rgba(15, 33, 54, 0.72);
+      background: var(--card2, #081322);
       color: var(--fg);
       font-size: 11.5px;
       font-weight: 700;
@@ -315,24 +327,31 @@
       font-family: "JetBrains Mono", "Inter", sans-serif;
       transition: border-color 0.14s ease, background 0.14s ease;
     }
-    html[data-theme-mode="light"] .wb-preset-btn {
-      background: #ffffff;
+    html[data-wt-mode="light"] .wb-preset-btn {
+      background: #f1f5f9;
+      border-color: #94a3b8;
       color: #0f172a;
     }
     .wb-preset-btn:hover {
       border-color: var(--primary);
-      background: rgba(56, 189, 248, 0.14);
+      background: var(--ai-btn-bg, rgba(56, 189, 248, 0.14));
     }
     .wb-spot-svg {
-      background: rgba(4, 12, 22, 0.82);
-      border: 1px solid rgba(56, 189, 248, 0.25);
+      background: var(--card2, #050f1d);
+      border: 1px solid var(--border, rgba(56, 189, 248, 0.25));
       border-radius: 9px;
       padding: 10px 10px 6px;
     }
-    html[data-theme-mode="light"] .wb-spot-svg {
+    html[data-wt-mode="light"] .wb-spot-svg {
       background: #f8fafc;
-      border-color: rgba(2, 132, 199, 0.28);
+      border-color: #93c5fd;
     }
+    html[data-wt-mode="light"] .wb-spot-svg .svg-tk-id { fill: #0f172a; }
+    html[data-wt-mode="light"] .wb-spot-svg .svg-tk-sub { fill: #0369a1; }
+    html[data-wt-mode="light"] .wb-spot-svg .svg-hgl-txt { fill: #047857; }
+    html[data-wt-mode="light"] .wb-spot-svg .svg-hgl-line { stroke: #059669; }
+    html[data-wt-mode="light"] .wb-spot-svg .svg-foot-txt { fill: #475569; }
+    html[data-wt-mode="light"] .wb-spot-svg .svg-tank-box { stroke: #0284c7; }
     .wb-spot-svg svg { width: 100%; height: auto; display: block; }
     .wb-flow-dash {
       stroke-dasharray: 6 5;
@@ -353,8 +372,8 @@
       font-size: 10.5px;
       font-variant-numeric: tabular-nums;
     }
-    html[data-theme-mode="light"] .dwg-bar {
-      border-bottom-color: rgba(15, 23, 42, 0.15);
+    html[data-wt-mode="light"] .dwg-bar {
+      border-bottom-color: rgba(15, 23, 42, 0.16);
     }
     .dwg-code {
       font-weight: 700;
@@ -973,11 +992,11 @@
             <!-- Technical Blueprint Grid Lines -->
             <path d="M0 32 H360 M0 64 H360 M0 96 H360 M72 0 V128 M144 0 V128 M216 0 V128 M288 0 V128" stroke="#38bdf8" stroke-opacity="0.09" stroke-width="1" />
             <!-- HGL Hydraulic Grade Line -->
-            <polyline points="18,22 86,28 158,34 232,42 308,48 348,51" fill="none" stroke="#34d399" stroke-width="1.6" stroke-dasharray="4 3" />
-            <text x="16" y="15" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">HGL +4.00 m</text>
-            <text x="286" y="42" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">+1.20 m OUT</text>
+            <polyline class="svg-hgl-line" points="18,22 86,28 158,34 232,42 308,48 348,51" fill="none" stroke="#34d399" stroke-width="1.6" stroke-dasharray="4 3" />
+            <text class="svg-hgl-txt" x="16" y="15" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">HGL +4.00 m</text>
+            <text class="svg-hgl-txt" x="286" y="42" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">+1.20 m OUT</text>
             <!-- 5 Monolithic Concrete Basins -->
-            <g stroke="#38bdf8" stroke-width="1.2" fill="url(#wbWater)">
+            <g class="svg-tank-box" stroke="#38bdf8" stroke-width="1.2" fill="url(#wbWater)">
               <rect x="14" y="44" width="54" height="54" rx="3" />
               <rect x="82" y="48" width="56" height="50" rx="3" />
               <rect x="152" y="50" width="66" height="48" rx="3" />
@@ -985,23 +1004,23 @@
               <rect x="300" y="58" width="46" height="40" rx="3" />
             </g>
             <!-- Animated Flow Arrows -->
-            <path class="wb-flow-dash" d="M68 70 H82 M138 72 H152 M218 74 H232 M286 76 H300" fill="none" stroke="#38bdf8" stroke-width="2" />
+            <path class="wb-flow-dash" d="M68 70 H82 M138 72 H152 M218 74 H232 M286 76 H300" fill="none" stroke="#0284c7" stroke-width="2" />
             <!-- Tank Labels -->
             <g fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" text-anchor="middle">
-              <text x="41" y="68">TK-02</text>
-              <text x="41" y="80" fill="#7dd3fc" font-size="7.5">EQ 6.5h</text>
-              <text x="110" y="70">TK-05</text>
-              <text x="110" y="82" fill="#a5b4fc" font-size="7.5">ANOX</text>
-              <text x="185" y="71">TK-06</text>
-              <text x="185" y="83" fill="#34d399" font-size="7.5">MBBR/MBR</text>
-              <text x="259" y="74">TK-07</text>
-              <text x="259" y="86" fill="#5eead4" font-size="7.5">CLAR</text>
-              <text x="323" y="76">TK-09</text>
-              <text x="323" y="88" fill="#d8b4fe" font-size="7.5">CL₂/UV</text>
+              <text class="svg-tk-id" x="41" y="68">TK-02</text>
+              <text class="svg-tk-sub" x="41" y="80" fill="#7dd3fc" font-size="7.5">EQ 6.5h</text>
+              <text class="svg-tk-id" x="110" y="70">TK-05</text>
+              <text class="svg-tk-sub" x="110" y="82" fill="#a5b4fc" font-size="7.5">ANOX</text>
+              <text class="svg-tk-id" x="185" y="71">TK-06</text>
+              <text class="svg-tk-sub" x="185" y="83" fill="#34d399" font-size="7.5">MBBR/MBR</text>
+              <text class="svg-tk-id" x="259" y="74">TK-07</text>
+              <text class="svg-tk-sub" x="259" y="86" fill="#5eead4" font-size="7.5">CLAR</text>
+              <text class="svg-tk-id" x="323" y="76">TK-09</text>
+              <text class="svg-tk-sub" x="323" y="88" fill="#d8b4fe" font-size="7.5">CL₂/UV</text>
             </g>
             <!-- Dimension Callout Footer -->
             <line x1="14" y1="112" x2="346" y2="112" stroke="#64748b" stroke-width="0.9" />
-            <text x="180" y="122" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8" text-anchor="middle">MONOLITHIC RC BASIN TRAIN · AUTO-SIZED HGL &amp; N+1 BLOWERS</text>
+            <text class="svg-foot-txt" x="180" y="122" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8" text-anchor="middle">MONOLITHIC RC BASIN TRAIN · AUTO-SIZED HGL &amp; N+1 BLOWERS</text>
           </svg>
         </div>
       </div>

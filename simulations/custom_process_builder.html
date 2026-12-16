@@ -605,6 +605,11 @@
   .audit-tag.pass { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
   .audit-tag.warn { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
   .audit-tag.fail { background: rgba(239, 68, 68, 0.16); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); }
+  html[data-wt-mode="light"] .proj-btn.save { background: #0284c7; border-color: #0369a1; color: #ffffff; }
+  html[data-wt-mode="light"] .demand-res { color: #0369a1; background: #e0f2fe; border-color: #7dd3fc; }
+  html[data-wt-mode="light"] .audit-score.good, html[data-wt-mode="light"] .audit-tag.pass { color: #047857; }
+  html[data-wt-mode="light"] .audit-score.warn, html[data-wt-mode="light"] .audit-tag.warn { color: #b45309; }
+  html[data-wt-mode="light"] .audit-score.bad, html[data-wt-mode="light"] .audit-tag.fail { color: #b91c1c; }
   @media (max-width: 920px) { .audit-cols { grid-template-columns: 1fr; } }
 
   /* ── Mobile Progressive Disclosure (hidden on desktop > 920px) ── */
@@ -2547,7 +2552,7 @@
   function getThemeContext() {
     const cs = getComputedStyle(document.documentElement);
     const bg = (cs.getPropertyValue("--bg") || "").trim() || "#050d17";
-    const mode = document.documentElement.getAttribute("data-theme-mode") || "";
+    const mode = document.documentElement.getAttribute("data-wt-mode") || "";
     const isLight = mode === "light" || /^#(f|e|d)/i.test(bg);
     return { bg, isLight };
   }
