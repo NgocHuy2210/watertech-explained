@@ -74,6 +74,63 @@
       background: #10b981;
       box-shadow: 0 0 8px #10b981;
       flex-shrink: 0;
+      animation: wtDotPulse 2.1s infinite ease-in-out;
+    }
+    @keyframes wtDotPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+    .wt-assist-modes {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 5px;
+      padding: 7px 12px;
+      background: var(--bg-elev, #081526);
+      border-bottom: 1px solid var(--border, #1a3550);
+      scrollbar-width: none;
+    }
+    .wt-assist-modes::-webkit-scrollbar { display: none; }
+    .wt-am-btn {
+      flex-shrink: 0;
+      padding: 4px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border, #1a3550);
+      background: var(--card, #0a1829);
+      color: var(--fg, #e2effa);
+      font-size: 11px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.13s ease, background 0.13s ease;
+    }
+    .wt-am-btn:hover {
+      border-color: var(--primary, #38bdf8);
+      background: var(--ai-btn-bg, rgba(56, 189, 248, 0.14));
+    }
+    .wt-followups {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(56, 189, 248, 0.22);
+    }
+    .wt-fu-btn {
+      padding: 4px 9px;
+      border-radius: 7px;
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      background: rgba(56, 189, 248, 0.09);
+      color: var(--ai-btn-fg, #7dd3fc);
+      font-size: 11px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.13s ease, border-color 0.13s ease;
+    }
+    .wt-fu-btn:hover {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--primary, #38bdf8);
     }
     #wt-chat-drawer {
       position: fixed;
@@ -1405,8 +1462,9 @@
     const fab = document.createElement("button");
     fab.id = "wt-chat-fab";
     fab.type = "button";
-    fab.setAttribute("aria-label", "Open WaterTech AI Engineering Tutor");
-    fab.innerHTML = `<span class="wt-dot"></span><span>Ask WaterTech AI</span>`;
+    fab.setAttribute("aria-label", "Open WaterTech AI Engineering Assistant (Ctrl+K)");
+    fab.title = "WaterTech AI Assistant (Ctrl+K)";
+    fab.innerHTML = `<span class="wt-dot"></span><span>AI Assistant</span>`;
 
     const drawer = document.createElement("aside");
     drawer.id = "wt-chat-drawer";
@@ -1428,6 +1486,7 @@
         </div>
       </div>
       <div class="wt-ctx-bar" id="wt-ctx-bar"></div>
+      <div class="wt-assist-modes" id="wt-assist-modes"></div>
       <div class="wt-builder-guard" id="wt-builder-guard"></div>
       <div class="wt-hist-panel" id="wt-hist-panel"></div>
       <div class="wt-messages" id="wt-messages"></div>
@@ -1459,6 +1518,7 @@
 
     const msgBox = drawer.querySelector("#wt-messages");
     const ctxBar = drawer.querySelector("#wt-ctx-bar");
+    const assistModesBar = drawer.querySelector("#wt-assist-modes");
     const builderGuard = drawer.querySelector("#wt-builder-guard");
     const voiceBar = drawer.querySelector("#wt-voice-bar");
     const startersBox = drawer.querySelector("#wt-starters");
@@ -1915,7 +1975,7 @@
         qs =
           lang === "vi"
             ? [
-                "Thiết kế HTXLNT dệt nhuộm 800 m³/ngày, pH 10.5, độ màu cao đạt QCVN 40 Cột A",
+                "Thiết kế HTXLNT dệt nhuộm 800 m³/ngày, pH 10.5, độ màu cao đạt QCVN 40:2025 Cột A",
                 "Thiết kế trạm XLNT chế biến thủy sản 600 m³/ngày nhiều dầu mỡ & COD 2800",
                 "Kiểm tra & tự cân chỉnh các cảnh báo trên sơ đồ trạm hiện tại",
               ]
@@ -2951,6 +3011,7 @@
             card.querySelector(".wt-spec-apply-btn").addEventListener("click", () => applyBuilderSpecToPage(sp));
             thinking.appendChild(card);
           }
+          attachFollowupChips(thinking, q, ans, uiLang, onBuilder);
           attachRebuttalControl(thinking, q, ans, activePage, activeLabTitle, uiLang);
           history.push({ role: "user", text: q }, { role: "assistant", text: ans });
           saveActiveVipSession(true, data.builder_spec || null);
@@ -2974,6 +3035,7 @@
             const localAns = parts.join("\n\n");
             thinking.innerHTML = renderRichText(localAns);
             wireLabLinks(thinking);
+            attachFollowupChips(thinking, q, localAns, uiLang, onBuilder);
             attachRebuttalControl(thinking, q, localAns, activePage, activeLabTitle, uiLang);
           }
         }
@@ -2985,6 +3047,131 @@
         sendBtn.disabled = false;
         syncVoiceButtons();
         msgBox.scrollTop = msgBox.scrollHeight;
+      }
+    });
+
+    const ASSIST_MODE_I18N = {
+      en: [
+        { lbl: "🔧 Troubleshoot", prefill: "[Field Issue] Plant flow: ___ m³/d | Symptom (bulking / high NH4 / foam): " },
+        { lbl: "📐 Quick Sizing", prefill: "[Quick Sizing] Flow: ___ m³/d | Influent COD/BOD/NH4: ___ | Target: Class A" },
+        { lbl: "📋 Permit Limits", ask: "Summarize key US EPA / EU / Title 22 effluent & water reuse limits (COD, BOD5, TSS, NH4-N, Turbidity)." },
+        { lbl: "⚖️ MBBR vs MBR", ask: "Compare MBBR vs. MBR vs. SBR for a 300–500 m³/d plant (footprint, kWh/m³, CAPEX/OPEX, and main design traps)." },
+      ],
+      vi: [
+        { lbl: "🔧 Chẩn đoán sự cố", prefill: "[Sự cố vận hành] Q = ___ m³/d | Hiện tượng (bùn nổi / SVI / NH4 vượt / bọt): " },
+        { lbl: "📐 Tính nhanh bể", prefill: "[Tính nhanh] Lưu lượng Q = ___ m³/d | COD/BOD/NH4 = ___ | Chuẩn QCVN 14:2025 Cột A" },
+        { lbl: "📋 Tra QCVN 2025", ask: "Tóm tắt nhanh ngưỡng xả thải mới nhất QCVN 14:2025/BTNMT và QCVN 40:2025/BTNMT (Cột A/B, phân tầng F≤2000 và F>2000, bỏ hệ số Kq/Kf)." },
+        { lbl: "⚖️ MBBR vs MBR", ask: "So sánh thực chiến MBBR, MBR và SBR cho trạm 300–500 m³/ngày (diện tích, kWh/m³, OPEX/m³ và bẫy thẩm tra)." },
+      ],
+      es: [
+        { lbl: "🔧 Diagnóstico", prefill: "[Falla] Caudal: ___ m³/d | Síntoma (bulking / NH4 alto / espuma): " },
+        { lbl: "📐 Dimensionar", prefill: "[Cálculo rápido] Q = ___ m³/d | COD/BOD/NH4 = ___ | Norma Clase A" },
+        { lbl: "📋 Límites", ask: "Resume los límites clave de descarga Clase A y reúso industrial (COD, BOD5, TSS, NH4-N, turbidez)." },
+        { lbl: "⚖️ MBBR vs MBR", ask: "Compara MBBR, MBR y SBR para una PTAR de 300–500 m³/d en área, energía y OPEX." },
+      ],
+      ja: [
+        { lbl: "🔧 トラブル診断", prefill: "[運転異常] 水量 ___ m³/日 | 症状 (バルキング/NH4超過/発泡): " },
+        { lbl: "📐 概略計算", prefill: "[概略設計] Q = ___ m³/日 | COD/BOD/NH4 = ___ | 高度処理基準" },
+        { lbl: "📋 基準確認", ask: "高度処理および再生水利用におけるCOD・BOD・SS・NH4-Nの主要基準を要約してください。" },
+        { lbl: "⚖️ MBBR vs MBR", ask: "300〜500 m³/日規模でMBBR・MBR・SBRの設置面積・電力・運転費を比較してください。" },
+      ],
+      zh: [
+        { lbl: "🔧 故障诊断", prefill: "[运行故障] 水量 ___ m³/d | 现象（污泥膨胀/氨氮超标/泡沫）：" },
+        { lbl: "📐 快速估算", prefill: "[池容估算] Q = ___ m³/d | 进水 COD/BOD/NH4 = ___ | A 级排放" },
+        { lbl: "📋 排放限值", ask: "总结工业与市政 A 级排放及回用水的关键指标限值（COD、BOD5、TSS、氨氮、浊度）。" },
+        { lbl: "⚖️ MBBR 对比 MBR", ask: "对比 300–500 m³/d 规模下 MBBR、MBR 与 SBR 的占地、电耗、单位 OPEX 及设计陷阱。" },
+      ],
+    };
+
+    const FOLLOWUP_I18N = {
+      en: [
+        { lbl: "🧮 Worked numeric example", q: "Show a quick worked numerical calculation with concrete numbers for the answer above." },
+        { lbl: "⚠️ Top 3 field traps", q: "What are the top 3 real-world commissioning or peer-review traps engineers miss on this topic?" },
+        { lbl: "🏗️ Open 2D/3D Builder", openBuilder: true },
+      ],
+      vi: [
+        { lbl: "🧮 Tính ví dụ bằng số", q: "Cho tôi 1 ví dụ tính nhanh bằng số liệu thực tế minh họa cho phần trả lời trên." },
+        { lbl: "⚠️ 3 bẫy thiết kế hay sai", q: "Nêu 3 lỗi thực tế dễ bị tuýt còi khi thẩm tra hoặc vận hành liên quan tới vấn đề trên." },
+        { lbl: "🏗️ Mở Bộ thiết kế 2D/3D", openBuilder: true },
+      ],
+      es: [
+        { lbl: "🧮 Ejemplo numérico", q: "Muestra un cálculo numérico paso a paso para el punto anterior." },
+        { lbl: "⚠️ 3 errores típicos", q: "¿Cuáles son los 3 errores más frecuentes de diseño u operación en este tema?" },
+        { lbl: "🏗️ Abrir Constructor 2D/3D", openBuilder: true },
+      ],
+      ja: [
+        { lbl: "🧮 数値計算例", q: "上記の回答について具体的な数値を使った簡易計算例を示してください。" },
+        { lbl: "⚠️ 設計の落とし穴3選", q: "このテーマで実務照査や試運転時によく見落とされる3つの注意点は？" },
+        { lbl: "🏗️ 2D/3D設計ツールを開く", openBuilder: true },
+      ],
+      zh: [
+        { lbl: "🧮 举个算例", q: "请用具体工程数据给出上述内容的快速数值计算示例。" },
+        { lbl: "⚠️ 3 大常见设计坑", q: "针对上述问题，工程审查或调试中最容易踩的 3 个坑是什么？" },
+        { lbl: "🏗️ 打开 2D/3D 工艺生成器", openBuilder: true },
+      ],
+    };
+
+    function renderAssistModes() {
+      if (!assistModesBar) return;
+      const lang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : (localStorage.getItem("wt_lang") || "en");
+      const items = ASSIST_MODE_I18N[lang] || ASSIST_MODE_I18N.en;
+      assistModesBar.innerHTML = "";
+      items.forEach((m) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "wt-am-btn";
+        b.textContent = m.lbl;
+        b.addEventListener("click", () => {
+          if (m.ask) {
+            input.value = m.ask;
+            form.dispatchEvent(new Event("submit", { cancelable: true }));
+          } else if (m.prefill) {
+            input.value = m.prefill;
+            input.focus();
+            try { input.setSelectionRange(input.value.length, input.value.length); } catch (_) {}
+          }
+        });
+        assistModesBar.appendChild(b);
+      });
+    }
+
+    function attachFollowupChips(msgEl, question, answer, lang, onBuilder) {
+      if (!msgEl || msgEl.querySelector(".wt-followups")) return;
+      const items = (FOLLOWUP_I18N[lang] || FOLLOWUP_I18N.en).filter((it) => !(it.openBuilder && onBuilder));
+      if (!items.length) return;
+      const wrap = document.createElement("div");
+      wrap.className = "wt-followups";
+      items.forEach((it) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "wt-fu-btn";
+        b.textContent = it.lbl;
+        b.addEventListener("click", () => {
+          if (it.openBuilder) {
+            if (typeof window.WaterTechOpenLab === "function") {
+              window.WaterTechOpenLab("simulations/custom_process_builder.html");
+            } else {
+              window.location.href = `${LAB_PREFIX}simulations/custom_process_builder.html`;
+            }
+            return;
+          }
+          input.value = it.q;
+          form.dispatchEvent(new Event("submit", { cancelable: true }));
+        });
+        wrap.appendChild(b);
+      });
+      msgEl.appendChild(wrap);
+    }
+
+    renderAssistModes();
+    window.addEventListener("watertech:langchange", renderAssistModes);
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        toggleDrawer(true);
+        setTimeout(() => input.focus(), 120);
+      } else if (e.key === "Escape" && isOpen) {
+        toggleDrawer(false);
       }
     });
 

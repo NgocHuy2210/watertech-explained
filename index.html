@@ -6,6 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WaterTech Explained — Interactive Wastewater &amp; Water Reuse Engineering Labs</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="canonical" href="https://watertechexplained.tech/" />
   <meta name="theme-color" content="#050d17" />
   <meta name="description" content="20 interactive 60fps wastewater treatment, hydraulics, membrane reuse, and operator exam math simulations built by practicing environmental engineers." />
@@ -59,10 +62,318 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      background: radial-gradient(circle at top right, #0c2744 0%, var(--bg) 52%);
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.038) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.038) 1px, transparent 1px),
+        radial-gradient(circle at top right, #0c2744 0%, var(--bg) 52%);
+      background-size: 26px 26px, 26px 26px, 100% 100%;
+      background-attachment: fixed, fixed, scroll;
       color: var(--fg);
       font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
       min-height: 100vh;
+    }
+    html[data-theme-mode="light"] body {
+      background-image:
+        linear-gradient(rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+        var(--bg-grad, linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%));
+    }
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    /* ── SCADA Telemetry Bar ── */
+    .scada-strip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      padding: 5px 12px;
+      margin-bottom: 12px;
+      border-radius: 7px;
+      background: rgba(8, 22, 38, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #7dd3fc;
+      font-variant-numeric: tabular-nums;
+    }
+    html[data-theme-mode="light"] .scada-strip {
+      background: rgba(255, 255, 255, 0.9);
+      border-color: rgba(2, 132, 199, 0.3);
+      color: #0369a1;
+    }
+    .scada-led {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+      display: inline-block;
+      animation: scadaPulse 2.2s infinite ease-in-out;
+    }
+    @keyframes scadaPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    .scada-sep { opacity: 0.35; }
+
+    /* ── Inline Always-Ready Engineering AI Assistant Command Bar ── */
+    .ai-cmd-dock {
+      margin: 14px 0 18px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(10, 26, 44, 0.95) 0%, rgba(7, 19, 34, 0.96) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      box-shadow: 0 10px 30px rgba(2, 132, 199, 0.14);
+    }
+    html[data-theme-mode="light"] .ai-cmd-dock {
+      background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+      border-color: rgba(2, 132, 199, 0.38);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    .ai-cmd-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .ai-cmd-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .ai-cmd-kbd {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 10.5px;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 6px;
+    }
+    .ai-cmd-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ai-cmd-input {
+      flex: 1;
+      min-width: 0;
+      background: var(--input-bg, #050f1d);
+      border: 1px solid var(--border-hi, #24476b);
+      border-radius: 9px;
+      color: var(--fg);
+      padding: 10px 13px;
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .ai-cmd-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+    }
+    .ai-cmd-input::placeholder { color: var(--dim); }
+    .ai-cmd-mic {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--primary);
+      font-size: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.14s ease, transform 0.12s ease;
+    }
+    .ai-cmd-mic:hover { background: rgba(56, 189, 248, 0.24); transform: translateY(-1px); }
+    .ai-cmd-go {
+      flex-shrink: 0;
+      padding: 10px 16px;
+      border-radius: 9px;
+      border: none;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #03111d;
+      font-weight: 800;
+      font-size: 13px;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: filter 0.14s ease, transform 0.12s ease;
+    }
+    .ai-cmd-go:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .ai-cmd-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+    }
+    .ai-cmd-chip {
+      background: rgba(15, 33, 54, 0.8);
+      border: 1px solid var(--border);
+      color: var(--fg);
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.13s ease, background 0.13s ease;
+    }
+    html[data-theme-mode="light"] .ai-cmd-chip {
+      background: rgba(241, 245, 249, 0.95);
+      color: #0f172a;
+    }
+    .ai-cmd-chip:hover {
+      border-color: var(--primary);
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    /* ── Flagship 2D/3D Process Builder Workbench Spotlight ── */
+    .wb-spotlight {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(260px, 1fr);
+      gap: 16px;
+      align-items: center;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(11, 29, 49, 0.96) 0%, rgba(7, 19, 34, 0.96) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      position: relative;
+      overflow: hidden;
+    }
+    html[data-theme-mode="light"] .wb-spotlight {
+      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+      border-color: rgba(2, 132, 199, 0.34);
+    }
+    .wb-spot-eyebrow {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #34d399;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+    html[data-theme-mode="light"] .wb-spot-eyebrow { color: #047857; }
+    .wb-spot-title {
+      font-size: clamp(16px, 2vw, 20px);
+      font-weight: 800;
+      color: var(--fg);
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+    .wb-spot-desc {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+      margin-bottom: 11px;
+    }
+    .wb-spot-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+    .wb-spot-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #02130c;
+      font-weight: 800;
+      font-size: 12.5px;
+      text-decoration: none;
+      transition: filter 0.14s ease, transform 0.12s ease;
+    }
+    .wb-spot-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .wb-preset-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-hi, #2b547c);
+      background: rgba(15, 33, 54, 0.72);
+      color: var(--fg);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: none;
+      font-family: "JetBrains Mono", "Inter", sans-serif;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    html[data-theme-mode="light"] .wb-preset-btn {
+      background: #ffffff;
+      color: #0f172a;
+    }
+    .wb-preset-btn:hover {
+      border-color: var(--primary);
+      background: rgba(56, 189, 248, 0.14);
+    }
+    .wb-spot-svg {
+      background: rgba(4, 12, 22, 0.82);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 9px;
+      padding: 10px 10px 6px;
+    }
+    html[data-theme-mode="light"] .wb-spot-svg {
+      background: #f8fafc;
+      border-color: rgba(2, 132, 199, 0.28);
+    }
+    .wb-spot-svg svg { width: 100%; height: auto; display: block; }
+    .wb-flow-dash {
+      stroke-dasharray: 6 5;
+      animation: wbDash 1.6s linear infinite;
+    }
+    @keyframes wbDash { to { stroke-dashoffset: -22; } }
+
+    /* ── Technical Drawing Header on All 20 Cards ── */
+    .dwg-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      margin-bottom: 9px;
+      border-bottom: 1px dashed rgba(56, 189, 248, 0.22);
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 10.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    html[data-theme-mode="light"] .dwg-bar {
+      border-bottom-color: rgba(15, 23, 42, 0.15);
+    }
+    .dwg-code {
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0.06em;
+    }
+    .dwg-spec {
+      color: var(--muted);
+      font-weight: 600;
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (max-width: 860px) {
+      .wb-spotlight { grid-template-columns: 1fr; }
+      .ai-cmd-form { flex-wrap: wrap; }
+      .ai-cmd-input { flex: 1 1 100%; }
+      .ai-cmd-go { flex: 1; }
     }
 
     /* ── 1. Sticky Top Bar ── */
@@ -594,10 +905,104 @@
     <section class="hero">
       <div class="hero-top">
         <div>
+          <div class="scada-strip" id="scada-strip">
+            <span><span class="scada-led"></span> LIVE WORKBENCH</span>
+            <span class="scada-sep">|</span>
+            <span>20 × 60FPS SIMS</span>
+            <span class="scada-sep">|</span>
+            <span id="scada-std-pill">EPA / ISO / TITLE 22</span>
+            <span class="scada-sep">|</span>
+            <span>205+ DEEP RAG CARDS</span>
+          </div>
           <h1>See How Water Infrastructure Actually Works</h1>
           <p class="hero-sub">
             Interactive 60fps process simulations built by practicing environmental engineers. Drag real operating controls, trigger plant failures, or ask the AI Tutor on the right for design formulas &amp; standard criteria.
           </p>
+        </div>
+      </div>
+
+      <!-- Always-Ready Engineering AI Assistant Command Bar -->
+      <div class="ai-cmd-dock" id="hero-ai-dock">
+        <div class="ai-cmd-top">
+          <span class="ai-cmd-status"><span class="scada-led"></span> <span id="cmd-ai-title">WaterTech Engineering Assistant · Ready</span></span>
+          <span class="ai-cmd-kbd">Ctrl+K</span>
+        </div>
+        <form class="ai-cmd-form" id="hero-ai-form">
+          <input
+            class="ai-cmd-input"
+            id="hero-ai-input"
+            type="text"
+            maxlength="380"
+            autocomplete="off"
+            placeholder="Ask formulas (7.14, 8.34, SVI), check effluent limits, troubleshoot bulking, or describe a WWTP to size..."
+          />
+          <button class="ai-cmd-mic" id="hero-ai-voice" type="button" title="Hands-Free 2-Way Voice Assistant" aria-label="Voice Assistant">🎙️</button>
+          <button class="ai-cmd-go" id="hero-ai-submit" type="submit">Ask AI →</button>
+        </form>
+        <div class="ai-cmd-chips" id="hero-ai-chips">
+          <button class="ai-cmd-chip" type="button" data-ai-cmd="size">📐 Size a 500 m³/d Plant</button>
+          <button class="ai-cmd-chip" type="button" data-ai-cmd="permit">📋 Check Effluent Limits</button>
+          <button class="ai-cmd-chip" type="button" data-ai-cmd="trouble">🔧 Diagnose Sludge Bulking</button>
+          <button class="ai-cmd-chip" type="button" data-ai-cmd="voice">🎧 Hands-Free Voice</button>
+        </div>
+      </div>
+
+      <!-- Flagship Consultant 2D/3D Process Builder Spotlight -->
+      <div class="wb-spotlight" id="wb-spotlight">
+        <div>
+          <div class="wb-spot-eyebrow" id="wb-spot-eyebrow">FLAGSHIP WORKBENCH · DWG-00 · 2D CAD + 3D CUTAWAY</div>
+          <div class="wb-spot-title" id="wb-spot-title">Parametric WWTP Designer, A vs. B Screening &amp; 4-Page BOD PDF</div>
+          <div class="wb-spot-desc" id="wb-spot-desc">
+            Calculate Step-0 flow demand, size all concrete basins &amp; N+1 blowers, compare MBBR/MBR/SBR/CAS lifecycle OPEX/m³, run automated Pre-Review Audits, and export a 4-page executive BOD PDF.
+          </div>
+          <div class="wb-spot-actions">
+            <a class="wb-spot-primary wb-open-lab" id="wb-spot-launch" href="simulations/custom_process_builder.html">⚡ Launch Process Builder →</a>
+            <a class="wb-preset-btn wb-open-lab" id="wb-pre-resort" href="simulations/custom_process_builder.html?preset=resort_180">🏨 Resort 180 m³/d</a>
+            <a class="wb-preset-btn wb-open-lab" id="wb-pre-hosp" href="simulations/custom_process_builder.html?preset=hospital_330">🏥 Hospital 330 m³/d</a>
+            <a class="wb-preset-btn wb-open-lab" id="wb-pre-ind" href="simulations/custom_process_builder.html?preset=ind_700">🏭 Industrial 700 m³/d</a>
+          </div>
+        </div>
+        <div class="wb-spot-svg" aria-hidden="true">
+          <svg viewBox="0 0 360 128" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="wbWater" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32" />
+                <stop offset="100%" stop-color="#0284c7" stop-opacity="0.14" />
+              </linearGradient>
+            </defs>
+            <!-- Technical Blueprint Grid Lines -->
+            <path d="M0 32 H360 M0 64 H360 M0 96 H360 M72 0 V128 M144 0 V128 M216 0 V128 M288 0 V128" stroke="#38bdf8" stroke-opacity="0.09" stroke-width="1" />
+            <!-- HGL Hydraulic Grade Line -->
+            <polyline points="18,22 86,28 158,34 232,42 308,48 348,51" fill="none" stroke="#34d399" stroke-width="1.6" stroke-dasharray="4 3" />
+            <text x="16" y="15" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">HGL +4.00 m</text>
+            <text x="286" y="42" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">+1.20 m OUT</text>
+            <!-- 5 Monolithic Concrete Basins -->
+            <g stroke="#38bdf8" stroke-width="1.2" fill="url(#wbWater)">
+              <rect x="14" y="44" width="54" height="54" rx="3" />
+              <rect x="82" y="48" width="56" height="50" rx="3" />
+              <rect x="152" y="50" width="66" height="48" rx="3" />
+              <rect x="232" y="54" width="54" height="44" rx="3" />
+              <rect x="300" y="58" width="46" height="40" rx="3" />
+            </g>
+            <!-- Animated Flow Arrows -->
+            <path class="wb-flow-dash" d="M68 70 H82 M138 72 H152 M218 74 H232 M286 76 H300" fill="none" stroke="#38bdf8" stroke-width="2" />
+            <!-- Tank Labels -->
+            <g fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" text-anchor="middle">
+              <text x="41" y="68">TK-02</text>
+              <text x="41" y="80" fill="#7dd3fc" font-size="7.5">EQ 6.5h</text>
+              <text x="110" y="70">TK-05</text>
+              <text x="110" y="82" fill="#a5b4fc" font-size="7.5">ANOX</text>
+              <text x="185" y="71">TK-06</text>
+              <text x="185" y="83" fill="#34d399" font-size="7.5">MBBR/MBR</text>
+              <text x="259" y="74">TK-07</text>
+              <text x="259" y="86" fill="#5eead4" font-size="7.5">CLAR</text>
+              <text x="323" y="76">TK-09</text>
+              <text x="323" y="88" fill="#d8b4fe" font-size="7.5">CL₂/UV</text>
+            </g>
+            <!-- Dimension Callout Footer -->
+            <line x1="14" y1="112" x2="346" y2="112" stroke="#64748b" stroke-width="0.9" />
+            <text x="180" y="122" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8" text-anchor="middle">MONOLITHIC RC BASIN TRAIN · AUTO-SIZED HGL &amp; N+1 BLOWERS</text>
+          </svg>
         </div>
       </div>
 
@@ -1087,14 +1492,17 @@
       }
 
       function openLabOverlay(href, pushHistory) {
-        const fname = href.split("/").pop();
+        const baseHref = href.split("?")[0];
+        const existingQuery = href.includes("?") ? href.slice(href.indexOf("?") + 1) : "";
+        const fname = baseHref.split("/").pop();
         const lang =
           (window.WaterTechI18n && window.WaterTechI18n.getLang()) ||
           new URLSearchParams(location.search).get("lang") ||
           localStorage.getItem("wt_lang") ||
           "en";
         labIframe.dataset.labFile = fname;
-        labIframe.src = `${href}?embed=1&lang=${encodeURIComponent(lang)}&v=20261214k`;
+        const extra = existingQuery ? `&${existingQuery}` : "";
+        labIframe.src = `${baseHref}?embed=1&lang=${encodeURIComponent(lang)}${extra}&v=20261216g2`;
         stageOverlay.classList.remove("lab-fs");
         stageOverlay.classList.add("open");
         document.body.classList.add("lab-open");
@@ -1132,12 +1540,226 @@
         }
       };
 
-      document.querySelectorAll('#lab-grid a[href^="simulations/"]').forEach((a) => {
+      document.querySelectorAll('#lab-grid a[href^="simulations/"], a.wb-open-lab[href^="simulations/"]').forEach((a) => {
         a.addEventListener("click", (e) => {
           if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
           e.preventDefault();
           openLabOverlay(a.getAttribute("href"), true);
         });
+      });
+
+      // ── Blueprint / SCADA Engineering Card Drawing Tags (DWG-01..DWG-20) ──
+      const DWG_SPECS = {
+        "custom_process_builder.html": ["DWG-01", "2D/3D · 4-PG BOD PDF · OPEX/m³"],
+        "aerotank_ecosystem.html": ["DWG-02", "DO · SRT · SVI · 60S RESCUE"],
+        "monolithic_plant_v3.html": ["DWG-03", "500 m³/d · -3.0m SLOTS · 30°"],
+        "cooling_tower_reuse_lab.html": ["DWG-04", "SiO₂ ≤ 150 mg/L · SPLIT RO"],
+        "exam_math_intuition_lab.html": ["DWG-05", "8.34 · 7.48 · 2.31 · F/M"],
+        "monolithic_plant_3d.html": ["DWG-06", "WEBGL 3D · X-RAY CUTAWAY"],
+        "alkalinity_nitrification_lab.html": ["DWG-07", "7.14 mg CaCO₃ / mg NH₄-N"],
+        "oxygen_zones_triad.html": ["DWG-08", "DO > 2 · NO₃⁻ · ANAEROBIC CH₄"],
+        "hydraulic_profile_lab.html": ["DWG-09", "HGL +4.0m → +1.2m · 2.5× PEAK"],
+        "tank_buoyancy_lab.html": ["DWG-10", "ACI 350.4R · SF ≥ 1.20 UPLIFT"],
+        "newater_multibarrier_lab.html": ["DWG-11", "MF/UF 0.04µm · RO · UV-AOP"],
+        "mbr_fouling_lab.html": ["DWG-12", "PVDF 0.04µm · TMP · ≤2mm SCR"],
+        "grit_chamber_vortex.html": ["DWG-13", "v = 0.30 m/s · 200µm GRIT"],
+        "daf_flotation_lab.html": ["DWG-14", "5-BAR · 30–60µm · A/S RATIO"],
+        "sludge_dewatering_lab.html": ["DWG-15", "99% → 80% = 20× VOLUME CUT"],
+        "uasb_biogas_lab.html": ["DWG-16", "OLR 5–15 · 0.35 m³ CH₄/kg COD"],
+        "aeration_vfd_lab.html": ["DWG-17", "10% O₂ TAX · BLOWER VFD kW"],
+        "h2s_sewer_corrosion_lab.html": ["DWG-18", "H₂S → H₂SO₄ · CROWN pH < 2"],
+        "egg_sewer_hydraulics.html": ["DWG-19", "SELF-CLEANSING v ≥ 0.60 m/s"],
+        "septic_slots_cutaway.html": ["DWG-20", "-3.0m SLOTS · NO SHORT-CIRCUIT"],
+      };
+      document.querySelectorAll("#lab-grid .card").forEach((card, idx) => {
+        const link = card.querySelector('a[href^="simulations/"]');
+        if (!link || card.querySelector(".dwg-bar")) return;
+        const slug = link.getAttribute("href").split("/").pop();
+        const meta = DWG_SPECS[slug] || [`DWG-${String(idx + 1).padStart(2, "0")}`, "60FPS INTERACTIVE"];
+        const bar = document.createElement("div");
+        bar.className = "dwg-bar";
+        bar.innerHTML = `<span class="dwg-code">${meta[0]}</span><span class="dwg-spec">${meta[1]}</span>`;
+        const body = card.firstElementChild;
+        if (body) body.insertBefore(bar, body.firstChild);
+      });
+
+      // ── Always-Ready Hero AI Assistant Command Bar + 5-Language Blueprint Sync ──
+      const HUB_PRO_STRINGS = {
+        en: {
+          stdPill: "EPA / ISO / TITLE 22",
+          cmdTitle: "WaterTech Engineering Assistant · Ready (205+ Standards & Formulas)",
+          cmdPh: "Ask formulas (7.14, 8.34, SVI), check permits, diagnose bulking, or describe a plant to size...",
+          cmdGo: "Ask AI →",
+          chips: {
+            size: ["📐 Size a 500 m³/d Plant", null],
+            permit: ["📋 Check Effluent Limits", "Compare US EPA / ISO Class A effluent & water reuse limits for COD, BOD5, TSS, NH4-N, and Turbidity."],
+            trouble: ["🔧 Diagnose Sludge Bulking", "My clarifier SVI jumped above 200 mL/g with filamentous bulking — walk me through root causes and 24-hour field fixes."],
+            voice: ["🎧 Hands-Free Voice", null],
+          },
+          eyebrow: "FLAGSHIP WORKBENCH · DWG-00 · 2D CAD + 3D CUTAWAY",
+          wbTitle: "Parametric WWTP Designer, A vs. B Screening & 4-Page BOD PDF",
+          wbDesc: "Calculate Step-0 flow demand, size all concrete basins & N+1 blowers, compare MBBR/MBR/SBR/CAS lifecycle OPEX/m³, run automated Pre-Review Audits, and export a 4-page executive BOD PDF.",
+          wbLaunch: "⚡ Launch Process Builder →",
+          preResort: "🏨 Resort 180 m³/d",
+          preHosp: "🏥 Hospital 330 m³/d",
+          preInd: "🏭 Industrial 700 m³/d",
+        },
+        vi: {
+          stdPill: "QCVN 14/40:2025 · TCVN 7957",
+          cmdTitle: "Trợ lý Kỹ sư WaterTech · Sẵn sàng (205+ thẻ QCVN/EPA & Công thức)",
+          cmdPh: "Hỏi công thức (7,14 · SVI · F/M), tra QCVN 14/40:2025, chẩn đoán sự cố bùn nổi hoặc mô tả trạm cần tính...",
+          cmdGo: "Hỏi AI →",
+          chips: {
+            size: ["📐 Thiết kế nhanh trạm XLNT", null],
+            permit: ["📋 Tra QCVN 14 & 40:2025", "Tóm tắt nhanh ngưỡng xả thải mới nhất QCVN 14:2025/BTNMT và QCVN 40:2025/BTNMT (Cột A, phân tầng F≤2000 và F>2000, bỏ hệ số Kq/Kf)."],
+            trouble: ["🔧 Chẩn đoán bùn nổi / SVI cao", "Bể lắng 2 nhà máy đang có SVI > 200 mL/g và nổi bùn từng mảng — hướng dẫn cách phân biệt bùn sợi với bùn nổi Nitơ và cách xử lý trong 24h."],
+            voice: ["🎧 Đàm thoại giọng nói 2 chiều", null],
+          },
+          eyebrow: "TRẠM THIẾT KẾ CHỦ LỰC · DWG-00 · BẢN VẼ 2D CAD + 3D",
+          wbTitle: "Bộ Dựng Sơ Đồ XLNT Chuẩn Tư Vấn, So Sánh A/B & BOD PDF 4 Trang",
+          wbDesc: "Tính lưu lượng Bước 0, định kích thước toàn bộ cụm bể & máy thổi khí N+1, so sánh OPEX/m³ giữa MBBR/MBR/SBR/CAS, chạy Checklist Thẩm tra tự động (QCVN 14/40:2025) và xuất báo cáo BOD PDF 4 trang.",
+          wbLaunch: "⚡ Mở Bộ Thiết Kế Ngay →",
+          preResort: "🏨 Khách sạn ngầm 180 m³/d",
+          preHosp: "🏥 Bệnh viện 330 m³/d",
+          preInd: "🏭 Cụm CN 700 m³/d",
+        },
+        es: {
+          stdPill: "EPA / ISO / CONAGUA",
+          cmdTitle: "Asistente de Ingeniería WaterTech · Listo (205+ fichas técnicas)",
+          cmdPh: "Pregunta fórmulas (7.14, 8.34, SVI), límites de descarga, diagnóstico de bulking o dimensiona una PTAR...",
+          cmdGo: "Preguntar →",
+          chips: {
+            size: ["📐 Dimensionar PTAR 500 m³/d", null],
+            permit: ["📋 Revisar límites de descarga", "Compara los límites de descarga Clase A y reúso industrial (COD, BOD5, TSS, NH4-N y turbidez)."],
+            trouble: ["🔧 Diagnosticar bulking / SVI", "El SVI del sedimentador superó 200 mL/g — explica causas raíz y acciones correctivas en 24 horas."],
+            voice: ["🎧 Voz manos libres", null],
+          },
+          eyebrow: "ESTACIÓN PRINCIPAL · DWG-00 · CAD 2D + CORTE 3D",
+          wbTitle: "Diseñador Paramétrico PTAR, Comparativa A vs. B y BOD PDF 4 Págs.",
+          wbDesc: "Calcula caudal Paso 0, dimensiona tanques y sopladores N+1, compara OPEX/m³ entre MBBR/MBR/SBR/CAS, ejecuta auditoría previa y exporta informe BOD PDF de 4 páginas.",
+          wbLaunch: "⚡ Abrir Constructor PTAR →",
+          preResort: "🏨 Resort 180 m³/d",
+          preHosp: "🏥 Hospital 330 m³/d",
+          preInd: "🏭 Industrial 700 m³/d",
+        },
+        ja: {
+          stdPill: "JSWA / ISO / TITLE 22",
+          cmdTitle: "WaterTech 水処理AIアシスタント · 待機中 (205+ 技術カード)",
+          cmdPh: "公式 (7.14・SVI・F/M)、放流基準、バルキング診断、または処理フロー概略設計を質問...",
+          cmdGo: "AIに質問 →",
+          chips: {
+            size: ["📐 500 m³/日 処理場概略設計", null],
+            permit: ["📋 放流・再生水基準を確認", "COD・BOD5・SS・NH4-Nの高度処理および再生水利用基準を比較解説してください。"],
+            trouble: ["🔧 バルキング・SVI異常診断", "最終沈殿池でSVIが200 mL/gを超えました。糸状性バルキングと脱窒浮上の見分け方と24時間対策を教えて。"],
+            voice: ["🎧 双方向ハンズフリー音声", null],
+          },
+          eyebrow: "主力設計ワークベンチ · DWG-00 · 2D CAD + 3Dカットモデル",
+          wbTitle: "パラメトリック排水処理設計・案A/B比較＆4頁BOD PDFレポート",
+          wbDesc: "ステップ0水量算定から各槽寸法・N+1ブロワ・MBBR/MBR/SBR/CASのOPEX/m³比較、事前設計照査、4ページBOD PDF出力まで一括実行。",
+          wbLaunch: "⚡ プロセス設計を起動 →",
+          preResort: "🏨 地下リゾート 180 m³/日",
+          preHosp: "🏥 病院排水 330 m³/日",
+          preInd: "🏭 工業団地 700 m³/日",
+        },
+        zh: {
+          stdPill: "GB 50014 / ISO / EPA",
+          cmdTitle: "WaterTech 工艺工程助手 · 就绪 (205+ 标准与公式卡片)",
+          cmdPh: "输入公式 (7.14、SVI、F/M)、排放限值查询、污泥膨胀诊断或描述待设计污水站...",
+          cmdGo: "立即提问 →",
+          chips: {
+            size: ["📐 快速设计 500 m³/d 污水站", null],
+            permit: ["📋 查询排放与回用标准", "对比工业与市政 A 级排放及回用水在 COD、BOD5、TSS、氨氮上的关键限值。"],
+            trouble: ["🔧 诊断污泥膨胀 / 上浮", "二沉池 SVI 超过 200 mL/g 并出现块状上浮，请区分丝状菌膨胀与反硝化上浮并给出 24 小时应急措施。"],
+            voice: ["🎧 免提双向语音助手", null],
+          },
+          eyebrow: "核心工程工作台 · DWG-00 · 2D CAD + 3D 剖切",
+          wbTitle: "参数化污水站工艺设计、方案 A/B 比选与 4 页 BOD PDF 报告",
+          wbDesc: "第 0 步水量算定、全池容与 N+1 风机选型、MBBR/MBR/SBR/CAS 单位 OPEX 对比、预审自查评分及 4 页高管版 BOD PDF 导出。",
+          wbLaunch: "⚡ 启动工艺生成器 →",
+          preResort: "🏨 地埋酒店 180 m³/d",
+          preHosp: "🏥 医院高氨氮 330 m³/d",
+          preInd: "🏭 工业园区 700 m³/d",
+        },
+      };
+
+      function getCurLang() {
+        return (
+          (window.WaterTechI18n && window.WaterTechI18n.getLang()) ||
+          new URLSearchParams(location.search).get("lang") ||
+          localStorage.getItem("wt_lang") ||
+          "en"
+        );
+      }
+
+      function syncEngineeringHubLang(lang) {
+        const L = HUB_PRO_STRINGS[lang] || HUB_PRO_STRINGS.en;
+        const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+        setTxt("scada-std-pill", L.stdPill);
+        setTxt("cmd-ai-title", L.cmdTitle);
+        setTxt("hero-ai-submit", L.cmdGo);
+        setTxt("wb-spot-eyebrow", L.eyebrow);
+        setTxt("wb-spot-title", L.wbTitle);
+        setTxt("wb-spot-desc", L.wbDesc);
+        setTxt("wb-spot-launch", L.wbLaunch);
+        setTxt("wb-pre-resort", L.preResort);
+        setTxt("wb-pre-hosp", L.preHosp);
+        setTxt("wb-pre-ind", L.preInd);
+        const inp = document.getElementById("hero-ai-input");
+        if (inp) inp.placeholder = L.cmdPh;
+        document.querySelectorAll("#hero-ai-chips [data-ai-cmd]").forEach((btn) => {
+          const k = btn.getAttribute("data-ai-cmd");
+          if (L.chips[k]) btn.textContent = L.chips[k][0];
+        });
+      }
+
+      const heroAiForm = document.getElementById("hero-ai-form");
+      const heroAiInput = document.getElementById("hero-ai-input");
+      const heroAiVoice = document.getElementById("hero-ai-voice");
+      if (heroAiForm && heroAiInput) {
+        heroAiForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const q = heroAiInput.value.trim();
+          if (!window.WaterTechChat) return;
+          if (q) {
+            window.WaterTechChat.ask(q);
+            heroAiInput.value = "";
+          } else {
+            window.WaterTechChat.open();
+          }
+        });
+      }
+      if (heroAiVoice) {
+        heroAiVoice.addEventListener("click", () => {
+          if (!window.WaterTechChat) return;
+          window.WaterTechChat.open();
+          setTimeout(() => {
+            const hf = document.getElementById("wt-hf-btn");
+            if (hf) hf.click();
+          }, 260);
+        });
+      }
+      document.querySelectorAll("#hero-ai-chips [data-ai-cmd]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const k = btn.getAttribute("data-ai-cmd");
+          const L = HUB_PRO_STRINGS[getCurLang()] || HUB_PRO_STRINGS.en;
+          if (k === "size") {
+            openLabOverlay("simulations/custom_process_builder.html", true);
+            return;
+          }
+          if (k === "voice") {
+            if (heroAiVoice) heroAiVoice.click();
+            return;
+          }
+          const promptText = L.chips[k] && L.chips[k][1];
+          if (promptText && window.WaterTechChat) {
+            window.WaterTechChat.ask(promptText);
+          }
+        });
+      });
+
+      syncEngineeringHubLang(getCurLang());
+      window.addEventListener("watertech:langchange", (ev) => {
+        syncEngineeringHubLang((ev.detail && ev.detail.lang) || getCurLang());
       });
 
       hubBackBtn.addEventListener("click", () => closeLabOverlay(true));
@@ -1216,6 +1838,6 @@
   <script defer src="assets/i18n.js?v=34"></script>
   <script defer src="assets/focus_audio.js?v=4"></script>
   <script defer src="assets/vip_hub.js?v=17"></script>
-  <script defer src="assets/watertech_chat.js?v=12"></script>
+  <script defer src="assets/watertech_chat.js?v=13"></script>
 </body>
 </html>

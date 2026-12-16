@@ -1101,9 +1101,31 @@
       bio_mode: "MBR", standard: "qcvn14_a", underground: true,
       stages: ["screen", "eq", "anoxic", "bio", "disinf"],
     },
+    resort_180: {
+      name: "180 m³/d Coastal Resort Underground MBBR",
+      flow_m3d: 180, peak_factor: 2.0, temp_c: 26, ph_in: 7.2,
+      cod_mgl: 480, bod_mgl: 260, tss_mgl: 220, nh4_mgl: 45, fog_mgl: 45, color_ptco: 40, alk_mgl: 180, sio2_mgl: 25,
+      bio_mode: "MBBR", standard: "qcvn14_a", underground: true,
+      stages: ["screen", "eq", "anoxic", "bio", "clar", "disinf"],
+    },
+    hospital_330: {
+      name: "330 m³/d General Hospital High-NH₄ MBR",
+      flow_m3d: 330, peak_factor: 2.0, temp_c: 25, ph_in: 7.1,
+      cod_mgl: 380, bod_mgl: 220, tss_mgl: 180, nh4_mgl: 95, fog_mgl: 20, color_ptco: 35, alk_mgl: 170, sio2_mgl: 22,
+      bio_mode: "MBR", standard: "qcvn14_a", underground: false,
+      stages: ["screen", "eq", "anoxic", "bio", "disinf"],
+    },
+    ind_700: {
+      name: "700 m³/d Industrial Cluster Coag + A/O MBBR",
+      flow_m3d: 700, peak_factor: 1.8, temp_c: 28, ph_in: 6.5,
+      cod_mgl: 750, bod_mgl: 320, tss_mgl: 300, nh4_mgl: 45, fog_mgl: 55, color_ptco: 150, alk_mgl: 200, sio2_mgl: 30,
+      bio_mode: "MBBR", standard: "qcvn40_a", underground: false,
+      stages: ["screen", "eq", "coag", "anoxic", "bio", "clar", "disinf"],
+    },
   };
 
-  let state = JSON.parse(JSON.stringify(PRESETS.resort_mbbr));
+  const _initPresetParam = (new URLSearchParams(location.search).get("preset") || "").trim();
+  let state = JSON.parse(JSON.stringify(PRESETS[_initPresetParam] || PRESETS.resort_mbbr));
   let selectedStageId = null;
   let chartMode = "split"; // split | hgl | profile
   let activeWbTab = "tanks"; // tanks | equip | basis | compare
@@ -4287,6 +4309,6 @@
 })();
 </script>
 <script defer src="../assets/i18n.js?v=34"></script>
-<script defer src="../assets/watertech_chat.js?v=12"></script>
+<script defer src="../assets/watertech_chat.js?v=13"></script>
 </body>
 </html>
