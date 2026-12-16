@@ -539,7 +539,15 @@
     .pb-mono { font-family: "JetBrains Mono", Consolas, monospace; font-weight: 700; }
     .pb-pill { display: inline-block; padding: 0.5px 4.5px; border-radius: 3px; font-weight: 800; font-size: 7.3px; }
     .pb-ok { background: #ecfdf5; color: #047857; border: 1px solid #6ee7b7; }
+    .pb-warn { background: #fffbeb; color: #b45309; border: 1px solid #fcd34d; }
     .pb-bad { background: #fef2f2; color: #b91c1c; border: 1px solid #fca5a5; }
+    .pb-sheet + .pb-sheet { page-break-before: always; break-before: page; margin-top: 8px; }
+    .pb-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; align-items: start; }
+    .pb-verdict-box { padding: 6px 8px; background: #eff6ff; border: 1px solid #93c5fd; border-radius: 5px; font-size: 8.1px; color: #1e3a8a; line-height: 1.38; }
+    .pb-sign-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
+    .pb-sign-box { border: 1px dashed #94a3b8; border-radius: 5px; padding: 6px 8px; min-height: 52px; background: #ffffff; font-size: 7.6px; color: #475569; }
+    .pb-sign-box b { display: block; color: #0f2744; font-size: 8px; margin-bottom: 18px; }
+    .pb-upsell-strip { padding: 5px 10px; background: #fffbeb; border-top: 1px solid #fcd34d; color: #78350f; font-size: 7.8px; text-align: center; font-weight: 700; }
     .pb-chem-bar {
       padding: 3.5px 6px;
       background: #f8fafc;
@@ -569,6 +577,35 @@
     }
     .pb-footer b { color: #7dd3fc; }
   }
+
+  /* ── Project Manager, Flow Demand Calculator & Pre-Review Audit ── */
+  .proj-bar { display: flex; flex-direction: column; gap: 5px; padding: 8px 9px; border-radius: 9px; background: var(--card2, #091728); border: 1px solid var(--border, #1a3550); }
+  .proj-row { display: flex; gap: 5px; align-items: center; }
+  .proj-input, .proj-select { flex: 1; min-width: 0; background: var(--input-bg, #050f1c); border: 1px solid var(--border-hi, #24486b); border-radius: 6px; color: var(--fg, #eaf4fc); padding: 5px 7px; font-size: 11px; font-family: inherit; }
+  .proj-btn { border: 1px solid var(--border-hi, #24486b); background: var(--card, #0e2238); color: var(--fg, #e2effa); border-radius: 6px; padding: 5px 7px; font-size: 10.5px; font-weight: 700; cursor: pointer; white-space: nowrap; font-family: inherit; }
+  .proj-btn:hover { border-color: var(--primary, #38bdf8); color: #38bdf8; }
+  .proj-btn.save { background: #0c3b5e; border-color: #38bdf8; color: #e0f2fe; }
+  .proj-msg { font-size: 10px; color: var(--muted, #8fb1cc); min-height: 12px; }
+  .demand-box { border: 1px solid var(--border, #1a3550); border-radius: 9px; background: var(--card2, #091728); overflow: hidden; }
+  .demand-toggle { width: 100%; text-align: left; background: transparent; border: none; color: var(--primary, #38bdf8); padding: 7px 9px; font-size: 11px; font-weight: 800; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-family: inherit; }
+  .demand-body { display: none; padding: 0 9px 9px; flex-direction: column; gap: 6px; border-top: 1px solid var(--border, #1a3550); }
+  .demand-body.open { display: flex; padding-top: 7px; }
+  .demand-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .demand-fld label { display: block; font-size: 10px; color: var(--muted, #8fb1cc); margin-bottom: 2px; font-weight: 700; }
+  .demand-fld input, .demand-fld select { width: 100%; background: var(--input-bg, #050f1c); border: 1px solid var(--border-hi, #24486b); border-radius: 6px; color: var(--fg, #eaf4fc); padding: 4px 6px; font-size: 11px; font-family: inherit; }
+  .demand-res { font-size: 10.5px; color: #7dd3fc; background: rgba(14, 116, 144, 0.14); border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 6px; padding: 5px 7px; line-height: 1.4; }
+  .audit-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 8px; background: var(--card2, #0b1c31); border: 1px solid var(--border-hi, #24486b); margin-bottom: 8px; }
+  .audit-score { font-family: "JetBrains Mono", Consolas, monospace; font-size: 16px; font-weight: 900; }
+  .audit-score.good { color: #34d399; }
+  .audit-score.warn { color: #fbbf24; }
+  .audit-score.bad { color: #f87171; }
+  .audit-cols { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 10px; }
+  .audit-row { display: flex; gap: 7px; align-items: flex-start; padding: 5px 7px; border-radius: 6px; margin-bottom: 5px; background: var(--card2, #091728); border: 1px solid var(--border, #1a3550); font-size: 11px; line-height: 1.4; }
+  .audit-tag { font-size: 9.5px; font-weight: 800; padding: 1px 6px; border-radius: 4px; flex-shrink: 0; margin-top: 1px; }
+  .audit-tag.pass { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+  .audit-tag.warn { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+  .audit-tag.fail { background: rgba(239, 68, 68, 0.16); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); }
+  @media (max-width: 920px) { .audit-cols { grid-template-columns: 1fr; } }
 
   /* ── Mobile Progressive Disclosure (hidden on desktop > 920px) ── */
   .mob-quick-bar { display: none; }
@@ -719,6 +756,7 @@
           <button class="wb-tab" type="button" data-wbtab="equip">⚙️ Equipment (N+1) &amp; Chemicals</button>
           <button class="wb-tab" type="button" data-wbtab="basis">🧪 Kinetics, Standards &amp; OPEX</button>
           <button class="wb-tab" type="button" data-wbtab="compare">⚖️ Compare A vs. B</button>
+          <button class="wb-tab" type="button" data-wbtab="audit">🛡️ Pre-Review Audit</button>
         </div>
         <div class="wb-badge-strip" id="wbComplianceStrip"></div>
       </div>
@@ -735,6 +773,60 @@
       <span class="vip-badge" id="vipModeBadge">Free Preview</span>
     </div>
     <div class="ctrl-title" id="plantTitle">500 m³/d Resort Underground MBBR</div>
+
+    <div class="proj-bar" id="projBar">
+      <div class="proj-row">
+        <input class="proj-input" id="projNameInput" type="text" maxlength="90" placeholder="Custom project title for BOD PDF..." aria-label="Project Name" />
+        <button class="proj-btn save" id="btnSaveProj" type="button" title="Save Scenario">💾 Save</button>
+      </div>
+      <div class="proj-row">
+        <select class="proj-select" id="savedProjSelect" aria-label="Saved Scenarios"><option value="">Saved Scenarios (0)</option></select>
+        <button class="proj-btn" id="btnLoadProj" type="button" title="Load Scenario">Open</button>
+        <button class="proj-btn" id="btnDelProj" type="button" title="Delete Scenario">✕</button>
+        <button class="proj-btn" id="btnExportProjJson" type="button" title="Download Scenario JSON">⬇</button>
+        <button class="proj-btn" id="btnImportProjJson" type="button" title="Import Scenario JSON">⬆</button>
+        <input type="file" id="importProjFile" accept=".json" style="display:none;" />
+      </div>
+      <div class="proj-msg" id="projMsg"></div>
+    </div>
+
+    <div class="demand-box" id="demandBox">
+      <button class="demand-toggle" id="demandToggleBtn" type="button">
+        <span>🧮 Flow Demand Calculator (Step 0)</span>
+        <span id="demandArrow">▾</span>
+      </button>
+      <div class="demand-body" id="demandBody">
+        <div class="demand-grid">
+          <div class="demand-fld" style="grid-column: span 2;">
+            <label for="demType">Facility Class</label>
+            <select id="demType">
+              <option value="hotel">Hotel / Resort (Rooms, Guests &amp; Banquet)</option>
+              <option value="hospital">Hospital / Medical Center (Beds &amp; Staff)</option>
+              <option value="dorm">Residential / Dormitory (Residents)</option>
+              <option value="ind">Industrial Cluster / Park (Area in ha)</option>
+            </select>
+          </div>
+          <div class="demand-fld">
+            <label for="demUnits" id="demUnitsLbl">Guests / Occupancy</label>
+            <input id="demUnits" type="number" min="1" max="50000" value="600" />
+          </div>
+          <div class="demand-fld">
+            <label for="demRate" id="demRateLbl">Unit Demand (L/cap·d)</label>
+            <input id="demRate" type="number" min="5" max="2000" value="300" />
+          </div>
+          <div class="demand-fld">
+            <label for="demStaff" id="demStaffLbl">Staff / Meals / Extra</label>
+            <input id="demStaff" type="number" min="0" max="50000" value="130" />
+          </div>
+          <div class="demand-fld">
+            <label for="demReturn">WW Return Factor</label>
+            <input id="demReturn" type="number" min="0.5" max="1.0" step="0.05" value="0.85" />
+          </div>
+        </div>
+        <div class="demand-res" id="demResultBox">Calculated Q_avg: 162 m³/d · Q_peak (2.0×): 13.5 m³/h</div>
+        <button class="proj-btn save" id="btnApplyDemand" type="button" style="width:100%;">⚡ Apply Demand to Process Builder</button>
+      </div>
+    </div>
 
     <div>
       <button class="mob-acc-btn" type="button" data-acc-target="accAiBox">🤖 AI Flowsheet Builder</button>
@@ -1622,6 +1714,168 @@
     return notes.join(" ");
   }
 
+  function computeOpexBreakdown(eng, st) {
+    const Q = Math.max(1, Number(st.flow_m3d || 500));
+    const powerUsdM3 = Number((eng.kwhPerM3 * 0.10).toFixed(3));
+    const chemDayUsd =
+      (eng.phChemKgD || 0) * 0.45 +
+      (eng.pacKgD || 0) * 0.55 +
+      (eng.h2o2KgD || 0) * 1.1 +
+      (eng.nahco3KgD || 0) * 0.48 +
+      (eng.polymerKgD || 0) * 3.2 +
+      (eng.naoclLDay || 0) * 0.25;
+    const chemUsdM3 = Number((chemDayUsd / Q).toFixed(3));
+    const sludgeUsdM3 = Number(((eng.sludgeCakeM3d * 45) / Q).toFixed(3));
+    const laborDayUsd = Q <= 200 ? 18 : Q <= 1000 ? 32 : 58;
+    const laborMaintUsdM3 = Number(((laborDayUsd / Q) + (st.bio_mode === "MBR" ? 0.045 : 0.015)).toFixed(3));
+    const totalUsdM3 = Number((powerUsdM3 + chemUsdM3 + sludgeUsdM3 + laborMaintUsdM3).toFixed(3));
+    const totalVndM3 = Math.round(totalUsdM3 * 25000);
+    const diffuserCount = Math.max(8, Math.ceil((eng.airNm3h || 20) / 3.5));
+    const mbbrMediaM3 = st.bio_mode === "MBBR" ? Math.max(4, Math.round((eng.bioVol || 20) * 0.30)) : 0;
+    const bioU = (eng.unitMetrics || []).find((u) => u.id === "bio");
+    const bioWaterDepth = bioU && bioU.dims && Number.isFinite(bioU.dims.Hw) ? bioU.dims.Hw : 4.2;
+    const blowerHeadM = Number((bioWaterDepth + 0.8).toFixed(1));
+    const needOdor = Boolean(st.underground) || Q >= 150;
+    const needAutoMon = Q >= 500 && (st.cod_mgl >= 600 || Q >= 1000);
+    return {
+      powerUsdM3,
+      chemUsdM3,
+      sludgeUsdM3,
+      laborMaintUsdM3,
+      totalUsdM3,
+      totalVndM3,
+      diffuserCount,
+      mbbrMediaM3,
+      blowerHeadM,
+      needOdor,
+      needAutoMon,
+    };
+  }
+
+  function computePreReviewAudit(eng, st, vi) {
+    const items = [];
+    const add = (status, cat, title, detail) => items.push({ status, cat, title, detail });
+    const eqUnit = eng.unitMetrics.find((u) => u.id === "eq");
+    const anoxUnit = eng.unitMetrics.find((u) => u.id === "anoxic");
+    const disinfUnit = eng.unitMetrics.find((u) => u.id === "disinf");
+    const cnRatio = st.bod_mgl / Math.max(1, st.nh4_mgl);
+    const biodeg = st.bod_mgl / Math.max(1, st.cod_mgl);
+    const effPh = st.stages.includes("neut") ? 7.0 : Number(st.ph_in.toFixed(1));
+    const phOk = effPh >= 6.0 && effPh <= 9.0;
+
+    // 1. Effluent Compliance
+    add(
+      eng.allPass && phOk ? "pass" : "fail",
+      vi ? "Quy chuẩn" : "Compliance",
+      vi ? `Đạt chuẩn xả thải (${eng.std.label})` : `Effluent Compliance (${eng.std.label})`,
+      eng.allPass && phOk
+        ? (vi ? `Đầu ra đạt ngưỡng: COD ${eng.effCod} · BOD ${eng.effBod} · TSS ${eng.effTss} · NH₄ ${eng.effNh4} mg/L · pH ${effPh}.`
+              : `Meets limits: COD ${eng.effCod} · BOD ${eng.effBod} · TSS ${eng.effTss} · NH₄ ${eng.effNh4} mg/L · pH ${effPh}.`)
+        : (vi ? `Vượt ngưỡng đầu ra (COD ${eng.effCod}/${eng.std.cod}, BOD ${eng.effBod}/${eng.std.bod}, NH₄ ${eng.effNh4}/${eng.std.nh4}, pH ${effPh}) — cần bổ sung bậc xử lý.`
+              : `Exceeds permit (COD ${eng.effCod}/${eng.std.cod}, BOD ${eng.effBod}/${eng.std.bod}, NH₄ ${eng.effNh4}/${eng.std.nh4}, pH ${effPh}) — add stage or upgrade core.`)
+    );
+
+    // 2. EQ Tank HRT Check (Real projects: 8-12h ideal, >=6h min)
+    if (!eqUnit) {
+      add("fail", vi ? "Thủy lực" : "Hydraulics", vi ? "Thiếu bể Điều hòa (EQ)" : "Missing Equalization Tank",
+        vi ? "Không có bể điều hòa sẽ gây sốc lưu lượng đỉnh K_h và sốc tải COD/NH₄ vào bể sinh học."
+           : "Without EQ buffering, peak surges and load swings destabilize biological reactors.");
+    } else if (eqUnit.hrt < 6) {
+      add("warn", vi ? "Thủy lực" : "Hydraulics", vi ? `HRT Điều hòa thấp (${eqUnit.hrt}h < 6h)` : `Tight EQ HRT (${eqUnit.hrt}h < 6h)`,
+        vi ? "Chuẩn thực tế thiết kế mới nên đạt 8–12h; dưới 6h chỉ chấp nhận ở mặt bằng cải tạo bí đất và cần bơm biến tần VFD."
+           : "Greenfield plants target 8–12h HRT; <6h is acceptable only in space-locked retrofits with VFD feed pumps.");
+    } else {
+      add("pass", vi ? "Thủy lực" : "Hydraulics", vi ? `Bể Điều hòa đạt chuẩn (HRT ${eqUnit.hrt}h)` : `Equalization Buffering OK (HRT ${eqUnit.hrt}h)`,
+        vi ? `Thể tích ${eqUnit.vol} m³ (${eqUnit.dims.dimStr}), lưu lượng đỉnh ${eng.QpeakH} m³/h — ổn định tốt cho cụm sinh học.`
+           : `Volume ${eqUnit.vol} m³ (${eqUnit.dims.dimStr}) cleanly attenuates ${eng.QpeakH} m³/h peak surges.`);
+    }
+
+    // 3. C:N Ratio & 7.14 Alkalinity Trap (Hospital / High-NH4 Catch!)
+    if (cnRatio < 4.0) {
+      add("warn", vi ? "Sinh học" : "Biology", vi ? `Bẫy tỷ lệ C:N thấp (BOD/NH₄ = ${cnRatio.toFixed(1)} < 4,0)` : `Low C:N Denitrification Trap (BOD/NH₄ = ${cnRatio.toFixed(1)})`,
+        vi ? "Thường gặp ở nước thải bệnh viện / Amoni cao: thiếu nguồn carbon hữu cơ để khử Nitrat tại Anoxic — dự phòng châm Methanol/Mật rỉ & kiểm tra kiềm 7,14."
+           : "Typical in hospital/high-ammonia streams: insufficient biodegradable carbon for Anoxic denitrification — provision supplemental carbon & alkalinity.");
+    } else if (eng.alkResidual < 50) {
+      add("warn", vi ? "Hóa học" : "Chemistry", vi ? `Cảnh báo tụt pH 7,14 (Kiềm dư ${eng.alkResidual} < 50 mg/L)` : `Alkalinity Crash Risk (${eng.alkResidual} < 50 mg/L CaCO₃)`,
+        vi ? `Nitrat hóa tiêu thụ 7,14 mg CaCO₃/mg NH₄ — cần châm thêm ${eng.nahco3KgD} kg/d NaHCO₃ hoặc bật bể Anoxic hồi lưu hoàn trả 50% kiềm.`
+           : `Nitrification consumes 7.14 mg CaCO₃/mg NH₄ — dose ${eng.nahco3KgD} kg/d NaHCO₃ or enable Anoxic recycle for 50% credit.`);
+    } else {
+      add("pass", vi ? "Sinh học" : "Biology", vi ? `Cân bằng C:N (${cnRatio.toFixed(1)}) & Kiềm dư (${eng.alkResidual} mg/L)` : `C:N (${cnRatio.toFixed(1)}) & Alkalinity (${eng.alkResidual} mg/L) OK`,
+        vi ? (anoxUnit ? `Có bể Anoxic (${anoxUnit.hrt}h) thu hồi 3,57 mg kiềm/mg NO₃ khử.` : "Đủ độ kiềm đệm giữ pH ổn định 6,8–7,6 trong bể hiếu khí.")
+           : (anoxUnit ? `Anoxic zone (${anoxUnit.hrt}h) recovers 3.57 mg alkalinity/mg NO₃ reduced.` : "Sufficient alkalinity buffer to hold pH 6.8–7.6 during nitrification."));
+    }
+
+    // 4. FOG / Kitchen / Industrial Shield Check
+    if (st.fog_mgl > 35 && !eng.hasDAF) {
+      add("warn", vi ? "Tiền xử lý" : "Pretreatment", vi ? `Dầu mỡ FOG = ${st.fog_mgl} mg/L chưa có DAF/Tách mỡ lớn` : `High FOG (${st.fog_mgl} mg/L) Without DAF`,
+        vi ? "Nước thải bếp/nhà hàng/thực phẩm cần bể tách mỡ riêng (HRT 1,1–2,2h) hoặc DAF 5-bar trước cụm sinh học để tránh bọc hạt bùn & nghẹt màng."
+           : "Kitchen/food streams require dedicated grease trap (1.1–2.2h HRT) or 5-Bar DAF ahead of biology to prevent floc coating & membrane fouling.");
+    } else if ((biodeg < 0.35 || st.cod_mgl > 1000) && !eng.hasCoag && !eng.hasAop && !eng.hasUASB) {
+      add("fail", vi ? "Hóa lý" : "Phys-Chem", vi ? `COD khó phân hủy (BOD/COD = ${biodeg.toFixed(2)}) thiếu bậc Hóa lý/Kỵ khí` : `Refractory/High COD (BOD/COD = ${biodeg.toFixed(2)}) Missing Pre-Shield`,
+        vi ? "Nước thải cụm công nghiệp cần Keo tụ–Tạo bông + Lắng 1 (hoặc UASB/AOP) làm khiên bảo vệ vi sinh trước bể hiếu khí."
+           : "Industrial wastewater requires Coagulation–Flocculation + Primary Settler (or UASB/AOP) ahead of aerobic biology.");
+    } else {
+      add("pass", vi ? "Tiền xử lý" : "Pretreatment", vi ? "Tiền xử lý & Khiên hóa lý phù hợp tải đầu vào" : "Pretreatment & Phys-Chem Shield Appropriate",
+        vi ? `Tỷ lệ BOD/COD = ${biodeg.toFixed(2)}, FOG = ${st.fog_mgl} mg/L đã có bậc bảo vệ tương ứng.`
+           : `BOD/COD = ${biodeg.toFixed(2)} and FOG = ${st.fog_mgl} mg/L are properly matched by upstream barriers.`);
+    }
+
+    // 5. Core-Specific Trap (SBR 2.1x Decant CT / MBR <=2mm Screen / MBBR Retention Sieve)
+    if (st.bio_mode === "SBR") {
+      add("warn", vi ? "Bẫy SBR" : "SBR Trap", vi ? "Kiểm tra đỉnh xả gạn SBR (2,1× Q_tb) xuống bể Khử trùng" : "Verify SBR 2.1× Decant Surge Into Disinfection",
+        vi ? "Lỗi thẩm tra kinh điển: KHÔNG tính bể khử trùng/ống xả theo Q_tb ngày — phải tính theo lưu lượng đỉnh xả decanter để giữ đủ CT ≥ 30 phút."
+           : "Classic peer-review catch: size downstream disinfection & piping on SBR decant peak (2.1× Q_avg), NOT daily average flow, to hold ≥30 min CT.");
+    } else if (st.bio_mode === "MBR") {
+      add("pass", vi ? "Chuẩn MBR" : "MBR Spec", vi ? "Bắt buộc lược rác tinh ≤ 2 mm & khí thổi rửa màng" : "Mandate ≤2 mm Drum Fine Screen & Scour Air",
+        vi ? "Cần ghi rõ lược rác trống ≤2 mm (chống quấn tóc), bơm hút permeate luân phiên N+1 và dự trù quỹ thay màng 5–7 năm."
+           : "Specify ≤2 mm fine screening (anti-hair braiding), N+1 permeate pumps, and 6-yr PVDF cassette replacement reserve.");
+    } else if (st.bio_mode === "MBBR") {
+      add("pass", vi ? "Chuẩn MBBR" : "MBBR Spec", vi ? `Lưới chắn giá thể SUS304 & tỷ lệ điền đầy ~30% (${Math.max(4, Math.round((eng.bioVol || 20) * 0.30))} m³)` : `SUS304 Media Retention Sieves & ~30% Fill (${Math.max(4, Math.round((eng.bioVol || 20) * 0.30))} m³)`,
+        vi ? "Đảm bảo vận tốc qua lưới chắn giá thể ≤ 15 m/h và hệ đĩa khí thô/mịn khuấy đều tránh đọng giá thể góc bể."
+           : "Keep sieve face velocity ≤15 m/h and uniform aeration distribution to prevent dead-zone carrier accumulation.");
+    }
+
+    // 6. Disinfection, Underground Buoyancy & Odor Control
+    if (!disinfUnit) {
+      add("warn", vi ? "Khử trùng" : "Disinfection", vi ? "Chưa bật bể Khử trùng / Lọc hậu xử lý" : "Disinfection Stage Not Active",
+        vi ? "Bổ sung bể khử trùng (CT ≥ 30 phút bằng Ca(OCl)₂/NaOCl hoặc UV) để kiểm soát Coliform đạt quy chuẩn."
+           : "Add baffled chlorine contact (≥30 min CT) or UV disinfection to guarantee pathogen/coliform compliance.");
+    } else if (st.underground) {
+      add("pass", vi ? "Bể ngầm" : "Underground", vi ? "Yêu cầu chống đẩy nổi SF ≥ 1,20 & Tháp khử mùi 2 bậc" : "Underground Buoyancy SF ≥ 1.20 & 2-Stage Odor Control",
+        vi ? "Kiểm tra hệ số chống đẩy nổi khi hút cạn bể, kiểm tra lún móng và bố trí tháp khử mùi (sinh học xơ dừa + NaOH) + thông gió cưỡng bức."
+           : "Verify empty-tank uplift SF ≥ 1.20, settlement calc, forced ventilation, and bio/alkali odor scrubbing for enclosed basements.");
+    }
+
+    const fails = items.filter((i) => i.status === "fail").length;
+    const warns = items.filter((i) => i.status === "warn").length;
+    const score = Math.max(25, Math.min(100, 100 - fails * 22 - warns * 7));
+    const grade = score >= 85 && fails === 0
+      ? (vi ? "SẴN SÀNG LẬP HỒ SƠ THẨM TRA" : "READY FOR PEER REVIEW")
+      : fails > 0
+      ? (vi ? `CẦN XỬ LÝ ${fails} LỖI NGHIÊM TRỌNG` : `FIX ${fails} CRITICAL DEFECT(S)`)
+      : (vi ? `ỔN — LƯU Ý ${warns} ĐIỂM THẨM TRA` : `SOLID — REVIEW ${warns} FIELD NOTES`);
+
+    const fieldChecklist = vi
+      ? [
+          "Bơm hố thu & máy thổi khí đạt N+1 dự phòng (tuyệt đối tránh bẫy N+0); gắn biến tần VFD cho động cơ ≥ 5,5 kW.",
+          "Cao độ ống hút/ống xả cách đáy bể tối thiểu ≥ 200 mm; tách riêng bản vẽ biện pháp thi công tuyến ống & chi tiết hoàn trả mặt đường.",
+          "Cấu kiện phụ khối lượng nhỏ (nhà rác, hố ga) dùng bê tông tối thiểu M250 đổ thủ công (tránh lập thương phẩm bị thẩm tra bác); có thuyết minh tính lún.",
+          "Bể chứa bùn tính rõ chu kỳ hút 3 tháng/lần (trạm nhỏ) hoặc máy ép bùn băng tải + polymer + bơm nước rửa băng (trạm ≥ 300 m³/d).",
+          "Dự toán đủ 4 khoản hay thiếu: (1) Lập KHBVMT/ĐTM & quan trắc, (2) Quản lý mua sắm thiết bị, (3) Thẩm định giá thiết bị, (4) Dự phòng phí.",
+          "Trạm ≥ 500 m³/d (CN) hoặc ≥ 1.000 m³/d: bố trí mương/nhà quan trắc tự động (pH, TSS, COD, NH₄⁺, lưu lượng) & hồ sự cố theo quy định.",
+        ]
+      : [
+          "Verify N+1 standby on all wet-well pumps & blowers (zero N+0 single-point traps); add VFDs on motors ≥ 5.5 kW.",
+          "Maintain ≥ 200 mm pipe clearance above tank floors; include road-crossing pavement reinstatement & trenching method sheet.",
+          "Verify geotechnical settlement calc & empty-tank uplift buoyancy SF ≥ 1.20 (ACI 350) for underground monoliths.",
+          "Size sludge storage for 3-month hauling (small plants) or belt filter press + polymer + wash-water pump (≥ 300 m³/d).",
+          "Include 4 commonly omitted BOQ items: (1) Permitting & monitoring, (2) Procurement overhead, (3) Vendor appraisal, (4) 10% contingency.",
+          "For large/industrial plants: provision continuous effluent monitoring (pH, TSS, COD, NH₄⁺, Flow) & emergency retention basin.",
+        ];
+
+    return { items, score, fails, warns, grade, fieldChecklist };
+  }
+
   function openVipPromptForCsv() {
     const vi = isVi();
     aiStatus.textContent = vi
@@ -2045,6 +2299,41 @@
       if (cmpCsvBtn) {
         cmpCsvBtn.addEventListener("click", exportMassBalanceCsv);
       }
+    } else if (activeWbTab === "audit") {
+      const vi = isVi();
+      const aud = computePreReviewAudit(eng, state, vi);
+      const opex = computeOpexBreakdown(eng, state);
+      const scCls = aud.fails > 0 ? "bad" : aud.warns > 1 ? "warn" : "good";
+      wbDeckBody.innerHTML = `
+        <div class="audit-head">
+          <div>
+            <div style="font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase;">${vi ? "ĐIỂM TỰ RÀ SOÁT TRƯỚC THẨM TRA (PRE-REVIEW AUDIT)" : "AUTOMATED PEER-REVIEW READINESS AUDIT"}</div>
+            <div class="audit-score ${scCls}">${aud.score}/100 · ${aud.grade}</div>
+          </div>
+          <div style="text-align:right;font-size:11px;color:var(--muted);">
+            <div>${vi ? "Ước tính OPEX:" : "Est. Unit OPEX:"} <b style="color:#38bdf8;">${vi ? `${opex.totalVndM3.toLocaleString()} đ/m³` : `$${opex.totalUsdM3}/m³`}</b></div>
+            <div>${vi ? `Đĩa khí: ~${opex.diffuserCount} cái · Cột áp ~${opex.blowerHeadM} mH₂O` : `Diffusers: ~${opex.diffuserCount} pcs · Head ~${opex.blowerHeadM} mH₂O`}${opex.mbbrMediaM3 ? ` · MBBR ${opex.mbbrMediaM3} m³` : ""}</div>
+          </div>
+        </div>
+        <div class="audit-cols">
+          <div>
+            <div class="sec-lbl" style="margin-bottom:5px;">${vi ? "1. Kiểm tra Công nghệ & Thủy lực tự động" : "1. Automated Process & Hydraulic Audit"}</div>
+            ${aud.items.map((it) => `
+              <div class="audit-row">
+                <span class="audit-tag ${it.status}">${it.status === "pass" ? (vi ? "ĐẠT" : "PASS") : it.status === "warn" ? (vi ? "LƯU Ý" : "WARN") : (vi ? "LỖI" : "FAIL")}</span>
+                <div><b>${it.title}</b><div style="color:var(--muted);font-size:10.5px;">${it.detail}</div></div>
+              </div>`).join("")}
+          </div>
+          <div>
+            <div class="sec-lbl" style="margin-bottom:5px;">${vi ? "2. Checklist Kết cấu, Cơ điện & Dự toán (Kinh nghiệm Thẩm tra)" : "2. Civil, M&E & BOQ Pre-Submission Checklist"}</div>
+            ${aud.fieldChecklist.map((c, idx) => `
+              <div class="audit-row">
+                <span class="audit-tag pass">${idx + 1}</span>
+                <div style="font-size:10.5px;color:var(--fg);">${c}</div>
+              </div>`).join("")}
+          </div>
+        </div>
+      `;
     } else {
       wbDeckBody.innerHTML = `
         <div class="wb-split-cards">
@@ -2080,6 +2369,8 @@
 
   function syncUI() {
     plantTitle.textContent = state.name;
+    const pInp = document.getElementById("projNameInput");
+    if (pInp && document.activeElement !== pInp) pInp.value = state.name;
     syncSliders();
     renderStageChips();
     const eng = computeEngineering();
@@ -2920,11 +3211,179 @@
       if (eng.h2o2KgD > 0) chemParts.push(`H₂O₂/O₃ ${eng.h2o2KgD} kg/d`);
       chemParts.push(`NaHCO₃ ${eng.nahco3KgD} kg/d`, `Polymer ${eng.polymerKgD} kg/d`, `NaOCl ${eng.naoclLDay} L/d`, `Cake 20% ${eng.sludgeCakeM3d} m³/d`);
 
+      const isVip = await verifyBuilderVipKey(false);
+      const altBio = getEffectiveCompareBio();
+      const stB = buildOptionBState(state, altBio);
+      const engB = computeEngineering(stB);
+      const costA = computeLifecycleIndex(eng, state);
+      const costB = computeLifecycleIndex(engB, stB);
+      const opex = computeOpexBreakdown(eng, state);
+      const aud = computePreReviewAudit(eng, state, vi);
+
+      const vipPagesHtml = isVip
+        ? `
+        <!-- PAGE 2: FULL TANK SCHEDULE + OPTION A VS B COMPARISON & TAILORED VERDICT -->
+        <div class="pb-sheet">
+          <div class="pb-hero-bar">
+            <div>
+              <div class="pb-eyebrow">${vi ? "TRANG 2/4 · BẢNG TỔNG HỢP CÔNG TRÌNH & SO SÁNH PHƯƠNG ÁN A VS. B" : "PAGE 2/4 · FULL TANK SCHEDULE & OPTION A VS. B SCREENING"}</div>
+              <h2>${state.name}</h2>
+              <div class="pb-sub">${vi ? `So sánh công bằng cùng đề bài: Phương án A (${state.bio_mode}) vs. Phương án B (${altBio}) · Q = ${state.flow_m3d.toLocaleString()} m³/d` : `Apples-to-Apples Concept Screening: Option A (${state.bio_mode}) vs. Option B (${altBio}) · Q = ${state.flow_m3d.toLocaleString()} m³/d`}</div>
+            </div>
+            <div class="pb-kpi-strip">
+              <div class="pb-kpi"><div class="pb-kpi-lbl">${vi ? "Phương án A" : "Option A"}</div><div class="pb-kpi-val">${state.bio_mode} · ${eng.totalVol} m³</div></div>
+              <div class="pb-kpi"><div class="pb-kpi-lbl">${vi ? "Phương án B" : "Option B"}</div><div class="pb-kpi-val">${altBio} · ${engB.totalVol} m³</div></div>
+              <div class="pb-kpi"><div class="pb-kpi-lbl">${vi ? "10Y Index A" : "10Y Index A"}</div><div class="pb-kpi-val">$${costA.lifecycle10YrKusd.toLocaleString()}k</div></div>
+              <div class="pb-kpi"><div class="pb-kpi-lbl">${vi ? "10Y Index B" : "10Y Index B"}</div><div class="pb-kpi-val">$${costB.lifecycle10YrKusd.toLocaleString()}k</div></div>
+            </div>
+          </div>
+          <div class="pb-body">
+            <div class="pb-card">
+              <div class="pb-sec-title">${vi ? "4. Bảng Kích Thước Chi Tiết Cụm Bể (Hc / Hw / L × W / Vw / HRT / WSEL)" : "4. Detailed Unit Sizing & Hydraulic Profile Schedule"}</div>
+              <table class="pb-tbl">
+                <thead><tr><th>${vi ? "Ký hiệu" : "Code"}</th><th>${vi ? "Hạng mục công trình" : "Treatment Unit"}</th><th>${vi ? "Kích thước (SL × D×R×H)" : "Dimensions (Qty×L×W×H)"}</th><th>${vi ? "Vw (m³)" : "Vol (m³)"}</th><th>${vi ? "HRT TB / Đỉnh" : "HRT Avg / Peak"}</th><th>WSEL (m)</th><th>COD / BOD / NH₄ / TSS</th><th>${vi ? "Ghi chú thiết kế" : "Design Basis Note"}</th></tr></thead>
+                <tbody>
+                  ${eng.unitMetrics.map((u) => `<tr><td class="pb-mono">${u.code}</td><td><b>${u.label}</b></td><td class="pb-mono">${u.dims.dimStr}</td><td class="pb-mono">${u.vol.toLocaleString()}</td><td>${u.hrt}h / ${u.hrtPeak}h</td><td class="pb-mono">${u.wsel >= 0 ? "+" : ""}${u.wsel.toFixed(2)}</td><td class="pb-mono">${u.effCod}/${u.effBod}/${u.effNh4}/${u.effTss}</td><td>${u.note}</td></tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+            <div class="pb-card">
+              <div class="pb-sec-title">${vi ? `5. So Sánh Định Lượng Phương Án A (${state.bio_mode}) vs. Phương Án B (${altBio})` : `5. Quantitative Comparison: Option A (${state.bio_mode}) vs. Option B (${altBio})`}</div>
+              <table class="pb-tbl">
+                <thead><tr><th>${vi ? "Tiêu chí đánh giá" : "Evaluation Criterion"}</th><th>${vi ? `Phương án A (${state.bio_mode})` : `Option A (${state.bio_mode})`}</th><th>${vi ? `Phương án B (${altBio})` : `Option B (${altBio})`}</th><th>${vi ? "Ghi chú phân tích" : "Trade-Off Note"}</th></tr></thead>
+                <tbody>
+                  <tr><td><b>${vi ? "Cơ chế tách pha rắn–lỏng" : "Solid–Liquid Separation"}</b></td><td>${getBioSeparationSummary(state.bio_mode, eng, vi)}</td><td>${getBioSeparationSummary(altBio, engB, vi)}</td><td>${vi ? "Đồng bộ tự động bể lắng & RAS" : "Auto-coupled clarifier/RAS"}</td></tr>
+                  <tr><td><b>${vi ? "Chất lượng nước đầu ra" : "Effluent Compliance"}</b></td><td class="pb-mono">COD ${eng.effCod} · BOD ${eng.effBod} · NH₄ ${eng.effNh4} (${eng.allPass ? L.pass : L.fail})</td><td class="pb-mono">COD ${engB.effCod} · BOD ${engB.effBod} · NH₄ ${engB.effNh4} (${engB.allPass ? L.pass : L.fail})</td><td>${eng.std.label}</td></tr>
+                  <tr><td><b>${vi ? "Thể tích bê tông & Diện tích (+25%)" : "Total Volume & Footprint (+25%)"}</b></td><td class="pb-mono">${eng.totalVol.toLocaleString()} m³ · ${eng.totalArea.toLocaleString()} m²</td><td class="pb-mono">${engB.totalVol.toLocaleString()} m³ · ${engB.totalArea.toLocaleString()} m²</td><td class="pb-mono">${Math.round(((engB.totalArea - eng.totalArea) / Math.max(1, eng.totalArea)) * 100)}% ${vi ? "diện tích" : "area"}</td></tr>
+                  <tr><td><b>${vi ? "Điện năng & Lượng khí thổi" : "Power & Blower Air"}</b></td><td class="pb-mono">${eng.totalKwhDay.toLocaleString()} kWh/d (${eng.kwhPerM3} kWh/m³) · ${eng.airNm3h} Nm³/h</td><td class="pb-mono">${engB.totalKwhDay.toLocaleString()} kWh/d (${engB.kwhPerM3} kWh/m³) · ${engB.airNm3h} Nm³/h</td><td class="pb-mono">${Math.round(((engB.totalKwhDay - eng.totalKwhDay) / Math.max(1, eng.totalKwhDay)) * 100)}% kWh</td></tr>
+                  <tr><td><b>${vi ? "Bùn dư & Bùn ép bánh 20%" : "Waste Sludge & 20% Cake"}</b></td><td class="pb-mono">${eng.sludgeKgDs} kg DS/d (${eng.sludgeCakeM3d} m³/d)</td><td class="pb-mono">${engB.sludgeKgDs} kg DS/d (${engB.sludgeCakeM3d} m³/d)</td><td class="pb-mono">${Math.round(((engB.sludgeKgDs - eng.sludgeKgDs) / Math.max(1, eng.sludgeKgDs)) * 100)}% DS</td></tr>
+                  <tr><td><b>${vi ? "Khái toán CAPEX / OPEX / 10 Năm" : "Concept CAPEX / OPEX / 10-Yr Index"}</b></td><td class="pb-mono">CAPEX $${costA.capexKusd}k · OPEX $${costA.opexYrKusd}k/yr · <b>10Y $${costA.lifecycle10YrKusd}k</b></td><td class="pb-mono">CAPEX $${costB.capexKusd}k · OPEX $${costB.opexYrKusd}k/yr · <b>10Y $${costB.lifecycle10YrKusd}k</b></td><td>${vi ? "Gồm quỹ thay màng MBR 6 năm" : "Includes 6-yr MBR reserve"}</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="pb-verdict-box">
+              <b>${vi ? "🧭 NHẬN XÉT & KẾT LUẬN LỰA CHỌN CÔNG NGHỆ (THEO ĐÚNG THÔNG SỐ CÔNG TRÌNH):" : "🧭 TAILORED ENGINEERING VERDICT & RECOMMENDATION:"}</b><br/>
+              ${buildCompareVerdict(eng, engB, costA, costB, state, stB, vi)}
+            </div>
+          </div>
+          <div class="pb-footer"><span>${L.footerLeft}</span><span><b>${docCode}</b> · Page 2 / 4</span></div>
+        </div>
+
+        <!-- PAGE 3: FULL N+1 EQUIPMENT SCHEDULE, AUXILIARIES & UNIT OPEX/m3 -->
+        <div class="pb-sheet">
+          <div class="pb-hero-bar">
+            <div>
+              <div class="pb-eyebrow">${vi ? "TRANG 3/4 · DANH MỤC THIẾT BỊ CHÍNH (N+1), PHỤ TRỢ & CHI PHÍ VẬN HÀNH (OPEX/m³)" : "PAGE 3/4 · FULL EQUIPMENT SCHEDULE (N+1), AUXILIARIES & UNIT OPEX"}</div>
+              <h2>${state.name}</h2>
+              <div class="pb-sub">${vi ? `Đĩa phân phối khí: ~${opex.diffuserCount} cái · Cột áp thổi khí ~${opex.blowerHeadM} mH₂O${opex.mbbrMediaM3 ? ` · Giá thể MBBR ~${opex.mbbrMediaM3} m³` : ""} · Ước tính OPEX: ${opex.totalVndM3.toLocaleString()} VNĐ/m³` : `Fine Diffusers: ~${opex.diffuserCount} pcs · Blower Head ~${opex.blowerHeadM} mH₂O${opex.mbbrMediaM3 ? ` · MBBR Media ~${opex.mbbrMediaM3} m³` : ""} · Est. OPEX: $${opex.totalUsdM3}/m³`}</div>
+            </div>
+            <div class="pb-kpi-strip">
+              <div class="pb-kpi"><div class="pb-kpi-lbl">${vi ? "Công suất đặt" : "Duty Power"}</div><div class="pb-kpi-val">${eng.installedProcessKw} kW</div></div>
+              <div class="pb-kpi"><div class="pb-kpi-lbl">${vi ? "Suất điện năng" : "Specific Energy"}</div><div class="pb-kpi-val">${eng.kwhPerM3} kWh/m³</div></div>
+              <div class="pb-kpi"><div class="pb-kpi-lbl">${vi ? "OPEX / m³" : "Unit OPEX"}</div><div class="pb-kpi-val">${vi ? `${opex.totalVndM3.toLocaleString()} đ` : `$${opex.totalUsdM3}`}</div></div>
+              <div class="pb-kpi"><div class="pb-kpi-lbl">${vi ? "Bùn ép 20%/ngày" : "20% Cake/d"}</div><div class="pb-kpi-val">${eng.sludgeCakeM3d} m³/d</div></div>
+            </div>
+          </div>
+          <div class="pb-body">
+            <div class="pb-two-col">
+              <div class="pb-card">
+                <div class="pb-sec-title">${vi ? "6. Danh Mục Thiết Bị Cơ Điện Chính (Chuẩn Dự Phòng N+1)" : "6. Main Mechanical & Electrical Equipment Schedule (N+1)"}</div>
+                <table class="pb-tbl">
+                  <thead><tr><th>Tag</th><th>${vi ? "Tên thiết bị" : "Equipment"}</th><th>${vi ? "Thông số / Lưu lượng / Cột áp" : "Duty Specification"}</th><th>${vi ? "Công suất" : "Power"}</th></tr></thead>
+                  <tbody>
+                    ${eng.equipment.map((e) => `<tr><td class="pb-mono">${e.tag}</td><td><b>${e.name}</b></td><td>${e.spec}</td><td class="pb-mono">${e.power}</td></tr>`).join("")}
+                    <tr><td class="pb-mono">DIFF-01</td><td><b>${vi ? "Hệ đĩa phân phối khí tinh" : "Fine-Bubble Diffuser Grid"}</b></td><td>~${opex.diffuserCount} ${vi ? `đĩa (3–4 Nm³/h/đĩa), cột áp máy thổi khí ~${opex.blowerHeadM} mH₂O` : `discs (3–4 Nm³/h/disc), blower head ~${opex.blowerHeadM} mH₂O`}</td><td class="pb-mono">EPDM/SUS</td></tr>
+                    ${opex.mbbrMediaM3 ? `<tr><td class="pb-mono">MED-01</td><td><b>${vi ? "Giá thể vi sinh di động MBBR" : "MBBR Bio-Media Carriers"}</b></td><td>~${opex.mbbrMediaM3} m³ (HDPE ≥500 m²/m³, ${vi ? "điền đầy ~30% + lưới chắn SUS304" : "~30% fill + SUS304 sieves"})</td><td class="pb-mono">HDPE</td></tr>` : ""}
+                    ${opex.needOdor ? `<tr><td class="pb-mono">ODR-01</td><td><b>${vi ? "Hệ thống thu & khử mùi 2 bậc" : "2-Stage Odor Scrubber"}</b></td><td>${vi ? "Tháp sinh học xơ dừa + tháp hóa chất NaOH + quạt hút ly tâm" : "Bio-filter + caustic NaOH scrubber + FRP exhaust fan"}</td><td class="pb-mono">1.5–3 kW</td></tr>` : ""}
+                    ${opex.needAutoMon ? `<tr><td class="pb-mono">MON-01</td><td><b>${vi ? "Trạm quan trắc nước thải tự động" : "Online Effluent Monitoring"}</b></td><td>${vi ? "Cảm biến liên tục pH, TSS, COD, NH₄⁺, Lưu lượng + Datalogger" : "Continuous pH, TSS, COD, NH₄⁺, Flow + SCADA Datalogger"}</td><td class="pb-mono">24/7</td></tr>` : ""}
+                  </tbody>
+                </table>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:7px;">
+                <div class="pb-card">
+                  <div class="pb-sec-title">${vi ? "7. Dự Trù Hóa Chất & Quản Lý Bùn Hàng Ngày" : "7. Daily Chemical Dosing & Sludge Balance"}</div>
+                  <table class="pb-tbl">
+                    <thead><tr><th>${vi ? "Hạng mục" : "Consumable"}</th><th>${vi ? "Lượng/ngày" : "Daily Qty"}</th><th>${vi ? "Mục đích kỹ thuật" : "Process Role"}</th></tr></thead>
+                    <tbody>
+                      <tr><td><b>NaOH / H₂SO₄</b></td><td class="pb-mono">${eng.phChemKgD} kg/d</td><td>${vi ? "Trung hòa pH đầu vào về 6,8–7,5" : "pH neutralization to 6.8–7.5"}</td></tr>
+                      <tr><td><b>PAC (Keo tụ)</b></td><td class="pb-mono">${eng.pacKgD} kg/d</td><td>${vi ? "Tách SS, màu, kim loại nặng/phốt pho" : "Coagulation of SS, color & TP"}</td></tr>
+                      <tr><td><b>NaHCO₃ (Đệm kiềm)</b></td><td class="pb-mono">${eng.nahco3KgD} kg/d</td><td>${vi ? "Bù kiềm Nitrat hóa (7,14 mg CaCO₃/mg NH₄)" : "Nitrification alkalinity buffer (7.14 rule)"}</td></tr>
+                      <tr><td><b>Polymer (Ép bùn)</b></td><td class="pb-mono">${eng.polymerKgD} kg/d</td><td>${vi ? "Tạo bông bùn trước máy ép bùn băng tải" : "Sludge conditioning for belt filter press"}</td></tr>
+                      <tr><td><b>NaOCl 10% / Ca(OCl)₂</b></td><td class="pb-mono">${eng.naoclLDay} L/d</td><td>${vi ? "Khử trùng Coliform (CT ≥ 30 phút)" : "Pathogen disinfection (≥30 min CT)"}</td></tr>
+                      <tr><td><b>${vi ? "Bùn dư & Bùn bánh 20%" : "WAS & 20% Dewatered Cake"}</b></td><td class="pb-mono">${eng.sludgeKgDs} kg DS · ${eng.sludgeCakeM3d} m³/d</td><td>${vi ? "Thu gom bể chứa bùn / ép băng tải" : "Thickener → belt press disposal"}</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="pb-card">
+                  <div class="pb-sec-title">${vi ? "8. Khái Toán Chi Phí Vận Hành Đơn Vị (OPEX / m³)" : "8. Preliminary Unit Operating Cost Breakdown (OPEX / m³)"}</div>
+                  <table class="pb-tbl">
+                    <thead><tr><th>${vi ? "Khoản mục OPEX" : "OPEX Component"}</th><th>USD / m³</th><th>${vi ? "Ước tính VNĐ / m³" : "Share"}</th></tr></thead>
+                    <tbody>
+                      <tr><td>${vi ? "Điện năng vận hành" : "Electrical Power"} (${eng.kwhPerM3} kWh/m³)</td><td class="pb-mono">$${opex.powerUsdM3}</td><td class="pb-mono">${vi ? `${Math.round(opex.powerUsdM3 * 25000).toLocaleString()} đ` : `${Math.round((opex.powerUsdM3 / Math.max(0.001, opex.totalUsdM3)) * 100)}%`}</td></tr>
+                      <tr><td>${vi ? "Hóa chất xử lý & khử trùng" : "Process & Disinfection Chemicals"}</td><td class="pb-mono">$${opex.chemUsdM3}</td><td class="pb-mono">${vi ? `${Math.round(opex.chemUsdM3 * 25000).toLocaleString()} đ` : `${Math.round((opex.chemUsdM3 / Math.max(0.001, opex.totalUsdM3)) * 100)}%`}</td></tr>
+                      <tr><td>${vi ? "Thu gom & xử lý bùn bánh" : "Sludge Cake Dewatering & Disposal"}</td><td class="pb-mono">$${opex.sludgeUsdM3}</td><td class="pb-mono">${vi ? `${Math.round(opex.sludgeUsdM3 * 25000).toLocaleString()} đ` : `${Math.round((opex.sludgeUsdM3 / Math.max(0.001, opex.totalUsdM3)) * 100)}%`}</td></tr>
+                      <tr><td>${vi ? "Nhân công, bảo trì & quỹ màng" : "Labor, Maintenance & Membrane Reserve"}</td><td class="pb-mono">$${opex.laborMaintUsdM3}</td><td class="pb-mono">${vi ? `${Math.round(opex.laborMaintUsdM3 * 25000).toLocaleString()} đ` : `${Math.round((opex.laborMaintUsdM3 / Math.max(0.001, opex.totalUsdM3)) * 100)}%`}</td></tr>
+                      <tr style="background:#eff6ff;"><td><b>${vi ? "TỔNG CHI PHÍ VẬN HÀNH KHÁI TOÁN" : "TOTAL CONCEPT UNIT OPEX"}</b></td><td class="pb-mono"><b>$${opex.totalUsdM3} / m³</b></td><td class="pb-mono"><b>${vi ? `${opex.totalVndM3.toLocaleString()} đ / m³` : "100%"}</b></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="pb-footer"><span>${L.footerLeft}</span><span><b>${docCode}</b> · Page 3 / 4</span></div>
+        </div>
+
+        <!-- PAGE 4: AUTOMATED PRE-REVIEW AUDIT & SIGN-OFF BLOCK -->
+        <div class="pb-sheet">
+          <div class="pb-hero-bar">
+            <div>
+              <div class="pb-eyebrow">${vi ? "TRANG 4/4 · BẢNG TỰ RÀ SOÁT TRƯỚC THẨM TRA (PRE-REVIEW ENGINEERING AUDIT)" : "PAGE 4/4 · AUTOMATED PRE-REVIEW AUDIT & SUBMISSION SIGN-OFF"}</div>
+              <h2>${state.name}</h2>
+              <div class="pb-sub">${vi ? `Điểm sẵn sàng hồ sơ: ${aud.score}/100 · ${aud.grade} · Đối chiếu quy chuẩn & lỗi thẩm tra thực tế` : `Readiness Score: ${aud.score}/100 · ${aud.grade} · Process, Hydraulic, Civil & BOQ Audit`}</div>
+            </div>
+            <div class="pb-kpi-strip">
+              <div class="pb-kpi"><div class="pb-kpi-lbl">${vi ? "Điểm Rà Soát" : "Audit Score"}</div><div class="pb-kpi-val">${aud.score} / 100</div></div>
+              <div class="pb-kpi"><div class="pb-kpi-lbl">${vi ? "Lỗi nghiêm trọng" : "Critical Fails"}</div><div class="pb-kpi-val">${aud.fails}</div></div>
+              <div class="pb-kpi"><div class="pb-kpi-lbl">${vi ? "Lưu ý thẩm tra" : "Field Warnings"}</div><div class="pb-kpi-val">${aud.warns}</div></div>
+              <div class="pb-kpi"><div class="pb-kpi-lbl">${vi ? "Ngày kiểm tra" : "Audit Date"}</div><div class="pb-kpi-val">${dateStr}</div></div>
+            </div>
+          </div>
+          <div class="pb-body">
+            <div class="pb-two-col">
+              <div class="pb-card">
+                <div class="pb-sec-title">${vi ? "9. Đánh Giá Công Nghệ & Thủy Lực Theo Cấu Hình Hiện Tại" : "9. Live Configuration Process & Hydraulic Verification"}</div>
+                <table class="pb-tbl">
+                  <thead><tr><th>${vi ? "Mục" : "Area"}</th><th>${vi ? "Nội dung kiểm tra & Khuyến nghị" : "Check & Engineering Finding"}</th><th>${vi ? "KQ" : "Eval"}</th></tr></thead>
+                  <tbody>
+                    ${aud.items.map((it) => `<tr><td><b>${it.cat}</b></td><td><b>${it.title}</b><br/><span style="color:#475569;">${it.detail}</span></td><td><span class="pb-pill ${it.status === "pass" ? "pb-ok" : it.status === "warn" ? "pb-warn" : "pb-bad"}">${it.status === "pass" ? L.pass : it.status === "warn" ? (vi ? "LƯU Ý" : "WARN") : L.fail}</span></td></tr>`).join("")}
+                  </tbody>
+                </table>
+              </div>
+              <div class="pb-card">
+                <div class="pb-sec-title">${vi ? "10. Checklist Kết Cấu, Đấu Nối & Dự Toán Trước Khi Nộp Thẩm Tra" : "10. Civil, M&E & Estimate Pre-Submission Sign-Off"}</div>
+                <table class="pb-tbl">
+                  <thead><tr><th>#</th><th>${vi ? "Hạng mục bắt buộc rà soát (Kinh nghiệm Ban QLDA / Thẩm tra)" : "Mandatory Peer-Review Verification Item"}</th><th>☐</th></tr></thead>
+                  <tbody>
+                    ${aud.fieldChecklist.map((c, idx) => `<tr><td class="pb-mono">${idx + 1}</td><td>${c}</td><td style="text-align:center;">☐</td></tr>`).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="pb-sign-grid">
+              <div class="pb-sign-box"><b>${vi ? "NGƯỜI LẬP THIẾT KẾ / PROCESS ENGINEER" : "PREPARED BY (PROCESS ENGINEER)"}</b>${vi ? "Ký & ghi rõ họ tên · Ngày: ___/___/______" : "Signature & Date: ____/____/______"}</div>
+              <div class="pb-sign-box"><b>${vi ? "CHỦ TRÌ THIẾT KẾ / PRINCIPAL REVIEWER" : "CHECKED BY (PRINCIPAL ENGINEER)"}</b>${vi ? "Chứng chỉ hành nghề / PE No.: ____________" : "License / PE No.: _________________"}</div>
+              <div class="pb-sign-box"><b>${vi ? "XÁC NHẬN CHỦ ĐẦU TƯ / CLIENT APPROVAL" : "CLIENT / PEER-REVIEW APPROVAL"}</b>${vi ? "Phương án chọn: □ PA A   □ PA B" : "Selected Option: □ Opt A   □ Opt B"}</div>
+            </div>
+          </div>
+          <div class="pb-footer"><span>${L.footerLeft}</span><span><b>${docCode}</b> · Page 4 / 4 (WaterTech VIP Full BOD)</span></div>
+        </div>`
+        : `<div class="pb-upsell-strip">${vi ? "🔒 Bản miễn phí xuất Trang 1 (CAD 2D/3D + Cân bằng chất lượng). Kích hoạt WaterTech VIP tại watertechexplained.tech để mở khóa trọn bộ Báo cáo BOD 4 trang (So sánh A vs. B + OPEX/m³ + Rà soát trước Thẩm tra)!" : "🔒 Free tier exports Page 1 (2D/3D CAD + Mass Balance). Activate WaterTech VIP at watertechexplained.tech to unlock the full 4-Page BOD Report (Option A vs. B + Unit OPEX/m³ + Pre-Review Engineering Audit)!"}</div>`;
+
       root.innerHTML = `
         <div class="pb-sheet">
           <div class="pb-hero-bar">
             <div>
-              <div class="pb-eyebrow">${L.eyebrow}</div>
+              <div class="pb-eyebrow">${L.eyebrow}${isVip ? " · PAGE 1 / 4" : ""}</div>
               <h2>${state.name}</h2>
               <div class="pb-sub">${L.sub}</div>
             </div>
@@ -3009,9 +3468,11 @@
 
           <div class="pb-footer">
             <span>${L.footerLeft}</span>
-            <span><b>${docCode}</b> · ${eng.std.label}</span>
+            <span><b>${docCode}</b> · ${eng.std.label}${isVip ? " · Page 1 / 4" : ""}</span>
           </div>
+          ${!isVip ? vipPagesHtml : ""}
         </div>
+        ${isVip ? vipPagesHtml : ""}
       `;
 
       // Ensure both raster images finish decoding before launching browser print dialog
@@ -3531,7 +3992,208 @@
     drawScene();
   }
 
+  // ── Project Scenario Manager (localStorage + JSON Export/Import) ──
+  const PROJ_STORE_KEY = "wt_builder_projects_v1";
+  const FREE_MAX_PROJS = 2;
+
+  function loadSavedProjects() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(PROJ_STORE_KEY) || "[]");
+      return Array.isArray(arr) ? arr : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function renderSavedProjectsSelect(selectId) {
+    const sel = document.getElementById("savedProjSelect");
+    if (!sel) return;
+    const list = loadSavedProjects();
+    const vi = isVi();
+    sel.innerHTML =
+      `<option value="">${vi ? `Phương án đã lưu (${list.length})` : `Saved Scenarios (${list.length})`}</option>` +
+      list.map((p) => `<option value="${p.id}">${p.name} (${p.state.flow_m3d} m³/d · ${p.state.bio_mode})</option>`).join("");
+    if (selectId) sel.value = selectId;
+  }
+
+  function initProjectManager() {
+    const pInp = document.getElementById("projNameInput");
+    const sel = document.getElementById("savedProjSelect");
+    const msg = document.getElementById("projMsg");
+    const setMsg = (t) => { if (msg) msg.textContent = t; };
+
+    if (pInp) {
+      pInp.value = state.name;
+      pInp.addEventListener("input", () => {
+        const v = pInp.value.trim();
+        state.name = v || "Custom WWTP Scenario";
+        plantTitle.textContent = state.name;
+      });
+    }
+
+    document.getElementById("btnSaveProj")?.addEventListener("click", async () => {
+      const vi = isVi();
+      const name = (pInp?.value || state.name || "Custom Scenario").trim();
+      state.name = name;
+      plantTitle.textContent = name;
+      const list = loadSavedProjects();
+      const existingIdx = list.findIndex((p) => p.name.toLowerCase() === name.toLowerCase());
+      const isVip = await verifyBuilderVipKey(false);
+      if (existingIdx < 0 && !isVip && list.length >= FREE_MAX_PROJS) {
+        setMsg(vi ? `🔒 Bản miễn phí lưu tối đa ${FREE_MAX_PROJS} phương án — mở VIP để lưu không giới hạn!` : `🔒 Free tier saves up to ${FREE_MAX_PROJS} scenarios — unlock VIP for unlimited projects!`);
+        openVipPromptForCsv();
+        return;
+      }
+      const entry = {
+        id: existingIdx >= 0 ? list[existingIdx].id : `p_${Date.now()}`,
+        name,
+        savedAt: new Date().toISOString().slice(0, 10),
+        state: JSON.parse(JSON.stringify(state)),
+      };
+      if (existingIdx >= 0) list[existingIdx] = entry;
+      else list.unshift(entry);
+      localStorage.setItem(PROJ_STORE_KEY, JSON.stringify(list));
+      renderSavedProjectsSelect(entry.id);
+      setMsg(vi ? `✓ Đã lưu "${name}" (${list.length} phương án)` : `✓ Saved "${name}" (${list.length} scenarios)`);
+    });
+
+    document.getElementById("btnLoadProj")?.addEventListener("click", () => {
+      const vi = isVi();
+      const id = sel?.value;
+      if (!id) return;
+      const hit = loadSavedProjects().find((p) => p.id === id);
+      if (!hit || !hit.state) return;
+      state = JSON.parse(JSON.stringify(hit.state));
+      clearActivePreset();
+      syncUI();
+      setMsg(vi ? `✓ Đã mở "${hit.name}"` : `✓ Loaded "${hit.name}"`);
+    });
+
+    document.getElementById("btnDelProj")?.addEventListener("click", () => {
+      const vi = isVi();
+      const id = sel?.value;
+      if (!id) return;
+      const next = loadSavedProjects().filter((p) => p.id !== id);
+      localStorage.setItem(PROJ_STORE_KEY, JSON.stringify(next));
+      renderSavedProjectsSelect("");
+      setMsg(vi ? "✓ Đã xóa phương án đã chọn" : "✓ Deleted selected scenario");
+    });
+
+    document.getElementById("btnExportProjJson")?.addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${(state.name || "watertech_scenario").replace(/[^a-z0-9_-]+/gi, "_").slice(0, 48)}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 800);
+    });
+
+    const impInput = document.getElementById("importProjFile");
+    document.getElementById("btnImportProjJson")?.addEventListener("click", () => impInput?.click());
+    impInput?.addEventListener("change", () => {
+      const file = impInput.files && impInput.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "{}"));
+          if (!parsed || typeof parsed.flow_m3d !== "number" || !Array.isArray(parsed.stages)) {
+            throw new Error("invalid schema");
+          }
+          state = Object.assign(JSON.parse(JSON.stringify(PRESETS.resort_mbbr)), parsed);
+          clearActivePreset();
+          syncUI();
+          setMsg(isVi() ? `✓ Đã nạp tệp "${state.name}"` : `✓ Imported "${state.name}"`);
+        } catch (_) {
+          setMsg(isVi() ? "⚠️ Tệp JSON không đúng định dạng Process Builder" : "⚠️ Invalid Process Builder JSON file");
+        }
+        impInput.value = "";
+      };
+      reader.readAsText(file);
+    });
+
+    renderSavedProjectsSelect("");
+  }
+
+  // ── Step-0 Facility Flow Demand Calculator ──
+  function initDemandCalculator() {
+    const tog = document.getElementById("demandToggleBtn");
+    const body = document.getElementById("demandBody");
+    const arrow = document.getElementById("demandArrow");
+    const selType = document.getElementById("demType");
+    const inpUnits = document.getElementById("demUnits");
+    const inpRate = document.getElementById("demRate");
+    const inpStaff = document.getElementById("demStaff");
+    const inpRet = document.getElementById("demReturn");
+    const resBox = document.getElementById("demResultBox");
+    if (!tog || !body || !selType) return;
+
+    const PROFILES = {
+      hotel:    { uLbl: "Guests / Occupancy", rLbl: "Unit Demand (L/cap·d)", sLbl: "Staff (75 L/d)", units: 600, rate: 300, staff: 130, staffRate: 75, ret: 0.85, kh: 2.0, fog: 45, nh4: 45, bod: 260, cod: 480, title: "Hotel / Resort WWTP" },
+      hospital: { uLbl: "Hospital Beds", rLbl: "Unit Demand (L/bed·d)", sLbl: "Staff (75 L/d)", units: 500, rate: 550, staff: 250, staffRate: 75, ret: 0.90, kh: 1.8, fog: 40, nh4: 95, bod: 220, cod: 380, title: "Hospital Medical WWTP" },
+      dorm:     { uLbl: "Residents / Students", rLbl: "Unit Demand (L/cap·d)", sLbl: "Canteen Meals (25 L)", units: 2500, rate: 150, staff: 1200, staffRate: 25, ret: 0.85, kh: 1.6, fog: 30, nh4: 42, bod: 240, cod: 440, title: "Residential / Dormitory WWTP" },
+      ind:      { uLbl: "Industrial Area (ha)", rLbl: "Unit Flow (m³/ha·d)", sLbl: "Occupancy (%)", units: 25, rate: 30, staff: 80, staffRate: 0, ret: 0.85, kh: 1.8, fog: 55, nh4: 35, bod: 320, cod: 750, title: "Industrial Cluster WWTP" },
+    };
+
+    function calcDemand() {
+      const k = selType.value || "hotel";
+      const pr = PROFILES[k] || PROFILES.hotel;
+      const u = Math.max(1, Number(inpUnits.value) || 0);
+      const r = Math.max(1, Number(inpRate.value) || 0);
+      const s = Math.max(0, Number(inpStaff.value) || 0);
+      const ret = Math.max(0.5, Math.min(1.0, Number(inpRet.value) || 0.85));
+      let qRaw = k === "ind" ? u * r * (Math.min(100, s) / 100) : (u * r + s * pr.staffRate) / 1000;
+      const qWw = Math.max(50, Math.min(10000, Math.round((qRaw * ret) / 10) * 10));
+      const qPeakH = ((qWw / 24) * pr.kh).toFixed(1);
+      if (resBox) {
+        resBox.textContent = isVi()
+          ? `Lưu lượng tính toán Q_tb: ${qWw.toLocaleString()} m³/d · Q_đỉnh (${pr.kh}×): ${qPeakH} m³/h`
+          : `Calculated Q_avg: ${qWw.toLocaleString()} m³/d · Q_peak (${pr.kh}×): ${qPeakH} m³/h`;
+      }
+      return { qWw, pr };
+    }
+
+    selType.addEventListener("change", () => {
+      const pr = PROFILES[selType.value] || PROFILES.hotel;
+      document.getElementById("demUnitsLbl").textContent = pr.uLbl;
+      document.getElementById("demRateLbl").textContent = pr.rLbl;
+      document.getElementById("demStaffLbl").textContent = pr.sLbl;
+      inpUnits.value = pr.units;
+      inpRate.value = pr.rate;
+      inpStaff.value = pr.staff;
+      inpRet.value = pr.ret;
+      calcDemand();
+    });
+    [inpUnits, inpRate, inpStaff, inpRet].forEach((el) => el.addEventListener("input", calcDemand));
+
+    tog.addEventListener("click", () => {
+      const open = body.classList.toggle("open");
+      if (arrow) arrow.textContent = open ? "▴" : "▾";
+    });
+
+    document.getElementById("btnApplyDemand")?.addEventListener("click", () => {
+      const { qWw, pr } = calcDemand();
+      state.flow_m3d = qWw;
+      state.peak_factor = pr.kh;
+      state.fog_mgl = pr.fog;
+      state.nh4_mgl = pr.nh4;
+      state.bod_mgl = pr.bod;
+      state.cod_mgl = pr.cod;
+      state.name = `${qWw.toLocaleString()} m³/d ${pr.title} (${state.bio_mode})`;
+      if (selType.value === "hospital" && !state.stages.includes("anoxic")) state.stages.push("anoxic");
+      if (selType.value === "ind" && !state.stages.includes("coag")) state.stages.push("coag");
+      clearActivePreset();
+      syncUI();
+      const msg = document.getElementById("projMsg");
+      if (msg) msg.textContent = isVi() ? `✓ Đã áp dụng lưu lượng ${qWw.toLocaleString()} m³/d vào sơ đồ` : `✓ Applied ${qWw.toLocaleString()} m³/d demand basis`;
+    });
+
+    calcDemand();
+  }
+
   window.__SIM__ = { step };
+  initProjectManager();
+  initDemandCalculator();
   resizeCanvas();
   syncUI();
 
@@ -3549,7 +4211,7 @@
   }
 })();
 </script>
-<script defer src="../assets/i18n.js?v=32"></script>
+<script defer src="../assets/i18n.js?v=33"></script>
 <script defer src="../assets/watertech_chat.js?v=12"></script>
 </body>
 </html>
