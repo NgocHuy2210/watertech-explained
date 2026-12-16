@@ -2971,7 +2971,7 @@
           if (res.status === 429) {
             const isVi = uiLang === "vi";
             thinking.innerHTML = `
-              <div>${escapeHtml(data.error || (isVi ? "Bạn đã dùng hết 15 câu miễn phí hôm nay." : "Daily free limit reached (15 questions/day)."))}</div>
+              <div>${escapeHtml(data.error || (isVi ? "Bạn đã dùng hết 8 câu hỏi miễn phí hôm nay." : "Daily free limit reached (8 full-power questions/day)."))}</div>
               <div class="wt-vip-card">
                 <strong style="color:#fde68a;font-size:12.5px;">${isVi ? "⚡ Mở khóa 200 câu/ngày + Bản đồ Công thức PDF" : "⚡ Unlock 200 Q/day + Free Formula Map PDF"}</strong>
                 <div class="wt-vip-card-actions">
@@ -3450,7 +3450,7 @@
             return {
               ok: false,
               rateLimited: true,
-              error: data.error || (uiLang === "vi" ? "Bạn đã dùng hết 15 câu miễn phí hôm nay." : "Daily free limit reached."),
+              error: data.error || (uiLang === "vi" ? "Bạn đã dùng hết 8 câu hỏi miễn phí hôm nay." : "Daily free limit reached (8 questions/day)."),
             };
           }
           if (!res.ok) {

@@ -133,7 +133,7 @@
       vipProCol: "VIP / Pro ($12 Early Lifetime)",
       vipRows: [
         ["20 Interactive 60fps Labs", "All 20 Labs (5 languages)", "All 20 Labs + Early EP #14+ Labs"],
-        ["AI Tutor & Voice", "15 Q/day · 75 cards · 6 Neural TTS preview", "200 Q/day · Deep RAG (205+) · Hands-Free 2-Way Voice + 100 Neural TTS/day & 15 cloud threads"],
+        ["AI Tutor & Voice", "8 full-power Q/day (205+ RAG) · 6 Neural TTS preview", "200 Q/day (25×) · Deep RAG (205+) · Hands-Free 2-Way Voice + 100 Neural TTS/day & 15 cloud threads"],
         ["Study Pack & Mock Exam", "Preview: 3 modules, 4 traps, 5Q quiz", "Full 12-module PDF handbook + 25 worked traps + 25Q timed exam + 6 offline calculators"],
         ["2D/3D Plant Builder", "2 AI builds/day · 2 saved projects · 1-page PDF", "50 AI builds/day · Unlimited saved projects · 4-Page Executive BOD PDF (A vs. B, OPEX/m³ & Pre-Review Audit) + Excel/CSV"],
         ["Upcoming Pro Tools", "Core labs only", "100% included FREE forever (zero extra fees)"],
@@ -198,7 +198,7 @@
       vipProCol: "Thành viên VIP / Pro (249k / $12 trọn đời)",
       vipRows: [
         ["20 mô phỏng 60fps", "Đầy đủ 20 bài (5 ngôn ngữ)", "Toàn bộ + truy cập sớm các bài mới (EP #14+)"],
-        ["Trợ lý AI & Voice", "15 câu/ngày · 75 thẻ · 6 lượt giọng Neural thử", "200 câu/ngày · Deep RAG (205+ thẻ QCVN/EPA) · Đàm thoại 2 chiều rảnh tay + 100 giọng Neural/ngày & 15 phiên"],
+        ["Trợ lý AI & Voice", "8 câu full sức mạnh/ngày (205+ thẻ) · 6 giọng Neural thử", "200 câu/ngày (gấp 25×) · Deep RAG (205+ thẻ QCVN/EPA) · Đàm thoại 2 chiều + 100 giọng Neural/ngày & 15 phiên"],
         ["Study Pack & Thi thử", "Xem thử 3 chuyên đề + 4 bài giải + đề 5 câu", "Trọn bộ 12 chuyên đề in PDF + 25 bài giải bẫy thi + Đề 25 câu bấm giờ + 6 máy tính offline"],
         ["Dựng sơ đồ 2D/3D", "2 lượt AI/ngày · lưu 2 dự án · PDF 1 trang", "50 lượt AI/ngày · Lưu không giới hạn dự án · Báo cáo BOD PDF 4 trang (A vs. B, OPEX/m³ & Checklist Thẩm tra) + Excel/CSV"],
         ["Công cụ mới tương lai", "Các bài mô phỏng cơ bản", "Tặng miễn phí trọn đời mọi tính năng VIP mới (không thu thêm phí!)"],
@@ -263,7 +263,7 @@
       vipProCol: "Miembro VIP / Pro ($12 pago único)",
       vipRows: [
         ["20 simulaciones 60fps", "Acceso completo (5 idiomas)", "Todo + acceso anticipado EP #14+"],
-        ["Tutor IA y Voz", "15 preguntas/día · 75 fichas · 6 pruebas Voz Neural", "200 preguntas/día · Deep RAG (205+) · Voz manos libres 2 vías + 100 Voz Neural/día y 15 hilos"],
+        ["Tutor IA y Voz", "8 consultas completas/día (205+ RAG) · 6 Voz Neural", "200 consultas/día (25×) · Deep RAG (205+) · Voz manos libres 2 vías + 100 Voz Neural/día y 15 hilos"],
         ["Study Pack y Examen", "Vista previa: 3 módulos, 4 trampas, 5P", "12 módulos PDF + 25 soluciones paso a paso + examen 25P + 6 calculadoras offline"],
         ["Constructor 2D/3D", "2 IA/día · 2 proyectos · PDF 1 pág.", "50 IA/día · Proyectos ilimitados · BOD PDF 4 págs. (A vs. B, OPEX/m³ y Auditoría previa) + Excel/CSV"],
         ["Futuras herramientas", "Solo laboratorios base", "100% incluidas GRATIS para siempre"],
@@ -327,7 +327,7 @@
       vipProCol: "VIP / Pro ($12 先行買切り)",
       vipRows: [
         ["20種の60fpsラボ", "全20ラボ利用可 (5言語)", "全ラボ + 新作EP #14+先行公開"],
-        ["AIチューター＆音声", "1日15回・75カード・音声試用6回", "1日200回・Deep RAG (205+)・ハンズフリー双方向音声＋1日100回ニューラル音声＆15スレッド同期"],
+        ["AIチューター＆音声", "1日8回フル機能 (205+ RAG)・音声試用6回", "1日200回 (25倍)・Deep RAG (205+)・ハンズフリー双方向音声＋1日100回ニューラル音声＆15スレッド同期"],
         ["Study Pack＆模試", "試用: 3章・4問解説・5問クイズ", "全12章PDF + 25問ステップ解説 + 25問制限時間模試 + 計算機6種"],
         ["2D/3D フロー生成", "1日2回・2件保存・1頁PDF", "1日50回・無制限保存・4頁BOD PDF（A vs. B・OPEX/m³・事前照査）+ Excel/CSV"],
         ["今後の新機能", "基本ラボのみ", "今後追加されるVIPツールを永久無料で自動解放"],
@@ -391,7 +391,7 @@
       vipProCol: "VIP / Pro ($12 早鸟买断)",
       vipRows: [
         ["20 个 60fps 实验室", "全部 20 个免费使用 (5语言)", "全部 + 抢先体验 EP #14+ 新实验"],
-        ["AI 工程导师与语音", "15 次/天 · 75 张卡 · 每日 6 次自然语音试用", "200 次/天 · 深度 RAG (205+) · 免提双向语音对话 + 100 次自然语音/天 & 15 组云同步"],
+        ["AI 工程导师与语音", "每日 8 次满血提问 (205+ RAG) · 6 次自然语音试用", "每日 200 次 (25倍) · 深度 RAG (205+) · 免提双向语音对话 + 100 次自然语音/天 & 15 组云同步"],
         ["Study Pack 与模考", "试看 3 章 + 4 道例题 + 5 题小测", "完整 12 章可打印 PDF + 25 道陷阱详解 + 25 题计时模考 + 6 款离线计算器"],
         ["2D/3D 工艺生成器", "每日 2 次 · 存 2 方案 · 1 页 PDF", "每日 50 次 · 无限保存方案 · 4 页 BOD PDF（A/B 对比、单位 OPEX 与预审清单）+ Excel/CSV"],
         ["后续重磅新工具", "仅基础仿真", "终身免费自动解锁后续全部 VIP 新功能"],
