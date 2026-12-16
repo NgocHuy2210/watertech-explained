@@ -18,7 +18,7 @@
   if (!FILE || !FILE.endsWith(".html")) return;
 
   const TOUR_API = "https://api.watertechexplained.tech/tour-audio";
-  const DATA_URL = "../assets/lab_tours.json?v=1";
+  const DATA_URL = "../assets/lab_tours.json?v=2";
   const SILENT_WAV = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
 
   const UI = {
@@ -580,12 +580,10 @@
 
   function getStepContent(step) {
     const lang = getLang();
-    const isVi = lang === "vi";
-    return {
-      title: (isVi ? step.title_vi : step.title_en) || step.title_en || step.title_vi || "",
-      text: (isVi ? step.vi : step.en) || step.en || step.vi || "",
-      audioLang: isVi ? "vi" : "en",
-    };
+    const title = step[`title_${lang}`] || step.title_en || step.title_vi || "";
+    const text = step[lang] || step.en || step.vi || "";
+    const audioLang = step[lang] ? lang : "en";
+    return { title, text, audioLang };
   }
 
   function pulseEl(el) {
