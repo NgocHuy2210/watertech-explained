@@ -20,8 +20,9 @@
     return;
   }
 
-  const NEWS_ENDPOINT =
-    (window.WATERTECH_CHAT_ENDPOINT || "https://api.watertechexplained.tech").replace(/\/$/, "") + "/env-news";
+  const API_BASE = (window.WATERTECH_CHAT_ENDPOINT || "https://api.watertechexplained.tech").replace(/\/$/, "");
+  const NEWS_ENDPOINT = API_BASE + "/env-news";
+  const NEWS_AUDIO_ENDPOINT = API_BASE + "/env-news-audio";
 
   const STATIONS = [
     {
@@ -346,6 +347,9 @@
   let newsIdx = 0;
   let newsSpeakTimer = null;
   let newsRunToken = 0;
+  let newsAudioEl = null;
+  let newsAudioStatus = ""; // "" | "loading" | "playing" | "fallback"
+  let prefetchedAudioUrl = "";
 
   const STYLE = `
     .wt-audio-pill {
@@ -956,9 +960,42 @@
     if (noiseFilter) noiseFilter.frequency.setTargetAtTime(st.filterHz || 700, ctx.currentTime, 0.35);
   }
 
+  function ensureNewsAudioEl() {
+    if (!newsAudioEl) {
+      newsAudioEl = new Audio();
+      newsAudioEl.preload = "auto";
+      newsAudioEl.crossOrigin = "anonymous";
+    }
+    return newsAudioEl;
+  }
+
+  function unlockNewsAudioForIOS() {
+    try {
+      const a = ensureNewsAudioEl();
+      if (a.paused && !a.src) {
+        // Tiny silent WAV unlock on user gesture for iOS Safari
+        a.src = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+        a.volume = 0.01;
+        const p = a.play();
+        if (p && typeof p.then === "function") p.then(() => { a.pause(); }).catch(() => {});
+      }
+    } catch (_) {}
+  }
+
   function stopNewsSpeech() {
     newsRunToken++;
+    newsAudioStatus = "";
     if (newsSpeakTimer) { clearTimeout(newsSpeakTimer); newsSpeakTimer = null; }
+    if (newsAudioEl) {
+      try {
+        newsAudioEl.onended = null;
+        newsAudioEl.onerror = null;
+        newsAudioEl.onplaying = null;
+        newsAudioEl.pause();
+        newsAudioEl.removeAttribute("src");
+        newsAudioEl.load();
+      } catch (_) {}
+    }
     try {
       if (window.speechSynthesis) window.speechSynthesis.cancel();
     } catch (_) {}
@@ -1028,6 +1065,13 @@
     return [lead, item.title + ".", body].filter(Boolean).join(" ");
   }
 
+  function prefetchNextNewsAudio(countryCode, nextStoryIdx) {
+    const url = `${NEWS_AUDIO_ENDPOINT}?country=${encodeURIComponent(countryCode)}&idx=${nextStoryIdx}`;
+    if (prefetchedAudioUrl === url) return;
+    prefetchedAudioUrl = url;
+    fetch(url, { mode: "cors" }).catch(() => {});
+  }
+
   function speakNewsQueue(withIntro) {
     stopNewsSpeech();
     if (!isPlaying || getStation().type !== "news") return;
@@ -1036,54 +1080,56 @@
     const items = (newsCache[cfg.code] && newsCache[cfg.code].items) || cfg.fallback;
     if (!items.length) return;
     newsIdx = newsIdx % items.length;
+    if (!newsVoiceEnabled) {
+      renderRadioPanel();
+      return;
+    }
+
+    newsAudioStatus = "loading";
     renderRadioPanel();
 
-    if (!newsVoiceEnabled || !("speechSynthesis" in window)) return;
+    const audioUrl = `${NEWS_AUDIO_ENDPOINT}?country=${encodeURIComponent(cfg.code)}&idx=${newsIdx}`;
+    const a = ensureNewsAudioEl();
+    a.volume = Math.min(1, Math.max(0.35, volume * 2.4));
 
-    const item = items[newsIdx];
-    const chunks = splitIntoSentences(buildBroadcastScript(cfg, item, withIntro));
-    if (!chunks.length) return;
-
-    const voices = window.speechSynthesis.getVoices() || [];
-    const prefix = cfg.speechLang.slice(0, 2).toLowerCase();
-    const hitVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(prefix));
-
-    let chunkPos = 0;
-    const speakNextChunk = () => {
+    const advanceToNext = () => {
       if (token !== newsRunToken || !isPlaying || getStation().type !== "news") return;
-      if (chunkPos >= chunks.length) {
-        // Finished full article -> play brief news chime & advance to next story
-        newsIdx = (newsIdx + 1) % items.length;
-        newsSpeakTimer = setTimeout(() => {
-          if (token !== newsRunToken || !isPlaying || getStation().type !== "news") return;
-          if (ctx && ctx.state === "running") {
-            playTone(660, ctx.currentTime, 0.14, "sine", 0.05, 1200, false);
-            playTone(880, ctx.currentTime + 0.12, 0.18, "sine", 0.05, 1200, false);
-          }
-          speakNewsQueue(false);
-        }, 1800);
-        return;
-      }
-      try {
-        const u = new SpeechSynthesisUtterance(chunks[chunkPos++]);
-        u.lang = cfg.speechLang;
-        u.rate = cfg.code === "vn" ? 1.0 : 0.98;
-        u.volume = Math.min(1, Math.max(0.3, volume * 2.2));
-        if (hitVoice) u.voice = hitVoice;
-        u.onend = () => speakNextChunk();
-        u.onerror = () => {
-          if (token !== newsRunToken) return;
-          newsSpeakTimer = setTimeout(() => {
-            if (token === newsRunToken && isPlaying && getStation().type === "news") {
-              newsIdx = (newsIdx + 1) % items.length;
-              renderRadioPanel();
-            }
-          }, 6000);
-        };
-        window.speechSynthesis.speak(u);
-      } catch (_) {}
+      newsIdx = (newsIdx + 1) % items.length;
+      newsSpeakTimer = setTimeout(() => {
+        if (token !== newsRunToken || !isPlaying || getStation().type !== "news") return;
+        if (ctx && ctx.state === "running") {
+          playTone(660, ctx.currentTime, 0.14, "sine", 0.05, 1200, false);
+          playTone(880, ctx.currentTime + 0.12, 0.18, "sine", 0.05, 1200, false);
+        }
+        speakNewsQueue(false);
+      }, 1600);
     };
-    speakNextChunk();
+
+    a.onplaying = () => {
+      if (token !== newsRunToken) return;
+      newsAudioStatus = "playing";
+      renderRadioPanel();
+      // Warm Cloudflare Edge cache for the next story while current story plays!
+      prefetchNextNewsAudio(cfg.code, (newsIdx + 1) % items.length);
+    };
+    a.onended = () => advanceToNext();
+    a.onerror = () => {
+      if (token !== newsRunToken || !isPlaying || getStation().type !== "news") return;
+      // Graceful fallback to music bed + advance cleanly (never ugly robotic TTS unless user explicitly asks)
+      newsAudioStatus = "fallback";
+      renderRadioPanel();
+      newsSpeakTimer = setTimeout(() => advanceToNext(), 9000);
+    };
+
+    a.src = audioUrl;
+    const playProm = a.play();
+    if (playProm && typeof playProm.catch === "function") {
+      playProm.catch(() => {
+        if (token !== newsRunToken) return;
+        newsAudioStatus = "fallback";
+        renderRadioPanel();
+      });
+    }
   }
 
   function startSequencer() {
@@ -1120,6 +1166,7 @@
   }
 
   async function startAudio(withStatic = false) {
+    unlockNewsAudioForIOS();
     ensureAudioGraph();
     if (!ctx) return;
     if (ctx.state === "suspended") {
@@ -1211,6 +1258,9 @@
     localStorage.setItem("wt_audio_vol", String(volume));
     if (ctx && masterGain && isPlaying) {
       masterGain.gain.setTargetAtTime(volume, ctx.currentTime, 0.08);
+    }
+    if (newsAudioEl) {
+      newsAudioEl.volume = Math.min(1, Math.max(0.35, volume * 2.4));
     }
     document.querySelectorAll(".wt-audio-vol, .wt-rad-vol-wide").forEach((el) => {
       el.value = String(volume);
@@ -1323,6 +1373,7 @@
         <div class="wt-news-ctrls">
           <button type="button" class="wt-news-act" id="wt-news-voice-tog">${newsVoiceEnabled ? L.voiceOn : L.voiceOff}</button>
           <button type="button" class="wt-news-act" id="wt-news-next">${L.nextStory}</button>
+          ${newsActive && newsAudioStatus === "loading" ? `<span style="font-size:10px;color:var(--primary);font-weight:700;">⏳ Studio AI…</span>` : newsActive && newsAudioStatus === "playing" ? `<span style="font-size:10px;color:#10b981;font-weight:700;">● Neural HD</span>` : ""}
         </div>
         <div class="wt-news-list">${newsListHtml}</div>
       </div>
