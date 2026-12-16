@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WaterTech Explained — Redirecting…</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <script>
+    (function () {
+      var KNOWN_PATHS = [
+        "/index.html",
+        "/study_pack.html",
+        "/privacy.html",
+        "/assets/formula_map.html",
+        "/simulations/aeration_vfd_lab.html",
+        "/simulations/aerotank_ecosystem.html",
+        "/simulations/alkalinity_nitrification_lab.html",
+        "/simulations/cooling_tower_reuse_lab.html",
+        "/simulations/custom_process_builder.html",
+        "/simulations/daf_flotation_lab.html",
+        "/simulations/egg_sewer_hydraulics.html",
+        "/simulations/exam_math_intuition_lab.html",
+        "/simulations/grit_chamber_vortex.html",
+        "/simulations/h2s_sewer_corrosion_lab.html",
+        "/simulations/hydraulic_profile_lab.html",
+        "/simulations/mbr_fouling_lab.html",
+        "/simulations/monolithic_plant_3d.html",
+        "/simulations/monolithic_plant_v3.html",
+        "/simulations/newater_multibarrier_lab.html",
+        "/simulations/oxygen_zones_triad.html",
+        "/simulations/septic_slots_cutaway.html",
+        "/simulations/sludge_dewatering_lab.html",
+        "/simulations/tank_buoyancy_lab.html",
+        "/simulations/uasb_biogas_lab.html"
+      ];
+
+      function norm(p) {
+        return p
+          .replace(/^\/watertech-explained(?=\/|$)/i, "")
+          .replace(/\/+/g, "/")
+          .replace(/[_-\s]+/g, "")
+          .replace(/\.html?$/i, "")
+          .toLowerCase();
+      }
+
+      var rawPath = window.location.pathname || "/";
+      var key = norm(rawPath);
+      var suffix = (window.location.search || "") + (window.location.hash || "");
+
+      // Strip legacy /watertech-explained prefix on custom domain
+      if (/^\/watertech-explained(\/|$)/i.test(rawPath)) {
+        var stripped = rawPath.replace(/^\/watertech-explained/i, "") || "/";
+        if (stripped === "/") {
+          window.location.replace("/" + suffix);
+          return;
+        }
+      }
+
+      // Match underscore-stripped or hyphenated URLs (e.g. LinkedIn Little Text stripping `_`)
+      for (var i = 0; i < KNOWN_PATHS.length; i++) {
+        if (norm(KNOWN_PATHS[i]) === key) {
+          window.location.replace(KNOWN_PATHS[i] + suffix);
+          return;
+        }
+      }
+
+      // Also match bare slug without /simulations/ prefix (e.g. /sludgedewateringlab -> /simulations/sludge_dewatering_lab.html)
+      var baseKey = key.replace(/^\/simulations\//, "/");
+      for (var j = 0; j < KNOWN_PATHS.length; j++) {
+        var kp = norm(KNOWN_PATHS[j]).replace(/^\/simulations\//, "/");
+        if (kp === baseKey) {
+          window.location.replace(KNOWN_PATHS[j] + suffix);
+          return;
+        }
+      }
+    })();
+  </script>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #07111e;
+      color: #e2e8f0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      padding: 24px;
+    }
+    .card {
+      max-width: 520px;
+      width: 100%;
+      background: rgba(15, 28, 46, 0.94);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    h1 { margin: 0 0 8px; font-size: 22px; color: #f8fafc; }
+    p { margin: 0 0 18px; color: #94a3b8; font-size: 14px; line-height: 1.55; }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    a {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      color: #06131f;
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+    }
+    a.sec {
+      color: #e2e8f0;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>WaterTech Explained · Interactive Labs</h1>
+    <p>The page you requested moved or had a shortened link formatting issue. Open the live Engineering Lab Hub below:</p>
+    <div class="btns">
+      <a href="/">🚀 Open All 20 Interactive Labs</a>
+      <a class="sec" href="/simulations/custom_process_builder.html">⚙️ 2D/3D Process Builder</a>
+      <a class="sec" href="/study_pack.html">📘 Visual Study Pack</a>
+    </div>
+  </div>
+</body>
+</html>
