@@ -29,7 +29,7 @@
 
   const BASE_ENDPOINT = (
     window.WATERTECH_CHAT_ENDPOINT ||
-    "https://watertech-chat.wonderful19922.workers.dev"
+    "https://api.watertechexplained.tech"
   ).replace(/\/+$/, "");
   const PRESENCE_URL = `${BASE_ENDPOINT}/presence`;
 

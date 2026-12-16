@@ -1767,7 +1767,7 @@
       } else {
         // Direct lightweight fallback if watertech_chat.js hasn't loaded yet
         try {
-          const ep = window.WATERTECH_CHAT_ENDPOINT || "https://watertech-chat.wonderful19922.workers.dev";
+          const ep = window.WATERTECH_CHAT_ENDPOINT || "https://api.watertechexplained.tech";
           const r = await fetch(ep, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -1958,7 +1958,7 @@
         res = await chatApi.submitRebuttal(payload);
       } else {
         try {
-          const ep = (window.WATERTECH_CHAT_ENDPOINT || "https://watertech-chat.wonderful19922.workers.dev").replace(/\/+$/, "");
+          const ep = (window.WATERTECH_CHAT_ENDPOINT || "https://api.watertechexplained.tech").replace(/\/+$/, "");
           const r = await fetch(`${ep}/kb-feedback`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },

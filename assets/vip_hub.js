@@ -13,7 +13,7 @@
   }
 
   const ENDPOINT =
-    window.WATERTECH_CHAT_ENDPOINT || "https://watertech-chat.wonderful19922.workers.dev";
+    window.WATERTECH_CHAT_ENDPOINT || "https://api.watertechexplained.tech";
   const GUMROAD_URL = "https://wonderfulsoul.gumroad.com/l/watertech-vip";
 
   const KEY_STORAGE = "wt_pro_key";

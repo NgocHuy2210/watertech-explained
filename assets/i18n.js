@@ -1802,7 +1802,7 @@
         !document.querySelector('script[src*="canvas_interact.js"]')
       ) {
         const ci = document.createElement("script");
-        ci.src = "../assets/canvas_interact.js?v=8";
+        ci.src = "../assets/canvas_interact.js?v=9";
         ci.defer = true;
         document.body.appendChild(ci);
       }
@@ -1823,7 +1823,7 @@
       !document.querySelector('script[src*="presence_ping.js"]')
     ) {
       const pp = document.createElement("script");
-      pp.src = isSim ? "../assets/presence_ping.js?v=1" : "assets/presence_ping.js?v=1";
+      pp.src = isSim ? "../assets/presence_ping.js?v=2" : "assets/presence_ping.js?v=2";
       pp.defer = true;
       document.body.appendChild(pp);
     }

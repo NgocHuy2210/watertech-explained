@@ -15,7 +15,7 @@
   }
 
   const DEFAULT_ENDPOINT =
-    window.WATERTECH_CHAT_ENDPOINT || "https://watertech-chat.wonderful19922.workers.dev";
+    window.WATERTECH_CHAT_ENDPOINT || "https://api.watertechexplained.tech";
 
   const isInSimDir = location.pathname.includes("/simulations/");
   const KB_URL = isInSimDir ? "../assets/public_kb.json" : "assets/public_kb.json";
