@@ -872,15 +872,16 @@
         left: 50%;
         bottom: max(12px, env(safe-area-inset-bottom, 0px));
         transform: translateX(-50%);
-        width: min(356px, calc(100vw - 24px));
-        height: 44px;
+        width: auto;
+        max-width: calc(100vw - 28px);
+        height: 40px;
         z-index: 9998;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
+        display: inline-flex;
+        align-items: stretch;
         border-radius: 999px;
         overflow: hidden;
-        border: 1px solid rgba(255, 255, 255, 0.22);
-        box-shadow: 0 10px 28px rgba(2, 6, 23, 0.52);
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        box-shadow: 0 8px 24px rgba(2, 6, 23, 0.45);
         transition: opacity 0.18s ease, transform 0.18s ease;
       }
       body.wt-chat-open #wt-mobile-dock,
@@ -893,17 +894,16 @@
       #wt-mobile-dock .wt-md-half {
         border: none;
         margin: 0;
-        padding: 0 10px;
+        padding: 0 14px;
         height: 100%;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         gap: 6px;
-        font: 800 12.5px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font: 800 12px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         cursor: pointer;
         white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        flex: 0 0 auto;
         -webkit-tap-highlight-color: transparent;
       }
       #wt-mobile-dock .wt-md-half:active {
