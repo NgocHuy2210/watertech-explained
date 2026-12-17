@@ -1,5 +1,5 @@
 {
-  "version": "1.7",
+  "version": "1.8",
   "channel": "@WaterTechExplained",
   "site_url": "https://watertechexplained.tech/",
   "card_count": 78,
@@ -171,7 +171,21 @@
         "be",
         "aerotank",
         "consumes"
-      ]
+      ],
+      "edges": {
+        "upstream": [
+          "TB-05",
+          "PRO-BIO-07",
+          "PRO-BIO-02"
+        ],
+        "failures": [
+          "TB-09"
+        ],
+        "controls": [
+          "PRO-ADV-15",
+          "PRO-EXP-15"
+        ]
+      }
     },
     {
       "id": "TB-05",
@@ -298,7 +312,20 @@
         "bun",
         "lang",
         "ii"
-      ]
+      ],
+      "edges": {
+        "upstream": [
+          "PRO-HW-03",
+          "PRO-HW-10"
+        ],
+        "failures": [
+          "PRO-BIO-03"
+        ],
+        "controls": [
+          "PRO-HW-05",
+          "PRO-EXP-19"
+        ]
+      }
     },
     {
       "id": "TB-08",
@@ -467,7 +494,21 @@
         "hoc",
         "hay",
         "hoa"
-      ]
+      ],
+      "edges": {
+        "upstream": [
+          "PRO-HW-04",
+          "PRO-ADV-15"
+        ],
+        "failures": [
+          "PRO-BIO-12",
+          "PRO-CASE-05"
+        ],
+        "controls": [
+          "TB-30",
+          "PRO-ADV-27"
+        ]
+      }
     },
     {
       "id": "TB-12",
@@ -595,7 +636,16 @@
         "dinh",
         "xuong",
         "chu"
-      ]
+      ],
+      "edges": {
+        "failures": [
+          "TB-55"
+        ],
+        "controls": [
+          "TB-32",
+          "PRO-EXP-35"
+        ]
+      }
     },
     {
       "id": "TB-15",
@@ -637,7 +687,17 @@
         "khi",
         "dot",
         "khong"
-      ]
+      ],
+      "edges": {
+        "upstream": [
+          "TB-11",
+          "PRO-ADV-01"
+        ],
+        "failures": [
+          "PRO-CASE-05",
+          "PRO-EXP-35"
+        ]
+      }
     },
     {
       "id": "TB-16",
@@ -763,7 +823,17 @@
         "do",
         "am",
         "tu"
-      ]
+      ],
+      "edges": {
+        "failures": [
+          "PRO-SL-02",
+          "PRO-HW-04"
+        ],
+        "controls": [
+          "TB-53",
+          "PRO-EXP-37"
+        ]
+      }
     },
     {
       "id": "TB-19",
@@ -896,7 +966,14 @@
         "animated",
         "flow",
         "diagram"
-      ]
+      ],
+      "edges": {
+        "related_lab": [
+          "TB-30",
+          "TB-49",
+          "PRO-ADV-27"
+        ]
+      }
     },
     {
       "id": "LAB-AEROTANK_ECOSYSTEM",
@@ -945,7 +1022,14 @@
         "bulking",
         "vs.",
         "rising"
-      ]
+      ],
+      "edges": {
+        "related_lab": [
+          "TB-46",
+          "PRO-BIO-01",
+          "PRO-BIO-02"
+        ]
+      }
     },
     {
       "id": "LAB-MONOLITHIC_PLANT_V3",
@@ -994,7 +1078,14 @@
         "compartment",
         "to",
         "inspect"
-      ]
+      ],
+      "edges": {
+        "related_lab": [
+          "TB-28",
+          "PRO-HW-04",
+          "PRO-BIO-09"
+        ]
+      }
     },
     {
       "id": "LAB-COOLING_TOWER_REUSE_LAB",
@@ -1044,7 +1135,27 @@
         "crusts",
         "chiller",
         "tubes"
-      ]
+      ],
+      "edges": {
+        "upstream": [
+          "PRO-ADV-06",
+          "PRO-US-03"
+        ],
+        "controls": [
+          "PRO-EXP-45",
+          "PRO-EXP-42",
+          "TB-54"
+        ],
+        "standards": [
+          "PRO-US-02",
+          "PRO-VN-02"
+        ],
+        "related_lab": [
+          "EX-03",
+          "TB-24",
+          "PRO-EX-03"
+        ]
+      }
     },
     {
       "id": "LAB-EXAM_MATH_INTUITION_LAB",
@@ -1092,7 +1203,14 @@
         "live",
         "on",
         "the"
-      ]
+      ],
+      "edges": {
+        "related_lab": [
+          "EX-01",
+          "EX-02",
+          "TB-44"
+        ]
+      }
     },
     {
       "id": "LAB-MONOLITHIC_PLANT_3D",
@@ -1189,7 +1307,13 @@
         "release",
         "collapse",
         "aerotank"
-      ]
+      ],
+      "edges": {
+        "related_lab": [
+          "PRO-BIO-05",
+          "PRO-EXP-15"
+        ]
+      }
     },
     {
       "id": "LAB-OXYGEN_ZONES_TRIAD",
@@ -1237,7 +1361,14 @@
         "biogas",
         "production",
         "side"
-      ]
+      ],
+      "edges": {
+        "related_lab": [
+          "PRO-BIO-07",
+          "PRO-BIO-08",
+          "PRO-ADV-08"
+        ]
+      }
     },
     {
       "id": "LAB-HYDRAULIC_PROFILE_LAB",
@@ -1285,7 +1416,14 @@
         "line",
         "from",
         "headworks"
-      ]
+      ],
+      "edges": {
+        "related_lab": [
+          "TB-34",
+          "TB-37",
+          "PRO-HW-07"
+        ]
+      }
     },
     {
       "id": "LAB-TANK_BUOYANCY_LAB",
@@ -1333,7 +1471,13 @@
         "tons",
         "of",
         "archimedes"
-      ]
+      ],
+      "edges": {
+        "related_lab": [
+          "PRO-ENG-01",
+          "PRO-EXP-44"
+        ]
+      }
     },
     {
       "id": "LAB-NEWATER_MULTIBARRIER_LAB",
@@ -1382,7 +1526,14 @@
         "uv",
         "aop",
         "live"
-      ]
+      ],
+      "edges": {
+        "related_lab": [
+          "TB-25",
+          "PRO-ADV-06",
+          "PRO-ADV-07"
+        ]
+      }
     },
     {
       "id": "LAB-MBR_FOULING_LAB",
@@ -1429,7 +1580,13 @@
         "000",
         "mg",
         "mlss"
-      ]
+      ],
+      "edges": {
+        "related_lab": [
+          "PRO-HW-01",
+          "PRO-BIO-10"
+        ]
+      }
     },
     {
       "id": "LAB-UASB_BIOGAS_LAB",
@@ -1476,7 +1633,14 @@
         "to",
         "watch",
         "mm"
-      ]
+      ],
+      "edges": {
+        "related_lab": [
+          "TB-29",
+          "PRO-BIO-12",
+          "PRO-SL-03"
+        ]
+      }
     },
     {
       "id": "LAB-AERATION_VFD_LAB",
@@ -1524,7 +1688,14 @@
         "with",
         "an",
         "animated"
-      ]
+      ],
+      "edges": {
+        "related_lab": [
+          "TB-33",
+          "PRO-BIO-13",
+          "PRO-BIO-14"
+        ]
+      }
     },
     {
       "id": "LAB-DAF_FLOTATION_LAB",
@@ -1572,7 +1743,13 @@
         "50",
         "to",
         "flash"
-      ]
+      ],
+      "edges": {
+        "related_lab": [
+          "PRO-HW-05",
+          "PRO-EXP-19"
+        ]
+      }
     },
     {
       "id": "LAB-SLUDGE_DEWATERING_LAB",
@@ -1620,7 +1797,14 @@
         "dose",
         "12",
         "kg"
-      ]
+      ],
+      "edges": {
+        "related_lab": [
+          "TB-52",
+          "TB-53",
+          "PRO-SL-01"
+        ]
+      }
     },
     {
       "id": "LAB-GRIT_CHAMBER_VORTEX",
@@ -1669,7 +1853,12 @@
         "target",
         "exactly",
         "sinking"
-      ]
+      ],
+      "edges": {
+        "related_lab": [
+          "PRO-HW-02"
+        ]
+      }
     },
     {
       "id": "LAB-EGG_SEWER_HYDRAULICS",
@@ -1717,7 +1906,14 @@
         "max",
         "capacity",
         "and"
-      ]
+      ],
+      "edges": {
+        "related_lab": [
+          "TB-36",
+          "PRO-HW-06",
+          "PRO-EXP-06"
+        ]
+      }
     },
     {
       "id": "LAB-H2S_SEWER_CORROSION_LAB",
@@ -1765,7 +1961,14 @@
         "1.5",
         "sulfuric",
         "acid"
-      ]
+      ],
+      "edges": {
+        "related_lab": [
+          "TB-32",
+          "TB-41",
+          "TB-55"
+        ]
+      }
     },
     {
       "id": "LAB-SEPTIC_SLOTS_CUTAWAY",
@@ -1813,7 +2016,14 @@
         "mm",
         "at",
         "3.0"
-      ]
+      ],
+      "edges": {
+        "related_lab": [
+          "TB-42",
+          "PRO-HW-03",
+          "PRO-HW-10"
+        ]
+      }
     },
     {
       "id": "EX-01",
@@ -1839,7 +2049,14 @@
         "math",
         "lbs/day",
         "tai luong"
-      ]
+      ],
+      "edges": {
+        "related_lab": [
+          "LAB-EXAM_MATH_INTUITION_LAB",
+          "EX-02",
+          "TB-44"
+        ]
+      }
     },
     {
       "id": "EX-02",
@@ -1866,7 +2083,14 @@
         "volume",
         "cot ap",
         "may bom"
-      ]
+      ],
+      "edges": {
+        "related_lab": [
+          "LAB-EXAM_MATH_INTUITION_LAB",
+          "EX-01",
+          "TB-44"
+        ]
+      }
     },
     {
       "id": "EX-03",
@@ -1897,7 +2121,27 @@
         "cti",
         "thap giai nhiet",
         "tai su dung"
-      ]
+      ],
+      "edges": {
+        "upstream": [
+          "PRO-ADV-06",
+          "PRO-US-03"
+        ],
+        "controls": [
+          "PRO-EXP-45",
+          "PRO-EXP-42",
+          "TB-54"
+        ],
+        "standards": [
+          "PRO-US-02",
+          "PRO-VN-02"
+        ],
+        "related_lab": [
+          "LAB-COOLING_TOWER_REUSE_LAB",
+          "TB-24",
+          "PRO-EX-03"
+        ]
+      }
     },
     {
       "id": "TB-24",
@@ -1927,7 +2171,14 @@
         "on dinh nuoc",
         "cooling",
         "boiler"
-      ]
+      ],
+      "edges": {
+        "related_lab": [
+          "LAB-COOLING_TOWER_REUSE_LAB",
+          "EX-03",
+          "PRO-EX-03"
+        ]
+      }
     },
     {
       "id": "TB-25",
@@ -1955,7 +2206,14 @@
         "loc ap luc",
         "rua nguoc",
         "khi nuoc"
-      ]
+      ],
+      "edges": {
+        "related_lab": [
+          "LAB-NEWATER_MULTIBARRIER_LAB",
+          "PRO-ADV-06",
+          "PRO-ADV-07"
+        ]
+      }
     },
     {
       "id": "TB-26",
@@ -2038,7 +2296,14 @@
         "cai tao",
         "nang cong suat",
         "bun hoat tinh"
-      ]
+      ],
+      "edges": {
+        "related_lab": [
+          "LAB-MONOLITHIC_PLANT_V3",
+          "PRO-HW-04",
+          "PRO-BIO-09"
+        ]
+      }
     },
     {
       "id": "TB-29",
@@ -2065,7 +2330,14 @@
         "cau can",
         "phan bon",
         "nuoc tach bun"
-      ]
+      ],
+      "edges": {
+        "related_lab": [
+          "LAB-UASB_BIOGAS_LAB",
+          "PRO-BIO-12",
+          "PRO-SL-03"
+        ]
+      }
     },
     {
       "id": "TB-30",
@@ -2094,7 +2366,21 @@
         "cod kho phan huy",
         "nuoc ri rac",
         "det nhuom"
-      ]
+      ],
+      "edges": {
+        "upstream": [
+          "PRO-CASE-05",
+          "PRO-ADV-01"
+        ],
+        "standards": [
+          "PRO-VN-02"
+        ],
+        "related_lab": [
+          "LAB-CUSTOM_PROCESS_BUILDER",
+          "TB-49",
+          "PRO-ADV-27"
+        ]
+      }
     },
     {
       "id": "TB-31",
@@ -2150,7 +2436,14 @@
         "khu mui",
         "thap hap thu",
         "mui hoi"
-      ]
+      ],
+      "edges": {
+        "related_lab": [
+          "LAB-H2S_SEWER_CORROSION_LAB",
+          "TB-41",
+          "TB-55"
+        ]
+      }
     },
     {
       "id": "TB-33",
@@ -2178,7 +2471,14 @@
         "tiet kiem dien",
         "dong phat",
         "thu hoi nang luong"
-      ]
+      ],
+      "edges": {
+        "related_lab": [
+          "LAB-AERATION_VFD_LAB",
+          "PRO-BIO-13",
+          "PRO-BIO-14"
+        ]
+      }
     },
     {
       "id": "TB-34",
@@ -2225,7 +2525,14 @@
         "van",
         "toc",
         "kinh"
-      ]
+      ],
+      "edges": {
+        "related_lab": [
+          "LAB-HYDRAULIC_PROFILE_LAB",
+          "TB-37",
+          "PRO-HW-07"
+        ]
+      }
     },
     {
       "id": "TB-35",
@@ -2319,7 +2626,14 @@
         "van",
         "toc",
         "tu"
-      ]
+      ],
+      "edges": {
+        "related_lab": [
+          "LAB-EGG_SEWER_HYDRAULICS",
+          "PRO-HW-06",
+          "PRO-EXP-06"
+        ]
+      }
     },
     {
       "id": "TB-37",
@@ -2365,7 +2679,14 @@
         "han",
         "he",
         "so"
-      ]
+      ],
+      "edges": {
+        "related_lab": [
+          "LAB-HYDRAULIC_PROFILE_LAB",
+          "TB-34",
+          "PRO-HW-07"
+        ]
+      }
     },
     {
       "id": "TB-38",
@@ -2550,7 +2871,14 @@
         "mui",
         "ong",
         "dung"
-      ]
+      ],
+      "edges": {
+        "related_lab": [
+          "LAB-H2S_SEWER_CORROSION_LAB",
+          "TB-32",
+          "TB-55"
+        ]
+      }
     },
     {
       "id": "TB-42",
@@ -2598,7 +2926,14 @@
         "be",
         "tach",
         "mo"
-      ]
+      ],
+      "edges": {
+        "related_lab": [
+          "LAB-SEPTIC_SLOTS_CUTAWAY",
+          "PRO-HW-03",
+          "PRO-HW-10"
+        ]
+      }
     },
     {
       "id": "TB-43",
@@ -2692,7 +3027,14 @@
         "si",
         "elec",
         "kw"
-      ]
+      ],
+      "edges": {
+        "related_lab": [
+          "LAB-EXAM_MATH_INTUITION_LAB",
+          "EX-01",
+          "EX-02"
+        ]
+      }
     },
     {
       "id": "TB-45",
@@ -2740,7 +3082,14 @@
         "trung",
         "mg",
         "free"
-      ]
+      ],
+      "edges": {
+        "related_lab": [
+          "LAB-EXAM_MATH_INTUITION_LAB",
+          "EX-01",
+          "EX-02"
+        ]
+      }
     },
     {
       "id": "TB-46",
@@ -2787,7 +3136,23 @@
         "tinh",
         "ml",
         "000"
-      ]
+      ],
+      "edges": {
+        "failures": [
+          "PRO-CASE-06",
+          "TB-06"
+        ],
+        "controls": [
+          "TB-05",
+          "PRO-BIO-07",
+          "PRO-BIO-04"
+        ],
+        "related_lab": [
+          "LAB-AEROTANK_ECOSYSTEM",
+          "PRO-BIO-01",
+          "PRO-BIO-02"
+        ]
+      }
     },
     {
       "id": "TB-47",
@@ -2834,7 +3199,14 @@
         "tran",
         "primary",
         "30"
-      ]
+      ],
+      "edges": {
+        "related_lab": [
+          "LAB-EXAM_MATH_INTUITION_LAB",
+          "EX-01",
+          "EX-02"
+        ]
+      }
     },
     {
       "id": "TB-48",
@@ -2929,7 +3301,14 @@
         "react",
         "settle",
         "45"
-      ]
+      ],
+      "edges": {
+        "related_lab": [
+          "LAB-CUSTOM_PROCESS_BUILDER",
+          "TB-30",
+          "PRO-ADV-27"
+        ]
+      }
     },
     {
       "id": "TB-50",
@@ -3070,7 +3449,14 @@
         "biogas",
         "srt",
         "15"
-      ]
+      ],
+      "edges": {
+        "related_lab": [
+          "LAB-SLUDGE_DEWATERING_LAB",
+          "TB-53",
+          "PRO-SL-01"
+        ]
+      }
     },
     {
       "id": "TB-53",
@@ -3117,7 +3503,14 @@
         "tam",
         "truc",
         "vit"
-      ]
+      ],
+      "edges": {
+        "related_lab": [
+          "LAB-SLUDGE_DEWATERING_LAB",
+          "TB-52",
+          "PRO-SL-01"
+        ]
+      }
     },
     {
       "id": "TB-54",
@@ -3164,7 +3557,17 @@
         "run",
         "5d",
         "upstream"
-      ]
+      ],
+      "edges": {
+        "controls": [
+          "PRO-EXP-42",
+          "PRO-EXP-45",
+          "PRO-EXP-33"
+        ],
+        "standards": [
+          "PRO-EXP-43"
+        ]
+      }
     },
     {
       "id": "TB-55",
@@ -3211,7 +3614,22 @@
         "che",
         "trong",
         "cong"
-      ]
+      ],
+      "edges": {
+        "failures": [
+          "TB-14",
+          "PRO-ENG-02",
+          "PRO-EXP-35"
+        ],
+        "controls": [
+          "PRO-HW-08"
+        ],
+        "related_lab": [
+          "LAB-H2S_SEWER_CORROSION_LAB",
+          "TB-32",
+          "TB-41"
+        ]
+      }
     },
     {
       "id": "LAB-TANK_TETRIS_RETROFIT_LAB",
