@@ -500,7 +500,7 @@
   window.__SIM__ = {
     resize() { resize(); draw(); },
     setTargetParams(p) { applyStateObj(p); },
-    applyCue(c) { applyStateObj(c); },
+    applyCue(c) { if (c && c.params) applyStateObj(c.params); applyStateObj(c); },
     setProgress(pct) { if (progFill) progFill.style.width = `${Math.max(0, Math.min(100, Number(pct) || 0)).toFixed(2)}%`; },
     setChapter(p, s, t) { applyStateObj({ pill: p, sub: s, caption: t }); },
     warmup(n, dt = 1 / 60) { for (let i = 0; i < n; i++) step(dt); draw(); },
