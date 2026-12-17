@@ -43,6 +43,8 @@
       pause: "Tạm dừng",
       mute: "Tắt giọng đọc",
       unmute: "Bật giọng đọc",
+      ccShow: "Hiện phụ đề chữ",
+      ccHide: "Ẩn phụ đề chữ",
     },
     en: {
       btn: "60s Guided Tour",
@@ -65,6 +67,8 @@
       pause: "Pause",
       mute: "Mute voice",
       unmute: "Unmute voice",
+      ccShow: "Show captions",
+      ccHide: "Hide captions",
     },
     es: {
       btn: "Tour Guiado 60s",
@@ -87,6 +91,8 @@
       pause: "Pausar",
       mute: "Silenciar",
       unmute: "Activar voz",
+      ccShow: "Mostrar subtítulos",
+      ccHide: "Ocultar subtítulos",
     },
     ja: {
       btn: "60秒ガイド",
@@ -109,6 +115,8 @@
       pause: "一時停止",
       mute: "ミュート",
       unmute: "音声オン",
+      ccShow: "字幕を表示",
+      ccHide: "字幕を隠す",
     },
     zh: {
       btn: "60秒语音导览",
@@ -131,6 +139,8 @@
       pause: "暂停",
       mute: "静音",
       unmute: "开启语音",
+      ccShow: "显示字幕",
+      ccHide: "隐藏字幕",
     },
   };
 
@@ -323,20 +333,20 @@
       animation: wtTourHiPulse 1.2s ease-out 2 !important;
     }
 
-    /* Bottom-docked Interactive Subtitle & Transport Bar */
+    /* Bottom-docked Slim Mini-Player & Collapsible Subtitle Dock */
     #wt-tour-dock {
       position: fixed;
       left: 50%;
-      bottom: max(12px, env(safe-area-inset-bottom, 0px));
+      bottom: max(10px, env(safe-area-inset-bottom, 0px));
       transform: translateX(-50%);
-      width: min(620px, calc(100vw - 20px));
+      width: min(560px, calc(100vw - 20px));
       z-index: 99975;
-      background: rgba(8, 21, 38, 0.95);
+      background: rgba(8, 21, 38, 0.94);
       color: var(--fg, #eaf4fc);
       border: 1px solid rgba(56, 189, 248, 0.45);
-      border-radius: 14px;
-      padding: 10px 13px 11px;
-      box-shadow: 0 16px 40px rgba(2, 6, 23, 0.62);
+      border-radius: 16px;
+      padding: 7px 10px 8px;
+      box-shadow: 0 12px 32px rgba(2, 6, 23, 0.58);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -345,16 +355,16 @@
     }
     #wt-tour-dock.open {
       display: block;
-      animation: wtTourDockUp 0.22s ease;
+      animation: wtTourDockUp 0.2s ease;
     }
     body.wt-ci-fs-active #wt-tour-dock {
-      bottom: max(66px, calc(env(safe-area-inset-bottom, 0px) + 60px));
+      bottom: max(64px, calc(env(safe-area-inset-bottom, 0px) + 58px));
     }
     html[data-wt-mode="light"] #wt-tour-dock {
       background: rgba(255, 255, 255, 0.97);
       color: #0f172a;
       border-color: rgba(2, 132, 199, 0.42);
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.18);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
     }
     @keyframes wtTourDockUp {
       from { opacity: 0; transform: translate(-50%, 10px); }
@@ -364,26 +374,26 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-      flex-wrap: wrap;
+      gap: 6px;
+      flex-wrap: nowrap;
     }
     .wt-td-meta {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       min-width: 0;
-      flex: 1 1 200px;
+      flex: 1 1 auto;
+      cursor: pointer;
     }
     .wt-td-pill {
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.04em;
-      padding: 2px 7px;
+      letter-spacing: 0.03em;
+      padding: 2px 6px;
       border-radius: 999px;
-      background: rgba(16, 185, 129, 0.2);
+      background: rgba(16, 185, 129, 0.22);
       color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.42);
+      border: 1px solid rgba(16, 185, 129, 0.45);
       white-space: nowrap;
       flex: 0 0 auto;
     }
@@ -393,7 +403,7 @@
       border-color: rgba(5, 150, 105, 0.35);
     }
     .wt-td-title {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--fg, #eaf4fc);
       white-space: nowrap;
@@ -406,27 +416,27 @@
     .wt-td-ctrls {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       flex: 0 0 auto;
     }
     .wt-td-status {
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 600;
       color: var(--muted, #8fb1cc);
-      margin-right: 4px;
+      margin-right: 3px;
       white-space: nowrap;
     }
     html[data-wt-mode="light"] .wt-td-status {
       color: #475569;
     }
     .wt-td-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
       border: 1px solid var(--border, #1e3a5f);
       background: var(--card2, #0c1c31);
       color: var(--fg, #eaf4fc);
-      font-size: 12.5px;
+      font-size: 11.5px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -438,14 +448,26 @@
       border-color: var(--primary, #38bdf8);
       background: rgba(56, 189, 248, 0.16);
     }
+    .wt-td-btn.cc-on {
+      background: rgba(56, 189, 248, 0.24);
+      border-color: rgba(56, 189, 248, 0.65);
+      color: #7dd3fc;
+      font-weight: 800;
+      font-size: 10px;
+    }
+    .wt-td-btn.wt-td-cc {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
     .wt-td-btn.primary {
       background: linear-gradient(135deg, #10b981, #0284c7);
       border-color: transparent;
       color: #ffffff;
       width: auto;
-      padding: 0 10px;
+      padding: 0 8px;
       font-weight: 700;
-      font-size: 11.5px;
+      font-size: 11px;
     }
     html[data-wt-mode="light"] .wt-td-btn {
       background: #f1f5f9;
@@ -456,29 +478,42 @@
       background: #e0f2fe;
       border-color: #0284c7;
     }
+    html[data-wt-mode="light"] .wt-td-btn.cc-on {
+      background: #e0f2fe;
+      border-color: #0284c7;
+      color: #0369a1;
+    }
     html[data-wt-mode="light"] .wt-td-btn.primary {
       background: linear-gradient(135deg, #059669, #0284c7);
       color: #ffffff;
       border-color: transparent;
     }
     .wt-td-body {
-      font-size: 13px;
-      line-height: 1.48;
+      display: none;
+      font-size: 12.2px;
+      line-height: 1.44;
       color: var(--fg, #e2effa);
-      margin-bottom: 9px;
-      max-height: 82px;
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      max-height: 68px;
       overflow-y: auto;
+    }
+    #wt-tour-dock.cc-open .wt-td-body {
+      display: block;
     }
     html[data-wt-mode="light"] .wt-td-body {
       color: #1e293b;
+      border-top-color: #e2e8f0;
     }
     .wt-td-segs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      gap: 5px;
+      margin-top: 7px;
     }
     .wt-td-seg {
-      height: 5px;
+      height: 3.5px;
       border-radius: 999px;
       background: rgba(148, 163, 184, 0.25);
       border: none;
@@ -510,8 +545,10 @@
     }
     @media (max-width: 560px) {
       .wt-td-status { display: none; }
-      #wt-tour-dock { padding: 9px 11px 10px; }
-      .wt-td-body { font-size: 12.2px; max-height: 76px; }
+      #wt-tour-dock { padding: 6px 9px 7px; border-radius: 14px; }
+      .wt-td-btn { width: 25px; height: 25px; font-size: 11px; }
+      .wt-td-title { font-size: 11.5px; }
+      .wt-td-body { font-size: 11.8px; max-height: 62px; }
     }
   `;
 
@@ -521,6 +558,7 @@
   let active = false;
   let paused = false;
   let muted = false;
+  let showCaptions = false;
   let finished = false;
   let compact = false;
   let stepIdx = 0;
@@ -789,15 +827,16 @@
     dockEl.setAttribute("aria-live", "polite");
     dockEl.innerHTML = `
       <div class="wt-td-top">
-        <div class="wt-td-meta">
+        <div class="wt-td-meta" data-act="cc">
           <span class="wt-td-pill"></span>
           <span class="wt-td-title"></span>
         </div>
         <div class="wt-td-ctrls">
           <span class="wt-td-status"></span>
           <button type="button" class="wt-td-btn" data-act="prev">⏮</button>
-          <button type="button" class="wt-td-btn" data-act="toggle">⏸</button>
+          <button type="button" class="wt-td-btn wt-td-toggle" data-act="toggle">⏸</button>
           <button type="button" class="wt-td-btn" data-act="next">⏭</button>
+          <button type="button" class="wt-td-btn wt-td-cc" data-act="cc">CC</button>
           <button type="button" class="wt-td-btn" data-act="mute">🔊</button>
           <button type="button" class="wt-td-btn" data-act="close">✕</button>
         </div>
@@ -812,7 +851,10 @@
         if (act === "prev") prevStep();
         else if (act === "next") nextStep();
         else if (act === "toggle") togglePause();
-        else if (act === "mute") toggleMute();
+        else if (act === "cc") {
+          showCaptions = !showCaptions;
+          renderDock();
+        } else if (act === "mute") toggleMute();
         else if (act === "close") stopTour();
         else if (act === "replay") startTour(0);
         return;
@@ -844,11 +886,19 @@
     const titleEl = d.querySelector(".wt-td-title");
     const bodyEl = d.querySelector(".wt-td-body");
     const segsEl = d.querySelector(".wt-td-segs");
-    const toggleBtn = d.querySelector('[data-act="toggle"]');
+    const toggleBtn = d.querySelector(".wt-td-toggle");
+    const ccBtn = d.querySelector(".wt-td-cc");
     const muteBtn = d.querySelector('[data-act="mute"]');
     const prevBtn = d.querySelector('[data-act="prev"]');
     const nextBtn = d.querySelector('[data-act="next"]');
     const closeBtn = d.querySelector('[data-act="close"]');
+
+    const ccOpen = showCaptions || muted;
+    d.classList.toggle("cc-open", ccOpen);
+    if (ccBtn) {
+      ccBtn.classList.toggle("cc-on", ccOpen);
+      ccBtn.title = ccOpen ? L.ccHide : L.ccShow;
+    }
 
     if (prevBtn) prevBtn.title = L.prev;
     if (nextBtn) nextBtn.title = L.next;
