@@ -35,7 +35,7 @@
   // ── 1. Homepage (index.html) UI Dictionary ──
   const UI_TEXT = {
     en: {
-      labsCount: "21 Labs",
+      labsCount: "22 Labs",
       searchPlaceholder: "Search labs, formulas (8.34, SVI, MBBR, SiO₂, H₂S)...",
       askAiTutor: "Ask AI Tutor",
       heroTitle: "See How Water Infrastructure Actually Works",
@@ -43,14 +43,14 @@
         "Interactive 60fps process simulations built by practicing environmental engineers. Drag real operating controls, trigger plant failures, or ask the AI Tutor on the right for design formulas & standard criteria.",
       startHere: "Start Here — Choose Your Track",
       pathExamTitle: "Operator & FE Exam Prep",
-      pathExamCount: "4 Labs →",
-      pathExamDesc: "8.34 Davidson Pie, 7.14 Alkalinity pH crash, SVI/F:M bulking, and Anoxic vs. Anaerobic redox.",
+      pathExamCount: "5 Labs →",
+      pathExamDesc: "8.34 Davidson Pie, Chlorine CT (T₁₀) & Javen duty trap, 7.14 Alkalinity pH crash, SVI/F:M bulking, and Anoxic redox.",
       pathReuseTitle: "Industrial & Data Center Reuse",
       pathReuseCount: "5 Labs →",
       pathReuseDesc: "Cooling tower SiO₂ ceilings, Split-Stream RO, Singapore NEWater, MBR TMP fouling, DAF & UASB.",
       pathDesignTitle: "Plant Design & Civil CAD",
-      pathDesignCount: "6 Labs →",
-      pathDesignDesc: "500 m³/d Underground MBBR (2D + 3D), 60 → 100 m³/d Tank Tetris Retrofit, HGL Profile & Buoyancy.",
+      pathDesignCount: "7 Labs →",
+      pathDesignDesc: "500 m³/d Underground MBBR (2D + 3D), Tank Tetris 60→100 m³/d Retrofit, Chlorine CT, HGL Profile & Buoyancy.",
       tabAll: "All",
       tabHydraulics: "Headworks & Hydraulics",
       tabBiology: "Biology & Aeration",
@@ -62,7 +62,7 @@
       openLab: "Open Lab →",
       askAi: "Ask AI",
       emptyMsg: "No simulations matched your filter. Try keywords like 8.34, MBBR, SVI, SiO₂, or ask the AI Tutor on the right.",
-      resetBtn: "Show All 21 Labs",
+      resetBtn: "Show All 22 Labs",
       footerCopy: "© WaterTech Explained · Open Interactive Engineering Labs",
       footerYt: "YouTube Channel",
       footerPrivacy: "Privacy",
@@ -85,22 +85,22 @@
       ],
     },
     vi: {
-      labsCount: "21 bài lab",
+      labsCount: "22 bài lab",
       searchPlaceholder: "Tìm bài mô phỏng, công thức (8,34, SVI, MBBR, SiO₂, H₂S)...",
       askAiTutor: "Hỏi trợ lý AI",
       heroTitle: "Hiểu bản chất công trình xử lý nước qua mô phỏng 60fps",
       heroSub:
-        "21 mô phỏng kỹ thuật tương tác do kỹ sư môi trường thực chiến xây dựng. Trực tiếp điều chỉnh thông số vận hành, tái hiện sự cố công trình hoặc trao đổi với Trợ lý AI bên phải theo TCVN/QCVN.",
+        "22 mô phỏng kỹ thuật tương tác do kỹ sư môi trường thực chiến xây dựng. Trực tiếp điều chỉnh thông số vận hành, tái hiện sự cố công trình hoặc trao đổi với Trợ lý AI bên phải theo TCVN/QCVN.",
       startHere: "Chọn nhanh theo mục tiêu học tập",
       pathExamTitle: "Ôn thi vận hành & công thức cốt lõi",
-      pathExamCount: "4 bài lab →",
-      pathExamDesc: "Hiểu bản chất hệ số 8,34, sự cố tụt pH do thiếu độ kiềm (7,14), trương nở bùn (SVI, F/M) và phân biệt Hiếu khí – Thiếu khí – Kỵ khí.",
+      pathExamCount: "5 bài lab →",
+      pathExamDesc: "Hiểu bản chất 8,34, bẫy châm Clo CT & Javen, tụt pH thiếu kiềm 7,14, trương nở bùn (SVI, F/M) và Thiếu khí – Kỵ khí.",
       pathReuseTitle: "Tái sử dụng nước & công nghệ màng",
       pathReuseCount: "5 bài lab →",
       pathReuseDesc: "Xử lý nước cấp tháp giải nhiệt Data Center (giới hạn SiO₂ 150 mg/L), RO tách dòng, NEWater, màng MBR, tuyển nổi DAF và bể kỵ khí UASB.",
       pathDesignTitle: "Thiết kế trạm & bản vẽ CAD / thủy lực",
-      pathDesignCount: "6 bài lab →",
-      pathDesignDesc: "Trạm MBBR ngầm 500 m³/ngày (2D & 3D), Cải tạo Tank Tetris 60 → 100 m³/ngày (0 m² đất), trắc dọc thủy lực HGL và chống đẩy nổi.",
+      pathDesignCount: "7 bài lab →",
+      pathDesignDesc: "Trạm MBBR ngầm 500 m³/ngày (2D & 3D), Tank Tetris 60→100 m³/ngày, Khử trùng Clo CT, trắc dọc HGL và chống đẩy nổi.",
       tabAll: "Tất cả",
       tabHydraulics: "Tiền xử lý & Thủy lực",
       tabBiology: "Sinh học & Sục khí",
@@ -112,7 +112,7 @@
       openLab: "Mở mô phỏng →",
       askAi: "Hỏi AI",
       emptyMsg: "Không tìm thấy bài mô phỏng phù hợp. Hãy thử từ khóa 8.34, MBBR, SVI, SiO₂ hoặc hỏi trực tiếp Trợ lý AI bên phải.",
-      resetBtn: "Xem đủ 21 bài mô phỏng",
+      resetBtn: "Xem đủ 22 bài mô phỏng",
       footerCopy: "© WaterTech Explained · Thư viện mô phỏng kỹ thuật xử lý nước",
       footerYt: "Kênh YouTube",
       footerPrivacy: "Chính sách bảo mật",
@@ -134,22 +134,22 @@
       ],
     },
     es: {
-      labsCount: "21 labs",
+      labsCount: "22 labs",
       searchPlaceholder: "Buscar simulaciones o fórmulas (8.34, SVI, MBBR, SiO₂, H₂S)...",
       askAiTutor: "Tutor IA",
       heroTitle: "Entiende cómo funciona la infraestructura del agua en 60fps",
       heroSub:
-        "21 simulaciones interactivas diseñadas por ingenieros ambientales. Ajusta variables reales de operación, reproduce fallas de planta o consulta al Tutor IA a la derecha.",
+        "22 simulaciones interactivas diseñadas por ingenieros ambientales. Ajusta variables reales de operación, reproduce fallas de planta o consulta al Tutor IA a la derecha.",
       startHere: "Elige tu ruta de aprendizaje",
       pathExamTitle: "Examen de operador y fórmulas clave",
-      pathExamCount: "4 labs →",
-      pathExamDesc: "Regla 8.34, caída de pH por alcalinidad (7.14), esponjamiento SVI/F:M y zonas anóxica frente a anaerobia.",
+      pathExamCount: "5 labs →",
+      pathExamDesc: "Regla 8.34, desinfección CT (T₁₀) y bombeo por ciclos, pH 7.14, esponjamiento SVI/F:M y zonas anóxica/anaerobia.",
       pathReuseTitle: "Reúso industrial y tecnología de membranas",
       pathReuseCount: "5 labs →",
       pathReuseDesc: "Torres de enfriamiento (límite 150 mg/L SiO₂), RO dividida, NEWater, membranas MBR, DAF y UASB.",
       pathDesignTitle: "Diseño de plantas y CAD hidráulico",
-      pathDesignCount: "6 labs →",
-      pathDesignDesc: "Planta MBBR 500 m³/d (2D y 3D), Rehabilitación Tank Tetris 60→100 m³/d (0 m²), HGL y antiflotación.",
+      pathDesignCount: "7 labs →",
+      pathDesignDesc: "Planta MBBR 500 m³/d (2D y 3D), Tank Tetris 60→100 m³/d, Desinfección CT, perfil HGL y antiflotación.",
       tabAll: "Todos",
       tabHydraulics: "Pretratamiento e hidráulica",
       tabBiology: "Biología y aireación",
@@ -161,7 +161,7 @@
       openLab: "Abrir simulación →",
       askAi: "Preguntar IA",
       emptyMsg: "No hay simulaciones que coincidan. Prueba con 8.34, MBBR, SVI o pregunta al Tutor IA.",
-      resetBtn: "Ver las 21 simulaciones",
+      resetBtn: "Ver las 22 simulaciones",
       footerCopy: "© WaterTech Explained · Simuladores interactivos de ingeniería del agua",
       footerYt: "Canal de YouTube",
       footerPrivacy: "Privacidad",
@@ -183,22 +183,22 @@
       ],
     },
     ja: {
-      labsCount: "21 ラボ",
+      labsCount: "22 ラボ",
       searchPlaceholder: "シミュレーション・公式を検索 (8.34, SVI, MBBR, SiO₂, H₂S)...",
       askAiTutor: "AIチューター",
       heroTitle: "水処理プラントの原理を60fpsシミュレーションで直感理解",
       heroSub:
-        "実務の水処理エンジニアが設計した21種のインタラクティブ教材。運転条件を操作して異常現象を再現し、右側のAIチューターに設計式や基準を質問できます。",
+        "実務の水処理エンジニアが設計した22種のインタラクティブ教材。運転条件を操作して異常現象を再現し、右側のAIチューターに設計式や基準を質問できます。",
       startHere: "目的に合わせてコースを選択",
       pathExamTitle: "運転管理・基本計算マスター",
-      pathExamCount: "4 ラボ →",
-      pathExamDesc: "8.34負荷公式、硝化アルカリ度7.14、SVIバルキング、無酸素と嫌気の違いを体系的に学習。",
+      pathExamCount: "5 ラボ →",
+      pathExamDesc: "8.34負荷公式、塩素消毒CT値(T₁₀)と間欠運転の罠、硝化アルカリ度7.14、SVI、無酸素と嫌気を学習。",
       pathReuseTitle: "産業用水再生・膜処理プロセス",
       pathReuseCount: "5 ラボ →",
       pathReuseDesc: "データセンター冷却塔のシリカ上限(150 mg/L)、分割RO、NEWater、MBR膜閉塞、DAF・UASB。",
       pathDesignTitle: "処理場設計・土木CAD・水理",
-      pathDesignCount: "6 ラボ →",
-      pathDesignDesc: "500 m³/日 地下MBBR (2D/3D)、用地ゼロ改修 60→100 m³/日 タンクトリクス、HGL、浮力対策。",
+      pathDesignCount: "7 ラボ →",
+      pathDesignDesc: "500 m³/日 地下MBBR (2D/3D)、タンクトリクス改修 60→100 m³/日、塩素接触CT、HGL、浮力対策。",
       tabAll: "すべて",
       tabHydraulics: "前処理・水理",
       tabBiology: "生物処理・曝気",
@@ -210,7 +210,7 @@
       openLab: "シミュレーションを開く →",
       askAi: "AIに質問",
       emptyMsg: "該当するラボが見つかりません。8.34・MBBR・SVIで検索するか、右側のAIに質問してください。",
-      resetBtn: "全21ラボを表示",
+      resetBtn: "全22ラボを表示",
       footerCopy: "© WaterTech Explained · 水処理エンジニアリング・シミュレーター",
       footerYt: "YouTubeチャンネル",
       footerPrivacy: "プライバシー",
@@ -232,22 +232,22 @@
       ],
     },
     zh: {
-      labsCount: "21 个仿真",
+      labsCount: "22 个仿真",
       searchPlaceholder: "搜索仿真实验、公式 (8.34, SVI, MBBR, SiO₂, H₂S)...",
       askAiTutor: "AI 工程导师",
       heroTitle: "用 60fps 交互仿真看懂水处理工艺与水厂设计",
       heroSub:
-        "由一线环境工程师打造的 21 个污水处理与再生水交互仿真。直接拖动运行参数、复现典型工况故障，或在右侧随时向 AI 导师查阅设计规范与计算公式。",
+        "由一线环境工程师打造的 22 个污水处理与再生水交互仿真。直接拖动运行参数、复现典型工况故障，或在右侧随时向 AI 导师查阅设计规范与计算公式。",
       startHere: "按学习目标快速选择路径",
       pathExamTitle: "运行管理与核心公式",
-      pathExamCount: "4 个仿真 →",
-      pathExamDesc: "直观掌握 8.34 负荷换算、硝化 7.14 碱度消耗、SVI/F:M 污泥膨胀及缺氧与厌氧边界。",
+      pathExamCount: "5 个仿真 →",
+      pathExamDesc: "直观掌握 8.34 负荷、氯消毒 CT (T₁₀) 与间歇加药、硝化 7.14 碱度、SVI/F:M 及缺氧与厌氧边界。",
       pathReuseTitle: "工业再生水与膜分离工艺",
       pathReuseCount: "5 个仿真 →",
       pathReuseDesc: "数据中心冷却塔硅垢红线 (150 mg/L)、分流 RO、新加坡 NEWater、MBR 膜污染、DAF 与 UASB。",
       pathDesignTitle: "水厂总图与土建水力 CAD",
-      pathDesignCount: "6 个仿真 →",
-      pathDesignDesc: "500 m³/d 地下一体化 MBBR (2D/3D)、零用地 60→100 m³/d 池容重组改造、HGL 与抗浮计算。",
+      pathDesignCount: "7 个仿真 →",
+      pathDesignDesc: "500 m³/d 地下一体化 MBBR、零用地 60→100 m³/d 重组、氯接触池 CT、HGL 与抗浮计算。",
       tabAll: "全部",
       tabHydraulics: "预处理与水力",
       tabBiology: "生化与曝气",
@@ -259,7 +259,7 @@
       openLab: "进入仿真 →",
       askAi: "问 AI",
       emptyMsg: "未找到匹配的仿真实验。请尝试搜索 8.34、MBBR、SVI、SiO₂，或直接向右侧 AI 提问。",
-      resetBtn: "显示全部 21 个仿真",
+      resetBtn: "显示全部 22 个仿真",
       footerCopy: "© WaterTech Explained · 水处理工程交互仿真平台",
       footerYt: "YouTube 频道",
       footerPrivacy: "隐私政策",
@@ -778,6 +778,32 @@
         ask: "为什么地下化粪池和隔油池隔墙必须采用淹没过水孔而不是顶部溢流？",
       },
     },
+    "chlorine_ct_dosing_lab.html": {
+      vi: {
+        badge: "Khử trùng & Toán thi · CT (T₁₀) + Chu kỳ",
+        title: "Khử trùng Clo CT (T₁₀) & Bẫy châm Javen / Clorin theo chu kỳ",
+        desc: "Theo dõi hệ số vách hướng dòng T₁₀ (0,70 zích-zắc so với 0,15 bể trống gây dòng tắt), bóc tách bẫy pha Clorin 65% kết hợp bơm 30 phút chạy/nghỉ (sốc quá liều gấp 3 lần!) và lỗi tính bể tiếp xúc SBR theo lưu lượng trung bình.",
+        ask: "Vì sao hệ số vách hướng dòng T10/HRT quyết định hiệu quả khử trùng Clo CT, và làm sao tránh bẫy quá liều gấp 3 lần khi chạy bơm định lượng 30 phút chạy / 30 phút nghỉ?",
+      },
+      es: {
+        badge: "Desinfección y Examen · CT (T₁₀) + Ciclo",
+        title: "Desinfección con Cloro CT (T₁₀) y dosificación cíclica HTH / Javen",
+        desc: "Visualiza el tiempo hidráulico T₁₀ con bafles serpentinos frente al cortocircuito (BF 0,70 vs. 0,15), el error de sobredosis 3× por temporizador de 30 min ON/OFF, la descarga pico en decantación SBR y el cálculo con hipoclorito al 12,5%.",
+        ask: "¿Por qué el factor de bafles T10/HRT controla el CT de desinfección y cómo evitar el error de sobredosis 3x en temporizadores de 30 min ON / 30 min OFF?",
+      },
+      ja: {
+        badge: "塩素消毒・試験計算 · CT (T₁₀) + 間欠運転",
+        title: "塩素接触CT (T₁₀) と次亜塩素酸・サラシ粉の間欠注入の罠",
+        desc: "迂流バッフルによるT₁₀向上（BF 0.70対0.15の短絡流）を可視化し、65%サラシ粉＋30分運転/停止タイマーによる3倍過剰注入ミスやSBR急排流出リスク、12.5%次亜塩素酸ソーダの注入量換算を体験できます。",
+        ask: "塩素消毒CTで整流係数T10/HRTが重要となる理由と、30分ON/30分OFFタイマー運転で3倍過剰注入を防ぐ計算方法を教えてください。",
+      },
+      zh: {
+        badge: "氯消毒与工艺计算 · CT (T₁₀) + 周期",
+        title: "氯消毒接触 CT (T₁₀) 与次氯酸钠/漂粉精间歇加药陷阱",
+        desc: "对比折流接触池 (BF 0.70) 与无隔墙短流死角 (BF 0.15) 的真实 T₁₀ 滞留时间，揭秘 65% 漂粉精叠加 30 分钟开/停泵造成的 3 倍过量投加陷阱、SBR 滗水峰值冲击与 12.5% 药液换算。",
+        ask: "为什么折流系数 T10/HRT 决定氯消毒 CT 值，如何避免 30 分钟开/停泵导致 3 倍过量投加？",
+      },
+    },
     "tank_tetris_retrofit_lab.html": {
       vi: {
         badge: "Hồ sơ cải tạo thực tế · 0 m² đất mở rộng",
@@ -833,7 +859,7 @@
   };
 
   // ── 3. Lazy-Loaded Engineering Phrase Packs (assets/i18n/{vi,es,ja,zh}.json) ──
-  const PACK_VER = "24";
+  const PACK_VER = "25";
   const SIM_GLOSSARY = {};
   const PACK_PROMISES = {};
   let clearCanvasTxCache = null;
@@ -1828,7 +1854,7 @@
         !document.querySelector('script[src*="canvas_interact.js"]')
       ) {
         const ci = document.createElement("script");
-        ci.src = "../assets/canvas_interact.js?v=11";
+        ci.src = "../assets/canvas_interact.js?v=12";
         ci.defer = true;
         document.body.appendChild(ci);
       }
@@ -1838,7 +1864,7 @@
         !document.querySelector('script[src*="lab_narrator.js"]')
       ) {
         const ln = document.createElement("script");
-        ln.src = "../assets/lab_narrator.js?v=7";
+        ln.src = "../assets/lab_narrator.js?v=8";
         ln.defer = true;
         document.body.appendChild(ln);
       }

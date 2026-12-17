@@ -1200,5 +1200,62 @@
         "zh": "MBR膜工艺虽占地更小，但需配置1毫米精细格栅及定期化学清洗，综合投资与运维成本高出1.42倍。将47%预算投入装配式SUS304不锈钢MBBR池即可经济稳定达标100立方米/天。"
       }
     ]
+  },
+  "chlorine_ct_dosing_lab.html": {
+    "duration": "60s",
+    "steps": [
+      {
+        "title_vi": "1. Bẫy vận hành thực tế: Bồn 450 L + bơm 30 phút chạy/nghỉ = sốc gấp 3!",
+        "title_en": "1. Operator Trap: 450 L Mix Tank + 30m ON/OFF Timer = 3× Overdose",
+        "click": "[data-mode=\"duty_trap\"]",
+        "vi": "Kỹ sư hay gặp bẫy pha Clorin 65% trong bồn 450 lít theo liều 7 mg/L cả ngày, nhưng quên mất bơm định lượng cài 30 phút chạy rồi 30 phút nghỉ. Kết quả nửa giờ bơm chạy tống tới 30 mg/L Clo dư vượt chuẩn QCVN 40, còn nửa giờ nghỉ lại mất hẳn tác dụng diệt khuẩn.",
+        "en": "Plant operators often mix a 450-liter calcium hypochlorite batch for a 7 mg per liter target, forgetting the timer runs 30 minutes ON and 30 minutes OFF. During each ON pulse, applied chlorine spikes to 30 mg per liter, then pathogen kill collapses while OFF.",
+        "title_es": "1. Trampa operativa: tanque de 450 L + ciclo 30m ON/OFF = sobredosis 3×",
+        "es": "Un error clásico al preparar hipoclorito cálcico en un tanque de 450 litros es olvidar que la bomba opera 30 minutos encendida y 30 apagada. Durante el pulso encendido inyecta 30 mg/L en exceso, y al apagarse deja pasar patógenos sin residual.",
+        "title_ja": "1. 運転管理の罠：450 L調合槽＋30分ON/OFF運転＝3倍過剰注入",
+        "ja": "450リットルの溶解槽で目標7 mg/L分のサラシ粉を調合し、注入ポンプの30分稼働・30分停止タイマーを考慮し忘れると大事故になります。稼働中に30 mg/Lもの高濃度塩素が流れ出し、停止中は殺菌が途切れます。",
+        "title_zh": "1. 运维经典陷阱：450 L 溶药罐叠加 30 分钟开/停泵导致 3 倍过量",
+        "zh": "一线运维常按全天 7 mg/L 投加量配制 450 升 65% 漂粉精药液，却漏算了计量泵 30 分钟开、30 分钟停的半周期运行。开泵瞬间投加浓度飙升至 30 mg/L 导致余氯严重超标，停泵期又出现断药漏菌。"
+      },
+      {
+        "title_vi": "2. Chuẩn hóa vách hướng dòng zích-zắc (BF = 0,70) & châm liên tục",
+        "title_en": "2. Serpentine Baffles (BF = 0.70) + Balanced Flow-Paced Dosing",
+        "click": "[data-mode=\"optimal_baffled\"]",
+        "vi": "Khi chia 4 ngăn zích-zắc, hệ số vách hướng dòng đạt 0,70, đẩy thời gian lưu thực tế T10 lên 34,4 phút ngay tại lưu lượng đỉnh 6,6 mét khối mỗi giờ. Kết hợp bơm định lượng chạy liên tục giúp đạt CT trên 30 mà Clo dư đầu ra vẫn an toàn dưới 1,0 mg/L.",
+        "en": "Four serpentine baffle walls lift the baffling factor to 0.70, keeping true T10 contact time at 34.4 minutes even at double peak flow. Paired with continuous flow-paced dosing, CT clears 30 while free chlorine residual stays safely below 1.0 mg per liter.",
+        "title_es": "2. Bafles serpentinos (BF = 0,70) + dosificación continua proporcional",
+        "es": "Con cuatro pantallas serpentinas el factor de flujo sube a 0,70, garantizando un tiempo T10 real de 34,4 minutos en caudal pico. Al dosificar de forma continua y proporcional al caudal, el CT supera 30 con cloro residual menor a 1,0 mg/L.",
+        "title_ja": "2. 迂流バッフル整流（BF = 0.70）＋流量比例連続注入で安定達成",
+        "ja": "4連の迂流バッフル壁により整流係数は0.70へ向上し、ピーク流量でも実効滞留時間T10を34.4分確保できます。流量比例の連続注入を組み合わせることで、CT値30以上と放流残留塩素1.0 mg/L以下を両立します。",
+        "title_zh": "2. 折流隔墙接触池 (BF = 0.70) 与连续流量比例加药",
+        "zh": "设置四道折流隔墙可将折流系数提升至 0.70，即使在两倍峰值流量下真实 T10 停留时间仍达 34.4 分钟。配合连续流量比例加药，CT 值稳稳超过 30，同时出水余氯安全控制在 1.0 mg/L 以内。"
+      },
+      {
+        "title_vi": "3. Bể trống không vách ngăn: Dòng tắt làm T10 tụt từ 49 xuống 7,4 phút!",
+        "title_en": "3. Unbaffled Short-Circuit: Paper HRT 49 Min Drops to T10 = 7.4 Min",
+        "click": "[data-mode=\"unbaffled\"]",
+        "vi": "Nếu giữ nguyên thể tích bể 5,4 khối nhưng bỏ hết vách ngăn, nước sẽ đi tắt chéo góc với hệ số vách chỉ còn 0,15. Trên giấy thời gian lưu đạt gần 50 phút, nhưng 10% dòng chảy nhanh nhất thoát ra chỉ sau 7,4 phút mang theo vi khuẩn sống sót.",
+        "en": "Remove internal baffles and water jets diagonally between stagnant dead corners with a baffling factor of just 0.15. Even though nameplate tank volume reads 49 minutes, the fastest 10 percent parcel exits in 7.4 minutes carrying live coliforms.",
+        "title_es": "3. Cortocircuito sin bafles: 49 min nominales caen a T10 = 7,4 min",
+        "es": "Si eliminamos las pantallas internas, el agua cruza en diagonal entre esquinas muertas con un factor de apenas 0,15. Aunque el volumen teórico marque 49 minutos, el flujo rápido sale en solo 7,4 minutos arrastrando coliformes viables.",
+        "title_ja": "3. 仕切りなし短絡流の恐怖：名目HRT 49分が実効T10＝7.4分へ激減",
+        "ja": "槽容量5.4立方メートルでも内部バッフルを省くと、水が対角線状にショートパスして整流係数は0.15に落ちます。計算上は49分あっても、最速10%の水流はわずか7.4分で流出し大腸菌が突破します。",
+        "title_zh": "3. 无隔墙短流死角：名义停留 49 分钟跌至真实 T10 仅 7.4 分钟",
+        "zh": "若保留 5.4 立方米池容却省去内部折流墙，水流将在死角间直接对角短流，折流系数骤降至 0.15。虽然名义水力停留时间看似有 49 分钟，但最快 10% 的水流只需 7.4 分钟便夹带活菌穿池而出。"
+      },
+      {
+        "title_vi": "4. Lỗi thẩm tra SBR xả nhanh (5× Q) & công thức Javen 12,5%",
+        "title_en": "4. SBR Rapid Decant Peak Trap (5× Q) & 12.5% Javen Formula",
+        "click": "[data-mode=\"sbr_decant\"]",
+        "vi": "Lỗi thẩm tra hay gặp sau bể SBR là tính bể khử trùng theo lưu lượng trung bình ngày thay vì đỉnh xả máng thu 16,5 m³/giờ làm rửa trôi toàn bộ CT. Đừng quên chia nồng độ Javen 12,5% tỷ trọng 1,20 và trừ nhu cầu Clo của Amoni dư.",
+        "en": "Peer reviews constantly catch disinfection basins sized for average daily flow after an SBR instead of the rapid decanter surge, flushing CT to failure. Always divide pure chlorine mass by active percent times specific gravity for 12.5% liquid bleach.",
+        "title_es": "4. Error de decantación pico SBR (5× Q) y fórmula de hipoclorito 12,5%",
+        "es": "Las auditorías técnicas detectan a menudo tanques de contacto calculados con caudal medio tras un SBR y no con el pico del decantador, destruyendo el CT. Recuerda dividir siempre los kilos de cloro puro entre la concentración activa y densidad.",
+        "title_ja": "4. SBR急速排出ピーク（5倍流量）の設計ミスと12.5%次亜塩素酸換算式",
+        "ja": "技術審査で頻発するのが、SBR後の消毒槽を平均流量で設計し急速デカント時の5倍流量でCT値が崩壊するミスです。また市販の12.5%次亜塩素酸（比重1.20）は有効塩素率と比重で割って注入量を求めます。",
+        "title_zh": "4. SBR 急排峰值流量审图陷阱 (5× Q) 与 12.5% 次氯酸钠换算",
+        "zh": "工程审图经常抓出的致命错误是：SBR 后的氯接触池按 24 小时平均流量而非滗水器瞬时峰值流量设计，导致 CT 值被瞬间冲垮。同时务必将纯氯质量除以有效氯含量与比重，并扣除非充分硝化的氨氮折点耗氯。"
+      }
+    ]
   }
 }

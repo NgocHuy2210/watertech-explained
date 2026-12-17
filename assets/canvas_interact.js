@@ -359,6 +359,25 @@
       badge: "HRT 6–12 h · Buffers Peak K_h",
     },
     {
+      id: "chlorine_duty_skid",
+      match: /(?:450 L MIX|30M ON|DUTY FACTOR|HTH|JAVEN|CA\(OCL\)2|BAFFLING|BAFFLED|UNBAFFLED|SHORT-CIRCUIT|CHLORINE CONTACT|TK-09|T₁₀|CHÂM CLO|HỆ SỐ VÁCH)/i,
+      titles: {
+        en: "Chlorine CT (T₁₀) & 30-Min Duty-Cycle Dosing",
+        vi: "Khử trùng Clo CT (T₁₀) & Bẫy bơm định lượng theo chu kỳ",
+        es: "Desinfección CT (T₁₀) y dosificación por ciclo",
+        ja: "塩素消毒CT（T₁₀）と運転デューティ比の罠",
+        zh: "氯消毒 CT (T₁₀) 与加药泵间歇周期陷阱",
+      },
+      facts: {
+        en: "CT multiplies free residual Cl₂ by T₁₀ = (V/Q) × BF (0.70 serpentine vs. 0.15 unbaffled). Forgetting a 30m ON / 30m OFF timer's 50% duty when mixing 65% HTH or 12.5% bleach causes 3× overdose spikes followed by untreated gaps.",
+        vi: "CT = Clo dư × T₁₀, với T₁₀ = (V/Q) × hệ số vách BF (0,70 zích-zắc so với 0,15 bể trống). Pha bồn Clorin 65% hoặc Javen 12,5% mà quên chia cho chu kỳ bơm 30 phút chạy / 30 phút nghỉ (50%) sẽ gây sốc quá liều gấp 3 lần (~30 mg/L).",
+        es: "CT multiplica el cloro residual por T₁₀ = (V/Q) × BF (0.70 serpentín vs. 0.15 sin bafles). Ignorar el ciclo 50% (30m ON/OFF) al preparar HTH 65% o hipoclorito al 12.5% dispara sobredosis de hasta 3×.",
+        ja: "CT値は残留塩素×T₁₀（= (V/Q)×整流係数BF、迂流0.70・無仕切0.15）で決まります。30分運転/停止（稼働率50%）のタイマーを考慮せず65%サラシ粉や12.5%次亜塩素酸を調合すると3倍過剰注入が起きます。",
+        zh: "CT = 余氯 × T₁₀（T₁₀ = (V/Q)×折流系数 BF，折流池 0.70 对比无隔墙 0.15）。配制 65% 漂粉精或 12.5% 次氯酸钠时若漏算 30m 开/停（50% 占空比），会导致 3 倍过量冲击与断药空窗。",
+      },
+      badge: "CT = C × T₁₀ · BF 0.70 vs 0.15 · 50% Duty Trap",
+    },
+    {
       id: "disinfection",
       match: /(?:DISINFECTION|TK-08|KHỬ TRÙNG|CLASS A OUT|DESINFECCIÓN|消毒槽|消毒池)/i,
       titles: {
