@@ -2434,6 +2434,7 @@
 
     async function speakAnswer(rawMd, lang, opts = {}) {
       const forcePlay = Boolean(opts.force);
+      const localOnly = Boolean(opts.localOnly);
       const triggerBtn = opts.btn || null;
       if (!forcePlay && !ttsEnabled && !handsFreeMode) return;
       const spoken = toSpeakableText(rawMd, lang);
@@ -2470,7 +2471,7 @@
         }
       };
 
-      if (DEFAULT_ENDPOINT) {
+      if (DEFAULT_ENDPOINT && !localOnly) {
         if (handsFreeMode) updateHandsFreeBar("synthesizing");
         const ac = typeof AbortController !== "undefined" ? new AbortController() : null;
         activeTtsAbort = ac;
@@ -3062,7 +3063,7 @@
       }
 
       try {
-        if (DEFAULT_ENDPOINT) {
+        if (DEFAULT_ENDPOINT && !localOnly) {
           const payload = JSON.stringify({
             question: q,
             page: activePage,
@@ -3163,7 +3164,7 @@
             saveActiveVipSession(true, data.builder_spec || null);
             speakAnswer(ans, uiLang);
           } else if (handsFreeMode) {
-            speakAnswer(ans, uiLang);
+            speakAnswer(ans, uiLang, { localOnly: true });
           }
         } else {
           const kb = await loadKB();
@@ -3583,7 +3584,7 @@
         : q;
 
       try {
-        if (DEFAULT_ENDPOINT) {
+        if (DEFAULT_ENDPOINT && !localOnly) {
           const payload = JSON.stringify({
             question: promptQ,
             page: activePage,
