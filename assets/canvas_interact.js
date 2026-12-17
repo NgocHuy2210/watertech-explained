@@ -302,6 +302,25 @@
       badge: "DO > 1.5 mg/L · NH₄⁺ → NO₃⁻",
     },
     {
+      id: "sus304_retrofit",
+      match: /(?:SUS304|TANK TETRIS|BOLT-IN|MERGED|OLD AEROTANK|OLD CLAR|NHỒI THÊM|XẾP HÌNH|TANK TETRIS)/i,
+      titles: {
+        en: "Bolt-In SUS304 Tank Tetris Retrofit",
+        vi: "Cải tạo 'Xếp hình' Tank Tetris + Module Inox SUS304",
+        es: "Rehabilitación modular SUS304 (Tank Tetris)",
+        ja: "SUS304ボルト組立タンクトリクス改修",
+        zh: "SUS304 拼装模块池容重组改造",
+      },
+      facts: {
+        en: "Merges shallow existing chambers (Hw = 1.1 m) into a single Anoxic zone, converts one clarifier to MBBR-1, and bolts in a prefabricated SUS304 MBBR-2 (7.0 × 3.2 × 2.2 m) with zero concrete excavation (~47% of retrofit CAPEX).",
+        vi: "Ghép các bể bê tông nông cũ (Hw = 1,1 m) thành 1 ngăn Thiếu khí Anoxic, tận dụng bể lắng cũ làm MBBR-1 và lắp ghép module inox SUS304 (7,0 × 3,2 × 2,2 m) làm MBBR-2 với 0 m² đất mở rộng (chiếm ~47% tổng CAPEX).",
+        es: "Fusiona cámaras someras existentes en una zona anóxica, reconvierte un clarificador en MBBR-1 y acopla un MBBR-2 SUS304 prefabricado (~47% del CAPEX) sin excavación.",
+        ja: "既存の浅層コンクリート槽を無酸素槽・MBBR-1へ統合転用し、掘削不要のSUS304製MBBR-2（7.0×3.2×2.2 m）を接続します（改修CAPEXの約47%）。",
+        zh: "将既有浅池整合为缺氧池与 MBBR-1，并在零开挖条件下拼装 SUS304 不锈钢 MBBR-2 模块（约占改造成本 47%），实现处理能力翻倍。",
+      },
+      badge: "0 m² Expansion Land · 47% Modular Tank CAPEX",
+    },
+    {
       id: "mbbr_cell",
       match: /(?:MBBR|TK-05|BIOFILM|GIÁ THỂ|MEDIA SCREEN|D10|LECHO MÓVIL|流動床|移动床生物膜)/i,
       titles: {

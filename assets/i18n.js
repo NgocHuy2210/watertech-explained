@@ -35,7 +35,7 @@
   // ── 1. Homepage (index.html) UI Dictionary ──
   const UI_TEXT = {
     en: {
-      labsCount: "20 Labs",
+      labsCount: "21 Labs",
       searchPlaceholder: "Search labs, formulas (8.34, SVI, MBBR, SiO₂, H₂S)...",
       askAiTutor: "Ask AI Tutor",
       heroTitle: "See How Water Infrastructure Actually Works",
@@ -49,8 +49,8 @@
       pathReuseCount: "5 Labs →",
       pathReuseDesc: "Cooling tower SiO₂ ceilings, Split-Stream RO, Singapore NEWater, MBR TMP fouling, DAF & UASB.",
       pathDesignTitle: "Plant Design & Civil CAD",
-      pathDesignCount: "5 Labs →",
-      pathDesignDesc: "500 m³/d Underground MBBR (2D + 3D), Plant Hydraulic Profile HGL, Tank Buoyancy & Sewers.",
+      pathDesignCount: "6 Labs →",
+      pathDesignDesc: "500 m³/d Underground MBBR (2D + 3D), 60 → 100 m³/d Tank Tetris Retrofit, HGL Profile & Buoyancy.",
       tabAll: "All",
       tabHydraulics: "Headworks & Hydraulics",
       tabBiology: "Biology & Aeration",
@@ -62,7 +62,7 @@
       openLab: "Open Lab →",
       askAi: "Ask AI",
       emptyMsg: "No simulations matched your filter. Try keywords like 8.34, MBBR, SVI, SiO₂, or ask the AI Tutor on the right.",
-      resetBtn: "Show All 20 Labs",
+      resetBtn: "Show All 21 Labs",
       footerCopy: "© WaterTech Explained · Open Interactive Engineering Labs",
       footerYt: "YouTube Channel",
       footerPrivacy: "Privacy",
@@ -85,12 +85,12 @@
       ],
     },
     vi: {
-      labsCount: "20 bài lab",
+      labsCount: "21 bài lab",
       searchPlaceholder: "Tìm bài mô phỏng, công thức (8,34, SVI, MBBR, SiO₂, H₂S)...",
       askAiTutor: "Hỏi trợ lý AI",
       heroTitle: "Hiểu bản chất công trình xử lý nước qua mô phỏng 60fps",
       heroSub:
-        "20 mô phỏng kỹ thuật tương tác do kỹ sư môi trường thực chiến xây dựng. Trực tiếp điều chỉnh thông số vận hành, tái hiện sự cố công trình hoặc trao đổi với Trợ lý AI bên phải theo TCVN/QCVN.",
+        "21 mô phỏng kỹ thuật tương tác do kỹ sư môi trường thực chiến xây dựng. Trực tiếp điều chỉnh thông số vận hành, tái hiện sự cố công trình hoặc trao đổi với Trợ lý AI bên phải theo TCVN/QCVN.",
       startHere: "Chọn nhanh theo mục tiêu học tập",
       pathExamTitle: "Ôn thi vận hành & công thức cốt lõi",
       pathExamCount: "4 bài lab →",
@@ -99,8 +99,8 @@
       pathReuseCount: "5 bài lab →",
       pathReuseDesc: "Xử lý nước cấp tháp giải nhiệt Data Center (giới hạn SiO₂ 150 mg/L), RO tách dòng, NEWater, màng MBR, tuyển nổi DAF và bể kỵ khí UASB.",
       pathDesignTitle: "Thiết kế trạm & bản vẽ CAD / thủy lực",
-      pathDesignCount: "5 bài lab →",
-      pathDesignDesc: "Trạm MBBR hợp khối ngầm 500 m³/ngày (2D & 3D), trắc dọc thủy lực HGL, tính toán chống đẩy nổi bể ngầm và thủy lực cống.",
+      pathDesignCount: "6 bài lab →",
+      pathDesignDesc: "Trạm MBBR ngầm 500 m³/ngày (2D & 3D), Cải tạo Tank Tetris 60 → 100 m³/ngày (0 m² đất), trắc dọc thủy lực HGL và chống đẩy nổi.",
       tabAll: "Tất cả",
       tabHydraulics: "Tiền xử lý & Thủy lực",
       tabBiology: "Sinh học & Sục khí",
@@ -112,7 +112,7 @@
       openLab: "Mở mô phỏng →",
       askAi: "Hỏi AI",
       emptyMsg: "Không tìm thấy bài mô phỏng phù hợp. Hãy thử từ khóa 8.34, MBBR, SVI, SiO₂ hoặc hỏi trực tiếp Trợ lý AI bên phải.",
-      resetBtn: "Xem đủ 20 bài mô phỏng",
+      resetBtn: "Xem đủ 21 bài mô phỏng",
       footerCopy: "© WaterTech Explained · Thư viện mô phỏng kỹ thuật xử lý nước",
       footerYt: "Kênh YouTube",
       footerPrivacy: "Chính sách bảo mật",
@@ -134,12 +134,12 @@
       ],
     },
     es: {
-      labsCount: "20 labs",
+      labsCount: "21 labs",
       searchPlaceholder: "Buscar simulaciones o fórmulas (8.34, SVI, MBBR, SiO₂, H₂S)...",
       askAiTutor: "Tutor IA",
       heroTitle: "Entiende cómo funciona la infraestructura del agua en 60fps",
       heroSub:
-        "20 simulaciones interactivas diseñadas por ingenieros ambientales. Ajusta variables reales de operación, reproduce fallas de planta o consulta al Tutor IA a la derecha.",
+        "21 simulaciones interactivas diseñadas por ingenieros ambientales. Ajusta variables reales de operación, reproduce fallas de planta o consulta al Tutor IA a la derecha.",
       startHere: "Elige tu ruta de aprendizaje",
       pathExamTitle: "Examen de operador y fórmulas clave",
       pathExamCount: "4 labs →",
@@ -148,8 +148,8 @@
       pathReuseCount: "5 labs →",
       pathReuseDesc: "Torres de enfriamiento (límite 150 mg/L SiO₂), RO dividida, NEWater, membranas MBR, DAF y UASB.",
       pathDesignTitle: "Diseño de plantas y CAD hidráulico",
-      pathDesignCount: "5 labs →",
-      pathDesignDesc: "Planta MBBR subterránea 500 m³/d (2D y 3D), perfil hidráulico HGL, antiflotación y alcantarillado.",
+      pathDesignCount: "6 labs →",
+      pathDesignDesc: "Planta MBBR 500 m³/d (2D y 3D), Rehabilitación Tank Tetris 60→100 m³/d (0 m²), HGL y antiflotación.",
       tabAll: "Todos",
       tabHydraulics: "Pretratamiento e hidráulica",
       tabBiology: "Biología y aireación",
@@ -161,7 +161,7 @@
       openLab: "Abrir simulación →",
       askAi: "Preguntar IA",
       emptyMsg: "No hay simulaciones que coincidan. Prueba con 8.34, MBBR, SVI o pregunta al Tutor IA.",
-      resetBtn: "Ver las 20 simulaciones",
+      resetBtn: "Ver las 21 simulaciones",
       footerCopy: "© WaterTech Explained · Simuladores interactivos de ingeniería del agua",
       footerYt: "Canal de YouTube",
       footerPrivacy: "Privacidad",
@@ -183,12 +183,12 @@
       ],
     },
     ja: {
-      labsCount: "20 ラボ",
+      labsCount: "21 ラボ",
       searchPlaceholder: "シミュレーション・公式を検索 (8.34, SVI, MBBR, SiO₂, H₂S)...",
       askAiTutor: "AIチューター",
       heroTitle: "水処理プラントの原理を60fpsシミュレーションで直感理解",
       heroSub:
-        "実務の水処理エンジニアが設計した20種のインタラクティブ教材。運転条件を操作して異常現象を再現し、右側のAIチューターに設計式や基準を質問できます。",
+        "実務の水処理エンジニアが設計した21種のインタラクティブ教材。運転条件を操作して異常現象を再現し、右側のAIチューターに設計式や基準を質問できます。",
       startHere: "目的に合わせてコースを選択",
       pathExamTitle: "運転管理・基本計算マスター",
       pathExamCount: "4 ラボ →",
@@ -197,8 +197,8 @@
       pathReuseCount: "5 ラボ →",
       pathReuseDesc: "データセンター冷却塔のシリカ上限(150 mg/L)、分割RO、NEWater、MBR膜閉塞、DAF・UASB。",
       pathDesignTitle: "処理場設計・土木CAD・水理",
-      pathDesignCount: "5 ラボ →",
-      pathDesignDesc: "500 m³/日 地下一体型MBBR(2D/3D)、水理縦断図(HGL)、地下水槽の浮力対策、下水管水理。",
+      pathDesignCount: "6 ラボ →",
+      pathDesignDesc: "500 m³/日 地下MBBR (2D/3D)、用地ゼロ改修 60→100 m³/日 タンクトリクス、HGL、浮力対策。",
       tabAll: "すべて",
       tabHydraulics: "前処理・水理",
       tabBiology: "生物処理・曝気",
@@ -210,7 +210,7 @@
       openLab: "シミュレーションを開く →",
       askAi: "AIに質問",
       emptyMsg: "該当するラボが見つかりません。8.34・MBBR・SVIで検索するか、右側のAIに質問してください。",
-      resetBtn: "全20ラボを表示",
+      resetBtn: "全21ラボを表示",
       footerCopy: "© WaterTech Explained · 水処理エンジニアリング・シミュレーター",
       footerYt: "YouTubeチャンネル",
       footerPrivacy: "プライバシー",
@@ -232,12 +232,12 @@
       ],
     },
     zh: {
-      labsCount: "20 个仿真",
+      labsCount: "21 个仿真",
       searchPlaceholder: "搜索仿真实验、公式 (8.34, SVI, MBBR, SiO₂, H₂S)...",
       askAiTutor: "AI 工程导师",
       heroTitle: "用 60fps 交互仿真看懂水处理工艺与水厂设计",
       heroSub:
-        "由一线环境工程师打造的 20 个污水处理与再生水交互仿真。直接拖动运行参数、复现典型工况故障，或在右侧随时向 AI 导师查阅设计规范与计算公式。",
+        "由一线环境工程师打造的 21 个污水处理与再生水交互仿真。直接拖动运行参数、复现典型工况故障，或在右侧随时向 AI 导师查阅设计规范与计算公式。",
       startHere: "按学习目标快速选择路径",
       pathExamTitle: "运行管理与核心公式",
       pathExamCount: "4 个仿真 →",
@@ -246,8 +246,8 @@
       pathReuseCount: "5 个仿真 →",
       pathReuseDesc: "数据中心冷却塔硅垢红线 (150 mg/L)、分流 RO、新加坡 NEWater、MBR 膜污染、DAF 与 UASB。",
       pathDesignTitle: "水厂总图与土建水力 CAD",
-      pathDesignCount: "5 个仿真 →",
-      pathDesignDesc: "500 m³/d 地下一体化 MBBR (2D/3D)、全厂水力高程图 (HGL)、地下池抗浮与排水管网水力。",
+      pathDesignCount: "6 个仿真 →",
+      pathDesignDesc: "500 m³/d 地下一体化 MBBR (2D/3D)、零用地 60→100 m³/d 池容重组改造、HGL 与抗浮计算。",
       tabAll: "全部",
       tabHydraulics: "预处理与水力",
       tabBiology: "生化与曝气",
@@ -259,7 +259,7 @@
       openLab: "进入仿真 →",
       askAi: "问 AI",
       emptyMsg: "未找到匹配的仿真实验。请尝试搜索 8.34、MBBR、SVI、SiO₂，或直接向右侧 AI 提问。",
-      resetBtn: "显示全部 20 个仿真",
+      resetBtn: "显示全部 21 个仿真",
       footerCopy: "© WaterTech Explained · 水处理工程交互仿真平台",
       footerYt: "YouTube 频道",
       footerPrivacy: "隐私政策",
@@ -778,6 +778,32 @@
         ask: "为什么地下化粪池和隔油池隔墙必须采用淹没过水孔而不是顶部溢流？",
       },
     },
+    "tank_tetris_retrofit_lab.html": {
+      vi: {
+        badge: "Hồ sơ cải tạo thực tế · 0 m² đất mở rộng",
+        title: "\"Tank Tetris\": Cải tạo trạm ngầm 60 → 100 m³/ngày (0 m² đất)",
+        desc: "Ghép Aerotank cũ 9,6 m³ và bể lắng 4 m³ thành ngăn Thiếu khí 13,6 m³, rồi lắp ghép thêm module MBBR inox SUS304 24 m³ để nâng gấp đôi công suất khách sạn & tiệc cưới 1.500 khách mà không cần đào đất — kèm cơ cấu 47% CAPEX bồn inox.",
+        ask: "Làm sao nâng gấp đôi công suất trạm ngầm chật hẹp từ 60 lên 100 m³/ngày bằng cách xếp hình bể cũ (Tank Tetris) + lắp module inox SUS304 MBBR khi không còn đất mở rộng?",
+      },
+      es: {
+        badge: "Caso real de rehabilitación · 0 m² terreno",
+        title: "\"Tank Tetris\": Ampliación subterránea 60 → 100 m³/d sin terreno",
+        desc: "Fusiona un reactor antiguo de 9,6 m³ y un clarificador de 4 m³ en 13,6 m³ anóxicos, y acopla un MBBR modular SUS304 de 24 m³ para duplicar la capacidad sin excavación — incluye el desglose del 47% en tanque modular y la alternativa MBR.",
+        ask: "¿Cómo duplicar una PTAR subterránea de 60 a 100 m³/d mediante reasignación de tanques existentes y MBBR modular SUS304 con cero terreno extra?",
+      },
+      ja: {
+        badge: "実案件レトロフィット · 増設用地 0 m²",
+        title: "「タンクトリクス」60→100 m³/日 地下処理場の用地ゼロ改修",
+        desc: "既存の9.6 m³曝気槽と4 m³沈殿池を13.6 m³無酸素槽へ統合し、掘削不要の24 m³SUS304製MBBRモジュールを連結してホテル宴会排水の倍増に対応。改修CAPEXの47%内訳とMBR案も比較できます。",
+        ask: "拡張用地ゼロの狭小地下処理場（60→100 m³/日）を既設槽の統合転用とボルト組立SUS304 MBBRで倍増させる設計ポイントを教えてください。",
+      },
+      zh: {
+        badge: "真实工程改造 · 零扩建用地",
+        title: "“池容拼图重组”：60 → 100 m³/d 地下污水站零扩建改造",
+        desc: "将原 9.6 m³ 曝气池与 4 m³ 沉淀池合并为 13.6 m³ 缺氧区，并拼装 24 m³ SUS304 不锈钢 MBBR 模块，无需开挖即可使酒店宴会污水处理能力翻倍——同步解析 47% 模块池体 CAPEX 占比与 MBR 备选方案。",
+        ask: "在零扩建用地的地下室内，如何通过利旧池容重组（Tank Tetris）与拼装 SUS304 MBBR 将 60 m³/d 污水站翻倍改造至 100 m³/d？",
+      },
+    },
     "custom_process_builder.html": {
       vi: {
         badge: "Công cụ thiết kế VIP · AI dựng sơ đồ công nghệ",
@@ -807,7 +833,7 @@
   };
 
   // ── 3. Lazy-Loaded Engineering Phrase Packs (assets/i18n/{vi,es,ja,zh}.json) ──
-  const PACK_VER = "23";
+  const PACK_VER = "24";
   const SIM_GLOSSARY = {};
   const PACK_PROMISES = {};
   let clearCanvasTxCache = null;
@@ -1802,7 +1828,7 @@
         !document.querySelector('script[src*="canvas_interact.js"]')
       ) {
         const ci = document.createElement("script");
-        ci.src = "../assets/canvas_interact.js?v=9";
+        ci.src = "../assets/canvas_interact.js?v=11";
         ci.defer = true;
         document.body.appendChild(ci);
       }
@@ -1812,7 +1838,7 @@
         !document.querySelector('script[src*="lab_narrator.js"]')
       ) {
         const ln = document.createElement("script");
-        ln.src = "../assets/lab_narrator.js?v=6";
+        ln.src = "../assets/lab_narrator.js?v=7";
         ln.defer = true;
         document.body.appendChild(ln);
       }
