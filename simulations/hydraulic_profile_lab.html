@@ -282,16 +282,17 @@
       ctx.lineWidth = 1.6;
       rr(cx, cy, cw, ch, 10); ctx.fill(); ctx.stroke();
 
+      const maxTxtW = Math.max(60, cw - 20);
       ctx.textAlign = "left";
       ctx.font = `800 ${portrait ? 9.5 : 11}px Inter, sans-serif`;
       ctx.fillStyle = "#94a3b8";
-      ctx.fillText(it.label, cx + 10, cy + 15);
+      ctx.fillText(it.label, cx + 10, cy + 15, maxTxtW);
       ctx.font = `900 ${portrait ? 16 : 20}px Inter, sans-serif`;
       ctx.fillStyle = it.col;
-      ctx.fillText(it.val, cx + 10, cy + (portrait ? 34 : 39));
+      ctx.fillText(it.val, cx + 10, cy + (portrait ? 34 : 39), maxTxtW);
       ctx.font = `700 ${portrait ? 9.5 : 11}px Inter, sans-serif`;
       ctx.fillStyle = "#cbd5e1";
-      ctx.fillText(it.sub, cx + 10, cy + ch - 6);
+      ctx.fillText(it.sub, cx + 10, cy + ch - 6, maxTxtW);
     });
     return y0 + rows * ch + (rows - 1) * gap;
   }
@@ -301,7 +302,8 @@
     const kpiEnd = drawTopHUDCards(ph, padX, topY, innerW, portrait);
 
     const plotTop = kpiEnd + (portrait ? 16 : 14);
-    const legendH = portrait ? 42 : 24;
+    const legTwoRow = portrait || innerW < 1080;
+    const legendH = legTwoRow ? 44 : 24;
     const plotBot = botY - legendH - 6;
     const plotH = Math.max(200, plotBot - plotTop);
 
@@ -686,32 +688,34 @@
       rr(cx, cy, cw, portrait ? 30 : 34, 10); ctx.fill(); ctx.stroke();
       ctx.fillStyle = "#f8fafc";
       ctx.textAlign = "center";
-      ctx.fillText(state.callout, cx + cw * 0.5, cy + (portrait ? 19 : 21));
+      ctx.fillText(state.callout, cx + cw * 0.5, cy + (portrait ? 19 : 21), Math.max(120, cw - 16));
     }
 
-    // Bottom Legend (2 rows on portrait tablet, 1 row on landscape)
+    // Bottom Legend (clean 2×2 grid on mobile/tablet < 1080px, 1×4 row on wide desktop, always maxWidth-bounded)
     const legItems = [
       { col: "#fef08a", txt: "Hydraulic Grade Line (HGL)" },
       { col: "#f59e0b", txt: "EQ Lift Pump + Flowmeter (FM)" },
       { col: "#34d399", txt: "V-Notch Weir (≥12cm Free-Fall)" },
       { col: "#ef4444", txt: "Backwater Flood / Floc Shear" }
     ];
-    ctx.font = `700 ${portrait ? 10 : 12}px Inter, sans-serif`;
+    ctx.font = `700 ${portrait ? 10 : 11.5}px Inter, sans-serif`;
     ctx.textAlign = "left";
-    if (portrait) {
+    if (legTwoRow) {
       const halfW = innerW / 2;
+      const maxLegW = Math.max(80, halfW - 26);
       legItems.forEach((it, i) => {
         const col = i % 2, row = Math.floor(i / 2);
-        const lx = padX + col * halfW + 4, ly = plotBot + 15 + row * 18;
+        const lx = padX + col * halfW + 4, ly = plotBot + 16 + row * 19;
         ctx.fillStyle = it.col; ctx.fillRect(lx, ly - 8, 12, 8);
-        ctx.fillStyle = "#cbd5e1"; ctx.fillText(it.txt, lx + 17, ly);
+        ctx.fillStyle = "#cbd5e1"; ctx.fillText(it.txt, lx + 17, ly, maxLegW);
       });
     } else {
       const stepW = innerW / legItems.length;
+      const maxLegW = Math.max(90, stepW - 28);
       legItems.forEach((it, i) => {
         const lx = padX + i * stepW + 8, ly = plotBot + 18;
         ctx.fillStyle = it.col; ctx.fillRect(lx, ly - 9, 14, 9);
-        ctx.fillStyle = "#cbd5e1"; ctx.fillText(it.txt, lx + 20, ly);
+        ctx.fillStyle = "#cbd5e1"; ctx.fillText(it.txt, lx + 20, ly, maxLegW);
       });
     }
   }
