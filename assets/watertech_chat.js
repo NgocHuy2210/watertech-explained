@@ -3134,9 +3134,10 @@
             throw new Error(data.error || `HTTP ${res.status}`);
           }
           const ans = data.answer || "No response.";
+          const isRefusal = isPolicyRefusalAnswer(ans, data);
           thinking.innerHTML = renderRichText(ans);
           wireLabLinks(thinking);
-          if (data.builder_spec && onBuilder) {
+          if (data.builder_spec && onBuilder && !isRefusal) {
             const sp = data.builder_spec;
             applyBuilderSpecToPage(sp);
             const isVi = uiLang === "vi";
@@ -3155,11 +3156,15 @@
             card.querySelector(".wt-spec-apply-btn").addEventListener("click", () => applyBuilderSpecToPage(sp));
             thinking.appendChild(card);
           }
-          attachFollowupChips(thinking, q, ans, uiLang, onBuilder);
-          attachRebuttalControl(thinking, q, ans, activePage, activeLabTitle, uiLang);
-          history.push({ role: "user", text: q }, { role: "assistant", text: ans });
-          saveActiveVipSession(true, data.builder_spec || null);
-          speakAnswer(ans, uiLang);
+          if (!isRefusal) {
+            attachFollowupChips(thinking, q, ans, uiLang, onBuilder);
+            attachRebuttalControl(thinking, q, ans, activePage, activeLabTitle, uiLang);
+            history.push({ role: "user", text: q }, { role: "assistant", text: ans });
+            saveActiveVipSession(true, data.builder_spec || null);
+            speakAnswer(ans, uiLang);
+          } else if (handsFreeMode) {
+            speakAnswer(ans, uiLang);
+          }
         } else {
           const kb = await loadKB();
           const hits = localSearchKB(kb, q);
@@ -3382,6 +3387,24 @@
       },
     };
 
+    function isPolicyRefusalAnswer(ans, data) {
+      if (data && data.guard_blocked) return true;
+      const s = String(ans || "").trim();
+      if (!s) return false;
+      if (s.startsWith("🛡️")) return true;
+      if (s.length <= 360) {
+        const low = s.toLowerCase();
+        if (
+          /(ngoài phạm vi|chỉ hỗ trợ các chủ đề|không hỗ trợ viết code|không có thông tin về|vui lòng đặt câu hỏi liên quan đến.*(kỹ thuật|xử lý nước|ngành nước)|out of scope|only answer questions about|only assist with|cannot help with.*(coding|programming|off-topic)|strictly dedicated to water|fuera de alcance|solo respondo|対象外|専用アシスタント|超出专业范围|仅解答)/.test(
+            low
+          )
+        ) {
+          return true;
+        }
+      }
+      return false;
+    }
+
     function getFbStrings(lang) {
       const k = (lang || (window.WaterTechI18n ? window.WaterTechI18n.getLang() : localStorage.getItem("wt_lang")) || "en").slice(0, 2).toLowerCase();
       return FB_I18N[k] || FB_I18N.en;
@@ -3601,7 +3624,7 @@
             throw new Error(data.error || `HTTP ${res.status}`);
           }
           const ans = data.answer || "No response.";
-          return { ok: true, answer: ans, html: renderRichText(ans) };
+          return { ok: true, answer: ans, html: renderRichText(ans), guardBlocked: isPolicyRefusalAnswer(ans, data) };
         }
       } catch (err) {
         // Graceful fallback to local public_kb.json if offline/CORS

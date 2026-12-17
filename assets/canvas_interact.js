@@ -1799,13 +1799,15 @@
       if (res && res.ok) {
         lastInlineAnswer = res.answer || "";
         ansBodyEl.innerHTML = res.html || basicMarkdownToHtml(res.answer);
-        flagBtn.style.display = lastInlineAnswer ? "" : "none";
+        flagBtn.style.display = lastInlineAnswer && !res.guardBlocked ? "" : "none";
         fbBox.classList.remove("show");
         fbMsgEl.style.display = "none";
         fbCorrEl.value = "";
         fbSrcEl.value = "";
-        cardHistory.push({ role: "user", text: q }, { role: "assistant", text: res.answer || "" });
-        if (cardHistory.length > 6) cardHistory = cardHistory.slice(-6);
+        if (!res.guardBlocked) {
+          cardHistory.push({ role: "user", text: q }, { role: "assistant", text: res.answer || "" });
+          if (cardHistory.length > 6) cardHistory = cardHistory.slice(-6);
+        }
       } else {
         lastInlineAnswer = "";
         flagBtn.style.display = "none";
