@@ -3063,7 +3063,7 @@
       }
 
       try {
-        if (DEFAULT_ENDPOINT && !localOnly) {
+        if (DEFAULT_ENDPOINT) {
           const payload = JSON.stringify({
             question: q,
             page: activePage,
@@ -3190,8 +3190,16 @@
           }
         }
       } catch (err) {
-        thinking.innerHTML = renderRichText(`Sorry, I hit a snag: ${err.message}`);
-        resumeBgAudio();
+        const isVi = uiLang === "vi";
+        const safeErr =
+          err && err.message && /[\u00C0-\u024F\u1E00-\u1EFF]|⏳|🛡️|limit|busy|tạm bận/i.test(err.message)
+            ? err.message
+            : isVi
+              ? "⏳ Kết nối tạm gián đoạn — bạn vui lòng gửi lại sau vài giây nhé."
+              : "⏳ Connection hiccup — please resend your question in a few seconds.";
+        thinking.innerHTML = renderRichText(safeErr);
+        if (handsFreeMode) stopHandsFreeMode("", "");
+        else resumeBgAudio();
       } finally {
         isSending = false;
         sendBtn.disabled = false;
@@ -3584,7 +3592,7 @@
         : q;
 
       try {
-        if (DEFAULT_ENDPOINT && !localOnly) {
+        if (DEFAULT_ENDPOINT) {
           const payload = JSON.stringify({
             question: promptQ,
             page: activePage,
