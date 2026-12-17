@@ -2475,7 +2475,7 @@
         if (handsFreeMode) updateHandsFreeBar("synthesizing");
         const ac = typeof AbortController !== "undefined" ? new AbortController() : null;
         activeTtsAbort = ac;
-        const abortTimer = ac ? setTimeout(() => { try { ac.abort(); } catch (_) {} }, 14000) : null;
+        const abortTimer = ac ? setTimeout(() => { try { ac.abort(); } catch (_) {} }, 22000) : null;
         try {
           const proKey = (localStorage.getItem("wt_pro_key") || "").trim();
           const devId = getDeviceIdSafe();
