@@ -359,6 +359,25 @@
       badge: "HRT 6–12 h · Buffers Peak K_h",
     },
     {
+      id: "fenton_chem_shield",
+      match: /(?:FENTON|CHEM SHIELD|SHOCK POND|TRAP #0|PEER-REVIEW|CR\(VI\)|850 PT-CO|63\.0% CONCRETE|HÓA LÝ|THẨM TRA|BẪY #0)/i,
+      titles: {
+        en: "Industrial Chemical Shield & Fenton AOP (•OH)",
+        vi: "Tiền xử lý Hóa lý & Ôxy hóa Fenton AOP (•OH)",
+        es: "Escudo químico industrial y oxidación Fenton AOP",
+        ja: "工場排水の前処理シールド＆フェントンAOP (•OH)",
+        zh: "工业园区物化屏障与芬顿高级氧化 (•OH)",
+      },
+      facts: {
+        en: "Mixed factory wastewater carries Cr(VI), CN⁻, and refractory dyes (BOD/COD < 0.30). Engineers precipitate heavy metals first (pH 2.5–3.0 Cr reduction → pH 9.5–10.5 coag), strip TN in Anoxic, then shatter color with Fenton •OH radicals (pH 3.0–3.5).",
+        vi: "Nước thải KCN chứa Cr(VI), CN⁻ và màu nhuộm khó phân hủy sinh học (BOD/COD < 0,30). Bắt buộc khử Cr(VI) ở pH 2,5–3,0 và kết tủa keo tụ pH 9,5–10,5 bảo vệ vi sinh, sau đó bẻ gãy màu bằng gốc •OH Fenton (pH 3,0–3,5) để đạt Cột A.",
+        es: "El efluente mixto con Cr(VI), CN⁻ y colorantes refractarios (DBO/DQO < 0,30) requiere precipitación química previa, zona anóxica para TN y oxidación avanzada Fenton •OH (pH 3,0–3,5) para cumplir Clase A.",
+        ja: "Cr(VI)・シアン・難分解性染料を含む工場排水は、まず化学的還元・凝集沈殿で生物槽を守り、無酸素槽で窒素除去した後、フェントンAOP（pH 3.0〜3.5・•OHラジカル）で高度脱色します。",
+        zh: "混合工业废水常含六价铬、氰化物与难降解染料（BOD/COD < 0.30）。需先经物化破铬/絮凝沉淀保护生化菌群，再由缺氧脱氮与芬顿 •OH 氧化（pH 3.0–3.5）深度脱色达一级 A 排放。",
+      },
+      badge: "Cr/CN Shield · Fenton pH 3.2 · 10% Smart Retrofit",
+    },
+    {
       id: "chlorine_duty_skid",
       match: /(?:450 L MIX|30M ON|DUTY FACTOR|HTH|JAVEN|CA\(OCL\)2|BAFFLING|BAFFLED|UNBAFFLED|SHORT-CIRCUIT|CHLORINE CONTACT|TK-09|T₁₀|CHÂM CLO|HỆ SỐ VÁCH)/i,
       titles: {

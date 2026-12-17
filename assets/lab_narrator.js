@@ -18,7 +18,7 @@
   if (!FILE || !FILE.endsWith(".html")) return;
 
   const TOUR_API = "https://api.watertechexplained.tech/tour-audio";
-  const DATA_URL = "../assets/lab_tours.json?v=4";
+  const DATA_URL = "../assets/lab_tours.json?v=5";
   const SILENT_WAV = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
 
   const UI = {
