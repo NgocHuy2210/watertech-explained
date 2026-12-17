@@ -167,13 +167,14 @@
       : isFull
       ? [["SCUM & FOG TRAPPED", "97% BLOCKED", "#10b981"], ["SLOT ELEVATION", "-3.00 m (500×400)", "#38bdf8"], ["POWER REQUIRED", "0.0 kWh GRAVITY", "#34d399"]]
       : [["MID-ZONE FLOW", "CLARIFIED LAYER", "#38bdf8"], ["SLOT DEPTH", "-3.00 m BELOW DECK", "#fbbf24"], ["ELECTRICITY", "0.0 kWh PASSIVE", "#10b981"]];
+    const maxColW = Math.max(80, cardW / 3 - 22);
     cols.forEach((c, i) => {
       const cx = padX + (cardW / 3) * (i + 0.5);
       ctx.textAlign = "center";
       ctx.fillStyle = "#94a3b8"; ctx.font = `800 ${portrait ? 18 : 13}px Inter, sans-serif`;
-      ctx.fillText(c[0], cx, topY + (portrait ? 40 : 28));
-      ctx.fillStyle = c[2]; ctx.font = `900 ${portrait ? 28 : 22}px Inter, sans-serif`;
-      ctx.fillText(c[1], cx, topY + (portrait ? 88 : 62));
+      ctx.fillText(c[0], cx, topY + (portrait ? 40 : 28), maxColW);
+      ctx.fillStyle = c[2]; ctx.font = `900 ${portrait ? 26 : 20}px Inter, sans-serif`;
+      ctx.fillText(c[1], cx, topY + (portrait ? 88 : 62), maxColW);
     });
 
     // Main Concrete Monolithic Tank Cutaway
@@ -350,7 +351,7 @@
     document.head.appendChild(gc);
   }
 </script>
-<script defer src="../assets/i18n.js?v=39"></script>
+<script defer src="../assets/i18n.js?v=40"></script>
 <script defer src="../assets/watertech_chat.js?v=16"></script>
 </body>
 </html>

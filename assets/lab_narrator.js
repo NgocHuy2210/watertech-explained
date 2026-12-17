@@ -333,7 +333,7 @@
       animation: wtTourHiPulse 1.2s ease-out 2 !important;
     }
 
-    /* Bottom-docked Slim Mini-Player & Collapsible Subtitle Dock */
+    /* Slim Zero-Overlap Tour Mini-Player (docks in-flow below .wt-ci-bar on 2D labs; floats only in 3D/FS) */
     #wt-tour-dock {
       position: fixed;
       left: 50%;
@@ -341,7 +341,7 @@
       transform: translateX(-50%);
       width: min(560px, calc(100vw - 20px));
       z-index: 99975;
-      background: rgba(8, 21, 38, 0.94);
+      background: rgba(8, 21, 38, 0.96);
       color: var(--fg, #eaf4fc);
       border: 1px solid rgba(56, 189, 248, 0.45);
       border-radius: 16px;
@@ -353,18 +353,46 @@
       display: none;
       box-sizing: border-box;
     }
+    #wt-tour-dock.wt-td-inline {
+      position: relative;
+      left: auto;
+      bottom: auto;
+      transform: none;
+      width: 100%;
+      max-width: none;
+      flex: 0 0 auto;
+      z-index: 44;
+      border-radius: 0;
+      border: none;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.34);
+      padding: 6px 12px 6px;
+      box-shadow: none;
+      background: rgba(7, 20, 36, 0.96);
+    }
     #wt-tour-dock.open {
       display: block;
-      animation: wtTourDockUp 0.2s ease;
+      animation: wtTourDockUp 0.18s ease;
     }
-    body.wt-ci-fs-active #wt-tour-dock {
-      bottom: max(64px, calc(env(safe-area-inset-bottom, 0px) + 58px));
+    #wt-tour-dock.wt-td-inline.open {
+      animation: none;
     }
-    html[data-wt-mode="light"] #wt-tour-dock {
-      background: rgba(255, 255, 255, 0.97);
+    body.wt-ci-fs-active #wt-tour-dock,
+    body.wt-ci-fs-active #wt-tour-dock.wt-td-inline {
+      position: fixed !important;
+      left: 50% !important;
+      bottom: max(64px, calc(env(safe-area-inset-bottom, 0px) + 58px)) !important;
+      transform: translateX(-50%) !important;
+      width: min(540px, calc(100vw - 20px)) !important;
+      border-radius: 14px !important;
+      border: 1px solid rgba(56, 189, 248, 0.45) !important;
+      z-index: 99984 !important;
+      box-shadow: 0 12px 30px rgba(2, 6, 23, 0.55) !important;
+    }
+    html[data-wt-mode="light"] #wt-tour-dock,
+    html[data-wt-mode="light"] #wt-tour-dock.wt-td-inline {
+      background: rgba(248, 250, 252, 0.98);
       color: #0f172a;
-      border-color: rgba(2, 132, 199, 0.42);
-      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+      border-color: rgba(2, 132, 199, 0.32);
     }
     @keyframes wtTourDockUp {
       from { opacity: 0; transform: translate(-50%, 10px); }
@@ -819,8 +847,22 @@
     updateFab();
   }
 
+  function notifyLayoutResize() {
+    requestAnimationFrame(() => {
+      try { window.dispatchEvent(new Event("resize")); } catch (_) {}
+    });
+  }
+
   function ensureDock() {
-    if (dockEl) return dockEl;
+    if (dockEl) {
+      // Re-attach cleanly below .wt-ci-bar if bar mounted after dock creation
+      const barNow = document.querySelector(".wt-ci-bar");
+      if (barNow && !dockEl.classList.contains("wt-td-inline") && barNow.parentElement) {
+        dockEl.classList.add("wt-td-inline");
+        barNow.insertAdjacentElement("afterend", dockEl);
+      }
+      return dockEl;
+    }
     dockEl = document.createElement("div");
     dockEl.id = "wt-tour-dock";
     dockEl.setAttribute("role", "region");
@@ -854,6 +896,7 @@
         else if (act === "cc") {
           showCaptions = !showCaptions;
           renderDock();
+          notifyLayoutResize();
         } else if (act === "mute") toggleMute();
         else if (act === "close") stopTour();
         else if (act === "replay") startTour(0);
@@ -865,7 +908,13 @@
         if (!Number.isNaN(idx)) playStep(idx);
       }
     });
-    document.body.appendChild(dockEl);
+    const ciBar = document.querySelector(".wt-ci-bar");
+    if (ciBar && ciBar.parentElement) {
+      dockEl.classList.add("wt-td-inline");
+      ciBar.insertAdjacentElement("afterend", dockEl);
+    } else {
+      document.body.appendChild(dockEl);
+    }
     return dockEl;
   }
 
@@ -879,8 +928,10 @@
     const d = ensureDock();
     const L = T();
     const steps = (tourData && tourData.steps) || [];
+    const wasOpen = d.classList.contains("open");
     d.classList.toggle("open", active);
     d.classList.toggle("paused", paused);
+    if (wasOpen !== active) notifyLayoutResize();
 
     const pill = d.querySelector(".wt-td-pill");
     const titleEl = d.querySelector(".wt-td-title");
@@ -1054,7 +1105,10 @@
     clearTimers();
     stopAudioNow();
     duckRadio(false);
-    if (dockEl) dockEl.classList.remove("open", "paused");
+    if (dockEl) {
+      dockEl.classList.remove("open", "paused");
+      notifyLayoutResize();
+    }
     updateFab();
   }
 
