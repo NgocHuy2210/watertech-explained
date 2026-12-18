@@ -432,8 +432,11 @@
     ];
   }
 
-  function remapCanvasColor(raw) {
+  function remapCanvasColor(raw, ctx) {
     if (typeof raw !== "string") return raw;
+    if (window.__WT_THEME_NATIVE__ || (ctx && ctx.canvas && ctx.canvas.dataset && ctx.canvas.dataset.wtThemeNative === "1")) {
+      return raw;
+    }
     if (!isLightAuthored && currentTheme.id === "ocean-dark") return raw;
     if (isLightAuthored && currentTheme.id === "daylight-clean") return raw;
 
@@ -485,9 +488,9 @@
         }
       }
     } else {
-      // Source canvas is light-authored (exam_math_intuition_lab.html)
+      // Source canvas is light-authored (exam_math_intuition_lab.html fallback)
       if (currentTheme.mode === "dark") {
-        if (l >= 0.88 && s < 0.45) {
+        if (l >= 0.88 && (s < 0.45 || l >= 0.93)) {
           const t = Math.min(1, Math.max(0, (1.0 - l) / 0.12));
           const [nr, ng, nb] = blendRgb(pal.bg, pal.panel, t);
           out = formatColor(nr, ng, nb, a);
@@ -534,7 +537,7 @@
               return desc.get.call(this);
             },
             set: function (val) {
-              return desc.set.call(this, typeof val === "string" ? remapCanvasColor(val) : val);
+              return desc.set.call(this, typeof val === "string" ? remapCanvasColor(val, this) : val);
             },
           });
         }

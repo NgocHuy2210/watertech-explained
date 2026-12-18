@@ -12,11 +12,16 @@
     background: #f5f8fc; color: #0f172a;
   }
   #wrap {
-    display: flex; flex-direction: row; width: 100vw; height: 100vh; overflow: hidden;
+    display: flex; flex-direction: row; width: 100%; height: 100%; overflow: hidden;
   }
   #stageBox {
     position: relative; flex: 1 1 auto; min-width: 0; min-height: 0;
-    height: 100%; overflow: hidden; background: #f5f8fc;
+    height: 100%; overflow: hidden; background: var(--bg, #f5f8fc);
+    display: flex; flex-direction: column;
+  }
+  .canvas-area {
+    position: relative; flex: 1 1 auto; min-width: 0; min-height: 0;
+    width: 100%; overflow: hidden; background: var(--bg, #f5f8fc);
   }
   canvas#sim { width: 100%; height: 100%; display: block; }
   .prog { position: absolute; top: 0; left: 0; right: 0; height: 4px; background: rgba(15,23,42,0.10); z-index: 20; }
@@ -63,16 +68,16 @@
   }
   .preset-btn:hover { background: #e0f2fe; border-color: #38bdf8; }
   .tip-card {
-    background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;
-    padding: 10px 12px; font-size: 12px; line-height: 1.45; color: #475569;
+    background: var(--card2, #f8fafc); border: 1px solid var(--border, #e2e8f0); border-radius: 10px;
+    padding: 10px 12px; font-size: 12px; line-height: 1.45; color: var(--muted, #475569);
   }
-  .back-link { margin-top: auto; font-size: 12.5px; font-weight: 800; color: #0284c7; text-decoration: none; padding-top: 8px; }
+  .back-link { margin-top: auto; font-size: 12.5px; font-weight: 800; color: var(--primary, #0284c7); text-decoration: none; padding-top: 8px; }
   .back-link:hover { text-decoration: underline; }
 
   /* Narrow / Tablet / Mobile: stack canvas on top + compact docked control bar at bottom */
   @media (max-width: 960px) {
     #wrap { flex-direction: column; }
-    #stageBox { flex: 1 1 auto; height: auto; }
+    #stageBox { flex: 1 1 auto; min-height: 0; height: auto; }
     #controls {
       width: 100%; flex: 0 0 auto; height: auto; max-height: 36vh;
       border-left: none; border-top: 1px solid rgba(15,23,42,0.14);
@@ -87,9 +92,11 @@
 <body>
 <div id="wrap">
   <div id="stageBox">
-    <div class="prog"><div class="prog-bar" id="progBar"></div></div>
-    <canvas id="sim"></canvas>
-    <div class="cap-wrap"><div class="cap-box" id="capEl"></div></div>
+    <div class="canvas-area" id="canvasArea">
+      <div class="prog"><div class="prog-bar" id="progBar"></div></div>
+      <canvas id="sim" data-wt-theme-native="1"></canvas>
+      <div class="cap-wrap"><div class="cap-box" id="capEl"></div></div>
+    </div>
   </div>
 
   <aside id="controls" aria-label="Interactive Exam Math Controls">
@@ -116,7 +123,9 @@
   if (isCapture) document.body.classList.add('capture');
 
   const stageBox = document.getElementById('stageBox');
+  const canvasArea = document.getElementById('canvasArea');
   const canvas = document.getElementById('sim');
+  window.__WT_THEME_NATIVE__ = true;
   const ctx = canvas.getContext('2d');
   const capEl = document.getElementById('capEl');
   const progBar = document.getElementById('progBar');
@@ -159,25 +168,89 @@
     ctx.closePath();
   }
 
-  function drawViewportPaperBg() {
+  function pal() {
+    const isDark = !isCapture && document.documentElement.getAttribute('data-wt-mode') === 'dark';
+    let bg = isDark ? '#050d17' : '#f5f8fc';
+    let card = isDark ? '#0a1829' : '#ffffff';
+    let card2 = isDark ? '#081322' : '#0f172a';
+    let fg = isDark ? '#eaf4fc' : '#0f172a';
+    let muted = isDark ? '#94a3b8' : '#475569';
+    let border = isDark ? 'rgba(56,189,248,0.28)' : 'rgba(15,23,42,0.12)';
+    if (!isCapture && document.documentElement.hasAttribute('data-wt-theme')) {
+      const cs = getComputedStyle(document.documentElement);
+      const vBg = cs.getPropertyValue('--bg').trim();
+      const vCard = cs.getPropertyValue('--card').trim();
+      const vCard2 = cs.getPropertyValue('--card2').trim();
+      const vFg = cs.getPropertyValue('--fg').trim();
+      const vMuted = cs.getPropertyValue('--muted').trim();
+      if (vBg) bg = vBg;
+      if (vCard) card = vCard;
+      if (vFg) fg = vFg;
+      if (vMuted) muted = vMuted;
+      if (isDark && vCard2) card2 = vCard2;
+    }
+    return {
+      isDark, bg, card, card2, fg, muted, border,
+      grid: isDark ? 'rgba(148,163,184,0.065)' : 'rgba(15,23,42,0.048)',
+      subBg: isDark ? 'rgba(15,37,60,0.92)' : 'rgba(255,255,255,0.94)',
+      subFg: isDark ? '#e2e8f0' : '#1e293b',
+      subBorder: isDark ? 'rgba(56,189,248,0.34)' : 'rgba(15,23,42,0.14)',
+      pillBg: isDark ? '#0b1e34' : '#0f172a',
+      sliceBg: isDark ? '#10243a' : '#f8fafc',
+      sliceFg: isDark ? '#f8fafc' : '#0f172a',
+      sliceSub: isDark ? '#94a3b8' : '#475569',
+      sliceBorder: isDark ? '#334155' : '#0f172a',
+      topIdleBg: isDark ? '#0c2744' : '#e0f2fe',
+      topIdleFg: isDark ? '#7dd3fc' : '#0369a1',
+      jugBg: isDark ? '#0d253d' : '#e0f2fe',
+      jugFg: isDark ? '#ffffff' : '#0f172a',
+      jugSub: isDark ? '#7dd3fc' : '#0369a1',
+      trapOkBg: isDark ? 'rgba(16,185,129,0.14)' : '#f0fdf4',
+      trapOkHdr: isDark ? '#34d399' : '#065f46',
+      trapOkTip: isDark ? '#6ee7b7' : '#047857',
+      trapBadBg: isDark ? 'rgba(239,68,68,0.16)' : '#fef2f2',
+      trapBadHdr: isDark ? '#fca5a5' : '#b91c1c',
+      trapBadTip: isDark ? '#fca5a5' : '#b91c1c',
+      trapDesc: isDark ? '#cbd5e1' : '#334155',
+      colEmpty: isDark ? '#0e1e30' : '#f1f5f9',
+      colStroke: isDark ? '#38bdf8' : '#0f172a',
+      tankBg: isDark ? '#0d2d4a' : '#bae6fd',
+      tankDt: isDark ? '#f8fafc' : '#0f172a',
+      sludgeAlertBg: isDark ? 'rgba(239,68,68,0.16)' : '#fef2f2',
+      sludgeAlertHdr: isDark ? '#fca5a5' : '#b91c1c',
+      sludgeAlertTxt: isDark ? '#fee2e2' : '#7f1d1d',
+      sludgeAlertSub: isDark ? '#fca5a5' : '#991b1b',
+      beamBg: isDark ? '#64748b' : '#334155',
+      fulcrum: isDark ? '#38bdf8' : '#0f172a',
+      foodBg: isDark ? 'rgba(245,158,11,0.16)' : '#fef3c7',
+      foodFg: isDark ? '#fde68a' : '#b45309',
+      bugsBg: isDark ? 'rgba(16,185,129,0.16)' : '#d1fae5',
+      bugsFg: isDark ? '#6ee7b7' : '#065f46',
+      statusOkBg: isDark ? 'rgba(16,185,129,0.16)' : '#ecfdf5',
+      statusBadBg: isDark ? 'rgba(239,68,68,0.18)' : '#fef2f2',
+      statusWarnBg: isDark ? 'rgba(245,158,11,0.16)' : '#fffbeb',
+    };
+  }
+
+  function drawViewportPaperBg(P) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = '#f5f8fc';
+    ctx.fillStyle = P.bg;
     ctx.fillRect(0, 0, cssW, cssH);
-    ctx.strokeStyle = 'rgba(15, 23, 42, 0.048)';
+    ctx.strokeStyle = P.grid;
     ctx.lineWidth = 1;
     const step = 36;
     for (let x = 0; x < cssW; x += step) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, cssH); ctx.stroke(); }
     for (let y = 0; y < cssH; y += step) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(cssW, y); ctx.stroke(); }
   }
 
-  function drawTopChrome(isPort) {
+  function drawTopChrome(isPort, P) {
     const padX = isPort ? 36 : 86;
     const y = isPort ? 44 : 26;
     // Left Pill
     ctx.font = '800 15px Inter, sans-serif';
     const pw = ctx.measureText(pillText).width + 52;
     roundRect(padX, y, pw, 36, 18);
-    ctx.fillStyle = '#0f172a'; ctx.fill();
+    ctx.fillStyle = P.pillBg; ctx.fill();
     ctx.strokeStyle = 'rgba(14,165,233,0.6)'; ctx.lineWidth = 1.6; ctx.stroke();
     ctx.beginPath(); ctx.arc(padX + 18, y + 18, 5, 0, Math.PI * 2);
     ctx.fillStyle = '#10b981'; ctx.fill();
@@ -190,26 +263,26 @@
     const sx = isPort ? padX : (VW - padX - sw);
     const sy = isPort ? (y + 44) : y;
     roundRect(sx, sy, sw, 34, 8);
-    ctx.fillStyle = 'rgba(255,255,255,0.94)'; ctx.fill();
-    ctx.strokeStyle = 'rgba(15,23,42,0.14)'; ctx.lineWidth = 1.2; ctx.stroke();
-    ctx.fillStyle = '#1e293b'; ctx.textAlign = 'left';
+    ctx.fillStyle = P.subBg; ctx.fill();
+    ctx.strokeStyle = P.subBorder; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.fillStyle = P.subFg; ctx.textAlign = 'left';
     ctx.fillText(subText, sx + 14, sy + 17);
     ctx.textBaseline = 'alphabetic';
   }
 
   // ---------------- MODE A: 8.34 CANCELLATION + DAVIDSON PIE ----------------
-  function drawPoundsMode(isPort) {
+  function drawPoundsMode(isPort, P) {
     const padX = isPort ? 36 : 86;
     const topY = isPort ? 168 : 112;
     const contentW = VW - padX * 2;
     const lbsPure = state.flow_mgd * state.conc_mgl * 8.34;
     const lbsSol = lbsPure / Math.max(0.05, state.purity_pct / 100);
 
-    ctx.fillStyle = '#0f172a';
+    ctx.fillStyle = P.fg;
     ctx.font = `900 ${isPort ? 42 : 48}px Inter, sans-serif`;
     ctx.textAlign = 'left';
     ctx.fillText(isPort ? 'Why 8.34 Works (Million Cancels Million)' : 'Why 8.34 Works — The Million-Cancels-Million Trick', padX, topY);
-    ctx.fillStyle = '#475569';
+    ctx.fillStyle = P.muted;
     ctx.font = `600 ${isPort ? 20 : 22}px Inter, sans-serif`;
     ctx.fillText(isPort ? 'One gallon of water (8.34 lbs) unlocks every mass-loading problem.' : 'Stop memorizing 30 formulas. One gallon of water (8.34 lbs) unlocks every mass-loading problem.', padX, topY + 34);
 
@@ -217,7 +290,7 @@
     const stripY = topY + 56;
     const stripH = isPort ? 175 : 148;
     roundRect(padX, stripY, contentW, stripH, 16);
-    ctx.fillStyle = '#0f172a'; ctx.fill();
+    ctx.fillStyle = P.card2; ctx.fill();
     ctx.strokeStyle = '#0ea5e9'; ctx.lineWidth = 2.5; ctx.stroke();
 
     const slash = clamp(state.cancel_anim, 0, 1);
@@ -270,10 +343,10 @@
     // LEFT CARD: DAVIDSON PIE
     const pieH = isPort ? 560 : mainH;
     roundRect(padX, mainY, leftW, pieH, 18);
-    ctx.fillStyle = '#ffffff'; ctx.fill();
-    ctx.strokeStyle = 'rgba(15,23,42,0.12)'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = P.card; ctx.fill();
+    ctx.strokeStyle = P.border; ctx.lineWidth = 2; ctx.stroke();
 
-    ctx.fillStyle = '#0f172a'; ctx.font = '900 22px Inter, sans-serif'; ctx.textAlign = 'left';
+    ctx.fillStyle = P.fg; ctx.font = '900 22px Inter, sans-serif'; ctx.textAlign = 'left';
     ctx.fillText('THE DAVIDSON PIE (COVER WHAT YOU SOLVE FOR)', padX + 26, mainY + 40);
 
     const cx = padX + leftW / 2;
@@ -281,8 +354,8 @@
     const rad = Math.min(leftW * 0.34, pieH * 0.38);
 
     ctx.beginPath(); ctx.arc(cx, pcy, rad, Math.PI, 0, false); ctx.closePath();
-    ctx.fillStyle = state.pie_focus === 'lbs' ? '#0ea5e9' : '#e0f2fe'; ctx.fill();
-    ctx.lineWidth = 4; ctx.strokeStyle = '#0f172a'; ctx.stroke();
+    ctx.fillStyle = state.pie_focus === 'lbs' ? '#0ea5e9' : P.topIdleBg; ctx.fill();
+    ctx.lineWidth = 4; ctx.strokeStyle = P.sliceBorder; ctx.stroke();
 
     const slices = [
       { key: 'mgd', start: Math.PI * 0.6667, end: Math.PI, lbl: 'MGD', val: state.flow_mgd.toFixed(1), col: '#10b981', lx: -0.58, ly: 0.42 },
@@ -292,26 +365,26 @@
     slices.forEach(s => {
       ctx.beginPath(); ctx.moveTo(cx, pcy); ctx.arc(cx, pcy, rad, s.start, s.end, false); ctx.closePath();
       const active = state.pie_focus === s.key;
-      ctx.fillStyle = active ? s.col : '#f8fafc'; ctx.fill();
-      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3.5; ctx.stroke();
+      ctx.fillStyle = active ? s.col : P.sliceBg; ctx.fill();
+      ctx.strokeStyle = P.sliceBorder; ctx.lineWidth = 3.5; ctx.stroke();
 
-      ctx.fillStyle = active ? '#ffffff' : '#0f172a';
+      ctx.fillStyle = active ? '#ffffff' : P.sliceFg;
       ctx.font = '900 26px Inter, sans-serif'; ctx.textAlign = 'center';
       ctx.fillText(s.lbl, cx + rad * s.lx, pcy + rad * s.ly);
-      ctx.fillStyle = active ? '#f8fafc' : '#475569';
+      ctx.fillStyle = active ? '#f8fafc' : P.sliceSub;
       ctx.font = '700 18px "JetBrains Mono", monospace';
       ctx.fillText(s.val, cx + rad * s.lx, pcy + rad * s.ly + 24);
     });
 
     ctx.textAlign = 'center';
-    ctx.fillStyle = state.pie_focus === 'lbs' ? '#ffffff' : '#0369a1';
+    ctx.fillStyle = state.pie_focus === 'lbs' ? '#ffffff' : P.topIdleFg;
     ctx.font = '900 38px Inter, sans-serif';
     ctx.fillText('lbs / day', cx, pcy - rad * 0.45);
     ctx.font = '800 28px "JetBrains Mono", monospace';
     ctx.fillText(`${lbsPure.toFixed(1)} lbs`, cx, pcy - rad * 0.16);
 
     roundRect(cx - 88, pcy - 16, 176, 32, 16);
-    ctx.fillStyle = '#0f172a'; ctx.fill();
+    ctx.fillStyle = P.pillBg; ctx.fill();
     ctx.fillStyle = '#fbbf24'; ctx.font = '900 15px Inter, sans-serif';
     ctx.fillText('÷  TOP / BOTTOM', cx, pcy + 5);
 
@@ -319,17 +392,17 @@
     const rTop = isPort ? (mainY + pieH + 26) : mainY;
     const rH = isPort ? 560 : mainH;
     roundRect(rightX, rTop, rightW, rH, 18);
-    ctx.fillStyle = '#ffffff'; ctx.fill();
-    ctx.strokeStyle = 'rgba(15,23,42,0.12)'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = P.card; ctx.fill();
+    ctx.strokeStyle = P.border; ctx.lineWidth = 2; ctx.stroke();
 
-    ctx.fillStyle = '#0f172a'; ctx.font = '900 22px Inter, sans-serif'; ctx.textAlign = 'left';
+    ctx.fillStyle = P.fg; ctx.font = '900 22px Inter, sans-serif'; ctx.textAlign = 'left';
     ctx.fillText('PHYSICAL INTUITION & EXAM PURITY TRAP', rightX + 26, rTop + 40);
 
     const jugX = rightX + 125;
     const jugY = rTop + 175;
     const wave = Math.sin(t * 3.0) * 4;
     roundRect(jugX - 58, jugY - 68, 116, 146, 18);
-    ctx.fillStyle = '#e0f2fe'; ctx.fill();
+    ctx.fillStyle = P.jugBg; ctx.fill();
     ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 3.5; ctx.stroke();
     ctx.save();
     roundRect(jugX - 54, jugY - 64, 108, 138, 14);
@@ -338,41 +411,42 @@
     ctx.moveTo(jugX - 60, jugY - 24 + wave);
     ctx.quadraticCurveTo(jugX, jugY - 34 - wave, jugX + 60, jugY - 24 + wave);
     ctx.lineTo(jugX + 60, jugY + 90); ctx.lineTo(jugX - 60, jugY + 90); ctx.closePath();
-    ctx.fillStyle = '#38bdf8'; ctx.fill();
+    ctx.fillStyle = P.isDark ? 'rgba(56,189,248,0.42)' : '#38bdf8'; ctx.fill();
     ctx.restore();
     roundRect(jugX - 22, jugY - 92, 44, 24, 6);
-    ctx.fillStyle = '#0f172a'; ctx.fill();
-    ctx.fillStyle = '#0f172a'; ctx.font = '900 22px Inter, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillStyle = P.isDark ? '#1e3a5f' : '#0f172a'; ctx.fill();
+    ctx.fillStyle = P.jugFg; ctx.font = '900 22px Inter, sans-serif'; ctx.textAlign = 'center';
     ctx.fillText('1 GAL', jugX, jugY + 18);
-    ctx.fillStyle = '#0369a1'; ctx.font = '800 18px Inter, sans-serif';
+    ctx.fillStyle = P.jugSub; ctx.font = '800 18px Inter, sans-serif';
     ctx.fillText('= 8.34 lbs', jugX, jugY + 44);
 
     const px = rightX + 235, pw = rightW - 262, py = rTop + 76;
     const isTrap = state.purity_pct < 99;
     roundRect(px, py, pw, 200, 14);
-    ctx.fillStyle = isTrap ? '#fef2f2' : '#f0fdf4'; ctx.fill();
+    ctx.fillStyle = isTrap ? P.trapBadBg : P.trapOkBg; ctx.fill();
     ctx.strokeStyle = isTrap ? '#ef4444' : '#10b981'; ctx.lineWidth = 2.5; ctx.stroke();
 
     ctx.textAlign = 'left';
-    ctx.fillStyle = isTrap ? '#b91c1c' : '#065f46';
+    ctx.fillStyle = isTrap ? P.trapBadHdr : P.trapOkHdr;
     ctx.font = '900 17px Inter, sans-serif';
     ctx.fillText(isTrap ? '⚠ GRADE 1–2 EXAM TRAP: CHEMICAL STRENGTH!' : '100% PURE CHEMICAL BASIS', px + 20, py + 34);
-    ctx.fillStyle = '#0f172a'; ctx.font = '900 44px "JetBrains Mono", monospace';
+    ctx.fillStyle = P.fg; ctx.font = '900 44px "JetBrains Mono", monospace';
     ctx.fillText(`${lbsSol.toFixed(1)} lbs/day`, px + 20, py + 94);
-    ctx.fillStyle = '#334155'; ctx.font = '700 17.5px Inter, sans-serif';
+    ctx.fillStyle = P.trapDesc; ctx.font = '700 17.5px Inter, sans-serif';
     if (isTrap) {
       ctx.fillText(`At ${state.purity_pct.toFixed(1)}% bleach strength → DIVIDE by ${(state.purity_pct/100).toFixed(3)}!`, px + 20, py + 134);
-      ctx.fillStyle = '#b91c1c';
+      ctx.fillStyle = P.trapBadTip;
       ctx.fillText(`Pure (${lbsPure.toFixed(1)} lbs) ÷ ${(state.purity_pct/100).toFixed(3)} = ${lbsSol.toFixed(1)} lbs liquid!`, px + 20, py + 166);
     } else {
       ctx.fillText(`Pure demand = ${state.flow_mgd.toFixed(1)} × ${state.conc_mgl.toFixed(1)} × 8.34`, px + 20, py + 134);
-      ctx.fillStyle = '#047857';
+      ctx.fillStyle = P.trapOkTip;
       ctx.fillText('Tip: If exam says 12.5% NaOCl, always DIVIDE by 0.125!', px + 20, py + 166);
     }
 
     const my = rTop + 308, mh = rH - 332;
     roundRect(rightX + 26, my, rightW - 52, mh, 14);
-    ctx.fillStyle = '#0f172a'; ctx.fill();
+    ctx.fillStyle = P.card2; ctx.fill();
+    if (P.isDark) { ctx.strokeStyle = P.border; ctx.lineWidth = 1.5; ctx.stroke(); }
     ctx.fillStyle = '#38bdf8'; ctx.font = '800 16px Inter, sans-serif'; ctx.textAlign = 'left';
     ctx.fillText('GLOBAL METRIC EQUIVALENT (WHY SI IS EVEN EASIER)', rightX + 48, my + 42);
     ctx.fillStyle = '#f8fafc'; ctx.font = `900 ${isPort ? 24 : 23}px "JetBrains Mono", monospace`;
@@ -382,16 +456,16 @@
   }
 
   // ---------------- MODE B: 7.48 CUBE & 2.31 PSI COLUMN ----------------
-  function drawHydraulicsMode(isPort) {
+  function drawHydraulicsMode(isPort, P) {
     const padX = isPort ? 36 : 86;
     const topY = isPort ? 168 : 112;
     const contentW = VW - padX * 2;
 
-    ctx.fillStyle = '#0f172a';
+    ctx.fillStyle = P.fg;
     ctx.font = `900 ${isPort ? 38 : 48}px Inter, sans-serif`;
     ctx.textAlign = 'left';
     ctx.fillText(isPort ? 'Hydraulic Intuition: 7.48 & 2.31' : 'The Only 2 Hydraulic Numbers You Need: 7.48 & 2.31', padX, topY);
-    ctx.fillStyle = '#475569';
+    ctx.fillStyle = P.muted;
     ctx.font = `600 ${isPort ? 20 : 22}px Inter, sans-serif`;
     ctx.fillText('See why 1 cubic foot holds 7.48 gallons — and why every 2.31 feet of water pushes 1 PSI.', padX, topY + 34);
 
@@ -401,10 +475,10 @@
 
     // LEFT: 7.48 gal/ft3 + DETENTION TIME SLUDGE LOSS
     roundRect(padX, cardY, halfW, cardH, 18);
-    ctx.fillStyle = '#ffffff'; ctx.fill();
-    ctx.strokeStyle = 'rgba(15,23,42,0.12)'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = P.card; ctx.fill();
+    ctx.strokeStyle = P.border; ctx.lineWidth = 2; ctx.stroke();
 
-    ctx.fillStyle = '#0284c7'; ctx.font = '900 22px Inter, sans-serif';
+    ctx.fillStyle = P.isDark ? '#38bdf8' : '#0284c7'; ctx.font = '900 22px Inter, sans-serif';
     ctx.fillText('1.  1 ft³ = 7.48 GALLONS  (DETENTION TIME DT = V / Q)', padX + 26, cardY + 42);
 
     const tx = padX + 42, ty = cardY + 84, tw = halfW - 84, th = 315;
@@ -413,11 +487,11 @@
     const effDT = 30.0 * (1 - sludgeFrac);
 
     roundRect(tx, ty, tw, th, 14);
-    ctx.fillStyle = '#bae6fd'; ctx.fill();
+    ctx.fillStyle = P.tankBg; ctx.fill();
     ctx.save();
     roundRect(tx, ty, tw, th - sludgeH, 12);
     ctx.clip();
-    ctx.strokeStyle = 'rgba(2,132,199,0.45)'; ctx.lineWidth = 3;
+    ctx.strokeStyle = P.isDark ? 'rgba(56,189,248,0.35)' : 'rgba(2,132,199,0.45)'; ctx.lineWidth = 3;
     for (let r = 0; r < 4; r++) {
       const ly = ty + 34 + r * ((th - sludgeH - 44) / 3.5);
       const off = (t * 90 + r * 45) % 90;
@@ -434,21 +508,22 @@
       ctx.fillText(`SETTLED SLUDGE EATS ${Math.round(state.sludge_fill_pct)}% OF TANK VOLUME!`, tx + tw / 2, ty + th - sludgeH / 2 + 7);
     }
     roundRect(tx, ty, tw, th, 14);
-    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3.5; ctx.stroke();
+    ctx.strokeStyle = P.colStroke; ctx.lineWidth = 3.5; ctx.stroke();
 
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#0f172a'; ctx.font = '900 40px "JetBrains Mono", monospace';
+    ctx.fillStyle = P.tankDt; ctx.font = '900 40px "JetBrains Mono", monospace';
     ctx.fillText(`Effective DT = ${effDT.toFixed(1)} min`, tx + tw / 2, ty + (th - sludgeH) / 2 + 10);
 
     const by1 = ty + th + 26;
     roundRect(tx, by1, tw, cardH - (by1 - cardY) - 24, 14);
-    ctx.fillStyle = sludgeFrac > 0.15 ? '#fef2f2' : '#0f172a'; ctx.fill();
+    ctx.fillStyle = sludgeFrac > 0.15 ? P.sludgeAlertBg : P.card2; ctx.fill();
     if (sludgeFrac > 0.15) { ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2; ctx.stroke(); }
+    else if (P.isDark) { ctx.strokeStyle = P.border; ctx.lineWidth = 1.5; ctx.stroke(); }
     ctx.textAlign = 'left';
-    ctx.fillStyle = sludgeFrac > 0.15 ? '#b91c1c' : '#38bdf8';
+    ctx.fillStyle = sludgeFrac > 0.15 ? P.sludgeAlertHdr : '#38bdf8';
     ctx.font = '900 21px Inter, sans-serif';
     ctx.fillText(sludgeFrac > 0.15 ? '⚠ WHY FECAL TESTS FAIL EVEN WITH GOOD CHLORINE:' : 'VOLUME CONVERSION SHORTCUT:', tx + 24, by1 + 48);
-    ctx.fillStyle = sludgeFrac > 0.15 ? '#7f1d1d' : '#e2e8f0';
+    ctx.fillStyle = sludgeFrac > 0.15 ? P.sludgeAlertTxt : '#e2e8f0';
     ctx.font = '700 19.5px Inter, sans-serif';
     ctx.fillText(
       sludgeFrac > 0.15
@@ -456,7 +531,7 @@
         : 'Volume (gal) = L × W × D (ft³) × 7.48  →  DT = Volume ÷ Flow',
       tx + 24, by1 + 90
     );
-    ctx.fillStyle = sludgeFrac > 0.15 ? '#991b1b' : '#94a3b8';
+    ctx.fillStyle = sludgeFrac > 0.15 ? P.sludgeAlertSub : '#94a3b8';
     ctx.font = '600 18px Inter, sans-serif';
     ctx.fillText(
       sludgeFrac > 0.15
@@ -469,11 +544,11 @@
     const rx = isPort ? padX : padX + halfW + 34;
     const ry = isPort ? (cardY + cardH + 26) : cardY;
     roundRect(rx, ry, halfW, cardH, 18);
-    ctx.fillStyle = '#ffffff'; ctx.fill();
-    ctx.strokeStyle = 'rgba(15,23,42,0.12)'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = P.card; ctx.fill();
+    ctx.strokeStyle = P.border; ctx.lineWidth = 2; ctx.stroke();
 
     ctx.textAlign = 'left';
-    ctx.fillStyle = '#059669'; ctx.font = '900 22px Inter, sans-serif';
+    ctx.fillStyle = P.isDark ? '#34d399' : '#059669'; ctx.font = '900 22px Inter, sans-serif';
     ctx.fillText('2.  2.31 FEET OF WATER = 1 PSI  (PUMP HEAD)', rx + 26, ry + 42);
 
     const psi = state.head_ft / 2.31;
@@ -482,18 +557,18 @@
     const fillH = colMaxH * fillFrac;
 
     roundRect(colX, colY, colW, colMaxH, 12);
-    ctx.fillStyle = '#f1f5f9'; ctx.fill();
+    ctx.fillStyle = P.colEmpty; ctx.fill();
     roundRect(colX, colY + colMaxH - fillH, colW, fillH, 10);
     ctx.fillStyle = '#0ea5e9'; ctx.fill();
     roundRect(colX, colY, colW, colMaxH, 12);
-    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3.5; ctx.stroke();
+    ctx.strokeStyle = P.colStroke; ctx.lineWidth = 3.5; ctx.stroke();
 
     ctx.fillStyle = '#ffffff'; ctx.font = '900 24px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
     ctx.fillText(`${state.head_ft.toFixed(1)} ft`, colX + colW / 2, colY + colMaxH - fillH / 2 + 8);
 
     const gx = rx + halfW * 0.65, gy = ry + 242, gr = 128;
     ctx.beginPath(); ctx.arc(gx, gy, gr, 0, Math.PI * 2);
-    ctx.fillStyle = '#0f172a'; ctx.fill();
+    ctx.fillStyle = P.isDark ? '#071322' : '#0f172a'; ctx.fill();
     ctx.lineWidth = 8; ctx.strokeStyle = '#334155'; ctx.stroke();
     const ang = Math.PI * 0.75 + clamp(psi / 35, 0, 1) * Math.PI * 1.5;
     ctx.beginPath(); ctx.moveTo(gx, gy);
@@ -506,7 +581,8 @@
 
     const by2 = ry + 425;
     roundRect(rx + 36, by2, halfW - 72, cardH - (by2 - ry) - 24, 14);
-    ctx.fillStyle = '#0f172a'; ctx.fill();
+    ctx.fillStyle = P.card2; ctx.fill();
+    if (P.isDark) { ctx.strokeStyle = P.border; ctx.lineWidth = 1.5; ctx.stroke(); }
     ctx.textAlign = 'left';
     ctx.fillStyle = '#fbbf24'; ctx.font = '900 20px "JetBrains Mono", monospace';
     ctx.fillText('1 ft³ water = 62.4 lbs ÷ 144 in² = 0.433 PSI / ft', rx + 58, by2 + 48);
@@ -517,7 +593,7 @@
   }
 
   // ---------------- MODE C: F/M & MCRT SEESAW ----------------
-  function drawFMMode(isPort) {
+  function drawFMMode(isPort, P) {
     const padX = isPort ? 36 : 86;
     const topY = isPort ? 168 : 112;
     const contentW = VW - padX * 2;
@@ -526,25 +602,25 @@
     const bugsLbs = state.tank_mg * state.mlvss * 8.34;
     const fm = foodLbs / Math.max(1, bugsLbs);
 
-    ctx.fillStyle = '#0f172a';
+    ctx.fillStyle = P.fg;
     ctx.font = `900 ${isPort ? 40 : 48}px Inter, sans-serif`;
     ctx.textAlign = 'left';
     ctx.fillText('F/M Ratio Is Just The Pounds Formula Twice!', padX, topY);
-    ctx.fillStyle = '#475569';
+    ctx.fillStyle = P.muted;
     ctx.font = `600 ${isPort ? 19 : 22}px Inter, sans-serif`;
     ctx.fillText('Food entering per day (lbs BOD)  ÷  Microbes living in tank (lbs MLVSS). Zero new equations!', padX, topY + 34);
 
     const boxY = topY + 62;
     const boxH = isPort ? 1480 : (VH - boxY - 102);
     roundRect(padX, boxY, contentW, boxH, 18);
-    ctx.fillStyle = '#ffffff'; ctx.fill();
-    ctx.strokeStyle = 'rgba(15,23,42,0.12)'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = P.card; ctx.fill();
+    ctx.strokeStyle = P.border; ctx.lineWidth = 2; ctx.stroke();
 
     ctx.textAlign = 'center';
     const fx = VW / 2;
     ctx.fillStyle = '#f59e0b'; ctx.font = `900 ${isPort ? 22 : 30}px "JetBrains Mono", monospace`;
     ctx.fillText(`FOOD  =  ${state.flow_mgd.toFixed(1)} MGD × ${Math.round(state.influent_bod)} mg/L BOD × 8.34  =  ${Math.round(foodLbs).toLocaleString()} lbs/day`, fx, boxY + 56);
-    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 4;
+    ctx.strokeStyle = P.colStroke; ctx.lineWidth = 4;
     ctx.beginPath(); ctx.moveTo(padX + 80, boxY + 76); ctx.lineTo(VW - padX - 80, boxY + 76); ctx.stroke();
     ctx.fillStyle = '#10b981';
     ctx.fillText(`BUGS  =  ${state.tank_mg.toFixed(2)} MG × ${Math.round(state.mlvss)} mg/L MLVSS × 8.34  =  ${Math.round(bugsLbs).toLocaleString()} lbs`, fx, boxY + 116);
@@ -555,39 +631,39 @@
 
     ctx.beginPath();
     ctx.moveTo(scx, scy); ctx.lineTo(scx - 48, scy + 84); ctx.lineTo(scx + 48, scy + 84); ctx.closePath();
-    ctx.fillStyle = '#0f172a'; ctx.fill();
+    ctx.fillStyle = P.fulcrum; ctx.fill();
 
     ctx.save();
     ctx.translate(scx, scy);
     ctx.rotate(tilt);
     roundRect(-beamHalf, -11, beamHalf * 2, 22, 11);
-    ctx.fillStyle = '#334155'; ctx.fill();
+    ctx.fillStyle = P.beamBg; ctx.fill();
 
     roundRect(-beamHalf + 24, -124, 224, 110, 14);
-    ctx.fillStyle = '#fef3c7'; ctx.fill();
+    ctx.fillStyle = P.foodBg; ctx.fill();
     ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 3.5; ctx.stroke();
-    ctx.fillStyle = '#b45309'; ctx.font = '900 22px Inter, sans-serif';
+    ctx.fillStyle = P.foodFg; ctx.font = '900 22px Inter, sans-serif';
     ctx.fillText('FOOD (BOD)', -beamHalf + 136, -82);
     ctx.font = '900 32px "JetBrains Mono", monospace';
     ctx.fillText(`${Math.round(foodLbs)} lb/d`, -beamHalf + 136, -40);
 
     roundRect(beamHalf - 248, -124, 224, 110, 14);
-    ctx.fillStyle = '#d1fae5'; ctx.fill();
+    ctx.fillStyle = P.bugsBg; ctx.fill();
     ctx.strokeStyle = '#10b981'; ctx.lineWidth = 3.5; ctx.stroke();
-    ctx.fillStyle = '#065f46'; ctx.font = '900 22px Inter, sans-serif';
+    ctx.fillStyle = P.bugsFg; ctx.font = '900 22px Inter, sans-serif';
     ctx.fillText('BUGS (MLVSS)', beamHalf - 136, -82);
     ctx.font = '900 32px "JetBrains Mono", monospace';
     ctx.fillText(`${Math.round(bugsLbs)} lbs`, beamHalf - 136, -40);
     ctx.restore();
 
     let status = 'SWEET SPOT (0.20–0.40) — CRISP FLOC & CLEAR EFFLUENT!';
-    let sCol = '#10b981', sBg = '#ecfdf5';
+    let sCol = P.isDark ? '#34d399' : '#059669', sBg = P.statusOkBg;
     if (fm > 0.50) {
       status = 'HIGH F/M (>0.50) — YOUNG SLUDGE · BILLOWING WHITE FOAM!';
-      sCol = '#ef4444'; sBg = '#fef2f2';
+      sCol = P.isDark ? '#fca5a5' : '#ef4444'; sBg = P.statusBadBg;
     } else if (fm < 0.12) {
       status = 'LOW F/M (<0.12) — OLD STARVING SLUDGE · PIN FLOC & DARK FOAM!';
-      sCol = '#f59e0b'; sBg = '#fffbeb';
+      sCol = P.isDark ? '#fcd34d' : '#d97706'; sBg = P.statusWarnBg;
     }
     const vy = boxY + boxH - 134;
     roundRect(padX + 48, vy, contentW - 96, 104, 16);
@@ -600,8 +676,9 @@
   }
 
   function render() {
-    drawViewportPaperBg();
-    const isPort = cssH > cssW * 1.08;
+    const P = pal();
+    drawViewportPaperBg(P);
+    const isPort = (!isCapture && window.innerWidth < 700 && window.innerHeight > window.innerWidth) || (cssH > cssW * 1.08);
     VW = isPort ? 1080 : 1920;
     VH = isPort ? 1920 : 1080;
     const scale = Math.min(cssW / VW, cssH / VH);
@@ -609,10 +686,10 @@
     const oy = (cssH - VH * scale) * 0.5;
     ctx.setTransform(scale * dpr, 0, 0, scale * dpr, ox * dpr, oy * dpr);
 
-    drawTopChrome(isPort);
-    if (state.view_mode === 'hydraulics') drawHydraulicsMode(isPort);
-    else if (state.view_mode === 'fm') drawFMMode(isPort);
-    else drawPoundsMode(isPort);
+    drawTopChrome(isPort, P);
+    if (state.view_mode === 'hydraulics') drawHydraulicsMode(isPort, P);
+    else if (state.view_mode === 'fm') drawFMMode(isPort, P);
+    else drawPoundsMode(isPort, P);
   }
 
   function step(dt) {
@@ -628,12 +705,17 @@
   }
 
   function resize() {
-    const rect = stageBox.getBoundingClientRect();
+    const hostEl = canvasArea || canvas.parentElement || stageBox;
+    const rect = hostEl.getBoundingClientRect();
     cssW = Math.max(200, Math.round(rect.width || window.innerWidth));
     cssH = Math.max(200, Math.round(rect.height || window.innerHeight));
     dpr = isCapture ? 1 : Math.min(4, window.__WT_ZOOM_DPR__ || Math.min(2, window.devicePixelRatio || 1));
-    canvas.width = Math.round(cssW * dpr);
-    canvas.height = Math.round(cssH * dpr);
+    const nw = Math.round(cssW * dpr);
+    const nh = Math.round(cssH * dpr);
+    if (canvas.width !== nw || canvas.height !== nh) {
+      canvas.width = nw;
+      canvas.height = nh;
+    }
     render();
   }
 
@@ -719,9 +801,14 @@
   };
 
   if (typeof ResizeObserver !== 'undefined') {
-    new ResizeObserver(resize).observe(stageBox);
+    let roRaf = 0;
+    new ResizeObserver(() => {
+      if (roRaf) return;
+      roRaf = requestAnimationFrame(() => { roRaf = 0; resize(); });
+    }).observe(canvasArea || stageBox);
   }
   window.addEventListener('resize', resize);
+  window.addEventListener('watertech:themechange', resize);
   resize();
   rebuildControls();
 
@@ -736,7 +823,7 @@
   }
 })();
 </script>
-<script defer src="../assets/i18n.js?v=43"></script>
+<script defer src="../assets/i18n.js?v=44"></script>
 <script defer src="../assets/watertech_chat.js?v=20"></script>
 </body>
 </html>
