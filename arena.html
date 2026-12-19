@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="vi" data-wt-theme-native="1">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>WaterTech Arena (Beta) — Học XLNT Qua Game Thực Chiến</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050d17;
+      --surface: #0b1829;
+      --surface-2: #10233a;
+      --border: #1d3b5c;
+      --border-soft: rgba(56, 189, 248, 0.22);
+      --ink: #eef6ff;
+      --muted: #93b0cb;
+      --accent: #38bdf8;
+      --accent-ink: #041322;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --ok: #10b981;
+      --ok-soft: rgba(16, 185, 129, 0.15);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.15);
+      --err: #ef4444;
+      --err-soft: rgba(239, 68, 68, 0.15);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.15);
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: "Be Vietnam Pro", "Inter", system-ui, -apple-system, sans-serif;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    html[data-wt-mode="light"] {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-ink: #ffffff;
+      --accent-soft: #e0f2fe;
+      --ok: #059669;
+      --ok-soft: #d1fae5;
+      --warn: #d97706;
+      --warn-soft: #fef3c7;
+      --err: #dc2626;
+      --err-soft: #fee2e2;
+      --purple: #7c3aed;
+      --purple-soft: #ede9fe;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; flex-direction: column; gap: 3px; }
+    .brand-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .beta-pill {
+      display: inline-flex; align-items: center;
+      padding: 2px 8px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; font-family: var(--mono);
+      background: var(--accent); color: var(--accent-ink);
+      letter-spacing: 0.04em;
+    }
+    h1 { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
+    .sub { font-size: 12px; color: var(--muted); }
+    .top-actions { display: flex; align-items: center; gap: 6px; }
+    .chip-btn, .xp-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 10px; border-radius: 9px;
+      font-size: 12px; font-weight: 700;
+      background: var(--surface); color: var(--ink);
+      border: 1px solid var(--border);
+      font-family: var(--sans);
+    }
+    .xp-pill { font-family: var(--mono); color: var(--warn); }
+    .chip-btn { cursor: pointer; transition: border-color 0.15s, transform 0.1s; }
+    .chip-btn:hover { border-color: var(--accent); }
+    .chip-btn:active { transform: scale(0.96); }
+
+    /* Mode Tabs */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .mode-tab {
+      text-align: left;
+      padding: 10px 10px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: var(--sans);
+    }
+    .mode-tab.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: var(--shadow);
+    }
+    .mode-title { font-size: 13px; font-weight: 800; display: flex; align-items: center; gap: 5px; }
+    .mode-desc { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.3; }
+    @media (max-width: 520px) {
+      .mode-title { font-size: 12px; }
+      .mode-desc { display: none; }
+      .mode-tab { padding: 10px 8px; text-align: center; }
+      .mode-title { justify-content: center; }
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+    .row-between { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .tabs-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill-tab {
+      padding: 6px 11px; border-radius: 9px;
+      font-size: 12px; font-weight: 700;
+      background: var(--surface); color: var(--ink);
+      border: 1px solid var(--border); cursor: pointer;
+      font-family: var(--sans); transition: all 0.15s;
+    }
+    .pill-tab.active {
+      background: var(--accent); color: var(--accent-ink); border-color: var(--accent);
+    }
+    .sec-title { font-size: 15px; font-weight: 800; line-height: 1.3; }
+    .muted { font-size: 12px; color: var(--muted); }
+    .mono { font-family: var(--mono); }
+    .hidden { display: none !important; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 14px; border-radius: 11px;
+      font-size: 13px; font-weight: 700; font-family: var(--sans);
+      cursor: pointer; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--ink);
+      transition: all 0.14s;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--accent); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--accent); color: var(--accent-ink); border-color: var(--accent);
+      font-weight: 800;
+    }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-full { width: 100%; }
+
+    /* Mode 1: Order Train */
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 560px) {
+      .slots-grid { grid-template-columns: 1fr; }
+    }
+    .slot-btn {
+      display: flex; align-items: center; gap: 9px;
+      width: 100%; text-align: left;
+      padding: 10px 11px; border-radius: 10px;
+      background: var(--surface-2); color: var(--ink);
+      border: 1.5px dashed var(--border);
+      font-size: 12.5px; font-family: var(--sans);
+      cursor: pointer; transition: all 0.14s;
+    }
+    .slot-btn.filled {
+      border-style: solid; border-color: var(--accent); font-weight: 700;
+    }
+    .slot-btn.slot-ok { border-style: solid; border-color: var(--ok); background: var(--ok-soft); }
+    .slot-btn.slot-err { border-style: solid; border-color: var(--err); background: var(--err-soft); }
+    .slot-num {
+      width: 23px; height: 23px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 800; font-family: var(--mono);
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+    }
+    .slot-btn.filled .slot-num {
+      background: var(--accent); color: var(--accent-ink); border-color: var(--accent);
+    }
+    .slot-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .slot-x { color: var(--muted); font-size: 12px; flex-shrink: 0; }
+    .pool-wrap {
+      padding-top: 10px; border-top: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .pool-list { display: flex; flex-wrap: wrap; gap: 7px; }
+    .pool-chip {
+      padding: 9px 11px; border-radius: 10px;
+      background: var(--surface-2); color: var(--ink);
+      border: 1.5px solid var(--border);
+      font-size: 12.5px; font-weight: 600; font-family: var(--sans);
+      cursor: pointer; transition: all 0.12s;
+    }
+    .pool-chip:hover { border-color: var(--accent); }
+    .pool-chip:active { transform: scale(0.96); }
+
+    /* Feedback Box */
+    .fb-box {
+      padding: 12px 13px; border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      font-size: 12.5px; line-height: 1.52;
+      display: flex; flex-direction: column; gap: 7px;
+    }
+    .fb-box.ok { border-color: var(--ok); background: var(--ok-soft); }
+    .fb-box.warn { border-color: var(--warn); background: var(--warn-soft); }
+    .fb-box.err { border-color: var(--err); background: var(--err-soft); }
+    .fb-head { font-weight: 800; }
+
+    /* Mode 2: Connections 4x4 */
+    .conn-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+    }
+    @media (max-width: 520px) {
+      .conn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .conn-tile {
+      min-height: 58px; padding: 8px 6px;
+      border-radius: 11px;
+      background: var(--surface-2); color: var(--ink);
+      border: 1.5px solid var(--border);
+      font-size: 12px; font-weight: 700; font-family: var(--sans);
+      text-align: center; line-height: 1.28;
+      cursor: pointer; transition: all 0.12s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .conn-tile.sel {
+      background: var(--accent); color: var(--accent-ink); border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .conn-tile:active:not(:disabled) { transform: scale(0.96); }
+    .conn-solved {
+      padding: 10px 12px; border-radius: 11px;
+      border: 1.5px solid var(--border);
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .conn-solved.c-ok { border-color: var(--ok); background: var(--ok-soft); }
+    .conn-solved.c-accent { border-color: var(--accent); background: var(--accent-soft); }
+    .conn-solved.c-warn { border-color: var(--warn); background: var(--warn-soft); }
+    .conn-solved.c-purple { border-color: var(--purple); background: var(--purple-soft); }
+    .conn-controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+
+    /* Mode 3: Plant ER */
+    .alarm-tag {
+      display: inline-block; padding: 2px 8px; border-radius: 6px;
+      font-size: 11px; font-weight: 800; font-family: var(--mono);
+      background: var(--err-soft); color: var(--err); border: 1px solid var(--err);
+      margin-bottom: 6px;
+    }
+    .gauge-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px;
+    }
+    @media (max-width: 520px) {
+      .gauge-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .gauge {
+      padding: 8px 10px; border-radius: 10px;
+      background: var(--surface-2); border: 1.5px solid var(--border);
+    }
+    .gauge.st-ok { border-color: var(--ok); }
+    .gauge.st-warn { border-color: var(--warn); }
+    .gauge.st-err { border-color: var(--err); }
+    .gauge-k { font-size: 11px; color: var(--muted); }
+    .gauge-v { font-size: 13px; font-weight: 800; font-family: var(--mono); margin-top: 2px; }
+    .gauge.st-ok .gauge-v { color: var(--ok); }
+    .gauge.st-warn .gauge-v { color: var(--warn); }
+    .gauge.st-err .gauge-v { color: var(--err); }
+
+    .situation-box {
+      padding: 11px 12px; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      font-size: 12.5px; line-height: 1.52;
+    }
+    .choice-list { display: flex; flex-direction: column; gap: 8px; }
+    .choice-btn {
+      width: 100%; text-align: left;
+      padding: 11px 12px; border-radius: 11px;
+      background: var(--surface-2); color: var(--ink);
+      border: 1.5px solid var(--border);
+      font-size: 12.5px; font-family: var(--sans); line-height: 1.44;
+      cursor: pointer; transition: all 0.14s;
+    }
+    .choice-btn:hover:not(:disabled) { border-color: var(--accent); }
+    .choice-btn.ch-ok { border-color: var(--ok); background: var(--ok-soft); font-weight: 700; }
+    .choice-btn.ch-err { border-color: var(--err); background: var(--err-soft); opacity: 0.88; }
+    .choice-btn.ch-dim { opacity: 0.52; }
+
+    .share-pre {
+      font-family: var(--mono); font-size: 11.5px; line-height: 1.45;
+      padding: 10px 12px; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      white-space: pre-wrap; word-break: break-word;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-5px); }
+      40% { transform: translateX(5px); }
+      60% { transform: translateX(-3px); }
+      80% { transform: translateX(3px); }
+    }
+    .shake { animation: shake 0.3s ease-in-out; }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .pop-in { animation: popIn 0.2s ease-out; }
+
+    .beta-foot {
+      text-align: center; font-size: 11px; color: var(--muted);
+      padding-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-row">
+          <span class="beta-pill">BETA LAB</span>
+          <h1>WaterTech Arena</h1>
+        </div>
+        <div id="appSub" class="sub">Học kỹ thuật nước qua game thực chiến · Sách vở vs. Hiện trường</div>
+      </div>
+      <div class="top-actions">
+        <span id="xpPill" class="xp-pill">⭐ 0 XP</span>
+        <button id="themeBtn" class="chip-btn" type="button" title="Đổi giao diện Sáng / Tối">☀️</button>
+        <button id="langBtn" class="chip-btn" type="button">🇻🇳 VI</button>
+      </div>
+    </header>
+
+    <!-- 3 Game Mode Tabs -->
+    <nav class="mode-grid" aria-label="Game Modes">
+      <button type="button" data-mode="train" class="mode-tab active">
+        <div class="mode-title">🔧 <span class="lbl-train">Xếp Dây Chuyền</span></div>
+        <div class="mode-desc desc-train">Sai bước nào nổ cảnh báo lỗi thật bước đó</div>
+      </button>
+      <button type="button" data-mode="conn" class="mode-tab">
+        <div class="mode-title">🧩 <span class="lbl-conn">Ghép Nhóm 4×4</span></div>
+        <div class="mode-desc desc-conn">Ghi nhớ hằng số, công thức &amp; dấu hiệu</div>
+      </button>
+      <button type="button" data-mode="er" class="mode-tab">
+        <div class="mode-title">🚨 <span class="lbl-er">Cấp Cứu Trạm</span></div>
+        <div class="mode-desc desc-er">Xử lý sự cố SCADA ngoài hiện trường</div>
+      </button>
+    </nav>
+
+    <!-- ==================== MODE 1: ORDER THE TRAIN ==================== -->
+    <section id="sec-train" style="display:flex; flex-direction:column; gap:10px;">
+      <div id="trainTabs" class="tabs-row"></div>
+      <div class="card">
+        <div class="row-between">
+          <div>
+            <h2 id="trainTitle" class="sec-title"></h2>
+            <p id="trainBrief" class="muted" style="margin-top:3px;"></p>
+          </div>
+          <button id="trainResetBtn" type="button" class="btn btn-sm">↺ Reset</button>
+        </div>
+
+        <div class="row-between" style="align-items:center;">
+          <span id="slotGuide" class="muted">Chạm thẻ bên dưới để xếp Đầu vào → Cửa xả (chạm ô để gỡ):</span>
+          <span id="trainCount" class="mono" style="font-size:12px; font-weight:800; color:var(--accent);">0/6</span>
+        </div>
+
+        <div id="trainSlots" class="slots-grid"></div>
+
+        <div class="pool-wrap">
+          <div id="poolTitle" class="muted" style="font-weight:700;">Kho công đoạn (đã xáo trộn):</div>
+          <div id="trainPool" class="pool-list"></div>
+        </div>
+
+        <button id="trainCheckBtn" type="button" class="btn btn-primary btn-full">✅ Kiểm tra dây chuyền</button>
+        <div id="trainFb" class="fb-box hidden"></div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 2: CONNECTIONS 4x4 ==================== -->
+    <section id="sec-conn" class="hidden" style="display:flex; flex-direction:column; gap:10px;">
+      <div class="row-between" style="align-items:center; flex-wrap:wrap;">
+        <div id="connTabs" class="tabs-row"></div>
+        <span id="connLives" class="mono" style="font-size:13px; font-weight:800;">❤️❤️❤️❤️</span>
+      </div>
+
+      <div class="card">
+        <div class="row-between" style="align-items:center;">
+          <span id="connPrompt" class="muted">Chọn <b>4 ô cùng 1 nhóm kỹ thuật</b> rồi bấm Kiểm tra.</span>
+          <span id="connSelCount" class="mono" style="font-size:12px; font-weight:800; color:var(--accent);">0/4</span>
+        </div>
+
+        <div id="connSolvedList" style="display:flex; flex-direction:column; gap:8px;"></div>
+        <div id="connToast" class="fb-box hidden"></div>
+        <div id="connGrid" class="conn-grid"></div>
+
+        <div class="conn-controls">
+          <button id="connShuffleBtn" type="button" class="btn btn-sm">🔀 <span class="lbl-shuf">Xáo trộn</span></button>
+          <button id="connClearBtn" type="button" class="btn btn-sm">✕ <span class="lbl-clr">Bỏ chọn</span></button>
+          <button id="connSubmitBtn" type="button" class="btn btn-sm btn-primary">✓ <span class="lbl-sub">Kiểm tra</span></button>
+        </div>
+
+        <div id="connShareWrap" class="hidden" style="display:flex; flex-direction:column; gap:8px; padding-top:10px; border-top:1px solid var(--border);">
+          <pre id="connShareTxt" class="share-pre"></pre>
+          <div style="display:flex; gap:8px;">
+            <button id="connCopyBtn" type="button" class="btn btn-primary" style="flex:1;">📋 Copy kết quả</button>
+            <button id="connReplayBtn" type="button" class="btn">↺ Chơi lại</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 3: PLANT ER ==================== -->
+    <section id="sec-er" class="hidden" style="display:flex; flex-direction:column; gap:10px;">
+      <div class="row-between" style="align-items:center; flex-wrap:wrap;">
+        <div id="erPills" class="tabs-row"></div>
+        <span id="erStreak" class="mono" style="font-size:12px; font-weight:800; color:var(--ok);">🔥 0/4</span>
+      </div>
+
+      <div class="card">
+        <div>
+          <span id="erTag" class="alarm-tag">ALARM</span>
+          <h2 id="erTitle" class="sec-title"></h2>
+        </div>
+
+        <div id="erGauges" class="gauge-grid"></div>
+        <div id="erSituation" class="situation-box"></div>
+        <div id="erChoices" class="choice-list"></div>
+        <div id="erResult" class="fb-box hidden"></div>
+      </div>
+    </section>
+
+    <footer class="beta-foot">
+      WaterTech Arena · Bản thử nghiệm nội bộ (Unlisted Beta) · Chưa gắn link ra trang chủ
+    </footer>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    let lang = (params.get('lang') === 'en') ? 'en' : 'vi';
+    let mode = 'train';
+    let totalXP = 0;
+
+    // Theme init (default dark matching watertechexplained.tech, toggleable to light)
+    let isLight = localStorage.getItem('wt_arena_theme') === 'light';
+    function applyTheme() {
+      document.documentElement.setAttribute('data-wt-mode', isLight ? 'light' : 'dark');
+      document.getElementById('themeBtn').textContent = isLight ? '🌙' : '☀️';
+    }
+    applyTheme();
+    document.getElementById('themeBtn').onclick = () => {
+      isLight = !isLight;
+      localStorage.setItem('wt_arena_theme', isLight ? 'light' : 'dark');
+      applyTheme();
+    };
+
+    function addXP(pts) {
+      totalXP += pts;
+      document.getElementById('xpPill').textContent = `⭐ ${totalXP} XP`;
+    }
+
+    function shuffleArr(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // ==================== MODE 1 DATA ====================
+    const TRAIN_SCENARIOS = [
+      {
+        id: 'mbr_hosp',
+        label: { vi: '1. MBR Bệnh Viện', en: '1. Hospital MBR' },
+        title: { vi: 'Trạm MBR Tầng Hầm Bệnh Viện (100 m³/ngày)', en: 'Underground Hospital MBR (100 m³/d)' },
+        brief: {
+          vi: 'Đất hẹp, nhiều tóc & sợi bông y tế, yêu cầu đạt QCVN 28 / tái sử dụng.',
+          en: 'Tight basement footprint, hair/gauze fibers, strict pathogen & reuse limits.'
+        },
+        stages: [
+          { id: 'screen2', vi: 'Lược rác tinh ≤ 2 mm', en: '≤ 2 mm Fine Screen' },
+          { id: 'eq',      vi: 'Bể Điều Hòa (HRT ≥ 6h)', en: 'Equalization Tank (≥ 6h)' },
+          { id: 'anoxic',  vi: 'Bể Thiếu khí (Anoxic)', en: 'Anoxic Tank (Denit)' },
+          { id: 'oxic',    vi: 'Bể Hiếu khí (Oxic)', en: 'Aerobic Tank (Oxic)' },
+          { id: 'mbr',     vi: 'Bể Màng MBR (0,04 µm)', en: 'MBR Membrane (0.04 µm)' },
+          { id: 'uv',      vi: 'Khử trùng UV / Clo', en: 'UV / Chlorine Polish' }
+        ],
+        diagnose(seq) {
+          const p = (id) => seq.indexOf(id);
+          if (p('uv') < p('oxic') || p('uv') < p('anoxic')) return {
+            vi: '💥 SẬP HỆ SINH HỌC: Đặt Khử trùng trước cụm sinh học → Clo/UV tiêu diệt vi sinh trước khi chúng kịp xử lý BOD/Amoni!',
+            en: '💥 BIOLOGY KILLED: Placing disinfection upstream of biological tanks wipes out active biomass!'
+          };
+          if (p('mbr') < p('screen2')) return {
+            vi: '💥 NGHẸT MÀNG KHÔNG HỒI PHỤC: Bể màng MBR đi trước Lược rác tinh ≤ 2 mm → tóc & sợi bông quấn bết (ragging) bó sợi màng PVDF 0,04 µm!',
+            en: '💥 IRREVERSIBLE RAGGING: MBR is upstream of the ≤ 2 mm screen — hair & fibers will braid inside hollow fibers!'
+          };
+          if (p('oxic') < p('eq') || p('anoxic') < p('eq')) return {
+            vi: '🌊 SỐC TẢI THỦY LỰC: Nước thải bệnh viện biến động mạnh theo ca khám/giặt là — vào sinh học trước Điều Hòa sẽ gây rửa trôi vi sinh!',
+            en: '🌊 HYDRAULIC SHOCK: Entering biology before Equalization shocks biomass during peak shifts!'
+          };
+          if (p('oxic') < p('anoxic')) return {
+            vi: '⚠️ THIẾU CARBON KHỬ NITƠ: Sơ đồ A/O chuẩn đặt Thiếu khí (Anoxic) TRƯỚC Hiếu khí (Oxic) để tận dụng BOD đầu vào làm nguồn carbon khử Nitrat.',
+            en: '⚠️ CARBON-STARVED DENITRIFICATION: Standard A/O places Anoxic UPSTREAM of Oxic to use raw BOD as carbon.'
+          };
+          if (p('mbr') < p('oxic')) return {
+            vi: '⚠️ NHẦM VỊ TRÍ TÁCH PHA: Bể màng MBR thay bể lắng thứ cấp để tách bùn hoạt tính — phải đặt SAU bể Hiếu khí!',
+            en: '⚠️ SOLID-LIQUID ORDER: MBR replaces the secondary clarifier and must follow the Aerobic tank!'
+          };
+          return null;
+        },
+        fieldReality: {
+          vi: '📌 Thực tế khác sách vở: Sách chỉ vẽ chung chung "Song chắn rác", nhưng trạm MBR bệnh viện ngoài đời chết nhanh nhất vì nhà thầu tiết kiệm dùng song chắn 5 mm thay vì lược trống quay ≤ 2 mm — chỉ 3–6 tháng là tóc quấn kín chân bó màng, hóa chất CIP cũng không cứu được!',
+          en: '📌 Field vs. Textbook: Textbooks sketch a generic screen, but real hospital MBRs fail fastest when value-engineered with 5 mm screens instead of ≤ 2 mm — hair braids inside fiber bundles where chemical CIP cannot remove it.'
+        }
+      },
+      {
+        id: 'ind_dye',
+        label: { vi: '2. KCN Dệt Nhuộm', en: '2. Industrial Dye' },
+        title: { vi: 'Nâng cấp Trạm KCN Dệt Nhuộm & Xi Mạ (5.000 m³/d)', en: '5,000 m³/d Industrial Textile & Plating Upgrade' },
+        brief: {
+          vi: 'COD nhảy 400–1.400 mg/L theo tháng, có vết Cr(VI) độc vi sinh & độ màu khó phân hủy.',
+          en: 'Swinging COD 400–1,400 mg/L, toxic Cr(VI) traces & recalcitrant textile dye color.'
+        },
+        stages: [
+          { id: 'chem',   vi: 'Khử Cr(VI) & Keo tụ hóa lý', en: 'Cr(VI) Red. & Phys-Chem' },
+          { id: 'eq',     vi: 'Điều Hòa & Lắng sơ cấp', en: 'EQ & Primary Clarifier' },
+          { id: 'anoxic', vi: 'Bể Thiếu khí (Anoxic)', en: 'Anoxic Tank (TN)' },
+          { id: 'mbbr',   vi: 'Sinh học Hiếu khí MBBR', en: 'Aerobic MBBR' },
+          { id: 'clar',   vi: 'Bể Lắng thứ cấp', en: 'Secondary Clarifier' },
+          { id: 'fenton', vi: 'Fenton AOP (Khử màu Cột A)', en: 'Fenton AOP (Color Polish)' }
+        ],
+        diagnose(seq) {
+          const p = (id) => seq.indexOf(id);
+          if (p('mbbr') < p('chem') || p('anoxic') < p('chem')) return {
+            vi: '☠️ NGỘ ĐỘC VI SINH: Cho nước thải chứa Cr(VI) vào cụm sinh học trước khi khử hóa lý → toàn bộ hệ vi sinh bị ức chế chết hàng loạt!',
+            en: '☠️ TOXICITY KILL: Sending Cr(VI) into biology before phys-chem shielding poisons the entire biomass!'
+          };
+          if (p('fenton') < p('mbbr')) return {
+            vi: '💸 CHÁY OPEX HÓA CHẤT: Đặt Fenton AOP trước sinh học sẽ đốt H₂O₂ + Fe²⁺ vào phần COD dễ phân hủy sinh học (đội chi phí hóa chất gấp 4–6 lần)!',
+            en: '💸 OPEX EXPLOSION: Upfront Fenton burns massive H₂O₂ + Fe²⁺ on cheap biodegradable COD (4–6× OPEX)!'
+          };
+          if (p('clar') < p('mbbr')) return {
+            vi: '⚠️ NHẦM CHỨC NĂNG BỂ LẮNG: Bể lắng thứ cấp dùng để tách bông bùn sinh học sau MBBR — không đặt trước sinh học.',
+            en: '⚠️ CLARIFIER ORDER: Secondary clarifier separates biological floc downstream of MBBR.'
+          };
+          if (p('fenton') < p('clar')) return {
+            vi: '⚠️ TỐN HÓA CHẤT DO TSS CAO: Cần lắng tách cặn sinh học trước Fenton AOP để gốc •OH không bị tiêu hao vô ích vào cặn lơ lửng!',
+            en: '⚠️ HIGH TSS SCAVENGING: Clarify biological solids before Fenton so •OH targets dissolved color, not TSS!'
+          };
+          return null;
+        },
+        fieldReality: {
+          vi: '📌 Thực tế khác sách vở: Hồ sơ lý thuyết hay lấy 1 số COD trung bình, nhưng KCN thật có tháng COD nhảy gấp 3,5 lần! Phải có "Lá chắn hóa lý" chặn độc đầu tuyến + Sinh học ăn rẻ phần COD dễ phân hủy + Fenton chốt cuối thì trạm mới sống bền và không cháy ngân sách hóa chất.',
+          en: '📌 Field vs. Textbook: Real industrial parks swing 3.5× in COD month to month. Upfront chemical shielding + biology for cheap COD + tail-end Fenton polishing is the only economically survivable order.'
+        }
+      },
+      {
+        id: 'dc_reuse',
+        label: { vi: '3. Data Center Reuse', en: '3. Data Center Reuse' },
+        title: { vi: 'Tái sử dụng Nước cho Tháp Giải Nhiệt Data Center', en: 'Reclaimed Water for Data Center Cooling Towers' },
+        brief: {
+          vi: 'Cần hạ Silica (SiO₂) & độ cứng để chạy tháp giải nhiệt ở COC 5 mà không đóng cáu cặn.',
+          en: 'Cut Silica (SiO₂) & hardness for COC 5 cooling makeup without scaling heat exchangers.'
+        },
+        stages: [
+          { id: 'feed',  vi: 'Nước đầu ra đạt Cột A', en: 'Class-A Secondary Effluent' },
+          { id: 'uf',    vi: 'Siêu lọc UF (0,02 µm)', en: 'Ultrafiltration UF (0.02 µm)' },
+          { id: 'ro',    vi: 'Tách dòng RO (Split-Stream)', en: 'Split-Stream RO Skid' },
+          { id: 'blend', vi: 'Pha trộn kiểm soát SiO₂', en: 'Mineral Blend (SiO₂ Control)' },
+          { id: 'cl2',   vi: 'Châm Clo chống Legionella', en: 'Biocide / Cl₂ Residual' },
+          { id: 'tower', vi: 'Cấp Tháp Giải Nhiệt (COC 5)', en: 'Cooling Tower Makeup (COC 5)' }
+        ],
+        diagnose(seq) {
+          const p = (id) => seq.indexOf(id);
+          if (p('ro') < p('uf')) return {
+            vi: '💥 TẮC MÀNG RO CẤP TỐC: Đẩy nước thẳng vào RO mà chưa qua Siêu lọc UF → chỉ số SDI > 5 làm nghẹt màng RO chỉ sau vài tuần!',
+            en: '💥 RAPID RO FOULING: Feeding effluent straight to RO without UF causes SDI > 5 fouling in weeks!'
+          };
+          if (p('blend') < p('ro')) return {
+            vi: '⚠️ CHƯA CÓ DÒNG THẤM RO: Phải tách khoáng qua Split-Stream RO trước rồi mới pha trộn lại với nhánh UF để cân bằng SiO₂ & độ ăn mòn.',
+            en: '⚠️ NOTHING TO BLEND YET: Split-stream RO must produce permeate before blending back with UF filtrate.'
+          };
+          if (p('tower') < p('cl2')) return {
+            vi: '☣️ RỦI RO LEGIONELLA: Nước tháp giải nhiệt ấm (30–40°C) không có Clo/biocide bảo vệ sẽ bùng phát Legionella & màng sinh học bám chiller!',
+            en: '☣️ LEGIONELLA RISK: Warm cooling towers (30–40°C) need residual biocide before makeup to prevent Legionella & biofouling.'
+          };
+          return null;
+        },
+        fieldReality: {
+          vi: '📌 Thực tế khác sách vở: Thay vì chạy 100% lưu lượng qua RO tốn điện và tạo nước quá tinh khiết gây ăn mòn ống thép, kỹ sư Data Center dùng Split-Stream RO (chỉ chạy 40–60% qua RO rồi pha lại với UF) để giảm nửa công suất RO và nửa lượng nước thải cô đặc (brine)!',
+          en: '📌 Field vs. Textbook: Instead of 100% RO (high power + corrosive pure water), real campus designers run Split-Stream RO (40–60%) blended with UF — halving RO CAPEX and brine reject!'
+        }
+      }
+    ];
+
+    let trainIdx = 0;
+    let trainPlaced = [];
+    let trainPoolOrder = [];
+    let trainSolvedIds = new Set();
+    let trainCheckedState = null; // null | 'ok' | array of booleans
+
+    function initTrain(idx) {
+      trainIdx = idx;
+      const sc = TRAIN_SCENARIOS[idx];
+      trainPlaced = [];
+      trainCheckedState = null;
+      let order = shuffleArr(sc.stages.map(s => s.id));
+      if (order.every((id, i) => id === sc.stages[i].id)) [order[0], order[1]] = [order[1], order[0]];
+      trainPoolOrder = order;
+      document.getElementById('trainFb').classList.add('hidden');
+      renderTrain();
+    }
+
+    function renderTrain() {
+      const sc = TRAIN_SCENARIOS[trainIdx];
+      const tabs = document.getElementById('trainTabs');
+      tabs.innerHTML = '';
+      TRAIN_SCENARIOS.forEach((s, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pill-tab' + (i === trainIdx ? ' active' : '');
+        b.textContent = (trainSolvedIds.has(s.id) ? '✅ ' : '') + s.label[lang];
+        b.onclick = () => initTrain(i);
+        tabs.appendChild(b);
+      });
+
+      document.getElementById('trainTitle').textContent = sc.title[lang];
+      document.getElementById('trainBrief').textContent = sc.brief[lang];
+      document.getElementById('trainCount').textContent = `${trainPlaced.length}/${sc.stages.length}`;
+      document.getElementById('slotGuide').textContent = lang === 'vi'
+        ? 'Chạm thẻ bên dưới để xếp Đầu vào → Cửa xả (chạm ô để gỡ):'
+        : 'Tap cards below from Influent → Effluent (tap slot to remove):';
+      document.getElementById('poolTitle').textContent = lang === 'vi' ? 'Kho công đoạn (đã xáo trộn):' : 'Scrambled unit processes:';
+      const checkBtn = document.getElementById('trainCheckBtn');
+      checkBtn.textContent = lang === 'vi' ? '✅ Kiểm tra dây chuyền' : '✅ Run Process Check';
+      checkBtn.disabled = trainPlaced.length < sc.stages.length;
+
+      const byId = Object.fromEntries(sc.stages.map(s => [s.id, s]));
+      const slots = document.getElementById('trainSlots');
+      slots.innerHTML = '';
+      sc.stages.forEach((_, i) => {
+        const id = trainPlaced[i];
+        const b = document.createElement('button');
+        b.type = 'button';
+        let cls = 'slot-btn';
+        if (id) cls += ' filled';
+        if (trainCheckedState === 'ok') cls += ' slot-ok';
+        else if (Array.isArray(trainCheckedState) && id) cls += trainCheckedState[i] ? ' slot-ok' : ' slot-err';
+        b.className = cls;
+        b.innerHTML = `
+          <span class="slot-num">${i + 1}</span>
+          <span class="slot-text">${id ? byId[id][lang] : (lang === 'vi' ? 'Chờ chọn công đoạn...' : 'Empty stage...')}</span>
+          ${id ? '<span class="slot-x">✕</span>' : ''}
+        `;
+        if (id) {
+          b.onclick = () => {
+            trainPlaced.splice(i, 1);
+            trainCheckedState = null;
+            document.getElementById('trainFb').classList.add('hidden');
+            renderTrain();
+          };
+        }
+        slots.appendChild(b);
+      });
+
+      const pool = document.getElementById('trainPool');
+      pool.innerHTML = '';
+      const rem = trainPoolOrder.filter(id => !trainPlaced.includes(id));
+      if (rem.length === 0) {
+        pool.innerHTML = `<span class="muted" style="font-style:italic;">${
+          lang === 'vi' ? 'Đã xếp đủ 6/6 công đoạn — bấm "Kiểm tra dây chuyền" bên dưới!' : 'All 6/6 stages placed — click "Run Process Check" below!'
+        }</span>`;
+      } else {
+        rem.forEach(id => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'pool-chip';
+          b.textContent = '+ ' + byId[id][lang];
+          b.onclick = () => {
+            if (trainPlaced.length < sc.stages.length) {
+              trainPlaced.push(id);
+              trainCheckedState = null;
+              document.getElementById('trainFb').classList.add('hidden');
+              renderTrain();
+            }
+          };
+          pool.appendChild(b);
+        });
+      }
+    }
+
+    document.getElementById('trainResetBtn').onclick = () => initTrain(trainIdx);
+    document.getElementById('trainCheckBtn').onclick = () => {
+      const sc = TRAIN_SCENARIOS[trainIdx];
+      const matches = sc.stages.map((s, i) => trainPlaced[i] === s.id);
+      const allRight = matches.every(Boolean);
+      const fb = document.getElementById('trainFb');
+      fb.classList.remove('hidden', 'ok', 'warn', 'err', 'shake', 'pop-in');
+
+      if (allRight) {
+        trainCheckedState = 'ok';
+        if (!trainSolvedIds.has(sc.id)) { trainSolvedIds.add(sc.id); addXP(40); }
+        fb.classList.add('ok', 'pop-in');
+        fb.innerHTML = `
+          <div class="fb-head" style="color:var(--ok);">${
+            lang === 'vi' ? '🎯 CHÍNH XÁC 100%! Dây chuyền đạt chuẩn thiết kế (+40 XP)' : '🎯 100% VALID PROCESS TRAIN! (+40 XP)'
+          }</div>
+          <div>${sc.fieldReality[lang]}</div>
+        `;
+      } else {
+        trainCheckedState = matches;
+        const spec = sc.diagnose(trainPlaced);
+        const wrongNums = matches.map((ok, i) => ok ? null : i + 1).filter(Boolean);
+        fb.classList.add('err', 'shake');
+        fb.innerHTML = `
+          <div class="fb-head" style="color:var(--err);">${
+            spec ? spec[lang] : (lang === 'vi'
+              ? `⚠️ Chưa đúng trình tự ở vị trí số: ${wrongNums.join(', ')}.`
+              : `⚠️ Sequence mismatch at slot(s): ${wrongNums.join(', ')}.`)
+          }</div>
+          <div class="muted">${
+            lang === 'vi'
+              ? `Các ô viền đỏ (${wrongNums.join(', ')}) đang sai vị trí — chạm vào ô để gỡ ra xếp lại nhé.`
+              : `Red-bordered slots (${wrongNums.join(', ')}) are out of order — tap them to reorder.`
+          }</div>
+        `;
+      }
+      renderTrain();
+    };
+
+    // ==================== MODE 2 DATA: CONNECTIONS 4x4 ====================
+    const CONN_BOARDS = [
+      {
+        id: 'b1',
+        name: { vi: 'Bộ 1 · Công Thức & Sự Cố', en: 'Board 1 · Formulas & Traps' },
+        groups: [
+          {
+            cls: 'c-ok', emoji: '🟩',
+            title: { vi: 'HẰNG SỐ & CÔNG THỨC HAY THI', en: 'CLASSIC EXAM CONSTANTS' },
+            note: { vi: '7,14 mg CaCO₃ (Nitrat hóa) · 8,34 (Pounds) · 0,3 m/s (Tách cát) · 0,785·D² (Bể tròn)', en: '7.14 alkalinity · 8.34 Davidson Pie · 0.3 m/s grit · 0.785·D² circle area' },
+            items: [
+              { id: 'c1', vi: '7,14 mg CaCO₃', en: '7.14 Alkalinity' },
+              { id: 'c2', vi: 'Hệ số 8,34', en: '8.34 Factor' },
+              { id: 'c3', vi: '0,3 m/s tách cát', en: '0.3 m/s Grit Vel.' },
+              { id: 'c4', vi: '0,785 × D²', en: '0.785 × D²' }
+            ]
+          },
+          {
+            cls: 'c-accent', emoji: '🟦',
+            title: { vi: 'SỰ CỐ BỂ LẮNG & BÙN NỔI', en: 'CLARIFIER & SLUDGE TROUBLES' },
+            note: { vi: 'Bulking (SVI > 150, vi khuẩn sợi) vs. Rising Sludge (khí N₂ đẩy mảng bùn)', en: 'Filamentous Bulking (SVI > 150) vs. Denitrification Rising Sludge (N₂ bubbles)' },
+            items: [
+              { id: 'c5', vi: 'SVI > 150 mL/g', en: 'SVI > 150 mL/g' },
+              { id: 'c6', vi: 'Bọt khí N₂', en: 'N₂ Gas Bubbles' },
+              { id: 'c7', vi: 'Vi khuẩn dạng sợi', en: 'Filamentous Bulking' },
+              { id: 'c8', vi: 'Bùn nổi mảng dày', en: 'Rising Sludge Clumps' }
+            ]
+          },
+          {
+            cls: 'c-warn', emoji: '🟨',
+            title: { vi: 'KHỬ TRÙNG CT & ĐỊNH LƯỢNG', en: 'CHLORINE CT & DOSING' },
+            note: { vi: 'CT dùng T₁₀ (10% nhanh nhất), tăng nhờ vách ngăn zíc-zắc; tránh bẫy bơm 30/30', en: 'CT uses T₁₀ (fastest 10%), improved by serpentine baffles; watch 30/30 duty traps' },
+            items: [
+              { id: 'c9',  vi: 'Thời gian lưu T₁₀', en: 'T₁₀ Detention' },
+              { id: 'c10', vi: 'Vách ngăn zíc-zắc', en: 'Serpentine Baffles' },
+              { id: 'c11', vi: 'Bẫy bơm 30/30', en: '30/30 Duty Trap' },
+              { id: 'c12', vi: 'Coliform đầu ra', en: 'Effluent Coliform' }
+            ]
+          },
+          {
+            cls: 'c-purple', emoji: '🟪',
+            title: { vi: 'MÀNG MBR & CÔNG TRÌNH NGẦM', en: 'MBR & UNDERGROUND CIVIL' },
+            note: { vi: 'MBR cần lược ≤ 2 mm, TMP, quỹ thay màng 5–7 năm; bể ngầm phải chống đẩy nổi SF ≥ 1,2', en: 'MBR needs ≤ 2 mm screen, TMP, 5–7 yr reserve; underground tanks need buoyancy SF ≥ 1.2' },
+            items: [
+              { id: 'c13', vi: 'Lược rác ≤ 2 mm', en: '≤ 2 mm Fine Screen' },
+              { id: 'c14', vi: 'Chống đẩy nổi ≥ 1,2', en: 'Buoyancy SF ≥ 1.2' },
+              { id: 'c15', vi: 'Áp xuyên màng TMP', en: 'Membrane TMP' },
+              { id: 'c16', vi: 'Thay màng 5–7 năm', en: '5–7 Yr Replacement' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'b2',
+        name: { vi: 'Bộ 2 · Nâng Cấp & Thực Chiến', en: 'Board 2 · Upgrades & Field Ops' },
+        groups: [
+          {
+            cls: 'c-ok', emoji: '🟩',
+            title: { vi: 'NƯỚC THẢI KCN DỆT NHUỘM / MẠ', en: 'INDUSTRIAL DYE & PLATING' },
+            note: { vi: 'Khử Cr(VI) chặn độc → Sinh học → Fenton AOP xử lý COD trơ & độ màu Pt-Co', en: 'Cr(VI) shield → Biology → Fenton AOP for recalcitrant COD & Pt-Co color' },
+            items: [
+              { id: 'd1', vi: 'Khử Cr(VI)', en: 'Cr(VI) Reduction' },
+              { id: 'd2', vi: 'Fenton AOP', en: 'Fenton AOP' },
+              { id: 'd3', vi: 'Độ màu Pt-Co', en: 'Pt-Co Color' },
+              { id: 'd4', vi: 'COD khó phân hủy', en: 'Recalcitrant COD' }
+            ]
+          },
+          {
+            cls: 'c-accent', emoji: '🟦',
+            title: { vi: 'THÁP GIẢI NHIỆT DATA CENTER', en: 'DATA CENTER COOLING REUSE' },
+            note: { vi: 'Khống chế Silica ≤ 150 mg/L, dùng Split-Stream RO chạy COC 5 & chú ý lấp đầy Pha 0', en: 'Cap Silica ≤ 150 mg/L, Split-Stream RO for COC 5, and plan Phase-0 first fill' },
+            items: [
+              { id: 'd5', vi: 'Silica ≤ 150 mg/L', en: 'Silica ≤ 150 mg/L' },
+              { id: 'd6', vi: 'Chu kỳ cô đặc COC', en: 'Cycles of Conc. (COC)' },
+              { id: 'd7', vi: 'Split-Stream RO', en: 'Split-Stream RO' },
+              { id: 'd8', vi: 'Lấp đầy Pha 0', en: 'Phase-0 First Fill' }
+            ]
+          },
+          {
+            cls: 'c-warn', emoji: '🟨',
+            title: { vi: 'TỐI ƯU ĐIỆN NĂNG & SỤC KHÍ', en: 'AERATION & ENERGY SAVINGS' },
+            note: { vi: 'Tránh thổi dư DO 4 mg/L ("Thuế Oxy 10%"), lắp VFD & đĩa phân phối khí mịn', en: 'Avoid DO 4 mg/L ("10% Oxygen Tax"); use blower VFD + fine bubble diffusers' },
+            items: [
+              { id: 'd9',  vi: 'Thuế Oxy 10%', en: '10% Oxygen Tax' },
+              { id: 'd10', vi: 'Biến tần VFD', en: 'Blower VFD' },
+              { id: 'd11', vi: 'Đĩa phân phối mịn', en: 'Fine Bubble Diffuser' },
+              { id: 'd12', vi: 'DO dư 4,0 mg/L', en: 'Over-Aeration DO 4' }
+            ]
+          },
+          {
+            cls: 'c-purple', emoji: '🟪',
+            title: { vi: 'NGHỊCH LÝ BÙN THẢI & ÉP BÙN', en: 'SLUDGE DEWATERING PARADOX' },
+            note: { vi: 'Hạ ẩm bùn 99% → 80% làm giảm tới 20 lần thể tích xe chở bùn nhờ Polymer & máy ép!', en: 'Dropping moisture 99% → 80% cuts hauling volume 20× via polymer + belt press!' },
+            items: [
+              { id: 'd13', vi: 'Ẩm 99% → 80%', en: '99% → 80% Moisture' },
+              { id: 'd14', vi: 'Giảm 20× thể tích', en: '20× Volume Drop' },
+              { id: 'd15', vi: 'Keo tụ Polymer', en: 'Polymer Conditioning' },
+              { id: 'd16', vi: 'Máy ép băng tải', en: 'Belt Filter Press' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    let connIdx = 0;
+    let connTiles = [];
+    let connSel = [];
+    let connSolved = [];
+    let connLives = 4;
+    let connHist = [];
+
+    function initConn(idx) {
+      connIdx = idx;
+      const b = CONN_BOARDS[idx];
+      connTiles = shuffleArr(b.groups.flatMap((g, gi) => g.items.map(it => ({ ...it, gi }))));
+      connSel = [];
+      connSolved = [];
+      connLives = 4;
+      connHist = [];
+      document.getElementById('connToast').classList.add('hidden');
+      document.getElementById('connShareWrap').classList.add('hidden');
+      renderConn();
+    }
+
+    function showConnToast(msg, tone) {
+      const el = document.getElementById('connToast');
+      el.classList.remove('hidden', 'ok', 'warn', 'err', 'shake', 'pop-in');
+      el.classList.add(tone, tone === 'err' ? 'shake' : 'pop-in');
+      el.innerHTML = `<div class="fb-head">${msg}</div>`;
+    }
+
+    function renderConn() {
+      const b = CONN_BOARDS[connIdx];
+      const tabs = document.getElementById('connTabs');
+      tabs.innerHTML = '';
+      CONN_BOARDS.forEach((bd, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pill-tab' + (i === connIdx ? ' active' : '');
+        btn.textContent = bd.name[lang];
+        btn.onclick = () => initConn(i);
+        tabs.appendChild(btn);
+      });
+
+      document.getElementById('connLives').textContent = '❤️'.repeat(connLives) + '🖤'.repeat(4 - connLives);
+      document.getElementById('connSelCount').textContent = `${connSel.length}/4`;
+      document.getElementById('connPrompt').innerHTML = lang === 'vi'
+        ? 'Chọn <b>4 ô cùng 1 nhóm kỹ thuật</b> rồi bấm Kiểm tra.'
+        : 'Pick <b>4 tiles sharing 1 engineering theme</b>, then tap Submit.';
+      document.querySelector('.lbl-shuf').textContent = lang === 'vi' ? 'Xáo trộn' : 'Shuffle';
+      document.querySelector('.lbl-clr').textContent = lang === 'vi' ? 'Bỏ chọn' : 'Clear';
+      document.querySelector('.lbl-sub').textContent = lang === 'vi' ? 'Kiểm tra' : 'Submit';
+
+      const solvedWrap = document.getElementById('connSolvedList');
+      solvedWrap.innerHTML = '';
+      connSolved.forEach(gi => {
+        const g = b.groups[gi];
+        const card = document.createElement('div');
+        card.className = `conn-solved ${g.cls} pop-in`;
+        card.innerHTML = `
+          <div style="font-size:12px; font-weight:800;">${g.emoji} ${g.title[lang]}</div>
+          <div style="font-size:12px; font-weight:600;">${g.items.map(x => x[lang]).join(' · ')}</div>
+          <div class="muted" style="font-size:11.5px;">${g.note[lang]}</div>
+        `;
+        solvedWrap.appendChild(card);
+      });
+
+      const grid = document.getElementById('connGrid');
+      grid.innerHTML = '';
+      connTiles.filter(t => !connSolved.includes(t.gi)).forEach(t => {
+        const isSel = connSel.includes(t.id);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = connLives <= 0;
+        btn.className = 'conn-tile' + (isSel ? ' sel' : '');
+        btn.textContent = t[lang];
+        btn.onclick = () => {
+          if (isSel) connSel = connSel.filter(x => x !== t.id);
+          else if (connSel.length < 4) connSel.push(t.id);
+          renderConn();
+        };
+        grid.appendChild(btn);
+      });
+
+      document.getElementById('connSubmitBtn').disabled = connSel.length !== 4 || connLives <= 0 || connSolved.length === 4;
+    }
+
+    function finishConn(won) {
+      const b = CONN_BOARDS[connIdx];
+      if (!won) [0,1,2,3].forEach(gi => { if (!connSolved.includes(gi)) connSolved.push(gi); });
+      renderConn();
+      document.getElementById('connShareWrap').classList.remove('hidden');
+      const rows = connHist.map(r => r.map(gi => b.groups[gi].emoji).join('')).join('\n');
+      document.getElementById('connShareTxt').textContent =
+        `🧩 WaterTech Connections · ${b.name[lang]}\n${won ? '✅ HOÀN THÀNH' : '💡 ĐÃ MỞ ĐÁP ÁN'} (${connLives}/4 ❤️)\n${rows}\n🔗 watertechexplained.tech`;
+    }
+
+    document.getElementById('connShuffleBtn').onclick = () => { connTiles = shuffleArr(connTiles); renderConn(); };
+    document.getElementById('connClearBtn').onclick = () => { connSel = []; renderConn(); };
+    document.getElementById('connReplayBtn').onclick = () => initConn(connIdx);
+    document.getElementById('connCopyBtn').onclick = async () => {
+      try { await navigator.clipboard.writeText(document.getElementById('connShareTxt').textContent); } catch (_) {}
+      const btn = document.getElementById('connCopyBtn');
+      const old = btn.textContent;
+      btn.textContent = lang === 'vi' ? '✅ Đã copy!' : '✅ Copied!';
+      setTimeout(() => { btn.textContent = old; }, 1800);
+    };
+
+    document.getElementById('connSubmitBtn').onclick = () => {
+      if (connSel.length !== 4) return;
+      const picked = connSel.map(id => connTiles.find(t => t.id === id));
+      connHist.push(picked.map(t => t.gi));
+      const counts = {};
+      picked.forEach(t => { counts[t.gi] = (counts[t.gi] || 0) + 1; });
+      const maxMatch = Math.max(...Object.values(counts));
+
+      if (maxMatch === 4) {
+        connSolved.push(picked[0].gi);
+        connSel = [];
+        addXP(25);
+        showConnToast(lang === 'vi' ? '🎯 Chuẩn xác! Đã mở khóa 1 nhóm (+25 XP)' : '🎯 Exact group! (+25 XP)', 'ok');
+        if (connSolved.length === 4) finishConn(true);
+        else renderConn();
+      } else {
+        connLives--;
+        if (maxMatch === 3) showConnToast(lang === 'vi' ? '🔥 Suýt trúng! Đúng 3/4 ô — chỉ lệch đúng 1 ô thôi!' : '🔥 One away! 3/4 tiles match!', 'warn');
+        else showConnToast(lang === 'vi' ? '❌ Chưa cùng nhóm kỹ thuật — thử ghép lại nhé!' : '❌ Not a matching engineering group!', 'err');
+        connSel = [];
+        if (connLives <= 0) finishConn(false);
+        else renderConn();
+      }
+    };
+
+    // ==================== MODE 3 DATA: PLANT ER ====================
+    const ER_CASES = [
+      {
+        id: 'er1',
+        tag: { vi: 'CA #1 · BẪY NITRAT HÓA', en: 'CASE #1 · NITRIFICATION TRAP' },
+        title: {
+          vi: 'DO bể hiếu khí vẫn 3,2 mg/L nhưng Amoni (NH₄⁺) đầu ra nhảy vọt 18 mg/L!',
+          en: 'Aeration DO is 3.2 mg/L, yet Effluent Ammonia (NH₄⁺) spikes to 18 mg/L!'
+        },
+        gauges: [
+          { k: 'DO (Oxic)',    v: '3.2 mg/L', st: 'ok' },
+          { k: 'NH₄⁺ ra',      v: '18 mg/L',  st: 'err' },
+          { k: 'pH Oxic',      v: '6.0',      st: 'err' },
+          { k: 'Kiềm CaCO₃',   v: '35 mg/L',  st: 'err' }
+        ],
+        situation: {
+          vi: '<b>Phản xạ sách vở hay làm bạn nghĩ:</b> "Amoni cao là do thiếu oxy → tăng máy thổi khí!". Nhưng SCADA báo DO đã thừa 3,2 mg/L. Bạn xử lý sao ngoài hiện trường?',
+          en: '<b>Textbook reflex tempts you to think:</b> "High NH₄⁺ means low DO → ramp blowers!" Yet SCADA already shows 3.2 mg/L DO. Real field fix?'
+        },
+        opts: [
+          { vi: 'Tăng tần số biến tần máy thổi khí lên 50 Hz để đẩy DO lên 4,5 mg/L.', en: 'Ramp blower VFD to 50 Hz to push DO up to 4.5 mg/L.', ok: false },
+          { vi: 'Châm NaHCO₃ (hoặc Soda) khôi phục độ kiềm > 100 mg/L & hạ nhẹ thổi khí về DO ~2,0 mg/L.', en: 'Dose NaHCO₃ / soda ash to restore alkalinity > 100 mg/L and trim DO back to ~2.0 mg/L.', ok: true },
+          { vi: 'Tắt bơm tuần hoàn bùn RAS để giảm tải cho bể hiếu khí.', en: 'Shut down RAS pumping to reduce aeration load.', ok: false }
+        ],
+        reality: {
+          vi: '📌 <b>Thực tế hiện trường:</b> Mỗi 1 mg NH₄⁺-N bị nitrat hóa tiêu tốn tới <b>7,14 mg độ kiềm CaCO₃</b>. Khi kiềm tụt xuống 35 mg/L, pH rơi về 6,0 làm vi khuẩn nitrat hóa "đóng băng" dù DO dư thừa! Tăng thổi khí chỉ tốn tiền điện vô ích.',
+          en: '📌 <b>Field Reality:</b> Every 1 mg NH₄⁺-N nitrified consumes <b>7.14 mg CaCO₃ alkalinity</b>. At 35 mg/L alkalinity and pH 6.0, nitrifiers stall despite excess DO!'
+        }
+      },
+      {
+        id: 'er2',
+        tag: { vi: 'CA #2 · BỂ LẮNG NỔI BÙN', en: 'CASE #2 · FLOATING SLUDGE' },
+        title: {
+          vi: 'SVI cực đẹp (92 mL/g) nhưng bể lắng thứ cấp nổi từng mảng bùn đen kèm bọt khí nhỏ!',
+          en: 'SVI is an ideal 92 mL/g, yet dark sludge clumps with tiny bubbles float on the clarifier!'
+        },
+        gauges: [
+          { k: 'SVI 30p', v: '92 mL/g',  st: 'ok' },
+          { k: 'Lớp bùn', v: '1.6 m',    st: 'err' },
+          { k: 'NO₃⁻ ra', v: '14 mg/L',  st: 'warn' },
+          { k: 'Bề mặt',  v: 'Mảng nổi', st: 'err' }
+        ],
+        situation: {
+          vi: '<b>Bẫy kinh điển ngoài hiện trường:</b> Thấy bùn nổi nhiều người tưởng ngay "Bulking" rồi châm Clo diệt sợi hoặc giảm RAS. Nhưng SVI = 92 (rất tốt) và lớp bùn đáy dày 1,6 m!',
+          en: '<b>Classic operator trap:</b> Seeing floating sludge, many chlorinate RAS for bulking. Look closely: SVI is 92 mL/g (healthy floc), but sludge blanket is 1.6 m deep!'
+        },
+        opts: [
+          { vi: 'Châm Clo vào dòng RAS để tiêu diệt vi khuẩn dạng sợi.', en: 'Chlorinate the RAS line to kill filamentous bacteria.', ok: false },
+          { vi: 'Tăng bơm tuần hoàn RAS (và kiểm tra xả bùn dư WAS) để rút lớp bùn đáy nhanh hơn, cắt quá trình khử Nitrat sinh khí N₂.', en: 'Increase RAS pumping (and check WAS) to clear the deep blanket fast and stop N₂ denitrification lift.', ok: true },
+          { vi: 'Giảm bơm RAS để bùn nằm yên dưới đáy bể lắng không bị xáo trộn.', en: 'Reduce RAS rate so the blanket stays calm at the bottom.', ok: false }
+        ],
+        reality: {
+          vi: '📌 <b>Thực tế hiện trường:</b> Đây là <b>Rising Sludge (Khử Nitrat trong bể lắng)</b> — trái ngược hoàn toàn với Bulking! Bùn nằm quá lâu ở đáy thiếu oxy nên vi sinh ăn NO₃⁻ nhả bọt khí N₂ nhấc cả tảng bùn lên mặt. Giảm RAS càng làm nặng thêm; phải <b>tăng RAS</b>!',
+          en: '📌 <b>Field Reality:</b> This is <b>Denitrification Rising Sludge</b> — opposite of bulking! Deep blanket + nitrate forms N₂ gas lifting healthy floc. Increasing RAS clears the blanket.'
+        }
+      },
+      {
+        id: 'er3',
+        tag: { vi: 'CA #3 · BẪY XẢ ĐỈNH SBR', en: 'CASE #3 · SBR DECANT TRAP' },
+        title: {
+          vi: 'Khử trùng đạt chuẩn QCVN cả ngày, nhưng cứ đúng giờ xả bể SBR là Coliform nhảy vọt!',
+          en: 'Disinfection passes all day, except Coliform spikes every time the SBR decants!'
+        },
+        gauges: [
+          { k: 'Q trung bình', v: '12 m³/h',  st: 'ok' },
+          { k: 'Q xả SBR',     v: '42 m³/h',  st: 'err' },
+          { k: 'Clo dư',       v: '0.6 mg/L', st: 'ok' },
+          { k: 'T₁₀ thực tế',  v: '6 phút',   st: 'err' }
+        ],
+        situation: {
+          vi: '<b>Bẫy thiết kế gặp ở hàng chục hồ sơ thật:</b> Bể tiếp xúc Clo được tính theo Q trung bình (30 phút), nhưng SBR xả nén trong 45 phút nên lưu lượng tức thời gấp 3,5 lần làm T₁₀ tụt còn 6 phút!',
+          en: '<b>Seen in real design audits:</b> Chlorine contact tank was sized on Q_avg (30 min), but SBR decanting surges 3.5× flow, slashing real T₁₀ to 6 min!'
+        },
+        opts: [
+          { vi: 'Tăng gấp đôi nồng độ Clo để ép diệt khuẩn trong 6 phút.', en: 'Double chlorine concentration to brute-force kill in 6 minutes.', ok: false },
+          { vi: 'Bổ sung bể đệm điều tiết sau decant (hoặc kéo dài thời gian xả + lắp vách ngăn tăng hệ số BF) để giữ đúng T₁₀ thiết kế.', en: 'Add a post-decant equalization basin (or extend decant time + serpentine baffles for higher BF) to protect T₁₀.', ok: true },
+          { vi: 'Đổi sang đèn UV công suất tính theo Q trung bình 12 m³/h.', en: 'Switch to a UV channel sized for Q_avg 12 m³/h.', ok: false }
+        ],
+        reality: {
+          vi: '📌 <b>Thực tế hiện trường:</b> Châm gấp đôi Clo sẽ vi phạm giới hạn Clo dư đầu ra, còn UV tính theo Q trung bình cũng thất bại y hệt lúc xả đỉnh! Mọi hạng mục sau SBR bắt buộc phải tính theo <b>Q_decant đỉnh</b> hoặc có bể đệm điều tiết.',
+          en: '📌 <b>Field Reality:</b> Brute-force chlorine breaches residual limits, and average-sized UV fails the exact same surge. Everything downstream of SBR must handle peak decant flow.'
+        }
+      },
+      {
+        id: 'er4',
+        tag: { vi: 'CA #4 · CẢI TẠO BỂ NGẦM', en: 'CASE #4 · UNDERGROUND TANK' },
+        title: {
+          vi: 'Bảo trì hút cạn nước bể điều hòa ngầm vào mùa mưa — nguy cơ nghiêm trọng nhất là gì?',
+          en: 'Draining an underground concrete EQ tank during rainy season — #1 catastrophic risk?'
+        },
+        gauges: [
+          { k: 'Nước ngầm', v: '-0.8 m',   st: 'err' },
+          { k: 'Đáy bể',    v: '-4.2 m',   st: 'warn' },
+          { k: 'Mực nước',  v: '0% Rỗng',  st: 'err' },
+          { k: 'Hệ số SF',  v: '0.84',     st: 'err' }
+        ],
+        situation: {
+          vi: '<b>Sách công nghệ ít nhắc, nhưng hiện trường đã nhiều trạm bị trồi/nứt cả cụm bể:</b> Mực nước ngầm cao (-0,8 m), đáy bể ở -4,2 m, hệ số an toàn chống đẩy nổi SF tụt xuống 0,84 (< 1,20) khi tháo rỗng.',
+          en: '<b>Process textbooks rarely highlight civil uplift, yet real plants pop out like boats:</b> High groundwater (-0.8 m) vs. slab (-4.2 m) drops buoyancy SF to 0.84 (< 1.20) when empty!'
+        },
+        opts: [
+          { vi: 'Không sao, bê tông cốt thép nặng hàng trăm tấn nên không thể nổi.', en: 'Safe — reinforced concrete weighs hundreds of tons and cannot float.', ok: false },
+          { vi: 'DỪNG hút cạn ngay! Chỉ vệ sinh từng ngăn vào mùa khô hoặc phải hạ mực nước ngầm / kiểm tra cọc neo & van giảm áp đáy trước khi tháo cạn.', en: 'STOP draining immediately! Clean compartment-by-compartment in dry season or run wellpoint dewatering / verify tension piles & relief valves.', ok: true },
+          { vi: 'Bật máy thổi khí tối đa để tạo áp suất đè xuống đáy bể.', en: 'Run blowers at max to push downward on the slab.', ok: false }
+        ],
+        reality: {
+          vi: '📌 <b>Thực tế hiện trường:</b> Lực đẩy Ác-si-mét của 3,4 m cột nước ngầm lên tới <b>3,4 tấn/m² đáy bể</b> — đủ sức nhấc bổng nguyên khối bể bê tông rỗng, làm gãy toàn bộ tuyến ống công nghệ! Luôn kiểm tra SF ≥ 1,20 trước khi tháo cạn.',
+          en: '📌 <b>Field Reality:</b> 3.4 m of groundwater head exerts <b>3.4 tonnes/m² uplift</b> — easily floating an empty concrete tank and shearing every pipe! Always verify SF ≥ 1.20.'
+        }
+      }
+    ];
+
+    let erIdx = 0;
+    let erSolved = new Set();
+    let erChosen = {};
+
+    function renderER() {
+      const c = ER_CASES[erIdx];
+      const pills = document.getElementById('erPills');
+      pills.innerHTML = '';
+      ER_CASES.forEach((it, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pill-tab' + (i === erIdx ? ' active' : '');
+        b.textContent = (erSolved.has(it.id) ? '✅ ' : '') + (lang === 'vi' ? `Ca #${i + 1}` : `Case #${i + 1}`);
+        b.onclick = () => { erIdx = i; renderER(); };
+        pills.appendChild(b);
+      });
+
+      document.getElementById('erStreak').textContent = `🔥 ${erSolved.size}/${ER_CASES.length}`;
+      document.getElementById('erTag').textContent = c.tag[lang];
+      document.getElementById('erTitle').textContent = c.title[lang];
+      document.getElementById('erSituation').innerHTML = c.situation[lang];
+
+      const gWrap = document.getElementById('erGauges');
+      gWrap.innerHTML = '';
+      c.gauges.forEach(g => {
+        const div = document.createElement('div');
+        div.className = `gauge st-${g.st}`;
+        div.innerHTML = `<div class="gauge-k">${g.k}</div><div class="gauge-v">${g.v}</div>`;
+        gWrap.appendChild(div);
+      });
+
+      const pick = erChosen[c.id];
+      const chWrap = document.getElementById('erChoices');
+      chWrap.innerHTML = '';
+      c.opts.forEach((o, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        let cls = 'choice-btn';
+        if (pick !== undefined) {
+          b.disabled = true;
+          if (o.ok) cls += ' ch-ok';
+          else if (i === pick) cls += ' ch-err';
+          else cls += ' ch-dim';
+        }
+        b.className = cls;
+        b.innerHTML = `<span class="mono" style="font-weight:800; margin-right:6px;">${String.fromCharCode(65 + i)}.</span>${o[lang]}`;
+        b.onclick = () => {
+          erChosen[c.id] = i;
+          if (o.ok && !erSolved.has(c.id)) { erSolved.add(c.id); addXP(35); }
+          renderER();
+        };
+        chWrap.appendChild(b);
+      });
+
+      const res = document.getElementById('erResult');
+      res.classList.remove('hidden', 'ok', 'warn', 'err', 'pop-in');
+      if (pick !== undefined) {
+        const ok = c.opts[pick].ok;
+        res.classList.add(ok ? 'ok' : 'warn', 'pop-in');
+        const nextIdx = (erIdx + 1) % ER_CASES.length;
+        res.innerHTML = `
+          <div class="fb-head" style="color:${ok ? 'var(--ok)' : 'var(--warn)'};">${
+            ok
+              ? (lang === 'vi' ? '🎯 Chuẩn kỹ sư hiện trường! (+35 XP)' : '🎯 Field-ready call! (+35 XP)')
+              : (lang === 'vi' ? '⚠️ Bẫy sách vở! Xem đáp án thực chiến màu xanh phía trên:' : '⚠️ Classic textbook trap! See the green fix above:')
+          }</div>
+          <div>${c.reality[lang]}</div>
+          <div style="display:flex; justify-content:flex-end; padding-top:4px;">
+            <button id="erNextBtn" type="button" class="btn btn-sm btn-primary">${lang === 'vi' ? 'Ca tiếp theo →' : 'Next Case →'}</button>
+          </div>
+        `;
+        document.getElementById('erNextBtn').onclick = () => { erIdx = nextIdx; renderER(); };
+      } else {
+        res.classList.add('hidden');
+      }
+    }
+
+    // ==================== CHROME & SWITCHING ====================
+    function syncChrome() {
+      document.getElementById('langBtn').textContent = lang === 'vi' ? '🇻🇳 VI' : '🇺🇸 EN';
+      document.getElementById('appSub').textContent = lang === 'vi'
+        ? 'Học kỹ thuật nước qua game thực chiến · Sách vở vs. Hiện trường'
+        : 'Learn water engineering by playing · Textbook vs. Field Reality';
+      document.querySelector('.lbl-train').textContent = lang === 'vi' ? 'Xếp Dây Chuyền' : 'Order Train';
+      document.querySelector('.desc-train').textContent = lang === 'vi' ? 'Sai bước nào nổ cảnh báo lỗi thật bước đó' : 'Wrong order triggers real failure';
+      document.querySelector('.lbl-conn').textContent = lang === 'vi' ? 'Ghép Nhóm 4×4' : 'Connections';
+      document.querySelector('.desc-conn').textContent = lang === 'vi' ? 'Ghi nhớ hằng số, công thức & dấu hiệu' : 'Group 4×4 formulas & symptoms';
+      document.querySelector('.lbl-er').textContent = lang === 'vi' ? 'Cấp Cứu Trạm' : 'Plant ER';
+      document.querySelector('.desc-er').textContent = lang === 'vi' ? 'Xử lý sự cố SCADA ngoài hiện trường' : 'Real SCADA traps vs. textbooks';
+
+      document.querySelectorAll('.mode-tab').forEach(b => {
+        b.classList.toggle('active', b.dataset.mode === mode);
+      });
+      ['train', 'conn', 'er'].forEach(m => {
+        document.getElementById(`sec-${m}`).classList.toggle('hidden', m !== mode);
+      });
+    }
+
+    document.querySelectorAll('.mode-tab').forEach(b => {
+      b.onclick = () => {
+        mode = b.dataset.mode;
+        syncChrome();
+        if (mode === 'train') renderTrain();
+        if (mode === 'conn') renderConn();
+        if (mode === 'er') renderER();
+      };
+    });
+
+    document.getElementById('langBtn').onclick = () => {
+      lang = lang === 'vi' ? 'en' : 'vi';
+      syncChrome();
+      renderTrain();
+      renderConn();
+      renderER();
+    };
+
+    syncChrome();
+    initTrain(0);
+    initConn(0);
+    renderER();
+  </script>
+</body>
+</html>
