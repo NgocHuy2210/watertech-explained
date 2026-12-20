@@ -1,5 +1,5 @@
 {
-  "version": "1.9",
+  "version": "1.10",
   "channel": "@WaterTechExplained",
   "site_url": "https://watertechexplained.tech/",
   "card_count": 78,
@@ -4034,6 +4034,156 @@
         ],
         "related_lab": [
           "LAB-UASB_BIOGAS_LAB"
+        ]
+      }
+    },
+    {
+      "id": "TB-64",
+      "category": "biology_kinetics",
+      "title": "Facultative & Stabilization Ponds: Algae-Bacteria Symbiosis, Diurnal pH/DO Swings & Seasonal Turnover",
+      "title_vi": "Hồ sinh học & Hồ tùy nghi (Stabilization Ponds): Cộng sinh Tảo-Vi khuẩn, Dao động pH/DO ngày đêm & Đảo tầng theo mùa",
+      "summary": "Facultative wastewater ponds rely on an upper aerobic layer (oxygenated by photosynthetic algae during daylight) above an anaerobic sludge digestion layer. Because algae consume CO2 by day and respire by night, pond DO and pH swing sharply (pH >9.0 late afternoon, DO dipping at dawn). In spring and autumn, water temperature inversion causes pond turnover, stirring bottom anaerobic sludge to the surface and triggering temporary odor and TSS spikes.",
+      "constants": "Facultative pond depth: 1.2-2.4 m (4-8 ft); Organic loading: 22-56 kg BOD5/(ha*d) (20-50 lb/acre*d); Typical detention: 30-180 days (cold climate winter storage); Diurnal pH peak: 8.5-10.0 mid-afternoon; Discharge via multi-level drawoff 0.6 m below surface to avoid scum & algae",
+      "lab_url": "simulations/oxygen_zones_triad.html",
+      "intl_refs": [
+        "MPCA — Stabilization Pond Systems Manual (wq-wwtp8-22) & US EPA Pond Manual (EPA/600/R-11/088)"
+      ],
+      "vn_refs": [
+        "Một số tài liệu vận hành trạm xử lý nước thải & thoát nước",
+        "TCVN 7957:2023"
+      ],
+      "tags": [
+        "stabilization pond",
+        "facultative lagoon",
+        "algae symbiosis",
+        "diurnal ph",
+        "spring turnover",
+        "fall turnover",
+        "ho sinh hoc",
+        "ho tuy nghi",
+        "dao tang ho"
+      ],
+      "edges": {
+        "downstream": [
+          "PRO-OPS-02"
+        ],
+        "related_lab": [
+          "LAB-OXYGEN_ZONES_TRIAD"
+        ]
+      }
+    },
+    {
+      "id": "TB-65",
+      "category": "hydraulics",
+      "title": "Lift Station Wet-Well Operations: Pump Cycle Time (6-10 Starts/hr), Drawdown Calibration & Force Main Scour",
+      "title_vi": "Vận hành hố bơm trạm bơm nước thải: Chu kỳ đóng cắt bơm (6-10 lần/giờ), Hiệu chuẩn lưu lượng tụt mực (Drawdown) & Vận tốc tự làm sạch",
+      "summary": "Lift station reliability depends on balancing wet-well volume between too small (causing pump motor short-cycling >10 starts/hr and overheating) and too large (causing septic H2S gas and grease mat buildup). Operators verify real pump capacity in the field via a Pump Drawdown Test: measure time to pump down a known wet-well volume minus inflow fill rate while checking force main velocity stays >= 0.6 m/s (2 ft/s) to prevent grit settling.",
+      "constants": "Max motor starts: <= 6-10 starts/hr (min cycle time T = 4*V/Q_p >= 6-10 min); Force main scouring velocity: >= 0.6 m/s (2.0 ft/s), optimal 0.9-1.5 m/s (3-5 ft/s); Drawdown test: Q_pump = (Vol_pumped / t_pump) + (Vol_fill / t_fill); Alternate lead/lag pumps daily & exercise standby",
+      "lab_url": "simulations/h2s_sewer_corrosion_lab.html",
+      "intl_refs": [
+        "MPCA — Basic Wastewater Collection Systems Manual (wq-wwtp8-26)",
+        "MPCA — Wastewater Treatment Facility Operator's Math Workbook (wq-wwtp8-02)"
+      ],
+      "vn_refs": [
+        "Một số tài liệu vận hành trạm xử lý nước thải & thoát nước",
+        "TCVN 7957:2023"
+      ],
+      "tags": [
+        "lift station",
+        "wet well",
+        "pump drawdown",
+        "cycle time",
+        "short cycling",
+        "lead lag",
+        "tram bom",
+        "ho bom",
+        "chu ky dong cat bom"
+      ],
+      "edges": {
+        "downstream": [
+          "PRO-OPS-04",
+          "PRO-EXP-28"
+        ],
+        "failures": [
+          "TB-14",
+          "TB-55"
+        ],
+        "related_lab": [
+          "LAB-H2S_SEWER_CORROSION_LAB"
+        ]
+      }
+    },
+    {
+      "id": "TB-66",
+      "category": "biology_kinetics",
+      "title": "Activated Sludge Visual Field Diagnostics: Mixed Liquor Color, Foam Types (White vs. Dark Greasy Nocardia) & Odor",
+      "title_vi": "Chẩn đoán trực quan bể bùn hoạt tính ngoài hiện trường: Màu bùn, Các dạng bọt (Bọt trắng xốp vs. Bọt nâu nhờn Nocardia) & Mùi",
+      "summary": "Experienced plant operators read aeration tank health in seconds before lab results arrive: crisp chocolate-brown floc with earthy musty odor signals healthy operation; stiff billowing white foam points to young sludge (high F/M, low MLSS) or surfactant shock; thick dark chocolate-brown greasy foam traps Nocardia/Microthrix filaments at overly long SRT; dark grey/black septic liquor with rotten-egg H2S smell warns of severe oxygen deficit.",
+      "constants": "Healthy floc: medium chocolate brown, earthy odor, clear supernatant; White billowy foam -> young sludge/low SRT/high F/M (reduce WAS); Thick dark brown greasy scum -> Nocardia/Microthrix/old sludge (increase WAS & selectively skim foam — never spray back into tank!); Black/grey + H2S -> septic/DO < 0.5 mg/L",
+      "lab_url": "simulations/aerotank_ecosystem.html",
+      "intl_refs": [
+        "MPCA — Wastewater Treatment Technology (US Operator Certification Manual, wq-wwtp8-23)"
+      ],
+      "vn_refs": [
+        "Một số tài liệu vận hành trạm xử lý nước thải & thoát nước"
+      ],
+      "tags": [
+        "white foam",
+        "brown foam",
+        "nocardia foam",
+        "visual diagnostics",
+        "chocolate brown",
+        "activated sludge troubleshooting",
+        "bot trang",
+        "bot nau nhon",
+        "chan doan bun"
+      ],
+      "edges": {
+        "downstream": [
+          "PRO-IWA-10",
+          "PRO-EXP-41"
+        ],
+        "related_lab": [
+          "LAB-AEROTANK_ECOSYSTEM"
+        ]
+      }
+    },
+    {
+      "id": "TB-67",
+      "category": "exam_math",
+      "title": "US Wastewater Operator Grade 1-4 Math Shortcuts: Detention Time, Weir Overflow Rate & Pounds Under Aeration",
+      "title_vi": "Sổ tay tính nhanh thi chứng chỉ vận hành Mỹ (Grade 1-4): Thời gian lưu, Tải máng tràn WOR & Tổng khối lượng bùn hiếu khí",
+      "summary": "ABC Grade 1-4 operator exams repeatedly test four unit-conversion patterns: Detention Time (hours = Tank_gal * 24 / Flow_gpd), Weir Overflow Rate (WOR = Flow_gpd / Weir_ft, using pi*D for circular clarifiers), Pounds Under Aeration (lbs MLSS = Vol_MG * MLSS_mg/L * 8.34), and Hydraulic/Organic Loading. Converting tank dimensions (ft3 * 7.48 gal/ft3) and keeping units consistent eliminates 90% of exam traps.",
+      "constants": "1 ft3 = 7.48 gal; 1 gal water = 8.34 lbs; 1 MGD = 694.4 gpm = 1.547 cfs = 3,785 m3/d; Detention (hr) = (Vol_gal * 24) / Q_gpd; WOR (gpd/ft) = Q_gpd / (pi * D_ft) (typical <=10,000-15,000 gpd/ft); MLSS inventory (lbs) = V_MG * MLSS * 8.34",
+      "lab_url": "simulations/exam_math_intuition_lab.html",
+      "intl_refs": [
+        "MPCA — Wastewater Treatment Facility Operator's Math Workbook (wq-wwtp8-02)"
+      ],
+      "vn_refs": [
+        "Một số tài liệu vận hành trạm xử lý nước thải & thoát nước"
+      ],
+      "tags": [
+        "grade 1 exam",
+        "grade 2 exam",
+        "abc exam math",
+        "7.48",
+        "694.4",
+        "weir overflow rate",
+        "pounds under aeration",
+        "detention time",
+        "on thi van hanh my"
+      ],
+      "edges": {
+        "upstream": [
+          "EX-01"
+        ],
+        "downstream": [
+          "PRO-EXP-01",
+          "PRO-EXP-03",
+          "PRO-EXP-05"
+        ],
+        "related_lab": [
+          "LAB-EXAM_MATH_INTUITION_LAB"
         ]
       }
     }
