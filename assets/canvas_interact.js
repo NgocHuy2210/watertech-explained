@@ -21,6 +21,28 @@
   // Skip 3D Three.js standalone lab (native OrbitControls already handles zoom/orbit/picking)
   if (FILE === "monolithic_plant_3d.html") return;
 
+  // Wide multi-column schematic labs that benefit strongly from Landscape orientation on phones/tablets
+  const LANDSCAPE_PREFERRED_LABS = new Set([
+    "cooling_tower_reuse_lab.html",
+    "custom_process_builder.html",
+    "aerotank_ecosystem.html",
+    "hydraulic_profile_lab.html",
+    "newater_multibarrier_lab.html",
+    "industrial_upgrade_5000_lab.html",
+    "monolithic_plant_v3.html",
+    "mbr_fouling_lab.html",
+    "daf_flotation_lab.html",
+    "uasb_biogas_lab.html",
+    "sludge_dewatering_lab.html",
+    "tank_buoyancy_lab.html",
+    "tank_tetris_retrofit_lab.html",
+    "aeration_vfd_lab.html",
+    "chlorine_ct_dosing_lab.html",
+    "h2s_sewer_corrosion_lab.html",
+    "grit_chamber_vortex.html",
+    "exam_math_intuition_lab.html",
+  ]);
+
   const UI = {
     en: {
       zoomIn: "Zoom in",
@@ -58,6 +80,9 @@
       flagCancel: "Cancel",
       flagSent: "✅ Logged for Chief Engineer review!",
       flagMinErr: "Please enter at least 8 characters.",
+      rotateHint: "Wide schematic — rotate to landscape for full detail",
+      rotateFsBtn: "↻ Landscape Full",
+      rotateFallbackToast: "Rotate device to landscape for the widest view",
     },
     vi: {
       zoomIn: "Phóng to",
@@ -95,6 +120,9 @@
       flagCancel: "Đóng",
       flagSent: "✅ Đã ghi nhận để Kỹ sư trưởng đối chiếu & huấn luyện AI!",
       flagMinErr: "Vui lòng nhập ít nhất 8 ký tự.",
+      rotateHint: "Sơ đồ rộng — xoay ngang máy để xem chi tiết nhất",
+      rotateFsBtn: "↻ Xem ngang",
+      rotateFallbackToast: "Xoay ngang thiết bị để xem toàn cảnh rộng nhất",
     },
     es: {
       zoomIn: "Acercar",
@@ -132,6 +160,9 @@
       flagCancel: "Cancelar",
       flagSent: "✅ Registrado para revisión técnica de la IA.",
       flagMinErr: "Ingresa al menos 8 caracteres.",
+      rotateHint: "Esquema ancho — gira en horizontal para ver todo el detalle",
+      rotateFsBtn: "↻ Horizontal",
+      rotateFallbackToast: "Gira el dispositivo en horizontal para vista panorámica",
     },
     ja: {
       zoomIn: "拡大",
@@ -169,6 +200,9 @@
       flagCancel: "閉じる",
       flagSent: "✅ 技術レビュー用に記録しました。",
       flagMinErr: "8文字以上で入力してください。",
+      rotateHint: "横長図面 — 横向きにすると細部まで見やすくなります",
+      rotateFsBtn: "↻ 横全画面",
+      rotateFallbackToast: "端末を横向きにすると広く見やすくなります",
     },
     zh: {
       zoomIn: "放大",
@@ -206,6 +240,9 @@
       flagCancel: "取消",
       flagSent: "✅ 已记录，将由工程师复核后更新知识库。",
       flagMinErr: "请至少输入 8 个字符。",
+      rotateHint: "宽幅工艺图 — 横屏观看细节更清晰",
+      rotateFsBtn: "↻ 横屏全屏",
+      rotateFallbackToast: "请将设备横屏以获得最佳宽屏视野",
     },
   };
 
@@ -985,6 +1022,87 @@
         font-size: 16px;
       }
     }
+    .wt-ci-rot-tip {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 10px;
+      background: rgba(12, 42, 74, 0.92);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.28);
+      color: #e0f2fe;
+      font: 700 11.5px/1.3 Inter, system-ui, -apple-system, sans-serif;
+      flex: 0 0 auto;
+    }
+    .wt-ci-rot-tip.show { display: flex; }
+    .wt-ci-rot-msg {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .wt-ci-rot-acts {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .wt-ci-rot-btn {
+      appearance: none;
+      border: 1px solid rgba(56, 189, 248, 0.65);
+      background: rgba(2, 132, 199, 0.34);
+      color: #ffffff;
+      border-radius: 7px;
+      padding: 4px 9px;
+      font: 800 11px/1 Inter, system-ui, sans-serif;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .wt-ci-rot-btn:active { transform: scale(0.96); }
+    .wt-ci-rot-dismiss {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: #94a3b8;
+      font: 800 14px/1 Inter, system-ui, sans-serif;
+      padding: 2px 5px;
+      cursor: pointer;
+    }
+    html[data-wt-mode="light"] .wt-ci-rot-tip {
+      background: #e0f2fe;
+      border-bottom-color: #7dd3fc;
+      color: #0c4a6e;
+    }
+    html[data-wt-mode="light"] .wt-ci-rot-btn {
+      background: #0284c7;
+      border-color: #0369a1;
+      color: #ffffff;
+    }
+    html[data-wt-mode="light"] .wt-ci-rot-dismiss {
+      color: #475569;
+    }
+    .wt-ci-rot-toast {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10020;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      color: #e0f2fe;
+      font: 700 12px/1.3 Inter, system-ui, sans-serif;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .wt-ci-rot-toast.show { opacity: 1; }
     .wt-ci-banner {
       position: absolute;
       left: 50%;
@@ -1413,6 +1531,53 @@
     banner.setAttribute("aria-live", "polite");
     host.appendChild(banner);
 
+    // --- Landscape Recommendation Strip (shown in Portrait on wide schematic labs) ---
+    let rotTipDismissed = false;
+    const rotTip = document.createElement("div");
+    rotTip.className = "wt-ci-rot-tip";
+    rotTip.innerHTML = `
+      <span class="wt-ci-rot-msg"><span aria-hidden="true">📱</span><span class="wt-ci-rot-txt"></span></span>
+      <span class="wt-ci-rot-acts">
+        <button type="button" class="wt-ci-rot-btn"></button>
+        <button type="button" class="wt-ci-rot-dismiss" aria-label="Close">✕</button>
+      </span>
+    `;
+    const rotTipTxt = rotTip.querySelector(".wt-ci-rot-txt");
+    const rotTipBtn = rotTip.querySelector(".wt-ci-rot-btn");
+    const rotTipClose = rotTip.querySelector(".wt-ci-rot-dismiss");
+    if (barOrigParent && host.parentElement === barOrigParent) {
+      barOrigParent.insertBefore(rotTip, host);
+    }
+
+    const rotToast = document.createElement("div");
+    rotToast.className = "wt-ci-rot-toast";
+    document.body.appendChild(rotToast);
+    let rotToastTimer = null;
+    function showRotateToast() {
+      const u = getUI();
+      rotToast.textContent = `📱 ${u.rotateFallbackToast}`;
+      rotToast.classList.add("show");
+      if (rotToastTimer) clearTimeout(rotToastTimer);
+      rotToastTimer = setTimeout(() => rotToast.classList.remove("show"), 3200);
+    }
+
+    function syncRotateTip() {
+      const isPortraitNarrow = window.innerHeight > window.innerWidth && window.innerWidth < 960;
+      const shouldShow = LANDSCAPE_PREFERRED_LABS.has(FILE) && !isFullscreen && !rotTipDismissed && isPortraitNarrow;
+      rotTip.classList.toggle("show", shouldShow);
+    }
+    rotTipBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setFullscreen(true, { autoRotate: true });
+    });
+    rotTipClose.addEventListener("click", (e) => {
+      e.stopPropagation();
+      rotTipDismissed = true;
+      syncRotateTip();
+    });
+    window.addEventListener("resize", syncRotateTip);
+    window.addEventListener("orientationchange", syncRotateTip);
+
     // --- Build Diablo-Style In-Place Inspect Card + Expandable Detail Reader ---
     const backdrop = document.createElement("div");
     backdrop.className = "wt-ci-backdrop";
@@ -1528,6 +1693,10 @@
       fbSrcEl.placeholder = u.flagSrcPh;
       fbSendBtn.textContent = u.flagSend;
       fbCancelBtn.textContent = u.flagCancel;
+      rotTipTxt.textContent = u.rotateHint;
+      rotTipBtn.textContent = u.rotateFsBtn;
+      rotTipClose.setAttribute("aria-label", u.close);
+      syncRotateTip();
     }
     syncLabels();
     window.addEventListener("watertech:langchange", syncLabels);
@@ -1634,9 +1803,74 @@
       applyTransform(true);
     }
 
-    function setFullscreen(on) {
+    let nativeFsAttempted = false;
+
+    function triggerLandscapeOrientation() {
+      const fsEl = document.documentElement;
+      const reqFs = fsEl.requestFullscreen || fsEl.webkitRequestFullscreen;
+      const tryLock = () => {
+        try {
+          if (window.screen && window.screen.orientation && typeof window.screen.orientation.lock === "function") {
+            return Promise.resolve(window.screen.orientation.lock("landscape")).catch(() => false);
+          }
+        } catch (_) {}
+        return Promise.resolve(false);
+      };
+      if (typeof reqFs === "function" && !document.fullscreenElement) {
+        nativeFsAttempted = true;
+        try {
+          const p = reqFs.call(fsEl);
+          if (p && typeof p.then === "function") {
+            p.then(() => tryLock()).catch(() => {});
+          } else {
+            tryLock();
+          }
+        } catch (_) {
+          tryLock();
+        }
+      } else {
+        tryLock();
+      }
+      // If device/browser blocks orientation.lock (e.g. iOS Safari) and stays portrait, show subtle tip
+      setTimeout(() => {
+        if (isFullscreen && window.innerHeight > window.innerWidth && window.innerWidth < 960) {
+          showRotateToast();
+        }
+      }, 480);
+    }
+
+    function releaseLandscapeOrientation() {
+      try {
+        if (window.screen && window.screen.orientation && typeof window.screen.orientation.unlock === "function") {
+          window.screen.orientation.unlock();
+        }
+      } catch (_) {}
+      if (nativeFsAttempted && document.fullscreenElement && typeof document.exitFullscreen === "function") {
+        nativeFsAttempted = false;
+        try {
+          document.exitFullscreen().catch(() => {});
+        } catch (_) {}
+      } else {
+        nativeFsAttempted = false;
+      }
+    }
+
+    document.addEventListener("fullscreenchange", () => {
+      if (!document.fullscreenElement && isFullscreen && nativeFsAttempted) {
+        nativeFsAttempted = false;
+        setFullscreen(false);
+      }
+    });
+
+    function setFullscreen(on, opts) {
       const next = !!on;
       if (next === isFullscreen) return;
+      const isPortraitTouch =
+        window.innerHeight > window.innerWidth &&
+        window.innerWidth < 960 &&
+        (window.matchMedia("(pointer: coarse)").matches || "ontouchstart" in window || navigator.maxTouchPoints > 0);
+      const wantLandscape = next && Boolean((opts && opts.autoRotate) || (isPortraitTouch && LANDSCAPE_PREFERRED_LABS.has(FILE)));
+
       isFullscreen = next;
       closeCard();
       host.classList.toggle("wt-ci-fs", isFullscreen);
@@ -1645,14 +1879,19 @@
       document.documentElement.classList.toggle("wt-ci-fs-lock", isFullscreen);
       if (isFullscreen) {
         document.body.appendChild(bar);
-      } else if (barOrigParent) {
-        barOrigParent.insertBefore(bar, host);
+        if (wantLandscape) triggerLandscapeOrientation();
+      } else {
+        if (barOrigParent) {
+          barOrigParent.insertBefore(bar, rotTip.parentElement === barOrigParent ? rotTip : host);
+        }
+        releaseLandscapeOrientation();
       }
       resetZoom();
       syncLabels();
+      syncRotateTip();
       if (window.parent && window.parent !== window) {
         try {
-          window.parent.postMessage({ type: "wt:canvas-fs", active: isFullscreen }, "*");
+          window.parent.postMessage({ type: "wt:canvas-fs", active: isFullscreen, wantLandscape }, "*");
         } catch (_) {}
       }
       requestAnimationFrame(() => {

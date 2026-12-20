@@ -1455,7 +1455,7 @@
 
   <!-- Seamless Embedded Lab Stage (keeps Focus Audio & AI Chat alive!) -->
   <div id="lab-stage-overlay" aria-label="Interactive Lab Viewer">
-    <iframe id="lab-iframe" title="WaterTech Interactive Simulation" allow="autoplay"></iframe>
+    <iframe id="lab-iframe" title="WaterTech Interactive Simulation" allow="autoplay; fullscreen" allowfullscreen></iframe>
   </div>
 
   <script>
@@ -1579,7 +1579,7 @@
           "en";
         labIframe.dataset.labFile = fname;
         const extra = existingQuery ? `&${existingQuery}` : "";
-        labIframe.src = `${baseHref}?embed=1&lang=${encodeURIComponent(lang)}${extra}&v=20261218em2`;
+        labIframe.src = `${baseHref}?embed=1&lang=${encodeURIComponent(lang)}${extra}&v=20261220rot1`;
         stageOverlay.classList.remove("lab-fs");
         stageOverlay.classList.add("open");
         document.body.classList.add("lab-open");
