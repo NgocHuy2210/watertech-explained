@@ -1,5 +1,5 @@
 {
-  "version": "1.8",
+  "version": "1.9",
   "channel": "@WaterTechExplained",
   "site_url": "https://watertechexplained.tech/",
   "card_count": 78,
@@ -3733,6 +3733,309 @@
         "tham tra ban ve",
         "nang cap tram"
       ]
+    },
+    {
+      "id": "TB-56",
+      "category": "biology_kinetics",
+      "title": "Wastewater COD Fractionation (RBCOD, SBCOD, USO, UPO) & Why Total COD Misleads Design",
+      "title_vi": "Phân đoạn COD nước thải (RBCOD, SBCOD, USO, UPO) & Vì sao chỉ nhìn COD tổng dễ thiết kế sai",
+      "summary": "Two wastewaters with identical 500 mg/L total COD behave completely differently depending on COD fractions: readily biodegradable soluble COD (RBCOD/S_S) drives fast anoxic denitrification and EBPR VFA uptake; slowly biodegradable particulate COD (SBCOD/X_S) requires hydrolysis; unbiodegradable soluble COD (USO/S_I) passes straight into effluent; unbiodegradable particulate COD (UPO/X_I) accumulates as inert sludge mass increasing MLSS and clarifier load.",
+      "constants": "Typical municipal raw sewage fractions: RBCOD (f_S,bs) 15-25%, SBCOD (f_S,bp) 45-60%, USO (f_S,us) 5-10% (sets minimum achievable effluent COD), UPO (f_S,up) 10-15% (accumulates in sludge proportional to SRT)",
+      "lab_url": "simulations/custom_process_builder.html",
+      "intl_refs": [
+        "Chen, van Loosdrecht, Ekama & Brdjanovic (2020) — Biological Wastewater Treatment: Principles, Modelling and Design (2nd Ed., IWA Publishing) (Ch. 3)",
+        "Lopez-Vazquez et al. (2023) — Biological Wastewater Treatment: Examples and Exercises (IWA Publishing) (Ch. 3)"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải sinh học Việt Nam",
+        "TCVN 7957:2023"
+      ],
+      "tags": [
+        "cod fractionation",
+        "rbcod",
+        "sbcod",
+        "uso",
+        "upo",
+        "inert cod",
+        "biodegradable cod",
+        "phan doan cod",
+        "cod kho phan huy",
+        "cod de phan huy",
+        "characterization"
+      ],
+      "edges": {
+        "downstream": [
+          "PRO-IWA-02",
+          "PRO-IWA-03",
+          "PRO-IWA-14"
+        ],
+        "related_lab": [
+          "LAB-CUSTOM_PROCESS_BUILDER",
+          "PRO-ADV-01"
+        ]
+      }
+    },
+    {
+      "id": "TB-57",
+      "category": "exam_math",
+      "title": "Plant Mass-Balance Closure Audits (COD, Nitrogen & Phosphorus Recovery Checks)",
+      "title_vi": "Kiểm toán khép kín cân bằng vật chất (COD, Nitơ & Phốt pho) để phát hiện dữ liệu đo sai",
+      "summary": "Before calibrating any biological design or dynamic model, verify steady-state mass balance closure across the plant: Influent COD must equal Effluent COD + Oxygen Consumed + Waste Sludge COD (plus methane COD if anaerobic); Influent TKN must balance Effluent N + Waste Sludge N + Denitrified N2 gas. Closure outside 90-110% signals biased flow meters, uncalibrated DO/airflow probes, or missed WAS solids.",
+      "constants": "Acceptable full-scale closure window: 90%-110% (ideally 95%-105%); COD_in = COD_eff + O2_carbonaceous + COD_WAS (+ COD_CH4); P balance has no gas phase -> best diagnostic check for WAS flowmeter errors!",
+      "lab_url": "simulations/exam_math_intuition_lab.html",
+      "intl_refs": [
+        "Chen, van Loosdrecht, Ekama & Brdjanovic (2020) — Biological Wastewater Treatment: Principles, Modelling and Design (2nd Ed., IWA Publishing) (Ch. 3 & Ch. 4)",
+        "Lopez-Vazquez et al. (2023) — Biological Wastewater Treatment: Examples and Exercises (IWA Publishing) (Ch. 3 & Ch. 4)"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải sinh học Việt Nam"
+      ],
+      "tags": [
+        "mass balance",
+        "cod balance",
+        "nitrogen balance",
+        "phosphorus balance",
+        "data reconciliation",
+        "can bang vat chat",
+        "kiem toan so lieu",
+        "was flow error"
+      ],
+      "edges": {
+        "controls": [
+          "PRO-EXP-42",
+          "PRO-IWA-02"
+        ],
+        "related_lab": [
+          "LAB-EXAM_MATH_INTUITION_LAB",
+          "LAB-CUSTOM_PROCESS_BUILDER"
+        ]
+      }
+    },
+    {
+      "id": "TB-58",
+      "category": "biology_kinetics",
+      "title": "Endogenous Respiration (b_H), Active Biomass Fraction & Sludge Age (SRT) Trade-Off",
+      "title_vi": "Hô hấp nội bào (b_H), tỷ lệ sinh khối hoạt tính & đánh đổi tuổi bùn (SRT)",
+      "summary": "Extending Sludge Retention Time (SRT) reduces net excess sludge production through endogenous decay (b_H), but simultaneously lowers the active heterotrophic biomass fraction (f_av) while inert endogenous residue (f_H = 0.20) and influent UPO accumulate in the reactor. Longer SRT therefore requires larger bioreactor volume and higher total oxygen demand per kg COD removed.",
+      "constants": "OHO endogenous decay b_H,20 = 0.24 /d (theta = 1.029); unbiodegradable endogenous residue fraction f_H = 0.20; active fraction f_av drops from ~0.55 at SRT 5d to <0.25 at SRT 25d; COD/VSS f_cv = 1.48",
+      "lab_url": "simulations/aerotank_ecosystem.html",
+      "intl_refs": [
+        "Chen, van Loosdrecht, Ekama & Brdjanovic (2020) — Biological Wastewater Treatment: Principles, Modelling and Design (2nd Ed., IWA Publishing) (Ch. 4)",
+        "Lopez-Vazquez et al. (2023) — Biological Wastewater Treatment: Examples and Exercises (IWA Publishing) (Ch. 4)"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải sinh học Việt Nam"
+      ],
+      "tags": [
+        "endogenous respiration",
+        "bh",
+        "active biomass",
+        "srt",
+        "sludge age",
+        "inert residue",
+        "ho hap noi bao",
+        "tuoi bun",
+        "sinh khoi hoat tinh"
+      ],
+      "edges": {
+        "downstream": [
+          "PRO-IWA-03",
+          "PRO-ADV-23"
+        ],
+        "related_lab": [
+          "LAB-AEROTANK_ECOSYSTEM",
+          "PRO-EXP-03"
+        ]
+      }
+    },
+    {
+      "id": "TB-59",
+      "category": "nutrient_chemistry",
+      "title": "Nitrification Oxygen Demand (4.57 g O2/g N) vs. Denitrification Oxygen Credit (2.86 g O2/g N)",
+      "title_vi": "Nhu cầu Oxy Nitrat hóa (4,57 g O2/g N) & Thu hồi Oxy Khử Nitrat (2,86 g O2/g NO3-N)",
+      "summary": "Full autotrophic oxidation of ammonium to nitrate requires 4.57 g O2/g NH4-N (4.33 g O2/g N when accounting for nitrifier synthesis). Routing nitrate to an upstream anoxic zone recovers 2.86 g O2 equivalent per g NO3-N reduced to N2 gas (~62.5% of nitrification oxygen demand) AND recovers 3.57 g CaCO3 alkalinity per g NO3-N denitrified, cutting blower energy and chemical alkalinity costs.",
+      "constants": "Nitrification O2: 4.57 g O2/g N (stoichiometric), 4.33 g O2/g N (with synthesis); Denitrification O2 credit: 2.86 g O2/g NO3-N (~62.5% recovery); Alkalinity: -7.14 g CaCO3/g NH4-N nitrified, +3.57 g CaCO3/g NO3-N denitrified",
+      "lab_url": "simulations/alkalinity_nitrification_lab.html",
+      "intl_refs": [
+        "Chen, van Loosdrecht, Ekama & Brdjanovic (2020) — Biological Wastewater Treatment: Principles, Modelling and Design (2nd Ed., IWA Publishing) (Ch. 5)",
+        "Lopez-Vazquez et al. (2023) — Biological Wastewater Treatment: Examples and Exercises (IWA Publishing) (Ch. 5)"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải sinh học Việt Nam"
+      ],
+      "tags": [
+        "4.57",
+        "2.86",
+        "oxygen credit",
+        "nitrification oxygen",
+        "denitrification credit",
+        "nhu cau oxy nitrat hoa",
+        "thu hoi oxy khu nitrat",
+        "alkalinity 7.14",
+        "3.57"
+      ],
+      "edges": {
+        "upstream": [
+          "TB-04"
+        ],
+        "downstream": [
+          "PRO-IWA-04",
+          "PRO-EXP-13"
+        ],
+        "related_lab": [
+          "LAB-ALKALINITY_NITRIFICATION_LAB",
+          "LAB-OXYGEN_ZONES_TRIAD"
+        ]
+      }
+    },
+    {
+      "id": "TB-60",
+      "category": "nutrient_chemistry",
+      "title": "PAO vs. GAO Competition in EBPR: Temperature (>25-30°C), pH (<7.0) & VFA Ratio Failure",
+      "title_vi": "Cạnh tranh PAO vs. GAO trong khử Phốt pho sinh học (EBPR): Bẫy nhiệt độ cao & pH thấp",
+      "summary": "Enhanced Biological Phosphorus Removal depends on Polyphosphate-Accumulating Organisms (PAOs) storing VFAs anaerobically using poly-P energy. Glycogen-Accumulating Organisms (GAOs) consume the same VFAs without removing phosphorus. Warm wastewater (>25-30°C), low pH (<7.0), acetate-only feed without propionate, or excessive SRT shift competitive advantage to GAOs and collapse biological P removal.",
+      "constants": "PAO favored: T <= 20°C, pH 7.2-7.5, mixed acetate+propionate VFAs, anaerobic HRT 0.5-1.5h, VFA:P >= 7-10 mg COD/mg P; GAO out-competes PAO at T > 25-30°C & pH < 7.0; Aerobic PAO P-content up to 0.38 g P/g VSS",
+      "lab_url": "simulations/oxygen_zones_triad.html",
+      "intl_refs": [
+        "Chen, van Loosdrecht, Ekama & Brdjanovic (2020) — Biological Wastewater Treatment: Principles, Modelling and Design (2nd Ed., IWA Publishing) (Ch. 6)",
+        "Lopez-Vazquez et al. (2023) — Biological Wastewater Treatment: Examples and Exercises (IWA Publishing) (Ch. 6)"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải sinh học Việt Nam"
+      ],
+      "tags": [
+        "ebpr",
+        "pao",
+        "gao",
+        "vfa",
+        "polyphosphate",
+        "phosphorus removal",
+        "temperature",
+        "khu phot pho sinh hoc",
+        "canh tranh pao gao",
+        "ph thap"
+      ],
+      "edges": {
+        "downstream": [
+          "PRO-IWA-06",
+          "PRO-EXP-14"
+        ],
+        "related_lab": [
+          "LAB-OXYGEN_ZONES_TRIAD"
+        ]
+      }
+    },
+    {
+      "id": "TB-61",
+      "category": "biology_kinetics",
+      "title": "Aerobic Granular Sludge (AGS) Selector Principles: Anaerobic Feast, Settling Speed & Footprint",
+      "title_vi": "Nguyên lý chọn lọc Bùn Hạt Hiếu Khí (AGS / Nereda): Nạp kỵ khí đáy & Tốc độ lắng nhanh",
+      "summary": "Aerobic granular sludge forms dense, fast-settling microbial granules (SVI5 ~ SVI30 = 30-50 mL/g) by combining bottom plug-flow anaerobic feeding (selecting slow-growing PAOs/GAOs that store substrate internally), aerobic famine with high shear, and strict short settling times that wash out slow-settling flocculent sludge. Simultaneous nitrification, denitrification, and EBPR occur inside layered aerobic/anoxic granule zones without secondary clarifiers.",
+      "constants": "AGS granule settling velocity: 10-50 m/h (vs 1-2 m/h flocs); SVI5 ~ SVI30 = 30-50 mL/g; MLSS 8-12 g/L; Footprint reduction up to 50-75% & Energy savings 20-50% vs CAS; Granule diameter 0.5-3.0 mm",
+      "lab_url": "simulations/custom_process_builder.html",
+      "intl_refs": [
+        "Chen, van Loosdrecht, Ekama & Brdjanovic (2020) — Biological Wastewater Treatment: Principles, Modelling and Design (2nd Ed., IWA Publishing) (Ch. 11)",
+        "Lopez-Vazquez et al. (2023) — Biological Wastewater Treatment: Examples and Exercises (IWA Publishing) (Ch. 11)"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải sinh học Việt Nam"
+      ],
+      "tags": [
+        "ags",
+        "aerobic granular sludge",
+        "nereda",
+        "svi5",
+        "granules",
+        "bun hat hieu khi",
+        "feast famine",
+        "simultaneous bnr"
+      ],
+      "edges": {
+        "downstream": [
+          "PRO-IWA-11",
+          "PRO-EXP-18"
+        ],
+        "related_lab": [
+          "LAB-CUSTOM_PROCESS_BUILDER"
+        ]
+      }
+    },
+    {
+      "id": "TB-62",
+      "category": "biology_kinetics",
+      "title": "Biofilm Diffusion Limitation & Penetration Depth: Why Biofilm Reactors Need Higher Bulk DO",
+      "title_vi": "Giới hạn khuếch tán màng sinh học (Biofilm): Vì sao MBBR/IFAS cần DO khối cao hơn Aerotank",
+      "summary": "In biofilm reactors (MBBR, IFAS, trickling filters), oxygen and substrate must diffuse across a stagnant liquid boundary layer and into the biofilm matrix. Because oxygen has low water solubility (~8-9 mg/L), nitrification inside biofilms is frequently oxygen-diffusion-limited rather than ammonia-limited. Maintaining higher bulk DO (3-5 mg/L in nitrifying MBBR vs. 1.5-2.0 mg/L in CAS) drives deeper O2 penetration into inner autotrophic layers.",
+      "constants": "Nitrifying MBBR bulk DO: 3.0-5.0 mg/L (vs 1.5-2.0 mg/L CAS); Typical O2 penetration depth: 100-300 um; Mass transfer regime transitions from 1st-order -> half-order (partially penetrated) -> 0-order (fully penetrated)",
+      "lab_url": "simulations/monolithic_plant_v3.html",
+      "intl_refs": [
+        "Chen, van Loosdrecht, Ekama & Brdjanovic (2020) — Biological Wastewater Treatment: Principles, Modelling and Design (2nd Ed., IWA Publishing) (Ch. 17 & Ch. 18)",
+        "Lopez-Vazquez et al. (2023) — Biological Wastewater Treatment: Examples and Exercises (IWA Publishing) (Ch. 17)"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải sinh học Việt Nam"
+      ],
+      "tags": [
+        "biofilm",
+        "diffusion",
+        "penetration depth",
+        "bulk do",
+        "mbbr do",
+        "boundary layer",
+        "mang sinh hoc",
+        "khuech tan oxy",
+        "do mbbr"
+      ],
+      "edges": {
+        "downstream": [
+          "PRO-IWA-18",
+          "PRO-ADV-25"
+        ],
+        "related_lab": [
+          "LAB-MONOLITHIC_PLANT_V3",
+          "LAB-TANK_TETRIS_RETROFIT_LAB"
+        ]
+      }
+    },
+    {
+      "id": "TB-63",
+      "category": "industrial_waste",
+      "title": "Anaerobic Methanogenesis Stoichiometry: 0.35 Nm³ CH4/kg COD Removed & Sulfate Competition",
+      "title_vi": "Cân bằng hóa học kỵ khí sinh Biogas (0,35 Nm³ CH4/kg COD) & Cạnh tranh Sunfat (SO4²⁻)",
+      "summary": "Each 1 kg of COD converted to methane yields exactly 0.35 Nm³ CH4 at STP (0°C, 1 atm; ~0.38 m³ at 25°C) with very low biomass yield (~5-10% of COD vs. ~40-50% aerobic). However, when wastewater contains high sulfate (COD/SO4 < 10), sulfate-reducing bacteria (SRB) out-compete methanogens for H2 and acetate, diverting electron flow to toxic, corrosive H2S gas and slashing biogas energy yield.",
+      "constants": "Theoretical CH4 yield: 0.35 Nm3 CH4/kg COD_CH4 (STP 0C, 1 atm; ~0.39 m3 at 35C); Anaerobic sludge yield: 0.05-0.10 g VSS/g COD; Sulfate inhibition threshold: COD/SO4 < 10 (severe competition below COD/SO4 < 2); 1 g SO4-S consumes 2 g COD",
+      "lab_url": "simulations/uasb_biogas_lab.html",
+      "intl_refs": [
+        "Chen, van Loosdrecht, Ekama & Brdjanovic (2020) — Biological Wastewater Treatment: Principles, Modelling and Design (2nd Ed., IWA Publishing) (Ch. 16)",
+        "Lopez-Vazquez et al. (2023) — Biological Wastewater Treatment: Examples and Exercises (IWA Publishing) (Ch. 16)"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải sinh học Việt Nam"
+      ],
+      "tags": [
+        "0.35",
+        "methane yield",
+        "biogas stoichiometry",
+        "srb",
+        "sulfate competition",
+        "anaerobic",
+        "ky khi",
+        "sinh khi metan",
+        "canh tranh sunfat"
+      ],
+      "edges": {
+        "downstream": [
+          "PRO-IWA-17",
+          "PRO-IWA-07"
+        ],
+        "failures": [
+          "TB-14",
+          "PRO-EXP-24"
+        ],
+        "related_lab": [
+          "LAB-UASB_BIOGAS_LAB"
+        ]
+      }
     }
   ]
 }
