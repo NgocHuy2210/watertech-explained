@@ -861,13 +861,19 @@
     </section>
   </main>
 
-  <script src="assets/study_pack_data.js?v=1"></script>
+  <script src="assets/study_pack_data.js?v=2"></script>
   <script src="assets/vip_hub.js?v=22" defer></script>
   <script src="assets/watertech_chat.js?v=20" defer></script>
   <script>
     (function () {
-      const DATA = window.WT_STUDY_PACK_DATA;
-      if (!DATA) return;
+      const RAW_PUBLIC_DATA = window.WT_STUDY_PACK_DATA;
+      if (!RAW_PUBLIC_DATA) return;
+      const PUBLIC_SNAPSHOT = JSON.parse(JSON.stringify(RAW_PUBLIC_DATA));
+      const DATA = JSON.parse(JSON.stringify(RAW_PUBLIC_DATA));
+      const API_BASE = (window.WATERTECH_CHAT_ENDPOINT || "https://api.watertechexplained.tech").replace(/\/+$/, "");
+      let proHydratedForKey = "";
+      let proLoadInflight = null;
+      let proLoadError = "";
 
       const urlLang = (new URLSearchParams(location.search).get("lang") || "").toLowerCase();
       const savedLang = (localStorage.getItem("wt_lang") || "vi").toLowerCase();
@@ -988,6 +994,100 @@
         );
       }
 
+      function getActiveProKey() {
+        if (window.WaterTechVIP && typeof window.WaterTechVIP.getProKey === "function") {
+          return String(window.WaterTechVIP.getProKey() || "").trim();
+        }
+        return String(localStorage.getItem("wt_pro_key") || "").trim();
+      }
+
+      function getDeviceId() {
+        return String(localStorage.getItem("wt_device_id") || "").trim();
+      }
+
+      function needsProHydration() {
+        const hasStubMod = DATA.handbook.some((m) => !m.free && (m.proStub || !(m.en && m.en.formula)));
+        const hasStubProb = DATA.problems.some((p) => !p.free && (p.proStub || !(p.en && Array.isArray(p.en.steps) && p.en.steps.length)));
+        const expectedQuiz = (DATA.meta && DATA.meta.totalQuiz) || 25;
+        return hasStubMod || hasStubProb || DATA.quiz.length < expectedQuiz;
+      }
+
+      function resetToPublicSnapshot() {
+        if (!proHydratedForKey) return;
+        const fresh = JSON.parse(JSON.stringify(PUBLIC_SNAPSHOT));
+        DATA.handbook = fresh.handbook;
+        DATA.problems = fresh.problems;
+        DATA.quiz = fresh.quiz;
+        proHydratedForKey = "";
+        proLoadError = "";
+      }
+
+      function mergeProPayload(payload) {
+        if (!payload || typeof payload !== "object") return;
+        if (Array.isArray(payload.handbook) && payload.handbook.length) {
+          const byId = new Map(payload.handbook.map((m) => [m.id, m]));
+          DATA.handbook = PUBLIC_SNAPSHOT.handbook.map((m) => (m.free ? m : (byId.get(m.id) || m)));
+        }
+        if (Array.isArray(payload.problems) && payload.problems.length) {
+          const byId = new Map(payload.problems.map((p) => [p.id, p]));
+          DATA.problems = PUBLIC_SNAPSHOT.problems.map((p) => (p.free ? p : (byId.get(p.id) || p)));
+        }
+        if (Array.isArray(payload.quiz) && payload.quiz.length) {
+          const freeQuiz = PUBLIC_SNAPSHOT.quiz.slice(0, (PUBLIC_SNAPSHOT.meta && PUBLIC_SNAPSHOT.meta.freeQuiz) || 5);
+          const seen = new Set(freeQuiz.map((q) => q.id));
+          DATA.quiz = freeQuiz.concat(payload.quiz.filter((q) => q && !seen.has(q.id)));
+        }
+      }
+
+      async function ensureProStudyPackLoaded(force = false) {
+        if (!isVip()) {
+          resetToPublicSnapshot();
+          return false;
+        }
+        const proKey = getActiveProKey();
+        if (!proKey) return false;
+        if (!force && !needsProHydration()) return true;
+        if (!force && proHydratedForKey === proKey && !needsProHydration()) return true;
+        if (proLoadInflight) return proLoadInflight;
+
+        proLoadError = "";
+        proLoadInflight = (async () => {
+          try {
+            const deviceId = getDeviceId();
+            const res = await fetch(`${API_BASE}/study-pack-pro`, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "X-Pro-Key": proKey,
+                ...(deviceId ? { "X-Device-Id": deviceId } : {}),
+              },
+              body: JSON.stringify({ pro_key: proKey, device_id: deviceId }),
+            });
+            if (!res.ok) {
+              proLoadError = `HTTP ${res.status}`;
+              return false;
+            }
+            const json = await res.json();
+            if (!json || !json.ok) {
+              proLoadError = (json && json.error) || "Failed to load VIP pack";
+              return false;
+            }
+            mergeProPayload(json);
+            proHydratedForKey = proKey;
+            return true;
+          } catch (err) {
+            proLoadError = (err && err.message) || "Network error";
+            return false;
+          } finally {
+            proLoadInflight = null;
+          }
+        })();
+
+        const ok = await proLoadInflight;
+        renderAll();
+        return ok;
+      }
+
       function openVip(tab) {
         if (window.WaterTechVIP && typeof window.WaterTechVIP.openModal === "function") {
           window.WaterTechVIP.openModal(tab || "vip");
@@ -1074,9 +1174,10 @@
         DATA.handbook
           .filter((m) => modFilter === "all" || m.cat === modFilter)
           .forEach((m) => {
-            const loc = m[lang];
+            const loc = m[lang] || {};
             const unlocked = vip || m.free;
-            const labHref = m.lab.replace(/^\.\.\//, "");
+            const hasFullBody = Boolean(loc.formula);
+            const labHref = (m.lab || "").replace(/^\.\.\//, "");
             const card = document.createElement("article");
             card.className = "mod-card";
             card.setAttribute("data-locked", unlocked ? "0" : "1");
@@ -1084,15 +1185,29 @@
               ? `<span class="badge badge-free">${s.freeTag}</span>`
               : `<span class="badge badge-vip">${vip ? "★ VIP" : "🔒 VIP"}</span>`;
 
-            const bodyHtml = `
-              <div class="formula-box">${esc(loc.formula)}</div>
-              <div class="range-line">${esc(loc.ranges)}</div>
-              <div class="trap-box">${s.trapPrefix}${esc(loc.trap)}</div>
-              <div class="mod-foot no-print">
-                <span style="color:var(--muted);">${esc(s.cats[m.cat] || m.cat)}</span>
-                <a href="${esc(labHref)}" target="_blank" rel="noopener">${esc(loc.labLabel)}</a>
-              </div>
+            const maskedPreviewHtml = `
+              <div class="formula-box">████████████████████████████\n██████████████████████</div>
+              <div class="range-line">██████████ · ██████████████ · ██████████</div>
+              <div class="trap-box">${s.trapPrefix}██████████████████████████████████████</div>
             `;
+            const bodyHtml = hasFullBody
+              ? `
+                <div class="formula-box">${esc(loc.formula)}</div>
+                <div class="range-line">${esc(loc.ranges)}</div>
+                <div class="trap-box">${s.trapPrefix}${esc(loc.trap)}</div>
+                <div class="mod-foot no-print">
+                  <span style="color:var(--muted);">${esc(s.cats[m.cat] || m.cat)}</span>
+                  <a href="${esc(labHref)}" target="_blank" rel="noopener">${esc(loc.labLabel || "")}</a>
+                </div>
+              `
+              : `
+                <div class="formula-box" style="color:var(--muted);">${
+                  proLoadError
+                    ? (lang === "vi" ? "⚠️ Không tải được nội dung VIP từ máy chủ. Bấm để thử lại." : "⚠️ Could not load VIP module from server. Tap to retry.")
+                    : (lang === "vi" ? "⏳ Đang tải công thức VIP từ máy chủ..." : "⏳ Loading server-protected VIP formula...")
+                }</div>
+                ${proLoadError ? `<button type="button" class="btn btn-gold" data-retry-pro="1">${lang === "vi" ? "↻ Thử tải lại VIP" : "↻ Retry VIP Sync"}</button>` : ""}
+              `;
             card.innerHTML = `
               <div class="mod-head">
                 <h2 class="mod-title">${esc(loc.title)}</h2>
@@ -1100,7 +1215,7 @@
               </div>
               ${unlocked ? bodyHtml : `
                 <div class="locked-body">
-                  <div class="locked-blur">${bodyHtml}</div>
+                  <div class="locked-blur">${maskedPreviewHtml}</div>
                   <div class="lock-overlay">
                     <p>🔒 ${esc(s.lockTitle)}</p>
                     <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;">
@@ -1113,6 +1228,9 @@
             `;
             card.querySelectorAll("[data-open-vip]").forEach((btn) => {
               btn.addEventListener("click", () => openVip(btn.getAttribute("data-open-vip")));
+            });
+            card.querySelectorAll("[data-retry-pro]").forEach((btn) => {
+              btn.addEventListener("click", () => ensureProStudyPackLoaded(true));
             });
             grid.appendChild(card);
           });
@@ -1154,8 +1272,9 @@
         DATA.problems
           .filter((p) => probFilter === "all" || p.cat === probFilter)
           .forEach((p, idx) => {
-            const loc = p[lang];
+            const loc = p[lang] || {};
             const unlocked = vip || p.free;
+            const hasFullSolution = Array.isArray(loc.steps) && loc.steps.length > 0;
             const det = document.createElement("details");
             det.className = "prob-item";
             det.setAttribute("data-locked", unlocked ? "0" : "1");
@@ -1165,16 +1284,31 @@
               ? `<span class="badge badge-free">${s.freeTag}</span>`
               : `<span class="badge badge-vip">${vip ? "★ VIP" : "🔒 VIP"}</span>`;
 
-            const stepsHtml = loc.steps.map((st) => `<li>${esc(st)}</li>`).join("");
-            const innerContent = `
-              <p><strong>${lang === "vi" ? "Đề bài:" : "Problem:"}</strong> ${esc(loc.q)}</p>
-              <div class="trap-box"><strong>${lang === "vi" ? "⚠️ Bẫy hay mắc:" : "⚠️ Classic Trap:"}</strong> ${esc(loc.trap)}</div>
-              <div>
-                <strong>${esc(s.stepTitle)}</strong>
-                <ol class="prob-steps">${stepsHtml}</ol>
-              </div>
-              <div class="prob-ans">${esc(s.ansLbl)} ${esc(loc.ans)}</div>
+            const maskedProbHtml = `
+              <div class="trap-box"><strong>${lang === "vi" ? "⚠️ Bẫy hay mắc:" : "⚠️ Classic Trap:"}</strong> ██████████████████████████</div>
+              <ol class="prob-steps"><li>████████████████████████</li><li>██████████████████████</li><li>████████████████████</li></ol>
+              <div class="prob-ans">${esc(s.ansLbl)} ██████████</div>
             `;
+            const stepsHtml = hasFullSolution ? loc.steps.map((st) => `<li>${esc(st)}</li>`).join("") : "";
+            const innerContent = hasFullSolution
+              ? `
+                <p><strong>${lang === "vi" ? "Đề bài:" : "Problem:"}</strong> ${esc(loc.q)}</p>
+                <div class="trap-box"><strong>${lang === "vi" ? "⚠️ Bẫy hay mắc:" : "⚠️ Classic Trap:"}</strong> ${esc(loc.trap)}</div>
+                <div>
+                  <strong>${esc(s.stepTitle)}</strong>
+                  <ol class="prob-steps">${stepsHtml}</ol>
+                </div>
+                <div class="prob-ans">${esc(s.ansLbl)} ${esc(loc.ans)}</div>
+              `
+              : `
+                <p><strong>${lang === "vi" ? "Đề bài:" : "Problem:"}</strong> ${esc(loc.q)}</p>
+                <div class="formula-box" style="color:var(--muted);">${
+                  proLoadError
+                    ? (lang === "vi" ? "⚠️ Không tải được lời giải VIP từ máy chủ." : "⚠️ Could not load VIP solution from server.")
+                    : (lang === "vi" ? "⏳ Đang tải lời giải VIP từ máy chủ..." : "⏳ Loading server-protected VIP solution...")
+                }</div>
+                ${proLoadError ? `<button type="button" class="btn btn-gold" data-retry-pro="1">${lang === "vi" ? "↻ Thử tải lại VIP" : "↻ Retry VIP Sync"}</button>` : ""}
+              `;
 
             det.innerHTML = `
               <summary>
@@ -1185,7 +1319,7 @@
                 ${unlocked ? innerContent : `
                   <p><strong>${lang === "vi" ? "Đề bài:" : "Problem:"}</strong> ${esc(loc.q)}</p>
                   <div class="locked-body">
-                    <div class="locked-blur">${innerContent}</div>
+                    <div class="locked-blur">${maskedProbHtml}</div>
                     <div class="lock-overlay">
                       <p>🔒 ${esc(s.lockTitle)}</p>
                       <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;">
@@ -1199,6 +1333,9 @@
             `;
             det.querySelectorAll("[data-open-vip]").forEach((btn) => {
               btn.addEventListener("click", () => openVip(btn.getAttribute("data-open-vip")));
+            });
+            det.querySelectorAll("[data-retry-pro]").forEach((btn) => {
+              btn.addEventListener("click", () => ensureProStudyPackLoaded(true));
             });
             list.appendChild(det);
           });
@@ -1221,8 +1358,20 @@
         return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
       }
 
-      function startQuiz(mode, customPool = null) {
+      async function startQuiz(mode, customPool = null) {
         stopQuizTimer();
+        if (!customPool && mode === "full") {
+          const expected = (DATA.meta && DATA.meta.totalQuiz) || 25;
+          if (DATA.quiz.length < expected) {
+            const ok = await ensureProStudyPackLoaded(true);
+            if (!ok || DATA.quiz.length < expected) {
+              alert(lang === "vi"
+                ? "Không tải được đề thi 25 câu VIP từ máy chủ. Vui lòng kiểm tra mạng hoặc mã VIP."
+                : "Could not load the 25-question VIP exam from server. Please check your connection or VIP key.");
+              return;
+            }
+          }
+        }
         const pool = customPool
           ? customPool.slice()
           : (mode === "quick" ? DATA.quiz.slice(0, 5) : DATA.quiz.slice());
@@ -1687,20 +1836,32 @@
         window.print();
       });
 
-      window.addEventListener("watertech:vipchange", renderAll);
+      function syncVipAndRender() {
+        if (!isVip()) {
+          resetToPublicSnapshot();
+          renderAll();
+          return;
+        }
+        renderAll();
+        if (needsProHydration()) {
+          ensureProStudyPackLoaded(false);
+        }
+      }
+
+      window.addEventListener("watertech:vipchange", syncVipAndRender);
       window.addEventListener("storage", (e) => {
         if (e.key === "wt_pro_key") {
           if (window.WaterTechVIP && typeof window.WaterTechVIP.verifyActiveKey === "function") {
-            window.WaterTechVIP.verifyActiveKey(true).then(renderAll);
+            window.WaterTechVIP.verifyActiveKey(true).then(syncVipAndRender);
           } else {
-            renderAll();
+            syncVipAndRender();
           }
         }
       });
 
-      renderAll();
+      syncVipAndRender();
       if (window.WaterTechVIP && typeof window.WaterTechVIP.verifyActiveKey === "function") {
-        window.WaterTechVIP.verifyActiveKey(false).then(renderAll);
+        window.WaterTechVIP.verifyActiveKey(false).then(syncVipAndRender);
       }
     })();
   </script>
