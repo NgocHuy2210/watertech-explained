@@ -1062,7 +1062,7 @@
       ctx.fillStyle = `rgba(224, 242, 254, ${((1 - v.yProg) * 0.34).toFixed(2)})`; ctx.fill();
     }
     ctx.fillStyle = "#bae6fd"; ctx.font = "800 10.5px Inter, system-ui, sans-serif";
-    ctx.fillText("PURE H₂O VAPOR ↑", ctX + ctW / 2, ctY - 10);
+    ctx.fillText("PURE H₂O VAPOR ↑", ctX + ctW / 2, ctY - 10, ctW - 4);
 
     rr(ctX + ctW * 0.2, ctY - 2, ctW * 0.6, 14, 4); ctx.fillStyle = "#334155"; ctx.fill();
     const fanSpan = Math.abs(Math.cos(state.time * 10)) * (ctW * 0.26);
@@ -1087,7 +1087,7 @@
     ctx.fillStyle = ch.scaling ? "rgba(239, 68, 68, 0.38)" : "rgba(14, 165, 233, 0.40)";
     ctx.fillRect(ctX + 3, sumpY, ctW - 6, 33);
     ctx.fillStyle = "#f8fafc"; ctx.font = "800 10.5px Inter, system-ui, sans-serif";
-    ctx.fillText(`Blowdown: ${ch.blowdownM3d} m³/d`, ctX + ctW / 2, sumpY + 20);
+    ctx.fillText(`Blowdown: ${ch.blowdownM3d} m³/d`, ctX + ctW / 2, sumpY + 20, ctW - 10);
 
     // Chiller Condenser Tubes
     const hxX = ctX + ctW + 14, hxW = col3X + col3W - hxX - 14;
