@@ -404,6 +404,11 @@
       white-space: nowrap;
       box-shadow: 0 2px 8px rgba(2, 132, 199, 0.28);
     }
+    .wt-3ds-export-btn.dxf {
+      border-color: #8b5cf6;
+      background: linear-gradient(135deg, #6d28d9, #2563eb);
+      box-shadow: 0 2px 8px rgba(109, 40, 217, 0.28);
+    }
     .wt-3ds-export-btn.est {
       border-color: #f59e0b;
       background: linear-gradient(135deg, #d97706, #ea580c);
@@ -489,7 +494,7 @@
       roofHouseLbl: "Nhà điều hành / Thổi khí",
       pdfSaved: "✅ Đã xuất PDF: ", pdfErr: "⚠️ Lỗi xuất PDF: ", csvSaved: "✅ Đã lưu file: ",
       layerLbl: "Layer:", laySite: "🗺️ Đất", layCivil: "🧱 Xây dựng", layProc: "💧 Công nghệ", layMe: "⚙️ Cơ điện", layElec: "⚡ Điện/ICA",
-      btnDossier: "📑 Lô bản vẽ PDF", btnMasterEst: "💰 Dự toán (PDF/CSV)",
+      btnDossier: "📑 Lô bản vẽ PDF", btnDxf: "📐 Xuất .DXF", btnMasterEst: "💰 Dự toán (PDF/CSV)",
       ocLbl: "OC-101 · Khử mùi", chLbl: "CH-201 · Châm Clorin", sdLbl: "SD-301 · Ép bùn", mccLbl: "MCC-401 · Tủ điện PLC",
       tanks: {
         screen: "Song chắn rác & tách cát", neut: "Trung hòa pH", eq: "Bể điều hòa",
@@ -524,7 +529,7 @@
       roofHouseLbl: "Blower / Control House",
       pdfSaved: "✅ Saved PDF: ", pdfErr: "⚠️ PDF export error: ", csvSaved: "✅ Saved file: ",
       layerLbl: "Layers:", laySite: "🗺️ Site", layCivil: "🧱 Civil", layProc: "💧 Process", layMe: "⚙️ M&E", layElec: "⚡ Elec/ICA",
-      btnDossier: "📑 Drawing Set PDF", btnMasterEst: "💰 Master Estimate",
+      btnDossier: "📑 Drawing Set PDF", btnDxf: "📐 AutoCAD .DXF", btnMasterEst: "💰 Master Estimate",
       ocLbl: "OC-101 · Odor Control", chLbl: "CH-201 · Cl₂ Dosing", sdLbl: "SD-301 · Dewatering", mccLbl: "MCC-401 · PLC Panel",
       tanks: {
         screen: "Fine Screen & Grit", neut: "pH Neutralization", eq: "Equalization Tank",
@@ -559,7 +564,7 @@
       roofHouseLbl: "Sala Sopladores / Control",
       pdfSaved: "✅ PDF guardado: ", pdfErr: "⚠️ Error PDF: ", csvSaved: "✅ Archivo guardado: ",
       layerLbl: "Capas:", laySite: "🗺️ Lote", layCivil: "🧱 Civil", layProc: "💧 Proceso", layMe: "⚙️ M&E", layElec: "⚡ Eléc/ICA",
-      btnDossier: "📑 Planos PDF", btnMasterEst: "💰 Presupuesto",
+      btnDossier: "📑 Planos PDF", btnDxf: "📐 AutoCAD .DXF", btnMasterEst: "💰 Presupuesto",
       ocLbl: "OC-101 · Desodoriz.", chLbl: "CH-201 · Cloro", sdLbl: "SD-301 · Deshidr.", mccLbl: "MCC-401 · Tablero PLC",
       tanks: {
         screen: "Tamiz y desarenador", neut: "Neutralización pH", eq: "Ecualización",
@@ -594,7 +599,7 @@
       roofHouseLbl: "管理棟 / ブロワー室",
       pdfSaved: "✅ PDF保存完了: ", pdfErr: "⚠️ PDF出力エラー: ", csvSaved: "✅ 保存完了: ",
       layerLbl: "レイヤー:", laySite: "🗺️ 敷地", layCivil: "🧱 土木", layProc: "💧 処理", layMe: "⚙️ 機械", layElec: "⚡ 電気",
-      btnDossier: "📑 図面一式PDF", btnMasterEst: "💰 総括見積",
+      btnDossier: "📑 図面一式PDF", btnDxf: "📐 AutoCAD .DXF", btnMasterEst: "💰 総括見積",
       ocLbl: "OC-101 · 脱臭装置", chLbl: "CH-201 · 塩素注入", sdLbl: "SD-301 · 脱水機", mccLbl: "MCC-401 · 制御盤",
       tanks: {
         screen: "細目スクリーン・沈砂", neut: "pH中和槽", eq: "流量調整槽",
@@ -629,7 +634,7 @@
       roofHouseLbl: "风机房 / 控制室",
       pdfSaved: "✅ PDF 已保存: ", pdfErr: "⚠️ PDF 导出失败: ", csvSaved: "✅ 文件已保存: ",
       layerLbl: "图层:", laySite: "🗺️ 红线", layCivil: "🧱 土建", layProc: "💧 工艺", layMe: "⚙️ 机电", layElec: "⚡ 电气",
-      btnDossier: "📑 成套图纸PDF", btnMasterEst: "💰 总概算(PDF/CSV)",
+      btnDossier: "📑 成套图纸PDF", btnDxf: "📐 导出 .DXF", btnMasterEst: "💰 总概算(PDF/CSV)",
       ocLbl: "OC-101 · 除臭系统", chLbl: "CH-201 · 加氯间", sdLbl: "SD-301 · 脱水机", mccLbl: "MCC-401 · 自控柜",
       tanks: {
         screen: "细格栅与沉砂池", neut: "pH 中和池", eq: "调节池",
@@ -1204,6 +1209,7 @@
           '<button type="button" class="wt-3ds-layer-btn ' + (layerVis.me ? "on" : "") + '" data-layer="me" style="--layer-col:#f97316;">' + s.layMe + '</button>' +
           '<button type="button" class="wt-3ds-layer-btn ' + (layerVis.elec ? "on" : "") + '" data-layer="elec" style="--layer-col:#eab308;">' + s.layElec + '</button>' +
           '<button type="button" class="wt-3ds-export-btn" id="wt3dsExportDossier">' + s.btnDossier + '</button>' +
+          '<button type="button" class="wt-3ds-export-btn dxf" id="wt3dsExportDxf">' + s.btnDxf + '</button>' +
           '<button type="button" class="wt-3ds-export-btn est" id="wt3dsExportMasterEst">' + s.btnMasterEst + '</button>' +
         '</div>';
 
@@ -1232,6 +1238,17 @@
             window.WaterTechDossier.exportDrawingSetPdf();
           } else {
             showToast(isVi() ? "⏳ Đang khởi tạo bộ xuất bản vẽ..." : "⏳ Initializing drawing exporter...");
+          }
+        });
+      }
+
+      var xBtn = studioBar.querySelector("#wt3dsExportDxf");
+      if (xBtn) {
+        xBtn.addEventListener("click", function () {
+          if (window.WaterTechDossier && typeof window.WaterTechDossier.exportDxfCad === "function") {
+            window.WaterTechDossier.exportDxfCad();
+          } else {
+            showToast(isVi() ? "⏳ Đang khởi tạo bộ xuất CAD .DXF..." : "⏳ Initializing AutoCAD .DXF exporter...");
           }
         });
       }
@@ -2331,6 +2348,9 @@
           var res = await window.WaterTechVault.exportFile(fname, b64);
           if (res && res.ok) {
             showToast(isVi() ? ("✅ Đã lưu ảnh 3D: " + res.location_label) : ("✅ Saved 3D PNG: " + res.location_label));
+            if (window.WaterTechNative && typeof window.WaterTechNative.showExportBar === "function") {
+              window.WaterTechNative.showExportBar(res, "image/png");
+            }
             return;
           }
         } catch (err) {
@@ -3340,6 +3360,9 @@
             if (res && res.ok) {
               var kb = Math.max(1, Math.round((res.bytes || 0) / 1024));
               showToast(T().pdfSaved + res.location_label + " (" + pages.length + "p · " + kb + " KB)");
+              if (window.WaterTechNative && typeof window.WaterTechNative.showExportBar === "function") {
+                window.WaterTechNative.showExportBar(res, "application/pdf");
+              }
             } else {
               showToast(T().pdfErr + "save failed");
             }
@@ -3364,7 +3387,12 @@
       if (href.indexOf("data:") === 0) {
         var b64Direct = href.indexOf(",") !== -1 ? href.split(",")[1] : "";
         window.WaterTechVault.exportFile(dlName, b64Direct).then(function (res) {
-          if (res && res.ok) showToast(T().csvSaved + res.location_label);
+          if (res && res.ok) {
+            showToast(T().csvSaved + res.location_label);
+            if (window.WaterTechNative && typeof window.WaterTechNative.showExportBar === "function") {
+              window.WaterTechNative.showExportBar(res, dlName.endsWith(".json") ? "application/json" : "text/csv");
+            }
+          }
         }).catch(function (err) { showToast(T().pdfErr + String(err)); });
         return true;
       }
@@ -3377,6 +3405,9 @@
         if (res && res.ok) {
           var kb = Math.max(1, Math.round((res.bytes || 0) / 1024));
           showToast(T().csvSaved + res.location_label + " (" + kb + " KB)");
+          if (window.WaterTechNative && typeof window.WaterTechNative.showExportBar === "function") {
+            window.WaterTechNative.showExportBar(res, dlName.endsWith(".json") ? "application/json" : "text/csv");
+          }
         }
       }).catch(function (err) {
         showToast(T().pdfErr + String(err));
