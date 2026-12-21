@@ -47,7 +47,7 @@
       newPlanTab: "✨ Tạo lộ trình mới",
       myDecksTab: (n) => `📚 Bộ Card của tôi (${n})`,
       builderTitle: "AI Lập Lộ Trình Tự Học & Bộ Card Theo Nhu Cầu Riêng",
-      builderSub: "Nhập đúng chủ đề bạn cần học → AI rà 245+ thẻ kiến thức chuẩn & 23 Lab để trình bản kế hoạch → Bạn duyệt & chỉnh sửa → Tạo bộ Card lặp lại ngắt quãng (SRS) để tự học & tự kiểm tra mỗi ngày.",
+      builderSub: "Nhập đúng chủ đề bạn muốn học → AI đề xuất kế hoạch theo từng chặng → Bạn duyệt & chỉnh sửa → Tạo bộ Card lặp lại ngắt quãng (SRS) để tự học và tự kiểm tra mỗi ngày.",
       topicLabel: "Bạn muốn tự học chủ đề nào?",
       topicPlaceholder: "Ví dụ: Xử lý nước thải sinh hoạt bằng phương pháp sinh học, A2/O, tính F/M và xử lý bùn nổi...",
       goalLabel: "Định hướng học",
@@ -55,7 +55,7 @@
       daysLabel: "Số chặng (ngày)",
       paceLabel: "Nhịp tự học / ngày",
       genPlanBtn: "✨ Lập kế hoạch học tập →",
-      genPlanBusy: "⏳ Đang rà soát 245+ thẻ KB & dựng kế hoạch...",
+      genPlanBusy: "⏳ Đang dựng kế hoạch học tập theo chủ đề của bạn...",
       planHeader: "📋 Kế hoạch học tập đề xuất — Xem & chỉnh trước khi tạo Card",
       planHint: "Bạn có thể sửa tiêu đề/trọng tâm, bỏ chặng đã biết hoặc thêm chặng riêng. Khi thấy ổn hãy bấm chốt để sinh bộ Card kiểm tra.",
       addDayBtn: "➕ Thêm chặng tự chọn",
@@ -64,8 +64,10 @@
       backEditBtn: "← Đổi đề bài",
       skipDay: "Bỏ qua",
       keepDay: "Đã bỏ (Bấm khôi phục)",
-      labTag: "🔬 Lab đính kèm:",
-      openLab: "🔬 Mở Lab minh họa →",
+      labTag: "🔬 Lab minh họa:",
+      openLab: "🔬 Mở Lab minh họa",
+      backToStudyBtn: "← Quay lại lộ trình / Card đang học",
+      openFullTabBtn: "↗ Mở toàn trang",
       filterDue: (n) => `⏰ Đến hạn (${n})`,
       filterAll: (n) => `📚 Tất cả (${n})`,
       masteryQuizBtn: "🎯 Kiểm tra chốt chặng",
@@ -78,7 +80,7 @@
       typeLabels: { concept: "📘 Thẻ Bản chất", trap: "⚠️ Thẻ Bẫy & Tính nhanh", case: "🔧 Tình huống hiện trường" },
       revealBtn: "👁️ Tự nhẩm xong — Lật xem đáp án",
       formulaLbl: "Công thức / Thông số chuẩn",
-      sourceLbl: "Nguồn đối chiếu:",
+      sourceLbl: "Tài liệu đối chiếu:",
       noteLbl: "✏️ Ghi chú thực chiến của riêng bạn:",
       notePlaceholder: "Ghi nhanh kinh nghiệm công trình của bạn cho thẻ này...",
       saveNoteBtn: "Lưu ghi chú",
@@ -89,7 +91,7 @@
       rateGood: (d) => `🟢 Nhớ chắc · ${d} ngày`,
       correctMsg: "✅ Chính xác! Bạn đã nắm chắc điểm cốt lõi này.",
       wrongMsg: "❌ Chưa đúng — xem kỹ lời giải & điểm bẫy bên dưới nhé!",
-      freeCapNote: "Bản Miễn phí tạo tối đa 6 thẻ/bộ & lưu 1 bộ trên máy. Mở khóa VIP để tạo không giới hạn bộ Card Deep RAG (245+ thẻ) & đồng bộ 3 thiết bị!",
+      freeCapNote: "Bản Miễn phí tạo tối đa 6 thẻ/bộ & lưu 1 bộ trên máy. Mở khóa VIP để tạo không giới hạn lộ trình, mở khóa kiến thức chuyên sâu & đồng bộ 3 thiết bị!",
       unlockVipBtn: "⚡ Mở khóa VIP →",
       manualTitle: "➕ Tự tạo thẻ ghi nhớ / kinh nghiệm công trình",
       manualFront: "Mặt trước (Câu hỏi / Tình huống cần tự nhớ)",
@@ -125,7 +127,7 @@
       newPlanTab: "✨ New Study Plan",
       myDecksTab: (n) => `📚 My Card Decks (${n})`,
       builderTitle: "AI Custom Study Roadmap & Active-Recall Card Deck",
-      builderSub: "Tell us what you want to master → AI drafts a day-by-day syllabus grounded in 245+ verified KB cards & 23 interactive labs → Review & tweak → Generate Spaced-Repetition flashcards for daily self-study.",
+      builderSub: "Tell us what you want to master → AI drafts a step-by-step study plan → Review & tweak → Generate Spaced-Repetition flashcards for daily self-study.",
       topicLabel: "What wastewater / water topic do you want to master?",
       topicPlaceholder: "e.g., Biological domestic wastewater treatment (A/O, A2/O, MBBR), nitrification & SVI control...",
       goalLabel: "Learning Focus",
@@ -133,7 +135,7 @@
       daysLabel: "Plan Length",
       paceLabel: "Daily Pace",
       genPlanBtn: "✨ Draft Study Roadmap →",
-      genPlanBusy: "⏳ Grounding in 245+ KB cards & drafting syllabus...",
+      genPlanBusy: "⏳ Drafting your personalized study roadmap...",
       planHeader: "📋 Proposed Study Roadmap — Review & Edit Before Generating Cards",
       planHint: "Edit titles/focus, skip days you already know, or add your own step. Approve when ready to generate your active-recall card deck.",
       addDayBtn: "➕ Add Custom Day",
@@ -142,8 +144,10 @@
       backEditBtn: "← Edit Topic",
       skipDay: "Skip",
       keepDay: "Skipped (Restore)",
-      labTag: "🔬 Linked Lab:",
-      openLab: "🔬 Open Interactive Lab →",
+      labTag: "🔬 Related Lab:",
+      openLab: "🔬 Open Interactive Lab",
+      backToStudyBtn: "← Back to Study Roadmap / Card",
+      openFullTabBtn: "↗ Open Full Page",
       filterDue: (n) => `⏰ Due Today (${n})`,
       filterAll: (n) => `📚 All Cards (${n})`,
       masteryQuizBtn: "🎯 Mastery Check Quiz",
@@ -167,7 +171,7 @@
       rateGood: (d) => `🟢 Solid · ${d} Days`,
       correctMsg: "✅ Spot on! You nailed this engineering point.",
       wrongMsg: "❌ Not quite — review the verified explanation & trap below.",
-      freeCapNote: "Free tier builds up to 6 cards/deck (1 local deck). Unlock VIP for unlimited Deep RAG decks (245+ cards) & 3-device cloud sync!",
+      freeCapNote: "Free tier builds up to 6 cards/deck (1 local deck). Unlock VIP for unlimited custom roadmaps, full engineering depth & 3-device cloud sync!",
       unlockVipBtn: "⚡ Unlock VIP →",
       manualTitle: "➕ Create Your Own Flashcard / Field Note Card",
       manualFront: "Front (Question or field symptom to recall)",
@@ -264,9 +268,25 @@
     }
     .sc-lab-pill {
       display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700;
-      padding: 3px 9px; border-radius: 999px; background: var(--ok-soft, rgba(16,185,129,0.12)); color: var(--ok, #047857);
-      border: 1px solid rgba(16,185,129,0.38); text-decoration: none;
+      padding: 4px 10px; border-radius: 999px; background: var(--ok-soft, rgba(16,185,129,0.12)); color: var(--ok, #047857);
+      border: 1px solid rgba(16,185,129,0.42); text-decoration: none; cursor: pointer; font-family: inherit;
     }
+    .sc-lab-pill:hover { filter: brightness(0.96); border-color: var(--ok, #047857); }
+    #sc-lab-modal {
+      position: fixed; inset: 0; z-index: 9990; display: none; flex-direction: column;
+      background: var(--bg, #050d17);
+    }
+    #sc-lab-modal.open { display: flex; }
+    .sc-lab-modal-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 9px 14px; background: var(--surface, var(--card, #0a1829));
+      border-bottom: 1px solid var(--border); color: var(--ink, var(--fg)); flex-shrink: 0;
+    }
+    .sc-lab-modal-title {
+      font-size: 13.5px; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      flex: 1; text-align: center;
+    }
+    .sc-lab-modal-frame { flex: 1 1 auto; width: 100%; height: 100%; border: 0; background: var(--bg, #050d17); }
     .sc-deck-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
     .sc-deck-item {
       background: var(--surface, var(--card, #0a1829)); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
@@ -324,6 +344,7 @@
     @media (max-width: 600px) {
       .sc-rate-row { grid-template-columns: 1fr; }
       .sc-flashcard { padding: 15px; }
+      .sc-lab-modal-title { display: none; }
     }
   `;
 
@@ -655,6 +676,26 @@
     return { title, body };
   }
 
+  const NO_DEDICATED_LAB_RE = /ao hồ|hồ ổn định|hồ sinh học|hồ tùy tiện|stabilization pond|lagoon|wetland|đất ngập nước|\bsbr\b|theo mẻ|sequencing batch|lọc sinh học nhỏ giọt|trickling filter|\brbc\b|đĩa sinh học|mương oxy hóa|oxidation ditch/i;
+
+  function cleanSourceText(raw, lang) {
+    let s = String(raw || "").trim()
+      .replace(/^\[?[A-Z]{2,6}-\d{1,4}\]?\s*\|?\s*/gi, "")
+      .replace(/\b(KB|Deep RAG KB|WaterTech Deep RAG|WaterTech Deep RAG KB)\b/gi, "")
+      .replace(/^\s*[\|\-–—:]+\s*|\s*[\|\-–—:]+\s*$/g, "")
+      .trim();
+    if (!s || s.length < 4) {
+      return lang === "vi" ? "Metcalf & Eddy 5th Ed. · TCVN 7957 / QCVN 14:2025" : "Metcalf & Eddy 5th Ed. · WEF MOP 8";
+    }
+    return s;
+  }
+
+  function hasRelevantLab(labFile, text) {
+    if (!labFile || !String(labFile).trim()) return false;
+    if (NO_DEDICATED_LAB_RE.test(String(text || ""))) return false;
+    return true;
+  }
+
   function init() {
     const root = document.getElementById("coach-root");
     if (!root) return;
@@ -662,6 +703,59 @@
     const styleEl = document.createElement("style");
     styleEl.textContent = CSS;
     document.head.appendChild(styleEl);
+
+    // Mount In-Place Embedded Lab Preview Modal so users return to the EXACT card/plan without losing state!
+    let labModal = document.getElementById("sc-lab-modal");
+    if (!labModal) {
+      labModal = document.createElement("div");
+      labModal.id = "sc-lab-modal";
+      labModal.setAttribute("role", "dialog");
+      labModal.setAttribute("aria-modal", "true");
+      labModal.innerHTML = `
+        <div class="sc-lab-modal-bar">
+          <button type="button" class="btn btn-gold" id="sc-lab-back-btn">← Quay lại lộ trình / Card</button>
+          <div class="sc-lab-modal-title" id="sc-lab-modal-title"></div>
+          <a class="btn" id="sc-lab-ext-link" href="#" target="_blank" rel="noopener">↗ Mở toàn trang</a>
+        </div>
+        <iframe class="sc-lab-modal-frame" id="sc-lab-iframe" title="Interactive WaterTech Lab" allowfullscreen></iframe>
+      `;
+      document.body.appendChild(labModal);
+    }
+
+    function openInPlaceLab(labFile, labTitle) {
+      const cleanFile = String(labFile || "").split("/").pop().split("?")[0].trim();
+      if (!cleanFile) return;
+      const lang = getLang();
+      const s = I18N[lang];
+      const backBtn = labModal.querySelector("#sc-lab-back-btn");
+      const titleEl = labModal.querySelector("#sc-lab-modal-title");
+      const extLink = labModal.querySelector("#sc-lab-ext-link");
+      const ifr = labModal.querySelector("#sc-lab-iframe");
+      if (backBtn) backBtn.textContent = s.backToStudyBtn;
+      if (titleEl) titleEl.textContent = labTitle || cleanFile;
+      if (extLink) {
+        extLink.textContent = s.openFullTabBtn;
+        extLink.href = `simulations/${cleanFile}?lang=${lang}`;
+      }
+      if (ifr) {
+        ifr.src = `simulations/${cleanFile}?embed=1&lang=${lang}`;
+      }
+      labModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeInPlaceLab() {
+      const ifr = labModal.querySelector("#sc-lab-iframe");
+      labModal.classList.remove("open");
+      document.body.style.overflow = "";
+      if (ifr) ifr.src = "about:blank";
+    }
+
+    const backLabBtn = labModal.querySelector("#sc-lab-back-btn");
+    if (backLabBtn) backLabBtn.addEventListener("click", closeInPlaceLab);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && labModal.classList.contains("open")) closeInPlaceLab();
+    });
 
     let state = loadState();
     let view = state.decks.length ? "decks" : "builder"; // "builder" | "review_plan" | "decks" | "study" | "quiz"
@@ -1030,7 +1124,7 @@
                   <div class="sc-plan-day-head">
                     <span class="sc-day-badge">${lang === "vi" ? `Chặng ${idx + 1}` : `Day ${idx + 1}`}</span>
                     <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-                      ${m.lab_file ? `<a class="sc-lab-pill" href="simulations/${esc(m.lab_file)}?lang=${lang}" target="_blank" rel="noopener">${esc(s.labTag)} ${esc(m.lab_title || m.lab_file)}</a>` : ""}
+                      ${hasRelevantLab(m.lab_file, `${m.title} ${m.focus}`) ? `<button type="button" class="sc-lab-pill" data-open-lab="${esc(m.lab_file)}" data-lab-title="${esc(m.lab_title || m.lab_file)}">${esc(s.labTag)} ${esc(m.lab_title || m.lab_file)}</button>` : ""}
                       <button type="button" class="btn" data-toggle-day="${idx}" style="padding:4px 9px;font-size:11.5px;">${esc(m.skipped ? s.keepDay : s.skipDay)}</button>
                     </div>
                   </div>
@@ -1179,8 +1273,8 @@
                       <div class="sc-fc-ans">${esc(card.back)}</div>
                       ${card.formula ? `<div class="sc-fc-formula">${esc(s.formulaLbl)}: ${esc(card.formula)}</div>` : ""}
                       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-                        <span style="font-size:11.5px;color:var(--muted);">📚 ${esc(s.sourceLbl)} ${esc(card.source || "WaterTech Deep RAG")}</span>
-                        ${card.lab_file ? `<a class="sc-lab-pill" href="simulations/${esc(card.lab_file)}?lang=${lang}" target="_blank" rel="noopener">${esc(s.openLab)} (${esc(card.lab_title || card.lab_file)})</a>` : ""}
+                        <span style="font-size:11.5px;color:var(--muted);">📚 ${esc(s.sourceLbl)} ${esc(cleanSourceText(card.source, lang))}</span>
+                        ${hasRelevantLab(card.lab_file, `${card.front} ${card.back} ${card.domain || ""}`) ? `<button type="button" class="sc-lab-pill" data-open-lab="${esc(card.lab_file)}" data-lab-title="${esc(card.lab_title || card.lab_file)}">${esc(s.openLab)} (${esc(card.lab_title || card.lab_file)})</button>` : ""}
                       </div>
                       <div class="sc-note-box">
                         <label style="font-size:11.5px;font-weight:700;color:var(--muted);">${esc(s.noteLbl)}</label>
@@ -1332,6 +1426,13 @@
       const lang = getLang();
       const s = I18N[lang];
       const activeDeck = getActiveDeck();
+
+      root.querySelectorAll("[data-open-lab]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          openInPlaceLab(btn.dataset.openLab || "", btn.dataset.labTitle || "");
+        });
+      });
 
       const vipLink = root.querySelector("#sc-vip-link");
       if (vipLink) vipLink.addEventListener("click", (e) => { e.preventDefault(); openVip("vip"); });

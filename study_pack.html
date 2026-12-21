@@ -839,7 +839,6 @@
         <div class="stat-chip"><strong id="st-probs">25</strong><span id="st-probs-lbl">Bài giải bẫy</span></div>
         <div class="stat-chip"><strong id="st-quiz">25</strong><span id="st-quiz-lbl">Câu thi thử</span></div>
         <div class="stat-chip"><strong id="st-calcs">6</strong><span id="st-calcs-lbl">Máy tính nhanh</span></div>
-        <div class="stat-chip"><strong id="st-kb">245+</strong><span id="st-kb-lbl">Thẻ Deep RAG</span></div>
       </div>
     </section>
 
@@ -913,7 +912,7 @@
 
   <script src="assets/study_pack_data.js?v=3"></script>
   <script src="assets/vip_hub.js?v=26" defer></script>
-  <script src="assets/study_coach.js?v=3" defer></script>
+  <script src="assets/study_coach.js?v=4" defer></script>
   <script src="assets/watertech_chat.js?v=20" defer></script>
   <script>
     (function () {
@@ -1847,7 +1846,6 @@
         document.getElementById("st-probs-lbl").textContent = s.stProbs;
         document.getElementById("st-quiz-lbl").textContent = s.stQuiz;
         document.getElementById("st-calcs-lbl").textContent = s.stCalcs;
-        document.getElementById("st-kb-lbl").textContent = s.stKb || "Deep RAG Cards";
 
         tabs.forEach((t, i) => { t.textContent = s.tabs[i]; });
 
@@ -1863,18 +1861,6 @@
         renderQuiz();
         renderCalculators();
       }
-
-      // Live auto-sync Deep RAG card count from public metadata (pro_kb stays strictly private in Cloudflare KV)
-      fetch("assets/kb_meta.json")
-        .then((r) => (r.ok ? r.json() : null))
-        .catch(() => null)
-        .then((meta) => {
-          const n = Number(meta && meta.total_cards) || 0;
-          if (n > 0) {
-            const el = document.getElementById("st-kb");
-            if (el) el.textContent = `${n}+`;
-          }
-        });
 
       document.getElementById("lang-vi").addEventListener("click", () => { lang = "vi"; localStorage.setItem("wt_lang", "vi"); renderAll(); });
       document.getElementById("lang-en").addEventListener("click", () => { lang = "en"; localStorage.setItem("wt_lang", "en"); renderAll(); });
