@@ -45,7 +45,8 @@
       --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
       --sans: "Be Vietnam Pro", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
     }
-    html[data-theme="light"] {
+    html[data-theme="light"],
+    html[data-wt-mode="light"] {
       --bg: #f1f5f9;
       --surface: #ffffff;
       --surface-2: #f8fafc;
@@ -54,6 +55,10 @@
       --muted: #475569;
       --accent: #0284c7;
       --accent-strong: #0369a1;
+      --gold: #b45309;
+      --ok: #047857;
+      --warn: #c2410c;
+      --err: #b91c1c;
       --gold-soft: #fef3c7;
       --ok-soft: #d1fae5;
       --warn-soft: #ffedd5;
@@ -87,8 +92,9 @@
       gap: 10px;
       flex-wrap: wrap;
     }
-    html[data-theme="light"] .topbar {
-      background: rgba(255, 255, 255, 0.94);
+    html[data-theme="light"] .topbar,
+    html[data-wt-mode="light"] .topbar {
+      background: rgba(255, 255, 255, 0.96);
     }
     .tb-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .tb-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -106,6 +112,11 @@
       text-decoration: none;
     }
     .brand-link:hover { border-color: var(--accent); text-decoration: none; }
+    html[data-wt-mode="light"] .brand-link {
+      background: #ffffff;
+      color: #0f172a;
+      border-color: #cbd5e1;
+    }
     .vip-pill {
       display: inline-flex;
       align-items: center;
@@ -120,19 +131,33 @@
       cursor: pointer;
       font-family: inherit;
     }
-    html[data-theme="light"] .vip-pill { color: #92400e; }
+    html[data-theme="light"] .vip-pill,
+    html[data-wt-mode="light"] .vip-pill {
+      background: #fef3c7;
+      border-color: #d97706;
+      color: #92400e;
+    }
     .vip-pill.active {
       border-color: rgba(16, 185, 129, 0.6);
       background: var(--ok-soft);
       color: #6ee7b7;
     }
-    html[data-theme="light"] .vip-pill.active { color: #065f46; }
+    html[data-theme="light"] .vip-pill.active,
+    html[data-wt-mode="light"] .vip-pill.active {
+      background: #d1fae5;
+      border-color: #059669;
+      color: #065f46;
+    }
     .lang-toggle {
       display: inline-flex;
       border: 1px solid var(--border);
       border-radius: 9px;
       overflow: hidden;
       background: var(--surface);
+    }
+    html[data-wt-mode="light"] .lang-toggle {
+      background: #f8fafc;
+      border-color: #cbd5e1;
     }
     .lang-toggle button {
       border: 0;
@@ -144,7 +169,11 @@
       cursor: pointer;
       font-family: inherit;
     }
-    .lang-toggle button[aria-pressed="true"] {
+    html[data-wt-mode="light"] .lang-toggle button {
+      color: #334155;
+    }
+    .lang-toggle button[aria-pressed="true"],
+    html[data-wt-mode="light"] .lang-toggle button[aria-pressed="true"] {
       background: var(--accent-strong);
       color: #ffffff;
     }
@@ -165,22 +194,25 @@
       transition: filter 0.14s ease, border-color 0.14s ease;
     }
     .btn:hover { border-color: var(--accent); filter: brightness(1.06); }
+    html[data-wt-theme] .btn.btn-primary,
     .btn-primary {
-      background: linear-gradient(135deg, #0ea5e9, #0284c7);
-      border-color: #38bdf8;
-      color: #03111d;
+      background: linear-gradient(135deg, #0ea5e9, #0284c7) !important;
+      border-color: #0284c7 !important;
+      color: #ffffff !important;
       font-weight: 800;
     }
+    html[data-wt-theme] .btn.btn-gold,
     .btn-gold {
-      background: linear-gradient(135deg, #fbbf24, #f59e0b);
-      border-color: #fde68a;
-      color: #1f1302;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b) !important;
+      border-color: #d97706 !important;
+      color: #1f1302 !important;
       font-weight: 800;
     }
+    html[data-wt-theme] .btn.btn-ok,
     .btn-ok {
-      background: linear-gradient(135deg, #34d399, #10b981);
-      border-color: #6ee7b7;
-      color: #042f2e;
+      background: linear-gradient(135deg, #047857, #065f46) !important;
+      border-color: #065f46 !important;
+      color: #ffffff !important;
       font-weight: 800;
     }
 
@@ -210,7 +242,8 @@
       color: var(--gold);
       margin-bottom: 6px;
     }
-    html[data-theme="light"] .hero-kicker { color: #b45309; }
+    html[data-theme="light"] .hero-kicker,
+    html[data-wt-mode="light"] .hero-kicker { color: #b45309; }
     .hero h1 {
       font-size: clamp(20px, 3vw, 28px);
       font-weight: 900;
@@ -369,8 +402,10 @@
     }
     .badge-free { background: var(--ok-soft); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
     .badge-vip { background: var(--gold-soft); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45); }
-    html[data-theme="light"] .badge-free { color: #065f46; }
-    html[data-theme="light"] .badge-vip { color: #92400e; }
+    html[data-theme="light"] .badge-free,
+    html[data-wt-mode="light"] .badge-free { color: #065f46; }
+    html[data-theme="light"] .badge-vip,
+    html[data-wt-mode="light"] .badge-vip { color: #92400e; }
 
     .formula-box {
       font-family: var(--mono);
@@ -429,8 +464,9 @@
       background: rgba(5, 13, 23, 0.42);
       border-radius: 10px;
     }
-    html[data-theme="light"] .lock-overlay {
-      background: rgba(255, 255, 255, 0.65);
+    html[data-theme="light"] .lock-overlay,
+    html[data-wt-mode="light"] .lock-overlay {
+      background: rgba(255, 255, 255, 0.72);
     }
     .lock-overlay p {
       font-size: 12.5px;
@@ -524,7 +560,8 @@
       padding: 5px 11px;
       border-radius: 8px;
     }
-    html[data-theme="light"] .prob-ans { color: #065f46; }
+    html[data-theme="light"] .prob-ans,
+    html[data-wt-mode="light"] .prob-ans { color: #065f46; }
 
     /* ── Tab 3: Interactive Timed Exam Simulator ── */
     .quiz-shell {
@@ -700,6 +737,11 @@
     }
     .vip-cta-banner h3 { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
     .vip-cta-banner p { font-size: 13px; color: var(--muted); max-width: 640px; }
+    @media (max-width: 640px) {
+      .topbar { position: static; padding: 8px 12px; gap: 7px; }
+      .tb-left, .tb-right { gap: 6px; }
+      .brand-link, .vip-pill, .lang-toggle button, .topbar .btn { font-size: 11.5px; padding: 5px 9px; }
+    }
 
     /* ── Clean Publication Print-to-PDF Styles ── */
     .print-only-header { display: none; }
@@ -871,7 +913,7 @@
 
   <script src="assets/study_pack_data.js?v=3"></script>
   <script src="assets/vip_hub.js?v=26" defer></script>
-  <script src="assets/study_coach.js?v=2" defer></script>
+  <script src="assets/study_coach.js?v=3" defer></script>
   <script src="assets/watertech_chat.js?v=20" defer></script>
   <script>
     (function () {
