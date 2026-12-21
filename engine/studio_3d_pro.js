@@ -441,13 +441,23 @@
 
   function getLang() {
     try {
-      var raw = (window.WaterTechI18n && typeof window.WaterTechI18n.getLang === "function")
-        ? window.WaterTechI18n.getLang()
-        : (localStorage.getItem("wt_lang") || "vi");
-      var base = String(raw || "vi").toLowerCase().slice(0, 2);
+      var raw = "";
+      if (window.WaterTechI18n && typeof window.WaterTechI18n.getLang === "function") {
+        raw = window.WaterTechI18n.getLang();
+      } else {
+        try {
+          if (window.parent && window.parent !== window && window.parent.WaterTechI18n && typeof window.parent.WaterTechI18n.getLang === "function") {
+            raw = window.parent.WaterTechI18n.getLang();
+          }
+        } catch (_) {}
+      }
+      if (!raw) {
+        raw = new URLSearchParams(location.search).get("lang") || localStorage.getItem("wt_lang") || "en";
+      }
+      var base = String(raw || "en").toLowerCase().slice(0, 2);
       return ["vi", "en", "es", "ja", "zh"].indexOf(base) !== -1 ? base : "en";
     } catch (_) {
-      return "vi";
+      return "en";
     }
   }
 
@@ -479,7 +489,7 @@
       roofHouseLbl: "Nhà điều hành / Thổi khí",
       pdfSaved: "✅ Đã xuất PDF: ", pdfErr: "⚠️ Lỗi xuất PDF: ", csvSaved: "✅ Đã lưu file: ",
       layerLbl: "Layer:", laySite: "🗺️ Đất", layCivil: "🧱 Xây dựng", layProc: "💧 Công nghệ", layMe: "⚙️ Cơ điện", layElec: "⚡ Điện/ICA",
-      btnDossier: "📑 Lô bản vẽ PDF", btnMasterEst: "💰 Dự toán (PDF/G8)",
+      btnDossier: "📑 Lô bản vẽ PDF", btnMasterEst: "💰 Dự toán (PDF/CSV)",
       ocLbl: "OC-101 · Khử mùi", chLbl: "CH-201 · Châm Clorin", sdLbl: "SD-301 · Ép bùn", mccLbl: "MCC-401 · Tủ điện PLC",
       tanks: {
         screen: "Song chắn rác & tách cát", neut: "Trung hòa pH", eq: "Bể điều hòa",
@@ -619,7 +629,7 @@
       roofHouseLbl: "风机房 / 控制室",
       pdfSaved: "✅ PDF 已保存: ", pdfErr: "⚠️ PDF 导出失败: ", csvSaved: "✅ 文件已保存: ",
       layerLbl: "图层:", laySite: "🗺️ 红线", layCivil: "🧱 土建", layProc: "💧 工艺", layMe: "⚙️ 机电", layElec: "⚡ 电气",
-      btnDossier: "📑 成套图纸PDF", btnMasterEst: "💰 总概算(G8)",
+      btnDossier: "📑 成套图纸PDF", btnMasterEst: "💰 总概算(PDF/CSV)",
       ocLbl: "OC-101 · 除臭系统", chLbl: "CH-201 · 加氯间", sdLbl: "SD-301 · 脱水机", mccLbl: "MCC-401 · 自控柜",
       tanks: {
         screen: "细格栅与沉砂池", neut: "pH 中和池", eq: "调节池",
@@ -1232,7 +1242,7 @@
           if (window.WaterTechDossier && typeof window.WaterTechDossier.exportMasterEstimate === "function") {
             window.WaterTechDossier.exportMasterEstimate();
           } else {
-            showToast(isVi() ? "⏳ Đang khởi tạo bộ xuất dự toán G8..." : "⏳ Initializing G8 estimator...");
+            showToast(isVi() ? "⏳ Đang khởi tạo bộ xuất dự toán..." : "⏳ Initializing BOQ estimator...");
           }
         });
       }
@@ -2432,7 +2442,7 @@
 
         rebuildPlant(true);
 
-        // Expose bridge for Framed Multi-Discipline PDF Dossier & Rust G8 BOQ Engine
+        // Expose bridge for Framed Multi-Discipline PDF Dossier & BOQ Engine
         window.__wtStudioBridge = {
           showToast: showToast,
           getLang: getLang,
@@ -3417,19 +3427,19 @@
       }
     }
 
-    // 2. Add 1-Tap Framed Multi-Discipline PDF Drawing Set & Standalone Master G8 Estimate buttons
+    // 2. Add 1-Tap Framed Multi-Discipline PDF Drawing Set & Standalone Master Estimate buttons
     var actionsRow = controls.querySelector(".actions-row");
     if (actionsRow && !document.getElementById("wtDossierActions")) {
       var box = document.createElement("div");
       box.className = "wt-dossier-actions";
       box.id = "wtDossierActions";
-      var vi = isVi();
+      var curT = T();
       box.innerHTML =
         '<button type="button" class="wt-dossier-act" id="btnExportDossierPdf">' +
-          (vi ? "📑 Lô bản vẽ PDF + DT hệ" : "📑 Drawing Set PDF + BOQ") +
+          (curT.btnDossier || "📑 Drawing Set PDF") +
         '</button>' +
         '<button type="button" class="wt-dossier-act est" id="btnExportMasterEst">' +
-          (vi ? "💰 Dự toán chung (PDF/G8)" : "💰 Master Estimate (PDF/G8)") +
+          (curT.btnMasterEst || "💰 Master Estimate") +
         '</button>';
       actionsRow.parentElement.insertBefore(box, actionsRow);
 

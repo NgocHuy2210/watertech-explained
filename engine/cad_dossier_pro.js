@@ -1,5 +1,5 @@
 /**
- * WaterTech Explained — Framed Multi-Discipline CAD Drawing Package PDF & Master G8 Estimate Engine
+ * WaterTech Explained — Framed Multi-Discipline CAD Drawing Package PDF & Master BOQ Estimate Engine
  * Runs inside custom_process_builder.html alongside native_3d_studio.js & Rust boq.rs:
  *   1. exportDrawingSetPdf(): Renders 8 crisp A3/A4 Landscape engineering sheets inside an authentic
  *      Vietnamese Project Drawing Frame (Khung bản vẽ dự án TCVN 7285:2003) with zone grid (A-D/1-6),
@@ -14,7 +14,7 @@
  *        - XLNT-EL-02: Detailed Electrical & SCADA/ICA BOQ — bundled with Electrical!
  *   2. exportMasterEstimate(): Exports standalone Master Cost Estimate (NĐ 10/2021/NĐ-CP) as BOTH:
  *        - WaterTech_DuToan_TongHop_YYYYMMDD_HHMM.pdf (2-page Executive Master Cost Estimate)
- *        - WaterTech_DuToan_G8_YYYYMMDD_HHMM.csv      (UTF-8 BOM G8 / G8 AI Import Sheet)
+ *        - WaterTech_DuToan_BOQ_YYYYMMDD_HHMM.csv      (UTF-8 BOM Excel / BOQ Import Sheet)
  */
 (function () {
   if (location.search.indexOf('capture=1') !== -1 || window.__WT_NATIVE_CAD_DOSSIER__) return;
@@ -227,7 +227,7 @@
       { stt: "6", symbol: "G_DP", name: "Chi phí dự phòng khối lượng phát sinh & trượt giá", basis: "10% x (G_XD + G_TB + G_QLDA + G_TV + G_K)", pre_tax_vnd: gDp, vat_vnd: 0, post_tax_vnd: gDp }
     ];
     var csvLines = [
-      "\uFEFFDỰ TOÁN TỔNG HỢP CÔNG TRÌNH XLNT (TƯƠNG THÍCH DỰ TOÁN G8 / TT 12/2021/TT-BXD)",
+      "\uFEFFDỰ TOÁN TỔNG HỢP CÔNG TRÌNH XLNT (CHUẨN ĐỊNH MỨC TT 12/2021/TT-BXD)",
       "Dự án,\"" + String(req.project_name || "").replace(/"/g, '""') + "\"",
       "STT,Mã hiệu (TT12/2021),Nội dung công tác / Thiết bị,ĐVT,Diễn giải công thức,Khối lượng,Đơn giá (VNĐ),Thành tiền (VNĐ),Ghi chú"
     ];
@@ -443,7 +443,7 @@
       "1. Kích thước trên bản vẽ tính bằng mét (m); cao độ tính theo cốt mặt đất hoàn thiện (±0.000).",
       "2. Khung bể BTCT chuẩn khóa tọa độ chung cho tất cả các hệ Xây dựng, Công nghệ, Cơ điện & Điện.",
       "3. Bê tông bể chống thấm cấp B8 M300; kiểm tra thử kín nước 72h trước khi lấp đất & lắp thiết bị.",
-      "4. Hồ sơ xuất từ WaterTech 3D CAD Studio — phục vụ Thiết kế cơ sở (TKCS) & lập dự toán G8."
+      "4. Hồ sơ xuất từ WaterTech 3D CAD Studio — phục vụ Thiết kế cơ sở (TKCS) & lập dự toán xây dựng."
     ];
     notes.slice(0, 4).forEach(function (n, ni) {
       ctx.fillText(wrapLines(ctx, n, (sigSplit - leftM - 28), 1)[0], leftM + 18, tbY + 38 + ni * 25);
@@ -1492,13 +1492,13 @@
       ctx.fillText(fmtVnd(boq.total_capex_vnd) + " VNĐ", x + w - 10, ty + th - totRowH * 0.5);
       ctx.textAlign = "left";
 
-      // Bottom visual stacked CAPEX proportion bar + G8 Import Guide
+      // Bottom visual stacked CAPEX proportion bar + BOQ CSV Export Guide
       var by = ty + th + 14;
       var bh = y + h - by;
       ctx.fillStyle = "#f8fafc"; ctx.fillRect(x, by, w, bh);
       ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 1.3; ctx.strokeRect(x, by, w, bh);
       ctx.fillStyle = "#0f2744"; ctx.font = '800 12px "Inter", system-ui, sans-serif';
-      ctx.fillText("CƠ CẤU TỶ TRỌNG CHI PHÍ ĐẦU TƯ & ĐỒNG BỘ PHẦN MỀM DỰ TOÁN G8 / G8 AI:", x + 14, by + 20);
+      ctx.fillText("CƠ CẤU TỶ TRỌNG CHI PHÍ ĐẦU TƯ & XUẤT BẢNG KHỐI LƯỢNG DỰ TOÁN (CSV / EXCEL):", x + 14, by + 20);
 
       var barX = x + 14, barY = by + 40, barW = w - 28, barH = 32;
       var segs = [
@@ -1526,8 +1526,8 @@
       });
       ctx.textAlign = "left";
       ctx.fillStyle = "#334155"; ctx.font = '600 11px "Inter", system-ui, sans-serif';
-      ctx.fillText("• File CSV chuẩn Dự toán G8 (WaterTech_DuToan_G8_*.csv) đã được xuất song song trong Download/WaterTech/ — chứa đủ Mã hiệu TT 12/2021 + Diễn giải công thức khối lượng.", x + 14, by + 92);
-      ctx.fillText("• Cách dùng nhanh: Mở Excel kiểm tra hoặc nhập trực tiếp vào Dự toán G8 / G8 AI để tự động áp bộ đơn giá nhân công, ca máy & giá vật liệu theo từng tỉnh/thành phố.", x + 14, by + 114);
+      ctx.fillText("• File CSV bảng khối lượng (WaterTech_DuToan_BOQ_*.csv) đã được xuất song song trong Download/WaterTech/ — chứa đủ Mã hiệu TT 12/2021 + Diễn giải công thức khối lượng.", x + 14, by + 92);
+      ctx.fillText("• Cách dùng nhanh: Mở trực tiếp bằng Excel hoặc nhập vào phần mềm dự toán xây dựng để áp bộ đơn giá nhân công, ca máy & giá vật liệu theo từng tỉnh/thành phố.", x + 14, by + 114);
 
       pages.push(sh.canvas.toDataURL("image/jpeg", 0.90));
     })();
@@ -1776,6 +1776,84 @@
     return false;
   }
 
+  function getLang(overrideLang) {
+    try {
+      var raw = (typeof overrideLang === "string" && overrideLang) ? overrideLang : "";
+      if (!raw && window.WaterTechI18n && typeof window.WaterTechI18n.getLang === "function") {
+        raw = window.WaterTechI18n.getLang();
+      }
+      if (!raw) {
+        try {
+          if (window.parent && window.parent !== window && window.parent.WaterTechI18n && typeof window.parent.WaterTechI18n.getLang === "function") {
+            raw = window.parent.WaterTechI18n.getLang();
+          }
+        } catch (_) {}
+      }
+      if (!raw && window.__wtStudioBridge && typeof window.__wtStudioBridge.getLang === "function") {
+        raw = window.__wtStudioBridge.getLang();
+      }
+      if (!raw) {
+        raw = new URLSearchParams(location.search).get("lang") || localStorage.getItem("wt_lang") || "en";
+      }
+      var base = String(raw || "en").toLowerCase().slice(0, 2);
+      return ["vi", "en", "es", "ja", "zh"].indexOf(base) !== -1 ? base : "en";
+    } catch (_) {
+      return "en";
+    }
+  }
+
+  var BTN_LABELS = {
+    vi: {
+      b1Vip: "📑 Lô bản vẽ PDF ★", b1Lock: "🔒 Lô bản vẽ PDF (VIP)",
+      b2Vip: "💰 Dự toán (PDF/CSV) ★", b2Lock: "🔒 Dự toán PDF/CSV (VIP)",
+      c1Vip: "📑 Lô bản vẽ PDF + DT hệ ★", c1Lock: "🔒 Lô bản vẽ PDF + DT hệ (VIP)",
+      c2Vip: "💰 Dự toán chung (PDF/CSV) ★", c2Lock: "🔒 Dự toán chung PDF/CSV (VIP)",
+    },
+    en: {
+      b1Vip: "📑 Drawing Set PDF ★", b1Lock: "🔒 Drawing Set (VIP)",
+      b2Vip: "💰 Estimate (PDF/CSV) ★", b2Lock: "🔒 Estimate PDF/CSV (VIP)",
+      c1Vip: "📑 Drawing Set PDF + BOQ ★", c1Lock: "🔒 Drawing Set PDF + BOQ (VIP)",
+      c2Vip: "💰 Master BOQ (PDF/CSV) ★", c2Lock: "🔒 Master BOQ PDF/CSV (VIP)",
+    },
+    es: {
+      b1Vip: "📑 Planos PDF ★", b1Lock: "🔒 Planos PDF (VIP)",
+      b2Vip: "💰 Presupuesto PDF/CSV ★", b2Lock: "🔒 Presupuesto PDF/CSV (VIP)",
+      c1Vip: "📑 Planos PDF + Metrados ★", c1Lock: "🔒 Planos PDF + Metrados (VIP)",
+      c2Vip: "💰 Presupuesto PDF/CSV ★", c2Lock: "🔒 Presupuesto PDF/CSV (VIP)",
+    },
+    ja: {
+      b1Vip: "📑 図面一式PDF ★", b1Lock: "🔒 図面一式PDF (VIP)",
+      b2Vip: "💰 見積書 (PDF/CSV) ★", b2Lock: "🔒 見積書 PDF/CSV (VIP)",
+      c1Vip: "📑 図面一式PDF + 数量 ★", c1Lock: "🔒 図面一式PDF + 数量 (VIP)",
+      c2Vip: "💰 総括見積 PDF/CSV ★", c2Lock: "🔒 総括見積 PDF/CSV (VIP)",
+    },
+    zh: {
+      b1Vip: "📑 成套图纸PDF ★", b1Lock: "🔒 成套图纸PDF (VIP)",
+      b2Vip: "💰 总概算 (PDF/CSV) ★", b2Lock: "🔒 总概算 PDF/CSV (VIP)",
+      c1Vip: "📑 成套图纸PDF + 清单 ★", c1Lock: "🔒 成套图纸PDF + 清单 (VIP)",
+      c2Vip: "💰 工程总概算 PDF/CSV ★", c2Lock: "🔒 工程总概算 PDF/CSV (VIP)",
+    }
+  };
+
+  var DOSSIER_UI = {
+    vi: {
+      vipHint: "🔑 Vào Cài đặt (⚙️ Tiện ích) → Nhập mã VIP để mở khóa trọn bộ bản vẽ & dự toán!",
+      errPrefix: "⚠️ Lỗi: ",
+      cadErrPrefix: "⚠️ Lỗi xuất lô bản vẽ PDF: ",
+      estErrPrefix: "⚠️ Lỗi xuất dự toán tổng hợp: ",
+      bundleD: "Lưu cùng lúc cả file PDF khung tên lẫn file bảng khối lượng CSV / Excel",
+    },
+    en: {
+      vipHint: "🔑 Open VIP Hub → Enter your VIP Key to unlock the full 8-sheet CAD package & BOQ!",
+      errPrefix: "⚠️ Error: ",
+      cadErrPrefix: "⚠️ CAD PDF export error: ",
+      estErrPrefix: "⚠️ Master estimate export error: ",
+      bundleD: "Save both the framed executive PDF and itemized Excel/CSV BOQ sheet in one click",
+    }
+  };
+
+  function U() { return getLang() === "vi" ? DOSSIER_UI.vi : DOSSIER_UI.en; }
+
   function openVipModal() {
     var api = getVipApi();
     var tab = window.__WT_PLAY_SAFE__ ? "key" : "vip";
@@ -1783,22 +1861,23 @@
       api.openModal(tab);
       return;
     }
-    toast("🔑 Vào Cài đặt (⚙️ Tiện ích) → Nhập mã VIP để mở khóa trọn bộ bản vẽ & dự toán G8!");
+    toast(U().vipHint);
   }
 
-  function syncVipExportBadges() {
+  function syncVipExportBadges(ev) {
     var vip = isVipSync();
-    var lang = (window.__wtStudioBridge && window.__wtStudioBridge.getLang) ? window.__wtStudioBridge.getLang() : "vi";
-    var vi = lang === "vi";
+    var evLang = (ev && ev.detail && ev.detail.lang) ? ev.detail.lang : "";
+    var lang = getLang(evLang);
+    var L = BTN_LABELS[lang] || BTN_LABELS.en;
     var b1 = document.getElementById("wt3dsExportDossier");
     var b2 = document.getElementById("wt3dsExportMasterEst");
     var c1 = document.getElementById("btnExportDossierPdf");
     var c2 = document.getElementById("btnExportMasterEst");
 
-    if (b1) b1.textContent = vip ? (vi ? "📑 Lô bản vẽ PDF ★" : "📑 Drawing Set ★") : (vi ? "🔒 Lô bản vẽ PDF (VIP)" : "🔒 Drawing Set (VIP)");
-    if (b2) b2.textContent = vip ? (vi ? "💰 Dự toán (PDF/G8) ★" : "💰 Estimate (PDF/G8) ★") : (vi ? "🔒 Dự toán PDF/G8 (VIP)" : "🔒 Estimate PDF/G8 (VIP)");
-    if (c1) c1.textContent = vip ? (vi ? "📑 Lô bản vẽ PDF + DT hệ ★" : "📑 Drawing Set PDF + BOQ ★") : (vi ? "🔒 Lô bản vẽ PDF + DT hệ (VIP)" : "🔒 Drawing Set PDF + BOQ (VIP)");
-    if (c2) c2.textContent = vip ? (vi ? "💰 Dự toán chung (PDF/G8) ★" : "💰 Master Estimate (PDF/G8) ★") : (vi ? "🔒 Dự toán chung PDF/G8 (VIP)" : "🔒 Master Estimate PDF/G8 (VIP)");
+    if (b1) b1.textContent = vip ? L.b1Vip : L.b1Lock;
+    if (b2) b2.textContent = vip ? L.b2Vip : L.b2Lock;
+    if (c1) c1.textContent = vip ? L.c1Vip : L.c1Lock;
+    if (c2) c2.textContent = vip ? L.c2Vip : L.c2Lock;
   }
 
   async function renderDemoCoverSheetOnly(snap, boq) {
@@ -1809,6 +1888,7 @@
   function showDossierVipGateModal(snap, boq) {
     var existing = document.getElementById("wt-dossier-vip-modal");
     if (existing) existing.remove();
+    var vi = getLang() === "vi";
 
     var ov = document.createElement("div");
     ov.id = "wt-dossier-vip-modal";
@@ -1818,29 +1898,35 @@
       "display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;"
     ].join("");
 
+    var mTitle = vi ? "🔒 Lô 8 Bản Vẽ PDF Khung Tên — WaterTech VIP" : "🔒 8-Sheet Framed CAD PDF Package — WaterTech VIP";
+    var mSub = vi
+      ? ('<b>' + (snap.project_name || "Trạm XLNT") + '</b> · Trọn bộ hồ sơ kỹ thuật 8 tờ A3 nền trắng chuẩn in ấn (TCVN 7285):')
+      : ('<b>' + (snap.project_name || "WWTP Project") + '</b> · Complete 8-sheet A3 print-ready CAD drawing & BOQ package:');
+    var mList = vi
+      ? ('<div>✅ <b>XLNT-00 (01/08):</b> Bìa hồ sơ, Mục lục, BOD &amp; Phối cảnh 3D (Mở dùng thử)</div>' +
+         '<div>🔒 <b>XLNT-XD-01 &amp; XD-02:</b> Mặt bằng kết cấu BTCT, Mặt cắt A–A &amp; <b>Dự toán Xây dựng</b></div>' +
+         '<div>🔒 <b>XLNT-CN-01:</b> Mặt bằng Công nghệ (Lọt lòng, dòng chảy, V &amp; HRT)</div>' +
+         '<div>🔒 <b>XLNT-CD-01 &amp; CD-02:</b> Cơ điện, Ống khí, Khử mùi OC-101, Clorin CH-201 &amp; <b>Dự toán M&amp;E</b></div>' +
+         '<div>🔒 <b>XLNT-EL-01 &amp; EL-02:</b> Điện động lực MCC-401, Máng cáp, SCADA &amp; <b>Dự toán Điện</b></div>')
+      : ('<div>✅ <b>XLNT-00 (01/08):</b> Cover Sheet, Drawing Index, BOD &amp; 3D Isometric (Free Preview)</div>' +
+         '<div>🔒 <b>XLNT-XD-01 &amp; XD-02:</b> Civil RC Structural Plan, Section A–A &amp; <b>Civil BOQ</b></div>' +
+         '<div>🔒 <b>XLNT-CN-01:</b> Process Layout (Clear Tank Dims, Hydraulic Flow, V &amp; HRT)</div>' +
+         '<div>🔒 <b>XLNT-CD-01 &amp; CD-02:</b> M&amp;E Piping, Odor OC-101, Cl₂ CH-201 &amp; <b>M&amp;E BOQ</b></div>' +
+         '<div>🔒 <b>XLNT-EL-01 &amp; EL-02:</b> MCC-401 Power, Cable Tray, SCADA &amp; <b>Electrical BOQ</b></div>');
+    var mUnlock = vi ? "🔑 Mở khóa / Nhập mã VIP (Xuất đủ 8 tờ + Dự toán BOQ)" : "🔑 Unlock / Enter VIP Key (Full 8 Sheets + Master BOQ)";
+    var mPreview = vi ? "📄 Xuất thử Tờ 01 (XLNT-00 · Bìa &amp; Phối cảnh 3D — Miễn phí)" : "📄 Export Free Cover Sheet 01 (XLNT-00 · Cover &amp; 3D View)";
+
     ov.innerHTML =
       '<div style="width:100%;max-width:450px;background:var(--card,#0b192c);color:var(--fg,#f1f5f9);border:1px solid #f59e0b;border-radius:16px;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,0.5);font-family:system-ui,-apple-system,sans-serif;">' +
         '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">' +
-          '<div style="font-size:15px;font-weight:900;color:#fbbf24;">🔒 Lô 8 Bản Vẽ PDF Khung Tên — WaterTech VIP</div>' +
+          '<div style="font-size:15px;font-weight:900;color:#fbbf24;">' + mTitle + '</div>' +
           '<button type="button" id="wtDosVipClose" style="border:none;background:transparent;color:var(--muted,#94a3b8);font-size:18px;font-weight:800;cursor:pointer;padding:2px 6px;">✕</button>' +
         '</div>' +
-        '<div style="font-size:11.5px;color:var(--muted,#cbd5e1);margin-bottom:10px;line-height:1.45;">' +
-          '<b>' + (snap.project_name || "Trạm XLNT") + '</b> · Trọn bộ hồ sơ kỹ thuật 8 tờ A3 nền trắng chuẩn in ấn (TCVN 7285):' +
-        '</div>' +
-        '<div style="background:rgba(15,39,68,0.55);border:1px solid var(--border,#1e3a5f);border-radius:10px;padding:9px 11px;font-size:11.2px;line-height:1.55;margin-bottom:12px;">' +
-          '<div>✅ <b>XLNT-00 (01/08):</b> Bìa hồ sơ, Mục lục, BOD &amp; Phối cảnh 3D (Mở dùng thử)</div>' +
-          '<div>🔒 <b>XLNT-XD-01 &amp; XD-02:</b> Mặt bằng kết cấu BTCT, Mặt cắt A–A &amp; <b>Dự toán Xây dựng</b></div>' +
-          '<div>🔒 <b>XLNT-CN-01:</b> Mặt bằng Công nghệ (Lọt lòng, dòng chảy, V &amp; HRT)</div>' +
-          '<div>🔒 <b>XLNT-CD-01 &amp; CD-02:</b> Cơ điện, Ống khí, Khử mùi OC-101, Clorin CH-201 &amp; <b>Dự toán M&amp;E</b></div>' +
-          '<div>🔒 <b>XLNT-EL-01 &amp; EL-02:</b> Điện động lực MCC-401, Máng cáp, SCADA &amp; <b>Dự toán Điện</b></div>' +
-        '</div>' +
+        '<div style="font-size:11.5px;color:var(--muted,#cbd5e1);margin-bottom:10px;line-height:1.45;">' + mSub + '</div>' +
+        '<div style="background:rgba(15,39,68,0.55);border:1px solid var(--border,#1e3a5f);border-radius:10px;padding:9px 11px;font-size:11.2px;line-height:1.55;margin-bottom:12px;">' + mList + '</div>' +
         '<div style="display:flex;flex-direction:column;gap:8px;">' +
-          '<button type="button" id="wtDosVipUnlock" style="padding:11px 13px;border-radius:11px;border:1px solid #f59e0b;background:linear-gradient(135deg,#f59e0b,#ea580c);color:#ffffff;font-size:13px;font-weight:900;cursor:pointer;">' +
-            '🔑 Mở khóa / Nhập mã VIP (Xuất đủ 8 tờ + Dự toán G8)' +
-          '</button>' +
-          '<button type="button" id="wtDosVipPreview" style="padding:10px 13px;border-radius:11px;border:1px solid #0284c7;background:rgba(2,132,199,0.16);color:var(--fg,#f8fafc);font-size:12px;font-weight:800;cursor:pointer;">' +
-            '📄 Xuất thử Tờ 01 (XLNT-00 · Bìa &amp; Phối cảnh 3D — Miễn phí)' +
-          '</button>' +
+          '<button type="button" id="wtDosVipUnlock" style="padding:11px 13px;border-radius:11px;border:1px solid #f59e0b;background:linear-gradient(135deg,#f59e0b,#ea580c);color:#ffffff;font-size:13px;font-weight:900;cursor:pointer;">' + mUnlock + '</button>' +
+          '<button type="button" id="wtDosVipPreview" style="padding:10px 13px;border-radius:11px;border:1px solid #0284c7;background:rgba(2,132,199,0.16);color:var(--fg,#f8fafc);font-size:12px;font-weight:800;cursor:pointer;">' + mPreview + '</button>' +
         '</div>' +
         '<div id="wtDosVipStatus" style="margin-top:9px;font-size:11.5px;font-weight:700;color:#38bdf8;min-height:14px;"></div>' +
       '</div>';
@@ -1854,24 +1940,28 @@
     });
     ov.querySelector("#wtDosVipPreview").addEventListener("click", async function () {
       var stEl = ov.querySelector("#wtDosVipStatus");
-      if (stEl) stEl.textContent = "⏳ Đang xuất thử Tờ 01 (XLNT-00 nền trắng)...";
+      if (stEl) stEl.textContent = vi ? "⏳ Đang xuất thử Tờ 01 (XLNT-00 nền trắng)..." : "⏳ Exporting Cover Sheet 01 (XLNT-00)...";
       try {
         var pages = await renderDemoCoverSheetOnly(snap, boq);
         var fname = "WaterTech_BanVe_DEMO_T01_" + stampNow() + ".pdf";
         var res = await savePdfUnified(fname, pages, true);
         if (res && res.ok) {
           var kb = Math.max(1, Math.round((res.bytes || 0) / 1024));
-          if (stEl) { stEl.style.color = "#34d399"; stEl.textContent = "✅ Đã tải Tờ 01 dùng thử: " + res.location_label + " (" + kb + " KB)"; }
-          toast("✅ Đã tải Tờ 01 dùng thử: " + res.location_label);
+          var okTxt = vi
+            ? ("✅ Đã tải Tờ 01 dùng thử: " + res.location_label + " (" + kb + " KB)")
+            : ("✅ Downloaded Sheet 01 preview: " + res.location_label + " (" + kb + " KB)");
+          if (stEl) { stEl.style.color = "#34d399"; stEl.textContent = okTxt; }
+          toast(okTxt);
           return;
         }
       } catch (err) {
-        if (stEl) { stEl.style.color = "#f87171"; stEl.textContent = "⚠️ Lỗi: " + String(err); }
+        if (stEl) { stEl.style.color = "#f87171"; stEl.textContent = U().errPrefix + String(err); }
       }
     });
   }
 
   async function exportDrawingSetPdf() {
+    var vi = getLang() === "vi";
     var isVip = await checkVerifiedVip();
     var snap = getSnapshotSafe();
     var boq = await computeBoqData(snap);
@@ -1880,37 +1970,46 @@
       return { ok: false, vipRequired: true };
     }
 
-    toast("⏳ Đang xuất Lô 8 bản vẽ PDF nền trắng có khung tên + Dự toán từng hệ...");
+    toast(vi
+      ? "⏳ Đang xuất Lô 8 bản vẽ PDF nền trắng có khung tên + Dự toán từng hệ..."
+      : "⏳ Exporting 8-sheet framed CAD PDF package + per-system BOQ...");
     try {
       var pages = await renderAllDossierSheets(snap, boq);
       var fname = "WaterTech_HoSo_BanVe_" + stampNow() + ".pdf";
       var res = await savePdfUnified(fname, pages, true);
       if (res && res.ok) {
         var kb = Math.max(1, Math.round((res.bytes || 0) / 1024));
-        toast("✅ Đã tải Lô 8 bản vẽ PDF: " + res.location_label + " (" + kb + " KB)");
+        toast((vi ? "✅ Đã tải Lô 8 bản vẽ PDF: " : "✅ Saved 8-sheet CAD PDF: ") + res.location_label + " (" + kb + " KB)");
         return res;
       }
       return { ok: false };
     } catch (err) {
-      toast("⚠️ Lỗi xuất lô bản vẽ PDF: " + String(err));
+      toast(U().cadErrPrefix + String(err));
       return null;
     }
   }
 
   async function runMasterEstimateExport(mode) {
+    var vi = getLang() === "vi";
     var isVip = await checkVerifiedVip();
     if (!isVip) {
       openVipModal();
-      return { ok: false, vipRequired: true, error: "Cần kích hoạt mã VIP để xuất Dự toán Tổng hợp (PDF/G8)" };
+      return {
+        ok: false,
+        vipRequired: true,
+        error: vi
+          ? "Cần kích hoạt mã VIP để xuất Dự toán Tổng hợp (PDF/CSV)"
+          : "VIP Key required to export Master Cost Estimate (PDF/CSV)"
+      };
     }
-    var modeName = mode === "pdf" ? "PDF" : (mode === "csv" ? "G8 CSV" : "PDF + G8 CSV");
-    toast("⏳ Đang xuất Dự toán Tổng hợp (" + modeName + ")...");
+    var modeName = mode === "pdf" ? "PDF" : (mode === "csv" ? "BOQ CSV" : "PDF + BOQ CSV");
+    toast((vi ? "⏳ Đang xuất Dự toán Tổng hợp (" : "⏳ Exporting Master Cost Estimate (") + modeName + ")...");
     try {
       var snap = getSnapshotSafe();
       var boq = await computeBoqData(snap);
       var st = stampNow();
       var pdfName = "WaterTech_DuToan_TongHop_" + st + ".pdf";
-      var csvName = "WaterTech_DuToan_G8_" + st + ".csv";
+      var csvName = "WaterTech_DuToan_BOQ_" + st + ".csv";
       var savedLabels = [];
 
       if (mode === "pdf" || mode === "both") {
@@ -1931,12 +2030,14 @@
       }
 
       var msg = savedLabels.length
-        ? ("✅ Đã lưu:\n" + savedLabels.join("\n"))
-        : ("✅ Đã dựng Dự toán Tổng hợp (" + fmtVnd(boq.total_capex_vnd) + " VNĐ)");
+        ? ((vi ? "✅ Đã lưu:\n" : "✅ Saved:\n") + savedLabels.join("\n"))
+        : (vi
+          ? ("✅ Đã dựng Dự toán Tổng hợp (" + fmtVnd(boq.total_capex_vnd) + " VNĐ)")
+          : ("✅ Built Master Cost Estimate (~$" + fmtVnd(boq.total_capex_usd) + " USD)"));
       toast(msg.replace(/\n/g, " · "));
       return { ok: true, boq: boq, saved: savedLabels };
     } catch (err) {
-      toast("⚠️ Lỗi xuất dự toán tổng hợp: " + String(err));
+      toast(U().estErrPrefix + String(err));
       return { ok: false, error: String(err) };
     }
   }
@@ -1944,6 +2045,7 @@
   async function showMasterEstimatePicker() {
     var existing = document.getElementById("wt-est-picker-modal");
     if (existing) existing.remove();
+    var vi = getLang() === "vi";
 
     var snap = getSnapshotSafe();
     var boq = await computeBoqData(snap);
@@ -1958,35 +2060,57 @@
       "display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;"
     ].join("");
 
+    var pTitle = vi
+      ? (isVip ? "💰 Xuất Dự Toán Tổng Hợp (File Riêng)" : "🔒 Dự Toán Tổng Hợp (PDF &amp; CSV) — VIP")
+      : (isVip ? "💰 Export Master Cost Estimate (BOQ)" : "🔒 Master Cost Estimate (PDF &amp; CSV) — VIP");
+    var pBasis = vi
+      ? ('<b>' + (snap.project_name || "Trạm XLNT") + '</b> · NĐ 10/2021 &amp; TT 12/2021')
+      : ('<b>' + (snap.project_name || "WWTP Project") + '</b> · Conceptual CAPEX &amp; BOQ');
+    var pCapex = vi
+      ? ('TMĐT ước tính: ' + fmtVnd(boq.total_capex_vnd) + ' VNĐ (~' + fmtNum(boq.unit_capex_mvnd_m3, 2) + ' Tr/m³)')
+      : ('Est. CAPEX: ~$' + fmtVnd(boq.total_capex_usd) + ' USD (' + fmtVnd(boq.total_capex_vnd) + ' VND)');
+    var pOpex = vi
+      ? ('OPEX vận hành dự kiến: ~' + fmtVnd(boq.est_opex_vnd_m3) + ' VNĐ/m³')
+      : ('Est. OPEX: ~$' + fmtNum((boq.est_opex_vnd_m3 || 0) / 25400, 2) + ' /m³');
+    var bPdfT = vi ? "📄 Xuất Dự Toán Tổng Hợp — PDF (Khung tên A3)" : "📄 Export Master Estimate — Framed A3 PDF";
+    var bPdfD = vi
+      ? "2 tờ trình Chủ đầu tư: Tổng mức đầu tư (G_XD, G_TB, QLDA, TV, Dự phòng) + Tóm tắt 3 hệ"
+      : "2 executive sheets: Total CAPEX summary (Civil, M&amp;E, Engineering, Contingency) + 3-discipline breakdown";
+    var bCsvT = vi ? "📊 Xuất Bảng Khối Lượng BOQ — CSV / Excel (TT 12/2021)" : "📊 Export Detailed BOQ Sheet — CSV / Excel";
+    var bCsvD = vi
+      ? "Đủ mã hiệu định mức AB/AF/AK + diễn giải công thức khối lượng để mở bằng Excel hoặc nhập phần mềm dự toán"
+      : "Full Civil, M&amp;E &amp; Electrical itemized quantities, formula takeoffs &amp; unit rates ready for Excel";
+    var bBothT = vi ? "📦 Xuất Trọn Bộ Cả 2 (PDF + CSV / Excel)" : "📦 Export Complete Bundle (PDF + BOQ CSV)";
+    var bBothD = U().bundleD;
+    var bUnlock = vi ? "🔑 Mở khóa / Nhập mã VIP để tải Dự toán PDF &amp; CSV" : "🔑 Unlock / Enter VIP Key to Download BOQ PDF &amp; CSV";
+
     ov.innerHTML =
       '<div style="width:100%;max-width:445px;background:var(--card,#0b192c);color:var(--fg,#f1f5f9);border:1px solid ' + (isVip ? 'var(--border-hi,#2b547c)' : '#f59e0b') + ';border-radius:16px;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,0.45);font-family:system-ui,-apple-system,sans-serif;">' +
         '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">' +
-          '<div style="font-size:15px;font-weight:900;color:var(--fg,#f8fafc);">' + (isVip ? "💰 Xuất Dự Toán Tổng Hợp (File Riêng)" : "🔒 Dự Toán Tổng Hợp (PDF &amp; G8) — VIP") + '</div>' +
+          '<div style="font-size:15px;font-weight:900;color:var(--fg,#f8fafc);">' + pTitle + '</div>' +
           '<button type="button" id="wtEstClose" style="border:none;background:transparent;color:var(--muted,#94a3b8);font-size:18px;font-weight:800;cursor:pointer;padding:2px 6px;">✕</button>' +
         '</div>' +
         '<div style="background:rgba(15,39,68,0.55);border:1px solid var(--border,#1e3a5f);border-radius:10px;padding:9px 11px;margin-bottom:11px;font-size:11.5px;line-height:1.45;">' +
-          '<div style="color:var(--muted,#cbd5e1);"><b>' + (snap.project_name || "Trạm XLNT") + '</b> · NĐ 10/2021 &amp; TT 12/2021</div>' +
-          '<div style="margin-top:4px;font-family:\'JetBrains Mono\',monospace;font-weight:900;font-size:13px;color:#fbbf24;">' +
-            'TMĐT ước tính: ' + fmtVnd(boq.total_capex_vnd) + ' VNĐ (~' + fmtNum(boq.unit_capex_mvnd_m3, 2) + ' Tr/m³)' +
-          '</div>' +
-          '<div style="font-size:10.5px;color:#7dd3fc;margin-top:2px;">OPEX vận hành dự kiến: ~' + fmtVnd(boq.est_opex_vnd_m3) + ' VNĐ/m³</div>' +
+          '<div style="color:var(--muted,#cbd5e1);">' + pBasis + '</div>' +
+          '<div style="margin-top:4px;font-family:\'JetBrains Mono\',monospace;font-weight:900;font-size:13px;color:#fbbf24;">' + pCapex + '</div>' +
+          '<div style="font-size:10.5px;color:#7dd3fc;margin-top:2px;">' + pOpex + '</div>' +
         '</div>' +
         '<div style="display:flex;flex-direction:column;gap:8px;opacity:' + (isVip ? '1' : '0.88') + ';">' +
           '<button type="button" data-est-mode="pdf" style="text-align:left;padding:11px 13px;border-radius:11px;border:1px solid #0284c7;background:linear-gradient(135deg,rgba(2,132,199,0.22),rgba(14,165,233,0.12));color:var(--fg,#f8fafc);cursor:pointer;">' +
-            '<div style="font-size:13px;font-weight:900;">📄 Xuất Dự Toán Tổng Hợp — PDF (Khung tên A3)' + lockTag + '</div>' +
-            '<div style="font-size:11px;opacity:0.82;margin-top:2px;">2 tờ trình Chủ đầu tư: Tổng mức đầu tư (G_XD, G_TB, QLDA, TV, Dự phòng) + Tóm tắt 3 hệ</div>' +
+            '<div style="font-size:13px;font-weight:900;">' + bPdfT + lockTag + '</div>' +
+            '<div style="font-size:11px;opacity:0.82;margin-top:2px;">' + bPdfD + '</div>' +
           '</button>' +
           '<button type="button" data-est-mode="csv" style="text-align:left;padding:11px 13px;border-radius:11px;border:1px solid #10b981;background:linear-gradient(135deg,rgba(16,185,129,0.22),rgba(5,150,105,0.12));color:var(--fg,#f8fafc);cursor:pointer;">' +
-            '<div style="font-size:13px;font-weight:900;">📊 Xuất Dự Toán G8 — CSV / Excel (Mã hiệu TT 12/2021)' + lockTag + '</div>' +
-            '<div style="font-size:11px;opacity:0.82;margin-top:2px;">Đủ mã hiệu AB/AF/AK + diễn giải công thức khối lượng để nhập thẳng Dự toán G8 / G8 AI</div>' +
+            '<div style="font-size:13px;font-weight:900;">' + bCsvT + lockTag + '</div>' +
+            '<div style="font-size:11px;opacity:0.82;margin-top:2px;">' + bCsvD + '</div>' +
           '</button>' +
           '<button type="button" data-est-mode="both" style="text-align:left;padding:11px 13px;border-radius:11px;border:1px solid #f59e0b;background:linear-gradient(135deg,#d97706,#ea580c);color:#ffffff;cursor:pointer;">' +
-            '<div style="font-size:13px;font-weight:900;">📦 Xuất Trọn Bộ Cả 2 (PDF + CSV G8)' + (isVip ? "" : " 🔒") + '</div>' +
-            '<div style="font-size:11px;opacity:0.92;margin-top:2px;">Lưu cùng lúc cả file PDF khung tên lẫn file CSV chuẩn Dự toán G8</div>' +
+            '<div style="font-size:13px;font-weight:900;">' + bBothT + (isVip ? "" : " 🔒") + '</div>' +
+            '<div style="font-size:11px;opacity:0.92;margin-top:2px;">' + bBothD + '</div>' +
           '</button>' +
         '</div>' +
         (!isVip
-          ? '<button type="button" id="wtEstUnlockBtn" style="width:100%;margin-top:10px;padding:11px 13px;border-radius:11px;border:1px solid #fbbf24;background:linear-gradient(135deg,#f59e0b,#d97706);color:#1f1302;font-size:13px;font-weight:900;cursor:pointer;">🔑 Mở khóa / Nhập mã VIP để tải Dự toán PDF &amp; G8</button>'
+          ? '<button type="button" id="wtEstUnlockBtn" style="width:100%;margin-top:10px;padding:11px 13px;border-radius:11px;border:1px solid #fbbf24;background:linear-gradient(135deg,#f59e0b,#d97706);color:#1f1302;font-size:13px;font-weight:900;cursor:pointer;">' + bUnlock + '</button>'
           : '') +
         '<div id="wtEstStatus" style="margin-top:10px;font-size:11.5px;font-weight:700;color:#38bdf8;white-space:pre-line;min-height:16px;"></div>' +
       '</div>';
@@ -2011,15 +2135,15 @@
         }
         var mode = btn.getAttribute("data-est-mode");
         var stEl = ov.querySelector("#wtEstStatus");
-        if (stEl) stEl.textContent = "⏳ Đang xuất file vào Download/WaterTech/...";
+        if (stEl) stEl.textContent = vi ? "⏳ Đang xuất file vào Download/WaterTech/..." : "⏳ Exporting files...";
         var res = await runMasterEstimateExport(mode);
         if (stEl) {
           if (res && res.ok) {
             stEl.style.color = "#34d399";
-            stEl.textContent = "✅ Hoàn tất!\n" + (res.saved || []).join("\n");
+            stEl.textContent = (vi ? "✅ Hoàn tất!\n" : "✅ Complete!\n") + (res.saved || []).join("\n");
           } else {
             stEl.style.color = "#f87171";
-            stEl.textContent = "⚠️ Lỗi: " + ((res && res.error) || "không xác định");
+            stEl.textContent = U().errPrefix + ((res && res.error) || (vi ? "không xác định" : "unknown"));
           }
         }
       });
