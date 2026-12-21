@@ -1,0 +1,3509 @@
+/**
+ * WaterTech Explained — Native Offline 3D Studio (Android & iOS Tauri v2)
+ * Upgrades `custom_process_builder.html`'s 3D Cutaway with native-first GPU superpowers:
+ *   1. 100% Offline Three.js WebGL (served directly from Rust binary — 0ms latency, works offline)
+ *   2. Live 3D Section Clipping Slider (X-axis length / Y-axis depth real-time concrete slicer)
+ *   3. Custom Land Footprint 3D Boundary Box (Length x Width m) with live Green/Red fit alert
+ *   4. Quick Architectural Camera Views (3D Iso, Top Plan, Side Section, Walk-through, Auto-Spin 360°)
+ *   5. 3D Raycaster Tap-to-Inspect any tank (highlights tank + floating HUD with LxBxH, m³, HRT)
+ *   6. Native Rust HD PNG Export (Download/WaterTech/) & persistent Rust ProjectVault mirror
+ */
+(function () {
+  if (location.search.indexOf('capture=1') !== -1 || window.__WT_NATIVE_3D_STUDIO__) return;
+  window.__WT_NATIVE_3D_STUDIO__ = true;
+
+  var STUDIO_CSS = `
+    #wt-3d-studio-bar {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px 10px;
+      background: var(--card, #0a1829);
+      border-top: 1px solid var(--border, #1a3550);
+      border-bottom: 1px solid var(--border, #1a3550);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    #wt-3d-studio-bar.active { display: flex; }
+    .wt-3ds-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .wt-3ds-row::-webkit-scrollbar { display: none; }
+    .wt-3ds-row.wrap { flex-wrap: wrap; overflow-x: visible; }
+    .wt-3ds-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hi, #2b547c);
+      background: var(--card2, #0d2036);
+      color: var(--fg, #eaf4fc);
+      font: 700 11px/1.2 system-ui, -apple-system, sans-serif;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .wt-3ds-btn.active {
+      background: var(--primary, #0284c7);
+      border-color: var(--primary, #38bdf8);
+      color: var(--on-primary, #ffffff);
+    }
+    .wt-3ds-slider-wrap {
+      flex: 1 1 170px;
+      min-width: 150px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 10px;
+      background: var(--card2, #081322);
+      border: 1px solid var(--border, #1a3550);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--fg, #eaf4fc);
+    }
+    .wt-3ds-slider-wrap input[type="range"] {
+      flex: 1 1 auto;
+      min-width: 72px;
+      accent-color: var(--primary, #38bdf8);
+    }
+    .wt-3ds-land-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 10px;
+      background: var(--card2, #081322);
+      border: 1px solid var(--border, #1a3550);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--fg, #eaf4fc);
+      flex-wrap: wrap;
+    }
+    .wt-3ds-land-wrap input[type="number"] {
+      width: 48px;
+      padding: 3px 5px;
+      border-radius: 6px;
+      border: 1px solid var(--border-hi, #2b547c);
+      background: var(--card, #0a1829);
+      color: var(--fg, #eaf4fc);
+      font: 700 11.5px/1.1 "JetBrains Mono", monospace;
+      text-align: center;
+    }
+    .wt-3ds-depth-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 10px;
+      background: var(--card2, #081322);
+      border: 1px solid var(--border, #1a3550);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--fg, #eaf4fc);
+      white-space: nowrap;
+    }
+    .wt-3ds-step {
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 7px;
+      border: 1px solid var(--border-hi, #2b547c);
+      background: var(--card, #0a1829);
+      color: var(--fg, #eaf4fc);
+      font: 800 14px/1 system-ui, sans-serif;
+      cursor: pointer;
+      padding: 0;
+    }
+    .wt-3ds-step:active {
+      background: var(--primary, #0284c7);
+      color: #ffffff;
+    }
+    .wt-3ds-depth-val {
+      min-width: 38px;
+      text-align: center;
+      font: 800 11.5px/1.1 "JetBrains Mono", monospace;
+      color: var(--primary, #38bdf8);
+      cursor: pointer;
+    }
+    .wt-3ds-fit-badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font: 800 11px/1.2 system-ui, -apple-system, sans-serif;
+      white-space: nowrap;
+    }
+    .wt-3ds-fit-badge.ok {
+      background: rgba(16, 185, 129, 0.16);
+      color: #059669;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+    html[data-wt-mode="dark"] .wt-3ds-fit-badge.ok { color: #34d399; }
+    .wt-3ds-fit-badge.warn {
+      background: rgba(239, 68, 68, 0.16);
+      color: #dc2626;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+    html[data-wt-mode="dark"] .wt-3ds-fit-badge.warn { color: #f87171; }
+    .wt-3ds-autofit-btn {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #f59e0b;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      font: 800 11px/1.2 system-ui, -apple-system, sans-serif;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.35);
+    }
+    .wt-3ds-autofit-btn.show { display: inline-flex; }
+    #wt-3d-tap-hud {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      max-width: 460px;
+      z-index: 30;
+      display: none;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 12px;
+      background: var(--panel, rgba(6, 16, 29, 0.94));
+      border: 1px solid var(--primary, #38bdf8);
+      color: var(--fg, #eaf4fc);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(8px);
+      font: 600 11.5px/1.38 system-ui, -apple-system, sans-serif;
+      pointer-events: auto;
+    }
+    #wt-3d-tap-hud.show { display: flex; }
+    #wt-3d-tap-hud strong {
+      font-family: "JetBrains Mono", monospace;
+      color: var(--primary, #38bdf8);
+    }
+    .wt-3d-hud-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 3px;
+      font-size: 11px;
+    }
+    .wt-3d-hud-tag {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font: 800 10px/1.3 system-ui, sans-serif;
+      white-space: nowrap;
+    }
+    .wt-3d-hud-tag.civil {
+      background: rgba(245, 158, 11, 0.18);
+      color: #b45309;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+    html[data-wt-mode="dark"] .wt-3d-hud-tag.civil { color: #fbbf24; }
+    .wt-3d-hud-tag.proc {
+      background: rgba(6, 182, 212, 0.18);
+      color: #0e7490;
+      border: 1px solid rgba(34, 211, 238, 0.45);
+    }
+    html[data-wt-mode="dark"] .wt-3d-hud-tag.proc { color: #22d3ee; }
+    #wt-3d-tap-close {
+      border: none;
+      background: transparent;
+      color: var(--muted, #94a3b8);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+    #wt-3d-legend {
+      display: none;
+      flex-direction: column;
+      background: var(--card2, #081322);
+      border-top: 1px solid var(--border, #1a3550);
+      color: var(--fg, #eaf4fc);
+      font: 600 10.5px/1.35 system-ui, -apple-system, sans-serif;
+    }
+    body.wt-3d-active #wt-3d-legend { display: flex; }
+    .wt-3d-leg-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      cursor: pointer;
+      user-select: none;
+    }
+    .wt-3d-leg-strip::-webkit-scrollbar { display: none; }
+    .wt-3d-leg-chip {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      font-size: 10.5px;
+    }
+    .wt-3d-leg-more {
+      margin-left: auto;
+      flex: 0 0 auto;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hi, #2b547c);
+      background: var(--card, #0a1829);
+      color: var(--primary, #38bdf8);
+      font: 800 10px/1.2 system-ui, sans-serif;
+      white-space: nowrap;
+    }
+    .wt-3d-leg-body {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 4px 12px;
+      padding: 6px 10px 8px;
+      border-top: 1px dashed var(--border, rgba(148, 163, 184, 0.25));
+    }
+    #wt-3d-legend.collapsed .wt-3d-leg-body { display: none; }
+    .wt-3d-leg-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .wt-3d-leg-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      flex: 0 0 8px;
+      margin-top: 3px;
+    }
+    .wt-3d-leg-k {
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .wt-3d-leg-v {
+      opacity: 0.88;
+    }
+    body.wt-3d-active #stage3d.active {
+      position: absolute !important;
+      inset: 0 !important;
+      z-index: 12 !important;
+      display: block !important;
+      width: 100% !important;
+      height: 100% !important;
+    }
+    body.wt-3d-active #sim {
+      visibility: hidden !important;
+    }
+    body.wt-3d-active .wt-ci-bar,
+    body.wt-3d-active .wt-ci-rot-tip,
+    body.wt-3d-active .wt-ci-rotate-tip,
+    body.wt-3d-active #btn3dSnap {
+      display: none !important;
+    }
+    #wt-3d-export-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%);
+      z-index: 2147483001;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(6, 20, 36, 0.95);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      color: #e2e8f0;
+      font: 700 12px/1.3 system-ui, -apple-system, sans-serif;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+      max-width: calc(100vw - 24px);
+      text-align: center;
+    }
+    /* Fix right-edge clipping of #vipModeBadge ("Dùng thử miễn phí") & tidy #controls brief layout */
+    #controls {
+      box-sizing: border-box !important;
+      overflow-x: hidden !important;
+    }
+    #controls .panel-head {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 6px !important;
+      width: 100% !important;
+      padding-right: 4px !important;
+      box-sizing: border-box !important;
+    }
+    #controls .vip-badge {
+      flex: 0 0 auto !important;
+      white-space: nowrap !important;
+      max-width: 100% !important;
+      padding: 3px 10px !important;
+      box-sizing: border-box !important;
+    }
+    .wt-brief-card {
+      background: var(--card2, #0d2036);
+      border: 1px solid var(--border-hi, #24486b);
+      border-radius: 11px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .wt-3ds-layer-lbl {
+      flex: 0 0 auto;
+      font: 800 10.5px/1.2 system-ui, sans-serif;
+      color: var(--muted, #94a3b8);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    .wt-3ds-layer-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border, #1f4062);
+      background: var(--input-bg, #071322);
+      color: var(--muted, #94a3b8);
+      font: 700 10.5px/1.2 system-ui, sans-serif;
+      cursor: pointer;
+      white-space: nowrap;
+      opacity: 0.62;
+    }
+    .wt-3ds-layer-btn.on {
+      opacity: 1;
+      color: var(--fg, #f8fafc);
+      border-color: var(--layer-col, #38bdf8);
+      background: color-mix(in srgb, var(--layer-col, #38bdf8) 18%, var(--card2, #0d2036));
+    }
+    .wt-3ds-export-btn {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid #10b981;
+      background: linear-gradient(135deg, #059669, #0284c7);
+      color: #ffffff;
+      font: 800 11px/1.2 system-ui, sans-serif;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.28);
+    }
+    .wt-3ds-export-btn.est {
+      border-color: #f59e0b;
+      background: linear-gradient(135deg, #d97706, #ea580c);
+      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.28);
+    }
+    .wt-dossier-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-top: 2px;
+    }
+    .wt-dossier-act {
+      border-radius: 8px;
+      padding: 9px 9px;
+      font: 800 11.5px/1.25 system-ui, sans-serif;
+      cursor: pointer;
+      border: 1px solid #10b981;
+      background: linear-gradient(135deg, #059669, #0284c7);
+      color: #ffffff;
+      text-align: center;
+    }
+    .wt-dossier-act.est {
+      border-color: #f59e0b;
+      background: linear-gradient(135deg, #d97706, #ea580c);
+    }
+  `;
+
+  function injectStudioCss() {
+    if (document.getElementById("wt-3d-studio-css")) return;
+    var st = document.createElement("style");
+    st.id = "wt-3d-studio-css";
+    st.textContent = STUDIO_CSS;
+    (document.head || document.documentElement).appendChild(st);
+  }
+
+  function getLang() {
+    try {
+      var raw = (window.WaterTechI18n && typeof window.WaterTechI18n.getLang === "function")
+        ? window.WaterTechI18n.getLang()
+        : (localStorage.getItem("wt_lang") || "vi");
+      var base = String(raw || "vi").toLowerCase().slice(0, 2);
+      return ["vi", "en", "es", "ja", "zh"].indexOf(base) !== -1 ? base : "en";
+    } catch (_) {
+      return "vi";
+    }
+  }
+
+  function isVi() { return getLang() === "vi"; }
+
+  var STUDIO_I18N = {
+    vi: {
+      building: "Đang dựng mô hình 3D Offline…",
+      camIso: "🧊 Góc 3D", camTop: "🗺️ Mặt bằng", camSide: "✂️ Mặt cắt", camWalk: "🚶 Đi dạo",
+      dimSmart: "📏 KT: Thông minh", dimOverall: "📏 KT: Tổng", dimOff: "📏 KT: Tắt",
+      spin: "🔄 Tự xoay", savePng: "📷 Lưu ảnh 3D",
+      slice: "✂️ Cắt lớp", axisX: "Dọc", axisY: "Sâu",
+      depthLbl: "↕ Sâu H", depthTip: "Chiều sâu phủ bì H (tăng H tự thu gọn mặt bằng giữ nguyên thể tích hữu ích)",
+      depthReset: "Chạm để về mặc định",
+      landBtn: "📐 Khu đất (m)", autoFit: "⚡ Tự khớp đất",
+      plantL: "Trạm L", plantB: "Trạm B", plantH: "H phủ bì",
+      siteLbl: "Đất", outerShort: "pb",
+      fits: "✓ Vừa đất", spare: "dư", over: "⚠️ Vượt",
+      pinnedTag: "📌 Đang chọn", autoTag: "🎯 Tự nhận diện", zoomBtn: "🔍 Soi gần",
+      civilRow: "🏗️ Xây dựng (Phủ bì)", procRow: "⚗️ Công nghệ (Hữu ích)", wallLbl: "thành",
+      legTitle: "📖 Chú thích ký hiệu",
+      legOverallK: "Trạm L, B, H", legOverallV: "Kích thước phủ bì toàn khối bể (Xây dựng)",
+      legSiteK: "Đất (m)", legSiteV: "Ranh giới dài × rộng khu đất",
+      legCivilK: "l, b (pb)", legCivilV: "Dài × rộng phủ bì bể đang xem (gồm thành t)",
+      legProcK: "Hw / FB", legProcV: "Chiều sâu nước hữu ích / Cao độ bảo vệ",
+      legHrtK: "HRT (h)", legHrtV: "Thời gian lưu thủy lực = V hữu ích / Q",
+      legWallK: "t (m)", legWallV: "Chiều dày thành BTCT (lọt lòng = phủ bì − 2t)",
+      kpiFlow: "Q / CÔNG NGHỆ", kpiVol: "THỂ TÍCH / DIỆN TÍCH",
+      roofHouseLbl: "Nhà điều hành / Thổi khí",
+      pdfSaved: "✅ Đã xuất PDF: ", pdfErr: "⚠️ Lỗi xuất PDF: ", csvSaved: "✅ Đã lưu file: ",
+      layerLbl: "Layer:", laySite: "🗺️ Đất", layCivil: "🧱 Xây dựng", layProc: "💧 Công nghệ", layMe: "⚙️ Cơ điện", layElec: "⚡ Điện/ICA",
+      btnDossier: "📑 Lô bản vẽ PDF", btnMasterEst: "💰 Dự toán (PDF/G8)",
+      ocLbl: "OC-101 · Khử mùi", chLbl: "CH-201 · Châm Clorin", sdLbl: "SD-301 · Ép bùn", mccLbl: "MCC-401 · Tủ điện PLC",
+      tanks: {
+        screen: "Song chắn rác & tách cát", neut: "Trung hòa pH", eq: "Bể điều hòa",
+        coag: "Keo tụ tạo bông", daf: "Tuyển nổi DAF", uasb: "Kỵ khí UASB",
+        anoxic: "Bể thiếu khí Anoxic", clar: "Bể lắng thứ cấp", aop: "Oxy hóa bậc cao AOP",
+        reuse: "Màng lọc UF + RO", disinf: "Khử trùng (Cl₂/UV)", sludge: "Bể nén bùn", sludge_hold: "Bể nén bùn",
+        bio_MBBR: "Sinh học MBBR", bio_MBR: "Màng sinh học MBR", bio_SBR: "Bể phản ứng SBR", bio_CAS: "Aerotank (CAS)"
+      }
+    },
+    en: {
+      building: "Building Offline 3D Studio…",
+      camIso: "🧊 3D Iso", camTop: "🗺️ Top Plan", camSide: "✂️ Section", camWalk: "🚶 Walk",
+      dimSmart: "📏 Dims: Smart", dimOverall: "📏 Dims: Overall", dimOff: "📏 Dims: Off",
+      spin: "🔄 Auto-Spin", savePng: "📷 Save 3D PNG",
+      slice: "✂️ Slice", axisX: "X", axisY: "Y",
+      depthLbl: "↕ Depth H", depthTip: "Outer tank depth H (deeper tanks shrink footprint at constant working volume)",
+      depthReset: "Tap to reset default",
+      landBtn: "📐 My Site (m)", autoFit: "⚡ Auto-Fit",
+      plantL: "Plant L", plantB: "Plant B", plantH: "Outer H",
+      siteLbl: "Site", outerShort: "out",
+      fits: "✓ Fits", spare: "free", over: "⚠️ Over",
+      pinnedTag: "📌 Focused", autoTag: "🎯 Auto-Focus", zoomBtn: "🔍 Zoom",
+      civilRow: "🏗️ Civil (Outer)", procRow: "⚗️ Process (Effective)", wallLbl: "wall",
+      legTitle: "📖 Symbol Legend",
+      legOverallK: "Plant L, B, H", legOverallV: "Overall concrete monolith outer dims (Civil)",
+      legSiteK: "Site (m)", legSiteV: "Available land boundary length × width",
+      legCivilK: "l, b (out)", legCivilV: "Focused tank outer dims incl. wall thickness t",
+      legProcK: "Hw / FB", legProcV: "Effective water depth / Freeboard (Process)",
+      legHrtK: "HRT (h)", legHrtV: "Hydraulic Retention Time = V effective / Q",
+      legWallK: "t (m)", legWallV: "RC wall thickness (inner clear = outer − 2t)",
+      kpiFlow: "Q / CORE", kpiVol: "VOL / AREA",
+      roofHouseLbl: "Blower / Control House",
+      pdfSaved: "✅ Saved PDF: ", pdfErr: "⚠️ PDF export error: ", csvSaved: "✅ Saved file: ",
+      layerLbl: "Layers:", laySite: "🗺️ Site", layCivil: "🧱 Civil", layProc: "💧 Process", layMe: "⚙️ M&E", layElec: "⚡ Elec/ICA",
+      btnDossier: "📑 Drawing Set PDF", btnMasterEst: "💰 Master Estimate",
+      ocLbl: "OC-101 · Odor Control", chLbl: "CH-201 · Cl₂ Dosing", sdLbl: "SD-301 · Dewatering", mccLbl: "MCC-401 · PLC Panel",
+      tanks: {
+        screen: "Fine Screen & Grit", neut: "pH Neutralization", eq: "Equalization Tank",
+        coag: "Coag / Floc Settler", daf: "5-Bar DAF Unit", uasb: "UASB Biogas",
+        anoxic: "Anoxic Selector", clar: "Secondary Clarifier", aop: "Fenton / Ozone AOP",
+        reuse: "UF + Split RO", disinf: "Disinfection (Cl₂/UV)", sludge: "Sludge Holding", sludge_hold: "Sludge Holding",
+        bio_MBBR: "MBBR Bioreactor", bio_MBR: "MBR Membrane Tank", bio_SBR: "SBR Reactor", bio_CAS: "Aerobic CAS"
+      }
+    },
+    es: {
+      building: "Construyendo Estudio 3D Offline…",
+      camIso: "🧊 3D Iso", camTop: "🗺️ Planta", camSide: "✂️ Corte", camWalk: "🚶 Recorrer",
+      dimSmart: "📏 Cotas: Smart", dimOverall: "📏 Cotas: Total", dimOff: "📏 Cotas: Off",
+      spin: "🔄 Rotar", savePng: "📷 Guardar PNG",
+      slice: "✂️ Corte", axisX: "X", axisY: "Y",
+      depthLbl: "↕ Prof. H", depthTip: "Profundidad exterior H (mayor H reduce área a volumen útil constante)",
+      depthReset: "Tocar para restablecer",
+      landBtn: "📐 Terreno (m)", autoFit: "⚡ Auto-Ajuste",
+      plantL: "Planta L", plantB: "Planta B", plantH: "H ext.",
+      siteLbl: "Terreno", outerShort: "ext",
+      fits: "✓ Cabe", spare: "libre", over: "⚠️ Excede",
+      pinnedTag: "📌 Seleccionado", autoTag: "🎯 Auto-Enfoque", zoomBtn: "🔍 Acercar",
+      civilRow: "🏗️ Civil (Exterior)", procRow: "⚗️ Proceso (Útil)", wallLbl: "muro",
+      legTitle: "📖 Leyenda técnica",
+      legOverallK: "Planta L, B, H", legOverallV: "Dimensiones exteriores totales (Obra civil)",
+      legSiteK: "Terreno (m)", legSiteV: "Límite del lote disponible",
+      legCivilK: "l, b (ext)", legCivilV: "Dimensiones exteriores del tanque (incl. muro t)",
+      legProcK: "Hw / FB", legProcV: "Tirante útil de agua / Borde libre (Proceso)",
+      legHrtK: "HRT (h)", legHrtV: "Tiempo de retención hidráulica = V útil / Q",
+      legWallK: "t (m)", legWallV: "Espesor muro hormigón (interno = ext − 2t)",
+      kpiFlow: "Q / PROCESO", kpiVol: "VOL / ÁREA",
+      roofHouseLbl: "Sala Sopladores / Control",
+      pdfSaved: "✅ PDF guardado: ", pdfErr: "⚠️ Error PDF: ", csvSaved: "✅ Archivo guardado: ",
+      layerLbl: "Capas:", laySite: "🗺️ Lote", layCivil: "🧱 Civil", layProc: "💧 Proceso", layMe: "⚙️ M&E", layElec: "⚡ Eléc/ICA",
+      btnDossier: "📑 Planos PDF", btnMasterEst: "💰 Presupuesto",
+      ocLbl: "OC-101 · Desodoriz.", chLbl: "CH-201 · Cloro", sdLbl: "SD-301 · Deshidr.", mccLbl: "MCC-401 · Tablero PLC",
+      tanks: {
+        screen: "Tamiz y desarenador", neut: "Neutralización pH", eq: "Ecualización",
+        coag: "Coagulación / Floc.", daf: "Flotación DAF", uasb: "Reactor UASB",
+        anoxic: "Tanque Anóxico", clar: "Clarificador Sec.", aop: "Oxidación AOP",
+        reuse: "UF + Ósmosis RO", disinf: "Desinfección Cl₂/UV", sludge: "Espesador lodos", sludge_hold: "Espesador lodos",
+        bio_MBBR: "Bioreactor MBBR", bio_MBR: "Membranas MBR", bio_SBR: "Reactor SBR", bio_CAS: "Lodos Act. CAS"
+      }
+    },
+    ja: {
+      building: "オフライン3Dスタジオを構築中…",
+      camIso: "🧊 3D視点", camTop: "🗺️ 平面図", camSide: "✂️ 断面図", camWalk: "🚶 ウォーク",
+      dimSmart: "📏 寸法: スマート", dimOverall: "📏 寸法: 全体", dimOff: "📏 寸法: オフ",
+      spin: "🔄 自動回転", savePng: "📷 3D保存",
+      slice: "✂️ 断面スライス", axisX: "縦", axisY: "深",
+      depthLbl: "↕ 水槽深 H", depthTip: "躯体深さH（深くすると有効容積を維持しつつ敷地面積を縮小）",
+      depthReset: "タップで初期化",
+      landBtn: "📐 敷地 (m)", autoFit: "⚡ 自動適合",
+      plantL: "躯体 L", plantB: "躯体 B", plantH: "躯体 H",
+      siteLbl: "敷地", outerShort: "外寸",
+      fits: "✓ 敷地適合", spare: "余剰", over: "⚠️ 超過",
+      pinnedTag: "📌 選択中", autoTag: "🎯 自動フォーカス", zoomBtn: "🔍 拡大",
+      civilRow: "🏗️ 土木（外寸）", procRow: "⚗️ 処理（有効内寸）", wallLbl: "壁厚",
+      legTitle: "📖 記号凡例",
+      legOverallK: "躯体 L, B, H", legOverallV: "コンクリート躯体全体外寸（土木）",
+      legSiteK: "敷地 (m)", legSiteV: "設定敷地の境界寸法",
+      legCivilK: "l, b (外寸)", legCivilV: "注目槽の躯体外寸（壁厚t含む）",
+      legProcK: "Hw / FB", legProcV: "有効水深 / 余裕高（処理設計）",
+      legHrtK: "HRT (h)", legHrtV: "水理学的滞留時間 = 有効容積 / Q",
+      legWallK: "t (m)", legWallV: "RC壁厚（有効内寸 = 外寸 − 2t）",
+      kpiFlow: "Q / 処理方式", kpiVol: "容積 / 面積",
+      roofHouseLbl: "管理棟 / ブロワー室",
+      pdfSaved: "✅ PDF保存完了: ", pdfErr: "⚠️ PDF出力エラー: ", csvSaved: "✅ 保存完了: ",
+      layerLbl: "レイヤー:", laySite: "🗺️ 敷地", layCivil: "🧱 土木", layProc: "💧 処理", layMe: "⚙️ 機械", layElec: "⚡ 電気",
+      btnDossier: "📑 図面一式PDF", btnMasterEst: "💰 総括見積",
+      ocLbl: "OC-101 · 脱臭装置", chLbl: "CH-201 · 塩素注入", sdLbl: "SD-301 · 脱水機", mccLbl: "MCC-401 · 制御盤",
+      tanks: {
+        screen: "細目スクリーン・沈砂", neut: "pH中和槽", eq: "流量調整槽",
+        coag: "凝集沈殿槽", daf: "加圧浮上DAF", uasb: "嫌気性UASB",
+        anoxic: "無酸素槽", clar: "最終沈殿池", aop: "促進酸化AOP",
+        reuse: "UF + RO膜処理", disinf: "消毒槽 (Cl₂/UV)", sludge: "汚泥貯留槽", sludge_hold: "汚泥貯留槽",
+        bio_MBBR: "MBBR生物反応槽", bio_MBR: "MBR膜分離槽", bio_SBR: "SBR反応槽", bio_CAS: "標準活性汚泥CAS"
+      }
+    },
+    zh: {
+      building: "正在构建离线 3D 工作室…",
+      camIso: "🧊 3D视角", camTop: "🗺️ 平面图", camSide: "✂️ 剖面图", camWalk: "🚶 漫游",
+      dimSmart: "📏 标注: 智能", dimOverall: "📏 标注: 总尺寸", dimOff: "📏 标注: 关闭",
+      spin: "🔄 自动旋转", savePng: "📷 保存3D图",
+      slice: "✂️ 剖切", axisX: "纵向", axisY: "深度",
+      depthLbl: "↕ 池深 H", depthTip: "池体外高 H（加深池体可在保持有效容积不变下缩小占地）",
+      depthReset: "点击恢复默认",
+      landBtn: "📐 用地 (m)", autoFit: "⚡ 一键适配",
+      plantL: "池体 L", plantB: "池体 B", plantH: "外高 H",
+      siteLbl: "用地", outerShort: "外包",
+      fits: "✓ 符合用地", spare: "余量", over: "⚠️ 超界",
+      pinnedTag: "📌 已选中", autoTag: "🎯 智能聚焦", zoomBtn: "🔍 放大",
+      civilRow: "🏗️ 土建 (外包尺寸)", procRow: "⚗️ 工艺 (有效净尺寸)", wallLbl: "池壁",
+      legTitle: "📖 工程图例",
+      legOverallK: "池体 L, B, H", legOverallV: "水池土建总外包尺寸（施工用）",
+      legSiteK: "用地 (m)", legSiteV: "规划红线长 × 宽边界",
+      legCivilK: "l, b (外包)", legCivilV: "当前聚焦池外包尺寸（含壁厚 t）",
+      legProcK: "Hw / FB", legProcV: "有效水深 / 超高保护高度（工艺用）",
+      legHrtK: "HRT (h)", legHrtV: "水力停留时间 = 有效容积 / Q",
+      legWallK: "t (m)", legWallV: "混凝土池壁厚（净尺寸 = 外包 − 2t）",
+      kpiFlow: "Q / 工艺", kpiVol: "容积 / 占地",
+      roofHouseLbl: "风机房 / 控制室",
+      pdfSaved: "✅ PDF 已保存: ", pdfErr: "⚠️ PDF 导出失败: ", csvSaved: "✅ 文件已保存: ",
+      layerLbl: "图层:", laySite: "🗺️ 红线", layCivil: "🧱 土建", layProc: "💧 工艺", layMe: "⚙️ 机电", layElec: "⚡ 电气",
+      btnDossier: "📑 成套图纸PDF", btnMasterEst: "💰 总概算(G8)",
+      ocLbl: "OC-101 · 除臭系统", chLbl: "CH-201 · 加氯间", sdLbl: "SD-301 · 脱水机", mccLbl: "MCC-401 · 自控柜",
+      tanks: {
+        screen: "细格栅与沉砂池", neut: "pH 中和池", eq: "调节池",
+        coag: "混凝沉淀池", daf: "气浮池 DAF", uasb: "厌氧 UASB",
+        anoxic: "缺氧池 Anoxic", clar: "二沉池", aop: "高级氧化 AOP",
+        reuse: "UF + RO 回用", disinf: "消毒池 (Cl₂/UV)", sludge: "污泥浓缩池", sludge_hold: "污泥浓缩池",
+        bio_MBBR: "MBBR 生化池", bio_MBR: "MBR 膜池", bio_SBR: "SBR 反应池", bio_CAS: "好氧池 CAS"
+      }
+    }
+  };
+
+  function T() { return STUDIO_I18N[getLang()] || STUDIO_I18N.en; }
+
+  function localizeTankName(tk) {
+    var dict = T().tanks || {};
+    var pid = String((tk && (tk.parentId || tk.zone)) || "").toLowerCase();
+    var rawName = String((tk && tk.name) || "").replace(/\s*\([^)]*m[³3][^)]*\)\s*/gi, "").trim();
+    if (pid === "bio" || pid === "mbbr") {
+      var up = rawName.toUpperCase();
+      var activeBio = document.querySelector("#bioRow .bio-btn.active");
+      var mode = activeBio ? String(activeBio.getAttribute("data-bio") || "").toUpperCase() : "";
+      if (up.indexOf("MBR") !== -1 || mode === "MBR") return dict.bio_MBR || rawName;
+      if (up.indexOf("SBR") !== -1 || mode === "SBR") return dict.bio_SBR || rawName;
+      if (up.indexOf("CAS") !== -1 || mode === "CAS") return dict.bio_CAS || rawName;
+      return dict.bio_MBBR || rawName;
+    }
+    if (dict[pid]) return dict[pid];
+    var low = rawName.toLowerCase();
+    if (low.indexOf("clarif") !== -1) return dict.clar || rawName;
+    if (low.indexOf("screen") !== -1) return dict.screen || rawName;
+    if (low.indexOf("equal") !== -1) return dict.eq || rawName;
+    if (low.indexOf("anox") !== -1) return dict.anoxic || rawName;
+    if (low.indexOf("disinf") !== -1) return dict.disinf || rawName;
+    if (low.indexOf("sludge") !== -1) return dict.sludge || rawName;
+    return rawName || (tk && tk.code) || "Tank";
+  }
+
+  function showToast(msg) {
+    var old = document.getElementById("wt-3d-export-toast");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var el = document.createElement("div");
+    el.id = "wt-3d-export-toast";
+    el.textContent = msg;
+    document.body.appendChild(el);
+    setTimeout(function () {
+      if (el.parentNode) el.parentNode.removeChild(el);
+    }, 3600);
+  }
+
+  function hexToInt(hex, fallback) {
+    if (typeof hex === "number") return hex;
+    var clean = String(hex || "").replace("#", "").trim();
+    if (/^[0-9a-f]{6}$/i.test(clean)) return parseInt(clean, 16);
+    return fallback !== undefined ? fallback : 0x0ea5e9;
+  }
+
+  function tankTintHex(tk) {
+    if (tk.stroke && /^#/.test(tk.stroke)) return tk.stroke;
+    var map = {
+      screen: "#64748b", neut: "#f43f5e", eq: "#f59e0b", coag: "#eab308",
+      daf: "#f97316", uasb: "#8b5cf6", anoxic: "#a855f7", bio: "#10b981",
+      mbbr: "#10b981", clar: "#38bdf8", aop: "#ec4899", reuse: "#06b6d4",
+      disinf: "#22d3ee", sludge: "#92400e", sludge_hold: "#92400e"
+    };
+    return map[tk.parentId] || map[tk.zone] || "#0ea5e9";
+  }
+
+  var _threeModPromise = null;
+  function loadOfflineThree() {
+    if (_threeModPromise) return _threeModPromise;
+    _threeModPromise = Promise.all([
+      import("three"),
+      import("three/addons/controls/OrbitControls.js")
+    ]).then(function (mods) {
+      return { THREE: mods[0], OrbitControls: mods[1].OrbitControls };
+    }).catch(function (err) {
+      _threeModPromise = null;
+      throw err;
+    });
+    return _threeModPromise;
+  }
+
+  function makeTankSprite(THREE, code, sub, isLight) {
+    var c = document.createElement("canvas");
+    c.dataset.wtThemeNative = "1";
+    c.width = 304;
+    c.height = 98;
+    var ctx = c.getContext("2d");
+    ctx.clearRect(0, 0, c.width, c.height);
+    ctx.beginPath();
+    ctx.roundRect(10, 10, c.width - 20, c.height - 20, 14);
+    ctx.fillStyle = isLight ? "rgba(15, 39, 68, 0.92)" : "rgba(6, 17, 31, 0.90)";
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = isLight ? "#0284c7" : "#38bdf8";
+    ctx.stroke();
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = '800 30px "JetBrains Mono", Consolas, monospace';
+    ctx.fillText(code || "TK", c.width / 2, 37);
+    ctx.fillStyle = isLight ? "#bae6fd" : "#93c5fd";
+    var cleanSub = String(sub || "").trim();
+    var fs = 19;
+    ctx.font = '700 ' + fs + 'px Inter, system-ui, sans-serif';
+    while (fs > 13 && ctx.measureText(cleanSub).width > c.width - 40) {
+      fs -= 1;
+      ctx.font = '700 ' + fs + 'px Inter, system-ui, sans-serif';
+    }
+    ctx.fillText(cleanSub, c.width / 2, 67);
+    var tex = new THREE.CanvasTexture(c);
+    var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
+    sp.scale.set(3.45, 1.12, 1);
+    sp.renderOrder = 99;
+    return sp;
+  }
+
+  function disposeGroup(grp) {
+    if (!grp) return;
+    while (grp.children.length) {
+      var ch = grp.children[0];
+      grp.remove(ch);
+      if (ch.children && ch.children.length) disposeGroup(ch);
+      if (ch.geometry && typeof ch.geometry.dispose === "function") ch.geometry.dispose();
+      if (ch.material) {
+        if (ch.material.map && typeof ch.material.map.dispose === "function") ch.material.map.dispose();
+        if (typeof ch.material.dispose === "function") ch.material.dispose();
+      }
+    }
+  }
+
+  function makeDimSprite(THREE, text, style, isLight) {
+    var c = document.createElement("canvas");
+    c.dataset.wtThemeNative = "1";
+    c.width = 344;
+    c.height = 76;
+    var ctx = c.getContext("2d");
+    ctx.clearRect(0, 0, c.width, c.height);
+
+    var bg = isLight ? "rgba(15, 23, 42, 0.90)" : "rgba(6, 17, 31, 0.92)";
+    var stroke = "#38bdf8";
+    var fg = "#ffffff";
+    var sx = 3.35;
+    var sy = 0.78;
+
+    if (style === "overall") {
+      bg = isLight ? "rgba(15, 39, 68, 0.94)" : "rgba(7, 25, 48, 0.94)";
+      stroke = isLight ? "#0284c7" : "#38bdf8";
+      sx = 3.55;
+      sy = 0.78;
+    } else if (style === "detail") {
+      bg = isLight ? "rgba(146, 64, 14, 0.94)" : "rgba(120, 53, 15, 0.94)";
+      stroke = "#fbbf24";
+      sx = 2.05;
+      sy = 0.46;
+    } else if (style === "water") {
+      bg = isLight ? "rgba(14, 116, 144, 0.94)" : "rgba(8, 86, 112, 0.94)";
+      stroke = "#22d3ee";
+      sx = 1.95;
+      sy = 0.44;
+    } else if (style === "site_ok") {
+      bg = "rgba(6, 95, 70, 0.92)";
+      stroke = "#34d399";
+      sx = 3.05;
+      sy = 0.68;
+    } else if (style === "site_warn") {
+      bg = "rgba(153, 27, 27, 0.92)";
+      stroke = "#f87171";
+      sx = 3.05;
+      sy = 0.68;
+    }
+
+    ctx.beginPath();
+    ctx.roundRect(10, 10, c.width - 20, c.height - 20, 14);
+    ctx.fillStyle = bg;
+    ctx.fill();
+    ctx.lineWidth = 3.5;
+    ctx.strokeStyle = stroke;
+    ctx.stroke();
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = fg;
+    var lbl = String(text || "");
+    var fs = 28;
+    ctx.font = '800 ' + fs + 'px "JetBrains Mono", Consolas, monospace';
+    while (fs > 17 && ctx.measureText(lbl).width > c.width - 36) {
+      fs -= 1;
+      ctx.font = '800 ' + fs + 'px "JetBrains Mono", Consolas, monospace';
+    }
+    ctx.fillText(lbl, c.width / 2, c.height / 2 + 1);
+
+    var tex = new THREE.CanvasTexture(c);
+    var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
+    sp.scale.set(sx, sy, 1);
+    sp.renderOrder = (style === "detail" || style === "water") ? 108 : 103;
+    return sp;
+  }
+
+  function addCadDimLine(THREE, group, pA, pB, extDir, extLen, labelText, style, colorHex, isLight) {
+    var dir = new THREE.Vector3().subVectors(pB, pA);
+    var len = dir.length();
+    if (len < 0.05) return;
+    dir.normalize();
+    var ext = extDir.clone().normalize();
+
+    var wA0 = pA.clone().addScaledVector(ext, 0.14);
+    var wA1 = pA.clone().addScaledVector(ext, extLen + 0.34);
+    var wB0 = pB.clone().addScaledVector(ext, 0.14);
+    var wB1 = pB.clone().addScaledVector(ext, extLen + 0.34);
+    var dA = pA.clone().addScaledVector(ext, extLen);
+    var dB = pB.clone().addScaledVector(ext, extLen);
+
+    // Classic 45° architectural CAD tick slashes at both endpoints
+    var tick = dir.clone().add(ext).normalize().multiplyScalar(0.24);
+    var tA0 = dA.clone().sub(tick);
+    var tA1 = dA.clone().add(tick);
+    var tB0 = dB.clone().sub(tick);
+    var tB1 = dB.clone().add(tick);
+
+    var pts = [
+      wA0.x, wA0.y, wA0.z, wA1.x, wA1.y, wA1.z,
+      wB0.x, wB0.y, wB0.z, wB1.x, wB1.y, wB1.z,
+      dA.x, dA.y, dA.z, dB.x, dB.y, dB.z,
+      tA0.x, tA0.y, tA0.z, tA1.x, tA1.y, tA1.z,
+      tB0.x, tB0.y, tB0.z, tB1.x, tB1.y, tB1.z
+    ];
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+    var mat = new THREE.LineBasicMaterial({
+      color: colorHex,
+      transparent: true,
+      opacity: (style === "detail" || style === "water") ? 0.96 : 0.88,
+      depthTest: false
+    });
+    var lines = new THREE.LineSegments(geo, mat);
+    lines.renderOrder = (style === "detail" || style === "water") ? 106 : 101;
+    group.add(lines);
+
+    var mid = dA.clone().add(dB).multiplyScalar(0.5).addScaledVector(ext, 0.22);
+    var sp = makeDimSprite(THREE, labelText, style, isLight);
+    sp.position.copy(mid);
+    group.add(sp);
+  }
+
+  function mountNativeStudio3D(container, initialBp, opts, origMount) {
+    injectStudioCss();
+
+    var disposed = false;
+    var currentBp = initialBp;
+    var xray = true;
+    var roofLifted = false;
+    var isLight = Boolean(opts && opts.isLight);
+    var bgHex = (opts && opts.bgHex) || (isLight ? "#f4f7fb" : "#060e1a");
+
+    // Native 3D Studio interactive state
+    var sliceAxis = "x"; // "x" (length) or "y" (depth)
+    var slicePct = 100;  // 100 = full, <100 = live section cut!
+    var autoSpin = false;
+    var landEnabled = false;
+    var landL = 28;
+    var landB = 16;
+    var customDepthH = null; // null = blueprint default (4.2m above / 4.5m underground), else 3.0..7.0m
+    var depthWarnShown = false;
+    var dimMode = "smart"; // "smart" (Tier 1 Overall + lazy Tier 2 Focused Tank), "overall" (Tier 1 only), "off"
+    // Multi-Discipline CAD/BIM Layer Stacking (locked monolith base + toggleable discipline overlays)
+    var layerVis = { site: true, civil: true, process: true, me: true, elec: true };
+
+    var THREE = null;
+    var renderer = null;
+    var scene = null;
+    var camera = null;
+    var controls = null;
+    var rootGroup = null;
+    var layerGroups = { civil: null, process: null, me: null, elec: null };
+    var landGroup = null;
+    var overallDimGroup = null;
+    var focusDimGroup = null;
+    var selectBox = null;
+    var clipPlaneX = null;
+    var clipPlaneY = null;
+    var built = null;
+    var pickables = [];
+    var rafId = 0;
+    var camGoal = null;
+    var pinnedTankId = null;     // explicit tap-pinned tank id
+    var autoFocusTankId = null;  // smart camera-zoom auto-focused tank id
+    var activeFocusKey = "";     // cache key for lazy-loaded Tier 2 detail dims
+    var lastSmartCheckMs = 0;
+
+    function applyLayerVisibility() {
+      if (layerGroups.civil) layerGroups.civil.visible = Boolean(layerVis.civil);
+      if (layerGroups.process) layerGroups.process.visible = Boolean(layerVis.process);
+      if (layerGroups.me) layerGroups.me.visible = Boolean(layerVis.me);
+      if (layerGroups.elec) layerGroups.elec.visible = Boolean(layerVis.elec);
+      if (landGroup) landGroup.visible = Boolean(layerVis.site && landEnabled);
+      if (overallDimGroup) overallDimGroup.visible = Boolean(dimMode !== "off" && (layerVis.civil || layerVis.site));
+      if (focusDimGroup) focusDimGroup.visible = Boolean(dimMode === "smart" && (layerVis.process || layerVis.civil));
+      if (studioBar) {
+        studioBar.querySelectorAll("[data-layer]").forEach(function (b) {
+          var k = b.getAttribute("data-layer");
+          b.classList.toggle("on", Boolean(layerVis[k]));
+        });
+      }
+    }
+
+    function getEffectiveDims(bp) {
+      var ref = bp || currentBp;
+      var baseL = Number((ref && ref.dimensions && ref.dimensions.L) || 26);
+      var baseB = Number((ref && ref.dimensions && ref.dimensions.B) || 14);
+      var baseD = Number((ref && ref.dimensions && ref.dimensions.depth) || 4.5);
+      var D = customDepthH != null ? customDepthH : baseD;
+      var baseWater = Math.max(2.0, baseD - 0.45);
+      var effWater = Math.max(2.0, D - 0.45);
+      var linScale = Math.max(0.72, Math.min(1.28, Math.sqrt(baseWater / effWater)));
+      return {
+        baseL: baseL,
+        baseB: baseB,
+        baseD: baseD,
+        L: baseL * linScale,
+        B: baseB * linScale,
+        D: D,
+        linScale: linScale
+      };
+    }
+
+    function syncDepthLabel() {
+      var el = document.getElementById("wt3dsHVal");
+      if (!el) return;
+      var dims = getEffectiveDims(currentBp);
+      el.textContent = dims.D.toFixed(1) + "m";
+    }
+
+    function setDepthH(nextH, silent) {
+      var clamped = Math.max(3.0, Math.min(7.0, Math.round(nextH * 2) / 2));
+      customDepthH = clamped;
+      syncDepthLabel();
+      rebuildPlant(false);
+      if (!silent && clamped >= 5.5 && !depthWarnShown) {
+        depthWarnShown = true;
+        showToast(
+          isVi()
+            ? ("📏 H = " + clamped.toFixed(1) + "m · Đã thu gọn mặt bằng giữ nguyên V bể (lưu ý kiểm tra chống đẩy nổi)")
+            : ("📏 H = " + clamped.toFixed(1) + "m · Shrunk footprint at constant volume (verify uplift buoyancy)")
+        );
+      } else if (clamped < 5.5) {
+        depthWarnShown = false;
+      }
+    }
+
+    function minDepthToFit(bp) {
+      var ref = bp || currentBp;
+      if (!ref || !ref.dimensions) return null;
+      var bL = Number(ref.dimensions.L || 24);
+      var bB = Number(ref.dimensions.B || 13);
+      var bD = Number(ref.dimensions.depth || 4.5);
+      var bW = Math.max(2.0, bD - 0.45);
+      var startH = Math.max(3.5, Math.round(bD * 2) / 2);
+      for (var h = startH; h <= 6.51; h += 0.5) {
+        var sc = Math.max(0.72, Math.min(1.28, Math.sqrt(bW / Math.max(2.0, h - 0.45))));
+        var pL = bL * sc;
+        var pB = bB * sc;
+        if ((pL <= landL && pB <= landB) || (pL <= landB && pB <= landL)) {
+          return Number(h.toFixed(1));
+        }
+      }
+      return null;
+    }
+
+    var pendingAutoFitAfterBio = false;
+
+    function completeAutoFitOnBlueprint(bp, switchedMbr) {
+      var vi = isVi();
+      var hFit = minDepthToFit(bp);
+      if (hFit !== null) {
+        customDepthH = hFit;
+        syncDepthLabel();
+        showToast(
+          switchedMbr
+            ? (vi ? ("✅ Đã chuyển MBR + H = " + hFit.toFixed(1) + "m → Khớp khu đất " + landL + "×" + landB + "m!")
+                  : ("✅ Switched to MBR + H = " + hFit.toFixed(1) + "m → Fits " + landL + "×" + landB + "m site!"))
+            : (vi ? ("✅ Đã tăng sâu bể H = " + hFit.toFixed(1) + "m → Khớp khu đất " + landL + "×" + landB + "m!")
+                  : ("✅ Set tank depth H = " + hFit.toFixed(1) + "m → Fits " + landL + "×" + landB + "m site!"))
+        );
+      } else {
+        customDepthH = 6.5;
+        syncDepthLabel();
+        showToast(
+          vi
+            ? "⚠️ Đã chuyển MBR + tăng sâu tối đa H = 6.5m — đất vẫn chật (cần xếp tầng hoặc giảm Q)"
+            : "⚠️ Switched to MBR + max H = 6.5m — site still tight (consider stacked tanks)"
+        );
+      }
+    }
+
+    function autoFitToSite() {
+      var curBioBtn = document.querySelector("#bioRow .bio-btn.active");
+      var curBio = curBioBtn ? curBioBtn.getAttribute("data-bio") : "";
+      var hSame = minDepthToFit(currentBp);
+
+      if (hSame !== null && (curBio === "MBR" || hSame <= 5.5)) {
+        completeAutoFitOnBlueprint(currentBp, false);
+        rebuildPlant(false);
+        return;
+      }
+
+      var mbrBtn = document.querySelector('#bioRow .bio-btn[data-bio="MBR"]');
+      if (curBio !== "MBR" && mbrBtn) {
+        pendingAutoFitAfterBio = true;
+        mbrBtn.click();
+        // Fallback if updateBlueprint ran async or didn't fire synchronously
+        setTimeout(function () {
+          if (pendingAutoFitAfterBio) {
+            pendingAutoFitAfterBio = false;
+            completeAutoFitOnBlueprint(currentBp, true);
+            rebuildPlant(false);
+          }
+        }, 120);
+        return;
+      }
+
+      completeAutoFitOnBlueprint(currentBp, false);
+      rebuildPlant(false);
+    }
+
+    function dimModeLabel() {
+      var s = T();
+      if (dimMode === "smart") return s.dimSmart;
+      if (dimMode === "overall") return s.dimOverall;
+      return s.dimOff;
+    }
+
+    function syncBuilderKpiLabels() {
+      var s = T();
+      document.querySelectorAll(".mob-kpi-label, .kpi-label, .mini-kpi-lbl, .strip-lbl").forEach(function (el) {
+        var txt = (el.textContent || "").trim().toUpperCase();
+        if (txt === "Q / CORE" || txt === "Q / CÔNG NGHỆ" || txt === "Q / PROCESO") el.textContent = s.kpiFlow;
+        else if (txt === "VOL / AREA" || txt === "THỂ TÍCH / DIỆN TÍCH" || txt === "VOL / ÁREA") el.textContent = s.kpiVol;
+      });
+      var strip = document.getElementById("mobKpiStrip") || document.querySelector(".mob-kpi-strip");
+      if (strip) {
+        strip.querySelectorAll("div, span").forEach(function (el) {
+          if (el.children.length) return;
+          var txt = (el.textContent || "").trim().toUpperCase();
+          if (txt === "Q / CORE") el.textContent = s.kpiFlow;
+          else if (txt === "VOL / AREA") el.textContent = s.kpiVol;
+        });
+      }
+    }
+
+    if (document.body) document.body.classList.add("wt-3d-active");
+    container.innerHTML = "";
+
+    var statusEl = document.createElement("div");
+    statusEl.style.cssText = "position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 13px system-ui;color:#94a3b8;pointer-events:none;";
+    statusEl.textContent = T().building;
+    container.appendChild(statusEl);
+
+    var tapHud = document.createElement("div");
+    tapHud.id = "wt-3d-tap-hud";
+    tapHud.innerHTML =
+      '<div id="wt-3d-tap-body"></div>' +
+      '<div style="display:flex;align-items:center;gap:4px;flex-shrink:0;">' +
+        '<button type="button" id="wt-3d-tap-zoom" class="wt-3ds-btn" style="padding:3px 7px;font-size:10.5px;">' + T().zoomBtn + '</button>' +
+        '<button type="button" id="wt-3d-tap-close">✕</button>' +
+      '</div>';
+    container.appendChild(tapHud);
+    tapHud.querySelector("#wt-3d-tap-close").addEventListener("click", function () {
+      pinnedTankId = null;
+      autoFocusTankId = null;
+      applyFocusedTank(null, false);
+    });
+    tapHud.querySelector("#wt-3d-tap-zoom").addEventListener("click", function () {
+      var meta = findTankMetaById(pinnedTankId || autoFocusTankId);
+      if (meta) flyToTank(meta);
+    });
+
+    // Mount Docked 5-language Engineering Symbol Legend right below .canvas-area (ZERO overlap with 3D model!)
+    var canvasArea = container.closest(".canvas-area");
+    var legendEl = document.getElementById("wt-3d-legend");
+    if (!legendEl && canvasArea && canvasArea.parentNode) {
+      legendEl = document.createElement("div");
+      legendEl.id = "wt-3d-legend";
+      legendEl.classList.add("collapsed");
+      canvasArea.parentNode.insertBefore(legendEl, canvasArea.nextSibling);
+    }
+
+    function renderLegend() {
+      if (!legendEl) return;
+      var s = T();
+      var collapsed = legendEl.classList.contains("collapsed");
+      legendEl.innerHTML =
+        '<div class="wt-3d-leg-strip" id="wt3dLegToggle">' +
+          '<span class="wt-3d-leg-chip"><span class="wt-3d-leg-dot" style="background:#38bdf8;margin-top:0;"></span><b>' + s.legOverallK + '</b></span>' +
+          '<span class="wt-3d-leg-chip"><span class="wt-3d-leg-dot" style="background:#10b981;margin-top:0;"></span><b>' + s.legSiteK + '</b></span>' +
+          '<span class="wt-3d-leg-chip"><span class="wt-3d-leg-dot" style="background:#f59e0b;margin-top:0;"></span><b>' + s.legCivilK + '</b></span>' +
+          '<span class="wt-3d-leg-chip"><span class="wt-3d-leg-dot" style="background:#22d3ee;margin-top:0;"></span><b>' + s.legProcK + '</b></span>' +
+          '<span class="wt-3d-leg-chip"><span class="wt-3d-leg-dot" style="background:#a855f7;margin-top:0;"></span><b>HRT</b></span>' +
+          '<span class="wt-3d-leg-chip"><span class="wt-3d-leg-dot" style="background:#94a3b8;margin-top:0;"></span><b>t</b></span>' +
+          '<span class="wt-3d-leg-more">' + s.legTitle + (collapsed ? " ▾" : " ▴") + '</span>' +
+        '</div>' +
+        '<div class="wt-3d-leg-body">' +
+          '<div class="wt-3d-leg-item"><span class="wt-3d-leg-dot" style="background:#38bdf8;"></span><div><span class="wt-3d-leg-k">' + s.legOverallK + ':</span> <span class="wt-3d-leg-v">' + s.legOverallV + '</span></div></div>' +
+          '<div class="wt-3d-leg-item"><span class="wt-3d-leg-dot" style="background:#10b981;"></span><div><span class="wt-3d-leg-k">' + s.legSiteK + ':</span> <span class="wt-3d-leg-v">' + s.legSiteV + '</span></div></div>' +
+          '<div class="wt-3d-leg-item"><span class="wt-3d-leg-dot" style="background:#f59e0b;"></span><div><span class="wt-3d-leg-k">' + s.legCivilK + ':</span> <span class="wt-3d-leg-v">' + s.legCivilV + '</span></div></div>' +
+          '<div class="wt-3d-leg-item"><span class="wt-3d-leg-dot" style="background:#22d3ee;"></span><div><span class="wt-3d-leg-k">' + s.legProcK + ':</span> <span class="wt-3d-leg-v">' + s.legProcV + '</span></div></div>' +
+          '<div class="wt-3d-leg-item"><span class="wt-3d-leg-dot" style="background:#a855f7;"></span><div><span class="wt-3d-leg-k">' + s.legHrtK + ':</span> <span class="wt-3d-leg-v">' + s.legHrtV + '</span></div></div>' +
+          '<div class="wt-3d-leg-item"><span class="wt-3d-leg-dot" style="background:#94a3b8;"></span><div><span class="wt-3d-leg-k">' + s.legWallK + ':</span> <span class="wt-3d-leg-v">' + s.legWallV + '</span></div></div>' +
+        '</div>';
+      var tog = legendEl.querySelector("#wt3dLegToggle");
+      if (tog) {
+        tog.addEventListener("click", function () {
+          legendEl.classList.toggle("collapsed");
+          renderLegend();
+        });
+      }
+    }
+    renderLegend();
+
+    // Mount Native 3D Studio Controls Bar directly below #wt-3d-legend (or .canvas-area)
+    var studioBar = document.getElementById("wt-3d-studio-bar");
+    var anchorEl = legendEl || canvasArea;
+    if (!studioBar && anchorEl && anchorEl.parentNode) {
+      studioBar = document.createElement("div");
+      studioBar.id = "wt-3d-studio-bar";
+      anchorEl.parentNode.insertBefore(studioBar, anchorEl.nextSibling);
+    }
+
+    function renderStudioBar() {
+      if (!studioBar) return;
+      var s = T();
+      var dims = getEffectiveDims(currentBp);
+      studioBar.classList.add("active");
+      studioBar.innerHTML =
+        '<div class="wt-3ds-row">' +
+          '<button type="button" class="wt-3ds-btn" data-cam="iso">' + s.camIso + '</button>' +
+          '<button type="button" class="wt-3ds-btn" data-cam="top">' + s.camTop + '</button>' +
+          '<button type="button" class="wt-3ds-btn" data-cam="side">' + s.camSide + '</button>' +
+          '<button type="button" class="wt-3ds-btn" data-cam="walk">' + s.camWalk + '</button>' +
+          '<button type="button" class="wt-3ds-btn ' + (dimMode !== "off" ? "active" : "") + '" id="wt3dsDimMode">' + dimModeLabel() + '</button>' +
+          '<button type="button" class="wt-3ds-btn ' + (autoSpin ? "active" : "") + '" id="wt3dsSpin">' + s.spin + '</button>' +
+          '<button type="button" class="wt-3ds-btn" id="wt3dsSavePng">' + s.savePng + '</button>' +
+        '</div>' +
+        '<div class="wt-3ds-row wrap">' +
+          '<div class="wt-3ds-slider-wrap">' +
+            '<span>' + s.slice + '</span>' +
+            '<button type="button" class="wt-3ds-btn ' + (sliceAxis === "x" ? "active" : "") + '" data-axis="x" style="padding:2px 7px;">' + s.axisX + '</button>' +
+            '<button type="button" class="wt-3ds-btn ' + (sliceAxis === "y" ? "active" : "") + '" data-axis="y" style="padding:2px 7px;">' + s.axisY + '</button>' +
+            '<input type="range" id="wt3dsSlice" min="15" max="100" value="' + slicePct + '" />' +
+            '<span id="wt3dsSliceVal" style="min-width:32px;text-align:right;font-family:monospace;">' + slicePct + '%</span>' +
+          '</div>' +
+          '<div class="wt-3ds-depth-wrap" title="' + s.depthTip + '">' +
+            '<span>' + s.depthLbl + '</span>' +
+            '<button type="button" class="wt-3ds-step" id="wt3dsHDec" aria-label="Decrease tank depth">−</button>' +
+            '<span class="wt-3ds-depth-val" id="wt3dsHVal" title="' + s.depthReset + '">' + dims.D.toFixed(1) + 'm</span>' +
+            '<button type="button" class="wt-3ds-step" id="wt3dsHInc" aria-label="Increase tank depth">+</button>' +
+          '</div>' +
+          '<div class="wt-3ds-land-wrap">' +
+            '<button type="button" class="wt-3ds-btn ' + (landEnabled ? "active" : "") + '" id="wt3dsLandTog" style="padding:3px 8px;">' + s.landBtn + '</button>' +
+            '<input type="number" id="wt3dsLandL" min="5" max="200" step="1" value="' + landL + '" aria-label="Site Length m" />' +
+            '<span>×</span>' +
+            '<input type="number" id="wt3dsLandB" min="4" max="200" step="1" value="' + landB + '" aria-label="Site Width m" />' +
+            '<span class="wt-3ds-fit-badge ok" id="wt3dsFitBadge"></span>' +
+            '<button type="button" class="wt-3ds-autofit-btn" id="wt3dsAutoFit">' + s.autoFit + '</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="wt-3ds-row">' +
+          '<span class="wt-3ds-layer-lbl">' + s.layerLbl + '</span>' +
+          '<button type="button" class="wt-3ds-layer-btn ' + (layerVis.site ? "on" : "") + '" data-layer="site" style="--layer-col:#10b981;">' + s.laySite + '</button>' +
+          '<button type="button" class="wt-3ds-layer-btn ' + (layerVis.civil ? "on" : "") + '" data-layer="civil" style="--layer-col:#38bdf8;">' + s.layCivil + '</button>' +
+          '<button type="button" class="wt-3ds-layer-btn ' + (layerVis.process ? "on" : "") + '" data-layer="process" style="--layer-col:#22d3ee;">' + s.layProc + '</button>' +
+          '<button type="button" class="wt-3ds-layer-btn ' + (layerVis.me ? "on" : "") + '" data-layer="me" style="--layer-col:#f97316;">' + s.layMe + '</button>' +
+          '<button type="button" class="wt-3ds-layer-btn ' + (layerVis.elec ? "on" : "") + '" data-layer="elec" style="--layer-col:#eab308;">' + s.layElec + '</button>' +
+          '<button type="button" class="wt-3ds-export-btn" id="wt3dsExportDossier">' + s.btnDossier + '</button>' +
+          '<button type="button" class="wt-3ds-export-btn est" id="wt3dsExportMasterEst">' + s.btnMasterEst + '</button>' +
+        '</div>';
+
+      studioBar.querySelectorAll("[data-cam]").forEach(function (b) {
+        b.addEventListener("click", function () { flyToView(b.getAttribute("data-cam")); });
+      });
+
+      studioBar.querySelectorAll("[data-layer]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var key = b.getAttribute("data-layer");
+          layerVis[key] = !layerVis[key];
+          if (key === "site" && layerVis.site && !landEnabled) {
+            landEnabled = true;
+            var lt = document.getElementById("wt3dsLandTog");
+            if (lt) lt.classList.add("active");
+            rebuildLandBoundary();
+          }
+          applyLayerVisibility();
+        });
+      });
+
+      var dBtn = studioBar.querySelector("#wt3dsExportDossier");
+      if (dBtn) {
+        dBtn.addEventListener("click", function () {
+          if (window.WaterTechDossier && typeof window.WaterTechDossier.exportDrawingSetPdf === "function") {
+            window.WaterTechDossier.exportDrawingSetPdf();
+          } else {
+            showToast(isVi() ? "⏳ Đang khởi tạo bộ xuất bản vẽ..." : "⏳ Initializing drawing exporter...");
+          }
+        });
+      }
+
+      var eBtn = studioBar.querySelector("#wt3dsExportMasterEst");
+      if (eBtn) {
+        eBtn.addEventListener("click", function () {
+          if (window.WaterTechDossier && typeof window.WaterTechDossier.exportMasterEstimate === "function") {
+            window.WaterTechDossier.exportMasterEstimate();
+          } else {
+            showToast(isVi() ? "⏳ Đang khởi tạo bộ xuất dự toán G8..." : "⏳ Initializing G8 estimator...");
+          }
+        });
+      }
+      if (window.WaterTechDossier && typeof window.WaterTechDossier.syncVipExportBadges === "function") {
+        window.WaterTechDossier.syncVipExportBadges();
+      }
+
+      var dimBtn = studioBar.querySelector("#wt3dsDimMode");
+      if (dimBtn) {
+        dimBtn.addEventListener("click", function () {
+          dimMode = dimMode === "smart" ? "overall" : dimMode === "overall" ? "off" : "smart";
+          dimBtn.textContent = dimModeLabel();
+          dimBtn.classList.toggle("active", dimMode !== "off");
+          rebuildOverallDims();
+          if (dimMode !== "smart") {
+            applyFocusedTank(null, false);
+          } else {
+            var meta = findTankMetaById(pinnedTankId || autoFocusTankId);
+            if (meta) applyFocusedTank(meta, Boolean(pinnedTankId));
+          }
+        });
+      }
+
+      var spinBtn = studioBar.querySelector("#wt3dsSpin");
+      if (spinBtn) {
+        spinBtn.addEventListener("click", function () {
+          autoSpin = !autoSpin;
+          spinBtn.classList.toggle("active", autoSpin);
+        });
+      }
+
+      var saveBtn = studioBar.querySelector("#wt3dsSavePng");
+      if (saveBtn) {
+        saveBtn.addEventListener("click", saveNativeSnapshot);
+      }
+
+      studioBar.querySelectorAll("[data-axis]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          sliceAxis = b.getAttribute("data-axis");
+          studioBar.querySelectorAll("[data-axis]").forEach(function (x) {
+            x.classList.toggle("active", x === b);
+          });
+          updateClipping();
+        });
+      });
+
+      var sl = studioBar.querySelector("#wt3dsSlice");
+      var slVal = studioBar.querySelector("#wt3dsSliceVal");
+      if (sl) {
+        sl.addEventListener("input", function () {
+          slicePct = Number(sl.value);
+          if (slVal) slVal.textContent = slicePct + "%";
+          updateClipping();
+        });
+      }
+
+      var hDec = studioBar.querySelector("#wt3dsHDec");
+      var hInc = studioBar.querySelector("#wt3dsHInc");
+      var hVal = studioBar.querySelector("#wt3dsHVal");
+      if (hDec) {
+        hDec.addEventListener("click", function () {
+          setDepthH(getEffectiveDims(currentBp).D - 0.5, false);
+        });
+      }
+      if (hInc) {
+        hInc.addEventListener("click", function () {
+          setDepthH(getEffectiveDims(currentBp).D + 0.5, false);
+        });
+      }
+      if (hVal) {
+        hVal.addEventListener("click", function () {
+          customDepthH = null;
+          depthWarnShown = false;
+          syncDepthLabel();
+          rebuildPlant(false);
+        });
+      }
+
+      var landTog = studioBar.querySelector("#wt3dsLandTog");
+      var inpL = studioBar.querySelector("#wt3dsLandL");
+      var inpB = studioBar.querySelector("#wt3dsLandB");
+      var autoFitBtn = studioBar.querySelector("#wt3dsAutoFit");
+      if (landTog) {
+        landTog.addEventListener("click", function () {
+          landEnabled = !landEnabled;
+          landTog.classList.toggle("active", landEnabled);
+          rebuildLandBoundary();
+        });
+      }
+      function onLandChange() {
+        landL = Math.max(5, Number(inpL && inpL.value) || 28);
+        landB = Math.max(4, Number(inpB && inpB.value) || 16);
+        if (!landEnabled) {
+          landEnabled = true;
+          if (landTog) landTog.classList.add("active");
+        }
+        rebuildLandBoundary();
+      }
+      if (inpL) inpL.addEventListener("change", onLandChange);
+      if (inpB) inpB.addEventListener("change", onLandChange);
+      if (autoFitBtn) autoFitBtn.addEventListener("click", autoFitToSite);
+      updateFitBadge();
+      syncBuilderKpiLabels();
+    }
+
+    function updateClipping() {
+      if (!clipPlaneX || !clipPlaneY || !built) return;
+      var L = built.L;
+      var D = built.D;
+      if (slicePct >= 99) {
+        clipPlaneX.constant = 999;
+        clipPlaneY.constant = 999;
+        return;
+      }
+      if (sliceAxis === "x") {
+        // Slice along X from +L/2 down to -L/2
+        var cutX = -L * 0.52 + (slicePct / 100) * (L * 1.04);
+        clipPlaneX.constant = cutX;
+        clipPlaneY.constant = 999;
+      } else {
+        // Slice along Y from top (+3.5) down to bottom (-D)
+        var cutY = -D - 0.1 + (slicePct / 100) * (D + 3.6);
+        clipPlaneX.constant = 999;
+        clipPlaneY.constant = cutY;
+      }
+    }
+
+    function updateFitBadge() {
+      var badge = document.getElementById("wt3dsFitBadge");
+      var autoBtn = document.getElementById("wt3dsAutoFit");
+      if (!badge || !currentBp || !currentBp.dimensions) return;
+      var dims = getEffectiveDims(currentBp);
+      var pL = dims.L;
+      var pB = dims.B;
+      var pD = dims.D;
+      var s = T();
+      if (!landEnabled) {
+        badge.className = "wt-3ds-fit-badge ok";
+        badge.textContent = s.plantL.split(" ")[0] + " " + pL.toFixed(1) + "×" + pB.toFixed(1) + "×" + pD.toFixed(1) + "m";
+        if (autoBtn) autoBtn.classList.remove("show");
+        return;
+      }
+      var fitsNormal = pL <= landL && pB <= landB;
+      var fitsRot = pL <= landB && pB <= landL;
+      var fits = fitsNormal || fitsRot;
+      var plantArea = pL * pB;
+      var siteArea = Math.max(1, landL * landB);
+      var sparePct = Math.round(((siteArea - plantArea) / siteArea) * 100);
+      if (fits) {
+        badge.className = "wt-3ds-fit-badge ok";
+        badge.textContent = s.fits + " (" + pL.toFixed(1) + "×" + pB.toFixed(1) + "m · H " + pD.toFixed(1) + "m · " + s.spare + " " + Math.max(0, sparePct) + "%)";
+        if (autoBtn) autoBtn.classList.remove("show");
+      } else {
+        var overL = Math.max(0, pL - Math.max(landL, landB));
+        var overB = Math.max(0, pB - Math.min(landL, landB));
+        var over = Math.max(overL, overB);
+        badge.className = "wt-3ds-fit-badge warn";
+        badge.textContent = s.over + " +" + over.toFixed(1) + "m (" + pL.toFixed(1) + "×" + pB.toFixed(1) + "m)";
+        if (autoBtn) autoBtn.classList.add("show");
+      }
+    }
+
+    function findTankMetaById(tid) {
+      if (!tid || !built || !built.tankMetas) return null;
+      for (var i = 0; i < built.tankMetas.length; i++) {
+        if (built.tankMetas[i].id === tid) return built.tankMetas[i];
+      }
+      return null;
+    }
+
+    function flyToTank(meta) {
+      if (!meta || !THREE || !camera || !controls) return;
+      autoSpin = false;
+      var spBtn = document.getElementById("wt3dsSpin");
+      if (spBtn) spBtn.classList.remove("active");
+      var tSpan = Math.max(4.5, Math.hypot(meta.tw, meta.th));
+      camGoal = {
+        pos: new THREE.Vector3(meta.cx + tSpan * 1.15, Math.max(3.4, tSpan * 0.85), meta.cz + tSpan * 1.25),
+        tgt: new THREE.Vector3(meta.cx, -meta.D * 0.35, meta.cz)
+      };
+    }
+
+    /* ── Tier 1: High-Level Overall Plant Dimensions (Civil Outer Monolith vs Site Boundary) ── */
+    function rebuildOverallDims() {
+      if (!THREE || !overallDimGroup) return;
+      disposeGroup(overallDimGroup);
+      if (dimMode === "off" || !built) return;
+
+      var s = T();
+      var L = built.L;
+      var B = built.B;
+      var D = built.D;
+      var baseY = -D; // Anchored directly on exact outer RC wall bottom corner!
+      var lineCol = isLight ? 0x0284c7 : 0x38bdf8;
+
+      // 1. Overall Concrete Block Length L (front edge +Z)
+      addCadDimLine(
+        THREE, overallDimGroup,
+        new THREE.Vector3(-L * 0.5, baseY, B * 0.5),
+        new THREE.Vector3(L * 0.5, baseY, B * 0.5),
+        new THREE.Vector3(0, 0, 1), 1.45,
+        s.plantL + " = " + L.toFixed(1) + "m", "overall", lineCol, isLight
+      );
+
+      // 2. Overall Concrete Block Width B (right edge +X)
+      addCadDimLine(
+        THREE, overallDimGroup,
+        new THREE.Vector3(L * 0.5, baseY, -B * 0.5),
+        new THREE.Vector3(L * 0.5, baseY, B * 0.5),
+        new THREE.Vector3(1, 0, 0), 1.45,
+        s.plantB + " = " + B.toFixed(1) + "m", "overall", lineCol, isLight
+      );
+
+      // 3. Overall Outer Depth H vertically at front-left corner
+      addCadDimLine(
+        THREE, overallDimGroup,
+        new THREE.Vector3(-L * 0.5, -D, B * 0.5),
+        new THREE.Vector3(-L * 0.5, 0, B * 0.5),
+        new THREE.Vector3(-1, 0, 0), 1.25,
+        s.plantH + " = " + D.toFixed(1) + "m", "overall", lineCol, isLight
+      );
+
+      // 4. Optional Site Lot dims nested on outer 2nd CAD string (front +Z & right +X — ZERO overlap!)
+      if (landEnabled) {
+        var fits = (L <= landL && B <= landB) || (L <= landB && B <= landL);
+        var sCol = fits ? 0x10b981 : 0xef4444;
+        var sStyle = fits ? "site_ok" : "site_warn";
+        var outerZ = Math.max(B, landB) * 0.5;
+        var outerX = Math.max(L, landL) * 0.5;
+        addCadDimLine(
+          THREE, overallDimGroup,
+          new THREE.Vector3(-landL * 0.5, baseY, outerZ),
+          new THREE.Vector3(landL * 0.5, baseY, outerZ),
+          new THREE.Vector3(0, 0, 1), 2.75,
+          s.siteLbl + " " + landL.toFixed(0) + "m", sStyle, sCol, isLight
+        );
+        addCadDimLine(
+          THREE, overallDimGroup,
+          new THREE.Vector3(outerX, baseY, -landB * 0.5),
+          new THREE.Vector3(outerX, baseY, landB * 0.5),
+          new THREE.Vector3(1, 0, 0), 2.75,
+          s.siteLbl + " " + landB.toFixed(0) + "m", sStyle, sCol, isLight
+        );
+      }
+    }
+
+    /* ── Tier 2: Lazy-Loaded Civil (Outer) + Process (Effective Inner & HRT) Dims for Focused Tank ── */
+    function applyFocusedTank(meta, isPinned) {
+      if (!THREE || !focusDimGroup) return;
+
+      // Update tank label opacity de-clutter (dim non-focused tanks softly)
+      if (built && built.tankSprites) {
+        var focusId = meta ? meta.id : null;
+        for (var i = 0; i < built.tankSprites.length; i++) {
+          var item = built.tankSprites[i];
+          if (item.sprite && item.sprite.material) {
+            item.sprite.material.opacity = (!focusId || item.id === focusId) ? 1.0 : 0.42;
+          }
+        }
+      }
+
+      if (!meta || dimMode !== "smart") {
+        if (activeFocusKey !== "") {
+          disposeGroup(focusDimGroup);
+          activeFocusKey = "";
+        }
+        if (selectBox) selectBox.visible = false;
+        tapHud.classList.remove("show");
+        return;
+      }
+
+      // Highlight focused tank's EXACT OUTER RC wall face (phủ bì) with golden wireframe
+      if (selectBox) {
+        selectBox.geometry.dispose();
+        selectBox.geometry = new THREE.EdgesGeometry(new THREE.BoxGeometry(meta.tw + 0.04, meta.D + 0.04, meta.th + 0.04));
+        selectBox.position.set(meta.cx, -meta.D * 0.5, meta.cz);
+        selectBox.visible = true;
+      }
+
+      // Compute explicit Civil (Outer) vs Process (Net Inner Effective) engineering dimensions!
+      var s = T();
+      var tk = meta.tk;
+      var wallNum = meta.tWall || (meta.D >= 5.5 ? 0.30 : 0.25);
+      var innerL = meta.innerW || Math.max(0.5, meta.tw - 2 * wallNum);
+      var innerB = meta.innerH || Math.max(0.5, meta.th - 2 * wallNum);
+      var effVol = Math.max(1, Math.round(innerL * innerB * meta.waterH));
+      var tankTitle = localizeTankName(tk);
+      var zoomBtn = tapHud.querySelector("#wt-3d-tap-zoom");
+      if (zoomBtn) zoomBtn.textContent = s.zoomBtn;
+
+      var body = tapHud.querySelector("#wt-3d-tap-body");
+      if (body) {
+        var badgeTag = isPinned ? s.pinnedTag : s.autoTag;
+        body.innerHTML =
+          "<div><span style='font-size:10px;opacity:0.78;'>" + badgeTag + "</span> · " +
+          "<strong>" + (tk.code || "TK") + "</strong> · " + tankTitle + "</div>" +
+          "<div class='wt-3d-hud-row'>" +
+            "<span class='wt-3d-hud-tag civil'>" + s.civilRow + "</span>" +
+            "<span><b>" + meta.tw.toFixed(1) + "×" + meta.th.toFixed(1) + "×" + meta.D.toFixed(1) + "m</b> (" + s.wallLbl + " t=" + wallNum.toFixed(2) + "m)</span>" +
+          "</div>" +
+          "<div class='wt-3d-hud-row'>" +
+            "<span class='wt-3d-hud-tag proc'>" + s.procRow + "</span>" +
+            "<span><b>" + innerL.toFixed(1) + "×" + innerB.toFixed(1) + "×" + meta.waterH.toFixed(1) + "m</b> · V≈" + effVol + " m³" +
+            (tk.hrt ? (" · <b>HRT " + tk.hrt + "</b>") : "") +
+            " · FB " + meta.freeboard.toFixed(2) + "m</span>" +
+          "</div>";
+      }
+      tapHud.classList.add("show");
+
+      // Lazy-build Tier 2 CAD dims ONLY when focus target, dims, theme, or language changed!
+      var nextKey = meta.id + "|" + meta.tw.toFixed(2) + "|" + meta.th.toFixed(2) + "|" + meta.D.toFixed(2) + "|" + (isLight ? "L" : "D") + "|" + getLang();
+      if (nextKey === activeFocusKey) return;
+      activeFocusKey = nextKey;
+      disposeGroup(focusDimGroup);
+
+      var cx = meta.cx;
+      var cz = meta.cz;
+      var hw = meta.tw * 0.5;
+      var hh = meta.th * 0.5;
+      var topY = 0.04;
+      var detailCol = isLight ? 0xd97706 : 0xfbbf24;
+      var waterCol = isLight ? 0x0891b2 : 0x22d3ee;
+
+      // 0. Cyan Inner-Clear Cavity Wireframe (lọt lòng hữu ích = tw - 2t, th - 2t, Hw) visibly nested inside golden outer walls!
+      var innerWire = new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.BoxGeometry(innerL, meta.waterH, innerB)),
+        new THREE.LineBasicMaterial({ color: waterCol, transparent: true, opacity: 0.92 })
+      );
+      innerWire.position.set(cx, meta.waterBottomY + meta.waterH * 0.5, cz);
+      innerWire.renderOrder = 104;
+      focusDimGroup.add(innerWire);
+
+      // Compact inner-clear label centered on the top water surface
+      var innerTag = ({ vi: "lọt lòng", en: "clear", es: "útil", ja: "内寸", zh: "净" })[getLang()] || "clear";
+      var innerSp = makeDimSprite(THREE, innerTag + " " + innerL.toFixed(1) + "×" + innerB.toFixed(1) + "m", "water", isLight);
+      innerSp.position.set(cx, meta.waterBottomY + meta.waterH + 0.14, cz);
+      focusDimGroup.add(innerSp);
+
+      // 1. Civil Outer Length l (pb) anchored strictly to outer wall faces
+      addCadDimLine(
+        THREE, focusDimGroup,
+        new THREE.Vector3(cx - hw, topY, cz + hh),
+        new THREE.Vector3(cx + hw, topY, cz + hh),
+        new THREE.Vector3(0, 0, 1), 0.52,
+        "l " + s.outerShort + " " + meta.tw.toFixed(1) + "m", "detail", detailCol, isLight
+      );
+
+      // 2. Civil Outer Width b (pb) anchored strictly to outer wall faces
+      addCadDimLine(
+        THREE, focusDimGroup,
+        new THREE.Vector3(cx + hw, topY, cz - hh),
+        new THREE.Vector3(cx + hw, topY, cz + hh),
+        new THREE.Vector3(1, 0, 0), 0.52,
+        "b " + s.outerShort + " " + meta.th.toFixed(1) + "m", "detail", detailCol, isLight
+      );
+
+      // 3. Process Effective Water Depth Hw (vertical along front-left corner)
+      var waterTopY = meta.waterBottomY + meta.waterH;
+      addCadDimLine(
+        THREE, focusDimGroup,
+        new THREE.Vector3(cx - hw, meta.waterBottomY, cz + hh),
+        new THREE.Vector3(cx - hw, waterTopY, cz + hh),
+        new THREE.Vector3(-0.7, 0, 0.7), 0.62,
+        "Hw " + meta.waterH.toFixed(1) + "m", "water", waterCol, isLight
+      );
+
+      // 4. Process Freeboard FB (vertical above water surface on front-right corner)
+      addCadDimLine(
+        THREE, focusDimGroup,
+        new THREE.Vector3(cx + hw, waterTopY, cz + hh),
+        new THREE.Vector3(cx + hw, 0, cz + hh),
+        new THREE.Vector3(0.7, 0, 0.7), 0.48,
+        "FB " + meta.freeboard.toFixed(2) + "m", "water", waterCol, isLight
+      );
+    }
+
+    /* ── Smart Camera Gaze & Zoom Focus Detector (throttled ~160ms, zero flicker hysteresis) ── */
+    function updateSmartFocus(now) {
+      if (dimMode !== "smart" || !built || !camera || !controls || !built.tankMetas.length) return;
+      if (now - lastSmartCheckMs < 160) return;
+      lastSmartCheckMs = now;
+
+      // Priority 1: Explicit user tap-pinned tank stays locked until dismissed
+      if (pinnedTankId) {
+        var pinned = findTankMetaById(pinnedTankId);
+        if (pinned) applyFocusedTank(pinned, true);
+        return;
+      }
+
+      if (autoSpin) return;
+
+      var span = Math.max(8, Math.hypot(built.L, built.B));
+      var camDist = camera.position.distanceTo(controls.target);
+
+      // Hysteresis band: auto-focus triggers when zoomed in (< 0.96*span), clears when zoomed out (> 1.06*span)
+      var enterDist = span * 0.96;
+      var exitDist = span * 1.06;
+      if (!autoFocusTankId && camDist > enterDist) return;
+      if (autoFocusTankId && camDist > exitDist) {
+        autoFocusTankId = null;
+        applyFocusedTank(null, false);
+        return;
+      }
+
+      // Score every tank by 2D screen-center proximity + 3D OrbitControls target proximity
+      var best = null;
+      var bestScore = Infinity;
+      var tmpV = new THREE.Vector3();
+      for (var i = 0; i < built.tankMetas.length; i++) {
+        var m = built.tankMetas[i];
+        tmpV.set(m.cx, -m.D * 0.35, m.cz);
+        var tgtDist = tmpV.distanceTo(controls.target);
+        tmpV.project(camera);
+        if (tmpV.z > 1 || Math.abs(tmpV.x) > 0.78 || Math.abs(tmpV.y) > 0.78) continue;
+        var screenDist = Math.hypot(tmpV.x, tmpV.y);
+        var score = screenDist * 3.2 + tgtDist / Math.max(3, Math.hypot(m.tw, m.th));
+        if (m.id === autoFocusTankId) score *= 0.78; // sticky hysteresis prevents jitter
+        if (score < bestScore) {
+          bestScore = score;
+          best = m;
+        }
+      }
+
+      if (best) {
+        autoFocusTankId = best.id;
+        applyFocusedTank(best, false);
+      } else if (autoFocusTankId) {
+        autoFocusTankId = null;
+        applyFocusedTank(null, false);
+      }
+    }
+
+    function rebuildLandBoundary() {
+      updateFitBadge();
+      if (!THREE || !landGroup || !built) return;
+      disposeGroup(landGroup);
+      if (!landEnabled) {
+        rebuildOverallDims();
+        return;
+      }
+
+      var pL = built.L;
+      var pB = built.B;
+      var D = built.D;
+      var fits = (pL <= landL && pB <= landB) || (pL <= landB && pB <= landL);
+      var col = fits ? 0x10b981 : 0xef4444;
+
+      // Translucent site lot ground plane
+      var lotPlane = new THREE.Mesh(
+        new THREE.PlaneGeometry(landL, landB),
+        new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.10, side: THREE.DoubleSide })
+      );
+      lotPlane.rotation.x = -Math.PI * 0.5;
+      lotPlane.position.y = -D - 0.42;
+      landGroup.add(lotPlane);
+
+      // Crisp 3D Site Boundary Wireframe Fence
+      var fenceH = D + 1.4;
+      var fenceEdges = new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.BoxGeometry(landL, fenceH, landB)),
+        new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.92 })
+      );
+      fenceEdges.position.y = -D + fenceH * 0.5 - 0.42;
+      landGroup.add(fenceEdges);
+
+      // 4 glowing corner boundary stakes
+      var stakeGeo = new THREE.CylinderGeometry(0.14, 0.14, fenceH + 0.6, 8);
+      var stakeMat = new THREE.MeshBasicMaterial({ color: col });
+      [
+        [-landL * 0.5, -landB * 0.5],
+        [landL * 0.5, -landB * 0.5],
+        [-landL * 0.5, landB * 0.5],
+        [landL * 0.5, landB * 0.5]
+      ].forEach(function (pt) {
+        var st = new THREE.Mesh(stakeGeo, stakeMat);
+        st.position.set(pt[0], -D + fenceH * 0.5 - 0.12, pt[1]);
+        landGroup.add(st);
+      });
+
+      rebuildOverallDims();
+    }
+
+    function flyToView(preset) {
+      if (!built || !camera || !controls) return;
+      var span = Math.hypot(built.L, built.B);
+      var D = built.D;
+      autoSpin = false;
+      var spBtn = document.getElementById("wt3dsSpin");
+      if (spBtn) spBtn.classList.remove("active");
+      if (preset === "iso" || preset === "top") {
+        pinnedTankId = null;
+        autoFocusTankId = null;
+        applyFocusedTank(null, false);
+      }
+
+      if (preset === "top") {
+        camGoal = { pos: new THREE.Vector3(0.01, span * 1.15, 0.01), tgt: new THREE.Vector3(0, -D * 0.3, 0) };
+      } else if (preset === "side") {
+        camGoal = { pos: new THREE.Vector3(0, -D * 0.1, span * 0.95), tgt: new THREE.Vector3(0, -D * 0.4, 0) };
+      } else if (preset === "walk") {
+        camGoal = { pos: new THREE.Vector3(-built.L * 0.58, 2.2, built.B * 0.48), tgt: new THREE.Vector3(built.L * 0.25, -D * 0.15, 0) };
+      } else {
+        camGoal = { pos: new THREE.Vector3(span * 0.66, span * 0.56, span * 0.76), tgt: new THREE.Vector3(0, -D * 0.25, 0) };
+      }
+    }
+
+    function rebuildPlant(resetCam) {
+      if (!THREE || !rootGroup || !currentBp) return;
+      while (rootGroup.children.length) rootGroup.remove(rootGroup.children[0]);
+      pickables = [];
+      if (selectBox) selectBox.visible = false;
+
+      var civilGroup = new THREE.Group();
+      var processGroup = new THREE.Group();
+      var meGroup = new THREE.Group();
+      var elecGroup = new THREE.Group();
+      layerGroups = { civil: civilGroup, process: processGroup, me: meGroup, elec: elecGroup };
+      rootGroup.add(civilGroup);
+      rootGroup.add(processGroup);
+      rootGroup.add(meGroup);
+      rootGroup.add(elecGroup);
+
+      var dims = getEffectiveDims(currentBp);
+      var L = dims.L;
+      var B = dims.B;
+      var D = dims.D;
+      var tWall = D >= 5.5 ? 0.30 : 0.25;
+      var cx0 = L * 0.5;
+      var cz0 = B * 0.5;
+
+      // Compute exact raw tank bounding span so outer RC monolith walls sit 100% FLUSH at [-L/2..+L/2, -B/2..+B/2]
+      var tanksArr = currentBp.tanks || [];
+      var rawMinX = Infinity, rawMaxX = -Infinity, rawMinY = Infinity, rawMaxY = -Infinity;
+      for (var ti = 0; ti < tanksArr.length; ti++) {
+        var rt = tanksArr[ti];
+        if (rt.x < rawMinX) rawMinX = rt.x;
+        if (rt.x + rt.w > rawMaxX) rawMaxX = rt.x + rt.w;
+        if (rt.y < rawMinY) rawMinY = rt.y;
+        if (rt.y + rt.h > rawMaxY) rawMaxY = rt.y + rt.h;
+      }
+      if (!isFinite(rawMinX) || rawMaxX <= rawMinX || rawMaxY <= rawMinY) {
+        rawMinX = 0; rawMaxX = dims.baseL; rawMinY = 0; rawMaxY = dims.baseB;
+      }
+      var sx = L / Math.max(1, rawMaxX - rawMinX);
+      var sz = B / Math.max(1, rawMaxY - rawMinY);
+      var wx = function (x) { return (x - rawMinX) * sx - cx0; };
+      var wz = function (y) { return (y - rawMinY) * sz - cz0; };
+      syncDepthLabel();
+
+      var planes = [clipPlaneX, clipPlaneY];
+
+      // Ground architectural grid (always visible reference floor)
+      var gridSpan = Math.ceil(Math.max(L, B, landL, landB) * 1.9);
+      var grid = new THREE.GridHelper(
+        gridSpan,
+        Math.max(16, Math.round(gridSpan / 2)),
+        isLight ? 0x94a3b8 : 0x1e4060,
+        isLight ? 0xe2e8f0 : 0x0e2236
+      );
+      grid.position.y = -D - 0.52;
+      rootGroup.add(grid);
+
+      // ── LAYER 02: CIVIL / STRUCTURAL RC MONOLITH (Phủ bì L × B × H) ──
+      var slabMat = new THREE.MeshStandardMaterial({
+        color: isLight ? 0x475569 : 0x243a52,
+        roughness: 0.85,
+        metalness: 0.06,
+        clippingPlanes: planes
+      });
+      var slab = new THREE.Mesh(new THREE.BoxGeometry(L, 0.40, B), slabMat);
+      slab.position.set(0, -D - 0.20, 0);
+      civilGroup.add(slab);
+
+      var monoOutline = new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.BoxGeometry(L, D + 0.40, B)),
+        new THREE.LineBasicMaterial({
+          color: isLight ? 0x0284c7 : 0x38bdf8,
+          transparent: true,
+          opacity: isLight ? 0.65 : 0.55,
+          clippingPlanes: planes
+        })
+      );
+      monoOutline.position.set(0, -D * 0.5 - 0.20, 0);
+      civilGroup.add(monoOutline);
+
+      var blindMat = new THREE.MeshStandardMaterial({
+        color: isLight ? 0xcbd5e1 : 0x132436,
+        roughness: 0.95,
+        metalness: 0.02,
+        transparent: true,
+        opacity: isLight ? 0.72 : 0.65,
+        clippingPlanes: planes
+      });
+      var blindPad = new THREE.Mesh(new THREE.BoxGeometry(L + 0.36, 0.10, B + 0.36), blindMat);
+      blindPad.position.set(0, -D - 0.45, 0);
+      civilGroup.add(blindPad);
+
+      var wallMat = new THREE.MeshStandardMaterial({
+        color: isLight ? 0x94a3b8 : 0x3b5670,
+        roughness: 0.72,
+        metalness: 0.08,
+        transparent: xray,
+        opacity: xray ? (isLight ? 0.26 : 0.32) : 0.94,
+        depthWrite: !xray,
+        clippingPlanes: planes,
+        clipShadows: true
+      });
+      var copingMat = new THREE.MeshStandardMaterial({
+        color: isLight ? 0x64748b : 0x64748b,
+        roughness: 0.65,
+        metalness: 0.08,
+        transparent: true,
+        opacity: xray ? (isLight ? 0.78 : 0.74) : 0.98,
+        clippingPlanes: planes
+      });
+      var edgeMat = new THREE.LineBasicMaterial({
+        color: isLight ? 0x0f2744 : 0x7dd3fc,
+        transparent: true,
+        opacity: isLight ? 0.78 : 0.66,
+        clippingPlanes: planes
+      });
+
+      var bubbles = [];
+      var mediaGroups = [];
+      var tankMetas = [];
+      var tankSprites = [];
+
+      tanksArr.forEach(function (tk, idx) {
+        var tw = Math.max(0.8, tk.w * sx);
+        var th = Math.max(0.8, tk.h * sz);
+        var cx = wx(tk.x + tk.w * 0.5);
+        var cz = wz(tk.y + tk.h * 0.5);
+        var tid = tk.id || tk.code || ("tk_" + idx);
+        var innerW = Math.max(0.35, tw - 2 * tWall);
+        var innerH = Math.max(0.35, th - 2 * tWall);
+
+        // 4 RC concrete walls with real thickness tWall (0.25m / 0.30m) + visible top coping rim
+        [
+          [tw, D, tWall, cx, -D * 0.5, cz - th * 0.5 + tWall * 0.5],
+          [tw, D, tWall, cx, -D * 0.5, cz + th * 0.5 - tWall * 0.5],
+          [tWall, D, innerH, cx - tw * 0.5 + tWall * 0.5, -D * 0.5, cz],
+          [tWall, D, innerH, cx + tw * 0.5 - tWall * 0.5, -D * 0.5, cz]
+        ].forEach(function (d) {
+          var m = new THREE.Mesh(new THREE.BoxGeometry(d[0], d[1], d[2]), wallMat);
+          m.position.set(d[3], d[4], d[5]);
+          civilGroup.add(m);
+          var cap = new THREE.Mesh(new THREE.BoxGeometry(d[0], 0.06, d[2]), copingMat);
+          cap.position.set(d[3], -0.03, d[5]);
+          civilGroup.add(cap);
+        });
+
+        // Tank outer civil outline
+        var outline = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(tw, D, th)), edgeMat);
+        outline.position.set(cx, -D * 0.5, cz);
+        civilGroup.add(outline);
+
+        // ── LAYER 03: PROCESS WATER VOLUME (Lọt lòng hữu ích) ──
+        var freeboard = tk.parentId === "sludge_hold" ? 0.65 : tk.parentId === "clar" ? 0.42 : 0.35;
+        var waterH = Math.max(0.9, D - freeboard - (tk.hopper ? 0.75 : 0.08));
+        var tint = hexToInt(tankTintHex(tk), 0x0ea5e9);
+        var waterMat = new THREE.MeshStandardMaterial({
+          color: tint,
+          roughness: 0.18,
+          metalness: 0.05,
+          transparent: true,
+          opacity: isLight ? 0.58 : 0.48,
+          depthWrite: false,
+          clippingPlanes: planes
+        });
+        var wMesh = new THREE.Mesh(new THREE.BoxGeometry(innerW, waterH, innerH), waterMat);
+        var waterBottomY = -D + (tk.hopper ? 0.75 : 0.06);
+        wMesh.position.set(cx, waterBottomY + waterH * 0.5, cz);
+        var meta = {
+          id: tid,
+          tk: tk,
+          cx: cx,
+          cz: cz,
+          tw: tw,
+          th: th,
+          innerW: innerW,
+          innerH: innerH,
+          tWall: tWall,
+          D: D,
+          waterH: waterH,
+          waterBottomY: waterBottomY,
+          freeboard: freeboard
+        };
+        wMesh.userData.tankMeta = meta;
+        processGroup.add(wMesh);
+        pickables.push(wMesh);
+        tankMetas.push(meta);
+
+        // 30° Concrete Hopper (Civil)
+        if (tk.hopper || tk.parentId === "coag") {
+          var hopR = Math.min(innerW, innerH) * 0.48;
+          var hopGeo = new THREE.CylinderGeometry(hopR, hopR * 0.22, 0.85, 4);
+          var hop = new THREE.Mesh(
+            hopGeo,
+            new THREE.MeshStandardMaterial({
+              color: isLight ? 0x64748b : 0x334e68,
+              roughness: 0.82,
+              transparent: true,
+              opacity: xray ? 0.74 : 0.95,
+              clippingPlanes: planes
+            })
+          );
+          hop.rotation.y = Math.PI * 0.25;
+          hop.position.set(cx, -D + 0.43, cz);
+          civilGroup.add(hop);
+        }
+
+        // Animated Rising Aeration Bubbles (Process)
+        if (tk.parentId === "bio" || tk.parentId === "mbbr" || tk.parentId === "eq" || tk.parentId === "daf") {
+          var bGeo = new THREE.SphereGeometry(0.11, 6, 6);
+          var bMat = new THREE.MeshBasicMaterial({
+            color: tk.parentId === "eq" ? 0xfde68a : 0xbae6fd,
+            transparent: true,
+            opacity: 0.78,
+            clippingPlanes: planes
+          });
+          var bCount = Math.min(18, Math.max(6, Math.round(innerW * innerH * 0.6)));
+          for (var i = 0; i < bCount; i++) {
+            var bm = new THREE.Mesh(bGeo, bMat);
+            var y0 = -D + 0.25;
+            var y1 = waterBottomY + waterH - 0.1;
+            bm.position.set(
+              cx + (Math.random() - 0.5) * Math.max(0.4, innerW - 0.4),
+              y0 + Math.random() * Math.max(0.5, y1 - y0),
+              cz + (Math.random() - 0.5) * Math.max(0.4, innerH - 0.4)
+            );
+            bm.userData = { y0: y0, y1: y1, speed: 0.9 + Math.random() * 1.1 };
+            processGroup.add(bm);
+            bubbles.push(bm);
+          }
+        }
+
+        // MBBR Floating Media Carriers (Process)
+        if (tk.parentId === "bio" || tk.parentId === "mbbr") {
+          var mGroup = new THREE.Group();
+          var mGeo = new THREE.CylinderGeometry(0.13, 0.13, 0.08, 6);
+          var mMat = new THREE.MeshStandardMaterial({ color: 0x34d399, roughness: 0.4, clippingPlanes: planes });
+          for (var k = 0; k < 14; k++) {
+            var mm = new THREE.Mesh(mGeo, mMat);
+            mm.position.set(
+              (Math.random() - 0.5) * Math.max(0.4, innerW - 0.7),
+              (Math.random() - 0.5) * Math.max(0.4, waterH * 0.5),
+              (Math.random() - 0.5) * Math.max(0.4, innerH - 0.7)
+            );
+            mm.rotation.set(Math.random() * 3, Math.random() * 3, 0);
+            mGroup.add(mm);
+          }
+          mGroup.position.set(cx, waterBottomY + waterH * 0.55, cz);
+          processGroup.add(mGroup);
+          mediaGroups.push(mGroup);
+        }
+
+        // Floating Tank Code Label Sprite (Process)
+        if (!/_t[12]$/.test(tk.id || "")) {
+          var sp = makeTankSprite(THREE, tk.code, localizeTankName(tk), isLight);
+          sp.position.set(cx, 0.85, cz);
+          processGroup.add(sp);
+          tankSprites.push({ id: tid, sprite: sp });
+        }
+      });
+
+      // Above-Deck Control / Blower House (Civil)
+      var roofGroup = null;
+      var blowerAnchor = { x: -L * 0.34, z: -B * 0.25 };
+      if (currentBp.controlHouse) {
+        var ch = currentBp.controlHouse;
+        roofGroup = new THREE.Group();
+        var chW = Math.max(2, ch.w * sx);
+        var chH = Math.max(2, ch.h * sz);
+        var rcx = wx(ch.x + ch.w * 0.5);
+        var rcz = wz(ch.y + ch.h * 0.5);
+        blowerAnchor = { x: rcx, z: rcz };
+        var houseMat = new THREE.MeshStandardMaterial({
+          color: isLight ? 0xe2e8f0 : 0x1e3a5f,
+          roughness: 0.65,
+          transparent: true,
+          opacity: xray ? 0.34 : 0.88,
+          clippingPlanes: planes
+        });
+        var house = new THREE.Mesh(new THREE.BoxGeometry(chW, 2.6, chH), houseMat);
+        house.position.set(rcx, 1.3, rcz);
+        roofGroup.add(house);
+        var hEdges = new THREE.LineSegments(
+          new THREE.EdgesGeometry(new THREE.BoxGeometry(chW, 2.6, chH)),
+          new THREE.LineBasicMaterial({ color: isLight ? 0x0284c7 : 0x7dd3fc, clippingPlanes: planes })
+        );
+        hEdges.position.copy(house.position);
+        roofGroup.add(hEdges);
+        var roofLbl = makeDimSprite(THREE, "🏠 " + T().roofHouseLbl, "overall", isLight);
+        roofLbl.scale.set(4.6, 0.96, 1);
+        roofLbl.position.set(rcx, 3.05, rcz);
+        roofGroup.add(roofLbl);
+        roofGroup.position.y = roofLifted ? 3.5 : 0;
+        civilGroup.add(roofGroup);
+      }
+
+      // Main Process Flow Ribbon (Process)
+      if (currentBp.flowPath && currentBp.flowPath.length >= 2) {
+        var pts = currentBp.flowPath.map(function (p) { return new THREE.Vector3(wx(p.x), -0.18, wz(p.y)); });
+        var curve = new THREE.CatmullRomCurve3(pts);
+        var tube = new THREE.Mesh(
+          new THREE.TubeGeometry(curve, Math.max(24, pts.length * 8), 0.11, 8, false),
+          new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.45, clippingPlanes: planes })
+        );
+        processGroup.add(tube);
+      }
+
+      // ── LAYER 04: M&E PIPING & AUXILIARY SKIDS (OC-101 Khử mùi, CH-201 Clorin, BL-201 Khí, SD-301 Ép bùn) ──
+      var sTxt = T();
+      function findMeta(pred) {
+        for (var mi = 0; mi < tankMetas.length; mi++) {
+          if (pred(tankMetas[mi])) return tankMetas[mi];
+        }
+        return null;
+      }
+      var screenMeta = findMeta(function (m) { return m.tk.parentId === "screen" || m.tk.code === "TK-01"; });
+      var eqMeta = findMeta(function (m) { return m.tk.parentId === "eq" || m.tk.code === "TK-02"; });
+      var bioMeta = findMeta(function (m) { return m.tk.parentId === "bio" || m.tk.parentId === "mbbr" || m.tk.code === "TK-06"; });
+      var disinfMeta = findMeta(function (m) { return m.tk.parentId === "disinf" || m.tk.code === "TK-09"; });
+      var sludgeMeta = findMeta(function (m) { return m.tk.parentId === "sludge_hold" || m.tk.code === "TK-10"; });
+
+      var padMat = new THREE.MeshStandardMaterial({ color: isLight ? 0x94a3b8 : 0x334155, roughness: 0.85, clippingPlanes: planes });
+      function addPipeSegment(targetGroup, p1, p2, radius, colorHex) {
+        var v1 = new THREE.Vector3(p1[0], p1[1], p1[2]);
+        var v2 = new THREE.Vector3(p2[0], p2[1], p2[2]);
+        var len = v1.distanceTo(v2);
+        if (len < 0.05) return;
+        var mid = v1.clone().add(v2).multiplyScalar(0.5);
+        var cyl = new THREE.Mesh(
+          new THREE.CylinderGeometry(radius, radius, len, 8),
+          new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.35, metalness: 0.25, clippingPlanes: planes })
+        );
+        cyl.position.copy(mid);
+        cyl.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), v2.clone().sub(v1).normalize());
+        targetGroup.add(cyl);
+      }
+
+      // 1) OC-101 · Odor Control Scrubber (Tháp khử mùi than hoạt tính / Biofilter FRP + quạt hút + ống thu khí mùi)
+      var ocX = L * 0.5 - 1.4;
+      var ocZ = -B * 0.5 - 1.55;
+      var ocBaseY = 0;
+      var ocPad = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.22, 2.0), padMat);
+      ocPad.position.set(ocX, ocBaseY + 0.11, ocZ);
+      meGroup.add(ocPad);
+      var ocTower = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.62, 0.66, 2.55, 20),
+        new THREE.MeshStandardMaterial({ color: 0x0d9488, roughness: 0.32, metalness: 0.15, clippingPlanes: planes })
+      );
+      ocTower.position.set(ocX - 0.15, ocBaseY + 1.48, ocZ);
+      meGroup.add(ocTower);
+      var ocCone = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.22, 0.62, 0.45, 16),
+        new THREE.MeshStandardMaterial({ color: 0x0f766e, roughness: 0.35, clippingPlanes: planes })
+      );
+      ocCone.position.set(ocX - 0.15, ocBaseY + 2.98, ocZ);
+      meGroup.add(ocCone);
+      var ocStack = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.20, 0.22, 1.55, 14),
+        new THREE.MeshStandardMaterial({ color: 0x14b8a6, roughness: 0.3, clippingPlanes: planes })
+      );
+      ocStack.position.set(ocX - 0.15, ocBaseY + 3.92, ocZ);
+      meGroup.add(ocStack);
+      // Centrifugal Exhaust Fan next to scrubber
+      var ocFan = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.36, 0.36, 0.32, 14),
+        new THREE.MeshStandardMaterial({ color: 0x9333ea, roughness: 0.4, metalness: 0.35, clippingPlanes: planes })
+      );
+      ocFan.rotation.x = Math.PI * 0.5;
+      ocFan.position.set(ocX + 0.72, ocBaseY + 0.65, ocZ);
+      meGroup.add(ocFan);
+      // Purple Odor Suction Ductwork collecting from TK-01, TK-02, TK-10
+      var odorSources = [screenMeta, eqMeta, sludgeMeta].filter(Boolean);
+      odorSources.forEach(function (src) {
+        addPipeSegment(meGroup, [src.cx, -0.02, src.cz], [src.cx, 0.46, src.cz], 0.085, 0xa855f7);
+        addPipeSegment(meGroup, [src.cx, 0.46, src.cz], [src.cx, 0.46, ocZ + 0.55], 0.085, 0xa855f7);
+        addPipeSegment(meGroup, [src.cx, 0.46, ocZ + 0.55], [ocX + 0.72, 0.46, ocZ + 0.55], 0.095, 0xa855f7);
+      });
+      addPipeSegment(meGroup, [ocX + 0.72, 0.46, ocZ + 0.55], [ocX + 0.72, 0.65, ocZ], 0.095, 0xa855f7);
+      addPipeSegment(meGroup, [ocX + 0.72, 0.65, ocZ], [ocX - 0.15, 0.85, ocZ], 0.095, 0xa855f7);
+      var ocSp = makeDimSprite(THREE, "🌬️ " + sTxt.ocLbl, "water", isLight);
+      ocSp.scale.set(3.4, 0.66, 1);
+      ocSp.position.set(ocX, ocBaseY + 5.1, ocZ);
+      meGroup.add(ocSp);
+
+      // 2) CH-201 · Chlorine (NaOCl) & Chemical Dosing Skid (Cụm châm Clorin & Hóa chất)
+      var chX = disinfMeta ? Math.max(-L * 0.42, Math.min(L * 0.42, disinfMeta.cx)) : (L * 0.25);
+      var chZ = B * 0.5 + 1.45;
+      var bund = new THREE.Mesh(
+        new THREE.BoxGeometry(2.6, 0.22, 1.5),
+        new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.6, clippingPlanes: planes })
+      );
+      bund.position.set(chX, 0.11, chZ);
+      meGroup.add(bund);
+      // Tank 1: NaOCl 10% (bright emerald-lime PE tank)
+      var clTank = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.44, 0.46, 1.48, 18),
+        new THREE.MeshStandardMaterial({ color: 0x84cc16, roughness: 0.28, transparent: true, opacity: 0.88, clippingPlanes: planes })
+      );
+      clTank.position.set(chX - 0.62, 0.96, chZ);
+      meGroup.add(clTank);
+      // Tank 2: PAC / Polymer / NaHCO3 (amber PE tank)
+      var chemTank = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.40, 0.42, 1.34, 18),
+        new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.30, transparent: true, opacity: 0.88, clippingPlanes: planes })
+      );
+      chemTank.position.set(chX + 0.32, 0.89, chZ);
+      meGroup.add(chemTank);
+      // Dosing Metering Pumps skid (N+1)
+      var pumpBox = new THREE.Mesh(
+        new THREE.BoxGeometry(0.55, 0.48, 0.9),
+        new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.4, metalness: 0.35, clippingPlanes: planes })
+      );
+      pumpBox.position.set(chX + 1.0, 0.46, chZ);
+      meGroup.add(pumpBox);
+      // Green dosing feed line from CH-201 straight into TK-09 Disinfection
+      if (disinfMeta) {
+        addPipeSegment(meGroup, [chX - 0.62, 0.48, chZ], [disinfMeta.cx, 0.48, chZ - 0.9], 0.055, 0x84cc16);
+        addPipeSegment(meGroup, [disinfMeta.cx, 0.48, chZ - 0.9], [disinfMeta.cx, 0.34, disinfMeta.cz], 0.055, 0x84cc16);
+        addPipeSegment(meGroup, [disinfMeta.cx, 0.34, disinfMeta.cz], [disinfMeta.cx, -0.45, disinfMeta.cz], 0.055, 0x84cc16);
+      }
+      var chSp = makeDimSprite(THREE, "🧪 " + sTxt.chLbl, "site_ok", isLight);
+      chSp.scale.set(3.4, 0.66, 1);
+      chSp.position.set(chX, 2.25, chZ);
+      meGroup.add(chSp);
+
+      // 3) BL-201 · Safety-Orange Air Supply Header Manifold from Blower House to Bio & EQ tanks
+      var airTargets = [eqMeta, bioMeta].filter(Boolean);
+      airTargets.forEach(function (tMeta) {
+        addPipeSegment(meGroup, [blowerAnchor.x, 0.30, blowerAnchor.z], [tMeta.cx, 0.30, blowerAnchor.z], 0.09, 0xf97316);
+        addPipeSegment(meGroup, [tMeta.cx, 0.30, blowerAnchor.z], [tMeta.cx, 0.30, tMeta.cz], 0.09, 0xf97316);
+        addPipeSegment(meGroup, [tMeta.cx, 0.30, tMeta.cz], [tMeta.cx, -D + 0.35, tMeta.cz], 0.075, 0xf97316);
+      });
+
+      // 4) SD-301 · Sludge Dewatering Screw Press Skid (Cụm ép bùn cạnh TK-10)
+      if (sludgeMeta) {
+        var sdX = Math.max(-L * 0.42, Math.min(L * 0.20, sludgeMeta.cx - 1.5));
+        var sdZ = -B * 0.5 - 1.55;
+        if (Math.abs(sdX - ocX) < 3.4) sdX = ocX - 3.6;
+        var sdPad = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.20, 1.4), padMat);
+        sdPad.position.set(sdX, 0.10, sdZ);
+        meGroup.add(sdPad);
+        var sdDrum = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.32, 0.32, 1.65, 14),
+          new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.25, metalness: 0.65, clippingPlanes: planes })
+        );
+        sdDrum.rotation.z = Math.PI * 0.47;
+        sdDrum.position.set(sdX, 0.78, sdZ);
+        meGroup.add(sdDrum);
+        addPipeSegment(meGroup, [sludgeMeta.cx, -D + 0.6, sludgeMeta.cz], [sludgeMeta.cx, 0.35, sludgeMeta.cz], 0.07, 0x92400e);
+        addPipeSegment(meGroup, [sludgeMeta.cx, 0.35, sludgeMeta.cz], [sdX, 0.65, sdZ], 0.07, 0x92400e);
+        var sdSp = makeDimSprite(THREE, "⚙️ " + sTxt.sdLbl, "detail", isLight);
+        sdSp.scale.set(2.9, 0.58, 1);
+        sdSp.position.set(sdX, 1.75, sdZ);
+        meGroup.add(sdSp);
+      }
+
+      // ── LAYER 05: ELECTRICAL MCC-401, CABLE TRAY & SCADA SENSORS (DO / pH / LT / FT) ──
+      var mccX = -L * 0.5 + 1.4;
+      var mccZ = -B * 0.5 - 1.45;
+      var mccPad = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.20, 1.2), padMat);
+      mccPad.position.set(mccX, 0.10, mccZ);
+      elecGroup.add(mccPad);
+      var mccCab = new THREE.Mesh(
+        new THREE.BoxGeometry(1.65, 1.85, 0.62),
+        new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.35, metalness: 0.45, clippingPlanes: planes })
+      );
+      mccCab.position.set(mccX, 1.12, mccZ);
+      elecGroup.add(mccCab);
+      // Glowing cyan HMI panel on front face of MCC-401
+      var hmiScreen = new THREE.Mesh(
+        new THREE.BoxGeometry(0.56, 0.38, 0.05),
+        new THREE.MeshBasicMaterial({ color: 0x38bdf8, clippingPlanes: planes })
+      );
+      hmiScreen.position.set(mccX - 0.28, 1.42, mccZ + 0.32);
+      elecGroup.add(hmiScreen);
+      [0x22c55e, 0xf59e0b, 0xef4444].forEach(function (ledCol, li) {
+        var led = new THREE.Mesh(
+          new THREE.SphereGeometry(0.055, 8, 8),
+          new THREE.MeshBasicMaterial({ color: ledCol, clippingPlanes: planes })
+        );
+        led.position.set(mccX + 0.32 + li * 0.16, 1.72, mccZ + 0.32);
+        elecGroup.add(led);
+      });
+      var mccSp = makeDimSprite(THREE, "⚡ " + sTxt.mccLbl, "detail", isLight);
+      mccSp.scale.set(3.5, 0.66, 1);
+      mccSp.position.set(mccX, 2.55, mccZ);
+      elecGroup.add(mccSp);
+
+      // Golden Overhead Cable Tray along north & east/west coping rims linking MCC to all skids
+      var trayMat = new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.35, metalness: 0.5, clippingPlanes: planes });
+      var trayNorth = new THREE.Mesh(new THREE.BoxGeometry(L + 0.4, 0.08, 0.22), trayMat);
+      trayNorth.position.set(0, 0.14, -B * 0.5 + 0.14);
+      elecGroup.add(trayNorth);
+      var trayEast = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.08, B + 1.5), trayMat);
+      trayEast.position.set(L * 0.5 - 0.14, 0.14, 0.4);
+      elecGroup.add(trayEast);
+      addPipeSegment(elecGroup, [mccX, 0.9, mccZ + 0.3], [mccX, 0.14, -B * 0.5 + 0.14], 0.06, 0xeab308);
+
+      // SCADA Instrumentation Probe Masts (LT at TK-02, DO/pH at TK-06, FT at TK-09)
+      var sensorSpecs = [
+        { meta: eqMeta, tag: "LT", col: 0xfacc15 },
+        { meta: bioMeta, tag: "DO/pH", col: 0x38bdf8 },
+        { meta: disinfMeta, tag: "FT/Cl₂", col: 0x4ade80 }
+      ];
+      sensorSpecs.forEach(function (ss) {
+        if (!ss.meta) return;
+        var sxPos = ss.meta.cx + ss.meta.innerW * 0.32;
+        var szPos = ss.meta.cz - ss.meta.innerH * 0.32;
+        addPipeSegment(elecGroup, [sxPos, -1.2, szPos], [sxPos, 0.95, szPos], 0.04, 0xe2e8f0);
+        var head = new THREE.Mesh(
+          new THREE.BoxGeometry(0.24, 0.24, 0.24),
+          new THREE.MeshBasicMaterial({ color: ss.col, clippingPlanes: planes })
+        );
+        head.position.set(sxPos, 1.05, szPos);
+        elecGroup.add(head);
+      });
+
+      built = {
+        L: L, B: B, D: D,
+        tWall: tWall,
+        bubbles: bubbles,
+        mediaGroups: mediaGroups,
+        roofGroup: roofGroup,
+        tankMetas: tankMetas,
+        tankSprites: tankSprites,
+        auxPos: { ocX: ocX, ocZ: ocZ, chX: chX, chZ: chZ, mccX: mccX, mccZ: mccZ, blowerAnchor: blowerAnchor }
+      };
+      updateClipping();
+      rebuildLandBoundary();
+      applyLayerVisibility();
+      syncBuilderKpiLabels();
+
+      // Re-sync lazy Tier 2 focused tank dims if user had a tank focused when changing H or bio mode
+      activeFocusKey = "";
+      var activeMeta = findTankMetaById(pinnedTankId || autoFocusTankId);
+      if (activeMeta && dimMode === "smart") {
+        applyFocusedTank(activeMeta, Boolean(pinnedTankId));
+      } else {
+        pinnedTankId = null;
+        autoFocusTankId = null;
+        applyFocusedTank(null, false);
+      }
+
+      if (resetCam && camera && controls) {
+        var span = Math.hypot(L, B);
+        camera.position.set(span * 0.84, span * 0.66, span * 0.94);
+        controls.target.set(0, -D * 0.22, 0);
+        controls.update();
+      }
+    }
+
+    function onTapCanvas(ev) {
+      if (!THREE || !renderer || !camera || !pickables.length) return;
+      var rect = renderer.domElement.getBoundingClientRect();
+      var x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+      var y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+      var rc = new THREE.Raycaster();
+      rc.setFromCamera(new THREE.Vector2(x, y), camera);
+      var hits = rc.intersectObjects(pickables, false);
+      if (!hits.length) {
+        // Tapping empty space cleanly dismisses pinned tank focus back to high-level overview
+        if (pinnedTankId || autoFocusTankId) {
+          pinnedTankId = null;
+          autoFocusTankId = null;
+          applyFocusedTank(null, false);
+        }
+        return;
+      }
+      var meta = hits[0].object.userData && hits[0].object.userData.tankMeta;
+      if (!meta || !meta.tk) return;
+      pinnedTankId = meta.id;
+      autoFocusTankId = null;
+      applyFocusedTank(meta, true);
+    }
+
+    async function saveNativeSnapshot() {
+      var dataUrl = captureStudioPng();
+      var b64 = (dataUrl.split(",")[1] || "");
+      var fname = "watertech_3d_studio_" + Date.now() + ".png";
+      if (window.WaterTechVault && typeof window.WaterTechVault.exportFile === "function") {
+        try {
+          var res = await window.WaterTechVault.exportFile(fname, b64);
+          if (res && res.ok) {
+            showToast(isVi() ? ("✅ Đã lưu ảnh 3D: " + res.location_label) : ("✅ Saved 3D PNG: " + res.location_label));
+            return;
+          }
+        } catch (err) {
+          showToast("⚠️ " + String(err));
+        }
+      }
+      // Browser fallback
+      var a = document.createElement("a");
+      a.href = dataUrl;
+      a.download = fname;
+      a.click();
+      showToast(isVi() ? "📷 Đã xuất ảnh 3D PNG" : "📷 Exported 3D PNG");
+    }
+
+    function captureStudioPng() {
+      if (renderer && scene && camera) {
+        renderer.render(scene, camera);
+        return renderer.domElement.toDataURL("image/png");
+      }
+      if (window.WaterTech3D && window.WaterTech3D.renderIsometricSnapshot) {
+        return window.WaterTech3D.renderIsometricSnapshot(currentBp, { width: 1280, height: 740, isLight: isLight });
+      }
+      return "";
+    }
+
+    function syncSize() {
+      if (!renderer || !camera || disposed) return;
+      var w = Math.max(300, container.clientWidth);
+      var h = Math.max(240, container.clientHeight);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+
+    var ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(syncSize) : null;
+    if (ro) ro.observe(container);
+
+    renderStudioBar();
+
+    loadOfflineThree()
+      .then(function (mod) {
+        if (disposed) return;
+        THREE = mod.THREE;
+        var OrbitControls = mod.OrbitControls;
+        statusEl.remove();
+
+        scene = new THREE.Scene();
+        scene.background = new THREE.Color(hexToInt(bgHex, isLight ? 0xf4f7fb : 0x060e1a));
+
+        var w = Math.max(300, container.clientWidth);
+        var h = Math.max(240, container.clientHeight);
+        camera = new THREE.PerspectiveCamera(40, w / h, 0.2, 320);
+
+        renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+        renderer.localClippingEnabled = true;
+        renderer.setSize(w, h);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.12;
+        renderer.domElement.style.cssText = "width:100%;height:100%;display:block;outline:none;touch-action:none;";
+        container.appendChild(renderer.domElement);
+
+        controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.07;
+        controls.maxPolarAngle = Math.PI * 0.495;
+        controls.minDistance = 5;
+        controls.maxDistance = 140;
+
+        // Detect clean tap (short pointerdown -> pointerup with <8px drag) for 3D Tank Inspector
+        var pDown = null;
+        renderer.domElement.addEventListener("pointerdown", function (e) {
+          pDown = { x: e.clientX, y: e.clientY, t: Date.now() };
+          camGoal = null;
+        });
+        renderer.domElement.addEventListener("pointerup", function (e) {
+          if (!pDown) return;
+          var dist = Math.hypot(e.clientX - pDown.x, e.clientY - pDown.y);
+          if (dist < 8 && Date.now() - pDown.t < 420) onTapCanvas(e);
+          pDown = null;
+        });
+
+        scene.add(new THREE.HemisphereLight(0xffffff, isLight ? 0xcbd5e1 : 0x0b1929, 1.08));
+        var keyLight = new THREE.DirectionalLight(0xfff4e6, 1.48);
+        keyLight.position.set(24, 38, 22);
+        scene.add(keyLight);
+        var rimLight = new THREE.DirectionalLight(0x38bdf8, 0.8);
+        rimLight.position.set(-22, 16, -18);
+        scene.add(rimLight);
+
+        clipPlaneX = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 999);
+        clipPlaneY = new THREE.Plane(new THREE.Vector3(0, -1, 0), 999);
+
+        rootGroup = new THREE.Group();
+        landGroup = new THREE.Group();
+        overallDimGroup = new THREE.Group();
+        focusDimGroup = new THREE.Group();
+        scene.add(rootGroup);
+        scene.add(landGroup);
+        scene.add(overallDimGroup);
+        scene.add(focusDimGroup);
+
+        selectBox = new THREE.LineSegments(
+          new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 1, 1)),
+          new THREE.LineBasicMaterial({ color: 0xf59e0b, linewidth: 2 })
+        );
+        selectBox.visible = false;
+        scene.add(selectBox);
+
+        rebuildPlant(true);
+
+        // Expose bridge for Framed Multi-Discipline PDF Dossier & Rust G8 BOQ Engine
+        window.__wtStudioBridge = {
+          showToast: showToast,
+          getLang: getLang,
+          getLayerVis: function () { return Object.assign({}, layerVis); },
+          setLayerVis: function (next) {
+            if (!next) return;
+            Object.keys(next).forEach(function (k) {
+              if (k in layerVis) layerVis[k] = Boolean(next[k]);
+            });
+            applyLayerVisibility();
+            if (renderer && scene && camera) renderer.render(scene, camera);
+          },
+          getPlantSnapshot: function () {
+            var dims = getEffectiveDims(currentBp);
+            var tWall = dims.D >= 5.5 ? 0.30 : 0.25;
+            var titleEl = document.getElementById("plantTitle");
+            var flowSl = document.getElementById("slFlow");
+            var peakSl = document.getElementById("slPeak");
+            var stdSel = document.getElementById("stdSelect");
+            var ugBtn = document.getElementById("ugToggle");
+            var bioBtn = document.querySelector("#bioRow .bio-btn.active");
+            var bioMode = (bioBtn && bioBtn.getAttribute("data-bio")) || "MBBR";
+            var stdLabel = stdSel && stdSel.selectedOptions && stdSel.selectedOptions[0]
+              ? stdSel.selectedOptions[0].textContent.trim()
+              : "QCVN 14:2025 Cột A";
+            var flowM3d = Number((flowSl && flowSl.value) || 500);
+            var peakFactor = Number((peakSl && peakSl.value) || 1.8);
+            var underground = Boolean(ugBtn && ugBtn.classList.contains("on"));
+            var stages = Array.from(document.querySelectorAll("#stageChips .stage-chip.on")).map(function (c) {
+              return (c.getAttribute("data-stage") || c.textContent || "").toLowerCase();
+            });
+            var stageStr = stages.join(" ");
+            var chArea = 0;
+            if (currentBp && currentBp.controlHouse) {
+              var ch = currentBp.controlHouse;
+              chArea = Math.max(12, Number(ch.w || 4) * Number(ch.h || 4) * dims.linScale * dims.linScale);
+            }
+            var tanksOut = (built && built.tankMetas ? built.tankMetas : []).map(function (m) {
+              var volEff = Math.max(0.5, m.innerW * m.innerH * m.waterH);
+              var hrtH = flowM3d > 0 ? (volEff / (flowM3d / 24.0)) : 0;
+              return {
+                code: m.tk.code || "",
+                name: localizeTankName(m.tk),
+                parent_id: m.tk.parentId || "",
+                cx: m.cx,
+                cz: m.cz,
+                l_outer: Number(m.tw.toFixed(2)),
+                b_outer: Number(m.th.toFixed(2)),
+                l_inner: Number(m.innerW.toFixed(2)),
+                b_inner: Number(m.innerH.toFixed(2)),
+                h_outer: Number(m.D.toFixed(2)),
+                h_water: Number(m.waterH.toFixed(2)),
+                freeboard: Number(m.freeboard.toFixed(2)),
+                vol_eff: Number(volEff.toFixed(1)),
+                hrt_h: Number(hrtH.toFixed(2))
+              };
+            });
+            return {
+              project_name: (titleEl ? titleEl.textContent.trim() : "") || "Trạm XLNT",
+              flow_m3d: flowM3d,
+              peak_factor: peakFactor,
+              bio_mode: bioMode,
+              standard_label: stdLabel,
+              underground: underground,
+              plant_l: Number(dims.L.toFixed(2)),
+              plant_b: Number(dims.B.toFixed(2)),
+              plant_h: Number(dims.D.toFixed(2)),
+              wall_t: tWall,
+              land_l: landEnabled ? landL : 0,
+              land_b: landEnabled ? landB : 0,
+              power_kw: 0,
+              kwh_m3: 0,
+              has_odor_control: true,
+              has_chlorine: true,
+              has_dewatering: true,
+              has_daf: stageStr.indexOf("daf") !== -1,
+              has_uasb: stageStr.indexOf("uasb") !== -1,
+              has_ro: stageStr.indexOf("ro") !== -1 || stageStr.indexOf("reuse") !== -1,
+              has_aop: stageStr.indexOf("aop") !== -1,
+              control_house_area: Number(chArea.toFixed(1)),
+              tanks: tanksOut,
+              auxPos: built ? built.auxPos : null,
+              hasControlHouse: Boolean(currentBp && currentBp.controlHouse),
+              influent: {
+                cod: Number((document.getElementById("slCod") || {}).value || 480),
+                bod: Number((document.getElementById("slBod") || {}).value || 260),
+                tss: Number((document.getElementById("slTss") || {}).value || 220),
+                nh4: Number((document.getElementById("slNh4") || {}).value || 42),
+                temp: Number((document.getElementById("slTemp") || {}).value || 25)
+              }
+            };
+          },
+          captureLayerView: function (visOverride, camPreset, bgColorHex) {
+            if (!renderer || !scene || !camera || !controls || !built) return "";
+            var savedVis = Object.assign({}, layerVis);
+            var savedPos = camera.position.clone();
+            var savedTgt = controls.target.clone();
+            var savedBg = scene.background ? scene.background.clone() : null;
+            var savedDimMode = dimMode;
+            var savedSelectVis = selectBox ? selectBox.visible : false;
+            var savedFocusVis = focusDimGroup ? focusDimGroup.visible : false;
+
+            try {
+              if (visOverride) {
+                Object.keys(layerVis).forEach(function (k) {
+                  layerVis[k] = Boolean(visOverride[k]);
+                });
+              }
+              if (selectBox) selectBox.visible = false;
+              if (focusDimGroup) focusDimGroup.visible = false;
+              applyLayerVisibility();
+              if (bgColorHex) {
+                scene.background = new THREE.Color(hexToInt(bgColorHex, 0x0b192c));
+              }
+              var span = Math.hypot(built.L, built.B);
+              var D = built.D;
+              if (camPreset === "top") {
+                camera.position.set(0.01, span * 1.18, 0.01);
+                controls.target.set(0, -D * 0.25, 0);
+              } else if (camPreset === "side") {
+                camera.position.set(0, -D * 0.08, span * 0.96);
+                controls.target.set(0, -D * 0.35, 0);
+              } else {
+                camera.position.set(span * 0.68, span * 0.56, span * 0.80);
+                controls.target.set(0, -D * 0.25, 0);
+              }
+              controls.update();
+              renderer.render(scene, camera);
+              return renderer.domElement.toDataURL("image/jpeg", 0.90);
+            } finally {
+              layerVis = savedVis;
+              dimMode = savedDimMode;
+              camera.position.copy(savedPos);
+              controls.target.copy(savedTgt);
+              if (savedBg) scene.background = savedBg;
+              if (selectBox) selectBox.visible = savedSelectVis;
+              if (focusDimGroup) focusDimGroup.visible = savedFocusVis;
+              applyLayerVisibility();
+              controls.update();
+              renderer.render(scene, camera);
+            }
+          },
+          captureAllPaperViews: function (specs) {
+            if (!renderer || !scene || !camera || !controls || !built) return {};
+            var savedVis = Object.assign({}, layerVis);
+            var savedPos = camera.position.clone();
+            var savedTgt = controls.target.clone();
+            var savedBg = scene.background ? scene.background.clone() : null;
+            var savedDimMode = dimMode;
+            var savedIsLight = isLight;
+            var savedSelectVis = selectBox ? selectBox.visible : false;
+            var savedFocusVis = focusDimGroup ? focusDimGroup.visible : false;
+            var out = {};
+
+            try {
+              // Temporarily switch entire 3D scene to pure-white architectural print palette (crisp dark-navy edges + white sprites!)
+              if (!isLight) {
+                isLight = true;
+                rebuildPlant(false);
+              }
+              scene.background = new THREE.Color(0xffffff);
+              if (selectBox) selectBox.visible = false;
+              if (focusDimGroup) focusDimGroup.visible = false;
+
+              var span = Math.hypot(built.L, built.B);
+              var D = built.D;
+              (specs || []).forEach(function (sp) {
+                if (sp.vis) {
+                  Object.keys(layerVis).forEach(function (k) {
+                    layerVis[k] = Boolean(sp.vis[k]);
+                  });
+                }
+                applyLayerVisibility();
+                if (sp.cam === "top") {
+                  camera.position.set(0.01, span * 1.18, 0.01);
+                  controls.target.set(0, -D * 0.25, 0);
+                } else if (sp.cam === "side") {
+                  camera.position.set(0, -D * 0.08, span * 0.96);
+                  controls.target.set(0, -D * 0.35, 0);
+                } else {
+                  camera.position.set(span * 0.80, span * 0.62, span * 0.90);
+                  controls.target.set(0, -D * 0.22, 0);
+                }
+                controls.update();
+                renderer.render(scene, camera);
+                out[sp.key] = renderer.domElement.toDataURL("image/jpeg", 0.92);
+              });
+              return out;
+            } finally {
+              if (isLight !== savedIsLight) {
+                isLight = savedIsLight;
+                rebuildPlant(false);
+              }
+              layerVis = savedVis;
+              dimMode = savedDimMode;
+              camera.position.copy(savedPos);
+              controls.target.copy(savedTgt);
+              if (savedBg) scene.background = savedBg;
+              if (selectBox) selectBox.visible = savedSelectVis;
+              if (focusDimGroup) focusDimGroup.visible = savedFocusVis;
+              applyLayerVisibility();
+              controls.update();
+              renderer.render(scene, camera);
+            }
+          }
+        };
+
+        // Expose lightweight verification/debug hook for Smart LOD Dimensions
+        window.__wt3dStudioDebug = {
+          getState: function () {
+            return {
+              dimMode: dimMode,
+              layerVis: Object.assign({}, layerVis),
+              overallDimChildren: overallDimGroup ? overallDimGroup.children.length : 0,
+              focusDimChildren: focusDimGroup ? focusDimGroup.children.length : 0,
+              pinnedTankId: pinnedTankId,
+              autoFocusTankId: autoFocusTankId,
+              tankCodes: built && built.tankMetas ? built.tankMetas.map(function (m) { return m.tk.code; }) : []
+            };
+          },
+          focusTankByCode: function (code, zoomIn) {
+            if (!built || !built.tankMetas) return false;
+            var hit = null;
+            for (var i = 0; i < built.tankMetas.length; i++) {
+              if (built.tankMetas[i].tk.code === code) { hit = built.tankMetas[i]; break; }
+            }
+            if (!hit) return false;
+            pinnedTankId = hit.id;
+            autoFocusTankId = null;
+            applyFocusedTank(hit, true);
+            if (zoomIn) {
+              var tSpan = Math.max(4.5, Math.hypot(hit.tw, hit.th));
+              camera.position.set(hit.cx + tSpan * 1.35, Math.max(4.0, tSpan * 0.95), hit.cz + tSpan * 1.45);
+              controls.target.set(hit.cx, -hit.D * 0.35, hit.cz);
+              controls.update();
+              renderer.render(scene, camera);
+            }
+            return true;
+          },
+          simulateZoomFocus: function (code) {
+            if (!built || !built.tankMetas) return false;
+            var hit = null;
+            for (var i = 0; i < built.tankMetas.length; i++) {
+              if (built.tankMetas[i].tk.code === code) { hit = built.tankMetas[i]; break; }
+            }
+            if (!hit) return false;
+            pinnedTankId = null;
+            autoFocusTankId = null;
+            camera.position.set(hit.cx + 7.4, 5.6, hit.cz + 9.2);
+            controls.target.set(hit.cx, -hit.D * 0.35, hit.cz);
+            controls.update();
+            lastSmartCheckMs = 0;
+            updateSmartFocus(performance.now());
+            renderer.render(scene, camera);
+            return true;
+          }
+        };
+
+        var lastT = performance.now();
+        function animate(now) {
+          if (disposed) return;
+          rafId = requestAnimationFrame(animate);
+          var dt = Math.min(0.05, (now - lastT) / 1000);
+          lastT = now;
+
+          if (built) {
+            for (var i = 0; i < built.bubbles.length; i++) {
+              var b = built.bubbles[i];
+              b.position.y += b.userData.speed * dt;
+              if (b.position.y > b.userData.y1) b.position.y = b.userData.y0;
+            }
+            for (var j = 0; j < built.mediaGroups.length; j++) {
+              built.mediaGroups[j].rotation.x += dt * 0.5;
+              built.mediaGroups[j].rotation.y += dt * 0.7;
+            }
+            if (built.roofGroup) {
+              var tgtY = roofLifted ? 3.5 : 0;
+              built.roofGroup.position.y += (tgtY - built.roofGroup.position.y) * Math.min(1, dt * 7);
+            }
+          }
+
+          if (camGoal) {
+            camera.position.lerp(camGoal.pos, Math.min(1, dt * 7));
+            controls.target.lerp(camGoal.tgt, Math.min(1, dt * 7));
+            if (camera.position.distanceTo(camGoal.pos) < 0.15) camGoal = null;
+          } else if (autoSpin) {
+            var angle = dt * 0.42;
+            var offset = camera.position.clone().sub(controls.target);
+            offset.applyAxisAngle(new THREE.Vector3(0, 1, 0), angle);
+            camera.position.copy(controls.target).add(offset);
+          }
+
+          controls.update();
+          updateSmartFocus(now);
+          renderer.render(scene, camera);
+        }
+        rafId = requestAnimationFrame(animate);
+      })
+      .catch(function () {
+        if (typeof origMount === "function") origMount(container, initialBp, opts);
+      });
+
+    function onLangChange() {
+      if (disposed) return;
+      renderStudioBar();
+      renderLegend();
+      if (scene && THREE && built) {
+        rebuildPlant(false);
+      }
+    }
+    window.addEventListener("watertech:langchange", onLangChange);
+
+    return {
+      updateBlueprint: function (newBp, resetCam) {
+        currentBp = newBp;
+        if (pendingAutoFitAfterBio) {
+          pendingAutoFitAfterBio = false;
+          completeAutoFitOnBlueprint(currentBp, true);
+        }
+        rebuildPlant(Boolean(resetCam));
+      },
+      setXray: function (val) {
+        xray = Boolean(val);
+        rebuildPlant(false);
+      },
+      setRoofLifted: function (val) {
+        roofLifted = Boolean(val);
+      },
+      setTheme: function (newBg, newIsLight) {
+        bgHex = newBg || bgHex;
+        isLight = Boolean(newIsLight);
+        if (scene && THREE) {
+          try { scene.background.set(bgHex); } catch (_) {}
+          rebuildPlant(false);
+        }
+      },
+      resetCamera: function () { flyToView("iso"); },
+      capturePng: captureStudioPng,
+      dispose: function () {
+        disposed = true;
+        window.removeEventListener("watertech:langchange", onLangChange);
+        if (rafId) cancelAnimationFrame(rafId);
+        if (ro) ro.disconnect();
+        disposeGroup(overallDimGroup);
+        disposeGroup(focusDimGroup);
+        disposeGroup(landGroup);
+        if (controls) controls.dispose();
+        if (renderer) renderer.dispose();
+        if (studioBar) studioBar.classList.remove("active");
+        if (document.body) document.body.classList.remove("wt-3d-active");
+        container.innerHTML = "";
+      }
+    };
+  }
+
+  /* ── Toggle Studio Bar visibility when user switches between 2D PFD/CAD & 3D Cutaway ── */
+  function syncStudioBarVisibility() {
+    var stage3d = document.getElementById("stage3d");
+    var bar = document.getElementById("wt-3d-studio-bar");
+    var isActive = Boolean(stage3d && stage3d.classList.contains("active"));
+    if (bar) bar.classList.toggle("active", isActive);
+    if (document.body) document.body.classList.toggle("wt-3d-active", isActive);
+  }
+
+  /* ── Persistent Native Rust Project Vault Mirror ── */
+  function wireRustVaultMirror() {
+    if (!window.WaterTechVault) return;
+    var STORE_KEY = "wt_saved_projects_v1";
+
+    // On boot: if localStorage is empty (e.g. after WebView cache clear), hydrate from Rust Vault!
+    window.WaterTechVault.list().then(async function (items) {
+      if (!Array.isArray(items) || !items.length) return;
+      var cur = [];
+      try { cur = JSON.parse(localStorage.getItem(STORE_KEY) || "[]"); } catch (_) {}
+      if (cur.length > 0) return;
+      var restored = [];
+      for (var i = 0; i < Math.min(items.length, 30); i++) {
+        try {
+          var rec = await window.WaterTechVault.load(items[i].id);
+          if (rec && rec.payload_json) {
+            restored.push(JSON.parse(rec.payload_json));
+          }
+        } catch (_) {}
+      }
+      if (restored.length) {
+        localStorage.setItem(STORE_KEY, JSON.stringify(restored));
+        var sel = document.getElementById("savedProjSelect");
+        if (sel) {
+          sel.innerHTML =
+            '<option value="">' + (isVi() ? ("Phương án đã lưu (" + restored.length + ")") : ("Saved Scenarios (" + restored.length + ")")) + '</option>' +
+            restored.map(function (p) {
+              return '<option value="' + p.id + '">' + p.name + ' (' + (p.state ? p.state.flow_m3d : "?") + ' m³/d · ' + (p.state ? p.state.bio_mode : "") + ')</option>';
+            }).join("");
+        }
+      }
+    }).catch(function () {});
+
+    // Mirror Save & Delete clicks cleanly to Rust Vault
+    document.addEventListener("click", function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest("#btnSaveProj, #btnDelProj") : null;
+      if (!btn) return;
+      if (btn.id === "btnSaveProj") {
+        setTimeout(function () {
+          try {
+            var arr = JSON.parse(localStorage.getItem(STORE_KEY) || "[]");
+            if (arr.length && arr[0]) {
+              var top = arr[0];
+              window.WaterTechVault.save({
+                id: top.id,
+                name: top.name,
+                flow_m3d: (top.state && top.state.flow_m3d) || 0,
+                bio_mode: (top.state && top.state.bio_mode) || "",
+                footprint: "",
+                payload_json: JSON.stringify(top)
+              });
+            }
+          } catch (_) {}
+        }, 250);
+      }
+    });
+  }
+
+  /* ── Native Offline A4 Landscape PDF & Blob CSV/JSON Export Bridge (Android & iOS WebView) ── */
+  var _blobRegistry = new Map();
+  if (typeof URL !== "undefined" && typeof URL.createObjectURL === "function" && !URL.__wtBlobPatched) {
+    var _origCreateUrl = URL.createObjectURL.bind(URL);
+    var _origRevokeUrl = URL.revokeObjectURL ? URL.revokeObjectURL.bind(URL) : null;
+    URL.createObjectURL = function (obj) {
+      var u = _origCreateUrl(obj);
+      if (obj instanceof Blob) _blobRegistry.set(u, obj);
+      return u;
+    };
+    if (_origRevokeUrl) {
+      URL.revokeObjectURL = function (u) {
+        setTimeout(function () { _blobRegistry.delete(u); }, 4000);
+        return _origRevokeUrl(u);
+      };
+    }
+    URL.__wtBlobPatched = true;
+  }
+
+  function blobToBase64(blob) {
+    return new Promise(function (resolve, reject) {
+      var fr = new FileReader();
+      fr.onload = function () {
+        var s = String(fr.result || "");
+        resolve(s.indexOf(",") !== -1 ? s.split(",")[1] : s);
+      };
+      fr.onerror = function () { reject(fr.error || new Error("read blob failed")); };
+      fr.readAsDataURL(blob);
+    });
+  }
+
+  function roundRectPath(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, r);
+  }
+
+  function wrapLines(ctx, text, maxW, maxLines) {
+    var clean = String(text || "").replace(/\s+/g, " ").trim();
+    if (!clean) return [""];
+    var words = clean.split(" ");
+    var lines = [];
+    var cur = words[0];
+    for (var i = 1; i < words.length; i++) {
+      var test = cur + " " + words[i];
+      if (ctx.measureText(test).width <= maxW) {
+        cur = test;
+      } else {
+        lines.push(cur);
+        cur = words[i];
+        if (maxLines && lines.length >= maxLines - 1) break;
+      }
+    }
+    if (maxLines && lines.length === maxLines - 1 && i + 1 < words.length) {
+      cur = cur + " " + words.slice(i + 1).join(" ");
+    }
+    if (ctx.measureText(cur).width > maxW) {
+      while (cur.length > 3 && ctx.measureText(cur + "…").width > maxW) {
+        cur = cur.slice(0, -1);
+      }
+      cur += "…";
+    }
+    lines.push(cur);
+    return lines;
+  }
+
+  function drawContainImage(ctx, img, x, y, w, h) {
+    if (!img || !img.naturalWidth || !img.naturalHeight) return;
+    var scale = Math.min(w / img.naturalWidth, h / img.naturalHeight);
+    var dw = img.naturalWidth * scale;
+    var dh = img.naturalHeight * scale;
+    ctx.drawImage(img, x + (w - dw) * 0.5, y + (h - dh) * 0.5, dw, dh);
+  }
+
+  function drawTableCard(ctx, card, x, y, w, h) {
+    ctx.save();
+    roundRectPath(ctx, x, y, w, h, 10);
+    ctx.fillStyle = "#ffffff";
+    ctx.fill();
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = "#cbd5e1";
+    ctx.stroke();
+    ctx.clip();
+
+    var pad = 12;
+    var cy = y + pad;
+    var titleEl = card.querySelector(".pb-sec-title");
+    if (titleEl) {
+      ctx.fillStyle = "#0f2744";
+      ctx.font = '800 13px "Inter", "Roboto", system-ui, sans-serif';
+      ctx.textBaseline = "top";
+      ctx.fillText(titleEl.textContent.trim(), x + pad, cy);
+      cy += 20;
+      ctx.fillStyle = "#0284c7";
+      ctx.fillRect(x + pad, cy, w - pad * 2, 2);
+      cy += 7;
+    }
+
+    var tbl = card.querySelector("table.pb-tbl");
+    var chemEl = card.querySelector(".pb-chem-bar");
+    var flagsEl = card.querySelector(".pb-flags");
+    var extraH = 0;
+    if (chemEl) extraH += 44;
+    if (flagsEl) extraH += 108;
+    var footerEl = card.querySelector(".pb-note, .pb-verdict");
+    if (footerEl) extraH += 48;
+
+    if (tbl) {
+      var headCells = Array.from(tbl.querySelectorAll("thead th"));
+      var bodyRows = Array.from(tbl.querySelectorAll("tbody tr"));
+      var cols = headCells.length || 1;
+      var tblW = w - pad * 2;
+
+      // Smart column width weights (wider for label/name/spec, compact for status/kW/numbers)
+      var weights = headCells.map(function (th, idx) {
+        var t = (th.textContent || "").trim().toLowerCase();
+        if (cols === 5 && idx === 0) return 1.5;
+        if (cols === 5 && idx === 1) return 1.6;
+        if (cols === 5 && idx === 4) return 0.9;
+        if (cols === 3 && idx === 0) return 1.5;
+        if (cols === 3 && idx === 1) return 1.9;
+        if (cols === 3 && idx === 2) return 0.85;
+        if (cols === 4 && idx === 0) return 1.7;
+        if (t.indexOf("kq") !== -1 || t.indexOf("eval") !== -1 || t === "☐") return 0.72;
+        return 1.0;
+      });
+      var sumW = weights.reduce(function (a, b) { return a + b; }, 0) || 1;
+      var colXs = [];
+      var colWs = [];
+      var accX = x + pad;
+      for (var c = 0; c < cols; c++) {
+        var cw = (tblW * weights[c]) / sumW;
+        colXs.push(accX);
+        colWs.push(cw);
+        accX += cw;
+      }
+
+      var availH = Math.max(80, (y + h - pad - extraH) - cy);
+      var headerH = 24;
+      var maxRowH = bodyRows.length ? Math.min(34, Math.max(19, (availH - headerH) / bodyRows.length)) : 24;
+
+      // Header row
+      ctx.fillStyle = "#e8f1fa";
+      ctx.fillRect(x + pad, cy, tblW, headerH);
+      ctx.fillStyle = "#0f2744";
+      ctx.font = '800 10.5px "Inter", "Roboto", system-ui, sans-serif';
+      ctx.textBaseline = "middle";
+      for (var hc = 0; hc < headCells.length; hc++) {
+        var htxt = (headCells[hc].textContent || "").trim();
+        ctx.fillText(wrapLines(ctx, htxt, colWs[hc] - 6, 1)[0], colXs[hc] + 4, cy + headerH * 0.5);
+      }
+      cy += headerH;
+
+      // Data rows
+      for (var r = 0; r < bodyRows.length; r++) {
+        if (cy + maxRowH > y + h - extraH - 6) break;
+        var tds = Array.from(bodyRows[r].querySelectorAll("td"));
+        if (r % 2 === 1) {
+          ctx.fillStyle = "#f8fafc";
+          ctx.fillRect(x + pad, cy, tblW, maxRowH);
+        }
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.moveTo(x + pad, cy + maxRowH);
+        ctx.lineTo(x + pad + tblW, cy + maxRowH);
+        ctx.stroke();
+
+        for (var ci = 0; ci < tds.length; ci++) {
+          var td = tds[ci];
+          var pill = td.querySelector(".pb-pill");
+          if (pill) {
+            var pTxt = (pill.textContent || "").trim();
+            var isOk = pill.classList.contains("pb-ok");
+            var isWarn = pill.classList.contains("pb-warn");
+            var pBg = isOk ? "#dcfce7" : isWarn ? "#fef3c7" : "#fee2e2";
+            var pFg = isOk ? "#166534" : isWarn ? "#92400e" : "#991b1b";
+            var pw = Math.min(colWs[ci] - 4, 54);
+            var ph = Math.min(maxRowH - 5, 18);
+            var px = colXs[ci] + 3;
+            var py = cy + (maxRowH - ph) * 0.5;
+            roundRectPath(ctx, px, py, pw, ph, 9);
+            ctx.fillStyle = pBg;
+            ctx.fill();
+            ctx.fillStyle = pFg;
+            ctx.font = '800 9.5px "Inter", "Roboto", system-ui, sans-serif';
+            ctx.textAlign = "center";
+            ctx.fillText(pTxt, px + pw * 0.5, py + ph * 0.5 + 0.5);
+            ctx.textAlign = "left";
+          } else {
+            var cTxt = (td.textContent || "").replace(/\s+/g, " ").trim();
+            ctx.fillStyle = "#1e293b";
+            var isMono = td.classList.contains("pb-mono");
+            var fSize = maxRowH >= 28 ? 10.5 : 9.8;
+            ctx.font = (td.querySelector("b") ? "700 " : "500 ") + fSize + 'px ' + (isMono ? '"JetBrains Mono", monospace' : '"Inter", "Roboto", system-ui, sans-serif');
+            var lines = wrapLines(ctx, cTxt, colWs[ci] - 8, maxRowH >= 27 ? 2 : 1);
+            var lh = fSize + 2;
+            var startY = cy + maxRowH * 0.5 - ((lines.length - 1) * lh) * 0.5;
+            for (var li = 0; li < lines.length; li++) {
+              ctx.fillText(lines[li], colXs[ci] + 4, startY + li * lh);
+            }
+          }
+        }
+        cy += maxRowH;
+      }
+    }
+
+    if (chemEl) {
+      cy += 6;
+      var chH = 36;
+      roundRectPath(ctx, x + pad, cy, w - pad * 2, chH, 7);
+      ctx.fillStyle = "#eff6ff";
+      ctx.fill();
+      ctx.fillStyle = "#0f2744";
+      ctx.font = '700 9.5px "Inter", "Roboto", system-ui, sans-serif';
+      ctx.textBaseline = "top";
+      var chLines = wrapLines(ctx, chemEl.textContent.trim(), w - pad * 2 - 14, 2);
+      for (var cli = 0; cli < chLines.length; cli++) {
+        ctx.fillText(chLines[cli], x + pad + 7, cy + 7 + cli * 12.5);
+      }
+      cy += chH + 6;
+    }
+
+    if (flagsEl) {
+      var remainH = Math.max(46, y + h - pad - cy);
+      roundRectPath(ctx, x + pad, cy, w - pad * 2, remainH, 7);
+      ctx.fillStyle = "#fffbeb";
+      ctx.fill();
+      ctx.strokeStyle = "#fde68a";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.fillStyle = "#92400e";
+      ctx.font = '600 9.5px "Inter", "Roboto", system-ui, sans-serif';
+      ctx.textBaseline = "top";
+      var fLines = [];
+      var rawChildren = Array.from(flagsEl.children);
+      if (rawChildren.length) {
+        rawChildren.forEach(function (ch) {
+          wrapLines(ctx, ch.textContent.trim(), w - pad * 2 - 14, 2).forEach(function (ln) { fLines.push(ln); });
+        });
+      } else {
+        fLines = wrapLines(ctx, flagsEl.textContent.trim(), w - pad * 2 - 14, 6);
+      }
+      var maxFl = Math.floor((remainH - 12) / 13);
+      for (var fi = 0; fi < Math.min(fLines.length, maxFl); fi++) {
+        ctx.fillText(fLines[fi], x + pad + 7, cy + 6 + fi * 13);
+      }
+    }
+
+    if (footerEl && !chemEl && !flagsEl) {
+      var rH = Math.max(36, y + h - pad - cy - 4);
+      roundRectPath(ctx, x + pad, cy + 4, w - pad * 2, rH, 7);
+      ctx.fillStyle = "#f0fdf4";
+      ctx.fill();
+      ctx.fillStyle = "#166534";
+      ctx.font = '600 10px "Inter", "Roboto", system-ui, sans-serif';
+      ctx.textBaseline = "top";
+      var vLines = wrapLines(ctx, footerEl.textContent.trim(), w - pad * 2 - 14, 3);
+      for (var vi = 0; vi < vLines.length; vi++) {
+        ctx.fillText(vLines[vi], x + pad + 7, cy + 10 + vi * 13);
+      }
+    }
+
+    ctx.restore();
+  }
+
+  function renderBodSheetToJpeg(sheet) {
+    // ISO A4 Landscape at 150 DPI (1754 × 1240 px -> exact 841.89 × 595.28 pt ratio!)
+    var W = 1754;
+    var H = 1240;
+    var M = 28;
+    var c = document.createElement("canvas");
+    c.width = W;
+    c.height = H;
+    var ctx = c.getContext("2d");
+
+    // Clean white print sheet background
+    ctx.fillStyle = "#f4f7fb";
+    ctx.fillRect(0, 0, W, H);
+
+    // 1. Consultant-Grade Navy Hero Header Bar
+    var hdrH = 114;
+    var grad = ctx.createLinearGradient(M, M, W - M, M + hdrH);
+    grad.addColorStop(0, "#091b33");
+    grad.addColorStop(1, "#0f3d6e");
+    roundRectPath(ctx, M, M, W - M * 2, hdrH, 12);
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    var eyebrow = (sheet.querySelector(".pb-eyebrow") || {}).textContent || "WATERTECH EXPLAINED · CONCEPT BOD";
+    var title = (sheet.querySelector(".pb-hero-bar h2") || {}).textContent || "WaterTech Process Design";
+    var sub = (sheet.querySelector(".pb-sub") || {}).textContent || "";
+
+    ctx.textBaseline = "top";
+    ctx.fillStyle = "#7dd3fc";
+    ctx.font = '800 11.5px "JetBrains Mono", monospace';
+    ctx.fillText(eyebrow.trim(), M + 20, M + 16);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = '800 26px "Inter", "Roboto", system-ui, sans-serif';
+    ctx.fillText(wrapLines(ctx, title.trim(), 790, 1)[0], M + 20, M + 36);
+
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = '600 12px "Inter", "Roboto", system-ui, sans-serif';
+    ctx.fillText(wrapLines(ctx, sub.trim(), 810, 2).join("  ·  "), M + 20, M + 74);
+
+    // Right-side 4 KPI tiles (auto-fitted font so m³/h & kWh/m³ never truncate)
+    var kpis = Array.from(sheet.querySelectorAll(".pb-kpi"));
+    if (kpis.length) {
+      var kw = 204;
+      var kh = 76;
+      var kgap = 10;
+      var kx0 = W - M - 16 - (kpis.length * kw + (kpis.length - 1) * kgap);
+      for (var ki = 0; ki < kpis.length; ki++) {
+        var kx = kx0 + ki * (kw + kgap);
+        var ky = M + 19;
+        roundRectPath(ctx, kx, ky, kw, kh, 9);
+        ctx.fillStyle = "rgba(255,255,255,0.10)";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(125,211,252,0.32)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        var kl = (kpis[ki].querySelector(".pb-kpi-lbl") || {}).textContent || "";
+        var kv = ((kpis[ki].querySelector(".pb-kpi-val") || {}).textContent || "").replace(/\s+/g, " ").trim();
+        ctx.fillStyle = "#bae6fd";
+        ctx.font = '700 10.5px "Inter", "Roboto", system-ui, sans-serif';
+        ctx.fillText(wrapLines(ctx, kl.trim(), kw - 18, 1)[0], kx + 10, ky + 14);
+
+        ctx.fillStyle = "#ffffff";
+        var kfs = 15;
+        ctx.font = '800 ' + kfs + 'px "JetBrains Mono", monospace';
+        while (kfs > 10.5 && ctx.measureText(kv).width > kw - 20) {
+          kfs -= 0.5;
+          ctx.font = '800 ' + kfs + 'px "JetBrains Mono", monospace';
+        }
+        ctx.fillText(kv, kx + 10, ky + 41);
+      }
+    }
+
+    var curY = M + hdrH + 14;
+    var footerH = 34;
+    var bodyBottom = H - M - footerH;
+
+    // 2. Drawings Row (Page 1: 2D CAD Plan + Cross-Section & 3D Cutaway)
+    var dwgCards = Array.from(sheet.querySelectorAll(".pb-dwg-card"));
+    if (dwgCards.length) {
+      var dwgH = 498;
+      var dGap = 14;
+      var totalW = W - M * 2;
+      var w1 = dwgCards.length >= 2 ? Math.round((totalW - dGap) * 0.58) : totalW;
+      var w2 = totalW - dGap - w1;
+      dwgCards.forEach(function (dc, idx) {
+        var dx = idx === 0 ? M : (M + w1 + dGap);
+        var dw = idx === 0 ? w1 : w2;
+        roundRectPath(ctx, dx, curY, dw, dwgH, 10);
+        ctx.fillStyle = "#ffffff";
+        ctx.fill();
+        ctx.strokeStyle = "#cbd5e1";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        var bar = dc.querySelector(".pb-dwg-bar");
+        ctx.fillStyle = "#0f2744";
+        roundRectPath(ctx, dx, curY, dw, 30, 10);
+        ctx.fill();
+        ctx.fillRect(dx, curY + 18, dw, 12);
+        ctx.fillStyle = "#e0f2fe";
+        ctx.font = '800 11px "JetBrains Mono", monospace';
+        ctx.textBaseline = "middle";
+        if (bar) ctx.fillText(wrapLines(ctx, bar.textContent.replace(/\s+/g, " ").trim(), dw - 24, 1)[0], dx + 12, curY + 15);
+
+        var img = dc.querySelector("img");
+        drawContainImage(ctx, img, dx + 8, curY + 36, dw - 16, dwgH - 44);
+      });
+      curY += dwgH + 14;
+    }
+
+    // 3. Proof / Data Table Cards Row
+    var signBoxes = Array.from(sheet.querySelectorAll(".pb-sign-box"));
+    var signH = signBoxes.length ? 92 : 0;
+    var cards = Array.from(sheet.querySelectorAll(".pb-card"));
+    if (cards.length) {
+      var cGap = 14;
+      var availCardsH = Math.max(180, bodyBottom - curY - (signH ? signH + 12 : 0));
+      var cols = cards.length;
+      var cw = (W - M * 2 - (cols - 1) * cGap) / cols;
+      for (var ci = 0; ci < cards.length; ci++) {
+        drawTableCard(ctx, cards[ci], M + ci * (cw + cGap), curY, cw, availCardsH);
+      }
+      curY += availCardsH + 12;
+    }
+
+    // 4. Optional Signature Grid (Page 4 VIP)
+    if (signBoxes.length) {
+      var sGap = 14;
+      var sw = (W - M * 2 - (signBoxes.length - 1) * sGap) / signBoxes.length;
+      signBoxes.forEach(function (sb, si) {
+        var sx = M + si * (sw + sGap);
+        roundRectPath(ctx, sx, curY, sw, signH, 9);
+        ctx.fillStyle = "#ffffff";
+        ctx.fill();
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        ctx.fillStyle = "#0f2744";
+        ctx.font = '800 11px "Inter", "Roboto", system-ui, sans-serif';
+        ctx.textBaseline = "top";
+        var bTxt = (sb.querySelector("b") || {}).textContent || "";
+        ctx.fillText(bTxt.trim(), sx + 14, curY + 12);
+        ctx.fillStyle = "#64748b";
+        ctx.font = '600 10.5px "Inter", "Roboto", system-ui, sans-serif';
+        var rest = sb.textContent.replace(bTxt, "").trim();
+        ctx.fillText(rest, sx + 14, curY + 62);
+      });
+    }
+
+    // 5. Footer Strip
+    var foot = sheet.querySelector(".pb-footer");
+    ctx.strokeStyle = "#cbd5e1";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(M, H - M - footerH + 6);
+    ctx.lineTo(W - M, H - M - footerH + 6);
+    ctx.stroke();
+    ctx.fillStyle = "#475569";
+    ctx.font = '600 10.5px "Inter", "Roboto", system-ui, sans-serif';
+    ctx.textBaseline = "middle";
+    if (foot) {
+      var fSpans = foot.querySelectorAll("span");
+      if (fSpans[0]) ctx.fillText(wrapLines(ctx, fSpans[0].textContent.trim(), 1250, 1)[0], M + 2, H - M - 12);
+      if (fSpans[1]) {
+        ctx.textAlign = "right";
+        ctx.font = '800 10.5px "JetBrains Mono", monospace';
+        ctx.fillText(fSpans[1].textContent.trim(), W - M - 2, H - M - 12);
+        ctx.textAlign = "left";
+      }
+    }
+
+    return c.toDataURL("image/jpeg", 0.90);
+  }
+
+  function renderAllBodPdfPages() {
+    var sheets = Array.from(document.querySelectorAll("#print-bod .pb-sheet"));
+    if (!sheets.length) return [];
+    return sheets.map(renderBodSheetToJpeg);
+  }
+
+  function installNativeExportBridge() {
+    // Expose for Playwright inspection & direct export calls
+    window.__wtRenderBodPdfPages = renderAllBodPdfPages;
+
+    // 1. Intercept window.print() (which Android WebView ignores!) -> Real A4 PDF in Download/WaterTech/
+    var origPrint = typeof window.print === "function" ? window.print.bind(window) : null;
+    window.print = function () {
+      var sheets = document.querySelectorAll("#print-bod .pb-sheet");
+      if (sheets.length > 0 && window.WaterTechVault && typeof window.WaterTechVault.exportPdf === "function") {
+        var pages = [];
+        try {
+          pages = renderAllBodPdfPages();
+        } catch (err) {
+          showToast(T().pdfErr + String(err));
+          return;
+        }
+        if (!pages.length) {
+          showToast(T().pdfErr + "empty report");
+          return;
+        }
+        var now = new Date();
+        var stamp = now.getFullYear() + String(now.getMonth() + 1).padStart(2, "0") + String(now.getDate()).padStart(2, "0") + "_" + String(now.getHours()).padStart(2, "0") + String(now.getMinutes()).padStart(2, "0");
+        var fname = "WaterTech_BOD_" + stamp + ".pdf";
+        window.WaterTechVault.exportPdf(fname, pages, true)
+          .then(function (res) {
+            if (res && res.ok) {
+              var kb = Math.max(1, Math.round((res.bytes || 0) / 1024));
+              showToast(T().pdfSaved + res.location_label + " (" + pages.length + "p · " + kb + " KB)");
+            } else {
+              showToast(T().pdfErr + "save failed");
+            }
+          })
+          .catch(function (err) {
+            showToast(T().pdfErr + String(err));
+          });
+        return;
+      }
+      if (origPrint) origPrint();
+    };
+
+    // 2. Intercept blob:/data: <a download="..."> exports (Excel / CSV / JSON) via BOTH prototype click & DOM click!
+    function handleNativeAnchorDownload(a) {
+      if (!a || !window.WaterTechVault || typeof window.WaterTechVault.exportFile !== "function") return false;
+      var dlAttr = a.getAttribute("download");
+      if (dlAttr === null && !a.download) return false;
+      var href = a.getAttribute("href") || a.href || "";
+      if (href.indexOf("blob:") !== 0 && href.indexOf("data:") !== 0) return false;
+      var dlName = dlAttr || a.download || ("watertech_export_" + Date.now() + ".csv");
+
+      if (href.indexOf("data:") === 0) {
+        var b64Direct = href.indexOf(",") !== -1 ? href.split(",")[1] : "";
+        window.WaterTechVault.exportFile(dlName, b64Direct).then(function (res) {
+          if (res && res.ok) showToast(T().csvSaved + res.location_label);
+        }).catch(function (err) { showToast(T().pdfErr + String(err)); });
+        return true;
+      }
+
+      var blob = _blobRegistry.get(href);
+      var p = blob ? blobToBase64(blob) : fetch(href).then(function (r) { return r.blob(); }).then(blobToBase64);
+      p.then(function (b64) {
+        return window.WaterTechVault.exportFile(dlName, b64);
+      }).then(function (res) {
+        if (res && res.ok) {
+          var kb = Math.max(1, Math.round((res.bytes || 0) / 1024));
+          showToast(T().csvSaved + res.location_label + " (" + kb + " KB)");
+        }
+      }).catch(function (err) {
+        showToast(T().pdfErr + String(err));
+      });
+      return true;
+    }
+
+    var AnchorCtor = window.HTMLAnchorElement;
+    if (AnchorCtor && AnchorCtor.prototype && !AnchorCtor.prototype.__wtDlPatched) {
+      var _origAnchorClick = AnchorCtor.prototype.click;
+      AnchorCtor.prototype.click = function () {
+        if (handleNativeAnchorDownload(this)) return;
+        return _origAnchorClick.apply(this, arguments);
+      };
+      AnchorCtor.prototype.__wtDlPatched = true;
+    }
+
+    document.addEventListener("click", function (e) {
+      var a = e.target && e.target.closest ? e.target.closest("a[download]") : null;
+      if (a && handleNativeAnchorDownload(a)) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
+  }
+
+  function upgradeControlsLayout() {
+    injectStudioCss();
+    var controls = document.getElementById("controls");
+    if (!controls || controls.__wtBriefOrdered) return;
+    controls.__wtBriefOrdered = true;
+
+    // 1. Move Design Brief ("Đề bài": Presets + Biological Core & Discharge Standard) right under #plantTitle!
+    var titleEl = document.getElementById("plantTitle");
+    var presetRow = document.getElementById("presetRow");
+    var bioRow = document.getElementById("bioRow");
+    var presetBlock = presetRow ? presetRow.parentElement : null;
+    var bioBlock = bioRow ? bioRow.parentElement : null;
+
+    if (titleEl && titleEl.parentElement === controls && (presetBlock || bioBlock)) {
+      var briefCard = document.createElement("div");
+      briefCard.className = "wt-brief-card";
+      briefCard.id = "wtDesignBriefCard";
+      if (presetBlock && presetBlock.parentElement === controls) briefCard.appendChild(presetBlock);
+      if (bioBlock && bioBlock.parentElement === controls) briefCard.appendChild(bioBlock);
+      if (briefCard.children.length) {
+        controls.insertBefore(briefCard, titleEl.nextSibling);
+      }
+    }
+
+    // 2. Add 1-Tap Framed Multi-Discipline PDF Drawing Set & Standalone Master G8 Estimate buttons
+    var actionsRow = controls.querySelector(".actions-row");
+    if (actionsRow && !document.getElementById("wtDossierActions")) {
+      var box = document.createElement("div");
+      box.className = "wt-dossier-actions";
+      box.id = "wtDossierActions";
+      var vi = isVi();
+      box.innerHTML =
+        '<button type="button" class="wt-dossier-act" id="btnExportDossierPdf">' +
+          (vi ? "📑 Lô bản vẽ PDF + DT hệ" : "📑 Drawing Set PDF + BOQ") +
+        '</button>' +
+        '<button type="button" class="wt-dossier-act est" id="btnExportMasterEst">' +
+          (vi ? "💰 Dự toán chung (PDF/G8)" : "💰 Master Estimate (PDF/G8)") +
+        '</button>';
+      actionsRow.parentElement.insertBefore(box, actionsRow);
+
+      box.querySelector("#btnExportDossierPdf").addEventListener("click", function () {
+        if (window.WaterTechDossier && typeof window.WaterTechDossier.exportDrawingSetPdf === "function") {
+          window.WaterTechDossier.exportDrawingSetPdf();
+        }
+      });
+      box.querySelector("#btnExportMasterEst").addEventListener("click", function () {
+        if (window.WaterTechDossier && typeof window.WaterTechDossier.exportMasterEstimate === "function") {
+          window.WaterTechDossier.exportMasterEstimate();
+        }
+      });
+    }
+  }
+
+  function installStudioHook() {
+    upgradeControlsLayout();
+    if (window.WaterTechVault) installNativeExportBridge();
+    // Wrap WaterTech3D.mountInteractive once plant_3d_cutaway.js loads
+    var tries = 0;
+    var iv = setInterval(function () {
+      tries++;
+      if (window.WaterTech3D && typeof window.WaterTech3D.mountInteractive === "function") {
+        clearInterval(iv);
+        if (!window.WaterTech3D.__wtNativeStudioPatched) {
+          var orig = window.WaterTech3D.mountInteractive;
+          window.WaterTech3D.mountInteractive = function (container, bp, opts) {
+            return mountNativeStudio3D(container, bp, opts, orig);
+          };
+          window.WaterTech3D.__wtNativeStudioPatched = true;
+        }
+
+        // Observe #stage3d active class to toggle Studio Bar cleanly
+        var stage3d = document.getElementById("stage3d");
+        if (stage3d) {
+          new MutationObserver(syncStudioBarVisibility).observe(stage3d, { attributes: true, attributeFilter: ["class"] });
+        }
+
+        // If opened from Bottom Nav "🏗️ Builder 3D" (?view=3d), launch straight into live Offline 3D Studio!
+        if (location.search.indexOf("view=3d") !== -1) {
+          setTimeout(function () {
+            var btn3d = document.querySelector('#canvasTools button[data-chart="cutaway_3d"]');
+            if (btn3d) {
+              btn3d.click();
+              btn3d.scrollIntoView({ behavior: "auto", inline: "center", block: "nearest" });
+              window.scrollTo(0, 0);
+            }
+          }, 180);
+        }
+      } else if (tries > 50) {
+        clearInterval(iv);
+      }
+    }, 80);
+
+    // Upgrade built-in #btn3dSnap to also save via Native Rust Export!
+    document.addEventListener("click", function (e) {
+      var snap = e.target && e.target.closest ? e.target.closest("#btn3dSnap") : null;
+      if (snap && window.WaterTechVault) {
+        var studioSave = document.getElementById("wt3dsSavePng");
+        if (studioSave) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          studioSave.click();
+        }
+      }
+    }, true);
+
+    wireRustVaultMirror();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installStudioHook, { once: true });
+  } else {
+    installStudioHook();
+  }
+})();

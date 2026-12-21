@@ -37,6 +37,20 @@
     return id;
   }
 
+  function getDeviceLabel() {
+    const ua = navigator.userAgent || "";
+    const isMobileApp = Boolean(window.__TAURI__ || window.__TAURI_INTERNALS__ || document.body?.classList?.contains("wt-native-app"));
+    let os = "Desktop";
+    if (/Android/i.test(ua)) os = /Mobile/i.test(ua) ? "Android Phone" : "Android Tablet";
+    else if (/iPad/i.test(ua)) os = "iPad";
+    else if (/iPhone/i.test(ua)) os = "iPhone";
+    else if (/Windows/i.test(ua)) os = "Windows PC";
+    else if (/Mac OS X|Macintosh/i.test(ua)) os = "macOS";
+    else if (/Linux/i.test(ua)) os = "Linux PC";
+    let app = isMobileApp ? "WaterTech App" : (/Edg\//i.test(ua) ? "Edge" : (/Chrome\//i.test(ua) ? "Chrome" : (/Safari\//i.test(ua) ? "Safari" : (/Firefox\//i.test(ua) ? "Firefox" : "Web"))));
+    return `${os} · ${app}`;
+  }
+
   // Persist inbound platform attribution (?ref=yt|fb|tt|li|rd or ?utm_source=...)
   (function captureAttribution() {
     const params = new URLSearchParams(location.search);
@@ -55,6 +69,9 @@
 
   let verifiedKey = "";
   let verifyInFlight = null;
+  let activeDevices = [];
+  let maxVipDevices = 3;
+  let pendingLimitKey = "";
 
   function getProKey() {
     return (localStorage.getItem(KEY_STORAGE) || "").trim();
@@ -135,12 +152,12 @@
         ["23 Interactive 60fps Labs", "All 23 Labs (5 languages)", "All 23 Labs + Early EP #14+ Labs"],
         ["AI Tutor & Voice", "8 full-power Q/day (245+ RAG) · 6 Neural TTS preview", "200 Q/day (25×) · Deep RAG (245+) · Hands-Free 2-Way Voice + 100 Neural TTS/day & 15 cloud threads"],
         ["Study Pack & Mock Exam", "Preview: 3 modules, 4 traps, 5Q quiz", "Full 12-module PDF handbook + 25 worked traps + 25Q timed exam + 6 offline calculators"],
-        ["2D/3D Plant Builder", "2 AI builds/day · 2 saved projects · 1-page PDF", "50 AI builds/day · Unlimited saved projects · 4-Page Executive BOD PDF (A vs. B, OPEX/m³ & Pre-Review Audit) + Excel/CSV"],
+        ["2D/3D Plant Builder", "2 AI builds/day · 2 saved · 3D + 5 layers · T01 PDF preview", "50 AI builds/day · Unlimited saves · 8-Sheet Framed CAD PDF + Per-System BOQ + Standalone Master Cost Estimate (PDF & CSV)"],
         ["Upcoming Pro Tools", "Core labs only", "100% included FREE forever (zero extra fees)"],
       ],
       vipRoadmapTitle: "🚀 Coming Soon — Included FREE for Early Lifetime VIP",
       vipRoadmapItems: [
-        "📐 Multi-Unit Hydraulic Profile (HGL) & Headloss Calibration + Native Excel (.xlsx) BOQ Export",
+        "📐 Multi-Layer AutoCAD (.DXF) Export & Multi-Objective Tank Optimizer (A/B/C)",
         "🧪 Expanded Golden Exam Bank (50+ Grade 1–4 Questions) & Custom Consultant Branding Header",
       ],
       vipRoadmapNote: "🔥 Lock in the $12 Early Lifetime Pass today — automatically unlocks every new Pro release at $0 extra cost.",
@@ -149,13 +166,18 @@
       vipHaveKeyBtn: "Already have a VIP Key?",
       keyLabel: "Enter your WaterTech VIP / Gumroad License Key",
       keyPlaceholder: "e.g. WTV1-XXXX-XXXX",
-      keyHint: "Stored securely in your browser. Unlocks 200 AI Q/day, Full Study Pack, 2D/3D Builder & cloud sync across 3 devices.",
+      keyHint: "Stored securely on this device. 1 VIP Key covers 3 devices (e.g., 1 Laptop + 1 Tablet + 1 Phone). Deactivating automatically frees your slot.",
       keyActivate: "Activate VIP Key",
-      keyRemove: "Deactivate",
+      keyRemove: "Logout & Free Slot",
       keyVerifying: "Verifying key...",
-      keySuccess: "VIP Key activated! Full Study Pack, Deep RAG & Pro Builder are unlocked.",
+      keySuccess: "VIP Key activated! Full Study Pack, Deep RAG, 8-Sheet CAD PDF & Master BOQ are unlocked.",
       keyEmpty: "Please paste a valid VIP Key first.",
-      keyRemoved: "VIP Key removed from this browser.",
+      keyRemoved: "Logged out and released this device slot.",
+      devTitle: "Active Devices",
+      devThis: "This device",
+      devRemove: "Remove",
+      devLimitWarn: "This VIP Key has reached its 3-device limit (Laptop + Tablet + Phone). Remove an old device below or logout on an old device to free 1 slot:",
+      devSlotTip: "Tip: Clicking Logout automatically frees 1 of your 3 device slots for another device.",
     },
     vi: {
       topBtn: "⚡ Thành viên VIP",
@@ -165,8 +187,8 @@
       stripLeadDesc: "Tóm tắt các công thức tải lượng, độ kiềm 7,14, SVI, lắng cát 0,3 m/s, SiO₂ và trắc dọc HGL — bản in tiếng Việt & tiếng Anh.",
       stripLeadBtn: "Nhận bản đồ PDF →",
       stripVipBadge: "THÀNH VIÊN VIP · TRỌN ĐỜI",
-      stripVipTitle: "Deep RAG + Visual Study Pack + Dựng sơ đồ 2D/3D",
-      stripVipDesc: "Mở khóa 200 câu AI/ngày (245+ thẻ QCVN/EPA), trọn bộ Study Pack (12 chuyên đề PDF, 25 bài giải bẫy, đề 25 câu, 6 máy tính), Bộ dựng sơ đồ chuẩn Tư vấn (Báo cáo BOD 4 trang PDF, Kiểm tra thẩm tra & lưu dự án không giới hạn) và mọi công cụ VIP tương lai.",
+      stripVipTitle: "Deep RAG + Study Pack + 3D Studio 5 Layer & Dự toán G8",
+      stripVipDesc: "Mở khóa 200 câu AI/ngày (245+ thẻ QCVN/EPA), trọn bộ Study Pack (12 chuyên đề PDF, 25 bài giải bẫy, đề 25 câu, 6 máy tính), 3D Studio 5 Layer (Lô 8 bản vẽ PDF nền trắng khung tên TCVN + Dự toán Tổng hợp PDF & CSV chuẩn G8 TT 12/2021) dùng trên 3 thiết bị.",
       stripVipBtn: "Xem quyền lợi VIP →",
       stripVipBtnActive: "Quản lý mã VIP ✓",
       stripBuilderBtn: "⚡ Bộ dựng sơ đồ →",
@@ -182,9 +204,9 @@
       interestLabel: "Tính năng nào bạn quan tâm nhất?",
       interests: [
         ["study_pack", "Bộ Study Pack & Thi thử (12 chuyên đề PDF + 25 bài giải bẫy + 6 máy tính · Đã mở)"],
-        ["custom_builder", "Bộ dựng sơ đồ chuẩn Tư vấn + Báo cáo BOD 4 trang PDF + Kiểm tra Thẩm tra · Đã mở"],
+        ["custom_builder", "3D Studio 5 Layer + Lô 8 bản vẽ PDF khung tên + Dự toán G8 · Đã mở"],
         ["deep_rag", "Trợ lý AI chuyên sâu (200 câu/ngày + 245+ thẻ QCVN/EPA · Đã mở)"],
-        ["vn_toolkit", "Bộ bảng tính & danh mục kiểm tra thẩm tra QCVN/TCVN/Luật XD (Sắp ra mắt)"],
+        ["vn_toolkit", "Xuất file AutoCAD .DXF đa layer & tối ưu A/B/C (Sắp ra mắt)"],
       ],
       langPrefLabel: "Ngôn ngữ ưu tiên",
       leadSubmit: "Mở bản đồ PDF & đăng ký nhận tin →",
@@ -193,20 +215,20 @@
       openMapVi: "🇻🇳 Mở bản tiếng Việt (TCVN/QCVN)",
       openMapEn: "🇺🇸 Mở bản tiếng Anh (Imperial + Metric)",
       invalidEmail: "Vui lòng nhập địa chỉ email hợp lệ.",
-      vipHeadline: "Mua 1 lần — Mở trọn bộ học tập, ôn thi, tra cứu & thiết kế XLNT.",
+      vipHeadline: "Mua 1 lần — Mở trọn bộ học tập, ôn thi, 3D Studio & xuất bản vẽ/dự toán G8.",
       vipFreeCol: "Bản miễn phí (dùng vĩnh viễn)",
       vipProCol: "Thành viên VIP / Pro (249k / $12 trọn đời)",
       vipRows: [
         ["23 mô phỏng 60fps", "Đầy đủ 23 bài (5 ngôn ngữ)", "Toàn bộ + truy cập sớm các bài mới (EP #14+)"],
         ["Trợ lý AI & Voice", "8 câu full sức mạnh/ngày (245+ thẻ) · 6 giọng Neural thử", "200 câu/ngày (gấp 25×) · Deep RAG (245+ thẻ QCVN/EPA) · Đàm thoại 2 chiều + 100 giọng Neural/ngày & 15 phiên"],
         ["Study Pack & Thi thử", "Xem thử 3 chuyên đề + 4 bài giải + đề 5 câu", "Trọn bộ 12 chuyên đề in PDF + 25 bài giải bẫy thi + Đề 25 câu bấm giờ + 6 máy tính offline"],
-        ["Dựng sơ đồ 2D/3D", "2 lượt AI/ngày · lưu 2 dự án · PDF 1 trang", "50 lượt AI/ngày · Lưu không giới hạn dự án · Báo cáo BOD PDF 4 trang (A vs. B, OPEX/m³ & Checklist Thẩm tra) + Excel/CSV"],
+        ["3D Studio & Bản vẽ", "3D 5 Layer (Khử mùi/Clorin) · lưu 2 dự án · thử Tờ 01 PDF", "50 AI/ngày · Lưu không giới hạn · Lô 8 bản vẽ PDF nền trắng khung tên TCVN + Dự toán Tổng hợp PDF & CSV chuẩn Dự toán G8 (TT 12/2021)"],
         ["Công cụ mới tương lai", "Các bài mô phỏng cơ bản", "Tặng miễn phí trọn đời mọi tính năng VIP mới (không thu thêm phí!)"],
       ],
       vipRoadmapTitle: "🚀 Sắp ra mắt — Tặng MIỄN PHÍ cho VIP mua sớm",
       vipRoadmapItems: [
-        "📐 Xuất bảng tính Excel (.xlsx) có sẵn công thức & BOQ thiết bị chuẩn QCVN/TCVN (Luật XD 135/2025, TT 34/2026)",
-        "🧪 Bộ đề thi thử mở rộng 50+ câu thực chiến & Khung tên bản vẽ/báo cáo tùy biến cho đơn vị tư vấn",
+        "📐 Xuất bản vẽ AutoCAD (.DXF) đa layer chuẩn Xref & Bộ tối ưu phương án A/B/C",
+        "🧪 Bộ đề thi thử mở rộng 50+ câu thực chiến & Khung tên bản vẽ tùy biến cho đơn vị tư vấn",
       ],
       vipRoadmapNote: "🔥 Khóa ngay ưu đãi 249.000đ Trọn đời hôm nay — khi ra mắt thêm các công cụ thiết kế mới, tài khoản VIP được tự động mở khóa miễn phí 100%.",
       vipJoinBtn: "Nhận bản đồ công thức miễn phí →",
@@ -215,13 +237,18 @@
       vipHaveKeyBtn: "Đã có mã VIP?",
       keyLabel: "Nhập mã WaterTech VIP / License Key của bạn",
       keyPlaceholder: "Ví dụ: WTV1-XXXX-XXXX",
-      keyHint: "Lưu an toàn trên trình duyệt, mở 200 câu AI/ngày, trọn bộ Study Pack, Dựng sơ đồ 2D/3D & đồng bộ 3 thiết bị.",
+      keyHint: "1 mã VIP dùng tối đa 3 thiết bị (vd: 1 Laptop + 1 Tablet + 1 Điện thoại). Đăng xuất (Hủy kích hoạt) sẽ tự động giải phóng slot cho máy khác.",
       keyActivate: "Kích hoạt mã VIP",
-      keyRemove: "Hủy kích hoạt",
+      keyRemove: "Đăng xuất & nhả slot",
       keyVerifying: "Đang kiểm tra mã...",
-      keySuccess: "Đã kích hoạt mã VIP! Trợ lý AI, Study Pack & Bộ dựng sơ đồ đã mở khóa trọn bộ.",
+      keySuccess: "Đã kích hoạt mã VIP! Study Pack, Deep RAG, Lô 8 bản vẽ PDF & Dự toán G8 đã mở khóa trọn bộ.",
       keyEmpty: "Vui lòng nhập mã VIP trước.",
-      keyRemoved: "Đã gỡ mã VIP khỏi trình duyệt này.",
+      keyRemoved: "Đã đăng xuất và giải phóng slot thiết bị này.",
+      devTitle: "Thiết bị đang sử dụng",
+      devThis: "Máy này",
+      devRemove: "Xóa thiết bị",
+      devLimitWarn: "Mã VIP này đã dùng đủ 3/3 thiết bị (1 Laptop + 1 Tablet + 1 Điện thoại). Hãy xóa bớt 1 thiết bị cũ bên dưới hoặc đăng xuất trên máy cũ để nhả slot:",
+      devSlotTip: "Mẹo: Khi đổi máy hoặc bán máy cũ, bấm 'Đăng xuất & nhả slot' để tự động trả lại 1 trong 3 thiết bị.",
     },
     es: {
       topBtn: "⚡ VIP / Pro",
@@ -231,8 +258,8 @@
       stripLeadDesc: "Fórmula 8.34, alcalinidad 7.14, SVI, desarenador 0.30 m/s, SiO₂ y perfil HGL.",
       stripLeadBtn: "Obtener mapa gratis →",
       stripVipBadge: "MEMBRESÍA VIP · VITALICIA",
-      stripVipTitle: "Deep RAG + Study Pack Visual + Constructor 2D/3D",
-      stripVipDesc: "200 consultas IA/día (245+ fichas EPA/ISO/WEF), Study Pack (12 módulos PDF + 25 problemas + examen 25P + 6 calculadoras), Constructor 2D/3D (BOD PDF 4 págs., auditoría previa y proyectos ilimitados).",
+      stripVipTitle: "Deep RAG + Study Pack + Estudio 3D 5 Capas y Presupuesto",
+      stripVipDesc: "200 consultas IA/día (245+ fichas EPA/ISO/WEF), Study Pack (12 módulos PDF + 25 problemas + examen 25P), Estudio 3D 5 capas + Paquete 8 planos PDF con cajetín + Presupuesto maestro (PDF/CSV) en 3 dispositivos.",
       stripVipBtn: "Ver beneficios VIP →",
       stripVipBtnActive: "Gestionar clave VIP ✓",
       stripBuilderBtn: "⚡ Constructor PFD →",
@@ -247,9 +274,9 @@
       interestLabel: "¿Qué herramienta o lanzamiento te interesa más?",
       interests: [
         ["study_pack", "Study Pack Visual (12 módulos PDF + 25 trampas + examen 25P · Activo)"],
-        ["custom_builder", "Constructor 2D/3D + BOD PDF 4 págs. + Auditoría previa y guardado · Activo"],
+        ["custom_builder", "Estudio 3D 5 capas + 8 planos PDF con cajetín + Presupuesto · Activo"],
         ["deep_rag", "Tutor IA profundo (200 consultas/día + 245+ fichas · Activo)"],
-        ["design_toolkit", "Hojas de cálculo y listas de verificación de diseño (Próximamente)"],
+        ["design_toolkit", "Exportación AutoCAD .DXF multicapa y optimizador A/B/C (Próximamente)"],
       ],
       langPrefLabel: "Idioma preferido",
       leadSubmit: "Desbloquear mapa gratis y unirse a VIP →",
@@ -265,12 +292,12 @@
         ["23 simulaciones 60fps", "Acceso completo (5 idiomas)", "Todo + acceso anticipado EP #14+"],
         ["Tutor IA y Voz", "8 consultas completas/día (245+ RAG) · 6 Voz Neural", "200 consultas/día (25×) · Deep RAG (245+) · Voz manos libres 2 vías + 100 Voz Neural/día y 15 hilos"],
         ["Study Pack y Examen", "Vista previa: 3 módulos, 4 trampas, 5P", "12 módulos PDF + 25 soluciones paso a paso + examen 25P + 6 calculadoras offline"],
-        ["Constructor 2D/3D", "2 IA/día · 2 proyectos · PDF 1 pág.", "50 IA/día · Proyectos ilimitados · BOD PDF 4 págs. (A vs. B, OPEX/m³ y Auditoría previa) + Excel/CSV"],
+        ["Estudio 3D y Planos", "3D 5 capas · 2 proyectos · vista previa Hoja 01", "50 IA/día · Proyectos ilimitados · 8 Planos PDF con cajetín + BOQ por disciplina + Presupuesto maestro (PDF y CSV)"],
         ["Futuras herramientas", "Solo laboratorios base", "100% incluidas GRATIS para siempre"],
       ],
       vipRoadmapTitle: "🚀 Próximamente — Gratis para VIP Vitalicio",
       vipRoadmapItems: [
-        "📐 Exportación nativa Excel (.xlsx) con fórmulas de balance de masa y listado BOQ",
+        "📐 Exportación AutoCAD (.DXF) multicapa y optimizador multiobjetivo A/B/C",
         "🧪 Banco ampliado de 50+ preguntas de examen y membrete personalizable de consultoría",
       ],
       vipRoadmapNote: "🔥 Asegura hoy el pase vitalicio de $12 y recibe gratis todas las próximas herramientas Pro.",
@@ -279,13 +306,18 @@
       vipHaveKeyBtn: "¿Ya tienes una clave VIP?",
       keyLabel: "Introduce tu clave de licencia WaterTech VIP",
       keyPlaceholder: "ej. WTV1-XXXX-XXXX",
-      keyHint: "Se guarda localmente en tu navegador y desbloquea 200 consultas/día, Study Pack y Constructor 2D/3D.",
+      keyHint: "1 clave VIP cubre hasta 3 dispositivos (ej. Laptop + Tablet + Teléfono). Cerrar sesión libera automáticamente el cupo.",
       keyActivate: "Activar clave VIP",
-      keyRemove: "Desactivar",
+      keyRemove: "Cerrar sesión y liberar cupo",
       keyVerifying: "Verificando...",
       keySuccess: "¡Clave VIP activada!",
       keyEmpty: "Introduce una clave válida.",
-      keyRemoved: "Clave VIP eliminada.",
+      keyRemoved: "Sesión cerrada y dispositivo liberado.",
+      devTitle: "Dispositivos activos",
+      devThis: "Este equipo",
+      devRemove: "Eliminar",
+      devLimitWarn: "Esta clave VIP alcanzó el límite de 3 dispositivos. Elimina un dispositivo antiguo o cierra sesión en otro equipo:",
+      devSlotTip: "Consejo: Cerrar sesión libera automáticamente 1 de tus 3 cupos.",
     },
     ja: {
       topBtn: "⚡ VIP / Pro",
@@ -295,8 +327,8 @@
       stripLeadDesc: "8.34公式、硝化7.14、SVI、沈砂池0.30 m/s、SiO₂上限・HGLを1枚に凝縮。",
       stripLeadBtn: "無料マップを入手 →",
       stripVipBadge: "WATERTECH VIP・買切り",
-      stripVipTitle: "Deep RAG + ビジュアル Study Pack + 2D/3D 処理フロー生成",
-      stripVipDesc: "1日200回のAI質問(245+専門カード)、12章PDF教材・25問解説・模擬試験・計算機6種、2D/3D生成（4頁BOD PDF・事前照査・無制限案件保存）を完全解放。",
+      stripVipTitle: "Deep RAG + Study Pack + 3D 5レイヤー図面＆概算見積",
+      stripVipDesc: "1日200回のAI質問(245+専門カード)、12章PDF教材・模擬試験、3D 5レイヤー設計（表題欄付き図面一式8枚PDF・総括見積PDF/CSV）を3台まで利用可能。",
       stripVipBtn: "VIP特典を見る →",
       stripVipBtnActive: "VIPキー管理 ✓",
       stripBuilderBtn: "⚡ 処理フロー生成 →",
@@ -311,9 +343,9 @@
       interestLabel: "最も関心のある機能・優先開発投票は？",
       interests: [
         ["study_pack", "ビジュアル Study Pack (12章PDF + 25問解説 + 模擬試験・公開中)"],
-        ["custom_builder", "2D/3D フロー生成 + 4頁BOD PDF + 事前設計照査・案件保存・公開中"],
+        ["custom_builder", "3D 5レイヤー設計 + 表題欄付き8枚図面PDF + 概算見積・公開中"],
         ["deep_rag", "Deep RAG AIチューター (200回/日 + 245+カード・公開中)"],
-        ["design_toolkit", "設計計算シート＆実務照査チェックリスト (近日公開)"],
+        ["design_toolkit", "多層AutoCAD .DXF出力＆A/B/C最適化 (近日公開)"],
       ],
       langPrefLabel: "言語版",
       leadSubmit: "無料マップを解放してVIP登録 →",
@@ -329,12 +361,12 @@
         ["23種の60fpsラボ", "全23ラボ利用可 (5言語)", "全ラボ + 新作EP #14+先行公開"],
         ["AIチューター＆音声", "1日8回フル機能 (245+ RAG)・音声試用6回", "1日200回 (25倍)・Deep RAG (245+)・ハンズフリー双方向音声＋1日100回ニューラル音声＆15スレッド同期"],
         ["Study Pack＆模試", "試用: 3章・4問解説・5問クイズ", "全12章PDF + 25問ステップ解説 + 25問制限時間模試 + 計算機6種"],
-        ["2D/3D フロー生成", "1日2回・2件保存・1頁PDF", "1日50回・無制限保存・4頁BOD PDF（A vs. B・OPEX/m³・事前照査）+ Excel/CSV"],
+        ["3D設計＆図面一式", "3D 5レイヤー・2件保存・表紙01試用PDF", "1日50回・無制限保存・表題欄付き8枚図面PDF（工種別明細含む）＋総括見積（PDF＆CSV）"],
         ["今後の新機能", "基本ラボのみ", "今後追加されるVIPツールを永久無料で自動解放"],
       ],
       vipRoadmapTitle: "🚀 近日公開 — 先行VIPは追加料金なしで利用可能",
       vipRoadmapItems: [
-        "📐 数式付きネイティブ Excel (.xlsx) 設計計算書および機器数量表 (BOQ) 出力",
+        "📐 多層 AutoCAD (.DXF) 図面出力＆多目的A/B/C最適化エンジン",
         "🧪 50問以上の上級模擬試験バンク＆コンサル会社向けカスタムヘッダー",
       ],
       vipRoadmapNote: "🔥 今$12の買切りパスを確保すると、今後リリースされるPro機能もすべて追加費用$0で利用できます。",
@@ -343,13 +375,18 @@
       vipHaveKeyBtn: "VIPキーをお持ちですか？",
       keyLabel: "WaterTech VIP ライセンスキーを入力",
       keyPlaceholder: "例: WTV1-XXXX-XXXX",
-      keyHint: "ブラウザに保存され、200回/日のAI質問・Study Pack・2D/3D生成を解放します。",
+      keyHint: "1つのVIPキーで最大3台（PC＋タブレット＋スマホ）まで利用可能。ログアウトすると端末枠が自動解放されます。",
       keyActivate: "VIPキーを有効化",
-      keyRemove: "解除",
+      keyRemove: "ログアウトして枠を解放",
       keyVerifying: "確認中...",
       keySuccess: "VIPキーが有効になりました！",
       keyEmpty: "キーを入力してください。",
-      keyRemoved: "VIPキーを削除しました。",
+      keyRemoved: "ログアウトし、この端末の枠を解放しました。",
+      devTitle: "登録済み端末",
+      devThis: "この端末",
+      devRemove: "削除",
+      devLimitWarn: "このVIPキーは上限3台に達しています。古い端末を削除するか、別端末でログアウトしてください:",
+      devSlotTip: "ヒント: ログアウトすると3台枠のうち1枠が自動解放されます。",
     },
     zh: {
       topBtn: "⚡ VIP 会员",
@@ -359,8 +396,8 @@
       stripLeadDesc: "8.34、7.14 硝化耗碱、SVI、0.30 m/s 沉砂、SiO₂ 上限与 HGL 要点速查。",
       stripLeadBtn: "免费领取公式图 →",
       stripVipBadge: "WATERTECH VIP · 终身买断",
-      stripVipTitle: "深度 RAG + Study Pack 视觉宝典 + 2D/3D 工艺生成器",
-      stripVipDesc: "解锁每日 200 次 AI 提问 (245+ 专业卡)、12 章 PDF 手册 + 25 道精解 + 25 题模考 + 6 款计算器、2D/3D 工艺生成器（4 页 BOD PDF、预审自查与无限项目保存）及全部新工具。",
+      stripVipTitle: "深度 RAG + Study Pack + 3D 5图层成套图纸与概算",
+      stripVipDesc: "解锁每日 200 次 AI 提问 (245+ 专业卡)、12 章 PDF 手册与模考、3D 5图层工艺设计（8 张带图框成套白底 PDF 图纸 + 独立总概算 PDF/CSV），支持 3 台设备同步。",
       stripVipBtn: "查看 VIP 权益 →",
       stripVipBtnActive: "管理 VIP 密钥 ✓",
       stripBuilderBtn: "⚡ 工艺流程生成 →",
@@ -375,9 +412,9 @@
       interestLabel: "你目前最需要或最期待哪项功能？",
       interests: [
         ["study_pack", "Study Pack 视觉宝典 (12章PDF + 25道精解 + 25题模考 · 已上线)"],
-        ["custom_builder", "顾问级 2D/3D 生成 + 4 页 BOD PDF + 预审自查与方案保存 · 已上线"],
+        ["custom_builder", "3D 5图层设计 + 8张带图框成套 PDF 图纸 + 总概算 · 已上线"],
         ["deep_rag", "深度 RAG AI 导师 (200次/天 + 245+标准卡片 · 已上线)"],
-        ["design_toolkit", "设计校核计算表与审查清单 (即将上线)"],
+        ["design_toolkit", "多图层 AutoCAD .DXF 导出与 A/B/C 多目标优化 (即将上线)"],
       ],
       langPrefLabel: "优先版本",
       leadSubmit: "解锁免费公式图并加入 VIP 候补 →",
@@ -393,12 +430,12 @@
         ["23 个 60fps 实验室", "全部 23 个免费使用 (5语言)", "全部 + 抢先体验 EP #14+ 新实验"],
         ["AI 工程导师与语音", "每日 8 次满血提问 (245+ RAG) · 6 次自然语音试用", "每日 200 次 (25倍) · 深度 RAG (245+) · 免提双向语音对话 + 100 次自然语音/天 & 15 组云同步"],
         ["Study Pack 与模考", "试看 3 章 + 4 道例题 + 5 题小测", "完整 12 章可打印 PDF + 25 道陷阱详解 + 25 题计时模考 + 6 款离线计算器"],
-        ["2D/3D 工艺生成器", "每日 2 次 · 存 2 方案 · 1 页 PDF", "每日 50 次 · 无限保存方案 · 4 页 BOD PDF（A/B 对比、单位 OPEX 与预审清单）+ Excel/CSV"],
+        ["3D 工作室与图纸", "3D 5图层 · 存 2 方案 · 试用封面 01 PDF", "每日 50 次 · 无限保存 · 8 张带图框成套白底 PDF 图纸（含分专业明细）+ 独立总概算 (PDF/CSV)"],
         ["后续重磅新工具", "仅基础仿真", "终身免费自动解锁后续全部 VIP 新功能"],
       ],
       vipRoadmapTitle: "🚀 即将上线 — 早鸟 VIP 免费自动解锁",
       vipRoadmapItems: [
-        "📐 原生带公式 Excel (.xlsx) 物料衡算表与设备清册 (BOQ) 导出",
+        "📐 多图层 AutoCAD (.DXF) 图纸导出与多目标方案优化 (A/B/C)",
         "🧪 50+ 道进阶工程模考题库与顾问单位定制报告页眉",
       ],
       vipRoadmapNote: "🔥 立即锁定 $12 早鸟买断价，未来所有 Pro 新工具均 $0 自动升级。",
@@ -407,13 +444,18 @@
       vipHaveKeyBtn: "已有 VIP 密钥？",
       keyLabel: "输入你的 WaterTech VIP / Gumroad 授权密钥",
       keyPlaceholder: "例如: WTV1-XXXX-XXXX",
-      keyHint: "保存在本地浏览器中，解锁每日 200 次提问、Study Pack 与 2D/3D 工艺生成器。",
+      keyHint: "1 个 VIP 密钥支持 3 台设备（如笔记本 + 平板 + 手机）。退出登录会自动释放当前设备名额。",
       keyActivate: "激活 VIP 密钥",
-      keyRemove: "取消激活",
+      keyRemove: "退出并释放设备名额",
       keyVerifying: "正在验证...",
       keySuccess: "VIP 密钥已激活！",
       keyEmpty: "请先输入有效的 VIP 密钥。",
-      keyRemoved: "已清除本地 VIP 密钥。",
+      keyRemoved: "已退出并释放本机设备名额。",
+      devTitle: "已绑定设备",
+      devThis: "本机",
+      devRemove: "移除",
+      devLimitWarn: "该 VIP 密钥已达到 3 台设备上限。请移除下方旧设备，或在旧设备上退出登录以释放名额：",
+      devSlotTip: "提示：点击退出登录会自动释放 3 台名额中的 1 个。",
     },
   };
 
@@ -795,6 +837,118 @@
       padding-top: 6px;
       border-top: 1px dashed rgba(56, 189, 248, 0.28);
     }
+    .wt-dev-box {
+      margin-top: 14px;
+      padding: 12px 13px;
+      border-radius: 12px;
+      background: rgba(15, 29, 46, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+    .wt-dev-box.limit {
+      background: rgba(127, 29, 29, 0.22);
+      border-color: rgba(248, 113, 113, 0.55);
+    }
+    .wt-dev-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 12.2px;
+      font-weight: 800;
+      color: #e2f1ff;
+    }
+    .wt-dev-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+    }
+    .wt-dev-box.limit .wt-dev-badge {
+      background: rgba(248, 113, 113, 0.18);
+      border-color: rgba(248, 113, 113, 0.5);
+      color: #fca5a5;
+    }
+    .wt-dev-warn {
+      font-size: 12px;
+      line-height: 1.45;
+      color: #fecaca;
+      margin-bottom: 9px;
+    }
+    .wt-dev-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .wt-dev-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: rgba(7, 15, 27, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .wt-dev-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .wt-dev-name {
+      font-weight: 700;
+      color: #f1f5f9;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .wt-dev-this {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+    .wt-dev-sub {
+      font-size: 10.8px;
+      color: #94a3b8;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .wt-dev-del {
+      flex-shrink: 0;
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 11.2px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .wt-dev-del:hover {
+      background: rgba(239, 68, 68, 0.28);
+      color: #fff;
+    }
+    .wt-dev-del:disabled {
+      opacity: 0.5;
+      cursor: wait;
+    }
+    .wt-dev-tip {
+      margin-top: 8px;
+      font-size: 11.2px;
+      line-height: 1.4;
+      color: #8fb1cc;
+    }
     @media (max-width: 580px) {
       .wt-vn-grid { grid-template-columns: 1fr; }
       .wt-vn-qr img { max-width: 190px; }
@@ -878,14 +1032,75 @@
       window.dispatchEvent(new CustomEvent("watertech:vipchange", { detail: { active: true, verified: true } }));
     }
 
+    function normalizeDevices(list) {
+      if (!Array.isArray(list)) return [];
+      const me = getDeviceId();
+      return list
+        .map((item) => {
+          if (typeof item === "string") {
+            return {
+              id: item,
+              label: item === me ? getDeviceLabel() : `Device #${item.slice(-6)}`,
+              last_seen: "",
+            };
+          }
+          if (!item || !item.id) return null;
+          return {
+            id: String(item.id),
+            label: String(item.label || (item.id === me ? getDeviceLabel() : `Device #${String(item.id).slice(-6)}`)),
+            last_seen: item.last_seen || "",
+          };
+        })
+        .filter(Boolean);
+    }
+
+    function isDeviceLimitResp(status, data) {
+      if (!data) return false;
+      if (data.code === "DEVICE_LIMIT" || data.device_limit === true) return true;
+      const errStr = String(data.error || "");
+      return (status === 403 || status === 429) && /limit|device|thiết bị|slot|3\s*\/\s*3/i.test(errStr);
+    }
+
+    async function releaseDeviceSlot(proKey, targetDeviceId) {
+      const k = String(proKey || "").trim();
+      const target = String(targetDeviceId || getDeviceId()).trim();
+      if (!k || !target) return { ok: false };
+      try {
+        const r = await fetch(ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "release_device",
+            pro_key: k,
+            device_id: getDeviceId(),
+            target_device_id: target,
+          }),
+        });
+        const d = await r.json().catch(() => ({}));
+        if (r.ok && d && (d.ok || d.released)) {
+          if (Array.isArray(d.devices)) {
+            activeDevices = normalizeDevices(d.devices);
+          } else {
+            activeDevices = activeDevices.filter((x) => x.id !== target);
+          }
+          if (Number(d.max_devices) > 0) maxVipDevices = Number(d.max_devices);
+          return { ok: true, devices: activeDevices, data: d };
+        }
+        return { ok: false, status: r.status, error: (d && d.error) || "" };
+      } catch (_) {
+        return { ok: false, offline: true };
+      }
+    }
+
     async function verifyActiveKey(force = false) {
       const key = getProKey();
       if (!key) {
         verifiedKey = "";
+        activeDevices = [];
         return { valid: false };
       }
       if (!force && verifiedKey === key) {
-        return { valid: true, cached: true };
+        return { valid: true, cached: true, devices: activeDevices };
       }
       if (verifyInFlight && !force) return verifyInFlight;
       verifyInFlight = (async () => {
@@ -893,25 +1108,42 @@
           const r = await fetch(ENDPOINT, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ action: "verify_key", pro_key: key, device_id: getDeviceId() }),
+            body: JSON.stringify({
+              action: "verify_key",
+              pro_key: key,
+              device_id: getDeviceId(),
+              device_label: getDeviceLabel(),
+            }),
           });
           const d = await r.json().catch(() => ({}));
+          if (Number(d && d.max_devices) > 0) maxVipDevices = Number(d.max_devices);
+          if (Array.isArray(d && d.devices)) {
+            activeDevices = normalizeDevices(d.devices);
+          }
           if (r.ok && d && d.valid === true) {
             verifiedKey = key;
+            pendingLimitKey = "";
+            if (!activeDevices.length) {
+              activeDevices = [{ id: getDeviceId(), label: getDeviceLabel(), last_seen: "" }];
+            }
             if (d.plan) localStorage.setItem(PLAN_STORAGE, String(d.plan));
             syncTopBtn();
             renderStrip();
+            if (backdrop.classList.contains("open") && activeTab === "key") renderModal();
             window.dispatchEvent(new CustomEvent("watertech:vipchange", { detail: { active: true, verified: true } }));
-            return { valid: true, plan: d.plan || "" };
+            return { valid: true, plan: d.plan || "", devices: activeDevices };
           }
           if (r.status === 401 || r.status === 403 || (d && d.valid === false)) {
+            const hitLimit = isDeviceLimitResp(r.status, d);
             verifiedKey = "";
+            pendingLimitKey = hitLimit ? key : "";
             localStorage.removeItem(KEY_STORAGE);
             localStorage.removeItem(PLAN_STORAGE);
             syncTopBtn();
             renderStrip();
-            window.dispatchEvent(new CustomEvent("watertech:vipchange", { detail: { active: false, verified: false, evicted: true } }));
-            return { valid: false, evicted: true, error: (d && d.error) || "Invalid VIP Key." };
+            if (backdrop.classList.contains("open") && activeTab === "key") renderModal();
+            window.dispatchEvent(new CustomEvent("watertech:vipchange", { detail: { active: false, verified: false, evicted: true, deviceLimit: hitLimit } }));
+            return { valid: false, evicted: true, deviceLimit: hitLimit, devices: activeDevices, error: (d && d.error) || "Invalid VIP Key." };
           }
           verifiedKey = "";
           return { valid: false, error: (d && d.error) || "Verification unavailable." };
@@ -1253,7 +1485,7 @@
             <form id="wt-key-form">
               <div class="wt-vm-field">
                 <label for="wt-pro-key-input">${s.keyLabel}</label>
-                <input id="wt-pro-key-input" type="text" placeholder="${s.keyPlaceholder}" value="${savedKey.replace(/"/g, "&quot;")}" autocomplete="off" />
+                <input id="wt-pro-key-input" type="text" placeholder="${s.keyPlaceholder}" value="${(savedKey || pendingLimitKey).replace(/"/g, "&quot;")}" autocomplete="off" />
               </div>
               <p style="font-size:12px;color:#8fb1cc;margin-top:6px;">${s.keyHint}</p>
               <div class="wt-vm-actions">
@@ -1268,6 +1500,44 @@
             <div class="wt-vm-msg ${savedKey ? "ok" : ""}" id="wt-key-status">
               ${savedKey ? s.keySuccess : ""}
             </div>
+            ${(() => {
+              const isLimit = Boolean(pendingLimitKey && !savedKey);
+              const devList = activeDevices.length
+                ? activeDevices
+                : savedKey
+                  ? [{ id: getDeviceId(), label: getDeviceLabel(), last_seen: "" }]
+                  : [];
+              if (!devList.length && !isLimit) return "";
+              const meId = getDeviceId();
+              return `<div class="wt-dev-box ${isLimit ? "limit" : ""}" id="wt-key-devices-box">
+                <div class="wt-dev-head">
+                  <span>📱 ${escHtml(s.devTitle)}</span>
+                  <span class="wt-dev-badge">${devList.length}/${maxVipDevices}</span>
+                </div>
+                ${isLimit ? `<div class="wt-dev-warn">⚠️ ${escHtml(s.devLimitWarn)}</div>` : ""}
+                <div class="wt-dev-list">
+                  ${devList
+                    .map((dev) => {
+                      const isMe = dev.id === meId;
+                      const seenStr = dev.last_seen
+                        ? ` · ${escHtml(String(dev.last_seen).slice(0, 16).replace("T", " "))}`
+                        : "";
+                      return `<div class="wt-dev-row">
+                        <div class="wt-dev-meta">
+                          <div class="wt-dev-name">
+                            <span>${escHtml(dev.label || `Device #${dev.id.slice(-6)}`)}</span>
+                            ${isMe ? `<span class="wt-dev-this">${escHtml(s.devThis)}</span>` : ""}
+                          </div>
+                          <div class="wt-dev-sub">ID: ${escHtml(dev.id.slice(0, 8))}…${seenStr}</div>
+                        </div>
+                        <button type="button" class="wt-dev-del" data-dev-id="${escHtml(dev.id)}">🗑️ ${escHtml(s.devRemove)}</button>
+                      </div>`;
+                    })
+                    .join("")}
+                </div>
+                <div class="wt-dev-tip">💡 ${escHtml(s.devSlotTip)}</div>
+              </div>`;
+            })()}
           </section>
         </div>
       `;
@@ -1462,19 +1732,35 @@
         let verified = false;
         let msg = s.keySuccess;
         let plan = "";
+        let hitLimit = false;
         try {
           const r = await fetch(ENDPOINT, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ action: "verify_key", pro_key: rawKey, device_id: getDeviceId() }),
+            body: JSON.stringify({
+              action: "verify_key",
+              pro_key: rawKey,
+              device_id: getDeviceId(),
+              device_label: getDeviceLabel(),
+            }),
           });
           const d = await r.json().catch(() => ({}));
+          if (Number(d && d.max_devices) > 0) maxVipDevices = Number(d.max_devices);
+          if (Array.isArray(d && d.devices)) {
+            activeDevices = normalizeDevices(d.devices);
+          }
           if (r.ok && d && d.valid === true) {
             verified = true;
             plan = d.plan || "";
+            pendingLimitKey = "";
+            if (!activeDevices.length) {
+              activeDevices = [{ id: getDeviceId(), label: getDeviceLabel(), last_seen: "" }];
+            }
           } else {
             verified = false;
-            msg = (d && d.error) || "Invalid or expired VIP Key.";
+            hitLimit = isDeviceLimitResp(r.status, d);
+            pendingLimitKey = hitLimit ? rawKey : "";
+            msg = hitLimit ? s.devLimitWarn : (d && d.error) || "Invalid or expired VIP Key.";
           }
         } catch (_) {
           verified = false;
@@ -1487,8 +1773,17 @@
         actBtn.textContent = s.keyActivate;
 
         if (!verified) {
-          statusEl.className = "wt-vm-msg err";
-          statusEl.textContent = msg;
+          if (hitLimit) {
+            renderModal();
+            const st2 = modal.querySelector("#wt-key-status");
+            if (st2) {
+              st2.className = "wt-vm-msg err";
+              st2.textContent = msg;
+            }
+          } else {
+            statusEl.className = "wt-vm-msg err";
+            statusEl.textContent = msg;
+          }
           return;
         }
 
@@ -1496,23 +1791,93 @@
         renderModal();
       });
 
+      const doLocalLogout = async (keyToRelease) => {
+        if (keyToRelease) {
+          await releaseDeviceSlot(keyToRelease, getDeviceId());
+        }
+        verifiedKey = "";
+        pendingLimitKey = "";
+        activeDevices = [];
+        localStorage.removeItem(KEY_STORAGE);
+        localStorage.removeItem(PLAN_STORAGE);
+        syncTopBtn();
+        renderStrip();
+        renderModal();
+        const st = modal.querySelector("#wt-key-status");
+        if (st) {
+          st.className = "wt-vm-msg ok";
+          st.textContent = s.keyRemoved;
+        }
+        window.dispatchEvent(new CustomEvent("watertech:vipchange", { detail: { active: false, verified: false } }));
+      };
+
       const rmBtn = modal.querySelector("#wt-key-remove-btn");
       if (rmBtn) {
-        rmBtn.addEventListener("click", () => {
-          verifiedKey = "";
-          localStorage.removeItem(KEY_STORAGE);
-          localStorage.removeItem(PLAN_STORAGE);
-          syncTopBtn();
-          renderStrip();
-          renderModal();
-          const st = modal.querySelector("#wt-key-status");
-          if (st) {
-            st.className = "wt-vm-msg ok";
-            st.textContent = s.keyRemoved;
-          }
-          window.dispatchEvent(new CustomEvent("watertech:vipchange", { detail: { active: false, verified: false } }));
+        rmBtn.addEventListener("click", async () => {
+          rmBtn.disabled = true;
+          await doLocalLogout(savedKey);
         });
       }
+
+      modal.querySelectorAll(".wt-dev-del[data-dev-id]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const targetId = btn.dataset.devId || "";
+          const keyForRelease = savedKey || pendingLimitKey || (modal.querySelector("#wt-pro-key-input")?.value || "").trim();
+          if (!targetId || !keyForRelease) return;
+          btn.disabled = true;
+          if (targetId === getDeviceId()) {
+            await doLocalLogout(keyForRelease);
+            return;
+          }
+          const res = await releaseDeviceSlot(keyForRelease, targetId);
+          if (res.ok) {
+            if (pendingLimitKey) {
+              // Auto-retry activating this device immediately now that 1 slot was freed!
+              const retryKey = pendingLimitKey;
+              try {
+                const r = await fetch(ENDPOINT, {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    action: "verify_key",
+                    pro_key: retryKey,
+                    device_id: getDeviceId(),
+                    device_label: getDeviceLabel(),
+                  }),
+                });
+                const d = await r.json().catch(() => ({}));
+                if (Array.isArray(d && d.devices)) activeDevices = normalizeDevices(d.devices);
+                if (r.ok && d && d.valid === true) {
+                  pendingLimitKey = "";
+                  activateProKeyLocally(retryKey, d.plan || "");
+                  renderModal();
+                  return;
+                }
+              } catch (_) {}
+            }
+            renderModal();
+            const st = modal.querySelector("#wt-key-status");
+            if (st) {
+              st.className = "wt-vm-msg ok";
+              st.textContent =
+                getLang() === "vi"
+                  ? "Đã xóa thiết bị cũ & giải phóng 1 slot!"
+                  : "Removed old device & freed 1 slot!";
+            }
+          } else {
+            btn.disabled = false;
+            const st = modal.querySelector("#wt-key-status");
+            if (st) {
+              st.className = "wt-vm-msg err";
+              st.textContent =
+                res.error ||
+                (getLang() === "vi"
+                  ? "Máy chủ chưa bật xóa thiết bị từ xa — hãy bấm 'Đăng xuất & nhả slot' trên máy cũ hoặc cập nhật Worker."
+                  : "Remote device removal is unavailable on the server — log out on the old device or update the Worker.");
+            }
+          }
+        });
+      });
     }
 
     function openModal(tab) {
@@ -1522,6 +1887,8 @@
       trackEvent(`vip-open-${activeTab}`);
       if (activeTab === "vip" && vnCheckoutMode && getSavedVnOrder()) {
         startVnPoll();
+      } else if (activeTab === "key" && getProKey() && activeDevices.length <= 1) {
+        verifyActiveKey(true);
       }
     }
 
@@ -1560,6 +1927,8 @@
       isProActive,
       isVerifiedPro,
       verifyActiveKey,
+      releaseDeviceSlot,
+      getDeviceLabel,
       getRef,
       trackEvent,
     };
