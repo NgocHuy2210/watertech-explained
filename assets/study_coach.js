@@ -11,6 +11,7 @@
 
   const API_ENDPOINT = window.WATERTECH_CHAT_ENDPOINT || "https://api.watertechexplained.tech";
   const STORAGE_KEY = "wt_study_coach_v1";
+  const EMAIL_SESSION_KEY = "wt_study_email_v1";
   const DAY_MS = 86400000;
 
   const PRESETS = {
@@ -38,8 +39,12 @@
       cardsUnit: "thẻ",
       decksLbl: "Bộ Card của bạn",
       cloudReady: "☁️ Đồng bộ 3 máy (VIP)",
-      cloudFree: "💾 Lưu trên máy (VIP đồng bộ 3 máy)",
-      cloudSynced: "☁️ Đã đồng bộ đám mây",
+      cloudFree: "⚠️ Chỉ lưu tạm trên máy",
+      cloudSynced: "☁️ Đã lưu trên Cloud",
+      cloudEmailBtn: "☁️ Đăng nhập Email (Miễn phí)",
+      cloudLinkEmail: "🔗 Liên kết Email",
+      cloudSignOut: "Đăng xuất",
+      localWarnText: "Lịch sử học đang lưu tạm trên trình duyệt này — nếu xóa bộ nhớ web hoặc đổi máy/điện thoại sẽ bị mất. Đăng nhập bằng Email (miễn phí, không cần mật khẩu) để lưu trên Cloud & học tiếp mọi nơi.",
       remindLbl: "Nhắc học mỗi ngày",
       icsBtn: "📅 Tải lịch nhắc (.ics)",
       dueBanner: (n) => `⏰ Bạn còn ${n} thẻ đến hạn ôn hôm nay — dành 3–5 phút để giữ vững chuỗi tự học!`,
@@ -91,7 +96,7 @@
       rateGood: (d) => `🟢 Nhớ chắc · ${d} ngày`,
       correctMsg: "✅ Chính xác! Bạn đã nắm chắc điểm cốt lõi này.",
       wrongMsg: "❌ Chưa đúng — xem kỹ lời giải & điểm bẫy bên dưới nhé!",
-      freeCapNote: "Bản Miễn phí tạo tối đa 6 thẻ/bộ & lưu 1 bộ trên máy. Mở khóa VIP để tạo không giới hạn lộ trình, mở khóa kiến thức chuyên sâu & đồng bộ 3 thiết bị!",
+      freeCapNote: "Bản Miễn phí tạo tối đa 6 thẻ/bộ & lưu 1 bộ (đăng nhập Email để đồng bộ Cloud miễn phí). Mở khóa VIP để tạo không giới hạn lộ trình & mở khóa kiến thức chuyên sâu!",
       unlockVipBtn: "⚡ Mở khóa VIP →",
       manualTitle: "➕ Tự tạo thẻ ghi nhớ / kinh nghiệm công trình",
       manualFront: "Mặt trước (Câu hỏi / Tình huống cần tự nhớ)",
@@ -118,8 +123,12 @@
       cardsUnit: "cards",
       decksLbl: "Your Decks",
       cloudReady: "☁️ 3-Device Sync (VIP)",
-      cloudFree: "💾 Local Only (VIP syncs 3 devices)",
+      cloudFree: "⚠️ Stored Locally Only",
       cloudSynced: "☁️ Cloud Synced",
+      cloudEmailBtn: "☁️ Sign in with Email (Free)",
+      cloudLinkEmail: "🔗 Link Email",
+      cloudSignOut: "Sign out",
+      localWarnText: "Your study history is only stored in this browser — clearing browser data or switching devices will erase it. Sign in with Email (free, passwordless) to sync to the Cloud.",
       remindLbl: "Daily Reminder",
       icsBtn: "📅 Calendar Reminder (.ics)",
       dueBanner: (n) => `⏰ You have ${n} card(s) due for review today — 3–5 minutes keeps your streak alive!`,
@@ -222,6 +231,31 @@
       background: linear-gradient(135deg, rgba(245,158,11,0.16), rgba(56,189,248,0.12));
       border: 1px solid rgba(245,158,11,0.45); border-radius: 14px; padding: 12px 16px;
       color: var(--ink, var(--fg)); font-size: 13.5px; font-weight: 600;
+    }
+    .sc-local-warn {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      background: rgba(245,158,11,0.12);
+      border: 1px solid rgba(245,158,11,0.45); border-radius: 14px; padding: 11px 15px;
+      color: var(--ink, var(--fg)); font-size: 12.8px; line-height: 1.48;
+    }
+    html[data-wt-mode="light"] .sc-local-warn,
+    html[data-theme="light"] .sc-local-warn {
+      background: #fffbeb; border-color: #f59e0b; color: #78350f;
+    }
+    .sc-local-warn-text { flex: 1 1 320px; }
+    .sc-cloud-email {
+      font-size: 11.5px; color: var(--muted); word-break: break-all; font-weight: 600;
+    }
+    .sc-cloud-actions {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 2px;
+    }
+    .sc-link-btn {
+      border: 0; background: transparent; padding: 0; font-family: inherit; font-size: 11.5px;
+      font-weight: 700; color: var(--accent, #38bdf8); cursor: pointer; text-decoration: underline;
+    }
+    html[data-wt-mode="light"] .sc-link-btn,
+    html[data-theme="light"] .sc-link-btn {
+      color: #0369a1;
     }
     .sc-subnav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .sc-subbtn {
@@ -386,6 +420,46 @@
     return (localStorage.getItem("wt_device_id") || "").trim();
   }
 
+  function getEmailSession() {
+    try {
+      const raw = localStorage.getItem(EMAIL_SESSION_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.email && parsed.token) {
+        if (parsed.expiresAt && Number(parsed.expiresAt) < Date.now()) {
+          localStorage.removeItem(EMAIL_SESSION_KEY);
+          return null;
+        }
+        return {
+          email: String(parsed.email).trim().toLowerCase(),
+          token: String(parsed.token).trim(),
+          expiresAt: Number(parsed.expiresAt) || 0,
+        };
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  function saveEmailSession(sess) {
+    try {
+      if (sess && sess.email && sess.token) {
+        localStorage.setItem(EMAIL_SESSION_KEY, JSON.stringify({
+          email: String(sess.email).trim().toLowerCase(),
+          token: String(sess.token).trim(),
+          expiresAt: Number(sess.expiresAt) || 0,
+        }));
+      }
+    } catch (_) {}
+  }
+
+  function clearEmailSession() {
+    try { localStorage.removeItem(EMAIL_SESSION_KEY); } catch (_) {}
+  }
+
+  function hasCloudIdentity() {
+    return Boolean(getEmailSession() || isVip());
+  }
+
   function openVip(tab) {
     if (window.WaterTechVIP && typeof window.WaterTechVIP.openModal === "function") {
       window.WaterTechVIP.openModal(tab || "vip");
@@ -402,6 +476,7 @@
         if (parsed && Array.isArray(parsed.decks)) {
           return {
             decks: parsed.decks,
+            deletedDeckIds: parsed.deletedDeckIds && typeof parsed.deletedDeckIds === "object" ? parsed.deletedDeckIds : {},
             streak: parsed.streak || { count: 0, best: 0, lastStudyDate: "", reviewedToday: 0 },
             reminder: parsed.reminder || { time: "20:30", enabled: true },
             updatedAt: Number(parsed.updatedAt) || 0,
@@ -411,6 +486,7 @@
     } catch (_) {}
     return {
       decks: [],
+      deletedDeckIds: {},
       streak: { count: 0, best: 0, lastStudyDate: "", reviewedToday: 0 },
       reminder: { time: "20:30", enabled: true },
       updatedAt: 0,
@@ -422,6 +498,89 @@
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
     } catch (_) {}
+  }
+
+  function mergeCardsClient(a, b) {
+    const revA = Number(a.lastReviewedAt) || 0;
+    const revB = Number(b.lastReviewedAt) || 0;
+    const repsA = Number(a.reps) || 0;
+    const repsB = Number(b.reps) || 0;
+    const winner =
+      revB > revA ||
+      (revB === revA && repsB > repsA) ||
+      (revB === revA && repsB === repsA && (Number(b.dueAt) || 0) > (Number(a.dueAt) || 0))
+        ? b
+        : a;
+    const other = winner === b ? a : b;
+    const note = String(winner.note || "").trim() ? winner.note : (other.note || "");
+    return { ...other, ...winner, note };
+  }
+
+  function mergeStudyStatesClient(localSt, remoteSt) {
+    if (!remoteSt || !Array.isArray(remoteSt.decks)) return localSt;
+    const a = localSt || loadState();
+    const b = remoteSt;
+
+    const deletedDeckIds = { ...(a.deletedDeckIds || {}) };
+    if (b.deletedDeckIds && typeof b.deletedDeckIds === "object") {
+      Object.keys(b.deletedDeckIds).forEach((id) => {
+        deletedDeckIds[id] = Math.max(Number(deletedDeckIds[id]) || 0, Number(b.deletedDeckIds[id]) || 0);
+      });
+    }
+
+    const deckMap = new Map();
+    (a.decks || []).forEach((d) => { if (d && d.id) deckMap.set(d.id, d); });
+    (b.decks || []).forEach((d) => {
+      if (!d || !d.id) return;
+      if (!deckMap.has(d.id)) {
+        deckMap.set(d.id, d);
+      } else {
+        const prev = deckMap.get(d.id);
+        const newer = (Number(d.updatedAt) || 0) >= (Number(prev.updatedAt) || 0) ? d : prev;
+        const older = newer === d ? prev : d;
+        const cardMap = new Map();
+        (older.cards || []).forEach((c) => cardMap.set(c.id || c.front, c));
+        (newer.cards || []).forEach((c) => {
+          const key = c.id || c.front;
+          cardMap.set(key, cardMap.has(key) ? mergeCardsClient(cardMap.get(key), c) : c);
+        });
+        deckMap.set(d.id, {
+          ...older,
+          ...newer,
+          cards: Array.from(cardMap.values()).slice(0, 40),
+          masteryBest: Math.max(Number(prev.masteryBest) || 0, Number(d.masteryBest) || 0),
+          createdAt: Math.min(Number(prev.createdAt) || Date.now(), Number(d.createdAt) || Date.now()),
+          updatedAt: Math.max(Number(prev.updatedAt) || 0, Number(d.updatedAt) || 0),
+        });
+      }
+    });
+
+    const mergedDecks = Array.from(deckMap.values())
+      .filter((d) => {
+        const delTs = Number(deletedDeckIds[d.id]) || 0;
+        return !delTs || delTs < (Number(d.updatedAt) || 0);
+      })
+      .sort((x, y) => (Number(y.updatedAt) || 0) - (Number(x.updatedAt) || 0))
+      .slice(0, 12);
+
+    const sa = a.streak || { count: 0, best: 0, lastStudyDate: "", reviewedToday: 0 };
+    const sb = b.streak || { count: 0, best: 0, lastStudyDate: "", reviewedToday: 0 };
+    const mergedStreak = {
+      count: sb.lastStudyDate > sa.lastStudyDate ? (sb.count || 0) : (sa.lastStudyDate > sb.lastStudyDate ? (sa.count || 0) : Math.max(sa.count || 0, sb.count || 0)),
+      best: Math.max(sa.best || 0, sb.best || 0, sa.count || 0, sb.count || 0),
+      lastStudyDate: (sb.lastStudyDate || "") >= (sa.lastStudyDate || "") ? (sb.lastStudyDate || "") : (sa.lastStudyDate || ""),
+      reviewedToday: (sb.lastStudyDate || "") === (sa.lastStudyDate || "")
+        ? Math.max(sa.reviewedToday || 0, sb.reviewedToday || 0)
+        : ((sb.lastStudyDate || "") > (sa.lastStudyDate || "") ? (sb.reviewedToday || 0) : (sa.reviewedToday || 0)),
+    };
+
+    return {
+      decks: mergedDecks,
+      deletedDeckIds,
+      streak: mergedStreak,
+      reminder: (Number(b.updatedAt) || 0) >= (Number(a.updatedAt) || 0) ? (b.reminder || a.reminder) : (a.reminder || b.reminder),
+      updatedAt: Math.max(Number(a.updatedAt) || 0, Number(b.updatedAt) || 0, Date.now()),
+    };
   }
 
   // SM-2 Spaced Repetition calculation
@@ -437,6 +596,7 @@
   function applySm2Rating(card, rating) {
     const now = Date.now();
     const ease = Math.max(1.3, Number(card.ease) || 2.5);
+    card.lastReviewedAt = now;
     if (rating === "again") {
       card.reps = 0;
       card.lapses = (Number(card.lapses) || 0) + 1;
@@ -823,65 +983,300 @@
 
     hydrateNativeReminderStatus();
 
-    async function pullCloudSync() {
-      if (!isVip()) return;
+    async function pullCloudSync(pushMergedBack) {
+      const emailSess = getEmailSession();
+      const vip = isVip();
+      if (!emailSess && !vip) return false;
       try {
         const r = await fetch(API_ENDPOINT, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             action: "study_sync_get",
-            pro_key: getProKey(),
+            email_token: emailSess ? emailSess.token : "",
+            pro_key: vip ? getProKey() : "",
             device_id: getDeviceId(),
           }),
         });
+        if (r.status === 401 && emailSess && !vip) {
+          clearEmailSession();
+          cloudSyncNote = "";
+          render();
+          return false;
+        }
         const d = await r.json().catch(() => ({}));
-        if (r.ok && d && d.ok && d.state && Array.isArray(d.state.decks)) {
-          if ((Number(d.state.updatedAt) || 0) > (Number(state.updatedAt) || 0) || state.decks.length === 0) {
-            state = {
-              decks: d.state.decks,
-              streak: d.state.streak || state.streak,
-              reminder: d.state.reminder || state.reminder,
-              updatedAt: Number(d.state.updatedAt) || Date.now(),
-            };
+        if (r.ok && d && d.ok) {
+          const hadLocalDecks = state.decks.length > 0;
+          if (d.state && Array.isArray(d.state.decks)) {
+            state = mergeStudyStatesClient(state, d.state);
             saveStateLocal(state);
             if (!activeDeckId && state.decks.length) activeDeckId = state.decks[0].id;
-            cloudSyncNote = I18N[getLang()].cloudSynced;
             syncNativeReminder(false);
-            render();
           }
+          cloudSyncNote = I18N[getLang()].cloudSynced;
+          render();
+          if (pushMergedBack && hadLocalDecks) {
+            scheduleCloudSave(true);
+          }
+          return true;
         }
       } catch (_) {}
+      return false;
     }
 
-    function scheduleCloudSave() {
+    function scheduleCloudSave(immediate) {
       saveStateLocal(state);
       // Silently keep Android daily reminder copy synced with latest streak & due cards
       if (state.reminder && state.reminder.enabled) {
         syncNativeReminder(false);
       }
-      if (!isVip()) return;
+      const emailSess = getEmailSession();
+      const vip = isVip();
+      if (!emailSess && !vip) return;
       if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
       cloudSyncTimer = setTimeout(async () => {
         try {
+          const curEmailSess = getEmailSession();
+          const curVip = isVip();
+          if (!curEmailSess && !curVip) return;
           const r = await fetch(API_ENDPOINT, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               action: "study_sync_save",
-              pro_key: getProKey(),
+              email_token: curEmailSess ? curEmailSess.token : "",
+              pro_key: curVip ? getProKey() : "",
               device_id: getDeviceId(),
               state,
             }),
           });
+          if (r.status === 401 && curEmailSess && !curVip) {
+            clearEmailSession();
+            cloudSyncNote = "";
+            render();
+            return;
+          }
           const d = await r.json().catch(() => ({}));
           if (r.ok && d && d.ok) {
+            if (d.state && Array.isArray(d.state.decks)) {
+              state = mergeStudyStatesClient(state, d.state);
+              saveStateLocal(state);
+            }
             cloudSyncNote = I18N[getLang()].cloudSynced;
             const badge = root.querySelector("#sc-cloud-badge");
             if (badge) badge.textContent = cloudSyncNote;
           }
         } catch (_) {}
-      }, 900);
+      }, immediate ? 80 : 900);
+    }
+
+    function signOutEmailAccount() {
+      const lang = getLang();
+      const sess = getEmailSession();
+      if (!sess) return;
+      const msg = lang === "vi"
+        ? `Đăng xuất tài khoản Cloud (${sess.email}) khỏi trình duyệt này?\n\nDữ liệu trên Cloud vẫn được giữ nguyên an toàn. Bấm OK để đăng xuất.`
+        : `Sign out of Cloud account (${sess.email}) on this browser?\n\nYour study history stays safely saved in the Cloud.`;
+      if (!window.confirm(msg)) return;
+      clearEmailSession();
+      cloudSyncNote = "";
+      notifyToast = lang === "vi"
+        ? `Đã đăng xuất ${sess.email}. Bạn có thể đăng nhập lại bất cứ lúc nào để kéo lại bộ thẻ từ Cloud.`
+        : `Signed out of ${sess.email}. Sign back in anytime to restore your Cloud decks.`;
+      render();
+    }
+
+    function openEmailAuthModal() {
+      const existing = document.getElementById("wt-email-auth-bd");
+      if (existing) existing.remove();
+
+      const lang = getLang();
+      const vi = lang === "vi";
+      let step = "email"; // "email" | "otp"
+      let targetEmail = "";
+      let cooldownLeft = 0;
+      let cdTimer = null;
+
+      const bd = document.createElement("div");
+      bd.id = "wt-email-auth-bd";
+      bd.style.cssText = "position:fixed;inset:0;z-index:9985;background:rgba(2,8,18,0.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;";
+      document.body.appendChild(bd);
+
+      const close = () => {
+        if (cdTimer) clearInterval(cdTimer);
+        bd.remove();
+      };
+      bd.addEventListener("click", (e) => { if (e.target === bd) close(); });
+
+      function startCooldown(sec) {
+        cooldownLeft = sec;
+        if (cdTimer) clearInterval(cdTimer);
+        cdTimer = setInterval(() => {
+          cooldownLeft = Math.max(0, cooldownLeft - 1);
+          const btn = bd.querySelector("#wt-ea-resend");
+          if (btn) {
+            btn.disabled = cooldownLeft > 0;
+            btn.textContent = cooldownLeft > 0
+              ? (vi ? `Gửi lại mã (${cooldownLeft}s)` : `Resend code (${cooldownLeft}s)`)
+              : (vi ? "Gửi lại mã mới" : "Resend code");
+          }
+          if (cooldownLeft <= 0) clearInterval(cdTimer);
+        }, 1000);
+      }
+
+      function renderModal(errMsg, infoMsg, busy) {
+        const errHtml = errMsg
+          ? `<div style="background:rgba(248,113,113,0.14);border:1px solid rgba(248,113,113,0.45);color:var(--err,#dc2626);border-radius:10px;padding:8px 11px;font-size:12.5px;font-weight:700;margin-bottom:10px;">${esc(errMsg)}</div>`
+          : "";
+        const infoHtml = infoMsg
+          ? `<div style="background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.4);color:var(--ok,#059669);border-radius:10px;padding:8px 11px;font-size:12.5px;font-weight:700;margin-bottom:10px;">${esc(infoMsg)}</div>`
+          : "";
+
+        bd.innerHTML = `
+          <div role="dialog" aria-modal="true" style="width:100%;max-width:440px;background:var(--surface, var(--card, #0a1829));color:var(--ink, var(--fg, #eaf4fc));border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,0.45);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+              <h3 style="margin:0;font-size:16px;font-weight:800;">☁️ ${vi ? "Lưu lịch sử học trên Cloud bằng Email" : "Sync Study History to Cloud via Email"}</h3>
+              <button type="button" id="wt-ea-close" style="border:0;background:transparent;color:var(--muted);font-size:18px;font-weight:800;cursor:pointer;padding:2px 6px;">✕</button>
+            </div>
+            <p style="font-size:12.8px;color:var(--muted);line-height:1.5;margin:0 0 12px;">
+              ${
+                step === "email"
+                  ? (vi
+                      ? "Miễn phí & không cần mật khẩu. Hệ thống gửi mã xác nhận 6 số về email để lưu toàn bộ lộ trình, thẻ ôn SRS và ghi chú thực chiến của bạn lên Cloud — mở trên máy tính hay điện thoại đều học tiếp ngay."
+                      : "Free & passwordless. We email a one-time 6-digit code to sync your study plans, SRS progress, and personal field notes across laptop, tablet & phone.")
+                  : (vi
+                      ? `Nhập mã 6 số đã gửi tới <b>${esc(targetEmail)}</b> (kiểm tra thêm hộp thư Quảng cáo / Spam nếu chưa thấy sau 15 giây):`
+                      : `Enter the 6-digit code sent to <b>${esc(targetEmail)}</b> (check Spam/Promotions if not in Inbox):`)
+              }
+            </p>
+            ${errHtml}${infoHtml}
+            ${
+              step === "email"
+                ? `<form id="wt-ea-form-email" style="display:flex;flex-direction:column;gap:10px;">
+                    <input type="email" id="wt-ea-email" required autocomplete="email" placeholder="ten.ban@gmail.com" value="${esc(targetEmail)}"
+                      style="width:100%;box-sizing:border-box;padding:11px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2, var(--card2, #0f2238));color:var(--ink, var(--fg));font-size:14px;font-family:inherit;" />
+                    <button type="submit" class="btn btn-gold" id="wt-ea-send" ${busy ? "disabled" : ""} style="justify-content:center;padding:10px 14px;font-size:13.5px;font-weight:800;">
+                      ${busy ? (vi ? "⏳ Đang gửi mã 6 số..." : "⏳ Sending 6-digit code...") : (vi ? "📩 Gửi mã 6 số về Email →" : "📩 Email Me a 6-Digit Code →")}
+                    </button>
+                  </form>`
+                : `<form id="wt-ea-form-otp" style="display:flex;flex-direction:column;gap:10px;">
+                    <input type="text" id="wt-ea-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"
+                      style="width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1.5px solid var(--accent, #38bdf8);background:var(--surface-2, var(--card2, #0f2238));color:var(--ink, var(--fg));font-size:22px;font-weight:900;letter-spacing:0.28em;text-align:center;font-family:var(--mono, monospace);" />
+                    <button type="submit" class="btn btn-ok" id="wt-ea-verify" ${busy ? "disabled" : ""} style="justify-content:center;padding:10px 14px;font-size:13.5px;font-weight:800;">
+                      ${busy ? (vi ? "⏳ Đang xác nhận & đồng bộ..." : "⏳ Verifying & syncing...") : (vi ? "✅ Xác nhận & Đồng bộ Cloud ngay" : "✅ Verify & Sync to Cloud")}
+                    </button>
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:2px;">
+                      <button type="button" class="sc-link-btn" id="wt-ea-back">← ${vi ? "Đổi email khác" : "Change email"}</button>
+                      <button type="button" class="sc-link-btn" id="wt-ea-resend" ${cooldownLeft > 0 ? "disabled" : ""}>
+                        ${cooldownLeft > 0 ? (vi ? `Gửi lại mã (${cooldownLeft}s)` : `Resend code (${cooldownLeft}s)`) : (vi ? "Gửi lại mã mới" : "Resend code")}
+                      </button>
+                    </div>
+                  </form>`
+            }
+          </div>
+        `;
+
+        bd.querySelector("#wt-ea-close").addEventListener("click", close);
+
+        const formEmail = bd.querySelector("#wt-ea-form-email");
+        if (formEmail) {
+          const inp = bd.querySelector("#wt-ea-email");
+          setTimeout(() => { if (inp) inp.focus(); }, 30);
+          formEmail.addEventListener("submit", async (ev) => {
+            ev.preventDefault();
+            const em = (inp?.value || "").trim().toLowerCase();
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) {
+              renderModal(vi ? "Vui lòng nhập đúng định dạng email." : "Please enter a valid email address.", "", false);
+              return;
+            }
+            targetEmail = em;
+            renderModal("", "", true);
+            try {
+              const r = await fetch(API_ENDPOINT, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ action: "study_email_request_otp", email: em, lang }),
+              });
+              const d = await r.json().catch(() => ({}));
+              if (r.ok && d && d.ok) {
+                step = "otp";
+                startCooldown(45);
+                renderModal("", vi ? "Đã gửi mã 6 số thành công! Hạn dùng 10 phút." : "6-digit code sent! Valid for 10 minutes.", false);
+              } else {
+                renderModal(d.error || (vi ? "Không gửi được mã lúc này. Thử lại sau nhé!" : "Could not send code right now."), "", false);
+              }
+            } catch (_) {
+              renderModal(vi ? "Lỗi kết nối mạng tới máy chủ Cloud." : "Network error contacting Cloud server.", "", false);
+            }
+          });
+        }
+
+        const formOtp = bd.querySelector("#wt-ea-form-otp");
+        if (formOtp) {
+          const otpInp = bd.querySelector("#wt-ea-otp");
+          setTimeout(() => { if (otpInp) otpInp.focus(); }, 30);
+          bd.querySelector("#wt-ea-back")?.addEventListener("click", () => {
+            step = "email";
+            renderModal("", "", false);
+          });
+          bd.querySelector("#wt-ea-resend")?.addEventListener("click", async () => {
+            if (cooldownLeft > 0) return;
+            renderModal("", "", true);
+            try {
+              const r = await fetch(API_ENDPOINT, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ action: "study_email_request_otp", email: targetEmail, lang }),
+              });
+              const d = await r.json().catch(() => ({}));
+              if (r.ok && d && d.ok) {
+                startCooldown(45);
+                renderModal("", vi ? "Đã gửi lại mã 6 số mới!" : "Fresh 6-digit code sent!", false);
+              } else {
+                renderModal(d.error || (vi ? "Không gửi lại được mã lúc này." : "Could not resend code right now."), "", false);
+              }
+            } catch (_) {
+              renderModal(vi ? "Lỗi kết nối mạng." : "Network error.", "", false);
+            }
+          });
+          formOtp.addEventListener("submit", async (ev) => {
+            ev.preventDefault();
+            const code = (otpInp?.value || "").replace(/\D/g, "").slice(0, 6);
+            if (code.length !== 6) {
+              renderModal(vi ? "Vui lòng nhập đủ 6 chữ số." : "Please enter all 6 digits.", "", false);
+              return;
+            }
+            renderModal("", "", true);
+            try {
+              const r = await fetch(API_ENDPOINT, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ action: "study_email_verify_otp", email: targetEmail, code, lang }),
+              });
+              const d = await r.json().catch(() => ({}));
+              if (r.ok && d && d.ok && d.session_token) {
+                saveEmailSession({ email: d.email || targetEmail, token: d.session_token, expiresAt: d.expires_at || 0 });
+                close();
+                notifyToast = vi
+                  ? `✅ Đã kích hoạt tài khoản Cloud (${d.email || targetEmail}) — đang đồng bộ dữ liệu...`
+                  : `✅ Cloud account active (${d.email || targetEmail}) — syncing decks...`;
+                render();
+                await pullCloudSync(true);
+                notifyToast = vi
+                  ? `✅ Đã đồng bộ Cloud xong cho ${d.email || targetEmail} (${state.decks.length} bộ thẻ)!`
+                  : `✅ Cloud sync complete for ${d.email || targetEmail} (${state.decks.length} deck(s))!`;
+                render();
+              } else {
+                renderModal(d.error || (vi ? "Mã xác nhận không đúng hoặc đã hết hạn." : "Invalid or expired code."), "", false);
+              }
+            } catch (_) {
+              renderModal(vi ? "Lỗi kết nối mạng tới máy chủ." : "Network error.", "", false);
+            }
+          });
+        }
+      }
+
+      renderModal("", "", false);
     }
 
     function getActiveDeck() {
@@ -1369,6 +1764,30 @@
         }
       }
 
+      const emailSess = getEmailSession();
+      const cloudValText = emailSess
+        ? (cloudSyncNote || s.cloudSynced)
+        : (vip ? (cloudSyncNote || s.cloudReady) : s.cloudFree);
+      const cloudSubHtml = emailSess
+        ? `<span class="sc-cloud-email">${esc(emailSess.email)}</span>
+           <div class="sc-cloud-actions">
+             <button type="button" class="sc-link-btn" id="sc-email-signout-btn">${esc(s.cloudSignOut)}</button>
+           </div>`
+        : vip
+          ? `<div class="sc-cloud-actions">
+               <span>VIP Cloud</span>
+               <button type="button" class="sc-link-btn" id="sc-email-login-btn">${esc(s.cloudLinkEmail)}</button>
+             </div>`
+          : `<div class="sc-cloud-actions">
+               <button type="button" class="sc-link-btn" id="sc-email-login-btn">${esc(s.cloudEmailBtn)}</button>
+             </div>`;
+      const localWarnHtml = !emailSess && !vip
+        ? `<div class="sc-local-warn" id="sc-local-warn">
+            <span class="sc-local-warn-text">⚠️ ${esc(s.localWarnText)}</span>
+            <button type="button" class="btn btn-gold" id="sc-local-warn-btn" style="padding:7px 12px;font-size:12.5px;font-weight:800;">${esc(s.cloudEmailBtn)}</button>
+          </div>`
+        : "";
+
       root.innerHTML = `
         <div class="sc-shell">
           <div class="sc-topbar">
@@ -1385,8 +1804,8 @@
               <span class="sc-stat-lbl">${esc(s.decksLbl)}</span>
             </div>
             <div class="sc-stat">
-              <span class="sc-stat-val" id="sc-cloud-badge" style="font-size:13px;line-height:1.45;">${esc(cloudSyncNote || (vip ? s.cloudReady : s.cloudFree))}</span>
-              <span class="sc-stat-lbl">${vip ? "KV Sync" : `<a href="#" id="sc-vip-link" style="color:var(--gold);font-weight:700;">${esc(s.unlockVipBtn)}</a>`}</span>
+              <span class="sc-stat-val ${emailSess || vip ? "ok" : ""}" id="sc-cloud-badge" style="font-size:13px;line-height:1.45;">${esc(cloudValText)}</span>
+              <span class="sc-stat-lbl">${cloudSubHtml}</span>
             </div>
           </div>
 
@@ -1408,6 +1827,7 @@
             ${notifyToast ? `<div class="sc-ics-toast" style="flex:1 1 100%;color:var(--ok);font-weight:700;font-size:12px;">${esc(notifyToast)}</div>` : ""}
           </div>
 
+          ${localWarnHtml}
           ${dueBannerHtml}
 
           <div class="sc-subnav">
@@ -1436,6 +1856,12 @@
 
       const vipLink = root.querySelector("#sc-vip-link");
       if (vipLink) vipLink.addEventListener("click", (e) => { e.preventDefault(); openVip("vip"); });
+      const emailLoginBtn = root.querySelector("#sc-email-login-btn");
+      if (emailLoginBtn) emailLoginBtn.addEventListener("click", openEmailAuthModal);
+      const localWarnBtn = root.querySelector("#sc-local-warn-btn");
+      if (localWarnBtn) localWarnBtn.addEventListener("click", openEmailAuthModal);
+      const emailSignoutBtn = root.querySelector("#sc-email-signout-btn");
+      if (emailSignoutBtn) emailSignoutBtn.addEventListener("click", signOutEmailAccount);
 
       const remTime = root.querySelector("#sc-remind-time");
       if (remTime) {
@@ -1660,10 +2086,12 @@
       if (delDeck && activeDeck) {
         delDeck.addEventListener("click", () => {
           if (!window.confirm(s.confirmDelDeck)) return;
+          state.deletedDeckIds = state.deletedDeckIds || {};
+          state.deletedDeckIds[activeDeck.id] = Date.now();
           state.decks = state.decks.filter((x) => x.id !== activeDeck.id);
           activeDeckId = state.decks[0]?.id || "";
           view = state.decks.length ? "decks" : "builder";
-          scheduleCloudSave();
+          scheduleCloudSave(true);
           render();
         });
       }
@@ -1996,7 +2424,7 @@
     }
 
     window.addEventListener("watertech:vipchange", () => {
-      if (isVip()) pullCloudSync();
+      if (hasCloudIdentity()) pullCloudSync();
       render();
     });
     window.addEventListener("watertech:langchange", render);
@@ -2023,10 +2451,12 @@
       pullCloudSync,
       openPrintPicker,
       buildDeckPrintHtml,
+      openEmailAuthModal,
+      getEmailSession,
     };
 
     render();
-    if (isVip()) pullCloudSync();
+    if (hasCloudIdentity()) pullCloudSync();
   }
 
   if (document.readyState === "loading") {
