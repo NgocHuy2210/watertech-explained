@@ -1761,6 +1761,240 @@
       if (qBack) qBack.addEventListener("click", () => { view = "study"; render(); });
     }
 
+    /* ── Publication-Grade A4 Print Sheet & 3-Mode Print Picker Modal ── */
+    let printSheet = document.getElementById("wt-print-sheet");
+    if (!printSheet) {
+      printSheet = document.createElement("section");
+      printSheet.id = "wt-print-sheet";
+      printSheet.setAttribute("aria-hidden", "true");
+      document.body.appendChild(printSheet);
+    }
+
+    function buildDeckPrintHtml(deck, withAnswers) {
+      const lang = getLang();
+      const s = I18N[lang];
+      const vi = lang === "vi";
+      const dateStr = new Date().toLocaleDateString(vi ? "vi-VN" : "en-US");
+      const goalLbl = (s.goals && s.goals[deck.goal]) || (vi ? "Tự học chuyên sâu" : "Self-Study");
+      const cards = Array.isArray(deck.cards) ? deck.cards : [];
+      const mods = Array.isArray(deck.modules) ? deck.modules : [];
+
+      const syllabusHtml = mods.length
+        ? `<div class="wtp-sec-title">${vi ? "1. Bảng Kế Hoạch Tự Học (Tự Đánh Dấu Tiến Độ)" : "1. Self-Study Roadmap Checklist"}</div>
+           <table class="wtp-table">
+             <thead>
+               <tr>
+                 <th style="width:12%;">${vi ? "Chặng" : "Day"}</th>
+                 <th style="width:34%;">${vi ? "Chủ đề trọng tâm" : "Topic"}</th>
+                 <th style="width:42%;">${vi ? "Mục tiêu nắm vững" : "Learning Focus"}</th>
+                 <th style="width:12%;text-align:center;">${vi ? "Hoàn thành" : "Done"}</th>
+               </tr>
+             </thead>
+             <tbody>
+               ${mods.map((m, i) => `
+                 <tr>
+                   <td><b>${vi ? `Ngày ${m.day || i + 1}` : `Day ${m.day || i + 1}`}</b></td>
+                   <td><b>${esc(m.title)}</b></td>
+                   <td>${esc(m.focus || "")}</td>
+                   <td style="text-align:center;font-size:12pt;">☐</td>
+                 </tr>
+               `).join("")}
+             </tbody>
+           </table>`
+        : "";
+
+      const renderCardBlock = (c, idx, showAnsHere) => {
+        const num = String(idx + 1).padStart(2, "0");
+        const typeLbl = (s.typeLabels && s.typeLabels[c.type]) || (vi ? "Thẻ Bản chất" : "Concept");
+        const isMcq = c.type !== "concept" && Array.isArray(c.options) && c.options.length >= 2;
+        const optsHtml = isMcq
+          ? `<div class="wtp-opts">
+              ${c.options.map((o, oi) => {
+                const isAns = showAnsHere && oi === c.correct_idx;
+                return `<div class="wtp-opt ${isAns ? "ans" : ""}">${isAns ? "✓ " : ""}${String.fromCharCode(65 + oi)}. ${esc(o)}</div>`;
+              }).join("")}
+            </div>`
+          : (!showAnsHere
+              ? `<div class="wtp-write-line"></div><div class="wtp-write-line"></div>`
+              : "");
+        const ansHtml = showAnsHere
+          ? `<div class="wtp-ans-box"><b>${vi ? "Đáp án & Giải thích:" : "Answer & Explanation:"}</b> ${esc(c.back)}</div>
+             ${c.formula ? `<div class="wtp-formula">${vi ? "Công thức / Giới hạn:" : "Formula / Limit:"} ${esc(c.formula)}</div>` : ""}
+             ${c.note ? `<div class="wtp-note"><b>${vi ? "Ghi chú thực chiến của tôi:" : "Personal Field Note:"}</b> ${esc(c.note)}</div>` : ""}
+             <div class="wtp-src">${vi ? "Tài liệu đối chiếu:" : "Reference:"} ${esc(cleanSourceText(c.source, lang))}</div>`
+          : "";
+        return `
+          <article class="wtp-card">
+            <div class="wtp-card-head">
+              <span><b>#${num}</b> · ${esc(typeLbl)} · ${vi ? `Chặng ${c.day || 1}` : `Day ${c.day || 1}`}</span>
+              <span>${esc(c.domain || "")}</span>
+            </div>
+            <div class="wtp-card-q">${esc(c.front)}</div>
+            ${optsHtml}
+            ${ansHtml}
+          </article>
+        `;
+      };
+
+      const cardsSectionTitle = withAnswers
+        ? (vi ? `2. Sổ Tay Thẻ Ôn Tập & Công Thức Chuẩn (${cards.length} thẻ)` : `2. Active-Recall Study Cards & Verified Formulas (${cards.length} cards)`)
+        : (vi ? `2. Phiếu Đề Tự Kiểm Tra Ra Giấy (${cards.length} câu — Đáp án ở trang cuối)` : `2. Self-Test Worksheet (${cards.length} items — Answer Key on Final Page)`);
+
+      const answerKeyPage = !withAnswers
+        ? `<div class="wtp-page-break">
+             <div class="wtp-sec-title">${vi ? "3. Đáp Án, Công Thức & Lời Giải Chi Tiết (Để Tự Chấm Điểm)" : "3. Verified Answer Key & Engineering Explanations"}</div>
+             ${cards.map((c, idx) => {
+               const num = String(idx + 1).padStart(2, "0");
+               const isMcq = c.type !== "concept" && Array.isArray(c.options) && c.options.length >= 2;
+               const ansLetter = isMcq && Number.isInteger(c.correct_idx) && c.options[c.correct_idx]
+                 ? `<b>${String.fromCharCode(65 + c.correct_idx)}. ${esc(c.options[c.correct_idx])}</b> — `
+                 : "";
+               return `
+                 <div class="wtp-card">
+                   <div class="wtp-card-head">
+                     <span><b>#${num}</b> · ${vi ? `Chặng ${c.day || 1}` : `Day ${c.day || 1}`}</span>
+                     <span>${esc(cleanSourceText(c.source, lang))}</span>
+                   </div>
+                   <div class="wtp-ans-box" style="margin-top:2px;">${ansLetter}${esc(c.back)}</div>
+                   ${c.formula ? `<div class="wtp-formula">${esc(c.formula)}</div>` : ""}
+                   ${c.note ? `<div class="wtp-note"><b>${vi ? "Ghi chú thực chiến:" : "Field Note:"}</b> ${esc(c.note)}</div>` : ""}
+                 </div>
+               `;
+             }).join("")}
+           </div>`
+        : "";
+
+      return `
+        <header class="wtp-head">
+          <div>
+            <div class="wtp-kicker">${vi ? "WATERTECH EXPLAINED · ẤN PHẨM TỰ HỌC A4" : "WATERTECH EXPLAINED · A4 SELF-STUDY MONOGRAPH"}</div>
+            <div class="wtp-title">${esc(deck.title || (vi ? "Bộ Card Tự Học XLNT" : "Wastewater Study Deck"))}</div>
+            <div class="wtp-meta">${esc(goalLbl)} · ${mods.length || deck.days || 1} ${vi ? "chặng" : "days"} · ${cards.length} ${vi ? "thẻ ôn tập" : "cards"} · ${vi ? "Ngày in:" : "Printed:"} ${esc(dateStr)}</div>
+          </div>
+          <div style="text-align:right;font-size:8.2pt;color:#475569;">
+            <b>watertechexplained.tech</b><br/>
+            ${withAnswers ? (vi ? "Bản kèm lời giải" : "Study Guide Edition") : (vi ? "Bản đề tự kiểm tra" : "Self-Test Worksheet")}
+          </div>
+        </header>
+        ${syllabusHtml}
+        <div class="wtp-sec-title">${esc(cardsSectionTitle)}</div>
+        ${cards.map((c, idx) => renderCardBlock(c, idx, withAnswers)).join("")}
+        ${answerKeyPage}
+      `;
+    }
+
+    let explicitHandbookPrint = false;
+    let temporarilyUnhidden = [];
+
+    function prepareHandbookPanelsForPrint() {
+      temporarilyUnhidden = [];
+      ["panel-handbook", "panel-problems"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && el.hasAttribute("hidden")) {
+          temporarilyUnhidden.push({ el, val: el.getAttribute("hidden") });
+          el.removeAttribute("hidden");
+        }
+      });
+      document.querySelectorAll('#prob-list details[data-locked="0"]').forEach((d) => { d.open = true; });
+    }
+
+    function restoreHiddenPanelsAfterPrint() {
+      temporarilyUnhidden.forEach((item) => {
+        try { item.el.setAttribute("hidden", item.val || "until-found"); } catch (_) {}
+      });
+      temporarilyUnhidden = [];
+    }
+
+    function triggerDeckPrint(withAnswers) {
+      const deck = getActiveDeck();
+      if (!deck || !deck.cards || !deck.cards.length) {
+        triggerHandbookPrint();
+        return;
+      }
+      explicitHandbookPrint = false;
+      printSheet.innerHTML = buildDeckPrintHtml(deck, withAnswers);
+      document.body.classList.add("wt-print-deck");
+      setTimeout(() => window.print(), 60);
+    }
+
+    function triggerHandbookPrint() {
+      explicitHandbookPrint = true;
+      document.body.classList.remove("wt-print-deck");
+      prepareHandbookPanelsForPrint();
+      setTimeout(() => window.print(), 60);
+    }
+
+    // Even if user presses Ctrl+P directly, auto-format cleanly instead of dumping raw web buttons!
+    window.addEventListener("beforeprint", () => {
+      if (explicitHandbookPrint || document.body.classList.contains("wt-print-deck")) return;
+      const coachTab = document.getElementById("tab-coach");
+      const onCoach = coachTab && coachTab.getAttribute("aria-selected") === "true";
+      const deck = getActiveDeck();
+      if (onCoach && deck && deck.cards && deck.cards.length) {
+        printSheet.innerHTML = buildDeckPrintHtml(deck, true);
+        document.body.classList.add("wt-print-deck");
+      } else {
+        prepareHandbookPanelsForPrint();
+      }
+    });
+    window.addEventListener("afterprint", () => {
+      explicitHandbookPrint = false;
+      document.body.classList.remove("wt-print-deck");
+      restoreHiddenPanelsAfterPrint();
+    });
+
+    function openPrintPicker() {
+      const existing = document.getElementById("wt-print-modal-bd");
+      if (existing) existing.remove();
+
+      const lang = getLang();
+      const vi = lang === "vi";
+      const deck = getActiveDeck();
+      const hasDeck = Boolean(deck && deck.cards && deck.cards.length);
+
+      const bd = document.createElement("div");
+      bd.id = "wt-print-modal-bd";
+      bd.style.cssText = "position:fixed;inset:0;z-index:9980;background:rgba(2,8,18,0.68);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;";
+      bd.innerHTML = `
+        <div role="dialog" aria-modal="true" style="width:100%;max-width:480px;background:var(--surface, var(--card, #0a1829));color:var(--ink, var(--fg, #eaf4fc));border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,0.4);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+            <h3 style="margin:0;font-size:15.5px;font-weight:800;">🖨️ ${vi ? "Chọn mẫu ấn phẩm A4 để In / Lưu PDF" : "Choose A4 Publication Layout to Print / Save PDF"}</h3>
+            <button type="button" id="wt-pm-close" style="border:0;background:transparent;color:var(--muted);font-size:18px;font-weight:800;cursor:pointer;padding:2px 6px;">✕</button>
+          </div>
+          <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">
+            ${vi
+              ? "Tự động dàn trang giấy trắng A4 chuẩn mực (ẩn toàn bộ nút bấm web, không bị cắt đôi thẻ giữa trang)."
+              : "Auto-formats clean white A4 publication sheets (strips all web UI chrome & prevents mid-card page splits)."}
+          </p>
+          <div style="display:flex;flex-direction:column;gap:9px;">
+            <button type="button" class="btn btn-gold" id="wt-pm-deck-ans" ${hasDeck ? "" : "disabled"} style="justify-content:flex-start;text-align:left;padding:11px 13px;flex-direction:column;align-items:flex-start;gap:2px;${hasDeck ? "" : "opacity:0.5;cursor:not-allowed;"}">
+              <span style="font-size:13px;font-weight:900;">📑 ${vi ? "1. Sổ tay Lộ trình & Toàn bộ Card (Kèm đáp án + công thức)" : "1. Full Study Guide & Card Deck (With Answers & Formulas)"}</span>
+              <span style="font-size:11.5px;font-weight:600;opacity:0.85;">${hasDeck ? esc(`${deck.title} (${deck.cards.length} ${vi ? "thẻ" : "cards"})`) : (vi ? "Hãy tạo 1 bộ Card trước để dùng mẫu in này" : "Create a card deck first to print it")}</span>
+            </button>
+            <button type="button" class="btn" id="wt-pm-deck-test" ${hasDeck ? "" : "disabled"} style="justify-content:flex-start;text-align:left;padding:11px 13px;flex-direction:column;align-items:flex-start;gap:2px;${hasDeck ? "" : "opacity:0.5;cursor:not-allowed;"}">
+              <span style="font-size:13px;font-weight:800;">📝 ${vi ? "2. Phiếu đề tự kiểm tra ra giấy (Đáp án gom sang trang cuối)" : "2. Blank Self-Test Worksheet (Answer Key on Final Page)"}</span>
+              <span style="font-size:11.5px;color:var(--muted);font-weight:500;">${vi ? "In ra làm bài bằng bút không bị lộ đáp án, xong lật trang cuối tự chấm điểm" : "Print to solve with pen & paper, then flip to the final page to grade yourself"}</span>
+            </button>
+            <button type="button" class="btn" id="wt-pm-handbook" style="justify-content:flex-start;text-align:left;padding:11px 13px;flex-direction:column;align-items:flex-start;gap:2px;">
+              <span style="font-size:13px;font-weight:800;">📘 ${vi ? "3. Sổ tay Công thức (12 Chuyên đề & 25 Bài giải bẫy)" : "3. Formula Reference Handbook & Worked Exam Traps"}</span>
+              <span style="font-size:11.5px;color:var(--muted);font-weight:500;">${vi ? "Dàn 2 cột gọn gàng toàn bộ chuyên đề & lời giải đã mở khóa" : "Clean 2-column A4 reference of all unlocked modules & step-by-step solutions"}</span>
+            </button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(bd);
+
+      const close = () => bd.remove();
+      bd.addEventListener("click", (e) => { if (e.target === bd) close(); });
+      bd.querySelector("#wt-pm-close").addEventListener("click", close);
+      const b1 = bd.querySelector("#wt-pm-deck-ans");
+      if (b1 && hasDeck) b1.addEventListener("click", () => { close(); triggerDeckPrint(true); });
+      const b2 = bd.querySelector("#wt-pm-deck-test");
+      if (b2 && hasDeck) b2.addEventListener("click", () => { close(); triggerDeckPrint(false); });
+      const b3 = bd.querySelector("#wt-pm-handbook");
+      if (b3) b3.addEventListener("click", () => { close(); triggerHandbookPrint(); });
+    }
+
     window.addEventListener("watertech:vipchange", () => {
       if (isVip()) pullCloudSync();
       render();
@@ -1787,6 +2021,8 @@
       render,
       getState: () => state,
       pullCloudSync,
+      openPrintPicker,
+      buildDeckPrintHtml,
     };
 
     render();

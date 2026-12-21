@@ -743,60 +743,294 @@
       .brand-link, .vip-pill, .lang-toggle button, .topbar .btn { font-size: 11.5px; padding: 5px 9px; }
     }
 
-    /* ── Clean Publication Print-to-PDF Styles ── */
+    /* ── Clean Publication Print-to-PDF Styles (A4 Editorial Layout) ── */
     .print-only-header { display: none; }
+    #wt-print-sheet { display: none; }
     @media print {
-      @page { size: A4 portrait; margin: 12mm; }
-      body {
+      @page { size: A4 portrait; margin: 13mm 12mm; }
+      :root,
+      html,
+      html[data-theme],
+      html[data-wt-theme],
+      html[data-wt-mode] {
+        --bg: #ffffff !important;
+        --surface: #ffffff !important;
+        --surface-2: #f8fafc !important;
+        --card: #ffffff !important;
+        --card-2: #f8fafc !important;
+        --ink: #0f172a !important;
+        --fg: #0f172a !important;
+        --muted: #475569 !important;
+        --border: #cbd5e1 !important;
         background: #ffffff !important;
+        background-image: none !important;
+        color: #0f172a !important;
+      }
+      body,
+      html[data-theme] body,
+      html[data-wt-theme] body,
+      html[data-wt-mode] body {
+        background: #ffffff !important;
+        background-image: none !important;
         color: #0f172a !important;
         padding: 0 !important;
-        font-size: 10.5pt;
+        margin: 0 !important;
+        font-size: 10pt;
+        line-height: 1.48;
       }
       .topbar, .tablist-wrap, .section-bar, .vip-cta-banner, .lock-overlay,
-      #wt-chat-fab, #wt-chat-drawer, #wt-vip-backdrop, .no-print {
+      #wt-chat-fab, #wt-chat-drawer, #wt-vip-backdrop, #sc-lab-modal,
+      #wt-print-modal-bd, #wt-theme-btn, .wt-theme-fab, .hero, .no-print {
         display: none !important;
       }
-      .print-only-header {
-        display: block;
+      /* Mode A: Printing Active Study Coach Roadmap & Card Deck */
+      body.wt-print-deck main.container {
+        display: none !important;
+      }
+      body.wt-print-deck #wt-print-sheet {
+        display: block !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .wtp-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 12px;
         border-bottom: 2px solid #0f172a;
         padding-bottom: 8px;
         margin-bottom: 12px;
+        background: #ffffff !important;
+        color: #0f172a !important;
       }
-      .hero {
+      .wtp-kicker {
+        font-size: 8pt;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #0369a1 !important;
+      }
+      .wtp-title {
+        font-size: 15pt;
+        font-weight: 900;
+        color: #0f172a !important;
+        line-height: 1.2;
+        margin: 2px 0;
+      }
+      .wtp-meta {
+        font-size: 8.5pt;
+        color: #475569 !important;
+      }
+      .wtp-sec-title {
+        font-size: 11pt;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #0f172a !important;
+        border-left: 3.5px solid #0284c7;
+        padding-left: 8px;
+        margin: 12px 0 8px;
+        break-after: avoid;
+      }
+      .wtp-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 12px;
+        font-size: 9pt;
+        background: #ffffff !important;
+      }
+      .wtp-table th, .wtp-table td {
+        border: 1px solid #cbd5e1;
+        padding: 5px 8px;
+        text-align: left;
+        vertical-align: top;
+        color: #0f172a !important;
+      }
+      .wtp-table td {
+        background: #ffffff !important;
+      }
+      .wtp-table th {
+        background: #f1f5f9 !important;
+        color: #0f172a !important;
+        font-weight: 800;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .wtp-card {
+        border: 1px solid #cbd5e1;
+        border-radius: 7px;
+        padding: 9px 11px;
+        margin-bottom: 9px;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .wtp-card-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 8.2pt;
+        font-weight: 700;
+        color: #475569 !important;
+        margin-bottom: 4px;
+        border-bottom: 1px dashed #e2e8f0;
+        padding-bottom: 3px;
+      }
+      .wtp-card-q {
+        font-size: 10pt;
+        font-weight: 800;
+        color: #0f172a !important;
+        margin-bottom: 5px;
+      }
+      .wtp-opts {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 4px 10px;
+        margin: 5px 0 6px;
+        font-size: 9pt;
+      }
+      .wtp-opt {
+        padding: 3px 6px;
+        border: 1px solid #cbd5e1;
+        border-radius: 4px;
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .wtp-opt.ans {
+        border-color: #059669;
+        background: #ecfdf5 !important;
+        color: #065f46 !important;
+        font-weight: 700;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .wtp-write-line {
+        border-bottom: 1px dotted #94a3b8;
+        height: 18px;
+        margin: 4px 0;
+      }
+      .wtp-ans-box {
         background: #f8fafc !important;
+        border-left: 3px solid #059669;
+        padding: 5px 8px;
+        font-size: 9pt;
+        color: #1e293b !important;
+        margin-top: 5px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .wtp-formula {
+        font-family: var(--mono);
+        font-size: 8.6pt;
+        font-weight: 700;
+        color: #0369a1 !important;
+        background: #f0f9ff !important;
+        border: 1px solid #bae6fd;
+        padding: 4px 7px;
+        border-radius: 4px;
+        margin-top: 4px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .wtp-note {
+        font-size: 8.5pt;
+        color: #92400e !important;
+        background: #fffbeb !important;
+        border: 1px solid #fde68a;
+        padding: 4px 7px;
+        border-radius: 4px;
+        margin-top: 4px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .wtp-src {
+        font-size: 7.8pt;
+        color: #64748b !important;
+        margin-top: 4px;
+      }
+      .wtp-page-break {
+        break-before: page;
+        page-break-before: always;
+      }
+
+      /* Mode B: Printing Handbook & Worked Problems (hide Coach/Quiz/Calc cleanly) */
+      main.container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .print-only-header {
+        display: block !important;
+        border-bottom: 2px solid #0f172a;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+        color: #0f172a !important;
+      }
+      .print-only-header strong {
+        font-size: 14pt;
+        color: #0f172a !important;
+      }
+      .mod-card, details.prob-item {
+        background: #ffffff !important;
         border: 1px solid #cbd5e1 !important;
         color: #0f172a !important;
-        padding: 12px !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
       }
-      .hero-sub, .range-line, .stat-chip span { color: #334155 !important; }
-      .stat-chip, .mod-card, details.prob-item {
-        background: #ffffff !important;
-        border-color: #cbd5e1 !important;
+      .mod-card h3, .mod-card p, .mod-card li,
+      details.prob-item summary, .prob-body, .prob-body p, .prob-body li {
         color: #0f172a !important;
+      }
+      .mod-num, .mod-badge, .prob-tag {
+        color: #0369a1 !important;
+        background: #f0f9ff !important;
+        border-color: #bae6fd !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
       .formula-box {
         background: #f8fafc !important;
         color: #0f172a !important;
         border-color: #94a3b8 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
       .trap-box {
         background: #fffbeb !important;
         color: #0f172a !important;
         border-color: #f59e0b !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
       .prob-ans {
         background: #ecfdf5 !important;
         color: #065f46 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
       [role="tabpanel"]#panel-handbook,
       [role="tabpanel"]#panel-problems {
         display: block !important;
+        content-visibility: visible !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        height: auto !important;
+        overflow: visible !important;
       }
+      [role="tabpanel"]#panel-problems {
+        break-before: page;
+        page-break-before: always;
+      }
+      [role="tabpanel"]#panel-coach,
       [role="tabpanel"]#panel-quiz,
       [role="tabpanel"]#panel-calc {
         display: none !important;
       }
+      .panel-inner { padding: 0 !important; }
       .handbook-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; }
       .locked-blur { display: none !important; }
       details.prob-item[data-locked="1"] { display: none !important; }
@@ -912,7 +1146,7 @@
 
   <script src="assets/study_pack_data.js?v=3"></script>
   <script src="assets/vip_hub.js?v=26" defer></script>
-  <script src="assets/study_coach.js?v=4" defer></script>
+  <script src="assets/study_coach.js?v=5" defer></script>
   <script src="assets/watertech_chat.js?v=20" defer></script>
   <script>
     (function () {
@@ -1868,7 +2102,11 @@
       document.getElementById("cta-buy-btn").addEventListener("click", () => openVip("vip"));
       document.getElementById("cta-key-btn").addEventListener("click", () => openVip("key"));
       document.getElementById("btn-print-pdf").addEventListener("click", () => {
-        // Open all unlocked details before printing so worked solutions print cleanly
+        if (window.WaterTechStudyCoach && typeof window.WaterTechStudyCoach.openPrintPicker === "function") {
+          window.WaterTechStudyCoach.openPrintPicker();
+          return;
+        }
+        document.body.classList.remove("wt-print-deck");
         document.querySelectorAll('#prob-list details[data-locked="0"]').forEach((d) => { d.open = true; });
         window.print();
       });
