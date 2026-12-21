@@ -1,0 +1,1558 @@
+/**
+ * WaterTech Explained — Adaptive Self-Study Coach (AI Roadmap + 3-Type Active-Recall Cards + SM-2 SRS + Follow-Up Reminders)
+ * - Auto-disabled during ?capture=1 video renders.
+ * - Mounts inside #coach-root in study_pack.html (works identically on Web & Mobile App via Hybrid OTA).
+ * - Uses existing theme CSS variables (--card, --card-2, --fg, --muted, --border, --accent, --gold, --ok, --err)
+ *   for 100% Ocean Dark & Blossom Soft Light contrast parity.
+ */
+(function () {
+  if (location.search.indexOf("capture=1") !== -1 || window.__WT_STUDY_COACH__) return;
+  window.__WT_STUDY_COACH__ = true;
+
+  const API_ENDPOINT = window.WATERTECH_CHAT_ENDPOINT || "https://api.watertechexplained.tech";
+  const STORAGE_KEY = "wt_study_coach_v1";
+  const DAY_MS = 86400000;
+
+  const PRESETS = {
+    vi: [
+      { label: "🧬 XLNT sinh hoạt (PP sinh học)", topic: "Xử lý nước thải sinh hoạt bằng phương pháp sinh học (Aerotank, A/O, A2/O, MBBR)", goal: "foundation", days: 7 },
+      { label: "🔧 Sự cố bùn hoạt tính & SVI", topic: "Vận hành và xử lý sự cố bể bùn hoạt tính (bùn nổi, SVI cao, tụt pH nitrat hóa, bọt nâu)", goal: "ops", days: 5 },
+      { label: "📐 Thiết kế nâng tải MBR / MBBR", topic: "Thiết kế và cải tạo tăng tải trạm XLNT bằng màng MBR và giá thể di động MBBR", goal: "design", days: 7 },
+      { label: "🎯 Bẫy đơn vị & Thủy lực HGL", topic: "Toán tính tải lượng, độ kiềm 7.14, thời gian lưu SRT/HRT và trắc dọc thủy lực HGL", goal: "exam", days: 5 },
+      { label: "♻️ Tái sử dụng & QCVN 14:2025", topic: "Tái sử dụng nước thải giải nhiệt, kiểm soát SiO2 và đáp ứng QCVN 14:2025/BTNMT", goal: "design", days: 6 },
+    ],
+    en: [
+      { label: "🧬 Biological Domestic WWTP", topic: "Biological domestic wastewater treatment (Activated sludge, A/O, A2/O, MBBR)", goal: "foundation", days: 7 },
+      { label: "🔧 Activated Sludge Troubleshooting", topic: "Activated sludge troubleshooting (high SVI bulking, rising sludge, nitrification pH drop)", goal: "ops", days: 5 },
+      { label: "📐 MBR & MBBR Capacity Upgrade", topic: "MBR membrane flux/TMP control and MBBR/IFAS compact retrofit design", goal: "design", days: 7 },
+      { label: "🎯 Operator/FE Exam Math & HGL", topic: "8.34 loading pie, 7.14 alkalinity rule, SRT/HRT detention traps, and HGL hydraulics", goal: "exam", days: 5 },
+      { label: "♻️ Cooling Tower Reuse & Silica", topic: "Industrial water reuse, UF-RO-UV multi-barrier, and cooling tower SiO2 cycles", goal: "design", days: 6 },
+    ],
+  };
+
+  const I18N = {
+    vi: {
+      streakLbl: "Chuỗi tự học",
+      daysUnit: "ngày",
+      dueLbl: "Đến hạn hôm nay",
+      cardsUnit: "thẻ",
+      decksLbl: "Bộ Card của bạn",
+      cloudReady: "☁️ Đồng bộ 3 máy (VIP)",
+      cloudFree: "💾 Lưu trên máy (VIP đồng bộ 3 máy)",
+      cloudSynced: "☁️ Đã đồng bộ đám mây",
+      remindLbl: "Nhắc học mỗi ngày",
+      icsBtn: "📅 Tải lịch nhắc (.ics)",
+      dueBanner: (n) => `⏰ Bạn còn ${n} thẻ đến hạn ôn hôm nay — dành 3–5 phút để giữ vững chuỗi tự học!`,
+      reviewNowBtn: (n) => `▶ Ôn ngay (${n} thẻ)`,
+      newPlanTab: "✨ Tạo lộ trình mới",
+      myDecksTab: (n) => `📚 Bộ Card của tôi (${n})`,
+      builderTitle: "AI Lập Lộ Trình Tự Học & Bộ Card Theo Nhu Cầu Riêng",
+      builderSub: "Nhập đúng chủ đề bạn cần học → AI rà 245+ thẻ kiến thức chuẩn & 23 Lab để trình bản kế hoạch → Bạn duyệt & chỉnh sửa → Tạo bộ Card lặp lại ngắt quãng (SRS) để tự học & tự kiểm tra mỗi ngày.",
+      topicLabel: "Bạn muốn tự học chủ đề nào?",
+      topicPlaceholder: "Ví dụ: Xử lý nước thải sinh hoạt bằng phương pháp sinh học, A2/O, tính F/M và xử lý bùn nổi...",
+      goalLabel: "Định hướng học",
+      goals: { foundation: "📘 Nền tảng", design: "📐 Thiết kế", ops: "🔧 Vận hành", exam: "🎯 Ôn thi" },
+      daysLabel: "Số chặng (ngày)",
+      paceLabel: "Nhịp tự học / ngày",
+      genPlanBtn: "✨ Lập kế hoạch học tập →",
+      genPlanBusy: "⏳ Đang rà soát 245+ thẻ KB & dựng kế hoạch...",
+      planHeader: "📋 Kế hoạch học tập đề xuất — Xem & chỉnh trước khi tạo Card",
+      planHint: "Bạn có thể sửa tiêu đề/trọng tâm, bỏ chặng đã biết hoặc thêm chặng riêng. Khi thấy ổn hãy bấm chốt để sinh bộ Card kiểm tra.",
+      addDayBtn: "➕ Thêm chặng tự chọn",
+      approvePlanBtn: "✅ Chốt lộ trình & Tạo bộ Card tự học",
+      approveBusy: "⏳ Đang tạo bộ Card bản chất + bẫy tính + tình huống...",
+      backEditBtn: "← Đổi đề bài",
+      skipDay: "Bỏ qua",
+      keepDay: "Đã bỏ (Bấm khôi phục)",
+      labTag: "🔬 Lab đính kèm:",
+      openLab: "🔬 Mở Lab minh họa →",
+      filterDue: (n) => `⏰ Đến hạn (${n})`,
+      filterAll: (n) => `📚 Tất cả (${n})`,
+      masteryQuizBtn: "🎯 Kiểm tra chốt chặng",
+      addCardBtn: "➕ Thêm thẻ thủ công",
+      listToggleBtn: "📋 Danh sách thẻ",
+      deleteDeckBtn: "🗑️ Xóa bộ này",
+      allDoneTitle: "🎉 Xuất sắc! Bạn đã hoàn thành hết thẻ đến hạn hôm nay!",
+      allDoneSub: "Hệ thống Spaced Repetition đã tự hẹn lịch ôn lần tới đúng thời điểm não sắp quên. Bạn có thể làm Bài kiểm tra chốt chặng hoặc ôn lại toàn bộ thẻ.",
+      reviewAllBtn: "🔁 Ôn lại toàn bộ bộ thẻ",
+      typeLabels: { concept: "📘 Thẻ Bản chất", trap: "⚠️ Thẻ Bẫy & Tính nhanh", case: "🔧 Tình huống hiện trường" },
+      revealBtn: "👁️ Tự nhẩm xong — Lật xem đáp án",
+      formulaLbl: "Công thức / Thông số chuẩn",
+      sourceLbl: "Nguồn đối chiếu:",
+      noteLbl: "✏️ Ghi chú thực chiến của riêng bạn:",
+      notePlaceholder: "Ghi nhanh kinh nghiệm công trình của bạn cho thẻ này...",
+      saveNoteBtn: "Lưu ghi chú",
+      noteSaved: "✓ Đã lưu",
+      ratePrompt: "Bạn nhớ thẻ này ở mức nào? (Hệ thống tự lên lịch nhắc lại)",
+      rateAgain: "🔴 Quên · Ôn lại ngay",
+      rateHard: "🟡 Phân vân · 2 ngày",
+      rateGood: (d) => `🟢 Nhớ chắc · ${d} ngày`,
+      correctMsg: "✅ Chính xác! Bạn đã nắm chắc điểm cốt lõi này.",
+      wrongMsg: "❌ Chưa đúng — xem kỹ lời giải & điểm bẫy bên dưới nhé!",
+      freeCapNote: "Bản Miễn phí tạo tối đa 6 thẻ/bộ & lưu 1 bộ trên máy. Mở khóa VIP để tạo không giới hạn bộ Card Deep RAG (245+ thẻ) & đồng bộ 3 thiết bị!",
+      unlockVipBtn: "⚡ Mở khóa VIP →",
+      manualTitle: "➕ Tự tạo thẻ ghi nhớ / kinh nghiệm công trình",
+      manualFront: "Mặt trước (Câu hỏi / Tình huống cần tự nhớ)",
+      manualBack: "Mặt sau (Đáp án / Giải thích chuẩn)",
+      manualFormula: "Công thức / Giới hạn (tùy chọn)",
+      manualSave: "💾 Lưu thẻ vào bộ này",
+      manualCancel: "Hủy",
+      quizTitle: "🎯 Kiểm tra chốt năng lực bộ thẻ",
+      quizPass: (p) => `🏆 ĐẠT CHUẨN CHỦ ĐỀ (${p}%) — Bạn đã làm chủ bộ kiến thức này!`,
+      quizRetry: (p) => `📘 Đạt ${p}% (cần ≥ 80%) — Hãy ôn thêm các thẻ hay nhầm rồi thi lại nhé!`,
+      quizSelfOk: "✅ Tôi nhớ chính xác",
+      quizSelfNo: "❌ Tôi bị quên / nhầm",
+      quizBack: "← Quay lại học Card",
+      icsDownloaded: "✅ Đã tải file lịch nhắc (.ics) — mở file để thêm nhắc học hàng ngày vào Google/Apple Calendar!",
+      emptyDecks: "Bạn chưa có bộ Card tự học nào. Hãy chọn 1 chủ đề gợi ý hoặc nhập mục tiêu riêng ở tab 'Tạo lộ trình mới'!",
+      bestScore: (p) => `Chốt chặng cao nhất: ${p}%`,
+      confirmDelDeck: "Xóa bộ Card này khỏi danh sách học?",
+      freeDeckLimitErr: "Bản Miễn phí lưu tối đa 1 bộ Card. Hãy xóa bộ cũ hoặc mở khóa VIP để học nhiều chủ đề song song!",
+    },
+    en: {
+      streakLbl: "Study Streak",
+      daysUnit: "days",
+      dueLbl: "Due Today",
+      cardsUnit: "cards",
+      decksLbl: "Your Decks",
+      cloudReady: "☁️ 3-Device Sync (VIP)",
+      cloudFree: "💾 Local Only (VIP syncs 3 devices)",
+      cloudSynced: "☁️ Cloud Synced",
+      remindLbl: "Daily Reminder",
+      icsBtn: "📅 Calendar Reminder (.ics)",
+      dueBanner: (n) => `⏰ You have ${n} card(s) due for review today — 3–5 minutes keeps your streak alive!`,
+      reviewNowBtn: (n) => `▶ Review Now (${n})`,
+      newPlanTab: "✨ New Study Plan",
+      myDecksTab: (n) => `📚 My Card Decks (${n})`,
+      builderTitle: "AI Custom Study Roadmap & Active-Recall Card Deck",
+      builderSub: "Tell us what you want to master → AI drafts a day-by-day syllabus grounded in 245+ verified KB cards & 23 interactive labs → Review & tweak → Generate Spaced-Repetition flashcards for daily self-study.",
+      topicLabel: "What wastewater / water topic do you want to master?",
+      topicPlaceholder: "e.g., Biological domestic wastewater treatment (A/O, A2/O, MBBR), nitrification & SVI control...",
+      goalLabel: "Learning Focus",
+      goals: { foundation: "📘 Fundamentals", design: "📐 Process Design", ops: "🔧 Plant Ops", exam: "🎯 Exam Prep" },
+      daysLabel: "Plan Length",
+      paceLabel: "Daily Pace",
+      genPlanBtn: "✨ Draft Study Roadmap →",
+      genPlanBusy: "⏳ Grounding in 245+ KB cards & drafting syllabus...",
+      planHeader: "📋 Proposed Study Roadmap — Review & Edit Before Generating Cards",
+      planHint: "Edit titles/focus, skip days you already know, or add your own step. Approve when ready to generate your active-recall card deck.",
+      addDayBtn: "➕ Add Custom Day",
+      approvePlanBtn: "✅ Approve Plan & Build Card Deck",
+      approveBusy: "⏳ Building concept, trap & troubleshooting cards...",
+      backEditBtn: "← Edit Topic",
+      skipDay: "Skip",
+      keepDay: "Skipped (Restore)",
+      labTag: "🔬 Linked Lab:",
+      openLab: "🔬 Open Interactive Lab →",
+      filterDue: (n) => `⏰ Due Today (${n})`,
+      filterAll: (n) => `📚 All Cards (${n})`,
+      masteryQuizBtn: "🎯 Mastery Check Quiz",
+      addCardBtn: "➕ Add Custom Card",
+      listToggleBtn: "📋 Card List",
+      deleteDeckBtn: "🗑️ Delete Deck",
+      allDoneTitle: "🎉 Awesome! All due cards reviewed for today!",
+      allDoneSub: "Spaced Repetition scheduled your next reviews right before forgetting sets in. Take the Mastery Check Quiz or browse all cards.",
+      reviewAllBtn: "🔁 Practice All Cards",
+      typeLabels: { concept: "📘 Concept Recall", trap: "⚠️ Quick Calc / Trap", case: "🔧 Field Case" },
+      revealBtn: "👁️ Reveal Answer & Compare",
+      formulaLbl: "Verified Formula / Limit",
+      sourceLbl: "Reference:",
+      noteLbl: "✏️ Your Personal Field Note:",
+      notePlaceholder: "Jot down your own plant experience or mnemonic for this card...",
+      saveNoteBtn: "Save Note",
+      noteSaved: "✓ Saved",
+      ratePrompt: "How well did you recall this card? (Auto-schedules next review)",
+      rateAgain: "🔴 Forgot · Repeat Now",
+      rateHard: "🟡 Shaky · 2 Days",
+      rateGood: (d) => `🟢 Solid · ${d} Days`,
+      correctMsg: "✅ Spot on! You nailed this engineering point.",
+      wrongMsg: "❌ Not quite — review the verified explanation & trap below.",
+      freeCapNote: "Free tier builds up to 6 cards/deck (1 local deck). Unlock VIP for unlimited Deep RAG decks (245+ cards) & 3-device cloud sync!",
+      unlockVipBtn: "⚡ Unlock VIP →",
+      manualTitle: "➕ Create Your Own Flashcard / Field Note Card",
+      manualFront: "Front (Question or field symptom to recall)",
+      manualBack: "Back (Verified answer / action)",
+      manualFormula: "Formula / Limit (optional)",
+      manualSave: "💾 Add Card to Deck",
+      manualCancel: "Cancel",
+      quizTitle: "🎯 Deck Mastery Check Quiz",
+      quizPass: (p) => `🏆 TOPIC MASTERED (${p}%) — Ready for the field & exam!`,
+      quizRetry: (p) => `📘 Scored ${p}% (target ≥ 80%) — Review missed cards and retry!`,
+      quizSelfOk: "✅ I recalled it accurately",
+      quizSelfNo: "❌ I missed / forgot it",
+      quizBack: "← Back to Card Study",
+      icsDownloaded: "✅ Downloaded daily reminder (.ics) — open it to add to Google or Apple Calendar!",
+      emptyDecks: "No custom study decks yet. Pick a preset or enter your goal under 'New Study Plan'!",
+      bestScore: (p) => `Best Mastery Check: ${p}%`,
+      confirmDelDeck: "Delete this study deck?",
+      freeDeckLimitErr: "Free tier supports 1 saved deck. Delete the existing deck or unlock VIP for unlimited decks!",
+    },
+  };
+
+  const CSS = `
+    .sc-shell { display: flex; flex-direction: column; gap: 16px; }
+    .sc-topbar {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px;
+    }
+    .sc-stat {
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .sc-stat-val { font-size: 1.25rem; font-weight: 800; color: var(--accent); line-height: 1.2; }
+    .sc-stat-val.gold { color: var(--gold); }
+    .sc-stat-val.ok { color: var(--ok); }
+    .sc-stat-lbl { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .sc-remind-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px;
+      font-size: 12.5px; color: var(--muted);
+    }
+    .sc-remind-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .sc-time-inp {
+      background: var(--card-2); color: var(--fg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 5px 8px; font-weight: 700; font-family: inherit; font-size: 12.5px;
+    }
+    .sc-due-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      background: linear-gradient(135deg, rgba(245,158,11,0.16), rgba(56,189,248,0.12));
+      border: 1px solid rgba(245,158,11,0.45); border-radius: 14px; padding: 12px 16px;
+      color: var(--fg); font-size: 13.5px; font-weight: 600;
+    }
+    .sc-subnav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .sc-subbtn {
+      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card); color: var(--muted); font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .sc-subbtn.active {
+      background: rgba(56,189,248,0.16); color: var(--accent); border-color: rgba(56,189,248,0.5);
+    }
+    .sc-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+    }
+    .sc-presets { display: flex; gap: 7px; flex-wrap: wrap; margin: 10px 0 14px; }
+    .sc-preset {
+      padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card-2); color: var(--fg); font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .sc-preset:hover { border-color: var(--accent); color: var(--accent); }
+    .sc-input, .sc-textarea, .sc-select {
+      width: 100%; background: var(--card-2); color: var(--fg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; font-size: 13.5px; font-family: inherit;
+    }
+    .sc-textarea { min-height: 70px; resize: vertical; }
+    .sc-form-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 12px;
+    }
+    .sc-field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    .sc-goal-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .sc-goal-pill {
+      padding: 6px 11px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--card-2); color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .sc-goal-pill.active { background: rgba(56,189,248,0.16); color: var(--accent); border-color: var(--accent); }
+    .sc-plan-list { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
+    .sc-plan-day {
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .sc-plan-day.skipped { opacity: 0.48; border-style: dashed; }
+    .sc-plan-day-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .sc-day-badge {
+      font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+      background: rgba(56,189,248,0.16); color: var(--accent); border: 1px solid rgba(56,189,248,0.35);
+    }
+    .sc-lab-pill {
+      display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700;
+      padding: 3px 9px; border-radius: 999px; background: rgba(16,185,129,0.12); color: var(--ok);
+      border: 1px solid rgba(16,185,129,0.35); text-decoration: none;
+    }
+    .sc-deck-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+    .sc-deck-item {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+      display: flex; flex-direction: column; gap: 8px; cursor: pointer; transition: border-color .15s;
+    }
+    .sc-deck-item:hover, .sc-deck-item.active { border-color: var(--accent); }
+    .sc-prog-bar { height: 7px; border-radius: 999px; background: var(--card-2); overflow: hidden; border: 1px solid var(--border); }
+    .sc-prog-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--ok)); border-radius: 999px; transition: width .25s; }
+    .sc-flashcard {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 18px; padding: 20px;
+      display: flex; flex-direction: column; gap: 14px; box-shadow: 0 8px 28px rgba(0,0,0,0.14);
+    }
+    .sc-fc-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .sc-fc-type {
+      font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+      background: rgba(56,189,248,0.14); color: var(--accent); border: 1px solid rgba(56,189,248,0.35);
+    }
+    .sc-fc-type.trap { background: rgba(245,158,11,0.15); color: var(--gold); border-color: rgba(245,158,11,0.4); }
+    .sc-fc-type.case { background: rgba(16,185,129,0.15); color: var(--ok); border-color: rgba(16,185,129,0.4); }
+    .sc-fc-front { font-size: 1.12rem; font-weight: 700; line-height: 1.52; color: var(--fg); }
+    .sc-mcq-list { display: flex; flex-direction: column; gap: 8px; }
+    .sc-mcq-opt {
+      text-align: left; padding: 11px 13px; border-radius: 11px; border: 1px solid var(--border);
+      background: var(--card-2); color: var(--fg); font-size: 13.5px; font-weight: 600; cursor: pointer;
+      line-height: 1.45;
+    }
+    .sc-mcq-opt:hover:not(:disabled) { border-color: var(--accent); }
+    .sc-mcq-opt.correct { background: rgba(16,185,129,0.16); border-color: var(--ok); color: var(--fg); }
+    .sc-mcq-opt.wrong { background: rgba(239,68,68,0.16); border-color: var(--err); color: var(--fg); }
+    .sc-fc-back {
+      border-top: 1px dashed var(--border); padding-top: 14px; display: flex; flex-direction: column; gap: 11px;
+    }
+    .sc-fc-ans { font-size: 14px; line-height: 1.62; color: var(--fg); }
+    .sc-fc-formula {
+      font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--accent);
+      background: var(--card-2); border-left: 3px solid var(--accent); padding: 9px 12px; border-radius: 8px;
+      overflow-x: auto;
+    }
+    .sc-note-box {
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .sc-rate-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .sc-rate-btn {
+      padding: 10px 8px; border-radius: 11px; font-weight: 800; font-size: 12.5px; cursor: pointer;
+      border: 1px solid var(--border); background: var(--card-2); color: var(--fg); text-align: center;
+    }
+    .sc-rate-btn.again { border-color: rgba(239,68,68,0.5); background: rgba(239,68,68,0.12); color: var(--err); }
+    .sc-rate-btn.hard { border-color: rgba(245,158,11,0.5); background: rgba(245,158,11,0.12); color: var(--gold); }
+    .sc-rate-btn.good { border-color: rgba(16,185,129,0.5); background: rgba(16,185,129,0.14); color: var(--ok); }
+    .sc-msg { font-size: 12.5px; font-weight: 700; padding: 8px 11px; border-radius: 9px; margin-top: 8px; }
+    .sc-msg.ok { background: rgba(16,185,129,0.14); color: var(--ok); border: 1px solid rgba(16,185,129,0.35); }
+    .sc-msg.err { background: rgba(239,68,68,0.14); color: var(--err); border: 1px solid rgba(239,68,68,0.35); }
+    .sc-msg.info { background: rgba(56,189,248,0.12); color: var(--accent); border: 1px solid rgba(56,189,248,0.32); }
+    @media (max-width: 600px) {
+      .sc-rate-row { grid-template-columns: 1fr; }
+      .sc-flashcard { padding: 15px; }
+    }
+  `;
+
+  function esc(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function todayStr() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  function yesterdayStr() {
+    const d = new Date(Date.now() - DAY_MS);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+
+  function getLang() {
+    if (document.documentElement.lang === "en") return "en";
+    if (document.documentElement.lang === "vi") return "vi";
+    return localStorage.getItem("wt_lang") === "en" ? "en" : "vi";
+  }
+
+  function isVip() {
+    return Boolean(window.WaterTechVIP && typeof window.WaterTechVIP.isVerifiedPro === "function" && window.WaterTechVIP.isVerifiedPro());
+  }
+
+  function getProKey() {
+    return (window.WaterTechVIP && typeof window.WaterTechVIP.getProKey === "function"
+      ? window.WaterTechVIP.getProKey()
+      : localStorage.getItem("wt_pro_key") || "").trim();
+  }
+
+  function getDeviceId() {
+    return (localStorage.getItem("wt_device_id") || "").trim();
+  }
+
+  function openVip(tab) {
+    if (window.WaterTechVIP && typeof window.WaterTechVIP.openModal === "function") {
+      window.WaterTechVIP.openModal(tab || "vip");
+    } else {
+      location.href = `index.html?vip=${tab || "vip"}`;
+    }
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.decks)) {
+          return {
+            decks: parsed.decks,
+            streak: parsed.streak || { count: 0, best: 0, lastStudyDate: "", reviewedToday: 0 },
+            reminder: parsed.reminder || { time: "20:30", enabled: true },
+            updatedAt: Number(parsed.updatedAt) || 0,
+          };
+        }
+      }
+    } catch (_) {}
+    return {
+      decks: [],
+      streak: { count: 0, best: 0, lastStudyDate: "", reviewedToday: 0 },
+      reminder: { time: "20:30", enabled: true },
+      updatedAt: 0,
+    };
+  }
+
+  function saveStateLocal(st) {
+    st.updatedAt = Date.now();
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+    } catch (_) {}
+  }
+
+  // SM-2 Spaced Repetition calculation
+  function computeNextGoodDays(card) {
+    const reps = Number(card.reps) || 0;
+    const prevInt = Number(card.intervalDays) || 0;
+    const ease = Math.max(1.3, Number(card.ease) || 2.5);
+    if (reps === 0) return 4;
+    if (reps === 1) return 7;
+    return Math.min(45, Math.max(4, Math.round(prevInt * ease)));
+  }
+
+  function applySm2Rating(card, rating) {
+    const now = Date.now();
+    const ease = Math.max(1.3, Number(card.ease) || 2.5);
+    if (rating === "again") {
+      card.reps = 0;
+      card.lapses = (Number(card.lapses) || 0) + 1;
+      card.intervalDays = 0;
+      card.ease = Math.max(1.3, +(ease - 0.2).toFixed(2));
+      card.dueAt = now + 10 * 60 * 1000; // Re-show soon in same session or 10m
+    } else if (rating === "hard") {
+      card.reps = Math.max(1, (Number(card.reps) || 0) + 1);
+      card.intervalDays = 2;
+      card.ease = Math.max(1.3, +(ease - 0.08).toFixed(2));
+      card.dueAt = now + 2 * DAY_MS;
+    } else {
+      const nextDays = computeNextGoodDays(card);
+      card.reps = (Number(card.reps) || 0) + 1;
+      card.intervalDays = nextDays;
+      card.ease = Math.min(2.8, +(ease + 0.08).toFixed(2));
+      card.dueAt = now + nextDays * DAY_MS;
+    }
+  }
+
+  function bumpStreak(st) {
+    const t = todayStr();
+    const y = yesterdayStr();
+    if (st.streak.lastStudyDate === t) {
+      st.streak.reviewedToday = (Number(st.streak.reviewedToday) || 0) + 1;
+    } else if (st.streak.lastStudyDate === y) {
+      st.streak.count = (Number(st.streak.count) || 0) + 1;
+      st.streak.lastStudyDate = t;
+      st.streak.reviewedToday = 1;
+    } else {
+      st.streak.count = 1;
+      st.streak.lastStudyDate = t;
+      st.streak.reviewedToday = 1;
+    }
+    if (st.streak.count > (Number(st.streak.best) || 0)) {
+      st.streak.best = st.streak.count;
+    }
+  }
+
+  function countDueCards(decks) {
+    const now = Date.now();
+    let total = 0;
+    for (const d of decks) {
+      for (const c of d.cards || []) {
+        if (!c.dueAt || c.dueAt <= now) total++;
+      }
+    }
+    return total;
+  }
+
+  // Offline/local fallback plan & card generator using window.WT_STUDY_PACK_DATA if Worker is unreachable
+  function buildLocalFallbackPlan(topic, goal, days, mins, lang) {
+    const vi = lang === "vi";
+    const modsSrc = (window.WT_STUDY_PACK_DATA && window.WT_STUDY_PACK_DATA.handbook) || [];
+    const n = Math.max(3, Math.min(10, Number(days) || 7));
+    const modules = [];
+    for (let i = 0; i < n; i++) {
+      const src = modsSrc[i % Math.max(1, modsSrc.length)];
+      const isLast = i === n - 1;
+      modules.push({
+        day: i + 1,
+        title: isLast
+          ? (vi ? "Tổng ôn & Kiểm tra chốt chủ đề" : "Capstone Review & Mastery Check")
+          : src
+            ? (src[lang]?.title || src.en?.title || `Chặng ${i + 1}`)
+            : (vi ? `Chặng ${i + 1}: Nền tảng ${topic.slice(0, 36)}` : `Day ${i + 1}: ${topic.slice(0, 36)}`),
+        focus: isLast
+          ? (vi ? "Rà soát toàn bộ công thức, điểm bẫy và đạt ≥ 80% bài kiểm tra chốt chặng." : "Review core formulas, traps, and pass ≥ 80% mastery check.")
+          : src
+            ? String((src[lang]?.trap || src[lang]?.notes || "")).slice(0, 160)
+            : (vi ? "Nắm vững thông số thiết kế, phản ứng cốt lõi và lỗi hay gặp." : "Master design constants, core mechanisms, and field traps."),
+        target_cards: 2,
+        lab_file: i % 2 === 0 ? "aerotank_ecosystem.html" : "alkalinity_nitrification_lab.html",
+        lab_title: i % 2 === 0
+          ? (vi ? "Hệ sinh thái Aerotank & F/M" : "Aerotank Ecosystem & F/M")
+          : (vi ? "Nitrat hóa & Độ kiềm 7.14" : "Nitrification & 7.14 Alkalinity"),
+        skipped: false,
+      });
+    }
+    return {
+      title: vi ? `Lộ trình tự học: ${topic}` : `Self-Study Plan: ${topic}`,
+      summary: vi
+        ? `Kế hoạch ${n} ngày (${mins} phút/ngày) dựng từ kho công thức chuẩn WaterTech (chế độ dự phòng offline).`
+        : `${n}-day active-recall plan (${mins} min/day) built from verified WaterTech formulas (offline fallback).`,
+      goal,
+      days: n,
+      mins_per_day: mins,
+      modules,
+    };
+  }
+
+  function buildLocalFallbackCards(plan, lang, cap) {
+    const vi = lang === "vi";
+    const srcQuiz = (window.WT_STUDY_PACK_DATA && window.WT_STUDY_PACK_DATA.quiz) || [];
+    const srcHand = (window.WT_STUDY_PACK_DATA && window.WT_STUDY_PACK_DATA.handbook) || [];
+    const mods = (plan.modules || []).filter((m) => !m.skipped);
+    const out = [];
+    for (let i = 0; i < Math.min(cap, Math.max(4, mods.length * 2)); i++) {
+      const mod = mods[i % Math.max(1, mods.length)] || { day: 1, title: plan.title, lab_file: "aerotank_ecosystem.html", lab_title: "Aerotank" };
+      if (i % 2 === 1 && srcQuiz.length) {
+        const q = srcQuiz[i % srcQuiz.length];
+        const qd = q[lang] || q.en;
+        out.push({
+          id: `lc_${Date.now().toString(36)}_${i}`,
+          day: mod.day || 1,
+          type: i % 4 === 3 ? "case" : "trap",
+          domain: mod.title.slice(0, 36),
+          front: qd.q,
+          options: qd.opts.slice(0, 4),
+          correct_idx: Number(q.ans) || 0,
+          back: qd.exp,
+          formula: "",
+          source: "WaterTech Verified Study Pack",
+          lab_file: mod.lab_file || "exam_math_intuition_lab.html",
+          lab_title: mod.lab_title || (vi ? "Trực giác Toán Thi XLNT" : "Exam Math Intuition"),
+          note: "",
+          dueAt: 0,
+          intervalDays: 0,
+          ease: 2.5,
+          reps: 0,
+          lapses: 0,
+        });
+      } else {
+        const h = srcHand[i % Math.max(1, srcHand.length)];
+        const hd = h ? (h[lang] || h.en) : null;
+        out.push({
+          id: `lc_${Date.now().toString(36)}_${i}`,
+          day: mod.day || 1,
+          type: "concept",
+          domain: mod.title.slice(0, 36),
+          front: vi
+            ? `[Chặng ${mod.day}] Hãy tự nhớ lại công thức cốt lõi & điểm bẫy của: ${hd ? hd.title : mod.title}`
+            : `[Day ${mod.day}] Recall the core formula and engineering trap for: ${hd ? hd.title : mod.title}`,
+          back: hd ? `${hd.notes || ""} ${hd.trap || ""}`.trim() : (mod.focus || plan.summary),
+          formula: hd ? (hd.formula || "") : "",
+          source: "WaterTech Verified Handbook",
+          lab_file: mod.lab_file || "aerotank_ecosystem.html",
+          lab_title: mod.lab_title || (vi ? "Hệ sinh thái Aerotank & F/M" : "Aerotank Ecosystem & F/M"),
+          note: "",
+          dueAt: 0,
+          intervalDays: 0,
+          ease: 2.5,
+          reps: 0,
+          lapses: 0,
+        });
+      }
+    }
+    return out;
+  }
+
+  function downloadIcsReminder(timeStr, topicTitle, lang) {
+    const parts = String(timeStr || "20:30").split(":");
+    const hh = String(Math.max(0, Math.min(23, parseInt(parts[0], 10) || 20))).padStart(2, "0");
+    const mm = String(Math.max(0, Math.min(59, parseInt(parts[1], 10) || 30))).padStart(2, "0");
+    const d = new Date();
+    const ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+    const summary = lang === "vi"
+      ? `WaterTech: Ôn Card tự học (${topicTitle || "XLNT"})`
+      : `WaterTech: Daily Self-Study Card Review (${topicTitle || "WWTP"})`;
+    const desc = lang === "vi"
+      ? "Dành 5-10 phút lật thẻ SRS & giữ chuỗi tự học tại https://ngochuy2210.github.io/watertech-explained/study_pack.html"
+      : "Spend 5-10 min reviewing your due WaterTech SRS flashcards at https://ngochuy2210.github.io/watertech-explained/study_pack.html";
+    const ics = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//WaterTech Explained//Study Coach//EN",
+      "BEGIN:VEVENT",
+      `UID:wt-study-${Date.now()}@watertechexplained.tech`,
+      `DTSTAMP:${ymd}T${hh}${mm}00Z`,
+      `DTSTART:${ymd}T${hh}${mm}00`,
+      "DURATION:PT10M",
+      "RRULE:FREQ=DAILY;COUNT=30",
+      `SUMMARY:${summary}`,
+      `DESCRIPTION:${desc}`,
+      "BEGIN:VALARM",
+      "TRIGGER:-PT0M",
+      "ACTION:DISPLAY",
+      `DESCRIPTION:${summary}`,
+      "END:VALARM",
+      "END:VEVENT",
+      "END:VCALENDAR",
+    ].join("\r\n");
+
+    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "WaterTech_Study_Reminder.ics";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => {
+      a.remove();
+      URL.revokeObjectURL(url);
+    }, 800);
+  }
+
+  function init() {
+    const root = document.getElementById("coach-root");
+    if (!root) return;
+
+    const styleEl = document.createElement("style");
+    styleEl.textContent = CSS;
+    document.head.appendChild(styleEl);
+
+    let state = loadState();
+    let view = state.decks.length ? "decks" : "builder"; // "builder" | "review_plan" | "decks" | "study" | "quiz"
+    let activeDeckId = state.decks[0]?.id || "";
+    let studyFilter = "due"; // "due" | "all"
+    let showList = false;
+    let showManualForm = false;
+
+    // Builder draft state
+    let draftTopic = "";
+    let draftGoal = "foundation";
+    let draftDays = 7;
+    let draftMins = 10;
+    let pendingPlan = null;
+    let busyMsg = "";
+    let statusBanner = { type: "", text: "" };
+
+    // Card player ephemeral state
+    let currentCardIdx = 0;
+    let cardRevealed = false;
+    let selectedMcqIdx = -1;
+
+    // Mastery quiz state
+    let quizCards = [];
+    let quizIdx = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+    let quizDone = false;
+
+    let cloudSyncNote = "";
+    let cloudSyncTimer = null;
+
+    async function pullCloudSync() {
+      if (!isVip()) return;
+      try {
+        const r = await fetch(API_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "study_sync_get",
+            pro_key: getProKey(),
+            device_id: getDeviceId(),
+          }),
+        });
+        const d = await r.json().catch(() => ({}));
+        if (r.ok && d && d.ok && d.state && Array.isArray(d.state.decks)) {
+          if ((Number(d.state.updatedAt) || 0) > (Number(state.updatedAt) || 0) || state.decks.length === 0) {
+            state = {
+              decks: d.state.decks,
+              streak: d.state.streak || state.streak,
+              reminder: d.state.reminder || state.reminder,
+              updatedAt: Number(d.state.updatedAt) || Date.now(),
+            };
+            saveStateLocal(state);
+            if (!activeDeckId && state.decks.length) activeDeckId = state.decks[0].id;
+            cloudSyncNote = I18N[getLang()].cloudSynced;
+            render();
+          }
+        }
+      } catch (_) {}
+    }
+
+    function scheduleCloudSave() {
+      saveStateLocal(state);
+      if (!isVip()) return;
+      if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
+      cloudSyncTimer = setTimeout(async () => {
+        try {
+          const r = await fetch(API_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "study_sync_save",
+              pro_key: getProKey(),
+              device_id: getDeviceId(),
+              state,
+            }),
+          });
+          const d = await r.json().catch(() => ({}));
+          if (r.ok && d && d.ok) {
+            cloudSyncNote = I18N[getLang()].cloudSynced;
+            const badge = root.querySelector("#sc-cloud-badge");
+            if (badge) badge.textContent = cloudSyncNote;
+          }
+        } catch (_) {}
+      }, 900);
+    }
+
+    function getActiveDeck() {
+      return state.decks.find((d) => d.id === activeDeckId) || state.decks[0] || null;
+    }
+
+    function getStudyQueue(deck) {
+      if (!deck) return [];
+      const now = Date.now();
+      const cards = deck.cards || [];
+      if (studyFilter === "all") return cards;
+      return cards.filter((c) => !c.dueAt || c.dueAt <= now);
+    }
+
+    function openDeckForStudy(deckId, filterMode) {
+      activeDeckId = deckId;
+      studyFilter = filterMode || "due";
+      currentCardIdx = 0;
+      cardRevealed = false;
+      selectedMcqIdx = -1;
+      showList = false;
+      showManualForm = false;
+      view = "study";
+      render();
+    }
+
+    function startMasteryQuiz(deck) {
+      if (!deck || !deck.cards || !deck.cards.length) return;
+      const shuffled = deck.cards.slice().sort(() => Math.random() - 0.5).slice(0, 10);
+      quizCards = shuffled;
+      quizIdx = 0;
+      quizScore = 0;
+      quizAnswered = false;
+      quizDone = false;
+      view = "quiz";
+      render();
+    }
+
+    async function handleGeneratePlan() {
+      const lang = getLang();
+      const s = I18N[lang];
+      const topic = draftTopic.trim();
+      if (!topic || topic.length < 3) {
+        statusBanner = { type: "err", text: lang === "vi" ? "Vui lòng nhập chủ đề bạn muốn tự học trước." : "Please enter a study topic first." };
+        render();
+        return;
+      }
+      busyMsg = s.genPlanBusy;
+      statusBanner = { type: "", text: "" };
+      render();
+
+      try {
+        const r = await fetch(API_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "study_plan",
+            topic,
+            goal: draftGoal,
+            days: draftDays,
+            mins_per_day: draftMins,
+            lang,
+            pro_key: isVip() ? getProKey() : "",
+            device_id: getDeviceId(),
+          }),
+        });
+        const d = await r.json().catch(() => ({}));
+        if (r.ok && d && d.ok && d.plan && Array.isArray(d.plan.modules)) {
+          pendingPlan = {
+            ...d.plan,
+            topic,
+            modules: d.plan.modules.map((m) => ({ ...m, skipped: false })),
+          };
+          view = "review_plan";
+        } else if (d && d.guard_blocked) {
+          statusBanner = { type: "err", text: d.error || "Off-topic request." };
+        } else if (r.status === 429) {
+          statusBanner = { type: "err", text: d.error || "Rate limit reached." };
+        } else {
+          // Graceful offline/pre-deploy fallback
+          pendingPlan = buildLocalFallbackPlan(topic, draftGoal, draftDays, draftMins, lang);
+          pendingPlan.topic = topic;
+          view = "review_plan";
+        }
+      } catch (_) {
+        pendingPlan = buildLocalFallbackPlan(topic, draftGoal, draftDays, draftMins, lang);
+        pendingPlan.topic = topic;
+        view = "review_plan";
+      }
+
+      busyMsg = "";
+      render();
+    }
+
+    async function handleApprovePlanAndBuildDeck() {
+      const lang = getLang();
+      const s = I18N[lang];
+      if (!pendingPlan) return;
+      if (!isVip() && state.decks.length >= 1) {
+        statusBanner = { type: "err", text: s.freeDeckLimitErr };
+        render();
+        return;
+      }
+      const activeMods = (pendingPlan.modules || []).filter((m) => !m.skipped);
+      if (!activeMods.length) {
+        statusBanner = { type: "err", text: lang === "vi" ? "Cần giữ lại ít nhất 1 chặng để tạo bộ Card." : "Keep at least 1 day to build a card deck." };
+        render();
+        return;
+      }
+
+      busyMsg = s.approveBusy;
+      statusBanner = { type: "", text: "" };
+      render();
+
+      const approvedPlan = { ...pendingPlan, modules: activeMods.map((m, idx) => ({ ...m, day: idx + 1 })) };
+      let cards = [];
+      try {
+        const r = await fetch(API_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "study_deck",
+            topic: pendingPlan.topic || pendingPlan.title,
+            goal: pendingPlan.goal || draftGoal,
+            plan: approvedPlan,
+            lang,
+            pro_key: isVip() ? getProKey() : "",
+            device_id: getDeviceId(),
+          }),
+        });
+        const d = await r.json().catch(() => ({}));
+        if (r.ok && d && d.ok && Array.isArray(d.cards) && d.cards.length) {
+          cards = d.cards.map((c) => ({
+            ...c,
+            note: "",
+            dueAt: 0,
+            intervalDays: 0,
+            ease: 2.5,
+            reps: 0,
+            lapses: 0,
+          }));
+        } else if (r.status === 429) {
+          busyMsg = "";
+          statusBanner = { type: "err", text: d.error || "Rate limit reached." };
+          render();
+          return;
+        } else {
+          cards = buildLocalFallbackCards(approvedPlan, lang, isVip() ? 12 : 6);
+        }
+      } catch (_) {
+        cards = buildLocalFallbackCards(approvedPlan, lang, isVip() ? 12 : 6);
+      }
+
+      const newDeck = {
+        id: `deck_${Date.now().toString(36)}`,
+        title: approvedPlan.title,
+        topic: pendingPlan.topic || approvedPlan.title,
+        goal: approvedPlan.goal || draftGoal,
+        lang,
+        days: approvedPlan.modules.length,
+        mins_per_day: approvedPlan.mins_per_day || draftMins,
+        modules: approvedPlan.modules,
+        cards,
+        masteryBest: 0,
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
+      };
+      state.decks.unshift(newDeck);
+      scheduleCloudSave();
+      pendingPlan = null;
+      busyMsg = "";
+      openDeckForStudy(newDeck.id, "due");
+    }
+
+    function render() {
+      const lang = getLang();
+      const s = I18N[lang];
+      const vip = isVip();
+      const dueTotal = countDueCards(state.decks);
+      const activeDeck = getActiveDeck();
+
+      const dueBannerHtml =
+        dueTotal > 0 && view !== "study" && view !== "quiz"
+          ? `<div class="sc-due-banner">
+              <span>${esc(s.dueBanner(dueTotal))}</span>
+              <button type="button" class="btn btn-gold" id="sc-review-due-now">${esc(s.reviewNowBtn(dueTotal))}</button>
+            </div>`
+          : "";
+
+      let mainHtml = "";
+
+      if (view === "builder") {
+        const presets = PRESETS[lang] || PRESETS.vi;
+        mainHtml = `
+          <div class="sc-card mod-card">
+            <h2 class="mod-title" style="margin-bottom:6px;">${esc(s.builderTitle)}</h2>
+            <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">${esc(s.builderSub)}</p>
+            <div class="sc-presets">
+              ${presets.map((p, i) => `<button type="button" class="sc-preset" data-preset="${i}">${esc(p.label)}</button>`).join("")}
+            </div>
+            <div class="sc-field">
+              <label for="sc-topic-input">${esc(s.topicLabel)}</label>
+              <textarea id="sc-topic-input" class="sc-textarea" placeholder="${esc(s.topicPlaceholder)}">${esc(draftTopic)}</textarea>
+            </div>
+            <div class="sc-form-grid">
+              <div class="sc-field">
+                <label>${esc(s.goalLabel)}</label>
+                <div class="sc-goal-pills">
+                  ${Object.keys(s.goals).map((gk) => `<button type="button" class="sc-goal-pill ${draftGoal === gk ? "active" : ""}" data-goal="${gk}">${esc(s.goals[gk])}</button>`).join("")}
+                </div>
+              </div>
+              <div class="sc-field">
+                <label for="sc-days-sel">${esc(s.daysLabel)}</label>
+                <select id="sc-days-sel" class="sc-select">
+                  ${[5, 7, 10, 14].map((n) => `<option value="${n}" ${draftDays === n ? "selected" : ""}>${n} ${s.daysUnit}</option>`).join("")}
+                </select>
+              </div>
+              <div class="sc-field">
+                <label for="sc-mins-sel">${esc(s.paceLabel)}</label>
+                <select id="sc-mins-sel" class="sc-select">
+                  ${[5, 10, 15, 20].map((n) => `<option value="${n}" ${draftMins === n ? "selected" : ""}>${n} ${lang === "vi" ? "phút/ngày" : "min/day"}</option>`).join("")}
+                </select>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;">
+              <button type="button" class="btn btn-gold" id="sc-gen-plan-btn" ${busyMsg ? "disabled" : ""}>${esc(busyMsg || s.genPlanBtn)}</button>
+              ${!vip ? `<span style="font-size:12px;color:var(--muted);">${esc(s.freeCapNote)}</span>` : ""}
+            </div>
+            ${statusBanner.text ? `<div class="sc-msg ${statusBanner.type}">${esc(statusBanner.text)}</div>` : ""}
+          </div>
+        `;
+      } else if (view === "review_plan" && pendingPlan) {
+        mainHtml = `
+          <div class="sc-card mod-card">
+            <h2 class="mod-title" style="margin-bottom:4px;">${esc(s.planHeader)}</h2>
+            <p style="font-size:13px;color:var(--muted);margin-bottom:8px;">${esc(pendingPlan.summary || s.planHint)}</p>
+            <div class="sc-plan-list">
+              ${(pendingPlan.modules || []).map((m, idx) => `
+                <div class="sc-plan-day ${m.skipped ? "skipped" : ""}">
+                  <div class="sc-plan-day-head">
+                    <span class="sc-day-badge">${lang === "vi" ? `Chặng ${idx + 1}` : `Day ${idx + 1}`}</span>
+                    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                      ${m.lab_file ? `<a class="sc-lab-pill" href="simulations/${esc(m.lab_file)}?lang=${lang}" target="_blank" rel="noopener">${esc(s.labTag)} ${esc(m.lab_title || m.lab_file)}</a>` : ""}
+                      <button type="button" class="btn" data-toggle-day="${idx}" style="padding:4px 9px;font-size:11.5px;">${esc(m.skipped ? s.keepDay : s.skipDay)}</button>
+                    </div>
+                  </div>
+                  <input type="text" class="sc-input" data-edit-title="${idx}" value="${esc(m.title)}" />
+                  <input type="text" class="sc-input" data-edit-focus="${idx}" value="${esc(m.focus)}" style="font-size:12.5px;color:var(--muted);" />
+                </div>
+              `).join("")}
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <button type="button" class="btn btn-gold" id="sc-approve-plan-btn" ${busyMsg ? "disabled" : ""}>${esc(busyMsg || s.approvePlanBtn)}</button>
+              <button type="button" class="btn" id="sc-add-day-btn">${esc(s.addDayBtn)}</button>
+              <button type="button" class="btn" id="sc-back-builder-btn">${esc(s.backEditBtn)}</button>
+            </div>
+            ${statusBanner.text ? `<div class="sc-msg ${statusBanner.type}">${esc(statusBanner.text)}</div>` : ""}
+          </div>
+        `;
+      } else if (view === "decks") {
+        if (!state.decks.length) {
+          mainHtml = `
+            <div class="sc-card mod-card" style="text-align:center;padding:28px;">
+              <p style="color:var(--muted);margin-bottom:12px;">${esc(s.emptyDecks)}</p>
+              <button type="button" class="btn btn-gold" id="sc-goto-builder">${esc(s.newPlanTab)}</button>
+            </div>
+          `;
+        } else {
+          const now = Date.now();
+          mainHtml = `
+            <div class="sc-deck-grid">
+              ${state.decks.map((d) => {
+                const total = (d.cards || []).length;
+                const due = (d.cards || []).filter((c) => !c.dueAt || c.dueAt <= now).length;
+                const mastered = (d.cards || []).filter((c) => (Number(c.reps) || 0) >= 2).length;
+                const pct = total ? Math.round((mastered / total) * 100) : 0;
+                return `
+                  <div class="sc-deck-item mod-card ${d.id === activeDeckId ? "active" : ""}" data-open-deck="${esc(d.id)}">
+                    <div style="display:flex;justify-content:space-between;gap:6px;align-items:flex-start;">
+                      <h3 class="mod-title" style="font-size:14.5px;margin:0;">${esc(d.title)}</h3>
+                      ${due > 0 ? `<span class="sc-day-badge" style="background:rgba(245,158,11,0.16);color:var(--gold);border-color:rgba(245,158,11,0.45);">${due} ${s.cardsUnit}</span>` : `<span class="sc-lab-pill">✓ OK</span>`}
+                    </div>
+                    <div style="font-size:12px;color:var(--muted);">${total} ${s.cardsUnit} · ${d.days || 7} ${s.daysUnit} · ${d.masteryBest ? esc(s.bestScore(d.masteryBest)) : `${pct}% SRS`}</div>
+                    <div class="sc-prog-bar"><div class="sc-prog-fill" style="width:${Math.max(6, pct)}%;"></div></div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;">
+                      <button type="button" class="btn btn-gold" data-study-deck="${esc(d.id)}" style="flex:1;justify-content:center;padding:6px 10px;font-size:12px;">${due > 0 ? esc(s.reviewNowBtn(due)) : esc(s.reviewAllBtn)}</button>
+                      <button type="button" class="btn" data-quiz-deck="${esc(d.id)}" style="padding:6px 10px;font-size:12px;">🎯 Quiz</button>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          `;
+        }
+      } else if (view === "study" && activeDeck) {
+        const now = Date.now();
+        const dueCount = (activeDeck.cards || []).filter((c) => !c.dueAt || c.dueAt <= now).length;
+        const queue = getStudyQueue(activeDeck);
+        if (currentCardIdx >= queue.length) currentCardIdx = 0;
+        const card = queue[currentCardIdx] || null;
+
+        const manualBox = showManualForm
+          ? `<div class="sc-card" style="border-color:var(--accent);">
+              <h3 style="margin:0 0 10px;font-size:14.5px;color:var(--fg);">${esc(s.manualTitle)}</h3>
+              <div class="sc-field" style="margin-bottom:8px;">
+                <label>${esc(s.manualFront)}</label>
+                <textarea id="sc-man-front" class="sc-textarea"></textarea>
+              </div>
+              <div class="sc-field" style="margin-bottom:8px;">
+                <label>${esc(s.manualBack)}</label>
+                <textarea id="sc-man-back" class="sc-textarea"></textarea>
+              </div>
+              <div class="sc-field" style="margin-bottom:10px;">
+                <label>${esc(s.manualFormula)}</label>
+                <input id="sc-man-formula" type="text" class="sc-input" />
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-gold" id="sc-man-save">${esc(s.manualSave)}</button>
+                <button type="button" class="btn" id="sc-man-cancel">${esc(s.manualCancel)}</button>
+              </div>
+            </div>`
+          : "";
+
+        let playerHtml = "";
+        if (showList) {
+          playerHtml = `
+            <div class="sc-card">
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                ${(activeDeck.cards || []).map((c, idx) => `
+                  <div class="sc-plan-day" style="cursor:pointer;" data-jump-card="${idx}">
+                    <div class="sc-plan-day-head">
+                      <span class="sc-fc-type ${c.type}">${esc(s.typeLabels[c.type] || s.typeLabels.concept)}</span>
+                      <span style="font-size:11.5px;color:var(--muted);">Day ${c.day || 1} · Reps: ${c.reps || 0}</span>
+                    </div>
+                    <div style="font-size:13.5px;font-weight:700;color:var(--fg);">${esc(c.front)}</div>
+                    ${c.note ? `<div style="font-size:12px;color:var(--gold);">✏️ ${esc(c.note)}</div>` : ""}
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          `;
+        } else if (!card) {
+          playerHtml = `
+            <div class="sc-card" style="text-align:center;padding:28px;">
+              <h3 style="margin:0 0 8px;color:var(--ok);">${esc(s.allDoneTitle)}</h3>
+              <p style="font-size:13.5px;color:var(--muted);max-width:560px;margin:0 auto 14px;">${esc(s.allDoneSub)}</p>
+              <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+                <button type="button" class="btn btn-gold" id="sc-start-quiz-btn">${esc(s.masteryQuizBtn)}</button>
+                <button type="button" class="btn" id="sc-switch-all-btn">${esc(s.reviewAllBtn)}</button>
+              </div>
+            </div>
+          `;
+        } else {
+          const isMcq = card.type !== "concept" && Array.isArray(card.options) && card.options.length >= 2;
+          const nextGoodDays = computeNextGoodDays(card);
+          playerHtml = `
+            <div class="sc-flashcard">
+              <div class="sc-fc-meta">
+                <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                  <span class="sc-fc-type ${card.type}">${esc(s.typeLabels[card.type] || s.typeLabels.concept)}</span>
+                  <span class="sc-day-badge">${lang === "vi" ? `Chặng ${card.day || 1}` : `Day ${card.day || 1}`}</span>
+                  ${card.domain ? `<span style="font-size:11.5px;color:var(--muted);font-weight:600;">${esc(card.domain)}</span>` : ""}
+                </div>
+                <span style="font-size:12px;font-weight:700;color:var(--muted);">${currentCardIdx + 1} / ${queue.length}</span>
+              </div>
+              <div class="sc-fc-front">${esc(card.front)}</div>
+              ${
+                isMcq
+                  ? `<div class="sc-mcq-list">
+                      ${card.options.map((opt, oi) => {
+                        let cls = "sc-mcq-opt";
+                        if (cardRevealed) {
+                          if (oi === card.correct_idx) cls += " correct";
+                          else if (oi === selectedMcqIdx) cls += " wrong";
+                        }
+                        return `<button type="button" class="${cls}" data-mcq-opt="${oi}" ${cardRevealed ? "disabled" : ""}>${String.fromCharCode(65 + oi)}. ${esc(opt)}</button>`;
+                      }).join("")}
+                    </div>`
+                  : (!cardRevealed ? `<button type="button" class="btn btn-gold" id="sc-reveal-btn" style="align-self:flex-start;">${esc(s.revealBtn)}</button>` : "")
+              }
+              ${
+                cardRevealed
+                  ? `<div class="sc-fc-back">
+                      ${
+                        isMcq && selectedMcqIdx !== -1
+                          ? `<div class="sc-msg ${selectedMcqIdx === card.correct_idx ? "ok" : "err"}" style="margin-top:0;">${esc(selectedMcqIdx === card.correct_idx ? s.correctMsg : s.wrongMsg)}</div>`
+                          : ""
+                      }
+                      <div class="sc-fc-ans">${esc(card.back)}</div>
+                      ${card.formula ? `<div class="sc-fc-formula">${esc(s.formulaLbl)}: ${esc(card.formula)}</div>` : ""}
+                      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                        <span style="font-size:11.5px;color:var(--muted);">📚 ${esc(s.sourceLbl)} ${esc(card.source || "WaterTech Deep RAG")}</span>
+                        ${card.lab_file ? `<a class="sc-lab-pill" href="simulations/${esc(card.lab_file)}?lang=${lang}" target="_blank" rel="noopener">${esc(s.openLab)} (${esc(card.lab_title || card.lab_file)})</a>` : ""}
+                      </div>
+                      <div class="sc-note-box">
+                        <label style="font-size:11.5px;font-weight:700;color:var(--muted);">${esc(s.noteLbl)}</label>
+                        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                          <input type="text" id="sc-note-inp" class="sc-input" style="flex:1;min-width:180px;padding:7px 10px;font-size:12.5px;" value="${esc(card.note || "")}" placeholder="${esc(s.notePlaceholder)}" />
+                          <button type="button" class="btn" id="sc-note-save" style="padding:6px 11px;font-size:12px;">${esc(s.saveNoteBtn)}</button>
+                        </div>
+                      </div>
+                      <div style="font-size:12px;font-weight:700;color:var(--muted);">${esc(s.ratePrompt)}</div>
+                      <div class="sc-rate-row">
+                        <button type="button" class="sc-rate-btn again" data-rate="again">${esc(s.rateAgain)}</button>
+                        <button type="button" class="sc-rate-btn hard" data-rate="hard">${esc(s.rateHard)}</button>
+                        <button type="button" class="sc-rate-btn good" data-rate="good">${esc(s.rateGood(nextGoodDays))}</button>
+                      </div>
+                    </div>`
+                  : ""
+              }
+            </div>
+          `;
+        }
+
+        mainHtml = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div>
+              <h2 class="mod-title" style="margin:0;font-size:1.05rem;">${esc(activeDeck.title)}</h2>
+              <span style="font-size:12px;color:var(--muted);">${activeDeck.masteryBest ? esc(s.bestScore(activeDeck.masteryBest)) : `${activeDeck.cards.length} ${s.cardsUnit}`}</span>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="sc-subbtn ${studyFilter === "due" && !showList ? "active" : ""}" id="sc-filt-due">${esc(s.filterDue(dueCount))}</button>
+              <button type="button" class="sc-subbtn ${studyFilter === "all" && !showList ? "active" : ""}" id="sc-filt-all">${esc(s.filterAll(activeDeck.cards.length))}</button>
+              <button type="button" class="btn" id="sc-toggle-list" style="padding:6px 10px;font-size:12px;">${esc(s.listToggleBtn)}</button>
+              <button type="button" class="btn" id="sc-open-manual" style="padding:6px 10px;font-size:12px;">${esc(s.addCardBtn)}</button>
+              <button type="button" class="btn btn-gold" id="sc-run-quiz" style="padding:6px 10px;font-size:12px;">${esc(s.masteryQuizBtn)}</button>
+              <button type="button" class="btn" id="sc-del-deck" style="padding:6px 10px;font-size:12px;color:var(--err);">${esc(s.deleteDeckBtn)}</button>
+            </div>
+          </div>
+          ${manualBox}
+          ${playerHtml}
+        `;
+      } else if (view === "quiz" && activeDeck) {
+        if (quizDone) {
+          const pct = quizCards.length ? Math.round((quizScore / quizCards.length) * 100) : 0;
+          mainHtml = `
+            <div class="sc-card" style="text-align:center;padding:24px;">
+              <h2 style="margin:0 0 8px;color:${pct >= 80 ? "var(--ok)" : "var(--gold)"};">${esc(pct >= 80 ? s.quizPass(pct) : s.quizRetry(pct))}</h2>
+              <p style="color:var(--muted);font-size:13.5px;margin-bottom:14px;">${quizScore} / ${quizCards.length}</p>
+              <button type="button" class="btn btn-gold" id="sc-quiz-back">${esc(s.quizBack)}</button>
+            </div>
+          `;
+        } else {
+          const qc = quizCards[quizIdx];
+          const isMcq = qc && qc.type !== "concept" && Array.isArray(qc.options) && qc.options.length >= 2;
+          mainHtml = `
+            <div class="sc-flashcard">
+              <div class="sc-fc-meta">
+                <span class="sc-fc-type">${esc(s.quizTitle)}</span>
+                <span style="font-size:12.5px;font-weight:800;color:var(--accent);">${quizIdx + 1} / ${quizCards.length} · ${quizScore} ✓</span>
+              </div>
+              <div class="sc-fc-front">${esc(qc.front)}</div>
+              ${
+                isMcq
+                  ? `<div class="sc-mcq-list">
+                      ${qc.options.map((opt, oi) => {
+                        let cls = "sc-mcq-opt";
+                        if (quizAnswered) {
+                          if (oi === qc.correct_idx) cls += " correct";
+                          else if (oi === selectedMcqIdx) cls += " wrong";
+                        }
+                        return `<button type="button" class="${cls}" data-q-opt="${oi}" ${quizAnswered ? "disabled" : ""}>${String.fromCharCode(65 + oi)}. ${esc(opt)}</button>`;
+                      }).join("")}
+                    </div>`
+                  : (!quizAnswered ? `<button type="button" class="btn btn-gold" id="sc-q-reveal" style="align-self:flex-start;">${esc(s.revealBtn)}</button>` : "")
+              }
+              ${
+                quizAnswered
+                  ? `<div class="sc-fc-back">
+                      <div class="sc-fc-ans">${esc(qc.back)}</div>
+                      ${qc.formula ? `<div class="sc-fc-formula">${esc(qc.formula)}</div>` : ""}
+                      ${
+                        !isMcq
+                          ? `<div style="display:flex;gap:8px;flex-wrap:wrap;">
+                              <button type="button" class="btn btn-ok" id="sc-q-self-ok">${esc(s.quizSelfOk)}</button>
+                              <button type="button" class="btn" id="sc-q-self-no" style="color:var(--err);">${esc(s.quizSelfNo)}</button>
+                            </div>`
+                          : `<button type="button" class="btn btn-gold" id="sc-q-next" style="align-self:flex-start;">${lang === "vi" ? "Câu tiếp theo →" : "Next →"}</button>`
+                      }
+                    </div>`
+                  : ""
+              }
+            </div>
+          `;
+        }
+      }
+
+      root.innerHTML = `
+        <div class="sc-shell">
+          <div class="sc-topbar">
+            <div class="sc-stat">
+              <span class="sc-stat-val gold">🔥 ${state.streak.count || 0} ${s.daysUnit}</span>
+              <span class="sc-stat-lbl">${esc(s.streakLbl)}</span>
+            </div>
+            <div class="sc-stat">
+              <span class="sc-stat-val ${dueTotal === 0 ? "ok" : ""}">📬 ${dueTotal} ${s.cardsUnit}</span>
+              <span class="sc-stat-lbl">${esc(s.dueLbl)}</span>
+            </div>
+            <div class="sc-stat">
+              <span class="sc-stat-val">📚 ${state.decks.length}</span>
+              <span class="sc-stat-lbl">${esc(s.decksLbl)}</span>
+            </div>
+            <div class="sc-stat">
+              <span class="sc-stat-val" id="sc-cloud-badge" style="font-size:13px;line-height:1.45;">${esc(cloudSyncNote || (vip ? s.cloudReady : s.cloudFree))}</span>
+              <span class="sc-stat-lbl">${vip ? "KV Sync" : `<a href="#" id="sc-vip-link" style="color:var(--gold);font-weight:700;">${esc(s.unlockVipBtn)}</a>`}</span>
+            </div>
+          </div>
+
+          <div class="sc-remind-row">
+            <span>🔔 <b>${esc(s.remindLbl)}:</b></span>
+            <div class="sc-remind-controls">
+              <input type="time" id="sc-remind-time" class="sc-time-inp" value="${esc(state.reminder.time || "20:30")}" />
+              <button type="button" class="btn" id="sc-ics-btn" style="padding:5px 10px;font-size:12px;">${esc(s.icsBtn)}</button>
+            </div>
+          </div>
+
+          ${dueBannerHtml}
+
+          <div class="sc-subnav">
+            <button type="button" class="sc-subbtn ${view === "builder" || view === "review_plan" ? "active" : ""}" id="sc-nav-builder">${esc(s.newPlanTab)}</button>
+            <button type="button" class="sc-subbtn ${view === "decks" || view === "study" || view === "quiz" ? "active" : ""}" id="sc-nav-decks">${esc(s.myDecksTab(state.decks.length))}</button>
+          </div>
+
+          ${mainHtml}
+        </div>
+      `;
+
+      bindEvents();
+    }
+
+    function bindEvents() {
+      const lang = getLang();
+      const s = I18N[lang];
+      const activeDeck = getActiveDeck();
+
+      const vipLink = root.querySelector("#sc-vip-link");
+      if (vipLink) vipLink.addEventListener("click", (e) => { e.preventDefault(); openVip("vip"); });
+
+      const remTime = root.querySelector("#sc-remind-time");
+      if (remTime) {
+        remTime.addEventListener("change", () => {
+          state.reminder = { time: remTime.value || "20:30", enabled: true };
+          scheduleCloudSave();
+        });
+      }
+      const icsBtn = root.querySelector("#sc-ics-btn");
+      if (icsBtn) {
+        icsBtn.addEventListener("click", () => {
+          downloadIcsReminder(state.reminder.time || "20:30", activeDeck ? activeDeck.topic : "", lang);
+          statusBanner = { type: "ok", text: s.icsDownloaded };
+          const row = root.querySelector(".sc-remind-row");
+          if (row && !row.querySelector(".sc-ics-toast")) {
+            const sp = document.createElement("span");
+            sp.className = "sc-ics-toast";
+            sp.style.color = "var(--ok)";
+            sp.style.fontWeight = "700";
+            sp.textContent = s.icsDownloaded;
+            row.appendChild(sp);
+          }
+        });
+      }
+
+      const revDueBtn = root.querySelector("#sc-review-due-now");
+      if (revDueBtn) {
+        revDueBtn.addEventListener("click", () => {
+          const now = Date.now();
+          const deckWithDue = state.decks.find((d) => (d.cards || []).some((c) => !c.dueAt || c.dueAt <= now)) || state.decks[0];
+          if (deckWithDue) openDeckForStudy(deckWithDue.id, "due");
+        });
+      }
+
+      const navBuilder = root.querySelector("#sc-nav-builder");
+      if (navBuilder) navBuilder.addEventListener("click", () => { view = pendingPlan ? "review_plan" : "builder"; statusBanner = { type: "", text: "" }; render(); });
+      const navDecks = root.querySelector("#sc-nav-decks");
+      if (navDecks) navDecks.addEventListener("click", () => { view = "decks"; statusBanner = { type: "", text: "" }; render(); });
+      const gotoBuilder = root.querySelector("#sc-goto-builder");
+      if (gotoBuilder) gotoBuilder.addEventListener("click", () => { view = "builder"; render(); });
+
+      // Builder events
+      const topicEl = root.querySelector("#sc-topic-input");
+      if (topicEl) topicEl.addEventListener("input", () => { draftTopic = topicEl.value; });
+      root.querySelectorAll("[data-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const p = (PRESETS[lang] || PRESETS.vi)[Number(btn.dataset.preset)];
+          if (!p) return;
+          draftTopic = p.topic;
+          draftGoal = p.goal;
+          draftDays = p.days;
+          render();
+        });
+      });
+      root.querySelectorAll("[data-goal]").forEach((btn) => {
+        btn.addEventListener("click", () => { draftGoal = btn.dataset.goal; render(); });
+      });
+      const daysSel = root.querySelector("#sc-days-sel");
+      if (daysSel) daysSel.addEventListener("change", () => { draftDays = Number(daysSel.value) || 7; });
+      const minsSel = root.querySelector("#sc-mins-sel");
+      if (minsSel) minsSel.addEventListener("change", () => { draftMins = Number(minsSel.value) || 10; });
+      const genBtn = root.querySelector("#sc-gen-plan-btn");
+      if (genBtn) genBtn.addEventListener("click", handleGeneratePlan);
+
+      // Review plan events
+      root.querySelectorAll("[data-toggle-day]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.toggleDay);
+          if (pendingPlan && pendingPlan.modules[idx]) {
+            pendingPlan.modules[idx].skipped = !pendingPlan.modules[idx].skipped;
+            render();
+          }
+        });
+      });
+      root.querySelectorAll("[data-edit-title]").forEach((inp) => {
+        inp.addEventListener("input", () => {
+          const idx = Number(inp.dataset.editTitle);
+          if (pendingPlan && pendingPlan.modules[idx]) pendingPlan.modules[idx].title = inp.value;
+        });
+      });
+      root.querySelectorAll("[data-edit-focus]").forEach((inp) => {
+        inp.addEventListener("input", () => {
+          const idx = Number(inp.dataset.editFocus);
+          if (pendingPlan && pendingPlan.modules[idx]) pendingPlan.modules[idx].focus = inp.value;
+        });
+      });
+      const addDayBtn = root.querySelector("#sc-add-day-btn");
+      if (addDayBtn) {
+        addDayBtn.addEventListener("click", () => {
+          if (!pendingPlan) return;
+          pendingPlan.modules.push({
+            day: pendingPlan.modules.length + 1,
+            title: lang === "vi" ? "Chặng bổ sung theo nhu cầu thực tế" : "Custom Extra Focus Day",
+            focus: lang === "vi" ? "Tập trung giải quyết điểm yếu hoặc câu hỏi công trình của riêng bạn." : "Target your specific plant or exam weak spot.",
+            target_cards: 2,
+            lab_file: "custom_process_builder.html",
+            lab_title: lang === "vi" ? "Bộ dựng sơ đồ & 3D Studio" : "Process Builder & 3D Studio",
+            skipped: false,
+          });
+          render();
+        });
+      }
+      const approveBtn = root.querySelector("#sc-approve-plan-btn");
+      if (approveBtn) approveBtn.addEventListener("click", handleApprovePlanAndBuildDeck);
+      const backEdit = root.querySelector("#sc-back-builder-btn");
+      if (backEdit) backEdit.addEventListener("click", () => { view = "builder"; render(); });
+
+      // Decks list events
+      root.querySelectorAll("[data-study-deck]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const did = btn.dataset.studyDeck;
+          const dk = state.decks.find((x) => x.id === did);
+          const now = Date.now();
+          const hasDue = dk && (dk.cards || []).some((c) => !c.dueAt || c.dueAt <= now);
+          openDeckForStudy(did, hasDue ? "due" : "all");
+        });
+      });
+      root.querySelectorAll("[data-quiz-deck]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const dk = state.decks.find((x) => x.id === btn.dataset.quizDeck);
+          if (dk) { activeDeckId = dk.id; startMasteryQuiz(dk); }
+        });
+      });
+      root.querySelectorAll("[data-open-deck]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const did = el.dataset.openDeck;
+          const dk = state.decks.find((x) => x.id === did);
+          const now = Date.now();
+          const hasDue = dk && (dk.cards || []).some((c) => !c.dueAt || c.dueAt <= now);
+          openDeckForStudy(did, hasDue ? "due" : "all");
+        });
+      });
+
+      // Study player events
+      const filtDue = root.querySelector("#sc-filt-due");
+      if (filtDue) filtDue.addEventListener("click", () => { studyFilter = "due"; showList = false; currentCardIdx = 0; cardRevealed = false; selectedMcqIdx = -1; render(); });
+      const filtAll = root.querySelector("#sc-filt-all");
+      if (filtAll) filtAll.addEventListener("click", () => { studyFilter = "all"; showList = false; currentCardIdx = 0; cardRevealed = false; selectedMcqIdx = -1; render(); });
+      const swAll = root.querySelector("#sc-switch-all-btn");
+      if (swAll) swAll.addEventListener("click", () => { studyFilter = "all"; currentCardIdx = 0; cardRevealed = false; selectedMcqIdx = -1; render(); });
+      const togList = root.querySelector("#sc-toggle-list");
+      if (togList) togList.addEventListener("click", () => { showList = !showList; render(); });
+      const openMan = root.querySelector("#sc-open-manual");
+      if (openMan) openMan.addEventListener("click", () => { showManualForm = !showManualForm; render(); });
+      const manCancel = root.querySelector("#sc-man-cancel");
+      if (manCancel) manCancel.addEventListener("click", () => { showManualForm = false; render(); });
+      const manSave = root.querySelector("#sc-man-save");
+      if (manSave && activeDeck) {
+        manSave.addEventListener("click", () => {
+          const fr = (root.querySelector("#sc-man-front")?.value || "").trim();
+          const bk = (root.querySelector("#sc-man-back")?.value || "").trim();
+          const fm = (root.querySelector("#sc-man-formula")?.value || "").trim();
+          if (!fr || !bk) return;
+          activeDeck.cards.unshift({
+            id: `man_${Date.now().toString(36)}`,
+            day: 1,
+            type: "concept",
+            domain: lang === "vi" ? "Thẻ tự tạo" : "Custom Card",
+            front: fr.slice(0, 320),
+            back: bk.slice(0, 520),
+            formula: fm.slice(0, 160),
+            source: lang === "vi" ? "Kinh nghiệm cá nhân" : "Personal Field Note",
+            lab_file: "",
+            lab_title: "",
+            note: "",
+            dueAt: 0,
+            intervalDays: 0,
+            ease: 2.5,
+            reps: 0,
+            lapses: 0,
+          });
+          activeDeck.updatedAt = Date.now();
+          showManualForm = false;
+          currentCardIdx = 0;
+          cardRevealed = false;
+          scheduleCloudSave();
+          render();
+        });
+      }
+      const runQuiz = root.querySelector("#sc-run-quiz") || root.querySelector("#sc-start-quiz-btn");
+      if (runQuiz && activeDeck) runQuiz.addEventListener("click", () => startMasteryQuiz(activeDeck));
+      const delDeck = root.querySelector("#sc-del-deck");
+      if (delDeck && activeDeck) {
+        delDeck.addEventListener("click", () => {
+          if (!window.confirm(s.confirmDelDeck)) return;
+          state.decks = state.decks.filter((x) => x.id !== activeDeck.id);
+          activeDeckId = state.decks[0]?.id || "";
+          view = state.decks.length ? "decks" : "builder";
+          scheduleCloudSave();
+          render();
+        });
+      }
+      root.querySelectorAll("[data-jump-card]").forEach((el) => {
+        el.addEventListener("click", () => {
+          studyFilter = "all";
+          showList = false;
+          currentCardIdx = Number(el.dataset.jumpCard) || 0;
+          cardRevealed = false;
+          selectedMcqIdx = -1;
+          render();
+        });
+      });
+
+      const revealBtn = root.querySelector("#sc-reveal-btn");
+      if (revealBtn) revealBtn.addEventListener("click", () => { cardRevealed = true; render(); });
+      root.querySelectorAll("[data-mcq-opt]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedMcqIdx = Number(btn.dataset.mcqOpt);
+          cardRevealed = true;
+          render();
+        });
+      });
+      const noteSave = root.querySelector("#sc-note-save");
+      if (noteSave && activeDeck) {
+        noteSave.addEventListener("click", () => {
+          const queue = getStudyQueue(activeDeck);
+          const card = queue[currentCardIdx];
+          const val = (root.querySelector("#sc-note-inp")?.value || "").trim();
+          if (card) {
+            card.note = val.slice(0, 320);
+            activeDeck.updatedAt = Date.now();
+            scheduleCloudSave();
+            noteSave.textContent = s.noteSaved;
+            setTimeout(() => { noteSave.textContent = s.saveNoteBtn; }, 1400);
+          }
+        });
+      }
+      root.querySelectorAll("[data-rate]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (!activeDeck) return;
+          const queue = getStudyQueue(activeDeck);
+          const card = queue[currentCardIdx];
+          if (!card) return;
+          applySm2Rating(card, btn.dataset.rate);
+          bumpStreak(state);
+          activeDeck.updatedAt = Date.now();
+          scheduleCloudSave();
+          cardRevealed = false;
+          selectedMcqIdx = -1;
+          if (studyFilter === "all") {
+            currentCardIdx = (currentCardIdx + 1) % Math.max(1, queue.length);
+          } else {
+            currentCardIdx = 0;
+          }
+          render();
+        });
+      });
+
+      // Mastery quiz events
+      const qReveal = root.querySelector("#sc-q-reveal");
+      if (qReveal) qReveal.addEventListener("click", () => { quizAnswered = true; render(); });
+      root.querySelectorAll("[data-q-opt]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const oi = Number(btn.dataset.qOpt);
+          selectedMcqIdx = oi;
+          quizAnswered = true;
+          if (quizCards[quizIdx] && oi === quizCards[quizIdx].correct_idx) quizScore++;
+          render();
+        });
+      });
+      const advanceQuiz = (addPoint) => {
+        if (addPoint) quizScore++;
+        quizIdx++;
+        quizAnswered = false;
+        selectedMcqIdx = -1;
+        if (quizIdx >= quizCards.length) {
+          quizDone = true;
+          const pct = quizCards.length ? Math.round((quizScore / quizCards.length) * 100) : 0;
+          if (activeDeck && pct > (Number(activeDeck.masteryBest) || 0)) {
+            activeDeck.masteryBest = pct;
+            activeDeck.updatedAt = Date.now();
+            scheduleCloudSave();
+          }
+        }
+        render();
+      };
+      const qNext = root.querySelector("#sc-q-next");
+      if (qNext) qNext.addEventListener("click", () => advanceQuiz(false));
+      const qSelfOk = root.querySelector("#sc-q-self-ok");
+      if (qSelfOk) qSelfOk.addEventListener("click", () => advanceQuiz(true));
+      const qSelfNo = root.querySelector("#sc-q-self-no");
+      if (qSelfNo) qSelfNo.addEventListener("click", () => advanceQuiz(false));
+      const qBack = root.querySelector("#sc-quiz-back");
+      if (qBack) qBack.addEventListener("click", () => { view = "study"; render(); });
+    }
+
+    window.addEventListener("watertech:vipchange", () => {
+      if (isVip()) pullCloudSync();
+      render();
+    });
+    window.addEventListener("watertech:langchange", render);
+    const lVi = document.getElementById("lang-vi");
+    const lEn = document.getElementById("lang-en");
+    if (lVi) lVi.addEventListener("click", () => setTimeout(render, 20));
+    if (lEn) lEn.addEventListener("click", () => setTimeout(render, 20));
+
+    window.WaterTechStudyCoach = {
+      render,
+      getState: () => state,
+      pullCloudSync,
+    };
+
+    render();
+    if (isVip()) pullCloudSync();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
+  }
+})();

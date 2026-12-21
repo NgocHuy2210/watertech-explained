@@ -803,15 +803,23 @@
 
     <div class="tablist-wrap">
       <div role="tablist" aria-label="Study Pack sections" id="main-tablist">
-        <button type="button" role="tab" id="tab-handbook" aria-selected="true" tabindex="0">📘 Sổ tay 12 Chuyên đề</button>
+        <button type="button" role="tab" id="tab-coach" aria-selected="true" tabindex="0">🧭 Lộ trình &amp; Card tự học</button>
+        <button type="button" role="tab" id="tab-handbook" aria-selected="false" tabindex="-1">📘 Sổ tay 12 Chuyên đề</button>
         <button type="button" role="tab" id="tab-problems" aria-selected="false" tabindex="-1">🧠 25 Bài toán Bẫy thi</button>
         <button type="button" role="tab" id="tab-quiz" aria-selected="false" tabindex="-1">🎯 Thi thử chấm điểm</button>
         <button type="button" role="tab" id="tab-calc" aria-selected="false" tabindex="-1">🧮 6 Máy tính Offline</button>
       </div>
     </div>
 
+    <!-- TAB 0: ADAPTIVE SELF-STUDY COACH & SRS CARDS -->
+    <div role="tabpanel" id="panel-coach" aria-labelledby="tab-coach">
+      <div class="panel-inner">
+        <div id="coach-root"></div>
+      </div>
+    </div>
+
     <!-- TAB 1: HANDBOOK -->
-    <div role="tabpanel" id="panel-handbook" aria-labelledby="tab-handbook">
+    <div role="tabpanel" id="panel-handbook" aria-labelledby="tab-handbook" hidden="until-found">
       <div class="panel-inner">
         <div class="section-bar">
           <div class="filter-pills" id="mod-filters"></div>
@@ -862,7 +870,8 @@
   </main>
 
   <script src="assets/study_pack_data.js?v=3"></script>
-  <script src="assets/vip_hub.js?v=25" defer></script>
+  <script src="assets/vip_hub.js?v=26" defer></script>
+  <script src="assets/study_coach.js?v=1" defer></script>
   <script src="assets/watertech_chat.js?v=20" defer></script>
   <script>
     (function () {
@@ -890,7 +899,7 @@
           title: "Sổ Tay Công Thức, 25 Bẫy Thi & Phòng Thi Thử XLNT",
           sub: "Trọn bộ 12 chuyên đề công thức cốt lõi, 25 bài toán bẫy thi có lời giải từng bước, đề thi thử tương tác chấm điểm ngay và 6 máy tính kỹ thuật offline (hệ SI & QCVN 14/40:2025).",
           stMods: "Chuyên đề", stProbs: "Bài giải bẫy", stQuiz: "Câu thi thử", stCalcs: "Máy tính", stKb: "Thẻ Deep RAG",
-          tabs: ["📘 Sổ tay 12 Chuyên đề", "🧠 25 Bài toán Bẫy thi", "🎯 Thi thử chấm điểm", "🧮 6 Máy tính Offline"],
+          tabs: ["🧭 Lộ trình & Card tự học", "📘 Sổ tay 12 Chuyên đề", "🧠 25 Bài toán Bẫy thi", "🎯 Thi thử chấm điểm", "🧮 6 Máy tính Offline"],
           vipActive: "⭐ VIP Đã Mở Khóa Trọn Bộ",
           vipPreview: "🔒 Chế độ Xem thử · Mở khóa VIP",
           modFreeNote: "Bản xem thử mở sẵn 3/12 chuyên đề · Thành viên VIP mở khóa & in PDF toàn bộ 12 chuyên đề.",
@@ -941,7 +950,7 @@
           title: "Wastewater Math Visual Study Pack & Interactive Exam Simulator",
           sub: "Complete 12-module formula & design-trap handbook, 25 worked step-by-step operator/FE exam problems, interactive scored mock exams, and 6 offline pocket calculators (US Imperial & SI).",
           stMods: "Modules", stProbs: "Worked Traps", stQuiz: "Exam Questions", stCalcs: "Calculators",
-          tabs: ["📘 12-Module Handbook", "🧠 25 Worked Traps", "🎯 Scored Mock Exam", "🧮 6 Offline Calculators"],
+          tabs: ["🧭 AI Study Roadmap & Cards", "📘 12-Module Handbook", "🧠 25 Worked Traps", "🎯 Scored Mock Exam", "🧮 6 Offline Calculators"],
           vipActive: "⭐ VIP Full Pack Unlocked",
           vipPreview: "🔒 Free Preview · Unlock VIP",
           modFreeNote: "Free Preview includes 3/12 modules · VIP unlocks all 12 modules & clean multi-page PDF printing.",
