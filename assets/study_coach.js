@@ -612,6 +612,49 @@
     }, 800);
   }
 
+  function getNativeNotify() {
+    try {
+      if (window.WaterTechNotify && typeof window.WaterTechNotify.scheduleDaily === "function") {
+        return window.WaterTechNotify;
+      }
+      if (window.parent && window.parent !== window && window.parent.WaterTechNotify && typeof window.parent.WaterTechNotify.scheduleDaily === "function") {
+        return window.parent.WaterTechNotify;
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  function parseTimeHM(timeStr) {
+    const parts = String(timeStr || "20:30").split(":");
+    return {
+      hour: Math.max(0, Math.min(23, parseInt(parts[0], 10) || 20)),
+      minute: Math.max(0, Math.min(59, parseInt(parts[1], 10) || 30)),
+    };
+  }
+
+  function buildReminderCopy(st, lang) {
+    const streak = Number(st?.streak?.count) || 0;
+    const due = countDueCards(st?.decks || []);
+    const deckTitle = st?.decks?.[0]?.topic || st?.decks?.[0]?.title || "";
+    const shortTopic = deckTitle ? deckTitle.slice(0, 48) : (lang === "vi" ? "XLNT" : "Wastewater");
+    if (lang === "vi") {
+      const title = streak > 0
+        ? `🔥 Chuỗi ${streak} ngày — Đến giờ ôn Card WaterTech!`
+        : "🔔 WaterTech: Đến giờ tự học 5 phút hôm nay!";
+      const body = due > 0
+        ? `Còn ${due} thẻ "${shortTopic}" đang chờ bạn lật ôn (~3–5 phút). Bấm để ôn ngay!`
+        : `Giữ nhịp tự học "${shortTopic}" — mở app xem thẻ mới hoặc làm nhanh Quiz chốt chặng!`;
+      return { title, body };
+    }
+    const title = streak > 0
+      ? `🔥 ${streak}-day streak — WaterTech Study Time!`
+      : "🔔 WaterTech: Time for your 5-min card review!";
+    const body = due > 0
+      ? `${due} card(s) in "${shortTopic}" are due today (~3–5 min). Tap to review now!`
+      : `Keep momentum on "${shortTopic}" — open your deck or take a quick Mastery Quiz!`;
+    return { title, body };
+  }
+
   function init() {
     const root = document.getElementById("coach-root");
     if (!root) return;
@@ -650,6 +693,41 @@
 
     let cloudSyncNote = "";
     let cloudSyncTimer = null;
+    let notifyToast = "";
+
+    function hydrateNativeReminderStatus() {
+      const nn = getNativeNotify();
+      if (!nn || typeof nn.getStatus !== "function") return;
+      try {
+        const st = JSON.parse(nn.getStatus() || "{}");
+        if (st && typeof st.enabled === "boolean") {
+          const hh = String(st.hour ?? 20).padStart(2, "0");
+          const mm = String(st.minute ?? 30).padStart(2, "0");
+          state.reminder = { time: `${hh}:${mm}`, enabled: Boolean(st.enabled) };
+        }
+      } catch (_) {}
+    }
+
+    function syncNativeReminder(explicitAction) {
+      const nn = getNativeNotify();
+      if (!nn) return null;
+      const lang = getLang();
+      try {
+        if (!state.reminder || !state.reminder.enabled) {
+          if (explicitAction) {
+            return JSON.parse(nn.cancelDaily() || '{"ok":true}');
+          }
+          return null;
+        }
+        const hm = parseTimeHM(state.reminder.time);
+        const copy = buildReminderCopy(state, lang);
+        return JSON.parse(nn.scheduleDaily(hm.hour, hm.minute, copy.title, copy.body) || '{"ok":true}');
+      } catch (_) {
+        return null;
+      }
+    }
+
+    hydrateNativeReminderStatus();
 
     async function pullCloudSync() {
       if (!isVip()) return;
@@ -675,6 +753,7 @@
             saveStateLocal(state);
             if (!activeDeckId && state.decks.length) activeDeckId = state.decks[0].id;
             cloudSyncNote = I18N[getLang()].cloudSynced;
+            syncNativeReminder(false);
             render();
           }
         }
@@ -683,6 +762,10 @@
 
     function scheduleCloudSave() {
       saveStateLocal(state);
+      // Silently keep Android daily reminder copy synced with latest streak & due cards
+      if (state.reminder && state.reminder.enabled) {
+        syncNativeReminder(false);
+      }
       if (!isVip()) return;
       if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
       cloudSyncTimer = setTimeout(async () => {
@@ -1217,8 +1300,18 @@
             <span>🔔 <b>${esc(s.remindLbl)}:</b></span>
             <div class="sc-remind-controls">
               <input type="time" id="sc-remind-time" class="sc-time-inp" value="${esc(state.reminder.time || "20:30")}" />
-              <button type="button" class="btn" id="sc-ics-btn" style="padding:5px 10px;font-size:12px;">${esc(s.icsBtn)}</button>
+              ${
+                getNativeNotify()
+                  ? `<button type="button" class="btn ${state.reminder.enabled ? "btn-ok" : "btn-gold"}" id="sc-native-toggle" style="padding:5px 11px;font-size:12px;">${
+                      state.reminder.enabled
+                        ? (lang === "vi" ? `✅ Đang nhắc ${esc(state.reminder.time || "20:30")} (Tắt)` : `✅ On at ${esc(state.reminder.time || "20:30")} (Off)`)
+                        : (lang === "vi" ? "🔔 Bật nhắc trên máy" : "🔔 Enable App Reminder")
+                    }</button>
+                    <button type="button" class="btn" id="sc-native-test" style="padding:5px 10px;font-size:12px;">${lang === "vi" ? "⚡ Thử thông báo" : "⚡ Test Alert"}</button>`
+                  : `<button type="button" class="btn" id="sc-ics-btn" style="padding:5px 10px;font-size:12px;">${esc(s.icsBtn)}</button>`
+              }
             </div>
+            ${notifyToast ? `<div class="sc-ics-toast" style="flex:1 1 100%;color:var(--ok);font-weight:700;font-size:12px;">${esc(notifyToast)}</div>` : ""}
           </div>
 
           ${dueBannerHtml}
@@ -1246,24 +1339,61 @@
       const remTime = root.querySelector("#sc-remind-time");
       if (remTime) {
         remTime.addEventListener("change", () => {
-          state.reminder = { time: remTime.value || "20:30", enabled: true };
+          const val = remTime.value || "20:30";
+          const hadEnabled = Boolean(state.reminder && state.reminder.enabled);
+          state.reminder = { time: val, enabled: getNativeNotify() ? true : hadEnabled };
+          if (getNativeNotify()) {
+            const res = syncNativeReminder(true);
+            notifyToast = res && res.ok
+              ? (lang === "vi" ? `✅ Đã hẹn nhắc tự học lúc ${val} mỗi ngày (chạy offline 100%).` : `✅ Daily offline reminder scheduled for ${val}.`)
+              : "";
+          }
           scheduleCloudSave();
+          render();
         });
       }
+
+      const nativeToggle = root.querySelector("#sc-native-toggle");
+      if (nativeToggle) {
+        nativeToggle.addEventListener("click", () => {
+          const nextOn = !(state.reminder && state.reminder.enabled);
+          const curTime = (root.querySelector("#sc-remind-time")?.value || state.reminder?.time || "20:30");
+          state.reminder = { time: curTime, enabled: nextOn };
+          const res = syncNativeReminder(true);
+          if (nextOn) {
+            notifyToast = res && res.permissionGranted === false
+              ? (lang === "vi" ? `🔔 Hãy bấm "Cho phép thông báo" trên máy để nhận nhắc học lúc ${curTime} hàng ngày!` : `🔔 Allow notifications when prompted to receive daily ${curTime} alerts!`)
+              : (lang === "vi" ? `✅ Đã bật nhắc tự học mỗi ngày lúc ${curTime} (hoạt động cả khi offline & khởi động lại máy).` : `✅ Daily offline reminder enabled for ${curTime}.`);
+          } else {
+            notifyToast = lang === "vi" ? "🔕 Đã tắt thông báo nhắc học hàng ngày." : "🔕 Daily study reminders paused.";
+          }
+          scheduleCloudSave();
+          render();
+        });
+      }
+
+      const nativeTest = root.querySelector("#sc-native-test");
+      if (nativeTest) {
+        nativeTest.addEventListener("click", () => {
+          const nn = getNativeNotify();
+          if (!nn || typeof nn.sendTest !== "function") return;
+          const copy = buildReminderCopy(state, lang);
+          try {
+            const res = JSON.parse(nn.sendTest(copy.title, copy.body) || "{}");
+            notifyToast = res.pendingPermission
+              ? (lang === "vi" ? "🔔 Hãy bấm 'Cho phép' thông báo — thông báo thử sẽ hiện ngay!" : "🔔 Tap 'Allow' on the prompt — test alert will fire immediately!")
+              : (lang === "vi" ? "✅ Đã gửi thông báo thử! Kéo thanh trạng thái Android xuống và bấm thử vào thông báo." : "✅ Test notification sent! Pull down the notification shade to tap it.");
+          } catch (_) {}
+          render();
+        });
+      }
+
       const icsBtn = root.querySelector("#sc-ics-btn");
       if (icsBtn) {
         icsBtn.addEventListener("click", () => {
           downloadIcsReminder(state.reminder.time || "20:30", activeDeck ? activeDeck.topic : "", lang);
-          statusBanner = { type: "ok", text: s.icsDownloaded };
-          const row = root.querySelector(".sc-remind-row");
-          if (row && !row.querySelector(".sc-ics-toast")) {
-            const sp = document.createElement("span");
-            sp.className = "sc-ics-toast";
-            sp.style.color = "var(--ok)";
-            sp.style.fontWeight = "700";
-            sp.textContent = s.icsDownloaded;
-            row.appendChild(sp);
-          }
+          notifyToast = s.icsDownloaded;
+          render();
         });
       }
 
@@ -1535,6 +1665,18 @@
       render();
     });
     window.addEventListener("watertech:langchange", render);
+    window.addEventListener("watertech:notifyperm", (ev) => {
+      const granted = Boolean(ev && ev.detail && ev.detail.granted);
+      const lang = getLang();
+      notifyToast = granted
+        ? (lang === "vi"
+            ? `✅ Đã cấp quyền thông báo! Lịch nhắc học lúc ${state.reminder.time || "20:30"} đã sẵn sàng.`
+            : `✅ Notifications enabled! Daily reminder set for ${state.reminder.time || "20:30"}.`)
+        : (lang === "vi"
+            ? "⚠️ Chưa cấp quyền thông báo — bạn có thể bật lại trong Cài đặt ứng dụng Android."
+            : "⚠️ Notification permission denied — you can enable it in Android App Settings.");
+      render();
+    });
     const lVi = document.getElementById("lang-vi");
     const lEn = document.getElementById("lang-en");
     if (lVi) lVi.addEventListener("click", () => setTimeout(render, 20));
