@@ -392,6 +392,177 @@
       color: #f59e0b;
       margin-right: 4px;
     }
+    .wt-ml-box {
+      margin-top: 10px;
+      padding: 10px 11px;
+      border-radius: 11px;
+      background: var(--card, rgba(15, 36, 62, 0.92));
+      border: 1px solid var(--border-hi, rgba(56, 189, 248, 0.42));
+      color: var(--fg, #e2e8f0);
+      font-size: 11.8px;
+      line-height: 1.4;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      box-sizing: border-box;
+    }
+    .wt-ml-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 12px;
+      color: var(--primary, #38bdf8);
+    }
+    .wt-ml-badge {
+      font-size: 9.8px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #10b981;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      white-space: nowrap;
+    }
+    .wt-ml-body {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+    }
+    .wt-ml-controls {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .wt-ml-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .wt-ml-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.2px;
+    }
+    .wt-ml-row-top b {
+      font-family: "JetBrains Mono", monospace;
+      color: var(--primary, #38bdf8);
+    }
+    .wt-ml-row input[type="range"] {
+      width: 100%;
+      margin: 0;
+      accent-color: var(--primary, #0284c7);
+      cursor: pointer;
+    }
+    .wt-ml-jar {
+      width: 48px;
+      flex: 0 0 48px;
+      border: 2px solid var(--border-hi, #64748b);
+      border-top: none;
+      border-radius: 0 0 9px 9px;
+      background: rgba(14, 165, 233, 0.14);
+      position: relative;
+      overflow: hidden;
+      min-height: 92px;
+      display: flex;
+      align-items: flex-end;
+    }
+    .wt-ml-jar-sludge {
+      width: 100%;
+      transition: height 0.15s ease, background 0.2s ease;
+      background: #10b981;
+      border-top: 2px solid rgba(255, 255, 255, 0.55);
+    }
+    .wt-ml-jar-lbl {
+      position: absolute;
+      top: 4px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font: 800 9px/1 "JetBrains Mono", monospace;
+      color: var(--fg, #e2e8f0);
+      opacity: 0.85;
+      pointer-events: none;
+    }
+    .wt-ml-kpis {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .wt-ml-kpi {
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: var(--card2, rgba(7, 19, 34, 0.65));
+      border: 1px solid var(--border, rgba(148, 163, 184, 0.22));
+    }
+    .wt-ml-kpi-lbl {
+      font-size: 10px;
+      opacity: 0.78;
+    }
+    .wt-ml-kpi-val {
+      font: 800 13px/1.25 "JetBrains Mono", monospace;
+      color: var(--fg, #f8fafc);
+    }
+    .wt-ml-bar-wrap {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22);
+      overflow: hidden;
+    }
+    .wt-ml-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.15s ease, background 0.2s ease;
+    }
+    .wt-ml-status {
+      padding: 5px 8px;
+      border-radius: 8px;
+      font-size: 11.2px;
+      font-weight: 700;
+    }
+    .wt-ml-status.ok {
+      background: rgba(16, 185, 129, 0.14);
+      color: #059669;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    html[data-wt-mode="dark"] .wt-ml-status.ok { color: #34d399; }
+    .wt-ml-status.warn {
+      background: rgba(245, 158, 11, 0.15);
+      color: #b45309;
+      border: 1px solid rgba(245, 158, 11, 0.38);
+    }
+    html[data-wt-mode="dark"] .wt-ml-status.warn { color: #fbbf24; }
+    .wt-ml-status.err {
+      background: rgba(239, 68, 68, 0.15);
+      color: #b91c1c;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+    html[data-wt-mode="dark"] .wt-ml-status.err { color: #f87171; }
+    .wt-ml-chips {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .wt-ml-chip {
+      border: 1px solid var(--border-hi, #334155);
+      background: var(--card2, #0b192c);
+      color: var(--fg, #e2e8f0);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .wt-ml-chip.on {
+      background: var(--primary, #0284c7);
+      border-color: var(--primary, #38bdf8);
+      color: #ffffff;
+    }
     .wt-messages {
       flex: 1;
       overflow-y: auto;
@@ -1656,7 +1827,7 @@
     },
     {
       keys: ["hrt", "thoi gian luu thuy luc", "retention time"],
-      lab_url: "simulations/custom_process_builder.html",
+      lab_url: "",
       vi: {
         title: "HRT — Thời gian lưu thủy lực (Hydraulic Retention Time)",
         summary: "**HRT** là thời gian trung bình nước thải lưu lại trong một bể xử lý. Lưu ý: khi tính kích thước bể luôn kiểm tra HRT theo **lưu lượng trung bình Q_avg** và **lưu lượng giờ cao điểm Q_peak**.",
@@ -1768,7 +1939,7 @@
     },
     {
       keys: ["mbbr", "gia the di dong", "moving bed"],
-      lab_url: "simulations/custom_process_builder.html",
+      lab_url: "simulations/monolithic_plant_v3.html",
       vi: {
         title: "Công nghệ MBBR — Bể sinh học giá thể di động",
         summary: "**MBBR** (Moving Bed Biofilm Reactor) dùng giá thể nhựa HDPE (như K1/K3, diện tích bề mặt riêng 500–800 m²/m³) lơ lửng nhờ sục khí. Vi sinh bám thành màng sinh học dày đặc giúp **thu gọn 30–50% thể tích bể** và chống sốc tải tốt hơn CAS.",
@@ -1816,7 +1987,7 @@
     },
     {
       keys: ["qcvn", "qcvn 14", "qcvn 40", "2025", "cot a", "cot b", "tieu chuan xa thai"],
-      lab_url: "simulations/custom_process_builder.html",
+      lab_url: "",
       vi: {
         title: "QCVN 14:2025/BTNMT & QCVN 40:2025/BTNMT (Hiệu lực 01/09/2025)",
         summary: "Quy chuẩn xả thải mới nhất của Việt Nam áp dụng phân ngưỡng trực tiếp theo **công suất xả thải F (m³/ngày)** (không còn nhân hệ số Kq/Kf kiểu cũ).",
@@ -1848,7 +2019,7 @@
     },
     {
       keys: ["sor", "wor", "be lang", "clarifier", "mang tran", "tai trong be mat"],
-      lab_url: "simulations/custom_process_builder.html",
+      lab_url: "",
       vi: {
         title: "SOR & WOR — Thông số thiết kế Bể lắng thứ cấp",
         summary: "**SOR** (Surface Overflow Rate) là tải trọng thủy lực bề mặt (`Q / A`, m³/m²·ngày) quyết định diện tích bể lắng. **WOR** (Weir Overflow Rate) là tải trọng máng tràn (`Q / L_máng`, m³/m·ngày) chống kéo trôi bông bùn ở mép tràn.",
@@ -3726,6 +3897,7 @@
             thinking.appendChild(card);
           }
           if (!isRefusal) {
+            attachParametricMicroLab(thinking, q, detectQueryLang(q, uiLang));
             attachFollowupChips(thinking, q, ans, uiLang, onBuilder);
             attachRebuttalControl(thinking, q, ans, activePage, activeLabTitle, uiLang);
             history.push({ role: "user", text: q }, { role: "assistant", text: ans });
@@ -3741,6 +3913,7 @@
           const localAns = formatOfflineKbAnswer(hits, uiLang, activePage, 3, q);
           thinking.innerHTML = renderRichText(localAns);
           wireLabLinks(thinking);
+          attachParametricMicroLab(thinking, q, detectQueryLang(q, uiLang));
           if (hits.length) {
             attachFollowupChips(thinking, q, localAns, detectQueryLang(q, uiLang), onBuilder);
             history.push({ role: "user", text: q }, { role: "assistant", text: localAns });
@@ -3758,6 +3931,7 @@
             const localAns = formatOfflineKbAnswer(hits, uiLang, activePage, 3, q);
             thinking.innerHTML = renderRichText(localAns);
             wireLabLinks(thinking);
+            attachParametricMicroLab(thinking, q, detectQueryLang(q, uiLang));
             if (hits.length) {
               history.push({ role: "user", text: q }, { role: "assistant", text: localAns });
             }
@@ -3865,6 +4039,287 @@
         });
         assistModesBar.appendChild(b);
       });
+    }
+
+    const ML_UI = {
+      vi: {
+        badge: "Micro-Lab 100% Offline",
+        sviTitle: "🧪 Micro-Lab: Cốc lắng SV30 & Chỉ số SVI / MLSS",
+        sv30Lbl: "Thể tích bùn lắng SV30",
+        mlssLbl: "Nồng độ bùn MLSS",
+        sviLbl: "Chỉ số SVI",
+        zoneLbl: "Chẩn đoán lắng",
+        sviPin: "⚠️ Bùn già / Pin-floc (<70 mL/g) — nên xả bùn dư (WAS) giảm SRT",
+        sviOk: "✅ Bùn hoạt tính khỏe (80–150 mL/g) — lắng trong, bông chặt",
+        sviMid: "⚠️ Hơi xốp (151–200 mL/g) — theo dõi DO & F/M, chuẩn bị kiểm tra sợi",
+        sviBulk: "🚨 Bùn trương nở Bulking (>200 mL/g) — kiểm tra thiếu DO, dinh dưỡng N/P & F/M!",
+        fmTitle: "🦠 Micro-Lab: Tỷ số F/M & Thời gian lưu HRT",
+        qLbl: "Lưu lượng Q",
+        bodLbl: "BOD₅ đầu vào",
+        volLbl: "Thể tích bể V",
+        mlvssLbl: "Sinh khối MLVSS",
+        hrtLbl: "Thời gian lưu HRT",
+        fmLbl: "Tỷ số F/M",
+        fmExt: "✅ Khí kéo dài (0,05–0,15) — ít bùn dư, nitrat hóa tốt nhưng bể lớn",
+        fmOk: "✅ Vùng CAS tối ưu (0,20–0,40) — bông bùn chắc, xử lý ổn định",
+        fmHigh: "⚠️ Tải cao (>0,50) — bông bùn trẻ, dễ tạo bọt trắng & tăng TSS đầu ra",
+        alkTitle: "⚗️ Micro-Lab: Quy tắc 7,14 Độ kiềm & Châm NaHCO₃",
+        nh4Lbl: "NH₄⁺-N bị nitrat hóa",
+        alkInLbl: "Độ kiềm đầu vào (CaCO₃)",
+        anoxLbl: "Có ngăn Anoxic (+3,57)",
+        alkRemLbl: "Độ kiềm dư đầu ra",
+        sodaLbl: "Cần châm NaHCO₃",
+        alkOk: "✅ Đủ đệm pH (≥80 mg/L CaCO₃) — vi khuẩn nitrat hóa ổn định",
+        alkCrash: "🚨 Nguy cơ tụt pH < 6,8! Cần châm thêm NaHCO₃ hoặc tăng tuần hoàn Anoxic",
+        doseTitle: "💧 Micro-Lab: Tải lượng 8,34 / Hệ mét & Bẫy Javen",
+        doseLbl: "Liều Cl₂ nguyên chất",
+        pureLbl: "Hóa chất nguyên chất",
+        commLbl: "Lượng thương phẩm thực bơm",
+        doseTip: "💡 Luôn CHIA cho độ tinh khiết dung dịch (Javen 12,5% → chia 0,125 = gấp 8 lần!)",
+        sorTitle: "🌊 Micro-Lab: Tải trọng Bể lắng thứ cấp (SOR & WOR)",
+        areaLbl: "Diện tích bề mặt bể A",
+        weirLbl: "Chiều dài máng tràn L",
+        sorLbl: "Tải bề mặt SOR",
+        worLbl: "Tải máng tràn WOR",
+        sorOk: "✅ Đạt chuẩn (SOR ≤ 28 m³/m²·ng & WOR ≤ 185 m³/m·ng)",
+        sorWarn: "🚨 Quá tải bể lắng! Tăng diện tích A hoặc kéo dài máng tràn (máng đôi) để tránh trôi bùn"
+      },
+      en: {
+        badge: "100% Offline Micro-Lab",
+        sviTitle: "🧪 Micro-Lab: SV30 Settleometer & SVI / MLSS",
+        sv30Lbl: "30-min Settled Volume SV30",
+        mlssLbl: "Mixed Liquor MLSS",
+        sviLbl: "SVI Result",
+        zoneLbl: "Floc Health",
+        sviPin: "⚠️ Old Sludge / Pin-Floc (<70 mL/g) — increase WAS to lower SRT",
+        sviOk: "✅ Healthy Floc (80–150 mL/g) — clear supernatant & compact settling",
+        sviMid: "⚠️ Light Floc (151–200 mL/g) — monitor DO & F/M closely",
+        sviBulk: "🚨 Filamentous Bulking (>200 mL/g) — check low DO, N/P ratio & F/M!",
+        fmTitle: "🦠 Micro-Lab: F/M Loading & Hydraulic Retention (HRT)",
+        qLbl: "Flow Q",
+        bodLbl: "Influent BOD₅",
+        volLbl: "Basin Volume V",
+        mlvssLbl: "Active MLVSS",
+        hrtLbl: "Retention HRT",
+        fmLbl: "F/M Ratio",
+        fmExt: "✅ Extended Aeration (0.05–0.15) — low sludge yield, full nitrification",
+        fmOk: "✅ Optimal CAS Zone (0.20–0.40) — dense floc & stable BOD removal",
+        fmHigh: "⚠️ High Load (>0.50) — dispersed young floc, white foam & TSS risk",
+        alkTitle: "⚗️ Micro-Lab: 7.14 Alkalinity Balance & NaHCO₃ Dose",
+        nh4Lbl: "NH₄⁺-N Nitrified",
+        alkInLbl: "Influent Alkalinity (CaCO₃)",
+        anoxLbl: "Anoxic Recovery (+3.57)",
+        alkRemLbl: "Residual Alkalinity",
+        sodaLbl: "NaHCO₃ Dose Needed",
+        alkOk: "✅ Safe pH Buffer (≥80 mg/L CaCO₃) — nitrification protected",
+        alkCrash: "🚨 pH Crash Risk (<80 mg/L)! Dose NaHCO₃ or boost Anoxic recycle",
+        doseTitle: "💧 Micro-Lab: 8.34 / Metric Mass Loading & Bleach Trap",
+        doseLbl: "Pure Cl₂ Dose",
+        pureLbl: "Pure Chemical Demand",
+        commLbl: "Commercial Product to Pump",
+        doseTip: "💡 Always DIVIDE by active purity (12.5% bleach ÷ 0.125 = 8× pure demand!)",
+        sorTitle: "🌊 Micro-Lab: Secondary Clarifier SOR & WOR Check",
+        areaLbl: "Clarifier Surface Area A",
+        weirLbl: "Effluent Weir Length L",
+        sorLbl: "Surface Loading SOR",
+        worLbl: "Weir Loading WOR",
+        sorOk: "✅ Within Limits (SOR ≤ 28 m³/m²·d & WOR ≤ 185 m³/m·d)",
+        sorWarn: "🚨 Clarifier Overloaded! Expand area A or add double-sided weir length"
+      }
+    };
+
+    function pickMicroLabKind(question) {
+      const f = foldOfflineText(question);
+      if (/\b(mlss|mlvss|sv30|svi|bulking|truong no|bun noi|rising sludge)\b/.test(f)) return "svi_mlss";
+      if (/\b(7\.14|do kiem|alkalinity|nahco3|tut ph|nitrat)\b/.test(f)) return "alk_714";
+      if (/\b(8\.34|javen|clorin|chlorine|bleach|naocl|davidson)\b/.test(f)) return "dose_834";
+      if (/\b(sor|wor|mang tran|be lang|clarifier|tai trong be mat)\b/.test(f)) return "clarifier_sor";
+      if (/\b(f\/m|fm|hrt|thoi gian luu|bod5|bod\/cod|srt|tuoi bun)\b/.test(f)) return "fm_hrt";
+      return null;
+    }
+
+    function attachParametricMicroLab(msgEl, question, langCode) {
+      if (!msgEl) return;
+      const kind = pickMicroLabKind(question);
+      if (!kind) return;
+      const u = langCode === "vi" ? ML_UI.vi : ML_UI.en;
+      const box = document.createElement("div");
+      box.className = "wt-ml-box";
+      box.setAttribute("data-microlab", kind);
+
+      if (kind === "svi_mlss") {
+        box.innerHTML =
+          `<div class="wt-ml-head"><span>${u.sviTitle}</span><span class="wt-ml-badge">${u.badge}</span></div>` +
+          `<div class="wt-ml-body">` +
+            `<div class="wt-ml-jar"><span class="wt-ml-jar-lbl">1000mL</span><div class="wt-ml-jar-sludge" id="mlSviFill"></div></div>` +
+            `<div class="wt-ml-controls">` +
+              `<div class="wt-ml-row"><div class="wt-ml-row-top"><span>${u.sv30Lbl}</span><b id="mlSv30V">350 mL/L</b></div><input type="range" id="mlSv30" min="50" max="950" step="10" value="350"></div>` +
+              `<div class="wt-ml-row"><div class="wt-ml-row-top"><span>${u.mlssLbl}</span><b id="mlMlssV">3,000 mg/L</b></div><input type="range" id="mlMlss" min="1000" max="12000" step="250" value="3000"></div>` +
+              `<div class="wt-ml-kpis"><div class="wt-ml-kpi"><div class="wt-ml-kpi-lbl">${u.sviLbl}</div><div class="wt-ml-kpi-val" id="mlSviVal">117 mL/g</div></div><div class="wt-ml-kpi"><div class="wt-ml-kpi-lbl">MLVSS (~75%)</div><div class="wt-ml-kpi-val" id="mlMlvssVal">2,250 mg/L</div></div></div>` +
+            `</div>` +
+          `</div>` +
+          `<div class="wt-ml-status ok" id="mlSviSt"></div>`;
+        const slSv = box.querySelector("#mlSv30");
+        const slMl = box.querySelector("#mlMlss");
+        const paint = () => {
+          const sv30 = Number(slSv.value);
+          const mlss = Number(slMl.value);
+          const svi = (sv30 * 1000) / mlss;
+          box.querySelector("#mlSv30V").textContent = `${sv30} mL/L`;
+          box.querySelector("#mlMlssV").textContent = `${mlss.toLocaleString()} mg/L`;
+          box.querySelector("#mlSviVal").textContent = `${Math.round(svi)} mL/g`;
+          box.querySelector("#mlMlvssVal").textContent = `${Math.round(mlss * 0.75).toLocaleString()} mg/L`;
+          const fill = box.querySelector("#mlSviFill");
+          fill.style.height = `${Math.max(8, Math.min(94, sv30 / 10))}%`;
+          const st = box.querySelector("#mlSviSt");
+          if (svi < 70) {
+            fill.style.background = "#f59e0b"; st.className = "wt-ml-status warn"; st.textContent = u.sviPin;
+          } else if (svi <= 150) {
+            fill.style.background = "#10b981"; st.className = "wt-ml-status ok"; st.textContent = u.sviOk;
+          } else if (svi <= 200) {
+            fill.style.background = "#f59e0b"; st.className = "wt-ml-status warn"; st.textContent = u.sviMid;
+          } else {
+            fill.style.background = "#ef4444"; st.className = "wt-ml-status err"; st.textContent = u.sviBulk;
+          }
+        };
+        slSv.addEventListener("input", paint);
+        slMl.addEventListener("input", paint);
+        paint();
+      } else if (kind === "fm_hrt") {
+        box.innerHTML =
+          `<div class="wt-ml-head"><span>${u.fmTitle}</span><span class="wt-ml-badge">${u.badge}</span></div>` +
+          `<div class="wt-ml-controls">` +
+            `<div class="wt-ml-row"><div class="wt-ml-row-top"><span>${u.qLbl}</span><b id="mlQV">500 m³/d</b></div><input type="range" id="mlQ" min="50" max="5000" step="50" value="500"></div>` +
+            `<div class="wt-ml-row"><div class="wt-ml-row-top"><span>${u.bodLbl}</span><b id="mlBodV">260 mg/L</b></div><input type="range" id="mlBod" min="80" max="1500" step="20" value="260"></div>` +
+            `<div class="wt-ml-row"><div class="wt-ml-row-top"><span>${u.volLbl}</span><b id="mlVolV">160 m³</b></div><input type="range" id="mlVol" min="20" max="2000" step="10" value="160"></div>` +
+            `<div class="wt-ml-kpis"><div class="wt-ml-kpi"><div class="wt-ml-kpi-lbl">${u.hrtLbl}</div><div class="wt-ml-kpi-val" id="mlHrtVal">7.7 h</div></div><div class="wt-ml-kpi"><div class="wt-ml-kpi-lbl">${u.fmLbl} (MLVSS 2.4g/L)</div><div class="wt-ml-kpi-val" id="mlFmVal">0.34 d⁻¹</div></div></div>` +
+            `<div class="wt-ml-bar-wrap"><div class="wt-ml-bar-fill" id="mlFmBar"></div></div>` +
+          `</div>` +
+          `<div class="wt-ml-status ok" id="mlFmSt"></div>`;
+        const sQ = box.querySelector("#mlQ"), sB = box.querySelector("#mlBod"), sV = box.querySelector("#mlVol");
+        const paint = () => {
+          const q = Number(sQ.value), bod = Number(sB.value), v = Number(sV.value);
+          const hrt = (v / (q / 24));
+          const fm = (q * bod) / (v * 2400);
+          box.querySelector("#mlQV").textContent = `${q.toLocaleString()} m³/d`;
+          box.querySelector("#mlBodV").textContent = `${bod} mg/L`;
+          box.querySelector("#mlVolV").textContent = `${v} m³`;
+          box.querySelector("#mlHrtVal").textContent = `${hrt.toFixed(1)} h`;
+          box.querySelector("#mlFmVal").textContent = `${fm.toFixed(2)} d⁻¹`;
+          const bar = box.querySelector("#mlFmBar");
+          bar.style.width = `${Math.min(100, (fm / 0.8) * 100)}%`;
+          const st = box.querySelector("#mlFmSt");
+          if (fm <= 0.17) {
+            bar.style.background = "#38bdf8"; st.className = "wt-ml-status ok"; st.textContent = u.fmExt;
+          } else if (fm <= 0.48) {
+            bar.style.background = "#10b981"; st.className = "wt-ml-status ok"; st.textContent = u.fmOk;
+          } else {
+            bar.style.background = "#ef4444"; st.className = "wt-ml-status err"; st.textContent = u.fmHigh;
+          }
+        };
+        [sQ, sB, sV].forEach((el) => el.addEventListener("input", paint));
+        paint();
+      } else if (kind === "alk_714") {
+        box.innerHTML =
+          `<div class="wt-ml-head"><span>${u.alkTitle}</span><span class="wt-ml-badge">${u.badge}</span></div>` +
+          `<div class="wt-ml-controls">` +
+            `<div class="wt-ml-row"><div class="wt-ml-row-top"><span>${u.nh4Lbl}</span><b id="mlNh4V">40 mg/L</b></div><input type="range" id="mlNh4" min="5" max="120" step="1" value="40"></div>` +
+            `<div class="wt-ml-row"><div class="wt-ml-row-top"><span>${u.alkInLbl}</span><b id="mlAlkV">180 mg/L</b></div><input type="range" id="mlAlk" min="40" max="450" step="5" value="180"></div>` +
+            `<div class="wt-ml-chips"><button type="button" class="wt-ml-chip on" id="mlAnoxTog">✓ ${u.anoxLbl}</button></div>` +
+            `<div class="wt-ml-kpis"><div class="wt-ml-kpi"><div class="wt-ml-kpi-lbl">${u.alkRemLbl}</div><div class="wt-ml-kpi-val" id="mlAlkRem">0 mg/L</div></div><div class="wt-ml-kpi"><div class="wt-ml-kpi-lbl">${u.sodaLbl}</div><div class="wt-ml-kpi-val" id="mlSodaVal">0 mg/L</div></div></div>` +
+          `</div>` +
+          `<div class="wt-ml-status ok" id="mlAlkSt"></div>`;
+        let anox = true;
+        const sN = box.querySelector("#mlNh4"), sA = box.querySelector("#mlAlk"), tog = box.querySelector("#mlAnoxTog");
+        const paint = () => {
+          const nh4 = Number(sN.value), alkIn = Number(sA.value);
+          const consumed = nh4 * 7.14;
+          const rec = anox ? nh4 * 0.7 * 3.57 : 0;
+          const rem = alkIn - consumed + rec;
+          const deficit = Math.max(0, 80 - rem);
+          const soda = deficit * 1.68;
+          box.querySelector("#mlNh4V").textContent = `${nh4} mg/L`;
+          box.querySelector("#mlAlkV").textContent = `${alkIn} mg/L`;
+          box.querySelector("#mlAlkRem").textContent = `${Math.round(rem)} mg/L`;
+          box.querySelector("#mlSodaVal").textContent = `${Math.round(soda)} mg/L`;
+          const st = box.querySelector("#mlAlkSt");
+          if (rem >= 80) {
+            st.className = "wt-ml-status ok"; st.textContent = u.alkOk;
+          } else {
+            st.className = "wt-ml-status err"; st.textContent = u.alkCrash;
+          }
+        };
+        tog.addEventListener("click", () => {
+          anox = !anox;
+          tog.classList.toggle("on", anox);
+          tog.textContent = `${anox ? "✓ " : "✕ "}${u.anoxLbl}`;
+          paint();
+        });
+        sN.addEventListener("input", paint);
+        sA.addEventListener("input", paint);
+        paint();
+      } else if (kind === "dose_834") {
+        box.innerHTML =
+          `<div class="wt-ml-head"><span>${u.doseTitle}</span><span class="wt-ml-badge">${u.badge}</span></div>` +
+          `<div class="wt-ml-controls">` +
+            `<div class="wt-ml-row"><div class="wt-ml-row-top"><span>${u.qLbl}</span><b id="mlDQV">500 m³/d</b></div><input type="range" id="mlDQ" min="50" max="5000" step="50" value="500"></div>` +
+            `<div class="wt-ml-row"><div class="wt-ml-row-top"><span>${u.doseLbl}</span><b id="mlDCV">8 mg/L</b></div><input type="range" id="mlDC" min="1" max="25" step="0.5" value="8"></div>` +
+            `<div class="wt-ml-chips"><button type="button" class="wt-ml-chip" data-p="0.10">Javen 10%</button><button type="button" class="wt-ml-chip on" data-p="0.125">Javen 12.5%</button><button type="button" class="wt-ml-chip" data-p="0.65">HTH 65%</button><button type="button" class="wt-ml-chip" data-p="1.0">Cl₂ 100%</button></div>` +
+            `<div class="wt-ml-kpis"><div class="wt-ml-kpi"><div class="wt-ml-kpi-lbl">${u.pureLbl}</div><div class="wt-ml-kpi-val" id="mlPureV">4.0 kg/d</div></div><div class="wt-ml-kpi"><div class="wt-ml-kpi-lbl">${u.commLbl}</div><div class="wt-ml-kpi-val" id="mlCommV">32.0 kg/d</div></div></div>` +
+          `</div>` +
+          `<div class="wt-ml-status warn">${u.doseTip}</div>`;
+        let purity = 0.125;
+        const sQ = box.querySelector("#mlDQ"), sC = box.querySelector("#mlDC");
+        const paint = () => {
+          const q = Number(sQ.value), c = Number(sC.value);
+          const pureKg = (q * c) / 1000;
+          const commKg = pureKg / purity;
+          const commLbs = commKg * 2.20462;
+          box.querySelector("#mlDQV").textContent = `${q.toLocaleString()} m³/d`;
+          box.querySelector("#mlDCV").textContent = `${c} mg/L`;
+          box.querySelector("#mlPureV").textContent = `${pureKg.toFixed(1)} kg/d`;
+          box.querySelector("#mlCommV").textContent = `${commKg.toFixed(1)} kg/d (${commLbs.toFixed(0)} lbs)`;
+        };
+        box.querySelectorAll("[data-p]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            purity = Number(btn.getAttribute("data-p")) || 0.125;
+            box.querySelectorAll("[data-p]").forEach((b) => b.classList.toggle("on", b === btn));
+            paint();
+          });
+        });
+        sQ.addEventListener("input", paint);
+        sC.addEventListener("input", paint);
+        paint();
+      } else if (kind === "clarifier_sor") {
+        box.innerHTML =
+          `<div class="wt-ml-head"><span>${u.sorTitle}</span><span class="wt-ml-badge">${u.badge}</span></div>` +
+          `<div class="wt-ml-controls">` +
+            `<div class="wt-ml-row"><div class="wt-ml-row-top"><span>${u.qLbl}</span><b id="mlSQV">500 m³/d</b></div><input type="range" id="mlSQ" min="50" max="5000" step="50" value="500"></div>` +
+            `<div class="wt-ml-row"><div class="wt-ml-row-top"><span>${u.areaLbl}</span><b id="mlSAV">25 m²</b></div><input type="range" id="mlSA" min="8" max="250" step="2" value="25"></div>` +
+            `<div class="wt-ml-row"><div class="wt-ml-row-top"><span>${u.weirLbl}</span><b id="mlSLV">10 m</b></div><input type="range" id="mlSL" min="3" max="100" step="1" value="10"></div>` +
+            `<div class="wt-ml-kpis"><div class="wt-ml-kpi"><div class="wt-ml-kpi-lbl">${u.sorLbl}</div><div class="wt-ml-kpi-val" id="mlSorV">20.0 m³/m²·d</div></div><div class="wt-ml-kpi"><div class="wt-ml-kpi-lbl">${u.worLbl}</div><div class="wt-ml-kpi-val" id="mlWorV">50 m³/m·d</div></div></div>` +
+          `</div>` +
+          `<div class="wt-ml-status ok" id="mlSorSt"></div>`;
+        const sQ = box.querySelector("#mlSQ"), sA = box.querySelector("#mlSA"), sL = box.querySelector("#mlSL");
+        const paint = () => {
+          const q = Number(sQ.value), a = Number(sA.value), l = Number(sL.value);
+          const sor = q / a, wor = q / l;
+          box.querySelector("#mlSQV").textContent = `${q.toLocaleString()} m³/d`;
+          box.querySelector("#mlSAV").textContent = `${a} m²`;
+          box.querySelector("#mlSLV").textContent = `${l} m`;
+          box.querySelector("#mlSorV").textContent = `${sor.toFixed(1)} m³/m²·d`;
+          box.querySelector("#mlWorV").textContent = `${Math.round(wor)} m³/m·d`;
+          const st = box.querySelector("#mlSorSt");
+          if (sor <= 28 && wor <= 185) {
+            st.className = "wt-ml-status ok"; st.textContent = u.sorOk;
+          } else {
+            st.className = "wt-ml-status err"; st.textContent = u.sorWarn;
+          }
+        };
+        [sQ, sA, sL].forEach((el) => el.addEventListener("input", paint));
+        paint();
+      }
+      msgEl.appendChild(box);
     }
 
     function attachFollowupChips(msgEl, question, answer, lang, onBuilder) {
