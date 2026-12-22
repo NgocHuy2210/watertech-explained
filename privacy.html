@@ -1,19 +1,79 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Privacy Policy - WaterTech Auto</title>
-<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 16px;line-height:1.6;color:#1a2b3c}</style></head>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — WaterTech Explained</title>
+  <style>
+    :root { --bg:#f8fafc; --card:#ffffff; --fg:#0f172a; --muted:#475569; --accent:#0284c7; --border:#e2e8f0; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#050d17; --card:#0a1829; --fg:#eaf4fc; --muted:#94a3b8; --accent:#38bdf8; --border:#1e3a5f; }
+    }
+    body { margin:0; padding:24px 16px 48px; background:var(--bg); color:var(--fg); font:400 15px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+    main { max-width:780px; margin:0 auto; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:28px 24px; }
+    h1 { margin:0 0 6px; font-size:24px; line-height:1.25; }
+    h2 { margin:24px 0 8px; font-size:17px; color:var(--accent); }
+    p, li { color:var(--fg); }
+    .meta { color:var(--muted); font-size:13px; margin-bottom:18px; }
+    ul { padding-left:20px; }
+    li { margin-bottom:6px; }
+    a { color:var(--accent); }
+    .box { background:rgba(2,132,199,0.08); border:1px solid rgba(2,132,199,0.28); border-radius:12px; padding:12px 14px; margin:14px 0; font-size:14px; }
+  </style>
+</head>
 <body>
-<h1>Privacy Policy - WaterTech Auto</h1>
-<p>Last updated: December 9, 2026</p>
-<p>WaterTech Auto is a personal, single-user tool used by the owner of the WaterTech Explained YouTube channel to upload videos, update video metadata, and read the channel's own analytics.</p>
-<h2>Data accessed</h2>
-<p>With the owner's explicit consent, the app accesses only the owner's own YouTube channel data (videos, metadata, and analytics) through the YouTube Data API and YouTube Analytics API.</p>
-<h2>Data use and storage</h2>
-<p>Data is used only to operate the owner's channel and display the owner's private dashboard. OAuth tokens are stored privately on the owner's own device. No data is sold, shared with third parties, or used for advertising.</p>
-<h2>Third parties</h2>
-<p>The app does not share user data with any third party. Use of Google data complies with the Google API Services User Data Policy, including the Limited Use requirements.</p>
-<h2>Revoking access</h2>
-<p>Access can be revoked at any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
-<h2>Contact</h2>
-<p>wonderful19922@gmail.com</p>
-</body></html>
+  <main>
+    <h1>Privacy Policy — WaterTech Explained</h1>
+    <div class="meta">
+      Effective Date: December 22, 2026 &middot; Package ID: <code>tech.watertechexplained.mobile</code> &middot; Website: <a href="https://watertechexplained.tech/">watertechexplained.tech</a>
+    </div>
+
+    <p>
+      <strong>WaterTech Explained</strong> ("we", "our", or "the App") provides interactive wastewater and water treatment engineering simulators, a 3D/CAD Process Builder, Study Pack exam preparation, offline field engineering tools, and an AI Engineering Tutor across our web application and Android/iOS mobile applications.
+    </p>
+
+    <div class="box">
+      <strong>Local-First Principle:</strong> All 23 interactive labs, 3D CAD/BOQ/DXF exports, SV30 field timers, Blower Room dB noise screening, Inclinometer/Pipe Slope tools, and Offline Quick-Lookup run directly on your device. We do <strong>not</strong> sell personal data, do <strong>not</strong> run third-party advertising SDKs, and do <strong>not</strong> track your location in the background.
+    </div>
+
+    <h2>1. Device Permissions &amp; How They Are Used</h2>
+    <ul>
+      <li><strong>Camera (<code>CAMERA</code>):</strong> Used strictly when you tap <em>Capture GPS Photo</em> in the Field Engineer Toolkit (e.g., SV30 settleometer jars, basin foam, MCC panels, or site surveys). Images are watermarked and saved locally on your device. An image is sent securely over HTTPS to <code>api.watertechexplained.tech</code> <strong>only</strong> if you explicitly tap <em>AI Vision Diagnose</em>; it is processed transiently to generate an engineering diagnosis and is not permanently retained on our servers.</li>
+      <li><strong>Location (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>):</strong> Optional and used solely on demand while the Field Engineer Toolkit is open to stamp GPS coordinates onto your local field inspection photos and exported A4 PDF reports. We never collect or transmit background location data.</li>
+      <li><strong>Microphone (<code>RECORD_AUDIO</code>):</strong> Optional and used solely on demand for (a) the local Blower Room Noise Meter (processed 100% locally in memory; no audio is recorded or uploaded) and (b) optional voice queries in AI Tutor when you explicitly press the microphone button.</li>
+      <li><strong>Notifications &amp; Background Audio (<code>POST_NOTIFICATIONS</code>, <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>):</strong> Used to deliver local offline SV30 30-minute/120-minute settling alerts, daily flashcard study reminders, and lock-screen controls for Focus Radio.</li>
+    </ul>
+
+    <h2>2. Data Collected &amp; Security</h2>
+    <ul>
+      <li><strong>Optional Email OTP Cloud Sync:</strong> If you choose to sign in with your email address to sync Study Coach flashcards and progress across devices, we store your email address and study deck progress securely on Cloudflare Edge KV solely to provide cross-device synchronization.</li>
+      <li><strong>VIP License Verification:</strong> If you enter a VIP key, a salted cryptographic device identifier and key hash are verified against <code>api.watertechexplained.tech</code> to prevent unauthorized key sharing (up to 3 devices).</li>
+      <li><strong>AI Tutor &amp; AI Vision Prompts:</strong> Engineering questions, optional voice clips, or field photos that you actively submit are transmitted over HTTPS (TLS 1.3) to our API proxy and AI inference providers solely to return your answer.</li>
+      <li><strong>Hardware Encryption on Android:</strong> VIP license keys, device identifiers, and optional Email OTP session tokens are encrypted at rest using <strong>Android Keystore (AES-256-GCM)</strong>.</li>
+      <li><strong>Privacy-Friendly Analytics:</strong> Our public website uses cookieless, anonymized page-view counting (GoatCounter) with no cross-site tracking or ad profiling.</li>
+    </ul>
+
+    <h2>3. Data Sharing &amp; Third Parties</h2>
+    <p>
+      We never sell, rent, or trade user data. Transient processing requests (AI Tutor text/voice/vision prompts and optional Email OTP delivery) are handled exclusively by infrastructure processors (Cloudflare Workers and Google Gemini API) under encrypted HTTPS transport. Any internal Google/YouTube API tooling associated with the owner's channel complies strictly with the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.
+    </p>
+
+    <h2>4. Data Retention &amp; Deletion (Self-Service)</h2>
+    <ul>
+      <li><strong>Local Device Data:</strong> You can permanently erase all locally stored field logs, VIP keys, Hardware Keystore credentials, and study progress at any time in one tap via <strong>App Settings &rarr; Hardware Security &amp; Privacy &rarr; Erase Local Data</strong>, or by uninstalling the app.</li>
+      <li><strong>Cloud Account / Sync Data Deletion:</strong> To delete your optional Email OTP study sync profile and associated cloud records, email <a href="mailto:wonderful19922@gmail.com?subject=WaterTech%20Explained%20Data%20Deletion%20Request">wonderful19922@gmail.com</a> from your registered email address with the subject <em>"WaterTech Explained Data Deletion Request"</em>. All cloud records are permanently deleted within 7 business days.</li>
+    </ul>
+
+    <h2>5. Children's Privacy</h2>
+    <p>
+      WaterTech Explained is an engineering education and professional field toolkit intended for students, plant operators, and engineers aged 13 and older. We do not knowingly collect personal information from children under 13.
+    </p>
+
+    <h2>6. Contact Us</h2>
+    <p>
+      For privacy inquiries, data deletion requests, or support, contact the developer:<br />
+      <strong>WaterTech Explained</strong> &middot; Email: <a href="mailto:wonderful19922@gmail.com">wonderful19922@gmail.com</a>
+    </p>
+  </main>
+</body>
+</html>
