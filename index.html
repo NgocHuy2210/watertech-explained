@@ -950,6 +950,11 @@
           <p class="hero-sub">
             Interactive 60fps process simulations built by practicing environmental engineers. Drag real operating controls, trigger plant failures, or ask the AI Tutor on the right for design formulas &amp; standard criteria.
           </p>
+          <div class="hero-apk-bar" id="hero-apk-bar" style="display:none;">
+            <a class="hero-apk-primary" id="hero-apk-dl" href="https://github.com/NgocHuy2210/watertech-explained/releases/download/v2.1.0/WaterTech-Explained-v2.1.0-arm64.apk" download>⬇ Download Android APK v2.1.0 (11 MB · Free)</a>
+            <button type="button" class="hero-apk-guide" id="hero-apk-guide-btn">📱 iPhone / Install Guide</button>
+            <span class="hero-apk-meta" id="hero-apk-meta">100% Offline · 23 Labs · 3D .DXF · Camera AI · dB &amp; Slope</span>
+          </div>
         </div>
       </div>
 
@@ -1910,18 +1915,78 @@
     })();
   </script>
 
-  <!-- PWA Installable App (Android/Desktop 1-tap + iPhone Chrome/Safari 2-step guide, auto-disabled on ?capture=1) -->
+  <!-- PWA Installable App & Direct Android APK v2.1.0 CTA (auto-disabled on ?capture=1 and inside native Android Tauri app) -->
   <style>
-    #topbar-install-btn {
-      border-color: rgba(16, 185, 129, 0.55);
-      background: rgba(16, 185, 129, 0.14);
-      color: #6ee7b7;
-      font-weight: 700;
+    header .nav-actions #topbar-install-btn {
+      border: 1px solid #10b981 !important;
+      background: linear-gradient(135deg, #10b981, #059669) !important;
+      color: #ffffff !important;
+      font-weight: 800 !important;
+      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.35);
     }
-    html[data-wt-mode="light"] #topbar-install-btn {
-      border-color: rgba(5, 150, 105, 0.45);
-      background: rgba(16, 185, 129, 0.12);
-      color: #065f46;
+    header .nav-actions #topbar-install-btn:hover {
+      filter: brightness(1.08);
+    }
+    html[data-wt-mode="light"] header .nav-actions #topbar-install-btn {
+      border-color: #059669 !important;
+      background: linear-gradient(135deg, #059669, #047857) !important;
+      color: #ffffff !important;
+    }
+    .hero-apk-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .hero-apk-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff !important;
+      font-weight: 800;
+      font-size: 13.5px;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.32);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .hero-apk-primary:hover {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+    }
+    .hero-apk-guide {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--text, #e2e8f0);
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    html[data-wt-mode="light"] .hero-apk-guide {
+      border-color: rgba(2, 132, 199, 0.35);
+      background: rgba(2, 132, 199, 0.08);
+      color: #0369a1;
+    }
+    .hero-apk-meta {
+      font-size: 12px;
+      color: var(--muted, #8fb1cc);
+      font-weight: 600;
+    }
+    html[data-wt-mode="light"] .hero-apk-meta {
+      color: #475569;
+    }
+    body.wt-native-app #topbar-install-btn,
+    body.wt-native-app #hero-apk-bar {
+      display: none !important;
     }
     #wt-ios-pwa-modal {
       position: fixed;
@@ -2076,15 +2141,22 @@
       var ua = navigator.userAgent || "";
       var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
       var isChromeIOS = /CriOS/i.test(ua);
-      var isStandalone = Boolean(window.navigator.standalone) || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+      var isNativeApp = Boolean(window.__TAURI__ || window.__TAURI_INTERNALS__ || (document.body && document.body.classList.contains("wt-native-app")));
       var deferredPrompt = null;
       var btn = document.getElementById("topbar-install-btn");
+      var heroBar = document.getElementById("hero-apk-bar");
+      var heroDl = document.getElementById("hero-apk-dl");
+      var heroGuideBtn = document.getElementById("hero-apk-guide-btn");
+      var heroMeta = document.getElementById("hero-apk-meta");
       var modal = document.getElementById("wt-ios-pwa-modal");
       var closeBtn = document.getElementById("wt-ios-close");
 
       var COPY = {
         vi: {
-          btn: "📲 Tải App",
+          btn: "📲 Tải APK",
+          heroDl: "⬇ Tải Android APK v2.1.0 (11 MB · Miễn phí)",
+          heroGuide: "📱 Cài iPhone / Hướng dẫn",
+          heroMeta: "Offline 100% · 23 Lab · 3D .DXF · Camera GPS AI · Đo ồn dB & Độ dốc",
           title: "📲 Tải ứng dụng WaterTech Explained",
           apkTitle: "🤖 Ứng dụng Android gốc v2.1.0 (APK · 11 MB)",
           apkSub: "Chạy Offline 100% · 23 Lab · 3D CAD & Xuất .DXF · Camera GPS AI Vision · Đo ồn dB · Độ dốc ống · Hẹn giờ SV30 & Widget.",
@@ -2096,7 +2168,10 @@
           note: "Lưu ý cài APK Android: mở file đã tải → cho phép 'Cài đặt ứng dụng không rõ nguồn gốc' → hoàn tất (tự cập nhật Lab OTA)."
         },
         en: {
-          btn: "📲 Get App",
+          btn: "📲 Get APK",
+          heroDl: "⬇ Download Android APK v2.1.0 (11 MB · Free)",
+          heroGuide: "📱 iPhone / Install Guide",
+          heroMeta: "100% Offline · 23 Labs · 3D .DXF · GPS Camera AI · Noise dB & Slope",
           title: "📲 Get WaterTech Explained App",
           apkTitle: "🤖 Native Android App v2.1.0 (Direct APK · 11 MB)",
           apkSub: "100% Offline 23 Labs · 3D CAD & AutoCAD .DXF · GPS Camera AI Vision · Blower Noise dB · Pipe Slope · SV30 Timer & Widgets.",
@@ -2108,7 +2183,10 @@
           note: "Android APK note: tap the downloaded file → allow install from browser → auto-syncs new labs via Hybrid OTA."
         },
         es: {
-          btn: "📲 App",
+          btn: "📲 APK",
+          heroDl: "⬇ Descargar APK Android v2.1.0 (11 MB · Gratis)",
+          heroGuide: "📱 Guía iPhone / PC",
+          heroMeta: "100% Offline · 23 Labs · 3D .DXF · Cámara AI · dB y Pendiente",
           title: "📲 Instalar WaterTech Explained",
           apkTitle: "🤖 App Nativa Android v2.1.0 (APK · 11 MB)",
           apkSub: "23 Labs Offline · 3D CAD & AutoCAD .DXF · Cámara GPS AI Vision · Medidor dB · Pendiente · Temporizador SV30.",
@@ -2120,7 +2198,10 @@
           note: "En Android, abre el APK descargado y permite la instalación para usar el modo 100% offline."
         },
         ja: {
-          btn: "📲 アプリ",
+          btn: "📲 APK入手",
+          heroDl: "⬇ Android APK v2.1.0 無料ダウンロード (11 MB)",
+          heroGuide: "📱 iPhone / 導入ガイド",
+          heroMeta: "完全オフライン · 23ラボ · 3D .DXF · AI診断 · 騒音計 & 勾配計",
           title: "📲 WaterTech Explained アプリを入手",
           apkTitle: "🤖 Android ネイティブアプリ v2.1.0 (APK · 11 MB)",
           apkSub: "完全オフライン23ラボ · 3D CAD & AutoCAD .DXF · GPSカメラAI診断 · 騒音計dB · 勾配計 · SV30タイマー。",
@@ -2132,7 +2213,10 @@
           note: "Android APKはダウンロード後に開いてインストールを許可してください。"
         },
         zh: {
-          btn: "📲 下载应用",
+          btn: "📲 下载APK",
+          heroDl: "⬇ 免费下载 Android APK v2.1.0 (11 MB)",
+          heroGuide: "📱 iPhone / 安装指南",
+          heroMeta: "100%离线 · 23实验 · 3D .DXF · 拍照AI诊断 · 噪声计 & 坡度仪",
           title: "📲 获取 WaterTech Explained 应用",
           apkTitle: "🤖 Android 原生应用 v2.1.0 (直装 APK · 11 MB)",
           apkSub: "100% 离线 23 实验 · 3D CAD 与 AutoCAD .DXF · GPS 拍照 AI 诊断 · 噪声计 dB · 坡度仪 · SV30 计时器。",
@@ -2146,7 +2230,10 @@
       };
 
       function getCurCopy() {
-        var l = (window.WaterTechI18n && window.WaterTechI18n.getLang && window.WaterTechI18n.getLang()) || localStorage.getItem("watertech_lang") || "en";
+        var l = (window.WaterTechI18n && window.WaterTechI18n.getLang && window.WaterTechI18n.getLang())
+          || localStorage.getItem("wt_lang")
+          || localStorage.getItem("watertech_lang")
+          || "en";
         return COPY[l] || COPY.en;
       }
 
@@ -2155,6 +2242,9 @@
       function syncInstallLabel() {
         var c = getCurCopy();
         if (btn) btn.textContent = c.btn;
+        if (heroDl) heroDl.textContent = c.heroDl;
+        if (heroGuideBtn) heroGuideBtn.textContent = c.heroGuide;
+        if (heroMeta) heroMeta.textContent = c.heroMeta;
         var t = document.getElementById("wt-ios-title");
         var at = document.getElementById("wt-apk-title");
         var as = document.getElementById("wt-apk-sub");
@@ -2172,17 +2262,24 @@
         if (nt) nt.textContent = c.note;
       }
 
-      // Always show Get App button on web browsers (native_app_shell.css hides it inside the Tauri native app)
-      if (!isStandalone && btn) {
+      // Always show Get APK button & Hero CTA bar on web browsers (hidden inside Tauri native Android app)
+      if (!isNativeApp) {
         syncInstallLabel();
-        btn.style.display = "inline-flex";
+        if (btn) btn.style.display = "inline-flex";
+        if (heroBar) heroBar.style.display = "flex";
+      }
+
+      function openAppModal() {
+        syncInstallLabel();
+        if (pwaQuickBtn) pwaQuickBtn.style.display = deferredPrompt ? "block" : "none";
+        if (modal) modal.classList.add("open");
       }
 
       window.addEventListener("beforeinstallprompt", function (e) {
         e.preventDefault();
         deferredPrompt = e;
         if (pwaQuickBtn) pwaQuickBtn.style.display = "block";
-        if (btn) {
+        if (!isNativeApp && btn) {
           syncInstallLabel();
           btn.style.display = "inline-flex";
         }
@@ -2192,13 +2289,10 @@
         if (pwaQuickBtn) pwaQuickBtn.style.display = "none";
       });
       window.addEventListener("watertech:langchange", syncInstallLabel);
-      if (btn && modal) {
-        btn.addEventListener("click", function () {
-          syncInstallLabel();
-          if (pwaQuickBtn) pwaQuickBtn.style.display = deferredPrompt ? "block" : "none";
-          modal.classList.add("open");
-        });
-      }
+      window.addEventListener("DOMContentLoaded", syncInstallLabel);
+      window.addEventListener("load", syncInstallLabel);
+      if (btn && modal) btn.addEventListener("click", openAppModal);
+      if (heroGuideBtn && modal) heroGuideBtn.addEventListener("click", openAppModal);
       if (pwaQuickBtn) {
         pwaQuickBtn.addEventListener("click", function () {
           if (!deferredPrompt) return;
