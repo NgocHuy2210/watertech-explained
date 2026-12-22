@@ -29,6 +29,13 @@
       { label: "🎯 Operator/FE Exam Math & HGL", topic: "8.34 loading pie, 7.14 alkalinity rule, SRT/HRT detention traps, and HGL hydraulics", goal: "exam", days: 5 },
       { label: "♻️ Cooling Tower Reuse & Silica", topic: "Industrial water reuse, UF-RO-UV multi-barrier, and cooling tower SiO2 cycles", goal: "design", days: 6 },
     ],
+    ar: [
+      { label: "🧬 معالجة الصرف الصحي البيولوجية", topic: "معالجة مياه الصرف الصحي البيولوجية (الحمأة المنشطة، A/O، A2/O، MBBR)", goal: "foundation", days: 7 },
+      { label: "🔧 أعطال الحمأة المنشطة و SVI", topic: "تشخيص أعطال الحمأة المنشطة (انتفاخ الحمأة SVI، طفو الحمأة، هبوط pH النترتة)", goal: "ops", days: 5 },
+      { label: "📐 تصميم وترقية MBR / MBBR", topic: "تصميم وترقية محطات المعالجة باستخدام أغشية MBR والوسط الحامل MBBR", goal: "design", days: 7 },
+      { label: "🎯 معادلات التشغيل والهيدروليكا HGL", topic: "معادلة 8.34، قاعدة القلوية 7.14، زمن المكوث SRT/HRT وخط الانحدار HGL", goal: "exam", days: 5 },
+      { label: "♻️ إعادة الاستخدام وأبراج التبريد SiO2", topic: "إعادة استخدام المياه الصناعية، التناضح العكسي RO، وسقف السيليكا SiO2 في أبراج التبريد", goal: "design", days: 6 },
+    ],
   };
 
   const I18N = {
@@ -199,6 +206,90 @@
       bestScore: (p) => `Best Mastery Check: ${p}%`,
       confirmDelDeck: "Delete this study deck?",
       freeDeckLimitErr: "Free tier supports 1 saved deck. Delete the existing deck or unlock VIP for unlimited decks!",
+    },
+    ar: {
+      streakLbl: "سلسلة الدراسة",
+      daysUnit: "أيام",
+      dueLbl: "المستحق اليوم",
+      cardsUnit: "بطاقات",
+      decksLbl: "مجموعاتك",
+      cloudReady: "☁️ مزامنة 3 أجهزة (VIP)",
+      cloudFree: "⚠️ محفوظ محلياً فقط",
+      cloudSynced: "☁️ مزامن سحابياً",
+      cloudEmailBtn: "☁️ دخول بالبريد (مجاني)",
+      cloudLinkEmail: "🔗 ربط البريد الإلكتروني",
+      cloudSignOut: "تسجيل الخروج",
+      localWarnText: "تقدمك محفوظ مؤقتاً على هذا الجهاز فقط — مسح البيانات أو تغيير الجهاز سيحذفه. سجّل الدخول ببريدك الإلكتروني (مجاناً بدون كلمة مرور) للمزامنة السحابية.",
+      remindLbl: "التذكير اليومي",
+      icsBtn: "📅 تذكير التقويم (.ics)",
+      dueBanner: (n) => `⏰ لديك ${n} بطاقة مستحقة للمراجعة اليوم — 3 إلى 5 دقائق تحافظ على سلسلتك!`,
+      reviewNowBtn: (n) => `▶ راجع الآن (${n})`,
+      newPlanTab: "✨ خطة دراسة جديدة",
+      myDecksTab: (n) => `📚 مجموعات البطاقات (${n})`,
+      builderTitle: "خطة دراسة ذكية بالذكاء الاصطناعي وبطاقات استرجاع نشط",
+      builderSub: "أخبرنا بالموضوع الذي تريد إتقانه ← يصمم الذكاء الاصطناعي خطة مرحلية ← راجعها وعدّلها ← أنشئ بطاقات التكرار المتباعد (SRS) للمراجعة اليومية.",
+      topicLabel: "ما موضوع معالجة المياه الذي تريد إتقانه؟",
+      topicPlaceholder: "مثال: معالجة الصرف الصحي البيولوجية (A/O، A2/O، MBBR)، النترتة وضبط SVI...",
+      goalLabel: "التركيز التعليمي",
+      goals: { foundation: "📘 الأساسيات", design: "📐 تصميم العمليات", ops: "🔧 تشغيل المحطات", exam: "🎯 تحضير الاختبارات" },
+      daysLabel: "مدة الخطة",
+      paceLabel: "الوتيرة اليومية",
+      genPlanBtn: "✨ صياغة خطة الدراسة ←",
+      genPlanBusy: "⏳ جارٍ إعداد خطة الدراسة المخصصة...",
+      planHeader: "📋 خطة الدراسة المقترحة — راجعها وعدّلها قبل إنشاء البطاقات",
+      planHint: "يمكنك تعديل العناوين أو تخطي الأيام المعروفة أو إضافة مرحلة خاصة، ثم اضغط اعتماد لتوليد البطاقات.",
+      addDayBtn: "➕ إضافة مرحلة مخصصة",
+      approvePlanBtn: "✅ اعتماد الخطة وإنشاء البطاقات",
+      approveBusy: "⏳ جارٍ بناء بطاقات المفاهيم والأخطاء والحالات الميدانية...",
+      backEditBtn: "→ تعديل الموضوع",
+      skipDay: "تخطي",
+      keepDay: "تم التخطي (استعادة)",
+      labTag: "🔬 المختبر المرتبط:",
+      openLab: "🔬 فتح المختبر التفاعلي",
+      backToStudyBtn: "→ العودة لخطة الدراسة / البطاقة",
+      openFullTabBtn: "↗ فتح بصفحة كاملة",
+      filterDue: (n) => `⏰ المستحق اليوم (${n})`,
+      filterAll: (n) => `📚 كل البطاقات (${n})`,
+      masteryQuizBtn: "🎯 اختبار إتقان المجموعة",
+      addCardBtn: "➕ إضافة بطاقة يدوية",
+      listToggleBtn: "📋 قائمة البطاقات",
+      deleteDeckBtn: "🗑️ حذف المجموعة",
+      allDoneTitle: "🎉 ممتاز! أكملت جميع البطاقات المستحقة لليوم!",
+      allDoneSub: "جدول نظام التكرار المتباعد مراجعتك القادمة تلقائياً. يمكنك خوض اختبار الإتقان أو تصفح كل البطاقات.",
+      reviewAllBtn: "🔁 مراجعة كل البطاقات",
+      typeLabels: { concept: "📘 استرجاع مفهوم", trap: "⚠️ حساب سريع / فخ", case: "🔧 حالة ميدانية" },
+      revealBtn: "👁️ إظهار الإجابة والمقارنة",
+      formulaLbl: "المعادلة / الحد المعتمد",
+      sourceLbl: "المرجع:",
+      noteLbl: "✏️ ملاحظتك الميدانية الخاصة:",
+      notePlaceholder: "دوّن خبرتك العملية أو ملاحظة تذكير لهذه البطاقة...",
+      saveNoteBtn: "حفظ الملاحظة",
+      noteSaved: "✓ تم الحفظ",
+      ratePrompt: "ما مدى تذكرك لهذه البطاقة؟ (يجدول المراجعة القادمة تلقائياً)",
+      rateAgain: "🔴 نسيت · كرر الآن",
+      rateHard: "🟡 متردد · يومان",
+      rateGood: (d) => `🟢 متقن · ${d} أيام`,
+      correctMsg: "✅ إجابة دقيقة! أتقنت هذه النقطة الهندسية.",
+      wrongMsg: "❌ ليست دقيقة — راجع الشرح المعتمد والفخ الهندسي أدناه.",
+      freeCapNote: "النسخة المجانية تنشئ حتى 6 بطاقات/مجموعة (مجموعة واحدة). فعّل VIP لخطط غير محدودة وعمق هندسي كامل ومزامنة 3 أجهزة!",
+      unlockVipBtn: "⚡ تفعيل VIP ←",
+      manualTitle: "➕ أنشئ بطاقة استرجاع أو ملاحظة ميدانية",
+      manualFront: "الوجه الأمامي (السؤال أو العَرض الميداني)",
+      manualBack: "الوجه الخلفي (الإجابة المعتمدة / الإجراء)",
+      manualFormula: "المعادلة / الحد (اختياري)",
+      manualSave: "💾 حفظ البطاقة",
+      manualCancel: "إلغاء",
+      quizTitle: "🎯 اختبار إتقان المجموعة",
+      quizPass: (p) => `🏆 تم إتقان الموضوع (${p}%) — جاهز للميدان والاختبار!`,
+      quizRetry: (p) => `📘 النتيجة ${p}% (المطلوب ≥ 80%) — راجع البطاقات وأعد المحاولة!`,
+      quizSelfOk: "✅ تذكرتها بدقة",
+      quizSelfNo: "❌ نسيتها / أخطأت",
+      quizBack: "→ العودة للبطاقات",
+      icsDownloaded: "✅ تم تحميل ملف التذكير (.ics) — افتحه لإضافته لتقويم Google أو Apple!",
+      emptyDecks: "لا توجد مجموعات بعد. اختر موضوعاً جاهزاً أو أدخل هدفك في تبويب 'خطة دراسة جديدة'!",
+      bestScore: (p) => `أفضل نتيجة إتقان: ${p}%`,
+      confirmDelDeck: "هل تريد حذف مجموعة البطاقات هذه؟",
+      freeDeckLimitErr: "النسخة المجانية تدعم مجموعة واحدة محفوظة. احذفها أو فعّل VIP لمجموعات غير محدودة!",
     },
   };
 
@@ -401,9 +492,13 @@
   }
 
   function getLang() {
-    if (document.documentElement.lang === "en") return "en";
-    if (document.documentElement.lang === "vi") return "vi";
-    return localStorage.getItem("wt_lang") === "en" ? "en" : "vi";
+    const cur = (window.WaterTechI18n && window.WaterTechI18n.getLang && window.WaterTechI18n.getLang())
+      || document.documentElement.lang
+      || localStorage.getItem("wt_lang")
+      || "en";
+    if (cur === "vi") return "vi";
+    if (cur === "ar") return "ar";
+    return "en";
   }
 
   function isVip() {
@@ -1497,7 +1592,7 @@
               <div class="sc-field">
                 <label for="sc-mins-sel">${esc(s.paceLabel)}</label>
                 <select id="sc-mins-sel" class="sc-select">
-                  ${[5, 10, 15, 20].map((n) => `<option value="${n}" ${draftMins === n ? "selected" : ""}>${n} ${lang === "vi" ? "phút/ngày" : "min/day"}</option>`).join("")}
+                  ${[5, 10, 15, 20].map((n) => `<option value="${n}" ${draftMins === n ? "selected" : ""}>${n} ${lang === "vi" ? "phút/ngày" : (lang === "ar" ? "دقيقة/يوم" : "min/day")}</option>`).join("")}
                 </select>
               </div>
             </div>
@@ -1817,10 +1912,10 @@
                 getNativeNotify()
                   ? `<button type="button" class="btn ${state.reminder.enabled ? "btn-ok" : "btn-gold"}" id="sc-native-toggle" style="padding:5px 11px;font-size:12px;">${
                       state.reminder.enabled
-                        ? (lang === "vi" ? `✅ Đang nhắc ${esc(state.reminder.time || "20:30")} (Tắt)` : `✅ On at ${esc(state.reminder.time || "20:30")} (Off)`)
-                        : (lang === "vi" ? "🔔 Bật nhắc trên máy" : "🔔 Enable App Reminder")
+                        ? (lang === "vi" ? `✅ Đang nhắc ${esc(state.reminder.time || "20:30")} (Tắt)` : (lang === "ar" ? `✅ مفعّل عند ${esc(state.reminder.time || "20:30")} (إيقاف)` : `✅ On at ${esc(state.reminder.time || "20:30")} (Off)`))
+                        : (lang === "vi" ? "🔔 Bật nhắc trên máy" : (lang === "ar" ? "🔔 تفعيل تذكير التطبيق" : "🔔 Enable App Reminder"))
                     }</button>
-                    <button type="button" class="btn" id="sc-native-test" style="padding:5px 10px;font-size:12px;">${lang === "vi" ? "⚡ Thử thông báo" : "⚡ Test Alert"}</button>`
+                    <button type="button" class="btn" id="sc-native-test" style="padding:5px 10px;font-size:12px;">${lang === "vi" ? "⚡ Thử thông báo" : (lang === "ar" ? "⚡ اختبار التنبيه" : "⚡ Test Alert")}</button>`
                   : `<button type="button" class="btn" id="sc-ics-btn" style="padding:5px 10px;font-size:12px;">${esc(s.icsBtn)}</button>`
               }
             </div>
@@ -2442,8 +2537,10 @@
     });
     const lVi = document.getElementById("lang-vi");
     const lEn = document.getElementById("lang-en");
+    const lAr = document.getElementById("lang-ar");
     if (lVi) lVi.addEventListener("click", () => setTimeout(render, 20));
     if (lEn) lEn.addEventListener("click", () => setTimeout(render, 20));
+    if (lAr) lAr.addEventListener("click", () => setTimeout(render, 20));
 
     window.WaterTechStudyCoach = {
       render,

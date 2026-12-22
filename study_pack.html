@@ -1048,6 +1048,7 @@
       <div class="lang-toggle" role="group" aria-label="Language">
         <button type="button" id="lang-vi" aria-pressed="true">🇻🇳 VI (SI/QCVN)</button>
         <button type="button" id="lang-en" aria-pressed="false">🇺🇸 EN (US/SI)</button>
+        <button type="button" id="lang-ar" aria-pressed="false">🇸🇦 العربية</button>
       </div>
       <a href="assets/formula_map.html" target="_blank" rel="noopener" class="btn" id="btn-1page">📄 1-Page Map</a>
       <button type="button" class="btn btn-ok" id="btn-print-pdf">🖨️ Save Full PDF</button>
@@ -1145,8 +1146,9 @@
   </main>
 
   <script src="assets/study_pack_data.js?v=3"></script>
+  <script src="assets/i18n.js?v=46" defer></script>
   <script src="assets/vip_hub.js?v=30" defer></script>
-  <script src="assets/study_coach.js?v=6" defer></script>
+  <script src="assets/study_coach.js?v=7" defer></script>
   <script src="assets/watertech_chat.js?v=24" defer></script>
   <script>
     (function () {
@@ -1161,7 +1163,7 @@
 
       const urlLang = (new URLSearchParams(location.search).get("lang") || "").toLowerCase();
       const savedLang = (localStorage.getItem("wt_lang") || "vi").toLowerCase();
-      let lang = urlLang === "en" || urlLang === "vi" ? urlLang : (savedLang === "vi" ? "vi" : "en");
+      let lang = ["en", "vi", "ar"].includes(urlLang) ? urlLang : (savedLang === "vi" ? "vi" : (savedLang === "ar" ? "ar" : "en"));
       let modFilter = "all";
       let probFilter = "all";
 
@@ -1267,6 +1269,57 @@
           quizRetryMissed: (n) => `🔁 Drill ${n} Missed Question(s)`,
           quizBackLobby: "← Back to Exam Modes",
           quizDomainBreakdown: "Accuracy by Engineering Domain:",
+        },
+        ar: {
+          back: "← كل المختبرات",
+          mapBtn: "📄 خريطة صفحة واحدة",
+          printBtn: "🖨️ طباعة / حفظ PDF",
+          kicker: "★ حزمة الدراسة البصرية WATERTECH VIP",
+          title: "دليل معادلات معالجة المياه و25 فخاً هندسياً ومحاكاة الاختبارات",
+          sub: "12 وحدة للمعادلات وأخطاء التصميم، و25 مسألة محلولة خطوة بخطوة لاختبارات التشغيل و FE، واختبار محاكاة تفاعلي و6 حاسبات هندسية تعمل دون اتصال.",
+          stMods: "وحدات", stProbs: "مسائل محلولة", stQuiz: "أسئلة اختبار", stCalcs: "حاسبات",
+          tabs: ["🧭 خطة الدراسة والبطاقات", "📘 دليل 12 وحدة", "🧠 25 فخاً محلولاً", "🎯 اختبار محاكاة", "🧮 6 حاسبات أوفلاين"],
+          vipActive: "⭐ باقة VIP مفعّلة بالكامل",
+          vipPreview: "🔒 معاينة مجانية · فعّل VIP",
+          modFreeNote: "المعاينة المجانية تشمل 3/12 وحدة · عضوية VIP تفتح جميع الـ 12 وحدة والطباعة بصيغة PDF.",
+          modVipNote: "✅ حساب VIP مفعّل — جميع الـ 12 وحدة وتصدير PDF مفتوحة بالكامل.",
+          expandAll: "توسيع الكل", collapseAll: "طي الكل",
+          cats: {
+            all: "الكل", loading: "الأحمال والمختبر", biology: "البيولوجيا و F/M/SRT",
+            pretreat: "المعالجة الأولية", chemical: "الكيماويات والكلور", sludge: "الحمأة والمواد الصلبة",
+            hydraulics: "الهيدروليكا و VFD", reuse: "إعادة الاستخدام", standards: "المعايير والإنشاءات",
+          },
+          trapPrefix: "⚠️ ",
+          formulaLbl: "المعادلة الأساسية",
+          stepTitle: "الحل خطوة بخطوة:",
+          ansLbl: "الإجابة:",
+          freeTag: "مجاني", vipTag: "VIP",
+          lockTitle: "متاح ضمن حزمة WaterTech VIP الدراسية",
+          lockBtn: "⚡ تفعيل VIP ($12 مدى الحياة)",
+          lockKeyBtn: "🔑 إدخال مفتاح VIP",
+          calcNote: "تعمل دون اتصال 100% على الهاتف في الموقع. الحاسبتان #1 و #2 مجانيتان؛ وعضوية VIP تفتح الست حاسبات.",
+          ctaTitle: "⚡ افتح حزمة الدراسة VIP + 200 سؤال AI يومياً + مصمم المحطات 3D",
+          ctaDesc: "دفعة واحدة ($12 مدى الحياة) تفتح 12 وحدة PDF و25 مسألة محلولة واختبار 25 سؤالاً و6 حاسبات دون اتصال.",
+          ctaBuy: "⚡ تفعيل VIP الآن ←",
+          ctaKey: "🔑 إدخال مفتاح VIP",
+          quizQuickTitle: "⚡ اختبار تشخيصي سريع (5 أسئلة · مجاني)",
+          quizQuickDesc: "اختبر نفسك في 5 أفخاخ تشغيلية كلاسيكية (8.34، قلوية 7.14، سرعة الرمال 0.3 م/ث، تكثيف الحمأة، Anoxic مقابل Anaerobic).",
+          quizQuickBtn: "ابدأ اختبار الـ 5 أسئلة مجاناً ←",
+          quizFullTitle: "🏆 الاختبار الشامل (25 سؤالاً · 30 دقيقة · VIP)",
+          quizFullDesc: "اختبار محاكاة كامل من 25 سؤالاً عبر 6 مجالات هندسية مع تحليل الدرجات وإعادة الأسئلة الخاطئة.",
+          quizFullBtn: "ابدأ الاختبار الكامل (25 سؤالاً) ←",
+          quizBest: "أفضل نتيجة لك:",
+          quizNoBest: "لا توجد محاولات بعد",
+          quizQuestionOf: (i, n) => `سؤال ${i} من ${n}`,
+          quizScore: (s) => `الصحيح: ${s}`,
+          quizNext: "السؤال التالي ←",
+          quizFinish: "إنهاء وعرض النتيجة ←",
+          quizResultTitle: "بطاقة نتيجة الاختبار",
+          quizPass: "🎉 ناجح — جاهز للاختبار والميدان (≥ 70%)!",
+          quizNeedWork: "📘 واصل التدريب — راجع الأسئلة الخاطئة أدناه!",
+          quizRetryMissed: (n) => `🔁 أعد تدريب ${n} سؤالاً خاطئاً`,
+          quizBackLobby: "→ العودة لأوضاع الاختبار",
+          quizDomainBreakdown: "الدقة حسب المجال الهندسي:",
         },
       };
 
@@ -1519,7 +1572,7 @@
         DATA.handbook
           .filter((m) => modFilter === "all" || m.cat === modFilter)
           .forEach((m) => {
-            const loc = m[lang] || {};
+            const loc = m[lang === "vi" ? "vi" : "en"] || {};
             const unlocked = vip || m.free;
             const hasFullBody = Boolean(loc.formula);
             const labHref = (m.lab || "").replace(/^\.\.\//, "");
@@ -1617,7 +1670,7 @@
         DATA.problems
           .filter((p) => probFilter === "all" || p.cat === probFilter)
           .forEach((p, idx) => {
-            const loc = p[lang] || {};
+            const loc = p[lang === "vi" ? "vi" : "en"] || {};
             const unlocked = vip || p.free;
             const hasFullSolution = Array.isArray(loc.steps) && loc.steps.length > 0;
             const det = document.createElement("details");
@@ -1800,7 +1853,7 @@
           const missed = [];
           const domStats = {};
           quizState.pool.forEach((item, i) => {
-            const loc = item[lang];
+            const loc = item[lang === "vi" ? "vi" : "en"];
             const picked = quizState.answers[i];
             const ok = picked === loc.ans;
             if (ok) correct++;
@@ -1826,7 +1879,7 @@
           }).join("");
 
           const reviewHtml = missed.map((item) => {
-            const loc = item[lang];
+            const loc = item[lang === "vi" ? "vi" : "en"];
             return `
               <div class="quiz-exp" style="margin-top:8px;">
                 <div style="font-weight:700;margin-bottom:4px;">❌ ${esc(loc.q)}</div>
@@ -1859,7 +1912,7 @@
         const item = quizState.pool[quizState.idx];
         const loc = item[lang];
         const picked = quizState.answers[quizState.idx];
-        const currentScore = quizState.pool.reduce((acc, it, idx) => acc + (quizState.answers[idx] === it[lang].ans ? 1 : 0), 0);
+        const currentScore = quizState.pool.reduce((acc, it, idx) => acc + (quizState.answers[idx] === it[lang === "vi" ? "vi" : "en"].ans ? 1 : 0), 0);
         const pct = Math.round(((quizState.idx + (picked !== null ? 1 : 0)) / quizState.pool.length) * 100);
         const letters = ["A", "B", "C", "D"];
 
@@ -2118,11 +2171,13 @@
 
       /* ── Global Render & Sync ── */
       function renderAll() {
-        const s = STR[lang];
+        const s = STR[lang] || STR.en;
         const vip = isVip();
         document.documentElement.lang = lang;
         document.getElementById("lang-vi").setAttribute("aria-pressed", lang === "vi" ? "true" : "false");
         document.getElementById("lang-en").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+        const arBtn = document.getElementById("lang-ar");
+        if (arBtn) arBtn.setAttribute("aria-pressed", lang === "ar" ? "true" : "false");
 
         document.getElementById("back-link").textContent = s.back;
         document.getElementById("btn-1page").textContent = s.mapBtn;
@@ -2157,8 +2212,18 @@
         renderCalculators();
       }
 
-      document.getElementById("lang-vi").addEventListener("click", () => { lang = "vi"; localStorage.setItem("wt_lang", "vi"); renderAll(); });
-      document.getElementById("lang-en").addEventListener("click", () => { lang = "en"; localStorage.setItem("wt_lang", "en"); renderAll(); });
+      document.getElementById("lang-vi").addEventListener("click", () => { lang = "vi"; localStorage.setItem("wt_lang", "vi"); if (window.WaterTechI18n) window.WaterTechI18n.setLang("vi"); renderAll(); });
+      document.getElementById("lang-en").addEventListener("click", () => { lang = "en"; localStorage.setItem("wt_lang", "en"); if (window.WaterTechI18n) window.WaterTechI18n.setLang("en"); renderAll(); });
+      const langArBtn = document.getElementById("lang-ar");
+      if (langArBtn) langArBtn.addEventListener("click", () => { lang = "ar"; localStorage.setItem("wt_lang", "ar"); if (window.WaterTechI18n) window.WaterTechI18n.setLang("ar"); renderAll(); });
+      window.addEventListener("watertech:langchange", (ev) => {
+        const nl = (ev && ev.detail && ev.detail.lang) || localStorage.getItem("wt_lang") || "en";
+        const mapped = nl === "vi" ? "vi" : (nl === "ar" ? "ar" : "en");
+        if (mapped !== lang) {
+          lang = mapped;
+          renderAll();
+        }
+      });
       document.getElementById("vip-status-pill").addEventListener("click", () => openVip(isVip() ? "key" : "vip"));
       document.getElementById("cta-buy-btn").addEventListener("click", () => openVip("vip"));
       document.getElementById("cta-key-btn").addEventListener("click", () => openVip("key"));

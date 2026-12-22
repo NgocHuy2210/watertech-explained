@@ -1896,10 +1896,15 @@
     syncAllSwitchers();
 
     const isSim = location.pathname.includes("/simulations/");
+    const isStudyPack = location.pathname.includes("study_pack");
     if (isSim) {
       translateSimPage(lang);
-    } else {
+    } else if (!isStudyPack) {
       translateIndexPage(lang);
+    }
+
+    if (typeof window.__wtApplyNativeArOverlay === "function") {
+      window.__wtApplyNativeArOverlay(lang);
     }
 
     window.dispatchEvent(new CustomEvent("watertech:langchange", { detail: { lang, ui: UI_TEXT[lang] || UI_TEXT.en } }));
@@ -2132,28 +2137,239 @@
 
     setLang(currentLang);
 
-    // Hybrid OTA forward-compatibility: inject 🇸🇦 العربية into already-installed v2.1.0 Native Settings Sheet
+    // Hybrid OTA forward-compatibility: inject 🇸🇦 العربية + translate native APK v2.1.0 overlays
+    // (App Settings, Bottom Nav, Role Workspace, Field Engineer Toolkit, 3D Studio Toolbar)
     if (typeof MutationObserver !== "undefined" && document.body) {
+      const NATIVE_AR_EXACT = {
+        // Bottom Nav & Topbar
+        "Labs": "المختبرات",
+        "Study": "الدراسة",
+        "3D CAD": "3D CAD",
+        "Field": "الميدان",
+        "AI Tutor": "المعلم AI",
+        "Settings": "الإعدادات",
+        "RECENTLY OPENED": "المفتوح مؤخراً",
+        "Recently Opened": "المفتوح مؤخراً",
+        "⏱️ Recently Opened": "⏱️ المفتوح مؤخراً",
+        "Clear": "مسح",
+        // Role Workspace Pills & Cards
+        "🌐 All": "🌐 الكل",
+        "All": "الكل",
+        "🎓 Student": "🎓 طالب",
+        "Student": "طالب",
+        "📐 Design Eng": "📐 مهندس تصميم",
+        "Design Eng": "مهندس تصميم",
+        "👷 Field & Ops": "👷 ميدان وتشغيل",
+        "Field & Ops": "ميدان وتشغيل",
+        "🔬 MSc / PhD": "🔬 باحث / ماجستير",
+        "MSc / PhD": "باحث / ماجستير",
+        "Student & Exam Prep Workspace": "مساحة الطالب وتحضير الاختبارات",
+        "Process & Civil Design Workspace": "مساحة مهندس التصميم والـ CAD",
+        "Field Commissioning & Operations": "مساحة التشغيل والميدان",
+        "Research & Postgraduate Workspace": "مساحة البحث والدراسات العليا",
+        "1-tap GPS Camera AI Vision, SV30 Timer, Blower Noise dB Meter & Slope Level.": "وصول سريع لكاميرا GPS AI، مؤقت SV30، مقياس الضوضاء dB وميزان الميل.",
+        "Focused on BOD sizing, HGL hydraulics, 3D 5-Layer CAD, 7-layer .DXF & BOQ.": "تركيز على تحجيم BOD، الهيدروليكا HGL، تصميم 3D، وتصدير .DXF و BOQ.",
+        "Visual intuition for 8.34, 7.14 Alkalinity, SVI, CT & interactive Study Pack cards.": "فهم بصري لمعادلات 8.34 و 7.14 و SVI و CT مع بطاقات الدراسة التفاعلية.",
+        "Deep kinetics, membrane TMP fouling, Fenton AOP, UASB & Deep RAG citations.": "حركية العمليات المتقدمة، انسداد أغشية MBR، أكسدة Fenton AOP و Deep RAG.",
+        "📸 SV30 Photo AI": "📸 صور SV30 AI",
+        "🧪 SV30 Timer": "🧪 مؤقت SV30",
+        "🎙️ Noise dB": "🎙️ الضوضاء dB",
+        "📐 Slope Level": "📐 ميزان الميل",
+        "🏗️ Launch 3D CAD & .DXF": "🏗️ افتح 3D CAD و .DXF",
+        "🌊 HGL Hydraulic Profile": "🌊 خط الهيدروليكا HGL",
+        "🤖 AI Design Copilot": "🤖 مساعد التصميم AI",
+        "📘 Open Study Pack": "📘 افتح حزمة الدراسة",
+        "🎯 Exam Math Lab": "🎯 مختبر معادلات الاختبار",
+        "🤖 Ask AI Tutor": "🤖 اسأل المعلم الذكي",
+        // App Settings Sheet (3 tabs)
+        "App Settings": "إعدادات التطبيق",
+        "App Settings & Utilities": "إعدادات التطبيق والأدوات",
+        "🎨 Display": "🎨 المظهر",
+        "🎧 Utilities": "🎧 الأدوات",
+        "🛡️ Account": "🛡️ الحساب",
+        "APPEARANCE": "المظهر",
+        "Appearance": "المظهر",
+        "🌙 Dark": "🌙 داكن",
+        "☀️ Light": "☀️ فاتح",
+        "LANGUAGE (5 EDITIONS)": "اللغة (6 إصدارات)",
+        "Language (5 Editions)": "اللغة (6 إصدارات)",
+        "Language (6 Editions)": "اللغة (6 إصدارات)",
+        "WORKSPACE MODE (BY ROLE)": "وضع مساحة العمل حسب الدور",
+        "Workspace Mode (By Role)": "وضع مساحة العمل حسب الدور",
+        "FOCUS RADIO & ENV NEWS (88.5 · BACKGROUND)": "راديو التركيز وأخبار البيئة (88.5 · بالخلفية)",
+        "Focus Radio & Env News (88.5 · Background)": "راديو التركيز وأخبار البيئة (88.5 · بالخلفية)",
+        "▶ Play Focus Radio": "▶ تشغيل راديو التركيز",
+        "⏹ Stop Radio": "⏹ إيقاف الراديو",
+        "📻 Station Dial (88.5 FM)": "📻 محطات الراديو (88.5 FM)",
+        "🎧 Toggle Focus Radio": "🎧 تشغيل/إيقاف الراديو",
+        "🧰 FIELD ENGINEER TOOLKIT (CAMERA AI · DB · SLOPE · SV30)": "🧰 أدوات المهندس الميداني (كاميرا AI · dB · ميل · SV30)",
+        "🧰 Open Field Engineer Toolkit": "🧰 فتح أدوات المهندس الميداني",
+        "🧪 Start SV30 (30m + 120m)": "🧪 بدء مؤقت SV30 (30د + 120د)",
+        "⚡ 1m Test": "⚡ تجربة 1د",
+        "⏹ Stop SV30": "⏹ إيقاف SV30",
+        "Runs with screen off: alerts at 30 min (SV30 reading) & 120 min (Rising N₂ check).": "يعمل والشاشة مغلقة: ينبّه عند 30 دقيقة (قراءة SV30) و120 دقيقة (فحص طفو الحمأة N₂).",
+        "🌙 Keep Screen On: OFF": "🌙 إبقاء الشاشة مضاءة: إيقاف",
+        "☀️ Keep Screen On: ON": "☀️ إبقاء الشاشة مضاءة: تشغيل",
+        "📲 ANDROID HOME SCREEN WIDGETS": "📲 ودجات الشاشة الرئيسية لأندرويد",
+        "Pin Flashcard & Streak or 1-tap SV30 / 3D / AI shortcut bar directly onto your Home Screen:": "ثبّت بطاقة المعادلات أو شريط اختصارات SV30 / 3D / AI مباشرة على الشاشة الرئيسية:",
+        "📌 Pin Study Card (4×2)": "📌 تثبيت بطاقة الدراسة (4×2)",
+        "📌 Pin SV30 & Tools (4×1)": "📌 تثبيت أدوات SV30 (4×1)",
+        "VIP MEMBERSHIP": "عضوية VIP",
+        "VIP Membership": "عضوية VIP",
+        "★ VIP Active on this device": "★ عضوية VIP مفعّلة على هذا الجهاز",
+        "⚡ Unlock VIP": "⚡ تفعيل VIP",
+        "🔑 Enter / Manage VIP Key": "🔑 إدخال / إدارة مفتاح VIP",
+        "🛡️ HARDWARE SECURITY & PRIVACY": "🛡️ أمان العتاد والخصوصية",
+        "🔐 Sync Keystore": "🔐 مزامنة Keystore",
+        "📜 Privacy Policy": "📜 سياسة الخصوصية",
+        "🗑️ Erase Local Data": "🗑️ مسح البيانات المحلية",
+        "OFFLINE LAB SYNC (HYBRID OTA)": "تحديث المختبرات دون اتصال (Hybrid OTA)",
+        "🔄 Check for New Labs": "🔄 فحص التحديثات الجديدة",
+        "⏳ Checking...": "⏳ جارٍ الفحص...",
+        "↺ Factory Reset": "↺ استعادة الأصل",
+        "✨ Update ready — tap to reload": "✨ تحديث جاهز — اضغط لإعادة التحميل",
+        // Field Engineer Toolkit Modal
+        "🧰 Field Engineer Toolkit": "🧰 أدوات المهندس الميداني",
+        "Field Engineer Toolkit": "أدوات المهندس الميداني",
+        "📸 Photo AI": "📸 كاميرا AI",
+        "📐 Slope": "📐 الميل",
+        "🧪 SV30 & Logs": "🧪 SV30 والسجل",
+        "Plant / Site Name": "اسم المحطة / الموقع",
+        "Inspection Category": "فئة الفحص الميداني",
+        "🧪 SV30 Jar": "🧪 دورق SV30",
+        "🫧 Foam / Bulking": "🫧 رغوة / انتفاخ",
+        "⚙️ Equipment / MCC": "⚙️ معدات / MCC",
+        "🏗️ Site Survey": "🏗️ مسح موقع",
+        "Field Notes (color, odor, pressure, flow...)": "ملاحظات ميدانية (اللون، الرائحة، الضغط، التدفق...)",
+        "📷 Capture GPS Photo": "📷 التقاط صورة GPS",
+        "🖼️ Gallery": "🖼️ المعرض",
+        "🤖 AI Vision Diagnose": "🤖 تشخيص الصورة بالـ AI",
+        "📄 Export PDF Report": "📄 تصدير تقرير PDF",
+        "💾 Save Log": "💾 حفظ بالسجل",
+        "📤 Share Photo": "📤 مشاركة الصورة",
+        "BLOWER ROOM & AMBIENT NOISE METER": "مقياس ضوضاء غرفة النوافخ والمحيط",
+        "▶ Start": "▶ بدء",
+        "⏹ Stop": "⏹ إيقاف",
+        "⏸ Hold": "⏸ تثبيت",
+        "📎 Attach to Report": "📎 إرفاق بالتقرير",
+        "Clarifier Weir (±0.25°)": "هدار حوض الترسيب (±0.25°)",
+        "Gravity Pipe Slope": "ميل أنابيب الجاذبية",
+        "🎯 Zero / Tare": "🎯 تصفير",
+        // 3D Studio Pro Toolbar (already-installed v2.1.0 APK native_3d_studio.js)
+        "🧊 3D Iso": "🧊 منظور 3D",
+        "🗺️ Top Plan": "🗺️ مسقط أفقي",
+        "✂️ Section": "✂️ مقطع",
+        "🚶 Walk": "🚶 تجوّل",
+        "📏 Dims: Smart": "📏 أبعاد: ذكية",
+        "📏 Dims: Overall": "📏 أبعاد: كلية",
+        "📏 Dims: Off": "📏 أبعاد: إخفاء",
+        "🔄 Auto-Spin": "🔄 دوران تلقائي",
+        "📷 Save 3D PNG": "📷 حفظ صورة 3D",
+        "✂️ Slice": "✂️ قطع",
+        "↕ Depth H": "↕ العمق H",
+        "📐 My Site (m)": "📐 الأرض (م)",
+        "⚡ Auto-Fit": "⚡ ملاءمة",
+        "LAYERS:": "الطبقات:",
+        "Layers:": "الطبقات:",
+        "🗺️ Site": "🗺️ الموقع",
+        "🧱 Civil": "🧱 مدني",
+        "💧 Process": "💧 عمليات",
+        "⚙️ M&E": "⚙️ ميكانيك",
+        "⚡ Elec/ICA": "⚡ كهرباء/PLC",
+        "📑 Drawing Set PDF ★": "📑 رسومات PDF ★",
+        "🔒 Drawing Set (VIP)": "🔒 رسومات PDF (VIP)",
+        "📐 AutoCAD .DXF ★": "📐 AutoCAD .DXF ★",
+        "🔒 AutoCAD .DXF (VIP)": "🔒 AutoCAD .DXF (VIP)",
+        "💰 Estimate (PDF/CSV) ★": "💰 جدول الكميات ★",
+        "🔒 Estimate PDF/CSV (VIP)": "🔒 جدول الكميات (VIP)",
+        "📖 Symbol Legend": "📖 دليل الرموز",
+        "Symbol Legend ▾": "دليل الرموز ▾",
+      };
+      const NATIVE_AR_PLACEHOLDERS = {
+        "e.g. Industrial WWTP 1,000 m³/d": "مثال: محطة معالجة صناعية 1,000 m³/d",
+        "e.g. SV30 at 30 min = 650 mL/L, clear supernatant, DO = 1.8 mg/L": "مثال: SV30 عند 30 دقيقة = 650 mL/L، ماء رائق، DO = 1.8 mg/L",
+        "Search labs, formulas...": "ابحث في المختبرات والمعادلات...",
+      };
+      const OVERLAY_SEL = "#wt-settings-sheet, #wt-native-bottom-nav, #wt-role-workspace, #wt-recent-bar, #wt-field-toolkit-modal, #wt3dsBar, #wt3dsLegend, #wt3dsHeader, #wt3dsFocus, #wt-dossier-vip-modal";
+
+      let _overlayBusy = false;
+      const translateNativeNode = (root, lang) => {
+        if (!root) return;
+        const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        let tn;
+        while ((tn = w.nextNode())) {
+          const raw = tn.nodeValue || "";
+          const trimmed = raw.trim();
+          if (!trimmed) continue;
+          if (lang === "ar") {
+            const base = tn.__wtArOrig !== undefined ? tn.__wtArOrig : trimmed;
+            let mapped = NATIVE_AR_EXACT[base];
+            if (!mapped && base.startsWith("📸 Capture SV30 jar")) {
+              mapped = "📸 التقط صورة دورق SV30 أو الرغوة أو لوحة MCC — تُختم تلقائياً بإحداثيات GPS والوقت مع تشخيص AI Vision وتصدير PDF A4!";
+            } else if (!mapped && base.includes("Interactive Parametric 3D Cutaway")) {
+              mapped = "مقطع 3D تفاعلي بارامتري — اسحب للتدوير 360°، مرّر للتكبير؛ تتغير أبعاد الأحواض تلقائياً مع التدفق.";
+            } else if (!mapped && base.startsWith("Free Edition · Unlock")) {
+              mapped = "النسخة المجانية · فعّل VIP لفتح 245+ بطاقة RAG وحزمة الدراسة و200 سؤال AI يومياً";
+            }
+            if (mapped && trimmed !== mapped) {
+              if (tn.__wtArOrig === undefined) tn.__wtArOrig = trimmed;
+              tn.nodeValue = raw.replace(trimmed, mapped);
+            }
+          } else if (tn.__wtArOrig !== undefined) {
+            tn.nodeValue = raw.replace(trimmed, tn.__wtArOrig);
+            delete tn.__wtArOrig;
+          }
+        }
+        root.querySelectorAll("input[placeholder], textarea[placeholder]").forEach((inp) => {
+          const ph = inp.getAttribute("placeholder") || "";
+          if (lang === "ar") {
+            const orig = inp.dataset.wtArPhOrig || ph;
+            if (NATIVE_AR_PLACEHOLDERS[orig] && ph !== NATIVE_AR_PLACEHOLDERS[orig]) {
+              inp.dataset.wtArPhOrig = orig;
+              inp.setAttribute("placeholder", NATIVE_AR_PLACEHOLDERS[orig]);
+            }
+          } else if (inp.dataset.wtArPhOrig) {
+            inp.setAttribute("placeholder", inp.dataset.wtArPhOrig);
+            delete inp.dataset.wtArPhOrig;
+          }
+        });
+      };
+
       const injectNativeArBtn = () => {
         const zhBtn = document.querySelector('#wt-settings-sheet [data-wt-lang="zh"], #wt-settings-sheet button[data-lang="zh"]');
-        if (!zhBtn || !zhBtn.parentElement) return;
-        if (zhBtn.parentElement.querySelector('[data-wt-lang="ar"], [data-lang="ar"]')) return;
-        const arBtn = zhBtn.cloneNode(true);
-        if (arBtn.hasAttribute("data-wt-lang")) arBtn.setAttribute("data-wt-lang", "ar");
-        if (arBtn.hasAttribute("data-lang")) arBtn.setAttribute("data-lang", "ar");
-        arBtn.textContent = "🇸🇦 العربية";
-        arBtn.classList.toggle("active", currentLang === "ar");
-        arBtn.addEventListener("click", () => {
-          setLang("ar");
-          zhBtn.parentElement.querySelectorAll("button").forEach((b) => {
-            const c = b.getAttribute("data-wt-lang") || b.getAttribute("data-lang") || "";
-            b.classList.toggle("active", c === "ar");
+        if (zhBtn && zhBtn.parentElement && !zhBtn.parentElement.querySelector('[data-wt-lang="ar"], [data-lang="ar"]')) {
+          const arBtn = zhBtn.cloneNode(true);
+          if (arBtn.hasAttribute("data-wt-lang")) arBtn.setAttribute("data-wt-lang", "ar");
+          if (arBtn.hasAttribute("data-lang")) arBtn.setAttribute("data-lang", "ar");
+          arBtn.textContent = "🇸🇦 العربية";
+          arBtn.classList.toggle("active", currentLang === "ar");
+          arBtn.addEventListener("click", () => {
+            setLang("ar");
+            zhBtn.parentElement.querySelectorAll("button").forEach((b) => {
+              const c = b.getAttribute("data-wt-lang") || b.getAttribute("data-lang") || "";
+              b.classList.toggle("active", c === "ar");
+            });
           });
-        });
-        zhBtn.parentElement.appendChild(arBtn);
+          zhBtn.parentElement.appendChild(arBtn);
+        }
       };
-      injectNativeArBtn();
-      new MutationObserver(injectNativeArBtn).observe(document.body, { childList: true, subtree: true });
+
+      window.__wtApplyNativeArOverlay = (lang) => {
+        if (_overlayBusy) return;
+        _overlayBusy = true;
+        try {
+          injectNativeArBtn();
+          document.querySelectorAll(OVERLAY_SEL).forEach((el) => translateNativeNode(el, lang || currentLang));
+        } finally {
+          _overlayBusy = false;
+        }
+      };
+
+      window.__wtApplyNativeArOverlay(currentLang);
+      new MutationObserver(() => {
+        if (_overlayBusy) return;
+        window.__wtApplyNativeArOverlay(currentLang);
+      }).observe(document.body, { childList: true, subtree: true });
     }
   }
 
