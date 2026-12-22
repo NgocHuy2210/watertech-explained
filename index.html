@@ -2006,12 +2006,59 @@
       margin-top: 6px;
     }
     html[data-wt-mode="light"] .wt-ios-note { color: #475569; }
+    .wt-apk-box {
+      padding: 12px 13px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(16,185,129,0.14), rgba(2,132,199,0.14));
+      border: 1px solid rgba(16,185,129,0.45);
+      margin-bottom: 12px;
+    }
+    .wt-apk-title { font-size: 13.5px; font-weight: 800; margin-bottom: 4px; }
+    .wt-apk-sub { font-size: 12px; color: var(--muted, #94a3b8); margin-bottom: 10px; line-height: 1.4; }
+    html[data-wt-mode="light"] .wt-apk-sub { color: #475569; }
+    .wt-apk-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #10b981, #0284c7);
+      color: #ffffff !important;
+      font-weight: 800;
+      font-size: 13.5px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+    .wt-pwa-btn {
+      display: none;
+      width: 100%;
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border, #1a3550);
+      background: var(--bg2, #0c1f35);
+      color: var(--fg, #e2e8f0);
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    html[data-wt-mode="light"] .wt-pwa-btn { background: #f1f5f9; color: #0f172a; border-color: #cbd5e1; }
   </style>
   <div id="wt-ios-pwa-modal" role="dialog" aria-modal="true" aria-label="Install WaterTech App">
     <div class="wt-ios-card">
       <div class="wt-ios-head">
-        <div class="wt-ios-title" id="wt-ios-title">📲 Install WaterTech App on iPhone</div>
+        <div class="wt-ios-title" id="wt-ios-title">📲 Install WaterTech App</div>
         <button type="button" class="wt-ios-close" id="wt-ios-close" aria-label="Close">✕</button>
+      </div>
+      <div class="wt-apk-box">
+        <div class="wt-apk-title" id="wt-apk-title">🤖 Android App v2.1.0 (Direct APK · 11 MB)</div>
+        <div class="wt-apk-sub" id="wt-apk-sub">100% Offline 23 Labs · 3D CAD &amp; AutoCAD .DXF · GPS Camera AI Vision · Noise dB · Slope Level · SV30 Timer &amp; Widgets.</div>
+        <a class="wt-apk-btn" id="wt-apk-dl" href="https://github.com/NgocHuy2210/watertech-explained/releases/download/v2.1.0/WaterTech-Explained-v2.1.0-arm64.apk" download>⬇ Download Android APK (v2.1.0)</a>
+        <button type="button" class="wt-pwa-btn" id="wt-pwa-quick-btn">⚡ Install Web App (PWA) on Desktop / Chrome</button>
       </div>
       <div class="wt-ios-step"><span class="wt-ios-num">1</span><span id="wt-ios-s1"></span></div>
       <div class="wt-ios-step"><span class="wt-ios-num">2</span><span id="wt-ios-s2"></span></div>
@@ -2037,44 +2084,64 @@
 
       var COPY = {
         vi: {
-          btn: "📲 Cài App",
-          title: "📲 Cài WaterTech lên Màn hình chính iPhone",
-          s1Chrome: "Bấm nút Chia sẻ (⬆️) ở góc trên-phải thanh địa chỉ Chrome.",
-          s1Safari: "Bấm nút Chia sẻ (⬆️) ở thanh công cụ phía dưới Safari.",
-          s2: 'Kéo xuống chọn "Thêm vào Màn hình chính" (Add to Home Screen) → bấm Thêm.',
-          note: "Mở từ icon trên màn hình chính sẽ chạy toàn màn hình mượt như App gốc và tự động cập nhật."
+          btn: "📲 Tải App",
+          title: "📲 Tải ứng dụng WaterTech Explained",
+          apkTitle: "🤖 Ứng dụng Android gốc v2.1.0 (APK · 11 MB)",
+          apkSub: "Chạy Offline 100% · 23 Lab · 3D CAD & Xuất .DXF · Camera GPS AI Vision · Đo ồn dB · Độ dốc ống · Hẹn giờ SV30 & Widget.",
+          apkBtn: "⬇ Tải ngay Android APK (v2.1.0)",
+          pwaBtn: "⚡ Cài nhanh bản Web App (PWA) trên Chrome/PC",
+          s1Chrome: "Trên iPhone/iPad (Chrome): bấm Chia sẻ (⬆️) góc trên-phải thanh địa chỉ.",
+          s1Safari: "Trên iPhone/iPad (Safari): bấm Chia sẻ (⬆️) ở thanh công cụ phía dưới.",
+          s2: 'Chọn "Thêm vào Màn hình chính" (Add to Home Screen) → bấm Thêm để dùng mượt toàn màn hình.',
+          note: "Lưu ý cài APK Android: mở file đã tải → cho phép 'Cài đặt ứng dụng không rõ nguồn gốc' → hoàn tất (tự cập nhật Lab OTA)."
         },
         en: {
-          btn: "📲 Install App",
-          title: "📲 Install WaterTech on iPhone / iPad",
-          s1Chrome: "Tap the Share icon (⬆️) at the top-right of Chrome's address bar.",
-          s1Safari: "Tap the Share icon (⬆️) on Safari's bottom toolbar.",
-          s2: 'Scroll down, tap "Add to Home Screen", then tap Add.',
-          note: "Launching from your Home Screen opens full-screen like a native app and auto-updates."
+          btn: "📲 Get App",
+          title: "📲 Get WaterTech Explained App",
+          apkTitle: "🤖 Native Android App v2.1.0 (Direct APK · 11 MB)",
+          apkSub: "100% Offline 23 Labs · 3D CAD & AutoCAD .DXF · GPS Camera AI Vision · Blower Noise dB · Pipe Slope · SV30 Timer & Widgets.",
+          apkBtn: "⬇ Download Android APK (v2.1.0)",
+          pwaBtn: "⚡ Install Web App (PWA) on Chrome / Desktop",
+          s1Chrome: "On iPhone/iPad (Chrome): tap Share (⬆️) at top-right of the address bar.",
+          s1Safari: "On iPhone/iPad (Safari): tap Share (⬆️) on the bottom toolbar.",
+          s2: 'Scroll down, tap "Add to Home Screen", then tap Add for full-screen app mode.',
+          note: "Android APK note: tap the downloaded file → allow install from browser → auto-syncs new labs via Hybrid OTA."
         },
         es: {
-          btn: "📲 Instalar App",
-          title: "📲 Instalar WaterTech en iPhone / iPad",
-          s1Chrome: "Toca el botón Compartir (⬆️) arriba a la derecha en Chrome.",
-          s1Safari: "Toca el botón Compartir (⬆️) en la barra inferior de Safari.",
-          s2: 'Desliza y selecciona "Añadir a pantalla de inicio" → Añadir.',
-          note: "Se abrirá a pantalla completa como una app nativa y siempre estará actualizada."
+          btn: "📲 App",
+          title: "📲 Instalar WaterTech Explained",
+          apkTitle: "🤖 App Nativa Android v2.1.0 (APK · 11 MB)",
+          apkSub: "23 Labs Offline · 3D CAD & AutoCAD .DXF · Cámara GPS AI Vision · Medidor dB · Pendiente · Temporizador SV30.",
+          apkBtn: "⬇ Descargar APK Android (v2.1.0)",
+          pwaBtn: "⚡ Instalar Web App (PWA)",
+          s1Chrome: "En iPhone/iPad (Chrome): toca Compartir (⬆️) arriba a la derecha.",
+          s1Safari: "En iPhone/iPad (Safari): toca Compartir (⬆️) en la barra inferior.",
+          s2: 'Selecciona "Añadir a pantalla de inicio" → Añadir.',
+          note: "En Android, abre el APK descargado y permite la instalación para usar el modo 100% offline."
         },
         ja: {
-          btn: "📲 アプリ追加",
-          title: "📲 iPhoneのホーム画面にWaterTechを追加",
-          s1Chrome: "Chromeのアドレスバー右上にある共有ボタン（⬆️）をタップします。",
-          s1Safari: "Safariの下部バーにある共有ボタン（⬆️）をタップします。",
-          s2: "下にスクロールして「ホーム画面に追加」→「追加」をタップします。",
-          note: "ホーム画面から開くと全画面のアプリのように快適に使えます。"
+          btn: "📲 アプリ",
+          title: "📲 WaterTech Explained アプリを入手",
+          apkTitle: "🤖 Android ネイティブアプリ v2.1.0 (APK · 11 MB)",
+          apkSub: "完全オフライン23ラボ · 3D CAD & AutoCAD .DXF · GPSカメラAI診断 · 騒音計dB · 勾配計 · SV30タイマー。",
+          apkBtn: "⬇ Android APK をダウンロード (v2.1.0)",
+          pwaBtn: "⚡ Webアプリ (PWA) をインストール",
+          s1Chrome: "iPhone/iPad (Chrome): 右上の共有（⬆️）をタップします。",
+          s1Safari: "iPhone/iPad (Safari): 下部バーの共有（⬆️）をタップします。",
+          s2: "「ホーム画面に追加」→「追加」をタップします。",
+          note: "Android APKはダウンロード後に開いてインストールを許可してください。"
         },
         zh: {
-          btn: "📲 安装应用",
-          title: "📲 将 WaterTech 添加到 iPhone 主屏幕",
-          s1Chrome: "点击 Chrome 地址栏右上角的分享图标（⬆️）。",
-          s1Safari: "点击 Safari 底部工具栏中的分享图标（⬆️）。",
-          s2: '向下滑动选择“添加到主屏幕”，然后点击“添加”。',
-          note: "从主屏幕图标打开即可全屏运行，像原生 App 一样顺滑并自动更新。"
+          btn: "📲 下载应用",
+          title: "📲 获取 WaterTech Explained 应用",
+          apkTitle: "🤖 Android 原生应用 v2.1.0 (直装 APK · 11 MB)",
+          apkSub: "100% 离线 23 实验 · 3D CAD 与 AutoCAD .DXF · GPS 拍照 AI 诊断 · 噪声计 dB · 坡度仪 · SV30 计时器。",
+          apkBtn: "⬇ 下载 Android APK (v2.1.0)",
+          pwaBtn: "⚡ 安装网页应用 (PWA)",
+          s1Chrome: "iPhone/iPad (Chrome)：点击地址栏右上角分享图标（⬆️）。",
+          s1Safari: "iPhone/iPad (Safari)：点击底部工具栏分享图标（⬆️）。",
+          s2: "选择“添加到主屏幕” → 点击“添加”。",
+          note: "Android 安装提示：打开下载的 APK 并允许安装，后续自动离线 OTA 更新。"
         }
       };
 
@@ -2083,20 +2150,30 @@
         return COPY[l] || COPY.en;
       }
 
+      var pwaQuickBtn = document.getElementById("wt-pwa-quick-btn");
+
       function syncInstallLabel() {
         var c = getCurCopy();
         if (btn) btn.textContent = c.btn;
         var t = document.getElementById("wt-ios-title");
+        var at = document.getElementById("wt-apk-title");
+        var as = document.getElementById("wt-apk-sub");
+        var ad = document.getElementById("wt-apk-dl");
         var s1 = document.getElementById("wt-ios-s1");
         var s2 = document.getElementById("wt-ios-s2");
         var nt = document.getElementById("wt-ios-note");
         if (t) t.textContent = c.title;
+        if (at) at.textContent = c.apkTitle;
+        if (as) as.textContent = c.apkSub;
+        if (ad) ad.textContent = c.apkBtn;
+        if (pwaQuickBtn) pwaQuickBtn.textContent = c.pwaBtn;
         if (s1) s1.textContent = isChromeIOS ? c.s1Chrome : c.s1Safari;
         if (s2) s2.textContent = c.s2;
         if (nt) nt.textContent = c.note;
       }
 
-      if (isIOS && !isStandalone && btn) {
+      // Always show Get App button on web browsers (native_app_shell.css hides it inside the Tauri native app)
+      if (!isStandalone && btn) {
         syncInstallLabel();
         btn.style.display = "inline-flex";
       }
@@ -2104,6 +2181,7 @@
       window.addEventListener("beforeinstallprompt", function (e) {
         e.preventDefault();
         deferredPrompt = e;
+        if (pwaQuickBtn) pwaQuickBtn.style.display = "block";
         if (btn) {
           syncInstallLabel();
           btn.style.display = "inline-flex";
@@ -2111,21 +2189,24 @@
       });
       window.addEventListener("appinstalled", function () {
         deferredPrompt = null;
-        if (btn) btn.style.display = "none";
+        if (pwaQuickBtn) pwaQuickBtn.style.display = "none";
       });
       window.addEventListener("watertech:langchange", syncInstallLabel);
-      if (btn) {
+      if (btn && modal) {
         btn.addEventListener("click", function () {
-          if (deferredPrompt) {
-            deferredPrompt.prompt();
-            deferredPrompt.userChoice.finally(function () {
-              deferredPrompt = null;
-              btn.style.display = "none";
-            });
-          } else if (isIOS && modal) {
-            syncInstallLabel();
-            modal.classList.add("open");
-          }
+          syncInstallLabel();
+          if (pwaQuickBtn) pwaQuickBtn.style.display = deferredPrompt ? "block" : "none";
+          modal.classList.add("open");
+        });
+      }
+      if (pwaQuickBtn) {
+        pwaQuickBtn.addEventListener("click", function () {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.finally(function () {
+            deferredPrompt = null;
+            pwaQuickBtn.style.display = "none";
+          });
         });
       }
       if (closeBtn && modal) {
