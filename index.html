@@ -14,7 +14,9 @@
   <meta name="apple-mobile-web-app-title" content="WaterTech" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://api.watertechexplained.tech" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" /></noscript>
   <link rel="canonical" href="https://watertechexplained.tech/" />
   <meta name="theme-color" content="#050d17" />
   <meta name="description" content="23 interactive 60fps wastewater treatment, hydraulics, membrane reuse, and operator exam math simulations built by practicing environmental engineers." />
@@ -675,6 +677,10 @@
       border-color: var(--primary);
       background: var(--card-hover);
       transform: translateY(-2px);
+    }
+    /* Isolate per-card layout/style recalculations without WebKit click-deferral side effects */
+    #lab-grid .card {
+      contain: layout style;
     }
     .card.hidden { display: none; }
     .card-badges {

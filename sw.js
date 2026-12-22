@@ -4,7 +4,7 @@
  * - Caches visited same-origin static assets as offline fallback so installed Android/iOS
  *   PWAs launch fast and reliably in field/plant environments.
  */
-const CACHE_NAME = "watertech-pwa-v10";
+const CACHE_NAME = "watertech-pwa-v11";
 const PRECACHE = [
   "/",
   "/manifest.webmanifest",
@@ -37,6 +37,25 @@ self.addEventListener("fetch", (event) => {
   // Only handle same-origin static files; never intercept Worker API or analytics
   if (url.origin !== self.location.origin) return;
 
+  // CacheFirst for versioned (?v=...) static JS/CSS/font assets for instant repeat loads
+  const isVersionedAsset = url.searchParams.has("v") && /\.(js|css|json|svg|png|webp|woff2)$/i.test(url.pathname);
+  if (isVersionedAsset) {
+    event.respondWith(
+      caches.match(req).then((hit) => {
+        if (hit) return hit;
+        return fetch(req).then((res) => {
+          if (res && res.ok && res.type === "basic") {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(req, clone)).catch(() => {});
+          }
+          return res;
+        });
+      })
+    );
+    return;
+  }
+
+  // NetworkFirst for HTML navigations & unversioned files so updates arrive immediately
   event.respondWith(
     fetch(req)
       .then((res) => {
