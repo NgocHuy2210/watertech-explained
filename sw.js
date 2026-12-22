@@ -4,7 +4,7 @@
  * - Caches visited same-origin static assets as offline fallback so installed Android/iOS
  *   PWAs launch fast and reliably in field/plant environments.
  */
-const CACHE_NAME = "watertech-pwa-v14";
+const CACHE_NAME = "watertech-pwa-v15";
 const PRECACHE = [
   "/",
   "/manifest.webmanifest",

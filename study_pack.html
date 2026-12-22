@@ -1045,10 +1045,15 @@
       <button type="button" class="vip-pill" id="vip-status-pill">🔒 Preview Mode · Unlock VIP</button>
     </div>
     <div class="tb-right">
-      <div class="lang-toggle" role="group" aria-label="Language">
-        <button type="button" id="lang-vi" aria-pressed="true">🇻🇳 VI (SI/QCVN)</button>
-        <button type="button" id="lang-en" aria-pressed="false">🇺🇸 EN (US/SI)</button>
-        <button type="button" id="lang-ar" aria-pressed="false">🇸🇦 العربية</button>
+      <div class="lang-toggle" role="group" aria-label="Language" style="padding:2px 6px;">
+        <select id="sp-lang-select" aria-label="Study Pack Language" style="background:transparent;color:var(--fg);border:none;font:700 12.5px var(--sans);padding:5px 4px;outline:none;cursor:pointer;">
+          <option value="vi">🇻🇳 Tiếng Việt (SI/QCVN)</option>
+          <option value="en">🇺🇸 English (US/SI)</option>
+          <option value="es">🇪🇸 Español (SI/ISO)</option>
+          <option value="ja">🇯🇵 日本語 (SI/JSWA)</option>
+          <option value="zh">🇨🇳 中文 (SI/GB)</option>
+          <option value="ar">🇸🇦 العربية (SI/ISO)</option>
+        </select>
       </div>
       <a href="assets/formula_map.html" target="_blank" rel="noopener" class="btn" id="btn-1page">📄 1-Page Map</a>
       <button type="button" class="btn btn-ok" id="btn-print-pdf">🖨️ Save Full PDF</button>
@@ -1148,7 +1153,7 @@
   <script src="assets/study_pack_data.js?v=3"></script>
   <script src="assets/i18n.js?v=46" defer></script>
   <script src="assets/vip_hub.js?v=30" defer></script>
-  <script src="assets/study_coach.js?v=7" defer></script>
+  <script src="assets/study_coach.js?v=8" defer></script>
   <script src="assets/watertech_chat.js?v=24" defer></script>
   <script>
     (function () {
@@ -1163,7 +1168,8 @@
 
       const urlLang = (new URLSearchParams(location.search).get("lang") || "").toLowerCase();
       const savedLang = (localStorage.getItem("wt_lang") || "vi").toLowerCase();
-      let lang = ["en", "vi", "ar"].includes(urlLang) ? urlLang : (savedLang === "vi" ? "vi" : (savedLang === "ar" ? "ar" : "en"));
+      const ALL_SP_LANGS = ["vi", "en", "es", "ja", "zh", "ar"];
+      let lang = ALL_SP_LANGS.includes(urlLang) ? urlLang : (ALL_SP_LANGS.includes(savedLang) ? savedLang : "en");
       let modFilter = "all";
       let probFilter = "all";
 
@@ -1320,6 +1326,126 @@
           quizRetryMissed: (n) => `🔁 أعد تدريب ${n} سؤالاً خاطئاً`,
           quizBackLobby: "→ العودة لأوضاع الاختبار",
           quizDomainBreakdown: "الدقة حسب المجال الهندسي:",
+        },
+        es: {
+          back: "← WaterTech Web Lab",
+          mapBtn: "📄 Mapa 1 página",
+          printBtn: "🖨️ Imprimir / PDF",
+          kicker: "★ WATERTECH VIP VISUAL STUDY PACK",
+          title: "Manual de Fórmulas, 25 Trampas de Examen y Simulador PTAR",
+          sub: "12 módulos de fórmulas y criterios de diseño, 25 problemas resueltos paso a paso, examen simulado interactivo y 6 calculadoras offline.",
+          stMods: "Módulos", stProbs: "Problemas", stQuiz: "Preguntas", stCalcs: "Calculadoras",
+          tabs: ["🧭 Plan IA y Tarjetas", "📘 Manual 12 Módulos", "🧠 25 Trampas", "🎯 Examen Simulado", "🧮 6 Calculadoras Offline"],
+          vipActive: "⭐ VIP Desbloqueado",
+          vipPreview: "🔒 Vista previa · Activar VIP",
+          modFreeNote: "Vista previa: 3/12 módulos · VIP desbloquea los 12 módulos e impresión PDF.",
+          modVipNote: "✅ VIP Activo — los 12/12 módulos y exportación PDF desbloqueados.",
+          expandAll: "Expandir todo", collapseAll: "Contraer todo",
+          cats: {
+            all: "Todo", loading: "Cargas y Lab", biology: "Biología y F/M/SRT",
+            pretreat: "Pretratamiento", chemical: "Químicos y Cl₂", sludge: "Lodos y Sólidos",
+            hydraulics: "Hidráulica y VFD", reuse: "Reúso", standards: "Normas y Civil",
+          },
+          trapPrefix: "⚠️ ", formulaLbl: "Fórmula clave", stepTitle: "Solución paso a paso:", ansLbl: "Respuesta:",
+          freeTag: "Gratis", vipTag: "VIP", lockTitle: "Incluido en WaterTech VIP Study Pack",
+          lockBtn: "⚡ Activar VIP ($12)", lockKeyBtn: "🔑 Ingresar clave VIP",
+          calcNote: "Funciona 100% offline en campo. Calculadoras #1–#2 gratis; VIP desbloquea las 6.",
+          ctaTitle: "⚡ Desbloquea VIP Study Pack + 200 preguntas AI/día + Diseñador 3D",
+          ctaDesc: "Pago único ($12) — desbloquea 12 módulos PDF, 25 problemas, examen de 25 preguntas y 6 calculadoras.",
+          ctaBuy: "⚡ Activar VIP →", ctaKey: "🔑 Clave VIP",
+          quizQuickTitle: "⚡ Diagnóstico Rápido (5 preguntas · Gratis)",
+          quizQuickDesc: "Pon a prueba 5 trampas clásicas de operador con explicación instantánea.",
+          quizQuickBtn: "Iniciar 5 preguntas gratis →",
+          quizFullTitle: "🏆 Examen Completo (25 preguntas · 30 min · VIP)",
+          quizFullDesc: "Simulacro cronometrado de 25 preguntas en las 6 áreas con repaso de fallos.",
+          quizFullBtn: "Iniciar Examen de 25 preguntas →",
+          quizBest: "Tu mejor puntaje:", quizNoBest: "Sin intentos aún",
+          quizQuestionOf: (i, n) => `Pregunta ${i} de ${n}`, quizScore: (s) => `Aciertos: ${s}`,
+          quizNext: "Siguiente →", quizFinish: "Ver resultados →",
+          quizResultTitle: "Resultado del Examen",
+          quizPass: "🎉 APROBADO (≥ 70%)!", quizNeedWork: "📘 SIGUE PRACTICANDO — Revisa los errores abajo.",
+          quizRetryMissed: (n) => `🔁 Practicar ${n} fallos`, quizBackLobby: "← Volver a modos",
+          quizDomainBreakdown: "Precisión por área:",
+        },
+        ja: {
+          back: "← WaterTech Web Lab",
+          mapBtn: "📄 1枚公式マップ",
+          printBtn: "🖨️ 印刷 / PDF保存",
+          kicker: "★ WATERTECH VIP VISUAL STUDY PACK",
+          title: "水処理公式ハンドブック・25難問解説＆模擬試験",
+          sub: "12章の設計公式・落とし穴解説、25問のステップ解法、採点付き模擬試験、オフライン計算ツール6種を収録。",
+          stMods: "章", stProbs: "解説問題", stQuiz: "模試問題", stCalcs: "計算機",
+          tabs: ["🧭 AI学習計画＆カード", "📘 12章ハンドブック", "🧠 25の計算罠", "🎯 採点模擬試験", "🧮 オフライン計算6種"],
+          vipActive: "⭐ VIP 全機能解放中",
+          vipPreview: "🔒 プレビュー · VIPを解放",
+          modFreeNote: "無料版は3/12章を閲覧可能 · VIPで全12章とPDF印刷を解放。",
+          modVipNote: "✅ VIP有効 — 全12章と高精細PDF出力が利用可能です。",
+          expandAll: "すべて展開", collapseAll: "すべて閉じる",
+          cats: {
+            all: "すべて", loading: "負荷・水質", biology: "生物処理・F/M/SRT",
+            pretreat: "前処理", chemical: "薬注・塩素", sludge: "汚泥処理",
+            hydraulics: "水理・VFD", reuse: "再生水利用", standards: "基準・土木",
+          },
+          trapPrefix: "⚠️ ", formulaLbl: "基本公式", stepTitle: "ステップ解説:", ansLbl: "解答:",
+          freeTag: "無料", vipTag: "VIP", lockTitle: "WaterTech VIP Study Pack 限定",
+          lockBtn: "⚡ VIPを解放 ($12)", lockKeyBtn: "🔑 VIPキー入力",
+          calcNote: "現場でも完全オフライン動作。#1〜#2無料、VIPで全6種解放。",
+          ctaTitle: "⚡ VIP Study Pack + 1日200回AI + 3D設計ツールを解放",
+          ctaDesc: "買い切り($12)で全12章PDF・25難問・25問模試・6種計算機を永久利用。",
+          ctaBuy: "⚡ VIPを解放 →", ctaKey: "🔑 VIPキー",
+          quizQuickTitle: "⚡ クイック診断 (5問 · 無料)",
+          quizQuickDesc: "代表的な運転・設計の落とし穴5問を即時採点＆解説。",
+          quizQuickBtn: "無料5問テスト開始 →",
+          quizFullTitle: "🏆 総合模擬試験 (25問 · 30分 · VIP)",
+          quizFullDesc: "全6分野25問の時間制限テスト＋分野別分析・誤答リトライ機能付き。",
+          quizFullBtn: "25問模試を開始 →",
+          quizBest: "自己ベスト:", quizNoBest: "未受験",
+          quizQuestionOf: (i, n) => `第 ${i} / ${n} 問`, quizScore: (s) => `正解: ${s}`,
+          quizNext: "次の問題 →", quizFinish: "結果を見る →",
+          quizResultTitle: "模擬試験スコアカード",
+          quizPass: "🎉 合格水準 (70%以上)!", quizNeedWork: "📘 もう少し — 下の誤答解説を復習しましょう！",
+          quizRetryMissed: (n) => `🔁 誤答 ${n} 問のみ再挑戦`, quizBackLobby: "← モード選択へ戻る",
+          quizDomainBreakdown: "分野別正答率:",
+        },
+        zh: {
+          back: "← WaterTech 实验室",
+          mapBtn: "📄 1页公式图",
+          printBtn: "🖨️ 打印 / 保存PDF",
+          kicker: "★ WATERTECH VIP 视觉学习宝典",
+          title: "污水处理公式手册、25道经典避坑题与模拟考场",
+          sub: "完整 12 章核心公式与设计避坑手册、25 道分步精解、自动判分模拟考试及 6 款现场离线计算器。",
+          stMods: "章节", stProbs: "避坑精解", stQuiz: "模考题", stCalcs: "计算器",
+          tabs: ["🧭 AI 学习路线与卡片", "📘 12章手册", "🧠 25道避坑题", "🎯 模拟考试", "🧮 6款离线计算器"],
+          vipActive: "⭐ VIP 全套已解锁",
+          vipPreview: "🔒 试看模式 · 解锁 VIP",
+          modFreeNote: "免费试看 3/12 章 · VIP 解锁全部 12 章与多页 PDF 打印。",
+          modVipNote: "✅ VIP 已激活 — 全部 12 章与 PDF 导出已解锁。",
+          expandAll: "全部展开", collapseAll: "全部收起",
+          cats: {
+            all: "全部", loading: "负荷与化验", biology: "生化与 F/M/SRT",
+            pretreat: "预处理", chemical: "加药与氯消毒", sludge: "污泥与脱水",
+            hydraulics: "水力与变频", reuse: "中水回用", standards: "规范与土建",
+          },
+          trapPrefix: "⚠️ ", formulaLbl: "标准公式", stepTitle: "分步解析:", ansLbl: "答案:",
+          freeTag: "免费", vipTag: "VIP", lockTitle: "WaterTech VIP 学习宝典专享",
+          lockBtn: "⚡ 解锁 VIP ($12 终身)", lockKeyBtn: "🔑 输入 VIP 密钥",
+          calcNote: "100% 浏览器离线运行，适合现场使用。免费开放 #1–#2；VIP 解锁全部 6 款。",
+          ctaTitle: "⚡ 解锁全套 VIP 学习宝典 + 每日 200 次 AI + 3D 工艺生成器",
+          ctaDesc: "一次买断 ($12) — 解锁全部 12 章 PDF 手册、25 道精解、25 题计时模考与 6 款离线计算器。",
+          ctaBuy: "⚡ 立即解锁 VIP →", ctaKey: "🔑 输入密钥",
+          quizQuickTitle: "⚡ 快速诊断测验 (5题 · 免费)",
+          quizQuickDesc: "快速检测 5 道经典运行与设计陷阱题，即时判分与解析。",
+          quizQuickBtn: "开始 5 题免费测验 →",
+          quizFullTitle: "🏆 综合全真模拟考 (25题 · 30分钟 · VIP)",
+          quizFullDesc: "覆盖 6 大污水处理核心模块的 25 题计时考试，含错题重练模式。",
+          quizFullBtn: "开始 25 题模拟考 →",
+          quizBest: "个人最高分:", quizNoBest: "暂无记录",
+          quizQuestionOf: (i, n) => `第 ${i} / ${n} 题`, quizScore: (s) => `正确: ${s}`,
+          quizNext: "下一题 →", quizFinish: "交卷查看成绩 →",
+          quizResultTitle: "模拟考试成绩单",
+          quizPass: "🎉 恭喜通过 (≥ 70%)!", quizNeedWork: "📘 继续巩固 — 查看下方错题解析！",
+          quizRetryMissed: (n) => `🔁 专练 ${n} 道错题`, quizBackLobby: "← 返回考试模式",
+          quizDomainBreakdown: "各模块正确率:",
         },
       };
 
@@ -2174,10 +2300,8 @@
         const s = STR[lang] || STR.en;
         const vip = isVip();
         document.documentElement.lang = lang;
-        document.getElementById("lang-vi").setAttribute("aria-pressed", lang === "vi" ? "true" : "false");
-        document.getElementById("lang-en").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
-        const arBtn = document.getElementById("lang-ar");
-        if (arBtn) arBtn.setAttribute("aria-pressed", lang === "ar" ? "true" : "false");
+        const spSel = document.getElementById("sp-lang-select");
+        if (spSel) spSel.value = lang;
 
         document.getElementById("back-link").textContent = s.back;
         document.getElementById("btn-1page").textContent = s.mapBtn;
@@ -2212,13 +2336,20 @@
         renderCalculators();
       }
 
-      document.getElementById("lang-vi").addEventListener("click", () => { lang = "vi"; localStorage.setItem("wt_lang", "vi"); if (window.WaterTechI18n) window.WaterTechI18n.setLang("vi"); renderAll(); });
-      document.getElementById("lang-en").addEventListener("click", () => { lang = "en"; localStorage.setItem("wt_lang", "en"); if (window.WaterTechI18n) window.WaterTechI18n.setLang("en"); renderAll(); });
-      const langArBtn = document.getElementById("lang-ar");
-      if (langArBtn) langArBtn.addEventListener("click", () => { lang = "ar"; localStorage.setItem("wt_lang", "ar"); if (window.WaterTechI18n) window.WaterTechI18n.setLang("ar"); renderAll(); });
+      const spLangSelect = document.getElementById("sp-lang-select");
+      if (spLangSelect) {
+        spLangSelect.addEventListener("change", () => {
+          const nl = spLangSelect.value;
+          if (!ALL_SP_LANGS.includes(nl)) return;
+          lang = nl;
+          localStorage.setItem("wt_lang", nl);
+          if (window.WaterTechI18n) window.WaterTechI18n.setLang(nl);
+          renderAll();
+        });
+      }
       window.addEventListener("watertech:langchange", (ev) => {
         const nl = (ev && ev.detail && ev.detail.lang) || localStorage.getItem("wt_lang") || "en";
-        const mapped = nl === "vi" ? "vi" : (nl === "ar" ? "ar" : "en");
+        const mapped = ALL_SP_LANGS.includes(nl) ? nl : "en";
         if (mapped !== lang) {
           lang = mapped;
           renderAll();
