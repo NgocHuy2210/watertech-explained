@@ -142,12 +142,36 @@
       ccShow: "显示字幕",
       ccHide: "隐藏字幕",
     },
+    ar: {
+      btn: "جولة صوتية 60ث",
+      sub: "عرض تلقائي · 4 خطوات",
+      btnTitle: "ابدأ جولة صوتية تفاعلية مدتها 60 ثانية مع عرض تلقائي",
+      collapseTitle: "تصغير إلى فقاعة",
+      expandTitle: "فتح جولة 60 ثانية",
+      loading: "جارٍ تحميل الصوت...",
+      studioHd: "صوت استوديو عالي الدقة",
+      readAlong: "صامت · وضع النص",
+      fallback: "عرض تلقائي بالترجمة",
+      paused: "متوقف مؤقتاً",
+      doneTitle: "اكتملت جولة الـ 60 ثانية!",
+      doneText: "يمكنك الآن تعديل عناصر التحكم أدناه بحرية أو سؤال المعلم الذكي.",
+      replay: "إعادة",
+      close: "إغلاق",
+      prev: "السابق",
+      next: "التالي",
+      play: "متابعة",
+      pause: "إيقاف مؤقت",
+      mute: "كتم",
+      unmute: "تشغيل الصوت",
+      ccShow: "إظهار النص",
+      ccHide: "إخفاء النص",
+    },
   };
 
   function getLang() {
     try {
       const l = (window.WaterTechI18n && window.WaterTechI18n.getLang && window.WaterTechI18n.getLang()) ||
-        localStorage.getItem("watertech_lang") || "en";
+        localStorage.getItem("wt_lang") || localStorage.getItem("watertech_lang") || "en";
       return UI[l] ? l : "en";
     } catch (_) {
       return "en";

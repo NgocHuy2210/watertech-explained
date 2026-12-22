@@ -2119,7 +2119,7 @@
         raw = new URLSearchParams(location.search).get("lang") || localStorage.getItem("wt_lang") || "en";
       }
       var base = String(raw || "en").toLowerCase().slice(0, 2);
-      return ["vi", "en", "es", "ja", "zh"].indexOf(base) !== -1 ? base : "en";
+      return ["vi", "en", "es", "ja", "zh", "ar"].indexOf(base) !== -1 ? base : "en";
     } catch (_) {
       return "en";
     }
@@ -2160,6 +2160,13 @@
       b3Vip: "📐 导出 .DXF ★", b3Lock: "🔒 AutoCAD .DXF (VIP)",
       c1Vip: "📑 成套图纸PDF + 清单 ★", c1Lock: "🔒 成套图纸PDF + 清单 (VIP)",
       c2Vip: "💰 工程总概算 PDF/CSV ★", c2Lock: "🔒 工程总概算 PDF/CSV (VIP)",
+    },
+    ar: {
+      b1Vip: "📑 حزمة رسومات PDF ★", b1Lock: "🔒 حزمة رسومات PDF (VIP)",
+      b2Vip: "💰 جدول الكميات PDF/CSV ★", b2Lock: "🔒 جدول الكميات (VIP)",
+      b3Vip: "📐 تصدير AutoCAD .DXF ★", b3Lock: "🔒 AutoCAD .DXF (VIP)",
+      c1Vip: "📑 رسومات PDF + كميات ★", c1Lock: "🔒 رسومات PDF + كميات (VIP)",
+      c2Vip: "💰 جدول الكميات العام PDF/CSV ★", c2Lock: "🔒 جدول الكميات العام (VIP)",
     }
   };
 

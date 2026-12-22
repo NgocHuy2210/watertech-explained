@@ -225,6 +225,17 @@
         { title: "高氨氮废水硝化碱度平衡与膜生物反应器（MBR）低碳运行成为行业关注焦点。", source: "WaterTech Desk", link: "https://watertechexplained.tech/simulations/custom_process_builder.html?lang=zh" },
       ],
     },
+    {
+      code: "sa",
+      flag: "🇸🇦",
+      label: "العربية (MENA)",
+      speechLang: "ar-SA",
+      intro: "مرحباً بكم في إذاعة WaterTech للأخبار البيئية 104.7 FM، إليكم أبرز أخبار معالجة المياه والتحلية.",
+      fallback: [
+        { title: "تسارع مشاريع تحلية المياه بالتناضح العكسي (RO) وإعادة استخدام المياه المعالجة في محطات الشرق الأوسط.", source: "WaterTech Desk", link: "https://watertechexplained.tech/?lang=ar" },
+        { title: "تحسين كفاءة التهوية في أحواض الحمأة المنشطة ومفاعلات MBR لخفض استهلاك الطاقة.", source: "WaterTech Desk", link: "https://watertechexplained.tech/simulations/mbr_fouling_lab.html?lang=ar" },
+      ],
+    },
   ];
 
   const UI_I18N = {
@@ -298,6 +309,20 @@
       readMore: "原文 ↗",
       hint: "按键盘 R 键随时切换电台频道",
     },
+    ar: {
+      radioTitle: "WATERTECH FM · راديو التركيز",
+      musicSec: "🎵 قنوات الموسيقى (6 أنماط)",
+      newsSec: "🎙️ إذاعة الأخبار البيئية المباشرة",
+      countryLbl: "المنطقة:",
+      off: "إيقاف الراديو",
+      ready: "راديو FM",
+      nextStory: "⏭ الخبر التالي",
+      voiceOn: "🔊 المذيع مفعّل",
+      voiceOff: "🔇 موسيقى فقط",
+      loadingNews: "جارٍ التقاط أخبار المياه والبيئة…",
+      readMore: "المصدر ↗",
+      hint: "اضغط مفتاح R لتبديل المحطة بسرعة",
+    },
   };
 
   function getLang() {
@@ -314,6 +339,7 @@
     if (lang === "es") return "es";
     if (lang === "ja") return "ja";
     if (lang === "zh") return "zh";
+    if (lang === "ar") return "sa";
     return "us";
   }
 
@@ -1059,6 +1085,9 @@
       zh: withIntro
         ? `${cfg.intro} 第一条新闻：`
         : `下一条新闻：`,
+      sa: withIntro
+        ? `${cfg.intro} الخبر الأول${src ? ` من ${src}` : ""}:`
+        : `الخبر التالي${src ? ` من ${src}` : ""}:`,
     };
     const lead = leadMap[cfg.code] || leadMap.us;
     const body = item.summary && item.summary.length > 20 ? item.summary : "";

@@ -323,6 +323,13 @@
       lightGroup: "☀️ 浅色主题",
       btnLabel: "主题",
     },
+    ar: {
+      btnTitle: "تغيير المظهر (فاتح / داكن)",
+      quickTitle: "تبديل سريع بين الفاتح والداكن",
+      darkGroup: "🌙 مظاهر داكنة",
+      lightGroup: "☀️ مظاهر فاتحة",
+      btnLabel: "المظهر",
+    },
   };
 
   function getLang() {

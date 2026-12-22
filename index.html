@@ -41,7 +41,7 @@
     "url": "https://watertechexplained.tech/",
     "applicationCategory": "EducationalApplication",
     "operatingSystem": "Web Browser",
-    "inLanguage": ["en", "vi", "es", "ja", "zh"],
+    "inLanguage": ["en", "vi", "es", "ja", "zh", "ar"],
     "description": "Interactive 60fps wastewater treatment, water reuse, and process engineering simulation workbench with Deep-RAG AI Tutor, 2D/3D Process Builder, and Study Pack.",
     "image": "https://watertechexplained.tech/assets/og_cover_1200x630.jpg",
     "offers": {
@@ -889,9 +889,12 @@
       }
     }
     @container topbar (max-width: 600px) {
-      .wt-lang-more,
       #open-ai-btn {
         display: none !important;
+      }
+      .wt-lang-more {
+        padding: 3px 6px;
+        font-size: 10.5px;
       }
     }
   </style>
@@ -1771,6 +1774,25 @@
           preHosp: "🏥 医院高氨氮 330 m³/d",
           preInd: "🏭 工业园区 700 m³/d",
         },
+        ar: {
+          stdPill: "ISO / WHO / EPA / TITLE 22",
+          cmdTitle: "مساعد هندسة المياه WaterTech · جاهز (245+ بطاقة معيارية ومعادلات)",
+          cmdPh: "اسأل عن المعادلات (7.14، 8.34، SVI)، حدود التصريف، تشخيص انتفاخ الحمأة أو تصميم محطة...",
+          cmdGo: "اسأل AI ←",
+          chips: {
+            size: ["📐 تصميم محطة 500 m³/d", null],
+            permit: ["📋 فحص حدود التصريف", "قارن حدود التصريف القياسية ومعايير إعادة استخدام المياه (COD، BOD5، TSS، NH4-N، العكارة)."],
+            trouble: ["🔧 تشخيص انتفاخ الحمأة / SVI", "تجاوز SVI في حوض الترسيب 200 mL/g — اشرح الفرق بين الانتفاخ الخيطي وطفو الحمأة وخطة الإنقاذ خلال 24 ساعة."],
+            voice: ["🎧 صوت حر ثنائي الاتجاه", null],
+          },
+          eyebrow: "منصة التصميم الرئيسية · DWG-00 · CAD 2D + نموذج 3D",
+          wbTitle: "مصمم محطات المعالجة البارامتري، مقارنة A مقابل B وتقرير BOD PDF من 4 صفحات",
+          wbDesc: "احسب التدفق التصميمي وحجّم جميع الأحواض ونوافخ الهواء N+1، وقارن تكلفة التشغيل OPEX/m³ بين MBBR/MBR/SBR/CAS مع فحص المراجعة وتصدير تقرير BOD PDF.",
+          wbLaunch: "⚡ افتح مصمم المحطات ←",
+          preResort: "🏨 منتجع 180 m³/d",
+          preHosp: "🏥 مستشفى 330 m³/d",
+          preInd: "🏭 صناعي 700 m³/d",
+        },
       };
 
       function getCurLang() {
@@ -2226,6 +2248,21 @@
           s1Safari: "iPhone/iPad (Safari)：点击底部工具栏分享图标（⬆️）。",
           s2: "选择“添加到主屏幕” → 点击“添加”。",
           note: "Android 安装提示：打开下载的 APK 并允许安装，后续自动离线 OTA 更新。"
+        },
+        ar: {
+          btn: "📲 تحميل APK",
+          heroDl: "⬇ تحميل تطبيق Android APK v2.1.0 (11 MB · مجاني)",
+          heroGuide: "📱 دليل iPhone / التثبيت",
+          heroMeta: "دون اتصال 100% · 23 مختبراً · تصدير 3D .DXF · كاميرا AI · قياس الضوضاء والميل",
+          title: "📲 احصل على تطبيق WaterTech Explained",
+          apkTitle: "🤖 تطبيق Android الأصلي v2.1.0 (ملف APK مباشر · 11 MB)",
+          apkSub: "23 مختبراً دون اتصال 100% · تصدير 3D CAD و AutoCAD .DXF · كاميرا GPS مع AI Vision لـ SV30 · مقياس ضوضاء dB · ميزان ميل 2D · مؤقت SV30.",
+          apkBtn: "⬇ تحميل Android APK (v2.1.0)",
+          pwaBtn: "⚡ تثبيت تطبيق الويب (PWA) على Chrome / الحاسوب",
+          s1Chrome: "على iPhone/iPad (Chrome): اضغط زر المشاركة (⬆️) أعلى شريط العنوان.",
+          s1Safari: "على iPhone/iPad (Safari): اضغط زر المشاركة (⬆️) في الشريط السفلي.",
+          s2: 'اختر "إضافة إلى الشاشة الرئيسية" (Add to Home Screen) ثم اضغط إضافة.',
+          note: "ملاحظة تثبيت APK على Android: افتح الملف بعد التحميل ← اسمح بالتثبيت من المتصفح ← تتحدث المختبرات واللغات تلقائياً عبر OTA."
         }
       };
 
@@ -2320,10 +2357,10 @@
       document.head.appendChild(gc);
     }
   </script>
-  <script defer src="assets/theme.js?v=8"></script>
-  <script defer src="assets/i18n.js?v=44"></script>
-  <script defer src="assets/focus_audio.js?v=7"></script>
-  <script defer src="assets/vip_hub.js?v=29"></script>
-  <script defer src="assets/watertech_chat.js?v=23"></script>
+  <script defer src="assets/theme.js?v=9"></script>
+  <script defer src="assets/i18n.js?v=45"></script>
+  <script defer src="assets/focus_audio.js?v=8"></script>
+  <script defer src="assets/vip_hub.js?v=30"></script>
+  <script defer src="assets/watertech_chat.js?v=24"></script>
 </body>
 </html>

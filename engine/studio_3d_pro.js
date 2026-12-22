@@ -460,7 +460,7 @@
         raw = new URLSearchParams(location.search).get("lang") || localStorage.getItem("wt_lang") || "en";
       }
       var base = String(raw || "en").toLowerCase().slice(0, 2);
-      return ["vi", "en", "es", "ja", "zh"].indexOf(base) !== -1 ? base : "en";
+      return ["vi", "en", "es", "ja", "zh", "ar"].indexOf(base) !== -1 ? base : "en";
     } catch (_) {
       return "en";
     }
@@ -642,6 +642,41 @@
         anoxic: "缺氧池 Anoxic", clar: "二沉池", aop: "高级氧化 AOP",
         reuse: "UF + RO 回用", disinf: "消毒池 (Cl₂/UV)", sludge: "污泥浓缩池", sludge_hold: "污泥浓缩池",
         bio_MBBR: "MBBR 生化池", bio_MBR: "MBR 膜池", bio_SBR: "SBR 反应池", bio_CAS: "好氧池 CAS"
+      }
+    },
+    ar: {
+      building: "جارٍ بناء الاستوديو ثلاثي الأبعاد دون اتصال…",
+      camIso: "🧊 منظور 3D", camTop: "🗺️ مسقط أفقي", camSide: "✂️ مقطع", camWalk: "🚶 تجوّل",
+      dimSmart: "📏 أبعاد: ذكية", dimOverall: "📏 أبعاد: كلية", dimOff: "📏 أبعاد: إخفاء",
+      spin: "🔄 دوران تلقائي", savePng: "📷 حفظ صورة 3D",
+      slice: "✂️ شريحة قطع", axisX: "طولي", axisY: "عمقي",
+      depthLbl: "↕ العمق H", depthTip: "العمق الخارجي H (زيادة العمق تقلل المساحة مع ثبات الحجم الفعال)",
+      depthReset: "اضغط للاستعادة الافتراضية",
+      landBtn: "📐 الأرض (م)", autoFit: "⚡ ملاءمة تلقائية",
+      plantL: "طول L", plantB: "عرض B", plantH: "ارتفاع H",
+      siteLbl: "الموقع", outerShort: "خارجي",
+      fits: "✓ ملائم للأرض", spare: "فائض", over: "⚠️ يتجاوز",
+      pinnedTag: "📌 محدد", autoTag: "🎯 تركيز تلقائي", zoomBtn: "🔍 تقريب",
+      civilRow: "🏗️ مدني (أبعاد خارجية)", procRow: "⚗️ عمليات (أبعاد صافية)", wallLbl: "جدار",
+      legTitle: "📖 دليل الرموز",
+      legOverallK: "L, B, H", legOverallV: "الأبعاد الخرسانية الخارجية الكلية للمحطة (مدني)",
+      legSiteK: "الموقع (م)", legSiteV: "حدود الأرض المتاحة (الطول × العرض)",
+      legCivilK: "l, b (خارجي)", legCivilV: "الأبعاد الخارجية للحوض شاملة سُمك الجدار t",
+      legProcK: "Hw / FB", legProcV: "عمق المياه الفعال / الخلوص العلوي (عمليات)",
+      legHrtK: "HRT (h)", legHrtV: "زمن المكوث الهيدروليكي = الحجم الفعال / Q",
+      legWallK: "t (m)", legWallV: "سُمك الجدار الخرساني (الصافي = الخارجي − 2t)",
+      kpiFlow: "التدفق / التقنية", kpiVol: "الحجم / المساحة",
+      roofHouseLbl: "غرفة النوافخ والتحكم",
+      pdfSaved: "✅ تم حفظ PDF: ", pdfErr: "⚠️ خطأ في تصدير PDF: ", csvSaved: "✅ تم حفظ الملف: ",
+      layerLbl: "الطبقات:", laySite: "🗺️ الموقع", layCivil: "🧱 مدني", layProc: "💧 عمليات", layMe: "⚙️ ميكانيك", layElec: "⚡ كهرباء/PLC",
+      btnDossier: "📑 حزمة رسومات PDF", btnDxf: "📐 AutoCAD .DXF", btnMasterEst: "💰 جدول الكميات",
+      ocLbl: "OC-101 · إزالة الروائح", chLbl: "CH-201 · حقن الكلور", sdLbl: "SD-301 · نزع ماء الحمأة", mccLbl: "MCC-401 · لوحة PLC",
+      tanks: {
+        screen: "مصافي دقيقة وحوض رمال", neut: "معادلة pH", eq: "حوض الموازنة (EQ)",
+        coag: "تخثير وترسيب كيميائي", daf: "وحدة تعويم DAF", uasb: "مفاعل لاهوائي UASB",
+        anoxic: "حوض نقص الأكسجين", clar: "حوض الترسيب الثانوي", aop: "أكسدة متقدمة AOP",
+        reuse: "ترشيح فائق UF + RO", disinf: "تطهير (Cl₂/UV)", sludge: "خزان تكثيف الحمأة", sludge_hold: "خزان تكثيف الحمأة",
+        bio_MBBR: "مفاعل حيوي MBBR", bio_MBR: "مفاعل غشائي MBR", bio_SBR: "مفاعل دفعات SBR", bio_CAS: "حمأة منشطة CAS"
       }
     }
   };
