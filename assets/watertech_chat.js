@@ -1592,10 +1592,385 @@
     }
   }
 
-  function localSearchKB(kb, query, activePage) {
+  function detectQueryLang(query, uiLang) {
+    const raw = String(query || "");
+    if (/[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]/i.test(raw)) {
+      return "vi";
+    }
+    const f = foldOfflineText(raw);
+    if (/\b(la gi|bao nhieu|cach tinh|tai sao|vi sao|nhu the nao|o dau|nuoc thai|be lang|bun noi|do kiem|thoi khi|khu trung|lang cat|day noi|mang loc|tieu chuan|quy chuan)\b/.test(f)) {
+      return "vi";
+    }
+    return String(uiLang || "en").toLowerCase().slice(0, 2);
+  }
+
+  /* ── Built-in Bilingual Engineering Glossary (Instant crisp answers for "X là gì?" / "What is X?" offline) ── */
+  const OFFLINE_GLOSSARY = [
+    {
+      keys: ["mlss", "mlvss", "mixed liquor", "bun hoat tinh lo lung", "nong do bun"],
+      lab_url: "simulations/aerotank_ecosystem.html",
+      vi: {
+        title: "MLSS & MLVSS — Nồng độ bùn hoạt tính trong bể sinh học",
+        summary: "**MLSS** (Mixed Liquor Suspended Solids) là tổng nồng độ chất rắn lơ lửng (sinh khối vi sinh + chất rắn trơ) trong hỗn hợp nước–bùn ở bể hiếu khí (Aerotank, SBR, MBR). **MLVSS** là phần chất rắn bay hơi (sinh khối vi sinh thực sự hoạt động), thường chiếm **70–80% MLSS**.",
+        constants: "CAS / Aerotank: 2.000–4.000 mg/L · SBR: 2.500–4.500 mg/L · MBR (màng lọc): 8.000–12.000 mg/L · Công thức: SVI = SV30 × 1.000 / MLSS; F/M = (Q × BOD) / (V × MLVSS)",
+        tip: "MLSS quá cao (>4.500 mg/L ở CAS) gây quá tải bể lắng thứ cấp; quá thấp (<1.500 mg/L) dễ sốc tải và trôi vi khuẩn nitrat hóa.",
+      },
+      en: {
+        title: "MLSS & MLVSS — Mixed Liquor Suspended Solids",
+        summary: "**MLSS** is the total suspended solids concentration (biomass + inert solids) inside an aeration basin. **MLVSS** (volatile fraction, typically **70–80% of MLSS**) represents active microorganisms.",
+        constants: "CAS: 2,000–4,000 mg/L · SBR: 2,500–4,500 mg/L · MBR: 8,000–12,000 mg/L · SVI = SV30 × 1,000 / MLSS; F/M = (Q × BOD) / (V × MLVSS)",
+        tip: "Excess MLSS overloads secondary clarifiers; low MLSS risks washout of slow-growing nitrifiers.",
+      },
+    },
+    {
+      keys: ["sv30", "svi", "chi so the tich bun", "lang bun 30 phut"],
+      lab_url: "simulations/aerotank_ecosystem.html",
+      vi: {
+        title: "SV30 & SVI — Thí nghiệm lắng 30 phút & Chỉ số thể tích bùn",
+        summary: "**SV30** (mL/L) là thể tích bùn lắng sau 30 phút trong ống đong 1 lít lấy từ cuối bể hiếu khí. **SVI** (Sludge Volume Index, mL/g) là thể tích (mL) chiếm chỗ của 1 gam bùn khô sau 30 phút lắng — thước đo nhanh nhất khả năng lắng của bùn hoạt tính.",
+        constants: "SVI = (SV30 [mL/L] × 1.000) / MLSS [mg/L] · Bùn khỏe: 80–150 mL/g · Bùn già/pin-floc: <70 mL/g · Bulking sợi: >200 mL/g",
+        tip: "Luôn giữ cốc đến 120 phút: lắng tốt ở 30p nhưng nổi tảng bọt khí lúc 90–120p là Rising Sludge (khử nitrat N₂), không phải bulking sợi!",
+      },
+      en: {
+        title: "SV30 & SVI — 30-Min Settling Test & Sludge Volume Index",
+        summary: "**SV30** (mL/L) is settled sludge volume after 30 min in a 1-L cylinder. **SVI** (mL/g) is the volume occupied by 1 g of dry sludge — the primary daily indicator of floc settling health.",
+        constants: "SVI = (SV30 × 1,000) / MLSS · Healthy: 80–150 mL/g · Pin-floc/old: <70 mL/g · Filamentous bulking: >200 mL/g",
+        tip: "Keep the jar to 120 min: floating clumps with gas bubbles indicate denitrification Rising Sludge (N₂), not bulking.",
+      },
+    },
+    {
+      keys: ["bod", "bod5", "cod", "ty le bod/cod", "nhu cau oxy"],
+      lab_url: "simulations/aerotank_ecosystem.html",
+      vi: {
+        title: "BOD₅ & COD — Nhu cầu oxy sinh hóa và hóa học",
+        summary: "**BOD₅** (mg/L) là lượng oxy vi sinh vật tiêu thụ để phân hủy chất hữu cơ dễ phân hủy sinh học trong 5 ngày ở 20°C. **COD** (mg/L) là tổng oxy cần để oxy hóa hóa học cả chất hữu cơ dễ và khó phân hủy (luôn có **COD ≥ BOD₅**).",
+        constants: "Tỷ lệ BOD₅/COD ≥ 0,5: rất dễ xử lý sinh học (nước thải sinh hoạt) · 0,3–0,5: xử lý sinh học tốt · <0,3: cần tiền xử lý hóa lý (keo tụ/DAF/AOP/kỵ khí)",
+        tip: "Nước thải sinh hoạt điển hình: BOD₅ 150–300 mg/L, COD 300–600 mg/L.",
+      },
+      en: {
+        title: "BOD₅ & COD — Biochemical & Chemical Oxygen Demand",
+        summary: "**BOD₅** measures biodegradable organic matter consumed by microbes over 5 days at 20°C. **COD** oxidizes both biodegradable and refractory organics chemically (**COD ≥ BOD₅**).",
+        constants: "BOD₅/COD ≥ 0.5: readily biodegradable · 0.3–0.5: treatable biologically · <0.3: needs physico-chemical pretreatment (Coag/DAF/AOP)",
+        tip: "Typical municipal sewage: BOD₅ 150–300 mg/L, COD 300–600 mg/L.",
+      },
+    },
+    {
+      keys: ["hrt", "thoi gian luu thuy luc", "retention time"],
+      lab_url: "simulations/custom_process_builder.html",
+      vi: {
+        title: "HRT — Thời gian lưu thủy lực (Hydraulic Retention Time)",
+        summary: "**HRT** là thời gian trung bình nước thải lưu lại trong một bể xử lý. Lưu ý: khi tính kích thước bể luôn kiểm tra HRT theo **lưu lượng trung bình Q_avg** và **lưu lượng giờ cao điểm Q_peak**.",
+        constants: "HRT (giờ) = V (m³) / Q (m³/h) · Bể điều hòa EQ: 4–8h · Anoxic: 1,5–3h · Aerotank CAS: 4–8h · MBBR: 3–5h · Lắng thứ cấp: 2–4h · Khử trùng Cl₂: ≥30p (Q_avg) / ≥15p (Q_peak)",
+        tip: "Đừng nhầm HRT (thời gian lưu nước, tính bằng giờ) với SRT (tuổi bùn, tính bằng ngày)!",
+      },
+      en: {
+        title: "HRT — Hydraulic Retention Time",
+        summary: "**HRT** is the average time water remains inside a treatment basin (**HRT = V / Q**). Always check both Q_avg and Q_peak.",
+        constants: "EQ: 4–8 h · Anoxic: 1.5–3 h · CAS: 4–8 h · MBBR: 3–5 h · Secondary Clarifier: 2–4 h · Cl₂ Contact: ≥30 min avg / ≥15 min peak",
+        tip: "Never confuse HRT (water residence in hours) with SRT (sludge age in days).",
+      },
+    },
+    {
+      keys: ["srt", "mcrt", "tuoi bun", "sludge age", "sludge retention"],
+      lab_url: "simulations/aerotank_ecosystem.html",
+      vi: {
+        title: "SRT / MCRT — Tuổi bùn (Thời gian lưu bùn sinh học)",
+        summary: "**SRT** (Solids Retention Time, ngày) là thời gian trung bình bùn vi sinh tồn tại trong hệ thống trước khi bị xả bỏ (WAS). SRT là **thông số điều khiển quan trọng nhất** quyết định hệ có nitrat hóa (khử NH₄⁺) được hay không.",
+        constants: "SRT = Tổng lượng bùn trong bể (kg) / Lượng bùn xả & trôi ra mỗi ngày (kg/ngày) · Khử BOD đơn thuần: 3–5 ngày · Nitrat hóa (khử NH₄⁺): ≥8–15 ngày (20–25°C) · MBR: 15–30 ngày",
+        tip: "Xả bùn dư (WAS) nhiều quá làm tụt SRT → mất nitrat hóa; xả ít quá làm SRT quá dài → bùn già, bọt nâu Nocardia, bùn nổi N₂.",
+      },
+      en: {
+        title: "SRT / MCRT — Solids Retention Time (Sludge Age)",
+        summary: "**SRT** (days) is the average residence time of biomass in the biological system, controlled directly by WAS wasting rate.",
+        constants: "BOD removal only: 3–5 d · Full Nitrification: 8–15 d (warm) / 15–20 d (cold) · MBR: 15–30 d",
+        tip: "Over-wasting drops SRT and washes out nitrifiers; under-wasting ages sludge and triggers Nocardia foam or rising sludge.",
+      },
+    },
+    {
+      keys: ["f/m", "fm", "ty so f/m", "food to microorganism"],
+      lab_url: "simulations/aerotank_ecosystem.html",
+      vi: {
+        title: "Tỷ số F/M — Tải trọng thức ăn trên vi sinh vật",
+        summary: "**F/M** (Food-to-Microorganism ratio) đo lượng chất hữu cơ (BOD₅) cấp vào mỗi ngày trên 1 kg sinh khối hoạt tính (MLVSS) trong bể hiếu khí.",
+        constants: "F/M = (Q × BOD₅) / (V × MLVSS) [kg BOD/kg MLVSS·ngày] · CAS chuẩn: 0,20–0,40 · Khí kéo dài (Extended Aeration): 0,05–0,15 · Nguy cơ bulking: >0,60",
+        tip: "F/M quá cao → bông bùn trẻ phân tán, bọt trắng; F/M quá thấp → bùn già, pin-floc, bọt nâu đậm.",
+      },
+      en: {
+        title: "F/M Ratio — Food-to-Microorganism Loading",
+        summary: "**F/M** compares daily organic food (BOD₅) entering the reactor against active biomass (MLVSS).",
+        constants: "F/M = (Q × BOD₅) / (V × MLVSS) · Conventional CAS: 0.20–0.40 d⁻¹ · Extended Aeration: 0.05–0.15 d⁻¹ · Bulking risk: >0.60",
+        tip: "High F/M creates billowy white foam & dispersed floc; low F/M causes pin-floc and dark brown old-sludge foam.",
+      },
+    },
+    {
+      keys: ["do kiem", "alkalinity", "7.14", "tut ph", "nitrat hoa", "nitrification"],
+      lab_url: "simulations/alkalinity_nitrification_lab.html",
+      vi: {
+        title: "Quy tắc 7,14 Độ kiềm & Quá trình Nitrat hóa",
+        summary: "Mỗi **1 mg/L NH₄⁺-N** bị oxy hóa thành NO₃⁻ tiêu thụ tới **7,14 mg/L độ kiềm CaCO₃** (giải phóng ion H⁺). Nếu độ kiềm đầu vào thấp, pH bể hiếu khí sẽ tụt mạnh dưới 6,8 làm **chết vi khuẩn nitrat hóa** dù sục khí đủ DO.",
+        constants: "Tiêu thụ: 7,14 mg CaCO₃ / mg NH₄⁺-N · Hoàn trả khi khử nitrat (Anoxic): +3,57 mg CaCO₃ / mg NO₃⁻-N · Cần giữ độ kiềm dư đầu ra ≥ 50–80 mg/L CaCO₃ · Châm NaHCO₃: 1,68 mg NaHCO₃ / mg CaCO₃",
+        tip: "Luôn bố trí ngăn Anoxic phía trước (tuần hoàn nội IR 200–300%) để thu hồi lại 50% độ kiềm miễn phí!",
+      },
+      en: {
+        title: "7.14 Alkalinity Rule & Nitrification pH Crash",
+        summary: "Oxidizing **1 mg/L NH₄⁺-N** destroys **7.14 mg/L CaCO₃ alkalinity**. Without sufficient buffer, pH crashes below 6.8 and stalls nitrification even at high DO.",
+        constants: "Consumed: 7.14 mg CaCO₃/mg NH₄⁺-N · Anoxic denitrification recovery: +3.57 mg/mg NO₃⁻-N · Residual target: ≥50–80 mg/L CaCO₃",
+        tip: "An upstream Anoxic zone with 200–300% IR recovers half of the destroyed alkalinity for free.",
+      },
+    },
+    {
+      keys: ["8.34", "davidson", "javen", "clorin", "chlorine", "bleach", "naocl", "ct"],
+      lab_url: "simulations/exam_math_intuition_lab.html",
+      vi: {
+        title: "Hệ số 8,34 & Bẫy châm hóa chất Javen / Clorin",
+        summary: "Hệ số **8,34 lbs/gallon** là khối lượng riêng của nước (tương đương **1.000 kg/m³** trong hệ mét SI). Công thức tải lượng: `lbs/ngày = MGD × mg/L × 8,34` hoặc hệ mét **`kg/ngày = Q (m³/ngày) × C (mg/L) ÷ 1.000`**.",
+        constants: "Bẫy kinh điển: Khi dùng dung dịch Javen 12,5% NaOCl hay Ca(OCl)₂ 65%, LUÔN **CHIA** cho độ tinh khiết (÷ 0,125 hoặc ÷ 0,65) · Thời gian tiếp xúc Cl₂: ≥30p (Q_avg), ≥15p (Q_peak), vách ngăn L:W ≥ 40:1",
+        tip: "Liều Clorin khử trùng nước thải sau lắng thứ cấp thường 5–10 mg/L; giữ Clo dư đầu ra 0,5–1,0 mg/L.",
+      },
+      en: {
+        title: "8.34 Davidson Pie & Commercial Chlorine Purity Trap",
+        summary: "**8.34 lbs/gal** is water density (**lbs/d = MGD × mg/L × 8.34**; Metric: **kg/d = m³/d × mg/L ÷ 1,000**).",
+        constants: "Exam Trap: For 12.5% liquid bleach or 65% HTH, ALWAYS **DIVIDE** pure demand by active fraction (÷ 0.125 or ÷ 0.65) · Contact time ≥15 min at Q_peak, L:W ≥ 40:1",
+        tip: "Typical effluent Cl₂ dose is 5–10 mg/L to maintain 0.5–1.0 mg/L residual.",
+      },
+    },
+    {
+      keys: ["bun noi", "rising sludge", "khu nitrat", "n2", "bulking", "truong no"],
+      lab_url: "simulations/aerotank_ecosystem.html",
+      vi: {
+        title: "Phân biệt Bùn nổi (Rising Sludge) vs Bùn trương nở (Bulking)",
+        summary: "**Bùn nổi (Rising Sludge):** bùn lắng tốt lúc 30p nhưng nổi từng mảng kèm bọt khí mịn N₂ trong bể lắng (do vi khuẩn khử NO₃⁻ thành khí N₂ khi bùn lưu quá lâu). **Bùn trương nở (Bulking):** SVI > 200 mL/g, bùn xốp không chịu lắng ngay từ đầu do vi khuẩn sợi phát triển quá mức (thiếu DO, thiếu dinh dưỡng N/P, hoặc F/M sai).",
+        constants: "Xử lý Rising Sludge: tăng tốc độ bơm tuần hoàn RAS (75–100% Q), giảm SRT, tăng tốc độ gạt bùn đáy · Xử lý Bulking: nâng DO lên 2–3 mg/L, thêm ngăn chọn lọc Anoxic, cân bằng BOD:N:P = 100:5:1",
+        tip: "Đừng châm hóa chất diệt sợi nếu nguyên nhân thực sự là Rising Sludge N₂!",
+      },
+      en: {
+        title: "Rising Sludge (N₂) vs. Filamentous Bulking",
+        summary: "**Rising Sludge** settles well initially then floats in clumps with fine N₂ gas bubbles from denitrification in the clarifier. **Bulking** (SVI > 200 mL/g) fails to settle from minute 1 due to filamentous overgrowth.",
+        constants: "Fix Rising Sludge: increase RAS rate, lower SRT, speed up sludge scraper · Fix Bulking: raise DO to 2–3 mg/L, check BOD:N:P = 100:5:1, add anoxic selector",
+        tip: "Always run a 120-min settling check before dosing chlorine for suspected bulking.",
+      },
+    },
+    {
+      keys: ["ras", "was", "ir", "tuan hoan bun", "tuan hoan noi", "xa bun du"],
+      lab_url: "simulations/oxygen_zones_triad.html",
+      vi: {
+        title: "RAS, WAS & IR — 3 Dòng bơm cốt lõi của bể sinh học",
+        summary: "**RAS** (Return Activated Sludge): bơm bùn lắng từ đáy bể lắng thứ cấp về đầu bể sinh học để duy trì MLSS. **WAS** (Waste Activated Sludge): xả bùn dư sang bể nén bùn để khống chế tuổi bùn SRT. **IR** (Internal Recycle): bơm hỗn hợp bùn giàu NO₃⁻ từ cuối bể hiếu khí về bể thiếu khí Anoxic để khử Nitơ.",
+        constants: "RAS: 50–100% Q (CAS) hoặc 300–400% Q (MBR) · IR (khử Nitơ): 200–300% Q · Hiệu suất khử TN lý thuyết ≈ (IR + RAS) / (1 + IR + RAS)",
+        tip: "Bơm IR luôn đặt ở cuối ngăn hiếu khí (nơi DO thấp dần ~1–2 mg/L) để không mang quá nhiều oxy vào làm hỏng ngăn Anoxic!",
+      },
+      en: {
+        title: "RAS, WAS & IR — Core Biological Recycle & Wasting Streams",
+        summary: "**RAS** returns settled biomass from the clarifier to maintain MLSS. **WAS** wastes excess sludge to control SRT. **IR** recycles nitrate-rich mixed liquor from Oxic to Anoxic for denitrification.",
+        constants: "RAS: 50–100% Q (CAS), 300–400% Q (MBR) · IR: 200–300% Q · Theoretical TN removal ≈ (IR + RAS)/(1 + IR + RAS)",
+        tip: "Avoid excessive DO (>2 mg/L) in the IR stream so the Anoxic zone stays below 0.2 mg/L DO.",
+      },
+    },
+    {
+      keys: ["mbbr", "gia the di dong", "moving bed"],
+      lab_url: "simulations/custom_process_builder.html",
+      vi: {
+        title: "Công nghệ MBBR — Bể sinh học giá thể di động",
+        summary: "**MBBR** (Moving Bed Biofilm Reactor) dùng giá thể nhựa HDPE (như K1/K3, diện tích bề mặt riêng 500–800 m²/m³) lơ lửng nhờ sục khí. Vi sinh bám thành màng sinh học dày đặc giúp **thu gọn 30–50% thể tích bể** và chống sốc tải tốt hơn CAS.",
+        constants: "Tỷ lệ đổ giá thể: 30–55% thể tích bể (tối đa 67%) · HRT: 3–5 giờ · DO vận hành: 2,5–3,5 mg/L (cao hơn CAS để oxy khuếch tán vào màng) · Bắt buộc có lưới chắn giá thể Inox 304 khe 6–8mm ở đầu ra",
+        tip: "Bể MBBR thuần không cần tuần hoàn bùn RAS, nhưng vẫn cần bể lắng phía sau tách màng sinh học bong tróc.",
+      },
+      en: {
+        title: "MBBR — Moving Bed Biofilm Reactor",
+        summary: "**MBBR** suspends high-surface-area HDPE media (500–800 m²/m³) via aeration, cutting reactor volume by 30–50% and protecting nitrifiers from washout.",
+        constants: "Media fill: 30–55% (max 67%) · HRT: 3–5 h · Operating DO: 2.5–3.5 mg/L · Mandatory SS304 retention sieves (6–8 mm slots)",
+        tip: "Pure MBBR requires no RAS, only downstream solids separation for sloughed biofilm.",
+      },
+    },
+    {
+      keys: ["mbr", "tmp", "flux", "tac mang", "fouling", "cip", "mang sinh hoc"],
+      lab_url: "simulations/mbr_fouling_lab.html",
+      vi: {
+        title: "Công nghệ MBR — Màng lọc sinh học & Ngưỡng tắc màng TMP",
+        summary: "**MBR** (Membrane Bioreactor) thay thế hoàn toàn bể lắng thứ cấp bằng module màng sợi rỗng PVDF (0,04 µm), giữ lại 100% TSS & vi khuẩn, cho phép chạy MLSS rất cao (8.000–12.000 mg/L) và nước đầu ra đạt tái sử dụng.",
+        constants: "Bắt buộc lọc rác tinh 1–2 mm đầu vào (tránh bện tóc) · Thông lượng Flux thiết kế: 15–22 LMH · Ngưỡng cảnh báo TMP: 30–35 kPa (rửa CIP NaOCl + Axit Citric) · Sục khí rửa màng thô liên tục",
+        tip: "Không bao giờ bỏ qua song chắn rác tinh 1–2 mm trước MBR — rác sợi và tóc sẽ phá hủy module màng chỉ sau vài tháng!",
+      },
+      en: {
+        title: "MBR — Membrane Bioreactor & TMP Fouling Limits",
+        summary: "**MBR** replaces secondary clarifiers with 0.04 µm hollow-fiber membranes at 8,000–12,000 mg/L MLSS, delivering <1 mg/L TSS reuse-grade effluent.",
+        constants: "Mandatory 1–2 mm fine screening · Net flux: 15–22 LMH · Recovery CIP trigger: TMP > 30–35 kPa (NaOCl + Citric acid)",
+        tip: "Coarse bubble air scouring and 1–2 mm screening are non-negotiable to prevent hair braiding.",
+      },
+    },
+    {
+      keys: ["do", "oxy hoa tan", "dissolved oxygen", "orp"],
+      lab_url: "simulations/oxygen_zones_triad.html",
+      vi: {
+        title: "DO (Oxy hòa tan) & ORP trong 3 vùng sinh học",
+        summary: "**DO** (mg/L) là lượng oxy hòa tan trong nước; **ORP** (mV) là thế oxy hóa–khử phản ánh chính xác môi trường đang ở trạng thái Kỵ khí, Thiếu khí hay Hiếu khí.",
+        constants: "Hiếu khí (Oxic/Aerotank): DO 2,0–3,0 mg/L (ORP +100 đến +300 mV) · Thiếu khí (Anoxic khử NO₃⁻): DO < 0,2 mg/L (ORP -50 đến +50 mV) · Kỵ khí (Anaerobic/UASB): DO = 0 (ORP < -200 đến -350 mV)",
+        tip: "Sục khí dư DO > 4 mg/L vừa tốn 20–30% điện máy thổi khí, vừa làm vỡ bông bùn và phá hỏng ngăn Anoxic khi tuần hoàn nội.",
+      },
+      en: {
+        title: "DO (Dissolved Oxygen) & ORP Zones",
+        summary: "**DO** (mg/L) and **ORP** (mV) define biological reactor zones and control nitrification, denitrification, and anaerobic digestion.",
+        constants: "Oxic: DO 2.0–3.0 mg/L (ORP +100 to +300 mV) · Anoxic: DO < 0.2 mg/L (ORP -50 to +50 mV) · Anaerobic: DO = 0 (ORP < -200 mV)",
+        tip: "Over-aerating above 4 mg/L wastes 20–30% blower power and shears biological floc.",
+      },
+    },
+    {
+      keys: ["qcvn", "qcvn 14", "qcvn 40", "2025", "cot a", "cot b", "tieu chuan xa thai"],
+      lab_url: "simulations/custom_process_builder.html",
+      vi: {
+        title: "QCVN 14:2025/BTNMT & QCVN 40:2025/BTNMT (Hiệu lực 01/09/2025)",
+        summary: "Quy chuẩn xả thải mới nhất của Việt Nam áp dụng phân ngưỡng trực tiếp theo **công suất xả thải F (m³/ngày)** (không còn nhân hệ số Kq/Kf kiểu cũ).",
+        constants: "QCVN 14:2025 (Sinh hoạt, Cột A, F≤2.000 m³/ng): BOD₅ ≤ 30 · COD ≤ 80 · TSS ≤ 50 · NH₄⁺-N ≤ 5 (≤4 cho F lớn) · QCVN 40:2025 (Công nghiệp, Cột A): COD ≤ 75 · BOD₅ ≤ 30 · TSS ≤ 50 · NH₄⁺-N ≤ 5 mg/L",
+        tip: "Trong 3D Studio Builder đã cài sẵn bộ kiểm tra tự động đạt/không đạt theo QCVN 14:2025 & QCVN 40:2025!",
+      },
+      en: {
+        title: "QCVN 14:2025 & QCVN 40:2025 Vietnam Effluent Standards",
+        summary: "Effective Sept 1, 2025 — flow-tiered effluent limits without legacy Kq/Kf multipliers.",
+        constants: "Municipal Col A (F≤2,000 m³/d): BOD₅ ≤ 30, COD ≤ 80, TSS ≤ 50, NH₄⁺-N ≤ 5 mg/L · Industrial Col A: COD ≤ 75, BOD₅ ≤ 30, TSS ≤ 50 mg/L",
+        tip: "The 3D Process Builder checks compliance against these limits automatically.",
+      },
+    },
+    {
+      keys: ["lang cat", "grit", "0.3", "0.30", "van toc ngang"],
+      lab_url: "simulations/grit_chamber_vortex.html",
+      vi: {
+        title: "Bể lắng cát — Nguyên tắc vận tốc 0,30 m/s",
+        summary: "Bể lắng cát giữ vận tốc dòng chảy ngang (hoặc xoáy thổi khí) đúng cửa sổ vàng **0,25–0,30 m/s** để cát nặng (tỷ trọng 2,65) lắng xuống đáy trong khi chất hữu cơ nhẹ (tỷ trọng ~1,05) vẫn trôi tiếp sang bể sinh học.",
+        constants: "Vận tốc ngang/xoáy: 0,25–0,30 m/s · Thời gian lưu: 45–60 giây (lắng ngang) hoặc 2–3 phút (lắng cát thổi khí) · Khí cấp: 3–8 m³/m²·h",
+        tip: "Chậm quá (<0,15 m/s) cát lẫn đầy chất hữu cơ gây thối; nhanh quá (>0,40 m/s) cát trôi qua mài mòn cánh bơm & lắng chết dưới đáy bể điều hòa.",
+      },
+      en: {
+        title: "Grit Chamber — The 0.30 m/s Velocity Window",
+        summary: "Maintains **0.25–0.30 m/s** so dense inorganic sand (SG 2.65) settles while light putrescible organics (SG ~1.05) stay suspended.",
+        constants: "Horizontal/helical velocity: 0.25–0.30 m/s · HRT: 45–60 s (channel) or 2–3 min (aerated) · Air supply: 3–8 m³/m²·h",
+        tip: "Too slow traps septic organics; too fast sends abrasive sand into downstream pumps and basins.",
+      },
+    },
+    {
+      keys: ["sor", "wor", "be lang", "clarifier", "mang tran", "tai trong be mat"],
+      lab_url: "simulations/custom_process_builder.html",
+      vi: {
+        title: "SOR & WOR — Thông số thiết kế Bể lắng thứ cấp",
+        summary: "**SOR** (Surface Overflow Rate) là tải trọng thủy lực bề mặt (`Q / A`, m³/m²·ngày) quyết định diện tích bể lắng. **WOR** (Weir Overflow Rate) là tải trọng máng tràn (`Q / L_máng`, m³/m·ngày) chống kéo trôi bông bùn ở mép tràn.",
+        constants: "SOR chuẩn (Q_avg): 16–28 m³/m²·ngày (Q_peak ≤ 40–48) · WOR: ≤ 185 m³/m·ngày (khuyến nghị 125–150) · Chiều sâu hiệu dụng: 3,5–4,5 m · Tải trọng chất rắn SLR: ≤ 100–140 kg/m²·ngày",
+        tip: "Khi thiết kế luôn kiểm tra SOR theo Q_peak để tránh trôi bùn hàng loạt vào giờ cao điểm!",
+      },
+      en: {
+        title: "SOR & WOR — Secondary Clarifier Sizing Limits",
+        summary: "**SOR** (`Q / A`) governs settling area; **WOR** (`Q / L_weir`) prevents floc scour over the effluent weir.",
+        constants: "SOR avg: 16–28 m³/m²·d (peak ≤ 40–48) · WOR: ≤ 185 m³/m·d · Sidewater depth: 3.5–4.5 m · SLR: ≤ 100–140 kg/m²·d",
+        tip: "Always verify SOR at peak hourly flow to avoid peak-hour solids washout.",
+      },
+    },
+    {
+      keys: ["uasb", "ky khi", "biogas", "anaerobic", "upflow"],
+      lab_url: "simulations/uasb_biogas_lab.html",
+      vi: {
+        title: "Bể kỵ khí UASB — Xử lý COD cao & Thu hồi Biogas",
+        summary: "**UASB** (Upflow Anaerobic Sludge Blanket) cho nước chảy ngược qua tầng bùn hạt kỵ khí, xử lý nước thải COD cao (>1.500–2.000 mg/L như bia, tinh bột, thủy sản) mà không tốn điện sục khí, đồng thời sinh khí sinh học CH₄.",
+        constants: "Vận tốc dâng (Upflow velocity): 0,5–1,0 m/h · Tải trọng OLR: 5–15 kg COD/m³·ngày · pH tối ưu: 6,8–7,4 · Tách 3 pha (GLS) ở đỉnh bể · 1 kg COD khử ≈ 0,35 Nm³ CH₄",
+        tip: "Cần giữ dầu mỡ (FOG < 50–100 mg/L) và SS thấp bằng DAF trước UASB để tránh làm nổi và rửa trôi bùn hạt!",
+      },
+      en: {
+        title: "UASB — Upflow Anaerobic Sludge Blanket Reactor",
+        summary: "**UASB** treats high-COD industrial wastewater (>1,500–2,000 mg/L) through granular anaerobic sludge with zero aeration power and biogas (CH₄) recovery.",
+        constants: "Upflow velocity: 0.5–1.0 m/h · OLR: 5–15 kg COD/m³·d · Optimal pH: 6.8–7.4 · Yield: ~0.35 Nm³ CH₄/kg COD removed",
+        tip: "Remove FOG (<50–100 mg/L) upstream via DAF to protect granular sludge from floating washout.",
+      },
+    },
+    {
+      keys: ["daf", "tuyen noi", "flotation", "dau mo", "fog"],
+      lab_url: "simulations/daf_flotation_lab.html",
+      vi: {
+        title: "Bể tuyển nổi DAF — Tách dầu mỡ, TSS & chất lơ lửng nhẹ",
+        summary: "**DAF** (Dissolved Air Flotation) bão hòa không khí vào nước tuần hoàn ở áp suất **4–6 bar**, sau đó giảm áp đột ngột tạo hàng triệu vi bọt khí (20–50 µm) bám dính và đẩy dầu mỡ/bông keo tụ nổi lên mặt để gạt bỏ.",
+        constants: "Áp suất bồn tạo áp: 4–6 bar · Tỷ lệ tuần hoàn R: 15–30% Q · Tỷ số Khí/Rắn (A/S): 0,02–0,04 · Tải trọng bề mặt: 4–8 m/h · Khử 85–95% FOG & 70–90% TSS khi có keo tụ PAC/Polymer",
+        tip: "DAF bắt buộc đi kèm cụm trộn nhanh PAC + tạo bông Polymer trước khi vào vùng tiếp xúc vi bọt.",
+      },
+      en: {
+        title: "DAF — Dissolved Air Flotation",
+        summary: "**DAF** dissolves air at **4–6 bar** into a recycle stream and releases 20–50 µm microbubbles that float oil/grease (FOG) and flocculated TSS to the surface.",
+        constants: "Saturator pressure: 4–6 bar · Recycle: 15–30% Q · A/S ratio: 0.02–0.04 · Hydraulic loading: 4–8 m/h",
+        tip: "Always pair DAF with upstream PAC coagulation and polymer flocculation for 85–95% FOG removal.",
+      },
+    },
+    {
+      keys: ["day noi", "buoyancy", "uplift", "be ngam", "underground"],
+      lab_url: "simulations/tank_buoyancy_lab.html",
+      vi: {
+        title: "Chống đẩy nổi cho bể BTCT ngầm (Tank Buoyancy)",
+        summary: "Khi bể ngầm bị hút cạn nước để vệ sinh/sửa chữa đúng mùa mưa (mực nước ngầm cao), lực đẩy Ác-si-mét có thể **nhấc bổng cả khối bể hàng trăm tấn** gây gãy ống và nứt kết cấu.",
+        constants: "Hệ số an toàn đẩy nổi: SF = Trọng lượng bản thân bể (BTCT + đất đắp) / Lực đẩy nổi nước ngầm ≥ 1,20 (ACI 350.4R) · Cách chống nổi: tăng dày bản đáy, mở rộng cánh bản đáy (toe), neo cọc chống nhổ hoặc van xả áp đáy",
+        tip: "Luôn tính kiểm tra đẩy nổi cho trạng thái BỂ RỖNG 100% + mực nước ngầm cao nhất tại cốt mặt đất!",
+      },
+      en: {
+        title: "Underground Tank Buoyancy & Uplift Resistance",
+        summary: "An empty buried concrete tank in high groundwater experiences massive Archimedes uplift that can float the entire structure.",
+        constants: "Minimum Safety Factor: SF = Dead Weight / Uplift Force ≥ 1.20 (ACI 350.4R) · Mitigations: extended base slab toe, thicker slab, tension piles, or pressure-relief valves",
+        tip: "Always check uplift with the tank 100% empty at seasonal peak groundwater elevation.",
+      },
+    },
+    {
+      keys: ["ro", "sio2", "silica", "newater", "tai su dung", "mang ro"],
+      lab_url: "simulations/newater_multibarrier_lab.html",
+      vi: {
+        title: "Màng RO & Giới hạn cáu cặn Silica (SiO₂) trong tái sử dụng nước",
+        summary: "Khi thu hồi nước tái sử dụng qua màng **UF + RO**, nồng độ khoáng trong dòng thải cô đặc (brine) tăng theo hệ số tập trung `CF = 1 / (1 - Recovery)`. Nếu **SiO₂ vượt ngưỡng bão hòa**, cáu cặn silica vô định hình sẽ khóa chết màng không rửa axit được.",
+        constants: "Recovery 75% → CF = 4× · Recovery 80% → CF = 5× · Ngưỡng SiO₂ dòng brine: ≤ 120 mg/L (không hóa chất) hoặc ≤ 220–250 mg/L (có antiscalant chuyên dụng) · SDI đầu vào RO: < 3 (bắt buộc qua UF)",
+        tip: "Muốn thu hồi 80% khi nước đầu vào có SiO₂ = 40 mg/L → dòng brine đạt 200 mg/L → bắt buộc châm Antiscalant chống silica!",
+      },
+      en: {
+        title: "RO Membranes & Silica (SiO₂) Scaling Limit",
+        summary: "As RO recovery increases, concentrate minerals multiply by `CF = 1 / (1 - R)`. Exceeding amorphous silica solubility causes irreversible membrane fouling.",
+        constants: "75% recovery = 4× CF · 80% = 5× CF · Brine SiO₂ ceiling: ≤120 mg/L untreated (≤220–250 mg/L with antiscalant) · Feed SDI < 3 via UF",
+        tip: "Check concentrate SiO₂ before pushing RO recovery above 75%.",
+      },
+    },
+  ];
+
+  function searchOfflineGlossary(query, respLang) {
+    const f = foldOfflineText(query);
+    const qTokens = new Set((f.match(/[a-z0-9/.]+/g) || []).filter((w) => w.length >= 2));
+    const isVi = respLang === "vi";
+    const hits = [];
+    for (const g of OFFLINE_GLOSSARY) {
+      let score = 0;
+      for (const k of g.keys) {
+        if (k.length <= 3) {
+          if (qTokens.has(k)) score = Math.max(score, 30);
+        } else if (f.includes(k)) {
+          score = Math.max(score, 26 + k.length * 0.2);
+        }
+      }
+      if (score > 0) {
+        const loc = isVi ? g.vi : g.en;
+        hits.push({
+          score,
+          card: {
+            id: `GLOSS-${g.keys[0]}`,
+            title: g.en.title,
+            title_vi: g.vi.title,
+            summary: g.en.summary,
+            summary_vi: g.vi.summary,
+            constants: loc.constants,
+            tip: loc.tip,
+            lab_url: g.lab_url || "",
+            vn_refs: ["Sổ tay Kỹ thuật WaterTech (Offline)"],
+            intl_refs: ["WaterTech Engineering Handbook (Offline)"],
+            isGlossary: true,
+          },
+        });
+      }
+    }
+    return hits.sort((a, b) => b.score - a.score).slice(0, 2).map((x) => x.card);
+  }
+
+  function localSearchKB(kb, query, activePage, uiLang) {
+    const respLang = detectQueryLang(query, uiLang);
+    const glossaryHits = searchOfflineGlossary(query, respLang);
     const foldedQ = foldOfflineText(query);
     const rawTokens = (foldedQ.match(/[a-z0-9.:/-]+/g) || []).filter((w) => w.length >= 2);
-    if (!rawTokens.length) return [];
+    if (!rawTokens.length) return glossaryHits;
 
     // Expand bilingual wastewater synonyms cleanly
     const expanded = new Set(rawTokens);
@@ -1613,7 +1988,7 @@
     }
     const tokens = Array.from(expanded);
     const allCards = [...((kb && kb.cards) || []), ...loadCachedProCards()];
-    if (!allCards.length) return [];
+    if (!allCards.length) return glossaryHits;
 
     const pageToMatch = activePage || currentFile;
     function termMatches(hayText, tokenSet, term) {
@@ -1652,31 +2027,35 @@
       return { card: c, score };
     });
 
-    return scored
-      .filter((x) => x.score >= 3.0)
+    const kbHits = scored
+      .filter((x) => x.score >= 3.5)
       .sort((a, b) => b.score - a.score)
-      .slice(0, 3)
+      .slice(0, glossaryHits.length ? 2 : 3)
       .map((x) => x.card);
+
+    return [...glossaryHits, ...kbHits].slice(0, 3);
   }
 
-  function formatOfflineKbAnswer(hits, uiLang, activePage, maxCards) {
-    const isVi = String(uiLang || "").toLowerCase().startsWith("vi");
+  function formatOfflineKbAnswer(hits, uiLang, activePage, maxCards, rawQuery) {
+    const respLang = detectQueryLang(rawQuery || "", uiLang);
+    const isVi = respLang === "vi";
     const list = (hits || []).slice(0, maxCards || 3);
     if (!list.length) {
       return isVi
-        ? "📡 **Chế độ Tra nhanh Offline** — Chưa tìm thấy thẻ khớp chính xác trong Sổ tay Offline. Hãy thử từ khóa ngắn như: **8.34**, **7.14 độ kiềm**, **SVI / bùn nổi**, **lắng cát 0.3**, **màng MBR**, **QCVN 14**, **UASB**, **DAF**, hoặc **chống đẩy nổi**."
-        : "📡 **Offline Quick-Lookup** — No exact card matched yet. Try concise engineering terms like **8.34**, **7.14 alkalinity**, **SVI / rising sludge**, **0.3 grit**, **MBR fouling**, **UASB**, **DAF**, or **buoyancy**.";
+        ? "📡 **Tra nhanh Offline** — Chưa tìm thấy thẻ khớp chính xác trong Sổ tay Offline. Hãy thử gõ ngắn gọn: **MLSS**, **SV30 / SVI**, **BOD / COD**, **HRT / SRT**, **F/M**, **7.14 độ kiềm**, **8.34 Clorin**, **bùn nổi**, **MBBR**, **MBR**, **UASB**, **DAF**, **QCVN 14:2025**, hoặc **chống đẩy nổi**."
+        : "📡 **Offline Quick-Lookup** — No exact card matched yet. Try concise engineering terms like **MLSS**, **SVI / SV30**, **8.34**, **7.14 alkalinity**, **HRT / SRT**, **F/M**, **0.3 grit**, **MBR**, **UASB**, **DAF**, or **buoyancy**.";
     }
     const hdr = isVi
-      ? "📡 **Chế độ Tra nhanh Offline** *(Sổ tay kỹ thuật chuẩn — 0% bịa số liệu; kết nối mạng để hỏi sâu Gemini RAG)*"
+      ? "📡 **Chế độ Tra nhanh Offline** *(Sổ tay kỹ thuật chuẩn — phản hồi tức thì, 0% bịa số liệu)*"
       : "📡 **Offline Quick-Lookup** *(Verified local engineering handbook — reconnect for full Gemini Deep RAG)*";
     const blocks = list.map((h, i) => {
       const title = (isVi && h.title_vi) ? h.title_vi : h.title;
-      const sum = (isVi && h.summary_vi) ? h.summary_vi : h.summary;
+      const sum = isVi ? (h.summary_vi || (h.isGlossary ? h.summary : "")) : h.summary;
       const refs = (isVi && h.vn_refs && h.vn_refs.length) ? h.vn_refs : (h.intl_refs || []);
       let b = `**${i + 1}. ${title}**`;
       if (sum) b += `\n${sum}`;
       if (h.constants) b += `\n• **${isVi ? "Thông số / Công thức" : "Key numbers"}:** ${h.constants}`;
+      if (h.tip) b += `\n• **${isVi ? "Mẹo hiện trường" : "Field tip"}:** ${h.tip}`;
       if (refs.length) b += `\n• *${isVi ? "Nguồn" : "Ref"}: ${refs.slice(0, 2).join(" · ")}*`;
       if (h.lab_url && (!activePage || activePage === "index.html" || !h.lab_url.endsWith(activePage))) {
         b += `\n→ [${isVi ? "Mở bài Lab mô phỏng Offline" : "Open Offline Interactive Lab"}](${h.lab_url})`;
@@ -2043,15 +2422,17 @@
       window.open(target, "_blank", "noopener");
     }
 
-    function syncVipHeader() {
+    function syncVipHeader(forceOffline) {
       const subEl = drawer.querySelector("#wt-mode-label");
+      const footSpan = drawer.querySelector(".wt-foot > span");
       const active = Boolean((localStorage.getItem("wt_pro_key") || "").trim());
       const lang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : (localStorage.getItem("wt_lang") || "en");
+      const isOff = forceOffline === true || navigator.onLine === false;
       if (footVipBtn) {
         footVipBtn.textContent = active ? (lang === "vi" ? "⚡ VIP Đang Bật" : "⚡ VIP Active") : "⚡ VIP";
       }
       if (subEl) {
-        if (navigator.onLine === false) {
+        if (isOff) {
           subEl.textContent = lang === "vi"
             ? "📡 Chế độ Tra nhanh Offline · Sổ tay kỹ thuật chuẩn"
             : "📡 Offline Quick-Lookup · Local Engineering Handbook";
@@ -2063,9 +2444,16 @@
             : "Engineering Knowledge Base · @WaterTechExplained";
         }
       }
+      if (footSpan) {
+        if (isOff) {
+          footSpan.textContent = lang === "vi" ? "📡 Tra nhanh Offline (Không cần mạng)" : "📡 Offline Quick-Lookup Mode";
+        } else {
+          footSpan.textContent = lang === "vi" ? "AI + RAG Trực tuyến" : "AI + RAG Online";
+        }
+      }
     }
-    window.addEventListener("offline", syncVipHeader);
-    window.addEventListener("online", syncVipHeader);
+    window.addEventListener("offline", () => syncVipHeader(true));
+    window.addEventListener("online", () => syncVipHeader(false));
 
     function getWelcomeMarkdown(ui, lang, mode) {
       if (mode === "builder") {
@@ -2349,6 +2737,7 @@
         welcomeDiv.innerHTML = renderRichText(ui.chatWelcome);
       }
       syncActiveLabUI();
+      syncVipHeader();
     }
 
     window.addEventListener("watertech:langchange", (e) => {
@@ -2357,6 +2746,7 @@
     });
     window.addEventListener("watertech:labchange", () => {
       syncActiveLabUI();
+      syncVipHeader();
     });
 
     loadKB().then((kb) => {
@@ -3345,25 +3735,27 @@
             speakAnswer(ans, uiLang, { localOnly: true });
           }
         } else {
+          syncVipHeader(true);
           const kb = await loadKB();
-          const hits = localSearchKB(kb, q, activePage);
-          const localAns = formatOfflineKbAnswer(hits, uiLang, activePage, 3);
+          const hits = localSearchKB(kb, q, activePage, uiLang);
+          const localAns = formatOfflineKbAnswer(hits, uiLang, activePage, 3, q);
           thinking.innerHTML = renderRichText(localAns);
           wireLabLinks(thinking);
           if (hits.length) {
-            attachFollowupChips(thinking, q, localAns, uiLang, onBuilder);
+            attachFollowupChips(thinking, q, localAns, detectQueryLang(q, uiLang), onBuilder);
             history.push({ role: "user", text: q }, { role: "assistant", text: localAns });
           }
           resumeBgAudio();
         }
       } catch (err) {
-        const isVi = uiLang === "vi";
+        const isVi = detectQueryLang(q, uiLang) === "vi";
         const isNetErr = navigator.onLine === false || !err || !err.message || /failed to fetch|network|load failed|abort|timeout/i.test(String(err.message));
         if (isNetErr) {
           try {
+            syncVipHeader(true);
             const kb = await loadKB();
-            const hits = localSearchKB(kb, q, activePage);
-            const localAns = formatOfflineKbAnswer(hits, uiLang, activePage, 3);
+            const hits = localSearchKB(kb, q, activePage, uiLang);
+            const localAns = formatOfflineKbAnswer(hits, uiLang, activePage, 3, q);
             thinking.innerHTML = renderRichText(localAns);
             wireLabLinks(thinking);
             if (hits.length) {
@@ -3818,11 +4210,12 @@
           return { ok: true, answer: ans, html: renderRichText(ans), guardBlocked: isPolicyRefusalAnswer(ans, data) };
         }
       } catch (err) {
-        // Graceful fallback to local public_kb.json + cached VIP Study Pack if offline/CORS
+        // Graceful fallback to local public_kb.json + built-in Glossary + cached VIP Study Pack if offline/CORS
         try {
           const kb = await loadKB();
-          const hits = localSearchKB(kb, opts.elementName ? `${opts.elementName} ${q}` : q, activePage);
-          const ans = formatOfflineKbAnswer(hits, uiLang, activePage, 2);
+          const queryText = opts.elementName ? `${opts.elementName} ${q}` : q;
+          const hits = localSearchKB(kb, queryText, activePage, uiLang);
+          const ans = formatOfflineKbAnswer(hits, uiLang, activePage, 2, queryText);
           return { ok: true, answer: ans, html: renderRichText(ans), fromLocalKB: true };
         } catch (_) {}
         return { ok: false, error: err.message || "Network error" };
@@ -3830,8 +4223,9 @@
       // Offline direct path (navigator.onLine === false)
       try {
         const kb = await loadKB();
-        const hits = localSearchKB(kb, opts.elementName ? `${opts.elementName} ${q}` : q, activePage);
-        const ans = formatOfflineKbAnswer(hits, uiLang, activePage, 2);
+        const queryText = opts.elementName ? `${opts.elementName} ${q}` : q;
+        const hits = localSearchKB(kb, queryText, activePage, uiLang);
+        const ans = formatOfflineKbAnswer(hits, uiLang, activePage, 2, queryText);
         return { ok: true, answer: ans, html: renderRichText(ans), fromLocalKB: true };
       } catch (_) {}
       return { ok: false, error: "Unavailable" };
