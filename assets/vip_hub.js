@@ -18,6 +18,8 @@
 
   const KEY_STORAGE = "wt_pro_key";
   const PLAN_STORAGE = "wt_pro_plan";
+  const PRO_GRACE_STORAGE = "wt_pro_offline_grace_v1";
+  const PRO_PACK_CACHE_STORAGE = "wt_study_pack_pro_cache_v1";
   const DEVICE_STORAGE = "wt_device_id";
   const REF_STORAGE = "wt_ref";
   const LEAD_EMAIL_STORAGE = "wt_waitlist_email";
@@ -75,6 +77,45 @@
 
   function getProKey() {
     return (localStorage.getItem(KEY_STORAGE) || "").trim();
+  }
+
+  function hashKeyDevice(key, devId) {
+    let h = 2166136261;
+    const s = `${String(key || "")}|${String(devId || "")}|wt-grace-v1`;
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(36);
+  }
+
+  function saveOfflineVipGrace(key) {
+    try {
+      if (!key) return;
+      localStorage.setItem(
+        PRO_GRACE_STORAGE,
+        JSON.stringify({ kh: hashKeyDevice(key, getDeviceId()), exp: Date.now() + 14 * 86400000 })
+      );
+    } catch (_) {}
+  }
+
+  function hasValidOfflineVipGrace(key) {
+    try {
+      if (!key) return false;
+      const raw = localStorage.getItem(PRO_GRACE_STORAGE);
+      if (!raw) return false;
+      const rec = JSON.parse(raw);
+      return Boolean(rec && rec.kh === hashKeyDevice(key, getDeviceId()) && Number(rec.exp) > Date.now());
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function clearOfflineVipCaches() {
+    try {
+      localStorage.removeItem(PRO_GRACE_STORAGE);
+      localStorage.removeItem(PRO_PACK_CACHE_STORAGE);
+    } catch (_) {}
   }
 
   function isVerifiedPro() {
@@ -1123,6 +1164,7 @@
           if (r.ok && d && d.valid === true) {
             verifiedKey = key;
             pendingLimitKey = "";
+            saveOfflineVipGrace(key);
             if (!activeDevices.length) {
               activeDevices = [{ id: getDeviceId(), label: getDeviceLabel(), last_seen: "" }];
             }
@@ -1139,6 +1181,7 @@
             pendingLimitKey = hitLimit ? key : "";
             localStorage.removeItem(KEY_STORAGE);
             localStorage.removeItem(PLAN_STORAGE);
+            clearOfflineVipCaches();
             syncTopBtn();
             renderStrip();
             if (backdrop.classList.contains("open") && activeTab === "key") renderModal();
@@ -1148,6 +1191,13 @@
           verifiedKey = "";
           return { valid: false, error: (d && d.error) || "Verification unavailable." };
         } catch (_) {
+          if (hasValidOfflineVipGrace(key)) {
+            verifiedKey = key;
+            syncTopBtn();
+            renderStrip();
+            window.dispatchEvent(new CustomEvent("watertech:vipchange", { detail: { active: true, verified: true, offlineGrace: true } }));
+            return { valid: true, offlineGrace: true, devices: activeDevices };
+          }
           verifiedKey = "";
           return { valid: false, offline: true };
         } finally {
@@ -1787,6 +1837,7 @@
           return;
         }
 
+        saveOfflineVipGrace(rawKey);
         activateProKeyLocally(rawKey, plan);
         renderModal();
       });
@@ -1800,6 +1851,7 @@
         activeDevices = [];
         localStorage.removeItem(KEY_STORAGE);
         localStorage.removeItem(PLAN_STORAGE);
+        clearOfflineVipCaches();
         syncTopBtn();
         renderStrip();
         renderModal();

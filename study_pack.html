@@ -1145,9 +1145,9 @@
   </main>
 
   <script src="assets/study_pack_data.js?v=3"></script>
-  <script src="assets/vip_hub.js?v=28" defer></script>
+  <script src="assets/vip_hub.js?v=29" defer></script>
   <script src="assets/study_coach.js?v=6" defer></script>
-  <script src="assets/watertech_chat.js?v=20" defer></script>
+  <script src="assets/watertech_chat.js?v=21" defer></script>
   <script>
     (function () {
       const RAW_PUBLIC_DATA = window.WT_STUDY_PACK_DATA;
@@ -1296,6 +1296,45 @@
         return hasStubMod || hasStubProb || DATA.quiz.length < expectedQuiz;
       }
 
+      const PRO_CACHE_KEY = "wt_study_pack_pro_cache_v1";
+
+      function hashProKey(k) {
+        let h = 2166136261;
+        const s = String(k || "");
+        for (let i = 0; i < s.length; i++) {
+          h ^= s.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0).toString(36);
+      }
+
+      function saveProOfflineCache(proKey, payload) {
+        try {
+          if (!proKey || !payload) return;
+          localStorage.setItem(
+            PRO_CACHE_KEY,
+            JSON.stringify({ keyHash: hashProKey(proKey), cachedAt: Date.now(), data: payload })
+          );
+        } catch (_) {}
+      }
+
+      function readProOfflineCache(proKey) {
+        try {
+          if (!proKey) return null;
+          const raw = localStorage.getItem(PRO_CACHE_KEY);
+          if (!raw) return null;
+          const rec = JSON.parse(raw);
+          if (!rec || rec.keyHash !== hashProKey(proKey) || !rec.data) return null;
+          return rec.data;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function purgeProOfflineCache() {
+        try { localStorage.removeItem(PRO_CACHE_KEY); } catch (_) {}
+      }
+
       function resetToPublicSnapshot() {
         if (!proHydratedForKey) return;
         const fresh = JSON.parse(JSON.stringify(PUBLIC_SNAPSHOT));
@@ -1326,6 +1365,7 @@
       async function ensureProStudyPackLoaded(force = false) {
         if (!isVip()) {
           resetToPublicSnapshot();
+          if (!getActiveProKey()) purgeProOfflineCache();
           return false;
         }
         const proKey = getActiveProKey();
@@ -1336,6 +1376,15 @@
 
         proLoadError = "";
         proLoadInflight = (async () => {
+          // Instant offline hydration when device has no network (e.g. underground pump station)
+          if (navigator.onLine === false) {
+            const cached = readProOfflineCache(proKey);
+            if (cached) {
+              mergeProPayload(cached);
+              proHydratedForKey = proKey;
+              return true;
+            }
+          }
           try {
             const deviceId = getDeviceId();
             const res = await fetch(`${API_BASE}/study-pack-pro`, {
@@ -1347,6 +1396,11 @@
               },
               body: JSON.stringify({ pro_key: proKey, device_id: deviceId }),
             });
+            if (res.status === 401 || res.status === 403) {
+              purgeProOfflineCache();
+              proLoadError = `HTTP ${res.status}`;
+              return false;
+            }
             if (!res.ok) {
               proLoadError = `HTTP ${res.status}`;
               return false;
@@ -1357,9 +1411,16 @@
               return false;
             }
             mergeProPayload(json);
+            saveProOfflineCache(proKey, json);
             proHydratedForKey = proKey;
             return true;
           } catch (err) {
+            const cached = readProOfflineCache(proKey);
+            if (cached) {
+              mergeProPayload(cached);
+              proHydratedForKey = proKey;
+              return true;
+            }
             proLoadError = (err && err.message) || "Network error";
             return false;
           } finally {

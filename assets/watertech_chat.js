@@ -1497,27 +1497,193 @@
     return kbCache;
   }
 
-  function localSearchKB(kb, query) {
-    const tokens = (query.toLowerCase().match(/[a-z0-9.]+/g) || []).filter((w) => w.length >= 2);
-    if (!tokens.length || !kb.cards || !kb.cards.length) return [];
+  const PRO_OFFLINE_CACHE_KEY = "wt_study_pack_pro_cache_v1";
 
-    const scored = kb.cards.map((c) => {
-      const hay = `${c.title} ${c.title_vi || ""} ${c.summary} ${c.constants || ""} ${(c.tags || []).join(" ")}`.toLowerCase();
-      let score = 0;
-      for (const t of tokens) {
-        if (c.title.toLowerCase().includes(t)) score += 4;
-        if ((c.constants || "").toLowerCase().includes(t)) score += 3;
-        if (hay.includes(t)) score += 1.5;
+  function foldOfflineText(str) {
+    return String(str || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/đ/g, "d")
+      .replace(/₃/g, "3").replace(/₂/g, "2").replace(/₄/g, "4")
+      .replace(/³/g, "3").replace(/²/g, "2");
+  }
+
+  function hashOfflineKey(k) {
+    let h = 2166136261;
+    const s = String(k || "");
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(36);
+  }
+
+  const WT_OFFLINE_SYNONYMS = [
+    ["bun noi", "rising", "denitrification", "n2", "khu nitrat", "sv30", "120"],
+    ["truong no", "bulking", "filamentous", "svi", "sv30", "f/m", "bun hoat tinh"],
+    ["do kiem", "alkalinity", "7.14", "nitrat", "nitrification", "ph", "nh4", "caco3"],
+    ["lang cat", "grit", "0.3", "0.30", "vortex", "van toc"],
+    ["clorin", "chlorine", "javen", "bleach", "naocl", "8.34", "khu trung", "ct", "uv"],
+    ["mang mbr", "mbr", "tmp", "fouling", "tac mang", "cip", "0.04"],
+    ["mang ro", "ro", "sio2", "silica", "newater", "uf", "tai su dung", "reuse"],
+    ["day noi", "buoyancy", "uplift", "be ngam", "underground", "1.2", "aci"],
+    ["be lang", "clarifier", "sor", "wor", "mang tran", "ras", "was"],
+    ["thoi khi", "aeration", "blower", "diffuser", "vfd", "do", "oxy", "sote"],
+    ["thieu khi", "anoxic", "ky khi", "anaerobic", "uasb", "biogas", "ir", "tuan hoan"],
+    ["tuyen noi", "daf", "flotation", "dau mo", "fog", "keo tu", "coag"],
+    ["ep bun", "dewatering", "sludge", "polymer", "nen bun", "cake"],
+    ["qcvn", "tcvn", "qcvn 14", "qcvn 40", "2025", "cot a", "cot b", "effluent", "standard"],
+    ["truc doc", "hgl", "thuy luc", "hydraulics", "headloss", "cong trung", "egg", "sewer", "h2s"],
+    ["mbbr", "gia the", "media", "sbr", "aerotank", "cas", "hrt", "srt", "mlss"],
+  ];
+
+  function loadCachedProCards() {
+    try {
+      const proKey = (localStorage.getItem("wt_pro_key") || "").trim();
+      if (!proKey) return [];
+      const raw = localStorage.getItem(PRO_OFFLINE_CACHE_KEY);
+      if (!raw) return [];
+      const rec = JSON.parse(raw);
+      if (!rec || rec.keyHash !== hashOfflineKey(proKey) || !rec.data) return [];
+      const out = [];
+      const hb = Array.isArray(rec.data.handbook) ? rec.data.handbook : [];
+      for (const m of hb) {
+        if (!m || m.proStub) continue;
+        const en = m.en || {};
+        const vi = m.vi || {};
+        if (!en.formula && !vi.formula) continue;
+        out.push({
+          id: `PRO-${m.id}`,
+          title: en.title || vi.title || m.id,
+          title_vi: vi.title || en.title || m.id,
+          summary: en.intuition || en.trap || "",
+          summary_vi: vi.intuition || vi.trap || "",
+          constants: [vi.formula || en.formula, vi.trap || en.trap].filter(Boolean).join(" · "),
+          lab_url: m.lab ? `simulations/${m.lab}` : "",
+          vn_refs: ["Study Pack Pro (Offline VIP Cache)"],
+          intl_refs: ["Study Pack Pro (Offline VIP Cache)"],
+          tags: [m.tag || "study_pack"],
+          isProCache: true,
+        });
       }
-      if (c.lab_url && c.lab_url.endsWith(currentFile)) score += 2;
+      const probs = Array.isArray(rec.data.problems) ? rec.data.problems : [];
+      for (const p of probs) {
+        if (!p || p.proStub) continue;
+        const en = p.en || {};
+        const vi = p.vi || {};
+        out.push({
+          id: `TRAP-${p.id}`,
+          title: en.title || vi.title || p.id,
+          title_vi: vi.title || en.title || p.id,
+          summary: `${en.prompt || ""} → ${en.answer || ""}`.trim(),
+          summary_vi: `${vi.prompt || ""} → ${vi.answer || ""}`.trim(),
+          constants: (vi.steps || en.steps || []).slice(0, 2).join(" | "),
+          lab_url: p.lab ? `simulations/${p.lab}` : "",
+          vn_refs: ["25 Bẫy Thi Study Pack Pro (Offline)"],
+          intl_refs: ["25 Exam Traps Study Pack Pro (Offline)"],
+          tags: [p.domain || "exam_trap"],
+          isProCache: true,
+        });
+      }
+      return out;
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function localSearchKB(kb, query, activePage) {
+    const foldedQ = foldOfflineText(query);
+    const rawTokens = (foldedQ.match(/[a-z0-9.:/-]+/g) || []).filter((w) => w.length >= 2);
+    if (!rawTokens.length) return [];
+
+    // Expand bilingual wastewater synonyms cleanly
+    const expanded = new Set(rawTokens);
+    for (const grp of WT_OFFLINE_SYNONYMS) {
+      let hit = false;
+      for (const term of grp) {
+        if (foldedQ.includes(term) || rawTokens.includes(term)) {
+          hit = true;
+          break;
+        }
+      }
+      if (hit) {
+        for (const term of grp) expanded.add(term);
+      }
+    }
+    const tokens = Array.from(expanded);
+    const allCards = [...((kb && kb.cards) || []), ...loadCachedProCards()];
+    if (!allCards.length) return [];
+
+    const pageToMatch = activePage || currentFile;
+    function termMatches(hayText, tokenSet, term) {
+      if (term.length <= 3 && /^[a-z0-9]+$/.test(term)) {
+        return tokenSet.has(term);
+      }
+      return hayText.includes(term);
+    }
+    const scored = allCards.map((c) => {
+      const fTitle = foldOfflineText(`${c.title || ""} ${c.title_vi || ""}`);
+      const fConst = foldOfflineText(c.constants || "");
+      const fSum = foldOfflineText(`${c.summary || ""} ${c.summary_vi || ""}`);
+      const fTags = foldOfflineText(`${c.category || ""} ${(c.tags || []).join(" ")} ${(c.vn_refs || []).join(" ")} ${(c.intl_refs || []).join(" ")}`);
+      const hay = `${fTitle} ${fConst} ${fSum} ${fTags}`;
+      const titleSet = new Set(fTitle.match(/[a-z0-9]+/g) || []);
+      const constSet = new Set(fConst.match(/[a-z0-9]+/g) || []);
+      const sumSet = new Set(fSum.match(/[a-z0-9]+/g) || []);
+      const tagSet = new Set(fTags.match(/[a-z0-9]+/g) || []);
+      const haySet = new Set(hay.match(/[a-z0-9]+/g) || []);
+
+      let score = 0;
+      if (foldedQ.length >= 4 && hay.includes(foldedQ)) score += 12;
+      for (const t of rawTokens) {
+        if (termMatches(fTitle, titleSet, t)) score += 6.0;
+        if (termMatches(fConst, constSet, t)) score += 5.0;
+        if (termMatches(fSum, sumSet, t)) score += 2.5;
+        if (termMatches(fTags, tagSet, t)) score += 2.0;
+      }
+      for (const t of tokens) {
+        if (rawTokens.includes(t)) continue;
+        if (termMatches(fTitle, titleSet, t)) score += 2.2;
+        else if (termMatches(fConst, constSet, t)) score += 1.8;
+        else if (termMatches(hay, haySet, t)) score += 0.8;
+      }
+      if (score > 0 && c.lab_url && pageToMatch && c.lab_url.endsWith(pageToMatch)) score += 2.5;
       return { card: c, score };
     });
 
     return scored
-      .filter((x) => x.score > 0)
+      .filter((x) => x.score >= 3.0)
       .sort((a, b) => b.score - a.score)
       .slice(0, 3)
       .map((x) => x.card);
+  }
+
+  function formatOfflineKbAnswer(hits, uiLang, activePage, maxCards) {
+    const isVi = String(uiLang || "").toLowerCase().startsWith("vi");
+    const list = (hits || []).slice(0, maxCards || 3);
+    if (!list.length) {
+      return isVi
+        ? "📡 **Chế độ Tra nhanh Offline** — Chưa tìm thấy thẻ khớp chính xác trong Sổ tay Offline. Hãy thử từ khóa ngắn như: **8.34**, **7.14 độ kiềm**, **SVI / bùn nổi**, **lắng cát 0.3**, **màng MBR**, **QCVN 14**, **UASB**, **DAF**, hoặc **chống đẩy nổi**."
+        : "📡 **Offline Quick-Lookup** — No exact card matched yet. Try concise engineering terms like **8.34**, **7.14 alkalinity**, **SVI / rising sludge**, **0.3 grit**, **MBR fouling**, **UASB**, **DAF**, or **buoyancy**.";
+    }
+    const hdr = isVi
+      ? "📡 **Chế độ Tra nhanh Offline** *(Sổ tay kỹ thuật chuẩn — 0% bịa số liệu; kết nối mạng để hỏi sâu Gemini RAG)*"
+      : "📡 **Offline Quick-Lookup** *(Verified local engineering handbook — reconnect for full Gemini Deep RAG)*";
+    const blocks = list.map((h, i) => {
+      const title = (isVi && h.title_vi) ? h.title_vi : h.title;
+      const sum = (isVi && h.summary_vi) ? h.summary_vi : h.summary;
+      const refs = (isVi && h.vn_refs && h.vn_refs.length) ? h.vn_refs : (h.intl_refs || []);
+      let b = `**${i + 1}. ${title}**`;
+      if (sum) b += `\n${sum}`;
+      if (h.constants) b += `\n• **${isVi ? "Thông số / Công thức" : "Key numbers"}:** ${h.constants}`;
+      if (refs.length) b += `\n• *${isVi ? "Nguồn" : "Ref"}: ${refs.slice(0, 2).join(" · ")}*`;
+      if (h.lab_url && (!activePage || activePage === "index.html" || !h.lab_url.endsWith(activePage))) {
+        b += `\n→ [${isVi ? "Mở bài Lab mô phỏng Offline" : "Open Offline Interactive Lab"}](${h.lab_url})`;
+      }
+      return b;
+    });
+    return `${hdr}\n\n${blocks.join("\n\n")}`;
   }
 
   function getStarterQuestions(kb, targetFile) {
@@ -1880,14 +2046,26 @@
     function syncVipHeader() {
       const subEl = drawer.querySelector("#wt-mode-label");
       const active = Boolean((localStorage.getItem("wt_pro_key") || "").trim());
-      const lang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : "en";
+      const lang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : (localStorage.getItem("wt_lang") || "en");
       if (footVipBtn) {
         footVipBtn.textContent = active ? (lang === "vi" ? "⚡ VIP Đang Bật" : "⚡ VIP Active") : "⚡ VIP";
       }
-      if (subEl && active) {
-        subEl.textContent = lang === "vi" ? "⚡ Chế độ Thành viên VIP · 200 câu/ngày" : "⚡ VIP Pro Active · 200 Q/day Priority";
+      if (subEl) {
+        if (navigator.onLine === false) {
+          subEl.textContent = lang === "vi"
+            ? "📡 Chế độ Tra nhanh Offline · Sổ tay kỹ thuật chuẩn"
+            : "📡 Offline Quick-Lookup · Local Engineering Handbook";
+        } else if (active) {
+          subEl.textContent = lang === "vi" ? "⚡ Chế độ Thành viên VIP · 200 câu/ngày" : "⚡ VIP Pro Active · 200 Q/day Priority";
+        } else {
+          subEl.textContent = lang === "vi"
+            ? "Sổ tay & Trợ lý Kỹ thuật Nước · @WaterTechExplained"
+            : "Engineering Knowledge Base · @WaterTechExplained";
+        }
       }
     }
+    window.addEventListener("offline", syncVipHeader);
+    window.addEventListener("online", syncVipHeader);
 
     function getWelcomeMarkdown(ui, lang, mode) {
       if (mode === "builder") {
@@ -3063,7 +3241,7 @@
       }
 
       try {
-        if (DEFAULT_ENDPOINT) {
+        if (DEFAULT_ENDPOINT && navigator.onLine !== false) {
           const payload = JSON.stringify({
             question: q,
             page: activePage,
@@ -3168,29 +3346,33 @@
           }
         } else {
           const kb = await loadKB();
-          const hits = localSearchKB(kb, q);
-          if (!hits.length) {
-            thinking.innerHTML = renderRichText(
-              "I couldn't find an exact card for that yet. Try keywords like **8.34**, **7.14**, **SVI**, **grit**, **MBBR**, **UASB**, **DAF**, or **cooling tower**."
-            );
-          } else {
-            const parts = hits.map((h) => {
-              let block = `**${h.title}**\n${h.summary}`;
-              if (h.constants) block += `\nKey numbers: ${h.constants}`;
-              if (h.lab_url && (!activePage || activePage === "index.html" || !h.lab_url.endsWith(activePage))) {
-                block += `\n→ [Open Interactive Lab](${h.lab_url})`;
-              }
-              return block;
-            });
-            const localAns = parts.join("\n\n");
-            thinking.innerHTML = renderRichText(localAns);
-            wireLabLinks(thinking);
+          const hits = localSearchKB(kb, q, activePage);
+          const localAns = formatOfflineKbAnswer(hits, uiLang, activePage, 3);
+          thinking.innerHTML = renderRichText(localAns);
+          wireLabLinks(thinking);
+          if (hits.length) {
             attachFollowupChips(thinking, q, localAns, uiLang, onBuilder);
-            attachRebuttalControl(thinking, q, localAns, activePage, activeLabTitle, uiLang);
+            history.push({ role: "user", text: q }, { role: "assistant", text: localAns });
           }
+          resumeBgAudio();
         }
       } catch (err) {
         const isVi = uiLang === "vi";
+        const isNetErr = navigator.onLine === false || !err || !err.message || /failed to fetch|network|load failed|abort|timeout/i.test(String(err.message));
+        if (isNetErr) {
+          try {
+            const kb = await loadKB();
+            const hits = localSearchKB(kb, q, activePage);
+            const localAns = formatOfflineKbAnswer(hits, uiLang, activePage, 3);
+            thinking.innerHTML = renderRichText(localAns);
+            wireLabLinks(thinking);
+            if (hits.length) {
+              history.push({ role: "user", text: q }, { role: "assistant", text: localAns });
+            }
+            resumeBgAudio();
+            return;
+          } catch (_) {}
+        }
         const safeErr =
           err && err.message && /[\u00C0-\u024F\u1E00-\u1EFF]|⏳|🛡️|limit|busy|tạm bận/i.test(err.message)
             ? err.message
@@ -3592,7 +3774,7 @@
         : q;
 
       try {
-        if (DEFAULT_ENDPOINT) {
+        if (DEFAULT_ENDPOINT && navigator.onLine !== false) {
           const payload = JSON.stringify({
             question: promptQ,
             page: activePage,
@@ -3636,18 +3818,22 @@
           return { ok: true, answer: ans, html: renderRichText(ans), guardBlocked: isPolicyRefusalAnswer(ans, data) };
         }
       } catch (err) {
-        // Graceful fallback to local public_kb.json if offline/CORS
+        // Graceful fallback to local public_kb.json + cached VIP Study Pack if offline/CORS
         try {
           const kb = await loadKB();
-          const hits = localSearchKB(kb, opts.elementName || q);
-          if (hits.length) {
-            const parts = hits.slice(0, 2).map((h) => `**${h.title}**\n${h.summary}${h.constants ? `\nKey numbers: ${h.constants}` : ""}`);
-            const ans = parts.join("\n\n");
-            return { ok: true, answer: ans, html: renderRichText(ans), fromLocalKB: true };
-          }
+          const hits = localSearchKB(kb, opts.elementName ? `${opts.elementName} ${q}` : q, activePage);
+          const ans = formatOfflineKbAnswer(hits, uiLang, activePage, 2);
+          return { ok: true, answer: ans, html: renderRichText(ans), fromLocalKB: true };
         } catch (_) {}
         return { ok: false, error: err.message || "Network error" };
       }
+      // Offline direct path (navigator.onLine === false)
+      try {
+        const kb = await loadKB();
+        const hits = localSearchKB(kb, opts.elementName ? `${opts.elementName} ${q}` : q, activePage);
+        const ans = formatOfflineKbAnswer(hits, uiLang, activePage, 2);
+        return { ok: true, answer: ans, html: renderRichText(ans), fromLocalKB: true };
+      } catch (_) {}
       return { ok: false, error: "Unavailable" };
     }
 
