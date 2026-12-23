@@ -2404,6 +2404,43 @@
     }
   };
 
+  /* FAITH_GATE_START */
+  // Deterministic anti-hallucination gate: every number in a local-LLM draft must already exist in the
+  // verified context (or the question). Catches invented limits (e.g. "Cr(VI) <= 10 mg/L") and bad
+  // arithmetic; it cannot catch mis-attributed words, so the verified card always stays on screen.
+  function faithNormalizeNumbers(text) {
+    const out = new Set();
+    const re = /(?<![A-Za-z\u00C0-\u1EF9_])\d+(?:[.,]\d+)*/g;
+    const m = String(text || "").match(re) || [];
+    for (const raw of m) {
+      let t = raw;
+      if (/^\d{1,3}(?:[.,]\d{3})+$/.test(t)) t = t.replace(/[.,]/g, "");
+      else t = t.replace(",", ".");
+      const n = Number(t);
+      if (Number.isFinite(n)) out.add(String(n));
+    }
+    return out;
+  }
+
+  function numericFaithGate(answer, context, query) {
+    const allowed = faithNormalizeNumbers(`${context}\n${query}`);
+    const bad = [];
+    for (const n of faithNormalizeNumbers(answer)) {
+      const v = Number(n);
+      if (Number.isInteger(v) && v >= 1 && v <= 5) continue; // enumerations / small counts
+      if (!allowed.has(n)) bad.push(n);
+    }
+    // Fractions like "1/3" are made of tiny allowed integers, so check them verbatim.
+    const ctxFlat = `${context}\n${query}`.replace(/\s+/g, "");
+    const fracs = String(answer || "").match(/(?<![\d.,])\d+\s*\/\s*\d+(?!\d)/g) || [];
+    for (const f of fracs) {
+      const flat = f.replace(/\s+/g, "");
+      if (!ctxFlat.includes(flat)) bad.push(flat);
+    }
+    return { ok: bad.length === 0, bad };
+  }
+  /* FAITH_GATE_END */
+
   async function tryOfflineProLlm(q, hits, respLang, thinkingEl, scrollContainer, instantHtml) {
     const api = (window.top && window.top.WaterTechOfflinePro) || window.WaterTechOfflinePro;
     if (!api || typeof api.generate !== "function" || typeof api.status !== "function") return null;
@@ -2492,11 +2529,17 @@
       });
       if (stopBtn) stopBtn.style.display = "none";
       const outText = (done && done.text) ? done.text : acc;
-      if (outText) {
-        bodyEl.innerHTML = renderRichText(outText);
-      } else {
-        throw new Error("Empty model output");
+      if (!outText) throw new Error("Empty model output");
+      const gate = numericFaithGate(outText, ctxParts.join("\n"), q);
+      if (!gate.ok) {
+        try { console.warn("[WT] Qwen3 draft rejected by numeric gate:", gate.bad, outText); } catch (_) {}
+        return {
+          error: isVi
+            ? `đã ẩn bản diễn đạt của Qwen3 vì chứa số liệu không có trong thẻ chuẩn (${gate.bad.slice(0, 4).join(", ")}). Hãy dùng thẻ chuẩn bên dưới.`
+            : `Qwen3 draft hidden: it contained numbers not present in the verified card (${gate.bad.slice(0, 4).join(", ")}). Use the verified card below.`,
+        };
       }
+      bodyEl.innerHTML = renderRichText(outText);
       if (metaEl && done) {
         const secs = (Number(done.elapsed_ms || 0) / 1000).toFixed(1);
         const tps = Number(done.tok_per_sec || 0).toFixed(1);
