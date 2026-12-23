@@ -2123,15 +2123,21 @@
     },
   ];
 
+  const CASE_SENSITIVE_GLOSS_KEYS = new Set(["do", "ro", "was", "ct", "ir"]);
   function searchOfflineGlossary(query, respLang) {
-    const f = foldOfflineText(query);
+    const rawQ = String(query || "");
+    const f = foldOfflineText(rawQ);
     const qTokens = new Set((f.match(/[a-z0-9/.]+/g) || []).filter((w) => w.length >= 2));
+    const rawUpperTokens = new Set((rawQ.match(/\b[A-Z]{2,5}\b/g) || []));
     const isVi = respLang === "vi";
     const hits = [];
     for (const g of OFFLINE_GLOSSARY) {
       let score = 0;
       for (const k of g.keys) {
-        if (k.length <= 3) {
+        if (CASE_SENSITIVE_GLOSS_KEYS.has(k)) {
+          // Prevent Vietnamese "do"/"rõ" and English "was" from hijacking natural questions!
+          if (rawUpperTokens.has(k.toUpperCase())) score = Math.max(score, 30);
+        } else if (k.length <= 3) {
           if (qTokens.has(k)) score = Math.max(score, 30);
         } else if (f.includes(k)) {
           score = Math.max(score, 26 + k.length * 0.2);
@@ -2294,6 +2300,10 @@
     return [...glossaryHits, ...kbHits].slice(0, 3);
   }
 
+  function cleanOfflineTitle(t) {
+    return String(t || "").replace(/^\s*\d+[.)]\s+/, "").trim();
+  }
+
   function formatOfflineKbAnswer(hits, uiLang, activePage, maxCards, rawQuery) {
     const respLang = detectQueryLang(rawQuery || "", uiLang);
     const isVi = respLang === "vi";
@@ -2312,29 +2322,14 @@
           ? "📡 **Offline Quick-Lookup · ⚡ Neural Semantic Router (6-Lang)** *(Verified handbook — `<1 ms`, 0% hallucination)*"
           : "📡 **Offline Quick-Lookup** *(Verified local engineering handbook — reconnect for full Gemini Deep RAG)*");
 
-    // Quick Answer synthesis from top hit so user gets the direct takeaway immediately
-    const top = list[0];
-    const topTitle = (isVi && top.title_vi) ? top.title_vi : top.title;
-    const topSum = isVi ? (top.summary_vi || (top.isGlossary ? top.summary : "")) : (top.summary || "");
-    const topConst = isVi ? (top.constants_vi || (top.isGlossary ? top.constants : "")) : (top.constants || "");
-    let quickBlock = "";
-    if (topSum) {
-      const lead = isVi ? "💡 **Tóm tắt nhanh:** " : "💡 **Quick Takeaway:** ";
-      const shortSum = topSum.length > 260 ? `${topSum.slice(0, 257).trim()}…` : topSum;
-      quickBlock = `${lead}**${topTitle}** — ${shortSum}`;
-      if (topConst && topConst.length <= 140) {
-        quickBlock += `\n**${isVi ? "Số liệu cốt lõi:" : "Key value:"}** ${topConst}`;
-      }
-    }
-
-    const blocks = list.map((h, i) => {
-      const title = (isVi && h.title_vi) ? h.title_vi : h.title;
-      const sum = isVi ? (h.summary_vi || (h.isGlossary ? h.summary : "")) : h.summary;
+    function renderCard(h, heading) {
+      const title = cleanOfflineTitle((isVi && h.title_vi) ? h.title_vi : h.title);
+      const sum = isVi ? (h.summary_vi || (h.isGlossary ? h.summary : "")) : (h.summary || "");
       const consts = isVi ? (h.constants_vi || (h.isGlossary ? h.constants : "")) : (h.constants || "");
       const tip = isVi ? (h.tip_vi || h.tip) : h.tip;
       const refs = (isVi && h.vn_refs && h.vn_refs.length) ? h.vn_refs : (h.intl_refs || []);
-      let b = `**${i + 1}. ${title}**`;
-      if (sum && !(i === 0 && quickBlock)) b += `\n${sum}`;
+      let b = `${heading}${title}**`;
+      if (sum) b += `\n${sum}`;
       if (consts) b += `\n• **${isVi ? "Thông số / Công thức" : "Key numbers"}:** ${consts}`;
       if (tip) b += `\n• **${isVi ? "Mẹo hiện trường" : "Field tip"}:** ${tip}`;
       if (refs.length) b += `\n• *${isVi ? "Nguồn" : "Ref"}: ${refs.slice(0, 2).join(" · ")}*`;
@@ -2342,10 +2337,16 @@
         b += `\n• 🧪 [${isVi ? "Mở bài Lab mô phỏng Offline" : "Open Offline Interactive Lab"}](${h.lab_url})`;
       }
       return b;
-    });
-    return quickBlock
-      ? `${hdr}\n\n${quickBlock}\n\n---\n\n${blocks.join("\n\n")}`
-      : `${hdr}\n\n${blocks.join("\n\n")}`;
+    }
+
+    const topBlock = renderCard(list[0], isVi ? "💡 **Trả lời sát nhất: " : "💡 **Best Match: ");
+    const rest = list.slice(1);
+    if (!rest.length) {
+      return `${hdr}\n\n${topBlock}`;
+    }
+    const moreHdr = isVi ? "📚 **Tài liệu liên quan thêm**" : "📚 **Related Handbook Cards**";
+    const moreBlocks = rest.map((h, i) => renderCard(h, `**${i + 2}. `));
+    return `${hdr}\n\n${topBlock}\n\n---\n\n${moreHdr}\n\n${moreBlocks.join("\n\n")}`;
   }
 
   function getStarterQuestions(kb, targetFile) {
