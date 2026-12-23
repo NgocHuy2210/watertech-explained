@@ -2431,7 +2431,10 @@
       const cst = String(tr ? tr.c : (isVi ? (h.constants_vi || h.constants || "") : (h.constants || ""))).slice(0, 140);
       return `[${i + 1}] ${ttl}: ${sum}${cst ? " (" + cst + ")" : ""}`;
     });
-    const ctx = ctxParts.join("\n").slice(0, 680);
+    const glossaryGuard = isVi
+      ? "Thuật ngữ chuẩn: MLSS=khối lượng chất rắn lơ lửng (mg/L), KHÔNG dùng 'nhiệt lượng'; SVI=chỉ số thể tích bùn (mL/g). Chỉ nêu số liệu có trong mục [1]-[2], trả lời tối đa 3 câu ngắn."
+      : "Use exact units from [1]-[2] only; max 3 concise sentences; never invent formulas or limits.";
+    const ctx = `${glossaryGuard}\n${ctxParts.join("\n")}`.slice(0, 740);
     const reqId = `aipro-${Date.now()}`;
     const stopLbl = isVi ? "⏹ Dừng" : "⏹ Stop";
     const loadLbl = isVi ? "Đang đọc ngữ cảnh (prefill)…" : "Reading verified context (prefill)…";
@@ -2484,8 +2487,8 @@
         query: q,
         context: ctx,
         lang: respLang,
-        max_tokens: 220,
-        temperature: 0.25,
+        max_tokens: 180,
+        temperature: 0.05,
       });
       if (stopBtn) stopBtn.style.display = "none";
       const outText = (done && done.text) ? done.text : acc;
