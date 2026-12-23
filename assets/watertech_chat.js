@@ -2176,7 +2176,7 @@
   }
 
   /* ── Distilled 6-Language Neural Semantic Router Loader (1.06 MB INT8, < 1 ms, Zero Hallucination) ── */
-  const ROUTER_JS_URL = isInSimDir ? "../assets/kb_semantic_router.js?v=2" : "assets/kb_semantic_router.js?v=2";
+  const ROUTER_JS_URL = isInSimDir ? "../assets/kb_semantic_router.js?v=3" : "assets/kb_semantic_router.js?v=3";
   let routerScriptPromise = null;
   function ensureSemanticRouter() {
     if (window.WaterTechKbRouter && window.WaterTechKbRouter.isReady()) {
@@ -2321,7 +2321,7 @@
     if (l !== "es" && l !== "ja" && l !== "zh" && l !== "ar") return Promise.resolve(null);
     if (kbLangCache[l]) return Promise.resolve(kbLangCache[l]);
     if (kbLangPromises[l]) return kbLangPromises[l];
-    const url = isInSimDir ? `../assets/i18n/kb_${l}.json?v=1` : `assets/i18n/kb_${l}.json?v=1`;
+    const url = isInSimDir ? `../assets/i18n/kb_${l}.json?v=2` : `assets/i18n/kb_${l}.json?v=2`;
     kbLangPromises[l] = fetch(url)
       .then((res) => (res && res.ok ? res.json() : null))
       .then((data) => {

@@ -451,6 +451,306 @@
       "t": "Atajos matemáticos de examen para operadores Grado 1-4: retención, carga en vertedero y masa bajo aireación",
       "s": "Los exámenes ABC Grado 1-4 repiten cuatro patrones: tiempo de retención (horas = Tank_gal * 24 / Flow_gpd), tasa de desbordamiento de vertedero (WOR = Flow_gpd / Weir_ft usando pi*D en circulares), libras bajo aireación (Vol_MG * MLSS * 8.34) y cargas hidráulicas/orgánicas. Convertir dimensiones (ft3 * 7.48 gal/ft3) elimina el 90% de trampas.",
       "c": "1 ft3 = 7.48 gal · 1 gal agua = 8.34 lbs · 1 MGD = 694.4 gpm = 1.547 cfs = 3,785 m3/d · Retención (hr) = (Vol_gal * 24) / Q_gpd · WOR (gpd/ft) = Q_gpd / (pi * D_ft) (típico <=10,000-15,000 gpd/ft) · MLSS (lbs) = V_MG * MLSS * 8.34"
+    },
+    "TB-68": {
+      "t": "Rejillas de barras y tamices finos: luz libre, velocidad de aproximación y pérdida de carga",
+      "s": "Las rejillas son la primera defensa contra trapos, plásticos y toallitas. Las barras gruesas (luz 6–25 mm) protegen bombas y mezcladores; los tamices finos (1–6 mm) protegen los soportes de MBBR/IFAS y las membranas MBR. Una velocidad de aproximación de 0,3–0,9 m/s evita que los residuos se sedimenten sin disparar la pérdida de carga.",
+      "c": "Luz de rejilla gruesa 6–25 mm · fina 1–6 mm (prefiltro MBR 1–2 mm) · velocidad de aproximación 0,3–0,9 m/s · pérdida de carga limpia 0,1–0,3 m · limpiar cuando ΔH supere 0,2–0,3 m o por temporizador"
+    },
+    "TB-69": {
+      "t": "Tanques de igualación: amortiguar el caudal punta, mezcla y control de olores",
+      "s": "Los tanques de igualación absorben las descargas horarias y por lotes para que el tratamiento biológico aguas abajo reciba caudal y carga estables. La mezcla mecánica (10–15 W/m³) o el aire difundido mantienen los sólidos en suspensión y evitan olores sépticos; la pre-aireación también oxida H2S y estabiliza el pH.",
+      "c": "TRH típico 4–8 h (25–50% del caudal diario) · mezcla mecánica 10–15 W/m³ · amortiguar 30–50% del pico · mantener DO ~0,5–1 mg/L u ORP > −100 mV para evitar olores"
+    },
+    "TB-70": {
+      "t": "Flotación por aire disuelto (DAF): microburbujas a 5 bar, relación A/S y recirculación",
+      "s": "El DAF presuriza una corriente recirculada a 4–6 bar para disolver aire y luego la libera por válvulas de aguja en microburbujas de 30–100 µm que elevan grasas, algas y flóculos ligeros. Presurizar solo el reciclado evita romper el flóculo del agua residual cruda.",
+      "c": "Saturador 4–6 bar · recirculación 10–30% del caudal · relación A/S 0,02–0,06 (mayor con grasas/aceites) · carga superficial 5–15 m³/m²·h · microburbujas 30–100 µm · PAC/polímero mejora la captura"
+    },
+    "TB-71": {
+      "t": "Clarificadores primarios: TRH, tasa de rebose y por qué 2 horas es el punto óptimo",
+      "s": "La sedimentación primaria elimina sólidos sedimentables antes del tratamiento biológico, reduciendo DBO y carga de aireación aguas abajo. Se equilibran el tiempo de retención (1,5–2,5 h), la tasa de rebose superficial y la carga de vertedero; demasiado corto pierde captura, demasiado largo genera gas séptico y lodos flotantes.",
+      "c": "TRH 1,5–2,5 h · SOR media 24–48 m³/m²·d · carga de vertedero 125–250 m³/m·d · eliminación TSS 50–65% · DBO5 25–40% · lodo primario 1–3% sólidos secos"
+    },
+    "TB-72": {
+      "t": "Tratamiento primario químicamente mejorado (CEPT): dosis de alumbre/FeCl3 + polímero",
+      "s": "El CEPT dosifica coagulante (alumbre o cloruro férrico) y polímero antes de la sedimentación primaria para coagular coloides finos. Puede capturar 50–80% de SST y 40–60% de DBO5 en menos volumen, pero genera lodo químico adicional y puede consumir alcalinidad.",
+      "c": "Alumbre 15–50 mg/L o FeCl3 10–30 mg/L · polímero 0,1–1 mg/L · mezcla rápida ~1 min, floculación 10–20 min · eliminación SST 50–80%, DBO5 40–60% · lodo +20–50% · pH óptimo 6,5–8,0"
+    },
+    "TB-73": {
+      "t": "Fosas sépticas y recepción de lodos sépticos: retención 24–48 h, bombeo de lodos y cargas de camiones",
+      "s": "Una fosa séptica de tres compartimentos sedimenta sólidos y flota natas mientras la digestión anaerobia estabiliza parte del lodo. Los lodos y natas acumulados (30–50% del volumen) deben extraerse cada 2–5 años, y los lodos sépticos que llegan a la planta requieren cribado, igualación y control de olores.",
+      "c": "Retención 24–48 h · 3 compartimentos con deflectores/ranuras sumergidas · lodos + natas ~30–50% del volumen · extracción cada 2–5 años · el lodo séptico es 10–100× más concentrado que el agua residual doméstica"
+    },
+    "TB-74": {
+      "t": "Neutralización de pH: por qué la dosificación de ácido/base fuerte es logarítmica (y difícil de controlar)",
+      "s": "Cada unidad de pH representa un cambio de 10× en la concentración de H+, por lo que una pequeña dosis de ácido o sosa puede llevar un efluente poco amortiguado de pH 3 a 11. Los tanques de neutralización usan dosificación por etapas, mezcladores estáticos, control en cascada y tiempo de reacción para alcanzar pH 6,5–8,5 de forma estable.",
+      "c": "pH objetivo de descarga 6,5–8,5 · 1 unidad de pH = 10× [H+] · neutralización logarítmica con ácido/base fuertes · control en cascada + mezclador estático · reacción/igualación 15–30 min · reactivos H2SO4/HCl y NaOH/cal · tampón carbonato alrededor de pH 4,5–8,3"
+    },
+    "TB-75": {
+      "t": "Canaletas Parshall y vertederos en V de 90°: medición de caudal por altura de lámina libre",
+      "s": "El caudal en canal abierto se mide forzando el agua por una contracción conocida: un vertedero en V de 90° (Q = 1,42·H^2,5 en SI) o una canaleta Parshall según su ancho de garganta. La exactitud depende de flujo libre (sin sumergencia), un pozo de aquietamiento y un canal de aproximación limpio.",
+      "c": "V de 90°: Q (m³/s) = 1,42·H^2,5 (H en m, válido ~0,05–0,6 m) · vertedero rectangular Q = 1,84·L·H^1,5 · garganta Parshall 1 in–8 ft · mantener sumergencia Hb/Ha < 0,7 para flujo libre · medir H en pozo de aquietamiento aguas arriba de la garganta"
+    },
+    "TB-76": {
+      "t": "Ecuación de Manning: dimensionar alcantarillas por gravedad con velocidad autolimpiante",
+      "s": "La ecuación de Manning V = (1/n)·R^(2/3)·S^(1/2) relaciona la rugosidad n, el radio hidráulico R (área / perímetro mojado) y la pendiente S con la velocidad. Las alcantarillas por gravedad se dimensionan para mantener al menos 0,6–0,9 m/s en caudal medio (autolimpiante) y menos de ~3 m/s en punta para evitar abrasión y liberación de H2S.",
+      "c": "V (m/s) = (1/n)·R^(2/3)·S^(1/2) · n de Manning: hormigón 0,013–0,015, PVC/HDPE 0,009–0,011, gres ~0,013 · velocidad autolimpiante ≥ 0,6–0,9 m/s · v máx ~3 m/s · llenado en punta h/D ≤ 0,75–0,85 · diámetro mínimo de alcantarilla pública 200 mm"
+    },
+    "TB-77": {
+      "t": "Curva de bomba vs curva del sistema: punto de trabajo y leyes de afinidad (Q∝N, H∝N², P∝N³)",
+      "s": "Una bomba trabaja donde su curva caudal–altura cruza la curva del sistema. Cambiar la velocidad desplaza la curva según las leyes de afinidad: el caudal varía con la velocidad, la altura con su cuadrado y la potencia con su cubo, por eso los variadores ahorran energía. Bombas en paralelo suman caudal; en serie suman altura.",
+      "c": "Q2/Q1 = N2/N1 · H2/H1 = (N2/N1)² · P2/P1 = (N2/N1)³ · punto de trabajo = curva de bomba ∩ curva del sistema · BEP = punto de mejor eficiencia · en paralelo: misma altura, caudales se suman · en serie: mismo caudal, alturas se suman · evitar operar lejos del BEP"
+    },
+    "TB-78": {
+      "t": "Cavitación y NPSH: NPSHa debe superar NPSHr con margen",
+      "s": "La cavitación ocurre cuando la presión en la aspiración cae por debajo de la presión de vapor del líquido, formando burbujas que colapsan y erosionan el impulsor. El NPSH disponible (NPSHa) debe permanecer por encima del NPSH requerido (NPSHr), normalmente con un margen de 0,5–1 m en las peores condiciones.",
+      "c": "NPSHa = hatm + hs − hf − hv · hatm ≈ 10,3 m de agua al nivel del mar · hv ≈ 0,24 m a 20 °C, 0,75 m a 40 °C · margen NPSHa ≥ NPSHr + 0,5–1 m · síntomas: ruido a cascabeleo, vibración, picaduras, caída de caudal/altura · soluciones: tubería de aspiración mayor, menor altura de succión, más sumergencia, líquido más frío, menor velocidad"
+    },
+    "TB-79": {
+      "t": "Golpe de ariete: sobrepresión de Joukowsky ΔP = ρ·a·Δv y cómo evitar roturas",
+      "s": "Detener una columna de agua en movimiento convierte energía cinética en una onda de presión: ΔP = ρ·a·Δv. Un cierre rápido de válvula o el paro de una bomba puede disparar la presión decenas de bar y romper tuberías; cierres lentos, calderines, ventosas y arrancadores suaves reparten la deceleración.",
+      "c": "Joukowsky ΔP (Pa) = ρ (kg/m³) × a (m/s) × Δv (m/s) · agua ρ ≈ 1000 kg/m³ · celeridad a ≈ 900–1200 m/s acero/FD, ~300–500 m/s PVC, ~200–300 m/s HDPE · parada brusca de 1 m/s en acero ≈ sobrepresión de 10–12 bar · mitigación: cierre lento (≥ 2L/a), calderín, ventosa, bypass, VFD/arrancador suave, válvula de retención"
+    },
+    "TB-80": {
+      "t": "Tuberías de lodo y lechada: velocidad, comportamiento no newtoniano y lavado",
+      "s": "Los lodos espesados y lechadas se comportan como fluidos no newtonianos: su esfuerzo de fluencia mantiene sólidos en suspensión pero también eleva bruscamente la pérdida de carga. Las líneas de lodo se diseñan a 1,2–2,4 m/s, con codos suaves, válvulas de paso total y puntos de lavado para evitar sedimentos, incrustación de estruvita y atascos.",
+      "c": "Velocidad de diseño ~1,2–2,4 m/s (evitar <0,6 m/s por sedimentación y >3 m/s por abrasión) · pérdida de carga mayor que en agua limpia · válvulas de paso total (tapón/cuchilla), codos de radio amplio (R ≥ 3D), sin ramales muertos · lavar con agua/aire · vigilar incrustación de estruvita tras digestores"
+    },
+    "TB-81": {
+      "t": "Configuraciones de lodos activados: flujo pistón, mezcla completa, contacto-estabilización y aireación prolongada",
+      "s": "La misma biología de lodos activados cambia según la disposición del tanque. El flujo pistón crea una zona frontal rica en oxígeno y una cola anóxica; la mezcla completa diluye cargas de choque; la contacto-estabilización usa un pequeño tanque de contacto de alta carga más uno de estabilización; la aireación prolongada opera con F/M bajo y SRT largo para plantas pequeñas.",
+      "c": "Flujo pistón: F/M 0,2–0,4 g DBO/g MLVSS·d, SRT 5–15 d · mezcla completa: resiste cargas de choque · contacto-estabilización: tanque de contacto pequeño + tanque de estabilización · aireación prolongada: F/M 0,05–0,15, SRT 15–30 d, TRH 12–24 h, MLSS 3–5 g/L · eliminación convencional de DBO ~85–95%"
+    },
+    "TB-82": {
+      "t": "Filtros percoladores y contactores biológicos rotativos (RBC): diseño de medios con biopelícula",
+      "s": "Los filtros percoladores y RBC desarrollan una biopelícula fija sobre piedra, medios plásticos o discos rotativos que absorbe DBO al pasar el agua. Son robustos ante cargas de choque, pero requieren recirculación para humectación, oxígeno y control de desnitrificación, además de manejo de olores y moscas Psychoda.",
+      "c": "TF baja carga: carga hidráulica 1–4 m³/m²·d, OLR 0,08–0,4 kg DBO/m³·d · TF alta carga: 10–40 m³/m²·d, 0,4–2,4 kg DBO/m³·d · medio plástico de 3–12 m de profundidad · recirculación 1–3:1 · RBC carga de disco 5–20 g DBO/m²·d, velocidad periférica ~15–20 m/min"
+    },
+    "TB-83": {
+      "t": "MBBR (reactor de biopelícula de lecho móvil): fracción de llenado de portadores, tamizado y SALR",
+      "s": "El MBBR llena 30–60% del volumen del tanque con pequeños portadores plásticos (tipo K1/K3) mantenidos en movimiento por aireación o mezcladores. La biomasa crece como una biopelícula delgada sobre la superficie protegida, logrando mayor densidad que los lodos suspendidos y facilitando la ampliación de tanques existentes.",
+      "c": "Llenado de portadores 30–60% (típico 40–60% del volumen neto) · tamaño 10–50 mm, densidad ~0,95–1,0 g/cm³ · tamiz de retención con ranuras 5–8 mm · biopelícula 50–300 µm · carga orgánica superficial 2–10 g DBO/m²·d · nitrificación 0,3–1,5 g NH4-N/m²·d · DO 2–4 mg/L"
+    },
+    "TB-84": {
+      "t": "MBR (biorreactor de membranas): MLSS, flujo de diseño, TMP y precribado de 1–2 mm",
+      "s": "Un MBR sustituye el clarificador secundario por membranas de microfiltración o ultrafiltración, reteniendo toda la biomasa en el tanque. Opera con MLSS alto (8–12 g/L), produce permeado claro y reduce la huella; el precio es el ensuciamiento de membranas, la energía de soplado y un precribado estricto de 1–2 mm.",
+      "c": "MLSS 8.000–12.000 mg/L · flujo de diseño 15–30 L/m²·h · TMP normal 0,1–0,3 bar, CIP al acercarse al límite del fabricante (~0,3–0,5 bar) · precribado 1–2 mm · soplado de aire 0,3–0,6 Nm³/m²·h · turbidez del permeado <1 NTU · SRT 15–30 d"
+    },
+    "TB-85": {
+      "t": "Zanja de oxidación y Carrousel: circuito de aireación prolongada con N–D simultáneo",
+      "s": "Una zanja de oxidación es un canal largo en forma de pista donde cepillos o discos aireadores hacen circular el licor mezclado a 0,25–0,35 m/s. Como el oxígeno es alto cerca del aireador y bajo a lo largo del circuito, la nitrificación y la desnitrificación ocurren simultáneamente en un solo tanque: una opción simple y de bajo lodo.",
+      "c": "Velocidad del canal 0,25–0,35 m/s · TRH 12–24 h · SRT 15–30 d · MLSS 3–5 g/L · F/M 0,05–0,15 · DO 1,5–2,5 mg/L cerca de aireadores, <0,5 mg/L en tramos anóxicos · nitrificación–desnitrificación simultánea · bajo rendimiento de lodo"
+    },
+    "TB-86": {
+      "t": "Bulking vs lodo flotante vs espuma: tres emergencias distintas del clarificador",
+      "s": "El bulking es mala sedimentación (SVI >150 mL/g) con manto de lodo ascendente; el lodo flotante es buena sedimentación seguida de grumos que flotan a los 60–120 min por burbujas de N2 de la desnitrificación; la espuma es blanca de lodo joven o marrón espesa de Nocardia/Microthrix. Cada uno tiene solución distinta.",
+      "c": "SVI <120 bueno, 120–150 vigilar, >150 bulking · sedimentar 30 min (SV30) y esperar 60–120 min: bulking queda turbio/lento, lodo flotante deja sobrenadante claro y luego placas con burbujas · flotación = nitrato en clarificador / SRT largo · espuma blanca = SRT corto, F/M alto, detergentes · espuma marrón = Nocardia/Microthrix (F/M bajo, grasas, frío) · DO 1,5–2,5 mg/L"
+    },
+    "TB-87": {
+      "t": "Bacterias filamentosas y zonas selectoras: Tipo 021N, 1701, Thiothrix, Microthrix y Nocardia",
+      "s": "Las bacterias filamentosas superan a las formadoras de flóculo cuando las favorecen el DO bajo, F/M bajo, deficiencia de nutrientes o sulfuros. Culpables clave: Tipo 021N, Tipo 1701, Thiothrix, Sphaerotilus natans, Microthrix parvicella y Nocardia; una pequeña zona selectora anaerobia/anóxica da ventaja a las formadoras de flóculo y controla los filamentos.",
+      "c": "Zona selectora/de contacto ~10–20 min con alto gradiente de alimento · mantener DO ≥2 mg/L en aireación y SVI <120 mL/g · Tipo 021N, 1701, Thiothrix y Sphaerotilus favorecen DO bajo / F/M bajo / sulfuro / falta de nutrientes · Microthrix parvicella y Nocardia favorecen F/M bajo (<0,1), grasas y frío · medidas: control de DO/F/M, dosificación de nutrientes, selector, cloración o H2O2 solo como último recurso"
+    },
+    "TB-88": {
+      "t": "Arranque biológico y siembra: velocidad de incremento, SRT inicial y espuma esperada",
+      "s": "Una planta nueva arranca sembrando licor mezclado de una instalación sana (o dejando una formación natural lenta) y luego incrementando caudal y carga poco a poco. Al inicio se opera con F/M bajo y SRT más largo; es normal ver espuma blanca durante 2–6 semanas mientras se establecen los nitrificantes.",
+      "c": "Sembrar hasta MLSS inicial 1.000–2.000 mg/L (o 10–20% del inventario final) · incrementar carga orgánica en 2–6 semanas · mantener DO 1,5–2,5 mg/L · SRT inicial 10–15 d · los nitrificantes tardan 2–4 semanas · vigilar SV30, MLSS y NH4-N efluente · espuma blanca ligera es normal · no purgar lodo demasiado pronto"
+    },
+    "TB-89": {
+      "t": "Microscopía de lodos activados: sucesión de protozoos e indicadores de salud del flóculo",
+      "s": "Al microscopio, la comunidad de protozoos refleja la madurez del lodo: flagelados pequeños dominan el lodo joven con alta carga, ciliados nadadores libres aparecen al formarse el flóculo, ciliados pedunculados indican lodo maduro estable y rotíferos o nematodos sugieren lodo viejo con baja carga. El tamaño y la densidad del flóculo importan junto con la fauna.",
+      "c": "Flagelados → lodo joven / F/M alto · ciliados nadadores libres → transición · ciliados pedunculados → lodo maduro estable (bueno) · rotíferos y nematodos → lodo viejo / F/M bajo / SRT largo · flóculo sano ~50–200 µm, compacto y denso con filamentos moderados · observar a 100× y 400× · combinar siempre con SV30/SVI y DO"
+    },
+    "TB-90": {
+      "t": "Digestión anaerobia: 4 etapas, relación AGV/alcalinidad y 0,35 Nm³ CH₄/kg DQO",
+      "s": "La digestión anaerobia pasa por hidrólisis, acidogénesis, acetogénesis y metanogénesis, cada una realizada por microbios distintos. Los metanógenos son los más lentos y sensibles, por eso se vigilan AGV/alcalinidad, pH y temperatura; un digestor mesófilo estable destruye 40–60% de sólidos volátiles y produce biogás con 55–65% de metano.",
+      "c": "Hidrólisis → acidogénesis → acetogénesis → metanogénesis · mesófilo 35–38 °C, termófilo 50–55 °C · TRH 15–30 d · OLR 1,6–3,2 kg SV/m³·d · reducción de SV 40–60% · pH 6,8–7,4 · AGV/alcalinidad <0,3 estable, >0,4 aviso de acidificación · biogás 55–65% CH4 y 30–40% CO2 · teórico 0,35 Nm³ CH4/kg DQO eliminada"
+    },
+    "TB-91": {
+      "t": "Fundamentos de EBPR: captación anaerobia de AGV, captación de lujo de P e intrusión de nitrato",
+      "s": "En la eliminación biológica mejorada de fósforo, los PAO liberan fósforo almacenado en zona anaerobia, captan AGV y lo guardan como PHA, y luego crecen y captan mucho más fósforo del necesario en zona aerobia. Si entra nitrato en la zona anaerobia o falta AGV, ganan los GAO y falla el EBPR.",
+      "c": "ORP en zona anaerobia por debajo de ~−200 mV · NO3-N en zona anaerobia <0,5–1 mg/L · TRH anaerobio ~1–2 h · rbCOD:P ≥ 15–20 g/g · SRT 3–8 d · pH 6,8–7,5 · temperatura 15–30 °C · vigilar liberación de P en anaerobio y captación en aerobio · bloquear nitrato con zona pre-anóxica o menor nitrato en RAS"
+    },
+    "TB-92": {
+      "t": "MLE vs. Bardenpho de 4 y 5 etapas: recirculación interna y carbono para TN < 3 mg/L",
+      "s": "El MLE añade un tanque anóxico delante de la aireación y recircula licor mezclado rico en nitrato (200–400% Q) hacia él, usando el carbono del afluente para desnitrificar. El Bardenpho de 4 etapas añade una segunda zona anóxica y reaireación para eliminar más nitrato; el de 5 etapas añade una zona anaerobia para eliminación biológica de P.",
+      "c": "Recirculación interna MLE 200–400% Q · fracción anóxica 20–40% del volumen total · DO aerobio 1,5–2,5 mg/L, DO anóxico <0,2–0,5 mg/L · Bardenpho 4 etapas: anóxico–aerobio–anóxico–aerobio (reaireación) · 5 etapas añade zona anaerobia para EBPR · objetivos TN <3–5 mg/L (Bardenpho <3), TP <0,5 mg/L · carbono externo cuando C/N es bajo"
+    },
+    "TB-93": {
+      "t": "Eliminación química de fósforo: relaciones molares de alumbre y cloruro férrico (Al/P 1,5–2,5)",
+      "s": "El alumbre o el cloruro férrico reacciona con el fosfato formando AlPO4 o FePO4 insolubles que sedimentan en el clarificador o se retienen en el filtro. La dosis se fija con prueba de jarra y relación molar con el P afluente; sobredosificar desperdicia químico, baja pH y alcalinidad y genera lodo, mientras que subdosificar incumple el límite de fósforo.",
+      "c": "Relación molar Al/P o Fe/P ≈ 1,5–2,5 (optimizar con prueba de jarra) · dosificar en primario, aireación o terciario (dosificación multipunto) · pH óptimo 6–7,5 · cada mg/L de coagulante añade lodo (AlPO4/FePO4 + hidróxidos) · TP efluente objetivo 0,05–0,5 mg/L según permiso · dosificación proporcional al caudal"
+    },
+    "TB-94": {
+      "t": "Anammox y desamonificación de corriente lateral: NH₄⁺ + NO₂⁻ → N₂ sin carbono ni aireación",
+      "s": "Las bacterias anammox combinan amonio y nitrito directamente en nitrógeno gaseoso en condiciones anóxicas, evitando el carbono externo y la mayor parte de la aireación. Se usa mucho en corrientes laterales calientes y con alto amonio (centrifugado de digestor), donde 1–2% del caudal puede llevar 15–25% de la carga de nitrógeno.",
+      "c": "Nitritación parcial + anammox: NH4+ + 1,32 NO2− → 1,02 N2 + 0,26 NO3− (+ poca biomasa) · ahorra ~60% de aireación y 100% del carbono externo frente a la eliminación convencional de N · corriente lateral 1–2% del caudal con 15–25% de la carga de N · temperatura 25–35 °C · DO bajo (supresión de NOB) · alimentar NH4-N:NO2-N cerca de 1:1,32 · vigilar nitrato subproducto ~10–15% del N"
+    },
+    "TB-95": {
+      "t": "Carbono externo para desnitrificación: 2,86 g DQO/g NO₃-N teórico vs. dosis reales",
+      "s": "Las bacterias desnitrificantes necesitan carbono fácilmente biodegradable para reducir nitrato a N2: 2,86 g DQO por g NO3-N es la demanda teórica de electrones. Las plantas reales dosifican más por el oxígeno, la mezcla y la asimilación de biomasa: metanol, acetato y glicerol difieren en concentración, seguridad y costo.",
+      "c": "Teórico 2,86 g DQO/g NO3-N reducido · práctico 3,5–5 g DQO/g NO3-N · metanol teórico ~1,9 g/g NO3-N (práctico ~2,5–3,5 g/g) · alternativas: acetato de sodio, glicerol · dosis proporcional al caudal según carga de NO3-N más salvaguarda de NO3 residual · evitar sobredosis (DBO/DQO efluente, lodo flotante) · controlar arrastre de DO a la zona anóxica"
+    },
+    "TB-96": {
+      "t": "Conversión de AOR a SOR: corrección por alfa, beta, ensuciamiento y temperatura",
+      "s": "La demanda de oxígeno se calcula en agua limpia y condiciones estándar (SOR), pero el agua residual real transfiere menos oxígeno por tensoactivos (alfa), salinidad (beta), ensuciamiento de difusores (F) y temperatura. Los sopladores se seleccionan a partir del SOR dividiendo el AOR por estos factores: ignorarlos subdimensiona la aireación un 30–50%.",
+      "c": "AOR = demanda real de O2 (kg O2/d) · SOR = transferencia estándar en agua limpia (kg O2/d) necesaria para cumplir el AOR · alfa 0,4–0,7 en agua residual municipal (~0,5) · beta 0,9–0,98 · factor de ensuciamiento F 0,6–0,9 (difusores viejos 0,5–0,7) · corrección térmica θ ≈ 1,024 · la altitud reduce la presión parcial de oxígeno · AOTE ~10–20% en proceso vs SOTE 20–40% en agua limpia"
+    },
+    "TB-97": {
+      "t": "Difusores de burbuja fina: EPDM vs silicona, caudal por disco y limpieza ácida",
+      "s": "Los difusores de membrana de burbuja fina (EPDM, silicona o PTFE) reducen la energía del soplador al crear burbujas pequeñas de gran superficie. Con el tiempo, biopelícula, carbonato cálcico y estruvita ensucian la membrana y elevan la presión dinámica; se vigila la presión del colector y se limpia con ácido o se reemplazan membranas periódicamente.",
+      "c": "EPDM (estándar, buena resistencia química), silicona (flexible, resistente al calor), PTFE (premium) · caudal ~1,5–5 Nm³/h por disco de 230 mm (9 in) · SOTE 20–40% agua limpia, AOTE ~10–20% en agua residual · el ensuciamiento eleva la presión dinámica >20–30% · lavado ácido con cítrico/fórmico/sulfúrico · vida de membrana ~5–10 años"
+    },
+    "TB-98": {
+      "t": "Control de DO y ABAC: por qué 2 mg/L es el objetivo de nitrificación (y 4 mg/L desperdicia dinero)",
+      "s": "La nitrificación necesita aproximadamente 1,5–2,5 mg/L de OD; por encima, los nitrificantes ganan poco mientras los sopladores gastan energía según la ley cúbica. El control de aireación basado en amonio (ABAC) ajusta el setpoint de OD al NH4-N efluente y a la temperatura reales, y la lógica de válvula más abierta mantiene la presión solo lo necesaria para la zona más exigente.",
+      "c": "Setpoint de OD 1,5–2,5 mg/L para nitrificación · >3–4 mg/L aporta poco y desperdicia energía · potencia del soplador con VFD ∝ velocidad³ · setpoint ABAC de NH4-N efluente ~1–3 mg/L · control de presión por válvula más abierta (MOV) · calibrar sensores de OD cada 1–2 semanas · revisar ensuciamiento de difusores si sube la demanda de aire"
+    },
+    "TB-99": {
+      "t": "Sopladores de aireación: Roots de desplazamiento positivo vs. multietapa vs. turbo de alta velocidad con VFD",
+      "s": "Los sopladores Roots de desplazamiento positivo son simples, sin aceite y buenos para caudal bajo/altura alta, pero entregan caudal fijo por velocidad y generan pulsaciones. Los sopladores centrífugos multietapa y los turbo de alta velocidad usan VFD con mayor rango de regulación para plantas grandes; la selección equilibra presión (alrededor de 0,4–0,7 bar para 4–6 m de profundidad de difusores), rango de regulación, eficiencia y mantenimiento.",
+      "c": "Cada 1 m de profundidad de agua ≈ 9,8 kPa (0,098 bar) · presión típica del sistema 0,4–0,7 bar para 4–6 m de difusores más pérdidas · Roots PD: caudal ∝ velocidad, pulsante, sin aceite, rango limitado por temperatura de descarga (~90–100 °C) · centrífugo multietapa: enfriamiento intermedio, buen rango · turbo alta velocidad: VFD, compacto, rango ~50–100% · prever N+1 de reserva y considerar encapsulado acústico"
+    },
+    "TB-100": {
+      "t": "Espesamiento de lodos: gravedad vs. DAF vs. banda de gravedad (SLR y sólidos del subflujo)",
+      "s": "El espesamiento elimina agua libre antes de la digestión o deshidratación, reduciendo volumen de tanque y costo de transporte. Los espesadores por gravedad sirven para lodo primario, el DAF para lodo activado en exceso (WAS) y las bandas de gravedad con polímero para ambos; el diseño se rige por la carga de sólidos, no por la carga hidráulica.",
+      "c": "Espesador por gravedad: SLR ~20–40 kg SST/m²·d para WAS (mayor para lodo primario), subflujo ~3–6% SS · DAF: 3–6% SS con polímero · banda de gravedad (GBT): 4–8% SS, polímero ~1–5 kg/t SS · WAS de entrada ~0,5–1,5% SS · captura >90% · evitar sobre-espesar lodo primario (olores/gas séptico)"
+    },
+    "TB-101": {
+      "t": "Estabilización de biosólidos: tratamiento con cal y compostaje (Clase A vs. Clase B)",
+      "s": "La estabilización con cal eleva el pH para eliminar patógenos y controlar olores, mientras el compostaje usa microbios aerobios termófilos para degradar la materia orgánica y secar la torta. Ambos buscan la Clase A (esencialmente libre de patógenos) o B (patógenos muy reducidos) de la EPA Part 503 según la vía de reúso.",
+      "c": "Estabilización con cal: pH ≥12 durante 2 h y ≥11,5 durante 22 h (alternativa Clase B 2), aumenta sólidos · compostaje termófilo 55 °C por ≥3 días en recipiente cerrado o ≥15 días en hilera con ≥5 volteos (tiempo-temperatura EPA 503) · humedad 40–60% · C:N ~25–30:1 · Clase A requiere tiempo-temperatura + análisis de patógenos · control de olores/aire"
+    },
+    "TB-102": {
+      "t": "Aplicación de biosólidos al suelo: EPA Part 503, tasa agronómica y clases de patógenos",
+      "s": "El reciclaje de biosólidos al suelo se rige por la EPA 40 CFR Part 503: límites máximos y acumulativos de contaminantes, reducción de patógenos Clase A o B, control de atracción de vectores y una tasa agronómica ajustada al nitrógeno del cultivo para que el nitrato no lixivie al agua subterránea.",
+      "c": "EPA 40 CFR Part 503: límites máximos y acumulativos de contaminantes (metales), límites de patógenos Clase A/B, reducción de atracción de vectores (VAR) · tasa agronómica según N disponible para la planta (mineralización del N orgánico en años) · distancias a pozos, arroyos y caminos · plan de manejo de nutrientes · requisitos de pH del suelo y registros · Clase A permite usos con mayor contacto público"
+    },
+    "TB-103": {
+      "t": "Polímero para deshidratación de lodos: carga de PAM catiónico, dosis (2–10 kg/t SS) y tiempo de maduración",
+      "s": "Los polímeros de deshidratación son poliacrilamidas catiónicas de alto peso molecular que unen partículas de lodo en flóculos fuertes para que las prensas extraigan agua. La dosis se fija con prueba de jarra o banda (unos 2–10 kg de polímero activo por tonelada de sólidos secos); mezclar en exceso rompe flóculos y el exceso de polímero eleva DBO del filtrado y el costo.",
+      "c": "PAM catiónico (alta densidad de carga para WAS, menor para lodo digerido anaerobiamente) · dosis ~2–10 kg polímero activo/t SS (prueba de jarra/banda) · solución 0,1–0,5% · maduración 30–60 min · mezcla suave tras añadir polímero · torta típica: banda 18–25%, centrífuga 20–30%, tornillo 18–28%, filtro prensa 30–40% · filtrado vuelve a cabecera"
+    },
+    "TB-104": {
+      "t": "Secado térmico e incineración de lodos: 85–90% SS, 815–870 °C y disposición de cenizas",
+      "s": "Los secadores térmicos evaporan agua hasta alcanzar 70–90% de sólidos secos, reduciendo drásticamente el volumen y produciendo un producto granulado estable; la incineración oxida los sólidos orgánicos a 815–870 °C con 1–2 s de residencia de gases y recuperación de energía. Ambos requieren limpieza estricta de gases para olor, polvo, gases ácidos y posibles dioxinas, y concentran contaminantes en la ceniza.",
+      "c": "Producto de secado térmico 70–90% SS (biosólidos peletizados) · horno incinerador 815–870 °C (1500–1600 °F), residencia de gases 1–2 s, ceniza ~20–35% de sólidos secos · aire en exceso controlado · depuración de gases para partículas, SO2, HCl, NOx y olor · recuperación de energía · disposición/monorrelleno de cenizas · mantener combustión >~850 °C para limitar dioxinas"
+    },
+    "TB-105": {
+      "t": "Espuma y fallo del digestor anaerobio: subida temprana de AGV, sobrecarga de grasas y choque térmico",
+      "s": "El fallo del digestor empieza cuando los ácidos grasos volátiles suben antes de que baje el pH, porque los acidógenos superan a los metanógenos lentos. Los disparadores habituales son sobrecargas de grasas (FOG) u orgánicas, cambios de temperatura, baja alcalinidad, sulfuro y espuma filamentosa; se responde regulando la alimentación, revisando la mezcla, diluyendo o añadiendo alcalinidad y antiespumante.",
+      "c": "Aviso temprano: relación AGV/alcalinidad >0,3–0,4 y subiendo, pH <6,8, caída de CH4 en el biogás · mantener temperatura estable dentro de ±0,5–1 °C · OLR 1,6–3,2 kg SV/m³·d · alcalinidad ~2.000–4.000 mg/L como CaCO3 · medidas: detener/reducir alimentación, restaurar mezcla, diluir, añadir cal/bicarbonato sódico, antiespumante · el biogás (CH4) es explosivo: nunca ventilar espuma en interiores"
+    },
+    "TB-106": {
+      "t": "Desinfección UV: dosis (mJ/cm²), UVT, envejecimiento de lámparas y papel en reúso",
+      "s": "La radiación ultravioleta daña el ADN microbiano sin añadir químicos. La eficacia depende de la dosis UV (intensidad × tiempo de contacto) y de la transmitancia UV del agua (UVT): turbiedad, hierro y materia orgánica protegen a los microbios, por lo que la UV suele ir tras la filtración y se dimensiona con la intensidad al final de la vida útil de la lámpara.",
+      "c": "Dosis UV típica 30–40 mJ/cm² para efluente secundario · objetivos de reúso 80–120 mJ/cm² según permiso · UVT 55–75% en efluente secundario filtrado · factor de envejecimiento de lámpara ~0,7–0,8 · factor de ensuciamiento de manga ~0,8–0,9 · turbidez <10 NTU (ideal <5 NTU) · monitoreo en línea de UVT · limpiar mangas de cuarzo con ácido o raspador · la UV no deja residual: controlar el bioensuciamiento aguas abajo"
+    },
+    "TB-107": {
+      "t": "Cloración y decloración de efluentes: punto de quiebre, CT y protección del río receptor",
+      "s": "El cloro desinfecta el efluente según CT (concentración residual × tiempo de contacto), pero también reacciona con amoníaco y orgánicos formando cloraminas y trihalometanos. La mayoría de las plantas busca un residual bajo tras el punto de quiebre y luego declora con bisulfito sódico (o UV) para proteger la vida acuática del cuerpo receptor.",
+      "c": "Punto de quiebre: relación Cl2:N ~7,6:1 (mg Cl2 por mg NH3-N) · dosis típica 5–15 mg/L · tanque de contacto 15–30 min con deflectores (t10/T ~0,5–0,7) · residual objetivo 0,5–2 mg/L de cloro libre · CT = residual × tiempo mínimo de contacto (t10) · declorar con NaHSO3 (~1,5 mg por mg Cl2) o Na2SO3 (~1,8 mg/mg) · límite de cloro residual total suele ser ≤0,05–0,2 mg/L · pH bajo/UV favorecen THM"
+    },
+    "TB-108": {
+      "t": "Filtración terciaria: filtros de disco de tela vs. arena rápida, flujo y retrolavado",
+      "s": "Los filtros terciarios pulen el efluente secundario para proteger la UV, las membranas y los usuarios del reúso. Los filtros de disco de tela son compactos y automatizables; los de arena rápida admiten más sólidos y pueden pulir fósforo si se añade alumbre. Ambos requieren a veces coagulante/polímero y un retrolavado que devuelve el agua sucia a cabecera.",
+      "c": "Filtro de arena rápida: carga hidráulica 4–8 m³/m²·h, lecho 0,8–1,5 m, retrolavado 25–40 m/h por 5–10 min · filtro de disco de tela: flujo ~5–10 m³/m²·h, tela 10–20 µm · SST de entrada <20–30 mg/L · SST efluente <5 mg/L (a menudo <2–3 mg/L) · turbidez <2 NTU · ciclo 6–24 h entre lavados · agua de lavado 2–5% del caudal filtrado · coagulante para eliminación de P"
+    },
+    "TB-109": {
+      "t": "Ósmosis inversa para reúso de agua: recuperación, incrustación y gestión de salmuera",
+      "s": "La ósmosis inversa fuerza el agua tratada a través de una membrana semipermeable con presión superior a la osmótica, rechazando sales, metales y la mayor parte de los orgánicos. Se usa donde el reúso exige TDS bajo (calderas, electrónica, agua industrial de alta calidad), pero incrusta si no se controlan sílice, calcio, sulfatos y orgánicos, y la salmuera de rechazo debe disponerse.",
+      "c": "Presión de alimentación típica 10–25 bar en salobre (40–80 bar en mar) · recuperación 70–85% en salobre, 35–50% en marina · rechazo de sales >97–99% · límite de sílice ~100–120 mg/L en concentrado · antincrustante + prefiltro de cartucho 5 µm · SDI <3–5 (ideal <3) · disposición de salmuera según permiso, evaporación o pozo profundo · limpieza CIP cuando la permeabilidad normalizada baja 10–15% o sube la presión diferencial"
+    },
+    "TB-110": {
+      "t": "Clases de reúso de agua regenerada: riego, descarga de inodoros, enfriamiento y calidad industrial",
+      "s": "Las normas de reúso ajustan la calidad del agua al riesgo de exposición: el riego sin restricción de cultivos alimenticios y la aspersión en zonas públicas exigen la mayor desinfección; la descarga de inodoros y el riego restringido son intermedios; el agua de reposición para torres de enfriamiento o calderas requiere baja incrustación, cloruros y nutrientes. Revisar la clase antes de elegir el tren de tratamiento es más barato que sobrediseñar o quedarse corto.",
+      "c": "Riego sin restricción de cultivos alimenticios / aspersión: secundario + filtración + desinfección (UV/Cl), coliformes fecales ~≤2–200 UFC/100 mL según norma, turbidez <2 NTU · descarga de inodoros y riego restringido: intermedio (p. ej. ISO 16075 / guía local) · reposición de torres de enfriamiento: baja dureza, sílice, cloruro, amoníaco y DBO para limitar incrustación y bioensuciamiento · proceso industrial: TDS, dureza y conductividad según la fábrica · zonas de amortiguamiento y señalización para aerosoles · monitorear con frecuencia cloro residual, E. coli y turbidez"
+    },
+    "TB-111": {
+      "t": "Créditos de reducción logarítmica (LRV): cómo filtración + UV + cloro suman para metas de patógenos",
+      "s": "Los permisos de reúso fijan metas de patógenos en reducción logarítmica (p. ej. 4-log virus, 5-log Giardia, 5-log Cryptosporidium). Cada barrera gana crédito log si está validada (filtración, UV, cloro, membranas, tratamiento en suelo); los créditos se suman, por lo que el tren se diseña como una pila de barreras confiables en vez de depender de una sola.",
+      "c": "Metas de reúso típicas: 4-log virus, 5-log Giardia, 5-log Cryptosporidium (estilo California Title 22) · dosis UV para crédito de virus ~80–120 mJ/cm² según validación · crédito CT de cloro libre según tablas de concentración × tiempo · créditos de membranas MF/UF para protozoos (validadas, p. ej. 4-log Cryptosporidium) · el tratamiento secundario convencional da créditos limitados salvo filtración validada · sumar créditos entre barreras y añadir redundancia/monitoreo · nunca contar un proceso no validado"
+    },
+    "TB-112": {
+      "t": "Aguas residuales de matadero y procesamiento de alimentos: grasas, sangre, DBO alta y pretratamiento anaerobio",
+      "s": "Las plantas de carne, aves y alimentos generan aguas residuales concentradas por sangre, grasa y contenido ruminal: DBO/DQO alta, grasas, nitrógeno y caudal variable. El pretratamiento con tamices, DAF o trampas de grasa recupera grasas; los reactores anaerobios UASB o CSTR reducen la carga orgánica y producen biogás antes del pulido aerobio.",
+      "c": "Fuerza cruda típica: DQO 2.000–8.000 mg/L, DBO5 1.000–4.000 mg/L, SST 500–2.000 mg/L, grasas 100–1.000 mg/L, NTK 100–400 mg/L · la sangre tiene DBO/DQO muy alta: segregar y recuperar · DAF o trampa de grasa para FOG · UASB OLR 3–8 kg DQO/m³·d, eliminación de DQO 75–90% · biogás ~0,3–0,35 m³ CH4/kg DQO eliminado · pulido aerobio hasta límites de descarga · mantener DBO:N:P cerca de 100:5:1"
+    },
+    "TB-113": {
+      "t": "Aguas residuales de teñido textil: color, alcalinidad, salinidad y etapas de tratamiento",
+      "s": "El agua de teñido y acabado es caliente, alcalina (pH 9–12), coloreada y salina, con DQO alta por tintes, aprestos y detergentes. La biodegradabilidad varía mucho: igualar y ajustar pH, tratar lo orgánico biológicamente y luego usar coagulación, oxidación o membranas para color residual y salinidad.",
+      "c": "Cruda: DQO 800–3.000 mg/L, DBO/DQO a menudo 0,2–0,5, pH 9–12, color alto, TDS 1.000–5.000 mg/L (según tipo de tinte), temperatura 30–50 °C · igualar y neutralizar a pH 6,5–8,5 · biológico (aerobio, a veces anaerobio-aerobio) elimina orgánicos · coagulación (alumbre/FeCl3, PAC + polímero) elimina color/SS · AOP (ozono, Fenton) o carbón activado para color refractario · membranas/RO si se requiere reúso de sal o ZLD · separar corrientes de tintorería cuando sea posible"
+    },
+    "TB-114": {
+      "t": "Acabado metálico y galvanoplastia: reducción de Cr⁶⁺, precipitación de hidróxidos y pH óptimos",
+      "s": "Los enjuagues de galvanoplastia llevan metales tóxicos —cromo, níquel, cobre, zinc, cadmio, plomo— que deben tratarse en origen. El cromo(VI) se reduce primero a Cr(III) a pH bajo y luego todos los metales precipitan como hidróxidos en su pH óptimo, se floculan y se deshidratan como lodo peligroso.",
+      "c": "Reducción de Cr(VI): pH 2–3 con bisulfito/metabisulfito sódico o SO2, dosis ~3× estequiométrica (3 mol HSO3− por 2 mol Cr6+), ORP ~200–250 mV · luego precipitar Cr(OH)3 a pH 7,5–8,5 · óptimos de hidróxidos: Fe3+ pH 3,5–4,5; Cu2+ pH 8–9,5; Ni2+ pH 9,5–10,5; Zn2+ pH 9–10; Cd2+ pH 10–11; Pb2+ pH 9–10 · precipitación con sulfuro para límites estrictos · aguas con quelatos (EDTA, cianuro) requieren oxidación/ruptura · el lodo es peligroso: deshidratar y disponer con permiso"
+    },
+    "TB-115": {
+      "t": "Aguas residuales de cervecería y bebidas: DBO alta, variaciones de pH y por qué brilla la digestión anaerobia",
+      "s": "El efluente de cervecerías y bebidas es mayormente orgánico (azúcares, alcohol, grano gastado) con DBO/DQO alta, poco nitrógeno y pH variable por químicos de limpieza. Al ser tibio y fácilmente biodegradable, los reactores anaerobios (UASB, EGSB, IC) eliminan gran parte de la carga y producen biogás; una etapa aerobia pequeña pule la DBO y el amoníaco residuales.",
+      "c": "Cruda típica: DQO 1.500–5.000 mg/L, DBO5 800–3.000 mg/L, SST 200–1.000 mg/L, pH 4,5–9, bajo N/P (añadir urea/ácido fosfórico si hace falta), temperatura 20–35 °C · UASB/EGSB OLR 5–15 kg DQO/m³·d, eliminación de DQO 80–90% · biogás ~0,30–0,35 m³ CH4/kg DQO eliminado · pulido aerobio TRH 6–12 h, SRT 10–20 d · igualar a pH 6,5–7,5 y dosificar nutrientes antes de la anaerobia · recuperar grano gastado/levadura primero"
+    },
+    "TB-116": {
+      "t": "Aguas residuales de pulpa y papel: DQO, AOX, ácidos resínicos y cierre del circuito de agua",
+      "s": "Las plantas de pulpa y papel generan grandes caudales con DQO alta, fibra suspendida, ácidos resínicos y orgánicos clorados (AOX) del blanqueo. Las medidas internas —descortezado en seco, recuperación de licor, deslignificación con oxígeno, blanqueo sin cloro elemental y reciclaje de agua blanca— reducen la carga más barato que el tratamiento final, que suele combinar clarificación primaria, tratamiento biológico y a veces pulido terciario.",
+      "c": "Efluente total de planta: DQO 1.500–6.000 mg/L, DBO5 400–1.500 mg/L, SST 500–2.000 mg/L, AOX hasta varios mg/L con blanqueo clorado · el clarificador primario retira fibra/SST · tratamiento biológico aerobio (lodos activados/laguna aireada) elimina DQO ~70–90% · pretratamiento anaerobio para corrientes fuertes · a menudo requiere añadir N y P · pulido terciario para color/DQO si el vertido es sensible · reducir AOX en origen con blanqueo ECF y sustitución por dióxido de cloro · reciclar agua blanca y cerrar circuitos para reducir caudal"
+    },
+    "TB-117": {
+      "t": "Lixiviados de relleno sanitario: amoníaco alto, relación DBO/DQO baja y el tren de tratamiento que funciona",
+      "s": "El lixiviado de vertedero es un cóctel variable y tóxico: amoníaco alto (500–2.000+ mg/L), DQO alta, sales y metales, con relación DBO/DQO que disminuye al envejecer el vertedero. El lixiviado joven es tratable biológicamente; el maduro necesita arrastre o anammox para el amoníaco y oxidación, adsorción o membranas para la DQO recalcitrante.",
+      "c": "Lixiviado típico: NH3-N 500–2.000 mg/L (hasta 3.000+), DQO 2.000–20.000 mg/L (baja con la edad), DBO/DQO 0,5–0,7 en vertederos jóvenes → 0,1–0,2 o menos cuando madura, pH 6–9, TDS alto, metales y dureza · opciones: igualación + arrastre de aire (pH >10,5) o anammox/eliminación biológica de N; eliminación biológica de DQO para lixiviado joven; AOP (Fenton/ozonización), carbón activado o NF/RO para DQO recalcitrante madura; cotratamiento con agua residual municipal solo con control cuidadoso de carga; el concentrado de RO requiere evaporación o recirculación"
+    },
+    "TB-118": {
+      "t": "Caudal de diseño: medio de tiempo seco, punta horaria, factor de punta e infiltración/aportes (I/I)",
+      "s": "Cada unidad se dimensiona con un caudal distinto: el caudal medio de tiempo seco fija la carga y la dosis química, la punta horaria fija la capacidad de tuberías, canales y clarificadores, y el caudal de lluvia fija la igualación y los alivios. El factor de punta baja al crecer la población, mientras la infiltración/aportes (I/I) añade agua subterránea y pluvial que debe detectarse y eliminarse.",
+      "c": "Factor de punta para agua residual doméstica ~2–4 en poblaciones pequeñas (p. ej. Harmon: PF = 1 + 14/(4 + √P_miles), revisar norma local) · caudal medio de tiempo seco (ADWF), punta horaria (PHF = ADWF × PF), punta de lluvia, caudal mínimo · I/I = infiltración (agua subterránea) + aportes (conexiones pluviales) · relación punta/media típica 2–3 en plantas medianas · verificar criterios por unidad: clarificador por SOR/vertedero en punta, aireación en media, desinfección en punta · añadir corrientes de retorno (centrifugado de digestor, filtrado)"
+    },
+    "TB-119": {
+      "t": "Perfil hidráulico y pérdidas de carga: flujo por gravedad, resguardo y dónde se pierde la carga",
+      "s": "El perfil hidráulico de una planta traza la superficie del agua desde la entrada hasta la descarga para que cada unidad fluya por gravedad con resguardo adecuado cuando aguas abajo hay crecida. Se suman las pérdidas (rejillas, canales, tuberías, vertederos, filtros) más un margen de seguridad; si la cascada se queda sin carga, se añade una bomba de elevación intermedia.",
+      "c": "Pérdidas previstas: rejillas 0,1–0,3 m (sucias), canales de arena/grasa 0,1–0,3 m, clarificadores primario/secundario 0,3–0,6 m, tanque de aireación + difusores ~0,3–0,6 m, contacto de cloración + vertederos 0,3–0,8 m, filtros 1,5–3 m (limpio a terminal), Parshall/medidor 0,05–0,3 m · resguardo típico 0,3–0,5 m (muros, canales, tanques, filtros) · diseñar nivel aguas abajo en crecida · añadir 10–20% de contingencia · usar compuertas/vertederos para control · garantizar velocidades mínimas para evitar depósito en canales"
+    },
+    "TB-120": {
+      "t": "Corrosión por H₂S y control de olores: por qué colapsa el hormigón y cómo lo resuelven cubiertas + biofiltros",
+      "s": "Las aguas residuales y lodos se vuelven sépticos al agotarse el oxígeno: bacterias reductoras de sulfato producen H₂S, que pasa al espacio de cabeza, se oxida en el hormigón húmedo a ácido sulfúrico y destruye la clave de tuberías y muros. El control empieza manteniendo el flujo en movimiento y aerobio, luego confina el aire viciado bajo cubiertas y lo trata en biofiltros, filtros percoladores biológicos o lavadores químicos.",
+      "c": "Umbral de olor H2S ~0,0005–0,01 ppm · exposición segura 10 ppm (8 h), IDLH 100 ppm · alarma laboral 5–10 ppm · corrosión del hormigón con H2S >~2–5 ppm en espacio de cabeza · diseñar velocidades de alcantarilla ≥0,6–0,9 m/s, evitar impulsiones con estancamiento prolongado · control: precloración, dosificación de nitrato/nitrito, sales de hierro, aireación en bombeos, cubiertas + extracción · biofiltro EBRT 30–60 s (mín. 20 s), humedad del medio 40–60%, velocidad en lecho vacío 50–300 m/h, eliminación >90% para H2S bajo ~50 ppm · lavadores químicos para cargas altas; filtros biológicos percoladores para alta carga y poca huella"
+    },
+    "TB-121": {
+      "t": "Geometría de tanques y resguardo: rectangulares vs. circulares, muros comunes y tabiques",
+      "s": "La forma del tanque y la disposición de muros determinan costo, patrón de flujo y mantenimiento. Los rectangulares comparten muros, usan menos terreno y admiten deflectores/flujo pistón; los circulares sirven para clarificadores y digestores con flujo radial. Resguardo, espesores, aberturas de tabiques y chaflanes evitan cortocircuitos, salpicaduras y problemas estructurales.",
+      "c": "Resguardo típico 0,3–0,5 m (0,5–1,0 m donde hay oleaje/barrido); los rectangulares comparten muros: ahorran 15–25% de hormigón frente a circulares separados y facilitan aireación de muro común; aberturas de tabiques dimensionadas para velocidad baja (<0,3–0,6 m/s) y sumergidas; chaflanes a 45° reducen zonas muertas; longitud de vertedero en circular = πD, en rectangular = longitud del canal; profundidad: aireación 4–6 m, clarificadores 3–5 m de agua; verificar empuje hidrostático en tanque vacío y flotación con nivel freático alto"
+    },
+    "TB-122": {
+      "t": "Redundancia y respaldo: bombas N+1, trenes paralelos, bypass y almacenamiento de emergencia",
+      "s": "Una planta debe seguir tratando cuando una bomba, soplador o clarificador está en mantenimiento o falla a las 2 de la mañana. El diseño aplica redundancia N+1 en equipos rotativos críticos, dos o más trenes paralelos, alivios/bypass con control y almacenamiento o igualación de emergencia para absorber la punta de lluvia.",
+      "c": "Redundancia N+1: bombas (repuesto de la bomba mayor), sopladores, bombas de lodo, mezcladores críticos · mínimo 2 trenes de tratamiento aislables · bombas en paralelo de ~50–100% cada una (2+1 o 2×50%+1) · energía/motor diésel de respaldo para aireación/elevación/bombeo si el permiso lo exige · bypass solo con aprobación de la autoridad y monitoreo · almacenamiento de emergencia 0,5–2 h de caudal punta o volumen de igualación · válvula de retención y compuertas de aislamiento por unidad · alarmas SCADA por falla y nivel alto"
+    },
+    "TB-123": {
+      "t": "Corrientes de retorno y agua de rechazo: el 1–2% oculto que lleva 15–25% del nitrógeno",
+      "s": "El rebose del espesador, el centrifugado del digestor, el filtrado de prensas y el agua de lavado se reciclan a cabecera. Aunque son solo 1–2% del caudal, llevan gran parte del amoníaco y fósforo y crean cargas de choque si retornan por lotes; bombear de forma balanceada, tratar aparte o usar anammox lateral protege la biología principal.",
+      "c": "El agua de rechazo es ~1–2% del caudal pero 15–25% (a veces hasta 30%) de la carga de nitrógeno y P significativo · centrifugado NH4-N 500–1.500 mg/L · el retorno debe igualarse en 24 h o al menos 8–12 h · opciones: tanque de balance, arrastre/anammox lateral, precipitación química de P en centrifugado, retornar en horas de baja carga · incluir cargas de retorno al dimensionar aireación y eliminación de nutrientes · monitorear caudal y NH4-N/TP de cada corriente · separar el filtrado de deshidratación del flujo de lluvia"
+    },
+    "TB-124": {
+      "t": "Relación F/M, SRT y purga de lodos: dos ecuaciones que todo operador debe dominar",
+      "s": "F/M mide el alimento (carga de DBO) por unidad de biomasa y día; el SRT (edad del lodo) mide cuánto tiempo permanecen los sólidos en el sistema. Ambos se controlan sobre todo purgando lodo: purgar más baja el SRT y los MLSS y sube la F/M. Acertar las unidades (kg DBO/d, kg MLVSS, días) es todo el juego.",
+      "c": "F/M = (Q × DBO_in × 8,34) / (V_MG × MLVSS × 8,34) [lb DBO/d por lb MLVSS], métrico: kg DBO/d ÷ kg MLVSS · F/M típico: convencional 0,2–0,4, aireación prolongada 0,05–0,15 · SRT = (V_MG × MLSS × 8,34) / (lb WAS/d + sólidos efluentes lb/d), métrico: kg MLSS en aireación ÷ kg sólidos purgados/d · SRT típico: eliminación de DBO 4–15 d, nitrificación 10–20+ d (más en frío) · purga (lb/d) = (V_MG × MLSS × 8,34) / SRT · aumentar la purga sube la F/M y baja el SRT"
+    },
+    "TB-125": {
+      "t": "Tasa de rebose superficial y carga de sólidos: dimensionar y diagnosticar clarificadores",
+      "s": "El desempeño del clarificador se revisa con dos números: tasa de rebose superficial (caudal ÷ área, m³/m²·d) y carga de sólidos (sólidos aplicados ÷ área, kg/m²·h). La SOR gobierna la clarificación hidráulica; la SLR gobierna el espesamiento y suele ser el límite real con MLSS alto.",
+      "c": "SOR = Q / A (m³/m²·d), área circular A = πD²/4 · SOR típica de clarificador secundario: media 16–32 m³/m²·d, punta 32–48 m³/m²·d (límites según norma) · SLR = (Q + Q_RAS) × MLSS / A, típica 4–6 kg/m²·h media, ≤6–8 en punta · teoría de flujo de sólidos · carga de vertedero 125–250 m³/m·d (secundario) · relación RAS 50–150% de Q · verificar retención 2–4 h · si la SLR es alta: bajar MLSS, subir RAS, reducir punta o añadir área/clarificadores"
+    },
+    "TB-126": {
+      "t": "Cálculo de CT: residual × tiempo de contacto y por qué los deflectores elevan t10",
+      "s": "El crédito de desinfección depende de CT = residual (mg/L) × tiempo de contacto (min), pero solo cuenta el tiempo del 10% más lento del agua (t10). El flujo pistón con deflectores eleva t10/T hacia 1,0, mientras el cortocircuito en un tanque sin deflectores desperdicia cloro y deja patógenos vivos.",
+      "c": "CT (mg·min/L) = residual (mg/L) × t10 (min) · t10/T: sin deflectores ~0,1–0,3, algo de deflectores ~0,5–0,7, serpentín bien deflectado ~0,7–0,9 · T teórico = V/Q (min) · flujo pistón + deflectores mejoran t10/T · las tablas de CT varían según desinfectante, organismo, pH, temperatura y residual (p. ej. CT de cloro libre para 3-log Giardia a 5 °C, pH 7 es ~100+ mg·min/L — consultar tablas EPA) · ejemplo: residual 2 mg/L × t10 45 min = CT 90 mg·min/L · monitorear residual al final de la cámara de contacto"
+    },
+    "TB-127": {
+      "t": "Cálculo de potencia de bombas y sopladores: kW, eficiencia global y costo energético por m³",
+      "s": "La potencia de bomba sigue P (kW) = ρ·g·Q·H / (1000·η), así que caudal, altura y eficiencia fijan la factura; los sopladores usan potencia de gas proporcional al caudal y al aumento de presión. La eficiencia global (wire-to-water) combina motor y bomba, y multiplicar kW por horas y tarifa da el costo de operación: el número que justifica VFD y mejoras de difusores.",
+      "c": "Potencia hidráulica de bomba (kW) = ρ (1000 kg/m³) × g (9,81) × Q (m³/s) × H (m) / 1000 = 9,81 × Q × H · potencia al eje = hidráulica / eficiencia de bomba · potencia eléctrica = eje / eficiencia del motor (η global ≈ 0,55–0,80 en bombas) · ejemplo: Q 0,1 m³/s, H 20 m, η 0,75 → P ≈ 9,81×0,1×20/0,75 ≈ 26,2 kW · costo = kW × h × precio/kWh · kWh/año = kW × 8.760 × factor de carga · potencia de soplador ≈ (Q_aire × ΔP) / (η_soplador × η_motor) cuidando unidades · energía por m³ = kWh / volumen bombeado · ahorro VFD escala con velocidad³ en sistema fijo"
     }
   }
 }

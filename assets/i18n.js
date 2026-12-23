@@ -2318,7 +2318,7 @@
             } else if (!mapped && base.includes("Interactive Parametric 3D Cutaway")) {
               mapped = "مقطع 3D تفاعلي بارامتري — اسحب للتدوير 360°، مرّر للتكبير؛ تتغير أبعاد الأحواض تلقائياً مع التدفق.";
             } else if (!mapped && base.startsWith("Free Edition · Unlock")) {
-              mapped = "النسخة المجانية · فعّل VIP لفتح 245+ بطاقة RAG وحزمة الدراسة و200 سؤال AI يومياً";
+              mapped = "النسخة المجانية · فعّل VIP لفتح 305+ بطاقة RAG وحزمة الدراسة و200 سؤال AI يومياً";
             }
             if (mapped && trimmed !== mapped) {
               if (tn.__wtArOrig === undefined) tn.__wtArOrig = trimmed;

@@ -1,8 +1,8 @@
 {
-  "version": "1.10",
+  "version": "1.11",
   "channel": "@WaterTechExplained",
   "site_url": "https://watertechexplained.tech/",
-  "card_count": 78,
+  "card_count": 150,
   "cards": [
     {
       "id": "TB-01",
@@ -4366,6 +4366,1799 @@
       },
       "summary_vi": "Kỳ thi chứng chỉ vận hành ABC Grade 1-4 thường xuyên kiểm tra 4 mẫu quy đổi đơn vị: Thời gian lưu (giờ = Tank_gal * 24 / Flow_gpd), Tải lượng máng tràn (WOR = Flow_gpd / Weir_ft, dùng pi*D cho bể lắng tròn), Khối lượng bùn hiếu khí (lbs MLSS = Vol_MG * MLSS_mg/L * 8.34) và Tải thủy lực/hữu cơ. Quy đổi chuẩn kích thước bể (ft3 * 7.48 gal/ft3) và giữ nhất quán đơn vị sẽ giúp tránh tới 90% bẫy đề thi.",
       "constants_vi": "1 ft3 = 7.48 gal · 1 gal nước = 8.34 lbs · 1 MGD = 694.4 gpm = 1.547 cfs = 3,785 m3/d · Thời gian lưu (giờ) = (Vol_gal * 24) / Q_gpd · WOR (gpd/ft) = Q_gpd / (pi * D_ft) (điển hình <=10,000-15,000 gpd/ft) · Lượng MLSS trong bể (lbs) = V_MG * MLSS * 8.34"
+    },
+    {
+      "id": "TB-68",
+      "category": "pre_treatment",
+      "title": "Bar Screens & Fine Screens: Clear Opening, Approach Velocity & Headloss",
+      "title_vi": "Song chắn rác thô & lưới chắn rác tinh: Khe hở, vận tốc dòng tới và tổn thất áp lực",
+      "summary": "Screens are the plant's first line of defense against rags, plastics and wipes. Coarse bars (6–25 mm clear opening) protect pumps and mixers, while fine screens (1–6 mm) protect MBBR/IFAS media and MBR membranes; an approach velocity near 0.3–0.9 m/s keeps screenings from settling while limiting headloss.",
+      "summary_vi": "Song chắn rác là lớp bảo vệ đầu tiên chống vải vụn, nhựa và khăn ướt. Thanh thô (khe 6–25 mm) bảo vệ bơm và máy khuấy, còn lưới tinh (1–6 mm) bảo vệ giá thể MBBR/IFAS và màng MBR; vận tốc dòng tới khoảng 0,3–0,9 m/s giúp rác không lắng mà tổn thất áp lực vẫn thấp.",
+      "constants": "Coarse screen opening 6–25 mm; fine screen 1–6 mm (MBR pre-screen 1–2 mm); approach velocity 0.3–0.9 m/s; clean headloss ~0.1–0.3 m; clean when ΔH exceeds ~0.2–0.3 m or on timer",
+      "constants_vi": "Khe song thô 6–25 mm · lưới tinh 1–6 mm (trước MBR 1–2 mm) · vận tốc dòng tới 0,3–0,9 m/s · tổn thất khi sạch ~0,1–0,3 m · vệ sinh khi ΔH vượt ~0,2–0,3 m hoặc theo hẹn giờ",
+      "tags": [
+        "bar screen",
+        "fine screen",
+        "screening",
+        "headloss",
+        "approach velocity",
+        "song chan rac",
+        "luoi chan rac",
+        "mbr pre-screen"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "WEF MOP 8",
+        "Ten States Standards (GLUMRB)"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-69",
+      "category": "pre_treatment",
+      "title": "Equalization Tanks: Damping Peak Flow, Mixing & Odor Control",
+      "title_vi": "Bể điều hòa: Giảm dao động lưu lượng, khuấy trộn và kiểm soát mùi",
+      "summary": "Equalization basins absorb diurnal and batch discharges so downstream biology sees steady flow and load. Mechanical mixing (10–15 W/m³) or diffused air keeps solids suspended and prevents septic odor; pre-aeration also oxidizes H2S and evens out pH swings.",
+      "summary_vi": "Bể điều hòa hấp thụ dao động lưu lượng theo giờ và theo mẻ để hệ sinh học phía sau nhận tải ổn định. Khuấy cơ khí (10–15 W/m³) hoặc thổi khí giữ chất rắn lơ lửng, tránh thối yếm khí; sục khí sơ bộ còn oxy hóa H2S và làm đều dao động pH.",
+      "constants": "Typical HRT 4–8 h (25–50% of daily flow); mechanical mixing 10–15 W/m³; target 30–50% peak damping; keep DO ~0.5–1 mg/L or ORP above −100 mV to suppress septic odor",
+      "constants_vi": "Thời gian lưu điển hình 4–8 giờ (25–50% lưu lượng ngày) · khuấy cơ khí 10–15 W/m³ · giảm 30–50% đỉnh lưu lượng · giữ DO ~0,5–1 mg/L hoặc ORP trên −100 mV để hạn chế mùi thối",
+      "tags": [
+        "equalization tank",
+        "flow equalization",
+        "peak damping",
+        "mixing",
+        "odor control",
+        "be dieu hoa",
+        "khuay tron",
+        "on dinh luu luong"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "WEF MOP 8",
+        "Ten States Standards (GLUMRB)"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-70",
+      "category": "pre_treatment",
+      "title": "Dissolved Air Flotation (DAF): 5-Bar Micro-Bubbles, A/S Ratio & Recycle",
+      "title_vi": "Tuyển nổi khí hòa tan (DAF): Vi bọt khí 5 bar, tỷ số A/S và dòng tuần hoàn",
+      "summary": "DAF pressurizes a recycled stream to 4–6 bar to dissolve air, then releases it through needle valves as 30–100 µm micro-bubbles that lift FOG, algae and light flocs. Pressurizing only the recycle avoids shearing the raw wastewater floc.",
+      "summary_vi": "DAF nén dòng tuần hoàn tới 4–6 bar để hòa tan khí, rồi xả qua van kim tạo vi bọt 30–100 µm nâng dầu mỡ, tảo và bông cặn nhẹ. Chỉ nén dòng tuần hoàn giúp tránh làm vỡ bông cặn của nước thải thô.",
+      "constants": "Saturator 4–6 bar; recycle 10–30% of flow; A/S ratio 0.02–0.06 (higher for FOG/oily waste); surface loading 5–15 m³/m²·h; micro-bubbles 30–100 µm; PAC/polymer boosts floc capture",
+      "constants_vi": "Bồn bão hòa 4–6 bar · tuần hoàn 10–30% lưu lượng · tỷ số A/S 0,02–0,06 (cao hơn với dầu mỡ) · tải bề mặt 5–15 m³/m²·giờ · vi bọt 30–100 µm · PAC/polymer tăng hiệu quả bám bông cặn",
+      "tags": [
+        "daf",
+        "dissolved air flotation",
+        "micro bubble",
+        "a/s ratio",
+        "recycle",
+        "tuyen noi",
+        "vi bot khi",
+        "dau mo"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "WEF MOP 8",
+        "WEF Industrial Wastewater Management"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-71",
+      "category": "pre_treatment",
+      "title": "Primary Clarifiers: HRT, Overflow Rate & Why 2 Hours Is the Sweet Spot",
+      "title_vi": "Bể lắng sơ cấp: Thời gian lưu, tải trọng bề mặt và vì sao 2 giờ là điểm vàng",
+      "summary": "Primary settling removes settleable solids before biology, cutting BOD and downstream aeration load. Designers balance hydraulic retention (1.5–2.5 h), surface overflow rate and weir loading; too short loses capture, too long risks septic gas and rising sludge.",
+      "summary_vi": "Lắng sơ cấp tách chất rắn lắng được trước công đoạn sinh học, giảm BOD và tải sục khí phía sau. Thiết kế cân bằng thời gian lưu (1,5–2,5 giờ), tải bề mặt và tải máng tràn; quá ngắn mất hiệu quả, quá dài dễ thối và nổi bùn.",
+      "constants": "HRT 1.5–2.5 h; average SOR 24–48 m³/m²·d; weir loading 125–250 m³/m·d; TSS removal 50–65%; BOD5 removal 25–40%; primary sludge 1–3% dry solids",
+      "constants_vi": "Thời gian lưu 1,5–2,5 giờ · tải bề mặt trung bình 24–48 m³/m²·ngày · tải máng tràn 125–250 m³/m·ngày · khử TSS 50–65% · khử BOD5 25–40% · bùn sơ cấp 1–3% chất rắn khô",
+      "tags": [
+        "primary clarifier",
+        "primary settling",
+        "surface overflow rate",
+        "weir loading",
+        "be lang so cap",
+        "tai trong be mat",
+        "lang so cap"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "WEF MOP 8",
+        "Ten States Standards (GLUMRB)"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-72",
+      "category": "pre_treatment",
+      "title": "Chemically Enhanced Primary Treatment (CEPT): Alum/FeCl3 + Polymer Dose Ratios",
+      "title_vi": "Xử lý sơ cấp tăng cường hóa lý (CEPT): Liều phèn/FeCl3 + polymer",
+      "summary": "CEPT adds coagulant (alum or ferric chloride) and polymer before primary settling to coagulate fine colloids. It can capture 50–80% TSS and 40–60% BOD5 in less tank volume, but produces extra chemical sludge and may consume alkalinity.",
+      "summary_vi": "CEPT châm phèn (alum hoặc FeCl3) và polymer trước bể lắng sơ cấp để keo tụ hạt keo mịn. Công nghệ có thể giữ 50–80% TSS và 40–60% BOD5 với thể tích nhỏ hơn, nhưng tạo thêm bùn hóa học và có thể tiêu tốn độ kiềm.",
+      "constants": "Alum 15–50 mg/L or FeCl3 10–30 mg/L; polymer 0.1–1 mg/L; rapid mix ~1 min, flocculation 10–20 min; TSS removal 50–80%, BOD5 40–60%; sludge volume +20–50%; optimum pH 6.5–8.0",
+      "constants_vi": "Phèn 15–50 mg/L hoặc FeCl3 10–30 mg/L · polymer 0,1–1 mg/L · trộn nhanh ~1 phút, keo tụ 10–20 phút · khử TSS 50–80%, BOD5 40–60% · bùn tăng 20–50% · pH tối ưu 6,5–8,0",
+      "tags": [
+        "cept",
+        "chemically enhanced primary treatment",
+        "alum",
+        "ferric chloride",
+        "coagulant",
+        "polymer",
+        "lang so cap tang cuong",
+        "keo tu"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "WEF MOP 8",
+        "Ten States Standards (GLUMRB)"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-73",
+      "category": "pre_treatment",
+      "title": "Septic Tanks & Septage Receiving: 24–48 h Retention, Sludge Pump-Out & Hauler Loads",
+      "title_vi": "Bể tự hoại & trạm tiếp nhận xe hút bể phốt: Lưu 24–48 giờ, hút bùn định kỳ và tải đầu vào",
+      "summary": "A three-compartment septic tank settles solids and floats scum while anaerobic digestion stabilizes part of the sludge. Accumulated sludge and scum (roughly 30–50% of tank volume) must be pumped out every 2–5 years, and septage arriving at a WWTP needs screening, equalization and odor control.",
+      "summary_vi": "Bể tự hoại 3 ngăn lắng chất rắn và tạo lớp váng trong khi phân hủy kỵ khí ổn định một phần bùn. Bùn lắng và váng (khoảng 30–50% thể tích bể) phải hút định kỳ mỗi 2–5 năm, và bùn xe hút đưa về trạm cần được chắn rác, điều hòa và khử mùi.",
+      "constants": "Retention 24–48 h; 3 compartments with baffles/submerged slots; sludge + scum storage ~30–50% of volume; pump-out every 2–5 years; septage is typically 10–100× stronger than domestic sewage — screen, equalize and odor-control before receiving",
+      "constants_vi": "Lưu 24–48 giờ · 3 ngăn có vách ngăn/khe chìm · bùn lắng + váng chiếm ~30–50% thể tích · hút bùn mỗi 2–5 năm · bùn xe hút thường đậm đặc gấp 10–100 lần nước thải sinh hoạt — cần chắn rác, điều hòa và khử mùi trước khi tiếp nhận",
+      "tags": [
+        "septic tank",
+        "septage",
+        "sludge pump out",
+        "be tu hoai",
+        "hut be phot",
+        "xe hut bun",
+        "three chamber septic"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "US EPA Decentralized Wastewater Treatment Systems",
+        "Ten States Standards (GLUMRB)"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam",
+        "Một số tiêu chuẩn & quy chuẩn kỹ thuật xây dựng Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-74",
+      "category": "pre_treatment",
+      "title": "pH Neutralization: Why Strong Acid/Base Dosing Is Logarithmic (and Hard to Control)",
+      "title_vi": "Trung hòa pH: Vì sao châm axit/bazơ mạnh lại theo thang logarit (và rất khó điều khiển)",
+      "summary": "Each unit of pH is a 10× change in H+ concentration, so a tiny acid or caustic dose can swing a low-buffering stream from pH 3 to 11. Neutralization basins use staged dosing, static mixers, pH cascade control and generous residence time to hit pH 6.5–8.5 reliably.",
+      "summary_vi": "Mỗi đơn vị pH là thay đổi nồng độ H+ gấp 10 lần, nên một lượng nhỏ axit hoặc xút có thể đẩy dòng nước ít đệm từ pH 3 lên 11. Bể trung hòa cần châm theo bậc, trộn tĩnh, điều khiển pH theo tầng và đủ thời gian lưu để đạt pH 6,5–8,5 ổn định.",
+      "constants": "Target discharge pH 6.5–8.5; 1 pH unit = 10× [H+]; strong acid/base neutralization is logarithmic; pH cascade control + static mixer; reaction/equalization 15–30 min; common reagents H2SO4/HCl and NaOH/lime; carbonate buffering resists change around pH 4.5–8.3",
+      "constants_vi": "pH xả mục tiêu 6,5–8,5 · 1 đơn vị pH = 10 lần [H+] · trung hòa axit/bazơ mạnh theo hàm logarit · điều khiển pH theo tầng + trộn tĩnh · phản ứng/điều hòa 15–30 phút · hóa chất thường dùng H2SO4/HCl và NaOH/vôi · đệm cacbonat ổn định quanh pH 4,5–8,3",
+      "tags": [
+        "ph neutralization",
+        "ph control",
+        "acid dosing",
+        "caustic",
+        "trung hoa ph",
+        "dieu khien ph",
+        "axit bazo",
+        "logarithmic dosing"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "WEF Industrial Wastewater Management",
+        "Ten States Standards (GLUMRB)"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-75",
+      "category": "pre_treatment",
+      "title": "Parshall Flumes & 90° V-Notch Weirs: Free-Flow Head Measurement Math",
+      "title_vi": "Máng Parshall & đập tràn chữ V 90°: Đo lưu lượng bằng cột nước chảy tự do",
+      "summary": "Open-channel flow in a plant is measured by forcing water through a known constriction: a 90° V-notch weir (Q = 1.42·H^2.5 in SI) or a Parshall flume sized by throat width. Accuracy depends on free flow (no submergence), a stilling well and a clean upstream approach.",
+      "summary_vi": "Lưu lượng kênh hở trong trạm được đo bằng một chỗ co thắt đã biết: đập tràn chữ V 90° (Q = 1,42·H^2,5 trong hệ SI) hoặc máng Parshall theo bề rộng họng. Độ chính xác phụ thuộc dòng chảy tự do (không ngập), giếng ổn định mực nước và đoạn kênh tới sạch.",
+      "constants": "90° V-notch: Q (m³/s) = 1.42·H^2.5 (H in m, valid ~0.05–0.6 m); suppressed rectangular weir Q = 1.84·L·H^1.5; Parshall throat 1 in–8 ft; keep submergence Hb/Ha < 0.7 for free flow; measure head in stilling well upstream of throat",
+      "constants_vi": "Chữ V 90°: Q (m³/s) = 1,42·H^2,5 (H tính bằng m, dùng ~0,05–0,6 m) · tràn chữ nhật Q = 1,84·L·H^1,5 · họng Parshall 1 in–8 ft · giữ độ ngập Hb/Ha < 0,7 để chảy tự do · đo cột nước tại giếng ổn định phía thượng lưu họng",
+      "tags": [
+        "parshall flume",
+        "v-notch weir",
+        "flow measurement",
+        "open channel",
+        "mang parshall",
+        "dap tran chu v",
+        "do luu luong",
+        "stilling well"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "US EPA / ASCE Flow Measurement Manuals",
+        "WEF MOP 8"
+      ],
+      "vn_refs": [
+        "Một số giáo trình cấp thoát nước & thủy lực Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-76",
+      "category": "hydraulics",
+      "title": "Manning's Equation: Sizing Gravity Sewers for Self-Cleansing Velocity",
+      "title_vi": "Phương trình Manning: Tính cống tự chảy theo vận tốc tự làm sạch",
+      "summary": "Manning's equation V = (1/n)·R^(2/3)·S^(1/2) links pipe roughness n, hydraulic radius R (area / wetted perimeter) and slope S to velocity. Gravity sewers are sized to keep at least 0.6–0.9 m/s at average dry-weather flow (self-cleansing) and below ~3 m/s at peak to prevent abrasion and H2S release.",
+      "summary_vi": "Phương trình Manning V = (1/n)·R^(2/3)·S^(1/2) liên hệ độ nhám n, bán kính thủy lực R (diện tích / chu vi ướt) và độ dốc S với vận tốc. Cống tự chảy được thiết kế giữ tối thiểu 0,6–0,9 m/s ở lưu lượng trung bình (tự làm sạch) và dưới ~3 m/s khi cao điểm để tránh mài mòn và thoát H2S.",
+      "constants": "V (m/s) = (1/n)·R^(2/3)·S^(1/2); Manning n: concrete 0.013–0.015, PVC/HDPE 0.009–0.011, vitrified clay ~0.013; self-cleansing v ≥ 0.6–0.9 m/s; max v ~3 m/s; peak fill ratio h/D ≤ 0.75–0.85; minimum public sewer diameter 200 mm",
+      "constants_vi": "V (m/s) = (1/n)·R^(2/3)·S^(1/2) · hệ số Manning n: bê tông 0,013–0,015, PVC/HDPE 0,009–0,011, gốm ~0,013 · vận tốc tự làm sạch ≥ 0,6–0,9 m/s · vận tốc tối đa ~3 m/s · độ đầy cao điểm h/D ≤ 0,75–0,85 · cống thoát công cộng đường kính tối thiểu 200 mm",
+      "tags": [
+        "manning equation",
+        "gravity sewer",
+        "self-cleansing velocity",
+        "hydraulic radius",
+        "cong tu chay",
+        "van toc tu lam sach",
+        "do doc cong"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "US EPA / ASCE Gravity Sanitary Sewer Design",
+        "Ten States Standards (GLUMRB)"
+      ],
+      "vn_refs": [
+        "Một số giáo trình cấp thoát nước & thủy lực Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-77",
+      "category": "hydraulics",
+      "title": "Pump Curve vs System Curve: Duty Point & Affinity Laws (Q∝N, H∝N², P∝N³)",
+      "title_vi": "Đường đặc tính bơm vs đường hệ thống: Điểm làm việc & định luật đồng dạng (Q∝N, H∝N², P∝N³)",
+      "summary": "A pump always runs where its head–flow curve crosses the system curve. Changing speed shifts the curve by the affinity laws: flow scales with speed, head with speed squared and power with speed cubed — the reason VFDs cut energy dramatically. Parallel pumps add flow, series pumps add head.",
+      "summary_vi": "Bơm luôn làm việc tại giao điểm giữa đường cột áp–lưu lượng của bơm và đường hệ thống. Thay đổi tốc độ dịch chuyển đường cong theo định luật đồng dạng: lưu lượng tỷ lệ với tốc độ, cột áp với bình phương và công suất với lập phương — nền tảng để biến tần tiết kiệm điện mạnh. Bơm song song cộng lưu lượng, nối tiếp cộng cột áp.",
+      "constants": "Q2/Q1 = N2/N1; H2/H1 = (N2/N1)²; P2/P1 = (N2/N1)³; duty point = pump curve ∩ system curve; BEP = best efficiency point; parallel pumps: same head, flows add; series pumps: same flow, heads add; avoid operating far left/right of BEP (cavitation, vibration, recirculation)",
+      "constants_vi": "Q2/Q1 = N2/N1 · H2/H1 = (N2/N1)² · P2/P1 = (N2/N1)³ · điểm làm việc = giao đường bơm ∩ đường hệ thống · BEP = điểm hiệu suất tốt nhất · bơm song song: cùng cột áp, cộng lưu lượng · bơm nối tiếp: cùng lưu lượng, cộng cột áp · tránh làm việc quá xa BEP (xâm thực, rung, tuần hoàn nội)",
+      "tags": [
+        "pump curve",
+        "system curve",
+        "affinity laws",
+        "vfd",
+        "duty point",
+        "bep",
+        "duong dac tinh bom",
+        "bien tan",
+        "diem lam viec"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "Hydraulic Institute Pump Standards",
+        "WEF MOP FD-12 / ASCE 2-22"
+      ],
+      "vn_refs": [
+        "Một số giáo trình cấp thoát nước & thủy lực Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-78",
+      "category": "hydraulics",
+      "title": "Pump Cavitation & NPSH: NPSHa Must Exceed NPSHr With Margin",
+      "title_vi": "Xâm thực bơm & NPSH: NPSH khả dụng phải lớn hơn NPSH yêu cầu kèm biên an toàn",
+      "summary": "Cavitation occurs when pressure at the pump suction drops below the liquid's vapor pressure, forming vapor bubbles that collapse and pit the impeller. Net Positive Suction Head available (NPSHa) must stay above the pump's required NPSHr, typically with a 0.5–1 m margin at worst conditions.",
+      "summary_vi": "Xâm thực xảy ra khi áp suất tại cửa hút bơm giảm dưới áp suất hơi bão hòa, tạo bọt hơi vỡ và làm rỗ cánh bơm. NPSH khả dụng (NPSHa) phải lớn hơn NPSH yêu cầu của bơm (NPSHr), thường dự phòng 0,5–1 m ở điều kiện xấu nhất.",
+      "constants": "NPSHa = hatm + hs − hf − hv; hatm ≈ 10.3 m water at sea level; hv ≈ 0.24 m at 20°C, 0.75 m at 40°C; design margin NPSHa ≥ NPSHr + 0.5–1 m; symptoms: rattling noise, vibration, pitting, capacity/head drop; fixes: larger suction pipe, lower lift, more submergence, cooler liquid, lower speed",
+      "constants_vi": "NPSHa = hatm + hs − hf − hv · hatm ≈ 10,3 m nước ở mực nước biển · hv ≈ 0,24 m ở 20°C, 0,75 m ở 40°C · biên thiết kế NPSHa ≥ NPSHr + 0,5–1 m · triệu chứng: tiếng lạch cạch, rung, rỗ cánh, giảm lưu lượng/cột áp · khắc phục: ống hút lớn hơn, giảm chiều cao hút, tăng ngập, làm mát nước, giảm tốc độ",
+      "tags": [
+        "cavitation",
+        "npsh",
+        "npsha",
+        "npshr",
+        "pump suction",
+        "xam thuc",
+        "npsh kha dung",
+        "loi bom"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "Hydraulic Institute Pump Standards",
+        "WEF MOP FD-12"
+      ],
+      "vn_refs": [
+        "Một số giáo trình cấp thoát nước & thủy lực Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-79",
+      "category": "hydraulics",
+      "title": "Water Hammer: Joukowsky Surge ΔP = ρ·a·Δv & How to Stop Pipe Failure",
+      "title_vi": "Thủy kích: Áp lực Joukowsky ΔP = ρ·a·Δv và cách phòng vỡ đường ống",
+      "summary": "Stopping a moving water column converts kinetic energy into a pressure wave: ΔP = ρ·a·Δv. Rapid valve closure or pump trip can spike pressure by tens of bar, bursting pipes and valves; slow closures, surge tanks, air valves and soft starters spread the deceleration.",
+      "summary_vi": "Dừng đột ngột cột nước chuyển động biến động năng thành sóng áp lực: ΔP = ρ·a·Δv. Đóng van hoặc cắt bơm nhanh có thể làm áp tăng hàng chục bar, vỡ ống và van; đóng van chậm, bình điều áp, van khí và khởi động mềm giúp kéo dài quá trình giảm tốc.",
+      "constants": "Joukowsky ΔP (Pa) = ρ (kg/m³) × a (m/s) × Δv (m/s); water ρ ≈ 1000 kg/m³; wave speed a ≈ 900–1200 m/s steel/DI, ~300–500 m/s PVC, ~200–300 m/s HDPE; a 1 m/s sudden stop in steel pipe ≈ 10–12 bar surge; mitigations: slow valve closure (≥ 2L/a), surge vessel, air valve, bypass, VFD/soft starter, check valve",
+      "constants_vi": "Thủy kích ΔP (Pa) = ρ (kg/m³) × a (m/s) × Δv (m/s) · nước ρ ≈ 1000 kg/m³ · tốc độ sóng a ≈ 900–1200 m/s thép/gang dẻo, ~300–500 m/s PVC, ~200–300 m/s HDPE · dừng đột ngột 1 m/s trong ống thép ≈ tăng áp 10–12 bar · giảm thiểu: đóng van chậm (≥ 2L/a), bình điều áp, van khí, bypass, VFD/khởi động mềm, van một chiều",
+      "tags": [
+        "water hammer",
+        "joukowsky",
+        "surge",
+        "pressure wave",
+        "air valve",
+        "thuy kich",
+        "song ap luc",
+        "van khi",
+        "bao ve duong ong"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "AWWA M11 Steel Pipe Design",
+        "Hydraulic Institute Pump Standards"
+      ],
+      "vn_refs": [
+        "Một số giáo trình cấp thoát nước & thủy lực Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-80",
+      "category": "hydraulics",
+      "title": "Sludge & Slurry Piping: Velocity, Non-Newtonian Behaviour & Flushing",
+      "title_vi": "Đường ống bùn & huyền phù: Vận tốc, tính phi Newton và súc rửa",
+      "summary": "Thickened sludge and slurries behave as non-Newtonian fluids: their yield stress helps keep solids suspended but also raises friction loss sharply. Sludge lines are designed for roughly 1.2–2.4 m/s, with smooth bends, full-bore valves and flush points to avoid sanding, struvite scale and blockages.",
+      "summary_vi": "Bùn đặc và huyền phù hành xử như chất lỏng phi Newton: ứng suất chảy giúp giữ chất rắn lơ lửng nhưng cũng làm tổn thất ma sát tăng mạnh. Đường ống bùn thiết kế khoảng 1,2–2,4 m/s, cút nối êm, van mở hoàn toàn và điểm súc rửa để tránh cặn, cáu struvite và tắc nghẽn.",
+      "constants": "Design velocity ~1.2–2.4 m/s (avoid <0.6 m/s settling and >3 m/s abrasion); friction loss higher than clean water; full-bore valves (plug/knife-gate), long-radius bends (R ≥ 3D), no dead legs; flush with water/air; watch struvite scaling downstream of digesters",
+      "constants_vi": "Vận tốc thiết kế ~1,2–2,4 m/s (tránh <0,6 m/s gây lắng và >3 m/s gây mài mòn) · tổn thất ma sát cao hơn nước sạch · van mở hoàn toàn (van nút/dao), cút bán kính lớn (R ≥ 3D), không nhánh cụt · súc rửa bằng nước/khí · chú ý cáu struvite sau bể phân hủy",
+      "tags": [
+        "sludge piping",
+        "slurry",
+        "non-newtonian",
+        "struvite",
+        "flushing",
+        "duong ong bun",
+        "huyen phu",
+        "van sut",
+        "cau struvite"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "WEF MOP 8",
+        "WEF Biosolids Dewatering MOP"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-81",
+      "category": "biology_kinetics",
+      "title": "Activated Sludge Configurations: Plug-Flow, Complete-Mix, Contact-Stabilization & Extended Aeration",
+      "title_vi": "Các cấu hình bùn hoạt tính: Đường ống (plug-flow), khuấy đều, ổn định tiếp xúc và hiếu khí kéo dài",
+      "summary": "The same activated sludge biology is shaped by tank layout. Plug-flow creates an oxygen-rich front and anoxic tail; complete-mix dilutes shock loads; contact-stabilization uses a small high-rate contact tank plus a stabilization tank; extended aeration runs low F/M and long SRT for small plants.",
+      "summary_vi": "Cùng hệ vi sinh bùn hoạt tính nhưng cách bố trí bể tạo khác biệt. Plug-flow có vùng đầu giàu oxy và đuôi thiếu khí; khuấy đều pha loãng sốc tải; ổn định tiếp xúc dùng bể tiếp xúc nhỏ tải cao cộng bể ổn định; hiếu khí kéo dài chạy F/M thấp, SRT dài cho trạm nhỏ.",
+      "constants": "Plug-flow: F/M 0.2–0.4 g BOD/g MLVSS·d, SRT 5–15 d; complete-mix: resists shock loads; contact-stabilization: small contact tank + stabilization basin; extended aeration: F/M 0.05–0.15, SRT 15–30 d, HRT 12–24 h, MLSS 3–5 g/L; conventional BOD removal ~85–95%",
+      "constants_vi": "Plug-flow: F/M 0,2–0,4 g BOD/g MLVSS·ngày, SRT 5–15 ngày · khuấy đều: chịu sốc tải tốt · ổn định tiếp xúc: bể tiếp xúc nhỏ + bể ổn định · hiếu khí kéo dài: F/M 0,05–0,15, SRT 15–30 ngày, HRT 12–24 giờ, MLSS 3–5 g/L · khử BOD thông thường ~85–95%",
+      "tags": [
+        "activated sludge",
+        "plug flow",
+        "complete mix",
+        "contact stabilization",
+        "extended aeration",
+        "bun hoat tinh",
+        "hieu khi keo dai",
+        "cau hinh be"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "WEF MOP 8",
+        "Ten States Standards (GLUMRB)"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-82",
+      "category": "biology_kinetics",
+      "title": "Trickling Filters & Rotating Biological Contactors (RBC): Biofilm Media Design",
+      "title_vi": "Bể lọc sinh học nhỏ giọt & đĩa quay sinh học (RBC): Thiết kế giá thể màng sinh học",
+      "summary": "Trickling filters and RBCs grow a fixed biofilm on rock, plastic media or rotating discs; the biofilm absorbs BOD as wastewater trickles past. They are robust to shock loads but need recirculation for wetting, DO and denitrification control, plus odor and psychoda fly management.",
+      "summary_vi": "Lọc nhỏ giọt và RBC nuôi màng sinh học cố định trên đá, giá thể nhựa hoặc đĩa quay; màng hấp thụ BOD khi nước thải chảy qua. Chúng chịu sốc tải tốt nhưng cần tuần hoàn để đảm bảo độ ẩm, oxy và kiểm soát khử nitrat, đồng thời quản lý mùi và ruồi psychoda.",
+      "constants": "Low-rate TF hydraulic loading 1–4 m³/m²·d, OLR 0.08–0.4 kg BOD/m³·d; high-rate TF 10–40 m³/m²·d, OLR 0.4–2.4 kg BOD/m³·d; plastic media depth 3–12 m; recirculation ratio 1–3:1; RBC disc loading 5–20 g BOD/m²·d, peripheral speed ~15–20 m/min",
+      "constants_vi": "TF tải thấp: tải thủy lực 1–4 m³/m²·ngày, tải hữu cơ 0,08–0,4 kg BOD/m³·ngày · TF tải cao: 10–40 m³/m²·ngày, 0,4–2,4 kg BOD/m³·ngày · giá thể nhựa sâu 3–12 m · tỷ lệ tuần hoàn 1–3:1 · RBC tải đĩa 5–20 g BOD/m²·ngày, tốc độ ngoại biên ~15–20 m/phút",
+      "tags": [
+        "trickling filter",
+        "rbc",
+        "rotating biological contactor",
+        "biofilm",
+        "media",
+        "loc nho giot",
+        "dia quay sinh hoc",
+        "mang sinh hoc"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "WEF MOP 8",
+        "US EPA Trickling Filter Design"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-83",
+      "category": "biology_kinetics",
+      "title": "MBBR (Moving Bed Biofilm Reactor): Carrier Fill Ratio, Screening & SALR",
+      "title_vi": "MBBR (bể phản ứng màng sinh học giá thể di động): Tỷ lệ giá thể, lưới chắn và tải hữu cơ",
+      "summary": "MBBR fills 30–60% of the tank volume with small plastic carriers (K1/K3 type) kept in motion by aeration or mixers. Biomass grows as a thin biofilm on the protected surface, allowing higher biomass density than suspended growth and easy retrofits of existing tanks.",
+      "summary_vi": "MBBR nạp 30–60% thể tích bể bằng giá thể nhựa nhỏ (K1/K3) được giữ chuyển động bằng sục khí hoặc máy khuấy. Vi sinh bám thành màng mỏng trên bề mặt bảo vệ, cho mật độ sinh khối cao hơn bùn lơ lửng và dễ cải tạo bể cũ.",
+      "constants": "Carrier fill 30–60% (typical 40–60% of net tank volume); carrier size 10–50 mm, density ~0.95–1.0 g/cm³; retention screen 5–8 mm slots; biofilm 50–300 µm; surface organic loading 2–10 g BOD/m²·d; nitrification 0.3–1.5 g NH4-N/m²·d; DO 2–4 mg/L",
+      "constants_vi": "Tỷ lệ giá thể 30–60% (điển hình 40–60% thể tích bể) · kích thước 10–50 mm, tỷ trọng ~0,95–1,0 g/cm³ · lưới chắn khe 5–8 mm · màng sinh học 50–300 µm · tải hữu cơ bề mặt 2–10 g BOD/m²·ngày · nitrat hóa 0,3–1,5 g NH4-N/m²·ngày · DO 2–4 mg/L",
+      "tags": [
+        "mbbr",
+        "moving bed biofilm reactor",
+        "carrier",
+        "fill ratio",
+        "salr",
+        "screening",
+        "gia the di dong",
+        "tai huu co be mat"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "WEF MOP 36 / MBBR Design",
+        "Ten States Standards (GLUMRB)"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-84",
+      "category": "biology_kinetics",
+      "title": "MBR (Membrane Bioreactor): MLSS, Design Flux, TMP & 1–2 mm Pre-Screening",
+      "title_vi": "MBR (bể sinh học màng): MLSS, thông lượng thiết kế, TMP và lưới chắn 1–2 mm",
+      "summary": "An MBR replaces the secondary clarifier with microfiltration or ultrafiltration membranes, retaining all biomass in the tank. It runs high MLSS (8–12 g/L), produces clear permeate and shrinks footprint; the price is membrane fouling, air-scouring energy and strict 1–2 mm pre-screening.",
+      "summary_vi": "MBR thay bể lắng thứ cấp bằng màng vi lọc/siêu lọc, giữ toàn bộ sinh khối trong bể. Hệ chạy MLSS cao (8–12 g/L), nước thấm trong và tiết kiệm diện tích; đổi lại là tắc màng, tốn khí sục rửa và bắt buộc lưới chắn 1–2 mm.",
+      "constants": "MLSS 8,000–12,000 mg/L; design flux 15–30 L/m²·h; normal TMP 0.1–0.3 bar, CIP when approaching vendor limit (~0.3–0.5 bar); pre-screen 1–2 mm; air scour 0.3–0.6 Nm³/m²·h; permeate turbidity <1 NTU; SRT 15–30 d",
+      "constants_vi": "MLSS 8.000–12.000 mg/L · thông lượng thiết kế 15–30 L/m²·giờ · TMP bình thường 0,1–0,3 bar, rửa hóa chất (CIP) khi gần ngưỡng nhà sản xuất (~0,3–0,5 bar) · lưới chắn 1–2 mm · khí sục 0,3–0,6 Nm³/m²·giờ · độ đục nước thấm <1 NTU · SRT 15–30 ngày",
+      "tags": [
+        "mbr",
+        "membrane bioreactor",
+        "flux",
+        "tmp",
+        "fouling",
+        "mlss",
+        "be mang",
+        "mang loc",
+        "suc rua mang"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "WEF Membrane Bioreactors MOP 36",
+        "US EPA Membrane Bioreactor Design"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-85",
+      "category": "biology_kinetics",
+      "title": "Oxidation Ditch & Carrousel: Extended-Aeration Loop with Simultaneous N–D",
+      "title_vi": "Mương oxy hóa & Carrousel: Vòng hiếu khí kéo dài kết hợp khử nitơ đồng thời",
+      "summary": "An oxidation ditch is a long racetrack channel where brush or disc aerators circulate mixed liquor at 0.25–0.35 m/s. Because oxygen is high near the aerator and low farther along the loop, nitrification and denitrification happen simultaneously in one basin — a simple, low-sludge option.",
+      "summary_vi": "Mương oxy hóa là kênh vòng dài kiểu đường đua, bàn chải hoặc đĩa quay sục khí đẩy bùn tuần hoàn 0,25–0,35 m/s. Oxy cao gần thiết bị sục khí và thấp dần dọc vòng nên nitrat hóa và khử nitrat diễn ra đồng thời trong một bể — giải pháp đơn giản, ít bùn.",
+      "constants": "Channel velocity 0.25–0.35 m/s; HRT 12–24 h; SRT 15–30 d; MLSS 3–5 g/L; F/M 0.05–0.15; DO 1.5–2.5 mg/L near aerators, <0.5 mg/L in anoxic stretches; simultaneous nitrification–denitrification; low sludge yield",
+      "constants_vi": "Vận tốc kênh 0,25–0,35 m/s · HRT 12–24 giờ · SRT 15–30 ngày · MLSS 3–5 g/L · F/M 0,05–0,15 · DO 1,5–2,5 mg/L gần thiết bị sục khí, <0,5 mg/L ở đoạn thiếu khí · nitrat hóa–khử nitrat đồng thời · hiệu suất bùn thấp",
+      "tags": [
+        "oxidation ditch",
+        "carrousel",
+        "extended aeration",
+        "simultaneous nitrification denitrification",
+        "muong oxy hoa",
+        "khu nitrat dong thoi",
+        "ban chai suc khi"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "WEF MOP 8",
+        "Ten States Standards (GLUMRB)"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-86",
+      "category": "biology_kinetics",
+      "title": "Bulking vs Rising Sludge vs Foaming: Three Different Clarifier Emergencies",
+      "title_vi": "Bùn trương (bulking) vs bùn nổi (rising) vs tạo bọt: Ba sự cố bể lắng khác nhau hoàn toàn",
+      "summary": "Bulking is poor settling (SVI >150 mL/g) with a rising sludge blanket; rising sludge is good settling followed by floating clumps after 60–120 min as denitrification releases N2 bubbles; foaming is white young-sludge foam or thick brown Nocardia/Microthrix scum. Each has a different fix.",
+      "summary_vi": "Bùn trương là lắng kém (SVI >150 mL/g) làm mực bùn dâng cao; bùn nổi là lắng tốt rồi nổi cục sau 60–120 phút do khử nitrat tạo bọt N2; tạo bọt là bọt trắng của bùn non hoặc váng nâu đặc do Nocardia/Microthrix. Mỗi sự cố có cách xử lý khác nhau.",
+      "constants": "SVI <120 good, 120–150 watch, >150 bulking; settle 30 min (SV30) then wait 60–120 min: bulking stays cloudy/slow, rising sludge leaves clear supernatant then floats plates with gas bubbles; rising = nitrate in clarifier / long SRT; white foam = low SRT, high F/M, detergents; brown foam = Nocardia/Microthrix (low F/M, FOG, cold); DO 1.5–2.5 mg/L",
+      "constants_vi": "SVI <120 tốt, 120–150 cần theo dõi, >150 bùn trương · lắng 30 phút (SV30) rồi chờ 60–120 phút: bùn trương vẫn đục/lắng chậm, bùn nổi có nước trong rồi nổi tảng kèm bọt khí · bùn nổi = nitrat trong bể lắng / SRT dài · bọt trắng = SRT ngắn, F/M cao, chất tẩy · bọt nâu = Nocardia/Microthrix (F/M thấp, dầu mỡ, lạnh) · DO 1,5–2,5 mg/L",
+      "tags": [
+        "bulking",
+        "rising sludge",
+        "foaming",
+        "svi",
+        "sv30",
+        "nocardia",
+        "bun truong",
+        "bun noi",
+        "bot bun",
+        "chan doan be lang"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "WEF MOP 8",
+        "WEF Activated Sludge MOP OM-9"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-87",
+      "category": "biology_kinetics",
+      "title": "Filamentous Bacteria & Selector Zones: Type 021N, 1701, Thiothrix, Microthrix & Nocardia",
+      "title_vi": "Vi khuẩn dạng sợi & vùng selector: Type 021N, 1701, Thiothrix, Microthrix và Nocardia",
+      "summary": "Filamentous bacteria outcompete floc-formers when low DO, low F/M, nutrient deficiency or sulfide favours them. Key culprits include Type 021N, Type 1701, Thiothrix, Sphaerotilus natans, Microthrix parvicella and Nocardia; a small anaerobic/anoxic selector or contact zone gives floc-formers a feast and keeps filaments in check.",
+      "summary_vi": "Vi khuẩn dạng sợi cạnh tranh thắng vi khuẩn tạo bông khi thiếu DO, F/M thấp, thiếu dinh dưỡng hoặc có sulfide. Thủ phạm chính gồm Type 021N, Type 1701, Thiothrix, Sphaerotilus natans, Microthrix parvicella và Nocardia; vùng selector yếm khí/thiếu khí nhỏ cho vi khuẩn tạo bông ăn no trước và kiểm soát sợi.",
+      "constants": "Selector/contact zone ~10–20 min with a high food gradient; keep DO ≥2 mg/L in aeration and SVI <120 mL/g; Type 021N, Type 1701, Thiothrix, Sphaerotilus favour low DO / low F/M / sulfide / nutrient deficiency; Microthrix parvicella and Nocardia favour low F/M (<0.1), FOG, cold temperatures; remedies: DO/F/M control, nutrient dosing, selector, chlorination or H2O2 only as last resort",
+      "constants_vi": "Vùng selector/tiếp xúc ~10–20 phút với gradient thức ăn cao · giữ DO ≥2 mg/L ở bể hiếu khí và SVI <120 mL/g · Type 021N, 1701, Thiothrix, Sphaerotilus ưa DO thấp / F/M thấp / sulfide / thiếu dinh dưỡng · Microthrix parvicella và Nocardia ưa F/M thấp (<0,1), dầu mỡ, nhiệt độ lạnh · xử lý: kiểm soát DO/F/M, châm dinh dưỡng, selector, clo hoặc H2O2 chỉ là biện pháp cuối",
+      "tags": [
+        "filamentous bacteria",
+        "selector",
+        "021n",
+        "1701",
+        "thiothrix",
+        "microthrix",
+        "nocardia",
+        "vi khuan dang soi",
+        "vung selector"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "WEF MOP 8",
+        "WEF Activated Sludge MOP OM-9"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-88",
+      "category": "biology_kinetics",
+      "title": "Biological Startup & Seeding: Ramp Rate, Initial SRT & Expected Foam",
+      "title_vi": "Khởi động & cấy vi sinh hệ sinh học: Tốc độ tăng tải, SRT ban đầu và bọt bùn dự kiến",
+      "summary": "A new plant starts by seeding mixed liquor from a healthy facility (or allowing a slow natural build-up), then ramping flow and load gradually. Early startup runs at low F/M and longer SRT; expect white foam for 2–6 weeks while nitrifiers establish slowly.",
+      "summary_vi": "Trạm mới khởi động bằng cấy bùn hoạt tính từ cơ sở khỏe mạnh (hoặc để tự hình thành chậm), rồi nâng dần lưu lượng và tải. Giai đoạn đầu chạy F/M thấp, SRT dài hơn; dự kiến có bọt trắng 2–6 tuần trong khi vi khuẩn nitrat hóa hình thành chậm.",
+      "constants": "Seed to initial MLSS 1,000–2,000 mg/L (or 10–20% of final inventory); ramp organic load over 2–6 weeks; keep DO 1.5–2.5 mg/L; initial SRT 10–15 d; nitrifiers need 2–4 weeks to establish; monitor SV30, MLSS and effluent NH4-N; light white foam is normal; avoid wasting sludge too early",
+      "constants_vi": "Cấy đến MLSS ban đầu 1.000–2.000 mg/L (hoặc 10–20% lượng bùn cuối) · tăng dần tải hữu cơ trong 2–6 tuần · giữ DO 1,5–2,5 mg/L · SRT ban đầu 10–15 ngày · nitrat hóa cần 2–4 tuần để ổn định · theo dõi SV30, MLSS và NH4-N đầu ra · bọt trắng nhẹ là bình thường · tránh xả bùn quá sớm",
+      "tags": [
+        "startup",
+        "seeding",
+        "commissioning",
+        "ramp rate",
+        "foam",
+        "khoi dong",
+        "cay vi sinh",
+        "bun non",
+        "nghiem thu sinh hoc"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "WEF MOP 8",
+        "WEF Activated Sludge MOP OM-9"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-89",
+      "category": "biology_kinetics",
+      "title": "Activated Sludge Microscopy: Protozoa Succession & Floc Health Indicators",
+      "title_vi": "Soi kính hiển vi bùn hoạt tính: Diễn tiến động vật nguyên sinh & chỉ thị sức khỏe bông bùn",
+      "summary": "Under the microscope, the protozoan community tracks sludge maturity: tiny flagellates dominate young sludge at high load, free-swimming ciliates appear as floc forms, stalked ciliates signal stable mature sludge, and rotifers or nematodes suggest old sludge at low load. Floc size and density matter alongside the fauna.",
+      "summary_vi": "Dưới kính hiển vi, quần thể động vật nguyên sinh phản ánh độ trưởng thành của bùn: trùng roi nhỏ chiếm ưu thế ở bùn non tải cao, trùng lông bơi tự do xuất hiện khi bông hình thành, trùng lông có cuống báo hiệu bùn chín ổn định, còn luân trùng hoặc tuyến trùng cho thấy bùn già tải thấp. Kích thước và độ chặt của bông cũng quan trọng.",
+      "constants": "Flagellates → young sludge / high F/M; free-swimming ciliates → transition; stalked ciliates → stable mature sludge (good); rotifers & nematodes → old sludge / low F/M / long SRT; healthy floc ~50–200 µm, compact and dense with moderate filaments; inspect at 100× and 400×; always pair microscopy with SV30/SVI and DO",
+      "constants_vi": "Trùng roi → bùn non / F/M cao · trùng lông bơi tự do → giai đoạn chuyển tiếp · trùng lông có cuống → bùn chín ổn định (tốt) · luân trùng & tuyến trùng → bùn già / F/M thấp / SRT dài · bông khỏe ~50–200 µm, chặt và đặc, sợi vừa phải · soi ở 100× và 400× · luôn kết hợp với SV30/SVI và DO",
+      "tags": [
+        "microscopy",
+        "protozoa",
+        "ciliates",
+        "rotifers",
+        "floc",
+        "soi kinh hien vi",
+        "dong vat nguyen sinh",
+        "trung roi",
+        "trung long"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "WEF Activated Sludge MOP OM-9",
+        "WEF MOP 8"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-90",
+      "category": "biology_kinetics",
+      "title": "Anaerobic Digestion: 4 Stages, VFA/Alkalinity Ratio & 0.35 Nm³ CH₄/kg COD",
+      "title_vi": "Phân hủy kỵ khí: 4 giai đoạn, tỷ lệ VFA/kiềm và 0,35 Nm³ CH₄/kg COD",
+      "summary": "Anaerobic digestion proceeds through hydrolysis, acidogenesis, acetogenesis and methanogenesis, each carried out by different microbes. Methanogens are the slowest and most sensitive, so operators watch VFA/alkalinity, pH and temperature; stable mesophilic digesters destroy 40–60% of volatile solids and make biogas with 55–65% methane.",
+      "summary_vi": "Phân hủy kỵ khí diễn ra qua thủy phân, acid hóa, acetogen hóa và metan hóa, do các nhóm vi sinh khác nhau thực hiện. Vi khuẩn metan chậm và nhạy cảm nhất nên vận hành theo dõi VFA/kiềm, pH và nhiệt độ; bể ưa ấm ổn định phá hủy 40–60% chất rắn bay hơi và tạo biogas chứa 55–65% metan.",
+      "constants": "Hydrolysis → acidogenesis → acetogenesis → methanogenesis; mesophilic 35–38 °C, thermophilic 50–55 °C; HRT 15–30 d; OLR 1.6–3.2 kg VS/m³·d; VSR 40–60%; pH 6.8–7.4; VFA/alkalinity <0.3 healthy, >0.4 souring warning; biogas 55–65% CH4, 30–40% CO2; theoretical 0.35 Nm³ CH4/kg COD removed",
+      "constants_vi": "Thủy phân → acid hóa → acetogen → metan hóa · ưa ấm 35–38°C, ưa nhiệt 50–55°C · HRT 15–30 ngày · OLR 1,6–3,2 kg VS/m³·ngày · hiệu suất khử VS 40–60% · pH 6,8–7,4 · VFA/kiềm <0,3 ổn định, >0,4 cảnh báo chua · biogas 55–65% CH4, 30–40% CO2 · lý thuyết 0,35 Nm³ CH4/kg COD khử",
+      "tags": [
+        "anaerobic digestion",
+        "vfa alkalinity",
+        "methanogenesis",
+        "biogas",
+        "volatile solids",
+        "phan huy ky khi",
+        "ty le vfa kiem",
+        "bun ky khi"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "WEF MOP 8",
+        "US EPA Anaerobic Digestion Design"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-91",
+      "category": "nutrient_chemistry",
+      "title": "EBPR Fundamentals: Anaerobic VFA Uptake, Luxury P Uptake & Nitrate Intrusion",
+      "title_vi": "Cơ chế EBPR: Hấp thụ VFA kỵ khí, hấp thụ P xa mức và xâm nhập nitrat",
+      "summary": "In enhanced biological phosphorus removal, PAOs release stored phosphorus in an anaerobic zone, take up VFA and store it as PHA, then grow and take up far more phosphorus than they need in the aerobic zone. Nitrate leaking into the anaerobic zone or too little VFA lets GAOs win and EBPR fails.",
+      "summary_vi": "Trong khử photpho sinh học tăng cường, PAO xả photpho dự trữ ở vùng kỵ khí, hấp thụ VFA và tích lũy PHA, rồi phát triển và hấp thụ photpho nhiều hơn nhu cầu ở vùng hiếu khí. Nitrat lọt vào vùng kỵ khí hoặc thiếu VFA khiến GAO thắng thế và EBPR thất bại.",
+      "constants": "Anaerobic zone ORP below ~−200 mV; NO3-N in anaerobic zone <0.5–1 mg/L; anaerobic HRT ~1–2 h; rbCOD:P ≥ 15–20 g/g; SRT 3–8 d; pH 6.8–7.5; temperature 15–30 °C; monitor P release in anaerobic zone and uptake in aerobic zone; block nitrate via pre-anoxic zone or lower RAS nitrate",
+      "constants_vi": "Vùng kỵ khí ORP dưới ~−200 mV · NO3-N trong vùng kỵ khí <0,5–1 mg/L · HRT kỵ khí ~1–2 giờ · rbCOD:P ≥ 15–20 g/g · SRT 3–8 ngày · pH 6,8–7,5 · nhiệt độ 15–30°C · theo dõi P xả ở vùng kỵ khí và hấp thụ ở vùng hiếu khí · chặn nitrat bằng bể tiền thiếu khí hoặc giảm nitrat trong RAS",
+      "tags": [
+        "ebpr",
+        "bio-p removal",
+        "pao",
+        "gao",
+        "vfa",
+        "pha",
+        "khử photpho sinh học",
+        "vung ky khi",
+        "luxury uptake"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "WEF MOP 8",
+        "US EPA Nutrient Control Design Manual"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-92",
+      "category": "nutrient_chemistry",
+      "title": "MLE vs. 4-Stage & 5-Stage Bardenpho: Internal Recycle & Carbon for TN < 3 mg/L",
+      "title_vi": "MLE vs. Bardenpho 4 bậc & 5 bậc: Tuần hoàn nội bộ và cacbon để đạt TN < 3 mg/L",
+      "summary": "MLE adds an anoxic tank ahead of aeration and recycles nitrate-rich mixed liquor (200–400% Q) back to it, using influent carbon for denitrification. Four-stage Bardenpho adds a second anoxic zone and reaeration for deeper nitrate removal; five-stage adds an anaerobic head for biological P removal too.",
+      "summary_vi": "MLE thêm bể thiếu khí trước bể hiếu khí và tuần hoàn hỗn hợp giàu nitrat (200–400% Q) về đó, dùng cacbon đầu vào để khử nitrat. Bardenpho 4 bậc thêm bể thiếu khí thứ hai và tái sục khí để khử nitrat sâu hơn; bậc 5 thêm vùng kỵ khí đầu vào để khử photpho sinh học.",
+      "constants": "MLE internal recycle 200–400% Q; anoxic fraction 20–40% of total volume; aerobic DO 1.5–2.5 mg/L, anoxic DO <0.2–0.5 mg/L; 4-stage Bardenpho: anoxic–aerobic–anoxic–aerobic (reaeration); 5-stage adds anaerobic zone for EBPR; targets TN <3–5 mg/L (Bardenpho <3), TP <0.5 mg/L; external carbon when C/N is low",
+      "constants_vi": "MLE tuần hoàn nội 200–400% Q · vùng thiếu khí chiếm 20–40% tổng thể tích · DO hiếu khí 1,5–2,5 mg/L, DO thiếu khí <0,2–0,5 mg/L · Bardenpho 4 bậc: thiếu khí–hiếu khí–thiếu khí–hiếu khí (tái sục khí) · bậc 5 thêm vùng kỵ khí cho EBPR · mục tiêu TN <3–5 mg/L (Bardenpho <3), TP <0,5 mg/L · châm cacbon ngoài khi C/N thấp",
+      "tags": [
+        "mle",
+        "bardenpho",
+        "biological nitrogen removal",
+        "internal recycle",
+        "denitrification",
+        "khử nitrat",
+        "tuần hoàn nội",
+        "bardenpho 5 bậc"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "US EPA Nutrient Control Design Manual",
+        "WEF MOP 8"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-93",
+      "category": "nutrient_chemistry",
+      "title": "Chemical Phosphorus Removal: Alum & Ferric Chloride Molar Ratios (Al/P 1.5–2.5)",
+      "title_vi": "Khử photpho bằng hóa chất: Tỷ lệ mol phèn & FeCl3 (Al/P 1,5–2,5)",
+      "summary": "Alum or ferric chloride reacts with phosphate to form insoluble AlPO4 or FePO4, which settles in the clarifier or is filtered out. Dosage is set by jar test and molar ratio to influent P; overdosing wastes chemical, lowers pH and alkalinity and adds sludge, while underdosing misses the phosphorus limit.",
+      "summary_vi": "Phèn hoặc FeCl3 phản ứng với photphat tạo AlPO4/FePO4 không tan rồi lắng ở bể lắng hoặc bị giữ ở bộ lọc. Liều xác định bằng jar test và tỷ lệ mol với P đầu vào; châm dư tốn hóa chất, giảm pH và độ kiềm, tăng bùn; châm thiếu không đạt giới hạn photpho.",
+      "constants": "Molar ratio Al/P or Fe/P ≈ 1.5–2.5 (optimise by jar test); feed at primary, aeration or tertiary point (multi-point dosing); pH optimum 6–7.5; each mg/L of coagulant adds sludge (AlPO4/FePO4 + hydroxide); target effluent TP 0.05–0.5 mg/L depending on permit; flow-proportional dosing",
+      "constants_vi": "Tỷ lệ mol Al/P hoặc Fe/P ≈ 1,5–2,5 (tối ưu bằng jar test) · châm ở sơ cấp, bể hiếu khí hoặc bậc ba (châm nhiều điểm) · pH tối ưu 6–7,5 · mỗi mg/L chất keo tụ thêm bùn (AlPO4/FePO4 + hydroxit) · TP đầu ra mục tiêu 0,05–0,5 mg/L tùy quy định · châm tỷ lệ với lưu lượng",
+      "tags": [
+        "chemical phosphorus removal",
+        "alum",
+        "ferric chloride",
+        "al/p ratio",
+        "jar test",
+        "khử photpho hóa học",
+        "phen",
+        "fecl3"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "US EPA Nutrient Control Design Manual",
+        "WEF MOP 8"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-94",
+      "category": "nutrient_chemistry",
+      "title": "Anammox & Sidestream Deammonification: NH₄⁺ + NO₂⁻ → N₂ Without Carbon or Aeration",
+      "title_vi": "Anammox & khử amoni dòng nhánh: NH₄⁺ + NO₂⁻ → N₂ không cần cacbon hay sục khí",
+      "summary": "Anammox bacteria combine ammonium and nitrite directly into nitrogen gas under anoxic conditions, bypassing the need for external carbon and most aeration. It is widely used on warm, high-ammonia sidestreams such as digester centrate, where 1–2% of the plant flow can carry 15–25% of the nitrogen load.",
+      "summary_vi": "Vi khuẩn anammox kết hợp trực tiếp amoni và nitrit thành khí nitơ trong điều kiện thiếu khí, bỏ qua nhu cầu cacbon ngoại và phần lớn sục khí. Công nghệ phổ biến với dòng nhánh ấm, giàu amoni như nước ly tâm sau phân hủy, nơi 1–2% lưu lượng có thể mang 15–25% tải nitơ của trạm.",
+      "constants": "Partial nitritation + anammox: NH4+ + 1.32 NO2− → 1.02 N2 + 0.26 NO3− (+ small biomass); saves ~60% aeration and 100% external carbon vs conventional N removal; sidestream 1–2% of flow carries 15–25% of N load; temperature 25–35 °C; low DO (NOB suppression); feed NH4-N:NO2-N near 1:1.32; watch nitrate byproduct ~10–15% of N",
+      "constants_vi": "Nitrit hóa bán phần + anammox: NH4+ + 1,32 NO2− → 1,02 N2 + 0,26 NO3− (kèm ít sinh khối) · tiết kiệm ~60% sục khí và 100% cacbon ngoại so với khử nitơ thường · dòng nhánh 1–2% lưu lượng mang 15–25% tải N · nhiệt độ 25–35°C · DO thấp (ức chế NOB) · tỷ lệ cấp NH4-N:NO2-N gần 1:1,32 · chú ý nitrat phụ phẩm ~10–15% N",
+      "tags": [
+        "anammox",
+        "deammonification",
+        "sidestream",
+        "partial nitritation",
+        "nob suppression",
+        "khu amoni dong nhanh",
+        "nitrit hoa ban phan"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "WEF MOP 8",
+        "IWA Anammox Design Literature"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-95",
+      "category": "nutrient_chemistry",
+      "title": "External Carbon for Denitrification: 2.86 g COD/g NO₃-N Theory vs. Real Doses",
+      "title_vi": "Cacbon ngoại cho khử nitrat: Lý thuyết 2,86 g COD/g NO₃-N vs. liều thực tế",
+      "summary": "Denitrifying bacteria need readily biodegradable carbon to reduce nitrate to N2: 2.86 g COD per g NO3-N is the theoretical electron demand. Real plants dose more because of competing oxygen, mixing and biomass uptake — methanol, acetate and glycerol differ in strength, safety and cost.",
+      "summary_vi": "Vi khuẩn khử nitrat cần cacbon dễ phân hủy để khử nitrat thành N2: nhu cầu electron lý thuyết là 2,86 g COD cho 1 g NO3-N. Trạm thực dùng liều cao hơn do cạnh tranh oxy, trộn và hấp thụ sinh khối — methanol, acetate và glycerol khác nhau về nồng độ, an toàn và giá thành.",
+      "constants": "Theoretical 2.86 g COD/g NO3-N reduced; practical 3.5–5 g COD/g NO3-N; methanol theoretical ~1.9 g/g NO3-N (practical ~2.5–3.5 g/g); alternative: sodium acetate, glycerol; dose flow-proportional to NO3-N load plus residual NO3 guard; avoid over-dosing (effluent BOD/COD, rising sludge); control DO carry-over to anoxic zone",
+      "constants_vi": "Lý thuyết 2,86 g COD/g NO3-N khử · thực tế 3,5–5 g COD/g NO3-N · methanol lý thuyết ~1,9 g/g NO3-N (thực tế ~2,5–3,5 g/g) · thay thế: natri acetate, glycerol · liều tỷ lệ lưu lượng theo tải NO3-N kèm chốt NO3 dư · tránh châm dư (BOD/COD đầu ra, bùn nổi) · hạn chế DO mang sang vùng thiếu khí",
+      "tags": [
+        "external carbon",
+        "denitrification",
+        "methanol",
+        "acetate",
+        "glycerol",
+        "carbon dosing",
+        "cacbon ngoai",
+        "khử nitrat",
+        "cham methanol"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "US EPA Nutrient Control Design Manual",
+        "WEF MOP 8"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-96",
+      "category": "aeration_energy",
+      "title": "AOR to SOR Conversion: Alpha, Beta, Fouling & Temperature Correction",
+      "title_vi": "Quy đổi AOR sang SOR: Hệ số alpha, beta, bám bẩn và hiệu chỉnh nhiệt độ",
+      "summary": "Oxygen demand is calculated in clean water at standard conditions (SOR), but real wastewater transfers less oxygen because of surfactants (alpha), salinity (beta), diffuser fouling (F) and temperature. Design blowers from SOR after dividing AOR by these correction factors — ignoring them undersizes aeration by 30–50%.",
+      "summary_vi": "Nhu cầu oxy thường tính theo nước sạch điều kiện chuẩn (SOR), nhưng nước thải thực chuyển oxy kém hơn do chất hoạt động bề mặt (alpha), độ mặn (beta), bám bẩn đĩa (F) và nhiệt độ. Chọn blower theo SOR sau khi chia AOR cho các hệ số này — bỏ qua sẽ thiếu khí 30–50%.",
+      "constants": "AOR = actual O2 demand (kg O2/d); SOR = clean-water standard O2 transfer (kg O2/d) required to meet AOR; alpha 0.4–0.7 in municipal wastewater (~0.5); beta 0.9–0.98; fouling factor F 0.6–0.9 (old diffusers 0.5–0.7); temperature correction θ ≈ 1.024; elevation reduces oxygen partial pressure; AOTE ~10–20% process vs 20–40% clean-water SOTE",
+      "constants_vi": "AOR = nhu cầu O2 thực tế (kg O2/ngày) · SOR = lượng O2 chuyển ở nước sạch điều kiện chuẩn (kg O2/ngày) cần để đạt AOR · alpha 0,4–0,7 trong nước thải đô thị (~0,5) · beta 0,9–0,98 · hệ số bám bẩn F 0,6–0,9 (đĩa cũ 0,5–0,7) · hiệu chỉnh nhiệt θ ≈ 1,024 · độ cao làm giảm phân áp oxy · AOTE ~10–20% trong nước thải so với SOTE 20–40% nước sạch",
+      "tags": [
+        "aor",
+        "sor",
+        "alpha factor",
+        "beta factor",
+        "fouling factor",
+        "oxygen transfer",
+        "quy doi aor sor",
+        "chuyen oxy",
+        "he so alpha"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "WEF MOP FD-12 / ASCE 2-22 Oxygen Transfer",
+        "US EPA Fine Pore Aeration Systems"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-97",
+      "category": "aeration_energy",
+      "title": "Fine-Bubble Diffusers: EPDM vs. Silicone, Airflow per Disc & Acid Cleaning",
+      "title_vi": "Đĩa sục khí bọt mịn: EPDM vs. silicone, lưu lượng khí mỗi đĩa và tẩy axit",
+      "summary": "Fine-bubble membrane diffusers (EPDM, silicone or PTFE) cut blower energy by creating small bubbles with high surface area. Over time biofilm, calcium carbonate and struvite foul the membrane, raising dynamic wet pressure; operators track header pressure and clean with acid or replace membranes on schedule.",
+      "summary_vi": "Đĩa sục khí màng bọt mịn (EPDM, silicone hoặc PTFE) giảm điện máy thổi nhờ bọt nhỏ diện tích lớn. Lâu dần màng sinh học, cáu cặn canxi và struvite làm bám bẩn màng, tăng áp lực ướt động; vận hành theo dõi áp cột khí và tẩy axit hoặc thay màng định kỳ.",
+      "constants": "EPDM (standard, good chemical resistance), silicone (flexible, heat tolerant), PTFE (premium); airflow ~1.5–5 Nm³/h per 9-inch (230 mm) disc; SOTE 20–40% clean water, AOTE ~10–20% in wastewater; fouling raises dynamic wet pressure >20–30%; acid wash with citric/formic/sulfuric acid; membrane life ~5–10 years",
+      "constants_vi": "EPDM (phổ biến, bền hóa chất), silicone (dẻo, chịu nhiệt), PTFE (cao cấp) · lưu lượng khí ~1,5–5 Nm³/giờ mỗi đĩa 9 inch (230 mm) · SOTE 20–40% ở nước sạch, AOTE ~10–20% trong nước thải · bám bẩn làm áp ướt động tăng >20–30% · tẩy axit bằng citric/formic/sulfuric · tuổi thọ màng ~5–10 năm",
+      "tags": [
+        "diffuser",
+        "fine bubble",
+        "epdm",
+        "silicone",
+        "airflow",
+        "acid cleaning",
+        "dia suc khi",
+        "bot min",
+        "tay axit"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "US EPA Fine Pore Aeration Systems",
+        "WEF MOP FD-12 / ASCE 2-22 Oxygen Transfer"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-98",
+      "category": "aeration_energy",
+      "title": "DO Control & ABAC: Why 2 mg/L Is the Nitrification Target (and 4 mg/L Wastes Money)",
+      "title_vi": "Điều khiển DO & ABAC: Vì sao 2 mg/L là mục tiêu nitrat hóa (còn 4 mg/L là đốt tiền)",
+      "summary": "Nitrification needs roughly 1.5–2.5 mg/L DO; above that nitrifiers gain little while blowers burn energy according to the cube law. Ammonia-based aeration control (ABAC) trims DO setpoints to actual effluent NH4-N and temperature, and most-open-valve logic keeps header pressure only as high as the neediest zone.",
+      "summary_vi": "Nitrat hóa cần khoảng 1,5–2,5 mg/L DO; cao hơn nữa vi khuẩn nitrit hầu như không lợi thêm trong khi blower tiêu điện theo luật lập phương. Điều khiển sục khí theo amoni (ABAC) điều chỉnh setpoint DO theo NH4-N đầu ra và nhiệt độ thực tế, còn logic van mở nhất giữ áp cột khí vừa đủ cho vùng cần nhất.",
+      "constants": "DO setpoint 1.5–2.5 mg/L for nitrification; >3–4 mg/L gives little benefit and wastes energy; VFD blower power ∝ speed³; ABAC effluent NH4-N setpoint ~1–3 mg/L; most-open-valve (MOV) pressure control; calibrate DO sensors every 1–2 weeks; check diffuser fouling when air demand rises",
+      "constants_vi": "Setpoint DO 1,5–2,5 mg/L cho nitrat hóa · >3–4 mg/L gần như không lợi thêm mà tốn điện · công suất blower VFD ∝ tốc độ³ · ABAC đặt NH4-N đầu ra ~1–3 mg/L · điều khiển áp theo van mở nhất (MOV) · hiệu chuẩn cảm biến DO mỗi 1–2 tuần · kiểm tra bám bẩn đĩa khi nhu cầu khí tăng",
+      "tags": [
+        "do control",
+        "abac",
+        "ammonia based aeration control",
+        "nitrification",
+        "blower energy",
+        "dieu khien do",
+        "tiet kiem dien",
+        "van mo nhat"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "US EPA Fine Pore Aeration Systems",
+        "WEF MOP FD-12 / ASCE 2-22 Oxygen Transfer"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-99",
+      "category": "aeration_energy",
+      "title": "Aeration Blowers: Roots PD vs. Multistage vs. High-Speed Turbo VFD",
+      "title_vi": "Máy thổi khí: Roots kiểu thể tích vs. ly tâm nhiều tầng vs. turbo cao tốc VFD",
+      "summary": "Roots positive-displacement blowers are simple, oil-free and good for low flow/high pressure, but deliver fixed flow per speed and produce pulsations. Multistage centrifugal and high-speed turbo blowers use VFDs with wider turndown for larger plants; selection balances pressure (around 0.4–0.7 bar for 4–6 m diffuser depth), turndown, efficiency and maintenance.",
+      "summary_vi": "Máy thổi Roots kiểu thể tích đơn giản, không dầu, hợp lưu lượng thấp/áp cao nhưng lưu lượng cố định theo tốc độ và tạo xung. Máy ly tâm nhiều tầng và turbo cao tốc dùng VFD, dải điều chỉnh rộng hơn cho trạm lớn; chọn máy cân bằng giữa áp suất (khoảng 0,4–0,7 bar cho chiều sâu đĩa 4–6 m), dải điều chỉnh, hiệu suất và bảo trì.",
+      "constants": "Each 1 m water depth ≈ 9.8 kPa (0.098 bar); typical system pressure 0.4–0.7 bar for 4–6 m diffuser depth plus losses; Roots PD: flow ∝ speed, pulsating, oil-free, limited turndown by discharge temperature (~90–100 °C limit); multistage centrifugal: intercooling, good turndown; high-speed turbo: VFD, compact, ~50–100% turndown; always install N+1 standby and consider noise enclosures",
+      "constants_vi": "Mỗi 1 m chiều sâu nước ≈ 9,8 kPa (0,098 bar) · áp hệ thống điển hình 0,4–0,7 bar cho chiều sâu đĩa 4–6 m cộng tổn thất · Roots thể tích: lưu lượng ∝ tốc độ, có xung, không dầu, dải điều chỉnh hạn chế bởi nhiệt độ xả (~90–100°C) · ly tâm nhiều tầng: có làm mát trung gian, dải điều chỉnh tốt · turbo cao tốc: VFD, gọn, dải ~50–100% · luôn bố trí N+1 dự phòng và xem xét vỏ giảm ồn",
+      "tags": [
+        "blower",
+        "roots blower",
+        "multistage centrifugal",
+        "turbo blower",
+        "vfd",
+        "may thoi khi",
+        "may thoi khi roots",
+        "turbo cao toc"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "WEF MOP FD-12",
+        "US EPA Fine Pore Aeration Systems"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-100",
+      "category": "sludge_handling",
+      "title": "Sludge Thickening: Gravity vs. DAF vs. Gravity Belt (SLR & Underflow Solids)",
+      "title_vi": "Làm đặc bùn: Lắng trọng lực vs. DAF vs. băng tải trọng lực (tải trọng bùn & nồng độ bùn đặc)",
+      "summary": "Thickening removes free water before digestion or dewatering, cutting tank volume and hauling cost. Gravity thickeners suit primary sludge, DAF suits waste activated sludge (WAS), and gravity belt thickeners with polymer handle both; design is driven by solids loading rate, not hydraulic loading.",
+      "summary_vi": "Làm đặc tách nước tự do trước khi phân hủy hoặc ép bùn, giảm thể tích bể và chi phí vận chuyển. Bể lắng trọng lực hợp bùn sơ cấp, DAF hợp bùn hoạt tính dư (WAS), băng tải trọng lực kèm polymer xử lý được cả hai; thiết kế theo tải trọng chất rắn chứ không phải tải thủy lực.",
+      "constants": "Gravity thickener: SLR ~20–40 kg TSS/m²·d for WAS (higher for primary sludge), underflow ~3–6% DS; DAF thickener: 3–6% DS with polymer; gravity belt thickener (GBT): 4–8% DS, polymer ~1–5 kg/t DS; feed WAS ~0.5–1.5% DS; capture >90%; avoid over-thickening primary sludge (odour/septic gas)",
+      "constants_vi": "Bể lắng trọng lực: tải trọng chất rắn ~20–40 kg TSS/m²·ngày với WAS (bùn sơ cấp cao hơn), bùn đặc ~3–6% DS · DAF: 3–6% DS kèm polymer · băng tải trọng lực (GBT): 4–8% DS, polymer ~1–5 kg/t DS · WAS đầu vào ~0,5–1,5% DS · hiệu suất giữ >90% · tránh làm đặc bùn sơ cấp quá mức (mùi/thối khí)",
+      "tags": [
+        "sludge thickening",
+        "gravity thickener",
+        "daf thickener",
+        "gravity belt thickener",
+        "slr",
+        "lam dac bun",
+        "bang tai trong luc",
+        "tai trong bun"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "WEF MOP 8",
+        "WEF Biosolids Dewatering MOP"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-101",
+      "category": "sludge_handling",
+      "title": "Biosolids Stabilization: Lime Treatment & Composting (Class A vs. Class B)",
+      "title_vi": "Ổn định bùn: Xử lý vôi & ủ phân compost (Class A vs. Class B)",
+      "summary": "Lime stabilization raises pH to kill pathogens and control odor, while composting uses aerobic thermophilic microbes to decompose organic matter and dry the cake. Both aim at EPA Part 503 Class A (essentially pathogen-free) or Class B (significantly reduced pathogens) depending on reuse route.",
+      "summary_vi": "Ổn định bằng vôi nâng pH để diệt mầm bệnh và kiểm soát mùi, còn ủ compost dùng vi sinh hiếu khí ưa nhiệt phân hủy chất hữu cơ và làm khô bánh bùn. Cả hai hướng tới Class A (gần như không mầm bệnh) hoặc Class B (giảm mạnh mầm bệnh) theo EPA Part 503 tùy mục đích tái sử dụng.",
+      "constants": "Lime stabilization: pH ≥12 for 2 h and ≥11.5 for 22 h (Class B alternative 2), raises solids; composting thermophilic 55 °C for ≥3 days in-vessel or ≥15 days windrow with ≥5 turnings (EPA 503 time-temperature); moisture 40–60%; C:N ~25–30:1; Class A needs time-temperature + pathogen testing; odour/air control",
+      "constants_vi": "Ổn định vôi: pH ≥12 trong 2 giờ và ≥11,5 trong 22 giờ (phương án Class B 2), làm tăng chất rắn · compost ưa nhiệt 55°C tối thiểu 3 ngày trong thiết bị hoặc ≥15 ngày luống đảo với ≥5 lần đảo (nhiệt–thời gian EPA 503) · độ ẩm 40–60% · C:N ~25–30:1 · Class A cần đạt nhiệt–thời gian + xét nghiệm mầm bệnh · kiểm soát mùi/khí",
+      "tags": [
+        "lime stabilization",
+        "composting",
+        "biosolids",
+        "class a",
+        "class b",
+        "epa 503",
+        "on dinh voi",
+        "u phan compost",
+        "bun on dinh"
+      ],
+      "intl_refs": [
+        "US EPA 40 CFR Part 503 Biosolids Rule",
+        "International Wastewater Engineering Reference Literature",
+        "WEF Biosolids MOP"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam",
+        "Một số tiêu chuẩn & quy chuẩn kỹ thuật xây dựng Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-102",
+      "category": "sludge_handling",
+      "title": "Biosolids Land Application: EPA Part 503, Agronomic Rate & Pathogen Classes",
+      "title_vi": "Tái sử dụng bùn lên đất: EPA Part 503, liều bón theo nhu cầu N và phân hạng mầm bệnh",
+      "summary": "Biosolids recycling to land is governed by EPA 40 CFR Part 503: pollutant ceiling and cumulative limits, Class A or B pathogen reduction, vector-attraction control and an agronomic rate matched to crop nitrogen needs so nitrate does not leach to groundwater.",
+      "summary_vi": "Tái sử dụng bùn lên đất chịu điều chỉnh của EPA 40 CFR Part 503: giới hạn nồng độ và tích lũy chất ô nhiễm, giảm mầm bệnh Class A hoặc B, kiểm soát thu hút côn trùng và liều bón theo nhu cầu nitơ của cây trồng để nitrat không rửa xuống nước ngầm.",
+      "constants": "EPA 40 CFR Part 503: ceiling and cumulative pollutant limits (metals), Class A/B pathogen limits, vector attraction reduction (VAR); agronomic rate based on plant-available N (mineralization of organic N over years); setbacks from wells, streams and roads; nutrient management plan; soil pH and record-keeping requirements; Class A allows broader public-contact uses",
+      "constants_vi": "EPA 40 CFR Part 503: giới hạn trần và tích lũy chất ô nhiễm (kim loại), giới hạn mầm bệnh Class A/B, giảm hấp dẫn côn trùng (VAR) · liều nông học theo N hữu dụng (khoáng hóa N hữu cơ theo năm) · khoảng cách ly tới giếng, suối, đường · kế hoạch quản lý dinh dưỡng · yêu cầu pH đất và lưu hồ sơ · Class A cho phép tiếp xúc công cộng rộng hơn",
+      "tags": [
+        "biosolids",
+        "land application",
+        "epa 503",
+        "agronomic rate",
+        "class a",
+        "class b",
+        "tai su dung bun",
+        "bon bun",
+        "quan ly dinh duong"
+      ],
+      "intl_refs": [
+        "US EPA 40 CFR Part 503 Biosolids Rule",
+        "US EPA Land Application of Biosolids Process Design Manual",
+        "International Wastewater Engineering Reference Literature"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-103",
+      "category": "sludge_handling",
+      "title": "Sludge Dewatering Polymer: Cationic PAM Charge, Dose (2–10 kg/t DS) & Aging Time",
+      "title_vi": "Polymer khử nước bùn: Điện tích PAM cation, liều (2–10 kg/t DS) và thời gian chín",
+      "summary": "Dewatering polymers are high-molecular-weight cationic polyacrylamides that bridge sludge particles into strong flocs so presses can squeeze water out. Dose is set by jar or belt test (roughly 2–10 kg active polymer per tonne dry solids); over-mixing shears flocs, and excess polymer raises filtrate BOD and cost.",
+      "summary_vi": "Polymer khử nước là polyacrylamide cation phân tử lượng cao bắc cầu các hạt bùn thành bông chắc để máy ép vắt nước. Liều xác định bằng jar test/băng thử (khoảng 2–10 kg polymer hoạt tính/tấn chất rắn khô); trộn quá mạnh làm vỡ bông và châm quá nhiều làm tăng BOD nước lọc và chi phí.",
+      "constants": "Cationic PAM (high charge density for WAS, lower for anaerobically digested); dose ~2–10 kg active polymer/t DS (jar/belt test); make-up solution 0.1–0.5%; aging 30–60 min; gentle mixing after polymer addition; typical cake solids: belt press 18–25%, centrifuge 20–30%, screw press 18–28%, filter press 30–40%; filtrate returns to headworks",
+      "constants_vi": "PAM cation (mật độ điện tích cao cho WAS, thấp hơn cho bùn đã phân hủy kỵ khí) · liều ~2–10 kg polymer hoạt tính/t DS (jar test/băng thử) · dung dịch pha 0,1–0,5% · chín 30–60 phút · trộn nhẹ sau khi châm polymer · bánh bùn điển hình: băng ép 18–25%, ly tâm 20–30%, trục vít 18–28%, lọc ép 30–40% · nước lọc quay về đầu trạm",
+      "tags": [
+        "polymer",
+        "cationic pam",
+        "sludge dewatering",
+        "conditioning",
+        "cake solids",
+        "polymer conditioning",
+        "polymer khu nuoc",
+        "banh bun",
+        "lieu polymer"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "WEF Biosolids Dewatering MOP",
+        "WEF MOP 8"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-104",
+      "category": "sludge_handling",
+      "title": "Thermal Sludge Drying & Incineration: 85–90% DS, 815–870 °C & Ash Disposal",
+      "title_vi": "Sấy nhiệt & đốt bùn: 85–90% DS, 815–870°C và xử lý tro",
+      "summary": "Thermal dryers evaporate water to reach 70–90% dry solids, slashing volume and producing a stable granule product; incineration oxidizes organic solids at 815–870 °C with 1–2 s gas residence and energy recovery. Both need strict off-gas cleaning for odor, dust, acid gases and possible dioxins, and concentrate contaminants in ash.",
+      "summary_vi": "Máy sấy nhiệt bốc hơi nước đạt 70–90% chất rắn khô, giảm mạnh thể tích và tạo hạt ổn định; đốt bùn oxy hóa chất rắn hữu cơ ở 815–870°C với thời gian lưu khí 1–2 giây và thu hồi năng lượng. Cả hai cần xử lý khí thải nghiêm ngặt đối với mùi, bụi, khí axit và nguy cơ dioxin, đồng thời cô đặc chất ô nhiễm vào tro.",
+      "constants": "Thermal drying product 70–90% DS (pelletized biosolids); incinerator furnace 815–870 °C (1500–1600 °F), gas residence 1–2 s, ash ~20–35% of dry solids; controlled excess air; off-gas scrubbing for particulates, SO2, HCl, NOx and odor; energy recovery; ash disposal/monofill; keep combustion above ~850 °C to limit dioxins",
+      "constants_vi": "Sản phẩm sấy nhiệt 70–90% DS (bùn viên); lò đốt 815–870°C (1500–1600°F), khí lưu 1–2 giây, tro ~20–35% chất rắn khô · kiểm soát khí dư · xử lý khí thải bụi, SO2, HCl, NOx và mùi · thu hồi năng lượng · chôn lấp/monofill tro · giữ nhiệt độ đốt trên ~850°C để hạn chế dioxin",
+      "tags": [
+        "thermal drying",
+        "incineration",
+        "biosolids",
+        "ash",
+        "dioxin",
+        "say nhiet",
+        "dot bun",
+        "xu ly tro",
+        "thu hoi nang luong"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "US EPA Biosolids Technology Fact Sheets",
+        "WEF Biosolids MOP"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-105",
+      "category": "sludge_handling",
+      "title": "Anaerobic Digester Foaming & Upset: Early VFA Climb, FOG Overload & Temperature Shock",
+      "title_vi": "Bọt & sốc bể phân hủy kỵ khí: VFA tăng sớm, quá tải dầu mỡ và sốc nhiệt độ",
+      "summary": "Digester upset begins with volatile fatty acids rising before pH falls, as acidogens outpace slow methanogens. Common triggers are FOG or organic shock loads, temperature swings, low alkalinity, sulfide and filamentous scum; operators respond with feed pacing, mixing checks, dilution or alkalinity addition, and defoaming.",
+      "summary_vi": "Sự cố bể phân hủy bắt đầu khi axit béo bay hơi (VFA) tăng trước khi pH giảm, do vi khuẩn acid hóa nhanh hơn metan hóa. Nguyên nhân thường gặp là sốc dầu mỡ hoặc tải hữu cơ, dao động nhiệt độ, kiềm thấp, sulfide và váng sợi; xử lý bằng điều tiết cấp liệu, kiểm tra khuấy, pha loãng hoặc bổ sung kiềm, và khử bọt.",
+      "constants": "Early warning: VFA/alkalinity ratio >0.3–0.4 and rising, pH <6.8, falling CH4 in biogas; keep temperature stable within ±0.5–1 °C; OLR 1.6–3.2 kg VS/m³·d; alkalinity ~2,000–4,000 mg/L as CaCO3; remedies: stop/reduce feed, restore mixing, dilute, add lime/sodium bicarbonate, anti-foam; digester gas (CH4) is explosive — never vent foam indoors",
+      "constants_vi": "Cảnh báo sớm: tỷ lệ VFA/kiềm >0,3–0,4 và đang tăng, pH <6,8, CH4 trong biogas giảm · giữ nhiệt độ ổn định trong ±0,5–1°C · OLR 1,6–3,2 kg VS/m³·ngày · độ kiềm ~2.000–4.000 mg/L tính theo CaCO3 · xử lý: ngừng/giảm cấp liệu, khôi phục khuấy, pha loãng, bổ sung vôi/natri bicacbonat, khử bọt · khí biogas (CH4) dễ nổ — không xả bọt trong nhà",
+      "tags": [
+        "digester foaming",
+        "anaerobic upset",
+        "vfa",
+        "fog overload",
+        "temperature shock",
+        "bot be phan huy",
+        "soc tai",
+        "bun ky khi"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "WEF MOP 8",
+        "US EPA Anaerobic Digestion Design"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-106",
+      "category": "reuse_standards",
+      "title": "UV Disinfection: Dose (mJ/cm²), UVT, Lamp Aging & Where UV Fits in Reuse",
+      "title_vi": "Khử khuẩn bằng UV: Liều (mJ/cm²), độ truyền qua UVT, lão hóa bóng và vị trí trong tái sử dụng",
+      "summary": "Ultraviolet disinfection damages microbial DNA without adding chemicals. Efficacy depends on UV dose (intensity × contact time) and water UV transmittance (UVT): turbidity, iron and organics shield microbes, so UV normally sits after filtration and is sized for end-of-lamp-life intensity.",
+      "summary_vi": "Khử khuẩn bằng tia cực tím phá hủy DNA vi sinh mà không cần châm hóa chất. Hiệu quả phụ thuộc liều UV (cường độ × thời gian tiếp xúc) và độ truyền qua tia UV của nước (UVT): độ đục, sắt và chất hữu cơ che chắn vi sinh, nên UV thường đặt sau bộ lọc và thiết kế theo cường độ cuối đời bóng.",
+      "constants": "Typical UV dose 30–40 mJ/cm² for secondary effluent; reuse targets 80–120 mJ/cm² depending on permit; UVT 55–75% for filtered secondary effluent; lamp aging factor ~0.7–0.8; sleeve fouling factor ~0.8–0.9; turbidity <10 NTU (ideally <5 NTU); UVT online monitoring; clean quartz sleeves with acid or wiper; no residual after UV — plan biofouling control downstream",
+      "constants_vi": "Liều UV điển hình 30–40 mJ/cm² cho nước thải thứ cấp · mục tiêu tái sử dụng 80–120 mJ/cm² tùy quy định · UVT 55–75% với nước thải thứ cấp đã lọc · hệ số lão hóa bóng ~0,7–0,8 · hệ số bám bẩn ống thạch anh ~0,8–0,9 · độ đục <10 NTU (tốt nhất <5 NTU) · theo dõi UVT online · tẩy cặn ống thạch anh bằng axit hoặc gạt cơ khí · UV không để lại dư chất — kiểm soát tái nhiễm khuẩn phía sau",
+      "tags": [
+        "uv disinfection",
+        "uv dose",
+        "uvt",
+        "lamp aging",
+        "reuse",
+        "khu khuan uv",
+        "lieu uv",
+        "do truyen qua",
+        "tai su dung nuoc"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "US EPA UV Disinfection Guidance Manual",
+        "WEF MOP 8"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-107",
+      "category": "reuse_standards",
+      "title": "Effluent Chlorination & Dechlorination: Breakpoint, CT & Protecting the Receiving River",
+      "title_vi": "Châm clo & khử clo nước thải ra: Điểm gãy, CT và bảo vệ dòng sông tiếp nhận",
+      "summary": "Chlorine disinfects effluent by CT (residual concentration × contact time), but it also reacts with ammonia and organics to form chloramines and trihalomethanes. Most plants target a low residual after the breakpoint and then dechlorinate with sodium bisulfite (or UV) to protect aquatic life in the receiving water.",
+      "summary_vi": "Clo khử khuẩn nước thải theo CT (nồng độ dư × thời gian tiếp xúc), nhưng cũng phản ứng với amoni và chất hữu cơ tạo cloramin và trihalometan. Phần lớn trạm nhắm clo dư thấp sau điểm gãy rồi khử clo bằng natri bisulfit (hoặc UV) để bảo vệ sinh vật dưới nước.",
+      "constants": "Breakpoint: Cl2:N ratio ~7.6:1 (mg Cl2 per mg NH3-N); typical dose 5–15 mg/L; contact tank 15–30 min with baffling (t10/T ~0.5–0.7); target residual 0.5–2 mg/L free chlorine for disinfection; CT = residual × min contact time (t10); dechlorinate with NaHSO3 (~1.5 mg per mg Cl2) or Na2SO3 (~1.8 mg/mg); total residual chlorine limit often ≤0.05–0.2 mg/L; low pH/UV forms THMs",
+      "constants_vi": "Điểm gãy: tỷ lệ Cl2:N ~7,6:1 (mg Cl2/mg NH3-N) · liều điển hình 5–15 mg/L · bể tiếp xúc 15–30 phút có vách ngăn (t10/T ~0,5–0,7) · clo dư mục tiêu 0,5–2 mg/L clo tự do · CT = clo dư × thời gian tiếp xúc tối thiểu (t10) · khử clo bằng NaHSO3 (~1,5 mg/mg Cl2) hoặc Na2SO3 (~1,8 mg/mg) · giới hạn clo dư thường ≤0,05–0,2 mg/L · pH thấp/UV sinh THM",
+      "tags": [
+        "chlorination",
+        "dechlorination",
+        "ct",
+        "breakpoint",
+        "bisulfite",
+        "trihalomethane",
+        "khu clo",
+        "khu clo",
+        "clo du",
+        "bao ve nguon tiep nhan"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "US EPA Wastewater Chlorination & Dechlorination Manuals",
+        "WEF MOP 8"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-108",
+      "category": "reuse_standards",
+      "title": "Tertiary Filtration: Cloth-Disc vs. Rapid Sand Filters, Flux & Backwash",
+      "title_vi": "Lọc bậc ba: Lọc đĩa vải vs. cát nhanh, thông lượng và rửa ngược",
+      "summary": "Tertiary filters polish secondary effluent to protect UV, membranes and reuse users. Cloth-disc filters are compact and automate well; granular rapid sand filters handle higher solids and can polish phosphorus if alum is added. Both need coagulant/polymer sometimes and a backwash scheme that returns dirty water to the head of the plant.",
+      "summary_vi": "Bộ lọc bậc ba làm trong nước thải thứ cấp để bảo vệ UV, màng và người dùng nước tái sử dụng. Lọc đĩa vải gọn và tự động hóa tốt; lọc cát nhanh chịu tải chất rắn cao hơn và có thể khử photpho nếu châm phèn. Cả hai đôi khi cần chất keo tụ/polymer và quy trình rửa ngược đưa nước bẩn về đầu trạm.",
+      "constants": "Rapid sand filter: hydraulic loading 4–8 m³/m²·h, bed depth 0.8–1.5 m, backwash 25–40 m/h for 5–10 min; cloth-disc filter: flux ~5–10 m³/m²·h, 10–20 µm cloth; inlet TSS <20–30 mg/L; effluent TSS <5 mg/L (often <2–3 mg/L); turbidity <2 NTU; run time 6–24 h between backwash; backwash water 2–5% of filtered flow; coagulant dosage for P removal",
+      "constants_vi": "Lọc cát nhanh: tải thủy lực 4–8 m³/m²·giờ, lớp cát 0,8–1,5 m, rửa ngược 25–40 m/giờ trong 5–10 phút · lọc đĩa vải: thông lượng ~5–10 m³/m²·giờ, vải 10–20 µm · TSS đầu vào <20–30 mg/L · TSS đầu ra <5 mg/L (thường <2–3 mg/L) · độ đục <2 NTU · chu kỳ lọc 6–24 giờ · nước rửa 2–5% lưu lượng lọc · châm keo tụ để khử P",
+      "tags": [
+        "tertiary filtration",
+        "cloth disc filter",
+        "rapid sand filter",
+        "backwash",
+        "turbidity",
+        "loc bac ba",
+        "loc dia vai",
+        "loc cat nhanh",
+        "rua nguoc"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "US EPA Nutrient Control Design Manual",
+        "WEF MOP 8"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-109",
+      "category": "reuse_standards",
+      "title": "Reverse Osmosis for Water Reuse: Recovery, Scaling & Brine Management",
+      "title_vi": "Thẩm thấu ngược (RO) cho tái sử dụng nước: Tỷ lệ thu hồi, cáu cặn và quản lý dòng cô đặc",
+      "summary": "Reverse osmosis pushes treated water through a semi-permeable membrane at pressure above osmotic pressure, rejecting salts, metals and most organics. It is used where reuse needs low TDS (boiler feed, electronics, high-quality industrial water), but scales unless silica, calcium, sulfate and organics are controlled and the reject brine is disposed of.",
+      "summary_vi": "Thẩm thấu ngược ép nước đã xử lý qua màng bán thấm ở áp suất lớn hơn áp suất thẩm thấu, giữ lại muối, kim loại và phần lớn chất hữu cơ. Công nghệ dùng khi nước tái sử dụng cần TDS thấp (nồi hơi, điện tử, nước công nghiệp chất lượng cao), nhưng dễ bám cáu nếu không kiểm soát silica, canxi, sulfat và hữu cơ, đồng thời phải xử lý dòng cô đặc.",
+      "constants": "Typical feed pressure 10–25 bar brackish (40–80 bar seawater); recovery 70–85% for brackish reuse, 35–50% for seawater; salt rejection >97–99%; silica limit ~100–120 mg/L in concentrate; antiscalant + cartridge prefilter 5 µm; SDI <3–5 (ideally <3); concentrate/brine disposal via discharge permit, evaporation or deep-well; clean-in-place when normalized permeability drops 10–15% or differential pressure rises",
+      "constants_vi": "Áp suất cấp điển hình 10–25 bar nước lợ (40–80 bar nước biển) · tỷ lệ thu hồi 70–85% với nước lợ, 35–50% với nước biển · độ giữ muối >97–99% · giới hạn silica ~100–120 mg/L trong dòng cô đặc · chất chống cáu + lọc hộp 5 µm · SDI <3–5 (tốt nhất <3) · dòng cô đặc xử lý theo giấy phép xả, bay hơi hoặc giếng sâu · rửa CIP khi độ thấm chuẩn hóa giảm 10–15% hoặc lao động áp suất tăng",
+      "tags": [
+        "reverse osmosis",
+        "ro",
+        "recovery",
+        "scaling",
+        "brine",
+        "sdi",
+        "antiscalant",
+        "thẩm thấu ngược",
+        "thu hồi",
+        "cau can",
+        "dong co dac"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "US EPA / AWWA Membrane Treatment References",
+        "WEF Membrane Bioreactors MOP 36"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-110",
+      "category": "reuse_standards",
+      "title": "Reclaimed Water Reuse Classes: Irrigation, Flushing, Cooling & Industrial Quality",
+      "title_vi": "Phân loại nước tái sử dụng: Tưới cây, xả bồn cầu, tháp giải nhiệt và chất lượng công nghiệp",
+      "summary": "Reuse standards match water quality to exposure risk: unrestricted irrigation of food crops and public-area spray needs the highest disinfection, toilet flushing and restricted irrigation are intermediate, and cooling-tower or boiler make-up demands low scale, chloride and nutrient levels. Checking the class before picking the treatment train is cheaper than over- or under-designing.",
+      "summary_vi": "Tiêu chuẩn tái sử dụng gắn chất lượng nước với mức rủi ro tiếp xúc: tưới rau ăn tươi và phun nơi công cộng cần khử khuẩn cao nhất; xả bồn cầu và tưới hạn chế ở mức trung bình; cấp cho tháp giải nhiệt hoặc nồi hơi đòi hỏi ít cáu cặn, clorua và dinh dưỡng thấp. Xác định hạng tái sử dụng trước khi chọn dây chuyền xử lý rẻ hơn thiết kế thừa hoặc thiếu.",
+      "constants": "Unrestricted food-crop irrigation / spray: secondary + filtration + disinfection (UV/Cl), faecal coliform ~≤2–200 CFU/100 mL depending on standard, turbidity <2 NTU; toilet flushing & restricted irrigation: intermediate (e.g. ISO 16075 / local reuse guideline); cooling make-up: low hardness, silica, chloride, ammonia and BOD to limit scaling/biofouling; industrial process: TDS, hardness and conductivity per factory; buffer zones & signage for aerosols; monitor chlorine residual, E. coli and turbidity frequently",
+      "constants_vi": "Tưới rau ăn tươi/phun công cộng: thứ cấp + lọc + khử khuẩn (UV/Cl), coliform phân ~≤2–200 CFU/100 mL tùy tiêu chuẩn, độ đục <2 NTU · xả bồn cầu & tưới hạn chế: mức trung gian (ví dụ ISO 16075 / hướng dẫn địa phương) · cấp tháp giải nhiệt: độ cứng, silica, clorua, amoni và BOD thấp để hạn chế cáu/tạo màng sinh học · nước công nghệ: TDS, độ cứng và độ dẫn theo yêu cầu nhà máy · vùng đệm & biển báo với sol khí · theo dõi clo dư, E. coli và độ đục thường xuyên",
+      "tags": [
+        "water reuse",
+        "irrigation",
+        "toilet flushing",
+        "cooling tower",
+        "iso 16075",
+        "tai su dung nuoc",
+        "tuoi cay",
+        "xa bon cau",
+        "thap giai nhiet"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "ISO 16075 Guidelines for Treated Wastewater Irrigation",
+        "WHO Guidelines for the Safe Use of Wastewater"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam",
+        "Một số tiêu chuẩn & quy chuẩn kỹ thuật xây dựng Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-111",
+      "category": "reuse_standards",
+      "title": "Log Removal Credits (LRV): How Filtration + UV + Chlorine Stack Up for Pathogen Targets",
+      "title_vi": "Tín chỉ loại bỏ theo log (LRV): Cách lọc + UV + clo cộng dồn để đạt mục tiêu mầm bệnh",
+      "summary": "Reuse permits set pathogen targets in log removal (e.g. 4-log virus, 5-log Giardia, 5-log Cryptosporidium). Each barrier earns a log credit if it is validated (filtration, UV, chlorine, membranes, soil aquifer treatment); credits add, so the treatment train is designed as a stack of reliable barriers rather than relying on one.",
+      "summary_vi": "Giấy phép tái sử dụng đặt mục tiêu mầm bệnh theo log loại bỏ (ví dụ 4-log virus, 5-log Giardia, 5-log Cryptosporidium). Mỗi rào cản được tính tín chỉ log nếu được xác nhận (lọc, UV, clo, màng, xử lý qua đất tầng chứa nước); tín chỉ cộng dồn, nên dây chuyền được thiết kế như nhiều rào cản tin cậy thay vì dựa vào một công đoạn.",
+      "constants": "Example reuse targets: 4-log virus, 5-log Giardia, 5-log Cryptosporidium (California Title 22-style); UV dose for virus credit ~80–120 mJ/cm² depending on validation; free chlorine CT credit per concentration × time tables; membrane MF/UF credits for protozoa (validated, e.g. 4-log Cryptosporidium); conventional secondary provides limited credits unless filtration is validated; sum credits across barriers and add redundancy/monitoring; never count an unvalidated process",
+      "constants_vi": "Ví dụ mục tiêu tái sử dụng: 4-log virus, 5-log Giardia, 5-log Cryptosporidium (kiểu California Title 22) · liều UV cho tín chỉ virus ~80–120 mJ/cm² tùy xác nhận · tín chỉ CT clo tự do theo bảng nồng độ × thời gian · tín chỉ màng MF/UF cho động vật nguyên sinh (được xác nhận, ví dụ 4-log Cryptosporidium) · xử lý thứ cấp thường chỉ được tín chỉ hạn chế trừ khi lọc được xác nhận · cộng tín chỉ các rào cản và thêm dự phòng/giám sát · không tính công đoạn chưa được xác nhận",
+      "tags": [
+        "lrv",
+        "log removal",
+        "pathogen credit",
+        "title 22",
+        "reuse permit",
+        "tin chi log",
+        "loai bo mam benh",
+        "tieu chuan tai su dung"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "US EPA / State Reuse Regulations (e.g. California Title 22)",
+        "WHO Guidelines for the Safe Use of Wastewater"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-112",
+      "category": "industrial_waste",
+      "title": "Slaughterhouse & Food Processing Wastewater: FOG, Blood, High BOD & Anaerobic Pretreatment",
+      "title_vi": "Nước thải lò mổ & chế biến thực phẩm: dầu mỡ, máu, BOD cao và tiền xử lý kỵ khí",
+      "summary": "Meat, poultry and food plants generate strong wastewater from blood, fat and paunch manure: high BOD/COD, oils and grease, nitrogen and variable flow. Pretreatment screens, DAF or grease traps recover FOG; UASB or CSTR anaerobic reactors cut organic load and produce biogas before aerobic polishing.",
+      "summary_vi": "Nhà máy thịt, gia cầm và chế biến thực phẩm tạo nước thải đậm đặc từ máu, mỡ và phân dạ cỏ: BOD/COD cao, dầu mỡ, nitơ và lưu lượng biến động. Tiền xử lý bằng chắn rác, DAF hoặc bẫy mỡ thu hồi dầu mỡ; bể kỵ khí UASB hoặc CSTR giảm tải hữu cơ và tạo biogas trước khi xử lý hiếu khí hoàn thiện.",
+      "constants": "Typical raw strength: COD 2,000–8,000 mg/L, BOD5 1,000–4,000 mg/L, TSS 500–2,000 mg/L, FOG 100–1,000 mg/L, TKN 100–400 mg/L; blood has very high BOD/COD — segregate and recover; DAF or grease trap for FOG; UASB OLR 3–8 kg COD/m³·d, COD removal 75–90%; biogas ~0.3–0.35 m³ CH4/kg COD removed; aerobic polishing to discharge limits; keep BOD:N:P near 100:5:1",
+      "constants_vi": "Nước thải thô điển hình: COD 2.000–8.000 mg/L, BOD5 1.000–4.000 mg/L, TSS 500–2.000 mg/L, dầu mỡ 100–1.000 mg/L, TKN 100–400 mg/L · máu có BOD/COD rất cao — tách riêng và thu hồi · DAF hoặc bẫy mỡ khử FOG · UASB OLR 3–8 kg COD/m³·ngày, khử COD 75–90% · biogas ~0,3–0,35 m³ CH4/kg COD khử · xử lý hiếu khí hoàn thiện đạt giới hạn xả · giữ BOD:N:P gần 100:5:1",
+      "tags": [
+        "slaughterhouse",
+        "food processing",
+        "fog",
+        "grease trap",
+        "uasb",
+        "anaerobic pretreatment",
+        "lo mo",
+        "che bien thuc pham",
+        "dau mo",
+        "xu ly ky khi"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "WEF Industrial Wastewater Management",
+        "US EPA Meat & Poultry Processing Effluent Guidelines"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-113",
+      "category": "industrial_waste",
+      "title": "Textile Dyeing Wastewater: Color, Alkali, Salinity & Treatability Stages",
+      "title_vi": "Nước thải nhuộm dệt may: Màu, độ kiềm, độ mặn và các bậc xử lý",
+      "summary": "Dyeing and finishing wastewater is hot, alkaline (pH 9–12), colored and salty, with high COD from dyes, sizing agents and detergents. Biodegradability varies widely: pretreat by equalization and pH adjustment, use biological treatment for organics, then coagulation, oxidation or membranes for residual color and salinity.",
+      "summary_vi": "Nước thải nhuộm và hoàn tất có nhiệt độ cao, kiềm (pH 9–12), có màu và mặn, COD cao từ thuốc nhuộm, hồ và chất tẩy. Khả năng phân hủy sinh học biến thiên lớn: tiền xử lý bằng điều hòa và chỉnh pH, xử lý sinh học chất hữu cơ, rồi keo tụ, oxy hóa hoặc màng để khử màu dư và độ mặn.",
+      "constants": "Raw: COD 800–3,000 mg/L, BOD/COD often 0.2–0.5, pH 9–12, color high, TDS 1,000–5,000 mg/L (dye class dependent), temperature 30–50 °C; equalize and neutralize to pH 6.5–8.5; biological (aerobic, sometimes anaerobic-aerobic) removes organics; coagulation (alum/FeCl3, PAC + polymer) removes color/SS; AOP (ozone, Fenton) or activated carbon for refractory color; membrane/RO if salt reuse or ZLD is required; treat dye-house streams separately where possible",
+      "constants_vi": "Thô: COD 800–3.000 mg/L, BOD/COD thường 0,2–0,5, pH 9–12, màu cao, TDS 1.000–5.000 mg/L (tùy loại thuốc nhuộm), nhiệt độ 30–50°C · điều hòa và trung hòa về pH 6,5–8,5 · sinh học (hiếu khí, đôi khi kỵ khí–hiếu khí) khử hữu cơ · keo tụ (phèn/FeCl3, PAC + polymer) khử màu/SS · oxy hóa nâng cao (ozone, Fenton) hoặc than hoạt tính cho màu khó phân hủy · màng/RO nếu cần tái dùng muối hoặc ZLD · tách riêng dòng nhuộm khi có thể",
+      "tags": [
+        "textile",
+        "dyeing",
+        "color",
+        "salinity",
+        "aop",
+        "coagulation",
+        "nuoc thai det may",
+        "nhuom",
+        "xu ly mau",
+        "do man"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "WEF Industrial Wastewater Management",
+        "US EPA Textile Mills Effluent Guidelines"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-114",
+      "category": "industrial_waste",
+      "title": "Metal Finishing & Electroplating: Cr⁶⁺ Reduction, Hydroxide Precipitation & pH Sweet Spots",
+      "title_vi": "Hoàn tất kim loại & mạ điện: Khử Cr⁶⁺, kết tủa hydroxit và khoảng pH tối ưu",
+      "summary": "Electroplating rinses carry toxic metals — chromium, nickel, copper, zinc, cadmium, lead — that must be treated at source. Chromium(VI) is first reduced to Cr(III) at low pH, then all metals are precipitated as hydroxides at their individual optimum pH, flocculated and dewatered as hazardous sludge.",
+      "summary_vi": "Nước rửa mạ điện chứa kim loại độc — crom, niken, đồng, kẽm, cadimi, chì — phải xử lý tại nguồn. Cr(VI) được khử về Cr(III) ở pH thấp trước, sau đó các kim loại kết tủa dạng hydroxit ở pH tối ưu riêng, keo tụ và ép thành bùn nguy hại.",
+      "constants": "Cr(VI) reduction: pH 2–3 with sodium bisulfite/metabisulfite or SO2, dose ~3× stoichiometric (3 mol HSO3− per 2 mol Cr6+), ORP ~200–250 mV; then precipitate Cr(OH)3 at pH 7.5–8.5; metal hydroxide optima: Fe3+ pH 3.5–4.5, Cu2+ pH 8–9.5, Ni2+ pH 9.5–10.5, Zn2+ pH 9–10, Cd2+ pH 10–11, Pb2+ pH 9–10; sulfide precipitation for tight limits; chelated wastewater (EDTA, cyanide) needs oxidation/break; sludge is hazardous — dewater and dispose by permit",
+      "constants_vi": "Khử Cr(VI): pH 2–3 bằng natri bisulfit/metabisulfit hoặc SO2, liều ~3 lần stoichiometric (3 mol HSO3− cho 2 mol Cr6+), ORP ~200–250 mV · sau đó kết tủa Cr(OH)3 ở pH 7,5–8,5 · pH tối ưu hydroxit kim loại: Fe3+ pH 3,5–4,5; Cu2+ pH 8–9,5; Ni2+ pH 9,5–10,5; Zn2+ pH 9–10; Cd2+ pH 10–11; Pb2+ pH 9–10 · kết tủa sunfua khi cần giới hạn chặt · nước thải có chelat (EDTA, xianua) cần oxy hóa/phá vỡ · bùn là chất nguy hại — ép và thải bỏ theo giấy phép",
+      "tags": [
+        "electroplating",
+        "metal finishing",
+        "chromium",
+        "hexavalent",
+        "hydroxide precipitation",
+        "nuclear",
+        "ma dien",
+        "cr6",
+        "ket tua hydroxit",
+        "kim loai nang"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "US EPA Metal Finishing Effluent Guidelines",
+        "WEF Industrial Wastewater Management"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-115",
+      "category": "industrial_waste",
+      "title": "Brewery & Beverage Wastewater: High BOD, pH Swings & Why Anaerobic Digestion Shines",
+      "title_vi": "Nước thải nhà máy bia & đồ uống: BOD cao, pH dao động và vì sao kỵ khí rất hiệu quả",
+      "summary": "Brewery and beverage effluent is mostly organic (sugars, alcohol, spent grain) with high BOD/COD, low nitrogen and pH swings from cleaning chemicals. Because it is warm and readily biodegradable, anaerobic reactors (UASB, EGSB, IC) can remove most of the load and produce biogas; a small aerobic stage polishes residual BOD and ammonia.",
+      "summary_vi": "Nước thải nhà máy bia và đồ uống chủ yếu là hữu cơ (đường, cồn, bã malt) với BOD/COD cao, ít nitơ và pH dao động do hóa chất tẩy rửa. Vì ấm và dễ phân hủy, bể kỵ khí (UASB, EGSB, IC) khử phần lớn tải và tạo biogas; bậc hiếu khí nhỏ hoàn thiện BOD và amoni còn lại.",
+      "constants": "Typical raw: COD 1,500–5,000 mg/L, BOD5 800–3,000 mg/L, TSS 200–1,000 mg/L, pH 4.5–9, low N/P (add urea/phosphoric acid if needed), temperature 20–35 °C; UASB/EGSB OLR 5–15 kg COD/m³·d, COD removal 80–90%; biogas ~0.30–0.35 m³ CH4/kg COD removed; aerobic polishing HRT 6–12 h, SRT 10–20 d; equalize pH 6.5–7.5 and nutrient dose before anaerobic; recover spent grain/yeast byproduct first",
+      "constants_vi": "Thô điển hình: COD 1.500–5.000 mg/L, BOD5 800–3.000 mg/L, TSS 200–1.000 mg/L, pH 4,5–9, ít N/P (bổ sung ure/photphoric nếu cần), nhiệt độ 20–35°C · UASB/EGSB OLR 5–15 kg COD/m³·ngày, khử COD 80–90% · biogas ~0,30–0,35 m³ CH4/kg COD khử · bậc hiếu khí hoàn thiện HRT 6–12 giờ, SRT 10–20 ngày · điều hòa pH 6,5–7,5 và châm dinh dưỡng trước kỵ khí · thu hồi bã malt/men trước",
+      "tags": [
+        "brewery",
+        "beverage",
+        "high bod",
+        "uasb",
+        "biogas",
+        "anaerobic",
+        "nha may bia",
+        "do uong",
+        "ky khi",
+        "thu hoi biogas"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "WEF Industrial Wastewater Management",
+        "US EPA Breweries Effluent Guidelines"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-116",
+      "category": "industrial_waste",
+      "title": "Pulp & Paper Wastewater: COD, AOX, Resin Acids & Closing the Water Loop",
+      "title_vi": "Nước thải giấy & bột giấy: COD, AOX, axit nhựa và khép kín vòng nước",
+      "summary": "Pulp and paper mills produce large flows with high COD, suspended fiber, resin acids and chlorinated organics (AOX) from bleaching. Internal measures — dry debarking, liquor recovery, oxygen delignification, elemental-chlorine-free bleaching and white-water recycling — reduce load more cheaply than end-of-pipe treatment, which usually combines primary clarification, biological treatment and sometimes tertiary polishing.",
+      "summary_vi": "Nhà máy giấy và bột giấy tạo lưu lượng lớn với COD cao, xơ sợi lơ lửng, axit nhựa và hữu cơ clo hóa (AOX) từ tẩy trắng. Các biện pháp nội bộ — bóc vỏ khô, thu hồi dịch nấu, khử lignin bằng oxy, tẩy không clo nguyên tố và tái sử dụng nước trắng — giảm tải rẻ hơn xử lý cuối đường ống, vốn thường gồm lắng sơ cấp, xử lý sinh học và đôi khi lọc tinh bậc ba.",
+      "constants": "Raw whole-mill effluent: COD 1,500–6,000 mg/L, BOD5 400–1,500 mg/L, TSS 500–2,000 mg/L, AOX up to several mg/L with chlorine bleaching; primary clarifier removes fiber/TSS; aerobic biological (activated sludge / aerated lagoon) COD removal ~70–90%; anaerobic pretreatment for high-strength streams; nutrient addition (N, P) often required; tertiary polishing for color/COD if discharge is sensitive; reduce AOX at source via ECF bleaching and chlorine dioxide substitution; recycle white water and close loops to cut volume",
+      "constants_vi": "Nước thải toàn nhà máy: COD 1.500–6.000 mg/L, BOD5 400–1.500 mg/L, TSS 500–2.000 mg/L, AOX tới vài mg/L nếu tẩy bằng clo · lắng sơ cấp thu hồi xơ sợi/TSS · sinh học hiếu khí (bùn hoạt tính/ao sục khí) khử COD ~70–90% · tiền xử lý kỵ khí cho dòng tải cao · thường cần châm dinh dưỡng (N, P) · lọc tinh bậc ba khử màu/COD nếu nguồn nhận nhạy cảm · giảm AOX tại nguồn bằng tẩy ECF và thay clo dioxide · tái sử dụng nước trắng và khép kín vòng để giảm lưu lượng",
+      "tags": [
+        "pulp and paper",
+        "aox",
+        "resin acids",
+        "bleaching",
+        "white water",
+        "giay",
+        "bot giay",
+        "tay trang",
+        "axit nhua",
+        "hoi nuoc trang"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "WEF Industrial Wastewater Management",
+        "US EPA Pulp & Paper Effluent Guidelines"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-117",
+      "category": "industrial_waste",
+      "title": "Landfill Leachate: High Ammonia, Low B/C Ratio & the Treatment Train That Works",
+      "title_vi": "Nước rỉ rác: Amoni cao, tỷ lệ B/C thấp và dây chuyền xử lý hiệu quả",
+      "summary": "Landfill leachate is a variable, toxic cocktail: high ammonia (500–2,000+ mg/L), high COD, salts and metals, with a BOD/COD ratio that falls as the landfill ages. Young leachate is biologically treatable; mature leachate needs stripping or anammox for ammonia plus oxidation, adsorption or membranes for recalcitrant COD.",
+      "summary_vi": "Nước rỉ rác là hỗn hợp độc hại biến động: amoni cao (500–2.000+ mg/L), COD cao, muối và kim loại, với tỷ lệ BOD/COD giảm dần khi bãi rác già đi. Nước rỉ trẻ xử lý sinh học được; nước rỉ già cần khử amoni bằng thổi khí hoặc anammox, kết hợp oxy hóa, hấp phụ hoặc màng cho COD khó phân hủy.",
+      "constants": "Typical leachate: NH3-N 500–2,000 mg/L (up to 3,000+), COD 2,000–20,000 mg/L (decreasing with age), BOD/COD 0.5–0.7 in young landfills → 0.1–0.2 or less when mature, pH 6–9, TDS high, metals and hardness; options: equalization + air stripping (pH >10.5) or anammox/biological N removal; biological COD removal for young leachate; AOP (Fenton/ozonation), activated carbon or NF/RO for mature recalcitrant COD; co-treatment with municipal sewage only with careful load control; RO concentrate needs evaporation or recirculation",
+      "constants_vi": "Nước rỉ rác điển hình: NH3-N 500–2.000 mg/L (có thể tới 3.000+), COD 2.000–20.000 mg/L (giảm theo tuổi bãi), BOD/COD 0,5–0,7 ở bãi trẻ → 0,1–0,2 hoặc thấp hơn khi già, pH 6–9, TDS cao, kim loại và độ cứng · lựa chọn: điều hòa + thổi khí (pH >10,5) hoặc anammox/khử N sinh học; khử COD sinh học với nước rỉ trẻ; AOP (Fenton/ozone), than hoạt tính hoặc NF/RO cho COD khó phân hủy; đồng xử lý với nước thải đô thị chỉ khi kiểm soát tải cẩn thận; nước cô đặc RO cần bay hơi hoặc tuần hoàn",
+      "tags": [
+        "landfill leachate",
+        "ammonia",
+        "b/c ratio",
+        "anammox",
+        "fenton",
+        "ro concentrate",
+        "nuoc ri rac",
+        "amoni cao",
+        "xu ly nuoc ri"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "US EPA / Landfill Leachate Treatment References",
+        "WEF Industrial Wastewater Management"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam",
+        "Một số tiêu chuẩn & quy chuẩn kỹ thuật xây dựng Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-118",
+      "category": "design_details",
+      "title": "Design Flow: Average Dry Weather, Peak Hourly, Peaking Factor & Infiltration/Inflow (I/I)",
+      "title_vi": "Lưu lượng thiết kế: Trung bình mùa khô, cao điểm theo giờ, hệ số không điều hòa và nước xâm nhập (I/I)",
+      "summary": "Treatment units are sized for different flows: average dry-weather flow sets loading and chemical dose, peak hourly flow sets pipe, channel and clarifier capacity, and wet-weather flow sets equalization and bypass needs. Peaking factor falls as population grows, while infiltration/inflow (I/I) adds groundwater and stormwater that should be found and removed.",
+      "summary_vi": "Mỗi hạng mục xử lý chọn theo lưu lượng khác nhau: lưu lượng trung bình mùa khô đặt tải trọng và liều hóa chất, cao điểm giờ đặt năng lực ống, kênh và bể lắng, lưu lượng mùa mưa đặt nhu cầu điều hòa và vượt tải. Hệ số không điều hòa giảm khi dân số tăng, còn nước xâm nhập (I/I) thêm nước ngầm và nước mưa cần phát hiện và loại bỏ.",
+      "constants": "Peaking factor for domestic sewage ~2–4 at small population (e.g. Harmon: PF = 1 + 14/(4 + √P_thousand), check local standard); design average dry-weather flow (ADWF), peak hourly flow (PHF = ADWF × PF), peak wet-weather flow, minimum flow; I/I = infiltration (groundwater) + inflow (storm connections); typical peak-to-average ratio 2–3 for medium plants; check unit-specific criteria: clarifier SOR/weir at peak, aeration at average, disinfection at peak; add allowance for return flows (digester centrate, filtrate)",
+      "constants_vi": "Hệ số không điều hòa nước thải sinh hoạt ~2–4 khi dân số nhỏ (ví dụ Harmon: PF = 1 + 14/(4 + √P_nghìn), kiểm tra tiêu chuẩn địa phương) · lưu lượng trung bình mùa khô (ADWF), cao điểm giờ (PHF = ADWF × PF), cao điểm mùa mưa, lưu lượng tối thiểu · I/I = nước xâm nhập (nước ngầm) + nước mưa chảy vào (đấu nối mưa) · tỷ lệ đỉnh/trung bình 2–3 với trạm vừa · kiểm tra tiêu chí từng hạng mục: bể lắng theo SOR/máng tràn ở đỉnh, sục khí theo trung bình, khử khuẩn theo đỉnh · cộng thêm dòng hồi lưu (nước ly tâm phân hủy, nước lọc)",
+      "tags": [
+        "design flow",
+        "peak hourly",
+        "peaking factor",
+        "infiltration inflow",
+        "i/i",
+        "harmon",
+        "luu luong thiet ke",
+        "he so khong dieu hoa",
+        "nuoc xam nhap"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "WEF MOP 8",
+        "Ten States Standards (GLUMRB)"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam",
+        "Một số tiêu chuẩn & quy chuẩn kỹ thuật xây dựng Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-119",
+      "category": "design_details",
+      "title": "Hydraulic Profile & Head Loss: Gravity Flow, Freeboard and Where Head Is Lost",
+      "title_vi": "Cao trình thủy lực & tổn thất cột áp: Chảy trọng lực, siêu cao và nơi mất cột áp",
+      "summary": "A treatment plant's hydraulic profile traces the water surface from inlet to outfall so each unit flows by gravity with adequate freeboard when downstream is at flood. Designers sum head losses (screens, channels, pipes, weirs, filters) plus a safety margin; if the cascade runs out of head, an intermediate lift pump is added.",
+      "summary_vi": "Cao trình thủy lực trạm xử lý lần theo mực nước từ đầu vào đến cửa xả để mỗi hạng mục chảy trọng lực và đủ siêu cao khi hạ lưu ngập. Người thiết kế cộng tổn thất cột áp (song chắn, kênh, ống, đập tràn, bộ lọc) cộng biên an toàn; nếu cột áp không đủ, thêm trạm bơm trung gian.",
+      "constants": "Head loss allowances: screens 0.1–0.3 m (fouled), grit/grease channels 0.1–0.3 m, primary/secondary clarifiers 0.3–0.6 m, aeration basin + diffusers ~0.3–0.6 m, chlorination contact + weirs 0.3–0.8 m, filters 1.5–3 m (clean to terminal), Parshall/flow meter 0.05–0.3 m; freeboard typically 0.3–0.5 m (walls, channels, tanks, filters); design downstream water level at flood; add 10–20% contingency; use sluice gates/weirs for control; ensure minimum velocities to prevent deposition in channels",
+      "constants_vi": "Dự phòng tổn thất cột áp: song chắn 0,1–0,3 m (khi bám rác), kênh cát/mỡ 0,1–0,3 m, bể lắng sơ/thứ cấp 0,3–0,6 m, bể hiếu khí + đĩa sục ~0,3–0,6 m, bể tiếp xúc clo + đập tràn 0,3–0,8 m, bộ lọc 1,5–3 m (sạch đến cuối chu kỳ), máng Parshall/đồng hồ 0,05–0,3 m · siêu cao thường 0,3–0,5 m (tường, kênh, bể, lọc) · thiết kế mực nước hạ lưu theo mùa lũ · cộng dự phòng 10–20% · dùng cửa van/đập tràn để điều khiển · đảm bảo vận tốc tối thiểu tránh lắng cặn trong kênh",
+      "tags": [
+        "hydraulic profile",
+        "head loss",
+        "freeboard",
+        "gravity flow",
+        "cao trinh thuy luc",
+        "ton that cot ap",
+        "sieu cao",
+        "tu chay"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "Ten States Standards (GLUMRB)",
+        "WEF MOP 8"
+      ],
+      "vn_refs": [
+        "Một số giáo trình cấp thoát nước & thủy lực Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-120",
+      "category": "design_details",
+      "title": "H₂S Corrosion & Odor Control: Why Concrete Collapses and How Covers + Biofilters Fix It",
+      "title_vi": "Ăn mòn H₂S & kiểm soát mùi: Vì sao bê tông hư hại và nắp đậy + biofilter khắc phục",
+      "summary": "Sewage and sludge turn septic when oxygen runs out: sulfate-reducing bacteria make H₂S, which partitions into headspace, oxidizes on wet concrete to sulfuric acid and destroys the crown of pipes and concrete walls. Odor control starts with keeping flow moving and aerobic, then contains foul air under covers and treats it in biofilters, biotrickling filters or chemical scrubbers.",
+      "summary_vi": "Nước thải và bùn bị thối khi hết oxy: vi khuẩn khử sulfat tạo H₂S, bay vào khoảng không, bị oxy hóa trên bê tông ẩm thành axit sulfuric và phá hủy đỉnh ống, thành bê tông. Kiểm soát mùi bắt đầu bằng giữ dòng chảy luân chuyển và hiếu khí, rồi gom khí hôi dưới nắp đậy và xử lý bằng biofilter, lọc sinh học nhỏ giọt hoặc tháp rửa hóa học.",
+      "constants": "H2S odor threshold ~0.0005–0.01 ppm; safe exposure 10 ppm (8 h), IDLH 100 ppm; workplace alarm at 5–10 ppm; concrete corrosion when H2S >~2–5 ppm in headspace; design sewer velocities ≥0.6–0.9 m/s, avoid forced mains long stagnation; control: pre-chlorination, nitrate/nitrite dosing, iron salts, aeration at lift stations, covers + exhaust; biofilter EBRT 30–60 s (min 20 s), media moisture 40–60%, empty bed velocity 50–300 m/h, removal >90% for H2S below ~50 ppm; chemical scrubbers for high H2S loads; biotrickling filters for high loading and small footprint",
+      "constants_vi": "Ngưỡng mùi H₂S ~0,0005–0,01 ppm · phơi nhiễm an toàn 10 ppm (8 giờ), IDLH 100 ppm · báo động nơi làm việc 5–10 ppm · bê tông bị ăn mòn khi H₂S khoảng không >~2–5 ppm · thiết kế vận tốc cống ≥0,6–0,9 m/s, tránh đường ống áp lực tù đọng lâu · kiểm soát: châm clo sơ bộ, châm nitrat/nitrit, muối sắt, sục khí trạm bơm, nắp đậy + hút khí · biofilter EBRT 30–60 giây (tối thiểu 20 giây), độ ẩm vật liệu 40–60%, vận tốc rỗng 50–300 m/giờ, khử >90% H₂S dưới ~50 ppm · tháp hóa học cho tải H₂S cao; lọc sinh học nhỏ giọt cho tải cao, diện tích nhỏ",
+      "tags": [
+        "h2s",
+        "corrosion",
+        "odor control",
+        "biofilter",
+        "biotrickling",
+        "sulfuric acid",
+        "an mon h2s",
+        "kiem soat mui",
+        "biofilter",
+        "hut khi"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "US EPA Odor & Corrosion Control References",
+        "WEF MOP 8"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-121",
+      "category": "design_details",
+      "title": "Tank Geometry & Freeboard: Rectangular vs. Circular, Common Walls and Partition Details",
+      "title_vi": "Hình học bể & siêu cao: Bể chữ nhật vs. tròn, tường chung và chi tiết vách ngăn",
+      "summary": "Tank shape and wall arrangement drive cost, flow pattern and maintenance. Rectangular basins share common walls, use less land and fit baffles/plug-flow; circular tanks suit clarifiers and digesters with radial flow. Freeboard, wall thickness, partition wall openings and corner fillets prevent short-circuiting, splashing and structural problems.",
+      "summary_vi": "Hình dạng bể và cách bố trí tường quyết định chi phí, mẫu dòng chảy và bảo trì. Bể chữ nhật dùng tường chung, tốn ít đất và hợp với vách ngăn/plug-flow; bể tròn hợp bể lắng và bể phân hủy với dòng hướng tâm. Siêu cao, chi tiết tường, cửa mở vách ngăn và vát góc ngăn dòng chảy tắt, bắn nước và lỗi kết cấu.",
+      "constants": "Tank freeboard typically 0.3–0.5 m (0.5–1.0 m where waves/skimming require); rectangular basins share common walls — saves 15–25% concrete vs separate circular tanks, fits common-wall aeration; partition/wall openings sized for low velocity (<0.3–0.6 m/s) and submerged; corner fillets (45°) reduce dead zones; weir length in circular clarifiers = πD, in rectangular = channel length; depth: aeration 4–6 m, clarifiers 3–5 m side water depth; design for empty-tank hydrostatic checks and flotation when groundwater high",
+      "constants_vi": "Siêu cao bể thường 0,3–0,5 m (0,5–1,0 m khi có sóng/gạt váng) · bể chữ nhật dùng tường chung — tiết kiệm 15–25% bê tông so với bể tròn riêng lẻ, hợp bể hiếu khí tường chung · cửa mở vách ngăn tính vận tốc thấp (<0,3–0,6 m/s) và ngập · vát góc (45°) giảm vùng chết · chiều dài máng tràn bể tròn = πD, bể chữ nhật = chiều dài máng; chiều sâu bể hiếu khí 4–6 m, bể lắng 3–5 m nước; kiểm tra thủy tĩnh bể rỗng và chống nổi khi nước ngầm cao",
+      "tags": [
+        "tank geometry",
+        "freeboard",
+        "common wall",
+        "baffle",
+        "circular clarifier",
+        "rectangular basin",
+        "hinh hoc be",
+        "sieu cao",
+        "tuong chung",
+        "be tron"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "Ten States Standards (GLUMRB)",
+        "WEF MOP 8"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam",
+        "Một số tiêu chuẩn & quy chuẩn kỹ thuật xây dựng Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-122",
+      "category": "design_details",
+      "title": "Redundancy & Standby: N+1 Pumps, Parallel Trains, Bypass and Emergency Storage",
+      "title_vi": "Dự phòng & thiết bị chờ: Bơm N+1, dây chuyền song song, bypass và bể chứa khẩn cấp",
+      "summary": "A plant must keep treating when a pump, blower or clarifier is out for maintenance or fails at 2 AM. Design applies N+1 redundancy on critical rotating equipment, two or more parallel treatment trains, overflow/bypass provisions with controls, and emergency storage or equalization to absorb peak wet-weather flow.",
+      "summary_vi": "Trạm phải tiếp tục xử lý khi bơm, blower hoặc bể lắng đang bảo trì hoặc hỏng lúc 2 giờ sáng. Thiết kế áp dụng dự phòng N+1 cho thiết bị quay quan trọng, từ hai dây chuyền xử lý song song trở lên, cửa tràn/bypass có kiểm soát, và bể chứa khẩn cấp hoặc điều hòa để hấp thụ đỉnh mùa mưa.",
+      "constants": "N+1 redundancy: pumps (largest duty pump spare), blowers, sludge pumps, mixers on critical duty; minimum 2 treatment trains with ability to isolate one; parallel pumps each sized for ~50–100% (2+1 or 2×50%+1); standby power/diesel generator for aeration/lift/pumping where permit requires; bypass only with authority approval and monitoring; emergency storage 0.5–2 h of peak flow or equalization volume; check valve and isolation gates on every unit; SCADA alarms for equipment failure and high level",
+      "constants_vi": "Dự phòng N+1: bơm (dự phòng bơm lớn nhất), blower, bơm bùn, máy khuấy cho nhiệm vụ trọng yếu · tối thiểu 2 dây chuyền xử lý có thể cô lập một dây · bơm song song mỗi bơm ~50–100% (2+1 hoặc 2×50%+1) · nguồn/máy phát diesel dự phòng cho sục khí/nâng nước/bơm nếu giấy phép yêu cầu · bypass chỉ khi cơ quan có thẩm quyền chấp thuận và có giám sát · bể chứa khẩn cấp 0,5–2 giờ lưu lượng đỉnh hoặc thể tích điều hòa · van một chiều và cửa cô lập mỗi hạng mục · SCADA báo động hỏng thiết bị và mực nước cao",
+      "tags": [
+        "redundancy",
+        "standby",
+        "n+1",
+        "parallel trains",
+        "bypass",
+        "emergency storage",
+        "du phong",
+        "may phat",
+        "be chua khan cap",
+        "van co lap"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "Ten States Standards (GLUMRB)",
+        "WEF MOP 8"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-123",
+      "category": "design_details",
+      "title": "Return Flows & Reject Water: The Hidden 1–2% Stream That Carries 15–25% of Nitrogen",
+      "title_vi": "Dòng hồi lưu & nước loại: Dòng ẩn 1–2% nhưng mang 15–25% nitơ",
+      "summary": "Thickener overflow, digester centrate, filtrate from belt presses and backwash water are recycled to the head of the plant. Though only 1–2% of flow, they carry a large share of ammonia and phosphorus, creating shock loads if returned in batches; balanced return pumping, separate treatment or sidestream anammox protects the main biology.",
+      "summary_vi": "Nước tràn bể làm đặc, nước ly tâm phân hủy, nước lọc băng ép và nước rửa ngược được hồi lưu về đầu trạm. Dù chỉ 1–2% lưu lượng, chúng mang phần lớn amoni và photpho, gây sốc tải nếu xả theo mẻ; bơm hồi lưu cân bằng, xử lý riêng hoặc anammox dòng nhánh bảo vệ hệ sinh học chính.",
+      "constants": "Reject water is ~1–2% of plant flow but 15–25% (sometimes up to 30%) of nitrogen load and significant P; centrate NH4-N 500–1,500 mg/L; return flow should be equalized over 24 h or at least 8–12 h; options: flow balancing tank, sidestream stripping/anammox, chemical P precipitation on centrate, return during low-load hours; account for return loads when sizing aeration and nutrient removal; monitor flow and NH4-N/TP of each return stream; recycle filtrate from dewatering separately from storm flow",
+      "constants_vi": "Nước loại chiếm ~1–2% lưu lượng trạm nhưng 15–25% (đôi khi tới 30%) tải nitơ và lượng P đáng kể · nước ly tâm NH4-N 500–1.500 mg/L · dòng hồi lưu nên điều hòa qua 24 giờ hoặc ít nhất 8–12 giờ · lựa chọn: bể cân bằng lưu lượng, thổi khí/anammox dòng nhánh, kết tủa P hóa học trên nước ly tâm, hồi lưu giờ tải thấp · tính tải hồi lưu khi chọn sục khí và khử dinh dưỡng · theo dõi lưu lượng và NH4-N/TP từng dòng · tách nước lọc ép khỏi dòng mưa",
+      "tags": [
+        "return flows",
+        "reject water",
+        "centrate",
+        "sidestream",
+        "ammonia load",
+        "dong hoi luu",
+        "nuoc ly tam",
+        "dong nhanh",
+        "tai nitơ"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "US EPA Nutrient Control Design Manual",
+        "WEF MOP 8"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-124",
+      "category": "exam_math",
+      "title": "F/M Ratio, SRT & Sludge Wasting: Two Equations Every Operator Must Nail",
+      "title_vi": "Tỷ số F/M, SRT & xả bùn: Hai công thức vận hành bắt buộc phải nhớ",
+      "summary": "F/M measures food (BOD load) per unit of biomass per day; SRT (sludge age) measures how long solids stay in the system. Operators control both mainly by wasting sludge: wasting more lowers SRT, lowers MLSS and raises F/M. Getting the units right (kg BOD/d, kg MLVSS, days) is the whole game.",
+      "summary_vi": "F/M đo thức ăn (tải BOD) trên mỗi đơn vị sinh khối mỗi ngày; SRT (tuổi bùn) đo thời gian chất rắn lưu trong hệ. Vận hành kiểm soát cả hai chủ yếu bằng xả bùn: xả nhiều giảm SRT, giảm MLSS và tăng F/M. Đúng đơn vị (kg BOD/ngày, kg MLVSS, ngày) là then chốt.",
+      "constants": "F/M = (Q × BOD_in × 8.34) / (V_MG × MLVSS × 8.34) [lb BOD/d per lb MLVSS], metric: kg BOD/d ÷ kg MLVSS; typical F/M: conventional 0.2–0.4, extended aeration 0.05–0.15; SRT = (V_MG × MLSS × 8.34) / (WAS_lb/d + effluent solids lb/d), metric: kg MLSS in aeration ÷ kg solids wasted per day; typical SRT: BOD removal 4–15 d, nitrification 10–20+ d (cold weather longer); wasting (lb/d) = (V_MG × MLSS × 8.34) / SRT; increase wasting to raise F/M and lower SRT",
+      "constants_vi": "F/M = (Q × BOD_in × 8,34) / (V_MG × MLVSS × 8,34) [lb BOD/ngày trên lb MLVSS] · hệ mét: kg BOD/ngày ÷ kg MLVSS · F/M điển hình: thường 0,2–0,4, hiếu khí kéo dài 0,05–0,15 · SRT = (V_MG × MLSS × 8,34) / (lb WAS/ngày + lb chất rắn đầu ra/ngày) · hệ mét: kg MLSS trong bể ÷ kg chất rắn xả mỗi ngày · SRT điển hình: khử BOD 4–15 ngày, nitrat hóa 10–20+ ngày (lạnh lâu hơn) · lượng xả (lb/ngày) = (V_MG × MLSS × 8,34) / SRT · tăng xả để tăng F/M và giảm SRT",
+      "tags": [
+        "f/m ratio",
+        "srt",
+        "sludge age",
+        "wasting",
+        "mlvss",
+        "mlss",
+        "ty so f/m",
+        "tuoi bun",
+        "xa bun",
+        "bai toan van hanh"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "US EPA Operator Math Manual",
+        "WEF MOP 8"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-125",
+      "category": "exam_math",
+      "title": "Surface Overflow Rate & Solids Loading Rate: Sizing and Troubleshooting Clarifiers",
+      "title_vi": "Tải trọng bề mặt & tải trọng chất rắn: Tính toán và xử lý sự cố bể lắng",
+      "summary": "Clarifier performance is checked by two numbers: surface overflow rate (flow ÷ surface area, m³/m²·d) and solids loading rate (solids applied ÷ area, kg/m²·h). SOR governs hydraulic clarification; SLR governs thickening and is often the real limit for activated sludge with high MLSS.",
+      "summary_vi": "Hiệu quả bể lắng được kiểm tra bằng hai con số: tải trọng bề mặt (lưu lượng ÷ diện tích, m³/m²·ngày) và tải trọng chất rắn (chất rắn đưa vào ÷ diện tích, kg/m²·giờ). SOR chi phối lắng thủy lực; SLR chi phối làm đặc và thường là giới hạn thực với bùn hoạt tính MLSS cao.",
+      "constants": "SOR = Q / A (m³/m²·d), circular area A = πD²/4; typical secondary clarifier SOR: average 16–32 m³/m²·d, peak 32–48 m³/m²·d (limits vary, check state standards); SLR = (Q + Q_RAS) × MLSS / A, typical 4–6 kg/m²·h average, ≤6–8 peak; solids flux theory; weir loading 125–250 m³/m·d (secondary); RAS ratio 50–150% of Q; check hydraulic retention 2–4 h; if SLR too high: lower MLSS, increase RAS, reduce peak flow or add area/clarifiers",
+      "constants_vi": "SOR = Q / A (m³/m²·ngày), diện tích tròn A = πD²/4 · SOR bể lắng thứ cấp điển hình: trung bình 16–32 m³/m²·ngày, đỉnh 32–48 m³/m²·ngày (giới hạn thay đổi theo tiêu chuẩn) · SLR = (Q + Q_RAS) × MLSS / A, điển hình 4–6 kg/m²·giờ trung bình, ≤6–8 khi đỉnh · lý thuyết thông lượng chất rắn · tải máng tràn 125–250 m³/m·ngày (thứ cấp) · tỷ lệ tuần hoàn RAS 50–150% Q · kiểm tra thời gian lưu 2–4 giờ · nếu SLR quá cao: giảm MLSS, tăng RAS, giảm đỉnh hoặc thêm diện tích/bể",
+      "tags": [
+        "surface overflow rate",
+        "solids loading rate",
+        "clarifier",
+        "sor",
+        "slr",
+        "weir loading",
+        "ras",
+        "tai trong be mat",
+        "tai trong chat ran",
+        "be lang"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "Ten States Standards (GLUMRB)",
+        "WEF MOP 8"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-126",
+      "category": "exam_math",
+      "title": "CT Disinfection Math: Residual × Contact Time and Why Baffling Raises t10",
+      "title_vi": "Tính toán CT khử khuẩn: Clo dư × thời gian tiếp xúc và vì sao vách ngăn tăng t10",
+      "summary": "Disinfection credit depends on CT = disinfectant residual (mg/L) × contact time (min), but only the time for the slowest 10% of water (t10) counts. Plug-flow baffling raises t10/T toward 1.0, while short-circuiting in an unbaffled tank wastes chlorine and leaves pathogens alive.",
+      "summary_vi": "Tín chỉ khử khuẩn phụ thuộc CT = clo dư (mg/L) × thời gian tiếp xúc (phút), nhưng chỉ tính thời gian của 10% nước chậm nhất (t10). Vách ngăn dòng nút tăng t10/T tiến tới 1,0, còn dòng chảy tắt trong bể không vách phí clo và để mầm bệnh sống sót.",
+      "constants": "CT (mg·min/L) = residual (mg/L) × t10 (min); t10/T: unbaffled ~0.1–0.3, some baffling ~0.5–0.7, well-baffled serpentine ~0.7–0.9; theoretical T = V/Q (min); plug flow + baffles improve t10/T; CT tables vary with disinfectant, organism, pH, temperature and residual (e.g. free chlorine CT for 3-log Giardia at 5 °C, pH 7 is ~100+ mg·min/L — check EPA tables); example: residual 2 mg/L × t10 45 min = CT 90 mg·min/L; monitor residual at end of contact chamber",
+      "constants_vi": "CT (mg·phút/L) = clo dư (mg/L) × t10 (phút) · t10/T: không vách ~0,1–0,3; có vách ~0,5–0,7; vách ngoằn ngoèo tốt ~0,7–0,9 · T lý thuyết = V/Q (phút) · dòng nút + vách cải thiện t10/T · bảng CT thay đổi theo chất khử khuẩn, vi sinh, pH, nhiệt độ và clo dư (ví dụ CT clo tự do 3-log Giardia ở 5°C, pH 7 là ~100+ mg·phút/L — tra bảng EPA) · ví dụ: dư 2 mg/L × t10 45 phút = CT 90 mg·phút/L · đo clo dư ở cuối bể tiếp xúc",
+      "tags": [
+        "ct",
+        "contact time",
+        "t10",
+        "disinfection",
+        "baffling",
+        "chlorine residual",
+        "clo du",
+        "thoi gian tiep xuc",
+        "khử khuan",
+        "bai toan ct"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "US EPA Disinfection Profiling & CT References",
+        "WEF MOP 8"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "lab_url": ""
+    },
+    {
+      "id": "TB-127",
+      "category": "exam_math",
+      "title": "Pump & Blower Power Math: kW, Wire-to-Water Efficiency and Energy Cost per m³",
+      "title_vi": "Tính công suất bơm & blower: kW, hiệu suất điện–nước và chi phí điện mỗi m³",
+      "summary": "Pump power follows P (kW) = ρ·g·Q·H / (1000·η), so flow, head and efficiency set the bill; blowers use gas power proportional to flow and pressure rise. Wire-to-water efficiency combines motor and pump efficiency, and multiplying kW by hours and unit power price gives operating cost — the number that justifies VFDs and diffuser upgrades.",
+      "summary_vi": "Công suất bơm theo P (kW) = ρ·g·Q·H / (1000·η), nên lưu lượng, cột áp và hiệu suất quyết định hóa đơn; blower dùng công suất khí tỷ lệ lưu lượng và độ tăng áp. Hiệu suất điện–nước gộp hiệu suất động cơ và bơm; nhân kW với giờ và giá điện ra chi phí vận hành — con số biện minh cho biến tần và nâng cấp đĩa sục khí.",
+      "constants": "Pump hydraulic power (kW) = ρ (1000 kg/m³) × g (9.81) × Q (m³/s) × H (m) / 1000 = 9.81 × Q × H; shaft power = hydraulic / pump efficiency; motor input = shaft / motor efficiency (wire-to-water η ≈ 0.55–0.80 for pumps); example: Q 0.1 m³/s, H 20 m, η 0.75 → P ≈ 9.81×0.1×20/0.75 ≈ 26.2 kW; energy cost = kW × h × price/kWh; annual kWh = kW × 8,760 × load factor; blower power ≈ (Q_air × ΔP) / (η_blower × η_motor) with unit care; energy per m³ = kWh / volume pumped; VFD savings scale with speed³ for fixed system",
+      "constants_vi": "Công suất thủy lực bơm (kW) = ρ (1000 kg/m³) × g (9,81) × Q (m³/s) × H (m) / 1000 = 9,81 × Q × H · công suất trục = thủy lực / hiệu suất bơm · công suất điện vào = trục / hiệu suất động cơ (hiệu suất điện–nước η ≈ 0,55–0,80 với bơm) · ví dụ: Q 0,1 m³/s, H 20 m, η 0,75 → P ≈ 9,81×0,1×20/0,75 ≈ 26,2 kW · chi phí điện = kW × giờ × giá/kWh · kWh/năm = kW × 8.760 × hệ số tải · công suất blower ≈ (Q_khí × ΔP) / (η_blower × η_động cơ), chú ý đơn vị · điện năng mỗi m³ = kWh / thể tích bơm · tiết kiệm VFD theo lập phương tốc độ với hệ thống cố định",
+      "tags": [
+        "pump power",
+        "blower power",
+        "energy cost",
+        "wire to water",
+        "efficiency",
+        "kwh",
+        "cong suat bom",
+        "chi phi dien",
+        "hieu suat",
+        "bai toan nang luong"
+      ],
+      "intl_refs": [
+        "International Wastewater Engineering Reference Literature",
+        "US EPA Energy Efficiency in Water & Wastewater Facilities",
+        "Hydraulic Institute Pump Standards"
+      ],
+      "vn_refs": [
+        "Một số giáo trình cấp thoát nước & thủy lực Việt Nam"
+      ],
+      "lab_url": ""
     }
   ]
 }
