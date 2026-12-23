@@ -2245,6 +2245,7 @@
         "🖼️ Gallery": "🖼️ المعرض",
         "🤖 AI Vision Diagnose": "🤖 تشخيص الصورة بالـ AI",
         "🤖 Online AI": "🤖 ذكاء اصطناعي أونلاين",
+        "🤖 Analyze Deeply with Online AI (Gemini Vision)": "🤖 تحليل عميق بالذكاء الاصطناعي أونلاين (Gemini)",
         "⚡ Offline AI (0 Net)": "⚡ ذكاء اصطناعي دون نت",
         "⚡ SV30 Caliper Offline": "⚡ مسطرة SV30 دون نت",
         "✅ Diagnose SV30 Offline": "✅ تشخيص SV30 دون نت",
