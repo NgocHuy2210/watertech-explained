@@ -2404,6 +2404,96 @@
     }
   };
 
+  async function tryOfflineProLlm(q, hits, respLang, thinkingEl, scrollContainer) {
+    const api = (window.top && window.top.WaterTechOfflinePro) || window.WaterTechOfflinePro;
+    if (!api || typeof api.generate !== "function" || typeof api.status !== "function") return null;
+    if (localStorage.getItem("wt_offline_pro_enabled_v1") === "0") return null;
+    let isVip = false;
+    try {
+      isVip = Boolean((localStorage.getItem("wt_pro_key") || "").trim()) ||
+        Boolean(window.WaterTechVIP && typeof window.WaterTechVIP.isVerifiedPro === "function" && window.WaterTechVIP.isVerifiedPro());
+    } catch (_) {}
+    if (!isVip) return null;
+
+    let st = null;
+    try { st = await api.status(); } catch (_) { return null; }
+    if (!st || !st.installed) return null;
+
+    const pack = (respLang === "es" || respLang === "ja" || respLang === "zh" || respLang === "ar")
+      ? (kbLangCache[respLang] || null)
+      : null;
+    const isVi = respLang === "vi";
+    const ctxParts = (hits || []).slice(0, 3).map((h, i) => {
+      const tr = (pack && h.id && pack[h.id]) ? pack[h.id] : null;
+      const ttl = tr ? tr.t : ((isVi && h.title_vi) ? h.title_vi : h.title);
+      const sum = tr ? tr.s : (isVi ? (h.summary_vi || h.summary || "") : (h.summary || ""));
+      const cst = tr ? tr.c : (isVi ? (h.constants_vi || h.constants || "") : (h.constants || ""));
+      return `[${i + 1}] ${cleanOfflineTitle(ttl)}\n${sum}${cst ? "\nKey numbers: " + cst : ""}`;
+    });
+    const ctx = ctxParts.join("\n\n");
+    const reqId = `aipro-${Date.now()}`;
+    const stopLbl = isVi ? "⏹ Dừng" : "⏹ Stop";
+    const loadLbl = isVi ? "Đang nạp Qwen3-1.7B vào RAM & suy luận trên máy (lần đầu ~3–8s)…" : "Loading Qwen3-1.7B into RAM & thinking on device (~3–8s first run)…";
+
+    thinkingEl.innerHTML =
+      `<div style="font-size:11px;font-weight:700;opacity:.9;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;gap:8px;">` +
+        `<span>🧠 Qwen3-1.7B Offline Pro + RAG (0 mạng)</span>` +
+        `<button type="button" data-aipro-stop="1" style="border:1px solid #475569;background:transparent;color:inherit;border-radius:999px;padding:2px 8px;font-size:11px;cursor:pointer;">${stopLbl}</button>` +
+      `</div>` +
+      `<div data-aipro-body="1" style="line-height:1.5;">⏳ ${loadLbl}</div>` +
+      `<div data-aipro-meta="1" style="font-size:11px;opacity:.7;margin-top:6px;"></div>`;
+
+    const bodyEl = thinkingEl.querySelector("[data-aipro-body]");
+    const metaEl = thinkingEl.querySelector("[data-aipro-meta]");
+    const stopBtn = thinkingEl.querySelector("[data-aipro-stop]");
+    if (stopBtn) stopBtn.addEventListener("click", () => { try { api.stop(); } catch (_) {} });
+
+    let acc = "";
+    let unlistenTok = null;
+    if (typeof api.onToken === "function") {
+      try {
+        unlistenTok = await api.onToken((ev) => {
+          if (!ev || ev.request_id !== reqId) return;
+          acc += String(ev.delta || "");
+          bodyEl.textContent = acc;
+          if (scrollContainer) scrollContainer.scrollTop = scrollContainer.scrollHeight;
+        });
+      } catch (_) {}
+    }
+
+    try {
+      const done = await api.generate({
+        request_id: reqId,
+        query: q,
+        context: ctx,
+        lang: respLang,
+        max_tokens: 320,
+        temperature: 0.25,
+      });
+      if (stopBtn) stopBtn.style.display = "none";
+      const outText = (done && done.text) ? done.text : acc;
+      if (outText) {
+        bodyEl.innerHTML = renderRichText(outText);
+      } else {
+        throw new Error("Empty model output");
+      }
+      if (metaEl && done) {
+        const secs = (Number(done.elapsed_ms || 0) / 1000).toFixed(1);
+        const tps = Number(done.tok_per_sec || 0).toFixed(1);
+        metaEl.textContent = `⚡ ${secs}s · ${tps} tok/s · ${done.tokens} tok${done.stopped ? " (stopped)" : ""} · ${ctxParts.length} KB cards`;
+      }
+      return outText;
+    } catch (err) {
+      if (stopBtn) stopBtn.style.display = "none";
+      const errMsg = String(err && err.message ? err.message : err);
+      return { error: errMsg };
+    } finally {
+      if (typeof unlistenTok === "function") {
+        try { unlistenTok(); } catch (_) {}
+      }
+    }
+  }
+
   function formatOfflineKbAnswer(hits, uiLang, activePage, maxCards, rawQuery) {
     const respLang = detectQueryLang(rawQuery || "", uiLang);
     const isVi = respLang === "vi";
@@ -4118,17 +4208,27 @@
           syncVipHeader(true);
           const kb = await loadKB();
           await ensureSemanticRouter();
-          await ensureKbLangPack(detectQueryLang(q, uiLang));
+          const respLang = detectQueryLang(q, uiLang);
+          await ensureKbLangPack(respLang);
           const hits = localSearchKB(kb, q, activePage, uiLang);
-          const localAns = formatOfflineKbAnswer(hits, uiLang, activePage, 3, q);
-          thinking.innerHTML = renderRichText(localAns);
-          wireLabLinks(thinking);
-          attachParametricMicroLab(thinking, q, detectQueryLang(q, uiLang));
-          if (hits.length) {
-            attachFollowupChips(thinking, q, localAns, detectQueryLang(q, uiLang), onBuilder);
-            history.push({ role: "user", text: q }, { role: "assistant", text: localAns });
+          const proRes = await tryOfflineProLlm(q, hits, respLang, thinking, msgBox);
+          if (typeof proRes === "string" && proRes.length > 0) {
+            wireLabLinks(thinking);
+            attachParametricMicroLab(thinking, q, respLang);
+            history.push({ role: "user", text: q }, { role: "assistant", text: proRes });
+            resumeBgAudio();
+          } else {
+            const localAns = formatOfflineKbAnswer(hits, uiLang, activePage, 3, q);
+            const warnLine = (proRes && proRes.error) ? `\n\n*(⚠️ Qwen3 Offline fallback: ${proRes.error})*` : "";
+            thinking.innerHTML = renderRichText(localAns + warnLine);
+            wireLabLinks(thinking);
+            attachParametricMicroLab(thinking, q, respLang);
+            if (hits.length) {
+              attachFollowupChips(thinking, q, localAns, respLang, onBuilder);
+              history.push({ role: "user", text: q }, { role: "assistant", text: localAns });
+            }
+            resumeBgAudio();
           }
-          resumeBgAudio();
         }
       } catch (err) {
         const isVi = detectQueryLang(q, uiLang) === "vi";
@@ -4138,12 +4238,22 @@
             syncVipHeader(true);
             const kb = await loadKB();
             await ensureSemanticRouter();
-            await ensureKbLangPack(detectQueryLang(q, uiLang));
+            const respLang = detectQueryLang(q, uiLang);
+            await ensureKbLangPack(respLang);
             const hits = localSearchKB(kb, q, activePage, uiLang);
+            const proRes = await tryOfflineProLlm(q, hits, respLang, thinking, msgBox);
+            if (typeof proRes === "string" && proRes.length > 0) {
+              wireLabLinks(thinking);
+              attachParametricMicroLab(thinking, q, respLang);
+              history.push({ role: "user", text: q }, { role: "assistant", text: proRes });
+              resumeBgAudio();
+              return;
+            }
             const localAns = formatOfflineKbAnswer(hits, uiLang, activePage, 3, q);
-            thinking.innerHTML = renderRichText(localAns);
+            const warnLine = (proRes && proRes.error) ? `\n\n*(⚠️ Qwen3 Offline fallback: ${proRes.error})*` : "";
+            thinking.innerHTML = renderRichText(localAns + warnLine);
             wireLabLinks(thinking);
-            attachParametricMicroLab(thinking, q, detectQueryLang(q, uiLang));
+            attachParametricMicroLab(thinking, q, respLang);
             if (hits.length) {
               history.push({ role: "user", text: q }, { role: "assistant", text: localAns });
             }
