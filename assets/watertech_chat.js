@@ -2497,7 +2497,10 @@
       if (metaEl && done) {
         const secs = (Number(done.elapsed_ms || 0) / 1000).toFixed(1);
         const tps = Number(done.tok_per_sec || 0).toFixed(1);
-        metaEl.textContent = `⚡ ${secs}s · ${tps} tok/s · ${done.tokens} tok${done.stopped ? " (stopped)" : ""} · ${ctxParts.length} KB cards`;
+        const note = isVi
+          ? " · ⚠️ Diễn đạt tham khảo (1.7B) — luôn ưu tiên số liệu thẻ chuẩn phía trên"
+          : " · ⚠️ Local 1.7B draft — always verify exact numbers against the verified card above";
+        metaEl.textContent = `⚡ ${secs}s · ${tps} tok/s · ${done.tokens} tok${done.stopped ? " (stopped)" : ""} · ${ctxParts.length} KB cards${note}`;
       }
       return outText;
     } catch (err) {
@@ -2514,6 +2517,12 @@
     const respLang = detectQueryLang(rawQuery || "", uiLang);
     const isVi = respLang === "vi";
     const ui = OFFLINE_UI_STRINGS[respLang] || OFFLINE_UI_STRINGS.en;
+    const rawTrim = String(rawQuery || "").trim().toLowerCase();
+    if (/^(chao|xin chao|alo|hi|hello|hey|cam on|thank|thanks|ok|okay|hola|gracias|こんにちは|你好|谢谢|مرحبا|شكرا)[!.? ]*$/i.test(foldOfflineText(rawTrim))) {
+      return isVi
+        ? "👋 Chào bạn! Mình đang ở chế độ **Offline** — hãy hỏi ngắn gọn về công nghệ hoặc triệu chứng vận hành (VD: **MLSS**, **SV30 / SVI**, **7.14 độ kiềm**, **8.34 Clorin**, **MBBR vs SBR**, **máy ép bùn**) để nhận thẻ chuẩn tức thì!"
+        : "👋 Hello! You're in **Offline** mode — ask about any process or field symptom (e.g. **MLSS**, **SV30 / SVI**, **7.14 alkalinity**, **8.34 chlorine**, **MBBR vs SBR**) for instant verified handbook cards!";
+    }
     const pack = (respLang === "es" || respLang === "ja" || respLang === "zh" || respLang === "ar")
       ? (kbLangCache[respLang] || null)
       : null;
@@ -4225,11 +4234,12 @@
           const kb = await loadKB();
           await ensureSemanticRouter();
           const respLang = detectQueryLang(q, uiLang);
+          const isGreeting = /^(chao|xin chao|alo|hi|hello|hey|cam on|thank|thanks|ok|okay|hola|gracias|こんにちは|你好|谢谢|مرحبا|شكرا)[!.? ]*$/i.test(foldOfflineText(q.trim()));
           await ensureKbLangPack(respLang);
-          const hits = localSearchKB(kb, q, activePage, uiLang);
+          const hits = isGreeting ? [] : localSearchKB(kb, q, activePage, uiLang);
           const localAns = formatOfflineKbAnswer(hits, uiLang, activePage, 3, q);
           const instantHtml = renderRichText(formatOfflineKbAnswer(hits, uiLang, activePage, 1, q));
-          const proRes = await tryOfflineProLlm(q, hits, respLang, thinking, msgBox, instantHtml);
+          const proRes = isGreeting ? null : await tryOfflineProLlm(q, hits, respLang, thinking, msgBox, instantHtml);
           if (typeof proRes === "string" && proRes.length > 0) {
             wireLabLinks(thinking);
             attachParametricMicroLab(thinking, q, respLang);
