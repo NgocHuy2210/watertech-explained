@@ -1789,6 +1789,11 @@
 
   function detectQueryLang(query, uiLang) {
     const raw = String(query || "");
+    if (/[\u0600-\u06FF]/.test(raw)) return "ar";
+    if (/[\u3040-\u30FF]/.test(raw)) return "ja";
+    if (/[\u4E00-\u9FFF]/.test(raw)) {
+      return String(uiLang || "").toLowerCase().startsWith("ja") ? "ja" : "zh";
+    }
     if (/[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]/i.test(raw)) {
       return "vi";
     }
@@ -1796,7 +1801,11 @@
     if (/\b(la gi|bao nhieu|cach tinh|tai sao|vi sao|nhu the nao|o dau|nuoc thai|be lang|bun noi|do kiem|thoi khi|khu trung|lang cat|day noi|mang loc|tieu chuan|quy chuan)\b/.test(f)) {
       return "vi";
     }
-    return String(uiLang || "en").toLowerCase().slice(0, 2);
+    if (/[ñ¿¡áéíóú]|\b(agua residual|aguas residuales|por que|como|diferencia|lodo|alcalinidad|tanque|aireacion|desarenador|membrana|norma)\b/i.test(raw)) {
+      return "es";
+    }
+    const u = String(uiLang || "en").toLowerCase().slice(0, 2);
+    return ["en", "vi", "es", "ja", "zh", "ar"].includes(u) ? u : "en";
   }
 
   /* ── Built-in Bilingual Engineering Glossary (Instant crisp answers for "X là gì?" / "What is X?" offline) ── */
@@ -2200,7 +2209,7 @@
 
   function localSearchKB(kb, query, activePage, uiLang) {
     const respLang = detectQueryLang(query, uiLang);
-    const glossaryHits = searchOfflineGlossary(query, respLang);
+    const glossaryHits = (respLang === "en" || respLang === "vi") ? searchOfflineGlossary(query, respLang) : [];
     const foldedQ = foldOfflineText(query);
     const rawTokens = (foldedQ.match(/[a-z0-9.:/-]+/g) || []).filter((w) => w.length >= 2);
     if (!rawTokens.length) return glossaryHits;
@@ -2304,49 +2313,135 @@
     return String(t || "").replace(/^\s*\d+[.)]\s+/, "").trim();
   }
 
+  /* ── Lazy-loaded 4-Language Offline KB Packs (ES / JA / ZH / AR — keeps public_kb.json light!) ── */
+  const kbLangCache = {};
+  const kbLangPromises = {};
+  function ensureKbLangPack(lang) {
+    const l = String(lang || "en").toLowerCase().slice(0, 2);
+    if (l !== "es" && l !== "ja" && l !== "zh" && l !== "ar") return Promise.resolve(null);
+    if (kbLangCache[l]) return Promise.resolve(kbLangCache[l]);
+    if (kbLangPromises[l]) return kbLangPromises[l];
+    const url = isInSimDir ? `../assets/i18n/kb_${l}.json?v=1` : `assets/i18n/kb_${l}.json?v=1`;
+    kbLangPromises[l] = fetch(url)
+      .then((res) => (res && res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && data.cards) {
+          kbLangCache[l] = data.cards;
+          return data.cards;
+        }
+        return null;
+      })
+      .catch(() => null);
+    return kbLangPromises[l];
+  }
+
+  const OFFLINE_UI_STRINGS = {
+    en: {
+      hdrNeural: "📡 **Offline Quick-Lookup · ⚡ Neural Semantic Router (6-Lang)** *(Verified handbook — `<1 ms`, 0% hallucination)*",
+      hdrBasic: "📡 **Offline Quick-Lookup** *(Verified local engineering handbook — reconnect for full Gemini Deep RAG)*",
+      best: "💡 **Best Match: ",
+      more: "📚 **Related Handbook Cards**",
+      consts: "Key numbers",
+      tip: "Field tip",
+      ref: "Ref",
+      lab: "Open Offline Interactive Lab",
+      empty: "📡 **Offline Quick-Lookup** — No exact card matched yet. Try concise engineering terms like **MLSS**, **SVI / SV30**, **8.34**, **7.14 alkalinity**, **HRT / SRT**, **F/M**, **0.3 grit**, **MBR**, **UASB**, **DAF**, or **buoyancy**."
+    },
+    vi: {
+      hdrNeural: "📡 **Tra nhanh Offline · ⚡ AI Ngữ nghĩa (6 ngôn ngữ)** *(Sổ tay chuẩn — `<1 ms`, 0% bịa số)*",
+      hdrBasic: "📡 **Chế độ Tra nhanh Offline** *(Sổ tay kỹ thuật chuẩn — phản hồi tức thì, 0% bịa số liệu)*",
+      best: "💡 **Trả lời sát nhất: ",
+      more: "📚 **Tài liệu liên quan thêm**",
+      consts: "Thông số / Công thức",
+      tip: "Mẹo hiện trường",
+      ref: "Nguồn",
+      lab: "Mở bài Lab mô phỏng Offline",
+      empty: "📡 **Tra nhanh Offline** — Chưa tìm thấy thẻ khớp chính xác trong Sổ tay Offline. Hãy thử gõ ngắn gọn: **MLSS**, **SV30 / SVI**, **BOD / COD**, **HRT / SRT**, **F/M**, **7.14 độ kiềm**, **8.34 Clorin**, **bùn nổi**, **MBBR**, **MBR**, **UASB**, **DAF**, **QCVN 14:2025**, hoặc **chống đẩy nổi**."
+    },
+    es: {
+      hdrNeural: "📡 **Consulta Offline · ⚡ Enrutador Semántico Neuronal (6 idiomas)** *(Manual verificado — `<1 ms`, 0% alucinaciones)*",
+      hdrBasic: "📡 **Consulta Rápida Offline** *(Manual técnico verificado — reconéctate para Gemini Deep RAG completo)*",
+      best: "💡 **Mejor coincidencia: ",
+      more: "📚 **Tarjetas técnicas relacionadas**",
+      consts: "Parámetros clave",
+      tip: "Consejo de campo",
+      ref: "Fuente",
+      lab: "Abrir laboratorio interactivo Offline",
+      empty: "📡 **Consulta Offline** — Aún no hay coincidencia exacta. Prueba términos concisos como **MLSS**, **SVI / SV30**, **8.34**, **7.14 alcalinidad**, **HRT / SRT**, **F/M**, **MBR**, **UASB**, **DAF** o **flotación**."
+    },
+    ja: {
+      hdrNeural: "📡 **オフライン検索 · ⚡ 多言語ニューラル検索 (6言語)** *(検証済ハンドブック — `<1 ms`・ハルシネーション0%)*",
+      hdrBasic: "📡 **オフライン高速検索** *(検証済エンジニアリング基準 — 詳細なAI解析は再接続時)*",
+      best: "💡 **最も関連性の高い回答: ",
+      more: "📚 **関連ハンドブック**",
+      consts: "主要数値・公式",
+      tip: "現場のヒント",
+      ref: "出典",
+      lab: "オフライン対話型ラボを開く",
+      empty: "📡 **オフライン検索** — 完全一致が見つかりませんでした。**MLSS**、**SVI / SV30**、**8.34**、**7.14 アルカリ度**、**HRT / SRT**、**F/M**、**MBR**、**UASB**、**DAF** などで試してください。"
+    },
+    zh: {
+      hdrNeural: "📡 **离线速查 · ⚡ 神经语义路由 (6语言)** *(经核验手册 — `<1 ms`，零幻觉)*",
+      hdrBasic: "📡 **离线快速查询** *(经核验工程手册 — 联网后启用 Gemini 深度 RAG)*",
+      best: "💡 **最相关解答: ",
+      more: "📚 **相关工程卡片**",
+      consts: "核心参数 / 公式",
+      tip: "现场提示",
+      ref: "参考依据",
+      lab: "打开离线互动仿真实验",
+      empty: "📡 **离线速查** — 暂未匹配到精确卡片。请尝试输入 **MLSS**、**SVI / SV30**、**8.34**、**7.14 碱度**、**HRT / SRT**、**F/M**、**MBR**、**UASB**、**DAF** 等关键词。"
+    },
+    ar: {
+      hdrNeural: "📡 **بحث سريع بدون إنترنت · ⚡ موجّه دلالي عصبي (6 لغات)** *(دليل موثّق — `<1 ms`، بدون هلوسة)*",
+      hdrBasic: "📡 **بحث سريع بدون إنترنت** *(دليل هندسي موثّق — اتصل بالإنترنت لتفعيل Gemini RAG الكامل)*",
+      best: "💡 **أفضل مطابقة: ",
+      more: "📚 **بطاقات هندسية ذات صلة**",
+      consts: "القيم / المعادلات الأساسية",
+      tip: "نصيحة ميدانية",
+      ref: "المرجع",
+      lab: "فتح المختبر التفاعلي بدون إنترنت",
+      empty: "📡 **بحث بدون إنترنت** — لم يُعثر على مطابقة دقيقة بعد. جرّب مصطلحات مختصرة مثل **MLSS** أو **SVI / SV30** أو **8.34** أو **7.14** أو **HRT / SRT** أو **MBR** أو **UASB** أو **DAF**."
+    }
+  };
+
   function formatOfflineKbAnswer(hits, uiLang, activePage, maxCards, rawQuery) {
     const respLang = detectQueryLang(rawQuery || "", uiLang);
     const isVi = respLang === "vi";
+    const ui = OFFLINE_UI_STRINGS[respLang] || OFFLINE_UI_STRINGS.en;
+    const pack = (respLang === "es" || respLang === "ja" || respLang === "zh" || respLang === "ar")
+      ? (kbLangCache[respLang] || null)
+      : null;
     const list = (hits || []).slice(0, maxCards || 3);
-    if (!list.length) {
-      return isVi
-        ? "📡 **Tra nhanh Offline** — Chưa tìm thấy thẻ khớp chính xác trong Sổ tay Offline. Hãy thử gõ ngắn gọn: **MLSS**, **SV30 / SVI**, **BOD / COD**, **HRT / SRT**, **F/M**, **7.14 độ kiềm**, **8.34 Clorin**, **bùn nổi**, **MBBR**, **MBR**, **UASB**, **DAF**, **QCVN 14:2025**, hoặc **chống đẩy nổi**."
-        : "📡 **Offline Quick-Lookup** — No exact card matched yet. Try concise engineering terms like **MLSS**, **SVI / SV30**, **8.34**, **7.14 alkalinity**, **HRT / SRT**, **F/M**, **0.3 grit**, **MBR**, **UASB**, **DAF**, or **buoyancy**.";
-    }
+    if (!list.length) return ui.empty;
     const usedNeural = list.some((h) => h && h._semUsed);
-    const hdr = isVi
-      ? (usedNeural
-          ? "📡 **Tra nhanh Offline · ⚡ AI Ngữ nghĩa (6 ngôn ngữ)** *(Sổ tay chuẩn — `<1 ms`, 0% bịa số)*"
-          : "📡 **Chế độ Tra nhanh Offline** *(Sổ tay kỹ thuật chuẩn — phản hồi tức thì, 0% bịa số liệu)*")
-      : (usedNeural
-          ? "📡 **Offline Quick-Lookup · ⚡ Neural Semantic Router (6-Lang)** *(Verified handbook — `<1 ms`, 0% hallucination)*"
-          : "📡 **Offline Quick-Lookup** *(Verified local engineering handbook — reconnect for full Gemini Deep RAG)*");
+    const hdr = usedNeural ? ui.hdrNeural : ui.hdrBasic;
 
     function renderCard(h, heading) {
-      const title = cleanOfflineTitle((isVi && h.title_vi) ? h.title_vi : h.title);
-      const sum = isVi ? (h.summary_vi || (h.isGlossary ? h.summary : "")) : (h.summary || "");
-      const consts = isVi ? (h.constants_vi || (h.isGlossary ? h.constants : "")) : (h.constants || "");
-      const tip = isVi ? (h.tip_vi || h.tip) : h.tip;
+      const tr = (pack && h.id && pack[h.id]) ? pack[h.id] : null;
+      const rawTitle = tr ? tr.t : ((isVi && h.title_vi) ? h.title_vi : h.title);
+      const title = cleanOfflineTitle(rawTitle);
+      const sum = tr ? tr.s : (isVi ? (h.summary_vi || (h.isGlossary ? h.summary : "")) : (h.summary || ""));
+      const consts = tr ? tr.c : (isVi ? (h.constants_vi || (h.isGlossary ? h.constants : "")) : (h.constants || ""));
+      const tip = tr ? "" : (isVi ? (h.tip_vi || h.tip) : h.tip);
       const refs = (isVi && h.vn_refs && h.vn_refs.length) ? h.vn_refs : (h.intl_refs || []);
       let b = `${heading}${title}**`;
       if (sum) b += `\n${sum}`;
-      if (consts) b += `\n• **${isVi ? "Thông số / Công thức" : "Key numbers"}:** ${consts}`;
-      if (tip) b += `\n• **${isVi ? "Mẹo hiện trường" : "Field tip"}:** ${tip}`;
-      if (refs.length) b += `\n• *${isVi ? "Nguồn" : "Ref"}: ${refs.slice(0, 2).join(" · ")}*`;
+      if (consts) b += `\n• **${ui.consts}:** ${consts}`;
+      if (tip) b += `\n• **${ui.tip}:** ${tip}`;
+      if (refs.length) b += `\n• *${ui.ref}: ${refs.slice(0, 2).join(" · ")}*`;
       if (h.lab_url && (!activePage || activePage === "index.html" || !h.lab_url.endsWith(activePage))) {
-        b += `\n• 🧪 [${isVi ? "Mở bài Lab mô phỏng Offline" : "Open Offline Interactive Lab"}](${h.lab_url})`;
+        b += `\n• 🧪 [${ui.lab}](${h.lab_url})`;
       }
       return b;
     }
 
-    const topBlock = renderCard(list[0], isVi ? "💡 **Trả lời sát nhất: " : "💡 **Best Match: ");
+    const topBlock = renderCard(list[0], ui.best);
     const rest = list.slice(1);
     if (!rest.length) {
       return `${hdr}\n\n${topBlock}`;
     }
-    const moreHdr = isVi ? "📚 **Tài liệu liên quan thêm**" : "📚 **Related Handbook Cards**";
     const moreBlocks = rest.map((h, i) => renderCard(h, `**${i + 2}. `));
-    return `${hdr}\n\n${topBlock}\n\n---\n\n${moreHdr}\n\n${moreBlocks.join("\n\n")}`;
+    return `${hdr}\n\n${topBlock}\n\n---\n\n${ui.more}\n\n${moreBlocks.join("\n\n")}`;
   }
 
   function getStarterQuestions(kb, targetFile) {
@@ -4023,6 +4118,7 @@
           syncVipHeader(true);
           const kb = await loadKB();
           await ensureSemanticRouter();
+          await ensureKbLangPack(detectQueryLang(q, uiLang));
           const hits = localSearchKB(kb, q, activePage, uiLang);
           const localAns = formatOfflineKbAnswer(hits, uiLang, activePage, 3, q);
           thinking.innerHTML = renderRichText(localAns);
@@ -4042,6 +4138,7 @@
             syncVipHeader(true);
             const kb = await loadKB();
             await ensureSemanticRouter();
+            await ensureKbLangPack(detectQueryLang(q, uiLang));
             const hits = localSearchKB(kb, q, activePage, uiLang);
             const localAns = formatOfflineKbAnswer(hits, uiLang, activePage, 3, q);
             thinking.innerHTML = renderRichText(localAns);
@@ -4808,6 +4905,7 @@
           const kb = await loadKB();
           await ensureSemanticRouter();
           const queryText = opts.elementName ? `${opts.elementName} ${q}` : q;
+          await ensureKbLangPack(detectQueryLang(queryText, uiLang));
           const hits = localSearchKB(kb, queryText, activePage, uiLang);
           const ans = formatOfflineKbAnswer(hits, uiLang, activePage, 2, queryText);
           return { ok: true, answer: ans, html: renderRichText(ans), fromLocalKB: true };
@@ -4819,6 +4917,7 @@
         const kb = await loadKB();
         await ensureSemanticRouter();
         const queryText = opts.elementName ? `${opts.elementName} ${q}` : q;
+        await ensureKbLangPack(detectQueryLang(queryText, uiLang));
         const hits = localSearchKB(kb, queryText, activePage, uiLang);
         const ans = formatOfflineKbAnswer(hits, uiLang, activePage, 2, queryText);
         return { ok: true, answer: ans, html: renderRichText(ans), fromLocalKB: true };
