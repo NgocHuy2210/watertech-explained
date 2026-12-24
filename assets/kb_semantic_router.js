@@ -1,5 +1,5 @@
 /**
- * WaterTech Explained — Pure-JS Distilled 6-Language Semantic KB Router (v1.0)
+ * WaterTech Explained — Pure-JS Distilled 6-Language Semantic KB Router (v1.1)
  * Architecture:
  *   Deterministic FNV-1a 32-bit UTF-8 Subword Hashing (words + bigrams + char 3/4-grams + CJK bigrams)
  *   -> B=8192 signed L2 bag -> Linear(8192 -> 96, INT8) -> GELU -> Linear(96 -> 96) -> L2 norm
@@ -13,7 +13,7 @@
   if (window.WaterTechKbRouter) return;
 
   var isInSimDir = /\/simulations\//.test(window.location.pathname || "");
-  var MODEL_URL = isInSimDir ? "../assets/models/wt_kb_router.json?v=3" : "assets/models/wt_kb_router.json?v=3";
+  var MODEL_URL = isInSimDir ? "../assets/models/wt_kb_router.json?v=4" : "assets/models/wt_kb_router.json?v=4";
 
   var state = {
     loading: null,
@@ -54,6 +54,7 @@
     if (str.normalize) {
       str = str.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     }
+    str = str.replace(/[\u0623\u0625\u0622\u0671]/g, "\u0627").replace(/\u0640/g, "");
     var out = "";
     for (var i = 0; i < str.length; i++) {
       var cp = str.charCodeAt(i);

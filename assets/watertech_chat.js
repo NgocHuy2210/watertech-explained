@@ -2176,7 +2176,7 @@
   }
 
   /* ── Distilled 6-Language Neural Semantic Router Loader (1.06 MB INT8, < 1 ms, Zero Hallucination) ── */
-  const ROUTER_JS_URL = isInSimDir ? "../assets/kb_semantic_router.js?v=3" : "assets/kb_semantic_router.js?v=3";
+  const ROUTER_JS_URL = isInSimDir ? "../assets/kb_semantic_router.js?v=4" : "assets/kb_semantic_router.js?v=4";
   let routerScriptPromise = null;
   function ensureSemanticRouter() {
     if (window.WaterTechKbRouter && window.WaterTechKbRouter.isReady()) {

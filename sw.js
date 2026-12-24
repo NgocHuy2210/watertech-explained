@@ -4,7 +4,7 @@
  * - Caches visited same-origin static assets as offline fallback so installed Android/iOS
  *   PWAs launch fast and reliably in field/plant environments.
  */
-const CACHE_NAME = "watertech-pwa-v18";
+const CACHE_NAME = "watertech-pwa-v19";
 const PRECACHE = [
   "/",
   "/manifest.webmanifest",
@@ -12,8 +12,8 @@ const PRECACHE = [
   "/assets/icon-192.png",
   "/assets/icon-512.png",
   "/assets/public_kb.json",
-  "/assets/kb_semantic_router.js?v=3",
-  "/assets/models/wt_kb_router.json?v=3"
+  "/assets/kb_semantic_router.js?v=4",
+  "/assets/models/wt_kb_router.json?v=4"
 ];
 
 self.addEventListener("install", (event) => {
