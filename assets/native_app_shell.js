@@ -1,0 +1,2174 @@
+/**
+ * WaterTech Explained — Native Mobile App Shell Controller (Android & iOS Tauri v2)
+ * Adds:
+ *   - 5-tab Material 3 / iOS Bottom Navigation Bar (Labs, Study Pack, Builder, AI Tutor, Settings)
+ *   - Unified Settings & Utilities Sheet (Theme, 5 Languages, Focus Radio, VIP Key, Offline OTA Sync)
+ *   - Recently Opened Labs horizontal strip
+ *   - Automatic cleanup of web-only strings & duplicate iframe Back buttons
+ *   - Google Play Store Safe Mode (hides external checkout while keeping Enter VIP Key)
+ */
+(function () {
+  if (window.__WT_NATIVE_SHELL_INIT__) return;
+  window.__WT_NATIVE_SHELL_INIT__ = true;
+
+  var isIframe = false;
+  try {
+    isIframe = window.self !== window.top;
+  } catch (_) {
+    isIframe = true;
+  }
+
+  var isPlaySafe = Boolean(window.__WT_PLAY_SAFE__);
+  var RECENT_KEY = "wt_mobile_recent_labs_v1";
+  var ROLE_KEY = "wt_user_role_v1";
+  var roleShowAll = false;
+
+  var ROLE_DEFS = {
+    all: {
+      vi: { pill: "🌐 Tất cả", title: "", sub: "" },
+      en: { pill: "🌐 All", title: "", sub: "" },
+      labs: [],
+      actions: []
+    },
+    student: {
+      vi: {
+        pill: "🎓 Sinh viên",
+        title: "Không gian Sinh viên & Ôn thi Chứng chỉ",
+        sub: "Tập trung bản chất quá trình, toán 8.34 / 7.14 / SVI và thẻ nhớ SRS."
+      },
+      en: {
+        pill: "🎓 Student",
+        title: "Student & Exam Prep Workspace",
+        sub: "Focused on process intuition, 8.34 / 7.14 / SVI formulas, and SRS flashcards."
+      },
+      labs: [
+        "simulations/exam_math_intuition_lab.html",
+        "simulations/aerotank_ecosystem.html",
+        "simulations/alkalinity_nitrification_lab.html",
+        "simulations/oxygen_zones_triad.html",
+        "simulations/grit_chamber_vortex.html",
+        "simulations/chlorine_ct_dosing_lab.html",
+        "simulations/egg_sewer_hydraulics.html"
+      ],
+      actions: [
+        { vi: "📘 Mở Study Pack & Flashcards", en: "📘 Open Study Pack & Flashcards", kind: "primary", target: "tab:study" },
+        { vi: "🧮 Bẫy công thức 8.34", en: "🧮 8.34 Exam Math", kind: "secondary", target: "lab:simulations/exam_math_intuition_lab.html" },
+        { vi: "🤖 Hỏi Gia sư AI", en: "🤖 Ask AI Tutor", kind: "secondary", target: "tab:ai" }
+      ]
+    },
+    design: {
+      vi: {
+        pill: "📐 Kỹ sư Thiết kế",
+        title: "Không gian Kỹ sư Thiết kế & Thẩm tra",
+        sub: "Ưu tiên tính BOD, trắc dọc HGL, dựng 3D 5-Layer, xuất .DXF 7 layer & dự toán BOQ."
+      },
+      en: {
+        pill: "📐 Design Eng",
+        title: "Process & Civil Design Workspace",
+        sub: "Focused on BOD sizing, HGL hydraulics, 3D 5-Layer CAD, 7-layer .DXF & BOQ."
+      },
+      labs: [
+        "simulations/custom_process_builder.html",
+        "simulations/industrial_upgrade_5000_lab.html",
+        "simulations/tank_tetris_retrofit_lab.html",
+        "simulations/hydraulic_profile_lab.html",
+        "simulations/tank_buoyancy_lab.html",
+        "simulations/monolithic_plant_3d.html",
+        "simulations/cooling_tower_reuse_lab.html",
+        "simulations/uasb_biogas_lab.html"
+      ],
+      actions: [
+        { vi: "🏗️ Dựng 3D CAD & Xuất .DXF", en: "🏗️ Launch 3D CAD & .DXF", kind: "primary", target: "tab:builder" },
+        { vi: "📐 Trắc dọc thủy lực HGL", en: "📐 HGL Hydraulic Profile", kind: "secondary", target: "lab:simulations/hydraulic_profile_lab.html" },
+        { vi: "🤖 Đồng thiết kế AI", en: "🤖 AI Design Copilot", kind: "secondary", target: "tab:ai" }
+      ]
+    },
+    field: {
+      vi: {
+        pill: "👷 Thi công & Vận hành",
+        title: "Không gian Hiện trường & Vận hành Trạm",
+        sub: "Mở nhanh Camera GPS + AI Vision, Đồng hồ SV30, Đo ồn phòng máy & Thủy bình độ dốc."
+      },
+      en: {
+        pill: "👷 Field & Ops",
+        title: "Field Commissioning & Operations",
+        sub: "1-tap GPS Camera AI Vision, SV30 Timer, Blower Noise dB Meter & Slope Level."
+      },
+      labs: [
+        "simulations/aerotank_ecosystem.html",
+        "simulations/aeration_vfd_lab.html",
+        "simulations/mbr_fouling_lab.html",
+        "simulations/sludge_dewatering_lab.html",
+        "simulations/daf_flotation_lab.html",
+        "simulations/tank_buoyancy_lab.html",
+        "simulations/h2s_sewer_corrosion_lab.html",
+        "simulations/septic_slots_cutaway.html"
+      ],
+      actions: [
+        { vi: "📸 Chụp SV30 + AI Vision", en: "📸 SV30 Photo AI", kind: "gold", target: "field:camera" },
+        { vi: "🧪 Đồng hồ SV30", en: "🧪 SV30 Timer", kind: "primary", target: "field:logs" },
+        { vi: "🔊 Đo ồn dB", en: "🔊 Noise dB", kind: "secondary", target: "field:noise" },
+        { vi: "📐 Độ dốc / Máng", en: "📐 Slope Level", kind: "secondary", target: "field:slope" }
+      ]
+    },
+    research: {
+      vi: {
+        pill: "🔬 Thạc sĩ / NCS",
+        title: "Không gian Nghiên cứu & Công nghệ Nâng cao",
+        sub: "Đào sâu động học phản ứng, màng MBR, tái sử dụng UF-RO-AOP, kỵ khí UASB & Deep RAG."
+      },
+      en: {
+        pill: "🔬 MSc / PhD",
+        title: "Advanced Kinetics & Research Workspace",
+        sub: "Deep focus on membrane fouling, UF-RO-AOP reuse, UASB methanogenesis & Deep RAG."
+      },
+      labs: [
+        "simulations/cooling_tower_reuse_lab.html",
+        "simulations/newater_multibarrier_lab.html",
+        "simulations/industrial_upgrade_5000_lab.html",
+        "simulations/mbr_fouling_lab.html",
+        "simulations/uasb_biogas_lab.html",
+        "simulations/alkalinity_nitrification_lab.html",
+        "simulations/oxygen_zones_triad.html"
+      ],
+      actions: [
+        { vi: "🤖 Tra cứu Deep RAG", en: "🤖 Query Deep RAG", kind: "primary", target: "tab:ai" },
+        { vi: "💧 Đa rào cản UF-RO-AOP", en: "💧 UF-RO-AOP Multi-Barrier", kind: "secondary", target: "lab:simulations/newater_multibarrier_lab.html" },
+        { vi: "🏗️ Mô phỏng 3D Đa thông số", en: "🏗️ 3D Parametric Model", kind: "secondary", target: "tab:builder" }
+      ]
+    }
+  };
+
+  function getActiveRole() {
+    try {
+      var r = String(localStorage.getItem(ROLE_KEY) || "all").toLowerCase();
+      return ROLE_DEFS[r] ? r : "all";
+    } catch (_) {
+      return "all";
+    }
+  }
+
+  function setActiveRole(roleId) {
+    var clean = ROLE_DEFS[roleId] ? roleId : "all";
+    roleShowAll = false;
+    window.__WT_USER_ROLE__ = clean;
+    try { localStorage.setItem(ROLE_KEY, clean); } catch (_) {}
+    renderRoleWorkspace();
+    applyRoleLabFilter();
+  }
+
+  function applyBodyClasses() {
+    if (!document.body) return;
+    document.body.classList.add("wt-native-app");
+    if (isIframe) document.body.classList.add("wt-in-iframe");
+    if (isPlaySafe) document.body.classList.add("wt-play-safe");
+    var path = (location.pathname || "").toLowerCase();
+    if (path.indexOf("study_pack") !== -1) {
+      document.body.classList.add("wt-page-studypack");
+    }
+    if (path.indexOf("custom_process_builder") !== -1) {
+      document.body.classList.add("wt-page-builder");
+    }
+  }
+
+  function getLang() {
+    try {
+      if (window.WaterTechI18n && typeof window.WaterTechI18n.getLang === "function") {
+        return window.WaterTechI18n.getLang();
+      }
+      return (localStorage.getItem("wt_lang") || document.documentElement.lang || "vi").toLowerCase();
+    } catch (_) {
+      return "vi";
+    }
+  }
+
+  function uiText() {
+    var l = getLang();
+    if (l.startsWith("vi")) {
+      return {
+        labs: "Mô phỏng",
+        study: "Ôn thi",
+        builder: "3D CAD",
+        field: "Hiện trường",
+        ai: "Trợ lý AI",
+        settings: "Cài đặt",
+        settingsTitle: "Cài đặt Hệ thống",
+        tabDisplay: "🎨 Giao diện",
+        tabUtils: "🎧 Tiện ích",
+        tabAccount: "🛡️ Tài khoản",
+        tabPacks: "📦 Gói",
+        packsLbl: "📦 Kiểm tra cấu hình máy & Gói Offline",
+        packsDeviceLbl: "⚙️ Cấu hình thiết bị",
+        packsChecking: "⏳ Đang kiểm tra RAM / CPU / bộ nhớ / Android…",
+        packsNoCaps: "ℹ️ Chưa đọc được cấu hình máy (cần app Android bản mới).",
+        packsRefresh: "🔄 Kiểm tra lại",
+        packsEligible: "✅ Phù hợp",
+        packsNotEligible: "⚠️ Chưa đủ điều kiện",
+        packsPlanned: "🔜 Sắp phát hành",
+        packsBundled: "📦 Đã có sẵn",
+        packsInstalled: "✅ Đã cài",
+        packsAvailable: "⬇️ Có sẵn",
+        packsAiHint: "Tải / xóa model AI Pro ở mục Tài khoản → AI Pro Offline.",
+        packsSuggestion: "✨ Gói gợi ý cho máy này",
+        packsNote: "Gói Voice Offline sẽ phát hành sau khi pilot đạt ngưỡng WER/độ trễ. Danh sách gói cập nhật qua OTA, không cần cài lại APK.",
+        roleLbl: "Chế độ theo vai trò sử dụng",
+        themeLbl: "Giao diện",
+        dark: "🌙 Tối",
+        light: "☀️ Sáng",
+        langLbl: "Ngôn ngữ (5 thứ tiếng)",
+        audioLbl: "Nhạc tập trung & Tin môi trường (88.5 · Chạy nền)",
+        audioOpen: "🎧 Bật / Mở Focus Radio",
+        fieldLbl: "🧰 Công cụ Hiện trường (Camera AI · dB · Độ dốc · SV30)",
+        fieldOpenToolkit: "🧰 Mở Bộ Công cụ Hiện trường",
+        fieldToolkitBtnTip: "Bộ Công cụ Hiện trường",
+        sv30Start: "🧪 Bắt đầu SV30 (30p + 120p)",
+        sv30Demo: "⚡ Thử 1p",
+        sv30Stop: "⏹ Dừng SV30",
+        sv30Idle: "Chạy nền kể cả khi khóa máy: báo đọc SV30 lúc 30p & kiểm tra bùn nổi N₂ lúc 120p.",
+        wakeOn: "☀️ Giữ sáng màn hình: BẬT",
+        wakeOff: "🌙 Giữ sáng màn hình: TẮT",
+        widgetLbl: "📲 Widget Màn hình chính (Home Screen)",
+        widgetDesc: "Ghim thẻ ôn công thức + chuỗi Streak hoặc bộ đếm SV30 & mở nhanh 3D/AI ngay ngoài màn hình chính:",
+        widgetPinStudy: "📌 Ghim Widget Ôn thi (4×2)",
+        widgetPinField: "📌 Ghim Widget SV30 (4×1)",
+        widgetPinned: "✅ Đã mở hộp thoại ghim Widget ra Màn hình chính!",
+        widgetManual: "ℹ️ Nhấn giữ khoảng trống Màn hình chính → Tiện ích (Widgets) → chọn WaterTech Explained.",
+        vipLbl: "Tài khoản thành viên VIP",
+        vipActive: "★ VIP đã kích hoạt trên thiết bị này",
+        vipFree: isPlaySafe ? "Chế độ miễn phí · Nhập mã VIP của bạn để mở khóa" : "Chế độ miễn phí · Mở khóa 305+ thẻ RAG, Study Pack & 200 câu AI/ngày",
+        vipManage: "🔑 Nhập / Quản lý mã VIP",
+        vipUnlock: "⚡ Mở khóa VIP",
+        secLbl: "🛡️ Bảo mật Phần cứng & Quyền riêng tư",
+        secSyncBtn: "🔐 Đồng bộ Keystore",
+        secPrivacyBtn: "📜 Chính sách Bảo mật",
+        secWipeBtn: "🗑️ Xóa dữ liệu máy",
+        secWipeConfirm: "Xóa toàn bộ mã VIP, phiên đăng nhập, nhật ký hiện trường và tiến độ cục bộ trên thiết bị này?",
+        secSyncedMsg: "✅ Đã mã hóa & đồng bộ thông tin đăng nhập vào Android Keystore AES-256-GCM!",
+        aiProLbl: "🧠 AI Pro Offline (Qwen3-1.7B v2 · Tùy chọn VIP)",
+        aiProDownload: "⬇️ Tải AI Pro v2 (~1.06 GB)",
+        aiProCancel: "⏹ Hủy tải",
+        aiProDelete: "🗑️ Xóa model",
+        aiProDeleteConfirm: "Xóa gói model Qwen3-1.7B v2 Offline (~1.06 GB) để giải phóng bộ nhớ máy?",
+        aiProToggleOn: "🧠 Offline Pro: BẬT",
+        aiProToggleOff: "🧠 Offline Pro: TẮT",
+        aiProNotInstalled: "Tùy chọn chạy thẳng trên máy (0 mạng, tự gắn 2 thẻ KB đã kiểm chứng chống bịa số). Chỉ tải khi có Wi-Fi.",
+        aiProReady: "✅ Đã cài & xác thực SHA-256 · Sẵn sàng hỏi đáp khi mất mạng!",
+        aiProLowRam: "⚠️ Máy dưới 6 GB RAM — khuyến nghị dùng Tra nhanh Offline (1 MB) cho mượt.",
+        aiProNeedVip: "Cần kích hoạt VIP để bật hội thoại Qwen3 Offline.",
+        otaLbl: "Cập nhật Lab Offline (Hybrid OTA)",
+        otaCheck: "🔄 Kiểm tra Lab mới",
+        otaChecking: "⏳ Đang kiểm tra...",
+        otaReset: "↺ Bản gốc",
+        otaUpToDate: "Đã ở bản mới nhất",
+        otaReload: "✨ Có bản mới — bấm để tải lại",
+        recentTitle: "⏱️ Vừa mở gần đây",
+        recentClear: "Xóa",
+        searchPlaceholder: "Tìm mô phỏng, công thức..."
+      };
+    }
+    return {
+      labs: "Labs",
+      study: "Study",
+      builder: "3D CAD",
+      field: "Field",
+      ai: "AI Tutor",
+      settings: "Settings",
+      settingsTitle: "App Settings",
+      tabDisplay: "🎨 Display",
+      tabUtils: "🎧 Utilities",
+      tabAccount: "🛡️ Account",
+      tabPacks: "📦 Packs",
+      packsLbl: "📦 Device Check & Offline Packs",
+      packsDeviceLbl: "⚙️ Device capabilities",
+      packsChecking: "⏳ Checking RAM / CPU / storage / Android…",
+      packsNoCaps: "ℹ️ Device capabilities unavailable (requires newer Android app).",
+      packsRefresh: "🔄 Re-check device",
+      packsEligible: "✅ Compatible",
+      packsNotEligible: "⚠️ Not enough resources",
+      packsPlanned: "🔜 Coming soon",
+      packsBundled: "📦 Bundled",
+      packsInstalled: "✅ Installed",
+      packsAvailable: "⬇️ Available",
+      packsAiHint: "Download / delete AI Pro model under Account → Offline AI Pro.",
+      packsSuggestion: "✨ Suggested packs for this device",
+      packsNote: "Offline Voice packs will release after the WER/latency pilot passes. The pack list updates via OTA without reinstalling the APK.",
+      roleLbl: "Workspace Mode (By Role)",
+      themeLbl: "Appearance",
+      dark: "🌙 Dark",
+      light: "☀️ Light",
+      langLbl: "Language (5 Editions)",
+      audioLbl: "Focus Radio & Env News (88.5 · Background)",
+      audioOpen: "🎧 Toggle Focus Radio",
+      fieldLbl: "🧰 Field Engineer Toolkit (Camera AI · dB · Slope · SV30)",
+      fieldOpenToolkit: "🧰 Open Field Engineer Toolkit",
+      fieldToolkitBtnTip: "Field Engineer Toolkit",
+      sv30Start: "🧪 Start SV30 (30m + 120m)",
+      sv30Demo: "⚡ 1m Test",
+      sv30Stop: "⏹ Stop SV30",
+      sv30Idle: "Runs with screen off: alerts at 30 min (SV30 reading) & 120 min (Rising N₂ check).",
+      wakeOn: "☀️ Keep Screen On: ON",
+      wakeOff: "🌙 Keep Screen On: OFF",
+      widgetLbl: "📲 Android Home Screen Widgets",
+      widgetDesc: "Pin Flashcard & Streak or 1-tap SV30 / 3D / AI shortcut bar directly onto your Home Screen:",
+      widgetPinStudy: "📌 Pin Study Card (4×2)",
+      widgetPinField: "📌 Pin SV30 & Tools (4×1)",
+      widgetPinned: "✅ Home Screen pin prompt opened!",
+      widgetManual: "ℹ️ Long-press your Home Screen → Widgets → choose WaterTech Explained.",
+      vipLbl: "VIP Membership",
+      vipActive: "★ VIP Active on this device",
+      vipFree: isPlaySafe ? "Free Edition · Enter your VIP key to unlock" : "Free Edition · Unlock 305+ RAG cards, Study Pack & 200 AI Q/day",
+      vipManage: "🔑 Enter / Manage VIP Key",
+      vipUnlock: "⚡ Unlock VIP",
+      secLbl: "🛡️ Hardware Security & Privacy",
+      secSyncBtn: "🔐 Sync Keystore",
+      secPrivacyBtn: "📜 Privacy Policy",
+      secWipeBtn: "🗑️ Erase Local Data",
+      secWipeConfirm: "Erase all saved VIP keys, login tokens, field logs, and local progress from this device?",
+      secSyncedMsg: "✅ Credentials encrypted & synced to Hardware Android Keystore (AES-256-GCM)!",
+      aiProLbl: "🧠 Offline AI Pro (Qwen3-1.7B v2 · Optional VIP)",
+      aiProDownload: "⬇️ Download AI Pro v2 (~1.06 GB)",
+      aiProCancel: "⏹ Cancel",
+      aiProDelete: "🗑️ Delete Model",
+      aiProDeleteConfirm: "Delete the Qwen3-1.7B v2 offline model (~1.06 GB) to free storage?",
+      aiProToggleOn: "🧠 Offline Pro: ON",
+      aiProToggleOff: "🧠 Offline Pro: OFF",
+      aiProNotInstalled: "Optional on-device LLM (0 network, grounded in top-2 verified KB cards). Download on Wi-Fi.",
+      aiProReady: "✅ Installed & SHA-256 verified · Ready for offline Q&A!",
+      aiProLowRam: "⚠️ Under 6 GB RAM — Instant Offline Router (1 MB) is recommended instead.",
+      aiProNeedVip: "Activate VIP to enable Offline Qwen3 chat.",
+      otaLbl: "Offline Lab Sync (Hybrid OTA)",
+      otaCheck: "🔄 Check for New Labs",
+      otaChecking: "⏳ Checking...",
+      otaReset: "↺ Factory Reset",
+      otaUpToDate: "Up to date",
+      otaReload: "✨ Update ready — tap to reload",
+      recentTitle: "⏱️ Recently Opened",
+      recentClear: "Clear",
+      searchPlaceholder: "Search labs, formulas..."
+    };
+  }
+
+  /* ── Play Store Safe Mode: redirect any openModal("vip") to "key" ── */
+  function patchPlaySafeVipModal() {
+    if (!isPlaySafe) return;
+    var tries = 0;
+    var iv = setInterval(function () {
+      tries++;
+      if (window.WaterTechVIP && typeof window.WaterTechVIP.openModal === "function") {
+        if (!window.WaterTechVIP.__wtPlayPatched) {
+          var origOpen = window.WaterTechVIP.openModal;
+          window.WaterTechVIP.openModal = function (tab) {
+            return origOpen(tab === "vip" || !tab ? "key" : tab);
+          };
+          window.WaterTechVIP.__wtPlayPatched = true;
+        }
+        clearInterval(iv);
+      } else if (tries > 40) {
+        clearInterval(iv);
+      }
+    }, 200);
+  }
+
+  /* ── Clean web-only strings in AI Chat Drawer ── */
+  function polishChatStrings() {
+    var foot = document.querySelector("#wt-chat-drawer .wt-foot span");
+    if (foot && foot.textContent) {
+      foot.textContent = foot.textContent
+        .replace(/·\s*Kéo mép trái để đổi độ rộng/gi, "")
+        .replace(/·\s*Drag left edge to resize/gi, "")
+        .trim();
+    }
+    var voiceBar = document.querySelector("#wt-chat-drawer .wt-voice-bar");
+    if (voiceBar && voiceBar.textContent) {
+      voiceBar.textContent = voiceBar.textContent
+        .replace(/trên trình duyệt/gi, "trong cài đặt ứng dụng")
+        .replace(/browser mic permission/gi, "app microphone permission");
+    }
+  }
+
+  /* ── Recently Opened Labs Tracking ── */
+  function loadRecents() {
+    try {
+      var arr = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]");
+      return Array.isArray(arr) ? arr.slice(0, 6) : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function resolveLabCardTitle(cleanHref, fallbackTitle) {
+    try {
+      var a = document.querySelector('#lab-grid a[href="' + cleanHref + '"]');
+      var card = a && a.closest(".card");
+      var h2 = card && card.querySelector("h2");
+      if (h2 && h2.textContent && h2.textContent.trim()) return h2.textContent.trim();
+    } catch (_) {}
+    return fallbackTitle || cleanHref.split("/").pop().replace(".html", "").replace(/_/g, " ");
+  }
+
+  function recordRecentLab(href, title) {
+    if (!href || !href.includes("simulations/")) return;
+    var cleanHref = href.split("?")[0];
+    var cleanTitle = resolveLabCardTitle(cleanHref, title)
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 38);
+    var list = loadRecents().filter(function (x) { return x && x.href !== cleanHref; });
+    list.unshift({ href: cleanHref, title: cleanTitle });
+    try {
+      localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 6)));
+    } catch (_) {}
+    renderRecentStrip();
+  }
+
+  function openInAppStage(href) {
+    var overlay = document.getElementById("lab-stage-overlay");
+    var iframe = document.getElementById("lab-iframe");
+    var backBtn = document.getElementById("hub-back-btn");
+    if (!overlay || !iframe) {
+      window.location.href = href;
+      return;
+    }
+    // Prefer clicking matching native card/link so index.html keeps its own history/state synced
+    if (href.indexOf("simulations/") === 0) {
+      var selector = 'a[href="' + href + '"]';
+      var existing = document.querySelector(selector);
+      if (existing) {
+        existing.click();
+        return;
+      }
+    }
+    var sep = href.indexOf("?") === -1 ? "?" : "&";
+    var target = href.indexOf("embed=1") === -1 ? (href + sep + "embed=1") : href;
+    if (target.indexOf("lang=") === -1) {
+      target += "&lang=" + encodeURIComponent(getLang());
+    }
+    iframe.src = target;
+    overlay.classList.add("open");
+    document.body.classList.add("lab-open");
+    if (backBtn) backBtn.style.display = "inline-flex";
+    syncActiveTab();
+  }
+
+  function closeAppStage() {
+    var backBtn = document.getElementById("hub-back-btn");
+    var overlay = document.getElementById("lab-stage-overlay");
+    if (overlay && overlay.classList.contains("open")) {
+      if (backBtn) {
+        backBtn.click();
+      } else {
+        overlay.classList.remove("open", "lab-fs");
+        document.body.classList.remove("lab-open", "wt-ci-fs-active");
+      }
+    }
+    syncActiveTab();
+  }
+
+  function renderRecentStrip() {
+    var grid = document.getElementById("lab-grid");
+    if (!grid) return;
+    var strip = document.getElementById("wt-recent-strip");
+    if (!strip) {
+      strip = document.createElement("section");
+      strip.id = "wt-recent-strip";
+      grid.parentNode.insertBefore(strip, grid);
+    }
+    var items = loadRecents();
+    if (!items.length) {
+      strip.classList.remove("has-items");
+      strip.innerHTML = "";
+      return;
+    }
+    var t = uiText();
+    strip.classList.add("has-items");
+    strip.innerHTML =
+      '<div class="wt-recent-head"><span>' + t.recentTitle + '</span>' +
+      '<button type="button" id="wt-recent-clear" style="border:none;background:transparent;color:inherit;opacity:0.7;font:700 11px system-ui;cursor:pointer;">' + t.recentClear + '</button></div>' +
+      '<div class="wt-recent-row"></div>';
+    var row = strip.querySelector(".wt-recent-row");
+    items.forEach(function (item) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "wt-recent-chip";
+      b.textContent = "▶ " + resolveLabCardTitle(item.href, item.title).slice(0, 38);
+      b.addEventListener("click", function () {
+        openInAppStage(item.href);
+      });
+      row.appendChild(b);
+    });
+    var clr = strip.querySelector("#wt-recent-clear");
+    if (clr) {
+      clr.addEventListener("click", function () {
+        try { localStorage.removeItem(RECENT_KEY); } catch (_) {}
+        renderRecentStrip();
+      });
+    }
+  }
+
+  /* ── Role-Focused Workspace Switcher (Zero-Clutter Home IA) ── */
+  var originalCardOrder = null;
+
+  function captureOriginalCardOrder() {
+    var grid = document.getElementById("lab-grid");
+    if (!grid || originalCardOrder) return;
+    originalCardOrder = Array.prototype.slice.call(grid.querySelectorAll(".card"));
+  }
+
+  function triggerRoleAction(target) {
+    if (!target) return;
+    if (target.indexOf("field:") === 0) {
+      var subTab = target.slice(6);
+      if (window.WaterTechFieldToolkit && typeof window.WaterTechFieldToolkit.open === "function") {
+        window.WaterTechFieldToolkit.open(subTab || "camera");
+      }
+      return;
+    }
+    if (target.indexOf("lab:") === 0) {
+      openInAppStage(target.slice(4));
+      return;
+    }
+    if (target.indexOf("tab:") === 0) {
+      var tabId = target.slice(4);
+      var btn = document.querySelector('#wt-app-tabbar .wt-tab-btn[data-tab="' + tabId + '"]');
+      if (btn) btn.click();
+    }
+  }
+
+  function renderRoleWorkspace() {
+    var grid = document.getElementById("lab-grid");
+    if (!grid) return;
+    var wrap = document.getElementById("wt-role-workspace");
+    if (!wrap) {
+      wrap = document.createElement("section");
+      wrap.id = "wt-role-workspace";
+      var filterBar = document.querySelector(".filter-bar");
+      if (filterBar && filterBar.parentNode) {
+        filterBar.parentNode.insertBefore(wrap, filterBar);
+      } else {
+        grid.parentNode.insertBefore(wrap, grid);
+      }
+    }
+    var vi = getLang().startsWith("vi");
+    var cur = getActiveRole();
+    var def = ROLE_DEFS[cur] || ROLE_DEFS.all;
+    var meta = vi ? def.vi : def.en;
+    var order = ["all", "student", "design", "field", "research"];
+
+    var pillsHtml =
+      '<div class="wt-role-pills" role="tablist" aria-label="User Workspace Mode">' +
+        order.map(function (rk) {
+          var rd = ROLE_DEFS[rk];
+          var lbl = vi ? rd.vi.pill : rd.en.pill;
+          return '<button type="button" role="tab" class="wt-role-pill ' + (cur === rk ? "active" : "") + '" data-wt-role="' + rk + '">' + lbl + '</button>';
+        }).join("") +
+      '</div>';
+
+    var focusHtml = "";
+    if (cur !== "all") {
+      focusHtml =
+        '<div class="wt-role-card">' +
+          '<div class="wt-role-head">' +
+            '<div class="wt-role-title">' + meta.title + '</div>' +
+            '<div class="wt-role-sub">' + meta.sub + '</div>' +
+          '</div>' +
+          '<div class="wt-role-actions">' +
+            def.actions.map(function (a, i) {
+              return '<button type="button" class="wt-role-act ' + a.kind + '" data-role-act="' + i + '">' + (vi ? a.vi : a.en) + '</button>';
+            }).join("") +
+          '</div>' +
+        '</div>';
+    }
+
+    wrap.innerHTML = pillsHtml + focusHtml;
+    wrap.querySelectorAll("[data-wt-role]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        setActiveRole(b.getAttribute("data-wt-role"));
+      });
+    });
+    wrap.querySelectorAll("[data-role-act]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var idx = parseInt(b.getAttribute("data-role-act"), 10);
+        var act = def.actions && def.actions[idx];
+        if (act) triggerRoleAction(act.target);
+      });
+    });
+  }
+
+  function applyRoleLabFilter() {
+    var grid = document.getElementById("lab-grid");
+    if (!grid) return;
+    captureOriginalCardOrder();
+    var cur = getActiveRole();
+    var def = ROLE_DEFS[cur] || ROLE_DEFS.all;
+    var searchInput = document.getElementById("lab-search");
+    var isSearching = Boolean(searchInput && (searchInput.value || "").trim().length > 0);
+    var activeCat = document.querySelector(".tab-btn.active");
+    var isCatFiltered = Boolean(activeCat && activeCat.getAttribute("data-cat") && activeCat.getAttribute("data-cat") !== "all");
+    var focused = cur !== "all" && !isSearching && !isCatFiltered;
+
+    document.body.classList.toggle("wt-role-focused", focused);
+
+    // Restore canonical DOM order first
+    if (originalCardOrder) {
+      originalCardOrder.forEach(function (c) {
+        c.classList.remove("wt-role-hidden", "wt-role-pinned");
+      });
+    }
+
+    var moreWrap = document.getElementById("wt-role-more-wrap");
+    if (!focused) {
+      if (originalCardOrder) {
+        originalCardOrder.forEach(function (c) { grid.appendChild(c); });
+      }
+      if (moreWrap) moreWrap.style.display = "none";
+      return;
+    }
+
+    var priorityMap = {};
+    def.labs.forEach(function (href, idx) { priorityMap[href] = idx; });
+
+    var pinned = [];
+    var others = [];
+    (originalCardOrder || []).forEach(function (card) {
+      var a = card.querySelector('a[href^="simulations/"]');
+      var href = a ? (a.getAttribute("href") || "").split("?")[0] : "";
+      if (Object.prototype.hasOwnProperty.call(priorityMap, href)) {
+        pinned.push({ card: card, rank: priorityMap[href] });
+      } else {
+        others.push(card);
+      }
+    });
+    pinned.sort(function (x, y) { return x.rank - y.rank; });
+
+    pinned.forEach(function (p) {
+      p.card.classList.add("wt-role-pinned");
+      grid.appendChild(p.card);
+    });
+    others.forEach(function (c) {
+      if (!roleShowAll) c.classList.add("wt-role-hidden");
+      grid.appendChild(c);
+    });
+
+    if (!moreWrap) {
+      moreWrap = document.createElement("div");
+      moreWrap.id = "wt-role-more-wrap";
+      grid.parentNode.insertBefore(moreWrap, grid.nextSibling);
+    }
+    var vi = getLang().startsWith("vi");
+    moreWrap.style.display = others.length ? "flex" : "none";
+    moreWrap.innerHTML =
+      '<button type="button" id="wt-role-more-btn" class="wt-role-more-btn">' +
+        (roleShowAll
+          ? (vi ? ("▲ Thu gọn về " + pinned.length + " Lab trọng tâm") : ("▲ Show top " + pinned.length + " focused labs"))
+          : (vi ? ("▾ Xem thêm " + others.length + " bài mô phỏng khác (Tổng " + (pinned.length + others.length) + ")") : ("▾ Show " + others.length + " more labs (All " + (pinned.length + others.length) + ")"))) +
+      '</button>';
+    var mBtn = moreWrap.querySelector("#wt-role-more-btn");
+    if (mBtn) {
+      mBtn.addEventListener("click", function () {
+        roleShowAll = !roleShowAll;
+        applyRoleLabFilter();
+      });
+    }
+  }
+
+  /* ── Topbar Helpers: Compact Search (Phone) + Clean Settings Gear (with OTA Dot) ── */
+  function mountTopbarHelpers() {
+    var nav = document.querySelector("header.topbar .nav-actions");
+    var searchInput = document.getElementById("lab-search");
+    if (!nav) return;
+
+    if (!document.getElementById("wt-app-settings-btn")) {
+      var sBtn = document.createElement("button");
+      sBtn.id = "wt-app-settings-btn";
+      sBtn.type = "button";
+      sBtn.className = "wt-app-top-btn wt-app-settings-btn";
+      sBtn.setAttribute("aria-label", uiText().settings);
+      sBtn.setAttribute("title", uiText().settings);
+      sBtn.innerHTML = '⚙️<span class="wt-tab-dot" id="wt-ota-dot"></span>';
+      sBtn.addEventListener("click", function () {
+        var bd = document.getElementById("wt-settings-backdrop");
+        if (bd && bd.classList.contains("open")) closeSettingsSheet();
+        else openSettingsSheet();
+      });
+      nav.insertBefore(sBtn, nav.firstChild);
+    }
+
+    if (!document.getElementById("wt-app-search-toggle") && searchInput) {
+      var btn = document.createElement("button");
+      btn.id = "wt-app-search-toggle";
+      btn.type = "button";
+      btn.className = "wt-app-top-btn";
+      btn.setAttribute("aria-label", "Search");
+      btn.textContent = "🔍";
+      btn.addEventListener("click", function () {
+        document.body.classList.toggle("wt-search-open");
+        if (document.body.classList.contains("wt-search-open")) {
+          setTimeout(function () { searchInput.focus(); }, 60);
+        }
+      });
+      nav.insertBefore(btn, nav.firstChild);
+
+      searchInput.addEventListener("blur", function () {
+        if (!searchInput.value.trim()) {
+          setTimeout(function () { document.body.classList.remove("wt-search-open"); }, 120);
+        }
+      });
+    }
+  }
+
+  /* ── Settings Bottom Sheet (Clean 3-Tab System Panel: Display, Utilities, Account — zero scroll on 390px) ── */
+  var activeSettingsCat = "display"; // display | utils | account | packs
+
+  function openSettingsSheet(initialCat) {
+    if (initialCat === "display" || initialCat === "utils" || initialCat === "account" || initialCat === "packs") {
+      activeSettingsCat = initialCat;
+    }
+    var bd = document.getElementById("wt-settings-backdrop");
+    if (!bd) bd = buildSettingsSheet();
+    renderSettingsSheetContent();
+    bd.classList.add("open");
+  }
+
+  function closeSettingsSheet() {
+    var bd = document.getElementById("wt-settings-backdrop");
+    if (bd) bd.classList.remove("open");
+    syncActiveTab();
+  }
+
+  function buildSettingsSheet() {
+    var bd = document.createElement("div");
+    bd.id = "wt-settings-backdrop";
+    bd.innerHTML = '<div id="wt-settings-sheet" role="dialog" aria-modal="true"></div>';
+    bd.addEventListener("click", function (e) {
+      if (e.target === bd) closeSettingsSheet();
+    });
+    document.body.appendChild(bd);
+    return bd;
+  }
+
+  var THEME_PRESETS = [
+    { id: "ocean-dark", mode: "dark", bg: "#050d17", accent: "#38bdf8", label: "Ocean Tech" },
+    { id: "carbon-slate", mode: "dark", bg: "#0d1016", accent: "#f59e0b", label: "Carbon Steel" },
+    { id: "midnight-rose", mode: "dark", bg: "#160c1d", accent: "#f472b6", label: "Midnight Rose" },
+    { id: "daylight-clean", mode: "light", bg: "#f3f7fb", accent: "#0284c7", label: "Daylight Lab" },
+    { id: "blossom-light", mode: "light", bg: "#fdf5f8", accent: "#db2777", label: "Blossom Soft" },
+    { id: "sage-nordic", mode: "light", bg: "#f2f8f5", accent: "#059669", label: "Nordic Sage" }
+  ];
+
+  function getActiveThemeInfo() {
+    var mode = "dark";
+    var id = "ocean-dark";
+    try {
+      if (window.WaterTechTheme && typeof window.WaterTechTheme.getMode === "function") {
+        mode = window.WaterTechTheme.getMode() || "dark";
+      } else {
+        mode = document.documentElement.getAttribute("data-wt-mode") || "dark";
+      }
+      if (window.WaterTechTheme && typeof window.WaterTechTheme.getTheme === "function") {
+        id = window.WaterTechTheme.getTheme() || "ocean-dark";
+      } else {
+        id = document.documentElement.getAttribute("data-wt-theme") || localStorage.getItem("wt_theme") || "ocean-dark";
+      }
+    } catch (_) {}
+    return { mode: String(mode).toLowerCase(), id: String(id) };
+  }
+
+  function applyThemePreset(themeId) {
+    if (window.WaterTechTheme && typeof window.WaterTechTheme.setTheme === "function") {
+      window.WaterTechTheme.setTheme(themeId);
+    } else {
+      var found = THEME_PRESETS.find(function (p) { return p.id === themeId; }) || THEME_PRESETS[0];
+      document.documentElement.setAttribute("data-wt-theme", found.id);
+      document.documentElement.setAttribute("data-wt-mode", found.mode);
+      try { localStorage.setItem("wt_theme", found.id); } catch (_) {}
+    }
+  }
+
+  function applyThemeMode(targetMode) {
+    var validDark = ["ocean-dark", "carbon-slate", "midnight-rose"];
+    var validLight = ["daylight-clean", "blossom-light", "sage-nordic"];
+    var targetId = targetMode === "light" ? "daylight-clean" : "ocean-dark";
+    try {
+      if (targetMode === "light") {
+        var lastL = localStorage.getItem("wt_last_light_theme");
+        if (lastL && validLight.indexOf(lastL) !== -1) targetId = lastL;
+      } else {
+        var lastD = localStorage.getItem("wt_last_dark_theme");
+        if (lastD && validDark.indexOf(lastD) !== -1) targetId = lastD;
+      }
+    } catch (_) {}
+    applyThemePreset(targetId);
+  }
+
+  function renderSettingsSheetContent() {
+    var sheet = document.getElementById("wt-settings-sheet");
+    if (!sheet) return;
+    var t = uiText();
+    var curLang = getLang();
+    var th = getActiveThemeInfo();
+    var curMode = th.mode;
+    var curThemeId = th.id;
+    var isVip = Boolean(window.WaterTechVIP && window.WaterTechVIP.isVerifiedPro && window.WaterTechVIP.isVerifiedPro());
+    var isRadioOn = Boolean(window.WaterTechAudio && typeof window.WaterTechAudio.isPlaying === "function" && window.WaterTechAudio.isPlaying());
+    var langs = [
+      { code: "vi", label: "🇻🇳 Tiếng Việt" },
+      { code: "en", label: "🇺🇸 English" },
+      { code: "es", label: "🇪🇸 Español" },
+      { code: "ja", label: "🇯🇵 日本語" },
+      { code: "zh", label: "🇨🇳 中文" },
+      { code: "ar", label: "🇸🇦 العربية" }
+    ];
+
+    var radioToggleTxt = curLang.startsWith("vi")
+      ? (isRadioOn ? "⏹ Tắt nhạc" : "▶ Bật nhạc tập trung")
+      : (isRadioOn ? "⏹ Stop Radio" : "▶ Play Focus Radio");
+    var radioDialTxt = curLang.startsWith("vi") ? "📻 Chọn kênh (88.5 FM)" : "📻 Station Dial (88.5 FM)";
+
+    var isKeepScreenOn = Boolean(window.WaterTechNative && typeof window.WaterTechNative.getKeepScreenOn === "function" && window.WaterTechNative.getKeepScreenOn());
+    var sv30St = (window.WaterTechNative && typeof window.WaterTechNative.getSv30Status === "function")
+      ? window.WaterTechNative.getSv30Status()
+      : { active: false, stage: 0, remainingSec: 0 };
+    var sv30Active = Boolean(sv30St && sv30St.active);
+    function fmtSv30Rem(sec) {
+      var s = Math.max(0, Math.floor(Number(sec || 0)));
+      var m = Math.floor(s / 60);
+      var r = s % 60;
+      return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+    }
+    var sv30Desc = sv30Active
+      ? (curLang.startsWith("vi")
+        ? ("⏱️ Đang chạy Mốc " + (sv30St.stage === 2 ? "2/2 (Bùn nổi N₂)" : "1/2 (Đọc SV30)") + " · còn " + fmtSv30Rem(sv30St.remainingSec))
+        : ("⏱️ Running Stage " + (sv30St.stage === 2 ? "2/2 (Rising N₂)" : "1/2 (SV30 Reading)") + " · " + fmtSv30Rem(sv30St.remainingSec) + " left"))
+      : t.sv30Idle;
+
+    var secSt = (window.WaterTechNative && typeof window.WaterTechNative.getSecurityStatus === "function")
+      ? window.WaterTechNative.getSecurityStatus()
+      : { backedByKeystore: false, algorithm: "WebStorage", storedCount: 0 };
+    var secDesc = secSt && secSt.backedByKeystore
+      ? (curLang.startsWith("vi")
+        ? ("🔒 Android Keystore (" + (secSt.algorithm || "AES-256-GCM") + ") · Đang bảo vệ " + Number(secSt.storedCount || 0) + " khóa/phiên đăng nhập chống mất khi dọn cache.")
+        : ("🔒 Hardware Android Keystore (" + (secSt.algorithm || "AES-256-GCM") + ") · Protecting " + Number(secSt.storedCount || 0) + " credential(s) across cache clears."))
+      : (curLang.startsWith("vi")
+        ? "ℹ️ Mã hóa phần cứng Android Keystore tự động bật trên ứng dụng Android v2.0.0+."
+        : "ℹ️ Hardware Android Keystore encryption runs natively on Android v2.0.0+.");
+
+    var groupDisplayHtml =
+      '<div class="wt-set-group">' +
+        '<div class="wt-set-label">' + t.themeLbl + '</div>' +
+        '<div class="wt-set-pills" style="margin-bottom:8px;">' +
+          '<button type="button" class="wt-set-pill ' + (curMode === "dark" ? "active" : "") + '" data-wt-mode="dark">' + t.dark + '</button>' +
+          '<button type="button" class="wt-set-pill ' + (curMode === "light" ? "active" : "") + '" data-wt-mode="light">' + t.light + '</button>' +
+        '</div>' +
+        '<div class="wt-set-pills">' +
+          THEME_PRESETS.map(function (p) {
+            return '<button type="button" class="wt-set-pill ' + (curThemeId === p.id ? "active" : "") + '" data-wt-preset="' + p.id + '">' +
+              '<span class="wt-set-swatch" style="background:' + p.bg + ';--sw-accent:' + p.accent + ';"></span>' +
+              '<span>' + p.label + '</span></button>';
+          }).join("") +
+        '</div>' +
+      '</div>' +
+
+      '<div class="wt-set-group">' +
+        '<div class="wt-set-label">' + t.langLbl + '</div>' +
+        '<div class="wt-set-pills">' +
+          langs.map(function (lg) {
+            return '<button type="button" class="wt-set-pill ' + (curLang === lg.code ? "active" : "") + '" data-wt-lang="' + lg.code + '">' + lg.label + '</button>';
+          }).join("") +
+        '</div>' +
+      '</div>';
+
+    var groupUtilsHtml =
+      '<div class="wt-set-group">' +
+        '<div class="wt-set-label">' + t.audioLbl + '</div>' +
+        '<div class="wt-set-row">' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+            '<button type="button" class="wt-set-action ' + (isRadioOn ? "" : "secondary") + '" id="wt-set-radio-toggle">' + radioToggleTxt + '</button>' +
+            '<button type="button" class="wt-set-action secondary" id="wt-set-radio-dial">' + radioDialTxt + '</button>' +
+            '<button type="button" class="wt-set-action ' + (isKeepScreenOn ? "" : "secondary") + '" id="wt-set-wakelock">' + (isKeepScreenOn ? t.wakeOn : t.wakeOff) + '</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="wt-set-group">' +
+        '<div class="wt-set-label">' + t.widgetLbl + '</div>' +
+        '<div class="wt-set-row">' +
+          '<div class="wt-set-meta" id="wt-set-widget-meta">' + t.widgetDesc + '</div>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+            '<button type="button" class="wt-set-action" id="wt-set-pin-study">' + t.widgetPinStudy + '</button>' +
+            '<button type="button" class="wt-set-action secondary" id="wt-set-pin-field">' + t.widgetPinField + '</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    var groupAccountHtml =
+      '<div class="wt-set-group">' +
+        '<div class="wt-set-label">' + t.vipLbl + '</div>' +
+        '<div class="wt-set-row">' +
+          '<div class="wt-set-meta">' + (isVip ? t.vipActive : t.vipFree) + '</div>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+            (!isPlaySafe && !isVip ? '<button type="button" class="wt-set-action gold" id="wt-set-vip-buy">' + t.vipUnlock + '</button>' : '') +
+            '<button type="button" class="wt-set-action secondary" id="wt-set-vip-key">' + t.vipManage + '</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="wt-set-group">' +
+        '<div class="wt-set-label">' + t.secLbl + '</div>' +
+        '<div class="wt-set-row">' +
+          '<div class="wt-set-meta" id="wt-set-sec-meta">' + secDesc + '</div>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+            '<button type="button" class="wt-set-action secondary" id="wt-set-sec-sync">' + t.secSyncBtn + '</button>' +
+            '<button type="button" class="wt-set-action secondary" id="wt-set-sec-privacy">' + t.secPrivacyBtn + '</button>' +
+            '<button type="button" class="wt-set-action secondary" id="wt-set-sec-wipe">' + t.secWipeBtn + '</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="wt-set-group">' +
+        '<div class="wt-set-label">' + t.aiProLbl + '</div>' +
+        '<div class="wt-set-row">' +
+          '<div class="wt-set-meta" id="wt-set-aipro-meta">' + t.aiProNotInstalled + '</div>' +
+          '<div id="wt-set-aipro-bar-wrap" style="display:none;width:100%;height:7px;border-radius:999px;background:rgba(148,163,184,0.22);overflow:hidden;margin:6px 0;">' +
+            '<div id="wt-set-aipro-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#10b981);transition:width .25s ease;"></div>' +
+          '</div>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;" id="wt-set-aipro-actions">' +
+            '<button type="button" class="wt-set-action" id="wt-set-aipro-dl">' + t.aiProDownload + '</button>' +
+            '<button type="button" class="wt-set-action secondary" id="wt-set-aipro-toggle" style="display:none;">' + t.aiProToggleOff + '</button>' +
+            '<button type="button" class="wt-set-action secondary" id="wt-set-aipro-del" style="display:none;">' + t.aiProDelete + '</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="wt-set-group">' +
+        '<div class="wt-set-label">' + t.otaLbl + '</div>' +
+        '<div class="wt-set-row">' +
+          '<div class="wt-set-meta" id="wt-set-ota-meta">WaterTech Mobile v2.3.9 · Hybrid OTA</div>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+            '<button type="button" class="wt-set-action" id="wt-set-ota-check">' + t.otaCheck + '</button>' +
+            '<button type="button" class="wt-set-action secondary" id="wt-set-ota-reset">' + t.otaReset + '</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    var groupPacksHtml =
+      '<div class="wt-set-group">' +
+        '<div class="wt-set-label">' + t.packsLbl + '</div>' +
+        '<div class="wt-set-row">' +
+          '<div class="wt-set-meta" id="wt-packs-device-meta">' + t.packsChecking + '</div>' +
+          '<div id="wt-packs-list" class="wt-packs-list"></div>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">' +
+            '<button type="button" class="wt-set-action secondary" id="wt-packs-refresh">' + t.packsRefresh + '</button>' +
+          '</div>' +
+          '<div class="wt-set-meta" style="font-size:12px;opacity:.82;">' + t.packsNote + '</div>' +
+        '</div>' +
+      '</div>';
+
+    var activeBodyHtml = activeSettingsCat === "utils"
+      ? groupUtilsHtml
+      : (activeSettingsCat === "account" ? groupAccountHtml : (activeSettingsCat === "packs" ? groupPacksHtml : groupDisplayHtml));
+
+    sheet.innerHTML =
+      '<div class="wt-set-handle"></div>' +
+      '<div class="wt-set-head"><h3>' + t.settingsTitle + '</h3><button type="button" class="wt-set-close" id="wt-set-close">✕</button></div>' +
+      '<div class="wt-set-tabs" role="tablist">' +
+        '<button type="button" role="tab" class="wt-set-tab ' + (activeSettingsCat === "display" ? "active" : "") + '" data-wt-cat="display">' + t.tabDisplay + '</button>' +
+        '<button type="button" role="tab" class="wt-set-tab ' + (activeSettingsCat === "utils" ? "active" : "") + '" data-wt-cat="utils">' + t.tabUtils + '</button>' +
+        '<button type="button" role="tab" class="wt-set-tab ' + (activeSettingsCat === "account" ? "active" : "") + '" data-wt-cat="account">' + t.tabAccount + '</button>' +
+        '<button type="button" role="tab" class="wt-set-tab ' + (activeSettingsCat === "packs" ? "active" : "") + '" data-wt-cat="packs">' + t.tabPacks + '</button>' +
+      '</div>' +
+      activeBodyHtml;
+
+    sheet.querySelector("#wt-set-close").addEventListener("click", closeSettingsSheet);
+    sheet.querySelectorAll("[data-wt-cat]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        activeSettingsCat = btn.getAttribute("data-wt-cat") || "display";
+        renderSettingsSheetContent();
+      });
+    });
+    sheet.querySelectorAll("[data-wt-set-role]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setActiveRole(btn.getAttribute("data-wt-set-role"));
+        renderSettingsSheetContent();
+      });
+    });
+
+    sheet.querySelectorAll("[data-wt-mode]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        applyThemeMode(btn.getAttribute("data-wt-mode"));
+        renderSettingsSheetContent();
+      });
+    });
+
+    sheet.querySelectorAll("[data-wt-preset]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        applyThemePreset(btn.getAttribute("data-wt-preset"));
+        renderSettingsSheetContent();
+      });
+    });
+
+    sheet.querySelectorAll("[data-wt-lang]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var code = btn.getAttribute("data-wt-lang");
+        if (window.WaterTechI18n && typeof window.WaterTechI18n.setLang === "function") {
+          window.WaterTechI18n.setLang(code);
+        } else {
+          try { localStorage.setItem("wt_lang", code); } catch (_) {}
+          window.location.reload();
+        }
+        renderSettingsSheetContent();
+        updateTabLabels();
+        renderRecentStrip();
+      });
+    });
+
+    var radioToggle = sheet.querySelector("#wt-set-radio-toggle");
+    if (radioToggle) {
+      radioToggle.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (window.WaterTechAudio) {
+          if (window.WaterTechAudio.isPlaying && window.WaterTechAudio.isPlaying()) {
+            if (window.WaterTechAudio.stop) window.WaterTechAudio.stop();
+          } else {
+            if (window.WaterTechAudio.start) window.WaterTechAudio.start();
+          }
+          setTimeout(renderSettingsSheetContent, 80);
+        }
+      });
+    }
+
+    var radioDial = sheet.querySelector("#wt-set-radio-dial");
+    if (radioDial) {
+      radioDial.addEventListener("click", function (e) {
+        e.stopPropagation();
+        closeSettingsSheet();
+        setTimeout(function () {
+          if (window.WaterTechAudio && typeof window.WaterTechAudio.openDial === "function") {
+            window.WaterTechAudio.openDial();
+          }
+        }, 40);
+      });
+    }
+
+    var vipBuy = sheet.querySelector("#wt-set-vip-buy");
+    if (vipBuy) {
+      vipBuy.addEventListener("click", function () {
+        closeSettingsSheet();
+        if (window.WaterTechVIP && window.WaterTechVIP.openModal) window.WaterTechVIP.openModal("vip");
+      });
+    }
+    var vipKey = sheet.querySelector("#wt-set-vip-key");
+    if (vipKey) {
+      vipKey.addEventListener("click", function () {
+        closeSettingsSheet();
+        if (window.WaterTechVIP && window.WaterTechVIP.openModal) window.WaterTechVIP.openModal("key");
+      });
+    }
+
+    var openToolkitBtn = sheet.querySelector("#wt-set-open-toolkit");
+    if (openToolkitBtn) {
+      openToolkitBtn.addEventListener("click", function () {
+        closeSettingsSheet();
+        if (window.WaterTechFieldToolkit && typeof window.WaterTechFieldToolkit.open === "function") {
+          window.WaterTechFieldToolkit.open("camera");
+        }
+      });
+    }
+
+    var sv30StartBtn = sheet.querySelector("#wt-set-sv30-start");
+    if (sv30StartBtn) {
+      sv30StartBtn.addEventListener("click", function () {
+        if (window.WaterTechNative && window.WaterTechNative.isAvailable()) {
+          window.WaterTechNative.startSv30Timer(30, 120, "SV30 Jar", curLang);
+          window.WaterTechNative.vibrate(25);
+          renderSettingsSheetContent();
+        } else {
+          var metaEl = sheet.querySelector("#wt-set-sv30-meta");
+          if (metaEl) metaEl.textContent = curLang.startsWith("vi")
+            ? "ℹ️ Bộ đếm giờ SV30 chạy nền hoạt động trên ứng dụng Android v1.7.1+."
+            : "ℹ️ Background SV30 timer runs natively on the Android v1.7.1+ app.";
+        }
+      });
+    }
+
+    var sv30DemoBtn = sheet.querySelector("#wt-set-sv30-demo");
+    if (sv30DemoBtn) {
+      sv30DemoBtn.addEventListener("click", function () {
+        if (window.WaterTechNative && window.WaterTechNative.isAvailable()) {
+          window.WaterTechNative.startSv30Timer(1, 2, "SV30 Demo", curLang);
+          window.WaterTechNative.vibrate(20);
+          renderSettingsSheetContent();
+        }
+      });
+    }
+
+    var sv30StopBtn = sheet.querySelector("#wt-set-sv30-stop");
+    if (sv30StopBtn) {
+      sv30StopBtn.addEventListener("click", function () {
+        if (window.WaterTechNative && window.WaterTechNative.isAvailable()) {
+          window.WaterTechNative.stopSv30Timer();
+          window.WaterTechNative.vibrate(15);
+          renderSettingsSheetContent();
+        }
+      });
+    }
+
+    var wakeBtn = sheet.querySelector("#wt-set-wakelock");
+    if (wakeBtn) {
+      wakeBtn.addEventListener("click", function () {
+        var next = !isKeepScreenOn;
+        if (window.WaterTechNative && typeof window.WaterTechNative.setKeepScreenOn === "function") {
+          window.WaterTechNative.setKeepScreenOn(next);
+          window.WaterTechNative.vibrate(15);
+        }
+        renderSettingsSheetContent();
+      });
+    }
+
+    function handlePinWidget(kind) {
+      var metaEl = sheet.querySelector("#wt-set-widget-meta");
+      if (window.WaterTechNative && typeof window.WaterTechNative.pinWidget === "function") {
+        if (typeof window.WaterTechNative.syncWidgetsNow === "function") {
+          window.WaterTechNative.syncWidgetsNow();
+        }
+        var res = window.WaterTechNative.pinWidget(kind);
+        window.WaterTechNative.vibrate(20);
+        if (metaEl) {
+          metaEl.textContent = (res && res.ok) ? t.widgetPinned : t.widgetManual;
+        }
+      } else if (metaEl) {
+        metaEl.textContent = t.widgetManual;
+      }
+    }
+
+    var pinStudyBtn = sheet.querySelector("#wt-set-pin-study");
+    if (pinStudyBtn) {
+      pinStudyBtn.addEventListener("click", function () { handlePinWidget("study"); });
+    }
+    var pinFieldBtn = sheet.querySelector("#wt-set-pin-field");
+    if (pinFieldBtn) {
+      pinFieldBtn.addEventListener("click", function () { handlePinWidget("field"); });
+    }
+
+    var secSyncBtn = sheet.querySelector("#wt-set-sec-sync");
+    if (secSyncBtn) {
+      secSyncBtn.addEventListener("click", function () {
+        var meta = sheet.querySelector("#wt-set-sec-meta");
+        if (window.WaterTechNative && typeof window.WaterTechNative.syncKeystoreNow === "function") {
+          window.WaterTechNative.syncKeystoreNow();
+          window.WaterTechNative.vibrate(20);
+          if (meta) meta.textContent = t.secSyncedMsg;
+        }
+      });
+    }
+
+    var secPrivacyBtn = sheet.querySelector("#wt-set-sec-privacy");
+    if (secPrivacyBtn) {
+      secPrivacyBtn.addEventListener("click", function () {
+        closeSettingsSheet();
+        openInAppStage("privacy.html");
+      });
+    }
+
+    var secWipeBtn = sheet.querySelector("#wt-set-sec-wipe");
+    if (secWipeBtn) {
+      secWipeBtn.addEventListener("click", function () {
+        if (!window.confirm(t.secWipeConfirm)) return;
+        try {
+          if (window.WaterTechNative && typeof window.WaterTechNative.secureClearAll === "function") {
+            window.WaterTechNative.secureClearAll();
+          }
+          localStorage.clear();
+          sessionStorage.clear();
+        } catch (_) {}
+        window.location.reload();
+      });
+    }
+
+    var otaMeta = sheet.querySelector("#wt-set-ota-meta");
+    var otaCheck = sheet.querySelector("#wt-set-ota-check");
+    var otaReset = sheet.querySelector("#wt-set-ota-reset");
+
+    function paintOtaStatus(st) {
+      if (!otaMeta || !st) return;
+      var ver = st.active_version || st.bundled_version || "v2.3.9";
+      var cached = Number(st.ota_cached_files || 0);
+      var suffix = st.has_pending_reload
+        ? " · " + t.otaReload
+        : (st.last_error ? (" · ⚠️ " + st.last_error) : " · ✓ " + t.otaUpToDate);
+      otaMeta.textContent = "v2.3.9 (" + ver + ") · OTA: " + cached + " files" + suffix;
+      if (st.has_pending_reload) {
+        otaCheck.textContent = t.otaReload;
+        otaCheck.onclick = async function () {
+          if (window.WaterTechOTA && typeof window.WaterTechOTA.ackReload === "function") {
+            await window.WaterTechOTA.ackReload(st.active_version);
+          }
+          window.location.reload();
+        };
+      }
+    }
+
+    if (window.WaterTechOTA && typeof window.WaterTechOTA.status === "function") {
+      window.WaterTechOTA.status().then(paintOtaStatus).catch(function () {});
+    }
+
+    if (otaCheck) {
+      otaCheck.addEventListener("click", async function () {
+        if (!window.WaterTechOTA || typeof window.WaterTechOTA.checkNow !== "function") return;
+        otaCheck.disabled = true;
+        otaCheck.textContent = t.otaChecking;
+        try {
+          var st = await window.WaterTechOTA.checkNow();
+          paintOtaStatus(st);
+        } catch (err) {
+          if (otaMeta) otaMeta.textContent = "⚠️ " + String(err);
+        } finally {
+          otaCheck.disabled = false;
+          if (otaCheck.textContent === t.otaChecking) otaCheck.textContent = t.otaCheck;
+        }
+      });
+    }
+
+    if (otaReset) {
+      otaReset.addEventListener("click", async function () {
+        if (!window.WaterTechOTA || typeof window.WaterTechOTA.reset !== "function") return;
+        await window.WaterTechOTA.reset();
+        window.location.reload();
+      });
+    }
+
+    // ── Offline AI Pro (WaterTech Qwen3-1.7B v2 Q4_K_M + RAG) Settings Card ──
+    var aiProMeta = sheet.querySelector("#wt-set-aipro-meta");
+    var aiProBarWrap = sheet.querySelector("#wt-set-aipro-bar-wrap");
+    var aiProBar = sheet.querySelector("#wt-set-aipro-bar");
+    var aiProDl = sheet.querySelector("#wt-set-aipro-dl");
+    var aiProToggle = sheet.querySelector("#wt-set-aipro-toggle");
+    var aiProDel = sheet.querySelector("#wt-set-aipro-del");
+    var aiProApi = (window.top && window.top.WaterTechOfflinePro) || window.WaterTechOfflinePro;
+
+    function isAiProEnabled() {
+      try { return localStorage.getItem("wt_offline_pro_enabled_v1") !== "0"; } catch (_) { return true; }
+    }
+    function setAiProEnabled(on) {
+      try { localStorage.setItem("wt_offline_pro_enabled_v1", on ? "1" : "0"); } catch (_) {}
+    }
+
+    function paintAiPro(st) {
+      if (!aiProMeta || !aiProDl || !aiProToggle || !aiProDel) return;
+      window.__WT_AIPRO_INSTALLED__ = Boolean(st && st.installed);
+      if (!st) {
+        aiProMeta.textContent = "ℹ️ Native Android/iOS required.";
+        aiProDl.style.display = "none";
+        return;
+      }
+      var ramTxt = st.total_ram_mb > 0 ? (" · RAM " + (st.total_ram_mb / 1024).toFixed(1) + " GB" + (st.ram_ok ? " ✓" : " ⚠️")) : "";
+      if (st.installed) {
+        aiProBarWrap.style.display = "none";
+        aiProDl.style.display = "none";
+        aiProToggle.style.display = "";
+        aiProDel.style.display = "";
+        var en = isAiProEnabled();
+        aiProToggle.textContent = en ? t.aiProToggleOn : t.aiProToggleOff;
+        aiProToggle.className = "wt-set-action " + (en ? "" : "secondary");
+        aiProMeta.textContent = t.aiProReady + ramTxt + (isVip ? "" : (" · " + t.aiProNeedVip));
+      } else if (st.downloading) {
+        aiProBarWrap.style.display = "";
+        aiProDl.style.display = "";
+        aiProDl.textContent = t.aiProCancel;
+        aiProDl.className = "wt-set-action secondary";
+        aiProToggle.style.display = "none";
+        aiProDel.style.display = "none";
+        var pct = st.total_bytes > 0 ? Math.min(100, (st.downloaded_bytes / st.total_bytes) * 100) : 0;
+        aiProBar.style.width = pct.toFixed(1) + "%";
+        aiProMeta.textContent = "⏳ " + pct.toFixed(1) + "% (" + (st.downloaded_bytes / 1048576).toFixed(0) + " / " + (st.total_bytes / 1048576).toFixed(0) + " MB)" + ramTxt;
+      } else {
+        var partial = st.downloaded_bytes > 0 ? (" · ⏸ " + (st.downloaded_bytes / 1048576).toFixed(0) + " MB") : "";
+        aiProBarWrap.style.display = st.downloaded_bytes > 0 ? "" : "none";
+        if (st.downloaded_bytes > 0 && st.total_bytes > 0) {
+          aiProBar.style.width = Math.min(100, (st.downloaded_bytes / st.total_bytes) * 100).toFixed(1) + "%";
+        }
+        aiProDl.style.display = "";
+        aiProDl.textContent = t.aiProDownload;
+        aiProDl.className = "wt-set-action";
+        aiProToggle.style.display = "none";
+        aiProDel.style.display = st.downloaded_bytes > 0 ? "" : "none";
+        aiProMeta.textContent = (st.ram_ok ? t.aiProNotInstalled : t.aiProLowRam) + ramTxt + partial;
+      }
+    }
+
+    if (aiProApi && typeof aiProApi.status === "function") {
+      aiProApi.status().then(paintAiPro).catch(function () {});
+      if (!window.__WT_AIPRO_PROG_BOUND__ && typeof aiProApi.onProgress === "function") {
+        window.__WT_AIPRO_PROG_BOUND__ = true;
+        aiProApi.onProgress(function (ev) {
+          if (!ev) return;
+          var m = document.getElementById("wt-set-aipro-meta");
+          var bw = document.getElementById("wt-set-aipro-bar-wrap");
+          var b = document.getElementById("wt-set-aipro-bar");
+          if (bw && b) {
+            bw.style.display = (ev.phase === "done") ? "none" : "";
+            b.style.width = Math.max(0, Math.min(100, Number(ev.pct || 0))).toFixed(1) + "%";
+          }
+          if (m) {
+            if (ev.phase === "done") {
+              aiProApi.status().then(paintAiPro).catch(function () {});
+            } else if (ev.phase === "verifying") {
+              m.textContent = "🔐 " + (ev.message || "Verifying SHA-256…");
+            } else if (ev.phase === "error" || ev.phase === "cancelled") {
+              m.textContent = (ev.phase === "cancelled" ? "⏸ " : "⚠️ ") + (ev.message || ev.phase);
+              setTimeout(function () { aiProApi.status().then(paintAiPro).catch(function () {}); }, 600);
+            } else {
+              m.textContent = "⏳ " + Number(ev.pct || 0).toFixed(1) + "% · " + (ev.message || "");
+            }
+          }
+        });
+      }
+    } else {
+      paintAiPro(null);
+    }
+
+    if (aiProDl && aiProApi) {
+      aiProDl.addEventListener("click", async function () {
+        try {
+          var st = await aiProApi.status();
+          if (st && st.downloading) {
+            await aiProApi.cancelDownload();
+            return;
+          }
+          aiProDl.textContent = t.aiProCancel;
+          aiProDl.className = "wt-set-action secondary";
+          if (aiProBarWrap) aiProBarWrap.style.display = "";
+          setAiProEnabled(true);
+          var doneSt = await aiProApi.download();
+          paintAiPro(doneSt);
+        } catch (err) {
+          if (aiProMeta) aiProMeta.textContent = "⚠️ " + String(err && err.message ? err.message : err);
+          aiProApi.status().then(paintAiPro).catch(function () {});
+        }
+      });
+    }
+    if (aiProToggle && aiProApi) {
+      aiProToggle.addEventListener("click", function () {
+        setAiProEnabled(!isAiProEnabled());
+        aiProApi.status().then(paintAiPro).catch(function () {});
+      });
+    }
+    if (aiProDel && aiProApi) {
+      aiProDel.addEventListener("click", async function () {
+        if (!window.confirm(t.aiProDeleteConfirm)) return;
+        try {
+          var st = await aiProApi.deleteModel();
+          paintAiPro(st);
+        } catch (err) {
+          if (aiProMeta) aiProMeta.textContent = "⚠️ " + String(err);
+        }
+      });
+    }
+
+    if (activeSettingsCat === "packs") {
+      bindPacksPanel(sheet, t);
+    }
+  }
+
+  var OFFLINE_PACKS_FALLBACK = {
+    packs: [
+      { id: "vision_v2", kind: "vision", status: "bundled", size_mb: 7.71, min_ram_mb: 0, min_free_storage_mb: 0, min_big_cores: 0,
+        name_vi: "Chẩn đoán ảnh Offline — Vision v4 (EfficientNet-B0)", name_en: "Offline Photo Diagnosis — Vision v4 (EfficientNet-B0)",
+        note_vi: "Chưng cất từ Super-Teacher (DINOv2-L + SigLIP + EVA02). 5F-CV 72.8% / 60.9% bal / Gate@75 90.2% @ 47.2% cov, AURC giảm 11.6% so với v2.", note_en: "Distilled from Super-Teacher (DINOv2-L + SigLIP + EVA02). 5F-CV 72.8% / 60.9% bal / Gate@75 90.2% @ 47.2% cov, AURC -11.6% vs v2." },
+      { id: "llm_qwen3_17b_v2", kind: "llm", status: "available", integrated: true, size_mb: 1056.1, min_ram_mb: 5400, min_free_storage_mb: 1500, min_big_cores: 2,
+        name_vi: "AI Pro Offline — Qwen3-1.7B v2 (QLoRA v2 Q4_K_M)", name_en: "Offline AI Pro — Qwen3-1.7B v2 (QLoRA v2 Q4_K_M)",
+        note_vi: "Tải & quản lý trong mục Tài khoản → AI Pro Offline (opt-in VIP).", note_en: "Download & manage under Account → Offline AI Pro (opt-in VIP)." },
+      { id: "voice_stt_vi", kind: "stt", status: "planned", size_mb: 80, min_ram_mb: 6144, min_free_storage_mb: 300, min_big_cores: 2,
+        name_vi: "Voice Offline — Nghe tiếng Việt (STT)", name_en: "Offline Voice — Vietnamese Speech-to-Text",
+        note_vi: "Gói dự kiến: sherpa-onnx Zipformer VI INT8 (pilot đo WER/độ trễ).", note_en: "Planned: sherpa-onnx Zipformer VI INT8 (WER/latency pilot)." },
+      { id: "voice_tts_vi", kind: "tts", status: "planned", size_mb: 186, min_ram_mb: 6144, min_free_storage_mb: 450, min_big_cores: 2,
+        name_vi: "Voice Offline — Đọc tiếng Việt (TTS)", name_en: "Offline Voice — Vietnamese Text-to-Speech",
+        note_vi: "Gói dự kiến: VieNeu-TTS-Rust q8 48 kHz (đo RTF trên tablet).", note_en: "Planned: VieNeu-TTS-Rust q8 48 kHz (tablet RTF benchmark)." }
+    ]
+  };
+
+  function fetchOfflinePackCatalog() {
+    return fetch("assets/models/offline_packages.json?v=1", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (d) { return (d && Array.isArray(d.packs) && d.packs.length) ? d : OFFLINE_PACKS_FALLBACK; })
+      .catch(function () { return OFFLINE_PACKS_FALLBACK; });
+  }
+
+  function getPackDeviceInfo() {
+    var pCaps = (window.WaterTechDevice && typeof window.WaterTechDevice.capabilities === "function")
+      ? window.WaterTechDevice.capabilities().catch(function () { return null; })
+      : Promise.resolve(null);
+    var api = (window.top && window.top.WaterTechOfflinePro) || window.WaterTechOfflinePro;
+    var pLlm = (api && typeof api.status === "function") ? api.status().catch(function () { return null; }) : Promise.resolve(null);
+    return Promise.all([pCaps, pLlm]).then(function (vals) {
+      var nativeCaps = vals[0];
+      var caps = nativeCaps ? Object.assign({}, nativeCaps) : {};
+      var llm = vals[1] || null;
+      if (!caps.total_ram_mb && llm && llm.total_ram_mb) caps.total_ram_mb = llm.total_ram_mb;
+      if (!caps.cpu_cores && navigator.hardwareConcurrency) caps.cpu_cores = navigator.hardwareConcurrency;
+      if (!caps.free_storage_mb && navigator.storage && typeof navigator.storage.estimate === "function") {
+        return navigator.storage.estimate().then(function (est) {
+          var quota = Number((est && est.quota) || 0);
+          var usage = Number((est && est.usage) || 0);
+          if (quota > usage) caps.free_storage_mb = Math.round((quota - usage) / 1048576);
+          return { caps: caps, llm: llm, native: Boolean(nativeCaps) };
+        }).catch(function () { return { caps: caps, llm: llm, native: Boolean(nativeCaps) }; });
+      }
+      return { caps: caps, llm: llm, native: Boolean(nativeCaps) };
+    });
+  }
+
+  function bindPacksPanel(sheet, t) {
+    var metaEl = sheet.querySelector("#wt-packs-device-meta");
+    var listEl = sheet.querySelector("#wt-packs-list");
+    var refreshBtn = sheet.querySelector("#wt-packs-refresh");
+    if (!metaEl || !listEl) return;
+    var lang = getLang() || "vi";
+    var vi = String(lang).toLowerCase().startsWith("vi");
+
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+        return c === "&" ? "&amp;" : (c === "<" ? "&lt;" : (c === ">" ? "&gt;" : "&quot;"));
+      });
+    }
+    function gb(mb) { return (Number(mb || 0) / 1024).toFixed(1) + " GB"; }
+    function txt(pack, key) {
+      var viKey = key + "_vi", enKey = key + "_en";
+      if (vi) return pack[viKey] || pack[enKey] || "";
+      return pack[enKey] || pack[viKey] || "";
+    }
+    function evaluate(pack, caps, native) {
+      var reasons = [], ok = true;
+      var ram = Number(caps.total_ram_mb || 0);
+      if (pack.min_ram_mb > 0 && ram > 0 && ram < pack.min_ram_mb) {
+        ok = false; reasons.push((vi ? "cần ≥ " : "needs ≥ ") + gb(pack.min_ram_mb) + " RAM");
+      }
+      var stor = Number(caps.free_storage_mb || 0);
+      if (pack.min_free_storage_mb > 0 && stor > 0 && stor < pack.min_free_storage_mb) {
+        ok = false; reasons.push((vi ? "cần trống ≥ " : "needs ≥ ") + Number(pack.min_free_storage_mb) + " MB");
+      }
+      var big = Number(caps.big_cores || 0);
+      if (native && pack.min_big_cores > 0 && big > 0 && big < pack.min_big_cores) {
+        ok = false; reasons.push((vi ? "cần ≥ " : "needs ≥ ") + pack.min_big_cores + (vi ? " nhân lớn" : " big cores"));
+      }
+      return { ok: ok, reasons: reasons };
+    }
+    function capsText(caps, native) {
+      if (!native && !caps.total_ram_mb && !caps.cpu_cores) return t.packsNoCaps;
+      var bits = [];
+      if (caps.device_model) bits.push("📱 " + caps.device_model);
+      if (caps.total_ram_mb) {
+        bits.push("RAM " + gb(caps.total_ram_mb) + (caps.avail_ram_mb ? " (" + (vi ? "còn " : "free ") + gb(caps.avail_ram_mb) + ")" : ""));
+      }
+      if (caps.cpu_cores) bits.push(caps.cpu_cores + (vi ? " nhân" : " cores") + (caps.big_cores ? " (" + caps.big_cores + (vi ? " lớn" : " big") + ")" : ""));
+      if (caps.free_storage_mb) bits.push((vi ? "trống " : "free ") + gb(caps.free_storage_mb));
+      if (caps.arch) bits.push(caps.arch);
+      if (caps.android_release) bits.push("Android " + caps.android_release + (caps.sdk_int ? " (SDK " + caps.sdk_int + ")" : ""));
+      return bits.join(" · ");
+    }
+    function render(catalog, info) {
+      if (!sheet.isConnected) return;
+      var caps = info.caps || {}, llm = info.llm, native = Boolean(info.native);
+      metaEl.textContent = capsText(caps, native);
+      var packs = (catalog && catalog.packs) || [];
+      var eligMap = {};
+      var suggestedAvail = [];
+      var suggestedPlanned = [];
+      packs.forEach(function (p) {
+        var ev = evaluate(p, caps, native);
+        eligMap[p.id] = ev;
+        var isInstalled = p.id === "llm_qwen3_17b_v2" && llm && llm.installed;
+        if (ev.ok && p.status === "available" && !isInstalled) suggestedAvail.push(p);
+        else if (ev.ok && p.status === "planned") suggestedPlanned.push(p);
+      });
+      var html = "";
+      if (suggestedAvail.length) {
+        html += '<div class="wt-pack-suggest">' + t.packsSuggestion + ": " + suggestedAvail.map(function (p) { return esc(txt(p, "name")); }).join(" · ") + '</div>';
+      } else if (suggestedPlanned.length) {
+        html += '<div class="wt-pack-suggest">' + t.packsSuggestion + " (" + t.packsPlanned + "): " + suggestedPlanned.map(function (p) { return esc(txt(p, "name")); }).join(" · ") + '</div>';
+      }
+      var cardsHtml = packs.map(function (p) {
+        var ev = eligMap[p.id];
+        var installed = p.id === "llm_qwen3_17b_v2" && llm && llm.installed;
+        var badge = p.status === "bundled" ? t.packsBundled
+          : (installed ? t.packsInstalled : (p.status === "available" ? t.packsAvailable : t.packsPlanned));
+        var icon = p.kind === "stt" ? "🎙️" : (p.kind === "tts" ? "🔊" : (p.kind === "llm" ? "🧠" : "📷"));
+        var reqMeta = [];
+        if (p.size_mb) reqMeta.push("~" + Number(p.size_mb).toFixed(p.size_mb >= 100 ? 0 : 1) + " MB");
+        if (p.min_ram_mb) reqMeta.push("RAM ≥ " + gb(p.min_ram_mb));
+        if (p.min_free_storage_mb) reqMeta.push((vi ? "trống ≥ " : "free ≥ ") + p.min_free_storage_mb + " MB");
+        if (p.min_big_cores) reqMeta.push("big ≥ " + p.min_big_cores);
+        var badgeCls = p.status === "bundled" || installed ? "ok" : (p.status === "planned" ? "soon" : "avail");
+        var stateTxt = ev.ok ? t.packsEligible : (t.packsNotEligible + (ev.reasons.length ? " — " + ev.reasons.join(" · ") : ""));
+        return '<div class="wt-pack-card ' + (ev.ok ? "eligible" : "ineligible") + '">' +
+          '<div class="wt-pack-head"><div class="wt-pack-name">' + icon + " " + esc(txt(p, "name")) + '</div>' +
+          '<span class="wt-pack-badge ' + badgeCls + '">' + badge + '</span></div>' +
+          '<div class="wt-pack-meta">' + esc(reqMeta.join(" · ")) + '</div>' +
+          '<div class="wt-pack-note">' + esc(txt(p, "note")) + '</div>' +
+          '<div class="wt-pack-state ' + (ev.ok ? "ok" : "warn") + '">' + esc(stateTxt) + '</div>' +
+          (p.id === "llm_qwen3_17b_v2" ? '<div class="wt-pack-meta">' + esc(t.packsAiHint) + '</div>' : '') +
+          '</div>';
+      }).join("");
+      listEl.innerHTML = html + cardsHtml;
+    }
+    var busy = false;
+    function load() {
+      if (busy) return;
+      busy = true;
+      metaEl.textContent = t.packsChecking;
+      Promise.all([fetchOfflinePackCatalog(), getPackDeviceInfo()]).then(function (res) {
+        render(res[0], res[1]);
+      }).catch(function (err) {
+        if (metaEl) metaEl.textContent = "⚠️ " + String(err && err.message ? err.message : err);
+      }).finally(function () { busy = false; });
+    }
+    if (refreshBtn) refreshBtn.addEventListener("click", load);
+    load();
+  }
+
+  /* ── 5-Tab Native Bottom Navigation Bar ── */
+  function isChatOpen() {
+    var dr = document.getElementById("wt-chat-drawer");
+    return Boolean(dr && dr.classList.contains("open"));
+  }
+
+  function toggleChat(forceOpen) {
+    if (window.WaterTechChat) {
+      if (forceOpen === true && typeof window.WaterTechChat.open === "function") {
+        window.WaterTechChat.open();
+        return;
+      }
+      if (forceOpen === false && typeof window.WaterTechChat.close === "function") {
+        window.WaterTechChat.close();
+        return;
+      }
+    }
+    var aiBtn = document.getElementById("topbar-ai-btn") || document.getElementById("wt-chat-fab");
+    if (aiBtn) aiBtn.click();
+  }
+
+  function syncActiveTab(overrideId) {
+    var bar = document.getElementById("wt-app-tabbar");
+    if (!bar) return;
+    var activeId = overrideId;
+    if (!activeId) {
+      var fieldOpen = Boolean(window.WaterTechFieldToolkit && typeof window.WaterTechFieldToolkit.isOpen === "function" && window.WaterTechFieldToolkit.isOpen());
+      if (fieldOpen) {
+        activeId = "field";
+      } else if (isChatOpen()) {
+        activeId = "ai";
+      } else {
+        var iframe = document.getElementById("lab-iframe");
+        var overlay = document.getElementById("lab-stage-overlay");
+        var src = (overlay && overlay.classList.contains("open") && iframe) ? (iframe.getAttribute("src") || "") : "";
+        if (src.indexOf("study_pack.html") !== -1 || location.pathname.indexOf("study_pack.html") !== -1) {
+          activeId = "study";
+        } else if (src.indexOf("custom_process_builder.html") !== -1) {
+          activeId = "builder";
+        } else {
+          activeId = "labs";
+        }
+      }
+    }
+    bar.querySelectorAll(".wt-tab-btn").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-tab") === activeId);
+    });
+  }
+
+  function updateTabLabels() {
+    var bar = document.getElementById("wt-app-tabbar");
+    if (!bar) return;
+    var t = uiText();
+    var map = { labs: t.labs, study: t.study, builder: t.builder, field: t.field, ai: t.ai };
+    bar.querySelectorAll(".wt-tab-btn").forEach(function (b) {
+      var lbl = b.querySelector(".wt-tab-lbl");
+      var key = b.getAttribute("data-tab");
+      if (lbl && map[key]) lbl.textContent = map[key];
+    });
+    renderRoleWorkspace();
+    applyRoleLabFilter();
+  }
+
+  function mountBottomTabBar() {
+    if (isIframe || document.getElementById("wt-app-tabbar")) return;
+    var t = uiText();
+    var bar = document.createElement("nav");
+    bar.id = "wt-app-tabbar";
+    bar.setAttribute("aria-label", "Primary App Navigation");
+    bar.innerHTML =
+      '<button type="button" class="wt-tab-btn active" data-tab="labs"><span class="wt-tab-ico">🔬</span><span class="wt-tab-lbl">' + t.labs + '</span></button>' +
+      '<button type="button" class="wt-tab-btn" data-tab="study"><span class="wt-tab-ico">📘</span><span class="wt-tab-lbl">' + t.study + '</span></button>' +
+      '<button type="button" class="wt-tab-btn" data-tab="builder"><span class="wt-tab-ico">🏗️</span><span class="wt-tab-lbl">' + t.builder + '</span></button>' +
+      '<button type="button" class="wt-tab-btn" data-tab="field"><span class="wt-tab-ico">🧰</span><span class="wt-tab-lbl">' + t.field + '</span></button>' +
+      '<button type="button" class="wt-tab-btn" data-tab="ai"><span class="wt-tab-ico">🤖</span><span class="wt-tab-lbl">' + t.ai + '</span></button>';
+
+    bar.addEventListener("click", function (e) {
+      var btn = e.target.closest(".wt-tab-btn");
+      if (!btn) return;
+      var tab = btn.getAttribute("data-tab");
+      closeSettingsSheet();
+      if (tab === "field") {
+        if (isChatOpen()) toggleChat(false);
+        if (window.WaterTechFieldToolkit && typeof window.WaterTechFieldToolkit.isOpen === "function") {
+          if (window.WaterTechFieldToolkit.isOpen()) window.WaterTechFieldToolkit.close();
+          else window.WaterTechFieldToolkit.open("camera");
+        }
+        setTimeout(syncActiveTab, 60);
+        return;
+      }
+      if (window.WaterTechFieldToolkit && typeof window.WaterTechFieldToolkit.isOpen === "function" && window.WaterTechFieldToolkit.isOpen()) {
+        window.WaterTechFieldToolkit.close();
+      }
+      if (tab === "ai") {
+        toggleChat();
+        setTimeout(syncActiveTab, 80);
+        return;
+      }
+      if (isChatOpen()) toggleChat(false);
+      if (tab === "labs") {
+        closeAppStage();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (tab === "study") {
+        var spLang = getLang().startsWith("vi") ? "vi" : "en";
+        openInAppStage("study_pack.html?lang=" + spLang);
+      } else if (tab === "builder") {
+        openInAppStage("simulations/custom_process_builder.html?view=3d");
+      }
+      setTimeout(syncActiveTab, 120);
+    });
+
+    document.body.appendChild(bar);
+    syncActiveTab();
+
+    // Smart Android Back handler: Field Toolkit -> Modals -> Settings Sheet -> AI Chat -> Lab Overlay -> Home (false)
+    window.__wtHandleAndroidBack = function () {
+      try {
+        if (window.WaterTechFieldToolkit && typeof window.WaterTechFieldToolkit.isOpen === "function" && window.WaterTechFieldToolkit.isOpen()) {
+          window.WaterTechFieldToolkit.close();
+          return true;
+        }
+        var popIds = ["wt-dossier-vip-modal", "wt-dwg-picker-modal", "wt-est-picker-modal"];
+        for (var i = 0; i < popIds.length; i++) {
+          var pop = document.getElementById(popIds[i]);
+          if (pop) { pop.remove(); return true; }
+        }
+        var vipBd = document.getElementById("wt-vip-backdrop");
+        if (vipBd && vipBd.classList.contains("open")) {
+          var vc = vipBd.querySelector(".wt-vm-close, #wt-vip-close");
+          if (vc) vc.click(); else vipBd.classList.remove("open");
+          return true;
+        }
+        var radioPanel = document.getElementById("wt-radio-panel");
+        if (radioPanel && radioPanel.classList.contains("open")) {
+          radioPanel.classList.remove("open");
+          return true;
+        }
+        var setBd = document.getElementById("wt-settings-backdrop");
+        if (setBd && setBd.classList.contains("open")) {
+          closeSettingsSheet();
+          return true;
+        }
+        if (isChatOpen()) {
+          toggleChat(false);
+          return true;
+        }
+        var overlay = document.getElementById("lab-stage-overlay");
+        if (overlay && overlay.classList.contains("open")) {
+          if (overlay.classList.contains("lab-fs")) {
+            overlay.classList.remove("lab-fs");
+            document.body.classList.remove("wt-ci-fs-active");
+            return true;
+          }
+          var backBtn = document.getElementById("lab-back-btn");
+          if (backBtn) backBtn.click();
+          else overlay.classList.remove("open");
+          syncActiveTab();
+          return true;
+        }
+      } catch (_) {}
+      return false;
+    };
+
+    // Deep-link straight into Study Pack, Builder, AI Tutor, or Field Toolkit when user taps a notification or widget
+    window.__wtOpenFromNotification = function (targetTab) {
+      if (targetTab === "sv30" || targetTab === "field") {
+        if (isChatOpen()) toggleChat(false);
+        closeSettingsSheet();
+        if (window.WaterTechFieldToolkit && typeof window.WaterTechFieldToolkit.open === "function") {
+          window.WaterTechFieldToolkit.open(targetTab === "sv30" ? "logs" : "camera");
+          return;
+        }
+        openSettingsSheet();
+        return;
+      }
+      if (targetTab === "ai") {
+        closeSettingsSheet();
+        toggleChat(true);
+        return;
+      }
+      var tab = targetTab === "builder" ? "builder" : "study";
+      closeSettingsSheet();
+      if (isChatOpen()) toggleChat(false);
+      var btn = bar.querySelector('.wt-tab-btn[data-tab="' + tab + '"]');
+      if (btn) btn.click();
+    };
+    window.addEventListener("watertech:sv30change", function () {
+      var bd = document.getElementById("wt-settings-backdrop");
+      if (bd && bd.classList.contains("open")) renderSettingsSheetContent();
+    });
+    window.addEventListener("watertech:bgaudiostop", function () {
+      var bd = document.getElementById("wt-settings-backdrop");
+      if (bd && bd.classList.contains("open")) renderSettingsSheetContent();
+    });
+    window.addEventListener("watertech:notifyperm", function (ev) {
+      try {
+        var ifr = document.getElementById("lab-iframe");
+        if (ifr && ifr.contentWindow) {
+          ifr.contentWindow.dispatchEvent(new CustomEvent("watertech:notifyperm", { detail: ev.detail || {} }));
+        }
+      } catch (_) {}
+    });
+    try {
+      if (window.WaterTechNotify && typeof window.WaterTechNotify.getPendingTab === "function") {
+        var pending = String(window.WaterTechNotify.getPendingTab() || "").trim();
+        if (pending) {
+          setTimeout(function () { window.__wtOpenFromNotification(pending); }, 260);
+        }
+      }
+    } catch (_) {}
+  }
+
+  function mountSearchAndHomePolish() {
+    var searchInput = document.getElementById("lab-search");
+    var resultMeta = document.getElementById("result-meta");
+
+    // Wrap #result-meta with a 1-tap Clear Filter pill
+    var clearBtn = document.getElementById("wt-quick-clear-filter");
+    if (resultMeta && !clearBtn) {
+      var row = document.createElement("div");
+      row.className = "wt-meta-row";
+      resultMeta.parentNode.insertBefore(row, resultMeta);
+      row.appendChild(resultMeta);
+
+      clearBtn = document.createElement("button");
+      clearBtn.id = "wt-quick-clear-filter";
+      clearBtn.type = "button";
+      clearBtn.textContent = getLang().startsWith("vi") ? "✕ Xóa lọc" : "✕ Clear";
+      clearBtn.addEventListener("click", function () {
+        var resetBtn = document.getElementById("reset-filters-btn");
+        if (resetBtn) {
+          resetBtn.click();
+        } else if (searchInput) {
+          searchInput.value = "";
+          searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+        document.body.classList.remove("wt-searching", "wt-search-open");
+        syncSearchAndFilterState();
+      });
+      row.appendChild(clearBtn);
+    }
+
+    function syncSearchAndFilterState() {
+      var q = searchInput ? (searchInput.value || "").trim() : "";
+      document.body.classList.toggle("wt-searching", q.length > 0);
+      if (clearBtn) {
+        clearBtn.textContent = getLang().startsWith("vi") ? "✕ Xóa lọc" : "✕ Clear";
+        var activeTab = document.querySelector(".tab-btn.active");
+        var nonAllCat = Boolean(activeTab && activeTab.getAttribute("data-cat") && activeTab.getAttribute("data-cat") !== "all");
+        var activePath = Boolean(document.querySelector(".path-card.active"));
+        clearBtn.classList.toggle("show", q.length > 0 || nonAllCat || activePath);
+      }
+      applyRoleLabFilter();
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener("input", function () {
+        syncSearchAndFilterState();
+        if (searchInput.value.trim().length > 0) {
+          closeSettingsSheet();
+          if (isChatOpen()) toggleChat(false);
+          window.scrollTo({ top: 0, behavior: "auto" });
+        }
+      });
+      searchInput.addEventListener("search", syncSearchAndFilterState);
+    }
+
+    document.querySelectorAll(".tab-btn, .path-card").forEach(function (el) {
+      el.addEventListener("click", function () {
+        setTimeout(syncSearchAndFilterState, 20);
+      });
+    });
+
+    window.addEventListener("watertech:langchange", syncSearchAndFilterState);
+    syncSearchAndFilterState();
+  }
+
+  function wireInteractions() {
+    // Track clicked lab cards for Recently Opened strip & keep study_pack inside unified app overlay
+    document.addEventListener("click", function (e) {
+      var link = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+      if (link) {
+        var href = link.getAttribute("href") || "";
+        if (href.indexOf("simulations/") === 0 && href.indexOf(".html") !== -1) {
+          var card = link.closest(".card");
+          var h2 = card && card.querySelector("h2");
+          recordRecentLab(href, (h2 && h2.textContent) || link.textContent);
+          setTimeout(syncActiveTab, 160);
+        } else if (!isIframe && href.indexOf("study_pack.html") !== -1) {
+          e.preventDefault();
+          openInAppStage(href);
+        }
+        return;
+      }
+
+      // Full-card tap target on mobile/tablet (except Ask AI button)
+      if (!isIframe && e.target && e.target.closest) {
+        if (e.target.closest("button, input, select, textarea")) return;
+        var tappedCard = e.target.closest("#lab-grid .card");
+        if (tappedCard) {
+          var primaryLink = tappedCard.querySelector('a[href^="simulations/"]');
+          if (primaryLink) primaryLink.click();
+        }
+      }
+    }, true);
+
+    window.addEventListener("watertech:fieldtoolkit", function () {
+      syncActiveTab();
+    });
+
+    window.addEventListener("watertech:langchange", function () {
+      updateTabLabels();
+      renderRecentStrip();
+      polishChatStrings();
+    });
+
+    window.addEventListener("watertech:vipchange", function () {
+      var bd = document.getElementById("wt-settings-backdrop");
+      if (bd && bd.classList.contains("open")) renderSettingsSheetContent();
+    });
+
+    window.addEventListener("watertech:themechange", function () {
+      var bd = document.getElementById("wt-settings-backdrop");
+      if (bd && bd.classList.contains("open")) renderSettingsSheetContent();
+    });
+
+    window.addEventListener("message", function (ev) {
+      if (ev && ev.data && ev.data.type === "wt:canvas-fs") {
+        document.body.classList.toggle("wt-ci-fs-active", Boolean(ev.data.active));
+      }
+    });
+
+    // Observe chat drawer & lab overlay state changes for instant active-tab highlight & full-width recovery
+    var wasChatOpen = isChatOpen();
+    var obs = new MutationObserver(function () {
+      var nowChatOpen = isChatOpen();
+      if (wasChatOpen && !nowChatOpen) {
+        try {
+          if (document.activeElement && typeof document.activeElement.blur === "function") {
+            document.activeElement.blur();
+          }
+          document.body.style.paddingRight = "0px";
+          window.scrollTo(0, window.scrollY);
+          requestAnimationFrame(function () {
+            window.scrollTo(0, window.scrollY);
+            window.dispatchEvent(new Event("resize"));
+          });
+        } catch (_) {}
+      }
+      wasChatOpen = nowChatOpen;
+      syncActiveTab();
+      polishChatStrings();
+    });
+    obs.observe(document.body, { attributes: true, attributeFilter: ["class"], subtree: false });
+
+    // Light periodic check for OTA green dot badge on Settings tab
+    setTimeout(function () {
+      if (window.WaterTechOTA && typeof window.WaterTechOTA.status === "function") {
+        window.WaterTechOTA.status().then(function (st) {
+          var dot = document.getElementById("wt-ota-dot");
+          if (dot && st && st.has_pending_reload) dot.classList.add("show");
+        }).catch(function () {});
+      }
+    }, 5500);
+  }
+
+  function lockHubViewport() {
+    if (isIframe) return;
+    try {
+      var meta = document.querySelector('meta[name="viewport"]');
+      if (meta) {
+        meta.setAttribute("content", "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover");
+      }
+    } catch (_) {}
+  }
+
+  function initBuilderMobileLayout() {
+    if (!document.body || !document.body.classList.contains("wt-page-builder")) return;
+    if (window.innerWidth > 920) return;
+
+    function expandControlsCleanly() {
+      var ctrl = document.getElementById("controls");
+      var deck = document.getElementById("wbDeck");
+      var hud = document.getElementById("stageHud");
+      var ctrlBtn = document.getElementById("mobTogCtrl");
+      var allHidden = Boolean(
+        ctrl && ctrl.classList.contains("mob-hidden") &&
+        (!deck || deck.classList.contains("mob-hidden")) &&
+        (!hud || hud.classList.contains("mob-hidden"))
+      );
+      if (allHidden) {
+        // Toggle classes directly (avoiding mobTogCtrl.click()'s smooth scrollIntoView which scrolls past the top diagram)
+        ctrl.classList.remove("mob-hidden");
+        if (ctrlBtn) ctrlBtn.classList.add("active");
+        window.scrollTo(0, 0);
+      }
+      window.dispatchEvent(new Event("resize"));
+    }
+
+    setTimeout(expandControlsCleanly, 140);
+    setTimeout(function () { window.dispatchEvent(new Event("resize")); }, 420);
+  }
+
+  function initTactileLabHaptics() {
+    var lastTickMs = 0;
+    var lastWarnMs = 0;
+    function fireHaptic(kind) {
+      try {
+        var nat = (window.top && window.top.WaterTechNative) || window.WaterTechNative;
+        if (!nat || !nat.isAvailable()) return;
+        if (typeof nat.vibratePattern === "function") nat.vibratePattern(kind);
+        else if (typeof nat.vibrate === "function") nat.vibrate(kind === "warn" ? 40 : 12);
+      } catch (_) {}
+    }
+    document.addEventListener("input", function (e) {
+      var el = e.target;
+      if (!el || el.tagName !== "INPUT" || el.type !== "range") return;
+      var now = Date.now();
+      if (now - lastTickMs > 180) {
+        lastTickMs = now;
+        fireHaptic("tick");
+      }
+      if (now - lastWarnMs > 2600) {
+        setTimeout(function () {
+          var danger = document.querySelector(".alert-danger, .status-danger, .badge-danger, .alarm-active, [data-alarm='1']");
+          if (danger && danger.offsetParent !== null) {
+            lastWarnMs = Date.now();
+            fireHaptic("warn");
+          }
+        }, 60);
+      }
+    }, true);
+    document.addEventListener("click", function (e) {
+      var t = e.target && e.target.closest ? e.target.closest(".quiz-opt, .sc-flip-btn, .sc-rate-btn, .btn-primary") : null;
+      if (t) fireHaptic("tick");
+    }, true);
+  }
+
+  function initOfflineAiProChatHook() {
+    if (window.__WT_AIPRO_CHAT_HOOK__) return;
+    window.__WT_AIPRO_CHAT_HOOK__ = true;
+    var api = (window.top && window.top.WaterTechOfflinePro) || window.WaterTechOfflinePro;
+    if (!api || typeof api.generate !== "function") return;
+
+    function detectLangSimple(q) {
+      var raw = String(q || "");
+      if (/[\u0600-\u06FF]/.test(raw)) return "ar";
+      if (/[\u3040-\u30FF]/.test(raw)) return "ja";
+      if (/[\u4E00-\u9FFF]/.test(raw)) return String(localStorage.getItem("wt_lang") || "").startsWith("ja") ? "ja" : "zh";
+      if (/[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]/i.test(raw)) return "vi";
+      var ul = String(localStorage.getItem("wt_lang") || "en").slice(0, 2);
+      return ["en", "vi", "es", "ja", "zh", "ar"].indexOf(ul) >= 0 ? ul : "en";
+    }
+
+    async function buildRagContext(query, lang) {
+      try {
+        var kbRes = await fetch("assets/public_kb.json");
+        if (!kbRes.ok) return "";
+        var kb = await kbRes.json();
+        var cards = (kb && kb.cards) || [];
+        var byId = {};
+        for (var i = 0; i < cards.length; i++) byId[cards[i].id] = cards[i];
+
+        var ids = [];
+        if (window.WaterTechKbRouter && typeof window.WaterTechKbRouter.preload === "function") {
+          await window.WaterTechKbRouter.preload();
+          if (window.WaterTechKbRouter.isReady()) {
+            var hits = window.WaterTechKbRouter.search(query, 2) || [];
+            for (var h = 0; h < hits.length; h++) ids.push(hits[h].id);
+          }
+        }
+        var pack = null;
+        if (lang === "es" || lang === "ja" || lang === "zh" || lang === "ar") {
+          try {
+            var pr = await fetch("assets/i18n/kb_" + lang + ".json?v=1");
+            if (pr.ok) { var pd = await pr.json(); pack = pd && pd.cards; }
+          } catch (_) {}
+        }
+        if (!ids.length) {
+          var ql = query.toLowerCase();
+          var scored = cards.map(function (c) {
+            var hay = ((c.title || "") + " " + (c.title_vi || "") + " " + (c.constants || "")).toLowerCase();
+            var s = 0;
+            ql.split(/\s+/).forEach(function (w) { if (w.length >= 2 && hay.indexOf(w) >= 0) s++; });
+            return { id: c.id, s: s };
+          }).filter(function (x) { return x.s > 0; }).sort(function (a, b) { return b.s - a.s; }).slice(0, 2);
+          ids = scored.map(function (x) { return x.id; });
+        }
+        // Mirror QLoRA v2 training/eval snippet format (build_qwen3_sft_v2.py):
+        // "[n] Title: summary (constants)", summary <=180 chars, constants <=140 chars, never mid-number.
+        function wtSafeCut(raw, limit) {
+          var str = String(raw || "").trim();
+          if (str.length <= limit) return str;
+          var cut = str.slice(0, limit);
+          var cands = [cut.lastIndexOf(" · "), cut.lastIndexOf("; "), cut.lastIndexOf(". "), cut.lastIndexOf(", "), cut.lastIndexOf(" ")];
+          var m = -1;
+          for (var ci = 0; ci < cands.length; ci++) if (cands[ci] > m) m = cands[ci];
+          if (m > limit * 0.5) cut = cut.slice(0, m);
+          return cut.replace(/[ ,;·:\-]+$/, "");
+        }
+        function wtStripNum(raw) { return String(raw || "").replace(/^\s*\d+[.)]\s+/, "").trim(); }
+        var parts = [];
+        for (var k = 0; k < ids.length && k < 2; k++) {
+          var c = byId[ids[k]];
+          if (!c) continue;
+          var tr = pack && pack[c.id];
+          var ttl = wtStripNum(tr ? tr.t : (lang === "vi" && c.title_vi ? c.title_vi : c.title));
+          var sum = wtSafeCut(tr ? tr.s : (lang === "vi" && c.summary_vi ? c.summary_vi : c.summary), 180);
+          var cst = wtSafeCut(tr ? tr.c : (lang === "vi" && c.constants_vi ? c.constants_vi : c.constants), 140);
+          parts.push("[" + (k + 1) + "] " + ttl + ": " + sum + (cst ? (" (" + cst + ")") : ""));
+        }
+        if (!parts.length) return "";
+        // Same guard line used in QLoRA v2 training/eval prompts
+        var guard = (lang === "vi")
+          ? "Thuật ngữ chuẩn: MLSS=khối lượng chất rắn lơ lửng (mg/L), KHÔNG dùng 'nhiệt lượng'; SVI=chỉ số thể tích bùn (mL/g). Chỉ nêu số liệu có trong mục [1]-" + parts.length + ", trả lời tối đa 3 câu ngắn."
+          : "Use exact units from [1]-" + parts.length + " only; max 3 concise sentences; never invent formulas or limits.";
+        var ctxOut = guard + "\n" + parts.join("\n");
+        return ctxOut.length > 920 ? ctxOut.slice(0, 920) : ctxOut;
+      } catch (_) {
+        return "";
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>]/g, function (c) {
+        return c === "&" ? "&amp;" : (c === "<" ? "&lt;" : "&gt;");
+      });
+    }
+
+    document.addEventListener("submit", function (e) {
+      var form = e.target;
+      if (!form || form.id !== "wt-form") return;
+      if (navigator.onLine !== false) return; // Online -> let Gemini Deep RAG handle it!
+      if (localStorage.getItem("wt_offline_pro_enabled_v1") === "0") return;
+      var hasVip = false;
+      try { hasVip = Boolean(localStorage.getItem("wt_pro_key")); } catch (_) {}
+      if (!hasVip) return;
+
+      var input = document.getElementById("wt-input");
+      var msgBox = document.getElementById("wt-messages");
+      var q = input ? input.value.trim() : "";
+      if (!q || !msgBox) return;
+
+      // Synchronous intercept only if model is known-installed from cached check
+      if (!window.__WT_AIPRO_INSTALLED__) return;
+
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      input.value = "";
+
+      var lang = detectLangSimple(q);
+      var reqId = "aipro-" + Date.now();
+
+      var userDiv = document.createElement("div");
+      userDiv.className = "wt-msg user";
+      userDiv.textContent = q;
+      msgBox.appendChild(userDiv);
+
+      var botDiv = document.createElement("div");
+      botDiv.className = "wt-msg bot";
+      botDiv.innerHTML =
+        '<div style="font-size:11px;font-weight:700;opacity:.85;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+          '<span>🧠 WaterTech Qwen3-1.7B v2 Offline Pro + RAG (0 mạng)</span>' +
+          '<button type="button" data-stop="1" style="border:1px solid #475569;background:transparent;color:inherit;border-radius:999px;padding:2px 8px;font-size:11px;cursor:pointer;">⏹ Dừng</button>' +
+        '</div>' +
+        '<div data-body="1" style="white-space:pre-wrap;line-height:1.5;">⏳ ' + (lang === "vi" ? "Đang nạp ngữ cảnh & suy luận trên máy…" : "Loading RAG context & thinking on device…") + '</div>' +
+        '<div data-meta="1" style="font-size:11px;opacity:.7;margin-top:6px;"></div>';
+      msgBox.appendChild(botDiv);
+      msgBox.scrollTop = msgBox.scrollHeight;
+
+      var bodyEl = botDiv.querySelector("[data-body]");
+      var metaEl = botDiv.querySelector("[data-meta]");
+      var stopBtn = botDiv.querySelector("[data-stop]");
+      if (stopBtn) stopBtn.addEventListener("click", function () { api.stop(); });
+
+      var acc = "";
+      var unlistenTok = null;
+      api.onToken(function (ev) {
+        if (!ev || ev.request_id !== reqId) return;
+        acc += String(ev.delta || "");
+        bodyEl.textContent = acc;
+        msgBox.scrollTop = msgBox.scrollHeight;
+      }).then(function (fn) { unlistenTok = fn; });
+
+      buildRagContext(q, lang).then(function (ctx) {
+        return api.generate({
+          request_id: reqId,
+          query: q,
+          context: ctx,
+          lang: lang,
+          max_tokens: 320,
+          temperature: 0
+        });
+      }).then(function (done) {
+        if (stopBtn) stopBtn.style.display = "none";
+        if (done && done.text) bodyEl.innerHTML = escapeHtml(done.text).replace(/\n/g, "<br>");
+        if (metaEl && done) {
+          var disc = (lang === "vi")
+            ? " · ⚠️ Bản nháp AI offline — đối chiếu thẻ KB đã kiểm chứng."
+            : " · ⚠️ Offline AI draft — verify against the verified KB cards.";
+          metaEl.textContent = "⚡ " + (done.elapsed_ms / 1000).toFixed(1) + "s · " + Number(done.tok_per_sec || 0).toFixed(1) + " tok/s · " + done.tokens + " tokens" + (done.stopped ? " (stopped)" : "") + disc;
+        }
+      }).catch(function (err) {
+        if (stopBtn) stopBtn.style.display = "none";
+        bodyEl.textContent = "⚠️ " + String(err && err.message ? err.message : err);
+      }).finally(function () {
+        if (typeof unlistenTok === "function") { try { unlistenTok(); } catch (_) {} }
+      });
+    }, true);
+
+    // Refresh cached install flag silently on boot & every 15s
+    function syncFlag() {
+      api.status().then(function (st) {
+        window.__WT_AIPRO_INSTALLED__ = Boolean(st && st.installed);
+      }).catch(function () {});
+    }
+    syncFlag();
+    setInterval(syncFlag, 15000);
+  }
+
+  function boot() {
+    applyBodyClasses();
+    lockHubViewport();
+    patchPlaySafeVipModal();
+    polishChatStrings();
+    initTactileLabHaptics();
+    if (!isIframe) {
+      mountTopbarHelpers();
+      mountSearchAndHomePolish();
+      mountBottomTabBar();
+      renderRoleWorkspace();
+      applyRoleLabFilter();
+      renderRecentStrip();
+      wireInteractions();
+      initOfflineAiProChatHook();
+      setTimeout(polishChatStrings, 1200);
+    } else {
+      initBuilderMobileLayout();
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot, { once: true });
+  } else {
+    boot();
+  }
+})();
