@@ -1,89 +1,117 @@
-/* WaterTech Explained — Glove-Friendly Field UI (interactive labs only; never capture=1) */
-body:not(.capture-mode) .wt-glove-ctl {
+/* WaterTech Explained — Balanced Controls + Opt-In Field Engineer Mode v2
+ * Loaded by every interactive lab (never active in ?capture=1 broadcast renders).
+ * - Default mode (OFF): zero visual inflation, keeps each lab's native balanced layout.
+ * - Field Engineer Mode (body.wt-field-mode): compact uniform 44px glove steppers & balanced rows
+ *   with ZERO flex-basis vertical gap bugs (fixed from v1 `flex: 1 1 200px` inside column parents).
+ */
+
+/* Default Mode: wrapper stays invisible to layout, steppers hidden */
+.wt-glove-ctl {
+  display: contents;
+}
+
+.wt-glove-step {
+  display: none !important;
+}
+
+/* Field Engineer / Glove Mode (Opt-In via Settings -> Giao diện or Field Toolkit header) */
+body.wt-field-mode:not(.capture-mode) .wt-glove-ctl {
   display: flex;
   align-items: center;
   gap: 8px;
-  flex: 1 1 200px;
-  min-width: 0;
+  flex: 0 0 auto;
   width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  margin: 2px 0;
 }
 
-body:not(.capture-mode) .wt-glove-ctl input[type="range"] {
+body.wt-field-mode:not(.capture-mode) .wt-glove-ctl input[type="range"] {
   flex: 1 1 auto !important;
   width: auto !important;
-  min-width: 70px;
-  min-height: 44px;
+  min-width: 64px;
+  min-height: 40px;
+  height: 40px;
   margin: 0;
   touch-action: manipulation;
 }
 
-body:not(.capture-mode) .wt-glove-step {
+body.wt-field-mode:not(.capture-mode) .wt-glove-step {
+  display: inline-flex !important;
   flex: 0 0 auto;
-  width: 52px;
-  height: 52px;
-  min-width: 52px;
-  min-height: 52px;
-  border-radius: 12px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 10px;
   border: 1px solid rgba(56, 189, 248, 0.55);
-  background: rgba(14, 165, 233, 0.16);
+  background: rgba(14, 165, 233, 0.14);
   color: var(--fg, #eaf4fc);
-  font: 900 24px/1 system-ui, -apple-system, sans-serif;
-  display: inline-flex;
+  font: 800 20px/1 system-ui, -apple-system, sans-serif;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
+  padding: 0;
 }
 
-body:not(.capture-mode) .wt-glove-step:active {
-  background: rgba(14, 165, 233, 0.35);
+html[data-wt-mode="light"] body.wt-field-mode:not(.capture-mode) .wt-glove-step,
+html[data-theme="light"] body.wt-field-mode:not(.capture-mode) .wt-glove-step {
+  border-color: rgba(2, 132, 199, 0.42);
+  background: rgba(2, 132, 199, 0.1);
+  color: var(--fg, #0f172a);
+}
+
+body.wt-field-mode:not(.capture-mode) .wt-glove-step:active {
+  background: rgba(14, 165, 233, 0.32);
   transform: scale(0.96);
 }
 
-/* Larger touch targets for field/glove use */
-body:not(.capture-mode) .controls .btn,
-body:not(.capture-mode) .btn-row .btn,
-body:not(.capture-mode) .bottom-dock .btn,
-body:not(.capture-mode) .controls button,
-body:not(.capture-mode) .mode-btn,
-body:not(.capture-mode) .preset-btn {
-  min-height: 48px;
-  padding: 10px 14px !important;
-  font-size: 13.5px !important;
+/* Uniform, balanced touch targets ONLY in Field Engineer Mode */
+body.wt-field-mode:not(.capture-mode) .controls .btn,
+body.wt-field-mode:not(.capture-mode) .btn-row .btn,
+body.wt-field-mode:not(.capture-mode) .bottom-dock .btn,
+body.wt-field-mode:not(.capture-mode) .controls button,
+body.wt-field-mode:not(.capture-mode) .mode-btn,
+body.wt-field-mode:not(.capture-mode) .preset-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 12px !important;
+  font-size: 13px !important;
+  line-height: 1.2;
+  text-align: center;
   touch-action: manipulation;
 }
 
-body:not(.capture-mode) .controls label,
-body:not(.capture-mode) .controls strong {
-  font-size: 13.5px !important;
-  line-height: 1.3;
+body.wt-field-mode:not(.capture-mode) .preset-bar,
+body.wt-field-mode:not(.capture-mode) .btn-row {
+  align-items: stretch;
+  gap: 8px;
 }
 
-body:not(.capture-mode) input[type="number"],
-body:not(.capture-mode) input[type="text"],
-body:not(.capture-mode) select {
-  min-height: 48px;
-  font-size: 16px !important;
+body.wt-field-mode:not(.capture-mode) input[type="number"],
+body.wt-field-mode:not(.capture-mode) input[type="text"],
+body.wt-field-mode:not(.capture-mode) select {
+  min-height: 44px;
+  font-size: 15px !important;
   touch-action: manipulation;
 }
 
-body:not(.capture-mode) input[type="range"] {
+body.wt-field-mode:not(.capture-mode) input[type="range"] {
   touch-action: manipulation;
-}
-
-body:not(.capture-mode) .controls,
-body:not(.capture-mode) .bottom-dock .controls {
-  gap: 10px 12px;
 }
 
 @media (max-width: 560px) {
-  body:not(.capture-mode) .wt-glove-step {
-    width: 56px;
-    height: 56px;
-    min-width: 56px;
-    min-height: 56px;
-    font-size: 26px;
+  body.wt-field-mode:not(.capture-mode) .wt-glove-step {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    min-height: 46px;
+    font-size: 22px;
   }
 }

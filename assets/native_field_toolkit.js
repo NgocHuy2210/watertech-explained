@@ -1509,7 +1509,10 @@
       '<div class="wt-ft-sheet">' +
         '<div class="wt-ft-header">' +
           '<div class="wt-ft-title-wrap"><span class="wt-ft-badge">FIELD PRO</span><h3 id="wt-ft-title"></h3></div>' +
-          '<button type="button" class="wt-ft-close" id="wt-ft-close" aria-label="Close">✕</button>' +
+          '<div class="wt-ft-head-acts">' +
+            '<button type="button" class="wt-glove-chip" id="wt-ft-glove-toggle" aria-pressed="false"></button>' +
+            '<button type="button" class="wt-ft-close" id="wt-ft-close" aria-label="Close">✕</button>' +
+          '</div>' +
         '</div>' +
         '<div class="wt-ft-tabs" id="wt-ft-tabs"></div>' +
         '<div class="wt-ft-body" id="wt-ft-body"></div>' +
@@ -1521,6 +1524,42 @@
       if (e.target === el) closeToolkit();
     });
     el.querySelector("#wt-ft-close").addEventListener("click", closeToolkit);
+    var gloveBtn = el.querySelector("#wt-ft-glove-toggle");
+    function paintGloveChip() {
+      if (!gloveBtn) return;
+      var vi = isVi();
+      var on = false;
+      try {
+        on = (window.WaterTechFieldMode && typeof window.WaterTechFieldMode.isEnabled === "function")
+          ? window.WaterTechFieldMode.isEnabled()
+          : (localStorage.getItem("wt_field_mode_v1") === "1");
+      } catch (_) {}
+      gloveBtn.classList.toggle("active", on);
+      gloveBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      gloveBtn.textContent = on ? (vi ? "🧤 Nút lớn: BẬT" : "🧤 Glove: ON") : (vi ? "🧤 Nút lớn" : "🧤 Glove");
+      gloveBtn.title = vi ? "Bật/tắt chế độ nút lớn cho kỹ sư hiện trường (đeo găng tay)" : "Toggle large glove-friendly controls for field engineers";
+    }
+    if (gloveBtn) {
+      paintGloveChip();
+      gloveBtn.addEventListener("click", function () {
+        var cur = false;
+        try {
+          cur = (window.WaterTechFieldMode && typeof window.WaterTechFieldMode.isEnabled === "function")
+            ? window.WaterTechFieldMode.isEnabled()
+            : (localStorage.getItem("wt_field_mode_v1") === "1");
+        } catch (_) {}
+        var next = !cur;
+        if (window.WaterTechFieldMode && typeof window.WaterTechFieldMode.setEnabled === "function") {
+          window.WaterTechFieldMode.setEnabled(next);
+        } else {
+          try { localStorage.setItem("wt_field_mode_v1", next ? "1" : "0"); } catch (_) {}
+          document.body.classList.toggle("wt-field-mode", next);
+        }
+        haptic("tick");
+        paintGloveChip();
+      });
+      window.addEventListener("wt:field-mode", paintGloveChip);
+    }
 
     function wireFileInput(id) {
       var inp = el.querySelector("#" + id);
@@ -1607,8 +1646,8 @@
           '<textarea id="wt-ft-note" rows="2" placeholder="' + (vi ? "VD: SV30 sau 30p = 650 mL/L, nước trên trong, DO bể hiếu khí 1.8 mg/L" : "e.g. SV30 at 30 min = 650 mL/L, clear supernatant, DO = 1.8 mg/L") + '">' + esc(state.note) + '</textarea>' +
         '</div>' +
         (sensorSummary ? '<div class="wt-ft-attached-sensors">📎 ' + esc(sensorSummary) + ' <button type="button" id="wt-ft-clr-sens" class="wt-ft-link-btn">✕</button></div>' : '') +
-        '<div class="wt-ft-btn-row">' +
-          '<button type="button" class="wt-ft-btn primary" id="wt-ft-btn-cam">📷 ' + (vi ? "Chụp ảnh đóng dấu GPS" : "Capture GPS Photo") + '</button>' +
+        '<div class="wt-ft-btn-row cols-2">' +
+          '<button type="button" class="wt-ft-btn primary" id="wt-ft-btn-cam">📷 ' + (vi ? "Chụp ảnh GPS" : "GPS Photo") + '</button>' +
           '<button type="button" class="wt-ft-btn secondary" id="wt-ft-btn-gal">🖼️ ' + (vi ? "Chọn ảnh" : "Gallery") + '</button>' +
         '</div>' +
       '</div>' +
@@ -1627,13 +1666,13 @@
                   '<div class="wt-ft-cal-stat"><span>MLSS (mg/L)</span><input type="number" id="wt-ft-cal-mlss" value="' + state.mlssInput + '" min="200" max="15000" step="100" /></div>' +
                   '<div class="wt-ft-cal-stat"><span>SVI</span><strong id="wt-ft-cal-svi">' + Math.round((state.caliperSv30 * 1000) / Math.max(100, state.mlssInput)) + ' mL/g</strong></div>' +
                 '</div>' +
-                '<div class="wt-ft-btn-row" style="margin-top:8px;">' +
+                '<div class="wt-ft-btn-row cols-1" style="margin-top:8px;">' +
                   '<button type="button" class="wt-ft-btn primary" id="wt-ft-cal-run">✅ ' + (vi ? "Chẩn đoán SV30 Offline" : "Diagnose SV30 Offline") + '</button>' +
                 '</div>'
               : '<img id="wt-ft-photo-preview" class="wt-ft-photo" src="' + state.stampedPhotoUrl + '" alt="Stamped Field Photo" />') +
-            '<div class="wt-ft-btn-row" style="margin-top:10px;">' +
-              '<button type="button" class="wt-ft-btn offline" id="wt-ft-btn-offline">⚡ ' + (vi ? "AI Ảnh Offline" : "Offline AI Photo") + '</button>' +
-              '<button type="button" class="wt-ft-btn secondary" id="wt-ft-btn-caliper">📏 ' + (state.caliperOpen ? (vi ? "Ẩn thước SV30" : "Hide SV30 Ruler") : (vi ? "Thước SV30" : "SV30 Ruler")) + '</button>' +
+            '<div class="wt-ft-btn-row cols-3" style="margin-top:10px;">' +
+              '<button type="button" class="wt-ft-btn offline" id="wt-ft-btn-offline">⚡ ' + (vi ? "AI Ảnh Offline" : "Offline AI") + '</button>' +
+              '<button type="button" class="wt-ft-btn secondary" id="wt-ft-btn-caliper">📏 ' + (state.caliperOpen ? (vi ? "Ẩn thước SV30" : "Hide Ruler") : (vi ? "Thước SV30" : "SV30 Ruler")) + '</button>' +
               '<button type="button" class="wt-ft-btn gold" id="wt-ft-btn-ai">🤖 ' + (vi ? "AI Online" : "Online AI") + '</button>' +
               '<button type="button" class="wt-ft-btn primary" id="wt-ft-btn-pdf">📄 ' + (vi ? "Xuất PDF" : "Export PDF") + '</button>' +
               '<button type="button" class="wt-ft-btn secondary" id="wt-ft-btn-save">💾 ' + (vi ? "Lưu Log" : "Save Log") + '</button>' +
@@ -1810,14 +1849,14 @@
           '<div class="wt-ft-stat"><span>Avg</span><strong id="wt-ft-db-avg">' + (state.noiseAvg != null ? state.noiseAvg.toFixed(1) + " dB" : "--") + '</strong></div>' +
           '<div class="wt-ft-stat"><span>Peak</span><strong id="wt-ft-db-max">' + (state.noiseMax != null ? state.noiseMax.toFixed(1) + " dB" : "--") + '</strong></div>' +
         '</div>' +
-        '<div class="wt-ft-btn-row" style="justify-content:center;margin-top:12px;">' +
+        '<div class="wt-ft-btn-row cols-3" style="margin-top:12px;">' +
           '<button type="button" class="wt-ft-btn ' + (state.noiseRunning ? "gold" : "primary") + '" id="wt-ft-noise-toggle">' +
             (state.noiseRunning ? (vi ? "⏹ Dừng đo" : "⏹ Stop") : (vi ? "▶ Bắt đầu đo" : "▶ Start Meter")) +
           '</button>' +
           '<button type="button" class="wt-ft-btn secondary" id="wt-ft-noise-hold">' +
             (state.noiseHeld ? (vi ? "▶ Tiếp tục" : "▶ Resume") : (vi ? "⏸ Giữ số" : "⏸ Hold")) +
           '</button>' +
-          '<button type="button" class="wt-ft-btn secondary" id="wt-ft-noise-attach">📎 ' + (vi ? "Đính vào Báo cáo" : "Attach to Report") + '</button>' +
+          '<button type="button" class="wt-ft-btn secondary" id="wt-ft-noise-attach">📎 ' + (vi ? "Đính báo cáo" : "Attach") + '</button>' +
         '</div>' +
         '<div class="wt-ft-calib-row">' +
           '<label>' + (vi ? "Hiệu chuẩn Mic (Offset):" : "Mic Calibration Offset:") + ' <b id="wt-ft-off-lbl">' + (state.noiseOffset >= 0 ? "+" : "") + state.noiseOffset.toFixed(1) + ' dB</b></label>' +
@@ -1896,13 +1935,13 @@
           '<div class="wt-ft-stat"><span>' + (vi ? "Độ dốc ‰" : "Permille") + '</span><strong id="wt-ft-slope-pm">0.0‰</strong></div>' +
           '<div class="wt-ft-stat"><span>' + (vi ? "Tỷ lệ" : "Ratio") + '</span><strong id="wt-ft-slope-ratio">1 : ∞</strong></div>' +
         '</div>' +
-        '<div class="wt-ft-btn-row" style="justify-content:center;margin-top:12px;">' +
+        '<div class="wt-ft-btn-row cols-4" style="margin-top:12px;">' +
           '<button type="button" class="wt-ft-btn ' + (state.slopeRunning ? "gold" : "primary") + '" id="wt-ft-slope-toggle">' +
             (state.slopeRunning ? (vi ? "⏹ Dừng đo" : "⏹ Stop") : (vi ? "▶ Bắt đầu đo" : "▶ Start Level")) +
           '</button>' +
           '<button type="button" class="wt-ft-btn secondary" id="wt-ft-slope-zero">' + (state.zeroed ? (vi ? "↺ Hủy mốc 0" : "↺ Clear Zero") : (vi ? "🎯 Đặt mốc 0" : "🎯 Zero / Tare")) + '</button>' +
           '<button type="button" class="wt-ft-btn secondary" id="wt-ft-slope-hold">' + (state.slopeHeld ? (vi ? "▶ Tiếp tục" : "▶ Resume") : (vi ? "⏸ Giữ số" : "⏸ Hold")) + '</button>' +
-          '<button type="button" class="wt-ft-btn secondary" id="wt-ft-slope-attach">📎 ' + (vi ? "Đính vào Báo cáo" : "Attach") + '</button>' +
+          '<button type="button" class="wt-ft-btn secondary" id="wt-ft-slope-attach">📎 ' + (vi ? "Đính báo cáo" : "Attach") + '</button>' +
         '</div>' +
       '</div>';
 
@@ -1978,7 +2017,7 @@
                   : ("⏱️ Stage " + (sv30St.stage === 2 ? "2/2 (120m N₂)" : "1/2 (30m SV30)") + " · " + String(remMin).padStart(2, "0") + ":" + String(remSec).padStart(2, "0") + " left"))
             : (vi ? "Báo chuông/rung đúng phút 30 (đọc SV30) & phút 120 (kiểm tra bùn nổi N₂) kể cả khi khóa máy." : "Alerts at 30 min (SV30) & 120 min (Rising N₂ check) even with screen locked.")) +
         '</div>' +
-        '<div class="wt-ft-btn-row">' +
+        '<div class="wt-ft-btn-row ' + (!sv30Active ? "cols-timer" : "cols-1") + '">' +
           (!sv30Active
             ? '<button type="button" class="wt-ft-btn primary" id="wt-ft-sv30-go">▶ ' + (vi ? "Chạy SV30 (30p + 120p)" : "Start SV30 (30m + 120m)") + '</button>' +
               '<button type="button" class="wt-ft-btn secondary" id="wt-ft-sv30-test">⚡ ' + (vi ? "Thử 1p" : "1m Demo") + '</button>'
@@ -1996,7 +2035,7 @@
         '<div id="wt-ft-svi-warn" role="alert" style="display:none;margin-top:8px;padding:8px 10px;border-radius:10px;background:#fef2f2;border:1.5px solid #dc2626;color:#991b1b;font-size:13px;font-weight:700;line-height:1.4;"></div>' +
         '<div id="wt-ft-svi-verdict" class="wt-ft-footnote" style="margin-top:6px;font-weight:700;">' + sviVerdict + '</div>' +
         '<div class="wt-ft-footnote" style="margin-top:4px;">SVI = SV30 (mL/L) × 1000 / MLSS (mg/L) → mL/g</div>' +
-        '<div class="wt-ft-btn-row" style="margin-top:10px;">' +
+        '<div class="wt-ft-btn-row cols-1" style="margin-top:10px;">' +
           '<button type="button" class="wt-ft-btn primary" id="wt-ft-svi-save">💾 ' + (vi ? "Lưu ca trực" : "Save Round") + '</button>' +
         '</div>' +
       '</div>' +
@@ -2005,7 +2044,7 @@
         '<div class="wt-ft-sub">🔄 ' + (vi ? "ĐỔI ĐƠN VỊ & TẢI LƯỢNG (8,34 · OFFLINE)" : "UNIT & MASS-LOAD CONVERTER (8.34 · OFFLINE)") + '</div>' +
         '<div class="wt-ft-svi-row" style="margin-top:8px;">' +
           '<div><label>' + (vi ? "Lưu lượng Q" : "Flow Q") + '</label><input type="number" id="wt-ft-uc-q" value="' + (state.ucFlow != null ? state.ucFlow : 1) + '" min="0" step="0.1" inputmode="decimal" /></div>' +
-          '<div><label>' + (vi ? "Đơn vị Q" : "Flow Unit") + '</label><select id="wt-ft-uc-unit" style="width:100%;min-height:52px;padding:8px 10px;border-radius:10px;border:1px solid #cbd5e1;font-size:15px;font-weight:700;background:#fff;color:#0f172a;">' +
+          '<div><label>' + (vi ? "Đơn vị Q" : "Flow Unit") + '</label><select id="wt-ft-uc-unit" class="wt-ft-select">' +
             '<option value="mgd"' + ((state.ucUnit || "m3d") === "mgd" ? " selected" : "") + '>MGD</option>' +
             '<option value="m3h"' + ((state.ucUnit || "m3d") === "m3h" ? " selected" : "") + '>m³/h</option>' +
             '<option value="m3d"' + ((state.ucUnit || "m3d") === "m3d" ? " selected" : "") + '>m³/d</option>' +
@@ -2014,7 +2053,7 @@
           '<div><label>' + (vi ? "Nồng độ (mg/L)" : "Conc (mg/L)") + '</label><input type="number" id="wt-ft-uc-c" value="' + (state.ucConc != null ? state.ucConc : 200) + '" min="0" step="10" inputmode="decimal" /></div>' +
         '</div>' +
         '<div id="wt-ft-uc-warn" role="alert" style="display:none;margin-top:8px;padding:8px 10px;border-radius:10px;background:#fef2f2;border:1.5px solid #dc2626;color:#991b1b;font-size:13px;font-weight:700;"></div>' +
-        '<div id="wt-ft-uc-out" class="wt-ft-footnote" style="margin-top:8px;line-height:1.55;font-size:13.5px;color:#0f172a;"></div>' +
+        '<div id="wt-ft-uc-out" class="wt-ft-uc-out"></div>' +
         '<div class="wt-ft-footnote" style="margin-top:4px;">' + (vi ? "1 MGD = 3.785,41 m³/d = 157,73 m³/h = 694,44 gpm · lb/day = Q(MGD)×C(mg/L)×8,34 · kg/day = Q(m³/d)×C(mg/L)/1000" : "1 MGD = 3,785.41 m³/d = 157.73 m³/h = 694.44 gpm · lb/day = Q(MGD)×C(mg/L)×8.34 · kg/day = Q(m³/d)×C(mg/L)/1000") + '</div>' +
       '</div>' +
 

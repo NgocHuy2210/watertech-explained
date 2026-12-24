@@ -21,7 +21,50 @@
   var isPlaySafe = Boolean(window.__WT_PLAY_SAFE__);
   var RECENT_KEY = "wt_mobile_recent_labs_v1";
   var ROLE_KEY = "wt_user_role_v1";
+  var FIELD_MODE_KEY = "wt_field_mode_v1";
   var roleShowAll = false;
+
+  function isFieldMode() {
+    try {
+      return localStorage.getItem(FIELD_MODE_KEY) === "1";
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function applyFieldModeClass(enabled) {
+    var on = Boolean(enabled);
+    if (document.body) document.body.classList.toggle("wt-field-mode", on);
+    if (document.documentElement) {
+      document.documentElement.setAttribute("data-wt-field-mode", on ? "on" : "off");
+    }
+  }
+
+  function broadcastFieldMode(enabled) {
+    var on = Boolean(enabled);
+    var iframe = document.getElementById("lab-iframe");
+    if (iframe && iframe.contentWindow) {
+      try {
+        iframe.contentWindow.postMessage({ type: "wt:field-mode", enabled: on }, "*");
+      } catch (_) {}
+    }
+    try {
+      window.dispatchEvent(new CustomEvent("wt:field-mode", { detail: { enabled: on } }));
+    } catch (_) {}
+  }
+
+  function setFieldMode(enabled) {
+    var on = Boolean(enabled);
+    try { localStorage.setItem(FIELD_MODE_KEY, on ? "1" : "0"); } catch (_) {}
+    applyFieldModeClass(on);
+    broadcastFieldMode(on);
+    if (!isIframe) renderRoleWorkspace();
+  }
+
+  window.WaterTechFieldMode = {
+    isEnabled: isFieldMode,
+    setEnabled: setFieldMode
+  };
 
   var ROLE_DEFS = {
     all: {
@@ -169,6 +212,7 @@
     if (path.indexOf("custom_process_builder") !== -1) {
       document.body.classList.add("wt-page-builder");
     }
+    applyFieldModeClass(isFieldMode());
   }
 
   function getLang() {
@@ -212,6 +256,10 @@
         packsSuggestion: "✨ Gói gợi ý cho máy này",
         packsNote: "Gói Voice Offline sẽ phát hành sau khi pilot đạt ngưỡng WER/độ trễ. Danh sách gói cập nhật qua OTA, không cần cài lại APK.",
         roleLbl: "Chế độ theo vai trò sử dụng",
+        fieldModeLbl: "Chế độ thao tác (Cân đối / Kỹ sư Hiện trường)",
+        fieldModeOff: "📐 Chuẩn (Cân đối)",
+        fieldModeOn: "🧤 Hiện trường (Nút lớn)",
+        fieldModeHint: "Mặc định giữ giao diện gọn, đều hàng. Bật Hiện trường khi đeo găng tay hoặc thao tác ngoài trời để hiện nút −/+ và tăng vùng bấm đồng đều trong cả 23 lab.",
         themeLbl: "Giao diện",
         dark: "🌙 Tối",
         light: "☀️ Sáng",
@@ -293,6 +341,10 @@
       packsSuggestion: "✨ Suggested packs for this device",
       packsNote: "Offline Voice packs will release after the WER/latency pilot passes. The pack list updates via OTA without reinstalling the APK.",
       roleLbl: "Workspace Mode (By Role)",
+      fieldModeLbl: "Control Size Mode (Balanced / Field Engineer)",
+      fieldModeOff: "📐 Standard (Balanced)",
+      fieldModeOn: "🧤 Field Mode (Large)",
+      fieldModeHint: "Default keeps compact, evenly aligned controls. Turn on Field Mode outdoors or with gloves to enable uniform −/+ steppers and larger tap targets across all 23 labs.",
       themeLbl: "Appearance",
       dark: "🌙 Dark",
       light: "☀️ Light",
@@ -565,13 +617,23 @@
 
     var focusHtml = "";
     if (cur !== "all") {
+      var actCols = def.actions.length >= 4 ? "cols-4" : (def.actions.length === 3 ? "cols-3" : "cols-2");
+      var fmOn = isFieldMode();
+      var gloveChipHtml = cur === "field"
+        ? '<button type="button" class="wt-glove-chip ' + (fmOn ? "active" : "") + '" id="wt-role-glove-toggle" aria-pressed="' + (fmOn ? "true" : "false") + '">' +
+            (fmOn ? (vi ? "🧤 Nút lớn: BẬT" : "🧤 Glove: ON") : (vi ? "🧤 Nút lớn: TẮT" : "🧤 Glove: OFF")) +
+          '</button>'
+        : "";
       focusHtml =
         '<div class="wt-role-card">' +
-          '<div class="wt-role-head">' +
-            '<div class="wt-role-title">' + meta.title + '</div>' +
-            '<div class="wt-role-sub">' + meta.sub + '</div>' +
+          '<div class="wt-role-head-row">' +
+            '<div class="wt-role-head">' +
+              '<div class="wt-role-title">' + meta.title + '</div>' +
+              '<div class="wt-role-sub">' + meta.sub + '</div>' +
+            '</div>' +
+            gloveChipHtml +
           '</div>' +
-          '<div class="wt-role-actions">' +
+          '<div class="wt-role-actions ' + actCols + '">' +
             def.actions.map(function (a, i) {
               return '<button type="button" class="wt-role-act ' + a.kind + '" data-role-act="' + i + '">' + (vi ? a.vi : a.en) + '</button>';
             }).join("") +
@@ -580,6 +642,12 @@
     }
 
     wrap.innerHTML = pillsHtml + focusHtml;
+    var roleGloveBtn = wrap.querySelector("#wt-role-glove-toggle");
+    if (roleGloveBtn) {
+      roleGloveBtn.addEventListener("click", function () {
+        setFieldMode(!isFieldMode());
+      });
+    }
     wrap.querySelectorAll("[data-wt-role]").forEach(function (b) {
       b.addEventListener("click", function () {
         setActiveRole(b.getAttribute("data-wt-role"));
@@ -852,16 +920,26 @@
         ? "ℹ️ Mã hóa phần cứng Android Keystore tự động bật trên ứng dụng Android v2.0.0+."
         : "ℹ️ Hardware Android Keystore encryption runs natively on Android v2.0.0+.");
 
+    var fmEnabled = isFieldMode();
     var groupDisplayHtml =
       '<div class="wt-set-group">' +
-        '<div class="wt-set-label">' + t.themeLbl + '</div>' +
-        '<div class="wt-set-pills" style="margin-bottom:8px;">' +
-          '<button type="button" class="wt-set-pill ' + (curMode === "dark" ? "active" : "") + '" data-wt-mode="dark">' + t.dark + '</button>' +
-          '<button type="button" class="wt-set-pill ' + (curMode === "light" ? "active" : "") + '" data-wt-mode="light">' + t.light + '</button>' +
+        '<div class="wt-set-label">' + t.fieldModeLbl + '</div>' +
+        '<div class="wt-set-actions-grid cols-2" style="margin-bottom:8px;">' +
+          '<button type="button" class="wt-set-pill wt-set-pill-block ' + (!fmEnabled ? "active" : "") + '" data-wt-fieldmode="0">' + t.fieldModeOff + '</button>' +
+          '<button type="button" class="wt-set-pill wt-set-pill-block ' + (fmEnabled ? "active" : "") + '" data-wt-fieldmode="1">' + t.fieldModeOn + '</button>' +
         '</div>' +
-        '<div class="wt-set-pills">' +
+        '<div class="wt-set-meta">' + t.fieldModeHint + '</div>' +
+      '</div>' +
+
+      '<div class="wt-set-group">' +
+        '<div class="wt-set-label">' + t.themeLbl + '</div>' +
+        '<div class="wt-set-actions-grid cols-2" style="margin-bottom:8px;">' +
+          '<button type="button" class="wt-set-pill wt-set-pill-block ' + (curMode === "dark" ? "active" : "") + '" data-wt-mode="dark">' + t.dark + '</button>' +
+          '<button type="button" class="wt-set-pill wt-set-pill-block ' + (curMode === "light" ? "active" : "") + '" data-wt-mode="light">' + t.light + '</button>' +
+        '</div>' +
+        '<div class="wt-set-pills wt-set-pills-grid3">' +
           THEME_PRESETS.map(function (p) {
-            return '<button type="button" class="wt-set-pill ' + (curThemeId === p.id ? "active" : "") + '" data-wt-preset="' + p.id + '">' +
+            return '<button type="button" class="wt-set-pill wt-set-pill-block ' + (curThemeId === p.id ? "active" : "") + '" data-wt-preset="' + p.id + '">' +
               '<span class="wt-set-swatch" style="background:' + p.bg + ';--sw-accent:' + p.accent + ';"></span>' +
               '<span>' + p.label + '</span></button>';
           }).join("") +
@@ -870,9 +948,9 @@
 
       '<div class="wt-set-group">' +
         '<div class="wt-set-label">' + t.langLbl + '</div>' +
-        '<div class="wt-set-pills">' +
+        '<div class="wt-set-pills wt-set-pills-grid3">' +
           langs.map(function (lg) {
-            return '<button type="button" class="wt-set-pill ' + (curLang === lg.code ? "active" : "") + '" data-wt-lang="' + lg.code + '">' + lg.label + '</button>';
+            return '<button type="button" class="wt-set-pill wt-set-pill-block ' + (curLang === lg.code ? "active" : "") + '" data-wt-lang="' + lg.code + '">' + lg.label + '</button>';
           }).join("") +
         '</div>' +
       '</div>';
@@ -880,73 +958,61 @@
     var groupUtilsHtml =
       '<div class="wt-set-group">' +
         '<div class="wt-set-label">' + t.audioLbl + '</div>' +
-        '<div class="wt-set-row">' +
-          '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-            '<button type="button" class="wt-set-action ' + (isRadioOn ? "" : "secondary") + '" id="wt-set-radio-toggle">' + radioToggleTxt + '</button>' +
-            '<button type="button" class="wt-set-action secondary" id="wt-set-radio-dial">' + radioDialTxt + '</button>' +
-            '<button type="button" class="wt-set-action ' + (isKeepScreenOn ? "" : "secondary") + '" id="wt-set-wakelock">' + (isKeepScreenOn ? t.wakeOn : t.wakeOff) + '</button>' +
-          '</div>' +
+        '<div class="wt-set-actions-grid cols-3">' +
+          '<button type="button" class="wt-set-action ' + (isRadioOn ? "" : "secondary") + '" id="wt-set-radio-toggle">' + radioToggleTxt + '</button>' +
+          '<button type="button" class="wt-set-action secondary" id="wt-set-radio-dial">' + radioDialTxt + '</button>' +
+          '<button type="button" class="wt-set-action ' + (isKeepScreenOn ? "" : "secondary") + '" id="wt-set-wakelock">' + (isKeepScreenOn ? t.wakeOn : t.wakeOff) + '</button>' +
         '</div>' +
       '</div>' +
 
       '<div class="wt-set-group">' +
         '<div class="wt-set-label">' + t.widgetLbl + '</div>' +
-        '<div class="wt-set-row">' +
-          '<div class="wt-set-meta" id="wt-set-widget-meta">' + t.widgetDesc + '</div>' +
-          '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-            '<button type="button" class="wt-set-action" id="wt-set-pin-study">' + t.widgetPinStudy + '</button>' +
-            '<button type="button" class="wt-set-action secondary" id="wt-set-pin-field">' + t.widgetPinField + '</button>' +
-          '</div>' +
+        '<div class="wt-set-meta" id="wt-set-widget-meta" style="margin-bottom:9px;">' + t.widgetDesc + '</div>' +
+        '<div class="wt-set-actions-grid cols-2">' +
+          '<button type="button" class="wt-set-action" id="wt-set-pin-study">' + t.widgetPinStudy + '</button>' +
+          '<button type="button" class="wt-set-action secondary" id="wt-set-pin-field">' + t.widgetPinField + '</button>' +
         '</div>' +
       '</div>';
 
     var groupAccountHtml =
       '<div class="wt-set-group">' +
         '<div class="wt-set-label">' + t.vipLbl + '</div>' +
-        '<div class="wt-set-row">' +
-          '<div class="wt-set-meta">' + (isVip ? t.vipActive : t.vipFree) + '</div>' +
-          '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-            (!isPlaySafe && !isVip ? '<button type="button" class="wt-set-action gold" id="wt-set-vip-buy">' + t.vipUnlock + '</button>' : '') +
-            '<button type="button" class="wt-set-action secondary" id="wt-set-vip-key">' + t.vipManage + '</button>' +
-          '</div>' +
+        '<div class="wt-set-meta" style="margin-bottom:9px;">' + (isVip ? t.vipActive : t.vipFree) + '</div>' +
+        '<div class="wt-set-actions-grid ' + (!isPlaySafe && !isVip ? "cols-2" : "cols-1") + '">' +
+          (!isPlaySafe && !isVip ? '<button type="button" class="wt-set-action gold" id="wt-set-vip-buy">' + t.vipUnlock + '</button>' : '') +
+          '<button type="button" class="wt-set-action secondary" id="wt-set-vip-key">' + t.vipManage + '</button>' +
         '</div>' +
       '</div>' +
 
       '<div class="wt-set-group">' +
         '<div class="wt-set-label">' + t.secLbl + '</div>' +
-        '<div class="wt-set-row">' +
-          '<div class="wt-set-meta" id="wt-set-sec-meta">' + secDesc + '</div>' +
-          '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-            '<button type="button" class="wt-set-action secondary" id="wt-set-sec-sync">' + t.secSyncBtn + '</button>' +
-            '<button type="button" class="wt-set-action secondary" id="wt-set-sec-privacy">' + t.secPrivacyBtn + '</button>' +
-            '<button type="button" class="wt-set-action secondary" id="wt-set-sec-wipe">' + t.secWipeBtn + '</button>' +
-          '</div>' +
+        '<div class="wt-set-meta" id="wt-set-sec-meta" style="margin-bottom:9px;">' + secDesc + '</div>' +
+        '<div class="wt-set-actions-grid cols-3">' +
+          '<button type="button" class="wt-set-action secondary" id="wt-set-sec-sync">' + t.secSyncBtn + '</button>' +
+          '<button type="button" class="wt-set-action secondary" id="wt-set-sec-privacy">' + t.secPrivacyBtn + '</button>' +
+          '<button type="button" class="wt-set-action secondary" id="wt-set-sec-wipe">' + t.secWipeBtn + '</button>' +
         '</div>' +
       '</div>' +
 
       '<div class="wt-set-group">' +
         '<div class="wt-set-label">' + t.aiProLbl + '</div>' +
-        '<div class="wt-set-row">' +
-          '<div class="wt-set-meta" id="wt-set-aipro-meta">' + t.aiProNotInstalled + '</div>' +
-          '<div id="wt-set-aipro-bar-wrap" style="display:none;width:100%;height:7px;border-radius:999px;background:rgba(148,163,184,0.22);overflow:hidden;margin:6px 0;">' +
-            '<div id="wt-set-aipro-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#10b981);transition:width .25s ease;"></div>' +
-          '</div>' +
-          '<div style="display:flex;gap:8px;flex-wrap:wrap;" id="wt-set-aipro-actions">' +
-            '<button type="button" class="wt-set-action" id="wt-set-aipro-dl">' + t.aiProDownload + '</button>' +
-            '<button type="button" class="wt-set-action secondary" id="wt-set-aipro-toggle" style="display:none;">' + t.aiProToggleOff + '</button>' +
-            '<button type="button" class="wt-set-action secondary" id="wt-set-aipro-del" style="display:none;">' + t.aiProDelete + '</button>' +
-          '</div>' +
+        '<div class="wt-set-meta" id="wt-set-aipro-meta" style="margin-bottom:9px;">' + t.aiProNotInstalled + '</div>' +
+        '<div id="wt-set-aipro-bar-wrap" style="display:none;width:100%;height:7px;border-radius:999px;background:rgba(148,163,184,0.22);overflow:hidden;margin:6px 0;">' +
+          '<div id="wt-set-aipro-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#10b981);transition:width .25s ease;"></div>' +
+        '</div>' +
+        '<div class="wt-set-actions-auto" id="wt-set-aipro-actions">' +
+          '<button type="button" class="wt-set-action" id="wt-set-aipro-dl">' + t.aiProDownload + '</button>' +
+          '<button type="button" class="wt-set-action secondary" id="wt-set-aipro-toggle" style="display:none;">' + t.aiProToggleOff + '</button>' +
+          '<button type="button" class="wt-set-action secondary" id="wt-set-aipro-del" style="display:none;">' + t.aiProDelete + '</button>' +
         '</div>' +
       '</div>' +
 
       '<div class="wt-set-group">' +
         '<div class="wt-set-label">' + t.otaLbl + '</div>' +
-        '<div class="wt-set-row">' +
-          '<div class="wt-set-meta" id="wt-set-ota-meta">WaterTech Mobile v2.3.10 · Hybrid OTA</div>' +
-          '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-            '<button type="button" class="wt-set-action" id="wt-set-ota-check">' + t.otaCheck + '</button>' +
-            '<button type="button" class="wt-set-action secondary" id="wt-set-ota-reset">' + t.otaReset + '</button>' +
-          '</div>' +
+        '<div class="wt-set-meta" id="wt-set-ota-meta" style="margin-bottom:9px;">WaterTech Mobile v2.3.10 · Hybrid OTA</div>' +
+        '<div class="wt-set-actions-grid cols-2">' +
+          '<button type="button" class="wt-set-action" id="wt-set-ota-check">' + t.otaCheck + '</button>' +
+          '<button type="button" class="wt-set-action secondary" id="wt-set-ota-reset">' + t.otaReset + '</button>' +
         '</div>' +
       '</div>';
 
@@ -956,7 +1022,7 @@
         '<div class="wt-set-row">' +
           '<div class="wt-set-meta" id="wt-packs-device-meta">' + t.packsChecking + '</div>' +
           '<div id="wt-packs-list" class="wt-packs-list"></div>' +
-          '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">' +
+          '<div class="wt-set-actions-grid cols-1" style="width:100%;margin-top:4px;">' +
             '<button type="button" class="wt-set-action secondary" id="wt-packs-refresh">' + t.packsRefresh + '</button>' +
           '</div>' +
           '<div class="wt-set-meta" style="font-size:12px;opacity:.82;">' + t.packsNote + '</div>' +
@@ -988,6 +1054,13 @@
     sheet.querySelectorAll("[data-wt-set-role]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         setActiveRole(btn.getAttribute("data-wt-set-role"));
+        renderSettingsSheetContent();
+      });
+    });
+
+    sheet.querySelectorAll("[data-wt-fieldmode]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setFieldMode(btn.getAttribute("data-wt-fieldmode") === "1");
         renderSettingsSheetContent();
       });
     });
@@ -2160,8 +2233,19 @@
       renderRecentStrip();
       wireInteractions();
       initOfflineAiProChatHook();
+      var labFrame = document.getElementById("lab-iframe");
+      if (labFrame) {
+        labFrame.addEventListener("load", function () { broadcastFieldMode(isFieldMode()); });
+      }
       setTimeout(polishChatStrings, 1200);
     } else {
+      window.addEventListener("storage", function (ev) {
+        if (ev && ev.key === FIELD_MODE_KEY) applyFieldModeClass(ev.newValue === "1");
+      });
+      window.addEventListener("message", function (ev) {
+        var d = ev && ev.data;
+        if (d && d.type === "wt:field-mode") applyFieldModeClass(Boolean(d.enabled));
+      });
       initBuilderMobileLayout();
     }
   }

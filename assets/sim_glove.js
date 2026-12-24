@@ -1,8 +1,8 @@
-/* WaterTech Explained — Glove-Friendly Controls + State Persistence v1
+/* WaterTech Explained — Opt-In Field Engineer Controls + State Persistence v2
  * Loaded by every interactive lab (skipped in ?capture=1 broadcast renders).
- * - Adds large −/+ steppers around every range slider (48px+ tap targets)
- * - Persists range/number/select/checkbox values across backgrounding/WebView reload
- * - Restores into the lab and fires input/change so the lab recalculates its results
+ * - Always persists range/number/select/checkbox values across backgrounding/WebView reload.
+ * - Renders −/+ glove steppers & larger touch targets ONLY when Field Engineer Mode is ON
+ *   (localStorage["wt_field_mode_v1"] === "1", synced live via postMessage / storage event).
  */
 (function () {
   "use strict";
@@ -11,9 +11,37 @@
   if (!document.body || document.body.classList.contains("capture-mode")) return;
 
   var STORE_PREFIX = "wt_lab_state_v1:";
+  var FIELD_MODE_KEY = "wt_field_mode_v1";
   var storeKey = STORE_PREFIX + (location.pathname || "/");
   var restoreTimer = null;
   var saveTimer = null;
+
+  function isFieldMode() {
+    try {
+      return localStorage.getItem(FIELD_MODE_KEY) === "1";
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function applyFieldModeClass(enabled) {
+    if (!document.body) return;
+    var on = Boolean(enabled);
+    document.body.classList.toggle("wt-field-mode", on);
+    if (document.documentElement) {
+      document.documentElement.setAttribute("data-wt-field-mode", on ? "on" : "off");
+    }
+  }
+
+  function setFieldMode(enabled) {
+    var on = Boolean(enabled);
+    try { localStorage.setItem(FIELD_MODE_KEY, on ? "1" : "0"); } catch (_) {}
+    applyFieldModeClass(on);
+    try {
+      window.dispatchEvent(new CustomEvent("wt:field-mode", { detail: { enabled: on } }));
+    } catch (_) {}
+    try { window.dispatchEvent(new Event("resize")); } catch (_) {}
+  }
 
   function emit(el) {
     try { el.dispatchEvent(new Event("input", { bubbles: true })); } catch (_) {}
@@ -158,14 +186,27 @@
 
   function init() {
     if (document.body.classList.contains("capture-mode")) return;
+    applyFieldModeClass(isFieldMode());
     enhanceAll();
     restoreState();
     // Some labs attach handlers after DOMContentLoaded; re-apply once shortly after boot.
     if (restoreTimer) clearTimeout(restoreTimer);
     restoreTimer = setTimeout(function () {
+      applyFieldModeClass(isFieldMode());
       enhanceAll();
       restoreState();
     }, 180);
+
+    window.addEventListener("storage", function (ev) {
+      if (ev && ev.key === FIELD_MODE_KEY) applyFieldModeClass(ev.newValue === "1");
+    });
+    window.addEventListener("message", function (ev) {
+      var d = ev && ev.data;
+      if (d && d.type === "wt:field-mode") {
+        applyFieldModeClass(Boolean(d.enabled));
+        try { window.dispatchEvent(new Event("resize")); } catch (_) {}
+      }
+    });
 
     document.addEventListener("input", scheduleSave, true);
     document.addEventListener("change", scheduleSave, true);
@@ -190,6 +231,8 @@
     restore: restoreState,
     reset: resetState,
     enhance: enhanceAll,
+    isFieldMode: isFieldMode,
+    setFieldMode: setFieldMode,
     key: storeKey
   };
 
