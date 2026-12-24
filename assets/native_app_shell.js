@@ -942,7 +942,7 @@
       '<div class="wt-set-group">' +
         '<div class="wt-set-label">' + t.otaLbl + '</div>' +
         '<div class="wt-set-row">' +
-          '<div class="wt-set-meta" id="wt-set-ota-meta">WaterTech Mobile v2.3.9 · Hybrid OTA</div>' +
+          '<div class="wt-set-meta" id="wt-set-ota-meta">WaterTech Mobile v2.3.10 · Hybrid OTA</div>' +
           '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
             '<button type="button" class="wt-set-action" id="wt-set-ota-check">' + t.otaCheck + '</button>' +
             '<button type="button" class="wt-set-action secondary" id="wt-set-ota-reset">' + t.otaReset + '</button>' +
@@ -1190,12 +1190,12 @@
 
     function paintOtaStatus(st) {
       if (!otaMeta || !st) return;
-      var ver = st.active_version || st.bundled_version || "v2.3.9";
+      var ver = st.active_version || st.bundled_version || "v2.3.10";
       var cached = Number(st.ota_cached_files || 0);
       var suffix = st.has_pending_reload
         ? " · " + t.otaReload
         : (st.last_error ? (" · ⚠️ " + st.last_error) : " · ✓ " + t.otaUpToDate);
-      otaMeta.textContent = "v2.3.9 (" + ver + ") · OTA: " + cached + " files" + suffix;
+      otaMeta.textContent = "v2.3.10 (" + ver + ") · OTA: " + cached + " files" + suffix;
       if (st.has_pending_reload) {
         otaCheck.textContent = t.otaReload;
         otaCheck.onclick = async function () {
