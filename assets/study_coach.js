@@ -124,7 +124,7 @@
       rateGood: (d) => `🟢 Nhớ chắc · ${d} ngày`,
       correctMsg: "✅ Chính xác! Bạn đã nắm chắc điểm cốt lõi này.",
       wrongMsg: "❌ Chưa đúng — xem kỹ lời giải & điểm bẫy bên dưới nhé!",
-      freeCapNote: "Bản Miễn phí tạo tối đa 6 thẻ/bộ & lưu 1 bộ (đăng nhập Email để đồng bộ Cloud miễn phí). Mở khóa VIP để tạo không giới hạn lộ trình & mở khóa kiến thức chuyên sâu!",
+      freeCapNote: "🎓 Miễn phí 100% cho sinh viên: lưu nhiều bộ lộ trình học, in PDF A4 & đăng nhập Email để đồng bộ Cloud miễn phí!",
       unlockVipBtn: "⚡ Mở khóa VIP →",
       manualTitle: "➕ Tự tạo thẻ ghi nhớ / kinh nghiệm công trình",
       manualFront: "Mặt trước (Câu hỏi / Tình huống cần tự nhớ)",
@@ -208,7 +208,7 @@
       rateGood: (d) => `🟢 Solid · ${d} Days`,
       correctMsg: "✅ Spot on! You nailed this engineering point.",
       wrongMsg: "❌ Not quite — review the verified explanation & trap below.",
-      freeCapNote: "Free tier builds up to 6 cards/deck (1 local deck). Unlock VIP for unlimited custom roadmaps, full engineering depth & 3-device cloud sync!",
+      freeCapNote: "🎓 100% Free for students: save multiple study decks, print A4 PDF & sign in with Email for free cloud sync!",
       unlockVipBtn: "⚡ Unlock VIP →",
       manualTitle: "➕ Create Your Own Flashcard / Field Note Card",
       manualFront: "Front (Question or field symptom to recall)",
@@ -292,7 +292,7 @@
       rateGood: (d) => `🟢 متقن · ${d} أيام`,
       correctMsg: "✅ إجابة دقيقة! أتقنت هذه النقطة الهندسية.",
       wrongMsg: "❌ ليست دقيقة — راجع الشرح المعتمد والفخ الهندسي أدناه.",
-      freeCapNote: "النسخة المجانية تنشئ حتى 6 بطاقات/مجموعة (مجموعة واحدة). فعّل VIP لخطط غير محدودة وعمق هندسي كامل ومزامنة 3 أجهزة!",
+      freeCapNote: "🎓 مجاني 100% للطلاب: احفظ عدة خطط ومجموعات، اطبع PDF A4 وسجّل بالبريد للمزامنة السحابية مجاناً!",
       unlockVipBtn: "⚡ تفعيل VIP ←",
       manualTitle: "➕ أنشئ بطاقة استرجاع أو ملاحظة ميدانية",
       manualFront: "الوجه الأمامي (السؤال أو العَرض الميداني)",
@@ -376,7 +376,7 @@
       rateGood: (d) => `🟢 Dominado · ${d} días`,
       correctMsg: "✅ ¡Exacto! Dominas este punto técnico.",
       wrongMsg: "❌ Casi — revisa la explicación verificada abajo.",
-      freeCapNote: "El plan gratuito incluye hasta 6 tarjetas/mazo (1 mazo). Activa VIP para planes ilimitados y sincronización en 3 dispositivos.",
+      freeCapNote: "🎓 100% Gratis para estudiantes: guarda múltiples planes y mazos, imprime PDF A4 y sincroniza gratis con tu correo.",
       unlockVipBtn: "⚡ Activar VIP →",
       manualTitle: "➕ Crear tu propia tarjeta técnica",
       manualFront: "Frente (Pregunta o síntoma en planta)",
@@ -460,7 +460,7 @@
       rateGood: (d) => `🟢 定着 · ${d}日後`,
       correctMsg: "✅ 正解です！要点をつかめています。",
       wrongMsg: "❌ 惜しい — 下の解説と注意点を確認しましょう。",
-      freeCapNote: "無料版は1デッキ最大6枚まで。VIPで無制限ロードマップと3台クラウド同期を解放！",
+      freeCapNote: "🎓 学生完全無料：複数の学習デッキ保存・A4 PDF印刷・メールログインで無料クラウド同期に対応！",
       unlockVipBtn: "⚡ VIPを解放 →",
       manualTitle: "➕ オリジナルカード作成",
       manualFront: "表面（質問・現場症状）",
@@ -544,7 +544,7 @@
       rateGood: (d) => `🟢 牢固 · ${d}天后`,
       correctMsg: "✅ 回答正确！核心要点已掌握。",
       wrongMsg: "❌ 还差一点 — 查看下方标准解析与避坑提示。",
-      freeCapNote: "免费版支持 1 个卡组（最多 6 张卡）。解锁 VIP 享无限学习路线与 3 设备云同步！",
+      freeCapNote: "🎓 面向学生 100% 免费：支持保存多套学习卡组、A4 PDF 打印及邮箱免费云同步！",
       unlockVipBtn: "⚡ 解锁 VIP →",
       manualTitle: "➕ 创建自定义工程卡片",
       manualFront: "正面（问题或现场故障现象）",
@@ -1741,11 +1741,6 @@
       const lang = getLang();
       const s = I18N[lang];
       if (!pendingPlan) return;
-      if (!isVip() && state.decks.length >= 1) {
-        statusBanner = { type: "err", text: s.freeDeckLimitErr };
-        render();
-        return;
-      }
       const activeMods = (pendingPlan.modules || []).filter((m) => !m.skipped);
       if (!activeMods.length) {
         statusBanner = { type: "err", text: lang === "vi" ? "Cần giữ lại ít nhất 1 chặng để tạo bộ Card." : "Keep at least 1 day to build a card deck." };
@@ -1790,10 +1785,10 @@
           render();
           return;
         } else {
-          cards = buildLocalFallbackCards(approvedPlan, lang, isVip() ? 12 : 6);
+          cards = buildLocalFallbackCards(approvedPlan, lang, 12);
         }
       } catch (_) {
-        cards = buildLocalFallbackCards(approvedPlan, lang, isVip() ? 12 : 6);
+        cards = buildLocalFallbackCards(approvedPlan, lang, 12);
       }
 
       const newDeck = {
@@ -2770,8 +2765,8 @@
               <span style="font-size:11.5px;color:var(--muted);font-weight:500;">${vi ? "In ra làm bài bằng bút không bị lộ đáp án, xong lật trang cuối tự chấm điểm" : "Print to solve with pen & paper, then flip to the final page to grade yourself"}</span>
             </button>
             <button type="button" class="btn" id="wt-pm-handbook" style="justify-content:flex-start;text-align:left;padding:11px 13px;flex-direction:column;align-items:flex-start;gap:2px;">
-              <span style="font-size:13px;font-weight:800;">📘 ${vi ? "3. Sổ tay Công thức (12 Chuyên đề & 25 Bài giải bẫy)" : "3. Formula Reference Handbook & Worked Exam Traps"}</span>
-              <span style="font-size:11.5px;color:var(--muted);font-weight:500;">${vi ? "Dàn 2 cột gọn gàng toàn bộ chuyên đề & lời giải đã mở khóa" : "Clean 2-column A4 reference of all unlocked modules & step-by-step solutions"}</span>
+              <span style="font-size:13px;font-weight:800;">📘 ${vi ? "3. Sổ tay Công thức (12 Chuyên đề & 25 Bài giải bẫy)" : "3. Formula Reference Handbook & 25 Worked Exam Traps"}</span>
+              <span style="font-size:11.5px;color:var(--muted);font-weight:500;">${vi ? "Dàn 2 cột A4 gọn gàng trọn bộ 12 chuyên đề & 25 lời giải bẫy thi (Miễn phí PDF)" : "Clean 2-column A4 reference of all 12 modules & 25 step-by-step solutions (Free PDF)"}</span>
             </button>
           </div>
         </div>
