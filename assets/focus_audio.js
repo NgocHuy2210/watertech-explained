@@ -1122,7 +1122,7 @@
   }
 
   function prefetchNextNewsAudio(countryCode, nextStoryIdx) {
-    const url = `${NEWS_AUDIO_ENDPOINT}?country=${encodeURIComponent(countryCode)}&idx=${nextStoryIdx}&v=5`;
+    const url = `${NEWS_AUDIO_ENDPOINT}?country=${encodeURIComponent(countryCode)}&idx=${nextStoryIdx}&v=6`;
     if (prefetchedAudioUrl === url) return;
     prefetchedAudioUrl = url;
     fetch(url, { mode: "cors" }).catch(() => {});
@@ -1254,7 +1254,7 @@
     newsAudioStatus = "loading";
     renderRadioPanel();
 
-    const audioUrl = `${NEWS_AUDIO_ENDPOINT}?country=${encodeURIComponent(cfg.code)}&idx=${newsIdx}&v=5`;
+    const audioUrl = `${NEWS_AUDIO_ENDPOINT}?country=${encodeURIComponent(cfg.code)}&idx=${newsIdx}&v=6`;
     const a = ensureNewsAudioEl();
     a.volume = Math.min(1, Math.max(0.35, volume * 2.4));
 
