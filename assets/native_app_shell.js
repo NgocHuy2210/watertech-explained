@@ -2191,7 +2191,7 @@
     document.addEventListener("submit", function (e) {
       var form = e.target;
       if (!form || form.id !== "wt-form") return;
-      if (navigator.onLine !== false) return; // Online -> let Gemini Deep RAG handle it!
+      if (navigator.onLine !== false && window.__WT_NET_ONLINE__ !== false) return; // Online -> let Gemini Deep RAG handle it!
       if (localStorage.getItem("wt_offline_pro_enabled_v1") === "0") return;
       var hasVip = false;
       try { hasVip = Boolean(localStorage.getItem("wt_pro_key")); } catch (_) {}

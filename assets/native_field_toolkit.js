@@ -398,7 +398,7 @@
     renderCameraDiagnosis();
     haptic("tick");
 
-    if (!navigator.onLine) {
+    if (!navigator.onLine || window.__WT_NET_ONLINE__ === false) {
       if (state.category === "sv30") {
         state.diagnosisBusy = false;
         state.caliperOpen = true;
