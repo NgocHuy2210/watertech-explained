@@ -1,3 +1,4 @@
+/* global XMLHttpRequest */
 /**
  * WaterTech Explained — Right-Side Slide-Over Engineering AI Tutor
  * - Auto-disabled during headless video capture (`?capture=1`) and `file://` renders.
@@ -3752,6 +3753,38 @@
       }
     }
 
+    function xhrPostJson(url, bodyObj, timeoutMs) {
+      return new Promise((resolve, reject) => {
+        try {
+          const xhr = new XMLHttpRequest();
+          xhr.open("POST", url, true);
+          xhr.setRequestHeader("Content-Type", "application/json");
+          xhr.timeout = timeoutMs || 35000;
+          xhr.onload = function () {
+            let data = {};
+            try { data = JSON.parse(xhr.responseText || "{}"); } catch (_) {}
+            resolve({ status: xhr.status, ok: xhr.status >= 200 && xhr.status < 300, data: data || {} });
+          };
+          xhr.onerror = function () { reject(new Error("WebView network error")); };
+          xhr.ontimeout = function () { reject(new Error("WebView timeout")); };
+          xhr.send(JSON.stringify(bodyObj));
+        } catch (e) { reject(e); }
+      });
+    }
+
+    function voiceErrText(err, uiLang) {
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        return String(uiLang || "").startsWith("vi")
+          ? "Không có mạng — nhận diện giọng nói cần kết nối (bạn có thể gõ câu hỏi hoặc dùng thẻ KB offline)."
+          : "No internet connection — voice recognition needs a connection (type your question or use offline KB cards).";
+      }
+      let msg = "";
+      if (err && typeof err === "object" && err.message != null) msg = String(err.message);
+      else if (err != null) msg = String(err);
+      if (!msg || msg === "undefined" || msg === "null") msg = "network error";
+      return msg.replace(/^Error:\s*/i, "").slice(0, 220);
+    }
+
     async function sendAudioToWhisper(rawBlob, mimeType) {
       const uiLang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : (localStorage.getItem("wt_lang") || "en");
       const vt = getVoiceText(uiLang);
@@ -3767,22 +3800,32 @@
         const activeLabTitle = getActiveLabTitle(activePage, activeDoc);
         const proKey = (localStorage.getItem("wt_pro_key") || "").trim();
         const devId = getDeviceIdSafe();
+        const payload = {
+          action: "voice_stt",
+          audio_base64: audioB64,
+          mime_type: prepared.mime,
+          lang: uiLang,
+          page: activePage,
+          lab_title: activeLabTitle,
+          pro_key: proKey,
+          device_id: devId,
+        };
 
-        const res = await fetch(DEFAULT_ENDPOINT, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            action: "voice_stt",
-            audio_base64: audioB64,
-            mime_type: prepared.mime,
-            lang: uiLang,
-            page: activePage,
-            lab_title: activeLabTitle,
-            pro_key: proKey,
-            device_id: devId,
-          }),
-        });
-        const data = await res.json().catch(() => ({}));
+        let res = null;
+        let data = {};
+        try {
+          res = await fetch(DEFAULT_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          data = await res.json().catch(() => ({}));
+        } catch (nativeFetchErr) {
+          // Android WebView Chromium network stack fallback (proxy/VPN/CA aware)
+          const fb = await xhrPostJson(DEFAULT_ENDPOINT, payload, 35000);
+          res = { ok: fb.ok, status: fb.status };
+          data = fb.data || {};
+        }
         if (!res.ok || !data.ok) {
           if (handsFreeMode) stopHandsFreeMode(data.error || `${vt.sttErr} (${res.status})`, "err");
           else {
@@ -3806,9 +3849,10 @@
         input.focus();
         form.dispatchEvent(new Event("submit", { cancelable: true }));
       } catch (err) {
-        if (handsFreeMode) stopHandsFreeMode(`${vt.sttErr}: ${err.message || "network"}`, "err");
+        const detail = voiceErrText(err, uiLang);
+        if (handsFreeMode) stopHandsFreeMode(`${vt.sttErr}: ${detail}`, "err");
         else {
-          showVoiceBar(`${vt.sttErr}: ${err.message || "network"}`, "err", 4800);
+          showVoiceBar(`${vt.sttErr}: ${detail}`, "err", 6500);
           resumeBgAudio();
         }
       } finally {
