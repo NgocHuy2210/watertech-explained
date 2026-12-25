@@ -252,9 +252,9 @@
         packsBundled: "📦 Đã có sẵn",
         packsInstalled: "✅ Đã cài",
         packsAvailable: "⬇️ Có sẵn",
-        packsAiHint: "Tải / xóa model AI Pro ở mục Tài khoản → AI Pro Offline.",
+        packsAiHint: "Tải / xóa ở mục Tài khoản → AI Pro Offline.",
         packsSuggestion: "✨ Gói gợi ý cho máy này",
-        packsNote: "Gói Voice Offline sẽ phát hành sau khi pilot đạt ngưỡng WER/độ trễ. Danh sách gói cập nhật qua OTA, không cần cài lại APK.",
+        packsNote: "Các gói đã cài hoạt động 100% không cần mạng (hầm bơm, trạm xa). Danh sách gói tự cập nhật qua OTA.",
         roleLbl: "Chế độ theo vai trò sử dụng",
         fieldModeLbl: "Chế độ thao tác (Cân đối / Kỹ sư Hiện trường)",
         fieldModeOff: "📐 Chuẩn (Cân đối)",
@@ -337,9 +337,9 @@
       packsBundled: "📦 Bundled",
       packsInstalled: "✅ Installed",
       packsAvailable: "⬇️ Available",
-      packsAiHint: "Download / delete AI Pro model under Account → Offline AI Pro.",
+      packsAiHint: "Download / remove under Account → Offline AI Pro.",
       packsSuggestion: "✨ Suggested packs for this device",
-      packsNote: "Offline Voice packs will release after the WER/latency pilot passes. The pack list updates via OTA without reinstalling the APK.",
+      packsNote: "Installed packs run 100% offline (pump pits, remote plants). Pack catalog updates automatically via OTA.",
       roleLbl: "Workspace Mode (By Role)",
       fieldModeLbl: "Control Size Mode (Balanced / Field Engineer)",
       fieldModeOff: "📐 Standard (Balanced)",
@@ -1461,44 +1461,42 @@
   var OFFLINE_PACKS_FALLBACK = {
     packs: [
       { id: "vision_v2", kind: "vision", status: "bundled", size_mb: 7.71, min_ram_mb: 0, min_free_storage_mb: 0, min_big_cores: 0,
-        name_vi: "Chẩn đoán ảnh Offline — Vision v4 (EfficientNet-B0)", name_en: "Offline Photo Diagnosis — Vision v4 (EfficientNet-B0)",
-        note_vi: "Chưng cất từ Super-Teacher (DINOv2-L + SigLIP + EVA02). 5F-CV 72.8% / 60.9% bal / Gate@75 90.2% @ 47.2% cov, AURC giảm 11.6% so với v2.", note_en: "Distilled from Super-Teacher (DINOv2-L + SigLIP + EVA02). 5F-CV 72.8% / 60.9% bal / Gate@75 90.2% @ 47.2% cov, AURC -11.6% vs v2." },
+        name_vi: "Chẩn đoán ảnh Hiện trường Offline", name_en: "Offline Field Photo Diagnostics",
+        note_vi: "Nhận diện nhanh bùn trương nở, bùn nổi, bọt Nocardia, nước đục & bình SV30 ngay cả khi không có sóng. Tự cảnh báo nếu ảnh mờ hoặc thiếu sáng.",
+        note_en: "Instant offline triage for bulking, rising sludge, Nocardia foam, turbidity & SV30 jars. Flags unclear photos for manual verification." },
       { id: "llm_qwen3_17b_v2", kind: "llm", status: "available", integrated: true, size_mb: 1056.1, min_ram_mb: 5400, min_free_storage_mb: 1500, min_big_cores: 2,
-        name_vi: "AI Pro Offline — Qwen3-1.7B v2 (QLoRA v2 Q4_K_M)", name_en: "Offline AI Pro — Qwen3-1.7B v2 (QLoRA v2 Q4_K_M)",
-        note_vi: "Tải & quản lý trong mục Tài khoản → AI Pro Offline (opt-in VIP).", note_en: "Download & manage under Account → Offline AI Pro (opt-in VIP)." },
+        name_vi: "Trợ lý AI Kỹ thuật Offline (Bản Pro)", name_en: "Offline Engineering AI Tutor (Pro)",
+        note_vi: "Tra cứu & phân tích sự cố xử lý nước ngay dưới hầm bơm, phòng máy hoặc trạm xa không có 4G/Wi-Fi.",
+        note_en: "Analyze wastewater & hydraulic issues with zero signal (pump pits, blower rooms, remote plants)." },
       { id: "voice_stt_vi", kind: "stt", lang: "vi", engine: "transducer", status: "available", integrated: true, size_mb: 32.3, min_ram_mb: 4096, min_free_storage_mb: 150, min_big_cores: 2,
-        name_vi: "Voice Offline STT — Tiếng Việt (VI)", name_en: "Offline Voice STT — Vietnamese (VI)",
-        note_vi: "sherpa-onnx Zipformer VI 30M INT8 (~32 MB). Pilot Lenovo: 0.23s/câu 4s, RAM ~162 MB.",
-        note_en: "sherpa-onnx Zipformer VI 30M INT8 (~32 MB). Lenovo pilot: 0.23s per 4s clip, ~162 MB RAM." },
+        name_vi: "Giọng nói Offline — Tiếng Việt (VI)", name_en: "Offline Voice — Vietnamese (VI)",
+        note_vi: "Nhận diện giọng nói tiếng Việt offline tốc độ cao — rảnh tay trao đổi khi đang vận hành trạm.",
+        note_en: "Fast offline Vietnamese speech input for hands-free field troubleshooting." },
       { id: "voice_stt_en", kind: "stt", lang: "en", engine: "moonshine_v2", status: "available", integrated: true, size_mb: 42.2, min_ram_mb: 4096, min_free_storage_mb: 180, min_big_cores: 2,
-        name_vi: "Voice Offline STT — Tiếng Anh (EN)", name_en: "Offline Voice STT — English (EN)",
-        note_vi: "sherpa-onnx Moonshine v2 Tiny EN (~42 MB, quantized). Siêu nhẹ cho tiếng Anh offline (cần APK v2.3.15+).",
-        note_en: "sherpa-onnx Moonshine v2 Tiny EN (~42 MB, quantized). Ultra-light offline English mic pack (requires APK v2.3.15+)." },
+        name_vi: "Giọng nói Offline — Tiếng Anh (EN)", name_en: "Offline Voice — English (EN)",
+        note_vi: "Nhận diện giọng nói tiếng Anh offline siêu nhẹ — dùng mic trực tiếp không cần mạng.",
+        note_en: "Ultra-light offline English speech input — works with zero signal." },
       { id: "voice_stt_es", kind: "stt", lang: "es", engine: "moonshine_v2", status: "available", integrated: true, size_mb: 62.1, min_ram_mb: 4096, min_free_storage_mb: 220, min_big_cores: 2,
-        name_vi: "Voice Offline STT — Tiếng Tây Ban Nha (ES)", name_en: "Offline Voice STT — Español (ES)",
-        note_vi: "sherpa-onnx Moonshine v2 Base ES (~62 MB, quantized, cần APK v2.3.15+).",
-        note_en: "sherpa-onnx Moonshine v2 Base ES (~62 MB, quantized, requires APK v2.3.15+)." },
+        name_vi: "Giọng nói Offline — Tiếng Tây Ban Nha (ES)", name_en: "Offline Voice — Español (ES)",
+        note_vi: "Nhận diện giọng nói tiếng Tây Ban Nha offline cho vận hành hiện trường.",
+        note_en: "Offline Spanish speech input for hands-free plant operations." },
       { id: "voice_stt_ja", kind: "stt", lang: "ja", engine: "moonshine_v2", status: "available", integrated: true, size_mb: 68.8, min_ram_mb: 4096, min_free_storage_mb: 240, min_big_cores: 2,
-        name_vi: "Voice Offline STT — Tiếng Nhật (JA)", name_en: "Offline Voice STT — 日本語 (JA)",
-        note_vi: "sherpa-onnx Moonshine v2 Tiny JA (~69 MB, quantized, cần APK v2.3.15+).",
-        note_en: "sherpa-onnx Moonshine v2 Tiny JA (~69 MB, quantized, requires APK v2.3.15+)." },
+        name_vi: "Giọng nói Offline — Tiếng Nhật (JA)", name_en: "Offline Voice — 日本語 (JA)",
+        note_vi: "Nhận diện giọng nói tiếng Nhật offline cho vận hành hiện trường.",
+        note_en: "Offline Japanese speech input for hands-free plant operations." },
       { id: "voice_stt_zh", kind: "stt", lang: "zh", engine: "zipformer_ctc", status: "available", integrated: true, size_mb: 59.8, min_ram_mb: 4096, min_free_storage_mb: 220, min_big_cores: 2,
-        name_vi: "Voice Offline STT — Tiếng Trung (ZH)", name_en: "Offline Voice STT — 中文 (ZH)",
-        note_vi: "sherpa-onnx Zipformer CTC Small ZH INT8 (~60 MB, cần APK v2.3.15+).",
-        note_en: "sherpa-onnx Zipformer CTC Small ZH INT8 (~60 MB, requires APK v2.3.15+)." },
+        name_vi: "Giọng nói Offline — Tiếng Trung (ZH)", name_en: "Offline Voice — 中文 (ZH)",
+        note_vi: "Nhận diện giọng nói tiếng Trung offline cho vận hành hiện trường.",
+        note_en: "Offline Chinese speech input for hands-free plant operations." },
       { id: "voice_stt_ar", kind: "stt", lang: "ar", engine: "moonshine_v2", status: "available", integrated: true, size_mb: 134.8, min_ram_mb: 4096, min_free_storage_mb: 350, min_big_cores: 2,
-        name_vi: "Voice Offline STT — Tiếng Ả Rập (AR)", name_en: "Offline Voice STT — العربية (AR)",
-        note_vi: "sherpa-onnx Moonshine v2 Base AR (~135 MB, quantized, cần APK v2.3.15+).",
-        note_en: "sherpa-onnx Moonshine v2 Base AR (~135 MB, quantized, requires APK v2.3.15+)." },
-      { id: "voice_tts_vi", kind: "tts", status: "planned", size_mb: 186, min_ram_mb: 6144, min_free_storage_mb: 450, min_big_cores: 2,
-        name_vi: "Voice Offline TTS nâng cao (Android TTS 6 ngôn ngữ đã bật sẵn 0 MB)", name_en: "Enhanced Offline TTS (6-lang Android System TTS active · 0 MB)",
-        note_vi: "App đã đọc offline 0 MB bằng Android System neural TTS (đủ 6 ngôn ngữ). VieNeu-TTS-Rust là tùy chọn nâng cao sau.",
-        note_en: "Offline speech already runs at 0 MB via Android System neural TTS (6 languages). VieNeu-TTS-Rust is an optional future pack." }
+        name_vi: "Giọng nói Offline — Tiếng Ả Rập (AR)", name_en: "Offline Voice — العربية (AR)",
+        note_vi: "Nhận diện giọng nói tiếng Ả Rập offline cho vận hành hiện trường.",
+        note_en: "Offline Arabic speech input for hands-free plant operations." }
     ]
   };
 
   function fetchOfflinePackCatalog() {
-    return fetch("assets/models/offline_packages.json?v=2", { cache: "no-store" })
+    return fetch("assets/models/offline_packages.json?v=3", { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function (d) { return (d && Array.isArray(d.packs) && d.packs.length) ? d : OFFLINE_PACKS_FALLBACK; })
       .catch(function () { return OFFLINE_PACKS_FALLBACK; });
@@ -1663,7 +1661,6 @@
         if (p.size_mb) reqMeta.push("~" + Number(p.size_mb).toFixed(p.size_mb >= 100 ? 0 : 1) + " MB");
         if (p.min_ram_mb) reqMeta.push("RAM ≥ " + gb(p.min_ram_mb));
         if (p.min_free_storage_mb) reqMeta.push((vi ? "trống ≥ " : "free ≥ ") + p.min_free_storage_mb + " MB");
-        if (p.min_big_cores) reqMeta.push("big ≥ " + p.min_big_cores);
         var badgeCls = p.status === "bundled" || installed ? "ok" : (p.status === "planned" ? "soon" : "avail");
         var stateTxt = ev.ok ? t.packsEligible : (t.packsNotEligible + (ev.reasons.length ? " — " + ev.reasons.join(" · ") : ""));
         return '<article class="wt-pack-card ' + (ev.ok ? "eligible" : "ineligible") + '" data-pack-id="' + esc(p.id) + '">' +
@@ -1738,9 +1735,10 @@
 
         return '<article class="wt-pack-card ' + (anyEligible ? "eligible" : "ineligible") + ' wt-stt-unified-card" data-pack-id="voice_stt_group">' +
           '<div class="wt-pack-head">' +
-            '<div class="wt-pack-name">🎙️ ' + (vi ? ("Voice Offline STT (" + sttPacks.length + " ngôn ngữ)") : ("Offline Voice STT (" + sttPacks.length + " Languages)")) + '</div>' +
+            '<div class="wt-pack-name">🎙️ ' + (vi ? ("Đối thoại Giọng nói Offline (" + sttPacks.length + " ngôn ngữ)") : ("Offline Voice Assistant (" + sttPacks.length + " Languages)")) + '</div>' +
             '<span class="wt-pack-badge ' + badgeCls + '" id="wt-stt-summary-badge">' + esc(badgeTxt) + '</span>' +
           '</div>' +
+          '<div class="wt-pack-note">' + (vi ? "Hỏi bằng giọng nói & nghe AI đọc phản hồi rảnh tay dưới hầm bơm, phòng máy không có sóng (giọng đọc 6 ngôn ngữ đã tích hợp sẵn 0 MB)." : "Hands-free voice Q&A & spoken replies offline in pump pits or blower rooms (6-language offline speech output is built in at 0 MB).") + '</div>' +
           installedChipsHtml +
           '<div class="wt-stt-picker-group">' +
             '<label class="wt-stt-label" for="wt-stt-lang-select">' + (vi ? "Chọn ngôn ngữ tải / quản lý:" : "Choose language to install / manage:") + '</label>' +
@@ -1796,7 +1794,6 @@
         if (p.size_mb) reqMeta.push("~" + Number(p.size_mb).toFixed(p.size_mb >= 100 ? 0 : 1) + " MB");
         if (p.min_ram_mb) reqMeta.push("RAM ≥ " + gb(p.min_ram_mb));
         if (p.min_free_storage_mb) reqMeta.push((vi ? "trống ≥ " : "free ≥ ") + p.min_free_storage_mb + " MB");
-        if (p.min_big_cores) reqMeta.push("big ≥ " + p.min_big_cores);
         var stateTxt = ev.ok ? t.packsEligible : (t.packsNotEligible + (ev.reasons.length ? " — " + ev.reasons.join(" · ") : ""));
 
         sttDetailEl.innerHTML =

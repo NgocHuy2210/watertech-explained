@@ -1,7 +1,7 @@
 {
-  "version": "1.1",
+  "version": "1.2",
   "updated": "2026-12-25",
-  "note": "Catalog for WaterTech Offline Packs (6-language opt-in STT + Vision v4 + Qwen3-1.7B). Device checks use total RAM, big cores and free storage.",
+  "note": "Catalog for WaterTech Offline Packs (Field Photo Diagnostics, Offline AI Pro, 6-language Offline Voice Input; 6-language offline TTS uses built-in Android System Neural TTS at 0 MB).",
   "packs": [
     {
       "id": "vision_v2",
@@ -11,10 +11,10 @@
       "min_ram_mb": 0,
       "min_free_storage_mb": 0,
       "min_big_cores": 0,
-      "name_vi": "Chẩn đoán ảnh Offline — Vision v4 (EfficientNet-B0)",
-      "name_en": "Offline Photo Diagnosis — Vision v4 (EfficientNet-B0)",
-      "note_vi": "Chưng cất từ Super-Teacher (DINOv2-L + SigLIP + EVA02). 5F-CV 72.8% / 60.9% bal / Gate@75 90.2% @ 47.2% cov, AURC giảm 11.6% so với v2.",
-      "note_en": "Distilled from Super-Teacher (DINOv2-L + SigLIP + EVA02). 5F-CV 72.8% / 60.9% bal / Gate@75 90.2% @ 47.2% cov, AURC -11.6% vs v2."
+      "name_vi": "Chẩn đoán ảnh Hiện trường Offline",
+      "name_en": "Offline Field Photo Diagnostics",
+      "note_vi": "Nhận diện nhanh bùn trương nở, bùn nổi, bọt Nocardia, nước đục & bình SV30 ngay cả khi không có sóng. Tự cảnh báo nếu ảnh mờ hoặc thiếu sáng.",
+      "note_en": "Instant offline triage for bulking, rising sludge, Nocardia foam, turbidity & SV30 jars. Flags unclear photos for manual verification."
     },
     {
       "id": "llm_qwen3_17b_v2",
@@ -25,10 +25,10 @@
       "min_ram_mb": 5400,
       "min_free_storage_mb": 1500,
       "min_big_cores": 2,
-      "name_vi": "AI Pro Offline — Qwen3-1.7B v2 (QLoRA v2 Q4_K_M)",
-      "name_en": "Offline AI Pro — Qwen3-1.7B v2 (QLoRA v2 Q4_K_M)",
-      "note_vi": "Tải & quản lý trong mục Tài khoản → AI Pro Offline (opt-in VIP). Đã eval trên tablet: faithfulness 100%, false refusal 0%.",
-      "note_en": "Download & manage under Account → Offline AI Pro (opt-in VIP). Tablet eval: 100% faithfulness, 0% false refusal."
+      "name_vi": "Trợ lý AI Kỹ thuật Offline (Bản Pro)",
+      "name_en": "Offline Engineering AI Tutor (Pro)",
+      "note_vi": "Tra cứu & phân tích sự cố xử lý nước ngay dưới hầm bơm, phòng máy hoặc trạm xa không có 4G/Wi-Fi.",
+      "note_en": "Analyze wastewater & hydraulic issues with zero signal (pump pits, blower rooms, remote plants)."
     },
     {
       "id": "voice_stt_vi",
@@ -41,10 +41,10 @@
       "min_ram_mb": 4096,
       "min_free_storage_mb": 150,
       "min_big_cores": 2,
-      "name_vi": "Voice Offline STT — Tiếng Việt (VI)",
-      "name_en": "Offline Voice STT — Vietnamese (VI)",
-      "note_vi": "sherpa-onnx Zipformer VI 30M INT8 (~32 MB). Pilot Lenovo: 0.23s/câu 4s, RAM ~162 MB. Dùng mic offline cho tiếng Việt.",
-      "note_en": "sherpa-onnx Zipformer VI 30M INT8 (~32 MB). Lenovo pilot: 0.23s per 4s clip, ~162 MB RAM. Offline mic for Vietnamese."
+      "name_vi": "Giọng nói Offline — Tiếng Việt (VI)",
+      "name_en": "Offline Voice — Vietnamese (VI)",
+      "note_vi": "Nhận diện giọng nói tiếng Việt offline tốc độ cao — rảnh tay trao đổi khi đang vận hành trạm.",
+      "note_en": "Fast offline Vietnamese speech input for hands-free field troubleshooting."
     },
     {
       "id": "voice_stt_en",
@@ -57,10 +57,10 @@
       "min_ram_mb": 4096,
       "min_free_storage_mb": 180,
       "min_big_cores": 2,
-      "name_vi": "Voice Offline STT — Tiếng Anh (EN)",
-      "name_en": "Offline Voice STT — English (EN)",
-      "note_vi": "sherpa-onnx Moonshine v2 Tiny EN (~42 MB, quantized). Siêu nhẹ, dùng mic offline cho tiếng Anh (cần APK v2.3.15+).",
-      "note_en": "sherpa-onnx Moonshine v2 Tiny EN (~42 MB, quantized). Ultra-light offline English mic pack (requires APK v2.3.15+)."
+      "name_vi": "Giọng nói Offline — Tiếng Anh (EN)",
+      "name_en": "Offline Voice — English (EN)",
+      "note_vi": "Nhận diện giọng nói tiếng Anh offline siêu nhẹ — dùng mic trực tiếp không cần mạng.",
+      "note_en": "Ultra-light offline English speech input — works with zero signal."
     },
     {
       "id": "voice_stt_es",
@@ -73,10 +73,10 @@
       "min_ram_mb": 4096,
       "min_free_storage_mb": 220,
       "min_big_cores": 2,
-      "name_vi": "Voice Offline STT — Tiếng Tây Ban Nha (ES)",
-      "name_en": "Offline Voice STT — Español (ES)",
-      "note_vi": "sherpa-onnx Moonshine v2 Base ES (~62 MB, quantized). Dùng mic offline cho tiếng Tây Ban Nha (cần APK v2.3.15+).",
-      "note_en": "sherpa-onnx Moonshine v2 Base ES (~62 MB, quantized). Offline Spanish mic pack (requires APK v2.3.15+)."
+      "name_vi": "Giọng nói Offline — Tiếng Tây Ban Nha (ES)",
+      "name_en": "Offline Voice — Español (ES)",
+      "note_vi": "Nhận diện giọng nói tiếng Tây Ban Nha offline cho vận hành hiện trường.",
+      "note_en": "Offline Spanish speech input for hands-free plant operations."
     },
     {
       "id": "voice_stt_ja",
@@ -89,10 +89,10 @@
       "min_ram_mb": 4096,
       "min_free_storage_mb": 240,
       "min_big_cores": 2,
-      "name_vi": "Voice Offline STT — Tiếng Nhật (JA)",
-      "name_en": "Offline Voice STT — 日本語 (JA)",
-      "note_vi": "sherpa-onnx Moonshine v2 Tiny JA (~69 MB, quantized). Dùng mic offline cho tiếng Nhật (cần APK v2.3.15+).",
-      "note_en": "sherpa-onnx Moonshine v2 Tiny JA (~69 MB, quantized). Offline Japanese mic pack (requires APK v2.3.15+)."
+      "name_vi": "Giọng nói Offline — Tiếng Nhật (JA)",
+      "name_en": "Offline Voice — 日本語 (JA)",
+      "note_vi": "Nhận diện giọng nói tiếng Nhật offline cho vận hành hiện trường.",
+      "note_en": "Offline Japanese speech input for hands-free plant operations."
     },
     {
       "id": "voice_stt_zh",
@@ -105,10 +105,10 @@
       "min_ram_mb": 4096,
       "min_free_storage_mb": 220,
       "min_big_cores": 2,
-      "name_vi": "Voice Offline STT — Tiếng Trung (ZH)",
-      "name_en": "Offline Voice STT — 中文 (ZH)",
-      "note_vi": "sherpa-onnx Zipformer CTC Small ZH INT8 (~60 MB). Dùng mic offline cho tiếng Trung (cần APK v2.3.15+).",
-      "note_en": "sherpa-onnx Zipformer CTC Small ZH INT8 (~60 MB). Offline Chinese mic pack (requires APK v2.3.15+)."
+      "name_vi": "Giọng nói Offline — Tiếng Trung (ZH)",
+      "name_en": "Offline Voice — 中文 (ZH)",
+      "note_vi": "Nhận diện giọng nói tiếng Trung offline cho vận hành hiện trường.",
+      "note_en": "Offline Chinese speech input for hands-free plant operations."
     },
     {
       "id": "voice_stt_ar",
@@ -121,23 +121,10 @@
       "min_ram_mb": 4096,
       "min_free_storage_mb": 350,
       "min_big_cores": 2,
-      "name_vi": "Voice Offline STT — Tiếng Ả Rập (AR)",
-      "name_en": "Offline Voice STT — العربية (AR)",
-      "note_vi": "sherpa-onnx Moonshine v2 Base AR (~135 MB, quantized). Dùng mic offline cho tiếng Ả Rập (cần APK v2.3.15+).",
-      "note_en": "sherpa-onnx Moonshine v2 Base AR (~135 MB, quantized). Offline Arabic mic pack (requires APK v2.3.15+)."
-    },
-    {
-      "id": "voice_tts_vi",
-      "kind": "tts",
-      "status": "planned",
-      "size_mb": 186,
-      "min_ram_mb": 6144,
-      "min_free_storage_mb": 450,
-      "min_big_cores": 2,
-      "name_vi": "Voice Offline TTS nâng cao (Android TTS 6 ngôn ngữ đã bật sẵn 0 MB)",
-      "name_en": "Enhanced Offline TTS (6-lang Android System TTS already active · 0 MB)",
-      "note_vi": "Hiện app đã đọc offline miễn phí 0 MB qua giọng neural Android TTS (đủ 6 ngôn ngữ). Gói VieNeu-TTS-Rust q8 là tùy chọn giọng chuyên biệt sau này.",
-      "note_en": "Offline speech already works at 0 MB via Android System neural TTS (all 6 languages). Custom VieNeu-TTS-Rust q8 pack is optional future upgrade."
+      "name_vi": "Giọng nói Offline — Tiếng Ả Rập (AR)",
+      "name_en": "Offline Voice — العربية (AR)",
+      "note_vi": "Nhận diện giọng nói tiếng Ả Rập offline cho vận hành hiện trường.",
+      "note_en": "Offline Arabic speech input for hands-free plant operations."
     }
   ]
 }
