@@ -1009,7 +1009,7 @@
 
       '<div class="wt-set-group">' +
         '<div class="wt-set-label">' + t.otaLbl + '</div>' +
-        '<div class="wt-set-meta" id="wt-set-ota-meta" style="margin-bottom:9px;">WaterTech Mobile v2.3.11 · Hybrid OTA</div>' +
+        '<div class="wt-set-meta" id="wt-set-ota-meta" style="margin-bottom:9px;">WaterTech Mobile v2.3.12 · Hybrid OTA</div>' +
         '<div class="wt-set-actions-grid cols-2">' +
           '<button type="button" class="wt-set-action" id="wt-set-ota-check">' + t.otaCheck + '</button>' +
           '<button type="button" class="wt-set-action secondary" id="wt-set-ota-reset">' + t.otaReset + '</button>' +
@@ -1261,14 +1261,30 @@
     var otaCheck = sheet.querySelector("#wt-set-ota-check");
     var otaReset = sheet.querySelector("#wt-set-ota-reset");
 
+    function getNativeAppVersion(cb) {
+      try {
+        var tw = window.top || window;
+        var inv = null;
+        if (tw.__TAURI__ && tw.__TAURI__.core && typeof tw.__TAURI__.core.invoke === "function") inv = tw.__TAURI__.core.invoke;
+        else if (tw.__TAURI_INTERNALS__ && typeof tw.__TAURI_INTERNALS__.invoke === "function") inv = tw.__TAURI_INTERNALS__.invoke;
+        if (!inv) { cb("2.3.12"); return; }
+        Promise.resolve(inv("app_info", {})).then(function (info) {
+          cb((info && info.version) ? String(info.version) : "2.3.12");
+        }).catch(function () { cb("2.3.12"); });
+      } catch (_) { cb("2.3.12"); }
+    }
+
     function paintOtaStatus(st) {
       if (!otaMeta || !st) return;
-      var ver = st.active_version || st.bundled_version || "v2.3.11";
+      var otaVer = st.active_version || st.bundled_version || "";
       var cached = Number(st.ota_cached_files || 0);
       var suffix = st.has_pending_reload
         ? " · " + t.otaReload
         : (st.last_error ? (" · ⚠️ " + st.last_error) : " · ✓ " + t.otaUpToDate);
-      otaMeta.textContent = "v2.3.11 (" + ver + ") · OTA: " + cached + " files" + suffix;
+      var paintText = function (appVersion) {
+        otaMeta.textContent = "v" + appVersion + (otaVer ? (" · OTA " + otaVer) : "") + " · " + cached + " files" + suffix;
+      };
+      getNativeAppVersion(paintText);
       if (st.has_pending_reload) {
         otaCheck.textContent = t.otaReload;
         otaCheck.onclick = async function () {
