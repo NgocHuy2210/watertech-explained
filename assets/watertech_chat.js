@@ -3773,16 +3773,19 @@
     }
 
     function voiceErrText(err, uiLang) {
-      if (typeof navigator !== "undefined" && navigator.onLine === false) {
-        return String(uiLang || "").startsWith("vi")
-          ? "Không có mạng — nhận diện giọng nói cần kết nối (bạn có thể gõ câu hỏi hoặc dùng thẻ KB offline)."
-          : "No internet connection — voice recognition needs a connection (type your question or use offline KB cards).";
-      }
       let msg = "";
       if (err && typeof err === "object" && err.message != null) msg = String(err.message);
       else if (err != null) msg = String(err);
       if (!msg || msg === "undefined" || msg === "null") msg = "network error";
-      return msg.replace(/^Error:\s*/i, "").slice(0, 220);
+      msg = msg.replace(/^Error:\s*/i, "").trim();
+      const isNet = (typeof navigator !== "undefined" && navigator.onLine === false) ||
+        /webview network error|webview timeout|failed to fetch|network\s*error|networkerror|load failed|timed? ?out|abort/i.test(msg);
+      if (isNet) {
+        return String(uiLang || "").startsWith("vi")
+          ? "Không có mạng — nhận diện giọng nói cần kết nối Internet (bạn có thể gõ câu hỏi hoặc dùng thẻ KB offline)."
+          : "No internet connection — voice recognition needs Internet (type your question or use offline KB cards).";
+      }
+      return msg.slice(0, 220);
     }
 
     async function sendAudioToWhisper(rawBlob, mimeType) {
