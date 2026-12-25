@@ -1009,7 +1009,7 @@
 
       '<div class="wt-set-group">' +
         '<div class="wt-set-label">' + t.otaLbl + '</div>' +
-        '<div class="wt-set-meta" id="wt-set-ota-meta" style="margin-bottom:9px;">WaterTech Mobile v2.3.13 · Hybrid OTA</div>' +
+        '<div class="wt-set-meta" id="wt-set-ota-meta" style="margin-bottom:9px;">WaterTech Mobile v2.3.15 · Hybrid OTA</div>' +
         '<div class="wt-set-actions-grid cols-2">' +
           '<button type="button" class="wt-set-action" id="wt-set-ota-check">' + t.otaCheck + '</button>' +
           '<button type="button" class="wt-set-action secondary" id="wt-set-ota-reset">' + t.otaReset + '</button>' +
@@ -1267,11 +1267,11 @@
         var inv = null;
         if (tw.__TAURI__ && tw.__TAURI__.core && typeof tw.__TAURI__.core.invoke === "function") inv = tw.__TAURI__.core.invoke;
         else if (tw.__TAURI_INTERNALS__ && typeof tw.__TAURI_INTERNALS__.invoke === "function") inv = tw.__TAURI_INTERNALS__.invoke;
-        if (!inv) { cb("2.3.13"); return; }
+        if (!inv) { cb("2.3.15"); return; }
         Promise.resolve(inv("app_info", {})).then(function (info) {
-          cb((info && info.version) ? String(info.version) : "2.3.12");
-        }).catch(function () { cb("2.3.13"); });
-      } catch (_) { cb("2.3.13"); }
+          cb((info && info.version) ? String(info.version) : "2.3.15");
+        }).catch(function () { cb("2.3.15"); });
+      } catch (_) { cb("2.3.15"); }
     }
 
     function paintOtaStatus(st) {
@@ -1466,18 +1466,39 @@
       { id: "llm_qwen3_17b_v2", kind: "llm", status: "available", integrated: true, size_mb: 1056.1, min_ram_mb: 5400, min_free_storage_mb: 1500, min_big_cores: 2,
         name_vi: "AI Pro Offline — Qwen3-1.7B v2 (QLoRA v2 Q4_K_M)", name_en: "Offline AI Pro — Qwen3-1.7B v2 (QLoRA v2 Q4_K_M)",
         note_vi: "Tải & quản lý trong mục Tài khoản → AI Pro Offline (opt-in VIP).", note_en: "Download & manage under Account → Offline AI Pro (opt-in VIP)." },
-      { id: "voice_stt_vi", kind: "stt", status: "available", integrated: true, size_mb: 34, min_ram_mb: 4096, min_free_storage_mb: 200, min_big_cores: 2,
-        name_vi: "Voice Offline — Nghe tiếng Việt (STT)", name_en: "Offline Voice — Vietnamese Speech-to-Text (STT)",
-        note_vi: "sherpa-onnx Zipformer VI 30M INT8 (~34 MB). Pilot Lenovo: 0.23s/câu 4s, RAM ~162 MB, WER 14% audio synthetic. Tải gói để dùng mic offline.",
-        note_en: "sherpa-onnx Zipformer VI 30M INT8 (~34 MB). Lenovo pilot: 0.23s per 4s clip, ~162 MB RAM, 14% WER synthetic. Download the pack to use the mic offline." },
+      { id: "voice_stt_vi", kind: "stt", lang: "vi", engine: "transducer", status: "available", integrated: true, size_mb: 32.3, min_ram_mb: 4096, min_free_storage_mb: 150, min_big_cores: 2,
+        name_vi: "Voice Offline STT — Tiếng Việt (VI)", name_en: "Offline Voice STT — Vietnamese (VI)",
+        note_vi: "sherpa-onnx Zipformer VI 30M INT8 (~32 MB). Pilot Lenovo: 0.23s/câu 4s, RAM ~162 MB.",
+        note_en: "sherpa-onnx Zipformer VI 30M INT8 (~32 MB). Lenovo pilot: 0.23s per 4s clip, ~162 MB RAM." },
+      { id: "voice_stt_en", kind: "stt", lang: "en", engine: "moonshine_v2", status: "available", integrated: true, size_mb: 42.2, min_ram_mb: 4096, min_free_storage_mb: 180, min_big_cores: 2,
+        name_vi: "Voice Offline STT — Tiếng Anh (EN)", name_en: "Offline Voice STT — English (EN)",
+        note_vi: "sherpa-onnx Moonshine v2 Tiny EN (~42 MB, quantized). Siêu nhẹ cho tiếng Anh offline (cần APK v2.3.15+).",
+        note_en: "sherpa-onnx Moonshine v2 Tiny EN (~42 MB, quantized). Ultra-light offline English mic pack (requires APK v2.3.15+)." },
+      { id: "voice_stt_es", kind: "stt", lang: "es", engine: "moonshine_v2", status: "available", integrated: true, size_mb: 62.1, min_ram_mb: 4096, min_free_storage_mb: 220, min_big_cores: 2,
+        name_vi: "Voice Offline STT — Tiếng Tây Ban Nha (ES)", name_en: "Offline Voice STT — Español (ES)",
+        note_vi: "sherpa-onnx Moonshine v2 Base ES (~62 MB, quantized, cần APK v2.3.15+).",
+        note_en: "sherpa-onnx Moonshine v2 Base ES (~62 MB, quantized, requires APK v2.3.15+)." },
+      { id: "voice_stt_ja", kind: "stt", lang: "ja", engine: "moonshine_v2", status: "available", integrated: true, size_mb: 68.8, min_ram_mb: 4096, min_free_storage_mb: 240, min_big_cores: 2,
+        name_vi: "Voice Offline STT — Tiếng Nhật (JA)", name_en: "Offline Voice STT — 日本語 (JA)",
+        note_vi: "sherpa-onnx Moonshine v2 Tiny JA (~69 MB, quantized, cần APK v2.3.15+).",
+        note_en: "sherpa-onnx Moonshine v2 Tiny JA (~69 MB, quantized, requires APK v2.3.15+)." },
+      { id: "voice_stt_zh", kind: "stt", lang: "zh", engine: "zipformer_ctc", status: "available", integrated: true, size_mb: 59.8, min_ram_mb: 4096, min_free_storage_mb: 220, min_big_cores: 2,
+        name_vi: "Voice Offline STT — Tiếng Trung (ZH)", name_en: "Offline Voice STT — 中文 (ZH)",
+        note_vi: "sherpa-onnx Zipformer CTC Small ZH INT8 (~60 MB, cần APK v2.3.15+).",
+        note_en: "sherpa-onnx Zipformer CTC Small ZH INT8 (~60 MB, requires APK v2.3.15+)." },
+      { id: "voice_stt_ar", kind: "stt", lang: "ar", engine: "moonshine_v2", status: "available", integrated: true, size_mb: 134.8, min_ram_mb: 4096, min_free_storage_mb: 350, min_big_cores: 2,
+        name_vi: "Voice Offline STT — Tiếng Ả Rập (AR)", name_en: "Offline Voice STT — العربية (AR)",
+        note_vi: "sherpa-onnx Moonshine v2 Base AR (~135 MB, quantized, cần APK v2.3.15+).",
+        note_en: "sherpa-onnx Moonshine v2 Base AR (~135 MB, quantized, requires APK v2.3.15+)." },
       { id: "voice_tts_vi", kind: "tts", status: "planned", size_mb: 186, min_ram_mb: 6144, min_free_storage_mb: 450, min_big_cores: 2,
-        name_vi: "Voice Offline — Đọc tiếng Việt (TTS)", name_en: "Offline Voice — Vietnamese Text-to-Speech",
-        note_vi: "Gói dự kiến: VieNeu-TTS-Rust q8 48 kHz (đo RTF trên tablet).", note_en: "Planned: VieNeu-TTS-Rust q8 48 kHz (tablet RTF benchmark)." }
+        name_vi: "Voice Offline TTS nâng cao (Android TTS 6 ngôn ngữ đã bật sẵn 0 MB)", name_en: "Enhanced Offline TTS (6-lang Android System TTS active · 0 MB)",
+        note_vi: "App đã đọc offline 0 MB bằng Android System neural TTS (đủ 6 ngôn ngữ). VieNeu-TTS-Rust là tùy chọn nâng cao sau.",
+        note_en: "Offline speech already runs at 0 MB via Android System neural TTS (6 languages). VieNeu-TTS-Rust is an optional future pack." }
     ]
   };
 
   function fetchOfflinePackCatalog() {
-    return fetch("assets/models/offline_packages.json?v=1", { cache: "no-store" })
+    return fetch("assets/models/offline_packages.json?v=2", { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function (d) { return (d && Array.isArray(d.packs) && d.packs.length) ? d : OFFLINE_PACKS_FALLBACK; })
       .catch(function () { return OFFLINE_PACKS_FALLBACK; });
@@ -1490,12 +1511,20 @@
     var api = (window.top && window.top.WaterTechOfflinePro) || window.WaterTechOfflinePro;
     var pLlm = (api && typeof api.status === "function") ? api.status().catch(function () { return null; }) : Promise.resolve(null);
     var vapi = (window.top && window.top.WaterTechOfflineVoice) || window.WaterTechOfflineVoice;
-    var pVoice = (vapi && typeof vapi.status === "function") ? vapi.status().catch(function () { return null; }) : Promise.resolve(null);
-    return Promise.all([pCaps, pLlm, pVoice]).then(function (vals) {
+    var pVoiceList = (vapi && typeof vapi.list === "function")
+      ? vapi.list().catch(function () { return []; })
+      : ((vapi && typeof vapi.status === "function")
+        ? vapi.status().then(function (s) { return s ? [s] : []; }).catch(function () { return []; })
+        : Promise.resolve([]));
+    return Promise.all([pCaps, pLlm, pVoiceList]).then(function (vals) {
       var nativeCaps = vals[0];
       var caps = nativeCaps ? Object.assign({}, nativeCaps) : {};
       var llm = vals[1] || null;
-      var voice = vals[2] || null;
+      var voiceArr = Array.isArray(vals[2]) ? vals[2] : (vals[2] ? [vals[2]] : []);
+      var voiceMap = {};
+      voiceArr.forEach(function (v) { if (v && v.pack_id) voiceMap[v.pack_id] = v; });
+      var voice = voiceMap["voice_stt_vi"] || voiceArr[0] || null;
+      var multiSttSupported = voiceArr.length > 1;
       if (!caps.total_ram_mb && llm && llm.total_ram_mb) caps.total_ram_mb = llm.total_ram_mb;
       if (!caps.cpu_cores && navigator.hardwareConcurrency) caps.cpu_cores = navigator.hardwareConcurrency;
       if (!caps.free_storage_mb && navigator.storage && typeof navigator.storage.estimate === "function") {
@@ -1503,10 +1532,10 @@
           var quota = Number((est && est.quota) || 0);
           var usage = Number((est && est.usage) || 0);
           if (quota > usage) caps.free_storage_mb = Math.round((quota - usage) / 1048576);
-          return { caps: caps, llm: llm, voice: voice, native: Boolean(nativeCaps) };
-        }).catch(function () { return { caps: caps, llm: llm, voice: voice, native: Boolean(nativeCaps) }; });
+          return { caps: caps, llm: llm, voice: voice, voiceMap: voiceMap, multiSttSupported: multiSttSupported, native: Boolean(nativeCaps) };
+        }).catch(function () { return { caps: caps, llm: llm, voice: voice, voiceMap: voiceMap, multiSttSupported: multiSttSupported, native: Boolean(nativeCaps) }; });
       }
-      return { caps: caps, llm: llm, voice: voice, native: Boolean(nativeCaps) };
+      return { caps: caps, llm: llm, voice: voice, voiceMap: voiceMap, multiSttSupported: multiSttSupported, native: Boolean(nativeCaps) };
     });
   }
 
@@ -1560,19 +1589,41 @@
     }
     function render(catalog, info) {
       if (!sheet.isConnected) return;
-      var caps = info.caps || {}, llm = info.llm, voice = info.voice, native = Boolean(info.native);
+      var caps = info.caps || {}, llm = info.llm, voiceMap = info.voiceMap || {}, native = Boolean(info.native);
+      var multiSttSupported = Boolean(info.multiSttSupported);
+      var activeLang = String(getLang() || "vi").toLowerCase().slice(0, 2);
+      var activeSttPackId = "voice_stt_" + (["vi", "en", "es", "ja", "zh", "ar"].indexOf(activeLang) >= 0 ? activeLang : "en");
       metaEl.textContent = capsText(caps, native);
-      var packs = (catalog && catalog.packs) || [];
+      var rawPacks = ((catalog && catalog.packs) || []).slice();
+      var nonSttBefore = [], sttPacks = [], nonSttAfter = [];
+      rawPacks.forEach(function (p) {
+        if (p.kind === "stt") sttPacks.push(p);
+        else if (p.kind === "tts") nonSttAfter.push(p);
+        else nonSttBefore.push(p);
+      });
+      sttPacks.sort(function (a, b) {
+        if (a.id === activeSttPackId) return -1;
+        if (b.id === activeSttPackId) return 1;
+        var ia = Boolean(voiceMap[a.id] && voiceMap[a.id].installed) ? 0 : 1;
+        var ib = Boolean(voiceMap[b.id] && voiceMap[b.id].installed) ? 0 : 1;
+        return ia - ib;
+      });
+      var packs = nonSttBefore.concat(sttPacks, nonSttAfter);
+
       var eligMap = {};
       var suggestedAvail = [];
       var suggestedPlanned = [];
-      var voiceInstalled = Boolean(voice && voice.installed);
+      var anySttDownloading = Object.keys(voiceMap).some(function (k) { return voiceMap[k] && voiceMap[k].downloading; });
       packs.forEach(function (p) {
         var ev = evaluate(p, caps, native);
         eligMap[p.id] = ev;
-        var isInstalled = (p.id === "llm_qwen3_17b_v2" && llm && llm.installed) || (p.id === "voice_stt_vi" && voiceInstalled);
-        if (ev.ok && p.status === "available" && !isInstalled) suggestedAvail.push(p);
-        else if (ev.ok && p.status === "planned") suggestedPlanned.push(p);
+        var vp = p.kind === "stt" ? voiceMap[p.id] : null;
+        var isInstalled = (p.id === "llm_qwen3_17b_v2" && llm && llm.installed) || Boolean(vp && vp.installed);
+        if (ev.ok && p.status === "available" && !isInstalled) {
+          if (p.kind !== "stt" || p.id === activeSttPackId) suggestedAvail.push(p);
+        } else if (ev.ok && p.status === "planned") {
+          suggestedPlanned.push(p);
+        }
       });
       var html = "";
       if (suggestedAvail.length) {
@@ -1580,40 +1631,49 @@
       } else if (suggestedPlanned.length) {
         html += '<div class="wt-pack-suggest">' + t.packsSuggestion + " (" + t.packsPlanned + "): " + suggestedPlanned.map(function (p) { return esc(txt(p, "name")); }).join(" · ") + '</div>';
       }
+      var canNative = Boolean(window.WaterTechOfflineVoice || (window.top && window.top.WaterTechOfflineVoice));
       var cardsHtml = packs.map(function (p) {
         var ev = eligMap[p.id];
-        var installed = (p.id === "llm_qwen3_17b_v2" && llm && llm.installed) || (p.id === "voice_stt_vi" && voiceInstalled);
+        var vp = p.kind === "stt" ? (voiceMap[p.id] || null) : null;
+        var isStt = p.kind === "stt";
+        var installed = (p.id === "llm_qwen3_17b_v2" && llm && llm.installed) || Boolean(vp && vp.installed);
         var badge = p.status === "bundled" ? t.packsBundled
           : (installed ? t.packsInstalled : (p.status === "available" ? t.packsAvailable : t.packsPlanned));
-        var icon = p.kind === "stt" ? "🎙️" : (p.kind === "tts" ? "🔊" : (p.kind === "llm" ? "🧠" : "📷"));
+        var icon = isStt ? "🎙️" : (p.kind === "tts" ? "🔊" : (p.kind === "llm" ? "🧠" : "📷"));
         var reqMeta = [];
         if (p.size_mb) reqMeta.push("~" + Number(p.size_mb).toFixed(p.size_mb >= 100 ? 0 : 1) + " MB");
         if (p.min_ram_mb) reqMeta.push("RAM ≥ " + gb(p.min_ram_mb));
         if (p.min_free_storage_mb) reqMeta.push((vi ? "trống ≥ " : "free ≥ ") + p.min_free_storage_mb + " MB");
         if (p.min_big_cores) reqMeta.push("big ≥ " + p.min_big_cores);
+        if (isStt && p.id === activeSttPackId) reqMeta.unshift(vi ? "★ Ngôn ngữ đang dùng" : "★ Active language");
         var badgeCls = p.status === "bundled" || installed ? "ok" : (p.status === "planned" ? "soon" : "avail");
         var stateTxt = ev.ok ? t.packsEligible : (t.packsNotEligible + (ev.reasons.length ? " — " + ev.reasons.join(" · ") : ""));
-        return '<div class="wt-pack-card ' + (ev.ok ? "eligible" : "ineligible") + '">' +
+        var sizeLabel = p.size_mb ? ("~" + Math.round(Number(p.size_mb)) + " MB") : "";
+        var sttSupportedOnApk = !isStt || p.id === "voice_stt_vi" || multiSttSupported || !native;
+        return '<div class="wt-pack-card ' + (ev.ok ? "eligible" : "ineligible") + '" data-pack-id="' + esc(p.id) + '">' +
           '<div class="wt-pack-head"><div class="wt-pack-name">' + icon + " " + esc(txt(p, "name")) + '</div>' +
           '<span class="wt-pack-badge ' + badgeCls + '">' + badge + '</span></div>' +
           '<div class="wt-pack-meta">' + esc(reqMeta.join(" · ")) + '</div>' +
           '<div class="wt-pack-note">' + esc(txt(p, "note")) + '</div>' +
           '<div class="wt-pack-state ' + (ev.ok ? "ok" : "warn") + '">' + esc(stateTxt) + '</div>' +
           (p.id === "llm_qwen3_17b_v2" ? '<div class="wt-pack-meta">' + esc(t.packsAiHint) + '</div>' : '') +
-          (p.id === "voice_stt_vi" ? (function () {
-            if (voice && voice.downloading) {
-              var pct = voice.total_bytes > 0 ? Math.min(100, (Number(voice.downloaded_bytes || 0) / Number(voice.total_bytes)) * 100) : 0;
-              return '<div class="wt-pack-prog-wrap"><div class="wt-pack-prog-bar" id="wt-pack-voice-prog" style="width:' + pct.toFixed(1) + '%"></div></div>' +
-                '<div class="wt-pack-meta" id="wt-pack-voice-prog-meta">⏳ ' + pct.toFixed(1) + '% (' + (Number(voice.downloaded_bytes || 0) / 1048576).toFixed(1) + ' / ' + (Number(voice.total_bytes || 0) / 1048576).toFixed(1) + ' MB)</div>' +
-                '<div class="wt-pack-actions"><button type="button" class="wt-set-action secondary" id="wt-pack-voice-cancel">' + t.aiProCancel + '</button></div>';
+          (isStt ? (function () {
+            if (vp && vp.downloading) {
+              var pct = vp.total_bytes > 0 ? Math.min(100, (Number(vp.downloaded_bytes || 0) / Number(vp.total_bytes)) * 100) : 0;
+              return '<div class="wt-pack-prog-wrap"><div class="wt-pack-prog-bar" id="wt-pack-voice-prog-' + esc(p.id) + '" style="width:' + pct.toFixed(1) + '%"></div></div>' +
+                '<div class="wt-pack-meta" id="wt-pack-voice-prog-meta-' + esc(p.id) + '">⏳ ' + pct.toFixed(1) + '% (' + (Number(vp.downloaded_bytes || 0) / 1048576).toFixed(1) + ' / ' + (Number(vp.total_bytes || 0) / 1048576).toFixed(1) + ' MB)</div>' +
+                '<div class="wt-pack-actions"><button type="button" class="wt-set-action secondary wt-stt-cancel-btn" data-stt-pack="' + esc(p.id) + '">' + t.aiProCancel + '</button></div>';
             }
-            if (voiceInstalled) {
-              return '<div class="wt-pack-actions"><button type="button" class="wt-set-action secondary" id="wt-pack-voice-del">🗑️ ' + (vi ? "Xóa gói STT" : "Delete STT pack") + '</button></div>';
+            if (installed) {
+              return '<div class="wt-pack-actions"><button type="button" class="wt-set-action secondary wt-stt-del-btn" data-stt-pack="' + esc(p.id) + '" data-stt-size="' + esc(sizeLabel) + '">🗑️ ' + (vi ? "Xóa gói STT" : "Delete STT pack") + '</button></div>';
             }
             if (p.status === "available" && ev.ok) {
-              var canNative = Boolean(window.WaterTechOfflineVoice || (window.top && window.top.WaterTechOfflineVoice));
-              return '<div class="wt-pack-actions"><button type="button" class="wt-set-action" id="wt-pack-voice-dl"' + (canNative ? '' : ' disabled') + '>⬇️ ' + (vi ? "Tải gói STT (~34 MB)" : "Download STT pack (~34 MB)") + '</button></div>' +
-                (canNative ? '' : '<div class="wt-pack-meta">' + (vi ? "Cần APK v2.3.11+ để tải gói." : "Requires APK v2.3.11+ to download.") + '</div>');
+              if (!sttSupportedOnApk) {
+                return '<div class="wt-pack-meta">⬆️ ' + (vi ? "Cần cập nhật APK v2.3.15+ để tải gói ngôn ngữ này." : "Update to APK v2.3.15+ to download this language pack.") + '</div>';
+              }
+              var dis = (!canNative || anySttDownloading) ? ' disabled' : '';
+              return '<div class="wt-pack-actions"><button type="button" class="wt-set-action wt-stt-dl-btn" data-stt-pack="' + esc(p.id) + '" data-stt-size="' + esc(sizeLabel) + '"' + dis + '>⬇️ ' + (vi ? ("Tải gói STT (" + sizeLabel + ")") : ("Download STT (" + sizeLabel + ")")) + '</button></div>' +
+                (canNative ? '' : '<div class="wt-pack-meta">' + (vi ? "Cần APK v2.3.15+ để tải gói." : "Requires APK v2.3.15+ to download.") + '</div>');
             }
             return '';
           })() : '') +
@@ -1621,44 +1681,51 @@
       }).join("");
       listEl.innerHTML = html + cardsHtml;
       var vapi = (window.top && window.top.WaterTechOfflineVoice) || window.WaterTechOfflineVoice;
-      var dlBtn = listEl.querySelector("#wt-pack-voice-dl");
-      if (dlBtn && vapi && !dlBtn.disabled) {
+      Array.prototype.forEach.call(listEl.querySelectorAll(".wt-stt-dl-btn"), function (dlBtn) {
         dlBtn.addEventListener("click", function () {
-          dlBtn.disabled = true;
+          if (!vapi || dlBtn.disabled) return;
+          var pid = dlBtn.getAttribute("data-stt-pack") || "voice_stt_vi";
+          var szLbl = dlBtn.getAttribute("data-stt-size") || "";
+          Array.prototype.forEach.call(listEl.querySelectorAll(".wt-stt-dl-btn"), function (b) { b.disabled = true; });
           var card = dlBtn.closest(".wt-pack-card");
-          if (card && !card.querySelector("#wt-pack-voice-prog")) {
+          if (card && !card.querySelector("#wt-pack-voice-prog-" + pid)) {
             var acts = dlBtn.closest(".wt-pack-actions");
             var wrap = document.createElement("div");
             wrap.innerHTML =
-              '<div class="wt-pack-prog-wrap"><div class="wt-pack-prog-bar" id="wt-pack-voice-prog" style="width:1%;"></div></div>' +
-              '<div class="wt-pack-meta" id="wt-pack-voice-prog-meta">⏳ ' + (vi ? "Đang kết nối tải gói STT (~34 MB)…" : "Starting STT pack download (~34 MB)…") + '</div>';
+              '<div class="wt-pack-prog-wrap"><div class="wt-pack-prog-bar" id="wt-pack-voice-prog-' + esc(pid) + '" style="width:1%;"></div></div>' +
+              '<div class="wt-pack-meta" id="wt-pack-voice-prog-meta-' + esc(pid) + '">⏳ ' + (vi ? ("Đang kết nối tải gói STT (" + szLbl + ")…") : ("Starting STT download (" + szLbl + ")…")) + '</div>';
             if (acts && acts.parentNode) acts.parentNode.insertBefore(wrap, acts);
             else card.appendChild(wrap);
             if (acts && typeof vapi.cancelDownload === "function") {
-              acts.innerHTML = '<button type="button" class="wt-set-action secondary" id="wt-pack-voice-cancel">' + t.aiProCancel + '</button>';
-              var cBtn = acts.querySelector("#wt-pack-voice-cancel");
-              if (cBtn) cBtn.addEventListener("click", function () { vapi.cancelDownload().then(function () { load(); }).catch(function () {}); });
+              acts.innerHTML = '<button type="button" class="wt-set-action secondary wt-stt-cancel-btn" data-stt-pack="' + esc(pid) + '">' + t.aiProCancel + '</button>';
+              var cBtn = acts.querySelector(".wt-stt-cancel-btn");
+              if (cBtn) cBtn.addEventListener("click", function () { vapi.cancelDownload(pid).then(function () { load(); }).catch(function () {}); });
             }
           }
-          vapi.download().then(function () { load(); }).catch(function (err) {
+          vapi.download(pid).then(function () { load(); }).catch(function (err) {
             if (metaEl) metaEl.textContent = "⚠️ " + String(err && err.message ? err.message : err);
             load();
           });
         });
-      }
-      var cancelBtn = listEl.querySelector("#wt-pack-voice-cancel");
-      if (cancelBtn && vapi && typeof vapi.cancelDownload === "function") {
-        cancelBtn.addEventListener("click", function () { vapi.cancelDownload().then(function () { load(); }).catch(function () {}); });
-      }
-      var delBtn = listEl.querySelector("#wt-pack-voice-del");
-      if (delBtn && vapi && typeof vapi.deletePack === "function") {
+      });
+      Array.prototype.forEach.call(listEl.querySelectorAll(".wt-stt-cancel-btn"), function (cancelBtn) {
+        cancelBtn.addEventListener("click", function () {
+          if (!vapi || typeof vapi.cancelDownload !== "function") return;
+          var pid = cancelBtn.getAttribute("data-stt-pack") || "";
+          vapi.cancelDownload(pid).then(function () { load(); }).catch(function () {});
+        });
+      });
+      Array.prototype.forEach.call(listEl.querySelectorAll(".wt-stt-del-btn"), function (delBtn) {
         delBtn.addEventListener("click", function () {
-          if (!window.confirm(vi ? "Xóa gói Voice STT (~34 MB)?" : "Delete Voice STT pack (~34 MB)?")) return;
-          vapi.deletePack().then(function () { load(); }).catch(function (err) {
+          if (!vapi || typeof vapi.deletePack !== "function") return;
+          var pid = delBtn.getAttribute("data-stt-pack") || "voice_stt_vi";
+          var szLbl = delBtn.getAttribute("data-stt-size") || "";
+          if (!window.confirm(vi ? ("Xóa gói Voice STT (" + szLbl + ")?") : ("Delete Voice STT pack (" + szLbl + ")?"))) return;
+          vapi.deletePack(pid).then(function () { load(); }).catch(function (err) {
             if (metaEl) metaEl.textContent = "⚠️ " + String(err && err.message ? err.message : err);
           });
         });
-      }
+      });
     }
     var busy = false;
     function load() {
@@ -1680,8 +1747,9 @@
         if (!ev) return;
         var liveSheet = document.getElementById("wt-settings-sheet");
         if (!liveSheet) return;
-        var bar = liveSheet.querySelector("#wt-pack-voice-prog");
-        var pm = liveSheet.querySelector("#wt-pack-voice-prog-meta");
+        var pid = ev.pack_id || "voice_stt_vi";
+        var bar = liveSheet.querySelector("#wt-pack-voice-prog-" + pid) || liveSheet.querySelector(".wt-pack-prog-bar");
+        var pm = liveSheet.querySelector("#wt-pack-voice-prog-meta-" + pid);
         var pct = Number(ev.pct || 0);
         if (bar) bar.style.width = Math.max(0, Math.min(100, pct)).toFixed(1) + "%";
         if (ev.phase === "done" || ev.phase === "error" || ev.phase === "cancelled") {

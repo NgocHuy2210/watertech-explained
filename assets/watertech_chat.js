@@ -827,6 +827,7 @@
     html[data-theme="light"] .wt-speak-btn:hover, html[data-theme="light"] .wt-speak-btn.playing { background: #e0f2fe; color: #0c4a6e; }
     .wt-input {
       flex: 1;
+      min-width: 0;
       background: #050d17;
       border: 1px solid #1a3550;
       border-radius: 10px;
@@ -840,6 +841,7 @@
       border-color: #38bdf8;
     }
     .wt-send {
+      flex-shrink: 0;
       background: #38bdf8;
       color: #04101d;
       border: none;
@@ -1717,13 +1719,26 @@
     if (!f) return false;
     const tokens = f.split(" ").filter(Boolean);
     if (!tokens.length || tokens.length > 8) return false;
-    const strongWords = ["alo", "allo", "test", "testing", "mic", "micro", "nghe", "kiem"];
-    const countWords = ["mot", "hai", "ba", "bon", "nam", "1", "2", "3", "4", "5", "123", "1234"];
+    const strongWords = [
+      "alo", "allo", "test", "testing", "mic", "micro", "microphone", "microfono",
+      "nghe", "kiem", "prueba", "probando", "check", "テスト", "もしもし", "マイク",
+      "测试", "麦克风", "喂", "تجربة", "اختبار", "الو", "ميكروفون"
+    ];
+    const countWords = [
+      "mot", "hai", "ba", "bon", "nam", "one", "two", "three", "four", "five",
+      "uno", "dos", "tres", "cuatro", "1", "2", "3", "4", "5", "123", "1234",
+      "一", "二", "三", "一二三", "واحد", "اثنين", "ثلاثة"
+    ];
     const fillerWords = new Set([
-      "alo", "allo", "a", "lo", "hello", "hi", "hey", "test", "testing", "mic", "micro",
-      "kiem", "tra", "nghe", "ro", "duoc", "khong", "chua", "mot", "hai", "ba", "bon", "nam",
-      "1", "2", "3", "4", "5", "123", "1234", "ok", "okay", "u", "um", "o", "oi", "nay",
-      "vang", "da", "la", "sao", "the", "gi", "nhi", "ban", "em", "anh", "chi", "nhe", "day"
+      "alo", "allo", "a", "lo", "hello", "hi", "hey", "hola", "test", "testing", "check",
+      "mic", "micro", "microphone", "microfono", "prueba", "probando",
+      "kiem", "tra", "nghe", "ro", "duoc", "khong", "chua",
+      "mot", "hai", "ba", "bon", "nam", "one", "two", "three", "four", "five",
+      "uno", "dos", "tres", "cuatro", "1", "2", "3", "4", "5", "123", "1234",
+      "ok", "okay", "u", "um", "o", "oi", "nay", "vang", "da", "la", "sao", "the", "gi", "nhi",
+      "ban", "em", "anh", "chi", "nhe", "day", "can", "you", "hear", "me", "de",
+      "テスト", "もしもし", "マイク", "こんにちは", "测试", "麦克风", "喂", "你好", "一", "二", "三", "一二三",
+      "تجربة", "اختبار", "الو", "مرحبا", "ميكروفون", "واحد", "اثنين", "ثلاثة"
     ]);
     const hasStrong = tokens.some((t) => strongWords.includes(t)) || tokens.every((t) => countWords.includes(t));
     return hasStrong && tokens.every((t) => fillerWords.has(t));
@@ -1733,15 +1748,22 @@
     const f = normalizeOfflineSmallTalk(raw);
     if (!f) return false;
     const greets = new Set([
-      "chao", "xin chao", "chao ban", "hello", "hi", "hey", "hola", "gracias",
-      "thanks", "thank you", "cam on", "ok", "okay", "こんにちは", "你好", "谢谢", "مرحبا", "شكرا"
+      "chao", "xin chao", "chao ban", "hello", "hi", "hey", "hola", "buenos dias", "buenas tardes",
+      "gracias", "thanks", "thank you", "cam on", "ok", "okay",
+      "こんにちは", "おはよう", "ありがとう", "もしもし",
+      "你好", "您好", "谢谢", "喂",
+      "مرحبا", "اهلا", "السلام عليكم", "شكرا"
     ]);
     if (greets.has(f)) return true;
     const words = f.split(" ");
     if (words.length > 6) return false;
-    const greetTokens = new Set(["chao", "xin", "ban", "em", "anh", "chi", "hello", "hi", "hey", "nhe", "a", "oi", "thanks", "thank", "you", "cam", "on", "ok", "okay"]);
-    return words.some((w) => ["chao", "hello", "hi", "hey", "hola", "gracias", "thanks", "cam", "on"].includes(w))
-      && words.every((w) => greetTokens.has(w) || ["こんにちは", "你好", "谢谢", "مرحبا", "شكرا"].includes(w));
+    const greetTokens = new Set([
+      "chao", "xin", "ban", "em", "anh", "chi", "hello", "hi", "hey", "hola", "buenos", "dias", "buenas", "tardes",
+      "nhe", "a", "oi", "thanks", "thank", "you", "gracias", "cam", "on", "ok", "okay",
+      "こんにちは", "おはよう", "ありがとう", "你好", "您好", "谢谢", "مرحبا", "اهلا", "السلام", "عليكم", "شكرا"
+    ]);
+    return words.some((w) => ["chao", "hello", "hi", "hey", "hola", "gracias", "thanks", "cam", "on", "こんにちは", "你好", "谢谢", "مرحبا", "اهلا", "شكرا"].includes(w))
+      && words.every((w) => greetTokens.has(w));
   }
 
   function isOfflineSmallTalkQuery(raw) {
@@ -2610,14 +2632,26 @@
     const ui = OFFLINE_UI_STRINGS[respLang] || OFFLINE_UI_STRINGS.en;
     const rawTrim = String(rawQuery || "").trim().toLowerCase();
     if (isOfflineVoiceTestQuery(rawTrim)) {
-      return isVi
-        ? "👋 A lô! Mình nghe rõ ạ — **mic + STT offline đang hoạt động tốt**. Bạn cứ hỏi ngắn gọn về xử lý nước (VD: **MLSS**, **SV30 / SVI**, **7.14 độ kiềm**, **8.34 Clorin**, **MBBR vs SBR**, **máy ép bùn**) để nhận thẻ chuẩn tức thì!"
-        : "👋 Hello! I hear you clearly — **offline mic + STT is working**. Ask a short wastewater question (e.g. **MLSS**, **SV30 / SVI**, **7.14 alkalinity**, **8.34 chlorine**, **MBBR vs SBR**) for instant verified handbook cards!";
+      const vtReply = {
+        vi: "👋 A lô! Mình nghe rõ ạ — **mic + STT offline đang hoạt động tốt**. Bạn cứ hỏi ngắn gọn về xử lý nước (VD: **MLSS**, **SV30 / SVI**, **7.14 độ kiềm**, **8.34 Clorin**, **MBBR vs SBR**, **máy ép bùn**) để nhận thẻ chuẩn tức thì!",
+        en: "👋 Hello! I hear you clearly — **offline mic + STT is working**. Ask a short wastewater question (e.g. **MLSS**, **SV30 / SVI**, **7.14 alkalinity**, **8.34 chlorine**, **MBBR vs SBR**) for instant verified handbook cards!",
+        es: "👋 ¡Hola! Te escucho claro — **el micrófono y STT offline funcionan bien**. Pregunta sobre tratamiento de aguas (ej. **MLSS**, **SV30 / SVI**, **7.14 alcalinidad**, **8.34 cloro**, **MBBR vs SBR**) para ver fichas verificadas al instante.",
+        ja: "👋 聞こえています — **オフライン音声認識（STT）は正常に動作しています**。排水処理の用語（例：**MLSS**、**SV30 / SVI**、**7.14 アルカリ度**、**MBBR vs SBR**）を短く質問すると即座に技術カードを表示します。",
+        zh: "👋 您好，听得很清楚 — **离线语音识别（STT）运行正常**。请直接提问污水处理问题（如 **MLSS**、**SV30 / SVI**、**7.14 碱度**、**MBBR 与 SBR**）即可即时查看离线技术卡！",
+        ar: "👋 أهلاً! أسمعك بوضوح — **الميكروفون وتحويل الصوت إلى نص بدون إنترنت يعملان جيداً**. اسأل سؤالاً مختصراً عن معالجة المياه (مثل **MLSS**، **SV30 / SVI**، **7.14 القلوية**، **MBBR مقابل SBR**) للحصول على البطاقات الفورية!",
+      };
+      return vtReply[respLang] || vtReply.en;
     }
     if (isOfflineGreetingQuery(rawTrim)) {
-      return isVi
-        ? "👋 Chào bạn! Mình đang ở chế độ **Offline** — hãy hỏi ngắn gọn về công nghệ hoặc triệu chứng vận hành (VD: **MLSS**, **SV30 / SVI**, **7.14 độ kiềm**, **8.34 Clorin**, **MBBR vs SBR**, **máy ép bùn**) để nhận thẻ chuẩn tức thì!"
-        : "👋 Hello! You're in **Offline** mode — ask about any process or field symptom (e.g. **MLSS**, **SV30 / SVI**, **7.14 alkalinity**, **8.34 chlorine**, **MBBR vs SBR**) for instant verified handbook cards!";
+      const grReply = {
+        vi: "👋 Chào bạn! Mình đang ở chế độ **Offline** — hãy hỏi ngắn gọn về công nghệ hoặc triệu chứng vận hành (VD: **MLSS**, **SV30 / SVI**, **7.14 độ kiềm**, **8.34 Clorin**, **MBBR vs SBR**, **máy ép bùn**) để nhận thẻ chuẩn tức thì!",
+        en: "👋 Hello! You're in **Offline** mode — ask about any process or field symptom (e.g. **MLSS**, **SV30 / SVI**, **7.14 alkalinity**, **8.34 chlorine**, **MBBR vs SBR**) for instant verified handbook cards!",
+        es: "👋 ¡Hola! Estás en modo **Offline** — consulta cualquier proceso o falla operativa (ej. **MLSS**, **SV30 / SVI**, **7.14 alcalinidad**, **MBBR vs SBR**) para recibir fichas técnicas verificadas.",
+        ja: "👋 こんにちは！現在**オフライン**モードです。プロセスや運転トラブル（例：**MLSS**、**SV30 / SVI**、**7.14 アルカリ度**、**MBBR vs SBR**）を質問してください。",
+        zh: "👋 您好！当前为**离线模式** — 可直接咨询水处理工艺或运行故障（如 **MLSS**、**SV30 / SVI**、**7.14 碱度**、**MBBR 与 SBR**）获取离线技术卡！",
+        ar: "👋 مرحباً! أنت في الوضع **بدون إنترنت** — اسأل عن أي عملية أو عطل تشغيلي (مثل **MLSS**، **SV30 / SVI**، **7.14 القلوية**، **MBBR مقابل SBR**) للحصول على بطاقات فورية!",
+      };
+      return grReply[respLang] || grReply.en;
     }
     const pack = (respLang === "es" || respLang === "ja" || respLang === "zh" || respLang === "ar")
       ? (kbLangCache[respLang] || null)
@@ -3466,23 +3500,39 @@
     let isSpeaking = false;
     let nativeTtsRetryTimer = null;
     let nativeTtsDoneTimer = null;
-    let sttWarmupStarted = false;
+    let sttWarmupPackId = "";
     let activeRecorder = null;
     let activeStream = null;
     let pcmCapture = null;
 
+    const WT_VOICE_STT_PACKS = {
+      vi: { packId: "voice_stt_vi", lang: "vi", sizeMb: 32, name: "Tiếng Việt (VI)" },
+      en: { packId: "voice_stt_en", lang: "en", sizeMb: 42, name: "English (EN)" },
+      es: { packId: "voice_stt_es", lang: "es", sizeMb: 62, name: "Español (ES)" },
+      ja: { packId: "voice_stt_ja", lang: "ja", sizeMb: 69, name: "日本語 (JA)" },
+      zh: { packId: "voice_stt_zh", lang: "zh", sizeMb: 60, name: "中文 (ZH)" },
+      ar: { packId: "voice_stt_ar", lang: "ar", sizeMb: 135, name: "العربية (AR)" },
+    };
+
+    function getVoiceSttPackMeta(lang) {
+      const code = String(lang || "en").toLowerCase().slice(0, 2);
+      return WT_VOICE_STT_PACKS[code] || WT_VOICE_STT_PACKS.en;
+    }
+
     function warmupOfflineVoiceIfInstalled() {
-      if (sttWarmupStarted) return;
+      const curLang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : (localStorage.getItem("wt_lang") || "en");
+      const pm = getVoiceSttPackMeta(curLang);
+      if (sttWarmupPackId === pm.packId) return;
       const nv = (window.top && window.top.WaterTechOfflineVoice) || window.WaterTechOfflineVoice;
       if (!nv || typeof nv.status !== "function" || typeof nv.sttWarmup !== "function") return;
-      sttWarmupStarted = true;
-      Promise.resolve(nv.status()).then((vst) => {
-        if (vst && vst.installed) {
+      sttWarmupPackId = pm.packId;
+      Promise.resolve(nv.status(pm.packId)).then((vst) => {
+        if (vst && vst.installed && (!vst.pack_id || vst.pack_id === pm.packId)) {
           try { nv.sttWarmup(vst.model_dir || ""); } catch (_) {}
         } else {
-          sttWarmupStarted = false;
+          if (sttWarmupPackId === pm.packId) sttWarmupPackId = "";
         }
-      }).catch(() => { sttWarmupStarted = false; });
+      }).catch(() => { if (sttWarmupPackId === pm.packId) sttWarmupPackId = ""; });
     }
     let recChunks = [];
     let recTimerId = null;
@@ -4048,20 +4098,37 @@
 
       const nativeVoice = (window.top && window.top.WaterTechOfflineVoice) || window.WaterTechOfflineVoice;
       const langCode = String(uiLang || "").toLowerCase().slice(0, 2);
+      const packMeta = getVoiceSttPackMeta(langCode);
+
+      function missingPackMessage() {
+        const mb = packMeta.sizeMb;
+        const nm = packMeta.name;
+        const msgs = {
+          vi: `Chưa cài gói Voice STT offline (${nm}) — vào Cài đặt → 📦 Gói để tải (~${mb} MB).`,
+          en: `Offline Voice STT pack (${nm}) not installed — open Settings → 📦 Packs to download (~${mb} MB).`,
+          es: `Falta el paquete STT offline (${nm}) — abre Ajustes → 📦 Paquetes para descargarlo (~${mb} MB).`,
+          ja: `オフライン音声認識パック（${nm}）が未インストールです — 設定 → 📦 パックからダウンロードしてください（約${mb} MB）。`,
+          zh: `尚未安装离线语音识别包（${nm}）— 请前往设置 → 📦 离线包下载（约 ${mb} MB）。`,
+          ar: `حزمة تحويل الصوت لنص بدون إنترنت (${nm}) غير مثبتة — افتح الإعدادات ← 📦 الحزم للتنزيل (~${mb} MB).`,
+        };
+        return msgs[packMeta.lang] || msgs.en;
+      }
 
       async function runOfflineStt() {
         if (!nativeVoice || typeof nativeVoice.status !== "function" || typeof nativeVoice.sttTranscribe !== "function") {
           throw new Error(langCode === "vi"
-            ? "Cầu nối Voice Offline chưa sẵn sàng (cần APK v2.3.13+)."
-            : "Offline Voice native bridge unavailable (requires APK v2.3.13+).");
-        }
-        if (langCode !== "vi") {
-          throw new Error("Offline STT pack currently supports Vietnamese (vi). Type your question or switch to VI.");
+            ? "Cầu nối Voice Offline chưa sẵn sàng (cần APK v2.3.15+)."
+            : "Offline Voice native bridge unavailable (requires APK v2.3.15+).");
         }
         let vst = null;
-        try { vst = await nativeVoice.status(); } catch (_) { vst = null; }
+        try { vst = await nativeVoice.status(packMeta.packId); } catch (_) { vst = null; }
+        if (vst && vst.pack_id && vst.pack_id !== packMeta.packId) {
+          throw new Error(langCode === "vi"
+            ? `Gói STT offline ${packMeta.name} cần cập nhật APK v2.3.15+.`
+            : `Offline STT pack for ${packMeta.name} requires APK v2.3.15+.`);
+        }
         if (!vst || !vst.installed) {
-          throw new Error("Chưa cài gói Voice STT offline — vào Cài đặt → 📦 Gói để tải (~34 MB).");
+          throw new Error(missingPackMessage());
         }
         const wavSource = offlineWavBlob || (/wav/i.test(mimeType || rawBlob.type || "") ? rawBlob : null);
         const localPrep = wavSource ? { blob: wavSource, mime: "audio/wav" } : await prepareWhisperBlob(rawBlob, mimeType, true);
@@ -4132,10 +4199,10 @@
           } catch (xhrErr) {
             // Sudden network drop during recording -> seamlessly fall back to offline STT on the SAME WAV!
             setNetworkReachable(false, "voice-stt-failed");
-            if (nativeVoice && langCode === "vi" && typeof nativeVoice.status === "function") {
+            if (nativeVoice && typeof nativeVoice.status === "function") {
               let vstFb = null;
-              try { vstFb = await nativeVoice.status(); } catch (_) { vstFb = null; }
-              if (vstFb && vstFb.installed) {
+              try { vstFb = await nativeVoice.status(packMeta.packId); } catch (_) { vstFb = null; }
+              if (vstFb && vstFb.installed && (!vstFb.pack_id || vstFb.pack_id === packMeta.packId)) {
                 await runOfflineStt();
                 return;
               }
@@ -4333,9 +4400,8 @@
 
       try {
         const nvRec = (window.top && window.top.WaterTechOfflineVoice) || window.WaterTechOfflineVoice;
-        const langRec = String(uiLang || "").toLowerCase().slice(0, 2);
-        // Capture lightweight 16 kHz PCM in parallel whenever native VI STT exists so offline & sudden drops never need re-recording
-        if (!isNetworkUsable() || (nvRec && langRec === "vi" && typeof nvRec.sttTranscribe === "function")) {
+        // Capture lightweight 16 kHz PCM in parallel whenever native STT exists (all 6 languages) so offline & sudden drops never need re-recording
+        if (!isNetworkUsable() || (nvRec && typeof nvRec.sttTranscribe === "function")) {
           pcmCapture = startPcmCapture(activeStream);
           warmupOfflineVoiceIfInstalled();
         }
