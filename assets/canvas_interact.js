@@ -41,6 +41,8 @@
     "h2s_sewer_corrosion_lab.html",
     "grit_chamber_vortex.html",
     "exam_math_intuition_lab.html",
+    "pump_hammer_npsh_lab.html",
+    "pipe_tank_head_math_lab.html",
   ]);
 
   const UI = {

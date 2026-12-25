@@ -1314,5 +1314,117 @@
         "zh": "真实工程审图常会揪出无备用泵站、电机功率虚高 7 倍、SBR 与储泥池共用风机以及漏设应急事故池等致命失误。通过复算释放偏大池容即可直接腾出事故池用地。"
       }
     ]
+  },
+  "pump_hammer_npsh_lab.html": {
+    "steps": [
+      {
+        "title_vi": "1. Thủy kích búa nước Joukowsky: Đóng van 0,5s vượt trần ống PN16!",
+        "title_en": "1. Joukowsky Water Hammer: 0.5 s Valve Slam Exceeds PN16!",
+        "title_es": "1. Golpe de ariete Joukowsky: cierre en 0,5 s supera PN16",
+        "title_ja": "1. ジュコーフスキー水撃：0.5秒急閉でPN16耐圧を突破",
+        "title_zh": "1. 茹科夫斯基水锤：0.5 秒急关阀门冲破 PN16 耐压极限",
+        "click": "[data-mode=\"water_hammer\"]",
+        "vi": "Khi đóng van đẩy nhanh hơn chu kỳ sóng phản hồi 1,14 giây, cột nước dừng đột ngột sinh sóng áp suất Joukowsky ΔP = ρ·a·Δv vọt trên 20 bar, dễ làm nổ vỡ tuyến ống đẩy PN16.",
+        "en": "Slamming a discharge valve shut faster than the 1.14 second acoustic return period sends a 1,050 meter per second Joukowsky pressure wave backward past 20 bar, rupturing PN16 force mains.",
+        "es": "Cerrar la válvula más rápido que el periodo acústico de 1,14 segundos dispara una onda de Joukowsky de más de 20 bar que supera el límite PN16.",
+        "ja": "圧力波の往復時間1.14秒より速く弁を閉じると、秒速1,050 mの水撃波が20 barを超えて逆流し、PN16配管の破損を招きます。",
+        "zh": "当阀门关闭时间短于 1.14 秒压力波往返周期时，1,050 米/秒的茹科夫斯基水锤波会飙升至 20 bar 以上，直接击穿 PN16 管道。"
+      },
+      {
+        "title_vi": "2. Xâm thực bơm (NPSH): Khi nước lạnh tự sôi và đục rỗ cánh bơm",
+        "title_en": "2. Pump Cavitation (NPSH): Cold Water Boils Inside the Impeller Eye",
+        "title_es": "2. Cavitación (NPSH): ebullición en frío y picadura del impulsor",
+        "title_ja": "2. ポンプキャビテーション：羽根車入口での沸騰と壊食",
+        "title_zh": "2. 水泵汽蚀（NPSH）：常温水在叶轮进口沸腾并击穿金属",
+        "click": "[data-mode=\"cavitation\"]",
+        "vi": "Kéo mực hố hút xuống quá sâu (-6,5 m) khiến NPSHa tụt thấp hơn NPSHr. Nước lạnh hóa hơi ngay mắt cánh bơm rồi nổ sập ở vùng áp cao, đục rỗ tổ ong bề mặt kim loại.",
+        "en": "Lowering wet-well suction to minus 6.5 meters drops available NPSH below required NPSH. Vapor bubbles form at the impeller eye and violently implode on the vanes, pitting solid bronze and steel.",
+        "es": "Una altura de aspiración excesiva reduce el NPSHa por debajo del NPSHr, generando burbujas de vapor que implotan violentamente contra los álabes.",
+        "ja": "吸込水位が下がりすぎるとNPSHaがNPSHrを下回り、発生した蒸気泡が羽根車表面で激しく崩壊して金属を壊食します。",
+        "zh": "吸程过大导致有效汽蚀余量 NPSHa 低于必需值 NPSHr，水流在叶轮进口汽化并在高压区剧烈溃灭，把金属叶轮击打出蜂窝状麻点。"
+      },
+      {
+        "title_vi": "3. Giải pháp chống búa nước: Bình tích áp màng N₂ + Đóng van chậm 8s",
+        "title_en": "3. Surge Protection: Bladder Vessel & 8-Second Controlled Closure",
+        "title_es": "3. Protección antiariete: calderín hidroneumático y cierre lento",
+        "title_ja": "3. 水撃対策：サージタンクと8秒緩閉チェック弁",
+        "title_zh": "3. 防护方案：囊式气压稳压罐配合 8 秒缓闭阀门",
+        "click": "[data-mode=\"surge_fix\"]",
+        "vi": "Lắp bình tích áp nạp khí Nitơ kết hợp van một chiều đóng chậm 8 giây giúp hấp thụ động lượng dòng nước êm ái, cắt hơn 75% đỉnh xung áp suất về vùng an toàn dưới 6 bar.",
+        "en": "Pairing a nitrogen pre-charged bladder surge tank with an 8-second controlled valve closure absorbs fluid momentum smoothly and cuts peak surge pressure by more than 75 percent.",
+        "es": "Un calderín precargado con nitrógeno combinado con un cierre controlado de 8 segundos absorbe la inercia y reduce el pico de presión en más de un 75 por ciento.",
+        "ja": "窒素封入ブラダー式サージタンクと8秒の緩閉制御を組み合わせることで、水撃圧のピークを75%以上安全に低減できます。",
+        "zh": "配置充氮囊式稳压罐并采用 8 秒缓闭控制阀，可平缓吸收水流惯性，将峰值水锤压力削减 75% 以上并稳稳控制在安全区。"
+      },
+      {
+        "title_vi": "4. Đường đặc tính bơm & Biến tần VFD: Tiết kiệm điện theo lũy thừa bậc 3 (P ∝ N³)",
+        "title_en": "4. Pump Curve & VFD Affinity Laws: Power Drops With Speed Cubed (P ∝ N³)",
+        "title_es": "4. Curva de bomba y VFD: ahorro energético cúbico (P ∝ N³)",
+        "title_ja": "4. ポンプ性能曲線とVFD相似則：回転数の3乗で省エネ",
+        "title_zh": "4. 水泵特性曲线与变频相似律：轴功率随转速三次方下降",
+        "click": "[data-mode=\"vfd_curve\"]",
+        "vi": "Khi giảm tốc độ biến tần từ 50 Hz xuống 40 Hz (80% tốc độ) vào ca đêm lưu lượng thấp, công suất trục giảm mạnh theo P ∝ N³ — tiết kiệm điện vượt trội so với bóp van đẩy.",
+        "en": "Trimming VFD speed from 50 to 40 hertz during low night flow follows the pump affinity laws where shaft power drops with speed cubed — saving far more electricity than throttling a valve.",
+        "es": "Reducir la velocidad del variador de 50 a 40 Hz en horas valle recorta la potencia al cubo de la velocidad, ahorrando mucha más energía que estrangular una válvula.",
+        "ja": "夜間低流量時にVFDを50 Hzから40 Hzへ落とすと軸動力は回転数の3乗で急減し、弁絞り運転より大幅に電力を節約できます。",
+        "zh": "夜间低水量时将变频器从 50 Hz 降至 40 Hz，依据相似律轴功率按转速三次方大幅下降，比关小阀门节流省电得多。"
+      }
+    ]
+  },
+  "pipe_tank_head_math_lab.html": {
+    "steps": [
+      {
+        "title_vi": "1. Bản chất 0,785 D²: Hình tròn luôn chiếm 78,5% hình vuông D × D",
+        "title_en": "1. Why 0.785 D² Works: Every Circle Fills 78.5% of a D × D Square",
+        "title_es": "1. Por qué funciona 0.785 D²: el círculo ocupa el 78,5% del cuadrado",
+        "title_ja": "1. 0.785 D²の直感：円は常に正方形D×Dの78.5%",
+        "title_zh": "1. 0.785 D² 的直觉原理：圆永远占据 D×D 正方形的 78.5%",
+        "click": "[data-mode=\"pipe_0785\"]",
+        "vi": "Vì π chia 4 bằng 0,7854 nên diện tích mặt cắt ống hay bể lắng tròn bằng 78,5% hình vuông bao ngoài. Cẩn thận cái bẫy số 1: thay nhầm bán kính R vào 0,785 D² sẽ làm hụt thể tích đúng 4 lần!",
+        "en": "Because pi divided by four equals 0.7854, any circular pipe or clarifier occupies 78.5 percent of its enclosing square. Watch the classic trap: plugging radius instead of diameter cuts area by four times.",
+        "es": "Como pi dividido entre cuatro equivale a 0,7854, cualquier círculo ocupa el 78,5 por ciento de su cuadrado. Usar el radio en lugar del diámetro reduce el volumen cuatro veces.",
+        "ja": "円周率を4で割ると0.7854になるため、円形断面は外接正方形の78.5%です。直径の代わりに半径を入れると面積が4分の1になる定番ミスに注意しましょう。",
+        "zh": "由于 π 除以 4 等于 0.7854，圆形管道或沉淀池截面积恰好是外接正方形的 78.5%。切记经典考题陷阱：误代入半径会让面积缩小整整 4 倍。"
+      },
+      {
+        "title_vi": "2. Đổi thể tích ống & bể tròn (1 ft³ = 7,48 gal · 1 m³ = 1.000 L)",
+        "title_en": "2. Pipe & Clarifier Volume: 1 Cubic Foot Always Holds 7.48 Gallons",
+        "title_es": "2. Volumen de tubería y tanque: 1 pie cúbico equivale a 7,48 galones",
+        "title_ja": "2. 管路・槽容積：1立方フィート = 7.48ガロン（両単位対応）",
+        "title_zh": "2. 管道与圆池容积换算：1 立方英尺等于 7.48 加仑",
+        "click": "[data-mode=\"cylinder_tank\"]",
+        "vi": "Nhớ đổi đường kính từ inch sang feet (chia 12) TRƯỚC khi bình phương, sau đó nhân chiều dài và 7,48 để ra gallon. Tăng gấp đôi đường kính ống sẽ làm thể tích chứa tăng gấp 4 lần.",
+        "en": "Always convert pipe inches to feet by dividing by twelve before squaring, then multiply by length and 7.48 gallons per cubic foot. Doubling diameter quadruples total pipe volume.",
+        "es": "Convierte siempre pulgadas a pies dividiendo por doce antes de elevar al cuadrado y multiplica por 7,48. Duplicar el diámetro cuadruplica el volumen.",
+        "ja": "口径インチは二乗する前に12で割ってフィートへ換算し、長さと7.48を掛けます。口径を2倍にすると容積は4倍に増えます。",
+        "zh": "平方之前务必先将管径英寸除以 12 换算成英尺，再乘以长度与 7.48 即可得到加仑数；管径翻倍时容积会扩大到四倍。"
+      },
+      {
+        "title_vi": "3. Quy đổi cột áp & áp suất: 1 PSI = 2,31 ft (1 bar = 10,2 m nước)",
+        "title_en": "3. Pressure to Head: Why 1 PSI Always Lifts Water 2.31 Feet",
+        "title_es": "3. Presión y altura: por qué 1 PSI siempre equivale a 2,31 pies",
+        "title_ja": "3. 圧力と水頭：1 PSIが常に水柱2.31フィートとなる理由",
+        "title_zh": "3. 压力与扬程换算：为什么 1 PSI 永远等于 2.31 英尺水柱",
+        "click": "[data-mode=\"head_231\"]",
+        "vi": "Một khối nước cao 1 foot nặng 62,4 pound chia trên 144 inch vuông bằng 0,433 PSI. Nghịch đảo lại, cứ 1 PSI áp suất đồng hồ sẽ tương ứng đúng 2,31 foot cột nước, hoàn toàn không phụ thuộc độ rộng bể.",
+        "en": "A one-foot cube of water weighs 62.4 pounds over 144 square inches, creating 0.433 PSI per foot. Flip that number and one PSI always lifts water exactly 2.31 feet regardless of tank width.",
+        "es": "Un pie de agua ejerce 0,433 PSI; al invertirlo, cada PSI sostiene exactamente 2,31 pies de columna de agua sin importar el ancho del tanque.",
+        "ja": "水深1フィートの静水圧は0.433 PSIであり、逆数をとると1 PSIは水槽幅に関係なく常に水柱2.31フィートに相当します。",
+        "zh": "1 英尺水柱产生 0.433 PSI 静压，取倒数即得 1 PSI 恒等于 2.31 英尺水头（1 bar 约等于 10.2 米水柱），与水池宽度完全无关。"
+      },
+      {
+        "title_vi": "4. Chuỗi công suất bơm: WHP → BHP → Công suất điện kW thực tế",
+        "title_en": "4. Pump Power Chain: WHP → BHP → Real Wire-to-Water kW",
+        "title_es": "4. Cadena de potencia de bombeo: WHP → BHP → kW reales",
+        "title_ja": "4. ポンプ動力連鎖：水動力WHPから軸動力BHP・消費電力kWへ",
+        "title_zh": "4. 水泵功率链条：从水功率 WHP 到轴功率 BHP 与实耗千瓦",
+        "click": "[data-mode=\"pump_power\"]",
+        "vi": "Công suất thủy lực WHP chỉ là mức lý tưởng. Phải chia tiếp cho hiệu suất bơm (75%) và hiệu suất động cơ (92%) mới ra công suất điện thực tế kW và tiền điện vận hành mỗi ngày.",
+        "en": "Water horsepower is only ideal hydraulic output. Dividing by pump efficiency and motor efficiency reveals true wire-to-water kilowatts and real daily electric cost.",
+        "es": "La potencia hidráulica es solo teórica; dividir por el rendimiento de la bomba y del motor revela los kilovatios reales y el coste eléctrico diario.",
+        "ja": "水動力WHPは理想値に過ぎません。ポンプ効率と電動機効率で割ることで、実際の消費電力kWと日次電気代が正確に算出できます。",
+        "zh": "水功率 WHP 只是理想输出，必须连续除以水泵效率与电机效率，才能算出真实的电网输入千瓦数和每日电费成本。"
+      }
+    ]
   }
 }

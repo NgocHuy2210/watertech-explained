@@ -2147,7 +2147,7 @@
       "title_vi": "Quy đổi thể tích 7,48 gal/ft³ và cột áp bơm 2,31 ft/PSI",
       "summary": "One cubic foot holds 7.48 US gallons (62.4 lbs). A 2.31-foot column of water exerts exactly 1 PSI of hydrostatic pressure at the base.",
       "constants": "1 ft3 = 7.48 gal = 28.32 L; 1 PSI = 2.31 ft head = 6.895 kPa; 1 bar = 14.5 PSI = 10.2 m head",
-      "lab_url": "simulations/exam_math_intuition_lab.html",
+      "lab_url": "simulations/pipe_tank_head_math_lab.html",
       "intl_refs": [
         "ABC Wastewater Operator Formula Sheet",
         "Hydraulic Institute Pump Standards"
@@ -3115,7 +3115,7 @@
       "title_vi": "Công suất bơm: công suất thủy lực, công suất trục & hiệu suất bơm–động cơ",
       "summary": "Water horsepower measures useful hydraulic work lifting flow against total dynamic head; dividing by pump efficiency yields brake horsepower, and dividing again by motor efficiency gives actual electrical wire-to-water power.",
       "constants": "SI: P_elec (kW) = (rho*g*Q*H) / (1000*eta_p*eta_m) = (Q[m3/h]*H[m]) / (367*eta_p*eta_m); US: WHP = (gpm*TDH_ft)/3960; BHP = WHP/eta_p; MHP = BHP/eta_m",
-      "lab_url": "",
+      "lab_url": "simulations/pipe_tank_head_math_lab.html",
       "intl_refs": [
         "Hydraulic Institute Standards (HI 9.8 / Pump Systems)",
         "WEF / ABC Operator Exam Math"
@@ -3293,7 +3293,7 @@
       "title_vi": "Thời gian lưu nước (HRT), tải trọng bề mặt (SOR) & tải trọng máng tràn (WLR)",
       "summary": "Clarifier performance depends on Surface Overflow Rate (upward water velocity vs. settling velocity) more than tank depth, while excessive Weir Loading Rate pulls settled sludge blankets up over the effluent weir.",
       "constants": "HRT = V / Q; SOR = Q / A_surface (Primary: 30-50 m3/m2*d or 800-1,200 gpd/ft2; Secondary: 16-28 m3/m2*d or 400-700 gpd/ft2); WLR = Q / L_weir (<=125-250 m3/m*d or 10,000-20,000 gpd/ft)",
-      "lab_url": "",
+      "lab_url": "simulations/pipe_tank_head_math_lab.html",
       "intl_refs": [
         "International Wastewater Engineering Reference Literature",
         "Ten States Standards (Recommended Standards for Wastewater Facilities)"
@@ -4253,7 +4253,7 @@
       "title_vi": "Vận hành hố bơm nước thải: Chu kỳ đóng cắt bơm (6-10 lần/giờ), Hiệu chuẩn tụt mực (Drawdown) & Vận tốc tự làm sạch",
       "summary": "Lift station reliability depends on balancing wet-well volume between too small (causing pump motor short-cycling >10 starts/hr and overheating) and too large (causing septic H2S gas and grease mat buildup). Operators verify real pump capacity in the field via a Pump Drawdown Test: measure time to pump down a known wet-well volume minus inflow fill rate while checking force main velocity stays >= 0.6 m/s (2 ft/s) to prevent grit settling.",
       "constants": "Max motor starts: <= 6-10 starts/hr (min cycle time T = 4*V/Q_p >= 6-10 min); Force main scouring velocity: >= 0.6 m/s (2.0 ft/s), optimal 0.9-1.5 m/s (3-5 ft/s); Drawdown test: Q_pump = (Vol_pumped / t_pump) + (Vol_fill / t_fill); Alternate lead/lag pumps daily & exercise standby",
-      "lab_url": "",
+      "lab_url": "simulations/pump_hammer_npsh_lab.html",
       "intl_refs": [
         "MPCA — Basic Wastewater Collection Systems Manual (wq-wwtp8-26)",
         "MPCA — Wastewater Treatment Facility Operator's Math Workbook (wq-wwtp8-02)"
@@ -4333,7 +4333,7 @@
       "title_vi": "Sổ tay tính nhanh thi chứng chỉ vận hành Mỹ (Grade 1-4): Thời gian lưu, Tải máng tràn WOR & Tổng khối lượng bùn hiếu khí",
       "summary": "ABC Grade 1-4 operator exams repeatedly test four unit-conversion patterns: Detention Time (hours = Tank_gal * 24 / Flow_gpd), Weir Overflow Rate (WOR = Flow_gpd / Weir_ft, using pi*D for circular clarifiers), Pounds Under Aeration (lbs MLSS = Vol_MG * MLSS_mg/L * 8.34), and Hydraulic/Organic Loading. Converting tank dimensions (ft3 * 7.48 gal/ft3) and keeping units consistent eliminates 90% of exam traps.",
       "constants": "1 ft3 = 7.48 gal; 1 gal water = 8.34 lbs; 1 MGD = 694.4 gpm = 1.547 cfs = 3,785 m3/d; Detention (hr) = (Vol_gal * 24) / Q_gpd; WOR (gpd/ft) = Q_gpd / (pi * D_ft) (typical <=10,000-15,000 gpd/ft); MLSS inventory (lbs) = V_MG * MLSS * 8.34",
-      "lab_url": "simulations/exam_math_intuition_lab.html",
+      "lab_url": "simulations/pipe_tank_head_math_lab.html",
       "intl_refs": [
         "MPCA — Wastewater Treatment Facility Operator's Math Workbook (wq-wwtp8-02)"
       ],
@@ -4654,7 +4654,7 @@
       "vn_refs": [
         "Một số giáo trình cấp thoát nước & thủy lực Việt Nam"
       ],
-      "lab_url": ""
+      "lab_url": "simulations/pump_hammer_npsh_lab.html"
     },
     {
       "id": "TB-78",
@@ -4683,7 +4683,7 @@
       "vn_refs": [
         "Một số giáo trình cấp thoát nước & thủy lực Việt Nam"
       ],
-      "lab_url": ""
+      "lab_url": "simulations/pump_hammer_npsh_lab.html"
     },
     {
       "id": "TB-79",
@@ -4713,7 +4713,7 @@
       "vn_refs": [
         "Một số giáo trình cấp thoát nước & thủy lực Việt Nam"
       ],
-      "lab_url": ""
+      "lab_url": "simulations/pump_hammer_npsh_lab.html"
     },
     {
       "id": "TB-80",
@@ -6158,7 +6158,7 @@
       "vn_refs": [
         "Một số giáo trình cấp thoát nước & thủy lực Việt Nam"
       ],
-      "lab_url": ""
+      "lab_url": "simulations/pipe_tank_head_math_lab.html"
     }
   ]
 }

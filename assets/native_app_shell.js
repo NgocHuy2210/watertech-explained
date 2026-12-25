@@ -86,6 +86,7 @@
       },
       labs: [
         "simulations/exam_math_intuition_lab.html",
+        "simulations/pipe_tank_head_math_lab.html",
         "simulations/aerotank_ecosystem.html",
         "simulations/alkalinity_nitrification_lab.html",
         "simulations/oxygen_zones_triad.html",
@@ -112,6 +113,7 @@
       },
       labs: [
         "simulations/custom_process_builder.html",
+        "simulations/pump_hammer_npsh_lab.html",
         "simulations/industrial_upgrade_5000_lab.html",
         "simulations/tank_tetris_retrofit_lab.html",
         "simulations/hydraulic_profile_lab.html",
@@ -139,6 +141,7 @@
       },
       labs: [
         "simulations/aerotank_ecosystem.html",
+        "simulations/pump_hammer_npsh_lab.html",
         "simulations/aeration_vfd_lab.html",
         "simulations/mbr_fouling_lab.html",
         "simulations/sludge_dewatering_lab.html",

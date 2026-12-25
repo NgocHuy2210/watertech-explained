@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Water Hammer (Joukowsky), Pump Cavitation (NPSH) &amp; VFD Curve Lab — WaterTech Explained</title>
+<style>
+  :root {
+    --bg: #050d17; --panel: rgba(9, 24, 42, 0.92); --border: #1d4368;
+    --cyan: #38bdf8; --green: #10b981; --amber: #f59e0b; --red: #ef4444;
+    --text: #f1f5f9; --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; background: var(--bg); color: var(--text); font-family: "Inter", "Segoe UI", system-ui, sans-serif; overflow: hidden; }
+  canvas#sim { display: block; width: 100%; height: 100%; }
+  .hud-top { position: fixed; top: 20px; left: 24px; right: 24px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; z-index: 10; }
+  .brand-pill { display: inline-flex; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--border); border-radius: 999px; padding: 10px 18px; font-weight: 800; font-size: 16px; color: var(--cyan); box-shadow: 0 8px 24px rgba(0,0,0,0.45); text-decoration: none; pointer-events: auto; }
+  .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
+  .chap-pill { background: rgba(14, 42, 68, 0.92); border: 1px solid var(--cyan); border-radius: 999px; padding: 10px 18px; font-weight: 900; font-size: 15px; letter-spacing: 0.8px; color: #e0f2fe; text-transform: uppercase; }
+  .hud-bottom { position: fixed; left: 24px; right: 24px; bottom: 26px; display: flex; flex-direction: column; gap: 12px; pointer-events: none; z-index: 10; }
+  .caption-card { background: rgba(6, 17, 30, 0.92); border: 1px solid var(--border); border-left: 5px solid var(--cyan); border-radius: 14px; padding: 16px 22px; box-shadow: 0 12px 32px rgba(0,0,0,0.55); }
+  .caption-sub { font-size: 14px; font-weight: 900; letter-spacing: 0.9px; color: var(--amber); text-transform: uppercase; margin-bottom: 6px; }
+  .caption-main { font-size: 22px; font-weight: 700; line-height: 1.35; color: #f8fafc; }
+  .prog-track { width: 100%; height: 6px; border-radius: 999px; background: rgba(148, 163, 184, 0.22); overflow: hidden; }
+  .prog-fill { width: 0%; height: 100%; background: linear-gradient(90deg, var(--cyan), var(--green)); }
+  .controls { position: fixed; left: 24px; right: 24px; bottom: 138px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 12px 18px; z-index: 20; }
+  body.capture-mode .controls { display: none !important; }
+  .controls .ctrl-item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .controls label { font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .controls input[type=range] { width: 112px; max-width: 140px; flex: 0 1 112px; accent-color: var(--cyan); }
+  .btn { background: #0f2942; color: #e2e8f0; border: 1px solid #2b547e; border-radius: 8px; padding: 7px 11px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .btn.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+  @media (max-aspect-ratio: 3/4) {
+    body.capture-mode .hud-top { top: 48px; left: 36px; right: 36px; flex-direction: column; align-items: flex-start; gap: 12px; }
+    body.capture-mode .brand-pill { font-size: 22px; padding: 12px 22px; }
+    body.capture-mode .chap-pill { font-size: 20px; padding: 10px 20px; }
+    body.capture-mode .hud-bottom { bottom: 64px; left: 36px; right: 36px; }
+    body.capture-mode .caption-card { padding: 24px 28px; border-left-width: 7px; }
+    body.capture-mode .caption-sub { font-size: 20px; margin-bottom: 10px; }
+    body.capture-mode .caption-main { font-size: 32px; line-height: 1.32; }
+    body.capture-mode .controls { bottom: 260px; left: 36px; right: 36px; }
+  }
+</style>
+<link rel="stylesheet" href="sim_responsive.css?v=2" />
+<link rel="stylesheet" href="sim_glove.css?v=2" />
+</head>
+<body>
+<div class="hud-top">
+  <a class="brand-pill" href="../index.html" title="Back to WaterTech Web Lab"><span class="brand-dot"></span><span class="back-txt">← WEB LAB · </span>@WATERTECHEXPLAINED</a>
+  <div class="chap-pill" id="capPill">PUMP HYDRAULICS · WATER HAMMER &amp; NPSH CAVITATION</div>
+</div>
+<div class="stage-wrap"><canvas id="sim"></canvas></div>
+<div class="bottom-dock">
+<div class="controls" id="controls">
+  <button class="btn active" data-mode="water_hammer">💥 Valve Slam Hammer</button>
+  <button class="btn" data-mode="cavitation">🫧 NPSH Cavitation</button>
+  <button class="btn" data-mode="surge_fix">🛡️ Surge Vessel Fix</button>
+  <button class="btn" data-mode="vfd_curve">⚡ VFD Pump Curve</button>
+  <span class="ctrl-item"><label>Valve Close: <strong id="tcVal" style="color:#f59e0b">0.5 s</strong></label><input id="tcSlider" type="range" min="0.3" max="10.0" step="0.1" value="0.5" /></span>
+  <span class="ctrl-item"><label>Suction Head: <strong id="hsVal" style="color:#38bdf8">+1.5 m</strong></label><input id="hsSlider" type="range" min="-7.5" max="3.0" step="0.5" value="1.5" /></span>
+  <span class="ctrl-item"><label>VFD: <strong id="vfdVal" style="color:#10b981">50 Hz</strong></label><input id="vfdSlider" type="range" min="35" max="50" step="1" value="50" /></span>
+</div>
+<div class="hud-bottom">
+  <div class="caption-card">
+    <div class="caption-sub" id="capSub">JOUKOWSKY SHOCKWAVE · ΔP = ρ · a · Δv · PN16 FORCE MAIN RUPTURE</div>
+    <div class="caption-main" id="capMain">Slamming a discharge valve shut in 0.5 s (faster than the 1.14 s pipe wave period) triggers a +19.3 bar Joukowsky pressure spike that exceeds PN16 pipe limits.</div>
+  </div>
+  <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+</div>
+</div>
+<script>
+(() => {
+  const CAPTURE = new URLSearchParams(window.location.search).get("capture") === "1";
+  if (CAPTURE) document.body.classList.add("capture-mode");
+  const canvas = document.getElementById("sim"), ctx = canvas.getContext("2d");
+  const capPill = document.getElementById("capPill"), capSub = document.getElementById("capSub"), capMain = document.getElementById("capMain"), progFill = document.getElementById("progFill");
+  const tcSlider = document.getElementById("tcSlider"), tcVal = document.getElementById("tcVal");
+  const hsSlider = document.getElementById("hsSlider"), hsVal = document.getElementById("hsVal");
+  const vfdSlider = document.getElementById("vfdSlider"), vfdVal = document.getElementById("vfdVal");
+
+  let seed = 77879;
+  const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+
+  const MODE_META = {
+    water_hammer: {
+      tc: 0.5, hs: 1.5, vfd: 50, surgeTank: false,
+      pill: "WATER HAMMER · ΔP = ρ·a·Δv SHOCKWAVE",
+      sub: "RAPID VALVE SLAM (0.5 s < Tc 1.14 s) · PEAK SURGE EXCEEDS PN16 PIPE RATING",
+      caption: "Slamming a discharge valve shut faster than 2L/a (1.14 s) sends a 1,050 m/s Joukowsky shockwave backward through the force main, spiking pressure past 21 bar."
+    },
+    cavitation: {
+      tc: 6.0, hs: -6.5, vfd: 50, surgeTank: true,
+      pill: "PUMP CAVITATION · NPSHa < NPSHr EYE PITTING",
+      sub: "EXCESS SUCTION LIFT (-6.5 m) · VAPOR BUBBLES IMPLODE AGAINST IMPELLER VANES",
+      caption: "When available suction head drops below NPSHr, cold sewage boils inside the impeller eye. Collapsing micro-bubbles strike metal at extreme pressure, pitting vanes like gravel."
+    },
+    surge_fix: {
+      tc: 8.0, hs: 1.5, vfd: 50, surgeTank: true,
+      pill: "SURGE PROTECTION · BLADDER VESSEL & SLOW CLOSE",
+      sub: "8.0 s CONTROLLED VALVE + PRE-CHARGED SURGE TANK · PEAK HELD UNDER 6 BAR",
+      caption: "Combining a pre-charged bladder surge tank with an 8-second check valve closure absorbs kinetic momentum smoothly, cutting surge pressure by over 75%."
+    },
+    vfd_curve: {
+      tc: 6.0, hs: 1.5, vfd: 40, surgeTank: true,
+      pill: "PUMP CURVE & VFD AFFINITY LAWS · P ∝ N³",
+      sub: "80% SPEED (40 Hz) CUTS FLOW TO 75% WHILE SLASHING SHAFT POWER NEARLY IN HALF",
+      caption: "Pump power drops with the cube of speed (P ∝ N³). Slowing a VFD from 50 Hz to 40 Hz matches low night flow while saving far more energy than throttling a valve."
+    }
+  };
+
+  const state = {
+    mode: "water_hammer",
+    tc: 0.5, targetTc: 0.5,
+    hs: 1.5, targetHs: 1.5,
+    vfd: 50, targetVfd: 50,
+    surgeTank: false,
+    time: 0, tick: 0, wavePhase: 0
+  };
+
+  const flowDots = [];
+  for (let i = 0; i < 60; i++) flowDots.push({ p: rand(), lane: (rand() - 0.5) * 0.65, r: 2.2 + rand() * 1.8 });
+  const cavBubbles = [];
+  for (let i = 0; i < 42; i++) cavBubbles.push({ a: rand() * Math.PI * 2, rad: 0.12 + rand() * 0.72, life: rand(), sz: 2 + rand() * 3.2 });
+
+  function computePhysics() {
+    const L = 600;       // Force main length (m)
+    const a = 1050;      // Acoustic wave celerity in ductile iron/steel pipe (m/s)
+    const g = 9.81;
+    const Tc = (2 * L) / a; // 1.143 s critical closure time
+
+    // Pump curve vs System curve (m3/h & m head)
+    const n = state.vfd / 50.0;
+    const H0 = 36.0;     // Shutoff head at 50 Hz (m)
+    const kp = 0.00028;  // Pump curve slope
+    const Hstat = 14.0;  // Static discharge lift (m)
+    const ks = 0.00022;  // Friction curve slope
+
+    const q2 = Math.max(0, (H0 * n * n - Hstat) / (kp + ks));
+    const qM3h = Math.sqrt(q2);
+    const hOp = Hstat + ks * q2;
+    const dnM = 0.20; // DN200 force main
+    const area = Math.PI * dnM * dnM * 0.25;
+    const vPipe = (qM3h / 3600) / area;
+
+    // Joukowsky Water Hammer
+    const dHMax = (a * vPipe) / g; // meters head
+    const atten = state.tc <= Tc ? 1.0 : (Tc / state.tc);
+    const surgeFactor = state.surgeTank ? 0.24 : 1.0;
+    const dHSurge = dHMax * atten * surgeFactor;
+    const pOpBar = (hOp * 9.81) / 100;
+    const pPeakBar = ((hOp + dHSurge) * 9.81) / 100;
+    const pnLimit = 16.0; // PN16 pipe rating
+
+    // NPSH Cavitation
+    const hAtm = 10.33;
+    const hVap = 0.32; // ~25 C municipal sewage
+    const hLossSuc = 0.45 + 0.000018 * q2;
+    const npsha = hAtm + state.hs - hLossSuc - hVap;
+    const npshr = 2.4 + 0.000035 * q2;
+    const npshMargin = npsha - npshr;
+    const cavitating = npshMargin < 0.6;
+
+    // Power & VFD Affinity savings (eta ~ 0.72)
+    const eta = 0.72;
+    const pHydKw = (1000 * g * (qM3h / 3600) * hOp) / (eta * 1000);
+    const q50 = Math.sqrt(Math.max(0, (H0 - Hstat) / (kp + ks)));
+    const h50 = Hstat + ks * q50 * q50;
+    const p50Kw = (1000 * g * (q50 / 3600) * h50) / (eta * 1000);
+    // Throttled valve at same Q would run up the 50Hz curve:
+    const hThrottle = Math.max(hOp, H0 - kp * q2);
+    const pThrottleKw = (1000 * g * (qM3h / 3600) * hThrottle) / (eta * 1000);
+    const vfdSavePct = pThrottleKw > 0.1 ? Math.max(0, ((pThrottleKw - pHydKw) / pThrottleKw) * 100) : 0;
+
+    let statusText = "SYSTEM SAFE · WITHIN PN16 & NPSH";
+    let statusColor = "#10b981";
+    let danger = false;
+    if (pPeakBar > pnLimit) {
+      statusText = "PIPE BURST RISK · SURGE > PN16";
+      statusColor = "#ef4444";
+      danger = true;
+    } else if (cavitating) {
+      statusText = "CAVITATION ALERT · NPSHa < NPSHr";
+      statusColor = "#ef4444";
+      danger = true;
+    } else if (pPeakBar > 12.0 || npshMargin < 1.2) {
+      statusText = "MARGINAL SAFETY · ADD BUFFER";
+      statusColor = "#f59e0b";
+    }
+
+    return {
+      L, a, Tc, n, H0, kp, Hstat, ks, qM3h, hOp, vPipe,
+      dHMax, dHSurge, pOpBar, pPeakBar, pnLimit,
+      npsha, npshr, npshMargin, cavitating,
+      pHydKw, p50Kw, pThrottleKw, vfdSavePct,
+      statusText, statusColor, danger
+    };
+  }
+
+  function resize() {
+    const dpr = CAPTURE ? 1 : Math.min(window.__WT_ZOOM_DPR__ || Math.min(window.devicePixelRatio || 1, 2), 4);
+    const rect = CAPTURE ? { width: window.innerWidth, height: window.innerHeight } : (canvas.parentElement || canvas).getBoundingClientRect();
+    const cw = Math.max(320, rect.width || window.innerWidth);
+    const ch = Math.max(220, rect.height || window.innerHeight);
+    const nw = Math.floor(cw * dpr), nh = Math.floor(ch * dpr);
+    if (canvas.width !== nw || canvas.height !== nh) {
+      canvas.width = nw;
+      canvas.height = nh;
+      if (typeof draw === "function") try { draw(); } catch (_) {}
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  function step(dt) {
+    state.time += dt;
+    state.tick += 1;
+    state.tc += (state.targetTc - state.tc) * Math.min(1, dt * 8);
+    state.hs += (state.targetHs - state.hs) * Math.min(1, dt * 8);
+    state.vfd += (state.targetVfd - state.vfd) * Math.min(1, dt * 8);
+    const m = computePhysics();
+    const speed = 0.22 + m.vPipe * 0.22;
+    for (const d of flowDots) {
+      d.p = (d.p + dt * speed) % 1.0;
+    }
+    state.wavePhase = (state.time * (m.pPeakBar > 12 ? 0.95 : 0.45)) % 1.0;
+    for (const b of cavBubbles) {
+      b.a += dt * (4.0 * m.n);
+      b.life = (b.life + dt * (m.cavitating ? 1.8 : 0.6)) % 1.0;
+    }
+  }
+
+  function rr(x, y, w, h, r) {
+    r = Math.max(0, Math.min(r, w / 2, h / 2));
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function draw() {
+    const dpr = CAPTURE ? 1 : Math.min(window.__WT_ZOOM_DPR__ || Math.min(window.devicePixelRatio || 1, 2), 4);
+    const W = canvas.width / dpr, H = canvas.height / dpr;
+    const portrait = (H > W * 1.05) || (!CAPTURE && window.innerWidth < 700 && window.innerHeight > window.innerWidth);
+    const m = computePhysics();
+
+    ctx.fillStyle = "#050d17";
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = "rgba(56, 189, 248, 0.05)";
+    ctx.lineWidth = 1;
+    for (let x = 0; x < W; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for (let y = 0; y < H; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+    const topPad = CAPTURE ? (portrait ? 175 : 88) : (portrait ? 10 : 18);
+    const botPad = CAPTURE ? (portrait ? 285 : 148) : (portrait ? 10 : 18);
+    const sidePad = portrait ? 12 : 28;
+    const availW = W - sidePad * 2;
+    const availH = Math.max(240, H - topPad - botPad);
+
+    const kpiH = portrait ? 58 : 70;
+    const mathBarH = portrait ? 38 : 48;
+    const gap = portrait ? 8 : 14;
+
+    // 1. Top KPI Bar
+    const kpiItems = [
+      { label: "PEAK SURGE", val: `${m.pPeakBar.toFixed(1)} bar`, sub: `PN16 limit · +${m.dHSurge.toFixed(0)} m`, col: m.pPeakBar > m.pnLimit ? "#ef4444" : (m.pPeakBar > 12 ? "#f59e0b" : "#10b981") },
+      { label: "NPSH MARGIN", val: `${m.npsha.toFixed(1)} / ${m.npshr.toFixed(1)} m`, sub: m.cavitating ? "CAVITATING!" : "SAFE SUCTION", col: m.cavitating ? "#ef4444" : "#38bdf8" },
+      { label: "OPERATING POINT", val: `${m.qM3h.toFixed(0)} m³/h`, sub: `H=${m.hOp.toFixed(1)} m · v=${m.vPipe.toFixed(2)} m/s`, col: "#38bdf8" },
+      { label: "VFD SHAFT POWER", val: `${m.pHydKw.toFixed(1)} kW`, sub: m.vfdSavePct > 2 ? `-${m.vfdSavePct.toFixed(0)}% vs valve` : `${state.vfd.toFixed(0)} Hz rated`, col: "#10b981" }
+    ];
+    const kw = (availW - gap * 3) / 4;
+    kpiItems.forEach((k, i) => {
+      const kx = sidePad + i * (kw + gap);
+      rr(kx, topPad, kw, kpiH, 11);
+      ctx.fillStyle = "rgba(10, 26, 46, 0.92)";
+      ctx.fill();
+      ctx.strokeStyle = k.col;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = `800 ${portrait ? 8.5 : 11}px Inter, sans-serif`;
+      ctx.fillText(k.label, kx + (portrait ? 7 : 12), topPad + (portrait ? 14 : 19), kw - 12);
+      ctx.fillStyle = k.col;
+      ctx.font = `900 ${portrait ? 13.5 : 21}px Inter, sans-serif`;
+      ctx.fillText(k.val, kx + (portrait ? 7 : 12), topPad + (portrait ? 34 : 45), kw - 12);
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = `600 ${portrait ? 8 : 11}px Inter, sans-serif`;
+      ctx.fillText(k.sub, kx + (portrait ? 7 : 12), topPad + kpiH - (portrait ? 7 : 9), kw - 12);
+    });
+
+    // 2. Main Split Stage (Left: Cutaway Pump + Force Main + Surge Tank + Valve | Right: Pump/System Curve + Pressure Trace)
+    const stageY = topPad + kpiH + gap;
+    const stageH = Math.max(180, availH - kpiH - mathBarH - gap * 2);
+
+    const leftX = sidePad;
+    const leftW = portrait ? availW : Math.round(availW * 0.58);
+    const leftH = portrait ? Math.round((stageH - gap) * 0.52) : stageH;
+    const rightX = portrait ? sidePad : leftX + leftW + gap;
+    const rightY = portrait ? stageY + leftH + gap : stageY;
+    const rightW = portrait ? availW : availW - leftW - gap;
+    const rightH = portrait ? Math.max(80, stageH - leftH - gap) : stageH;
+
+    // --- LEFT PANEL: PUMP & FORCE MAIN CUTAWAY ---
+    rr(leftX, stageY, leftW, leftH, 14);
+    ctx.fillStyle = "rgba(7, 19, 34, 0.94)";
+    ctx.fill();
+    ctx.strokeStyle = m.danger ? "#ef4444" : "#1d4368";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Header badge inside left panel
+    ctx.fillStyle = "#e0f2fe";
+    ctx.font = `800 ${portrait ? 12 : 14}px Inter, sans-serif`;
+    ctx.fillText("CENTRIFUGAL PUMP & DN200 FORCE MAIN (L = 600 m)", leftX + 16, stageY + 24, leftW - 190);
+    rr(leftX + leftW - 180, stageY + 8, 166, 24, 99);
+    ctx.fillStyle = m.danger ? "rgba(239,68,68,0.22)" : "rgba(16,185,129,0.2)";
+    ctx.fill();
+    ctx.strokeStyle = m.statusColor;
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    ctx.fillStyle = m.statusColor;
+    ctx.font = "800 10.5px Inter, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(m.statusText, leftX + leftW - 97, stageY + 24, 154);
+    ctx.textAlign = "left";
+
+    // Wet well on left
+    const wwX = leftX + 22;
+    const wwW = Math.max(76, leftW * 0.16);
+    const wwTop = stageY + 46;
+    const wwH = leftH - 72;
+    rr(wwX, wwTop, wwW, wwH, 8);
+    ctx.fillStyle = "#0b1a2e";
+    ctx.fill();
+    ctx.strokeStyle = "#33547a";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Water level inside wet well reflects state.hs (-7.5m to +3.0m)
+    const pumpCy = stageY + leftH * 0.56;
+    const levelFrac = Math.max(0.14, Math.min(0.88, 0.55 + state.hs * 0.055));
+    const waterH = wwH * levelFrac;
+    const waterY = wwTop + wwH - waterH;
+    const wGrad = ctx.createLinearGradient(wwX, waterY, wwX, wwTop + wwH);
+    wGrad.addColorStop(0, "rgba(56,189,248,0.58)");
+    wGrad.addColorStop(1, "rgba(2,132,199,0.82)");
+    ctx.fillStyle = wGrad;
+    ctx.fillRect(wwX + 2, waterY, wwW - 4, waterH - 2);
+    ctx.fillStyle = "#e0f2fe";
+    ctx.font = "800 10.5px Inter, sans-serif";
+    ctx.fillText("WET WELL", wwX + 8, wwTop + 16, wwW - 14);
+    ctx.fillStyle = state.hs < -3 ? "#f87171" : "#7dd3fc";
+    ctx.font = "800 11px Inter, sans-serif";
+    ctx.fillText(`Hs ${state.hs >= 0 ? "+" : ""}${state.hs.toFixed(1)} m`, wwX + 8, Math.max(wwTop + 32, waterY - 6), wwW - 12);
+
+    // Pump Casing & Rotating Impeller Cutaway
+    const pumpCx = wwX + wwW + Math.max(58, leftW * 0.13);
+    const pumpR = Math.min(46, leftH * 0.16, leftW * 0.085);
+
+    // Suction Pipe from wet well to pump eye
+    ctx.strokeStyle = "#38bdf8";
+    ctx.lineWidth = 10;
+    ctx.beginPath();
+    ctx.moveTo(wwX + wwW * 0.55, wwTop + wwH - 16);
+    ctx.lineTo(wwX + wwW * 0.55, pumpCy);
+    ctx.lineTo(pumpCx, pumpCy);
+    ctx.stroke();
+    ctx.strokeStyle = "#64748b";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Force Main Pipe from pump top horizontally to butterfly valve on right
+    const pipeY = pumpCy - pumpR * 0.72;
+    const pipeStartX = pumpCx + pumpR * 0.35;
+    const valveX = leftX + leftW - 72;
+    const pipeLen = Math.max(90, valveX - pipeStartX);
+    const pipeH = 18;
+
+    // Pipe burst glow if water hammer > PN16
+    const waveX = valveX - state.wavePhase * pipeLen;
+    const shockIntensity = Math.max(0, Math.min(1, (m.pPeakBar - 8.0) / 14.0));
+    if (shockIntensity > 0.2) {
+      const sg = ctx.createRadialGradient(waveX, pipeY, 4, waveX, pipeY, 64);
+      sg.addColorStop(0, `rgba(239, 68, 68, ${0.65 * shockIntensity})`);
+      sg.addColorStop(1, "rgba(239, 68, 68, 0)");
+      ctx.fillStyle = sg;
+      ctx.fillRect(pipeStartX - 10, pipeY - 58, pipeLen + 20, 116);
+    }
+
+    // Discharge pipe body
+    ctx.fillStyle = "#0e3a5c";
+    ctx.fillRect(pipeStartX, pipeY - pipeH / 2, pipeLen + 36, pipeH);
+    ctx.strokeStyle = m.pPeakBar > m.pnLimit ? "#ef4444" : "#38bdf8";
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(pipeStartX, pipeY - pipeH / 2, pipeLen + 36, pipeH);
+
+    // Flow particles inside pipe
+    for (const d of flowDots) {
+      const px = pipeStartX + d.p * pipeLen;
+      const py = pipeY + d.lane * (pipeH - 5);
+      ctx.fillStyle = "#7dd3fc";
+      ctx.beginPath();
+      ctx.arc(px, py, d.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Traveling Joukowsky Shockwave front (red pulse moving right -> left!)
+    if (shockIntensity > 0.08) {
+      ctx.fillStyle = `rgba(239, 68, 68, ${0.45 + 0.45 * shockIntensity})`;
+      ctx.fillRect(Math.max(pipeStartX, waveX - 14), pipeY - pipeH / 2 - 2, 28, pipeH + 4);
+      ctx.strokeStyle = "#fef08a";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(waveX, pipeY - pipeH / 2 - 10);
+      ctx.lineTo(waveX, pipeY + pipeH / 2 + 10);
+      ctx.stroke();
+      ctx.fillStyle = "#fca5a5";
+      ctx.font = "900 10.5px Inter, sans-serif";
+      ctx.fillText(`← SHOCK ${m.pPeakBar.toFixed(1)} bar`, Math.max(pipeStartX + 4, waveX - 54), pipeY - pipeH / 2 - 14);
+    }
+
+    // Optional Bladder Surge Vessel mounted on force main
+    const surgeX = pipeStartX + pipeLen * 0.34;
+    const surgeTopY = stageY + (portrait ? 34 : 46);
+    const surgeH = Math.max(24, pipeY - pipeH / 2 - surgeTopY - 10);
+    if (state.surgeTank && surgeH >= 28) {
+      // Tee riser
+      ctx.fillStyle = "#0ea5e9";
+      ctx.fillRect(surgeX - 5, pipeY - pipeH / 2 - 12, 10, 12);
+      // Vessel shell
+      rr(surgeX - 24, surgeTopY, 48, surgeH, 14);
+      ctx.fillStyle = "#0f2e4d";
+      ctx.fill();
+      ctx.strokeStyle = "#10b981";
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+      // Compressed nitrogen bladder pulsing smoothly
+      const pulse = Math.sin(state.time * 4.5) * 3;
+      ctx.fillStyle = "rgba(16, 185, 129, 0.35)";
+      rr(surgeX - 17, surgeTopY + 5, 34, Math.max(12, surgeH * 0.52 + pulse), 8);
+      ctx.fill();
+      ctx.fillStyle = "#34d399";
+      ctx.font = "800 9px Inter, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("N₂ SURGE", surgeX, surgeTopY + 18);
+      if (surgeH >= 40) ctx.fillText("VESSEL", surgeX, surgeTopY + 30);
+      ctx.textAlign = "left";
+    } else if (!state.surgeTank && surgeH >= 42) {
+      ctx.strokeStyle = "rgba(148,163,184,0.35)";
+      ctx.setLineDash([4, 4]);
+      rr(surgeX - 24, surgeTopY, 48, surgeH, 14);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "700 9.5px Inter, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("NO SURGE", surgeX, surgeTopY + 20);
+      ctx.fillText("TANK", surgeX, surgeTopY + 32);
+      ctx.textAlign = "left";
+    }
+
+    // Butterfly / Check Valve at right end of force main
+    ctx.fillStyle = m.pPeakBar > m.pnLimit ? "#ef4444" : "#f59e0b";
+    rr(valveX - 12, pipeY - 22, 24, 44, 6);
+    ctx.fill();
+    ctx.strokeStyle = "#f8fafc";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    // Valve disc rotation (closed when slam)
+    const discAngle = state.tc < 1.2 ? 0 : Math.PI * 0.25;
+    ctx.save();
+    ctx.translate(valveX, pipeY);
+    ctx.rotate(discAngle);
+    ctx.strokeStyle = "#0f172a";
+    ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(0, -14); ctx.lineTo(0, 14); ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = "#fde68a";
+    ctx.font = "800 10px Inter, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(`VALVE ${state.tc.toFixed(1)}s`, valveX, pipeY + 36);
+    ctx.textAlign = "left";
+
+    // Draw Pump Volute Casing + Spinning Impeller + Cavitation Implosion Bubbles
+    ctx.save();
+    ctx.translate(pumpCx, pumpCy);
+    ctx.beginPath();
+    ctx.arc(0, 0, pumpR, 0, Math.PI * 2);
+    ctx.fillStyle = "#162b42";
+    ctx.fill();
+    ctx.strokeStyle = m.cavitating ? "#ef4444" : "#38bdf8";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Spinning bronze impeller vanes
+    ctx.save();
+    ctx.rotate(state.time * 5.2 * m.n);
+    for (let v = 0; v < 6; v++) {
+      ctx.rotate(Math.PI / 3);
+      ctx.strokeStyle = m.cavitating ? "#fb923c" : "#f59e0b";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(6, 0);
+      ctx.quadraticCurveTo(pumpR * 0.45, -pumpR * 0.25, pumpR * 0.78, -pumpR * 0.08);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Impeller eye hub
+    ctx.beginPath();
+    ctx.arc(0, 0, pumpR * 0.24, 0, Math.PI * 2);
+    ctx.fillStyle = "#0f172a";
+    ctx.fill();
+    ctx.strokeStyle = "#94a3b8";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Cavitation vapor bubbles imploding at eye when NPSHa < NPSHr
+    if (m.cavitating) {
+      for (const b of cavBubbles) {
+        const br = pumpR * (0.18 + b.life * 0.62);
+        const bx = Math.cos(b.a) * br;
+        const by = Math.sin(b.a) * br;
+        const isImplode = b.life > 0.75;
+        ctx.fillStyle = isImplode ? "rgba(239, 68, 68, 0.92)" : "rgba(248, 250, 252, 0.85)";
+        ctx.beginPath();
+        ctx.arc(bx, by, isImplode ? b.sz * 1.35 : b.sz * 0.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.restore();
+
+    // Labels beneath pump
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = "800 11px Inter, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(`PUMP ${state.vfd.toFixed(0)} Hz`, pumpCx, pumpCy + pumpR + 18);
+    ctx.fillStyle = m.cavitating ? "#f87171" : "#34d399";
+    ctx.font = "800 10.5px Inter, sans-serif";
+    ctx.fillText(m.cavitating ? "VAPOR IMPLOSION!" : `NPSHa ${m.npsha.toFixed(1)} m OK`, pumpCx, pumpCy + pumpR + 33);
+    ctx.textAlign = "left";
+
+    // Pipe Pressure Bar Gauge below force main (kept cleanly right of pump casing!)
+    const gX = Math.max(pipeStartX + 18, pumpCx + pumpR + 16);
+    const gY = pumpCy + (portrait ? 8 : 14);
+    const gW = Math.max(84, valveX - gX - 22);
+    const gH = portrait ? 11 : 16;
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = `800 ${portrait ? 9 : 10.5}px Inter, sans-serif`;
+    ctx.fillText(`FORCE MAIN PEAK PRESSURE (${m.pPeakBar.toFixed(1)} bar vs PN16 = 16 bar)`, gX, gY - 5, gW + 18);
+    rr(gX, gY, gW, gH, 6);
+    ctx.fillStyle = "#0f172a";
+    ctx.fill();
+    const pFrac = Math.min(1, m.pPeakBar / 25.0);
+    rr(gX, gY, Math.max(8, gW * pFrac), gH, 6);
+    ctx.fillStyle = m.pPeakBar > m.pnLimit ? "#ef4444" : (m.pPeakBar > 12 ? "#f59e0b" : "#10b981");
+    ctx.fill();
+    // PN16 vertical marker line
+    const pnX = gX + gW * (16.0 / 25.0);
+    ctx.strokeStyle = "#f8fafc";
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(pnX, gY - 3); ctx.lineTo(pnX, gY + gH + 3); ctx.stroke();
+    ctx.fillStyle = "#f8fafc";
+    ctx.font = "800 9.5px Inter, sans-serif";
+    ctx.fillText("PN16", pnX - 12, gY + gH + 14);
+
+    // --- RIGHT PANEL: PUMP CURVE vs SYSTEM CURVE + VFD AFFINITY ---
+    rr(rightX, rightY, rightW, rightH, 14);
+    ctx.fillStyle = "rgba(7, 19, 34, 0.94)";
+    ctx.fill();
+    ctx.strokeStyle = "#1d4368";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = "#e0f2fe";
+    ctx.font = `800 ${portrait ? 12 : 14}px Inter, sans-serif`;
+    ctx.fillText("PUMP CURVE vs. SYSTEM CURVE (VFD AFFINITY)", rightX + 16, rightY + 24, rightW - 32);
+
+    const pPadL = portrait ? 38 : 48, pPadR = 16, pPadT = portrait ? 30 : 40, pPadB = portrait ? 28 : 42;
+    const gx = rightX + pPadL, gy = rightY + pPadT;
+    const gw = Math.max(120, rightW - pPadL - pPadR);
+    const gh = Math.max(46, rightH - pPadT - pPadB);
+    const qMaxPlot = 360, hMaxPlot = 44;
+    const toPxQ = (q) => gx + (q / qMaxPlot) * gw;
+    const toPxH = (h) => gy + gh - (h / hMaxPlot) * gh;
+
+    // Grid & Axes
+    ctx.strokeStyle = "rgba(148,163,184,0.16)";
+    ctx.lineWidth = 1;
+    for (let h = 0; h <= 40; h += 10) {
+      const py = toPxH(h);
+      ctx.beginPath(); ctx.moveTo(gx, py); ctx.lineTo(gx + gw, py); ctx.stroke();
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "700 10px Inter, sans-serif";
+      ctx.fillText(`${h}m`, gx - 32, py + 4);
+    }
+    for (let q = 0; q <= 360; q += 90) {
+      const px = toPxQ(q);
+      ctx.beginPath(); ctx.moveTo(px, gy); ctx.lineTo(px, gy + gh); ctx.stroke();
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "700 10px Inter, sans-serif";
+      ctx.fillText(`${q}`, px - 10, gy + gh + 16);
+    }
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = `700 ${portrait ? 9 : 10.5}px Inter, sans-serif`;
+    ctx.fillText("Flow Q (m³/h)", gx + gw * 0.36, gy + gh + (portrait ? 23 : 32));
+
+    // 50 Hz Reference Pump Curve (dashed)
+    ctx.strokeStyle = "rgba(148,163,184,0.45)";
+    ctx.lineWidth = 2;
+    ctx.setLineDash([5, 4]);
+    ctx.beginPath();
+    for (let q = 0; q <= 350; q += 10) {
+      const h = Math.max(0, m.H0 - m.kp * q * q);
+      if (q === 0) ctx.moveTo(toPxQ(q), toPxH(h)); else ctx.lineTo(toPxQ(q), toPxH(h));
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Active VFD Pump Curve (cyan)
+    ctx.strokeStyle = "#38bdf8";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    for (let q = 0; q <= 350; q += 10) {
+      const h = Math.max(0, m.H0 * m.n * m.n - m.kp * q * q);
+      if (q === 0) ctx.moveTo(toPxQ(q), toPxH(h)); else ctx.lineTo(toPxQ(q), toPxH(h));
+    }
+    ctx.stroke();
+
+    // System Curve (emerald)
+    ctx.strokeStyle = "#10b981";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    for (let q = 0; q <= 340; q += 10) {
+      const h = m.Hstat + m.ks * q * q;
+      if (h > hMaxPlot) break;
+      if (q === 0) ctx.moveTo(toPxQ(q), toPxH(h)); else ctx.lineTo(toPxQ(q), toPxH(h));
+    }
+    ctx.stroke();
+
+    // Operating Point intersection dot
+    const opX = toPxQ(m.qM3h), opY = toPxH(m.hOp);
+    ctx.fillStyle = "#f59e0b";
+    ctx.beginPath(); ctx.arc(opX, opY, 7, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.stroke();
+
+    // Legend inside plot
+    ctx.fillStyle = "#38bdf8";
+    ctx.font = "800 10.5px Inter, sans-serif";
+    ctx.fillText(`— Pump (${state.vfd.toFixed(0)} Hz)`, gx + 8, gy + 14);
+    ctx.fillStyle = "#10b981";
+    ctx.fillText("— System Curve", gx + 8, gy + 28);
+    ctx.fillStyle = "#fbbf24";
+    ctx.fillText(`● Duty: ${m.qM3h.toFixed(0)} m³/h @ ${m.hOp.toFixed(1)} m`, Math.min(gx + gw - 165, Math.max(gx + 8, opX - 60)), Math.max(gy + 44, opY - 12));
+
+    // 3. Bottom Equation Bar
+    const mbY = stageY + stageH + gap;
+    rr(sidePad, mbY, availW, mathBarH, 10);
+    ctx.fillStyle = "rgba(9, 24, 42, 0.94)";
+    ctx.fill();
+    ctx.strokeStyle = "#1d4368";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = "#38bdf8";
+    ctx.font = `800 ${portrait ? 10 : 13}px Inter, sans-serif`;
+    ctx.fillText(
+      `Joukowsky: ΔH = a·Δv/g = ${m.dHMax.toFixed(0)} m (Tc = ${m.Tc.toFixed(2)} s)  |  NPSHa = 10.33 + (${state.hs.toFixed(1)}) - hf - 0.32 = ${m.npsha.toFixed(1)} m  |  Affinity: P ∝ (N/N₀)³ = ${(m.n * m.n * m.n * 100).toFixed(0)}%`,
+      sidePad + 12,
+      mbY + (portrait ? 23 : 30),
+      availW - 24
+    );
+  }
+
+  function syncLabels() {
+    if (tcVal) tcVal.textContent = `${state.targetTc.toFixed(1)} s`;
+    if (hsVal) hsVal.textContent = `${state.targetHs >= 0 ? "+" : ""}${state.targetHs.toFixed(1)} m`;
+    if (vfdVal) vfdVal.textContent = `${state.targetVfd.toFixed(0)} Hz`;
+  }
+
+  function applyStateObj(o) {
+    if (!o) return;
+    if (o.mode && MODE_META[o.mode]) {
+      state.mode = o.mode;
+      const meta = MODE_META[o.mode];
+      document.querySelectorAll(".btn[data-mode]").forEach((b) => b.classList.toggle("active", b.dataset.mode === o.mode));
+      if (typeof o.tc !== "number") { state.targetTc = meta.tc; state.tc = meta.tc; if (tcSlider) tcSlider.value = String(meta.tc); }
+      if (typeof o.hs !== "number") { state.targetHs = meta.hs; state.hs = meta.hs; if (hsSlider) hsSlider.value = String(meta.hs); }
+      if (typeof o.vfd !== "number") { state.targetVfd = meta.vfd; state.vfd = meta.vfd; if (vfdSlider) vfdSlider.value = String(meta.vfd); }
+      if (typeof o.surgeTank !== "boolean") state.surgeTank = meta.surgeTank;
+      if (!o.pill && capPill) capPill.textContent = meta.pill;
+      if (!o.sub && capSub) capSub.textContent = meta.sub;
+      if (!o.caption && capMain) capMain.textContent = meta.caption;
+    }
+    if (typeof o.tc === "number") { state.targetTc = Math.max(0.3, Math.min(10.0, o.tc)); if (o.instant) state.tc = state.targetTc; if (tcSlider) tcSlider.value = String(state.targetTc); }
+    if (typeof o.hs === "number") { state.targetHs = Math.max(-7.5, Math.min(3.0, o.hs)); if (o.instant) state.hs = state.targetHs; if (hsSlider) hsSlider.value = String(state.targetHs); }
+    if (typeof o.vfd === "number") { state.targetVfd = Math.max(35, Math.min(50, o.vfd)); if (o.instant) state.vfd = state.targetVfd; if (vfdSlider) vfdSlider.value = String(state.targetVfd); }
+    if (typeof o.surgeTank === "boolean") state.surgeTank = o.surgeTank;
+    if (o.pill && capPill) capPill.textContent = o.pill;
+    if (o.sub && capSub) capSub.textContent = o.sub;
+    if (o.caption && capMain) capMain.textContent = o.caption;
+    syncLabels();
+  }
+
+  document.querySelectorAll(".btn[data-mode]").forEach((b) => {
+    b.addEventListener("click", () => applyStateObj({ mode: b.dataset.mode }));
+  });
+  if (tcSlider) tcSlider.addEventListener("input", () => { state.targetTc = Number(tcSlider.value); syncLabels(); });
+  if (hsSlider) hsSlider.addEventListener("input", () => { state.targetHs = Number(hsSlider.value); syncLabels(); });
+  if (vfdSlider) vfdSlider.addEventListener("input", () => { state.targetVfd = Number(vfdSlider.value); syncLabels(); });
+
+  window.__SIM__ = {
+    resize() { resize(); draw(); },
+    setTargetParams(p) { applyStateObj(p); },
+    applyCue(c) { if (c && c.params) applyStateObj(c.params); applyStateObj(c); },
+    setProgress(pct) { if (progFill) progFill.style.width = `${Math.max(0, Math.min(100, Number(pct) || 0)).toFixed(2)}%`; },
+    setChapter(p, s, t) { applyStateObj({ pill: p, sub: s, caption: t }); },
+    warmup(n, dt = 1 / 60) { for (let i = 0; i < n; i++) step(dt); draw(); },
+    step(dt = 1 / 60) { step(dt); draw(); return { tick: state.tick, mode: state.mode, tc: Number(state.tc.toFixed(1)), hs: Number(state.hs.toFixed(1)), vfd: Number(state.vfd.toFixed(0)) }; }
+  };
+
+  syncLabels();
+  draw();
+  if (!CAPTURE) {
+    let last = performance.now();
+    (function loop(now) {
+      step(Math.min(0.05, Math.max(0.005, (now - last) / 1000)));
+      last = now;
+      draw();
+      requestAnimationFrame(loop);
+    })(last);
+  }
+})();
+</script>
+<script>
+  if (!/[?&]capture=1\b/.test(location.search) && location.protocol.startsWith("http")) {
+    const gc = document.createElement("script");
+    gc.setAttribute("data-goatcounter", "https://watertech.goatcounter.com/count");
+    gc.async = true;
+    gc.src = "https://gc.zgo.at/count.js";
+    document.head.appendChild(gc);
+  }
+</script>
+<script defer src="../assets/i18n.js?v=47"></script>
+<script defer src="../assets/watertech_chat.js?v=46"></script>
+<script defer src="../assets/sim_glove.js?v=2"></script>
+</body>
+</html>
