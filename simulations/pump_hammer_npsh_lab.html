@@ -254,15 +254,22 @@
     for (let x = 0; x < W; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
     for (let y = 0; y < H; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
 
-    const topPad = CAPTURE ? (portrait ? 182 : 88) : (portrait ? 10 : 18);
-    const botPad = CAPTURE ? (portrait ? 385 : 152) : (portrait ? 10 : 18);
-    const sidePad = portrait ? 12 : 28;
-    const availW = W - sidePad * 2;
-    const availH = Math.max(240, H - topPad - botPad);
+    const topPadBase = CAPTURE ? (portrait ? 182 : 88) : (portrait ? 10 : 18);
+    const botPadBase = CAPTURE ? (portrait ? 385 : 152) : (portrait ? 10 : 18);
+    const sidePadBase = portrait ? 12 : 28;
+    const rawAvailW = W - sidePadBase * 2;
+    const rawAvailH = Math.max(240, H - topPadBase - botPadBase);
 
-    const kpiH = CAPTURE && portrait ? 92 : (portrait ? 58 : 70);
-    const mathBarH = CAPTURE && portrait ? 52 : (portrait ? 38 : 48);
-    const gap = portrait ? 10 : 14;
+    // Center & cap desktop workbench on 2K/ultrawide screens to balanced engineering proportions
+    const availW = (!portrait && !CAPTURE) ? Math.min(rawAvailW, 1720) : rawAvailW;
+    const availH = (!portrait && !CAPTURE) ? Math.min(rawAvailH, 900) : rawAvailH;
+    const sidePad = (!portrait && !CAPTURE) ? Math.round((W - availW) / 2) : sidePadBase;
+    const topPad = (!portrait && !CAPTURE) ? Math.round(topPadBase + Math.max(0, (rawAvailH - availH) * 0.40)) : topPadBase;
+    const sc = portrait ? 1 : Math.max(0.95, Math.min(1.24, availW / 1280));
+
+    const kpiH = CAPTURE && portrait ? 92 : (portrait ? 58 : Math.round(74 * sc));
+    const mathBarH = CAPTURE && portrait ? 52 : (portrait ? 38 : Math.round(48 * sc));
+    const gap = portrait ? 10 : Math.round(14 * sc);
 
     // 1. Top KPI Bar
     const kpiItems = [
@@ -278,18 +285,19 @@
       ctx.fillStyle = "rgba(10, 26, 46, 0.92)";
       ctx.fill();
       ctx.strokeStyle = k.col;
-      ctx.lineWidth = 1.5;
+      ctx.lineWidth = 1.6;
       ctx.stroke();
       const capPort = CAPTURE && portrait;
+      const padX = portrait && !capPort ? 7 : Math.round(14 * sc);
       ctx.fillStyle = "#94a3b8";
-      ctx.font = `800 ${capPort ? 14 : (portrait ? 8.5 : 11)}px Inter, sans-serif`;
-      ctx.fillText(k.label, kx + (portrait && !capPort ? 7 : 12), topPad + (capPort ? 22 : (portrait ? 14 : 19)), kw - 16);
+      ctx.font = `800 ${capPort ? 14 : (portrait ? 8.5 : Math.round(11.5 * sc))}px Inter, sans-serif`;
+      ctx.fillText(k.label, kx + padX, topPad + (capPort ? 22 : (portrait ? 14 : Math.round(21 * sc))), kw - padX * 2);
       ctx.fillStyle = k.col;
-      ctx.font = `900 ${capPort ? 25 : (portrait ? 13.5 : 21)}px Inter, sans-serif`;
-      ctx.fillText(k.val, kx + (portrait && !capPort ? 7 : 12), topPad + (capPort ? 56 : (portrait ? 34 : 45)), kw - 16);
+      ctx.font = `900 ${capPort ? 25 : (portrait ? 13.5 : Math.round(23 * sc))}px Inter, sans-serif`;
+      ctx.fillText(k.val, kx + padX, topPad + (capPort ? 56 : (portrait ? 34 : Math.round(48 * sc))), kw - padX * 2);
       ctx.fillStyle = "#cbd5e1";
-      ctx.font = `600 ${capPort ? 13 : (portrait ? 8 : 11)}px Inter, sans-serif`;
-      ctx.fillText(k.sub, kx + (portrait && !capPort ? 7 : 12), topPad + kpiH - (capPort ? 12 : (portrait ? 7 : 9)), kw - 16);
+      ctx.font = `600 ${capPort ? 13 : (portrait ? 8 : Math.round(11.5 * sc))}px Inter, sans-serif`;
+      ctx.fillText(k.sub, kx + padX, topPad + kpiH - (capPort ? 12 : (portrait ? 7 : Math.round(10 * sc))), kw - padX * 2);
     });
 
     // 2. Main Split Stage (Left: Cutaway Pump + Force Main + Surge Tank + Valve | Right: Pump/System Curve + Pressure Trace)
@@ -313,35 +321,37 @@
     ctx.stroke();
 
     // Header badge inside left panel
+    const badgeW = portrait ? 166 : Math.round(196 * sc);
+    const badgeH = portrait ? 24 : Math.round(28 * sc);
     ctx.fillStyle = "#e0f2fe";
-    ctx.font = `800 ${portrait ? 12 : 14}px Inter, sans-serif`;
-    ctx.fillText("CENTRIFUGAL PUMP & DN200 FORCE MAIN (L = 600 m)", leftX + 16, stageY + 24, leftW - 190);
-    rr(leftX + leftW - 180, stageY + 8, 166, 24, 99);
+    ctx.font = `800 ${portrait ? 12 : Math.round(15 * sc)}px Inter, sans-serif`;
+    ctx.fillText("CENTRIFUGAL PUMP & DN200 FORCE MAIN (L = 600 m)", leftX + Math.round(18 * sc), stageY + (portrait ? 24 : Math.round(30 * sc)), leftW - badgeW - 36);
+    rr(leftX + leftW - badgeW - 14, stageY + (portrait ? 8 : Math.round(11 * sc)), badgeW, badgeH, 99);
     ctx.fillStyle = m.danger ? "rgba(239,68,68,0.22)" : "rgba(16,185,129,0.2)";
     ctx.fill();
     ctx.strokeStyle = m.statusColor;
-    ctx.lineWidth = 1.2;
+    ctx.lineWidth = 1.4;
     ctx.stroke();
     ctx.fillStyle = m.statusColor;
-    ctx.font = "800 10.5px Inter, sans-serif";
+    ctx.font = `800 ${portrait ? 10.5 : Math.round(11.5 * sc)}px Inter, sans-serif`;
     ctx.textAlign = "center";
-    ctx.fillText(m.statusText, leftX + leftW - 97, stageY + 24, 154);
+    ctx.fillText(m.statusText, leftX + leftW - 14 - badgeW / 2, stageY + (portrait ? 24 : Math.round(29 * sc)), badgeW - 16);
     ctx.textAlign = "left";
 
     // Wet well on left
-    const wwX = leftX + 22;
-    const wwW = Math.max(76, leftW * 0.16);
-    const wwTop = stageY + 46;
-    const wwH = leftH - 72;
-    rr(wwX, wwTop, wwW, wwH, 8);
+    const wwX = leftX + Math.round(22 * sc);
+    const wwW = Math.max(76, Math.min(Math.round(168 * sc), leftW * 0.18));
+    const wwTop = stageY + (portrait ? 46 : Math.round(56 * sc));
+    const wwH = leftH - (portrait ? 72 : Math.round(88 * sc));
+    rr(wwX, wwTop, wwW, wwH, 10);
     ctx.fillStyle = "#0b1a2e";
     ctx.fill();
     ctx.strokeStyle = "#33547a";
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 2.2;
     ctx.stroke();
 
     // Water level inside wet well reflects state.hs (-7.5m to +3.0m)
-    const pumpCy = stageY + leftH * 0.56;
+    const pumpCy = stageY + leftH * 0.58;
     const levelFrac = Math.max(0.14, Math.min(0.88, 0.55 + state.hs * 0.055));
     const waterH = wwH * levelFrac;
     const waterY = wwTop + wwH - waterH;
@@ -351,21 +361,21 @@
     ctx.fillStyle = wGrad;
     ctx.fillRect(wwX + 2, waterY, wwW - 4, waterH - 2);
     ctx.fillStyle = "#e0f2fe";
-    ctx.font = "800 10.5px Inter, sans-serif";
-    ctx.fillText("WET WELL", wwX + 8, wwTop + 16, wwW - 14);
+    ctx.font = `800 ${portrait ? 10.5 : Math.round(12 * sc)}px Inter, sans-serif`;
+    ctx.fillText("WET WELL", wwX + 10, wwTop + Math.round(18 * sc), wwW - 16);
     ctx.fillStyle = state.hs < -3 ? "#f87171" : "#7dd3fc";
-    ctx.font = "800 11px Inter, sans-serif";
-    ctx.fillText(`Hs ${state.hs >= 0 ? "+" : ""}${state.hs.toFixed(1)} m`, wwX + 8, Math.max(wwTop + 32, waterY - 6), wwW - 12);
+    ctx.font = `800 ${portrait ? 11 : Math.round(13 * sc)}px Inter, sans-serif`;
+    ctx.fillText(`Hs ${state.hs >= 0 ? "+" : ""}${state.hs.toFixed(1)} m`, wwX + 10, Math.max(wwTop + Math.round(36 * sc), waterY - 8), wwW - 14);
 
-    // Pump Casing & Rotating Impeller Cutaway
-    const pumpCx = wwX + wwW + Math.max(58, leftW * 0.13);
-    const pumpR = Math.min(46, leftH * 0.16, leftW * 0.085);
+    // Pump Casing & Rotating Impeller Cutaway (scaled proportionally to stage!)
+    const pumpR = portrait ? Math.min(44, leftH * 0.16, leftW * 0.085) : Math.min(Math.round(58 * sc), leftH * 0.14, leftW * 0.085);
+    const pumpCx = wwX + wwW + Math.max(pumpR + 28, leftW * 0.12);
 
     // Suction Pipe from wet well to pump eye
     ctx.strokeStyle = "#38bdf8";
-    ctx.lineWidth = 10;
+    ctx.lineWidth = portrait ? 10 : Math.round(13 * sc);
     ctx.beginPath();
-    ctx.moveTo(wwX + wwW * 0.55, wwTop + wwH - 16);
+    ctx.moveTo(wwX + wwW * 0.55, wwTop + wwH - 18);
     ctx.lineTo(wwX + wwW * 0.55, pumpCy);
     ctx.lineTo(pumpCx, pumpCy);
     ctx.stroke();
@@ -376,113 +386,117 @@
     // Force Main Pipe from pump top horizontally to butterfly valve on right
     const pipeY = pumpCy - pumpR * 0.72;
     const pipeStartX = pumpCx + pumpR * 0.35;
-    const valveX = leftX + leftW - 72;
+    const valveX = leftX + leftW - Math.round(78 * sc);
     const pipeLen = Math.max(90, valveX - pipeStartX);
-    const pipeH = 18;
+    const pipeH = portrait ? 18 : Math.round(24 * sc);
 
     // Pipe burst glow if water hammer > PN16
     const waveX = valveX - state.wavePhase * pipeLen;
     const shockIntensity = Math.max(0, Math.min(1, (m.pPeakBar - 8.0) / 14.0));
     if (shockIntensity > 0.2) {
-      const sg = ctx.createRadialGradient(waveX, pipeY, 4, waveX, pipeY, 64);
+      const sg = ctx.createRadialGradient(waveX, pipeY, 4, waveX, pipeY, Math.round(76 * sc));
       sg.addColorStop(0, `rgba(239, 68, 68, ${0.65 * shockIntensity})`);
       sg.addColorStop(1, "rgba(239, 68, 68, 0)");
       ctx.fillStyle = sg;
-      ctx.fillRect(pipeStartX - 10, pipeY - 58, pipeLen + 20, 116);
+      ctx.fillRect(pipeStartX - 10, pipeY - Math.round(66 * sc), pipeLen + 20, Math.round(132 * sc));
     }
 
     // Discharge pipe body
     ctx.fillStyle = "#0e3a5c";
     ctx.fillRect(pipeStartX, pipeY - pipeH / 2, pipeLen + 36, pipeH);
     ctx.strokeStyle = m.pPeakBar > m.pnLimit ? "#ef4444" : "#38bdf8";
-    ctx.lineWidth = 2.5;
+    ctx.lineWidth = 2.6;
     ctx.strokeRect(pipeStartX, pipeY - pipeH / 2, pipeLen + 36, pipeH);
 
     // Flow particles inside pipe
     for (const d of flowDots) {
       const px = pipeStartX + d.p * pipeLen;
-      const py = pipeY + d.lane * (pipeH - 5);
+      const py = pipeY + d.lane * (pipeH - 6);
       ctx.fillStyle = "#7dd3fc";
       ctx.beginPath();
-      ctx.arc(px, py, d.r, 0, Math.PI * 2);
+      ctx.arc(px, py, d.r * (portrait ? 1 : sc * 0.95), 0, Math.PI * 2);
       ctx.fill();
     }
 
     // Traveling Joukowsky Shockwave front (red pulse moving right -> left!)
     if (shockIntensity > 0.08) {
       ctx.fillStyle = `rgba(239, 68, 68, ${0.45 + 0.45 * shockIntensity})`;
-      ctx.fillRect(Math.max(pipeStartX, waveX - 14), pipeY - pipeH / 2 - 2, 28, pipeH + 4);
+      ctx.fillRect(Math.max(pipeStartX, waveX - 16), pipeY - pipeH / 2 - 2, 32, pipeH + 4);
       ctx.strokeStyle = "#fef08a";
-      ctx.lineWidth = 2.5;
+      ctx.lineWidth = 2.8;
       ctx.beginPath();
-      ctx.moveTo(waveX, pipeY - pipeH / 2 - 10);
-      ctx.lineTo(waveX, pipeY + pipeH / 2 + 10);
+      ctx.moveTo(waveX, pipeY - pipeH / 2 - 12);
+      ctx.lineTo(waveX, pipeY + pipeH / 2 + 12);
       ctx.stroke();
       ctx.fillStyle = "#fca5a5";
-      ctx.font = "900 10.5px Inter, sans-serif";
-      ctx.fillText(`← SHOCK ${m.pPeakBar.toFixed(1)} bar`, Math.max(pipeStartX + 4, waveX - 54), pipeY - pipeH / 2 - 14);
+      ctx.font = `900 ${portrait ? 10.5 : Math.round(12 * sc)}px Inter, sans-serif`;
+      ctx.fillText(`← SHOCK ${m.pPeakBar.toFixed(1)} bar`, Math.max(pipeStartX + 4, waveX - 58), pipeY - pipeH / 2 - 16);
     }
 
-    // Optional Bladder Surge Vessel mounted on force main
+    // Properly proportioned ASME Bladder Surge Vessel anchored right above the force main tee!
     const surgeX = pipeStartX + pipeLen * 0.34;
-    const surgeTopY = stageY + (portrait ? 34 : 46);
-    const surgeH = Math.max(24, pipeY - pipeH / 2 - surgeTopY - 10);
+    const surgeW = portrait ? 48 : Math.round(78 * sc);
+    const maxAvailSurgeH = Math.max(24, pipeY - pipeH / 2 - (stageY + (portrait ? 34 : Math.round(52 * sc))) - 18);
+    const surgeH = portrait ? maxAvailSurgeH : Math.min(Math.round(138 * sc), maxAvailSurgeH);
+    const surgeTopY = pipeY - pipeH / 2 - 18 - surgeH;
+
     if (state.surgeTank && surgeH >= 28) {
       // Tee riser
       ctx.fillStyle = "#0ea5e9";
-      ctx.fillRect(surgeX - 5, pipeY - pipeH / 2 - 12, 10, 12);
+      ctx.fillRect(surgeX - Math.round(6 * sc), pipeY - pipeH / 2 - 18, Math.round(12 * sc), 18);
       // Vessel shell
-      rr(surgeX - 24, surgeTopY, 48, surgeH, 14);
+      rr(surgeX - surgeW / 2, surgeTopY, surgeW, surgeH, Math.round(20 * sc));
       ctx.fillStyle = "#0f2e4d";
       ctx.fill();
       ctx.strokeStyle = "#10b981";
-      ctx.lineWidth = 2.2;
+      ctx.lineWidth = 2.5;
       ctx.stroke();
       // Compressed nitrogen bladder pulsing smoothly
-      const pulse = Math.sin(state.time * 4.5) * 3;
-      ctx.fillStyle = "rgba(16, 185, 129, 0.35)";
-      rr(surgeX - 17, surgeTopY + 5, 34, Math.max(12, surgeH * 0.52 + pulse), 8);
+      const pulse = Math.sin(state.time * 4.5) * 3.5;
+      ctx.fillStyle = "rgba(16, 185, 129, 0.36)";
+      rr(surgeX - surgeW * 0.36, surgeTopY + Math.round(8 * sc), surgeW * 0.72, Math.max(14, surgeH * 0.54 + pulse), Math.round(12 * sc));
       ctx.fill();
       ctx.fillStyle = "#34d399";
-      ctx.font = "800 9px Inter, sans-serif";
+      ctx.font = `800 ${portrait ? 9 : Math.round(11 * sc)}px Inter, sans-serif`;
       ctx.textAlign = "center";
-      ctx.fillText("N₂ SURGE", surgeX, surgeTopY + 18);
-      if (surgeH >= 40) ctx.fillText("VESSEL", surgeX, surgeTopY + 30);
+      ctx.fillText("N₂ SURGE", surgeX, surgeTopY + Math.round(surgeH * 0.42));
+      if (surgeH >= 44) ctx.fillText("VESSEL", surgeX, surgeTopY + Math.round(surgeH * 0.58));
       ctx.textAlign = "left";
     } else if (!state.surgeTank && surgeH >= 42) {
-      ctx.strokeStyle = "rgba(148,163,184,0.35)";
-      ctx.setLineDash([4, 4]);
-      rr(surgeX - 24, surgeTopY, 48, surgeH, 14);
+      ctx.strokeStyle = "rgba(148,163,184,0.38)";
+      ctx.setLineDash([5, 5]);
+      rr(surgeX - surgeW / 2, surgeTopY, surgeW, surgeH, Math.round(20 * sc));
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.fillStyle = "#94a3b8";
-      ctx.font = "700 9.5px Inter, sans-serif";
+      ctx.font = `800 ${portrait ? 9.5 : Math.round(11 * sc)}px Inter, sans-serif`;
       ctx.textAlign = "center";
-      ctx.fillText("NO SURGE", surgeX, surgeTopY + 20);
-      ctx.fillText("TANK", surgeX, surgeTopY + 32);
+      ctx.fillText("NO SURGE", surgeX, surgeTopY + Math.round(surgeH * 0.46));
+      ctx.fillText("TANK", surgeX, surgeTopY + Math.round(surgeH * 0.62));
       ctx.textAlign = "left";
     }
 
     // Butterfly / Check Valve at right end of force main
+    const vW = portrait ? 24 : Math.round(28 * sc);
+    const vH = portrait ? 44 : Math.round(54 * sc);
     ctx.fillStyle = m.pPeakBar > m.pnLimit ? "#ef4444" : "#f59e0b";
-    rr(valveX - 12, pipeY - 22, 24, 44, 6);
+    rr(valveX - vW / 2, pipeY - vH / 2, vW, vH, 7);
     ctx.fill();
     ctx.strokeStyle = "#f8fafc";
     ctx.lineWidth = 2;
     ctx.stroke();
-    // Valve disc rotation (closed when slam)
     const discAngle = state.tc < 1.2 ? 0 : Math.PI * 0.25;
     ctx.save();
     ctx.translate(valveX, pipeY);
     ctx.rotate(discAngle);
     ctx.strokeStyle = "#0f172a";
-    ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.moveTo(0, -14); ctx.lineTo(0, 14); ctx.stroke();
+    ctx.lineWidth = 4.5;
+    ctx.beginPath(); ctx.moveTo(0, -vH * 0.34); ctx.lineTo(0, vH * 0.34); ctx.stroke();
     ctx.restore();
     ctx.fillStyle = "#fde68a";
-    ctx.font = "800 10px Inter, sans-serif";
+    ctx.font = `800 ${portrait ? 10 : Math.round(12 * sc)}px Inter, sans-serif`;
     ctx.textAlign = "center";
-    ctx.fillText(`VALVE ${state.tc.toFixed(1)}s`, valveX, pipeY + 36);
+    ctx.fillText(`VALVE ${state.tc.toFixed(1)}s`, valveX, pipeY + vH / 2 + Math.round(16 * sc));
     ctx.textAlign = "left";
 
     // Draw Pump Volute Casing + Spinning Impeller + Cavitation Implosion Bubbles
@@ -493,16 +507,15 @@
     ctx.fillStyle = "#162b42";
     ctx.fill();
     ctx.strokeStyle = m.cavitating ? "#ef4444" : "#38bdf8";
-    ctx.lineWidth = 3;
+    ctx.lineWidth = 3.2;
     ctx.stroke();
 
-    // Spinning bronze impeller vanes
     ctx.save();
     ctx.rotate(state.time * 5.2 * m.n);
     for (let v = 0; v < 6; v++) {
       ctx.rotate(Math.PI / 3);
       ctx.strokeStyle = m.cavitating ? "#fb923c" : "#f59e0b";
-      ctx.lineWidth = 4;
+      ctx.lineWidth = portrait ? 4 : Math.round(4.5 * sc);
       ctx.beginPath();
       ctx.moveTo(6, 0);
       ctx.quadraticCurveTo(pumpR * 0.45, -pumpR * 0.25, pumpR * 0.78, -pumpR * 0.08);
@@ -510,7 +523,6 @@
     }
     ctx.restore();
 
-    // Impeller eye hub
     ctx.beginPath();
     ctx.arc(0, 0, pumpR * 0.24, 0, Math.PI * 2);
     ctx.fillStyle = "#0f172a";
@@ -519,7 +531,6 @@
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    // Cavitation vapor bubbles imploding at eye when NPSHa < NPSHr
     if (m.cavitating) {
       for (const b of cavBubbles) {
         const br = pumpR * (0.18 + b.life * 0.62);
@@ -528,7 +539,7 @@
         const isImplode = b.life > 0.75;
         ctx.fillStyle = isImplode ? "rgba(239, 68, 68, 0.92)" : "rgba(248, 250, 252, 0.85)";
         ctx.beginPath();
-        ctx.arc(bx, by, isImplode ? b.sz * 1.35 : b.sz * 0.8, 0, Math.PI * 2);
+        ctx.arc(bx, by, isImplode ? b.sz * 1.4 : b.sz * 0.85, 0, Math.PI * 2);
         ctx.fill();
       }
     }
@@ -536,37 +547,36 @@
 
     // Labels beneath pump
     ctx.fillStyle = "#e2e8f0";
-    ctx.font = "800 11px Inter, sans-serif";
+    ctx.font = `800 ${portrait ? 11 : Math.round(13 * sc)}px Inter, sans-serif`;
     ctx.textAlign = "center";
-    ctx.fillText(`PUMP ${state.vfd.toFixed(0)} Hz`, pumpCx, pumpCy + pumpR + 18);
+    ctx.fillText(`PUMP ${state.vfd.toFixed(0)} Hz`, pumpCx, pumpCy + pumpR + Math.round(20 * sc));
     ctx.fillStyle = m.cavitating ? "#f87171" : "#34d399";
-    ctx.font = "800 10.5px Inter, sans-serif";
-    ctx.fillText(m.cavitating ? "VAPOR IMPLOSION!" : `NPSHa ${m.npsha.toFixed(1)} m OK`, pumpCx, pumpCy + pumpR + 33);
+    ctx.font = `800 ${portrait ? 10.5 : Math.round(12.5 * sc)}px Inter, sans-serif`;
+    ctx.fillText(m.cavitating ? "VAPOR IMPLOSION!" : `NPSHa ${m.npsha.toFixed(1)} m OK`, pumpCx, pumpCy + pumpR + Math.round(37 * sc));
     ctx.textAlign = "left";
 
     // Pipe Pressure Bar Gauge below force main (kept cleanly right of pump casing!)
-    const gX = Math.max(pipeStartX + 18, pumpCx + pumpR + 16);
-    const gY = pumpCy + (portrait ? 8 : 14);
-    const gW = Math.max(84, valveX - gX - 22);
-    const gH = portrait ? 11 : 16;
+    const gX = Math.max(pipeStartX + 18, pumpCx + pumpR + Math.round(20 * sc));
+    const gY = pumpCy + (portrait ? 8 : Math.round(16 * sc));
+    const gW = Math.max(84, valveX - gX - Math.round(24 * sc));
+    const gH = portrait ? 11 : Math.round(20 * sc);
     ctx.fillStyle = "#94a3b8";
-    ctx.font = `800 ${portrait ? 9 : 10.5}px Inter, sans-serif`;
-    ctx.fillText(`FORCE MAIN PEAK PRESSURE (${m.pPeakBar.toFixed(1)} bar vs PN16 = 16 bar)`, gX, gY - 5, gW + 18);
-    rr(gX, gY, gW, gH, 6);
+    ctx.font = `800 ${portrait ? 9 : Math.round(12 * sc)}px Inter, sans-serif`;
+    ctx.fillText(`FORCE MAIN PEAK PRESSURE (${m.pPeakBar.toFixed(1)} bar vs PN16 = 16 bar)`, gX, gY - 7, gW + 24);
+    rr(gX, gY, gW, gH, 7);
     ctx.fillStyle = "#0f172a";
     ctx.fill();
     const pFrac = Math.min(1, m.pPeakBar / 25.0);
-    rr(gX, gY, Math.max(8, gW * pFrac), gH, 6);
+    rr(gX, gY, Math.max(8, gW * pFrac), gH, 7);
     ctx.fillStyle = m.pPeakBar > m.pnLimit ? "#ef4444" : (m.pPeakBar > 12 ? "#f59e0b" : "#10b981");
     ctx.fill();
-    // PN16 vertical marker line
     const pnX = gX + gW * (16.0 / 25.0);
     ctx.strokeStyle = "#f8fafc";
-    ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(pnX, gY - 3); ctx.lineTo(pnX, gY + gH + 3); ctx.stroke();
+    ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(pnX, gY - 4); ctx.lineTo(pnX, gY + gH + 4); ctx.stroke();
     ctx.fillStyle = "#f8fafc";
-    ctx.font = "800 9.5px Inter, sans-serif";
-    ctx.fillText("PN16", pnX - 12, gY + gH + 14);
+    ctx.font = `800 ${portrait ? 9.5 : Math.round(11.5 * sc)}px Inter, sans-serif`;
+    ctx.fillText("PN16", pnX - 14, gY + gH + Math.round(16 * sc));
 
     // --- RIGHT PANEL: PUMP CURVE vs SYSTEM CURVE + VFD AFFINITY ---
     rr(rightX, rightY, rightW, rightH, 14);
@@ -577,10 +587,11 @@
     ctx.stroke();
 
     ctx.fillStyle = "#e0f2fe";
-    ctx.font = `800 ${portrait ? 12 : 14}px Inter, sans-serif`;
-    ctx.fillText("PUMP CURVE vs. SYSTEM CURVE (VFD AFFINITY)", rightX + 16, rightY + 24, rightW - 32);
+    ctx.font = `800 ${portrait ? 12 : Math.round(15 * sc)}px Inter, sans-serif`;
+    ctx.fillText("PUMP CURVE vs. SYSTEM CURVE (VFD AFFINITY)", rightX + Math.round(18 * sc), rightY + (portrait ? 24 : Math.round(30 * sc)), rightW - 36);
 
-    const pPadL = portrait ? 38 : 48, pPadR = 16, pPadT = portrait ? 30 : 40, pPadB = portrait ? 28 : 42;
+    const pPadL = portrait ? 38 : Math.round(52 * sc), pPadR = Math.round(20 * sc);
+    const pPadT = portrait ? 30 : Math.round(48 * sc), pPadB = portrait ? 28 : Math.round(48 * sc);
     const gx = rightX + pPadL, gy = rightY + pPadT;
     const gw = Math.max(120, rightW - pPadL - pPadR);
     const gh = Math.max(46, rightH - pPadT - pPadB);
@@ -588,30 +599,28 @@
     const toPxQ = (q) => gx + (q / qMaxPlot) * gw;
     const toPxH = (h) => gy + gh - (h / hMaxPlot) * gh;
 
-    // Grid & Axes
     ctx.strokeStyle = "rgba(148,163,184,0.16)";
     ctx.lineWidth = 1;
     for (let h = 0; h <= 40; h += 10) {
       const py = toPxH(h);
       ctx.beginPath(); ctx.moveTo(gx, py); ctx.lineTo(gx + gw, py); ctx.stroke();
       ctx.fillStyle = "#94a3b8";
-      ctx.font = "700 10px Inter, sans-serif";
-      ctx.fillText(`${h}m`, gx - 32, py + 4);
+      ctx.font = `700 ${portrait ? 10 : Math.round(11.5 * sc)}px Inter, sans-serif`;
+      ctx.fillText(`${h}m`, gx - Math.round(34 * sc), py + 4);
     }
     for (let q = 0; q <= 360; q += 90) {
       const px = toPxQ(q);
       ctx.beginPath(); ctx.moveTo(px, gy); ctx.lineTo(px, gy + gh); ctx.stroke();
       ctx.fillStyle = "#94a3b8";
-      ctx.font = "700 10px Inter, sans-serif";
-      ctx.fillText(`${q}`, px - 10, gy + gh + 16);
+      ctx.font = `700 ${portrait ? 10 : Math.round(11.5 * sc)}px Inter, sans-serif`;
+      ctx.fillText(`${q}`, px - 10, gy + gh + Math.round(18 * sc));
     }
     ctx.fillStyle = "#cbd5e1";
-    ctx.font = `700 ${portrait ? 9 : 10.5}px Inter, sans-serif`;
-    ctx.fillText("Flow Q (m³/h)", gx + gw * 0.36, gy + gh + (portrait ? 23 : 32));
+    ctx.font = `700 ${portrait ? 9 : Math.round(12 * sc)}px Inter, sans-serif`;
+    ctx.fillText("Flow Q (m³/h)", gx + gw * 0.38, gy + gh + (portrait ? 23 : Math.round(36 * sc)));
 
-    // 50 Hz Reference Pump Curve (dashed)
     ctx.strokeStyle = "rgba(148,163,184,0.45)";
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 2.2;
     ctx.setLineDash([5, 4]);
     ctx.beginPath();
     for (let q = 0; q <= 350; q += 10) {
@@ -621,9 +630,8 @@
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // Active VFD Pump Curve (cyan)
     ctx.strokeStyle = "#38bdf8";
-    ctx.lineWidth = 3;
+    ctx.lineWidth = 3.2;
     ctx.beginPath();
     for (let q = 0; q <= 350; q += 10) {
       const h = Math.max(0, m.H0 * m.n * m.n - m.kp * q * q);
@@ -631,9 +639,8 @@
     }
     ctx.stroke();
 
-    // System Curve (emerald)
     ctx.strokeStyle = "#10b981";
-    ctx.lineWidth = 3;
+    ctx.lineWidth = 3.2;
     ctx.beginPath();
     for (let q = 0; q <= 340; q += 10) {
       const h = m.Hstat + m.ks * q * q;
@@ -642,20 +649,33 @@
     }
     ctx.stroke();
 
-    // Operating Point intersection dot
     const opX = toPxQ(m.qM3h), opY = toPxH(m.hOp);
     ctx.fillStyle = "#f59e0b";
-    ctx.beginPath(); ctx.arc(opX, opY, 7, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.beginPath(); ctx.arc(opX, opY, portrait ? 6.5 : 8, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 2.2; ctx.stroke();
 
     // Legend inside plot
     ctx.fillStyle = "#38bdf8";
-    ctx.font = "800 10.5px Inter, sans-serif";
-    ctx.fillText(`— Pump (${state.vfd.toFixed(0)} Hz)`, gx + 8, gy + 14);
+    ctx.font = `800 ${portrait ? 10.5 : Math.round(12 * sc)}px Inter, sans-serif`;
+    ctx.fillText(`— Pump (${state.vfd.toFixed(0)} Hz)`, gx + 10, gy + Math.round(16 * sc));
     ctx.fillStyle = "#10b981";
-    ctx.fillText("— System Curve", gx + 8, gy + 28);
+    ctx.fillText("— System Curve", gx + 10, gy + Math.round(34 * sc));
+
+    // Crisp dark pill callout for Duty point so text never clashes with curve lines!
+    const dutyTxt = `● Duty: ${m.qM3h.toFixed(0)} m³/h @ ${m.hOp.toFixed(1)} m`;
+    ctx.font = `800 ${portrait ? 10.5 : Math.round(12 * sc)}px Inter, sans-serif`;
+    const dw = Math.min(gw - 16, ctx.measureText(dutyTxt).width + 18);
+    const dh = portrait ? 20 : Math.round(24 * sc);
+    const dx = Math.min(gx + gw - dw - 6, Math.max(gx + 6, opX - dw / 2));
+    const dy = Math.max(gy + Math.round(42 * sc), opY - dh - 14);
+    rr(dx, dy, dw, dh, 7);
+    ctx.fillStyle = "rgba(7, 19, 34, 0.90)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(251, 191, 36, 0.72)";
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
     ctx.fillStyle = "#fbbf24";
-    ctx.fillText(`● Duty: ${m.qM3h.toFixed(0)} m³/h @ ${m.hOp.toFixed(1)} m`, Math.min(gx + gw - 165, Math.max(gx + 8, opX - 60)), Math.max(gy + 44, opY - 12));
+    ctx.fillText(dutyTxt, dx + 9, dy + dh * 0.70, dw - 14);
 
     // 3. Bottom Equation Bar
     const mbY = stageY + stageH + gap;
@@ -666,13 +686,15 @@
     ctx.lineWidth = 1.5;
     ctx.stroke();
     ctx.fillStyle = "#38bdf8";
-    ctx.font = `800 ${portrait ? 10 : 13}px Inter, sans-serif`;
+    ctx.font = `800 ${portrait ? 10 : Math.round(13.5 * sc)}px Inter, sans-serif`;
+    ctx.textAlign = portrait ? "left" : "center";
     ctx.fillText(
       `Joukowsky: ΔH = a·Δv/g = ${m.dHMax.toFixed(0)} m (Tc = ${m.Tc.toFixed(2)} s)  |  NPSHa = 10.33 + (${state.hs.toFixed(1)}) - hf - 0.32 = ${m.npsha.toFixed(1)} m  |  Affinity: P ∝ (N/N₀)³ = ${(m.n * m.n * m.n * 100).toFixed(0)}%`,
-      sidePad + 12,
-      mbY + (portrait ? 23 : 30),
+      portrait ? (sidePad + 12) : (sidePad + availW / 2),
+      mbY + Math.round(mathBarH * 0.62),
       availW - 24
     );
+    ctx.textAlign = "left";
   }
 
   function syncLabels() {
@@ -744,7 +766,7 @@
     document.head.appendChild(gc);
   }
 </script>
-<script defer src="../assets/i18n.js?v=47"></script>
+<script defer src="../assets/i18n.js?v=48"></script>
 <script defer src="../assets/watertech_chat.js?v=46"></script>
 <script defer src="../assets/sim_glove.js?v=2"></script>
 </body>

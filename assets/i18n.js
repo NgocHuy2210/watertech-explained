@@ -2173,7 +2173,7 @@
         !document.querySelector('script[src*="lab_narrator.js"]')
       ) {
         const ln = document.createElement("script");
-        ln.src = "../assets/lab_narrator.js?v=10";
+        ln.src = "../assets/lab_narrator.js?v=11";
         ln.defer = true;
         document.body.appendChild(ln);
       }

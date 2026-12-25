@@ -18,7 +18,7 @@
   if (!FILE || !FILE.endsWith(".html")) return;
 
   const TOUR_API = "https://api.watertechexplained.tech/tour-audio";
-  const DATA_URL = "../assets/lab_tours.json?v=5";
+  const DATA_URL = "../assets/lab_tours.json?v=6";
   const SILENT_WAV = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
 
   const UI = {
@@ -1190,10 +1190,17 @@
   async function boot() {
     injectStyles();
     try {
-      const res = await fetch(DATA_URL, { cache: "force-cache" });
+      let res = await fetch(DATA_URL, { cache: "default" });
       if (!res.ok) return;
-      const allTours = await res.json();
+      let allTours = await res.json();
       tourData = allTours && allTours[FILE];
+      if (!tourData || !Array.isArray(tourData.steps) || !tourData.steps.length) {
+        // Retry bypassing HTTP cache once in case a newly shipped lab isn't in a cached tour JSON
+        res = await fetch(DATA_URL, { cache: "reload" });
+        if (!res.ok) return;
+        allTours = await res.json();
+        tourData = allTours && allTours[FILE];
+      }
       if (!tourData || !Array.isArray(tourData.steps) || !tourData.steps.length) return;
     } catch (_) {
       return;
