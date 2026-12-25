@@ -17,6 +17,9 @@
 
   const DEFAULT_ENDPOINT =
     window.WATERTECH_CHAT_ENDPOINT || "https://api.watertechexplained.tech";
+  let netReachable = (typeof navigator === "undefined" ? true : navigator.onLine !== false);
+  let netProbeInFlight = false;
+  if (typeof window !== "undefined") window.__WT_NET_ONLINE__ = netReachable;
 
   const isInSimDir = location.pathname.includes("/simulations/");
   const KB_URL = isInSimDir ? "../assets/public_kb.json" : "assets/public_kb.json";
@@ -1319,8 +1322,8 @@
     return new Blob([buf], { type: "audio/wav" });
   }
 
-  async function prepareWhisperBlob(blob, mimeType) {
-    if (/webm|ogg/i.test(mimeType || blob.type || "") && blob.size <= 1200000) {
+  async function prepareWhisperBlob(blob, mimeType, forceWav) {
+    if (!forceWav && /webm|ogg/i.test(mimeType || blob.type || "") && blob.size <= 1200000) {
       return { blob, mime: mimeType || blob.type || "audio/webm" };
     }
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -2963,20 +2966,88 @@
       window.open(target, "_blank", "noopener");
     }
 
+    function isNetworkUsable() {
+      return netReachable && (typeof navigator === "undefined" || navigator.onLine !== false);
+    }
+
+    function probeNetworkReachable(timeoutMs) {
+      return new Promise((resolve) => {
+        if (!DEFAULT_ENDPOINT) { resolve(true); return; }
+        try {
+          const xhr = new XMLHttpRequest();
+          xhr.open("OPTIONS", DEFAULT_ENDPOINT, true);
+          xhr.timeout = timeoutMs || 3500;
+          xhr.onload = () => resolve(xhr.status >= 200 && xhr.status < 500);
+          xhr.onerror = () => resolve(false);
+          xhr.ontimeout = () => resolve(false);
+          xhr.send();
+        } catch (_) { resolve(false); }
+      });
+    }
+
+    function showNetworkBanner(online) {
+      const lang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : (localStorage.getItem("wt_lang") || "en");
+      const vi = String(lang || "").toLowerCase().startsWith("vi");
+      let el = document.getElementById("wt-net-banner");
+      if (online && !el) return;
+      if (!el) {
+        el = document.createElement("div");
+        el.id = "wt-net-banner";
+        document.body.appendChild(el);
+      }
+      el.style.cssText = "position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:2147483100;max-width:calc(100vw - 24px);padding:9px 14px;border-radius:12px;font:700 12.5px/1.35 system-ui,-apple-system,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.45);pointer-events:none;text-align:center;" +
+        (online ? "background:rgba(6,78,59,.96);color:#d1fae5;border:1px solid rgba(52,211,153,.75);" : "background:rgba(124,45,18,.97);color:#ffedd5;border:1px solid rgba(251,146,60,.85);");
+      el.textContent = online
+        ? (vi ? "✅ Đã có mạng trở lại — chuyển về chế độ Online" : "✅ Back online — switched to Online mode")
+        : (vi ? "⚠️ Mất kết nối — đã chuyển sang chế độ Offline (KB + Calculator + Qwen3/STT offline)" : "⚠️ Connection lost — switched to Offline mode (KB + Calculator + Qwen3/STT offline)");
+      el.dataset.online = online ? "1" : "0";
+      if (el.__wtHideTimer) { clearTimeout(el.__wtHideTimer); el.__wtHideTimer = null; }
+      if (online) {
+        el.__wtHideTimer = setTimeout(() => { try { if (el && el.parentNode) el.parentNode.removeChild(el); } catch (_) {} }, 4500);
+      }
+    }
+
+    function setNetworkReachable(ok, reason) {
+      const next = Boolean(ok);
+      const changed = next !== netReachable;
+      netReachable = next;
+      try { window.__WT_NET_ONLINE__ = next; } catch (_) {}
+      if (changed) {
+        try { syncVipHeader(!next); } catch (_) {}
+        showNetworkBanner(next);
+        try {
+          window.dispatchEvent(new CustomEvent("watertech:networkchange", { detail: { online: next, reason: reason || "" } }));
+        } catch (_) {}
+      } else if (reason === "init" && !next) {
+        showNetworkBanner(false);
+      }
+    }
+
+    async function checkNetworkNow() {
+      if (!DEFAULT_ENDPOINT || netProbeInFlight) return;
+      netProbeInFlight = true;
+      try {
+        const ok = await probeNetworkReachable(3500);
+        setNetworkReachable(ok, "probe");
+      } finally {
+        netProbeInFlight = false;
+      }
+    }
+
     function syncVipHeader(forceOffline) {
       const subEl = drawer.querySelector("#wt-mode-label");
       const footSpan = drawer.querySelector(".wt-foot > span");
       const active = Boolean((localStorage.getItem("wt_pro_key") || "").trim());
       const lang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : (localStorage.getItem("wt_lang") || "en");
-      const isOff = forceOffline === true || navigator.onLine === false;
+      const isOff = forceOffline === true || !isNetworkUsable();
       if (footVipBtn) {
         footVipBtn.textContent = active ? (lang === "vi" ? "⚡ VIP Đang Bật" : "⚡ VIP Active") : "⚡ VIP";
       }
       if (subEl) {
         if (isOff) {
           subEl.textContent = lang === "vi"
-            ? "📡 Chế độ Tra nhanh Offline · Sổ tay kỹ thuật chuẩn"
-            : "📡 Offline Quick-Lookup · Local Engineering Handbook";
+            ? "📡 Chế độ Offline · KB/Router + Calculator + Voice STT"
+            : "📡 Offline Mode · KB/Router + Calculator + Voice STT";
         } else if (active) {
           subEl.textContent = lang === "vi" ? "⚡ Chế độ Thành viên VIP · 200 câu/ngày" : "⚡ VIP Pro Active · 200 Q/day Priority";
         } else {
@@ -2987,14 +3058,24 @@
       }
       if (footSpan) {
         if (isOff) {
-          footSpan.textContent = lang === "vi" ? "📡 Tra nhanh Offline (Không cần mạng)" : "📡 Offline Quick-Lookup Mode";
+          footSpan.textContent = lang === "vi" ? "📡 Offline · KB + Qwen3 + Voice STT" : "📡 Offline · KB + Qwen3 + Voice STT";
         } else {
           footSpan.textContent = lang === "vi" ? "AI + RAG Trực tuyến" : "AI + RAG Online";
         }
       }
     }
-    window.addEventListener("offline", () => syncVipHeader(true));
-    window.addEventListener("online", () => syncVipHeader(false));
+    window.addEventListener("offline", () => setNetworkReachable(false, "offline-event"));
+    window.addEventListener("online", () => setTimeout(() => checkNetworkNow(), 350));
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") checkNetworkNow();
+    });
+    setInterval(() => {
+      if (document.visibilityState === "visible") checkNetworkNow();
+    }, 15000);
+    setNetworkReachable(typeof navigator === "undefined" ? true : navigator.onLine !== false, "init");
+    if (typeof navigator === "undefined" || navigator.onLine !== false) {
+      setTimeout(() => checkNetworkNow(), 2200);
+    }
 
     function getWelcomeMarkdown(ui, lang, mode) {
       if (mode === "builder") {
@@ -3470,6 +3551,10 @@
       try {
         if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       } catch (_) {}
+      try {
+        const nv = (window.top && window.top.WaterTechOfflineVoice) || window.WaterTechOfflineVoice;
+        if (nv && typeof nv.ttsStop === "function") nv.ttsStop();
+      } catch (_) {}
       clearSpeakBtnState();
       if (resumeBg && !handsFreeMode) resumeBgAudio();
     }
@@ -3514,6 +3599,21 @@
     }
 
     function speakWithBrowserFallback(spoken, lang, onDone) {
+      const nativeVoice = (window.top && window.top.WaterTechOfflineVoice) || window.WaterTechOfflineVoice;
+      if (nativeVoice && typeof nativeVoice.ttsSpeak === "function") {
+        let nr = null;
+        try { nr = nativeVoice.ttsSpeak(spoken, lang); } catch (_) {}
+        if (nr && nr.ok) {
+          isSpeaking = true;
+          if (handsFreeMode) {
+            updateHandsFreeBar("speaking");
+            startSpeakPulse();
+          }
+          const estMs = Math.max(1200, Math.min(45000, spoken.length * 58));
+          setTimeout(() => { if (isSpeaking) onDone(); }, estMs);
+          return;
+        }
+      }
       if (!("speechSynthesis" in window)) {
         onDone();
         return;
@@ -3580,7 +3680,7 @@
         }
       };
 
-      if (DEFAULT_ENDPOINT && !localOnly) {
+      if (DEFAULT_ENDPOINT && !localOnly && isNetworkUsable()) {
         if (handsFreeMode) updateHandsFreeBar("synthesizing");
         const ac = typeof AbortController !== "undefined" ? new AbortController() : null;
         activeTtsAbort = ac;
@@ -3778,7 +3878,7 @@
       else if (err != null) msg = String(err);
       if (!msg || msg === "undefined" || msg === "null") msg = "network error";
       msg = msg.replace(/^Error:\s*/i, "").trim();
-      const isNet = (typeof navigator !== "undefined" && navigator.onLine === false) ||
+      const isNet = !isNetworkUsable() ||
         /webview network error|webview timeout|failed to fetch|network\s*error|networkerror|load failed|timed? ?out|abort/i.test(msg);
       if (isNet) {
         return String(uiLang || "").startsWith("vi")
@@ -3797,6 +3897,45 @@
       else showVoiceBar(vt.transcribing);
 
       try {
+        const nativeVoice = (window.top && window.top.WaterTechOfflineVoice) || window.WaterTechOfflineVoice;
+        const langCode = String(uiLang || "").toLowerCase().slice(0, 2);
+        if (nativeVoice && langCode === "vi" && typeof nativeVoice.status === "function" && typeof nativeVoice.sttTranscribe === "function") {
+          let vst = null;
+          try { vst = await nativeVoice.status(); } catch (_) { vst = null; }
+          if (vst && vst.installed) {
+            try {
+              const localPrep = await prepareWhisperBlob(rawBlob, mimeType, true);
+              const localB64 = await blobToBase64(localPrep.blob);
+              const tr = nativeVoice.sttTranscribe(localB64, vst.model_dir || "");
+              if (tr && tr.ok) {
+                const transcriptLocal = String(tr.text || "").trim();
+                if (transcriptLocal.length >= 1) {
+                  showVoiceBar("");
+                  if (handsFreeMode) updateHandsFreeBar("thinking");
+                  input.value = transcriptLocal.slice(0, 400);
+                  input.focus();
+                  form.dispatchEvent(new Event("submit", { cancelable: true }));
+                  return;
+                }
+                if (!isNetworkUsable()) {
+                  showVoiceBar(vt.emptyVoice, "err", 4000);
+                  resumeBgAudio();
+                  return;
+                }
+              } else if (!isNetworkUsable()) {
+                throw new Error((tr && tr.error) || "Offline STT failed");
+              }
+            } catch (localErr) {
+              if (!isNetworkUsable()) throw localErr;
+            }
+          } else if (!isNetworkUsable()) {
+            throw new Error(langCode === "vi"
+              ? "Chưa cài gói Voice STT offline — vào Cài đặt → 📦 Gói để tải (~34 MB)."
+              : "Offline STT pack not installed — open Settings → 📦 Packs to download (~34 MB).");
+          }
+        } else if (!isNetworkUsable() && typeof nativeVoice === "object" && nativeVoice !== null) {
+          throw new Error("Chưa cài gói Voice STT offline — vào Cài đặt → 📦 Gói để tải (~34 MB).");
+        }
         const prepared = await prepareWhisperBlob(rawBlob, mimeType);
         const audioB64 = await blobToBase64(prepared.blob);
         const { doc: activeDoc, file: activePage } = getActiveLabDocAndFile();
@@ -3823,6 +3962,7 @@
             body: JSON.stringify(payload),
           });
           data = await res.json().catch(() => ({}));
+          if (res && res.ok) setNetworkReachable(true, "fetch-ok");
         } catch (nativeFetchErr) {
           // Android WebView Chromium network stack fallback (proxy/VPN/CA aware)
           const fb = await xhrPostJson(DEFAULT_ENDPOINT, payload, 35000);
@@ -4218,7 +4358,7 @@
       }
 
       try {
-        if (DEFAULT_ENDPOINT && navigator.onLine !== false) {
+        if (DEFAULT_ENDPOINT && isNetworkUsable()) {
           const payload = JSON.stringify({
             question: q,
             page: activePage,
@@ -4249,6 +4389,7 @@
             });
           }
           const data = await res.json();
+          setNetworkReachable(true, "fetch-ok");
           if (res.status === 403 && data.code === "VIP_BLOCKED") {
             const isVi = uiLang === "vi";
             localStorage.removeItem("wt_pro_key");
@@ -4347,13 +4488,15 @@
               attachFollowupChips(thinking, q, localAns, respLang, onBuilder);
               history.push({ role: "user", text: q }, { role: "assistant", text: localAns });
             }
+            if (ttsEnabled) speakAnswer(localAns, respLang, { localOnly: true });
             resumeBgAudio();
           }
         }
       } catch (err) {
         const isVi = detectQueryLang(q, uiLang) === "vi";
-        const isNetErr = navigator.onLine === false || !err || !err.message || /failed to fetch|network|load failed|abort|timeout/i.test(String(err.message));
+        const isNetErr = !isNetworkUsable() || navigator.onLine === false || !err || !err.message || /failed to fetch|network|load failed|abort|timeout/i.test(String(err.message));
         if (isNetErr) {
+          setNetworkReachable(false, "fetch-failed");
           try {
             syncVipHeader(true);
             const kb = await loadKB();
@@ -4378,6 +4521,7 @@
             if (hits.length) {
               history.push({ role: "user", text: q }, { role: "assistant", text: localAns });
             }
+            if (ttsEnabled) speakAnswer(localAns, respLang, { localOnly: true });
             resumeBgAudio();
             return;
           } catch (_) {}
@@ -5087,7 +5231,7 @@
         : q;
 
       try {
-        if (DEFAULT_ENDPOINT && navigator.onLine !== false) {
+        if (DEFAULT_ENDPOINT && isNetworkUsable()) {
           const payload = JSON.stringify({
             question: promptQ,
             page: activePage,
