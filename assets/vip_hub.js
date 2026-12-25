@@ -190,7 +190,7 @@
       vipFreeCol: "Free Tier (Forever Free)",
       vipProCol: "VIP / Pro ($12 Early Lifetime)",
       vipRows: [
-        ["23 Interactive 60fps Labs", "All 23 Labs (5 languages)", "All 23 Labs + Early EP #14+ Labs"],
+        ["23 Interactive 60fps Labs", "All 23 Labs (6 languages)", "All 23 Labs + Early EP #14+ Labs"],
         ["AI Tutor & Voice", "8 full-power Q/day (305+ RAG) · 6 Neural TTS preview", "200 Q/day (25×) · Deep RAG (305+) · Hands-Free 2-Way Voice + 100 Neural TTS/day & 15 cloud threads"],
         ["Study Pack & SRS Cards", "1 custom AI roadmap (6 cards) + 3 modules, 4 traps, 5Q", "Unlimited AI Study Roadmaps & SRS Flashcards (3-device sync) + 12-module PDF + 25 traps + 25Q exam + 6 calculators"],
         ["2D/3D Plant Builder", "2 AI builds/day · 2 saved · 3D + 5 layers · T01 PDF preview", "50 AI builds/day · Unlimited saves · 8-Sheet Framed CAD PDF + 7-Layer AutoCAD .DXF + Per-System & Master BOQ (PDF/CSV)"],
@@ -260,7 +260,7 @@
       vipFreeCol: "Bản miễn phí (dùng vĩnh viễn)",
       vipProCol: "Thành viên VIP / Pro (249k / $12 trọn đời)",
       vipRows: [
-        ["23 mô phỏng 60fps", "Đầy đủ 23 bài (5 ngôn ngữ)", "Toàn bộ + truy cập sớm các bài mới (EP #14+)"],
+        ["23 mô phỏng 60fps", "Đầy đủ 23 bài (6 ngôn ngữ)", "Toàn bộ + truy cập sớm các bài mới (EP #14+)"],
         ["Trợ lý AI & Voice", "8 câu full sức mạnh/ngày (305+ thẻ) · 6 giọng Neural thử", "200 câu/ngày (gấp 25×) · Deep RAG (305+ thẻ QCVN/EPA) · Đàm thoại 2 chiều + 100 giọng Neural/ngày & 15 phiên"],
         ["Study Pack & Card SRS", "1 lộ trình AI (6 thẻ) + 3 chuyên đề + 4 bẫy + đề 5 câu", "Tạo không giới hạn Lộ trình tự học AI & Bộ Card SRS (đồng bộ 3 thiết bị) + 12 chuyên đề PDF + 25 bẫy + Đề 25 câu + 6 máy tính"],
         ["3D Studio & Bản vẽ", "3D 5 Layer (Khử mùi/Clorin) · lưu 2 dự án · thử Tờ 01 PDF", "50 AI/ngày · Lưu không giới hạn · Lô 8 bản vẽ PDF khung tên TCVN + AutoCAD .DXF 7 layer + Dự toán Tổng hợp PDF & CSV định mức TT 12/2021"],
@@ -330,7 +330,7 @@
       vipFreeCol: "Gratis (para siempre)",
       vipProCol: "Miembro VIP / Pro ($12 pago único)",
       vipRows: [
-        ["23 simulaciones 60fps", "Acceso completo (5 idiomas)", "Todo + acceso anticipado EP #14+"],
+        ["23 simulaciones 60fps", "Acceso completo (6 idiomas)", "Todo + acceso anticipado EP #14+"],
         ["Tutor IA y Voz", "8 consultas completas/día (305+ RAG) · 6 Voz Neural", "200 consultas/día (25×) · Deep RAG (305+) · Voz manos libres 2 vías + 100 Voz Neural/día y 15 hilos"],
         ["Study Pack y Tarjetas SRS", "1 plan IA (6 tarjetas) + 3 módulos, 4 trampas, 5P", "Planes de estudio IA y Tarjetas SRS ilimitadas (sincronización 3 dispositivos) + 12 módulos PDF + 25 trampas + examen 25P + 6 calculadoras"],
         ["Estudio 3D y Planos", "3D 5 capas · 2 proyectos · vista previa Hoja 01", "50 IA/día · Proyectos ilimitados · 8 Planos PDF con cajetín + AutoCAD .DXF 7 capas + BOQ por disciplina y Presupuesto (PDF/CSV)"],
@@ -399,7 +399,7 @@
       vipFreeCol: "無料プラン (永久無料)",
       vipProCol: "VIP / Pro ($12 先行買切り)",
       vipRows: [
-        ["23種の60fpsラボ", "全23ラボ利用可 (5言語)", "全ラボ + 新作EP #14+先行公開"],
+        ["23種の60fpsラボ", "全23ラボ利用可 (6言語)", "全ラボ + 新作EP #14+先行公開"],
         ["AIチューター＆音声", "1日8回フル機能 (305+ RAG)・音声試用6回", "1日200回 (25倍)・Deep RAG (305+)・ハンズフリー双方向音声＋1日100回ニューラル音声＆15スレッド同期"],
         ["Study Pack＆SRSカード", "AI学習計画1件(6枚)＋3章・4問・5問クイズ", "無制限AI学習計画＆SRS暗記カード(3台同期)＋全12章PDF＋25問解説＋25問模試＋計算機6種"],
         ["3D設計＆図面一式", "3D 5レイヤー・2件保存・表紙01試用PDF", "1日50回・無制限保存・表題欄付き8枚図面PDF＋7層AutoCAD .DXF出力＋工種別＆総括見積（PDF＆CSV）"],
@@ -468,7 +468,7 @@
       vipFreeCol: "免费版 (永久免费)",
       vipProCol: "VIP / Pro ($12 早鸟买断)",
       vipRows: [
-        ["23 个 60fps 实验室", "全部 23 个免费使用 (5语言)", "全部 + 抢先体验 EP #14+ 新实验"],
+        ["23 个 60fps 实验室", "全部 23 个免费使用 (6语言)", "全部 + 抢先体验 EP #14+ 新实验"],
         ["AI 工程导师与语音", "每日 8 次满血提问 (305+ RAG) · 6 次自然语音试用", "每日 200 次 (25倍) · 深度 RAG (305+) · 免提双向语音对话 + 100 次自然语音/天 & 15 组云同步"],
         ["Study Pack 与 SRS 卡片", "1 份 AI 计划(6张卡) + 试看 3 章 + 4 题 + 5 题测验", "无限自定义 AI 学习路线与 SRS 记忆卡片(3台同步) + 12 章 PDF + 25 道陷阱 + 25 题模考 + 6 款计算器"],
         ["3D 工作室与图纸", "3D 5图层 · 存 2 方案 · 试用封面 01 PDF", "每日 50 次 · 无限保存 · 8 张带图框成套 PDF 图纸 + 7 图层 AutoCAD .DXF 导出 + 分专业与总概算 (PDF/CSV)"],
