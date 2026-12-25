@@ -2989,22 +2989,37 @@
       const lang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : (localStorage.getItem("wt_lang") || "en");
       const vi = String(lang || "").toLowerCase().startsWith("vi");
       let el = document.getElementById("wt-net-banner");
-      if (online && !el) return;
       if (!el) {
         el = document.createElement("div");
         el.id = "wt-net-banner";
         document.body.appendChild(el);
       }
-      el.style.cssText = "position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:2147483100;max-width:calc(100vw - 24px);padding:9px 14px;border-radius:12px;font:700 12.5px/1.35 system-ui,-apple-system,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.45);pointer-events:none;text-align:center;" +
-        (online ? "background:rgba(6,78,59,.96);color:#d1fae5;border:1px solid rgba(52,211,153,.75);" : "background:rgba(124,45,18,.97);color:#ffedd5;border:1px solid rgba(251,146,60,.85);");
-      el.textContent = online
-        ? (vi ? "✅ Đã có mạng trở lại — chuyển về chế độ Online" : "✅ Back online — switched to Online mode")
-        : (vi ? "⚠️ Mất kết nối — đã chuyển sang chế độ Offline (KB + Calculator + Qwen3/STT offline)" : "⚠️ Connection lost — switched to Offline mode (KB + Calculator + Qwen3/STT offline)");
+      el.style.cssText = "position:fixed;left:50%;top:calc(env(safe-area-inset-top, 0px) + 62px);bottom:auto;transform:translateX(-50%);z-index:2147483100;max-width:min(calc(100vw - 20px),520px);padding:8px 8px 8px 13px;border-radius:12px;font:700 12px/1.3 system-ui,-apple-system,sans-serif;box-shadow:0 10px 26px rgba(0,0,0,.42);pointer-events:none;display:flex;align-items:center;gap:8px;" +
+        (online ? "background:rgba(6,78,59,.97);color:#d1fae5;border:1px solid rgba(52,211,153,.8);" : "background:rgba(124,45,18,.97);color:#ffedd5;border:1px solid rgba(251,146,60,.9);");
       el.dataset.online = online ? "1" : "0";
+      el.innerHTML = "";
+      const txt = document.createElement("span");
+      txt.style.cssText = "flex:1;min-width:0;";
+      txt.textContent = online
+        ? (vi ? "✅ Đã có mạng trở lại — chuyển về Online" : "✅ Back online — switched to Online")
+        : (vi ? "⚠️ Mất mạng — đã chuyển sang Offline (KB + Qwen3 + Voice)" : "⚠️ Offline — switched to Offline mode (KB + Qwen3 + Voice)");
+      el.appendChild(txt);
+      const x = document.createElement("button");
+      x.type = "button";
+      x.id = "wt-net-banner-close";
+      x.setAttribute("aria-label", vi ? "Đóng thông báo" : "Dismiss notice");
+      x.textContent = "✕";
+      x.style.cssText = "pointer-events:auto;flex:0 0 auto;border:none;background:rgba(255,255,255,.14);color:inherit;border-radius:999px;width:26px;height:26px;font:800 12px/1 system-ui,sans-serif;cursor:pointer;touch-action:manipulation;";
+      x.addEventListener("click", function (e) {
+        e.preventDefault(); e.stopPropagation();
+        if (el.__wtHideTimer) { clearTimeout(el.__wtHideTimer); el.__wtHideTimer = null; }
+        try { if (el.parentNode) el.parentNode.removeChild(el); } catch (_) {}
+      });
+      el.appendChild(x);
       if (el.__wtHideTimer) { clearTimeout(el.__wtHideTimer); el.__wtHideTimer = null; }
-      if (online) {
-        el.__wtHideTimer = setTimeout(() => { try { if (el && el.parentNode) el.parentNode.removeChild(el); } catch (_) {} }, 4500);
-      }
+      el.__wtHideTimer = setTimeout(() => {
+        try { if (el && el.parentNode) el.parentNode.removeChild(el); } catch (_) {}
+      }, online ? 4000 : 6500);
     }
 
     function setNetworkReachable(ok, reason) {
