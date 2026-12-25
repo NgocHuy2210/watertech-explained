@@ -2,6 +2,8 @@
 
 Live interactive wastewater treatment, water reuse, and process hydraulic simulations at **[https://watertechexplained.tech/](https://watertechexplained.tech/)** for **[@WaterTechExplained](https://www.youtube.com/@WaterTechExplained)**.
 
+> **Current live state (2026-12-25):** APK **v2.3.13** (release link on site, 70,388,922 B); Hybrid OTA manifest **`20261225-fdc6c7fc`** (`watertech_chat.js?v=44`, PWA SW `watertech-pwa-v19`); offline Vietnamese STT opt-in pack (`voice_stt_vi`, sherpa-onnx Zipformer 30M INT8, ~34 MB) verified on Lenovo TB336FU; Android TTS bridge present but not yet device-verified. Full app handoff/evidence/open items: `watertech-mobile/PROJECT_STATUS.md`; model registry: `watertech-studio/docs/MODEL_REGISTRY.md`; lessons: `edge-ai-cluster/docs/EXPERIENCE_LEDGER.md`.
+
 ## New Lab Frontend Standards (`simulations/*.html`)
 
 All interactive labs (`EP #14+` onward) MUST follow these frontend standards so theme, typography, translation, layout, audio, and AI Tutor stay uniform:
