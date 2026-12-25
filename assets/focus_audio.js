@@ -252,6 +252,7 @@
       loadingNews: "Tuning live environmental news feed…",
       readMore: "Source ↗",
       hint: "Press R anywhere to switch FM station",
+      deviceVoice: "● Device Neural",
     },
     vi: {
       radioTitle: "WATERTECH FM · ĐÀI RADIO VICE",
@@ -266,6 +267,7 @@
       loadingNews: "Đang dò sóng tin tức môi trường…",
       readMore: "Đọc bài ↗",
       hint: "Nhấn phím R để chuyển kênh nhanh kiểu Vice City",
+      deviceVoice: "● Giọng máy",
     },
     es: {
       radioTitle: "WATERTECH FM · SINTONIZADOR VICE",
@@ -280,6 +282,7 @@
       loadingNews: "Sintonizando noticias ambientales…",
       readMore: "Fuente ↗",
       hint: "Pulsa R para cambiar de emisora",
+      deviceVoice: "● Voz local",
     },
     ja: {
       radioTitle: "WATERTECH FM · バイス・チューナー",
@@ -294,6 +297,7 @@
       loadingNews: "環境ニュースを受信中…",
       readMore: "記事 ↗",
       hint: "R キーで素早く局を切替",
+      deviceVoice: "● 端末音声",
     },
     zh: {
       radioTitle: "WATERTECH FM · 罪恶都市电台",
@@ -308,6 +312,7 @@
       loadingNews: "正在调频获取最新环保资讯…",
       readMore: "原文 ↗",
       hint: "按键盘 R 键随时切换电台频道",
+      deviceVoice: "● 本地语音",
     },
     ar: {
       radioTitle: "WATERTECH FM · راديو التركيز",
@@ -322,6 +327,7 @@
       loadingNews: "جارٍ التقاط أخبار المياه والبيئة…",
       readMore: "المصدر ↗",
       hint: "اضغط مفتاح R لتبديل المحطة بسرعة",
+      deviceVoice: "● صوت الجهاز",
     },
   };
 
@@ -372,9 +378,11 @@
   let newsCache = {}; // country -> { items, fetchedAt }
   let newsIdx = 0;
   let newsSpeakTimer = null;
+  let newsLoadTimer = null;
+  let newsNativeDoneTimer = null;
   let newsRunToken = 0;
   let newsAudioEl = null;
-  let newsAudioStatus = ""; // "" | "loading" | "playing" | "fallback"
+  let newsAudioStatus = ""; // "" | "loading" | "playing" | "device" | "fallback"
   let prefetchedAudioUrl = "";
 
   const STYLE = `
@@ -990,7 +998,6 @@
     if (!newsAudioEl) {
       newsAudioEl = new Audio();
       newsAudioEl.preload = "auto";
-      newsAudioEl.crossOrigin = "anonymous";
     }
     return newsAudioEl;
   }
@@ -1008,10 +1015,26 @@
     } catch (_) {}
   }
 
+  function getNativeVoiceBridge() {
+    try {
+      if (window.top && window.top.WaterTechOfflineVoice && typeof window.top.WaterTechOfflineVoice.ttsSpeak === "function") {
+        return window.top.WaterTechOfflineVoice;
+      }
+    } catch (_) {}
+    try {
+      if (window.WaterTechOfflineVoice && typeof window.WaterTechOfflineVoice.ttsSpeak === "function") {
+        return window.WaterTechOfflineVoice;
+      }
+    } catch (_) {}
+    return null;
+  }
+
   function stopNewsSpeech() {
     newsRunToken++;
     newsAudioStatus = "";
     if (newsSpeakTimer) { clearTimeout(newsSpeakTimer); newsSpeakTimer = null; }
+    if (newsLoadTimer) { clearTimeout(newsLoadTimer); newsLoadTimer = null; }
+    if (newsNativeDoneTimer) { clearTimeout(newsNativeDoneTimer); newsNativeDoneTimer = null; }
     if (newsAudioEl) {
       try {
         newsAudioEl.onended = null;
@@ -1022,6 +1045,10 @@
         newsAudioEl.load();
       } catch (_) {}
     }
+    try {
+      const nv = getNativeVoiceBridge();
+      if (nv && typeof nv.ttsStop === "function") nv.ttsStop();
+    } catch (_) {}
     try {
       if (window.speechSynthesis) window.speechSynthesis.cancel();
     } catch (_) {}
@@ -1101,6 +1128,77 @@
     fetch(url, { mode: "cors" }).catch(() => {});
   }
 
+  function speakFallbackNewsVoice(cfg, item, withIntro, token, advanceToNext) {
+    if (token !== newsRunToken || !isPlaying || getStation().type !== "news") return;
+    const rawScript = buildBroadcastScript(cfg, item, withIntro).replace(/\s+/g, " ").trim();
+    const maxChars = (cfg.code === "ja" || cfg.code === "zh" || cfg.code === "sa") ? 280 : 380;
+    const script = rawScript.length > maxChars ? rawScript.slice(0, maxChars) : rawScript;
+    const speechLang = cfg.speechLang || "en-US";
+    const msPerChar = (cfg.code === "ja" || cfg.code === "zh") ? 215 : (cfg.code === "sa" ? 95 : 78);
+    const estMs = Math.max(8500, Math.min(30000, Math.round(script.length * msPerChar) + 1800));
+
+    // Priority 1: Native Android System Neural TTS (24kHz on-device, 6 languages, works 100% offline!)
+    const nv = getNativeVoiceBridge();
+    if (nv && script) {
+      try {
+        nv.ttsSpeak(script, speechLang);
+        newsAudioStatus = "device";
+        renderRadioPanel();
+        newsNativeDoneTimer = setTimeout(() => {
+          newsNativeDoneTimer = null;
+          advanceToNext();
+        }, estMs);
+        return;
+      } catch (_) {}
+    }
+
+    // Priority 2: Browser Web Speech API fallback (Safari / Chrome / Edge desktop & mobile)
+    if (script && typeof window.speechSynthesis !== "undefined" && typeof window.SpeechSynthesisUtterance === "function") {
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new window.SpeechSynthesisUtterance(script);
+        utter.lang = speechLang;
+        utter.rate = 0.98;
+        utter.volume = Math.min(1, Math.max(0.45, volume * 2.5));
+        const voices = (typeof window.speechSynthesis.getVoices === "function" ? window.speechSynthesis.getVoices() : []) || [];
+        const langPrefix = speechLang.toLowerCase().split("-")[0];
+        const exact = voices.filter((v) => v && v.lang && v.lang.toLowerCase().replace("_", "-") === speechLang.toLowerCase());
+        const matched = exact.length ? exact : voices.filter((v) => v && v.lang && v.lang.toLowerCase().startsWith(langPrefix));
+        const preferred = matched.find((v) => /neural|natural|google|enhanced|siri|premium/i.test(v.name || "")) || matched[0];
+        if (preferred) utter.voice = preferred;
+        let settled = false;
+        const finish = (ok) => {
+          if (settled || token !== newsRunToken) return;
+          settled = true;
+          if (newsNativeDoneTimer) { clearTimeout(newsNativeDoneTimer); newsNativeDoneTimer = null; }
+          if (ok) advanceToNext();
+          else {
+            newsAudioStatus = "fallback";
+            renderRadioPanel();
+            newsSpeakTimer = setTimeout(() => advanceToNext(), 9000);
+          }
+        };
+        utter.onstart = () => {
+          if (token !== newsRunToken) return;
+          newsAudioStatus = "device";
+          renderRadioPanel();
+        };
+        utter.onend = () => finish(true);
+        utter.onerror = () => finish(false);
+        newsNativeDoneTimer = setTimeout(() => finish(true), estMs + 5000);
+        newsAudioStatus = "device";
+        renderRadioPanel();
+        window.speechSynthesis.speak(utter);
+        return;
+      } catch (_) {}
+    }
+
+    // Priority 3: Music-bed-only graceful advance when no TTS engine is available
+    newsAudioStatus = "fallback";
+    renderRadioPanel();
+    newsSpeakTimer = setTimeout(() => advanceToNext(), 9000);
+  }
+
   function speakNewsQueue(withIntro) {
     stopNewsSpeech();
     if (!isPlaying || getStation().type !== "news") return;
@@ -1109,17 +1207,11 @@
     const items = (newsCache[cfg.code] && newsCache[cfg.code].items) || cfg.fallback;
     if (!items.length) return;
     newsIdx = newsIdx % items.length;
+    const item = items[newsIdx];
     if (!newsVoiceEnabled) {
       renderRadioPanel();
       return;
     }
-
-    newsAudioStatus = "loading";
-    renderRadioPanel();
-
-    const audioUrl = `${NEWS_AUDIO_ENDPOINT}?country=${encodeURIComponent(cfg.code)}&idx=${newsIdx}`;
-    const a = ensureNewsAudioEl();
-    a.volume = Math.min(1, Math.max(0.35, volume * 2.4));
 
     const advanceToNext = () => {
       if (token !== newsRunToken || !isPlaying || getStation().type !== "news") return;
@@ -1134,30 +1226,59 @@
       }, 1600);
     };
 
+    // Offline / Airplane Mode: speak immediately via on-device Neural TTS (0ms wait)
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      speakFallbackNewsVoice(cfg, item, withIntro, token, advanceToNext);
+      return;
+    }
+
+    newsAudioStatus = "loading";
+    renderRadioPanel();
+
+    const audioUrl = `${NEWS_AUDIO_ENDPOINT}?country=${encodeURIComponent(cfg.code)}&idx=${newsIdx}`;
+    const a = ensureNewsAudioEl();
+    a.volume = Math.min(1, Math.max(0.35, volume * 2.4));
+
+    let fallbackTriggered = false;
+    const triggerFallback = () => {
+      if (fallbackTriggered || token !== newsRunToken || !isPlaying || getStation().type !== "news") return;
+      fallbackTriggered = true;
+      if (newsLoadTimer) { clearTimeout(newsLoadTimer); newsLoadTimer = null; }
+      try {
+        a.onplaying = null;
+        a.onended = null;
+        a.onerror = null;
+        a.pause();
+        a.removeAttribute("src");
+        a.load();
+      } catch (_) {}
+      speakFallbackNewsVoice(cfg, item, withIntro, token, advanceToNext);
+    };
+
+    // Watchdog: never get stuck forever on "Studio AI…" if upstream audio stalls or drops
+    newsLoadTimer = setTimeout(() => {
+      newsLoadTimer = null;
+      triggerFallback();
+    }, 13500);
+
     a.onplaying = () => {
       if (token !== newsRunToken) return;
+      if (newsLoadTimer) { clearTimeout(newsLoadTimer); newsLoadTimer = null; }
       newsAudioStatus = "playing";
       renderRadioPanel();
       // Warm Cloudflare Edge cache for the next story while current story plays!
       prefetchNextNewsAudio(cfg.code, (newsIdx + 1) % items.length);
     };
-    a.onended = () => advanceToNext();
-    a.onerror = () => {
-      if (token !== newsRunToken || !isPlaying || getStation().type !== "news") return;
-      // Graceful fallback to music bed + advance cleanly (never ugly robotic TTS unless user explicitly asks)
-      newsAudioStatus = "fallback";
-      renderRadioPanel();
-      newsSpeakTimer = setTimeout(() => advanceToNext(), 9000);
+    a.onended = () => {
+      if (newsLoadTimer) { clearTimeout(newsLoadTimer); newsLoadTimer = null; }
+      advanceToNext();
     };
+    a.onerror = () => triggerFallback();
 
     a.src = audioUrl;
     const playProm = a.play();
     if (playProm && typeof playProm.catch === "function") {
-      playProm.catch(() => {
-        if (token !== newsRunToken) return;
-        newsAudioStatus = "fallback";
-        renderRadioPanel();
-      });
+      playProm.catch(() => triggerFallback());
     }
   }
 
@@ -1212,8 +1333,10 @@
     syncUI();
 
     if (getStation().type === "news") {
+      const reqCountry = newsCountry;
       renderRadioPanel();
-      await fetchCountryNews(newsCountry);
+      await fetchCountryNews(reqCountry);
+      if (!isPlaying || getStation().type !== "news" || newsCountry !== reqCountry) return;
       renderRadioPanel();
       speakNewsQueue(true);
     } else {
@@ -1253,9 +1376,11 @@
       startSequencer();
       syncUI();
       if (getStation().type === "news") {
+        const reqCountry = newsCountry;
         newsIdx = 0;
         renderRadioPanel();
-        fetchCountryNews(newsCountry).then(() => {
+        fetchCountryNews(reqCountry).then(() => {
+          if (!isPlaying || getStation().type !== "news" || newsCountry !== reqCountry) return;
           renderRadioPanel();
           speakNewsQueue(true);
         });
@@ -1266,6 +1391,7 @@
 
   function setNewsCountry(code) {
     if (!NEWS_COUNTRIES.some((c) => c.code === code)) return;
+    unlockNewsAudioForIOS();
     newsCountry = code;
     newsIdx = 0;
     localStorage.setItem("wt_radio_country", code);
@@ -1277,6 +1403,7 @@
     stopNewsSpeech();
     renderRadioPanel();
     fetchCountryNews(code).then(() => {
+      if (newsCountry !== code) return;
       renderRadioPanel();
       if (isPlaying) speakNewsQueue(true);
     });
@@ -1402,7 +1529,7 @@
         <div class="wt-news-ctrls">
           <button type="button" class="wt-news-act" id="wt-news-voice-tog">${newsVoiceEnabled ? L.voiceOn : L.voiceOff}</button>
           <button type="button" class="wt-news-act" id="wt-news-next">${L.nextStory}</button>
-          ${newsActive && newsAudioStatus === "loading" ? `<span style="font-size:10px;color:var(--primary);font-weight:700;">⏳ Studio AI…</span>` : newsActive && newsAudioStatus === "playing" ? `<span style="font-size:10px;color:#10b981;font-weight:700;">● Neural HD</span>` : ""}
+          ${newsActive && newsAudioStatus === "loading" ? `<span style="font-size:10px;color:var(--primary);font-weight:700;">⏳ Studio AI…</span>` : newsActive && newsAudioStatus === "playing" ? `<span style="font-size:10px;color:#10b981;font-weight:700;">● Neural HD</span>` : newsActive && newsAudioStatus === "device" ? `<span style="font-size:10px;color:#0ea5e9;font-weight:700;">${L.deviceVoice || "● Device Neural"}</span>` : ""}
         </div>
         <div class="wt-news-list">${newsListHtml}</div>
       </div>
@@ -1520,6 +1647,7 @@
     if (!document.getElementById("wt-radio-panel")) {
       const panel = document.createElement("div");
       panel.id = "wt-radio-panel";
+      panel.addEventListener("click", (e) => e.stopPropagation());
       document.body.appendChild(panel);
     }
 
@@ -1533,6 +1661,8 @@
 
     document.addEventListener("click", (e) => {
       if (!dialOpen) return;
+      const path = typeof e.composedPath === "function" ? e.composedPath() : [];
+      if (path.some((n) => n && (n.id === "wt-radio-panel" || (n.classList && n.classList.contains("wt-audio-pill"))))) return;
       if (e.target && e.target.closest && e.target.closest("#wt-radio-panel, .wt-audio-pill")) return;
       toggleDial(false);
     });
