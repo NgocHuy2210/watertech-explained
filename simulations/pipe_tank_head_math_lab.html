@@ -193,41 +193,56 @@
     for (let x = 0; x < W; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
     for (let y = 0; y < H; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
 
-    const topPad = CAPTURE ? (portrait ? 182 : 88) : (portrait ? 10 : 18);
-    const botPad = CAPTURE ? (portrait ? 385 : 152) : (portrait ? 10 : 18);
-    const sidePad = portrait ? 12 : 28;
-    const availW = W - sidePad * 2;
-    const availH = Math.max(240, H - topPad - botPad);
-    const kpiH = CAPTURE && portrait ? 92 : (portrait ? 60 : 70);
-    const mathBarH = CAPTURE && portrait ? 52 : (portrait ? 38 : 48);
-    const gap = portrait ? 10 : 14;
+    const topPadBase = CAPTURE ? (portrait ? 182 : 88) : (portrait ? 10 : 18);
+    const botPadBase = CAPTURE ? (portrait ? 385 : 152) : (portrait ? 10 : 18);
+    const sidePadBase = portrait ? 12 : 28;
+    const rawAvailW = W - sidePadBase * 2;
+    const rawAvailH = Math.max(240, H - topPadBase - botPadBase);
+
+    // On large/ultrawide desktop monitors, cap & center workbench to balanced pro aspect ratio
+    const availW = (!portrait && !CAPTURE) ? Math.min(rawAvailW, 1720) : rawAvailW;
+    const availH = (!portrait && !CAPTURE) ? Math.min(rawAvailH, 900) : rawAvailH;
+    const sidePad = (!portrait && !CAPTURE) ? Math.round((W - availW) / 2) : sidePadBase;
+    const topPad = (!portrait && !CAPTURE) ? Math.round(topPadBase + Math.max(0, (rawAvailH - availH) * 0.40)) : topPadBase;
+    const sc = portrait ? 1 : Math.max(0.95, Math.min(1.24, availW / 1280));
+
+    const kpiH = CAPTURE && portrait ? 92 : (portrait ? 60 : Math.round(74 * sc));
+    const mathBarH = CAPTURE && portrait ? 52 : (portrait ? 38 : Math.round(48 * sc));
+    const gap = portrait ? 10 : Math.round(14 * sc);
 
     // 1. Top 4 Dual-Unit KPI Cards
     const kpiItems = [
-      { label: "PIPE AREA (0.785 D²)", val: `${m.areaFt2.toFixed(2)} ft²`, sub: `${m.areaM2.toFixed(3)} m² (D=${m.dFt.toFixed(2)} ft)`, col: "#38bdf8" },
-      { label: "TOTAL VOLUME (×7.48)", val: `${m.volGal.toFixed(0)} gal`, sub: `${m.volM3.toFixed(1)} m³ (${m.volFt3.toFixed(0)} ft³)`, col: "#10b981" },
-      { label: "HEAD ↔ PRESSURE", val: `${m.psi.toFixed(1)} PSI`, sub: `${m.bar.toFixed(2)} bar @ ${state.hFt.toFixed(0)} ft`, col: "#f59e0b" },
-      { label: "WIRE-TO-WATER POWER", val: `${m.kw.toFixed(1)} kW`, sub: `WHP ${m.whp.toFixed(1)} → BHP ${m.bhp.toFixed(1)} HP`, col: "#a78bfa" }
+      { label: "PIPE AREA (0.785 D²)", val: `${m.areaFt2.toFixed(2)} ft²`, sub: `${m.areaM2.toFixed(3)} m² (D=${m.dFt.toFixed(2)} ft)`, col: "#38bdf8", active: state.mode === "pipe_0785" },
+      { label: "TOTAL VOLUME (×7.48)", val: `${m.volGal.toFixed(0)} gal`, sub: `${m.volM3.toFixed(1)} m³ (${m.volFt3.toFixed(0)} ft³)`, col: "#10b981", active: state.mode === "cylinder_tank" },
+      { label: "HEAD ↔ PRESSURE", val: `${m.psi.toFixed(1)} PSI`, sub: `${m.bar.toFixed(2)} bar @ ${state.hFt.toFixed(0)} ft`, col: "#f59e0b", active: state.mode === "head_231" },
+      { label: "WIRE-TO-WATER POWER", val: `${m.kw.toFixed(1)} kW`, sub: `WHP ${m.whp.toFixed(1)} → BHP ${m.bhp.toFixed(1)} HP`, col: "#a78bfa", active: state.mode === "pump_power" }
     ];
     const kw = (availW - gap * 3) / 4;
     kpiItems.forEach((k, i) => {
       const kx = sidePad + i * (kw + gap);
       rr(kx, topPad, kw, kpiH, 11);
-      ctx.fillStyle = "rgba(10, 26, 46, 0.92)";
+      ctx.fillStyle = k.active ? "rgba(15, 38, 66, 0.96)" : "rgba(10, 26, 46, 0.92)";
       ctx.fill();
       ctx.strokeStyle = k.col;
-      ctx.lineWidth = 1.5;
+      ctx.lineWidth = k.active ? 2.2 : 1.3;
       ctx.stroke();
+      // Subtle top accent bar inside active KPI
+      if (k.active && !portrait) {
+        rr(kx + 12, topPad + 1, kw - 24, 3, 2);
+        ctx.fillStyle = k.col;
+        ctx.fill();
+      }
       const capPort = CAPTURE && portrait;
+      const padX = portrait && !capPort ? 7 : Math.round(14 * sc);
       ctx.fillStyle = "#94a3b8";
-      ctx.font = `800 ${capPort ? 14 : (portrait ? 8.5 : 11)}px Inter, sans-serif`;
-      ctx.fillText(k.label, kx + (portrait && !capPort ? 7 : 12), topPad + (capPort ? 22 : (portrait ? 14 : 19)), kw - 16);
+      ctx.font = `800 ${capPort ? 14 : (portrait ? 8.5 : Math.round(11.5 * sc))}px Inter, sans-serif`;
+      ctx.fillText(k.label, kx + padX, topPad + (capPort ? 22 : (portrait ? 14 : Math.round(21 * sc))), kw - padX * 2);
       ctx.fillStyle = k.col;
-      ctx.font = `900 ${capPort ? 25 : (portrait ? 14 : 21)}px Inter, sans-serif`;
-      ctx.fillText(k.val, kx + (portrait && !capPort ? 7 : 12), topPad + (capPort ? 56 : (portrait ? 35 : 45)), kw - 16);
+      ctx.font = `900 ${capPort ? 25 : (portrait ? 14 : Math.round(23 * sc))}px Inter, sans-serif`;
+      ctx.fillText(k.val, kx + padX, topPad + (capPort ? 56 : (portrait ? 35 : Math.round(48 * sc))), kw - padX * 2);
       ctx.fillStyle = "#cbd5e1";
-      ctx.font = `600 ${capPort ? 13 : (portrait ? 8.5 : 11)}px Inter, sans-serif`;
-      ctx.fillText(k.sub, kx + (portrait && !capPort ? 7 : 12), topPad + kpiH - (capPort ? 12 : (portrait ? 7 : 9)), kw - 16);
+      ctx.font = `600 ${capPort ? 13 : (portrait ? 8.5 : Math.round(11.5 * sc))}px Inter, sans-serif`;
+      ctx.fillText(k.sub, kx + padX, topPad + kpiH - (capPort ? 12 : (portrait ? 7 : Math.round(10 * sc))), kw - padX * 2);
     });
 
     // 2. Main Visual Split (Left: Visual Proof Stage | Right: Live Breakdown & Exam Trap Shield)
@@ -249,15 +264,18 @@
     ctx.lineWidth = 2;
     ctx.stroke();
 
+    const hdrPad = portrait ? 14 : Math.round(20 * sc);
+    const hdrY = stageY + (portrait ? 24 : Math.round(30 * sc));
+
     if (state.mode === "pipe_0785") {
       // Visual proof: Circle inside D x D Square (78.5% vs 21.5% corners + Radius Trap inner circle)
       ctx.fillStyle = "#e0f2fe";
-      ctx.font = `800 ${portrait ? 12 : 14}px Inter, sans-serif`;
-      ctx.fillText("VISUAL PROOF: CIRCLE = 78.5% OF ITS D × D SQUARE", leftX + 16, stageY + 26, leftW - 32);
+      ctx.font = `800 ${portrait ? 12 : Math.round(15 * sc)}px Inter, sans-serif`;
+      ctx.fillText("VISUAL PROOF: CIRCLE = 78.5% OF ITS D × D SQUARE", leftX + hdrPad, hdrY, leftW - hdrPad * 2);
 
-      const sqSize = Math.min(leftW * 0.44, leftH - 76);
-      const sqX = leftX + leftW * 0.28 - sqSize / 2;
-      const sqY = stageY + 46 + (leftH - 64 - sqSize) / 2;
+      const sqSize = Math.min(leftW * 0.46, leftH - (portrait ? 68 : Math.round(86 * sc)));
+      const sqX = leftX + leftW * 0.27 - sqSize / 2;
+      const sqY = stageY + (portrait ? 42 : Math.round(48 * sc)) + (leftH - (portrait ? 56 : Math.round(68 * sc)) - sqSize) / 2;
 
       // Bounding D x D Square (amber dashed corners = 21.5%)
       ctx.fillStyle = "rgba(245, 158, 11, 0.16)";
@@ -267,6 +285,16 @@
       ctx.setLineDash([6, 4]);
       ctx.strokeRect(sqX, sqY, sqSize, sqSize);
       ctx.setLineDash([]);
+
+      // Corner 21.5% subtle markers
+      if (!portrait && sqSize > 160) {
+        ctx.fillStyle = "rgba(251, 191, 36, 0.85)";
+        ctx.font = `800 ${Math.round(10.5 * sc)}px Inter, sans-serif`;
+        ctx.textAlign = "left";
+        ctx.fillText("D × D", sqX + 8, sqY + Math.round(18 * sc));
+        ctx.textAlign = "right";
+        ctx.fillText("21.5%", sqX + sqSize - 8, sqY + sqSize - Math.round(10 * sc));
+      }
 
       // True Pipe Circle (78.54% filled cyan)
       const cx = sqX + sqSize / 2, cy = sqY + sqSize / 2, r = sqSize / 2;
@@ -280,19 +308,19 @@
       // Diameter arrow across circle
       ctx.strokeStyle = "#f8fafc";
       ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(cx - r + 6, cy); ctx.lineTo(cx + r - 6, cy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx - r + 8, cy); ctx.lineTo(cx + r - 8, cy); ctx.stroke();
       ctx.fillStyle = "#f8fafc";
-      ctx.font = "900 13px Inter, sans-serif";
+      ctx.font = `900 ${portrait ? 12 : Math.round(14 * sc)}px Inter, sans-serif`;
       ctx.textAlign = "center";
-      ctx.fillText(`D = ${state.dIn.toFixed(0)} in (${m.dFt.toFixed(2)} ft)`, cx, cy - 10);
+      ctx.fillText(`D = ${state.dIn.toFixed(0)} in (${m.dFt.toFixed(2)} ft)`, cx, cy - 10, sqSize - 16);
       ctx.fillStyle = "#38bdf8";
-      ctx.font = "900 16px Inter, sans-serif";
-      ctx.fillText("78.5% (π/4)", cx, cy + 22);
+      ctx.font = `900 ${portrait ? 15 : Math.round(18 * sc)}px Inter, sans-serif`;
+      ctx.fillText("78.5% (π/4)", cx, cy + Math.round(24 * sc));
 
       // Right sub-panel inside left card: 4x Radius Mistake comparison
-      const tx = leftX + leftW * 0.56;
+      const tx = leftX + leftW * 0.54;
       const ty = sqY;
-      const tw = leftW * 0.40;
+      const tw = leftW * 0.42;
       rr(tx, ty, tw, sqSize, 12);
       ctx.fillStyle = "rgba(239, 68, 68, 0.12)";
       ctx.fill();
@@ -300,150 +328,309 @@
       ctx.lineWidth = 2;
       ctx.stroke();
 
-      const tcx = tx + tw / 2, tcy = ty + sqSize * 0.46;
-      const tr = Math.min(tw, sqSize) * 0.32;
-      // Ghost true circle
+      const tcx = tx + tw / 2, tcy = ty + sqSize * 0.48;
+      const tr = Math.min(tw, sqSize) * 0.34;
       ctx.beginPath(); ctx.arc(tcx, tcy, tr, 0, Math.PI * 2);
-      ctx.strokeStyle = "rgba(56,189,248,0.4)"; ctx.setLineDash([4, 4]); ctx.lineWidth = 2; ctx.stroke(); ctx.setLineDash([]);
-      // Tiny wrong circle (half radius => 1/4 area!)
+      ctx.strokeStyle = "rgba(56,189,248,0.45)"; ctx.setLineDash([5, 4]); ctx.lineWidth = 2; ctx.stroke(); ctx.setLineDash([]);
       ctx.beginPath(); ctx.arc(tcx, tcy, tr * 0.5, 0, Math.PI * 2);
       ctx.fillStyle = "rgba(239, 68, 68, 0.55)"; ctx.fill();
       ctx.strokeStyle = "#f87171"; ctx.lineWidth = 2.5; ctx.stroke();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `900 ${portrait ? 11 : Math.round(13 * sc)}px Inter, sans-serif`;
+      ctx.fillText("25%", tcx, tcy + 4);
 
       ctx.fillStyle = "#fca5a5";
-      ctx.font = "900 12px Inter, sans-serif";
-      ctx.fillText("EXAM TRAP: USING RADIUS R", tcx, ty + 20, tw - 16);
+      ctx.font = `900 ${portrait ? 11 : Math.round(13 * sc)}px Inter, sans-serif`;
+      ctx.fillText("EXAM TRAP: USING RADIUS R", tcx, ty + Math.round(24 * sc), tw - 18);
       ctx.fillStyle = "#ef4444";
-      ctx.font = "900 15px Inter, sans-serif";
-      ctx.fillText("ONLY 25% AREA (4× WRONG!)", tcx, ty + sqSize - 16, tw - 16);
+      ctx.font = `900 ${portrait ? 13 : Math.round(16 * sc)}px Inter, sans-serif`;
+      ctx.fillText("ONLY 25% AREA (4× WRONG!)", tcx, ty + sqSize - Math.round(16 * sc), tw - 18);
       ctx.textAlign = "left";
     } else if (state.mode === "cylinder_tank") {
-      // Pipe / Cylinder 3D Perspective Tube with live water waves
+      // Pipe / Cylinder 3D Perspective Tube with live water waves + bottom unit summary pills
       ctx.fillStyle = "#e0f2fe";
-      ctx.font = `800 ${portrait ? 12 : 14}px Inter, sans-serif`;
-      ctx.fillText(`PIPE / CYLINDER VOLUME: ${m.volGal.toFixed(0)} gal (${m.volM3.toFixed(1)} m³)`, leftX + 16, stageY + 26, leftW - 32);
+      ctx.font = `800 ${portrait ? 12 : Math.round(15 * sc)}px Inter, sans-serif`;
+      ctx.fillText(`PIPE / CYLINDER VOLUME: ${m.volGal.toFixed(0)} gal (${m.volM3.toFixed(1)} m³)`, leftX + hdrPad, hdrY, leftW - hdrPad * 2);
 
-      const pipeH = Math.max(44, Math.min(leftH * 0.48, 42 + state.dIn * 2.2));
-      const pipeW = leftW * 0.68;
+      const dNorm = (state.dIn - 4) / 56;
+      const pipeH = Math.round(leftH * (0.26 + dNorm * 0.24));
+      const pipeW = leftW * 0.72;
       const px = leftX + (leftW - pipeW) / 2;
-      const py = stageY + leftH * 0.52 - pipeH / 2;
-      const rx = Math.min(28, pipeH * 0.30);
+      const py = stageY + leftH * 0.44 - pipeH / 2;
+      const rx = Math.min(38, pipeH * 0.28);
 
-      // Pipe barrel gradient
       const pGrad = ctx.createLinearGradient(px, py, px, py + pipeH);
       pGrad.addColorStop(0, "rgba(14, 165, 233, 0.30)");
       pGrad.addColorStop(0.45, "rgba(56, 189, 248, 0.68)");
-      pGrad.addColorStop(1, "rgba(2, 132, 199, 0.85)");
+      pGrad.addColorStop(1, "rgba(2, 132, 199, 0.88)");
       ctx.fillStyle = pGrad;
       ctx.fillRect(px, py, pipeW, pipeH);
       ctx.strokeStyle = "#38bdf8";
       ctx.lineWidth = 2.5;
       ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + pipeW, py); ctx.moveTo(px, py + pipeH); ctx.lineTo(px + pipeW, py + pipeH); ctx.stroke();
 
-      // Left & Right elliptical ends
       ctx.beginPath(); ctx.ellipse(px, py + pipeH / 2, rx, pipeH / 2, 0, 0, Math.PI * 2);
       ctx.fillStyle = "rgba(56, 189, 248, 0.35)"; ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.ellipse(px + pipeW, py + pipeH / 2, rx, pipeH / 2, 0, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(2, 132, 199, 0.60)"; ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "rgba(2, 132, 199, 0.62)"; ctx.fill(); ctx.stroke();
 
-      // Animated internal flow streaks
       ctx.strokeStyle = "rgba(224, 242, 254, 0.45)";
-      ctx.lineWidth = 2;
-      for (let i = 0; i < 6; i++) {
-        const fx = px + ((state.time * 90 + i * (pipeW / 6)) % pipeW);
-        const fy = py + pipeH * (0.22 + (i % 3) * 0.28);
-        ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(Math.min(px + pipeW - 8, fx + 34), fy); ctx.stroke();
+      ctx.lineWidth = 2.2;
+      for (let i = 0; i < 8; i++) {
+        const fx = px + ((state.time * 95 + i * (pipeW / 8)) % pipeW);
+        const fy = py + pipeH * (0.18 + (i % 4) * 0.21);
+        ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(Math.min(px + pipeW - 10, fx + 40), fy); ctx.stroke();
       }
 
-      // Dimension callouts
+      // Length bracket line above pipe
+      ctx.strokeStyle = "rgba(248, 250, 252, 0.45)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(px, py - 18); ctx.lineTo(px + pipeW, py - 18);
+      ctx.moveTo(px, py - 24); ctx.lineTo(px, py - 12);
+      ctx.moveTo(px + pipeW, py - 24); ctx.lineTo(px + pipeW, py - 12);
+      ctx.stroke();
+
       ctx.fillStyle = "#f8fafc";
-      ctx.font = "900 13px Inter, sans-serif";
+      ctx.font = `900 ${portrait ? 12 : Math.round(14.5 * sc)}px Inter, sans-serif`;
       ctx.textAlign = "center";
-      ctx.fillText(`Length L = ${state.hFt.toFixed(0)} ft (${m.hM.toFixed(1)} m)`, px + pipeW / 2, py - 12);
+      ctx.fillText(`Length L = ${state.hFt.toFixed(0)} ft (${m.hM.toFixed(1)} m)`, px + pipeW / 2, py - 26);
       ctx.fillStyle = "#fde68a";
-      ctx.fillText(`Diameter D = ${state.dIn.toFixed(0)} in = ${m.dFt.toFixed(2)} ft (${m.dM.toFixed(2)} m)`, px + pipeW / 2, py + pipeH + 22);
+      ctx.fillText(`Diameter D = ${state.dIn.toFixed(0)} in = ${m.dFt.toFixed(2)} ft (${m.dM.toFixed(2)} m)`, px + pipeW / 2, py + pipeH + Math.round(28 * sc));
+
+      // Bottom 3 visual conversion pills (ft³ -> gal -> m³) on desktop so lower stage stays balanced
+      if (!portrait && leftH > 320) {
+        const cardY = stageY + leftH - Math.round(86 * sc);
+        const cardH = Math.round(64 * sc);
+        const cGap = Math.round(14 * sc);
+        const cW = (leftW - hdrPad * 2 - cGap * 2) / 3;
+        const conv = [
+          { lbl: "0.785 × D² × L", val: `${m.volFt3.toFixed(1)} ft³`, col: "#38bdf8" },
+          { lbl: "× 7.48 gal/ft³", val: `${m.volGal.toFixed(0)} gal`, col: "#10b981" },
+          { lbl: "SI (m³)", val: `${m.volM3.toFixed(2)} m³`, col: "#f59e0b" }
+        ];
+        conv.forEach((c, idx) => {
+          const cx = leftX + hdrPad + idx * (cW + cGap);
+          rr(cx, cardY, cW, cardH, 10);
+          ctx.fillStyle = "rgba(15, 31, 53, 0.92)"; ctx.fill();
+          ctx.strokeStyle = c.col; ctx.lineWidth = 1.5; ctx.stroke();
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = `800 ${Math.round(10.5 * sc)}px Inter, sans-serif`;
+          ctx.fillText(c.lbl, cx + cW / 2, cardY + Math.round(21 * sc));
+          ctx.fillStyle = c.col;
+          ctx.font = `900 ${Math.round(19 * sc)}px Inter, sans-serif`;
+          ctx.fillText(c.val, cx + cW / 2, cardY + Math.round(48 * sc));
+        });
+      }
       ctx.textAlign = "left";
     } else if (state.mode === "head_231") {
-      // Water Column vs Pressure Gauge (2.31 ft/PSI)
+      // Water Column vs Large Analog Pressure Gauge (2.31 ft/PSI)
       ctx.fillStyle = "#e0f2fe";
-      ctx.font = `800 ${portrait ? 12 : 14}px Inter, sans-serif`;
-      ctx.fillText("HYDROSTATIC WATER COLUMN: 1 PSI = 2.31 FT = 0.704 m", leftX + 16, stageY + 26, leftW - 32);
+      ctx.font = `800 ${portrait ? 12 : Math.round(15 * sc)}px Inter, sans-serif`;
+      ctx.fillText("HYDROSTATIC WATER COLUMN: 1 PSI = 2.31 FT = 0.704 m", leftX + hdrPad, hdrY, leftW - hdrPad * 2);
 
-      const colHMax = leftH - 80;
+      const colTop = stageY + (portrait ? 46 : Math.round(56 * sc));
+      const baseY = stageY + leftH - (portrait ? 26 : Math.round(36 * sc));
+      const colHMax = Math.max(80, baseY - colTop);
       const colFrac = Math.max(0.08, Math.min(1.0, state.hFt / 500));
       const colH = colHMax * colFrac;
-      const colW = 74;
-      const colX = leftX + leftW * 0.24 - colW / 2;
-      const baseY = stageY + leftH - 28;
+      const colW = portrait ? 68 : Math.round(Math.min(120, leftW * 0.16));
+      const colX = leftX + leftW * 0.25 - colW / 2;
 
-      // Glass standpipe shell
-      rr(colX, stageY + 46, colW, colHMax, 8);
+      // Standpipe graduated scale ticks
+      for (let t = 0; t <= 5; t++) {
+        const ty = baseY - (colHMax * t) / 5;
+        ctx.strokeStyle = "rgba(148,163,184,0.35)";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(colX - 10, ty); ctx.lineTo(colX, ty); ctx.stroke();
+        if (!portrait) {
+          ctx.fillStyle = "#64748b";
+          ctx.font = `700 ${Math.round(10 * sc)}px Inter, sans-serif`;
+          ctx.textAlign = "right";
+          ctx.fillText(`${t * 100} ft`, colX - 14, ty + 4);
+        }
+      }
+      ctx.textAlign = "left";
+
+      rr(colX, colTop, colW, colHMax, 10);
       ctx.fillStyle = "#0b1a2e"; ctx.fill();
-      ctx.strokeStyle = "#33547a"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.strokeStyle = "#33547a"; ctx.lineWidth = 2.2; ctx.stroke();
 
-      // Water inside column
       const cg = ctx.createLinearGradient(colX, baseY - colH, colX, baseY);
-      cg.addColorStop(0, "rgba(56,189,248,0.65)");
-      cg.addColorStop(1, "rgba(2,132,199,0.95)");
+      cg.addColorStop(0, "rgba(56,189,248,0.68)");
+      cg.addColorStop(1, "rgba(2,132,199,0.96)");
       ctx.fillStyle = cg;
       ctx.fillRect(colX + 2, baseY - colH, colW - 4, colH - 2);
 
-      // Horizontal pipe to analog pressure gauge on right
-      const gx = leftX + leftW * 0.66, gy = stageY + leftH * 0.54;
-      const gr = Math.min(68, leftH * 0.28, leftW * 0.16);
-      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 8;
-      ctx.beginPath(); ctx.moveTo(colX + colW, baseY - 18); ctx.lineTo(gx, baseY - 18); ctx.lineTo(gx, gy + gr); ctx.stroke();
+      // Horizontal pipe to large analog pressure gauge on right
+      const gx = leftX + leftW * 0.67, gy = stageY + leftH * 0.50;
+      const gr = Math.min(portrait ? 58 : Math.round(122 * sc), leftH * 0.30, leftW * 0.20);
+      ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = portrait ? 8 : Math.round(12 * sc);
+      ctx.beginPath(); ctx.moveTo(colX + colW, baseY - 22); ctx.lineTo(gx, baseY - 22); ctx.lineTo(gx, gy + gr); ctx.stroke();
 
-      // Pressure Gauge dial
+      // Pressure Gauge dial with tick ring
       ctx.beginPath(); ctx.arc(gx, gy, gr, 0, Math.PI * 2);
-      ctx.fillStyle = "#0f172a"; ctx.fill();
-      ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 4; ctx.stroke();
-      // Needle
+      ctx.fillStyle = "#0b1728"; ctx.fill();
+      ctx.strokeStyle = "#f59e0b"; ctx.lineWidth = 4.5; ctx.stroke();
+
+      // Scale ticks around gauge
+      for (let k = 0; k <= 10; k++) {
+        const ta = Math.PI * 0.75 + (k / 10) * Math.PI * 1.5;
+        ctx.strokeStyle = k >= 8 ? "#ef4444" : (k >= 6 ? "#f59e0b" : "#38bdf8");
+        ctx.lineWidth = k % 2 === 0 ? 2.8 : 1.5;
+        ctx.beginPath();
+        ctx.moveTo(gx + Math.cos(ta) * (gr * 0.80), gy + Math.sin(ta) * (gr * 0.80));
+        ctx.lineTo(gx + Math.cos(ta) * (gr * 0.92), gy + Math.sin(ta) * (gr * 0.92));
+        ctx.stroke();
+      }
+
       const ang = Math.PI * 0.75 + Math.min(1, m.psi / 220) * Math.PI * 1.5;
-      ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 3.5;
-      ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx + Math.cos(ang) * (gr * 0.74), gy + Math.sin(ang) * (gr * 0.74)); ctx.stroke();
-      ctx.beginPath(); ctx.arc(gx, gy, 6, 0, Math.PI * 2); ctx.fillStyle = "#f8fafc"; ctx.fill();
+      ctx.strokeStyle = "#ef4444"; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx + Math.cos(ang) * (gr * 0.72), gy + Math.sin(ang) * (gr * 0.72)); ctx.stroke();
+      ctx.beginPath(); ctx.arc(gx, gy, 7, 0, Math.PI * 2); ctx.fillStyle = "#f8fafc"; ctx.fill();
 
       ctx.fillStyle = "#fde68a";
-      ctx.font = "900 18px Inter, sans-serif";
+      ctx.font = `900 ${portrait ? 16 : Math.round(22 * sc)}px Inter, sans-serif`;
       ctx.textAlign = "center";
-      ctx.fillText(`${m.psi.toFixed(1)} PSI`, gx, gy + gr * 0.52);
+      ctx.fillText(`${m.psi.toFixed(1)} PSI`, gx, gy + gr * 0.56);
       ctx.fillStyle = "#7dd3fc";
-      ctx.font = "800 12px Inter, sans-serif";
-      ctx.fillText(`${m.bar.toFixed(2)} bar`, gx, gy - gr - 10);
+      ctx.font = `800 ${portrait ? 12 : Math.round(15 * sc)}px Inter, sans-serif`;
+      ctx.fillText(`${m.bar.toFixed(2)} bar  (10.2 m/bar)`, gx, gy - gr - Math.round(14 * sc));
       ctx.fillStyle = "#e0f2fe";
-      ctx.fillText(`H = ${state.hFt.toFixed(0)} ft (${m.hM.toFixed(1)} m)`, colX + colW / 2, Math.max(stageY + 62, baseY - colH - 8));
+      ctx.font = `800 ${portrait ? 11.5 : Math.round(13.5 * sc)}px Inter, sans-serif`;
+      const hLbl = `H = ${state.hFt.toFixed(0)} ft (${m.hM.toFixed(1)} m)`;
+      const hLblY = Math.max(colTop + 18, baseY - colH - 12);
+      const hW = Math.min(leftW * 0.44, ctx.measureText(hLbl).width + 16);
+      rr(colX + colW / 2 - hW / 2, hLblY - 14, hW, 20, 6);
+      ctx.fillStyle = "rgba(7, 19, 34, 0.90)"; ctx.fill();
+      ctx.fillStyle = "#e0f2fe";
+      ctx.fillText(hLbl, colX + colW / 2, hLblY, hW - 8);
       ctx.textAlign = "left";
     } else {
-      // Pump Power Efficiency Chain: WHP -> BHP -> Motor Input kW
+      // Pump Power Efficiency Chain: Interactive Energy Flow Diagram + Framed 3-Bar Stack
       ctx.fillStyle = "#e0f2fe";
-      ctx.font = `800 ${portrait ? 12 : 14}px Inter, sans-serif`;
-      ctx.fillText("WIRE-TO-WATER EFFICIENCY CHAIN (η_pump = 75% · η_motor = 92%)", leftX + 16, stageY + 26, leftW - 32);
+      ctx.font = `800 ${portrait ? 12 : Math.round(15 * sc)}px Inter, sans-serif`;
+      ctx.fillText("WIRE-TO-WATER EFFICIENCY CHAIN (η_pump = 75% · η_motor = 92%)", leftX + hdrPad, hdrY, leftW - hdrPad * 2);
+
+      const bx = leftX + hdrPad;
+      const bw = leftW - hdrPad * 2;
+      let barsTopY = stageY + (portrait ? 44 : Math.round(50 * sc));
+
+      // Top visual schematic on desktop/landscape: Electric Input -> Motor (η 92%) -> Pump (η 75%) -> Water Output
+      if (!portrait && leftH >= 320) {
+        const diagH = Math.round(leftH * 0.36);
+        const diagY = barsTopY;
+        rr(bx, diagY, bw, diagH, 12);
+        ctx.fillStyle = "rgba(11, 27, 48, 0.85)";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.25)";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        const nodeW = Math.round(bw * 0.25);
+        const nodeH = Math.round(diagH * 0.54);
+        const ny = diagY + Math.round(diagH * 0.14);
+        const nGap = (bw - nodeW * 3 - 40) / 2;
+        const nodes = [
+          { x: bx + 20, title: "3. Motor Input Power", big: `${m.kw.toFixed(1)} kW`, sub: `${m.mhp.toFixed(1)} HP (100%)`, col: "#a78bfa", loss: "−8% (η 92%)" },
+          { x: bx + 20 + nodeW + nGap, title: "2. Brake HP (Pump Shaft)", big: `${m.bhp.toFixed(1)} HP`, sub: `${(m.bhp * 0.746).toFixed(1)} kW (92%)`, col: "#38bdf8", loss: "−25% (η 75%)" },
+          { x: bx + 20 + (nodeW + nGap) * 2, title: "1. Water HP (Ideal Output)", big: `${m.whp.toFixed(1)} HP`, sub: `${(m.whp * 0.746).toFixed(1)} kW (69%)`, col: "#10b981", loss: "" }
+        ];
+
+        // Animated flow pipes & loss branches between equipment blocks
+        for (let i = 0; i < 2; i++) {
+          const x1 = nodes[i].x + nodeW;
+          const x2 = nodes[i + 1].x;
+          const ym = ny + nodeH * 0.5;
+          ctx.strokeStyle = nodes[i].col;
+          ctx.lineWidth = Math.max(4, Math.round(6 * sc));
+          ctx.beginPath(); ctx.moveTo(x1, ym); ctx.lineTo(x2, ym); ctx.stroke();
+          // Moving energy pulse dot
+          const dotX = x1 + ((state.time * 0.85 + i * 0.4) % 1) * (x2 - x1);
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath(); ctx.arc(dotX, ym, 4.5, 0, Math.PI * 2); ctx.fill();
+          // Downward heat/friction loss indicator
+          const xm = (x1 + x2) / 2;
+          ctx.strokeStyle = "#f87171";
+          ctx.lineWidth = 2;
+          ctx.setLineDash([4, 3]);
+          ctx.beginPath(); ctx.moveTo(xm, ym + 4); ctx.lineTo(xm, diagY + diagH - Math.round(28 * sc)); ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = "#fca5a5";
+          ctx.font = `800 ${Math.round(11 * sc)}px Inter, sans-serif`;
+          ctx.textAlign = "center";
+          ctx.fillText(nodes[i].loss, xm, diagY + diagH - Math.round(11 * sc));
+        }
+
+        nodes.forEach((nd) => {
+          rr(nd.x, ny, nodeW, nodeH, 10);
+          ctx.fillStyle = "rgba(8, 20, 36, 0.96)";
+          ctx.fill();
+          ctx.strokeStyle = nd.col;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = `800 ${Math.round(10.5 * sc)}px Inter, sans-serif`;
+          ctx.fillText(nd.title, nd.x + nodeW / 2, ny + Math.round(20 * sc), nodeW - 12);
+          ctx.fillStyle = nd.col;
+          ctx.font = `900 ${Math.round(21 * sc)}px Inter, sans-serif`;
+          ctx.fillText(nd.big, nd.x + nodeW / 2, ny + Math.round(nodeH * 0.58), nodeW - 12);
+          ctx.fillStyle = "#cbd5e1";
+          ctx.font = `700 ${Math.round(11 * sc)}px Inter, sans-serif`;
+          ctx.fillText(nd.sub, nd.x + nodeW / 2, ny + nodeH - Math.round(10 * sc), nodeW - 12);
+        });
+        ctx.textAlign = "left";
+        barsTopY = diagY + diagH + Math.round(16 * sc);
+      }
 
       const bars = [
         { name: "1. Water HP (Ideal Output)", val: `${m.whp.toFixed(1)} WHP`, pct: m.whp / Math.max(0.1, m.mhp), col: "#10b981", note: "Q × TDH ÷ 3,960" },
         { name: "2. Brake HP (Pump Shaft)", val: `${m.bhp.toFixed(1)} BHP`, pct: m.bhp / Math.max(0.1, m.mhp), col: "#38bdf8", note: "÷ 0.75 Pump Eff." },
         { name: "3. Motor Input Power", val: `${m.mhp.toFixed(1)} HP (${m.kw.toFixed(1)} kW)`, pct: 1.0, col: "#a78bfa", note: "÷ 0.92 Motor Eff." }
       ];
-      const bx = leftX + 18, bw = leftW - 36;
-      const rowH = Math.max(44, (leftH - 64) / 3);
+      const remH = Math.max(54, stageY + leftH - barsTopY - (portrait ? 8 : Math.round(16 * sc)));
+      const rowGap = portrait ? 5 : Math.round(12 * sc);
+      const cardH = Math.max(16, (remH - rowGap * 2) / 3);
+      const barH = portrait ? Math.max(7, Math.min(12, Math.floor(cardH * 0.32))) : Math.max(20, Math.min(28, Math.round(cardH * 0.34)));
+
       bars.forEach((b, idx) => {
-        const by = stageY + 46 + idx * rowH;
+        const by = barsTopY + idx * (cardH + rowGap);
+        rr(bx, by, bw, cardH, portrait ? 7 : 10);
+        ctx.fillStyle = "rgba(11, 27, 48, 0.85)";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.18)";
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        const ip = portrait ? 8 : Math.round(14 * sc);
         ctx.fillStyle = "#e2e8f0";
-        ctx.font = "800 12px Inter, sans-serif";
-        ctx.fillText(`${b.name}  —  ${b.note}`, bx, by + 13, bw - 120);
+        ctx.font = `800 ${portrait ? 10 : Math.round(13 * sc)}px Inter, sans-serif`;
+        ctx.fillText(`${b.name}  —  ${b.note}`, bx + ip, by + Math.round(cardH * 0.38), bw - ip * 2 - (portrait ? 118 : 160));
         ctx.fillStyle = b.col;
+        ctx.font = `900 ${portrait ? 10 : Math.round(14 * sc)}px Inter, sans-serif`;
         ctx.textAlign = "right";
-        ctx.fillText(b.val, bx + bw, by + 13);
+        ctx.fillText(b.val, bx + bw - ip, by + Math.round(cardH * 0.38));
         ctx.textAlign = "left";
-        rr(bx, by + 20, bw, 16, 6);
-        ctx.fillStyle = "#0f172a"; ctx.fill();
-        rr(bx, by + 20, Math.max(12, bw * b.pct), 16, 6);
+
+        const barY = by + cardH - barH - Math.max(3, Math.round(cardH * 0.12));
+        const innerW = bw - ip * 2;
+        rr(bx + ip, barY, innerW, barH, portrait ? 4 : 7);
+        ctx.fillStyle = "#081221"; ctx.fill();
+        const fillW = Math.max(portrait ? 14 : 36, innerW * b.pct);
+        rr(bx + ip, barY, fillW, barH, portrait ? 4 : 7);
         ctx.fillStyle = b.col; ctx.fill();
+        if (!portrait && barH >= 20) {
+          ctx.fillStyle = "#050d17";
+          ctx.font = `900 ${Math.round(11 * sc)}px Inter, sans-serif`;
+          ctx.textAlign = "right";
+          ctx.fillText(`${Math.round(b.pct * 100)}%`, bx + ip + fillW - 8, barY + barH * 0.72);
+          ctx.textAlign = "left";
+        }
       });
     }
 
-    // --- RIGHT PANEL: STEP-BY-STEP EXAM SOLVER CARD ---
+    // --- RIGHT PANEL: FRAMED STEP-BY-STEP EXAM SOLVER CARDS ---
     rr(rightX, rightY, rightW, rightH, 14);
     ctx.fillStyle = "rgba(7, 19, 34, 0.94)";
     ctx.fill();
@@ -452,27 +639,89 @@
     ctx.stroke();
 
     ctx.fillStyle = "#38bdf8";
-    ctx.font = `800 ${portrait ? 12 : 14}px Inter, sans-serif`;
-    ctx.fillText("LIVE STEP-BY-STEP EXAM WORKSHEET", rightX + 16, rightY + 26, rightW - 32);
+    ctx.font = `800 ${portrait ? 12 : Math.round(15 * sc)}px Inter, sans-serif`;
+    ctx.fillText("LIVE STEP-BY-STEP EXAM WORKSHEET", rightX + hdrPad, rightY + (portrait ? 22 : Math.round(30 * sc)), rightW - hdrPad * 2);
+
+    const activeSteps = {
+      pipe_0785: [0, 1],
+      cylinder_tank: [1, 2],
+      head_231: [3],
+      pump_power: [4, 5]
+    }[state.mode] || [0];
 
     const lines = [
-      { k: "Step 1 · Convert Diameter", v: `${state.dIn.toFixed(0)} in ÷ 12 = ${m.dFt.toFixed(2)} ft  (${m.dM.toFixed(3)} m)`, c: "#e0f2fe" },
-      { k: "Step 2 · Cross-Section Area", v: `0.785 × (${m.dFt.toFixed(2)})² = ${m.areaFt2.toFixed(2)} ft²  (${m.areaM2.toFixed(3)} m²)`, c: "#38bdf8" },
-      { k: "Step 3 · Volume (× 7.48)", v: `${m.volFt3.toFixed(1)} ft³ × 7.48 = ${m.volGal.toFixed(0)} gal  (${m.volM3.toFixed(1)} m³)`, c: "#10b981" },
-      { k: "Step 4 · Pressure (÷ 2.31)", v: `${state.hFt.toFixed(0)} ft ÷ 2.31 = ${m.psi.toFixed(1)} PSI  (${m.bar.toFixed(2)} bar)`, c: "#f59e0b" },
-      { k: "Step 5 · Wire-to-Water kW", v: `(${state.qGpm.toFixed(0)} × ${state.hFt.toFixed(0)}) ÷ (3960 × 0.69) × 0.746 = ${m.kw.toFixed(1)} kW`, c: "#a78bfa" },
-      { k: "Est. Daily Power ($0.12/kWh)", v: `$${m.costDay.toFixed(2)} / day  ·  Flow ${m.qM3h.toFixed(0)} m³/h`, c: "#34d399" }
+      { badge: "1", k: "Step 1 · Convert Diameter", v: `${state.dIn.toFixed(0)} in ÷ 12 = ${m.dFt.toFixed(2)} ft  (${m.dM.toFixed(3)} m)`, c: "#e0f2fe" },
+      { badge: "2", k: "Step 2 · Cross-Section Area", v: `0.785 × (${m.dFt.toFixed(2)})² = ${m.areaFt2.toFixed(2)} ft²  (${m.areaM2.toFixed(3)} m²)`, c: "#38bdf8" },
+      { badge: "3", k: "Step 3 · Volume (× 7.48)", v: `${m.volFt3.toFixed(1)} ft³ × 7.48 = ${m.volGal.toFixed(0)} gal  (${m.volM3.toFixed(1)} m³)`, c: "#10b981" },
+      { badge: "4", k: "Step 4 · Pressure (÷ 2.31)", v: `${state.hFt.toFixed(0)} ft ÷ 2.31 = ${m.psi.toFixed(1)} PSI  (${m.bar.toFixed(2)} bar)`, c: "#f59e0b" },
+      { badge: "5", k: "Step 5 · Wire-to-Water kW", v: `(${state.qGpm.toFixed(0)} × ${state.hFt.toFixed(0)}) ÷ (3960 × 0.69) × 0.746 = ${m.kw.toFixed(1)} kW`, c: "#a78bfa" },
+      { badge: "$", k: "Est. Daily Power ($0.12/kWh)", v: `$${m.costDay.toFixed(2)} / day  ·  Flow ${m.qM3h.toFixed(0)} m³/h`, c: "#34d399" }
     ];
-    const lineStep = Math.max(24, (rightH - 46) / lines.length);
-    lines.forEach((ln, i) => {
-      const ly = rightY + 48 + i * lineStep;
-      ctx.fillStyle = "#94a3b8";
-      ctx.font = "800 10.5px Inter, sans-serif";
-      ctx.fillText(ln.k, rightX + 16, ly, rightW - 32);
-      ctx.fillStyle = ln.c;
-      ctx.font = `800 ${portrait ? 11.5 : 13}px Inter, sans-serif`;
-      ctx.fillText(ln.v, rightX + 16, ly + 16, rightW - 32);
-    });
+    const listTop = rightY + (portrait ? 30 : Math.round(48 * sc));
+    const listH = Math.max(60, rightH - (portrait ? 36 : Math.round(62 * sc)));
+    const compactGrid = portrait && listH < 195;
+
+    if (compactGrid) {
+      // 2-column x 3-row compact card grid on cramped mobile portrait (ZERO overflow!)
+      const gGap = 5;
+      const colW = (rightW - 20 - gGap) / 2;
+      const rowH = (listH - gGap * 2) / 3;
+      lines.forEach((ln, i) => {
+        const col = i % 2, row = Math.floor(i / 2);
+        const cx = rightX + 10 + col * (colW + gGap);
+        const ly = listTop + row * (rowH + gGap);
+        const isHi = activeSteps.includes(i);
+        rr(cx, ly, colW, rowH, 7);
+        ctx.fillStyle = isHi ? "rgba(18, 44, 76, 0.92)" : "rgba(11, 25, 44, 0.78)";
+        ctx.fill();
+        ctx.strokeStyle = isHi ? ln.c : "rgba(56, 189, 248, 0.16)";
+        ctx.lineWidth = isHi ? 1.5 : 1;
+        ctx.stroke();
+        ctx.fillStyle = isHi ? "#cbd5e1" : "#94a3b8";
+        ctx.font = "800 8.5px Inter, sans-serif";
+        ctx.fillText(ln.k, cx + 6, ly + rowH * 0.36, colW - 12);
+        ctx.fillStyle = ln.c;
+        ctx.font = "800 9.5px Inter, sans-serif";
+        ctx.fillText(ln.v, cx + 6, ly + rowH * 0.78, colW - 12);
+      });
+    } else {
+      const cardGap = portrait ? 6 : Math.round(10 * sc);
+      const stepCardH = Math.max(24, (listH - cardGap * (lines.length - 1)) / lines.length);
+      lines.forEach((ln, i) => {
+        const ly = listTop + i * (stepCardH + cardGap);
+        const isHi = activeSteps.includes(i);
+        const cx = rightX + (portrait ? 10 : hdrPad);
+        const cw = rightW - (portrait ? 20 : hdrPad * 2);
+
+        rr(cx, ly, cw, stepCardH, 10);
+        ctx.fillStyle = isHi ? "rgba(18, 44, 76, 0.92)" : "rgba(11, 25, 44, 0.78)";
+        ctx.fill();
+        ctx.strokeStyle = isHi ? ln.c : "rgba(56, 189, 248, 0.16)";
+        ctx.lineWidth = isHi ? 1.8 : 1.1;
+        ctx.stroke();
+
+        const bSize = portrait ? 20 : Math.round(28 * sc);
+        const bxPos = cx + (portrait ? 8 : Math.round(12 * sc));
+        const byPos = ly + (stepCardH - bSize) / 2;
+        rr(bxPos, byPos, bSize, bSize, 7);
+        ctx.fillStyle = isHi ? ln.c : "rgba(30, 58, 95, 0.85)";
+        ctx.fill();
+        ctx.fillStyle = isHi ? "#050d17" : ln.c;
+        ctx.font = `900 ${portrait ? 11 : Math.round(13 * sc)}px Inter, sans-serif`;
+        ctx.textAlign = "center";
+        ctx.fillText(ln.badge, bxPos + bSize / 2, byPos + bSize * 0.70);
+        ctx.textAlign = "left";
+
+        const textX = bxPos + bSize + (portrait ? 8 : Math.round(12 * sc));
+        const textW = cw - (textX - cx) - 10;
+        ctx.fillStyle = isHi ? "#cbd5e1" : "#94a3b8";
+        ctx.font = `800 ${portrait ? 10 : Math.round(11.5 * sc)}px Inter, sans-serif`;
+        ctx.fillText(ln.k, textX, ly + stepCardH * 0.37, textW);
+        ctx.fillStyle = ln.c;
+        ctx.font = `800 ${portrait ? 11.5 : Math.round(14.5 * sc)}px Inter, sans-serif`;
+        ctx.fillText(ln.v, textX, ly + stepCardH * 0.77, textW);
+      });
+    }
 
     // 3. Bottom Equation Bar
     const mbY = stageY + stageH + gap;
@@ -483,13 +732,15 @@
     ctx.lineWidth = 1.5;
     ctx.stroke();
     ctx.fillStyle = "#10b981";
-    ctx.font = `800 ${portrait ? 10 : 13}px Inter, sans-serif`;
+    ctx.font = `800 ${portrait ? 10 : Math.round(13.5 * sc)}px Inter, sans-serif`;
+    ctx.textAlign = portrait ? "left" : "center";
     ctx.fillText(
       `Golden Rules: A = 0.785 × D²  |  1 ft³ = 7.48 gal  |  1 PSI = 2.31 ft (1 bar = 10.2 m)  |  kW = (Q_m3h × H_m × 9.81) / (3600 × η)`,
-      sidePad + 12,
-      mbY + (portrait ? 23 : 30),
+      portrait ? (sidePad + 12) : (sidePad + availW / 2),
+      mbY + Math.round(mathBarH * 0.62),
       availW - 24
     );
+    ctx.textAlign = "left";
   }
 
   function syncLabels() {
