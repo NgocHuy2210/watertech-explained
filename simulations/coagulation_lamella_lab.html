@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Coagulation Jar Test (PAC &amp; Zeta Potential) &amp; 60° Lamella Clarifier Lab | WaterTech Explained</title>
+<style>
+  :root {
+    --bg: #050d17;
+    --panel: rgba(8, 22, 39, 0.94);
+    --border: rgba(56, 189, 248, 0.25);
+    --ink: #e8f2fc;
+    --muted: #8ea9c6;
+    --cyan: #38bdf8;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --violet: #a78bfa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    user-select: none;
+  }
+  #app { position: relative; width: 100vw; height: 100vh; display: flex; flex-direction: column; }
+  .sim-head {
+    position: relative; z-index: 10; display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 18px; border-bottom: 1px solid rgba(56, 189, 248, 0.14);
+    background: rgba(5, 13, 23, 0.92); gap: 10px; flex-wrap: wrap;
+  }
+  .sim-brand {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 800; letter-spacing: 0.04em;
+    background: rgba(14, 165, 233, 0.14); border: 1px solid rgba(56, 189, 248, 0.4); color: #bae6fd;
+    text-decoration: none;
+  }
+  .sim-brand .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
+  .sim-pill {
+    padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: 0.04em;
+    background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.42); color: #a7f3d0;
+  }
+  .stage-wrap { position: relative; flex: 1; min-height: 0; width: 100%; }
+  canvas#sim { width: 100%; height: 100%; display: block; }
+  .sim-controls {
+    position: relative; z-index: 10; padding: 10px 18px 12px;
+    background: rgba(5, 13, 23, 0.96); border-top: 1px solid rgba(56, 189, 248, 0.16);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .ctrl-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .ctrl-item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .btn {
+    padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(56, 189, 248, 0.28);
+    background: rgba(15, 31, 53, 0.92); color: #dbeafe; font-size: 12px; font-weight: 700;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .btn:hover { border-color: var(--cyan); background: rgba(14, 165, 233, 0.2); }
+  .btn.active { background: var(--cyan); color: #04111f; border-color: var(--cyan); font-weight: 800; }
+  .ctrl-lbl { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .ctrl-val { font-size: 12px; font-weight: 800; color: #38bdf8; min-width: 60px; }
+  input[type="range"] { width: 112px; accent-color: var(--cyan); cursor: pointer; }
+  .cap-panel {
+    padding: 8px 14px; border-radius: 10px; background: rgba(8, 22, 39, 0.92);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+  }
+  .cap-sub { font-size: 11px; font-weight: 800; letter-spacing: 0.04em; color: var(--amber); text-transform: uppercase; margin-bottom: 2px; }
+  .cap-main { font-size: 13px; font-weight: 600; color: #f1f5f9; line-height: 1.4; }
+  .prog-track { position: fixed; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(148,163,184,0.16); z-index: 30; display: none; }
+  .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #0ea5e9, #10b981); }
+
+  body.capture-mode .sim-head { position: fixed; top: 18px; left: 24px; right: 24px; background: transparent; border: none; padding: 0; pointer-events: none; }
+  body.capture-mode .sim-brand { background: rgba(6, 18, 34, 0.88); font-size: 15px; padding: 8px 16px; }
+  body.capture-mode .sim-pill { background: rgba(6, 18, 34, 0.88); font-size: 15px; padding: 8px 16px; color: #e0f2fe; border-color: rgba(56,189,248,0.45); }
+  body.capture-mode .sim-controls { position: fixed; left: 24px; right: 24px; bottom: 26px; background: transparent; border: none; padding: 0; pointer-events: none; }
+  body.capture-mode .ctrl-row { display: none !important; }
+  body.capture-mode .cap-panel { background: rgba(6, 17, 32, 0.92); border: 2px solid rgba(56, 189, 248, 0.42); padding: 14px 22px; border-radius: 14px; }
+  body.capture-mode .cap-sub { font-size: 14px; margin-bottom: 4px; }
+  body.capture-mode .cap-main { font-size: 23px; font-weight: 700; line-height: 1.35; }
+  body.capture-mode .prog-track { display: block; }
+  @media (max-aspect-ratio: 1/1) {
+    body.capture-mode .sim-head { top: 44px; flex-direction: column; align-items: flex-start; gap: 10px; }
+    body.capture-mode .sim-controls { bottom: 64px; left: 22px; right: 22px; }
+    body.capture-mode .cap-main { font-size: 25px; }
+  }
+  @media (max-width: 700px) {
+    body:not(.capture-mode) .sim-head { padding: 7px 10px; }
+    body:not(.capture-mode) .sim-controls { padding: 8px 10px 10px; }
+    body:not(.capture-mode) .btn { font-size: 11px; padding: 5px 8px; }
+    body:not(.capture-mode) input[type="range"] { width: 88px; }
+    body:not(.capture-mode) .cap-main { font-size: 11.5px; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="sim-head">
+    <a class="sim-brand" href="../index.html"><span class="dot"></span><span id="brandText">WEB LAB · @WATERTECHEXPLAINED</span></a>
+    <div class="sim-pill" id="capPill">COAGULATION JAR TEST · 60° LAMELLA CLARIFIER</div>
+  </header>
+  <div class="stage-wrap">
+    <canvas id="sim"></canvas>
+  </div>
+  <section class="sim-controls">
+    <div class="ctrl-row">
+      <button class="btn active" data-mode="jar_optimal">🧪 Jar Test Optimal</button>
+      <button class="btn" data-mode="charge_reversal">⚠️ PAC Overdose (+mV)</button>
+      <button class="btn" data-mode="lamella_60">📐 60° Lamella Plates</button>
+      <button class="btn" data-mode="industrial_shield">🏭 700 m³/d Metal Shield</button>
+      <span class="ctrl-item"><span class="ctrl-lbl">PAC Dose:</span><span class="ctrl-val" id="pacVal">80 mg/L</span><input type="range" id="pacSlider" min="0" max="260" step="5" value="80" /></span>
+      <span class="ctrl-item"><span class="ctrl-lbl">Polymer:</span><span class="ctrl-val" id="polyVal">1.5 mg/L</span><input type="range" id="polySlider" min="0" max="4.0" step="0.1" value="1.5" /></span>
+      <span class="ctrl-item"><span class="ctrl-lbl">Plate Angle:</span><span class="ctrl-val" id="angVal">60°</span><input type="range" id="angSlider" min="35" max="65" step="1" value="60" /></span>
+    </div>
+    <div class="cap-panel">
+      <div class="cap-sub" id="capSub">CHARGE NEUTRALIZATION (−30 mV → 0 mV) + 60° LAMELLA FOOTPRINT CUT</div>
+      <div class="cap-main" id="capMain">Negatively charged colloids repel forever until Al³⁺ PAC neutralizes Zeta Potential near 0 mV, Polymer bridges flocs into heavy snow, and 60° Lamella plates multiply settling area 4×!</div>
+    </div>
+  </section>
+  <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+</div>
+
+<script>
+(() => {
+  const CAPTURE = /[?&]capture=1\b/.test(location.search);
+  if (CAPTURE) {
+    document.body.classList.add("capture-mode");
+    const bt = document.getElementById("brandText");
+    if (bt) bt.textContent = "@WATERTECHEXPLAINED";
+  }
+
+  const canvas = document.getElementById("sim");
+  const ctx = canvas.getContext("2d");
+  const capPill = document.getElementById("capPill");
+  const capSub = document.getElementById("capSub");
+  const capMain = document.getElementById("capMain");
+  const progFill = document.getElementById("progFill");
+  const pacSlider = document.getElementById("pacSlider");
+  const polySlider = document.getElementById("polySlider");
+  const angSlider = document.getElementById("angSlider");
+  const pacVal = document.getElementById("pacVal");
+  const polyVal = document.getElementById("polyVal");
+  const angVal = document.getElementById("angVal");
+
+  const MODE_META = {
+    jar_optimal: {
+      pac: 80, poly: 1.5, ang: 60,
+      pill: "JAR TEST OPTIMAL · ZETA POTENTIAL ≈ 0 mV",
+      sub: "PAC 80 mg/L + POLYMER 1.5 mg/L · TURBIDITY DROPS 180 → 1.6 NTU",
+      caption: "Al³⁺ ions neutralize the −30 mV surface charge on suspended colloids so Van der Waals attraction takes over, while long polymer chains sweep micro-flocs into fast-settling blankets."
+    },
+    charge_reversal: {
+      pac: 220, poly: 0.5, ang: 60,
+      pill: "PAC OVERDOSE TRAP · CHARGE REVERSAL (+15 mV)",
+      sub: "OVER-DOSING COAGULANT RE-STABILIZES COLLOIDS & WASTES CHEMICALS",
+      caption: "More chemical is NOT better! Overdosing PAC past 160 mg/L flips particle charge strongly positive (+15 mV), forcing flocs to repel again and turning effluent milky!"
+    },
+    lamella_60: {
+      pac: 80, poly: 1.5, ang: 60,
+      pill: "60° LAMELLA CLARIFIER · 4× EFFECTIVE SETTLING AREA",
+      sub: "5 cm SETTLING PATH VS. 3.5 m CONVENTIONAL · 75% SMALLER CONCRETE FOOTPRINT",
+      caption: "Stacking parallel plates at 60° slashes vertical settling distance from 3.5 meters to just 5 cm while keeping plates steep enough for sludge blankets to slide cleanly into the hopper."
+    },
+    industrial_shield: {
+      pac: 120, poly: 2.0, ang: 60,
+      pill: "700 m³/d INDUSTRIAL SHIELD · METALS, OIL & DYE",
+      sub: "CHEMICAL COAGULATION PROTECTS SENSITIVE NITRIFYING BACTERIA DOWNSTREAM",
+      caption: "Mixed factory sewage carrying Cr, Zn, Cu, oil & dye kills aeration biomass fast. Placing a pH + PAC/Polymer + 60° Lamella shield upstream strips 85–95% toxicity before biology!"
+    }
+  };
+
+  const state = {
+    mode: "jar_optimal",
+    pac: 80, targetPac: 80,
+    poly: 1.5, targetPoly: 1.5,
+    ang: 60, targetAng: 60,
+    time: 0, tick: 0
+  };
+
+  let seed = 7919;
+  function rand() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+  const particles = [];
+  for (let i = 0; i < 64; i++) {
+    particles.push({ x: rand(), y: rand(), r: 1.8 + rand() * 2.6, phase: rand() * Math.PI * 2, lane: i % 6 });
+  }
+
+  function zetaForPac(pac) {
+    // Realistic coagulation curve: -32 mV at 0 -> 0 mV at 85 mg/L -> +19 mV at 260 mg/L
+    if (pac <= 85) return -32 + (pac / 85) * 32;
+    return ((pac - 85) / 175) * 20;
+  }
+
+  function turbForDose(pac, poly) {
+    const z = Math.abs(zetaForPac(pac));
+    const polyBoost = Math.min(1.0, poly / 1.5);
+    const polyOver = poly > 2.8 ? (poly - 2.8) * 9.0 : 0;
+    const base = 1.4 + 0.145 * z * z * (1.28 - 0.35 * polyBoost) + polyOver;
+    return Math.max(1.2, Math.min(220, base));
+  }
+
+  function computePhysics() {
+    const zeta = zetaForPac(state.pac);
+    const turb = turbForDose(state.pac, state.poly);
+    const tssRem = Math.max(15, Math.min(98.8, (1 - turb / 185) * 100));
+    const rad = (state.ang * Math.PI) / 180;
+    // Effective projected area multiplier vs conventional clarifier (N_eff = 8 plates * cos(theta))
+    const areaMult = Math.max(1.8, Math.min(5.2, 8.0 * Math.cos(rad)));
+    const footSavePct = Math.round((1 - 1 / areaMult) * 100);
+    const selfCleanOk = state.ang >= 55;
+    const metalShieldPct = Math.max(25, Math.min(95.5, tssRem * 0.96));
+    let zone = "OPTIMAL FLOC";
+    let zoneCol = "#10b981";
+    if (state.pac < 35) { zone = "UNDER-DOSED (−mV)"; zoneCol = "#f59e0b"; }
+    else if (state.pac > 145) { zone = "CHARGE REVERSAL (+mV)"; zoneCol = "#ef4444"; }
+    else if (!selfCleanOk) { zone = "SLUDGE CLOG RISK (<55°)"; zoneCol = "#f59e0b"; }
+    return { zeta, turb, tssRem, areaMult, footSavePct, selfCleanOk, metalShieldPct, zone, zoneCol };
+  }
+
+  function resize() {
+    const dpr = CAPTURE ? 1 : Math.min(window.__WT_ZOOM_DPR__ || Math.min(window.devicePixelRatio || 1, 2), 4);
+    const rect = (canvas.parentElement || canvas).getBoundingClientRect();
+    const nw = Math.max(300, Math.round(rect.width * dpr));
+    const nh = Math.max(200, Math.round(rect.height * dpr));
+    if (canvas.width !== nw || canvas.height !== nh) {
+      canvas.width = nw;
+      canvas.height = nh;
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw();
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  function step(dt) {
+    state.time += dt;
+    state.tick += 1;
+    const k = Math.min(1, dt * 6.5);
+    state.pac += (state.targetPac - state.pac) * k;
+    state.poly += (state.targetPoly - state.poly) * k;
+    state.ang += (state.targetAng - state.ang) * k;
+  }
+
+  function rr(x, y, w, h, r) {
+    r = Math.max(0, Math.min(r, w / 2, h / 2));
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function draw() {
+    const dpr = CAPTURE ? 1 : Math.min(window.__WT_ZOOM_DPR__ || Math.min(window.devicePixelRatio || 1, 2), 4);
+    const W = canvas.width / dpr, H = canvas.height / dpr;
+    const portrait = (H > W * 1.05) || (!CAPTURE && window.innerWidth < 700 && window.innerHeight > window.innerWidth);
+    const m = computePhysics();
+
+    ctx.fillStyle = "#050d17";
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = "rgba(56, 189, 248, 0.05)";
+    ctx.lineWidth = 1;
+    for (let x = 0; x < W; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for (let y = 0; y < H; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+    const topPadBase = CAPTURE ? (portrait ? 182 : 88) : (portrait ? 10 : 18);
+    const botPadBase = CAPTURE ? (portrait ? 385 : 152) : (portrait ? 10 : 18);
+    const sidePadBase = portrait ? 12 : 28;
+    const rawAvailW = W - sidePadBase * 2;
+    const rawAvailH = Math.max(240, H - topPadBase - botPadBase);
+
+    const availW = (!portrait && !CAPTURE) ? Math.min(rawAvailW, 1720) : rawAvailW;
+    const availH = (!portrait && !CAPTURE) ? Math.min(rawAvailH, 900) : rawAvailH;
+    const sidePad = (!portrait && !CAPTURE) ? Math.round((W - availW) / 2) : sidePadBase;
+    const topPad = (!portrait && !CAPTURE) ? Math.round(topPadBase + Math.max(0, (rawAvailH - availH) * 0.40)) : topPadBase;
+    const sc = portrait ? 1 : Math.max(0.95, Math.min(1.24, availW / 1280));
+
+    const kpiH = CAPTURE && portrait ? 92 : (portrait ? 58 : Math.round(74 * sc));
+    const mathBarH = CAPTURE && portrait ? 52 : (portrait ? 38 : Math.round(48 * sc));
+    const gap = portrait ? 10 : Math.round(14 * sc);
+
+    // 1. Top 4 KPI Cards
+    const kpiItems = [
+      { label: "ZETA POTENTIAL", val: `${m.zeta >= 0 ? "+" : ""}${m.zeta.toFixed(1)} mV`, sub: Math.abs(m.zeta) < 5 ? "ZERO CHARGE · FLOC OK" : (m.zeta < 0 ? "NEGATIVE REPULSION" : "RE-STABILIZED (+mV)"), col: Math.abs(m.zeta) < 5 ? "#10b981" : (m.zeta > 6 ? "#ef4444" : "#f59e0b") },
+      { label: "EFFLUENT TURBIDITY", val: `${m.turb.toFixed(1)} NTU`, sub: `${m.tssRem.toFixed(1)}% TSS · Raw 185 NTU`, col: m.turb < 5 ? "#10b981" : (m.turb < 25 ? "#f59e0b" : "#ef4444") },
+      { label: "LAMELLA AREA GAIN", val: `${m.areaMult.toFixed(1)}×`, sub: `${state.ang.toFixed(0)}° plates · ${m.selfCleanOk ? "Self-cleaning" : "Clog risk!"}`, col: m.selfCleanOk ? "#38bdf8" : "#f59e0b" },
+      { label: "FOOTPRINT SAVED", val: `−${m.footSavePct}%`, sub: state.mode === "industrial_shield" ? `Metals/Oil −${m.metalShieldPct.toFixed(0)}%` : "5 cm vs 3.5 m path", col: "#a78bfa" }
+    ];
+    const kw = (availW - gap * 3) / 4;
+    kpiItems.forEach((k, i) => {
+      const kx = sidePad + i * (kw + gap);
+      rr(kx, topPad, kw, kpiH, 11);
+      ctx.fillStyle = "rgba(10, 26, 46, 0.92)";
+      ctx.fill();
+      ctx.strokeStyle = k.col;
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+      const capPort = CAPTURE && portrait;
+      const padX = portrait && !capPort ? 7 : Math.round(14 * sc);
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = `800 ${capPort ? 14 : (portrait ? 8.5 : Math.round(11.5 * sc))}px Inter, sans-serif`;
+      ctx.fillText(k.label, kx + padX, topPad + (capPort ? 22 : (portrait ? 14 : Math.round(21 * sc))), kw - padX * 2);
+      ctx.fillStyle = k.col;
+      ctx.font = `900 ${capPort ? 25 : (portrait ? 13.5 : Math.round(23 * sc))}px Inter, sans-serif`;
+      ctx.fillText(k.val, kx + padX, topPad + (capPort ? 56 : (portrait ? 34 : Math.round(48 * sc))), kw - padX * 2);
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = `600 ${capPort ? 13 : (portrait ? 8 : Math.round(11.5 * sc))}px Inter, sans-serif`;
+      ctx.fillText(k.sub, kx + padX, topPad + kpiH - (capPort ? 12 : (portrait ? 7 : Math.round(10 * sc))), kw - padX * 2);
+    });
+
+    // 2. Main Split Stage (Left: Jar Test Bench OR 60° Lamella Cutaway | Right: Zeta vs Turbidity Curve)
+    const stageY = topPad + kpiH + gap;
+    const stageH = Math.max(180, availH - kpiH - mathBarH - gap * 2);
+    const leftX = sidePad;
+    const leftW = portrait ? availW : Math.round(availW * 0.58);
+    const leftH = portrait ? Math.round((stageH - gap) * 0.53) : stageH;
+    const rightX = portrait ? sidePad : leftX + leftW + gap;
+    const rightY = portrait ? stageY + leftH + gap : stageY;
+    const rightW = portrait ? availW : availW - leftW - gap;
+    const rightH = portrait ? Math.max(80, stageH - leftH - gap) : stageH;
+
+    // --- LEFT STAGE ---
+    rr(leftX, stageY, leftW, leftH, 14);
+    ctx.fillStyle = "rgba(7, 19, 34, 0.94)";
+    ctx.fill();
+    ctx.strokeStyle = m.zoneCol === "#ef4444" ? "#ef4444" : "#1d4368";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    const hdrPad = portrait ? 14 : Math.round(18 * sc);
+    const hdrY = stageY + (portrait ? 22 : Math.round(30 * sc));
+    const badgeW = portrait ? 150 : Math.round(192 * sc);
+    const badgeH = portrait ? 22 : Math.round(28 * sc);
+
+    const isLamellaView = state.mode === "lamella_60" || state.mode === "industrial_shield";
+    ctx.fillStyle = "#e0f2fe";
+    ctx.font = `800 ${portrait ? 11.5 : Math.round(15 * sc)}px Inter, sans-serif`;
+    ctx.fillText(
+      isLamellaView ? "60° LAMELLA INCLINED-PLATE CLARIFIER CUTAWAY" : "6-BEAKER LABORATORY JAR TEST BENCH (PAC + POLYMER)",
+      leftX + hdrPad, hdrY, leftW - badgeW - hdrPad * 2 - 8
+    );
+
+    rr(leftX + leftW - badgeW - 14, stageY + (portrait ? 7 : Math.round(11 * sc)), badgeW, badgeH, 99);
+    ctx.fillStyle = m.zoneCol === "#ef4444" ? "rgba(239,68,68,0.22)" : (m.zoneCol === "#f59e0b" ? "rgba(245,158,11,0.2)" : "rgba(16,185,129,0.2)");
+    ctx.fill();
+    ctx.strokeStyle = m.zoneCol;
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.fillStyle = m.zoneCol;
+    ctx.font = `800 ${portrait ? 10 : Math.round(11.5 * sc)}px Inter, sans-serif`;
+    ctx.textAlign = "center";
+    ctx.fillText(m.zone, leftX + leftW - 14 - badgeW / 2, stageY + (portrait ? 22 : Math.round(29 * sc)), badgeW - 14);
+    ctx.textAlign = "left";
+
+    if (!isLamellaView) {
+      // 6-Beaker Jar Test Bench (0, 30, 60, 80 OPT, 140, 220 mg/L PAC)
+      const doses = [0, 30, 60, 80, 140, 220];
+      const rackY = stageY + (portrait ? 40 : Math.round(54 * sc));
+      const bGap = portrait ? 8 : Math.round(14 * sc);
+      const bW = (leftW - hdrPad * 2 - bGap * 5) / 6;
+      const bTop = rackY + (portrait ? 18 : Math.round(32 * sc));
+      const bH = Math.max(70, stageY + leftH - bTop - (portrait ? 28 : Math.round(44 * sc)));
+
+      // Overhead stirrer bar
+      rr(leftX + hdrPad, rackY, leftW - hdrPad * 2, portrait ? 10 : Math.round(14 * sc), 5);
+      ctx.fillStyle = "#1e3a5f";
+      ctx.fill();
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      // Active beaker index closest to state.pac
+      let activeIdx = 0, bestDiff = 9999;
+      doses.forEach((d, i) => { if (Math.abs(d - state.pac) < bestDiff) { bestDiff = Math.abs(d - state.pac); activeIdx = i; } });
+
+      doses.forEach((dose, i) => {
+        const bx = leftX + hdrPad + i * (bW + bGap);
+        const isAct = i === activeIdx;
+        const bt = turbForDose(dose, state.poly);
+        const clarity = Math.max(0, Math.min(1, 1 - bt / 150));
+        const isOver = dose > 145;
+
+        // Stirrer shaft & paddle
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(bx + bW / 2, rackY + (portrait ? 10 : Math.round(14 * sc)));
+        ctx.lineTo(bx + bW / 2, bTop + bH * 0.72);
+        ctx.stroke();
+        const padW = Math.abs(Math.cos(state.time * 3.8 + i)) * (bW * 0.28) + 3;
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(bx + bW / 2 - padW, bTop + bH * 0.68);
+        ctx.lineTo(bx + bW / 2 + padW, bTop + bH * 0.68);
+        ctx.stroke();
+
+        // Glass beaker shell
+        rr(bx, bTop, bW, bH, 7);
+        ctx.fillStyle = "#081423";
+        ctx.fill();
+
+        // Water color smoothly blends from murky brown -> crystal emerald-cyan -> milky overdose
+        const liqTop = bTop + bH * 0.14;
+        const liqH = bH * 0.84;
+        let rCol, gCol, bCol, alpha;
+        if (isOver) {
+          rCol = 185; gCol = 198; bCol = 208; alpha = 0.68;
+        } else {
+          rCol = Math.round(126 * (1 - clarity) + 14 * clarity);
+          gCol = Math.round(88 * (1 - clarity) + 165 * clarity);
+          bCol = Math.round(44 * (1 - clarity) + 233 * clarity);
+          alpha = 0.85 - clarity * 0.42;
+        }
+        ctx.fillStyle = `rgba(${rCol}, ${gCol}, ${bCol}, ${alpha.toFixed(2)})`;
+        ctx.fillRect(bx + 2, liqTop, bW - 4, liqH - 2);
+
+        // Settled floc blanket at bottom of beaker (thickest at optimal dose!)
+        const blanketFrac = clarity * 0.24;
+        if (blanketFrac > 0.03) {
+          const slH = Math.max(5, liqH * blanketFrac);
+          ctx.fillStyle = "rgba(120, 82, 42, 0.92)";
+          ctx.fillRect(bx + 2, bTop + bH - slH - 2, bW - 4, slH);
+        }
+
+        // Animated suspended colloids / sinking floc snowflakes
+        for (let k = 0; k < 8; k++) {
+          const p = particles[(i * 8 + k) % particles.length];
+          const sinkY = (p.y + state.time * (0.08 + clarity * 0.35)) % 1;
+          const px = bx + 6 + p.x * (bW - 12);
+          const py = liqTop + 6 + sinkY * (liqH - 16);
+          const rad = clarity > 0.7 ? 2.6 : 1.5;
+          ctx.fillStyle = isOver ? "rgba(241,245,249,0.75)" : (clarity > 0.7 ? "rgba(217,178,124,0.85)" : "rgba(180,126,68,0.65)");
+          ctx.beginPath(); ctx.arc(px, py, rad, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // Beaker border (highlight active!)
+        rr(bx, bTop, bW, bH, 7);
+        ctx.strokeStyle = isAct ? (isOver ? "#ef4444" : "#10b981") : "rgba(148,163,184,0.38)";
+        ctx.lineWidth = isAct ? 2.8 : 1.4;
+        ctx.stroke();
+
+        // Dose & NTU labels beneath beaker
+        ctx.textAlign = "center";
+        ctx.fillStyle = isAct ? "#ffffff" : "#94a3b8";
+        ctx.font = `800 ${portrait ? 9.5 : Math.round(11.5 * sc)}px Inter, sans-serif`;
+        ctx.fillText(`${dose} mg/L`, bx + bW / 2, bTop + bH + (portrait ? 12 : Math.round(17 * sc)), bW + 4);
+        ctx.fillStyle = bt < 5 ? "#34d399" : (bt < 30 ? "#fbbf24" : "#f87171");
+        ctx.font = `800 ${portrait ? 9 : Math.round(11 * sc)}px Inter, sans-serif`;
+        ctx.fillText(`${bt.toFixed(0)} NTU`, bx + bW / 2, bTop + bH + (portrait ? 23 : Math.round(32 * sc)), bW + 4);
+        ctx.textAlign = "left";
+      });
+    } else {
+      // 60° Lamella Inclined-Plate Clarifier Cutaway!
+      const tankX = leftX + hdrPad + Math.round(16 * sc);
+      const tankY = stageY + (portrait ? 40 : Math.round(54 * sc));
+      const tankW = leftW - hdrPad * 2 - Math.round(32 * sc);
+      const tankH = leftH - (portrait ? 56 : Math.round(74 * sc));
+      const hopperY = tankY + tankH * 0.68;
+
+      // Water volume gradient (turbid bottom -> crystal emerald top!)
+      const clarity = Math.max(0.15, Math.min(1, 1 - m.turb / 140));
+      const wg = ctx.createLinearGradient(tankX, tankY, tankX, tankY + tankH);
+      wg.addColorStop(0, `rgba(14, 165, 233, ${(0.32 + clarity * 0.35).toFixed(2)})`);
+      wg.addColorStop(0.55, "rgba(16, 120, 168, 0.58)");
+      wg.addColorStop(1, "rgba(108, 74, 38, 0.88)");
+
+      ctx.beginPath();
+      ctx.moveTo(tankX, tankY);
+      ctx.lineTo(tankX + tankW, tankY);
+      ctx.lineTo(tankX + tankW, hopperY);
+      ctx.lineTo(tankX + tankW * 0.62, tankY + tankH);
+      ctx.lineTo(tankX + tankW * 0.38, tankY + tankH);
+      ctx.lineTo(tankX, hopperY);
+      ctx.closePath();
+      ctx.fillStyle = wg;
+      ctx.fill();
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
+
+      // Draw parallel inclined Lamella plates at exact live state.ang!
+      const nPlates = 8;
+      const packTop = tankY + tankH * 0.14;
+      const packBot = hopperY - tankH * 0.06;
+      const pHeight = packBot - packTop;
+      const rad = (state.ang * Math.PI) / 180;
+      const dxShift = pHeight / Math.tan(rad);
+      const spanW = tankW * 0.72;
+      const startX = tankX + tankW * 0.14;
+
+      for (let i = 0; i < nPlates; i++) {
+        const bx = startX + (i / (nPlates - 1)) * (spanW - Math.min(spanW * 0.35, dxShift * 0.45));
+        const tx = bx + Math.min(tankW * 0.22, dxShift * 0.45);
+        ctx.strokeStyle = "#e0f2fe";
+        ctx.lineWidth = portrait ? 2.5 : Math.round(3.5 * sc);
+        ctx.beginPath(); ctx.moveTo(bx, packBot); ctx.lineTo(tx, packTop); ctx.stroke();
+
+        // Rising clear-water vector arrow + downward sliding floc dot inside each channel
+        if (i < nPlates - 1) {
+          const midBotX = bx + (spanW / nPlates) * 0.45;
+          const midTopX = tx + (spanW / nPlates) * 0.45;
+          const tUp = (state.time * 0.55 + i * 0.17) % 1;
+          const wx = midBotX + (midTopX - midBotX) * tUp;
+          const wy = packBot + (packTop - packBot) * tUp;
+          ctx.fillStyle = "#7dd3fc";
+          ctx.beginPath(); ctx.arc(wx, wy, 3, 0, Math.PI * 2); ctx.fill();
+
+          // Sliding brown floc along plate surface downward!
+          const tDn = (state.time * 0.42 + i * 0.23) % 1;
+          const fx = tx + (bx - tx) * tDn;
+          const fy = packTop + (packBot - packTop) * tDn + 3;
+          ctx.fillStyle = "#d97706";
+          ctx.beginPath(); ctx.arc(fx, fy, 3.6, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      // Top V-notch clear effluent launder + Bottom sludge hopper labels
+      ctx.fillStyle = "#6ee7b7";
+      ctx.font = `800 ${portrait ? 10 : Math.round(12.5 * sc)}px Inter, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.fillText(`▲ CLEAR EFFLUENT (${m.turb.toFixed(1)} NTU · ${m.tssRem.toFixed(0)}% TSS CUT)`, tankX + tankW / 2, tankY + Math.round(18 * sc), tankW - 24);
+      ctx.fillStyle = "#fde68a";
+      ctx.fillText(`▼ SLUDGE HOPPER (${state.ang.toFixed(0)}° PLATES · 5 cm PATH)`, tankX + tankW / 2, tankY + tankH - Math.round(10 * sc), tankW - 24);
+      ctx.textAlign = "left";
+    }
+
+    // --- RIGHT PANEL: LIVE ZETA POTENTIAL & TURBIDITY CURVE ---
+    rr(rightX, rightY, rightW, rightH, 14);
+    ctx.fillStyle = "rgba(7, 19, 34, 0.94)";
+    ctx.fill();
+    ctx.strokeStyle = "#1d4368";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = "#38bdf8";
+    ctx.font = `800 ${portrait ? 11.5 : Math.round(15 * sc)}px Inter, sans-serif`;
+    ctx.fillText("JAR TEST CURVE: TURBIDITY & ZETA POTENTIAL", rightX + hdrPad, rightY + (portrait ? 22 : Math.round(30 * sc)), rightW - hdrPad * 2);
+
+    const pPadL = portrait ? 42 : Math.round(54 * sc), pPadR = Math.round(22 * sc);
+    const pPadT = portrait ? 34 : Math.round(52 * sc), pPadB = portrait ? 30 : Math.round(50 * sc);
+    const gx = rightX + pPadL, gy = rightY + pPadT;
+    const gw = Math.max(120, rightW - pPadL - pPadR);
+    const gh = Math.max(46, rightH - pPadT - pPadB);
+
+    const toPxD = (d) => gx + (d / 260) * gw;
+    const toPxT = (t) => gy + gh - (Math.min(200, t) / 200) * gh;
+    const toPxZ = (z) => gy + gh - ((z + 35) / 60) * gh;
+
+    // Optimal sweet-spot shaded band (60–115 mg/L PAC)
+    ctx.fillStyle = "rgba(16, 185, 129, 0.13)";
+    ctx.fillRect(toPxD(60), gy, toPxD(115) - toPxD(60), gh);
+
+    // Grid lines
+    ctx.strokeStyle = "rgba(148,163,184,0.15)";
+    ctx.lineWidth = 1;
+    for (let t = 0; t <= 200; t += 50) {
+      const py = toPxT(t);
+      ctx.beginPath(); ctx.moveTo(gx, py); ctx.lineTo(gx + gw, py); ctx.stroke();
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = `700 ${portrait ? 9.5 : Math.round(11 * sc)}px Inter, sans-serif`;
+      ctx.fillText(`${t}`, gx - Math.round(32 * sc), py + 4);
+    }
+    for (let d = 0; d <= 260; d += 65) {
+      const px = toPxD(d);
+      ctx.beginPath(); ctx.moveTo(px, gy); ctx.lineTo(px, gy + gh); ctx.stroke();
+      ctx.fillStyle = "#94a3b8";
+      ctx.fillText(`${d}`, px - 10, gy + gh + Math.round(16 * sc));
+    }
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = `700 ${portrait ? 9 : Math.round(11.5 * sc)}px Inter, sans-serif`;
+    ctx.fillText("PAC Dose (mg/L)", gx + gw * 0.36, gy + gh + (portrait ? 24 : Math.round(36 * sc)));
+
+    // 0 mV Zeta horizontal dashed reference
+    const z0Y = toPxZ(0);
+    ctx.strokeStyle = "rgba(167, 139, 250, 0.45)";
+    ctx.setLineDash([5, 4]);
+    ctx.beginPath(); ctx.moveTo(gx, z0Y); ctx.lineTo(gx + gw, z0Y); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Turbidity U-curve (cyan)
+    ctx.strokeStyle = "#38bdf8";
+    ctx.lineWidth = 3.2;
+    ctx.beginPath();
+    for (let d = 0; d <= 260; d += 5) {
+      const y = toPxT(turbForDose(d, state.poly));
+      if (d === 0) ctx.moveTo(toPxD(d), y); else ctx.lineTo(toPxD(d), y);
+    }
+    ctx.stroke();
+
+    // Zeta Potential line (violet)
+    ctx.strokeStyle = "#a78bfa";
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    for (let d = 0; d <= 260; d += 10) {
+      const y = toPxZ(zetaForPac(d));
+      if (d === 0) ctx.moveTo(toPxD(d), y); else ctx.lineTo(toPxD(d), y);
+    }
+    ctx.stroke();
+
+    // Active PAC operating dot
+    const opX = toPxD(state.pac), opY = toPxT(m.turb);
+    ctx.fillStyle = m.zoneCol;
+    ctx.beginPath(); ctx.arc(opX, opY, portrait ? 6.5 : 8, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.2; ctx.stroke();
+
+    // Legend & crisp pill callout
+    ctx.fillStyle = "#38bdf8";
+    ctx.font = `800 ${portrait ? 10 : Math.round(12 * sc)}px Inter, sans-serif`;
+    ctx.fillText("— Turbidity (NTU)", gx + 8, gy + Math.round(16 * sc));
+    ctx.fillStyle = "#a78bfa";
+    ctx.fillText("— Zeta Potential (0 mV = Sweep)", gx + 8, gy + Math.round(33 * sc));
+
+    const pillTxt = `● ${state.pac.toFixed(0)} mg/L → ${m.turb.toFixed(1)} NTU`;
+    const pw = Math.min(gw - 16, ctx.measureText(pillTxt).width + 18);
+    const ph = portrait ? 20 : Math.round(24 * sc);
+    const pxPos = Math.min(gx + gw - pw - 6, Math.max(gx + 6, opX - pw / 2));
+    const pyPos = Math.max(gy + Math.round(42 * sc), opY - ph - 12);
+    rr(pxPos, pyPos, pw, ph, 7);
+    ctx.fillStyle = "rgba(7, 19, 34, 0.92)"; ctx.fill();
+    ctx.strokeStyle = m.zoneCol; ctx.lineWidth = 1.3; ctx.stroke();
+    ctx.fillStyle = m.zoneCol;
+    ctx.fillText(pillTxt, pxPos + 9, pyPos + ph * 0.70, pw - 14);
+
+    // 3. Bottom Equation Bar
+    const mbY = stageY + stageH + gap;
+    rr(sidePad, mbY, availW, mathBarH, 10);
+    ctx.fillStyle = "rgba(9, 24, 42, 0.94)";
+    ctx.fill();
+    ctx.strokeStyle = "#1d4368";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = "#10b981";
+    ctx.font = `800 ${portrait ? 10 : Math.round(13.5 * sc)}px Inter, sans-serif`;
+    ctx.textAlign = portrait ? "left" : "center";
+    ctx.fillText(
+      `Zeta ≈ 0 mV (PAC 60–115 mg/L)  |  Lamella A_eff = N · A_plate · cos(${state.ang.toFixed(0)}°) = ${m.areaMult.toFixed(1)}×  |  Self-Clean Angle ≥ 55°–60°`,
+      portrait ? (sidePad + 12) : (sidePad + availW / 2),
+      mbY + Math.round(mathBarH * 0.62),
+      availW - 24
+    );
+    ctx.textAlign = "left";
+  }
+
+  function syncLabels() {
+    if (pacVal) pacVal.textContent = `${state.targetPac.toFixed(0)} mg/L`;
+    if (polyVal) polyVal.textContent = `${state.targetPoly.toFixed(1)} mg/L`;
+    if (angVal) angVal.textContent = `${state.targetAng.toFixed(0)}°`;
+  }
+
+  function applyStateObj(o) {
+    if (!o) return;
+    if (o.mode && MODE_META[o.mode]) {
+      state.mode = o.mode;
+      const meta = MODE_META[o.mode];
+      document.querySelectorAll(".btn[data-mode]").forEach((b) => b.classList.toggle("active", b.dataset.mode === o.mode));
+      if (typeof o.pac !== "number") { state.targetPac = meta.pac; state.pac = meta.pac; if (pacSlider) pacSlider.value = String(meta.pac); }
+      if (typeof o.poly !== "number") { state.targetPoly = meta.poly; state.poly = meta.poly; if (polySlider) polySlider.value = String(meta.poly); }
+      if (typeof o.ang !== "number") { state.targetAng = meta.ang; state.ang = meta.ang; if (angSlider) angSlider.value = String(meta.ang); }
+      if (!CAPTURE && !o.pill && capPill) capPill.textContent = meta.pill;
+      if (!CAPTURE && !o.sub && capSub) capSub.textContent = meta.sub;
+      if (!CAPTURE && !o.caption && capMain) capMain.textContent = meta.caption;
+    }
+    if (typeof o.pac === "number") { state.targetPac = Math.max(0, Math.min(260, o.pac)); if (o.instant) state.pac = state.targetPac; if (pacSlider) pacSlider.value = String(state.targetPac); }
+    if (typeof o.poly === "number") { state.targetPoly = Math.max(0, Math.min(4.0, o.poly)); if (o.instant) state.poly = state.targetPoly; if (polySlider) polySlider.value = String(state.targetPoly); }
+    if (typeof o.ang === "number") { state.targetAng = Math.max(35, Math.min(65, o.ang)); if (o.instant) state.ang = state.targetAng; if (angSlider) angSlider.value = String(state.targetAng); }
+    if (o.pill && capPill) capPill.textContent = o.pill;
+    if (o.sub && capSub) capSub.textContent = o.sub;
+    if (o.caption && capMain) capMain.textContent = o.caption;
+    syncLabels();
+  }
+
+  document.querySelectorAll(".btn[data-mode]").forEach((b) => {
+    b.addEventListener("click", () => applyStateObj({ mode: b.dataset.mode }));
+  });
+  if (pacSlider) pacSlider.addEventListener("input", () => { state.targetPac = Number(pacSlider.value); syncLabels(); });
+  if (polySlider) polySlider.addEventListener("input", () => { state.targetPoly = Number(polySlider.value); syncLabels(); });
+  if (angSlider) angSlider.addEventListener("input", () => { state.targetAng = Number(angSlider.value); syncLabels(); });
+
+  window.__SIM__ = {
+    resize() { resize(); draw(); },
+    setTargetParams(p) { applyStateObj(p); },
+    applyCue(c) { if (c && c.params) applyStateObj(c.params); applyStateObj(c); },
+    setProgress(pct) { if (progFill) progFill.style.width = `${Math.max(0, Math.min(100, Number(pct) || 0)).toFixed(2)}%`; },
+    setChapter(p, s, t) { applyStateObj({ pill: p, sub: s, caption: t }); },
+    warmup(n, dt = 1 / 60) { for (let i = 0; i < n; i++) step(dt); draw(); },
+    step(dt = 1 / 60) { step(dt); draw(); return { tick: state.tick, mode: state.mode, pac: Number(state.pac.toFixed(0)), ang: Number(state.ang.toFixed(0)) }; }
+  };
+
+  syncLabels();
+  draw();
+  if (!CAPTURE) {
+    let last = performance.now();
+    (function loop(now) {
+      step(Math.min(0.05, Math.max(0.005, (now - last) / 1000)));
+      last = now;
+      draw();
+      requestAnimationFrame(loop);
+    })(last);
+  }
+})();
+</script>
+<script>
+  if (!/[?&]capture=1\b/.test(location.search) && location.protocol.startsWith("http")) {
+    const gc = document.createElement("script");
+    gc.setAttribute("data-goatcounter", "https://watertech.goatcounter.com/count");
+    gc.async = true;
+    gc.src = "https://gc.zgo.at/count.js";
+    document.head.appendChild(gc);
+  }
+</script>
+<script defer src="../assets/i18n.js?v=49"></script>
+<script defer src="../assets/watertech_chat.js?v=46"></script>
+<script defer src="../assets/sim_glove.js?v=2"></script>
+</body>
+</html>

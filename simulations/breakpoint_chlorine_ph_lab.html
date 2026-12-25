@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Breakpoint Chlorination (7.6:1 Drop Trap) &amp; pH · Alkalinity · Hardness Lab | WaterTech Explained</title>
+<style>
+  :root {
+    --bg: #050d17;
+    --panel: rgba(8, 22, 39, 0.94);
+    --border: rgba(56, 189, 248, 0.25);
+    --ink: #e8f2fc;
+    --muted: #8ea9c6;
+    --cyan: #38bdf8;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --violet: #a78bfa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    user-select: none;
+  }
+  #app { position: relative; width: 100vw; height: 100vh; display: flex; flex-direction: column; }
+  .sim-head {
+    position: relative; z-index: 10; display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 18px; border-bottom: 1px solid rgba(56, 189, 248, 0.14);
+    background: rgba(5, 13, 23, 0.92); gap: 10px; flex-wrap: wrap;
+  }
+  .sim-brand {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 800; letter-spacing: 0.04em;
+    background: rgba(14, 165, 233, 0.14); border: 1px solid rgba(56, 189, 248, 0.4); color: #bae6fd;
+    text-decoration: none;
+  }
+  .sim-brand .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
+  .sim-pill {
+    padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: 0.04em;
+    background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(251, 191, 36, 0.45); color: #fde68a;
+  }
+  .stage-wrap { position: relative; flex: 1; min-height: 0; width: 100%; }
+  canvas#sim { width: 100%; height: 100%; display: block; }
+  .sim-controls {
+    position: relative; z-index: 10; padding: 10px 18px 12px;
+    background: rgba(5, 13, 23, 0.96); border-top: 1px solid rgba(56, 189, 248, 0.16);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .ctrl-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .ctrl-item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .btn {
+    padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(56, 189, 248, 0.28);
+    background: rgba(15, 31, 53, 0.92); color: #dbeafe; font-size: 12px; font-weight: 700;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .btn:hover { border-color: var(--cyan); background: rgba(14, 165, 233, 0.2); }
+  .btn.active { background: var(--cyan); color: #04111f; border-color: var(--cyan); font-weight: 800; }
+  .ctrl-lbl { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .ctrl-val { font-size: 12px; font-weight: 800; color: #38bdf8; min-width: 60px; }
+  input[type="range"] { width: 112px; accent-color: var(--cyan); cursor: pointer; }
+  .cap-panel {
+    padding: 8px 14px; border-radius: 10px; background: rgba(8, 22, 39, 0.92);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+  }
+  .cap-sub { font-size: 11px; font-weight: 800; letter-spacing: 0.04em; color: var(--amber); text-transform: uppercase; margin-bottom: 2px; }
+  .cap-main { font-size: 13px; font-weight: 600; color: #f1f5f9; line-height: 1.4; }
+  .prog-track { position: fixed; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(148,163,184,0.16); z-index: 30; display: none; }
+  .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #0ea5e9, #10b981); }
+
+  body.capture-mode .sim-head { position: fixed; top: 18px; left: 24px; right: 24px; background: transparent; border: none; padding: 0; pointer-events: none; }
+  body.capture-mode .sim-brand { background: rgba(6, 18, 34, 0.88); font-size: 15px; padding: 8px 16px; }
+  body.capture-mode .sim-pill { background: rgba(6, 18, 34, 0.88); font-size: 15px; padding: 8px 16px; color: #e0f2fe; border-color: rgba(56,189,248,0.45); }
+  body.capture-mode .sim-controls { position: fixed; left: 24px; right: 24px; bottom: 26px; background: transparent; border: none; padding: 0; pointer-events: none; }
+  body.capture-mode .ctrl-row { display: none !important; }
+  body.capture-mode .cap-panel { background: rgba(6, 17, 32, 0.92); border: 2px solid rgba(56, 189, 248, 0.42); padding: 14px 22px; border-radius: 14px; }
+  body.capture-mode .cap-sub { font-size: 14px; margin-bottom: 4px; }
+  body.capture-mode .cap-main { font-size: 23px; font-weight: 700; line-height: 1.35; }
+  body.capture-mode .prog-track { display: block; }
+  @media (max-aspect-ratio: 1/1) {
+    body.capture-mode .sim-head { top: 44px; flex-direction: column; align-items: flex-start; gap: 10px; }
+    body.capture-mode .sim-controls { bottom: 64px; left: 22px; right: 22px; }
+    body.capture-mode .cap-main { font-size: 25px; }
+  }
+  @media (max-width: 700px) {
+    body:not(.capture-mode) .sim-head { padding: 7px 10px; }
+    body:not(.capture-mode) .sim-controls { padding: 8px 10px 10px; }
+    body:not(.capture-mode) .btn { font-size: 11px; padding: 5px 8px; }
+    body:not(.capture-mode) input[type="range"] { width: 88px; }
+    body:not(.capture-mode) .cap-main { font-size: 11.5px; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="sim-head">
+    <a class="sim-brand" href="../index.html"><span class="dot"></span><span id="brandText">WEB LAB · @WATERTECHEXPLAINED</span></a>
+    <div class="sim-pill" id="capPill">BREAKPOINT CHLORINATION (7.6:1) · pH &amp; HARDNESS</div>
+  </header>
+  <div class="stage-wrap">
+    <canvas id="sim"></canvas>
+  </div>
+  <section class="sim-controls">
+    <div class="ctrl-row">
+      <button class="btn active" data-mode="breakpoint_dip">📉 Breakpoint Dip (7.6:1)</button>
+      <button class="btn" data-mode="free_hocl">🧪 Free Chlorine &amp; HOCl</button>
+      <button class="btn" data-mode="ph_alkalinity">⚖️ pH vs. Alkalinity</button>
+      <button class="btn" data-mode="hardness_lsi">🪨 Hardness &amp; Pipe Scale</button>
+      <span class="ctrl-item"><span class="ctrl-lbl">Cl₂ Dose:</span><span class="ctrl-val" id="clVal">7.0 mg/L</span><input type="range" id="clSlider" min="0" max="18" step="0.2" value="7.0" /></span>
+      <span class="ctrl-item"><span class="ctrl-lbl">NH₃-N:</span><span class="ctrl-val" id="nhVal">1.0 mg/L</span><input type="range" id="nhSlider" min="0.2" max="1.8" step="0.1" value="1.0" /></span>
+      <span class="ctrl-item"><span class="ctrl-lbl">Water pH:</span><span class="ctrl-val" id="phVal">7.2</span><input type="range" id="phSlider" min="5.5" max="9.5" step="0.1" value="7.2" /></span>
+    </div>
+    <div class="cap-panel">
+      <div class="cap-sub" id="capSub">WHY ADDING MORE CHLORINE BETWEEN 5:1 AND 7.6:1 MAKES RESIDUAL DROP!</div>
+      <div class="cap-main" id="capMain">Between 5:1 and 7.6:1 Cl₂:NH₃-N, extra chlorine destroys combined chloramines into harmless N₂ gas — so total residual actually PLUNGES until Breakpoint is crossed!</div>
+    </div>
+  </section>
+  <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+</div>
+
+<script>
+(() => {
+  const CAPTURE = /[?&]capture=1\b/.test(location.search);
+  if (CAPTURE) {
+    document.body.classList.add("capture-mode");
+    const bt = document.getElementById("brandText");
+    if (bt) bt.textContent = "@WATERTECHEXPLAINED";
+  }
+
+  const canvas = document.getElementById("sim");
+  const ctx = canvas.getContext("2d");
+  const capPill = document.getElementById("capPill");
+  const capSub = document.getElementById("capSub");
+  const capMain = document.getElementById("capMain");
+  const progFill = document.getElementById("progFill");
+  const clSlider = document.getElementById("clSlider");
+  const nhSlider = document.getElementById("nhSlider");
+  const phSlider = document.getElementById("phSlider");
+  const clVal = document.getElementById("clVal");
+  const nhVal = document.getElementById("nhVal");
+  const phVal = document.getElementById("phVal");
+
+  const MODE_META = {
+    breakpoint_dip: {
+      cl: 7.0, nh: 1.0, ph: 7.2,
+      pill: "ZONE 3 DIP · ADDING MORE Cl₂ DROPS RESIDUAL!",
+      sub: "Cl₂:NH₃-N = 5:1 → 7.6:1 · CHLORAMINES OXIDIZE INTO N₂ GAS",
+      caption: "Operators panic when raising bleach dose makes residual drop! Between 5:1 and 7.6:1, extra chlorine burns off combined chloramines into N₂ gas until Breakpoint is reached."
+    },
+    free_hocl: {
+      cl: 11.5, nh: 1.0, ph: 7.0,
+      pill: "PAST BREAKPOINT · FREE CHLORINE (HOCl VS OCl⁻)",
+      sub: "pKa = 7.5 · AT pH 7.0, 76% IS POTENT HOCl (80× STRONGER THAN OCl⁻)",
+      caption: "Once Cl₂ crosses the 7.6:1 Breakpoint, every extra 1 mg/L builds true Free Chlorine! Keep pH near 6.8–7.2 because HOCl kills pathogens up to 80× faster than OCl⁻."
+    },
+    ph_alkalinity: {
+      cl: 11.0, nh: 1.0, ph: 8.6,
+      pill: "pH VS. ALKALINITY BUFFER · HIGH pH 8.6 TRAP",
+      sub: "AT pH 8.6 ONLY 7% REMAINS AS HOCl — DISINFECTION CRASHES!",
+      caption: "pH measures H⁺ intensity, while Alkalinity (CaCO₃) is the buffer shield preventing acid crashes. Raising pH from 7.0 to 8.6 wipes out potent HOCl from 76% down to 7%!"
+    },
+    hardness_lsi: {
+      cl: 10.5, nh: 1.0, ph: 7.8,
+      pill: "HARDNESS (Ca²⁺ + Mg²⁺) & PIPE SCALING BALANCE",
+      sub: "CARBONATE VS. NON-CARBONATE HARDNESS · SOFT (<60) TO VERY HARD (>180 mg/L)",
+      caption: "Water hardness comes from dissolved Ca²⁺ and Mg²⁺ ions, NOT pH! Balancing pH, Alkalinity, and Calcium Hardness keeps pipes free of both CaCO₃ scale and corrosive red water."
+    }
+  };
+
+  const state = {
+    mode: "breakpoint_dip",
+    cl: 7.0, targetCl: 7.0,
+    nh: 1.0, targetNh: 1.0,
+    ph: 7.2, targetPh: 7.2,
+    time: 0, tick: 0
+  };
+
+  function residualAt(dose, nh) {
+    // Classic 4-zone Breakpoint Chlorination curve (Demand D0 = 1.0 mg/L, Hump at D0 + 5*nh, Dip at D0 + 7.6*nh)
+    const d0 = 1.0;
+    const humpX = d0 + 5.0 * nh;
+    const bpX = d0 + 7.6 * nh;
+    const humpY = Math.max(0.8, 3.6 * nh);
+    const dipY = Math.max(0.25, 0.45 * nh);
+    if (dose <= d0) {
+      return { total: 0, free: 0, combined: 0, zone: 1, bpX, humpX };
+    }
+    if (dose <= humpX) {
+      const f = (dose - d0) / Math.max(0.1, humpX - d0);
+      const comb = humpY * Math.sin(f * Math.PI * 0.5);
+      return { total: comb, free: 0, combined: comb, zone: 2, bpX, humpX };
+    }
+    if (dose <= bpX) {
+      const f = (dose - humpX) / Math.max(0.1, bpX - humpX);
+      const comb = humpY - (humpY - dipY) * (0.5 - 0.5 * Math.cos(f * Math.PI));
+      return { total: comb, free: 0, combined: comb, zone: 3, bpX, humpX };
+    }
+    const free = (dose - bpX) * 0.94;
+    return { total: dipY + free, free, combined: dipY, zone: 4, bpX, humpX };
+  }
+
+  function hoclFrac(ph) {
+    // HOCl <-> H+ + OCl- with pKa = 7.53 at 20°C
+    return 1.0 / (1.0 + Math.pow(10, ph - 7.53));
+  }
+
+  function computeChem() {
+    const r = residualAt(state.cl, state.nh);
+    const hoclPct = hoclFrac(state.ph) * 100;
+    const oclPct = 100 - hoclPct;
+    const zoneNames = {
+      1: "ZONE 1 · DEMAND",
+      2: "ZONE 2 · CHLORAMINES",
+      3: "ZONE 3 · BREAKPOINT DIP",
+      4: "ZONE 4 · FREE CHLORINE"
+    };
+    const zoneCols = { 1: "#94a3b8", 2: "#f59e0b", 3: "#ef4444", 4: "#10b981" };
+    // Representative alkalinity & hardness linked cleanly to pH for educational clarity
+    const alk = Math.round(40 + Math.max(0, state.ph - 5.5) * 58);
+    const hard = Math.round(55 + Math.max(0, state.ph - 5.5) * 48);
+    const lsi = (state.ph - 7.45) * 0.85;
+    return {
+      ...r,
+      hoclPct, oclPct,
+      zoneName: zoneNames[r.zone],
+      zoneCol: zoneCols[r.zone],
+      alk, hard, lsi
+    };
+  }
+
+  function resize() {
+    const dpr = CAPTURE ? 1 : Math.min(window.__WT_ZOOM_DPR__ || Math.min(window.devicePixelRatio || 1, 2), 4);
+    const rect = (canvas.parentElement || canvas).getBoundingClientRect();
+    const nw = Math.max(300, Math.round(rect.width * dpr));
+    const nh = Math.max(200, Math.round(rect.height * dpr));
+    if (canvas.width !== nw || canvas.height !== nh) {
+      canvas.width = nw;
+      canvas.height = nh;
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw();
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  function step(dt) {
+    state.time += dt;
+    state.tick += 1;
+    const k = Math.min(1, dt * 6.5);
+    state.cl += (state.targetCl - state.cl) * k;
+    state.nh += (state.targetNh - state.nh) * k;
+    state.ph += (state.targetPh - state.ph) * k;
+  }
+
+  function rr(x, y, w, h, r) {
+    r = Math.max(0, Math.min(r, w / 2, h / 2));
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function draw() {
+    const dpr = CAPTURE ? 1 : Math.min(window.__WT_ZOOM_DPR__ || Math.min(window.devicePixelRatio || 1, 2), 4);
+    const W = canvas.width / dpr, H = canvas.height / dpr;
+    const portrait = (H > W * 1.05) || (!CAPTURE && window.innerWidth < 700 && window.innerHeight > window.innerWidth);
+    const m = computeChem();
+
+    ctx.fillStyle = "#050d17";
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = "rgba(56, 189, 248, 0.05)";
+    ctx.lineWidth = 1;
+    for (let x = 0; x < W; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for (let y = 0; y < H; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+    const topPadBase = CAPTURE ? (portrait ? 182 : 88) : (portrait ? 10 : 18);
+    const botPadBase = CAPTURE ? (portrait ? 385 : 152) : (portrait ? 10 : 18);
+    const sidePadBase = portrait ? 12 : 28;
+    const rawAvailW = W - sidePadBase * 2;
+    const rawAvailH = Math.max(240, H - topPadBase - botPadBase);
+
+    const availW = (!portrait && !CAPTURE) ? Math.min(rawAvailW, 1720) : rawAvailW;
+    const availH = (!portrait && !CAPTURE) ? Math.min(rawAvailH, 900) : rawAvailH;
+    const sidePad = (!portrait && !CAPTURE) ? Math.round((W - availW) / 2) : sidePadBase;
+    const topPad = (!portrait && !CAPTURE) ? Math.round(topPadBase + Math.max(0, (rawAvailH - availH) * 0.40)) : topPadBase;
+    const sc = portrait ? 1 : Math.max(0.95, Math.min(1.24, availW / 1280));
+
+    const kpiH = CAPTURE && portrait ? 92 : (portrait ? 58 : Math.round(74 * sc));
+    const mathBarH = CAPTURE && portrait ? 52 : (portrait ? 38 : Math.round(48 * sc));
+    const gap = portrait ? 10 : Math.round(14 * sc);
+
+    // 1. Top 4 KPI Cards
+    const kpiItems = [
+      { label: "TOTAL RESIDUAL Cl₂", val: `${m.total.toFixed(2)} mg/L`, sub: `Free ${m.free.toFixed(2)} · Comb ${m.combined.toFixed(2)}`, col: m.zoneCol },
+      { label: "BREAKPOINT (7.6×NH₃)", val: `${m.bpX.toFixed(1)} mg/L`, sub: `NH₃-N = ${state.nh.toFixed(1)} mg/L (+1.0 dem)`, col: "#38bdf8" },
+      { label: "POTENT HOCl SHARE", val: `${m.hoclPct.toFixed(0)}%`, sub: `pH ${state.ph.toFixed(1)} · OCl⁻ ${m.oclPct.toFixed(0)}%`, col: m.hoclPct >= 60 ? "#10b981" : (m.hoclPct >= 30 ? "#f59e0b" : "#ef4444") },
+      { label: "BUFFER & HARDNESS", val: `${m.alk} mg/L`, sub: `CaCO₃ Alk · Hard ${m.hard} mg/L`, col: "#a78bfa" }
+    ];
+    const kw = (availW - gap * 3) / 4;
+    kpiItems.forEach((k, i) => {
+      const kx = sidePad + i * (kw + gap);
+      rr(kx, topPad, kw, kpiH, 11);
+      ctx.fillStyle = "rgba(10, 26, 46, 0.92)";
+      ctx.fill();
+      ctx.strokeStyle = k.col;
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+      const capPort = CAPTURE && portrait;
+      const padX = portrait && !capPort ? 7 : Math.round(14 * sc);
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = `800 ${capPort ? 14 : (portrait ? 8.5 : Math.round(11.5 * sc))}px Inter, sans-serif`;
+      ctx.fillText(k.label, kx + padX, topPad + (capPort ? 22 : (portrait ? 14 : Math.round(21 * sc))), kw - padX * 2);
+      ctx.fillStyle = k.col;
+      ctx.font = `900 ${capPort ? 25 : (portrait ? 13.5 : Math.round(23 * sc))}px Inter, sans-serif`;
+      ctx.fillText(k.val, kx + padX, topPad + (capPort ? 56 : (portrait ? 34 : Math.round(48 * sc))), kw - padX * 2);
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = `600 ${capPort ? 13 : (portrait ? 8 : Math.round(11.5 * sc))}px Inter, sans-serif`;
+      ctx.fillText(k.sub, kx + padX, topPad + kpiH - (capPort ? 12 : (portrait ? 7 : Math.round(10 * sc))), kw - padX * 2);
+    });
+
+    // 2. Main Split Stage (Left: 4-Zone Breakpoint Curve | Right: HOCl vs OCl- Curve & pH/Alk/Hardness Shield)
+    const stageY = topPad + kpiH + gap;
+    const stageH = Math.max(180, availH - kpiH - mathBarH - gap * 2);
+    const leftX = sidePad;
+    const leftW = portrait ? availW : Math.round(availW * 0.57);
+    const leftH = portrait ? Math.round((stageH - gap) * 0.54) : stageH;
+    const rightX = portrait ? sidePad : leftX + leftW + gap;
+    const rightY = portrait ? stageY + leftH + gap : stageY;
+    const rightW = portrait ? availW : availW - leftW - gap;
+    const rightH = portrait ? Math.max(80, stageH - leftH - gap) : stageH;
+
+    const hdrPad = portrait ? 14 : Math.round(18 * sc);
+
+    // --- LEFT PANEL: 4-ZONE BREAKPOINT CHLORINATION CURVE ---
+    rr(leftX, stageY, leftW, leftH, 14);
+    ctx.fillStyle = "rgba(7, 19, 34, 0.94)";
+    ctx.fill();
+    ctx.strokeStyle = m.zone === 3 ? "#ef4444" : "#1d4368";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    const badgeW = portrait ? 144 : Math.round(196 * sc);
+    const badgeH = portrait ? 22 : Math.round(28 * sc);
+    ctx.fillStyle = "#e0f2fe";
+    ctx.font = `800 ${portrait ? 11.5 : Math.round(15 * sc)}px Inter, sans-serif`;
+    ctx.fillText("BREAKPOINT CHLORINATION CURVE (4 ZONES)", leftX + hdrPad, stageY + (portrait ? 22 : Math.round(30 * sc)), leftW - badgeW - hdrPad * 2 - 8);
+
+    rr(leftX + leftW - badgeW - 14, stageY + (portrait ? 7 : Math.round(11 * sc)), badgeW, badgeH, 99);
+    ctx.fillStyle = m.zone === 3 ? "rgba(239,68,68,0.22)" : (m.zone === 4 ? "rgba(16,185,129,0.2)" : "rgba(245,158,11,0.2)");
+    ctx.fill();
+    ctx.strokeStyle = m.zoneCol;
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.fillStyle = m.zoneCol;
+    ctx.font = `800 ${portrait ? 9.5 : Math.round(11.5 * sc)}px Inter, sans-serif`;
+    ctx.textAlign = "center";
+    ctx.fillText(m.zoneName, leftX + leftW - 14 - badgeW / 2, stageY + (portrait ? 22 : Math.round(29 * sc)), badgeW - 14);
+    ctx.textAlign = "left";
+
+    const pPadL = portrait ? 40 : Math.round(54 * sc), pPadR = Math.round(20 * sc);
+    const pPadT = portrait ? 34 : Math.round(52 * sc), pPadB = portrait ? 30 : Math.round(50 * sc);
+    const gx = leftX + pPadL, gy = stageY + pPadT;
+    const gw = Math.max(120, leftW - pPadL - pPadR);
+    const gh = Math.max(46, leftH - pPadT - pPadB);
+    const maxCl = 18.0, maxRes = 12.0;
+    const toPxX = (c) => gx + (Math.min(maxCl, c) / maxCl) * gw;
+    const toPxY = (r) => gy + gh - (Math.min(maxRes, r) / maxRes) * gh;
+
+    // Shaded Zone 3 Dip (5:1 -> 7.6:1)
+    const z3L = toPxX(m.humpX), z3R = toPxX(m.bpX);
+    ctx.fillStyle = "rgba(239, 68, 68, 0.14)";
+    ctx.fillRect(z3L, gy, Math.max(4, z3R - z3L), gh);
+    ctx.fillStyle = "rgba(16, 185, 129, 0.10)";
+    ctx.fillRect(z3R, gy, Math.max(0, gx + gw - z3R), gh);
+
+    // Grid
+    ctx.strokeStyle = "rgba(148,163,184,0.15)";
+    ctx.lineWidth = 1;
+    for (let r = 0; r <= 12; r += 3) {
+      const py = toPxY(r);
+      ctx.beginPath(); ctx.moveTo(gx, py); ctx.lineTo(gx + gw, py); ctx.stroke();
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = `700 ${portrait ? 9.5 : Math.round(11 * sc)}px Inter, sans-serif`;
+      ctx.fillText(`${r}`, gx - Math.round(26 * sc), py + 4);
+    }
+    for (let c = 0; c <= 18; c += 3) {
+      const px = toPxX(c);
+      ctx.beginPath(); ctx.moveTo(px, gy); ctx.lineTo(px, gy + gh); ctx.stroke();
+      ctx.fillStyle = "#94a3b8";
+      ctx.fillText(`${c}`, px - 8, gy + gh + Math.round(16 * sc));
+    }
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = `700 ${portrait ? 9 : Math.round(11.5 * sc)}px Inter, sans-serif`;
+    ctx.fillText("Chlorine Dose Applied (mg/L Cl₂)", gx + gw * 0.28, gy + gh + (portrait ? 24 : Math.round(36 * sc)));
+
+    // 1:1 Theoretical Zero-Demand dashed line
+    ctx.strokeStyle = "rgba(148,163,184,0.35)";
+    ctx.setLineDash([5, 5]);
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(toPxX(0), toPxY(0)); ctx.lineTo(toPxX(12), toPxY(12)); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Vertical Breakpoint Marker
+    ctx.strokeStyle = "#10b981";
+    ctx.setLineDash([4, 4]);
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(z3R, gy); ctx.lineTo(z3R, gy + gh); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#6ee7b7";
+    ctx.font = `800 ${portrait ? 9.5 : Math.round(11.5 * sc)}px Inter, sans-serif`;
+    ctx.fillText(`BREAKPOINT ${m.bpX.toFixed(1)}`, Math.min(gx + gw - 95, z3R + 6), gy + Math.round(16 * sc));
+
+    // Actual Breakpoint Residual Curve
+    ctx.strokeStyle = "#38bdf8";
+    ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    for (let c = 0; c <= maxCl; c += 0.2) {
+      const pt = residualAt(c, state.nh);
+      if (c === 0) ctx.moveTo(toPxX(c), toPxY(pt.total));
+      else ctx.lineTo(toPxX(c), toPxY(pt.total));
+    }
+    ctx.stroke();
+
+    // Active Dose Dot + Pill
+    const opX = toPxX(state.cl), opY = toPxY(m.total);
+    ctx.fillStyle = m.zoneCol;
+    ctx.beginPath(); ctx.arc(opX, opY, portrait ? 6.5 : 8.5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.4; ctx.stroke();
+
+    const pTxt = `● Dose ${state.cl.toFixed(1)} → Res ${m.total.toFixed(2)} mg/L`;
+    ctx.font = `800 ${portrait ? 10 : Math.round(12 * sc)}px Inter, sans-serif`;
+    const pw = Math.min(gw - 16, ctx.measureText(pTxt).width + 18);
+    const ph = portrait ? 20 : Math.round(24 * sc);
+    const pxP = Math.min(gx + gw - pw - 6, Math.max(gx + 6, opX - pw / 2));
+    const pyP = Math.max(gy + Math.round(28 * sc), opY - ph - 14);
+    rr(pxP, pyP, pw, ph, 7);
+    ctx.fillStyle = "rgba(7, 19, 34, 0.92)"; ctx.fill();
+    ctx.strokeStyle = m.zoneCol; ctx.lineWidth = 1.4; ctx.stroke();
+    ctx.fillStyle = m.zoneCol;
+    ctx.fillText(pTxt, pxP + 9, pyP + ph * 0.70, pw - 14);
+
+    // --- RIGHT PANEL: HOCl vs OCl- DISSOCIATION (pH) + ALKALINITY & HARDNESS CARDS ---
+    rr(rightX, rightY, rightW, rightH, 14);
+    ctx.fillStyle = "rgba(7, 19, 34, 0.94)";
+    ctx.fill();
+    ctx.strokeStyle = "#1d4368";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.fillStyle = "#38bdf8";
+    ctx.font = `800 ${portrait ? 11.5 : Math.round(15 * sc)}px Inter, sans-serif`;
+    ctx.fillText("pH EFFECT ON HOCl (pKa = 7.5) & WATER CHEMISTRY", rightX + hdrPad, rightY + (portrait ? 22 : Math.round(30 * sc)), rightW - hdrPad * 2);
+
+    // Top of right panel: HOCl vs OCl- curves across pH 5.5 -> 9.5
+    const rPadL = portrait ? 36 : Math.round(48 * sc), rPadR = Math.round(18 * sc);
+    const rTop = rightY + (portrait ? 28 : Math.round(48 * sc));
+    const rPlotH = portrait ? Math.max(38, Math.round(rightH * 0.34)) : Math.round(rightH * 0.48);
+    const rx = rightX + rPadL, rw = Math.max(110, rightW - rPadL - rPadR);
+    const toPxPh = (p) => rx + ((p - 5.5) / 4.0) * rw;
+    const toPxPct = (pct) => rTop + rPlotH - (pct / 100) * rPlotH;
+
+    // Grid
+    ctx.strokeStyle = "rgba(148,163,184,0.15)";
+    ctx.lineWidth = 1;
+    for (let pct = 0; pct <= 100; pct += 50) {
+      const py = toPxPct(pct);
+      ctx.beginPath(); ctx.moveTo(rx, py); ctx.lineTo(rx + rw, py); ctx.stroke();
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = `700 ${portrait ? 8.5 : Math.round(10.5 * sc)}px Inter, sans-serif`;
+      ctx.fillText(`${pct}%`, rx - Math.round(32 * sc), py + 4);
+    }
+    for (let p = 6; p <= 9; p += 1) {
+      const px = toPxPh(p);
+      ctx.beginPath(); ctx.moveTo(px, rTop); ctx.lineTo(px, rTop + rPlotH); ctx.stroke();
+      ctx.fillStyle = "#94a3b8";
+      ctx.fillText(`pH ${p}`, px - 12, rTop + rPlotH + (portrait ? 11 : Math.round(15 * sc)));
+    }
+
+    // HOCl curve (emerald)
+    ctx.strokeStyle = "#10b981";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    for (let p = 5.5; p <= 9.51; p += 0.1) {
+      const y = toPxPct(hoclFrac(p) * 100);
+      if (p === 5.5) ctx.moveTo(toPxPh(p), y); else ctx.lineTo(toPxPh(p), y);
+    }
+    ctx.stroke();
+
+    // OCl- curve (amber)
+    ctx.strokeStyle = "#f59e0b";
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    for (let p = 5.5; p <= 9.51; p += 0.1) {
+      const y = toPxPct((1 - hoclFrac(p)) * 100);
+      if (p === 5.5) ctx.moveTo(toPxPh(p), y); else ctx.lineTo(toPxPh(p), y);
+    }
+    ctx.stroke();
+
+    // Active pH vertical cursor
+    const phX = toPxPh(state.ph);
+    ctx.strokeStyle = "#ffffff";
+    ctx.setLineDash([4, 3]);
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(phX, rTop); ctx.lineTo(phX, rTop + rPlotH); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#10b981";
+    ctx.beginPath(); ctx.arc(phX, toPxPct(m.hoclPct), 6.5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.stroke();
+
+    ctx.fillStyle = "#10b981";
+    ctx.font = `800 ${portrait ? 9 : Math.round(11.5 * sc)}px Inter, sans-serif`;
+    ctx.fillText(`HOCl ${m.hoclPct.toFixed(0)}% (80×)`, rx + 8, rTop + Math.round(14 * sc));
+    ctx.fillStyle = "#f59e0b";
+    ctx.textAlign = "right";
+    ctx.fillText(`OCl⁻ ${m.oclPct.toFixed(0)}% (Weak)`, rx + rw - 8, rTop + Math.round(14 * sc));
+    ctx.textAlign = "left";
+
+    // Bottom 3 Chemistry Cards inside Right Panel (pH | Alkalinity Buffer | Hardness & LSI)
+    const cardsTop = rTop + rPlotH + (portrait ? 16 : Math.round(30 * sc));
+    const cardsRemH = Math.max(24, rightY + rightH - cardsTop - (portrait ? 6 : Math.round(14 * sc)));
+    const cGap = portrait ? 5 : Math.round(10 * sc);
+    const chemCards = [
+      { k: "pH (H⁺ Intensity)", v: `pH ${state.ph.toFixed(1)} → ${m.hoclPct.toFixed(0)}% HOCl`, col: m.hoclPct >= 60 ? "#10b981" : "#ef4444" },
+      { k: "Alkalinity (Acid Buffer)", v: `${m.alk} mg/L CaCO₃ · Resists pH crash`, col: "#38bdf8" },
+      { k: "Hardness (Ca²⁺ + Mg²⁺)", v: `${m.hard} mg/L CaCO₃ · LSI ${m.lsi >= 0 ? "+" : ""}${m.lsi.toFixed(2)}`, col: "#a78bfa" }
+    ];
+    if (portrait) {
+      const cW = (rightW - 20 - cGap * 2) / 3;
+      chemCards.forEach((cc, i) => {
+        const cx = rightX + 10 + i * (cW + cGap);
+        rr(cx, cardsTop, cW, cardsRemH, 7);
+        ctx.fillStyle = "rgba(11, 25, 44, 0.85)"; ctx.fill();
+        ctx.strokeStyle = cc.col; ctx.lineWidth = 1.2; ctx.stroke();
+        ctx.fillStyle = "#94a3b8"; ctx.font = "800 8.5px Inter, sans-serif";
+        ctx.fillText(cc.k, cx + 6, cardsTop + cardsRemH * 0.38, cW - 12);
+        ctx.fillStyle = cc.col; ctx.font = "800 9.5px Inter, sans-serif";
+        ctx.fillText(cc.v, cx + 6, cardsTop + cardsRemH * 0.78, cW - 12);
+      });
+    } else {
+      const cH = Math.max(36, (cardsRemH - cGap * 2) / 3);
+      chemCards.forEach((cc, i) => {
+        const cy = cardsTop + i * (cH + cGap);
+        const cx = rightX + hdrPad, cw = rightW - hdrPad * 2;
+        rr(cx, cy, cw, cH, 9);
+        ctx.fillStyle = "rgba(11, 25, 44, 0.85)"; ctx.fill();
+        ctx.strokeStyle = cc.col; ctx.lineWidth = 1.4; ctx.stroke();
+        ctx.fillStyle = "#94a3b8"; ctx.font = `800 ${Math.round(11 * sc)}px Inter, sans-serif`;
+        ctx.fillText(cc.k, cx + Math.round(12 * sc), cy + cH * 0.38, cw - 24);
+        ctx.fillStyle = cc.col; ctx.font = `800 ${Math.round(13.5 * sc)}px Inter, sans-serif`;
+        ctx.fillText(cc.v, cx + Math.round(12 * sc), cy + cH * 0.78, cw - 24);
+      });
+    }
+
+    // 3. Bottom Equation Bar
+    const mbY = stageY + stageH + gap;
+    rr(sidePad, mbY, availW, mathBarH, 10);
+    ctx.fillStyle = "rgba(9, 24, 42, 0.94)";
+    ctx.fill();
+    ctx.strokeStyle = "#1d4368";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = "#38bdf8";
+    ctx.font = `800 ${portrait ? 10 : Math.round(13.5 * sc)}px Inter, sans-serif`;
+    ctx.textAlign = portrait ? "left" : "center";
+    ctx.fillText(
+      `Breakpoint Cl₂ : NH₃-N = 7.6 : 1 (${m.bpX.toFixed(1)} mg/L)  |  Dose = Demand + Residual  |  HOCl 80× Stronger Than OCl⁻ (pKa = 7.5)`,
+      portrait ? (sidePad + 12) : (sidePad + availW / 2),
+      mbY + Math.round(mathBarH * 0.62),
+      availW - 24
+    );
+    ctx.textAlign = "left";
+  }
+
+  function syncLabels() {
+    if (clVal) clVal.textContent = `${state.targetCl.toFixed(1)} mg/L`;
+    if (nhVal) nhVal.textContent = `${state.targetNh.toFixed(1)} mg/L`;
+    if (phVal) phVal.textContent = `${state.targetPh.toFixed(1)}`;
+  }
+
+  function applyStateObj(o) {
+    if (!o) return;
+    if (o.mode && MODE_META[o.mode]) {
+      state.mode = o.mode;
+      const meta = MODE_META[o.mode];
+      document.querySelectorAll(".btn[data-mode]").forEach((b) => b.classList.toggle("active", b.dataset.mode === o.mode));
+      if (typeof o.cl !== "number") { state.targetCl = meta.cl; state.cl = meta.cl; if (clSlider) clSlider.value = String(meta.cl); }
+      if (typeof o.nh !== "number") { state.targetNh = meta.nh; state.nh = meta.nh; if (nhSlider) nhSlider.value = String(meta.nh); }
+      if (typeof o.ph !== "number") { state.targetPh = meta.ph; state.ph = meta.ph; if (phSlider) phSlider.value = String(meta.ph); }
+      if (!CAPTURE && !o.pill && capPill) capPill.textContent = meta.pill;
+      if (!CAPTURE && !o.sub && capSub) capSub.textContent = meta.sub;
+      if (!CAPTURE && !o.caption && capMain) capMain.textContent = meta.caption;
+    }
+    if (typeof o.cl === "number") { state.targetCl = Math.max(0, Math.min(18, o.cl)); if (o.instant) state.cl = state.targetCl; if (clSlider) clSlider.value = String(state.targetCl); }
+    if (typeof o.nh === "number") { state.targetNh = Math.max(0.2, Math.min(1.8, o.nh)); if (o.instant) state.nh = state.targetNh; if (nhSlider) nhSlider.value = String(state.targetNh); }
+    if (typeof o.ph === "number") { state.targetPh = Math.max(5.5, Math.min(9.5, o.ph)); if (o.instant) state.ph = state.targetPh; if (phSlider) phSlider.value = String(state.targetPh); }
+    if (o.pill && capPill) capPill.textContent = o.pill;
+    if (o.sub && capSub) capSub.textContent = o.sub;
+    if (o.caption && capMain) capMain.textContent = o.caption;
+    syncLabels();
+  }
+
+  document.querySelectorAll(".btn[data-mode]").forEach((b) => {
+    b.addEventListener("click", () => applyStateObj({ mode: b.dataset.mode }));
+  });
+  if (clSlider) clSlider.addEventListener("input", () => { state.targetCl = Number(clSlider.value); syncLabels(); });
+  if (nhSlider) nhSlider.addEventListener("input", () => { state.targetNh = Number(nhSlider.value); syncLabels(); });
+  if (phSlider) phSlider.addEventListener("input", () => { state.targetPh = Number(phSlider.value); syncLabels(); });
+
+  window.__SIM__ = {
+    resize() { resize(); draw(); },
+    setTargetParams(p) { applyStateObj(p); },
+    applyCue(c) { if (c && c.params) applyStateObj(c.params); applyStateObj(c); },
+    setProgress(pct) { if (progFill) progFill.style.width = `${Math.max(0, Math.min(100, Number(pct) || 0)).toFixed(2)}%`; },
+    setChapter(p, s, t) { applyStateObj({ pill: p, sub: s, caption: t }); },
+    warmup(n, dt = 1 / 60) { for (let i = 0; i < n; i++) step(dt); draw(); },
+    step(dt = 1 / 60) { step(dt); draw(); return { tick: state.tick, mode: state.mode, cl: Number(state.cl.toFixed(1)), ph: Number(state.ph.toFixed(1)) }; }
+  };
+
+  syncLabels();
+  draw();
+  if (!CAPTURE) {
+    let last = performance.now();
+    (function loop(now) {
+      step(Math.min(0.05, Math.max(0.005, (now - last) / 1000)));
+      last = now;
+      draw();
+      requestAnimationFrame(loop);
+    })(last);
+  }
+})();
+</script>
+<script>
+  if (!/[?&]capture=1\b/.test(location.search) && location.protocol.startsWith("http")) {
+    const gc = document.createElement("script");
+    gc.setAttribute("data-goatcounter", "https://watertech.goatcounter.com/count");
+    gc.async = true;
+    gc.src = "https://gc.zgo.at/count.js";
+    document.head.appendChild(gc);
+  }
+</script>
+<script defer src="../assets/i18n.js?v=49"></script>
+<script defer src="../assets/watertech_chat.js?v=46"></script>
+<script defer src="../assets/sim_glove.js?v=2"></script>
+</body>
+</html>
