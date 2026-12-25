@@ -1587,6 +1587,23 @@
       if (caps.android_release) bits.push("Android " + caps.android_release + (caps.sdk_int ? " (SDK " + caps.sdk_int + ")" : ""));
       return bits.join(" · ");
     }
+    var STT_LANG_META = {
+      voice_stt_vi: { flag: "🇻🇳", code: "VI", vi: "Tiếng Việt", en: "Vietnamese" },
+      voice_stt_en: { flag: "🇺🇸", code: "EN", vi: "Tiếng Anh", en: "English" },
+      voice_stt_es: { flag: "🇪🇸", code: "ES", vi: "Tiếng Tây Ban Nha", en: "Español" },
+      voice_stt_ja: { flag: "🇯🇵", code: "JA", vi: "Tiếng Nhật", en: "日本語" },
+      voice_stt_zh: { flag: "🇨🇳", code: "ZH", vi: "Tiếng Trung", en: "中文" },
+      voice_stt_ar: { flag: "🇸🇦", code: "AR", vi: "Tiếng Ả Rập", en: "العربية" }
+    };
+    var selectedSttPackId = "";
+
+    function sttMeta(p) {
+      var m = STT_LANG_META[p.id];
+      if (m) return m;
+      var c = String(p.lang || p.id || "").replace(/^voice_stt_/, "").toUpperCase();
+      return { flag: "🌐", code: c || "STT", vi: txt(p, "name"), en: txt(p, "name") };
+    }
+
     function render(catalog, info) {
       if (!sheet.isConnected) return;
       var caps = info.caps || {}, llm = info.llm, voiceMap = info.voiceMap || {}, native = Boolean(info.native);
@@ -1608,13 +1625,16 @@
         var ib = Boolean(voiceMap[b.id] && voiceMap[b.id].installed) ? 0 : 1;
         return ia - ib;
       });
-      var packs = nonSttBefore.concat(sttPacks, nonSttAfter);
+      var allPacks = nonSttBefore.concat(sttPacks, nonSttAfter);
 
       var eligMap = {};
       var suggestedAvail = [];
       var suggestedPlanned = [];
-      var anySttDownloading = Object.keys(voiceMap).some(function (k) { return voiceMap[k] && voiceMap[k].downloading; });
-      packs.forEach(function (p) {
+      var downloadingPack = null;
+      sttPacks.forEach(function (p) {
+        if (voiceMap[p.id] && voiceMap[p.id].downloading) downloadingPack = p;
+      });
+      allPacks.forEach(function (p) {
         var ev = evaluate(p, caps, native);
         eligMap[p.id] = ev;
         var vp = p.kind === "stt" ? voiceMap[p.id] : null;
@@ -1632,100 +1652,253 @@
         html += '<div class="wt-pack-suggest">' + t.packsSuggestion + " (" + t.packsPlanned + "): " + suggestedPlanned.map(function (p) { return esc(txt(p, "name")); }).join(" · ") + '</div>';
       }
       var canNative = Boolean(window.WaterTechOfflineVoice || (window.top && window.top.WaterTechOfflineVoice));
-      var cardsHtml = packs.map(function (p) {
+
+      function renderStandardCard(p) {
         var ev = eligMap[p.id];
-        var vp = p.kind === "stt" ? (voiceMap[p.id] || null) : null;
-        var isStt = p.kind === "stt";
-        var installed = (p.id === "llm_qwen3_17b_v2" && llm && llm.installed) || Boolean(vp && vp.installed);
+        var installed = (p.id === "llm_qwen3_17b_v2" && llm && llm.installed);
         var badge = p.status === "bundled" ? t.packsBundled
           : (installed ? t.packsInstalled : (p.status === "available" ? t.packsAvailable : t.packsPlanned));
-        var icon = isStt ? "🎙️" : (p.kind === "tts" ? "🔊" : (p.kind === "llm" ? "🧠" : "📷"));
+        var icon = p.kind === "tts" ? "🔊" : (p.kind === "llm" ? "🧠" : "📷");
         var reqMeta = [];
         if (p.size_mb) reqMeta.push("~" + Number(p.size_mb).toFixed(p.size_mb >= 100 ? 0 : 1) + " MB");
         if (p.min_ram_mb) reqMeta.push("RAM ≥ " + gb(p.min_ram_mb));
         if (p.min_free_storage_mb) reqMeta.push((vi ? "trống ≥ " : "free ≥ ") + p.min_free_storage_mb + " MB");
         if (p.min_big_cores) reqMeta.push("big ≥ " + p.min_big_cores);
-        if (isStt && p.id === activeSttPackId) reqMeta.unshift(vi ? "★ Ngôn ngữ đang dùng" : "★ Active language");
         var badgeCls = p.status === "bundled" || installed ? "ok" : (p.status === "planned" ? "soon" : "avail");
         var stateTxt = ev.ok ? t.packsEligible : (t.packsNotEligible + (ev.reasons.length ? " — " + ev.reasons.join(" · ") : ""));
-        var sizeLabel = p.size_mb ? ("~" + Math.round(Number(p.size_mb)) + " MB") : "";
-        var sttSupportedOnApk = !isStt || p.id === "voice_stt_vi" || multiSttSupported || !native;
-        return '<div class="wt-pack-card ' + (ev.ok ? "eligible" : "ineligible") + '" data-pack-id="' + esc(p.id) + '">' +
+        return '<article class="wt-pack-card ' + (ev.ok ? "eligible" : "ineligible") + '" data-pack-id="' + esc(p.id) + '">' +
           '<div class="wt-pack-head"><div class="wt-pack-name">' + icon + " " + esc(txt(p, "name")) + '</div>' +
           '<span class="wt-pack-badge ' + badgeCls + '">' + badge + '</span></div>' +
           '<div class="wt-pack-meta">' + esc(reqMeta.join(" · ")) + '</div>' +
           '<div class="wt-pack-note">' + esc(txt(p, "note")) + '</div>' +
           '<div class="wt-pack-state ' + (ev.ok ? "ok" : "warn") + '">' + esc(stateTxt) + '</div>' +
           (p.id === "llm_qwen3_17b_v2" ? '<div class="wt-pack-meta">' + esc(t.packsAiHint) + '</div>' : '') +
-          (isStt ? (function () {
-            if (vp && vp.downloading) {
-              var pct = vp.total_bytes > 0 ? Math.min(100, (Number(vp.downloaded_bytes || 0) / Number(vp.total_bytes)) * 100) : 0;
-              return '<div class="wt-pack-prog-wrap"><div class="wt-pack-prog-bar" id="wt-pack-voice-prog-' + esc(p.id) + '" style="width:' + pct.toFixed(1) + '%"></div></div>' +
-                '<div class="wt-pack-meta" id="wt-pack-voice-prog-meta-' + esc(p.id) + '">⏳ ' + pct.toFixed(1) + '% (' + (Number(vp.downloaded_bytes || 0) / 1048576).toFixed(1) + ' / ' + (Number(vp.total_bytes || 0) / 1048576).toFixed(1) + ' MB)</div>' +
-                '<div class="wt-pack-actions"><button type="button" class="wt-set-action secondary wt-stt-cancel-btn" data-stt-pack="' + esc(p.id) + '">' + t.aiProCancel + '</button></div>';
-            }
-            if (installed) {
-              return '<div class="wt-pack-actions"><button type="button" class="wt-set-action secondary wt-stt-del-btn" data-stt-pack="' + esc(p.id) + '" data-stt-size="' + esc(sizeLabel) + '">🗑️ ' + (vi ? "Xóa gói STT" : "Delete STT pack") + '</button></div>';
-            }
-            if (p.status === "available" && ev.ok) {
-              if (!sttSupportedOnApk) {
-                return '<div class="wt-pack-meta">⬆️ ' + (vi ? "Cần cập nhật APK v2.3.15+ để tải gói ngôn ngữ này." : "Update to APK v2.3.15+ to download this language pack.") + '</div>';
-              }
-              var dis = (!canNative || anySttDownloading) ? ' disabled' : '';
-              return '<div class="wt-pack-actions"><button type="button" class="wt-set-action wt-stt-dl-btn" data-stt-pack="' + esc(p.id) + '" data-stt-size="' + esc(sizeLabel) + '"' + dis + '>⬇️ ' + (vi ? ("Tải gói STT (" + sizeLabel + ")") : ("Download STT (" + sizeLabel + ")")) + '</button></div>' +
-                (canNative ? '' : '<div class="wt-pack-meta">' + (vi ? "Cần APK v2.3.15+ để tải gói." : "Requires APK v2.3.15+ to download.") + '</div>');
-            }
-            return '';
-          })() : '') +
-          '</div>';
-      }).join("");
+          '</article>';
+      }
+
+      function renderUnifiedSttCard() {
+        if (!sttPacks.length) return "";
+        if (downloadingPack) {
+          selectedSttPackId = downloadingPack.id;
+        } else if (!selectedSttPackId || !sttPacks.some(function (p) { return p.id === selectedSttPackId; })) {
+          selectedSttPackId = sttPacks.some(function (p) { return p.id === activeSttPackId; }) ? activeSttPackId : sttPacks[0].id;
+        }
+        var installedStt = sttPacks.filter(function (p) { return Boolean(voiceMap[p.id] && voiceMap[p.id].installed); });
+        var totalInstalledMb = installedStt.reduce(function (acc, p) { return acc + Number(p.size_mb || 0); }, 0);
+        var anyEligible = sttPacks.some(function (p) { return eligMap[p.id] && eligMap[p.id].ok; });
+
+        var badgeTxt = "";
+        var badgeCls = "avail";
+        if (downloadingPack) {
+          var dm = sttMeta(downloadingPack);
+          badgeTxt = (vi ? "⏳ Đang tải: " : "⏳ Downloading: ") + dm.code;
+          badgeCls = "avail";
+        } else if (installedStt.length === 0) {
+          badgeTxt = vi ? "⬇️ Chưa cài" : "⬇️ Available";
+          badgeCls = "avail";
+        } else if (installedStt.length === 1) {
+          var m1 = sttMeta(installedStt[0]);
+          badgeTxt = (vi ? "✅ Đã cài: " : "✅ Installed: ") + m1.code;
+          badgeCls = "ok";
+        } else {
+          var codes = installedStt.map(function (p) { return sttMeta(p).code; }).join(" · ");
+          badgeTxt = (vi ? "✅ Đã cài " : "✅ Installed ") + installedStt.length + "/" + sttPacks.length + " (" + codes + ")";
+          badgeCls = "ok";
+        }
+
+        var installedChipsHtml = "";
+        if (installedStt.length) {
+          installedChipsHtml =
+            '<div class="wt-stt-installed-bar">' +
+              '<span class="wt-stt-installed-lbl">' + (vi ? "Đã cài" : "Installed") + ' (' + totalInstalledMb.toFixed(1) + ' MB):</span>' +
+              installedStt.map(function (p) {
+                var m = sttMeta(p);
+                var isAct = p.id === activeSttPackId;
+                var isSel = p.id === selectedSttPackId;
+                var sz = p.size_mb ? (Math.round(Number(p.size_mb)) + " MB") : "";
+                return '<button type="button" class="wt-stt-chip' + (isSel ? " active" : "") + '" data-stt-pick="' + esc(p.id) + '" title="' + esc(vi ? m.vi : m.en) + '">' +
+                  '✓ ' + m.flag + ' ' + esc(m.code) + (sz ? ' · ' + esc(sz) : '') + (isAct ? ' ★' : '') +
+                  '</button>';
+              }).join("") +
+            '</div>';
+        }
+
+        var optionsHtml = sttPacks.map(function (p) {
+          var m = sttMeta(p);
+          var vp = voiceMap[p.id];
+          var isInst = Boolean(vp && vp.installed);
+          var isDl = Boolean(vp && vp.downloading);
+          var isAct = p.id === activeSttPackId;
+          var sz = p.size_mb ? (Math.round(Number(p.size_mb)) + " MB") : "";
+          var stLabel = isDl ? (vi ? " · Đang tải" : " · Downloading")
+            : (isInst ? (vi ? " · Đã cài" : " · Installed") : "");
+          var label = m.flag + " " + (vi ? m.vi : m.en) + " (" + sz + ")" + stLabel + (isAct ? " ★" : "");
+          return '<option value="' + esc(p.id) + '"' + (p.id === selectedSttPackId ? " selected" : "") + '>' + esc(label) + '</option>';
+        }).join("");
+
+        return '<article class="wt-pack-card ' + (anyEligible ? "eligible" : "ineligible") + ' wt-stt-unified-card" data-pack-id="voice_stt_group">' +
+          '<div class="wt-pack-head">' +
+            '<div class="wt-pack-name">🎙️ ' + (vi ? ("Voice Offline STT (" + sttPacks.length + " ngôn ngữ)") : ("Offline Voice STT (" + sttPacks.length + " Languages)")) + '</div>' +
+            '<span class="wt-pack-badge ' + badgeCls + '" id="wt-stt-summary-badge">' + esc(badgeTxt) + '</span>' +
+          '</div>' +
+          installedChipsHtml +
+          '<div class="wt-stt-picker-group">' +
+            '<label class="wt-stt-label" for="wt-stt-lang-select">' + (vi ? "Chọn ngôn ngữ tải / quản lý:" : "Choose language to install / manage:") + '</label>' +
+            '<div class="wt-stt-select-wrap">' +
+              '<select id="wt-stt-lang-select" name="wt_stt_pack" class="wt-stt-select" aria-describedby="wt-stt-selected-detail">' + optionsHtml + '</select>' +
+              '<span class="wt-stt-chevron" aria-hidden="true">▾</span>' +
+            '</div>' +
+          '</div>' +
+          '<div id="wt-stt-selected-detail" class="wt-stt-detail"></div>' +
+          '<div id="wt-stt-progress-slot" role="status" aria-live="polite"></div>' +
+          '<div id="wt-stt-selected-actions" class="wt-pack-actions"></div>' +
+          '</article>';
+      }
+
+      var cardsHtml =
+        nonSttBefore.map(renderStandardCard).join("") +
+        renderUnifiedSttCard() +
+        nonSttAfter.map(renderStandardCard).join("");
       listEl.innerHTML = html + cardsHtml;
+
       var vapi = (window.top && window.top.WaterTechOfflineVoice) || window.WaterTechOfflineVoice;
-      Array.prototype.forEach.call(listEl.querySelectorAll(".wt-stt-dl-btn"), function (dlBtn) {
-        dlBtn.addEventListener("click", function () {
-          if (!vapi || dlBtn.disabled) return;
-          var pid = dlBtn.getAttribute("data-stt-pack") || "voice_stt_vi";
-          var szLbl = dlBtn.getAttribute("data-stt-size") || "";
-          Array.prototype.forEach.call(listEl.querySelectorAll(".wt-stt-dl-btn"), function (b) { b.disabled = true; });
-          var card = dlBtn.closest(".wt-pack-card");
-          if (card && !card.querySelector("#wt-pack-voice-prog-" + pid)) {
-            var acts = dlBtn.closest(".wt-pack-actions");
-            var wrap = document.createElement("div");
-            wrap.innerHTML =
+      var sttCard = listEl.querySelector(".wt-stt-unified-card");
+      var sttSelect = sttCard ? sttCard.querySelector("#wt-stt-lang-select") : null;
+      var sttDetailEl = sttCard ? sttCard.querySelector("#wt-stt-selected-detail") : null;
+      var sttProgSlot = sttCard ? sttCard.querySelector("#wt-stt-progress-slot") : null;
+      var sttActionsEl = sttCard ? sttCard.querySelector("#wt-stt-selected-actions") : null;
+
+      function renderSelectedSttState() {
+        if (!sttCard || !sttDetailEl || !sttProgSlot || !sttActionsEl) return;
+        var p = null;
+        for (var i = 0; i < sttPacks.length; i++) {
+          if (sttPacks[i].id === selectedSttPackId) { p = sttPacks[i]; break; }
+        }
+        if (!p) p = sttPacks[0];
+        if (!p) return;
+        selectedSttPackId = p.id;
+        if (sttSelect && sttSelect.value !== p.id) sttSelect.value = p.id;
+
+        Array.prototype.forEach.call(sttCard.querySelectorAll(".wt-stt-chip"), function (chip) {
+          chip.classList.toggle("active", chip.getAttribute("data-stt-pick") === p.id);
+        });
+
+        var ev = eligMap[p.id] || { ok: true, reasons: [] };
+        var vp = voiceMap[p.id] || null;
+        var m = sttMeta(p);
+        var langName = vi ? m.vi : m.en;
+        var installed = Boolean(vp && vp.installed);
+        var sizeLabel = p.size_mb ? ("~" + Math.round(Number(p.size_mb)) + " MB") : "";
+        var sttSupportedOnApk = p.id === "voice_stt_vi" || multiSttSupported || !native;
+
+        var reqMeta = [];
+        if (p.id === activeSttPackId) reqMeta.push(vi ? "★ Ngôn ngữ đang dùng" : "★ Active language");
+        if (p.size_mb) reqMeta.push("~" + Number(p.size_mb).toFixed(p.size_mb >= 100 ? 0 : 1) + " MB");
+        if (p.min_ram_mb) reqMeta.push("RAM ≥ " + gb(p.min_ram_mb));
+        if (p.min_free_storage_mb) reqMeta.push((vi ? "trống ≥ " : "free ≥ ") + p.min_free_storage_mb + " MB");
+        if (p.min_big_cores) reqMeta.push("big ≥ " + p.min_big_cores);
+        var stateTxt = ev.ok ? t.packsEligible : (t.packsNotEligible + (ev.reasons.length ? " — " + ev.reasons.join(" · ") : ""));
+
+        sttDetailEl.innerHTML =
+          '<div class="wt-pack-meta">' + esc(reqMeta.join(" · ")) + '</div>' +
+          '<div class="wt-pack-note">' + esc(txt(p, "note")) + '</div>' +
+          '<div class="wt-pack-state ' + (ev.ok ? "ok" : "warn") + '">' + esc(stateTxt) + '</div>';
+
+        // Always display active download progress if any STT pack is currently downloading
+        var activeDl = downloadingPack;
+        if (activeDl && voiceMap[activeDl.id] && voiceMap[activeDl.id].downloading) {
+          var dvp = voiceMap[activeDl.id];
+          var dm = sttMeta(activeDl);
+          var pct = dvp.total_bytes > 0 ? Math.min(100, (Number(dvp.downloaded_bytes || 0) / Number(dvp.total_bytes)) * 100) : 0;
+          sttProgSlot.innerHTML =
+            '<div class="wt-pack-prog-wrap"><div class="wt-pack-prog-bar" id="wt-pack-voice-prog-' + esc(activeDl.id) + '" style="width:' + pct.toFixed(1) + '%"></div></div>' +
+            '<div class="wt-pack-meta" id="wt-pack-voice-prog-meta-' + esc(activeDl.id) + '">⏳ ' + esc(dm.code) + ' · ' + pct.toFixed(1) + '% (' + (Number(dvp.downloaded_bytes || 0) / 1048576).toFixed(1) + ' / ' + (Number(dvp.total_bytes || 0) / 1048576).toFixed(1) + ' MB)</div>';
+        } else {
+          sttProgSlot.innerHTML = "";
+        }
+
+        var anySttDownloading = Boolean(activeDl && voiceMap[activeDl.id] && voiceMap[activeDl.id].downloading);
+        if (vp && vp.downloading) {
+          sttActionsEl.innerHTML = '<button type="button" class="wt-set-action secondary wt-stt-cancel-btn" data-stt-pack="' + esc(p.id) + '">' + t.aiProCancel + '</button>';
+        } else if (installed) {
+          sttActionsEl.innerHTML = '<button type="button" class="wt-set-action secondary wt-stt-del-btn" data-stt-pack="' + esc(p.id) + '" data-stt-size="' + esc(sizeLabel) + '" data-stt-name="' + esc(langName) + '">🗑️ ' + (vi ? ("Xóa gói " + langName + " (" + sizeLabel + ")") : ("Delete " + langName + " (" + sizeLabel + ")")) + '</button>';
+        } else if (p.status === "available" && ev.ok) {
+          if (!sttSupportedOnApk) {
+            sttActionsEl.innerHTML = '<div class="wt-pack-meta">⬆️ ' + (vi ? "Cần cập nhật APK v2.3.15+ để tải gói ngôn ngữ này." : "Update to APK v2.3.15+ to download this language pack.") + '</div>';
+          } else {
+            var dis = (!canNative || anySttDownloading) ? " disabled" : "";
+            sttActionsEl.innerHTML =
+              '<button type="button" class="wt-set-action wt-stt-dl-btn" data-stt-pack="' + esc(p.id) + '" data-stt-size="' + esc(sizeLabel) + '" data-stt-name="' + esc(langName) + '"' + dis + '>⬇️ ' + (vi ? ("Tải gói " + langName + " (" + sizeLabel + ")") : ("Download " + langName + " (" + sizeLabel + ")")) + '</button>' +
+              (canNative ? "" : '<div class="wt-pack-meta">' + (vi ? "Cần APK v2.3.15+ để tải gói." : "Requires APK v2.3.15+ to download.") + '</div>');
+          }
+        } else {
+          sttActionsEl.innerHTML = "";
+        }
+
+        var dlBtn = sttActionsEl.querySelector(".wt-stt-dl-btn");
+        if (dlBtn) {
+          dlBtn.addEventListener("click", function () {
+            if (!vapi || dlBtn.disabled) return;
+            var pid = dlBtn.getAttribute("data-stt-pack") || "voice_stt_vi";
+            var szLbl = dlBtn.getAttribute("data-stt-size") || "";
+            var nm = dlBtn.getAttribute("data-stt-name") || pid;
+            dlBtn.disabled = true;
+            selectedSttPackId = pid;
+            sttProgSlot.innerHTML =
               '<div class="wt-pack-prog-wrap"><div class="wt-pack-prog-bar" id="wt-pack-voice-prog-' + esc(pid) + '" style="width:1%;"></div></div>' +
-              '<div class="wt-pack-meta" id="wt-pack-voice-prog-meta-' + esc(pid) + '">⏳ ' + (vi ? ("Đang kết nối tải gói STT (" + szLbl + ")…") : ("Starting STT download (" + szLbl + ")…")) + '</div>';
-            if (acts && acts.parentNode) acts.parentNode.insertBefore(wrap, acts);
-            else card.appendChild(wrap);
-            if (acts && typeof vapi.cancelDownload === "function") {
-              acts.innerHTML = '<button type="button" class="wt-set-action secondary wt-stt-cancel-btn" data-stt-pack="' + esc(pid) + '">' + t.aiProCancel + '</button>';
-              var cBtn = acts.querySelector(".wt-stt-cancel-btn");
+              '<div class="wt-pack-meta" id="wt-pack-voice-prog-meta-' + esc(pid) + '">⏳ ' + esc(nm) + ' · ' + (vi ? ("Đang kết nối tải (" + szLbl + ")…") : ("Starting download (" + szLbl + ")…")) + '</div>';
+            if (typeof vapi.cancelDownload === "function") {
+              sttActionsEl.innerHTML = '<button type="button" class="wt-set-action secondary wt-stt-cancel-btn" data-stt-pack="' + esc(pid) + '">' + t.aiProCancel + '</button>';
+              var cBtn = sttActionsEl.querySelector(".wt-stt-cancel-btn");
               if (cBtn) cBtn.addEventListener("click", function () { vapi.cancelDownload(pid).then(function () { load(); }).catch(function () {}); });
             }
-          }
-          vapi.download(pid).then(function () { load(); }).catch(function (err) {
-            if (metaEl) metaEl.textContent = "⚠️ " + String(err && err.message ? err.message : err);
-            load();
+            vapi.download(pid).then(function () { load(); }).catch(function (err) {
+              if (metaEl) metaEl.textContent = "⚠️ " + String(err && err.message ? err.message : err);
+              load();
+            });
+          });
+        }
+        var cancelBtn = sttActionsEl.querySelector(".wt-stt-cancel-btn");
+        if (cancelBtn) {
+          cancelBtn.addEventListener("click", function () {
+            if (!vapi || typeof vapi.cancelDownload !== "function") return;
+            var pid = cancelBtn.getAttribute("data-stt-pack") || "";
+            vapi.cancelDownload(pid).then(function () { load(); }).catch(function () {});
+          });
+        }
+        var delBtn = sttActionsEl.querySelector(".wt-stt-del-btn");
+        if (delBtn) {
+          delBtn.addEventListener("click", function () {
+            if (!vapi || typeof vapi.deletePack !== "function") return;
+            var pid = delBtn.getAttribute("data-stt-pack") || "voice_stt_vi";
+            var szLbl = delBtn.getAttribute("data-stt-size") || "";
+            var nm = delBtn.getAttribute("data-stt-name") || pid;
+            if (!window.confirm(vi ? ("Xóa gói Voice STT " + nm + " (" + szLbl + ")?") : ("Delete Voice STT pack " + nm + " (" + szLbl + ")?"))) return;
+            vapi.deletePack(pid).then(function () { load(); }).catch(function (err) {
+              if (metaEl) metaEl.textContent = "⚠️ " + String(err && err.message ? err.message : err);
+            });
+          });
+        }
+      }
+
+      if (sttSelect) {
+        sttSelect.addEventListener("change", function () {
+          selectedSttPackId = sttSelect.value;
+          renderSelectedSttState();
+        });
+      }
+      if (sttCard) {
+        Array.prototype.forEach.call(sttCard.querySelectorAll(".wt-stt-chip"), function (chip) {
+          chip.addEventListener("click", function () {
+            var pid = chip.getAttribute("data-stt-pick");
+            if (pid) {
+              selectedSttPackId = pid;
+              renderSelectedSttState();
+            }
           });
         });
-      });
-      Array.prototype.forEach.call(listEl.querySelectorAll(".wt-stt-cancel-btn"), function (cancelBtn) {
-        cancelBtn.addEventListener("click", function () {
-          if (!vapi || typeof vapi.cancelDownload !== "function") return;
-          var pid = cancelBtn.getAttribute("data-stt-pack") || "";
-          vapi.cancelDownload(pid).then(function () { load(); }).catch(function () {});
-        });
-      });
-      Array.prototype.forEach.call(listEl.querySelectorAll(".wt-stt-del-btn"), function (delBtn) {
-        delBtn.addEventListener("click", function () {
-          if (!vapi || typeof vapi.deletePack !== "function") return;
-          var pid = delBtn.getAttribute("data-stt-pack") || "voice_stt_vi";
-          var szLbl = delBtn.getAttribute("data-stt-size") || "";
-          if (!window.confirm(vi ? ("Xóa gói Voice STT (" + szLbl + ")?") : ("Delete Voice STT pack (" + szLbl + ")?"))) return;
-          vapi.deletePack(pid).then(function () { load(); }).catch(function (err) {
-            if (metaEl) metaEl.textContent = "⚠️ " + String(err && err.message ? err.message : err);
-          });
-        });
-      });
+      }
+      renderSelectedSttState();
     }
     var busy = false;
     function load() {
