@@ -153,13 +153,14 @@
     en: {
       topBtn: "⚡ VIP / Pro",
       topBtnActive: "⚡ VIP Active",
-      stripLeadBadge: "FREE DOWNLOAD",
-      stripLeadTitle: "1-Page Wastewater Formula & Design Map (PDF)",
-      stripLeadDesc: "8.34 Pie, 7.14 Alkalinity, SVI, 0.3 m/s Grit, SiO₂ & HGL traps — printable Formula & Design Map.",
-      stripLeadBtn: "Get Free Map →",
+      stripLeadBadge: "100% FREE · STUDENTS",
+      stripLeadTitle: "Visual Study Pack & 1-Page Formula Map (PDF)",
+      stripLeadDesc: "12 modules, 25 exam traps, 25Q mock exam, 6 calculators, A4 PDF print & printable 1-page Formula Map — free forever.",
+      stripStudyBtn: "📘 Study Pack & Exam →",
+      stripLeadBtn: "📄 Formula Map PDF →",
       stripVipBadge: "WATERTECH VIP · LIFETIME",
       stripVipTitle: "Deep RAG + Offline Field AI + 2D/3D CAD Studio & BOQ",
-      stripVipDesc: "Study Pack & PDF are 100% FREE. VIP unlocks 200 AI Q/day (305+ EPA/WEF/ISO cards), Offline AI Pro, Hands-Free Voice, 8-Sheet CAD PDF, 7-Layer AutoCAD .DXF & Master BOQ across 3 devices.",
+      stripVipDesc: "200 AI Q/day (305+ EPA/WEF/ISO cards), Offline AI Pro, Hands-Free Voice, 8-Sheet CAD PDF, 7-Layer AutoCAD .DXF & Master BOQ across 3 devices.",
       stripVipBtn: "Explore VIP →",
       stripVipBtnActive: "Manage VIP Key ✓",
       stripBuilderBtn: "⚡ Process Builder →",
@@ -211,7 +212,7 @@
       keyActivate: "Activate VIP Key",
       keyRemove: "Logout & Free Slot",
       keyVerifying: "Verifying key...",
-      keySuccess: "VIP Key activated! Full Study Pack, Deep RAG, 8-Sheet CAD PDF, AutoCAD .DXF & Master BOQ are unlocked.",
+      keySuccess: "VIP Key activated! Deep RAG (200 Q/day), Offline AI Pro, 8-Sheet CAD PDF, AutoCAD .DXF & Master BOQ are unlocked.",
       keyEmpty: "Please paste a valid VIP Key first.",
       keyRemoved: "Logged out and released this device slot.",
       devTitle: "Active Devices",
@@ -223,13 +224,14 @@
     vi: {
       topBtn: "⚡ Thành viên VIP",
       topBtnActive: "⚡ VIP đang bật",
-      stripLeadBadge: "TẶNG MIỄN PHÍ",
-      stripLeadTitle: "Bản đồ công thức và bẫy thiết kế XLNT (PDF 1 trang)",
-      stripLeadDesc: "Tóm tắt các công thức tải lượng, độ kiềm 7,14, SVI, lắng cát 0,3 m/s, SiO₂ và trắc dọc HGL — bản in tiếng Việt & tiếng Anh.",
-      stripLeadBtn: "Nhận bản đồ PDF →",
+      stripLeadBadge: "MIỄN PHÍ 100% · SINH VIÊN",
+      stripLeadTitle: "Study Pack Ôn thi & Bản đồ công thức PDF",
+      stripLeadDesc: "Trọn bộ 12 chuyên đề, 25 bài toán bẫy, đề thi thử 25 câu, 6 máy tính, in PDF A4 & Bản đồ công thức 1 trang — miễn phí mãi mãi.",
+      stripStudyBtn: "📘 Study Pack & Thi thử →",
+      stripLeadBtn: "📄 Nhận bản đồ PDF →",
       stripVipBadge: "THÀNH VIÊN VIP · TRỌN ĐỜI",
       stripVipTitle: "Deep RAG + AI Pro Offline + 3D Studio 5 Layer & Dự toán BOQ",
-      stripVipDesc: "Study Pack & In PDF MIỄN PHÍ 100% cho sinh viên. VIP mở 200 câu AI/ngày (305+ thẻ QCVN/EPA), AI Pro Offline, 8 bản vẽ PDF khung tên TCVN, AutoCAD .DXF 7 layer & Dự toán BOQ (3 thiết bị).",
+      stripVipDesc: "200 câu AI/ngày (305+ thẻ QCVN/EPA), AI Pro Offline, 8 bản vẽ PDF khung tên TCVN, AutoCAD .DXF 7 layer & Dự toán BOQ (3 thiết bị).",
       stripVipBtn: "Xem quyền lợi VIP →",
       stripVipBtnActive: "Quản lý mã VIP ✓",
       stripBuilderBtn: "⚡ Bộ dựng sơ đồ →",
@@ -282,7 +284,7 @@
       keyActivate: "Kích hoạt mã VIP",
       keyRemove: "Đăng xuất & nhả slot",
       keyVerifying: "Đang kiểm tra mã...",
-      keySuccess: "Đã kích hoạt mã VIP! Study Pack, Deep RAG, Lô 8 bản vẽ PDF, AutoCAD .DXF & Dự toán BOQ đã mở khóa trọn bộ.",
+      keySuccess: "Đã kích hoạt mã VIP! Deep RAG (200 câu/ngày), AI Pro Offline, Lô 8 bản vẽ PDF, AutoCAD .DXF & Dự toán BOQ đã mở khóa trọn bộ.",
       keyEmpty: "Vui lòng nhập mã VIP trước.",
       keyRemoved: "Đã đăng xuất và giải phóng slot thiết bị này.",
       devTitle: "Thiết bị đang sử dụng",
@@ -294,13 +296,14 @@
     es: {
       topBtn: "⚡ VIP / Pro",
       topBtnActive: "⚡ VIP activo",
-      stripLeadBadge: "DESCARGA GRATIS",
-      stripLeadTitle: "Mapa de fórmulas y diseño en 1 página (PDF)",
-      stripLeadDesc: "Fórmula 8.34, alcalinidad 7.14, SVI, desarenador 0.30 m/s, SiO₂ y perfil HGL.",
-      stripLeadBtn: "Obtener mapa gratis →",
+      stripLeadBadge: "100% GRATIS · ESTUDIANTES",
+      stripLeadTitle: "Study Pack Visual y Mapa de Fórmulas (PDF)",
+      stripLeadDesc: "12 módulos, 25 trampas, examen 25P, 6 calculadoras, PDF A4 y mapa de fórmulas en 1 página — gratis para siempre.",
+      stripStudyBtn: "📘 Study Pack y Examen →",
+      stripLeadBtn: "📄 Mapa PDF gratis →",
       stripVipBadge: "MEMBRESÍA VIP · VITALICIA",
       stripVipTitle: "Deep RAG + IA Offline + Estudio 3D 5 Capas y Presupuesto",
-      stripVipDesc: "Study Pack y PDF son 100% GRATIS. VIP desbloquea 200 consultas IA/día (305+ fichas), IA Pro Offline, 8 planos PDF, AutoCAD .DXF 7 capas y Presupuesto BOQ en 3 dispositivos.",
+      stripVipDesc: "200 consultas IA/día (305+ fichas), IA Pro Offline, 8 planos PDF, AutoCAD .DXF 7 capas y Presupuesto BOQ en 3 dispositivos.",
       stripVipBtn: "Ver beneficios VIP →",
       stripVipBtnActive: "Gestionar clave VIP ✓",
       stripBuilderBtn: "⚡ Constructor PFD →",
@@ -363,13 +366,14 @@
     ja: {
       topBtn: "⚡ VIP / Pro",
       topBtnActive: "⚡ VIP 有効",
-      stripLeadBadge: "無料ダウンロード",
-      stripLeadTitle: "1ページ排水処理公式＆設計マップ (PDF)",
-      stripLeadDesc: "8.34公式、硝化7.14、SVI、沈砂池0.30 m/s、SiO₂上限・HGLを1枚に凝縮。",
-      stripLeadBtn: "無料マップを入手 →",
+      stripLeadBadge: "完全無料・学生向け",
+      stripLeadTitle: "Study Pack 学習宝典＆1ページ公式マップ (PDF)",
+      stripLeadDesc: "全12章・25難問・25問模試・計算機6種・A4 PDF出力と1ページ公式マップを永久無料で解放。",
+      stripStudyBtn: "📘 Study Pack・模試 →",
+      stripLeadBtn: "📄 公式マップ PDF →",
       stripVipBadge: "WATERTECH VIP・買切り",
       stripVipTitle: "Deep RAG + オフラインAI + 3D 5レイヤー図面＆概算見積",
-      stripVipDesc: "Study Pack＆PDF出力は完全無料。VIPは1日200回AI(305+カード)、オフラインAI Pro、図面8枚PDF・7層AutoCAD .DXF・総括見積を3台まで解放。",
+      stripVipDesc: "1日200回AI(305+カード)、オフラインAI Pro、図面8枚PDF・7層AutoCAD .DXF・総括見積を3台まで解放。",
       stripVipBtn: "VIP特典を見る →",
       stripVipBtnActive: "VIPキー管理 ✓",
       stripBuilderBtn: "⚡ 処理フロー生成 →",
@@ -432,13 +436,14 @@
     zh: {
       topBtn: "⚡ VIP 会员",
       topBtnActive: "⚡ VIP 已激活",
-      stripLeadBadge: "免费领取",
-      stripLeadTitle: "1页污水处理核心公式与设计避坑图 (PDF)",
-      stripLeadDesc: "8.34、7.14 硝化耗碱、SVI、0.30 m/s 沉砂、SiO₂ 上限与 HGL 要点速查。",
-      stripLeadBtn: "免费领取公式图 →",
+      stripLeadBadge: "100% 免费 · 学生专区",
+      stripLeadTitle: "Study Pack 学习宝典与 1 页公式速查图 (PDF)",
+      stripLeadDesc: "12 章手册、25 道易错题、25 题模考、6 款计算器、A4 PDF 打印及 1 页公式图永久免费。",
+      stripStudyBtn: "📘 学习宝典与模考 →",
+      stripLeadBtn: "📄 免费公式图 PDF →",
       stripVipBadge: "WATERTECH VIP · 终身买断",
       stripVipTitle: "深度 RAG + 现场离线 AI + 3D 5图层成套图纸与概算",
-      stripVipDesc: "学习宝典与 PDF 100% 免费。VIP 解锁每日 200 次 AI (305+ 专业卡)、离线 AI Pro、8 张成套 CAD PDF、7 图层 AutoCAD .DXF 与总概算 BOQ（3 设备同步）。",
+      stripVipDesc: "每日 200 次 AI (305+ 专业卡)、离线 AI Pro、8 张成套 CAD PDF、7 图层 AutoCAD .DXF 与总概算 BOQ（3 设备同步）。",
       stripVipBtn: "查看 VIP 权益 →",
       stripVipBtnActive: "管理 VIP 密钥 ✓",
       stripBuilderBtn: "⚡ 工艺流程生成 →",
@@ -501,13 +506,14 @@
     ar: {
       topBtn: "⚡ عضوية VIP",
       topBtnActive: "⚡ VIP مفعّل",
-      stripLeadBadge: "هدية مجانية",
-      stripLeadTitle: "خريطة معادلات معالجة المياه وأخطاء التصميم في صفحة واحدة (PDF)",
-      stripLeadDesc: "مرجع سريع: 8.34 و 7.14 قلوية النترتة و SVI و 0.30 م/ث للرمال وسقف SiO₂ وخط HGL.",
-      stripLeadBtn: "احصل على الخريطة مجاناً ←",
+      stripLeadBadge: "مجاني 100% · للطلاب",
+      stripLeadTitle: "حزمة الدراسة Study Pack وخريطة المعادلات (PDF)",
+      stripLeadDesc: "12 فصلاً، 25 مسألة، اختبار 25 سؤالاً، 6 حاسبات، طباعة PDF A4 وخريطة المعادلات مجاناً للأبد.",
+      stripStudyBtn: "📘 Study Pack والاختبار ←",
+      stripLeadBtn: "📄 خريطة المعادلات PDF ←",
       stripVipBadge: "WATERTECH VIP · مدى الحياة",
       stripVipTitle: "Deep RAG + ذكاء اصطناعي أوفلاين + استوديو 3D بـ 5 طبقات و BOQ",
-      stripVipDesc: "حزمة الدراسة وPDF مجانية 100%. يفتح VIP 200 سؤال AI/يوم (305+ بطاقة)، AI Pro أوفلاين، 8 لوحات CAD PDF وAutoCAD .DXF وBOQ على 3 أجهزة.",
+      stripVipDesc: "200 سؤال AI/يوم (305+ بطاقة)، AI Pro أوفلاين، 8 لوحات CAD PDF وAutoCAD .DXF وBOQ على 3 أجهزة.",
       stripVipBtn: "عرض مزايا VIP ←",
       stripVipBtnActive: "إدارة مفتاح VIP ✓",
       stripBuilderBtn: "⚡ مصمم المحطات ←",
@@ -674,6 +680,7 @@
       background: #f59e0b;
       color: #1f1302;
     }
+    .wt-strip-btn.wt-strip-btn-sec,
     .wt-strip-card.vip .wt-strip-btn.wt-strip-btn-sec {
       background: rgba(56, 189, 248, 0.14);
       border: 1px solid rgba(56, 189, 248, 0.45);
@@ -1364,6 +1371,7 @@
     function renderStrip() {
       if (!stripEl) return;
       const s = t();
+      const langNow = getLang();
       const active = isProActive();
       stripEl.innerHTML = `
         <div class="wt-strip-card">
@@ -1373,7 +1381,8 @@
             <div class="wt-strip-desc">${s.stripLeadDesc}</div>
           </div>
           <div class="wt-strip-actions">
-            <button class="wt-strip-btn" id="wt-strip-lead-btn" type="button">${s.stripLeadBtn}</button>
+            <a class="wt-strip-btn" id="wt-strip-study-btn" href="study_pack.html?lang=${encodeURIComponent(langNow)}" style="text-decoration:none;display:inline-flex;align-items:center;">${s.stripStudyBtn || "📘 Study Pack & Exam →"}</a>
+            <button class="wt-strip-btn wt-strip-btn-sec" id="wt-strip-lead-btn" type="button">${s.stripLeadBtn}</button>
           </div>
         </div>
         <div class="wt-strip-card vip">
@@ -1383,7 +1392,6 @@
             <div class="wt-strip-desc">${s.stripVipDesc}</div>
           </div>
           <div class="wt-strip-actions">
-            <a class="wt-strip-btn wt-strip-btn-sec" id="wt-strip-study-btn" href="study_pack.html?lang=${getLang() === "vi" ? "vi" : "en"}" style="text-decoration:none;display:inline-flex;align-items:center;">${getLang() === "vi" ? "📘 Study Pack & Thi thử →" : "📘 Study Pack & Exam →"}</a>
             <button class="wt-strip-btn wt-strip-btn-sec" id="wt-strip-builder-btn" type="button">${s.stripBuilderBtn}</button>
             <button class="wt-strip-btn" id="wt-strip-vip-btn" type="button">${active ? s.stripVipBtnActive : s.stripVipBtn}</button>
           </div>
@@ -1592,7 +1600,6 @@
                   : ""
               }
               <button class="wt-vm-sec" id="wt-vip-join-btn" type="button">${s.vipJoinBtn}</button>
-              <a class="wt-vm-sec" href="study_pack.html?lang=${langNow === "vi" ? "vi" : "en"}" style="text-decoration:none;display:inline-flex;align-items:center;">${langNow === "vi" ? "📘 Study Pack & Thi thử →" : "📘 Study Pack & Exam →"}</a>
               <button class="wt-vm-sec" id="wt-vip-open-builder" type="button">⚡ Process Builder →</button>
               <button class="wt-vm-sec" id="wt-vip-goto-key" type="button">${s.vipHaveKeyBtn}</button>
             </div>
