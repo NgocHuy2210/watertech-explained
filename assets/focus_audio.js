@@ -1122,20 +1122,39 @@
   }
 
   function prefetchNextNewsAudio(countryCode, nextStoryIdx) {
-    const url = `${NEWS_AUDIO_ENDPOINT}?country=${encodeURIComponent(countryCode)}&idx=${nextStoryIdx}`;
+    const url = `${NEWS_AUDIO_ENDPOINT}?country=${encodeURIComponent(countryCode)}&idx=${nextStoryIdx}&v=5`;
     if (prefetchedAudioUrl === url) return;
     prefetchedAudioUrl = url;
     fetch(url, { mode: "cors" }).catch(() => {});
   }
 
+  function trimCleanScript(text, maxChars, isCjk) {
+    const clean = String(text || "").replace(/\s+/g, " ").trim();
+    if (!clean || clean.length <= maxChars) return clean;
+    const cut = clean.slice(0, maxChars);
+    const end = Math.max(
+      cut.lastIndexOf(". "),
+      cut.lastIndexOf("! "),
+      cut.lastIndexOf("? "),
+      cut.lastIndexOf("。"),
+      cut.lastIndexOf("！"),
+      cut.lastIndexOf("？"),
+      cut.lastIndexOf("؟")
+    );
+    if (end > Math.floor(maxChars * 0.4)) return cut.slice(0, end + 1).trim();
+    const sp = cut.lastIndexOf(" ");
+    return (sp > 60 ? cut.slice(0, sp) : cut).trim() + (isCjk ? "。" : ".");
+  }
+
   function speakFallbackNewsVoice(cfg, item, withIntro, token, advanceToNext) {
     if (token !== newsRunToken || !isPlaying || getStation().type !== "news") return;
+    const isCjk = cfg.code === "ja" || cfg.code === "zh";
     const rawScript = buildBroadcastScript(cfg, item, withIntro).replace(/\s+/g, " ").trim();
-    const maxChars = (cfg.code === "ja" || cfg.code === "zh" || cfg.code === "sa") ? 280 : 380;
-    const script = rawScript.length > maxChars ? rawScript.slice(0, maxChars) : rawScript;
+    const maxChars = isCjk ? 420 : (cfg.code === "sa" ? 560 : 780);
+    const script = trimCleanScript(rawScript, maxChars, isCjk);
     const speechLang = cfg.speechLang || "en-US";
-    const msPerChar = (cfg.code === "ja" || cfg.code === "zh") ? 215 : (cfg.code === "sa" ? 95 : 78);
-    const estMs = Math.max(8500, Math.min(30000, Math.round(script.length * msPerChar) + 1800));
+    const msPerChar = isCjk ? 215 : (cfg.code === "sa" ? 95 : 75);
+    const estMs = Math.max(10000, Math.min(58000, Math.round(script.length * msPerChar) + 2200));
 
     // Priority 1: Native Android System Neural TTS (24kHz on-device, 6 languages, works 100% offline!)
     const nv = getNativeVoiceBridge();
@@ -1235,7 +1254,7 @@
     newsAudioStatus = "loading";
     renderRadioPanel();
 
-    const audioUrl = `${NEWS_AUDIO_ENDPOINT}?country=${encodeURIComponent(cfg.code)}&idx=${newsIdx}`;
+    const audioUrl = `${NEWS_AUDIO_ENDPOINT}?country=${encodeURIComponent(cfg.code)}&idx=${newsIdx}&v=5`;
     const a = ensureNewsAudioEl();
     a.volume = Math.min(1, Math.max(0.35, volume * 2.4));
 
@@ -1259,7 +1278,7 @@
     newsLoadTimer = setTimeout(() => {
       newsLoadTimer = null;
       triggerFallback();
-    }, 13500);
+    }, 15500);
 
     a.onplaying = () => {
       if (token !== newsRunToken) return;
@@ -1496,7 +1515,7 @@
         .map((it, idx) => {
           const isCur = newsActive && idx === newsIdx;
           const sumTxt = it.summary ? String(it.summary).replace(/</g, "&lt;") : "";
-          const preview = sumTxt ? (isCur ? sumTxt.slice(0, 240) + (sumTxt.length > 240 ? "…" : "") : sumTxt.slice(0, 110) + (sumTxt.length > 110 ? "…" : "")) : "";
+          const preview = sumTxt ? (isCur ? sumTxt.slice(0, 380) + (sumTxt.length > 380 ? "…" : "") : sumTxt.slice(0, 120) + (sumTxt.length > 120 ? "…" : "")) : "";
           return `
           <div class="wt-news-item ${isCur ? "now" : ""}" data-news-idx="${idx}">
             <div style="font-weight:700;">${isCur ? "🎙️ " : ""}${String(it.title || "").replace(/</g, "&lt;")}</div>
