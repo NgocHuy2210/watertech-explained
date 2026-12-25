@@ -156,7 +156,7 @@
     },
     research: {
       vi: {
-        pill: "🔬 Thạc sĩ / NCS",
+        pill: "🔬 Học viên Cao học / NCS",
         title: "Không gian Nghiên cứu & Công nghệ Nâng cao",
         sub: "Đào sâu động học phản ứng, màng MBR, tái sử dụng UF-RO-AOP, kỵ khí UASB & Deep RAG."
       },
