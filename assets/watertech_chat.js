@@ -3447,6 +3447,7 @@
       document.body.classList.toggle("wt-chat-open", isOpen);
       if (isOpen) {
         syncActiveLabUI();
+        warmupOfflineVoiceIfInstalled();
         if (isVipNow() && !cloudSyncedOnce) {
           syncCloudHistory("get");
         }
@@ -3463,9 +3464,26 @@
     let isRecording = false;
     let isTranscribing = false;
     let isSpeaking = false;
+    let nativeTtsRetryTimer = null;
+    let nativeTtsDoneTimer = null;
+    let sttWarmupStarted = false;
     let activeRecorder = null;
     let activeStream = null;
     let pcmCapture = null;
+
+    function warmupOfflineVoiceIfInstalled() {
+      if (sttWarmupStarted) return;
+      const nv = (window.top && window.top.WaterTechOfflineVoice) || window.WaterTechOfflineVoice;
+      if (!nv || typeof nv.status !== "function" || typeof nv.sttWarmup !== "function") return;
+      sttWarmupStarted = true;
+      Promise.resolve(nv.status()).then((vst) => {
+        if (vst && vst.installed) {
+          try { nv.sttWarmup(vst.model_dir || ""); } catch (_) {}
+        } else {
+          sttWarmupStarted = false;
+        }
+      }).catch(() => { sttWarmupStarted = false; });
+    }
     let recChunks = [];
     let recTimerId = null;
     let recSeconds = 0;
@@ -3610,6 +3628,14 @@
         try { URL.revokeObjectURL(activeAudioUrl); } catch (_) {}
         activeAudioUrl = null;
       }
+      if (nativeTtsRetryTimer) {
+        clearTimeout(nativeTtsRetryTimer);
+        nativeTtsRetryTimer = null;
+      }
+      if (nativeTtsDoneTimer) {
+        clearTimeout(nativeTtsDoneTimer);
+        nativeTtsDoneTimer = null;
+      }
       try {
         if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       } catch (_) {}
@@ -3660,7 +3686,7 @@
       }, 480);
     }
 
-    function speakWithBrowserFallback(spoken, lang, onDone) {
+    function speakWithBrowserFallback(spoken, lang, onDone, _retryCount) {
       const nativeVoice = (window.top && window.top.WaterTechOfflineVoice) || window.WaterTechOfflineVoice;
       if (nativeVoice && typeof nativeVoice.ttsSpeak === "function") {
         let nr = null;
@@ -3672,7 +3698,21 @@
             startSpeakPulse();
           }
           const estMs = Math.max(1200, Math.min(45000, spoken.length * 58));
-          setTimeout(() => { if (isSpeaking) onDone(); }, estMs);
+          if (nativeTtsDoneTimer) clearTimeout(nativeTtsDoneTimer);
+          nativeTtsDoneTimer = setTimeout(() => {
+            nativeTtsDoneTimer = null;
+            if (isSpeaking) onDone();
+          }, estMs);
+          return;
+        }
+        // Android TextToSpeech initializes asynchronously on first call -> retry up to 3x (~1.5s)
+        const tries = Number(_retryCount || 0);
+        if (nr && nr.pending && tries < 3) {
+          if (nativeTtsRetryTimer) clearTimeout(nativeTtsRetryTimer);
+          nativeTtsRetryTimer = setTimeout(() => {
+            nativeTtsRetryTimer = null;
+            speakWithBrowserFallback(spoken, lang, onDone, tries + 1);
+          }, 500);
           return;
         }
       }
@@ -3998,7 +4038,7 @@
       try { return encodeWav16kMono(merged, sr); } catch (_) { return null; }
     }
 
-    async function sendAudioToWhisper(rawBlob, mimeType) {
+    async function sendAudioToWhisper(rawBlob, mimeType, offlineWavBlob) {
       const uiLang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : (localStorage.getItem("wt_lang") || "en");
       const vt = getVoiceText(uiLang);
       isTranscribing = true;
@@ -4006,49 +4046,55 @@
       if (handsFreeMode) updateHandsFreeBar("transcribing");
       else showVoiceBar(vt.transcribing);
 
-      try {
-        const nativeVoice = (window.top && window.top.WaterTechOfflineVoice) || window.WaterTechOfflineVoice;
-        const langCode = String(uiLang || "").toLowerCase().slice(0, 2);
-        if (nativeVoice && langCode === "vi" && typeof nativeVoice.status === "function" && typeof nativeVoice.sttTranscribe === "function") {
-          let vst = null;
-          try { vst = await nativeVoice.status(); } catch (_) { vst = null; }
-          if (vst && vst.installed) {
-            try {
-              const alreadyWav = /wav/i.test(mimeType || rawBlob.type || "");
-              const localPrep = alreadyWav ? { blob: rawBlob, mime: "audio/wav" } : await prepareWhisperBlob(rawBlob, mimeType, true);
-              const localB64 = await blobToBase64(localPrep.blob);
-              const tr = nativeVoice.sttTranscribe(localB64, vst.model_dir || "");
-              if (tr && tr.ok) {
-                const transcriptLocal = String(tr.text || "").trim();
-                if (transcriptLocal.length >= 1) {
-                  showVoiceBar("");
-                  if (handsFreeMode) updateHandsFreeBar("thinking");
-                  input.value = transcriptLocal.slice(0, 400);
-                  input.focus();
-                  form.dispatchEvent(new Event("submit", { cancelable: true }));
-                  return;
-                }
-                if (!isNetworkUsable()) {
-                  showVoiceBar(vt.emptyVoice, "err", 4000);
-                  resumeBgAudio();
-                  return;
-                }
-              } else if (!isNetworkUsable()) {
-                throw new Error("STT offline: " + ((tr && tr.error) || "không nhận dạng được"));
-              }
-            } catch (localErr) {
-              if (!isNetworkUsable()) throw localErr;
-            }
-          } else if (!isNetworkUsable()) {
-            throw new Error(langCode === "vi"
-              ? "Chưa cài gói Voice STT offline — vào Cài đặt → 📦 Gói để tải (~34 MB)."
-              : "Offline STT pack not installed — open Settings → 📦 Packs to download (~34 MB).");
-          }
-        } else if (!isNetworkUsable()) {
-          throw new Error(nativeVoice
-            ? "Cầu nối Voice Offline chưa sẵn sàng (cần APK v2.3.12+)."
-            : "Voice Offline native bridge unavailable (cần APK v2.3.12+).");
+      const nativeVoice = (window.top && window.top.WaterTechOfflineVoice) || window.WaterTechOfflineVoice;
+      const langCode = String(uiLang || "").toLowerCase().slice(0, 2);
+
+      async function runOfflineStt() {
+        if (!nativeVoice || typeof nativeVoice.status !== "function" || typeof nativeVoice.sttTranscribe !== "function") {
+          throw new Error(langCode === "vi"
+            ? "Cầu nối Voice Offline chưa sẵn sàng (cần APK v2.3.13+)."
+            : "Offline Voice native bridge unavailable (requires APK v2.3.13+).");
         }
+        if (langCode !== "vi") {
+          throw new Error("Offline STT pack currently supports Vietnamese (vi). Type your question or switch to VI.");
+        }
+        let vst = null;
+        try { vst = await nativeVoice.status(); } catch (_) { vst = null; }
+        if (!vst || !vst.installed) {
+          throw new Error("Chưa cài gói Voice STT offline — vào Cài đặt → 📦 Gói để tải (~34 MB).");
+        }
+        const wavSource = offlineWavBlob || (/wav/i.test(mimeType || rawBlob.type || "") ? rawBlob : null);
+        const localPrep = wavSource ? { blob: wavSource, mime: "audio/wav" } : await prepareWhisperBlob(rawBlob, mimeType, true);
+        const localB64 = await blobToBase64(localPrep.blob);
+        const tr = nativeVoice.sttTranscribe(localB64, vst.model_dir || "");
+        if (!tr || !tr.ok) {
+          throw new Error("STT offline: " + ((tr && tr.error) || "không nhận dạng được"));
+        }
+        const transcriptLocal = String(tr.text || "").trim();
+        if (transcriptLocal.length < 1) {
+          if (handsFreeMode) stopHandsFreeMode(vt.hfIdlePause, "");
+          else {
+            showVoiceBar(vt.emptyVoice, "err", 4000);
+            resumeBgAudio();
+          }
+          return true;
+        }
+        showVoiceBar("");
+        if (handsFreeMode) updateHandsFreeBar("thinking");
+        input.value = transcriptLocal.slice(0, 400);
+        input.focus();
+        form.dispatchEvent(new Event("submit", { cancelable: true }));
+        return true;
+      }
+
+      try {
+        // Offline -> go straight to local sherpa-onnx STT (0 network)
+        if (!isNetworkUsable()) {
+          await runOfflineStt();
+          return;
+        }
+
+        // Online -> prioritize high-accuracy Whisper AI Worker (technical acronyms: SVI, UASB, MBBR, QCVN)
         const prepared = await prepareWhisperBlob(rawBlob, mimeType);
         const audioB64 = await blobToBase64(prepared.blob);
         const { doc: activeDoc, file: activePage } = getActiveLabDocAndFile();
@@ -4077,10 +4123,25 @@
           data = await res.json().catch(() => ({}));
           if (res && res.ok) setNetworkReachable(true, "fetch-ok");
         } catch (nativeFetchErr) {
-          // Android WebView Chromium network stack fallback (proxy/VPN/CA aware)
-          const fb = await xhrPostJson(DEFAULT_ENDPOINT, payload, 35000);
-          res = { ok: fb.ok, status: fb.status };
-          data = fb.data || {};
+          try {
+            // Android WebView Chromium network stack fallback (proxy/VPN/CA aware)
+            const fb = await xhrPostJson(DEFAULT_ENDPOINT, payload, 35000);
+            res = { ok: fb.ok, status: fb.status };
+            data = fb.data || {};
+            if (res && res.ok) setNetworkReachable(true, "xhr-ok");
+          } catch (xhrErr) {
+            // Sudden network drop during recording -> seamlessly fall back to offline STT on the SAME WAV!
+            setNetworkReachable(false, "voice-stt-failed");
+            if (nativeVoice && langCode === "vi" && typeof nativeVoice.status === "function") {
+              let vstFb = null;
+              try { vstFb = await nativeVoice.status(); } catch (_) { vstFb = null; }
+              if (vstFb && vstFb.installed) {
+                await runOfflineStt();
+                return;
+              }
+            }
+            throw xhrErr;
+          }
         }
         if (!res.ok || !data.ok) {
           if (handsFreeMode) stopHandsFreeMode(data.error || `${vt.sttErr} (${res.status})`, "err");
@@ -4255,8 +4316,9 @@
           stopHandsFreeMode(vt.hfIdlePause, "");
           return;
         }
-        const rawBlob = pcmWav || new Blob(chunks, { type: mimeUsed });
-        const rawMime = pcmWav ? "audio/wav" : mimeUsed;
+        const mediaBlob = new Blob(chunks, { type: mimeUsed });
+        const rawBlob = (!isNetworkUsable() && pcmWav) ? pcmWav : (mediaBlob.size >= 400 ? mediaBlob : (pcmWav || mediaBlob));
+        const rawMime = rawBlob === pcmWav ? "audio/wav" : mimeUsed;
         if (dur < 450 || rawBlob.size < 400) {
           if (handsFreeMode) stopHandsFreeMode(vt.hfIdlePause, "");
           else {
@@ -4266,11 +4328,17 @@
           return;
         }
         if (!ttsEnabled && !handsFreeMode) resumeBgAudio();
-        sendAudioToWhisper(rawBlob, rawMime);
+        sendAudioToWhisper(rawBlob, rawMime, pcmWav || null);
       };
 
       try {
-        if (!isNetworkUsable()) pcmCapture = startPcmCapture(activeStream);
+        const nvRec = (window.top && window.top.WaterTechOfflineVoice) || window.WaterTechOfflineVoice;
+        const langRec = String(uiLang || "").toLowerCase().slice(0, 2);
+        // Capture lightweight 16 kHz PCM in parallel whenever native VI STT exists so offline & sudden drops never need re-recording
+        if (!isNetworkUsable() || (nvRec && langRec === "vi" && typeof nvRec.sttTranscribe === "function")) {
+          pcmCapture = startPcmCapture(activeStream);
+          warmupOfflineVoiceIfInstalled();
+        }
         activeRecorder.start();
       } catch (_) {
         stopPcmCapture();
@@ -4595,6 +4663,7 @@
             wireLabLinks(thinking);
             attachParametricMicroLab(thinking, q, respLang);
             history.push({ role: "user", text: q }, { role: "assistant", text: proRes });
+            if (ttsEnabled) speakAnswer(proRes, respLang, { localOnly: true });
             resumeBgAudio();
           } else {
             const warnLine = (proRes && proRes.error) ? `\n\n*(⚠️ Qwen3 Offline fallback: ${proRes.error})*` : "";
@@ -4619,15 +4688,17 @@
             const kb = await loadKB();
             await ensureSemanticRouter();
             const respLang = detectQueryLang(q, uiLang);
+            const isGreeting = isOfflineSmallTalkQuery(q);
             await ensureKbLangPack(respLang);
             const hits = localSearchKB(kb, q, activePage, uiLang);
             const localAns = formatOfflineKbAnswer(hits, uiLang, activePage, 3, q);
             const instantHtml = renderRichText(formatOfflineKbAnswer(hits, uiLang, activePage, 1, q));
-            const proRes = await tryOfflineProLlm(q, hits, respLang, thinking, msgBox, instantHtml);
+            const proRes = isGreeting ? null : await tryOfflineProLlm(q, hits, respLang, thinking, msgBox, instantHtml);
             if (typeof proRes === "string" && proRes.length > 0) {
               wireLabLinks(thinking);
               attachParametricMicroLab(thinking, q, respLang);
               history.push({ role: "user", text: q }, { role: "assistant", text: proRes });
+              if (ttsEnabled) speakAnswer(proRes, respLang, { localOnly: true });
               resumeBgAudio();
               return;
             }

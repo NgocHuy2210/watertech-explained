@@ -1009,7 +1009,7 @@
 
       '<div class="wt-set-group">' +
         '<div class="wt-set-label">' + t.otaLbl + '</div>' +
-        '<div class="wt-set-meta" id="wt-set-ota-meta" style="margin-bottom:9px;">WaterTech Mobile v2.3.12 · Hybrid OTA</div>' +
+        '<div class="wt-set-meta" id="wt-set-ota-meta" style="margin-bottom:9px;">WaterTech Mobile v2.3.13 · Hybrid OTA</div>' +
         '<div class="wt-set-actions-grid cols-2">' +
           '<button type="button" class="wt-set-action" id="wt-set-ota-check">' + t.otaCheck + '</button>' +
           '<button type="button" class="wt-set-action secondary" id="wt-set-ota-reset">' + t.otaReset + '</button>' +
@@ -1267,11 +1267,11 @@
         var inv = null;
         if (tw.__TAURI__ && tw.__TAURI__.core && typeof tw.__TAURI__.core.invoke === "function") inv = tw.__TAURI__.core.invoke;
         else if (tw.__TAURI_INTERNALS__ && typeof tw.__TAURI_INTERNALS__.invoke === "function") inv = tw.__TAURI_INTERNALS__.invoke;
-        if (!inv) { cb("2.3.12"); return; }
+        if (!inv) { cb("2.3.13"); return; }
         Promise.resolve(inv("app_info", {})).then(function (info) {
           cb((info && info.version) ? String(info.version) : "2.3.12");
-        }).catch(function () { cb("2.3.12"); });
-      } catch (_) { cb("2.3.12"); }
+        }).catch(function () { cb("2.3.13"); });
+      } catch (_) { cb("2.3.13"); }
     }
 
     function paintOtaStatus(st) {
@@ -1625,6 +1625,21 @@
       if (dlBtn && vapi && !dlBtn.disabled) {
         dlBtn.addEventListener("click", function () {
           dlBtn.disabled = true;
+          var card = dlBtn.closest(".wt-pack-card");
+          if (card && !card.querySelector("#wt-pack-voice-prog")) {
+            var acts = dlBtn.closest(".wt-pack-actions");
+            var wrap = document.createElement("div");
+            wrap.innerHTML =
+              '<div class="wt-pack-prog-wrap"><div class="wt-pack-prog-bar" id="wt-pack-voice-prog" style="width:1%;"></div></div>' +
+              '<div class="wt-pack-meta" id="wt-pack-voice-prog-meta">⏳ ' + (vi ? "Đang kết nối tải gói STT (~34 MB)…" : "Starting STT pack download (~34 MB)…") + '</div>';
+            if (acts && acts.parentNode) acts.parentNode.insertBefore(wrap, acts);
+            else card.appendChild(wrap);
+            if (acts && typeof vapi.cancelDownload === "function") {
+              acts.innerHTML = '<button type="button" class="wt-set-action secondary" id="wt-pack-voice-cancel">' + t.aiProCancel + '</button>';
+              var cBtn = acts.querySelector("#wt-pack-voice-cancel");
+              if (cBtn) cBtn.addEventListener("click", function () { vapi.cancelDownload().then(function () { load(); }).catch(function () {}); });
+            }
+          }
           vapi.download().then(function () { load(); }).catch(function (err) {
             if (metaEl) metaEl.textContent = "⚠️ " + String(err && err.message ? err.message : err);
             load();
@@ -1647,7 +1662,7 @@
     }
     var busy = false;
     function load() {
-      if (busy) return;
+      if (busy || !sheet.isConnected) return;
       busy = true;
       metaEl.textContent = t.packsChecking;
       Promise.all([fetchOfflinePackCatalog(), getPackDeviceInfo()]).then(function (res) {
@@ -1656,19 +1671,23 @@
         if (metaEl) metaEl.textContent = "⚠️ " + String(err && err.message ? err.message : err);
       }).finally(function () { busy = false; });
     }
+    bindPacksPanel._reload = load;
     if (refreshBtn) refreshBtn.addEventListener("click", load);
     var vapiProg = (window.top && window.top.WaterTechOfflineVoice) || window.WaterTechOfflineVoice;
     if (vapiProg && typeof vapiProg.onProgress === "function" && !bindPacksPanel._progBound) {
       bindPacksPanel._progBound = true;
       vapiProg.onProgress(function (ev) {
         if (!ev) return;
-        var bar = sheet.querySelector("#wt-pack-voice-prog");
-        var pm = sheet.querySelector("#wt-pack-voice-prog-meta");
+        var liveSheet = document.getElementById("wt-settings-sheet");
+        if (!liveSheet) return;
+        var bar = liveSheet.querySelector("#wt-pack-voice-prog");
+        var pm = liveSheet.querySelector("#wt-pack-voice-prog-meta");
         var pct = Number(ev.pct || 0);
         if (bar) bar.style.width = Math.max(0, Math.min(100, pct)).toFixed(1) + "%";
-        if (pm) {
-          if (ev.phase === "done" || ev.phase === "error" || ev.phase === "cancelled") load();
-          else pm.textContent = "⏳ " + pct.toFixed(1) + "% · " + (ev.message || "");
+        if (ev.phase === "done" || ev.phase === "error" || ev.phase === "cancelled") {
+          if (typeof bindPacksPanel._reload === "function") bindPacksPanel._reload();
+        } else if (pm) {
+          pm.textContent = "⏳ " + pct.toFixed(1) + "% · " + (ev.message || "");
         }
       });
     }
@@ -2114,178 +2133,13 @@
   }
 
   function initOfflineAiProChatHook() {
+    // Offline Qwen3-1.7B Pro execution is now handled inside watertech_chat.js (tryOfflineProLlm)
+    // so instant <1ms verified KB cards, numericFaithGate, small-talk voice guards, Offline Calculator,
+    // and Offline TTS are NEVER bypassed. Keep only the lightweight cached install flag here.
     if (window.__WT_AIPRO_CHAT_HOOK__) return;
     window.__WT_AIPRO_CHAT_HOOK__ = true;
     var api = (window.top && window.top.WaterTechOfflinePro) || window.WaterTechOfflinePro;
-    if (!api || typeof api.generate !== "function") return;
-
-    function detectLangSimple(q) {
-      var raw = String(q || "");
-      if (/[\u0600-\u06FF]/.test(raw)) return "ar";
-      if (/[\u3040-\u30FF]/.test(raw)) return "ja";
-      if (/[\u4E00-\u9FFF]/.test(raw)) return String(localStorage.getItem("wt_lang") || "").startsWith("ja") ? "ja" : "zh";
-      if (/[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]/i.test(raw)) return "vi";
-      var ul = String(localStorage.getItem("wt_lang") || "en").slice(0, 2);
-      return ["en", "vi", "es", "ja", "zh", "ar"].indexOf(ul) >= 0 ? ul : "en";
-    }
-
-    async function buildRagContext(query, lang) {
-      try {
-        var kbRes = await fetch("assets/public_kb.json");
-        if (!kbRes.ok) return "";
-        var kb = await kbRes.json();
-        var cards = (kb && kb.cards) || [];
-        var byId = {};
-        for (var i = 0; i < cards.length; i++) byId[cards[i].id] = cards[i];
-
-        var ids = [];
-        if (window.WaterTechKbRouter && typeof window.WaterTechKbRouter.preload === "function") {
-          await window.WaterTechKbRouter.preload();
-          if (window.WaterTechKbRouter.isReady()) {
-            var hits = window.WaterTechKbRouter.search(query, 2) || [];
-            for (var h = 0; h < hits.length; h++) ids.push(hits[h].id);
-          }
-        }
-        var pack = null;
-        if (lang === "es" || lang === "ja" || lang === "zh" || lang === "ar") {
-          try {
-            var pr = await fetch("assets/i18n/kb_" + lang + ".json?v=1");
-            if (pr.ok) { var pd = await pr.json(); pack = pd && pd.cards; }
-          } catch (_) {}
-        }
-        if (!ids.length) {
-          var ql = query.toLowerCase();
-          var scored = cards.map(function (c) {
-            var hay = ((c.title || "") + " " + (c.title_vi || "") + " " + (c.constants || "")).toLowerCase();
-            var s = 0;
-            ql.split(/\s+/).forEach(function (w) { if (w.length >= 2 && hay.indexOf(w) >= 0) s++; });
-            return { id: c.id, s: s };
-          }).filter(function (x) { return x.s > 0; }).sort(function (a, b) { return b.s - a.s; }).slice(0, 2);
-          ids = scored.map(function (x) { return x.id; });
-        }
-        // Mirror QLoRA v2 training/eval snippet format (build_qwen3_sft_v2.py):
-        // "[n] Title: summary (constants)", summary <=180 chars, constants <=140 chars, never mid-number.
-        function wtSafeCut(raw, limit) {
-          var str = String(raw || "").trim();
-          if (str.length <= limit) return str;
-          var cut = str.slice(0, limit);
-          var cands = [cut.lastIndexOf(" · "), cut.lastIndexOf("; "), cut.lastIndexOf(". "), cut.lastIndexOf(", "), cut.lastIndexOf(" ")];
-          var m = -1;
-          for (var ci = 0; ci < cands.length; ci++) if (cands[ci] > m) m = cands[ci];
-          if (m > limit * 0.5) cut = cut.slice(0, m);
-          return cut.replace(/[ ,;·:\-]+$/, "");
-        }
-        function wtStripNum(raw) { return String(raw || "").replace(/^\s*\d+[.)]\s+/, "").trim(); }
-        var parts = [];
-        for (var k = 0; k < ids.length && k < 2; k++) {
-          var c = byId[ids[k]];
-          if (!c) continue;
-          var tr = pack && pack[c.id];
-          var ttl = wtStripNum(tr ? tr.t : (lang === "vi" && c.title_vi ? c.title_vi : c.title));
-          var sum = wtSafeCut(tr ? tr.s : (lang === "vi" && c.summary_vi ? c.summary_vi : c.summary), 180);
-          var cst = wtSafeCut(tr ? tr.c : (lang === "vi" && c.constants_vi ? c.constants_vi : c.constants), 140);
-          parts.push("[" + (k + 1) + "] " + ttl + ": " + sum + (cst ? (" (" + cst + ")") : ""));
-        }
-        if (!parts.length) return "";
-        // Same guard line used in QLoRA v2 training/eval prompts
-        var guard = (lang === "vi")
-          ? "Thuật ngữ chuẩn: MLSS=khối lượng chất rắn lơ lửng (mg/L), KHÔNG dùng 'nhiệt lượng'; SVI=chỉ số thể tích bùn (mL/g). Chỉ nêu số liệu có trong mục [1]-" + parts.length + ", trả lời tối đa 3 câu ngắn."
-          : "Use exact units from [1]-" + parts.length + " only; max 3 concise sentences; never invent formulas or limits.";
-        var ctxOut = guard + "\n" + parts.join("\n");
-        return ctxOut.length > 920 ? ctxOut.slice(0, 920) : ctxOut;
-      } catch (_) {
-        return "";
-      }
-    }
-
-    function escapeHtml(s) {
-      return String(s || "").replace(/[&<>]/g, function (c) {
-        return c === "&" ? "&amp;" : (c === "<" ? "&lt;" : "&gt;");
-      });
-    }
-
-    document.addEventListener("submit", function (e) {
-      var form = e.target;
-      if (!form || form.id !== "wt-form") return;
-      if (navigator.onLine !== false && window.__WT_NET_ONLINE__ !== false) return; // Online -> let Gemini Deep RAG handle it!
-      if (localStorage.getItem("wt_offline_pro_enabled_v1") === "0") return;
-      var hasVip = false;
-      try { hasVip = Boolean(localStorage.getItem("wt_pro_key")); } catch (_) {}
-      if (!hasVip) return;
-
-      var input = document.getElementById("wt-input");
-      var msgBox = document.getElementById("wt-messages");
-      var q = input ? input.value.trim() : "";
-      if (!q || !msgBox) return;
-
-      // Synchronous intercept only if model is known-installed from cached check
-      if (!window.__WT_AIPRO_INSTALLED__) return;
-
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      input.value = "";
-
-      var lang = detectLangSimple(q);
-      var reqId = "aipro-" + Date.now();
-
-      var userDiv = document.createElement("div");
-      userDiv.className = "wt-msg user";
-      userDiv.textContent = q;
-      msgBox.appendChild(userDiv);
-
-      var botDiv = document.createElement("div");
-      botDiv.className = "wt-msg bot";
-      botDiv.innerHTML =
-        '<div style="font-size:11px;font-weight:700;opacity:.85;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
-          '<span>🧠 WaterTech Qwen3-1.7B v2 Offline Pro + RAG (0 mạng)</span>' +
-          '<button type="button" data-stop="1" style="border:1px solid #475569;background:transparent;color:inherit;border-radius:999px;padding:2px 8px;font-size:11px;cursor:pointer;">⏹ Dừng</button>' +
-        '</div>' +
-        '<div data-body="1" style="white-space:pre-wrap;line-height:1.5;">⏳ ' + (lang === "vi" ? "Đang nạp ngữ cảnh & suy luận trên máy…" : "Loading RAG context & thinking on device…") + '</div>' +
-        '<div data-meta="1" style="font-size:11px;opacity:.7;margin-top:6px;"></div>';
-      msgBox.appendChild(botDiv);
-      msgBox.scrollTop = msgBox.scrollHeight;
-
-      var bodyEl = botDiv.querySelector("[data-body]");
-      var metaEl = botDiv.querySelector("[data-meta]");
-      var stopBtn = botDiv.querySelector("[data-stop]");
-      if (stopBtn) stopBtn.addEventListener("click", function () { api.stop(); });
-
-      var acc = "";
-      var unlistenTok = null;
-      api.onToken(function (ev) {
-        if (!ev || ev.request_id !== reqId) return;
-        acc += String(ev.delta || "");
-        bodyEl.textContent = acc;
-        msgBox.scrollTop = msgBox.scrollHeight;
-      }).then(function (fn) { unlistenTok = fn; });
-
-      buildRagContext(q, lang).then(function (ctx) {
-        return api.generate({
-          request_id: reqId,
-          query: q,
-          context: ctx,
-          lang: lang,
-          max_tokens: 320,
-          temperature: 0
-        });
-      }).then(function (done) {
-        if (stopBtn) stopBtn.style.display = "none";
-        if (done && done.text) bodyEl.innerHTML = escapeHtml(done.text).replace(/\n/g, "<br>");
-        if (metaEl && done) {
-          var disc = (lang === "vi")
-            ? " · ⚠️ Bản nháp AI offline — đối chiếu thẻ KB đã kiểm chứng."
-            : " · ⚠️ Offline AI draft — verify against the verified KB cards.";
-          metaEl.textContent = "⚡ " + (done.elapsed_ms / 1000).toFixed(1) + "s · " + Number(done.tok_per_sec || 0).toFixed(1) + " tok/s · " + done.tokens + " tokens" + (done.stopped ? " (stopped)" : "") + disc;
-        }
-      }).catch(function (err) {
-        if (stopBtn) stopBtn.style.display = "none";
-        bodyEl.textContent = "⚠️ " + String(err && err.message ? err.message : err);
-      }).finally(function () {
-        if (typeof unlistenTok === "function") { try { unlistenTok(); } catch (_) {} }
-      });
-    }, true);
-
-    // Refresh cached install flag silently on boot & every 15s
+    if (!api || typeof api.status !== "function") return;
     function syncFlag() {
       api.status().then(function (st) {
         window.__WT_AIPRO_INSTALLED__ = Boolean(st && st.installed);
