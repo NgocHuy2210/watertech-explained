@@ -1708,6 +1708,46 @@
       .replace(/³/g, "3").replace(/²/g, "2");
   }
 
+  function normalizeOfflineSmallTalk(raw) {
+    return foldOfflineText(raw).replace(/[^a-z0-9\u3040-\u30ff\u4e00-\u9fff\u0600-\u06ff\s]+/g, " ").replace(/\s+/g, " ").trim();
+  }
+
+  function isOfflineVoiceTestQuery(raw) {
+    const f = normalizeOfflineSmallTalk(raw);
+    if (!f) return false;
+    const tokens = f.split(" ").filter(Boolean);
+    if (!tokens.length || tokens.length > 8) return false;
+    const strongWords = ["alo", "allo", "test", "testing", "mic", "micro", "nghe", "kiem"];
+    const countWords = ["mot", "hai", "ba", "bon", "nam", "1", "2", "3", "4", "5", "123", "1234"];
+    const fillerWords = new Set([
+      "alo", "allo", "a", "lo", "hello", "hi", "hey", "test", "testing", "mic", "micro",
+      "kiem", "tra", "nghe", "ro", "duoc", "khong", "chua", "mot", "hai", "ba", "bon", "nam",
+      "1", "2", "3", "4", "5", "123", "1234", "ok", "okay", "u", "um", "o", "oi", "nay",
+      "vang", "da", "la", "sao", "the", "gi", "nhi", "ban", "em", "anh", "chi", "nhe", "day"
+    ]);
+    const hasStrong = tokens.some((t) => strongWords.includes(t)) || tokens.every((t) => countWords.includes(t));
+    return hasStrong && tokens.every((t) => fillerWords.has(t));
+  }
+
+  function isOfflineGreetingQuery(raw) {
+    const f = normalizeOfflineSmallTalk(raw);
+    if (!f) return false;
+    const greets = new Set([
+      "chao", "xin chao", "chao ban", "hello", "hi", "hey", "hola", "gracias",
+      "thanks", "thank you", "cam on", "ok", "okay", "こんにちは", "你好", "谢谢", "مرحبا", "شكرا"
+    ]);
+    if (greets.has(f)) return true;
+    const words = f.split(" ");
+    if (words.length > 6) return false;
+    const greetTokens = new Set(["chao", "xin", "ban", "em", "anh", "chi", "hello", "hi", "hey", "nhe", "a", "oi", "thanks", "thank", "you", "cam", "on", "ok", "okay"]);
+    return words.some((w) => ["chao", "hello", "hi", "hey", "hola", "gracias", "thanks", "cam", "on"].includes(w))
+      && words.every((w) => greetTokens.has(w) || ["こんにちは", "你好", "谢谢", "مرحبا", "شكرا"].includes(w));
+  }
+
+  function isOfflineSmallTalkQuery(raw) {
+    return isOfflineVoiceTestQuery(raw) || isOfflineGreetingQuery(raw);
+  }
+
   function hashOfflineKey(k) {
     let h = 2166136261;
     const s = String(k || "");
@@ -2212,6 +2252,7 @@
   }
 
   function localSearchKB(kb, query, activePage, uiLang) {
+    if (isOfflineSmallTalkQuery(query)) return [];
     const respLang = detectQueryLang(query, uiLang);
     const glossaryHits = (respLang === "en" || respLang === "vi") ? searchOfflineGlossary(query, respLang) : [];
     const foldedQ = foldOfflineText(query);
@@ -2568,7 +2609,12 @@
     const isVi = respLang === "vi";
     const ui = OFFLINE_UI_STRINGS[respLang] || OFFLINE_UI_STRINGS.en;
     const rawTrim = String(rawQuery || "").trim().toLowerCase();
-    if (/^(chao|xin chao|alo|hi|hello|hey|cam on|thank|thanks|ok|okay|hola|gracias|こんにちは|你好|谢谢|مرحبا|شكرا)[!.? ]*$/i.test(foldOfflineText(rawTrim))) {
+    if (isOfflineVoiceTestQuery(rawTrim)) {
+      return isVi
+        ? "👋 A lô! Mình nghe rõ ạ — **mic + STT offline đang hoạt động tốt**. Bạn cứ hỏi ngắn gọn về xử lý nước (VD: **MLSS**, **SV30 / SVI**, **7.14 độ kiềm**, **8.34 Clorin**, **MBBR vs SBR**, **máy ép bùn**) để nhận thẻ chuẩn tức thì!"
+        : "👋 Hello! I hear you clearly — **offline mic + STT is working**. Ask a short wastewater question (e.g. **MLSS**, **SV30 / SVI**, **7.14 alkalinity**, **8.34 chlorine**, **MBBR vs SBR**) for instant verified handbook cards!";
+    }
+    if (isOfflineGreetingQuery(rawTrim)) {
       return isVi
         ? "👋 Chào bạn! Mình đang ở chế độ **Offline** — hãy hỏi ngắn gọn về công nghệ hoặc triệu chứng vận hành (VD: **MLSS**, **SV30 / SVI**, **7.14 độ kiềm**, **8.34 Clorin**, **MBBR vs SBR**, **máy ép bùn**) để nhận thẻ chuẩn tức thì!"
         : "👋 Hello! You're in **Offline** mode — ask about any process or field symptom (e.g. **MLSS**, **SV30 / SVI**, **7.14 alkalinity**, **8.34 chlorine**, **MBBR vs SBR**) for instant verified handbook cards!";
@@ -4539,9 +4585,9 @@
           const kb = await loadKB();
           await ensureSemanticRouter();
           const respLang = detectQueryLang(q, uiLang);
-          const isGreeting = /^(chao|xin chao|alo|hi|hello|hey|cam on|thank|thanks|ok|okay|hola|gracias|こんにちは|你好|谢谢|مرحبا|شكرا)[!.? ]*$/i.test(foldOfflineText(q.trim()));
+          const isGreeting = isOfflineSmallTalkQuery(q);
           await ensureKbLangPack(respLang);
-          const hits = isGreeting ? [] : localSearchKB(kb, q, activePage, uiLang);
+          const hits = localSearchKB(kb, q, activePage, uiLang);
           const localAns = formatOfflineKbAnswer(hits, uiLang, activePage, 3, q);
           const instantHtml = renderRichText(formatOfflineKbAnswer(hits, uiLang, activePage, 1, q));
           const proRes = isGreeting ? null : await tryOfflineProLlm(q, hits, respLang, thinking, msgBox, instantHtml);
