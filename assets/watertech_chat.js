@@ -3419,6 +3419,7 @@
     let isSpeaking = false;
     let activeRecorder = null;
     let activeStream = null;
+    let pcmCapture = null;
     let recChunks = [];
     let recTimerId = null;
     let recSeconds = 0;
@@ -3893,14 +3894,62 @@
       else if (err != null) msg = String(err);
       if (!msg || msg === "undefined" || msg === "null") msg = "network error";
       msg = msg.replace(/^Error:\s*/i, "").trim();
-      const isNet = !isNetworkUsable() ||
-        /webview network error|webview timeout|failed to fetch|network\s*error|networkerror|load failed|timed? ?out|abort/i.test(msg);
-      if (isNet) {
+      const isNetMsg = /webview network error|webview timeout|failed to fetch|network\s*error|networkerror|load failed|timed? ?out|abort/i.test(msg);
+      if (isNetMsg || !msg || msg === "network error") {
+        const offlineNow = !isNetworkUsable();
         return String(uiLang || "").startsWith("vi")
-          ? "Không có mạng — nhận diện giọng nói cần kết nối Internet (bạn có thể gõ câu hỏi hoặc dùng thẻ KB offline)."
-          : "No internet connection — voice recognition needs Internet (type your question or use offline KB cards).";
+          ? (offlineNow ? "Không có mạng — nếu đã cài gói Voice STT offline, hãy thử lại; hoặc gõ câu hỏi / dùng thẻ KB offline." : "Lỗi kết nối — vui lòng thử lại hoặc gõ câu hỏi.")
+          : (offlineNow ? "No connection — retry if offline Voice STT pack is installed, or type your question / use offline KB cards." : "Connection error — try again or type your question.");
       }
       return msg.slice(0, 220);
+    }
+
+    function startPcmCapture(stream) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx || !stream || typeof AudioCtx.prototype.createScriptProcessor !== "function") return null;
+      try {
+        const ctx = new AudioCtx();
+        try { if (ctx.state === "suspended" && typeof ctx.resume === "function") ctx.resume(); } catch (_) {}
+        const source = ctx.createMediaStreamSource(stream);
+        const proc = ctx.createScriptProcessor(4096, 1, 1);
+        const gain = ctx.createGain();
+        gain.gain.value = 0;
+        const chunks = [];
+        let total = 0;
+        proc.onaudioprocess = function (ev) {
+          try {
+            const inp = ev.inputBuffer.getChannelData(0);
+            const copy = new Float32Array(inp.length);
+            copy.set(inp);
+            chunks.push(copy);
+            total += copy.length;
+          } catch (_) {}
+        };
+        source.connect(proc);
+        proc.connect(gain);
+        gain.connect(ctx.destination);
+        return { ctx: ctx, source: source, proc: proc, gain: gain, chunks: chunks, sampleRate: ctx.sampleRate || 48000, total: function () { return total; } };
+      } catch (_) { return null; }
+    }
+
+    function stopPcmCapture() {
+      const cap = pcmCapture;
+      pcmCapture = null;
+      if (!cap) return null;
+      try { cap.proc.onaudioprocess = null; } catch (_) {}
+      try { cap.source.disconnect(); } catch (_) {}
+      try { cap.proc.disconnect(); } catch (_) {}
+      try { cap.gain.disconnect(); } catch (_) {}
+      const sr = cap.sampleRate || 48000;
+      try { cap.ctx.close(); } catch (_) {}
+      if (!cap.chunks || !cap.chunks.length) return null;
+      let total = 0;
+      for (let i = 0; i < cap.chunks.length; i++) total += cap.chunks[i].length;
+      if (total < Math.floor(sr * 0.25)) return null;
+      const merged = new Float32Array(total);
+      let off = 0;
+      for (let i = 0; i < cap.chunks.length; i++) { merged.set(cap.chunks[i], off); off += cap.chunks[i].length; }
+      try { return encodeWav16kMono(merged, sr); } catch (_) { return null; }
     }
 
     async function sendAudioToWhisper(rawBlob, mimeType) {
@@ -3919,7 +3968,8 @@
           try { vst = await nativeVoice.status(); } catch (_) { vst = null; }
           if (vst && vst.installed) {
             try {
-              const localPrep = await prepareWhisperBlob(rawBlob, mimeType, true);
+              const alreadyWav = /wav/i.test(mimeType || rawBlob.type || "");
+              const localPrep = alreadyWav ? { blob: rawBlob, mime: "audio/wav" } : await prepareWhisperBlob(rawBlob, mimeType, true);
               const localB64 = await blobToBase64(localPrep.blob);
               const tr = nativeVoice.sttTranscribe(localB64, vst.model_dir || "");
               if (tr && tr.ok) {
@@ -3938,7 +3988,7 @@
                   return;
                 }
               } else if (!isNetworkUsable()) {
-                throw new Error((tr && tr.error) || "Offline STT failed");
+                throw new Error("STT offline: " + ((tr && tr.error) || "không nhận dạng được"));
               }
             } catch (localErr) {
               if (!isNetworkUsable()) throw localErr;
@@ -3948,8 +3998,10 @@
               ? "Chưa cài gói Voice STT offline — vào Cài đặt → 📦 Gói để tải (~34 MB)."
               : "Offline STT pack not installed — open Settings → 📦 Packs to download (~34 MB).");
           }
-        } else if (!isNetworkUsable() && typeof nativeVoice === "object" && nativeVoice !== null) {
-          throw new Error("Chưa cài gói Voice STT offline — vào Cài đặt → 📦 Gói để tải (~34 MB).");
+        } else if (!isNetworkUsable()) {
+          throw new Error(nativeVoice
+            ? "Cầu nối Voice Offline chưa sẵn sàng (cần APK v2.3.12+)."
+            : "Voice Offline native bridge unavailable (cần APK v2.3.12+).");
         }
         const prepared = await prepareWhisperBlob(rawBlob, mimeType);
         const audioB64 = await blobToBase64(prepared.blob);
@@ -4149,6 +4201,7 @@
         recChunks = [];
         activeRecorder = null;
         isRecording = false;
+        const pcmWav = stopPcmCapture();
         stopStreamTracks();
         syncVoiceButtons();
 
@@ -4156,7 +4209,8 @@
           stopHandsFreeMode(vt.hfIdlePause, "");
           return;
         }
-        const rawBlob = new Blob(chunks, { type: mimeUsed });
+        const rawBlob = pcmWav || new Blob(chunks, { type: mimeUsed });
+        const rawMime = pcmWav ? "audio/wav" : mimeUsed;
         if (dur < 450 || rawBlob.size < 400) {
           if (handsFreeMode) stopHandsFreeMode(vt.hfIdlePause, "");
           else {
@@ -4166,12 +4220,14 @@
           return;
         }
         if (!ttsEnabled && !handsFreeMode) resumeBgAudio();
-        sendAudioToWhisper(rawBlob, mimeUsed);
+        sendAudioToWhisper(rawBlob, rawMime);
       };
 
       try {
+        if (!isNetworkUsable()) pcmCapture = startPcmCapture(activeStream);
         activeRecorder.start();
       } catch (_) {
+        stopPcmCapture();
         isRecording = false;
         activeRecorder = null;
         stopStreamTracks();
