@@ -254,15 +254,15 @@
     for (let x = 0; x < W; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
     for (let y = 0; y < H; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
 
-    const topPad = CAPTURE ? (portrait ? 175 : 88) : (portrait ? 10 : 18);
-    const botPad = CAPTURE ? (portrait ? 285 : 148) : (portrait ? 10 : 18);
+    const topPad = CAPTURE ? (portrait ? 182 : 88) : (portrait ? 10 : 18);
+    const botPad = CAPTURE ? (portrait ? 385 : 152) : (portrait ? 10 : 18);
     const sidePad = portrait ? 12 : 28;
     const availW = W - sidePad * 2;
     const availH = Math.max(240, H - topPad - botPad);
 
-    const kpiH = portrait ? 58 : 70;
-    const mathBarH = portrait ? 38 : 48;
-    const gap = portrait ? 8 : 14;
+    const kpiH = CAPTURE && portrait ? 92 : (portrait ? 58 : 70);
+    const mathBarH = CAPTURE && portrait ? 52 : (portrait ? 38 : 48);
+    const gap = portrait ? 10 : 14;
 
     // 1. Top KPI Bar
     const kpiItems = [
@@ -280,15 +280,16 @@
       ctx.strokeStyle = k.col;
       ctx.lineWidth = 1.5;
       ctx.stroke();
+      const capPort = CAPTURE && portrait;
       ctx.fillStyle = "#94a3b8";
-      ctx.font = `800 ${portrait ? 8.5 : 11}px Inter, sans-serif`;
-      ctx.fillText(k.label, kx + (portrait ? 7 : 12), topPad + (portrait ? 14 : 19), kw - 12);
+      ctx.font = `800 ${capPort ? 14 : (portrait ? 8.5 : 11)}px Inter, sans-serif`;
+      ctx.fillText(k.label, kx + (portrait && !capPort ? 7 : 12), topPad + (capPort ? 22 : (portrait ? 14 : 19)), kw - 16);
       ctx.fillStyle = k.col;
-      ctx.font = `900 ${portrait ? 13.5 : 21}px Inter, sans-serif`;
-      ctx.fillText(k.val, kx + (portrait ? 7 : 12), topPad + (portrait ? 34 : 45), kw - 12);
+      ctx.font = `900 ${capPort ? 25 : (portrait ? 13.5 : 21)}px Inter, sans-serif`;
+      ctx.fillText(k.val, kx + (portrait && !capPort ? 7 : 12), topPad + (capPort ? 56 : (portrait ? 34 : 45)), kw - 16);
       ctx.fillStyle = "#cbd5e1";
-      ctx.font = `600 ${portrait ? 8 : 11}px Inter, sans-serif`;
-      ctx.fillText(k.sub, kx + (portrait ? 7 : 12), topPad + kpiH - (portrait ? 7 : 9), kw - 12);
+      ctx.font = `600 ${capPort ? 13 : (portrait ? 8 : 11)}px Inter, sans-serif`;
+      ctx.fillText(k.sub, kx + (portrait && !capPort ? 7 : 12), topPad + kpiH - (capPort ? 12 : (portrait ? 7 : 9)), kw - 16);
     });
 
     // 2. Main Split Stage (Left: Cutaway Pump + Force Main + Surge Tank + Valve | Right: Pump/System Curve + Pressure Trace)
@@ -690,9 +691,9 @@
       if (typeof o.hs !== "number") { state.targetHs = meta.hs; state.hs = meta.hs; if (hsSlider) hsSlider.value = String(meta.hs); }
       if (typeof o.vfd !== "number") { state.targetVfd = meta.vfd; state.vfd = meta.vfd; if (vfdSlider) vfdSlider.value = String(meta.vfd); }
       if (typeof o.surgeTank !== "boolean") state.surgeTank = meta.surgeTank;
-      if (!o.pill && capPill) capPill.textContent = meta.pill;
-      if (!o.sub && capSub) capSub.textContent = meta.sub;
-      if (!o.caption && capMain) capMain.textContent = meta.caption;
+      if (!CAPTURE && !o.pill && capPill) capPill.textContent = meta.pill;
+      if (!CAPTURE && !o.sub && capSub) capSub.textContent = meta.sub;
+      if (!CAPTURE && !o.caption && capMain) capMain.textContent = meta.caption;
     }
     if (typeof o.tc === "number") { state.targetTc = Math.max(0.3, Math.min(10.0, o.tc)); if (o.instant) state.tc = state.targetTc; if (tcSlider) tcSlider.value = String(state.targetTc); }
     if (typeof o.hs === "number") { state.targetHs = Math.max(-7.5, Math.min(3.0, o.hs)); if (o.instant) state.hs = state.targetHs; if (hsSlider) hsSlider.value = String(state.targetHs); }

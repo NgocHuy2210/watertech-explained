@@ -193,14 +193,14 @@
     for (let x = 0; x < W; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
     for (let y = 0; y < H; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
 
-    const topPad = CAPTURE ? (portrait ? 175 : 88) : (portrait ? 10 : 18);
-    const botPad = CAPTURE ? (portrait ? 285 : 148) : (portrait ? 10 : 18);
+    const topPad = CAPTURE ? (portrait ? 182 : 88) : (portrait ? 10 : 18);
+    const botPad = CAPTURE ? (portrait ? 385 : 152) : (portrait ? 10 : 18);
     const sidePad = portrait ? 12 : 28;
     const availW = W - sidePad * 2;
     const availH = Math.max(240, H - topPad - botPad);
-    const kpiH = portrait ? 58 : 70;
-    const mathBarH = portrait ? 38 : 48;
-    const gap = portrait ? 8 : 14;
+    const kpiH = CAPTURE && portrait ? 92 : (portrait ? 60 : 70);
+    const mathBarH = CAPTURE && portrait ? 52 : (portrait ? 38 : 48);
+    const gap = portrait ? 10 : 14;
 
     // 1. Top 4 Dual-Unit KPI Cards
     const kpiItems = [
@@ -218,15 +218,16 @@
       ctx.strokeStyle = k.col;
       ctx.lineWidth = 1.5;
       ctx.stroke();
+      const capPort = CAPTURE && portrait;
       ctx.fillStyle = "#94a3b8";
-      ctx.font = `800 ${portrait ? 10 : 11}px Inter, sans-serif`;
-      ctx.fillText(k.label, kx + 12, topPad + 19, kw - 20);
+      ctx.font = `800 ${capPort ? 14 : (portrait ? 8.5 : 11)}px Inter, sans-serif`;
+      ctx.fillText(k.label, kx + (portrait && !capPort ? 7 : 12), topPad + (capPort ? 22 : (portrait ? 14 : 19)), kw - 16);
       ctx.fillStyle = k.col;
-      ctx.font = `900 ${portrait ? 17 : 21}px Inter, sans-serif`;
-      ctx.fillText(k.val, kx + 12, topPad + 45, kw - 20);
+      ctx.font = `900 ${capPort ? 25 : (portrait ? 14 : 21)}px Inter, sans-serif`;
+      ctx.fillText(k.val, kx + (portrait && !capPort ? 7 : 12), topPad + (capPort ? 56 : (portrait ? 35 : 45)), kw - 16);
       ctx.fillStyle = "#cbd5e1";
-      ctx.font = `600 ${portrait ? 9.5 : 11}px Inter, sans-serif`;
-      ctx.fillText(k.sub, kx + 12, topPad + kpiH - 9, kw - 20);
+      ctx.font = `600 ${capPort ? 13 : (portrait ? 8.5 : 11)}px Inter, sans-serif`;
+      ctx.fillText(k.sub, kx + (portrait && !capPort ? 7 : 12), topPad + kpiH - (capPort ? 12 : (portrait ? 7 : 9)), kw - 16);
     });
 
     // 2. Main Visual Split (Left: Visual Proof Stage | Right: Live Breakdown & Exam Trap Shield)
@@ -506,9 +507,9 @@
       if (typeof o.dIn !== "number") { state.targetDIn = meta.dIn; state.dIn = meta.dIn; if (dSlider) dSlider.value = String(meta.dIn); }
       if (typeof o.hFt !== "number") { state.targetHFt = meta.hFt; state.hFt = meta.hFt; if (hSlider) hSlider.value = String(meta.hFt); }
       if (typeof o.qGpm !== "number") { state.targetQGpm = meta.qGpm; state.qGpm = meta.qGpm; if (qSlider) qSlider.value = String(meta.qGpm); }
-      if (!o.pill && capPill) capPill.textContent = meta.pill;
-      if (!o.sub && capSub) capSub.textContent = meta.sub;
-      if (!o.caption && capMain) capMain.textContent = meta.caption;
+      if (!CAPTURE && !o.pill && capPill) capPill.textContent = meta.pill;
+      if (!CAPTURE && !o.sub && capSub) capSub.textContent = meta.sub;
+      if (!CAPTURE && !o.caption && capMain) capMain.textContent = meta.caption;
     }
     if (typeof o.dIn === "number") { state.targetDIn = Math.max(4, Math.min(60, o.dIn)); if (o.instant) state.dIn = state.targetDIn; if (dSlider) dSlider.value = String(state.targetDIn); }
     if (typeof o.hFt === "number") { state.targetHFt = Math.max(10, Math.min(500, o.hFt)); if (o.instant) state.hFt = state.targetHFt; if (hSlider) hSlider.value = String(state.targetHFt); }
