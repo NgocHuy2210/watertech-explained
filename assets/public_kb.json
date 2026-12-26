@@ -1,8 +1,8 @@
 {
-  "version": "1.11",
+  "version": "1.12",
   "channel": "@WaterTechExplained",
   "site_url": "https://watertechexplained.tech/",
-  "card_count": 150,
+  "card_count": 185,
   "cards": [
     {
       "id": "TB-01",
@@ -6159,6 +6159,2192 @@
         "Một số giáo trình cấp thoát nước & thủy lực Việt Nam"
       ],
       "lab_url": "simulations/pipe_tank_head_math_lab.html"
+    },
+    {
+      "id": "LAB-PUMP_HAMMER_NPSH_LAB",
+      "category": "interactive_lab",
+      "title": "Interactive Lab #24: Water Hammer (Joukowsky), Pump Cavitation (NPSH) & VFD Affinity Curve",
+      "title_vi": "Mô phỏng Lab #24: Thủy kích Búa nước (Joukowsky), Xâm thực Bơm (NPSH) & Biến tần VFD",
+      "summary": "Simulate 0.5-second check-valve slams generating +19.3 bar Joukowsky shockwaves above PN16 limits, drop suction wet-well levels until cold 25°C sewage boils at the impeller eye (NPSHa < NPSHr), install an ASME N2 bladder surge vessel + 8s slow-close valve to cut peak surge >75%, and trim VFD speed from 50 Hz to 40 Hz to slash shaft power by nearly 50% (P proportional to N^3).",
+      "summary_vi": "Mô phỏng trực tiếp hiện tượng đóng sập van 0,5 giây sinh sóng xung kích Joukowsky >21 bar làm vỡ ống PN16, hạ mực nước hố thu gây xâm thực sôi nguội ở mắt cánh bơm (NPSHa < NPSHr), lắp bình tích áp N2 + đóng chậm 8 giây giảm xung >75%, và điều chỉnh biến tần VFD 50→40 Hz giảm gần một nửa điện năng theo định luật lập phương.",
+      "constants": "Tc = 2L/a (1.14 s for 600 m DI pipe); ΔH = a·Δv/g; NPSHa >= NPSHr + 0.6 m; VFD 40 Hz = 51.2% shaft power",
+      "constants_vi": "Tc = 2L/a (1,14 giây với ống gang 600 m); ΔH = a·Δv/g; NPSHa ≥ NPSHr + 0,6 m; VFD 40 Hz = 51,2% công suất trục",
+      "lab_url": "simulations/pump_hammer_npsh_lab.html",
+      "intl_refs": [
+        "Metcalf & Eddy 5th Ed (Wastewater Engineering: Treatment and Resource Recovery)",
+        "Hydraulic Institute ANSI/HI 9.6.1 (Rotodynamic Pumps — NPSH Margin)",
+        "AWWA M11 Surge Control"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam",
+        "TCVN 7957:2023 (Thoát nước — Mạng lưới và công trình bên ngoài)"
+      ],
+      "tags": [
+        "water hammer",
+        "joukowsky",
+        "cavitation",
+        "npsha",
+        "npshr",
+        "vfd",
+        "affinity",
+        "surge tank",
+        "bua nuoc",
+        "xam thuc",
+        "dwg-24",
+        "interactive",
+        "lab",
+        "24",
+        "water",
+        "hammer",
+        "pump",
+        "npsh",
+        "curve",
+        "mo",
+        "phong",
+        "thuy",
+        "kich",
+        "bua",
+        "nuoc",
+        "xam",
+        "thuc",
+        "bom",
+        "bien",
+        "tan",
+        "tc",
+        "2l"
+      ],
+      "edges": {
+        "upstream": [
+          "TB-138",
+          "TB-139",
+          "TB-140",
+          "TB-141"
+        ],
+        "failures": [
+          "PRO-HYD-01",
+          "PRO-HYD-05",
+          "PRO-HYD-06"
+        ],
+        "controls": [
+          "TB-143",
+          "PRO-ME-04"
+        ],
+        "related_lab": [
+          "TB-65",
+          "TB-77",
+          "TB-78"
+        ]
+      }
+    },
+    {
+      "id": "LAB-PIPE_TANK_HEAD_MATH_LAB",
+      "category": "interactive_lab",
+      "title": "Interactive Lab #25: Visual 0.785 D² Pipe/Tank Volume, Hydrostatic Head (2.31 ft/PSI) & Pump Power",
+      "title_vi": "Mô phỏng Lab #25: Trực quan 0,785 D², Thể tích Ống/Bể & Cột áp Thủy tĩnh (2,31 ft/PSI · 10,2 m/bar)",
+      "summary": "See visually why a circle covers 78.5% of its bounding D×D square (0.785 D²) and why doubling pipe diameter quadruples flow area (4×), why hydrostatic pressure depends solely on vertical water depth (10.2 m/bar or 2.31 ft/PSI) regardless of tank width, and trace water horsepower to brake horsepower and kW in dual SI and US customary units.",
+      "summary_vi": "Trực quan hóa vì sao hình tròn chiếm đúng 78,5% hình vuông ngoại tiếp D×D (0,785 D²) và tăng đường kính gấp đôi làm diện tích tăng gấp 4 lần, vì sao áp suất đáy chỉ phụ thuộc chiều cao cột nước (10,2 m/bar · 2,31 ft/PSI) bất kể bề rộng bể, cùng chuỗi tính công suất bơm WHP → BHP → kW.",
+      "constants": "Area = 0.785·D²; 1 ft³ = 7.48 US gal; 1 PSI = 2.31 ft head; 1 bar = 10.2 m head; P(kW) = Q·H/(367·η)",
+      "constants_vi": "A = 0,785·D²; 1 bar = 10,2 m cột nước; 1 PSI = 2,31 ft; Vận tốc tự làm sạch ống 0,6–2,0 m/s",
+      "lab_url": "simulations/pipe_tank_head_math_lab.html",
+      "intl_refs": [
+        "US EPA / Sacramento State Operator Training Manual",
+        "ABC Operator Formula Sheet"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam",
+        "TCVN 7957:2023 (Thoát nước — Mạng lưới và công trình bên ngoài)"
+      ],
+      "tags": [
+        "0.785",
+        "pipe volume",
+        "hydrostatic head",
+        "2.31",
+        "10.2",
+        "psi",
+        "bar",
+        "whp",
+        "bhp",
+        "dwg-25",
+        "dien tich ong",
+        "interactive",
+        "lab",
+        "25",
+        "visual",
+        "pipe",
+        "tank",
+        "volume",
+        "hydrostatic",
+        "head",
+        "ft",
+        "pump",
+        "power",
+        "mo",
+        "phong",
+        "truc",
+        "quan",
+        "785",
+        "the",
+        "tich",
+        "ong",
+        "be"
+      ],
+      "edges": {
+        "upstream": [
+          "TB-142",
+          "TB-146"
+        ],
+        "controls": [
+          "PRO-HYD-03",
+          "PRO-HYD-10"
+        ],
+        "related_lab": [
+          "EX-02",
+          "TB-44",
+          "TB-47"
+        ]
+      }
+    },
+    {
+      "id": "LAB-COAGULATION_LAMELLA_LAB",
+      "category": "interactive_lab",
+      "title": "Interactive Lab #26: Coagulation Jar Test Zeta Potential Charge Reversal & 60° Lamella Clarifier",
+      "title_vi": "Mô phỏng Lab #26: Keo tụ Jar Test Thế Zeta Đảo điện tích & Bể lắng Tấm nghiêng Lamella 60°",
+      "summary": "Test 6-beaker PAC dosing from 0 to 260 mg/L to see negative clay colloids (-30 mV) neutralize at 0 mV (80 mg/L, crystal clear) then invert to +15 mV milky restabilization if overdosed. Switch to 60° Lamella inclined plates (Hazen A_eff = N·A·cos θ), observe 40° plate sludge clogging, and run a 700 m³/d industrial heavy-metal shield.",
+      "summary_vi": "Thử nghiệm Jar Test 6 cốc với liều PAC từ 0→260 mg/L: hạt keo âm (-30 mV) trung hòa tại 0 mV (80 mg/L trong vắt) rồi đảo dấu thành +15 mV đục trắng nếu châm quá liều. So sánh bể lắng Lamella nghiêng 60° (diện tích Hazen A_eff = N·A·cos θ), bẫy nghẹt bùn dưới 55° và lá chắn kim loại nặng trạm KCN 700 m³/ngày.",
+      "constants": "Optimal Zeta ≈ 0 mV (PAC 60–115 mg/L); Overdose >180 mg/L → +15 mV milky; Lamella A_eff = N·A·cos(60°); Self-clean angle >=55–60°",
+      "constants_vi": "Thế Zeta tối ưu ≈ 0 mV (PAC 60–115 mg/L); Quá liều >180 mg/L → +15 mV đục trắng; Góc Lamella tự trượt ≥ 55°–60°",
+      "lab_url": "simulations/coagulation_lamella_lab.html",
+      "intl_refs": [
+        "Metcalf & Eddy 5th Ed (Wastewater Engineering: Treatment and Resource Recovery)",
+        "AWWA M37 (Operational Control of Coagulation and Filtration Processes)",
+        "WEF MOP 8 (Design of Water Resource Recovery Facilities)"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam",
+        "QCVN 40:2025/BTNMT (TT 06/2025/TT-BTNMT)"
+      ],
+      "tags": [
+        "jar test",
+        "coagulation",
+        "zeta potential",
+        "charge reversal",
+        "pac",
+        "lamella",
+        "60 deg",
+        "hazen",
+        "keo tu",
+        "tam lang",
+        "dwg-26",
+        "interactive",
+        "lab",
+        "26",
+        "jar",
+        "test",
+        "zeta",
+        "potential",
+        "charge",
+        "reversal",
+        "60",
+        "clarifier",
+        "mo",
+        "phong",
+        "keo",
+        "tu",
+        "the",
+        "dao",
+        "dien",
+        "tich",
+        "be",
+        "lang"
+      ],
+      "edges": {
+        "upstream": [
+          "TB-128",
+          "TB-129",
+          "TB-130",
+          "TB-149"
+        ],
+        "failures": [
+          "PRO-CHEM-01",
+          "PRO-CHEM-02",
+          "PRO-CHEM-03"
+        ],
+        "standards": [
+          "TB-145",
+          "PRO-VN26-02"
+        ],
+        "related_lab": [
+          "TB-48",
+          "TB-131",
+          "TB-132"
+        ]
+      }
+    },
+    {
+      "id": "LAB-BREAKPOINT_CHLORINE_PH_LAB",
+      "category": "interactive_lab",
+      "title": "Interactive Lab #27: Breakpoint Chlorination (7.6:1), HOCl pKa 7.5 & pH/Alkalinity/Hardness/LSI",
+      "title_vi": "Mô phỏng Lab #27: Điểm gãy Clo hóa (7,6:1), Phân ly HOCl pKa 7,5 & pH · Độ kiềm · Độ cứng · LSI",
+      "summary": "Trace all 4 zones of the Breakpoint Chlorination curve to understand why adding more chlorine in Zone 3 makes residual DROP while destroying ammonia (7.6:1 stoichiometric, ~10:1 field). Adjust pH across pKa 7.5 to see disinfecting HOCl collapse into weak OCl- above pH 8.0, and test Langelier Saturation Index (LSI) scaling vs. corrosion.",
+      "summary_vi": "Theo dõi đủ 4 vùng đường cong Điểm gãy Clo hóa để hiểu vì sao ở Vùng 3 càng châm thêm Clo thì Clo dư càng TỤT khi phá hủy Amoni (7,6:1 lý thuyết, ~10:1 thực tế). Kéo pH qua mốc pKa 7,5 thấy HOCl diệt khuẩn mạnh sụp giảm sang OCl- yếu khi pH >8,0 và kiểm tra chỉ số đóng cặn/ăn mòn LSI.",
+      "constants": "Breakpoint = 7.6×NH3-N (field 8–10×); HOCl pKa = 7.5 (pH 6.5→91%, pH 7.5→50%, pH 8.5→9%); LSI = pH − pHs",
+      "constants_vi": "Điểm gãy = 7,6×NH3-N (thực tế 8–10×); pKa HOCl = 7,5 (pH 6,5→91%, pH 8,5→9%); LSI >0 đóng cặn, <0 ăn mòn",
+      "lab_url": "simulations/breakpoint_chlorine_ph_lab.html",
+      "intl_refs": [
+        "Metcalf & Eddy 5th Ed (Wastewater Engineering: Treatment and Resource Recovery)",
+        "US EPA / Sacramento State Operator Training Manual",
+        "AWWA Water Chlorination Manual"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam",
+        "QCVN 14:2025/BTNMT (TT 05/2025/TT-BTNMT)"
+      ],
+      "tags": [
+        "breakpoint",
+        "chlorination",
+        "7.6",
+        "hocl",
+        "ocl",
+        "pka 7.5",
+        "alkalinity",
+        "hardness",
+        "lsi",
+        "diem gay clo",
+        "dwg-27",
+        "interactive",
+        "lab",
+        "27",
+        "pka",
+        "7.5",
+        "ph",
+        "mo",
+        "phong",
+        "diem",
+        "gay",
+        "clo",
+        "hoa",
+        "phan",
+        "ly",
+        "do",
+        "kiem",
+        "cung",
+        "nh3",
+        "field",
+        "10",
+        "6.5"
+      ],
+      "edges": {
+        "upstream": [
+          "TB-133",
+          "TB-134",
+          "TB-135",
+          "TB-136"
+        ],
+        "failures": [
+          "PRO-CHEM-09",
+          "PRO-CHEM-10"
+        ],
+        "standards": [
+          "TB-144",
+          "TB-148"
+        ],
+        "related_lab": [
+          "TB-17",
+          "TB-107"
+        ]
+      }
+    },
+    {
+      "id": "TB-128",
+      "category": "pre_treatment",
+      "title": "Zeta Potential & Charge Reversal: Why Over-Dosing PAC Turns Clarified Water Milky",
+      "title_vi": "Thế Zeta & Đảo Điện Tích: Vì Sao Châm Quá Liều PAC Làm Nước Đục Trắng Hơn",
+      "summary": "Suspended clay, silt, and dye colloids carry a negative surface charge (-25 to -35 mV) that keeps them mutually repelling. Coagulants (Al3+/PAC/Fe3+) compress the electrical double layer toward 0 mV so van der Waals forces clump particles. Overdosing coagulant coats particles with excess positive cations, flipping Zeta Potential to +10 to +20 mV so colloids repel positively again (restabilization).",
+      "summary_vi": "Các hạt keo đất sét, dầu mỡ và màu trong nước thải mang điện tích bề mặt âm (-25 đến -35 mV) nên đẩy nhau không chịu lắng. Phèn nhôm/PAC/sắt trung hòa điện tích về gần 0 mV giúp lực hút van der Waals gom thành bông cặn. Nếu châm quá liều, ion dương phủ kín hạt keo làm đảo thế Zeta sang +10 đến +20 mV, các hạt lại đẩy nhau thành mây đục trắng sữa.",
+      "constants": "Raw colloids: -25 to -35 mV; Optimal sweep/charge-neutralization: -5 to +2 mV (PAC 60-115 mg/L); Charge reversal: >+10 mV",
+      "constants_vi": "Keo tự nhiên: -25 đến -35 mV; Vùng tối ưu: -5 đến +2 mV (PAC 60–115 mg/L); Đảo điện tích: >+10 mV đục trắng",
+      "lab_url": "simulations/coagulation_lamella_lab.html",
+      "intl_refs": [
+        "Metcalf & Eddy 5th Ed (Wastewater Engineering: Treatment and Resource Recovery)",
+        "AWWA M37 (Operational Control of Coagulation and Filtration Processes)"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "tags": [
+        "zeta potential",
+        "charge reversal",
+        "restabilization",
+        "pac overdose",
+        "milky water",
+        "the zeta",
+        "dao dien tich",
+        "keo tu",
+        "zeta",
+        "potential",
+        "charge",
+        "reversal",
+        "why",
+        "over",
+        "dosing",
+        "pac",
+        "turns",
+        "clarified",
+        "water",
+        "milky",
+        "the",
+        "dao",
+        "dien",
+        "tich",
+        "vi",
+        "sao",
+        "cham",
+        "qua",
+        "lieu",
+        "lam",
+        "nuoc",
+        "duc"
+      ],
+      "edges": {
+        "upstream": [
+          "TB-129",
+          "TB-132"
+        ],
+        "controls": [
+          "TB-149",
+          "TB-131"
+        ],
+        "related_lab": [
+          "TB-48",
+          "LAB-COAGULATION_LAMELLA_LAB",
+          "PRO-CHEM-01"
+        ]
+      }
+    },
+    {
+      "id": "TB-129",
+      "category": "pre_treatment",
+      "title": "Rapid Flash Mix (G = 700-1000 s⁻¹) vs. Tapered Flocculation (G = 20-50 s⁻¹) & Camp Number Gt",
+      "title_vi": "Khuấy Nhanh Tạo Keo (G = 700–1000 s⁻¹) vs. Khuấy Chậm Tạo Bông (G = 20–50 s⁻¹) & Chỉ Số Gt",
+      "summary": "Coagulation demands intense 30-60 second flash mixing (G = 700-1,000 s⁻¹) to disperse hydrolyzing metal salts uniformly before hydroxide precipitates complete within seconds. Flocculation requires gentle tapered mixing (G stepping down 60 → 40 → 20 s⁻¹ over 15-30 min, Camp number Gt = 20,000-100,000) to promote collisions without shearing delicate polymer-bridged flocs.",
+      "summary_vi": "Quá trình keo tụ cần khuấy trộn cực nhanh 30–60 giây (G = 700–1.000 s⁻¹) để muối nhôm/sắt phân tán đều trước khi thủy phân xong. Tiếp theo, tạo bông cần khuấy chậm giảm dần theo bậc (G giảm 60 → 40 → 20 s⁻¹ trong 15–30 phút, chỉ số Gt = 20.000–100.000) để các bông cặn va chạm kết dính lớn dần mà không bị cánh khuấy xé nát.",
+      "constants": "Rapid mix: G = 700-1,000 s⁻¹, t = 20-60 s; Flocculation: G = 20-50 s⁻¹, t = 15-30 min, Gt = 2×10^4 to 10^5",
+      "constants_vi": "Khuấy nhanh: G = 700–1.000 s⁻¹, t = 20–60 giây; Khuấy chậm tạo bông: G = 20–50 s⁻¹, t = 15–30 phút, Gt = 20.000–100.000",
+      "lab_url": "simulations/coagulation_lamella_lab.html",
+      "intl_refs": [
+        "Metcalf & Eddy 5th Ed (Wastewater Engineering: Treatment and Resource Recovery)",
+        "AWWA M37 (Operational Control of Coagulation and Filtration Processes)",
+        "WEF MOP 8 (Design of Water Resource Recovery Facilities)"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam",
+        "TCVN 7957:2023 (Thoát nước — Mạng lưới và công trình bên ngoài)"
+      ],
+      "tags": [
+        "g value",
+        "velocity gradient",
+        "flash mix",
+        "flocculation",
+        "camp number",
+        "gt",
+        "floc shear",
+        "khuay nhanh",
+        "tao bong",
+        "rapid",
+        "flash",
+        "mix",
+        "700",
+        "1000",
+        "vs.",
+        "tapered",
+        "20",
+        "50",
+        "camp",
+        "number",
+        "khuay",
+        "nhanh",
+        "tao",
+        "keo",
+        "cham",
+        "bong",
+        "chi",
+        "so",
+        "000",
+        "60",
+        "15",
+        "30"
+      ],
+      "edges": {
+        "related_lab": [
+          "TB-48",
+          "LAB-COAGULATION_LAMELLA_LAB",
+          "TB-128"
+        ]
+      }
+    },
+    {
+      "id": "TB-130",
+      "category": "hydraulics",
+      "title": "Hazen Settling Law & Why Lamella Inclined Plates Must Be 55°–60° (Never 40°)",
+      "title_vi": "Định Luật Lắng Hazen & Vì Sao Tấm Lắng Lamella Bắt Buộc Nghiêng 55°–60° (Không Dùng 40°)",
+      "summary": "By Hazen's Law, discrete settling efficiency depends strictly on horizontal projected area (Q/A), not tank depth. Stacking inclined plates multiplies projected area by A_eff = N·W·L·cos(θ) and shrinks particle drop distance from 3.5 m to 5 cm, cutting clarifier footprint 70-85%. Plates must be angled at 55°–60°: gentler 40° plates have larger cos(θ) on paper but hydroxide sludge stops sliding and plugs the channels solid.",
+      "summary_vi": "Theo định luật Hazen, hiệu suất lắng phụ thuộc diện tích hình chiếu ngang (Q/A) chứ không phụ thuộc chiều sâu bể. Xếp nhiều tấm nghiêng nhân diện tích lắng lên A_eff = N·W·L·cos(θ) và rút quãng đường rơi của bông bùn từ 3,5 m xuống chỉ còn 5 cm, giảm 70–85% diện tích đất. Bắt buộc đặt góc 55°–60° vì góc 40° dù có cos(θ) lớn hơn nhưng bùn keo tụ không tự trượt xuống được và sẽ gây tắc cứng tấm lắng.",
+      "constants": "A_eff = N·W·L·cos(θ); Plate spacing = 50 mm; Self-cleaning angle θ >= 55°-60°; Hazen SOR = 0.5-1.5 m³/m²·h; Footprint saved 70-85%",
+      "constants_vi": "A_eff = N·W·L·cos(θ); Khoảng cách tấm 50 mm; Góc tự làm sạch ≥ 55°–60°; SOR Hazen 0,5–1,5 m/h; Tiết kiệm 70–85% diện tích",
+      "lab_url": "tools/lamella-clarifier-sor-sizing-calculator.html",
+      "intl_refs": [
+        "Metcalf & Eddy 5th Ed (Wastewater Engineering: Treatment and Resource Recovery)",
+        "WEF MOP 8 (Design of Water Resource Recovery Facilities)"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam",
+        "TCVN 7957:2023 (Thoát nước — Mạng lưới và công trình bên ngoài)"
+      ],
+      "tags": [
+        "hazen",
+        "lamella",
+        "inclined plate",
+        "60 degree",
+        "self cleaning",
+        "plate plugging",
+        "tam lang nghieng",
+        "goc 60 do",
+        "settling",
+        "law",
+        "why",
+        "inclined",
+        "plates",
+        "must",
+        "be",
+        "55",
+        "60",
+        "never",
+        "40",
+        "dinh",
+        "luat",
+        "lang",
+        "vi",
+        "sao",
+        "tam",
+        "bat",
+        "buoc",
+        "nghieng",
+        "khong",
+        "dung",
+        "eff",
+        "cos"
+      ],
+      "edges": {
+        "upstream": [
+          "TB-128",
+          "TB-129"
+        ],
+        "controls": [
+          "TB-131",
+          "PRO-COMM-09"
+        ]
+      }
+    },
+    {
+      "id": "TB-131",
+      "category": "pre_treatment",
+      "title": "Flocculant Polymers: Anionic vs. Cationic Selection, Make-Down Aging & Shear Sensitivity",
+      "title_vi": "Chọn Polymer Trợ Keo Tụ (Anion vs. Cation), Thời Gian Chín Dung Dịch & Tránh Cắt Mạch",
+      "summary": "Anionic polyacrylamide (0.5-2.0 mg/L) bridges positively conditioned PAC/alum flocs during clarification; cationic polymer (3-8 kg/t DS) neutralizes negatively charged biological sludge during mechanical dewatering. Dry powder must hydrate 45-60 min at 0.05-0.2% concentration and be pumped with low-shear progressive-cavity pumps — high-RPM centrifugal pumps shred long polymer chains.",
+      "summary_vi": "Polymer Anion (0,5–2,0 mg/L) dùng tạo cầu nối bông cặn lớn ở bể lắng hóa lý sau PAC/phèn; Polymer Cation (3–8 kg/tấn bùn khô) dùng trung hòa bùn sinh học mang điện âm trước máy ép bùn. Bột polymer cần pha 0,05–0,2% và khuấy chậm ủ chín 45–60 phút; tuyệt đối dùng bơm màng/trục vít tốc độ chậm để không cắt đứt mạch polymer dài.",
+      "constants": "Clarification anionic PAM: 0.5-2.0 mg/L; Dewatering cationic PAM: 3-8 kg/t DS; Solution strength 0.05-0.20%; Aging 45-60 min",
+      "constants_vi": "Anion keo tụ: 0,5–2,0 mg/L; Cation ép bùn: 3–8 kg/tấn DS; Nồng độ pha 0,05–0,20%; Thời gian ủ chín 45–60 phút",
+      "lab_url": "simulations/coagulation_lamella_lab.html",
+      "intl_refs": [
+        "Metcalf & Eddy 5th Ed (Wastewater Engineering: Treatment and Resource Recovery)",
+        "AWWA M37 (Operational Control of Coagulation and Filtration Processes)",
+        "WEF Biosolids Dewatering MOP"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "tags": [
+        "polymer",
+        "pam",
+        "anionic",
+        "cationic",
+        "polyacrylamide",
+        "flocculant",
+        "aging",
+        "shear",
+        "tro keo tu",
+        "polymers",
+        "vs.",
+        "selection",
+        "make",
+        "down",
+        "sensitivity",
+        "chon",
+        "tro",
+        "keo",
+        "tu",
+        "anion",
+        "cation",
+        "thoi",
+        "gian",
+        "chin",
+        "dung",
+        "dich",
+        "tranh",
+        "cat",
+        "mach",
+        "clarification",
+        "0.5",
+        "2.0"
+      ],
+      "edges": {
+        "related_lab": [
+          "TB-48",
+          "LAB-COAGULATION_LAMELLA_LAB",
+          "TB-128"
+        ]
+      }
+    },
+    {
+      "id": "TB-132",
+      "category": "pre_treatment",
+      "title": "Coagulant Selection: PAC vs. Alum vs. Ferric Chloride (pH Windows & Alkalinity Demand)",
+      "title_vi": "So Sánh Phèn PAC, Phèn Nhôm Sunfat (Alum) & Phèn Sắt (FeCl₃): Dải pH & Tiêu Hao Độ Kiềm",
+      "summary": "Alum works best in a narrow pH 5.5-7.5 window and consumes ~0.45 mg CaCO3 alkalinity per mg alum. Polyaluminum chloride (PAC) is pre-hydrolyzed, operates across wider pH 5.0-8.5, consumes 50% less alkalinity, and excels in cold water. Ferric chloride (FeCl3) works across pH 4.0-11.0, forms heavier faster-settling flocs, precipitates sulfide odors, and removes phosphorus strongly, though it is corrosive and stains concrete.",
+      "summary_vi": "Phèn nhôm đơn (Alum) đòi hỏi dải pH hẹp 5,5–7,5 và đốt nhiều độ kiềm (~0,45 mg CaCO3/mg phèn). PAC đã tiền thủy phân nên hoạt động rộng từ pH 5,0–8,5, tiêu hao ít độ kiềm hơn một nửa và tạo bông rất tốt. Phèn sắt FeCl₃ hoạt động cực rộng pH 4,0–11,0, bông bùn nặng lắng nhanh, khử mùi H₂S và phốt-pho rất mạnh nhưng ăn mòn cao và gây ố vàng bê tông.",
+      "constants": "Alum pH 5.5-7.5 (0.45 mg Alk/mg); PAC pH 5.0-8.5 (low Alk demand); FeCl3 pH 4.0-11.0 (0.93 mg Alk/mg, heavy floc)",
+      "constants_vi": "Alum pH 5,5–7,5; PAC pH 5,0–8,5 (ít tụt pH, phổ biến nhất); FeCl₃ pH 4,0–11,0 (bông nặng, khử H₂S & TP mạnh)",
+      "lab_url": "simulations/coagulation_lamella_lab.html",
+      "intl_refs": [
+        "Metcalf & Eddy 5th Ed (Wastewater Engineering: Treatment and Resource Recovery)",
+        "AWWA M37 (Operational Control of Coagulation and Filtration Processes)"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "tags": [
+        "pac",
+        "alum",
+        "ferric chloride",
+        "fecl3",
+        "coagulant",
+        "ph window",
+        "alkalinity",
+        "phen nhom",
+        "phen sat",
+        "selection",
+        "vs.",
+        "ferric",
+        "chloride",
+        "ph",
+        "windows",
+        "demand",
+        "so",
+        "sanh",
+        "phen",
+        "nhom",
+        "sunfat",
+        "sat",
+        "fecl",
+        "dai",
+        "tieu",
+        "hao",
+        "do",
+        "kiem",
+        "5.5",
+        "7.5",
+        "0.45",
+        "mg"
+      ],
+      "edges": {
+        "related_lab": [
+          "TB-48",
+          "LAB-COAGULATION_LAMELLA_LAB",
+          "TB-128"
+        ]
+      }
+    },
+    {
+      "id": "TB-133",
+      "category": "nutrient_chemistry",
+      "title": "Breakpoint Chlorination 4 Zones: Why Residual Drops in Zone 3 (7.6:1 Stoichiometry)",
+      "title_vi": "4 Vùng Đường Cong Điểm Gãy Clo Hóa: Vì Sao Clo Dư Tụt Giảm Ở Vùng 3 (Tỷ Lệ 7,6:1)",
+      "summary": "When chlorine is dosed into ammonia-bearing water: Zone 1 satisfies immediate reducing demand (Fe2+, Mn2+, H2S); Zone 2 forms combined chloramines up to 5:1 Cl2:NH3-N; Zone 3 (5:1 to 7.6:1) oxidizes chloramines to harmless N2 gas so measured total chlorine residual paradoxically DROPS as you add more chlorine; Zone 4 (>7.6:1 stoichiometric, ~8-10:1 field) finally builds true free chlorine residual (HOCl/OCl-).",
+      "summary_vi": "Khi châm Clo vào nước còn Amoni: Vùng 1 Clo bị tiêu thụ bởi các chất khử (Fe2+, H2S); Vùng 2 tạo Chloramine kết hợp tăng dần tới tỷ lệ 5:1; Vùng 3 (5:1 đến 7,6:1) Clo phá hủy Chloramine thành khí N2 nên Clo dư đo được bất ngờ TỤT MẠNH dù châm nhiều hơn; Vùng 4 (>7,6:1 lý thuyết, ~8–10:1 thực tế) mới xuất hiện Clo tự do bền vững.",
+      "constants": "Peak combined Cl2 ≈ 5:1 Cl2:NH3-N; Stoichiometric Breakpoint = 7.6:1; Field Breakpoint = 8-10:1",
+      "constants_vi": "Đỉnh Chloramine ≈ 5:1; Điểm gãy lý thuyết = 7,6 mg Cl2/mg NH3-N; Điểm gãy thực tế = 8–10:1",
+      "lab_url": "tools/breakpoint-chlorination-ct-calculator.html",
+      "intl_refs": [
+        "Metcalf & Eddy 5th Ed (Wastewater Engineering: Treatment and Resource Recovery)",
+        "US EPA / Sacramento State Operator Training Manual"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "tags": [
+        "breakpoint",
+        "7.6",
+        "zone 3",
+        "chloramine",
+        "residual drop",
+        "free chlorine",
+        "diem gay clo",
+        "amoni",
+        "chlorination",
+        "zones",
+        "why",
+        "residual",
+        "drops",
+        "in",
+        "zone",
+        "stoichiometry",
+        "vung",
+        "duong",
+        "cong",
+        "diem",
+        "gay",
+        "clo",
+        "hoa",
+        "vi",
+        "sao",
+        "du",
+        "tut",
+        "giam",
+        "ty",
+        "le",
+        "peak",
+        "combined"
+      ],
+      "edges": {
+        "upstream": [
+          "TB-134",
+          "TB-135"
+        ],
+        "failures": [
+          "PRO-CHEM-09",
+          "PRO-CHEM-10"
+        ]
+      }
+    },
+    {
+      "id": "TB-134",
+      "category": "nutrient_chemistry",
+      "title": "HOCl vs. OCl⁻ Dissociation (pKa = 7.5): Why Disinfection Efficiency Plunges Above pH 8.0",
+      "title_vi": "Cân Bằng Phân Ly HOCl / OCl⁻ (pKa = 7,5): Vì Sao Diệt Khuẩn Yếu Hẳn Khi pH > 8,0",
+      "summary": "Free chlorine in water splits between electrically neutral Hypochlorous Acid (HOCl) and negatively charged Hypochlorite Ion (OCl-) with pKa ≈ 7.5 at 20°C. Because bacterial cell walls are negatively charged, neutral HOCl penetrates easily and kills 80-100× faster than repelled OCl-. At pH 6.5 water has 91% HOCl; at pH 7.5 it is 50/50; at pH 8.5 only 9% remains HOCl!",
+      "summary_vi": "Clo tự do trong nước tồn tại ở 2 dạng: axit Hipoclorơ trung hòa điện (HOCl) và ion Hipoclorit mang điện âm (OCl-) với hằng số phân ly pKa ≈ 7,5 ở 20°C. Do màng tế bào vi khuẩn tích điện âm nên HOCl xâm nhập diệt khuẩn mạnh gấp 80–100 lần ion OCl-. Ở pH 6,5 có tới 91% HOCl; pH 7,5 còn 50%; lên pH 8,5 chỉ còn 9% HOCl!",
+      "constants": "pKa = 7.5; %HOCl = 100/(1+10^(pH-7.5)); pH 6.5→91%, pH 7.0→76%, pH 7.5→50%, pH 8.0→24%, pH 8.5→9%",
+      "constants_vi": "pKa = 7,5; pH 6,5 → 91% HOCl; pH 7,0 → 76%; pH 7,5 → 50%; pH 8,0 → 24%; pH 8,5 → chỉ còn 9% HOCl",
+      "lab_url": "simulations/breakpoint_chlorine_ph_lab.html",
+      "intl_refs": [
+        "Metcalf & Eddy 5th Ed (Wastewater Engineering: Treatment and Resource Recovery)",
+        "US EPA / Sacramento State Operator Training Manual"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "tags": [
+        "hocl",
+        "ocl",
+        "pka 7.5",
+        "hypochlorous acid",
+        "ph disinfection",
+        "chlorine",
+        "khu trung",
+        "vs.",
+        "dissociation",
+        "pka",
+        "7.5",
+        "why",
+        "disinfection",
+        "efficiency",
+        "plunges",
+        "above",
+        "ph",
+        "8.0",
+        "can",
+        "bang",
+        "phan",
+        "ly",
+        "vi",
+        "sao",
+        "diet",
+        "khuan",
+        "yeu",
+        "han",
+        "khi",
+        "100",
+        "10",
+        "6.5"
+      ],
+      "edges": {
+        "related_lab": [
+          "TB-17",
+          "TB-107",
+          "LAB-BREAKPOINT_CHLORINE_PH_LAB"
+        ]
+      }
+    },
+    {
+      "id": "TB-135",
+      "category": "nutrient_chemistry",
+      "title": "pH vs. Alkalinity vs. Hardness: Why Three Distinct Water Properties Get Confused",
+      "title_vi": "Phân Biệt pH, Độ Kiềm (Alkalinity) & Độ Cứng (Hardness): Vì Sao Nước pH 7,5 Vẫn Tụt pH",
+      "summary": "pH measures active H+ intensity (acidic vs basic right now). Alkalinity (mg/L as CaCO3, mainly HCO3-) is the chemical shock-absorber capacity that resists pH drops during nitrification or alum dosing. Hardness (Ca2+ + Mg2+ as CaCO3) causes boiler/RO scaling and soap scum. Soft water can read pH 7.5 yet have only 25 mg/L alkalinity and crash violently below pH 5.5 once nitrification starts.",
+      "summary_vi": "pH là thước đo độ axit/bazơ tức thời. Độ kiềm (mg/L CaCO3, chủ yếu từ HCO3-) là 'bộ giảm xóc' chống tụt pH khi nitrat hóa hoặc châm phèn. Độ cứng (Ca2+ + Mg2+ quy đổi CaCO3) là tác nhân gây đóng cáu cặn đường ống/màng RO. Nước mềm có thể đo pH 7,5 nhưng độ kiềm chỉ 25 mg/L nên sẽ tụt pH thảm hại ngay khi vi sinh nitrat hóa hoạt động.",
+      "constants": "pH = -log[H+]; Safe biological alkalinity buffer >= 70-100 mg/L CaCO3; Soft <60, Hard >120, Very Hard >180 mg/L CaCO3",
+      "constants_vi": "Độ kiềm đệm an toàn ≥ 70–100 mg/L CaCO3; Nước mềm <60, cứng >120, rất cứng >180 mg/L CaCO3",
+      "lab_url": "simulations/breakpoint_chlorine_ph_lab.html",
+      "intl_refs": [
+        "Metcalf & Eddy 5th Ed (Wastewater Engineering: Treatment and Resource Recovery)",
+        "US EPA / Sacramento State Operator Training Manual"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "tags": [
+        "ph",
+        "alkalinity",
+        "hardness",
+        "caco3",
+        "buffer",
+        "soft water",
+        "do kiem",
+        "do cung",
+        "vs.",
+        "why",
+        "three",
+        "distinct",
+        "water",
+        "properties",
+        "get",
+        "confused",
+        "phan",
+        "biet",
+        "do",
+        "kiem",
+        "cung",
+        "vi",
+        "sao",
+        "nuoc",
+        "van",
+        "tut",
+        "log",
+        "safe",
+        "biological",
+        "70",
+        "100",
+        "mg"
+      ],
+      "edges": {
+        "related_lab": [
+          "TB-17",
+          "TB-107",
+          "LAB-BREAKPOINT_CHLORINE_PH_LAB"
+        ]
+      }
+    },
+    {
+      "id": "TB-136",
+      "category": "reuse_standards",
+      "title": "Langelier Saturation Index (LSI): Predicting CaCO3 Scaling vs. Concrete & Pipe Corrosion",
+      "title_vi": "Chỉ Số Bão Hòa Langelier (LSI): Dự Báo Đóng Cáu Cặn CaCO₃ hay Ăn Mòn Đường Ống/Bê Tông",
+      "summary": "LSI = pH - pHs compares actual water pH against its calcium carbonate saturation pH (calculated from TDS, temperature, calcium hardness, and alkalinity). Positive LSI (> +0.5) signals CaCO3 scale deposition in heat exchangers and RO brine channels; negative LSI (< -0.5) indicates aggressive corrosive water that leaches lime from concrete tanks and corrodes steel pipes.",
+      "summary_vi": "Chỉ số LSI = pH − pHs so sánh pH thực tế với pH bão hòa CaCO₃ (tính từ TDS, nhiệt độ, độ cứng Canxi và độ kiềm). LSI dương (> +0,5) báo hiệu nước dễ đóng cáu cặn vôi trong tháp giải nhiệt và màng RO; LSI âm (< -0,5) cảnh báo nước có tính ăn mòn, hòa tan vôi bê tông và ăn mòn ống thép.",
+      "constants": "LSI = pH - pHs; Balanced target: -0.5 to +0.5; Scaling > +0.5; Corrosive < -0.5; RO brine ceiling <= +1.8 with antiscalant",
+      "constants_vi": "LSI cân bằng: -0,5 đến +0,5; Đóng cặn > +0,5; Ăn mòn < -0,5; Dòng đậm đặc RO có chất chống cáu cặn ≤ +1,8",
+      "lab_url": "tools/ro-recovery-flux-lsi-calculator.html",
+      "intl_refs": [
+        "Metcalf & Eddy 5th Ed (Wastewater Engineering: Treatment and Resource Recovery)",
+        "ASHRAE Guideline 12-2023",
+        "CTI Guideline 159(20)"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "tags": [
+        "lsi",
+        "langelier",
+        "scaling",
+        "corrosion",
+        "caco3",
+        "cooling tower",
+        "ro brine",
+        "cau can",
+        "an mon",
+        "saturation",
+        "index",
+        "predicting",
+        "vs.",
+        "concrete",
+        "pipe",
+        "chi",
+        "so",
+        "bao",
+        "hoa",
+        "du",
+        "dong",
+        "cau",
+        "can",
+        "caco",
+        "hay",
+        "an",
+        "mon",
+        "duong",
+        "ong",
+        "be",
+        "tong",
+        "ph"
+      ],
+      "edges": {
+        "related_lab": [
+          "PRO-REUSE-03"
+        ]
+      }
+    },
+    {
+      "id": "TB-137",
+      "category": "reuse_standards",
+      "title": "UV-C (254 nm) Disinfection: UV Dose (mJ/cm²), UVT% Transmittance & Quartz Fouling",
+      "title_vi": "Khử Trùng Tia Cực Tím UV-C (254 nm): Liều Chiếu (mJ/cm²), Độ Truyền Quang UVT% & Bám Cặn Ống Thạch Anh",
+      "summary": "Low-pressure high-output (LPHO) mercury or LED UV lamps emit 254 nm UV-C photons that dimerize microbial DNA/RNA without creating chlorinated DBPs or residual toxicity. Performance depends strongly on UV Transmittance (UVT% at 254 nm) and TSS (<10-15 mg/L, because suspended solids shield bacteria). Regular mechanical/chemical sleeve wiping prevents iron and calcium fouling.",
+      "summary_vi": "Đèn UV-C bước sóng 254 nm phá hủy cấu trúc DNA/RNA của vi khuẩn và virus mà không tạo sản phẩm phụ Clo (THM) hay gây độc sinh thái đầu ra. Hiệu quả phụ thuộc chặt chẽ vào độ truyền quang UVT% và TSS (<10–15 mg/L vì cặn lơ lửng che khuất vi khuẩn). Cần cơ cấu gạt rửa ống thạch anh chống bám cặn sắt/canxi.",
+      "constants": "Secondary effluent UV dose: 30-40 mJ/cm² (UVT >=65%, TSS <15 mg/L); Title 22 reuse UV dose: 80-100 mJ/cm² (UVT >=55-65%)",
+      "constants_vi": "Nước thải sau lắng II: liều 30–40 mJ/cm² (UVT ≥65%, TSS <15 mg/L); Tái sử dụng cấp A: 80–100 mJ/cm²",
+      "lab_url": "simulations/chlorine_ct_dosing_lab.html",
+      "intl_refs": [
+        "Metcalf & Eddy 5th Ed (Wastewater Engineering: Treatment and Resource Recovery)",
+        "NWRI / WRF UV Disinfection Guidelines",
+        "US EPA UV Guidance Manual"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam",
+        "TCVN 7957:2023 (Thoát nước — Mạng lưới và công trình bên ngoài)"
+      ],
+      "tags": [
+        "uv",
+        "uv-c",
+        "254 nm",
+        "uvt",
+        "dose",
+        "mj/cm2",
+        "disinfection",
+        "quartz sleeve",
+        "tia cuc tim",
+        "khu trung uv",
+        "254",
+        "nm",
+        "mj",
+        "cm",
+        "transmittance",
+        "quartz",
+        "fouling",
+        "khu",
+        "trung",
+        "tia",
+        "cuc",
+        "tim",
+        "lieu",
+        "chieu",
+        "do",
+        "truyen",
+        "quang",
+        "bam",
+        "can",
+        "ong",
+        "thach",
+        "anh"
+      ],
+      "edges": {
+        "related_lab": [
+          "TB-45",
+          "LAB-CHLORINE_CT_DOSING_LAB",
+          "TB-156"
+        ]
+      }
+    },
+    {
+      "id": "TB-138",
+      "category": "hydraulics",
+      "title": "Joukowsky Water Hammer Equation (ΔH = a·Δv/g) & Critical Closure Time (Tc = 2L/a)",
+      "title_vi": "Phương Trình Búa Nước Joukowsky (ΔH = a·Δv/g) & Thời Gian Đóng Van Tới Hạn (Tc = 2L/a)",
+      "summary": "Sudden pump power trip or rapid check-valve slam converts moving liquid momentum into an acoustic shockwave traveling at wave speed a (~1,050 m/s in ductile iron/steel, ~350-450 m/s in HDPE). Whenever valve closure time Tc is shorter than the round-trip reflection time 2L/a, full Joukowsky pressure rise ΔH = a·Δv/g hits (~10 bar per 1 m/s velocity stop in iron pipe!), easily bursting PN16 mains.",
+      "summary_vi": "Mất điện bơm đột ngột hoặc van một chiều đóng sập biến động năng cột nước thành sóng xung kích âm học chạy với tốc độ a (~1.050 m/s trong ống gang/thép, ~350–450 m/s trong HDPE). Hễ thời gian đóng van nhỏ hơn chu kỳ phản xạ Tc = 2L/a thì toàn bộ đỉnh xung áp Joukowsky ΔH = a·Δv/g sẽ giáng xuống (~10 bar cho mỗi 1 m/s dừng đột ngột ở ống gang!), dễ dàng làm vỡ ống PN16.",
+      "constants": "Tc = 2L/a; ΔH = a·Δv/g; ΔP = ρ·a·Δv; Iron/Steel a ≈ 1,000-1,200 m/s; HDPE a ≈ 350-450 m/s; Safe closure > 5×Tc",
+      "constants_vi": "Tc = 2L/a; ΔH = a·Δv/g; Ống gang/thép a ≈ 1.050 m/s; Ống HDPE a ≈ 400 m/s; Thời gian đóng an toàn > 5×Tc",
+      "lab_url": "tools/pump-npsh-water-hammer-vfd-calculator.html",
+      "intl_refs": [
+        "Metcalf & Eddy 5th Ed (Wastewater Engineering: Treatment and Resource Recovery)",
+        "AWWA M11 & C150",
+        "Hydraulic Institute Transient Analysis"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam",
+        "TCVN 7957:2023 (Thoát nước — Mạng lưới và công trình bên ngoài)"
+      ],
+      "tags": [
+        "water hammer",
+        "joukowsky",
+        "surge",
+        "2l/a",
+        "wave speed",
+        "pn16",
+        "check valve",
+        "bua nuoc",
+        "thuy kich",
+        "water",
+        "hammer",
+        "equation",
+        "critical",
+        "closure",
+        "time",
+        "tc",
+        "2l",
+        "phuong",
+        "trinh",
+        "bua",
+        "nuoc",
+        "thoi",
+        "gian",
+        "dong",
+        "van",
+        "toi",
+        "han",
+        "iron",
+        "steel",
+        "000",
+        "200",
+        "hdpe"
+      ],
+      "edges": {
+        "controls": [
+          "TB-140",
+          "PRO-HYD-04",
+          "PRO-HYD-05"
+        ],
+        "failures": [
+          "TB-139"
+        ],
+        "related_lab": [
+          "TB-141"
+        ]
+      }
+    },
+    {
+      "id": "TB-139",
+      "category": "hydraulics",
+      "title": "Pump Cavitation & NPSH Margin: Why Cold 25°C Sewage Boils and Pits Bronze Impellers",
+      "title_vi": "Xâm Thực Bơm & Biên An Toàn NPSH: Vì Sao Nước Thải Nguội 25°C Sôi Và Ăn Rỗ Cánh Bơm",
+      "summary": "Water boils at 25°C whenever local pressure at the fast-spinning impeller suction eye falls to vapor pressure (0.032 bar abs / 0.32 m head). Micro-bubbles then enter the high-pressure volute and implode asymmetrically at >1,000 MPa, sounding like pumping marbles/gravel and pitting cast bronze or iron like a sponge. Prevent cavitation by keeping NPSHa >= NPSHr + 0.6 m (flooded suction, clean screens, never throttle inlet).",
+      "summary_vi": "Nước ở 25°C vẫn sôi ngay lập tức nếu áp suất cục bộ tại mắt hút cánh bơm tụt xuống áp suất hơi bão hòa (0,032 bar / 0,32 m). Ngay sau đó bọt hơi đi vào buồng áp cao và vỡ sập tạo tia vi áp lực >1.000 MPa, phát tiếng lạo xạo như bơm sỏi đá và ăn rỗ cánh bơm như tổ ong. Luôn giữ NPSHa ≥ NPSHr + 0,6 m bằng cách hút ngập, vệ sinh rọ rác và tuyệt đối không khép van đường hút.",
+      "constants": "NPSHa = Patm/γ + Hs − hf − hv (Patm/γ = 10.33 m, hv25°C = 0.32 m); Minimum margin NPSHa >= NPSHr + 0.6 m (or 1.1×NPSHr)",
+      "constants_vi": "NPSHa = 10,33 + Hs − hf − 0,32 (ở 25°C); Bắt buộc giữ NPSHa ≥ NPSHr + 0,6 m; Không bao giờ khép van đường hút",
+      "lab_url": "simulations/pump_hammer_npsh_lab.html",
+      "intl_refs": [
+        "Hydraulic Institute ANSI/HI 9.6.1 (Rotodynamic Pumps — NPSH Margin)",
+        "Metcalf & Eddy 5th Ed (Wastewater Engineering: Treatment and Resource Recovery)"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam",
+        "TCVN 7957:2023 (Thoát nước — Mạng lưới và công trình bên ngoài)"
+      ],
+      "tags": [
+        "cavitation",
+        "npsha",
+        "npshr",
+        "impeller pitting",
+        "suction lift",
+        "vapor pressure",
+        "xam thuc bom",
+        "soi nguoi",
+        "pump",
+        "npsh",
+        "margin",
+        "why",
+        "cold",
+        "25",
+        "sewage",
+        "boils",
+        "and",
+        "pits",
+        "bronze",
+        "impellers",
+        "xam",
+        "thuc",
+        "bom",
+        "bien",
+        "an",
+        "toan",
+        "vi",
+        "sao",
+        "nuoc",
+        "thai",
+        "nguoi",
+        "soi"
+      ],
+      "edges": {
+        "related_lab": [
+          "TB-65",
+          "TB-77",
+          "TB-78"
+        ]
+      }
+    },
+    {
+      "id": "TB-140",
+      "category": "hydraulics",
+      "title": "ASME Nitrogen Bladder Surge Vessels & Sewage Air-Vacuum Release Valves (ARV)",
+      "title_vi": "Bình Tích Áp Màng Nitơ Chống Búa Nước & Van Xả Khí Chuyên Dụng Nước Thải (ARV)",
+      "summary": "Long sewage force mains protect against BOTH downsurge vacuum column separation and upsurge shockwaves using pre-charged N2 EPDM bladder surge tanks (separating dry nitrogen from corrosive raw sewage) plus sewage-rated combination air-vacuum valves at high points. Pre-charge pressure is typically set near normal static operating pressure; bladder tanks cut peak Joukowsky surge by 70-85%.",
+      "summary_vi": "Tuyến ống đẩy nước thải dài cần chống cả chân không tách cột nước (pha tụt áp) lẫn sóng dội ngược (pha tăng áp) bằng bình tích áp màng cao su EPDM nạp sẵn khí Nitơ khô (ngăn khí tiếp xúc trực tiếp nước thải) kết hợp van xả khí/nạp khí chuyên dụng nước thải tại các điểm cao. Bình tích áp giảm tới 70–85% đỉnh xung áp Joukowsky.",
+      "constants": "Bladder gas: dry N2 pre-charged to ~80-90% normal operating head; Surge cut: 70-85%; Pair with slow-closing check valve (>5×Tc)",
+      "constants_vi": "Nạp khí Nitơ khô áp suất ~80–90% cột áp làm việc; Cắt giảm 70–85% xung áp đỉnh; Kết hợp van đóng chậm > 5×Tc",
+      "lab_url": "simulations/pump_hammer_npsh_lab.html",
+      "intl_refs": [
+        "AWWA M51 Air-Release Valves",
+        "ASME Sec VIII Div 1",
+        "Metcalf & Eddy 5th Ed (Wastewater Engineering: Treatment and Resource Recovery)"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam",
+        "TCVN 7957:2023 (Thoát nước — Mạng lưới và công trình bên ngoài)"
+      ],
+      "tags": [
+        "surge tank",
+        "bladder vessel",
+        "nitrogen",
+        "arv",
+        "air release valve",
+        "column separation",
+        "binh tich ap",
+        "van xa khi",
+        "asme",
+        "bladder",
+        "surge",
+        "vessels",
+        "sewage",
+        "air",
+        "vacuum",
+        "release",
+        "valves",
+        "binh",
+        "tich",
+        "ap",
+        "mang",
+        "nito",
+        "chong",
+        "bua",
+        "nuoc",
+        "van",
+        "xa",
+        "khi",
+        "chuyen",
+        "dung",
+        "thai",
+        "gas"
+      ],
+      "edges": {
+        "related_lab": [
+          "TB-65",
+          "TB-77",
+          "TB-78"
+        ]
+      }
+    },
+    {
+      "id": "TB-141",
+      "category": "aeration_energy",
+      "title": "Centrifugal Pump Affinity Laws (Q ∝ N, H ∝ N², P ∝ N³) & The High-Static-Head VFD Trap",
+      "title_vi": "Định Luật Đồng Dạng Bơm Ly Tâm (Q ∝ N, H ∝ N², P ∝ N³) & Bẫy Cột Áp Tĩnh Cao Khi Dùng VFD",
+      "summary": "In friction-dominated piping, reducing centrifugal pump/blower speed to 80% (40 Hz vs 50 Hz) cuts flow to 80%, head to 64%, and shaft power to 51.2% (0.8³). Watch the high-static-head trap: if a lift station must climb 20 m of vertical static elevation, slowing the VFD too far drops pump shutoff head below 20 m causing zero flow (dead-heading) and boiling water inside the casing!",
+      "summary_vi": "Trên tuyến ống tổn thất ma sát chiếm ưu thế, hạ tốc độ bơm bằng VFD từ 50 xuống 40 Hz (80%) giảm lưu lượng còn 80%, cột áp còn 64% và công suất điện giảm sâu theo lập phương còn 51,2% (0,8³). Bẫy cột áp tĩnh cao: nếu bơm phải đẩy lên cao trình tĩnh 20 m, hạ tần số quá sâu sẽ làm cột áp cực đại của bơm thấp hơn 20 m khiến bơm quay không tải, sôi nước cháy phớt!",
+      "constants": "Q2/Q1 = N2/N1; H2/H1 = (N2/N1)²; P2/P1 = (N2/N1)³; Typical VFD minimum speed floor: 30-35 Hz (verify H_shutoff > H_static)",
+      "constants_vi": "Q ∝ N; H ∝ N²; P ∝ N³ (40 Hz ≈ 51% kW); Giới hạn tần số tối thiểu thường 30–35 Hz để cột áp luôn vượt cao trình tĩnh",
+      "lab_url": "tools/pump-npsh-water-hammer-vfd-calculator.html",
+      "intl_refs": [
+        "Metcalf & Eddy 5th Ed (Wastewater Engineering: Treatment and Resource Recovery)",
+        "Hydraulic Institute ANSI/HI 9.6.1 (Rotodynamic Pumps — NPSH Margin)"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "tags": [
+        "affinity laws",
+        "vfd",
+        "pump curve",
+        "static head",
+        "dead heading",
+        "cubic power",
+        "bien tan",
+        "dong dang bom",
+        "centrifugal",
+        "pump",
+        "affinity",
+        "laws",
+        "the",
+        "high",
+        "static",
+        "head",
+        "trap",
+        "dinh",
+        "luat",
+        "dong",
+        "dang",
+        "bom",
+        "ly",
+        "tam",
+        "bay",
+        "cot",
+        "ap",
+        "tinh",
+        "cao",
+        "khi",
+        "dung",
+        "q2"
+      ],
+      "edges": {
+        "related_lab": [
+          "TB-138"
+        ]
+      }
+    },
+    {
+      "id": "TB-142",
+      "category": "exam_math",
+      "title": "Visual 0.785 D² Circle Area, Tank Volume (7.48 gal/ft³) & Hydrostatic Pressure (2.31 ft/PSI)",
+      "title_vi": "Bản Chất Hình Học 0,785 D², Thể Tích Bể & Quy Đổi Cột Áp (2,31 ft/PSI · 10,2 m/bar)",
+      "summary": "Because radius r = D/2, circular area π·r² equals (π/4)·D² = 0.7854·D² — visually proving every circle fills 78.5% of its enclosing square and doubling diameter quadruples (4×) volume. Convert cubic feet to US gallons via 7.48 gal/ft³ (or use 1 m³ = 1,000 L in SI), and convert head to pressure via 1 PSI = 2.31 ft water (1 bar = 10.2 m water) independent of vessel width.",
+      "summary_vi": "Vì bán kính r = D/2 nên π·r² = (π/4)·D² = 0,7854·D² — mọi hình tròn chiếm đúng 78,5% hình vuông ngoại tiếp và tăng gấp đôi đường kính làm thể tích tăng gấp 4 lần. Quy đổi cột áp thủy tĩnh chuẩn: 1 bar = 10,2 m nước (hoặc 1 PSI = 2,31 ft nước), hoàn toàn không phụ thuộc bề rộng ống hay bể.",
+      "constants": "Area = 0.7854·D²; 1 ft³ = 7.48 US gal; 1 m³ = 1,000 L = 264.17 gal; 1 bar = 10.2 m = 14.5 PSI; 1 PSI = 2.31 ft",
+      "constants_vi": "A = 0,7854·D²; 1 m³ = 1.000 L; 1 bar = 10,2 m cột nước = 14,5 PSI; 1 PSI = 2,31 ft",
+      "lab_url": "tools/pipe-volume-0785d2-head-pressure-calculator.html",
+      "intl_refs": [
+        "US EPA / Sacramento State Operator Training Manual",
+        "ABC Operator Formula Sheet"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "tags": [
+        "0.785",
+        "circle area",
+        "7.48",
+        "2.31",
+        "10.2",
+        "hydrostatic",
+        "operator exam",
+        "the tich ong",
+        "cot ap",
+        "visual",
+        "circle",
+        "area",
+        "tank",
+        "volume",
+        "gal",
+        "ft",
+        "pressure",
+        "psi",
+        "ban",
+        "chat",
+        "hinh",
+        "hoc",
+        "785",
+        "the",
+        "tich",
+        "be",
+        "quy",
+        "doi",
+        "cot",
+        "ap",
+        "31",
+        "10"
+      ],
+      "edges": {
+        "related_lab": [
+          "PRO-HYD-03"
+        ]
+      }
+    },
+    {
+      "id": "TB-143",
+      "category": "hydraulics",
+      "title": "Parallel vs. Series Centrifugal Pumps: Why Two Identical Pumps Do NOT Double Flow",
+      "title_vi": "Ghép Bơm Ly Tâm Song Song vs. Nối Tiếp: Vì Sao Bật 2 Bơm Song Song Không Gấp Đôi Lưu Lượng",
+      "summary": "Running two identical pumps in parallel doubles flow capacity at the SAME head, while series operation doubles head at the same flow. However, because pipe friction increases with Q², running two parallel pumps pushes the operating point up a steeper system curve — delivering typically only 1.5× to 1.75× single-pump flow rather than 2.0× unless force-main friction is very low.",
+      "summary_vi": "Chạy 2 bơm giống nhau ghép song song tăng lưu lượng ở cùng cột áp; ghép nối tiếp tăng gấp đôi cột áp ở cùng lưu lượng. Tuy nhiên do tổn thất ma sát đường ống tăng theo bình phương lưu lượng (Q²), khi bật 2 bơm song song điểm làm việc leo lên cao hơn trên đường đặc tính ống nên tổng lưu lượng thực tế thường chỉ tăng 1,5–1,75 lần chứ KHÔNG gấp đôi.",
+      "constants": "Parallel: adds Q at equal H (real Q_2pump ≈ 1.5–1.8× Q_1pump due to Q² friction); Series: adds H at equal Q",
+      "constants_vi": "Song song: cộng Q ở cùng H (thực tế chỉ đạt 1,5–1,8× Q do ma sát Q²); Nối tiếp: cộng H ở cùng Q",
+      "lab_url": "simulations/pump_hammer_npsh_lab.html",
+      "intl_refs": [
+        "Metcalf & Eddy 5th Ed (Wastewater Engineering: Treatment and Resource Recovery)",
+        "Hydraulic Institute ANSI/HI 9.6.1 (Rotodynamic Pumps — NPSH Margin)"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam",
+        "TCVN 7957:2023 (Thoát nước — Mạng lưới và công trình bên ngoài)"
+      ],
+      "tags": [
+        "parallel pumps",
+        "series pumps",
+        "system curve",
+        "pump curve",
+        "friction loss",
+        "bom song song",
+        "bom noi tiep",
+        "parallel",
+        "vs.",
+        "series",
+        "centrifugal",
+        "pumps",
+        "why",
+        "two",
+        "identical",
+        "do",
+        "not",
+        "double",
+        "flow",
+        "ghep",
+        "bom",
+        "ly",
+        "tam",
+        "song",
+        "noi",
+        "tiep",
+        "vi",
+        "sao",
+        "bat",
+        "khong",
+        "gap",
+        "doi"
+      ],
+      "edges": {
+        "related_lab": [
+          "TB-65",
+          "TB-77",
+          "TB-78"
+        ]
+      }
+    },
+    {
+      "id": "TB-144",
+      "category": "reuse_standards",
+      "title": "Vietnam QCVN 14:2025/BTNMT Domestic & Medical Wastewater Standard (K-Factor Abolished)",
+      "title_vi": "Quy Chuẩn QCVN 14:2025/BTNMT Nước Thải Sinh Hoạt & Y Tế (TT 05/2025 — Bỏ Hệ Số K)",
+      "summary": "Effective 01/09/2025 (TT 05/2025/TT-BTNMT), QCVN 14:2025 replaces BOTH QCVN 14:2008 and medical QCVN 28:2010 and abolishes the K-factor multiplier. Limits depend directly on flow tier (F <= 2,000 vs 2,000 < F <= 20,000 m³/d) and receiving water column A/B/C (QCVN 08:2023). Column A (F <= 2,000 m³/d) requires BOD5 <= 30, COD <= 80, TSS <= 50, NH4-N <= 4.0, TN <= 25, TP <= 2.0 (lake) / 4.0 (river) mg/L.",
+      "summary_vi": "Có hiệu lực từ 01/09/2025 (TT 05/2025/TT-BTNMT), QCVN 14:2025 thay thế đồng thời QCVN 14:2008 và QCVN 28:2010 (y tế), bỏ hoàn toàn hệ số K. Ngưỡng xả áp trực tiếp theo quy mô lưu lượng (F ≤ 2.000 vs > 2.000 m³/d) và phân vùng Cột A/B/C. Cột A (F ≤ 2.000 m³/d): BOD5 ≤ 30, COD ≤ 80, TSS ≤ 50, NH4-N ≤ 4,0, TN ≤ 25, TP ≤ 2,0 (hồ) / 4,0 (sông) mg/L.",
+      "constants": "QCVN 14:2025 Col A (<=2,000 m³/d): pH 6-9, BOD5<=30, COD<=80, TOC<=40, TSS<=50, NH4<=4.0, TN<=25, TP<=2.0(lake)/4.0(river), Coliform<=3,000",
+      "constants_vi": "Cột A (F≤2.000): pH 6–9, BOD5≤30, COD≤80, TOC≤40, TSS≤50, NH4≤4,0, TN≤25, TP≤2,0 (hồ)/4,0 (sông), Coliform≤3.000",
+      "lab_url": "tools/qcvn-14-40-2025-lookup.html",
+      "intl_refs": [
+        "Vietnam MONRE / MAE Wastewater Standards 2025"
+      ],
+      "vn_refs": [
+        "QCVN 14:2025/BTNMT (TT 05/2025/TT-BTNMT)",
+        "QCVN 08:2023/BTNMT"
+      ],
+      "tags": [
+        "qcvn 14:2025",
+        "tt 05/2025",
+        "qcvn 28",
+        "domestic",
+        "medical",
+        "nh4 4.0",
+        "bo he so k",
+        "nuoc thai sinh hoat",
+        "vietnam",
+        "qcvn",
+        "14",
+        "2025",
+        "btnmt",
+        "wastewater",
+        "standard",
+        "factor",
+        "abolished",
+        "quy",
+        "chuan",
+        "nuoc",
+        "thai",
+        "sinh",
+        "hoat",
+        "te",
+        "tt",
+        "05",
+        "bo",
+        "he",
+        "so",
+        "col",
+        "000",
+        "ph"
+      ],
+      "edges": {
+        "standards": [
+          "PRO-VN26-01",
+          "PRO-VN26-03",
+          "PRO-VN26-05",
+          "TB-157"
+        ],
+        "related_lab": [
+          "TB-145",
+          "PRO-CHEM-07",
+          "PRO-VN26-02"
+        ]
+      }
+    },
+    {
+      "id": "TB-145",
+      "category": "reuse_standards",
+      "title": "Vietnam QCVN 40:2025/BTNMT Industrial Wastewater Standard (Kq × Kf Abolished)",
+      "title_vi": "Quy Chuẩn QCVN 40:2025/BTNMT Nước Thải Công Nghiệp (TT 06/2025 — Bỏ Hệ Số Kq × Kf)",
+      "summary": "Effective 01/09/2025 (TT 06/2025/TT-BTNMT), QCVN 40:2025 replaces QCVN 40:2011 plus 10 sector-specific industrial QCVNs and eliminates legacy Kq and Kf multipliers. Direct flow-tiered limits apply: for F > 2,000 m³/d Column A, BOD5 <= 30, COD <= 60, TOC <= 25, TSS <= 30, NH4-N <= 5.0, TN <= 20, TP <= 2.0 (lake) / 4.0 (river), Free Cl2 <= 1.0, Cu <= 1.0, Zn <= 1.0 mg/L.",
+      "summary_vi": "Có hiệu lực từ 01/09/2025 (TT 06/2025/TT-BTNMT), QCVN 40:2025 thay thế QCVN 40:2011 cùng 10 QCVN ngành cũ và bỏ hoàn toàn hệ số Kq × Kf. Ngưỡng áp thẳng theo lưu lượng và Cột A/B/C: với F > 2.000 m³/d Cột A gồm BOD5 ≤ 30, COD ≤ 60, TOC ≤ 25, TSS ≤ 30, NH4-N ≤ 5,0, TN ≤ 20, TP ≤ 2,0 (hồ)/4,0 (sông), Clo dư ≤ 1,0, Cu ≤ 1,0, Zn ≤ 1,0 mg/L.",
+      "constants": "QCVN 40:2025 Col A (<=2k / >2k): BOD5<=40/30, COD<=65/60, TSS<=40/30, NH4<=5.0, TN<=20, TP<=2.0(lake)/4.0(river), Cu<=1.0, Zn<=1.0",
+      "constants_vi": "Cột A (≤2k / >2k): BOD5≤40/30, COD≤65/60, TSS≤40/30, NH4≤5,0, TN≤20, TP≤2,0 (hồ)/4,0 (sông), Cu≤1,0, Zn≤1,0",
+      "lab_url": "tools/qcvn-14-40-2025-lookup.html",
+      "intl_refs": [
+        "Vietnam MONRE / MAE Industrial Standards 2025"
+      ],
+      "vn_refs": [
+        "QCVN 40:2025/BTNMT (TT 06/2025/TT-BTNMT)",
+        "QCVN 08:2023/BTNMT"
+      ],
+      "tags": [
+        "qcvn 40:2025",
+        "tt 06/2025",
+        "kq kf",
+        "industrial",
+        "cod 60",
+        "nuoc thai cong nghiep",
+        "kcn",
+        "vietnam",
+        "qcvn",
+        "40",
+        "2025",
+        "btnmt",
+        "wastewater",
+        "standard",
+        "kq",
+        "kf",
+        "abolished",
+        "quy",
+        "chuan",
+        "nuoc",
+        "thai",
+        "cong",
+        "nghiep",
+        "tt",
+        "06",
+        "bo",
+        "he",
+        "so",
+        "col",
+        "2k",
+        "bod5",
+        "30"
+      ],
+      "edges": {
+        "standards": [
+          "PRO-VN26-02",
+          "PRO-VN26-06",
+          "PRO-IND-01",
+          "PRO-IND-02"
+        ],
+        "related_lab": [
+          "TB-144",
+          "TB-157",
+          "PRO-CHEM-07"
+        ]
+      }
+    },
+    {
+      "id": "TB-146",
+      "category": "hydraulics",
+      "title": "TCVN 7957:2023 Gravity Sanitary Sewer Self-Cleansing Velocities & Minimum Slopes",
+      "title_vi": "Tiêu Chuẩn TCVN 7957:2023: Vận Tốc Tự Làm Sạch, Độ Đầy & Độ Dốc Tối Thiểu Cống Thoát Nước",
+      "summary": "Gravity sanitary sewers must balance minimum self-cleansing velocity (0.7 m/s for DN150-250, 0.8 m/s for DN300-400) to prevent grit/H2S septicity against maximum scour velocity (<= 4.0 m/s for concrete/HDPE). Design filling ratio h/D typically caps at 0.60-0.80 so headspace ventilation stays open, with minimum slope ~1/D (e.g., i >= 0.005 for DN200).",
+      "summary_vi": "Cống tự chảy nước thải phải đảm bảo vận tốc tự làm sạch tối thiểu (≥ 0,7 m/s với DN150–250; ≥ 0,8 m/s với DN300–400) để không lắng cát và sinh khí H₂S, đồng thời không vượt vận tốc chống mài mòn (≤ 4,0 m/s). Độ đầy thiết kế h/D giới hạn 0,60–0,80 để thông thoáng khí đỉnh cống; độ dốc tối thiểu thực hành xấp xỉ 1/D (ví dụ DN200 tối thiểu 0,5%).",
+      "constants": "Min v_clean = 0.7 m/s (DN150-250), 0.8 m/s (DN300-400); Max v <= 4.0 m/s; Max h/D = 0.60-0.80; Manhole spacing 30-50 m (DN<=300)",
+      "constants_vi": "v_min = 0,7–0,8 m/s; v_max ≤ 4,0 m/s; Độ đầy h/D ≤ 0,6–0,8; Khoảng cách hố ga 30–50 m (DN≤300)",
+      "lab_url": "simulations/egg_sewer_hydraulics.html",
+      "intl_refs": [
+        "ASCE/WEF Gravity Sanitary Sewer Design MOP FD-5"
+      ],
+      "vn_refs": [
+        "TCVN 7957:2023 (Thoát nước — Mạng lưới và công trình bên ngoài)"
+      ],
+      "tags": [
+        "tcvn 7957:2023",
+        "gravity sewer",
+        "self cleansing",
+        "slope",
+        "manhole",
+        "h/d",
+        "cong thoat nuoc",
+        "do doc",
+        "tcvn",
+        "7957",
+        "2023",
+        "gravity",
+        "sanitary",
+        "sewer",
+        "self",
+        "cleansing",
+        "velocities",
+        "minimum",
+        "slopes",
+        "tieu",
+        "chuan",
+        "van",
+        "toc",
+        "tu",
+        "lam",
+        "sach",
+        "do",
+        "day",
+        "doc",
+        "toi",
+        "thieu",
+        "cong"
+      ],
+      "edges": {
+        "related_lab": [
+          "LAB-EGG_SEWER_HYDRAULICS",
+          "TB-36",
+          "PRO-HW-06"
+        ]
+      }
+    },
+    {
+      "id": "TB-147",
+      "category": "design_details",
+      "title": "WWTP Blower Room Occupational & Ambient Noise Limits (QCVN 24:2016/BYT & QCVN 26:2010)",
+      "title_vi": "Giới Hạn Tiếng Ồn Phòng Máy Thổi Khí & Ranh Giới Trạm (QCVN 24:2016/BYT & QCVN 26:2010)",
+      "summary": "Roots positive-displacement blowers generate 90-105 dBA unenclosed, violating occupational hearing limits (<= 85 dBA over 8-hour shift under QCVN 24:2016/BYT and OSHA/NIOSH) and property-line ambient ceilings (<= 70 dBA day / <= 55 dBA night in residential areas under QCVN 26:2010). Control noise with acoustic hoods, intake/discharge silencers, flexible bellows, and concrete acoustic rooms.",
+      "summary_vi": "Máy thổi khí Roots trần phát ồn 90–105 dBA, vượt xa ngưỡng an toàn lao động (≤ 85 dBA/8 giờ theo QCVN 24:2016/BYT) và ngưỡng ranh giới khu dân cư (≤ 70 dBA ban ngày / ≤ 55 dBA ban đêm theo QCVN 26:2010/BTNMT). Bắt buộc lắp vỏ cách âm, ống giảm thanh đầu hút/đẩy, khớp nối mềm và phòng máy kín tiêu âm.",
+      "constants": "Workplace 8h TWA <= 85 dBA (QCVN 24:2016/BYT, NIOSH); Ambient residential <= 70 dBA day / <= 55 dBA night (QCVN 26:2010)",
+      "constants_vi": "Phòng máy (8h): ≤ 85 dBA (QCVN 24:2016/BYT); Khu dân cư ngoài trạm: ≤ 70 dBA ngày / ≤ 55 dBA đêm (QCVN 26:2010)",
+      "lab_url": "simulations/aeration_vfd_lab.html",
+      "intl_refs": [
+        "NIOSH / OSHA 85 dBA Occupational Noise Criterion"
+      ],
+      "vn_refs": [
+        "QCVN 24:2016/BYT",
+        "QCVN 26:2010/BTNMT"
+      ],
+      "tags": [
+        "noise",
+        "dba",
+        "blower room",
+        "qcvn 24:2016",
+        "qcvn 26:2010",
+        "acoustic hood",
+        "tieng on",
+        "may thoi khi",
+        "wwtp",
+        "blower",
+        "room",
+        "occupational",
+        "ambient",
+        "limits",
+        "qcvn",
+        "24",
+        "2016",
+        "byt",
+        "26",
+        "2010",
+        "gioi",
+        "han",
+        "tieng",
+        "on",
+        "phong",
+        "may",
+        "thoi",
+        "khi",
+        "ranh",
+        "tram",
+        "workplace",
+        "8h"
+      ],
+      "edges": {
+        "related_lab": [
+          "LAB-AERATION_VFD_LAB",
+          "TB-150",
+          "PRO-BIO-13"
+        ]
+      }
+    },
+    {
+      "id": "TB-148",
+      "category": "reuse_standards",
+      "title": "California Title 22 §60306 & ISO 20760 Multi-Barrier Non-Potable Urban Water Reuse",
+      "title_vi": "Tiêu Chuẩn Tái Sử Dụng Nước Đô Thị California Title 22 §60306 & ISO 20760 (TCVN 12525)",
+      "summary": "Unrestricted urban landscape, toilet-flushing, and cooling-tower reuse requires disinfected tertiary effluent: media filtration turbidity <= 2 NTU (24h avg) or membrane filtration <= 0.2 NTU (95%), 7-day median total coliform <= 2.2 MPN/100 mL, and 5-log virus inactivation (chlorine CT >= 450 mg·min/L with >= 90 min modal contact time or certified UV).",
+      "summary_vi": "Nước tái sử dụng đô thị không hạn chế tiếp xúc (tưới cảnh quan, xả vệ sinh, tháp giải nhiệt) đòi hỏi lọc bậc ba + khử trùng nghiêm ngặt: độ đục lọc cát ≤ 2 NTU (hoặc lọc màng UF/MBR ≤ 0,2 NTU), Coliform tổng trung vị 7 ngày ≤ 2,2 MPN/100 mL, và khử virus đạt 5-log (CT Clo ≥ 450 mg·phút/L trong ≥ 90 phút hoặc UV kiểm định).",
+      "constants": "Turbidity <= 2.0 NTU (media) or <= 0.2 NTU (membrane); Coliform <= 2.2 MPN/100 mL; Virus >= 5-log; CT >= 450 mg·min/L (90 min)",
+      "constants_vi": "Độ đục ≤ 2,0 NTU (lọc hạt) hoặc ≤ 0,2 NTU (màng); Coliform ≤ 2,2 MPN/100 mL; Virus 5-log; CT ≥ 450 mg·phút/L",
+      "lab_url": "simulations/cooling_tower_reuse_lab.html",
+      "intl_refs": [
+        "California Title 22 CCR §60306",
+        "ISO 20760-1/2:2018",
+        "US EPA 2012 Water Reuse Guidelines"
+      ],
+      "vn_refs": [
+        "TCVN 12525:2018",
+        "Nghị định 05/2025/NĐ-CP Điều 74"
+      ],
+      "tags": [
+        "title 22",
+        "iso 20760",
+        "water reuse",
+        "tertiary",
+        "2 ntu",
+        "0.2 ntu",
+        "ct 450",
+        "tai su dung nuoc",
+        "california",
+        "title",
+        "22",
+        "60306",
+        "iso",
+        "20760",
+        "multi",
+        "barrier",
+        "non",
+        "potable",
+        "urban",
+        "water",
+        "reuse",
+        "tieu",
+        "chuan",
+        "tai",
+        "su",
+        "dung",
+        "nuoc",
+        "do",
+        "thi",
+        "tcvn",
+        "12525",
+        "turbidity"
+      ],
+      "edges": {
+        "related_lab": [
+          "LAB-COOLING_TOWER_REUSE_LAB",
+          "EX-03",
+          "TB-24"
+        ]
+      }
+    },
+    {
+      "id": "TB-149",
+      "category": "pre_treatment",
+      "title": "Standard 6-Beaker Jar Test Protocol: Reading Floc Size, Settling Speed & Supernatant Clarity",
+      "title_vi": "Quy Trình Chạy Jar Test 6 Cốc Tiêu Chuẩn: Đọc Cỡ Bông, Tốc Độ Lắng & Độ Trong Nước Nổi",
+      "summary": "Fill six 1,000 mL square/round jars with representative raw sample; measure initial pH, turbidity, and temperature. Dose bracketed coagulant rates (e.g., 0, 30, 60, 80, 140, 220 mg/L PAC), flash-mix 1 min at 150-300 RPM, dose polymer if used, slow-flocculate 15-20 min at 25-40 RPM, then stop paddles and settle 20-30 min. Pick the lowest dose achieving sharp pin-free supernatant (<3-5 NTU) and dense sludge bed.",
+      "summary_vi": "Rót nước thải đại diện vào 6 cốc 1.000 mL; đo sẵn pH, độ đục và nhiệt độ đầu vào. Châm dải liều hóa chất tăng dần (ví dụ 0, 30, 60, 80, 140, 220 mg/L PAC), khuấy nhanh 1 phút ở 150–300 vòng/phút, châm polymer nếu có, khuấy chậm 15–20 phút ở 25–40 vòng/phút, rồi dừng cánh lắng tĩnh 20–30 phút. Chọn liều thấp nhất cho nước trong (<3–5 NTU) và lớp bùn nén chặt.",
+      "constants": "6 × 1,000 mL jars; Rapid: 150-300 RPM × 1 min; Slow: 25-40 RPM × 15-20 min; Settle: 20-30 min; Target supernatant < 3-5 NTU",
+      "constants_vi": "6 cốc × 1.000 mL; Khuấy nhanh 150–300 rpm × 1 phút; Chậm 25–40 rpm × 15–20 phút; Lắng 20–30 phút; Nước nổi < 3–5 NTU",
+      "lab_url": "simulations/coagulation_lamella_lab.html",
+      "intl_refs": [
+        "AWWA M37 (Operational Control of Coagulation and Filtration Processes)",
+        "ASTM D2035 Standard Practice for Coagulation-Flocculation Jar Test"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "tags": [
+        "jar test",
+        "astm d2035",
+        "rpm",
+        "floc size",
+        "supernatant",
+        "coagulation lab",
+        "thi nghiem keo tu",
+        "standard",
+        "beaker",
+        "jar",
+        "test",
+        "protocol",
+        "reading",
+        "floc",
+        "size",
+        "settling",
+        "speed",
+        "clarity",
+        "quy",
+        "trinh",
+        "chay",
+        "coc",
+        "tieu",
+        "chuan",
+        "doc",
+        "co",
+        "bong",
+        "toc",
+        "do",
+        "lang",
+        "trong",
+        "nuoc"
+      ],
+      "edges": {
+        "related_lab": [
+          "TB-48",
+          "LAB-COAGULATION_LAMELLA_LAB",
+          "TB-128"
+        ]
+      }
+    },
+    {
+      "id": "TB-150",
+      "category": "aeration_energy",
+      "title": "Online Dissolved Oxygen (DO) Probes: Optical Luminescent vs. Galvanic Membrane Maintenance",
+      "title_vi": "Cảm Biến Oxy Hòa Tan (DO) Online: Quang Học (LDO) vs. Màng Điện Hóa & Bảo Trì Trống Trôi",
+      "summary": "Optical luminescent (LDO/RDO) DO sensors require no electrolyte refill, have zero flow dependency, and resist H2S poisoning, needing only gentle weekly wiping and annual sensor-cap replacement. Legacy galvanic/polarographic membrane probes drift rapidly when slime coats the PTFE membrane or electrolyte depletes — a false-low DO reading makes PLC blowers ramp to 100% and waste thousands in electricity!",
+      "summary_vi": "Cảm biến DO quang học (LDO) không cần thay dung dịch điện phân, không phụ thuộc vận tốc dòng chảy và ít bị ngộ độc H₂S, chỉ cần lau sạch định kỳ và thay đầu chụp 1–2 năm/lần. Đầu dò màng điện hóa cũ rất dễ trôi báo DO thấp giả khi màng dính nhớt bùn — làm PLC ép máy thổi khí chạy 100% đốt tiền điện oan!",
+      "constants": "LDO accuracy ±0.1 mg/L; Air-saturated zero-check in moist air; Weekly nozzle/wipe cleaning; Verify vs handheld meter monthly",
+      "constants_vi": "Độ chính xác LDO ±0,1 mg/L; Vệ sinh đầu dò mỗi tuần; So sánh đối chứng với máy đo cầm tay định kỳ hàng tháng",
+      "lab_url": "simulations/aeration_vfd_lab.html",
+      "intl_refs": [
+        "WEF MOP 8 (Design of Water Resource Recovery Facilities)",
+        "WEF MOP 11 Operation of WRRF"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam",
+        "Thông tư 10/2021/TT-BTNMT"
+      ],
+      "tags": [
+        "do probe",
+        "ldo",
+        "optical do",
+        "calibration",
+        "sensor drift",
+        "aeration control",
+        "cam bien do",
+        "hieu chuan",
+        "online",
+        "dissolved",
+        "oxygen",
+        "do",
+        "probes",
+        "optical",
+        "luminescent",
+        "vs.",
+        "galvanic",
+        "membrane",
+        "maintenance",
+        "cam",
+        "bien",
+        "oxy",
+        "hoa",
+        "tan",
+        "quang",
+        "hoc",
+        "mang",
+        "dien",
+        "bao",
+        "tri",
+        "trong",
+        "troi"
+      ],
+      "edges": {
+        "related_lab": [
+          "LAB-AERATION_VFD_LAB",
+          "TB-147",
+          "PRO-BIO-13"
+        ]
+      }
+    },
+    {
+      "id": "TB-151",
+      "category": "biology_kinetics",
+      "title": "ORP (Oxidation-Reduction Potential, mV) Operating Windows: Anaerobic, Anoxic & Aerobic",
+      "title_vi": "Dải Điện Thế Oxy Hóa Khử (ORP, mV) Vận Hành: Kỵ Khí, Thiếu Khí (Anoxic) & Hiếu Khí",
+      "summary": "ORP probes provide real-time redox visibility where DO probes read zero: Aerobic nitrification runs at +100 to +300 mV; Anoxic denitrification runs best at -50 to +50 mV (the 'nitrate knee' signals complete NO3- depletion); Anaerobic phosphorus release (EBPR) and fermentation occur at -150 to -300 mV; Sulfate reduction generating H2S kicks in below -100 to -200 mV.",
+      "summary_vi": "Đầu dò ORP giúp nhìn rõ trạng thái sinh hóa ở những vùng mà đầu dò DO chỉ hiện 0 mg/L: bể hiếu khí nitrat hóa đạt +100 đến +300 mV; bể thiếu khí khử Nitrat (Anoxic) tối ưu ở -50 đến +50 mV ('khúc gãy nitrat' báo đã khử hết NO3-); bể kỵ khí nhả phốt-pho (EBPR) và lên men từ -150 đến -300 mV; sinh khí H₂S mạnh dưới -150 mV.",
+      "constants": "Aerobic: +100 to +300 mV; Anoxic denitrification: -50 to +50 mV; Anaerobic EBPR: -150 to -300 mV; Methanogenesis: <-300 mV",
+      "constants_vi": "Hiếu khí: +100 đến +300 mV; Thiếu khí Anoxic: -50 đến +50 mV; Kỵ khí EBPR: -150 đến -300 mV; Sinh Metan: <-300 mV",
+      "lab_url": "simulations/oxygen_zones_triad.html",
+      "intl_refs": [
+        "Metcalf & Eddy 5th Ed (Wastewater Engineering: Treatment and Resource Recovery)",
+        "WEF MOP 11"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "tags": [
+        "orp",
+        "redox",
+        "mv",
+        "nitrate knee",
+        "anoxic",
+        "anaerobic",
+        "ebpr",
+        "the oxy hoa khu",
+        "oxidation",
+        "reduction",
+        "potential",
+        "operating",
+        "windows",
+        "aerobic",
+        "dai",
+        "dien",
+        "the",
+        "oxy",
+        "hoa",
+        "khu",
+        "van",
+        "hanh",
+        "ky",
+        "khi",
+        "thieu",
+        "hieu",
+        "100",
+        "to",
+        "300",
+        "denitrification",
+        "50",
+        "150"
+      ],
+      "edges": {
+        "controls": [
+          "PRO-CHEM-02",
+          "PRO-CHEM-03",
+          "TB-150",
+          "PRO-ME-12"
+        ],
+        "related_lab": [
+          "LAB-OXYGEN_ZONES_TRIAD",
+          "PRO-BIO-07",
+          "PRO-BIO-08"
+        ]
+      }
+    },
+    {
+      "id": "TB-152",
+      "category": "design_details",
+      "title": "Confined Space Safety in Pump Wet Wells & Manholes: O2, H2S, LEL & Forced Ventilation",
+      "title_vi": "An Toàn Không Gian Hạn Chế Dưới Hố Ga & Hầm Bơm: Khí Độc H₂S, Thiếu Oxy & Thông Gió Cưỡng Bức",
+      "summary": "Never enter a wastewater wet well, manhole, or covered tank without a permit-required confined-space protocol: test atmosphere from top to bottom with a calibrated 4-gas meter (O2 19.5–23.5%, H2S < 10 ppm, CO < 25 ppm, LEL < 10%), run continuous forced-air ventilation, wear full retrieval harness + tripod, and keep a trained topside attendant. H2S deadens smell instantly above 100 ppm — never trust your nose!",
+      "summary_vi": "Tuyệt đối không xuống hố ga, hầm bơm hay bể kín khi chưa kiểm tra đủ quy trình an toàn: đo máy 4 khí từ trên xuống đáy (O2 19,5–23,5%, H2S < 10 ppm, CO < 25 ppm, cháy nổ LEL < 10%), thổi quạt cấp khí tươi liên tục, đeo dây đai cứu hộ có giá ba chân và người trực trên miệng hầm. Khí H₂S > 100 ppm làm tê liệt khứu giác ngay lập tức — không bao giờ tin vào mũi ngửi!",
+      "constants": "Safe entry: O2 19.5-23.5%, H2S < 10 ppm (IDLH 100 ppm!), LEL < 10%, CO < 25 ppm; Continuous ventilation + 4-gas monitor + tripod",
+      "constants_vi": "An toàn vào hầm: O2 19,5–23,5%, H2S < 10 ppm (100 ppm gây tử vong!), LEL < 10%; Thổi gió tươi liên tục + máy đo 4 khí",
+      "lab_url": "simulations/h2s_sewer_corrosion_lab.html",
+      "intl_refs": [
+        "OSHA 29 CFR 1910.146 Confined Spaces",
+        "US EPA / Sacramento State Operator Training Manual"
+      ],
+      "vn_refs": [
+        "TCVN 7957:2023",
+        "Quy chuẩn an toàn lao động không gian hạn chế"
+      ],
+      "tags": [
+        "confined space",
+        "h2s",
+        "wet well",
+        "4-gas",
+        "lel",
+        "safety",
+        "an toan ham bom",
+        "khi doc",
+        "confined",
+        "space",
+        "in",
+        "pump",
+        "wet",
+        "wells",
+        "manholes",
+        "o2",
+        "forced",
+        "ventilation",
+        "an",
+        "toan",
+        "khong",
+        "gian",
+        "han",
+        "che",
+        "duoi",
+        "ho",
+        "ga",
+        "ham",
+        "bom",
+        "khi",
+        "doc",
+        "thieu"
+      ],
+      "edges": {
+        "failures": [
+          "PRO-HYD-11",
+          "PRO-ME-06",
+          "PRO-SLG-09"
+        ],
+        "controls": [
+          "PRO-ME-04"
+        ],
+        "related_lab": [
+          "LAB-H2S_SEWER_CORROSION_LAB",
+          "PRO-ENG-02",
+          "PRO-WSD-02"
+        ]
+      }
+    },
+    {
+      "id": "TB-153",
+      "category": "sludge_handling",
+      "title": "Clarifier Sludge Blanket Depth (Sludge Judge) & Preventing Rising Blanket Washout",
+      "title_vi": "Đo Chiều Cao Tầng Bùn Bể Lắng (Ống Sludge Judge) & Ngăn Bùn Trồi Trôi Qua Máng Tràn",
+      "summary": "Measure secondary clarifier sludge blanket depth daily at multiple radii with a clear graduated Sludge Judge tube. Keep the blanket thin (0.3-0.9 m / 1-3 ft from floor) so sludge stays fresh and avoids anoxic denitrification rising sludge; if the blanket climbs above 1.2-1.5 m, inspect scraper drives, raise RAS return slightly, or increase WAS wasting if total MLSS inventory is excessive.",
+      "summary_vi": "Đo chiều cao tầng bùn bể lắng mỗi ngày bằng ống trong suốt có chia vạch (Sludge Judge). Giữ tầng bùn đáy mỏng 0,3–0,9 m để bùn luôn tươi, tránh ủ kỵ khí khử Nitrat sinh bọt nổi trồi bùn; nếu tầng bùn dâng trên 1,2–1,5 m cần kiểm tra dàn cào bùn, tăng nhẹ bơm tuần hoàn RAS hoặc tăng xả bùn dư WAS nếu tổng MLSS đang cao.",
+      "constants": "Healthy clarifier blanket: 0.3-0.9 m (1-3 ft); Warning > 1.2-1.5 m (risk of washout at peak storm flow & rising denitrification)",
+      "constants_vi": "Tầng bùn bể lắng khỏe: 0,3–0,9 m; Cảnh báo > 1,2–1,5 m (dễ trôi bùn giờ cao điểm và trồi bùn do khử nitrat)",
+      "lab_url": "simulations/aerotank_ecosystem.html",
+      "intl_refs": [
+        "US EPA / Sacramento State Operator Training Manual",
+        "WEF Clarifier Design MOP FD-8"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "tags": [
+        "sludge judge",
+        "sludge blanket",
+        "clarifier",
+        "washout",
+        "rising sludge",
+        "tang bun",
+        "be lang",
+        "sludge",
+        "blanket",
+        "depth",
+        "judge",
+        "preventing",
+        "rising",
+        "do",
+        "chieu",
+        "cao",
+        "tang",
+        "bun",
+        "be",
+        "lang",
+        "ong",
+        "ngan",
+        "troi",
+        "qua",
+        "mang",
+        "tran",
+        "healthy",
+        "0.3",
+        "0.9",
+        "ft",
+        "warning",
+        "1.2"
+      ],
+      "edges": {
+        "failures": [
+          "PRO-COMM-06",
+          "TB-154",
+          "TB-155"
+        ],
+        "related_lab": [
+          "LAB-AEROTANK_ECOSYSTEM",
+          "TB-46",
+          "TB-66"
+        ]
+      }
+    },
+    {
+      "id": "TB-154",
+      "category": "biology_kinetics",
+      "title": "Microscopic Bio-Indicators of Activated Sludge Health: Amoebae, Ciliates, Rotifers & Filaments",
+      "title_vi": "Chỉ Thị Vi Sinh Dưới Kính Hiển Vi: Trùng Biến Hình, Trùng Lông Bơi/Có Cuống, Luân Trùng & Vi Khuẩn Sợi",
+      "summary": "A 10-minute wet-mount microscope check (100×–400×) predicts clarifier performance days before lab BOD arrives: Amoebae & free-swimming flagellates indicate very young high-F/M start-up sludge; Crawling & stalked ciliates (Vorticella, Opercularia) indicate healthy optimal SRT and clear effluent; Abundant rotifers & water bears indicate old low-F/M sludge; Bridging filaments forecast SVI > 150 mL/g bulking.",
+      "summary_vi": "Soi tươi mẫu bùn 10 phút dưới kính hiển vi (100×–400×) giúp chẩn đoán sức khỏe trạm sớm hơn kết quả BOD nhiều ngày: Trùng biến hình & trùng roi báo hiệu bùn quá non/sốc tải; Trùng lông có cuống (Vorticella) và trùng bò báo hiệu hệ vi sinh khỏe, nước rất trong; Luân trùng (Rotifer) dày đặc báo bùn già; Vi khuẩn sợi nối cầu giữa các bông báo trước SVI > 150 mL/g.",
+      "constants": "Young/Shock: Amoebae/Flagellates; Healthy Optimal: Stalked & Crawling Ciliates (Vorticella); Old Sludge: Rotifers/Tardigrades",
+      "constants_vi": "Bùn non/Sốc tải: Trùng roi/Biến hình; Bùn khỏe tối ưu: Trùng lông có cuống (Vorticella); Bùn già: Luân trùng (Rotifer)",
+      "lab_url": "simulations/aerotank_ecosystem.html",
+      "intl_refs": [
+        "Jenkins, Richard & Daigger — Activated Sludge Microbiology",
+        "Metcalf & Eddy 5th Ed (Wastewater Engineering: Treatment and Resource Recovery)"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "tags": [
+        "microscope",
+        "vorticella",
+        "ciliates",
+        "rotifers",
+        "flagellates",
+        "filaments",
+        "soi bun",
+        "vi sinh",
+        "microscopic",
+        "bio",
+        "indicators",
+        "of",
+        "activated",
+        "sludge",
+        "health",
+        "amoebae",
+        "chi",
+        "thi",
+        "vi",
+        "sinh",
+        "duoi",
+        "kinh",
+        "hien",
+        "trung",
+        "bien",
+        "hinh",
+        "long",
+        "boi",
+        "co",
+        "cuong",
+        "luan",
+        "khuan"
+      ],
+      "edges": {
+        "related_lab": [
+          "LAB-AEROTANK_ECOSYSTEM",
+          "TB-46",
+          "TB-66"
+        ]
+      }
+    },
+    {
+      "id": "TB-155",
+      "category": "biology_kinetics",
+      "title": "Nocardia & Microthrix Brown Viscous Biological Foam: Causes & Non-Chemical Controls",
+      "title_vi": "Bọt Sinh Học Nâu Sánh Do Nocardia & Microthrix: Nguyên Nhân & Cách Xử Lý Triệt Để",
+      "summary": "Thick chocolate-brown greasy biological foam (distinct from crisp white start-up detergent foam) is driven by hydrophobic actinomycetes (Gordonia/Nocardia) or Microthrix parvicella thriving on FOG, long SRT (>15 d), and trapped surface scum behind submerged baffles. Control by skimming/wasting surface foam directly (never recycle scum back to EQ!), lowering SRT, improving upstream FOG removal, and adding an anoxic/anaerobic selector.",
+      "summary_vi": "Lớp bọt dày màu nâu socola bóng dầu (khác hẳn bọt trắng xốp của xà phòng/bùn non) do vi khuẩn kỵ nước Nocardia hoặc Microthrix phát triển mạnh khi dư dầu mỡ FOG, tuổi bùn quá già (>15 ngày) và bọt bị vách ngăn ngập giữ lại trong bể. Khắc phục bằng cách vớt/xả bỏ trực tiếp váng bọt bề mặt (không hoàn lưu về bể điều hòa!), hạ tuổi bùn SRT, tách dầu mỡ đầu nguồn và lắp ngăn chọn lọc thiếu khí.",
+      "constants": "White crisp foam = young sludge/low MLSS; Thick brown greasy foam = Nocardia/Microthrix (high SRT + FOG); Fix: surface wasting + lower SRT",
+      "constants_vi": "Bọt trắng xốp = bùn non; Bọt nâu sánh bóng dầu = Nocardia/Microthrix (bùn già + dầu mỡ); Xử lý: xả váng mặt + giảm SRT",
+      "lab_url": "simulations/aerotank_ecosystem.html",
+      "intl_refs": [
+        "Jenkins, Richard & Daigger",
+        "WEF MOP 8 (Design of Water Resource Recovery Facilities)"
+      ],
+      "vn_refs": [
+        "Một số giáo trình kỹ thuật xử lý nước thải Việt Nam"
+      ],
+      "tags": [
+        "nocardia",
+        "microthrix",
+        "brown foam",
+        "white foam",
+        "scum",
+        "fog",
+        "bot nau",
+        "bot sinh hoc",
+        "brown",
+        "viscous",
+        "biological",
+        "foam",
+        "causes",
+        "non",
+        "chemical",
+        "controls",
+        "bot",
+        "sinh",
+        "hoc",
+        "nau",
+        "sanh",
+        "do",
+        "nguyen",
+        "nhan",
+        "cach",
+        "xu",
+        "ly",
+        "triet",
+        "de",
+        "white",
+        "crisp",
+        "young"
+      ],
+      "edges": {
+        "related_lab": [
+          "LAB-AEROTANK_ECOSYSTEM",
+          "TB-46",
+          "TB-66"
+        ]
+      }
+    },
+    {
+      "id": "TB-156",
+      "category": "design_details",
+      "title": "Chemical Tank Secondary Containment (110% Bunding) & Acid–Hypochlorite Segregation",
+      "title_vi": "Bể Chống Tràn Hóa Chất (110% Dung Tích) & Quy Tắc Cách Ly Tuyệt Đối Axit — Javen (Khí Clo Độc)",
+      "summary": "Every bulk liquid chemical storage tank (NaOCl, H2SO4, HCl, PAC, NaOH, FeCl3) requires corrosion-resistant secondary containment sized for >= 110% of the largest tank volume plus rainfall if outdoors. Acids (HCl/H2SO4/PAC/FeCl3) and Sodium Hypochlorite (NaOCl) MUST NEVER share a common containment bund or fill manifold — accidental mixing releases lethal yellow-green Chlorine gas (Cl2) immediately!",
+      "summary_vi": "Mọi bồn hóa chất lỏng (Javen, H2SO4, HCl, PAC, NaOH, FeCl3) bắt buộc có đê/hố chống tràn chịu ăn mòn có dung tích ≥ 110% bồn lớn nhất. Tuyệt đối KHÔNG để chung hố chống tràn hoặc gần họng nạp giữa Axit/PAC/FeCl3 và Javen (NaOCl) — chỉ cần rò rỉ trộn lẫn sẽ giải phóng tức thì khí Clo (Cl2) cực độc gây ngạt thở!",
+      "constants": "Bund capacity >= 110% largest tank; Strict physical segregation: Acid/PAC/FeCl3 NEVER share bund with NaOCl (toxic Cl2 release!); Eyewash <= 10 s walk",
+      "constants_vi": "Hố chống tràn ≥ 110% bồn lớn nhất; Cách ly hoàn toàn Axit/PAC/FeCl3 khỏi Javen (trộn lẫn sinh khí Clo cực độc); Vòi rửa mắt khẩn cấp ≤ 10 giây",
+      "lab_url": "simulations/chlorine_ct_dosing_lab.html",
+      "intl_refs": [
+        "Ten States Standards Ch. 50 Chemical Application",
+        "OSHA / Chlorine Institute"
+      ],
+      "vn_refs": [
+        "TCVN 7957:2023 (Thoát nước — Mạng lưới và công trình bên ngoài)",
+        "Nghị định 113/2017/NĐ-CP về hóa chất"
+      ],
+      "tags": [
+        "secondary containment",
+        "110%",
+        "bund",
+        "acid",
+        "hypochlorite",
+        "chlorine gas",
+        "chemical safety",
+        "chong tran hoa chat",
+        "chemical",
+        "tank",
+        "secondary",
+        "containment",
+        "110",
+        "bunding",
+        "segregation",
+        "be",
+        "chong",
+        "tran",
+        "hoa",
+        "chat",
+        "dung",
+        "tich",
+        "quy",
+        "tac",
+        "cach",
+        "ly",
+        "tuyet",
+        "doi",
+        "axit",
+        "javen",
+        "khi",
+        "clo"
+      ],
+      "edges": {
+        "related_lab": [
+          "TB-45",
+          "LAB-CHLORINE_CT_DOSING_LAB",
+          "TB-137"
+        ]
+      }
+    },
+    {
+      "id": "TB-157",
+      "category": "reuse_standards",
+      "title": "Wastewater Sampling QA/QC: 24-Hr Flow-Proportional Composite vs. Mandatory Grab Parameters",
+      "title_vi": "Kỹ Thuật Lấy Mẫu Nước Thải Chuẩn: Mẫu Tổ Hợp 24 Giờ Theo Lưu Lượng vs. Mẫu Đơn Bắt Buộc",
+      "summary": "Regulatory BOD5, COD, TSS, TN, and TP compliance uses 24-hour flow-proportional composite samples refrigerated at <= 6°C (4°C) to capture diurnal load swings fairly. However, pH, Dissolved Oxygen, Temperature, Free Chlorine residual, Sulfide, Oil & Grease (FOG), VOCs, and Coliform/E. coli MUST ALWAYS be collected as single GRAB samples because compositing strips gases, alters pH, or coats sample tubing with grease.",
+      "summary_vi": "Các chỉ tiêu BOD5, COD, TSS, TN, TP nên lấy mẫu tổ hợp 24 giờ theo tỷ lệ lưu lượng (giữ lạnh 4°C) để phản ánh đúng tải lượng ngày đêm. Ngược lại, pH, DO, nhiệt độ, Clo dư, Sunfua, Dầu mỡ (FOG) và Coliform BẮT BUỘC phải lấy mẫu đơn (grab sample) đo ngay hoặc đựng chai chuyên dụng vì lấy tổ hợp sẽ làm bay hơi khí, sai lệch pH và bám mỡ vào ống hút.",
+      "constants": "Composite (4°C): BOD5, COD, TSS, TN, TP; Mandatory GRAB: pH, DO, Temp, Cl2 (measure <15 min!), FOG (glass), Coliform (sterile + Na2S2O3)",
+      "constants_vi": "Mẫu tổ hợp (4°C): BOD5, COD, TSS, TN, TP; Mẫu đơn bắt buộc: pH, DO, Nhiệt độ, Clo dư (đo trong 15 phút!), FOG (chai thủy tinh), Coliform",
+      "lab_url": "tools/qcvn-14-40-2025-lookup.html",
+      "intl_refs": [
+        "US EPA 40 CFR Part 136",
+        "Standard Methods 24th Ed"
+      ],
+      "vn_refs": [
+        "TCVN 6663-10:2008",
+        "Thông tư 10/2021/TT-BTNMT"
+      ],
+      "tags": [
+        "composite sample",
+        "grab sample",
+        "holding time",
+        "qa qc",
+        "40 cfr 136",
+        "lay mau nuoc thai",
+        "mau to hop",
+        "wastewater",
+        "sampling",
+        "qa",
+        "qc",
+        "24",
+        "hr",
+        "flow",
+        "proportional",
+        "composite",
+        "vs.",
+        "mandatory",
+        "grab",
+        "parameters",
+        "ky",
+        "thuat",
+        "lay",
+        "mau",
+        "nuoc",
+        "thai",
+        "chuan",
+        "to",
+        "hop",
+        "gio",
+        "theo",
+        "luu"
+      ],
+      "edges": {
+        "related_lab": [
+          "TB-144",
+          "TB-145",
+          "PRO-CHEM-07"
+        ]
+      }
+    },
+    {
+      "id": "TB-158",
+      "category": "design_details",
+      "title": "Standby Diesel Generator & ATS Sizing for WWTPs & Sewage Lift Stations (Motor Inrush)",
+      "title_vi": "Chọn Máy Phát Điện Dự Phòng & Tủ ATS Cho Trạm Bơm / Trạm XLNT (Bẫy Dòng Khởi Động Động Cơ)",
+      "summary": "WWTP standby generators must be sized for BOTH running kW of essential loads (influent pumps, blowers, RAS, disinfection, SCADA) AND worst-case starting kVA inrush of the largest direct-on-line (DOL) motor (5-7× FLA). Putting VFDs or soft-starters on large pumps/blowers cuts starting kVA by 60-70%, allowing a much smaller, cheaper generator with staggered ATS restart delays.",
+      "summary_vi": "Tính máy phát điện dự phòng cho trạm XLNT không chỉ cộng tổng công suất chạy (kW) của bơm nước thô, máy thổi khí, RAS, khử trùng mà còn phải chịu được dòng khởi động cực đại (kVA, gấp 5–7 lần dòng định mức với khởi động trực tiếp DOL) của động cơ lớn nhất. Lắp biến tần VFD hoặc khởi động mềm kèm trễ khởi động luân phiên qua ATS giúp giảm 60–70% công suất máy phát cần mua.",
+      "constants": "Essential load = ~70-85% installed duty kW; DOL inrush = 5-7× FLA vs VFD = 1.1-1.3× FLA; Fuel tank >= 24-72 h; Auto-exercise weekly",
+      "constants_vi": "Tải ưu tiên ~70–85% kW chạy; Dòng khởi động DOL 5–7× vs VFD 1,1–1,3×; Bồn dầu dự phòng 24–72 giờ; Chạy thử không tải hàng tuần",
+      "lab_url": "simulations/custom_process_builder.html",
+      "intl_refs": [
+        "WEF MOP 8 (Design of Water Resource Recovery Facilities)",
+        "Ten States Standards §46 Emergency Power"
+      ],
+      "vn_refs": [
+        "TCVN 7957:2023 (Thoát nước — Mạng lưới và công trình bên ngoài)"
+      ],
+      "tags": [
+        "generator",
+        "ats",
+        "standby power",
+        "motor inrush",
+        "vfd",
+        "may phat dien",
+        "tu ats",
+        "tram bom",
+        "standby",
+        "diesel",
+        "sizing",
+        "for",
+        "wwtps",
+        "sewage",
+        "lift",
+        "stations",
+        "motor",
+        "inrush",
+        "chon",
+        "may",
+        "phat",
+        "dien",
+        "du",
+        "phong",
+        "tu",
+        "cho",
+        "tram",
+        "bom",
+        "xlnt",
+        "bay",
+        "dong",
+        "khoi"
+      ],
+      "edges": {
+        "related_lab": [
+          "LAB-CUSTOM_PROCESS_BUILDER",
+          "PRO-ADV-27",
+          "PRO-WSD-12"
+        ]
+      }
     }
   ]
 }

@@ -160,7 +160,7 @@
       stripLeadBtn: "📄 Formula Map PDF →",
       stripVipBadge: "WATERTECH VIP · LIFETIME",
       stripVipTitle: "Deep RAG + Offline Field AI + 2D/3D CAD Studio & BOQ",
-      stripVipDesc: "200 AI Q/day (305+ EPA/WEF/ISO cards), Offline AI Pro, Hands-Free Voice, 8-Sheet CAD PDF, 7-Layer AutoCAD .DXF & Master BOQ across 3 devices.",
+      stripVipDesc: "200 AI Q/day (435+ EPA/WEF/ISO cards), Offline AI Pro, Hands-Free Voice, 8-Sheet CAD PDF, 7-Layer AutoCAD .DXF & 5-Sheet Excel BOQ across 3 devices.",
       stripVipBtn: "Explore VIP →",
       stripVipBtnActive: "Manage VIP Key ✓",
       stripBuilderBtn: "⚡ Process Builder →",
@@ -177,7 +177,7 @@
       interests: [
         ["study_pack", "Grade 1–4 / FE Visual Study Pack (12 Modules + 25 Traps + 25Q Exam · Live)"],
         ["custom_builder", "Consultant 2D/3D Builder + 8-Sheet CAD PDF + 7-Layer AutoCAD .DXF + BOQ · Live"],
-        ["deep_rag", "Deep RAG AI Tutor (200 Q/day + 305+ EPA / WEF / ISO Cards · Live)"],
+        ["deep_rag", "Deep RAG AI Tutor (200 Q/day + 435+ EPA / WEF / ISO Cards · Live)"],
         ["design_toolkit", "Multi-Objective Tank Optimizer (A/B/C) & Field Survey AI Log (Coming Next)"],
       ],
       langPrefLabel: "Preferred Edition",
@@ -192,7 +192,7 @@
       vipProCol: "VIP / Pro ($12 Early Lifetime)",
       vipRows: [
         ["27 Interactive 60fps Labs", "All 27 Labs (6 languages)", "All 27 Labs + Early EP #19+ Labs"],
-        ["AI Tutor & Voice", "8 full-power Q/day (305+ RAG) · 6 Neural TTS preview", "200 Q/day (25×) · Deep RAG (305+) · Hands-Free 2-Way Voice + 100 Neural TTS/day & 15 cloud threads"],
+        ["AI Tutor & Voice", "8 full-power Q/day (435+ RAG) · 6 Neural TTS preview", "200 Q/day (25×) · Deep RAG (435+) · Hands-Free 2-Way Voice + 100 Neural TTS/day & 15 cloud threads"],
         ["Study Pack & SRS Cards", "100% FREE: 12 modules, 25 traps, 25Q exam, 6 calculators, SRS cards & A4 PDF print", "Priority AI study roadmap generation & 3-device VIP cloud sync"],
         ["2D/3D Plant Builder", "2 AI builds/day · 2 saved · 3D + 5 layers · T01 PDF preview", "50 AI builds/day · Unlimited saves · 8-Sheet Framed CAD PDF + 7-Layer AutoCAD .DXF + Per-System & Master BOQ (PDF/CSV)"],
         ["Upcoming Pro Tools", "Core labs only", "100% included FREE forever (zero extra fees)"],
@@ -240,7 +240,7 @@
       stripLeadBtn: "📄 Nhận bản đồ PDF →",
       stripVipBadge: "THÀNH VIÊN VIP · TRỌN ĐỜI",
       stripVipTitle: "Deep RAG + AI Pro Offline + 3D Studio 5 Layer & Dự toán BOQ",
-      stripVipDesc: "200 câu AI/ngày (305+ thẻ QCVN/EPA), AI Pro Offline, 8 bản vẽ PDF khung tên TCVN, AutoCAD .DXF 7 layer & Dự toán BOQ (3 thiết bị).",
+      stripVipDesc: "200 câu AI/ngày (435+ thẻ QCVN/EPA), AI Pro Offline, 8 bản vẽ PDF khung tên TCVN, AutoCAD .DXF 7 layer & Excel 5 Sheet BOQ (3 thiết bị).",
       stripVipBtn: "Xem quyền lợi VIP →",
       stripVipBtnActive: "Quản lý mã VIP ✓",
       stripBuilderBtn: "⚡ Bộ dựng sơ đồ →",
@@ -257,7 +257,7 @@
       interests: [
         ["study_pack", "Bộ Study Pack & Thi thử (12 chuyên đề PDF + 25 bài giải bẫy + 6 máy tính · Đã mở)"],
         ["custom_builder", "3D Studio 5 Layer + 8 bản vẽ PDF + AutoCAD .DXF 7 layer + Dự toán BOQ · Đã mở"],
-        ["deep_rag", "Trợ lý AI chuyên sâu (200 câu/ngày + 305+ thẻ QCVN/EPA · Đã mở)"],
+        ["deep_rag", "Trợ lý AI chuyên sâu (200 câu/ngày + 435+ thẻ QCVN/EPA · Đã mở)"],
         ["vn_toolkit", "Bộ tối ưu phương án A/B/C & Nhật ký khảo sát hiện trường GPS (Sắp ra mắt)"],
       ],
       langPrefLabel: "Ngôn ngữ ưu tiên",
@@ -272,7 +272,7 @@
       vipProCol: "Thành viên VIP / Pro (249k / $12 trọn đời)",
       vipRows: [
         ["27 mô phỏng 60fps", "Đầy đủ 27 bài (6 ngôn ngữ)", "Toàn bộ + truy cập sớm các bài mới (EP #19+)"],
-        ["Trợ lý AI & Voice", "8 câu full sức mạnh/ngày (305+ thẻ) · 6 giọng Neural thử", "200 câu/ngày (gấp 25×) · Deep RAG (305+ thẻ QCVN/EPA) · Đàm thoại 2 chiều + 100 giọng Neural/ngày & 15 phiên"],
+        ["Trợ lý AI & Voice", "8 câu full sức mạnh/ngày (435+ thẻ) · 6 giọng Neural thử", "200 câu/ngày (gấp 25×) · Deep RAG (435+ thẻ QCVN/EPA) · Đàm thoại 2 chiều + 100 giọng Neural/ngày & 15 phiên"],
         ["Study Pack & Card SRS", "MIỄN PHÍ 100%: 12 chuyên đề, 25 bẫy, đề 25 câu, 6 máy tính, thẻ SRS & in PDF A4", "Ưu tiên tạo lộ trình AI chuyên sâu & đồng bộ đám mây VIP 3 thiết bị"],
         ["3D Studio & Bản vẽ", "3D 5 Layer (Khử mùi/Clorin) · lưu 2 dự án · thử Tờ 01 PDF", "50 AI/ngày · Lưu không giới hạn · Lô 8 bản vẽ PDF khung tên TCVN + AutoCAD .DXF 7 layer + Dự toán Tổng hợp PDF & CSV định mức TT 12/2021"],
         ["Công cụ mới tương lai", "Các bài mô phỏng cơ bản", "Tặng miễn phí trọn đời mọi tính năng VIP mới (không thu thêm phí!)"],
@@ -321,7 +321,7 @@
       stripLeadBtn: "📄 Mapa PDF gratis →",
       stripVipBadge: "MEMBRESÍA VIP · VITALICIA",
       stripVipTitle: "Deep RAG + IA Offline + Estudio 3D 5 Capas y Presupuesto",
-      stripVipDesc: "200 consultas IA/día (305+ fichas), IA Pro Offline, 8 planos PDF, AutoCAD .DXF 7 capas y Presupuesto BOQ en 3 dispositivos.",
+      stripVipDesc: "200 consultas IA/día (435+ fichas), IA Pro Offline, 8 planos PDF, AutoCAD .DXF 7 capas y Excel BOQ de 5 hojas en 3 dispositivos.",
       stripVipBtn: "Ver beneficios VIP →",
       stripVipBtnActive: "Gestionar clave VIP ✓",
       stripBuilderBtn: "⚡ Constructor PFD →",
@@ -337,7 +337,7 @@
       interests: [
         ["study_pack", "Study Pack Visual (12 módulos PDF + 25 trampas + examen 25P · Activo)"],
         ["custom_builder", "Estudio 3D 5 capas + 8 planos PDF + AutoCAD .DXF 7 capas + Presupuesto · Activo"],
-        ["deep_rag", "Tutor IA profundo (200 consultas/día + 305+ fichas · Activo)"],
+        ["deep_rag", "Tutor IA profundo (200 consultas/día + 435+ fichas · Activo)"],
         ["design_toolkit", "Optimizador multiobjetivo A/B/C y bitácora de campo GPS (Próximamente)"],
       ],
       langPrefLabel: "Idioma preferido",
@@ -352,7 +352,7 @@
       vipProCol: "Miembro VIP / Pro ($12 pago único)",
       vipRows: [
         ["27 simulaciones 60fps", "Acceso completo (6 idiomas)", "Todo + acceso anticipado EP #19+"],
-        ["Tutor IA y Voz", "8 consultas completas/día (305+ RAG) · 6 Voz Neural", "200 consultas/día (25×) · Deep RAG (305+) · Voz manos libres 2 vías + 100 Voz Neural/día y 15 hilos"],
+        ["Tutor IA y Voz", "8 consultas completas/día (435+ RAG) · 6 Voz Neural", "200 consultas/día (25×) · Deep RAG (435+) · Voz manos libres 2 vías + 100 Voz Neural/día y 15 hilos"],
         ["Study Pack y Tarjetas SRS", "100% GRATIS: 12 módulos, 25 trampas, examen 25P, 6 calculadoras, tarjetas SRS y PDF A4", "Generación prioritaria de planes IA y sincronización VIP en 3 dispositivos"],
         ["Estudio 3D y Planos", "3D 5 capas · 2 proyectos · vista previa Hoja 01", "50 IA/día · Proyectos ilimitados · 8 Planos PDF con cajetín + AutoCAD .DXF 7 capas + BOQ por disciplina y Presupuesto (PDF/CSV)"],
         ["Futuras herramientas", "Solo laboratorios base", "100% incluidas GRATIS para siempre"],
@@ -400,7 +400,7 @@
       stripLeadBtn: "📄 公式マップ PDF →",
       stripVipBadge: "WATERTECH VIP・買切り",
       stripVipTitle: "Deep RAG + オフラインAI + 3D 5レイヤー図面＆概算見積",
-      stripVipDesc: "1日200回AI(305+カード)、オフラインAI Pro、図面8枚PDF・7層AutoCAD .DXF・総括見積を3台まで解放。",
+      stripVipDesc: "1日200回AI(435+カード)、オフラインAI Pro、図面8枚PDF・7層AutoCAD .DXF・5シートExcel見積を3台まで解放。",
       stripVipBtn: "VIP特典を見る →",
       stripVipBtnActive: "VIPキー管理 ✓",
       stripBuilderBtn: "⚡ 処理フロー生成 →",
@@ -416,7 +416,7 @@
       interests: [
         ["study_pack", "ビジュアル Study Pack (12章PDF + 25問解説 + 模擬試験・公開中)"],
         ["custom_builder", "3D 5レイヤー設計 + 8枚図面PDF + 7層AutoCAD .DXF + 概算見積・公開中"],
-        ["deep_rag", "Deep RAG AIチューター (200回/日 + 305+カード・公開中)"],
+        ["deep_rag", "Deep RAG AIチューター (200回/日 + 435+カード・公開中)"],
         ["design_toolkit", "多目的A/B/C最適化エンジン＆現場GPS調査ログ (近日公開)"],
       ],
       langPrefLabel: "言語版",
@@ -431,7 +431,7 @@
       vipProCol: "VIP / Pro ($12 先行買切り)",
       vipRows: [
         ["27種の60fpsラボ", "全27ラボ利用可 (6言語)", "全ラボ + 新作EP #19+先行公開"],
-        ["AIチューター＆音声", "1日8回フル機能 (305+ RAG)・音声試用6回", "1日200回 (25倍)・Deep RAG (305+)・ハンズフリー双方向音声＋1日100回ニューラル音声＆15スレッド同期"],
+        ["AIチューター＆音声", "1日8回フル機能 (435+ RAG)・音声試用6回", "1日200回 (25倍)・Deep RAG (435+)・ハンズフリー双方向音声＋1日100回ニューラル音声＆15スレッド同期"],
         ["Study Pack＆SRSカード", "完全無料：全12章・25難問・25問模試・計算機6種・SRSカード＆A4 PDF出力", "優先AI学習プラン生成＆3台VIPクラウド同期"],
         ["3D設計＆図面一式", "3D 5レイヤー・2件保存・表紙01試用PDF", "1日50回・無制限保存・表題欄付き8枚図面PDF＋7層AutoCAD .DXF出力＋工種別＆総括見積（PDF＆CSV）"],
         ["今後の新機能", "基本ラボのみ", "今後追加されるVIPツールを永久無料で自動解放"],
@@ -479,7 +479,7 @@
       stripLeadBtn: "📄 免费公式图 PDF →",
       stripVipBadge: "WATERTECH VIP · 终身买断",
       stripVipTitle: "深度 RAG + 现场离线 AI + 3D 5图层成套图纸与概算",
-      stripVipDesc: "每日 200 次 AI (305+ 专业卡)、离线 AI Pro、8 张成套 CAD PDF、7 图层 AutoCAD .DXF 与总概算 BOQ（3 设备同步）。",
+      stripVipDesc: "每日 200 次 AI (435+ 专业卡)、离线 AI Pro、8 张成套 CAD PDF、7 图层 AutoCAD .DXF 与 5 表 Excel BOQ（3 设备同步）。",
       stripVipBtn: "查看 VIP 权益 →",
       stripVipBtnActive: "管理 VIP 密钥 ✓",
       stripBuilderBtn: "⚡ 工艺流程生成 →",
@@ -495,7 +495,7 @@
       interests: [
         ["study_pack", "Study Pack 视觉宝典 (12章PDF + 25道精解 + 25题模考 · 已上线)"],
         ["custom_builder", "3D 5图层设计 + 8张PDF图纸 + 7图层AutoCAD .DXF + 总概算 · 已上线"],
-        ["deep_rag", "深度 RAG AI 导师 (200次/天 + 305+标准卡片 · 已上线)"],
+        ["deep_rag", "深度 RAG AI 导师 (200次/天 + 435+标准卡片 · 已上线)"],
         ["design_toolkit", "多目标方案优化 (A/B/C) 与现场 GPS 巡检日志 (即将上线)"],
       ],
       langPrefLabel: "优先版本",
@@ -510,7 +510,7 @@
       vipProCol: "VIP / Pro ($12 早鸟买断)",
       vipRows: [
         ["27 个 60fps 实验室", "全部 27 个免费使用 (6语言)", "全部 + 抢先体验 EP #19+ 新实验"],
-        ["AI 工程导师与语音", "每日 8 次满血提问 (305+ RAG) · 6 次自然语音试用", "每日 200 次 (25倍) · 深度 RAG (305+) · 免提双向语音对话 + 100 次自然语音/天 & 15 组云同步"],
+        ["AI 工程导师与语音", "每日 8 次满血提问 (435+ RAG) · 6 次自然语音试用", "每日 200 次 (25倍) · 深度 RAG (435+) · 免提双向语音对话 + 100 次自然语音/天 & 15 组云同步"],
         ["Study Pack 与 SRS 卡片", "100% 免费：12 章手册 + 25 题精解 + 25 题模考 + 6 款计算器 + SRS 卡片与 A4 PDF", "优先生成自定义 AI 学习路线与 3 设备 VIP 云同步"],
         ["3D 工作室与图纸", "3D 5图层 · 存 2 方案 · 试用封面 01 PDF", "每日 50 次 · 无限保存 · 8 张带图框成套 PDF 图纸 + 7 图层 AutoCAD .DXF 导出 + 分专业与总概算 (PDF/CSV)"],
         ["后续重磅新工具", "仅基础仿真", "终身免费自动解锁后续全部 VIP 新功能"],
@@ -558,7 +558,7 @@
       stripLeadBtn: "📄 خريطة المعادلات PDF ←",
       stripVipBadge: "WATERTECH VIP · مدى الحياة",
       stripVipTitle: "Deep RAG + ذكاء اصطناعي أوفلاين + استوديو 3D بـ 5 طبقات و BOQ",
-      stripVipDesc: "200 سؤال AI/يوم (305+ بطاقة)، AI Pro أوفلاين، 8 لوحات CAD PDF وAutoCAD .DXF وBOQ على 3 أجهزة.",
+      stripVipDesc: "200 سؤال AI/يوم (435+ بطاقة)، AI Pro أوفلاين، 8 لوحات CAD PDF وAutoCAD .DXF وExcel BOQ من 5 صفحات على 3 أجهزة.",
       stripVipBtn: "عرض مزايا VIP ←",
       stripVipBtnActive: "إدارة مفتاح VIP ✓",
       stripBuilderBtn: "⚡ مصمم المحطات ←",
@@ -574,7 +574,7 @@
       interests: [
         ["study_pack", "حزمة الدراسة البصرية (12 فصلاً PDF + 25 مسألة + 25 اختباراً · متاح الآن)"],
         ["custom_builder", "استوديو 3D بـ 5 طبقات + 8 لوحات PDF + AutoCAD .DXF بـ 7 طبقات + BOQ · متاح الآن"],
-        ["deep_rag", "المعلم الذكي Deep RAG (200 سؤال/يوم + 305+ بطاقة معيارية · متاح الآن)"],
+        ["deep_rag", "المعلم الذكي Deep RAG (200 سؤال/يوم + 435+ بطاقة معيارية · متاح الآن)"],
         ["design_toolkit", "محسّن البدائل متعدد الأهداف (A/B/C) وسجلات الموقع بـ GPS (قريباً)"],
       ],
       langPrefLabel: "النسخة المفضلة",
@@ -589,7 +589,7 @@
       vipProCol: "VIP / Pro ($12 عرض مبكر)",
       vipRows: [
         ["27 مختبراً بسرعة 60fps", "جميع المختبرات الـ 27 مجاناً (6 لغات)", "الكل + وصول مبكر للمختبرات الجديدة"],
-        ["المعلم الذكي والصوت", "8 أسئلة يومياً (305+ RAG) · 6 تجارب صوت عصبي", "200 سؤال/يوم (25×) · Deep RAG (305+) · صوت حر ثنائي الاتجاه + 100 صوت يومياً و15 محادثة سحابية"],
+        ["المعلم الذكي والصوت", "8 أسئلة يومياً (435+ RAG) · 6 تجارب صوت عصبي", "200 سؤال/يوم (25×) · Deep RAG (435+) · صوت حر ثنائي الاتجاه + 100 صوت يومياً و15 محادثة سحابية"],
         ["حزمة الدراسة وبطاقات SRS", "مجاني 100%: 12 فصلاً و25 مسألة واختبار 25 سؤالاً و6 حاسبات وبطاقات SRS وطباعة PDF A4", "أولوية إنشاء خطط AI المتقدمة ومزامنة VIP على 3 أجهزة"],
         ["استوديو 3D والرسومات", "عرض 3D بـ 5 طبقات · حفظ مشروعين · غلاف 01 PDF", "50 عملية/يوم · حفظ غير محدود · 8 لوحات PDF مؤطرة + تصدير AutoCAD .DXF بـ 7 طبقات + جداول BOQ (PDF/CSV)"],
         ["الأدوات المستقبلية", "المحاكاة الأساسية فقط", "ترقية مجانية تلقائية لكل ميزات VIP القادمة مدى الحياة"],
@@ -1636,7 +1636,7 @@
             <div class="wt-vn-card" style="border-color:#10b981;background:rgba(6,78,59,0.28);">
               <div style="font-size:15px;font-weight:800;color:#6ee7b7;">🎉 Thanh Toán Thành Công · VIP Đã Kích Hoạt!</div>
               <p style="font-size:12.5px;color:#d1fae5;margin-top:6px;">
-                Tài khoản VIP Trọn Đời đã được tự động bật trên trình duyệt này (200 câu AI/ngày + 305+ thẻ QCVN/EPA + 50 lượt Process Builder/ngày). Hãy lưu lại mã bên dưới nếu bạn muốn dùng thêm trên thiết bị khác (tối đa 3 thiết bị):
+                Tài khoản VIP Trọn Đời đã được tự động bật trên trình duyệt này (200 câu AI/ngày + 435+ thẻ QCVN/EPA + 50 lượt Process Builder/ngày). Hãy lưu lại mã bên dưới nếu bạn muốn dùng thêm trên thiết bị khác (tối đa 3 thiết bị):
               </p>
               <div class="wt-vn-row" style="margin-top:8px;">
                 <span class="wt-vn-lbl">Mã VIP Key của bạn</span>

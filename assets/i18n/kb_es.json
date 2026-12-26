@@ -751,6 +751,181 @@
       "t": "Cálculo de potencia de bombas y sopladores: kW, eficiencia global y costo energético por m³",
       "s": "La potencia de bomba sigue P (kW) = ρ·g·Q·H / (1000·η), así que caudal, altura y eficiencia fijan la factura; los sopladores usan potencia de gas proporcional al caudal y al aumento de presión. La eficiencia global (wire-to-water) combina motor y bomba, y multiplicar kW por horas y tarifa da el costo de operación: el número que justifica VFD y mejoras de difusores.",
       "c": "Potencia hidráulica de bomba (kW) = ρ (1000 kg/m³) × g (9,81) × Q (m³/s) × H (m) / 1000 = 9,81 × Q × H · potencia al eje = hidráulica / eficiencia de bomba · potencia eléctrica = eje / eficiencia del motor (η global ≈ 0,55–0,80 en bombas) · ejemplo: Q 0,1 m³/s, H 20 m, η 0,75 → P ≈ 9,81×0,1×20/0,75 ≈ 26,2 kW · costo = kW × h × precio/kWh · kWh/año = kW × 8.760 × factor de carga · potencia de soplador ≈ (Q_aire × ΔP) / (η_soplador × η_motor) cuidando unidades · energía por m³ = kWh / volumen bombeado · ahorro VFD escala con velocidad³ en sistema fijo"
+    },
+    "LAB-PUMP_HAMMER_NPSH_LAB": {
+      "t": "Laboratorio Interactivo #24: Golpe de Ariete (Joukowsky), Cavitación de Bombas (NPSH) y Curva de Afinidad VFD",
+      "s": "Simula cierres bruscos de válvula de retención en 0.5 s que generan ondas de choque de Joukowsky de +19.3 bar por encima de PN16, baja el nivel del cárcamo de succión hasta que el agua residual fría a 25 °C hierve en el ojo del impulsor (NPSHa < NPSHr), instala un tanque antiariete ASME con vejiga de N2 y válvula de cierre lento en 8 s para recortar el pico >75%, y reduce el VFD de 50 Hz a 40 Hz para recortar casi 50% la potencia al eje (P proporcional a N³).",
+      "c": "Tc = 2L/a (1.14 s para 600 m de tubería de hierro dúctil) · ΔH = a·Δv/g · NPSHa >= NPSHr + 0.6 m · VFD a 40 Hz = 51.2% de potencia al eje"
+    },
+    "LAB-PIPE_TANK_HEAD_MATH_LAB": {
+      "t": "Laboratorio Interactivo #25: Volumen Visual de Tuberías/Tanques (0.785 D²), Carga Hidrostática (2.31 ft/PSI) y Potencia de Bombeo",
+      "s": "Comprueba visualmente por qué un círculo cubre el 78.5% de su cuadrado envolvente D×D (0.785 D²) y por qué duplicar el diámetro cuadruplica el área de flujo (4×), por qué la presión hidrostática depende únicamente de la altura vertical de agua (10.2 m/bar o 2.31 ft/PSI) sin importar el ancho del tanque, y convierte potencia hidráulica (WHP) a potencia al freno (BHP) y kW en unidades SI y estadounidenses.",
+      "c": "Área = 0.785·D² · 1 ft³ = 7.48 gal EE. UU. · 1 PSI = 2.31 ft de carga · 1 bar = 10.2 m de carga · P(kW) = Q·H/(367·η)"
+    },
+    "LAB-COAGULATION_LAMELLA_LAB": {
+      "t": "Laboratorio Interactivo #26: Prueba de Jarras (Jar Test), Inversión de Potencial Zeta y Decantador Lamelar a 60°",
+      "s": "Evalúa dosis de PAC de 0 a 260 mg/L en 6 vasos para ver cómo los coloides negativos de arcilla (-30 mV) se neutralizan en 0 mV (80 mg/L, agua cristalina) y luego se invierten a +15 mV con reestabilización lechosa por sobredosis. Cambia a placas inclinadas Lamella a 60° (Hazen A_eff = N·A·cos θ), observa el taponamiento de lodos a 40° y opera un escudo industrial de 700 m³/d contra metales pesados.",
+      "c": "Zeta óptimo ≈ 0 mV (PAC 60–115 mg/L) · Sobredosis >180 mg/L → +15 mV lechoso · Lamella A_eff = N·A·cos(60°) · Ángulo autolimpiante >=55–60°"
+    },
+    "LAB-BREAKPOINT_CHLORINE_PH_LAB": {
+      "t": "Laboratorio Interactivo #27: Cloración al Punto de Quiebre (7.6:1), HOCl pKa = 7.5 y pH/Alcalinidad/Dureza/LSI",
+      "s": "Recorre las 4 zonas de la curva de cloración al punto de quiebre para entender por qué añadir más cloro en la Zona 3 hace CAER el residual mientras destruye el amoniaco (7.6:1 estequiométrico, ~10:1 en campo). Ajusta el pH alrededor de pKa = 7.5 para ver cómo el HOCl desinfectante cae a OCl⁻ débil sobre pH 8.0, y analiza incrustación vs. corrosión con el índice de saturación de Langelier (LSI).",
+      "c": "Punto de quiebre = 7.6×NH3-N (campo 8–10×) · HOCl pKa = 7.5 (pH 6.5→91%, pH 7.5→50%, pH 8.5→9%) · LSI = pH − pHs"
+    },
+    "TB-128": {
+      "t": "Potencial Zeta e inversión de carga: por qué sobredosificar PAC vuelve lechosa el agua clarificada",
+      "s": "Los coloides suspendidos de arcilla, limo y colorantes tienen carga superficial negativa (-25 a -35 mV) que los mantiene en repulsión mutua. Los coagulantes (Al³⁺/PAC/Fe³⁺) comprimen la doble capa eléctrica hacia 0 mV para que las fuerzas de van der Waals aglomeren las partículas. Sobredosificar recubre las partículas con exceso de cationes positivos, invirtiendo el potencial Zeta a +10 a +20 mV y haciendo que los coloides vuelvan a repelerse (reestabilización).",
+      "c": "Coloides crudos: -25 a -35 mV · Neutralización/barrido óptimo: -5 a +2 mV (PAC 60–115 mg/L) · Inversión de carga: >+10 mV"
+    },
+    "TB-129": {
+      "t": "Mezcla rápida (G = 700–1,000 s⁻¹) vs. floculación escalonada (G = 20–50 s⁻¹) y número de Camp Gt",
+      "s": "La coagulación exige una mezcla rápida intensa de 30–60 s (G = 700–1,000 s⁻¹) para dispersar uniformemente las sales metálicas hidrolizantes antes de que los precipitados de hidróxido se completen en segundos. La floculación requiere agitación suave y escalonada (G bajando 60 → 40 → 20 s⁻¹ en 15–30 min, número de Camp Gt = 20,000–100,000) para favorecer colisiones sin romper los flóculos delicados unidos por polímero.",
+      "c": "Mezcla rápida: G = 700–1,000 s⁻¹, t = 20–60 s · Floculación: G = 20–50 s⁻¹, t = 15–30 min, Gt = 2×10⁴ a 10⁵"
+    },
+    "TB-130": {
+      "t": "Ley de sedimentación de Hazen y por qué las placas inclinadas Lamella deben ir a 55°–60° (nunca 40°)",
+      "s": "Según la ley de Hazen, la eficiencia de sedimentación discreta depende estrictamente del área proyectada horizontal (Q/A) y no de la profundidad del tanque. Apilar placas inclinadas multiplica el área proyectada según A_eff = N·W·L·cos(θ) y reduce la caída de partículas de 3.5 m a 5 cm, ahorrando 70–85% de superficie. Las placas deben inclinarse a 55°–60°: a 40° ofrecen mayor cos(θ) en papel, pero el lodo de hidróxido deja de deslizarse y tapona los canales.",
+      "c": "A_eff = N·W·L·cos(θ) · Separación de placas = 50 mm · Ángulo autolimpiante θ >= 55°–60° · SOR de Hazen = 0.5–1.5 m³/m²·h · Ahorro de huella 70–85%"
+    },
+    "TB-131": {
+      "t": "Polímeros floculantes: selección aniónico vs. catiónico, tiempo de maduración y sensibilidad al corte",
+      "s": "La poliacrilamida aniónica (0.5–2.0 mg/L) enlaza los flóculos acondicionados positivamente con PAC/alumbre durante la clarificación; el polímero catiónico (3–8 kg/t SS) neutraliza el lodo biológico de carga negativa en la deshidratación mecánica. El polvo seco debe madurar 45–60 min al 0.05–0.2% y bombearse con bombas de cavidad progresiva de bajo esfuerzo cortante: las bombas centrífugas de altas RPM rompen las cadenas poliméricas largas.",
+      "c": "PAM aniónico en clarificación: 0.5–2.0 mg/L · PAM catiónico en deshidratación: 3–8 kg/t SS · Concentración de solución 0.05–0.20% · Maduración 45–60 min"
+    },
+    "TB-132": {
+      "t": "Selección de coagulantes: PAC vs. sulfato de aluminio (alumbre) vs. cloruro férrico (rangos de pH y consumo de alcalinidad)",
+      "s": "El sulfato de aluminio (alumbre) opera mejor en un rango estrecho de pH 5.5–7.5 y consume ~0.45 mg CaCO3 de alcalinidad por mg de alumbre. El policloruro de aluminio (PAC) viene prehidrolizado, trabaja en un rango más amplio de pH 5.0–8.5, consume 50% menos alcalinidad y destaca en agua fría. El cloruro férrico (FeCl3) funciona entre pH 4.0 y 11.0, forma flóculos más pesados y rápidos, precipita sulfuros olorosos y remueve fósforo con alta eficacia, aunque es corrosivo y mancha el concreto.",
+      "c": "Alumbre pH 5.5–7.5 (0.45 mg Alc/mg) · PAC pH 5.0–8.5 (baja demanda de alcalinidad) · FeCl3 pH 4.0–11.0 (0.93 mg Alc/mg, flóculo pesado)"
+    },
+    "TB-133": {
+      "t": "Las 4 zonas de la cloración al punto de quiebre: por qué el residual cae en la Zona 3 (estequiometría 7.6:1)",
+      "s": "Al dosificar cloro en agua con amoniaco: la Zona 1 satisface la demanda reductora inmediata (Fe²⁺, Mn²⁺, H2S); la Zona 2 forma cloraminas combinadas hasta 5:1 Cl2:NH3-N; la Zona 3 (5:1 a 7.6:1) oxida las cloraminas a gas N2 inocuo, por lo que el cloro residual total paradójicamente CAE al añadir más cloro; la Zona 4 (>7.6:1 estequiométrico, ~8–10:1 en campo) genera finalmente verdadero cloro libre residual (HOCl/OCl⁻).",
+      "c": "Pico de Cl2 combinado ≈ 5:1 Cl2:NH3-N · Punto de quiebre estequiométrico = 7.6:1 · Punto de quiebre en campo = 8–10:1"
+    },
+    "TB-134": {
+      "t": "Disociación HOCl vs. OCl⁻ (pKa = 7.5): por qué la eficiencia de desinfección se desploma sobre pH 8.0",
+      "s": "El cloro libre en agua se reparte entre ácido hipocloroso eléctricamente neutro (HOCl) e ion hipoclorito de carga negativa (OCl⁻) con pKa ≈ 7.5 a 20 °C. Como las paredes bacterianas tienen carga negativa, el HOCl neutro penetra con facilidad e inactiva 80–100× más rápido que el OCl⁻ repelido. A pH 6.5 hay 91% de HOCl; a pH 7.5 es 50/50; a pH 8.5 solo queda 9% como HOCl.",
+      "c": "pKa = 7.5 · %HOCl = 100/(1+10^(pH-7.5)) · pH 6.5→91%, pH 7.0→76%, pH 7.5→50%, pH 8.0→24%, pH 8.5→9%"
+    },
+    "TB-135": {
+      "t": "pH vs. alcalinidad vs. dureza: por qué suelen confundirse tres propiedades distintas del agua",
+      "s": "El pH mide la intensidad actual de H⁺ (acidez o basicidad instantánea). La alcalinidad (mg/L como CaCO3, principalmente HCO3⁻) es la capacidad amortiguadora que resiste caídas de pH durante la nitrificación o dosificación de alumbre. La dureza (Ca²⁺ + Mg²⁺ como CaCO3) provoca incrustación en calderas/OI y nata de jabón. Un agua blanda puede marcar pH 7.5 con solo 25 mg/L de alcalinidad y desplomarse bajo pH 5.5 al iniciar la nitrificación.",
+      "c": "pH = -log[H⁺] · Reserva segura de alcalinidad biológica >= 70–100 mg/L CaCO3 · Blanda <60, Dura >120, Muy dura >180 mg/L CaCO3"
+    },
+    "TB-136": {
+      "t": "Índice de saturación de Langelier (LSI): predicción de incrustación de CaCO3 vs. corrosión de concreto y tuberías",
+      "s": "LSI = pH − pHs compara el pH real del agua frente a su pH de saturación de carbonato de calcio (calculado con STD/TDS, temperatura, dureza cálcica y alcalinidad). Un LSI positivo (> +0.5) indica tendencia incrustante de CaCO3 en intercambiadores de calor y canales de salmuera de OI; un LSI negativo (< -0.5) señala agua agresiva y corrosiva que lixivia cal del concreto y corroe tuberías de acero.",
+      "c": "LSI = pH − pHs · Rango equilibrado: -0.5 a +0.5 · Incrustante > +0.5 · Corrosiva < -0.5 · Tope de salmuera OI <= +1.8 con antiincrustante"
+    },
+    "TB-137": {
+      "t": "Desinfección UV-C (254 nm): dosis UV (mJ/cm²), transmitancia UVT% y ensuciamiento de fundas de cuarzo",
+      "s": "Las lámparas UV de mercurio de baja presión y alta salida (LPHO) o UV-LED emiten fotones UV-C de 254 nm que dimerizan el ADN/ARN microbiano sin generar subproductos clorados (DBP) ni toxicidad residual. Su desempeño depende fuertemente de la transmitancia UV (UVT% a 254 nm) y de los SST (<10–15 mg/L, pues los sólidos en suspensión apantallan a las bacterias). La limpieza mecánica/química periódica de las fundas de cuarzo evita incrustaciones de hierro y calcio.",
+      "c": "Dosis UV efluente secundario: 30–40 mJ/cm² (UVT >=65%, SST <15 mg/L) · Dosis UV reúso Title 22: 80–100 mJ/cm² (UVT >=55–65%)"
+    },
+    "TB-138": {
+      "t": "Ecuación de golpe de ariete de Joukowsky (ΔH = a·Δv/g) y tiempo crítico de cierre (Tc = 2L/a)",
+      "s": "Un corte súbito de energía en bombas o un cierre brusco de válvula de retención convierte la cantidad de movimiento del líquido en una onda de choque acústica que viaja a la celeridad a (~1,050 m/s en hierro dúctil/acero, ~350–450 m/s en PEAD/HDPE). Si el tiempo de cierre es menor que el periodo de ida y vuelta Tc = 2L/a, golpea toda la sobrepresión de Joukowsky ΔH = a·Δv/g (~10 bar por cada 1 m/s frenado en hierro), rompiendo con facilidad líneas PN16.",
+      "c": "Tc = 2L/a · ΔH = a·Δv/g · ΔP = ρ·a·Δv · Hierro/Acero a ≈ 1,000–1,200 m/s · PEAD/HDPE a ≈ 350–450 m/s · Cierre seguro > 5×Tc"
+    },
+    "TB-139": {
+      "t": "Cavitación de bombas y margen NPSH: por qué el agua residual fría a 25 °C hierve y pica impulsores de bronce",
+      "s": "El agua hierve a 25 °C en cuanto la presión local en el ojo de succión del impulsor cae a la presión de vapor (0.032 bar abs / 0.32 m de columna). Luego las microburbujas entran a la voluta de alta presión e implotan asimétricamente a >1,000 MPa, sonando como grava bombeada y picando el bronce o hierro fundido como una esponja. Evita la cavitación manteniendo NPSHa >= NPSHr + 0.6 m (succión inundada, rejillas limpias y nunca estrangular la succión).",
+      "c": "NPSHa = Patm/γ + Hs − hf − hv (Patm/γ = 10.33 m, hv 25 °C = 0.32 m) · Margen mínimo NPSHa >= NPSHr + 0.6 m (o 1.1×NPSHr)"
+    },
+    "TB-140": {
+      "t": "Tanques antiariete ASME con vejiga de nitrógeno y válvulas de admisión/expulsión de aire (ARV) para aguas residuales",
+      "s": "Las líneas largas de impulsión de aguas residuales se protegen tanto contra depresiones por separación de columna (vacío) como contra sobrepresiones usando tanques antiariete con vejiga de EPDM precargada con N2 (aislando el nitrógeno seco del agua cruda corrosiva) más válvulas combinadas de aire y vacío para alcantarillado en los puntos altos. La precarga suele fijarse cerca de la presión estática normal y los tanques de vejiga reducen el pico de Joukowsky en 70–85%.",
+      "c": "Gas de vejiga: N2 seco precargado a ~80–90% de la carga normal de operación · Reducción de ariete: 70–85% · Combinar con válvula de retención de cierre lento (>5×Tc)"
+    },
+    "TB-141": {
+      "t": "Leyes de afinidad de bombas centrífugas (Q ∝ N, H ∝ N², P ∝ N³) y la trampa del VFD con alta carga estática",
+      "s": "En tuberías dominadas por fricción, reducir la velocidad de una bomba o soplador centrífugo al 80% (40 Hz frente a 50 Hz) baja el caudal al 80%, la carga al 64% y la potencia al eje al 51.2% (0.8³). Cuidado con la trampa de alta carga estática: si una estación de bombeo debe vencer 20 m de desnivel estático, bajar demasiado el VFD hace que la carga a válvula cerrada caiga por debajo de 20 m, provocando caudal cero (trabajo en cierre) y ebullición dentro de la carcasa.",
+      "c": "Q2/Q1 = N2/N1 · H2/H1 = (N2/N1)² · P2/P1 = (N2/N1)³ · Frecuencia mínima típica de VFD: 30–35 Hz (verificar H_cierre > H_estática)"
+    },
+    "TB-142": {
+      "t": "Área circular visual 0.785 D², volumen de tanques (7.48 gal/ft³) y presión hidrostática (2.31 ft/PSI)",
+      "s": "Como el radio es r = D/2, el área circular π·r² equivale a (π/4)·D² = 0.7854·D², demostrando visualmente que todo círculo ocupa el 78.5% de su cuadrado envolvente y que duplicar el diámetro cuadruplica (4×) el volumen. Convierte pies cúbicos a galones estadounidenses con 7.48 gal/ft³ (o usa 1 m³ = 1,000 L en SI) y convierte carga a presión con 1 PSI = 2.31 ft de agua (1 bar = 10.2 m de agua) sin importar el ancho del recipiente.",
+      "c": "Área = 0.7854·D² · 1 ft³ = 7.48 gal EE. UU. · 1 m³ = 1,000 L = 264.17 gal · 1 bar = 10.2 m = 14.5 PSI · 1 PSI = 2.31 ft"
+    },
+    "TB-143": {
+      "t": "Bombas centrífugas en paralelo vs. en serie: por qué dos bombas idénticas NO duplican el caudal",
+      "s": "Operar dos bombas idénticas en paralelo duplica la capacidad de caudal a la MISMA carga, mientras que en serie duplica la carga al mismo caudal. Sin embargo, como las pérdidas por fricción crecen con Q², operar dos bombas en paralelo desplaza el punto de operación hacia arriba en una curva del sistema más empinada, entregando típicamente solo 1.5× a 1.75× el caudal de una bomba y no 2.0×, salvo que la fricción en la impulsión sea muy baja.",
+      "c": "Paralelo: suma Q a igual H (Q_2bombas real ≈ 1.5–1.8× Q_1bomba por fricción Q²) · Serie: suma H a igual Q"
+    },
+    "TB-144": {
+      "t": "Norma de Vietnam QCVN 14:2025/BTNMT para aguas residuales domésticas y hospitalarias (supresión del factor K)",
+      "s": "Vigente desde el 01/09/2025 (TT 05/2025/TT-BTNMT), la QCVN 14:2025 reemplaza tanto a QCVN 14:2008 como a la médica QCVN 28:2010 y elimina el multiplicador de factor K. Los límites dependen directamente del tramo de caudal (F <= 2,000 vs. 2,000 < F <= 20,000 m³/d) y de la columna A/B/C del cuerpo receptor (QCVN 08:2023). La Columna A (F <= 2,000 m³/d) exige DBO5 <= 30, DQO <= 80, SST <= 50, NH4-N <= 4.0, NT <= 25 y PT <= 2.0 (lago) / 4.0 (río) mg/L.",
+      "c": "QCVN 14:2025 Col A (<=2,000 m³/d): pH 6–9, DBO5<=30, DQO<=80, COT<=40, SST<=50, NH4-N<=4.0, NT<=25, PT<=2.0(lago)/4.0(río), Coliformes<=3,000"
+    },
+    "TB-145": {
+      "t": "Norma de Vietnam QCVN 40:2025/BTNMT para aguas residuales industriales (supresión de Kq × Kf)",
+      "s": "Vigente desde el 01/09/2025 (TT 06/2025/TT-BTNMT), la QCVN 40:2025 reemplaza a QCVN 40:2011 más 10 normas QCVN sectoriales industriales y suprime los multiplicadores heredados Kq y Kf. Aplican límites directos por tramo de caudal: para F > 2,000 m³/d en Columna A, DBO5 <= 30, DQO <= 60, COT <= 25, SST <= 30, NH4-N <= 5.0, NT <= 20, PT <= 2.0 (lago) / 4.0 (río), Cl2 libre <= 1.0, Cu <= 1.0 y Zn <= 1.0 mg/L.",
+      "c": "QCVN 40:2025 Col A (<=2k / >2k): DBO5<=40/30, DQO<=65/60, SST<=40/30, NH4-N<=5.0, NT<=20, PT<=2.0(lago)/4.0(río), Cu<=1.0, Zn<=1.0"
+    },
+    "TB-146": {
+      "t": "TCVN 7957:2023: velocidades de autolimpieza y pendientes mínimas en alcantarillado sanitario por gravedad",
+      "s": "Los colectores sanitarios por gravedad deben equilibrar la velocidad mínima de autolimpieza (0.7 m/s para DN150–250 y 0.8 m/s para DN300–400) para evitar sedimentación de arenas y septicidad por H2S frente a la velocidad máxima de erosión (<= 4.0 m/s en concreto/PEAD). La relación de llenado de diseño h/D suele limitarse a 0.60–0.80 para mantener ventilación superior, con pendiente mínima ~1/D (p. ej., i >= 0.005 para DN200).",
+      "c": "v_autolimpieza mín = 0.7 m/s (DN150–250), 0.8 m/s (DN300–400) · v máx <= 4.0 m/s · h/D máx = 0.60–0.80 · Distancia entre pozos de visita 30–50 m (DN<=300)"
+    },
+    "TB-147": {
+      "t": "Límites de ruido ocupacional y ambiental en cuartos de sopladores de PTAR (QCVN 24:2016/BYT y QCVN 26:2010)",
+      "s": "Los sopladores Roots de desplazamiento positivo sin cabina generan 90–105 dBA, infringiendo límites de exposición laboral (<= 85 dBA en jornada de 8 h según QCVN 24:2016/BYT y OSHA/NIOSH) y límites ambientales perimetrales (<= 70 dBA día / <= 55 dBA noche en zonas residenciales según QCVN 26:2010). Controla el ruido con cabinas acústicas, silenciadores en aspiración y descarga, juntas flexibles y cuartos acústicos de concreto.",
+      "c": "Exposición laboral 8 h TWA <= 85 dBA (QCVN 24:2016/BYT, NIOSH) · Ruido ambiental residencial <= 70 dBA día / <= 55 dBA noche (QCVN 26:2010)"
+    },
+    "TB-148": {
+      "t": "Reúso urbano no potable multibarrera según California Title 22 §60306 e ISO 20760",
+      "s": "El reúso urbano sin restricciones en riego paisajístico, descarga de inodoros y torres de enfriamiento exige efluente terciario desinfectado: turbidez <= 2 NTU (media 24 h) con filtración granular o <= 0.2 NTU (percentil 95%) con membranas, mediana de 7 días de coliformes totales <= 2.2 NMP/100 mL e inactivación viral 5-log (CT de cloro >= 450 mg·min/L con tiempo de contacto modal >= 90 min o UV certificado).",
+      "c": "Turbidez <= 2.0 NTU (granular) o <= 0.2 NTU (membrana) · Coliformes <= 2.2 NMP/100 mL · Virus >= 5-log · CT >= 450 mg·min/L (90 min)"
+    },
+    "TB-149": {
+      "t": "Protocolo estándar de prueba de jarras (6 vasos): lectura de tamaño de flóculo, velocidad de sedimentación y claridad del sobrenadante",
+      "s": "Llena seis vasos de 1,000 mL con muestra cruda representativa y mide pH, turbidez y temperatura iniciales. Aplica dosis escalonadas de coagulante (p. ej., 0, 30, 60, 80, 140, 220 mg/L de PAC), mezcla rápida 1 min a 150–300 RPM, dosifica polímero si aplica, flocula lento 15–20 min a 25–40 RPM, detén las paletas y sedimenta 20–30 min. Elige la dosis mínima que logre sobrenadante nítido sin flóculo fino (<3–5 NTU) y lecho de lodo denso.",
+      "c": "6 vasos de 1,000 mL · Mezcla rápida: 150–300 RPM × 1 min · Floculación lenta: 25–40 RPM × 15–20 min · Sedimentación: 20–30 min · Sobrenadante objetivo < 3–5 NTU"
+    },
+    "TB-150": {
+      "t": "Sondas de oxígeno disuelto (DO) en línea: ópticas luminiscentes vs. mantenimiento de membrana galvánica",
+      "s": "Los sensores ópticos luminiscentes de DO (LDO/RDO) no requieren reposición de electrolito, no dependen de la velocidad de flujo y resisten el envenenamiento por H2S; solo necesitan limpieza semanal suave y cambio anual de la cápsula óptica. Las sondas tradicionales de membrana galvánica/polarográfica derivan rápido cuando el biofilm recubre la membrana de PTFE o se agota el electrolito: una lectura falsamente baja dispara los sopladores del PLC al 100% y desperdicia miles en electricidad.",
+      "c": "Precisión LDO ±0.1 mg/L · Verificación en aire húmedo saturado · Limpieza semanal con boquilla/paño · Contraste mensual con medidor portátil"
+    },
+    "TB-151": {
+      "t": "Ventanas operativas de ORP (potencial de óxido-reducción, mV): anaerobia, anóxica y aerobia",
+      "s": "Las sondas ORP ofrecen visibilidad redox en tiempo real donde las sondas de DO marcan cero: la nitrificación aerobia opera entre +100 y +300 mV; la desnitrificación anóxica rinde mejor entre -50 y +50 mV (la «rodilla del nitrato» señala el agotamiento total de NO3⁻); la liberación anaerobia de fósforo (EBPR) y la fermentación ocurren entre -150 y -300 mV; la reducción de sulfatos que genera H2S se activa por debajo de -100 a -200 mV.",
+      "c": "Aerobio: +100 a +300 mV · Desnitrificación anóxica: -50 a +50 mV · EBPR anaerobio: -150 a -300 mV · Metanogénesis: <-300 mV"
+    },
+    "TB-152": {
+      "t": "Seguridad en espacios confinados en cárcamos de bombeo y pozos de visita: O2, H2S, LEL y ventilación forzada",
+      "s": "Nunca ingreses a un cárcamo húmedo, pozo de visita o tanque cubierto sin un protocolo con permiso para espacio confinado: mide la atmósfera de arriba hacia abajo con detector calibrado de 4 gases (O2 19.5–23.5%, H2S < 10 ppm, CO < 25 ppm, LEL < 10%), mantén ventilación forzada continua, usa arnés de rescate con trípode y conserva un vigía capacitado en superficie. El H2S paraliza el olfato al instante sobre 100 ppm: nunca confíes en tu nariz.",
+      "c": "Ingreso seguro: O2 19.5–23.5%, H2S < 10 ppm (IDLH 100 ppm), LEL < 10%, CO < 25 ppm · Ventilación continua + detector de 4 gases + trípode"
+    },
+    "TB-153": {
+      "t": "Altura del manto de lodos en clarificadores (Sludge Judge) y prevención del arrastre por manto elevado",
+      "s": "Mide a diario la altura del manto de lodos en el sedimentador secundario en varios radios con un tubo transparente graduado (Sludge Judge). Mantén el manto delgado (0.3–0.9 m / 1–3 ft sobre el fondo) para que el lodo permanezca fresco y no flote por desnitrificación anóxica; si supera 1.2–1.5 m, revisa los rascadores, sube ligeramente la recirculación RAS o incrementa la purga WAS si el inventario total de MLSS es excesivo.",
+      "c": "Manto sano de clarificador: 0.3–0.9 m (1–3 ft) · Alerta > 1.2–1.5 m (riesgo de arrastre en caudal punta de lluvia y flotación por desnitrificación)"
+    },
+    "TB-154": {
+      "t": "Bioindicadores microscópicos de salud en lodos activados: amebas, ciliados, rotíferos y filamentosas",
+      "s": "Una revisión microscópica en fresco de 10 minutos (100×–400×) predice el desempeño del clarificador días antes de que llegue la DBO de laboratorio: amebas y flagelados de nado libre indican lodo muy joven de arranque (alta F/M); ciliados reptantes y pedunculados (Vorticella, Opercularia) indican SRT óptimo y efluente claro; abundantes rotíferos y tardígrados señalan lodo viejo (baja F/M); filamentosas formando puentes anticipan esponjamiento (bulking) con SVI > 150 mL/g.",
+      "c": "Lodo joven/choque: Amebas y flagelados · Óptimo sano: Ciliados pedunculados y reptantes (Vorticella) · Lodo viejo: Rotíferos y tardígrados"
+    },
+    "TB-155": {
+      "t": "Espuma biológica parda viscosa por Nocardia y Microthrix: causas y control no químico",
+      "s": "La espuma biológica espesa, grasosa y pardo chocolate (distinta de la espuma blanca ligera por detergentes al arranque) se debe a actinomicetos hidrófobos (Gordonia/Nocardia) o Microthrix parvicella que proliferan con grasas y aceites (FOG), SRT largo (>15 d) y natas atrapadas tras mamparas sumergidas. Contrólala desnatando y purgando directamente la espuma superficial (nunca la recircules al tanque de igualación), bajando el SRT, mejorando la remoción previa de FOG y añadiendo un selector anóxico/anaerobio.",
+      "c": "Espuma blanca ligera = lodo joven/MLSS bajo · Espuma parda espesa y grasosa = Nocardia/Microthrix (SRT alto + FOG) · Solución: purga superficial + bajar SRT"
+    },
+    "TB-156": {
+      "t": "Contención secundaria de tanques químicos (dique 110%) y segregación ácido–hipoclorito",
+      "s": "Todo tanque de almacenamiento de químicos líquidos a granel (NaOCl, H2SO4, HCl, PAC, NaOH, FeCl3) requiere contención secundaria resistente a la corrosión con capacidad >= 110% del tanque mayor, más lluvia si está a la intemperie. Los ácidos (HCl/H2SO4/PAC/FeCl3) y el hipoclorito de sodio (NaOCl) NUNCA deben compartir dique ni múltiple de llenado: su mezcla accidental libera de inmediato gas cloro (Cl2) amarillo-verdoso letal.",
+      "c": "Capacidad del dique >= 110% del tanque mayor · Segregación física estricta: Ácido/PAC/FeCl3 NUNCA comparten dique con NaOCl (¡gas Cl2 letal!) · Lavaojos a <= 10 s a pie"
+    },
+    "TB-157": {
+      "t": "QA/QC en muestreo de aguas residuales: muestra compuesta de 24 h proporcional al caudal vs. parámetros puntuales obligatorios",
+      "s": "El cumplimiento normativo de DBO5, DQO, SST, NT y PT emplea muestras compuestas de 24 horas proporcionales al caudal refrigeradas a <= 6 °C (4 °C) para capturar fielmente las variaciones diarias de carga. En cambio, pH, oxígeno disuelto, temperatura, cloro libre residual, sulfuros, grasas y aceites (FOG), COV y coliformes/E. coli DEBEN tomarse siempre como muestras PUNTUALES (grab), pues la composición desgasifica, altera el pH o adhiere grasas a la manguera.",
+      "c": "Compuesta (4 °C): DBO5, DQO, SST, NT, PT · PUNTUAL obligatoria: pH, DO, Temp, Cl2 (¡medir <15 min!), FOG (vidrio), Coliformes (estéril + Na2S2O3)"
+    },
+    "TB-158": {
+      "t": "Dimensionamiento de grupo electrógeno diésel de respaldo y tablero ATS para PTAR y estaciones de bombeo (corriente de arranque)",
+      "s": "Los grupos electrógenos de respaldo en PTAR deben dimensionarse tanto para los kW en marcha de las cargas esenciales (bombeo de llegada, sopladores, RAS, desinfección, SCADA) como para el pico de kVA de arranque del mayor motor con arranque directo (DOL, 5–7× FLA). Instalar variadores VFD o arrancadores suaves en bombas y sopladores grandes reduce los kVA de arranque en 60–70%, permitiendo un generador mucho más compacto y económico con rearranque escalonado vía ATS.",
+      "c": "Carga esencial = ~70–85% de los kW instalados en servicio · Arranque DOL = 5–7× FLA vs. VFD = 1.1–1.3× FLA · Tanque de combustible >= 24–72 h · Prueba automática semanal"
     }
   }
 }
