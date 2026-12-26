@@ -859,6 +859,9 @@
         <button class="preset-btn" type="button" data-preset="dc_reuse">Data Center RO</button>
         <button class="preset-btn" type="button" data-preset="ind_park_sbr">5k Ind. SBR</button>
         <button class="preset-btn" type="button" data-preset="hospital_mbr">Hospital MBR</button>
+        <button class="preset-btn" type="button" data-preset="ind_700">700 Ind. Lamella</button>
+        <button class="preset-btn" type="button" data-preset="muni_5000">5k Municipal BNR</button>
+        <button class="preset-btn" type="button" data-preset="food_dairy_1500">1.5k Dairy MBR</button>
       </div>
     </div>
 
@@ -1124,11 +1127,25 @@
       stages: ["screen", "eq", "anoxic", "bio", "disinf"],
     },
     ind_700: {
-      name: "700 m³/d Industrial Cluster Coag + A/O MBBR",
+      name: "700 m³/d Industrial Cluster Coag + 60° Lamella + A/O MBBR",
       flow_m3d: 700, peak_factor: 1.8, temp_c: 28, ph_in: 6.5,
       cod_mgl: 750, bod_mgl: 320, tss_mgl: 300, nh4_mgl: 45, fog_mgl: 55, color_ptco: 150, alk_mgl: 200, sio2_mgl: 30,
       bio_mode: "MBBR", standard: "qcvn40_a", underground: false,
       stages: ["screen", "eq", "coag", "anoxic", "bio", "clar", "disinf"],
+    },
+    muni_5000: {
+      name: "5,000 m³/d Municipal A/O BNR (QCVN 14:2025 Col A)",
+      flow_m3d: 5000, peak_factor: 1.6, temp_c: 26, ph_in: 7.2,
+      cod_mgl: 420, bod_mgl: 220, tss_mgl: 210, nh4_mgl: 38, fog_mgl: 25, color_ptco: 35, alk_mgl: 185, sio2_mgl: 24,
+      bio_mode: "CAS", standard: "qcvn14_a", underground: false,
+      stages: ["screen", "eq", "anoxic", "bio", "clar", "disinf"],
+    },
+    food_dairy_1500: {
+      name: "1,500 m³/d Dairy & Food DAF + UASB + MBR",
+      flow_m3d: 1500, peak_factor: 1.6, temp_c: 30, ph_in: 6.2,
+      cod_mgl: 3600, bod_mgl: 2100, tss_mgl: 720, nh4_mgl: 75, fog_mgl: 420, color_ptco: 90, alk_mgl: 280, sio2_mgl: 25,
+      bio_mode: "MBR", standard: "qcvn40_a", underground: false,
+      stages: ["screen", "neut", "eq", "daf", "uasb", "anoxic", "bio", "disinf"],
     },
   };
 
@@ -2073,19 +2090,200 @@
       ["Preliminary Note", "Concept screening index only — verify with local vendor quotes & detailed civil/hydraulic design before EPC tendering.", "", ""],
     ];
 
-    const csvText = "\uFEFF" + rows.map((r) => r.map(csvCell).join(",")).join("\r\n");
-    const blob = new Blob([csvText], { type: "text/csv;charset=utf-8;" });
+    function xmlEsc(v) {
+      return String(v == null ? "" : v)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+    function xlCell(val, styleId, formula) {
+      const st = styleId ? ` ss:StyleID="${styleId}"` : "";
+      if (formula) {
+        return `<Cell${st} ss:Formula="${xmlEsc(formula)}"><Data ss:Type="Number">${Number(val) || 0}</Data></Cell>`;
+      }
+      if (typeof val === "number" && Number.isFinite(val)) {
+        return `<Cell${st}><Data ss:Type="Number">${val}</Data></Cell>`;
+      }
+      return `<Cell${st}><Data ss:Type="String">${xmlEsc(val)}</Data></Cell>`;
+    }
+    function xlRow(cells, height) {
+      const ht = height ? ` ss:Height="${height}"` : "";
+      return `<Row${ht}>${cells.join("")}</Row>`;
+    }
+    function xlSheet(name, colWidths, rowXmlList) {
+      const cols = colWidths.map((w) => `<Column ss:AutoFitWidth="0" ss:Width="${w}"/>`).join("");
+      return `<Worksheet ss:Name="${xmlEsc(name.slice(0, 31))}"><Table>${cols}${rowXmlList.join("")}</Table></Worksheet>`;
+    }
+
+    // Sheet 1: Design Basis & QCVN/Permit Compliance
+    const s1Rows = [
+      xlRow([xlCell("WaterTech Explained — Engineering BOD, Mass Balance & Live-Formula BOQ Workbook", "title")], 26),
+      xlRow([xlCell("Generated", "hdr"), xlCell(dateStr, "txt"), xlCell("Plant Name", "hdr"), xlCell(state.name, "txt"), xlCell("Standard", "hdr"), xlCell(engA.std.label, "txt")], 20),
+      xlRow([xlCell("Layout", "hdr"), xlCell(state.underground ? (vi ? "Bể ngầm nguyên khối (ACI 350.4R)" : "Underground Monolith (ACI 350.4R)") : (vi ? "Bể nổi trên mặt đất" : "Above Ground"), "txt"), xlCell("Option A Core", "hdr"), xlCell(state.bio_mode, "txt"), xlCell("Option B Core", "hdr"), xlCell(altBio, "txt")], 20),
+      xlRow([]),
+      xlRow(["Parameter", "Influent", "Effluent (Est.)", "Permit Limit", "Status", "Engineering Note"].map((h) => xlCell(h, "hdr")), 22),
+      xlRow([xlCell("Design Flow Q_avg (m³/d)", "txt"), xlCell(state.flow_m3d, "num"), xlCell(state.flow_m3d, "num"), xlCell("-", "txt"), xlCell("BASE", "ok"), xlCell(`Q_peak = ${engA.QpeakH} m³/h (${state.peak_factor}×)`, "txt")]),
+      xlRow([xlCell("Temperature (°C)", "txt"), xlCell(state.temp_c, "num"), xlCell(state.temp_c, "num"), xlCell("-", "txt"), xlCell("INFO", "txt"), xlCell(`F/M = ${engA.fmRatio} | SRT = ${engA.bioSrtDays} d`, "txt")]),
+      xlRow([xlCell("COD (mg/L)", "txt"), xlCell(state.cod_mgl, "num"), xlCell(engA.effCod, "num"), xlCell(`<= ${engA.std.cod}`, "txt"), xlCell(engA.comp.codOk ? "PASS" : "FAIL", engA.comp.codOk ? "ok" : "fail"), xlCell("Chemical Oxygen Demand", "txt")]),
+      xlRow([xlCell("BOD₅ (mg/L)", "txt"), xlCell(state.bod_mgl, "num"), xlCell(engA.effBod, "num"), xlCell(`<= ${engA.std.bod}`, "txt"), xlCell(engA.comp.bodOk ? "PASS" : "FAIL", engA.comp.bodOk ? "ok" : "fail"), xlCell("Biochemical Oxygen Demand", "txt")]),
+      xlRow([xlCell("TSS (mg/L)", "txt"), xlCell(state.tss_mgl, "num"), xlCell(engA.effTss, "num"), xlCell(`<= ${engA.std.tss}`, "txt"), xlCell(engA.comp.tssOk ? "PASS" : "FAIL", engA.comp.tssOk ? "ok" : "fail"), xlCell("Total Suspended Solids", "txt")]),
+      xlRow([xlCell("NH₄⁺-N (mg/L)", "txt"), xlCell(state.nh4_mgl, "num"), xlCell(engA.effNh4, "num"), xlCell(`<= ${engA.std.nh4}`, "txt"), xlCell(engA.comp.nh4Ok ? "PASS" : "FAIL", engA.comp.nh4Ok ? "ok" : "fail"), xlCell("Ammonia Nitrogen", "txt")]),
+      xlRow([xlCell("FOG (mg/L)", "txt"), xlCell(state.fog_mgl, "num"), xlCell(engA.effFog, "num"), xlCell(`<= ${state.standard === "reuse_a" ? 5 : 10}`, "txt"), xlCell(engA.effFog <= (state.standard === "reuse_a" ? 5 : 10) ? "PASS" : "FAIL", engA.effFog <= (state.standard === "reuse_a" ? 5 : 10) ? "ok" : "fail"), xlCell("Oil & Grease", "txt")]),
+      xlRow([xlCell("Color (Pt-Co)", "txt"), xlCell(state.color_ptco, "num"), xlCell(engA.effColor, "num"), xlCell(`<= ${state.standard === "reuse_a" ? 20 : 50}`, "txt"), xlCell(engA.effColor <= (state.standard === "reuse_a" ? 20 : 50) ? "PASS" : "FAIL", engA.effColor <= (state.standard === "reuse_a" ? 20 : 50) ? "ok" : "fail"), xlCell("True Color", "txt")]),
+      xlRow([xlCell("Alkalinity (mg/L CaCO₃)", "txt"), xlCell(state.alk_mgl, "num"), xlCell(engA.alkResidual, "num"), xlCell(">= 50", "txt"), xlCell(engA.alkResidual >= 50 ? "PASS" : "NaHCO3", engA.alkResidual >= 50 ? "ok" : "fail"), xlCell("7.14×NH₄-N nitrification rule", "txt")]),
+    ];
+
+    // Sheet 2: Stage-by-Stage Tank Sizing & HGL (with live =SUM() formula!)
+    const uCount = engA.unitMetrics.length;
+    const s2Rows = [
+      xlRow([xlCell(`Stage-by-Stage Tank Sizing, HGL & Mass Balance (${state.bio_mode} · ${state.flow_m3d} m³/d)`, "title")], 24),
+      xlRow(["Code", "Unit Stage", "Dimensions (Qty×L×W×H)", "Volume (m³)", "HRT Avg (h)", "HRT Peak (h)", "WSEL (m)", "Out COD", "Out BOD₅", "Out NH₄-N", "Out TSS", "Design Note"].map((h) => xlCell(h, "hdr")), 22),
+      ...engA.unitMetrics.map((u) => xlRow([
+        xlCell(u.code, "txt"), xlCell(u.label, "txt"), xlCell(u.dims.dimStr, "txt"),
+        xlCell(Number(u.vol) || 0, "num"), xlCell(Number(u.hrt) || 0, "num"), xlCell(Number(u.hrtPeak) || 0, "num"),
+        xlCell(Number(u.wsel.toFixed(2)), "num"), xlCell(Number(u.effCod) || 0, "num"), xlCell(Number(u.effBod) || 0, "num"),
+        xlCell(Number(u.effNh4) || 0, "num"), xlCell(Number(u.effTss) || 0, "num"), xlCell(u.note || "", "txt"),
+      ])),
+      xlRow([
+        xlCell("TOTAL", "tot"), xlCell(`All Active Stages (Footprint +25% = ${engA.totalArea} m²)`, "tot"), xlCell(`Driver: ${engA.bioSizingDriver}`, "tot"),
+        xlCell(Number(engA.totalVol) || 0, "totnum", `=SUM(R[-${uCount}]C:R[-1]C)`),
+        xlCell("", "tot"), xlCell("", "tot"), xlCell("", "tot"),
+        xlCell(Number(engA.effCod) || 0, "totnum"), xlCell(Number(engA.effBod) || 0, "totnum"),
+        xlCell(Number(engA.effNh4) || 0, "totnum"), xlCell(Number(engA.effTss) || 0, "totnum"),
+        xlCell("Live =SUM() tank total", "tot"),
+      ], 22),
+    ];
+
+    // Sheet 3: Equipment Schedule (N+1) & Daily Chemicals/Power
+    const s3Rows = [
+      xlRow([xlCell("Mechanical Equipment Schedule (N+1), Energy & Chemical Consumables", "title")], 24),
+      xlRow(["Tag", "Equipment Name", "Duty / Specification", "Power / Rating"].map((h) => xlCell(h, "hdr")), 22),
+      ...engA.equipment.map((eq) => xlRow([xlCell(eq.tag, "txt"), xlCell(eq.name, "txt"), xlCell(eq.spec, "txt"), xlCell(eq.power, "txt")])),
+      xlRow([]),
+      xlRow(["Daily Consumable / Output", "Quantity", "Unit", "Operational Notes"].map((h) => xlCell(h, "hdr")), 22),
+      xlRow([xlCell("Oxygen Demand (AOTR)", "txt"), xlCell(Number(engA.o2KgDay) || 0, "num"), xlCell("kg O₂/d", "txt"), xlCell(`Total Blower Air = ${engA.airNm3h} Nm³/h`, "txt")]),
+      xlRow([xlCell("Daily Electrical Energy", "txt"), xlCell(Number(engA.totalKwhDay) || 0, "num"), xlCell("kWh/d", "txt"), xlCell(`${engA.kwhPerM3} kWh/m³ | Installed Duty = ${engA.installedProcessKw} kW`, "txt")]),
+      xlRow([xlCell("pH Neutralization (NaOH/H₂SO₄)", "txt"), xlCell(Number(engA.phChemKgD) || 0, "num"), xlCell("kg/d", "txt"), xlCell("Auto pH-meter controlled", "txt")]),
+      xlRow([xlCell("Coagulant (PAC)", "txt"), xlCell(Number(engA.pacKgD) || 0, "num"), xlCell("kg/d", "txt"), xlCell("Verify via 6-beaker Jar Test (Zeta ≈ 0 mV)", "txt")]),
+      xlRow([xlCell("AOP Oxidant (H₂O₂ / O₃)", "txt"), xlCell(Number(engA.h2o2KgD) || 0, "num"), xlCell("kg/d", "txt"), xlCell("Color / refractory COD polishing", "txt")]),
+      xlRow([xlCell("Alkalinity Buffer (NaHCO₃)", "txt"), xlCell(Number(engA.nahco3KgD) || 0, "num"), xlCell("kg/d", "txt"), xlCell(`Residual Alk = ${engA.alkResidual} mg/L CaCO₃`, "txt")]),
+      xlRow([xlCell("Polymer Flocculant", "txt"), xlCell(Number(engA.polymerKgD) || 0, "num"), xlCell("kg/d", "txt"), xlCell("Clarification & dewatering", "txt")]),
+      xlRow([xlCell("Disinfectant (NaOCl 10%)", "txt"), xlCell(Number(engA.naoclLDay) || 0, "num"), xlCell("L/d", "txt"), xlCell("Free Cl₂ residual target 0.5–1.0 mg/L", "txt")]),
+      xlRow([xlCell("Dry Waste Sludge (DS)", "txt"), xlCell(Number(engA.sludgeKgDs) || 0, "num"), xlCell("kg DS/d", "txt"), xlCell(`20% Dewatered Cake ≈ ${engA.sludgeCakeM3d} m³/d`, "txt")]),
+      xlRow([xlCell("UASB Methane Biogas (CH₄)", "txt"), xlCell(Number(engA.biogasCh4) || 0, "num"), xlCell("Nm³ CH₄/d", "txt"), xlCell(engA.hasUASB ? "UASB" : "—", "txt")]),
+    ];
+
+    // Sheet 4: Editable Live-Formula Civil + M&E + Electrical BOQ Cost Estimate (USD + VND)
+    const rcM3 = Math.max(15, Math.round(engA.totalVol * (state.underground ? 0.42 : 0.34)));
+    const rebarKg = Math.round(rcM3 * 135);
+    const formM2 = Math.round(rcM3 * 6.2);
+    const excavM3 = Math.round(engA.totalVol * (state.underground ? 1.55 : 0.75));
+    const wpM2 = Math.round(engA.totalVol * 1.45);
+    const meBaseUsd = Math.round((costA.capexKusd * 1000) * 0.44);
+    const elecUsd = Math.round((costA.capexKusd * 1000) * 0.14);
+    const pipeUsd = Math.round((costA.capexKusd * 1000) * 0.11);
+    const commUsd = Math.round((costA.capexKusd * 1000) * 0.06);
+    const fxRate = 25400;
+    const boqItems = [
+      ["CV-01", "Excavation, Shoring & Dewatering (Đào đất, gia cố hố móng)", "m³", excavM3, 14, "Parametric based on tank submergence"],
+      ["CV-02", "Watertight Reinforced Concrete B25/M300 (Bê tông chống thấm W8)", "m³", rcM3, 145, "Walls + slab + baffles (ACI 350 / TCVN)"],
+      ["CV-03", "Deformed Reinforcing Steel CB400-V (Cốt thép kết cấu bể)", "kg", rebarKg, 1.05, "~135 kg/m³ watertight tank ratio"],
+      ["CV-04", "Formwork & Scaffolding (Ván khuôn phủ phim & giàn giáo)", "m²", formM2, 16, "Double-sided waterproof formwork"],
+      ["CV-05", "Crystalline / Epoxy Tank Waterproofing (Chống thấm & sơn Epoxy)", "m²", wpM2, 18, "Internal chemical-resistant lining"],
+      ["ME-01", `Process Mechanical Equipment Package (${state.bio_mode}, N+1 Blowers/Pumps/Media)`, "lot", 1, meBaseUsd, "Incl. diffusers, pumps, blowers, screens"],
+      ["ME-02", "Process Piping, Valves, SS304/uPVC Headers & Supports (Đường ống & van)", "lot", 1, pipeUsd, "Air, sludge, chemical & effluent headers"],
+      ["EL-01", "MCC Panel, VFD, PLC/SCADA & Online DO/pH/Level Sensors (Tủ điện & đo lường)", "lot", 1, elecUsd, "Auto DO control + SCADA telemetry"],
+      ["CM-01", "Installation, Hydrostatic Leak Test, Biomass Seeding & Commissioning", "lot", 1, commUsd, "30-day commissioning & QCVN lab sampling"],
+    ];
+    const bN = boqItems.length;
+    const subUsd = boqItems.reduce((s, r) => s + r[3] * r[4], 0);
+    const s4Rows = [
+      xlRow([xlCell(`Preliminary Concept BOQ & Cost Estimate (Editable Unit Prices — Live Excel Formulas · FX ${fxRate} VND/USD)`, "title")], 24),
+      xlRow(["Code", "Work Package / BOQ Line Item", "Unit", "Quantity", "Unit Price (USD)", "Total (USD)", "Total (VND)", "Engineering Basis"].map((h) => xlCell(h, "hdr")), 22),
+      ...boqItems.map((it) => xlRow([
+        xlCell(it[0], "txt"), xlCell(it[1], "txt"), xlCell(it[2], "txt"),
+        xlCell(it[3], "num"), xlCell(it[4], "num"),
+        xlCell(Math.round(it[3] * it[4]), "num", "=RC[-2]*RC[-1]"),
+        xlCell(Math.round(it[3] * it[4] * fxRate), "num", `=RC[-1]*${fxRate}`),
+        xlCell(it[5], "txt"),
+      ])),
+      xlRow([
+        xlCell("SUB", "tot"), xlCell("DIRECT CONSTRUCTION & EQUIPMENT SUBTOTAL (TRƯỚC THUẾ)", "tot"), xlCell("", "tot"), xlCell("", "tot"), xlCell("", "tot"),
+        xlCell(Math.round(subUsd), "totnum", `=SUM(R[-${bN}]C:R[-1]C)`),
+        xlCell(Math.round(subUsd * fxRate), "totnum", `=SUM(R[-${bN}]C:R[-1]C)`),
+        xlCell("Edit Col E Unit Price -> Auto Recalculates!", "tot"),
+      ], 22),
+      xlRow([
+        xlCell("CON", "txt"), xlCell("Engineering Design, Permitting & Contingency (10% Dự phòng & Tư vấn)", "txt"), xlCell("%", "txt"), xlCell(10, "num"), xlCell("", "txt"),
+        xlCell(Math.round(subUsd * 0.1), "num", "=R[-1]C*0.10"),
+        xlCell(Math.round(subUsd * 0.1 * fxRate), "num", "=R[-1]C*0.10"),
+        xlCell("Concept stage contingency", "txt"),
+      ]),
+      xlRow([
+        xlCell("VAT", "txt"), xlCell("Value Added Tax (VAT 10% — chỉnh 8% nếu áp giảm thuế)", "txt"), xlCell("%", "txt"), xlCell(10, "num"), xlCell("", "txt"),
+        xlCell(Math.round(subUsd * 1.1 * 0.1), "num", "=(R[-2]C+R[-1]C)*0.10"),
+        xlCell(Math.round(subUsd * 1.1 * 0.1 * fxRate), "num", "=(R[-2]C+R[-1]C)*0.10"),
+        xlCell("Standard VAT", "txt"),
+      ]),
+      xlRow([
+        xlCell("GRAND", "tot"), xlCell("ESTIMATED TOTAL INVESTMENT (TỔNG MỨC ĐẦU TƯ DỰ KIẾN)", "tot"), xlCell("", "tot"), xlCell("", "tot"), xlCell("", "tot"),
+        xlCell(Math.round(subUsd * 1.21), "totnum", "=R[-3]C+R[-2]C+R[-1]C"),
+        xlCell(Math.round(subUsd * 1.21 * fxRate), "totnum", "=R[-3]C+R[-2]C+R[-1]C"),
+        xlCell("Concept estimate — verify vendor quotes before tender", "tot"),
+      ], 24),
+    ];
+
+    // Sheet 5: Option A vs Option B 10-Year Lifecycle Comparison
+    const s5Rows = [
+      xlRow([xlCell(`Option A (${state.bio_mode}) vs. Option B (${altBio}) — 10-Year Lifecycle Screening`, "title")], 24),
+      xlRow(["Comparison Metric", `Option A (${state.bio_mode})`, `Option B (${altBio})`, "Delta (B vs A)"].map((h) => xlCell(h, "hdr")), 22),
+      xlRow([xlCell("Coupled Phase Separation", "txt"), xlCell(getBioSeparationSummary(state.bio_mode, engA, false), "txt"), xlCell(getBioSeparationSummary(altBio, engB, false), "txt"), xlCell(`Same Q & ${engA.std.label}`, "txt")]),
+      xlRow([xlCell("Effluent COD/BOD/TSS/NH₄ (mg/L)", "txt"), xlCell(`${engA.effCod}/${engA.effBod}/${engA.effTss}/${engA.effNh4}`, "txt"), xlCell(`${engB.effCod}/${engB.effBod}/${engB.effTss}/${engB.effNh4}`, "txt"), xlCell((engA.allPass ? "A PASS" : "A FAIL") + " vs " + (engB.allPass ? "B PASS" : "B FAIL"), "ok")]),
+      xlRow([xlCell("Total Concrete Volume (m³)", "txt"), xlCell(Number(engA.totalVol) || 0, "num"), xlCell(Number(engB.totalVol) || 0, "num"), xlCell(Number(engB.totalVol - engA.totalVol) || 0, "num", "=RC[-1]-RC[-2]")]),
+      xlRow([xlCell("Plant Footprint +25% (m²)", "txt"), xlCell(Number(engA.totalArea) || 0, "num"), xlCell(Number(engB.totalArea) || 0, "num"), xlCell(Number(engB.totalArea - engA.totalArea) || 0, "num", "=RC[-1]-RC[-2]")]),
+      xlRow([xlCell("Daily Energy (kWh/d)", "txt"), xlCell(Number(engA.totalKwhDay) || 0, "num"), xlCell(Number(engB.totalKwhDay) || 0, "num"), xlCell(Number(engB.totalKwhDay - engA.totalKwhDay) || 0, "num", "=RC[-1]-RC[-2]")]),
+      xlRow([xlCell("Specific Energy (kWh/m³)", "txt"), xlCell(Number(engA.kwhPerM3) || 0, "num"), xlCell(Number(engB.kwhPerM3) || 0, "num"), xlCell(Number((engB.kwhPerM3 - engA.kwhPerM3).toFixed(2)), "num", "=RC[-1]-RC[-2]")]),
+      xlRow([xlCell("Waste Sludge (kg DS/d)", "txt"), xlCell(Number(engA.sludgeKgDs) || 0, "num"), xlCell(Number(engB.sludgeKgDs) || 0, "num"), xlCell(Number(engB.sludgeKgDs - engA.sludgeKgDs) || 0, "num", "=RC[-1]-RC[-2]")]),
+      xlRow([xlCell("Concept CAPEX Index (kUSD)", "txt"), xlCell(Number(costA.capexKusd) || 0, "num"), xlCell(Number(costB.capexKusd) || 0, "num"), xlCell(Number(costB.capexKusd - costA.capexKusd) || 0, "num", "=RC[-1]-RC[-2]")]),
+      xlRow([xlCell("Concept OPEX Index (kUSD/yr)", "txt"), xlCell(Number(costA.opexYrKusd) || 0, "num"), xlCell(Number(costB.opexYrKusd) || 0, "num"), xlCell(Number((costB.opexYrKusd - costA.opexYrKusd).toFixed(1)), "num", "=RC[-1]-RC[-2]")]),
+      xlRow([xlCell("10-Year Lifecycle Index (kUSD)", "tot"), xlCell(Number(costA.lifecycle10YrKusd) || 0, "totnum"), xlCell(Number(costB.lifecycle10YrKusd) || 0, "totnum"), xlCell(Number(costB.lifecycle10YrKusd - costA.lifecycle10YrKusd) || 0, "totnum", "=RC[-1]-RC[-2]")], 22),
+    ];
+
+    const workbookXml = `<?xml version="1.0" encoding="UTF-8"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+ <Styles>
+  <Style ss:ID="Default" ss:Name="Normal"><Font ss:FontName="Calibri" ss:Size="11"/></Style>
+  <Style ss:ID="title"><Font ss:FontName="Calibri" ss:Size="13" ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#0B2447" ss:Pattern="Solid"/><Alignment ss:Vertical="Center"/></Style>
+  <Style ss:ID="hdr"><Font ss:FontName="Calibri" ss:Size="11" ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#19376D" ss:Pattern="Solid"/><Alignment ss:Vertical="Center"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/></Borders></Style>
+  <Style ss:ID="txt"><Alignment ss:Vertical="Center"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/></Borders></Style>
+  <Style ss:ID="num"><NumberFormat ss:Format="#,##0.##"/><Alignment ss:Horizontal="Right" ss:Vertical="Center"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/></Borders></Style>
+  <Style ss:ID="ok"><Font ss:Bold="1" ss:Color="#065F46"/><Interior ss:Color="#D1FAE5" ss:Pattern="Solid"/><Alignment ss:Horizontal="Center" ss:Vertical="Center"/></Style>
+  <Style ss:ID="fail"><Font ss:Bold="1" ss:Color="#991B1B"/><Interior ss:Color="#FEE2E2" ss:Pattern="Solid"/><Alignment ss:Horizontal="Center" ss:Vertical="Center"/></Style>
+  <Style ss:ID="tot"><Font ss:Bold="1" ss:Color="#0F172A"/><Interior ss:Color="#E0F2FE" ss:Pattern="Solid"/><Alignment ss:Vertical="Center"/></Style>
+  <Style ss:ID="totnum"><Font ss:Bold="1" ss:Color="#0F172A"/><Interior ss:Color="#E0F2FE" ss:Pattern="Solid"/><NumberFormat ss:Format="#,##0.##"/><Alignment ss:Horizontal="Right" ss:Vertical="Center"/></Style>
+ </Styles>
+ ${xlSheet("1_Design_Basis_QCVN", [185, 95, 105, 115, 95, 220], s1Rows)}
+ ${xlSheet("2_Tank_Sizing_HGL", [65, 165, 145, 85, 80, 80, 75, 75, 75, 75, 75, 220], s2Rows)}
+ ${xlSheet("3_Equipment_Chemicals", [95, 230, 220, 180], s3Rows)}
+ ${xlSheet("4_BOQ_Cost_Estimate", [65, 310, 55, 85, 105, 110, 130, 220], s4Rows)}
+ ${xlSheet("5_Option_A_vs_B_10Yr", [220, 170, 170, 150], s5Rows)}
+</Workbook>`;
+
+    const blob = new Blob([workbookXml], { type: "application/vnd.ms-excel;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `watertech_mass_balance_${state.bio_mode}_vs_${altBio}_${state.flow_m3d}m3d.csv`;
+    a.download = `WaterTech_BOD_BOQ_5Sheet_${state.bio_mode}_vs_${altBio}_${state.flow_m3d}m3d.xls`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     setTimeout(() => URL.revokeObjectURL(url), 1500);
     aiStatus.textContent = vi
-      ? `✓ Đã xuất file Excel / CSV (${state.bio_mode} vs. ${altBio} · ${state.flow_m3d} m³/d)`
-      : `✓ Exported Excel / CSV (${state.bio_mode} vs. ${altBio} · ${state.flow_m3d} m³/d)`;
+      ? `✓ Đã xuất Excel 5 Sheet có công thức BOQ (${state.bio_mode} vs. ${altBio} · ${state.flow_m3d} m³/d)`
+      : `✓ Exported 5-Sheet Live-Formula Excel BOQ (${state.bio_mode} vs. ${altBio} · ${state.flow_m3d} m³/d)`;
   }
 
   function renderStageChips() {
