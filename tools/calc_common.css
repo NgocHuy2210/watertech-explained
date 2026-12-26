@@ -395,3 +395,5 @@ footer.wt-foot {
 /* Bilingual EN/VI switching via html[data-calc-lang] */
 html[data-calc-lang="en"] .t-vi { display: none !important; }
 html[data-calc-lang="vi"] .t-en { display: none !important; }
+/* Strict locale isolation: Vietnam-only regulatory tools (e.g. QCVN) stay hidden in English mode */
+html[data-calc-lang="en"] .vi-only-card { display: none !important; }

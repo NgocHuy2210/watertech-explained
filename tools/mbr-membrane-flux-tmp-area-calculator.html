@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>MBR Membrane Area, Net vs. Gross Flux (LMH/GFD), TMP Permeability &amp; Air Scour Calculator | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/mbr-membrane-flux-tmp-area-calculator.html" />
+  <meta name="description" content="Size submerged Membrane Bioreactor (MBR) PVDF surface area (m²), gross vs. net flux with relaxation cycles, permeability (LMH/bar), and coarse-bubble air scour demand (SADm)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/mbr-membrane-flux-tmp-area-calculator.html" />
+  <meta property="og:title" content="MBR Membrane Area, Net vs. Gross Flux (LMH/GFD), TMP Permeability &amp; Air Scour Calculator | WaterTech Explained" />
+  <meta property="og:description" content="Size submerged Membrane Bioreactor (MBR) PVDF surface area (m²), gross vs. net flux with relaxation cycles, permeability (LMH/bar), and coarse-bubble air scour demand (SADm)." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MBR Membrane Area, Net vs. Gross Flux (LMH/GFD), TMP Permeability &amp; Air Scour Calculator | WaterTech Explained" />
+  <meta name="twitter:description" content="Size submerged Membrane Bioreactor (MBR) PVDF surface area (m²), gross vs. net flux with relaxation cycles, permeability (LMH/bar), and coarse-bubble air scour demand (SADm)." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="calc_common.css?v=3" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "MBR Membrane Area, Net vs. Gross Flux (LMH/GFD), TMP Permeability & Air Scour Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/mbr-membrane-flux-tmp-area-calculator.html", "description": "Size submerged Membrane Bioreactor (MBR) PVDF surface area (m²), gross vs. net flux with relaxation cycles, permeability (LMH/bar), and coarse-bubble air scour demand (SADm).", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Engineering Calculators", "item": "https://watertechexplained.tech/tools/"}, {"@type": "ListItem", "position": 3, "name": "MBR Membrane Area, Net vs. Gross Flux (LMH/GFD), TMP Permeability & Air Scour Calculator", "item": "https://watertechexplained.tech/tools/mbr-membrane-flux-tmp-area-calculator.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What pore size do MBR ultrafiltration membranes have?", "acceptedAnswer": {"@type": "Answer", "text": "Typically 0.03 to 0.04 microns (µm), physically blocking suspended solids, flocs, and >99.99% of bacteria to deliver <0.2 NTU effluent without a secondary clarifier."}}, {"@type": "Question", "name": "Why do MBR systems relax for 1 minute every 9 minutes?", "acceptedAnswer": {"@type": "Answer", "text": "Stopping permeate suction while keeping air scour running lets cross-flow bubbles peel off the reversible cake layer before it compacts into irreversible fouling."}}, {"@type": "Question", "name": "How much electricity does MBR membrane air scour take?", "acceptedAnswer": {"@type": "Answer", "text": "Air scour typically represents 30–50% of an MBR plant's total energy consumption (~0.3–0.6 kWh/m³), making intermittent/cyclic aeration major OPEX savers."}}]}]}</script>
+</head>
+<body data-default-lang="en">
+<header class="topbar">
+  <div class="tb-group">
+    <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
+    <a class="tb-pill" href="index.html"><span class="t-en">← All 30 Calculators</span><span class="t-vi">← Tất cả 31 Công cụ tính</span></a>
+    <a class="tb-pill" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+  </div>
+  <div class="tb-group">
+    <button type="button" class="tb-pill" data-set-lang="en">EN</button>
+    <button type="button" class="tb-pill" data-set-lang="vi">VI</button>
+    <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
+    <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+    <a href="index.html"><span class="t-en">Engineering Calculators</span><span class="t-vi">Công cụ tính kỹ thuật</span></a> <span aria-hidden="true">/</span>
+    <span><span class="t-en">MEMBRANE BIOREACTOR (MBR)</span><span class="t-vi">MÀNG SINH HỌC MBR 0.04 µm</span></span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge"><span class="t-en">● FREE ONLINE CALCULATOR · MEMBRANE BIOREACTOR (MBR)</span><span class="t-vi">● CÔNG CỤ TÍNH MIỄN PHÍ · MÀNG SINH HỌC MBR 0.04 µm</span></div>
+    <h1><span class="t-en">MBR Membrane Area, Net vs. Gross Flux (LMH/GFD), TMP Permeability &amp; Air Scour Calculator</span><span class="t-vi">Tính Diện Tích Màng MBR, Thông Lượng Flux (LMH/GFD), Độ Thấm TMP &amp; Khí Sục Rửa Màng</span></h1>
+    <p class="hero-sub"><span class="t-en">Size submerged Membrane Bioreactor (MBR) PVDF surface area (m²), gross vs. net flux with relaxation cycles, permeability (LMH/bar), and coarse-bubble air scour demand (SADm).</span><span class="t-vi">Định cỡ diện tích màng MBR sợi rỗng/tấm phẳng (m²), phân biệt Flux thực và Flux tức thời theo chu kỳ chạy-nghỉ, độ thấm màng (LMH/bar) và lưu lượng khí sục chống tắc màng (SADm).</span></p>
+    <div class="formula-banner">Area = (Q·1000/24) ÷ J_net  |  J_gross = J_net ÷ [t_run / (t_run + t_relax)]  |  K = J_gross ÷ TMP</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Calculator">
+    <div class="panel">
+      <h2><span class="t-en">⚙️ Design Inputs &amp; Quick Scenarios</span><span class="t-vi">⚙️ Thông số đầu vào &amp; Kịch bản mẫu</span></h2>
+      <div class="preset-row" role="group" aria-label="Presets"><button type="button" class="preset-btn active" data-preset="{&quot;flow&quot;: 500, &quot;net_flux&quot;: 18, &quot;run_min&quot;: 9, &quot;relax_min&quot;: 1, &quot;tmp_bar&quot;: 0.25, &quot;sadm&quot;: 0.3}">Municipal MBR (500 m³/d · 18 LMH)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 500, &quot;net_flux&quot;: 30, &quot;run_min&quot;: 9, &quot;relax_min&quot;: 1, &quot;tmp_bar&quot;: 0.52, &quot;sadm&quot;: 0.25}">Over-Fluxed Fouling Trap (30 LMH!)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 500, &quot;net_flux&quot;: 12, &quot;run_min&quot;: 8, &quot;relax_min&quot;: 2, &quot;tmp_bar&quot;: 0.22, &quot;sadm&quot;: 0.35}">High-MLSS Industrial MBR (12 LMH)</button></div>
+      <form id="wt-calc-form" data-calc="mbr_sizing" novalidate>
+        <fieldset class="calc-fs">
+          <legend><span class="t-en">Enter Plant / Exam Values</span><span class="t-vi">Nhập số liệu trạm / bài toán</span></legend>
+          <div class="field-grid"><div class="field"><label for="f-flow"><span class="t-en">Daily Permeate Flow Q (m³/d)</span><span class="t-vi">Công suất lọc nước thấm Q (m³/ngày)</span></label><input id="f-flow" name="flow" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="500" /></div>
+<div class="field"><label for="f-net_flux"><span class="t-en">Design Net Flux J_net (LMH)</span><span class="t-vi">Thông lượng thực thiết kế J_net (LMH)</span></label><input id="f-net_flux" name="net_flux" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="18" /><span class="hint"><span class="t-en">Municipal avg: 15–22 LMH · Industrial: 10–15 LMH</span><span class="t-vi">Sinh hoạt: 15–22 LMH · Công nghiệp: 10–15 LMH</span></span></div>
+<div class="field"><label for="f-run_min"><span class="t-en">Permeation Run Time (min)</span><span class="t-vi">Thời gian hút thấm mỗi chu kỳ (phút)</span></label><input id="f-run_min" name="run_min" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="9" /></div>
+<div class="field"><label for="f-relax_min"><span class="t-en">Relaxation / Backpulse Time (min)</span><span class="t-vi">Thời gian nghỉ/rửa ngược mỗi chu kỳ (phút)</span></label><input id="f-relax_min" name="relax_min" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1" /></div>
+<div class="field"><label for="f-tmp_bar"><span class="t-en">Operating TMP (bar)</span><span class="t-vi">Áp suất xuyên màng TMP hiện tại (bar)</span></label><input id="f-tmp_bar" name="tmp_bar" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.25" /><span class="hint"><span class="t-en">Clean: 0.08–0.15 · CIP trigger: 0.45–0.60 bar</span><span class="t-vi">Màng mới: 0.08–0.15 · Cần CIP: 0.45–0.60 bar</span></span></div>
+<div class="field"><label for="f-sadm"><span class="t-en">Specific Air Demand SADm (Nm³/m²·h)</span><span class="t-vi">Suất khí sục rửa màng SADm (Nm³/m²·h)</span></label><input id="f-sadm" name="sadm" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.30" /><span class="hint"><span class="t-en">Hollow-fiber: 0.20–0.35 · Flat-sheet: 0.45–0.75</span><span class="t-vi">Sợi rỗng: 0.20–0.35 · Tấm phẳng: 0.45–0.75</span></span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc"><span class="t-en">Recalculate</span><span class="t-vi">Tính ngay</span></button>
+          <button type="button" class="btn-sec" id="calc-copy-btn"><span class="t-en">📋 Copy Result Summary</span><span class="t-vi">📋 Sao chép kết quả</span></button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2><span class="t-en">📊 Engineering Output &amp; Diagnostic Check</span><span class="t-vi">📊 Kết quả tính toán &amp; Cảnh báo vận hành</span></h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Calculating…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3><span class="t-en">🎬 See This Exact Physics Animated Live at 60fps</span><span class="t-vi">🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</span></h3>
+      <p><span class="t-en">Drag sliders and watch particles, hydraulics, and process responses live inside <strong>Lab #11: MBR Fouling, TMP Climb &amp; 0.04 µm Hollow Fibers</strong> — plus download our 100% Free Study Pack &amp; 60 MB Offline Android App.</span><span class="t-vi">Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #11: Màng MBR 0.04 µm, Tắc màng TMP &amp; So sánh MBBR/CAS</strong> — kèm bộ Study Pack ôn thi &amp; App Android chạy Offline 100%.</span></p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../simulations/mbr_fouling_lab.html"><span class="t-en">▶ Open Interactive Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a class="cta-btn gold" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Full Plant CAD &amp; BOQ</span><span class="t-vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</span></a>
+      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">📐 Worked Engineering Example &amp; Design Benchmarks</span><span class="t-vi">📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</span></h2>
+    <p><span class="t-en">For 500 m³/d (20,833 L/h) at sustainable net flux J_net = 18 LMH with 9 min run / 1 min relax (90% duty), required membrane area = 1,157 m², instantaneous gross flux = 20.0 LMH, and coarse air scour = 347 Nm³/h.</span><span class="t-vi">Với 500 m³/ngày (20.833 L/h) ở thông lượng thực 18 LMH, chạy 9 phút nghỉ 1 phút (90% thời gian), cần 1.157 m² diện tích màng, flux tức thời 20.0 LMH và lưu lượng khí sục rửa màng 347 Nm³/h.</span></p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap"><span class="t-en">Reference Design Criteria (Metcalf &amp; Eddy 5th Ed / WEF MOP 8 / US EPA / AWWA)</span><span class="t-vi">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</span></caption>
+        <thead><tr><th>Parameter</th><th>Design Range</th><th>Engineering Note</th></tr></thead>
+        <tbody><tr><th>Sustainable Municipal Net Flux</th><td class="mono" data-label="Design Range">15 – 22 LMH (9–13 GFD)</td><td data-label="Engineering Note">Peak storm flux ≤ 28–32 LMH briefly</td></tr>
+<tr><th>Operating MLSS (Membrane Tank)</th><td class="mono" data-label="Design Range">8,000 – 12,000 mg/L</td><td data-label="Engineering Note">Keep aeration basin 6,000–9,000 mg/L (4Q recycle)</td></tr>
+<tr><th>Chemical Clean (CIP) Trigger</th><td class="mono" data-label="Design Range">TMP ≥ 0.45 – 0.60 bar</td><td data-label="Engineering Note">NaOCl (organic) + Citric Acid (inorganic scale)</td></tr>
+<tr><th>Mandatory Fine Screening</th><td class="mono" data-label="Design Range">≤ 1 – 2 mm perforated</td><td data-label="Engineering Note">Protects hollow fibers from braiding &amp; hair</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3><span class="t-en">⚠️ Common Field &amp; Licensing Exam Traps</span><span class="t-vi">⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</span></h3>
+    <ul class="t-en"><li>Confusing Net Flux with Gross Flux: a 9-on/1-off cycle requires 11.1% higher instantaneous suction flux during permeation — pushing you past critical flux!</li><li>Omitting 1–2 mm fine drum/perforated screens upstream of MBR: hair and fibrous rags braid into hollow fibers and permanently destroy modules.</li><li>Letting MLSS creep above 12,000–14,000 mg/L skyrockets sludge viscosity and cuts oxygen alpha factor in half.</li></ul>
+    <ul class="t-vi"><li>Nhầm Flux thực (Net) với Flux tức thời (Gross): chạy 9 phút nghỉ 1 phút khiến bơm hút phải chạy cao hơn 11.1% công suất danh nghĩa!</li><li>Bỏ qua máy tách rác tinh lỗ tròn ≤ 1–2 mm trước bể MBR sẽ làm tóc và xơ vải cuốn bện phá hỏng vĩnh viễn bó sợi màng.</li><li>Để MLSS vượt 12.000–14.000 mg/L làm tăng độ nhớt bùn, tắc khe màng và tụt hệ số truyền oxy alpha.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">❓ Frequently Asked Engineering Questions</span><span class="t-vi">❓ Câu hỏi kỹ thuật thường gặp (FAQ)</span></h2>
+    <details class="faq"><summary>What pore size do MBR ultrafiltration membranes have?</summary><p>Typically 0.03 to 0.04 microns (µm), physically blocking suspended solids, flocs, and &gt;99.99% of bacteria to deliver &lt;0.2 NTU effluent without a secondary clarifier.</p></details>
+<details class="faq"><summary>Why do MBR systems relax for 1 minute every 9 minutes?</summary><p>Stopping permeate suction while keeping air scour running lets cross-flow bubbles peel off the reversible cake layer before it compacts into irreversible fouling.</p></details>
+<details class="faq"><summary>How much electricity does MBR membrane air scour take?</summary><p>Air scour typically represents 30–50% of an MBR plant&#x27;s total energy consumption (~0.3–0.6 kWh/m³), making intermittent/cyclic aeration major OPEX savers.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">🔗 Related Wastewater Engineering Calculators</span><span class="t-vi">🔗 Công cụ tính toán liên quan</span></h2>
+    <div class="related-grid"><a class="rel-link" href="ro-recovery-flux-lsi-calculator.html"><span class="t-en">RO Recovery, Membrane Flux (LMH/GFD), Salt Rejection &amp; LSI Scaling Calculator →</span><span class="t-vi">Tính Thu Hồi Màng RO, Thông Lượng Flux (LMH/GFD) &amp; Chỉ Số Đóng Cáu Cặn LSI →</span></a>
+<a class="rel-link" href="mbbr-media-fill-sizing-calculator.html"><span class="t-en">MBBR Media Fill Ratio (30–67%), Biofilm Surface Area &amp; Tank Sizing Calculator →</span><span class="t-vi">Tính Thể Tích Giá Thể MBBR, Độ Đầy (30–65%) &amp; Thể Tích Bể Phản Ứng →</span></a>
+<a class="rel-link" href="blower-aeration-sotr-kw-calculator.html"><span class="t-en">Aeration Blower AOTR/SOTR, Airflow (Nm³/h) &amp; Shaft Power (kW) Calculator →</span><span class="t-vi">Tính Lưu Lượng Máy Thổi Khí (Nm³/h), AOTR/SOTR &amp; Công Suất Điện (kW) →</span></a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Free Engineering Workbench (27 Interactive Labs · 30 Calculators · 6 Languages)</span>
+    <span><a href="../index.html">Labs Home</a> · <a href="index.html">All Calculators</a> · <a href="../study_pack.html">Free Study Pack</a> · <a href="../privacy.html">Privacy</a></span>
+  </footer>
+</main>
+<script defer src="calc_engine.js?v=2"></script>
+</body>
+</html>

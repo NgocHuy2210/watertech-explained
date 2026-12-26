@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Fenton AOP Advanced Oxidation (H₂O₂ : Fe²⁺ · pH 3.0) COD Removal &amp; Iron Sludge Calculator | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/fenton-aop-cod-h2o2-feso4-calculator.html" />
+  <meta name="description" content="Calculate commercial H₂O₂ (35%/50%) and FeSO₄·7H₂O dosages for refractory industrial COD polishing via Fenton oxidation at pH 2.8–3.2, plus post-neutralization Fe(OH)₃ sludge." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/fenton-aop-cod-h2o2-feso4-calculator.html" />
+  <meta property="og:title" content="Fenton AOP Advanced Oxidation (H₂O₂ : Fe²⁺ · pH 3.0) COD Removal &amp; Iron Sludge Calculator | WaterTech Explained" />
+  <meta property="og:description" content="Calculate commercial H₂O₂ (35%/50%) and FeSO₄·7H₂O dosages for refractory industrial COD polishing via Fenton oxidation at pH 2.8–3.2, plus post-neutralization Fe(OH)₃ sludge." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Fenton AOP Advanced Oxidation (H₂O₂ : Fe²⁺ · pH 3.0) COD Removal &amp; Iron Sludge Calculator | WaterTech Explained" />
+  <meta name="twitter:description" content="Calculate commercial H₂O₂ (35%/50%) and FeSO₄·7H₂O dosages for refractory industrial COD polishing via Fenton oxidation at pH 2.8–3.2, plus post-neutralization Fe(OH)₃ sludge." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="calc_common.css?v=3" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Fenton AOP Advanced Oxidation (H₂O₂ : Fe²⁺ · pH 3.0) COD Removal & Iron Sludge Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/fenton-aop-cod-h2o2-feso4-calculator.html", "description": "Calculate commercial H₂O₂ (35%/50%) and FeSO₄·7H₂O dosages for refractory industrial COD polishing via Fenton oxidation at pH 2.8–3.2, plus post-neutralization Fe(OH)₃ sludge.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Engineering Calculators", "item": "https://watertechexplained.tech/tools/"}, {"@type": "ListItem", "position": 3, "name": "Fenton AOP Advanced Oxidation (H₂O₂ : Fe²⁺ · pH 3.0) COD Removal & Iron Sludge Calculator", "item": "https://watertechexplained.tech/tools/fenton-aop-cod-h2o2-feso4-calculator.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why did my effluent COD go UP after dosing extra H₂O₂ in Fenton?", "acceptedAnswer": {"@type": "Answer", "text": "Unreacted hydrogen peroxide reduces potassium dichromate during the COD laboratory test, creating ~0.47 mg/L of false-positive COD for every 1 mg/L of residual H₂O₂."}}, {"@type": "Question", "name": "Why must Fenton run strictly around pH 3.0?", "acceptedAnswer": {"@type": "Answer", "text": "Above pH 4, ferrous/ferric catalyst precipitates out as inactive iron hydroxide; below pH 2, excess H⁺ scavenges ·OH radicals and slows iron regeneration."}}, {"@type": "Question", "name": "What does Fenton do to the BOD/COD ratio?", "acceptedAnswer": {"@type": "Answer", "text": "Even partial Fenton oxidation cleaves refractory aromatic rings (dyes, leachate humics) into smaller biodegradable acids, lifting BOD/COD from <0.15 up to >0.35."}}]}]}</script>
+</head>
+<body data-default-lang="en">
+<header class="topbar">
+  <div class="tb-group">
+    <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
+    <a class="tb-pill" href="index.html"><span class="t-en">← All 30 Calculators</span><span class="t-vi">← Tất cả 31 Công cụ tính</span></a>
+    <a class="tb-pill" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+  </div>
+  <div class="tb-group">
+    <button type="button" class="tb-pill" data-set-lang="en">EN</button>
+    <button type="button" class="tb-pill" data-set-lang="vi">VI</button>
+    <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
+    <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+    <a href="index.html"><span class="t-en">Engineering Calculators</span><span class="t-vi">Công cụ tính kỹ thuật</span></a> <span aria-hidden="true">/</span>
+    <span><span class="t-en">ADVANCED OXIDATION (AOP)</span><span class="t-vi">OXY HÓA BẬC CAO FENTON AOP</span></span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge"><span class="t-en">● FREE ONLINE CALCULATOR · ADVANCED OXIDATION (AOP)</span><span class="t-vi">● CÔNG CỤ TÍNH MIỄN PHÍ · OXY HÓA BẬC CAO FENTON AOP</span></div>
+    <h1><span class="t-en">Fenton AOP Advanced Oxidation (H₂O₂ : Fe²⁺ · pH 3.0) COD Removal &amp; Iron Sludge Calculator</span><span class="t-vi">Tính Hóa Chất Fenton AOP (H₂O₂ : FeSO₄ · pH 3.0) Khử COD Khó Phân Hủy &amp; Bùn Sắt Fe(OH)₃</span></h1>
+    <p class="hero-sub"><span class="t-en">Calculate commercial H₂O₂ (35%/50%) and FeSO₄·7H₂O dosages for refractory industrial COD polishing via Fenton oxidation at pH 2.8–3.2, plus post-neutralization Fe(OH)₃ sludge.</span><span class="t-vi">Tính liều lượng oxy già H₂O₂ (35%/50%) và phèn sắt FeSO₄·7H₂O cho phản ứng oxy hóa bậc cao Fenton ở pH 2.8–3.2 khử COD khó phân hủy sinh học, kèm lượng bùn sắt Fe(OH)₃ tạo thành.</span></p>
+    <div class="formula-banner">H₂O₂ (mg/L) = 2.125 × ΔCOD  |  Fe²⁺ = H₂O₂ ÷ (5..10)  |  pH 2.8–3.2 → Neutralize pH 7.5–8.5</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Calculator">
+    <div class="panel">
+      <h2><span class="t-en">⚙️ Design Inputs &amp; Quick Scenarios</span><span class="t-vi">⚙️ Thông số đầu vào &amp; Kịch bản mẫu</span></h2>
+      <div class="preset-row" role="group" aria-label="Presets"><button type="button" class="preset-btn active" data-preset="{&quot;flow&quot;: 500, &quot;cod_rem&quot;: 250, &quot;h2o2_ratio&quot;: 2.125, &quot;fe_ratio&quot;: 8.0, &quot;h2o2_pct&quot;: 50}">Industrial Park Polish (ΔCOD 250)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 100, &quot;cod_rem&quot;: 1200, &quot;h2o2_ratio&quot;: 2.125, &quot;fe_ratio&quot;: 6.0, &quot;h2o2_pct&quot;: 50}">Landfill Leachate (ΔCOD 1,200)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 500, &quot;cod_rem&quot;: 200, &quot;h2o2_ratio&quot;: 1.8, &quot;fe_ratio&quot;: 8.0, &quot;h2o2_pct&quot;: 35}">35% H₂O₂ Commercial Grade</button></div>
+      <form id="wt-calc-form" data-calc="fenton_aop" novalidate>
+        <fieldset class="calc-fs">
+          <legend><span class="t-en">Enter Plant / Exam Values</span><span class="t-vi">Nhập số liệu trạm / bài toán</span></legend>
+          <div class="field-grid"><div class="field"><label for="f-flow"><span class="t-en">Flow Rate Q (m³/d)</span><span class="t-vi">Lưu lượng nước thải Q (m³/ngày)</span></label><input id="f-flow" name="flow" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="500" /></div>
+<div class="field"><label for="f-cod_rem"><span class="t-en">Target Refractory ΔCOD Removed (mg/L)</span><span class="t-vi">Lượng COD khó phân hủy cần khử ΔCOD (mg/L)</span></label><input id="f-cod_rem" name="cod_rem" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="250" /></div>
+<div class="field"><label for="f-h2o2_ratio"><span class="t-en">H₂O₂ : ΔCOD Mass Ratio</span><span class="t-vi">Tỷ lệ khối lượng H₂O₂ : ΔCOD</span></label><input id="f-h2o2_ratio" name="h2o2_ratio" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="2.125" /><span class="hint"><span class="t-en">Stoichiometric = 2.125 (field 1.5–2.5)</span><span class="t-vi">Lý thuyết = 2.125 (thực tế 1.5–2.5)</span></span></div>
+<div class="field"><label for="f-fe_ratio"><span class="t-en">H₂O₂ : Fe²⁺ Mass Ratio</span><span class="t-vi">Tỷ lệ khối lượng H₂O₂ : Fe²⁺</span></label><input id="f-fe_ratio" name="fe_ratio" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="8.0" /><span class="hint"><span class="t-en">Optimal range: 5:1 to 10:1</span><span class="t-vi">Dải tối ưu: 5:1 đến 10:1</span></span></div>
+<div class="field"><label for="f-h2o2_pct"><span class="t-en">Commercial H₂O₂ Concentration (%)</span><span class="t-vi">Nồng độ H₂O₂ thương mại (%)</span></label><input id="f-h2o2_pct" name="h2o2_pct" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="50" /><span class="hint"><span class="t-en">Common grades: 35% or 50%</span><span class="t-vi">Thương mại phổ biến: 35% hoặc 50%</span></span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc"><span class="t-en">Recalculate</span><span class="t-vi">Tính ngay</span></button>
+          <button type="button" class="btn-sec" id="calc-copy-btn"><span class="t-en">📋 Copy Result Summary</span><span class="t-vi">📋 Sao chép kết quả</span></button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2><span class="t-en">📊 Engineering Output &amp; Diagnostic Check</span><span class="t-vi">📊 Kết quả tính toán &amp; Cảnh báo vận hành</span></h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Calculating…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3><span class="t-en">🎬 See This Exact Physics Animated Live at 60fps</span><span class="t-vi">🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</span></h3>
+      <p><span class="t-en">Drag sliders and watch particles, hydraulics, and process responses live inside <strong>Lab #23: Industrial Park 5,000 m³/d Fenton AOP Upgrade</strong> — plus download our 100% Free Study Pack &amp; 60 MB Offline Android App.</span><span class="t-vi">Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #23: Nâng cấp trạm KCN 5.000 m³/d bằng Fenton AOP</strong> — kèm bộ Study Pack ôn thi &amp; App Android chạy Offline 100%.</span></p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../simulations/industrial_upgrade_5000_lab.html"><span class="t-en">▶ Open Interactive Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a class="cta-btn gold" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Full Plant CAD &amp; BOQ</span><span class="t-vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</span></a>
+      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">📐 Worked Engineering Example &amp; Design Benchmarks</span><span class="t-vi">📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</span></h2>
+    <p><span class="t-en">Polishing 250 mg/L of non-biodegradable COD across 500 m³/d (at 2.125 H₂O₂:COD and 8:1 H₂O₂:Fe²⁺) requires 531 kg/d of 50% H₂O₂ and 165 kg/d of FeSO₄·7H₂O at pH 3.0 — generating ~63 kg/d of dry Fe(OH)₃ iron sludge after neutralizing to pH 8.0.</span><span class="t-vi">Khử sâu 250 mg/L COD khó phân hủy cho 500 m³/ngày (tỷ lệ 2.125 H₂O₂:COD và 8:1 H₂O₂:Fe²⁺) cần 531 kg/ngày H₂O₂ 50% và 165 kg/ngày FeSO₄·7H₂O ở pH 3.0 — sinh thêm ~63 kg/ngày bùn khô Fe(OH)₃ sau khi trung hòa lên pH 8.0.</span></p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap"><span class="t-en">Reference Design Criteria (Metcalf &amp; Eddy 5th Ed / WEF MOP 8 / US EPA / AWWA)</span><span class="t-vi">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</span></caption>
+        <thead><tr><th>Parameter</th><th>Design Range</th><th>Engineering Note</th></tr></thead>
+        <tbody><tr><th>Optimal Reaction pH</th><td class="mono" data-label="Design Range">2.8 – 3.2 (Strict!)</td><td data-label="Engineering Note">Acidify with H₂SO₄ before dosing FeSO₄ &amp; H₂O₂</td></tr>
+<tr><th>Stoichiometric H₂O₂:COD</th><td class="mono" data-label="Design Range">2.125 g H₂O₂ / g COD</td><td data-label="Engineering Note">1 g H₂O₂ yields 0.4706 g active oxygen</td></tr>
+<tr><th>H₂O₂ : Fe²⁺ Mass Ratio</th><td class="mono" data-label="Design Range">5:1 – 10:1</td><td data-label="Engineering Note">Excess Fe²⁺ scavenges ·OH &amp; inflates iron sludge</td></tr>
+<tr><th>Reaction &amp; Neutralization HRT</th><td class="mono" data-label="Design Range">45–60 min · pH 7.5–8.5</td><td data-label="Engineering Note">Aerate gently during neutralization to strip residual H₂O₂</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3><span class="t-en">⚠️ Common Field &amp; Licensing Exam Traps</span><span class="t-vi">⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</span></h3>
+    <ul class="t-en"><li>Residual H₂O₂ COD false-positive trap: every 1 mg/L of unreacted H₂O₂ adds ~0.47 mg/L of FAKE COD in standard dichromate lab tests! Strip residual H₂O₂ with air/bisulfite/catalase before testing.</li><li>Running Fenton above pH 4.0 precipitates Fe³⁺ prematurely as inactive hydroxide and halts ·OH hydroxyl radical generation.</li><li>Underestimating massive Fe(OH)₃ chemical sludge disposal costs — high-COD streams (&gt;1,500 mg/L) should use biological/UASB pretreatment before Fenton polishing.</li></ul>
+    <ul class="t-vi"><li>Bẫy dương tính giả COD do dư H₂O₂: cứ 1 mg/L H₂O₂ dư sẽ làm kết quả đo COD phòng thí nghiệm tăng ảo +0.47 mg/L! Cần sục khí khử dư H₂O₂ trước khi lấy mẫu.</li><li>Chạy phản ứng Fenton ở pH &gt; 4.0 làm sắt kết tủa sớm thành Fe(OH)₃, không sinh được gốc tự do ·OH.</li><li>Không dùng Fenton xử lý từ đầu cho nước COD cao (&gt;1.500 mg/L) vì chi phí hóa chất &amp; xử lý bùn sắt cực lớn — chỉ dùng làm bậc xử lý tinh sau sinh học!</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">❓ Frequently Asked Engineering Questions</span><span class="t-vi">❓ Câu hỏi kỹ thuật thường gặp (FAQ)</span></h2>
+    <details class="faq"><summary>Why did my effluent COD go UP after dosing extra H₂O₂ in Fenton?</summary><p>Unreacted hydrogen peroxide reduces potassium dichromate during the COD laboratory test, creating ~0.47 mg/L of false-positive COD for every 1 mg/L of residual H₂O₂.</p></details>
+<details class="faq"><summary>Why must Fenton run strictly around pH 3.0?</summary><p>Above pH 4, ferrous/ferric catalyst precipitates out as inactive iron hydroxide; below pH 2, excess H⁺ scavenges ·OH radicals and slows iron regeneration.</p></details>
+<details class="faq"><summary>What does Fenton do to the BOD/COD ratio?</summary><p>Even partial Fenton oxidation cleaves refractory aromatic rings (dyes, leachate humics) into smaller biodegradable acids, lifting BOD/COD from &lt;0.15 up to &gt;0.35.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">🔗 Related Wastewater Engineering Calculators</span><span class="t-vi">🔗 Công cụ tính toán liên quan</span></h2>
+    <div class="related-grid"><a class="rel-link" href="bod-cod-nutrient-ratio-100-5-1-calculator.html"><span class="t-en">BOD₅:N:P (100:5:1) Nutrient Balance, Urea/DAP Dosing &amp; BOD/COD Ratio Calculator →</span><span class="t-vi">Tính Cân Bằng Dinh Dưỡng BOD:N:P (100:5:1), Châm Urê/DAP &amp; Tỷ Lệ BOD/COD →</span></a>
+<a class="rel-link" href="chromium-vi-reduction-orp-cyanide-calculator.html"><span class="t-en">Hexavalent Chromium Cr(VI) Reduction (Na₂S₂O₅ · pH 2.0–2.5 · ORP) &amp; Precipitation Calculator →</span><span class="t-vi">Tính Khử Crom Hóa Trị 6 Cr(VI) Bằng Na₂S₂O₅ (pH 2.0–2.5 · ORP +250 mV) &amp; Kết Tủa Cr(OH)₃ →</span></a>
+<a class="rel-link" href="sludge-dewatering-99-to-80-polymer-calculator.html"><span class="t-en">Sludge Dewatering Volume Reduction (99% → 80% Paradox) &amp; Polymer Dose Calculator →</span><span class="t-vi">Tính Nghịch Lý Ép Bùn 99% → 80% (Giảm 20× Thể Tích), Bánh Bùn &amp; Liều Polymer →</span></a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Free Engineering Workbench (27 Interactive Labs · 30 Calculators · 6 Languages)</span>
+    <span><a href="../index.html">Labs Home</a> · <a href="index.html">All Calculators</a> · <a href="../study_pack.html">Free Study Pack</a> · <a href="../privacy.html">Privacy</a></span>
+  </footer>
+</main>
+<script defer src="calc_engine.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Grit Chamber Stokes Settling Velocity, Vortex Diameter &amp; Surface Loading Calculator | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/grit-chamber-vortex-stokes-settling-calculator.html" />
+  <meta name="description" content="Calculate Stokes &amp; transition settling speed for 0.15–0.21 mm quartz grit (SG 2.65), check vortex chamber diameter &amp; surface overflow rate, and estimate daily grit volume." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/grit-chamber-vortex-stokes-settling-calculator.html" />
+  <meta property="og:title" content="Grit Chamber Stokes Settling Velocity, Vortex Diameter &amp; Surface Loading Calculator | WaterTech Explained" />
+  <meta property="og:description" content="Calculate Stokes &amp; transition settling speed for 0.15–0.21 mm quartz grit (SG 2.65), check vortex chamber diameter &amp; surface overflow rate, and estimate daily grit volume." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Grit Chamber Stokes Settling Velocity, Vortex Diameter &amp; Surface Loading Calculator | WaterTech Explained" />
+  <meta name="twitter:description" content="Calculate Stokes &amp; transition settling speed for 0.15–0.21 mm quartz grit (SG 2.65), check vortex chamber diameter &amp; surface overflow rate, and estimate daily grit volume." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="calc_common.css?v=3" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Grit Chamber Stokes Settling Velocity, Vortex Diameter & Surface Loading Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/grit-chamber-vortex-stokes-settling-calculator.html", "description": "Calculate Stokes & transition settling speed for 0.15–0.21 mm quartz grit (SG 2.65), check vortex chamber diameter & surface overflow rate, and estimate daily grit volume.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Engineering Calculators", "item": "https://watertechexplained.tech/tools/"}, {"@type": "ListItem", "position": 3, "name": "Grit Chamber Stokes Settling Velocity, Vortex Diameter & Surface Loading Calculator", "item": "https://watertechexplained.tech/tools/grit-chamber-vortex-stokes-settling-calculator.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is 0.30 m/s the magic speed in horizontal grit chambers?", "acceptedAnswer": {"@type": "Answer", "text": "At 0.30 m/s (1 ft/s), dense inorganic sand (SG 2.65) settles cleanly to the floor while lighter organic solids (SG 1.02–1.05) stay suspended and flow forward to biological treatment."}}, {"@type": "Question", "name": "What size grit particles cause the worst pump and digester damage?", "acceptedAnswer": {"@type": "Answer", "text": "Fine abrasive silica between 0.15 mm and 0.21 mm (100–65 mesh) destroys pump seals, centrifuge scrolls, and settles permanently inside anaerobic digesters."}}, {"@type": "Question", "name": "Why use a vortex grit chamber instead of a long horizontal channel?", "acceptedAnswer": {"@type": "Answer", "text": "Vortex chambers achieve reliable separation across wide 5:1 diurnal flow swings in a compact circular footprint using a slow central paddle."}}]}]}</script>
+</head>
+<body data-default-lang="en">
+<header class="topbar">
+  <div class="tb-group">
+    <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
+    <a class="tb-pill" href="index.html"><span class="t-en">← All 30 Calculators</span><span class="t-vi">← Tất cả 31 Công cụ tính</span></a>
+    <a class="tb-pill" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+  </div>
+  <div class="tb-group">
+    <button type="button" class="tb-pill" data-set-lang="en">EN</button>
+    <button type="button" class="tb-pill" data-set-lang="vi">VI</button>
+    <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
+    <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+    <a href="index.html"><span class="t-en">Engineering Calculators</span><span class="t-vi">Công cụ tính kỹ thuật</span></a> <span aria-hidden="true">/</span>
+    <span><span class="t-en">HEADWORKS &amp; GRIT REMOVAL</span><span class="t-vi">TIỀN XỬ LÝ &amp; BỂ LẮNG CÁT</span></span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge"><span class="t-en">● FREE ONLINE CALCULATOR · HEADWORKS &amp; GRIT REMOVAL</span><span class="t-vi">● CÔNG CỤ TÍNH MIỄN PHÍ · TIỀN XỬ LÝ &amp; BỂ LẮNG CÁT</span></div>
+    <h1><span class="t-en">Grit Chamber Stokes Settling Velocity, Vortex Diameter &amp; Surface Loading Calculator</span><span class="t-vi">Tính Vận Tốc Lắng Cát (Stokes), Đường Kính Bể Lắng Cát Xoáy Vortex &amp; Lượng Cát</span></h1>
+    <p class="hero-sub"><span class="t-en">Calculate Stokes &amp; transition settling speed for 0.15–0.21 mm quartz grit (SG 2.65), check vortex chamber diameter &amp; surface overflow rate, and estimate daily grit volume.</span><span class="t-vi">Tính vận tốc lắng hạt cát thạch anh 0.15–0.21 mm (SG 2.65) theo Stokes hiệu chỉnh, chọn đường kính bể lắng cát xoáy Vortex và ước tính thể tích cát tách ra mỗi ngày.</span></p>
+    <div class="formula-banner">v_s = g·(SG−1)·d² / (18·ν)  |  Ø = √(4·Q_peak / (π·SOR))  |  Channel Rule v_h = 0.30 m/s</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Calculator">
+    <div class="panel">
+      <h2><span class="t-en">⚙️ Design Inputs &amp; Quick Scenarios</span><span class="t-vi">⚙️ Thông số đầu vào &amp; Kịch bản mẫu</span></h2>
+      <div class="preset-row" role="group" aria-label="Presets"><button type="button" class="preset-btn active" data-preset="{&quot;q_peak&quot;: 250, &quot;d_grit&quot;: 0.21, &quot;sg&quot;: 2.65, &quot;temp_c&quot;: 20, &quot;sor&quot;: 60}">Standard 0.21 mm Grit (250 m³/h Peak)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;q_peak&quot;: 250, &quot;d_grit&quot;: 0.15, &quot;sg&quot;: 2.65, &quot;temp_c&quot;: 20, &quot;sor&quot;: 40}">Fine 0.15 mm MBR Protection Grit</button>
+<button type="button" class="preset-btn" data-preset="{&quot;q_peak&quot;: 400, &quot;d_grit&quot;: 0.15, &quot;sg&quot;: 2.65, &quot;temp_c&quot;: 15, &quot;sor&quot;: 110}">Overloaded Vortex Washout (110 m/h!)</button></div>
+      <form id="wt-calc-form" data-calc="grit_vortex" novalidate>
+        <fieldset class="calc-fs">
+          <legend><span class="t-en">Enter Plant / Exam Values</span><span class="t-vi">Nhập số liệu trạm / bài toán</span></legend>
+          <div class="field-grid"><div class="field"><label for="f-q_peak"><span class="t-en">Peak Hourly Flow Q_peak (m³/h)</span><span class="t-vi">Lưu lượng đỉnh theo giờ Q_peak (m³/h)</span></label><input id="f-q_peak" name="q_peak" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="250" /></div>
+<div class="field"><label for="f-d_grit"><span class="t-en">Target Cut Grit Diameter d (mm)</span><span class="t-vi">Đường kính hạt cát cần tách d (mm)</span></label><input id="f-d_grit" name="d_grit" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.21" /><span class="hint"><span class="t-en">Standard: 0.21 mm (65 mesh) · Strict: 0.15 mm</span><span class="t-vi">Tiêu chuẩn: 0.21 mm · Bắt cát mịn: 0.15 mm</span></span></div>
+<div class="field"><label for="f-sg"><span class="t-en">Grit Specific Gravity SG</span><span class="t-vi">Tỷ trọng hạt cát SG</span></label><input id="f-sg" name="sg" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="2.65" /><span class="hint"><span class="t-en">Quartz sand = 2.65 · Organics ≈ 1.02–1.10</span><span class="t-vi">Cát thạch anh = 2.65 · Hữu cơ ≈ 1.02–1.10</span></span></div>
+<div class="field"><label for="f-temp_c"><span class="t-en">Water Temperature (°C)</span><span class="t-vi">Nhiệt độ nước (°C)</span></label><input id="f-temp_c" name="temp_c" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="20" /></div>
+<div class="field"><label for="f-sor"><span class="t-en">Design Surface Loading SOR (m³/m²·h)</span><span class="t-vi">Tải trọng bề mặt thiết kế SOR (m/h)</span></label><input id="f-sor" name="sor" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="60" /><span class="hint"><span class="t-en">Vortex typical: 40–70 m/h (360° tray: higher)</span><span class="t-vi">Bể xoáy thường: 40–70 m/h</span></span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc"><span class="t-en">Recalculate</span><span class="t-vi">Tính ngay</span></button>
+          <button type="button" class="btn-sec" id="calc-copy-btn"><span class="t-en">📋 Copy Result Summary</span><span class="t-vi">📋 Sao chép kết quả</span></button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2><span class="t-en">📊 Engineering Output &amp; Diagnostic Check</span><span class="t-vi">📊 Kết quả tính toán &amp; Cảnh báo vận hành</span></h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Calculating…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3><span class="t-en">🎬 See This Exact Physics Animated Live at 60fps</span><span class="t-vi">🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</span></h3>
+      <p><span class="t-en">Drag sliders and watch particles, hydraulics, and process responses live inside <strong>Lab #03: Helical Vortex Grit Chamber Simulator</strong> — plus download our 100% Free Study Pack &amp; 60 MB Offline Android App.</span><span class="t-vi">Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #03: Mô phỏng Bể lắng cát xoáy Vortex</strong> — kèm bộ Study Pack ôn thi &amp; App Android chạy Offline 100%.</span></p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../simulations/grit_chamber_vortex.html"><span class="t-en">▶ Open Interactive Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a class="cta-btn gold" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Full Plant CAD &amp; BOQ</span><span class="t-vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</span></a>
+      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">📐 Worked Engineering Example &amp; Design Benchmarks</span><span class="t-vi">📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</span></h2>
+    <p><span class="t-en">At 20°C, 0.21 mm quartz sand (SG 2.65) settles at ~2.1 cm/s (76 m/h) — nearly 20× faster than organic fecal solids! At 250 m³/h peak flow and SOR = 60 m/h, a Ø 2.30 m vortex chamber captures 95% of grit while passing organics cleanly to biology.</span><span class="t-vi">Ở 20°C, hạt cát thạch anh 0.21 mm (SG 2.65) lắng với vận tốc ~2.1 cm/s (76 m/h) — nhanh gấp ~20 lần cặn hữu cơ! Với đỉnh 250 m³/h và SOR = 60 m/h, bể lắng cát xoáy Ø 2.30 m tách sạch cát mà không lắng lẫn phân hữu cơ gây thối.</span></p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap"><span class="t-en">Reference Design Criteria (Metcalf &amp; Eddy 5th Ed / WEF MOP 8 / US EPA / AWWA)</span><span class="t-vi">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</span></caption>
+        <thead><tr><th>Parameter</th><th>Design Range</th><th>Engineering Note</th></tr></thead>
+        <tbody><tr><th>Horizontal Grit Velocity</th><td class="mono" data-label="Design Range">0.30 m/s (1.0 ft/s)</td><td data-label="Engineering Note">Controlled by Sutro proportional weir or Parshall flume</td></tr>
+<tr><th>Aerated Grit Detention Time</th><td class="mono" data-label="Design Range">3 – 5 min @ Peak</td><td data-label="Engineering Note">Spiral roll velocity 0.6–0.8 m/s keeps organics scoured</td></tr>
+<tr><th>Vortex Grit Surface Loading</th><td class="mono" data-label="Design Range">40 – 75 m³/m²·h</td><td data-label="Engineering Note">95% capture of ≥ 0.21 mm (65-mesh) sand</td></tr>
+<tr><th>Typical Grit Yield</th><td class="mono" data-label="Design Range">15 – 50 mL / m³</td><td data-label="Engineering Note">Spikes 3–5× during combined-sewer rainstorms</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3><span class="t-en">⚠️ Common Field &amp; Licensing Exam Traps</span><span class="t-vi">⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</span></h3>
+    <ul class="t-en"><li>Using raw Stokes Law without transition drag correction over-predicts 0.21 mm sand settling velocity by ~45%!</li><li>Designing horizontal grit channels too wide drops velocity below 0.20 m/s, causing foul putrescible organics to settle with the sand.</li><li>Cold 10°C winter water is 30% more viscous than 20°C water, slowing fine grit capture.</li></ul>
+    <ul class="t-vi"><li>Dùng công thức Stokes thô không hiệu chỉnh cản chuyển tiếp sẽ tính vống tốc độ lắng hạt cát 0.21 mm lên quá cao (~45%)!</li><li>Mương lắng cát quá rộng làm vận tốc giảm dưới 0.20 m/s khiến cặn hữu cơ lắng chung với cát gây mùi hôi thối.</li><li>Bỏ qua bể lắng cát làm mòn cánh bơm, tắc ống phân phối khí và bồi lấp 20–30% thể tích bể kỵ khí/Aerotank chỉ sau vài năm.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">❓ Frequently Asked Engineering Questions</span><span class="t-vi">❓ Câu hỏi kỹ thuật thường gặp (FAQ)</span></h2>
+    <details class="faq"><summary>Why is 0.30 m/s the magic speed in horizontal grit chambers?</summary><p>At 0.30 m/s (1 ft/s), dense inorganic sand (SG 2.65) settles cleanly to the floor while lighter organic solids (SG 1.02–1.05) stay suspended and flow forward to biological treatment.</p></details>
+<details class="faq"><summary>What size grit particles cause the worst pump and digester damage?</summary><p>Fine abrasive silica between 0.15 mm and 0.21 mm (100–65 mesh) destroys pump seals, centrifuge scrolls, and settles permanently inside anaerobic digesters.</p></details>
+<details class="faq"><summary>Why use a vortex grit chamber instead of a long horizontal channel?</summary><p>Vortex chambers achieve reliable separation across wide 5:1 diurnal flow swings in a compact circular footprint using a slow central paddle.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">🔗 Related Wastewater Engineering Calculators</span><span class="t-vi">🔗 Công cụ tính toán liên quan</span></h2>
+    <div class="related-grid"><a class="rel-link" href="manning-open-channel-sewer-velocity-calculator.html"><span class="t-en">Manning&#x27;s Open-Channel Sewer Flow, Partial-Fill Velocity &amp; Self-Cleansing Calculator →</span><span class="t-vi">Tính Thủy Lực Cống Tự Chảy Manning (Chảy Không Đầy), Vận Tốc Tự Làm Sạch &amp; Độ Dốc →</span></a>
+<a class="rel-link" href="clarifier-sor-weir-loading-slr-calculator.html"><span class="t-en">Secondary Clarifier SOR, Weir Loading (WOR) &amp; Solids Loading Rate (SLR) Calculator →</span><span class="t-vi">Tính Tải Bề Mặt SOR, Tải Máng Tràn WOR &amp; Tải Bùn SLR Bể Lắng Đứng/Tròn →</span></a>
+<a class="rel-link" href="equalization-basin-volume-mixing-calculator.html"><span class="t-en">Equalization (EQ) Basin Volume, Peak Flow Shaving &amp; Coarse-Bubble Mixing Air Calculator →</span><span class="t-vi">Tính Thể Tích Bể Điều Hòa (EQ), Cắt Đỉnh Lưu Lượng &amp; Lưu Lượng Khí Sục Khuấy Trộn →</span></a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Free Engineering Workbench (27 Interactive Labs · 30 Calculators · 6 Languages)</span>
+    <span><a href="../index.html">Labs Home</a> · <a href="index.html">All Calculators</a> · <a href="../study_pack.html">Free Study Pack</a> · <a href="../privacy.html">Privacy</a></span>
+  </footer>
+</main>
+<script defer src="calc_engine.js?v=2"></script>
+</body>
+</html>

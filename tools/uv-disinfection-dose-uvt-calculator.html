@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>UV Disinfection Dose (mJ/cm²), UVT Transmittance (254 nm) &amp; Log-Kill Calculator | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/uv-disinfection-dose-uvt-calculator.html" />
+  <meta name="description" content="Compute Beer-Lambert average UV intensity, effective disinfection dose (mJ/cm²), UV absorbance A₂₅₄, and Title 22 / EPA pathogen inactivation compliance from UVT%." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/uv-disinfection-dose-uvt-calculator.html" />
+  <meta property="og:title" content="UV Disinfection Dose (mJ/cm²), UVT Transmittance (254 nm) &amp; Log-Kill Calculator | WaterTech Explained" />
+  <meta property="og:description" content="Compute Beer-Lambert average UV intensity, effective disinfection dose (mJ/cm²), UV absorbance A₂₅₄, and Title 22 / EPA pathogen inactivation compliance from UVT%." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="UV Disinfection Dose (mJ/cm²), UVT Transmittance (254 nm) &amp; Log-Kill Calculator | WaterTech Explained" />
+  <meta name="twitter:description" content="Compute Beer-Lambert average UV intensity, effective disinfection dose (mJ/cm²), UV absorbance A₂₅₄, and Title 22 / EPA pathogen inactivation compliance from UVT%." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="calc_common.css?v=3" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "UV Disinfection Dose (mJ/cm²), UVT Transmittance (254 nm) & Log-Kill Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/uv-disinfection-dose-uvt-calculator.html", "description": "Compute Beer-Lambert average UV intensity, effective disinfection dose (mJ/cm²), UV absorbance A₂₅₄, and Title 22 / EPA pathogen inactivation compliance from UVT%.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Engineering Calculators", "item": "https://watertechexplained.tech/tools/"}, {"@type": "ListItem", "position": 3, "name": "UV Disinfection Dose (mJ/cm²), UVT Transmittance (254 nm) & Log-Kill Calculator", "item": "https://watertechexplained.tech/tools/uv-disinfection-dose-uvt-calculator.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does UVT matter more than turbidity for UV disinfection?", "acceptedAnswer": {"@type": "Answer", "text": "UVT measures actual transmission of 254 nm germicidal light through 1 cm of water. Dissolved organics, iron, and color lower UVT dramatically even when turbidity is low."}}, {"@type": "Question", "name": "Does UV leave a disinfectant residual in distribution pipes?", "acceptedAnswer": {"@type": "Answer", "text": "No — UV inactivates pathogens instantly by damaging DNA/RNA with zero toxic DBPs, but provides no downstream residual in storage tanks or pipes."}}, {"@type": "Question", "name": "What is the difference between low-pressure (LP) and medium-pressure (MP) UV?", "acceptedAnswer": {"@type": "Answer", "text": "Low-pressure high-output (LPHO) lamps emit monochromatic 254 nm at high electrical efficiency (~35–40%); medium-pressure lamps emit broadband UV in a smaller footprint at higher kWh."}}]}]}</script>
+</head>
+<body data-default-lang="en">
+<header class="topbar">
+  <div class="tb-group">
+    <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
+    <a class="tb-pill" href="index.html"><span class="t-en">← All 30 Calculators</span><span class="t-vi">← Tất cả 31 Công cụ tính</span></a>
+    <a class="tb-pill" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+  </div>
+  <div class="tb-group">
+    <button type="button" class="tb-pill" data-set-lang="en">EN</button>
+    <button type="button" class="tb-pill" data-set-lang="vi">VI</button>
+    <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
+    <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+    <a href="index.html"><span class="t-en">Engineering Calculators</span><span class="t-vi">Công cụ tính kỹ thuật</span></a> <span aria-hidden="true">/</span>
+    <span><span class="t-en">UV DISINFECTION &amp; REUSE</span><span class="t-vi">KHỬ TRÙNG TIA CỰC TÍM UV</span></span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge"><span class="t-en">● FREE ONLINE CALCULATOR · UV DISINFECTION &amp; REUSE</span><span class="t-vi">● CÔNG CỤ TÍNH MIỄN PHÍ · KHỬ TRÙNG TIA CỰC TÍM UV</span></div>
+    <h1><span class="t-en">UV Disinfection Dose (mJ/cm²), UVT Transmittance (254 nm) &amp; Log-Kill Calculator</span><span class="t-vi">Tính Liều Chiếu Xạ UV (mJ/cm²), Độ Truyền Quang UVT 254nm &amp; Tiêu Chuẩn Tái Sử Dụng</span></h1>
+    <p class="hero-sub"><span class="t-en">Compute Beer-Lambert average UV intensity, effective disinfection dose (mJ/cm²), UV absorbance A₂₅₄, and Title 22 / EPA pathogen inactivation compliance from UVT%.</span><span class="t-vi">Tính cường độ tia UV trung bình theo định luật Beer-Lambert, liều chiếu xạ hữu hiệu (mJ/cm²), độ hấp thụ A₂₅₄ và kiểm tra đạt ngưỡng khử trùng theo độ truyền quang UVT%.</span></p>
+    <div class="formula-banner">A₂₅₄ = −log₁₀(UVT)  |  I_avg = I₀·(1−10^(−A·L)) / (2.303·A·L)  |  Dose = I_avg × t</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Calculator">
+    <div class="panel">
+      <h2><span class="t-en">⚙️ Design Inputs &amp; Quick Scenarios</span><span class="t-vi">⚙️ Thông số đầu vào &amp; Kịch bản mẫu</span></h2>
+      <div class="preset-row" role="group" aria-label="Presets"><button type="button" class="preset-btn active" data-preset="{&quot;uvt&quot;: 65, &quot;intensity&quot;: 14, &quot;path_cm&quot;: 2.5, &quot;contact_s&quot;: 12, &quot;target_dose&quot;: 40}">Secondary Effluent (UVT 65% · 40 mJ)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;uvt&quot;: 85, &quot;intensity&quot;: 16, &quot;path_cm&quot;: 2.0, &quot;contact_s&quot;: 10, &quot;target_dose&quot;: 100}">Title 22 Reuse (UVT 85% · 100 mJ)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;uvt&quot;: 35, &quot;intensity&quot;: 14, &quot;path_cm&quot;: 2.5, &quot;contact_s&quot;: 12, &quot;target_dose&quot;: 40}">Turbid Dye Wastewater (UVT 35% Fail!)</button></div>
+      <form id="wt-calc-form" data-calc="uv_disinfection" novalidate>
+        <fieldset class="calc-fs">
+          <legend><span class="t-en">Enter Plant / Exam Values</span><span class="t-vi">Nhập số liệu trạm / bài toán</span></legend>
+          <div class="field-grid"><div class="field"><label for="f-uvt"><span class="t-en">Water UV Transmittance UVT (% at 254 nm)</span><span class="t-vi">Độ truyền quang nước UVT (% tại 254 nm)</span></label><input id="f-uvt" name="uvt" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="65" /><span class="hint"><span class="t-en">Secondary: 55–70% · Filtered reuse: 75–90%</span><span class="t-vi">Sau lắng 2: 55–70% · Sau lọc/UF: 75–95%</span></span></div>
+<div class="field"><label for="f-intensity"><span class="t-en">Lamp Sleeve Intensity I₀ (mW/cm²)</span><span class="t-vi">Cường độ tại ống thạch anh I₀ (mW/cm²)</span></label><input id="f-intensity" name="intensity" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="14" /></div>
+<div class="field"><label for="f-path_cm"><span class="t-en">Average Water Path Depth L (cm)</span><span class="t-vi">Chiều dày lớp nước chiếu xạ L (cm)</span></label><input id="f-path_cm" name="path_cm" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="2.5" /></div>
+<div class="field"><label for="f-contact_s"><span class="t-en">Exposure Contact Time t (seconds)</span><span class="t-vi">Thời gian tiếp xúc tia UV t (giây)</span></label><input id="f-contact_s" name="contact_s" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="12" /></div>
+<div class="field"><label for="f-target_dose"><span class="t-en">Target Design Dose (mJ/cm²)</span><span class="t-vi">Liều UV mục tiêu thiết kế (mJ/cm²)</span></label><input id="f-target_dose" name="target_dose" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="40" /><span class="hint"><span class="t-en">30–40 discharge · 80–100 Title 22 reuse</span><span class="t-vi">30–40 xả thải · 80–100 tái sử dụng</span></span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc"><span class="t-en">Recalculate</span><span class="t-vi">Tính ngay</span></button>
+          <button type="button" class="btn-sec" id="calc-copy-btn"><span class="t-en">📋 Copy Result Summary</span><span class="t-vi">📋 Sao chép kết quả</span></button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2><span class="t-en">📊 Engineering Output &amp; Diagnostic Check</span><span class="t-vi">📊 Kết quả tính toán &amp; Cảnh báo vận hành</span></h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Calculating…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3><span class="t-en">🎬 See This Exact Physics Animated Live at 60fps</span><span class="t-vi">🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</span></h3>
+      <p><span class="t-en">Drag sliders and watch particles, hydraulics, and process responses live inside <strong>Lab #08: Multi-Barrier Water Reuse (UF + RO + UV)</strong> — plus download our 100% Free Study Pack &amp; 60 MB Offline Android App.</span><span class="t-vi">Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #08: Đa rào cản Tái sử dụng nước (UF + RO + UV)</strong> — kèm bộ Study Pack ôn thi &amp; App Android chạy Offline 100%.</span></p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../simulations/newater_multibarrier_lab.html"><span class="t-en">▶ Open Interactive Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a class="cta-btn gold" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Full Plant CAD &amp; BOQ</span><span class="t-vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</span></a>
+      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">📐 Worked Engineering Example &amp; Design Benchmarks</span><span class="t-vi">📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</span></h2>
+    <p><span class="t-en">At UVT = 65% (A₂₅₄ = 0.187 cm⁻¹) across a 2.5 cm water path with 14 mW/cm² sleeve output and 12 s contact time, Beer-Lambert attenuation leaves 8.6 mW/cm² average intensity → Dose = 103 mJ/cm². Drop UVT to 35% and effective dose collapses below half!</span><span class="t-vi">Với UVT = 65% (A₂₅₄ = 0.187 cm⁻¹), lớp nước 2.5 cm, cường độ 14 mW/cm² trong 12 giây, tia UV bị suy giảm theo Beer-Lambert còn trung bình 8.6 mW/cm² → Liều đạt 103 mJ/cm². Nếu nước đục làm UVT tụt còn 35%, liều hữu hiệu sụt giảm nghiêm trọng!</span></p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap"><span class="t-en">Reference Design Criteria (Metcalf &amp; Eddy 5th Ed / WEF MOP 8 / US EPA / AWWA)</span><span class="t-vi">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</span></caption>
+        <thead><tr><th>Parameter</th><th>Design Range</th><th>Engineering Note</th></tr></thead>
+        <tbody><tr><th>Municipal Discharge UV Dose</th><td class="mono" data-label="Design Range">30 – 40 mJ/cm²</td><td data-label="Engineering Note">Meets typical E. coli / fecal coliform permits</td></tr>
+<tr><th>Title 22 Unrestricted Reuse</th><td class="mono" data-label="Design Range">80 – 100 mJ/cm²</td><td data-label="Engineering Note">5-log poliovirus / MS2 coliphage validation</td></tr>
+<tr><th>Cryptosporidium / Giardia 3-Log</th><td class="mono" data-label="Design Range">11 – 12 mJ/cm²</td><td data-label="Engineering Note">Far more effective than chlorine against Crypto!</td></tr>
+<tr><th>Adenovirus 4-Log Inactivation</th><td class="mono" data-label="Design Range">186 mJ/cm²</td><td data-label="Engineering Note">Most UV-resistant waterborne virus (EPA LT2)</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3><span class="t-en">⚠️ Common Field &amp; Licensing Exam Traps</span><span class="t-vi">⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</span></h3>
+    <ul class="t-en"><li>Measuring turbidity (NTU) alone without UVT-254: dissolved iron, humic acids, or textile dyes look crystal clear to the eye yet block 254 nm UV light completely!</li><li>Ignoring quartz sleeve fouling (calcium/iron scaling) and End-of-Lamp-Life (EOLL ≈ 0.70–0.80 aging factor).</li><li>High TSS (&gt; 20–30 mg/L) shields bacteria inside suspended particles where UV light cannot penetrate.</li></ul>
+    <ul class="t-vi"><li>Chỉ đo độ đục NTU mà không đo UVT 254nm: sắt hòa tan, axit humic hay màu công nghiệp có thể trong suốt mắt thường nhưng hấp thụ sạch tia UV!</li><li>Quên hệ số già hóa bóng đèn (EOLL ≈ 0.75) và lớp cáu cặn bám trên ống thạch anh (quartz sleeve fouling).</li><li>Nước vào có TSS &gt; 20–30 mg/L sẽ tạo hiệu ứng che bóng (particle shielding) khiến vi khuẩn trốn trong hạt cặn sống sót.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">❓ Frequently Asked Engineering Questions</span><span class="t-vi">❓ Câu hỏi kỹ thuật thường gặp (FAQ)</span></h2>
+    <details class="faq"><summary>Why does UVT matter more than turbidity for UV disinfection?</summary><p>UVT measures actual transmission of 254 nm germicidal light through 1 cm of water. Dissolved organics, iron, and color lower UVT dramatically even when turbidity is low.</p></details>
+<details class="faq"><summary>Does UV leave a disinfectant residual in distribution pipes?</summary><p>No — UV inactivates pathogens instantly by damaging DNA/RNA with zero toxic DBPs, but provides no downstream residual in storage tanks or pipes.</p></details>
+<details class="faq"><summary>What is the difference between low-pressure (LP) and medium-pressure (MP) UV?</summary><p>Low-pressure high-output (LPHO) lamps emit monochromatic 254 nm at high electrical efficiency (~35–40%); medium-pressure lamps emit broadband UV in a smaller footprint at higher kWh.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">🔗 Related Wastewater Engineering Calculators</span><span class="t-vi">🔗 Công cụ tính toán liên quan</span></h2>
+    <div class="related-grid"><a class="rel-link" href="breakpoint-chlorination-ct-calculator.html"><span class="t-en">Breakpoint Chlorination (7.6:1), HOCl/OCl⁻ pKa 7.5 &amp; CT (T₁₀) Calculator →</span><span class="t-vi">Tính Điểm Gãy Clo Hóa (7.6:1), Tỷ Lệ HOCl Theo pH &amp; Chỉ Số CT (T₁₀) →</span></a>
+<a class="rel-link" href="ro-recovery-flux-lsi-calculator.html"><span class="t-en">RO Recovery, Membrane Flux (LMH/GFD), Salt Rejection &amp; LSI Scaling Calculator →</span><span class="t-vi">Tính Thu Hồi Màng RO, Thông Lượng Flux (LMH/GFD) &amp; Chỉ Số Đóng Cáu Cặn LSI →</span></a>
+<a class="rel-link" href="epa-eu-who-effluent-standards-comparator.html"><span class="t-en">International Wastewater Effluent &amp; Reuse Limits Checker (US EPA · Title 22 · EU UWWTD · WHO) →</span><span class="t-vi">So Sánh &amp; Kiểm Tra Ngưỡng Xả Thải Quốc Tế (US EPA · California Title 22 · EU UWWTD · WHO) →</span></a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Free Engineering Workbench (27 Interactive Labs · 30 Calculators · 6 Languages)</span>
+    <span><a href="../index.html">Labs Home</a> · <a href="index.html">All Calculators</a> · <a href="../study_pack.html">Free Study Pack</a> · <a href="../privacy.html">Privacy</a></span>
+  </footer>
+</main>
+<script defer src="calc_engine.js?v=2"></script>
+</body>
+</html>

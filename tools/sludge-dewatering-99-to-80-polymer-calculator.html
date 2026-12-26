@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Sludge Dewatering Volume Reduction (99% → 80% Paradox) &amp; Polymer Dose Calculator | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/sludge-dewatering-99-to-80-polymer-calculator.html" />
+  <meta name="description" content="Calculate exact sludge cake volume reduction (V₂ = V₁ × %DS₁/%DS₂), dry solids tonnage, belt press / centrifuge polymer demand (kg/tDS), filtrate recycle flow, and hauling OPEX." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/sludge-dewatering-99-to-80-polymer-calculator.html" />
+  <meta property="og:title" content="Sludge Dewatering Volume Reduction (99% → 80% Paradox) &amp; Polymer Dose Calculator | WaterTech Explained" />
+  <meta property="og:description" content="Calculate exact sludge cake volume reduction (V₂ = V₁ × %DS₁/%DS₂), dry solids tonnage, belt press / centrifuge polymer demand (kg/tDS), filtrate recycle flow, and hauling OPEX." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sludge Dewatering Volume Reduction (99% → 80% Paradox) &amp; Polymer Dose Calculator | WaterTech Explained" />
+  <meta name="twitter:description" content="Calculate exact sludge cake volume reduction (V₂ = V₁ × %DS₁/%DS₂), dry solids tonnage, belt press / centrifuge polymer demand (kg/tDS), filtrate recycle flow, and hauling OPEX." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="calc_common.css?v=3" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Sludge Dewatering Volume Reduction (99% → 80% Paradox) & Polymer Dose Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/sludge-dewatering-99-to-80-polymer-calculator.html", "description": "Calculate exact sludge cake volume reduction (V₂ = V₁ × %DS₁/%DS₂), dry solids tonnage, belt press / centrifuge polymer demand (kg/tDS), filtrate recycle flow, and hauling OPEX.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Engineering Calculators", "item": "https://watertechexplained.tech/tools/"}, {"@type": "ListItem", "position": 3, "name": "Sludge Dewatering Volume Reduction (99% → 80% Paradox) & Polymer Dose Calculator", "item": "https://watertechexplained.tech/tools/sludge-dewatering-99-to-80-polymer-calculator.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does going from 99% water to 80% water reduce sludge volume by 20×?", "acceptedAnswer": {"@type": "Answer", "text": "Dry solids mass stays constant. At 1% DS, 1 ton of dry solids carries 99 tons of water (100 tons total). At 20% DS, that same 1 ton of dry solids carries only 4 tons of water (5 tons total — 20× smaller!)."}}, {"@type": "Question", "name": "How much polymer does a belt filter press typically consume?", "acceptedAnswer": {"@type": "Answer", "text": "Usually 4 to 8 kg of active cationic polymer per metric ton of dry solids (8–16 lb/dry ton), verified via jar flocculation and capillary suction time tests."}}, {"@type": "Question", "name": "What happens to the filtrate water squeezed out during dewatering?", "acceptedAnswer": {"@type": "Answer", "text": "Filtrate or centrate is pumped back to the plant headworks or equalization tank; for anaerobic digested sludge, this sidestream can contribute 15–25% of total plant ammonia load."}}]}]}</script>
+</head>
+<body data-default-lang="en">
+<header class="topbar">
+  <div class="tb-group">
+    <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
+    <a class="tb-pill" href="index.html"><span class="t-en">← All 30 Calculators</span><span class="t-vi">← Tất cả 31 Công cụ tính</span></a>
+    <a class="tb-pill" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+  </div>
+  <div class="tb-group">
+    <button type="button" class="tb-pill" data-set-lang="en">EN</button>
+    <button type="button" class="tb-pill" data-set-lang="vi">VI</button>
+    <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
+    <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+    <a href="index.html"><span class="t-en">Engineering Calculators</span><span class="t-vi">Công cụ tính kỹ thuật</span></a> <span aria-hidden="true">/</span>
+    <span><span class="t-en">SLUDGE DEWATERING &amp; OPEX</span><span class="t-vi">ÉP BÙN &amp; LIỀU POLYMER</span></span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge"><span class="t-en">● FREE ONLINE CALCULATOR · SLUDGE DEWATERING &amp; OPEX</span><span class="t-vi">● CÔNG CỤ TÍNH MIỄN PHÍ · ÉP BÙN &amp; LIỀU POLYMER</span></div>
+    <h1><span class="t-en">Sludge Dewatering Volume Reduction (99% → 80% Paradox) &amp; Polymer Dose Calculator</span><span class="t-vi">Tính Nghịch Lý Ép Bùn 99% → 80% (Giảm 20× Thể Tích), Bánh Bùn &amp; Liều Polymer</span></h1>
+    <p class="hero-sub"><span class="t-en">Calculate exact sludge cake volume reduction (V₂ = V₁ × %DS₁/%DS₂), dry solids tonnage, belt press / centrifuge polymer demand (kg/tDS), filtrate recycle flow, and hauling OPEX.</span><span class="t-vi">Tính chính xác mức giảm thể tích bùn khi ép (99% → 80% nước giảm 20 lần!), khối lượng bánh bùn ướt, liều polymer (kg/tấn bùn khô), nước tách bùn hồi lưu và chi phí vận chuyển.</span></p>
+    <div class="formula-banner">V₂ = V₁ × (%DS₁ ÷ %DS₂)  |  Dry Solids (tDS/d) = V₁ × %DS₁  |  Polymer = tDS × Dose (kg/tDS)</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Calculator">
+    <div class="panel">
+      <h2><span class="t-en">⚙️ Design Inputs &amp; Quick Scenarios</span><span class="t-vi">⚙️ Thông số đầu vào &amp; Kịch bản mẫu</span></h2>
+      <div class="preset-row" role="group" aria-label="Presets"><button type="button" class="preset-btn active" data-preset="{&quot;vol_in&quot;: 100, &quot;ds_in&quot;: 1.0, &quot;ds_out&quot;: 20.0, &quot;poly_dose&quot;: 6.5, &quot;haul_cost&quot;: 65}">1% WAS → 20% Belt Press (20× Cut!)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;vol_in&quot;: 40, &quot;ds_in&quot;: 3.0, &quot;ds_out&quot;: 26.0, &quot;poly_dose&quot;: 8.5, &quot;haul_cost&quot;: 65}">3% Thickened → 26% Centrifuge</button>
+<button type="button" class="preset-btn" data-preset="{&quot;vol_in&quot;: 100, &quot;ds_in&quot;: 1.0, &quot;ds_out&quot;: 16.0, &quot;poly_dose&quot;: 16.0, &quot;haul_cost&quot;: 65}">Polymer Overdose Trap (16 kg/tDS)</button></div>
+      <form id="wt-calc-form" data-calc="sludge_dewatering" novalidate>
+        <fieldset class="calc-fs">
+          <legend><span class="t-en">Enter Plant / Exam Values</span><span class="t-vi">Nhập số liệu trạm / bài toán</span></legend>
+          <div class="field-grid"><div class="field"><label for="f-vol_in"><span class="t-en">Feed Liquid Sludge Volume (m³/d)</span><span class="t-vi">Lưu lượng bùn lỏng đầu vào (m³/ngày)</span></label><input id="f-vol_in" name="vol_in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="100" /></div>
+<div class="field"><label for="f-ds_in"><span class="t-en">Feed Dry Solids (% DS)</span><span class="t-vi">Hàm lượng chất khô bùn vào (% DS)</span></label><input id="f-ds_in" name="ds_in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1.0" /><span class="hint"><span class="t-en">WAS ≈ 0.8–1.2% · Thickened ≈ 2.5–4.0%</span><span class="t-vi">Bùn WAS ≈ 1% · Sau nén ≈ 2.5–4%</span></span></div>
+<div class="field"><label for="f-ds_out"><span class="t-en">Dewatered Cake Dry Solids (% DS)</span><span class="t-vi">Độ khô bánh bùn đầu ra (% DS)</span></label><input id="f-ds_out" name="ds_out" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="20.0" /><span class="hint"><span class="t-en">Belt 16–22% · Centrifuge 20–28% · Plate 30–40%</span><span class="t-vi">Băng tải 16–22% · Ly tâm 20–28% · Khung bản 30–40%</span></span></div>
+<div class="field"><label for="f-poly_dose"><span class="t-en">Cationic Polymer Dose (kg / tDS)</span><span class="t-vi">Liều lượng Polymer (kg / tấn bùn khô)</span></label><input id="f-poly_dose" name="poly_dose" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="6.5" /><span class="hint"><span class="t-en">Typical optimal: 4–10 kg/tDS</span><span class="t-vi">Tối ưu thường 4–10 kg/tấn khô</span></span></div>
+<div class="field"><label for="f-haul_cost"><span class="t-en">Sludge Hauling Cost ($ / wet ton)</span><span class="t-vi">Chi phí vận chuyển/xử lý ($ / tấn ướt)</span></label><input id="f-haul_cost" name="haul_cost" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="65" /></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc"><span class="t-en">Recalculate</span><span class="t-vi">Tính ngay</span></button>
+          <button type="button" class="btn-sec" id="calc-copy-btn"><span class="t-en">📋 Copy Result Summary</span><span class="t-vi">📋 Sao chép kết quả</span></button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2><span class="t-en">📊 Engineering Output &amp; Diagnostic Check</span><span class="t-vi">📊 Kết quả tính toán &amp; Cảnh báo vận hành</span></h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Calculating…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3><span class="t-en">🎬 See This Exact Physics Animated Live at 60fps</span><span class="t-vi">🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</span></h3>
+      <p><span class="t-en">Drag sliders and watch particles, hydraulics, and process responses live inside <strong>Lab #09: The 99% to 80% Sludge Dewatering Paradox</strong> — plus download our 100% Free Study Pack &amp; 60 MB Offline Android App.</span><span class="t-vi">Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #09: Nghịch lý ép bùn 99% → 80% nước giảm 20 lần thể tích</strong> — kèm bộ Study Pack ôn thi &amp; App Android chạy Offline 100%.</span></p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../simulations/sludge_dewatering_lab.html"><span class="t-en">▶ Open Interactive Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a class="cta-btn gold" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Full Plant CAD &amp; BOQ</span><span class="t-vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</span></a>
+      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">📐 Worked Engineering Example &amp; Design Benchmarks</span><span class="t-vi">📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</span></h2>
+    <p><span class="t-en">Dewatering 100 m³/d of 99% moisture sludge (1% dry solids = 1,000 kg DS/d) down to 80% moisture (20% DS) does NOT cut volume by 19% — it cuts volume by 20×, shrinking 100 m³ down to just 5.0 wet tons/day!</span><span class="t-vi">Ép 100 m³/ngày bùn độ ẩm 99% (1% chất khô = 1.000 kg DS) xuống độ ẩm 80% (20% chất khô) KHÔNG phải giảm 19% mà giảm gấp 20 LẦN, từ 100 m³ chỉ còn đúng 5.0 tấn bánh bùn/ngày!</span></p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap"><span class="t-en">Reference Design Criteria (Metcalf &amp; Eddy 5th Ed / WEF MOP 8 / US EPA / AWWA)</span><span class="t-vi">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</span></caption>
+        <thead><tr><th>Parameter</th><th>Design Range</th><th>Engineering Note</th></tr></thead>
+        <tbody><tr><th>Gravity Thickener</th><td class="mono" data-label="Design Range">2.5% – 4.5% DS</td><td data-label="Engineering Note">Cuts WAS volume 3–4× before mechanical dewatering</td></tr>
+<tr><th>Belt Filter Press / Screw Press</th><td class="mono" data-label="Design Range">16% – 22% DS</td><td data-label="Engineering Note">Low kWh/tDS · 4–8 kg cationic polymer/tDS</td></tr>
+<tr><th>Decanter Centrifuge</th><td class="mono" data-label="Design Range">20% – 28% DS</td><td data-label="Engineering Note">Compact enclosed odor control · 7–12 kg/tDS</td></tr>
+<tr><th>Recessed Plate Filter Press</th><td class="mono" data-label="Design Range">30% – 42% DS</td><td data-label="Engineering Note">Highest dryness for industrial metal hydroxide sludge</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3><span class="t-en">⚠️ Common Field &amp; Licensing Exam Traps</span><span class="t-vi">⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</span></h3>
+    <ul class="t-en"><li>Thinking 99% → 80% moisture removes 19% of sludge volume: volume depends on DRY SOLIDS ratio (%DS₂ / %DS₁ = 20 / 1 = 20× reduction!).</li><li>Over-dosing cationic polymer above 12–15 kg/tDS makes flocs slimy, causing belt filter blinding and cake squeeze-out.</li><li>Forgetting that 95 m³/d of high-ammonia, high-phosphorus filtrate returns directly to the plant headworks!</li></ul>
+    <ul class="t-vi"><li>Nhầm lẫn 99% → 80% độ ẩm chỉ giảm 19% thể tích: thực tế tỷ lệ giảm bằng %DS ra / %DS vào = 20 / 1 = giảm 20 lần!</li><li>Châm thừa Polymer (&gt; 12–15 kg/tấn khô) khiến bùn nhớt bít lưới băng tải và trượt ép không ra bánh.</li><li>Quên cộng tải lượng Amoni &amp; Phốt-pho đậm đặc trong nước tách bùn hồi lưu về bể điều hòa.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">❓ Frequently Asked Engineering Questions</span><span class="t-vi">❓ Câu hỏi kỹ thuật thường gặp (FAQ)</span></h2>
+    <details class="faq"><summary>Why does going from 99% water to 80% water reduce sludge volume by 20×?</summary><p>Dry solids mass stays constant. At 1% DS, 1 ton of dry solids carries 99 tons of water (100 tons total). At 20% DS, that same 1 ton of dry solids carries only 4 tons of water (5 tons total — 20× smaller!).</p></details>
+<details class="faq"><summary>How much polymer does a belt filter press typically consume?</summary><p>Usually 4 to 8 kg of active cationic polymer per metric ton of dry solids (8–16 lb/dry ton), verified via jar flocculation and capillary suction time tests.</p></details>
+<details class="faq"><summary>What happens to the filtrate water squeezed out during dewatering?</summary><p>Filtrate or centrate is pumped back to the plant headworks or equalization tank; for anaerobic digested sludge, this sidestream can contribute 15–25% of total plant ammonia load.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">🔗 Related Wastewater Engineering Calculators</span><span class="t-vi">🔗 Công cụ tính toán liên quan</span></h2>
+    <div class="related-grid"><a class="rel-link" href="anaerobic-digester-vs-reduction-biogas-calculator.html"><span class="t-en">Anaerobic Sludge Digester Volume, Van Kleeck VS Reduction &amp; Heating Balance Calculator →</span><span class="t-vi">Tính Bể Phân Hủy Bùn Kỵ Khí (SRT/VSLR), Hiệu Suất Giảm VS (Van Kleeck) &amp; Gia Nhiệt →</span></a>
+<a class="rel-link" href="svi-fm-ratio-sludge-age-calculator.html"><span class="t-en">SVI, F/M Ratio, SRT (MCRT) &amp; Activated Sludge Calculator →</span><span class="t-vi">Tính Chỉ Số Bùn SVI, Tỷ Lệ F/M, Tuổi Bùn SRT (MCRT) &amp; HRT →</span></a>
+<a class="rel-link" href="chemical-phosphorus-removal-alum-ferric-calculator.html"><span class="t-en">Chemical Phosphorus Removal (FeCl₃ / Alum) Molar Ratio &amp; Chemical Sludge Calculator →</span><span class="t-vi">Tính Khử Tổng Phốt-pho Hóa Lý (FeCl₃ / Phèn Nhôm), Tỷ Lệ Mol Me:P &amp; Bùn Phát Sinh →</span></a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Free Engineering Workbench (27 Interactive Labs · 30 Calculators · 6 Languages)</span>
+    <span><a href="../index.html">Labs Home</a> · <a href="index.html">All Calculators</a> · <a href="../study_pack.html">Free Study Pack</a> · <a href="../privacy.html">Privacy</a></span>
+  </footer>
+</main>
+<script defer src="calc_engine.js?v=2"></script>
+</body>
+</html>

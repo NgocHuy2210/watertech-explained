@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Hexavalent Chromium Cr(VI) Reduction (Na₂S₂O₅ · pH 2.0–2.5 · ORP) &amp; Precipitation Calculator | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/chromium-vi-reduction-orp-cyanide-calculator.html" />
+  <meta name="description" content="Calculate sodium metabisulfite (Na₂S₂O₅) dosing for electroplating Cr(VI) → Cr(III) reduction (including dissolved oxygen demand), reaction pH/ORP/HRT control, and Cr(OH)₃ sludge." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/chromium-vi-reduction-orp-cyanide-calculator.html" />
+  <meta property="og:title" content="Hexavalent Chromium Cr(VI) Reduction (Na₂S₂O₅ · pH 2.0–2.5 · ORP) &amp; Precipitation Calculator | WaterTech Explained" />
+  <meta property="og:description" content="Calculate sodium metabisulfite (Na₂S₂O₅) dosing for electroplating Cr(VI) → Cr(III) reduction (including dissolved oxygen demand), reaction pH/ORP/HRT control, and Cr(OH)₃ sludge." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Hexavalent Chromium Cr(VI) Reduction (Na₂S₂O₅ · pH 2.0–2.5 · ORP) &amp; Precipitation Calculator | WaterTech Explained" />
+  <meta name="twitter:description" content="Calculate sodium metabisulfite (Na₂S₂O₅) dosing for electroplating Cr(VI) → Cr(III) reduction (including dissolved oxygen demand), reaction pH/ORP/HRT control, and Cr(OH)₃ sludge." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="calc_common.css?v=3" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Hexavalent Chromium Cr(VI) Reduction (Na₂S₂O₅ · pH 2.0–2.5 · ORP) & Precipitation Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/chromium-vi-reduction-orp-cyanide-calculator.html", "description": "Calculate sodium metabisulfite (Na₂S₂O₅) dosing for electroplating Cr(VI) → Cr(III) reduction (including dissolved oxygen demand), reaction pH/ORP/HRT control, and Cr(OH)₃ sludge.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Engineering Calculators", "item": "https://watertechexplained.tech/tools/"}, {"@type": "ListItem", "position": 3, "name": "Hexavalent Chromium Cr(VI) Reduction (Na₂S₂O₅ · pH 2.0–2.5 · ORP) & Precipitation Calculator", "item": "https://watertechexplained.tech/tools/chromium-vi-reduction-orp-cyanide-calculator.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why can't you precipitate Cr(VI) directly with NaOH or Lime?", "acceptedAnswer": {"@type": "Answer", "text": "Hexavalent chromium exists as soluble anionic chromate (CrO₄²⁻/Cr₂O₇²⁻) that will NOT form an insoluble hydroxide at high pH — it must first be chemically reduced to trivalent Cr(III) at pH 2.0–2.5."}}, {"@type": "Question", "name": "Why is ORP (+200 to +250 mV) used to control metabisulfite pumps?", "acceptedAnswer": {"@type": "Answer", "text": "ORP directly tracks the redox shift as oxidizing Cr(VI) disappears, automatically pacing chemical feed during plating drag-out spikes without wasting reagent."}}, {"@type": "Question", "name": "What happens if Step-2 precipitation pH reaches 11.0?", "acceptedAnswer": {"@type": "Answer", "text": "Chromium hydroxide Cr(OH)₃ is amphoteric — above pH 10.0 it converts into soluble Cr(OH)₄⁻ and effluent total chromium fails compliance again."}}]}]}</script>
+</head>
+<body data-default-lang="en">
+<header class="topbar">
+  <div class="tb-group">
+    <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
+    <a class="tb-pill" href="index.html"><span class="t-en">← All 30 Calculators</span><span class="t-vi">← Tất cả 31 Công cụ tính</span></a>
+    <a class="tb-pill" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+  </div>
+  <div class="tb-group">
+    <button type="button" class="tb-pill" data-set-lang="en">EN</button>
+    <button type="button" class="tb-pill" data-set-lang="vi">VI</button>
+    <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
+    <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+    <a href="index.html"><span class="t-en">Engineering Calculators</span><span class="t-vi">Công cụ tính kỹ thuật</span></a> <span aria-hidden="true">/</span>
+    <span><span class="t-en">INDUSTRIAL ELECTROPLATING</span><span class="t-vi">NƯỚC THẢI XI MẠ Cr(VI) &amp; CN⁻</span></span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge"><span class="t-en">● FREE ONLINE CALCULATOR · INDUSTRIAL ELECTROPLATING</span><span class="t-vi">● CÔNG CỤ TÍNH MIỄN PHÍ · NƯỚC THẢI XI MẠ Cr(VI) &amp; CN⁻</span></div>
+    <h1><span class="t-en">Hexavalent Chromium Cr(VI) Reduction (Na₂S₂O₅ · pH 2.0–2.5 · ORP) &amp; Precipitation Calculator</span><span class="t-vi">Tính Khử Crom Hóa Trị 6 Cr(VI) Bằng Na₂S₂O₅ (pH 2.0–2.5 · ORP +250 mV) &amp; Kết Tủa Cr(OH)₃</span></h1>
+    <p class="hero-sub"><span class="t-en">Calculate sodium metabisulfite (Na₂S₂O₅) dosing for electroplating Cr(VI) → Cr(III) reduction (including dissolved oxygen demand), reaction pH/ORP/HRT control, and Cr(OH)₃ sludge.</span><span class="t-vi">Tính liều hóa chất khử Natri Metabisunfit (Na₂S₂O₅) chuyển Cr(VI) → Cr(III) cho nước thải xi mạ (đã trừ hao oxy hòa tan), kiểm soát pH 2.0–2.5 / ORP +250 mV và lượng bùn kết tủa Cr(OH)₃.</span></p>
+    <div class="formula-banner">SMBS = (2.74·Cr⁶⁺ + 5.94·DO) × 1.15  |  Step 1: pH 2.0–2.5, ORP +250 mV  |  Step 2: pH 8.5–9.0</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Calculator">
+    <div class="panel">
+      <h2><span class="t-en">⚙️ Design Inputs &amp; Quick Scenarios</span><span class="t-vi">⚙️ Thông số đầu vào &amp; Kịch bản mẫu</span></h2>
+      <div class="preset-row" role="group" aria-label="Presets"><button type="button" class="preset-btn active" data-preset="{&quot;flow&quot;: 60, &quot;cr6&quot;: 45, &quot;do_mgl&quot;: 6.0, &quot;ph_red&quot;: 2.3}">Plating Rinse 45 mg/L Cr⁶⁺ (pH 2.3)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 60, &quot;cr6&quot;: 45, &quot;do_mgl&quot;: 6.0, &quot;ph_red&quot;: 3.5}">pH 3.5 Reaction Trap (Leaks Cr⁶⁺!)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 25, &quot;cr6&quot;: 180, &quot;do_mgl&quot;: 5.0, &quot;ph_red&quot;: 2.1}">High-Strength Drag-Out (180 mg/L)</button></div>
+      <form id="wt-calc-form" data-calc="cr6_reduction" novalidate>
+        <fieldset class="calc-fs">
+          <legend><span class="t-en">Enter Plant / Exam Values</span><span class="t-vi">Nhập số liệu trạm / bài toán</span></legend>
+          <div class="field-grid"><div class="field"><label for="f-flow"><span class="t-en">Chrome Stream Flow Q (m³/d)</span><span class="t-vi">Lưu lượng dòng thải chứa Crom (m³/ngày)</span></label><input id="f-flow" name="flow" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="60" /></div>
+<div class="field"><label for="f-cr6"><span class="t-en">Influent Cr(VI) Concentration (mg/L)</span><span class="t-vi">Nồng độ Cr(VI) đầu vào (mg/L)</span></label><input id="f-cr6" name="cr6" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="45" /></div>
+<div class="field"><label for="f-do_mgl"><span class="t-en">Dissolved Oxygen in Rinse Water (mg/L)</span><span class="t-vi">Oxy hòa tan DO trong nước rửa (mg/L)</span></label><input id="f-do_mgl" name="do_mgl" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="6.0" /><span class="hint"><span class="t-en">DO consumes 5.94 mg SMBS per mg O₂!</span><span class="t-vi">DO ăn mất 5.94 mg Na₂S₂O₅ mỗi mg O₂!</span></span></div>
+<div class="field"><label for="f-ph_red"><span class="t-en">Step-1 Reduction Tank pH</span><span class="t-vi">Độ pH bể khử Bước 1</span></label><input id="f-ph_red" name="ph_red" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="2.3" /><span class="hint"><span class="t-en">Must hold strictly 2.0–2.5 for 20–30 min HRT</span><span class="t-vi">Bắt buộc giữ 2.0–2.5 để phản ứng xong trong 20–30 phút</span></span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc"><span class="t-en">Recalculate</span><span class="t-vi">Tính ngay</span></button>
+          <button type="button" class="btn-sec" id="calc-copy-btn"><span class="t-en">📋 Copy Result Summary</span><span class="t-vi">📋 Sao chép kết quả</span></button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2><span class="t-en">📊 Engineering Output &amp; Diagnostic Check</span><span class="t-vi">📊 Kết quả tính toán &amp; Cảnh báo vận hành</span></h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Calculating…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3><span class="t-en">🎬 See This Exact Physics Animated Live at 60fps</span><span class="t-vi">🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</span></h3>
+      <p><span class="t-en">Drag sliders and watch particles, hydraulics, and process responses live inside <strong>Lab #23: Industrial Heavy-Metal &amp; High-COD Plant Lab</strong> — plus download our 100% Free Study Pack &amp; 60 MB Offline Android App.</span><span class="t-vi">Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #23: Nâng cấp trạm xử lý nước thải Công nghiệp</strong> — kèm bộ Study Pack ôn thi &amp; App Android chạy Offline 100%.</span></p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../simulations/industrial_upgrade_5000_lab.html"><span class="t-en">▶ Open Interactive Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a class="cta-btn gold" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Full Plant CAD &amp; BOQ</span><span class="t-vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</span></a>
+      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">📐 Worked Engineering Example &amp; Design Benchmarks</span><span class="t-vi">📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</span></h2>
+    <p><span class="t-en">For 60 m³/d electroplating rinse with 45 mg/L Cr(VI) and 6 mg/L DO: theoretical SMBS is 2.74×45 = 123 mg/L, PLUS 36 mg/L eaten by dissolved oxygen, PLUS 15% safety margin = 183 mg/L (11.0 kg/d Na₂S₂O₅) at pH 2.3 and ORP +200..+250 mV, followed by lime/caustic neutralization to pH 8.5–9.0.</span><span class="t-vi">Với 60 m³/ngày nước thải xi mạ chứa 45 mg/L Cr(VI) và 6 mg/L DO: lượng Na₂S₂O₅ lý thuyết là 123 mg/L, cộng 36 mg/L bị oxy hòa tan tiêu hao và 15% dự phòng = 183 mg/L (11.0 kg/ngày) tại pH 2.3, ORP +200..+250 mV; sau đó nâng pH 8.5–9.0 để kết tủa Cr(OH)₃.</span></p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap"><span class="t-en">Reference Design Criteria (Metcalf &amp; Eddy 5th Ed / WEF MOP 8 / US EPA / AWWA)</span><span class="t-vi">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</span></caption>
+        <thead><tr><th>Parameter</th><th>Design Range</th><th>Engineering Note</th></tr></thead>
+        <tbody><tr><th>Step-1 Reduction Window</th><td class="mono" data-label="Design Range">pH 2.0 – 2.5 · ORP +200..+250 mV</td><td data-label="Engineering Note">Completes in 20–30 min HRT</td></tr>
+<tr><th>Step-2 Precipitation Window</th><td class="mono" data-label="Design Range">pH 8.5 – 9.0 (Strict!)</td><td data-label="Engineering Note">Minimum Cr(OH)₃ solubility (~0.05–0.1 mg/L)</td></tr>
+<tr><th>SMBS Stoichiometry</th><td class="mono" data-label="Design Range">2.74 mg Na₂S₂O₅ / mg Cr⁶⁺</td><td data-label="Engineering Note">Plus 5.94 mg SMBS / mg dissolved O₂</td></tr>
+<tr><th>Cyanide Oxidation (Separate!)</th><td class="mono" data-label="Design Range">pH 10.5–11.5 · ORP +350/+600 mV</td><td data-label="Engineering Note">2-stage alkaline chlorination strictly segregated</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3><span class="t-en">⚠️ Common Field &amp; Licensing Exam Traps</span><span class="t-vi">⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</span></h3>
+    <ul class="t-en"><li>FATAL SAFETY RULE: Never allow Cyanide (CN⁻) plating baths into an acidic Cr(VI) tank (pH 2.0–2.5) — acidifying cyanide instantaneously releases lethal Hydrogen Cyanide (HCN) gas!</li><li>Raising Step-2 precipitation pH above 10.0 re-dissolves amphoteric Cr(OH)₃ back into soluble chromite ions!</li><li>Ignoring dissolved oxygen demand in aerated rinse streams under-doses Na₂S₂O₅ and leaves toxic yellow Cr(VI) in the effluent.</li></ul>
+    <ul class="t-vi"><li>NGUYÊN TẮC SINH TỬ: TUYỆT ĐỐI không để nước thải Xyanua (CN⁻) chảy chung vào bể khử Crom pH 2.0–2.5 vì sẽ giải phóng khí độc HCN gây tử vong ngay lập tức!</li><li>Bước 2 nâng pH vượt quá 10.0 sẽ làm kết tủa lưỡng tính Cr(OH)₃ bị hòa tan ngược lại vào nước!</li><li>Quên cộng lượng hóa chất khử bị Oxy hòa tan (DO) tiêu hao khiến dư Cr(VI) màu vàng lọt ra ngoài.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">❓ Frequently Asked Engineering Questions</span><span class="t-vi">❓ Câu hỏi kỹ thuật thường gặp (FAQ)</span></h2>
+    <details class="faq"><summary>Why can&#x27;t you precipitate Cr(VI) directly with NaOH or Lime?</summary><p>Hexavalent chromium exists as soluble anionic chromate (CrO₄²⁻/Cr₂O₇²⁻) that will NOT form an insoluble hydroxide at high pH — it must first be chemically reduced to trivalent Cr(III) at pH 2.0–2.5.</p></details>
+<details class="faq"><summary>Why is ORP (+200 to +250 mV) used to control metabisulfite pumps?</summary><p>ORP directly tracks the redox shift as oxidizing Cr(VI) disappears, automatically pacing chemical feed during plating drag-out spikes without wasting reagent.</p></details>
+<details class="faq"><summary>What happens if Step-2 precipitation pH reaches 11.0?</summary><p>Chromium hydroxide Cr(OH)₃ is amphoteric — above pH 10.0 it converts into soluble Cr(OH)₄⁻ and effluent total chromium fails compliance again.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">🔗 Related Wastewater Engineering Calculators</span><span class="t-vi">🔗 Công cụ tính toán liên quan</span></h2>
+    <div class="related-grid"><a class="rel-link" href="fenton-aop-cod-h2o2-feso4-calculator.html"><span class="t-en">Fenton AOP Advanced Oxidation (H₂O₂ : Fe²⁺ · pH 3.0) COD Removal &amp; Iron Sludge Calculator →</span><span class="t-vi">Tính Hóa Chất Fenton AOP (H₂O₂ : FeSO₄ · pH 3.0) Khử COD Khó Phân Hủy &amp; Bùn Sắt Fe(OH)₃ →</span></a>
+<a class="rel-link" href="lamella-clarifier-sor-sizing-calculator.html"><span class="t-en">60° Lamella Inclined-Plate Clarifier Area (Hazen), SOR &amp; PAC Dosing Calculator →</span><span class="t-vi">Tính Bể Lắng Tấm Nghiêng Lamella 60° (Hazen A_eff), SOR &amp; Liều PAC →</span></a>
+<a class="rel-link" href="sludge-dewatering-99-to-80-polymer-calculator.html"><span class="t-en">Sludge Dewatering Volume Reduction (99% → 80% Paradox) &amp; Polymer Dose Calculator →</span><span class="t-vi">Tính Nghịch Lý Ép Bùn 99% → 80% (Giảm 20× Thể Tích), Bánh Bùn &amp; Liều Polymer →</span></a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Free Engineering Workbench (27 Interactive Labs · 30 Calculators · 6 Languages)</span>
+    <span><a href="../index.html">Labs Home</a> · <a href="index.html">All Calculators</a> · <a href="../study_pack.html">Free Study Pack</a> · <a href="../privacy.html">Privacy</a></span>
+  </footer>
+</main>
+<script defer src="calc_engine.js?v=2"></script>
+</body>
+</html>

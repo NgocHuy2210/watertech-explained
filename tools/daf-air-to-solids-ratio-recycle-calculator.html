@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>DAF (Dissolved Air Flotation) Air-to-Solids (A/S) Ratio, 5-Bar Recycle &amp; Area Calculator | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/daf-air-to-solids-ratio-recycle-calculator.html" />
+  <meta name="description" content="Calculate DAF microbubble air release at saturator pressure (4–6 bar), Air-to-Solids (A/S) ratio, pressurized recycle flow, and surface hydraulic loading area for FOG &amp; algae." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/daf-air-to-solids-ratio-recycle-calculator.html" />
+  <meta property="og:title" content="DAF (Dissolved Air Flotation) Air-to-Solids (A/S) Ratio, 5-Bar Recycle &amp; Area Calculator | WaterTech Explained" />
+  <meta property="og:description" content="Calculate DAF microbubble air release at saturator pressure (4–6 bar), Air-to-Solids (A/S) ratio, pressurized recycle flow, and surface hydraulic loading area for FOG &amp; algae." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DAF (Dissolved Air Flotation) Air-to-Solids (A/S) Ratio, 5-Bar Recycle &amp; Area Calculator | WaterTech Explained" />
+  <meta name="twitter:description" content="Calculate DAF microbubble air release at saturator pressure (4–6 bar), Air-to-Solids (A/S) ratio, pressurized recycle flow, and surface hydraulic loading area for FOG &amp; algae." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="calc_common.css?v=3" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "DAF (Dissolved Air Flotation) Air-to-Solids (A/S) Ratio, 5-Bar Recycle & Area Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/daf-air-to-solids-ratio-recycle-calculator.html", "description": "Calculate DAF microbubble air release at saturator pressure (4–6 bar), Air-to-Solids (A/S) ratio, pressurized recycle flow, and surface hydraulic loading area for FOG & algae.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Engineering Calculators", "item": "https://watertechexplained.tech/tools/"}, {"@type": "ListItem", "position": 3, "name": "DAF (Dissolved Air Flotation) Air-to-Solids (A/S) Ratio, 5-Bar Recycle & Area Calculator", "item": "https://watertechexplained.tech/tools/daf-air-to-solids-ratio-recycle-calculator.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why do DAF systems dissolve air at 5 bar instead of bubbling air from the bottom?", "acceptedAnswer": {"@type": "Answer", "text": "Pressurizing water to 5 bar dissolves ~5× more air by Henry's Law; releasing pressure across needle valves precipitates 20–50 µm microbubbles that attach to oil and light flocs without turbulent shear."}}, {"@type": "Question", "name": "What does an A/S ratio below 0.01 cause?", "acceptedAnswer": {"@type": "Answer", "text": "Not enough microbubbles attach to the solids mass, causing heavy floc to sink to the bottom hopper instead of forming a thick float blanket."}}, {"@type": "Question", "name": "How does warm industrial wastewater (40°C) affect DAF?", "acceptedAnswer": {"@type": "Answer", "text": "Air solubility drops sharply as temperature rises (~30% less dissolved air at 40°C than 20°C), requiring higher recycle % or saturator pressure."}}]}]}</script>
+</head>
+<body data-default-lang="en">
+<header class="topbar">
+  <div class="tb-group">
+    <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
+    <a class="tb-pill" href="index.html"><span class="t-en">← All 30 Calculators</span><span class="t-vi">← Tất cả 31 Công cụ tính</span></a>
+    <a class="tb-pill" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+  </div>
+  <div class="tb-group">
+    <button type="button" class="tb-pill" data-set-lang="en">EN</button>
+    <button type="button" class="tb-pill" data-set-lang="vi">VI</button>
+    <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
+    <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+    <a href="index.html"><span class="t-en">Engineering Calculators</span><span class="t-vi">Công cụ tính kỹ thuật</span></a> <span aria-hidden="true">/</span>
+    <span><span class="t-en">FLOTATION &amp; OIL/GREASE</span><span class="t-vi">TUYỂN NỔI KHÍ HÒA TAN DAF</span></span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge"><span class="t-en">● FREE ONLINE CALCULATOR · FLOTATION &amp; OIL/GREASE</span><span class="t-vi">● CÔNG CỤ TÍNH MIỄN PHÍ · TUYỂN NỔI KHÍ HÒA TAN DAF</span></div>
+    <h1><span class="t-en">DAF (Dissolved Air Flotation) Air-to-Solids (A/S) Ratio, 5-Bar Recycle &amp; Area Calculator</span><span class="t-vi">Tính Tỷ Lệ Khí/Cặn (A/S) Bể Tuyển Nổi DAF 5 Bar, Tuần Hoàn R &amp; Diện Tích Bể</span></h1>
+    <p class="hero-sub"><span class="t-en">Calculate DAF microbubble air release at saturator pressure (4–6 bar), Air-to-Solids (A/S) ratio, pressurized recycle flow, and surface hydraulic loading area for FOG &amp; algae.</span><span class="t-vi">Tính lượng vi bọt khí giải phóng ở bình bão hòa 4–6 bar, tỷ lệ khí/cặn A/S, lưu lượng nước tuần hoàn bão hòa khí R và diện tích bề mặt bể tuyển nổi DAF tách dầu mỡ/TSS.</span></p>
+    <div class="formula-banner">A/S = [1.3 · s_a · (f·P_abs − 1) · R] ÷ (Q · TSS)  |  Area = (Q + R) ÷ SOR</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Calculator">
+    <div class="panel">
+      <h2><span class="t-en">⚙️ Design Inputs &amp; Quick Scenarios</span><span class="t-vi">⚙️ Thông số đầu vào &amp; Kịch bản mẫu</span></h2>
+      <div class="preset-row" role="group" aria-label="Presets"><button type="button" class="preset-btn active" data-preset="{&quot;flow&quot;: 500, &quot;tss&quot;: 800, &quot;recycle_pct&quot;: 30, &quot;press_bar&quot;: 5.0, &quot;temp_c&quot;: 25, &quot;sor&quot;: 6.0}">Food/Dairy FOG (500 m³/d · 5 bar)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 500, &quot;tss&quot;: 1800, &quot;recycle_pct&quot;: 15, &quot;press_bar&quot;: 2.5, &quot;temp_c&quot;: 32, &quot;sor&quot;: 8.0}">Low-Pressure Failure (2.5 bar!)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 200, &quot;tss&quot;: 4000, &quot;recycle_pct&quot;: 80, &quot;press_bar&quot;: 5.5, &quot;temp_c&quot;: 22, &quot;sor&quot;: 4.0}">Sludge Thickening DAF (4,000 mg/L)</button></div>
+      <form id="wt-calc-form" data-calc="daf_sizing" novalidate>
+        <fieldset class="calc-fs">
+          <legend><span class="t-en">Enter Plant / Exam Values</span><span class="t-vi">Nhập số liệu trạm / bài toán</span></legend>
+          <div class="field-grid"><div class="field"><label for="f-flow"><span class="t-en">Influent Flow Q (m³/d)</span><span class="t-vi">Lưu lượng nước thải Q (m³/ngày)</span></label><input id="f-flow" name="flow" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="500" /></div>
+<div class="field"><label for="f-tss"><span class="t-en">Influent TSS + FOG Solids (mg/L)</span><span class="t-vi">Tổng cặn lơ lửng + Dầu mỡ vào (mg/L)</span></label><input id="f-tss" name="tss" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="800" /></div>
+<div class="field"><label for="f-recycle_pct"><span class="t-en">Pressurized Recycle Ratio (% of Q)</span><span class="t-vi">Tỷ lệ nước tuần hoàn bão hòa khí (% Q)</span></label><input id="f-recycle_pct" name="recycle_pct" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="30" /><span class="hint"><span class="t-en">Clarification: 20–40% · Thickening: 50–100%</span><span class="t-vi">Tách cặn/dầu: 20–40% · Nén bùn: 50–100%</span></span></div>
+<div class="field"><label for="f-press_bar"><span class="t-en">Saturator Gauge Pressure (bar)</span><span class="t-vi">Áp suất bình bão hòa khí (bar)</span></label><input id="f-press_bar" name="press_bar" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="5.0" /><span class="hint"><span class="t-en">Optimal microbubbles (20–50 µm): 4.5–6.0 bar</span><span class="t-vi">Tạo vi bọt mịn 20–50 µm: 4.5–6.0 bar</span></span></div>
+<div class="field"><label for="f-temp_c"><span class="t-en">Wastewater Temperature (°C)</span><span class="t-vi">Nhiệt độ nước thải (°C)</span></label><input id="f-temp_c" name="temp_c" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="25" /></div>
+<div class="field"><label for="f-sor"><span class="t-en">Design Hydraulic Loading SOR (m³/m²·h)</span><span class="t-vi">Tải trọng bề mặt thiết kế SOR (m/h)</span></label><input id="f-sor" name="sor" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="6.0" /><span class="hint"><span class="t-en">Open DAF: 4–8 · Plate-pack DAF: 10–18 m/h</span><span class="t-vi">DAF thường: 4–8 · DAF tấm nghiêng: 10–18 m/h</span></span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc"><span class="t-en">Recalculate</span><span class="t-vi">Tính ngay</span></button>
+          <button type="button" class="btn-sec" id="calc-copy-btn"><span class="t-en">📋 Copy Result Summary</span><span class="t-vi">📋 Sao chép kết quả</span></button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2><span class="t-en">📊 Engineering Output &amp; Diagnostic Check</span><span class="t-vi">📊 Kết quả tính toán &amp; Cảnh báo vận hành</span></h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Calculating…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3><span class="t-en">🎬 See This Exact Physics Animated Live at 60fps</span><span class="t-vi">🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</span></h3>
+      <p><span class="t-en">Drag sliders and watch particles, hydraulics, and process responses live inside <strong>Lab #10: 5-Bar Dissolved Air Flotation (DAF) Lab</strong> — plus download our 100% Free Study Pack &amp; 60 MB Offline Android App.</span><span class="t-vi">Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #10: Tuyển nổi khí hòa tan DAF 5 Bar tách dầu mỡ &amp; cặn</strong> — kèm bộ Study Pack ôn thi &amp; App Android chạy Offline 100%.</span></p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../simulations/daf_flotation_lab.html"><span class="t-en">▶ Open Interactive Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a class="cta-btn gold" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Full Plant CAD &amp; BOQ</span><span class="t-vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</span></a>
+      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">📐 Worked Engineering Example &amp; Design Benchmarks</span><span class="t-vi">📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</span></h2>
+    <p><span class="t-en">At 5.0 bar gauge (6 atm abs) and 25°C, a 30% recycle stream releases ~68 mg/L of 30 µm microbubbles across 500 m³/d (800 mg/L TSS), delivering A/S = 0.025 (squarely inside the 0.01–0.06 optimum) in just 4.5 m² of tank surface.</span><span class="t-vi">Ở áp suất 5.0 bar và 25°C, dòng tuần hoàn 30% giải phóng ~68 mg/L vi bọt 30 µm cho 500 m³/ngày (800 mg/L TSS), đạt tỷ lệ A/S = 0.025 (chuẩn 0.01–0.06) trên diện tích bể chỉ 4.5 m².</span></p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap"><span class="t-en">Reference Design Criteria (Metcalf &amp; Eddy 5th Ed / WEF MOP 8 / US EPA / AWWA)</span><span class="t-vi">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</span></caption>
+        <thead><tr><th>Parameter</th><th>Design Range</th><th>Engineering Note</th></tr></thead>
+        <tbody><tr><th>Optimal A/S Ratio</th><td class="mono" data-label="Design Range">0.010 – 0.060 kg/kg</td><td data-label="Engineering Note">Sludge thickening: 0.02–0.04; Oily FOG: 0.015–0.03</td></tr>
+<tr><th>Saturator Pressure</th><td class="mono" data-label="Design Range">4.5 – 6.0 bar (65–85 PSI)</td><td data-label="Engineering Note">Generates uniform 20–50 µm milky whitewater</td></tr>
+<tr><th>Conventional DAF SOR</th><td class="mono" data-label="Design Range">4 – 8 m³/m²·h</td><td data-label="Engineering Note">Plate-pack DAF handles 10–18 m³/m²·h</td></tr>
+<tr><th>Float Solids Concentration</th><td class="mono" data-label="Design Range">3% – 6% DS</td><td data-label="Engineering Note">Far thicker than gravity clarifier underflow</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3><span class="t-en">⚠️ Common Field &amp; Licensing Exam Traps</span><span class="t-vi">⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</span></h3>
+    <ul class="t-en"><li>Forgetting to include recycle flow R inside total DAF hydraulic area: Area = (Q + R) / SOR, NOT Q / SOR!</li><li>Running saturator pressure below 3.5 bar produces coarse bubbles (&gt;100 µm) that shear flocs apart instead of lifting them.</li><li>Skipping coagulation/flocculation before DAF on emulsified food oils — free oil floats, but chemically emulsified FOG requires PAC/polymer destabilization first.</li></ul>
+    <ul class="t-vi"><li>Quên cộng lưu lượng tuần hoàn R vào tải bề mặt bể DAF: Diện tích = (Q + R) / SOR chứ không phải Q / SOR!</li><li>Chạy áp suất bình bão hòa dưới 3.5 bar tạo bọt khí to (&gt;100 µm) làm vỡ bông cặn thay vì bám dính kéo nổi.</li><li>Dầu mỡ dạng nhũ tương (sữa, giết mổ) cần châm keo tụ PAC + Polymer phá nhũ trước khi vào vùng tiếp xúc vi bọt DAF.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">❓ Frequently Asked Engineering Questions</span><span class="t-vi">❓ Câu hỏi kỹ thuật thường gặp (FAQ)</span></h2>
+    <details class="faq"><summary>Why do DAF systems dissolve air at 5 bar instead of bubbling air from the bottom?</summary><p>Pressurizing water to 5 bar dissolves ~5× more air by Henry&#x27;s Law; releasing pressure across needle valves precipitates 20–50 µm microbubbles that attach to oil and light flocs without turbulent shear.</p></details>
+<details class="faq"><summary>What does an A/S ratio below 0.01 cause?</summary><p>Not enough microbubbles attach to the solids mass, causing heavy floc to sink to the bottom hopper instead of forming a thick float blanket.</p></details>
+<details class="faq"><summary>How does warm industrial wastewater (40°C) affect DAF?</summary><p>Air solubility drops sharply as temperature rises (~30% less dissolved air at 40°C than 20°C), requiring higher recycle % or saturator pressure.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">🔗 Related Wastewater Engineering Calculators</span><span class="t-vi">🔗 Công cụ tính toán liên quan</span></h2>
+    <div class="related-grid"><a class="rel-link" href="lamella-clarifier-sor-sizing-calculator.html"><span class="t-en">60° Lamella Inclined-Plate Clarifier Area (Hazen), SOR &amp; PAC Dosing Calculator →</span><span class="t-vi">Tính Bể Lắng Tấm Nghiêng Lamella 60° (Hazen A_eff), SOR &amp; Liều PAC →</span></a>
+<a class="rel-link" href="sludge-dewatering-99-to-80-polymer-calculator.html"><span class="t-en">Sludge Dewatering Volume Reduction (99% → 80% Paradox) &amp; Polymer Dose Calculator →</span><span class="t-vi">Tính Nghịch Lý Ép Bùn 99% → 80% (Giảm 20× Thể Tích), Bánh Bùn &amp; Liều Polymer →</span></a>
+<a class="rel-link" href="lbs-day-834-dosage-calculator.html"><span class="t-en">8.34 lbs/day &amp; kg/day Wastewater Loading &amp; Chemical Dosage Calculator →</span><span class="t-vi">Tính Tải Lượng Ô Nhiễm (8.34 lbs/day &amp; kg/ngày) &amp; Liều Lượng Hóa Chất →</span></a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Free Engineering Workbench (27 Interactive Labs · 30 Calculators · 6 Languages)</span>
+    <span><a href="../index.html">Labs Home</a> · <a href="index.html">All Calculators</a> · <a href="../study_pack.html">Free Study Pack</a> · <a href="../privacy.html">Privacy</a></span>
+  </footer>
+</main>
+<script defer src="calc_engine.js?v=2"></script>
+</body>
+</html>

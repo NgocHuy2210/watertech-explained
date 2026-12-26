@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>H₂S Wastewater Odor Control Activated Carbon Bed Life, EBCT &amp; Wet Scrubber Calculator | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/h2s-odor-control-scrubber-carbon-calculator.html" />
+  <meta name="description" content="Calculate hydrogen sulfide (H₂S) mass loading (kg/d), activated carbon Empty Bed Contact Time (EBCT), media replacement life (months), and NaOH/NaOCl wet scrubber chemical demand." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/h2s-odor-control-scrubber-carbon-calculator.html" />
+  <meta property="og:title" content="H₂S Wastewater Odor Control Activated Carbon Bed Life, EBCT &amp; Wet Scrubber Calculator | WaterTech Explained" />
+  <meta property="og:description" content="Calculate hydrogen sulfide (H₂S) mass loading (kg/d), activated carbon Empty Bed Contact Time (EBCT), media replacement life (months), and NaOH/NaOCl wet scrubber chemical demand." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="H₂S Wastewater Odor Control Activated Carbon Bed Life, EBCT &amp; Wet Scrubber Calculator | WaterTech Explained" />
+  <meta name="twitter:description" content="Calculate hydrogen sulfide (H₂S) mass loading (kg/d), activated carbon Empty Bed Contact Time (EBCT), media replacement life (months), and NaOH/NaOCl wet scrubber chemical demand." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="calc_common.css?v=3" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "H₂S Wastewater Odor Control Activated Carbon Bed Life, EBCT & Wet Scrubber Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/h2s-odor-control-scrubber-carbon-calculator.html", "description": "Calculate hydrogen sulfide (H₂S) mass loading (kg/d), activated carbon Empty Bed Contact Time (EBCT), media replacement life (months), and NaOH/NaOCl wet scrubber chemical demand.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Engineering Calculators", "item": "https://watertechexplained.tech/tools/"}, {"@type": "ListItem", "position": 3, "name": "H₂S Wastewater Odor Control Activated Carbon Bed Life, EBCT & Wet Scrubber Calculator", "item": "https://watertechexplained.tech/tools/h2s-odor-control-scrubber-carbon-calculator.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "When should I choose a biotrickling filter or wet scrubber over standalone carbon?", "acceptedAnswer": {"@type": "Answer", "text": "Whenever average H₂S exceeds ~15–20 ppmv or mass load exceeds 1–2 kg/day, use a biological trickling filter or NaOH/NaOCl wet scrubber for bulk removal and reserve carbon strictly as a final odor polisher."}}, {"@type": "Question", "name": "What does EBCT mean in odor control vessels?", "acceptedAnswer": {"@type": "Answer", "text": "Empty Bed Contact Time (EBCT = Media Volume ÷ Volumetric Airflow in m³/s) measures residence time of foul air inside the carbon bed — keep ≥ 3.0 seconds for reliable H₂S capture."}}, {"@type": "Question", "name": "Why is H₂S dangerous even when you stop smelling rotten eggs?", "acceptedAnswer": {"@type": "Answer", "text": "Above ~100 ppmv, hydrogen sulfide rapidly paralyzes the olfactory nerve (olfactory fatigue), making lethal concentrations completely odorless."}}]}]}</script>
+</head>
+<body data-default-lang="en">
+<header class="topbar">
+  <div class="tb-group">
+    <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
+    <a class="tb-pill" href="index.html"><span class="t-en">← All 30 Calculators</span><span class="t-vi">← Tất cả 31 Công cụ tính</span></a>
+    <a class="tb-pill" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+  </div>
+  <div class="tb-group">
+    <button type="button" class="tb-pill" data-set-lang="en">EN</button>
+    <button type="button" class="tb-pill" data-set-lang="vi">VI</button>
+    <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
+    <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+    <a href="index.html"><span class="t-en">Engineering Calculators</span><span class="t-vi">Công cụ tính kỹ thuật</span></a> <span aria-hidden="true">/</span>
+    <span><span class="t-en">ODOR CONTROL &amp; CORROSION</span><span class="t-vi">XỬ LÝ MÙI H₂S &amp; ĂN MÒN</span></span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge"><span class="t-en">● FREE ONLINE CALCULATOR · ODOR CONTROL &amp; CORROSION</span><span class="t-vi">● CÔNG CỤ TÍNH MIỄN PHÍ · XỬ LÝ MÙI H₂S &amp; ĂN MÒN</span></div>
+    <h1><span class="t-en">H₂S Wastewater Odor Control Activated Carbon Bed Life, EBCT &amp; Wet Scrubber Calculator</span><span class="t-vi">Tính Tháp Khử Mùi H₂S Than Hoạt Tính (EBCT, Tuổi Thọ Than) &amp; Tháp Hấp Thụ NaOH/Javen</span></h1>
+    <p class="hero-sub"><span class="t-en">Calculate hydrogen sulfide (H₂S) mass loading (kg/d), activated carbon Empty Bed Contact Time (EBCT), media replacement life (months), and NaOH/NaOCl wet scrubber chemical demand.</span><span class="t-vi">Tính tải lượng khí mùi H₂S (kg/ngày), thời gian lưu rỗng EBCT, tuổi thọ lớp than hoạt tính (tháng) và lượng hóa chất NaOH + Javen nếu dùng tháp hấp thụ ướt.</span></p>
+    <div class="formula-banner">Load (kg/d) = Q_air · 24 · (ppm · 1.39) ÷ 10⁶  |  EBCT = V_media ÷ (Q_air / 3600)</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Calculator">
+    <div class="panel">
+      <h2><span class="t-en">⚙️ Design Inputs &amp; Quick Scenarios</span><span class="t-vi">⚙️ Thông số đầu vào &amp; Kịch bản mẫu</span></h2>
+      <div class="preset-row" role="group" aria-label="Presets"><button type="button" class="preset-btn active" data-preset="{&quot;air_m3h&quot;: 3600, &quot;h2s_ppm&quot;: 35, &quot;media_m3&quot;: 3.5, &quot;cap_pct&quot;: 18}">Headworks Carbon Vessel (35 ppm)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;air_m3h&quot;: 3600, &quot;h2s_ppm&quot;: 120, &quot;media_m3&quot;: 3.5, &quot;cap_pct&quot;: 18}">High-H₂S Septage Peak (120 ppm!)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;air_m3h&quot;: 7200, &quot;h2s_ppm&quot;: 25, &quot;media_m3&quot;: 2.5, &quot;cap_pct&quot;: 18}">Short EBCT Breakthrough (&lt;1.5 s!)</button></div>
+      <form id="wt-calc-form" data-calc="h2s_odor_control" novalidate>
+        <fieldset class="calc-fs">
+          <legend><span class="t-en">Enter Plant / Exam Values</span><span class="t-vi">Nhập số liệu trạm / bài toán</span></legend>
+          <div class="field-grid"><div class="field"><label for="f-air_m3h"><span class="t-en">Foul Air Exhaust Flow (m³/h)</span><span class="t-vi">Lưu lượng khí mùi hút về (m³/h)</span></label><input id="f-air_m3h" name="air_m3h" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="3600" /></div>
+<div class="field"><label for="f-h2s_ppm"><span class="t-en">Average H₂S Concentration (ppmv)</span><span class="t-vi">Nồng độ khí H₂S trung bình (ppmv)</span></label><input id="f-h2s_ppm" name="h2s_ppm" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="35" /><span class="hint"><span class="t-en">Headworks: 10–50 ppm · Sludge dewatering: 30–150 ppm</span><span class="t-vi">Hầm bơm/tách rác: 10–50 ppm · Nhà ép bùn: 30–150 ppm</span></span></div>
+<div class="field"><label for="f-media_m3"><span class="t-en">Activated Carbon Bed Volume (m³)</span><span class="t-vi">Thể tích lớp than hoạt tính (m³)</span></label><input id="f-media_m3" name="media_m3" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="3.5" /></div>
+<div class="field"><label for="f-cap_pct"><span class="t-en">Carbon H₂S Capacity (% by weight)</span><span class="t-vi">Dung lượng hấp phụ H₂S của than (% KL)</span></label><input id="f-cap_pct" name="cap_pct" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="18" /><span class="hint"><span class="t-en">Catalytic / caustic-impregnated: 15–25%</span><span class="t-vi">Than xúc tác / tẩm kiềm chuyên dụng: 15–25%</span></span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc"><span class="t-en">Recalculate</span><span class="t-vi">Tính ngay</span></button>
+          <button type="button" class="btn-sec" id="calc-copy-btn"><span class="t-en">📋 Copy Result Summary</span><span class="t-vi">📋 Sao chép kết quả</span></button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2><span class="t-en">📊 Engineering Output &amp; Diagnostic Check</span><span class="t-vi">📊 Kết quả tính toán &amp; Cảnh báo vận hành</span></h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Calculating…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3><span class="t-en">🎬 See This Exact Physics Animated Live at 60fps</span><span class="t-vi">🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</span></h3>
+      <p><span class="t-en">Drag sliders and watch particles, hydraulics, and process responses live inside <strong>Lab #18: H₂S Sewer Crown Corrosion &amp; Odor Protection</strong> — plus download our 100% Free Study Pack &amp; 60 MB Offline Android App.</span><span class="t-vi">Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #18: Ăn mòn vòm cống do khí H₂S &amp; Giải pháp bảo vệ</strong> — kèm bộ Study Pack ôn thi &amp; App Android chạy Offline 100%.</span></p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../simulations/h2s_sewer_corrosion_lab.html"><span class="t-en">▶ Open Interactive Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a class="cta-btn gold" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Full Plant CAD &amp; BOQ</span><span class="t-vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</span></a>
+      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">📐 Worked Engineering Example &amp; Design Benchmarks</span><span class="t-vi">📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</span></h2>
+    <p><span class="t-en">Treating 3,600 m³/h (1.0 m³/s) of 35 ppmv H₂S carries 4.20 kg H₂S/day. A 3.5 m³ catalytic carbon bed (1,680 kg @ 18% capacity = 302 kg H₂S total) provides a safe 3.5 s EBCT and lasts only ~2.4 months — proving why &gt;25 ppm streams need a biotrickling filter or wet scrubber upstream!</span><span class="t-vi">Xử lý 3.600 m³/h (1.0 m³/s) khí mùi 35 ppmv H₂S tương ứng 4.20 kg H₂S/ngày. Lớp than 3.5 m³ (EBCT = 3.5 giây) chỉ chịu được ~2.4 tháng — cho thấy với H₂S &gt; 25 ppm nên lắp tháp lọc sinh học hoặc tháp ướt NaOH/Javen trước rồi mới qua than tinh!</span></p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap"><span class="t-en">Reference Design Criteria (Metcalf &amp; Eddy 5th Ed / WEF MOP 8 / US EPA / AWWA)</span><span class="t-vi">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</span></caption>
+        <thead><tr><th>Parameter</th><th>Design Range</th><th>Engineering Note</th></tr></thead>
+        <tbody><tr><th>Minimum Carbon EBCT</th><td class="mono" data-label="Design Range">2.5 – 4.0 seconds</td><td data-label="Engineering Note">Face velocity ≤ 0.25–0.35 m/s across bed</td></tr>
+<tr><th>Standalone Carbon Sweet Spot</th><td class="mono" data-label="Design Range">&lt; 10 – 15 ppmv avg H₂S</td><td data-label="Engineering Note">12–24+ month economical media life</td></tr>
+<tr><th>Biotrickling + Carbon Polishing</th><td class="mono" data-label="Design Range">20 – 200+ ppmv H₂S</td><td data-label="Engineering Note">Zero chemical cost for 95–99% bulk H₂S removal</td></tr>
+<tr><th>H₂S Human Safety IDLH</th><td class="mono" data-label="Design Range">100 ppmv (OSHA STEL 15)</td><td data-label="Engineering Note">Olfactory fatigue hides lethal &gt;100 ppm gas!</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3><span class="t-en">⚠️ Common Field &amp; Licensing Exam Traps</span><span class="t-vi">⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</span></h3>
+    <ul class="t-en"><li>Installing standalone activated carbon on &gt; 30–50 ppm H₂S headworks air burns through $15k–$30k of media every 2–3 months!</li><li>Skipping a mist eliminator / demister ahead of carbon beds: &gt;85% relative humidity or water droplets blind carbon pores instantly.</li><li>Using standard virgin water-grade carbon instead of catalytic/impregnated vapor-phase carbon cuts H₂S capacity from 18–25% down to &lt;3%.</li></ul>
+    <ul class="t-vi"><li>Dùng độc lập tháp than hoạt tính cho khí mùi &gt; 30–50 ppm H₂S sẽ tốn hàng trăm triệu tiền thay than mỗi 2–3 tháng!</li><li>Quên tách ẩm/tách sương trước lớp than: độ ẩm quá cao hoặc giọt nước bám vào sẽ bít kín mao quản than.</li><li>Dùng nhầm than lọc nước thường thay vì than hoạt tính tẩm kiềm/xúc tác chuyên khử khí H₂S khiến dung lượng giảm gấp 5–8 lần.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">❓ Frequently Asked Engineering Questions</span><span class="t-vi">❓ Câu hỏi kỹ thuật thường gặp (FAQ)</span></h2>
+    <details class="faq"><summary>When should I choose a biotrickling filter or wet scrubber over standalone carbon?</summary><p>Whenever average H₂S exceeds ~15–20 ppmv or mass load exceeds 1–2 kg/day, use a biological trickling filter or NaOH/NaOCl wet scrubber for bulk removal and reserve carbon strictly as a final odor polisher.</p></details>
+<details class="faq"><summary>What does EBCT mean in odor control vessels?</summary><p>Empty Bed Contact Time (EBCT = Media Volume ÷ Volumetric Airflow in m³/s) measures residence time of foul air inside the carbon bed — keep ≥ 3.0 seconds for reliable H₂S capture.</p></details>
+<details class="faq"><summary>Why is H₂S dangerous even when you stop smelling rotten eggs?</summary><p>Above ~100 ppmv, hydrogen sulfide rapidly paralyzes the olfactory nerve (olfactory fatigue), making lethal concentrations completely odorless.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">🔗 Related Wastewater Engineering Calculators</span><span class="t-vi">🔗 Công cụ tính toán liên quan</span></h2>
+    <div class="related-grid"><a class="rel-link" href="manning-open-channel-sewer-velocity-calculator.html"><span class="t-en">Manning&#x27;s Open-Channel Sewer Flow, Partial-Fill Velocity &amp; Self-Cleansing Calculator →</span><span class="t-vi">Tính Thủy Lực Cống Tự Chảy Manning (Chảy Không Đầy), Vận Tốc Tự Làm Sạch &amp; Độ Dốc →</span></a>
+<a class="rel-link" href="equalization-basin-volume-mixing-calculator.html"><span class="t-en">Equalization (EQ) Basin Volume, Peak Flow Shaving &amp; Coarse-Bubble Mixing Air Calculator →</span><span class="t-vi">Tính Thể Tích Bể Điều Hòa (EQ), Cắt Đỉnh Lưu Lượng &amp; Lưu Lượng Khí Sục Khuấy Trộn →</span></a>
+<a class="rel-link" href="lbs-day-834-dosage-calculator.html"><span class="t-en">8.34 lbs/day &amp; kg/day Wastewater Loading &amp; Chemical Dosage Calculator →</span><span class="t-vi">Tính Tải Lượng Ô Nhiễm (8.34 lbs/day &amp; kg/ngày) &amp; Liều Lượng Hóa Chất →</span></a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Free Engineering Workbench (27 Interactive Labs · 30 Calculators · 6 Languages)</span>
+    <span><a href="../index.html">Labs Home</a> · <a href="index.html">All Calculators</a> · <a href="../study_pack.html">Free Study Pack</a> · <a href="../privacy.html">Privacy</a></span>
+  </footer>
+</main>
+<script defer src="calc_engine.js?v=2"></script>
+</body>
+</html>

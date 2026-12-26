@@ -629,6 +629,576 @@
           kpi(L("Toe Soil Ballast", "Trọng lượng đất đè mũi đáy"), `${fmt(soilWeightKn, 0)} kN`, `Toe = ${fmt(toeExt, 2)} m`)
         ]
       };
+    },
+
+    sbr_sizing(form) {
+      const q = Math.max(10, num(form, "flow", 500));
+      const nTanks = Math.max(1, Math.round(num(form, "n_tanks", 2)));
+      const cycleH = Math.max(2, num(form, "cycle_h", 6));
+      const decantH = Math.max(0.25, num(form, "decant_h", 1.0));
+      const mlss = Math.max(1000, num(form, "mlss", 3500));
+      const svi = Math.max(50, num(form, "svi", 120));
+      const fillRatio = Math.max(0.15, Math.min(0.65, num(form, "fill_ratio", 0.35)));
+      const depth = Math.max(2.5, num(form, "depth", 4.5));
+
+      const cyclesPerDay = 24 / cycleH;
+      const vFillPerTank = q / (nTanks * cyclesPerDay);
+      const vTotalPerTank = vFillPerTank / fillRatio;
+      const vSettledMin = vTotalPerTank * (mlss * svi / 1e6) * 1.2; // 20% clear-water safety buffer above settled blanket
+      const vResidual = vTotalPerTank - vFillPerTank;
+      const decantFlowM3h = vFillPerTank / decantH;
+      const areaPerTank = vTotalPerTank / depth;
+      const drawDepth = vFillPerTank / areaPerTank;
+      const blanketDepth = (vSettledMin / vTotalPerTank) * depth;
+      const clearBuffer = (depth - drawDepth) - blanketDepth;
+
+      const tone = clearBuffer < 0.45 ? "err" : (clearBuffer < 0.75 ? "warn" : "ok");
+      const banner = clearBuffer < 0.45
+        ? L(`🚨 DECANT SLUDGE CARRYOVER RISK: Clear buffer above settled blanket is only ${fmt(clearBuffer, 2)} m (< 0.45 m) — lower Fill Ratio, lower MLSS, or add a tank!`,
+            `🚨 NGUY CƠ HÚT TRÔI BÙN KHI DECANT: Lớp nước trong phía trên mặt bùn chỉ còn ${fmt(clearBuffer, 2)} m (< 0.45 m) — giảm tỷ lệ nạp, giảm MLSS hoặc tăng số bể!`)
+        : L(`✅ SAFE SBR CYCLE: ${nTanks} tanks × ${fmt(vTotalPerTank, 0)} m³ (${fmt(cyclesPerDay, 1)} cycles/d) · Decanter ${fmt(decantFlowM3h, 1)} m³/h · Clear buffer ${fmt(clearBuffer, 2)} m.`,
+            `✅ CHU KỲ SBR AN TOÀN: ${nTanks} bể × ${fmt(vTotalPerTank, 0)} m³ (${fmt(cyclesPerDay, 1)} mẻ/ngày) · Lưu lượng Decanter ${fmt(decantFlowM3h, 1)} m³/h · Đệm nước trong ${fmt(clearBuffer, 2)} m.`);
+      return {
+        tone, banner,
+        kpis: [
+          kpi(L("Volume / Tank", "Thể tích mỗi bể"), `${fmt(vTotalPerTank, 0)} m³`, `${nTanks} × ${fmt(areaPerTank, 1)} m² (H=${fmt(depth, 1)}m)`, "ok"),
+          kpi(L("Decanter Peak Flow", "Lưu lượng xả Decanter"), `${fmt(decantFlowM3h, 1)} m³/h`, `Draw ${fmt(drawDepth, 2)} m in ${fmt(decantH, 1)} h`),
+          kpi(L("Clear Zone Buffer", "Lớp đệm nước trong"), `${fmt(clearBuffer, 2)} m`, L("Min safe: ≥ 0.60 m", "An toàn tối thiểu ≥ 0.60 m"), tone),
+          kpi(L("Total Plant Volume", "Tổng thể tích cụm SBR"), `${fmt(vTotalPerTank * nTanks, 0)} m³`, `HRT = ${fmt((vTotalPerTank * nTanks / q) * 24, 1)} h`)
+        ]
+      };
+    },
+
+    sludge_dewatering(form) {
+      const vIn = Math.max(1, num(form, "vol_in", 100));
+      const dsIn = Math.max(0.2, Math.min(10, num(form, "ds_in", 1.0)));
+      const dsOut = Math.max(dsIn + 0.5, Math.min(50, num(form, "ds_out", 20.0)));
+      const polyKgTds = Math.max(0, num(form, "poly_dose", 6.5));
+      const haulCost = Math.max(0, num(form, "haul_cost", 65));
+
+      const dryKg = vIn * (dsIn / 100) * 1000;
+      const dryTons = dryKg / 1000;
+      const wetCakeTons = dryKg / (dsOut / 100) / 1000;
+      const volRatio = dsOut / dsIn;
+      const filtrateM3 = Math.max(0, vIn - wetCakeTons);
+      const polyKgDay = dryTons * polyKgTds;
+      const dailyHaul = wetCakeTons * haulCost;
+
+      const tone = polyKgTds > 12 ? "warn" : (dsOut < 15 ? "warn" : "ok");
+      const banner = polyKgTds > 12
+        ? L(`⚠️ POLYMER OVERDOSE RISK (${fmt(polyKgTds, 1)} kg/tDS): Excess polymer causes belt blinding & slippery squeeze-out; target 4–10 kg/tDS!`,
+            `⚠️ CẢNH BÁO DƯ POLYMER (${fmt(polyKgTds, 1)} kg/tấn khô): Dư polymer gây dính bít băng tải & trượt bùn; tối ưu 4–10 kg/tấn bùn khô!`)
+        : L(`✅ ${fmt(volRatio, 1)}× VOLUME CUT: ${fmt(vIn, 1)} m³/d (${fmt(100 - dsIn, 1)}% water) shrinks to ${fmt(wetCakeTons, 2)} t/d cake (${fmt(100 - dsOut, 0)}% water) — ${fmt(filtrateM3, 1)} m³/d filtrate recycles to headworks.`,
+            `✅ GIẢM THỂ TÍCH GẤP ${fmt(volRatio, 1)} LẦN: ${fmt(vIn, 1)} m³/ngày (${fmt(100 - dsIn, 1)}% nước) ép còn ${fmt(wetCakeTons, 2)} tấn bánh bùn/ngày (${fmt(100 - dsOut, 0)}% nước).`);
+      return {
+        tone, banner,
+        kpis: [
+          kpi(L("Wet Cake Output", "Khối lượng bánh bùn ướt"), `${fmt(wetCakeTons, 2)} t/d`, `${fmt(dsOut, 1)}% DS (${fmt(volRatio, 1)}× smaller)`, "ok"),
+          kpi(L("Dry Solids Mass", "Bùn khô tuyệt đối (DS)"), `${fmt(dryKg, 0)} kg/d`, `${fmt(dryTons, 2)} tDS/d`),
+          kpi(L("Polymer Required", "Lượng Polymer keo tụ"), `${fmt(polyKgDay, 2)} kg/d`, `@ ${fmt(polyKgTds, 1)} kg/tDS`, polyKgTds > 12 ? "warn" : "ok"),
+          kpi(L("Filtrate Recycle / Haul", "Nước tách bùn / Chi phí"), `${fmt(filtrateM3, 1)} m³/d`, `$${fmt(dailyHaul, 0)}/d haul`)
+        ]
+      };
+    },
+
+    uv_disinfection(form) {
+      const uvt = Math.max(15, Math.min(99.5, num(form, "uvt", 65)));
+      const intensity = Math.max(1, num(form, "intensity", 14)); // mW/cm2 at quartz sleeve
+      const pathCm = Math.max(0.5, num(form, "path_cm", 2.5));
+      const contactS = Math.max(1, num(form, "contact_s", 12));
+      const targetDose = Math.max(10, num(form, "target_dose", 40));
+
+      const abs254 = -Math.log10(uvt / 100);
+      const avgIntensity = intensity * ((1 - Math.pow(10, -abs254 * pathCm)) / Math.max(1e-6, Math.LN10 * abs254 * pathCm));
+      const dose = avgIntensity * contactS; // mJ/cm2
+      const ratio = dose / targetDose;
+
+      const tone = dose < targetDose ? "err" : (uvt < 55 ? "warn" : "ok");
+      const banner = dose < targetDose
+        ? L(`🚨 UNDER-DOSED UV: Effective dose = ${fmt(dose, 1)} mJ/cm² < target ${fmt(targetDose, 0)} mJ/cm² (UVT ${fmt(uvt, 0)}% absorbs ${fmt((1 - avgIntensity / intensity) * 100, 0)}% of light!). Improve upstream filtration.`,
+            `🚨 THIẾU LIỀU CHIẾU XẠ UV: Liều hữu hiệu = ${fmt(dose, 1)} mJ/cm² < mục tiêu ${fmt(targetDose, 0)} mJ/cm² (UVT ${fmt(uvt, 0)}% hấp thụ mạnh tia UV!). Cần cải thiện lọc TSS đầu vào.`)
+        : L(`✅ UV DISINFECTION PASS: Effective dose = ${fmt(dose, 1)} mJ/cm² (≥ ${fmt(targetDose, 0)} mJ/cm²) · Absorbance A₂₅₄ = ${fmt(abs254, 3)} cm⁻¹.`,
+            `✅ KHỬ TRÙNG UV ĐẠT CHUẨN: Liều hữu hiệu = ${fmt(dose, 1)} mJ/cm² (≥ ${fmt(targetDose, 0)} mJ/cm²) · Độ hấp thụ A₂₅₄ = ${fmt(abs254, 3)} cm⁻¹.`);
+      return {
+        tone, banner,
+        kpis: [
+          kpi(L("Effective UV Dose", "Liều UV hữu hiệu"), `${fmt(dose, 1)} mJ/cm²`, `Target: ${fmt(targetDose, 0)} mJ/cm²`, tone),
+          kpi(L("Avg Intensity (Beer-Lambert)", "Cường độ trung bình"), `${fmt(avgIntensity, 2)} mW/cm²`, `Sleeve: ${fmt(intensity, 1)} mW/cm²`),
+          kpi("UV Absorbance A₂₅₄", `${fmt(abs254, 3)} cm⁻¹`, `UVT = ${fmt(uvt, 1)}%`, uvt < 55 ? "warn" : "ok"),
+          kpi(L("Safety Margin", "Hệ số dự phòng"), `${fmt(ratio, 2)}×`, L("Title 22 reuse: ≥ 100 mJ/cm²", "Tái sử dụng Title 22 ≥ 100"))
+        ]
+      };
+    },
+
+    manning_sewer(form) {
+      const dMm = Math.max(100, num(form, "diam_mm", 300));
+      const slopePct = Math.max(0.02, num(form, "slope_pct", 0.5));
+      const nMan = Math.max(0.008, Math.min(0.035, num(form, "n_manning", 0.013)));
+      const fillPct = Math.max(5, Math.min(99, num(form, "fill_pct", 50)));
+
+      const D = dMm / 1000;
+      const S = slopePct / 100;
+      const yD = fillPct / 100;
+      const theta = 2 * Math.acos(1 - 2 * yD); // central angle rad
+      const area = (D * D / 8) * (theta - Math.sin(theta));
+      const wp = (D / 2) * theta;
+      const rh = area / Math.max(1e-6, wp);
+      const vel = (1 / nMan) * Math.pow(rh, 2 / 3) * Math.sqrt(S);
+      const qM3s = area * vel;
+      const qM3d = qM3s * 86400;
+      const topW = D * Math.sin(theta / 2);
+      const froude = vel / Math.sqrt(9.81 * (area / Math.max(1e-6, topW)));
+
+      const tone = vel < 0.60 ? "err" : (vel > 3.0 ? "warn" : "ok");
+      const banner = vel < 0.60
+        ? L(`🚨 SILTING & H₂S SEPTICITY RISK: Velocity = ${fmt(vel, 2)} m/s < 0.60 m/s self-cleansing minimum! Increase slope or reduce pipe diameter.`,
+            `🚨 NGUY CƠ LẮNG CẶN & SINH KHÍ H₂S: Vận tốc chảy = ${fmt(vel, 2)} m/s < 0.60 m/s (tự làm sạch)! Cần tăng độ dốc hoặc thu nhỏ đường kính ống.`)
+        : vel > 3.0
+          ? L(`⚠️ ABRASION / TURBULENCE WARNING: Velocity = ${fmt(vel, 2)} m/s (> 3.0 m/s) — risk of pipe scour and H₂S stripping.`,
+              `⚠️ CẢNH BÁO MÀI MÒN ỐNG: Vận tốc = ${fmt(vel, 2)} m/s (> 3.0 m/s) — dễ mài mòn đáy cống & phát tán mùi H₂S.`)
+          : L(`✅ SELF-CLEANSING SEWER FLOW: v = ${fmt(vel, 2)} m/s (0.60–3.0 m/s) · Q = ${fmt(qM3s * 1000, 1)} L/s (${fmt(qM3d, 0)} m³/d) at ${fmt(fillPct, 0)}% fill.`,
+              `✅ VẬN TỐC TỰ LÀM SẠCH ĐẠT CHUẨN: v = ${fmt(vel, 2)} m/s (0.60–3.0 m/s) · Q = ${fmt(qM3s * 1000, 1)} L/s (${fmt(qM3d, 0)} m³/ngày) tại độ đầy ${fmt(fillPct, 0)}%.`);
+      return {
+        tone, banner,
+        kpis: [
+          kpi(L("Flow Velocity v", "Vận tốc chảy v"), `${fmt(vel, 2)} m/s`, L("Self-cleansing: ≥ 0.60 m/s", "Tự làm sạch ≥ 0.60 m/s"), tone),
+          kpi(L("Discharge Q", "Lưu lượng chảy Q"), `${fmt(qM3s * 1000, 1)} L/s`, `${fmt(qM3d, 0)} m³/d`),
+          kpi(L("Hydraulic Radius Rh", "Bán kính thủy lực Rh"), `${fmt(rh * 1000, 1)} mm`, `Fill y/D = ${fmt(yD, 2)}`),
+          kpi(L("Froude Number Fr", "Số Froude Fr"), fmt(froude, 2), froude < 1 ? L("Subcritical flow", "Chảy êm (dưới tới hạn)") : L("Supercritical flow", "Chảy xiết"))
+        ]
+      };
+    },
+
+    hazen_williams(form) {
+      const qM3h = Math.max(0.5, num(form, "flow_m3h", 120));
+      const dMm = Math.max(25, num(form, "diam_mm", 200));
+      const lenM = Math.max(1, num(form, "len_m", 450));
+      const cVal = Math.max(60, Math.min(160, num(form, "c_hw", 130)));
+      const staticH = Math.max(0, num(form, "static_h", 12));
+      const minorH = Math.max(0, num(form, "minor_h", 1.5));
+      const effPct = Math.max(20, Math.min(92, num(form, "eff_pct", 68)));
+
+      const qM3s = qM3h / 3600;
+      const D = dMm / 1000;
+      const vel = qM3s / (0.785398 * D * D);
+      const hf = 10.67 * lenM * Math.pow(qM3s, 1.852) / (Math.pow(cVal, 1.852) * Math.pow(D, 4.8704));
+      const tdh = staticH + hf + minorH;
+      const whpKw = (1000 * 9.81 * qM3s * tdh) / 1000;
+      const wireKw = whpKw / (effPct / 100);
+      const specKwh = wireKw / Math.max(0.1, qM3h);
+
+      const tone = vel > 2.5 ? "warn" : (vel < 0.7 ? "warn" : "ok");
+      const banner = vel > 2.5
+        ? L(`⚠️ HIGH FRICTION VELOCITY (${fmt(vel, 2)} m/s): Friction loss hf = ${fmt(hf, 1)} m wastes pumping power — upsize pipe DN!`,
+            `⚠️ VẬN TỐC ĐẨY QUÁ CAO (${fmt(vel, 2)} m/s): Tổn thất ma sát hf = ${fmt(hf, 1)} m gây tốn điện bơm — nên tăng cỡ ống DN!`)
+        : L(`✅ HYDRAULIC TDH = ${fmt(tdh, 1)} m (${fmt(tdh / 10.2, 2)} bar) · Velocity ${fmt(vel, 2)} m/s · Wire-to-Water Power = ${fmt(wireKw, 2)} kW.`,
+            `✅ TỔNG CỘT ÁP BƠM TDH = ${fmt(tdh, 1)} m (${fmt(tdh / 10.2, 2)} bar) · Vận tốc ${fmt(vel, 2)} m/s · Công suất điện thực = ${fmt(wireKw, 2)} kW.`);
+      return {
+        tone, banner,
+        kpis: [
+          kpi(L("Total Dynamic Head", "Tổng cột áp TDH"), `${fmt(tdh, 1)} m`, `Static ${fmt(staticH, 1)} + hf ${fmt(hf, 1)} + minor ${fmt(minorH, 1)}`, "ok"),
+          kpi(L("Friction Loss hf", "Tổn thất dọc đường hf"), `${fmt(hf, 2)} m`, `${fmt((hf / lenM) * 1000, 1)} m/km (C=${fmt(cVal, 0)})`),
+          kpi(L("Pipe Velocity v", "Vận tốc trong ống v"), `${fmt(vel, 2)} m/s`, L("Force main target: 0.8–2.2 m/s", "Ống đẩy chuẩn: 0.8–2.2 m/s"), tone),
+          kpi(L("Wire-to-Water Power", "Công suất điện bơm"), `${fmt(wireKw, 2)} kW`, `${fmt(wireKw * 1.341, 1)} HP · ${fmt(specKwh, 3)} kWh/m³`)
+        ]
+      };
+    },
+
+    daf_sizing(form) {
+      const q = Math.max(10, num(form, "flow", 500));
+      const tss = Math.max(50, num(form, "tss", 800));
+      const recyclePct = Math.max(5, Math.min(100, num(form, "recycle_pct", 30)));
+      const pressBar = Math.max(2, Math.min(8, num(form, "press_bar", 5.0)));
+      const tempC = Math.max(5, Math.min(45, num(form, "temp_c", 25)));
+      const sor = Math.max(2, num(form, "sor", 6.0));
+
+      const sa = 29.2 * Math.exp(-0.021 * tempC); // mL air / L water at 1 atm
+      const fSat = 0.70; // saturator efficiency
+      const rRatio = recyclePct / 100;
+      const airMgL = 1.3 * sa * (fSat * (pressBar + 1) - 1); // mg air released per L of recycle
+      const asRatio = (airMgL * rRatio) / Math.max(1, tss);
+      const qTotM3h = (q * (1 + rRatio)) / 24;
+      const areaM2 = qTotM3h / sor;
+      const airKgDay = (q * rRatio * airMgL) / 1000;
+
+      const tone = asRatio < 0.01 ? "err" : (asRatio > 0.08 ? "warn" : "ok");
+      const banner = asRatio < 0.01
+        ? L(`🚨 INSUFFICIENT MICROBUBBLES: A/S = ${fmt(asRatio, 3)} (< 0.010) — solids will sink instead of floating! Raise recycle % or saturator pressure to 5–6 bar.`,
+            `🚨 THIẾU VI BỌT KHÍ TUYỂN NỔI: Tỷ lệ A/S = ${fmt(asRatio, 3)} (< 0.010) — cặn sẽ chìm thay vì nổi! Tăng tỷ lệ tuần hoàn hoặc áp lực bình bão hòa lên 5–6 bar.`)
+        : L(`✅ OPTIMAL DAF FLOTATION: A/S = ${fmt(asRatio, 3)} (target 0.01–0.06) at ${fmt(pressBar, 1)} bar · Surface area = ${fmt(areaM2, 1)} m² (incl. ${fmt(recyclePct, 0)}% recycle).`,
+            `✅ TUYỂN NỔI DAF TỐI ƯU: Tỷ lệ khí/cặn A/S = ${fmt(asRatio, 3)} (chuẩn 0.01–0.06) ở ${fmt(pressBar, 1)} bar · Diện tích bể = ${fmt(areaM2, 1)} m².`);
+      return {
+        tone, banner,
+        kpis: [
+          kpi("Air-to-Solids (A/S)", fmt(asRatio, 3), L("Optimal: 0.010 – 0.060", "Chuẩn: 0.010 – 0.060"), tone),
+          kpi(L("DAF Surface Area", "Diện tích bể DAF"), `${fmt(areaM2, 1)} m²`, `Q+R = ${fmt(qTotM3h, 1)} m³/h @ SOR ${fmt(sor, 1)}`),
+          kpi(L("Recycle Flow R", "Lưu lượng tuần hoàn R"), `${fmt((q * rRatio) / 24, 1)} m³/h`, `${fmt(recyclePct, 0)}% @ ${fmt(pressBar, 1)} bar`),
+          kpi(L("Microbubble Air Released", "Khí vi bọt giải phóng"), `${fmt(airKgDay, 1)} kg/d`, `${fmt(airMgL, 1)} mg/L in recycle`)
+        ]
+      };
+    },
+
+    mbr_sizing(form) {
+      const q = Math.max(10, num(form, "flow", 500));
+      const netFlux = Math.max(5, Math.min(40, num(form, "net_flux", 18)));
+      const runMin = Math.max(4, num(form, "run_min", 9));
+      const relaxMin = Math.max(0.5, num(form, "relax_min", 1));
+      const tmpBar = Math.max(0.05, num(form, "tmp_bar", 0.25));
+      const sadm = Math.max(0.1, num(form, "sadm", 0.30)); // Nm3/h per m2 membrane
+
+      const dutyFrac = runMin / (runMin + relaxMin);
+      const grossFlux = netFlux / dutyFrac;
+      const areaM2 = (q * 1000 / 24) / netFlux;
+      const perm = grossFlux / tmpBar; // LMH/bar
+      const scourAir = areaM2 * sadm;
+
+      const tone = netFlux > 25 ? "err" : (tmpBar > 0.45 ? "warn" : "ok");
+      const banner = netFlux > 25
+        ? L(`🚨 RAPID FOULING RISK: Net flux = ${fmt(netFlux, 1)} LMH (Gross ${fmt(grossFlux, 1)} LMH) exceeds sustainable 15–22 LMH — expect steep TMP climb!`,
+            `🚨 NGUY CƠ TẮC NGHẼN MÀNG NHANH: Thông lượng thực = ${fmt(netFlux, 1)} LMH (tức thời ${fmt(grossFlux, 1)} LMH) vượt ngưỡng bền vững 15–22 LMH!`)
+        : tmpBar > 0.45
+          ? L(`⚠️ HIGH TMP (${fmt(tmpBar, 2)} bar): Permeability dropped to ${fmt(perm, 0)} LMH/bar — schedule CIP recovery clean (NaOCl + Citric Acid)!`,
+              `⚠️ ÁP SUẤT XUYÊN MÀNG TMP CAO (${fmt(tmpBar, 2)} bar): Độ thấm còn ${fmt(perm, 0)} LMH/bar — cần rửa hóa chất CIP (NaOCl + Axit Citric)!`)
+          : L(`✅ SUSTAINABLE MBR DESIGN: ${fmt(areaM2, 0)} m² membrane area · Gross flux ${fmt(grossFlux, 1)} LMH · Scour air ${fmt(scourAir, 0)} Nm³/h.`,
+              `✅ THIẾT KẾ MBR BỀN VỮNG: Cần ${fmt(areaM2, 0)} m² diện tích màng · Flux tức thời ${fmt(grossFlux, 1)} LMH · Khí sục rửa màng ${fmt(scourAir, 0)} Nm³/h.`);
+      return {
+        tone, banner,
+        kpis: [
+          kpi(L("Membrane Area", "Tổng diện tích màng"), `${fmt(areaM2, 0)} m²`, `Net ${fmt(netFlux, 1)} LMH (${fmt(netFlux / 1.699, 1)} GFD)`, "ok"),
+          kpi(L("Gross Instant Flux", "Thông lượng tức thời"), `${fmt(grossFlux, 1)} LMH`, `Duty cycle ${fmt(dutyFrac * 100, 1)}%`, tone),
+          kpi(L("Permeability", "Độ thấm màng"), `${fmt(perm, 0)} LMH/bar`, `TMP = ${fmt(tmpBar, 2)} bar (${fmt(tmpBar * 100, 0)} kPa)`, tmpBar > 0.45 ? "warn" : "ok"),
+          kpi(L("Air Scour Demand", "Lưu lượng khí sục màng"), `${fmt(scourAir, 0)} Nm³/h`, `SADm = ${fmt(sadm, 2)} Nm³/m²·h`)
+        ]
+      };
+    },
+
+    grit_vortex(form) {
+      const qPeakM3h = Math.max(10, num(form, "q_peak", 250));
+      const dGritMm = Math.max(0.08, Math.min(1.0, num(form, "d_grit", 0.21)));
+      const sg = Math.max(1.5, Math.min(3.5, num(form, "sg", 2.65)));
+      const tempC = Math.max(5, Math.min(40, num(form, "temp_c", 20)));
+      const sorM3m2h = Math.max(20, num(form, "sor", 60));
+
+      const nu = 1.787e-6 / (1 + 0.03368 * tempC + 0.000221 * tempC * tempC); // m2/s kinematic viscosity
+      const dM = dGritMm / 1000;
+      const vsStokes = (9.81 * (sg - 1) * dM * dM) / (18 * nu);
+      // Transition drag correction for sand > 0.15 mm
+      const vsEff = vsStokes / (1 + 0.15 * Math.pow((vsStokes * dM) / nu, 0.687));
+      const vsMph = vsEff * 3600;
+      const areaM2 = qPeakM3h / sorM3m2h;
+      const diamM = Math.sqrt((4 * areaM2) / Math.PI);
+      const gritM3d = (qPeakM3h * 24 / 1.8) * 0.000035; // typical ~35 mL grit / m3 avg sewage
+
+      const tone = sorM3m2h > vsMph ? "err" : (vsEff < 0.015 ? "warn" : "ok");
+      const banner = sorM3m2h > vsMph
+        ? L(`🚨 GRIT WASHOUT: Surface loading (${fmt(sorM3m2h, 0)} m/h) exceeds ${fmt(dGritMm, 2)} mm particle settling speed (${fmt(vsMph, 1)} m/h) — enlarge vortex chamber!`,
+            `🚨 TRÔI CÁT QUA BỂ LẮNG CÁT: Tải bề mặt (${fmt(sorM3m2h, 0)} m/h) vượt tốc độ lắng hạt cát ${fmt(dGritMm, 2)} mm (${fmt(vsMph, 1)} m/h) — cần tăng đường kính bể xoáy!`)
+        : L(`✅ GRIT CAPTURE OK: ${fmt(dGritMm, 2)} mm sand settles at ${fmt(vsEff * 100, 2)} cm/s (${fmt(vsMph, 1)} m/h) · Recommended Vortex Ø = ${fmt(diamM, 2)} m.`,
+            `✅ TÁCH CÁT ĐẠT CHUẨN: Hạt cát ${fmt(dGritMm, 2)} mm lắng với tốc độ ${fmt(vsEff * 100, 2)} cm/s (${fmt(vsMph, 1)} m/h) · Đường kính bể lắng cát xoáy Ø = ${fmt(diamM, 2)} m.`);
+      return {
+        tone, banner,
+        kpis: [
+          kpi(L("Grit Settling Speed", "Vận tốc lắng cát vs"), `${fmt(vsEff * 100, 2)} cm/s`, `${fmt(vsMph, 1)} m/h (${fmt(dGritMm, 2)} mm)`, tone),
+          kpi(L("Vortex Chamber Ø", "Đường kính bể xoáy Ø"), `${fmt(diamM, 2)} m`, `Area = ${fmt(areaM2, 2)} m² @ SOR ${fmt(sorM3m2h, 0)}`),
+          kpi(L("Horiz. Channel Rule", "Chuẩn mương lắng cát"), "0.30 m/s", L("Keeps organics suspended!", "Giữ cặn hữu cơ không lắng")),
+          kpi(L("Est. Daily Grit Volume", "Lượng cát thu gom/ngày"), `${fmt(gritM3d * 1000, 0)} L/d`, `~35 mL/m³ municipal sewage`)
+        ]
+      };
+    },
+
+    anaerobic_digester(form) {
+      const qSludge = Math.max(1, num(form, "q_sludge", 40));
+      const tsPct = Math.max(1, Math.min(12, num(form, "ts_pct", 5.0)));
+      const vsPctIn = Math.max(40, Math.min(90, num(form, "vs_in", 75)));
+      const vsPctOut = Math.max(20, Math.min(vsPctIn - 5, num(form, "vs_out", 55)));
+      const srtDays = Math.max(10, num(form, "srt_d", 20));
+      const tFeed = Math.max(5, Math.min(34, num(form, "t_feed", 20)));
+
+      const volM3 = qSludge * srtDays;
+      const vsLoadKg = qSludge * (tsPct / 100) * (vsPctIn / 100) * 1000;
+      const vslr = vsLoadKg / volM3;
+      // Van Kleeck volatile solids destruction equation
+      const fIn = vsPctIn / 100;
+      const fOut = vsPctOut / 100;
+      const vsRedPct = ((fIn - fOut) / (fIn * (1 - fOut))) * 100;
+      const vsDestroyedKg = vsLoadKg * (vsRedPct / 100);
+      const biogasM3d = vsDestroyedKg * 0.90; // typical 0.8–1.1 m3 biogas/kg VS destroyed
+      const ch4M3d = biogasM3d * 0.65;
+      const heatKw = (qSludge * 1000 * 4.186 * (35 - tFeed)) / 86400; // raw sludge heating to 35 C
+      const gasThermalKw = (ch4M3d * 9.97) / 24;
+
+      const tone = srtDays < 15 || vslr > 4.8 ? "err" : (vsRedPct < 38 ? "warn" : "ok");
+      const banner = srtDays < 15 || vslr > 4.8
+        ? L(`🚨 DIGESTER ACIDIFICATION / WASH-OUT: SRT ${fmt(srtDays, 0)} d or VSLR ${fmt(vslr, 2)} kg VS/m³·d exceeds mesophilic limit (SRT ≥ 15 d, VSLR ≤ 4.8)!`,
+            `🚨 NGUY CƠ AXIT HÓA / RỬA TRÔI BỂ PHÂN HỦY: SRT ${fmt(srtDays, 0)} ngày hoặc VSLR ${fmt(vslr, 2)} kg VS/m³·d vượt ngưỡng ưa ấm (SRT ≥ 15 ngày, VSLR ≤ 4.8)!`)
+        : L(`✅ CLASS-B STABILIZATION (≥38% VS): Van Kleeck VS reduction = ${fmt(vsRedPct, 1)}% · Biogas ${fmt(biogasM3d, 0)} m³/d (${fmt(gasThermalKw, 0)} kWth vs ${fmt(heatKw, 1)} kW heating).`,
+            `✅ PHÂN HỦY ỔN ĐỊNH BÙN ĐẠT CHUẨN (≥38% VS): Hiệu suất phân hủy Van Kleeck = ${fmt(vsRedPct, 1)}% · Biogas ${fmt(biogasM3d, 0)} m³/ngày (${fmt(gasThermalKw, 0)} kW nhiệt).`);
+      return {
+        tone, banner,
+        kpis: [
+          kpi("Van Kleeck VS Reduction", `${fmt(vsRedPct, 1)}%`, L("EPA 503 Class B: ≥ 38%", "Chuẩn ổn định bùn ≥ 38%"), vsRedPct >= 38 ? "ok" : "warn"),
+          kpi(L("Digester Volume & VSLR", "Thể tích bể & Tải VSLR"), `${fmt(volM3, 0)} m³`, `VSLR = ${fmt(vslr, 2)} kg VS/m³·d`, tone),
+          kpi(L("Biogas Yield (65% CH₄)", "Sản lượng Biogas"), `${fmt(biogasM3d, 0)} m³/d`, `CH₄ = ${fmt(ch4M3d, 0)} m³/d`),
+          kpi(L("Heating vs Gas Energy", "Nhiệt gia nhiệt vs Biogas"), `${fmt(heatKw, 1)} kW`, `Biogas = ${fmt(gasThermalKw, 0)} kWth`)
+        ]
+      };
+    },
+
+    chem_p_removal(form) {
+      const q = Math.max(10, num(form, "flow", 1000));
+      const pIn = Math.max(0.5, num(form, "p_in", 7.0));
+      const pOut = Math.max(0.05, Math.min(pIn - 0.1, num(form, "p_out", 0.8)));
+      const chem = str(form, "chem", "fecl3");
+
+      const pRem = pIn - pOut;
+      // Molar ratio rises sharply when pushing TP below 1.0 mg/L
+      const molarRatio = pOut <= 0.5 ? 2.4 : (pOut <= 1.0 ? 1.8 : 1.4);
+      const pLoadKg = (q * pRem) / 1000;
+      const molP = (pLoadKg * 1000) / 30.97; // mol P/day
+      const molMe = molP * molarRatio;
+
+      let pureDoseMgL = 0, commKgDay = 0, commLabel = "", alkConsumed = 0, sludgeKgDay = 0;
+      if (chem === "fecl3") {
+        // FeCl3 MW=162.2, commercial 40% solution; 1 mol FeCl3 consumes 1.5 mol CaCO3 eq (150 g)
+        const pureKg = (molMe * 162.2) / 1000;
+        pureDoseMgL = (pureKg * 1000) / q;
+        commKgDay = pureKg / 0.40;
+        commLabel = "FeCl₃ 40% liq";
+        alkConsumed = (molMe * 150) / (q * 1000);
+        // FePO4 (150.8) + excess Fe(OH)3 (106.9)
+        sludgeKgDay = ((molP * 150.8) + (Math.max(0, molMe - molP) * 106.9)) / 1000;
+      } else {
+        // Alum Al2(SO4)3·14H2O MW=594 (2 mol Al per mol alum), commercial 48% liquid
+        const molAlum = molMe / 2;
+        const pureKg = (molAlum * 594.0) / 1000;
+        pureDoseMgL = (pureKg * 1000) / q;
+        commKgDay = pureKg / 0.48;
+        commLabel = "Alum 48% liq";
+        alkConsumed = (molAlum * 300) / (q * 1000);
+        sludgeKgDay = ((molP * 122.0) + (Math.max(0, molMe - molP) * 78.0)) / 1000;
+      }
+
+      const tone = pOut <= 0.5 ? "warn" : "ok";
+      const banner = L(`✅ Me:P = ${fmt(molarRatio, 1)} mol/mol to cut TP ${fmt(pIn, 1)} → ${fmt(pOut, 2)} mg/L: Feed ${fmt(commKgDay, 0)} kg/d ${commLabel}, generating +${fmt(sludgeKgDay, 0)} kg/d chemical sludge.`,
+        `✅ Tỷ lệ mol Me:P = ${fmt(molarRatio, 1)} để hạ TP ${fmt(pIn, 1)} → ${fmt(pOut, 2)} mg/L: Châm ${fmt(commKgDay, 0)} kg/ngày ${commLabel}, sinh thêm +${fmt(sludgeKgDay, 0)} kg/ngày bùn hóa lý.`);
+      return {
+        tone, banner,
+        kpis: [
+          kpi(L("Commercial Feed", "Hóa chất thương mại"), `${fmt(commKgDay, 1)} kg/d`, `${commLabel} (pure ${fmt(pureDoseMgL, 1)} mg/L)`, "ok"),
+          kpi(L("Design Molar Ratio", "Tỷ lệ mol Me:P"), `${fmt(molarRatio, 1)} : 1`, `P removed = ${fmt(pLoadKg, 1)} kg/d`, tone),
+          kpi(L("Extra Chemical Sludge", "Bùn hóa lý phát sinh"), `+${fmt(sludgeKgDay, 1)} kg DS/d`, L("Size dewatering for this!", "Cộng thêm vào tải máy ép bùn")),
+          kpi(L("Alkalinity Consumed", "Độ kiềm tiêu thụ"), `${fmt(alkConsumed, 1)} mg/L`, "as CaCO₃")
+        ]
+      };
+    },
+
+    cr6_reduction(form) {
+      const q = Math.max(1, num(form, "flow", 60));
+      const cr6 = Math.max(1, num(form, "cr6", 45));
+      const doMgL = Math.max(0, num(form, "do_mgl", 6.0));
+      const phRed = Math.max(1.0, Math.min(7.0, num(form, "ph_red", 2.3)));
+
+      // Stoichiometry: 1 mg Cr(VI) requires 2.74 mg Na2S2O5 + 5.94 mg Na2S2O5 per mg DO + 15% safety excess
+      const crLoadKg = (q * cr6) / 1000;
+      const smbsDoseMgL = (2.74 * cr6 + 5.94 * doMgL) * 1.15;
+      const smbsKgDay = (q * smbsDoseMgL) / 1000;
+      // Step 2: Cr(OH)3 precipitation at pH 8.5-9.0 (1 mg Cr -> 1.98 mg Cr(OH)3 dry solid)
+      const crOh3KgDay = crLoadKg * 1.98;
+      const hrtMin = phRed <= 2.5 ? 25 : (phRed <= 3.0 ? 60 : 180);
+
+      const tone = phRed > 2.5 ? "err" : (phRed < 1.8 ? "warn" : "ok");
+      const banner = phRed > 2.5
+        ? L(`🚨 SLOW REDUCTION TRAP (pH ${fmt(phRed, 1)} > 2.5): Cr(VI) reaction time explodes to >${hrtMin} min and hexavalent chrome leaks past precipitation! Acidify to pH 2.0–2.5 (NEVER mix Cyanide streams!).`,
+            `🚨 BẪY PHẢN ỨNG CHẬM (pH ${fmt(phRed, 1)} > 2.5): Thời gian khử Cr(VI) kéo dài >${hrtMin} phút gây lọt Cr⁶⁺ ra nước thải! Giữ pH 2.0–2.5 và TUYỆT ĐỐI tách riêng dòng Xyanua (CN⁻)!`)
+        : L(`✅ FAST Cr(VI) → Cr(III) REDUCTION: pH ${fmt(phRed, 1)}, ORP +200..+250 mV, HRT 20–30 min · Dose ${fmt(smbsDoseMgL, 0)} mg/L Na₂S₂O₅ (${fmt(smbsKgDay, 1)} kg/d), then raise pH to 8.5–9.0.`,
+            `✅ KHỬ Cr(VI) → Cr(III) ĐẠT CHUẨN: pH ${fmt(phRed, 1)}, ORP +200..+250 mV, HRT 20–30 phút · Châm ${fmt(smbsDoseMgL, 0)} mg/L Na₂S₂O₅ (${fmt(smbsKgDay, 1)} kg/ngày), sau đó nâng pH 8.5–9.0 kết tủa Cr(OH)₃.`);
+      return {
+        tone, banner,
+        kpis: [
+          kpi("Na₂S₂O₅ (SMBS) Dose", `${fmt(smbsDoseMgL, 0)} mg/L`, `${fmt(smbsKgDay, 1)} kg/d (incl. DO & +15%)`, "ok"),
+          kpi(L("Reduction Control", "Kiểm soát phản ứng"), `pH ${fmt(phRed, 1)}`, `ORP +200..+250 mV · ~${hrtMin} min`, tone),
+          kpi(L("Cr(OH)₃ Dry Sludge", "Bùn kết tủa Cr(OH)₃"), `${fmt(crOh3KgDay, 1)} kg DS/d`, L("Step 2 pH 8.5–9.0 (amphoteric >10!)", "Bước 2 pH 8.5–9.0 (tránh >10 tan lại)")),
+          kpi(L("Cyanide Safety Rule", "Cảnh báo an toàn CN⁻"), L("SEGREGATE!", "TÁCH DÒNG!"), L("CN⁻ at pH 2 releases lethal HCN gas", "CN⁻ ở pH 2 sinh khí HCN cực độc"), "warn")
+        ]
+      };
+    },
+
+    h2s_odor_control(form) {
+      const airM3h = Math.max(100, num(form, "air_m3h", 3600));
+      const h2sPpm = Math.max(1, num(form, "h2s_ppm", 35));
+      const mediaM3 = Math.max(0.5, num(form, "media_m3", 3.5));
+      const capPct = Math.max(5, Math.min(35, num(form, "cap_pct", 18))); // g H2S / 100 g carbon
+
+      // 1 ppmv H2S at 25 C = 1.39 mg/m3
+      const h2sMgM3 = h2sPpm * 1.39;
+      const h2sKgDay = (airM3h * 24 * h2sMgM3) / 1e6;
+      const ebctSec = (mediaM3 / (airM3h / 3600));
+      const carbonKg = mediaM3 * 480; // ~480 kg/m3 pelletized activated carbon
+      const totalCapKg = carbonKg * (capPct / 100);
+      const lifeDays = totalCapKg / Math.max(0.001, h2sKgDay);
+      // Chemical scrubber alternative (NaOH + NaOCl oxidation to SO4): ~2.35 kg NaOH + 8.75 kg pure Cl2 per kg H2S
+      const naohKgDay = h2sKgDay * 2.35;
+      const naocl12KgDay = (h2sKgDay * 8.75) / 0.125;
+
+      const tone = ebctSec < 2.0 ? "err" : (lifeDays < 180 ? "warn" : "ok");
+      const banner = ebctSec < 2.0
+        ? L(`🚨 SHORT CONTACT TIME: EBCT = ${fmt(ebctSec, 1)} s (< 2.0–3.0 s minimum) — H₂S will break through immediately! Increase carbon bed volume.`,
+            `🚨 THỜI GIAN TIẾP XÚC QUÁ NGẮN: EBCT = ${fmt(ebctSec, 1)} giây (< 2.0–3.0 giây) — khí mùi H₂S sẽ xuyên thủng lớp than! Cần tăng thể tích lớp vật liệu.`)
+        : lifeDays < 180
+          ? L(`⚠️ HIGH CARBON BURN RATE: Carbon bed exhausts in ${fmt(lifeDays / 30, 1)} months (${fmt(h2sKgDay, 2)} kg H₂S/d) — consider a caustic/bleach wet scrubber or biotrickling filter upstream!`,
+              `⚠️ THAN HOẠT TÍNH NHANH BÃO HÒA (${fmt(lifeDays / 30, 1)} tháng ở tải ${fmt(h2sKgDay, 2)} kg H₂S/ngày) — nên lắp tháp hấp thụ NaOH/Javen hoặc lọc sinh học phía trước!`)
+          : L(`✅ ODOR BED SIZED CLEANLY: EBCT = ${fmt(ebctSec, 1)} s · Est. carbon media life = ${fmt(lifeDays / 30, 1)} months (${fmt(h2sKgDay, 2)} kg H₂S/d).`,
+              `✅ THÁP KHỬ MÙI ĐẠT CHUẨN: EBCT = ${fmt(ebctSec, 1)} giây · Tuổi thọ than ước tính = ${fmt(lifeDays / 30, 1)} tháng (${fmt(h2sKgDay, 2)} kg H₂S/ngày).`);
+      return {
+        tone, banner,
+        kpis: [
+          kpi(L("H₂S Mass Load", "Tải lượng khí H₂S"), `${fmt(h2sKgDay, 2)} kg/d`, `${fmt(h2sMgM3, 1)} mg/m³ (${fmt(h2sPpm, 0)} ppm)`),
+          kpi(L("Empty Bed Contact EBCT", "Thời gian lưu EBCT"), `${fmt(ebctSec, 1)} s`, L("Target: ≥ 2.5–4.0 s", "Chuẩn: ≥ 2.5–4.0 giây"), ebctSec < 2 ? "err" : "ok"),
+          kpi(L("Carbon Media Life", "Tuổi thọ than hoạt tính"), `${fmt(lifeDays / 30, 1)} mo`, `${fmt(carbonKg, 0)} kg @ ${fmt(capPct, 0)}% cap`, lifeDays < 180 ? "warn" : "ok"),
+          kpi(L("Wet Scrubber Alt.", "Nếu dùng tháp NaOH+Javen"), `${fmt(naohKgDay, 1)} kg NaOH`, `+ ${fmt(naocl12KgDay, 0)} kg NaOCl 12.5%/d`)
+        ]
+      };
+    },
+
+    cooling_tower_coc(form) {
+      const qCirc = Math.max(10, num(form, "q_circ", 1500)); // m3/h circulation
+      const deltaT = Math.max(1, num(form, "delta_t", 6.0)); // C
+      const coc = Math.max(1.2, Math.min(15, num(form, "coc", 5.0)));
+      const sio2In = Math.max(1, num(form, "sio2_in", 32)); // mg/L makeup silica
+
+      const evap = 0.00153 * qCirc * deltaT; // m3/h (SI equivalent of 0.00085 * GPM * dF)
+      const blowdown = evap / (coc - 1);
+      const makeup = evap + blowdown;
+      const basinSio2 = sio2In * coc;
+      const maxSafeCoc = 150 / sio2In;
+
+      const tone = basinSio2 > 150 ? "err" : (basinSio2 > 130 ? "warn" : "ok");
+      const banner = basinSio2 > 150
+        ? L(`🚨 SILICA SCALING CEILING BREACHED: Basin SiO₂ = ${fmt(basinSio2, 0)} mg/L (> 150 mg/L limit)! Drop Cycles of Concentration to ≤ ${fmt(maxSafeCoc, 1)} or add RO silica polish!`,
+            `🚨 VƯỢT NGƯỠNG CÁU CẶN SILICA: SiO₂ trong tháp đạt ${fmt(basinSio2, 0)} mg/L (> 150 mg/L)! Hạ chu kỳ cô đặc CoC ≤ ${fmt(maxSafeCoc, 1)} hoặc lắp màng RO tách Silica!`)
+        : L(`✅ SAFE COOLING LOOP: CoC = ${fmt(coc, 1)}× (max ${fmt(maxSafeCoc, 1)}×) · Basin SiO₂ = ${fmt(basinSio2, 0)} mg/L · Makeup = ${fmt(makeup, 1)} m³/h (Blowdown ${fmt(blowdown, 1)} m³/h).`,
+            `✅ THÁP GIẢI NHIỆT AN TOÀN: CoC = ${fmt(coc, 1)}× (tối đa ${fmt(maxSafeCoc, 1)}×) · SiO₂ tháp = ${fmt(basinSio2, 0)} mg/L · Nước cấp bù = ${fmt(makeup, 1)} m³/h.`);
+      return {
+        tone, banner,
+        kpis: [
+          kpi(L("Basin Silica SiO₂", "Silica trong tháp giải nhiệt"), `${fmt(basinSio2, 0)} mg/L`, L("Hard ceiling: ≤ 150 mg/L", "Trần an toàn ≤ 150 mg/L"), tone),
+          kpi(L("Max Safe CoC", "Chu kỳ CoC tối đa"), `${fmt(maxSafeCoc, 1)}×`, `Makeup SiO₂ = ${fmt(sio2In, 0)} mg/L`, "ok"),
+          kpi(L("Evaporation / Blowdown", "Bay hơi / Xả đáy"), `${fmt(evap, 1)} / ${fmt(blowdown, 1)} m³/h`, `Total Makeup = ${fmt(makeup, 1)} m³/h`),
+          kpi(L("Daily Makeup Water", "Nước cấp bù mỗi ngày"), `${fmt(makeup * 24, 0)} m³/d`, `Blowdown = ${fmt(blowdown * 24, 0)} m³/d`)
+        ]
+      };
+    },
+
+    fenton_aop(form) {
+      const q = Math.max(1, num(form, "flow", 500));
+      const codRem = Math.max(10, num(form, "cod_rem", 250));
+      const h2o2CodRatio = Math.max(0.5, num(form, "h2o2_ratio", 2.125)); // stoichiometric 2.125 g H2O2 / g COD
+      const h2o2FeRatio = Math.max(1, num(form, "fe_ratio", 8.0)); // mass ratio H2O2 : Fe2+ (5:1 to 10:1)
+      const h2o2Conc = Math.max(10, Math.min(70, num(form, "h2o2_pct", 50)));
+
+      const h2o2PureMgL = codRem * h2o2CodRatio;
+      const fe2MgL = h2o2PureMgL / h2o2FeRatio;
+      const h2o2CommKgD = ((q * h2o2PureMgL) / 1000) / (h2o2Conc / 100);
+      // FeSO4·7H2O MW 278.0 vs Fe 55.85 -> 4.98 g heptahydrate per g Fe2+
+      const feso4KgD = ((q * fe2MgL) / 1000) * 4.98;
+      // Post-neutralization Fe(OH)3 sludge (MW 106.9 / 55.85 = 1.91 g per g Fe2+)
+      const feSludgeKgD = ((q * fe2MgL) / 1000) * 1.91;
+
+      const tone = h2o2FeRatio < 3 || h2o2FeRatio > 15 ? "warn" : "ok";
+      const banner = L(`✅ FENTON AOP (pH 2.8–3.2): Feed ${fmt(h2o2CommKgD, 0)} kg/d H₂O₂ (${fmt(h2o2Conc, 0)}%) + ${fmt(feso4KgD, 0)} kg/d FeSO₄·7H₂O → generates ~${fmt(feSludgeKgD, 0)} kg/d Fe(OH)₃ sludge after neutralization.`,
+        `✅ FENTON AOP (pH 2.8–3.2): Châm ${fmt(h2o2CommKgD, 0)} kg/ngày H₂O₂ (${fmt(h2o2Conc, 0)}%) + ${fmt(feso4KgD, 0)} kg/ngày phèn sắt FeSO₄·7H₂O → sinh ~${fmt(feSludgeKgD, 0)} kg/ngày bùn Fe(OH)₃ sau trung hòa.`);
+      return {
+        tone, banner,
+        kpis: [
+          kpi(`H₂O₂ (${fmt(h2o2Conc, 0)}%) Feed`, `${fmt(h2o2CommKgD, 1)} kg/d`, `Pure ${fmt(h2o2PureMgL, 0)} mg/L`, "ok"),
+          kpi("FeSO₄·7H₂O Feed", `${fmt(feso4KgD, 1)} kg/d`, `Fe²⁺ = ${fmt(fe2MgL, 1)} mg/L (H₂O₂:Fe ${fmt(h2o2FeRatio, 1)}:1)`, tone),
+          kpi(L("Fe(OH)₃ Dry Sludge", "Bùn sắt Fe(OH)₃"), `${fmt(feSludgeKgD, 1)} kg DS/d`, L("Neutralize to pH 7.5–8.5", "Trung hòa pH 7.5–8.5 để kết tủa")),
+          kpi(L("COD Interference Alert", "Cảnh báo dư H₂O₂"), L("False +COD!", "Dương tính giả COD!"), L("1 mg/L residual H₂O₂ adds ~0.47 mg/L COD", "1 mg/L H₂O₂ dư làm tăng ảo ~0.47 mg/L COD"), "warn")
+        ]
+      };
+    },
+
+    global_standards(form) {
+      const reg = str(form, "regime", "us_epa_sec");
+      const REGIMES = {
+        us_epa_sec: { name: "US EPA Secondary Treatment (40 CFR 133)", BOD5: 30, COD: 125, TSS: 30, NH4_N: 15, TN: 30, TP: 5.0, Turb: 10 },
+        ca_title22: { name: "California Title 22 Unrestricted Urban Reuse", BOD5: 10, COD: 40, TSS: 5, NH4_N: 2.0, TN: 10, TP: 1.0, Turb: 2.0 },
+        eu_uwwtd: { name: "EU UWWTD Sensitive Area (>100k PE)", BOD5: 25, COD: 125, TSS: 35, NH4_N: 5.0, TN: 10, TP: 1.0, Turb: 5.0 },
+        who_agri: { name: "WHO Unrestricted Agricultural Reuse Benchmark", BOD5: 20, COD: 80, TSS: 20, NH4_N: 10, TN: 15, TP: 5.0, Turb: 5.0 }
+      };
+      const lim = REGIMES[reg] || REGIMES.us_epa_sec;
+      const sample = {
+        BOD5: num(form, "bod5", 18),
+        COD: num(form, "cod", 55),
+        TSS: num(form, "tss", 15),
+        NH4_N: num(form, "nh4", 3.0),
+        TN: num(form, "tn", 12),
+        TP: num(form, "tp", 1.2),
+        Turb: num(form, "turb", 2.5)
+      };
+      const checks = [
+        ["BOD₅ (mg/L)", sample.BOD5, lim.BOD5],
+        ["COD (mg/L)", sample.COD, lim.COD],
+        ["TSS (mg/L)", sample.TSS, lim.TSS],
+        ["NH₄⁺-N (mg/L)", sample.NH4_N, lim.NH4_N],
+        ["Total N (mg/L)", sample.TN, lim.TN],
+        ["Total P (mg/L)", sample.TP, lim.TP],
+        ["Turbidity (NTU)", sample.Turb, lim.Turb]
+      ];
+      const fails = checks.filter((c) => c[1] > c[2]);
+      const tb = document.getElementById("global-std-tbody");
+      if (tb) {
+        tb.innerHTML = checks.map(([nm, v, m]) => {
+          const ok = v <= m;
+          return `<tr><th>${nm}</th><td class="mono" data-label="Sample">${fmt(v, 2)}</td><td class="mono" data-label="Limit">≤ ${fmt(m, 2)}</td><td data-label="Status"><span class="${ok ? "badge-pass" : "badge-fail"}">${ok ? L("PASS", "ĐẠT") : L("EXCEED", "VƯỢT")}</span></td></tr>`;
+        }).join("");
+      }
+      const tone = fails.length === 0 ? "ok" : "err";
+      const banner = fails.length === 0
+        ? L(`✅ COMPLIANT with ${lim.name} — 7/7 parameters within limit.`,
+            `✅ ĐẠT CHUẨN ${lim.name} — 7/7 chỉ tiêu đều đạt ngưỡng quốc tế.`)
+        : L(`🚨 ${fails.length} EXCEEDANCE(S) vs ${lim.name}: ${fails.map((f) => f[0].split(" ")[0]).join(", ")}!`,
+            `🚨 VƯỢT ${fails.length} CHỈ TIÊU so với ${lim.name}: ${fails.map((f) => f[0].split(" ")[0]).join(", ")}!`);
+      return {
+        tone, banner,
+        kpis: [
+          kpi("BOD₅ / TSS Limit", `≤ ${lim.BOD5} / ${lim.TSS} mg/L`, `Sample: ${fmt(sample.BOD5, 1)} / ${fmt(sample.TSS, 1)}`, sample.BOD5 <= lim.BOD5 && sample.TSS <= lim.TSS ? "ok" : "err"),
+          kpi("Total N / Total P", `≤ ${lim.TN} / ${lim.TP} mg/L`, `Sample: ${fmt(sample.TN, 1)} / ${fmt(sample.TP, 2)}`, sample.TN <= lim.TN && sample.TP <= lim.TP ? "ok" : "err"),
+          kpi("Turbidity Target", `≤ ${lim.Turb} NTU`, `Sample: ${fmt(sample.Turb, 1)} NTU`, sample.Turb <= lim.Turb ? "ok" : "err"),
+          kpi(L("Checks Passed", "Số chỉ tiêu đạt"), `${7 - fails.length} / 7`, lim.name.split("(")[0].trim(), tone)
+        ]
+      };
+    },
+
+    eq_basin_sizing(form) {
+      const qAvg = Math.max(10, num(form, "flow", 500));
+      const hrtH = Math.max(1, num(form, "hrt_h", 6.0));
+      const peakFactor = Math.max(1.1, num(form, "pf", 2.2));
+      const mixRate = Math.max(0.008, num(form, "mix_rate", 0.015)); // m3 air / m3 tank · min
+      const depth = Math.max(1.5, num(form, "depth", 4.0));
+
+      const volM3 = (qAvg / 24) * hrtH;
+      const areaM2 = volM3 / depth;
+      const airM3min = volM3 * mixRate;
+      const airNm3h = airM3min * 60;
+      const qPeakM3h = (qAvg / 24) * peakFactor;
+      const eqFeedM3h = (qAvg / 24) * 1.15;
+
+      const tone = hrtH < 4 ? "warn" : (mixRate < 0.01 ? "err" : "ok");
+      const banner = mixRate < 0.01
+        ? L(`🚨 SEPTIC SETTLING RISK: Air mixing (${fmt(mixRate, 3)} m³/m³·min) is below 0.010 minimum — solids will settle and go anaerobic!`,
+            `🚨 NGUY CƠ LẮNG CẶN & PHÁT SINH MÙI: Cường độ sục khuấy (${fmt(mixRate, 3)} m³/m³·phút) < 0.010 tối thiểu — bùn sẽ lắng và phân hủy kỵ khí!`)
+        : L(`✅ EQUALIZATION BASIN SIZED: V = ${fmt(volM3, 0)} m³ (HRT ${fmt(hrtH, 1)} h) shaves peak ${fmt(qPeakM3h, 1)} → steady ${fmt(eqFeedM3h, 1)} m³/h · Coarse air = ${fmt(airNm3h, 0)} Nm³/h.`,
+            `✅ BỂ ĐIỀU HÒA ĐẠT CHUẨN: V = ${fmt(volM3, 0)} m³ (HRT ${fmt(hrtH, 1)} giờ) cắt đỉnh ${fmt(qPeakM3h, 1)} → bơm đều ${fmt(eqFeedM3h, 1)} m³/h · Khí khuấy trộn = ${fmt(airNm3h, 0)} Nm³/h.`);
+      return {
+        tone, banner,
+        kpis: [
+          kpi(L("Active EQ Volume", "Thể tích bể điều hòa"), `${fmt(volM3, 0)} m³`, `Area ${fmt(areaM2, 1)} m² (H=${fmt(depth, 1)}m)`, "ok"),
+          kpi(L("Peak Shaving", "Hiệu quả cắt đỉnh lưu lượng"), `${fmt(qPeakM3h, 1)} → ${fmt(eqFeedM3h, 1)}`, "m³/h (in → downstream)", "ok"),
+          kpi(L("Coarse-Bubble Mixing", "Khí sục khuấy trộn"), `${fmt(airNm3h, 0)} Nm³/h`, `${fmt(airM3min, 2)} m³/min (${fmt(mixRate, 3)})`, tone),
+          kpi(L("Min Heel Volume", "Dung tích chết tối thiểu"), `${fmt(volM3 * 0.15, 0)} m³`, L("Keep ≥15% submergence for pump NPSH", "Giữ ≥15% mực nước bảo vệ bơm"))
+        ]
+      };
     }
   };
 

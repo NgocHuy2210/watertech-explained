@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Anaerobic Sludge Digester Volume, Van Kleeck VS Reduction &amp; Heating Balance Calculator | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/anaerobic-digester-vs-reduction-biogas-calculator.html" />
+  <meta name="description" content="Calculate mesophilic (35°C) anaerobic digester volume, Volatile Solids Loading Rate (VSLR), Van Kleeck VS destruction % (EPA 503 ≥38%), biogas energy, and raw sludge heating kW." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/anaerobic-digester-vs-reduction-biogas-calculator.html" />
+  <meta property="og:title" content="Anaerobic Sludge Digester Volume, Van Kleeck VS Reduction &amp; Heating Balance Calculator | WaterTech Explained" />
+  <meta property="og:description" content="Calculate mesophilic (35°C) anaerobic digester volume, Volatile Solids Loading Rate (VSLR), Van Kleeck VS destruction % (EPA 503 ≥38%), biogas energy, and raw sludge heating kW." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Anaerobic Sludge Digester Volume, Van Kleeck VS Reduction &amp; Heating Balance Calculator | WaterTech Explained" />
+  <meta name="twitter:description" content="Calculate mesophilic (35°C) anaerobic digester volume, Volatile Solids Loading Rate (VSLR), Van Kleeck VS destruction % (EPA 503 ≥38%), biogas energy, and raw sludge heating kW." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="calc_common.css?v=3" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Anaerobic Sludge Digester Volume, Van Kleeck VS Reduction & Heating Balance Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/anaerobic-digester-vs-reduction-biogas-calculator.html", "description": "Calculate mesophilic (35°C) anaerobic digester volume, Volatile Solids Loading Rate (VSLR), Van Kleeck VS destruction % (EPA 503 ≥38%), biogas energy, and raw sludge heating kW.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Engineering Calculators", "item": "https://watertechexplained.tech/tools/"}, {"@type": "ListItem", "position": 3, "name": "Anaerobic Sludge Digester Volume, Van Kleeck VS Reduction & Heating Balance Calculator", "item": "https://watertechexplained.tech/tools/anaerobic-digester-vs-reduction-biogas-calculator.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is the Van Kleeck formula required for volatile solids reduction?", "acceptedAnswer": {"@type": "Answer", "text": "Because total solids shrink as volatile organics convert to gas while inorganic fixed ash stays constant. Van Kleeck accounts for the shrinking denominator automatically."}}, {"@type": "Question", "name": "What does a rising VFA-to-Alkalinity ratio mean?", "acceptedAnswer": {"@type": "Answer", "text": "Acid-forming bacteria are outpacing methane formers. Above 0.35–0.40, reduce feed loading or check mixing/temperature before pH crashes."}}, {"@type": "Question", "name": "Can digester biogas power its own heating boiler?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — typical municipal mesophilic digesters generate 3× to 6× more thermal energy in biogas than needed to heat incoming thickened sludge."}}]}]}</script>
+</head>
+<body data-default-lang="en">
+<header class="topbar">
+  <div class="tb-group">
+    <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
+    <a class="tb-pill" href="index.html"><span class="t-en">← All 30 Calculators</span><span class="t-vi">← Tất cả 31 Công cụ tính</span></a>
+    <a class="tb-pill" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+  </div>
+  <div class="tb-group">
+    <button type="button" class="tb-pill" data-set-lang="en">EN</button>
+    <button type="button" class="tb-pill" data-set-lang="vi">VI</button>
+    <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
+    <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+    <a href="index.html"><span class="t-en">Engineering Calculators</span><span class="t-vi">Công cụ tính kỹ thuật</span></a> <span aria-hidden="true">/</span>
+    <span><span class="t-en">SLUDGE STABILIZATION &amp; BIOGAS</span><span class="t-vi">PHÂN HỦY BÙN KỴ KHÍ &amp; BIOGAS</span></span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge"><span class="t-en">● FREE ONLINE CALCULATOR · SLUDGE STABILIZATION &amp; BIOGAS</span><span class="t-vi">● CÔNG CỤ TÍNH MIỄN PHÍ · PHÂN HỦY BÙN KỴ KHÍ &amp; BIOGAS</span></div>
+    <h1><span class="t-en">Anaerobic Sludge Digester Volume, Van Kleeck VS Reduction &amp; Heating Balance Calculator</span><span class="t-vi">Tính Bể Phân Hủy Bùn Kỵ Khí (SRT/VSLR), Hiệu Suất Giảm VS (Van Kleeck) &amp; Gia Nhiệt</span></h1>
+    <p class="hero-sub"><span class="t-en">Calculate mesophilic (35°C) anaerobic digester volume, Volatile Solids Loading Rate (VSLR), Van Kleeck VS destruction % (EPA 503 ≥38%), biogas energy, and raw sludge heating kW.</span><span class="t-vi">Tính thể tích bể phân hủy bùn kỵ khí ưa ấm (35°C), tải trọng hữu cơ VSLR, tỷ lệ giảm chất rắn bay hơi Van Kleeck (≥38%), sản lượng Biogas và công suất gia nhiệt bùn.</span></p>
+    <div class="formula-banner">VS_red% = (VS_in − VS_out) ÷ [VS_in · (1 − VS_out)]  |  V = Q · SRT  |  Q_heat = m·Cp·ΔT</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Calculator">
+    <div class="panel">
+      <h2><span class="t-en">⚙️ Design Inputs &amp; Quick Scenarios</span><span class="t-vi">⚙️ Thông số đầu vào &amp; Kịch bản mẫu</span></h2>
+      <div class="preset-row" role="group" aria-label="Presets"><button type="button" class="preset-btn active" data-preset="{&quot;q_sludge&quot;: 40, &quot;ts_pct&quot;: 5.0, &quot;vs_in&quot;: 75, &quot;vs_out&quot;: 55, &quot;srt_d&quot;: 20, &quot;t_feed&quot;: 20}">High-Rate Mesophilic (20d · 35°C)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;q_sludge&quot;: 60, &quot;ts_pct&quot;: 6.0, &quot;vs_in&quot;: 78, &quot;vs_out&quot;: 68, &quot;srt_d&quot;: 10, &quot;t_feed&quot;: 15}">Short SRT Washout Trap (10d!)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;q_sludge&quot;: 50, &quot;ts_pct&quot;: 5.0, &quot;vs_in&quot;: 75, &quot;vs_out&quot;: 54, &quot;srt_d&quot;: 22, &quot;t_feed&quot;: 8}">Cold Climate Winter Heating (8°C)</button></div>
+      <form id="wt-calc-form" data-calc="anaerobic_digester" novalidate>
+        <fieldset class="calc-fs">
+          <legend><span class="t-en">Enter Plant / Exam Values</span><span class="t-vi">Nhập số liệu trạm / bài toán</span></legend>
+          <div class="field-grid"><div class="field"><label for="f-q_sludge"><span class="t-en">Thickened Raw Sludge Flow (m³/d)</span><span class="t-vi">Lưu lượng bùn nén cấp vào (m³/ngày)</span></label><input id="f-q_sludge" name="q_sludge" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="40" /></div>
+<div class="field"><label for="f-ts_pct"><span class="t-en">Feed Total Solids (% TS)</span><span class="t-vi">Nồng độ chất khô bùn vào (% TS)</span></label><input id="f-ts_pct" name="ts_pct" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="5.0" /><span class="hint"><span class="t-en">Thickened primary+WAS: 4–6% TS</span><span class="t-vi">Bùn sau nén trọng lực/ly tâm: 4–6%</span></span></div>
+<div class="field"><label for="f-vs_in"><span class="t-en">Influent Volatile Solids (% of TS)</span><span class="t-vi">Tỷ lệ chất hữu cơ bay hơi VS vào (%)</span></label><input id="f-vs_in" name="vs_in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="75" /></div>
+<div class="field"><label for="f-vs_out"><span class="t-en">Digested Volatile Solids (% of TS)</span><span class="t-vi">Tỷ lệ chất hữu cơ bay hơi VS ra (%)</span></label><input id="f-vs_out" name="vs_out" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="55" /><span class="hint"><span class="t-en">Drop 75% → 55% = 59% Van Kleeck reduction!</span><span class="t-vi">Giảm 75% → 55% tương đương 59% Van Kleeck!</span></span></div>
+<div class="field"><label for="f-srt_d"><span class="t-en">Digester Retention Time SRT (days)</span><span class="t-vi">Thời gian lưu bùn SRT (ngày)</span></label><input id="f-srt_d" name="srt_d" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="20" /><span class="hint"><span class="t-en">Mesophilic 35°C minimum: 15–20 days</span><span class="t-vi">Ưa ấm 35°C tối thiểu 15–20 ngày</span></span></div>
+<div class="field"><label for="f-t_feed"><span class="t-en">Feed Sludge Temperature (°C)</span><span class="t-vi">Nhiệt độ bùn đầu vào (°C)</span></label><input id="f-t_feed" name="t_feed" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="20" /></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc"><span class="t-en">Recalculate</span><span class="t-vi">Tính ngay</span></button>
+          <button type="button" class="btn-sec" id="calc-copy-btn"><span class="t-en">📋 Copy Result Summary</span><span class="t-vi">📋 Sao chép kết quả</span></button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2><span class="t-en">📊 Engineering Output &amp; Diagnostic Check</span><span class="t-vi">📊 Kết quả tính toán &amp; Cảnh báo vận hành</span></h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Calculating…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3><span class="t-en">🎬 See This Exact Physics Animated Live at 60fps</span><span class="t-vi">🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</span></h3>
+      <p><span class="t-en">Drag sliders and watch particles, hydraulics, and process responses live inside <strong>Lab #12: Anaerobic Digestion &amp; Biogas Energy Lab</strong> — plus download our 100% Free Study Pack &amp; 60 MB Offline Android App.</span><span class="t-vi">Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #12: Phân hủy kỵ khí &amp; Thu hồi năng lượng Biogas</strong> — kèm bộ Study Pack ôn thi &amp; App Android chạy Offline 100%.</span></p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../simulations/uasb_biogas_lab.html"><span class="t-en">▶ Open Interactive Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a class="cta-btn gold" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Full Plant CAD &amp; BOQ</span><span class="t-vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</span></a>
+      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">📐 Worked Engineering Example &amp; Design Benchmarks</span><span class="t-vi">📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</span></h2>
+    <p><span class="t-en">If raw sludge enters at 75% volatile solids and exits at 55% VS, actual volatile solids destruction is NOT 20% — by Van Kleeck&#x27;s mass-balance formula (fixed ash stays constant!), VS reduction = (0.75 − 0.55) / [0.75 × (1 − 0.55)] = 59.3%, easily exceeding the 38% Class-B rule!</span><span class="t-vi">Nếu bùn vào có 75% VS và bùn ra còn 55% VS, hiệu suất phân hủy KHÔNG phải 20% — theo công thức cân bằng tro Van Kleeck, hiệu suất thực = (0.75 − 0.55) / [0.75 × (1 − 0.55)] = 59.3%, vượt xa ngưỡng ổn định 38%!</span></p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap"><span class="t-en">Reference Design Criteria (Metcalf &amp; Eddy 5th Ed / WEF MOP 8 / US EPA / AWWA)</span><span class="t-vi">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</span></caption>
+        <thead><tr><th>Parameter</th><th>Design Range</th><th>Engineering Note</th></tr></thead>
+        <tbody><tr><th>Mesophilic Operating Temp</th><td class="mono" data-label="Design Range">35 – 37°C (95–98°F)</td><td data-label="Engineering Note">Keep daily temperature swing ≤ ±0.5°C</td></tr>
+<tr><th>High-Rate Design SRT / VSLR</th><td class="mono" data-label="Design Range">15–20 d · 1.6–4.8 kg VS/m³·d</td><td data-label="Engineering Note">EPA 503 Class B requires ≥ 15 d @ 35°C &amp; ≥ 38% VS red</td></tr>
+<tr><th>Biogas Composition</th><td class="mono" data-label="Design Range">60–65% CH₄ · 35–40% CO₂</td><td data-label="Engineering Note">Lower heating value ~6.2 kWh/Nm³ biogas</td></tr>
+<tr><th>Healthy VFA / Alkalinity Ratio</th><td class="mono" data-label="Design Range">0.10 – 0.30</td><td data-label="Engineering Note">&gt; 0.4 signals impending souring/acidification</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3><span class="t-en">⚠️ Common Field &amp; Licensing Exam Traps</span><span class="t-vi">⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</span></h3>
+    <ul class="t-en"><li>Subtracting VS_in − VS_out (75% − 55% = 20%) instead of using the Van Kleeck equation: classic operator &amp; FE exam trap!</li><li>Dropping SRT below 15 days at 35°C washes out slow-growing methanogens, spiking volatile fatty acids (VFA) and crashing digester pH.</li><li>Feeding unthickened 1% WAS wastes 5× the digester volume and boiler heat just warming water.</li></ul>
+    <ul class="t-vi"><li>Trừ thẳng 75% − 55% = 20% thay vì dùng công thức Van Kleeck: sai lệch hoàn toàn vì khối lượng tổng TS cũng giảm theo!</li><li>Chạy SRT dưới 15 ngày ở 35°C làm rửa trôi vi khuẩn sinh Metan, tích tụ axit béo bay hơi (VFA) gây chua chết bể.</li><li>Bơm bùn loãng 1% chưa nén vào bể phân hủy làm tốn gấp 5 lần thể tích bê tông và năng lượng gia nhiệt nước.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">❓ Frequently Asked Engineering Questions</span><span class="t-vi">❓ Câu hỏi kỹ thuật thường gặp (FAQ)</span></h2>
+    <details class="faq"><summary>Why is the Van Kleeck formula required for volatile solids reduction?</summary><p>Because total solids shrink as volatile organics convert to gas while inorganic fixed ash stays constant. Van Kleeck accounts for the shrinking denominator automatically.</p></details>
+<details class="faq"><summary>What does a rising VFA-to-Alkalinity ratio mean?</summary><p>Acid-forming bacteria are outpacing methane formers. Above 0.35–0.40, reduce feed loading or check mixing/temperature before pH crashes.</p></details>
+<details class="faq"><summary>Can digester biogas power its own heating boiler?</summary><p>Yes — typical municipal mesophilic digesters generate 3× to 6× more thermal energy in biogas than needed to heat incoming thickened sludge.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">🔗 Related Wastewater Engineering Calculators</span><span class="t-vi">🔗 Công cụ tính toán liên quan</span></h2>
+    <div class="related-grid"><a class="rel-link" href="uasb-biogas-cod-methane-calculator.html"><span class="t-en">UASB Reactor Volume, Upflow Velocity &amp; Biogas / Methane Energy Calculator →</span><span class="t-vi">Tính Bể Kỵ Khí UASB, Vận Tốc Nước Dâng &amp; Sản Lượng Biogas / Phát Điện →</span></a>
+<a class="rel-link" href="sludge-dewatering-99-to-80-polymer-calculator.html"><span class="t-en">Sludge Dewatering Volume Reduction (99% → 80% Paradox) &amp; Polymer Dose Calculator →</span><span class="t-vi">Tính Nghịch Lý Ép Bùn 99% → 80% (Giảm 20× Thể Tích), Bánh Bùn &amp; Liều Polymer →</span></a>
+<a class="rel-link" href="svi-fm-ratio-sludge-age-calculator.html"><span class="t-en">SVI, F/M Ratio, SRT (MCRT) &amp; Activated Sludge Calculator →</span><span class="t-vi">Tính Chỉ Số Bùn SVI, Tỷ Lệ F/M, Tuổi Bùn SRT (MCRT) &amp; HRT →</span></a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Free Engineering Workbench (27 Interactive Labs · 30 Calculators · 6 Languages)</span>
+    <span><a href="../index.html">Labs Home</a> · <a href="index.html">All Calculators</a> · <a href="../study_pack.html">Free Study Pack</a> · <a href="../privacy.html">Privacy</a></span>
+  </footer>
+</main>
+<script defer src="calc_engine.js?v=2"></script>
+</body>
+</html>

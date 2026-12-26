@@ -19,12 +19,12 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" /></noscript>
   <link rel="canonical" href="https://watertechexplained.tech/" />
   <meta name="theme-color" content="#050d17" />
-  <meta name="description" content="27 interactive 60fps wastewater treatment, hydraulics, membrane reuse, and operator exam simulations + 15 calculators with 435-card Deep-RAG AI Tutor in 6 languages (Web &amp; Offline Android App)." />
+  <meta name="description" content="27 interactive 60fps wastewater treatment, hydraulics, membrane reuse, and operator exam simulations + 30 free engineering calculators with 435-card Deep-RAG AI Tutor in 6 languages (Web &amp; Offline Android App)." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="WaterTech Explained" />
   <meta property="og:url" content="https://watertechexplained.tech/" />
   <meta property="og:title" content="WaterTech Explained — 27 Interactive 60fps Wastewater &amp; Reuse Labs + AI Tutor" />
-  <meta property="og:description" content="Web &amp; Offline Android workbench: 27 real-time 2D/3D wastewater labs, 15 calculators + QCVN 2025 lookup, Option A vs. B Process Builder, 12-module Study Pack, and 435-card Deep-RAG &amp; Offline Voice AI Tutor (6 languages)." />
+  <meta property="og:description" content="Web &amp; Offline Android workbench: 27 real-time 2D/3D wastewater labs, 30 free engineering calculators, Option A vs. B Process Builder, 12-module Study Pack, and 435-card Deep-RAG &amp; Offline Voice AI Tutor (6 languages)." />
   <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -953,11 +953,6 @@
           <p class="hero-sub">
             Interactive 60fps process simulations built by practicing environmental engineers. Drag real operating controls, trigger plant failures, or ask the AI Tutor on the right for design formulas &amp; standard criteria.
           </p>
-          <div class="hero-apk-bar" id="hero-apk-bar" style="display:none;">
-            <a class="hero-apk-primary" id="hero-apk-dl" href="https://github.com/NgocHuy2210/watertech-explained/releases/download/v2.3.15/WaterTech-Explained-v2.3.15-arm64.apk" download>⬇ Download Android APK v2.3.15 (60 MB · Free)</a>
-            <button type="button" class="hero-apk-guide" id="hero-apk-guide-btn">📱 iPhone / Install Guide</button>
-            <span class="hero-apk-meta" id="hero-apk-meta">100% Offline · 27 Labs · 3D .DXF · Camera AI · dB &amp; Slope</span>
-          </div>
         </div>
       </div>
 
@@ -1529,7 +1524,8 @@
     <footer>
       <span>© WaterTech Explained · Open Interactive Engineering Labs</span>
       <div class="foot-links">
-        <a href="tools/index.html">15 Calculators &amp; QCVN 2025</a>
+        <a id="footer-tools-link" href="tools/index.html">30 Engineering Calculators</a>
+        <a id="footer-journey-link" href="journey/index.html">2.5D Plant Journey</a>
         <a href="study_pack.html">Study Pack</a>
         <a href="https://www.youtube.com/@WaterTechExplained" target="_blank" rel="noopener">YouTube Channel</a>
         <a href="privacy.html">Privacy</a>
@@ -1771,6 +1767,8 @@
           preResort: "🏨 Resort 180 m³/d",
           preHosp: "🏥 Hospital 330 m³/d",
           preInd: "🏭 Industrial 700 m³/d",
+          footTools: "30 Engineering Calculators",
+          footJourney: "2.5D Plant Journey",
         },
         vi: {
           stdPill: "QCVN 14/40:2025 · TCVN 7957",
@@ -1790,6 +1788,8 @@
           preResort: "🏨 Khách sạn ngầm 180 m³/d",
           preHosp: "🏥 Bệnh viện 330 m³/d",
           preInd: "🏭 Cụm CN 700 m³/d",
+          footTools: "30 Máy Tính & QCVN 2025",
+          footJourney: "Hành Trình 2.5D",
         },
         es: {
           stdPill: "EPA / ISO / CONAGUA",
@@ -1809,6 +1809,8 @@
           preResort: "🏨 Resort 180 m³/d",
           preHosp: "🏥 Hospital 330 m³/d",
           preInd: "🏭 Industrial 700 m³/d",
+          footTools: "30 Calculadoras Técnicas",
+          footJourney: "Recorrido 2.5D",
         },
         ja: {
           stdPill: "JSWA / ISO / TITLE 22",
@@ -1828,6 +1830,8 @@
           preResort: "🏨 地下リゾート 180 m³/日",
           preHosp: "🏥 病院排水 330 m³/日",
           preInd: "🏭 工業団地 700 m³/日",
+          footTools: "技術計算ツール 30選",
+          footJourney: "2.5D 処理場ツアー",
         },
         zh: {
           stdPill: "GB 50014 / ISO / EPA",
@@ -1847,6 +1851,8 @@
           preResort: "🏨 地埋酒店 180 m³/d",
           preHosp: "🏥 医院高氨氮 330 m³/d",
           preInd: "🏭 工业园区 700 m³/d",
+          footTools: "30款工程计算器",
+          footJourney: "2.5D 工艺之旅",
         },
         ar: {
           stdPill: "ISO / WHO / EPA / TITLE 22",
@@ -1866,6 +1872,8 @@
           preResort: "🏨 منتجع 180 m³/d",
           preHosp: "🏥 مستشفى 330 m³/d",
           preInd: "🏭 صناعي 700 m³/d",
+          footTools: "30 حاسبة هندسية",
+          footJourney: "جولة المحطة 2.5D",
         },
       };
 
@@ -1891,6 +1899,8 @@
         setTxt("wb-pre-resort", L.preResort);
         setTxt("wb-pre-hosp", L.preHosp);
         setTxt("wb-pre-ind", L.preInd);
+        setTxt("footer-tools-link", L.footTools);
+        setTxt("footer-journey-link", L.footJourney);
         const inp = document.getElementById("hero-ai-input");
         if (inp) inp.placeholder = L.cmdPh;
         document.querySelectorAll("#hero-ai-chips [data-ai-cmd]").forEach((btn) => {
@@ -2249,10 +2259,7 @@
 
       var COPY = {
         vi: {
-          btn: "📲 Tải APK",
-          heroDl: "⬇ Tải Android APK v2.3.15 (60 MB · Miễn phí)",
-          heroGuide: "📱 Cài iPhone / Hướng dẫn",
-          heroMeta: "Offline 100% · 27 Lab · Đối thoại 6 ngôn ngữ · Ôn thi & PDF miễn phí",
+          btn: "📲 Tải App",
           title: "📲 Tải ứng dụng WaterTech Explained",
           apkTitle: "🤖 Ứng dụng Android gốc v2.3.15 (APK · 60 MB)",
           apkSub: "Chạy Offline 100% · 27 Lab · Đối thoại giọng nói 6 ngôn ngữ · Camera GPS AI · 3D CAD & .DXF · Ôn thi & PDF miễn phí.",
@@ -2264,10 +2271,7 @@
           note: "Lưu ý cài APK Android: mở file đã tải → cho phép 'Cài đặt ứng dụng không rõ nguồn gốc' → hoàn tất (tự cập nhật Lab OTA)."
         },
         en: {
-          btn: "📲 Get APK",
-          heroDl: "⬇ Download Android APK v2.3.15 (60 MB · Free)",
-          heroGuide: "📱 iPhone / Install Guide",
-          heroMeta: "100% Offline · 27 Labs · 6-Lang Offline Voice · Free Study Pack & PDF",
+          btn: "📲 Get App",
           title: "📲 Get WaterTech Explained App",
           apkTitle: "🤖 Native Android App v2.3.15 (Direct APK · 60 MB)",
           apkSub: "100% Offline 27 Labs · 6-Lang Offline Voice · GPS Camera AI · 3D CAD & .DXF · Free Study Pack & A4 PDF · SV30 Timer.",
@@ -2279,10 +2283,7 @@
           note: "Android APK note: tap the downloaded file → allow install from browser → auto-syncs new labs via Hybrid OTA."
         },
         es: {
-          btn: "📲 APK",
-          heroDl: "⬇ Descargar APK Android v2.3.15 (60 MB · Gratis)",
-          heroGuide: "📱 Guía iPhone / PC",
-          heroMeta: "100% Offline · 27 Labs · Voz Offline 6 idiomas · Study Pack y PDF gratis",
+          btn: "📲 App",
           title: "📲 Instalar WaterTech Explained",
           apkTitle: "🤖 App Nativa Android v2.3.15 (APK · 60 MB)",
           apkSub: "27 Labs Offline · Voz Offline 6 idiomas · Cámara GPS AI · 3D CAD & .DXF · Study Pack y PDF gratis · Temporizador SV30.",
@@ -2294,10 +2295,7 @@
           note: "En Android, abre el APK descargado y permite la instalación para usar el modo 100% offline."
         },
         ja: {
-          btn: "📲 APK入手",
-          heroDl: "⬇ Android APK v2.3.15 無料ダウンロード (60 MB)",
-          heroGuide: "📱 iPhone / 導入ガイド",
-          heroMeta: "完全オフライン · 27ラボ · 6言語音声 · Study Pack＆PDF無料",
+          btn: "📲 アプリ",
           title: "📲 WaterTech Explained アプリを入手",
           apkTitle: "🤖 Android ネイティブアプリ v2.3.15 (APK · 60 MB)",
           apkSub: "完全オフライン27ラボ · 6言語オフライン音声 · GPSカメラAI · 3D CAD & .DXF · Study Pack＆PDF無料。",
@@ -2309,10 +2307,7 @@
           note: "Android APKはダウンロード後に開いてインストールを許可してください。"
         },
         zh: {
-          btn: "📲 下载APK",
-          heroDl: "⬇ 免费下载 Android APK v2.3.15 (60 MB)",
-          heroGuide: "📱 iPhone / 安装指南",
-          heroMeta: "100%离线 · 27实验 · 6语离线语音 · 学习宝典与PDF免费",
+          btn: "📲 下载应用",
           title: "📲 获取 WaterTech Explained 应用",
           apkTitle: "🤖 Android 原生应用 v2.3.15 (直装 APK · 60 MB)",
           apkSub: "100% 离线 27 实验 · 6 语离线语音 · GPS 拍照 AI · 3D CAD 与 .DXF · 学习宝典与 A4 PDF 免费。",
@@ -2324,10 +2319,7 @@
           note: "Android 安装提示：打开下载的 APK 并允许安装，后续自动离线 OTA 更新。"
         },
         ar: {
-          btn: "📲 تحميل APK",
-          heroDl: "⬇ تحميل تطبيق Android APK v2.3.15 (60 MB · مجاني)",
-          heroGuide: "📱 دليل iPhone / التثبيت",
-          heroMeta: "دون اتصال 100% · 27 مختبراً · صوت بـ 6 لغات · دراسة وPDF مجانية",
+          btn: "📲 التطبيق",
           title: "📲 احصل على تطبيق WaterTech Explained",
           apkTitle: "🤖 تطبيق Android الأصلي v2.3.15 (ملف APK مباشر · 60 MB)",
           apkSub: "27 مختبراً دون اتصال 100% · صوت أوفلاين بـ 6 لغات · كاميرا AI · تصدير 3D .DXF · حزمة دراسة وPDF مجانية.",
@@ -2373,11 +2365,10 @@
         if (nt) nt.textContent = c.note;
       }
 
-      // Always show Get APK button & Hero CTA bar on web browsers (hidden inside Tauri native Android app)
+      // Single unified header CTA (Android APK + Desktop PWA + iPhone Safari guide inside modal; hidden inside Tauri native app)
       if (!isNativeApp) {
         syncInstallLabel();
         if (btn) btn.style.display = "inline-flex";
-        if (heroBar) heroBar.style.display = "flex";
       }
 
       function openAppModal() {
@@ -2432,7 +2423,7 @@
     }
   </script>
   <script defer src="assets/theme.js?v=10"></script>
-  <script defer src="assets/i18n.js?v=49"></script>
+  <script defer src="assets/i18n.js?v=50"></script>
   <script defer src="assets/focus_audio.js?v=11"></script>
   <script defer src="assets/vip_hub.js?v=38"></script>
   <script defer src="assets/watertech_chat.js?v=46"></script>

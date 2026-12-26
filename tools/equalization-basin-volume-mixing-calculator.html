@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Equalization (EQ) Basin Volume, Peak Flow Shaving &amp; Coarse-Bubble Mixing Air Calculator | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/equalization-basin-volume-mixing-calculator.html" />
+  <meta name="description" content="Size wastewater Equalization (EQ) tank active volume, minimum heel submergence for pump NPSH, peak flow shaving ratio, and coarse-bubble aeration mixing demand (0.015 m³/m³·min)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/equalization-basin-volume-mixing-calculator.html" />
+  <meta property="og:title" content="Equalization (EQ) Basin Volume, Peak Flow Shaving &amp; Coarse-Bubble Mixing Air Calculator | WaterTech Explained" />
+  <meta property="og:description" content="Size wastewater Equalization (EQ) tank active volume, minimum heel submergence for pump NPSH, peak flow shaving ratio, and coarse-bubble aeration mixing demand (0.015 m³/m³·min)." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Equalization (EQ) Basin Volume, Peak Flow Shaving &amp; Coarse-Bubble Mixing Air Calculator | WaterTech Explained" />
+  <meta name="twitter:description" content="Size wastewater Equalization (EQ) tank active volume, minimum heel submergence for pump NPSH, peak flow shaving ratio, and coarse-bubble aeration mixing demand (0.015 m³/m³·min)." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="calc_common.css?v=3" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Equalization (EQ) Basin Volume, Peak Flow Shaving & Coarse-Bubble Mixing Air Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/equalization-basin-volume-mixing-calculator.html", "description": "Size wastewater Equalization (EQ) tank active volume, minimum heel submergence for pump NPSH, peak flow shaving ratio, and coarse-bubble aeration mixing demand (0.015 m³/m³·min).", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Engineering Calculators", "item": "https://watertechexplained.tech/tools/"}, {"@type": "ListItem", "position": 3, "name": "Equalization (EQ) Basin Volume, Peak Flow Shaving & Coarse-Bubble Mixing Air Calculator", "item": "https://watertechexplained.tech/tools/equalization-basin-volume-mixing-calculator.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why shouldn't fine-bubble diffusers be used in an Equalization Basin?", "acceptedAnswer": {"@type": "Answer", "text": "Raw wastewater carries grit, oil, and fibers while EQ water levels cycle up and down daily. Coarse-bubble stainless diffusers or submersible jet/propeller mixers resist clogging and pressure cycling far better."}}, {"@type": "Question", "name": "How much power does a submersible mixer need in an EQ basin?", "acceptedAnswer": {"@type": "Answer", "text": "Typically 5 to 10 W per m³ of tank volume for domestic wastewater (up to 12–15 W/m³ for heavy industrial solids)."}}, {"@type": "Question", "name": "Does an Equalization Basin reduce downstream clarifier and MBR cost?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — shaving a 2.5× diurnal peak down to 1.2× directly shrinks secondary clarifier area, MBR membrane modules, and UV/chlorine contact tanks by 30–50%."}}]}]}</script>
+</head>
+<body data-default-lang="en">
+<header class="topbar">
+  <div class="tb-group">
+    <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
+    <a class="tb-pill" href="index.html"><span class="t-en">← All 30 Calculators</span><span class="t-vi">← Tất cả 31 Công cụ tính</span></a>
+    <a class="tb-pill" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+  </div>
+  <div class="tb-group">
+    <button type="button" class="tb-pill" data-set-lang="en">EN</button>
+    <button type="button" class="tb-pill" data-set-lang="vi">VI</button>
+    <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
+    <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+    <a href="index.html"><span class="t-en">Engineering Calculators</span><span class="t-vi">Công cụ tính kỹ thuật</span></a> <span aria-hidden="true">/</span>
+    <span><span class="t-en">FLOW EQUALIZATION &amp; MIXING</span><span class="t-vi">BỂ ĐIỀU HÒA &amp; SỤC KHUẤY</span></span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge"><span class="t-en">● FREE ONLINE CALCULATOR · FLOW EQUALIZATION &amp; MIXING</span><span class="t-vi">● CÔNG CỤ TÍNH MIỄN PHÍ · BỂ ĐIỀU HÒA &amp; SỤC KHUẤY</span></div>
+    <h1><span class="t-en">Equalization (EQ) Basin Volume, Peak Flow Shaving &amp; Coarse-Bubble Mixing Air Calculator</span><span class="t-vi">Tính Thể Tích Bể Điều Hòa (EQ), Cắt Đỉnh Lưu Lượng &amp; Lưu Lượng Khí Sục Khuấy Trộn</span></h1>
+    <p class="hero-sub"><span class="t-en">Size wastewater Equalization (EQ) tank active volume, minimum heel submergence for pump NPSH, peak flow shaving ratio, and coarse-bubble aeration mixing demand (0.015 m³/m³·min).</span><span class="t-vi">Tính thể tích bể điều hòa lưu lượng và nồng độ (EQ), dung tích chết bảo vệ bơm, hệ số cắt đỉnh lưu lượng và lưu lượng khí sục khuấy trộn chống lắng cặn kỵ khí.</span></p>
+    <div class="formula-banner">V_EQ = (Q ÷ 24) × HRT  |  Q_air = V_EQ × 0.015 m³/(m³·min) × 60  |  Heel ≥ 15% V_EQ</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Calculator">
+    <div class="panel">
+      <h2><span class="t-en">⚙️ Design Inputs &amp; Quick Scenarios</span><span class="t-vi">⚙️ Thông số đầu vào &amp; Kịch bản mẫu</span></h2>
+      <div class="preset-row" role="group" aria-label="Presets"><button type="button" class="preset-btn active" data-preset="{&quot;flow&quot;: 500, &quot;hrt_h&quot;: 6.0, &quot;pf&quot;: 2.2, &quot;mix_rate&quot;: 0.015, &quot;depth&quot;: 4.0}">Hotel / Hospital EQ (500 m³/d · 6h)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 300, &quot;hrt_h&quot;: 12.0, &quot;pf&quot;: 3.0, &quot;mix_rate&quot;: 0.018, &quot;depth&quot;: 4.5}">Industrial Batch Shift EQ (12h HRT)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 500, &quot;hrt_h&quot;: 8.0, &quot;pf&quot;: 2.2, &quot;mix_rate&quot;: 0.006, &quot;depth&quot;: 4.0}">Under-Mixed Septic Trap (0.006!)</button></div>
+      <form id="wt-calc-form" data-calc="eq_basin_sizing" novalidate>
+        <fieldset class="calc-fs">
+          <legend><span class="t-en">Enter Plant / Exam Values</span><span class="t-vi">Nhập số liệu trạm / bài toán</span></legend>
+          <div class="field-grid"><div class="field"><label for="f-flow"><span class="t-en">Average Daily Flow Q (m³/d)</span><span class="t-vi">Lưu lượng trung bình ngày Q (m³/ngày)</span></label><input id="f-flow" name="flow" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="500" /></div>
+<div class="field"><label for="f-hrt_h"><span class="t-en">Design EQ Detention Time (hours)</span><span class="t-vi">Thời gian lưu bể điều hòa HRT (giờ)</span></label><input id="f-hrt_h" name="hrt_h" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="6.0" /><span class="hint"><span class="t-en">Domestic: 4–8 h · Batch industrial: 8–16 h</span><span class="t-vi">Sinh hoạt: 4–8 giờ · Công nghiệp theo ca: 8–16 giờ</span></span></div>
+<div class="field"><label for="f-pf"><span class="t-en">Diurnal Peak Flow Factor (PF)</span><span class="t-vi">Hệ số không điều hòa giờ K_h (PF)</span></label><input id="f-pf" name="pf" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="2.2" /></div>
+<div class="field"><label for="f-mix_rate"><span class="t-en">Air Mixing Intensity (m³/m³·min)</span><span class="t-vi">Cường độ sục khí khuấy (m³/m³·phút)</span></label><input id="f-mix_rate" name="mix_rate" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.015" /><span class="hint"><span class="t-en">Minimum non-settling: 0.010–0.015 m³/m³·min</span><span class="t-vi">Tối thiểu chống lắng cặn: 0.010–0.015</span></span></div>
+<div class="field"><label for="f-depth"><span class="t-en">Active Water Depth H (m)</span><span class="t-vi">Chiều sâu mực nước hữu ích H (m)</span></label><input id="f-depth" name="depth" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="4.0" /></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc"><span class="t-en">Recalculate</span><span class="t-vi">Tính ngay</span></button>
+          <button type="button" class="btn-sec" id="calc-copy-btn"><span class="t-en">📋 Copy Result Summary</span><span class="t-vi">📋 Sao chép kết quả</span></button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2><span class="t-en">📊 Engineering Output &amp; Diagnostic Check</span><span class="t-vi">📊 Kết quả tính toán &amp; Cảnh báo vận hành</span></h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Calculating…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3><span class="t-en">🎬 See This Exact Physics Animated Live at 60fps</span><span class="t-vi">🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</span></h3>
+      <p><span class="t-en">Drag sliders and watch particles, hydraulics, and process responses live inside <strong>Lab #21: Underground Tank Tetris &amp; EQ Basin Retrofit</strong> — plus download our 100% Free Study Pack &amp; 60 MB Offline Android App.</span><span class="t-vi">Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #21: Cải tạo trạm ngầm Tank Tetris &amp; Bể điều hòa</strong> — kèm bộ Study Pack ôn thi &amp; App Android chạy Offline 100%.</span></p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../simulations/tank_tetris_retrofit_lab.html"><span class="t-en">▶ Open Interactive Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a class="cta-btn gold" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Full Plant CAD &amp; BOQ</span><span class="t-vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</span></a>
+      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">📐 Worked Engineering Example &amp; Design Benchmarks</span><span class="t-vi">📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</span></h2>
+    <p><span class="t-en">A 500 m³/d hotel plant experiencing 2.2× morning peaks (45.8 m³/h) uses a 6-hour EQ basin (125 m³ active volume) to shave downstream feed down to a steady 24 m³/h. Coarse-bubble mixing at 0.015 m³/m³·min requires 113 Nm³/h of air to keep solids fresh and suspended.</span><span class="t-vi">Trạm khách sạn 500 m³/ngày có đỉnh giờ cao điểm sáng 2.2× (45.8 m³/h) dùng bể điều hòa 6 giờ (125 m³) cắt đỉnh xuống bơm đều 24 m³/h. Sục khí đĩa thô ở 0.015 m³/m³·phút cần 113 Nm³/h để giữ cặn lơ lửng không bị thối kỵ khí.</span></p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap"><span class="t-en">Reference Design Criteria (Metcalf &amp; Eddy 5th Ed / WEF MOP 8 / US EPA / AWWA)</span><span class="t-vi">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</span></caption>
+        <thead><tr><th>Parameter</th><th>Design Range</th><th>Engineering Note</th></tr></thead>
+        <tbody><tr><th>Municipal EQ Detention</th><td class="mono" data-label="Design Range">4 – 8 hours (15–25% Q)</td><td data-label="Engineering Note">Smooths morning/evening diurnal peaks</td></tr>
+<tr><th>Industrial Batch EQ</th><td class="mono" data-label="Design Range">8 – 24 hours</td><td data-label="Engineering Note">Buffers pH, temperature, and COD shock loads</td></tr>
+<tr><th>Coarse-Bubble Mixing Rate</th><td class="mono" data-label="Design Range">0.010 – 0.015 m³/m³·min</td><td data-label="Engineering Note">Or submersible mixer power: 5–10 W/m³</td></tr>
+<tr><th>Minimum Pump Heel</th><td class="mono" data-label="Design Range">≥ 15–20% depth (≥ 0.6 m)</td><td data-label="Engineering Note">Protects transfer pump NPSHa and submergence</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3><span class="t-en">⚠️ Common Field &amp; Licensing Exam Traps</span><span class="t-vi">⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</span></h3>
+    <ul class="t-en"><li>Using fine-bubble EPDM membrane diffusers inside raw unscreened EQ tanks: rags, hair, and fluctuating water levels tear membranes and foul pores — use coarse-bubble diffusers or submersible mixers!</li><li>Pumping the EQ tank completely empty causes suction vortexing and air-binding in transfer pumps — reserve 15–20% minimum heel depth.</li><li>Under-aerating EQ basins below 0.010 m³/m³·min turns the tank into a septic H₂S odor source.</li></ul>
+    <ul class="t-vi"><li>Lắp đĩa sục khí tinh EPDM trong bể điều hòa thô: tóc, cặn rác và mực nước lên xuống sẽ nhanh chóng làm rách và nghẹt đĩa — nên dùng ống khoan lỗ / đĩa khí thô hoặc máy khuấy chìm!</li><li>Hút cạn sát đáy bể điều hòa gây xoáy khí và cháy/xâm thực bơm — luôn giữ mực nước chết tối thiểu 15–20%.</li><li>Sục khuấy yếu (&lt; 0.010 m³/m³·phút) làm lắng cặn hữu cơ và phát sinh mùi H₂S rất nặng.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">❓ Frequently Asked Engineering Questions</span><span class="t-vi">❓ Câu hỏi kỹ thuật thường gặp (FAQ)</span></h2>
+    <details class="faq"><summary>Why shouldn&#x27;t fine-bubble diffusers be used in an Equalization Basin?</summary><p>Raw wastewater carries grit, oil, and fibers while EQ water levels cycle up and down daily. Coarse-bubble stainless diffusers or submersible jet/propeller mixers resist clogging and pressure cycling far better.</p></details>
+<details class="faq"><summary>How much power does a submersible mixer need in an EQ basin?</summary><p>Typically 5 to 10 W per m³ of tank volume for domestic wastewater (up to 12–15 W/m³ for heavy industrial solids).</p></details>
+<details class="faq"><summary>Does an Equalization Basin reduce downstream clarifier and MBR cost?</summary><p>Yes — shaving a 2.5× diurnal peak down to 1.2× directly shrinks secondary clarifier area, MBR membrane modules, and UV/chlorine contact tanks by 30–50%.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">🔗 Related Wastewater Engineering Calculators</span><span class="t-vi">🔗 Công cụ tính toán liên quan</span></h2>
+    <div class="related-grid"><a class="rel-link" href="sbr-cycle-decanter-sizing-calculator.html"><span class="t-en">SBR (Sequencing Batch Reactor) Volume, Cycle Timing &amp; Decanter Sizing Calculator →</span><span class="t-vi">Tính Thể Tích Bể SBR, Chu Kỳ Mẻ (Fill/React/Settle/Decant) &amp; Lưu Lượng Decanter →</span></a>
+<a class="rel-link" href="blower-aeration-sotr-kw-calculator.html"><span class="t-en">Aeration Blower AOTR/SOTR, Airflow (Nm³/h) &amp; Shaft Power (kW) Calculator →</span><span class="t-vi">Tính Lưu Lượng Máy Thổi Khí (Nm³/h), AOTR/SOTR &amp; Công Suất Điện (kW) →</span></a>
+<a class="rel-link" href="pump-npsh-water-hammer-vfd-calculator.html"><span class="t-en">Pump NPSHa Cavitation, Joukowsky Water Hammer (ΔP) &amp; VFD Affinity Calculator →</span><span class="t-vi">Tính Xâm Thực Bơm (NPSHa), Xung Áp Búa Nước Joukowsky &amp; Biến Tần VFD →</span></a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Free Engineering Workbench (27 Interactive Labs · 30 Calculators · 6 Languages)</span>
+    <span><a href="../index.html">Labs Home</a> · <a href="index.html">All Calculators</a> · <a href="../study_pack.html">Free Study Pack</a> · <a href="../privacy.html">Privacy</a></span>
+  </footer>
+</main>
+<script defer src="calc_engine.js?v=2"></script>
+</body>
+</html>

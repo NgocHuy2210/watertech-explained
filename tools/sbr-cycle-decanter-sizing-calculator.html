@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>SBR (Sequencing Batch Reactor) Volume, Cycle Timing &amp; Decanter Sizing Calculator | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/sbr-cycle-decanter-sizing-calculator.html" />
+  <meta name="description" content="Size Sequencing Batch Reactor (SBR) active tank volume, fill ratio, clear-water safety buffer above settled sludge blanket (SVI check), and peak decanter discharge rate." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/sbr-cycle-decanter-sizing-calculator.html" />
+  <meta property="og:title" content="SBR (Sequencing Batch Reactor) Volume, Cycle Timing &amp; Decanter Sizing Calculator | WaterTech Explained" />
+  <meta property="og:description" content="Size Sequencing Batch Reactor (SBR) active tank volume, fill ratio, clear-water safety buffer above settled sludge blanket (SVI check), and peak decanter discharge rate." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SBR (Sequencing Batch Reactor) Volume, Cycle Timing &amp; Decanter Sizing Calculator | WaterTech Explained" />
+  <meta name="twitter:description" content="Size Sequencing Batch Reactor (SBR) active tank volume, fill ratio, clear-water safety buffer above settled sludge blanket (SVI check), and peak decanter discharge rate." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="calc_common.css?v=3" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "SBR (Sequencing Batch Reactor) Volume, Cycle Timing & Decanter Sizing Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/sbr-cycle-decanter-sizing-calculator.html", "description": "Size Sequencing Batch Reactor (SBR) active tank volume, fill ratio, clear-water safety buffer above settled sludge blanket (SVI check), and peak decanter discharge rate.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Engineering Calculators", "item": "https://watertechexplained.tech/tools/"}, {"@type": "ListItem", "position": 3, "name": "SBR (Sequencing Batch Reactor) Volume, Cycle Timing & Decanter Sizing Calculator", "item": "https://watertechexplained.tech/tools/sbr-cycle-decanter-sizing-calculator.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is decanter flow rate so much higher than average plant flow?", "acceptedAnswer": {"@type": "Answer", "text": "Because an entire 6-hour batch of water must be discharged in just 45–60 minutes during the Decant phase, creating a 3×–5× hydraulic surge downstream."}}, {"@type": "Question", "name": "Do SBR plants need a secondary clarifier or RAS pumps?", "acceptedAnswer": {"@type": "Answer", "text": "No — biological reaction and quiescent settling happen inside the exact same basin separated in time rather than space, eliminating external clarifiers and RAS loops."}}, {"@type": "Question", "name": "What minimum clear-water buffer prevents sludge washout during decanting?", "acceptedAnswer": {"@type": "Answer", "text": "Maintain at least 0.60 m (2 ft) of clear supernatant between the lowest decanter intake elevation and the top of the settled sludge blanket at design SVI."}}]}]}</script>
+</head>
+<body data-default-lang="en">
+<header class="topbar">
+  <div class="tb-group">
+    <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
+    <a class="tb-pill" href="index.html"><span class="t-en">← All 30 Calculators</span><span class="t-vi">← Tất cả 31 Công cụ tính</span></a>
+    <a class="tb-pill" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+  </div>
+  <div class="tb-group">
+    <button type="button" class="tb-pill" data-set-lang="en">EN</button>
+    <button type="button" class="tb-pill" data-set-lang="vi">VI</button>
+    <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
+    <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+    <a href="index.html"><span class="t-en">Engineering Calculators</span><span class="t-vi">Công cụ tính kỹ thuật</span></a> <span aria-hidden="true">/</span>
+    <span><span class="t-en">BATCH BIOLOGICAL DESIGN</span><span class="t-vi">THIẾT KẾ BỂ MẺ SBR</span></span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge"><span class="t-en">● FREE ONLINE CALCULATOR · BATCH BIOLOGICAL DESIGN</span><span class="t-vi">● CÔNG CỤ TÍNH MIỄN PHÍ · THIẾT KẾ BỂ MẺ SBR</span></div>
+    <h1><span class="t-en">SBR (Sequencing Batch Reactor) Volume, Cycle Timing &amp; Decanter Sizing Calculator</span><span class="t-vi">Tính Thể Tích Bể SBR, Chu Kỳ Mẻ (Fill/React/Settle/Decant) &amp; Lưu Lượng Decanter</span></h1>
+    <p class="hero-sub"><span class="t-en">Size Sequencing Batch Reactor (SBR) active tank volume, fill ratio, clear-water safety buffer above settled sludge blanket (SVI check), and peak decanter discharge rate.</span><span class="t-vi">Tính thể tích bể phản ứng theo mẻ SBR, tỷ lệ nạp nước, lớp đệm nước trong an toàn phía trên mặt bùn lắng theo SVI và lưu lượng thiết bị thu nước Decanter.</span></p>
+    <div class="formula-banner">V_fill = Q / (N · Cycles/d)  |  V_tank = V_fill / FillRatio  |  Q_decant = V_fill / t_decant</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Calculator">
+    <div class="panel">
+      <h2><span class="t-en">⚙️ Design Inputs &amp; Quick Scenarios</span><span class="t-vi">⚙️ Thông số đầu vào &amp; Kịch bản mẫu</span></h2>
+      <div class="preset-row" role="group" aria-label="Presets"><button type="button" class="preset-btn active" data-preset="{&quot;flow&quot;: 500, &quot;n_tanks&quot;: 2, &quot;cycle_h&quot;: 6, &quot;decant_h&quot;: 1.0, &quot;mlss&quot;: 3500, &quot;svi&quot;: 120, &quot;fill_ratio&quot;: 0.35, &quot;depth&quot;: 4.5}">2-Tank 500 m³/d SBR (6h Cycle)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 500, &quot;n_tanks&quot;: 2, &quot;cycle_h&quot;: 6, &quot;decant_h&quot;: 1.0, &quot;mlss&quot;: 4200, &quot;svi&quot;: 190, &quot;fill_ratio&quot;: 0.45, &quot;depth&quot;: 4.5}">High-SVI Bulking Risk (SVI 190)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 2000, &quot;n_tanks&quot;: 3, &quot;cycle_h&quot;: 4, &quot;decant_h&quot;: 0.75, &quot;mlss&quot;: 3200, &quot;svi&quot;: 110, &quot;fill_ratio&quot;: 0.3, &quot;depth&quot;: 5.0}">3-Tank Municipal 2,000 m³/d (4h)</button></div>
+      <form id="wt-calc-form" data-calc="sbr_sizing" novalidate>
+        <fieldset class="calc-fs">
+          <legend><span class="t-en">Enter Plant / Exam Values</span><span class="t-vi">Nhập số liệu trạm / bài toán</span></legend>
+          <div class="field-grid"><div class="field"><label for="f-flow"><span class="t-en">Daily Flow Q (m³/d)</span><span class="t-vi">Lưu lượng ngày Q (m³/ngày)</span></label><input id="f-flow" name="flow" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="500" /></div>
+<div class="field"><label for="f-n_tanks"><span class="t-en">Number of SBR Basins</span><span class="t-vi">Số bể SBR song song</span></label><input id="f-n_tanks" name="n_tanks" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="2" /></div>
+<div class="field"><label for="f-cycle_h"><span class="t-en">Total Cycle Length (hours)</span><span class="t-vi">Thời gian 1 chu kỳ mẻ (giờ)</span></label><input id="f-cycle_h" name="cycle_h" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="6" /><span class="hint"><span class="t-en">Typical: 4, 6, or 8 h</span><span class="t-vi">Thường 4, 6 hoặc 8 giờ</span></span></div>
+<div class="field"><label for="f-decant_h"><span class="t-en">Decant Phase Duration (hours)</span><span class="t-vi">Thời gian xả nước Decant (giờ)</span></label><input id="f-decant_h" name="decant_h" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1.0" /></div>
+<div class="field"><label for="f-mlss"><span class="t-en">Design MLSS at Top Water (mg/L)</span><span class="t-vi">Nồng độ MLSS mực nước cao (mg/L)</span></label><input id="f-mlss" name="mlss" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="3500" /></div>
+<div class="field"><label for="f-svi"><span class="t-en">Design SVI (mL/g)</span><span class="t-vi">Chỉ số bùn thiết kế SVI (mL/g)</span></label><input id="f-svi" name="svi" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="120" /><span class="hint"><span class="t-en">Use 120–150 mL/g for safe decant margin</span><span class="t-vi">Nên lấy 120–150 mL/g để dự phòng</span></span></div>
+<div class="field"><label for="f-fill_ratio"><span class="t-en">Fill Ratio (V_fill / V_tank)</span><span class="t-vi">Tỷ lệ nạp nước (V_fill / V_tank)</span></label><input id="f-fill_ratio" name="fill_ratio" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.35" /><span class="hint"><span class="t-en">Typical safe range: 0.25–0.40</span><span class="t-vi">Dải an toàn: 0.25–0.40</span></span></div>
+<div class="field"><label for="f-depth"><span class="t-en">Top Water Depth H (m)</span><span class="t-vi">Chiều sâu mực nước tối đa H (m)</span></label><input id="f-depth" name="depth" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="4.5" /></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc"><span class="t-en">Recalculate</span><span class="t-vi">Tính ngay</span></button>
+          <button type="button" class="btn-sec" id="calc-copy-btn"><span class="t-en">📋 Copy Result Summary</span><span class="t-vi">📋 Sao chép kết quả</span></button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2><span class="t-en">📊 Engineering Output &amp; Diagnostic Check</span><span class="t-vi">📊 Kết quả tính toán &amp; Cảnh báo vận hành</span></h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Calculating…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3><span class="t-en">🎬 See This Exact Physics Animated Live at 60fps</span><span class="t-vi">🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</span></h3>
+      <p><span class="t-en">Drag sliders and watch particles, hydraulics, and process responses live inside <strong>Lab #04: Aerobic vs. Anoxic vs. Anaerobic Zones</strong> — plus download our 100% Free Study Pack &amp; 60 MB Offline Android App.</span><span class="t-vi">Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #04: Bản chất Hiếu khí · Thiếu khí · Kỵ khí</strong> — kèm bộ Study Pack ôn thi &amp; App Android chạy Offline 100%.</span></p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../simulations/oxygen_zones_triad.html"><span class="t-en">▶ Open Interactive Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a class="cta-btn gold" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Full Plant CAD &amp; BOQ</span><span class="t-vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</span></a>
+      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">📐 Worked Engineering Example &amp; Design Benchmarks</span><span class="t-vi">📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</span></h2>
+    <p><span class="t-en">For 500 m³/d across 2 SBR tanks on a 6-hour cycle (4 cycles/day/tank), each batch fill is 62.5 m³. At a 0.35 fill ratio, each tank needs 179 m³ active volume; decanting in 1.0 h sets peak decanter &amp; downstream disinfection capacity at 62.5 m³/h.</span><span class="t-vi">Với 500 m³/ngày chia 2 bể SBR chạy chu kỳ 6 giờ (4 mẻ/ngày/bể), mỗi mẻ nạp 62.5 m³. Ở tỷ lệ nạp 0.35, mỗi bể cần 179 m³; xả trong 1 giờ yêu cầu Decanter và bể khử trùng sau đó chịu được đỉnh 62.5 m³/h.</span></p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap"><span class="t-en">Reference Design Criteria (Metcalf &amp; Eddy 5th Ed / WEF MOP 8 / US EPA / AWWA)</span><span class="t-vi">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</span></caption>
+        <thead><tr><th>Parameter</th><th>Design Range</th><th>Engineering Note</th></tr></thead>
+        <tbody><tr><th>Fill Ratio (V_fill / V_tot)</th><td class="mono" data-label="Design Range">0.25 – 0.40</td><td data-label="Engineering Note">Higher ratios shrink tank volume but risk blanket carryover</td></tr>
+<tr><th>Clear-Water Decant Buffer</th><td class="mono" data-label="Design Range">≥ 0.60 m (2.0 ft)</td><td data-label="Engineering Note">Vertical clearance between low-water decanter weir &amp; sludge blanket</td></tr>
+<tr><th>Standard 4–6 h Cycle Split</th><td class="mono" data-label="Design Range">50% React · 25% Settle</td><td data-label="Engineering Note">15–20% Decant + 5–10% Idle / WAS wasting</td></tr>
+<tr><th>Downstream Sizing Rule</th><td class="mono" data-label="Design Range">Q_design = Q_decanter</td><td data-label="Engineering Note">Always size chlorine/UV/filtration for peak decant rate</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3><span class="t-en">⚠️ Common Field &amp; Licensing Exam Traps</span><span class="t-vi">⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</span></h3>
+    <ul class="t-en"><li>Sizing downstream UV or chlorine contact tanks for average flow (20.8 m³/h) instead of peak decanter discharge rate (62.5 m³/h = 3× higher!).</li><li>Ignoring high-SVI expansion: if SVI climbs to 180 mL/g at 4,000 mg/L MLSS, the settled blanket swallows 72% of depth and solids wash right into the decanter.</li><li>Using only 1 SBR tank without an upstream Equalization Basin when influent arrives continuously 24/7.</li></ul>
+    <ul class="t-vi"><li>Thiết kế bể khử trùng/lọc sau SBR theo lưu lượng trung bình thay vì lưu lượng đỉnh lúc xả Decanter (thường gấp 3–4 lần lưu lượng trung bình!).</li><li>Quên kiểm tra chiều cao lớp đệm nước trong tối thiểu ≥ 0.6 m trên mặt bùn lắng ở kịch bản SVI xấu (150–180 mL/g).</li><li>Chỉ làm 1 bể SBR nhưng không có bể điều hòa đủ lớn để chứa nước trong lúc bể đang lắng và xả.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">❓ Frequently Asked Engineering Questions</span><span class="t-vi">❓ Câu hỏi kỹ thuật thường gặp (FAQ)</span></h2>
+    <details class="faq"><summary>Why is decanter flow rate so much higher than average plant flow?</summary><p>Because an entire 6-hour batch of water must be discharged in just 45–60 minutes during the Decant phase, creating a 3×–5× hydraulic surge downstream.</p></details>
+<details class="faq"><summary>Do SBR plants need a secondary clarifier or RAS pumps?</summary><p>No — biological reaction and quiescent settling happen inside the exact same basin separated in time rather than space, eliminating external clarifiers and RAS loops.</p></details>
+<details class="faq"><summary>What minimum clear-water buffer prevents sludge washout during decanting?</summary><p>Maintain at least 0.60 m (2 ft) of clear supernatant between the lowest decanter intake elevation and the top of the settled sludge blanket at design SVI.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">🔗 Related Wastewater Engineering Calculators</span><span class="t-vi">🔗 Công cụ tính toán liên quan</span></h2>
+    <div class="related-grid"><a class="rel-link" href="svi-fm-ratio-sludge-age-calculator.html"><span class="t-en">SVI, F/M Ratio, SRT (MCRT) &amp; Activated Sludge Calculator →</span><span class="t-vi">Tính Chỉ Số Bùn SVI, Tỷ Lệ F/M, Tuổi Bùn SRT (MCRT) &amp; HRT →</span></a>
+<a class="rel-link" href="equalization-basin-volume-mixing-calculator.html"><span class="t-en">Equalization (EQ) Basin Volume, Peak Flow Shaving &amp; Coarse-Bubble Mixing Air Calculator →</span><span class="t-vi">Tính Thể Tích Bể Điều Hòa (EQ), Cắt Đỉnh Lưu Lượng &amp; Lưu Lượng Khí Sục Khuấy Trộn →</span></a>
+<a class="rel-link" href="blower-aeration-sotr-kw-calculator.html"><span class="t-en">Aeration Blower AOTR/SOTR, Airflow (Nm³/h) &amp; Shaft Power (kW) Calculator →</span><span class="t-vi">Tính Lưu Lượng Máy Thổi Khí (Nm³/h), AOTR/SOTR &amp; Công Suất Điện (kW) →</span></a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Free Engineering Workbench (27 Interactive Labs · 30 Calculators · 6 Languages)</span>
+    <span><a href="../index.html">Labs Home</a> · <a href="index.html">All Calculators</a> · <a href="../study_pack.html">Free Study Pack</a> · <a href="../privacy.html">Privacy</a></span>
+  </footer>
+</main>
+<script defer src="calc_engine.js?v=2"></script>
+</body>
+</html>

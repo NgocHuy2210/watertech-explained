@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Chemical Phosphorus Removal (FeCl₃ / Alum) Molar Ratio &amp; Chemical Sludge Calculator | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/chemical-phosphorus-removal-alum-ferric-calculator.html" />
+  <meta name="description" content="Calculate exact Ferric Chloride (40%) or Liquid Alum (48%) chemical dosing for Total Phosphorus removal (&lt; 1.0 or &lt; 0.5 mg/L), alkalinity demand, and extra chemical sludge mass." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/chemical-phosphorus-removal-alum-ferric-calculator.html" />
+  <meta property="og:title" content="Chemical Phosphorus Removal (FeCl₃ / Alum) Molar Ratio &amp; Chemical Sludge Calculator | WaterTech Explained" />
+  <meta property="og:description" content="Calculate exact Ferric Chloride (40%) or Liquid Alum (48%) chemical dosing for Total Phosphorus removal (&lt; 1.0 or &lt; 0.5 mg/L), alkalinity demand, and extra chemical sludge mass." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Chemical Phosphorus Removal (FeCl₃ / Alum) Molar Ratio &amp; Chemical Sludge Calculator | WaterTech Explained" />
+  <meta name="twitter:description" content="Calculate exact Ferric Chloride (40%) or Liquid Alum (48%) chemical dosing for Total Phosphorus removal (&lt; 1.0 or &lt; 0.5 mg/L), alkalinity demand, and extra chemical sludge mass." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="calc_common.css?v=3" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Chemical Phosphorus Removal (FeCl₃ / Alum) Molar Ratio & Chemical Sludge Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/chemical-phosphorus-removal-alum-ferric-calculator.html", "description": "Calculate exact Ferric Chloride (40%) or Liquid Alum (48%) chemical dosing for Total Phosphorus removal (< 1.0 or < 0.5 mg/L), alkalinity demand, and extra chemical sludge mass.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Engineering Calculators", "item": "https://watertechexplained.tech/tools/"}, {"@type": "ListItem", "position": 3, "name": "Chemical Phosphorus Removal (FeCl₃ / Alum) Molar Ratio & Chemical Sludge Calculator", "item": "https://watertechexplained.tech/tools/chemical-phosphorus-removal-alum-ferric-calculator.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why do you need more than 1 mole of Iron or Aluminum per mole of Phosphorus?", "acceptedAnswer": {"@type": "Answer", "text": "At neutral wastewater pH (6.5–7.5), OH⁻ ions compete strongly with PO₄³⁻, converting excess Fe³⁺ or Al³⁺ into metal hydroxide precipitates — especially as residual P approaches < 0.5 mg/L."}}, {"@type": "Question", "name": "Where is the best point to dose FeCl₃ or Alum?", "acceptedAnswer": {"@type": "Answer", "text": "Multi-point dosing works best: partial dose before primary/secondary settling for bulk removal, plus a small polishing trim ahead of tertiary filters for < 0.3 mg/L permits."}}, {"@type": "Question", "name": "Does Ferric Chloride hurt UV disinfection?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — excess dissolved iron absorbs 254 nm UV light and coats quartz sleeves rapidly, so avoid over-dosing FeCl₃ right before a UV channel."}}]}]}</script>
+</head>
+<body data-default-lang="en">
+<header class="topbar">
+  <div class="tb-group">
+    <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
+    <a class="tb-pill" href="index.html"><span class="t-en">← All 30 Calculators</span><span class="t-vi">← Tất cả 31 Công cụ tính</span></a>
+    <a class="tb-pill" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+  </div>
+  <div class="tb-group">
+    <button type="button" class="tb-pill" data-set-lang="en">EN</button>
+    <button type="button" class="tb-pill" data-set-lang="vi">VI</button>
+    <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
+    <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+    <a href="index.html"><span class="t-en">Engineering Calculators</span><span class="t-vi">Công cụ tính kỹ thuật</span></a> <span aria-hidden="true">/</span>
+    <span><span class="t-en">PHOSPHORUS PRECIPITATION</span><span class="t-vi">KHỬ PHỐT-PHO HÓA LÝ</span></span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge"><span class="t-en">● FREE ONLINE CALCULATOR · PHOSPHORUS PRECIPITATION</span><span class="t-vi">● CÔNG CỤ TÍNH MIỄN PHÍ · KHỬ PHỐT-PHO HÓA LÝ</span></div>
+    <h1><span class="t-en">Chemical Phosphorus Removal (FeCl₃ / Alum) Molar Ratio &amp; Chemical Sludge Calculator</span><span class="t-vi">Tính Khử Tổng Phốt-pho Hóa Lý (FeCl₃ / Phèn Nhôm), Tỷ Lệ Mol Me:P &amp; Bùn Phát Sinh</span></h1>
+    <p class="hero-sub"><span class="t-en">Calculate exact Ferric Chloride (40%) or Liquid Alum (48%) chemical dosing for Total Phosphorus removal (&lt; 1.0 or &lt; 0.5 mg/L), alkalinity demand, and extra chemical sludge mass.</span><span class="t-vi">Tính chính xác liều lượng châm Phèn Sắt FeCl₃ (40%) hoặc Phèn Nhôm Alum (48%) để khử Phốt-pho xuống dưới 1.0 hoặc 0.5 mg/L, kèm độ kiềm tiêu thụ và lượng bùn hóa lý phát sinh.</span></p>
+    <div class="formula-banner">Mol Me = (Me:P) × Mol P_rem  |  1 mol P (31 g) needs 1.5–2.5 mol Fe³⁺ or Al³⁺</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Calculator">
+    <div class="panel">
+      <h2><span class="t-en">⚙️ Design Inputs &amp; Quick Scenarios</span><span class="t-vi">⚙️ Thông số đầu vào &amp; Kịch bản mẫu</span></h2>
+      <div class="preset-row" role="group" aria-label="Presets"><button type="button" class="preset-btn active" data-preset="{&quot;flow&quot;: 1000, &quot;p_in&quot;: 7.0, &quot;p_out&quot;: 0.8, &quot;chem&quot;: &quot;fecl3&quot;}">FeCl₃ 40% to TP &lt; 0.8 mg/L (1,000 m³/d)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 1000, &quot;p_in&quot;: 6.0, &quot;p_out&quot;: 0.3, &quot;chem&quot;: &quot;fecl3&quot;}">Ultra-Low TP &lt; 0.3 mg/L (Lake Limit)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 1000, &quot;p_in&quot;: 7.0, &quot;p_out&quot;: 1.0, &quot;chem&quot;: &quot;alum&quot;}">Liquid Alum 48% to TP &lt; 1.0 mg/L</button></div>
+      <form id="wt-calc-form" data-calc="chem_p_removal" novalidate>
+        <fieldset class="calc-fs">
+          <legend><span class="t-en">Enter Plant / Exam Values</span><span class="t-vi">Nhập số liệu trạm / bài toán</span></legend>
+          <div class="field-grid"><div class="field"><label for="f-flow"><span class="t-en">Flow Rate Q (m³/d)</span><span class="t-vi">Lưu lượng nước thải Q (m³/ngày)</span></label><input id="f-flow" name="flow" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1000" /></div>
+<div class="field"><label for="f-p_in"><span class="t-en">Influent Soluble Phosphorus P (mg/L)</span><span class="t-vi">Tổng Phốt-pho đầu vào (mg/L)</span></label><input id="f-p_in" name="p_in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="7.0" /></div>
+<div class="field"><label for="f-p_out"><span class="t-en">Target Effluent TP (mg/L)</span><span class="t-vi">Tổng Phốt-pho mục tiêu đầu ra (mg/L)</span></label><input id="f-p_out" name="p_out" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.8" /><span class="hint"><span class="t-en">Lower targets (&lt;0.5) require higher Me:P ratio!</span><span class="t-vi">Mục tiêu càng sâu (&lt;0.5) tỷ lệ mol Me:P càng tăng!</span></span></div>
+<div class="field"><label for="f-chem"><span class="t-en">Metal Coagulant</span><span class="t-vi">Hóa chất kết tủa Phốt-pho</span></label><select id="f-chem" name="chem"><option value="fecl3">Ferric Chloride (FeCl₃ · 40% liquid)</option><option value="alum">Aluminum Sulfate (Alum · 48% liquid)</option></select></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc"><span class="t-en">Recalculate</span><span class="t-vi">Tính ngay</span></button>
+          <button type="button" class="btn-sec" id="calc-copy-btn"><span class="t-en">📋 Copy Result Summary</span><span class="t-vi">📋 Sao chép kết quả</span></button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2><span class="t-en">📊 Engineering Output &amp; Diagnostic Check</span><span class="t-vi">📊 Kết quả tính toán &amp; Cảnh báo vận hành</span></h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Calculating…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3><span class="t-en">🎬 See This Exact Physics Animated Live at 60fps</span><span class="t-vi">🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</span></h3>
+      <p><span class="t-en">Drag sliders and watch particles, hydraulics, and process responses live inside <strong>Lab #26: Coagulation Chemistry &amp; 60° Lamella Settling</strong> — plus download our 100% Free Study Pack &amp; 60 MB Offline Android App.</span><span class="t-vi">Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #26: Hóa lý Keo tụ &amp; Bể lắng tấm nghiêng Lamella 60°</strong> — kèm bộ Study Pack ôn thi &amp; App Android chạy Offline 100%.</span></p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../simulations/coagulation_lamella_lab.html"><span class="t-en">▶ Open Interactive Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a class="cta-btn gold" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Full Plant CAD &amp; BOQ</span><span class="t-vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</span></a>
+      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">📐 Worked Engineering Example &amp; Design Benchmarks</span><span class="t-vi">📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</span></h2>
+    <p><span class="t-en">Removing 6.2 mg/L P across 1,000 m³/d (6.2 kg P/d) to hit 0.8 mg/L requires a practical Fe:P molar ratio of ~1.8 (not 1.0!) due to competing Fe(OH)₃ formation: 146 kg/d of 40% FeCl₃ solution, adding +47 kg/d of dry chemical sludge.</span><span class="t-vi">Khử 6.2 mg/L P cho 1.000 m³/ngày (6.2 kg P/ngày) xuống 0.8 mg/L cần tỷ lệ mol thực tế Fe:P ≈ 1.8 (không phải 1.0!) do phản ứng cạnh tranh tạo Fe(OH)₃: cần 146 kg/ngày dung dịch FeCl₃ 40%, sinh thêm +47 kg/ngày bùn khô hóa lý.</span></p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap"><span class="t-en">Reference Design Criteria (Metcalf &amp; Eddy 5th Ed / WEF MOP 8 / US EPA / AWWA)</span><span class="t-vi">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</span></caption>
+        <thead><tr><th>Parameter</th><th>Design Range</th><th>Engineering Note</th></tr></thead>
+        <tbody><tr><th>Target TP = 1.0 mg/L</th><td class="mono" data-label="Design Range">Me:P = 1.4 – 1.8 mol/mol</td><td data-label="Engineering Note">Co-precipitation directly in aeration/clarifier</td></tr>
+<tr><th>Target TP = 0.5 mg/L</th><td class="mono" data-label="Design Range">Me:P = 2.0 – 2.5 mol/mol</td><td data-label="Engineering Note">Often paired with tertiary filtration</td></tr>
+<tr><th>Optimal Precipitation pH</th><td class="mono" data-label="Design Range">Fe³⁺: 5.5–7.5 · Al³⁺: 6.0–7.0</td><td data-label="Engineering Note">Minimum metal-phosphate solubility window</td></tr>
+<tr><th>Extra Chemical Sludge</th><td class="mono" data-label="Design Range">4–8 kg DS per kg P removed</td><td data-label="Engineering Note">Heavier &amp; dewaters better than pure WAS</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3><span class="t-en">⚠️ Common Field &amp; Licensing Exam Traps</span><span class="t-vi">⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</span></h3>
+    <ul class="t-en"><li>Using theoretical 1:1 Me:P stoichiometry: competing metal hydroxide formation demands 1.5–1.8 mol/mol for 1 mg/L TP and 2.2–2.5+ mol/mol below 0.5 mg/L!</li><li>Forgetting the extra 25–40% chemical sludge mass when sizing clarifiers and dewatering presses.</li><li>Over-dosing Ferric/Alum in low-alkalinity water strips carbonate buffer and crashes nitrification pH.</li></ul>
+    <ul class="t-vi"><li>Dùng tỷ lệ mol lý thuyết 1:1 sẽ không bao giờ đạt ngưỡng TP &lt; 1 mg/L do kim loại phản ứng cạnh tranh tạo kết tủa hydroxit!</li><li>Quên cộng lượng bùn hóa lý FePO₄/Fe(OH)₃ tăng thêm 25–40% vào tải thiết kế máy ép bùn.</li><li>Châm FeCl₃/Alum đậm đặc vào nước độ kiềm thấp làm sụt pH và ảnh hưởng quá trình Nitrat hóa.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">❓ Frequently Asked Engineering Questions</span><span class="t-vi">❓ Câu hỏi kỹ thuật thường gặp (FAQ)</span></h2>
+    <details class="faq"><summary>Why do you need more than 1 mole of Iron or Aluminum per mole of Phosphorus?</summary><p>At neutral wastewater pH (6.5–7.5), OH⁻ ions compete strongly with PO₄³⁻, converting excess Fe³⁺ or Al³⁺ into metal hydroxide precipitates — especially as residual P approaches &lt; 0.5 mg/L.</p></details>
+<details class="faq"><summary>Where is the best point to dose FeCl₃ or Alum?</summary><p>Multi-point dosing works best: partial dose before primary/secondary settling for bulk removal, plus a small polishing trim ahead of tertiary filters for &lt; 0.3 mg/L permits.</p></details>
+<details class="faq"><summary>Does Ferric Chloride hurt UV disinfection?</summary><p>Yes — excess dissolved iron absorbs 254 nm UV light and coats quartz sleeves rapidly, so avoid over-dosing FeCl₃ right before a UV channel.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">🔗 Related Wastewater Engineering Calculators</span><span class="t-vi">🔗 Công cụ tính toán liên quan</span></h2>
+    <div class="related-grid"><a class="rel-link" href="lamella-clarifier-sor-sizing-calculator.html"><span class="t-en">60° Lamella Inclined-Plate Clarifier Area (Hazen), SOR &amp; PAC Dosing Calculator →</span><span class="t-vi">Tính Bể Lắng Tấm Nghiêng Lamella 60° (Hazen A_eff), SOR &amp; Liều PAC →</span></a>
+<a class="rel-link" href="alkalinity-nitrification-714-calculator.html"><span class="t-en">7.14 Alkalinity Consumption, Denitrification Recovery &amp; Soda Ash Dosing Calculator →</span><span class="t-vi">Tính Độ Kiềm Nitrat Hóa (7.14), Hồi Kiềm Anoxic (3.57) &amp; Châm Soda Ash →</span></a>
+<a class="rel-link" href="sludge-dewatering-99-to-80-polymer-calculator.html"><span class="t-en">Sludge Dewatering Volume Reduction (99% → 80% Paradox) &amp; Polymer Dose Calculator →</span><span class="t-vi">Tính Nghịch Lý Ép Bùn 99% → 80% (Giảm 20× Thể Tích), Bánh Bùn &amp; Liều Polymer →</span></a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Free Engineering Workbench (27 Interactive Labs · 30 Calculators · 6 Languages)</span>
+    <span><a href="../index.html">Labs Home</a> · <a href="index.html">All Calculators</a> · <a href="../study_pack.html">Free Study Pack</a> · <a href="../privacy.html">Privacy</a></span>
+  </footer>
+</main>
+<script defer src="calc_engine.js?v=2"></script>
+</body>
+</html>

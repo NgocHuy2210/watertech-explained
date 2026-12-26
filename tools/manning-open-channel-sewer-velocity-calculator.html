@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Manning&#x27;s Open-Channel Sewer Flow, Partial-Fill Velocity &amp; Self-Cleansing Calculator | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/manning-open-channel-sewer-velocity-calculator.html" />
+  <meta name="description" content="Calculate circular gravity sewer partial-fill flow (Q), Manning velocity (v), hydraulic radius (Rh), Froude number, and self-cleansing check (≥ 0.60 m/s) to prevent H₂S septicity." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/manning-open-channel-sewer-velocity-calculator.html" />
+  <meta property="og:title" content="Manning&#x27;s Open-Channel Sewer Flow, Partial-Fill Velocity &amp; Self-Cleansing Calculator | WaterTech Explained" />
+  <meta property="og:description" content="Calculate circular gravity sewer partial-fill flow (Q), Manning velocity (v), hydraulic radius (Rh), Froude number, and self-cleansing check (≥ 0.60 m/s) to prevent H₂S septicity." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Manning&#x27;s Open-Channel Sewer Flow, Partial-Fill Velocity &amp; Self-Cleansing Calculator | WaterTech Explained" />
+  <meta name="twitter:description" content="Calculate circular gravity sewer partial-fill flow (Q), Manning velocity (v), hydraulic radius (Rh), Froude number, and self-cleansing check (≥ 0.60 m/s) to prevent H₂S septicity." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="calc_common.css?v=3" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Manning's Open-Channel Sewer Flow, Partial-Fill Velocity & Self-Cleansing Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/manning-open-channel-sewer-velocity-calculator.html", "description": "Calculate circular gravity sewer partial-fill flow (Q), Manning velocity (v), hydraulic radius (Rh), Froude number, and self-cleansing check (≥ 0.60 m/s) to prevent H₂S septicity.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Engineering Calculators", "item": "https://watertechexplained.tech/tools/"}, {"@type": "ListItem", "position": 3, "name": "Manning's Open-Channel Sewer Flow, Partial-Fill Velocity & Self-Cleansing Calculator", "item": "https://watertechexplained.tech/tools/manning-open-channel-sewer-velocity-calculator.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does a circular sewer carry MORE water at 94% full than at 100% full?", "acceptedAnswer": {"@type": "Answer", "text": "Near the very top of a circle, closing the last 6% of depth sharply increases wetted perimeter (wall friction) while adding almost zero cross-sectional area, slightly reducing hydraulic radius Rh."}}, {"@type": "Question", "name": "What is the minimum slope for a DN200 (8-inch) sanitary sewer?", "acceptedAnswer": {"@type": "Answer", "text": "Typically 0.40% to 0.50% (1/D rule in metric: 1/200 = 0.5%) to maintain ≥ 0.60 m/s self-cleansing velocity at design flow."}}, {"@type": "Question", "name": "How do egg-shaped sewers improve low-flow velocity?", "acceptedAnswer": {"@type": "Answer", "text": "Their narrow V-shaped bottom concentrates small 3 AM trickle flows into a deeper hydraulic radius, keeping velocity above 0.60 m/s without needing steeper excavation."}}]}]}</script>
+</head>
+<body data-default-lang="en">
+<header class="topbar">
+  <div class="tb-group">
+    <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
+    <a class="tb-pill" href="index.html"><span class="t-en">← All 30 Calculators</span><span class="t-vi">← Tất cả 31 Công cụ tính</span></a>
+    <a class="tb-pill" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+  </div>
+  <div class="tb-group">
+    <button type="button" class="tb-pill" data-set-lang="en">EN</button>
+    <button type="button" class="tb-pill" data-set-lang="vi">VI</button>
+    <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
+    <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+    <a href="index.html"><span class="t-en">Engineering Calculators</span><span class="t-vi">Công cụ tính kỹ thuật</span></a> <span aria-hidden="true">/</span>
+    <span><span class="t-en">GRAVITY SEWER HYDRAULICS</span><span class="t-vi">THỦY LỰC CỐNG THOÁT NƯỚC</span></span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge"><span class="t-en">● FREE ONLINE CALCULATOR · GRAVITY SEWER HYDRAULICS</span><span class="t-vi">● CÔNG CỤ TÍNH MIỄN PHÍ · THỦY LỰC CỐNG THOÁT NƯỚC</span></div>
+    <h1><span class="t-en">Manning&#x27;s Open-Channel Sewer Flow, Partial-Fill Velocity &amp; Self-Cleansing Calculator</span><span class="t-vi">Tính Thủy Lực Cống Tự Chảy Manning (Chảy Không Đầy), Vận Tốc Tự Làm Sạch &amp; Độ Dốc</span></h1>
+    <p class="hero-sub"><span class="t-en">Calculate circular gravity sewer partial-fill flow (Q), Manning velocity (v), hydraulic radius (Rh), Froude number, and self-cleansing check (≥ 0.60 m/s) to prevent H₂S septicity.</span><span class="t-vi">Tính lưu lượng cống tròn tự chảy không đầy theo công thức Manning, bán kính thủy lực Rh, số Froude và kiểm tra vận tốc tự làm sạch ≥ 0.60 m/s chống lắng cặn &amp; ăn mòn khí H₂S.</span></p>
+    <div class="formula-banner">v = (1/n) · Rh^(2/3) · S^(1/2)  |  Q = A · v  |  Self-Cleansing v ≥ 0.60 m/s (2.0 ft/s)</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Calculator">
+    <div class="panel">
+      <h2><span class="t-en">⚙️ Design Inputs &amp; Quick Scenarios</span><span class="t-vi">⚙️ Thông số đầu vào &amp; Kịch bản mẫu</span></h2>
+      <div class="preset-row" role="group" aria-label="Presets"><button type="button" class="preset-btn active" data-preset="{&quot;diam_mm&quot;: 300, &quot;slope_pct&quot;: 0.5, &quot;n_manning&quot;: 0.013, &quot;fill_pct&quot;: 50}">DN300 Gravity Sewer (0.5% · 50% Fill)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;diam_mm&quot;: 400, &quot;slope_pct&quot;: 0.25, &quot;n_manning&quot;: 0.013, &quot;fill_pct&quot;: 15}">3 AM Trickle Silting Trap (15% Fill)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;diam_mm&quot;: 600, &quot;slope_pct&quot;: 0.35, &quot;n_manning&quot;: 0.012, &quot;fill_pct&quot;: 93}">Peak Flow Max Capacity (93% Fill)</button></div>
+      <form id="wt-calc-form" data-calc="manning_sewer" novalidate>
+        <fieldset class="calc-fs">
+          <legend><span class="t-en">Enter Plant / Exam Values</span><span class="t-vi">Nhập số liệu trạm / bài toán</span></legend>
+          <div class="field-grid"><div class="field"><label for="f-diam_mm"><span class="t-en">Pipe Internal Diameter D (mm)</span><span class="t-vi">Đường kính trong cống D (mm)</span></label><input id="f-diam_mm" name="diam_mm" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="300" /></div>
+<div class="field"><label for="f-slope_pct"><span class="t-en">Pipe Invert Slope S (%)</span><span class="t-vi">Độ dốc đáy cống S (%)</span></label><input id="f-slope_pct" name="slope_pct" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.5" /><span class="hint"><span class="t-en">0.5% = 0.005 m/m (5 mm/m)</span><span class="t-vi">0.5% = 0.005 m/m (5 mm mỗi mét)</span></span></div>
+<div class="field"><label for="f-n_manning"><span class="t-en">Manning Roughness Coefficient n</span><span class="t-vi">Hệ số nhám Manning n</span></label><input id="f-n_manning" name="n_manning" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.013" /><span class="hint"><span class="t-en">PVC/HDPE: 0.010–0.011 · Concrete: 0.013</span><span class="t-vi">PVC/HDPE: 0.010–0.011 · Bê tông: 0.013</span></span></div>
+<div class="field"><label for="f-fill_pct"><span class="t-en">Depth Fill Ratio y/D (%)</span><span class="t-vi">Độ đầy nước trong cống y/D (%)</span></label><input id="f-fill_pct" name="fill_pct" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="50" /><span class="hint"><span class="t-en">Max gravity Q occurs at 93.8% fill!</span><span class="t-vi">Lưu lượng cực đại xảy ra ở độ đầy 93.8%!</span></span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc"><span class="t-en">Recalculate</span><span class="t-vi">Tính ngay</span></button>
+          <button type="button" class="btn-sec" id="calc-copy-btn"><span class="t-en">📋 Copy Result Summary</span><span class="t-vi">📋 Sao chép kết quả</span></button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2><span class="t-en">📊 Engineering Output &amp; Diagnostic Check</span><span class="t-vi">📊 Kết quả tính toán &amp; Cảnh báo vận hành</span></h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Calculating…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3><span class="t-en">🎬 See This Exact Physics Animated Live at 60fps</span><span class="t-vi">🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</span></h3>
+      <p><span class="t-en">Drag sliders and watch particles, hydraulics, and process responses live inside <strong>Lab #19: Egg-Shaped vs. Circular Partial-Fill Sewer</strong> — plus download our 100% Free Study Pack &amp; 60 MB Offline Android App.</span><span class="t-vi">Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #19: Cống hình trứng vs Cống tròn &amp; Vận tốc tự làm sạch</strong> — kèm bộ Study Pack ôn thi &amp; App Android chạy Offline 100%.</span></p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../simulations/egg_sewer_hydraulics.html"><span class="t-en">▶ Open Interactive Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a class="cta-btn gold" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Full Plant CAD &amp; BOQ</span><span class="t-vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</span></a>
+      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">📐 Worked Engineering Example &amp; Design Benchmarks</span><span class="t-vi">📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</span></h2>
+    <p><span class="t-en">A DN300 concrete sewer (n = 0.013) laid at 0.50% slope flowing half full (y/D = 50%) carries 34.4 L/s (2,970 m³/d) at 0.97 m/s — safely above the 0.60 m/s self-cleansing velocity. At 15% dry-weather trickle, velocity drops to 0.50 m/s and grit settles!</span><span class="t-vi">Cống bê tông DN300 (n = 0.013) đặt dốc 0.50% chảy nửa ống (y/D = 50%) tải 34.4 L/s (2.970 m³/ngày) ở vận tốc 0.97 m/s — đạt chuẩn tự làm sạch ≥ 0.60 m/s. Nếu lưu lượng ban đêm chỉ đầy 15%, vận tốc tụt dưới 0.6 m/s gây lắng cặn!</span></p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap"><span class="t-en">Reference Design Criteria (Metcalf &amp; Eddy 5th Ed / WEF MOP 8 / US EPA / AWWA)</span><span class="t-vi">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</span></caption>
+        <thead><tr><th>Parameter</th><th>Design Range</th><th>Engineering Note</th></tr></thead>
+        <tbody><tr><th>Min Self-Cleansing Velocity</th><td class="mono" data-label="Design Range">≥ 0.60 – 0.70 m/s (2.0 ft/s)</td><td data-label="Engineering Note">Prevents organic grit settling &amp; H₂S septicity</td></tr>
+<tr><th>Max Concrete Scour Velocity</th><td class="mono" data-label="Design Range">≤ 3.0 – 4.0 m/s</td><td data-label="Engineering Note">Higher speeds strip H₂S &amp; abrade invert</td></tr>
+<tr><th>Design Peak Fill Ratio</th><td class="mono" data-label="Design Range">50% – 75% (max 80%)</td><td data-label="Engineering Note">Leaves air headroom for ventilation &amp; surges</td></tr>
+<tr><th>Manning n Values</th><td class="mono" data-label="Design Range">HDPE 0.011 · Concrete 0.013</td><td data-label="Engineering Note">Corrugated metal: 0.022–0.024</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3><span class="t-en">⚠️ Common Field &amp; Licensing Exam Traps</span><span class="t-vi">⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</span></h3>
+    <ul class="t-en"><li>Assuming maximum discharge happens at 100% full pipe: peak gravity capacity occurs at y/D = 93.8% (~107.6% of full-pipe flow) because touching the crown adds wetted friction without much extra area!</li><li>Oversizing gravity sewers &#x27;just in case&#x27; reduces dry-weather depth y/D, dropping velocity below 0.60 m/s and turning the sewer into a septic H₂S gas generator.</li><li>Confusing % slope (0.5%) with decimal slope (0.005 m/m) — off by a factor of 10 in velocity!</li></ul>
+    <ul class="t-vi"><li>Lầm tưởng cống chảy đầy 100% có lưu lượng lớn nhất: thực tế lưu lượng cực đại ở độ đầy 93.8% (lớn hơn 107.6% so với chảy đầy 100% do ma sát đỉnh vòm!).</li><li>Chọn đường kính cống quá lớn &#x27;cho dư&#x27; khiến mực nước ban đêm quá nông, vận tốc tụt dưới 0.6 m/s gây lắng bùn và sinh khí H₂S ăn mòn vòm cống.</li><li>Nhầm giữa độ dốc % (0.5%) và độ dốc thập phân i = 0.005 (sai lệch vận tốc gấp 10 lần!).</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">❓ Frequently Asked Engineering Questions</span><span class="t-vi">❓ Câu hỏi kỹ thuật thường gặp (FAQ)</span></h2>
+    <details class="faq"><summary>Why does a circular sewer carry MORE water at 94% full than at 100% full?</summary><p>Near the very top of a circle, closing the last 6% of depth sharply increases wetted perimeter (wall friction) while adding almost zero cross-sectional area, slightly reducing hydraulic radius Rh.</p></details>
+<details class="faq"><summary>What is the minimum slope for a DN200 (8-inch) sanitary sewer?</summary><p>Typically 0.40% to 0.50% (1/D rule in metric: 1/200 = 0.5%) to maintain ≥ 0.60 m/s self-cleansing velocity at design flow.</p></details>
+<details class="faq"><summary>How do egg-shaped sewers improve low-flow velocity?</summary><p>Their narrow V-shaped bottom concentrates small 3 AM trickle flows into a deeper hydraulic radius, keeping velocity above 0.60 m/s without needing steeper excavation.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">🔗 Related Wastewater Engineering Calculators</span><span class="t-vi">🔗 Công cụ tính toán liên quan</span></h2>
+    <div class="related-grid"><a class="rel-link" href="pipe-volume-0785d2-head-pressure-calculator.html"><span class="t-en">Pipe Area (0.785 D²), Volume, Flow Velocity &amp; Hydrostatic Head (2.31 ft/PSI · 10.2 m/bar) Calculator →</span><span class="t-vi">Tính Tiết Diện Ống (0.785 D²), Vận Tốc Chảy &amp; Quy Đổi Cột Áp (m ↔ bar ↔ PSI) →</span></a>
+<a class="rel-link" href="h2s-odor-control-scrubber-carbon-calculator.html"><span class="t-en">H₂S Wastewater Odor Control Activated Carbon Bed Life, EBCT &amp; Wet Scrubber Calculator →</span><span class="t-vi">Tính Tháp Khử Mùi H₂S Than Hoạt Tính (EBCT, Tuổi Thọ Than) &amp; Tháp Hấp Thụ NaOH/Javen →</span></a>
+<a class="rel-link" href="grit-chamber-vortex-stokes-settling-calculator.html"><span class="t-en">Grit Chamber Stokes Settling Velocity, Vortex Diameter &amp; Surface Loading Calculator →</span><span class="t-vi">Tính Vận Tốc Lắng Cát (Stokes), Đường Kính Bể Lắng Cát Xoáy Vortex &amp; Lượng Cát →</span></a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Free Engineering Workbench (27 Interactive Labs · 30 Calculators · 6 Languages)</span>
+    <span><a href="../index.html">Labs Home</a> · <a href="index.html">All Calculators</a> · <a href="../study_pack.html">Free Study Pack</a> · <a href="../privacy.html">Privacy</a></span>
+  </footer>
+</main>
+<script defer src="calc_engine.js?v=2"></script>
+</body>
+</html>

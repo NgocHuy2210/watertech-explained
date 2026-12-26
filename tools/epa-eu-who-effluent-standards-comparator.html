@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>International Wastewater Effluent &amp; Reuse Limits Checker (US EPA · Title 22 · EU UWWTD · WHO) | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/epa-eu-who-effluent-standards-comparator.html" />
+  <meta name="description" content="Check your effluent BOD₅, COD, TSS, NH₄⁺-N, Total N, Total P, and Turbidity against US EPA Secondary Treatment (40 CFR 133), California Title 22 Reuse, EU UWWTD Sensitive Areas, and WHO benchmarks." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/epa-eu-who-effluent-standards-comparator.html" />
+  <meta property="og:title" content="International Wastewater Effluent &amp; Reuse Limits Checker (US EPA · Title 22 · EU UWWTD · WHO) | WaterTech Explained" />
+  <meta property="og:description" content="Check your effluent BOD₅, COD, TSS, NH₄⁺-N, Total N, Total P, and Turbidity against US EPA Secondary Treatment (40 CFR 133), California Title 22 Reuse, EU UWWTD Sensitive Areas, and WHO benchmarks." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="International Wastewater Effluent &amp; Reuse Limits Checker (US EPA · Title 22 · EU UWWTD · WHO) | WaterTech Explained" />
+  <meta name="twitter:description" content="Check your effluent BOD₅, COD, TSS, NH₄⁺-N, Total N, Total P, and Turbidity against US EPA Secondary Treatment (40 CFR 133), California Title 22 Reuse, EU UWWTD Sensitive Areas, and WHO benchmarks." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="calc_common.css?v=3" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "International Wastewater Effluent & Reuse Limits Checker (US EPA · Title 22 · EU UWWTD · WHO)", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/epa-eu-who-effluent-standards-comparator.html", "description": "Check your effluent BOD₅, COD, TSS, NH₄⁺-N, Total N, Total P, and Turbidity against US EPA Secondary Treatment (40 CFR 133), California Title 22 Reuse, EU UWWTD Sensitive Areas, and WHO benchmarks.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Engineering Calculators", "item": "https://watertechexplained.tech/tools/"}, {"@type": "ListItem", "position": 3, "name": "International Wastewater Effluent & Reuse Limits Checker (US EPA · Title 22 · EU UWWTD · WHO)", "item": "https://watertechexplained.tech/tools/epa-eu-who-effluent-standards-comparator.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the US EPA 30/30 rule for municipal wastewater?", "acceptedAnswer": {"@type": "Answer", "text": "Under 40 CFR Part 133, secondary treatment plants must achieve a 30-day average of ≤ 30 mg/L BOD₅ and ≤ 30 mg/L TSS (plus ≥ 85% removal), while individual NPDES permits tighten ammonia, nitrogen, and phosphorus further."}}, {"@type": "Question", "name": "Why is California Title 22 cited worldwide for water reuse?", "acceptedAnswer": {"@type": "Answer", "text": "Title 22 established the global benchmark for unrestricted urban and cooling reuse: coagulated/filtered effluent ≤ 2 NTU paired with 5-log virus disinfection."}}, {"@type": "Question", "name": "Does this tool include national regional standards?", "acceptedAnswer": {"@type": "Answer", "text": "This page compares global EPA/Title 22/EU/WHO benchmarks. Always verify exact local permit limits with your state, municipal, or national environmental authority."}}]}]}</script>
+</head>
+<body data-default-lang="en">
+<header class="topbar">
+  <div class="tb-group">
+    <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
+    <a class="tb-pill" href="index.html"><span class="t-en">← All 30 Calculators</span><span class="t-vi">← Tất cả 31 Công cụ tính</span></a>
+    <a class="tb-pill" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+  </div>
+  <div class="tb-group">
+    <button type="button" class="tb-pill" data-set-lang="en">EN</button>
+    <button type="button" class="tb-pill" data-set-lang="vi">VI</button>
+    <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
+    <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+    <a href="index.html"><span class="t-en">Engineering Calculators</span><span class="t-vi">Công cụ tính kỹ thuật</span></a> <span aria-hidden="true">/</span>
+    <span><span class="t-en">INTERNATIONAL EFFLUENT LIMITS</span><span class="t-vi">SO SÁNH QUY CHUẨN QUỐC TẾ</span></span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge"><span class="t-en">● FREE ONLINE CALCULATOR · INTERNATIONAL EFFLUENT LIMITS</span><span class="t-vi">● CÔNG CỤ TÍNH MIỄN PHÍ · SO SÁNH QUY CHUẨN QUỐC TẾ</span></div>
+    <h1><span class="t-en">International Wastewater Effluent &amp; Reuse Limits Checker (US EPA · Title 22 · EU UWWTD · WHO)</span><span class="t-vi">So Sánh &amp; Kiểm Tra Ngưỡng Xả Thải Quốc Tế (US EPA · California Title 22 · EU UWWTD · WHO)</span></h1>
+    <p class="hero-sub"><span class="t-en">Check your effluent BOD₅, COD, TSS, NH₄⁺-N, Total N, Total P, and Turbidity against US EPA Secondary Treatment (40 CFR 133), California Title 22 Reuse, EU UWWTD Sensitive Areas, and WHO benchmarks.</span><span class="t-vi">Đối chiếu nhanh mẫu nước thải (BOD₅, COD, TSS, NH₄⁺-N, TN, TP, Độ đục) theo 4 khung chuẩn quốc tế hàng đầu: US EPA 40 CFR 133, California Title 22 (tái sử dụng), EU UWWTD và WHO.</span></p>
+    <div class="formula-banner">US EPA 30/30 (40 CFR 133)  |  CA Title 22 ≤ 2 NTU  |  EU UWWTD TN ≤ 10 / TP ≤ 1 mg/L</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Calculator">
+    <div class="panel">
+      <h2><span class="t-en">⚙️ Design Inputs &amp; Quick Scenarios</span><span class="t-vi">⚙️ Thông số đầu vào &amp; Kịch bản mẫu</span></h2>
+      <div class="preset-row" role="group" aria-label="Presets"><button type="button" class="preset-btn active" data-preset="{&quot;regime&quot;: &quot;us_epa_sec&quot;, &quot;bod5&quot;: 18, &quot;cod&quot;: 55, &quot;tss&quot;: 15, &quot;nh4&quot;: 3.0, &quot;tn&quot;: 12, &quot;tp&quot;: 1.2, &quot;turb&quot;: 2.5}">US EPA Secondary (30/30 Check)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;regime&quot;: &quot;ca_title22&quot;, &quot;bod5&quot;: 6, &quot;cod&quot;: 25, &quot;tss&quot;: 2, &quot;nh4&quot;: 0.8, &quot;tn&quot;: 7, &quot;tp&quot;: 0.6, &quot;turb&quot;: 1.2}">CA Title 22 Unrestricted Reuse</button>
+<button type="button" class="preset-btn" data-preset="{&quot;regime&quot;: &quot;eu_uwwtd&quot;, &quot;bod5&quot;: 15, &quot;cod&quot;: 52, &quot;tss&quot;: 14, &quot;nh4&quot;: 2.0, &quot;tn&quot;: 9.5, &quot;tp&quot;: 0.9, &quot;turb&quot;: 3.0}">EU UWWTD Sensitive Area (&gt;100k PE)</button></div>
+      <form id="wt-calc-form" data-calc="global_standards" novalidate>
+        <fieldset class="calc-fs">
+          <legend><span class="t-en">Enter Plant / Exam Values</span><span class="t-vi">Nhập số liệu trạm / bài toán</span></legend>
+          <div class="field-grid"><div class="field"><label for="f-regime"><span class="t-en">Regulatory Benchmark</span><span class="t-vi">Khung tiêu chuẩn quốc tế</span></label><select id="f-regime" name="regime"><option value="us_epa_sec">US EPA Secondary Treatment (40 CFR 133)</option><option value="ca_title22">California Title 22 Unrestricted Reuse</option><option value="eu_uwwtd">EU UWWTD Sensitive Area (&gt;100,000 PE)</option><option value="who_agri">WHO Unrestricted Agricultural Reuse</option></select></div>
+<div class="field"><label for="f-bod5"><span class="t-en">Effluent BOD₅ (mg/L)</span><span class="t-vi">BOD₅ đầu ra (mg/L)</span></label><input id="f-bod5" name="bod5" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="18" /></div>
+<div class="field"><label for="f-cod"><span class="t-en">Effluent COD (mg/L)</span><span class="t-vi">COD đầu ra (mg/L)</span></label><input id="f-cod" name="cod" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="55" /></div>
+<div class="field"><label for="f-tss"><span class="t-en">Effluent TSS (mg/L)</span><span class="t-vi">TSS đầu ra (mg/L)</span></label><input id="f-tss" name="tss" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="15" /></div>
+<div class="field"><label for="f-nh4"><span class="t-en">Effluent NH₄⁺-N (mg/L)</span><span class="t-vi">Amoni NH₄⁺-N đầu ra (mg/L)</span></label><input id="f-nh4" name="nh4" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="3.0" /></div>
+<div class="field"><label for="f-tn"><span class="t-en">Effluent Total N (mg/L)</span><span class="t-vi">Tổng Nitơ TN đầu ra (mg/L)</span></label><input id="f-tn" name="tn" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="12" /></div>
+<div class="field"><label for="f-tp"><span class="t-en">Effluent Total P (mg/L)</span><span class="t-vi">Tổng Phốt-pho TP đầu ra (mg/L)</span></label><input id="f-tp" name="tp" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1.2" /></div>
+<div class="field"><label for="f-turb"><span class="t-en">Effluent Turbidity (NTU)</span><span class="t-vi">Độ đục đầu ra (NTU)</span></label><input id="f-turb" name="turb" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="2.5" /></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc"><span class="t-en">Recalculate</span><span class="t-vi">Tính ngay</span></button>
+          <button type="button" class="btn-sec" id="calc-copy-btn"><span class="t-en">📋 Copy Result Summary</span><span class="t-vi">📋 Sao chép kết quả</span></button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2><span class="t-en">📊 Engineering Output &amp; Diagnostic Check</span><span class="t-vi">📊 Kết quả tính toán &amp; Cảnh báo vận hành</span></h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Calculating…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+        <div tabindex="0" role="region" aria-labelledby="gstd-cap" class="table-wrapper" style="margin-top:14px;">
+          <table class="wt-table">
+            <caption id="gstd-cap"><span class="t-en">Live Sample vs. Selected International Benchmark</span><span class="t-vi">Đối chiếu Mẫu đo với Ngưỡng Tiêu chuẩn Quốc tế</span></caption>
+            <thead><tr><th>Parameter</th><th>Sample</th><th>Limit</th><th>Status</th></tr></thead>
+            <tbody id="global-std-tbody"></tbody>
+          </table>
+        </div>
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3><span class="t-en">🎬 See This Exact Physics Animated Live at 60fps</span><span class="t-vi">🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</span></h3>
+      <p><span class="t-en">Drag sliders and watch particles, hydraulics, and process responses live inside <strong>Lab #08: Class-A Urban Reuse &amp; Multi-Barrier Standards</strong> — plus download our 100% Free Study Pack &amp; 60 MB Offline Android App.</span><span class="t-vi">Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #08: Tái sử dụng nước Loại A &amp; Đa rào cản chuẩn quốc tế</strong> — kèm bộ Study Pack ôn thi &amp; App Android chạy Offline 100%.</span></p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../simulations/newater_multibarrier_lab.html"><span class="t-en">▶ Open Interactive Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a class="cta-btn gold" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Full Plant CAD &amp; BOQ</span><span class="t-vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</span></a>
+      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">📐 Worked Engineering Example &amp; Design Benchmarks</span><span class="t-vi">📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</span></h2>
+    <p><span class="t-en">A conventional activated sludge plant discharging 18 mg/L BOD₅, 15 mg/L TSS, 12 mg/L TN, and 2.5 NTU easily passes US EPA 30/30 Secondary Treatment — but FAILS EU UWWTD Sensitive Area (TN ≤ 10, TP ≤ 1.0 mg/L) and California Title 22 (Turbidity ≤ 2.0 NTU) without tertiary filtration and BNR.</span><span class="t-vi">Trạm bùn hoạt tính thường đạt 18 mg/L BOD₅, 15 mg/L TSS, 12 mg/L TN và 2.5 NTU dễ dàng vượt US EPA 30/30 — nhưng sẽ RỚT chuẩn khu vực nhạy cảm EU UWWTD (TN ≤ 10, TP ≤ 1.0 mg/L) và California Title 22 (Độ đục ≤ 2.0 NTU) nếu thiếu lọc bậc 3 và khử N-P.</span></p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap"><span class="t-en">Reference Design Criteria (Metcalf &amp; Eddy 5th Ed / WEF MOP 8 / US EPA / AWWA)</span><span class="t-vi">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</span></caption>
+        <thead><tr><th>Parameter</th><th>Design Range</th><th>Engineering Note</th></tr></thead>
+        <tbody><tr><th>US EPA 40 CFR 133</th><td class="mono" data-label="Design Range">BOD₅ ≤ 30 · TSS ≤ 30 mg/L</td><td data-label="Engineering Note">30-day avg + ≥ 85% removal; pH 6.0–9.0</td></tr>
+<tr><th>EU UWWTD Sensitive (&gt;100k PE)</th><td class="mono" data-label="Design Range">TN ≤ 10 · TP ≤ 1.0 mg/L</td><td data-label="Engineering Note">Plus BOD₅ ≤ 25, COD ≤ 125, TSS ≤ 35 mg/L</td></tr>
+<tr><th>CA Title 22 Urban Reuse</th><td class="mono" data-label="Design Range">Turbidity ≤ 2.0 NTU</td><td data-label="Engineering Note">5-log virus kill (Cl₂ CT ≥ 450 or validated UV)</td></tr>
+<tr><th>WHO Irrigation Guidance</th><td class="mono" data-label="Design Range">≤ 10³ E. coli / 100 mL</td><td data-label="Engineering Note">Multi-barrier health-based target (10⁻⁶ DALY)</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3><span class="t-en">⚠️ Common Field &amp; Licensing Exam Traps</span><span class="t-vi">⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</span></h3>
+    <ul class="t-en"><li>Confusing US EPA 30-day average Secondary limits (30/30 mg/L) with site-specific NPDES watershed permits (which frequently require NH₃-N &lt; 1–2 mg/L and TP &lt; 0.1–0.5 mg/L!).</li><li>Assuming EU UWWTD 25 mg/L BOD₅ applies everywhere: eutrophication-sensitive basins add strict TN ≤ 10–15 mg/L and TP ≤ 1–2 mg/L.</li><li>California Title 22 unrestricted reuse requires BOTH ≤ 2 NTU filtered turbidity AND ≥ 450 mg·min/L chlorine CT (or ≥ 80–100 mJ/cm² validated UV).</li></ul>
+    <ul class="t-vi"><li>Nhầm chuẩn thứ cấp US EPA 30/30 với giấy phép xả thải lưu vực NPDES thực tế (nhiều bang siết NH₃-N &lt; 1–2 mg/L và TP &lt; 0.5 mg/L!).</li><li>Bỏ qua yêu cầu khử N-P của EU UWWTD tại vùng nhạy cảm phú dưỡng (TN ≤ 10 mg/L, TP ≤ 1.0 mg/L).</li><li>Tái sử dụng không hạn chế Title 22 yêu cầu ĐỒNG THỜI độ đục lọc ≤ 2 NTU và khử trùng CT ≥ 450 mg·phút/L hoặc UV ≥ 80–100 mJ/cm².</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">❓ Frequently Asked Engineering Questions</span><span class="t-vi">❓ Câu hỏi kỹ thuật thường gặp (FAQ)</span></h2>
+    <details class="faq"><summary>What is the US EPA 30/30 rule for municipal wastewater?</summary><p>Under 40 CFR Part 133, secondary treatment plants must achieve a 30-day average of ≤ 30 mg/L BOD₅ and ≤ 30 mg/L TSS (plus ≥ 85% removal), while individual NPDES permits tighten ammonia, nitrogen, and phosphorus further.</p></details>
+<details class="faq"><summary>Why is California Title 22 cited worldwide for water reuse?</summary><p>Title 22 established the global benchmark for unrestricted urban and cooling reuse: coagulated/filtered effluent ≤ 2 NTU paired with 5-log virus disinfection.</p></details>
+<details class="faq"><summary>Does this tool include national regional standards?</summary><p>This page compares global EPA/Title 22/EU/WHO benchmarks. Always verify exact local permit limits with your state, municipal, or national environmental authority.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">🔗 Related Wastewater Engineering Calculators</span><span class="t-vi">🔗 Công cụ tính toán liên quan</span></h2>
+    <div class="related-grid"><a class="rel-link" href="uv-disinfection-dose-uvt-calculator.html"><span class="t-en">UV Disinfection Dose (mJ/cm²), UVT Transmittance (254 nm) &amp; Log-Kill Calculator →</span><span class="t-vi">Tính Liều Chiếu Xạ UV (mJ/cm²), Độ Truyền Quang UVT 254nm &amp; Tiêu Chuẩn Tái Sử Dụng →</span></a>
+<a class="rel-link" href="breakpoint-chlorination-ct-calculator.html"><span class="t-en">Breakpoint Chlorination (7.6:1), HOCl/OCl⁻ pKa 7.5 &amp; CT (T₁₀) Calculator →</span><span class="t-vi">Tính Điểm Gãy Clo Hóa (7.6:1), Tỷ Lệ HOCl Theo pH &amp; Chỉ Số CT (T₁₀) →</span></a>
+<a class="rel-link" href="chemical-phosphorus-removal-alum-ferric-calculator.html"><span class="t-en">Chemical Phosphorus Removal (FeCl₃ / Alum) Molar Ratio &amp; Chemical Sludge Calculator →</span><span class="t-vi">Tính Khử Tổng Phốt-pho Hóa Lý (FeCl₃ / Phèn Nhôm), Tỷ Lệ Mol Me:P &amp; Bùn Phát Sinh →</span></a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Free Engineering Workbench (27 Interactive Labs · 30 Calculators · 6 Languages)</span>
+    <span><a href="../index.html">Labs Home</a> · <a href="index.html">All Calculators</a> · <a href="../study_pack.html">Free Study Pack</a> · <a href="../privacy.html">Privacy</a></span>
+  </footer>
+</main>
+<script defer src="calc_engine.js?v=2"></script>
+</body>
+</html>

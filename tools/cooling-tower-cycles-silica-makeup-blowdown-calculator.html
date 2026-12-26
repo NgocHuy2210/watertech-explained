@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Cooling Tower Cycles of Concentration (CoC), Evaporation, Blowdown &amp; Silica (150 mg/L) Calculator | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/cooling-tower-cycles-silica-makeup-blowdown-calculator.html" />
+  <meta name="description" content="Calculate cooling tower evaporation, blowdown, makeup water demand, and maximum safe Cycles of Concentration (CoC) before hitting the 150 mg/L amorphous silica scaling ceiling." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/cooling-tower-cycles-silica-makeup-blowdown-calculator.html" />
+  <meta property="og:title" content="Cooling Tower Cycles of Concentration (CoC), Evaporation, Blowdown &amp; Silica (150 mg/L) Calculator | WaterTech Explained" />
+  <meta property="og:description" content="Calculate cooling tower evaporation, blowdown, makeup water demand, and maximum safe Cycles of Concentration (CoC) before hitting the 150 mg/L amorphous silica scaling ceiling." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cooling Tower Cycles of Concentration (CoC), Evaporation, Blowdown &amp; Silica (150 mg/L) Calculator | WaterTech Explained" />
+  <meta name="twitter:description" content="Calculate cooling tower evaporation, blowdown, makeup water demand, and maximum safe Cycles of Concentration (CoC) before hitting the 150 mg/L amorphous silica scaling ceiling." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="calc_common.css?v=3" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Cooling Tower Cycles of Concentration (CoC), Evaporation, Blowdown & Silica (150 mg/L) Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/cooling-tower-cycles-silica-makeup-blowdown-calculator.html", "description": "Calculate cooling tower evaporation, blowdown, makeup water demand, and maximum safe Cycles of Concentration (CoC) before hitting the 150 mg/L amorphous silica scaling ceiling.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Engineering Calculators", "item": "https://watertechexplained.tech/tools/"}, {"@type": "ListItem", "position": 3, "name": "Cooling Tower Cycles of Concentration (CoC), Evaporation, Blowdown & Silica (150 mg/L) Calculator", "item": "https://watertechexplained.tech/tools/cooling-tower-cycles-silica-makeup-blowdown-calculator.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is 150 mg/L silica such a strict limit in cooling towers?", "acceptedAnswer": {"@type": "Answer", "text": "Above ~150 mg/L at cooling water pH and temperatures, dissolved silica polymerizes into rock-hard amorphous glass scale on hot heat-exchanger surfaces that standard acid cleaning cannot dissolve."}}, {"@type": "Question", "name": "How does Cycles of Concentration (CoC) reduce makeup water?", "acceptedAnswer": {"@type": "Answer", "text": "Evaporation removes only pure H₂O, leaving minerals behind. Doubling CoC from 2 to 4 cuts blowdown waste by 67%, reducing total water withdrawal significantly."}}, {"@type": "Question", "name": "Why do Data Centers add partial RO to Class-A reclaimed water?", "acceptedAnswer": {"@type": "Answer", "text": "Even crystal-clear Class-A municipal reuse water still carries 20–40 mg/L dissolved SiO₂ and TDS. Treating a split stream with RO lowers makeup silica so towers safely run 6–10 cycles."}}]}]}</script>
+</head>
+<body data-default-lang="en">
+<header class="topbar">
+  <div class="tb-group">
+    <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
+    <a class="tb-pill" href="index.html"><span class="t-en">← All 30 Calculators</span><span class="t-vi">← Tất cả 31 Công cụ tính</span></a>
+    <a class="tb-pill" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+  </div>
+  <div class="tb-group">
+    <button type="button" class="tb-pill" data-set-lang="en">EN</button>
+    <button type="button" class="tb-pill" data-set-lang="vi">VI</button>
+    <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
+    <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+    <a href="index.html"><span class="t-en">Engineering Calculators</span><span class="t-vi">Công cụ tính kỹ thuật</span></a> <span aria-hidden="true">/</span>
+    <span><span class="t-en">DATA CENTER &amp; COOLING REUSE</span><span class="t-vi">THÁP GIẢI NHIỆT &amp; SILICA</span></span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge"><span class="t-en">● FREE ONLINE CALCULATOR · DATA CENTER &amp; COOLING REUSE</span><span class="t-vi">● CÔNG CỤ TÍNH MIỄN PHÍ · THÁP GIẢI NHIỆT &amp; SILICA</span></div>
+    <h1><span class="t-en">Cooling Tower Cycles of Concentration (CoC), Evaporation, Blowdown &amp; Silica (150 mg/L) Calculator</span><span class="t-vi">Tính Chu Kỳ Cô Đặc Tháp Giải Nhiệt (CoC), Bay Hơi, Xả Đáy &amp; Trần Cáu Cặn Silica 150 mg/L</span></h1>
+    <p class="hero-sub"><span class="t-en">Calculate cooling tower evaporation, blowdown, makeup water demand, and maximum safe Cycles of Concentration (CoC) before hitting the 150 mg/L amorphous silica scaling ceiling.</span><span class="t-vi">Tính lưu lượng nước bay hơi, xả đáy (blowdown), nước cấp bù và chu kỳ cô đặc tối đa (CoC) cho tháp giải nhiệt trung tâm dữ liệu / nhà máy trước khi vượt trần cáu cặn Silica 150 mg/L.</span></p>
+    <div class="formula-banner">E = 0.00153 · Q_circ · ΔT(°C)  |  Blowdown = E ÷ (CoC − 1)  |  SiO₂_basin = SiO₂_in × CoC ≤ 150</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Calculator">
+    <div class="panel">
+      <h2><span class="t-en">⚙️ Design Inputs &amp; Quick Scenarios</span><span class="t-vi">⚙️ Thông số đầu vào &amp; Kịch bản mẫu</span></h2>
+      <div class="preset-row" role="group" aria-label="Presets"><button type="button" class="preset-btn active" data-preset="{&quot;q_circ&quot;: 1500, &quot;delta_t&quot;: 6.0, &quot;coc&quot;: 5.0, &quot;sio2_in&quot;: 32}">Class-A Reclaimed Makeup (32 mg/L SiO₂)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;q_circ&quot;: 1500, &quot;delta_t&quot;: 6.0, &quot;coc&quot;: 10.0, &quot;sio2_in&quot;: 3}">RO-Polished Makeup (3 mg/L SiO₂ · 10×)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;q_circ&quot;: 1500, &quot;delta_t&quot;: 6.0, &quot;coc&quot;: 6.0, &quot;sio2_in&quot;: 35}">High-Silica Scaling Breach (6× CoC!)</button></div>
+      <form id="wt-calc-form" data-calc="cooling_tower_coc" novalidate>
+        <fieldset class="calc-fs">
+          <legend><span class="t-en">Enter Plant / Exam Values</span><span class="t-vi">Nhập số liệu trạm / bài toán</span></legend>
+          <div class="field-grid"><div class="field"><label for="f-q_circ"><span class="t-en">Recirculation Flow Q_circ (m³/h)</span><span class="t-vi">Lưu lượng tuần hoàn tháp Q_circ (m³/h)</span></label><input id="f-q_circ" name="q_circ" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1500" /></div>
+<div class="field"><label for="f-delta_t"><span class="t-en">Temperature Drop Range ΔT (°C)</span><span class="t-vi">Độ chênh nhiệt vào-ra ΔT (°C)</span></label><input id="f-delta_t" name="delta_t" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="6.0" /><span class="hint"><span class="t-en">Typical HVAC/Data Center: 5–7°C (9–12°F)</span><span class="t-vi">Chiller / Data Center thường 5–7°C</span></span></div>
+<div class="field"><label for="f-coc"><span class="t-en">Target Cycles of Concentration (CoC)</span><span class="t-vi">Chu kỳ cô đặc mục tiêu (CoC)</span></label><input id="f-coc" name="coc" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="5.0" /></div>
+<div class="field"><label for="f-sio2_in"><span class="t-en">Makeup Water Silica SiO₂ (mg/L)</span><span class="t-vi">Nồng độ Silica SiO₂ trong nước cấp bù (mg/L)</span></label><input id="f-sio2_in" name="sio2_in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="32" /><span class="hint"><span class="t-en">Class-A reclaimed: 20–40 · RO permeate: &lt;2–5</span><span class="t-vi">Nước tái sử dụng loại A: 20–40 · Sau RO: &lt;2–5</span></span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc"><span class="t-en">Recalculate</span><span class="t-vi">Tính ngay</span></button>
+          <button type="button" class="btn-sec" id="calc-copy-btn"><span class="t-en">📋 Copy Result Summary</span><span class="t-vi">📋 Sao chép kết quả</span></button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2><span class="t-en">📊 Engineering Output &amp; Diagnostic Check</span><span class="t-vi">📊 Kết quả tính toán &amp; Cảnh báo vận hành</span></h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Calculating…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3><span class="t-en">🎬 See This Exact Physics Animated Live at 60fps</span><span class="t-vi">🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</span></h3>
+      <p><span class="t-en">Drag sliders and watch particles, hydraulics, and process responses live inside <strong>Lab #08: Data Center Cooling Reuse &amp; 150 mg/L Silica Ceiling</strong> — plus download our 100% Free Study Pack &amp; 60 MB Offline Android App.</span><span class="t-vi">Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #08: Nước cấp Tháp giải nhiệt Data Center &amp; Trần Silica 150 mg/L</strong> — kèm bộ Study Pack ôn thi &amp; App Android chạy Offline 100%.</span></p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../simulations/cooling_tower_reuse_lab.html"><span class="t-en">▶ Open Interactive Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a class="cta-btn gold" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Full Plant CAD &amp; BOQ</span><span class="t-vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</span></a>
+      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">📐 Worked Engineering Example &amp; Design Benchmarks</span><span class="t-vi">📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</span></h2>
+    <p><span class="t-en">A 1,500 m³/h cooling loop at ΔT = 6°C evaporates 13.8 m³/h of pure water. Using Class-A reclaimed sewage with 32 mg/L dissolved SiO₂ at CoC = 5.0 pushes basin silica to 160 mg/L — breaching the 150 mg/L amorphous silica glass-scale limit! Split-stream RO drops makeup SiO₂ to &lt;5 mg/L, unlocking CoC 8–10×.</span><span class="t-vi">Tháp giải nhiệt tuần hoàn 1.500 m³/h (ΔT = 6°C) bay hơi 13.8 m³/h. Nếu dùng nước tái sử dụng loại A có 32 mg/L SiO₂ chạy ở CoC = 5.0 thì Silica trong tháp lên 160 mg/L — vượt trần 150 mg/L đóng cặn thủy tinh không tẩy axit được! Tách nhánh RO hạ Silica về &lt;5 mg/L cho phép chạy CoC 8–10×.</span></p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap"><span class="t-en">Reference Design Criteria (Metcalf &amp; Eddy 5th Ed / WEF MOP 8 / US EPA / AWWA)</span><span class="t-vi">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</span></caption>
+        <thead><tr><th>Parameter</th><th>Design Range</th><th>Engineering Note</th></tr></thead>
+        <tbody><tr><th>Amorphous Silica Ceiling</th><td class="mono" data-label="Design Range">≤ 150 mg/L as SiO₂</td><td data-label="Engineering Note">Up to 180–200 mg/L only with specialist dispersants</td></tr>
+<tr><th>Evaporation Factor (SI / US)</th><td class="mono" data-label="Design Range">0.00153·Q·ΔT(°C)</td><td data-label="Engineering Note">US: 0.00085 × GPM × ΔT(°F)</td></tr>
+<tr><th>Blowdown Formula</th><td class="mono" data-label="Design Range">B = E ÷ (CoC − 1)</td><td data-label="Engineering Note">CoC 2 = 100% E; CoC 5 = 25% E; CoC 8 = 14% E</td></tr>
+<tr><th>LSI Control Window</th><td class="mono" data-label="Design Range">0.0 to +1.5 (with inhibitor)</td><td data-label="Engineering Note">Control pH + antiscalant to prevent CaCO₃ &amp; corrosion</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3><span class="t-en">⚠️ Common Field &amp; Licensing Exam Traps</span><span class="t-vi">⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</span></h3>
+    <ul class="t-en"><li>Assuming Class-A tertiary effluent (&lt;2 NTU) is ready for high-CoC cooling towers: filtration removes turbidity, NOT dissolved silica (SiO₂)!</li><li>Unlike calcium carbonate scale, amorphous silica glass scale CANNOT be removed with acid washes — it permanently ruins chiller condenser tubes.</li><li>Chasing CoC from 6× to 12× saves far less water than moving from 2× to 5× (because blowdown = E / (CoC − 1) follows a steep 1/x curve!).</li></ul>
+    <ul class="t-vi"><li>Lầm tưởng nước tái sử dụng đạt &lt;2 NTU đã chạy được tháp giải nhiệt CoC cao: lọc chỉ tách độ đục, KHÔNG tách được Silica hòa tan (SiO₂)!</li><li>Khác với cặn vôi CaCO₃, cặn thủy tinh Silica KHÔNG thể tẩy bằng axit thông thường mà làm hỏng vĩnh viễn dàn ống trao đổi nhiệt.</li><li>Tăng CoC từ 2× lên 5× tiết kiệm tới 75% nước xả đáy, trong khi tăng từ 6× lên 10× chỉ tiết kiệm thêm rất ít nhưng rủi ro cáu cặn tăng vọt.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">❓ Frequently Asked Engineering Questions</span><span class="t-vi">❓ Câu hỏi kỹ thuật thường gặp (FAQ)</span></h2>
+    <details class="faq"><summary>Why is 150 mg/L silica such a strict limit in cooling towers?</summary><p>Above ~150 mg/L at cooling water pH and temperatures, dissolved silica polymerizes into rock-hard amorphous glass scale on hot heat-exchanger surfaces that standard acid cleaning cannot dissolve.</p></details>
+<details class="faq"><summary>How does Cycles of Concentration (CoC) reduce makeup water?</summary><p>Evaporation removes only pure H₂O, leaving minerals behind. Doubling CoC from 2 to 4 cuts blowdown waste by 67%, reducing total water withdrawal significantly.</p></details>
+<details class="faq"><summary>Why do Data Centers add partial RO to Class-A reclaimed water?</summary><p>Even crystal-clear Class-A municipal reuse water still carries 20–40 mg/L dissolved SiO₂ and TDS. Treating a split stream with RO lowers makeup silica so towers safely run 6–10 cycles.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">🔗 Related Wastewater Engineering Calculators</span><span class="t-vi">🔗 Công cụ tính toán liên quan</span></h2>
+    <div class="related-grid"><a class="rel-link" href="ro-recovery-flux-lsi-calculator.html"><span class="t-en">RO Recovery, Membrane Flux (LMH/GFD), Salt Rejection &amp; LSI Scaling Calculator →</span><span class="t-vi">Tính Thu Hồi Màng RO, Thông Lượng Flux (LMH/GFD) &amp; Chỉ Số Đóng Cáu Cặn LSI →</span></a>
+<a class="rel-link" href="uv-disinfection-dose-uvt-calculator.html"><span class="t-en">UV Disinfection Dose (mJ/cm²), UVT Transmittance (254 nm) &amp; Log-Kill Calculator →</span><span class="t-vi">Tính Liều Chiếu Xạ UV (mJ/cm²), Độ Truyền Quang UVT 254nm &amp; Tiêu Chuẩn Tái Sử Dụng →</span></a>
+<a class="rel-link" href="epa-eu-who-effluent-standards-comparator.html"><span class="t-en">International Wastewater Effluent &amp; Reuse Limits Checker (US EPA · Title 22 · EU UWWTD · WHO) →</span><span class="t-vi">So Sánh &amp; Kiểm Tra Ngưỡng Xả Thải Quốc Tế (US EPA · California Title 22 · EU UWWTD · WHO) →</span></a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Free Engineering Workbench (27 Interactive Labs · 30 Calculators · 6 Languages)</span>
+    <span><a href="../index.html">Labs Home</a> · <a href="index.html">All Calculators</a> · <a href="../study_pack.html">Free Study Pack</a> · <a href="../privacy.html">Privacy</a></span>
+  </footer>
+</main>
+<script defer src="calc_engine.js?v=2"></script>
+</body>
+</html>

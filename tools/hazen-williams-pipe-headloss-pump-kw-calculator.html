@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Hazen-Williams Pipe Friction Headloss, TDH &amp; Wire-to-Water Pump Power (kW / HP) Calculator | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/hazen-williams-pipe-headloss-pump-kw-calculator.html" />
+  <meta name="description" content="Compute pressure pipe friction headloss (hf) via Hazen-Williams, Total Dynamic Head (TDH), flow velocity, hydraulic water power, wire-to-water electrical kW/HP, and kWh/m³." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/hazen-williams-pipe-headloss-pump-kw-calculator.html" />
+  <meta property="og:title" content="Hazen-Williams Pipe Friction Headloss, TDH &amp; Wire-to-Water Pump Power (kW / HP) Calculator | WaterTech Explained" />
+  <meta property="og:description" content="Compute pressure pipe friction headloss (hf) via Hazen-Williams, Total Dynamic Head (TDH), flow velocity, hydraulic water power, wire-to-water electrical kW/HP, and kWh/m³." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Hazen-Williams Pipe Friction Headloss, TDH &amp; Wire-to-Water Pump Power (kW / HP) Calculator | WaterTech Explained" />
+  <meta name="twitter:description" content="Compute pressure pipe friction headloss (hf) via Hazen-Williams, Total Dynamic Head (TDH), flow velocity, hydraulic water power, wire-to-water electrical kW/HP, and kWh/m³." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="calc_common.css?v=3" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Hazen-Williams Pipe Friction Headloss, TDH & Wire-to-Water Pump Power (kW / HP) Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/hazen-williams-pipe-headloss-pump-kw-calculator.html", "description": "Compute pressure pipe friction headloss (hf) via Hazen-Williams, Total Dynamic Head (TDH), flow velocity, hydraulic water power, wire-to-water electrical kW/HP, and kWh/m³.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Engineering Calculators", "item": "https://watertechexplained.tech/tools/"}, {"@type": "ListItem", "position": 3, "name": "Hazen-Williams Pipe Friction Headloss, TDH & Wire-to-Water Pump Power (kW / HP) Calculator", "item": "https://watertechexplained.tech/tools/hazen-williams-pipe-headloss-pump-kw-calculator.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does pipe diameter affect friction headloss so dramatically?", "acceptedAnswer": {"@type": "Answer", "text": "Because friction loss scales inversely with diameter to the 4.87th power (1/D^4.87). Doubling pipe diameter cuts friction headloss by nearly 30×!"}}, {"@type": "Question", "name": "When is Hazen-Williams NOT valid?", "acceptedAnswer": {"@type": "Answer", "text": "Hazen-Williams applies only to turbulent water flow near 15–25°C in pipes ≥ 50 mm. For thick digested sludge (>2% solids) or viscous chemicals, use Darcy-Weisbach with non-Newtonian rheology."}}, {"@type": "Question", "name": "What is Wire-to-Water efficiency?", "acceptedAnswer": {"@type": "Answer", "text": "Wire-to-water efficiency is the ratio of actual hydraulic power delivered to the water divided by total electrical kW drawn from the panel (η_pump × η_motor × η_VFD)."}}]}]}</script>
+</head>
+<body data-default-lang="en">
+<header class="topbar">
+  <div class="tb-group">
+    <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
+    <a class="tb-pill" href="index.html"><span class="t-en">← All 30 Calculators</span><span class="t-vi">← Tất cả 31 Công cụ tính</span></a>
+    <a class="tb-pill" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+  </div>
+  <div class="tb-group">
+    <button type="button" class="tb-pill" data-set-lang="en">EN</button>
+    <button type="button" class="tb-pill" data-set-lang="vi">VI</button>
+    <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
+    <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+    <a href="index.html"><span class="t-en">Engineering Calculators</span><span class="t-vi">Công cụ tính kỹ thuật</span></a> <span aria-hidden="true">/</span>
+    <span><span class="t-en">FORCE MAIN &amp; PUMP POWER</span><span class="t-vi">TỔN THẤT ỐNG &amp; CÔNG SUẤT BƠM</span></span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge"><span class="t-en">● FREE ONLINE CALCULATOR · FORCE MAIN &amp; PUMP POWER</span><span class="t-vi">● CÔNG CỤ TÍNH MIỄN PHÍ · TỔN THẤT ỐNG &amp; CÔNG SUẤT BƠM</span></div>
+    <h1><span class="t-en">Hazen-Williams Pipe Friction Headloss, TDH &amp; Wire-to-Water Pump Power (kW / HP) Calculator</span><span class="t-vi">Tính Tổn Thất Ma Sát Ống Hazen-Williams, Cột Áp TDH &amp; Công Suất Điện Bơm (kW)</span></h1>
+    <p class="hero-sub"><span class="t-en">Compute pressure pipe friction headloss (hf) via Hazen-Williams, Total Dynamic Head (TDH), flow velocity, hydraulic water power, wire-to-water electrical kW/HP, and kWh/m³.</span><span class="t-vi">Tính tổn thất dọc đường ống đẩy theo công thức Hazen-Williams, tổng cột áp bơm TDH, vận tốc dòng chảy, công suất thủy lực, công suất điện thực (kW/HP) và suất điện năng kWh/m³.</span></p>
+    <div class="formula-banner">hf = 10.67 · L · Q^1.852 / (C^1.852 · D^4.87)  |  TDH = Hs + hf + hm  |  P_kW = ρ·g·Q·TDH / (1000·η)</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Calculator">
+    <div class="panel">
+      <h2><span class="t-en">⚙️ Design Inputs &amp; Quick Scenarios</span><span class="t-vi">⚙️ Thông số đầu vào &amp; Kịch bản mẫu</span></h2>
+      <div class="preset-row" role="group" aria-label="Presets"><button type="button" class="preset-btn active" data-preset="{&quot;flow_m3h&quot;: 120, &quot;diam_mm&quot;: 200, &quot;len_m&quot;: 450, &quot;c_hw&quot;: 130, &quot;static_h&quot;: 12, &quot;minor_h&quot;: 1.5, &quot;eff_pct&quot;: 68}">DN200 Force Main (120 m³/h · C=130)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow_m3h&quot;: 120, &quot;diam_mm&quot;: 125, &quot;len_m&quot;: 450, &quot;c_hw&quot;: 130, &quot;static_h&quot;: 12, &quot;minor_h&quot;: 1.5, &quot;eff_pct&quot;: 68}">Undersized DN125 Pipe Friction Trap!</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow_m3h&quot;: 250, &quot;diam_mm&quot;: 250, &quot;len_m&quot;: 800, &quot;c_hw&quot;: 150, &quot;static_h&quot;: 18, &quot;minor_h&quot;: 2.0, &quot;eff_pct&quot;: 72}">HDPE New Main (C=150 · 250 m³/h)</button></div>
+      <form id="wt-calc-form" data-calc="hazen_williams" novalidate>
+        <fieldset class="calc-fs">
+          <legend><span class="t-en">Enter Plant / Exam Values</span><span class="t-vi">Nhập số liệu trạm / bài toán</span></legend>
+          <div class="field-grid"><div class="field"><label for="f-flow_m3h"><span class="t-en">Pump Flow Rate Q (m³/h)</span><span class="t-vi">Lưu lượng bơm Q (m³/h)</span></label><input id="f-flow_m3h" name="flow_m3h" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="120" /></div>
+<div class="field"><label for="f-diam_mm"><span class="t-en">Internal Pipe Diameter D (mm)</span><span class="t-vi">Đường kính trong ống đẩy D (mm)</span></label><input id="f-diam_mm" name="diam_mm" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="200" /></div>
+<div class="field"><label for="f-len_m"><span class="t-en">Total Pipe Length L (m)</span><span class="t-vi">Chiều dài tuyến ống đẩy L (m)</span></label><input id="f-len_m" name="len_m" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="450" /></div>
+<div class="field"><label for="f-c_hw"><span class="t-en">Hazen-Williams Roughness C</span><span class="t-vi">Hệ số nhám Hazen-Williams C</span></label><input id="f-c_hw" name="c_hw" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="130" /><span class="hint"><span class="t-en">HDPE/PVC 140–150 · Lined DI 130 · Old Iron 100</span><span class="t-vi">HDPE/PVC 140–150 · Gang 130 · Thép cũ 100</span></span></div>
+<div class="field"><label for="f-static_h"><span class="t-en">Static Elevation Lift Hs (m)</span><span class="t-vi">Chênh cao địa hình tĩnh Hs (m)</span></label><input id="f-static_h" name="static_h" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="12" /></div>
+<div class="field"><label for="f-minor_h"><span class="t-en">Valves &amp; Fittings Minor Loss hm (m)</span><span class="t-vi">Tổn thất cục bộ cút/van hm (m)</span></label><input id="f-minor_h" name="minor_h" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1.5" /></div>
+<div class="field"><label for="f-eff_pct"><span class="t-en">Wire-to-Water Efficiency η (%)</span><span class="t-vi">Hiệu suất tổng bơm-động cơ η (%)</span></label><input id="f-eff_pct" name="eff_pct" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="68" /><span class="hint"><span class="t-en">Pump eff × Motor eff (typically 60–75%)</span><span class="t-vi">Hiệu suất bơm × động cơ (60–75%)</span></span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc"><span class="t-en">Recalculate</span><span class="t-vi">Tính ngay</span></button>
+          <button type="button" class="btn-sec" id="calc-copy-btn"><span class="t-en">📋 Copy Result Summary</span><span class="t-vi">📋 Sao chép kết quả</span></button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2><span class="t-en">📊 Engineering Output &amp; Diagnostic Check</span><span class="t-vi">📊 Kết quả tính toán &amp; Cảnh báo vận hành</span></h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Calculating…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3><span class="t-en">🎬 See This Exact Physics Animated Live at 60fps</span><span class="t-vi">🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</span></h3>
+      <p><span class="t-en">Drag sliders and watch particles, hydraulics, and process responses live inside <strong>Lab #07: Plant Hydraulic Profile (HGL) &amp; Headloss</strong> — plus download our 100% Free Study Pack &amp; 60 MB Offline Android App.</span><span class="t-vi">Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #07: Trắc dọc thủy lực (HGL) &amp; Tổn thất cột áp</strong> — kèm bộ Study Pack ôn thi &amp; App Android chạy Offline 100%.</span></p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../simulations/hydraulic_profile_lab.html"><span class="t-en">▶ Open Interactive Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a class="cta-btn gold" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Full Plant CAD &amp; BOQ</span><span class="t-vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</span></a>
+      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">📐 Worked Engineering Example &amp; Design Benchmarks</span><span class="t-vi">📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</span></h2>
+    <p><span class="t-en">Pumping 120 m³/h through 450 m of DN200 pipe (C = 130) gives v = 1.06 m/s and hf = 2.66 m (TDH = 16.2 m, 7.8 kW). Shrink the pipe to DN125 and headloss explodes by (200/125)^4.87 = 9.9× to 26.3 m, tripling your electricity bill!</span><span class="t-vi">Bơm 120 m³/h qua 450 m ống DN200 (C = 130) cho vận tốc 1.06 m/s, tổn thất hf = 2.66 m (TDH = 16.2 m, điện năng 7.8 kW). Nếu tiết kiệm lắp ống DN125, tổn thất ma sát tăng vọt gấp 9.9 lần lên 26.3 m, tốn gấp 3 tiền điện mỗi năm!</span></p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap"><span class="t-en">Reference Design Criteria (Metcalf &amp; Eddy 5th Ed / WEF MOP 8 / US EPA / AWWA)</span><span class="t-vi">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</span></caption>
+        <thead><tr><th>Parameter</th><th>Design Range</th><th>Engineering Note</th></tr></thead>
+        <tbody><tr><th>Force Main Velocity Range</th><td class="mono" data-label="Design Range">0.80 – 2.20 m/s</td><td data-label="Engineering Note">≥ 0.75 m/s prevents settling; ≤ 2.5 m/s limits surge &amp; kWh</td></tr>
+<tr><th>Hazen-Williams C (Wastewater)</th><td class="mono" data-label="Design Range">120 – 130 design</td><td data-label="Engineering Note">Use lower C for long-term slime/grease allowance</td></tr>
+<tr><th>Submersible Sewage Wire-to-Water</th><td class="mono" data-label="Design Range">55% – 72%</td><td data-label="Engineering Note">Includes impeller, motor, and cable losses</td></tr>
+<tr><th>Power Unit Conversion</th><td class="mono" data-label="Design Range">1 kW = 1.341 HP</td><td data-label="Engineering Note">Specific energy = kW ÷ Q (m³/h) in kWh/m³</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3><span class="t-en">⚠️ Common Field &amp; Licensing Exam Traps</span><span class="t-vi">⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</span></h3>
+    <ul class="t-en"><li>Underestimating the D^4.87 exponent: cutting pipe diameter by just 20% triples friction headloss forever over a 25-year pump life!</li><li>Using C = 150 for aging wastewater force mains: grease and biofilm slime quickly drop effective C to 110–120.</li><li>Sizing motors to Water Horsepower (WHP) without dividing by combined pump × motor × VFD efficiency (wire-to-water η).</li></ul>
+    <ul class="t-vi"><li>Chủ quan với lũy thừa D^4.87: giảm đường kính ống 20% làm tổn thất ma sát tăng gần gấp 3 lần suốt 25 năm vận hành bơm!</li><li>Lấy C = 150 như ống nước sạch mới cho tuyến ống đẩy nước thải: lớp mỡ và màng sinh học sẽ kéo C thực tế xuống 110–120.</li><li>Quên chia cho hiệu suất tổng (bơm × động cơ × biến tần) khi chọn công suất động cơ.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">❓ Frequently Asked Engineering Questions</span><span class="t-vi">❓ Câu hỏi kỹ thuật thường gặp (FAQ)</span></h2>
+    <details class="faq"><summary>Why does pipe diameter affect friction headloss so dramatically?</summary><p>Because friction loss scales inversely with diameter to the 4.87th power (1/D^4.87). Doubling pipe diameter cuts friction headloss by nearly 30×!</p></details>
+<details class="faq"><summary>When is Hazen-Williams NOT valid?</summary><p>Hazen-Williams applies only to turbulent water flow near 15–25°C in pipes ≥ 50 mm. For thick digested sludge (&gt;2% solids) or viscous chemicals, use Darcy-Weisbach with non-Newtonian rheology.</p></details>
+<details class="faq"><summary>What is Wire-to-Water efficiency?</summary><p>Wire-to-water efficiency is the ratio of actual hydraulic power delivered to the water divided by total electrical kW drawn from the panel (η_pump × η_motor × η_VFD).</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">🔗 Related Wastewater Engineering Calculators</span><span class="t-vi">🔗 Công cụ tính toán liên quan</span></h2>
+    <div class="related-grid"><a class="rel-link" href="pump-npsh-water-hammer-vfd-calculator.html"><span class="t-en">Pump NPSHa Cavitation, Joukowsky Water Hammer (ΔP) &amp; VFD Affinity Calculator →</span><span class="t-vi">Tính Xâm Thực Bơm (NPSHa), Xung Áp Búa Nước Joukowsky &amp; Biến Tần VFD →</span></a>
+<a class="rel-link" href="pipe-volume-0785d2-head-pressure-calculator.html"><span class="t-en">Pipe Area (0.785 D²), Volume, Flow Velocity &amp; Hydrostatic Head (2.31 ft/PSI · 10.2 m/bar) Calculator →</span><span class="t-vi">Tính Tiết Diện Ống (0.785 D²), Vận Tốc Chảy &amp; Quy Đổi Cột Áp (m ↔ bar ↔ PSI) →</span></a>
+<a class="rel-link" href="manning-open-channel-sewer-velocity-calculator.html"><span class="t-en">Manning&#x27;s Open-Channel Sewer Flow, Partial-Fill Velocity &amp; Self-Cleansing Calculator →</span><span class="t-vi">Tính Thủy Lực Cống Tự Chảy Manning (Chảy Không Đầy), Vận Tốc Tự Làm Sạch &amp; Độ Dốc →</span></a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Free Engineering Workbench (27 Interactive Labs · 30 Calculators · 6 Languages)</span>
+    <span><a href="../index.html">Labs Home</a> · <a href="index.html">All Calculators</a> · <a href="../study_pack.html">Free Study Pack</a> · <a href="../privacy.html">Privacy</a></span>
+  </footer>
+</main>
+<script defer src="calc_engine.js?v=2"></script>
+</body>
+</html>
