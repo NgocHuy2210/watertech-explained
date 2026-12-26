@@ -1006,6 +1006,70 @@
         ask: "اشرح بصرياً صيغة المساحة 0.785 D² وثوابت 7.48 gal/ft³ و2.31 ft/PSI وحساب قدرة المضخة من WHP إلى BHP ثم kW.",
       },
     },
+    "coagulation_lamella_lab.html": {
+      vi: {
+        badge: "Jar Test · Zeta & Lamella 60°",
+        title: "Thí nghiệm Jar Test (PAC & Điện thế Zeta) & Bể lắng tấm nghiêng Lamella 60°",
+        desc: "Chạy Jar Test 6 cốc trực tiếp để trung hòa điện thế Zeta hạt keo (−30 → 0 mV), tránh bẫy đảo điện tích do quá liều PAC, giảm 75% diện tích bể lắng nhờ tấm nghiêng Lamella 60° và chắn kim loại nặng trước bậc sinh học.",
+        ask: "Giải thích cách thí nghiệm Jar Test xác định liều PAC tối ưu tại điện thế Zeta ~0 mV, vì sao quá liều PAC gây đảo điện tích làm đục trở lại và định luật Hazen cho bể lắng Lamella 60°.",
+      },
+      es: {
+        badge: "Jar Test · Zeta y Lamella 60°",
+        title: "Laboratorio Jar Test (PAC y Potencial Zeta) y Decantador Lamelar 60°",
+        desc: "Ejecuta un Jar Test de 6 vasos en vivo para neutralizar el potencial Zeta (−30 → 0 mV), evitar la inversión de carga por exceso de PAC, reducir un 75% la huella con placas lamelares a 60° y proteger la biología.",
+        ask: "Explica cómo el Jar Test optimiza la dosis de PAC cerca de 0 mV de potencial Zeta, la inversión de carga por sobredosis y el área proyectada de un decantador lamelar a 60°.",
+      },
+      ja: {
+        badge: "ジャーテスト・ゼータ・60°ラメラ",
+        title: "凝集ジャーテスト（PAC・ゼータ電位）＆60°ラメラ沈殿池ラボ",
+        desc: "6連ジャーテストでコロイドのゼータ電位（−30→0 mV）を中和し、PAC過剰による電荷逆転を回避。60°ラメラ板で沈殿池面積を75%削減し、重金属から生物槽を守ります。",
+        ask: "ジャーテストによるPAC最適注入率とゼータ電位0 mVの関係、過剰注入による再分散、および60°傾斜板ラメラ沈殿池の有効沈殿面積について解説してください。",
+      },
+      zh: {
+        badge: "烧杯试验 · Zeta 与 60° 斜板",
+        title: "混凝烧杯试验（PAC 与 Zeta 电位）及 60° 斜板沉淀池实验室",
+        desc: "实时运行 6 联烧杯试验，将胶体 Zeta 电位中和至 0 mV，避开 PAC 过量电荷反转陷阱，利用 60° 斜板节省 75% 占地并在生化前拦截重金属。",
+        ask: "请解释混凝烧杯试验如何通过 Zeta 电位确定 PAC 最佳投加量、过量加药导致再稳的原因，以及 60° 斜板沉淀池的哈真浅池原理。",
+      },
+      ar: {
+        badge: "اختبار الجرة · زيتا ولاميلا 60°",
+        title: "مختبر اختبار الجرة (PAC وجهد زيتا) ومرسب لاميلا المائل 60°",
+        desc: "شغّل اختبار الجرة الحي لمعادلة جهد زيتا (−30 → 0 mV)، وتجنب انعكاس الشحنة بزيادة PAC، وخفّض مساحة المرسب 75% بألواح لاميلا 60° لحماية المعالجة البيولوجية.",
+        ask: "اشرح كيف يحدد اختبار الجرة الجرعة المثلى من PAC عند جهد زيتا 0 mV، وظاهرة إعادة الاستقرار عند الجرعة الزائدة، وحساب المساحة الفعالة لمرسب لاميلا المائل 60°.",
+      },
+    },
+    "breakpoint_chlorine_ph_lab.html": {
+      vi: {
+        badge: "Điểm gãy Clo 7,6:1 · pH & Độ cứng",
+        title: "Điểm gãy Clo (Bẫy tụt dư 7,6:1) & Hóa học pH · Độ kiềm · Độ cứng",
+        desc: "Khám phá vì sao châm THÊM Clo trong vùng 5:1 → 7,6:1 lại khiến Clo dư tụt về 0, theo dõi pH quyết định tỷ lệ HOCl mạnh so với OCl⁻ yếu (pKa = 7,5) và phân biệt rõ pH, đệm Độ kiềm và Độ cứng.",
+        ask: "Giải thích đường cong khử trùng Clo vượt điểm gãy (tỷ lệ 7,6:1), ảnh hưởng của pH đến cân bằng HOCl/OCl⁻ (pKa = 7,5) và sự khác nhau giữa pH, độ kiềm và độ cứng.",
+      },
+      es: {
+        badge: "Punto quiebre 7,6:1 · pH y Dureza",
+        title: "Cloración al Punto de Quiebre (7,6:1) y Química de pH · Alcalinidad · Dureza",
+        desc: "Descubre por qué añadir MÁS cloro entre 5:1 y 7,6:1 desploma el residual a cero, observa cómo el pH controla el HOCl frente al OCl⁻ débil (pKa = 7,5) y distingue pH, alcalinidad y dureza.",
+        ask: "Explica la curva de cloración al punto de quiebre (relación 7.6:1), el equilibrio HOCl/OCl⁻ según el pH (pKa = 7.5) y la diferencia entre pH, alcalinidad y dureza.",
+      },
+      ja: {
+        badge: "不連続点 7.6:1・pHと硬度",
+        title: "塩素不連続点（7.6:1急落の罠）＆pH・アルカリ度・硬度ラボ",
+        desc: "5:1〜7.6:1で塩素を増やすほど残留塩素がゼロ近くへ落ちる理由、pHによる強殺菌HOClと弱OCl⁻の比率（pKa=7.5）、そしてpH・アルカリ度・硬度の違いを直感的に理解します。",
+        ask: "不連続点塩素処理（7.6:1比）で残留塩素が急落する理由、pHによるHOClとOCl⁻の解離バランス（pKa=7.5）、およびpH・アルカリ度・硬度の違いを解説してください。",
+      },
+      zh: {
+        badge: "7.6:1 折点加氯 · pH 与硬度",
+        title: "折点加氯（7.6:1 余氯骤降陷阱）与 pH · 碱度 · 硬度化学实验室",
+        desc: "直观理解为何在 5:1–7.6:1 区间多加氯反而让余氯归零，观察 pH 如何决定强效 HOCl 与弱效 OCl⁻（pKa=7.5），并彻底厘清 pH、碱度缓冲与硬度的区别。",
+        ask: "请解释折点加氯曲线（7.6:1 质量比）中余氯先升后降的机理、pH 对 HOCl/OCl⁻ 比例（pKa=7.5）的影响，以及 pH、碱度与硬度的区别。",
+      },
+      ar: {
+        badge: "نقطة الكسر 7.6:1 · pH والعسر",
+        title: "الكلورة عند نقطة الكسر (7.6:1) ومختبر pH والقلوية والعسر",
+        desc: "اكتشف لماذا يؤدي زيادة الكلور بين 5:1 و7.6:1 إلى هبوط المتبقي للصفر، وشاهد تحكم pH في HOCl القوي مقابل OCl⁻ الضعيف (pKa=7.5)، وميّز بين pH والقلوية والعسر.",
+        ask: "اشرح منحنى الكلورة عند نقطة الكسر (نسبة 7.6:1)، وتأثير pH على توازن HOCl مقابل OCl⁻ (pKa=7.5)، والفرق بين pH والقلوية والعسر.",
+      },
+    },
     "industrial_upgrade_5000_lab.html": {
       vi: {
         badge: "Khu công nghiệp · 700 → 5.000 m³/ngày",
