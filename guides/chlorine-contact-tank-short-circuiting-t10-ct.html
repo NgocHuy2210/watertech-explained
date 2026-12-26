@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Fixing Chlorine Contact Tank Short-Circuiting: Baffling Factor (BF), T₁₀ &amp; Coliform Failures | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/guides/chlorine-contact-tank-short-circuiting-t10-ct.html" />
+  <meta name="description" content="Why a 45-minute chlorine tank still fails Coliform counts: learn how hydraulic short-circuiting slashes real T₁₀ by 70–90% and how 40:1 serpentine baffles fix CT cheaply." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/guides/chlorine-contact-tank-short-circuiting-t10-ct.html" />
+  <meta property="og:title" content="Fixing Chlorine Contact Tank Short-Circuiting: Baffling Factor (BF), T₁₀ &amp; Coliform Failures | WaterTech Explained" />
+  <meta property="og:description" content="Why a 45-minute chlorine tank still fails Coliform counts: learn how hydraulic short-circuiting slashes real T₁₀ by 70–90% and how 40:1 serpentine baffles fix CT cheaply." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Fixing Chlorine Contact Tank Short-Circuiting: Baffling Factor (BF), T₁₀ &amp; Coliform Failures | WaterTech Explained" />
+  <meta name="twitter:description" content="Why a 45-minute chlorine tank still fails Coliform counts: learn how hydraulic short-circuiting slashes real T₁₀ by 70–90% and how 40:1 serpentine baffles fix CT cheaply." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../tools/calc_common.css?v=3" />
+  <link rel="stylesheet" href="guides_common.css?v=1" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "name": "Fixing Chlorine Contact Tank Short-Circuiting: Baffling Factor (BF), T₁₀ & Coliform Failures", "description": "Why a 45-minute chlorine tank still fails Coliform counts: learn how hydraulic short-circuiting slashes real T₁₀ by 70–90% and how 40:1 serpentine baffles fix CT cheaply.", "url": "https://watertechexplained.tech/guides/chlorine-contact-tank-short-circuiting-t10-ct.html", "step": [{"@type": "HowToStep", "position": 1, "name": "Never Calculate CT Using Nominal HRT = V / Q", "text": "Regulators (US EPA, Title 22) require T₁₀ — the time when the fastest 10% of water exits the tank (T₁₀ = Nominal HRT × Baffling Factor BF). A square unbaffled tank has BF = 0.10!"}, {"@type": "HowToStep", "position": 2, "name": "Check Flow Basis: Peak Hour (or SBR Decant), Never Q_avg", "text": "A tank with 45 min HRT at Q_avg drops to 22 min at 2.0× Q_peak — and with BF = 0.30, true T₁₀ is only 6.6 minutes!"}, {"@type": "HowToStep", "position": 3, "name": "Inspect Mixing at Chlorine Injection Point", "text": "Injecting NaOCl quietly into one corner lets half the flow bypass un-chlorinated. Install an inline static mixer or hydraulic jump rapid-mix weir (G > 500 s⁻¹) before Channel 1."}, {"@type": "HowToStep", "position": 4, "name": "Retrofit Lightweight Serpentine Baffles (Target L:W ≥ 40:1)", "text": "Installing HDPE/FRP/concrete baffle walls turning an open box into 4–6 narrow serpentine lanes raises BF from 0.25 to 0.70 — nearly TRIPLING real disinfection CT with zero extra concrete volume!"}, {"@type": "HowToStep", "position": 5, "name": "Measure Residual at Outlet (Not Inlet!) & Watch Dechlorination", "text": "CT uses effluent residual C at the outlet of the basin. If discharging to sensitive streams (Total Cl₂ limit < 0.05–0.1 mg/L), add sodium bisulfite dechlorination right after the outlet weir."}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Troubleshooting Guides", "item": "https://watertechexplained.tech/guides/"}, {"@type": "ListItem", "position": 3, "name": "Fixing Chlorine Contact Tank Short-Circuiting: Baffling Factor (BF), T₁₀ & Coliform Failures", "item": "https://watertechexplained.tech/guides/chlorine-contact-tank-short-circuiting-t10-ct.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is Baffling Factor (BF) measured on an existing tank?", "acceptedAnswer": {"@type": "Answer", "text": "Via a fluoride, lithium, or Rhodamine-WT dye tracer study: record the time T₁₀ when 10% of the tracer mass exits, then divide by theoretical V/Q."}}, {"@type": "Question", "name": "What L:W ratio achieves Superior Baffling (BF = 0.70)?", "acceptedAnswer": {"@type": "Answer", "text": "Total serpentine path length divided by channel width ≥ 40:1, combined with perforated inlet/outlet diffuser walls."}}, {"@type": "Question", "name": "What Title 22 CT is required for unrestricted water reuse?", "acceptedAnswer": {"@type": "Answer", "text": "California Title 22 requires CT ≥ 450 mg·min/L with a modal contact time ≥ 90 minutes (and turbidity ≤ 2 NTU) for 5-log virus inactivation."}}]}]}</script>
+</head>
+<body data-default-lang="en" data-guide-slug="chlorine-contact-tank-short-circuiting-t10-ct">
+<header class="topbar">
+  <div class="tb-group">
+    <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
+    <a class="tb-pill" href="index.html"><span class="t-en">← All 29 Guides</span><span class="t-vi">← Tất cả 30 Cẩm nang</span></a>
+    <a class="tb-pill" href="../tools/index.html"><span class="t-en">🧮 30 Calculators</span><span class="t-vi">🧮 31 Công cụ tính</span></a>
+    <a class="tb-pill" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+  </div>
+  <div class="tb-group">
+    <button type="button" class="tb-pill" data-set-lang="en">EN</button>
+    <button type="button" class="tb-pill" data-set-lang="vi">VI</button>
+    <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
+    <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+    <a href="index.html"><span class="t-en">Troubleshooting Guides</span><span class="t-vi">Cẩm nang Xử lý Sự cố</span></a> <span aria-hidden="true">/</span>
+    <span><span class="t-en">DISINFECTION &amp; HYDRAULICS</span><span class="t-vi">KHỬ TRÙNG &amp; THỦY LỰC BỂ</span></span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge"><span class="t-en">● FIELD ENGINEERING PLAYBOOK · DISINFECTION &amp; HYDRAULICS</span><span class="t-vi">● CẨM NANG KỸ THUẬT THỰC CHIẾN · KHỬ TRÙNG &amp; THỦY LỰC BỂ</span></div>
+    <h1><span class="t-en">Fixing Chlorine Contact Tank Short-Circuiting: Baffling Factor (BF), T₁₀ &amp; Coliform Failures</span><span class="t-vi">Chống Chảy Tắt Trong Bể Khử Trùng Clo: Hệ Số Vách Ngăn (BF), Thời Gian T₁₀ &amp; Chỉ Số CT</span></h1>
+    <p class="hero-sub"><span class="t-en">Why a 45-minute chlorine tank still fails Coliform counts: learn how hydraulic short-circuiting slashes real T₁₀ by 70–90% and how 40:1 serpentine baffles fix CT cheaply.</span><span class="t-vi">Vì sao bể khử trùng tính HRT 45 phút vẫn trượt Coliform: hiểu cơ chế chảy tắt làm tụt thời gian thực T₁₀ mất 70–90% và cách bố trí vách ngăn zích-zắc L:W ≥ 40:1.</span></p>
+    <div class="guide-kpi-grid"><div class="guide-kpi">
+  <div class="guide-kpi-lbl"><span class="t-en">Real CT Formula</span><span class="t-vi">Công thức chuẩn EPA</span></div>
+  <div class="guide-kpi-val">CT = C × (HRT × BF)</div>
+</div>
+<div class="guide-kpi">
+  <div class="guide-kpi-lbl"><span class="t-en">Unbaffled Box</span><span class="t-vi">Chảy tắt mất 70–90%</span></div>
+  <div class="guide-kpi-val">BF = 0.10 – 0.30</div>
+</div>
+<div class="guide-kpi">
+  <div class="guide-kpi-lbl"><span class="t-en">Serpentine Baffle</span><span class="t-vi">Đạt chuẩn dòng đẩy</span></div>
+  <div class="guide-kpi-val">BF = 0.70 (L:W≥40:1)</div>
+</div>
+<div class="guide-kpi">
+  <div class="guide-kpi-lbl"><span class="t-en">Peak Contact HRT</span><span class="t-vi">HRT tối thiểu giờ đỉnh</span></div>
+  <div class="guide-kpi-val">≥ 30 min @ Q_peak</div>
+</div></div>
+  </section>
+
+  <section class="content-section">
+    <div class="checklist-head">
+      <h2 style="margin:0;"><span class="t-en">✅ Interactive 5-Step Field Diagnostic Checklist</span><span class="t-vi">✅ Checklist 5 Bước Chẩn Đoán &amp; Khắc Phục Ngoài Trạm</span></h2>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span id="guide-chk-count" style="font:700 12.5px var(--mono);color:var(--ok);">0 / 5</span>
+        <button type="button" class="btn-sec" id="guide-chk-reset" style="padding:5px 10px;font-size:12px;"><span class="t-en">↺ Reset</span><span class="t-vi">↺ Làm lại</span></button>
+      </div>
+    </div>
+    <progress class="guide-prog" id="guide-chk-prog" max="5" value="0" aria-label="Troubleshooting checklist progress"></progress>
+    <div class="step-list"><label class="step-item" for="step-1">
+  <input class="step-chk" type="checkbox" id="step-1" />
+  <div>
+    <div class="step-title"><span class="step-num">1</span><span class="t-en">Never Calculate CT Using Nominal HRT = V / Q</span><span class="t-vi">Tuyệt đối không tính CT bằng HRT danh nghĩa V / Q</span></div>
+    <p class="step-desc"><span class="t-en">Regulators (US EPA, Title 22) require T₁₀ — the time when the fastest 10% of water exits the tank (T₁₀ = Nominal HRT × Baffling Factor BF). A square unbaffled tank has BF = 0.10!</span><span class="t-vi">Tiêu chuẩn hiện đại yêu cầu dùng T₁₀ (thời gian 10% dòng nước nhanh nhất thoát ra khỏi bể: T₁₀ = HRT × BF). Một bể hình vuông không vách ngăn có BF chỉ 0,10 — tức mất trắng 90% thể tích hữu ích!</span></p>
+  </div>
+</label>
+<label class="step-item" for="step-2">
+  <input class="step-chk" type="checkbox" id="step-2" />
+  <div>
+    <div class="step-title"><span class="step-num">2</span><span class="t-en">Check Flow Basis: Peak Hour (or SBR Decant), Never Q_avg</span><span class="t-vi">Kiểm tra lưu lượng giờ cao điểm (hoặc đỉnh xả SBR 2,1×)</span></div>
+    <p class="step-desc"><span class="t-en">A tank with 45 min HRT at Q_avg drops to 22 min at 2.0× Q_peak — and with BF = 0.30, true T₁₀ is only 6.6 minutes!</span><span class="t-vi">Bể có HRT 45 phút ở Q_tb chỉ còn 22 phút ở giờ cao điểm 2× — nếu không vách ngăn (BF = 0,30) thì T₁₀ thực tế chỉ vỏn vẹn 6,6 phút!</span></p>
+  </div>
+</label>
+<label class="step-item" for="step-3">
+  <input class="step-chk" type="checkbox" id="step-3" />
+  <div>
+    <div class="step-title"><span class="step-num">3</span><span class="t-en">Inspect Mixing at Chlorine Injection Point</span><span class="t-vi">Kiểm tra trộn nhanh ngay điểm châm Clo</span></div>
+    <p class="step-desc"><span class="t-en">Injecting NaOCl quietly into one corner lets half the flow bypass un-chlorinated. Install an inline static mixer or hydraulic jump rapid-mix weir (G &gt; 500 s⁻¹) before Channel 1.</span><span class="t-vi">Nhỏ giọt Javen vào góc bể khiến một nửa dòng nước đi tắt không tiếp xúc Clo. Gắn bộ trộn tĩnh trong ống (Static Mixer) hoặc đập tràn trộn nhanh ngay đầu ngăn 1.</span></p>
+  </div>
+</label>
+<label class="step-item" for="step-4">
+  <input class="step-chk" type="checkbox" id="step-4" />
+  <div>
+    <div class="step-title"><span class="step-num">4</span><span class="t-en">Retrofit Lightweight Serpentine Baffles (Target L:W ≥ 40:1)</span><span class="t-vi">Lắp bổ sung vách ngăn zích-zắc (Mục tiêu tỷ lệ L:W ≥ 40:1)</span></div>
+    <p class="step-desc"><span class="t-en">Installing HDPE/FRP/concrete baffle walls turning an open box into 4–6 narrow serpentine lanes raises BF from 0.25 to 0.70 — nearly TRIPLING real disinfection CT with zero extra concrete volume!</span><span class="t-vi">Dựng 4–6 vách ngăn hướng dòng bằng tấm FRP/HDPE hoặc tường gạch nâng hệ số BF từ 0,25 lên 0,70 — tăng gần GẤP 3 hiệu quả khử trùng CT mà không cần xây thêm bể!</span></p>
+  </div>
+</label>
+<label class="step-item" for="step-5">
+  <input class="step-chk" type="checkbox" id="step-5" />
+  <div>
+    <div class="step-title"><span class="step-num">5</span><span class="t-en">Measure Residual at Outlet (Not Inlet!) &amp; Watch Dechlorination</span><span class="t-vi">Đo Clo dư tại ĐẦU RA (Không phải đầu vào!) &amp; Kiểm tra khử Clo dư</span></div>
+    <p class="step-desc"><span class="t-en">CT uses effluent residual C at the outlet of the basin. If discharging to sensitive streams (Total Cl₂ limit &lt; 0.05–0.1 mg/L), add sodium bisulfite dechlorination right after the outlet weir.</span><span class="t-vi">Giá trị C trong công thức CT là nồng độ Clo dư ở cửa ra bể tiếp xúc. Nếu nguồn tiếp nhận khắt khe Clo dư (&lt; 0,1 mg/L), châm thêm NaHSO₃ khử Clo ngay sau máng tràn ra.</span></p>
+  </div>
+</label></div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3><span class="t-en">🎬 Test This Exact Failure Mode Live at 60fps &amp; Run the Math</span><span class="t-vi">🎬 Tự Tay Kéo Thanh Trượt Mô Phỏng 60fps &amp; Bấm Máy Tính Ngay</span></h3>
+      <p><span class="t-en">Simulate the physics inside <strong>Lab #16: Chlorine CT (T₁₀), Baffling Factor &amp; Dosing</strong> and verify your plant numbers using <strong>Breakpoint &amp; Real CT (T₁₀) Calculator</strong> — 100% free, zero signup.</span><span class="t-vi">Trực quan hóa sự cố ngay trong <strong>Lab #16: Chỉ số CT (T₁₀), Hệ số vách ngăn &amp; Châm Clo</strong> và tính số liệu thực tế tại <strong>Công cụ tính Điểm gãy Clo &amp; CT (T₁₀)</strong> — miễn phí 100%.</span></p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../simulations/chlorine_ct_dosing_lab.html"><span class="t-en">▶ Open 60fps Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a class="cta-btn gold" href="../tools/breakpoint-chlorination-ct-calculator.html"><span class="t-en">🧮 Open Calculator</span><span class="t-vi">🧮 Mở Máy Tính</span></a>
+      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">🔎 Rapid Symptom → Root Cause → Action Matrix</span><span class="t-vi">🔎 Bảng Tra Nhanh: Hiện Tượng → Nguyên Nhân → Cách Xử Lý</span></h2>
+    <div tabindex="0" role="region" aria-labelledby="diag-mat-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="diag-mat-cap"><span class="t-en">Field Diagnostic Matrix (Verified Engineering Criteria)</span><span class="t-vi">Ma trận chẩn đoán sự cố hiện trường (Chuẩn giáo trình &amp; vận hành thực tế)</span></caption>
+        <thead><tr><th>Observed Symptom</th><th>Primary Root Cause</th><th>Verified Corrective Action</th></tr></thead>
+        <tbody><tr><th>High Cl₂ dose (5 mg/L) yet Coliform fails</th><td data-label="Root Cause">Unbaffled tank short-circuiting (BF ≈ 0.1–0.2)</td><td data-label="Field Fix">Add serpentine baffles to reach L:W ≥ 40:1 (BF = 0.70)</td></tr>
+<tr><th>Fails only during morning peak or SBR decant</th><td data-label="Root Cause">Tank sized on Q_avg, not Q_peak/Q_decant</td><td data-label="Field Fix">Verify T₁₀ at Q_peak; add post-SBR buffer if needed</td></tr>
+<tr><th>Sludge piles accumulating in baffle turns</th><td data-label="Root Cause">Low velocity (&lt; 0.05 m/s) + high clarifier TSS</td><td data-label="Field Fix">Clean dead corners; add bottom drain valves; fix TSS</td></tr>
+<tr><th>Aquatic toxicity / excess effluent Cl₂</th><td data-label="Root Cause">Over-dosing to compensate for poor baffling</td><td data-label="Field Fix">Fix baffling first, then trim Cl₂ or add bisulfite</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3><span class="t-en">📋 Worked Real-Plant Case Study</span><span class="t-vi">📋 Ví Dụ Xử Lý Công Trình Thực Tế</span></h3>
+    <div class="case-callout"><span class="t-en">A 2,000 m³/d plant had a 50 m³ open rectangular chlorine tank (Q_peak = 150 m³/h → HRT_peak = 20 min, BF = 0.20 → T₁₀ = 4.0 min). Even at 4.0 mg/L Cl₂ (CT = 16), Coliform failed. Installing 5 fiberglass serpentine baffles lifted BF to 0.70 (T₁₀ = 14.0 min), cutting required Cl₂ dose in half while achieving 100% Coliform compliance.</span><span class="t-vi">Trạm XLNT 2.000 m³/ngày có bể khử trùng 50 m³ dạng hộp trống không vách (Q_đỉnh = 150 m³/h → HRT_đỉnh = 20 phút, BF = 0,20 → T₁₀ chỉ 4,0 phút) nên dù châm tới 4,0 mg/L Clo vẫn trượt Coliform. Lắp thêm 5 vách ngăn FRP zích-zắc nâng BF lên 0,70 (T₁₀ = 14,0 phút), giảm một nửa lượng Javen tiêu thụ mà đạt 100% chuẩn Coliform.</span></div>
+
+    <h3><span class="t-en">⚠️ Expensive Operator &amp; Design Traps to Avoid</span><span class="t-vi">⚠️ Những Sai Lầm Đắt Giá Hay Mắc Phải</span></h3>
+    <ul class="t-en"><li>Building baffle channels too wide (L:W &lt; 10:1) — wide turns form giant swirling eddies that act like dead volume instead of plug flow!</li><li>Measuring C right next to the chlorine diffuser inlet instead of the basin exit weir.</li></ul>
+    <ul class="t-vi"><li>Xây các ngăn zích-zắc quá rộng (tỷ lệ dài/rộng L:W &lt; 10:1) tạo xoáy quẩn lớn làm mất dòng đẩy Plug-flow!</li><li>Lấy mẫu đo Clo dư ngay đầu vào bể khử trùng thay vì cửa ra, làm phóng đại sai lệch chỉ số CT.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">❓ Frequently Asked Field &amp; Exam Questions</span><span class="t-vi">❓ Câu Hỏi Thường Gặp (FAQ)</span></h2>
+    <details class="faq"><summary>How is Baffling Factor (BF) measured on an existing tank?</summary><p>Via a fluoride, lithium, or Rhodamine-WT dye tracer study: record the time T₁₀ when 10% of the tracer mass exits, then divide by theoretical V/Q.</p></details>
+<details class="faq"><summary>What L:W ratio achieves Superior Baffling (BF = 0.70)?</summary><p>Total serpentine path length divided by channel width ≥ 40:1, combined with perforated inlet/outlet diffuser walls.</p></details>
+<details class="faq"><summary>What Title 22 CT is required for unrestricted water reuse?</summary><p>California Title 22 requires CT ≥ 450 mg·min/L with a modal contact time ≥ 90 minutes (and turbidity ≤ 2 NTU) for 5-log virus inactivation.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">🔗 Related Troubleshooting Guides</span><span class="t-vi">🔗 Cẩm Nang Xử Lý Sự Cố Liên Quan</span></h2>
+    <div class="related-grid"><a class="rel-link" href="breakpoint-chlorination-zone-3-residual-drop.html"><span class="t-en">Why Adding More Chlorine Drops Your Residual: The 7.6:1 Breakpoint &amp; HOCl pH 7.5 Curve →</span><span class="t-vi">Vì Sao Châm Thêm Clo Lại Làm Clo Dư Tụt Xuống 0? Bản Chất Điểm Gãy 7,6:1 &amp; Đường Cong HOCl →</span></a>
+<a class="rel-link" href="sbr-decant-surge-cycle-troubleshooting.html"><span class="t-en">SBR Cycle &amp; 2.1× Decant Surge Troubleshooting: Fixing High TSS &amp; Disinfection Failure →</span><span class="t-vi">Xử Lý Sự Cố Bể SBR &amp; Bẫy Đỉnh Xả Gạn 2,1×: Tránh Trôi Bùn Và Trượt Khử Trùng →</span></a>
+<a class="rel-link" href="hydraulic-grade-line-hgl-backwater-flooding.html"><span class="t-en">How to Check a WWTP Hydraulic Grade Line (HGL) &amp; Prevent Peak-Flow Weir Flooding →</span><span class="t-vi">Cách Kiểm Tra Trắc Dọc Thủy Lực Nhà Máy (HGL) &amp; Tránh Tràn Bể Khi Lưu Lượng Đỉnh →</span></a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Open-Access Engineering Playbooks (27 Labs · 30 Calculators · 29 Guides)</span>
+    <span><a href="../index.html">Labs Home</a> · <a href="index.html">All Guides</a> · <a href="../tools/index.html">Calculators</a> · <a href="../study_pack.html">Study Pack</a> · <a href="../privacy.html">Privacy</a></span>
+  </footer>
+</main>
+<script defer src="guide_ui.js?v=1"></script>
+</body>
+</html>

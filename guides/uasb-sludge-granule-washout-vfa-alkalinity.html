@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>UASB Anaerobic Reactor Troubleshooting: VFA/Alkalinity Ratio, Souring &amp; Granule Washout | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/guides/uasb-sludge-granule-washout-vfa-alkalinity.html" />
+  <meta name="description" content="Catch anaerobic reactor souring early with the VFA/Alkalinity ratio (&lt; 0.30), hold upflow velocity below 1.0 m/h to retain dense granules, and protect methanogens from sulfate/pH shocks." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/guides/uasb-sludge-granule-washout-vfa-alkalinity.html" />
+  <meta property="og:title" content="UASB Anaerobic Reactor Troubleshooting: VFA/Alkalinity Ratio, Souring &amp; Granule Washout | WaterTech Explained" />
+  <meta property="og:description" content="Catch anaerobic reactor souring early with the VFA/Alkalinity ratio (&lt; 0.30), hold upflow velocity below 1.0 m/h to retain dense granules, and protect methanogens from sulfate/pH shocks." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="UASB Anaerobic Reactor Troubleshooting: VFA/Alkalinity Ratio, Souring &amp; Granule Washout | WaterTech Explained" />
+  <meta name="twitter:description" content="Catch anaerobic reactor souring early with the VFA/Alkalinity ratio (&lt; 0.30), hold upflow velocity below 1.0 m/h to retain dense granules, and protect methanogens from sulfate/pH shocks." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../tools/calc_common.css?v=3" />
+  <link rel="stylesheet" href="guides_common.css?v=1" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "name": "UASB Anaerobic Reactor Troubleshooting: VFA/Alkalinity Ratio, Souring & Granule Washout", "description": "Catch anaerobic reactor souring early with the VFA/Alkalinity ratio (< 0.30), hold upflow velocity below 1.0 m/h to retain dense granules, and protect methanogens from sulfate/pH shocks.", "url": "https://watertechexplained.tech/guides/uasb-sludge-granule-washout-vfa-alkalinity.html", "step": [{"@type": "HowToStep", "position": 1, "name": "Monitor VFA / Alkalinity Ratio Daily (Never Wait for pH!)", "text": "By the time UASB pH drops below 6.4, methanogens are already dying. Healthy VFA/Alkalinity ratio is 0.10–0.25; above 0.35 cut COD feed immediately and dose alkalinity!"}, {"@type": "HowToStep", "position": 2, "name": "Control Upflow Velocity (v_up ≤ 1.0 m/h) & GLS Baffles", "text": "High hydraulic surges (> 1.2–1.5 m/h) or clogged 3-phase Gas-Liquid-Solid (GLS) cones lift the granular sludge blanket straight over the effluent V-notch weirs. Add effluent recirculation only within velocity limits."}, {"@type": "HowToStep", "position": 3, "name": "Keep Influent TSS (< 300–500 mg/L) & FOG (< 100 mg/L) Low", "text": "High raw fats and suspended solids coat granules, making them float and wash out. Always run screening + DAF/primary settling upstream of UASB on food/seafood/dairy streams."}, {"@type": "HowToStep", "position": 4, "name": "Check Sulfate (SO₄²⁻) Inhibition & Temperature Stability", "text": "If COD/SO₄²⁻ ratio drops below 10:1, sulfate-reducing bacteria outcompete methanogens and produce toxic dissolved H₂S. Hold mesophilic temperature steady at 30–37°C (± 2°C/day max swing)."}, {"@type": "HowToStep", "position": 5, "name": "Verify Theoretical Methane Yield (~0.35 Nm³ CH₄/kg COD_rem)", "text": "A sudden drop in biogas CH₄% (< 55%) and rising CO₂% (> 40%) is the earliest real-time indicator of acidogenesis outrunning methanogenesis."}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Troubleshooting Guides", "item": "https://watertechexplained.tech/guides/"}, {"@type": "ListItem", "position": 3, "name": "UASB Anaerobic Reactor Troubleshooting: VFA/Alkalinity Ratio, Souring & Granule Washout", "item": "https://watertechexplained.tech/guides/uasb-sludge-granule-washout-vfa-alkalinity.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the ideal Organic Loading Rate (OLR) for granular UASB?", "acceptedAnswer": {"@type": "Answer", "text": "Typically 6–12 kg COD/m³·d for mesophilic industrial streams (up to 15 kg/m³·d for highly soluble brewery/starch wastewaters with mature granules)."}}, {"@type": "Question", "name": "How much methane does 1 kg of COD removed produce?", "acceptedAnswer": {"@type": "Answer", "text": "At STP (0°C, 1 atm), 0.35 Nm³ CH₄ per kg COD converted (net ~0.30–0.32 Nm³ after ~10% goes to new anaerobic biomass)."}}, {"@type": "Question", "name": "Can UASB meet strict discharge limits alone?", "acceptedAnswer": {"@type": "Answer", "text": "No — anaerobic effluent typically retains 150–400 mg/L COD and virtually ALL influent NH₄⁺-N, so an aerobic polishing stage (MBBR/CAS/MBR) is always needed downstream."}}]}]}</script>
+</head>
+<body data-default-lang="en" data-guide-slug="uasb-sludge-granule-washout-vfa-alkalinity">
+<header class="topbar">
+  <div class="tb-group">
+    <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
+    <a class="tb-pill" href="index.html"><span class="t-en">← All 29 Guides</span><span class="t-vi">← Tất cả 30 Cẩm nang</span></a>
+    <a class="tb-pill" href="../tools/index.html"><span class="t-en">🧮 30 Calculators</span><span class="t-vi">🧮 31 Công cụ tính</span></a>
+    <a class="tb-pill" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+  </div>
+  <div class="tb-group">
+    <button type="button" class="tb-pill" data-set-lang="en">EN</button>
+    <button type="button" class="tb-pill" data-set-lang="vi">VI</button>
+    <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
+    <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+    <a href="index.html"><span class="t-en">Troubleshooting Guides</span><span class="t-vi">Cẩm nang Xử lý Sự cố</span></a> <span aria-hidden="true">/</span>
+    <span><span class="t-en">ANAEROBIC &amp; BIOGAS</span><span class="t-vi">KỴ KHÍ UASB &amp; BIOGAS</span></span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge"><span class="t-en">● FIELD ENGINEERING PLAYBOOK · ANAEROBIC &amp; BIOGAS</span><span class="t-vi">● CẨM NANG KỸ THUẬT THỰC CHIẾN · KỴ KHÍ UASB &amp; BIOGAS</span></div>
+    <h1><span class="t-en">UASB Anaerobic Reactor Troubleshooting: VFA/Alkalinity Ratio, Souring &amp; Granule Washout</span><span class="t-vi">Xử Lý Sự Cố Bể Kỵ Khí UASB: Tỷ Lệ VFA/Độ Kiềm, Chua Bể &amp; Trôi Bùn Hạt</span></h1>
+    <p class="hero-sub"><span class="t-en">Catch anaerobic reactor souring early with the VFA/Alkalinity ratio (&lt; 0.30), hold upflow velocity below 1.0 m/h to retain dense granules, and protect methanogens from sulfate/pH shocks.</span><span class="t-vi">Phát hiện sớm nguy cơ chua bể UASB bằng tỷ lệ VFA/Kiềm (&lt; 0,30), kiểm soát vận tốc dòng dâng &lt; 1,0 m/h giữ bùn hạt và bảo vệ vi khuẩn sinh Mê-tan khỏi sốc pH/Sunfat.</span></p>
+    <div class="guide-kpi-grid"><div class="guide-kpi">
+  <div class="guide-kpi-lbl"><span class="t-en">VFA / Alk Ratio</span><span class="t-vi">Ngưỡng ổn định</span></div>
+  <div class="guide-kpi-val">&lt; 0.25 – 0.30</div>
+</div>
+<div class="guide-kpi">
+  <div class="guide-kpi-lbl"><span class="t-en">Souring Danger</span><span class="t-vi">Nguy cơ chua bể</span></div>
+  <div class="guide-kpi-val">&gt; 0.40 – 0.50</div>
+</div>
+<div class="guide-kpi">
+  <div class="guide-kpi-lbl"><span class="t-en">Upflow Velocity</span><span class="t-vi">Vận tốc dòng dâng</span></div>
+  <div class="guide-kpi-val">0.5 – 1.0 m/h</div>
+</div>
+<div class="guide-kpi">
+  <div class="guide-kpi-lbl"><span class="t-en">Reactor pH</span><span class="t-vi">pH sinh Mê-tan</span></div>
+  <div class="guide-kpi-val">6.8 – 7.4</div>
+</div></div>
+  </section>
+
+  <section class="content-section">
+    <div class="checklist-head">
+      <h2 style="margin:0;"><span class="t-en">✅ Interactive 5-Step Field Diagnostic Checklist</span><span class="t-vi">✅ Checklist 5 Bước Chẩn Đoán &amp; Khắc Phục Ngoài Trạm</span></h2>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span id="guide-chk-count" style="font:700 12.5px var(--mono);color:var(--ok);">0 / 5</span>
+        <button type="button" class="btn-sec" id="guide-chk-reset" style="padding:5px 10px;font-size:12px;"><span class="t-en">↺ Reset</span><span class="t-vi">↺ Làm lại</span></button>
+      </div>
+    </div>
+    <progress class="guide-prog" id="guide-chk-prog" max="5" value="0" aria-label="Troubleshooting checklist progress"></progress>
+    <div class="step-list"><label class="step-item" for="step-1">
+  <input class="step-chk" type="checkbox" id="step-1" />
+  <div>
+    <div class="step-title"><span class="step-num">1</span><span class="t-en">Monitor VFA / Alkalinity Ratio Daily (Never Wait for pH!)</span><span class="t-vi">Đo tỷ lệ VFA / Độ kiềm hàng ngày (Đừng chờ pH tụt mới biết!)</span></div>
+    <p class="step-desc"><span class="t-en">By the time UASB pH drops below 6.4, methanogens are already dying. Healthy VFA/Alkalinity ratio is 0.10–0.25; above 0.35 cut COD feed immediately and dose alkalinity!</span><span class="t-vi">Khi pH bể UASB tụt dưới 6,4 thì hệ vi khuẩn sinh Mê-tan đã tê liệt! Ngưỡng khỏe mạnh là VFA/Kiềm = 0,10–0,25; vượt 0,35 phải cắt giảm ngay tải COD đầu vào và châm bổ sung NaHCO₃/NaOH.</span></p>
+  </div>
+</label>
+<label class="step-item" for="step-2">
+  <input class="step-chk" type="checkbox" id="step-2" />
+  <div>
+    <div class="step-title"><span class="step-num">2</span><span class="t-en">Control Upflow Velocity (v_up ≤ 1.0 m/h) &amp; GLS Baffles</span><span class="t-vi">Khống chế vận tốc dòng dâng v_up ≤ 1,0 m/h &amp; Kiểm tra phễu tách 3 pha GLS</span></div>
+    <p class="step-desc"><span class="t-en">High hydraulic surges (&gt; 1.2–1.5 m/h) or clogged 3-phase Gas-Liquid-Solid (GLS) cones lift the granular sludge blanket straight over the effluent V-notch weirs. Add effluent recirculation only within velocity limits.</span><span class="t-vi">Lưu lượng đỉnh vượt 1,2–1,5 m/h hoặc phễu tách Khí–Lỏng–Rắn (GLS) bị đóng váng sẽ cuốn bùn hạt trôi thẳng qua máng răng cưa. Kiểm tra ống phân phối đáy không bị tắc cục bộ.</span></p>
+  </div>
+</label>
+<label class="step-item" for="step-3">
+  <input class="step-chk" type="checkbox" id="step-3" />
+  <div>
+    <div class="step-title"><span class="step-num">3</span><span class="t-en">Keep Influent TSS (&lt; 300–500 mg/L) &amp; FOG (&lt; 100 mg/L) Low</span><span class="t-vi">Chặn cặn lơ lửng TSS (&lt; 500 mg/L) &amp; Dầu mỡ FOG (&lt; 100 mg/L) trước UASB</span></div>
+    <p class="step-desc"><span class="t-en">High raw fats and suspended solids coat granules, making them float and wash out. Always run screening + DAF/primary settling upstream of UASB on food/seafood/dairy streams.</span><span class="t-vi">Dầu mỡ bám quanh hạt bùn khiến hạt bùn nổi lềnh bềnh và trôi hết ra ngoài. Với nước thải thủy sản/sữa/bia, bắt buộc có tuyển nổi DAF hoặc tách mỡ trước UASB.</span></p>
+  </div>
+</label>
+<label class="step-item" for="step-4">
+  <input class="step-chk" type="checkbox" id="step-4" />
+  <div>
+    <div class="step-title"><span class="step-num">4</span><span class="t-en">Check Sulfate (SO₄²⁻) Inhibition &amp; Temperature Stability</span><span class="t-vi">Kiểm soát Sunfat (SO₄²⁻) &amp; Ổn định nhiệt độ</span></div>
+    <p class="step-desc"><span class="t-en">If COD/SO₄²⁻ ratio drops below 10:1, sulfate-reducing bacteria outcompete methanogens and produce toxic dissolved H₂S. Hold mesophilic temperature steady at 30–37°C (± 2°C/day max swing).</span><span class="t-vi">Tỷ lệ COD/SO₄²⁻ &lt; 10 khiến vi khuẩn khử Sunfat sinh khí H₂S độc ức chế vi khuẩn sinh Mê-tan. Giữ ổn định nhiệt độ 30–37°C (biến thiên không quá ± 2°C/ngày).</span></p>
+  </div>
+</label>
+<label class="step-item" for="step-5">
+  <input class="step-chk" type="checkbox" id="step-5" />
+  <div>
+    <div class="step-title"><span class="step-num">5</span><span class="t-en">Verify Theoretical Methane Yield (~0.35 Nm³ CH₄/kg COD_rem)</span><span class="t-vi">Đối chiếu sản lượng khí Biogas thực tế (~0,35 Nm³ CH₄/kg COD khử)</span></div>
+    <p class="step-desc"><span class="t-en">A sudden drop in biogas CH₄% (&lt; 55%) and rising CO₂% (&gt; 40%) is the earliest real-time indicator of acidogenesis outrunning methanogenesis.</span><span class="t-vi">Tỷ lệ CH₄ tụt dưới 55% trong khi CO₂ tăng &gt; 40% là dấu hiệu sớm nhất cho thấy bể đang chuyển sang trạng thái chua hóa.</span></p>
+  </div>
+</label></div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3><span class="t-en">🎬 Test This Exact Failure Mode Live at 60fps &amp; Run the Math</span><span class="t-vi">🎬 Tự Tay Kéo Thanh Trượt Mô Phỏng 60fps &amp; Bấm Máy Tính Ngay</span></h3>
+      <p><span class="t-en">Simulate the physics inside <strong>Lab #09: UASB Granular Blanket &amp; Biogas Lab</strong> and verify your plant numbers using <strong>UASB Sizing &amp; CH₄ Biogas Calculator</strong> — 100% free, zero signup.</span><span class="t-vi">Trực quan hóa sự cố ngay trong <strong>Lab #09: Bể kỵ khí UASB, Bùn hạt &amp; Thu hồi Biogas</strong> và tính số liệu thực tế tại <strong>Công cụ tính tải UASB &amp; Khí Biogas CH₄</strong> — miễn phí 100%.</span></p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../simulations/uasb_biogas_lab.html"><span class="t-en">▶ Open 60fps Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a class="cta-btn gold" href="../tools/uasb-biogas-cod-methane-calculator.html"><span class="t-en">🧮 Open Calculator</span><span class="t-vi">🧮 Mở Máy Tính</span></a>
+      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">🔎 Rapid Symptom → Root Cause → Action Matrix</span><span class="t-vi">🔎 Bảng Tra Nhanh: Hiện Tượng → Nguyên Nhân → Cách Xử Lý</span></h2>
+    <div tabindex="0" role="region" aria-labelledby="diag-mat-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="diag-mat-cap"><span class="t-en">Field Diagnostic Matrix (Verified Engineering Criteria)</span><span class="t-vi">Ma trận chẩn đoán sự cố hiện trường (Chuẩn giáo trình &amp; vận hành thực tế)</span></caption>
+        <thead><tr><th>Observed Symptom</th><th>Primary Root Cause</th><th>Verified Corrective Action</th></tr></thead>
+        <tbody><tr><th>VFA/Alk jumps from 0.2 to 0.45, CH₄% drops</th><td data-label="Root Cause">Organic shock / acidification starting</td><td data-label="Field Fix">Cut feed 50%; dose NaHCO₃ to hold Alk &gt; 2,000 mg/L</td></tr>
+<tr><th>Black granules overflowing outlet weir</th><td data-label="Root Cause">Upflow velocity &gt; 1.2 m/h or blocked GLS</td><td data-label="Field Fix">Cap peak pump flow; flush GLS gas dome &amp; distribution</td></tr>
+<tr><th>White floating fat scum + lost granules</th><td data-label="Root Cause">High FOG (&gt; 150 mg/L) entering UASB</td><td data-label="Field Fix">Optimize upstream DAF / grease trap; skim UASB top</td></tr>
+<tr><th>Biogas H₂S &gt; 2,000 ppm + poor COD removal</th><td data-label="Root Cause">High sulfate (COD/SO₄ &lt; 10)</td><td data-label="Field Fix">Strip H₂S; dose ferric salt or raise pH to 7.2–7.4</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3><span class="t-en">📋 Worked Real-Plant Case Study</span><span class="t-vi">📋 Ví Dụ Xử Lý Công Trình Thực Tế</span></h3>
+    <div class="case-callout"><span class="t-en">A 1,200 m³/d brewery UASB (COD 3,800 mg/L) suffered sudden CIP caustic/acid slugs pushing VFA/Alk to 0.52 and dropping COD removal from 82% to 44%. Installing a 6h Equalization + automated pH neutralization tank ahead of the UASB and dosing NaHCO₃ for 5 days recovered COD removal to 83% and restored 1,180 Nm³/d CH₄ biogas.</span><span class="t-vi">Bể UASB nhà máy bia 1.200 m³/ngày (COD 3.800 mg/L) bị sốc nước rửa CIP axit/kiềm khiến VFA/Kiềm vọt lên 0,52 và hiệu suất khử COD tụt từ 82% xuống 44%. Sau khi ổn định bể Điều hòa 6 giờ kết hợp trung hòa pH tự động trước UASB và đệm NaHCO₃ trong 5 ngày, hiệu suất phục hồi 83% cùng 1.180 Nm³/ngày khí CH₄.</span></div>
+
+    <h3><span class="t-en">⚠️ Expensive Operator &amp; Design Traps to Avoid</span><span class="t-vi">⚠️ Những Sai Lầm Đắt Giá Hay Mắc Phải</span></h3>
+    <ul class="t-en"><li>Relying solely on effluent pH to monitor UASB — bicarbonate buffering hides rising VFAs until the buffer snaps suddenly and the entire reactor sours!</li><li>Applying UASB to low-strength municipal sewage (&lt; 500 mg/L COD) in cold climates (&lt; 18°C), where dissolved methane escapes in effluent and granules fail to form.</li></ul>
+    <ul class="t-vi"><li>Chỉ nhìn pH đầu ra để theo dõi UASB — đệm Bicarbonate che giấu sự tích tụ axit béo VFA cho đến khi vỡ đệm đột ngột làm chết toàn bộ bể!</li><li>Đẩy nước thải có nồng độ COD thấp (&lt; 800 mg/L) hoặc nhiều cặn/dầu mỡ vào UASB mà không có bậc điều hòa &amp; DAF tiền xử lý.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">❓ Frequently Asked Field &amp; Exam Questions</span><span class="t-vi">❓ Câu Hỏi Thường Gặp (FAQ)</span></h2>
+    <details class="faq"><summary>What is the ideal Organic Loading Rate (OLR) for granular UASB?</summary><p>Typically 6–12 kg COD/m³·d for mesophilic industrial streams (up to 15 kg/m³·d for highly soluble brewery/starch wastewaters with mature granules).</p></details>
+<details class="faq"><summary>How much methane does 1 kg of COD removed produce?</summary><p>At STP (0°C, 1 atm), 0.35 Nm³ CH₄ per kg COD converted (net ~0.30–0.32 Nm³ after ~10% goes to new anaerobic biomass).</p></details>
+<details class="faq"><summary>Can UASB meet strict discharge limits alone?</summary><p>No — anaerobic effluent typically retains 150–400 mg/L COD and virtually ALL influent NH₄⁺-N, so an aerobic polishing stage (MBBR/CAS/MBR) is always needed downstream.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">🔗 Related Troubleshooting Guides</span><span class="t-vi">🔗 Cẩm Nang Xử Lý Sự Cố Liên Quan</span></h2>
+    <div class="related-grid"><a class="rel-link" href="daf-flotation-microbubble-shear-air-to-solids.html"><span class="t-en">DAF Dissolved Air Flotation Troubleshooting: Fixing Weak Float, Shear &amp; Low A/S Ratio →</span><span class="t-vi">Xử Lý Sự Cố Tuyển Nổi DAF: Bọt To Phá Bông, Thiếu Tỷ Lệ Khí/Rắn (A/S) &amp; Trôi Dầu Mỡ →</span></a>
+<a class="rel-link" href="fix-nitrification-ph-crash-714-alkalinity.html"><span class="t-en">Why Nitrification Crashes pH (The 7.14 Alkalinity Rule) &amp; NaHCO₃ Dosing Fix →</span><span class="t-vi">Tại Sao Nitrat Hóa Làm Tụt pH Bể Aerotank (Quy Tắc 7,14) &amp; Cách Châm Bù Kiềm →</span></a>
+<a class="rel-link" href="cooling-tower-silica-150-mgl-reuse-guide.html"><span class="t-en">Cooling Tower Water Reuse Guide: Why 150 mg/L SiO₂ Caps Cycles of Concentration →</span><span class="t-vi">Tái Sử Dụng Nước Thải Cho Tháp Giải Nhiệt: Vì Sao Ngưỡng 150 mg/L SiO₂ Khóa Chu Kỳ Cô Đặc CoC →</span></a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Open-Access Engineering Playbooks (27 Labs · 30 Calculators · 29 Guides)</span>
+    <span><a href="../index.html">Labs Home</a> · <a href="index.html">All Guides</a> · <a href="../tools/index.html">Calculators</a> · <a href="../study_pack.html">Study Pack</a> · <a href="../privacy.html">Privacy</a></span>
+  </footer>
+</main>
+<script defer src="guide_ui.js?v=1"></script>
+</body>
+</html>

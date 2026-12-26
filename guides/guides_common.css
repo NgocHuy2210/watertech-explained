@@ -1,0 +1,154 @@
+/* WaterTech Troubleshooting Guides — Extension on top of ../tools/calc_common.css */
+.guide-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+@media (max-width: 780px) {
+  .guide-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.guide-kpi {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 10px 12px;
+}
+.guide-kpi-lbl {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.guide-kpi-val {
+  font-family: var(--mono);
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--accent);
+  margin-top: 3px;
+}
+.guide-kpi-sub {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.checklist-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+progress.guide-prog {
+  appearance: none;
+  border: 0 solid;
+  overflow: clip;
+  display: block;
+  inline-size: 100%;
+  block-size: 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.16);
+  margin-bottom: 14px;
+}
+progress.guide-prog::-webkit-progress-bar { background: transparent; }
+progress.guide-prog::-webkit-progress-value {
+  background: linear-gradient(90deg, #0ea5e9, #10b981);
+  border-radius: 999px;
+  transition: inline-size 0.25s ease;
+}
+progress.guide-prog::-moz-progress-bar {
+  background: linear-gradient(90deg, #0ea5e9, #10b981);
+  border-radius: 999px;
+  transition: inline-size 0.25s ease;
+}
+
+.step-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.step-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px 15px;
+  transition: border-color 0.15s ease;
+}
+.step-item.done {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+}
+.step-chk {
+  margin-top: 3px;
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  cursor: pointer;
+  accent-color: var(--ok);
+}
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--accent-deep);
+  color: #ffffff;
+  font: 800 12px/1 var(--mono);
+  margin-right: 6px;
+}
+.step-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.step-desc {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 0;
+}
+.step-item.done .step-desc { color: var(--ink); }
+
+.cat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+.cat-pill {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 6px 13px;
+  font: 700 12.5px/1.2 var(--sans);
+  cursor: pointer;
+}
+.cat-pill:hover { border-color: var(--accent); }
+.cat-pill[aria-pressed="true"] {
+  background: var(--accent-deep);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+.case-callout {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 13px 16px;
+  font-size: 14px;
+  line-height: 1.62;
+  margin-bottom: 16px;
+}

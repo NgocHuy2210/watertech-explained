@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Sludge Dewatering Troubleshooting: Belt Blinding, Polymer Overdose Slip &amp; The Hidden Filtrate Load | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/guides/sludge-dewatering-belt-blinding-polymer-overdose.html" />
+  <meta name="description" content="Understand the 20× volume cut from 1% to 20% dry solids, diagnose polymer under-dose vs. slimy overdose slip, fix belt blinding, and budget the 15–25% hidden filtrate NH₄⁺/P recycle load." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/guides/sludge-dewatering-belt-blinding-polymer-overdose.html" />
+  <meta property="og:title" content="Sludge Dewatering Troubleshooting: Belt Blinding, Polymer Overdose Slip &amp; The Hidden Filtrate Load | WaterTech Explained" />
+  <meta property="og:description" content="Understand the 20× volume cut from 1% to 20% dry solids, diagnose polymer under-dose vs. slimy overdose slip, fix belt blinding, and budget the 15–25% hidden filtrate NH₄⁺/P recycle load." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sludge Dewatering Troubleshooting: Belt Blinding, Polymer Overdose Slip &amp; The Hidden Filtrate Load | WaterTech Explained" />
+  <meta name="twitter:description" content="Understand the 20× volume cut from 1% to 20% dry solids, diagnose polymer under-dose vs. slimy overdose slip, fix belt blinding, and budget the 15–25% hidden filtrate NH₄⁺/P recycle load." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../tools/calc_common.css?v=3" />
+  <link rel="stylesheet" href="guides_common.css?v=1" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "name": "Sludge Dewatering Troubleshooting: Belt Blinding, Polymer Overdose Slip & The Hidden Filtrate Load", "description": "Understand the 20× volume cut from 1% to 20% dry solids, diagnose polymer under-dose vs. slimy overdose slip, fix belt blinding, and budget the 15–25% hidden filtrate NH₄⁺/P recycle load.", "url": "https://watertechexplained.tech/guides/sludge-dewatering-belt-blinding-polymer-overdose.html", "step": [{"@type": "HowToStep", "position": 1, "name": "Grasp the Mass-Conservation 20× Rule (V₁·C₁ = V₂·C₂)", "text": "Going from 99% moisture (1% DS) to 80% moisture (20% DS) does NOT cut volume by 19% — it cuts volume by 95% (20× smaller, from 100 m³/d down to 5 m³/d)! That's why thickening + dewatering pays back fastest."}, {"@type": "HowToStep", "position": 2, "name": "Distinguish Polymer Under-Dose vs. Slimy Over-Dose Slip", "text": "Under-dosed sludge drains slowly and squeezes cloudy out the belt edges. Over-dosed sludge feels slippery like raw egg whites, blinds mesh pores with unreacted polymer gel, and shoots out the sides under roller pressure!"}, {"@type": "HowToStep", "position": 3, "name": "Run a 2-Minute Gravity Free-Drainage Jar Test", "text": "Mix 500 mL thickened sludge + polymer for 15–30s and pour through a belt mesh swatch: optimal dose yields large curd-like flocs and rapid crystal-clear drainage within 10–15 seconds."}, {"@type": "HowToStep", "position": 4, "name": "Check Belt Wash-Water Pressure (5–7 bar) & Nozzle Clogging", "text": "Low wash-water pressure (< 4 bar) or clogged spray nozzles quickly blind filter cloths, dropping cake dryness from 20% to 13% and doubling hauling costs."}, {"@type": "HowToStep", "position": 5, "name": "Budget the Hidden Filtrate / Centrate Recycle Load!", "text": "Anaerobic digester centrate/filtrate carries 400–1,000 mg/L NH₄⁺-N! Returning 8h of dewatering filtrate in one daytime slug can spike plant ammonia load by 20–30% — equalize filtrate and bleed it back overnight at low flow."}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Troubleshooting Guides", "item": "https://watertechexplained.tech/guides/"}, {"@type": "ListItem", "position": 3, "name": "Sludge Dewatering Troubleshooting: Belt Blinding, Polymer Overdose Slip & The Hidden Filtrate Load", "item": "https://watertechexplained.tech/guides/sludge-dewatering-belt-blinding-polymer-overdose.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Belt Press vs. Screw Press vs. Centrifuge — which fits my plant?", "acceptedAnswer": {"@type": "Answer", "text": "Screw presses excel for small/medium plants (< 2,000 m³/d: quiet, low power, 16–20% cake, handles oily sludge); belt presses fit medium plants (18–22% cake); centrifuges fit large/odor-tight plants (22–28% cake, higher kW)."}}, {"@type": "Question", "name": "Why does polymer need 45–60 minutes of aging after mixing?", "acceptedAnswer": {"@type": "Answer", "text": "Dry polymer beads must completely uncoil their long molecular chains in water; un-aged 'fisheyes' waste 30–50% of polymer and blind screens."}}, {"@type": "Question", "name": "What does Solids Capture % mean?", "acceptedAnswer": {"@type": "Answer", "text": "The fraction of incoming dry solids retained in the cake rather than escaping into the filtrate — target ≥ 95% so you don't create an endless solids recycle loop!"}}]}]}</script>
+</head>
+<body data-default-lang="en" data-guide-slug="sludge-dewatering-belt-blinding-polymer-overdose">
+<header class="topbar">
+  <div class="tb-group">
+    <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
+    <a class="tb-pill" href="index.html"><span class="t-en">← All 29 Guides</span><span class="t-vi">← Tất cả 30 Cẩm nang</span></a>
+    <a class="tb-pill" href="../tools/index.html"><span class="t-en">🧮 30 Calculators</span><span class="t-vi">🧮 31 Công cụ tính</span></a>
+    <a class="tb-pill" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+  </div>
+  <div class="tb-group">
+    <button type="button" class="tb-pill" data-set-lang="en">EN</button>
+    <button type="button" class="tb-pill" data-set-lang="vi">VI</button>
+    <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
+    <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+    <a href="index.html"><span class="t-en">Troubleshooting Guides</span><span class="t-vi">Cẩm nang Xử lý Sự cố</span></a> <span aria-hidden="true">/</span>
+    <span><span class="t-en">SLUDGE DEWATERING</span><span class="t-vi">XỬ LÝ &amp; ÉP BÙN</span></span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge"><span class="t-en">● FIELD ENGINEERING PLAYBOOK · SLUDGE DEWATERING</span><span class="t-vi">● CẨM NANG KỸ THUẬT THỰC CHIẾN · XỬ LÝ &amp; ÉP BÙN</span></div>
+    <h1><span class="t-en">Sludge Dewatering Troubleshooting: Belt Blinding, Polymer Overdose Slip &amp; The Hidden Filtrate Load</span><span class="t-vi">Xử Lý Sự Cố Máy Ép Bùn: Nghẹt Lưới Băng Tải, Bẫy Trượt Do Dư Polymer &amp; Tải Tuần Hoàn Nước Ép</span></h1>
+    <p class="hero-sub"><span class="t-en">Understand the 20× volume cut from 1% to 20% dry solids, diagnose polymer under-dose vs. slimy overdose slip, fix belt blinding, and budget the 15–25% hidden filtrate NH₄⁺/P recycle load.</span><span class="t-vi">Hiểu quy luật cắt giảm 20 lần thể tích từ bùn 1% lên bánh bùn 20% DS, phân biệt thiếu vs. dư Polymer gây trượt băng tải, xử lý nghẹt lưới và tính tải Amoni/P ẩn trong nước ép bùn.</span></p>
+    <div class="guide-kpi-grid"><div class="guide-kpi">
+  <div class="guide-kpi-lbl"><span class="t-en">Volume Cut (1→20%)</span><span class="t-vi">Cắt giảm 20 lần thể tích</span></div>
+  <div class="guide-kpi-val">95% Cut (20× smaller!)</div>
+</div>
+<div class="guide-kpi">
+  <div class="guide-kpi-lbl"><span class="t-en">Polymer Dose</span><span class="t-vi">Liều Polymer Cation</span></div>
+  <div class="guide-kpi-val">4 – 10 kg / ton DS</div>
+</div>
+<div class="guide-kpi">
+  <div class="guide-kpi-lbl"><span class="t-en">Solids Capture</span><span class="t-vi">Hiệu suất thu hồi rắn</span></div>
+  <div class="guide-kpi-val">≥ 95% (Clear filtrate)</div>
+</div>
+<div class="guide-kpi">
+  <div class="guide-kpi-lbl"><span class="t-en">Filtrate NH₄⁺</span><span class="t-vi">Tải Amoni hồi về đầu</span></div>
+  <div class="guide-kpi-val">Up to 15–25% load!</div>
+</div></div>
+  </section>
+
+  <section class="content-section">
+    <div class="checklist-head">
+      <h2 style="margin:0;"><span class="t-en">✅ Interactive 5-Step Field Diagnostic Checklist</span><span class="t-vi">✅ Checklist 5 Bước Chẩn Đoán &amp; Khắc Phục Ngoài Trạm</span></h2>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span id="guide-chk-count" style="font:700 12.5px var(--mono);color:var(--ok);">0 / 5</span>
+        <button type="button" class="btn-sec" id="guide-chk-reset" style="padding:5px 10px;font-size:12px;"><span class="t-en">↺ Reset</span><span class="t-vi">↺ Làm lại</span></button>
+      </div>
+    </div>
+    <progress class="guide-prog" id="guide-chk-prog" max="5" value="0" aria-label="Troubleshooting checklist progress"></progress>
+    <div class="step-list"><label class="step-item" for="step-1">
+  <input class="step-chk" type="checkbox" id="step-1" />
+  <div>
+    <div class="step-title"><span class="step-num">1</span><span class="t-en">Grasp the Mass-Conservation 20× Rule (V₁·C₁ = V₂·C₂)</span><span class="t-vi">Nắm quy luật bảo toàn khối lượng 20 lần (V₁·C₁ = V₂·C₂)</span></div>
+    <p class="step-desc"><span class="t-en">Going from 99% moisture (1% DS) to 80% moisture (20% DS) does NOT cut volume by 19% — it cuts volume by 95% (20× smaller, from 100 m³/d down to 5 m³/d)! That&#x27;s why thickening + dewatering pays back fastest.</span><span class="t-vi">Ép bùn từ độ ẩm 99% (1% chất khô) xuống độ ẩm 80% (20% chất khô) KHÔNG phải giảm 19% thể tích — mà cắt giảm tới 95% (nhỏ hơn GẤP 20 LẦN, từ 100 m³/ngày còn 5 m³/ngày)!</span></p>
+  </div>
+</label>
+<label class="step-item" for="step-2">
+  <input class="step-chk" type="checkbox" id="step-2" />
+  <div>
+    <div class="step-title"><span class="step-num">2</span><span class="t-en">Distinguish Polymer Under-Dose vs. Slimy Over-Dose Slip</span><span class="t-vi">Phân biệt Thiếu Polymer với Dư Polymer gây trượt nhầy</span></div>
+    <p class="step-desc"><span class="t-en">Under-dosed sludge drains slowly and squeezes cloudy out the belt edges. Over-dosed sludge feels slippery like raw egg whites, blinds mesh pores with unreacted polymer gel, and shoots out the sides under roller pressure!</span><span class="t-vi">Thiếu Polymer làm bông bùn nhỏ, thoát nước chậm và phòi nước đục ra hai mép băng tải. Dư Polymer làm bùn trơn nhầy như lòng trắng trứng, bít kín mắt lưới lọc và bị con lăn ép trượt văng sang hai bên!</span></p>
+  </div>
+</label>
+<label class="step-item" for="step-3">
+  <input class="step-chk" type="checkbox" id="step-3" />
+  <div>
+    <div class="step-title"><span class="step-num">3</span><span class="t-en">Run a 2-Minute Gravity Free-Drainage Jar Test</span><span class="t-vi">Chạy thử thoát nước tự do 2 phút trước khi chỉnh bơm Polymer</span></div>
+    <p class="step-desc"><span class="t-en">Mix 500 mL thickened sludge + polymer for 15–30s and pour through a belt mesh swatch: optimal dose yields large curd-like flocs and rapid crystal-clear drainage within 10–15 seconds.</span><span class="t-vi">Trộn 500 mL bùn đặc với Polymer trong 15–30 giây rồi rót qua mảnh vải lọc: liều chuẩn tạo bông vón rõ và tách nước trong vắt ngay trong 10–15 giây đầu.</span></p>
+  </div>
+</label>
+<label class="step-item" for="step-4">
+  <input class="step-chk" type="checkbox" id="step-4" />
+  <div>
+    <div class="step-title"><span class="step-num">4</span><span class="t-en">Check Belt Wash-Water Pressure (5–7 bar) &amp; Nozzle Clogging</span><span class="t-vi">Kiểm tra áp lực nước rửa băng tải (5–7 bar) &amp; béc phun</span></div>
+    <p class="step-desc"><span class="t-en">Low wash-water pressure (&lt; 4 bar) or clogged spray nozzles quickly blind filter cloths, dropping cake dryness from 20% to 13% and doubling hauling costs.</span><span class="t-vi">Áp lực bơm rửa băng tụt dưới 4 bar hoặc tắc béc phun làm lưới băng bị bít nhanh chóng, khiến độ khô bánh bùn tụt từ 20% xuống 13% và đội chi phí chở bùn lên gấp rưỡi.</span></p>
+  </div>
+</label>
+<label class="step-item" for="step-5">
+  <input class="step-chk" type="checkbox" id="step-5" />
+  <div>
+    <div class="step-title"><span class="step-num">5</span><span class="t-en">Budget the Hidden Filtrate / Centrate Recycle Load!</span><span class="t-vi">Kiểm soát tải Amoni/Phốt-pho ẩn trong dòng nước ép bùn hồi lưu!</span></div>
+    <p class="step-desc"><span class="t-en">Anaerobic digester centrate/filtrate carries 400–1,000 mg/L NH₄⁺-N! Returning 8h of dewatering filtrate in one daytime slug can spike plant ammonia load by 20–30% — equalize filtrate and bleed it back overnight at low flow.</span><span class="t-vi">Nước ép bùn (đặc biệt sau bể phân hủy kỵ khí) chứa 400–1.000 mg/L NH₄⁺-N! Chạy máy ép 8 tiếng ban ngày dồn thẳng về đầu nguồn dễ làm sốc Amoni tăng 20–30% — hãy chứa vào bể đệm và xả từ từ vào ban đêm!</span></p>
+  </div>
+</label></div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3><span class="t-en">🎬 Test This Exact Failure Mode Live at 60fps &amp; Run the Math</span><span class="t-vi">🎬 Tự Tay Kéo Thanh Trượt Mô Phỏng 60fps &amp; Bấm Máy Tính Ngay</span></h3>
+      <p><span class="t-en">Simulate the physics inside <strong>Lab #12: Sludge Dewatering, Belt Blinding &amp; Filtrate Loop</strong> and verify your plant numbers using <strong>Sludge 99% → 80% Volume &amp; Polymer Calculator</strong> — 100% free, zero signup.</span><span class="t-vi">Trực quan hóa sự cố ngay trong <strong>Lab #12: Máy ép bùn, Nghẹt lưới &amp; Vòng lặp nước ép bùn</strong> và tính số liệu thực tế tại <strong>Công cụ tính Giảm thể tích Ép bùn &amp; Polymer</strong> — miễn phí 100%.</span></p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../simulations/sludge_dewatering_lab.html"><span class="t-en">▶ Open 60fps Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a class="cta-btn gold" href="../tools/sludge-dewatering-99-to-80-polymer-calculator.html"><span class="t-en">🧮 Open Calculator</span><span class="t-vi">🧮 Mở Máy Tính</span></a>
+      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">🔎 Rapid Symptom → Root Cause → Action Matrix</span><span class="t-vi">🔎 Bảng Tra Nhanh: Hiện Tượng → Nguyên Nhân → Cách Xử Lý</span></h2>
+    <div tabindex="0" role="region" aria-labelledby="diag-mat-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="diag-mat-cap"><span class="t-en">Field Diagnostic Matrix (Verified Engineering Criteria)</span><span class="t-vi">Ma trận chẩn đoán sự cố hiện trường (Chuẩn giáo trình &amp; vận hành thực tế)</span></caption>
+        <thead><tr><th>Observed Symptom</th><th>Primary Root Cause</th><th>Verified Corrective Action</th></tr></thead>
+        <tbody><tr><th>Slimy sheen, cake squeezes out belt sides</th><td data-label="Root Cause">Polymer OVERDOSE (slip &amp; gel blinding)</td><td data-label="Field Fix">Cut polymer pump 20–35%; verify 0.1–0.2% dilution</td></tr>
+<tr><th>Cloudy filtrate, weak watery flocs</th><td data-label="Root Cause">Polymer UNDERDOSE or wrong charge</td><td data-label="Field Fix">Step up cationic polymer; verify 45-min aging time</td></tr>
+<tr><th>Belt edges wet, pressure roller slips</th><td data-label="Root Cause">Clogged wash nozzles (&lt; 4 bar) or worn cloth</td><td data-label="Field Fix">Flush wash headers; check 5–7 bar booster pump</td></tr>
+<tr><th>Afternoon effluent NH₄⁺ spike on press days</th><td data-label="Root Cause">Un-equalized filtrate ammonia recycle slug</td><td data-label="Field Fix">Buffer filtrate &amp; return slowly during low night flow</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3><span class="t-en">📋 Worked Real-Plant Case Study</span><span class="t-vi">📋 Ví Dụ Xử Lý Công Trình Thực Tế</span></h3>
+    <div class="case-callout"><span class="t-en">A 4,000 m³/d plant hauled 28 m³/d of watery 12% cake ($1,260/day) while spending $95/d on cationic polymer (14 kg/t DS). Free-drainage testing revealed severe polymer overdose causing belt blinding! Cutting polymer to 7.2 kg/t DS and restoring 6-bar wash water raised cake solids to 21% DS — cutting haul volume to 16 m³/d and saving &gt; $190,000/yr.</span><span class="t-vi">Trạm XLNT 4.000 m³/ngày phải thuê chở 28 m³/ngày bùn nhão 12% DS trong khi tốn tới 14 kg Polymer/tấn chất khô. Kiểm tra thoát nước phát hiện dư Polymer nặng làm bít lưới băng tải! Hạ liều Polymer xuống 7,2 kg/tấn DS và khôi phục áp rửa lưới 6 bar giúp bánh bùn khô lên 21% DS — giảm lượng bùn chở còn 16 m³/ngày (tiết kiệm &gt; 40% chi phí vận chuyển &amp; hóa chất!).</span></div>
+
+    <h3><span class="t-en">⚠️ Expensive Operator &amp; Design Traps to Avoid</span><span class="t-vi">⚠️ Những Sai Lầm Đắt Giá Hay Mắc Phải</span></h3>
+    <ul class="t-en"><li>Using anionic polymer on biological WAS sludge — activated sludge bacteria are negatively charged and require CATIONIC polymer for dewatering!</li><li>Skipping gravity thickening (0.8% → 2.5–3% DS) before a belt press wastes 3× more hydraulic machine capacity.</li></ul>
+    <ul class="t-vi"><li>Dùng nhầm Polymer Anion cho bùn sinh học — vi sinh mang điện tích âm nên ép bùn sinh học BẮT BUỘC dùng Polymer CATION!</li><li>Bơm thẳng bùn loãng 0,8% vào máy ép không qua bể nén bùn (lên 2,5–3%) làm tốn công suất máy ép gấp 3 lần và hao Polymer.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">❓ Frequently Asked Field &amp; Exam Questions</span><span class="t-vi">❓ Câu Hỏi Thường Gặp (FAQ)</span></h2>
+    <details class="faq"><summary>Belt Press vs. Screw Press vs. Centrifuge — which fits my plant?</summary><p>Screw presses excel for small/medium plants (&lt; 2,000 m³/d: quiet, low power, 16–20% cake, handles oily sludge); belt presses fit medium plants (18–22% cake); centrifuges fit large/odor-tight plants (22–28% cake, higher kW).</p></details>
+<details class="faq"><summary>Why does polymer need 45–60 minutes of aging after mixing?</summary><p>Dry polymer beads must completely uncoil their long molecular chains in water; un-aged &#x27;fisheyes&#x27; waste 30–50% of polymer and blind screens.</p></details>
+<details class="faq"><summary>What does Solids Capture % mean?</summary><p>The fraction of incoming dry solids retained in the cake rather than escaping into the filtrate — target ≥ 95% so you don&#x27;t create an endless solids recycle loop!</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">🔗 Related Troubleshooting Guides</span><span class="t-vi">🔗 Cẩm Nang Xử Lý Sự Cố Liên Quan</span></h2>
+    <div class="related-grid"><a class="rel-link" href="chemical-phosphorus-removal-alum-ferric-dosing.html"><span class="t-en">Chemical Phosphorus Removal Guide: Alum vs. Ferric Chloride Molar Ratio &amp; Sludge Impact →</span><span class="t-vi">Hướng Dẫn Khử Phốt-Pho Hóa Lý Bằng Phèn Nhôm (Alum) &amp; FeCl₃: Tỷ Lệ Mol &amp; Lượng Bùn Phát Sinh →</span></a>
+<a class="rel-link" href="fix-high-svi-filamentous-bulking.html"><span class="t-en">How to Fix High SVI (&gt; 150 mL/g) &amp; Filamentous Sludge Bulking in Activated Sludge →</span><span class="t-vi">Cách Xử Lý Chỉ Số SVI Cao (&gt; 150 mL/g) &amp; Trương Nở Bùn Sợi Trong Bể Aerotank →</span></a>
+<a class="rel-link" href="wastewater-operator-exam-top-10-math-traps.html"><span class="t-en">Wastewater Operator &amp; FE WRE Exam Playbook: The Top 10 Formula &amp; Unit Conversion Traps →</span><span class="t-vi">Cẩm Nang Ôn Thi Vận Hành &amp; Kỹ Sư Môi Trường: 10 Bẫy Công Thức &amp; Đổi Đơn Vị Hay Sai Nhất →</span></a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Open-Access Engineering Playbooks (27 Labs · 30 Calculators · 29 Guides)</span>
+    <span><a href="../index.html">Labs Home</a> · <a href="index.html">All Guides</a> · <a href="../tools/index.html">Calculators</a> · <a href="../study_pack.html">Study Pack</a> · <a href="../privacy.html">Privacy</a></span>
+  </footer>
+</main>
+<script defer src="guide_ui.js?v=1"></script>
+</body>
+</html>
