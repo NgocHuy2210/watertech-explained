@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WaterTech Explained: One Drop Through a Treatment Plant</title>
+  <meta name="description" content="Follow a single drop of wastewater from an underground wet well through biological aeration, 0.04 micron membranes, and reverse osmosis reuse in interactive 2.5D depth.">
+  <meta property="og:title" content="WaterTech Explained: One Drop Through a Treatment Plant">
+  <meta property="og:description" content="A scroll-driven 2.5D engineering journey across 5 real stages of modern municipal wastewater treatment, built by WaterTech Explained.">
+  <meta property="og:image" content="https://ngochuy2210.github.io/watertech-explained/assets/og_cover_1200x630.jpg?v=5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+  <div id="stage-loader" aria-live="polite">
+    <div class="loader-inner">
+      <div class="loader-word">WATERTECH</div>
+      <div class="loader-bar"><span class="loader-fill"></span></div>
+    </div>
+  </div>
+
+  <header id="site-header" class="is-hidden" data-tone="dark" inert>
+    <button type="button" id="brand-home" class="brand-mark" aria-label="WaterTech Explained, return to top">
+      WaterTech Explained
+    </button>
+    <div class="header-actions">
+      <button type="button" class="hdr-btn hdr-btn-ghost" data-open-dialog="labs-dialog">
+        Explore 23 Labs
+      </button>
+      <button type="button" class="hdr-btn hdr-btn-solid" data-open-dialog="app-dialog">
+        Offline Field App
+      </button>
+    </div>
+  </header>
+
+  <main id="parallax-stage" aria-label="One drop through a municipal wastewater treatment plant">
+    <div class="stage-canvas" id="stage-canvas">
+
+      <!-- SCENE 1: SUBTERRANEAN PUMP PIT (COVER WITH Z-SANDWICHED MONUMENTAL TITLE) -->
+      <section class="scene" id="scene-1" aria-label="Underground lift station wet well">
+        <img class="layer z-scene" id="s1-scene" src="assets/layers/s1-scene.webp" alt="Monumental concrete underground wastewater lift station and wet well gallery" width="2560" height="1440" fetchpriority="high">
+        <div class="cover-type-plane" id="cover-type-plane">
+          <p class="cover-lead" id="cover-lead" data-qa-label="Cover lead">Inside the hidden hydraulics that turn raw sewage into reusable water.</p>
+          <h1 class="cover-title" id="cover-title" data-qa-label="Cover title">WATERTECH</h1>
+        </div>
+        <img class="layer z-mid" id="s1-mid" src="assets/layers/s1-mid.webp" alt="" width="2560" height="1440" fetchpriority="high" aria-hidden="true">
+        <img class="layer z-near" id="s1-near" src="assets/layers/s1-near.webp" alt="" width="2560" height="1440" aria-hidden="true">
+      </section>
+
+      <!-- SCENE 2: ACTIVATED SLUDGE AERATION BASIN -->
+      <section class="scene" id="scene-2" aria-label="Activated sludge aeration basin">
+        <img class="layer z-scene" id="s2-scene" src="assets/layers/s2-scene.webp" alt="Outdoor concrete activated-sludge aeration basin churning with fine diffused-air bubble plumes" width="2560" height="1440" fetchpriority="low">
+        <img class="layer z-mid" id="s2-mid" src="assets/layers/s2-mid.webp" alt="" width="2560" height="1440" fetchpriority="low" aria-hidden="true">
+        <img class="layer z-near" id="s2-near" src="assets/layers/s2-near.webp" alt="" width="2560" height="1440" fetchpriority="low" aria-hidden="true">
+      </section>
+
+      <!-- SCENE 3: SUBMERGED 0.04 MICRON MBR MEMBRANES -->
+      <section class="scene" id="scene-3" aria-label="Submerged hollow-fiber membrane filtration chamber">
+        <img class="layer z-scene" id="s3-scene" src="assets/layers/s3-scene.webp" alt="Submerged white PVDF hollow-fiber membrane cassettes with rising air scour bubbles" width="2560" height="1440" fetchpriority="low">
+        <img class="layer z-mid" id="s3-mid" src="assets/layers/s3-mid.webp" alt="" width="2560" height="1440" fetchpriority="low" aria-hidden="true">
+        <img class="layer z-near" id="s3-near" src="assets/layers/s3-near.webp" alt="" width="2560" height="1440" fetchpriority="low" aria-hidden="true">
+      </section>
+
+      <!-- SCENE 4: ULTRA-PURE REVERSE OSMOSIS RECLAMATION HALL -->
+      <section class="scene" id="scene-4" aria-label="Reverse osmosis water reclamation hall">
+        <img class="layer z-scene" id="s4-scene" src="assets/layers/s4-scene.webp" alt="Bright architectural hall lined with symmetrical white fiberglass reverse osmosis pressure vessels" width="2560" height="1440" fetchpriority="low">
+        <img class="layer z-mid" id="s4-mid" src="assets/layers/s4-mid.webp" alt="" width="2560" height="1440" fetchpriority="low" aria-hidden="true">
+        <img class="layer z-near" id="s4-near" src="assets/layers/s4-near.webp" alt="" width="2560" height="1440" fetchpriority="low" aria-hidden="true">
+      </section>
+
+      <!-- SCENE 5: TWILIGHT CLARIFIER & RECLAMATION PAVILION FINALE -->
+      <section class="scene" id="scene-5" aria-label="Water reclamation campus at twilight">
+        <img class="layer z-scene" id="s5-scene" src="assets/layers/s5-scene.webp" alt="Illuminated circular clarifier and glass control pavilion at blue-hour twilight" width="2560" height="1440" fetchpriority="low">
+        <img class="layer z-mid" id="s5-mid" src="assets/layers/s5-mid.webp" alt="" width="2560" height="1440" fetchpriority="low" aria-hidden="true">
+        <img class="layer z-near" id="s5-near" src="assets/layers/s5-near.webp" alt="" width="2560" height="1440" fetchpriority="low" aria-hidden="true">
+      </section>
+
+      <!-- ONE-WAY PHYSICAL TRANSITION WIPES -->
+      <img class="layer z-wipe" id="w1-column" src="assets/layers/w1-column.webp" alt="" width="2560" height="1440" fetchpriority="low" aria-hidden="true">
+      <img class="layer z-wipe" id="w2-beam" src="assets/layers/w2-beam.webp" alt="" width="2560" height="1440" fetchpriority="low" aria-hidden="true">
+      <img class="layer z-wipe" id="w3-door-left" src="assets/layers/w3-door-left.webp" alt="" width="2560" height="1440" fetchpriority="low" aria-hidden="true">
+      <img class="layer z-wipe" id="w3-door-right" src="assets/layers/w3-door-right.webp" alt="" width="2560" height="1440" fetchpriority="low" aria-hidden="true">
+
+    </div>
+
+    <!-- STORY COPY OVERLAYS (VIEWPORT-ANCHORED CALM POCKETS) -->
+    <div class="copy-layer" id="copy-layer">
+
+      <article class="copy-beat copy-s2 tone-dark-ink" id="copy-2">
+        <h2>Turn raw sewage into living biology</h2>
+        <p>Billions of aerobic microbes strip dissolved carbon and ammonia inside fine-bubble tanks. Balance dissolved oxygen, sludge age, and alkalinity before filamentous bulking pushes solids over the weir.</p>
+      </article>
+
+      <article class="copy-beat copy-s3 tone-light-ink" id="copy-3">
+        <h2>Replace entire clarifiers with hollow fibers</h2>
+        <p>At <span class="mono">0.04 &mu;m</span>, submerged PVDF membranes block suspended solids and bacteria in a single pass. Track transmembrane pressure, flux, and air scour in real time across 23 interactive 60fps labs.</p>
+      </article>
+
+      <article class="copy-beat copy-s4 tone-dark-ink" id="copy-4">
+        <h2>Reclaim every drop for tomorrow</h2>
+        <p>Reverse osmosis and UV oxidation drive effluent below <span class="mono">2 NTU</span> while managing silica scaling for high-density cooling loops. Verify every calculation against QCVN 14/40:2025, EPA, and Metcalf &amp; Eddy.</p>
+      </article>
+
+      <article class="copy-beat copy-s5 tone-light-ink" id="copy-5">
+        <h2>Carry the whole plant offline</h2>
+        <p>Run 23 hydraulic and biological simulators, search 435 verified engineering cards in 6 languages, and diagnose sludge or pump failures underground with zero cell signal. Free Study Pack and PDF handbooks for students forever.</p>
+        <div class="finale-actions">
+          <a class="cta-btn cta-primary" href="../index.html">Open 23 Interactive Labs</a>
+          <a class="cta-btn cta-secondary" href="../study_pack.html">Free Student Study Pack</a>
+          <button type="button" class="cta-btn cta-outline" data-open-dialog="app-dialog">Field App &amp; Offline AI</button>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- SCROLL TRACK SPACER -->
+  <div id="scroll-track" aria-hidden="true"></div>
+
+  <!-- NATIVE MODAL: INTERACTIVE LAB DIRECTORY -->
+  <dialog id="labs-dialog" class="wt-dialog" closedby="any" aria-labelledby="labs-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <h1 id="labs-dialog-title">Interactive 60fps Engineering Labs</h1>
+        <form method="dialog">
+          <button type="submit" class="dialog-close" aria-label="Close dialog">&times;</button>
+        </form>
+      </div>
+      <p class="dialog-intro">Jump straight into browser-native simulations covering pump hydraulics, activated sludge rescue, membrane filtration, disinfection CT, and industrial upgrades.</p>
+      <div class="dialog-grid">
+        <a class="dialog-card" href="../simulations/water_hammer_npsh_lab.html">
+          <strong>Water Hammer &amp; Pump NPSH</strong>
+          <span>Joukowsky surge pressure, fast valve closure, and cavitation margin check.</span>
+        </a>
+        <a class="dialog-card" href="../simulations/activated_sludge_lab.html">
+          <strong>Activated Sludge &amp; SVI Rescue</strong>
+          <span>Balance DO, F/M, and SRT during a 60-second clarifier bulking emergency.</span>
+        </a>
+        <a class="dialog-card" href="../simulations/mbr_vs_mbbr_vs_cas_lab.html">
+          <strong>MBR vs. MBBR vs. CAS</strong>
+          <span>Compare 0.04 &mu;m membranes, carrier media, and conventional clarifier footprints.</span>
+        </a>
+        <a class="dialog-card" href="../simulations/datacenter_reuse_lab.html">
+          <strong>Class-A Water &amp; Silica Scaling</strong>
+          <span>Track cooling tower cycles of concentration and RO recovery limits.</span>
+        </a>
+        <a class="dialog-card" href="../simulations/breakpoint_chlorination_lab.html">
+          <strong>Breakpoint Chlorination &amp; HOCl</strong>
+          <span>Visualize the 7.6:1 ammonia hump and pKa 7.5 disinfection shift.</span>
+        </a>
+        <a class="dialog-card" href="../simulations/monolithic_plant_3d.html">
+          <strong>Full Plant 2D CAD &amp; 3D Studio</strong>
+          <span>Auto-size basins, blowers, HGL profile, and 4-page Basis of Design PDF.</span>
+        </a>
+      </div>
+      <div class="dialog-foot">
+        <a class="cta-btn cta-dark" href="../index.html" autofocus>Open Full 23-Lab Workbench</a>
+        <a class="cta-btn cta-muted" href="../study_pack.html">Free Student Study Pack</a>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- NATIVE MODAL: OFFLINE ANDROID FIELD APP & AI PRO -->
+  <dialog id="app-dialog" class="wt-dialog" closedby="any" aria-labelledby="app-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <h1 id="app-dialog-title">Built for Underground Pump Pits</h1>
+        <form method="dialog">
+          <button type="submit" class="dialog-close" aria-label="Close dialog">&times;</button>
+        </form>
+      </div>
+      <p class="dialog-intro">WaterTech Explained runs natively on Android with local Rust inference, zero cloud dependency underground, and live voice interaction across 6 engineering languages.</p>
+      <ul class="spec-list">
+        <li><strong>Zero-Signal Offline AI Pro:</strong> Fine-tuned WaterTech-Qwen3-1.7B-v3 grounded across 435 verified cards (QCVN 14/40:2025, EPA, Metcalf &amp; Eddy, industrial sectors) with 100% numeric faithfulness on held-out checks.</li>
+        <li><strong>On-Device Sludge Camera &amp; Shift Rounds Log:</strong> Offline EfficientNet basin foam/sludge classifier plus locale-safe CSV and Excel (.xls) round exports.</li>
+        <li><strong>6-Language Voice &amp; Semantic Router:</strong> Local INT8 semantic KB router covering English, Vietnamese, Spanish, Japanese, Chinese, and Arabic.</li>
+        <li><strong>Free Forever for Students:</strong> All 12 exam topics, 25 trap problems, mock tests, 6 hydraulic calculators, and printable A4 PDF cheat sheets unlocked at zero cost.</li>
+      </ul>
+      <div class="dialog-foot">
+        <a class="cta-btn cta-dark" href="../index.html" autofocus>Launch Web App &amp; Download Guide</a>
+        <form method="dialog">
+          <button type="submit" class="cta-btn cta-muted">Back to Journey</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js?v=1"></script>
+</body>
+</html>
