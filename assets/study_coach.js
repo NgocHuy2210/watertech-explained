@@ -102,7 +102,9 @@
       backToStudyBtn: "← Quay lại lộ trình / Card đang học",
       openFullTabBtn: "↗ Mở toàn trang",
       filterDue: (n) => `⏰ Đến hạn (${n})`,
+      filterWeak: (n) => `🔴 Hay nhầm (${n})`,
       filterAll: (n) => `📚 Tất cả (${n})`,
+      loadOfflineDeckBtn: "⚡ Mở ngay 36 Thẻ SRS Cốt Lõi (100% Offline)",
       masteryQuizBtn: "🎯 Kiểm tra chốt chặng",
       addCardBtn: "➕ Thêm thẻ thủ công",
       listToggleBtn: "📋 Danh sách thẻ",
@@ -186,7 +188,9 @@
       backToStudyBtn: "← Back to Study Roadmap / Card",
       openFullTabBtn: "↗ Open Full Page",
       filterDue: (n) => `⏰ Due Today (${n})`,
+      filterWeak: (n) => `🔴 Weak (${n})`,
       filterAll: (n) => `📚 All Cards (${n})`,
+      loadOfflineDeckBtn: "⚡ Load Built-in 36-Card Core SRS Deck (Offline)",
       masteryQuizBtn: "🎯 Mastery Check Quiz",
       addCardBtn: "➕ Add Custom Card",
       listToggleBtn: "📋 Card List",
@@ -270,7 +274,9 @@
       backToStudyBtn: "→ العودة لخطة الدراسة / البطاقة",
       openFullTabBtn: "↗ فتح بصفحة كاملة",
       filterDue: (n) => `⏰ المستحق اليوم (${n})`,
+      filterWeak: (n) => `🔴 صعبة (${n})`,
       filterAll: (n) => `📚 كل البطاقات (${n})`,
+      loadOfflineDeckBtn: "⚡ تحميل 36 بطاقة SRS أساسية (100% أوفلاين)",
       masteryQuizBtn: "🎯 اختبار إتقان المجموعة",
       addCardBtn: "➕ إضافة بطاقة يدوية",
       listToggleBtn: "📋 قائمة البطاقات",
@@ -354,7 +360,9 @@
       backToStudyBtn: "← Volver al plan / tarjeta",
       openFullTabBtn: "↗ Abrir página completa",
       filterDue: (n) => `⏰ Hoy (${n})`,
+      filterWeak: (n) => `🔴 Difíciles (${n})`,
       filterAll: (n) => `📚 Todas (${n})`,
+      loadOfflineDeckBtn: "⚡ Cargar Mazo SRS de 36 Tarjetas Clave (Offline)",
       masteryQuizBtn: "🎯 Prueba de dominio",
       addCardBtn: "➕ Tarjeta manual",
       listToggleBtn: "📋 Lista",
@@ -438,7 +446,9 @@
       backToStudyBtn: "← 学習プランへ戻る",
       openFullTabBtn: "↗ 全画面で開く",
       filterDue: (n) => `⏰ 本日分 (${n})`,
+      filterWeak: (n) => `🔴 要復習 (${n})`,
       filterAll: (n) => `📚 すべて (${n})`,
+      loadOfflineDeckBtn: "⚡ 厳選36枚コアSRSデッキを開く（オフライン）",
       masteryQuizBtn: "🎯 定着チェックテスト",
       addCardBtn: "➕ カード追加",
       listToggleBtn: "📋 一覧",
@@ -522,7 +532,9 @@
       backToStudyBtn: "← 返回学习路线",
       openFullTabBtn: "↗ 新窗口打开",
       filterDue: (n) => `⏰ 今日到期 (${n})`,
+      filterWeak: (n) => `🔴 易错 (${n})`,
       filterAll: (n) => `📚 全部卡片 (${n})`,
+      loadOfflineDeckBtn: "⚡ 打开内置 36 张核心 SRS 闪卡（100% 离线）",
       masteryQuizBtn: "🎯 掌握度测验",
       addCardBtn: "➕ 手动加卡",
       listToggleBtn: "📋 卡片列表",
@@ -1660,29 +1672,96 @@
       return cards.filter((c) => !c.dueAt || c.dueAt <= now);
     }
 
+    const OFFLINE_DECK_COPY = {
+      vi: {
+        frontMod: (t) => `Hãy tự nhớ lại công thức chuẩn & bẫy thiết kế của chuyên đề: ${t}`,
+        srcMod: "Sổ tay 12 Chuyên đề WaterTech · Metcalf & Eddy",
+        srcQuiz: "Ngân hàng 120 Câu WaterTech (Offline)",
+        tiers: ["Cấp 1 · Nền tảng", "Cấp 2 · Bậc 1–2", "Cấp 3 · Bậc 3–4", "Cấp 4 · Thiết kế"],
+        title: "⚡ Bộ 36 Thẻ SRS Cốt Lõi: Công Thức & Bẫy Thi 4 Cấp (Offline)",
+        topic: "Trọn bộ 12 công thức chuẩn & 24 bẫy thi 4 cấp độ (chạy 100% offline)",
+        labFallback: "Mở Lab minh họa",
+      },
+      en: {
+        frontMod: (t) => `Recall the core formula, design range & classic exam trap for: ${t}`,
+        srcMod: "WaterTech 12-Module Handbook · Metcalf & Eddy",
+        srcQuiz: "WaterTech 120Q Exam Bank (Offline)",
+        tiers: ["Tier 1 · Core", "Tier 2 · Grade 1–2", "Tier 3 · Grade 3–4", "Tier 4 · FE/PE Design"],
+        title: "⚡ Built-in 36-Card Core Formulas & 4-Tier Exam Traps (Offline)",
+        topic: "12 core formulas & 24 4-tier exam traps (100% offline)",
+        labFallback: "Interactive Lab",
+      },
+      es: {
+        frontMod: (t) => `Recuerda la fórmula clave, rango de diseño y trampa clásica de: ${t}`,
+        srcMod: "Manual WaterTech 12 Módulos · Metcalf & Eddy",
+        srcQuiz: "Banco WaterTech 120 Preguntas (Offline)",
+        tiers: ["N1 · Base", "N2 · Grado 1–2", "N3 · Grado 3–4", "N4 · Diseño FE/PE"],
+        title: "⚡ Mazo SRS de 36 Tarjetas: Fórmulas Clave y Trampas (Offline)",
+        topic: "12 fórmulas clave y 24 trampas de examen en 4 niveles (100% offline)",
+        labFallback: "Abrir Lab",
+      },
+      ja: {
+        frontMod: (t) => `次の章の重要公式・設計基準・定番の落とし穴を思い出してください：${t}`,
+        srcMod: "WaterTech 12章ハンドブック · Metcalf & Eddy",
+        srcQuiz: "WaterTech 120問模試バンク（オフライン）",
+        tiers: ["L1 · 基礎", "L2 · 1–2級", "L3 · 3–4級", "L4 · FE/PE設計"],
+        title: "⚡ 厳選36枚SRSデッキ：必須公式＆4段階模試トラップ（オフライン）",
+        topic: "12の必須公式と4段階24問の重要ポイント（完全オフライン）",
+        labFallback: "ラボを開く",
+      },
+      zh: {
+        frontMod: (t) => `请回忆本章节的核心公式、设计参数范围与常见避坑要点：${t}`,
+        srcMod: "WaterTech 12章手册 · Metcalf & Eddy",
+        srcQuiz: "WaterTech 120题4级题库（离线）",
+        tiers: ["1级 · 基础", "2级 · 运行1–2", "3级 · 运行3–4", "4级 · 工程设计"],
+        title: "⚡ 内置 36 张核心 SRS 闪卡：必背公式与 4 级避坑题（离线）",
+        topic: "12 章核心公式与 24 道 4 级高频考题（100% 离线运行）",
+        labFallback: "打开仿真",
+      },
+      ar: {
+        frontMod: (t) => `استرجع المعادلة الأساسية ونطاق التصميم والفخ الهندسي الشائع لوحدة: ${t}`,
+        srcMod: "دليل WaterTech من 12 وحدة · Metcalf & Eddy",
+        srcQuiz: "بنك WaterTech من 120 سؤالاً (أوفلاين)",
+        tiers: ["م1 · الأساسيات", "م2 · درجة 1–2", "م3 · درجة 3–4", "م4 · تصميم FE/PE"],
+        title: "⚡ مجموعة 36 بطاقة SRS أساسية: المعادلات وأفخاخ الاختبار (أوفلاين)",
+        topic: "12 معادلة أساسية و24 سؤال فخ في 4 مستويات (100% دون إنترنت)",
+        labFallback: "فتح المختبر",
+      },
+    };
+
+    function resolveSpLoc(kind, item, lang) {
+      if (!item) return {};
+      if (lang === "vi") return item.vi || item.en || {};
+      if (lang !== "en") {
+        const pack = window.WT_SP_I18N_CACHE && window.WT_SP_I18N_CACHE[lang];
+        const tr = pack && pack[kind] && pack[kind][item.id];
+        if (tr) return tr;
+      }
+      return item.en || {};
+    }
+
     function buildOfflineStarterDeck(lang) {
-      const vi = lang === "vi";
+      const code = OFFLINE_DECK_COPY[lang] ? lang : "en";
+      const copy = OFFLINE_DECK_COPY[code];
       const sp = window.WT_STUDY_PACK_DATA || {};
       const hand = Array.isArray(sp.handbook) ? sp.handbook : [];
       const quiz = Array.isArray(sp.quiz) ? sp.quiz : [];
       const cards = [];
       // 12 core formula & design-trap concept cards from the 12 handbook modules
       hand.forEach((m, i) => {
-        const loc = m[vi ? "vi" : "en"] || m.en || {};
+        const loc = resolveSpLoc("handbook", m, code);
         const labFile = String(m.lab || "").split("/").pop().split("?")[0];
         cards.push({
           id: `off_m_${m.id || i}`,
           day: (i % 6) + 1,
           type: "concept",
           domain: loc.title ? loc.title.slice(0, 40) : `Module ${i + 1}`,
-          front: vi
-            ? `Hãy tự nhớ lại công thức chuẩn & bẫy thiết kế của chuyên đề: ${loc.title || ""}`
-            : `Recall the core formula, design range & classic exam trap for: ${loc.title || ""}`,
+          front: copy.frontMod(loc.title || ""),
           back: `${loc.ranges || ""}\n\n${loc.trap || ""}`.trim(),
           formula: loc.formula || "",
-          source: vi ? "Sổ tay 12 Chuyên đề WaterTech · Metcalf & Eddy" : "WaterTech 12-Module Handbook · Metcalf & Eddy",
+          source: copy.srcMod,
           lab_file: labFile || "exam_math_intuition_lab.html",
-          lab_title: loc.labLabel || (vi ? "Mở Lab minh họa" : "Interactive Lab"),
+          lab_title: loc.labLabel || copy.labFallback,
           note: "",
           dueAt: 0,
           intervalDays: 0,
@@ -1695,20 +1774,18 @@
       ["t1", "t2", "t3", "t4"].forEach((tk, ti) => {
         const sub = quiz.filter((q) => (q.tier || "t2") === tk).slice(0, 6);
         sub.forEach((q, qi) => {
-          const loc = q[vi ? "vi" : "en"] || q.en || {};
+          const loc = resolveSpLoc("quiz", q, code);
           cards.push({
             id: `off_q_${q.id || (ti * 6 + qi)}`,
             day: ti + 3,
             type: qi % 2 === 0 ? "trap" : "case",
-            domain: vi
-              ? (["Cấp 1 · Nền tảng", "Cấp 2 · Bậc 1–2", "Cấp 3 · Bậc 3–4", "Cấp 4 · Thiết kế"][ti])
-              : (["Tier 1 · Core", "Tier 2 · Grade 1–2", "Tier 3 · Grade 3–4", "Tier 4 · FE/PE Design"][ti]),
+            domain: copy.tiers[ti],
             front: loc.q || "",
             options: Array.isArray(loc.opts) ? loc.opts.slice(0, 4) : [],
             correct_idx: Number(loc.ans) || 0,
             back: loc.exp || "",
             formula: "",
-            source: vi ? "Ngân hàng 120 Câu WaterTech (Offline)" : "WaterTech 120Q Exam Bank (Offline)",
+            source: copy.srcQuiz,
             lab_file: "",
             lab_title: "",
             note: "",
@@ -1721,13 +1798,11 @@
         });
       });
       return {
-        id: `deck_offline_core_${vi ? "vi" : "en"}`,
-        title: vi
-          ? "⚡ Bộ 36 Thẻ SRS Cốt Lõi: Công Thức & Bẫy Thi 4 Cấp (Offline)"
-          : "⚡ Built-in 36-Card Core Formulas & 4-Tier Exam Traps (Offline)",
-        topic: vi ? "Trọn bộ 12 công thức chuẩn & 24 bẫy thi 4 cấp độ (chạy 100% offline)" : "12 core formulas & 24 4-tier exam traps (100% offline)",
+        id: `deck_offline_core_${code}`,
+        title: copy.title,
+        topic: copy.topic,
         goal: "exam",
-        lang: vi ? "vi" : "en",
+        lang: code,
         days: 6,
         mins_per_day: 10,
         modules: [],
@@ -1738,12 +1813,25 @@
       };
     }
 
-    function openOfflineStarterDeck() {
+    async function openOfflineStarterDeck() {
       const lang = getLang();
-      const targetId = `deck_offline_core_${lang === "vi" ? "vi" : "en"}`;
+      const code = OFFLINE_DECK_COPY[lang] ? lang : "en";
+      if (["es", "ja", "zh", "ar"].includes(code) && !(window.WT_SP_I18N_CACHE && window.WT_SP_I18N_CACHE[code])) {
+        try {
+          const r = await fetch(`assets/i18n/study_pack_${code}.json?v=1`);
+          if (r.ok) {
+            const d = await r.json();
+            if (d && d.handbook && d.quiz) {
+              window.WT_SP_I18N_CACHE = window.WT_SP_I18N_CACHE || {};
+              window.WT_SP_I18N_CACHE[code] = d;
+            }
+          }
+        } catch (_) {}
+      }
+      const targetId = `deck_offline_core_${code}`;
       let existing = state.decks.find((d) => d.id === targetId);
       if (!existing) {
-        existing = buildOfflineStarterDeck(lang);
+        existing = buildOfflineStarterDeck(code);
         state.decks.unshift(existing);
         scheduleCloudSave();
       }
@@ -1957,7 +2045,7 @@
             </div>
             <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;">
               <button type="button" class="btn btn-gold" id="sc-gen-plan-btn" ${busyMsg ? "disabled" : ""}>${esc(busyMsg || s.genPlanBtn)}</button>
-              <button type="button" class="btn btn-ok" id="sc-load-offline-deck">${esc(lang === "vi" ? "⚡ Mở ngay 36 Thẻ SRS Cốt Lõi (100% Offline)" : "⚡ Load Built-in 36-Card Core SRS Deck (Offline)")}</button>
+              <button type="button" class="btn btn-ok" id="sc-load-offline-deck">${esc(s.loadOfflineDeckBtn || I18N.en.loadOfflineDeckBtn)}</button>
               ${!vip ? `<span style="font-size:12px;color:var(--muted);">${esc(s.freeCapNote)}</span>` : ""}
             </div>
             ${statusBanner.text ? `<div class="sc-msg ${statusBanner.type}">${esc(statusBanner.text)}</div>` : ""}
@@ -1997,7 +2085,7 @@
             <div class="sc-card mod-card" style="text-align:center;padding:28px;">
               <p style="color:var(--muted);margin-bottom:12px;">${esc(s.emptyDecks)}</p>
               <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
-                <button type="button" class="btn btn-ok" id="sc-load-offline-deck">${esc(lang === "vi" ? "⚡ Mở ngay 36 Thẻ SRS Cốt Lõi (Offline)" : "⚡ Load 36-Card Core SRS Deck (Offline)")}</button>
+                <button type="button" class="btn btn-ok" id="sc-load-offline-deck">${esc(s.loadOfflineDeckBtn || I18N.en.loadOfflineDeckBtn)}</button>
                 <button type="button" class="btn btn-gold" id="sc-goto-builder">${esc(s.newPlanTab)}</button>
               </div>
             </div>
@@ -2158,7 +2246,7 @@
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <button type="button" class="sc-subbtn ${studyFilter === "due" && !showList ? "active" : ""}" id="sc-filt-due">${esc(s.filterDue(dueCount))}</button>
-              ${weakCount > 0 ? `<button type="button" class="sc-subbtn ${studyFilter === "weak" && !showList ? "active" : ""}" id="sc-filt-weak" style="color:var(--err);">${lang === "vi" ? `🔴 Hay nhầm (${weakCount})` : `🔴 Weak (${weakCount})`}</button>` : ""}
+              ${weakCount > 0 ? `<button type="button" class="sc-subbtn ${studyFilter === "weak" && !showList ? "active" : ""}" id="sc-filt-weak" style="color:var(--err);">${esc((s.filterWeak || I18N.en.filterWeak)(weakCount))}</button>` : ""}
               <button type="button" class="sc-subbtn ${studyFilter === "all" && !showList ? "active" : ""}" id="sc-filt-all">${esc(s.filterAll(activeDeck.cards.length))}</button>
               <button type="button" class="btn" id="sc-toggle-list" style="padding:6px 10px;font-size:12px;">${esc(s.listToggleBtn)}</button>
               <button type="button" class="btn" id="sc-open-manual" style="padding:6px 10px;font-size:12px;">${esc(s.addCardBtn)}</button>

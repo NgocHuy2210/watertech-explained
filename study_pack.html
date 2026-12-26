@@ -1257,9 +1257,9 @@
   </main>
 
   <script src="assets/study_pack_data.js?v=5"></script>
-  <script src="assets/i18n.js?v=51" defer></script>
-  <script src="assets/vip_hub.js?v=39" defer></script>
-  <script src="assets/study_coach.js?v=10" defer></script>
+  <script src="assets/i18n.js?v=52" defer></script>
+  <script src="assets/vip_hub.js?v=40" defer></script>
+  <script src="assets/study_coach.js?v=11" defer></script>
   <script src="assets/watertech_chat.js?v=46" defer></script>
   <script>
     (function () {
@@ -1278,6 +1278,40 @@
       let lang = ALL_SP_LANGS.includes(urlLang) ? urlLang : (ALL_SP_LANGS.includes(savedLang) ? savedLang : "en");
       let modFilter = "all";
       let probFilter = "all";
+
+      const SP_I18N_CACHE = (window.WT_SP_I18N_CACHE = window.WT_SP_I18N_CACHE || {});
+      const SP_I18N_INFLIGHT = {};
+      async function ensureStudyPackLangLoaded(targetLang) {
+        if (!["es", "ja", "zh", "ar"].includes(targetLang)) return true;
+        if (SP_I18N_CACHE[targetLang]) return true;
+        if (SP_I18N_INFLIGHT[targetLang]) return SP_I18N_INFLIGHT[targetLang];
+        SP_I18N_INFLIGHT[targetLang] = fetch(`assets/i18n/study_pack_${targetLang}.json?v=1`)
+          .then((r) => (r.ok ? r.json() : null))
+          .then((d) => {
+            if (d && d.handbook && d.problems && d.quiz) {
+              SP_I18N_CACHE[targetLang] = d;
+              window.dispatchEvent(new CustomEvent("watertech:sp-i18n-loaded", { detail: { lang: targetLang } }));
+              return true;
+            }
+            return false;
+          })
+          .catch(() => false)
+          .finally(() => { delete SP_I18N_INFLIGHT[targetLang]; });
+        const ok = await SP_I18N_INFLIGHT[targetLang];
+        if (ok && lang === targetLang) renderAll();
+        return ok;
+      }
+
+      function getLoc(kind, item) {
+        if (!item) return {};
+        if (lang === "vi") return item.vi || item.en || {};
+        if (lang !== "en") {
+          const pack = SP_I18N_CACHE[lang];
+          const tr = pack && pack[kind] && pack[kind][item.id];
+          if (tr) return tr;
+        }
+        return item.en || {};
+      }
 
       const STR = {
         vi: {
@@ -1450,12 +1484,31 @@
           ctaDesc: "جميع الـ 12 وحدة و25 مسألة واختبار 25 سؤالاً و6 حاسبات وPDF مجانية. فعّل VIP ($12 مدى الحياة) لـ 8 لوحات CAD PDF وAutoCAD .DXF وBOQ و200 سؤال AI يومياً.",
           ctaBuy: "⚡ عرض مزايا VIP ←",
           ctaKey: "🔑 إدخال مفتاح VIP",
-          quizQuickTitle: "⚡ اختبار تشخيصي سريع (5 أسئلة · مجاني)",
-          quizQuickDesc: "اختبر نفسك في 5 أفخاخ تشغيلية كلاسيكية (8.34، قلوية 7.14، سرعة الرمال 0.3 م/ث، تكثيف الحمأة، Anoxic مقابل Anaerobic).",
-          quizQuickBtn: "ابدأ اختبار الـ 5 أسئلة مجاناً ←",
-          quizFullTitle: "🏆 الاختبار الشامل (25 سؤالاً · 30 دقيقة · مجاني)",
-          quizFullDesc: "اختبار محاكاة كامل من 25 سؤالاً عبر 6 مجالات هندسية مع تحليل الدرجات وإعادة الأسئلة الخاطئة — مجاني 100%.",
-          quizFullBtn: "ابدأ الاختبار الكامل (25 سؤالاً) ←",
+          probLbl: "المسألة:", trapLbl: "⚠️ الفخ الكلاسيكي:",
+          tiers: {
+            all: "🌐 كل المستويات الأربعة",
+            t1: "🎓 المستوى 1: الأساسيات والمعايير",
+            t2: "🔧 المستوى 2: مشغّل درجة 1–2",
+            t3: "⚙️ المستوى 3: مشغّل درجة 3–4",
+            t4: "📐 المستوى 4: تصميم المحطات FE/PE",
+          },
+          tierShort: { t1: "م1 · الأساسيات", t2: "م2 · درجة 1–2", t3: "م3 · درجة 3–4", t4: "م4 · تصميم FE/PE" },
+          masteryTitle: (m, t) => `📊 تقدم إتقان بنك الأسئلة (أوفلاين): ${m} / ${t} سؤالاً`,
+          drillMissedBtn: (n) => `🔁 راجع ${n} سؤالاً خاطئاً`,
+          resetMasteryBtn: "↺ إعادة تعيين التقدم",
+          resetMasteryConfirm: "مسح سجل إتقان الاختبارات المحفوظ على هذا المتصفح؟",
+          quizQuickTitle: "⚡ تدريب سريع (10 أسئلة عشوائية · مجاني)",
+          quizQuickDesc: "اسحب 10 أسئلة من المستوى المحدد دون حد زمني مع شرح فوري خطوة بخطوة.",
+          quizQuickBtn: "ابدأ تدريب 10 أسئلة ←",
+          quizFullTitle: "🎯 اختبار محاكاة قياسي (25 سؤالاً · 30 دقيقة · مجاني)",
+          quizFullDesc: "اختبار محاكاة واقعي من 25 سؤالاً مؤقتاً مع تحليل الأداء وإعادة الأسئلة الخاطئة.",
+          quizFullBtn: "ابدأ اختبار 25 سؤالاً (30 دقيقة) ←",
+          quizEndurTitle: (n, mins) => `🏆 اختبار التحمّل (${n} سؤالاً · ${mins} دقيقة · مجاني)`,
+          quizEndurDesc: (n) => `محاكاة مكثفة من ${n} سؤالاً لرفع سرعة استرجاع المعادلات وتحويل الوحدات وتشخيص الأعطال.`,
+          quizEndurBtn: (n, mins) => `ابدأ اختبار ${n} سؤالاً (${mins} د) ←`,
+          quizBankTitle: (n) => `📚 ممارسة المستوى بالكامل (${n} سؤالاً · غير مؤقت)`,
+          quizBankDesc: (n) => `تدرّب بانتظام على جميع أسئلة المستوى النشط (${n} سؤالاً) مع تتبع تلقائي للإتقان دون إنترنت.`,
+          quizBankBtn: (n) => `تدرّب على جميع الـ ${n} سؤالاً ←`,
           quizBest: "أفضل نتيجة لك:",
           quizNoBest: "لا توجد محاولات بعد",
           quizQuestionOf: (i, n) => `سؤال ${i} من ${n}`,
@@ -1495,12 +1548,31 @@
           ctaTitle: "⚡ Study Pack y PDF Gratis para Siempre — ¿Necesitas Diseño 3D CAD y BOQ?",
           ctaDesc: "Los 12 módulos, 25 problemas, examen de 25P, 6 calculadoras y PDF son gratis. Activa VIP ($12) para 8 planos PDF + AutoCAD .DXF + BOQ y 200 preguntas IA/día.",
           ctaBuy: "⚡ Ver VIP Pro →", ctaKey: "🔑 Clave VIP",
-          quizQuickTitle: "⚡ Diagnóstico Rápido (5 preguntas · Gratis)",
-          quizQuickDesc: "Pon a prueba 5 trampas clásicas de operador con explicación instantánea.",
-          quizQuickBtn: "Iniciar 5 preguntas gratis →",
-          quizFullTitle: "🏆 Examen Completo (25 preguntas · 30 min · Gratis)",
-          quizFullDesc: "Simulacro cronometrado de 25 preguntas en las 6 áreas con repaso de fallos — 100% gratis.",
-          quizFullBtn: "Iniciar Examen de 25 preguntas →",
+          probLbl: "Problema:", trapLbl: "⚠️ Trampa clásica:",
+          tiers: {
+            all: "🌐 Los 4 Niveles",
+            t1: "🎓 Nivel 1: Fundamentos y Normas",
+            t2: "🔧 Nivel 2: Operador Grado 1–2",
+            t3: "⚙️ Nivel 3: Operador Grado 3–4",
+            t4: "📐 Nivel 4: Diseño PTAR y FE/PE",
+          },
+          tierShort: { t1: "N1 · Base", t2: "N2 · Grado 1–2", t3: "N3 · Grado 3–4", t4: "N4 · Diseño FE/PE" },
+          masteryTitle: (m, t) => `📊 Dominio del banco de examen (Offline): ${m} / ${t} dominadas`,
+          drillMissedBtn: (n) => `🔁 Repasar ${n} fallos`,
+          resetMasteryBtn: "↺ Reiniciar progreso",
+          resetMasteryConfirm: "¿Borrar el progreso local de examen guardado en este navegador?",
+          quizQuickTitle: "⚡ Práctica Rápida (10 preguntas · Gratis)",
+          quizQuickDesc: "10 preguntas aleatorias del nivel elegido sin reloj, con solución paso a paso al instante.",
+          quizQuickBtn: "Iniciar 10 preguntas →",
+          quizFullTitle: "🎯 Simulacro Cronometrado (25 preguntas · 30 min · Gratis)",
+          quizFullDesc: "Examen cronometrado de 25 preguntas del nivel elegido con análisis por área y repaso de fallos.",
+          quizFullBtn: "Iniciar Examen 25P (30 min) →",
+          quizEndurTitle: (n, mins) => `🏆 Simulacro de Resistencia (${n}P · ${mins} min · Gratis)`,
+          quizEndurDesc: (n) => `Práctica intensiva cronometrada de ${n} preguntas para dominar fórmulas, conversiones y fallas en planta.`,
+          quizEndurBtn: (n, mins) => `Iniciar ${n}P (${mins} min) →`,
+          quizBankTitle: (n) => `📚 Banco Completo del Nivel (${n}P · Sin reloj)`,
+          quizBankDesc: (n) => `Resuelve las ${n} preguntas del nivel activo con seguimiento automático offline.`,
+          quizBankBtn: (n) => `Practicar las ${n} preguntas →`,
           quizBest: "Tu mejor puntaje:", quizNoBest: "Sin intentos aún",
           quizQuestionOf: (i, n) => `Pregunta ${i} de ${n}`, quizScore: (s) => `Aciertos: ${s}`,
           quizNext: "Siguiente →", quizFinish: "Ver resultados →",
@@ -1535,12 +1607,31 @@
           ctaTitle: "⚡ Study Pack・PDF出力は永久無料 — 実務設計・3D CAD図面が必要ですか？",
           ctaDesc: "12章・25難問・25問模試・6計算機・PDF保存は学生完全無料。VIP ($12買切り) で8枚図面PDF・AutoCAD .DXF・概算見積・1日200回AIを解放。",
           ctaBuy: "⚡ VIP特典を見る →", ctaKey: "🔑 VIPキー",
-          quizQuickTitle: "⚡ クイック診断 (5問 · 無料)",
-          quizQuickDesc: "代表的な運転・設計の落とし穴5問を即時採点＆解説。",
-          quizQuickBtn: "無料5問テスト開始 →",
-          quizFullTitle: "🏆 総合模擬試験 (25問 · 30分 · 無料)",
-          quizFullDesc: "全6分野25問の時間制限テスト＋分野別分析・誤答リトライ機能付き（完全無料）。",
-          quizFullBtn: "25問模試を開始 →",
+          probLbl: "問題:", trapLbl: "⚠️ 定番の落とし穴:",
+          tiers: {
+            all: "🌐 全4レベル",
+            t1: "🎓 レベル1: 基礎・基準",
+            t2: "🔧 レベル2: 運転管理 1–2級",
+            t3: "⚙️ レベル3: 運転管理 3–4級",
+            t4: "📐 レベル4: FE/PE・プロセス設計",
+          },
+          tierShort: { t1: "L1 · 基礎", t2: "L2 · 1–2級", t3: "L3 · 3–4級", t4: "L4 · FE/PE設計" },
+          masteryTitle: (m, t) => `📊 模試バンク習得率（オフライン）: ${m} / ${t} 問習得`,
+          drillMissedBtn: (n) => `🔁 誤答 ${n} 問を復習`,
+          resetMasteryBtn: "↺ 進捗リセット",
+          resetMasteryConfirm: "このブラウザに保存された模試の習得記録をリセットしますか？",
+          quizQuickTitle: "⚡ クイック演習 (10問ランダム · 無料)",
+          quizQuickDesc: "選択レベルから10問を出題（時間制限なし）。即時採点とステップ解説付き。",
+          quizQuickBtn: "10問演習を開始 →",
+          quizFullTitle: "🎯 標準模擬試験 (25問 · 30分 · 無料)",
+          quizFullDesc: "選択レベルから25問を出題する本番形式の模擬試験。分野別分析と誤答ドリル付き。",
+          quizFullBtn: "25問模試を開始 (30分) →",
+          quizEndurTitle: (n, mins) => `🏆 耐久模擬試験 (${n}問 · ${mins}分 · 無料)`,
+          quizEndurDesc: (n) => `全${n}問の長時間演習で、公式計算・単位換算・トラブル対応の即応力を鍛えます。`,
+          quizEndurBtn: (n, mins) => `${n}問耐久テスト開始 (${mins}分) →`,
+          quizBankTitle: (n) => `📚 レベル全問制覇 (${n}問 · 時間無制限)`,
+          quizBankDesc: (n) => `選択レベルの全${n}問を順番に網羅。習得状況はローカルに自動保存されます。`,
+          quizBankBtn: (n) => `全 ${n} 問を解く →`,
           quizBest: "自己ベスト:", quizNoBest: "未受験",
           quizQuestionOf: (i, n) => `第 ${i} / ${n} 問`, quizScore: (s) => `正解: ${s}`,
           quizNext: "次の問題 →", quizFinish: "結果を見る →",
@@ -1575,12 +1666,31 @@
           ctaTitle: "⚡ 学习宝典与 PDF 导出永久免费 — 需要专业 3D CAD 出图与概算？",
           ctaDesc: "全部 12 章手册、25 道精解、25 题模考、6 款计算器与 PDF 均面向学生免费开放。升级 VIP ($12 买断) 解锁 8 张成套 CAD PDF、7 图层 AutoCAD .DXF、总概算 BOQ 与每日 200 次 AI。",
           ctaBuy: "⚡ 查看 VIP Pro →", ctaKey: "🔑 输入密钥",
-          quizQuickTitle: "⚡ 快速诊断测验 (5题 · 免费)",
-          quizQuickDesc: "快速检测 5 道经典运行与设计陷阱题，即时判分与解析。",
-          quizQuickBtn: "开始 5 题免费测验 →",
-          quizFullTitle: "🏆 综合全真模拟考 (25题 · 30分钟 · 免费)",
-          quizFullDesc: "覆盖 6 大污水处理核心模块的 25 题计时考试，含错题重练模式（完全免费）。",
-          quizFullBtn: "开始 25 题模拟考 →",
+          probLbl: "题目:", trapLbl: "⚠️ 常见陷阱:",
+          tiers: {
+            all: "🌐 全部 4 个等级",
+            t1: "🎓 1级：基础原理与规范",
+            t2: "🔧 2级：水厂运行 1–2 级",
+            t3: "⚙️ 3级：高级运行 3–4 级",
+            t4: "📐 4级：工程设计与 FE/PE",
+          },
+          tierShort: { t1: "1级 · 基础", t2: "2级 · 运行1–2", t3: "3级 · 运行3–4", t4: "4级 · 工程设计" },
+          masteryTitle: (m, t) => `📊 离线题库掌握进度：已掌握 ${m} / ${t} 题`,
+          drillMissedBtn: (n) => `🔁 专练 ${n} 道错题`,
+          resetMasteryBtn: "↺ 重置进度",
+          resetMasteryConfirm: "确认清空保存在本浏览器的刷题掌握记录？",
+          quizQuickTitle: "⚡ 快速练习 (10 题随机 · 免费)",
+          quizQuickDesc: "从当前等级随机抽取 10 题（不限时），每题即时判分并给出分步解析。",
+          quizQuickBtn: "开始 10 题快练 →",
+          quizFullTitle: "🎯 标准计时模考 (25 题 · 30 分钟 · 免费)",
+          quizFullDesc: "从当前等级抽取 25 题进行 30 分钟全真计时模考，含模块正确率与错题重练。",
+          quizFullBtn: "开始 25 题模考 (30分钟) →",
+          quizEndurTitle: (n, mins) => `🏆 耐力强化模考 (${n} 题 · ${mins} 分钟 · 免费)`,
+          quizEndurDesc: (n) => `高强度 ${n} 题限时测试，全面训练公式速算、单位换算与工艺故障排查能力。`,
+          quizEndurBtn: (n, mins) => `开始 ${n} 题强化考 (${mins}分钟) →`,
+          quizBankTitle: (n) => `📚 本级全题库刷题 (${n} 题 · 不限时)`,
+          quizBankDesc: (n) => `系统刷完当前等级全部 ${n} 题，自动记录离线掌握进度随时续学。`,
+          quizBankBtn: (n) => `练习全部 ${n} 题 →`,
           quizBest: "个人最高分:", quizNoBest: "暂无记录",
           quizQuestionOf: (i, n) => `第 ${i} / ${n} 题`, quizScore: (s) => `正确: ${s}`,
           quizNext: "下一题 →", quizFinish: "交卷查看成绩 →",
@@ -1840,7 +1950,7 @@
         DATA.handbook
           .filter((m) => modFilter === "all" || m.cat === modFilter)
           .forEach((m) => {
-            const loc = m[lang === "vi" ? "vi" : "en"] || {};
+            const loc = getLoc("handbook", m);
             const unlocked = true;
             const hasFullBody = Boolean(loc.formula);
             const labHref = (m.lab || "").replace(/^\.\.\//, "");
@@ -1936,7 +2046,9 @@
         DATA.problems
           .filter((p) => probFilter === "all" || p.cat === probFilter)
           .forEach((p, idx) => {
-            const loc = p[lang === "vi" ? "vi" : "en"] || {};
+            const loc = getLoc("problems", p);
+            const probLbl = s.probLbl || (lang === "vi" ? "Đề bài:" : "Problem:");
+            const trapLbl = s.trapLbl || (lang === "vi" ? "⚠️ Bẫy hay mắc:" : "⚠️ Classic Trap:");
             const unlocked = true;
             const hasFullSolution = Array.isArray(loc.steps) && loc.steps.length > 0;
             const det = document.createElement("details");
@@ -1954,8 +2066,8 @@
             const stepsHtml = hasFullSolution ? loc.steps.map((st) => `<li>${esc(st)}</li>`).join("") : "";
             const innerContent = hasFullSolution
               ? `
-                <p><strong>${lang === "vi" ? "Đề bài:" : "Problem:"}</strong> ${esc(loc.q)}</p>
-                <div class="trap-box"><strong>${lang === "vi" ? "⚠️ Bẫy hay mắc:" : "⚠️ Classic Trap:"}</strong> ${esc(loc.trap)}</div>
+                <p><strong>${esc(probLbl)}</strong> ${esc(loc.q)}</p>
+                <div class="trap-box"><strong>${esc(trapLbl)}</strong> ${esc(loc.trap)}</div>
                 <div>
                   <strong>${esc(s.stepTitle)}</strong>
                   <ol class="prob-steps">${stepsHtml}</ol>
@@ -1963,7 +2075,7 @@
                 <div class="prob-ans">${esc(s.ansLbl)} ${esc(loc.ans)}</div>
               `
               : `
-                <p><strong>${lang === "vi" ? "Đề bài:" : "Problem:"}</strong> ${esc(loc.q)}</p>
+                <p><strong>${esc(probLbl)}</strong> ${esc(loc.q)}</p>
                 <div class="formula-box" style="color:var(--muted);">${
                   proLoadError
                     ? (lang === "vi" ? "⚠️ Không tải được lời giải VIP từ máy chủ." : "⚠️ Could not load VIP solution from server.")
@@ -2234,7 +2346,7 @@
           const missed = [];
           const domStats = {};
           quizState.pool.forEach((item, i) => {
-            const loc = item[lang === "vi" ? "vi" : "en"];
+            const loc = getLoc("quiz", item);
             const picked = quizState.answers[i];
             const ok = picked === loc.ans;
             if (ok) correct++;
@@ -2258,7 +2370,7 @@
           }).join("");
 
           const reviewHtml = missed.map((item) => {
-            const loc = item[lang === "vi" ? "vi" : "en"];
+            const loc = getLoc("quiz", item);
             return `
               <div class="quiz-exp" style="margin-top:8px;">
                 <div style="font-weight:700;margin-bottom:4px;">❌ ${esc(loc.q)}</div>
@@ -2289,9 +2401,9 @@
         }
 
         const item = quizState.pool[quizState.idx];
-        const loc = item[lang === "vi" ? "vi" : "en"] || item.en;
+        const loc = getLoc("quiz", item);
         const picked = quizState.answers[quizState.idx];
-        const currentScore = quizState.pool.reduce((acc, it, idx) => acc + (quizState.answers[idx] === it[lang === "vi" ? "vi" : "en"].ans ? 1 : 0), 0);
+        const currentScore = quizState.pool.reduce((acc, it, idx) => acc + (quizState.answers[idx] === getLoc("quiz", it).ans ? 1 : 0), 0);
         const answeredCount = quizState.idx + (picked !== null ? 1 : 0);
         const letters = ["A", "B", "C", "D"];
         const qTierTag = tierShort[item.tier || "t2"] || "";
@@ -2558,8 +2670,12 @@
         const s = STR[lang] || STR.en;
         const vip = isVip();
         document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
         const spSel = document.getElementById("sp-lang-select");
         if (spSel) spSel.value = lang;
+        if (["es", "ja", "zh", "ar"].includes(lang) && !SP_I18N_CACHE[lang]) {
+          ensureStudyPackLangLoaded(lang);
+        }
 
         document.getElementById("back-link").textContent = s.back;
         document.getElementById("btn-1page").textContent = s.mapBtn;

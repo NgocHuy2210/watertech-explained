@@ -278,6 +278,130 @@
     line-height: 1.38;
   }
 
+  /* ── Multi-Objective Option A / B / C Optimizer & Consultant Branding (Modern Web Guidance) ── */
+  .opt-prio-bar {
+    display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-bottom: 8px;
+  }
+  .opt-prio-btn {
+    border: 1px solid var(--border, #1f4062);
+    background: var(--card2, #0a1829);
+    color: var(--muted, #93b0cb);
+    font-size: 10.5px; font-weight: 800; padding: 4px 9px;
+    border-radius: 999px; cursor: pointer; font-family: inherit;
+    transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+  }
+  .opt-prio-btn:hover { border-color: var(--primary, #38bdf8); color: var(--fg, #eaf4fc); }
+  .opt-prio-btn[aria-pressed="true"] {
+    background: rgba(14, 165, 233, 0.22);
+    border-color: var(--primary, #38bdf8);
+    color: var(--fg, #ffffff);
+  }
+  .opt-cards {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 9px;
+  }
+  @media (max-width: 720px) { .opt-cards { grid-template-columns: 1fr; } }
+  .opt-card {
+    background: var(--card, #0a1829);
+    border: 1px solid var(--border, #1f4062);
+    border-radius: 9px; padding: 8px 10px;
+    display: flex; flex-direction: column; gap: 5px;
+  }
+  .opt-card.winner {
+    border-color: rgba(16, 185, 129, 0.72);
+    background: linear-gradient(180deg, rgba(16, 185, 129, 0.12), var(--card, #0a1829));
+  }
+  .opt-card-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  }
+  .opt-card-title { font-size: 12px; font-weight: 900; color: var(--fg, #f8fafc); }
+  .opt-score-val {
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 13px; font-weight: 900; color: var(--primary, #38bdf8);
+  }
+  .opt-card.winner .opt-score-val { color: #34d399; }
+  .opt-win-tag {
+    display: inline-block; font-size: 9.5px; font-weight: 800; padding: 1px 6px;
+    border-radius: 999px; background: rgba(16, 185, 129, 0.2);
+    border: 1px solid rgba(16, 185, 129, 0.55); color: #34d399;
+  }
+  progress.opt-prog {
+    appearance: none;
+    border: 0 solid;
+    overflow: clip;
+    display: block;
+    inline-size: 100%;
+    block-size: 6px;
+    border-radius: 999px;
+    background: var(--input-bg, #050d17);
+    box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.16);
+  }
+  progress.opt-prog::-webkit-progress-bar { background: transparent; }
+  progress.opt-prog::-webkit-progress-value {
+    background: var(--opt-prog-fill, #38bdf8);
+    border-radius: 999px;
+    transition: inline-size 0.25s ease;
+  }
+  progress.opt-prog::-moz-progress-bar {
+    background: var(--opt-prog-fill, #38bdf8);
+    border-radius: 999px;
+    transition: inline-size 0.25s ease;
+  }
+  .opt-card.winner progress.opt-prog { --opt-prog-fill: #10b981; }
+  .opt-meta {
+    font-size: 10.5px; color: var(--muted, #8fb1cc); line-height: 1.38;
+    font-family: "JetBrains Mono", Consolas, monospace;
+  }
+  .table-wrapper {
+    overflow: auto;
+    max-inline-size: 100%;
+    container-type: inline-size;
+    border-radius: 7px;
+  }
+  .table-wrapper:focus-visible {
+    outline: 2px solid var(--primary, #38bdf8);
+    outline-offset: 2px;
+  }
+  .cmp-tbl-3 th:nth-child(2), .cmp-tbl-3 td:nth-child(2),
+  .cmp-tbl-3 th:nth-child(3), .cmp-tbl-3 td:nth-child(3),
+  .cmp-tbl-3 th:nth-child(4), .cmp-tbl-3 td:nth-child(4) { width: 24%; }
+  .brand-details {
+    flex: 0 0 auto;
+    border: 1px solid var(--border, #1a3550);
+    border-radius: 9px;
+    background: var(--card2, #091728);
+    overflow: hidden;
+  }
+  .brand-details > summary {
+    list-style: none;
+    display: flex; align-items: center; gap: 6px;
+    padding: 7px 9px; font-size: 11px; font-weight: 800;
+    color: var(--primary, #38bdf8); cursor: pointer;
+  }
+  .brand-details > summary::-webkit-details-marker { display: none; }
+  .brand-details > summary::before {
+    content: "▸"; display: inline-block; color: var(--primary, #38bdf8);
+    transition: transform 0.18s ease;
+  }
+  .brand-details[open] > summary::before { transform: rotate(90deg); }
+  .brand-body {
+    padding: 7px 9px 9px; display: flex; flex-direction: column; gap: 6px;
+    border-top: 1px solid var(--border, #1a3550);
+  }
+  .brand-logo-row {
+    display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+  }
+  .brand-logo-thumb {
+    max-height: 32px; max-width: 120px; object-fit: contain;
+    background: #ffffff; border: 1px solid var(--border, #1a3550);
+    border-radius: 5px; padding: 2px 5px; display: none;
+  }
+  .brand-logo-thumb.show { display: block; }
+  html[data-wt-mode="light"] .opt-card.winner .opt-score-val,
+  html[data-wt-mode="light"] .opt-win-tag { color: #047857; }
+  html[data-wt-mode="light"] .opt-prio-btn[aria-pressed="true"] {
+    background: #0284c7; border-color: #0369a1; color: #ffffff;
+  }
+
   /* ── Bottom KPIs & Alerts ── */
   .stage-hud {
     flex: 0 0 auto;
@@ -324,6 +448,7 @@
     display: flex; flex-direction: column; gap: 10px;
     font-size: 12.5px; z-index: 18;
   }
+  #controls > * { flex-shrink: 0; }
   body.capture #controls,
   body.capture .alerts-bar,
   body.capture .stage-hud,
@@ -460,6 +585,16 @@
     }
     .pb-hero-bar h2 { font-size: 13.5px; font-weight: 900; color: #ffffff; margin: 0; line-height: 1.2; }
     .pb-sub { font-size: 8.2px; color: #bae6fd; margin-top: 2px; }
+    .pb-brand-row {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 3px;
+    }
+    .pb-brand-logo {
+      max-height: 28px; max-width: 112px; object-fit: contain;
+      background: #ffffff; border-radius: 4px; padding: 2px 5px;
+    }
+    .pb-brand-meta {
+      font-size: 7.6px; font-weight: 800; color: #e0f2fe; letter-spacing: 0.04em;
+    }
     .pb-kpi-strip {
       display: grid;
       grid-template-columns: repeat(4, minmax(92px, 1fr));
@@ -749,7 +884,7 @@
     <div class="mob-quick-bar" id="mobQuickBar">
       <div class="mob-kpi-strip" id="mobKpiStrip"></div>
       <div class="mob-toggles">
-        <button class="mob-tog-btn" type="button" id="mobTogDeck" data-mob-panel="deck">📊 Tables &amp; A/B Compare</button>
+        <button class="mob-tog-btn" type="button" id="mobTogDeck" data-mob-panel="deck">📊 Tables &amp; A/B/C</button>
         <button class="mob-tog-btn" type="button" id="mobTogKpi" data-mob-panel="kpi">⚠️ KPIs &amp; Alerts</button>
         <button class="mob-tog-btn" type="button" id="mobTogCtrl" data-mob-panel="controls">⚙️ Plant Controls</button>
       </div>
@@ -761,7 +896,7 @@
           <button class="wb-tab active" type="button" data-wbtab="tanks">📐 Tank Sizing &amp; Mass Balance</button>
           <button class="wb-tab" type="button" data-wbtab="equip">⚙️ Equipment (N+1) &amp; Chemicals</button>
           <button class="wb-tab" type="button" data-wbtab="basis">🧪 Kinetics, Standards &amp; OPEX</button>
-          <button class="wb-tab" type="button" data-wbtab="compare">⚖️ Compare A vs. B</button>
+          <button class="wb-tab" type="button" data-wbtab="compare">⚖️ Compare A / B / C</button>
           <button class="wb-tab" type="button" data-wbtab="audit">🛡️ Pre-Review Audit</button>
         </div>
         <div class="wb-badge-strip" id="wbComplianceStrip"></div>
@@ -833,6 +968,51 @@
         <button class="proj-btn save" id="btnApplyDemand" type="button" style="width:100%;">⚡ Apply Demand to Process Builder</button>
       </div>
     </div>
+
+    <details class="brand-details" id="brandBox">
+      <summary>🏢 Consultant Branding Header</summary>
+      <div class="brand-body">
+        <div class="demand-grid">
+          <div class="demand-fld" style="grid-column: span 2;">
+            <label for="brandCompany">Firm Name</label>
+            <input id="brandCompany" type="text" maxlength="80" placeholder="e.g. Acme Environmental Consulting" />
+          </div>
+          <div class="demand-fld">
+            <label for="brandProjCode">Project Code</label>
+            <input id="brandProjCode" type="text" maxlength="32" placeholder="e.g. PRJ-2026-01" />
+          </div>
+          <div class="demand-fld">
+            <label for="brandDivision">Division</label>
+            <input id="brandDivision" type="text" maxlength="60" placeholder="e.g. Water Process Dept." />
+          </div>
+          <div class="demand-fld">
+            <label for="brandLead">Lead Engineer</label>
+            <input id="brandLead" type="text" maxlength="48" placeholder="Principal PE / Lead" />
+          </div>
+          <div class="demand-fld">
+            <label for="brandDesigner">Prepared By</label>
+            <input id="brandDesigner" type="text" maxlength="48" placeholder="Process Engineer" />
+          </div>
+          <div class="demand-fld" style="grid-column: span 2;">
+            <label for="brandChecker">Checked By</label>
+            <input id="brandChecker" type="text" maxlength="48" placeholder="QA / Peer Reviewer" />
+          </div>
+        </div>
+        <div class="demand-fld">
+          <label for="brandLogoFile">Firm Logo</label>
+          <div class="brand-logo-row">
+            <input id="brandLogoFile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" style="flex:1;min-width:0;" />
+            <button class="proj-btn" id="btnClearLogo" type="button" title="Remove Logo">✕</button>
+          </div>
+          <img id="brandLogoPreview" class="brand-logo-thumb" alt="Consultant Firm Logo Preview" />
+        </div>
+        <div class="proj-row">
+          <button class="proj-btn save" id="btnSaveBrand" type="button" style="flex:1;">💾 Save Branding</button>
+          <button class="proj-btn" id="btnClearBrand" type="button">✕ Clear</button>
+        </div>
+        <div class="proj-msg" id="brandMsg" role="status" aria-live="polite"></div>
+      </div>
+    </details>
 
     <div>
       <button class="mob-acc-btn" type="button" data-acc-target="accAiBox">🤖 AI Flowsheet Builder</button>
@@ -1154,7 +1334,10 @@
   let selectedStageId = null;
   let chartMode = "split"; // split | hgl | profile
   let activeWbTab = "tanks"; // tanks | equip | basis | compare
-  let compareBioMode = "MBR"; // Option B biological core for A vs. B comparison
+  let compareBioMode = "MBR"; // Option B biological core for A / B / C screening
+  let compareBioModeC = "SBR"; // Option C biological core for A / B / C screening
+  let optPriority = "balanced"; // balanced | capex | opex | footprint
+  const BRAND_STORE_KEY = "wt_consultant_branding_v1";
   let simTime = 0;
   let particles = [];
   let unitBoxes = [];
@@ -1673,6 +1856,35 @@
     };
   }
 
+  function loadConsultantBrand() {
+    try {
+      const raw = localStorage.getItem(BRAND_STORE_KEY);
+      if (!raw) return null;
+      const b = JSON.parse(raw);
+      if (!b || typeof b !== "object") return null;
+      const hasAny = Boolean(
+        (b.company && b.company.trim()) ||
+        (b.division && b.division.trim()) ||
+        (b.projectCode && b.projectCode.trim()) ||
+        (b.leadEng && b.leadEng.trim()) ||
+        (b.designer && b.designer.trim()) ||
+        (b.checker && b.checker.trim()) ||
+        (b.logoDataUrl && String(b.logoDataUrl).startsWith("data:image/"))
+      );
+      return hasAny ? b : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function escHtml(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
   function getEffectiveCompareBio() {
     if (!["MBBR", "MBR", "SBR", "CAS"].includes(compareBioMode) || compareBioMode === state.bio_mode) {
       compareBioMode = state.bio_mode === "MBR" ? "MBBR" : "MBR";
@@ -1680,7 +1892,17 @@
     return compareBioMode;
   }
 
-  function buildOptionBState(baseSt, altBio) {
+  function getEffectiveCompareBios() {
+    const mA = state.bio_mode;
+    const mB = getEffectiveCompareBio();
+    const pool = ["MBBR", "MBR", "SBR", "CAS"].filter((m) => m !== mA && m !== mB);
+    if (!pool.includes(compareBioModeC)) {
+      compareBioModeC = pool[0] || (mA !== "SBR" && mB !== "SBR" ? "SBR" : "CAS");
+    }
+    return { mA, mB, mC: compareBioModeC };
+  }
+
+  function buildOptionBState(baseSt, altBio, slotLabel = "B") {
     const stB = JSON.parse(JSON.stringify(baseSt));
     stB.bio_mode = altBio;
     // Apply identical coupled solid-liquid separation rule as the main bio-mode switcher
@@ -1690,8 +1912,103 @@
       const next = new Set([...stB.stages, "clar"]);
       stB.stages = STAGE_DEFS.map((d) => d.id).filter((id) => next.has(id));
     }
-    stB.name = `${baseSt.flow_m3d.toLocaleString()} m³/d Option B (${altBio})`;
+    stB.name = `${baseSt.flow_m3d.toLocaleString()} m³/d Option ${slotLabel} (${altBio})`;
     return stB;
+  }
+
+  const OPT_WEIGHTS = {
+    balanced:  { capex: 0.30, opex10y: 0.30, footprint: 0.20, compliance: 0.20 },
+    capex:     { capex: 0.55, opex10y: 0.20, footprint: 0.10, compliance: 0.15 },
+    opex:      { capex: 0.15, opex10y: 0.55, footprint: 0.10, compliance: 0.20 },
+    footprint: { capex: 0.15, opex10y: 0.15, footprint: 0.55, compliance: 0.15 },
+  };
+
+  function computeMultiObjectiveABC(baseSt, baseEng, bioB, bioC, priorityKey) {
+    const pKey = OPT_WEIGHTS[priorityKey] ? priorityKey : "balanced";
+    const w = OPT_WEIGHTS[pKey];
+    const stB = buildOptionBState(baseSt, bioB, "B");
+    const stC = buildOptionBState(baseSt, bioC, "C");
+    const engB = computeEngineering(stB);
+    const engC = computeEngineering(stC);
+    const raw = [
+      { slot: "A", bio: baseSt.bio_mode, st: baseSt, eng: baseEng, cost: computeLifecycleIndex(baseEng, baseSt) },
+      { slot: "B", bio: bioB, st: stB, eng: engB, cost: computeLifecycleIndex(engB, stB) },
+      { slot: "C", bio: bioC, st: stC, eng: engC, cost: computeLifecycleIndex(engC, stC) },
+    ];
+
+    const normLowerBetter = (vals) => {
+      const lo = Math.min(...vals);
+      const hi = Math.max(...vals);
+      if (hi - lo < 1e-6) return vals.map(() => 100);
+      return vals.map((v) => Math.round(45 + ((hi - v) / (hi - lo)) * 55));
+    };
+
+    const sCap = normLowerBetter(raw.map((o) => o.cost.capexKusd));
+    const sLcc = normLowerBetter(raw.map((o) => o.cost.lifecycle10YrKusd));
+    const sArea = normLowerBetter(raw.map((o) => o.eng.totalArea));
+    const sComp = raw.map((o) => {
+      let sc = o.eng.allPass ? 92 : 42;
+      if (o.bio === "MBR" && (baseSt.standard === "reuse_a" || baseEng.hasReuse)) sc += 8;
+      if (o.bio === "MBBR" && baseSt.cod_mgl >= 800) sc += 5;
+      if (o.bio === "MBR" && !baseEng.hasDAF && !baseEng.hasCoag && (baseSt.fog_mgl || 0) > 100) sc -= 18;
+      return Math.max(20, Math.min(100, sc));
+    });
+
+    const opts = raw.map((o, idx) => {
+      let composite = Math.round(
+        sCap[idx] * w.capex +
+        sLcc[idx] * w.opex10y +
+        sArea[idx] * w.footprint +
+        sComp[idx] * w.compliance
+      );
+      if (!o.eng.allPass) composite = Math.max(15, composite - 18);
+      return {
+        ...o,
+        score: Math.max(15, Math.min(100, composite)),
+        subScores: { capex: sCap[idx], opex10y: sLcc[idx], footprint: sArea[idx], compliance: sComp[idx] },
+      };
+    });
+
+    const sorted = opts.slice().sort((x, y) => y.score - x.score);
+    const winner = sorted[0];
+    return { opts, winner, priority: pKey, weights: w };
+  }
+
+  function buildCompareVerdictABC(abc, stA, vi) {
+    const win = abc.winner;
+    const [oA, oB, oC] = abc.opts;
+    const prioNames = vi
+      ? { balanced: "Cân bằng đa mục tiêu", capex: "Ưu tiên vốn đầu tư thấp (Min CAPEX)", opex: "Ưu tiên chi phí vận hành 10 năm thấp (Min 10Y OPEX)", footprint: "Ưu tiên tiết kiệm mặt bằng (Min Footprint)" }
+      : { balanced: "Balanced Multi-Objective", capex: "Lowest CAPEX Priority", opex: "Lowest 10-Yr OPEX / LCC Priority", footprint: "Minimum Footprint Priority" };
+    const notes = [];
+    notes.push(
+      vi
+        ? `Theo tiêu chí <b>${prioNames[abc.priority]}</b>, <b>Phương án ${win.slot} (${win.bio})</b> đạt điểm tổng hợp cao nhất <b>${win.score}/100</b> (CAPEX $${win.cost.capexKusd}k · 10Y $${win.cost.lifecycle10YrKusd}k · Diện tích ${win.eng.totalArea} m² · ${win.eng.kwhPerM3} kWh/m³).`
+        : `Under <b>${prioNames[abc.priority]}</b>, <b>Option ${win.slot} (${win.bio})</b> ranks #1 with <b>${win.score}/100</b> (CAPEX $${win.cost.capexKusd}k · 10-Yr $${win.cost.lifecycle10YrKusd}k · Footprint ${win.eng.totalArea} m² · ${win.eng.kwhPerM3} kWh/m³).`
+    );
+    const minAreaOpt = abc.opts.slice().sort((x, y) => x.eng.totalArea - y.eng.totalArea)[0];
+    const minLccOpt = abc.opts.slice().sort((x, y) => x.cost.lifecycle10YrKusd - y.cost.lifecycle10YrKusd)[0];
+    if (stA.standard === "reuse_a" || oA.eng.hasReuse) {
+      notes.push(
+        vi
+          ? `Với mục tiêu tái sử dụng (${oA.eng.std.label}), <b>MBR</b> cho TSS ≤ 2–5 mg/L cấp trực tiếp qua RO.`
+          : `For reuse target (${oA.eng.std.label}), <b>MBR</b> delivers TSS ≤ 2–5 mg/L directly upstream of RO.`
+      );
+    } else if (minAreaOpt.slot !== minLccOpt.slot) {
+      notes.push(
+        vi
+          ? `Đánh đổi chính: <b>PA ${minAreaOpt.slot} (${minAreaOpt.bio})</b> gọn đất nhất (${minAreaOpt.eng.totalArea} m²), trong khi <b>PA ${minLccOpt.slot} (${minLccOpt.bio})</b> có tổng chi phí 10 năm thấp nhất ($${minLccOpt.cost.lifecycle10YrKusd}k).`
+          : `Key trade-off: <b>Option ${minAreaOpt.slot} (${minAreaOpt.bio})</b> gives the smallest footprint (${minAreaOpt.eng.totalArea} m²), while <b>Option ${minLccOpt.slot} (${minLccOpt.bio})</b> achieves the lowest 10-yr lifecycle cost ($${minLccOpt.cost.lifecycle10YrKusd}k).`
+      );
+    }
+    if ((stA.fog_mgl || 0) > 100 && !oA.eng.hasDAF && !oA.eng.hasCoag && abc.opts.some((o) => o.bio === "MBR")) {
+      notes.push(
+        vi
+          ? `⚠️ FOG = ${stA.fog_mgl} mg/L chưa có DAF: bổ sung tuyển nổi DAF 5-bar trước khi chọn MBR.`
+          : `⚠️ FOG = ${stA.fog_mgl} mg/L without DAF: add 5-Bar DAF pretreatment before selecting MBR.`
+      );
+    }
+    return notes.join(" ");
   }
 
   function computeLifecycleIndex(eng, st) {
@@ -2026,11 +2343,15 @@
     }
     const vi = isVi();
     const engA = window.__LAST_ENG__ || computeEngineering(state);
-    const altBio = getEffectiveCompareBio();
-    const stB = buildOptionBState(state, altBio);
-    const engB = computeEngineering(stB);
-    const costA = computeLifecycleIndex(engA, state);
-    const costB = computeLifecycleIndex(engB, stB);
+    const { mB: altBio, mC: altBioC } = getEffectiveCompareBios();
+    const abc = computeMultiObjectiveABC(state, engA, altBio, altBioC, optPriority);
+    const [, optB, optC] = abc.opts;
+    const engB = optB.eng;
+    const engC = optC.eng;
+    const costA = abc.opts[0].cost;
+    const costB = optB.cost;
+    const costC = optC.cost;
+    const brand = loadConsultantBrand();
     const now = new Date();
     const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
 
@@ -2116,11 +2437,24 @@
       return `<Worksheet ss:Name="${xmlEsc(name.slice(0, 31))}"><Table>${cols}${rowXmlList.join("")}</Table></Worksheet>`;
     }
 
-    // Sheet 1: Design Basis & QCVN/Permit Compliance
+    // Sheet 1: Design Basis & Permit Compliance (with Optional Consultant Branding)
+    const s1Title = brand && brand.company
+      ? `${brand.company}${brand.division ? ` · ${brand.division}` : ""} — Engineering BOD, Mass Balance & Live-Formula BOQ`
+      : "WaterTech Explained — Engineering BOD, Mass Balance & Live-Formula BOQ Workbook";
+    const brandSheetRows = brand
+      ? [
+          xlRow([
+            xlCell("Consultant Firm", "hdr"), xlCell(brand.company || "-", "txt"),
+            xlCell("Project Code", "hdr"), xlCell(brand.projectCode || "-", "txt"),
+            xlCell("Lead / Designer / Checker", "hdr"), xlCell([brand.leadEng, brand.designer, brand.checker].filter(Boolean).join(" / ") || "-", "txt"),
+          ], 20),
+        ]
+      : [];
     const s1Rows = [
-      xlRow([xlCell("WaterTech Explained — Engineering BOD, Mass Balance & Live-Formula BOQ Workbook", "title")], 26),
+      xlRow([xlCell(s1Title, "title")], 26),
+      ...brandSheetRows,
       xlRow([xlCell("Generated", "hdr"), xlCell(dateStr, "txt"), xlCell("Plant Name", "hdr"), xlCell(state.name, "txt"), xlCell("Standard", "hdr"), xlCell(engA.std.label, "txt")], 20),
-      xlRow([xlCell("Layout", "hdr"), xlCell(state.underground ? (vi ? "Bể ngầm nguyên khối (ACI 350.4R)" : "Underground Monolith (ACI 350.4R)") : (vi ? "Bể nổi trên mặt đất" : "Above Ground"), "txt"), xlCell("Option A Core", "hdr"), xlCell(state.bio_mode, "txt"), xlCell("Option B Core", "hdr"), xlCell(altBio, "txt")], 20),
+      xlRow([xlCell("Layout", "hdr"), xlCell(state.underground ? (vi ? "Bể ngầm nguyên khối (ACI 350.4R)" : "Underground Monolith (ACI 350.4R)") : (vi ? "Bể nổi trên mặt đất" : "Above Ground"), "txt"), xlCell("Options A / B / C", "hdr"), xlCell(`${state.bio_mode} / ${altBio} / ${altBioC}`, "txt"), xlCell("Top Ranked", "hdr"), xlCell(`Option ${abc.winner.slot} (${abc.winner.bio}) · ${abc.winner.score}/100`, "ok")], 20),
       xlRow([]),
       xlRow(["Parameter", "Influent", "Effluent (Est.)", "Permit Limit", "Status", "Engineering Note"].map((h) => xlCell(h, "hdr")), 22),
       xlRow([xlCell("Design Flow Q_avg (m³/d)", "txt"), xlCell(state.flow_m3d, "num"), xlCell(state.flow_m3d, "num"), xlCell("-", "txt"), xlCell("BASE", "ok"), xlCell(`Q_peak = ${engA.QpeakH} m³/h (${state.peak_factor}×)`, "txt")]),
@@ -2194,7 +2528,7 @@
       ["ME-01", `Process Mechanical Equipment Package (${state.bio_mode}, N+1 Blowers/Pumps/Media)`, "lot", 1, meBaseUsd, "Incl. diffusers, pumps, blowers, screens"],
       ["ME-02", "Process Piping, Valves, SS304/uPVC Headers & Supports (Đường ống & van)", "lot", 1, pipeUsd, "Air, sludge, chemical & effluent headers"],
       ["EL-01", "MCC Panel, VFD, PLC/SCADA & Online DO/pH/Level Sensors (Tủ điện & đo lường)", "lot", 1, elecUsd, "Auto DO control + SCADA telemetry"],
-      ["CM-01", "Installation, Hydrostatic Leak Test, Biomass Seeding & Commissioning", "lot", 1, commUsd, "30-day commissioning & QCVN lab sampling"],
+      ["CM-01", "Installation, Hydrostatic Leak Test, Biomass Seeding & Commissioning", "lot", 1, commUsd, "30-day commissioning & effluent compliance lab sampling"],
     ];
     const bN = boqItems.length;
     const subUsd = boqItems.reduce((s, r) => s + r[3] * r[4], 0);
@@ -2234,20 +2568,21 @@
       ], 24),
     ];
 
-    // Sheet 5: Option A vs Option B 10-Year Lifecycle Comparison
+    // Sheet 5: Multi-Objective Option A / B / C 10-Year Lifecycle Comparison
     const s5Rows = [
-      xlRow([xlCell(`Option A (${state.bio_mode}) vs. Option B (${altBio}) — 10-Year Lifecycle Screening`, "title")], 24),
-      xlRow(["Comparison Metric", `Option A (${state.bio_mode})`, `Option B (${altBio})`, "Delta (B vs A)"].map((h) => xlCell(h, "hdr")), 22),
-      xlRow([xlCell("Coupled Phase Separation", "txt"), xlCell(getBioSeparationSummary(state.bio_mode, engA, false), "txt"), xlCell(getBioSeparationSummary(altBio, engB, false), "txt"), xlCell(`Same Q & ${engA.std.label}`, "txt")]),
-      xlRow([xlCell("Effluent COD/BOD/TSS/NH₄ (mg/L)", "txt"), xlCell(`${engA.effCod}/${engA.effBod}/${engA.effTss}/${engA.effNh4}`, "txt"), xlCell(`${engB.effCod}/${engB.effBod}/${engB.effTss}/${engB.effNh4}`, "txt"), xlCell((engA.allPass ? "A PASS" : "A FAIL") + " vs " + (engB.allPass ? "B PASS" : "B FAIL"), "ok")]),
-      xlRow([xlCell("Total Concrete Volume (m³)", "txt"), xlCell(Number(engA.totalVol) || 0, "num"), xlCell(Number(engB.totalVol) || 0, "num"), xlCell(Number(engB.totalVol - engA.totalVol) || 0, "num", "=RC[-1]-RC[-2]")]),
-      xlRow([xlCell("Plant Footprint +25% (m²)", "txt"), xlCell(Number(engA.totalArea) || 0, "num"), xlCell(Number(engB.totalArea) || 0, "num"), xlCell(Number(engB.totalArea - engA.totalArea) || 0, "num", "=RC[-1]-RC[-2]")]),
-      xlRow([xlCell("Daily Energy (kWh/d)", "txt"), xlCell(Number(engA.totalKwhDay) || 0, "num"), xlCell(Number(engB.totalKwhDay) || 0, "num"), xlCell(Number(engB.totalKwhDay - engA.totalKwhDay) || 0, "num", "=RC[-1]-RC[-2]")]),
-      xlRow([xlCell("Specific Energy (kWh/m³)", "txt"), xlCell(Number(engA.kwhPerM3) || 0, "num"), xlCell(Number(engB.kwhPerM3) || 0, "num"), xlCell(Number((engB.kwhPerM3 - engA.kwhPerM3).toFixed(2)), "num", "=RC[-1]-RC[-2]")]),
-      xlRow([xlCell("Waste Sludge (kg DS/d)", "txt"), xlCell(Number(engA.sludgeKgDs) || 0, "num"), xlCell(Number(engB.sludgeKgDs) || 0, "num"), xlCell(Number(engB.sludgeKgDs - engA.sludgeKgDs) || 0, "num", "=RC[-1]-RC[-2]")]),
-      xlRow([xlCell("Concept CAPEX Index (kUSD)", "txt"), xlCell(Number(costA.capexKusd) || 0, "num"), xlCell(Number(costB.capexKusd) || 0, "num"), xlCell(Number(costB.capexKusd - costA.capexKusd) || 0, "num", "=RC[-1]-RC[-2]")]),
-      xlRow([xlCell("Concept OPEX Index (kUSD/yr)", "txt"), xlCell(Number(costA.opexYrKusd) || 0, "num"), xlCell(Number(costB.opexYrKusd) || 0, "num"), xlCell(Number((costB.opexYrKusd - costA.opexYrKusd).toFixed(1)), "num", "=RC[-1]-RC[-2]")]),
-      xlRow([xlCell("10-Year Lifecycle Index (kUSD)", "tot"), xlCell(Number(costA.lifecycle10YrKusd) || 0, "totnum"), xlCell(Number(costB.lifecycle10YrKusd) || 0, "totnum"), xlCell(Number(costB.lifecycle10YrKusd - costA.lifecycle10YrKusd) || 0, "totnum", "=RC[-1]-RC[-2]")], 22),
+      xlRow([xlCell(`Multi-Objective Option A (${state.bio_mode}) vs. B (${altBio}) vs. C (${altBioC}) — Priority: ${abc.priority.toUpperCase()}`, "title")], 24),
+      xlRow(["Comparison Metric", `Option A (${state.bio_mode})`, `Option B (${altBio})`, `Option C (${altBioC})`, "Best / Min Value"].map((h) => xlCell(h, "hdr")), 22),
+      xlRow([xlCell("Composite Multi-Objective Score (/100)", "tot"), xlCell(abc.opts[0].score, "totnum"), xlCell(optB.score, "totnum"), xlCell(optC.score, "totnum"), xlCell(`Winner: Option ${abc.winner.slot} (${abc.winner.bio})`, "ok")], 22),
+      xlRow([xlCell("Coupled Phase Separation", "txt"), xlCell(getBioSeparationSummary(state.bio_mode, engA, false), "txt"), xlCell(getBioSeparationSummary(altBio, engB, false), "txt"), xlCell(getBioSeparationSummary(altBioC, engC, false), "txt"), xlCell(`Same Q & ${engA.std.label}`, "txt")]),
+      xlRow([xlCell("Effluent COD/BOD/TSS/NH₄ (mg/L)", "txt"), xlCell(`${engA.effCod}/${engA.effBod}/${engA.effTss}/${engA.effNh4}`, "txt"), xlCell(`${engB.effCod}/${engB.effBod}/${engB.effTss}/${engB.effNh4}`, "txt"), xlCell(`${engC.effCod}/${engC.effBod}/${engC.effTss}/${engC.effNh4}`, "txt"), xlCell(`A:${engA.allPass ? "PASS" : "FAIL"} / B:${engB.allPass ? "PASS" : "FAIL"} / C:${engC.allPass ? "PASS" : "FAIL"}`, "ok")]),
+      xlRow([xlCell("Total Concrete Volume (m³)", "txt"), xlCell(Number(engA.totalVol) || 0, "num"), xlCell(Number(engB.totalVol) || 0, "num"), xlCell(Number(engC.totalVol) || 0, "num"), xlCell(Math.min(engA.totalVol, engB.totalVol, engC.totalVol), "num", "=MIN(RC[-3]:RC[-1])")]),
+      xlRow([xlCell("Plant Footprint +25% (m²)", "txt"), xlCell(Number(engA.totalArea) || 0, "num"), xlCell(Number(engB.totalArea) || 0, "num"), xlCell(Number(engC.totalArea) || 0, "num"), xlCell(Math.min(engA.totalArea, engB.totalArea, engC.totalArea), "num", "=MIN(RC[-3]:RC[-1])")]),
+      xlRow([xlCell("Daily Energy (kWh/d)", "txt"), xlCell(Number(engA.totalKwhDay) || 0, "num"), xlCell(Number(engB.totalKwhDay) || 0, "num"), xlCell(Number(engC.totalKwhDay) || 0, "num"), xlCell(Math.min(engA.totalKwhDay, engB.totalKwhDay, engC.totalKwhDay), "num", "=MIN(RC[-3]:RC[-1])")]),
+      xlRow([xlCell("Specific Energy (kWh/m³)", "txt"), xlCell(Number(engA.kwhPerM3) || 0, "num"), xlCell(Number(engB.kwhPerM3) || 0, "num"), xlCell(Number(engC.kwhPerM3) || 0, "num"), xlCell(Math.min(engA.kwhPerM3, engB.kwhPerM3, engC.kwhPerM3), "num", "=MIN(RC[-3]:RC[-1])")]),
+      xlRow([xlCell("Waste Sludge (kg DS/d)", "txt"), xlCell(Number(engA.sludgeKgDs) || 0, "num"), xlCell(Number(engB.sludgeKgDs) || 0, "num"), xlCell(Number(engC.sludgeKgDs) || 0, "num"), xlCell(Math.min(engA.sludgeKgDs, engB.sludgeKgDs, engC.sludgeKgDs), "num", "=MIN(RC[-3]:RC[-1])")]),
+      xlRow([xlCell("Concept CAPEX Index (kUSD)", "txt"), xlCell(Number(costA.capexKusd) || 0, "num"), xlCell(Number(costB.capexKusd) || 0, "num"), xlCell(Number(costC.capexKusd) || 0, "num"), xlCell(Math.min(costA.capexKusd, costB.capexKusd, costC.capexKusd), "num", "=MIN(RC[-3]:RC[-1])")]),
+      xlRow([xlCell("Concept OPEX Index (kUSD/yr)", "txt"), xlCell(Number(costA.opexYrKusd) || 0, "num"), xlCell(Number(costB.opexYrKusd) || 0, "num"), xlCell(Number(costC.opexYrKusd) || 0, "num"), xlCell(Math.min(costA.opexYrKusd, costB.opexYrKusd, costC.opexYrKusd), "num", "=MIN(RC[-3]:RC[-1])")]),
+      xlRow([xlCell("10-Year Lifecycle Index (kUSD)", "tot"), xlCell(Number(costA.lifecycle10YrKusd) || 0, "totnum"), xlCell(Number(costB.lifecycle10YrKusd) || 0, "totnum"), xlCell(Number(costC.lifecycle10YrKusd) || 0, "totnum"), xlCell(Math.min(costA.lifecycle10YrKusd, costB.lifecycle10YrKusd, costC.lifecycle10YrKusd), "totnum", "=MIN(RC[-3]:RC[-1])")], 22),
     ];
 
     const workbookXml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -2265,25 +2600,26 @@
   <Style ss:ID="tot"><Font ss:Bold="1" ss:Color="#0F172A"/><Interior ss:Color="#E0F2FE" ss:Pattern="Solid"/><Alignment ss:Vertical="Center"/></Style>
   <Style ss:ID="totnum"><Font ss:Bold="1" ss:Color="#0F172A"/><Interior ss:Color="#E0F2FE" ss:Pattern="Solid"/><NumberFormat ss:Format="#,##0.##"/><Alignment ss:Horizontal="Right" ss:Vertical="Center"/></Style>
  </Styles>
- ${xlSheet("1_Design_Basis_QCVN", [185, 95, 105, 115, 95, 220], s1Rows)}
+ ${xlSheet(vi ? "1_Design_Basis_QCVN" : "1_Design_Basis_Permit", [185, 115, 115, 125, 115, 220], s1Rows)}
  ${xlSheet("2_Tank_Sizing_HGL", [65, 165, 145, 85, 80, 80, 75, 75, 75, 75, 75, 220], s2Rows)}
  ${xlSheet("3_Equipment_Chemicals", [95, 230, 220, 180], s3Rows)}
  ${xlSheet("4_BOQ_Cost_Estimate", [65, 310, 55, 85, 105, 110, 130, 220], s4Rows)}
- ${xlSheet("5_Option_A_vs_B_10Yr", [220, 170, 170, 150], s5Rows)}
+ ${xlSheet("5_Option_A_B_C_10Yr", [210, 155, 155, 155, 145], s5Rows)}
 </Workbook>`;
 
     const blob = new Blob([workbookXml], { type: "application/vnd.ms-excel;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `WaterTech_BOD_BOQ_5Sheet_${state.bio_mode}_vs_${altBio}_${state.flow_m3d}m3d.xls`;
+    const prefix = brand && brand.projectCode ? `${brand.projectCode.replace(/[^a-z0-9_-]+/gi, "_")}_` : "WaterTech_";
+    a.download = `${prefix}BOD_BOQ_5Sheet_${state.bio_mode}_${altBio}_${altBioC}_${state.flow_m3d}m3d.xls`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     setTimeout(() => URL.revokeObjectURL(url), 1500);
     aiStatus.textContent = vi
-      ? `✓ Đã xuất Excel 5 Sheet có công thức BOQ (${state.bio_mode} vs. ${altBio} · ${state.flow_m3d} m³/d)`
-      : `✓ Exported 5-Sheet Live-Formula Excel BOQ (${state.bio_mode} vs. ${altBio} · ${state.flow_m3d} m³/d)`;
+      ? `✓ Đã xuất Excel 5 Sheet có công thức BOQ (${state.bio_mode} / ${altBio} / ${altBioC} · ${state.flow_m3d} m³/d)`
+      : `✓ Exported 5-Sheet Live-Formula Excel BOQ (${state.bio_mode} / ${altBio} / ${altBioC} · ${state.flow_m3d} m³/d)`;
   }
 
   function renderStageChips() {
@@ -2438,22 +2774,14 @@
       `;
     } else if (activeWbTab === "compare") {
       const vi = isVi();
-      const altBio = getEffectiveCompareBio();
-      const stB = buildOptionBState(state, altBio);
-      const engB = computeEngineering(stB);
-      const costA = computeLifecycleIndex(eng, state);
-      const costB = computeLifecycleIndex(engB, stB);
-      const mA = state.bio_mode;
-      const mB = altBio;
-
-      const fmtDelta = (vA, vB, lowerIsBetter = true) => {
-        if (!vA && !vB) return `<span class="cmp-delta">0%</span>`;
-        const pct = Math.round(((vB - vA) / Math.max(0.01, vA)) * 100);
-        const sign = pct > 0 ? "+" : "";
-        const isGood = lowerIsBetter ? pct < 0 : pct > 0;
-        const cls = pct === 0 ? "" : isGood ? "better" : "worse";
-        return `<span class="cmp-delta ${cls}">${sign}${pct}%</span>`;
-      };
+      const { mA, mB, mC } = getEffectiveCompareBios();
+      const abc = computeMultiObjectiveABC(state, eng, mB, mC, optPriority);
+      const [optA, optB, optC] = abc.opts;
+      const engB = optB.eng;
+      const engC = optC.eng;
+      const costA = optA.cost;
+      const costB = optB.cost;
+      const costC = optC.cost;
 
       const chemSummary = (e) => {
         const parts = [];
@@ -2465,134 +2793,199 @@
         return parts.join(" · ");
       };
 
-      const basisHtml = vi
-        ? `<b>Cơ sở so sánh công bằng (Cùng đề bài):</b> Cả 4 phương án <b>MBBR / MBR / SBR / CAS</b> đều là công nghệ <b>xử lý sinh học hiếu khí</b> chạy trên <b>cùng lưu lượng (${state.flow_m3d.toLocaleString()} m³/d), cùng tải lượng ô nhiễm đầu vào, cùng tiền/hậu xử lý và cùng chuẩn xả (${std.label})</b>. Biến số so sánh duy nhất là <b>cơ chế lưu giữ sinh khối &amp; tách pha rắn–lỏng</b> (ví dụ: MBR bỏ bể lắng &amp; RAS nhưng cộng thêm lược rác ≤2mm, khí sục màng và quỹ thay màng 6 năm).`
-        : `<b>Fair Engineering Basis (Apples-to-Apples):</b> All 4 cores (<b>MBBR / MBR / SBR / CAS</b>) are <b>aerobic biological trains</b> evaluated on the <b>exact same flow (${state.flow_m3d.toLocaleString()} m³/d), influent loads, pretreatment/polishing train, and effluent target (${std.label})</b>. They differ strictly in <b>biomass retention &amp; solid–liquid separation</b> (e.g., MBR omits the clarifier &amp; RAS but adds ≤2mm screening, scour air &amp; a 6-yr membrane reserve).`;
+      const prioDefs = [
+        { k: "balanced", lbl: vi ? "⚖️ Cân bằng" : "⚖️ Balanced" },
+        { k: "capex", lbl: vi ? "💰 Min CAPEX" : "💰 Min CAPEX" },
+        { k: "opex", lbl: vi ? "⚡ Min OPEX 10Y" : "⚡ Min 10Y OPEX" },
+        { k: "footprint", lbl: vi ? "📐 Min Diện tích" : "📐 Min Footprint" },
+      ];
 
-      const pillsHtml = ["MBBR", "MBR", "SBR", "CAS"]
-        .map((m) => {
-          const isA = m === mA;
-          const isB = m === mB;
-          const label = isA ? `${m} (A)` : m;
-          return `<button type="button" class="cmp-pill ${isB ? "active" : ""}" data-cmp-bio="${m}" ${isA ? "disabled" : ""}>${label}</button>`;
+      const pillsB = ["MBBR", "MBR", "SBR", "CAS"]
+        .map((m) => `<button type="button" class="cmp-pill ${m === mB ? "active" : ""}" data-cmp-bio-b="${m}" ${m === mA || m === mC ? "disabled" : ""}>${m === mA ? `${m} (A)` : m}</button>`)
+        .join("");
+      const pillsC = ["MBBR", "MBR", "SBR", "CAS"]
+        .map((m) => `<button type="button" class="cmp-pill ${m === mC ? "active" : ""}" data-cmp-bio-c="${m}" ${m === mA || m === mB ? "disabled" : ""}>${m === mA ? `${m} (A)` : m}</button>`)
+        .join("");
+
+      const minVol = Math.min(eng.totalVol, engB.totalVol, engC.totalVol);
+      const minArea = Math.min(eng.totalArea, engB.totalArea, engC.totalArea);
+      const minKwh = Math.min(eng.totalKwhDay, engB.totalKwhDay, engC.totalKwhDay);
+      const minSludge = Math.min(eng.sludgeKgDs, engB.sludgeKgDs, engC.sludgeKgDs);
+      const minLcc = Math.min(costA.lifecycle10YrKusd, costB.lifecycle10YrKusd, costC.lifecycle10YrKusd);
+
+      const cardsHtml = abc.opts
+        .map((o) => {
+          const isWin = o.slot === abc.winner.slot;
+          const slotTag = o.slot === "A" ? (vi ? `PA A (Hiện tại): ${o.bio}` : `Option A (Active): ${o.bio}`) : (vi ? `PA ${o.slot}: ${o.bio}` : `Option ${o.slot}: ${o.bio}`);
+          return `
+            <div class="opt-card ${isWin ? "winner" : ""}">
+              <div class="opt-card-head">
+                <span class="opt-card-title">${slotTag}</span>
+                <span class="opt-score-val">${o.score}/100</span>
+              </div>
+              <progress class="opt-prog" max="100" value="${o.score}" aria-label="Option ${o.slot} composite score"></progress>
+              <div class="opt-meta">CAPEX $${o.cost.capexKusd}k · 10Y $${o.cost.lifecycle10YrKusd}k · ${o.eng.totalArea} m² · ${o.eng.kwhPerM3} kWh/m³</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:2px;">
+                ${isWin ? `<span class="opt-win-tag">🏆 ${vi ? "Tối ưu #1" : "#1 Recommended"}</span>` : `<span style="font-size:10px;color:var(--muted);">${o.eng.allPass ? (vi ? "Đạt chuẩn ✓" : "Compliant ✓") : (vi ? "Cần bổ sung ✗" : "Needs upgrade ✗")}</span>`}
+                ${o.slot !== "A" ? `<button type="button" class="cmp-mini-btn apply" data-apply-bio="${o.bio}" style="padding:2px 7px;font-size:10px;">${vi ? `Áp dụng ${o.bio}` : `Apply ${o.bio}`}</button>` : ""}
+              </div>
+            </div>
+          `;
         })
         .join("");
 
-      const volWinA = eng.totalVol <= engB.totalVol;
-      const areaWinA = eng.totalArea <= engB.totalArea;
-      const kwhWinA = eng.totalKwhDay <= engB.totalKwhDay;
-      const sludgeWinA = eng.sludgeKgDs <= engB.sludgeKgDs;
-      const lccWinA = costA.lifecycle10YrKusd <= costB.lifecycle10YrKusd;
-
       wbDeckBody.innerHTML = `
-        <div class="cmp-basis-note">${basisHtml}</div>
+        <div class="opt-prio-bar" role="group" aria-label="Optimization priority">
+          <span class="cmp-lbl">${vi ? "Mục tiêu tối ưu:" : "Optimizer Priority:"}</span>
+          ${prioDefs.map((p) => `<button type="button" class="opt-prio-btn" data-opt-prio="${p.k}" aria-pressed="${optPriority === p.k ? "true" : "false"}">${p.lbl}</button>`).join("")}
+        </div>
+        <div class="opt-cards">${cardsHtml}</div>
         <div class="cmp-toolbar">
           <div class="cmp-pills">
-            <span class="cmp-lbl">${vi ? "Phương án B:" : "Compare vs. Option B:"}</span>
-            ${pillsHtml}
+            <span class="cmp-lbl">${vi ? "PA B:" : "Option B:"}</span>${pillsB}
+            <span class="cmp-lbl" style="margin-left:6px;">${vi ? "PA C:" : "Option C:"}</span>${pillsC}
           </div>
           <div class="cmp-actions">
-            <button type="button" class="cmp-mini-btn apply" id="cmpApplyBtn">${vi ? `⇄ Áp dụng Phương án B (${mB})` : `⇄ Apply Option B (${mB})`}</button>
-            <button type="button" class="cmp-mini-btn csv" id="cmpExportCsvBtn">${vi ? "📊 Xuất Excel / CSV (VIP)" : "📊 Export Excel / CSV (VIP)"}</button>
+            ${abc.winner.slot !== "A" ? `<button type="button" class="cmp-mini-btn apply" id="cmpApplyWinnerBtn">🏆 ${vi ? `Áp dụng Tối ưu #1 (${abc.winner.bio})` : `Apply Winner (${abc.winner.bio})`}</button>` : ""}
+            <button type="button" class="cmp-mini-btn csv" id="cmpExportCsvBtn">${vi ? "📊 Xuất Excel 5 Sheet (VIP)" : "📊 Export 5-Sheet Excel (VIP)"}</button>
           </div>
         </div>
-        <table class="wb-tbl cmp-tbl">
-          <thead>
-            <tr>
-              <th>${vi ? "Tiêu chí kỹ thuật & kinh tế" : "Engineering & Lifecycle Metric"}</th>
-              <th>${vi ? `Phương án A (Hiện tại): ${mA}` : `Option A (Active): ${mA}`}</th>
-              <th>${vi ? `Phương án B (Đối chứng): ${mB}` : `Option B (Alternative): ${mB}`}</th>
-              <th>${vi ? "Chênh lệch (B vs A)" : "Delta (B vs A)"}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><b>${vi ? "Tách pha & Thiết bị đi kèm" : "Coupled Phase Separation"}</b></td>
-              <td>${getBioSeparationSummary(mA, eng, vi)}</td>
-              <td>${getBioSeparationSummary(mB, engB, vi)}</td>
-              <td><span class="cmp-delta">${vi ? "Tự động đồng bộ bể lắng" : "Clarifier auto-coupled"}</span></td>
-            </tr>
-            <tr>
-              <td><b>${vi ? `Chất lượng đầu ra (${std.label})` : `Effluent Compliance (${std.label})`}</b></td>
-              <td class="mono ${eng.allPass ? "cmp-win" : ""}">COD ${eng.effCod} · BOD ${eng.effBod} · TSS ${eng.effTss} · NH₄ ${eng.effNh4} ${eng.allPass ? "✓" : "✗"}</td>
-              <td class="mono ${engB.allPass ? "cmp-win" : ""}">COD ${engB.effCod} · BOD ${engB.effBod} · TSS ${engB.effTss} · NH₄ ${engB.effNh4} ${engB.allPass ? "✓" : "✗"}</td>
-              <td><span class="cmp-delta ${engB.allPass && !eng.allPass ? "better" : !engB.allPass && eng.allPass ? "worse" : ""}">${eng.allPass ? "A ✓" : "A ✗"} / ${engB.allPass ? "B ✓" : "B ✗"}</span></td>
-            </tr>
-            <tr>
-              <td><b>${vi ? "Tổng thể tích bê tông bể" : "Total Tank Volume"}</b></td>
-              <td class="mono ${volWinA ? "cmp-win" : ""}">${eng.totalVol.toLocaleString()} m³ (${vi ? "Sinh học" : "Bio"} ${eng.bioVol} m³)</td>
-              <td class="mono ${!volWinA ? "cmp-win" : ""}">${engB.totalVol.toLocaleString()} m³ (${vi ? "Sinh học" : "Bio"} ${engB.bioVol} m³)</td>
-              <td>${fmtDelta(eng.totalVol, engB.totalVol, true)}</td>
-            </tr>
-            <tr>
-              <td><b>${vi ? "Diện tích xây dựng (+25%)" : "Plant Footprint (+25%)"}</b></td>
-              <td class="mono ${areaWinA ? "cmp-win" : ""}">${eng.totalArea.toLocaleString()} m²</td>
-              <td class="mono ${!areaWinA ? "cmp-win" : ""}">${engB.totalArea.toLocaleString()} m²</td>
-              <td>${fmtDelta(eng.totalArea, engB.totalArea, true)}</td>
-            </tr>
-            <tr>
-              <td><b>${vi ? "Điện năng & Lưu lượng khí" : "Energy & Blower Air"}</b></td>
-              <td class="mono ${kwhWinA ? "cmp-win" : ""}">${eng.totalKwhDay.toLocaleString()} kWh/d (${eng.kwhPerM3} kWh/m³ · ${eng.airNm3h.toLocaleString()} Nm³/h)</td>
-              <td class="mono ${!kwhWinA ? "cmp-win" : ""}">${engB.totalKwhDay.toLocaleString()} kWh/d (${engB.kwhPerM3} kWh/m³ · ${engB.airNm3h.toLocaleString()} Nm³/h)</td>
-              <td>${fmtDelta(eng.totalKwhDay, engB.totalKwhDay, true)}</td>
-            </tr>
-            <tr>
-              <td><b>${vi ? "Bùn dư & Bùn ép bánh 20%" : "Waste Sludge (DS / 20% Cake)"}</b></td>
-              <td class="mono ${sludgeWinA ? "cmp-win" : ""}">${eng.sludgeKgDs} kg DS/d (${eng.sludgeCakeM3d} m³/d)</td>
-              <td class="mono ${!sludgeWinA ? "cmp-win" : ""}">${engB.sludgeKgDs} kg DS/d (${engB.sludgeCakeM3d} m³/d)</td>
-              <td>${fmtDelta(eng.sludgeKgDs, engB.sludgeKgDs, true)}</td>
-            </tr>
-            <tr>
-              <td><b>${vi ? "Hóa chất tiêu thụ / ngày" : "Daily Chemicals"}</b></td>
-              <td>${chemSummary(eng)}</td>
-              <td>${chemSummary(engB)}</td>
-              <td><span class="cmp-delta">${vi ? "Theo tải" : "Load-based"}</span></td>
-            </tr>
-            <tr>
-              <td><b>${vi ? "Chỉ số CAPEX / OPEX / 10 Năm" : "Concept CAPEX / OPEX / 10-Yr Index"}</b></td>
-              <td class="mono ${lccWinA ? "cmp-win" : ""}">CAPEX ${costA.capexKusd.toLocaleString()}k · OPEX ${costA.opexYrKusd}k/yr · <b>10Y: ${costA.lifecycle10YrKusd.toLocaleString()}k</b>${costA.mbrReserveYrKusd > 0 ? ` (${vi ? "gồm thay màng" : "incl. MBR"} +${costA.mbrReserveYrKusd}k/yr)` : ""}</td>
-              <td class="mono ${!lccWinA ? "cmp-win" : ""}">CAPEX ${costB.capexKusd.toLocaleString()}k · OPEX ${costB.opexYrKusd}k/yr · <b>10Y: ${costB.lifecycle10YrKusd.toLocaleString()}k</b>${costB.mbrReserveYrKusd > 0 ? ` (${vi ? "gồm thay màng" : "incl. MBR"} +${costB.mbrReserveYrKusd}k/yr)` : ""}</td>
-              <td>${fmtDelta(costA.lifecycle10YrKusd, costB.lifecycle10YrKusd, true)}</td>
-            </tr>
-            <tr>
-              <td><b>${vi ? "Rủi ro vận hành & Lưu ý bẫy" : "Operational Risks & Traps"}</b></td>
-              <td>${getBioRiskSummary(mA, eng, state, vi)}</td>
-              <td>${getBioRiskSummary(mB, engB, stB, vi)}</td>
-              <td><span class="cmp-delta">${vi ? "So sánh định tính" : "Trade-off"}</span></td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="table-wrapper" tabindex="0" role="region" aria-label="Option A B C Engineering Comparison">
+          <table class="wb-tbl cmp-tbl cmp-tbl-3">
+            <thead>
+              <tr>
+                <th>${vi ? "Tiêu chí kỹ thuật & kinh tế" : "Engineering & Lifecycle Metric"}</th>
+                <th>${vi ? `PA A (Hiện tại): ${mA}` : `Option A (Active): ${mA}`}</th>
+                <th>${vi ? `PA B: ${mB}` : `Option B: ${mB}`}</th>
+                <th>${vi ? `PA C: ${mC}` : `Option C: ${mC}`}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>${vi ? "Điểm tối ưu đa mục tiêu" : "Multi-Objective Score"}</b></td>
+                <td class="mono ${abc.winner.slot === "A" ? "cmp-win" : ""}">${optA.score} / 100 ${abc.winner.slot === "A" ? "🏆" : ""}</td>
+                <td class="mono ${abc.winner.slot === "B" ? "cmp-win" : ""}">${optB.score} / 100 ${abc.winner.slot === "B" ? "🏆" : ""}</td>
+                <td class="mono ${abc.winner.slot === "C" ? "cmp-win" : ""}">${optC.score} / 100 ${abc.winner.slot === "C" ? "🏆" : ""}</td>
+              </tr>
+              <tr>
+                <td><b>${vi ? "Tách pha & Thiết bị đi kèm" : "Coupled Phase Separation"}</b></td>
+                <td>${getBioSeparationSummary(mA, eng, vi)}</td>
+                <td>${getBioSeparationSummary(mB, engB, vi)}</td>
+                <td>${getBioSeparationSummary(mC, engC, vi)}</td>
+              </tr>
+              <tr>
+                <td><b>${vi ? `Chất lượng đầu ra (${std.label})` : `Effluent Compliance (${std.label})`}</b></td>
+                <td class="mono ${eng.allPass ? "cmp-win" : ""}">COD ${eng.effCod} · BOD ${eng.effBod} · TSS ${eng.effTss} · NH₄ ${eng.effNh4} ${eng.allPass ? "✓" : "✗"}</td>
+                <td class="mono ${engB.allPass ? "cmp-win" : ""}">COD ${engB.effCod} · BOD ${engB.effBod} · TSS ${engB.effTss} · NH₄ ${engB.effNh4} ${engB.allPass ? "✓" : "✗"}</td>
+                <td class="mono ${engC.allPass ? "cmp-win" : ""}">COD ${engC.effCod} · BOD ${engC.effBod} · TSS ${engC.effTss} · NH₄ ${engC.effNh4} ${engC.allPass ? "✓" : "✗"}</td>
+              </tr>
+              <tr>
+                <td><b>${vi ? "Tổng thể tích bê tông bể" : "Total Tank Volume"}</b></td>
+                <td class="mono ${eng.totalVol === minVol ? "cmp-win" : ""}">${eng.totalVol.toLocaleString()} m³ (${vi ? "SH" : "Bio"} ${eng.bioVol})</td>
+                <td class="mono ${engB.totalVol === minVol ? "cmp-win" : ""}">${engB.totalVol.toLocaleString()} m³ (${vi ? "SH" : "Bio"} ${engB.bioVol})</td>
+                <td class="mono ${engC.totalVol === minVol ? "cmp-win" : ""}">${engC.totalVol.toLocaleString()} m³ (${vi ? "SH" : "Bio"} ${engC.bioVol})</td>
+              </tr>
+              <tr>
+                <td><b>${vi ? "Diện tích xây dựng (+25%)" : "Plant Footprint (+25%)"}</b></td>
+                <td class="mono ${eng.totalArea === minArea ? "cmp-win" : ""}">${eng.totalArea.toLocaleString()} m²</td>
+                <td class="mono ${engB.totalArea === minArea ? "cmp-win" : ""}">${engB.totalArea.toLocaleString()} m²</td>
+                <td class="mono ${engC.totalArea === minArea ? "cmp-win" : ""}">${engC.totalArea.toLocaleString()} m²</td>
+              </tr>
+              <tr>
+                <td><b>${vi ? "Điện năng & Lưu lượng khí" : "Energy & Blower Air"}</b></td>
+                <td class="mono ${eng.totalKwhDay === minKwh ? "cmp-win" : ""}">${eng.totalKwhDay.toLocaleString()} kWh/d (${eng.kwhPerM3} · ${eng.airNm3h} Nm³/h)</td>
+                <td class="mono ${engB.totalKwhDay === minKwh ? "cmp-win" : ""}">${engB.totalKwhDay.toLocaleString()} kWh/d (${engB.kwhPerM3} · ${engB.airNm3h} Nm³/h)</td>
+                <td class="mono ${engC.totalKwhDay === minKwh ? "cmp-win" : ""}">${engC.totalKwhDay.toLocaleString()} kWh/d (${engC.kwhPerM3} · ${engC.airNm3h} Nm³/h)</td>
+              </tr>
+              <tr>
+                <td><b>${vi ? "Bùn dư & Bùn ép bánh 20%" : "Waste Sludge (DS / 20% Cake)"}</b></td>
+                <td class="mono ${eng.sludgeKgDs === minSludge ? "cmp-win" : ""}">${eng.sludgeKgDs} kg DS/d (${eng.sludgeCakeM3d} m³/d)</td>
+                <td class="mono ${engB.sludgeKgDs === minSludge ? "cmp-win" : ""}">${engB.sludgeKgDs} kg DS/d (${engB.sludgeCakeM3d} m³/d)</td>
+                <td class="mono ${engC.sludgeKgDs === minSludge ? "cmp-win" : ""}">${engC.sludgeKgDs} kg DS/d (${engC.sludgeCakeM3d} m³/d)</td>
+              </tr>
+              <tr>
+                <td><b>${vi ? "Hóa chất tiêu thụ / ngày" : "Daily Chemicals"}</b></td>
+                <td>${chemSummary(eng)}</td>
+                <td>${chemSummary(engB)}</td>
+                <td>${chemSummary(engC)}</td>
+              </tr>
+              <tr>
+                <td><b>${vi ? "Chỉ số CAPEX / OPEX / 10 Năm" : "Concept CAPEX / OPEX / 10-Yr Index"}</b></td>
+                <td class="mono ${costA.lifecycle10YrKusd === minLcc ? "cmp-win" : ""}">CAPEX $${costA.capexKusd}k · OPEX $${costA.opexYrKusd}k/yr · <b>10Y: $${costA.lifecycle10YrKusd}k</b></td>
+                <td class="mono ${costB.lifecycle10YrKusd === minLcc ? "cmp-win" : ""}">CAPEX $${costB.capexKusd}k · OPEX $${costB.opexYrKusd}k/yr · <b>10Y: $${costB.lifecycle10YrKusd}k</b></td>
+                <td class="mono ${costC.lifecycle10YrKusd === minLcc ? "cmp-win" : ""}">CAPEX $${costC.capexKusd}k · OPEX $${costC.opexYrKusd}k/yr · <b>10Y: $${costC.lifecycle10YrKusd}k</b></td>
+              </tr>
+              <tr>
+                <td><b>${vi ? "Rủi ro vận hành & Lưu ý bẫy" : "Operational Risks & Traps"}</b></td>
+                <td>${getBioRiskSummary(mA, eng, state, vi)}</td>
+                <td>${getBioRiskSummary(mB, engB, optB.st, vi)}</td>
+                <td>${getBioRiskSummary(mC, engC, optC.st, vi)}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
         <div class="cmp-verdict">
-          <b>${vi ? "🧭 Kết luận tư vấn sơ bộ:" : "🧭 Preliminary Engineering Verdict:"}</b>
-          ${buildCompareVerdict(eng, engB, costA, costB, state, stB, vi)}
+          <b>${vi ? "🧭 Kết luận tối ưu đa mục tiêu (A / B / C):" : "🧭 Multi-Objective Engineering Verdict (A / B / C):"}</b>
+          ${buildCompareVerdictABC(abc, state, vi)}
         </div>
         <div class="cmp-footnote">
           ${vi
-            ? "* Chỉ số CAPEX/OPEX/10 năm (kUSD) dùng để sàng lọc tương đối giữa Phương án A và B ở bước Thiết kế Cơ sở (đơn giá chuẩn hóa $0,10/kWh, bùn $45/m³, chu kỳ thay màng MBR 6 năm) — không thay thế báo giá EPC chi tiết theo địa phương."
-            : "* CAPEX/OPEX/10-Yr index (kUSD) is a normalized concept screening benchmark ($0.10/kWh, $45/m³ cake, 6-yr MBR cassette replacement) for relative A vs. B comparison — verify with local vendor quotes before EPC tendering."}
+            ? "* Cả 3 phương án A / B / C chạy trên cùng lưu lượng, tải lượng ô nhiễm và chuẩn xả; chỉ số CAPEX/OPEX/10 năm (kUSD) dùng để sàng lọc tương đối ở bước Thiết kế Cơ sở ($0,10/kWh, bùn $45/m³, chu kỳ thay màng MBR 6 năm)."
+            : "* All 3 options (A / B / C) are evaluated on identical flow, influent loads, and effluent limits; CAPEX/OPEX/10-Yr index (kUSD) is a normalized concept benchmark ($0.10/kWh, $45/m³ cake, 6-yr MBR cassette reserve)."}
         </div>
       `;
 
-      wbDeckBody.querySelectorAll("[data-cmp-bio]").forEach((btn) => {
+      wbDeckBody.querySelectorAll("[data-opt-prio]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const nextBio = btn.getAttribute("data-cmp-bio");
-          if (nextBio && nextBio !== state.bio_mode) {
-            compareBioMode = nextBio;
+          optPriority = btn.getAttribute("data-opt-prio") || "balanced";
+          renderWorkbenchDeck(eng);
+        });
+      });
+
+      wbDeckBody.querySelectorAll("[data-cmp-bio-b]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const nb = btn.getAttribute("data-cmp-bio-b");
+          if (nb && nb !== state.bio_mode && nb !== compareBioModeC) {
+            compareBioMode = nb;
             renderWorkbenchDeck(eng);
           }
         });
       });
 
-      const applyBtn = document.getElementById("cmpApplyBtn");
-      if (applyBtn) {
-        applyBtn.addEventListener("click", () => {
-          const prevBio = state.bio_mode;
-          const nextState = buildOptionBState(state, altBio);
-          state.bio_mode = nextState.bio_mode;
-          state.stages = nextState.stages;
-          compareBioMode = prevBio;
-          clearActivePreset();
-          syncUI();
+      wbDeckBody.querySelectorAll("[data-cmp-bio-c]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const nc = btn.getAttribute("data-cmp-bio-c");
+          if (nc && nc !== state.bio_mode && nc !== compareBioMode) {
+            compareBioModeC = nc;
+            renderWorkbenchDeck(eng);
+          }
+        });
+      });
+
+      const applyBioChoice = (targetBio) => {
+        const prevBio = state.bio_mode;
+        const nextState = buildOptionBState(state, targetBio, "A");
+        state.bio_mode = nextState.bio_mode;
+        state.stages = nextState.stages;
+        if (compareBioMode === targetBio) compareBioMode = prevBio;
+        if (compareBioModeC === targetBio) compareBioModeC = prevBio;
+        clearActivePreset();
+        syncUI();
+      };
+
+      wbDeckBody.querySelectorAll("[data-apply-bio]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const tb = btn.getAttribute("data-apply-bio");
+          if (tb && tb !== state.bio_mode) applyBioChoice(tb);
+        });
+      });
+
+      const applyWinBtn = document.getElementById("cmpApplyWinnerBtn");
+      if (applyWinBtn) {
+        applyWinBtn.addEventListener("click", () => {
+          if (abc.winner && abc.winner.bio && abc.winner.bio !== state.bio_mode) {
+            applyBioChoice(abc.winner.bio);
+          }
         });
       }
 
@@ -3454,9 +3847,15 @@
         : { dataUrl: canvas.toDataURL("image/png"), engine: "canvas" };
 
       const root = document.getElementById("print-bod");
+      const brand = loadConsultantBrand();
       const now = new Date();
       const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-      const docCode = `WTE-BOD-${dateStr.replace(/-/g, "")}-${state.flow_m3d}`;
+      const docCode = brand && brand.projectCode
+        ? `${brand.projectCode.trim()}-BOD-${dateStr.replace(/-/g, "")}`
+        : `WTE-BOD-${dateStr.replace(/-/g, "")}-${state.flow_m3d}`;
+      const brandHeaderHtml = brand && (brand.logoDataUrl || brand.company || brand.division)
+        ? `<div class="pb-brand-row">${brand.logoDataUrl ? `<img class="pb-brand-logo" src="${brand.logoDataUrl}" alt="Consultant Logo" />` : ""}<div class="pb-brand-meta">${escHtml(brand.company || "")}${brand.company && brand.division ? " · " : ""}${escHtml(brand.division || "")}</div></div>`
+        : "";
       const effPh = state.stages.includes("neut") ? 7.0 : Number(state.ph_in.toFixed(1));
       const phOk = effPh >= 6.0 && effPh <= 9.0;
       const fogLim = state.standard === "reuse_a" ? 5 : 10;
@@ -3484,7 +3883,9 @@
             eqCol: "Thiết bị (N+1)", dutyCol: "Thông số kỹ thuật", kwCol: "CS",
             chemLbl: "Hóa chất & Bùn/ngày:",
             auditLbl: "Kiểm tra bẫy kỹ thuật & thẩm tra:",
-            footerLeft: "WaterTech Explained Engineering Workbench · Hồ sơ khái toán cơ sở — Cần thẩm tra thủy lực & kết cấu chi tiết trước thi công.",
+            footerLeft: brand && brand.company
+              ? `${escHtml(brand.company)}${brand.division ? ` · ${escHtml(brand.division)}` : ""} · Hồ sơ khái toán cơ sở — Cần thẩm tra thủy lực & kết cấu chi tiết trước thi công.`
+              : "WaterTech Explained Engineering Workbench · Hồ sơ khái toán cơ sở — Cần thẩm tra thủy lực & kết cấu chi tiết trước thi công.",
           }
         : {
             eyebrow: "WATERTECH EXPLAINED · ONE-PAGE CONCEPT BASIS OF DESIGN (BOD)",
@@ -3505,7 +3906,9 @@
             eqCol: "Equipment (N+1)", dutyCol: "Duty Spec", kwCol: "Power",
             chemLbl: "Daily Chemicals & Sludge:",
             auditLbl: "Engineering Design-Trap Audit:",
-            footerLeft: "WaterTech Explained Engineering Workbench · Preliminary Concept BOD — Verify with detailed hydraulic & structural engineering prior to construction.",
+            footerLeft: brand && brand.company
+              ? `${escHtml(brand.company)}${brand.division ? ` · ${escHtml(brand.division)}` : ""} · Preliminary Concept BOD — Verify with detailed hydraulic & structural engineering prior to construction.`
+              : "WaterTech Explained Engineering Workbench · Preliminary Concept BOD — Verify with detailed hydraulic & structural engineering prior to construction.",
           };
 
       const chemParts = [];
@@ -3515,29 +3918,33 @@
       chemParts.push(`NaHCO₃ ${eng.nahco3KgD} kg/d`, `Polymer ${eng.polymerKgD} kg/d`, `NaOCl ${eng.naoclLDay} L/d`, `Cake 20% ${eng.sludgeCakeM3d} m³/d`);
 
       const isVip = await verifyBuilderVipKey(false);
-      const altBio = getEffectiveCompareBio();
-      const stB = buildOptionBState(state, altBio);
-      const engB = computeEngineering(stB);
-      const costA = computeLifecycleIndex(eng, state);
-      const costB = computeLifecycleIndex(engB, stB);
+      const { mB: altBio, mC: altBioC } = getEffectiveCompareBios();
+      const abc = computeMultiObjectiveABC(state, eng, altBio, altBioC, optPriority);
+      const [optA, optB, optC] = abc.opts;
+      const engB = optB.eng;
+      const engC = optC.eng;
+      const costA = optA.cost;
+      const costB = optB.cost;
+      const costC = optC.cost;
       const opex = computeOpexBreakdown(eng, state);
       const aud = computePreReviewAudit(eng, state, vi);
 
       const vipPagesHtml = isVip
         ? `
-        <!-- PAGE 2: FULL TANK SCHEDULE + OPTION A VS B COMPARISON & TAILORED VERDICT -->
+        <!-- PAGE 2: FULL TANK SCHEDULE + MULTI-OBJECTIVE OPTION A / B / C COMPARISON -->
         <div class="pb-sheet">
           <div class="pb-hero-bar">
             <div>
-              <div class="pb-eyebrow">${vi ? "TRANG 2/4 · BẢNG TỔNG HỢP CÔNG TRÌNH & SO SÁNH PHƯƠNG ÁN A VS. B" : "PAGE 2/4 · FULL TANK SCHEDULE & OPTION A VS. B SCREENING"}</div>
+              ${brandHeaderHtml}
+              <div class="pb-eyebrow">${vi ? "TRANG 2/4 · BẢNG TỔNG HỢP CÔNG TRÌNH & TỐI ƯU ĐA MỤC TIÊU A / B / C" : "PAGE 2/4 · FULL TANK SCHEDULE & MULTI-OBJECTIVE A / B / C OPTIMIZER"}</div>
               <h2>${state.name}</h2>
-              <div class="pb-sub">${vi ? `So sánh công bằng cùng đề bài: Phương án A (${state.bio_mode}) vs. Phương án B (${altBio}) · Q = ${state.flow_m3d.toLocaleString()} m³/d` : `Apples-to-Apples Concept Screening: Option A (${state.bio_mode}) vs. Option B (${altBio}) · Q = ${state.flow_m3d.toLocaleString()} m³/d`}</div>
+              <div class="pb-sub">${vi ? `So sánh công bằng cùng đề bài: PA A (${state.bio_mode}) vs. PA B (${altBio}) vs. PA C (${altBioC}) · Tối ưu #1: PA ${abc.winner.slot} (${abc.winner.bio}, ${abc.winner.score}/100)` : `Apples-to-Apples Screening: Option A (${state.bio_mode}) vs. B (${altBio}) vs. C (${altBioC}) · #1 Ranked: Option ${abc.winner.slot} (${abc.winner.bio}, ${abc.winner.score}/100)`}</div>
             </div>
             <div class="pb-kpi-strip">
-              <div class="pb-kpi"><div class="pb-kpi-lbl">${vi ? "Phương án A" : "Option A"}</div><div class="pb-kpi-val">${state.bio_mode} · ${eng.totalVol} m³</div></div>
-              <div class="pb-kpi"><div class="pb-kpi-lbl">${vi ? "Phương án B" : "Option B"}</div><div class="pb-kpi-val">${altBio} · ${engB.totalVol} m³</div></div>
-              <div class="pb-kpi"><div class="pb-kpi-lbl">${vi ? "10Y Index A" : "10Y Index A"}</div><div class="pb-kpi-val">$${costA.lifecycle10YrKusd.toLocaleString()}k</div></div>
-              <div class="pb-kpi"><div class="pb-kpi-lbl">${vi ? "10Y Index B" : "10Y Index B"}</div><div class="pb-kpi-val">$${costB.lifecycle10YrKusd.toLocaleString()}k</div></div>
+              <div class="pb-kpi"><div class="pb-kpi-lbl">PA A (${state.bio_mode})</div><div class="pb-kpi-val">${optA.score}/100 · $${costA.lifecycle10YrKusd}k</div></div>
+              <div class="pb-kpi"><div class="pb-kpi-lbl">PA B (${altBio})</div><div class="pb-kpi-val">${optB.score}/100 · $${costB.lifecycle10YrKusd}k</div></div>
+              <div class="pb-kpi"><div class="pb-kpi-lbl">PA C (${altBioC})</div><div class="pb-kpi-val">${optC.score}/100 · $${costC.lifecycle10YrKusd}k</div></div>
+              <div class="pb-kpi"><div class="pb-kpi-lbl">${vi ? "Đề xuất #1" : "#1 Winner"}</div><div class="pb-kpi-val">🏆 ${abc.winner.slot} (${abc.winner.bio})</div></div>
             </div>
           </div>
           <div class="pb-body">
@@ -3551,22 +3958,23 @@
               </table>
             </div>
             <div class="pb-card">
-              <div class="pb-sec-title">${vi ? `5. So Sánh Định Lượng Phương Án A (${state.bio_mode}) vs. Phương Án B (${altBio})` : `5. Quantitative Comparison: Option A (${state.bio_mode}) vs. Option B (${altBio})`}</div>
+              <div class="pb-sec-title">${vi ? `5. So Sánh Đa Mục Tiêu A (${state.bio_mode}) · B (${altBio}) · C (${altBioC})` : `5. Multi-Objective Screening: Option A (${state.bio_mode}) · B (${altBio}) · C (${altBioC})`}</div>
               <table class="pb-tbl">
-                <thead><tr><th>${vi ? "Tiêu chí đánh giá" : "Evaluation Criterion"}</th><th>${vi ? `Phương án A (${state.bio_mode})` : `Option A (${state.bio_mode})`}</th><th>${vi ? `Phương án B (${altBio})` : `Option B (${altBio})`}</th><th>${vi ? "Ghi chú phân tích" : "Trade-Off Note"}</th></tr></thead>
+                <thead><tr><th>${vi ? "Tiêu chí đánh giá" : "Evaluation Criterion"}</th><th>${vi ? `Phương án A (${state.bio_mode})` : `Option A (${state.bio_mode})`}</th><th>${vi ? `Phương án B (${altBio})` : `Option B (${altBio})`}</th><th>${vi ? `Phương án C (${altBioC})` : `Option C (${altBioC})`}</th></tr></thead>
                 <tbody>
-                  <tr><td><b>${vi ? "Cơ chế tách pha rắn–lỏng" : "Solid–Liquid Separation"}</b></td><td>${getBioSeparationSummary(state.bio_mode, eng, vi)}</td><td>${getBioSeparationSummary(altBio, engB, vi)}</td><td>${vi ? "Đồng bộ tự động bể lắng & RAS" : "Auto-coupled clarifier/RAS"}</td></tr>
-                  <tr><td><b>${vi ? "Chất lượng nước đầu ra" : "Effluent Compliance"}</b></td><td class="pb-mono">COD ${eng.effCod} · BOD ${eng.effBod} · NH₄ ${eng.effNh4} (${eng.allPass ? L.pass : L.fail})</td><td class="pb-mono">COD ${engB.effCod} · BOD ${engB.effBod} · NH₄ ${engB.effNh4} (${engB.allPass ? L.pass : L.fail})</td><td>${eng.std.label}</td></tr>
-                  <tr><td><b>${vi ? "Thể tích bê tông & Diện tích (+25%)" : "Total Volume & Footprint (+25%)"}</b></td><td class="pb-mono">${eng.totalVol.toLocaleString()} m³ · ${eng.totalArea.toLocaleString()} m²</td><td class="pb-mono">${engB.totalVol.toLocaleString()} m³ · ${engB.totalArea.toLocaleString()} m²</td><td class="pb-mono">${Math.round(((engB.totalArea - eng.totalArea) / Math.max(1, eng.totalArea)) * 100)}% ${vi ? "diện tích" : "area"}</td></tr>
-                  <tr><td><b>${vi ? "Điện năng & Lượng khí thổi" : "Power & Blower Air"}</b></td><td class="pb-mono">${eng.totalKwhDay.toLocaleString()} kWh/d (${eng.kwhPerM3} kWh/m³) · ${eng.airNm3h} Nm³/h</td><td class="pb-mono">${engB.totalKwhDay.toLocaleString()} kWh/d (${engB.kwhPerM3} kWh/m³) · ${engB.airNm3h} Nm³/h</td><td class="pb-mono">${Math.round(((engB.totalKwhDay - eng.totalKwhDay) / Math.max(1, eng.totalKwhDay)) * 100)}% kWh</td></tr>
-                  <tr><td><b>${vi ? "Bùn dư & Bùn ép bánh 20%" : "Waste Sludge & 20% Cake"}</b></td><td class="pb-mono">${eng.sludgeKgDs} kg DS/d (${eng.sludgeCakeM3d} m³/d)</td><td class="pb-mono">${engB.sludgeKgDs} kg DS/d (${engB.sludgeCakeM3d} m³/d)</td><td class="pb-mono">${Math.round(((engB.sludgeKgDs - eng.sludgeKgDs) / Math.max(1, eng.sludgeKgDs)) * 100)}% DS</td></tr>
-                  <tr><td><b>${vi ? "Khái toán CAPEX / OPEX / 10 Năm" : "Concept CAPEX / OPEX / 10-Yr Index"}</b></td><td class="pb-mono">CAPEX $${costA.capexKusd}k · OPEX $${costA.opexYrKusd}k/yr · <b>10Y $${costA.lifecycle10YrKusd}k</b></td><td class="pb-mono">CAPEX $${costB.capexKusd}k · OPEX $${costB.opexYrKusd}k/yr · <b>10Y $${costB.lifecycle10YrKusd}k</b></td><td>${vi ? "Gồm quỹ thay màng MBR 6 năm" : "Includes 6-yr MBR reserve"}</td></tr>
+                  <tr><td><b>${vi ? "Điểm tổng hợp đa mục tiêu" : "Multi-Objective Score"}</b></td><td class="pb-mono">${optA.score} / 100 ${abc.winner.slot === "A" ? "🏆" : ""}</td><td class="pb-mono">${optB.score} / 100 ${abc.winner.slot === "B" ? "🏆" : ""}</td><td class="pb-mono">${optC.score} / 100 ${abc.winner.slot === "C" ? "🏆" : ""}</td></tr>
+                  <tr><td><b>${vi ? "Cơ chế tách pha rắn–lỏng" : "Solid–Liquid Separation"}</b></td><td>${getBioSeparationSummary(state.bio_mode, eng, vi)}</td><td>${getBioSeparationSummary(altBio, engB, vi)}</td><td>${getBioSeparationSummary(altBioC, engC, vi)}</td></tr>
+                  <tr><td><b>${vi ? "Chất lượng nước đầu ra" : "Effluent Compliance"}</b></td><td class="pb-mono">COD ${eng.effCod} · BOD ${eng.effBod} · NH₄ ${eng.effNh4} (${eng.allPass ? L.pass : L.fail})</td><td class="pb-mono">COD ${engB.effCod} · BOD ${engB.effBod} · NH₄ ${engB.effNh4} (${engB.allPass ? L.pass : L.fail})</td><td class="pb-mono">COD ${engC.effCod} · BOD ${engC.effBod} · NH₄ ${engC.effNh4} (${engC.allPass ? L.pass : L.fail})</td></tr>
+                  <tr><td><b>${vi ? "Thể tích bê tông & Diện tích (+25%)" : "Total Volume & Footprint (+25%)"}</b></td><td class="pb-mono">${eng.totalVol.toLocaleString()} m³ · ${eng.totalArea.toLocaleString()} m²</td><td class="pb-mono">${engB.totalVol.toLocaleString()} m³ · ${engB.totalArea.toLocaleString()} m²</td><td class="pb-mono">${engC.totalVol.toLocaleString()} m³ · ${engC.totalArea.toLocaleString()} m²</td></tr>
+                  <tr><td><b>${vi ? "Điện năng & Lượng khí thổi" : "Power & Blower Air"}</b></td><td class="pb-mono">${eng.totalKwhDay.toLocaleString()} kWh/d (${eng.kwhPerM3}) · ${eng.airNm3h} Nm³/h</td><td class="pb-mono">${engB.totalKwhDay.toLocaleString()} kWh/d (${engB.kwhPerM3}) · ${engB.airNm3h} Nm³/h</td><td class="pb-mono">${engC.totalKwhDay.toLocaleString()} kWh/d (${engC.kwhPerM3}) · ${engC.airNm3h} Nm³/h</td></tr>
+                  <tr><td><b>${vi ? "Bùn dư & Bùn ép bánh 20%" : "Waste Sludge & 20% Cake"}</b></td><td class="pb-mono">${eng.sludgeKgDs} kg DS/d (${eng.sludgeCakeM3d} m³/d)</td><td class="pb-mono">${engB.sludgeKgDs} kg DS/d (${engB.sludgeCakeM3d} m³/d)</td><td class="pb-mono">${engC.sludgeKgDs} kg DS/d (${engC.sludgeCakeM3d} m³/d)</td></tr>
+                  <tr><td><b>${vi ? "Khái toán CAPEX / OPEX / 10 Năm" : "Concept CAPEX / OPEX / 10-Yr Index"}</b></td><td class="pb-mono">CAPEX $${costA.capexKusd}k · OPEX $${costA.opexYrKusd}k/yr · <b>10Y $${costA.lifecycle10YrKusd}k</b></td><td class="pb-mono">CAPEX $${costB.capexKusd}k · OPEX $${costB.opexYrKusd}k/yr · <b>10Y $${costB.lifecycle10YrKusd}k</b></td><td class="pb-mono">CAPEX $${costC.capexKusd}k · OPEX $${costC.opexYrKusd}k/yr · <b>10Y $${costC.lifecycle10YrKusd}k</b></td></tr>
                 </tbody>
               </table>
             </div>
             <div class="pb-verdict-box">
-              <b>${vi ? "🧭 NHẬN XÉT & KẾT LUẬN LỰA CHỌN CÔNG NGHỆ (THEO ĐÚNG THÔNG SỐ CÔNG TRÌNH):" : "🧭 TAILORED ENGINEERING VERDICT & RECOMMENDATION:"}</b><br/>
-              ${buildCompareVerdict(eng, engB, costA, costB, state, stB, vi)}
+              <b>${vi ? "🧭 NHẬN XÉT & KẾT LUẬN TỐI ƯU ĐA MỤC TIÊU A / B / C:" : "🧭 MULTI-OBJECTIVE ENGINEERING VERDICT (A / B / C):"}</b><br/>
+              ${buildCompareVerdictABC(abc, state, vi)}
             </div>
           </div>
           <div class="pb-footer"><span>${L.footerLeft}</span><span><b>${docCode}</b> · Page 2 / 4</span></div>
@@ -3576,6 +3984,7 @@
         <div class="pb-sheet">
           <div class="pb-hero-bar">
             <div>
+              ${brandHeaderHtml}
               <div class="pb-eyebrow">${vi ? "TRANG 3/4 · DANH MỤC THIẾT BỊ CHÍNH (N+1), PHỤ TRỢ & CHI PHÍ VẬN HÀNH (OPEX/m³)" : "PAGE 3/4 · FULL EQUIPMENT SCHEDULE (N+1), AUXILIARIES & UNIT OPEX"}</div>
               <h2>${state.name}</h2>
               <div class="pb-sub">${vi ? `Đĩa phân phối khí: ~${opex.diffuserCount} cái · Cột áp thổi khí ~${opex.blowerHeadM} mH₂O${opex.mbbrMediaM3 ? ` · Giá thể MBBR ~${opex.mbbrMediaM3} m³` : ""} · Ước tính OPEX: ${opex.totalVndM3.toLocaleString()} VNĐ/m³` : `Fine Diffusers: ~${opex.diffuserCount} pcs · Blower Head ~${opex.blowerHeadM} mH₂O${opex.mbbrMediaM3 ? ` · MBBR Media ~${opex.mbbrMediaM3} m³` : ""} · Est. OPEX: $${opex.totalUsdM3}/m³`}</div>
@@ -3640,6 +4049,7 @@
         <div class="pb-sheet">
           <div class="pb-hero-bar">
             <div>
+              ${brandHeaderHtml}
               <div class="pb-eyebrow">${vi ? "TRANG 4/4 · BẢNG TỰ RÀ SOÁT TRƯỚC THẨM TRA (PRE-REVIEW ENGINEERING AUDIT)" : "PAGE 4/4 · AUTOMATED PRE-REVIEW AUDIT & SUBMISSION SIGN-OFF"}</div>
               <h2>${state.name}</h2>
               <div class="pb-sub">${vi ? `Điểm sẵn sàng hồ sơ: ${aud.score}/100 · ${aud.grade} · Đối chiếu quy chuẩn & lỗi thẩm tra thực tế` : `Readiness Score: ${aud.score}/100 · ${aud.grade} · Process, Hydraulic, Civil & BOQ Audit`}</div>
@@ -3673,19 +4083,20 @@
               </div>
             </div>
             <div class="pb-sign-grid">
-              <div class="pb-sign-box"><b>${vi ? "NGƯỜI LẬP THIẾT KẾ / PROCESS ENGINEER" : "PREPARED BY (PROCESS ENGINEER)"}</b>${vi ? "Ký & ghi rõ họ tên · Ngày: ___/___/______" : "Signature & Date: ____/____/______"}</div>
-              <div class="pb-sign-box"><b>${vi ? "CHỦ TRÌ THIẾT KẾ / PRINCIPAL REVIEWER" : "CHECKED BY (PRINCIPAL ENGINEER)"}</b>${vi ? "Chứng chỉ hành nghề / PE No.: ____________" : "License / PE No.: _________________"}</div>
-              <div class="pb-sign-box"><b>${vi ? "XÁC NHẬN CHỦ ĐẦU TƯ / CLIENT APPROVAL" : "CLIENT / PEER-REVIEW APPROVAL"}</b>${vi ? "Phương án chọn: □ PA A   □ PA B" : "Selected Option: □ Opt A   □ Opt B"}</div>
+              <div class="pb-sign-box"><b>${vi ? "NGƯỜI LẬP THIẾT KẾ / PROCESS ENGINEER" : "PREPARED BY (PROCESS ENGINEER)"}</b>${brand && brand.designer ? `${escHtml(brand.designer)} · ` : ""}${vi ? "Ký & ghi rõ họ tên · Ngày: ___/___/______" : "Signature & Date: ____/____/______"}</div>
+              <div class="pb-sign-box"><b>${vi ? "CHỦ TRÌ / KIỂM TRA THIẾT KẾ" : "CHECKED BY (LEAD / PRINCIPAL)"}</b>${brand && (brand.checker || brand.leadEng) ? `${escHtml([brand.leadEng, brand.checker].filter(Boolean).join(" / "))} · ` : ""}${vi ? "Chứng chỉ hành nghề / PE No.: ____________" : "License / PE No.: _________________"}</div>
+              <div class="pb-sign-box"><b>${vi ? "XÁC NHẬN CHỦ ĐẦU TƯ / CLIENT APPROVAL" : "CLIENT / PEER-REVIEW APPROVAL"}</b>${vi ? "Phương án chọn: □ PA A   □ PA B   □ PA C" : "Selected Option: □ Opt A   □ Opt B   □ Opt C"}</div>
             </div>
           </div>
           <div class="pb-footer"><span>${L.footerLeft}</span><span><b>${docCode}</b> · Page 4 / 4 (WaterTech VIP Full BOD)</span></div>
         </div>`
-        : `<div class="pb-upsell-strip">${vi ? "🔒 Bản miễn phí xuất Trang 1 (CAD 2D/3D + Cân bằng chất lượng). Kích hoạt WaterTech VIP tại watertechexplained.tech để mở khóa trọn bộ Báo cáo BOD 4 trang (So sánh A vs. B + OPEX/m³ + Rà soát trước Thẩm tra)!" : "🔒 Free tier exports Page 1 (2D/3D CAD + Mass Balance). Activate WaterTech VIP at watertechexplained.tech to unlock the full 4-Page BOD Report (Option A vs. B + Unit OPEX/m³ + Pre-Review Engineering Audit)!"}</div>`;
+        : `<div class="pb-upsell-strip">${vi ? "🔒 Bản miễn phí xuất Trang 1 (CAD 2D/3D + Cân bằng chất lượng). Kích hoạt WaterTech VIP tại watertechexplained.tech để mở khóa trọn bộ Báo cáo BOD 4 trang (Tối ưu A/B/C + OPEX/m³ + Rà soát trước Thẩm tra)!" : "🔒 Free tier exports Page 1 (2D/3D CAD + Mass Balance). Activate WaterTech VIP at watertechexplained.tech to unlock the full 4-Page BOD Report (Multi-Objective A/B/C + Unit OPEX/m³ + Pre-Review Engineering Audit)!"}</div>`;
 
       root.innerHTML = `
         <div class="pb-sheet">
           <div class="pb-hero-bar">
             <div>
+              ${brandHeaderHtml}
               <div class="pb-eyebrow">${L.eyebrow}${isVip ? " · PAGE 1 / 4" : ""}</div>
               <h2>${state.name}</h2>
               <div class="pb-sub">${L.sub}</div>
@@ -4494,9 +4905,116 @@
     calcDemand();
   }
 
+  // ── Custom Consultant Branding Header (CAD 8-Sheet PDF + 4-Page BOD PDF + 5-Sheet Excel) ──
+  function initConsultantBranding() {
+    const fCompany = document.getElementById("brandCompany");
+    const fCode = document.getElementById("brandProjCode");
+    const fDiv = document.getElementById("brandDivision");
+    const fLead = document.getElementById("brandLead");
+    const fDes = document.getElementById("brandDesigner");
+    const fChk = document.getElementById("brandChecker");
+    const fLogo = document.getElementById("brandLogoFile");
+    const preview = document.getElementById("brandLogoPreview");
+    const msg = document.getElementById("brandMsg");
+    if (!fCompany) return;
+
+    let pendingLogoDataUrl = "";
+    const showLogo = (url) => {
+      pendingLogoDataUrl = url || "";
+      if (preview) {
+        if (pendingLogoDataUrl) {
+          preview.src = pendingLogoDataUrl;
+          preview.classList.add("show");
+        } else {
+          preview.removeAttribute("src");
+          preview.classList.remove("show");
+        }
+      }
+    };
+
+    const existing = loadConsultantBrand();
+    if (existing) {
+      fCompany.value = existing.company || "";
+      fCode.value = existing.projectCode || "";
+      fDiv.value = existing.division || "";
+      fLead.value = existing.leadEng || "";
+      fDes.value = existing.designer || "";
+      fChk.value = existing.checker || "";
+      showLogo(existing.logoDataUrl || "");
+    }
+
+    fLogo?.addEventListener("change", () => {
+      const file = fLogo.files && fLogo.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 240, maxH = 80;
+          const sc = Math.min(1, maxW / Math.max(1, img.width), maxH / Math.max(1, img.height));
+          const cw = Math.max(1, Math.round(img.width * sc));
+          const ch = Math.max(1, Math.round(img.height * sc));
+          const c = document.createElement("canvas");
+          c.width = cw; c.height = ch;
+          const g = c.getContext("2d");
+          g.clearRect(0, 0, cw, ch);
+          g.drawImage(img, 0, 0, cw, ch);
+          showLogo(c.toDataURL("image/png"));
+          if (msg) msg.textContent = isVi() ? `✓ Đã nạp logo (${cw}×${ch}px) — bấm Lưu để áp dụng vào PDF/CAD/Excel` : `✓ Logo loaded (${cw}×${ch}px) — click Save Branding to apply to PDF/CAD/Excel`;
+        };
+        img.onerror = () => {
+          if (msg) msg.textContent = isVi() ? "⚠️ Không đọc được file ảnh logo" : "⚠️ Unable to decode logo image";
+        };
+        img.src = String(reader.result || "");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("btnClearLogo")?.addEventListener("click", () => {
+      if (fLogo) fLogo.value = "";
+      showLogo("");
+    });
+
+    document.getElementById("btnSaveBrand")?.addEventListener("click", () => {
+      const payload = {
+        company: (fCompany.value || "").trim(),
+        projectCode: (fCode.value || "").trim(),
+        division: (fDiv.value || "").trim(),
+        leadEng: (fLead.value || "").trim(),
+        designer: (fDes.value || "").trim(),
+        checker: (fChk.value || "").trim(),
+        logoDataUrl: pendingLogoDataUrl || "",
+      };
+      try {
+        localStorage.setItem(BRAND_STORE_KEY, JSON.stringify(payload));
+        if (msg) {
+          msg.textContent = isVi()
+            ? "✓ Đã lưu khung tên đơn vị tư vấn — tự động đóng dấu lên 8 bản vẽ CAD, BOD PDF 4 trang & Excel!"
+            : "✓ Consultant branding saved — auto-stamped on 8-Sheet CAD PDF, 4-Page BOD PDF & 5-Sheet Excel!";
+        }
+      } catch (_) {
+        if (msg) msg.textContent = isVi() ? "⚠️ Bộ nhớ trình duyệt đầy — thử logo nhỏ hơn." : "⚠️ Storage quota exceeded — try a smaller logo.";
+      }
+    });
+
+    document.getElementById("btnClearBrand")?.addEventListener("click", () => {
+      localStorage.removeItem(BRAND_STORE_KEY);
+      fCompany.value = "";
+      fCode.value = "";
+      fDiv.value = "";
+      fLead.value = "";
+      fDes.value = "";
+      fChk.value = "";
+      if (fLogo) fLogo.value = "";
+      showLogo("");
+      if (msg) msg.textContent = isVi() ? "✓ Đã xóa khung tên tùy biến (về mặc định WaterTech)" : "✓ Cleared custom branding (reverted to default)";
+    });
+  }
+
   window.__SIM__ = { step };
   initProjectManager();
   initDemandCalculator();
+  initConsultantBranding();
   resizeCanvas();
   syncUI();
 
@@ -4514,7 +5032,7 @@
   }
 })();
 </script>
-<script defer src="../assets/i18n.js?v=51"></script>
+<script defer src="../assets/i18n.js?v=52"></script>
 <script defer src="../assets/watertech_chat.js?v=46"></script>
   <script defer src="../assets/sim_glove.js?v=2"></script>
 </body>

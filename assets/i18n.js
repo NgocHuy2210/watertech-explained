@@ -1201,7 +1201,7 @@
   };
 
   // ── 3. Lazy-Loaded Engineering Phrase Packs (assets/i18n/{vi,es,ja,zh,ar}.json) ──
-  const PACK_VER = "20261225-dwg25";
+  const PACK_VER = "20261227-abc-brand";
   const SIM_GLOSSARY = {};
   const PACK_PROMISES = {};
   let clearCanvasTxCache = null;
