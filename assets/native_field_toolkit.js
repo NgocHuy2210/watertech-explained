@@ -1043,6 +1043,67 @@
     return btoa(bin);
   }
 
+  function formatTzOffset(d) {
+    var dt = d instanceof Date ? d : new Date();
+    var mins = -dt.getTimezoneOffset();
+    var sign = mins >= 0 ? "+" : "-";
+    var abs = Math.abs(mins);
+    var hh = String(Math.floor(abs / 60)).padStart(2, "0");
+    var mm = String(abs % 60).padStart(2, "0");
+    return "UTC" + sign + hh + ":" + mm;
+  }
+
+  function detectDefaultCsvDelim() {
+    try {
+      var saved = localStorage.getItem("wt_csv_delim_v1");
+      if (saved === "," || saved === ";") return saved;
+    } catch (_) {}
+    try {
+      if (typeof Intl !== "undefined" && Intl.NumberFormat) {
+        var dec = (1.1).toLocaleString();
+        if (dec.indexOf(",") !== -1) return ";";
+      }
+    } catch (_) {}
+    return isVi() ? ";" : ",";
+  }
+
+  function parseTimestampParts(rawTs, fallbackTz) {
+    var s = String(rawTs || "").trim();
+    var m = s.match(/^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2}(?::\d{2})?)(.*)$/);
+    if (m) {
+      var dateIso = m[1];
+      var timeIso = m[2].length === 5 ? (m[2] + ":00") : m[2];
+      var rest = (m[3] || "").trim();
+      var tz = rest ? (rest.indexOf("UTC") === 0 ? rest : ("UTC" + rest)) : (fallbackTz || formatTzOffset(new Date()));
+      var off = tz.replace(/^UTC/, "");
+      return {
+        dateIso: dateIso,
+        time24h: timeIso,
+        utcOffset: tz,
+        isoFull: dateIso + "T" + timeIso + (off === "Z" || /^[+-]\d{2}:\d{2}$/.test(off) ? off : "")
+      };
+    }
+    var tzNow = fallbackTz || formatTzOffset(new Date());
+    return { dateIso: s, time24h: "", utcOffset: tzNow, isoFull: s };
+  }
+
+  function csvTextSafe(v) {
+    var s = String(v == null ? "" : v).replace(/\r?\n/g, " ").trim();
+    // Prevent Excel formula injection or auto-coercion on text notes starting with =, +, -, @
+    if (/^[=+\-@]/.test(s)) s = "'" + s;
+    return s;
+  }
+
+  function csvNumCell(v, delim) {
+    if (v == null || v === "") return "";
+    var n = Number(v);
+    if (!isFinite(n)) return csvTextSafe(v);
+    var s = String(n);
+    // In semicolon-locale Excel (EU/VN/LatAm), decimal point is ',' — avoids '12.5' being parsed as May 12!
+    if (delim === ";") s = s.replace(".", ",");
+    return s;
+  }
+
   function csvCell(v) {
     var s = String(v == null ? "" : v).replace(/\r?\n/g, " ").replace(/"/g, '""');
     return '"' + s + '"';
@@ -1054,53 +1115,134 @@
     return lg.thumbUrl || lg.diagnosis ? "inspection" : "round";
   }
 
-  function buildLogsCsv(logs) {
-    var header = ["timestamp", "id", "kind", "plant", "category", "sv30_mL_L", "mlss_mg_L", "svi_mL_g", "noise_db", "slope_pct", "gps", "note", "diagnosis"];
-    var lines = [header.map(csvCell).join(",")];
+  function buildLogsCsv(logs, opts) {
+    var delim = (opts && (opts.delimiter === ";" || opts.delimiter === ",")) ? opts.delimiter : detectDefaultCsvDelim();
+    var header = [
+      "date_iso", "time_24h", "utc_offset", "timestamp_iso",
+      "id", "kind", "plant", "category",
+      "sv30_mL_L", "mlss_mg_L", "svi_mL_g", "noise_db", "slope_pct",
+      "gps", "note", "diagnosis"
+    ];
+    var lines = [header.map(csvCell).join(delim)];
     (logs || []).forEach(function (lg) {
       var r = (lg && lg.readings) || {};
+      var tp = parseTimestampParts(lg && lg.timestamp, lg && lg.utcOffset);
+      var sv30 = lg.sv30 != null ? lg.sv30 : (r.sv30 != null ? r.sv30 : "");
+      var mlss = lg.mlss != null ? lg.mlss : (r.mlss != null ? r.mlss : "");
+      var svi = lg.svi != null ? lg.svi : (r.svi != null ? r.svi : "");
+      var noise = lg.noiseDb != null ? lg.noiseDb : (r.noiseDb != null ? r.noiseDb : "");
+      var slope = lg.slopePct != null ? lg.slopePct : (r.slopePct != null ? r.slopePct : "");
       var row = [
-        lg.timestamp || "",
-        lg.id || "",
-        entryKind(lg),
-        lg.plantName || "",
-        lg.category || "",
-        lg.sv30 != null ? lg.sv30 : (r.sv30 != null ? r.sv30 : ""),
-        lg.mlss != null ? lg.mlss : (r.mlss != null ? r.mlss : ""),
-        lg.svi != null ? lg.svi : (r.svi != null ? r.svi : ""),
-        lg.noiseDb != null ? lg.noiseDb : (r.noiseDb != null ? r.noiseDb : ""),
-        lg.slopePct != null ? lg.slopePct : (r.slopePct != null ? r.slopePct : ""),
-        lg.gpsText || "",
-        lg.note || "",
-        lg.diagnosis || ""
+        // ISO-8601 split into unambiguous Date / Time / UTC Offset + full ISO timestamp
+        csvCell(tp.dateIso),
+        csvCell(tp.time24h),
+        csvCell(tp.utcOffset),
+        csvCell(tp.isoFull),
+        csvCell(csvTextSafe(lg.id || "")),
+        csvCell(csvTextSafe(entryKind(lg))),
+        csvCell(csvTextSafe(lg.plantName || "")),
+        csvCell(csvTextSafe(lg.category || "")),
+        csvCell(csvNumCell(sv30, delim)),
+        csvCell(csvNumCell(mlss, delim)),
+        csvCell(csvNumCell(svi, delim)),
+        csvCell(csvNumCell(noise, delim)),
+        csvCell(csvNumCell(slope, delim)),
+        csvCell(csvTextSafe(lg.gpsText || "")),
+        csvCell(csvTextSafe(lg.note || "")),
+        csvCell(csvTextSafe(lg.diagnosis || ""))
       ];
-      lines.push(row.map(csvCell).join(","));
+      lines.push(row.join(delim));
     });
     return "\uFEFF" + lines.join("\r\n") + "\r\n";
   }
 
-  function exportLogsCsv() {
-    var vi = isVi();
-    var logs = loadLogs();
-    if (!logs.length) {
-      showToast(vi ? "ℹ️ Chưa có nhật ký để xuất CSV." : "ℹ️ No field logs to export yet.");
-      return;
-    }
-    var csv = buildLogsCsv(logs);
-    var now = new Date();
-    function p(n) { return String(n).padStart(2, "0"); }
-    var stamp = now.getFullYear() + p(now.getMonth() + 1) + p(now.getDate()) + "_" + p(now.getHours()) + p(now.getMinutes());
-    var fname = "WaterTech_Rounds_" + stamp + ".csv";
-    var b64 = utf8ToB64(csv);
+  function xmlEsc(v) {
+    return String(v == null ? "" : v)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&apos;");
+  }
+
+  function buildLogsXls(logs) {
+    // SpreadsheetML 2003 XML (.xls): opens natively in Microsoft Excel across ALL locales (, or ;)
+    // with explicit String types for timestamps (never reinterpreted!) and explicit Number types for readings.
+    var headers = [
+      "Date (YYYY-MM-DD)", "Time (24h)", "UTC Offset", "ISO Timestamp",
+      "Entry ID", "Kind", "Plant / Site", "Category",
+      "SV30 (mL/L)", "MLSS (mg/L)", "SVI (mL/g)", "Noise (dB)", "Slope (%)",
+      "GPS Coordinates", "Field Notes", "Diagnosis / Formula"
+    ];
+    var widths = [110, 82, 85, 165, 115, 78, 150, 85, 78, 82, 78, 75, 75, 160, 210, 230];
+    var colsXml = widths.map(function (w) { return '<Column ss:AutoFitWidth="0" ss:Width="' + w + '"/>'; }).join("");
+    var headXml = "<Row ss:StyleID=\"sHead\">" + headers.map(function (h) {
+      return '<Cell><Data ss:Type="String">' + xmlEsc(h) + "</Data></Cell>";
+    }).join("") + "</Row>";
+    var bodyXml = (logs || []).map(function (lg) {
+      var r = (lg && lg.readings) || {};
+      var tp = parseTimestampParts(lg && lg.timestamp, lg && lg.utcOffset);
+      function sCell(val, style) {
+        var st = style ? (' ss:StyleID="' + style + '"') : "";
+        return "<Cell" + st + '><Data ss:Type="String">' + xmlEsc(val == null ? "" : val) + "</Data></Cell>";
+      }
+      function nCell(val) {
+        if (val == null || val === "" || !isFinite(Number(val))) return '<Cell><Data ss:Type="String"></Data></Cell>';
+        return '<Cell ss:StyleID="sNum"><Data ss:Type="Number">' + Number(val) + "</Data></Cell>";
+      }
+      var sv30 = lg.sv30 != null ? lg.sv30 : (r.sv30 != null ? r.sv30 : "");
+      var mlss = lg.mlss != null ? lg.mlss : (r.mlss != null ? r.mlss : "");
+      var svi = lg.svi != null ? lg.svi : (r.svi != null ? r.svi : "");
+      var noise = lg.noiseDb != null ? lg.noiseDb : (r.noiseDb != null ? r.noiseDb : "");
+      var slope = lg.slopePct != null ? lg.slopePct : (r.slopePct != null ? r.slopePct : "");
+      return "<Row>" +
+        sCell(tp.dateIso, "sText") +
+        sCell(tp.time24h, "sText") +
+        sCell(tp.utcOffset, "sText") +
+        sCell(tp.isoFull, "sText") +
+        sCell(lg.id || "", "sText") +
+        sCell(entryKind(lg)) +
+        sCell(lg.plantName || "") +
+        sCell(lg.category || "") +
+        nCell(sv30) +
+        nCell(mlss) +
+        nCell(svi) +
+        nCell(noise) +
+        nCell(slope) +
+        sCell(lg.gpsText || "") +
+        sCell(lg.note || "") +
+        sCell(lg.diagnosis || "") +
+      "</Row>";
+    }).join("\n");
+
+    return '<?xml version="1.0" encoding="UTF-8"?>\n' +
+      '<?mso-application progid="Excel.Sheet"?>\n' +
+      '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"\n' +
+      ' xmlns:o="urn:schemas-microsoft-com:office:office"\n' +
+      ' xmlns:x="urn:schemas-microsoft-com:office:excel"\n' +
+      ' xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">\n' +
+      '<Styles>\n' +
+      ' <Style ss:ID="Default" ss:Name="Normal"><Font ss:FontName="Calibri" ss:Size="10"/></Style>\n' +
+      ' <Style ss:ID="sHead"><Font ss:FontName="Calibri" ss:Size="10" ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#0F172A" ss:Pattern="Solid"/></Style>\n' +
+      ' <Style ss:ID="sText"><NumberFormat ss:Format="@"/></Style>\n' +
+      ' <Style ss:ID="sNum"><NumberFormat ss:Format="0.##"/></Style>\n' +
+      '</Styles>\n' +
+      '<Worksheet ss:Name="Shift_Rounds_Log">\n' +
+      '<Table>\n' + colsXml + "\n" + headXml + "\n" + bodyXml + "\n</Table>\n" +
+      "</Worksheet>\n</Workbook>\n";
+  }
+
+  function deliverExportFile(fname, content, mime, okMsg, failMsg) {
+    var b64 = utf8ToB64(content);
     if (window.WaterTechVault && typeof window.WaterTechVault.exportFile === "function") {
       window.WaterTechVault.exportFile(fname, b64).then(function (res) {
         if (res && res.saved_path) {
           if (window.WaterTechNative && typeof window.WaterTechNative.showExportBar === "function") {
-            window.WaterTechNative.showExportBar(res, "text/csv");
+            window.WaterTechNative.showExportBar(res, mime);
           }
-          showToast(vi ? "✅ Đã xuất CSV nhật ký ca trực!" : "✅ Rounds CSV exported!");
+          showToast(okMsg);
         } else {
-          showToast(vi ? "⚠️ Không xuất được CSV trên nền tảng này." : "⚠️ CSV export unavailable on this platform.");
+          showToast(failMsg);
         }
       }).catch(function (err) {
         showToast("⚠️ " + String(err && err.message ? err.message : err));
@@ -1108,14 +1250,57 @@
       return;
     }
     try {
+      var blob = new Blob([content], { type: mime + ";charset=utf-8" });
+      var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
-      a.href = "data:text/csv;charset=utf-8," + encodeURIComponent(csv);
+      a.href = url;
       a.download = fname;
       a.click();
-      showToast(vi ? "✅ Đã xuất CSV nhật ký ca trực!" : "✅ Rounds CSV exported!");
+      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (_) {} }, 4000);
+      showToast(okMsg);
     } catch (_) {
-      showToast(vi ? "⚠️ Không xuất được CSV." : "⚠️ CSV export failed.");
+      showToast(failMsg);
     }
+  }
+
+  function exportLogsCsv(delimOverride) {
+    var vi = isVi();
+    var logs = loadLogs();
+    if (!logs.length) {
+      showToast(vi ? "ℹ️ Chưa có nhật ký để xuất CSV." : "ℹ️ No field logs to export yet.");
+      return;
+    }
+    var delim = (delimOverride === ";" || delimOverride === ",") ? delimOverride : detectDefaultCsvDelim();
+    var csv = buildLogsCsv(logs, { delimiter: delim });
+    var now = new Date();
+    function p(n) { return String(n).padStart(2, "0"); }
+    var stamp = now.getFullYear() + p(now.getMonth() + 1) + p(now.getDate()) + "_" + p(now.getHours()) + p(now.getMinutes());
+    var tag = delim === ";" ? "_EU" : "_US";
+    var fname = "WaterTech_Rounds_" + stamp + tag + ".csv";
+    deliverExportFile(
+      fname, csv, "text/csv",
+      vi ? ("✅ Đã xuất CSV (" + (delim === ";" ? "dấu ; VN/EU" : "dấu , US") + ")!") : ("✅ Rounds CSV (" + (delim === ";" ? "semicolon ;" : "comma ,") + ") exported!"),
+      vi ? "⚠️ Không xuất được CSV trên nền tảng này." : "⚠️ CSV export unavailable on this platform."
+    );
+  }
+
+  function exportLogsXls() {
+    var vi = isVi();
+    var logs = loadLogs();
+    if (!logs.length) {
+      showToast(vi ? "ℹ️ Chưa có nhật ký để xuất Excel." : "ℹ️ No field logs to export yet.");
+      return;
+    }
+    var xls = buildLogsXls(logs);
+    var now = new Date();
+    function p(n) { return String(n).padStart(2, "0"); }
+    var stamp = now.getFullYear() + p(now.getMonth() + 1) + p(now.getDate()) + "_" + p(now.getHours()) + p(now.getMinutes());
+    var fname = "WaterTech_Rounds_" + stamp + ".xls";
+    deliverExportFile(
+      fname, xls, "application/vnd.ms-excel",
+      vi ? "✅ Đã xuất bảng Excel (.xls) chống lệch cột & ngày giờ!" : "✅ Locale-safe Excel (.xls) exported!",
+      vi ? "⚠️ Không xuất được Excel trên nền tảng này." : "⚠️ Excel export unavailable on this platform."
+    );
   }
 
   function saveRoundLog() {
@@ -1123,11 +1308,13 @@
     var sv30 = Math.max(1, Math.min(1000, parseFloat(state.sv30Input) || 0));
     var mlss = Math.max(200, Math.min(15000, parseFloat(state.mlssInput) || 0));
     var svi = Math.round((sv30 * 1000) / mlss);
-    var ts = formatTimestamp(new Date());
+    var nowDt = new Date();
+    var ts = formatTimestamp(nowDt);
     var entry = {
       id: "RD-" + Date.now(),
       kind: "round",
       timestamp: ts,
+      utcOffset: formatTzOffset(nowDt),
       plantName: state.plantName || (vi ? "Trạm XLNT Hiện trường" : "WWTP Field Site"),
       category: "sv30",
       sv30: sv30,
@@ -2061,7 +2248,14 @@
         '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">' +
           '<div class="wt-ft-sub">📋 ' + (vi ? "NHẬT KÝ HIỆN TRƯỜNG ĐÃ LƯU OFFLINE (" : "SAVED OFFLINE FIELD LOGS (") + logs.length + ')</div>' +
           (logs.length > 0
-            ? '<button type="button" class="wt-ft-mini-btn" id="wt-ft-export-csv">📥 CSV</button>'
+            ? '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+                '<select id="wt-ft-csv-delim" class="wt-ft-select" style="width:auto;min-height:36px;padding:4px 8px;font-size:12px;" aria-label="CSV delimiter">' +
+                  '<option value=","' + (detectDefaultCsvDelim() === "," ? " selected" : "") + '>CSV ( , US/ISO )</option>' +
+                  '<option value=";"' + (detectDefaultCsvDelim() === ";" ? " selected" : "") + '>CSV ( ; EU/VN )</option>' +
+                '</select>' +
+                '<button type="button" class="wt-ft-mini-btn" id="wt-ft-export-csv">📥 CSV</button>' +
+                '<button type="button" class="wt-ft-mini-btn" id="wt-ft-export-xls">📊 Excel</button>' +
+              '</div>'
             : '') +
         '</div>' +
         (logs.length === 0
@@ -2218,8 +2412,16 @@
       saveRoundLog();
       renderLogsTab(body);
     });
+    var csvDelimEl = body.querySelector("#wt-ft-csv-delim");
+    if (csvDelimEl) csvDelimEl.addEventListener("change", function () {
+      try { localStorage.setItem("wt_csv_delim_v1", csvDelimEl.value); } catch (_) {}
+    });
     var csvBtn = body.querySelector("#wt-ft-export-csv");
-    if (csvBtn) csvBtn.addEventListener("click", exportLogsCsv);
+    if (csvBtn) csvBtn.addEventListener("click", function () {
+      exportLogsCsv(csvDelimEl ? csvDelimEl.value : undefined);
+    });
+    var xlsBtn = body.querySelector("#wt-ft-export-xls");
+    if (xlsBtn) xlsBtn.addEventListener("click", exportLogsXls);
 
     body.querySelectorAll("[data-log-pdf]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -2279,8 +2481,10 @@
     close: closeToolkit,
     isOpen: function () { return Boolean(state.open); },
     getLogs: loadLogs,
-    buildLogsCsv: function () { return buildLogsCsv(loadLogs()); },
+    buildLogsCsv: function (opts) { return buildLogsCsv(loadLogs(), opts); },
+    buildLogsXls: function () { return buildLogsXls(loadLogs()); },
     exportLogsCsv: exportLogsCsv,
+    exportLogsXls: exportLogsXls,
     saveRoundLog: saveRoundLog
   };
 })();
