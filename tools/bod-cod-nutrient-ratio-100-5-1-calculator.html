@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>BOD₅:N:P (100:5:1) Nutrient Balance, Urea/DAP Dosing &amp; BOD/COD Ratio Calculator | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/bod-cod-nutrient-ratio-100-5-1-calculator.html" />
+  <meta name="description" content="Check aerobic BOD₅:N:P = 100:5:1 balance, diagnose filamentous bulking from industrial nutrient deficiency, compute daily Urea (46% N) &amp; DAP (20% P) dosing, and check BOD/COD biodegradability." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/bod-cod-nutrient-ratio-100-5-1-calculator.html" />
+  <meta property="og:title" content="BOD₅:N:P (100:5:1) Nutrient Balance, Urea/DAP Dosing &amp; BOD/COD Ratio Calculator | WaterTech Explained" />
+  <meta property="og:description" content="Check aerobic BOD₅:N:P = 100:5:1 balance, diagnose filamentous bulking from industrial nutrient deficiency, compute daily Urea (46% N) &amp; DAP (20% P) dosing, and check BOD/COD biodegradability." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=4" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="BOD₅:N:P (100:5:1) Nutrient Balance, Urea/DAP Dosing &amp; BOD/COD Ratio Calculator | WaterTech Explained" />
+  <meta name="twitter:description" content="Check aerobic BOD₅:N:P = 100:5:1 balance, diagnose filamentous bulking from industrial nutrient deficiency, compute daily Urea (46% N) &amp; DAP (20% P) dosing, and check BOD/COD biodegradability." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=4" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="calc_common.css?v=2" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "BOD₅:N:P (100:5:1) Nutrient Balance, Urea/DAP Dosing & BOD/COD Ratio Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/bod-cod-nutrient-ratio-100-5-1-calculator.html", "description": "Check aerobic BOD₅:N:P = 100:5:1 balance, diagnose filamentous bulking from industrial nutrient deficiency, compute daily Urea (46% N) & DAP (20% P) dosing, and check BOD/COD biodegradability.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Engineering Calculators", "item": "https://watertechexplained.tech/tools/"}, {"@type": "ListItem", "position": 3, "name": "BOD₅:N:P (100:5:1) Nutrient Balance, Urea/DAP Dosing & BOD/COD Ratio Calculator", "item": "https://watertechexplained.tech/tools/bod-cod-nutrient-ratio-100-5-1-calculator.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why do sugar and paper mill plants suffer from severe bulking?", "acceptedAnswer": {"@type": "Answer", "text": "Their wastewater is rich in carbon (BOD) but starved of Nitrogen and Phosphorus; low-nutrient filaments and viscous extracellular slime outcompete floc-formers unless Urea/DAP is dosed."}}, {"@type": "Question", "name": "What does a BOD/COD ratio below 0.30 mean?", "acceptedAnswer": {"@type": "Answer", "text": "Most of the organic load is non-biodegradable (dyes, solvents, surfactants); direct biological aeration will leave high residual COD unless chemical coagulation or Fenton AOP breaks the molecules first."}}, {"@type": "Question", "name": "How much elemental phosphorus is in commercial DAP fertilizer?", "acceptedAnswer": {"@type": "Answer", "text": "Standard 18-46-0 DAP contains 46% P₂O₅, which equals 46% × 0.436 = ~20% elemental Phosphorus (P), plus 18% elemental Nitrogen (N)."}}]}]}</script>
+</head>
+<body data-default-lang="en">
+<header class="topbar">
+  <div class="tb-group">
+    <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
+    <a class="tb-pill" href="index.html"><span class="t-en">← All 15 Calculators</span><span class="t-vi">← Tất cả 15 Công cụ tính</span></a>
+    <a class="tb-pill" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+  </div>
+  <div class="tb-group">
+    <button type="button" class="tb-pill" data-set-lang="en">EN</button>
+    <button type="button" class="tb-pill" data-set-lang="vi">VI</button>
+    <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
+    <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+    <a href="index.html"><span class="t-en">Engineering Calculators</span><span class="t-vi">Công cụ tính kỹ thuật</span></a> <span aria-hidden="true">/</span>
+    <span><span class="t-en">NUTRIENTS &amp; BIODEGRADABILITY</span><span class="t-vi">DINH DƯỠNG BOD:N:P = 100:5:1</span></span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge"><span class="t-en">● FREE ONLINE CALCULATOR · NUTRIENTS &amp; BIODEGRADABILITY</span><span class="t-vi">● CÔNG CỤ TÍNH MIỄN PHÍ · DINH DƯỠNG BOD:N:P = 100:5:1</span></div>
+    <h1><span class="t-en">BOD₅:N:P (100:5:1) Nutrient Balance, Urea/DAP Dosing &amp; BOD/COD Ratio Calculator</span><span class="t-vi">Tính Cân Bằng Dinh Dưỡng BOD:N:P (100:5:1), Châm Urê/DAP &amp; Tỷ Lệ BOD/COD</span></h1>
+    <p class="hero-sub"><span class="t-en">Check aerobic BOD₅:N:P = 100:5:1 balance, diagnose filamentous bulking from industrial nutrient deficiency, compute daily Urea (46% N) &amp; DAP (20% P) dosing, and check BOD/COD biodegradability.</span><span class="t-vi">Kiểm tra cân bằng dinh dưỡng hiếu khí BOD₅:N:P = 100:5:1, tính lượng phân Urê (46% N) &amp; DAP (20% P) cần bổ sung chống vi khuẩn sợi và đánh giá tỷ lệ phân hủy sinh học BOD/COD.</span></p>
+    <div class="formula-banner">Target Aerobic BOD₅ : N : P = 100 : 5 : 1  |  Urea = N_def ÷ 0.46  |  DAP = P_def ÷ 0.20</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Calculator">
+    <div class="panel">
+      <h2><span class="t-en">⚙️ Design Inputs &amp; Quick Scenarios</span><span class="t-vi">⚙️ Thông số đầu vào &amp; Kịch bản mẫu</span></h2>
+      <div class="preset-row" role="group" aria-label="Presets"><button type="button" class="preset-btn active" data-preset="{&quot;flow&quot;: 500, &quot;bod&quot;: 800, &quot;cod&quot;: 1200, &quot;n_in&quot;: 10, &quot;p_in&quot;: 1.5}">Beverage / Sugar Deficit (Bulking!)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 1000, &quot;bod&quot;: 220, &quot;cod&quot;: 420, &quot;n_in&quot;: 35, &quot;p_in&quot;: 6}">Domestic Sewage (Balanced)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 700, &quot;bod&quot;: 200, &quot;cod&quot;: 800, &quot;n_in&quot;: 18, &quot;p_in&quot;: 3}">Textile Dye (Low BOD/COD 0.25)</button></div>
+      <form id="wt-calc-form" data-calc="bod_nutrient_100_5_1" novalidate>
+        <fieldset class="calc-fs">
+          <legend><span class="t-en">Enter Plant / Exam Values</span><span class="t-vi">Nhập số liệu trạm / bài toán</span></legend>
+          <div class="field-grid"><div class="field"><label for="f-flow"><span class="t-en">Flow Rate Q (m³/d)</span><span class="t-vi">Lưu lượng Q (m³/ngày)</span></label><input id="f-flow" name="flow" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="500" /></div>
+<div class="field"><label for="f-bod"><span class="t-en">Influent BOD₅ (mg/L)</span><span class="t-vi">Nồng độ BOD₅ đầu vào (mg/L)</span></label><input id="f-bod" name="bod" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="600" /></div>
+<div class="field"><label for="f-cod"><span class="t-en">Influent COD (mg/L)</span><span class="t-vi">Nồng độ COD đầu vào (mg/L)</span></label><input id="f-cod" name="cod" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1000" /></div>
+<div class="field"><label for="f-n_in"><span class="t-en">Influent Bioavailable N (mg/L)</span><span class="t-vi">Tổng Nitơ khả dụng đầu vào (mg/L)</span></label><input id="f-n_in" name="n_in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="12" /></div>
+<div class="field"><label for="f-p_in"><span class="t-en">Influent Bioavailable P (mg/L)</span><span class="t-vi">Tổng Phốt-pho khả dụng đầu vào (mg/L)</span></label><input id="f-p_in" name="p_in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="2" /></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc"><span class="t-en">Recalculate</span><span class="t-vi">Tính ngay</span></button>
+          <button type="button" class="btn-sec" id="calc-copy-btn"><span class="t-en">📋 Copy Result Summary</span><span class="t-vi">📋 Sao chép kết quả</span></button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2><span class="t-en">📊 Engineering Output &amp; Diagnostic Check</span><span class="t-vi">📊 Kết quả tính toán &amp; Cảnh báo vận hành</span></h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Calculating…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3><span class="t-en">🎬 See This Exact Physics Animated Live at 60fps</span><span class="t-vi">🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</span></h3>
+      <p><span class="t-en">Drag sliders and watch particles, hydraulics, and process responses live inside <strong>Lab #08: BOD:N:P (100:5:1) Nutrient Balance</strong> — plus download our 100% Free Study Pack &amp; 60 MB Offline Android App.</span><span class="t-vi">Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #08: Cân bằng dinh dưỡng BOD:N:P = 100:5:1</strong> — kèm bộ Study Pack ôn thi &amp; App Android chạy Offline 100%.</span></p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../simulations/bod_nutrient_ratio_lab.html"><span class="t-en">▶ Open Interactive Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a class="cta-btn gold" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Full Plant CAD &amp; BOQ</span><span class="t-vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</span></a>
+      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">📐 Worked Engineering Example &amp; Design Benchmarks</span><span class="t-vi">📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</span></h2>
+    <p><span class="t-en">A 500 m³/d beverage factory with 600 mg/L BOD₅ needs 30 mg/L N and 6 mg/L P. With only 12 mg/L N and 2 mg/L P present, the deficit (18 mg/L N, 4 mg/L P) requires 19.6 kg/d Urea (46% N) and 10.0 kg/d DAP (~20% P) to stop nutrient-deficiency slime bulking.</span><span class="t-vi">Nhà máy nước giải khát 500 m³/ngày, BOD₅ 600 mg/L cần 30 mg/L N và 6 mg/L P. Thực tế chỉ có 12 mg/L N và 2 mg/L P → thiếu 18 mg/L N và 4 mg/L P → cần châm 19.6 kg/ngày Urê (46% N) và 10.0 kg/ngày DAP (~20% P) để chặn bùng phát vi khuẩn sợi nhớt.</span></p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap"><span class="t-en">Reference Design Criteria (Metcalf &amp; Eddy / WEF MOP 8 / TCVN 7957 / QCVN 2025)</span><span class="t-vi">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</span></caption>
+        <thead><tr><th>Parameter</th><th>Design Range</th><th>Engineering Note</th></tr></thead>
+        <tbody><tr><th>Aerobic Biological Ratio</th><td class="mono" data-label="Design Range">BOD₅ : N : P = 100 : 5 : 1</td><td data-label="Engineering Note">Prevents viscous slime &amp; filamentous bulking</td></tr>
+<tr><th>Anaerobic UASB Ratio</th><td class="mono" data-label="Design Range">COD : N : P ≈ 350 : 5 : 1</td><td data-label="Engineering Note">Far lower sludge yield = far lower nutrient need</td></tr>
+<tr><th>BOD₅ / COD ≥ 0.45</th><td class="mono" data-label="Design Range">Easily Biodegradable</td><td data-label="Engineering Note">Ideal for direct biological treatment</td></tr>
+<tr><th>BOD₅ / COD &lt; 0.30</th><td class="mono" data-label="Design Range">Refractory / Toxic</td><td data-label="Engineering Note">Needs Fenton AOP / Coagulation pretreatment first</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3><span class="t-en">⚠️ Common Field &amp; Licensing Exam Traps</span><span class="t-vi">⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</span></h3>
+    <ul class="t-en"><li>Using 100:5:1 for anaerobic UASB reactors: anaerobic biomass grows 5× slower and only needs COD:N:P ≈ 350:5:1!</li><li>Over-dosing Urea or DAP beyond requirement causes your effluent Total N or Total P to violate discharge permits.</li><li>Forgetting that DAP (Diammonium Phosphate, 18-46-0) contains BOTH 18% N and 20% elemental P — subtract DAP&#x27;s nitrogen contribution from Urea!</li></ul>
+    <ul class="t-vi"><li>Áp nhầm 100:5:1 cho bể kỵ khí UASB: vi sinh kỵ khí sinh trưởng chậm nên chỉ cần COD:N:P ≈ 350:5:1.</li><li>Châm dư phân Urê / DAP sẽ làm vượt ngưỡng Amoni và Tổng P ở nước thải đầu ra (QCVN 40:2025).</li><li>Phân DAP (18% N, 46% P₂O₅ ≈ 20% P nguyên tố) có sẵn Nitơ, nên khi châm nhiều DAP hãy trừ bớt lượng Urê tương ứng.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">❓ Frequently Asked Engineering Questions</span><span class="t-vi">❓ Câu hỏi kỹ thuật thường gặp (FAQ)</span></h2>
+    <details class="faq"><summary>Why do sugar and paper mill plants suffer from severe bulking?</summary><p>Their wastewater is rich in carbon (BOD) but starved of Nitrogen and Phosphorus; low-nutrient filaments and viscous extracellular slime outcompete floc-formers unless Urea/DAP is dosed.</p></details>
+<details class="faq"><summary>What does a BOD/COD ratio below 0.30 mean?</summary><p>Most of the organic load is non-biodegradable (dyes, solvents, surfactants); direct biological aeration will leave high residual COD unless chemical coagulation or Fenton AOP breaks the molecules first.</p></details>
+<details class="faq"><summary>How much elemental phosphorus is in commercial DAP fertilizer?</summary><p>Standard 18-46-0 DAP contains 46% P₂O₅, which equals 46% × 0.436 = ~20% elemental Phosphorus (P), plus 18% elemental Nitrogen (N).</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">🔗 Related Wastewater Engineering Calculators</span><span class="t-vi">🔗 Công cụ tính toán liên quan</span></h2>
+    <div class="related-grid"><a class="rel-link" href="svi-fm-ratio-sludge-age-calculator.html"><span class="t-en">SVI, F/M Ratio, SRT (MCRT) &amp; Activated Sludge Calculator →</span><span class="t-vi">Tính Chỉ Số Bùn SVI, Tỷ Lệ F/M, Tuổi Bùn SRT (MCRT) &amp; HRT →</span></a>
+<a class="rel-link" href="uasb-biogas-cod-methane-calculator.html"><span class="t-en">UASB Reactor Volume, Upflow Velocity &amp; Biogas / Methane Energy Calculator →</span><span class="t-vi">Tính Bể Kỵ Khí UASB, Vận Tốc Nước Dâng &amp; Sản Lượng Biogas / Phát Điện →</span></a>
+<a class="rel-link" href="qcvn-14-40-2025-lookup.html"><span class="t-en">QCVN 14:2025/BTNMT &amp; QCVN 40:2025/BTNMT Wastewater Limit Lookup &amp; Checker →</span><span class="t-vi">Tra Cứu Nhanh QCVN 14:2025/BTNMT &amp; QCVN 40:2025/BTNMT (Bỏ Hệ Số Kq/Kf) →</span></a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Free Engineering Workbench (27 Interactive Labs · 15 Calculators · 6 Languages)</span>
+    <span><a href="../index.html">Labs Home</a> · <a href="index.html">All Calculators</a> · <a href="../study_pack.html">Free Study Pack</a> · <a href="../privacy.html">Privacy</a></span>
+  </footer>
+</main>
+<script defer src="calc_engine.js?v=1"></script>
+</body>
+</html>

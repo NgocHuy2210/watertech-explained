@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>7.14 Alkalinity Consumption, Denitrification Recovery &amp; Soda Ash Dosing Calculator | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/alkalinity-nitrification-714-calculator.html" />
+  <meta name="description" content="Calculate exact alkalinity consumed by nitrification (7.14 mg CaCO₃/mg NH₄-N), alkalinity recovered by anoxic denitrification (3.57×), effluent pH crash risk, and daily Na₂CO₃ / NaHCO₃ / Ca(OH)₂ dosing." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/alkalinity-nitrification-714-calculator.html" />
+  <meta property="og:title" content="7.14 Alkalinity Consumption, Denitrification Recovery &amp; Soda Ash Dosing Calculator | WaterTech Explained" />
+  <meta property="og:description" content="Calculate exact alkalinity consumed by nitrification (7.14 mg CaCO₃/mg NH₄-N), alkalinity recovered by anoxic denitrification (3.57×), effluent pH crash risk, and daily Na₂CO₃ / NaHCO₃ / Ca(OH)₂ dosing." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=4" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="7.14 Alkalinity Consumption, Denitrification Recovery &amp; Soda Ash Dosing Calculator | WaterTech Explained" />
+  <meta name="twitter:description" content="Calculate exact alkalinity consumed by nitrification (7.14 mg CaCO₃/mg NH₄-N), alkalinity recovered by anoxic denitrification (3.57×), effluent pH crash risk, and daily Na₂CO₃ / NaHCO₃ / Ca(OH)₂ dosing." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=4" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="calc_common.css?v=2" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "7.14 Alkalinity Consumption, Denitrification Recovery & Soda Ash Dosing Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/alkalinity-nitrification-714-calculator.html", "description": "Calculate exact alkalinity consumed by nitrification (7.14 mg CaCO₃/mg NH₄-N), alkalinity recovered by anoxic denitrification (3.57×), effluent pH crash risk, and daily Na₂CO₃ / NaHCO₃ / Ca(OH)₂ dosing.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Engineering Calculators", "item": "https://watertechexplained.tech/tools/"}, {"@type": "ListItem", "position": 3, "name": "7.14 Alkalinity Consumption, Denitrification Recovery & Soda Ash Dosing Calculator", "item": "https://watertechexplained.tech/tools/alkalinity-nitrification-714-calculator.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does nitrification make wastewater acidic?", "acceptedAnswer": {"@type": "Answer", "text": "Autotrophic nitrifiers oxidize NH₄⁺ to NO₃⁻ and release 2 moles of H⁺ acid per mole of nitrogen, consuming 7.14 mg of alkalinity (as CaCO₃) per mg of NH₄⁺-N."}}, {"@type": "Question", "name": "Why does an anoxic zone save alkalinity money?", "acceptedAnswer": {"@type": "Answer", "text": "Heterotrophic denitrifiers consume H⁺ when converting NO₃⁻ to N₂ gas, returning 3.57 mg CaCO₃ per mg NO₃⁻-N reduced — cutting chemical costs nearly in half."}}, {"@type": "Question", "name": "Is NaOH (caustic soda) better than NaHCO₃?", "acceptedAnswer": {"@type": "Answer", "text": "NaOH raises pH sharply with zero carbonate buffering, risking pH overshoot above 8.5; Soda Ash (Na₂CO₃) or Bicarbonate (NaHCO₃) provides stable carbonate buffer."}}]}]}</script>
+</head>
+<body data-default-lang="en">
+<header class="topbar">
+  <div class="tb-group">
+    <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
+    <a class="tb-pill" href="index.html"><span class="t-en">← All 15 Calculators</span><span class="t-vi">← Tất cả 15 Công cụ tính</span></a>
+    <a class="tb-pill" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+  </div>
+  <div class="tb-group">
+    <button type="button" class="tb-pill" data-set-lang="en">EN</button>
+    <button type="button" class="tb-pill" data-set-lang="vi">VI</button>
+    <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
+    <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+    <a href="index.html"><span class="t-en">Engineering Calculators</span><span class="t-vi">Công cụ tính kỹ thuật</span></a> <span aria-hidden="true">/</span>
+    <span><span class="t-en">NITRIFICATION &amp; pH BUFFER</span><span class="t-vi">NITRAT HÓA &amp; ĐỘ KIỀM 7.14</span></span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge"><span class="t-en">● FREE ONLINE CALCULATOR · NITRIFICATION &amp; pH BUFFER</span><span class="t-vi">● CÔNG CỤ TÍNH MIỄN PHÍ · NITRAT HÓA &amp; ĐỘ KIỀM 7.14</span></div>
+    <h1><span class="t-en">7.14 Alkalinity Consumption, Denitrification Recovery &amp; Soda Ash Dosing Calculator</span><span class="t-vi">Tính Độ Kiềm Nitrat Hóa (7.14), Hồi Kiềm Anoxic (3.57) &amp; Châm Soda Ash</span></h1>
+    <p class="hero-sub"><span class="t-en">Calculate exact alkalinity consumed by nitrification (7.14 mg CaCO₃/mg NH₄-N), alkalinity recovered by anoxic denitrification (3.57×), effluent pH crash risk, and daily Na₂CO₃ / NaHCO₃ / Ca(OH)₂ dosing.</span><span class="t-vi">Tính chính xác độ kiềm tiêu thụ khi Nitrat hóa (7.14×), lượng kiềm hồi lại miễn phí ở bể Anoxic (3.57×), cảnh báo tụt pH và lượng Soda Ash (Na₂CO₃) / NaHCO₃ cần châm mỗi ngày.</span></p>
+    <div class="formula-banner">Alk_used = 7.14 × ΔNH₄-N  |  Alk_recovered = 3.57 × ΔNO₃-N  |  Na₂CO₃ = 1.06 × Deficit</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Calculator">
+    <div class="panel">
+      <h2><span class="t-en">⚙️ Design Inputs &amp; Quick Scenarios</span><span class="t-vi">⚙️ Thông số đầu vào &amp; Kịch bản mẫu</span></h2>
+      <div class="preset-row" role="group" aria-label="Presets"><button type="button" class="preset-btn active" data-preset="{&quot;flow&quot;: 500, &quot;nh4_rem&quot;: 38, &quot;no3_denit&quot;: 0, &quot;alk_in&quot;: 180, &quot;alk_target&quot;: 80}">Soft Water pH Crash (No Anoxic)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 500, &quot;nh4_rem&quot;: 38, &quot;no3_denit&quot;: 26, &quot;alk_in&quot;: 180, &quot;alk_target&quot;: 80}">With Anoxic Recovery (Safe!)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 300, &quot;nh4_rem&quot;: 75, &quot;no3_denit&quot;: 50, &quot;alk_in&quot;: 260, &quot;alk_target&quot;: 100}">High-Ammonia Industrial (80 mg/L)</button></div>
+      <form id="wt-calc-form" data-calc="alkalinity_714" novalidate>
+        <fieldset class="calc-fs">
+          <legend><span class="t-en">Enter Plant / Exam Values</span><span class="t-vi">Nhập số liệu trạm / bài toán</span></legend>
+          <div class="field-grid"><div class="field"><label for="f-flow"><span class="t-en">Flow Rate Q (m³/d)</span><span class="t-vi">Lưu lượng Q (m³/ngày)</span></label><input id="f-flow" name="flow" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="500" /></div>
+<div class="field"><label for="f-nh4_rem"><span class="t-en">Ammonia Nitrified ΔNH₄-N (mg/L)</span><span class="t-vi">Amoni bị Nitrat hóa ΔNH₄-N (mg/L)</span></label><input id="f-nh4_rem" name="nh4_rem" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="35" /></div>
+<div class="field"><label for="f-no3_denit"><span class="t-en">Nitrate Denitrified ΔNO₃-N (mg/L)</span><span class="t-vi">Nitrat được khử tại Anoxic ΔNO₃-N (mg/L)</span></label><input id="f-no3_denit" name="no3_denit" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="22" /><span class="hint"><span class="t-en">Set 0 if no anoxic zone</span><span class="t-vi">Nhập 0 nếu không có bể Anoxic</span></span></div>
+<div class="field"><label for="f-alk_in"><span class="t-en">Influent Alkalinity (mg/L CaCO₃)</span><span class="t-vi">Độ kiềm nước thải vào (mg/L CaCO₃)</span></label><input id="f-alk_in" name="alk_in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="180" /></div>
+<div class="field"><label for="f-alk_target"><span class="t-en">Target Effluent Buffer (mg/L CaCO₃)</span><span class="t-vi">Độ kiềm đệm đầu ra mong muốn (mg/L)</span></label><input id="f-alk_target" name="alk_target" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="80" /><span class="hint"><span class="t-en">Keep ≥ 70–100 mg/L for stable pH</span><span class="t-vi">Giữ ≥ 70–100 mg/L để pH ≥ 6.8</span></span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc"><span class="t-en">Recalculate</span><span class="t-vi">Tính ngay</span></button>
+          <button type="button" class="btn-sec" id="calc-copy-btn"><span class="t-en">📋 Copy Result Summary</span><span class="t-vi">📋 Sao chép kết quả</span></button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2><span class="t-en">📊 Engineering Output &amp; Diagnostic Check</span><span class="t-vi">📊 Kết quả tính toán &amp; Cảnh báo vận hành</span></h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Calculating…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3><span class="t-en">🎬 See This Exact Physics Animated Live at 60fps</span><span class="t-vi">🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</span></h3>
+      <p><span class="t-en">Drag sliders and watch particles, hydraulics, and process responses live inside <strong>Lab #06: The 7.14 Alkalinity Rule &amp; pH Crash</strong> — plus download our 100% Free Study Pack &amp; 60 MB Offline Android App.</span><span class="t-vi">Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #06: Quy tắc độ kiềm 7.14 &amp; Sự cố tụt pH bể sinh học</strong> — kèm bộ Study Pack ôn thi &amp; App Android chạy Offline 100%.</span></p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../simulations/alkalinity_nitrification_lab.html"><span class="t-en">▶ Open Interactive Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a class="cta-btn gold" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Full Plant CAD &amp; BOQ</span><span class="t-vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</span></a>
+      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">📐 Worked Engineering Example &amp; Design Benchmarks</span><span class="t-vi">📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</span></h2>
+    <p><span class="t-en">Nitrifying 35 mg/L NH₄⁺-N destroys 7.14 × 35 = 250 mg/L CaCO₃. Without anoxic denitrification, 180 mg/L influent alkalinity crashes to −70 mg/L and pH drops below 6.0! Adding an anoxic zone denitrifying 22 mg/L NO₃⁻-N recovers 3.57 × 22 = +78.5 mg/L alkalinity for FREE.</span><span class="t-vi">Nitrat hóa 35 mg/L NH₄⁺-N đốt mất 7.14 × 35 = 250 mg/L CaCO₃. Nếu không có bể Anoxic, độ kiềm đầu vào 180 mg/L sẽ âm và pH tụt dưới 6.0 làm chết vi sinh! Bể Anoxic khử 22 mg/L NO₃⁻-N giúp hồi miễn phí 3.57 × 22 = +78.5 mg/L kiềm.</span></p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap"><span class="t-en">Reference Design Criteria (Metcalf &amp; Eddy / WEF MOP 8 / TCVN 7957 / QCVN 2025)</span><span class="t-vi">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</span></caption>
+        <thead><tr><th>Parameter</th><th>Design Range</th><th>Engineering Note</th></tr></thead>
+        <tbody><tr><th>Nitrification Consumption</th><td class="mono" data-label="Design Range">7.14 mg CaCO₃ / mg NH₄-N</td><td data-label="Engineering Note">Releases 2 moles H⁺ per mole NH₄⁺ oxidized</td></tr>
+<tr><th>Denitrification Recovery</th><td class="mono" data-label="Design Range">+3.57 mg CaCO₃ / mg NO₃-N</td><td data-label="Engineering Note">Recovers 50% of alkalinity + 2.86 g O₂/g N</td></tr>
+<tr><th>Minimum Effluent Buffer</th><td class="mono" data-label="Design Range">≥ 70 – 100 mg/L CaCO₃</td><td data-label="Engineering Note">Prevents pH crash below 6.5</td></tr>
+<tr><th>Chemical Equivalents</th><td class="mono" data-label="Design Range">1.06 Na₂CO₃ · 1.68 NaHCO₃</td><td data-label="Engineering Note">Per 1.00 mg/L CaCO₃ alkalinity needed</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3><span class="t-en">⚠️ Common Field &amp; Licensing Exam Traps</span><span class="t-vi">⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</span></h3>
+    <ul class="t-en"><li>Designing to hit 0 mg/L residual alkalinity: you MUST keep 70–100 mg/L CaCO₃ buffer left in the effluent or pH plunges below 6.5 and nitrification halts.</li><li>Confusing pure CaCO₃ deficit with commercial chemical dose: Soda Ash requires 1.06× and Sodium Bicarbonate requires 1.68× the CaCO₃ deficit.</li><li>Forgetting that pre-anoxic denitrification cuts BOTH alkalinity chemical bills AND blower oxygen demand by up to 50%.</li></ul>
+    <ul class="t-vi"><li>Tính vừa đủ 0 mg/L độ kiềm dư: thực tế bắt buộc phải giữ lại ít nhất 70–100 mg/L CaCO₃ ở nước ra để giữ pH ổn định 6.8–7.2.</li><li>Quên hệ số quy đổi hóa chất: 1 kg CaCO₃ cần 1.06 kg Na₂CO₃ (Soda Ash) hoặc 1.68 kg NaHCO₃ hoặc 0.74 kg vôi tôi Ca(OH)₂.</li><li>Bỏ qua bể Anoxic vừa tốn hóa chất nâng pH, vừa tốn thêm ~2.86 kg O₂ máy thổi khí cho mỗi kg NO₃-N đáng ra được khử.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">❓ Frequently Asked Engineering Questions</span><span class="t-vi">❓ Câu hỏi kỹ thuật thường gặp (FAQ)</span></h2>
+    <details class="faq"><summary>Why does nitrification make wastewater acidic?</summary><p>Autotrophic nitrifiers oxidize NH₄⁺ to NO₃⁻ and release 2 moles of H⁺ acid per mole of nitrogen, consuming 7.14 mg of alkalinity (as CaCO₃) per mg of NH₄⁺-N.</p></details>
+<details class="faq"><summary>Why does an anoxic zone save alkalinity money?</summary><p>Heterotrophic denitrifiers consume H⁺ when converting NO₃⁻ to N₂ gas, returning 3.57 mg CaCO₃ per mg NO₃⁻-N reduced — cutting chemical costs nearly in half.</p></details>
+<details class="faq"><summary>Is NaOH (caustic soda) better than NaHCO₃?</summary><p>NaOH raises pH sharply with zero carbonate buffering, risking pH overshoot above 8.5; Soda Ash (Na₂CO₃) or Bicarbonate (NaHCO₃) provides stable carbonate buffer.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">🔗 Related Wastewater Engineering Calculators</span><span class="t-vi">🔗 Công cụ tính toán liên quan</span></h2>
+    <div class="related-grid"><a class="rel-link" href="qcvn-14-40-2025-lookup.html"><span class="t-en">QCVN 14:2025/BTNMT &amp; QCVN 40:2025/BTNMT Wastewater Limit Lookup &amp; Checker →</span><span class="t-vi">Tra Cứu Nhanh QCVN 14:2025/BTNMT &amp; QCVN 40:2025/BTNMT (Bỏ Hệ Số Kq/Kf) →</span></a>
+<a class="rel-link" href="svi-fm-ratio-sludge-age-calculator.html"><span class="t-en">SVI, F/M Ratio, SRT (MCRT) &amp; Activated Sludge Calculator →</span><span class="t-vi">Tính Chỉ Số Bùn SVI, Tỷ Lệ F/M, Tuổi Bùn SRT (MCRT) &amp; HRT →</span></a>
+<a class="rel-link" href="blower-aeration-sotr-kw-calculator.html"><span class="t-en">Aeration Blower AOTR/SOTR, Airflow (Nm³/h) &amp; Shaft Power (kW) Calculator →</span><span class="t-vi">Tính Lưu Lượng Máy Thổi Khí (Nm³/h), AOTR/SOTR &amp; Công Suất Điện (kW) →</span></a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Free Engineering Workbench (27 Interactive Labs · 15 Calculators · 6 Languages)</span>
+    <span><a href="../index.html">Labs Home</a> · <a href="index.html">All Calculators</a> · <a href="../study_pack.html">Free Study Pack</a> · <a href="../privacy.html">Privacy</a></span>
+  </footer>
+</main>
+<script defer src="calc_engine.js?v=1"></script>
+</body>
+</html>

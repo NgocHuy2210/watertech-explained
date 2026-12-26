@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Buried Concrete Tank Buoyancy / Uplift Safety Factor (FS ≥ 1.15) Calculator | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/tank-buoyancy-uplift-safety-factor-calculator.html" />
+  <meta name="description" content="Verify empty-tank groundwater uplift safety factor (FS ≥ 1.15) for buried wastewater concrete tanks, including reinforced concrete dead weight and bottom toe-slab soil ballast." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/tank-buoyancy-uplift-safety-factor-calculator.html" />
+  <meta property="og:title" content="Buried Concrete Tank Buoyancy / Uplift Safety Factor (FS ≥ 1.15) Calculator | WaterTech Explained" />
+  <meta property="og:description" content="Verify empty-tank groundwater uplift safety factor (FS ≥ 1.15) for buried wastewater concrete tanks, including reinforced concrete dead weight and bottom toe-slab soil ballast." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=4" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Buried Concrete Tank Buoyancy / Uplift Safety Factor (FS ≥ 1.15) Calculator | WaterTech Explained" />
+  <meta name="twitter:description" content="Verify empty-tank groundwater uplift safety factor (FS ≥ 1.15) for buried wastewater concrete tanks, including reinforced concrete dead weight and bottom toe-slab soil ballast." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=4" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="calc_common.css?v=2" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Buried Concrete Tank Buoyancy / Uplift Safety Factor (FS ≥ 1.15) Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/tank-buoyancy-uplift-safety-factor-calculator.html", "description": "Verify empty-tank groundwater uplift safety factor (FS ≥ 1.15) for buried wastewater concrete tanks, including reinforced concrete dead weight and bottom toe-slab soil ballast.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Engineering Calculators", "item": "https://watertechexplained.tech/tools/"}, {"@type": "ListItem", "position": 3, "name": "Buried Concrete Tank Buoyancy / Uplift Safety Factor (FS ≥ 1.15) Calculator", "item": "https://watertechexplained.tech/tools/tank-buoyancy-uplift-safety-factor-calculator.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can a heavy concrete wastewater tank really float out of the ground?", "acceptedAnswer": {"@type": "Answer", "text": "Yes! An empty concrete tank is mostly air inside a waterproof shell. Whenever displaced groundwater weight exceeds concrete + soil ballast weight (FS < 1.0), it pops up like a ship, snapping every connected pipe."}}, {"@type": "Question", "name": "What minimum safety factor is required against groundwater uplift?", "acceptedAnswer": {"@type": "Answer", "text": "ACI 350 and international WWTP codes require FS ≥ 1.15 (often 1.20–1.25 in coastal floodplains) under the empty-tank high-groundwater load case."}}, {"@type": "Question", "name": "How does a bottom toe-slab extension help prevent floatation?", "acceptedAnswer": {"@type": "Answer", "text": "Extending the bottom slab outward 0.5–1.0 m beyond the tank walls recruits the submerged weight of the backfill soil resting directly on top of the toe lip."}}]}]}</script>
+</head>
+<body data-default-lang="en">
+<header class="topbar">
+  <div class="tb-group">
+    <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
+    <a class="tb-pill" href="index.html"><span class="t-en">← All 15 Calculators</span><span class="t-vi">← Tất cả 15 Công cụ tính</span></a>
+    <a class="tb-pill" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+  </div>
+  <div class="tb-group">
+    <button type="button" class="tb-pill" data-set-lang="en">EN</button>
+    <button type="button" class="tb-pill" data-set-lang="vi">VI</button>
+    <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
+    <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+    <a href="index.html"><span class="t-en">Engineering Calculators</span><span class="t-vi">Công cụ tính kỹ thuật</span></a> <span aria-hidden="true">/</span>
+    <span><span class="t-en">STRUCTURAL &amp; GEOTECHNICAL</span><span class="t-vi">KẾT CẤU &amp; CHỐNG ĐẨY NỔI BỂ NGẦM</span></span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge"><span class="t-en">● FREE ONLINE CALCULATOR · STRUCTURAL &amp; GEOTECHNICAL</span><span class="t-vi">● CÔNG CỤ TÍNH MIỄN PHÍ · KẾT CẤU &amp; CHỐNG ĐẨY NỔI BỂ NGẦM</span></div>
+    <h1><span class="t-en">Buried Concrete Tank Buoyancy / Uplift Safety Factor (FS ≥ 1.15) Calculator</span><span class="t-vi">Kiểm Toán Chống Đẩy Nổi Bể Ngầm Bê Tông Cốt Thép (Hệ Số FS ≥ 1.15)</span></h1>
+    <p class="hero-sub"><span class="t-en">Verify empty-tank groundwater uplift safety factor (FS ≥ 1.15) for buried wastewater concrete tanks, including reinforced concrete dead weight and bottom toe-slab soil ballast.</span><span class="t-vi">Kiểm toán hệ số an toàn chống đẩy nổi khi bể rỗng (FS ≥ 1.15) cho bể bê tông cốt thép chôn ngầm dưới mực nước ngầm, tính kèm trọng lượng đất đè mũi bản đáy (toe slab).</span></p>
+    <div class="formula-banner">FS = (W_concrete + W_toe_soil) ÷ (A_slab × H_gwt × 9.81 kN/m³) ≥ 1.15 (Empty Tank!)</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Calculator">
+    <div class="panel">
+      <h2><span class="t-en">⚙️ Design Inputs &amp; Quick Scenarios</span><span class="t-vi">⚙️ Thông số đầu vào &amp; Kịch bản mẫu</span></h2>
+      <div class="preset-row" role="group" aria-label="Presets"><button type="button" class="preset-btn active" data-preset="{&quot;len&quot;: 12, &quot;wid&quot;: 8, &quot;dep&quot;: 4.5, &quot;twall&quot;: 0.25, &quot;tslab&quot;: 0.35, &quot;gwt_sub&quot;: 4.2, &quot;toe&quot;: 0.0}">High Groundwater Floatation (FS &lt; 1!)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;len&quot;: 12, &quot;wid&quot;: 8, &quot;dep&quot;: 4.5, &quot;twall&quot;: 0.3, &quot;tslab&quot;: 0.5, &quot;gwt_sub&quot;: 4.0, &quot;toe&quot;: 0.85}">With 0.8m Anti-Float Toe Slab (Safe)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;len&quot;: 10, &quot;wid&quot;: 6, &quot;dep&quot;: 3.0, &quot;twall&quot;: 0.25, &quot;tslab&quot;: 0.35, &quot;gwt_sub&quot;: 1.8, &quot;toe&quot;: 0.3}">Shallow Hotel Basin (Low GWT)</button></div>
+      <form id="wt-calc-form" data-calc="tank_buoyancy" novalidate>
+        <fieldset class="calc-fs">
+          <legend><span class="t-en">Enter Plant / Exam Values</span><span class="t-vi">Nhập số liệu trạm / bài toán</span></legend>
+          <div class="field-grid"><div class="field"><label for="f-len"><span class="t-en">Inner Tank Length L (m)</span><span class="t-vi">Chiều dài lòng bể L (m)</span></label><input id="f-len" name="len" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="12" /></div>
+<div class="field"><label for="f-wid"><span class="t-en">Inner Tank Width W (m)</span><span class="t-vi">Chiều rộng lòng bể W (m)</span></label><input id="f-wid" name="wid" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="8" /></div>
+<div class="field"><label for="f-dep"><span class="t-en">Wall Height H (m)</span><span class="t-vi">Chiều cao thành bể H (m)</span></label><input id="f-dep" name="dep" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="4.5" /></div>
+<div class="field"><label for="f-twall"><span class="t-en">Concrete Wall Thickness (m)</span><span class="t-vi">Bề dày thành bê tông (m)</span></label><input id="f-twall" name="twall" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.30" /></div>
+<div class="field"><label for="f-tslab"><span class="t-en">Bottom Slab Thickness (m)</span><span class="t-vi">Bề dày bản đáy bê tông (m)</span></label><input id="f-tslab" name="tslab" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.40" /></div>
+<div class="field"><label for="f-gwt_sub"><span class="t-en">Groundwater Height Above Slab Top (m)</span><span class="t-vi">Chiều cao mực nước ngầm trên mặt đáy (m)</span></label><input id="f-gwt_sub" name="gwt_sub" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="4.0" /></div>
+<div class="field"><label for="f-toe"><span class="t-en">Bottom Toe-Slab Extension (m)</span><span class="t-vi">Mũi bản đáy vươn ra ngoài (Toe, m)</span></label><input id="f-toe" name="toe" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.40" /><span class="hint"><span class="t-en">Soil column resting on toe resists uplift</span><span class="t-vi">Cột đất đè lên mũi bản đáy giúp giữ bể</span></span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc"><span class="t-en">Recalculate</span><span class="t-vi">Tính ngay</span></button>
+          <button type="button" class="btn-sec" id="calc-copy-btn"><span class="t-en">📋 Copy Result Summary</span><span class="t-vi">📋 Sao chép kết quả</span></button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2><span class="t-en">📊 Engineering Output &amp; Diagnostic Check</span><span class="t-vi">📊 Kết quả tính toán &amp; Cảnh báo vận hành</span></h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Calculating…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3><span class="t-en">🎬 See This Exact Physics Animated Live at 60fps</span><span class="t-vi">🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</span></h3>
+      <p><span class="t-en">Drag sliders and watch particles, hydraulics, and process responses live inside <strong>Lab #07: Clarifier &amp; Buried Tank Anti-Floatation</strong> — plus download our 100% Free Study Pack &amp; 60 MB Offline Android App.</span><span class="t-vi">Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #07: Bể lắng &amp; Kiểm toán chống đẩy nổi bể ngầm</strong> — kèm bộ Study Pack ôn thi &amp; App Android chạy Offline 100%.</span></p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../simulations/clarifier_buoyancy_lab.html"><span class="t-en">▶ Open Interactive Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a class="cta-btn gold" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Full Plant CAD &amp; BOQ</span><span class="t-vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</span></a>
+      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">📐 Worked Engineering Example &amp; Design Benchmarks</span><span class="t-vi">📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</span></h2>
+    <p><span class="t-en">A 12 × 8 × 4.5 m empty concrete basin submerged 4.2 m below groundwater with zero toe slab experiences ~4,800 kN Archimedes uplift against only ~2,450 kN concrete weight (FS = 0.51) — it WILL float like a concrete boat when dewatered for maintenance unless anchored with toe slabs, pressure relief valves, or tension piles!</span><span class="t-vi">Bể BTCT 12 × 8 × 4.5 m ngập 4.2 m dưới mực nước ngầm (không có mũi toe) chịu lực đẩy nổi ~4.800 kN trong khi trọng lượng bê tông chỉ ~2.450 kN (FS = 0.51) — bể sẽ TRỒI LÊN NHƯ TÀU THỦY ngay khi hút cạn bảo trì nếu không làm mũi bản đáy, van giảm áp hoặc cọc chống nhổ!</span></p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap"><span class="t-en">Reference Design Criteria (Metcalf &amp; Eddy / WEF MOP 8 / TCVN 7957 / QCVN 2025)</span><span class="t-vi">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</span></caption>
+        <thead><tr><th>Parameter</th><th>Design Range</th><th>Engineering Note</th></tr></thead>
+        <tbody><tr><th>Empty Tank Safety Factor</th><td class="mono" data-label="Design Range">FS ≥ 1.15 – 1.25</td><td data-label="Engineering Note">ACI 350 / TCVN structural anti-floatation rule</td></tr>
+<tr><th>RC Concrete Unit Weight</th><td class="mono" data-label="Design Range">24.5 – 25.0 kN/m³</td><td data-label="Engineering Note">Standard reinforced water-retaining concrete</td></tr>
+<tr><th>Submerged Soil Ballast</th><td class="mono" data-label="Design Range">9.0 – 10.5 kN/m³</td><td data-label="Engineering Note">γ_sat − γ_w (buoyant effective unit weight)</td></tr>
+<tr><th>Countermeasures</th><td class="mono" data-label="Design Range">Toe Slab · Thick Base · Piles</td><td data-label="Engineering Note">Or hydrostatic pressure-relief valves (if allowed)</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3><span class="t-en">⚠️ Common Field &amp; Licensing Exam Traps</span><span class="t-vi">⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</span></h3>
+    <ul class="t-en"><li>Checking buoyancy while the tank is full of wastewater: the governing failure case is ALWAYS an EMPTY tank during construction or diffuser maintenance!</li><li>Using dry soil density (18 kN/m³) instead of submerged buoyant soil density (~9–10 kN/m³) on the toe slab overestimates holding weight by 80%.</li><li>Relying on wall skin friction in soft coastal clay or liquefied sand without a geotechnical engineer&#x27;s verification.</li></ul>
+    <ul class="t-vi"><li>Tính chống đẩy nổi lúc bể đầy nước: trạng thái nguy hiểm nhất LUÔN là lúc BỂ RỖNG khi thi công hoặc hút cạn thay đĩa khí!</li><li>Lấy dung trọng đất khô (18 kN/m³) thay vì dung trọng đẩy nổi trong nước (~9–10 kN/m³) cho cột đất đè mũi đáy sẽ tính thừa gần gấp đôi lực giữ.</li><li>Đất ven biển / đồng bằng mực nước ngầm cao sát mặt đất hầu như bắt buộc phải kết hợp cọc neo chống nhổ hoặc tăng dày bản đáy + mũi toe.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">❓ Frequently Asked Engineering Questions</span><span class="t-vi">❓ Câu hỏi kỹ thuật thường gặp (FAQ)</span></h2>
+    <details class="faq"><summary>Can a heavy concrete wastewater tank really float out of the ground?</summary><p>Yes! An empty concrete tank is mostly air inside a waterproof shell. Whenever displaced groundwater weight exceeds concrete + soil ballast weight (FS &lt; 1.0), it pops up like a ship, snapping every connected pipe.</p></details>
+<details class="faq"><summary>What minimum safety factor is required against groundwater uplift?</summary><p>ACI 350 and international WWTP codes require FS ≥ 1.15 (often 1.20–1.25 in coastal floodplains) under the empty-tank high-groundwater load case.</p></details>
+<details class="faq"><summary>How does a bottom toe-slab extension help prevent floatation?</summary><p>Extending the bottom slab outward 0.5–1.0 m beyond the tank walls recruits the submerged weight of the backfill soil resting directly on top of the toe lip.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">🔗 Related Wastewater Engineering Calculators</span><span class="t-vi">🔗 Công cụ tính toán liên quan</span></h2>
+    <div class="related-grid"><a class="rel-link" href="clarifier-sor-weir-loading-slr-calculator.html"><span class="t-en">Secondary Clarifier SOR, Weir Loading (WOR) &amp; Solids Loading Rate (SLR) Calculator →</span><span class="t-vi">Tính Tải Bề Mặt SOR, Tải Máng Tràn WOR &amp; Tải Bùn SLR Bể Lắng Đứng/Tròn →</span></a>
+<a class="rel-link" href="pipe-volume-0785d2-head-pressure-calculator.html"><span class="t-en">Pipe Area (0.785 D²), Volume, Flow Velocity &amp; Hydrostatic Head (2.31 ft/PSI · 10.2 m/bar) Calculator →</span><span class="t-vi">Tính Tiết Diện Ống (0.785 D²), Vận Tốc Chảy &amp; Quy Đổi Cột Áp (m ↔ bar ↔ PSI) →</span></a>
+<a class="rel-link" href="lamella-clarifier-sor-sizing-calculator.html"><span class="t-en">60° Lamella Inclined-Plate Clarifier Area (Hazen), SOR &amp; PAC Dosing Calculator →</span><span class="t-vi">Tính Bể Lắng Tấm Nghiêng Lamella 60° (Hazen A_eff), SOR &amp; Liều PAC →</span></a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Free Engineering Workbench (27 Interactive Labs · 15 Calculators · 6 Languages)</span>
+    <span><a href="../index.html">Labs Home</a> · <a href="index.html">All Calculators</a> · <a href="../study_pack.html">Free Study Pack</a> · <a href="../privacy.html">Privacy</a></span>
+  </footer>
+</main>
+<script defer src="calc_engine.js?v=1"></script>
+</body>
+</html>

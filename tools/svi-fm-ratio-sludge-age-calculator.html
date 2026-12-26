@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>SVI, F/M Ratio, SRT (MCRT) &amp; Activated Sludge Calculator | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/svi-fm-ratio-sludge-age-calculator.html" />
+  <meta name="description" content="Calculate Sludge Volume Index (SVI), Food-to-Microorganism (F/M) ratio, Solids Retention Time (SRT/MCRT), and Hydraulic Retention Time (HRT) with instant filamentous bulking alerts." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/svi-fm-ratio-sludge-age-calculator.html" />
+  <meta property="og:title" content="SVI, F/M Ratio, SRT (MCRT) &amp; Activated Sludge Calculator | WaterTech Explained" />
+  <meta property="og:description" content="Calculate Sludge Volume Index (SVI), Food-to-Microorganism (F/M) ratio, Solids Retention Time (SRT/MCRT), and Hydraulic Retention Time (HRT) with instant filamentous bulking alerts." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=4" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SVI, F/M Ratio, SRT (MCRT) &amp; Activated Sludge Calculator | WaterTech Explained" />
+  <meta name="twitter:description" content="Calculate Sludge Volume Index (SVI), Food-to-Microorganism (F/M) ratio, Solids Retention Time (SRT/MCRT), and Hydraulic Retention Time (HRT) with instant filamentous bulking alerts." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=4" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="calc_common.css?v=2" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "SVI, F/M Ratio, SRT (MCRT) & Activated Sludge Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/svi-fm-ratio-sludge-age-calculator.html", "description": "Calculate Sludge Volume Index (SVI), Food-to-Microorganism (F/M) ratio, Solids Retention Time (SRT/MCRT), and Hydraulic Retention Time (HRT) with instant filamentous bulking alerts.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Engineering Calculators", "item": "https://watertechexplained.tech/tools/"}, {"@type": "ListItem", "position": 3, "name": "SVI, F/M Ratio, SRT (MCRT) & Activated Sludge Calculator", "item": "https://watertechexplained.tech/tools/svi-fm-ratio-sludge-age-calculator.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a good SVI value in activated sludge?", "acceptedAnswer": {"@type": "Answer", "text": "Between 80 and 150 mL/g. Above 150 mL/g indicates filamentous bulking risk; below 70 mL/g indicates old, over-oxidized pin-floc that leaves hazy supernatant."}}, {"@type": "Question", "name": "How do you lower SRT when MLSS gets too high?", "acceptedAnswer": {"@type": "Answer", "text": "Increase Waste Activated Sludge (Q_WAS) pumping rate gradually (no more than 10–15% per day) while monitoring effluent ammonia so you do not wash out nitrifiers."}}, {"@type": "Question", "name": "Why can SRT be 12 days while HRT is only 6 hours?", "acceptedAnswer": {"@type": "Answer", "text": "Because the secondary clarifier traps bacteria and pumps them back to the aeration tank via RAS, decoupling solids retention time (SRT) from liquid retention time (HRT)."}}]}]}</script>
+</head>
+<body data-default-lang="en">
+<header class="topbar">
+  <div class="tb-group">
+    <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
+    <a class="tb-pill" href="index.html"><span class="t-en">← All 15 Calculators</span><span class="t-vi">← Tất cả 15 Công cụ tính</span></a>
+    <a class="tb-pill" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+  </div>
+  <div class="tb-group">
+    <button type="button" class="tb-pill" data-set-lang="en">EN</button>
+    <button type="button" class="tb-pill" data-set-lang="vi">VI</button>
+    <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
+    <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+    <a href="index.html"><span class="t-en">Engineering Calculators</span><span class="t-vi">Công cụ tính kỹ thuật</span></a> <span aria-hidden="true">/</span>
+    <span><span class="t-en">ACTIVATED SLUDGE CONTROL</span><span class="t-vi">VẬN HÀNH BÙN HOẠT TÍNH</span></span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge"><span class="t-en">● FREE ONLINE CALCULATOR · ACTIVATED SLUDGE CONTROL</span><span class="t-vi">● CÔNG CỤ TÍNH MIỄN PHÍ · VẬN HÀNH BÙN HOẠT TÍNH</span></div>
+    <h1><span class="t-en">SVI, F/M Ratio, SRT (MCRT) &amp; Activated Sludge Calculator</span><span class="t-vi">Tính Chỉ Số Bùn SVI, Tỷ Lệ F/M, Tuổi Bùn SRT (MCRT) &amp; HRT</span></h1>
+    <p class="hero-sub"><span class="t-en">Calculate Sludge Volume Index (SVI), Food-to-Microorganism (F/M) ratio, Solids Retention Time (SRT/MCRT), and Hydraulic Retention Time (HRT) with instant filamentous bulking alerts.</span><span class="t-vi">Tính nhanh chỉ số bùn SVI, tỷ lệ thức ăn/vi sinh F/M, tuổi bùn SRT (MCRT) và thời gian lưu nước HRT với cảnh báo trương nở bùn sợi &amp; vỡ bông bùn tự động.</span></p>
+    <div class="formula-banner">SVI = (SV30 × 1,000) / MLSS  |  F/M = (Q · BOD) / (V · MLVSS)  |  SRT = (V · MLSS) / (Q_WAS · X_RAS)</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Calculator">
+    <div class="panel">
+      <h2><span class="t-en">⚙️ Design Inputs &amp; Quick Scenarios</span><span class="t-vi">⚙️ Thông số đầu vào &amp; Kịch bản mẫu</span></h2>
+      <div class="preset-row" role="group" aria-label="Presets"><button type="button" class="preset-btn active" data-preset="{&quot;sv30&quot;: 360, &quot;mlss&quot;: 3000, &quot;mlvss_ratio&quot;: 0.78, &quot;flow&quot;: 1000, &quot;bod&quot;: 220, &quot;vol&quot;: 280, &quot;q_was&quot;: 14, &quot;ras_ss&quot;: 7500}">Healthy CAS Plant (SVI 120)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;sv30&quot;: 720, &quot;mlss&quot;: 3000, &quot;mlvss_ratio&quot;: 0.8, &quot;flow&quot;: 1000, &quot;bod&quot;: 180, &quot;vol&quot;: 320, &quot;q_was&quot;: 8, &quot;ras_ss&quot;: 6500}">Filamentous Bulking (SVI 240)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;sv30&quot;: 260, &quot;mlss&quot;: 4200, &quot;mlvss_ratio&quot;: 0.72, &quot;flow&quot;: 500, &quot;bod&quot;: 200, &quot;vol&quot;: 420, &quot;q_was&quot;: 10, &quot;ras_ss&quot;: 8500}">Extended Aeration (SRT 20d)</button></div>
+      <form id="wt-calc-form" data-calc="svi_fm_srt" novalidate>
+        <fieldset class="calc-fs">
+          <legend><span class="t-en">Enter Plant / Exam Values</span><span class="t-vi">Nhập số liệu trạm / bài toán</span></legend>
+          <div class="field-grid"><div class="field"><label for="f-sv30"><span class="t-en">SV30 (mL/L in 1L cylinder)</span><span class="t-vi">SV30 sau 30 phút lắng (mL/L)</span></label><input id="f-sv30" name="sv30" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="360" /><span class="hint"><span class="t-en">Settled sludge volume at 30 min</span><span class="t-vi">Thể tích bùn lắng trong ống đong 1.000 mL</span></span></div>
+<div class="field"><label for="f-mlss"><span class="t-en">MLSS (mg/L)</span><span class="t-vi">Nồng độ bùn MLSS (mg/L)</span></label><input id="f-mlss" name="mlss" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="3000" /><span class="hint"><span class="t-en">Typical CAS: 2,500–4,000 mg/L</span><span class="t-vi">Bể CAS chuẩn: 2.500–4.000 mg/L</span></span></div>
+<div class="field"><label for="f-mlvss_ratio"><span class="t-en">MLVSS / MLSS Ratio</span><span class="t-vi">Tỷ lệ MLVSS / MLSS</span></label><input id="f-mlvss_ratio" name="mlvss_ratio" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.78" /><span class="hint"><span class="t-en">Typically 0.72–0.82</span><span class="t-vi">Thường 0.72–0.82</span></span></div>
+<div class="field"><label for="f-flow"><span class="t-en">Influent Flow Q (m³/d)</span><span class="t-vi">Lưu lượng nước thải Q (m³/ngày)</span></label><input id="f-flow" name="flow" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1000" /></div>
+<div class="field"><label for="f-bod"><span class="t-en">Influent BOD₅ (mg/L)</span><span class="t-vi">BOD₅ đầu vào bể sinh học (mg/L)</span></label><input id="f-bod" name="bod" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="220" /></div>
+<div class="field"><label for="f-vol"><span class="t-en">Aeration Tank Volume V (m³)</span><span class="t-vi">Thể tích bể Aerotank V (m³)</span></label><input id="f-vol" name="vol" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="280" /></div>
+<div class="field"><label for="f-q_was"><span class="t-en">Waste Sludge Flow Q_WAS (m³/d)</span><span class="t-vi">Lưu lượng xả bùn dư Q_WAS (m³/ngày)</span></label><input id="f-q_was" name="q_was" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="14" /></div>
+<div class="field"><label for="f-ras_ss"><span class="t-en">WAS / RAS Solids (mg/L)</span><span class="t-vi">Nồng độ bùn xả đáy X_RAS (mg/L)</span></label><input id="f-ras_ss" name="ras_ss" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="7500" /></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc"><span class="t-en">Recalculate</span><span class="t-vi">Tính ngay</span></button>
+          <button type="button" class="btn-sec" id="calc-copy-btn"><span class="t-en">📋 Copy Result Summary</span><span class="t-vi">📋 Sao chép kết quả</span></button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2><span class="t-en">📊 Engineering Output &amp; Diagnostic Check</span><span class="t-vi">📊 Kết quả tính toán &amp; Cảnh báo vận hành</span></h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Calculating…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3><span class="t-en">🎬 See This Exact Physics Animated Live at 60fps</span><span class="t-vi">🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</span></h3>
+      <p><span class="t-en">Drag sliders and watch particles, hydraulics, and process responses live inside <strong>Lab #02: Activated Sludge Ecosystem &amp; 60s Rescue</strong> — plus download our 100% Free Study Pack &amp; 60 MB Offline Android App.</span><span class="t-vi">Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #02: Hệ sinh thái Bùn hoạt tính &amp; Thử thách cứu trạm</strong> — kèm bộ Study Pack ôn thi &amp; App Android chạy Offline 100%.</span></p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../simulations/aerotank_ecosystem.html"><span class="t-en">▶ Open Interactive Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a class="cta-btn gold" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Full Plant CAD &amp; BOQ</span><span class="t-vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</span></a>
+      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">📐 Worked Engineering Example &amp; Design Benchmarks</span><span class="t-vi">📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</span></h2>
+    <p><span class="t-en">With SV30 = 360 mL/L and MLSS = 3,000 mg/L, SVI = (360 × 1,000) / 3,000 = 120 mL/g (healthy settling). At Q = 1,000 m³/d, BOD₅ = 220 mg/L, V = 280 m³, MLVSS = 2,340 mg/L: F/M = 220 / 655.2 = 0.34 kg BOD/kg MLVSS·d.</span><span class="t-vi">Với SV30 = 360 mL/L và MLSS = 3.000 mg/L → SVI = 360 × 1.000 / 3.000 = 120 mL/g (lắng rất tốt). Với bể 280 m³, Q = 1.000 m³/ngày, BOD₅ = 220 mg/L → tải F/M = 0.34 ngày⁻¹ và tuổi bùn SRT = 8.0 ngày.</span></p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap"><span class="t-en">Reference Design Criteria (Metcalf &amp; Eddy / WEF MOP 8 / TCVN 7957 / QCVN 2025)</span><span class="t-vi">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</span></caption>
+        <thead><tr><th>Parameter</th><th>Design Range</th><th>Engineering Note</th></tr></thead>
+        <tbody><tr><th>Optimal SVI</th><td class="mono" data-label="Design Range">80 – 150 mL/g</td><td data-label="Engineering Note">Compact flocs, clear supernatant</td></tr>
+<tr><th>Filamentous Bulking</th><td class="mono" data-label="Design Range">&gt; 150 – 200 mL/g</td><td data-label="Engineering Note">Check low DO, low F/M, or N/P deficit</td></tr>
+<tr><th>Conventional CAS F/M</th><td class="mono" data-label="Design Range">0.20 – 0.40 d⁻¹</td><td data-label="Engineering Note">SRT 5–12 days, HRT 6–8 h</td></tr>
+<tr><th>Nitrification / BNR SRT</th><td class="mono" data-label="Design Range">10 – 20 days</td><td data-label="Engineering Note">Required to retain slow-growing nitrifiers</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3><span class="t-en">⚠️ Common Field &amp; Licensing Exam Traps</span><span class="t-vi">⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</span></h3>
+    <ul class="t-en"><li>Using MLSS instead of MLVSS in the F/M denominator artificially lowers your calculated F/M by ~20–25%.</li><li>Confusing HRT (hours water stays in tank) with SRT (days bacteria stay in system via RAS recycling).</li><li>High SV30 alone does not prove bulking: SV30 = 600 mL/L at MLSS = 6,000 mg/L is SVI = 100 mL/g (normal concentrated sludge!).</li></ul>
+    <ul class="t-vi"><li>Chỉ nhìn SV30 cao mà kết luận trương nở bùn: nếu MLSS = 6.000 mg/L và SV30 = 600 mL/L thì SVI chỉ là 100 mL/g (bùn hoàn toàn bình thường, chỉ cần xả bùn dư!).</li><li>Nhầm lẫn HRT (thời gian lưu nước, tính bằng giờ) với SRT (tuổi bùn sinh học, tính bằng ngày).</li><li>SRT quá thấp (&lt; 5 ngày ở 20°C) sẽ rửa trôi vi khuẩn Nitrosomonas, khiến NH₄⁺-N tăng vọt dù BOD vẫn sạch.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">❓ Frequently Asked Engineering Questions</span><span class="t-vi">❓ Câu hỏi kỹ thuật thường gặp (FAQ)</span></h2>
+    <details class="faq"><summary>What is a good SVI value in activated sludge?</summary><p>Between 80 and 150 mL/g. Above 150 mL/g indicates filamentous bulking risk; below 70 mL/g indicates old, over-oxidized pin-floc that leaves hazy supernatant.</p></details>
+<details class="faq"><summary>How do you lower SRT when MLSS gets too high?</summary><p>Increase Waste Activated Sludge (Q_WAS) pumping rate gradually (no more than 10–15% per day) while monitoring effluent ammonia so you do not wash out nitrifiers.</p></details>
+<details class="faq"><summary>Why can SRT be 12 days while HRT is only 6 hours?</summary><p>Because the secondary clarifier traps bacteria and pumps them back to the aeration tank via RAS, decoupling solids retention time (SRT) from liquid retention time (HRT).</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">🔗 Related Wastewater Engineering Calculators</span><span class="t-vi">🔗 Công cụ tính toán liên quan</span></h2>
+    <div class="related-grid"><a class="rel-link" href="bod-cod-nutrient-ratio-100-5-1-calculator.html"><span class="t-en">BOD₅:N:P (100:5:1) Nutrient Balance, Urea/DAP Dosing &amp; BOD/COD Ratio Calculator →</span><span class="t-vi">Tính Cân Bằng Dinh Dưỡng BOD:N:P (100:5:1), Châm Urê/DAP &amp; Tỷ Lệ BOD/COD →</span></a>
+<a class="rel-link" href="clarifier-sor-weir-loading-slr-calculator.html"><span class="t-en">Secondary Clarifier SOR, Weir Loading (WOR) &amp; Solids Loading Rate (SLR) Calculator →</span><span class="t-vi">Tính Tải Bề Mặt SOR, Tải Máng Tràn WOR &amp; Tải Bùn SLR Bể Lắng Đứng/Tròn →</span></a>
+<a class="rel-link" href="alkalinity-nitrification-714-calculator.html"><span class="t-en">7.14 Alkalinity Consumption, Denitrification Recovery &amp; Soda Ash Dosing Calculator →</span><span class="t-vi">Tính Độ Kiềm Nitrat Hóa (7.14), Hồi Kiềm Anoxic (3.57) &amp; Châm Soda Ash →</span></a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Free Engineering Workbench (27 Interactive Labs · 15 Calculators · 6 Languages)</span>
+    <span><a href="../index.html">Labs Home</a> · <a href="index.html">All Calculators</a> · <a href="../study_pack.html">Free Study Pack</a> · <a href="../privacy.html">Privacy</a></span>
+  </footer>
+</main>
+<script defer src="calc_engine.js?v=1"></script>
+</body>
+</html>

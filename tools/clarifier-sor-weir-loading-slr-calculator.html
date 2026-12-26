@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Secondary Clarifier SOR, Weir Loading (WOR) &amp; Solids Loading Rate (SLR) Calculator | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/clarifier-sor-weir-loading-slr-calculator.html" />
+  <meta name="description" content="Check circular secondary clarifier Surface Overflow Rate (SOR), Weir Overflow Rate (WOR), and Peak Solids Loading Rate (SLR) against Metcalf &amp; Eddy and WEF MOP 8 washout limits." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/clarifier-sor-weir-loading-slr-calculator.html" />
+  <meta property="og:title" content="Secondary Clarifier SOR, Weir Loading (WOR) &amp; Solids Loading Rate (SLR) Calculator | WaterTech Explained" />
+  <meta property="og:description" content="Check circular secondary clarifier Surface Overflow Rate (SOR), Weir Overflow Rate (WOR), and Peak Solids Loading Rate (SLR) against Metcalf &amp; Eddy and WEF MOP 8 washout limits." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=4" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Secondary Clarifier SOR, Weir Loading (WOR) &amp; Solids Loading Rate (SLR) Calculator | WaterTech Explained" />
+  <meta name="twitter:description" content="Check circular secondary clarifier Surface Overflow Rate (SOR), Weir Overflow Rate (WOR), and Peak Solids Loading Rate (SLR) against Metcalf &amp; Eddy and WEF MOP 8 washout limits." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=4" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="calc_common.css?v=2" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Secondary Clarifier SOR, Weir Loading (WOR) & Solids Loading Rate (SLR) Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/clarifier-sor-weir-loading-slr-calculator.html", "description": "Check circular secondary clarifier Surface Overflow Rate (SOR), Weir Overflow Rate (WOR), and Peak Solids Loading Rate (SLR) against Metcalf & Eddy and WEF MOP 8 washout limits.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Engineering Calculators", "item": "https://watertechexplained.tech/tools/"}, {"@type": "ListItem", "position": 3, "name": "Secondary Clarifier SOR, Weir Loading (WOR) & Solids Loading Rate (SLR) Calculator", "item": "https://watertechexplained.tech/tools/clarifier-sor-weir-loading-slr-calculator.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is RAS included in SLR but NOT in SOR?", "acceptedAnswer": {"@type": "Answer", "text": "Because SOR measures upward liquid velocity toward the effluent weir (only Q exits the top), whereas SLR measures total mass flux of solids entering the clarifier floor (Q + Q_RAS both carry MLSS into the feedwell)."}}, {"@type": "Question", "name": "What causes secondary clarifier washout during storms?", "acceptedAnswer": {"@type": "Answer", "text": "Peak hydraulic flow drives SOR above settling velocity while elevated SLR pushes the sludge blanket up into the effluent weir zone."}}, {"@type": "Question", "name": "When should I choose Lamella plates instead of a circular clarifier?", "acceptedAnswer": {"@type": "Answer", "text": "When site land is tight or for chemical hydroxide flocs; Lamella packs cut surface footprint by 70–80%."}}]}]}</script>
+</head>
+<body data-default-lang="en">
+<header class="topbar">
+  <div class="tb-group">
+    <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
+    <a class="tb-pill" href="index.html"><span class="t-en">← All 15 Calculators</span><span class="t-vi">← Tất cả 15 Công cụ tính</span></a>
+    <a class="tb-pill" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+  </div>
+  <div class="tb-group">
+    <button type="button" class="tb-pill" data-set-lang="en">EN</button>
+    <button type="button" class="tb-pill" data-set-lang="vi">VI</button>
+    <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
+    <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+    <a href="index.html"><span class="t-en">Engineering Calculators</span><span class="t-vi">Công cụ tính kỹ thuật</span></a> <span aria-hidden="true">/</span>
+    <span><span class="t-en">CLARIFIER HYDRAULICS</span><span class="t-vi">THIẾT KẾ BỂ LẮNG THỨ CẤP</span></span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge"><span class="t-en">● FREE ONLINE CALCULATOR · CLARIFIER HYDRAULICS</span><span class="t-vi">● CÔNG CỤ TÍNH MIỄN PHÍ · THIẾT KẾ BỂ LẮNG THỨ CẤP</span></div>
+    <h1><span class="t-en">Secondary Clarifier SOR, Weir Loading (WOR) &amp; Solids Loading Rate (SLR) Calculator</span><span class="t-vi">Tính Tải Bề Mặt SOR, Tải Máng Tràn WOR &amp; Tải Bùn SLR Bể Lắng Đứng/Tròn</span></h1>
+    <p class="hero-sub"><span class="t-en">Check circular secondary clarifier Surface Overflow Rate (SOR), Weir Overflow Rate (WOR), and Peak Solids Loading Rate (SLR) against Metcalf &amp; Eddy and WEF MOP 8 washout limits.</span><span class="t-vi">Kiểm tra tải trọng bề mặt SOR, tải máng tràn WOR và tải trọng bùn đỉnh SLR (đã bao gồm RAS) của bể lắng thứ cấp tròn theo tiêu chuẩn Metcalf &amp; Eddy &amp; TCVN 7957.</span></p>
+    <div class="formula-banner">SOR = Q ÷ A  |  SLR = Q_peak · (1 + RAS%) · MLSS ÷ A  |  WOR = Q_peak ÷ L_weir</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Calculator">
+    <div class="panel">
+      <h2><span class="t-en">⚙️ Design Inputs &amp; Quick Scenarios</span><span class="t-vi">⚙️ Thông số đầu vào &amp; Kịch bản mẫu</span></h2>
+      <div class="preset-row" role="group" aria-label="Presets"><button type="button" class="preset-btn active" data-preset="{&quot;flow&quot;: 1000, &quot;flow_peak&quot;: 1800, &quot;dia&quot;: 10, &quot;mlss&quot;: 3200, &quot;ras_pct&quot;: 75}">Balanced Ø10m Clarifier (1,000 m³/d)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 1000, &quot;flow_peak&quot;: 2200, &quot;dia&quot;: 7, &quot;mlss&quot;: 4200, &quot;ras_pct&quot;: 100}">Peak Storm Washout Trap (Ø7m)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 6000, &quot;flow_peak&quot;: 11000, &quot;dia&quot;: 24, &quot;mlss&quot;: 3000, &quot;ras_pct&quot;: 75}">Large Municipal Ø24m (6,000 m³/d)</button></div>
+      <form id="wt-calc-form" data-calc="clarifier_sor_slr" novalidate>
+        <fieldset class="calc-fs">
+          <legend><span class="t-en">Enter Plant / Exam Values</span><span class="t-vi">Nhập số liệu trạm / bài toán</span></legend>
+          <div class="field-grid"><div class="field"><label for="f-flow"><span class="t-en">Average Flow Q_avg (m³/d)</span><span class="t-vi">Lưu lượng trung bình Q_tb (m³/ngày)</span></label><input id="f-flow" name="flow" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1000" /></div>
+<div class="field"><label for="f-flow_peak"><span class="t-en">Peak Hourly Flow Q_peak (m³/d)</span><span class="t-vi">Lưu lượng giờ đỉnh Q_max (m³/ngày)</span></label><input id="f-flow_peak" name="flow_peak" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1800" /></div>
+<div class="field"><label for="f-dia"><span class="t-en">Clarifier Diameter D (m)</span><span class="t-vi">Đường kính bể lắng D (m)</span></label><input id="f-dia" name="dia" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="10" /></div>
+<div class="field"><label for="f-mlss"><span class="t-en">Aeration MLSS (mg/L)</span><span class="t-vi">Nồng độ bùn MLSS (mg/L)</span></label><input id="f-mlss" name="mlss" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="3200" /></div>
+<div class="field"><label for="f-ras_pct"><span class="t-en">RAS Recycle Ratio (% of Q)</span><span class="t-vi">Tỷ lệ tuần hoàn bùn RAS (% Q)</span></label><input id="f-ras_pct" name="ras_pct" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="75" /></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc"><span class="t-en">Recalculate</span><span class="t-vi">Tính ngay</span></button>
+          <button type="button" class="btn-sec" id="calc-copy-btn"><span class="t-en">📋 Copy Result Summary</span><span class="t-vi">📋 Sao chép kết quả</span></button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2><span class="t-en">📊 Engineering Output &amp; Diagnostic Check</span><span class="t-vi">📊 Kết quả tính toán &amp; Cảnh báo vận hành</span></h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Calculating…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3><span class="t-en">🎬 See This Exact Physics Animated Live at 60fps</span><span class="t-vi">🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</span></h3>
+      <p><span class="t-en">Drag sliders and watch particles, hydraulics, and process responses live inside <strong>Lab #07: Secondary Clarifier Hydraulics &amp; Buoyancy</strong> — plus download our 100% Free Study Pack &amp; 60 MB Offline Android App.</span><span class="t-vi">Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #07: Thủy lực bể lắng thứ cấp &amp; Chống đẩy nổi</strong> — kèm bộ Study Pack ôn thi &amp; App Android chạy Offline 100%.</span></p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../simulations/clarifier_buoyancy_lab.html"><span class="t-en">▶ Open Interactive Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a class="cta-btn gold" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Full Plant CAD &amp; BOQ</span><span class="t-vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</span></a>
+      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">📐 Worked Engineering Example &amp; Design Benchmarks</span><span class="t-vi">📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</span></h2>
+    <p><span class="t-en">A Ø10 m clarifier (A = 78.5 m²) treating 1,000 m³/d avg / 1,800 m³/d peak at MLSS = 3,200 mg/L and 75% RAS gives SOR_avg = 12.7 m/d, SOR_peak = 22.9 m/d, and SLR_peak = 128 kg/m²·d — comfortably below the 150–180 kg/m²·d blanket washout limit.</span><span class="t-vi">Bể lắng tròn đường kính D = 10 m (A = 78.5 m²) xử lý 1.000 m³/d TB / 1.800 m³/d đỉnh, MLSS 3.200 mg/L, RAS 75% đạt SOR_tb = 12.7 m/d, SOR_đỉnh = 22.9 m/d và tải bùn SLR = 128 kg/m²·d — an toàn dưới ngưỡng 150–180 kg/m²·d.</span></p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap"><span class="t-en">Reference Design Criteria (Metcalf &amp; Eddy / WEF MOP 8 / TCVN 7957 / QCVN 2025)</span><span class="t-vi">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</span></caption>
+        <thead><tr><th>Parameter</th><th>Design Range</th><th>Engineering Note</th></tr></thead>
+        <tbody><tr><th>SOR Average / Peak</th><td class="mono" data-label="Design Range">16–24 / ≤ 40 m³/m²·d</td><td data-label="Engineering Note">0.65–1.0 m/h avg · ≤ 1.65 m/h peak</td></tr>
+<tr><th>SLR Average / Peak</th><td class="mono" data-label="Design Range">≤ 100 / ≤ 150–180 kg/m²·d</td><td data-label="Engineering Note">Must include (Q + Q_RAS) × MLSS!</td></tr>
+<tr><th>Weir Loading WOR</th><td class="mono" data-label="Design Range">≤ 125–250 m³/m·d</td><td data-label="Engineering Note">Add double-sided inboard launder if exceeded</td></tr>
+<tr><th>Sidewater Depth SWD</th><td class="mono" data-label="Design Range">3.5 – 4.5 m</td><td data-label="Engineering Note">Prevents density currents lifting sludge</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3><span class="t-en">⚠️ Common Field &amp; Licensing Exam Traps</span><span class="t-vi">⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</span></h3>
+    <ul class="t-en"><li>Excluding RAS flow from the Solids Loading Rate (SLR) formula: ALL solids entering the clarifier come from (Q + Q_RAS) × MLSS — omitting RAS underestimates SLR by 40–50%!</li><li>Checking only average daily flow instead of peak storm flow (when clarifier sludge blankets actually wash out over the weir).</li><li>Forgetting sidewater depth (SWD ≥ 3.5–4.5 m) to store thickening sludge during peak wet-weather surges.</li></ul>
+    <ul class="t-vi"><li>Tính tải bùn SLR mà quên cộng lưu lượng bùn tuần hoàn RAS vào (Q + Q_RAS): bỏ sót RAS sẽ tính thiếu tải bùn gần một nửa!</li><li>Chỉ kiểm tra SOR theo lưu lượng trung bình ngày mà quên kiểm tra giờ cao điểm K_h = 1.8–2.2 (lúc bùn thực sự bị cuốn trôi qua máng tràn).</li><li>Chiều sâu công tác thành bể (SWD) quá nông (&lt; 3.0 m) không đủ vùng đệm giữ tầng bùn khi lưu lượng tăng đột ngột.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">❓ Frequently Asked Engineering Questions</span><span class="t-vi">❓ Câu hỏi kỹ thuật thường gặp (FAQ)</span></h2>
+    <details class="faq"><summary>Why is RAS included in SLR but NOT in SOR?</summary><p>Because SOR measures upward liquid velocity toward the effluent weir (only Q exits the top), whereas SLR measures total mass flux of solids entering the clarifier floor (Q + Q_RAS both carry MLSS into the feedwell).</p></details>
+<details class="faq"><summary>What causes secondary clarifier washout during storms?</summary><p>Peak hydraulic flow drives SOR above settling velocity while elevated SLR pushes the sludge blanket up into the effluent weir zone.</p></details>
+<details class="faq"><summary>When should I choose Lamella plates instead of a circular clarifier?</summary><p>When site land is tight or for chemical hydroxide flocs; Lamella packs cut surface footprint by 70–80%.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">🔗 Related Wastewater Engineering Calculators</span><span class="t-vi">🔗 Công cụ tính toán liên quan</span></h2>
+    <div class="related-grid"><a class="rel-link" href="lamella-clarifier-sor-sizing-calculator.html"><span class="t-en">60° Lamella Inclined-Plate Clarifier Area (Hazen), SOR &amp; PAC Dosing Calculator →</span><span class="t-vi">Tính Bể Lắng Tấm Nghiêng Lamella 60° (Hazen A_eff), SOR &amp; Liều PAC →</span></a>
+<a class="rel-link" href="svi-fm-ratio-sludge-age-calculator.html"><span class="t-en">SVI, F/M Ratio, SRT (MCRT) &amp; Activated Sludge Calculator →</span><span class="t-vi">Tính Chỉ Số Bùn SVI, Tỷ Lệ F/M, Tuổi Bùn SRT (MCRT) &amp; HRT →</span></a>
+<a class="rel-link" href="tank-buoyancy-uplift-safety-factor-calculator.html"><span class="t-en">Buried Concrete Tank Buoyancy / Uplift Safety Factor (FS ≥ 1.15) Calculator →</span><span class="t-vi">Kiểm Toán Chống Đẩy Nổi Bể Ngầm Bê Tông Cốt Thép (Hệ Số FS ≥ 1.15) →</span></a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Free Engineering Workbench (27 Interactive Labs · 15 Calculators · 6 Languages)</span>
+    <span><a href="../index.html">Labs Home</a> · <a href="index.html">All Calculators</a> · <a href="../study_pack.html">Free Study Pack</a> · <a href="../privacy.html">Privacy</a></span>
+  </footer>
+</main>
+<script defer src="calc_engine.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Pump NPSHa Cavitation, Joukowsky Water Hammer (ΔP) &amp; VFD Affinity Calculator | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/pump-npsh-water-hammer-vfd-calculator.html" />
+  <meta name="description" content="Verify pump NPSHa vs NPSHr safety margin (≥0.6 m), critical valve closure time Tc = 2L/a, Joukowsky water hammer surge pressure (bar), and VFD cubic power savings (P ∝ N³)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/pump-npsh-water-hammer-vfd-calculator.html" />
+  <meta property="og:title" content="Pump NPSHa Cavitation, Joukowsky Water Hammer (ΔP) &amp; VFD Affinity Calculator | WaterTech Explained" />
+  <meta property="og:description" content="Verify pump NPSHa vs NPSHr safety margin (≥0.6 m), critical valve closure time Tc = 2L/a, Joukowsky water hammer surge pressure (bar), and VFD cubic power savings (P ∝ N³)." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=4" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Pump NPSHa Cavitation, Joukowsky Water Hammer (ΔP) &amp; VFD Affinity Calculator | WaterTech Explained" />
+  <meta name="twitter:description" content="Verify pump NPSHa vs NPSHr safety margin (≥0.6 m), critical valve closure time Tc = 2L/a, Joukowsky water hammer surge pressure (bar), and VFD cubic power savings (P ∝ N³)." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=4" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="calc_common.css?v=2" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Pump NPSHa Cavitation, Joukowsky Water Hammer (ΔP) & VFD Affinity Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/pump-npsh-water-hammer-vfd-calculator.html", "description": "Verify pump NPSHa vs NPSHr safety margin (≥0.6 m), critical valve closure time Tc = 2L/a, Joukowsky water hammer surge pressure (bar), and VFD cubic power savings (P ∝ N³).", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Engineering Calculators", "item": "https://watertechexplained.tech/tools/"}, {"@type": "ListItem", "position": 3, "name": "Pump NPSHa Cavitation, Joukowsky Water Hammer (ΔP) & VFD Affinity Calculator", "item": "https://watertechexplained.tech/tools/pump-npsh-water-hammer-vfd-calculator.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does cold 25°C wastewater boil inside a pump?", "acceptedAnswer": {"@type": "Answer", "text": "Water boils whenever local pressure drops to its vapor pressure (0.032 bar abs at 25°C). High velocity at the impeller eye creates local vacuum, flashing vapor bubbles that implode at >1,000 MPa."}}, {"@type": "Question", "name": "What does Tc = 2L/a mean in water hammer?", "acceptedAnswer": {"@type": "Answer", "text": "It is the round-trip time for a pressure wave to travel to the reservoir and reflect back. Any valve closure faster than 2L/a produces the maximum theoretical Joukowsky pressure rise."}}, {"@type": "Question", "name": "Why does slowing a pump by 20% save nearly 50% power?", "acceptedAnswer": {"@type": "Answer", "text": "Centrifugal pumps obey Affinity Laws: Flow Q ∝ N, Head H ∝ N², and Shaft Power P ∝ N³. So 0.80³ = 0.512 (48.8% power reduction)."}}]}]}</script>
+</head>
+<body data-default-lang="en">
+<header class="topbar">
+  <div class="tb-group">
+    <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
+    <a class="tb-pill" href="index.html"><span class="t-en">← All 15 Calculators</span><span class="t-vi">← Tất cả 15 Công cụ tính</span></a>
+    <a class="tb-pill" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+  </div>
+  <div class="tb-group">
+    <button type="button" class="tb-pill" data-set-lang="en">EN</button>
+    <button type="button" class="tb-pill" data-set-lang="vi">VI</button>
+    <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
+    <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+    <a href="index.html"><span class="t-en">Engineering Calculators</span><span class="t-vi">Công cụ tính kỹ thuật</span></a> <span aria-hidden="true">/</span>
+    <span><span class="t-en">PUMPING &amp; HYDRAULIC SURGE</span><span class="t-vi">BƠM · XÂM THỰC · BÚA NƯỚC</span></span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge"><span class="t-en">● FREE ONLINE CALCULATOR · PUMPING &amp; HYDRAULIC SURGE</span><span class="t-vi">● CÔNG CỤ TÍNH MIỄN PHÍ · BƠM · XÂM THỰC · BÚA NƯỚC</span></div>
+    <h1><span class="t-en">Pump NPSHa Cavitation, Joukowsky Water Hammer (ΔP) &amp; VFD Affinity Calculator</span><span class="t-vi">Tính Xâm Thực Bơm (NPSHa), Xung Áp Búa Nước Joukowsky &amp; Biến Tần VFD</span></h1>
+    <p class="hero-sub"><span class="t-en">Verify pump NPSHa vs NPSHr safety margin (≥0.6 m), critical valve closure time Tc = 2L/a, Joukowsky water hammer surge pressure (bar), and VFD cubic power savings (P ∝ N³).</span><span class="t-vi">Kiểm toán biên an toàn xâm thực bơm (NPSHa ≥ NPSHr + 0.6 m), thời gian đóng van tới hạn Tc = 2L/a, đỉnh xung áp búa nước Joukowsky (bar) và mức tiết kiệm điện biến tần VFD (P ∝ N³).</span></p>
+    <div class="formula-banner">NPSHa = 10.33 + Hs − hf − hv  |  Tc = 2L / a  |  ΔH = a·Δv / g  |  P/P₀ = (N/N₀)³</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Calculator">
+    <div class="panel">
+      <h2><span class="t-en">⚙️ Design Inputs &amp; Quick Scenarios</span><span class="t-vi">⚙️ Thông số đầu vào &amp; Kịch bản mẫu</span></h2>
+      <div class="preset-row" role="group" aria-label="Presets"><button type="button" class="preset-btn active" data-preset="{&quot;hs&quot;: 1.5, &quot;hf&quot;: 0.5, &quot;npshr&quot;: 4.0, &quot;pipe_l&quot;: 600, &quot;vel&quot;: 1.85, &quot;wave_a&quot;: 1050, &quot;tc&quot;: 0.5, &quot;hz&quot;: 50}">0.5s Valve Slam Burst (PN16!)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;hs&quot;: -6.5, &quot;hf&quot;: 1.0, &quot;npshr&quot;: 4.2, &quot;pipe_l&quot;: 600, &quot;vel&quot;: 1.6, &quot;wave_a&quot;: 1050, &quot;tc&quot;: 8.0, &quot;hz&quot;: 50}">Suction Lift Cavitation (-6.5m)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;hs&quot;: 1.5, &quot;hf&quot;: 0.5, &quot;npshr&quot;: 4.0, &quot;pipe_l&quot;: 600, &quot;vel&quot;: 1.5, &quot;wave_a&quot;: 1050, &quot;tc&quot;: 8.0, &quot;hz&quot;: 40}">Safe 8s Slow-Close + 40 Hz VFD</button></div>
+      <form id="wt-calc-form" data-calc="pump_npsh_hammer" novalidate>
+        <fieldset class="calc-fs">
+          <legend><span class="t-en">Enter Plant / Exam Values</span><span class="t-vi">Nhập số liệu trạm / bài toán</span></legend>
+          <div class="field-grid"><div class="field"><label for="f-hs"><span class="t-en">Static Suction Head Hs (m)</span><span class="t-vi">Cột áp hút tĩnh Hs (m)</span></label><input id="f-hs" name="hs" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1.5" /><span class="hint"><span class="t-en">+ flooded suction; − suction lift</span><span class="t-vi">+ hút ngập (an toàn); − hút sâu (dễ xâm thực)</span></span></div>
+<div class="field"><label for="f-hf"><span class="t-en">Suction Pipe Friction hf (m)</span><span class="t-vi">Tổn thất đường ống hút hf (m)</span></label><input id="f-hf" name="hf" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.5" /></div>
+<div class="field"><label for="f-npshr"><span class="t-en">Pump NPSHr (m)</span><span class="t-vi">NPSHr yêu cầu của bơm (m)</span></label><input id="f-npshr" name="npshr" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="4.0" /></div>
+<div class="field"><label for="f-pipe_l"><span class="t-en">Force Main Length L (m)</span><span class="t-vi">Chiều dài tuyến ống đẩy L (m)</span></label><input id="f-pipe_l" name="pipe_l" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="600" /></div>
+<div class="field"><label for="f-vel"><span class="t-en">Pipe Velocity v (m/s)</span><span class="t-vi">Vận tốc trong ống v (m/s)</span></label><input id="f-vel" name="vel" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1.85" /></div>
+<div class="field"><label for="f-wave_a"><span class="t-en">Acoustic Wave Speed a (m/s)</span><span class="t-vi">Tốc độ sóng âm a (m/s)</span></label><input id="f-wave_a" name="wave_a" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1050" /><span class="hint"><span class="t-en">DI/Steel ~1,050 · HDPE ~350–450</span><span class="t-vi">Gang/Thép ~1.050 · HDPE ~350–450</span></span></div>
+<div class="field"><label for="f-tc"><span class="t-en">Valve Closure Time Tc (s)</span><span class="t-vi">Thời gian đóng van Tc (giây)</span></label><input id="f-tc" name="tc" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.5" /></div>
+<div class="field"><label for="f-hz"><span class="t-en">VFD Frequency (Hz, base 50)</span><span class="t-vi">Tần số biến tần VFD (Hz / chuẩn 50)</span></label><input id="f-hz" name="hz" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="40" /></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc"><span class="t-en">Recalculate</span><span class="t-vi">Tính ngay</span></button>
+          <button type="button" class="btn-sec" id="calc-copy-btn"><span class="t-en">📋 Copy Result Summary</span><span class="t-vi">📋 Sao chép kết quả</span></button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2><span class="t-en">📊 Engineering Output &amp; Diagnostic Check</span><span class="t-vi">📊 Kết quả tính toán &amp; Cảnh báo vận hành</span></h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Calculating…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3><span class="t-en">🎬 See This Exact Physics Animated Live at 60fps</span><span class="t-vi">🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</span></h3>
+      <p><span class="t-en">Drag sliders and watch particles, hydraulics, and process responses live inside <strong>Lab #24: Water Hammer, Pump Cavitation &amp; VFD Curves</strong> — plus download our 100% Free Study Pack &amp; 60 MB Offline Android App.</span><span class="t-vi">Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #24: Thủy kích Búa nước, Xâm thực NPSH &amp; Biến tần VFD</strong> — kèm bộ Study Pack ôn thi &amp; App Android chạy Offline 100%.</span></p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../simulations/pump_hammer_npsh_lab.html"><span class="t-en">▶ Open Interactive Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a class="cta-btn gold" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Full Plant CAD &amp; BOQ</span><span class="t-vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</span></a>
+      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">📐 Worked Engineering Example &amp; Design Benchmarks</span><span class="t-vi">📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</span></h2>
+    <p><span class="t-en">In a 600 m ductile-iron main (a = 1,050 m/s), critical time Tc = 2×600/1050 = 1.14 s. Slamming a check valve in 0.5 s at v = 1.85 m/s triggers full Joukowsky shock ΔH = 1050 × 1.85 / 9.81 = +198 m (+19.4 bar) — bursting PN16 pipe! Extending closure to 8.0 s + N₂ bladder vessel cuts surge by &gt;75%.</span><span class="t-vi">Trên tuyến ống gang 600 m (a = 1.050 m/s), thời gian tới hạn Tc = 2×600/1050 = 1.14 giây. Đóng van trong 0.5 giây ở v = 1.85 m/s sinh xung áp +198 m (+19.4 bar), phá vỡ ống PN16! Kéo dài đóng van lên 8 giây + bình tích áp N₂ giảm xung &gt;75%.</span></p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap"><span class="t-en">Reference Design Criteria (Metcalf &amp; Eddy / WEF MOP 8 / TCVN 7957 / QCVN 2025)</span><span class="t-vi">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</span></caption>
+        <thead><tr><th>Parameter</th><th>Design Range</th><th>Engineering Note</th></tr></thead>
+        <tbody><tr><th>NPSH Safety Margin</th><td class="mono" data-label="Design Range">NPSHa ≥ NPSHr + 0.6 m</td><td data-label="Engineering Note">Hydraulic Institute ANSI/HI 9.6.1 minimum</td></tr>
+<tr><th>Slow Valve Closure Rule</th><td class="mono" data-label="Design Range">Tc &gt; 5 × (2L / a)</td><td data-label="Engineering Note">Pair with pre-charged N₂ bladder tank on long mains</td></tr>
+<tr><th>Wave Speed DI / Steel vs HDPE</th><td class="mono" data-label="Design Range">1,050 vs 400 m/s</td><td data-label="Engineering Note">Flexible HDPE cuts Joukowsky spike ~60%</td></tr>
+<tr><th>VFD Cubic Power Savings</th><td class="mono" data-label="Design Range">40 Hz = 51% kW</td><td data-label="Engineering Note">35 Hz = 34% kW (for low-static-head systems)</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3><span class="t-en">⚠️ Common Field &amp; Licensing Exam Traps</span><span class="t-vi">⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</span></h3>
+    <ul class="t-en"><li>Installing a faster spring check valve (&lt; 2L/a) locks in the FULL Joukowsky spike rather than preventing it.</li><li>Throttling a pump&#x27;s suction valve skyrockets hf and triggers instant impeller-eye cavitation.</li><li>Ignoring fluid temperature: hot 60°C water has 2.0 m vapor head vs 0.32 m at 25°C, slashing NPSHa!</li></ul>
+    <ul class="t-vi"><li>Khép van ở đường HÚT làm tăng vọt tổn thất hf và gây xâm thực phá hủy cánh bơm ngay lập tức — chỉ bao giờ điều tiết ở van ĐẨY hoặc bằng biến tần VFD.</li><li>Đóng van nhanh hơn Tc = 2L/a luôn tạo đỉnh xung áp Joukowsky cực đại bất kể nhanh hơn bao nhiêu.</li><li>Giảm tần số biến tần từ 50 Hz xuống 40 Hz (80% tốc độ) giúp công suất trục giảm theo lập phương xuống 0.8³ = 51.2%!</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">❓ Frequently Asked Engineering Questions</span><span class="t-vi">❓ Câu hỏi kỹ thuật thường gặp (FAQ)</span></h2>
+    <details class="faq"><summary>How does cold 25°C wastewater boil inside a pump?</summary><p>Water boils whenever local pressure drops to its vapor pressure (0.032 bar abs at 25°C). High velocity at the impeller eye creates local vacuum, flashing vapor bubbles that implode at &gt;1,000 MPa.</p></details>
+<details class="faq"><summary>What does Tc = 2L/a mean in water hammer?</summary><p>It is the round-trip time for a pressure wave to travel to the reservoir and reflect back. Any valve closure faster than 2L/a produces the maximum theoretical Joukowsky pressure rise.</p></details>
+<details class="faq"><summary>Why does slowing a pump by 20% save nearly 50% power?</summary><p>Centrifugal pumps obey Affinity Laws: Flow Q ∝ N, Head H ∝ N², and Shaft Power P ∝ N³. So 0.80³ = 0.512 (48.8% power reduction).</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">🔗 Related Wastewater Engineering Calculators</span><span class="t-vi">🔗 Công cụ tính toán liên quan</span></h2>
+    <div class="related-grid"><a class="rel-link" href="pipe-volume-0785d2-head-pressure-calculator.html"><span class="t-en">Pipe Area (0.785 D²), Volume, Flow Velocity &amp; Hydrostatic Head (2.31 ft/PSI · 10.2 m/bar) Calculator →</span><span class="t-vi">Tính Tiết Diện Ống (0.785 D²), Vận Tốc Chảy &amp; Quy Đổi Cột Áp (m ↔ bar ↔ PSI) →</span></a>
+<a class="rel-link" href="blower-aeration-sotr-kw-calculator.html"><span class="t-en">Aeration Blower AOTR/SOTR, Airflow (Nm³/h) &amp; Shaft Power (kW) Calculator →</span><span class="t-vi">Tính Lưu Lượng Máy Thổi Khí (Nm³/h), AOTR/SOTR &amp; Công Suất Điện (kW) →</span></a>
+<a class="rel-link" href="clarifier-sor-weir-loading-slr-calculator.html"><span class="t-en">Secondary Clarifier SOR, Weir Loading (WOR) &amp; Solids Loading Rate (SLR) Calculator →</span><span class="t-vi">Tính Tải Bề Mặt SOR, Tải Máng Tràn WOR &amp; Tải Bùn SLR Bể Lắng Đứng/Tròn →</span></a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Free Engineering Workbench (27 Interactive Labs · 15 Calculators · 6 Languages)</span>
+    <span><a href="../index.html">Labs Home</a> · <a href="index.html">All Calculators</a> · <a href="../study_pack.html">Free Study Pack</a> · <a href="../privacy.html">Privacy</a></span>
+  </footer>
+</main>
+<script defer src="calc_engine.js?v=1"></script>
+</body>
+</html>

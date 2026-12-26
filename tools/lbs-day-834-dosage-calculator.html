@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>8.34 lbs/day &amp; kg/day Wastewater Loading &amp; Chemical Dosage Calculator | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/lbs-day-834-dosage-calculator.html" />
+  <meta name="description" content="Free interactive 8.34 lbs/day and kg/day wastewater loading and chemical purity dosage calculator with instant US/SI conversion, worked exam trap, and linked 60fps simulator." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/lbs-day-834-dosage-calculator.html" />
+  <meta property="og:title" content="8.34 lbs/day &amp; kg/day Wastewater Loading &amp; Chemical Dosage Calculator | WaterTech Explained" />
+  <meta property="og:description" content="Free interactive 8.34 lbs/day and kg/day wastewater loading and chemical purity dosage calculator with instant US/SI conversion, worked exam trap, and linked 60fps simulator." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=4" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="8.34 lbs/day &amp; kg/day Wastewater Loading &amp; Chemical Dosage Calculator | WaterTech Explained" />
+  <meta name="twitter:description" content="Free interactive 8.34 lbs/day and kg/day wastewater loading and chemical purity dosage calculator with instant US/SI conversion, worked exam trap, and linked 60fps simulator." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=4" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="calc_common.css?v=2" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "8.34 lbs/day & kg/day Wastewater Loading & Chemical Dosage Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/lbs-day-834-dosage-calculator.html", "description": "Free interactive 8.34 lbs/day and kg/day wastewater loading and chemical purity dosage calculator with instant US/SI conversion, worked exam trap, and linked 60fps simulator.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Engineering Calculators", "item": "https://watertechexplained.tech/tools/"}, {"@type": "ListItem", "position": 3, "name": "8.34 lbs/day & kg/day Wastewater Loading & Chemical Dosage Calculator", "item": "https://watertechexplained.tech/tools/lbs-day-834-dosage-calculator.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where does the number 8.34 come from in wastewater math?", "acceptedAnswer": {"@type": "Answer", "text": "One US gallon of water weighs 8.34 pounds at 20°C. Because 1 mg/L equals 1 pound per million pounds of water, multiplying MGD × mg/L × 8.34 gives exact pounds per day."}}, {"@type": "Question", "name": "Why do I divide by purity instead of multiplying?", "acceptedAnswer": {"@type": "Answer", "text": "Because commercial chemicals like 12.5% bleach are mostly water—you need MORE commercial weight to deliver the same pure active chlorine, so dividing by 0.125 gives 8× the pure mass."}}, {"@type": "Question", "name": "How do I convert lbs/day to kg/day?", "acceptedAnswer": {"@type": "Answer", "text": "Divide lbs/day by 2.20462, or simply use SI units directly: kg/day = Flow (m³/d) × Concentration (mg/L) ÷ 1,000."}}]}]}</script>
+</head>
+<body data-default-lang="en">
+<header class="topbar">
+  <div class="tb-group">
+    <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
+    <a class="tb-pill" href="index.html"><span class="t-en">← All 15 Calculators</span><span class="t-vi">← Tất cả 15 Công cụ tính</span></a>
+    <a class="tb-pill" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+  </div>
+  <div class="tb-group">
+    <button type="button" class="tb-pill" data-set-lang="en">EN</button>
+    <button type="button" class="tb-pill" data-set-lang="vi">VI</button>
+    <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
+    <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+    <a href="index.html"><span class="t-en">Engineering Calculators</span><span class="t-vi">Công cụ tính kỹ thuật</span></a> <span aria-hidden="true">/</span>
+    <span><span class="t-en">OPERATOR EXAM MATH</span><span class="t-vi">TOÁN VẬN HÀNH &amp; HÓA CHẤT</span></span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge"><span class="t-en">● FREE ONLINE CALCULATOR · OPERATOR EXAM MATH</span><span class="t-vi">● CÔNG CỤ TÍNH MIỄN PHÍ · TOÁN VẬN HÀNH &amp; HÓA CHẤT</span></div>
+    <h1><span class="t-en">8.34 lbs/day &amp; kg/day Wastewater Loading &amp; Chemical Dosage Calculator</span><span class="t-vi">Tính Tải Lượng Ô Nhiễm (8.34 lbs/day &amp; kg/ngày) &amp; Liều Lượng Hóa Chất</span></h1>
+    <p class="hero-sub"><span class="t-en">Free interactive 8.34 lbs/day and kg/day wastewater loading and chemical purity dosage calculator with instant US/SI conversion, worked exam trap, and linked 60fps simulator.</span><span class="t-vi">Công cụ miễn phí tính tải lượng ô nhiễm (8.34 lbs/day &amp; kg/ngày) và lượng hóa chất thương mại theo % tinh khiết (Javen 10%, PAC, Clorine 65%) kèm chuyển đổi nhanh SI ↔ US.</span></p>
+    <div class="formula-banner">lbs/day = Q (MGD) × C (mg/L) × 8.34  |  kg/day = Q (m³/d) × C (mg/L) ÷ 1,000  |  Commercial = Pure ÷ Purity</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Calculator">
+    <div class="panel">
+      <h2><span class="t-en">⚙️ Design Inputs &amp; Quick Scenarios</span><span class="t-vi">⚙️ Thông số đầu vào &amp; Kịch bản mẫu</span></h2>
+      <div class="preset-row" role="group" aria-label="Presets"><button type="button" class="preset-btn active" data-preset="{&quot;unit&quot;: &quot;us&quot;, &quot;flow&quot;: 2.5, &quot;conc&quot;: 220, &quot;purity&quot;: 100}">Municipal BOD Load (2.5 MGD)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;unit&quot;: &quot;us&quot;, &quot;flow&quot;: 1.5, &quot;conc&quot;: 8, &quot;purity&quot;: 12.5}">12.5% Bleach Trap (1.5 MGD)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;unit&quot;: &quot;si&quot;, &quot;flow&quot;: 500, &quot;conc&quot;: 80, &quot;purity&quot;: 10}">VN Plant PAC 10% (500 m³/d)</button></div>
+      <form id="wt-calc-form" data-calc="lbs_day_834" novalidate>
+        <fieldset class="calc-fs">
+          <legend><span class="t-en">Enter Plant / Exam Values</span><span class="t-vi">Nhập số liệu trạm / bài toán</span></legend>
+          <div class="field-grid"><div class="field"><label for="f-unit"><span class="t-en">Flow Unit</span><span class="t-vi">Đơn vị lưu lượng</span></label><select id="f-unit" name="unit"><option value="us">US Customary (MGD)</option><option value="si">Metric SI (m³/day)</option></select></div>
+<div class="field"><label for="f-flow"><span class="t-en">Flow Rate Q</span><span class="t-vi">Lưu lượng Q</span></label><input id="f-flow" name="flow" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="2.5" /><span class="hint"><span class="t-en">MGD or m³/d</span><span class="t-vi">MGD hoặc m³/ngày</span></span></div>
+<div class="field"><label for="f-conc"><span class="t-en">Concentration / Dose (mg/L)</span><span class="t-vi">Nồng độ / Liều lượng (mg/L)</span></label><input id="f-conc" name="conc" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="220" /><span class="hint"><span class="t-en">Same as ppm in water</span><span class="t-vi">Tương đương g/m³ hoặc ppm</span></span></div>
+<div class="field"><label for="f-purity"><span class="t-en">Chemical Purity (%)</span><span class="t-vi">Độ tinh khiết hóa chất (%)</span></label><input id="f-purity" name="purity" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="100" /><span class="hint"><span class="t-en">100% for BOD/TSS; 12.5% for NaOCl; 65% for HTH</span><span class="t-vi">100% với BOD/TSS; 10% với Javen; 65% với Clorine bột</span></span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc"><span class="t-en">Recalculate</span><span class="t-vi">Tính ngay</span></button>
+          <button type="button" class="btn-sec" id="calc-copy-btn"><span class="t-en">📋 Copy Result Summary</span><span class="t-vi">📋 Sao chép kết quả</span></button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2><span class="t-en">📊 Engineering Output &amp; Diagnostic Check</span><span class="t-vi">📊 Kết quả tính toán &amp; Cảnh báo vận hành</span></h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Calculating…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3><span class="t-en">🎬 See This Exact Physics Animated Live at 60fps</span><span class="t-vi">🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</span></h3>
+      <p><span class="t-en">Drag sliders and watch particles, hydraulics, and process responses live inside <strong>Lab #13: 8.34 lbs/day &amp; Exam Math Intuition</strong> — plus download our 100% Free Study Pack &amp; 60 MB Offline Android App.</span><span class="t-vi">Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #13: Bản chất công thức 8.34 &amp; Toán vận hành</strong> — kèm bộ Study Pack ôn thi &amp; App Android chạy Offline 100%.</span></p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../simulations/exam_math_intuition_lab.html"><span class="t-en">▶ Open Interactive Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a class="cta-btn gold" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Full Plant CAD &amp; BOQ</span><span class="t-vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</span></a>
+      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">📐 Worked Engineering Example &amp; Design Benchmarks</span><span class="t-vi">📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</span></h2>
+    <p><span class="t-en">A 1.5 MGD plant doses 8 mg/L of chlorine using 12.5% liquid sodium hypochlorite (bleach). Pure Cl₂ needed = 1.5 × 8 × 8.34 = 100.1 lbs/day. Commercial bleach required = 100.1 ÷ 0.125 = 800.6 lbs/day (8× higher than pure chlorine!).</span><span class="t-vi">Trạm XLNT 500 m³/ngày cần châm 80 mg/L PAC (dạng lỏng 10%). Lượng PAC tinh khiết = 500 × 80 / 1.000 = 40 kg/ngày. Lượng dung dịch PAC 10% thực tế phải châm = 40 ÷ 0.10 = 400 kg/ngày (gấp 10 lần lượng tinh khiết!).</span></p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap"><span class="t-en">Reference Design Criteria (Metcalf &amp; Eddy / WEF MOP 8 / TCVN 7957 / QCVN 2025)</span><span class="t-vi">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</span></caption>
+        <thead><tr><th>Parameter</th><th>Design Range</th><th>Engineering Note</th></tr></thead>
+        <tbody><tr><th>Water Density Constant</th><td class="mono" data-label="Design Range">8.34 lbs/gal (1.0 kg/L)</td><td data-label="Engineering Note">Exact origin of the 8.34 factor (1 mg/L = 1 lb per million lbs)</td></tr>
+<tr><th>1 MGD to SI Metric</th><td class="mono" data-label="Design Range">3,785.4 m³/day</td><td data-label="Engineering Note">157.7 m³/h · 694.4 US GPM</td></tr>
+<tr><th>Liquid NaOCl (Bleach)</th><td class="mono" data-label="Design Range">10% – 12.5% Cl₂</td><td data-label="Engineering Note">Divide pure Cl₂ mass by 0.10–0.125</td></tr>
+<tr><th>Calcium Hypochlorite (HTH)</th><td class="mono" data-label="Design Range">65% – 70% Cl₂</td><td data-label="Engineering Note">Divide pure Cl₂ mass by 0.65–0.70</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3><span class="t-en">⚠️ Common Field &amp; Licensing Exam Traps</span><span class="t-vi">⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</span></h3>
+    <ul class="t-en"><li>Forgetting to divide by chemical purity (%): multiplying by 0.125 instead of dividing by 0.125 is the #1 ABC Grade 1–4 exam mistake.</li><li>Using GPM or m³/h directly in the 8.34 formula without converting to MGD (1 MGD = 694.44 GPM = 3,785.4 m³/d).</li><li>Forgetting specific gravity (SG ≈ 1.20 for 12.5% NaOCl) when converting commercial lbs/day to gallons/day.</li></ul>
+    <ul class="t-vi"><li>Quên chia cho nồng độ tinh khiết (%): nhân 0.10 thay vì chia 0.10 sẽ sai gấp 100 lần liều hóa chất.</li><li>Nhập lưu lượng m³/h mà quên nhân 24 giờ để đổi ra m³/ngày trước khi chia 1.000.</li><li>Với hóa chất lỏng đậm đặc (Javen 10–12%, NaOH 32%, H₂SO₄ 98%), cần chia thêm tỷ trọng riêng (SG) nếu muốn đổi từ kg/ngày sang lít/ngày.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">❓ Frequently Asked Engineering Questions</span><span class="t-vi">❓ Câu hỏi kỹ thuật thường gặp (FAQ)</span></h2>
+    <details class="faq"><summary>Where does the number 8.34 come from in wastewater math?</summary><p>One US gallon of water weighs 8.34 pounds at 20°C. Because 1 mg/L equals 1 pound per million pounds of water, multiplying MGD × mg/L × 8.34 gives exact pounds per day.</p></details>
+<details class="faq"><summary>Why do I divide by purity instead of multiplying?</summary><p>Because commercial chemicals like 12.5% bleach are mostly water—you need MORE commercial weight to deliver the same pure active chlorine, so dividing by 0.125 gives 8× the pure mass.</p></details>
+<details class="faq"><summary>How do I convert lbs/day to kg/day?</summary><p>Divide lbs/day by 2.20462, or simply use SI units directly: kg/day = Flow (m³/d) × Concentration (mg/L) ÷ 1,000.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">🔗 Related Wastewater Engineering Calculators</span><span class="t-vi">🔗 Công cụ tính toán liên quan</span></h2>
+    <div class="related-grid"><a class="rel-link" href="svi-fm-ratio-sludge-age-calculator.html"><span class="t-en">SVI, F/M Ratio, SRT (MCRT) &amp; Activated Sludge Calculator →</span><span class="t-vi">Tính Chỉ Số Bùn SVI, Tỷ Lệ F/M, Tuổi Bùn SRT (MCRT) &amp; HRT →</span></a>
+<a class="rel-link" href="breakpoint-chlorination-ct-calculator.html"><span class="t-en">Breakpoint Chlorination (7.6:1), HOCl/OCl⁻ pKa 7.5 &amp; CT (T₁₀) Calculator →</span><span class="t-vi">Tính Điểm Gãy Clo Hóa (7.6:1), Tỷ Lệ HOCl Theo pH &amp; Chỉ Số CT (T₁₀) →</span></a>
+<a class="rel-link" href="alkalinity-nitrification-714-calculator.html"><span class="t-en">7.14 Alkalinity Consumption, Denitrification Recovery &amp; Soda Ash Dosing Calculator →</span><span class="t-vi">Tính Độ Kiềm Nitrat Hóa (7.14), Hồi Kiềm Anoxic (3.57) &amp; Châm Soda Ash →</span></a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Free Engineering Workbench (27 Interactive Labs · 15 Calculators · 6 Languages)</span>
+    <span><a href="../index.html">Labs Home</a> · <a href="index.html">All Calculators</a> · <a href="../study_pack.html">Free Study Pack</a> · <a href="../privacy.html">Privacy</a></span>
+  </footer>
+</main>
+<script defer src="calc_engine.js?v=1"></script>
+</body>
+</html>

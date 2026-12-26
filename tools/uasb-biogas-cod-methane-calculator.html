@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>UASB Reactor Volume, Upflow Velocity &amp; Biogas / Methane Energy Calculator | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/uasb-biogas-cod-methane-calculator.html" />
+  <meta name="description" content="Size Upflow Anaerobic Sludge Blanket (UASB) volume, check granular washout upflow velocity (0.5–0.9 m/h), and calculate CH₄ methane (0.35 Nm³/kg COD) and CHP electrical power (kW)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/uasb-biogas-cod-methane-calculator.html" />
+  <meta property="og:title" content="UASB Reactor Volume, Upflow Velocity &amp; Biogas / Methane Energy Calculator | WaterTech Explained" />
+  <meta property="og:description" content="Size Upflow Anaerobic Sludge Blanket (UASB) volume, check granular washout upflow velocity (0.5–0.9 m/h), and calculate CH₄ methane (0.35 Nm³/kg COD) and CHP electrical power (kW)." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=4" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="UASB Reactor Volume, Upflow Velocity &amp; Biogas / Methane Energy Calculator | WaterTech Explained" />
+  <meta name="twitter:description" content="Size Upflow Anaerobic Sludge Blanket (UASB) volume, check granular washout upflow velocity (0.5–0.9 m/h), and calculate CH₄ methane (0.35 Nm³/kg COD) and CHP electrical power (kW)." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=4" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="calc_common.css?v=2" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "UASB Reactor Volume, Upflow Velocity & Biogas / Methane Energy Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/uasb-biogas-cod-methane-calculator.html", "description": "Size Upflow Anaerobic Sludge Blanket (UASB) volume, check granular washout upflow velocity (0.5–0.9 m/h), and calculate CH₄ methane (0.35 Nm³/kg COD) and CHP electrical power (kW).", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Engineering Calculators", "item": "https://watertechexplained.tech/tools/"}, {"@type": "ListItem", "position": 3, "name": "UASB Reactor Volume, Upflow Velocity & Biogas / Methane Energy Calculator", "item": "https://watertechexplained.tech/tools/uasb-biogas-cod-methane-calculator.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much methane does 1 kg of COD removed produce?", "acceptedAnswer": {"@type": "Answer", "text": "At standard temperature and pressure (STP), 1 kg of COD converted anaerobically yields theoretically 0.35 Nm³ of pure CH₄ methane gas."}}, {"@type": "Question", "name": "What happens if UASB upflow velocity exceeds 1.0 m/h?", "acceptedAnswer": {"@type": "Answer", "text": "Granular biomass beds expand into the three-phase Gas-Liquid-Solid (GLS) separator and wash out, crashing COD removal."}}, {"@type": "Question", "name": "Does UASB meet Class A discharge standards alone?", "acceptedAnswer": {"@type": "Answer", "text": "No—UASB removes 75–85% of high-strength COD cheaply and generates energy, then a compact aerobic polishing stage (MBBR/CAS/MBR) finishes BOD and ammonia to Class A."}}]}]}</script>
+</head>
+<body data-default-lang="en">
+<header class="topbar">
+  <div class="tb-group">
+    <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
+    <a class="tb-pill" href="index.html"><span class="t-en">← All 15 Calculators</span><span class="t-vi">← Tất cả 15 Công cụ tính</span></a>
+    <a class="tb-pill" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+  </div>
+  <div class="tb-group">
+    <button type="button" class="tb-pill" data-set-lang="en">EN</button>
+    <button type="button" class="tb-pill" data-set-lang="vi">VI</button>
+    <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
+    <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+    <a href="index.html"><span class="t-en">Engineering Calculators</span><span class="t-vi">Công cụ tính kỹ thuật</span></a> <span aria-hidden="true">/</span>
+    <span><span class="t-en">ANAEROBIC &amp; BIOGAS ENERGY</span><span class="t-vi">KỴ KHÍ UASB &amp; THU HỒI BIOGAS</span></span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge"><span class="t-en">● FREE ONLINE CALCULATOR · ANAEROBIC &amp; BIOGAS ENERGY</span><span class="t-vi">● CÔNG CỤ TÍNH MIỄN PHÍ · KỴ KHÍ UASB &amp; THU HỒI BIOGAS</span></div>
+    <h1><span class="t-en">UASB Reactor Volume, Upflow Velocity &amp; Biogas / Methane Energy Calculator</span><span class="t-vi">Tính Bể Kỵ Khí UASB, Vận Tốc Nước Dâng &amp; Sản Lượng Biogas / Phát Điện</span></h1>
+    <p class="hero-sub"><span class="t-en">Size Upflow Anaerobic Sludge Blanket (UASB) volume, check granular washout upflow velocity (0.5–0.9 m/h), and calculate CH₄ methane (0.35 Nm³/kg COD) and CHP electrical power (kW).</span><span class="t-vi">Tính thể tích bể kỵ khí dòng chảy ngược UASB, kiểm tra vận tốc nước dâng chống trôi bùn hạt (0.5–0.9 m/h) và ước tính sản lượng khí Metan CH₄ (0.35 Nm³/kg COD) + công suất phát điện CHP.</span></p>
+    <div class="formula-banner">V = (Q · COD) ÷ OLR  |  v_up = Q_h ÷ A  |  CH₄ = 0.35 × COD_removed  |  1 Nm³ CH₄ ≈ 9.97 kWh_th</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Calculator">
+    <div class="panel">
+      <h2><span class="t-en">⚙️ Design Inputs &amp; Quick Scenarios</span><span class="t-vi">⚙️ Thông số đầu vào &amp; Kịch bản mẫu</span></h2>
+      <div class="preset-row" role="group" aria-label="Presets"><button type="button" class="preset-btn active" data-preset="{&quot;flow&quot;: 1200, &quot;cod_in&quot;: 4500, &quot;eff&quot;: 80, &quot;olr&quot;: 8, &quot;height&quot;: 6.0}">Brewery / Food (4,500 mg/L COD)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 800, &quot;cod_in&quot;: 12000, &quot;eff&quot;: 82, &quot;olr&quot;: 10, &quot;height&quot;: 6.0}">Starch / Palm Oil High COD (12k)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 2500, &quot;cod_in&quot;: 1200, &quot;eff&quot;: 72, &quot;olr&quot;: 8, &quot;height&quot;: 6.5}">Granule Washout Trap (Low COD!)</button></div>
+      <form id="wt-calc-form" data-calc="uasb_biogas" novalidate>
+        <fieldset class="calc-fs">
+          <legend><span class="t-en">Enter Plant / Exam Values</span><span class="t-vi">Nhập số liệu trạm / bài toán</span></legend>
+          <div class="field-grid"><div class="field"><label for="f-flow"><span class="t-en">Flow Rate Q (m³/d)</span><span class="t-vi">Lưu lượng Q (m³/ngày)</span></label><input id="f-flow" name="flow" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1200" /></div>
+<div class="field"><label for="f-cod_in"><span class="t-en">Influent COD (mg/L)</span><span class="t-vi">Nồng độ COD đầu vào (mg/L)</span></label><input id="f-cod_in" name="cod_in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="4500" /><span class="hint"><span class="t-en">UASB economical above 1,500–2,000 mg/L</span><span class="t-vi">UASB kinh tế nhất khi COD &gt; 1.500–2.000 mg/L</span></span></div>
+<div class="field"><label for="f-eff"><span class="t-en">COD Removal Efficiency (%)</span><span class="t-vi">Hiệu suất xử lý COD (%)</span></label><input id="f-eff" name="eff" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="80" /></div>
+<div class="field"><label for="f-olr"><span class="t-en">Organic Loading Rate OLR (kg COD/m³·d)</span><span class="t-vi">Tải trọng hữu cơ OLR (kg COD/m³·ngày)</span></label><input id="f-olr" name="olr" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="8" /><span class="hint"><span class="t-en">Granular UASB: 5–12 kg/m³·d</span><span class="t-vi">UASB bùn hạt: 5–12 kg/m³·ngày</span></span></div>
+<div class="field"><label for="f-height"><span class="t-en">Reactor Liquid Height H (m)</span><span class="t-vi">Chiều cao công tác bể H (m)</span></label><input id="f-height" name="height" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="6.0" /><span class="hint"><span class="t-en">Typical 5.0–7.0 m</span><span class="t-vi">Chuẩn 5.0–7.0 m</span></span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc"><span class="t-en">Recalculate</span><span class="t-vi">Tính ngay</span></button>
+          <button type="button" class="btn-sec" id="calc-copy-btn"><span class="t-en">📋 Copy Result Summary</span><span class="t-vi">📋 Sao chép kết quả</span></button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2><span class="t-en">📊 Engineering Output &amp; Diagnostic Check</span><span class="t-vi">📊 Kết quả tính toán &amp; Cảnh báo vận hành</span></h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Calculating…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3><span class="t-en">🎬 See This Exact Physics Animated Live at 60fps</span><span class="t-vi">🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</span></h3>
+      <p><span class="t-en">Drag sliders and watch particles, hydraulics, and process responses live inside <strong>Lab #12: UASB Anaerobic Granules &amp; Biogas Energy</strong> — plus download our 100% Free Study Pack &amp; 60 MB Offline Android App.</span><span class="t-vi">Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #12: Bể kỵ khí UASB, Bùn hạt &amp; Thu hồi khí Biogas</strong> — kèm bộ Study Pack ôn thi &amp; App Android chạy Offline 100%.</span></p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../simulations/uasb_biogas_lab.html"><span class="t-en">▶ Open Interactive Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a class="cta-btn gold" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Full Plant CAD &amp; BOQ</span><span class="t-vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</span></a>
+      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">📐 Worked Engineering Example &amp; Design Benchmarks</span><span class="t-vi">📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</span></h2>
+    <p><span class="t-en">A 1,200 m³/d food factory at 4,500 mg/L COD (5,400 kg COD/d) at OLR = 8 kg/m³·d needs a 675 m³ UASB (H = 6 m, A = 112.5 m², v_up = 0.44 m/h). At 80% removal (4,320 kg COD/d), it generates 1,512 Nm³/d CH₄ (~2,160 Nm³/d biogas) worth ~220 kW continuous CHP electricity!</span><span class="t-vi">Nhà máy thực phẩm 1.200 m³/ngày, COD 4.500 mg/L (5.400 kg COD/d) tại OLR = 8 cần bể UASB 675 m³ (v_up = 0.44 m/h an toàn). Hiệu suất 80% sinh 1.512 Nm³/d CH₄ (~2.160 Nm³/d Biogas) tương đương ~220 kW điện liên tục!</span></p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap"><span class="t-en">Reference Design Criteria (Metcalf &amp; Eddy / WEF MOP 8 / TCVN 7957 / QCVN 2025)</span><span class="t-vi">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</span></caption>
+        <thead><tr><th>Parameter</th><th>Design Range</th><th>Engineering Note</th></tr></thead>
+        <tbody><tr><th>Theoretical Methane Yield</th><td class="mono" data-label="Design Range">0.35 Nm³ CH₄ / kg COD_rem</td><td data-label="Engineering Note">At STP (0°C, 1 atm); ~0.38 m³ at 25°C</td></tr>
+<tr><th>Safe Upflow Velocity</th><td class="mono" data-label="Design Range">0.5 – 0.9 m/h (Max 1.0)</td><td data-label="Engineering Note">Higher velocity washes out anaerobic granules</td></tr>
+<tr><th>Design OLR (Mesophilic 35°C)</th><td class="mono" data-label="Design Range">5 – 12 kg COD/m³·d</td><td data-label="Engineering Note">10× higher loading than aerobic CAS with 0 blower kW!</td></tr>
+<tr><th>Biogas Composition</th><td class="mono" data-label="Design Range">65–75% CH₄ · 25–35% CO₂</td><td data-label="Engineering Note">Lower heating value ~6.5–7.0 kWh/Nm³ biogas</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3><span class="t-en">⚠️ Common Field &amp; Licensing Exam Traps</span><span class="t-vi">⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</span></h3>
+    <ul class="t-en"><li>Using UASB for weak domestic sewage (&lt; 800 mg/L COD) at high OLR drives upflow velocity &gt; 1.0 m/h and washes expensive granular sludge straight out the GLS separator!</li><li>Ignoring sulfate (SO₄²⁻ &gt; 500 mg/L): sulfate-reducing bacteria steal COD to make toxic, corrosive H₂S gas instead of CH₄.</li><li>Forgetting a biogas scrubber (Fe₂O₃ / biological) before CHP engines — H₂S above 200 ppm destroys generator pistons.</li></ul>
+    <ul class="t-vi"><li>Dùng tải OLR cao cho nước thải loãng (COD &lt; 1.000 mg/L) làm vận tốc nước dâng v_up vượt 1.0 m/h, cuốn trôi toàn bộ bùn hạt đắt tiền ra ngoài!</li><li>Quên kiểm tra Sunfat (SO₄²⁻) và VFA/Alkalinity (&lt; 0.4): nếu axit hóa tụt pH &lt; 6.5 sẽ gây chết toàn bộ vi khuẩn sinh Metan.</li><li>Cần khử H₂S trong Biogas trước khi đưa vào lò hơi hoặc máy phát điện để tránh ăn mòn thiết bị.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">❓ Frequently Asked Engineering Questions</span><span class="t-vi">❓ Câu hỏi kỹ thuật thường gặp (FAQ)</span></h2>
+    <details class="faq"><summary>How much methane does 1 kg of COD removed produce?</summary><p>At standard temperature and pressure (STP), 1 kg of COD converted anaerobically yields theoretically 0.35 Nm³ of pure CH₄ methane gas.</p></details>
+<details class="faq"><summary>What happens if UASB upflow velocity exceeds 1.0 m/h?</summary><p>Granular biomass beds expand into the three-phase Gas-Liquid-Solid (GLS) separator and wash out, crashing COD removal.</p></details>
+<details class="faq"><summary>Does UASB meet Class A discharge standards alone?</summary><p>No—UASB removes 75–85% of high-strength COD cheaply and generates energy, then a compact aerobic polishing stage (MBBR/CAS/MBR) finishes BOD and ammonia to Class A.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">🔗 Related Wastewater Engineering Calculators</span><span class="t-vi">🔗 Công cụ tính toán liên quan</span></h2>
+    <div class="related-grid"><a class="rel-link" href="blower-aeration-sotr-kw-calculator.html"><span class="t-en">Aeration Blower AOTR/SOTR, Airflow (Nm³/h) &amp; Shaft Power (kW) Calculator →</span><span class="t-vi">Tính Lưu Lượng Máy Thổi Khí (Nm³/h), AOTR/SOTR &amp; Công Suất Điện (kW) →</span></a>
+<a class="rel-link" href="bod-cod-nutrient-ratio-100-5-1-calculator.html"><span class="t-en">BOD₅:N:P (100:5:1) Nutrient Balance, Urea/DAP Dosing &amp; BOD/COD Ratio Calculator →</span><span class="t-vi">Tính Cân Bằng Dinh Dưỡng BOD:N:P (100:5:1), Châm Urê/DAP &amp; Tỷ Lệ BOD/COD →</span></a>
+<a class="rel-link" href="qcvn-14-40-2025-lookup.html"><span class="t-en">QCVN 14:2025/BTNMT &amp; QCVN 40:2025/BTNMT Wastewater Limit Lookup &amp; Checker →</span><span class="t-vi">Tra Cứu Nhanh QCVN 14:2025/BTNMT &amp; QCVN 40:2025/BTNMT (Bỏ Hệ Số Kq/Kf) →</span></a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Free Engineering Workbench (27 Interactive Labs · 15 Calculators · 6 Languages)</span>
+    <span><a href="../index.html">Labs Home</a> · <a href="index.html">All Calculators</a> · <a href="../study_pack.html">Free Study Pack</a> · <a href="../privacy.html">Privacy</a></span>
+  </footer>
+</main>
+<script defer src="calc_engine.js?v=1"></script>
+</body>
+</html>

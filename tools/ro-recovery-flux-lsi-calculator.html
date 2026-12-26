@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>RO Recovery, Membrane Flux (LMH/GFD), Salt Rejection &amp; LSI Scaling Calculator | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/ro-recovery-flux-lsi-calculator.html" />
+  <meta name="description" content="Calculate Reverse Osmosis recovery %, concentration factor (CF), membrane flux (LMH &amp; GFD), salt rejection %, and Langelier Saturation Index (LSI) scaling risk on feed &amp; brine." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/ro-recovery-flux-lsi-calculator.html" />
+  <meta property="og:title" content="RO Recovery, Membrane Flux (LMH/GFD), Salt Rejection &amp; LSI Scaling Calculator | WaterTech Explained" />
+  <meta property="og:description" content="Calculate Reverse Osmosis recovery %, concentration factor (CF), membrane flux (LMH &amp; GFD), salt rejection %, and Langelier Saturation Index (LSI) scaling risk on feed &amp; brine." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=4" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="RO Recovery, Membrane Flux (LMH/GFD), Salt Rejection &amp; LSI Scaling Calculator | WaterTech Explained" />
+  <meta name="twitter:description" content="Calculate Reverse Osmosis recovery %, concentration factor (CF), membrane flux (LMH &amp; GFD), salt rejection %, and Langelier Saturation Index (LSI) scaling risk on feed &amp; brine." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=4" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="calc_common.css?v=2" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "RO Recovery, Membrane Flux (LMH/GFD), Salt Rejection & LSI Scaling Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/ro-recovery-flux-lsi-calculator.html", "description": "Calculate Reverse Osmosis recovery %, concentration factor (CF), membrane flux (LMH & GFD), salt rejection %, and Langelier Saturation Index (LSI) scaling risk on feed & brine.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Engineering Calculators", "item": "https://watertechexplained.tech/tools/"}, {"@type": "ListItem", "position": 3, "name": "RO Recovery, Membrane Flux (LMH/GFD), Salt Rejection & LSI Scaling Calculator", "item": "https://watertechexplained.tech/tools/ro-recovery-flux-lsi-calculator.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does LSI positive vs negative mean?", "acceptedAnswer": {"@type": "Answer", "text": "LSI > 0 means water is supersaturated with calcium carbonate and tends to form scale; LSI < 0 means water is under-saturated and corrosive to concrete/metal pipes."}}, {"@type": "Question", "name": "How many 8040 RO membranes do I need for 30 m³/h?", "acceptedAnswer": {"@type": "Answer", "text": "Each 8040 element provides ~37.2 m² (400 ft²). At a safe reuse flux of 18 LMH, you need 30,000 / 18 = 1,667 m² → ~45 elements (e.g., 2:1 array of 6-element vessels)."}}, {"@type": "Question", "name": "How does recovery affect brine concentration?", "acceptedAnswer": {"@type": "Answer", "text": "Non-linearly via CF = 1 / (1 − R): jumping from 75% to 90% recovery raises brine salts from 4× to 10×!"}}]}]}</script>
+</head>
+<body data-default-lang="en">
+<header class="topbar">
+  <div class="tb-group">
+    <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
+    <a class="tb-pill" href="index.html"><span class="t-en">← All 15 Calculators</span><span class="t-vi">← Tất cả 15 Công cụ tính</span></a>
+    <a class="tb-pill" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+  </div>
+  <div class="tb-group">
+    <button type="button" class="tb-pill" data-set-lang="en">EN</button>
+    <button type="button" class="tb-pill" data-set-lang="vi">VI</button>
+    <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
+    <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+    <a href="index.html"><span class="t-en">Engineering Calculators</span><span class="t-vi">Công cụ tính kỹ thuật</span></a> <span aria-hidden="true">/</span>
+    <span><span class="t-en">MEMBRANES &amp; WATER REUSE</span><span class="t-vi">MÀNG RO · TÁI SỬ DỤNG · LSI</span></span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge"><span class="t-en">● FREE ONLINE CALCULATOR · MEMBRANES &amp; WATER REUSE</span><span class="t-vi">● CÔNG CỤ TÍNH MIỄN PHÍ · MÀNG RO · TÁI SỬ DỤNG · LSI</span></div>
+    <h1><span class="t-en">RO Recovery, Membrane Flux (LMH/GFD), Salt Rejection &amp; LSI Scaling Calculator</span><span class="t-vi">Tính Thu Hồi Màng RO, Thông Lượng Flux (LMH/GFD) &amp; Chỉ Số Đóng Cáu Cặn LSI</span></h1>
+    <p class="hero-sub"><span class="t-en">Calculate Reverse Osmosis recovery %, concentration factor (CF), membrane flux (LMH &amp; GFD), salt rejection %, and Langelier Saturation Index (LSI) scaling risk on feed &amp; brine.</span><span class="t-vi">Tính tỷ lệ thu hồi màng thẩm thấu ngược RO (%), hệ số cô đặc CF, thông lượng Flux (LMH/GFD), khả năng khử muối và chỉ số đóng cáu cặn Langelier (LSI) trên nước cấp &amp; dòng thải đậm đặc.</span></p>
+    <div class="formula-banner">Recovery = Q_p / Q_f  |  CF = 1 / (1 − R)  |  Flux (LMH) = Q_p(L/h) / A(m²)  |  LSI = pH − pHs</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Calculator">
+    <div class="panel">
+      <h2><span class="t-en">⚙️ Design Inputs &amp; Quick Scenarios</span><span class="t-vi">⚙️ Thông số đầu vào &amp; Kịch bản mẫu</span></h2>
+      <div class="preset-row" role="group" aria-label="Presets"><button type="button" class="preset-btn active" data-preset="{&quot;q_feed&quot;: 40, &quot;q_perm&quot;: 30, &quot;area&quot;: 1660, &quot;tds_feed&quot;: 1200, &quot;tds_perm&quot;: 25, &quot;ph&quot;: 7.2, &quot;ca_hard&quot;: 140, &quot;alk&quot;: 110, &quot;temp&quot;: 25}">NEWater Reuse RO (75% · 18 LMH)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;q_feed&quot;: 40, &quot;q_perm&quot;: 35.2, &quot;area&quot;: 1200, &quot;tds_feed&quot;: 2500, &quot;tds_perm&quot;: 70, &quot;ph&quot;: 8.0, &quot;ca_hard&quot;: 280, &quot;alk&quot;: 220, &quot;temp&quot;: 28}">Over-Pushed 88% Scaling Alert!</button>
+<button type="button" class="preset-btn" data-preset="{&quot;q_feed&quot;: 50, &quot;q_perm&quot;: 40, &quot;area&quot;: 2200, &quot;tds_feed&quot;: 3500, &quot;tds_perm&quot;: 60, &quot;ph&quot;: 7.5, &quot;ca_hard&quot;: 200, &quot;alk&quot;: 150, &quot;temp&quot;: 25}">Brackish Water RO (80% Rec)</button></div>
+      <form id="wt-calc-form" data-calc="ro_flux_lsi" novalidate>
+        <fieldset class="calc-fs">
+          <legend><span class="t-en">Enter Plant / Exam Values</span><span class="t-vi">Nhập số liệu trạm / bài toán</span></legend>
+          <div class="field-grid"><div class="field"><label for="f-q_feed"><span class="t-en">RO Feed Flow Q_feed (m³/h)</span><span class="t-vi">Lưu lượng nước cấp RO (m³/h)</span></label><input id="f-q_feed" name="q_feed" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="40" /></div>
+<div class="field"><label for="f-q_perm"><span class="t-en">Permeate Flow Q_perm (m³/h)</span><span class="t-vi">Lưu lượng nước tinh khiết Permeate (m³/h)</span></label><input id="f-q_perm" name="q_perm" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="30" /></div>
+<div class="field"><label for="f-area"><span class="t-en">Total Membrane Area (m²)</span><span class="t-vi">Tổng diện tích màng RO (m²)</span></label><input id="f-area" name="area" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1660" /><span class="hint"><span class="t-en">1 × 8040 element ≈ 37.2 m² (400 ft²)</span><span class="t-vi">1 màng RO 8040 chuẩn ≈ 37.2 m²</span></span></div>
+<div class="field"><label for="f-tds_feed"><span class="t-en">Feed TDS (mg/L)</span><span class="t-vi">Tổng chất rắn hòa tan TDS vào (mg/L)</span></label><input id="f-tds_feed" name="tds_feed" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1200" /></div>
+<div class="field"><label for="f-tds_perm"><span class="t-en">Permeate TDS (mg/L)</span><span class="t-vi">TDS nước sạch Permeate (mg/L)</span></label><input id="f-tds_perm" name="tds_perm" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="25" /></div>
+<div class="field"><label for="f-ph"><span class="t-en">Feed Water pH</span><span class="t-vi">pH nước cấp</span></label><input id="f-ph" name="ph" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="7.5" /></div>
+<div class="field"><label for="f-ca_hard"><span class="t-en">Calcium Hardness (mg/L CaCO₃)</span><span class="t-vi">Độ cứng Canxi (mg/L CaCO₃)</span></label><input id="f-ca_hard" name="ca_hard" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="180" /></div>
+<div class="field"><label for="f-alk"><span class="t-en">Total Alkalinity (mg/L CaCO₃)</span><span class="t-vi">Tổng độ kiềm (mg/L CaCO₃)</span></label><input id="f-alk" name="alk" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="140" /></div>
+<div class="field"><label for="f-temp"><span class="t-en">Water Temperature (°C)</span><span class="t-vi">Nhiệt độ nước (°C)</span></label><input id="f-temp" name="temp" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="25" /></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc"><span class="t-en">Recalculate</span><span class="t-vi">Tính ngay</span></button>
+          <button type="button" class="btn-sec" id="calc-copy-btn"><span class="t-en">📋 Copy Result Summary</span><span class="t-vi">📋 Sao chép kết quả</span></button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2><span class="t-en">📊 Engineering Output &amp; Diagnostic Check</span><span class="t-vi">📊 Kết quả tính toán &amp; Cảnh báo vận hành</span></h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Calculating…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3><span class="t-en">🎬 See This Exact Physics Animated Live at 60fps</span><span class="t-vi">🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</span></h3>
+      <p><span class="t-en">Drag sliders and watch particles, hydraulics, and process responses live inside <strong>Lab #09: RO Membrane Desalination &amp; Scaling</strong> — plus download our 100% Free Study Pack &amp; 60 MB Offline Android App.</span><span class="t-vi">Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #09: Màng thẩm thấu ngược RO, Áp suất thẩm thấu &amp; Cáu cặn</strong> — kèm bộ Study Pack ôn thi &amp; App Android chạy Offline 100%.</span></p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../simulations/ro_membrane_desal_lab.html"><span class="t-en">▶ Open Interactive Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a class="cta-btn gold" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Full Plant CAD &amp; BOQ</span><span class="t-vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</span></a>
+      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">📐 Worked Engineering Example &amp; Design Benchmarks</span><span class="t-vi">📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</span></h2>
+    <p><span class="t-en">At 75% recovery (30 m³/h permeate from 40 m³/h feed), Concentration Factor CF = 1 / (1 − 0.75) = 4.0×, so brine TDS quadruples! Across 45 × 8040 elements (1,674 m²), average flux is 17.9 LMH (10.5 GFD) — ideal for wastewater reuse.</span><span class="t-vi">Ở tỷ lệ thu hồi 75% (30 m³/h từ 40 m³/h cấp), hệ số cô đặc CF = 1/(1−0.75) = 4.0 lần → TDS và độ cứng trong dòng thải đậm đặc tăng gấp 4! Với 45 màng 8040 (1.674 m²), thông lượng đạt 17.9 LMH — rất bền màng cho tái sử dụng nước.</span></p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap"><span class="t-en">Reference Design Criteria (Metcalf &amp; Eddy / WEF MOP 8 / TCVN 7957 / QCVN 2025)</span><span class="t-vi">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</span></caption>
+        <thead><tr><th>Parameter</th><th>Design Range</th><th>Engineering Note</th></tr></thead>
+        <tbody><tr><th>Wastewater Reuse RO Flux</th><td class="mono" data-label="Design Range">14 – 20 LMH (8–12 GFD)</td><td data-label="Engineering Note">Brackish well water: 20–26 LMH</td></tr>
+<tr><th>Concentration Factor CF</th><td class="mono" data-label="Design Range">75% → 4× · 80% → 5×</td><td data-label="Engineering Note">90% recovery = 10× brine concentration!</td></tr>
+<tr><th>Brine LSI Limit</th><td class="mono" data-label="Design Range">≤ 0 without antiscalant</td><td data-label="Engineering Note">Up to +1.8–2.2 with scale inhibitor</td></tr>
+<tr><th>Silica Hard Ceiling</th><td class="mono" data-label="Design Range">120–150 mg/L in brine</td><td data-label="Engineering Note">Polymerizes irreversibly above 150–180 mg/L</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3><span class="t-en">⚠️ Common Field &amp; Licensing Exam Traps</span><span class="t-vi">⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</span></h3>
+    <ul class="t-en"><li>Pushing wastewater reuse RO past 85% recovery without checking brine LSI &amp; silica (&gt; 120–150 mg/L SiO₂): tail elements scale rock-solid in weeks!</li><li>Operating wastewater RO above 20–22 LMH flux triggers irreversible organic biofouling.</li><li>Letting even 0.1 mg/L Free Chlorine hit polyamide RO membranes oxidizes the salt-rejecting skin permanently (always dose SBS/bisulfite + ORP meter!).</li></ul>
+    <ul class="t-vi"><li>Ép tỷ lệ thu hồi lên 85–90% mà không kiểm tra LSI và Silica (SiO₂ &gt; 120–150 mg/L) trong dòng đậm đặc: màng cuối bị đóng cáu cặn không rửa CIP ra nổi!</li><li>Để lọt Clo tự do (&gt; 0.1 mg/L) vào màng RO Polyamide sẽ phá hủy lớp màng lọc vĩnh viễn (luôn khử bằng SBS + đo ORP!).</li><li>Ép thông lượng vượt 22–25 LMH trên nước thải tái sử dụng khiến chênh áp ΔP tăng vọt liên tục.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">❓ Frequently Asked Engineering Questions</span><span class="t-vi">❓ Câu hỏi kỹ thuật thường gặp (FAQ)</span></h2>
+    <details class="faq"><summary>What does LSI positive vs negative mean?</summary><p>LSI &gt; 0 means water is supersaturated with calcium carbonate and tends to form scale; LSI &lt; 0 means water is under-saturated and corrosive to concrete/metal pipes.</p></details>
+<details class="faq"><summary>How many 8040 RO membranes do I need for 30 m³/h?</summary><p>Each 8040 element provides ~37.2 m² (400 ft²). At a safe reuse flux of 18 LMH, you need 30,000 / 18 = 1,667 m² → ~45 elements (e.g., 2:1 array of 6-element vessels).</p></details>
+<details class="faq"><summary>How does recovery affect brine concentration?</summary><p>Non-linearly via CF = 1 / (1 − R): jumping from 75% to 90% recovery raises brine salts from 4× to 10×!</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">🔗 Related Wastewater Engineering Calculators</span><span class="t-vi">🔗 Công cụ tính toán liên quan</span></h2>
+    <div class="related-grid"><a class="rel-link" href="breakpoint-chlorination-ct-calculator.html"><span class="t-en">Breakpoint Chlorination (7.6:1), HOCl/OCl⁻ pKa 7.5 &amp; CT (T₁₀) Calculator →</span><span class="t-vi">Tính Điểm Gãy Clo Hóa (7.6:1), Tỷ Lệ HOCl Theo pH &amp; Chỉ Số CT (T₁₀) →</span></a>
+<a class="rel-link" href="lamella-clarifier-sor-sizing-calculator.html"><span class="t-en">60° Lamella Inclined-Plate Clarifier Area (Hazen), SOR &amp; PAC Dosing Calculator →</span><span class="t-vi">Tính Bể Lắng Tấm Nghiêng Lamella 60° (Hazen A_eff), SOR &amp; Liều PAC →</span></a>
+<a class="rel-link" href="qcvn-14-40-2025-lookup.html"><span class="t-en">QCVN 14:2025/BTNMT &amp; QCVN 40:2025/BTNMT Wastewater Limit Lookup &amp; Checker →</span><span class="t-vi">Tra Cứu Nhanh QCVN 14:2025/BTNMT &amp; QCVN 40:2025/BTNMT (Bỏ Hệ Số Kq/Kf) →</span></a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Free Engineering Workbench (27 Interactive Labs · 15 Calculators · 6 Languages)</span>
+    <span><a href="../index.html">Labs Home</a> · <a href="index.html">All Calculators</a> · <a href="../study_pack.html">Free Study Pack</a> · <a href="../privacy.html">Privacy</a></span>
+  </footer>
+</main>
+<script defer src="calc_engine.js?v=1"></script>
+</body>
+</html>

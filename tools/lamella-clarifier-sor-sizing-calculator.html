@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>60° Lamella Inclined-Plate Clarifier Area (Hazen), SOR &amp; PAC Dosing Calculator | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/lamella-clarifier-sor-sizing-calculator.html" />
+  <meta name="description" content="Compute Lamella effective projected settling area A_eff = N·W·L·cos(θ), Hazen Surface Overflow Rate (SOR), self-cleaning angle check (≥55°–60°), and daily PAC chemical demand." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/lamella-clarifier-sor-sizing-calculator.html" />
+  <meta property="og:title" content="60° Lamella Inclined-Plate Clarifier Area (Hazen), SOR &amp; PAC Dosing Calculator | WaterTech Explained" />
+  <meta property="og:description" content="Compute Lamella effective projected settling area A_eff = N·W·L·cos(θ), Hazen Surface Overflow Rate (SOR), self-cleaning angle check (≥55°–60°), and daily PAC chemical demand." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=4" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="60° Lamella Inclined-Plate Clarifier Area (Hazen), SOR &amp; PAC Dosing Calculator | WaterTech Explained" />
+  <meta name="twitter:description" content="Compute Lamella effective projected settling area A_eff = N·W·L·cos(θ), Hazen Surface Overflow Rate (SOR), self-cleaning angle check (≥55°–60°), and daily PAC chemical demand." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=4" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="calc_common.css?v=2" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "60° Lamella Inclined-Plate Clarifier Area (Hazen), SOR & PAC Dosing Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/lamella-clarifier-sor-sizing-calculator.html", "description": "Compute Lamella effective projected settling area A_eff = N·W·L·cos(θ), Hazen Surface Overflow Rate (SOR), self-cleaning angle check (≥55°–60°), and daily PAC chemical demand.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Engineering Calculators", "item": "https://watertechexplained.tech/tools/"}, {"@type": "ListItem", "position": 3, "name": "60° Lamella Inclined-Plate Clarifier Area (Hazen), SOR & PAC Dosing Calculator", "item": "https://watertechexplained.tech/tools/lamella-clarifier-sor-sizing-calculator.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why are Lamella plates always angled at 55° to 60°?", "acceptedAnswer": {"@type": "Answer", "text": "At 55°–60°, gravity overcomes wall friction so settled flocs continuously slide downward counter-current into the sludge hopper without plugging the 50 mm channels."}}, {"@type": "Question", "name": "Why does over-dosing PAC make water cloudier?", "acceptedAnswer": {"@type": "Answer", "text": "Excess positive aluminum ions invert colloid Zeta Potential past 0 mV into +15 mV (charge reversal), causing particles to repel each other again as a stubborn milky haze."}}, {"@type": "Question", "name": "How much land does a Lamella clarifier save?", "acceptedAnswer": {"@type": "Answer", "text": "Typically 70–85% smaller plan footprint than a conventional circular clarifier of equal settling capacity."}}]}]}</script>
+</head>
+<body data-default-lang="en">
+<header class="topbar">
+  <div class="tb-group">
+    <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
+    <a class="tb-pill" href="index.html"><span class="t-en">← All 15 Calculators</span><span class="t-vi">← Tất cả 15 Công cụ tính</span></a>
+    <a class="tb-pill" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+  </div>
+  <div class="tb-group">
+    <button type="button" class="tb-pill" data-set-lang="en">EN</button>
+    <button type="button" class="tb-pill" data-set-lang="vi">VI</button>
+    <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
+    <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+    <a href="index.html"><span class="t-en">Engineering Calculators</span><span class="t-vi">Công cụ tính kỹ thuật</span></a> <span aria-hidden="true">/</span>
+    <span><span class="t-en">COAGULATION &amp; LAMELLA</span><span class="t-vi">KEO TỤ &amp; LẮNG LAMELLA 60°</span></span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge"><span class="t-en">● FREE ONLINE CALCULATOR · COAGULATION &amp; LAMELLA</span><span class="t-vi">● CÔNG CỤ TÍNH MIỄN PHÍ · KEO TỤ &amp; LẮNG LAMELLA 60°</span></div>
+    <h1><span class="t-en">60° Lamella Inclined-Plate Clarifier Area (Hazen), SOR &amp; PAC Dosing Calculator</span><span class="t-vi">Tính Bể Lắng Tấm Nghiêng Lamella 60° (Hazen A_eff), SOR &amp; Liều PAC</span></h1>
+    <p class="hero-sub"><span class="t-en">Compute Lamella effective projected settling area A_eff = N·W·L·cos(θ), Hazen Surface Overflow Rate (SOR), self-cleaning angle check (≥55°–60°), and daily PAC chemical demand.</span><span class="t-vi">Tính diện tích lắng hữu hiệu bể tấm nghiêng Lamella A_eff = N·W·L·cos(θ), tải bề mặt Hazen (SOR), kiểm tra góc tự trượt bùn ≥ 55°–60° và liều keo tụ PAC tránh đảo thế Zeta (+mV).</span></p>
+    <div class="formula-banner">A_eff = N × W × L × cos(θ)  |  SOR = Q (m³/h) ÷ A_eff  |  Self-Cleaning Angle θ ≥ 55°–60°</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Calculator">
+    <div class="panel">
+      <h2><span class="t-en">⚙️ Design Inputs &amp; Quick Scenarios</span><span class="t-vi">⚙️ Thông số đầu vào &amp; Kịch bản mẫu</span></h2>
+      <div class="preset-row" role="group" aria-label="Presets"><button type="button" class="preset-btn active" data-preset="{&quot;flow&quot;: 700, &quot;n_plates&quot;: 32, &quot;plate_w&quot;: 1.6, &quot;plate_l&quot;: 1.2, &quot;ang&quot;: 60, &quot;pac&quot;: 85}">700 m³/d Industrial Shield (60°)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 700, &quot;n_plates&quot;: 32, &quot;plate_w&quot;: 1.6, &quot;plate_l&quot;: 1.2, &quot;ang&quot;: 40, &quot;pac&quot;: 85}">40° Plugging Trap (Clogs!)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 700, &quot;n_plates&quot;: 32, &quot;plate_w&quot;: 1.6, &quot;plate_l&quot;: 1.2, &quot;ang&quot;: 60, &quot;pac&quot;: 220}">220 mg/L PAC Overdose (+mV)</button></div>
+      <form id="wt-calc-form" data-calc="lamella_sizing" novalidate>
+        <fieldset class="calc-fs">
+          <legend><span class="t-en">Enter Plant / Exam Values</span><span class="t-vi">Nhập số liệu trạm / bài toán</span></legend>
+          <div class="field-grid"><div class="field"><label for="f-flow"><span class="t-en">Flow Rate Q (m³/d)</span><span class="t-vi">Lưu lượng thiết kế Q (m³/ngày)</span></label><input id="f-flow" name="flow" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="700" /></div>
+<div class="field"><label for="f-n_plates"><span class="t-en">Number of Plates N</span><span class="t-vi">Số lượng tấm lắng N</span></label><input id="f-n_plates" name="n_plates" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="32" /></div>
+<div class="field"><label for="f-plate_w"><span class="t-en">Plate Width W (m)</span><span class="t-vi">Chiều rộng tấm W (m)</span></label><input id="f-plate_w" name="plate_w" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1.6" /></div>
+<div class="field"><label for="f-plate_l"><span class="t-en">Plate Inclined Length L (m)</span><span class="t-vi">Chiều dài nghiêng tấm L (m)</span></label><input id="f-plate_l" name="plate_l" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1.2" /></div>
+<div class="field"><label for="f-ang"><span class="t-en">Plate Inclination Angle θ (°)</span><span class="t-vi">Góc nghiêng tấm lắng θ (°)</span></label><input id="f-ang" name="ang" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="60" /><span class="hint"><span class="t-en">Must be ≥ 55°–60° for self-cleaning</span><span class="t-vi">Bắt buộc ≥ 55°–60° để bùn tự trượt</span></span></div>
+<div class="field"><label for="f-pac"><span class="t-en">PAC Coagulant Dose (mg/L)</span><span class="t-vi">Liều châm PAC (mg/L)</span></label><input id="f-pac" name="pac" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="85" /><span class="hint"><span class="t-en">Optimal Jar Test usually 60–115 mg/L</span><span class="t-vi">Tối ưu qua Jar Test thường 60–115 mg/L</span></span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc"><span class="t-en">Recalculate</span><span class="t-vi">Tính ngay</span></button>
+          <button type="button" class="btn-sec" id="calc-copy-btn"><span class="t-en">📋 Copy Result Summary</span><span class="t-vi">📋 Sao chép kết quả</span></button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2><span class="t-en">📊 Engineering Output &amp; Diagnostic Check</span><span class="t-vi">📊 Kết quả tính toán &amp; Cảnh báo vận hành</span></h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Calculating…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3><span class="t-en">🎬 See This Exact Physics Animated Live at 60fps</span><span class="t-vi">🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</span></h3>
+      <p><span class="t-en">Drag sliders and watch particles, hydraulics, and process responses live inside <strong>Lab #26: Coagulation Jar Test Zeta Potential &amp; 60° Lamella</strong> — plus download our 100% Free Study Pack &amp; 60 MB Offline Android App.</span><span class="t-vi">Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #26: Keo tụ Jar Test Thế Zeta &amp; Bể lắng Lamella 60°</strong> — kèm bộ Study Pack ôn thi &amp; App Android chạy Offline 100%.</span></p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../simulations/coagulation_lamella_lab.html"><span class="t-en">▶ Open Interactive Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a class="cta-btn gold" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Full Plant CAD &amp; BOQ</span><span class="t-vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</span></a>
+      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">📐 Worked Engineering Example &amp; Design Benchmarks</span><span class="t-vi">📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</span></h2>
+    <p><span class="t-en">For 700 m³/d (29.2 m³/h) using 32 plates (1.6 m × 1.2 m) at 60°: A_eff = 32 × 1.6 × 1.2 × cos(60°) = 30.7 m², giving Hazen SOR = 0.95 m³/m²·h in less than 25% of the concrete footprint of a conventional clarifier!</span><span class="t-vi">Với trạm công nghiệp 700 m³/ngày (29.2 m³/h) dùng 32 tấm lắng 1.6 × 1.2 m nghiêng 60°: A_eff = 32 × 1.6 × 1.2 × cos(60°) = 30.7 m² → tải bề mặt Hazen SOR = 0.95 m/h với diện tích đất nhỏ hơn tới 75% bể lắng truyền thống!</span></p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap"><span class="t-en">Reference Design Criteria (Metcalf &amp; Eddy / WEF MOP 8 / TCVN 7957 / QCVN 2025)</span><span class="t-vi">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</span></caption>
+        <thead><tr><th>Parameter</th><th>Design Range</th><th>Engineering Note</th></tr></thead>
+        <tbody><tr><th>Self-Cleaning Plate Angle</th><td class="mono" data-label="Design Range">55° – 60°</td><td data-label="Engineering Note">Never below 55° for chemical/biological sludge</td></tr>
+<tr><th>Hazen Surface Overflow Rate</th><td class="mono" data-label="Design Range">0.5 – 1.5 m³/m²·h</td><td data-label="Engineering Note">Based on projected horizontal area A_eff</td></tr>
+<tr><th>Channel Spacing</th><td class="mono" data-label="Design Range">50 mm (2 inches)</td><td data-label="Engineering Note">Cuts vertical drop distance from 3.5 m → 5 cm</td></tr>
+<tr><th>Rapid vs Slow Mix G-Value</th><td class="mono" data-label="Design Range">800 s⁻¹ → 30 s⁻¹</td><td data-label="Engineering Note">1 min flash mix + 15 min tapered flocculation</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3><span class="t-en">⚠️ Common Field &amp; Licensing Exam Traps</span><span class="t-vi">⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</span></h3>
+    <ul class="t-en"><li>Picking 40°–45° plates because cos(40°) &gt; cos(60°): sticky hydroxide sludge fails to slide below 55° and clogs every channel solid!</li><li>Over-dosing PAC (&gt; 150–200 mg/L) flips colloid Zeta Potential from 0 mV to +15 mV (charge reversal), turning clarified water milky white.</li><li>Using hopper slopes gentler than 55°–60° causes rat-holing and septic sludge bridging at the blowdown valve.</li></ul>
+    <ul class="t-vi"><li>Chọn góc nghiêng 40°–45° vì thấy cos(40°) lớn hơn trên giấy: bùn keo tụ Al(OH)₃ bám dính sẽ nghẹt cứng toàn bộ tấm lắng nếu góc nhỏ hơn 55°!</li><li>Châm quá liều PAC làm đảo điện tích thế Zeta sang dương (+15 mV), nước đầu ra đục trắng sữa còn bẩn hơn đầu vào.</li><li>Góc nghiêng phễu thu bùn đáy cũng phải ≥ 55°–60° để tránh đọng bùn chết.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">❓ Frequently Asked Engineering Questions</span><span class="t-vi">❓ Câu hỏi kỹ thuật thường gặp (FAQ)</span></h2>
+    <details class="faq"><summary>Why are Lamella plates always angled at 55° to 60°?</summary><p>At 55°–60°, gravity overcomes wall friction so settled flocs continuously slide downward counter-current into the sludge hopper without plugging the 50 mm channels.</p></details>
+<details class="faq"><summary>Why does over-dosing PAC make water cloudier?</summary><p>Excess positive aluminum ions invert colloid Zeta Potential past 0 mV into +15 mV (charge reversal), causing particles to repel each other again as a stubborn milky haze.</p></details>
+<details class="faq"><summary>How much land does a Lamella clarifier save?</summary><p>Typically 70–85% smaller plan footprint than a conventional circular clarifier of equal settling capacity.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">🔗 Related Wastewater Engineering Calculators</span><span class="t-vi">🔗 Công cụ tính toán liên quan</span></h2>
+    <div class="related-grid"><a class="rel-link" href="clarifier-sor-weir-loading-slr-calculator.html"><span class="t-en">Secondary Clarifier SOR, Weir Loading (WOR) &amp; Solids Loading Rate (SLR) Calculator →</span><span class="t-vi">Tính Tải Bề Mặt SOR, Tải Máng Tràn WOR &amp; Tải Bùn SLR Bể Lắng Đứng/Tròn →</span></a>
+<a class="rel-link" href="qcvn-14-40-2025-lookup.html"><span class="t-en">QCVN 14:2025/BTNMT &amp; QCVN 40:2025/BTNMT Wastewater Limit Lookup &amp; Checker →</span><span class="t-vi">Tra Cứu Nhanh QCVN 14:2025/BTNMT &amp; QCVN 40:2025/BTNMT (Bỏ Hệ Số Kq/Kf) →</span></a>
+<a class="rel-link" href="lbs-day-834-dosage-calculator.html"><span class="t-en">8.34 lbs/day &amp; kg/day Wastewater Loading &amp; Chemical Dosage Calculator →</span><span class="t-vi">Tính Tải Lượng Ô Nhiễm (8.34 lbs/day &amp; kg/ngày) &amp; Liều Lượng Hóa Chất →</span></a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Free Engineering Workbench (27 Interactive Labs · 15 Calculators · 6 Languages)</span>
+    <span><a href="../index.html">Labs Home</a> · <a href="index.html">All Calculators</a> · <a href="../study_pack.html">Free Study Pack</a> · <a href="../privacy.html">Privacy</a></span>
+  </footer>
+</main>
+<script defer src="calc_engine.js?v=1"></script>
+</body>
+</html>

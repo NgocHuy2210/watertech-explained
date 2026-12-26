@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Breakpoint Chlorination (7.6:1), HOCl/OCl⁻ pKa 7.5 &amp; CT (T₁₀) Calculator | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/breakpoint-chlorination-ct-calculator.html" />
+  <meta name="description" content="Calculate theoretical (7.6:1) and field (10:1) chlorine breakpoint demand, active HOCl percentage at any pH (pKa 7.5), and real baffling CT = C × T₁₀." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/breakpoint-chlorination-ct-calculator.html" />
+  <meta property="og:title" content="Breakpoint Chlorination (7.6:1), HOCl/OCl⁻ pKa 7.5 &amp; CT (T₁₀) Calculator | WaterTech Explained" />
+  <meta property="og:description" content="Calculate theoretical (7.6:1) and field (10:1) chlorine breakpoint demand, active HOCl percentage at any pH (pKa 7.5), and real baffling CT = C × T₁₀." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=4" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Breakpoint Chlorination (7.6:1), HOCl/OCl⁻ pKa 7.5 &amp; CT (T₁₀) Calculator | WaterTech Explained" />
+  <meta name="twitter:description" content="Calculate theoretical (7.6:1) and field (10:1) chlorine breakpoint demand, active HOCl percentage at any pH (pKa 7.5), and real baffling CT = C × T₁₀." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=4" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="calc_common.css?v=2" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Breakpoint Chlorination (7.6:1), HOCl/OCl⁻ pKa 7.5 & CT (T₁₀) Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/breakpoint-chlorination-ct-calculator.html", "description": "Calculate theoretical (7.6:1) and field (10:1) chlorine breakpoint demand, active HOCl percentage at any pH (pKa 7.5), and real baffling CT = C × T₁₀.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Engineering Calculators", "item": "https://watertechexplained.tech/tools/"}, {"@type": "ListItem", "position": 3, "name": "Breakpoint Chlorination (7.6:1), HOCl/OCl⁻ pKa 7.5 & CT (T₁₀) Calculator", "item": "https://watertechexplained.tech/tools/breakpoint-chlorination-ct-calculator.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does chlorine residual drop when I add more chlorine?", "acceptedAnswer": {"@type": "Answer", "text": "Between 5:1 and 7.6:1 Cl₂:NH₃-N (Zone 3 of the breakpoint curve), added chlorine oxidizes monochloramine and dichloramine into nitrogen gas (N₂), consuming residual until ammonia is gone."}}, {"@type": "Question", "name": "Why is HOCl much stronger than OCl⁻?", "acceptedAnswer": {"@type": "Answer", "text": "HOCl is electrically neutral and penetrates negatively charged bacterial cell walls easily, making it 80–100× more effective than negatively charged OCl⁻."}}, {"@type": "Question", "name": "What is T₁₀ in chlorine CT calculations?", "acceptedAnswer": {"@type": "Answer", "text": "T₁₀ is the time it takes the fastest 10% of water to pass through the chlorine contact basin (T₁₀ = Nominal HRT × Baffling Factor), accounting for hydraulic short-circuiting."}}]}]}</script>
+</head>
+<body data-default-lang="en">
+<header class="topbar">
+  <div class="tb-group">
+    <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
+    <a class="tb-pill" href="index.html"><span class="t-en">← All 15 Calculators</span><span class="t-vi">← Tất cả 15 Công cụ tính</span></a>
+    <a class="tb-pill" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+  </div>
+  <div class="tb-group">
+    <button type="button" class="tb-pill" data-set-lang="en">EN</button>
+    <button type="button" class="tb-pill" data-set-lang="vi">VI</button>
+    <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
+    <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+    <a href="index.html"><span class="t-en">Engineering Calculators</span><span class="t-vi">Công cụ tính kỹ thuật</span></a> <span aria-hidden="true">/</span>
+    <span><span class="t-en">DISINFECTION &amp; CHEMISTRY</span><span class="t-vi">KHỬ TRÙNG CLO &amp; CT (T₁₀)</span></span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge"><span class="t-en">● FREE ONLINE CALCULATOR · DISINFECTION &amp; CHEMISTRY</span><span class="t-vi">● CÔNG CỤ TÍNH MIỄN PHÍ · KHỬ TRÙNG CLO &amp; CT (T₁₀)</span></div>
+    <h1><span class="t-en">Breakpoint Chlorination (7.6:1), HOCl/OCl⁻ pKa 7.5 &amp; CT (T₁₀) Calculator</span><span class="t-vi">Tính Điểm Gãy Clo Hóa (7.6:1), Tỷ Lệ HOCl Theo pH &amp; Chỉ Số CT (T₁₀)</span></h1>
+    <p class="hero-sub"><span class="t-en">Calculate theoretical (7.6:1) and field (10:1) chlorine breakpoint demand, active HOCl percentage at any pH (pKa 7.5), and real baffling CT = C × T₁₀.</span><span class="t-vi">Tính điểm gãy Clo hóa (7.6:1 lý thuyết / 10:1 thực tế), tỷ lệ % HOCl diệt khuẩn mạnh theo pH (pKa 7.5) và chỉ số khử trùng thực tế CT = C × T₁₀ theo hệ số vách ngăn.</span></p>
+    <div class="formula-banner">Breakpoint ≈ 7.6 × NH₃-N (field ~10×)  |  %HOCl = 100 / (1 + 10^(pH − 7.5))  |  CT = Free Cl₂ × (HRT × BF)</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Calculator">
+    <div class="panel">
+      <h2><span class="t-en">⚙️ Design Inputs &amp; Quick Scenarios</span><span class="t-vi">⚙️ Thông số đầu vào &amp; Kịch bản mẫu</span></h2>
+      <div class="preset-row" role="group" aria-label="Presets"><button type="button" class="preset-btn active" data-preset="{&quot;nh3&quot;: 2.0, &quot;dose&quot;: 13.0, &quot;ph&quot;: 7.2, &quot;hrt&quot;: 45, &quot;bf&quot;: 0.5}">Zone 3 Dip Trap (13 mg/L Cl₂)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;nh3&quot;: 1.5, &quot;dose&quot;: 14.0, &quot;ph&quot;: 7.0, &quot;hrt&quot;: 45, &quot;bf&quot;: 0.7}">Optimal Free Cl₂ (pH 7.0)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;nh3&quot;: 1.0, &quot;dose&quot;: 10.0, &quot;ph&quot;: 8.5, &quot;hrt&quot;: 45, &quot;bf&quot;: 0.3}">High pH 8.5 Trap (Weak OCl⁻)</button></div>
+      <form id="wt-calc-form" data-calc="breakpoint_ct" novalidate>
+        <fieldset class="calc-fs">
+          <legend><span class="t-en">Enter Plant / Exam Values</span><span class="t-vi">Nhập số liệu trạm / bài toán</span></legend>
+          <div class="field-grid"><div class="field"><label for="f-nh3"><span class="t-en">Effluent Ammonia NH₃-N (mg/L)</span><span class="t-vi">Amoni NH₃-N trước khử trùng (mg/L)</span></label><input id="f-nh3" name="nh3" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="2.0" /></div>
+<div class="field"><label for="f-dose"><span class="t-en">Applied Chlorine Dose (mg/L)</span><span class="t-vi">Liều châm Clo (mg/L)</span></label><input id="f-dose" name="dose" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="18.0" /></div>
+<div class="field"><label for="f-ph"><span class="t-en">Water pH</span><span class="t-vi">Độ pH nước</span></label><input id="f-ph" name="ph" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="7.2" /><span class="hint"><span class="t-en">pKa = 7.5 (50% HOCl / 50% OCl⁻)</span><span class="t-vi">pKa = 7.5 (50% HOCl / 50% OCl⁻)</span></span></div>
+<div class="field"><label for="f-hrt"><span class="t-en">Contact Tank Nominal HRT (min)</span><span class="t-vi">Thời gian lưu bể tiếp xúc HRT (phút)</span></label><input id="f-hrt" name="hrt" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="45" /></div>
+<div class="field"><label for="f-bf"><span class="t-en">Baffling Factor BF (T₁₀ / HRT)</span><span class="t-vi">Hệ số vách ngăn BF (T₁₀ / HRT)</span></label><input id="f-bf" name="bf" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.5" /><span class="hint"><span class="t-en">0.1 unbaffled · 0.5 average · 0.7 superior</span><span class="t-vi">0.1 không vách · 0.5 trung bình · 0.7 tốt</span></span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc"><span class="t-en">Recalculate</span><span class="t-vi">Tính ngay</span></button>
+          <button type="button" class="btn-sec" id="calc-copy-btn"><span class="t-en">📋 Copy Result Summary</span><span class="t-vi">📋 Sao chép kết quả</span></button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2><span class="t-en">📊 Engineering Output &amp; Diagnostic Check</span><span class="t-vi">📊 Kết quả tính toán &amp; Cảnh báo vận hành</span></h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Calculating…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3><span class="t-en">🎬 See This Exact Physics Animated Live at 60fps</span><span class="t-vi">🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</span></h3>
+      <p><span class="t-en">Drag sliders and watch particles, hydraulics, and process responses live inside <strong>Lab #27: Breakpoint Chlorination 7.6:1 &amp; pH/HOCl</strong> — plus download our 100% Free Study Pack &amp; 60 MB Offline Android App.</span><span class="t-vi">Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #27: Điểm gãy Clo 7.6:1, HOCl pKa 7.5 &amp; pH-Kiềm-Độ cứng</strong> — kèm bộ Study Pack ôn thi &amp; App Android chạy Offline 100%.</span></p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../simulations/breakpoint_chlorine_ph_lab.html"><span class="t-en">▶ Open Interactive Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a class="cta-btn gold" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Full Plant CAD &amp; BOQ</span><span class="t-vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</span></a>
+      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">📐 Worked Engineering Example &amp; Design Benchmarks</span><span class="t-vi">📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</span></h2>
+    <p><span class="t-en">With 2.0 mg/L NH₃-N, theoretical breakpoint is 7.6 × 2.0 = 15.2 mg/L. Dosing 13 mg/L drops you inside Zone 3 where residual actually FALLS as chloramines oxidize to N₂ gas! At pH 7.2, HOCl is 66.6% active; raise pH to 8.5 and HOCl collapses to 9.1%.</span><span class="t-vi">Với 2.0 mg/L NH₃-N, điểm gãy lý thuyết là 7.6 × 2.0 = 15.2 mg/L. Châm 13 mg/L rơi đúng Vùng 3 khiến Clo dư tụt giảm mạnh! Ở pH 7.2, HOCl diệt khuẩn mạnh đạt 66.6%; nhưng ở pH 8.5 chỉ còn 9.1%.</span></p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap"><span class="t-en">Reference Design Criteria (Metcalf &amp; Eddy / WEF MOP 8 / TCVN 7957 / QCVN 2025)</span><span class="t-vi">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</span></caption>
+        <thead><tr><th>Parameter</th><th>Design Range</th><th>Engineering Note</th></tr></thead>
+        <tbody><tr><th>Stoichiometric Breakpoint</th><td class="mono" data-label="Design Range">7.6 mg Cl₂ / mg NH₃-N</td><td data-label="Engineering Note">Field demand typically 8–10 mg/mg due to organics</td></tr>
+<tr><th>HOCl Dominance (pKa 7.5)</th><td class="mono" data-label="Design Range">pH 6.5 → 91% HOCl</td><td data-label="Engineering Note">pH 7.5 → 50% HOCl · pH 8.5 → 9% HOCl</td></tr>
+<tr><th>Superior Serpentine Baffling</th><td class="mono" data-label="Design Range">BF = 0.70 (L:W ≥ 40:1)</td><td data-label="Engineering Note">Unbaffled tank BF = 0.10–0.30</td></tr>
+<tr><th>Title 22 Recycled Water CT</th><td class="mono" data-label="Design Range">≥ 450 mg·min/L</td><td data-label="Engineering Note">Modal contact ≥ 90 min for 5-log virus kill</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3><span class="t-en">⚠️ Common Field &amp; Licensing Exam Traps</span><span class="t-vi">⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</span></h3>
+    <ul class="t-en"><li>Thinking higher chlorine dose always raises residual — inside Zone 3 (5:1 to 7.6:1 Cl₂:NH₃-N), adding more chlorine DESTROYS combined residual until breakpoint is passed!</li><li>Using nominal HRT instead of T₁₀ = HRT × BF in CT calculations (an unbaffled box tank has BF = 0.1–0.3, cutting real CT by 70–90%!).</li><li>Overlooking high pH (&gt; 8.0) where weak OCl⁻ ion dominates (80–100× weaker disinfectant than HOCl).</li></ul>
+    <ul class="t-vi"><li>Bẫy Vùng 3 (tỷ lệ Cl₂:NH₃ từ 5:1 đến 7.6:1): càng châm thêm Clo thì Clo dư đo được càng TỤT vì phản ứng đang phá hủy Chloramine thành khí N₂.</li><li>Tính CT bằng HRT danh nghĩa thay vì T₁₀ = HRT × BF (bể không vách ngăn bị chảy tắt mất 70–90% thời gian tiếp xúc thực!).</li><li>pH &gt; 8.0 khiến hơn 75% Clo chuyển sang ion OCl⁻ yếu gấp 80–100 lần HOCl.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">❓ Frequently Asked Engineering Questions</span><span class="t-vi">❓ Câu hỏi kỹ thuật thường gặp (FAQ)</span></h2>
+    <details class="faq"><summary>Why does chlorine residual drop when I add more chlorine?</summary><p>Between 5:1 and 7.6:1 Cl₂:NH₃-N (Zone 3 of the breakpoint curve), added chlorine oxidizes monochloramine and dichloramine into nitrogen gas (N₂), consuming residual until ammonia is gone.</p></details>
+<details class="faq"><summary>Why is HOCl much stronger than OCl⁻?</summary><p>HOCl is electrically neutral and penetrates negatively charged bacterial cell walls easily, making it 80–100× more effective than negatively charged OCl⁻.</p></details>
+<details class="faq"><summary>What is T₁₀ in chlorine CT calculations?</summary><p>T₁₀ is the time it takes the fastest 10% of water to pass through the chlorine contact basin (T₁₀ = Nominal HRT × Baffling Factor), accounting for hydraulic short-circuiting.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">🔗 Related Wastewater Engineering Calculators</span><span class="t-vi">🔗 Công cụ tính toán liên quan</span></h2>
+    <div class="related-grid"><a class="rel-link" href="lbs-day-834-dosage-calculator.html"><span class="t-en">8.34 lbs/day &amp; kg/day Wastewater Loading &amp; Chemical Dosage Calculator →</span><span class="t-vi">Tính Tải Lượng Ô Nhiễm (8.34 lbs/day &amp; kg/ngày) &amp; Liều Lượng Hóa Chất →</span></a>
+<a class="rel-link" href="qcvn-14-40-2025-lookup.html"><span class="t-en">QCVN 14:2025/BTNMT &amp; QCVN 40:2025/BTNMT Wastewater Limit Lookup &amp; Checker →</span><span class="t-vi">Tra Cứu Nhanh QCVN 14:2025/BTNMT &amp; QCVN 40:2025/BTNMT (Bỏ Hệ Số Kq/Kf) →</span></a>
+<a class="rel-link" href="alkalinity-nitrification-714-calculator.html"><span class="t-en">7.14 Alkalinity Consumption, Denitrification Recovery &amp; Soda Ash Dosing Calculator →</span><span class="t-vi">Tính Độ Kiềm Nitrat Hóa (7.14), Hồi Kiềm Anoxic (3.57) &amp; Châm Soda Ash →</span></a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Free Engineering Workbench (27 Interactive Labs · 15 Calculators · 6 Languages)</span>
+    <span><a href="../index.html">Labs Home</a> · <a href="index.html">All Calculators</a> · <a href="../study_pack.html">Free Study Pack</a> · <a href="../privacy.html">Privacy</a></span>
+  </footer>
+</main>
+<script defer src="calc_engine.js?v=1"></script>
+</body>
+</html>

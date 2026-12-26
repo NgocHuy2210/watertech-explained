@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Aeration Blower AOTR/SOTR, Airflow (Nm³/h) &amp; Shaft Power (kW) Calculator | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/blower-aeration-sotr-kw-calculator.html" />
+  <meta name="description" content="Calculate Actual &amp; Standard Oxygen Transfer Rate (AOTR/SOTR), fine-bubble diffuser airflow (Nm³/h), adiabatic blower shaft power (kW), and specific aeration energy (kWh/m³)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/blower-aeration-sotr-kw-calculator.html" />
+  <meta property="og:title" content="Aeration Blower AOTR/SOTR, Airflow (Nm³/h) &amp; Shaft Power (kW) Calculator | WaterTech Explained" />
+  <meta property="og:description" content="Calculate Actual &amp; Standard Oxygen Transfer Rate (AOTR/SOTR), fine-bubble diffuser airflow (Nm³/h), adiabatic blower shaft power (kW), and specific aeration energy (kWh/m³)." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=4" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Aeration Blower AOTR/SOTR, Airflow (Nm³/h) &amp; Shaft Power (kW) Calculator | WaterTech Explained" />
+  <meta name="twitter:description" content="Calculate Actual &amp; Standard Oxygen Transfer Rate (AOTR/SOTR), fine-bubble diffuser airflow (Nm³/h), adiabatic blower shaft power (kW), and specific aeration energy (kWh/m³)." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=4" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="calc_common.css?v=2" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Aeration Blower AOTR/SOTR, Airflow (Nm³/h) & Shaft Power (kW) Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/blower-aeration-sotr-kw-calculator.html", "description": "Calculate Actual & Standard Oxygen Transfer Rate (AOTR/SOTR), fine-bubble diffuser airflow (Nm³/h), adiabatic blower shaft power (kW), and specific aeration energy (kWh/m³).", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Engineering Calculators", "item": "https://watertechexplained.tech/tools/"}, {"@type": "ListItem", "position": 3, "name": "Aeration Blower AOTR/SOTR, Airflow (Nm³/h) & Shaft Power (kW) Calculator", "item": "https://watertechexplained.tech/tools/blower-aeration-sotr-kw-calculator.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why do blowers consume 60% of a wastewater plant's electricity?", "acceptedAnswer": {"@type": "Answer", "text": "Only ~10–15% of oxygen blown into wastewater actually dissolves (after accounting for depth, SOTE, and wastewater alpha factor), so compressing air against 4–5 m water head dominates plant kWh."}}, {"@type": "Question", "name": "What is the difference between AOTR and SOTR?", "acceptedAnswer": {"@type": "Answer", "text": "AOTR is actual oxygen transferred in real dirty wastewater at field temperature/DO; SOTR is the standardized clean-water 20°C rating manufacturers use to size blowers."}}, {"@type": "Question", "name": "Should I buy Roots blowers or Turbo blowers?", "acceptedAnswer": {"@type": "Answer", "text": "For small plants (< 1,500 m³/d), Roots blowers with VFD + N+1 standby are rugged and economical; above 3,000–5,000 m³/d, magnetic-bearing turbo blowers save 15–25% power."}}]}]}</script>
+</head>
+<body data-default-lang="en">
+<header class="topbar">
+  <div class="tb-group">
+    <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
+    <a class="tb-pill" href="index.html"><span class="t-en">← All 15 Calculators</span><span class="t-vi">← Tất cả 15 Công cụ tính</span></a>
+    <a class="tb-pill" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+  </div>
+  <div class="tb-group">
+    <button type="button" class="tb-pill" data-set-lang="en">EN</button>
+    <button type="button" class="tb-pill" data-set-lang="vi">VI</button>
+    <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
+    <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+    <a href="index.html"><span class="t-en">Engineering Calculators</span><span class="t-vi">Công cụ tính kỹ thuật</span></a> <span aria-hidden="true">/</span>
+    <span><span class="t-en">AERATION &amp; ENERGY OPEX</span><span class="t-vi">MÁY THỔI KHÍ &amp; NĂNG LƯỢNG</span></span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge"><span class="t-en">● FREE ONLINE CALCULATOR · AERATION &amp; ENERGY OPEX</span><span class="t-vi">● CÔNG CỤ TÍNH MIỄN PHÍ · MÁY THỔI KHÍ &amp; NĂNG LƯỢNG</span></div>
+    <h1><span class="t-en">Aeration Blower AOTR/SOTR, Airflow (Nm³/h) &amp; Shaft Power (kW) Calculator</span><span class="t-vi">Tính Lưu Lượng Máy Thổi Khí (Nm³/h), AOTR/SOTR &amp; Công Suất Điện (kW)</span></h1>
+    <p class="hero-sub"><span class="t-en">Calculate Actual &amp; Standard Oxygen Transfer Rate (AOTR/SOTR), fine-bubble diffuser airflow (Nm³/h), adiabatic blower shaft power (kW), and specific aeration energy (kWh/m³).</span><span class="t-vi">Tính nhu cầu oxy thực tế &amp; tiêu chuẩn (AOTR/SOTR), lưu lượng máy thổi khí đĩa tinh (Nm³/h), công suất trục đoạn nhiệt (kW) và suất tiêu hao điện năng (kWh/m³).</span></p>
+    <div class="formula-banner">AOTR = Q·(1.15·ΔBOD + 4.57·ΔNH₄)  |  SOTR = AOTR ÷ α  |  Air = SOTR ÷ (0.28 × SOTE)</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Calculator">
+    <div class="panel">
+      <h2><span class="t-en">⚙️ Design Inputs &amp; Quick Scenarios</span><span class="t-vi">⚙️ Thông số đầu vào &amp; Kịch bản mẫu</span></h2>
+      <div class="preset-row" role="group" aria-label="Presets"><button type="button" class="preset-btn active" data-preset="{&quot;flow&quot;: 500, &quot;bod_rem&quot;: 220, &quot;nh4_rem&quot;: 30, &quot;depth&quot;: 4.5, &quot;sote_m&quot;: 5.5, &quot;alpha&quot;: 0.55, &quot;eff&quot;: 0.68}">500 m³/d Fine-Bubble (4.5 m)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 500, &quot;bod_rem&quot;: 220, &quot;nh4_rem&quot;: 30, &quot;depth&quot;: 4.5, &quot;sote_m&quot;: 2.2, &quot;alpha&quot;: 0.75, &quot;eff&quot;: 0.65}">Coarse Bubble (High Power!)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 5000, &quot;bod_rem&quot;: 200, &quot;nh4_rem&quot;: 28, &quot;depth&quot;: 5.5, &quot;sote_m&quot;: 6.0, &quot;alpha&quot;: 0.58, &quot;eff&quot;: 0.74}">5,000 m³/d Municipal Plant</button></div>
+      <form id="wt-calc-form" data-calc="blower_aeration" novalidate>
+        <fieldset class="calc-fs">
+          <legend><span class="t-en">Enter Plant / Exam Values</span><span class="t-vi">Nhập số liệu trạm / bài toán</span></legend>
+          <div class="field-grid"><div class="field"><label for="f-flow"><span class="t-en">Flow Rate Q (m³/d)</span><span class="t-vi">Lưu lượng Q (m³/ngày)</span></label><input id="f-flow" name="flow" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="500" /></div>
+<div class="field"><label for="f-bod_rem"><span class="t-en">BOD₅ Removed (mg/L)</span><span class="t-vi">BOD₅ cần xử lý (mg/L)</span></label><input id="f-bod_rem" name="bod_rem" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="220" /></div>
+<div class="field"><label for="f-nh4_rem"><span class="t-en">NH₄⁺-N Nitrified (mg/L)</span><span class="t-vi">Amoni NH₄⁺-N nitrat hóa (mg/L)</span></label><input id="f-nh4_rem" name="nh4_rem" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="30" /></div>
+<div class="field"><label for="f-depth"><span class="t-en">Diffuser Submergence Depth (m)</span><span class="t-vi">Chiều sâu ngập đĩa khí (m)</span></label><input id="f-depth" name="depth" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="4.5" /></div>
+<div class="field"><label for="f-sote_m"><span class="t-en">Clean Water SOTE (%/m depth)</span><span class="t-vi">Hiệu suất hòa tan SOTE (%/m sâu)</span></label><input id="f-sote_m" name="sote_m" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="5.5" /><span class="hint"><span class="t-en">Fine bubble: 5–6.5%/m · Coarse: 2%/m</span><span class="t-vi">Đĩa tinh: 5–6.5%/m · Ống thô: ~2%/m</span></span></div>
+<div class="field"><label for="f-alpha"><span class="t-en">Field Alpha Correction Factor α</span><span class="t-vi">Hệ số hiệu chỉnh α thực tế</span></label><input id="f-alpha" name="alpha" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.55" /><span class="hint"><span class="t-en">Fine bubble in wastewater: 0.45–0.65</span><span class="t-vi">Nước thải thực tế đĩa tinh: 0.45–0.65</span></span></div>
+<div class="field"><label for="f-eff"><span class="t-en">Blower Wire-to-Air Efficiency</span><span class="t-vi">Hiệu suất tổng máy thổi khí</span></label><input id="f-eff" name="eff" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.68" /><span class="hint"><span class="t-en">Roots: 0.60–0.68 · Turbo: 0.75–0.82</span><span class="t-vi">Roots: 0.60–0.68 · Turbo: 0.75–0.82</span></span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc"><span class="t-en">Recalculate</span><span class="t-vi">Tính ngay</span></button>
+          <button type="button" class="btn-sec" id="calc-copy-btn"><span class="t-en">📋 Copy Result Summary</span><span class="t-vi">📋 Sao chép kết quả</span></button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2><span class="t-en">📊 Engineering Output &amp; Diagnostic Check</span><span class="t-vi">📊 Kết quả tính toán &amp; Cảnh báo vận hành</span></h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Calculating…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3><span class="t-en">🎬 See This Exact Physics Animated Live at 60fps</span><span class="t-vi">🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</span></h3>
+      <p><span class="t-en">Drag sliders and watch particles, hydraulics, and process responses live inside <strong>Lab #05: Aeration Blower VFD &amp; 10% Oxygen Tax</strong> — plus download our 100% Free Study Pack &amp; 60 MB Offline Android App.</span><span class="t-vi">Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #05: Điều khiển DO, Máy thổi khí VFD &amp; Chi phí điện</strong> — kèm bộ Study Pack ôn thi &amp; App Android chạy Offline 100%.</span></p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../simulations/aeration_vfd_lab.html"><span class="t-en">▶ Open Interactive Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a class="cta-btn gold" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Full Plant CAD &amp; BOQ</span><span class="t-vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</span></a>
+      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">📐 Worked Engineering Example &amp; Design Benchmarks</span><span class="t-vi">📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</span></h2>
+    <p><span class="t-en">A 500 m³/d plant removing 220 mg/L BOD and 30 mg/L NH₄-N needs AOTR = 195 kg O₂/d. Dividing by α = 0.55 gives SOTR = 355 kg/d. At 4.5 m depth (SOTE 24.8%), airflow is 213 Nm³/h requiring ~5.1 kW continuous blower power.</span><span class="t-vi">Trạm 500 m³/ngày xử lý 220 mg/L BOD và 30 mg/L NH₄-N cần AOTR = 195 kg O₂/ngày → quy đổi hệ số α = 0.55 ra SOTR = 355 kg/ngày → cần máy thổi khí ~213 Nm³/h (~5.1 kW trục).</span></p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap"><span class="t-en">Reference Design Criteria (Metcalf &amp; Eddy / WEF MOP 8 / TCVN 7957 / QCVN 2025)</span><span class="t-vi">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</span></caption>
+        <thead><tr><th>Parameter</th><th>Design Range</th><th>Engineering Note</th></tr></thead>
+        <tbody><tr><th>BOD Oxygen Demand</th><td class="mono" data-label="Design Range">1.1 – 1.2 kg O₂ / kg BOD₅</td><td data-label="Engineering Note">Higher at long SRT (endogenous respiration)</td></tr>
+<tr><th>Nitrification O₂ Demand</th><td class="mono" data-label="Design Range">4.57 kg O₂ / kg NH₄-N</td><td data-label="Engineering Note">Denitrification credits back 2.86 kg O₂/kg NO₃-N</td></tr>
+<tr><th>Oxygen in Dry Air</th><td class="mono" data-label="Design Range">0.28 kg O₂ / Nm³ air</td><td data-label="Engineering Note">21% O₂ by volume ≈ 23.2% by mass</td></tr>
+<tr><th>Aeration Share of Plant Power</th><td class="mono" data-label="Design Range">50% – 65% of total kWh</td><td data-label="Engineering Note">Biggest OPEX optimization lever via DO + VFD</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3><span class="t-en">⚠️ Common Field &amp; Licensing Exam Traps</span><span class="t-vi">⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</span></h3>
+    <ul class="t-en"><li>Forgetting the 4.57 kg O₂ per kg NH₄⁺-N nitrification demand — nitrogen often consumes MORE oxygen than BOD!</li><li>Using clean-water SOTE without the wastewater alpha factor (α ≈ 0.50–0.60) under-sizes blowers by nearly 2×!</li><li>Over-aerating to DO 4–5 mg/L wastes 25–40% of total plant electricity for zero extra BOD removal.</li></ul>
+    <ul class="t-vi"><li>Quên hệ số 4.57 kg O₂/kg NH₄-N của quá trình Nitrat hóa — lượng khí đốt cho Nitơ thường chiếm tới 35–45% tổng nhu cầu oxy!</li><li>Dùng SOTE nước sạch mà quên chia hệ số α (0.50–0.60) của nước thải thực tế khiến máy thổi khí bị chọn thiếu gần một nửa.</li><li>Thổi thừa DO lên 4–5 mg/L làm lãng phí 25–40% hóa đơn tiền điện toàn trạm.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">❓ Frequently Asked Engineering Questions</span><span class="t-vi">❓ Câu hỏi kỹ thuật thường gặp (FAQ)</span></h2>
+    <details class="faq"><summary>Why do blowers consume 60% of a wastewater plant&#x27;s electricity?</summary><p>Only ~10–15% of oxygen blown into wastewater actually dissolves (after accounting for depth, SOTE, and wastewater alpha factor), so compressing air against 4–5 m water head dominates plant kWh.</p></details>
+<details class="faq"><summary>What is the difference between AOTR and SOTR?</summary><p>AOTR is actual oxygen transferred in real dirty wastewater at field temperature/DO; SOTR is the standardized clean-water 20°C rating manufacturers use to size blowers.</p></details>
+<details class="faq"><summary>Should I buy Roots blowers or Turbo blowers?</summary><p>For small plants (&lt; 1,500 m³/d), Roots blowers with VFD + N+1 standby are rugged and economical; above 3,000–5,000 m³/d, magnetic-bearing turbo blowers save 15–25% power.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">🔗 Related Wastewater Engineering Calculators</span><span class="t-vi">🔗 Công cụ tính toán liên quan</span></h2>
+    <div class="related-grid"><a class="rel-link" href="alkalinity-nitrification-714-calculator.html"><span class="t-en">7.14 Alkalinity Consumption, Denitrification Recovery &amp; Soda Ash Dosing Calculator →</span><span class="t-vi">Tính Độ Kiềm Nitrat Hóa (7.14), Hồi Kiềm Anoxic (3.57) &amp; Châm Soda Ash →</span></a>
+<a class="rel-link" href="mbbr-media-fill-sizing-calculator.html"><span class="t-en">MBBR Media Fill Ratio (30–67%), Biofilm Surface Area &amp; Tank Sizing Calculator →</span><span class="t-vi">Tính Thể Tích Giá Thể MBBR, Độ Đầy (30–65%) &amp; Thể Tích Bể Phản Ứng →</span></a>
+<a class="rel-link" href="pump-npsh-water-hammer-vfd-calculator.html"><span class="t-en">Pump NPSHa Cavitation, Joukowsky Water Hammer (ΔP) &amp; VFD Affinity Calculator →</span><span class="t-vi">Tính Xâm Thực Bơm (NPSHa), Xung Áp Búa Nước Joukowsky &amp; Biến Tần VFD →</span></a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Free Engineering Workbench (27 Interactive Labs · 15 Calculators · 6 Languages)</span>
+    <span><a href="../index.html">Labs Home</a> · <a href="index.html">All Calculators</a> · <a href="../study_pack.html">Free Study Pack</a> · <a href="../privacy.html">Privacy</a></span>
+  </footer>
+</main>
+<script defer src="calc_engine.js?v=1"></script>
+</body>
+</html>

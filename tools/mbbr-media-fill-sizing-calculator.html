@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>MBBR Media Fill Ratio (30–67%), Biofilm Surface Area &amp; Tank Sizing Calculator | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/mbbr-media-fill-sizing-calculator.html" />
+  <meta name="description" content="Size Moving Bed Biofilm Reactor (MBBR) carrier volume (m³), protected biofilm surface area (m²), tank volume, and hydraulic retention time using SALR design criteria." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/mbbr-media-fill-sizing-calculator.html" />
+  <meta property="og:title" content="MBBR Media Fill Ratio (30–67%), Biofilm Surface Area &amp; Tank Sizing Calculator | WaterTech Explained" />
+  <meta property="og:description" content="Size Moving Bed Biofilm Reactor (MBBR) carrier volume (m³), protected biofilm surface area (m²), tank volume, and hydraulic retention time using SALR design criteria." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=4" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MBBR Media Fill Ratio (30–67%), Biofilm Surface Area &amp; Tank Sizing Calculator | WaterTech Explained" />
+  <meta name="twitter:description" content="Size Moving Bed Biofilm Reactor (MBBR) carrier volume (m³), protected biofilm surface area (m²), tank volume, and hydraulic retention time using SALR design criteria." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=4" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="calc_common.css?v=2" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "MBBR Media Fill Ratio (30–67%), Biofilm Surface Area & Tank Sizing Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/mbbr-media-fill-sizing-calculator.html", "description": "Size Moving Bed Biofilm Reactor (MBBR) carrier volume (m³), protected biofilm surface area (m²), tank volume, and hydraulic retention time using SALR design criteria.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Engineering Calculators", "item": "https://watertechexplained.tech/tools/"}, {"@type": "ListItem", "position": 3, "name": "MBBR Media Fill Ratio (30–67%), Biofilm Surface Area & Tank Sizing Calculator", "item": "https://watertechexplained.tech/tools/mbbr-media-fill-sizing-calculator.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the maximum fill ratio for MBBR media?", "acceptedAnswer": {"@type": "Answer", "text": "Never exceed 65–67% bulk media fill by tank volume. Above 67%, carriers lose fluidization space and pack against effluent retention screens."}}, {"@type": "Question", "name": "Does MBBR require Return Activated Sludge (RAS)?", "acceptedAnswer": {"@type": "Answer", "text": "Pure MBBR does not require RAS because biomass grows attached to floating HDPE carriers. However, IFAS hybrids combine suspended MLSS (with RAS) plus MBBR media."}}, {"@type": "Question", "name": "How much smaller is MBBR than conventional activated sludge?", "acceptedAnswer": {"@type": "Answer", "text": "Typically 50–70% smaller reactor volume (2–4 h HRT vs 6–8 h for CAS), making MBBR ideal for underground hotels and zero-land retrofits."}}]}]}</script>
+</head>
+<body data-default-lang="en">
+<header class="topbar">
+  <div class="tb-group">
+    <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
+    <a class="tb-pill" href="index.html"><span class="t-en">← All 15 Calculators</span><span class="t-vi">← Tất cả 15 Công cụ tính</span></a>
+    <a class="tb-pill" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+  </div>
+  <div class="tb-group">
+    <button type="button" class="tb-pill" data-set-lang="en">EN</button>
+    <button type="button" class="tb-pill" data-set-lang="vi">VI</button>
+    <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
+    <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
+    <a href="index.html"><span class="t-en">Engineering Calculators</span><span class="t-vi">Công cụ tính kỹ thuật</span></a> <span aria-hidden="true">/</span>
+    <span><span class="t-en">BIOFILM PROCESS DESIGN</span><span class="t-vi">THIẾT KẾ GIÁ THỂ MBBR</span></span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge"><span class="t-en">● FREE ONLINE CALCULATOR · BIOFILM PROCESS DESIGN</span><span class="t-vi">● CÔNG CỤ TÍNH MIỄN PHÍ · THIẾT KẾ GIÁ THỂ MBBR</span></div>
+    <h1><span class="t-en">MBBR Media Fill Ratio (30–67%), Biofilm Surface Area &amp; Tank Sizing Calculator</span><span class="t-vi">Tính Thể Tích Giá Thể MBBR, Độ Đầy (30–65%) &amp; Thể Tích Bể Phản Ứng</span></h1>
+    <p class="hero-sub"><span class="t-en">Size Moving Bed Biofilm Reactor (MBBR) carrier volume (m³), protected biofilm surface area (m²), tank volume, and hydraulic retention time using SALR design criteria.</span><span class="t-vi">Định cỡ thể tích giá thể di động MBBR (K1/K3/K5), diện tích bề mặt màng sinh học bảo vệ (m²), thể tích bể phản ứng ở độ đầy an toàn 30–65% và thời gian lưu HRT theo tải SALR.</span></p>
+    <div class="formula-banner">Area (m²) = BOD_rem (g/d) ÷ SALR  |  V_media = Area ÷ SSA  |  V_tank = V_media ÷ Fill%</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Calculator">
+    <div class="panel">
+      <h2><span class="t-en">⚙️ Design Inputs &amp; Quick Scenarios</span><span class="t-vi">⚙️ Thông số đầu vào &amp; Kịch bản mẫu</span></h2>
+      <div class="preset-row" role="group" aria-label="Presets"><button type="button" class="preset-btn active" data-preset="{&quot;flow&quot;: 500, &quot;bod_in&quot;: 240, &quot;bod_out&quot;: 25, &quot;ssa&quot;: 500, &quot;fill&quot;: 50, &quot;salr&quot;: 10}">Hotel Retrofit (500 m³/d · K1)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 500, &quot;bod_in&quot;: 240, &quot;bod_out&quot;: 25, &quot;ssa&quot;: 800, &quot;fill&quot;: 45, &quot;salr&quot;: 10}">High-SSA K5 Media (800 m²/m³)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 500, &quot;bod_in&quot;: 40, &quot;bod_out&quot;: 5, &quot;ssa&quot;: 500, &quot;fill&quot;: 55, &quot;salr&quot;: 1.2}">Nitrification Polishing (SALR 1.2)</button></div>
+      <form id="wt-calc-form" data-calc="mbbr_sizing" novalidate>
+        <fieldset class="calc-fs">
+          <legend><span class="t-en">Enter Plant / Exam Values</span><span class="t-vi">Nhập số liệu trạm / bài toán</span></legend>
+          <div class="field-grid"><div class="field"><label for="f-flow"><span class="t-en">Flow Rate Q (m³/d)</span><span class="t-vi">Lưu lượng Q (m³/ngày)</span></label><input id="f-flow" name="flow" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="500" /></div>
+<div class="field"><label for="f-bod_in"><span class="t-en">Influent BOD₅ (mg/L)</span><span class="t-vi">BOD₅ đầu vào (mg/L)</span></label><input id="f-bod_in" name="bod_in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="250" /></div>
+<div class="field"><label for="f-bod_out"><span class="t-en">Target Effluent BOD₅ (mg/L)</span><span class="t-vi">BOD₅ mục tiêu đầu ra (mg/L)</span></label><input id="f-bod_out" name="bod_out" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="25" /></div>
+<div class="field"><label for="f-ssa"><span class="t-en">Protected Surface Area SSA (m²/m³)</span><span class="t-vi">Diện tích bề mặt hiệu dụng SSA (m²/m³)</span></label><input id="f-ssa" name="ssa" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="500" /><span class="hint"><span class="t-en">K1 ≈ 500 · K3 ≈ 500 · K5 ≈ 800 m²/m³</span><span class="t-vi">K1/K3 ≈ 500 · K5 ≈ 800 m²/m³</span></span></div>
+<div class="field"><label for="f-fill"><span class="t-en">Media Fill Ratio (%)</span><span class="t-vi">Độ đầy giá thể trong bể (%)</span></label><input id="f-fill" name="fill" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="50" /><span class="hint"><span class="t-en">Max safe rolling limit: 60–67%</span><span class="t-vi">Giới hạn đảo trộn an toàn: ≤ 60–65%</span></span></div>
+<div class="field"><label for="f-salr"><span class="t-en">Design SALR (g BOD / m²·d)</span><span class="t-vi">Tải trọng bề mặt SALR (g/m²·ngày)</span></label><input id="f-salr" name="salr" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="10" /><span class="hint"><span class="t-en">BOD removal: 7–15 · Nitrification: 0.8–1.5</span><span class="t-vi">Khử BOD: 7–15 · Nitrat hóa: 0.8–1.5</span></span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc"><span class="t-en">Recalculate</span><span class="t-vi">Tính ngay</span></button>
+          <button type="button" class="btn-sec" id="calc-copy-btn"><span class="t-en">📋 Copy Result Summary</span><span class="t-vi">📋 Sao chép kết quả</span></button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2><span class="t-en">📊 Engineering Output &amp; Diagnostic Check</span><span class="t-vi">📊 Kết quả tính toán &amp; Cảnh báo vận hành</span></h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Calculating…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3><span class="t-en">🎬 See This Exact Physics Animated Live at 60fps</span><span class="t-vi">🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</span></h3>
+      <p><span class="t-en">Drag sliders and watch particles, hydraulics, and process responses live inside <strong>Lab #11: MBR vs. MBBR vs. CAS Head-to-Head</strong> — plus download our 100% Free Study Pack &amp; 60 MB Offline Android App.</span><span class="t-vi">Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #11: So sánh MBR, MBBR và CAS theo tải &amp; diện tích</strong> — kèm bộ Study Pack ôn thi &amp; App Android chạy Offline 100%.</span></p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../simulations/mbr_mbbr_cas_lab.html"><span class="t-en">▶ Open Interactive Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a class="cta-btn gold" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Full Plant CAD &amp; BOQ</span><span class="t-vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</span></a>
+      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">📐 Worked Engineering Example &amp; Design Benchmarks</span><span class="t-vi">📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</span></h2>
+    <p><span class="t-en">For 500 m³/d removing 225 mg/L BOD₅ (112.5 kg/d = 112,500 g/d) at SALR = 10 g/m²·d: required biofilm area = 11,250 m². Using K1 carriers (500 m²/m³) needs 22.5 m³ media; at 50% fill, the MBBR tank is just 45 m³ (HRT = 2.16 h — 3× smaller than CAS!).</span><span class="t-vi">Với 500 m³/ngày, xử lý 225 mg/L BOD₅ (112.5 kg/ngày) tại SALR = 10 g/m²·ngày: cần 11.250 m² màng sinh học. Dùng giá thể K1 (500 m²/m³) cần 22.5 m³ giá thể; ở độ đầy 50%, thể tích bể MBBR chỉ cần 45 m³ (HRT = 2.16 giờ — nhỏ hơn gấp 3 lần CAS!).</span></p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap"><span class="t-en">Reference Design Criteria (Metcalf &amp; Eddy / WEF MOP 8 / TCVN 7957 / QCVN 2025)</span><span class="t-vi">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</span></caption>
+        <thead><tr><th>Parameter</th><th>Design Range</th><th>Engineering Note</th></tr></thead>
+        <tbody><tr><th>Safe Fill Range</th><td class="mono" data-label="Design Range">30% – 60% (Max 67%)</td><td data-label="Engineering Note">Start at 40–50% to allow future capacity expansion</td></tr>
+<tr><th>BOD Removal SALR</th><td class="mono" data-label="Design Range">7 – 15 g BOD/m²·d</td><td data-label="Engineering Note">High-rate roughing up to 20–25 g/m²·d</td></tr>
+<tr><th>Nitrification SALR</th><td class="mono" data-label="Design Range">0.8 – 1.5 g NH₄-N/m²·d</td><td data-label="Engineering Note">Requires DO ≥ 3.0–4.0 mg/L inside biofilm</td></tr>
+<tr><th>Sieve Screen Slot Size</th><td class="mono" data-label="Design Range">0.6 × carrier diameter</td><td data-label="Engineering Note">316L stainless wedge-wire screens with air-knife</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3><span class="t-en">⚠️ Common Field &amp; Licensing Exam Traps</span><span class="t-vi">⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</span></h3>
+    <ul class="t-en"><li>Over-filling MBBR tanks above 65–67%: media locks up like a solid mass and ceases circulating, causing dead zones and sieve screen blinding.</li><li>Using total outer surface area instead of PROTECTED internal surface area (outer rims scour clean from carrier-to-carrier collisions!).</li><li>Skipping coarse/medium-bubble aeration grids: MBBR needs higher DO (3–4 mg/L for nitrification) and vigorous mixing energy to roll media.</li></ul>
+    <ul class="t-vi"><li>Đổ quá 65% thể tích bể: giá thể kẹt cứng không thể đảo trộn, tạo vùng chết và bít lưới chắn giá thể.</li><li>Tính theo diện tích toàn phần thay vì diện tích BẢO VỆ bên trong (vành ngoài va chạm liên tục nên màng sinh học bị mài mòn).</li><li>Bỏ qua song chắn rác tinh (≤ 3–6 mm) trước bể MBBR sẽ khiến rác/tóc cuốn bít lưới chắn giá thể.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">❓ Frequently Asked Engineering Questions</span><span class="t-vi">❓ Câu hỏi kỹ thuật thường gặp (FAQ)</span></h2>
+    <details class="faq"><summary>What is the maximum fill ratio for MBBR media?</summary><p>Never exceed 65–67% bulk media fill by tank volume. Above 67%, carriers lose fluidization space and pack against effluent retention screens.</p></details>
+<details class="faq"><summary>Does MBBR require Return Activated Sludge (RAS)?</summary><p>Pure MBBR does not require RAS because biomass grows attached to floating HDPE carriers. However, IFAS hybrids combine suspended MLSS (with RAS) plus MBBR media.</p></details>
+<details class="faq"><summary>How much smaller is MBBR than conventional activated sludge?</summary><p>Typically 50–70% smaller reactor volume (2–4 h HRT vs 6–8 h for CAS), making MBBR ideal for underground hotels and zero-land retrofits.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2><span class="t-en">🔗 Related Wastewater Engineering Calculators</span><span class="t-vi">🔗 Công cụ tính toán liên quan</span></h2>
+    <div class="related-grid"><a class="rel-link" href="blower-aeration-sotr-kw-calculator.html"><span class="t-en">Aeration Blower AOTR/SOTR, Airflow (Nm³/h) &amp; Shaft Power (kW) Calculator →</span><span class="t-vi">Tính Lưu Lượng Máy Thổi Khí (Nm³/h), AOTR/SOTR &amp; Công Suất Điện (kW) →</span></a>
+<a class="rel-link" href="lamella-clarifier-sor-sizing-calculator.html"><span class="t-en">60° Lamella Inclined-Plate Clarifier Area (Hazen), SOR &amp; PAC Dosing Calculator →</span><span class="t-vi">Tính Bể Lắng Tấm Nghiêng Lamella 60° (Hazen A_eff), SOR &amp; Liều PAC →</span></a>
+<a class="rel-link" href="qcvn-14-40-2025-lookup.html"><span class="t-en">QCVN 14:2025/BTNMT &amp; QCVN 40:2025/BTNMT Wastewater Limit Lookup &amp; Checker →</span><span class="t-vi">Tra Cứu Nhanh QCVN 14:2025/BTNMT &amp; QCVN 40:2025/BTNMT (Bỏ Hệ Số Kq/Kf) →</span></a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Free Engineering Workbench (27 Interactive Labs · 15 Calculators · 6 Languages)</span>
+    <span><a href="../index.html">Labs Home</a> · <a href="index.html">All Calculators</a> · <a href="../study_pack.html">Free Study Pack</a> · <a href="../privacy.html">Privacy</a></span>
+  </footer>
+</main>
+<script defer src="calc_engine.js?v=1"></script>
+</body>
+</html>
