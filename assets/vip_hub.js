@@ -205,6 +205,15 @@
       vipRoadmapNote: "🔥 Lock in the $12 Early Lifetime Pass today — automatically unlocks every new Pro release at $0 extra cost.",
       vipJoinBtn: "Grab Free 1-Page Formula Map →",
       vipBuyBtn: "Unlock WaterTech VIP ($12 Early Lifetime) →",
+      playBuyBtn: "🛒 Unlock WaterTech VIP via Google Play",
+      playRestoreBtn: "🔄 Restore Google Play Purchase",
+      playLoading: "Connecting to Google Play...",
+      playVerifying: "Verifying Google Play receipt...",
+      playSuccess: "🎉 Google Play VIP activated! Your cross-device VIP Key is saved below (works on up to 3 devices incl. Web):",
+      playRestoredNone: "No active Google Play VIP purchase found on this Google account.",
+      playCancelled: "Google Play checkout was cancelled.",
+      playPending: "Payment is pending in Google Play — tap Restore once confirmed.",
+      playNote: "Processed securely by Google Play Billing. Includes instant cross-device VIP Key (up to 3 devices).",
       vipHaveKeyBtn: "Already have a VIP Key?",
       keyLabel: "Enter your WaterTech VIP / Gumroad License Key",
       keyPlaceholder: "e.g. WTV1-XXXX-XXXX",
@@ -277,6 +286,15 @@
       vipJoinBtn: "Nhận bản đồ công thức miễn phí →",
       vipBuyVnBtn: "🇻🇳 Mua qua VietQR (249.000đ · Kích hoạt tự động) →",
       vipBuyBtn: "🌍 Hoặc thanh toán thẻ Visa / PayPal ($12 · Gumroad) →",
+      playBuyBtn: "🛒 Mở khóa WaterTech VIP qua Google Play",
+      playRestoreBtn: "🔄 Khôi phục giao dịch Google Play",
+      playLoading: "Đang kết nối Google Play...",
+      playVerifying: "Đang xác thực hóa đơn Google Play...",
+      playSuccess: "🎉 Đã kích hoạt VIP qua Google Play! Mã VIP Key đa thiết bị của bạn (dùng thêm trên Web/PC, tối đa 3 thiết bị):",
+      playRestoredNone: "Không tìm thấy giao dịch WaterTech VIP nào trên tài khoản Google này.",
+      playCancelled: "Bạn đã hủy phiên thanh toán Google Play.",
+      playPending: "Giao dịch đang chờ Google Play xác nhận — bấm Khôi phục ngay sau khi hoàn tất.",
+      playNote: "Thanh toán an toàn qua Google Play Billing. Tự động cấp kèm VIP Key dùng trên tối đa 3 thiết bị (cả Web/PC).",
       vipHaveKeyBtn: "Đã có mã VIP?",
       keyLabel: "Nhập mã WaterTech VIP / License Key của bạn",
       keyPlaceholder: "Ví dụ: WTV1-XXXX-XXXX",
@@ -347,6 +365,15 @@
       vipRoadmapNote: "🔥 Asegura hoy el pase vitalicio de $12 y recibe gratis todas las próximas herramientas Pro.",
       vipJoinBtn: "Obtener mapa gratis y lista VIP →",
       vipBuyBtn: "Obtener VIP Vitalicio ($12 pago único) →",
+      playBuyBtn: "🛒 Desbloquear VIP con Google Play",
+      playRestoreBtn: "🔄 Restaurar compra de Google Play",
+      playLoading: "Conectando con Google Play...",
+      playVerifying: "Verificando recibo de Google Play...",
+      playSuccess: "🎉 ¡VIP activado con Google Play! Tu clave multidispositivo (hasta 3 dispositivos):",
+      playRestoredNone: "No se encontró ninguna compra VIP activa en esta cuenta de Google.",
+      playCancelled: "Pago de Google Play cancelado.",
+      playPending: "Pago pendiente en Google Play — pulsa Restaurar al confirmarse.",
+      playNote: "Procesado con seguridad por Google Play Billing. Incluye clave VIP para hasta 3 dispositivos.",
       vipHaveKeyBtn: "¿Ya tienes una clave VIP?",
       keyLabel: "Introduce tu clave de licencia WaterTech VIP",
       keyPlaceholder: "ej. WTV1-XXXX-XXXX",
@@ -417,6 +444,15 @@
       vipRoadmapNote: "🔥 今$12の買切りパスを確保すると、今後リリースされるPro機能もすべて追加費用$0で利用できます。",
       vipJoinBtn: "無料マップ取得 & VIP先行登録 →",
       vipBuyBtn: "VIP買切りパスを入手 ($12) →",
+      playBuyBtn: "🛒 Google Play で VIP を解除",
+      playRestoreBtn: "🔄 Google Play 購入を復元",
+      playLoading: "Google Play に接続中...",
+      playVerifying: "Google Play 領収書を検証中...",
+      playSuccess: "🎉 Google Play VIP を有効化しました！マルチデバイス VIP キー（最大3台）：",
+      playRestoredNone: "この Google アカウントで有効な VIP 購入が見つかりません。",
+      playCancelled: "Google Play 決済がキャンセルされました。",
+      playPending: "Google Play で保留中です。完了後に復元をタップしてください。",
+      playNote: "Google Play Billing で安全に決済されます。最大3台のマルチデバイス VIP キーが付属します。",
       vipHaveKeyBtn: "VIPキーをお持ちですか？",
       keyLabel: "WaterTech VIP ライセンスキーを入力",
       keyPlaceholder: "例: WTV1-XXXX-XXXX",
@@ -487,8 +523,17 @@
       vipRoadmapNote: "🔥 立即锁定 $12 早鸟买断价，未来所有 Pro 新工具均 $0 自动升级。",
       vipJoinBtn: "领取免费公式图并加入候补 →",
       vipBuyBtn: "获取 VIP 终身密钥 ($12 早鸟价) →",
+      playBuyBtn: "🛒 通过 Google Play 解锁 VIP",
+      playRestoreBtn: "🔄 恢复 Google Play 购买记录",
+      playLoading: "正在连接 Google Play...",
+      playVerifying: "正在验证 Google Play 订单...",
+      playSuccess: "🎉 Google Play VIP 已激活！您的跨设备 VIP 密钥（最多支持 3 台设备）：",
+      playRestoredNone: "当前 Google 账号下未找到有效的 VIP 购买记录。",
+      playCancelled: "已取消 Google Play 支付。",
+      playPending: "Google Play 正在处理付款，确认后请点击恢复购买。",
+      playNote: "由 Google Play Billing 安全结算，自动附赠跨设备 VIP 密钥（支持 Web/PC 最多 3 台设备）。",
       vipHaveKeyBtn: "已有 VIP 密钥？",
-      keyLabel: "输入你的 WaterTech VIP / Gumroad 授权密钥",
+      keyLabel: "输入你的 WaterTech VIP 授权密钥",
       keyPlaceholder: "例如: WTV1-XXXX-XXXX",
       keyHint: "1 个 VIP 密钥支持 3 台设备（如笔记本 + 平板 + 手机）。退出登录会自动释放当前设备名额。",
       keyActivate: "激活 VIP 密钥",
@@ -557,6 +602,15 @@
       vipRoadmapNote: "🔥 ثبّت سعر الإطلاق $12 مدى الحياة الآن واحصل على جميع الأدوات القادمة مجاناً.",
       vipJoinBtn: "احصل على الخريطة المجانية ←",
       vipBuyBtn: "احصل على مفتاح VIP مدى الحياة ($12) ←",
+      playBuyBtn: "🛒 تفعيل VIP عبر Google Play",
+      playRestoreBtn: "🔄 استعادة مشتريات Google Play",
+      playLoading: "جارٍ الاتصال بـ Google Play...",
+      playVerifying: "جارٍ التحقق من إيصال Google Play...",
+      playSuccess: "🎉 تم تفعيل VIP عبر Google Play! مفتاح VIP متعدد الأجهزة (حتى 3 أجهزة):",
+      playRestoredNone: "لم يتم العثور على اشتراك VIP نشط على حساب Google هذا.",
+      playCancelled: "تم إلغاء الدفع عبر Google Play.",
+      playPending: "الدفع قيد الانتظار في Google Play — اضغط استعادة بعد التأكيد.",
+      playNote: "دفع آمن عبر Google Play Billing ويشمل مفتاح VIP لحتى 3 أجهزة.",
       vipHaveKeyBtn: "لديك مفتاح VIP بالفعل؟",
       keyLabel: "أدخل مفتاح ترخيص WaterTech VIP",
       keyPlaceholder: "مثال: WTV1-XXXX-XXXX",
@@ -1351,6 +1405,158 @@
       }, 3500);
     }
 
+    // ── Google Play Billing v7.1.1 integration (Play Store compliant) ──
+    let playProducts = [];
+    let playProductsLoaded = false;
+    let playBusy = false;
+    let playStatusMsg = "";
+    let playStatusOk = false;
+    let playPaidKey = "";
+
+    function isPlayStoreMode() {
+      try {
+        return Boolean(window.__WT_PLAY_SAFE__ || (window.top && window.top.__WT_PLAY_SAFE__));
+      } catch (_) {
+        return Boolean(window.__WT_PLAY_SAFE__);
+      }
+    }
+
+    function getPlayBillingApi() {
+      try {
+        if (window.WaterTechPlayBilling && typeof window.WaterTechPlayBilling.isAvailable === "function" && window.WaterTechPlayBilling.isAvailable()) {
+          return window.WaterTechPlayBilling;
+        }
+        if (window.top && window.top.WaterTechPlayBilling && typeof window.top.WaterTechPlayBilling.isAvailable === "function" && window.top.WaterTechPlayBilling.isAvailable()) {
+          return window.top.WaterTechPlayBilling;
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    async function ensurePlayProductsLoaded() {
+      const api = getPlayBillingApi();
+      if (!api || playProductsLoaded) return;
+      playProductsLoaded = true;
+      try {
+        const res = await api.getProducts(["watertech_vip_lifetime"], ["watertech_pro_annual", "watertech_pro_monthly"]);
+        if (res && Array.isArray(res.products) && res.products.length) {
+          playProducts = res.products;
+          if (backdrop.classList.contains("open") && activeTab === "vip") renderModal();
+        }
+      } catch (_) {}
+    }
+
+    async function verifyAndActivatePlayPurchase(purchase) {
+      const api = getPlayBillingApi();
+      const s = t();
+      const r = await fetch(ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "play_verify_purchase",
+          package_name: purchase.packageName || "tech.watertechexplained.mobile",
+          product_id: purchase.productId || "watertech_vip_lifetime",
+          product_type: purchase.productType || "inapp",
+          purchase_token: purchase.purchaseToken || "",
+          order_id: purchase.orderId || "",
+          device_id: getDeviceId(),
+          device_label: getDeviceLabel(),
+        }),
+      });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok && d && d.ok && d.pro_key) {
+        if (api && !purchase.isAcknowledged && purchase.purchaseToken) {
+          try { await api.acknowledge(purchase.purchaseToken); } catch (_) {}
+        }
+        if (Array.isArray(d.devices)) activeDevices = normalizeDevices(d.devices);
+        if (Number(d.max_devices) > 0) maxVipDevices = Number(d.max_devices);
+        saveOfflineVipGrace(d.pro_key);
+        activateProKeyLocally(d.pro_key, d.plan || "google_play_vip");
+        playPaidKey = d.pro_key;
+        playStatusOk = true;
+        playStatusMsg = s.playSuccess;
+        trackEvent("vip-google-play-paid");
+        return true;
+      }
+      playStatusOk = false;
+      playStatusMsg = (d && d.error) || "Google Play verification failed. Please retry.";
+      return false;
+    }
+
+    async function handlePlayPurchaseClick(productId, productType) {
+      const api = getPlayBillingApi();
+      const s = t();
+      if (!api || playBusy) return;
+      playBusy = true;
+      playStatusOk = false;
+      playStatusMsg = s.playLoading;
+      renderModal();
+      trackEvent("vip-google-play-click");
+      try {
+        const res = await api.purchase(productId || "watertech_vip_lifetime", productType || "inapp", getDeviceId());
+        if (res && res.type === "purchase_cancelled") {
+          playStatusOk = false;
+          playStatusMsg = s.playCancelled;
+        } else if (res && res.type === "already_owned") {
+          playBusy = false;
+          await handlePlayRestoreClick();
+          return;
+        } else if (res && res.type === "purchase_updated" && Array.isArray(res.purchases) && res.purchases.length) {
+          const p = res.purchases[0];
+          if (Number(p.purchaseState) === 2) {
+            playStatusOk = false;
+            playStatusMsg = s.playPending;
+          } else {
+            playStatusMsg = s.playVerifying;
+            renderModal();
+            await verifyAndActivatePlayPurchase(p);
+          }
+        } else {
+          playStatusOk = false;
+          playStatusMsg = (res && res.message) || "Google Play checkout could not start.";
+        }
+      } catch (e) {
+        playStatusOk = false;
+        playStatusMsg = (e && e.message) || "Google Play Billing error.";
+      }
+      playBusy = false;
+      renderModal();
+    }
+
+    async function handlePlayRestoreClick() {
+      const api = getPlayBillingApi();
+      const s = t();
+      if (!api || playBusy) return;
+      playBusy = true;
+      playStatusOk = false;
+      playStatusMsg = s.playVerifying;
+      renderModal();
+      try {
+        const res = await api.restore();
+        const list = (res && Array.isArray(res.purchases)) ? res.purchases : [];
+        if (!list.length) {
+          playStatusOk = false;
+          playStatusMsg = s.playRestoredNone;
+        } else {
+          let activated = false;
+          for (const p of list) {
+            if (await verifyAndActivatePlayPurchase(p)) {
+              activated = true;
+              break;
+            }
+          }
+          if (!activated && !playStatusMsg) {
+            playStatusMsg = s.playRestoredNone;
+          }
+        }
+      } catch (e) {
+        playStatusOk = false;
+        playStatusMsg = (e && e.message) || "Could not restore Google Play purchase.";
+      }
+      playBusy = false;
+      renderModal();
+    }
+
     function syncTopBtn() {
       const btn = document.getElementById("topbar-vip-btn");
       if (!btn) return;
@@ -1589,16 +1795,39 @@
                 : ""
             }
             <div class="wt-vm-actions">
-              ${
-                langNow === "vi"
-                  ? `<button class="wt-vm-primary gold" id="wt-vip-buy-vn-btn" type="button" style="margin-top:0;">${s.vipBuyVnBtn}</button>`
-                  : ""
-              }
-              ${
-                GUMROAD_URL
-                  ? `<a class="${langNow === "vi" ? "wt-vm-sec" : "wt-vm-primary gold"}" id="wt-vip-buy-btn" href="${GUMROAD_URL}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;${langNow === "vi" ? "flex:1 1 100%;" : ""}">${s.vipBuyBtn}</a>`
-                  : ""
-              }
+              ${(() => {
+                const playMode = isPlayStoreMode();
+                const playApi = getPlayBillingApi();
+                if (playMode && playApi) {
+                  ensurePlayProductsLoaded();
+                  const lifeProd = playProducts.find((p) => p.productId === "watertech_vip_lifetime");
+                  const annProd = playProducts.find((p) => p.productId === "watertech_pro_annual");
+                  const lifePrice = lifeProd && lifeProd.formattedPrice ? ` (${escHtml(lifeProd.formattedPrice)})` : "";
+                  const annBtnHtml = annProd && annProd.formattedPrice
+                    ? `<button class="wt-vm-sec" id="wt-play-buy-annual-btn" type="button" ${playBusy ? "disabled" : ""} style="flex:1 1 100%;">📅 ${escHtml(annProd.name || "Pro Annual")} (${escHtml(annProd.formattedPrice)})</button>`
+                    : "";
+                  const statusHtml = playStatusMsg
+                    ? `<div class="wt-vm-msg ${playStatusOk ? "ok" : "err"}" id="wt-play-status" style="flex:1 1 100%;margin-top:4px;">
+                        <div>${escHtml(playStatusMsg)}</div>
+                        ${playPaidKey ? `<div style="margin-top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><code style="color:#fde68a;font-size:13px;">${escHtml(playPaidKey)}</code><button type="button" class="wt-copy-btn" data-copy="${escHtml(playPaidKey)}">Copy</button></div>` : ""}
+                      </div>`
+                    : "";
+                  return `
+                    <button class="wt-vm-primary gold" id="wt-play-buy-btn" type="button" ${playBusy ? "disabled" : ""} style="margin-top:0;flex:1 1 100%;">${playBusy ? escHtml(s.playLoading) : `${escHtml(s.playBuyBtn)}${lifePrice}`}</button>
+                    ${annBtnHtml}
+                    <button class="wt-vm-sec" id="wt-play-restore-btn" type="button" ${playBusy ? "disabled" : ""}>${escHtml(s.playRestoreBtn)}</button>
+                    ${statusHtml}
+                    <div style="flex:1 1 100%;font-size:11.5px;color:#8fb1cc;margin-top:2px;">🔒 ${escHtml(s.playNote)}</div>
+                  `;
+                }
+                if (playMode) {
+                  return "";
+                }
+                return `
+                  ${langNow === "vi" ? `<button class="wt-vm-primary gold" id="wt-vip-buy-vn-btn" type="button" style="margin-top:0;">${s.vipBuyVnBtn}</button>` : ""}
+                  ${GUMROAD_URL ? `<a class="${langNow === "vi" ? "wt-vm-sec" : "wt-vm-primary gold"}" id="wt-vip-buy-btn" href="${GUMROAD_URL}" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;${langNow === "vi" ? "flex:1 1 100%;" : ""}">${s.vipBuyBtn}</a>` : ""}
+                `;
+              })()}
               <button class="wt-vm-sec" id="wt-vip-join-btn" type="button">${s.vipJoinBtn}</button>
               <button class="wt-vm-sec" id="wt-vip-open-builder" type="button">⚡ Process Builder →</button>
               <button class="wt-vm-sec" id="wt-vip-goto-key" type="button">${s.vipHaveKeyBtn}</button>
@@ -1821,6 +2050,18 @@
       const buyBtn = modal.querySelector("#wt-vip-buy-btn");
       if (buyBtn) {
         buyBtn.addEventListener("click", () => trackEvent("vip-buy-click"));
+      }
+      const playBuyBtn = modal.querySelector("#wt-play-buy-btn");
+      if (playBuyBtn) {
+        playBuyBtn.addEventListener("click", () => handlePlayPurchaseClick("watertech_vip_lifetime", "inapp"));
+      }
+      const playAnnualBtn = modal.querySelector("#wt-play-buy-annual-btn");
+      if (playAnnualBtn) {
+        playAnnualBtn.addEventListener("click", () => handlePlayPurchaseClick("watertech_pro_annual", "subs"));
+      }
+      const playRestoreBtn = modal.querySelector("#wt-play-restore-btn");
+      if (playRestoreBtn) {
+        playRestoreBtn.addEventListener("click", () => handlePlayRestoreClick());
       }
       const joinBtn = modal.querySelector("#wt-vip-join-btn");
       if (joinBtn) {

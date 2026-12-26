@@ -832,13 +832,20 @@ body.wt-field-mode .wt-set-action {
 }
 
 /* ── Google Play Store Safe Mode (Hides external Gumroad/PayOS checkout, keeps Enter VIP Key) ── */
-body.wt-play-safe #wt-vip-strip,
-body.wt-play-safe #vip-cta-banner,
-body.wt-play-safe [data-open-vip="vip"],
-body.wt-play-safe #cta-buy-btn,
-body.wt-play-safe .wt-vm-tab[data-tab="vip"],
-body.wt-play-safe .wt-vm-panel[data-panel="vip"],
-body.wt-play-safe a[href*="gumroad.com"] {
+/* Google Play Payments Policy: ALWAYS hide external checkout links inside Play Store builds.
+   When Google Play Billing (body.wt-play-billing) is active, keep VIP Benefits tab & strip visible
+   so users can purchase seamlessly via native Google Play Billing! */
+body.wt-play-safe a[href*="gumroad.com"],
+body.wt-play-safe #wt-vip-buy-btn,
+body.wt-play-safe #wt-vip-buy-vn-btn,
+body.wt-play-safe #cta-buy-btn {
+  display: none !important;
+}
+body.wt-play-safe:not(.wt-play-billing) #wt-vip-strip,
+body.wt-play-safe:not(.wt-play-billing) #vip-cta-banner,
+body.wt-play-safe:not(.wt-play-billing) [data-open-vip="vip"],
+body.wt-play-safe:not(.wt-play-billing) .wt-vm-tab[data-tab="vip"],
+body.wt-play-safe:not(.wt-play-billing) .wt-vm-panel[data-panel="vip"] {
   display: none !important;
 }
 

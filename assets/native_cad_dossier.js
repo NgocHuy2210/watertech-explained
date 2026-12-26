@@ -2217,7 +2217,8 @@
 
   function openVipModal() {
     var api = getVipApi();
-    var tab = window.__WT_PLAY_SAFE__ ? "key" : "vip";
+    var hasPlayBilling = Boolean(window.WaterTechPlayBilling && typeof window.WaterTechPlayBilling.isAvailable === "function" && window.WaterTechPlayBilling.isAvailable());
+    var tab = (window.__WT_PLAY_SAFE__ && !hasPlayBilling) ? "key" : "vip";
     if (api && typeof api.openModal === "function") {
       api.openModal(tab);
       return;

@@ -19,6 +19,13 @@
   }
 
   var isPlaySafe = Boolean(window.__WT_PLAY_SAFE__);
+  function hasPlayBilling() {
+    try {
+      return Boolean(window.WaterTechPlayBilling && typeof window.WaterTechPlayBilling.isAvailable === "function" && window.WaterTechPlayBilling.isAvailable());
+    } catch (_) {
+      return false;
+    }
+  }
   var RECENT_KEY = "wt_mobile_recent_labs_v1";
   var ROLE_KEY = "wt_user_role_v1";
   var FIELD_MODE_KEY = "wt_field_mode_v1";
@@ -86,7 +93,6 @@
       },
       labs: [
         "simulations/exam_math_intuition_lab.html",
-        "simulations/pipe_tank_head_math_lab.html",
         "simulations/aerotank_ecosystem.html",
         "simulations/alkalinity_nitrification_lab.html",
         "simulations/oxygen_zones_triad.html",
@@ -113,7 +119,6 @@
       },
       labs: [
         "simulations/custom_process_builder.html",
-        "simulations/pump_hammer_npsh_lab.html",
         "simulations/industrial_upgrade_5000_lab.html",
         "simulations/tank_tetris_retrofit_lab.html",
         "simulations/hydraulic_profile_lab.html",
@@ -141,7 +146,6 @@
       },
       labs: [
         "simulations/aerotank_ecosystem.html",
-        "simulations/pump_hammer_npsh_lab.html",
         "simulations/aeration_vfd_lab.html",
         "simulations/mbr_fouling_lab.html",
         "simulations/sludge_dewatering_lab.html",
@@ -208,6 +212,7 @@
     document.body.classList.add("wt-native-app");
     if (isIframe) document.body.classList.add("wt-in-iframe");
     if (isPlaySafe) document.body.classList.add("wt-play-safe");
+    if (hasPlayBilling()) document.body.classList.add("wt-play-billing");
     var path = (location.pathname || "").toLowerCase();
     if (path.indexOf("study_pack") !== -1) {
       document.body.classList.add("wt-page-studypack");
@@ -286,7 +291,7 @@
         widgetManual: "ℹ️ Nhấn giữ khoảng trống Màn hình chính → Tiện ích (Widgets) → chọn WaterTech Explained.",
         vipLbl: "Tài khoản thành viên VIP",
         vipActive: "★ VIP đã kích hoạt trên thiết bị này",
-        vipFree: isPlaySafe ? "Chế độ miễn phí · Nhập mã VIP của bạn để mở khóa" : "Chế độ miễn phí · Mở khóa 305+ thẻ RAG, Study Pack & 200 câu AI/ngày",
+        vipFree: (isPlaySafe && !hasPlayBilling()) ? "Chế độ miễn phí · Nhập mã VIP của bạn để mở khóa" : "Chế độ miễn phí · Mở khóa 305+ thẻ RAG, 3D CAD DXF & 200 câu AI/ngày",
         vipManage: "🔑 Nhập / Quản lý mã VIP",
         vipUnlock: "⚡ Mở khóa VIP",
         secLbl: "🛡️ Bảo mật Phần cứng & Quyền riêng tư",
@@ -371,7 +376,7 @@
       widgetManual: "ℹ️ Long-press your Home Screen → Widgets → choose WaterTech Explained.",
       vipLbl: "VIP Membership",
       vipActive: "★ VIP Active on this device",
-      vipFree: isPlaySafe ? "Free Edition · Enter your VIP key to unlock" : "Free Edition · Unlock 305+ RAG cards, Study Pack & 200 AI Q/day",
+      vipFree: (isPlaySafe && !hasPlayBilling()) ? "Free Edition · Enter your VIP key to unlock" : "Free Edition · Unlock 305+ RAG cards, 3D CAD DXF & 200 AI Q/day",
       vipManage: "🔑 Enter / Manage VIP Key",
       vipUnlock: "⚡ Unlock VIP",
       secLbl: "🛡️ Hardware Security & Privacy",
@@ -403,9 +408,9 @@
     };
   }
 
-  /* ── Play Store Safe Mode: redirect any openModal("vip") to "key" ── */
+  /* ── Play Store Safe Mode: redirect openModal("vip") to "key" ONLY when Play Billing is unavailable ── */
   function patchPlaySafeVipModal() {
-    if (!isPlaySafe) return;
+    if (!isPlaySafe || hasPlayBilling()) return;
     var tries = 0;
     var iv = setInterval(function () {
       tries++;
@@ -981,8 +986,8 @@
       '<div class="wt-set-group">' +
         '<div class="wt-set-label">' + t.vipLbl + '</div>' +
         '<div class="wt-set-meta" style="margin-bottom:9px;">' + (isVip ? t.vipActive : t.vipFree) + '</div>' +
-        '<div class="wt-set-actions-grid ' + (!isPlaySafe && !isVip ? "cols-2" : "cols-1") + '">' +
-          (!isPlaySafe && !isVip ? '<button type="button" class="wt-set-action gold" id="wt-set-vip-buy">' + t.vipUnlock + '</button>' : '') +
+        '<div class="wt-set-actions-grid ' + ((!isPlaySafe || hasPlayBilling()) && !isVip ? "cols-2" : "cols-1") + '">' +
+          ((!isPlaySafe || hasPlayBilling()) && !isVip ? '<button type="button" class="wt-set-action gold" id="wt-set-vip-buy">' + t.vipUnlock + '</button>' : '') +
           '<button type="button" class="wt-set-action secondary" id="wt-set-vip-key">' + t.vipManage + '</button>' +
         '</div>' +
       '</div>' +
