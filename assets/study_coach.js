@@ -1072,7 +1072,7 @@
           domain: mod.title.slice(0, 36),
           front: qd.q,
           options: qd.opts.slice(0, 4),
-          correct_idx: Number(q.ans) || 0,
+          correct_idx: Number(qd.ans) || 0,
           back: qd.exp,
           formula: "",
           source: "WaterTech Verified Study Pack",
@@ -1654,7 +1654,100 @@
       const now = Date.now();
       const cards = deck.cards || [];
       if (studyFilter === "all") return cards;
+      if (studyFilter === "weak") {
+        return cards.filter((c) => (Number(c.lapses) || 0) > 0 || (Number(c.ease) || 2.5) < 2.35);
+      }
       return cards.filter((c) => !c.dueAt || c.dueAt <= now);
+    }
+
+    function buildOfflineStarterDeck(lang) {
+      const vi = lang === "vi";
+      const sp = window.WT_STUDY_PACK_DATA || {};
+      const hand = Array.isArray(sp.handbook) ? sp.handbook : [];
+      const quiz = Array.isArray(sp.quiz) ? sp.quiz : [];
+      const cards = [];
+      // 12 core formula & design-trap concept cards from the 12 handbook modules
+      hand.forEach((m, i) => {
+        const loc = m[vi ? "vi" : "en"] || m.en || {};
+        const labFile = String(m.lab || "").split("/").pop().split("?")[0];
+        cards.push({
+          id: `off_m_${m.id || i}`,
+          day: (i % 6) + 1,
+          type: "concept",
+          domain: loc.title ? loc.title.slice(0, 40) : `Module ${i + 1}`,
+          front: vi
+            ? `Hãy tự nhớ lại công thức chuẩn & bẫy thiết kế của chuyên đề: ${loc.title || ""}`
+            : `Recall the core formula, design range & classic exam trap for: ${loc.title || ""}`,
+          back: `${loc.ranges || ""}\n\n${loc.trap || ""}`.trim(),
+          formula: loc.formula || "",
+          source: vi ? "Sổ tay 12 Chuyên đề WaterTech · Metcalf & Eddy" : "WaterTech 12-Module Handbook · Metcalf & Eddy",
+          lab_file: labFile || "exam_math_intuition_lab.html",
+          lab_title: loc.labLabel || (vi ? "Mở Lab minh họa" : "Interactive Lab"),
+          note: "",
+          dueAt: 0,
+          intervalDays: 0,
+          ease: 2.5,
+          reps: 0,
+          lapses: 0,
+        });
+      });
+      // 24 stratified high-yield MCQ trap/case cards (6 per tier t1..t4)
+      ["t1", "t2", "t3", "t4"].forEach((tk, ti) => {
+        const sub = quiz.filter((q) => (q.tier || "t2") === tk).slice(0, 6);
+        sub.forEach((q, qi) => {
+          const loc = q[vi ? "vi" : "en"] || q.en || {};
+          cards.push({
+            id: `off_q_${q.id || (ti * 6 + qi)}`,
+            day: ti + 3,
+            type: qi % 2 === 0 ? "trap" : "case",
+            domain: vi
+              ? (["Cấp 1 · Nền tảng", "Cấp 2 · Bậc 1–2", "Cấp 3 · Bậc 3–4", "Cấp 4 · Thiết kế"][ti])
+              : (["Tier 1 · Core", "Tier 2 · Grade 1–2", "Tier 3 · Grade 3–4", "Tier 4 · FE/PE Design"][ti]),
+            front: loc.q || "",
+            options: Array.isArray(loc.opts) ? loc.opts.slice(0, 4) : [],
+            correct_idx: Number(loc.ans) || 0,
+            back: loc.exp || "",
+            formula: "",
+            source: vi ? "Ngân hàng 120 Câu WaterTech (Offline)" : "WaterTech 120Q Exam Bank (Offline)",
+            lab_file: "",
+            lab_title: "",
+            note: "",
+            dueAt: 0,
+            intervalDays: 0,
+            ease: 2.5,
+            reps: 0,
+            lapses: 0,
+          });
+        });
+      });
+      return {
+        id: `deck_offline_core_${vi ? "vi" : "en"}`,
+        title: vi
+          ? "⚡ Bộ 36 Thẻ SRS Cốt Lõi: Công Thức & Bẫy Thi 4 Cấp (Offline)"
+          : "⚡ Built-in 36-Card Core Formulas & 4-Tier Exam Traps (Offline)",
+        topic: vi ? "Trọn bộ 12 công thức chuẩn & 24 bẫy thi 4 cấp độ (chạy 100% offline)" : "12 core formulas & 24 4-tier exam traps (100% offline)",
+        goal: "exam",
+        lang: vi ? "vi" : "en",
+        days: 6,
+        mins_per_day: 10,
+        modules: [],
+        cards,
+        masteryBest: 0,
+        createdAt: Date.now(),
+        updatedAt: Date.now(),
+      };
+    }
+
+    function openOfflineStarterDeck() {
+      const lang = getLang();
+      const targetId = `deck_offline_core_${lang === "vi" ? "vi" : "en"}`;
+      let existing = state.decks.find((d) => d.id === targetId);
+      if (!existing) {
+        existing = buildOfflineStarterDeck(lang);
+        state.decks.unshift(existing);
+        scheduleCloudSave();
+      }
+      openDeckForStudy(existing.id, "due");
     }
 
     function openDeckForStudy(deckId, filterMode) {
@@ -1864,6 +1957,7 @@
             </div>
             <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;">
               <button type="button" class="btn btn-gold" id="sc-gen-plan-btn" ${busyMsg ? "disabled" : ""}>${esc(busyMsg || s.genPlanBtn)}</button>
+              <button type="button" class="btn btn-ok" id="sc-load-offline-deck">${esc(lang === "vi" ? "⚡ Mở ngay 36 Thẻ SRS Cốt Lõi (100% Offline)" : "⚡ Load Built-in 36-Card Core SRS Deck (Offline)")}</button>
               ${!vip ? `<span style="font-size:12px;color:var(--muted);">${esc(s.freeCapNote)}</span>` : ""}
             </div>
             ${statusBanner.text ? `<div class="sc-msg ${statusBanner.type}">${esc(statusBanner.text)}</div>` : ""}
@@ -1902,7 +1996,10 @@
           mainHtml = `
             <div class="sc-card mod-card" style="text-align:center;padding:28px;">
               <p style="color:var(--muted);margin-bottom:12px;">${esc(s.emptyDecks)}</p>
-              <button type="button" class="btn btn-gold" id="sc-goto-builder">${esc(s.newPlanTab)}</button>
+              <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+                <button type="button" class="btn btn-ok" id="sc-load-offline-deck">${esc(lang === "vi" ? "⚡ Mở ngay 36 Thẻ SRS Cốt Lõi (Offline)" : "⚡ Load 36-Card Core SRS Deck (Offline)")}</button>
+                <button type="button" class="btn btn-gold" id="sc-goto-builder">${esc(s.newPlanTab)}</button>
+              </div>
             </div>
           `;
         } else {
@@ -1935,6 +2032,7 @@
       } else if (view === "study" && activeDeck) {
         const now = Date.now();
         const dueCount = (activeDeck.cards || []).filter((c) => !c.dueAt || c.dueAt <= now).length;
+        const weakCount = (activeDeck.cards || []).filter((c) => (Number(c.lapses) || 0) > 0 || (Number(c.ease) || 2.5) < 2.35).length;
         const queue = getStudyQueue(activeDeck);
         if (currentCardIdx >= queue.length) currentCardIdx = 0;
         const card = queue[currentCardIdx] || null;
@@ -2060,6 +2158,7 @@
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <button type="button" class="sc-subbtn ${studyFilter === "due" && !showList ? "active" : ""}" id="sc-filt-due">${esc(s.filterDue(dueCount))}</button>
+              ${weakCount > 0 ? `<button type="button" class="sc-subbtn ${studyFilter === "weak" && !showList ? "active" : ""}" id="sc-filt-weak" style="color:var(--err);">${lang === "vi" ? `🔴 Hay nhầm (${weakCount})` : `🔴 Weak (${weakCount})`}</button>` : ""}
               <button type="button" class="sc-subbtn ${studyFilter === "all" && !showList ? "active" : ""}" id="sc-filt-all">${esc(s.filterAll(activeDeck.cards.length))}</button>
               <button type="button" class="btn" id="sc-toggle-list" style="padding:6px 10px;font-size:12px;">${esc(s.listToggleBtn)}</button>
               <button type="button" class="btn" id="sc-open-manual" style="padding:6px 10px;font-size:12px;">${esc(s.addCardBtn)}</button>
@@ -2323,6 +2422,10 @@
       if (minsSel) minsSel.addEventListener("change", () => { draftMins = Number(minsSel.value) || 10; });
       const genBtn = root.querySelector("#sc-gen-plan-btn");
       if (genBtn) genBtn.addEventListener("click", handleGeneratePlan);
+      const offDeckBtn = root.querySelector("#sc-load-offline-deck");
+      if (offDeckBtn) offDeckBtn.addEventListener("click", openOfflineStarterDeck);
+      const filtWeak = root.querySelector("#sc-filt-weak");
+      if (filtWeak) filtWeak.addEventListener("click", () => { studyFilter = "weak"; showList = false; currentCardIdx = 0; cardRevealed = false; selectedMcqIdx = -1; render(); });
 
       // Review plan events
       root.querySelectorAll("[data-toggle-day]").forEach((btn) => {

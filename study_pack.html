@@ -6,18 +6,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WaterTech Visual Study Pack &amp; Interactive Exam Simulator — WaterTech Explained</title>
   <link rel="canonical" href="https://watertechexplained.tech/study_pack.html" />
-  <meta name="description" content="Complete Wastewater Math &amp; Process Design Study Pack: 12 visual formula &amp; trap modules, 25 worked step-by-step problems, 25-question scored exam simulator, and 6 offline engineering calculators." />
+  <meta name="description" content="Complete Wastewater Math &amp; Process Design Study Pack: 12 visual formula &amp; trap modules, 25 worked step-by-step problems, 120-question 4-tier scored exam bank, SM-2 SRS flashcards, and 6 offline engineering calculators — 100% free." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="WaterTech Explained" />
   <meta property="og:url" content="https://watertechexplained.tech/study_pack.html" />
-  <meta property="og:title" content="WaterTech Visual Study Pack — 12 Modules, 25 Worked Traps, Timed Mock Exam &amp; 6 Calculators" />
-  <meta property="og:description" content="Master wastewater operator exams and process design: printable 12-module formula handbook, 25 worked trap problems, 25Q timed mock exam, and 6 offline field calculators." />
+  <meta property="og:title" content="WaterTech Visual Study Pack — 12 Modules, 25 Worked Traps, 120Q Tiered Exam &amp; 6 Calculators" />
+  <meta property="og:description" content="Master wastewater operator &amp; FE/PE WRE exams: printable 12-module formula handbook, 25 worked trap problems, 120Q 4-tier timed mock exam, offline SRS flashcards, and 6 pocket calculators — 100% free." />
   <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=2" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="WaterTech Visual Study Pack &amp; Interactive Exam Simulator" />
-  <meta name="twitter:description" content="12 printable formula modules, 25 worked exam traps, 25Q timed mock exam, and 6 offline wastewater engineering calculators." />
+  <meta name="twitter:title" content="WaterTech Visual Study Pack &amp; 120-Question Tiered Exam Simulator" />
+  <meta name="twitter:description" content="12 printable formula modules, 25 worked exam traps, 120Q 4-tier timed exam simulator, offline SRS cards, and 6 wastewater engineering calculators — 100% free." />
   <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=2" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -616,6 +616,112 @@
       background: linear-gradient(90deg, #0ea5e9, #10b981);
       transition: width 0.25s ease;
     }
+    /* Semantic <progress> bar styled per Modern Web Guidance */
+    progress.wt-prog {
+      appearance: none;
+      border: 0 solid;
+      overflow: clip;
+      display: block;
+      inline-size: 100%;
+      block-size: 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.16);
+      margin-bottom: 14px;
+    }
+    progress.wt-prog::-webkit-progress-bar {
+      background: transparent;
+    }
+    progress.wt-prog::-webkit-progress-value {
+      background: linear-gradient(90deg, #0ea5e9, #10b981);
+      border-radius: 999px;
+      transition: inline-size 0.25s ease;
+    }
+    progress.wt-prog::-moz-progress-bar {
+      background: linear-gradient(90deg, #0ea5e9, #10b981);
+      border-radius: 999px;
+      transition: inline-size 0.25s ease;
+    }
+    .tier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .tier-pill {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .tier-pill:hover { border-color: var(--accent); }
+    .tier-pill[aria-pressed="true"] {
+      background: var(--accent-strong);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .tier-pill .tp-cnt {
+      font-family: var(--mono);
+      font-size: 11px;
+      opacity: 0.88;
+    }
+    .mastery-panel {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 13px 15px;
+      margin-bottom: 15px;
+    }
+    .mastery-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .tier-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+    @media (max-width: 780px) {
+      .tier-mini-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .tier-mini-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 9px;
+      font-size: 11.5px;
+    }
+    .tier-mini-box progress.wt-prog {
+      block-size: 5px;
+      margin: 5px 0 0;
+    }
+    .tier-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.14);
+      border: 1px solid rgba(14, 165, 233, 0.4);
+      color: var(--accent);
+    }
     .quiz-q {
       font-size: 16.5px;
       font-weight: 800;
@@ -1077,7 +1183,7 @@
       <div class="hero-stats">
         <div class="stat-chip"><strong id="st-mods">12</strong><span id="st-mods-lbl">Chuyên đề</span></div>
         <div class="stat-chip"><strong id="st-probs">25</strong><span id="st-probs-lbl">Bài giải bẫy</span></div>
-        <div class="stat-chip"><strong id="st-quiz">25</strong><span id="st-quiz-lbl">Câu thi thử</span></div>
+        <div class="stat-chip"><strong id="st-quiz">120</strong><span id="st-quiz-lbl">Câu thi thử</span></div>
         <div class="stat-chip"><strong id="st-calcs">6</strong><span id="st-calcs-lbl">Máy tính nhanh</span></div>
       </div>
     </section>
@@ -1150,10 +1256,10 @@
     </section>
   </main>
 
-  <script src="assets/study_pack_data.js?v=4"></script>
+  <script src="assets/study_pack_data.js?v=5"></script>
   <script src="assets/i18n.js?v=50" defer></script>
-  <script src="assets/vip_hub.js?v=38" defer></script>
-  <script src="assets/study_coach.js?v=9" defer></script>
+  <script src="assets/vip_hub.js?v=39" defer></script>
+  <script src="assets/study_coach.js?v=10" defer></script>
   <script src="assets/watertech_chat.js?v=46" defer></script>
   <script>
     (function () {
@@ -1179,10 +1285,10 @@
           mapBtn: "📄 Bản đồ 1 trang",
           printBtn: "🖨️ In / Lưu PDF",
           kicker: "🎓 WATERTECH STUDY PACK · 100% MIỄN PHÍ CHO SINH VIÊN & KỸ SƯ",
-          title: "Sổ Tay Công Thức, 25 Bẫy Thi & Phòng Thi Thử XLNT",
-          sub: "Trọn bộ 12 chuyên đề công thức cốt lõi, 25 bài toán bẫy thi có lời giải từng bước, đề thi thử 25 câu chấm điểm ngay, 6 máy tính kỹ thuật offline & xuất in PDF A4 — hoàn toàn miễn phí.",
-          stMods: "Chuyên đề", stProbs: "Bài giải bẫy", stQuiz: "Câu thi thử", stCalcs: "Máy tính", stKb: "Thẻ Deep RAG",
-          tabs: ["🧭 Lộ trình & Card tự học", "📘 Sổ tay 12 Chuyên đề", "🧠 25 Bài toán Bẫy thi", "🎯 Thi thử chấm điểm", "🧮 6 Máy tính Offline"],
+          title: "Sổ Tay Công Thức, 25 Bẫy Thi & Ngân Hàng 120 Câu Thi Thử XLNT",
+          sub: "Trọn bộ 12 chuyên đề công thức cốt lõi, 25 bài toán bẫy thi có lời giải từng bước, ngân hàng 120 câu thi thử 4 cấp độ (ĐH Môi trường, Vận hành Bậc 1–4, FE/PE), thẻ SRS & 6 máy tính offline — 100% miễn phí.",
+          stMods: "Chuyên đề", stProbs: "Bài giải bẫy", stQuiz: "Câu thi thử (4 cấp)", stCalcs: "Máy tính", stKb: "Thẻ Deep RAG",
+          tabs: ["🧭 Lộ trình & Card SRS", "📘 Sổ tay 12 Chuyên đề", "🧠 25 Bài toán Bẫy thi", "🎯 Ngân hàng 120 Câu thi", "🧮 6 Máy tính Offline"],
           vipActive: "⭐ VIP Pro Đang Bật",
           vipPreview: "🎓 Học & In PDF Miễn Phí · ⚡ VIP Pro",
           modFreeNote: "🎓 Mở miễn phí 100% trọn bộ 12/12 chuyên đề, 25 bài giải bẫy & in/lưu PDF A4 sắc nét cho sinh viên và kỹ sư.",
@@ -1203,15 +1309,33 @@
           lockKeyBtn: "🔑 Nhập mã VIP",
           calcNote: "🎓 Miễn phí trọn bộ 6/6 máy tính kỹ thuật — chạy 100% offline ngay trên điện thoại ngoài công trường & phòng học.",
           ctaTitle: "⚡ Bộ Ôn Thi & In PDF Miễn Phí Mãi Mãi — Cần Công Cụ Thiết Kế & Công Trường? Xem VIP Pro",
-          ctaDesc: "Toàn bộ 12 chuyên đề, 25 bẫy thi, đề 25 câu, 6 máy tính & in PDF A4 đều miễn phí cho sinh viên. Nâng cấp VIP (249.000đ / $12 trọn đời) khi cần xuất 8 bản vẽ PDF khung tên TCVN, AutoCAD .DXF 7 layer, Dự toán BOQ, 200 câu AI/ngày & AI Pro Offline hầm bơm.",
+          ctaDesc: "Toàn bộ 12 chuyên đề, 25 bẫy thi, ngân hàng 120 câu thi 4 cấp độ, 6 máy tính & in PDF A4 đều miễn phí cho sinh viên. Nâng cấp VIP (249.000đ / $12 trọn đời) khi cần xuất 8 bản vẽ PDF khung tên TCVN, AutoCAD .DXF 7 layer, Dự toán BOQ, 200 câu AI/ngày & AI Pro Offline hầm bơm.",
           ctaBuy: "⚡ Xem quyền lợi VIP Pro →",
           ctaKey: "🔑 Nhập mã VIP",
-          quizQuickTitle: "⚡ Thi thử nhanh (5 câu · Miễn phí)",
-          quizQuickDesc: "Kiểm tra nhanh 5 câu kinh điển (tải lượng, quy tắc 7,14, lắng cát 0,3 m/s, giảm thể tích bùn 20×, Anoxic vs Anaerobic). Chấm điểm & giải thích ngay.",
-          quizQuickBtn: "Bắt đầu 5 câu miễn phí →",
-          quizFullTitle: "🏆 Đề thi Tổng hợp Đầy đủ (25 câu · 30 phút · Miễn phí)",
-          quizFullDesc: "Mô phỏng kỳ thi sát hạch vận hành & thiết kế XLNT (25 câu đầy đủ 6 mảng, có đồng hồ đếm ngược, phân tích điểm mạnh/yếu từng mảng và chế độ làm lại câu sai — miễn phí 100%).",
+          tiers: {
+            all: "🌐 Tất cả 4 Cấp độ",
+            t1: "🎓 Cấp 1: ĐH Môi trường & QCVN 2025",
+            t2: "🔧 Cấp 2: Vận hành Bậc 1–2",
+            t3: "⚙️ Cấp 3: Vận hành Bậc 3–4",
+            t4: "📐 Cấp 4: FE/PE & Thiết kế Nhà máy",
+          },
+          tierShort: { t1: "Cấp 1 · ĐH & QCVN", t2: "Cấp 2 · Bậc 1–2", t3: "Cấp 3 · Bậc 3–4", t4: "Cấp 4 · Thiết kế" },
+          masteryTitle: (m, t) => `📊 Tiến độ làm chủ ngân hàng đề (Offline): ${m} / ${t} câu`,
+          drillMissedBtn: (n) => `🔁 Luyện ngay ${n} câu hay sai`,
+          resetMasteryBtn: "↺ Đặt lại tiến độ",
+          resetMasteryConfirm: "Xóa tiến độ luyện đề đã lưu trên máy này?",
+          quizQuickTitle: "⚡ Luyện nhanh (10 câu ngẫu nhiên · Miễn phí)",
+          quizQuickDesc: "Rút ngẫu nhiên 10 câu từ cấp độ đang chọn, không giới hạn thời gian — chấm điểm và hiện lời giải từng bước ngay lập tức.",
+          quizQuickBtn: "Bắt đầu 10 câu nhanh →",
+          quizFullTitle: "🎯 Đề thi Chuẩn bấm giờ (25 câu · 30 phút · Miễn phí)",
+          quizFullDesc: "Rút ngẫu nhiên 25 câu đúng cấu trúc kỳ thi sát hạch (có đồng hồ 30 phút, phân tích điểm mạnh/yếu từng mảng và chế độ làm lại câu sai).",
           quizFullBtn: "Bắt đầu Đề 25 câu (30 phút) →",
+          quizEndurTitle: (n, mins) => `🏆 Đề Thi Thử Sức Bền (${n} câu · ${mins} phút · Miễn phí)`,
+          quizEndurDesc: (n) => `Đề thi mô phỏng cường độ cao (${n} câu rút ngẫu nhiên) để rèn phản xạ tính nhanh công thức, bẫy đơn vị và xử lý sự cố.`,
+          quizEndurBtn: (n, mins) => `Bắt đầu Đề ${n} câu (${mins} phút) →`,
+          quizBankTitle: (n) => `📚 Quét Trọn Bộ Cấp Độ (${n} câu · Không bấm giờ)`,
+          quizBankDesc: (n) => `Luyện hệ thống toàn bộ ${n} câu thuộc cấp độ đang chọn (tự động lưu câu đã làm chủ trên máy để học tiếp bất cứ lúc nào).`,
+          quizBankBtn: (n) => `Luyện trọn bộ ${n} câu →`,
           quizBest: "Điểm cao nhất của bạn:",
           quizNoBest: "Chưa có lượt thi nào",
           quizQuestionOf: (i, n) => `Câu ${i} / ${n}`,
@@ -1230,10 +1354,10 @@
           mapBtn: "📄 1-Page Map",
           printBtn: "🖨️ Print / Save PDF",
           kicker: "🎓 WATERTECH STUDY PACK · 100% FREE FOR STUDENTS & ENGINEERS",
-          title: "Wastewater Math Visual Study Pack & Interactive Exam Simulator",
-          sub: "Complete 12-module formula & design-trap handbook, 25 worked step-by-step operator/FE exam problems, 25-question timed mock exam, 6 offline pocket calculators & clean A4 PDF print — 100% free.",
+          title: "Wastewater Math Visual Study Pack & 120-Question Tiered Exam Bank",
+          sub: "Complete 12-module formula & design-trap handbook, 25 worked step-by-step problems, 120-question 4-tier exam simulator (Core, Grade 1–2, Grade 3–4, FE/PE WRE), offline SRS cards & 6 pocket calculators — 100% free.",
           stMods: "Modules", stProbs: "Worked Traps", stQuiz: "Exam Questions", stCalcs: "Calculators",
-          tabs: ["🧭 AI Study Roadmap & Cards", "📘 12-Module Handbook", "🧠 25 Worked Traps", "🎯 Scored Mock Exam", "🧮 6 Offline Calculators"],
+          tabs: ["🧭 Study Roadmap & SRS", "📘 12-Module Handbook", "🧠 25 Worked Traps", "🎯 120Q Tiered Exam", "🧮 6 Offline Calculators"],
           vipActive: "⭐ VIP Pro Active",
           vipPreview: "🎓 Free Study & PDF · ⚡ VIP Pro",
           modFreeNote: "🎓 100% Free for students & operators — all 12/12 handbook modules, 25 worked traps & clean A4 PDF print/save unlocked.",
@@ -1254,15 +1378,33 @@
           lockKeyBtn: "🔑 Enter VIP Key",
           calcNote: "🎓 All 6/6 offline engineering calculators are 100% free — runs in browser & mobile with zero signal.",
           ctaTitle: "⚡ Study Pack & PDF Are Free Forever — Need Pro Plant Design & Field AI?",
-          ctaDesc: "All 12 modules, 25 worked traps, 25Q exam, 6 calculators & A4 PDF printing are 100% free for students. Upgrade to VIP Pro ($12 Lifetime) for 8-Sheet CAD PDF + 7-Layer AutoCAD .DXF + BOQ, 200 AI Q/day & Offline AI Pro.",
+          ctaDesc: "All 12 modules, 25 worked traps, 120-question 4-tier exam bank, 6 calculators & A4 PDF printing are 100% free forever. Upgrade to VIP Pro ($12 Lifetime) for 8-Sheet CAD PDF + 7-Layer AutoCAD .DXF + BOQ, 200 AI Q/day & Offline AI Pro.",
           ctaBuy: "⚡ Explore VIP Pro →",
           ctaKey: "🔑 Enter VIP Key",
-          quizQuickTitle: "⚡ Quick Diagnostic Quiz (5 Questions · Free)",
-          quizQuickDesc: "Test yourself on 5 classic operator exam traps (8.34 Davidson Pie, 7.14 Alkalinity, 0.3 m/s Grit, 20× Dewatering, Anoxic vs. Anaerobic) with instant explanations.",
-          quizQuickBtn: "Start Free 5-Question Quiz →",
-          quizFullTitle: "🏆 Full Grade 1–4 / FE Mock Exam (25 Questions · 30 Min · Free)",
-          quizFullDesc: "Complete 25-question timed exam across all 6 wastewater engineering domains with per-topic score breakdown and 'Retry Missed Questions Only' drill mode — 100% free.",
-          quizFullBtn: "Start Full 25-Question Exam →",
+          tiers: {
+            all: "🌐 All 4 Tiers",
+            t1: "🎓 Tier 1: Core & Standards",
+            t2: "🔧 Tier 2: Operator Grade 1–2",
+            t3: "⚙️ Tier 3: Operator Grade 3–4",
+            t4: "📐 Tier 4: FE/PE WRE & Design",
+          },
+          tierShort: { t1: "T1 · Core", t2: "T2 · Grade 1–2", t3: "T3 · Grade 3–4", t4: "T4 · FE/PE Design" },
+          masteryTitle: (m, t) => `📊 Offline Exam Bank Mastery: ${m} / ${t} mastered`,
+          drillMissedBtn: (n) => `🔁 Drill ${n} Missed Question(s)`,
+          resetMasteryBtn: "↺ Reset Progress",
+          resetMasteryConfirm: "Clear saved local exam mastery progress on this browser?",
+          quizQuickTitle: "⚡ Quick Drill (10 Random Q · Free)",
+          quizQuickDesc: "Draw 10 fresh questions from your selected tier with untimed instant step-by-step worked solutions.",
+          quizQuickBtn: "Start 10-Question Drill →",
+          quizFullTitle: "🎯 Standard Timed Mock (25 Q · 30 Min · Free)",
+          quizFullDesc: "Realistic 25-question timed exam drawn from your selected tier with per-domain scorecard and missed-question drill.",
+          quizFullBtn: "Start 25Q Timed Mock (30 min) →",
+          quizEndurTitle: (n, mins) => `🏆 Endurance Exam Simulator (${n} Q · ${mins} Min · Free)`,
+          quizEndurDesc: (n) => `High-stamina ${n}-question timed simulation to sharpen formula recall, unit conversions, and process troubleshooting.`,
+          quizEndurBtn: (n, mins) => `Start ${n}Q Endurance (${mins} min) →`,
+          quizBankTitle: (n) => `📚 Complete Tier Practice (${n} Q · Untimed)`,
+          quizBankDesc: (n) => `Systematically work through every question (${n} Q) in the active tier with automatic offline mastery tracking.`,
+          quizBankBtn: (n) => `Practice All ${n} Questions →`,
           quizBest: "Your personal best:",
           quizNoBest: "No attempts yet",
           quizQuestionOf: (i, n) => `Question ${i} of ${n}`,
@@ -1281,10 +1423,10 @@
           mapBtn: "📄 خريطة صفحة واحدة",
           printBtn: "🖨️ طباعة / حفظ PDF",
           kicker: "🎓 حزمة WATERTECH الدراسية · مجانية 100% للطلاب والمهندسين",
-          title: "دليل معادلات معالجة المياه و25 فخاً هندسياً ومحاكاة الاختبارات",
-          sub: "12 وحدة للمعادلات وأخطاء التصميم، و25 مسألة محلولة خطوة بخطوة، واختبار 25 سؤالاً، و6 حاسبات أوفلاين وطباعة PDF — مجاناً بالكامل.",
-          stMods: "وحدات", stProbs: "مسائل محلولة", stQuiz: "أسئلة اختبار", stCalcs: "حاسبات",
-          tabs: ["🧭 خطة الدراسة والبطاقات", "📘 دليل 12 وحدة", "🧠 25 فخاً محلولاً", "🎯 اختبار محاكاة", "🧮 6 حاسبات أوفلاين"],
+          title: "دليل معادلات معالجة المياه وبنك 120 سؤال اختبار (4 مستويات)",
+          sub: "12 وحدة للمعادلات، و25 مسألة محلولة، وبنك 120 سؤال اختبار في 4 مستويات (أساسيات، تشغيل 1–4، تصميم FE/PE)، وبطاقات SRS و6 حاسبات أوفلاين — مجاناً 100%.",
+          stMods: "وحدات", stProbs: "مسائل محلولة", stQuiz: "سؤال اختبار", stCalcs: "حاسبات",
+          tabs: ["🧭 خطة الدراسة وSRS", "📘 دليل 12 وحدة", "🧠 25 فخاً محلولاً", "🎯 بنك 120 سؤالاً", "🧮 6 حاسبات أوفلاين"],
           vipActive: "⭐ VIP Pro مفعّل",
           vipPreview: "🎓 دراسة وPDF مجاناً · ⚡ VIP Pro",
           modFreeNote: "🎓 مجاني 100% للطلاب — جميع الـ 12 وحدة و25 مسألة محلولة وطباعة وحفظ PDF مفتوحة بالكامل.",
@@ -1332,10 +1474,10 @@
           mapBtn: "📄 Mapa 1 página",
           printBtn: "🖨️ Imprimir / PDF",
           kicker: "🎓 WATERTECH STUDY PACK · 100% GRATIS PARA ESTUDIANTES",
-          title: "Manual de Fórmulas, 25 Trampas de Examen y Simulador PTAR",
-          sub: "12 módulos de fórmulas y criterios de diseño, 25 problemas resueltos paso a paso, examen de 25 preguntas, 6 calculadoras offline e impresión PDF A4 — 100% gratis.",
+          title: "Manual de Fórmulas, 25 Trampas y Banco de 120 Preguntas PTAR",
+          sub: "12 módulos de fórmulas, 25 problemas resueltos, banco de 120 preguntas en 4 niveles (Fundamentos, Operador 1–4, Diseño FE/PE), tarjetas SRS y 6 calculadoras offline — 100% gratis.",
           stMods: "Módulos", stProbs: "Problemas", stQuiz: "Preguntas", stCalcs: "Calculadoras",
-          tabs: ["🧭 Plan IA y Tarjetas", "📘 Manual 12 Módulos", "🧠 25 Trampas", "🎯 Examen Simulado", "🧮 6 Calculadoras Offline"],
+          tabs: ["🧭 Plan IA y SRS", "📘 Manual 12 Módulos", "🧠 25 Trampas", "🎯 Banco 120 Preguntas", "🧮 6 Calculadoras Offline"],
           vipActive: "⭐ VIP Pro Activo",
           vipPreview: "🎓 Estudio y PDF Gratis · ⚡ VIP Pro",
           modFreeNote: "🎓 100% Gratis para estudiantes — los 12/12 módulos, 25 problemas e impresión PDF A4 están desbloqueados.",
@@ -1372,10 +1514,10 @@
           mapBtn: "📄 1枚公式マップ",
           printBtn: "🖨️ 印刷 / PDF保存",
           kicker: "🎓 WATERTECH STUDY PACK · 学生・技術者向け完全無料",
-          title: "水処理公式ハンドブック・25難問解説＆模擬試験",
-          sub: "全12章の公式・落とし穴解説、25問のステップ解法、25問模擬試験、オフライン計算機6種、A4 PDF印刷まですべて無料。",
+          title: "水処理公式ハンドブック・25難問解説＆120問4段階模擬試験",
+          sub: "全12章の公式解説、25問のステップ解法、120問4段階模試バンク（基礎・運転1–4級・設計FE/PE）、SRSカード、オフライン計算機6種を完全無料で提供。",
           stMods: "章", stProbs: "解説問題", stQuiz: "模試問題", stCalcs: "計算機",
-          tabs: ["🧭 AI学習計画＆カード", "📘 12章ハンドブック", "🧠 25の計算罠", "🎯 採点模擬試験", "🧮 オフライン計算6種"],
+          tabs: ["🧭 AI学習＆SRSカード", "📘 12章ハンドブック", "🧠 25の計算罠", "🎯 120問4段階模試", "🧮 オフライン計算6種"],
           vipActive: "⭐ VIP Pro 有効",
           vipPreview: "🎓 学習＆PDF無料 · ⚡ VIP Pro",
           modFreeNote: "🎓 学生・現場向け完全無料 — 全12章・25問解説・A4 PDF印刷＆保存をすべて利用可能。",
@@ -1412,10 +1554,10 @@
           mapBtn: "📄 1页公式图",
           printBtn: "🖨️ 打印 / 保存PDF",
           kicker: "🎓 WATERTECH 学习宝典 · 面向学生与工程师 100% 免费",
-          title: "污水处理公式手册、25道经典避坑题与模拟考场",
-          sub: "完整 12 章核心公式与设计避坑手册、25 道分步精解、25 题计时模考、6 款离线计算器及 A4 PDF 打印导出 — 全部免费。",
+          title: "污水处理公式手册、25道避坑题与 120 题 4 级模拟考场",
+          sub: "完整 12 章核心公式手册、25 道分步精解、120 题 4 级分层题库（基础、运行 1–4 级、工程设计 FE/PE）、SRS 闪卡与 6 款离线计算器 — 全部免费。",
           stMods: "章节", stProbs: "避坑精解", stQuiz: "模考题", stCalcs: "计算器",
-          tabs: ["🧭 AI 学习路线与卡片", "📘 12章手册", "🧠 25道避坑题", "🎯 模拟考试", "🧮 6款离线计算器"],
+          tabs: ["🧭 AI 路线与 SRS 卡片", "📘 12章手册", "🧠 25道避坑题", "🎯 120题4级题库", "🧮 6款离线计算器"],
           vipActive: "⭐ VIP Pro 已激活",
           vipPreview: "🎓 免费学习与PDF · ⚡ VIP Pro",
           modFreeNote: "🎓 100% 免费开放 — 全部 12/12 章手册、25 道精解及 A4 PDF 打印/保存均可免费使用。",
@@ -1862,8 +2004,53 @@
         syncToggleAllBtn();
       }
 
-      /* ── Render Interactive Scored Exam Simulator (Tab 3) ── */
-      let quizState = { active: false, mode: "quick", pool: [], idx: 0, answers: [], timerSec: 0, timerId: null, finished: false };
+      /* ── Render Interactive 120-Question Tiered Exam Simulator (Tab 3) ── */
+      const MASTERY_KEY = "wt_exam_mastery_v1";
+      const TIER_KEYS = ["t1", "t2", "t3", "t4"];
+      let selectedTier = "all";
+      let quizState = { active: false, mode: "quick", timed: false, pool: [], idx: 0, answers: [], timerSec: 0, timerId: null, finished: false };
+
+      function loadExamMastery() {
+        try {
+          const raw = localStorage.getItem(MASTERY_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && typeof p === "object") return p;
+          }
+        } catch (_) {}
+        return {};
+      }
+
+      function recordExamAnswer(qid, isCorrect) {
+        try {
+          const m = loadExamMastery();
+          const prev = m[qid] || { ok: 0, err: 0, status: "new" };
+          if (isCorrect) {
+            prev.ok = (prev.ok || 0) + 1;
+            prev.status = "mastered";
+          } else {
+            prev.err = (prev.err || 0) + 1;
+            prev.status = "missed";
+          }
+          prev.ts = Date.now();
+          m[qid] = prev;
+          localStorage.setItem(MASTERY_KEY, JSON.stringify(m));
+        } catch (_) {}
+      }
+
+      function shuffleCopy(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+        }
+        return a;
+      }
+
+      function getTierPool(tier) {
+        if (tier === "all") return DATA.quiz.slice();
+        return DATA.quiz.filter((q) => (q.tier || "t2") === tier);
+      }
 
       function stopQuizTimer() {
         if (quizState.timerId) {
@@ -1880,32 +2067,39 @@
 
       async function startQuiz(mode, customPool = null) {
         stopQuizTimer();
-        if (!customPool && mode === "full") {
-          const expected = (DATA.meta && DATA.meta.totalQuiz) || 25;
-          if (DATA.quiz.length < expected) {
-            const ok = await ensureProStudyPackLoaded(true);
-            if (!ok || DATA.quiz.length < expected) {
-              alert(lang === "vi"
-                ? "Không tải được đề thi 25 câu VIP từ máy chủ. Vui lòng kiểm tra mạng hoặc mã VIP."
-                : "Could not load the 25-question VIP exam from server. Please check your connection or VIP key.");
-              return;
-            }
-          }
+        const tierPool = getTierPool(selectedTier);
+        let pool;
+        let timed = false;
+        let timerSec = 0;
+        if (customPool) {
+          pool = customPool.slice();
+        } else if (mode === "quick") {
+          pool = shuffleCopy(tierPool).slice(0, Math.min(10, tierPool.length));
+        } else if (mode === "standard") {
+          pool = shuffleCopy(tierPool).slice(0, Math.min(25, tierPool.length));
+          timed = true;
+          timerSec = 30 * 60;
+        } else if (mode === "endurance") {
+          const cap = selectedTier === "all" ? 50 : tierPool.length;
+          pool = shuffleCopy(tierPool).slice(0, Math.min(cap, tierPool.length));
+          timed = true;
+          timerSec = Math.round(pool.length * 1.2) * 60;
+        } else {
+          // complete tier / marathon
+          pool = tierPool.slice();
         }
-        const pool = customPool
-          ? customPool.slice()
-          : (mode === "quick" ? DATA.quiz.slice(0, 5) : DATA.quiz.slice());
         quizState = {
           active: true,
           mode,
+          timed,
           pool,
           idx: 0,
           answers: new Array(pool.length).fill(null),
-          timerSec: mode === "full" ? 30 * 60 : 0,
+          timerSec,
           timerId: null,
           finished: false,
         };
-        if (mode === "full") {
+        if (timed && timerSec > 0) {
           quizState.timerId = setInterval(() => {
             quizState.timerSec = Math.max(0, quizState.timerSec - 1);
             const clk = document.getElementById("quiz-clock");
@@ -1922,44 +2116,115 @@
 
       function renderQuiz() {
         const root = document.getElementById("quiz-root");
-        const s = STR[lang];
-        const vip = isVip();
+        const s = STR[lang] || STR.en;
+        const tiersLbl = s.tiers || STR.en.tiers;
+        const tierShort = s.tierShort || STR.en.tierShort;
+        const mastery = loadExamMastery();
 
         if (!quizState.active) {
-          const bestQuick = localStorage.getItem("wt_quiz_best_quick");
-          const bestFull = localStorage.getItem("wt_quiz_best_full");
+          const totalAll = DATA.quiz.length;
+          const masteredAll = DATA.quiz.filter((q) => mastery[q.id]?.status === "mastered").length;
+          const missedPool = DATA.quiz.filter((q) => mastery[q.id]?.status === "missed");
+          const activePool = getTierPool(selectedTier);
+          const endurN = selectedTier === "all" ? Math.min(50, activePool.length) : activePool.length;
+          const endurMin = Math.round(endurN * 1.2);
+          const bestKey = `wt_quiz_best_${selectedTier}_std`;
+          const bestStd = localStorage.getItem(bestKey);
+
+          const tierPillsHtml = ["all", ...TIER_KEYS].map((tk) => {
+            const sub = getTierPool(tk);
+            const mCnt = sub.filter((q) => mastery[q.id]?.status === "mastered").length;
+            return `<button type="button" class="tier-pill" data-pick-tier="${tk}" aria-pressed="${selectedTier === tk ? "true" : "false"}">${esc(tiersLbl[tk])} <span class="tp-cnt">(${mCnt}/${sub.length})</span></button>`;
+          }).join("");
+
+          const tierMiniHtml = TIER_KEYS.map((tk) => {
+            const sub = getTierPool(tk);
+            const mCnt = sub.filter((q) => mastery[q.id]?.status === "mastered").length;
+            return `
+              <div class="tier-mini-box">
+                <div style="display:flex;justify-content:space-between;gap:4px;font-weight:700;">
+                  <span>${esc(tierShort[tk])}</span>
+                  <span style="font-family:var(--mono);color:var(--accent);">${mCnt}/${sub.length}</span>
+                </div>
+                <progress class="wt-prog" max="${sub.length}" value="${mCnt}" aria-label="${esc(tierShort[tk])} mastery"></progress>
+              </div>
+            `;
+          }).join("");
+
           root.innerHTML = `
+            <div class="mastery-panel">
+              <div class="mastery-head">
+                <span>${esc((s.masteryTitle || STR.en.masteryTitle)(masteredAll, totalAll))}</span>
+                <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
+                  ${missedPool.length ? `<button type="button" class="btn btn-gold" id="drill-missed-global" style="padding:5px 10px;font-size:12px;">${esc((s.drillMissedBtn || STR.en.drillMissedBtn)(missedPool.length))}</button>` : ""}
+                  ${masteredAll + missedPool.length > 0 ? `<button type="button" class="btn" id="reset-mastery-btn" style="padding:5px 9px;font-size:11.5px;">${esc(s.resetMasteryBtn || STR.en.resetMasteryBtn)}</button>` : ""}
+                </div>
+              </div>
+              <progress class="wt-prog" max="${totalAll}" value="${masteredAll}" aria-label="Overall exam bank mastery"></progress>
+              <div class="tier-mini-grid">${tierMiniHtml}</div>
+            </div>
+
+            <div class="tier-bar" role="group" aria-label="Exam difficulty tiers">${tierPillsHtml}</div>
+
             <div class="quiz-lobby">
               <div class="mode-card">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                  <h2 style="font-size:16px;font-weight:800;">${esc(s.quizQuickTitle)}</h2>
+                  <h2 style="font-size:15.5px;font-weight:800;">${esc(s.quizQuickTitle || STR.en.quizQuickTitle)}</h2>
                   <span class="badge badge-free">${s.freeTag}</span>
                 </div>
-                <p style="font-size:13px;color:var(--muted);">${esc(s.quizQuickDesc)}</p>
-                <div style="font-size:12px;color:var(--accent);font-weight:700;">
-                  ${esc(s.quizBest)} ${bestQuick ? `${bestQuick}/5` : esc(s.quizNoBest)}
-                </div>
-                <button type="button" class="btn btn-primary" id="start-quick-btn" style="align-self:flex-start;margin-top:auto;">${esc(s.quizQuickBtn)}</button>
+                <p style="font-size:13px;color:var(--muted);">${esc(s.quizQuickDesc || STR.en.quizQuickDesc)}</p>
+                <button type="button" class="btn btn-primary" id="start-quick-btn" style="align-self:flex-start;margin-top:auto;">${esc(s.quizQuickBtn || STR.en.quizQuickBtn)}</button>
               </div>
               <div class="mode-card vip-card">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                  <h2 style="font-size:16px;font-weight:800;">${esc(s.quizFullTitle)}</h2>
+                  <h2 style="font-size:15.5px;font-weight:800;">${esc(s.quizFullTitle || STR.en.quizFullTitle)}</h2>
                   <span class="badge badge-free">${s.freeTag}</span>
                 </div>
-                <p style="font-size:13px;color:var(--muted);">${esc(s.quizFullDesc)}</p>
+                <p style="font-size:13px;color:var(--muted);">${esc(s.quizFullDesc || STR.en.quizFullDesc)}</p>
                 <div style="font-size:12px;color:var(--gold);font-weight:700;">
-                  ${esc(s.quizBest)} ${bestFull ? `${bestFull}/25` : esc(s.quizNoBest)}
+                  ${esc(s.quizBest)} ${bestStd ? `${bestStd}/25` : esc(s.quizNoBest)}
                 </div>
-                <button type="button" class="btn btn-gold" id="start-full-btn" style="align-self:flex-start;margin-top:auto;">${esc(s.quizFullBtn)}</button>
+                <button type="button" class="btn btn-gold" id="start-std-btn" style="align-self:flex-start;margin-top:auto;">${esc(s.quizFullBtn || STR.en.quizFullBtn)}</button>
+              </div>
+              <div class="mode-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <h2 style="font-size:15.5px;font-weight:800;">${esc((s.quizEndurTitle || STR.en.quizEndurTitle)(endurN, endurMin))}</h2>
+                  <span class="badge badge-free">${s.freeTag}</span>
+                </div>
+                <p style="font-size:13px;color:var(--muted);">${esc((s.quizEndurDesc || STR.en.quizEndurDesc)(endurN))}</p>
+                <button type="button" class="btn btn-ok" id="start-endur-btn" style="align-self:flex-start;margin-top:auto;">${esc((s.quizEndurBtn || STR.en.quizEndurBtn)(endurN, endurMin))}</button>
+              </div>
+              <div class="mode-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <h2 style="font-size:15.5px;font-weight:800;">${esc((s.quizBankTitle || STR.en.quizBankTitle)(activePool.length))}</h2>
+                  <span class="badge badge-free">${s.freeTag}</span>
+                </div>
+                <p style="font-size:13px;color:var(--muted);">${esc((s.quizBankDesc || STR.en.quizBankDesc)(activePool.length))}</p>
+                <button type="button" class="btn" id="start-bank-btn" style="align-self:flex-start;margin-top:auto;">${esc((s.quizBankBtn || STR.en.quizBankBtn)(activePool.length))}</button>
               </div>
             </div>
           `;
-          document.getElementById("start-quick-btn").addEventListener("click", () => startQuiz("quick"));
-          const fb = document.getElementById("start-full-btn");
-          if (fb) fb.addEventListener("click", () => startQuiz("full"));
-          root.querySelectorAll("[data-open-vip]").forEach((btn) => {
-            btn.addEventListener("click", () => openVip(btn.getAttribute("data-open-vip")));
+          root.querySelectorAll("[data-pick-tier]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              selectedTier = btn.getAttribute("data-pick-tier") || "all";
+              renderQuiz();
+            });
           });
+          document.getElementById("start-quick-btn").addEventListener("click", () => startQuiz("quick"));
+          document.getElementById("start-std-btn").addEventListener("click", () => startQuiz("standard"));
+          document.getElementById("start-endur-btn").addEventListener("click", () => startQuiz("endurance"));
+          document.getElementById("start-bank-btn").addEventListener("click", () => startQuiz("bank"));
+          const dmg = document.getElementById("drill-missed-global");
+          if (dmg) dmg.addEventListener("click", () => startQuiz("drill", shuffleCopy(missedPool)));
+          const rmb = document.getElementById("reset-mastery-btn");
+          if (rmb) {
+            rmb.addEventListener("click", () => {
+              if (confirm(s.resetMasteryConfirm || STR.en.resetMasteryConfirm)) {
+                localStorage.removeItem(MASTERY_KEY);
+                renderQuiz();
+              }
+            });
+          }
           return;
         }
 
@@ -1980,12 +2245,10 @@
           });
           const total = quizState.pool.length;
           const pct = Math.round((correct / total) * 100);
-          if (quizState.mode === "quick" && total === 5) {
-            const prev = parseInt(localStorage.getItem("wt_quiz_best_quick") || "0", 10);
-            if (correct > prev) localStorage.setItem("wt_quiz_best_quick", String(correct));
-          } else if (quizState.mode === "full" && total === 25) {
-            const prev = parseInt(localStorage.getItem("wt_quiz_best_full") || "0", 10);
-            if (correct > prev) localStorage.setItem("wt_quiz_best_full", String(correct));
+          if (quizState.mode === "standard" && total === 25) {
+            const bestKey = `wt_quiz_best_${selectedTier}_std`;
+            const prev = parseInt(localStorage.getItem(bestKey) || "0", 10);
+            if (correct > prev) localStorage.setItem(bestKey, String(correct));
           }
 
           const domHtml = Object.keys(domStats).map((k) => {
@@ -2029,19 +2292,24 @@
         const loc = item[lang === "vi" ? "vi" : "en"] || item.en;
         const picked = quizState.answers[quizState.idx];
         const currentScore = quizState.pool.reduce((acc, it, idx) => acc + (quizState.answers[idx] === it[lang === "vi" ? "vi" : "en"].ans ? 1 : 0), 0);
-        const pct = Math.round(((quizState.idx + (picked !== null ? 1 : 0)) / quizState.pool.length) * 100);
+        const answeredCount = quizState.idx + (picked !== null ? 1 : 0);
         const letters = ["A", "B", "C", "D"];
+        const qTierTag = tierShort[item.tier || "t2"] || "";
 
         root.innerHTML = `
           <div class="quiz-hud">
-            <span>${esc(s.quizQuestionOf(quizState.idx + 1, quizState.pool.length))} · <span style="color:var(--muted);">${esc(s.cats[item.cat] || item.cat)}</span></span>
+            <span style="display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap;">
+              <span>${esc(s.quizQuestionOf(quizState.idx + 1, quizState.pool.length))}</span>
+              ${qTierTag ? `<span class="tier-badge">${esc(qTierTag)}</span>` : ""}
+              <span style="color:var(--muted);">${esc(s.cats[item.cat] || item.cat)}</span>
+            </span>
             <div style="display:flex;gap:12px;align-items:center;">
               <span style="color:var(--ok);">${esc(s.quizScore(currentScore))}</span>
-              ${quizState.mode === "full" ? `<span id="quiz-clock" style="color:var(--gold);">⏱️ ${formatClock(quizState.timerSec)}</span>` : ""}
+              ${quizState.timed ? `<span id="quiz-clock" style="color:var(--gold);">⏱️ ${formatClock(quizState.timerSec)}</span>` : ""}
               <button type="button" class="btn" id="quit-quiz-btn" style="padding:4px 9px;font-size:11.5px;">✕</button>
             </div>
           </div>
-          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <progress class="wt-prog" max="${quizState.pool.length}" value="${answeredCount}" aria-label="Exam progress"></progress>
           <div class="quiz-q">${esc(loc.q)}</div>
           <div class="quiz-opts">
             ${loc.opts.map((opt, oi) => {
@@ -2072,7 +2340,9 @@
         });
         root.querySelectorAll("[data-opt]").forEach((btn) => {
           btn.addEventListener("click", () => {
-            quizState.answers[quizState.idx] = parseInt(btn.getAttribute("data-opt"), 10);
+            const chosen = parseInt(btn.getAttribute("data-opt"), 10);
+            quizState.answers[quizState.idx] = chosen;
+            recordExamAnswer(item.id, chosen === loc.ans);
             renderQuiz();
           });
         });
