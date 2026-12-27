@@ -1143,13 +1143,15 @@
     styleEl.textContent = STYLE;
     document.head.appendChild(styleEl);
 
-    // 1. Mount Strip below .paths-grid inside .hero (if on index.html)
-    const hero = location.pathname.endsWith("study_pack.html") ? null : document.querySelector(".hero");
+    // 1. Mount Strip in dedicated lower workbench slot (or fallback to .hero)
+    const stripHost = location.pathname.endsWith("study_pack.html")
+      ? null
+      : (document.getElementById("wt-vip-strip-mount") || document.querySelector(".hero"));
     let stripEl = null;
-    if (hero) {
+    if (stripHost) {
       stripEl = document.createElement("div");
       stripEl.id = "wt-vip-strip";
-      hero.appendChild(stripEl);
+      stripHost.appendChild(stripEl);
     }
 
     // 2. Mount Modal

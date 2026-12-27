@@ -189,7 +189,7 @@
       askAiTutor: "AIチューター",
       heroTitle: "水処理プラントの原理を60fpsシミュレーションで直感理解",
       heroSub:
-        "実務の水処理エンジニアが設計した25種のインタラクティブ教材。運転条件を操作して異常現象を再現し、右側のAIチューターに設計式や基準を質問できます。",
+        "実務の水処理エンジニアが設計した30種のインタラクティブ教材。運転条件を操作して異常現象を再現し、右側のAIチューターに設計式や基準を質問できます。",
       startHere: "目的に合わせてコースを選択",
       pathExamTitle: "運転管理・基本計算マスター",
       pathExamCount: "6 ラボ →",
@@ -238,7 +238,7 @@
       askAiTutor: "AI 工程导师",
       heroTitle: "用 60fps 交互仿真看懂水处理工艺与水厂设计",
       heroSub:
-        "由一线环境工程师打造的 25 个污水处理与再生水交互仿真。直接拖动运行参数、复现典型工况故障，或在右侧随时向 AI 导师查阅设计规范与计算公式。",
+        "由一线环境工程师打造的 30 个污水处理与再生水交互仿真。直接拖动运行参数、复现典型工况故障，或在右侧随时向 AI 导师查阅设计规范与计算公式。",
       startHere: "按学习目标快速选择路径",
       pathExamTitle: "运行管理与核心公式",
       pathExamCount: "6 个仿真 →",
@@ -287,7 +287,7 @@
       askAiTutor: "اسأل المعلم الذكي",
       heroTitle: "شاهد كيف تعمل محطات معالجة المياه فعلياً",
       heroSub:
-        "25 محاكاة هندسية تفاعلية بسرعة 60fps صممها مهندسو مياه وبيئة. عدّل ظروف التشغيل مباشرةً، وحاكِ أعطال المحطات، أو اسأل المعلم الذكي عن معادلات التصميم والمعايير الدولية.",
+        "30 محاكاة هندسية تفاعلية بسرعة 60fps صممها مهندسو مياه وبيئة. عدّل ظروف التشغيل مباشرةً، وحاكِ أعطال المحطات، أو اسأل المعلم الذكي عن معادلات التصميم والمعايير الدولية.",
       startHere: "ابدأ من هنا — اختر مسارك",
       pathExamTitle: "تحضير اختبارات التشغيل والمعادلات",
       pathExamCount: "6 مختبرات ←",
@@ -1944,7 +1944,7 @@
         if (tag === "SCRIPT" || tag === "STYLE" || tag === "NOSCRIPT" || tag === "TEXTAREA") {
           return NodeFilter.FILTER_REJECT;
         }
-        if (p.closest("#wt-chat-drawer") || p.closest(".wt-lang-bar") || p.closest("#wt-sim-topbar")) {
+        if (p.closest("#wt-chat-drawer") || p.closest(".wt-lang-bar") || p.closest("#wt-sim-topbar") || p.closest("#wt-guided-stage")) {
           return NodeFilter.FILTER_REJECT;
         }
         const txt = node.nodeValue || "";

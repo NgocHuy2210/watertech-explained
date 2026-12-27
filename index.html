@@ -408,20 +408,21 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      min-height: 58px;
+      min-height: 54px;
       background: rgba(5, 13, 23, 0.90);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 8px 18px;
+      padding: 7px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 8px 12px;
+      gap: 6px 10px;
       container-type: inline-size;
       container-name: topbar;
     }
+    #topbar-ai-btn { display: none !important; }
     .topbar-left {
       display: inline-flex;
       align-items: center;
@@ -457,8 +458,9 @@
       border-radius: 999px;
     }
     .search-wrap {
-      flex: 1;
-      max-width: clamp(320px, 28vw, 560px);
+      flex: 1 1 180px;
+      min-width: 170px;
+      max-width: clamp(220px, 22vw, 320px);
       position: relative;
       display: flex;
       align-items: center;
@@ -797,26 +799,330 @@
       .paths-grid { grid-template-columns: 1fr; }
       .brand-count, .search-kbd { display: none; }
     }
+    /* ── Guided First Screen: 90-Second Active-Recall Pre-Test + 3 Clear Goal Doors ── */
+    .guided-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: stretch;
+      margin: 14px 0 14px;
+    }
+    @media (max-width: 980px) {
+      .guided-stage { grid-template-columns: 1fr; }
+    }
+    .gt-card {
+      background: linear-gradient(155deg, rgba(14, 34, 58, 0.94) 0%, rgba(8, 21, 38, 0.96) 100%);
+      border: 1px solid var(--border-hi, #2b547c);
+      border-radius: 15px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 12px 32px rgba(2, 132, 199, 0.14);
+    }
+    html[data-wt-mode="light"] .gt-card {
+      background: linear-gradient(155deg, #ffffff 0%, #f0f9ff 100%);
+      border-color: #7dd3fc;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+    }
+    .gt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .gt-kicker {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: #f59e0b;
+    }
+    html[data-wt-mode="light"] .gt-kicker { color: #b45309; }
+    .gt-progress {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #34d399;
+    }
+    html[data-wt-mode="light"] .gt-progress {
+      background: #d1fae5;
+      border-color: #34d399;
+      color: #047857;
+    }
+    .gt-q {
+      font-size: clamp(15px, 1.55vw, 17.5px);
+      font-weight: 800;
+      line-height: 1.42;
+      color: var(--fg);
+    }
+    .gt-opts {
+      display: grid;
+      gap: 9px;
+    }
+    .gt-opt {
+      width: 100%;
+      text-align: start;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-hi, #2b547c);
+      background: var(--card, #0a1829);
+      color: var(--fg);
+      font: 700 13.5px/1.4 inherit;
+      cursor: pointer;
+      transition: border-color 0.14s ease, transform 0.12s ease, background 0.14s ease;
+    }
+    html[data-wt-mode="light"] .gt-opt {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      color: #0f172a;
+    }
+    .gt-opt:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .gt-opt.correct {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: #10b981;
+      color: #a7f3d0;
+    }
+    html[data-wt-mode="light"] .gt-opt.correct { background: #d1fae5; border-color: #059669; color: #065f46; }
+    .gt-opt.wrong {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: #ef4444;
+      color: #fecaca;
+    }
+    html[data-wt-mode="light"] .gt-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+    .gt-opt.dim { opacity: 0.58; }
+    .gt-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .gt-pill {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card, #0a1829);
+      color: var(--muted);
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+    }
+    html[data-wt-mode="light"] .gt-pill { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
+    .gt-pill:hover { border-color: var(--primary); color: var(--fg); }
+    .gt-pill.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--primary);
+      color: #7dd3fc;
+    }
+    html[data-wt-mode="light"] .gt-pill.active { background: #e0f2fe; border-color: #0284c7; color: #0369a1; }
+    .gt-pill.done:not(.active) {
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #34d399;
+    }
+    html[data-wt-mode="light"] .gt-pill.done:not(.active) { border-color: #10b981; color: #047857; background: #ecfdf5; }
+    .gt-pre-foot {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(56, 189, 248, 0.22);
+    }
+    html[data-wt-mode="light"] .gt-pre-foot { border-top-color: #cbd5e1; }
+    .gt-cycle {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px 6px;
+    }
+    .gt-step {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: #7dd3fc;
+    }
+    html[data-wt-mode="light"] .gt-step { background: #f0f9ff; border-color: #bae6fd; color: #0369a1; }
+    .gt-arr { color: var(--dim); font-size: 11px; font-weight: 700; }
+    html[lang="ar"] #wt-guided-stage { direction: rtl; text-align: right; }
+    html[lang="ar"] .gt-arr { transform: scaleX(-1); display: inline-block; }
+    .gt-hint { font-size: 12.5px; color: var(--muted); }
+    .gt-reveal {
+      border-radius: 11px;
+      padding: 12px 14px;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .gt-reveal.trap {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: rgba(245, 158, 11, 0.1);
+    }
+    html[data-wt-mode="light"] .gt-reveal { background: #ecfdf5; border-color: #10b981; }
+    html[data-wt-mode="light"] .gt-reveal.trap { background: #fffbeb; border-color: #f59e0b; }
+    .gt-rev-tag { font-size: 12px; font-weight: 900; letter-spacing: 0.04em; color: #34d399; }
+    .gt-reveal.trap .gt-rev-tag { color: #fbbf24; }
+    html[data-wt-mode="light"] .gt-rev-tag { color: #047857; }
+    html[data-wt-mode="light"] .gt-reveal.trap .gt-rev-tag { color: #b45309; }
+    .gt-rev-exp { font-size: 13px; line-height: 1.5; color: var(--fg); margin: 0; }
+    .gt-hook {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--fg);
+      background: rgba(56, 189, 248, 0.12);
+      border-inline-start: 3px solid var(--primary);
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+    html[data-wt-mode="light"] .gt-hook { background: #e0f2fe; color: #0c4a6e; }
+    .gt-rev-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 3px; }
+    .gt-btn-sim {
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: none;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #03111d;
+      font: 800 12.5px/1.2 inherit;
+      cursor: pointer;
+    }
+    html[data-wt-mode="light"] .gt-btn-sim { color: #ffffff; background: linear-gradient(135deg, #0284c7, #0369a1); }
+    .gt-btn-sec {
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-hi);
+      background: var(--card);
+      color: var(--fg);
+      font: 700 12.5px/1.2 inherit;
+      cursor: pointer;
+    }
+    html[data-wt-mode="light"] .gt-btn-sec { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+    .gt-link-srs { font-size: 12px; font-weight: 700; color: var(--primary); text-decoration: none; margin-inline-start: auto; }
+    .gt-link-srs:hover { text-decoration: underline; }
+
+    .gd-col { display: flex; flex-direction: column; gap: 8px; }
+    .gd-lbl {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .gd-stack { display: grid; gap: 10px; flex: 1; }
+    .gd-door {
+      background: var(--card, #0a1829);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: border-color 0.14s ease;
+    }
+    html[data-wt-mode="light"] .gd-door { background: #ffffff; border-color: #cbd5e1; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04); }
+    .gd-door:hover { border-color: var(--primary); }
+    .gd-badge {
+      align-self: flex-start;
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+    .gd-badge.ok { background: rgba(16, 185, 129, 0.16); color: #34d399; }
+    .gd-badge.cyan { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
+    .gd-badge.gold { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
+    html[data-wt-mode="light"] .gd-badge.ok { background: #d1fae5; color: #047857; }
+    html[data-wt-mode="light"] .gd-badge.cyan { background: #e0f2fe; color: #0369a1; }
+    html[data-wt-mode="light"] .gd-badge.gold { background: #fef3c7; color: #b45309; }
+    .gd-title { font-size: 14.5px; font-weight: 800; color: var(--fg); line-height: 1.25; }
+    .gd-desc { font-size: 12.2px; color: var(--muted); line-height: 1.42; }
+    .gd-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+    .gd-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-hi);
+      background: var(--card2, #081322);
+      color: var(--fg);
+      font: 700 12px/1.2 inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    html[data-wt-mode="light"] .gd-cta { background: #f8fafc; color: #0f172a; border-color: #cbd5e1; }
+    .gd-cta:hover { border-color: var(--primary); color: var(--primary); text-decoration: none; }
+    .gd-cta.primary { background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.5); color: #7dd3fc; }
+    html[data-wt-mode="light"] .gd-cta.primary { background: #0284c7; border-color: #0284c7; color: #ffffff; }
+    .gd-cta.gold { background: rgba(245, 158, 11, 0.18); border-color: rgba(245, 158, 11, 0.55); color: #fcd34d; }
+    html[data-wt-mode="light"] .gd-cta.gold { background: #d97706; border-color: #d97706; color: #ffffff; }
+
+    /* Compact 1-line AI command dock */
+    .ai-cmd-dock.compact { margin: 0 0 12px; padding: 9px 12px; }
+    .ai-cmd-dock.compact .ai-cmd-top { display: none; }
+    .ai-cmd-dock.compact .ai-cmd-chips { margin-top: 7px; }
+    .wt-workbench-band { margin-top: 34px; padding-top: 24px; border-top: 1px solid var(--border); }
+
     @media (max-width: 640px) {
       .topbar {
         height: auto;
-        padding: 8px 12px;
+        padding: 6px 9px;
         flex-wrap: wrap;
-        gap: 8px;
+        gap: 6px 6px;
       }
-      .nav-actions {
+      .topbar-left {
+        order: 1;
+        flex: 1 1 54%;
+        min-width: 0;
         gap: 6px;
-        flex-wrap: wrap;
       }
-      .topbar .nav-btn {
-        display: none;
+      .brand-count { display: none; }
+      .nav-actions { display: contents; }
+      .topbar .nav-btn:not(#topbar-install-btn):not(#topbar-vip-btn),
+      .topbar #audio-switcher-mount {
+        display: none !important;
+      }
+      #topbar-vip-btn {
+        order: 2;
+        padding: 5px 9px;
+        font-size: 11px;
+        white-space: nowrap;
+      }
+      #theme-switcher-mount { order: 3; }
+      #lang-switcher-mount { order: 4; }
+      #topbar-install-btn {
+        order: 5;
+        margin-inline-start: auto;
+        padding: 5px 9px;
+        font-size: 11px;
+        white-space: nowrap;
       }
       .search-wrap {
-        order: 3;
+        order: 6;
+        min-width: 0;
         max-width: none;
         flex: 1 1 100%;
       }
-      .wrap { padding: 20px 14px 76px; }
+      .scada-strip,
+      .ai-cmd-dock.compact .ai-cmd-chips {
+        display: none;
+      }
+      .wrap { padding: 12px 11px 76px; }
+      .hero { margin-bottom: 14px; }
+      .hero-top { margin-bottom: 10px; }
+      .gt-card { padding: 14px; }
     }
     #hub-back-btn {
       display: none;
@@ -928,7 +1234,6 @@
       <div id="theme-switcher-mount"></div>
       <div id="audio-switcher-mount"></div>
       <div id="lang-switcher-mount"></div>
-      <a class="nav-btn" href="https://www.youtube.com/@WaterTechExplained" target="_blank" rel="noopener">YouTube ↗</a>
       <button class="nav-btn" id="topbar-install-btn" type="button" style="display:none;">📲 Install App</button>
       <button class="nav-btn nav-btn-vip" id="topbar-vip-btn" type="button">⚡ VIP / Pro</button>
       <button class="nav-btn nav-btn-ai" id="topbar-ai-btn" type="button">Ask AI Tutor</button>
@@ -936,7 +1241,7 @@
   </header>
 
   <main class="wrap">
-    <!-- 2. Tight Hero + Start Here Paths -->
+    <!-- 2. Focused Guided First Screen: 90s Active Recall + 3 Clear Goal Doors -->
     <section class="hero">
       <div class="hero-top">
         <div>
@@ -947,7 +1252,7 @@
             <span class="scada-sep">|</span>
             <span id="scada-std-pill">EPA / ISO / TITLE 22</span>
             <span class="scada-sep">|</span>
-            <span>435+ DEEP RAG CARDS</span>
+            <span>438+ DEEP RAG CARDS</span>
           </div>
           <h1>See How Water Infrastructure Actually Works</h1>
           <p class="hero-sub">
@@ -956,8 +1261,11 @@
         </div>
       </div>
 
-      <!-- Always-Ready Engineering AI Assistant Command Bar -->
-      <div class="ai-cmd-dock" id="hero-ai-dock">
+      <!-- 90-Second Active-Recall Challenge + 3 Clean Goal Doors (Populated by assets/guided_start.js) -->
+      <div id="wt-guided-stage" class="guided-stage"></div>
+
+      <!-- Compact 1-Line Engineering AI Assistant Bar -->
+      <div class="ai-cmd-dock compact" id="hero-ai-dock">
         <div class="ai-cmd-top">
           <span class="ai-cmd-status"><span class="scada-led"></span> <span id="cmd-ai-title">WaterTech Engineering Assistant · Ready</span></span>
           <span class="ai-cmd-kbd">Ctrl+K</span>
@@ -981,91 +1289,16 @@
           <button class="ai-cmd-chip" type="button" data-ai-cmd="voice">🎧 Hands-Free Voice</button>
         </div>
       </div>
-
-      <!-- Flagship Consultant 2D/3D Process Builder Spotlight -->
-      <div class="wb-spotlight" id="wb-spotlight">
-        <div>
-          <div class="wb-spot-eyebrow" id="wb-spot-eyebrow">FLAGSHIP WORKBENCH · DWG-00 · 2D CAD + 3D CUTAWAY</div>
-          <div class="wb-spot-title" id="wb-spot-title">Parametric WWTP Designer, A vs. B Screening &amp; 4-Page BOD PDF</div>
-          <div class="wb-spot-desc" id="wb-spot-desc">
-            Calculate Step-0 flow demand, size all concrete basins &amp; N+1 blowers, compare MBBR/MBR/SBR/CAS lifecycle OPEX/m³, run automated Pre-Review Audits, and export a 4-page executive BOD PDF.
-          </div>
-          <div class="wb-spot-actions">
-            <a class="wb-spot-primary wb-open-lab" id="wb-spot-launch" href="simulations/custom_process_builder.html">⚡ Launch Process Builder →</a>
-            <a class="wb-preset-btn wb-open-lab" id="wb-pre-resort" href="simulations/custom_process_builder.html?preset=resort_180">🏨 Resort 180 m³/d</a>
-            <a class="wb-preset-btn wb-open-lab" id="wb-pre-hosp" href="simulations/custom_process_builder.html?preset=hospital_330">🏥 Hospital 330 m³/d</a>
-            <a class="wb-preset-btn wb-open-lab" id="wb-pre-ind" href="simulations/custom_process_builder.html?preset=ind_700">🏭 Industrial 700 m³/d</a>
-          </div>
-        </div>
-        <div class="wb-spot-svg" aria-hidden="true">
-          <svg viewBox="0 0 360 128" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="wbWater" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32" />
-                <stop offset="100%" stop-color="#0284c7" stop-opacity="0.14" />
-              </linearGradient>
-            </defs>
-            <!-- Technical Blueprint Grid Lines -->
-            <path d="M0 32 H360 M0 64 H360 M0 96 H360 M72 0 V128 M144 0 V128 M216 0 V128 M288 0 V128" stroke="#38bdf8" stroke-opacity="0.09" stroke-width="1" />
-            <!-- HGL Hydraulic Grade Line -->
-            <polyline class="svg-hgl-line" points="18,22 86,28 158,34 232,42 308,48 348,51" fill="none" stroke="#34d399" stroke-width="1.6" stroke-dasharray="4 3" />
-            <text class="svg-hgl-txt" x="16" y="15" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">HGL +4.00 m</text>
-            <text class="svg-hgl-txt" x="286" y="42" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">+1.20 m OUT</text>
-            <!-- 5 Monolithic Concrete Basins -->
-            <g class="svg-tank-box" stroke="#38bdf8" stroke-width="1.2" fill="url(#wbWater)">
-              <rect x="14" y="44" width="54" height="54" rx="3" />
-              <rect x="82" y="48" width="56" height="50" rx="3" />
-              <rect x="152" y="50" width="66" height="48" rx="3" />
-              <rect x="232" y="54" width="54" height="44" rx="3" />
-              <rect x="300" y="58" width="46" height="40" rx="3" />
-            </g>
-            <!-- Animated Flow Arrows -->
-            <path class="wb-flow-dash" d="M68 70 H82 M138 72 H152 M218 74 H232 M286 76 H300" fill="none" stroke="#0284c7" stroke-width="2" />
-            <!-- Tank Labels -->
-            <g fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" text-anchor="middle">
-              <text class="svg-tk-id" x="41" y="68">TK-02</text>
-              <text class="svg-tk-sub" x="41" y="80" fill="#7dd3fc" font-size="7.5">EQ 6.5h</text>
-              <text class="svg-tk-id" x="110" y="70">TK-05</text>
-              <text class="svg-tk-sub" x="110" y="82" fill="#a5b4fc" font-size="7.5">ANOX</text>
-              <text class="svg-tk-id" x="185" y="71">TK-06</text>
-              <text class="svg-tk-sub" x="185" y="83" fill="#34d399" font-size="7.5">MBBR/MBR</text>
-              <text class="svg-tk-id" x="259" y="74">TK-07</text>
-              <text class="svg-tk-sub" x="259" y="86" fill="#5eead4" font-size="7.5">CLAR</text>
-              <text class="svg-tk-id" x="323" y="76">TK-09</text>
-              <text class="svg-tk-sub" x="323" y="88" fill="#d8b4fe" font-size="7.5">CL₂/UV</text>
-            </g>
-            <!-- Dimension Callout Footer -->
-            <line x1="14" y1="112" x2="346" y2="112" stroke="#64748b" stroke-width="0.9" />
-            <text class="svg-foot-txt" x="180" y="122" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8" text-anchor="middle">MONOLITHIC RC BASIN TRAIN · AUTO-SIZED HGL &amp; N+1 BLOWERS</text>
-          </svg>
-        </div>
-      </div>
-
-      <div class="paths-label">Start Here — Choose Your Track</div>
-      <div class="paths-grid">
-        <button class="path-card" type="button" data-path="exam">
-          <div class="path-title">Operator &amp; FE Exam Prep <span>6 Labs →</span></div>
-          <div class="path-desc">0.785 D² &amp; 2.31 ft/PSI, 8.34 Davidson Pie, Chlorine CT (T₁₀), 7.14 Alkalinity pH crash, SVI/F:M bulking, and Anoxic redox.</div>
-        </button>
-        <button class="path-card" type="button" data-path="reuse">
-          <div class="path-title">Industrial &amp; Data Center Reuse <span>6 Labs →</span></div>
-          <div class="path-desc">Cooling tower SiO₂ ceilings, Industrial 700→5,000 m³/d Class A (Fenton AOP), Split RO, NEWater, MBR, DAF &amp; UASB.</div>
-        </button>
-        <button class="path-card" type="button" data-path="design">
-          <div class="path-title">Plant Design &amp; Civil CAD <span>9 Labs →</span></div>
-          <div class="path-desc">Water Hammer &amp; NPSH, 500 m³/d MBBR (2D + 3D), 5,000 m³/d Peer Audit, Tank Tetris, Chlorine CT, HGL &amp; Buoyancy.</div>
-        </button>
-      </div>
     </section>
 
     <!-- 3. Topic Category Tabs -->
     <section class="filter-bar" id="labs-section" aria-label="Filter labs by engineering topic">
       <div class="tabs" role="tablist">
-        <button class="tab-btn active" type="button" data-cat="all">All <span class="tab-count">(27)</span></button>
+        <button class="tab-btn active" type="button" data-cat="all">All <span class="tab-count">(30)</span></button>
         <button class="tab-btn" type="button" data-cat="hydraulics">Headworks &amp; Hydraulics <span class="tab-count">(7)</span></button>
-        <button class="tab-btn" type="button" data-cat="biology">Biology &amp; Aeration <span class="tab-count">(5)</span></button>
-        <button class="tab-btn" type="button" data-cat="reuse">Reuse &amp; Membranes <span class="tab-count">(3)</span></button>
-        <button class="tab-btn" type="button" data-cat="plant">Solids, Civil &amp; Full Plant <span class="tab-count">(8)</span></button>
+        <button class="tab-btn" type="button" data-cat="biology">Biology &amp; Aeration <span class="tab-count">(6)</span></button>
+        <button class="tab-btn" type="button" data-cat="reuse">Reuse &amp; Membranes <span class="tab-count">(4)</span></button>
+        <button class="tab-btn" type="button" data-cat="plant">Solids, Civil &amp; Full Plant <span class="tab-count">(9)</span></button>
         <button class="tab-btn" type="button" data-cat="exam">Exam Math <span class="tab-count">(4)</span></button>
       </div>
       <div class="result-meta" id="result-meta">Showing 30 of 30 interactive labs</div>
@@ -1106,7 +1339,7 @@
         </div>
       </article>
 
-      <article class="card" data-cat="sludge" data-paths="operator" data-tags="anaerobic digester van kleeck vsr volatile solids reduction fixed ash va alk ratio volatile acids alkalinity sour digester foaming biogas chp mesophilic 35c thermophilic 55c">
+      <article class="card" data-cat="plant" data-paths="operator design" data-tags="anaerobic digester van kleeck vsr volatile solids reduction fixed ash va alk ratio volatile acids alkalinity sour digester foaming biogas chp mesophilic 35c thermophilic 55c">
         <div>
           <div class="card-badges">
             <span class="pill pill-flagship">★ New Lab #28</span>
@@ -1571,6 +1804,79 @@
       <div>No simulations matched your filter. Try keywords like <strong>8.34</strong>, <strong>MBBR</strong>, <strong>SVI</strong>, <strong>SiO₂</strong>, or ask the AI Tutor on the right.</div>
       <button type="button" id="reset-filters-btn">Show All 30 Labs</button>
     </div>
+
+    <!-- 5. Deep Workbench, Curated Tracks & VIP Membership Band (Moved below Labs to keep Screen 1 calm) -->
+    <section id="wt-workbench-band" class="wt-workbench-band" aria-label="Process Builder Workbench, Tracks & VIP Membership">
+      <div class="paths-label">Start Here — Choose Your Track</div>
+      <div class="paths-grid" style="margin-bottom:18px;">
+        <button class="path-card" type="button" data-path="exam">
+          <div class="path-title">Operator &amp; FE Exam Prep <span>6 Labs →</span></div>
+          <div class="path-desc">0.785 D² &amp; 2.31 ft/PSI, 8.34 Davidson Pie, Chlorine CT (T₁₀), 7.14 Alkalinity pH crash, SVI/F:M bulking, and Anoxic redox.</div>
+        </button>
+        <button class="path-card" type="button" data-path="reuse">
+          <div class="path-title">Industrial &amp; Data Center Reuse <span>6 Labs →</span></div>
+          <div class="path-desc">Cooling tower SiO₂ ceilings, Industrial 700→5,000 m³/d Class A (Fenton AOP), Split RO, NEWater, MBR, DAF &amp; UASB.</div>
+        </button>
+        <button class="path-card" type="button" data-path="design">
+          <div class="path-title">Plant Design &amp; Civil CAD <span>9 Labs →</span></div>
+          <div class="path-desc">Water Hammer &amp; NPSH, 500 m³/d MBBR (2D + 3D), 5,000 m³/d Peer Audit, Tank Tetris, Chlorine CT, HGL &amp; Buoyancy.</div>
+        </button>
+      </div>
+
+      <div class="wb-spotlight" id="wb-spotlight">
+        <div>
+          <div class="wb-spot-eyebrow" id="wb-spot-eyebrow">FLAGSHIP WORKBENCH · DWG-00 · 2D CAD + 3D CUTAWAY</div>
+          <div class="wb-spot-title" id="wb-spot-title">Parametric WWTP Designer, A vs. B Screening &amp; 4-Page BOD PDF</div>
+          <div class="wb-spot-desc" id="wb-spot-desc">
+            Calculate Step-0 flow demand, size all concrete basins &amp; N+1 blowers, compare MBBR/MBR/SBR/CAS lifecycle OPEX/m³, run automated Pre-Review Audits, and export a 4-page executive BOD PDF.
+          </div>
+          <div class="wb-spot-actions">
+            <a class="wb-spot-primary wb-open-lab" id="wb-spot-launch" href="simulations/custom_process_builder.html">⚡ Launch Process Builder →</a>
+            <a class="wb-preset-btn wb-open-lab" id="wb-pre-resort" href="simulations/custom_process_builder.html?preset=resort_180">🏨 Resort 180 m³/d</a>
+            <a class="wb-preset-btn wb-open-lab" id="wb-pre-hosp" href="simulations/custom_process_builder.html?preset=hospital_330">🏥 Hospital 330 m³/d</a>
+            <a class="wb-preset-btn wb-open-lab" id="wb-pre-ind" href="simulations/custom_process_builder.html?preset=ind_700">🏭 Industrial 700 m³/d</a>
+          </div>
+        </div>
+        <div class="wb-spot-svg" aria-hidden="true">
+          <svg viewBox="0 0 360 128" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="wbWater" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32" />
+                <stop offset="100%" stop-color="#0284c7" stop-opacity="0.14" />
+              </linearGradient>
+            </defs>
+            <path d="M0 32 H360 M0 64 H360 M0 96 H360 M72 0 V128 M144 0 V128 M216 0 V128 M288 0 V128" stroke="#38bdf8" stroke-opacity="0.09" stroke-width="1" />
+            <polyline class="svg-hgl-line" points="18,22 86,28 158,34 232,42 308,48 348,51" fill="none" stroke="#34d399" stroke-width="1.6" stroke-dasharray="4 3" />
+            <text class="svg-hgl-txt" x="16" y="15" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">HGL +4.00 m</text>
+            <text class="svg-hgl-txt" x="286" y="42" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">+1.20 m OUT</text>
+            <g class="svg-tank-box" stroke="#38bdf8" stroke-width="1.2" fill="url(#wbWater)">
+              <rect x="14" y="44" width="54" height="54" rx="3" />
+              <rect x="82" y="48" width="56" height="50" rx="3" />
+              <rect x="152" y="50" width="66" height="48" rx="3" />
+              <rect x="232" y="54" width="54" height="44" rx="3" />
+              <rect x="300" y="58" width="46" height="40" rx="3" />
+            </g>
+            <path class="wb-flow-dash" d="M68 70 H82 M138 72 H152 M218 74 H232 M286 76 H300" fill="none" stroke="#0284c7" stroke-width="2" />
+            <g fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" text-anchor="middle">
+              <text class="svg-tk-id" x="41" y="68">TK-02</text>
+              <text class="svg-tk-sub" x="41" y="80" fill="#7dd3fc" font-size="7.5">EQ 6.5h</text>
+              <text class="svg-tk-id" x="110" y="70">TK-05</text>
+              <text class="svg-tk-sub" x="110" y="82" fill="#a5b4fc" font-size="7.5">ANOX</text>
+              <text class="svg-tk-id" x="185" y="71">TK-06</text>
+              <text class="svg-tk-sub" x="185" y="83" fill="#34d399" font-size="7.5">MBBR/MBR</text>
+              <text class="svg-tk-id" x="259" y="74">TK-07</text>
+              <text class="svg-tk-sub" x="259" y="86" fill="#5eead4" font-size="7.5">CLAR</text>
+              <text class="svg-tk-id" x="323" y="76">TK-09</text>
+              <text class="svg-tk-sub" x="323" y="88" fill="#d8b4fe" font-size="7.5">CL₂/UV</text>
+            </g>
+            <line x1="14" y1="112" x2="346" y2="112" stroke="#64748b" stroke-width="0.9" />
+            <text class="svg-foot-txt" x="180" y="122" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8" text-anchor="middle">MONOLITHIC RC BASIN TRAIN · AUTO-SIZED HGL &amp; N+1 BLOWERS</text>
+          </svg>
+        </div>
+      </div>
+
+      <div id="wt-vip-strip-mount"></div>
+    </section>
 
     <footer>
       <span>© WaterTech Explained · Open Interactive Engineering Labs</span>
@@ -2493,9 +2799,10 @@
     }
   </script>
   <script defer src="assets/theme.js?v=11"></script>
-  <script defer src="assets/i18n.js?v=53"></script>
+  <script defer src="assets/i18n.js?v=54"></script>
+  <script defer src="assets/guided_start.js?v=2"></script>
   <script defer src="assets/focus_audio.js?v=11"></script>
-  <script defer src="assets/vip_hub.js?v=43"></script>
+  <script defer src="assets/vip_hub.js?v=44"></script>
   <script defer src="assets/watertech_chat.js?v=46"></script>
 </body>
 </html>
