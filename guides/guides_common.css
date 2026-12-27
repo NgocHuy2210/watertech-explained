@@ -76,13 +76,17 @@ html[dir="rtl"] .cat-pill [data-i18n] {
   unicode-bidi: isolate;
 }
 
-/* 2-Column Balanced Hub Hero */
+/* 2-Column Balanced Hub Hero (Calm Porcelain Light-First) */
 .hub-hero {
-  background: linear-gradient(155deg, var(--surface) 0%, var(--surface-2) 100%);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 18px;
   padding: 24px 26px 20px;
   margin-block-end: 22px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+html[data-wt-mode="dark"] .hub-hero {
+  background: linear-gradient(155deg, var(--surface) 0%, var(--surface-2) 100%);
   box-shadow: 0 12px 32px rgba(2, 10, 22, 0.24);
 }
 .hub-hero-top {
@@ -228,13 +232,18 @@ html[dir="rtl"] .cat-pill [data-i18n] {
   color: var(--muted);
 }
 .cat-pill[aria-pressed="true"] {
-  background: var(--accent-deep);
-  border-color: var(--accent);
+  background: #0f172a;
+  border-color: #0f172a;
   color: #ffffff;
 }
+html[data-wt-mode="dark"] .cat-pill[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #041322;
+}
 .cat-pill[aria-pressed="true"] .pill-cnt {
-  background: rgba(255, 255, 255, 0.22);
-  color: #ffffff;
+  background: rgba(255, 255, 255, 0.2);
+  color: inherit;
 }
 
 /* Wide-Screen Subgrid Card Directory (Modern Web Guidance) */

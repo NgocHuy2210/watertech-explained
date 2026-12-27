@@ -1047,18 +1047,20 @@
       body.wt-standalone-lab #wt-mobile-dock {
         position: fixed;
         left: 50%;
-        bottom: max(12px, env(safe-area-inset-bottom, 0px));
+        bottom: max(10px, env(safe-area-inset-bottom, 0px));
         transform: translateX(-50%);
         width: auto;
-        max-width: calc(100vw - 28px);
-        height: 40px;
+        max-width: calc(100vw - 24px);
+        height: 36px;
         z-index: 9998;
         display: inline-flex;
         align-items: stretch;
         border-radius: 999px;
         overflow: hidden;
-        border: 1px solid rgba(255, 255, 255, 0.24);
-        box-shadow: 0 8px 24px rgba(2, 6, 23, 0.45);
+        border: 1px solid rgba(15, 23, 42, 0.18);
+        box-shadow: 0 8px 22px rgba(15, 23, 42, 0.24);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
         transition: opacity 0.18s ease, transform 0.18s ease;
       }
       body.wt-chat-open #wt-mobile-dock,
@@ -1071,13 +1073,13 @@
       #wt-mobile-dock .wt-md-half {
         border: none;
         margin: 0;
-        padding: 0 14px;
+        padding: 0 13px;
         height: 100%;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         gap: 6px;
-        font: 800 12px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font: 700 12px/1 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         cursor: pointer;
         white-space: nowrap;
         flex: 0 0 auto;
@@ -1087,13 +1089,13 @@
         filter: brightness(0.92);
       }
       #wt-md-tour {
-        background: linear-gradient(135deg, #059669 0%, #0284c7 100%);
-        color: #ffffff;
-        border-right: 1px solid rgba(255, 255, 255, 0.24) !important;
+        background: rgba(15, 23, 42, 0.94);
+        color: #f8fafc;
+        border-right: 1px solid rgba(255, 255, 255, 0.16) !important;
       }
       #wt-md-chat {
-        background: linear-gradient(135deg, var(--primary, #0ea5e9) 0%, var(--primary-deep, #0284c7) 100%);
-        color: var(--on-primary, #ffffff);
+        background: #0284c7;
+        color: #ffffff;
       }
       #wt-mobile-dock .wt-md-ico {
         position: relative;

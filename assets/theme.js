@@ -12,7 +12,12 @@
   const STORAGE_KEY = "wt_theme";
   const LAST_DARK_KEY = "wt_last_dark_theme";
   const LAST_LIGHT_KEY = "wt_last_light_theme";
-  const DEFAULT_THEME = document.documentElement.getAttribute("data-wt-default") || "ocean-dark";
+  const DEFAULT_THEME = document.documentElement.getAttribute("data-wt-default") || "daylight-clean";
+  try {
+    if (window.self !== window.top || location.search.includes("embed=1")) {
+      document.documentElement.setAttribute("data-wt-embed", "1");
+    }
+  } catch (_) {}
 
   const THEMES = [
     {
@@ -158,42 +163,42 @@
       label: { vi: "Daylight Lab", en: "Daylight Lab", es: "Daylight Lab", ja: "デイライト", zh: "晴空实验" },
       tag: { vi: "Sáng · Kỹ thuật", en: "Light · Clean", es: "Claro · Técnico", ja: "ライト・標準", zh: "浅色 · 专业" },
       vars: {
-        "--bg": "#f2f6fb",
-        "--bg-grad": "radial-gradient(circle at top right, #dcecfc 0%, #f2f6fb 52%)",
+        "--bg": "#f6f8fb",
+        "--bg-grad": "#f6f8fb",
         "--bg-elev": "#ffffff",
         "--card": "#ffffff",
-        "--card2": "#f8fbff",
-        "--card-hover": "#f0f7ff",
-        "--panel": "rgba(255, 255, 255, 0.95)",
-        "--panel2": "#e8f2fc",
+        "--card2": "#f8fafc",
+        "--card-hover": "#f1f5f9",
+        "--panel": "rgba(255, 255, 255, 0.96)",
+        "--panel2": "#eef4fa",
         "--fg": "#0f172a",
         "--text": "#0f172a",
         "--muted": "#475569",
         "--dim": "#64748b",
-        "--border": "#cbd9e8",
-        "--border-hi": "#7cb4dc",
+        "--border": "#e2e8f0",
+        "--border-hi": "#94a3b8",
         "--primary": "#0284c7",
         "--cyan": "#0284c7",
         "--primary-deep": "#0369a1",
         "--emerald": "#059669",
         "--green": "#059669",
         "--amber": "#b45309",
-        "--topbar-bg": "rgba(255, 255, 255, 0.94)",
-        "--input-bg": "#f8fafc",
-        "--path-bg": "linear-gradient(145deg, #ffffff 0%, #f1f7fd 100%)",
-        "--path-hover": "#e8f3fd",
+        "--topbar-bg": "rgba(255, 255, 255, 0.92)",
+        "--input-bg": "#ffffff",
+        "--path-bg": "#ffffff",
+        "--path-hover": "#f8fafc",
         "--on-primary": "#ffffff",
-        "--ai-btn-bg": "rgba(2, 132, 199, 0.10)",
-        "--ai-btn-border": "rgba(2, 132, 199, 0.42)",
+        "--ai-btn-bg": "rgba(2, 132, 199, 0.08)",
+        "--ai-btn-border": "rgba(2, 132, 199, 0.34)",
         "--ai-btn-fg": "#0369a1",
         "--chat-bot-bg": "#f1f5f9",
         "--chat-bot-fg": "#0f172a",
         "--chat-user-bg": "#0284c7",
         "--chat-user-fg": "#ffffff",
-        "--chat-code-bg": "rgba(2, 132, 199, 0.10)",
+        "--chat-code-bg": "rgba(2, 132, 199, 0.09)",
         "--chat-code-fg": "#075985",
       },
-      canvas: { bg: "#f4f7fb", panel: "#ffffff", panel2: "#e8f1fa", grid: "#cbd8e6", fg: "#0f172a", muted: "#475569", accent: "#0284c7" },
+      canvas: { bg: "#f6f8fb", panel: "#ffffff", panel2: "#eef4fa", grid: "#dbe4ee", fg: "#0f172a", muted: "#475569", accent: "#0284c7" },
     },
     {
       id: "blossom-light",
@@ -737,7 +742,7 @@
     html[data-wt-mode="light"] .card { box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05); }
     html[data-wt-mode="light"] .path-card { box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); }
 
-    /* ── Simulation Labs Full-Surface Adaptation (All 20 Labs) ── */
+    /* ── Simulation Labs Full-Surface Adaptation + Calm Minimalist Embed Mode ── */
     html[data-wt-theme] #stageBox,
     html[data-wt-theme] .stage-wrap,
     html[data-wt-theme] .canvas-area,
@@ -746,9 +751,82 @@
       background: var(--bg) !important;
     }
     html[data-wt-theme] .hud-top,
+    html[data-wt-theme] .sim-head,
     html[data-wt-theme] .bottom-dock {
       background: var(--topbar-bg) !important;
       border-color: var(--border) !important;
+    }
+    html[data-wt-theme] .sim-controls,
+    html[data-wt-theme] .cap-panel {
+      background: var(--card) !important;
+      border-color: var(--border) !important;
+      color: var(--fg) !important;
+    }
+    /* Inside SPA ?embed=1: drop duplicate inner brand pill & quiet down ALL-CAPS capsule headers */
+    html[data-wt-embed="1"] body:not(.capture-mode) .sim-brand,
+    html[data-wt-embed="1"] body:not(.capture-mode) .cap-brand,
+    html[data-wt-embed="1"] body:not(.capture-mode) .brand-pill,
+    html[data-wt-embed="1"] body:not(.capture-mode) .brand-mini,
+    html[data-wt-embed="1"] body:not(.capture-mode) .header .brand-row > a[href*="index.html"],
+    html[data-wt-embed="1"] body:not(.capture-mode) header.topbar > a[href*="index.html"] {
+      display: none !important;
+    }
+    html[data-wt-embed="1"] body:not(.capture-mode) .sim-head,
+    html[data-wt-embed="1"] body:not(.capture-mode) .hud-top {
+      padding: 5px 14px !important;
+      min-height: 0 !important;
+      gap: 6px !important;
+      box-shadow: none !important;
+    }
+    html[data-wt-embed="1"] body:not(.capture-mode) .sim-pill,
+    html[data-wt-embed="1"] body:not(.capture-mode) .chap-pill,
+    html[data-wt-embed="1"] body:not(.capture-mode) .chapter-pill,
+    html[data-wt-embed="1"] body:not(.capture-mode) .cap-pill {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 2px 0 !important;
+      border-radius: 0 !important;
+      font-size: 12.5px !important;
+      font-weight: 700 !important;
+      letter-spacing: -0.01em !important;
+      color: var(--fg) !important;
+    }
+    @media (max-width: 640px) {
+      html[data-wt-embed="1"] body:not(.capture-mode) .sim-pill,
+      html[data-wt-embed="1"] body:not(.capture-mode) .chap-pill,
+      html[data-wt-embed="1"] body:not(.capture-mode) .chapter-pill,
+      html[data-wt-embed="1"] body:not(.capture-mode) .cap-pill {
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        max-width: 100% !important;
+      }
+      /* Prevent mobile lab controls & explanation cards from being hidden behind the floating bottom dock */
+      html[data-wt-theme] body:not(.capture-mode):not(.wt-native-app) #app {
+        height: auto !important;
+        min-height: 100% !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+      }
+      html[data-wt-theme]:has(#app .sim-controls) body:not(.capture-mode):not(.wt-native-app) {
+        overflow-y: auto !important;
+        height: auto !important;
+      }
+      html[data-wt-theme] body:not(.capture-mode):not(.wt-native-app) #app > .stage-wrap {
+        flex: 0 0 auto !important;
+        height: 490px !important;
+        min-height: 470px !important;
+      }
+      html[data-wt-theme] body:not(.capture-mode):not(.wt-native-app) .sim-controls,
+      html[data-wt-theme] body:not(.capture-mode):not(.wt-native-app) .controls,
+      html[data-wt-theme] body:not(.capture-mode):not(.wt-native-app) #controls {
+        padding-bottom: 68px !important;
+      }
+    }
+    /* Calm single-icon theme toggle across subpages (hide redundant "Theme / Giao diện" text pill) */
+    .topbar .wt-theme-trigger {
+      display: none !important;
     }
     html[data-wt-theme] .controls,
     html[data-wt-theme] .panel,
