@@ -537,6 +537,17 @@
       align-items: center;
       gap: 8px;
       white-space: nowrap;
+      flex-shrink: 0;
+    }
+    @media (max-width: 1280px) {
+      .topbar { padding: 8px 16px; gap: 10px; }
+      .top-nav { gap: 16px; }
+      .top-nav a { font-size: 13.5px; }
+      .brand { font-size: 15px; }
+    }
+    @media (max-width: 1080px) {
+      .top-nav { gap: 12px; }
+      .topbar .nav-btn-vip { padding: 6px 10px !important; font-size: 12.5px !important; }
     }
     .nav-btn {
       display: inline-flex;
@@ -722,10 +733,16 @@
       position: relative;
       aspect-ratio: 16 / 9;
       overflow: hidden;
-      background: #091525;
+      background: #eef4fa;
       border-bottom: 1px solid #e2e8f0;
     }
-    html[data-wt-mode="dark"] .card-thumb { border-bottom-color: rgba(148, 163, 184, 0.14); }
+    html[data-wt-mode="dark"] .card-thumb {
+      background: #101d2f;
+      border-bottom-color: rgba(148, 163, 184, 0.14);
+    }
+    html[data-wt-mode="dark"] .card-thumb img {
+      filter: brightness(0.90) contrast(1.04);
+    }
     .card-thumb img {
       width: 100%;
       height: 100%;
@@ -1782,7 +1799,7 @@
         thumbA.setAttribute("tabindex", "-1");
         thumbA.setAttribute("aria-hidden", "true");
         const img = document.createElement("img");
-        img.src = `assets/thumbs/${stem}.webp`;
+        img.src = `assets/thumbs/${stem}.webp?v=2`;
         img.alt = "";
         img.width = 768;
         img.height = 432;
