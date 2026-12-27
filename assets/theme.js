@@ -12,7 +12,7 @@
   const STORAGE_KEY = "wt_theme";
   const LAST_DARK_KEY = "wt_last_dark_theme";
   const LAST_LIGHT_KEY = "wt_last_light_theme";
-  const DEFAULT_THEME = "ocean-dark";
+  const DEFAULT_THEME = document.documentElement.getAttribute("data-wt-default") || "ocean-dark";
 
   const THEMES = [
     {

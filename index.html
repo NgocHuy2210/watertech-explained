@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-wt-default="daylight-clean" data-wt-mode="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -53,33 +53,33 @@
   </script>
   <style>
     :root {
-      --bg: #050d17;
-      --bg-elev: #081526;
-      --card: #0a1829;
-      --card-hover: #0e2038;
-      --fg: #eaf4fc;
-      --muted: #8fb1cc;
-      --dim: #6484a1;
-      --border: #1a3550;
-      --border-hi: #2b547c;
-      --primary: #38bdf8;
-      --primary-deep: #0284c7;
-      --emerald: #10b981;
-      --amber: #f59e0b;
+      --bg: #f6f8fb;
+      --bg-elev: #ffffff;
+      --card: #ffffff;
+      --card-hover: #f8fafc;
+      --fg: #0f172a;
+      --muted: #475569;
+      --dim: #64748b;
+      --border: #e2e8f0;
+      --border-hi: #cbd5e1;
+      --primary: #0284c7;
+      --primary-deep: #0369a1;
+      --emerald: #059669;
+      --amber: #b45309;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      background-color: var(--bg);
-      background-image: radial-gradient(ellipse 85% 48% at 50% -8%, rgba(14, 116, 144, 0.20), transparent 66%);
-      background-repeat: no-repeat;
+      background-color: #f6f8fb;
+      background-image: none;
       color: var(--fg);
       font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
       min-height: 100vh;
     }
-    html[data-wt-mode="light"] body {
-      background-color: #f8fafc;
-      background-image: radial-gradient(ellipse 85% 46% at 50% -10%, rgba(14, 165, 233, 0.11), transparent 64%);
+    html[data-wt-mode="dark"] body {
+      background-color: var(--bg, #070e18);
+      background-image: radial-gradient(ellipse 80% 42% at 50% -10%, rgba(14, 116, 144, 0.14), transparent 64%);
+      background-repeat: no-repeat;
     }
     .mono {
       font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -397,17 +397,17 @@
       .ai-cmd-go { flex: 1; }
     }
 
-    /* ── 1. Ultra-Clean Sticky Top Bar (5 quiet items) ── */
+    /* ── 1. Light-First Editorial Sticky Top Bar (Stripe / Linear calm) ── */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 100;
       min-height: 58px;
-      background: rgba(5, 13, 23, 0.82);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
-      padding: 8px clamp(16px, 3vw, 36px);
+      border-bottom: 1px solid #e2e8f0;
+      padding: 8px clamp(16px, 3vw, 40px);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -415,14 +415,31 @@
       container-type: inline-size;
       container-name: topbar;
     }
-    html[data-wt-mode="light"] .topbar {
-      background: rgba(248, 250, 252, 0.86);
-      border-bottom-color: rgba(15, 23, 42, 0.09);
+    html[data-wt-mode="dark"] .topbar {
+      background: rgba(7, 14, 24, 0.86);
+      border-bottom-color: rgba(148, 163, 184, 0.14);
     }
     #topbar-ai-btn,
     body:not(.lab-open) #audio-switcher-mount,
-    body:not(.lab-open) #topbar-install-btn {
+    body:not(.lab-open) #topbar-install-btn,
+    .topbar .wt-theme-trigger {
       display: none !important;
+    }
+    .topbar .nav-btn-vip {
+      background: #0f172a !important;
+      border: 1px solid #0f172a !important;
+      color: #ffffff !important;
+      font-weight: 650 !important;
+      font-size: 13px !important;
+      padding: 6px 13px !important;
+      border-radius: 999px !important;
+      box-shadow: none !important;
+    }
+    .topbar .nav-btn-vip:hover { background: #1e293b !important; }
+    html[data-wt-mode="dark"] .topbar .nav-btn-vip {
+      background: #f8fafc !important;
+      border-color: #f8fafc !important;
+      color: #0f172a !important;
     }
     .topbar-left {
       display: inline-flex;
@@ -437,16 +454,15 @@
       text-decoration: none;
       color: var(--fg);
       font-weight: 800;
-      font-size: 16.5px;
-      letter-spacing: -0.02em;
+      font-size: 16px;
+      letter-spacing: -0.025em;
       white-space: nowrap;
     }
     .dot {
       width: 9px;
       height: 9px;
       border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
+      background: #0284c7;
       flex-shrink: 0;
     }
     .brand-count { display: none; }
@@ -459,50 +475,63 @@
       color: var(--muted);
       text-decoration: none;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 550;
       transition: color 0.15s ease;
     }
     .top-nav a:hover { color: var(--fg); }
     body.lab-open .top-nav { display: none; }
     .search-wrap {
-      width: clamp(230px, 24vw, 320px);
+      width: min(580px, 100%);
+      margin: 16px auto 0;
       position: relative;
       display: flex;
       align-items: center;
-      flex-shrink: 0;
     }
     .search-icon {
       position: absolute;
-      left: 11px;
-      color: var(--dim);
-      font-size: 14px;
+      left: 15px;
+      color: #64748b;
+      font-size: 16px;
       pointer-events: none;
     }
     .search-input {
       width: 100%;
-      background: #071322;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      color: var(--fg);
-      padding: 8px 34px 8px 32px;
-      font-size: 13.5px;
+      height: 46px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      color: #0f172a;
+      padding: 10px 42px 10px 40px;
+      font-size: 14.5px;
       font-family: inherit;
       outline: none;
-      transition: border-color 0.15s ease;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
-    .search-input:focus { border-color: var(--primary); }
-    .search-input::placeholder { color: var(--dim); }
+    .search-input:focus {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+    }
+    .search-input::placeholder { color: #64748b; }
+    html[data-wt-mode="dark"] .search-input {
+      background: #0d1829;
+      border-color: rgba(148, 163, 184, 0.24);
+      color: #f1f5f9;
+      box-shadow: none;
+    }
+    html[data-wt-mode="dark"] .search-input::placeholder { color: #94a3b8; }
     .search-kbd {
       position: absolute;
-      right: 9px;
+      right: 12px;
       font-size: 11px;
       font-weight: 700;
-      color: var(--dim);
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      padding: 1px 6px;
+      color: #64748b;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 2px 7px;
       pointer-events: none;
     }
+    html[data-wt-mode="dark"] .search-kbd { border-color: rgba(148, 163, 184, 0.28); color: #94a3b8; }
     .nav-actions {
       display: flex;
       align-items: center;
@@ -535,57 +564,61 @@
 
     /* ── Main Container ── */
     .wrap {
-      max-width: 1280px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: clamp(20px, 3vh, 34px) clamp(16px, 3vw, 36px) 80px;
+      padding: 26px clamp(16px, 3vw, 36px) 76px;
     }
     body.wt-chat-open .wrap {
-      max-width: min(1240px, 96%);
-      padding: 20px clamp(14px, 2vw, 28px) 64px;
+      max-width: min(1220px, 96%);
+      padding: 22px clamp(14px, 2vw, 28px) 64px;
     }
 
-    /* ── 2. Centered Monumental Hero + Living 60fps Interactive Stage ── */
+    /* ── 2. Compact Editorial Masthead + Central Search + 3 Clean Doors (Immediate Gallery Above Fold) ── */
     .hero {
       text-align: center;
-      margin-bottom: 52px;
+      margin-bottom: 32px;
     }
     .hero-top {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 20px;
+      gap: 6px;
+      margin-bottom: 22px;
     }
     .hero h1 {
-      font-size: clamp(1.9rem, 3.85vw, 3.05rem);
+      font-size: clamp(1.7rem, 2.95vw, 2.4rem);
       font-weight: 800;
       letter-spacing: -0.03em;
-      line-height: 1.08;
-      max-width: 22ch;
+      line-height: 1.15;
+      color: var(--fg);
+      max-width: 34ch;
       margin: 0 auto;
     }
     .hero-sub {
-      margin: 0 auto;
-      font-size: clamp(15px, 1.3vw, 17px);
-      line-height: 1.55;
+      margin: 2px auto 0;
+      font-size: 15px;
+      line-height: 1.5;
       color: var(--muted);
-      max-width: 54ch;
+      max-width: 58ch;
     }
     .paths-label,
     .paths-grid { display: none; }
 
-    /* ── 3. Gallery Heading + Filter & Search Toolbar ── */
+    /* ── 3. Gallery Heading + Clean Filter Row ── */
     .gallery-head {
       display: flex;
-      align-items: flex-end;
+      align-items: baseline;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 18px;
+      gap: 10px 16px;
+      margin-bottom: 12px;
+      padding-top: 22px;
+      border-top: 1px solid #e2e8f0;
     }
+    html[data-wt-mode="dark"] .gallery-head { border-top-color: rgba(148, 163, 184, 0.14); }
     .gallery-title {
-      font-size: clamp(22px, 2.4vw, 28px);
-      font-weight: 800;
+      font-size: 20px;
+      font-weight: 750;
       letter-spacing: -0.02em;
       color: var(--fg);
     }
@@ -594,8 +627,8 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px 16px;
-      padding: 0 0 22px;
+      gap: 10px 14px;
+      padding: 0 0 20px;
       border-top: none;
     }
     .tabs {
@@ -607,27 +640,28 @@
       background: transparent;
       border: 1px solid transparent;
       color: var(--muted);
-      padding: 7px 13px;
+      padding: 6px 12px;
       border-radius: 999px;
       font-size: 13.5px;
-      font-weight: 650;
+      font-weight: 600;
       font-family: inherit;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
-    .tab-btn:hover { background: rgba(148, 163, 184, 0.10); color: var(--fg); }
+    .tab-btn:hover { background: rgba(15, 23, 42, 0.06); color: var(--fg); }
+    html[data-wt-mode="dark"] .tab-btn:hover { background: rgba(148, 163, 184, 0.12); }
     .tab-btn.active {
-      background: var(--fg);
-      border-color: var(--fg);
-      color: var(--bg);
-    }
-    html[data-wt-mode="light"] .tab-btn.active {
       background: #0f172a;
       border-color: #0f172a;
       color: #ffffff;
+    }
+    html[data-wt-mode="dark"] .tab-btn.active {
+      background: #f8fafc;
+      border-color: #f8fafc;
+      color: #0f172a;
     }
     .tab-count {
       font-size: 12px;
@@ -641,22 +675,22 @@
       white-space: nowrap;
     }
 
-    /* ── 4. Visual 16:9 Lab Gallery Grid ── */
+    /* ── 4. Crisp Light-First Visual 16:9 Lab Gallery Grid ── */
     .grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px 20px;
+      gap: 22px 20px;
     }
     @media (max-width: 1020px) {
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
-      .grid { grid-template-columns: 1fr; gap: 18px; }
+      .grid { grid-template-columns: 1fr; gap: 16px; }
     }
     .card {
-      background: rgba(11, 24, 42, 0.72);
-      border: 1px solid rgba(148, 163, 184, 0.14);
-      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
       padding: 0;
       overflow: hidden;
       display: flex;
@@ -664,21 +698,22 @@
       justify-content: flex-start;
       gap: 0;
       cursor: pointer;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
       transition: border-color 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
     }
-    html[data-wt-mode="light"] .card {
-      background: #ffffff;
-      border-color: rgba(15, 23, 42, 0.10);
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    html[data-wt-mode="dark"] .card {
+      background: #0d1829;
+      border-color: rgba(148, 163, 184, 0.16);
+      box-shadow: none;
     }
     .card:hover {
-      border-color: rgba(56, 189, 248, 0.55);
-      transform: translateY(-3px);
-      box-shadow: 0 14px 32px rgba(2, 132, 199, 0.14);
+      border-color: #94a3b8;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
     }
-    html[data-wt-mode="light"] .card:hover {
-      border-color: #0284c7;
-      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.09);
+    html[data-wt-mode="dark"] .card:hover {
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
     }
     #lab-grid .card { contain: layout style; }
     .card.hidden { display: none; }
@@ -687,9 +722,10 @@
       position: relative;
       aspect-ratio: 16 / 9;
       overflow: hidden;
-      background: #061221;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      background: #091525;
+      border-bottom: 1px solid #e2e8f0;
     }
+    html[data-wt-mode="dark"] .card-thumb { border-bottom-color: rgba(148, 163, 184, 0.14); }
     .card-thumb img {
       width: 100%;
       height: 100%;
@@ -697,30 +733,31 @@
       display: block;
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .card:hover .card-thumb img { transform: scale(1.035); }
+    .card:hover .card-thumb img { transform: scale(1.03); }
     .card > div:not(.card-actions) {
-      padding: 15px 17px 17px;
+      padding: 14px 16px 16px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
     .card-badges,
     .card-actions,
     .dwg-bar { display: none !important; }
     .card h2 {
-      font-size: 16px;
-      font-weight: 750;
+      font-size: 15.5px;
+      font-weight: 700;
       line-height: 1.32;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
     }
     .card h2 a {
       color: var(--fg);
       text-decoration: none;
     }
-    .card:hover h2 a { color: var(--primary); }
+    .card:hover h2 a { color: #0284c7; }
+    html[data-wt-mode="dark"] .card:hover h2 a { color: #38bdf8; }
     .card p {
       font-size: 13.5px;
-      line-height: 1.5;
+      line-height: 1.48;
       color: var(--muted);
       margin-top: 0;
       display: -webkit-box;
@@ -769,295 +806,100 @@
       .paths-grid { grid-template-columns: 1fr; }
       .brand-count, .search-kbd { display: none; }
     }
-    /* ── Living Interactive Hero Stage (Hướng A: Show, Don't Tell) ── */
+    /* ── 3-Door Architectural Quick Strip (Hướng B: Crisp Stripe/Linear Editorial) ── */
     .guided-stage {
-      max-width: 920px;
-      margin: 0 auto;
+      margin: 0;
       text-align: start;
     }
-    .hs-stage {
-      background: rgba(9, 21, 37, 0.86);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 20px;
-      padding: 18px 20px 20px;
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.32);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    html[data-wt-mode="light"] .hs-stage {
-      background: #ffffff;
-      border-color: rgba(15, 23, 42, 0.10);
-      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.08);
-    }
-    .hs-seg {
-      align-self: center;
-      display: inline-flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 4px;
-      padding: 4px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.55);
-      border: 1px solid rgba(148, 163, 184, 0.14);
-    }
-    html[data-wt-mode="light"] .hs-seg {
-      background: #f1f5f9;
-      border-color: #e2e8f0;
-    }
-    .hs-tab {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      padding: 7px 16px;
-      border-radius: 999px;
-      font: 650 13.5px/1.2 inherit;
-      cursor: pointer;
-      transition: background-color 0.16s ease, color 0.16s ease;
-    }
-    .hs-tab:hover { color: var(--fg); }
-    .hs-tab.active {
-      background: var(--primary);
-      color: #041322;
-      font-weight: 750;
-    }
-    html[data-wt-mode="light"] .hs-tab.active {
-      background: #0284c7;
-      color: #ffffff;
-    }
-    .hs-canvas-wrap {
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid rgba(148, 163, 184, 0.14);
-      aspect-ratio: 16 / 6.0;
-      background: #061120;
-    }
-    html[data-wt-mode="light"] .hs-canvas-wrap {
-      border-color: #e2e8f0;
-      background: #f4f8fc;
-    }
-    .hs-canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-    .hs-controls {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) auto;
-      align-items: center;
-      gap: 16px 28px;
-    }
-    .hs-slider-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 2px;
-    }
-    .hs-label {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--fg);
-    }
-    .hs-val {
-      font-size: 16px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      color: var(--primary);
-    }
-    /* Modern Web Guidance accessible native range slider */
-    .hs-range {
-      --slider-track-size: 0.5rem;
-      --slider-thumb-size: 1.35rem;
-      --slider-track-radius: 999px;
-      --slider-thumb-radius: 50%;
-      --slider-track-color: rgba(148, 163, 184, 0.28);
-      --slider-fill-color: #38bdf8;
-      --slider-thumb-color: #ffffff;
-      --slider-direction: to right;
-      --attr-min: 0;
-      --attr-max: 200;
-      --control-value: 35;
-      --slider-progress: calc(progress(var(--control-value), var(--attr-min), var(--attr-max)) * 100%);
-      appearance: none;
-      -webkit-appearance: none;
-      inline-size: 100%;
-      block-size: 2.4rem;
-      margin: 0;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      cursor: pointer;
-    }
-    .hs-range:dir(rtl) { --slider-direction: to left; }
-    html[data-wt-mode="light"] .hs-range {
-      --slider-track-color: #cbd5e1;
-      --slider-fill-color: #0284c7;
-      --slider-thumb-color: #0284c7;
-    }
-    @supports not (opacity: progress(1, 0, 100)) {
-      .hs-range {
-        --slider-progress: calc((var(--control-value) - var(--attr-min)) / (var(--attr-max) - var(--attr-min)) * 100%);
-      }
-    }
-    .hs-range::-webkit-slider-runnable-track {
-      block-size: var(--slider-track-size);
-      border: 0;
-      border-radius: var(--slider-track-radius);
-      background: linear-gradient(var(--slider-direction), var(--slider-fill-color) var(--slider-progress), var(--slider-track-color) var(--slider-progress));
-    }
-    .hs-range::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      inline-size: var(--slider-thumb-size);
-      block-size: var(--slider-thumb-size);
-      margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
-      border: 2.5px solid var(--slider-fill-color);
-      border-radius: var(--slider-thumb-radius);
-      background: var(--slider-thumb-color);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
-    }
-    .hs-range::-moz-range-track {
-      block-size: var(--slider-track-size);
-      border: 0;
-      border-radius: var(--slider-track-radius);
-      background: var(--slider-track-color);
-    }
-    .hs-range::-moz-range-progress {
-      block-size: var(--slider-track-size);
-      border-radius: var(--slider-track-radius);
-      background: var(--slider-fill-color);
-    }
-    .hs-range::-moz-range-thumb {
-      inline-size: var(--slider-thumb-size);
-      block-size: var(--slider-thumb-size);
-      border: 2.5px solid var(--slider-fill-color);
-      border-radius: var(--slider-thumb-radius);
-      background: var(--slider-thumb-color);
-    }
-    .hs-range:focus-visible {
-      outline: 2px solid var(--slider-fill-color);
-      outline-offset: 4px;
-      border-radius: 6px;
-    }
-    .hs-metrics {
-      display: flex;
-      gap: 24px;
-      align-items: center;
-    }
-    .hs-metric {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 96px;
-    }
-    .hs-m-lbl {
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-    .hs-m-val {
-      font-size: 16px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      color: var(--fg);
-    }
-    .hs-m-val[data-tone="ok"] { color: #34d399; }
-    .hs-m-val[data-tone="warn"] { color: #fbbf24; }
-    html[data-wt-mode="light"] .hs-m-val[data-tone="ok"] { color: #047857; }
-    html[data-wt-mode="light"] .hs-m-val[data-tone="warn"] { color: #b45309; }
-    .hs-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(148, 163, 184, 0.14);
-    }
-    html[data-wt-mode="light"] .hs-footer { border-top-color: #e2e8f0; }
-    .hs-note {
-      margin: 0;
-      font-size: 14.5px;
-      line-height: 1.5;
-      color: var(--fg);
-      flex: 1;
-    }
-    .hs-note[data-tone="ok"] { color: #6ee7b7; }
-    .hs-note[data-tone="warn"] { color: #fcd34d; font-weight: 600; }
-    html[data-wt-mode="light"] .hs-note[data-tone="ok"] { color: #065f46; }
-    html[data-wt-mode="light"] .hs-note[data-tone="warn"] { color: #92400e; }
-    .hs-cta {
-      flex-shrink: 0;
-      padding: 10px 18px;
-      border-radius: 10px;
-      border: none;
-      background: var(--primary);
-      color: #041322;
-      font: 750 14px/1.2 inherit;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), filter 0.16s ease;
-    }
-    html[data-wt-mode="light"] .hs-cta { background: #0284c7; color: #ffffff; }
-    .hs-cta:hover { filter: brightness(1.08); transform: translateY(-1px); }
-
-    /* Calm 3-Column Resource Section Below Gallery */
-    .wt-workbench-band {
-      margin-top: 72px;
-      padding-top: 44px;
-      border-top: 1px solid rgba(148, 163, 184, 0.14);
-    }
-    .res-grid {
+    .ed-doors {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-      margin: 20px 0 28px;
+      gap: 14px;
     }
-    .res-card {
-      background: rgba(11, 24, 42, 0.56);
-      border: 1px solid rgba(148, 163, 184, 0.14);
-      border-radius: 16px;
-      padding: 22px;
+    .ed-door {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 18px;
+      border-radius: 13px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      text-decoration: none;
+      color: var(--fg);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      transition: border-color 0.16s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease;
+    }
+    html[data-wt-mode="dark"] .ed-door {
+      background: #0d1829;
+      border-color: rgba(148, 163, 184, 0.16);
+      box-shadow: none;
+    }
+    .ed-door:hover {
+      border-color: #0284c7;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.07);
+    }
+    html[data-wt-mode="dark"] .ed-door:hover {
+      border-color: #38bdf8;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .ed-door-ico {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: #f1f5f9;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+    }
+    html[data-wt-mode="dark"] .ed-door-ico { background: rgba(56, 189, 248, 0.12); }
+    .ed-door-body {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-    }
-    html[data-wt-mode="light"] .res-card {
-      background: #ffffff;
-      border-color: rgba(15, 23, 42, 0.10);
-    }
-    .res-card h3 {
-      font-size: 17px;
-      font-weight: 750;
-      color: var(--fg);
-      line-height: 1.3;
-    }
-    .res-card p {
-      font-size: 14px;
-      line-height: 1.55;
-      color: var(--muted);
+      gap: 3px;
+      min-width: 0;
       flex: 1;
     }
-    .res-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 4px;
-    }
-    .res-link {
-      font-size: 14px;
+    .ed-door-title {
+      font-size: 14.5px;
       font-weight: 700;
-      color: var(--primary);
-      text-decoration: none;
+      color: var(--fg);
+      line-height: 1.25;
     }
-    .res-link:hover { text-decoration: underline; }
-    html[data-wt-mode="light"] .res-link { color: #0284c7; }
+    .ed-door-desc {
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+    .ed-door-arr {
+      font-size: 16px;
+      font-weight: 700;
+      color: #94a3b8;
+      flex-shrink: 0;
+      transition: transform 0.16s ease, color 0.16s ease;
+    }
+    .ed-door:hover .ed-door-arr {
+      color: #0284c7;
+      transform: translateX(3px);
+    }
+    html[lang="ar"] .ed-door:hover .ed-door-arr { transform: translateX(-3px); }
+    html[lang="ar"] .gallery-head,
+    html[lang="ar"] .filter-bar { direction: rtl; }
 
-    @media (max-width: 900px) {
+    /* Restrained Lower VIP & Resources Band */
+    .wt-workbench-band {
+      margin-top: 56px;
+      padding-top: 32px;
+      border-top: 1px solid #e2e8f0;
+    }
+    html[data-wt-mode="dark"] .wt-workbench-band { border-top-color: rgba(148, 163, 184, 0.14); }
+    .res-grid { display: none; }
+
+    @media (max-width: 960px) {
       .top-nav { display: none; }
-      .hs-controls { grid-template-columns: 1fr; gap: 10px; }
-      .hs-footer { flex-direction: column; align-items: stretch; }
-      .hs-cta { text-align: center; }
-      .res-grid { grid-template-columns: 1fr; }
+      .ed-doors { grid-template-columns: 1fr; gap: 10px; }
     }
     @media (max-width: 640px) {
       .topbar {
@@ -1068,22 +910,11 @@
       }
       .topbar-left { flex: 1 1 auto; }
       .nav-actions { gap: 6px; }
-      .hs-stage { padding: 14px; border-radius: 16px; gap: 13px; }
-      .hs-seg {
-        width: 100%;
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        border-radius: 12px;
-      }
-      .hs-tab {
-        padding: 7px 5px;
-        font-size: 11.5px;
-        text-align: center;
-        border-radius: 9px;
-      }
-      .hs-canvas-wrap { aspect-ratio: 16 / 10; }
-      .gallery-head { align-items: stretch; }
-      .search-wrap { width: 100%; }
+      .wrap { padding: 18px 14px 76px; }
+      .hero { margin-bottom: 24px; }
+      .hero-top { margin-bottom: 16px; }
+      .ed-door { padding: 12px 14px; }
+      .gallery-head { padding-top: 18px; }
       .tabs {
         flex-wrap: nowrap;
         overflow-x: auto;
@@ -1093,9 +924,7 @@
         padding-bottom: 2px;
       }
       .tabs::-webkit-scrollbar { display: none; }
-      .tab-btn { flex-shrink: 0; font-size: 12.5px; padding: 6px 11px; }
-      .wrap { padding: 18px 14px 76px; }
-      .hero { margin-bottom: 36px; }
+      .tab-btn { flex-shrink: 0; font-size: 13px; padding: 6px 11px; }
     }
     #hub-back-btn {
       display: none;
@@ -1193,7 +1022,8 @@
     <nav class="top-nav" aria-label="Primary navigation">
       <a href="#labs-section" id="nav-labs-link">Simulations</a>
       <a href="study_pack.html" id="nav-study-link">Study Pack</a>
-      <a href="guides/index.html" id="nav-guides-link">Guides &amp; Tools</a>
+      <a href="guides/index.html" id="nav-guides-link">Guides</a>
+      <a href="tools/index.html" id="nav-tools-link">Calculators</a>
     </nav>
 
     <div class="nav-actions">
@@ -1207,34 +1037,35 @@
   </header>
 
   <main class="wrap">
-    <!-- 2. Calm Monumental Hero + Living 60fps Laboratory Stage -->
+    <!-- 2. Compact Editorial Masthead + Central Command Search + 3 Clean Architectural Doors -->
     <section class="hero">
       <div class="hero-top">
-        <h1>See How Water Infrastructure Actually Works</h1>
+        <h1>Visual engineering tools for water treatment</h1>
         <p class="hero-sub">
-          Drag real operating controls right below, watch water chemistry react live, then explore 30 interactive simulations.
+          30 interactive simulations, 60-second plant audits, troubleshooting playbooks &amp; sizing calculators.
         </p>
+        <div class="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input
+            id="lab-search"
+            class="search-input"
+            type="search"
+            placeholder="Search simulations, formulas (7.14, 8.34, SVI, MBBR, PAC)..."
+            autocomplete="off"
+            aria-label="Search interactive labs"
+          />
+          <span class="search-kbd">/</span>
+        </div>
       </div>
 
-      <!-- Living 60fps Interactive Laboratory Stage (Populated by assets/guided_start.js) -->
+      <!-- 3 Clean Architectural Doors (Populated by assets/guided_start.js) -->
       <div id="wt-guided-stage" class="guided-stage"></div>
     </section>
 
-    <!-- 3. Visual 30-Lab Gallery Heading + Filter & Search Toolbar -->
+    <!-- 3. Visual 30-Lab Gallery Heading + Filter Row (Visible Immediately Above the Fold!) -->
     <div class="gallery-head" id="labs-section">
       <h2 class="gallery-title" id="gallery-title">30 Interactive Simulations</h2>
-      <div class="search-wrap">
-        <span class="search-icon">⌕</span>
-        <input
-          id="lab-search"
-          class="search-input"
-          type="search"
-          placeholder="Search labs, formulas (8.34, SVI, MBBR, SiO₂, H₂S)..."
-          autocomplete="off"
-          aria-label="Search interactive labs"
-        />
-        <span class="search-kbd">/</span>
-      </div>
+      <div class="result-meta" id="result-meta">Showing 30 of 30 interactive labs</div>
     </div>
     <section class="filter-bar" aria-label="Filter labs by engineering topic">
       <div class="tabs" role="tablist">
@@ -1245,7 +1076,6 @@
         <button class="tab-btn" type="button" data-cat="plant">Solids, Civil &amp; Full Plant <span class="tab-count">(9)</span></button>
         <button class="tab-btn" type="button" data-cat="exam">Exam Math <span class="tab-count">(4)</span></button>
       </div>
-      <div class="result-meta" id="result-meta">Showing 30 of 30 interactive labs</div>
     </section>
 
     <!-- 4. Categorized Interactive Lab Grid -->
@@ -1749,35 +1579,8 @@
       <button type="button" id="reset-filters-btn">Show All 30 Labs</button>
     </div>
 
-    <!-- 5. Calm 3-Column Engineering Resources & VIP Membership -->
-    <section id="wt-workbench-band" class="wt-workbench-band" aria-label="Study Pack, Field Tools & Process Builder">
-      <h2 class="gallery-title" id="resources-title">Go Deeper — Study, Audit &amp; Design</h2>
-      <div class="res-grid">
-        <div class="res-card">
-          <h3 id="res1-t">Free Study Pack &amp; 60 SRS Cards</h3>
-          <p id="res1-d">Practice 200 tiered operator &amp; FE exam questions with worked solutions and spaced-repetition flashcards offline.</p>
-          <div class="res-links">
-            <a class="res-link" id="res1-a" href="study_pack.html">Open Study Pack →</a>
-          </div>
-        </div>
-        <div class="res-card">
-          <h3 id="res2-t">60-Second Plant Audit &amp; Field Tools</h3>
-          <p id="res2-d">Score plant bottlenecks in 60 seconds, follow 5-step troubleshooting guides, and verify 30 sizing calculators.</p>
-          <div class="res-links">
-            <a class="res-link" id="res2-a" href="tools/wwtp-health-audit-retrofit.html">Run 60s Audit →</a>
-            <a class="res-link" id="res2-b" href="guides/index.html">Guides</a>
-            <a class="res-link" id="res2-c" href="tools/index.html">Calculators</a>
-          </div>
-        </div>
-        <div class="res-card">
-          <h3 id="res3-t">Parametric WWTP Designer &amp; CAD</h3>
-          <p id="res3-d">Compare MBBR, MBR, SBR, and CAS flowsheets side-by-side, size N+1 blowers, and export BOD PDF &amp; AutoCAD .DXF.</p>
-          <div class="res-links">
-            <a class="res-link wb-open-lab" id="res3-a" href="simulations/custom_process_builder.html">Launch Process Builder →</a>
-          </div>
-        </div>
-      </div>
-
+    <!-- 5. Restrained VIP & Free Handbook Band -->
+    <section id="wt-workbench-band" class="wt-workbench-band" aria-label="Free Field Handbook & VIP Membership">
       <div id="wt-vip-strip-mount"></div>
     </section>
 
@@ -2159,50 +1962,22 @@
         const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
         const setHref = (id, v) => { const el = document.getElementById(id); if (el) el.setAttribute("href", v); };
         const NAV_L = {
-          en: { n1: "Simulations", n2: "Study Pack", n3: "Guides & Tools", gal: "30 Interactive Simulations", res: "Study, Audit & Plant Design",
-                r1t: "Free Study Pack & 60 SRS Cards", r1d: "200 tiered operator & FE exam questions with worked solutions and offline spaced-repetition cards.", r1a: "Open Study Pack →",
-                r2t: "60-Second Plant Audit & Field Tools", r2d: "Score plant bottlenecks in 60 seconds, follow 5-step troubleshooting guides, and verify 30 calculators.", r2a: "Run 60s Audit →", r2b: "Guides", r2c: "Calculators",
-                r3t: "Parametric WWTP Designer & CAD", r3d: "Compare MBBR, MBR, SBR, and CAS flowsheets side-by-side, size N+1 blowers, and export BOD PDF & .DXF.", r3a: "Launch Process Builder →",
-                gh: "guides/index.html", th: "tools/index.html", ah: "tools/wwtp-health-audit-retrofit.html?lang=en", sh: "study_pack.html?lang=en" },
-          vi: { n1: "Mô phỏng", n2: "Ôn thi", n3: "Cẩm nang & Công cụ", gal: "30 Mô phỏng tương tác", res: "Học sâu, Cứu trạm & Thiết kế",
-                r1t: "Study Pack Miễn Phí & 60 Thẻ SRS", r1d: "200 câu hỏi 4 cấp độ kèm lời giải chi tiết và 60 thẻ lặp lại ngắt quãng chạy offline.", r1a: "Mở Study Pack →",
-                r2t: "Kiểm Toán Trạm 60s & Tra QCVN 2025", r2d: "Chấm điểm nút thắt nhà máy trong 60 giây, 30 cẩm nang xử lý sự cố và 31 công cụ tính (bỏ Kq/Kf).", r2a: "Kiểm toán trạm 60s →", r2b: "30 Cẩm nang", r2c: "Tra QCVN 2025",
-                r3t: "Bộ Dựng Sơ Đồ XLNT & Bản Vẽ CAD", r3d: "So sánh MBBR/MBR/SBR/CAS, tính máy thổi khí N+1 và xuất 8 bản vẽ PDF TCVN, AutoCAD .DXF & BOQ.", r3a: "Mở Bộ Dựng Sơ Đồ →",
-                gh: "guides/vi/index.html", th: "tools/vi/qcvn-14-40-2025-lookup.html", ah: "tools/wwtp-health-audit-retrofit.html?lang=vi", sh: "study_pack.html?lang=vi" },
-          es: { n1: "Simulaciones", n2: "Study Pack", n3: "Guías y Herramientas", gal: "30 Simulaciones Interactivas", res: "Estudio, Auditoría y Diseño",
-                r1t: "Study Pack Gratis y 60 Tarjetas SRS", r1d: "200 preguntas por nivel con soluciones paso a paso y tarjetas de repaso espaciado offline.", r1a: "Abrir Study Pack →",
-                r2t: "Auditoría PTAR 60s y Calculadoras", r2d: "Evalúa cuellos de botella en 60 segundos, consulta guías paso a paso y 30 calculadoras.", r2a: "Auditoría 60s →", r2b: "Guías", r2c: "Calculadoras",
-                r3t: "Diseñador Paramétrico PTAR y CAD", r3d: "Compara MBBR, MBR, SBR y CAS, dimensiona sopladores N+1 y exporta planos PDF y .DXF.", r3a: "Abrir Constructor →",
-                gh: "guides/es/index.html", th: "tools/es/index.html", ah: "tools/wwtp-health-audit-retrofit.html?lang=es", sh: "study_pack.html?lang=es" },
-          ja: { n1: "シミュレーション", n2: "学習パック", n3: "ガイド・計算", gal: "30種のインタラクティブ・ラボ", res: "学習・診断・概略設計",
-                r1t: "無料Study Pack＆60枚SRSカード", r1d: "4段階200問の試験問題とオフライン対応の反復暗記カードで基礎を定着。", r1a: "Study Packを開く →",
-                r2t: "60秒処理場診断＆計算ツール", r2d: "処理場のボトルネックを60秒で採点し、現場対策ガイドと30種の設計計算を活用。", r2a: "60秒診断へ →", r2b: "ガイド", r2c: "計算ツール",
-                r3t: "パラメトリック処理場設計＆CAD", r3d: "MBBR/MBR/SBR/CAS比較からN+1ブロワ選定、CAD PDF・.DXF出力まで一括実行。", r3a: "設計ビルダーを起動 →",
-                gh: "guides/ja/index.html", th: "tools/ja/index.html", ah: "tools/wwtp-health-audit-retrofit.html?lang=ja", sh: "study_pack.html?lang=ja" },
-          zh: { n1: "交互仿真", n2: "学习题库", n3: "指南与计算", gal: "30 个水处理交互仿真", res: "刷题、体检与工艺设计",
-                r1t: "免费学习包与 60 张 SRS 闪卡", r1d: "200 道分级考题配详细解析，以及支持离线的间隔重复记忆卡片。", r1a: "打开学习包 →",
-                r2t: "60 秒污水厂体检与工程工具", r2d: "60 秒定位工艺瓶颈，配套 5 步排障指南与 30 款在线工程计算器。", r2a: "开始 60 秒体检 →", r2b: "排查指南", r2c: "计算器",
-                r3t: "参数化工艺生成器与 CAD", r3d: "一键对比 MBBR/MBR/SBR/CAS，选型 N+1 风机并导出 BOD PDF 与 .DXF。", r3a: "启动工艺生成器 →",
-                gh: "guides/zh/index.html", th: "tools/zh/index.html", ah: "tools/wwtp-health-audit-retrofit.html?lang=zh", sh: "study_pack.html?lang=zh" },
-          ar: { n1: "المحاكاة", n2: "حزمة الدراسة", n3: "الأدلة والحاسبات", gal: "30 مختبراً تفاعلياً", res: "الدراسة والفحص والتصميم",
-                r1t: "حزمة الدراسة المجانية و60 بطاقة SRS", r1d: "200 سؤال متدرج بالحلول التفصيلية مع بطاقات تكرار متباعد تعمل دون إنترنت.", r1a: "افتح حزمة الدراسة ←",
-                r2t: "فحص المحطة في 60 ثانية والأدوات", r2d: "قيّم اختناقات المحطة خلال 60 ثانية، وتصفح أدلة التشغيل و30 حاسبة هندسية.", r2a: "ابدأ فحص 60 ثانية ←", r2b: "الأدلة", r2c: "الحاسبات",
-                r3t: "مصمم المحطات البارامتري وCAD", r3d: "قارن بين MBBR وMBR وSBR وCAS وصدّر مخططات PDF وملفات AutoCAD .DXF.", r3a: "افتح مصمم المحطات ←",
-                gh: "guides/ar/index.html", th: "tools/ar/index.html", ah: "tools/wwtp-health-audit-retrofit.html?lang=ar", sh: "study_pack.html?lang=ar" }
+          en: { n1: "Simulations", n2: "Study Pack", n3: "Guides", n4: "Calculators", gal: "30 Interactive Simulations", gh: "guides/index.html", th: "tools/index.html", sh: "study_pack.html?lang=en" },
+          vi: { n1: "Mô phỏng", n2: "Ôn thi", n3: "Cẩm nang", n4: "Công cụ tính", gal: "30 Mô phỏng tương tác", gh: "guides/vi/index.html", th: "tools/vi/index.html", sh: "study_pack.html?lang=vi" },
+          es: { n1: "Simulaciones", n2: "Study Pack", n3: "Guías", n4: "Calculadoras", gal: "30 Simulaciones Interactivas", gh: "guides/es/index.html", th: "tools/es/index.html", sh: "study_pack.html?lang=es" },
+          ja: { n1: "シミュレーション", n2: "学習パック", n3: "ガイド", n4: "計算ツール", gal: "30種のインタラクティブ・ラボ", gh: "guides/ja/index.html", th: "tools/ja/index.html", sh: "study_pack.html?lang=ja" },
+          zh: { n1: "交互仿真", n2: "学习题库", n3: "排障指南", n4: "计算器", gal: "30 个水处理交互仿真", gh: "guides/zh/index.html", th: "tools/zh/index.html", sh: "study_pack.html?lang=zh" },
+          ar: { n1: "المحاكاة", n2: "حزمة الدراسة", n3: "الأدلة", n4: "الحاسبات", gal: "30 مختبراً تفاعلياً", gh: "guides/ar/index.html", th: "tools/ar/index.html", sh: "study_pack.html?lang=ar" }
         };
         const N = NAV_L[lang] || NAV_L.en;
         setTxt("nav-labs-link", N.n1);
         setTxt("nav-study-link", N.n2);
         setTxt("nav-guides-link", N.n3);
+        setTxt("nav-tools-link", N.n4);
         setHref("nav-study-link", N.sh);
         setHref("nav-guides-link", N.gh);
+        setHref("nav-tools-link", N.th);
         setTxt("gallery-title", N.gal);
-        setTxt("resources-title", N.res);
-        setTxt("res1-t", N.r1t); setTxt("res1-d", N.r1d); setTxt("res1-a", N.r1a); setHref("res1-a", N.sh);
-        setTxt("res2-t", N.r2t); setTxt("res2-d", N.r2d); setTxt("res2-a", N.r2a); setHref("res2-a", N.ah);
-        setTxt("res2-b", N.r2b); setHref("res2-b", N.gh);
-        setTxt("res2-c", N.r2c); setHref("res2-c", N.th);
-        setTxt("res3-t", N.r3t); setTxt("res3-d", N.r3d); setTxt("res3-a", N.r3a);
         setTxt("footer-tools-link", L.footTools);
         setTxt("footer-audit-link", L.footAudit);
         setTxt("footer-guides-link", L.footGuides);
@@ -2722,9 +2497,9 @@
       document.head.appendChild(gc);
     }
   </script>
-  <script defer src="assets/theme.js?v=11"></script>
-  <script defer src="assets/i18n.js?v=55"></script>
-  <script defer src="assets/guided_start.js?v=4"></script>
+  <script defer src="assets/theme.js?v=12"></script>
+  <script defer src="assets/i18n.js?v=56"></script>
+  <script defer src="assets/guided_start.js?v=5"></script>
   <script defer src="assets/focus_audio.js?v=11"></script>
   <script defer src="assets/vip_hub.js?v=44"></script>
   <script defer src="assets/watertech_chat.js?v=46"></script>
