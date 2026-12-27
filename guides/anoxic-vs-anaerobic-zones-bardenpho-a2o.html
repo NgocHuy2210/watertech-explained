@@ -24,7 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <script src="../assets/theme.js?v=10"></script>
   <link rel="stylesheet" href="../tools/calc_common.css?v=3" />
-  <link rel="stylesheet" href="guides_common.css?v=2" />
+  <link rel="stylesheet" href="guides_common.css?v=3" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "name": "Anoxic vs. Anaerobic vs. Aerobic Zones: Stopping Nitrate Poisoning in A²/O & BNR", "description": "Master ORP windows, why free O₂ or NO₃⁻ entering an Anaerobic zone destroys Bio-P (EBPR) phosphorus removal, and how to tune RAS + internal recycle (IR) in MLE and A²/O plants.", "url": "https://watertechexplained.tech/guides/anoxic-vs-anaerobic-zones-bardenpho-a2o.html", "step": [{"@type": "HowToStep", "position": 1, "name": "Separate the Three Electron Acceptors Clearly", "text": "Aerobic uses free O₂ (DO 2–3 mg/L); Anoxic has DO < 0.3 mg/L but uses bound oxygen in NO₃⁻ (denitrification); True Anaerobic has NEITHER O₂ NOR NO₃⁻ (required for PAOs to release P & uptake VFAs)."}, {"@type": "HowToStep", "position": 2, "name": "Diagnose Nitrate Poisoning in the A²/O Anaerobic Zone", "text": "If Bio-P fails (effluent TP stays high), measure NO₃⁻-N in the RAS entering the Anaerobic tank. Ordinary heterotrophs consume VFA using NO₃⁻ first, starving PAOs when RAS NO₃⁻-N > 4–6 mg/L."}, {"@type": "HowToStep", "position": 3, "name": "Check Carbon-to-Nitrogen (rbCOD / BOD:TKN) Ratio", "text": "Complete denitrification needs ~4–5 mg BOD₅ per mg NO₃⁻-N removed. Low C:N wastewaters (BOD/NH₄ < 4, e.g. hospitals or septic pretreated streams) need supplemental carbon (methanol/acetate/molasses) or step-feed."}, {"@type": "HowToStep", "position": 4, "name": "Prevent Dissolved Oxygen Carryover in Internal Recycle (IR)", "text": "Do not pull IR mixed liquor from a high-DO zone (> 3.5 mg/L) or drop it via a splashing waterfall into the Anoxic basin — entrained O₂ burns precious influent BOD before denitrification can start."}, {"@type": "HowToStep", "position": 5, "name": "Optimize Internal Recycle Ratio (Avoid > 400% Q)", "text": "Theoretical max NO₃⁻ removal = (IR + RAS) / (1 + IR + RAS). At RAS = 100% and IR = 300%, max removal is 80%; pushing IR > 400% wastes pumping power and floods Anoxic with dissolved oxygen."}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Troubleshooting Guides", "item": "https://watertechexplained.tech/guides/"}, {"@type": "ListItem", "position": 3, "name": "Anoxic vs. Anaerobic vs. Aerobic Zones: Stopping Nitrate Poisoning in A²/O & BNR", "item": "https://watertechexplained.tech/guides/anoxic-vs-anaerobic-zones-bardenpho-a2o.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why do submerged mixers in Anoxic tanks still matter if blowers are off?", "acceptedAnswer": {"@type": "Answer", "text": "Without gentle mixing (8–12 W/m³), biomass settles to the floor and stops contacting nitrate-rich water. Avoid high-speed surface turbulence that entrains air."}}, {"@type": "Question", "name": "What if influent lacks VFA for Bio-P removal?", "acceptedAnswer": {"@type": "Answer", "text": "Add a side-stream primary sludge fermenter, or supplement Bio-P with small polishing Alum/Ferric doses (0.5–1.0 mol metal/mol P) ahead of the secondary clarifier."}}, {"@type": "Question", "name": "How much alkalinity is recovered in the Anoxic zone?", "acceptedAnswer": {"@type": "Answer", "text": "3.57 mg CaCO₃ per mg NO₃⁻-N denitrified — exactly 50% of the 7.14 mg CaCO₃ consumed during nitrification."}}]}]}</script>
 </head>
 <body class="guides-page guides-detail" data-default-lang="en" data-guide-slug="anoxic-vs-anaerobic-zones-bardenpho-a2o">
@@ -32,192 +32,191 @@
   <div class="topbar-inner">
     <div class="tb-group">
       <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
-      <a class="tb-pill" href="index.html"><span class="t-en">← All 29 Playbooks</span><span class="t-vi">← Tất cả 30 Cẩm nang</span></a>
-      <a class="tb-pill" href="../tools/index.html"><span class="t-en">🧮 30 Calculators</span><span class="t-vi">🧮 31 Công cụ tính</span></a>
-      <a class="tb-pill" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+      <a class="tb-pill" href="index.html"><span class="t-en" data-i18n="back_guides">← All 29 Playbooks</span><span class="t-vi">← Tất cả 30 Cẩm nang</span></a>
+      <a class="tb-pill" href="../tools/index.html"><span class="t-en" data-i18n="nav_calcs">🧮 30 Calculators</span><span class="t-vi">🧮 31 Công cụ tính</span></a>
+      <a class="tb-pill" href="../study_pack.html"><span class="t-en" data-i18n="nav_study">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
     </div>
     <div class="tb-group">
-      <button type="button" class="tb-pill" data-set-lang="en">EN</button>
-      <button type="button" class="tb-pill" data-set-lang="vi">VI</button>
-      <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
-      <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en" data-i18n="nav_theme">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
+      <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en" data-i18n="nav_builder">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
     </div>
   </div>
 </header>
 <main class="container">
   <nav class="breadcrumbs" aria-label="Breadcrumb">
-    <a href="../index.html"><span class="t-en">Home</span><span class="t-vi">Trang chủ</span></a> <span aria-hidden="true">/</span>
-    <a href="index.html"><span class="t-en">Troubleshooting Playbooks</span><span class="t-vi">Cẩm nang Xử lý Sự cố</span></a> <span aria-hidden="true">/</span>
-    <span><span class="t-en">BNR · NITROGEN &amp; PHOSPHORUS</span><span class="t-vi">KHỬ NITƠ &amp; PHỐT-PHO (A²/O)</span></span>
+    <a href="../index.html"><span class="t-en" data-i18n="crumb_home">Home</span><span class="t-vi">Trang chủ</span></a> <span aria-hidden="true">/</span>
+    <a href="index.html"><span class="t-en" data-i18n="crumb_guides">Troubleshooting Playbooks</span><span class="t-vi">Cẩm nang Xử lý Sự cố</span></a> <span aria-hidden="true">/</span>
+    <span><span class="t-en" data-g-detail="crumb_cat">BNR · NITROGEN &amp; PHOSPHORUS</span><span class="t-vi">KHỬ NITƠ &amp; PHỐT-PHO (A²/O)</span></span>
   </nav>
 
   <section class="hero-card">
-    <div class="hero-badge"><span class="t-en">● FIELD ENGINEERING PLAYBOOK · BNR · NITROGEN &amp; PHOSPHORUS</span><span class="t-vi">● CẨM NANG KỸ THUẬT THỰC CHIẾN · KHỬ NITƠ &amp; PHỐT-PHO (A²/O)</span></div>
-    <h1><span class="t-en">Anoxic vs. Anaerobic vs. Aerobic Zones: Stopping Nitrate Poisoning in A²/O &amp; BNR</span><span class="t-vi">Phân Biệt Chuẩn Ngăn Thiếu Khí (Anoxic) &amp; Kỵ Khí (Anaerobic): Chống Ngộ Độc Nitrat Trong A²/O</span></h1>
-    <p class="hero-sub"><span class="t-en">Master ORP windows, why free O₂ or NO₃⁻ entering an Anaerobic zone destroys Bio-P (EBPR) phosphorus removal, and how to tune RAS + internal recycle (IR) in MLE and A²/O plants.</span><span class="t-vi">Nắm vững dải ORP, lý do O₂ hoặc NO₃⁻ lọt vào ngăn Kỵ khí (Anaerobic) phá hủy khử Phốt-pho sinh học (EBPR) và cách chỉnh tỷ lệ hồi lưu RAS + IR trong A²/O &amp; MLE.</span></p>
+    <div class="hero-badge"><span class="t-en" data-g-detail="badge">● FIELD ENGINEERING PLAYBOOK · BNR · NITROGEN &amp; PHOSPHORUS</span><span class="t-vi">● CẨM NANG KỸ THUẬT THỰC CHIẾN · KHỬ NITƠ &amp; PHỐT-PHO (A²/O)</span></div>
+    <h1><span class="t-en" data-g-detail="title">Anoxic vs. Anaerobic vs. Aerobic Zones: Stopping Nitrate Poisoning in A²/O &amp; BNR</span><span class="t-vi">Phân Biệt Chuẩn Ngăn Thiếu Khí (Anoxic) &amp; Kỵ Khí (Anaerobic): Chống Ngộ Độc Nitrat Trong A²/O</span></h1>
+    <p class="hero-sub"><span class="t-en" data-g-detail="desc">Master ORP windows, why free O₂ or NO₃⁻ entering an Anaerobic zone destroys Bio-P (EBPR) phosphorus removal, and how to tune RAS + internal recycle (IR) in MLE and A²/O plants.</span><span class="t-vi">Nắm vững dải ORP, lý do O₂ hoặc NO₃⁻ lọt vào ngăn Kỵ khí (Anaerobic) phá hủy khử Phốt-pho sinh học (EBPR) và cách chỉnh tỷ lệ hồi lưu RAS + IR trong A²/O &amp; MLE.</span></p>
     <div class="guide-kpi-grid"><div class="guide-kpi">
-  <div class="guide-kpi-lbl"><span class="t-en">Anaerobic ORP</span><span class="t-vi">Không O₂, Không NO₃⁻</span></div>
+  <div class="guide-kpi-lbl"><span class="t-en" data-g-detail="kpi_0">Anaerobic ORP</span><span class="t-vi">Không O₂, Không NO₃⁻</span></div>
   <div class="guide-kpi-val">−250 to −100 mV</div>
 </div>
 <div class="guide-kpi">
-  <div class="guide-kpi-lbl"><span class="t-en">Anoxic ORP</span><span class="t-vi">Không O₂, Có NO₃⁻</span></div>
+  <div class="guide-kpi-lbl"><span class="t-en" data-g-detail="kpi_1">Anoxic ORP</span><span class="t-vi">Không O₂, Có NO₃⁻</span></div>
   <div class="guide-kpi-val">−50 to +50 mV</div>
 </div>
 <div class="guide-kpi">
-  <div class="guide-kpi-lbl"><span class="t-en">Aerobic ORP</span><span class="t-vi">Có DO 2,0–3,0 mg/L</span></div>
+  <div class="guide-kpi-lbl"><span class="t-en" data-g-detail="kpi_2">Aerobic ORP</span><span class="t-vi">Có DO 2,0–3,0 mg/L</span></div>
   <div class="guide-kpi-val">+100 to +300 mV</div>
 </div>
 <div class="guide-kpi">
-  <div class="guide-kpi-lbl"><span class="t-en">Optimal MLE IR</span><span class="t-vi">Tuần hoàn nội bộ</span></div>
+  <div class="guide-kpi-lbl"><span class="t-en" data-g-detail="kpi_3">Optimal MLE IR</span><span class="t-vi">Tuần hoàn nội bộ</span></div>
   <div class="guide-kpi-val">200 – 300% Q</div>
 </div></div>
     <nav class="guide-toc" aria-label="Quick section jump">
-      <a href="#sec-checklist"><span class="t-en">✅ 5-Step Checklist</span><span class="t-vi">✅ Checklist 5 Bước</span></a>
-      <a href="#sec-matrix"><span class="t-en">🔎 Diagnostic Matrix</span><span class="t-vi">🔎 Ma Trận Chẩn Đoán</span></a>
-      <a href="#sec-case"><span class="t-en">📋 Worked Case Study</span><span class="t-vi">📋 Công Trình Thực Tế</span></a>
-      <a href="#sec-faq"><span class="t-en">❓ Field &amp; Exam FAQs</span><span class="t-vi">❓ Câu Hỏi Thường Gặp</span></a>
-      <a href="../simulations/oxygen_zones_triad.html"><span class="t-en">▶ Launch 60fps Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a href="#sec-checklist"><span class="t-en" data-i18n="toc_checklist">✅ 5-Step Checklist</span><span class="t-vi">✅ Checklist 5 Bước</span></a>
+      <a href="#sec-matrix"><span class="t-en" data-i18n="toc_matrix">🔎 Diagnostic Matrix</span><span class="t-vi">🔎 Ma Trận Chẩn Đoán</span></a>
+      <a href="#sec-case"><span class="t-en" data-i18n="toc_case">📋 Worked Case Study</span><span class="t-vi">📋 Công Trình Thực Tế</span></a>
+      <a href="#sec-faq"><span class="t-en" data-i18n="toc_faq">❓ Field &amp; Exam FAQs</span><span class="t-vi">❓ Câu Hỏi Thường Gặp</span></a>
+      <a href="../simulations/oxygen_zones_triad.html"><span class="t-en" data-i18n="toc_lab">▶ Launch 60fps Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
     </nav>
   </section>
 
   <section class="content-section" id="sec-checklist">
     <div class="checklist-head">
-      <h2 style="margin:0;"><span class="t-en">✅ Interactive 5-Step Field Diagnostic Checklist</span><span class="t-vi">✅ Checklist 5 Bước Chẩn Đoán &amp; Khắc Phục Ngoài Trạm</span></h2>
+      <h2 style="margin:0;"><span class="t-en" data-i18n="checklist_h2">✅ Interactive 5-Step Field Diagnostic Checklist</span><span class="t-vi">✅ Checklist 5 Bước Chẩn Đoán &amp; Khắc Phục Ngoài Trạm</span></h2>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <span id="guide-chk-count" style="font:700 12.5px var(--mono);color:var(--ok);">0 / 5</span>
-        <button type="button" class="btn-sec" id="guide-chk-reset" style="min-height:36px;padding:5px 11px;font-size:12px;"><span class="t-en">↺ Reset</span><span class="t-vi">↺ Làm lại</span></button>
+        <button type="button" class="btn-sec" id="guide-chk-reset" style="min-height:36px;padding:5px 11px;font-size:12px;"><span class="t-en" data-i18n="checklist_reset">↺ Reset</span><span class="t-vi">↺ Làm lại</span></button>
       </div>
     </div>
     <progress class="guide-prog" id="guide-chk-prog" max="5" value="0" aria-label="Troubleshooting checklist progress"></progress>
     <div class="step-list"><label class="step-item" for="step-1">
   <input class="step-chk" type="checkbox" id="step-1" />
   <div>
-    <div class="step-title"><span class="step-num">1</span><span class="t-en">Separate the Three Electron Acceptors Clearly</span><span class="t-vi">Phân biệt rõ 3 chất nhận điện tử (O₂, NO₃⁻, không có cả hai)</span></div>
-    <p class="step-desc"><span class="t-en">Aerobic uses free O₂ (DO 2–3 mg/L); Anoxic has DO &lt; 0.3 mg/L but uses bound oxygen in NO₃⁻ (denitrification); True Anaerobic has NEITHER O₂ NOR NO₃⁻ (required for PAOs to release P &amp; uptake VFAs).</span><span class="t-vi">Hiếu khí dùng O₂ tự do (DO 2–3 mg/L); Thiếu khí (Anoxic) có DO &lt; 0,3 mg/L và dùng oxy liên kết trong NO₃⁻ để khử Nitơ; Kỵ khí (Anaerobic) KHÔNG có cả O₂ lẫn NO₃⁻ (điều kiện bắt buộc để vi khuẩn PAO nhả P và hấp thụ VFA).</span></p>
+    <div class="step-title"><span class="step-num">1</span><span class="t-en" data-g-detail="step_t_0">Separate the Three Electron Acceptors Clearly</span><span class="t-vi">Phân biệt rõ 3 chất nhận điện tử (O₂, NO₃⁻, không có cả hai)</span></div>
+    <p class="step-desc"><span class="t-en" data-g-detail="step_d_0">Aerobic uses free O₂ (DO 2–3 mg/L); Anoxic has DO &lt; 0.3 mg/L but uses bound oxygen in NO₃⁻ (denitrification); True Anaerobic has NEITHER O₂ NOR NO₃⁻ (required for PAOs to release P &amp; uptake VFAs).</span><span class="t-vi">Hiếu khí dùng O₂ tự do (DO 2–3 mg/L); Thiếu khí (Anoxic) có DO &lt; 0,3 mg/L và dùng oxy liên kết trong NO₃⁻ để khử Nitơ; Kỵ khí (Anaerobic) KHÔNG có cả O₂ lẫn NO₃⁻ (điều kiện bắt buộc để vi khuẩn PAO nhả P và hấp thụ VFA).</span></p>
   </div>
 </label>
 <label class="step-item" for="step-2">
   <input class="step-chk" type="checkbox" id="step-2" />
   <div>
-    <div class="step-title"><span class="step-num">2</span><span class="t-en">Diagnose Nitrate Poisoning in the A²/O Anaerobic Zone</span><span class="t-vi">Kiểm tra bẫy ngộ độc Nitrat trong ngăn Kỵ khí (A²/O)</span></div>
-    <p class="step-desc"><span class="t-en">If Bio-P fails (effluent TP stays high), measure NO₃⁻-N in the RAS entering the Anaerobic tank. Ordinary heterotrophs consume VFA using NO₃⁻ first, starving PAOs when RAS NO₃⁻-N &gt; 4–6 mg/L.</span><span class="t-vi">Nếu khử Phốt-pho sinh học thất bại (TP đầu ra cao), đo ngay NO₃⁻-N trong dòng bùn tuần hoàn RAS hồi về ngăn Kỵ khí. Khi NO₃⁻-N &gt; 4–6 mg/L, vi khuẩn khử Nitrat tranh hết VFA làm vi khuẩn PAO bị đói.</span></p>
+    <div class="step-title"><span class="step-num">2</span><span class="t-en" data-g-detail="step_t_1">Diagnose Nitrate Poisoning in the A²/O Anaerobic Zone</span><span class="t-vi">Kiểm tra bẫy ngộ độc Nitrat trong ngăn Kỵ khí (A²/O)</span></div>
+    <p class="step-desc"><span class="t-en" data-g-detail="step_d_1">If Bio-P fails (effluent TP stays high), measure NO₃⁻-N in the RAS entering the Anaerobic tank. Ordinary heterotrophs consume VFA using NO₃⁻ first, starving PAOs when RAS NO₃⁻-N &gt; 4–6 mg/L.</span><span class="t-vi">Nếu khử Phốt-pho sinh học thất bại (TP đầu ra cao), đo ngay NO₃⁻-N trong dòng bùn tuần hoàn RAS hồi về ngăn Kỵ khí. Khi NO₃⁻-N &gt; 4–6 mg/L, vi khuẩn khử Nitrat tranh hết VFA làm vi khuẩn PAO bị đói.</span></p>
   </div>
 </label>
 <label class="step-item" for="step-3">
   <input class="step-chk" type="checkbox" id="step-3" />
   <div>
-    <div class="step-title"><span class="step-num">3</span><span class="t-en">Check Carbon-to-Nitrogen (rbCOD / BOD:TKN) Ratio</span><span class="t-vi">Kiểm tra tỷ lệ Carbon/Nitơ (BOD₅ / NH₄⁺-N)</span></div>
-    <p class="step-desc"><span class="t-en">Complete denitrification needs ~4–5 mg BOD₅ per mg NO₃⁻-N removed. Low C:N wastewaters (BOD/NH₄ &lt; 4, e.g. hospitals or septic pretreated streams) need supplemental carbon (methanol/acetate/molasses) or step-feed.</span><span class="t-vi">Khử Nitrat cần tối thiểu 4–5 mg BOD₅ cho mỗi 1 mg NO₃⁻-N. Nước thải bệnh viện hoặc sau bể tự hoại thường có BOD/NH₄ &lt; 4, bắt buộc phải dự phòng nguồn Carbon ngoài (Methanol, mật rỉ đường) hoặc cấu hình Step-feed.</span></p>
+    <div class="step-title"><span class="step-num">3</span><span class="t-en" data-g-detail="step_t_2">Check Carbon-to-Nitrogen (rbCOD / BOD:TKN) Ratio</span><span class="t-vi">Kiểm tra tỷ lệ Carbon/Nitơ (BOD₅ / NH₄⁺-N)</span></div>
+    <p class="step-desc"><span class="t-en" data-g-detail="step_d_2">Complete denitrification needs ~4–5 mg BOD₅ per mg NO₃⁻-N removed. Low C:N wastewaters (BOD/NH₄ &lt; 4, e.g. hospitals or septic pretreated streams) need supplemental carbon (methanol/acetate/molasses) or step-feed.</span><span class="t-vi">Khử Nitrat cần tối thiểu 4–5 mg BOD₅ cho mỗi 1 mg NO₃⁻-N. Nước thải bệnh viện hoặc sau bể tự hoại thường có BOD/NH₄ &lt; 4, bắt buộc phải dự phòng nguồn Carbon ngoài (Methanol, mật rỉ đường) hoặc cấu hình Step-feed.</span></p>
   </div>
 </label>
 <label class="step-item" for="step-4">
   <input class="step-chk" type="checkbox" id="step-4" />
   <div>
-    <div class="step-title"><span class="step-num">4</span><span class="t-en">Prevent Dissolved Oxygen Carryover in Internal Recycle (IR)</span><span class="t-vi">Chặn oxy hòa tan (DO) rò rỉ vào bể Anoxic qua dòng IR</span></div>
-    <p class="step-desc"><span class="t-en">Do not pull IR mixed liquor from a high-DO zone (&gt; 3.5 mg/L) or drop it via a splashing waterfall into the Anoxic basin — entrained O₂ burns precious influent BOD before denitrification can start.</span><span class="t-vi">Không đặt bơm tuần hoàn nội bộ IR ngay vùng sục khí mạnh (DO &gt; 3,5 mg/L) và không xả rơi tự do tạo bọt vào bể Anoxic — oxy cuốn theo sẽ đốt cháy hết BOD dễ phân hủy.</span></p>
+    <div class="step-title"><span class="step-num">4</span><span class="t-en" data-g-detail="step_t_3">Prevent Dissolved Oxygen Carryover in Internal Recycle (IR)</span><span class="t-vi">Chặn oxy hòa tan (DO) rò rỉ vào bể Anoxic qua dòng IR</span></div>
+    <p class="step-desc"><span class="t-en" data-g-detail="step_d_3">Do not pull IR mixed liquor from a high-DO zone (&gt; 3.5 mg/L) or drop it via a splashing waterfall into the Anoxic basin — entrained O₂ burns precious influent BOD before denitrification can start.</span><span class="t-vi">Không đặt bơm tuần hoàn nội bộ IR ngay vùng sục khí mạnh (DO &gt; 3,5 mg/L) và không xả rơi tự do tạo bọt vào bể Anoxic — oxy cuốn theo sẽ đốt cháy hết BOD dễ phân hủy.</span></p>
   </div>
 </label>
 <label class="step-item" for="step-5">
   <input class="step-chk" type="checkbox" id="step-5" />
   <div>
-    <div class="step-title"><span class="step-num">5</span><span class="t-en">Optimize Internal Recycle Ratio (Avoid &gt; 400% Q)</span><span class="t-vi">Chỉnh tỷ lệ tuần hoàn nội bộ IR hợp lý (200–300% Q)</span></div>
-    <p class="step-desc"><span class="t-en">Theoretical max NO₃⁻ removal = (IR + RAS) / (1 + IR + RAS). At RAS = 100% and IR = 300%, max removal is 80%; pushing IR &gt; 400% wastes pumping power and floods Anoxic with dissolved oxygen.</span><span class="t-vi">Hiệu suất khử NO₃⁻ cực đại lý thuyết = (IR + RAS) / (1 + IR + RAS). Với RAS = 100% và IR = 300%, tối đa đạt 80%; đẩy IR &gt; 400% vừa tốn điện bơm vừa kéo quá nhiều DO phá hủy vùng Anoxic.</span></p>
+    <div class="step-title"><span class="step-num">5</span><span class="t-en" data-g-detail="step_t_4">Optimize Internal Recycle Ratio (Avoid &gt; 400% Q)</span><span class="t-vi">Chỉnh tỷ lệ tuần hoàn nội bộ IR hợp lý (200–300% Q)</span></div>
+    <p class="step-desc"><span class="t-en" data-g-detail="step_d_4">Theoretical max NO₃⁻ removal = (IR + RAS) / (1 + IR + RAS). At RAS = 100% and IR = 300%, max removal is 80%; pushing IR &gt; 400% wastes pumping power and floods Anoxic with dissolved oxygen.</span><span class="t-vi">Hiệu suất khử NO₃⁻ cực đại lý thuyết = (IR + RAS) / (1 + IR + RAS). Với RAS = 100% và IR = 300%, tối đa đạt 80%; đẩy IR &gt; 400% vừa tốn điện bơm vừa kéo quá nhiều DO phá hủy vùng Anoxic.</span></p>
   </div>
 </label></div>
   </section>
 
   <section class="cta-strip">
     <div>
-      <h3><span class="t-en">🎬 Test This Exact Failure Mode Live at 60fps &amp; Run the Math</span><span class="t-vi">🎬 Tự Tay Kéo Thanh Trượt Mô Phỏng 60fps &amp; Bấm Máy Tính Ngay</span></h3>
-      <p><span class="t-en">Simulate the physics inside <strong>Lab #06: Anaerobic vs. Anoxic vs. Aerobic Triad</strong> and verify your plant numbers using <strong>BOD/COD &amp; C:N:P Nutrient Calculator</strong> — 100% free, zero signup.</span><span class="t-vi">Trực quan hóa sự cố ngay trong <strong>Lab #06: Phân biệt Kỵ khí – Thiếu khí – Hiếu khí &amp; ORP</strong> và tính số liệu thực tế tại <strong>Công cụ tính BOD/COD &amp; Tỷ lệ C:N:P</strong> — miễn phí 100%.</span></p>
+      <h3><span class="t-en" data-i18n="cta_detail_h3">🎬 Test This Exact Failure Mode Live at 60fps &amp; Run the Math</span><span class="t-vi">🎬 Tự Tay Kéo Thanh Trượt Mô Phỏng 60fps &amp; Bấm Máy Tính Ngay</span></h3>
+      <p><span class="t-en" data-g-detail="cta_p">Simulate the physics inside <strong>Lab #06: Anaerobic vs. Anoxic vs. Aerobic Triad</strong> and verify your plant numbers using <strong>BOD/COD &amp; C:N:P Nutrient Calculator</strong> — 100% free, zero signup.</span><span class="t-vi">Trực quan hóa sự cố ngay trong <strong>Lab #06: Phân biệt Kỵ khí – Thiếu khí – Hiếu khí &amp; ORP</strong> và tính số liệu thực tế tại <strong>Công cụ tính BOD/COD &amp; Tỷ lệ C:N:P</strong> — miễn phí 100%.</span></p>
     </div>
     <div class="cta-actions">
-      <a class="cta-btn" href="../simulations/oxygen_zones_triad.html"><span class="t-en">▶ Open 60fps Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
-      <a class="cta-btn gold" href="../tools/bod-cod-nutrient-ratio-100-5-1-calculator.html"><span class="t-en">🧮 Open Calculator</span><span class="t-vi">🧮 Mở Máy Tính</span></a>
-      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+      <a class="cta-btn" href="../simulations/oxygen_zones_triad.html"><span class="t-en" data-i18n="btn_open_lab">▶ Open 60fps Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a class="cta-btn gold" href="../tools/bod-cod-nutrient-ratio-100-5-1-calculator.html"><span class="t-en" data-i18n="btn_open_calc">🧮 Open Calculator</span><span class="t-vi">🧮 Mở Máy Tính</span></a>
+      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en" data-i18n="btn_study">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
     </div>
   </section>
 
   <section class="content-section" id="sec-matrix">
-    <h2><span class="t-en">🔎 Rapid Symptom → Root Cause → Action Matrix</span><span class="t-vi">🔎 Bảng Tra Nhanh: Hiện Tượng → Nguyên Nhân → Cách Xử Lý</span></h2>
+    <h2><span class="t-en" data-i18n="matrix_h2">🔎 Rapid Symptom → Root Cause → Action Matrix</span><span class="t-vi">🔎 Bảng Tra Nhanh: Hiện Tượng → Nguyên Nhân → Cách Xử Lý</span></h2>
     <div tabindex="0" role="region" aria-labelledby="diag-mat-cap" class="table-wrapper">
       <table class="wt-table">
-        <caption id="diag-mat-cap"><span class="t-en">Field Diagnostic Matrix (Verified Engineering Criteria)</span><span class="t-vi">Ma trận chẩn đoán sự cố hiện trường (Chuẩn giáo trình &amp; vận hành thực tế)</span></caption>
+        <caption id="diag-mat-cap"><span class="t-en" data-i18n="matrix_cap">Field Diagnostic Matrix (Verified Engineering Criteria)</span><span class="t-vi">Ma trận chẩn đoán sự cố hiện trường (Chuẩn giáo trình &amp; vận hành thực tế)</span></caption>
         <thead>
           <tr>
-            <th><span class="t-en">Observed Symptom</span><span class="t-vi">Hiện tượng quan sát</span></th>
-            <th><span class="t-en">Primary Root Cause</span><span class="t-vi">Nguyên nhân gốc rễ</span></th>
-            <th><span class="t-en">Verified Corrective Action</span><span class="t-vi">Biện pháp khắc phục chuẩn</span></th>
+            <th><span class="t-en" data-i18n="th_sym">Observed Symptom</span><span class="t-vi">Hiện tượng quan sát</span></th>
+            <th><span class="t-en" data-i18n="th_cause">Primary Root Cause</span><span class="t-vi">Nguyên nhân gốc rễ</span></th>
+            <th><span class="t-en" data-i18n="th_fix">Verified Corrective Action</span><span class="t-vi">Biện pháp khắc phục chuẩn</span></th>
           </tr>
         </thead>
         <tbody><tr>
-  <th><span class="t-en">Anoxic ORP &gt; +80 mV, poor TN removal</span><span class="t-vi">ORP ngăn Anoxic &gt; +80 mV, hiệu suất khử tổng nitơ (TN) kém</span></th>
-  <td data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en">Excess DO carried over via IR or vortex mixer</span><span class="t-vi">DO dư bị cuốn sang theo dòng IR hoặc máy khuấy tạo xoáy hút khí</span></td>
-  <td data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en">Lower aeration tail DO to 1.8–2.0; submerge IR discharge</span><span class="t-vi">Giảm DO cuối bể hiếu khí về 1.8–2.0 mg/L; đặt miệng xả đường ống IR ngập sâu dưới mặt nước</span></td>
+  <th><span class="t-en" data-g-detail="mat_s_0">Anoxic ORP &gt; +80 mV, poor TN removal</span><span class="t-vi">ORP ngăn Anoxic &gt; +80 mV, hiệu suất khử tổng nitơ (TN) kém</span></th>
+  <td data-col-kind="cause" data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en" data-g-detail="mat_c_0">Excess DO carried over via IR or vortex mixer</span><span class="t-vi">DO dư bị cuốn sang theo dòng IR hoặc máy khuấy tạo xoáy hút khí</span></td>
+  <td data-col-kind="fix" data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en" data-g-detail="mat_f_0">Lower aeration tail DO to 1.8–2.0; submerge IR discharge</span><span class="t-vi">Giảm DO cuối bể hiếu khí về 1.8–2.0 mg/L; đặt miệng xả đường ống IR ngập sâu dưới mặt nước</span></td>
 </tr>
 <tr>
-  <th><span class="t-en">A²/O effluent TP high despite Anaerobic tank</span><span class="t-vi">Nồng độ TP đầu ra hệ A²/O vẫn cao dù có bể kỵ khí (Anaerobic)</span></th>
-  <td data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en">RAS nitrate (&gt; 5 mg/L) poisoning Anaerobic zone</span><span class="t-vi">Nitrat trong bùn tuần hoàn RAS (&gt; 5 mg/L) gây ngộ độc ngăn kỵ khí</span></td>
-  <td data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en">Improve Anoxic denitrification or switch to UCT / Johannesburg</span><span class="t-vi">Tăng cường khử nitrat tại ngăn Anoxic hoặc chuyển sang cấu hình UCT / Johannesburg</span></td>
+  <th><span class="t-en" data-g-detail="mat_s_1">A²/O effluent TP high despite Anaerobic tank</span><span class="t-vi">Nồng độ TP đầu ra hệ A²/O vẫn cao dù có bể kỵ khí (Anaerobic)</span></th>
+  <td data-col-kind="cause" data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en" data-g-detail="mat_c_1">RAS nitrate (&gt; 5 mg/L) poisoning Anaerobic zone</span><span class="t-vi">Nitrat trong bùn tuần hoàn RAS (&gt; 5 mg/L) gây ngộ độc ngăn kỵ khí</span></td>
+  <td data-col-kind="fix" data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en" data-g-detail="mat_f_1">Improve Anoxic denitrification or switch to UCT / Johannesburg</span><span class="t-vi">Tăng cường khử nitrat tại ngăn Anoxic hoặc chuyển sang cấu hình UCT / Johannesburg</span></td>
 </tr>
 <tr>
-  <th><span class="t-en">Low BOD/NH₄ (&lt; 3.5), NO₃⁻ stays &gt; 15 mg/L</span><span class="t-vi">Tỷ lệ BOD/NH₄ thấp (&lt; 3.5), nồng độ NO₃⁻ vẫn giữ &gt; 15 mg/L</span></th>
-  <td data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en">Carbon limited denitrification</span><span class="t-vi">Khử nitrat bị giới hạn do thiếu nguồn cacbon hữu cơ</span></td>
-  <td data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en">Dose external carbon (3 kg MeOH/kg NO₃-N) or bypass primary</span><span class="t-vi">Châm nguồn cacbon ngoại sinh (3 kg MeOH/kg NO₃-N) hoặc mở đường dẫn tắt qua bể lắng sơ cấp</span></td>
+  <th><span class="t-en" data-g-detail="mat_s_2">Low BOD/NH₄ (&lt; 3.5), NO₃⁻ stays &gt; 15 mg/L</span><span class="t-vi">Tỷ lệ BOD/NH₄ thấp (&lt; 3.5), nồng độ NO₃⁻ vẫn giữ &gt; 15 mg/L</span></th>
+  <td data-col-kind="cause" data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en" data-g-detail="mat_c_2">Carbon limited denitrification</span><span class="t-vi">Khử nitrat bị giới hạn do thiếu nguồn cacbon hữu cơ</span></td>
+  <td data-col-kind="fix" data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en" data-g-detail="mat_f_2">Dose external carbon (3 kg MeOH/kg NO₃-N) or bypass primary</span><span class="t-vi">Châm nguồn cacbon ngoại sinh (3 kg MeOH/kg NO₃-N) hoặc mở đường dẫn tắt qua bể lắng sơ cấp</span></td>
 </tr>
 <tr>
-  <th><span class="t-en">High NH₄⁺ + High NO₃⁻ simultaneously</span><span class="t-vi">Cả NH₄⁺ và NO₃⁻ đều tăng cao cùng lúc</span></th>
-  <td data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en">Short SRT or cold temperature (&lt; 15°C)</span><span class="t-vi">Tuổi bùn SRT quá ngắn hoặc nhiệt độ nước lạnh (&lt; 15°C)</span></td>
-  <td data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en">Increase SRT via lower WAS; verify alkalinity ≥ 80 mg/L</span><span class="t-vi">Tăng SRT bằng cách giảm xả bùn WAS; kiểm tra đảm bảo độ kiềm ≥ 80 mg/L</span></td>
+  <th><span class="t-en" data-g-detail="mat_s_3">High NH₄⁺ + High NO₃⁻ simultaneously</span><span class="t-vi">Cả NH₄⁺ và NO₃⁻ đều tăng cao cùng lúc</span></th>
+  <td data-col-kind="cause" data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en" data-g-detail="mat_c_3">Short SRT or cold temperature (&lt; 15°C)</span><span class="t-vi">Tuổi bùn SRT quá ngắn hoặc nhiệt độ nước lạnh (&lt; 15°C)</span></td>
+  <td data-col-kind="fix" data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en" data-g-detail="mat_f_3">Increase SRT via lower WAS; verify alkalinity ≥ 80 mg/L</span><span class="t-vi">Tăng SRT bằng cách giảm xả bùn WAS; kiểm tra đảm bảo độ kiềm ≥ 80 mg/L</span></td>
 </tr></tbody>
       </table>
     </div>
 
-    <h3 id="sec-case"><span class="t-en">📋 Worked Real-Plant Case Study</span><span class="t-vi">📋 Ví Dụ Xử Lý Công Trình Thực Tế</span></h3>
-    <div class="case-callout"><span class="t-en">A 5,000 m³/d municipal A²/O plant achieved NH₄⁺-N &lt; 1.5 mg/L but failed Total N (19 mg/L) and Total P (3.8 mg/L). Field ORP probes showed Anoxic ORP = +95 mV because tail aeration DO was 4.8 mg/L and IR was 400% Q. Trimming tail DO to 2.0 mg/L and setting IR to 250% dropped Anoxic ORP to −20 mV, cutting effluent TN to 8.4 mg/L and TP to 1.1 mg/L.</span><span class="t-vi">Nhà máy XLNT đô thị 5.000 m³/ngày công nghệ A²/O đạt NH₄⁺-N &lt; 1,5 mg/L nhưng trượt Tổng N (19 mg/L) và Tổng P (3,8 mg/L). Đo ORP thực tế thấy bể Anoxic tới +95 mV do DO cuối hiếu khí để tới 4,8 mg/L và bơm IR chạy 400% Q. Hạ DO cuối bể về 2,0 mg/L và chỉnh IR về 250% kéo ORP Anoxic xuống −20 mV, đưa TN đầu ra còn 8,4 mg/L và TP còn 1,1 mg/L.</span></div>
+    <h3 id="sec-case"><span class="t-en" data-i18n="case_h3">📋 Worked Real-Plant Case Study</span><span class="t-vi">📋 Ví Dụ Xử Lý Công Trình Thực Tế</span></h3>
+    <div class="case-callout"><span class="t-en" data-g-detail="case">A 5,000 m³/d municipal A²/O plant achieved NH₄⁺-N &lt; 1.5 mg/L but failed Total N (19 mg/L) and Total P (3.8 mg/L). Field ORP probes showed Anoxic ORP = +95 mV because tail aeration DO was 4.8 mg/L and IR was 400% Q. Trimming tail DO to 2.0 mg/L and setting IR to 250% dropped Anoxic ORP to −20 mV, cutting effluent TN to 8.4 mg/L and TP to 1.1 mg/L.</span><span class="t-vi">Nhà máy XLNT đô thị 5.000 m³/ngày công nghệ A²/O đạt NH₄⁺-N &lt; 1,5 mg/L nhưng trượt Tổng N (19 mg/L) và Tổng P (3,8 mg/L). Đo ORP thực tế thấy bể Anoxic tới +95 mV do DO cuối hiếu khí để tới 4,8 mg/L và bơm IR chạy 400% Q. Hạ DO cuối bể về 2,0 mg/L và chỉnh IR về 250% kéo ORP Anoxic xuống −20 mV, đưa TN đầu ra còn 8,4 mg/L và TP còn 1,1 mg/L.</span></div>
 
-    <h3><span class="t-en">⚠️ Expensive Operator &amp; Design Traps to Avoid</span><span class="t-vi">⚠️ Những Sai Lầm Đắt Giá Hay Mắc Phải</span></h3>
-    <ul class="t-en"><li>Using the words &#x27;Anoxic&#x27; and &#x27;Anaerobic&#x27; interchangeably — in wastewater engineering they are strictly distinct (Anoxic HAS nitrate; Anaerobic has ZERO nitrate and ZERO DO)!</li><li>Forgetting RAS in the MLE max-denitrification formula: total return is IR + RAS, not IR alone.</li></ul>
+    <h3><span class="t-en" data-i18n="traps_h3">⚠️ Expensive Operator &amp; Design Traps to Avoid</span><span class="t-vi">⚠️ Những Sai Lầm Đắt Giá Hay Mắc Phải</span></h3>
+    <ul class="t-en" data-g-traps="1"><li>Using the words &#x27;Anoxic&#x27; and &#x27;Anaerobic&#x27; interchangeably — in wastewater engineering they are strictly distinct (Anoxic HAS nitrate; Anaerobic has ZERO nitrate and ZERO DO)!</li><li>Forgetting RAS in the MLE max-denitrification formula: total return is IR + RAS, not IR alone.</li></ul>
     <ul class="t-vi"><li>Đánh đồng Thiếu khí (Anoxic) và Kỵ khí (Anaerobic) — trong kỹ thuật XLNT, Anoxic CÓ Nitrat (NO₃⁻) còn Anaerobic tuyệt đối KHÔNG có cả O₂ lẫn NO₃⁻!</li><li>Tính hiệu suất khử Nitrat cực đại mà quên cộng dòng tuần hoàn RAS (tổng hồi lưu là IR + RAS, không phải chỉ mỗi IR).</li></ul>
   </section>
 
   <section class="content-section" id="sec-faq">
-    <h2><span class="t-en">❓ Frequently Asked Field &amp; Exam Questions</span><span class="t-vi">❓ Câu Hỏi Thường Gặp (FAQ)</span></h2>
+    <h2><span class="t-en" data-i18n="faq_h2">❓ Frequently Asked Field &amp; Exam Questions</span><span class="t-vi">❓ Câu Hỏi Thường Gặp (FAQ)</span></h2>
     <details class="faq">
-  <summary><span class="t-en">Why do submerged mixers in Anoxic tanks still matter if blowers are off?</span><span class="t-vi">Tại sao máy khuấy chìm trong bể Anoxic vẫn cực kỳ quan trọng dù không sục khí?</span></summary>
-  <p><span class="t-en">Without gentle mixing (8–12 W/m³), biomass settles to the floor and stops contacting nitrate-rich water. Avoid high-speed surface turbulence that entrains air.</span><span class="t-vi">Nếu không khuấy trộn nhẹ (8–12 W/m³), bùn vi sinh sẽ lắng xuống đáy bể và ngừng tiếp xúc với dòng nước giàu nitrat. Đồng thời cần tránh khuấy tốc độ cao gây xáo trộn bề mặt làm cuốn khí oxy vào bể.</span></p>
+  <summary><span class="t-en" data-g-detail="faq_q_0">Why do submerged mixers in Anoxic tanks still matter if blowers are off?</span><span class="t-vi">Tại sao máy khuấy chìm trong bể Anoxic vẫn cực kỳ quan trọng dù không sục khí?</span></summary>
+  <p><span class="t-en" data-g-detail="faq_a_0">Without gentle mixing (8–12 W/m³), biomass settles to the floor and stops contacting nitrate-rich water. Avoid high-speed surface turbulence that entrains air.</span><span class="t-vi">Nếu không khuấy trộn nhẹ (8–12 W/m³), bùn vi sinh sẽ lắng xuống đáy bể và ngừng tiếp xúc với dòng nước giàu nitrat. Đồng thời cần tránh khuấy tốc độ cao gây xáo trộn bề mặt làm cuốn khí oxy vào bể.</span></p>
 </details>
 <details class="faq">
-  <summary><span class="t-en">What if influent lacks VFA for Bio-P removal?</span><span class="t-vi">Cần xử lý thế nào nếu nước thải đầu vào thiếu axit béo bay hơi (VFA) cho quá trình khử phốt-pho sinh học (Bio-P)?</span></summary>
-  <p><span class="t-en">Add a side-stream primary sludge fermenter, or supplement Bio-P with small polishing Alum/Ferric doses (0.5–1.0 mol metal/mol P) ahead of the secondary clarifier.</span><span class="t-vi">Bổ sung bể lên men bùn sơ cấp nhánh phụ, hoặc kết hợp Bio-P với liều tinh chỉnh nhỏ phèn nhôm/muối sắt (0.5–1.0 mol kim loại/mol P) trước bể lắng thứ cấp.</span></p>
+  <summary><span class="t-en" data-g-detail="faq_q_1">What if influent lacks VFA for Bio-P removal?</span><span class="t-vi">Cần xử lý thế nào nếu nước thải đầu vào thiếu axit béo bay hơi (VFA) cho quá trình khử phốt-pho sinh học (Bio-P)?</span></summary>
+  <p><span class="t-en" data-g-detail="faq_a_1">Add a side-stream primary sludge fermenter, or supplement Bio-P with small polishing Alum/Ferric doses (0.5–1.0 mol metal/mol P) ahead of the secondary clarifier.</span><span class="t-vi">Bổ sung bể lên men bùn sơ cấp nhánh phụ, hoặc kết hợp Bio-P với liều tinh chỉnh nhỏ phèn nhôm/muối sắt (0.5–1.0 mol kim loại/mol P) trước bể lắng thứ cấp.</span></p>
 </details>
 <details class="faq">
-  <summary><span class="t-en">How much alkalinity is recovered in the Anoxic zone?</span><span class="t-vi">Ngăn thiếu khí (Anoxic) giúp thu hồi lại bao nhiêu độ kiềm?</span></summary>
-  <p><span class="t-en">3.57 mg CaCO₃ per mg NO₃⁻-N denitrified — exactly 50% of the 7.14 mg CaCO₃ consumed during nitrification.</span><span class="t-vi">Thu hồi 3.57 mg CaCO₃ trên mỗi mg NO₃⁻-N được khử nitrat — tương đương chính xác 50% lượng 7.14 mg CaCO₃ bị tiêu thụ trong quá trình nitrat hóa.</span></p>
+  <summary><span class="t-en" data-g-detail="faq_q_2">How much alkalinity is recovered in the Anoxic zone?</span><span class="t-vi">Ngăn thiếu khí (Anoxic) giúp thu hồi lại bao nhiêu độ kiềm?</span></summary>
+  <p><span class="t-en" data-g-detail="faq_a_2">3.57 mg CaCO₃ per mg NO₃⁻-N denitrified — exactly 50% of the 7.14 mg CaCO₃ consumed during nitrification.</span><span class="t-vi">Thu hồi 3.57 mg CaCO₃ trên mỗi mg NO₃⁻-N được khử nitrat — tương đương chính xác 50% lượng 7.14 mg CaCO₃ bị tiêu thụ trong quá trình nitrat hóa.</span></p>
 </details>
   </section>
 
   <section class="content-section">
-    <h2><span class="t-en">🔗 Related Troubleshooting Guides</span><span class="t-vi">🔗 Cẩm Nang Xử Lý Sự Cố Liên Quan</span></h2>
-    <div class="related-grid"><a class="rel-link" href="fix-nitrification-ph-crash-714-alkalinity.html"><span class="t-en">Why Nitrification Crashes pH (The 7.14 Alkalinity Rule) &amp; NaHCO₃ Dosing Fix →</span><span class="t-vi">Tại Sao Nitrat Hóa Làm Tụt pH Bể Aerotank (Quy Tắc 7,14) &amp; Cách Châm Bù Kiềm →</span></a>
-<a class="rel-link" href="fix-rising-sludge-denitrification-clarifier.html"><span class="t-en">How to Stop Rising Sludge &amp; Denitrification Gas Floating in Secondary Clarifiers →</span><span class="t-vi">Cách Xử Lý Bùn Nổi Từng Mảng Do Khử Nitrat (N₂) Tại Bể Lắng Thứ Cấp →</span></a>
-<a class="rel-link" href="chemical-phosphorus-removal-alum-ferric-dosing.html"><span class="t-en">Chemical Phosphorus Removal Guide: Alum vs. Ferric Chloride Molar Ratio &amp; Sludge Impact →</span><span class="t-vi">Hướng Dẫn Khử Phốt-Pho Hóa Lý Bằng Phèn Nhôm (Alum) &amp; FeCl₃: Tỷ Lệ Mol &amp; Lượng Bùn Phát Sinh →</span></a></div>
+    <h2><span class="t-en" data-i18n="related_h2">🔗 Related Troubleshooting Guides</span><span class="t-vi">🔗 Cẩm Nang Xử Lý Sự Cố Liên Quan</span></h2>
+    <div class="related-grid"><a class="rel-link" href="fix-nitrification-ph-crash-714-alkalinity.html"><span class="t-en" data-g-rel="fix-nitrification-ph-crash-714-alkalinity">Why Nitrification Crashes pH (The 7.14 Alkalinity Rule) &amp; NaHCO₃ Dosing Fix →</span><span class="t-vi">Tại Sao Nitrat Hóa Làm Tụt pH Bể Aerotank (Quy Tắc 7,14) &amp; Cách Châm Bù Kiềm →</span></a>
+<a class="rel-link" href="fix-rising-sludge-denitrification-clarifier.html"><span class="t-en" data-g-rel="fix-rising-sludge-denitrification-clarifier">How to Stop Rising Sludge &amp; Denitrification Gas Floating in Secondary Clarifiers →</span><span class="t-vi">Cách Xử Lý Bùn Nổi Từng Mảng Do Khử Nitrat (N₂) Tại Bể Lắng Thứ Cấp →</span></a>
+<a class="rel-link" href="chemical-phosphorus-removal-alum-ferric-dosing.html"><span class="t-en" data-g-rel="chemical-phosphorus-removal-alum-ferric-dosing">Chemical Phosphorus Removal Guide: Alum vs. Ferric Chloride Molar Ratio &amp; Sludge Impact →</span><span class="t-vi">Hướng Dẫn Khử Phốt-Pho Hóa Lý Bằng Phèn Nhôm (Alum) &amp; FeCl₃: Tỷ Lệ Mol &amp; Lượng Bùn Phát Sinh →</span></a></div>
   </section>
 
   <footer class="wt-foot">
     <span>
-      <span class="t-en">© 2026 WaterTech Explained · Open-Access Engineering Playbooks (30 Labs · 30 Calculators · 29 Guides)</span>
+      <span class="t-en" data-i18n="foot_hub">© 2026 WaterTech Explained · Open-Access Engineering Playbooks (30 Labs · 30 Calculators · 29 Guides)</span>
       <span class="t-vi">© 2026 WaterTech Explained · Kho Cẩm Nang Kỹ Thuật Mở (30 Mô Phỏng · 31 Công cụ tính · 30 Cẩm nang)</span>
     </span>
     <span>
-      <a href="../index.html"><span class="t-en">30 Labs Home</span><span class="t-vi">30 Mô Phỏng</span></a> ·
-      <a href="index.html"><span class="t-en">All Guides</span><span class="t-vi">Tất cả Cẩm nang</span></a> ·
-      <a href="../tools/index.html"><span class="t-en">Calculators</span><span class="t-vi">Công cụ tính</span></a> ·
-      <a href="../study_pack.html"><span class="t-en">Study Pack</span><span class="t-vi">Study Pack</span></a> ·
-      <a href="../privacy.html"><span class="t-en">Privacy</span><span class="t-vi">Bảo mật</span></a>
+      <a href="../index.html"><span class="t-en" data-i18n="foot_labs">30 Labs Home</span><span class="t-vi">30 Mô Phỏng</span></a> ·
+      <a href="index.html"><span class="t-en" data-i18n="foot_all_guides">All Guides</span><span class="t-vi">Tất cả Cẩm nang</span></a> ·
+      <a href="../tools/index.html"><span class="t-en" data-i18n="foot_calcs">Calculators</span><span class="t-vi">Công cụ tính</span></a> ·
+      <a href="../study_pack.html"><span class="t-en" data-i18n="foot_study">Study Pack</span><span class="t-vi">Study Pack</span></a> ·
+      <a href="../privacy.html"><span class="t-en" data-i18n="foot_privacy">Privacy</span><span class="t-vi">Bảo mật</span></a>
     </span>
   </footer>
 </main>
-<script defer src="guide_ui.js?v=2"></script>
+<script defer src="guide_ui.js?v=3"></script>
 </body>
 </html>

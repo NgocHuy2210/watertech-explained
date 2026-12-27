@@ -24,7 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <script src="../assets/theme.js?v=10"></script>
   <link rel="stylesheet" href="../tools/calc_common.css?v=3" />
-  <link rel="stylesheet" href="guides_common.css?v=2" />
+  <link rel="stylesheet" href="guides_common.css?v=3" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "name": "Grit Chamber Troubleshooting: Holding 0.30 m/s Velocity to Capture Sand Without Trapping Organics", "description": "Why grit chambers either pass abrasive sand into digesters or turn into smelly septic tanks: hold horizontal velocity at 0.30 m/s (1.0 ft/s) or upgrade to a helical vortex chamber.", "url": "https://watertechexplained.tech/guides/grit-chamber-velocity-control-vortex-vs-channel.html", "step": [{"@type": "HowToStep", "position": 1, "name": "Understand the 0.30 m/s Sweet Spot (SG 2.65 vs. 1.05)", "text": "Sand (SG 2.65, 0.2 mm) settles at ~2.0 cm/s while organic food/fecal solids (SG 1.05) settle at < 0.2 cm/s. At 0.30 m/s (1.0 ft/s), sand drops to the hopper while organics scour cleanly onward to biology."}, {"@type": "HowToStep", "position": 2, "name": "Diagnose Velocity Drift (Too Slow vs. Too Fast)", "text": "Velocity < 0.15 m/s → putrescible black smelly grit (> 20% volatile solids) that fouls grit washers. Velocity > 0.45 m/s → abrasive sand washes straight into aeration basins, pumps, and digesters!"}, {"@type": "HowToStep", "position": 3, "name": "Install a Downstream Proportional Weir or Parshall Flume", "text": "Standard rectangular channels drop velocity whenever flow falls at night. A Sutro proportional weir or Parshall flume automatically regulates depth so velocity stays near 0.30 m/s across wide flow swings."}, {"@type": "HowToStep", "position": 4, "name": "Tune Air Flow in Aerated Grit Chambers (0.3–0.5 m³/min·m)", "text": "In aerated grit tanks, rolling air controls bottom scour velocity (~0.30 m/s) independent of influent flow! Too much air suspends sand; too little air traps heavy organics."}, {"@type": "HowToStep", "position": 5, "name": "Inspect Vortex Paddle Speed & Grit Classifier Washing", "text": "In helical vortex chambers, keep paddle speed tuned so fine sand spirals to the central hopper (don't overdrive!), and wash extracted grit to < 10–15% volatile solids before landfill disposal."}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Troubleshooting Guides", "item": "https://watertechexplained.tech/guides/"}, {"@type": "ListItem", "position": 3, "name": "Grit Chamber Troubleshooting: Holding 0.30 m/s Velocity to Capture Sand Without Trapping Organics", "item": "https://watertechexplained.tech/guides/grit-chamber-velocity-control-vortex-vs-channel.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much grit does municipal sewage typically generate?", "acceptedAnswer": {"@type": "Answer", "text": "Roughly 5 to 40 mL of grit per m³ of wastewater (up to 100+ mL/m³ during first-flush rainstorms in combined sewers)."}}, {"@type": "Question", "name": "Why are helical vortex grit chambers replacing long horizontal channels?", "acceptedAnswer": {"@type": "Answer", "text": "Vortex chambers capture fine 0.15 mm sand in ~75% less footprint, maintain stable performance across 4:1 flow variations, and resist odor better."}}, {"@type": "Question", "name": "What happens if grit enters an anaerobic digester?", "acceptedAnswer": {"@type": "Answer", "text": "Sand settles irreversibly in the cone, wears out recirculation pumps, and eats up 15–30% of active digester volume requiring expensive vacuum cleaning."}}]}]}</script>
 </head>
 <body class="guides-page guides-detail" data-default-lang="en" data-guide-slug="grit-chamber-velocity-control-vortex-vs-channel">
@@ -32,192 +32,191 @@
   <div class="topbar-inner">
     <div class="tb-group">
       <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
-      <a class="tb-pill" href="index.html"><span class="t-en">← All 29 Playbooks</span><span class="t-vi">← Tất cả 30 Cẩm nang</span></a>
-      <a class="tb-pill" href="../tools/index.html"><span class="t-en">🧮 30 Calculators</span><span class="t-vi">🧮 31 Công cụ tính</span></a>
-      <a class="tb-pill" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+      <a class="tb-pill" href="index.html"><span class="t-en" data-i18n="back_guides">← All 29 Playbooks</span><span class="t-vi">← Tất cả 30 Cẩm nang</span></a>
+      <a class="tb-pill" href="../tools/index.html"><span class="t-en" data-i18n="nav_calcs">🧮 30 Calculators</span><span class="t-vi">🧮 31 Công cụ tính</span></a>
+      <a class="tb-pill" href="../study_pack.html"><span class="t-en" data-i18n="nav_study">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
     </div>
     <div class="tb-group">
-      <button type="button" class="tb-pill" data-set-lang="en">EN</button>
-      <button type="button" class="tb-pill" data-set-lang="vi">VI</button>
-      <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
-      <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en" data-i18n="nav_theme">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
+      <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en" data-i18n="nav_builder">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
     </div>
   </div>
 </header>
 <main class="container">
   <nav class="breadcrumbs" aria-label="Breadcrumb">
-    <a href="../index.html"><span class="t-en">Home</span><span class="t-vi">Trang chủ</span></a> <span aria-hidden="true">/</span>
-    <a href="index.html"><span class="t-en">Troubleshooting Playbooks</span><span class="t-vi">Cẩm nang Xử lý Sự cố</span></a> <span aria-hidden="true">/</span>
-    <span><span class="t-en">PRETREATMENT &amp; GRIT</span><span class="t-vi">TIỀN XỬ LÝ &amp; BỂ LẮNG CÁT</span></span>
+    <a href="../index.html"><span class="t-en" data-i18n="crumb_home">Home</span><span class="t-vi">Trang chủ</span></a> <span aria-hidden="true">/</span>
+    <a href="index.html"><span class="t-en" data-i18n="crumb_guides">Troubleshooting Playbooks</span><span class="t-vi">Cẩm nang Xử lý Sự cố</span></a> <span aria-hidden="true">/</span>
+    <span><span class="t-en" data-g-detail="crumb_cat">PRETREATMENT &amp; GRIT</span><span class="t-vi">TIỀN XỬ LÝ &amp; BỂ LẮNG CÁT</span></span>
   </nav>
 
   <section class="hero-card">
-    <div class="hero-badge"><span class="t-en">● FIELD ENGINEERING PLAYBOOK · PRETREATMENT &amp; GRIT</span><span class="t-vi">● CẨM NANG KỸ THUẬT THỰC CHIẾN · TIỀN XỬ LÝ &amp; BỂ LẮNG CÁT</span></div>
-    <h1><span class="t-en">Grit Chamber Troubleshooting: Holding 0.30 m/s Velocity to Capture Sand Without Trapping Organics</span><span class="t-vi">Tối Ưu Bể Lắng Cát: Giữ Vận Tốc 0,30 m/s Để Tách Sạch Cát Mà Không Giữ Bùn Hữu Cơ</span></h1>
-    <p class="hero-sub"><span class="t-en">Why grit chambers either pass abrasive sand into digesters or turn into smelly septic tanks: hold horizontal velocity at 0.30 m/s (1.0 ft/s) or upgrade to a helical vortex chamber.</span><span class="t-vi">Giải thích vì sao bể lắng cát thường bị trôi cát mòn bơm hoặc đọng bùn hữu cơ hôi thối: giữ chuẩn vận tốc 0,30 m/s bằng máng Parshall hoặc chuyển sang bể lắng cát xoáy Vortex.</span></p>
+    <div class="hero-badge"><span class="t-en" data-g-detail="badge">● FIELD ENGINEERING PLAYBOOK · PRETREATMENT &amp; GRIT</span><span class="t-vi">● CẨM NANG KỸ THUẬT THỰC CHIẾN · TIỀN XỬ LÝ &amp; BỂ LẮNG CÁT</span></div>
+    <h1><span class="t-en" data-g-detail="title">Grit Chamber Troubleshooting: Holding 0.30 m/s Velocity to Capture Sand Without Trapping Organics</span><span class="t-vi">Tối Ưu Bể Lắng Cát: Giữ Vận Tốc 0,30 m/s Để Tách Sạch Cát Mà Không Giữ Bùn Hữu Cơ</span></h1>
+    <p class="hero-sub"><span class="t-en" data-g-detail="desc">Why grit chambers either pass abrasive sand into digesters or turn into smelly septic tanks: hold horizontal velocity at 0.30 m/s (1.0 ft/s) or upgrade to a helical vortex chamber.</span><span class="t-vi">Giải thích vì sao bể lắng cát thường bị trôi cát mòn bơm hoặc đọng bùn hữu cơ hôi thối: giữ chuẩn vận tốc 0,30 m/s bằng máng Parshall hoặc chuyển sang bể lắng cát xoáy Vortex.</span></p>
     <div class="guide-kpi-grid"><div class="guide-kpi">
-  <div class="guide-kpi-lbl"><span class="t-en">Channel Velocity</span><span class="t-vi">Vận tốc ngang chuẩn</span></div>
+  <div class="guide-kpi-lbl"><span class="t-en" data-g-detail="kpi_0">Channel Velocity</span><span class="t-vi">Vận tốc ngang chuẩn</span></div>
   <div class="guide-kpi-val">0.25 – 0.30 m/s</div>
 </div>
 <div class="guide-kpi">
-  <div class="guide-kpi-lbl"><span class="t-en">Target Grit Size</span><span class="t-vi">Cỡ hạt cát mục tiêu</span></div>
+  <div class="guide-kpi-lbl"><span class="t-en" data-g-detail="kpi_1">Target Grit Size</span><span class="t-vi">Cỡ hạt cát mục tiêu</span></div>
   <div class="guide-kpi-val">≥ 0.15 – 0.21 mm</div>
 </div>
 <div class="guide-kpi">
-  <div class="guide-kpi-lbl"><span class="t-en">Sand SG vs Org</span><span class="t-vi">Tỷ trọng cát vs hữu cơ</span></div>
+  <div class="guide-kpi-lbl"><span class="t-en" data-g-detail="kpi_2">Sand SG vs Org</span><span class="t-vi">Tỷ trọng cát vs hữu cơ</span></div>
   <div class="guide-kpi-val">2.65 vs. 1.05–1.20</div>
 </div>
 <div class="guide-kpi">
-  <div class="guide-kpi-lbl"><span class="t-en">Vortex SOR</span><span class="t-vi">Tải bề mặt Vortex</span></div>
+  <div class="guide-kpi-lbl"><span class="t-en" data-g-detail="kpi_3">Vortex SOR</span><span class="t-vi">Tải bề mặt Vortex</span></div>
   <div class="guide-kpi-val">800 – 1,200 m³/m²·d</div>
 </div></div>
     <nav class="guide-toc" aria-label="Quick section jump">
-      <a href="#sec-checklist"><span class="t-en">✅ 5-Step Checklist</span><span class="t-vi">✅ Checklist 5 Bước</span></a>
-      <a href="#sec-matrix"><span class="t-en">🔎 Diagnostic Matrix</span><span class="t-vi">🔎 Ma Trận Chẩn Đoán</span></a>
-      <a href="#sec-case"><span class="t-en">📋 Worked Case Study</span><span class="t-vi">📋 Công Trình Thực Tế</span></a>
-      <a href="#sec-faq"><span class="t-en">❓ Field &amp; Exam FAQs</span><span class="t-vi">❓ Câu Hỏi Thường Gặp</span></a>
-      <a href="../simulations/grit_chamber_vortex.html"><span class="t-en">▶ Launch 60fps Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a href="#sec-checklist"><span class="t-en" data-i18n="toc_checklist">✅ 5-Step Checklist</span><span class="t-vi">✅ Checklist 5 Bước</span></a>
+      <a href="#sec-matrix"><span class="t-en" data-i18n="toc_matrix">🔎 Diagnostic Matrix</span><span class="t-vi">🔎 Ma Trận Chẩn Đoán</span></a>
+      <a href="#sec-case"><span class="t-en" data-i18n="toc_case">📋 Worked Case Study</span><span class="t-vi">📋 Công Trình Thực Tế</span></a>
+      <a href="#sec-faq"><span class="t-en" data-i18n="toc_faq">❓ Field &amp; Exam FAQs</span><span class="t-vi">❓ Câu Hỏi Thường Gặp</span></a>
+      <a href="../simulations/grit_chamber_vortex.html"><span class="t-en" data-i18n="toc_lab">▶ Launch 60fps Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
     </nav>
   </section>
 
   <section class="content-section" id="sec-checklist">
     <div class="checklist-head">
-      <h2 style="margin:0;"><span class="t-en">✅ Interactive 5-Step Field Diagnostic Checklist</span><span class="t-vi">✅ Checklist 5 Bước Chẩn Đoán &amp; Khắc Phục Ngoài Trạm</span></h2>
+      <h2 style="margin:0;"><span class="t-en" data-i18n="checklist_h2">✅ Interactive 5-Step Field Diagnostic Checklist</span><span class="t-vi">✅ Checklist 5 Bước Chẩn Đoán &amp; Khắc Phục Ngoài Trạm</span></h2>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <span id="guide-chk-count" style="font:700 12.5px var(--mono);color:var(--ok);">0 / 5</span>
-        <button type="button" class="btn-sec" id="guide-chk-reset" style="min-height:36px;padding:5px 11px;font-size:12px;"><span class="t-en">↺ Reset</span><span class="t-vi">↺ Làm lại</span></button>
+        <button type="button" class="btn-sec" id="guide-chk-reset" style="min-height:36px;padding:5px 11px;font-size:12px;"><span class="t-en" data-i18n="checklist_reset">↺ Reset</span><span class="t-vi">↺ Làm lại</span></button>
       </div>
     </div>
     <progress class="guide-prog" id="guide-chk-prog" max="5" value="0" aria-label="Troubleshooting checklist progress"></progress>
     <div class="step-list"><label class="step-item" for="step-1">
   <input class="step-chk" type="checkbox" id="step-1" />
   <div>
-    <div class="step-title"><span class="step-num">1</span><span class="t-en">Understand the 0.30 m/s Sweet Spot (SG 2.65 vs. 1.05)</span><span class="t-vi">Nắm bản chất điểm ngọt 0,30 m/s (Tỷ trọng cát 2,65 vs. hữu cơ 1,05)</span></div>
-    <p class="step-desc"><span class="t-en">Sand (SG 2.65, 0.2 mm) settles at ~2.0 cm/s while organic food/fecal solids (SG 1.05) settle at &lt; 0.2 cm/s. At 0.30 m/s (1.0 ft/s), sand drops to the hopper while organics scour cleanly onward to biology.</span><span class="t-vi">Hạt cát (SG = 2,65; d ≥ 0,2 mm) lắng ~2,0 cm/s trong khi cặn hữu cơ (SG = 1,05) lắng rất chậm. Ở vận tốc ngang 0,30 m/s, cát rơi gọn xuống hố thu còn chất hữu cơ bị dòng nước cuốn sạch sang bể sinh học.</span></p>
+    <div class="step-title"><span class="step-num">1</span><span class="t-en" data-g-detail="step_t_0">Understand the 0.30 m/s Sweet Spot (SG 2.65 vs. 1.05)</span><span class="t-vi">Nắm bản chất điểm ngọt 0,30 m/s (Tỷ trọng cát 2,65 vs. hữu cơ 1,05)</span></div>
+    <p class="step-desc"><span class="t-en" data-g-detail="step_d_0">Sand (SG 2.65, 0.2 mm) settles at ~2.0 cm/s while organic food/fecal solids (SG 1.05) settle at &lt; 0.2 cm/s. At 0.30 m/s (1.0 ft/s), sand drops to the hopper while organics scour cleanly onward to biology.</span><span class="t-vi">Hạt cát (SG = 2,65; d ≥ 0,2 mm) lắng ~2,0 cm/s trong khi cặn hữu cơ (SG = 1,05) lắng rất chậm. Ở vận tốc ngang 0,30 m/s, cát rơi gọn xuống hố thu còn chất hữu cơ bị dòng nước cuốn sạch sang bể sinh học.</span></p>
   </div>
 </label>
 <label class="step-item" for="step-2">
   <input class="step-chk" type="checkbox" id="step-2" />
   <div>
-    <div class="step-title"><span class="step-num">2</span><span class="t-en">Diagnose Velocity Drift (Too Slow vs. Too Fast)</span><span class="t-vi">Chẩn đoán lệch vận tốc (Quá chậm vs. Quá nhanh)</span></div>
-    <p class="step-desc"><span class="t-en">Velocity &lt; 0.15 m/s → putrescible black smelly grit (&gt; 20% volatile solids) that fouls grit washers. Velocity &gt; 0.45 m/s → abrasive sand washes straight into aeration basins, pumps, and digesters!</span><span class="t-vi">Vận tốc &lt; 0,15 m/s → cát thu được lẫn đầy bùn đen hữu cơ (&gt; 20% VS) bốc mùi hôi thối. Vận tốc &gt; 0,45 m/s → cát trôi tuột vào làm mòn cánh bơm, tắc ống và mất thể tích bể phân hủy bùn!</span></p>
+    <div class="step-title"><span class="step-num">2</span><span class="t-en" data-g-detail="step_t_1">Diagnose Velocity Drift (Too Slow vs. Too Fast)</span><span class="t-vi">Chẩn đoán lệch vận tốc (Quá chậm vs. Quá nhanh)</span></div>
+    <p class="step-desc"><span class="t-en" data-g-detail="step_d_1">Velocity &lt; 0.15 m/s → putrescible black smelly grit (&gt; 20% volatile solids) that fouls grit washers. Velocity &gt; 0.45 m/s → abrasive sand washes straight into aeration basins, pumps, and digesters!</span><span class="t-vi">Vận tốc &lt; 0,15 m/s → cát thu được lẫn đầy bùn đen hữu cơ (&gt; 20% VS) bốc mùi hôi thối. Vận tốc &gt; 0,45 m/s → cát trôi tuột vào làm mòn cánh bơm, tắc ống và mất thể tích bể phân hủy bùn!</span></p>
   </div>
 </label>
 <label class="step-item" for="step-3">
   <input class="step-chk" type="checkbox" id="step-3" />
   <div>
-    <div class="step-title"><span class="step-num">3</span><span class="t-en">Install a Downstream Proportional Weir or Parshall Flume</span><span class="t-vi">Gắn mương đo lưu lượng Parshall hoặc đập tràn tỷ lệ ở cửa ra</span></div>
-    <p class="step-desc"><span class="t-en">Standard rectangular channels drop velocity whenever flow falls at night. A Sutro proportional weir or Parshall flume automatically regulates depth so velocity stays near 0.30 m/s across wide flow swings.</span><span class="t-vi">Bể lắng cát ngang chữ nhật thông thường bị tụt vận tốc mạnh vào ban đêm. Mương Parshall ở đầu ra tự động điều tiết mực nước giúp giữ vận tốc gần 0,30 m/s qua các khung giờ.</span></p>
+    <div class="step-title"><span class="step-num">3</span><span class="t-en" data-g-detail="step_t_2">Install a Downstream Proportional Weir or Parshall Flume</span><span class="t-vi">Gắn mương đo lưu lượng Parshall hoặc đập tràn tỷ lệ ở cửa ra</span></div>
+    <p class="step-desc"><span class="t-en" data-g-detail="step_d_2">Standard rectangular channels drop velocity whenever flow falls at night. A Sutro proportional weir or Parshall flume automatically regulates depth so velocity stays near 0.30 m/s across wide flow swings.</span><span class="t-vi">Bể lắng cát ngang chữ nhật thông thường bị tụt vận tốc mạnh vào ban đêm. Mương Parshall ở đầu ra tự động điều tiết mực nước giúp giữ vận tốc gần 0,30 m/s qua các khung giờ.</span></p>
   </div>
 </label>
 <label class="step-item" for="step-4">
   <input class="step-chk" type="checkbox" id="step-4" />
   <div>
-    <div class="step-title"><span class="step-num">4</span><span class="t-en">Tune Air Flow in Aerated Grit Chambers (0.3–0.5 m³/min·m)</span><span class="t-vi">Chỉnh khí trong bể lắng cát thổi khí (0,3–0,5 m³/phút·m dài)</span></div>
-    <p class="step-desc"><span class="t-en">In aerated grit tanks, rolling air controls bottom scour velocity (~0.30 m/s) independent of influent flow! Too much air suspends sand; too little air traps heavy organics.</span><span class="t-vi">Ở bể lắng cát thổi khí, dòng khí cuộn ngang điều chỉnh vận tốc quét đáy (~0,30 m/s) độc lập với lưu lượng! Quá nhiều khí làm cát không lắng được; quá ít khí làm đọng cặn hữu cơ.</span></p>
+    <div class="step-title"><span class="step-num">4</span><span class="t-en" data-g-detail="step_t_3">Tune Air Flow in Aerated Grit Chambers (0.3–0.5 m³/min·m)</span><span class="t-vi">Chỉnh khí trong bể lắng cát thổi khí (0,3–0,5 m³/phút·m dài)</span></div>
+    <p class="step-desc"><span class="t-en" data-g-detail="step_d_3">In aerated grit tanks, rolling air controls bottom scour velocity (~0.30 m/s) independent of influent flow! Too much air suspends sand; too little air traps heavy organics.</span><span class="t-vi">Ở bể lắng cát thổi khí, dòng khí cuộn ngang điều chỉnh vận tốc quét đáy (~0,30 m/s) độc lập với lưu lượng! Quá nhiều khí làm cát không lắng được; quá ít khí làm đọng cặn hữu cơ.</span></p>
   </div>
 </label>
 <label class="step-item" for="step-5">
   <input class="step-chk" type="checkbox" id="step-5" />
   <div>
-    <div class="step-title"><span class="step-num">5</span><span class="t-en">Inspect Vortex Paddle Speed &amp; Grit Classifier Washing</span><span class="t-vi">Kiểm tra tốc độ cánh khuấy Vortex &amp; máy rửa tách cát</span></div>
-    <p class="step-desc"><span class="t-en">In helical vortex chambers, keep paddle speed tuned so fine sand spirals to the central hopper (don&#x27;t overdrive!), and wash extracted grit to &lt; 10–15% volatile solids before landfill disposal.</span><span class="t-vi">Với bể lắng cát xoáy Vortex, chỉnh tốc độ cánh khuấy vừa đủ gom cát vào tâm phễu, kết hợp vít tải rửa cát hạ chất hữu cơ xuống &lt; 10–15% trước khi đổ thải.</span></p>
+    <div class="step-title"><span class="step-num">5</span><span class="t-en" data-g-detail="step_t_4">Inspect Vortex Paddle Speed &amp; Grit Classifier Washing</span><span class="t-vi">Kiểm tra tốc độ cánh khuấy Vortex &amp; máy rửa tách cát</span></div>
+    <p class="step-desc"><span class="t-en" data-g-detail="step_d_4">In helical vortex chambers, keep paddle speed tuned so fine sand spirals to the central hopper (don&#x27;t overdrive!), and wash extracted grit to &lt; 10–15% volatile solids before landfill disposal.</span><span class="t-vi">Với bể lắng cát xoáy Vortex, chỉnh tốc độ cánh khuấy vừa đủ gom cát vào tâm phễu, kết hợp vít tải rửa cát hạ chất hữu cơ xuống &lt; 10–15% trước khi đổ thải.</span></p>
   </div>
 </label></div>
   </section>
 
   <section class="cta-strip">
     <div>
-      <h3><span class="t-en">🎬 Test This Exact Failure Mode Live at 60fps &amp; Run the Math</span><span class="t-vi">🎬 Tự Tay Kéo Thanh Trượt Mô Phỏng 60fps &amp; Bấm Máy Tính Ngay</span></h3>
-      <p><span class="t-en">Simulate the physics inside <strong>Lab #17: Helical Vortex Grit Chamber &amp; 0.30 m/s Lab</strong> and verify your plant numbers using <strong>Grit Chamber &amp; Stokes Settling Calculator</strong> — 100% free, zero signup.</span><span class="t-vi">Trực quan hóa sự cố ngay trong <strong>Lab #17: Bể lắng cát xoáy Vortex &amp; Quy tắc 0,30 m/s</strong> và tính số liệu thực tế tại <strong>Công cụ tính Bể lắng cát &amp; Tốc độ lắng Stokes</strong> — miễn phí 100%.</span></p>
+      <h3><span class="t-en" data-i18n="cta_detail_h3">🎬 Test This Exact Failure Mode Live at 60fps &amp; Run the Math</span><span class="t-vi">🎬 Tự Tay Kéo Thanh Trượt Mô Phỏng 60fps &amp; Bấm Máy Tính Ngay</span></h3>
+      <p><span class="t-en" data-g-detail="cta_p">Simulate the physics inside <strong>Lab #17: Helical Vortex Grit Chamber &amp; 0.30 m/s Lab</strong> and verify your plant numbers using <strong>Grit Chamber &amp; Stokes Settling Calculator</strong> — 100% free, zero signup.</span><span class="t-vi">Trực quan hóa sự cố ngay trong <strong>Lab #17: Bể lắng cát xoáy Vortex &amp; Quy tắc 0,30 m/s</strong> và tính số liệu thực tế tại <strong>Công cụ tính Bể lắng cát &amp; Tốc độ lắng Stokes</strong> — miễn phí 100%.</span></p>
     </div>
     <div class="cta-actions">
-      <a class="cta-btn" href="../simulations/grit_chamber_vortex.html"><span class="t-en">▶ Open 60fps Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
-      <a class="cta-btn gold" href="../tools/grit-chamber-vortex-stokes-settling-calculator.html"><span class="t-en">🧮 Open Calculator</span><span class="t-vi">🧮 Mở Máy Tính</span></a>
-      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+      <a class="cta-btn" href="../simulations/grit_chamber_vortex.html"><span class="t-en" data-i18n="btn_open_lab">▶ Open 60fps Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a class="cta-btn gold" href="../tools/grit-chamber-vortex-stokes-settling-calculator.html"><span class="t-en" data-i18n="btn_open_calc">🧮 Open Calculator</span><span class="t-vi">🧮 Mở Máy Tính</span></a>
+      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en" data-i18n="btn_study">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
     </div>
   </section>
 
   <section class="content-section" id="sec-matrix">
-    <h2><span class="t-en">🔎 Rapid Symptom → Root Cause → Action Matrix</span><span class="t-vi">🔎 Bảng Tra Nhanh: Hiện Tượng → Nguyên Nhân → Cách Xử Lý</span></h2>
+    <h2><span class="t-en" data-i18n="matrix_h2">🔎 Rapid Symptom → Root Cause → Action Matrix</span><span class="t-vi">🔎 Bảng Tra Nhanh: Hiện Tượng → Nguyên Nhân → Cách Xử Lý</span></h2>
     <div tabindex="0" role="region" aria-labelledby="diag-mat-cap" class="table-wrapper">
       <table class="wt-table">
-        <caption id="diag-mat-cap"><span class="t-en">Field Diagnostic Matrix (Verified Engineering Criteria)</span><span class="t-vi">Ma trận chẩn đoán sự cố hiện trường (Chuẩn giáo trình &amp; vận hành thực tế)</span></caption>
+        <caption id="diag-mat-cap"><span class="t-en" data-i18n="matrix_cap">Field Diagnostic Matrix (Verified Engineering Criteria)</span><span class="t-vi">Ma trận chẩn đoán sự cố hiện trường (Chuẩn giáo trình &amp; vận hành thực tế)</span></caption>
         <thead>
           <tr>
-            <th><span class="t-en">Observed Symptom</span><span class="t-vi">Hiện tượng quan sát</span></th>
-            <th><span class="t-en">Primary Root Cause</span><span class="t-vi">Nguyên nhân gốc rễ</span></th>
-            <th><span class="t-en">Verified Corrective Action</span><span class="t-vi">Biện pháp khắc phục chuẩn</span></th>
+            <th><span class="t-en" data-i18n="th_sym">Observed Symptom</span><span class="t-vi">Hiện tượng quan sát</span></th>
+            <th><span class="t-en" data-i18n="th_cause">Primary Root Cause</span><span class="t-vi">Nguyên nhân gốc rễ</span></th>
+            <th><span class="t-en" data-i18n="th_fix">Verified Corrective Action</span><span class="t-vi">Biện pháp khắc phục chuẩn</span></th>
           </tr>
         </thead>
         <tbody><tr>
-  <th><span class="t-en">Grit smells foul &amp; black (&gt; 25% organics)</span><span class="t-vi">Cát thu hồi có mùi hôi thối và màu đen (&gt; 25% chất hữu cơ)</span></th>
-  <td data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en">Velocity &lt; 0.15 m/s or low aerated roll</span><span class="t-vi">Vận tốc dòng &lt; 0.15 m/s hoặc cường độ sục khí tạo dòng xoắn quá yếu</span></td>
-  <td data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en">Increase roll air; check Parshall flume / isolate 1 lane</span><span class="t-vi">Tăng khí sục khuấy xoắn; kiểm tra máng đo Parshall hoặc đóng cô lập 1 ngăn lắng</span></td>
+  <th><span class="t-en" data-g-detail="mat_s_0">Grit smells foul &amp; black (&gt; 25% organics)</span><span class="t-vi">Cát thu hồi có mùi hôi thối và màu đen (&gt; 25% chất hữu cơ)</span></th>
+  <td data-col-kind="cause" data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en" data-g-detail="mat_c_0">Velocity &lt; 0.15 m/s or low aerated roll</span><span class="t-vi">Vận tốc dòng &lt; 0.15 m/s hoặc cường độ sục khí tạo dòng xoắn quá yếu</span></td>
+  <td data-col-kind="fix" data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en" data-g-detail="mat_f_0">Increase roll air; check Parshall flume / isolate 1 lane</span><span class="t-vi">Tăng khí sục khuấy xoắn; kiểm tra máng đo Parshall hoặc đóng cô lập 1 ngăn lắng</span></td>
 </tr>
 <tr>
-  <th><span class="t-en">Sand piling up in aeration tank &amp; pumps</span><span class="t-vi">Cát tích tụ dày trong bể sục khí và gây mòn bơm</span></th>
-  <td data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en">Velocity &gt; 0.45 m/s or over-aerated grit</span><span class="t-vi">Vận tốc dòng &gt; 0.45 m/s hoặc sục khí bể lắng cát quá mạnh</span></td>
-  <td data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en">Bring 2nd lane online at peak; trim excess roll air</span><span class="t-vi">Mở vận hành thêm ngăn thứ 2 vào giờ cao điểm; giảm bớt lưu lượng khí sục khuấy xoắn</span></td>
+  <th><span class="t-en" data-g-detail="mat_s_1">Sand piling up in aeration tank &amp; pumps</span><span class="t-vi">Cát tích tụ dày trong bể sục khí và gây mòn bơm</span></th>
+  <td data-col-kind="cause" data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en" data-g-detail="mat_c_1">Velocity &gt; 0.45 m/s or over-aerated grit</span><span class="t-vi">Vận tốc dòng &gt; 0.45 m/s hoặc sục khí bể lắng cát quá mạnh</span></td>
+  <td data-col-kind="fix" data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en" data-g-detail="mat_f_1">Bring 2nd lane online at peak; trim excess roll air</span><span class="t-vi">Mở vận hành thêm ngăn thứ 2 vào giờ cao điểm; giảm bớt lưu lượng khí sục khuấy xoắn</span></td>
 </tr>
 <tr>
-  <th><span class="t-en">Vortex grit hopper plugs solidly</span><span class="t-vi">Hố thu cát của bể lắng cát xoáy bị đóng chặt gây tắc nghẽn</span></th>
-  <td data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en">Infrequent grit pumping cycle</span><span class="t-vi">Chu kỳ bơm hút cát quá thưa</span></td>
-  <td data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en">Pump grit hourly (short bursts) + air-scour fluidizer</span><span class="t-vi">Bơm hút cát mỗi giờ theo từng đợt ngắn kết hợp sục khí làm tơi lớp cát đáy</span></td>
+  <th><span class="t-en" data-g-detail="mat_s_2">Vortex grit hopper plugs solidly</span><span class="t-vi">Hố thu cát của bể lắng cát xoáy bị đóng chặt gây tắc nghẽn</span></th>
+  <td data-col-kind="cause" data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en" data-g-detail="mat_c_2">Infrequent grit pumping cycle</span><span class="t-vi">Chu kỳ bơm hút cát quá thưa</span></td>
+  <td data-col-kind="fix" data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en" data-g-detail="mat_f_2">Pump grit hourly (short bursts) + air-scour fluidizer</span><span class="t-vi">Bơm hút cát mỗi giờ theo từng đợt ngắn kết hợp sục khí làm tơi lớp cát đáy</span></td>
 </tr>
 <tr>
-  <th><span class="t-en">Rags jamming grit pumps daily</span><span class="t-vi">Giẻ rách quấn kẹt bơm hút cát hằng ngày</span></th>
-  <td data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en">Coarse screen spacing &gt; 10–15 mm</span><span class="t-vi">Khe hở song chắn rác thô &gt; 10–15 mm</span></td>
-  <td data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en">Install ≤ 6 mm mechanical screen upstream of grit</span><span class="t-vi">Lắp máy tách rác cơ khí khe hở ≤ 6 mm ở thượng lưu bể lắng cát</span></td>
+  <th><span class="t-en" data-g-detail="mat_s_3">Rags jamming grit pumps daily</span><span class="t-vi">Giẻ rách quấn kẹt bơm hút cát hằng ngày</span></th>
+  <td data-col-kind="cause" data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en" data-g-detail="mat_c_3">Coarse screen spacing &gt; 10–15 mm</span><span class="t-vi">Khe hở song chắn rác thô &gt; 10–15 mm</span></td>
+  <td data-col-kind="fix" data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en" data-g-detail="mat_f_3">Install ≤ 6 mm mechanical screen upstream of grit</span><span class="t-vi">Lắp máy tách rác cơ khí khe hở ≤ 6 mm ở thượng lưu bể lắng cát</span></td>
 </tr></tbody>
       </table>
     </div>
 
-    <h3 id="sec-case"><span class="t-en">📋 Worked Real-Plant Case Study</span><span class="t-vi">📋 Ví Dụ Xử Lý Công Trình Thực Tế</span></h3>
-    <div class="case-callout"><span class="t-en">A 10,000 m³/d municipal plant lost 22% of its aeration volume to settled sand within 3 years because operators left both parallel grit channels open during dry weather (velocity fell to 0.14 m/s, then surged to 0.58 m/s in storms). Automating the 2nd channel gate on flow &gt; 450 m³/h and tuning aerated roll lifted 0.2 mm grit capture from 52% to 91%.</span><span class="t-vi">Nhà máy XLNT 10.000 m³/ngày mất 22% thể tích bể hiếu khí do bồi lắng cát sau 3 năm vì vận hành mở song song cả 2 ngăn lắng cát quanh năm (ban đêm vận tốc tụt 0,14 m/s, mưa vọt 0,58 m/s). Tự động đóng/mở cửa phai ngăn 2 theo lưu lượng &gt; 450 m³/h và chỉnh lưu lượng khí cuộn đã nâng hiệu suất tách cát 0,2 mm từ 52% lên 91%.</span></div>
+    <h3 id="sec-case"><span class="t-en" data-i18n="case_h3">📋 Worked Real-Plant Case Study</span><span class="t-vi">📋 Ví Dụ Xử Lý Công Trình Thực Tế</span></h3>
+    <div class="case-callout"><span class="t-en" data-g-detail="case">A 10,000 m³/d municipal plant lost 22% of its aeration volume to settled sand within 3 years because operators left both parallel grit channels open during dry weather (velocity fell to 0.14 m/s, then surged to 0.58 m/s in storms). Automating the 2nd channel gate on flow &gt; 450 m³/h and tuning aerated roll lifted 0.2 mm grit capture from 52% to 91%.</span><span class="t-vi">Nhà máy XLNT 10.000 m³/ngày mất 22% thể tích bể hiếu khí do bồi lắng cát sau 3 năm vì vận hành mở song song cả 2 ngăn lắng cát quanh năm (ban đêm vận tốc tụt 0,14 m/s, mưa vọt 0,58 m/s). Tự động đóng/mở cửa phai ngăn 2 theo lưu lượng &gt; 450 m³/h và chỉnh lưu lượng khí cuộn đã nâng hiệu suất tách cát 0,2 mm từ 52% lên 91%.</span></div>
 
-    <h3><span class="t-en">⚠️ Expensive Operator &amp; Design Traps to Avoid</span><span class="t-vi">⚠️ Những Sai Lầm Đắt Giá Hay Mắc Phải</span></h3>
-    <ul class="t-en"><li>Putting the grit chamber UPSTREAM of fine screens — rags wrap instantly around vortex paddles and clog grit pumps!</li><li>Thinking higher detention time always improves grit capture — longer detention lowers velocity and turns your grit hopper into a septic primary clarifier.</li></ul>
+    <h3><span class="t-en" data-i18n="traps_h3">⚠️ Expensive Operator &amp; Design Traps to Avoid</span><span class="t-vi">⚠️ Những Sai Lầm Đắt Giá Hay Mắc Phải</span></h3>
+    <ul class="t-en" data-g-traps="1"><li>Putting the grit chamber UPSTREAM of fine screens — rags wrap instantly around vortex paddles and clog grit pumps!</li><li>Thinking higher detention time always improves grit capture — longer detention lowers velocity and turns your grit hopper into a septic primary clarifier.</li></ul>
     <ul class="t-vi"><li>Đặt bể lắng cát TRƯỚC song chắn rác — rác sợi, vải, nilon quấn cứng ngay cánh khuấy Vortex và làm kẹt chết bơm cát!</li><li>Tưởng lưu nước trong bể lắng cát càng lâu càng tốt — lưu lâu làm giảm vận tốc và biến hố thu cát thành bể lắng sơ cấp hôi thối!</li></ul>
   </section>
 
   <section class="content-section" id="sec-faq">
-    <h2><span class="t-en">❓ Frequently Asked Field &amp; Exam Questions</span><span class="t-vi">❓ Câu Hỏi Thường Gặp (FAQ)</span></h2>
+    <h2><span class="t-en" data-i18n="faq_h2">❓ Frequently Asked Field &amp; Exam Questions</span><span class="t-vi">❓ Câu Hỏi Thường Gặp (FAQ)</span></h2>
     <details class="faq">
-  <summary><span class="t-en">How much grit does municipal sewage typically generate?</span><span class="t-vi">Nước thải sinh hoạt đô thị thường phát sinh bao nhiêu lượng cát?</span></summary>
-  <p><span class="t-en">Roughly 5 to 40 mL of grit per m³ of wastewater (up to 100+ mL/m³ during first-flush rainstorms in combined sewers).</span><span class="t-vi">Khoảng 5 đến 40 mL cát trên mỗi m³ nước thải (có thể lên đến 100+ mL/m³ trong các đợt mưa đầu trận ở hệ thống cống chung).</span></p>
+  <summary><span class="t-en" data-g-detail="faq_q_0">How much grit does municipal sewage typically generate?</span><span class="t-vi">Nước thải sinh hoạt đô thị thường phát sinh bao nhiêu lượng cát?</span></summary>
+  <p><span class="t-en" data-g-detail="faq_a_0">Roughly 5 to 40 mL of grit per m³ of wastewater (up to 100+ mL/m³ during first-flush rainstorms in combined sewers).</span><span class="t-vi">Khoảng 5 đến 40 mL cát trên mỗi m³ nước thải (có thể lên đến 100+ mL/m³ trong các đợt mưa đầu trận ở hệ thống cống chung).</span></p>
 </details>
 <details class="faq">
-  <summary><span class="t-en">Why are helical vortex grit chambers replacing long horizontal channels?</span><span class="t-vi">Tại sao bể lắng cát xoáy đang dần thay thế mương lắng cát ngang truyền thống?</span></summary>
-  <p><span class="t-en">Vortex chambers capture fine 0.15 mm sand in ~75% less footprint, maintain stable performance across 4:1 flow variations, and resist odor better.</span><span class="t-vi">Bể lắng cát xoáy tách được hạt cát mịn 0.15 mm với diện tích xây dựng nhỏ hơn ~75%, giữ hiệu suất ổn định trước biên độ dao động lưu lượng 4:1 và kiểm soát mùi tốt hơn.</span></p>
+  <summary><span class="t-en" data-g-detail="faq_q_1">Why are helical vortex grit chambers replacing long horizontal channels?</span><span class="t-vi">Tại sao bể lắng cát xoáy đang dần thay thế mương lắng cát ngang truyền thống?</span></summary>
+  <p><span class="t-en" data-g-detail="faq_a_1">Vortex chambers capture fine 0.15 mm sand in ~75% less footprint, maintain stable performance across 4:1 flow variations, and resist odor better.</span><span class="t-vi">Bể lắng cát xoáy tách được hạt cát mịn 0.15 mm với diện tích xây dựng nhỏ hơn ~75%, giữ hiệu suất ổn định trước biên độ dao động lưu lượng 4:1 và kiểm soát mùi tốt hơn.</span></p>
 </details>
 <details class="faq">
-  <summary><span class="t-en">What happens if grit enters an anaerobic digester?</span><span class="t-vi">Điều gì xảy ra nếu cát lọt vào bể phân hủy bùn kỵ khí?</span></summary>
-  <p><span class="t-en">Sand settles irreversibly in the cone, wears out recirculation pumps, and eats up 15–30% of active digester volume requiring expensive vacuum cleaning.</span><span class="t-vi">Cát lắng đọng không thể tự cuốn trôi ở đáy nón, mài mòn bơm tuần hoàn bùn và chiếm mất 15–30% thể tích hữu ích của bể phân hủy, buộc phải nạo vét hút chân không rất tốn kém.</span></p>
+  <summary><span class="t-en" data-g-detail="faq_q_2">What happens if grit enters an anaerobic digester?</span><span class="t-vi">Điều gì xảy ra nếu cát lọt vào bể phân hủy bùn kỵ khí?</span></summary>
+  <p><span class="t-en" data-g-detail="faq_a_2">Sand settles irreversibly in the cone, wears out recirculation pumps, and eats up 15–30% of active digester volume requiring expensive vacuum cleaning.</span><span class="t-vi">Cát lắng đọng không thể tự cuốn trôi ở đáy nón, mài mòn bơm tuần hoàn bùn và chiếm mất 15–30% thể tích hữu ích của bể phân hủy, buộc phải nạo vét hút chân không rất tốn kém.</span></p>
 </details>
   </section>
 
   <section class="content-section">
-    <h2><span class="t-en">🔗 Related Troubleshooting Guides</span><span class="t-vi">🔗 Cẩm Nang Xử Lý Sự Cố Liên Quan</span></h2>
-    <div class="related-grid"><a class="rel-link" href="fix-pin-floc-straggler-floc-cloudy-effluent.html"><span class="t-en">Pin-Floc vs. Dispersed Growth: Fixing Cloudy Secondary Clarifier Effluent (SRT &amp; Toxicity) →</span><span class="t-vi">Phân Biệt Bùn Vụn (Pin-Floc) &amp; Bùn Phân Tán: Xử Lý Nước Sau Bể Lắng Bị Đục Mờ →</span></a>
-<a class="rel-link" href="stop-h2s-sewer-crown-corrosion-sulfide-control.html"><span class="t-en">Stopping H₂S Sewer Crown Corrosion (pH &lt; 2): Self-Cleansing Velocity, Egg Sewers &amp; Nitrate Dosing →</span><span class="t-vi">Ngăn Chặn Ăn Mòn Đỉnh Cống Do Khí H₂S (pH &lt; 2): Vận Tốc Tự Làm Sạch, Cống Trứng &amp; Châm Nitrat →</span></a>
-<a class="rel-link" href="sludge-dewatering-belt-blinding-polymer-overdose.html"><span class="t-en">Sludge Dewatering Troubleshooting: Belt Blinding, Polymer Overdose Slip &amp; The Hidden Filtrate Load →</span><span class="t-vi">Xử Lý Sự Cố Máy Ép Bùn: Nghẹt Lưới Băng Tải, Bẫy Trượt Do Dư Polymer &amp; Tải Tuần Hoàn Nước Ép →</span></a></div>
+    <h2><span class="t-en" data-i18n="related_h2">🔗 Related Troubleshooting Guides</span><span class="t-vi">🔗 Cẩm Nang Xử Lý Sự Cố Liên Quan</span></h2>
+    <div class="related-grid"><a class="rel-link" href="fix-pin-floc-straggler-floc-cloudy-effluent.html"><span class="t-en" data-g-rel="fix-pin-floc-straggler-floc-cloudy-effluent">Pin-Floc vs. Dispersed Growth: Fixing Cloudy Secondary Clarifier Effluent (SRT &amp; Toxicity) →</span><span class="t-vi">Phân Biệt Bùn Vụn (Pin-Floc) &amp; Bùn Phân Tán: Xử Lý Nước Sau Bể Lắng Bị Đục Mờ →</span></a>
+<a class="rel-link" href="stop-h2s-sewer-crown-corrosion-sulfide-control.html"><span class="t-en" data-g-rel="stop-h2s-sewer-crown-corrosion-sulfide-control">Stopping H₂S Sewer Crown Corrosion (pH &lt; 2): Self-Cleansing Velocity, Egg Sewers &amp; Nitrate Dosing →</span><span class="t-vi">Ngăn Chặn Ăn Mòn Đỉnh Cống Do Khí H₂S (pH &lt; 2): Vận Tốc Tự Làm Sạch, Cống Trứng &amp; Châm Nitrat →</span></a>
+<a class="rel-link" href="sludge-dewatering-belt-blinding-polymer-overdose.html"><span class="t-en" data-g-rel="sludge-dewatering-belt-blinding-polymer-overdose">Sludge Dewatering Troubleshooting: Belt Blinding, Polymer Overdose Slip &amp; The Hidden Filtrate Load →</span><span class="t-vi">Xử Lý Sự Cố Máy Ép Bùn: Nghẹt Lưới Băng Tải, Bẫy Trượt Do Dư Polymer &amp; Tải Tuần Hoàn Nước Ép →</span></a></div>
   </section>
 
   <footer class="wt-foot">
     <span>
-      <span class="t-en">© 2026 WaterTech Explained · Open-Access Engineering Playbooks (30 Labs · 30 Calculators · 29 Guides)</span>
+      <span class="t-en" data-i18n="foot_hub">© 2026 WaterTech Explained · Open-Access Engineering Playbooks (30 Labs · 30 Calculators · 29 Guides)</span>
       <span class="t-vi">© 2026 WaterTech Explained · Kho Cẩm Nang Kỹ Thuật Mở (30 Mô Phỏng · 31 Công cụ tính · 30 Cẩm nang)</span>
     </span>
     <span>
-      <a href="../index.html"><span class="t-en">30 Labs Home</span><span class="t-vi">30 Mô Phỏng</span></a> ·
-      <a href="index.html"><span class="t-en">All Guides</span><span class="t-vi">Tất cả Cẩm nang</span></a> ·
-      <a href="../tools/index.html"><span class="t-en">Calculators</span><span class="t-vi">Công cụ tính</span></a> ·
-      <a href="../study_pack.html"><span class="t-en">Study Pack</span><span class="t-vi">Study Pack</span></a> ·
-      <a href="../privacy.html"><span class="t-en">Privacy</span><span class="t-vi">Bảo mật</span></a>
+      <a href="../index.html"><span class="t-en" data-i18n="foot_labs">30 Labs Home</span><span class="t-vi">30 Mô Phỏng</span></a> ·
+      <a href="index.html"><span class="t-en" data-i18n="foot_all_guides">All Guides</span><span class="t-vi">Tất cả Cẩm nang</span></a> ·
+      <a href="../tools/index.html"><span class="t-en" data-i18n="foot_calcs">Calculators</span><span class="t-vi">Công cụ tính</span></a> ·
+      <a href="../study_pack.html"><span class="t-en" data-i18n="foot_study">Study Pack</span><span class="t-vi">Study Pack</span></a> ·
+      <a href="../privacy.html"><span class="t-en" data-i18n="foot_privacy">Privacy</span><span class="t-vi">Bảo mật</span></a>
     </span>
   </footer>
 </main>
-<script defer src="guide_ui.js?v=2"></script>
+<script defer src="guide_ui.js?v=3"></script>
 </body>
 </html>

@@ -300,16 +300,16 @@
         secWipeBtn: "🗑️ Xóa dữ liệu máy",
         secWipeConfirm: "Xóa toàn bộ mã VIP, phiên đăng nhập, nhật ký hiện trường và tiến độ cục bộ trên thiết bị này?",
         secSyncedMsg: "✅ Đã mã hóa & đồng bộ thông tin đăng nhập vào Android Keystore AES-256-GCM!",
-        aiProLbl: "🧠 AI Pro Offline (Qwen3-1.7B v2 · Tùy chọn VIP)",
-        aiProDownload: "⬇️ Tải AI Pro v2 (~1.06 GB)",
+        aiProLbl: "🧠 AI Pro Offline (6 Ngôn ngữ · Tùy chọn VIP)",
+        aiProDownload: "⬇️ Tải gói AI Offline",
         aiProCancel: "⏹ Hủy tải",
         aiProDelete: "🗑️ Xóa model",
-        aiProDeleteConfirm: "Xóa gói model Qwen3-1.7B v2 Offline (~1.06 GB) để giải phóng bộ nhớ máy?",
+        aiProDeleteConfirm: "Xóa gói model AI Offline đã chọn để giải phóng bộ nhớ máy?",
         aiProToggleOn: "🧠 Offline Pro: BẬT",
         aiProToggleOff: "🧠 Offline Pro: TẮT",
-        aiProNotInstalled: "Tùy chọn chạy thẳng trên máy (0 mạng, tự gắn 2 thẻ KB đã kiểm chứng chống bịa số). Chỉ tải khi có Wi-Fi.",
+        aiProNotInstalled: "Chạy thẳng trên máy (0 mạng, tự gắn 2 thẻ KB đã kiểm chứng chống bịa số). Nên tải qua Wi-Fi.",
         aiProReady: "✅ Đã cài & xác thực SHA-256 · Sẵn sàng hỏi đáp khi mất mạng!",
-        aiProLowRam: "⚠️ Máy dưới 6 GB RAM — khuyến nghị dùng Tra nhanh Offline (1 MB) cho mượt.",
+        aiProLowRam: "⚠️ Máy dưới mức RAM khuyến nghị cho gói này — hãy chọn Standard 1.7B hoặc Tra nhanh Offline (1 MB).",
         aiProNeedVip: "Cần kích hoạt VIP để bật hội thoại Qwen3 Offline.",
         otaLbl: "Cập nhật Lab Offline (Hybrid OTA)",
         otaCheck: "🔄 Kiểm tra Lab mới",
@@ -385,16 +385,16 @@
       secWipeBtn: "🗑️ Erase Local Data",
       secWipeConfirm: "Erase all saved VIP keys, login tokens, field logs, and local progress from this device?",
       secSyncedMsg: "✅ Credentials encrypted & synced to Hardware Android Keystore (AES-256-GCM)!",
-      aiProLbl: "🧠 Offline AI Pro (Qwen3-1.7B v2 · Optional VIP)",
-      aiProDownload: "⬇️ Download AI Pro v2 (~1.06 GB)",
+      aiProLbl: "🧠 Offline AI Pro (6-Lang · Optional VIP)",
+      aiProDownload: "⬇️ Download Offline AI",
       aiProCancel: "⏹ Cancel",
       aiProDelete: "🗑️ Delete Model",
-      aiProDeleteConfirm: "Delete the Qwen3-1.7B v2 offline model (~1.06 GB) to free storage?",
+      aiProDeleteConfirm: "Delete the selected offline AI model to free device storage?",
       aiProToggleOn: "🧠 Offline Pro: ON",
       aiProToggleOff: "🧠 Offline Pro: OFF",
       aiProNotInstalled: "Optional on-device LLM (0 network, grounded in top-2 verified KB cards). Download on Wi-Fi.",
       aiProReady: "✅ Installed & SHA-256 verified · Ready for offline Q&A!",
-      aiProLowRam: "⚠️ Under 6 GB RAM — Instant Offline Router (1 MB) is recommended instead.",
+      aiProLowRam: "⚠️ Below recommended RAM for this tier — choose Standard 1.7B or Instant Offline Router (1 MB).",
       aiProNeedVip: "Activate VIP to enable Offline Qwen3 chat.",
       otaLbl: "Offline Lab Sync (Hybrid OTA)",
       otaCheck: "🔄 Check for New Labs",
@@ -1004,6 +1004,10 @@
 
       '<div class="wt-set-group">' +
         '<div class="wt-set-label">' + t.aiProLbl + '</div>' +
+        '<div class="wt-set-actions-grid cols-2" id="wt-set-aipro-tiers" style="margin-bottom:8px;">' +
+          '<button type="button" class="wt-set-pill wt-set-pill-block active" data-aipro-tier="standard">⚡ Standard 1.7B · 1.05 GB</button>' +
+          '<button type="button" class="wt-set-pill wt-set-pill-block" data-aipro-tier="ultra">🏆 Ultra 4B · 2.38 GB (100%)</button>' +
+        '</div>' +
         '<div class="wt-set-meta" id="wt-set-aipro-meta" style="margin-bottom:9px;">' + t.aiProNotInstalled + '</div>' +
         '<div id="wt-set-aipro-bar-wrap" style="display:none;width:100%;height:7px;border-radius:999px;background:rgba(148,163,184,0.22);overflow:hidden;margin:6px 0;">' +
           '<div id="wt-set-aipro-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#10b981);transition:width .25s ease;"></div>' +
@@ -1017,7 +1021,7 @@
 
       '<div class="wt-set-group">' +
         '<div class="wt-set-label">' + t.otaLbl + '</div>' +
-        '<div class="wt-set-meta" id="wt-set-ota-meta" style="margin-bottom:9px;">WaterTech Mobile v2.3.15 · Hybrid OTA</div>' +
+        '<div class="wt-set-meta" id="wt-set-ota-meta" style="margin-bottom:9px;">WaterTech Mobile v2.4.3 · Hybrid OTA</div>' +
         '<div class="wt-set-actions-grid cols-2">' +
           '<button type="button" class="wt-set-action" id="wt-set-ota-check">' + t.otaCheck + '</button>' +
           '<button type="button" class="wt-set-action secondary" id="wt-set-ota-reset">' + t.otaReset + '</button>' +
@@ -1275,11 +1279,11 @@
         var inv = null;
         if (tw.__TAURI__ && tw.__TAURI__.core && typeof tw.__TAURI__.core.invoke === "function") inv = tw.__TAURI__.core.invoke;
         else if (tw.__TAURI_INTERNALS__ && typeof tw.__TAURI_INTERNALS__.invoke === "function") inv = tw.__TAURI_INTERNALS__.invoke;
-        if (!inv) { cb("2.3.15"); return; }
+        if (!inv) { cb("2.4.3"); return; }
         Promise.resolve(inv("app_info", {})).then(function (info) {
-          cb((info && info.version) ? String(info.version) : "2.3.15");
-        }).catch(function () { cb("2.3.15"); });
-      } catch (_) { cb("2.3.15"); }
+          cb((info && info.version) ? String(info.version) : "2.4.3");
+        }).catch(function () { cb("2.4.3"); });
+      } catch (_) { cb("2.4.3"); }
     }
 
     function paintOtaStatus(st) {
@@ -1333,14 +1337,16 @@
       });
     }
 
-    // ── Offline AI Pro (WaterTech Qwen3-1.7B v2 Q4_K_M + RAG) Settings Card ──
+    // ── Offline AI Pro (Dual-Tier: Standard 1.7B + Ultra 4B 100% 6-Lang) Settings Card ──
     var aiProMeta = sheet.querySelector("#wt-set-aipro-meta");
     var aiProBarWrap = sheet.querySelector("#wt-set-aipro-bar-wrap");
     var aiProBar = sheet.querySelector("#wt-set-aipro-bar");
     var aiProDl = sheet.querySelector("#wt-set-aipro-dl");
     var aiProToggle = sheet.querySelector("#wt-set-aipro-toggle");
     var aiProDel = sheet.querySelector("#wt-set-aipro-del");
+    var aiProTierWrap = sheet.querySelector("#wt-set-aipro-tiers");
     var aiProApi = (window.top && window.top.WaterTechOfflinePro) || window.WaterTechOfflinePro;
+    var selectedAiTier = "standard";
 
     function isAiProEnabled() {
       try { return localStorage.getItem("wt_offline_pro_enabled_v1") !== "0"; } catch (_) { return true; }
@@ -1349,16 +1355,70 @@
       try { localStorage.setItem("wt_offline_pro_enabled_v1", on ? "1" : "0"); } catch (_) {}
     }
 
+    function getTierObj(st, tier) {
+      if (st && Array.isArray(st.tiers) && st.tiers.length) {
+        for (var i = 0; i < st.tiers.length; i++) {
+          if (st.tiers[i] && st.tiers[i].tier === tier) return st.tiers[i];
+        }
+        return st.tiers[0];
+      }
+      return st ? {
+        tier: "standard",
+        label: st.model_label || "Qwen3-1.7B (6-Lang)",
+        installed: Boolean(st.installed),
+        downloading: Boolean(st.downloading),
+        downloaded_bytes: Number(st.downloaded_bytes || 0),
+        total_bytes: Number(st.total_bytes || 1107414624),
+        min_ram_mb: 5400,
+        ram_ok: Boolean(st.ram_ok),
+        parts_count: 1
+      } : null;
+    }
+
     function paintAiPro(st) {
       if (!aiProMeta || !aiProDl || !aiProToggle || !aiProDel) return;
-      window.__WT_AIPRO_INSTALLED__ = Boolean(st && st.installed);
+      var anyInstalled = Boolean(st && (st.installed || (Array.isArray(st.tiers) && st.tiers.some(function (x) { return x && x.installed; }))));
+      window.__WT_AIPRO_INSTALLED__ = anyInstalled;
       if (!st) {
+        if (aiProTierWrap) aiProTierWrap.style.display = "none";
         aiProMeta.textContent = "ℹ️ Native Android/iOS required.";
         aiProDl.style.display = "none";
         return;
       }
-      var ramTxt = st.total_ram_mb > 0 ? (" · RAM " + (st.total_ram_mb / 1024).toFixed(1) + " GB" + (st.ram_ok ? " ✓" : " ⚠️")) : "";
-      if (st.installed) {
+      var hasDualTier = Array.isArray(st.tiers) && st.tiers.length > 1;
+      if (aiProTierWrap) {
+        aiProTierWrap.style.display = hasDualTier ? "" : "none";
+      }
+      if (hasDualTier) {
+        selectedAiTier = st.downloading_tier || st.active_tier || selectedAiTier || "standard";
+      } else {
+        selectedAiTier = "standard";
+      }
+      if (aiProTierWrap && hasDualTier) {
+        aiProTierWrap.querySelectorAll("[data-aipro-tier]").forEach(function (btn) {
+          var tk = btn.getAttribute("data-aipro-tier");
+          var tobj = getTierObj(st, tk);
+          btn.classList.toggle("active", tk === selectedAiTier);
+          var mark = (tobj && tobj.installed) ? " ✓" : "";
+          if (tk === "ultra") {
+            btn.textContent = "🏆 Ultra 4B · 2.38 GB" + mark;
+          } else {
+            btn.textContent = "⚡ Standard 1.7B · 1.05 GB" + mark;
+          }
+        });
+      }
+
+      var cur = getTierObj(st, selectedAiTier) || st;
+      var sizeGb = cur.total_bytes > 0 ? (cur.total_bytes / 1073741824).toFixed(2) + " GB" : "1.05 GB";
+      var minRamGb = cur.min_ram_mb >= 7000 ? "8 GB" : "6 GB";
+      var ramTxt = st.total_ram_mb > 0
+        ? (" · RAM " + (st.total_ram_mb / 1024).toFixed(1) + " GB" + (cur.ram_ok ? " ✓" : (" ⚠️ ≥" + minRamGb)))
+        : "";
+      var dlLbl = curLang.startsWith("vi")
+        ? ("⬇️ Tải " + (selectedAiTier === "ultra" ? "Ultra 4B" : "Standard 1.7B") + " (" + sizeGb + ")")
+        : ("⬇️ Download " + (selectedAiTier === "ultra" ? "Ultra 4B" : "Standard 1.7B") + " (" + sizeGb + ")");
+
+      if (cur.installed) {
         aiProBarWrap.style.display = "none";
         aiProDl.style.display = "none";
         aiProToggle.style.display = "";
@@ -1366,30 +1426,54 @@
         var en = isAiProEnabled();
         aiProToggle.textContent = en ? t.aiProToggleOn : t.aiProToggleOff;
         aiProToggle.className = "wt-set-action " + (en ? "" : "secondary");
-        aiProMeta.textContent = t.aiProReady + ramTxt + (isVip ? "" : (" · " + t.aiProNeedVip));
-      } else if (st.downloading) {
+        aiProMeta.textContent = t.aiProReady + " (" + (cur.label || selectedAiTier) + ")" + ramTxt + (isVip ? "" : (" · " + t.aiProNeedVip));
+      } else if (cur.downloading || (st.downloading && (!st.downloading_tier || st.downloading_tier === selectedAiTier))) {
         aiProBarWrap.style.display = "";
         aiProDl.style.display = "";
         aiProDl.textContent = t.aiProCancel;
         aiProDl.className = "wt-set-action secondary";
         aiProToggle.style.display = "none";
         aiProDel.style.display = "none";
-        var pct = st.total_bytes > 0 ? Math.min(100, (st.downloaded_bytes / st.total_bytes) * 100) : 0;
+        var pct = cur.total_bytes > 0 ? Math.min(100, (cur.downloaded_bytes / cur.total_bytes) * 100) : 0;
         aiProBar.style.width = pct.toFixed(1) + "%";
-        aiProMeta.textContent = "⏳ " + pct.toFixed(1) + "% (" + (st.downloaded_bytes / 1048576).toFixed(0) + " / " + (st.total_bytes / 1048576).toFixed(0) + " MB)" + ramTxt;
+        aiProMeta.textContent = "⏳ " + pct.toFixed(1) + "% (" + (cur.downloaded_bytes / 1048576).toFixed(0) + " / " + (cur.total_bytes / 1048576).toFixed(0) + " MB)" + ramTxt;
       } else {
-        var partial = st.downloaded_bytes > 0 ? (" · ⏸ " + (st.downloaded_bytes / 1048576).toFixed(0) + " MB") : "";
-        aiProBarWrap.style.display = st.downloaded_bytes > 0 ? "" : "none";
-        if (st.downloaded_bytes > 0 && st.total_bytes > 0) {
-          aiProBar.style.width = Math.min(100, (st.downloaded_bytes / st.total_bytes) * 100).toFixed(1) + "%";
+        var partial = cur.downloaded_bytes > 0 ? (" · ⏸ " + (cur.downloaded_bytes / 1048576).toFixed(0) + " MB") : "";
+        aiProBarWrap.style.display = cur.downloaded_bytes > 0 ? "" : "none";
+        if (cur.downloaded_bytes > 0 && cur.total_bytes > 0) {
+          aiProBar.style.width = Math.min(100, (cur.downloaded_bytes / cur.total_bytes) * 100).toFixed(1) + "%";
         }
         aiProDl.style.display = "";
-        aiProDl.textContent = t.aiProDownload;
+        aiProDl.textContent = dlLbl;
         aiProDl.className = "wt-set-action";
         aiProToggle.style.display = "none";
-        aiProDel.style.display = st.downloaded_bytes > 0 ? "" : "none";
-        aiProMeta.textContent = (st.ram_ok ? t.aiProNotInstalled : t.aiProLowRam) + ramTxt + partial;
+        aiProDel.style.display = cur.downloaded_bytes > 0 ? "" : "none";
+        var tierHint = selectedAiTier === "ultra"
+          ? (curLang.startsWith("vi")
+            ? "Độ chính xác 192/192 (100%) trên 6 ngôn ngữ · tải nối tiếp 2 phần chống đứt mạng · khuyến nghị RAM ≥ 8 GB."
+            : "192/192 (100%) across 6 languages · resumable 2-part download · recommended RAM ≥ 8 GB.")
+          : t.aiProNotInstalled;
+        aiProMeta.textContent = (cur.ram_ok ? tierHint : t.aiProLowRam) + ramTxt + partial;
       }
+    }
+
+    if (aiProTierWrap && aiProApi) {
+      aiProTierWrap.querySelectorAll("[data-aipro-tier]").forEach(function (btn) {
+        btn.addEventListener("click", async function () {
+          var nextTier = btn.getAttribute("data-aipro-tier") || "standard";
+          selectedAiTier = nextTier;
+          try {
+            if (typeof aiProApi.selectTier === "function") {
+              var st = await aiProApi.selectTier(nextTier);
+              paintAiPro(st);
+              return;
+            }
+          } catch (err) {
+            if (aiProMeta) aiProMeta.textContent = "⚠️ " + String(err && err.message ? err.message : err);
+          }
+          aiProApi.status().then(paintAiPro).catch(function () {});
+        });
+      });
     }
 
     if (aiProApi && typeof aiProApi.status === "function") {
@@ -1435,7 +1519,7 @@
           aiProDl.className = "wt-set-action secondary";
           if (aiProBarWrap) aiProBarWrap.style.display = "";
           setAiProEnabled(true);
-          var doneSt = await aiProApi.download();
+          var doneSt = await aiProApi.download(selectedAiTier);
           paintAiPro(doneSt);
         } catch (err) {
           if (aiProMeta) aiProMeta.textContent = "⚠️ " + String(err && err.message ? err.message : err);
@@ -1453,7 +1537,7 @@
       aiProDel.addEventListener("click", async function () {
         if (!window.confirm(t.aiProDeleteConfirm)) return;
         try {
-          var st = await aiProApi.deleteModel();
+          var st = await aiProApi.deleteModel(selectedAiTier);
           paintAiPro(st);
         } catch (err) {
           if (aiProMeta) aiProMeta.textContent = "⚠️ " + String(err);
@@ -1472,10 +1556,14 @@
         name_vi: "Chẩn đoán ảnh Hiện trường Offline", name_en: "Offline Field Photo Diagnostics",
         note_vi: "Nhận diện nhanh bùn trương nở, bùn nổi, bọt Nocardia, nước đục & bình SV30 ngay cả khi không có sóng. Tự cảnh báo nếu ảnh mờ hoặc thiếu sáng.",
         note_en: "Instant offline triage for bulking, rising sludge, Nocardia foam, turbidity & SV30 jars. Flags unclear photos for manual verification." },
-      { id: "llm_qwen3_17b_v2", kind: "llm", status: "available", integrated: true, size_mb: 1056.1, min_ram_mb: 5400, min_free_storage_mb: 1500, min_big_cores: 2,
-        name_vi: "Trợ lý AI Kỹ thuật Offline (Bản Pro)", name_en: "Offline Engineering AI Tutor (Pro)",
-        note_vi: "Tra cứu & phân tích sự cố xử lý nước ngay dưới hầm bơm, phòng máy hoặc trạm xa không có 4G/Wi-Fi.",
-        note_en: "Analyze wastewater & hydraulic issues with zero signal (pump pits, blower rooms, remote plants)." },
+      { id: "llm_qwen3_17b_v2", kind: "llm", tier: "standard", status: "available", integrated: true, size_mb: 1056.1, min_ram_mb: 5400, min_free_storage_mb: 1500, min_big_cores: 2,
+        name_vi: "AI Kỹ thuật Offline — Standard 1.7B (6 ngôn ngữ)", name_en: "Offline Engineering AI — Standard 1.7B (6-Lang)",
+        note_vi: "Gọn nhẹ (1.05 GB), tốc độ nhanh trên máy RAM 6 GB+. Tra cứu & phân tích sự cố xử lý nước ngay dưới hầm bơm không có sóng.",
+        note_en: "Fast & compact (1.05 GB) for 6 GB+ RAM devices. Grounded 6-language troubleshooting with zero signal." },
+      { id: "llm_qwen3_4b_v1", kind: "llm", tier: "ultra", status: "available", integrated: true, size_mb: 2381.6, min_ram_mb: 7400, min_free_storage_mb: 3000, min_big_cores: 2,
+        name_vi: "AI Kỹ thuật Offline — Ultra 4B (100% 6 ngôn ngữ)", name_en: "Offline Engineering AI — Ultra 4B (100% 6-Lang)",
+        note_vi: "Độ chính xác tuyệt đối 192/192 (100%) trên cả 6 ngôn ngữ EN/VI/ES/JA/ZH/AR. Dành cho máy RAM ≥ 8 GB (tải nối tiếp 2 phần chống đứt mạng, xác thực SHA-256).",
+        note_en: "192/192 (100.0%) held-out faithfulness across all 6 languages. Recommended for 8 GB+ RAM devices (resumable 2-part SHA-256 download)." },
       { id: "voice_stt_vi", kind: "stt", lang: "vi", engine: "transducer", status: "available", integrated: true, size_mb: 32.3, min_ram_mb: 4096, min_free_storage_mb: 150, min_big_cores: 2,
         name_vi: "Giọng nói Offline — Tiếng Việt (VI)", name_en: "Offline Voice — Vietnamese (VI)",
         note_vi: "Nhận diện giọng nói tiếng Việt offline tốc độ cao — rảnh tay trao đổi khi đang vận hành trạm.",
@@ -1504,7 +1592,7 @@
   };
 
   function fetchOfflinePackCatalog() {
-    return fetch("assets/models/offline_packages.json?v=3", { cache: "no-store" })
+    return fetch("assets/models/offline_packages.json?v=4", { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
       .then(function (d) { return (d && Array.isArray(d.packs) && d.packs.length) ? d : OFFLINE_PACKS_FALLBACK; })
       .catch(function () { return OFFLINE_PACKS_FALLBACK; });
@@ -1640,11 +1728,21 @@
       sttPacks.forEach(function (p) {
         if (voiceMap[p.id] && voiceMap[p.id].downloading) downloadingPack = p;
       });
+      function isLlmPackInstalled(p) {
+        if (!llm || p.kind !== "llm") return false;
+        var tier = p.tier || (p.id === "llm_qwen3_4b_v1" ? "ultra" : "standard");
+        if (Array.isArray(llm.tiers)) {
+          for (var ti = 0; ti < llm.tiers.length; ti++) {
+            if (llm.tiers[ti] && llm.tiers[ti].tier === tier) return Boolean(llm.tiers[ti].installed);
+          }
+        }
+        return tier === "standard" && Boolean(llm.installed);
+      }
       allPacks.forEach(function (p) {
         var ev = evaluate(p, caps, native);
         eligMap[p.id] = ev;
         var vp = p.kind === "stt" ? voiceMap[p.id] : null;
-        var isInstalled = (p.id === "llm_qwen3_17b_v2" && llm && llm.installed) || Boolean(vp && vp.installed);
+        var isInstalled = isLlmPackInstalled(p) || Boolean(vp && vp.installed);
         if (ev.ok && p.status === "available" && !isInstalled) {
           if (p.kind !== "stt" || p.id === activeSttPackId) suggestedAvail.push(p);
         } else if (ev.ok && p.status === "planned") {
@@ -1661,7 +1759,7 @@
 
       function renderStandardCard(p) {
         var ev = eligMap[p.id];
-        var installed = (p.id === "llm_qwen3_17b_v2" && llm && llm.installed);
+        var installed = isLlmPackInstalled(p);
         var badge = p.status === "bundled" ? t.packsBundled
           : (installed ? t.packsInstalled : (p.status === "available" ? t.packsAvailable : t.packsPlanned));
         var icon = p.kind === "tts" ? "🔊" : (p.kind === "llm" ? "🧠" : "📷");
@@ -1677,7 +1775,7 @@
           '<div class="wt-pack-meta">' + esc(reqMeta.join(" · ")) + '</div>' +
           '<div class="wt-pack-note">' + esc(txt(p, "note")) + '</div>' +
           '<div class="wt-pack-state ' + (ev.ok ? "ok" : "warn") + '">' + esc(stateTxt) + '</div>' +
-          (p.id === "llm_qwen3_17b_v2" ? '<div class="wt-pack-meta">' + esc(t.packsAiHint) + '</div>' : '') +
+          (p.kind === "llm" ? '<div class="wt-pack-meta">' + esc(t.packsAiHint) + '</div>' : '') +
           '</article>';
       }
 

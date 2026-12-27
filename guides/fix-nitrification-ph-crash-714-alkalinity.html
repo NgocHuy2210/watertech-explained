@@ -7,6 +7,9 @@
   <meta name="color-scheme" content="dark light" />
   <title>Why Nitrification Crashes pH (The 7.14 Alkalinity Rule) &amp; NaHCO₃ Dosing Fix | WaterTech Explained</title>
   <link rel="canonical" href="https://watertechexplained.tech/guides/fix-nitrification-ph-crash-714-alkalinity.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/guides/fix-nitrification-ph-crash-714-alkalinity.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/guides/es/fix-nitrification-ph-crash-714-alkalinity.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/guides/fix-nitrification-ph-crash-714-alkalinity.html" />
   <meta name="description" content="Understand why converting 1 mg/L NH₄⁺-N consumes 7.14 mg/L CaCO₃ alkalinity, why pH crashes stop nitrification below pH 6.5, and how to calculate NaHCO₃ or anoxic alkalinity recovery." />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="WaterTech Explained" />
@@ -24,7 +27,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <script src="../assets/theme.js?v=10"></script>
   <link rel="stylesheet" href="../tools/calc_common.css?v=3" />
-  <link rel="stylesheet" href="guides_common.css?v=2" />
+  <link rel="stylesheet" href="guides_common.css?v=3" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "name": "Why Nitrification Crashes pH (The 7.14 Alkalinity Rule) & NaHCO₃ Dosing Fix", "description": "Understand why converting 1 mg/L NH₄⁺-N consumes 7.14 mg/L CaCO₃ alkalinity, why pH crashes stop nitrification below pH 6.5, and how to calculate NaHCO₃ or anoxic alkalinity recovery.", "url": "https://watertechexplained.tech/guides/fix-nitrification-ph-crash-714-alkalinity.html", "step": [{"@type": "HowToStep", "position": 1, "name": "Check Effluent Alkalinity Before pH Drops", "text": "Alkalinity is the shock absorber of pH. Once effluent alkalinity drops below 50 mg/L as CaCO₃, pH plummets rapidly from 7.0 down to 5.5–6.0 within hours."}, {"@type": "HowToStep", "position": 2, "name": "Run the 7.14 Balance Calculation", "text": "Multiply nitrified NH₄⁺-N (mg/L) × 7.14 to find alkalinity destroyed. Subtract 3.57 × denitrified NO₃⁻-N if an Anoxic zone is active. Always maintain ≥ 70–80 mg/L CaCO₃ residual."}, {"@type": "HowToStep", "position": 3, "name": "Size Chemical Alkalinity Dosing Accurately", "text": "To add 1 mg/L CaCO₃ alkalinity: dose 1.68 mg/L Sodium Bicarbonate (NaHCO₃, safest, self-buffering near pH 8.3) or 1.06 mg/L Soda Ash (Na₂CO₃) or 0.80 mg/L NaOH (risk of pH overshoot)."}, {"@type": "HowToStep", "position": 4, "name": "Turn On / Boost Pre-Anoxic Denitrification (Free 50% Credit)", "text": "Every 1 mg/L NO₃⁻-N denitrified in the Anoxic zone returns 3.57 mg/L CaCO₃ alkalinity — cutting chemical sodium bicarbonate bills by up to 40–50% permanently."}, {"@type": "HowToStep", "position": 5, "name": "Check Soft Water / High-Ammonia Streams (Hospital, Centrate, Landfill)", "text": "Soft municipal water (< 120 mg/L Alk) or high-NH₄⁺ streams (> 60 mg/L, e.g., hospitals or dewatering centrate) almost ALWAYS run out of alkalinity without dedicated dosing."}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Troubleshooting Guides", "item": "https://watertechexplained.tech/guides/"}, {"@type": "ListItem", "position": 3, "name": "Why Nitrification Crashes pH (The 7.14 Alkalinity Rule) & NaHCO₃ Dosing Fix", "item": "https://watertechexplained.tech/guides/fix-nitrification-ph-crash-714-alkalinity.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "At what pH does nitrification stop?", "acceptedAnswer": {"@type": "Answer", "text": "Nitrification slows sharply below pH 6.8 (roughly 50% lost at pH 6.3) and nearly halts below pH 5.8–6.0."}}, {"@type": "Question", "name": "Why is NaHCO₃ preferred over NaOH for small/medium plants?", "acceptedAnswer": {"@type": "Answer", "text": "Sodium bicarbonate buffers naturally around pH 8.3 so an accidental pump overdose cannot push aeration pH to 10+ and kill biology like caustic soda (NaOH) can."}}, {"@type": "Question", "name": "How much alkalinity does Alum or Ferric Chloride destroy?", "acceptedAnswer": {"@type": "Answer", "text": "Commercial liquid alum consumes ~0.50 mg CaCO₃ per mg alum, and Ferric Chloride (FeCl₃) consumes ~0.93 mg CaCO₃ per mg FeCl₃ — always add this to your 7.14 budget."}}]}]}</script>
 </head>
 <body class="guides-page guides-detail" data-default-lang="en" data-guide-slug="fix-nitrification-ph-crash-714-alkalinity">
@@ -32,192 +35,191 @@
   <div class="topbar-inner">
     <div class="tb-group">
       <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
-      <a class="tb-pill" href="index.html"><span class="t-en">← All 29 Playbooks</span><span class="t-vi">← Tất cả 30 Cẩm nang</span></a>
-      <a class="tb-pill" href="../tools/index.html"><span class="t-en">🧮 30 Calculators</span><span class="t-vi">🧮 31 Công cụ tính</span></a>
-      <a class="tb-pill" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+      <a class="tb-pill" href="index.html"><span class="t-en" data-i18n="back_guides">← All 29 Playbooks</span><span class="t-vi">← Tất cả 30 Cẩm nang</span></a>
+      <a class="tb-pill" href="../tools/index.html"><span class="t-en" data-i18n="nav_calcs">🧮 30 Calculators</span><span class="t-vi">🧮 31 Công cụ tính</span></a>
+      <a class="tb-pill" href="../study_pack.html"><span class="t-en" data-i18n="nav_study">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
     </div>
     <div class="tb-group">
-      <button type="button" class="tb-pill" data-set-lang="en">EN</button>
-      <button type="button" class="tb-pill" data-set-lang="vi">VI</button>
-      <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
-      <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en" data-i18n="nav_theme">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
+      <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en" data-i18n="nav_builder">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
     </div>
   </div>
 </header>
 <main class="container">
   <nav class="breadcrumbs" aria-label="Breadcrumb">
-    <a href="../index.html"><span class="t-en">Home</span><span class="t-vi">Trang chủ</span></a> <span aria-hidden="true">/</span>
-    <a href="index.html"><span class="t-en">Troubleshooting Playbooks</span><span class="t-vi">Cẩm nang Xử lý Sự cố</span></a> <span aria-hidden="true">/</span>
-    <span><span class="t-en">NITRIFICATION &amp; CHEMISTRY</span><span class="t-vi">NITRAT HÓA &amp; ĐỘ KIỀM</span></span>
+    <a href="../index.html"><span class="t-en" data-i18n="crumb_home">Home</span><span class="t-vi">Trang chủ</span></a> <span aria-hidden="true">/</span>
+    <a href="index.html"><span class="t-en" data-i18n="crumb_guides">Troubleshooting Playbooks</span><span class="t-vi">Cẩm nang Xử lý Sự cố</span></a> <span aria-hidden="true">/</span>
+    <span><span class="t-en" data-g-detail="crumb_cat">NITRIFICATION &amp; CHEMISTRY</span><span class="t-vi">NITRAT HÓA &amp; ĐỘ KIỀM</span></span>
   </nav>
 
   <section class="hero-card">
-    <div class="hero-badge"><span class="t-en">● FIELD ENGINEERING PLAYBOOK · NITRIFICATION &amp; CHEMISTRY</span><span class="t-vi">● CẨM NANG KỸ THUẬT THỰC CHIẾN · NITRAT HÓA &amp; ĐỘ KIỀM</span></div>
-    <h1><span class="t-en">Why Nitrification Crashes pH (The 7.14 Alkalinity Rule) &amp; NaHCO₃ Dosing Fix</span><span class="t-vi">Tại Sao Nitrat Hóa Làm Tụt pH Bể Aerotank (Quy Tắc 7,14) &amp; Cách Châm Bù Kiềm</span></h1>
-    <p class="hero-sub"><span class="t-en">Understand why converting 1 mg/L NH₄⁺-N consumes 7.14 mg/L CaCO₃ alkalinity, why pH crashes stop nitrification below pH 6.5, and how to calculate NaHCO₃ or anoxic alkalinity recovery.</span><span class="t-vi">Giải thích bản chất quy tắc 7,14 mg CaCO₃ / mg NH₄⁺-N, vì sao tụt pH &lt; 6,5 làm tê liệt quá trình khử Amoni và cách tính chính xác lượng NaHCO₃ hoặc hồi kiềm bằng bể Anoxic.</span></p>
+    <div class="hero-badge"><span class="t-en" data-g-detail="badge">● FIELD ENGINEERING PLAYBOOK · NITRIFICATION &amp; CHEMISTRY</span><span class="t-vi">● CẨM NANG KỸ THUẬT THỰC CHIẾN · NITRAT HÓA &amp; ĐỘ KIỀM</span></div>
+    <h1><span class="t-en" data-g-detail="title">Why Nitrification Crashes pH (The 7.14 Alkalinity Rule) &amp; NaHCO₃ Dosing Fix</span><span class="t-vi">Tại Sao Nitrat Hóa Làm Tụt pH Bể Aerotank (Quy Tắc 7,14) &amp; Cách Châm Bù Kiềm</span></h1>
+    <p class="hero-sub"><span class="t-en" data-g-detail="desc">Understand why converting 1 mg/L NH₄⁺-N consumes 7.14 mg/L CaCO₃ alkalinity, why pH crashes stop nitrification below pH 6.5, and how to calculate NaHCO₃ or anoxic alkalinity recovery.</span><span class="t-vi">Giải thích bản chất quy tắc 7,14 mg CaCO₃ / mg NH₄⁺-N, vì sao tụt pH &lt; 6,5 làm tê liệt quá trình khử Amoni và cách tính chính xác lượng NaHCO₃ hoặc hồi kiềm bằng bể Anoxic.</span></p>
     <div class="guide-kpi-grid"><div class="guide-kpi">
-  <div class="guide-kpi-lbl"><span class="t-en">Alk Consumed</span><span class="t-vi">Kiềm tiêu thụ</span></div>
+  <div class="guide-kpi-lbl"><span class="t-en" data-g-detail="kpi_0">Alk Consumed</span><span class="t-vi">Kiềm tiêu thụ</span></div>
   <div class="guide-kpi-val">7.14 mg/mg NH₄-N</div>
 </div>
 <div class="guide-kpi">
-  <div class="guide-kpi-lbl"><span class="t-en">Anoxic Credit</span><span class="t-vi">Hồi kiềm Anoxic</span></div>
+  <div class="guide-kpi-lbl"><span class="t-en" data-g-detail="kpi_1">Anoxic Credit</span><span class="t-vi">Hồi kiềm Anoxic</span></div>
   <div class="guide-kpi-val">+3.57 mg/mg NO₃-N</div>
 </div>
 <div class="guide-kpi">
-  <div class="guide-kpi-lbl"><span class="t-en">Residual Safety</span><span class="t-vi">Kiềm dư an toàn</span></div>
+  <div class="guide-kpi-lbl"><span class="t-en" data-g-detail="kpi_2">Residual Safety</span><span class="t-vi">Kiềm dư an toàn</span></div>
   <div class="guide-kpi-val">≥ 60 – 80 mg/L</div>
 </div>
 <div class="guide-kpi">
-  <div class="guide-kpi-lbl"><span class="t-en">Target pH</span><span class="t-vi">pH bể hiếu khí</span></div>
+  <div class="guide-kpi-lbl"><span class="t-en" data-g-detail="kpi_3">Target pH</span><span class="t-vi">pH bể hiếu khí</span></div>
   <div class="guide-kpi-val">6.8 – 7.6</div>
 </div></div>
     <nav class="guide-toc" aria-label="Quick section jump">
-      <a href="#sec-checklist"><span class="t-en">✅ 5-Step Checklist</span><span class="t-vi">✅ Checklist 5 Bước</span></a>
-      <a href="#sec-matrix"><span class="t-en">🔎 Diagnostic Matrix</span><span class="t-vi">🔎 Ma Trận Chẩn Đoán</span></a>
-      <a href="#sec-case"><span class="t-en">📋 Worked Case Study</span><span class="t-vi">📋 Công Trình Thực Tế</span></a>
-      <a href="#sec-faq"><span class="t-en">❓ Field &amp; Exam FAQs</span><span class="t-vi">❓ Câu Hỏi Thường Gặp</span></a>
-      <a href="../simulations/alkalinity_nitrification_lab.html"><span class="t-en">▶ Launch 60fps Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a href="#sec-checklist"><span class="t-en" data-i18n="toc_checklist">✅ 5-Step Checklist</span><span class="t-vi">✅ Checklist 5 Bước</span></a>
+      <a href="#sec-matrix"><span class="t-en" data-i18n="toc_matrix">🔎 Diagnostic Matrix</span><span class="t-vi">🔎 Ma Trận Chẩn Đoán</span></a>
+      <a href="#sec-case"><span class="t-en" data-i18n="toc_case">📋 Worked Case Study</span><span class="t-vi">📋 Công Trình Thực Tế</span></a>
+      <a href="#sec-faq"><span class="t-en" data-i18n="toc_faq">❓ Field &amp; Exam FAQs</span><span class="t-vi">❓ Câu Hỏi Thường Gặp</span></a>
+      <a href="../simulations/alkalinity_nitrification_lab.html"><span class="t-en" data-i18n="toc_lab">▶ Launch 60fps Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
     </nav>
   </section>
 
   <section class="content-section" id="sec-checklist">
     <div class="checklist-head">
-      <h2 style="margin:0;"><span class="t-en">✅ Interactive 5-Step Field Diagnostic Checklist</span><span class="t-vi">✅ Checklist 5 Bước Chẩn Đoán &amp; Khắc Phục Ngoài Trạm</span></h2>
+      <h2 style="margin:0;"><span class="t-en" data-i18n="checklist_h2">✅ Interactive 5-Step Field Diagnostic Checklist</span><span class="t-vi">✅ Checklist 5 Bước Chẩn Đoán &amp; Khắc Phục Ngoài Trạm</span></h2>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <span id="guide-chk-count" style="font:700 12.5px var(--mono);color:var(--ok);">0 / 5</span>
-        <button type="button" class="btn-sec" id="guide-chk-reset" style="min-height:36px;padding:5px 11px;font-size:12px;"><span class="t-en">↺ Reset</span><span class="t-vi">↺ Làm lại</span></button>
+        <button type="button" class="btn-sec" id="guide-chk-reset" style="min-height:36px;padding:5px 11px;font-size:12px;"><span class="t-en" data-i18n="checklist_reset">↺ Reset</span><span class="t-vi">↺ Làm lại</span></button>
       </div>
     </div>
     <progress class="guide-prog" id="guide-chk-prog" max="5" value="0" aria-label="Troubleshooting checklist progress"></progress>
     <div class="step-list"><label class="step-item" for="step-1">
   <input class="step-chk" type="checkbox" id="step-1" />
   <div>
-    <div class="step-title"><span class="step-num">1</span><span class="t-en">Check Effluent Alkalinity Before pH Drops</span><span class="t-vi">Đo Độ kiềm đầu ra trước khi chờ pH sập</span></div>
-    <p class="step-desc"><span class="t-en">Alkalinity is the shock absorber of pH. Once effluent alkalinity drops below 50 mg/L as CaCO₃, pH plummets rapidly from 7.0 down to 5.5–6.0 within hours.</span><span class="t-vi">Độ kiềm là lớp đệm bảo vệ pH. Khi độ kiềm đầu ra tụt xuống dưới 50 mg/L CaCO₃, pH sẽ rơi tự do từ 7,0 xuống 5,5–6,0 chỉ trong vài giờ, làm chết đứng quá trình Nitrat hóa.</span></p>
+    <div class="step-title"><span class="step-num">1</span><span class="t-en" data-g-detail="step_t_0">Check Effluent Alkalinity Before pH Drops</span><span class="t-vi">Đo Độ kiềm đầu ra trước khi chờ pH sập</span></div>
+    <p class="step-desc"><span class="t-en" data-g-detail="step_d_0">Alkalinity is the shock absorber of pH. Once effluent alkalinity drops below 50 mg/L as CaCO₃, pH plummets rapidly from 7.0 down to 5.5–6.0 within hours.</span><span class="t-vi">Độ kiềm là lớp đệm bảo vệ pH. Khi độ kiềm đầu ra tụt xuống dưới 50 mg/L CaCO₃, pH sẽ rơi tự do từ 7,0 xuống 5,5–6,0 chỉ trong vài giờ, làm chết đứng quá trình Nitrat hóa.</span></p>
   </div>
 </label>
 <label class="step-item" for="step-2">
   <input class="step-chk" type="checkbox" id="step-2" />
   <div>
-    <div class="step-title"><span class="step-num">2</span><span class="t-en">Run the 7.14 Balance Calculation</span><span class="t-vi">Tính cân bằng kiềm theo quy tắc 7,14</span></div>
-    <p class="step-desc"><span class="t-en">Multiply nitrified NH₄⁺-N (mg/L) × 7.14 to find alkalinity destroyed. Subtract 3.57 × denitrified NO₃⁻-N if an Anoxic zone is active. Always maintain ≥ 70–80 mg/L CaCO₃ residual.</span><span class="t-vi">Kiềm tiêu thụ = 7,14 × (NH₄⁺-N bị nitrat hóa). Nếu có bể Anoxic khử Nitrat thì được hoàn trả +3,57 × (NO₃⁻-N bị khử). Phải luôn giữ độ kiềm dư đầu ra ≥ 70–80 mg/L CaCO₃.</span></p>
+    <div class="step-title"><span class="step-num">2</span><span class="t-en" data-g-detail="step_t_1">Run the 7.14 Balance Calculation</span><span class="t-vi">Tính cân bằng kiềm theo quy tắc 7,14</span></div>
+    <p class="step-desc"><span class="t-en" data-g-detail="step_d_1">Multiply nitrified NH₄⁺-N (mg/L) × 7.14 to find alkalinity destroyed. Subtract 3.57 × denitrified NO₃⁻-N if an Anoxic zone is active. Always maintain ≥ 70–80 mg/L CaCO₃ residual.</span><span class="t-vi">Kiềm tiêu thụ = 7,14 × (NH₄⁺-N bị nitrat hóa). Nếu có bể Anoxic khử Nitrat thì được hoàn trả +3,57 × (NO₃⁻-N bị khử). Phải luôn giữ độ kiềm dư đầu ra ≥ 70–80 mg/L CaCO₃.</span></p>
   </div>
 </label>
 <label class="step-item" for="step-3">
   <input class="step-chk" type="checkbox" id="step-3" />
   <div>
-    <div class="step-title"><span class="step-num">3</span><span class="t-en">Size Chemical Alkalinity Dosing Accurately</span><span class="t-vi">Chọn đúng hóa chất &amp; hệ số quy đổi bù kiềm</span></div>
-    <p class="step-desc"><span class="t-en">To add 1 mg/L CaCO₃ alkalinity: dose 1.68 mg/L Sodium Bicarbonate (NaHCO₃, safest, self-buffering near pH 8.3) or 1.06 mg/L Soda Ash (Na₂CO₃) or 0.80 mg/L NaOH (risk of pH overshoot).</span><span class="t-vi">Để tăng 1 mg/L độ kiềm CaCO₃ cần: 1,68 mg/L NaHCO₃ (an toàn nhất, không bao giờ vọt pH &gt; 8,4), hoặc 1,06 mg/L Na₂CO₃ (Soda), hoặc 0,80 mg/L NaOH (rẻ nhưng dễ gây sốc pH cục bộ).</span></p>
+    <div class="step-title"><span class="step-num">3</span><span class="t-en" data-g-detail="step_t_2">Size Chemical Alkalinity Dosing Accurately</span><span class="t-vi">Chọn đúng hóa chất &amp; hệ số quy đổi bù kiềm</span></div>
+    <p class="step-desc"><span class="t-en" data-g-detail="step_d_2">To add 1 mg/L CaCO₃ alkalinity: dose 1.68 mg/L Sodium Bicarbonate (NaHCO₃, safest, self-buffering near pH 8.3) or 1.06 mg/L Soda Ash (Na₂CO₃) or 0.80 mg/L NaOH (risk of pH overshoot).</span><span class="t-vi">Để tăng 1 mg/L độ kiềm CaCO₃ cần: 1,68 mg/L NaHCO₃ (an toàn nhất, không bao giờ vọt pH &gt; 8,4), hoặc 1,06 mg/L Na₂CO₃ (Soda), hoặc 0,80 mg/L NaOH (rẻ nhưng dễ gây sốc pH cục bộ).</span></p>
   </div>
 </label>
 <label class="step-item" for="step-4">
   <input class="step-chk" type="checkbox" id="step-4" />
   <div>
-    <div class="step-title"><span class="step-num">4</span><span class="t-en">Turn On / Boost Pre-Anoxic Denitrification (Free 50% Credit)</span><span class="t-vi">Tận dụng bể Anoxic để thu hồi 50% độ kiềm miễn phí</span></div>
-    <p class="step-desc"><span class="t-en">Every 1 mg/L NO₃⁻-N denitrified in the Anoxic zone returns 3.57 mg/L CaCO₃ alkalinity — cutting chemical sodium bicarbonate bills by up to 40–50% permanently.</span><span class="t-vi">Mỗi 1 mg/L NO₃⁻-N khử thành N₂ tại bể Anoxic trả lại 3,57 mg/L CaCO₃, giúp cắt giảm ngay 35–50% chi phí mua NaHCO₃ hàng tháng.</span></p>
+    <div class="step-title"><span class="step-num">4</span><span class="t-en" data-g-detail="step_t_3">Turn On / Boost Pre-Anoxic Denitrification (Free 50% Credit)</span><span class="t-vi">Tận dụng bể Anoxic để thu hồi 50% độ kiềm miễn phí</span></div>
+    <p class="step-desc"><span class="t-en" data-g-detail="step_d_3">Every 1 mg/L NO₃⁻-N denitrified in the Anoxic zone returns 3.57 mg/L CaCO₃ alkalinity — cutting chemical sodium bicarbonate bills by up to 40–50% permanently.</span><span class="t-vi">Mỗi 1 mg/L NO₃⁻-N khử thành N₂ tại bể Anoxic trả lại 3,57 mg/L CaCO₃, giúp cắt giảm ngay 35–50% chi phí mua NaHCO₃ hàng tháng.</span></p>
   </div>
 </label>
 <label class="step-item" for="step-5">
   <input class="step-chk" type="checkbox" id="step-5" />
   <div>
-    <div class="step-title"><span class="step-num">5</span><span class="t-en">Check Soft Water / High-Ammonia Streams (Hospital, Centrate, Landfill)</span><span class="t-vi">Cảnh giác đặc biệt với nước thải Amoni cao (Bệnh viện, Nước rỉ rác, Nước ép bùn)</span></div>
-    <p class="step-desc"><span class="t-en">Soft municipal water (&lt; 120 mg/L Alk) or high-NH₄⁺ streams (&gt; 60 mg/L, e.g., hospitals or dewatering centrate) almost ALWAYS run out of alkalinity without dedicated dosing.</span><span class="t-vi">Các nguồn có NH₄⁺-N &gt; 60 mg/L hoặc khu vực nước cấp mềm (độ kiềm &lt; 120 mg/L) gần như chắc chắn tụt pH nếu không gắn sẵn bơm định lượng NaHCO₃/Na₂CO₃ theo cảm biến pH.</span></p>
+    <div class="step-title"><span class="step-num">5</span><span class="t-en" data-g-detail="step_t_4">Check Soft Water / High-Ammonia Streams (Hospital, Centrate, Landfill)</span><span class="t-vi">Cảnh giác đặc biệt với nước thải Amoni cao (Bệnh viện, Nước rỉ rác, Nước ép bùn)</span></div>
+    <p class="step-desc"><span class="t-en" data-g-detail="step_d_4">Soft municipal water (&lt; 120 mg/L Alk) or high-NH₄⁺ streams (&gt; 60 mg/L, e.g., hospitals or dewatering centrate) almost ALWAYS run out of alkalinity without dedicated dosing.</span><span class="t-vi">Các nguồn có NH₄⁺-N &gt; 60 mg/L hoặc khu vực nước cấp mềm (độ kiềm &lt; 120 mg/L) gần như chắc chắn tụt pH nếu không gắn sẵn bơm định lượng NaHCO₃/Na₂CO₃ theo cảm biến pH.</span></p>
   </div>
 </label></div>
   </section>
 
   <section class="cta-strip">
     <div>
-      <h3><span class="t-en">🎬 Test This Exact Failure Mode Live at 60fps &amp; Run the Math</span><span class="t-vi">🎬 Tự Tay Kéo Thanh Trượt Mô Phỏng 60fps &amp; Bấm Máy Tính Ngay</span></h3>
-      <p><span class="t-en">Simulate the physics inside <strong>Lab #08: 7.14 Alkalinity Crash &amp; Nitrification</strong> and verify your plant numbers using <strong>7.14 Alkalinity &amp; NaHCO₃ Calculator</strong> — 100% free, zero signup.</span><span class="t-vi">Trực quan hóa sự cố ngay trong <strong>Lab #08: Bẫy tụt pH Nitrat hóa 7,14 &amp; Hồi kiềm Anoxic</strong> và tính số liệu thực tế tại <strong>Công cụ tính Độ kiềm 7,14 &amp; NaHCO₃</strong> — miễn phí 100%.</span></p>
+      <h3><span class="t-en" data-i18n="cta_detail_h3">🎬 Test This Exact Failure Mode Live at 60fps &amp; Run the Math</span><span class="t-vi">🎬 Tự Tay Kéo Thanh Trượt Mô Phỏng 60fps &amp; Bấm Máy Tính Ngay</span></h3>
+      <p><span class="t-en" data-g-detail="cta_p">Simulate the physics inside <strong>Lab #08: 7.14 Alkalinity Crash &amp; Nitrification</strong> and verify your plant numbers using <strong>7.14 Alkalinity &amp; NaHCO₃ Calculator</strong> — 100% free, zero signup.</span><span class="t-vi">Trực quan hóa sự cố ngay trong <strong>Lab #08: Bẫy tụt pH Nitrat hóa 7,14 &amp; Hồi kiềm Anoxic</strong> và tính số liệu thực tế tại <strong>Công cụ tính Độ kiềm 7,14 &amp; NaHCO₃</strong> — miễn phí 100%.</span></p>
     </div>
     <div class="cta-actions">
-      <a class="cta-btn" href="../simulations/alkalinity_nitrification_lab.html"><span class="t-en">▶ Open 60fps Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
-      <a class="cta-btn gold" href="../tools/alkalinity-nitrification-714-calculator.html"><span class="t-en">🧮 Open Calculator</span><span class="t-vi">🧮 Mở Máy Tính</span></a>
-      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+      <a class="cta-btn" href="../simulations/alkalinity_nitrification_lab.html"><span class="t-en" data-i18n="btn_open_lab">▶ Open 60fps Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a class="cta-btn gold" href="../tools/alkalinity-nitrification-714-calculator.html"><span class="t-en" data-i18n="btn_open_calc">🧮 Open Calculator</span><span class="t-vi">🧮 Mở Máy Tính</span></a>
+      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en" data-i18n="btn_study">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
     </div>
   </section>
 
   <section class="content-section" id="sec-matrix">
-    <h2><span class="t-en">🔎 Rapid Symptom → Root Cause → Action Matrix</span><span class="t-vi">🔎 Bảng Tra Nhanh: Hiện Tượng → Nguyên Nhân → Cách Xử Lý</span></h2>
+    <h2><span class="t-en" data-i18n="matrix_h2">🔎 Rapid Symptom → Root Cause → Action Matrix</span><span class="t-vi">🔎 Bảng Tra Nhanh: Hiện Tượng → Nguyên Nhân → Cách Xử Lý</span></h2>
     <div tabindex="0" role="region" aria-labelledby="diag-mat-cap" class="table-wrapper">
       <table class="wt-table">
-        <caption id="diag-mat-cap"><span class="t-en">Field Diagnostic Matrix (Verified Engineering Criteria)</span><span class="t-vi">Ma trận chẩn đoán sự cố hiện trường (Chuẩn giáo trình &amp; vận hành thực tế)</span></caption>
+        <caption id="diag-mat-cap"><span class="t-en" data-i18n="matrix_cap">Field Diagnostic Matrix (Verified Engineering Criteria)</span><span class="t-vi">Ma trận chẩn đoán sự cố hiện trường (Chuẩn giáo trình &amp; vận hành thực tế)</span></caption>
         <thead>
           <tr>
-            <th><span class="t-en">Observed Symptom</span><span class="t-vi">Hiện tượng quan sát</span></th>
-            <th><span class="t-en">Primary Root Cause</span><span class="t-vi">Nguyên nhân gốc rễ</span></th>
-            <th><span class="t-en">Verified Corrective Action</span><span class="t-vi">Biện pháp khắc phục chuẩn</span></th>
+            <th><span class="t-en" data-i18n="th_sym">Observed Symptom</span><span class="t-vi">Hiện tượng quan sát</span></th>
+            <th><span class="t-en" data-i18n="th_cause">Primary Root Cause</span><span class="t-vi">Nguyên nhân gốc rễ</span></th>
+            <th><span class="t-en" data-i18n="th_fix">Verified Corrective Action</span><span class="t-vi">Biện pháp khắc phục chuẩn</span></th>
           </tr>
         </thead>
         <tbody><tr>
-  <th><span class="t-en">pH 6.2, NH₄⁺ rising, DO = 3.0 mg/L</span><span class="t-vi">pH tụt xuống 6.2, NH₄⁺ tăng cao dù DO = 3.0 mg/L</span></th>
-  <td data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en">Alkalinity exhausted (&lt; 30 mg/L CaCO₃)</span><span class="t-vi">Cạn kiệt độ kiềm (&lt; 30 mg/L CaCO₃)</span></td>
-  <td data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en">Dose NaHCO₃ immediately to restore Alk ≥ 80 mg/L</span><span class="t-vi">Châm NaHCO₃ ngay lập tức để khôi phục độ kiềm Alk ≥ 80 mg/L</span></td>
+  <th><span class="t-en" data-g-detail="mat_s_0">pH 6.2, NH₄⁺ rising, DO = 3.0 mg/L</span><span class="t-vi">pH tụt xuống 6.2, NH₄⁺ tăng cao dù DO = 3.0 mg/L</span></th>
+  <td data-col-kind="cause" data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en" data-g-detail="mat_c_0">Alkalinity exhausted (&lt; 30 mg/L CaCO₃)</span><span class="t-vi">Cạn kiệt độ kiềm (&lt; 30 mg/L CaCO₃)</span></td>
+  <td data-col-kind="fix" data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en" data-g-detail="mat_f_0">Dose NaHCO₃ immediately to restore Alk ≥ 80 mg/L</span><span class="t-vi">Châm NaHCO₃ ngay lập tức để khôi phục độ kiềm Alk ≥ 80 mg/L</span></td>
 </tr>
 <tr>
-  <th><span class="t-en">Hospital / Dormitory NH₄⁺ = 85 mg/L</span><span class="t-vi">Nước thải bệnh viện / ký túc xá có NH₄⁺ = 85 mg/L</span></th>
-  <td data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en">7.14 × 80 = 571 mg/L Alk needed!</span><span class="t-vi">Cần tới 7.14 × 80 = 571 mg/L độ kiềm Alk!</span></td>
-  <td data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en">Install pH-controlled alkali dosing + Anoxic recycle</span><span class="t-vi">Lắp hệ thống châm kiềm tự động theo cảm biến pH kết hợp tuần hoàn về ngăn Anoxic</span></td>
+  <th><span class="t-en" data-g-detail="mat_s_1">Hospital / Dormitory NH₄⁺ = 85 mg/L</span><span class="t-vi">Nước thải bệnh viện / ký túc xá có NH₄⁺ = 85 mg/L</span></th>
+  <td data-col-kind="cause" data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en" data-g-detail="mat_c_1">7.14 × 80 = 571 mg/L Alk needed!</span><span class="t-vi">Cần tới 7.14 × 80 = 571 mg/L độ kiềm Alk!</span></td>
+  <td data-col-kind="fix" data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en" data-g-detail="mat_f_1">Install pH-controlled alkali dosing + Anoxic recycle</span><span class="t-vi">Lắp hệ thống châm kiềm tự động theo cảm biến pH kết hợp tuần hoàn về ngăn Anoxic</span></td>
 </tr>
 <tr>
-  <th><span class="t-en">Alum/Ferric P-removal added upstream</span><span class="t-vi">Có châm phèn nhôm/muối sắt khử phốt-pho phía trước</span></th>
-  <td data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en">Coagulants consume extra alkalinity!</span><span class="t-vi">Chất keo tụ tiêu thụ thêm độ kiềm đáng kể!</span></td>
-  <td data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en">Add 0.50 mg Alk per mg Alum or 0.93 per mg FeCl₃</span><span class="t-vi">Cộng thêm 0.50 mg độ kiềm cho mỗi mg phèn nhôm (Alum) hoặc 0.93 mg cho mỗi mg FeCl₃</span></td>
+  <th><span class="t-en" data-g-detail="mat_s_2">Alum/Ferric P-removal added upstream</span><span class="t-vi">Có châm phèn nhôm/muối sắt khử phốt-pho phía trước</span></th>
+  <td data-col-kind="cause" data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en" data-g-detail="mat_c_2">Coagulants consume extra alkalinity!</span><span class="t-vi">Chất keo tụ tiêu thụ thêm độ kiềm đáng kể!</span></td>
+  <td data-col-kind="fix" data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en" data-g-detail="mat_f_2">Add 0.50 mg Alk per mg Alum or 0.93 per mg FeCl₃</span><span class="t-vi">Cộng thêm 0.50 mg độ kiềm cho mỗi mg phèn nhôm (Alum) hoặc 0.93 mg cho mỗi mg FeCl₃</span></td>
 </tr>
 <tr>
-  <th><span class="t-en">High chemical bill for NaHCO₃</span><span class="t-vi">Chi phí hóa chất NaHCO₃ tăng quá cao</span></th>
-  <td data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en">No internal recycle to Anoxic tank</span><span class="t-vi">Không có dòng tuần hoàn nội bộ quay về bể Anoxic</span></td>
-  <td data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en">Increase IR recycle (200–300%) for 3.57 Alk credit</span><span class="t-vi">Tăng tuần hoàn nội bộ IR (200–300%) để tận dụng hệ số hoàn trả độ kiềm 3.57</span></td>
+  <th><span class="t-en" data-g-detail="mat_s_3">High chemical bill for NaHCO₃</span><span class="t-vi">Chi phí hóa chất NaHCO₃ tăng quá cao</span></th>
+  <td data-col-kind="cause" data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en" data-g-detail="mat_c_3">No internal recycle to Anoxic tank</span><span class="t-vi">Không có dòng tuần hoàn nội bộ quay về bể Anoxic</span></td>
+  <td data-col-kind="fix" data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en" data-g-detail="mat_f_3">Increase IR recycle (200–300%) for 3.57 Alk credit</span><span class="t-vi">Tăng tuần hoàn nội bộ IR (200–300%) để tận dụng hệ số hoàn trả độ kiềm 3.57</span></td>
 </tr></tbody>
       </table>
     </div>
 
-    <h3 id="sec-case"><span class="t-en">📋 Worked Real-Plant Case Study</span><span class="t-vi">📋 Ví Dụ Xử Lý Công Trình Thực Tế</span></h3>
-    <div class="case-callout"><span class="t-en">A 600 m³/d medical center MBR plant had influent NH₄⁺-N = 75 mg/L and alkalinity = 190 mg/L. Nitrifying 70 mg/L required 70 × 7.14 = 500 mg/L CaCO₃. Even with 35 mg/L denitrified (+125 mg/L credit), net deficit to hold 80 mg/L residual was 500 − 190 − 125 + 80 = 265 mg/L CaCO₃ → 600 × 265 × 1.68 / 1,000 = 267 kg/d NaHCO₃.</span><span class="t-vi">Trạm XLNT bệnh viện 600 m³/ngày có NH₄⁺-N vào = 75 mg/L, độ kiềm vào = 190 mg/L. Nitrat hóa 70 mg/L tiêu thụ 70 × 7,14 = 500 mg/L CaCO₃. Dù Anoxic khử được 35 mg/L NO₃⁻ (+125 mg/L hồi kiềm), độ kiềm vẫn thiếu 500 − 190 − 125 + 80 = 265 mg/L CaCO₃ → cần châm 600 × 265 × 1,68 / 1.000 = 267 kg/ngày NaHCO₃.</span></div>
+    <h3 id="sec-case"><span class="t-en" data-i18n="case_h3">📋 Worked Real-Plant Case Study</span><span class="t-vi">📋 Ví Dụ Xử Lý Công Trình Thực Tế</span></h3>
+    <div class="case-callout"><span class="t-en" data-g-detail="case">A 600 m³/d medical center MBR plant had influent NH₄⁺-N = 75 mg/L and alkalinity = 190 mg/L. Nitrifying 70 mg/L required 70 × 7.14 = 500 mg/L CaCO₃. Even with 35 mg/L denitrified (+125 mg/L credit), net deficit to hold 80 mg/L residual was 500 − 190 − 125 + 80 = 265 mg/L CaCO₃ → 600 × 265 × 1.68 / 1,000 = 267 kg/d NaHCO₃.</span><span class="t-vi">Trạm XLNT bệnh viện 600 m³/ngày có NH₄⁺-N vào = 75 mg/L, độ kiềm vào = 190 mg/L. Nitrat hóa 70 mg/L tiêu thụ 70 × 7,14 = 500 mg/L CaCO₃. Dù Anoxic khử được 35 mg/L NO₃⁻ (+125 mg/L hồi kiềm), độ kiềm vẫn thiếu 500 − 190 − 125 + 80 = 265 mg/L CaCO₃ → cần châm 600 × 265 × 1,68 / 1.000 = 267 kg/ngày NaHCO₃.</span></div>
 
-    <h3><span class="t-en">⚠️ Expensive Operator &amp; Design Traps to Avoid</span><span class="t-vi">⚠️ Những Sai Lầm Đắt Giá Hay Mắc Phải</span></h3>
-    <ul class="t-en"><li>Using 1.0 mg NaHCO₃ per 1.0 mg CaCO₃ deficit — the molar conversion factor is 1.68 (because MW NaHCO₃ = 84 vs. Eq. Wt CaCO₃ = 50, so 84/50 = 1.68)!</li><li>Assuming neutral influent pH = 7.2 means sufficient alkalinity — soft water can have pH 7.3 with only 40 mg/L CaCO₃ alkalinity!</li></ul>
+    <h3><span class="t-en" data-i18n="traps_h3">⚠️ Expensive Operator &amp; Design Traps to Avoid</span><span class="t-vi">⚠️ Những Sai Lầm Đắt Giá Hay Mắc Phải</span></h3>
+    <ul class="t-en" data-g-traps="1"><li>Using 1.0 mg NaHCO₃ per 1.0 mg CaCO₃ deficit — the molar conversion factor is 1.68 (because MW NaHCO₃ = 84 vs. Eq. Wt CaCO₃ = 50, so 84/50 = 1.68)!</li><li>Assuming neutral influent pH = 7.2 means sufficient alkalinity — soft water can have pH 7.3 with only 40 mg/L CaCO₃ alkalinity!</li></ul>
     <ul class="t-vi"><li>Quên hệ số quy đổi 1,68 khi tính NaHCO₃ (84 / 50 = 1,68), dẫn tới châm thiếu gần 40% lượng kiềm thực tế cần thiết!</li><li>Thấy pH nước đầu vào 7,2 nên chủ quan nghĩ đủ kiềm — nước mềm vẫn có pH 7,3 nhưng độ kiềm thực chỉ 40 mg/L CaCO₃, vừa vào bể hiếu khí là tụt ngay xuống pH 5,8!</li></ul>
   </section>
 
   <section class="content-section" id="sec-faq">
-    <h2><span class="t-en">❓ Frequently Asked Field &amp; Exam Questions</span><span class="t-vi">❓ Câu Hỏi Thường Gặp (FAQ)</span></h2>
+    <h2><span class="t-en" data-i18n="faq_h2">❓ Frequently Asked Field &amp; Exam Questions</span><span class="t-vi">❓ Câu Hỏi Thường Gặp (FAQ)</span></h2>
     <details class="faq">
-  <summary><span class="t-en">At what pH does nitrification stop?</span><span class="t-vi">Ở mức pH nào thì quá trình nitrat hóa bị ngừng lại?</span></summary>
-  <p><span class="t-en">Nitrification slows sharply below pH 6.8 (roughly 50% lost at pH 6.3) and nearly halts below pH 5.8–6.0.</span><span class="t-vi">Quá trình nitrat hóa chậm lại rõ rệt khi pH dưới 6.8 (mất khoảng 50% hiệu suất tại pH 6.3) và gần như tê liệt hoàn toàn dưới pH 5.8–6.0.</span></p>
+  <summary><span class="t-en" data-g-detail="faq_q_0">At what pH does nitrification stop?</span><span class="t-vi">Ở mức pH nào thì quá trình nitrat hóa bị ngừng lại?</span></summary>
+  <p><span class="t-en" data-g-detail="faq_a_0">Nitrification slows sharply below pH 6.8 (roughly 50% lost at pH 6.3) and nearly halts below pH 5.8–6.0.</span><span class="t-vi">Quá trình nitrat hóa chậm lại rõ rệt khi pH dưới 6.8 (mất khoảng 50% hiệu suất tại pH 6.3) và gần như tê liệt hoàn toàn dưới pH 5.8–6.0.</span></p>
 </details>
 <details class="faq">
-  <summary><span class="t-en">Why is NaHCO₃ preferred over NaOH for small/medium plants?</span><span class="t-vi">Tại sao NaHCO₃ được ưu tiên hơn NaOH cho các trạm xử lý quy mô nhỏ và vừa?</span></summary>
-  <p><span class="t-en">Sodium bicarbonate buffers naturally around pH 8.3 so an accidental pump overdose cannot push aeration pH to 10+ and kill biology like caustic soda (NaOH) can.</span><span class="t-vi">Natri bicacbonat (NaHCO₃) có khả năng đệm pH tự nhiên quanh mức pH 8.3, nên ngay cả khi bơm định lượng bị châm quá liều cũng không thể đẩy pH bể hiếu khí lên 10+ gây sốc chết vi sinh như xút (NaOH).</span></p>
+  <summary><span class="t-en" data-g-detail="faq_q_1">Why is NaHCO₃ preferred over NaOH for small/medium plants?</span><span class="t-vi">Tại sao NaHCO₃ được ưu tiên hơn NaOH cho các trạm xử lý quy mô nhỏ và vừa?</span></summary>
+  <p><span class="t-en" data-g-detail="faq_a_1">Sodium bicarbonate buffers naturally around pH 8.3 so an accidental pump overdose cannot push aeration pH to 10+ and kill biology like caustic soda (NaOH) can.</span><span class="t-vi">Natri bicacbonat (NaHCO₃) có khả năng đệm pH tự nhiên quanh mức pH 8.3, nên ngay cả khi bơm định lượng bị châm quá liều cũng không thể đẩy pH bể hiếu khí lên 10+ gây sốc chết vi sinh như xút (NaOH).</span></p>
 </details>
 <details class="faq">
-  <summary><span class="t-en">How much alkalinity does Alum or Ferric Chloride destroy?</span><span class="t-vi">Phèn nhôm (Alum) hoặc sắt (III) clorua (FeCl₃) tiêu thụ bao nhiêu độ kiềm?</span></summary>
-  <p><span class="t-en">Commercial liquid alum consumes ~0.50 mg CaCO₃ per mg alum, and Ferric Chloride (FeCl₃) consumes ~0.93 mg CaCO₃ per mg FeCl₃ — always add this to your 7.14 budget.</span><span class="t-vi">Phèn nhôm lỏng thương mại tiêu thụ ~0.50 mg CaCO₃ trên mỗi mg phèn nhôm, còn sắt (III) clorua (FeCl₃) tiêu thụ ~0.93 mg CaCO₃ trên mỗi mg FeCl₃ — luôn cộng thêm khoản này vào định mức độ kiềm 7.14 của hệ thống.</span></p>
+  <summary><span class="t-en" data-g-detail="faq_q_2">How much alkalinity does Alum or Ferric Chloride destroy?</span><span class="t-vi">Phèn nhôm (Alum) hoặc sắt (III) clorua (FeCl₃) tiêu thụ bao nhiêu độ kiềm?</span></summary>
+  <p><span class="t-en" data-g-detail="faq_a_2">Commercial liquid alum consumes ~0.50 mg CaCO₃ per mg alum, and Ferric Chloride (FeCl₃) consumes ~0.93 mg CaCO₃ per mg FeCl₃ — always add this to your 7.14 budget.</span><span class="t-vi">Phèn nhôm lỏng thương mại tiêu thụ ~0.50 mg CaCO₃ trên mỗi mg phèn nhôm, còn sắt (III) clorua (FeCl₃) tiêu thụ ~0.93 mg CaCO₃ trên mỗi mg FeCl₃ — luôn cộng thêm khoản này vào định mức độ kiềm 7.14 của hệ thống.</span></p>
 </details>
   </section>
 
   <section class="content-section">
-    <h2><span class="t-en">🔗 Related Troubleshooting Guides</span><span class="t-vi">🔗 Cẩm Nang Xử Lý Sự Cố Liên Quan</span></h2>
-    <div class="related-grid"><a class="rel-link" href="anoxic-vs-anaerobic-zones-bardenpho-a2o.html"><span class="t-en">Anoxic vs. Anaerobic vs. Aerobic Zones: Stopping Nitrate Poisoning in A²/O &amp; BNR →</span><span class="t-vi">Phân Biệt Chuẩn Ngăn Thiếu Khí (Anoxic) &amp; Kỵ Khí (Anaerobic): Chống Ngộ Độc Nitrat Trong A²/O →</span></a>
-<a class="rel-link" href="fix-rising-sludge-denitrification-clarifier.html"><span class="t-en">How to Stop Rising Sludge &amp; Denitrification Gas Floating in Secondary Clarifiers →</span><span class="t-vi">Cách Xử Lý Bùn Nổi Từng Mảng Do Khử Nitrat (N₂) Tại Bể Lắng Thứ Cấp →</span></a>
-<a class="rel-link" href="wastewater-operator-exam-top-10-math-traps.html"><span class="t-en">Wastewater Operator &amp; FE WRE Exam Playbook: The Top 10 Formula &amp; Unit Conversion Traps →</span><span class="t-vi">Cẩm Nang Ôn Thi Vận Hành &amp; Kỹ Sư Môi Trường: 10 Bẫy Công Thức &amp; Đổi Đơn Vị Hay Sai Nhất →</span></a></div>
+    <h2><span class="t-en" data-i18n="related_h2">🔗 Related Troubleshooting Guides</span><span class="t-vi">🔗 Cẩm Nang Xử Lý Sự Cố Liên Quan</span></h2>
+    <div class="related-grid"><a class="rel-link" href="anoxic-vs-anaerobic-zones-bardenpho-a2o.html"><span class="t-en" data-g-rel="anoxic-vs-anaerobic-zones-bardenpho-a2o">Anoxic vs. Anaerobic vs. Aerobic Zones: Stopping Nitrate Poisoning in A²/O &amp; BNR →</span><span class="t-vi">Phân Biệt Chuẩn Ngăn Thiếu Khí (Anoxic) &amp; Kỵ Khí (Anaerobic): Chống Ngộ Độc Nitrat Trong A²/O →</span></a>
+<a class="rel-link" href="fix-rising-sludge-denitrification-clarifier.html"><span class="t-en" data-g-rel="fix-rising-sludge-denitrification-clarifier">How to Stop Rising Sludge &amp; Denitrification Gas Floating in Secondary Clarifiers →</span><span class="t-vi">Cách Xử Lý Bùn Nổi Từng Mảng Do Khử Nitrat (N₂) Tại Bể Lắng Thứ Cấp →</span></a>
+<a class="rel-link" href="wastewater-operator-exam-top-10-math-traps.html"><span class="t-en" data-g-rel="wastewater-operator-exam-top-10-math-traps">Wastewater Operator &amp; FE WRE Exam Playbook: The Top 10 Formula &amp; Unit Conversion Traps →</span><span class="t-vi">Cẩm Nang Ôn Thi Vận Hành &amp; Kỹ Sư Môi Trường: 10 Bẫy Công Thức &amp; Đổi Đơn Vị Hay Sai Nhất →</span></a></div>
   </section>
 
   <footer class="wt-foot">
     <span>
-      <span class="t-en">© 2026 WaterTech Explained · Open-Access Engineering Playbooks (30 Labs · 30 Calculators · 29 Guides)</span>
+      <span class="t-en" data-i18n="foot_hub">© 2026 WaterTech Explained · Open-Access Engineering Playbooks (30 Labs · 30 Calculators · 29 Guides)</span>
       <span class="t-vi">© 2026 WaterTech Explained · Kho Cẩm Nang Kỹ Thuật Mở (30 Mô Phỏng · 31 Công cụ tính · 30 Cẩm nang)</span>
     </span>
     <span>
-      <a href="../index.html"><span class="t-en">30 Labs Home</span><span class="t-vi">30 Mô Phỏng</span></a> ·
-      <a href="index.html"><span class="t-en">All Guides</span><span class="t-vi">Tất cả Cẩm nang</span></a> ·
-      <a href="../tools/index.html"><span class="t-en">Calculators</span><span class="t-vi">Công cụ tính</span></a> ·
-      <a href="../study_pack.html"><span class="t-en">Study Pack</span><span class="t-vi">Study Pack</span></a> ·
-      <a href="../privacy.html"><span class="t-en">Privacy</span><span class="t-vi">Bảo mật</span></a>
+      <a href="../index.html"><span class="t-en" data-i18n="foot_labs">30 Labs Home</span><span class="t-vi">30 Mô Phỏng</span></a> ·
+      <a href="index.html"><span class="t-en" data-i18n="foot_all_guides">All Guides</span><span class="t-vi">Tất cả Cẩm nang</span></a> ·
+      <a href="../tools/index.html"><span class="t-en" data-i18n="foot_calcs">Calculators</span><span class="t-vi">Công cụ tính</span></a> ·
+      <a href="../study_pack.html"><span class="t-en" data-i18n="foot_study">Study Pack</span><span class="t-vi">Study Pack</span></a> ·
+      <a href="../privacy.html"><span class="t-en" data-i18n="foot_privacy">Privacy</span><span class="t-vi">Bảo mật</span></a>
     </span>
   </footer>
 </main>
-<script defer src="guide_ui.js?v=2"></script>
+<script defer src="guide_ui.js?v=3"></script>
 </body>
 </html>

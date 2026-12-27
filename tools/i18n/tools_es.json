@@ -1,0 +1,2561 @@
+{
+  "lang": "es",
+  "ui": {
+    "back_labs": "← 30 Laboratorios 60fps",
+    "back_tools": "← Todas las 30 Calculadoras",
+    "nav_guides": "📘 29 Guías Técnicas",
+    "nav_study": "🎓 Guía de Estudio Gratis",
+    "nav_theme": "🌓 Tema",
+    "nav_builder": "⚡ Diseñador de Procesos",
+    "crumb_home": "Inicio",
+    "crumb_tools": "Calculadoras de Ingeniería",
+    "hub_badge": "● 30 CALCULADORAS DE INGENIERÍA GRATUITAS · UNIDADES SI Y US",
+    "hub_h1": "Calculadoras de Ingeniería de Aguas Residuales y Tratamiento de Agua",
+    "hub_sub": "Calculadoras verificadas con textos de referencia (Metcalf & Eddy 5.ª ed., WEF MOP 8, US EPA, AWWA, ISO). Sin registro, cálculo instantáneo SI/US y enlace directo a 30 simuladores 60fps.",
+    "search_lbl": "Filtrar calculadoras",
+    "search_ph": "Buscar 8.34, SVI, 7.14, SBR, MBR, RO, NPSH...",
+    "showing_tpl": "Mostrando {shown} / {total} calculadoras",
+    "open_calc": "Abrir calculadora →",
+    "tool_badge_prefix": "● CALCULADORA GRATUITA · ",
+    "inputs_h2": "⚙️ Parámetros de Diseño y Escenarios Rápidos",
+    "inputs_legend": "Ingrese datos de planta o examen",
+    "btn_calc": "Recalcular",
+    "btn_copy": "📋 Copiar Resumen",
+    "btn_copied": "✓ ¡Resumen copiado!",
+    "output_h2": "📊 Resultado de Ingeniería y Diagnóstico",
+    "cta_h3": "🎬 Observa esta física animada en vivo a 60fps",
+    "cta_p_tpl": "Mueve controles deslizantes y observa la respuesta hidráulica y biológica en {lab} — con Guía de Estudio gratis y App Android Offline.",
+    "btn_open_lab": "▶ Abrir Lab 60fps",
+    "btn_builder": "⚡ CAD y BOQ Completo",
+    "btn_study": "📘 Guía de Estudio Gratis",
+    "example_h2": "📐 Ejemplo Resuelto y Criterios de Diseño",
+    "bench_cap": "Criterios de Diseño de Referencia (Metcalf & Eddy 5.ª ed. / WEF MOP 8 / US EPA / AWWA)",
+    "th_param": "Parámetro",
+    "th_range": "Rango de Diseño",
+    "th_note": "Nota de Ingeniería",
+    "traps_h3": "⚠️ Errores Comunes en Planta y Exámenes",
+    "faq_h2": "❓ Preguntas Frecuentes de Ingeniería",
+    "related_h2": "🔗 Calculadoras Relacionadas",
+    "hub_cta_h3": "⚡ ¿Necesitas dimensionar una PTAR completa, CAD 2D/3D, AutoCAD .DXF y BOQ?",
+    "hub_cta_p": "Abre nuestro Diseñador Multi-Objetivo (Opciones A/B/C + PDF 8 planos + .DXF 7 capas) o practica gratis con la Guía de Estudio.",
+    "foot_hub": "© 2026 WaterTech Explained · Calculadoras de Ingeniería de Acceso Abierto (30 Labs · 30 Calculadoras · 6 Idiomas)",
+    "foot_labs": "30 Labs 60fps",
+    "foot_all_tools": "Todas las Calculadoras",
+    "foot_guides": "Guías",
+    "foot_study": "Guía de Estudio",
+    "foot_privacy": "Privacidad"
+  },
+  "tools": {
+    "lbs-day-834-dosage-calculator": {
+      "cat": "MATEMÁTICA DE EXAMEN DE OPERADOR",
+      "title": "Calculadora 8.34 lbs/day y kg/day de Carga Másica y Tasa de Dosificación Química",
+      "desc": "Calculadora interactiva gratuita de carga másica (8.34 lbs/day y kg/day) y tasa de dosificación según pureza comercial con conversión instantánea US/SI, trampa clásica de examen y simulador 60fps vinculado.",
+      "lab_name": "Lab #13: Intuición de 8.34 lbs/day y Matemática de Examen",
+      "presets": [
+        "Carga Municipal DBO₅ (2.5 MGD)",
+        "Trampa Hipoclorito 12.5% (1.5 MGD)",
+        "Planta SI con PAC 10% (500 m³/d)"
+      ],
+      "fields": {
+        "unit": {
+          "label": "Unidad de Caudal",
+          "hint": "",
+          "options": [
+            "Sistema US (MGD)",
+            "Sistema Métrico SI (m³/day)"
+          ]
+        },
+        "flow": {
+          "label": "Caudal Q",
+          "hint": "MGD o m³/d",
+          "options": []
+        },
+        "conc": {
+          "label": "Concentración / Dosis (mg/L)",
+          "hint": "Equivalente a ppm en agua",
+          "options": []
+        },
+        "purity": {
+          "label": "Pureza Comercial (%)",
+          "hint": "100% para DBO₅/SST; 12.5% para NaOCl; 65% para HTH",
+          "options": []
+        }
+      },
+      "example": "Una PTAR de 1.5 MGD dosifica 8 mg/L de cloro utilizando hipoclorito de sodio líquido al 12.5%. Cl₂ puro necesario = 1.5 × 8 × 8.34 = 100.1 lbs/day. Hipoclorito comercial requerido = 100.1 ÷ 0.125 = 800.6 lbs/day (¡8× más que el cloro puro!).",
+      "traps": [
+        "Olvidar dividir por la pureza comercial (%): multiplicar por 0.125 en lugar de dividir por 0.125 es el error #1 en los exámenes ABC Grade 1–4.",
+        "Introducir GPM o m³/h directamente en la fórmula de 8.34 sin convertir a MGD (1 MGD = 694.44 GPM = 3,785.4 m³/d).",
+        "Olvidar la gravedad específica (SG ≈ 1.20 para NaOCl al 12.5%) al convertir lbs/day comerciales a galones/día."
+      ],
+      "benchmarks": [
+        [
+          "Constante de Densidad del Agua",
+          "8.34 lbs/gal (1.0 kg/L)",
+          "Origen exacto del factor 8.34 (1 mg/L = 1 lb por millón de lbs)"
+        ],
+        [
+          "1 MGD a Métrico SI",
+          "3,785.4 m³/day",
+          "157.7 m³/h · 694.4 US GPM"
+        ],
+        [
+          "NaOCl Líquido (Hipoclorito)",
+          "10% – 12.5% Cl₂",
+          "Dividir la masa de Cl₂ puro entre 0.10–0.125"
+        ],
+        [
+          "Hipoclorito de Calcio (HTH)",
+          "65% – 70% Cl₂",
+          "Dividir la masa de Cl₂ puro entre 0.65–0.70"
+        ]
+      ],
+      "faqs": [
+        [
+          "¿De dónde proviene el número 8.34 en la matemática de aguas residuales?",
+          "Un galón estadounidense (US gal) de agua pesa 8.34 libras a 20°C. Como 1 mg/L equivale a 1 libra por millón de libras de agua, multiplicar MGD × mg/L × 8.34 da las libras exactas por día (lbs/day)."
+        ],
+        [
+          "¿Por qué se divide por la pureza comercial en lugar de multiplicar?",
+          "Porque los productos químicos comerciales como el hipoclorito al 12.5% son mayormente agua: necesitas MÁS masa comercial para entregar la misma masa de cloro activo puro, por lo que dividir entre 0.125 da 8× la masa pura."
+        ],
+        [
+          "¿Cómo convierto lbs/day a kg/day?",
+          "Divide lbs/day entre 2.20462, o usa directamente unidades SI: kg/day = Caudal (m³/d) × Concentración (mg/L) ÷ 1,000."
+        ]
+      ]
+    },
+    "svi-fm-ratio-sludge-age-calculator": {
+      "cat": "CONTROL DE LODOS ACTIVADOS",
+      "title": "Calculadora de SVI, Relación F/M, Edad del Lodo (SRT / MCRT) y Lodos Activados",
+      "desc": "Calcula el índice volumétrico de lodos (SVI), la relación alimento/microorganismo (F/M) con licor mezclado (MLSS / MLVSS), la edad del lodo (SRT/MCRT) y el tiempo de retención hidráulica (HRT) con alertas instantáneas de esponjamiento filamentoso.",
+      "lab_name": "Lab #02: Ecosistema de Lodos Activados y Rescate en 60s",
+      "presets": [
+        "PTAR CAS Saludable (SVI 120)",
+        "Esponjamiento Filamentoso (SVI 240)",
+        "Aireación Extendida (SRT 20d)"
+      ],
+      "fields": {
+        "sv30": {
+          "label": "SV30 (mL/L en probeta de 1 L)",
+          "hint": "Volumen de lodo sedimentado a 30 min",
+          "options": []
+        },
+        "mlss": {
+          "label": "Licor Mezclado MLSS (mg/L)",
+          "hint": "CAS típico: 2,500–4,000 mg/L",
+          "options": []
+        },
+        "mlvss_ratio": {
+          "label": "Relación MLVSS / MLSS",
+          "hint": "Típicamente 0.72–0.82",
+          "options": []
+        },
+        "flow": {
+          "label": "Caudal Afluente Q (m³/d)",
+          "hint": "",
+          "options": []
+        },
+        "bod": {
+          "label": "DBO₅ Afluente (mg/L)",
+          "hint": "",
+          "options": []
+        },
+        "vol": {
+          "label": "Volumen del Reactor Biológico V (m³)",
+          "hint": "",
+          "options": []
+        },
+        "q_was": {
+          "label": "Caudal de Purga de Lodos Q_WAS (m³/d)",
+          "hint": "",
+          "options": []
+        },
+        "ras_ss": {
+          "label": "Sólidos en Purga/Recirculación WAS / RAS (mg/L)",
+          "hint": "",
+          "options": []
+        }
+      },
+      "example": "Con SV30 = 360 mL/L y MLSS = 3,000 mg/L, SVI = (360 × 1,000) / 3,000 = 120 mL/g (sedimentación saludable). Con Q = 1,000 m³/d, DBO₅ = 220 mg/L, V = 280 m³ y MLVSS = 2,340 mg/L: F/M = 220 / 655.2 = 0.34 kg DBO₅/kg MLVSS·d.",
+      "traps": [
+        "Usar MLSS en lugar de MLVSS en el denominador de F/M reduce artificialmente la relación F/M calculada en ~20–25%.",
+        "Confundir el tiempo de retención hidráulica (HRT, horas que el agua permanece en el tanque) con la edad del lodo (SRT, días que las bacterias permanecen en el sistema mediante recirculación RAS).",
+        "Un SV30 alto por sí solo no demuestra esponjamiento (bulking): SV30 = 600 mL/L con MLSS = 6,000 mg/L equivale a SVI = 100 mL/g (¡lodo concentrado normal!)."
+      ],
+      "benchmarks": [
+        [
+          "SVI Óptimo",
+          "80 – 150 mL/g",
+          "Flóculos compactos, sobrenadante clarificado"
+        ],
+        [
+          "Esponjamiento Filamentoso",
+          "> 150 – 200 mL/g",
+          "Revisar bajo OD, baja F/M o déficit de N/P"
+        ],
+        [
+          "F/M en CAS Convencional",
+          "0.20 – 0.40 d⁻¹",
+          "SRT 5–12 días, HRT 6–8 h"
+        ],
+        [
+          "SRT para Nitrificación / BNR",
+          "10 – 20 días",
+          "Necesario para retener bacterias nitrificantes de crecimiento lento"
+        ]
+      ],
+      "faqs": [
+        [
+          "¿Cuál es un buen valor de índice volumétrico de lodos (SVI) en lodos activados?",
+          "Entre 80 y 150 mL/g. Por encima de 150 mL/g indica riesgo de esponjamiento filamentoso; por debajo de 70 mL/g indica lodo viejo y sobreoxidado (pin-floc) que deja un sobrenadante turbio."
+        ],
+        [
+          "¿Cómo reducir la edad del lodo (SRT) cuando los MLSS suben demasiado?",
+          "Aumenta el caudal de purga de lodos (Q_WAS) de forma gradual (no más de 10–15% por día) monitoreando el amonio efluente para no lavar las bacterias nitrificantes."
+        ],
+        [
+          "¿Por qué la edad del lodo (SRT) puede ser de 12 días mientras el HRT es de solo 6 horas?",
+          "Porque el clarificador secundario retiene las bacterias y las bombea de regreso al tanque de aireación mediante la recirculación (RAS), desacoplando la edad del lodo (SRT) del tiempo de retención hidráulica (HRT)."
+        ]
+      ]
+    },
+    "breakpoint-chlorination-ct-calculator": {
+      "cat": "DESINFECCIÓN Y QUÍMICA",
+      "title": "Calculadora de Cloración al Punto de Quiebre (7.6:1), HOCl/OCl⁻ pKa 7.5 y Producto CT (T₁₀)",
+      "desc": "Calcula la demanda teórica (7.6:1) y de campo (10:1) en cloración al punto de quiebre, el porcentaje activo de HOCl a cualquier pH (pKa 7.5) y el producto CT real = C × T₁₀ con factor de deflectores (BF).",
+      "lab_name": "Lab #27: Cloración al Punto de Quiebre 7.6:1 y pH/HOCl",
+      "presets": [
+        "Trampa Caída Zona 3 (13 mg/L Cl₂)",
+        "Cl₂ Libre Óptimo (pH 7.0)",
+        "Trampa pH Alto 8.5 (OCl⁻ Débil)"
+      ],
+      "fields": {
+        "nh3": {
+          "label": "Amonio Efluente NH₃-N (mg/L)",
+          "hint": "",
+          "options": []
+        },
+        "dose": {
+          "label": "Dosis de Cloro Aplicada (mg/L)",
+          "hint": "",
+          "options": []
+        },
+        "ph": {
+          "label": "pH del Agua",
+          "hint": "pKa = 7.5 (50% HOCl / 50% OCl⁻)",
+          "options": []
+        },
+        "hrt": {
+          "label": "HRT Nominal del Tanque de Contacto (min)",
+          "hint": "",
+          "options": []
+        },
+        "bf": {
+          "label": "Factor de Deflectores BF (T₁₀ / HRT)",
+          "hint": "0.1 sin deflectores · 0.5 promedio · 0.7 superior",
+          "options": []
+        }
+      },
+      "example": "Con 2.0 mg/L de NH₃-N, el punto de quiebre teórico es 7.6 × 2.0 = 15.2 mg/L. Dosificar 13 mg/L te sitúa en la Zona 3, donde el residual ¡CAE al oxidarse las cloraminas a gas N₂! A pH 7.2, el HOCl activo es 66.6%; al subir el pH a 8.5, el HOCl colapsa al 9.1%.",
+      "traps": [
+        "Creer que una mayor dosis de cloro siempre aumenta el residual: dentro de la Zona 3 (relación 5:1 a 7.6:1 Cl₂:NH₃-N), ¡añadir más cloro DESTRUYE el residual combinado hasta superar el punto de quiebre!",
+        "Usar el HRT nominal en lugar de T₁₀ = HRT × BF en el cálculo del producto CT (un tanque rectangular sin deflectores tiene BF = 0.1–0.3, ¡reduciendo el CT real en 70–90%!).",
+        "Pasar por alto un pH alto (> 8.0), donde domina el ion OCl⁻ (80–100× más débil como desinfectante que el HOCl)."
+      ],
+      "benchmarks": [
+        [
+          "Punto de Quiebre Estequiométrico",
+          "7.6 mg Cl₂ / mg NH₃-N",
+          "Demanda en campo típicamente 8–10 mg/mg por materia orgánica"
+        ],
+        [
+          "Predominio de HOCl (pKa 7.5)",
+          "pH 6.5 → 91% HOCl",
+          "pH 7.5 → 50% HOCl · pH 8.5 → 9% HOCl"
+        ],
+        [
+          "Deflectores Tipo Serpentín Superior",
+          "BF = 0.70 (L:W ≥ 40:1)",
+          "Tanque sin deflectores BF = 0.10–0.30"
+        ],
+        [
+          "Producto CT Agua Reusada Title 22",
+          "≥ 450 mg·min/L",
+          "Tiempo de contacto modal ≥ 90 min para inactivación viral 5-log"
+        ]
+      ],
+      "faqs": [
+        [
+          "¿Por qué baja el cloro residual cuando añado más cloro?",
+          "Entre 5:1 y 7.6:1 de Cl₂:NH₃-N (Zona 3 de la curva de punto de quiebre), el cloro añadido oxida la monocloramina y la dicloramina a gas nitrógeno (N₂), consumiendo el residual hasta agotar el amonio."
+        ],
+        [
+          "¿Por qué el HOCl es mucho más fuerte que el OCl⁻?",
+          "El HOCl es eléctricamente neutro y penetra fácilmente las paredes celulares bacterianas de carga negativa, resultando 80–100× más eficaz que el ion OCl⁻ con carga negativa."
+        ],
+        [
+          "¿Qué es T₁₀ en los cálculos de producto CT de cloración?",
+          "T₁₀ es el tiempo que tarda el 10% más rápido del flujo en atravesar el tanque de contacto de cloro (T₁₀ = HRT nominal × factor de deflectores BF), corrigiendo los cortocircuitos hidráulicos."
+        ]
+      ]
+    },
+    "pump-npsh-water-hammer-vfd-calculator": {
+      "cat": "BOMBEO Y TRANSITORIOS HIDRÁULICOS",
+      "title": "Calculadora de Cavitación (NPSHa / NPSHr), Golpe de Ariete Joukowsky (ΔP) y Leyes de Afinidad VFD",
+      "desc": "Verifica el margen de seguridad contra cavitación (NPSHa / NPSHr ≥ 0.6 m), el tiempo crítico de cierre de válvula Tc = 2L/a, la sobrepresión por golpe de ariete Joukowsky (bar) y el ahorro cúbico de potencia con variador de frecuencia (VFD) según P ∝ N³.",
+      "lab_name": "Lab #24: Golpe de Ariete, Cavitación de Bombas y Curvas VFD",
+      "presets": [
+        "Cierre Brusco 0.5s Rotura (¡PN16!)",
+        "Cavitación por Aspiración (-6.5m)",
+        "Cierre Lento 8s Seguro + VFD 40 Hz"
+      ],
+      "fields": {
+        "hs": {
+          "label": "Altura Estática de Succión Hs (m)",
+          "hint": "+ succión inundada; − altura de aspiración",
+          "options": []
+        },
+        "hf": {
+          "label": "Pérdida por Fricción en Succión hf (m)",
+          "hint": "",
+          "options": []
+        },
+        "npshr": {
+          "label": "NPSHr de la Bomba (m)",
+          "hint": "",
+          "options": []
+        },
+        "pipe_l": {
+          "label": "Longitud de la Línea de Impulsión L (m)",
+          "hint": "",
+          "options": []
+        },
+        "vel": {
+          "label": "Velocidad en Tubería v (m/s)",
+          "hint": "",
+          "options": []
+        },
+        "wave_a": {
+          "label": "Celeridad de Onda Acústica a (m/s)",
+          "hint": "Hierro dúctil/Acero ~1,050 · HDPE ~350–450",
+          "options": []
+        },
+        "tc": {
+          "label": "Tiempo de Cierre de Válvula Tc (s)",
+          "hint": "",
+          "options": []
+        },
+        "hz": {
+          "label": "Frecuencia del VFD (Hz, base 50)",
+          "hint": "",
+          "options": []
+        }
+      },
+      "example": "En una línea de impulsión de hierro dúctil de 600 m (a = 1,050 m/s), el tiempo crítico es Tc = 2×600/1050 = 1.14 s. Cerrar de golpe una válvula de retención en 0.5 s a v = 1.85 m/s dispara el choque completo de Joukowsky ΔH = 1050 × 1.85 / 9.81 = +198 m (+19.4 bar) — ¡reventando tubería PN16! Extender el cierre a 8.0 s + tanque hidroneumático con vejiga de N₂ reduce la sobrepresión en >75%.",
+      "traps": [
+        "Instalar una válvula de retención con resorte más rápida (< 2L/a) provoca el pico COMPLETO de Joukowsky en lugar de prevenirlo.",
+        "Estrangular la válvula de succión de una bomba dispara hf y desencadena cavitación instantánea en el ojo del impulsor.",
+        "Ignorar la temperatura del fluido: agua caliente a 60°C tiene 2.0 m de presión de vapor frente a 0.32 m a 25°C, ¡desplomando el NPSHa!"
+      ],
+      "benchmarks": [
+        [
+          "Margen de Seguridad NPSH",
+          "NPSHa ≥ NPSHr + 0.6 m",
+          "Mínimo del Hydraulic Institute ANSI/HI 9.6.1"
+        ],
+        [
+          "Regla de Cierre Lento de Válvula",
+          "Tc > 5 × (2L / a)",
+          "Combinar con tanque antiariete precargado con N₂ en impulsiones largas"
+        ],
+        [
+          "Celeridad Hierro Dúctil/Acero vs HDPE",
+          "1,050 vs 400 m/s",
+          "El HDPE flexible reduce el pico de Joukowsky ~60%"
+        ],
+        [
+          "Ahorro Cúbico de Potencia VFD",
+          "40 Hz = 51% kW",
+          "35 Hz = 34% kW (en sistemas con baja carga estática)"
+        ]
+      ],
+      "faqs": [
+        [
+          "¿Cómo puede hervir agua residual fría a 25°C dentro de una bomba?",
+          "El agua hierve siempre que la presión local cae hasta su presión de vapor (0.032 bar abs a 25°C). La alta velocidad en el ojo del impulsor crea un vacío local, generando burbujas de vapor que implotan a >1,000 MPa."
+        ],
+        [
+          "¿Qué significa Tc = 2L/a en el golpe de ariete?",
+          "Es el tiempo de ida y vuelta de la onda de presión hasta el reservorio y su reflejo. Cualquier cierre de válvula más rápido que 2L/a genera la máxima sobrepresión teórica de Joukowsky."
+        ],
+        [
+          "¿Por qué reducir la velocidad de una bomba un 20% ahorra casi 50% de potencia?",
+          "Las bombas centrífugas siguen las Leyes de Afinidad: Caudal Q ∝ N, Altura H ∝ N² y Potencia en el eje P ∝ N³. Así, 0.80³ = 0.512 (48.8% de reducción de potencia)."
+        ]
+      ]
+    },
+    "alkalinity-nitrification-714-calculator": {
+      "cat": "NITRIFICACIÓN Y TAMPÓN DE pH",
+      "title": "Calculadora Regla 7.14 de Alcalinidad, Recuperación por Desnitrificación y Dosificación de Carbonato",
+      "desc": "Calcula la alcalinidad (como CaCO₃) consumida por nitrificación (7.14 mg CaCO₃/mg NH₄-N), la recuperada por desnitrificación anóxica (3.57×), el riesgo de caída de pH y la dosificación diaria de Na₂CO₃ / NaHCO₃ / Ca(OH)₂.",
+      "lab_name": "Lab #06: La Regla 7.14 de Alcalinidad y el Colapso de pH",
+      "presets": [
+        "Agua Blanda Colapso pH (Sin Anóxico)",
+        "Con Recuperación Anóxica (¡Seguro!)",
+        "Industrial Alto Amonio (80 mg/L)"
+      ],
+      "fields": {
+        "flow": {
+          "label": "Caudal Q (m³/d)",
+          "hint": "",
+          "options": []
+        },
+        "nh4_rem": {
+          "label": "Amonio Nitrificado ΔNH₄-N (mg/L)",
+          "hint": "",
+          "options": []
+        },
+        "no3_denit": {
+          "label": "Nitrato Desnitrificado ΔNO₃-N (mg/L)",
+          "hint": "Colocar 0 si no existe zona anóxica",
+          "options": []
+        },
+        "alk_in": {
+          "label": "Alcalinidad Afluente (mg/L como CaCO₃)",
+          "hint": "",
+          "options": []
+        },
+        "alk_target": {
+          "label": "Tampón Efluente Objetivo (mg/L como CaCO₃)",
+          "hint": "Mantener ≥ 70–100 mg/L para pH estable",
+          "options": []
+        }
+      },
+      "example": "Nitrificar 35 mg/L de NH₄⁺-N destruye 7.14 × 35 = 250 mg/L de CaCO₃. Sin desnitrificación anóxica, 180 mg/L de alcalinidad afluente caen a −70 mg/L y el pH colapsa por debajo de 6.0. Añadir una zona anóxica que desnitrifique 22 mg/L de NO₃⁻-N recupera 3.57 × 22 = +78.5 mg/L de alcalinidad GRATIS.",
+      "traps": [
+        "Diseñar para quedar en 0 mg/L de alcalinidad residual: DEBES conservar 70–100 mg/L como CaCO₃ de tampón en el efluente o el pH se desploma por debajo de 6.5 y la nitrificación se detiene.",
+        "Confundir el déficit puro de CaCO₃ con la dosis química comercial: la ceniza de sosa (Na₂CO₃) requiere 1.06× y el bicarbonato de sodio (NaHCO₃) requiere 1.68× el déficit de CaCO₃.",
+        "Olvidar que la desnitrificación preanóxica reduce TANTO el gasto en alcalinizantes COMO la demanda de oxígeno del soplador hasta en un 50%."
+      ],
+      "benchmarks": [
+        [
+          "Consumo en Nitrificación",
+          "7.14 mg CaCO₃ / mg NH₄-N",
+          "Libera 2 moles de H⁺ por mol de NH₄⁺ oxidado"
+        ],
+        [
+          "Recuperación en Desnitrificación",
+          "+3.57 mg CaCO₃ / mg NO₃-N",
+          "Recupera 50% de la alcalinidad + 2.86 g O₂/g N"
+        ],
+        [
+          "Tampón Mínimo Efluente",
+          "≥ 70 – 100 mg/L CaCO₃",
+          "Evita la caída del pH por debajo de 6.5"
+        ],
+        [
+          "Equivalentes Químicos",
+          "1.06 Na₂CO₃ · 1.68 NaHCO₃",
+          "Por cada 1.00 mg/L de alcalinidad como CaCO₃ requerida"
+        ]
+      ],
+      "faqs": [
+        [
+          "¿Por qué la nitrificación acidifica el agua residual?",
+          "Las bacterias nitrificantes autótrofas oxidan NH₄⁺ a NO₃⁻ liberando 2 moles de ácido H⁺ por mol de nitrógeno, lo que consume 7.14 mg de alcalinidad (como CaCO₃) por mg de NH₄⁺-N."
+        ],
+        [
+          "¿Por qué una zona anóxica ahorra dinero en alcalinidad?",
+          "Las bacterias desnitrificantes heterótrofas consumen H⁺ al convertir NO₃⁻ en gas N₂, devolviendo 3.57 mg de CaCO₃ por mg de NO₃⁻-N reducido y recortando los costos químicos casi a la mitad."
+        ],
+        [
+          "¿Es mejor el NaOH (sosa cáustica) que el NaHCO₃?",
+          "El NaOH eleva el pH bruscamente sin aportar tampón carbonato, con riesgo de sobrepasar pH 8.5; el carbonato de sodio (Na₂CO₃) o el bicarbonato (NaHCO₃) ofrecen un amortiguamiento estable."
+        ]
+      ]
+    },
+    "mbbr-media-fill-sizing-calculator": {
+      "cat": "DISEÑO DE PROCESOS DE BIOPELÍCULA",
+      "title": "Calculadora de Porcentaje de Llenado MBBR (30–67%), Área de Biopelícula y Dimensionamiento de Reactor",
+      "desc": "Dimensiona el volumen de medio portador MBBR (m³), el área superficial protegida de biopelícula (m²), el volumen del tanque y el tiempo de retención hidráulica (HRT) según criterios SALR.",
+      "lab_name": "Lab #11: Comparativa MBR vs. MBBR vs. CAS",
+      "presets": [
+        "Reconversión Hotel (500 m³/d · K1)",
+        "Medio Alta SSA K5 (800 m²/m³)",
+        "Pulimento Nitrificación (SALR 1.2)"
+      ],
+      "fields": {
+        "flow": {
+          "label": "Caudal Q (m³/d)",
+          "hint": "",
+          "options": []
+        },
+        "bod_in": {
+          "label": "DBO₅ Afluente (mg/L)",
+          "hint": "",
+          "options": []
+        },
+        "bod_out": {
+          "label": "DBO₅ Efluente Objetivo (mg/L)",
+          "hint": "",
+          "options": []
+        },
+        "ssa": {
+          "label": "Área Superficial Protegida SSA (m²/m³)",
+          "hint": "K1 ≈ 500 · K3 ≈ 500 · K5 ≈ 800 m²/m³",
+          "options": []
+        },
+        "fill": {
+          "label": "Porcentaje de Llenado de Medio Portador (%)",
+          "hint": "Límite seguro de fluidización: 60–67%",
+          "options": []
+        },
+        "salr": {
+          "label": "Carga Superficial SALR (g DBO₅ / m²·d)",
+          "hint": "Remoción DBO₅: 7–15 · Nitrificación: 0.8–1.5",
+          "options": []
+        }
+      },
+      "example": "Para 500 m³/d removiendo 225 mg/L de DBO₅ (112.5 kg/d = 112,500 g/d) con SALR = 10 g/m²·d: el área de biopelícula requerida es 11,250 m². Usando medio portador MBBR K1 (500 m²/m³) se requieren 22.5 m³ de relleno; al 50% de llenado, el reactor MBBR mide solo 45 m³ (HRT = 2.16 h — ¡3× más pequeño que CAS!).",
+      "traps": [
+        "Sobrellenar tanques MBBR por encima de 65–67%: el medio portador se bloquea como una masa sólida, deja de recircular y provoca zonas muertas y taponamiento de las cribas de retención.",
+        "Usar el área superficial exterior total en lugar del área interna PROTEGIDA (¡los bordes externos se erosionan por colisión entre portadores!).",
+        "Omitir parrillas de aireación de burbuja gruesa/media: el MBBR exige mayor OD (3–4 mg/L para nitrificación) y energía de mezclado vigorosa para mantener el medio en rodadura."
+      ],
+      "benchmarks": [
+        [
+          "Rango Seguro de Llenado",
+          "30% – 60% (Máx. 67%)",
+          "Iniciar en 40–50% para permitir ampliaciones futuras de capacidad"
+        ],
+        [
+          "SALR Remoción de DBO₅",
+          "7 – 15 g DBO₅/m²·d",
+          "Desbaste de alta tasa hasta 20–25 g/m²·d"
+        ],
+        [
+          "SALR Nitrificación",
+          "0.8 – 1.5 g NH₄-N/m²·d",
+          "Requiere OD ≥ 3.0–4.0 mg/L para penetrar la biopelícula"
+        ],
+        [
+          "Abertura de Criba de Retención",
+          "0.6 × diámetro del portador",
+          "Cribas tipo wedge-wire en acero inoxidable 316L con cuchilla de aire"
+        ]
+      ],
+      "faqs": [
+        [
+          "¿Cuál es el porcentaje máximo de llenado para medio portador MBBR?",
+          "Nunca superes el 65–67% de llenado aparente respecto al volumen del tanque. Por encima del 67%, los portadores pierden espacio de fluidización y se compactan contra las cribas de salida."
+        ],
+        [
+          "¿Requiere el MBBR recirculación de lodos (RAS)?",
+          "Un MBBR puro no requiere recirculación (RAS) porque la biomasa crece adherida a los portadores flotantes de HDPE. Sin embargo, los híbridos IFAS combinan MLSS en suspensión (con RAS) más medio portador MBBR."
+        ],
+        [
+          "¿Cuánto más pequeño es un MBBR frente a lodos activados convencionales?",
+          "Típicamente 50–70% menos volumen de reactor (HRT de 2–4 h frente a 6–8 h en CAS), lo que hace al MBBR ideal para hoteles subterráneos y ampliaciones sin terreno disponible."
+        ]
+      ]
+    },
+    "lamella-clarifier-sor-sizing-calculator": {
+      "cat": "COAGULACIÓN Y SEDIMENTACIÓN LAMELAR",
+      "title": "Calculadora de Sedimentador Lamelar 60° (Hazen), Carga Superficial (SOR) y Dosis de PAC",
+      "desc": "Calcula el área proyectada efectiva lamelar A_eff = N·W·L·cos(θ), la carga hidráulica superficial (SOR) de Hazen, el ángulo autolimpiante (≥ 55°–60°) y el consumo diario de coagulante PAC.",
+      "lab_name": "Lab #26: Prueba de Jarras, Potencial Zeta y Lamelas a 60°",
+      "presets": [
+        "Escudo Industrial 700 m³/d (60°)",
+        "Trampa Taponamiento 40° (¡Se Obstruye!)",
+        "Sobredosis PAC 220 mg/L (+mV)"
+      ],
+      "fields": {
+        "flow": {
+          "label": "Caudal Q (m³/d)",
+          "hint": "",
+          "options": []
+        },
+        "n_plates": {
+          "label": "Número de Placas Lamelares N",
+          "hint": "",
+          "options": []
+        },
+        "plate_w": {
+          "label": "Ancho de Placa W (m)",
+          "hint": "",
+          "options": []
+        },
+        "plate_l": {
+          "label": "Longitud Inclinada de Placa L (m)",
+          "hint": "",
+          "options": []
+        },
+        "ang": {
+          "label": "Ángulo de Inclinación θ (°)",
+          "hint": "Debe ser ≥ 55°–60° para autolimpieza",
+          "options": []
+        },
+        "pac": {
+          "label": "Dosis de Coagulante PAC (mg/L)",
+          "hint": "Óptimo en Prueba de Jarras típico: 60–115 mg/L",
+          "options": []
+        }
+      },
+      "example": "Para 700 m³/d (29.2 m³/h) con 32 placas (1.6 m × 1.2 m) a 60°: A_eff = 32 × 1.6 × 1.2 × cos(60°) = 30.7 m², logrando una carga hidráulica superficial (SOR) de Hazen de 0.95 m³/m²·h en menos del 25% de la huella de concreto de un clarificador convencional.",
+      "traps": [
+        "Elegir placas a 40°–45° porque cos(40°) > cos(60°): ¡el lodo pegajoso de hidróxidos no desliza por debajo de 55° y obstruye por completo cada canal!",
+        "Sobredosificar PAC (> 150–200 mg/L) invierte el potencial Zeta coloidal de 0 mV a +15 mV (inversión de carga), volviendo lechosa el agua clarificada.",
+        "Diseñar tolvas con pendiente inferior a 55°–60° provoca formación de túneles (rat-holing) y puentes de lodo séptico en la válvula de purga."
+      ],
+      "benchmarks": [
+        [
+          "Ángulo Autolimpiante de Placas",
+          "55° – 60°",
+          "Nunca por debajo de 55° para lodo químico o biológico"
+        ],
+        [
+          "Carga Hidráulica Superficial (SOR) Hazen",
+          "0.5 – 1.5 m³/m²·h",
+          "Basada en el área horizontal proyectada A_eff"
+        ],
+        [
+          "Espaciamiento entre Canales",
+          "50 mm (2 pulgadas)",
+          "Reduce la distancia de caída vertical de 3.5 m → 5 cm"
+        ],
+        [
+          "Gradiente G Mezcla Rápida vs Lenta",
+          "800 s⁻¹ → 30 s⁻¹",
+          "1 min mezcla rápida + 15 min floculación escalonada"
+        ]
+      ],
+      "faqs": [
+        [
+          "¿Por qué las placas lamelares se instalan siempre entre 55° y 60°?",
+          "Entre 55° y 60°, la gravedad vence la fricción de pared para que los flóculos sedimentados deslicen continuamente a contracorriente hacia la tolva de lodos sin taponar los canales de 50 mm."
+        ],
+        [
+          "¿Por qué sobredosificar PAC enturbia más el agua?",
+          "El exceso de iones positivos de aluminio invierte el potencial Zeta más allá de 0 mV hasta +15 mV (inversión de carga), haciendo que las partículas vuelvan a repelerse formando una turbidez lechosa persistente."
+        ],
+        [
+          "¿Cuánto terreno ahorra un clarificador lamelar?",
+          "Típicamente entre 70% y 85% menos área en planta respecto a un clarificador circular convencional de igual capacidad de sedimentación."
+        ]
+      ]
+    },
+    "blower-aeration-sotr-kw-calculator": {
+      "cat": "AIREACIÓN Y OPEX ENERGÉTICO",
+      "title": "Calculadora de Sopladores AOTR/SOTR, Caudal de Aire (Nm³/h) y Potencia en el Eje (kW)",
+      "desc": "Calcula la tasa real y estándar de transferencia de oxígeno (AOTR/SOTR), el caudal de aire para difusores de burbuja fina (Nm³/h), la potencia adiabática en el eje del soplador (kW) y la energía específica de aireación (kWh/m³).",
+      "lab_name": "Lab #05: Sopladores con VFD y el Impuesto del 10% de Oxígeno",
+      "presets": [
+        "500 m³/d Burbuja Fina (4.5 m)",
+        "Burbuja Gruesa (¡Alta Potencia!)",
+        "PTAR Municipal 5,000 m³/d"
+      ],
+      "fields": {
+        "flow": {
+          "label": "Caudal Q (m³/d)",
+          "hint": "",
+          "options": []
+        },
+        "bod_rem": {
+          "label": "DBO₅ Removida (mg/L)",
+          "hint": "",
+          "options": []
+        },
+        "nh4_rem": {
+          "label": "NH₄⁺-N Nitrificado (mg/L)",
+          "hint": "",
+          "options": []
+        },
+        "depth": {
+          "label": "Profundidad de Sumergencia del Difusor (m)",
+          "hint": "",
+          "options": []
+        },
+        "sote_m": {
+          "label": "SOTE en Agua Limpia (%/m de profundidad)",
+          "hint": "Burbuja fina: 5–6.5%/m · Gruesa: 2%/m",
+          "options": []
+        },
+        "alpha": {
+          "label": "Factor de Corrección Alfa en Campo α",
+          "hint": "Burbuja fina en agua residual: 0.45–0.65",
+          "options": []
+        },
+        "eff": {
+          "label": "Eficiencia Global Cable-a-Aire del Soplador",
+          "hint": "Roots: 0.60–0.68 · Turbo: 0.75–0.82",
+          "options": []
+        }
+      },
+      "example": "Una PTAR de 500 m³/d que remueve 220 mg/L de DBO₅ y 30 mg/L de NH₄-N requiere AOTR = 195 kg O₂/d. Al dividir entre α = 0.55 se obtiene SOTR = 355 kg/d. A 4.5 m de sumergencia (SOTE 24.8%), el caudal de aire es 213 Nm³/h con ~5.1 kW continuos de soplador.",
+      "traps": [
+        "Olvidar la demanda de 4.57 kg O₂ por kg de NH₄⁺-N nitrificado: ¡el nitrógeno suele consumir MÁS oxígeno que la propia DBO₅!",
+        "Usar el SOTE en agua limpia sin aplicar el factor alfa del agua residual (α ≈ 0.50–0.60) subdimensiona los sopladores casi en un factor de 2×.",
+        "Sobre-airear hasta OD de 4–5 mg/L desperdicia 25–40% de la electricidad total de la planta sin aportar remoción adicional de DBO₅."
+      ],
+      "benchmarks": [
+        [
+          "Demanda de Oxígeno por DBO₅",
+          "1.1 – 1.2 kg O₂ / kg DBO₅",
+          "Mayor a alta edad del lodo SRT (respiración endógena)"
+        ],
+        [
+          "Demanda de O₂ por Nitrificación",
+          "4.57 kg O₂ / kg NH₄-N",
+          "La desnitrificación acredita 2.86 kg O₂/kg NO₃-N"
+        ],
+        [
+          "Oxígeno en Aire Seco",
+          "0.28 kg O₂ / Nm³ aire",
+          "21% O₂ en volumen ≈ 23.2% en masa"
+        ],
+        [
+          "Peso de la Aireación en Energía PTAR",
+          "50% – 65% del kWh total",
+          "Mayor palanca de ahorro OPEX mediante control de OD + VFD"
+        ]
+      ],
+      "faqs": [
+        [
+          "¿Por qué los sopladores consumen el 60% de la electricidad de una PTAR?",
+          "Solo ~10–15% del oxígeno inyectado al agua residual logra disolverse realmente (descontando sumergencia, SOTE y factor alfa), por lo que comprimir aire contra 4–5 m de columna de agua domina los kWh de planta."
+        ],
+        [
+          "¿Cuál es la diferencia entre AOTR y SOTR?",
+          "AOTR es el oxígeno transferido realmente en agua residual sucia a temperatura y OD de campo; SOTR es la capacidad estandarizada en agua limpia a 20°C que usan los fabricantes para dimensionar sopladores."
+        ],
+        [
+          "¿Conviene comprar sopladores Roots o turbosopladores?",
+          "Para plantas pequeñas (< 1,500 m³/d), los sopladores Roots con VFD y reserva N+1 son robustos y económicos; por encima de 3,000–5,000 m³/d, los turbosopladores de cojinetes magnéticos ahorran 15–25% de energía."
+        ]
+      ]
+    },
+    "clarifier-sor-weir-loading-slr-calculator": {
+      "cat": "HIDRÁULICA DE CLARIFICADORES",
+      "title": "Calculadora de Clarificador Secundario: Carga Superficial (SOR), Vertedero (WOR) y Carga de Sólidos (SLR)",
+      "desc": "Verifica la carga hidráulica superficial (SOR), la carga sobre vertedero (WOR) y la carga de sólidos pico (SLR) en clarificadores secundarios circulares frente a los límites de arrastre de Metcalf & Eddy y WEF MOP 8.",
+      "lab_name": "Lab #02: Clarificador Secundario y Ecosistema de Lodos Activados",
+      "presets": [
+        "Clarificador Equilibrado Ø10m (1,000 m³/d)",
+        "Trampa Arrastre en Tormenta (Ø7m)",
+        "Municipal Grande Ø24m (6,000 m³/d)"
+      ],
+      "fields": {
+        "flow": {
+          "label": "Caudal Medio Q_avg (m³/d)",
+          "hint": "",
+          "options": []
+        },
+        "flow_peak": {
+          "label": "Caudal Pico Horario Q_peak (m³/d)",
+          "hint": "",
+          "options": []
+        },
+        "dia": {
+          "label": "Diámetro del Clarificador D (m)",
+          "hint": "",
+          "options": []
+        },
+        "mlss": {
+          "label": "Licor Mezclado MLSS en Aireación (mg/L)",
+          "hint": "",
+          "options": []
+        },
+        "ras_pct": {
+          "label": "Relación de Recirculación RAS (% de Q)",
+          "hint": "",
+          "options": []
+        }
+      },
+      "example": "Un clarificador de Ø10 m (A = 78.5 m²) que trata 1,000 m³/d medio / 1,800 m³/d pico con MLSS = 3,200 mg/L y 75% de recirculación (RAS) arroja SOR_avg = 12.7 m/d, SOR_peak = 22.9 m/d y SLR_peak = 128 kg/m²·d — holgadamente debajo del límite de lavado del manto de 150–180 kg/m²·d.",
+      "traps": [
+        "Excluir el caudal de recirculación (RAS) de la fórmula de carga de sólidos (SLR): TODOS los sólidos que entran al clarificador provienen de (Q + Q_RAS) × MLSS; ¡omitir el RAS subestima la SLR en 40–50%!",
+        "Verificar solo el caudal medio diario en lugar del caudal pico de tormenta (que es cuando el manto de lodos rebosa realmente por el vertedero).",
+        "Olvidar la profundidad lateral (SWD ≥ 3.5–4.5 m) necesaria para almacenar el manto de lodo espesado durante picos de lluvia."
+      ],
+      "benchmarks": [
+        [
+          "SOR Medio / Pico",
+          "16–24 / ≤ 40 m³/m²·d",
+          "0.65–1.0 m/h medio · ≤ 1.65 m/h pico"
+        ],
+        [
+          "SLR Media / Pico",
+          "≤ 100 / ≤ 150–180 kg/m²·d",
+          "¡Debe incluir (Q + Q_RAS) × MLSS!"
+        ],
+        [
+          "Carga sobre Vertedero (WOR)",
+          "≤ 125–250 m³/m·d",
+          "Añadir canaleta interior de doble cresta si se excede"
+        ],
+        [
+          "Profundidad Lateral SWD",
+          "3.5 – 4.5 m",
+          "Evita corrientes de densidad que levanten el lodo"
+        ]
+      ],
+      "faqs": [
+        [
+          "¿Por qué se incluye la recirculación (RAS) en la SLR pero NO en la SOR?",
+          "Porque la carga hidráulica superficial (SOR) mide la velocidad ascendente del líquido hacia el vertedero efluente (solo Q sale por arriba), mientras que la carga de sólidos (SLR) mide el flujo másico total de sólidos que llegan al fondo del clarificador (tanto Q como Q_RAS transportan MLSS hacia la campana central)."
+        ],
+        [
+          "¿Qué provoca el arrastre de sólidos en el clarificador secundario durante tormentas?",
+          "El caudal hidráulico pico eleva la SOR por encima de la velocidad de sedimentación mientras una SLR excesiva empuja el manto de lodos hasta la zona del vertedero efluente."
+        ],
+        [
+          "¿Cuándo conviene elegir placas lamelares en lugar de un clarificador circular?",
+          "Cuando el espacio en obra es reducido o para flóculos de hidróxidos químicos; los módulos lamelares reducen la huella superficial en 70–80%."
+        ]
+      ]
+    },
+    "uasb-biogas-cod-methane-calculator": {
+      "cat": "ANAEROBIO Y ENERGÍA DE BIOGÁS",
+      "title": "Calculadora de Volumen Reactor UASB, Velocidad Ascensional y Energía de Biogás / Metano",
+      "desc": "Dimensiona el volumen del reactor anaerobio de manto de lodos de flujo ascendente (UASB), verifica la velocidad ascensional contra lavado de gránulos (0.5–0.9 m/h) y calcula el metano CH₄ (0.35 Nm³/kg DQO) y la potencia eléctrica CHP (kW).",
+      "lab_name": "Lab #12: Gránulos Anaerobios UASB y Energía de Biogás",
+      "presets": [
+        "Cervecería / Alimentos (4,500 mg/L DQO)",
+        "Almidón / Palma Alta DQO (12k)",
+        "Trampa Lavado Gránulos (¡Baja DQO!)"
+      ],
+      "fields": {
+        "flow": {
+          "label": "Caudal Q (m³/d)",
+          "hint": "",
+          "options": []
+        },
+        "cod_in": {
+          "label": "DQO Afluente (mg/L)",
+          "hint": "UASB rentable por encima de 1,500–2,000 mg/L",
+          "options": []
+        },
+        "eff": {
+          "label": "Eficiencia de Remoción de DQO (%)",
+          "hint": "",
+          "options": []
+        },
+        "olr": {
+          "label": "Carga Orgánica Volumétrica OLR (kg DQO/m³·d)",
+          "hint": "UASB granular: 5–12 kg/m³·d",
+          "options": []
+        },
+        "height": {
+          "label": "Altura Útil del Reactor H (m)",
+          "hint": "Típico 5.0–7.0 m",
+          "options": []
+        }
+      },
+      "example": "Una planta de alimentos de 1,200 m³/d con 4,500 mg/L de DQO (5,400 kg DQO/d) a OLR = 8 kg/m³·d necesita un UASB de 675 m³ (H = 6 m, A = 112.5 m², v_up = 0.44 m/h). Al 80% de remoción (4,320 kg DQO/d), genera 1,512 Nm³/d de CH₄ (~2,160 Nm³/d de biogás), equivalentes a ~220 kW continuos de electricidad CHP.",
+      "traps": [
+        "Usar UASB para agua residual doméstica diluida (< 800 mg/L DQO) a alta OLR eleva la velocidad ascensional > 1.0 m/h y ¡lava el costoso lodo granular directo por el separador trifásico GLS!",
+        "Ignorar los sulfatos (SO₄²⁻ > 500 mg/L): las bacterias sulfatorreductoras roban DQO para generar gas H₂S tóxico y corrosivo en lugar de CH₄.",
+        "Omitir un depurador de biogás (Fe₂O₃ / biológico) antes de los motogeneradores CHP: concentraciones de H₂S > 200 ppm destruyen los pistones."
+      ],
+      "benchmarks": [
+        [
+          "Rendimiento Teórico de Metano",
+          "0.35 Nm³ CH₄ / kg DQO_rem",
+          "A condiciones STP (0°C, 1 atm); ~0.38 m³ a 25°C"
+        ],
+        [
+          "Velocidad Ascensional Segura",
+          "0.5 – 0.9 m/h (Máx. 1.0)",
+          "Velocidades mayores lavan los gránulos anaerobios"
+        ],
+        [
+          "OLR de Diseño (Mesofílico 35°C)",
+          "5 – 12 kg DQO/m³·d",
+          "Carga 10× superior a CAS aerobio ¡con 0 kW de sopladores!"
+        ],
+        [
+          "Composición del Biogás",
+          "65–75% CH₄ · 25–35% CO₂",
+          "Poder calorífico inferior ~6.5–7.0 kWh/Nm³ biogás"
+        ]
+      ],
+      "faqs": [
+        [
+          "¿Cuánto metano produce 1 kg de DQO removida?",
+          "En condiciones estándar de temperatura y presión (STP), 1 kg de DQO convertida anaerobiamente produce teóricamente 0.35 Nm³ de gas metano CH₄ puro."
+        ],
+        [
+          "¿Qué sucede si la velocidad ascensional del UASB supera 1.0 m/h?",
+          "El lecho de biomasa granular se expande hacia el separador trifásico Gas-Líquido-Sólido (GLS) y se lava con el efluente, desplomando la remoción de DQO."
+        ],
+        [
+          "¿Cumple el UASB por sí solo los estándares de descarga Clase A?",
+          "No: el UASB remueve de forma económica 75–85% de la DQO de alta carga y genera energía, tras lo cual una etapa aerobia compacta de pulimento (MBBR/CAS/MBR) afina la DBO₅ y el amonio a Clase A."
+        ]
+      ]
+    },
+    "ro-recovery-flux-lsi-calculator": {
+      "cat": "MEMBRANAS Y REÚSO DE AGUA",
+      "title": "Calculadora de Recuperación en Ósmosis Inversa (RO), Flujo (LMH/GFD), Rechazo de Sales e Índice LSI",
+      "desc": "Calcula el porcentaje de recuperación de ósmosis inversa (RO), el factor de concentración (CF), el flujo de membrana (LMH y GFD), el rechazo de sales (%) y el riesgo de incrustación mediante el índice de Langelier (LSI) en alimentación y salmuera.",
+      "lab_name": "Lab #08: Reúso con Ósmosis Inversa (RO) Multibarrera e Incrustación",
+      "presets": [
+        "RO Reúso NEWater (75% · 18 LMH)",
+        "¡Alerta Incrustación al 88%!",
+        "RO Agua Salobre (80% Rec.)"
+      ],
+      "fields": {
+        "q_feed": {
+          "label": "Caudal de Alimentación RO Q_feed (m³/h)",
+          "hint": "",
+          "options": []
+        },
+        "q_perm": {
+          "label": "Caudal de Permeado Q_perm (m³/h)",
+          "hint": "",
+          "options": []
+        },
+        "area": {
+          "label": "Área Total de Membrana (m²)",
+          "hint": "1 elemento 8040 ≈ 37.2 m² (400 ft²)",
+          "options": []
+        },
+        "tds_feed": {
+          "label": "TDS en Alimentación (mg/L)",
+          "hint": "",
+          "options": []
+        },
+        "tds_perm": {
+          "label": "TDS en Permeado (mg/L)",
+          "hint": "",
+          "options": []
+        },
+        "ph": {
+          "label": "pH del Agua de Alimentación",
+          "hint": "",
+          "options": []
+        },
+        "ca_hard": {
+          "label": "Dureza Cálcica (mg/L como CaCO₃)",
+          "hint": "",
+          "options": []
+        },
+        "alk": {
+          "label": "Alcalinidad Total (mg/L como CaCO₃)",
+          "hint": "",
+          "options": []
+        },
+        "temp": {
+          "label": "Temperatura del Agua (°C)",
+          "hint": "",
+          "options": []
+        }
+      },
+      "example": "Al 75% de recuperación (30 m³/h de permeado desde 40 m³/h de alimentación), el factor de concentración es CF = 1 / (1 − 0.75) = 4.0×, ¡cuadruplicando los TDS en la salmuera! En 45 elementos 8040 (1,674 m²), el flujo (LMH) promedio es 17.9 LMH (10.5 GFD) — ideal para reúso de agua residual.",
+      "traps": [
+        "Forzar una RO de reúso de agua residual por encima del 85% de recuperación sin revisar el índice de Langelier (LSI) y la sílice (> 120–150 mg/L SiO₂) en salmuera: ¡los elementos de cola sufren incrustación pétrea en semanas!",
+        "Operar RO de agua residual por encima de 20–22 LMH de flujo desencadena ensuciamiento orgánico (biofouling) irreversible.",
+        "Dejar que incluso 0.1 mg/L de cloro libre llegue a las membranas de poliamida RO oxida de forma permanente la capa de rechazo salino (¡dosificar siempre bisulfito SBS + medidor ORP!)."
+      ],
+      "benchmarks": [
+        [
+          "Flujo RO Reúso Agua Residual",
+          "14 – 20 LMH (8–12 GFD)",
+          "Agua de pozo salobre: 20–26 LMH"
+        ],
+        [
+          "Factor de Concentración CF",
+          "75% → 4× · 80% → 5×",
+          "¡90% de recuperación = 10× concentración en salmuera!"
+        ],
+        [
+          "Límite LSI en Salmuera",
+          "≤ 0 sin antiincrustante",
+          "Hasta +1.8–2.2 con inhibidor de incrustación"
+        ],
+        [
+          "Techo Crítico de Sílice",
+          "120–150 mg/L en salmuera",
+          "Polimeriza de forma irreversible sobre 150–180 mg/L"
+        ]
+      ],
+      "faqs": [
+        [
+          "¿Qué significa un índice de Langelier (LSI) positivo frente a uno negativo?",
+          "LSI > 0 indica agua sobresaturada de carbonato de calcio con tendencia a la incrustación; LSI < 0 indica agua subsaturada y corrosiva para tuberías metálicas y de concreto."
+        ],
+        [
+          "¿Cuántas membranas RO 8040 necesito para 30 m³/h?",
+          "Cada elemento 8040 aporta ~37.2 m² (400 ft²). A un flujo seguro de reúso de 18 LMH necesitas 30,000 / 18 = 1,667 m² → ~45 elementos (p. ej., arreglo 2:1 de tubos de presión de 6 elementos)."
+        ],
+        [
+          "¿Cómo afecta la recuperación a la concentración de salmuera?",
+          "De forma no lineal según CF = 1 / (1 − R): saltar de 75% a 90% de recuperación dispara las sales de la salmuera de 4× a 10×."
+        ]
+      ]
+    },
+    "pipe-volume-0785d2-head-pressure-calculator": {
+      "cat": "HIDRÁULICA DE TUBERÍAS Y MATEMÁTICA",
+      "title": "Calculadora de Área de Tubería (0.785 D²), Volumen, Velocidad y Carga Hidrostática (2.31 ft/PSI · 10.2 m/bar)",
+      "desc": "Calcula la sección transversal circular de tubería (0.785 D²), el volumen de agua (m³ y US gal), la velocidad de flujo (m/s) con verificación de autolimpieza y la presión hidrostática (m de carga ↔ bar ↔ PSI).",
+      "lab_name": "Lab #25: Visualización de 0.785 D², Volumen y Carga 2.31 ft/PSI",
+      "presets": [
+        "Impulsión DN200 (120 m³/h)",
+        "DN100 Muy Pequeña (¡Alta Vel.!)",
+        "DN400 Muy Grande (¡Sedimenta Arena!)"
+      ],
+      "fields": {
+        "dia_mm": {
+          "label": "Diámetro Interno de Tubería DN (mm)",
+          "hint": "",
+          "options": []
+        },
+        "len_m": {
+          "label": "Longitud de Tubería L (m)",
+          "hint": "",
+          "options": []
+        },
+        "q_m3h": {
+          "label": "Caudal Q (m³/h)",
+          "hint": "",
+          "options": []
+        },
+        "head_m": {
+          "label": "Altura de Columna de Agua H (m)",
+          "hint": "",
+          "options": []
+        }
+      },
+      "example": "Duplicar el diámetro de tubería de DN100 a DN200 multiplica la sección transversal (0.785 D²) por 4× — reduciendo la velocidad de 4.24 m/s (transitorio peligroso) justo al rango ideal de 1.06 m/s. Una columna de agua de 25 m equivale a 2.45 bar (35.5 PSI).",
+      "traps": [
+        "Introducir el diámetro en pulgadas dentro de 0.785 D² sin convertir a pies (1 ft = 12 in → ¡el área queda errónea por un factor de 144×!).",
+        "Pensar que duplicar el diámetro solo duplica la capacidad de la tubería: el área escala con D², por lo que duplicar el diámetro cuadruplica (4×) el volumen y la capacidad hidráulica.",
+        "Creer que la presión hidrostática depende del ancho del tanque: un tubo de 10 m de alto y una presa oceánica de 10 m de altura ejercen exactamente la misma presión de ~1.0 bar en el fondo."
+      ],
+      "benchmarks": [
+        [
+          "Velocidad Mínima en Alcantarillado por Gravedad",
+          "≥ 0.6 – 0.7 m/s",
+          "Evita sedimentación de arenas y sólidos (CONAGUA / WEF)"
+        ],
+        [
+          "Velocidad Óptima en Línea de Impulsión",
+          "1.0 – 2.0 m/s",
+          "Equilibra pérdida por fricción frente a autolimpieza"
+        ],
+        [
+          "Conversión de Carga Hidrostática",
+          "1 bar = 10.2 m · 1 PSI = 2.31 ft",
+          "¡Independiente del ancho de la tubería o del tanque!"
+        ],
+        [
+          "Factor de Área del Círculo",
+          "π / 4 = 0.7854",
+          "Un círculo ocupa el 78.5% de su cuadrado circunscrito D×D"
+        ]
+      ],
+      "faqs": [
+        [
+          "¿Por qué 0.785 × D² es idéntico a π × r²?",
+          "Porque el radio es r = D/2, así que π × (D/2)² = (π / 4) × D² = 0.7854 × D². Indica que un círculo cubre el 78.5% de un cuadrado de lado D × D."
+        ],
+        [
+          "¿Cuál es la velocidad ideal en una línea de impulsión de aguas residuales?",
+          "Entre 0.9 y 2.0 m/s (3–6.5 ft/s): suficiente para arrastrar sólidos sedimentados (> 0.6 m/s) sin generar fricción excesiva ni golpe de ariete severo (> 2.5 m/s)."
+        ],
+        [
+          "¿Cuántos metros de columna de agua equivalen a 1 bar?",
+          "10.197 metros (redondeados habitualmente a 10.2 m en ingeniería) a 20°C — o bien 2.31 pies por cada PSI en unidades US."
+        ]
+      ]
+    },
+    "bod-cod-nutrient-ratio-100-5-1-calculator": {
+      "cat": "NUTRIENTES Y BIODEGRADABILIDAD",
+      "title": "Calculadora Relación DBO₅:N:P (100:5:1), Dosificación de Urea/DAP y Relación DBO₅/DQO",
+      "desc": "Verifica el balance aerobio DBO₅:N:P = 100:5:1, diagnostica el esponjamiento filamentoso por déficit industrial de nutrientes, calcula la dosis diaria de Urea (46% N) y DAP (20% P) y evalúa la biodegradabilidad DBO₅/DQO.",
+      "lab_name": "Lab #02: Balance de Nutrientes en Lodos Activados y Esponjamiento",
+      "presets": [
+        "Déficit Bebidas / Azúcar (¡Bulking!)",
+        "Agua Residual Doméstica (Equilibrada)",
+        "Textil / Colorantes (Baja DBO/DQO 0.25)"
+      ],
+      "fields": {
+        "flow": {
+          "label": "Caudal Q (m³/d)",
+          "hint": "",
+          "options": []
+        },
+        "bod": {
+          "label": "DBO₅ Afluente (mg/L)",
+          "hint": "",
+          "options": []
+        },
+        "cod": {
+          "label": "DQO Afluente (mg/L)",
+          "hint": "",
+          "options": []
+        },
+        "n_in": {
+          "label": "N Biodisponible Afluente (mg/L)",
+          "hint": "",
+          "options": []
+        },
+        "p_in": {
+          "label": "P Biodisponible Afluente (mg/L)",
+          "hint": "",
+          "options": []
+        }
+      },
+      "example": "Una planta de bebidas de 500 m³/d con 600 mg/L de DBO₅ necesita 30 mg/L de N y 6 mg/L de P. Con solo 12 mg/L de N y 2 mg/L de P presentes, el déficit (18 mg/L N, 4 mg/L P) requiere 19.6 kg/d de Urea (46% N) y 10.0 kg/d de DAP (~20% P) para frenar el esponjamiento viscoso por falta de nutrientes.",
+      "traps": [
+        "Aplicar 100:5:1 a reactores anaerobios UASB: la biomasa anaerobia crece 5× más lento y solo requiere DQO:N:P ≈ 350:5:1.",
+        "Sobredosificar Urea o DAP por encima del requerimiento provoca que el Nitrógeno Total o Fósforo Total efluente incumplan la norma de descarga.",
+        "Olvidar que el DAP (fosfato diamónico, 18-46-0) aporta TANTO 18% de N COMO 20% de P elemental: ¡resta el nitrógeno del DAP a la dosis de Urea!"
+      ],
+      "benchmarks": [
+        [
+          "Relación Biológica Aerobia",
+          "DBO₅ : N : P = 100 : 5 : 1",
+          "Previene el esponjamiento viscoso y filamentoso"
+        ],
+        [
+          "Relación Anaerobia UASB",
+          "DQO : N : P ≈ 350 : 5 : 1",
+          "Menor producción de lodo = menor demanda de nutrientes"
+        ],
+        [
+          "DBO₅ / DQO ≥ 0.45",
+          "Fácilmente Biodegradable",
+          "Ideal para tratamiento biológico directo"
+        ],
+        [
+          "DBO₅ / DQO < 0.30",
+          "Refractaria / Tóxica",
+          "Requiere pretratamiento con Fenton AOP / Coagulación"
+        ]
+      ],
+      "faqs": [
+        [
+          "¿Por qué las plantas azucareras y papeleras sufren esponjamiento severo?",
+          "Su agua residual es rica en carbono (DBO₅) pero pobre en nitrógeno y fósforo; las bacterias filamentosas de bajos nutrientes y los polímeros viscosos desplazan a las formadoras de flóculo si no se dosifica Urea/DAP."
+        ],
+        [
+          "¿Qué significa una relación DBO₅/DQO inferior a 0.30?",
+          "Que la mayoría de la carga orgánica no es biodegradable (colorantes, solventes, tensoactivos); la aireación biológica directa dejará una DQO residual alta salvo que la coagulación química o Fenton AOP rompan primero las moléculas."
+        ],
+        [
+          "¿Cuánto fósforo elemental contiene el fertilizante comercial DAP?",
+          "El DAP estándar 18-46-0 contiene 46% de P₂O₅, lo cual equivale a 46% × 0.436 = ~20% de fósforo elemental (P), además de 18% de nitrógeno elemental (N)."
+        ]
+      ]
+    },
+    "tank-buoyancy-uplift-safety-factor-calculator": {
+      "cat": "ESTRUCTURAL Y GEOTECNIA",
+      "title": "Calculadora de Subpresión y Flotación Hidrostática en Tanques Enterrados de Concreto (FS ≥ 1.15)",
+      "desc": "Verifica el factor de seguridad contra subpresión y flotación hidrostática (FS ≥ 1.15) en tanques de concreto enterrados vacíos, incluyendo peso propio del concreto armado y lastre de suelo sobre la zarpa perimetral.",
+      "lab_name": "Lab #03: Por Qué Flotan los Tanques Enterrados Vacíos",
+      "presets": [
+        "Nivel Freático Alto Flotación (¡FS < 1!)",
+        "Con Zarpa Antiflotación 0.8m (Seguro)",
+        "Tanque Somero de Hotel (NF Bajo)"
+      ],
+      "fields": {
+        "len": {
+          "label": "Longitud Interna del Tanque L (m)",
+          "hint": "",
+          "options": []
+        },
+        "wid": {
+          "label": "Ancho Interno del Tanque W (m)",
+          "hint": "",
+          "options": []
+        },
+        "dep": {
+          "label": "Altura de Muro H (m)",
+          "hint": "",
+          "options": []
+        },
+        "twall": {
+          "label": "Espesor de Muro de Concreto (m)",
+          "hint": "",
+          "options": []
+        },
+        "tslab": {
+          "label": "Espesor de Losa de Fondo (m)",
+          "hint": "",
+          "options": []
+        },
+        "gwt_sub": {
+          "label": "Altura del Nivel Freático Sobre la Losa (m)",
+          "hint": "",
+          "options": []
+        },
+        "toe": {
+          "label": "Extensión de Zarpa Antiflotación (m)",
+          "hint": "La columna de suelo sobre la zarpa resiste la subpresión",
+          "options": []
+        }
+      },
+      "example": "Un tanque vacío de concreto de 12 × 8 × 4.5 m sumergido 4.2 m bajo el nivel freático y sin zarpa experimenta ~4,800 kN de subpresión de Arquímedes frente a solo ~2,450 kN de peso de concreto (FS = 0.51): ¡FLOTARÁ como un barco de concreto al vaciarlo para mantenimiento salvo que se ancle con zarpas, válvulas de alivio hidrostático o pilotes de tensión!",
+      "traps": [
+        "Revisar la flotación hidrostática con el tanque lleno de agua residual: ¡la condición crítica de falla SIEMPRE ocurre con el tanque VACÍO durante construcción o mantenimiento de difusores!",
+        "Usar el peso volumétrico seco del suelo (18 kN/m³) en lugar del peso sumergido boyante (~9–10 kN/m³) sobre la zarpa sobreestima el peso estabilizador en 80%.",
+        "Confiar en la fricción lateral de muros en arcillas blandas costeras o arenas licuables sin validación geotécnica."
+      ],
+      "benchmarks": [
+        [
+          "Factor de Seguridad Tanque Vacío",
+          "FS ≥ 1.15 – 1.25",
+          "Criterio estructural antiflotación ACI 350 / CONAGUA"
+        ],
+        [
+          "Peso Volumétrico Concreto Armado",
+          "24.5 – 25.0 kN/m³",
+          "Concreto estructural estándar para contención de líquidos"
+        ],
+        [
+          "Lastre de Suelo Sumergido",
+          "9.0 – 10.5 kN/m³",
+          "γ_sat − γ_w (peso específico efectivo sumergido)"
+        ],
+        [
+          "Medidas Antiflotación",
+          "Zarpa · Losa Gruesa · Pilotes",
+          "O válvulas de alivio de subpresión hidrostática (si se permiten)"
+        ]
+      ],
+      "faqs": [
+        [
+          "¿Puede un tanque pesado de concreto realmente flotar y salirse del suelo?",
+          "¡Sí! Un tanque vacío de concreto es básicamente aire dentro de un casco impermeable. Cuando el peso del agua subterránea desplazada supera el peso del concreto más el lastre de suelo (FS < 1.0), emerge como un barco y fractura todas las tuberías conectadas."
+        ],
+        [
+          "¿Cuál es el factor de seguridad mínimo requerido contra subpresión?",
+          "ACI 350 y los códigos internacionales de PTAR exigen FS ≥ 1.15 (a menudo 1.20–1.25 en llanuras aluviales o zonas costeras) bajo el escenario de tanque vacío con nivel freático máximo."
+        ],
+        [
+          "¿Cómo ayuda una zarpa perimetral en la losa de fondo a evitar la flotación?",
+          "Extender la losa de fondo 0.5–1.0 m más allá de los muros moviliza el peso sumergido del relleno compactado que descansa directamente sobre el talón de la zarpa."
+        ]
+      ]
+    },
+    "sbr-cycle-decanter-sizing-calculator": {
+      "cat": "DISEÑO BIOLÓGICO POR LOTES",
+      "title": "Calculadora de Volumen SBR (Reactor Discontinuo Secuencial), Ciclos y Dimensionamiento del Decantador",
+      "desc": "Dimensiona el volumen útil del reactor discontinuo secuencial (SBR), la relación de llenado, el resguardo de agua clara sobre el manto de lodos (verificación de SVI) y el caudal pico de descarga del decantador.",
+      "lab_name": "Lab #04: Zonas Aerobia, Anóxica y Anaerobia",
+      "presets": [
+        "SBR 2 Tanques 500 m³/d (Ciclo 6h)",
+        "Riesgo Esponjamiento Alto SVI (SVI 190)",
+        "Municipal 3 Tanques 2,000 m³/d (4h)"
+      ],
+      "fields": {
+        "flow": {
+          "label": "Caudal Diario Q (m³/d)",
+          "hint": "",
+          "options": []
+        },
+        "n_tanks": {
+          "label": "Número de Reactores SBR",
+          "hint": "",
+          "options": []
+        },
+        "cycle_h": {
+          "label": "Duración Total del Ciclo (horas)",
+          "hint": "Típico: 4, 6 u 8 h",
+          "options": []
+        },
+        "decant_h": {
+          "label": "Duración de la Fase de Decantación (horas)",
+          "hint": "",
+          "options": []
+        },
+        "mlss": {
+          "label": "MLSS de Diseño en Nivel Máximo (mg/L)",
+          "hint": "",
+          "options": []
+        },
+        "svi": {
+          "label": "SVI de Diseño (mL/g)",
+          "hint": "Usar 120–150 mL/g para margen seguro de decantación",
+          "options": []
+        },
+        "fill_ratio": {
+          "label": "Relación de Llenado (V_fill / V_tank)",
+          "hint": "Rango típico seguro: 0.25–0.40",
+          "options": []
+        },
+        "depth": {
+          "label": "Tirante Máximo de Agua H (m)",
+          "hint": "",
+          "options": []
+        }
+      },
+      "example": "Para 500 m³/d en 2 reactores SBR con ciclo de 6 horas (4 ciclos/día/tanque), cada lote de llenado es de 62.5 m³. Con relación de llenado 0.35, cada tanque requiere 179 m³ útiles; decantar en 1.0 h fija el caudal pico del decantador y la desinfección aguas abajo en 62.5 m³/h.",
+      "traps": [
+        "Dimensionar los canales UV o tanques de contacto de cloro aguas abajo para el caudal medio (20.8 m³/h) en lugar del caudal pico de decantación (62.5 m³/h = ¡3× mayor!).",
+        "Ignorar la expansión por SVI alto: si el índice volumétrico de lodos (SVI) sube a 180 mL/g con 4,000 mg/L de MLSS, el manto sedimentado ocupa 72% del tirante y los sólidos se escapan directo por el decantador.",
+        "Instalar solo 1 tanque SBR sin tanque de ecualización aguas arriba cuando el agua residual llega de forma continua 24/7."
+      ],
+      "benchmarks": [
+        [
+          "Relación de Llenado (V_fill / V_tot)",
+          "0.25 – 0.40",
+          "Relaciones mayores reducen volumen pero elevan el riesgo de arrastre"
+        ],
+        [
+          "Resguardo de Agua Clara en Decantación",
+          "≥ 0.60 m (2.0 ft)",
+          "Distancia vertical entre vertedero inferior del decantador y manto de lodos"
+        ],
+        [
+          "Distribución Estándar Ciclo 4–6 h",
+          "50% Reacción · 25% Sedim.",
+          "15–20% Decantación + 5–10% Reposo / purga WAS"
+        ],
+        [
+          "Regla de Diseño Aguas Abajo",
+          "Q_design = Q_decanter",
+          "Dimensionar siempre cloro/UV/filtración al caudal pico de decantación"
+        ]
+      ],
+      "faqs": [
+        [
+          "¿Por qué el caudal del decantador es mucho mayor que el caudal medio de la planta?",
+          "Porque todo un lote de agua acumulado durante 6 horas debe descargarse en apenas 45–60 minutos durante la fase de decantación, generando un pico hidráulico de 3×–5× aguas abajo."
+        ],
+        [
+          "¿Necesitan las plantas SBR clarificador secundario o bombas de recirculación (RAS)?",
+          "No: la reacción biológica y la sedimentación en reposo ocurren dentro del mismo reactor separadas en el tiempo y no en el espacio, eliminando clarificadores externos y circuitos RAS."
+        ],
+        [
+          "¿Qué resguardo mínimo de agua clara evita el arrastre de lodo durante la decantación?",
+          "Mantener al menos 0.60 m (2 ft) de sobrenadante claro entre la cota mínima de admisión del decantador y la parte superior del manto sedimentado al SVI de diseño."
+        ]
+      ]
+    },
+    "sludge-dewatering-99-to-80-polymer-calculator": {
+      "cat": "DESHIDRATACIÓN DE LODOS Y OPEX",
+      "title": "Calculadora de Reducción de Volumen de Lodos (Paradoja 99% → 80%) y Dosis de Polímero",
+      "desc": "Calcula la reducción exacta del volumen de torta de lodo (V₂ = V₁ × %DS₁/%DS₂), el tonelaje de materia seca, el consumo de polímero en filtro banda o centrífuga (kg/tDS), el caudal de filtrado recirculado y el OPEX de disposición.",
+      "lab_name": "Lab #09: La Paradoja de Deshidratación de Lodos del 99% al 80%",
+      "presets": [
+        "1% WAS → 20% Filtro Banda (¡Corte 20×!)",
+        "3% Espesado → 26% Centrífuga",
+        "Trampa Sobredosis Polímero (16 kg/tDS)"
+      ],
+      "fields": {
+        "vol_in": {
+          "label": "Volumen de Lodo Líquido Afluente (m³/d)",
+          "hint": "",
+          "options": []
+        },
+        "ds_in": {
+          "label": "Sólidos Secos de Alimentación (% DS)",
+          "hint": "WAS ≈ 0.8–1.2% · Espesado ≈ 2.5–4.0%",
+          "options": []
+        },
+        "ds_out": {
+          "label": "Sólidos Secos de la Torta Deshidratada (% DS)",
+          "hint": "Filtro banda 16–22% · Centrífuga 20–28% · Filtro prensa 30–40%",
+          "options": []
+        },
+        "poly_dose": {
+          "label": "Dosis de Polímero Catiónico (kg / tDS)",
+          "hint": "Óptimo típico: 4–10 kg/tDS",
+          "options": []
+        },
+        "haul_cost": {
+          "label": "Costo de Transporte y Disposición ($ / ton húmeda)",
+          "hint": "",
+          "options": []
+        }
+      },
+      "example": "Deshidratar 100 m³/d de lodo con 99% de humedad (1% sólidos secos = 1,000 kg DS/d) hasta 80% de humedad (20% DS) NO reduce el volumen un 19%: ¡lo reduce 20×, pasando de 100 m³ a tan solo 5.0 toneladas húmedas/día!",
+      "traps": [
+        "Creer que bajar de 99% a 80% de humedad elimina solo el 19% del volumen: el volumen depende de la razón de SÓLIDOS SECOS (%DS₂ / %DS₁ = 20 / 1 = ¡reducción de 20×!).",
+        "Sobredosificar polímero catiónico por encima de 12–15 kg/tDS vuelve viscosos los flóculos, tapona las lonas del filtro banda y provoca expulsión lateral de torta.",
+        "Olvidar que los 95 m³/d de filtrado/escurrido rico en amonio y fósforo retornan directamente a la cabecera de la PTAR."
+      ],
+      "benchmarks": [
+        [
+          "Espesador por Gravedad",
+          "2.5% – 4.5% DS",
+          "Reduce el volumen de purga WAS 3–4× antes de la deshidratación mecánica"
+        ],
+        [
+          "Filtro Banda / Prensa de Tornillo",
+          "16% – 22% DS",
+          "Bajo kWh/tDS · 4–8 kg polímero catiónico/tDS"
+        ],
+        [
+          "Centrífuga Decantadora",
+          "20% – 28% DS",
+          "Equipo compacto y cerrado para control de olores · 7–12 kg/tDS"
+        ],
+        [
+          "Filtro Prensa de Placas y Marcos",
+          "30% – 42% DS",
+          "Máxima sequedad para lodos industriales de hidróxidos metálicos"
+        ]
+      ],
+      "faqs": [
+        [
+          "¿Por qué pasar de 99% de agua a 80% de agua reduce el volumen del lodo 20×?",
+          "La masa de sólidos secos permanece constante. Al 1% DS, 1 tonelada de sólidos secos arrastra 99 toneladas de agua (100 toneladas en total). Al 20% DS, esa misma 1 tonelada de sólidos secos lleva solo 4 toneladas de agua (5 toneladas en total — ¡20× menor!)."
+        ],
+        [
+          "¿Cuánto polímero consume normalmente un filtro banda?",
+          "Habitualmente entre 4 y 8 kg de polímero catiónico activo por tonelada métrica de sólidos secos (8–16 lb/dry ton), verificados con pruebas de floculación en jarras y tiempo de succión capilar (CST)."
+        ],
+        [
+          "¿Qué sucede con el agua de filtrado extraída durante la deshidratación?",
+          "El filtrado o centrado se bombea de vuelta a la cabecera de la planta o al tanque de ecualización; en lodos digeridos anaerobiamente, esta corriente lateral puede aportar 15–25% de la carga total de amonio de la PTAR."
+        ]
+      ]
+    },
+    "uv-disinfection-dose-uvt-calculator": {
+      "cat": "DESINFECCIÓN UV Y REÚSO",
+      "title": "Calculadora de Dosis de Desinfección UV (mJ/cm²), Transmitancia UV (UVT 254 nm) e Inactivación Log",
+      "desc": "Calcula la intensidad UV promedio según Beer-Lambert, la dosis efectiva de desinfección (mJ/cm²), la absorbancia A₂₅₄ y el cumplimiento de inactivación de patógenos Title 22 / US EPA a partir de la transmitancia UV (UVT%).",
+      "lab_name": "Lab #08: Reúso de Agua Multibarrera (UF + RO + UV)",
+      "presets": [
+        "Efluente Secundario (UVT 65% · 40 mJ)",
+        "Reúso Title 22 (UVT 85% · 100 mJ)",
+        "Textil Turbio (¡UVT 35% Falla!)"
+      ],
+      "fields": {
+        "uvt": {
+          "label": "Transmitancia UV del Agua UVT (% a 254 nm)",
+          "hint": "Secundario: 55–70% · Reúso filtrado: 75–90%",
+          "options": []
+        },
+        "intensity": {
+          "label": "Intensidad en Camisa de Cuarzo I₀ (mW/cm²)",
+          "hint": "",
+          "options": []
+        },
+        "path_cm": {
+          "label": "Espesor Promedio de Lámina de Agua L (cm)",
+          "hint": "",
+          "options": []
+        },
+        "contact_s": {
+          "label": "Tiempo de Exposición t (segundos)",
+          "hint": "",
+          "options": []
+        },
+        "target_dose": {
+          "label": "Dosis de Diseño Objetivo (mJ/cm²)",
+          "hint": "30–40 descarga · 80–100 reúso Title 22",
+          "options": []
+        }
+      },
+      "example": "Con UVT = 65% (A₂₅₄ = 0.187 cm⁻¹) en un espesor de agua de 2.5 cm, salida en camisa de 14 mW/cm² y 12 s de contacto, la atenuación de Beer-Lambert deja 8.6 mW/cm² de intensidad media → Dosis = 103 mJ/cm². ¡Baja la UVT al 35% y la dosis efectiva colapsa a menos de la mitad!",
+      "traps": [
+        "Medir solo la turbidez (NTU) sin medir la transmitancia UV (UVT-254): hierro disuelto, ácidos húmicos o colorantes textiles lucen cristalinos a simple vista pero bloquean casi por completo la luz UV de 254 nm.",
+        "Ignorar el ensuciamiento de las camisas de cuarzo (incrustación de calcio/hierro) y el factor de fin de vida útil de lámpara (EOLL ≈ 0.70–0.80).",
+        "Sólidos suspendidos altos (SST > 20–30 mg/L) protegen bacterias dentro de partículas en suspensión donde la radiación UV no logra penetrar."
+      ],
+      "benchmarks": [
+        [
+          "Dosis UV Descarga Municipal",
+          "30 – 40 mJ/cm²",
+          "Cumple límites típicos de E. coli y coliformes fecales"
+        ],
+        [
+          "Reúso Sin Restricciones Title 22",
+          "80 – 100 mJ/cm²",
+          "Validación 5-log de poliovirus / colífago MS2"
+        ],
+        [
+          "Cryptosporidium / Giardia 3-Log",
+          "11 – 12 mJ/cm²",
+          "¡Mucho más eficaz que el cloro frente a Cryptosporidium!"
+        ],
+        [
+          "Inactivación 4-Log de Adenovirus",
+          "186 mJ/cm²",
+          "Virus hídrico más resistente a la radiación UV (EPA LT2)"
+        ]
+      ],
+      "faqs": [
+        [
+          "¿Por qué importa más la transmitancia UV (UVT) que la turbidez en desinfección UV?",
+          "La UVT mide la transmisión real de la luz germicida de 254 nm a través de 1 cm de agua. Compuestos orgánicos disueltos, hierro y color desploman la UVT drásticamente incluso con baja turbidez."
+        ],
+        [
+          "¿Deja la desinfección UV algún residual en las tuberías de distribución?",
+          "No: la radiación UV inactiva patógenos al instante dañando su ADN/ARN sin generar subproductos tóxicos (DBPs), pero no provee desinfectante residual en tanques ni redes posteriores."
+        ],
+        [
+          "¿Cuál es la diferencia entre lámparas UV de baja presión (LP) y presión media (MP)?",
+          "Las lámparas de baja presión y alta salida (LPHO) emiten luz monocromática a 254 nm con alta eficiencia eléctrica (~35–40%); las de presión media emiten espectro amplio en menor espacio pero con mayor consumo de kWh."
+        ]
+      ]
+    },
+    "manning-open-channel-sewer-velocity-calculator": {
+      "cat": "HIDRÁULICA DE ALCANTARILLADO POR GRAVEDAD",
+      "title": "Calculadora de Manning en Canal Abierto y Alcantarillado: Tirante Parcial, Velocidad y Autolimpieza",
+      "desc": "Calcula el caudal en alcantarillado circular parcialmente lleno (Q), la velocidad de Manning (v), el radio hidráulico (Rh), el número de Froude y la autolimpieza (≥ 0.60 m/s) para prevenir septicidad y H₂S.",
+      "lab_name": "Lab #19: Colector Ovoide vs. Circular a Sección Parcial",
+      "presets": [
+        "Colector DN300 (0.5% · 50% Llenado)",
+        "Trampa Azolve 3 AM (15% Llenado)",
+        "Capacidad Máxima Pico (93% Llenado)"
+      ],
+      "fields": {
+        "diam_mm": {
+          "label": "Diámetro Interno de Tubería D (mm)",
+          "hint": "",
+          "options": []
+        },
+        "slope_pct": {
+          "label": "Pendiente de Plantilla S (%)",
+          "hint": "0.5% = 0.005 m/m (5 mm/m)",
+          "options": []
+        },
+        "n_manning": {
+          "label": "Coeficiente de Rugosidad de Manning n",
+          "hint": "PVC/HDPE: 0.010–0.011 · Concreto: 0.013",
+          "options": []
+        },
+        "fill_pct": {
+          "label": "Relación de Tirante y/D (%)",
+          "hint": "¡El caudal máximo por gravedad ocurre al 93.8% de llenado!",
+          "options": []
+        }
+      },
+      "example": "Un colector de concreto DN300 (n = 0.013) instalado con pendiente de 0.50% trabajando a medio tubo (y/D = 50%) conduce 34.4 L/s (2,970 m³/d) a 0.97 m/s — con holgura sobre la velocidad de autolimpieza de 0.60 m/s. Al 15% de llenado nocturno, la velocidad cae a 0.50 m/s y la arena sedimenta.",
+      "traps": [
+        "Suponer que la descarga máxima ocurre a tubo 100% lleno: la capacidad máxima por gravedad ocurre a y/D = 93.8% (~107.6% del caudal a sección llena) porque tocar la clave añade perímetro mojado de fricción sin apenas aportar área.",
+        "Sobredimensionar colectores 'por seguridad' reduce el tirante y/D en tiempo seco, bajando la velocidad por debajo de 0.60 m/s y convirtiendo el colector en un generador séptico de gas H₂S.",
+        "Confundir pendiente en porcentaje (0.5%) con pendiente decimal (0.005 m/m) — ¡introduce un error de factor 10 en la velocidad!"
+      ],
+      "benchmarks": [
+        [
+          "Velocidad Mínima de Autolimpieza",
+          "≥ 0.60 – 0.70 m/s (2.0 ft/s)",
+          "Evita sedimentación de arenas orgánicas y septicidad por H₂S"
+        ],
+        [
+          "Velocidad Máxima de Erosión en Concreto",
+          "≤ 3.0 – 4.0 m/s",
+          "Velocidades mayores desprenden H₂S y desgastan la solera"
+        ],
+        [
+          "Relación de Tirante Pico de Diseño",
+          "50% – 75% (máx. 80%)",
+          "Reserva cámara de aire para ventilación y picos"
+        ],
+        [
+          "Valores de Manning n",
+          "HDPE 0.011 · Concreto 0.013",
+          "Metal corrugado: 0.022–0.024"
+        ]
+      ],
+      "faqs": [
+        [
+          "¿Por qué un colector circular conduce MÁS agua al 94% lleno que al 100% lleno?",
+          "Cerca de la clave del círculo, cerrar el último 6% de tirante incrementa bruscamente el perímetro mojado (fricción de pared) mientras agrega casi cero área hidráulica, reduciendo ligeramente el radio hidráulico Rh."
+        ],
+        [
+          "¿Cuál es la pendiente mínima para un colector sanitario DN200 (8 pulgadas)?",
+          "Típicamente 0.40% a 0.50% (regla 1/D en métrico: 1/200 = 0.5%) para mantener una velocidad de autolimpieza ≥ 0.60 m/s al caudal de diseño."
+        ],
+        [
+          "¿Cómo mejoran los colectores ovoides la velocidad a bajos caudales?",
+          "Su fondo estrecho en forma de V concentra los caudales mínimos de las 3 AM en un radio hidráulico más profundo, sosteniendo la velocidad sobre 0.60 m/s sin requerir excavaciones más profundas."
+        ]
+      ]
+    },
+    "hazen-williams-pipe-headloss-pump-kw-calculator": {
+      "cat": "LÍNEAS DE IMPULSIÓN Y POTENCIA DE BOMBEO",
+      "title": "Calculadora Hazen-Williams de Pérdidas por Fricción, Carga Dinámica Total (TDH) y Potencia (kW / HP)",
+      "desc": "Calcula la pérdida de carga por fricción en tuberías a presión (hf) mediante Hazen-Williams, la carga dinámica total (TDH), la velocidad, la potencia hidráulica, la potencia eléctrica cable-a-agua (kW/HP) y kWh/m³.",
+      "lab_name": "Lab #07: Perfil Hidráulico de Planta (HGL) y Pérdidas de Carga",
+      "presets": [
+        "Impulsión DN200 (120 m³/h · C=130)",
+        "¡Trampa Fricción Tubería DN125!",
+        "Impulsión HDPE Nueva (C=150 · 250 m³/h)"
+      ],
+      "fields": {
+        "flow_m3h": {
+          "label": "Caudal de Bombeo Q (m³/h)",
+          "hint": "",
+          "options": []
+        },
+        "diam_mm": {
+          "label": "Diámetro Interno de Tubería D (mm)",
+          "hint": "",
+          "options": []
+        },
+        "len_m": {
+          "label": "Longitud Total de Tubería L (m)",
+          "hint": "",
+          "options": []
+        },
+        "c_hw": {
+          "label": "Coeficiente de Rugosidad Hazen-Williams C",
+          "hint": "HDPE/PVC 140–150 · Hierro revestido 130 · Hierro viejo 100",
+          "options": []
+        },
+        "static_h": {
+          "label": "Desnivel Geométrico Estático Hs (m)",
+          "hint": "",
+          "options": []
+        },
+        "minor_h": {
+          "label": "Pérdidas Locales en Válvulas y Accesorios hm (m)",
+          "hint": "",
+          "options": []
+        },
+        "eff_pct": {
+          "label": "Eficiencia Global Cable-a-Agua η (%)",
+          "hint": "Eficiencia bomba × motor (típicamente 60–75%)",
+          "options": []
+        }
+      },
+      "example": "Bombear 120 m³/h a través de 450 m de tubería DN200 (C = 130) produce v = 1.06 m/s y hf = 2.66 m (TDH = 16.2 m, 7.8 kW). Reduce la tubería a DN125 y las pérdidas se disparan (200/125)^4.87 = 9.9× hasta 26.3 m, ¡triplicando la factura eléctrica!",
+      "traps": [
+        "Subestimar el exponente D^4.87: reducir el diámetro de la tubería apenas un 20% triplica las pérdidas por fricción durante los 25 años de vida útil del bombeo.",
+        "Usar C = 150 en líneas de impulsión de aguas residuales envejecidas: grasas y biopelícula reducen rápidamente el C efectivo a 110–120.",
+        "Dimensionar motores con la potencia hidráulica (WHP) sin dividir entre la eficiencia combinada bomba × motor × VFD (eficiencia cable-a-agua η)."
+      ],
+      "benchmarks": [
+        [
+          "Rango de Velocidad en Impulsión",
+          "0.80 – 2.20 m/s",
+          "≥ 0.75 m/s evita sedimentación; ≤ 2.5 m/s limita golpe de ariete y kWh"
+        ],
+        [
+          "Hazen-Williams C (Aguas Residuales)",
+          "120 – 130 diseño",
+          "Usar C conservador por incrustación de biopelícula/grasas"
+        ],
+        [
+          "Eficiencia Cable-a-Agua Sumergible",
+          "55% – 72%",
+          "Incluye pérdidas en impulsor, motor y cable"
+        ],
+        [
+          "Conversión de Unidades de Potencia",
+          "1 kW = 1.341 HP",
+          "Energía específica = kW ÷ Q (m³/h) en kWh/m³"
+        ]
+      ],
+      "faqs": [
+        [
+          "¿Por qué el diámetro de la tubería afecta tan drásticamente las pérdidas por fricción?",
+          "Porque las pérdidas por fricción son inversamente proporcionales al diámetro elevado a la potencia 4.87 (1/D^4.87). ¡Duplicar el diámetro reduce las pérdidas por fricción casi 30×!"
+        ],
+        [
+          "¿Cuándo NO es válida la ecuación de Hazen-Williams?",
+          "Hazen-Williams solo aplica a flujo turbulento de agua cerca de 15–25°C en tuberías ≥ 50 mm. Para lodos espesados o digeridos (>2% sólidos) o químicos viscosos, debe usarse Darcy-Weisbach con reología no newtoniana."
+        ],
+        [
+          "¿Qué es la eficiencia cable-a-agua (Wire-to-Water)?",
+          "Es la relación entre la potencia hidráulica real entregada al agua y los kW eléctricos totales tomados del tablero (η_pump × η_motor × η_VFD)."
+        ]
+      ]
+    },
+    "daf-air-to-solids-ratio-recycle-calculator": {
+      "cat": "FLOTACIÓN Y GRASAS/ACEITES",
+      "title": "Calculadora DAF (Flotación por Aire Disuelto): Relación Aire/Sólidos (A/S), Recirculación 5 bar y Área",
+      "desc": "Calcula la liberación de microburbujas en flotación por aire disuelto (DAF) a presión de saturador (4–6 bar), la relación aire/sólidos (A/S), el caudal de recirculación presurizada y el área superficial para grasas (FOG) y algas.",
+      "lab_name": "Lab #10: Laboratorio de Flotación por Aire Disuelto (DAF) a 5 bar",
+      "presets": [
+        "Alimentos/Lácteos FOG (500 m³/d · 5 bar)",
+        "Falla Baja Presión (¡2.5 bar!)",
+        "DAF Espesamiento Lodos (4,000 mg/L)"
+      ],
+      "fields": {
+        "flow": {
+          "label": "Caudal Afluente Q (m³/d)",
+          "hint": "",
+          "options": []
+        },
+        "tss": {
+          "label": "Sólidos SST + Grasas FOG Afluentes (mg/L)",
+          "hint": "",
+          "options": []
+        },
+        "recycle_pct": {
+          "label": "Relación de Recirculación Presurizada (% de Q)",
+          "hint": "Clarificación: 20–40% · Espesamiento: 50–100%",
+          "options": []
+        },
+        "press_bar": {
+          "label": "Presión Manométrica del Saturador (bar)",
+          "hint": "Microburbujas óptimas (20–50 µm): 4.5–6.0 bar",
+          "options": []
+        },
+        "temp_c": {
+          "label": "Temperatura del Agua Residual (°C)",
+          "hint": "",
+          "options": []
+        },
+        "sor": {
+          "label": "Carga Hidráulica Superficial SOR (m³/m²·h)",
+          "hint": "DAF abierto: 4–8 · DAF con paquete lamelar: 10–18 m/h",
+          "options": []
+        }
+      },
+      "example": "A 5.0 bar manométricos (6 atm abs) y 25°C, una recirculación del 30% libera ~68 mg/L de microburbujas de 30 µm en 500 m³/d (800 mg/L SST), entregando A/S = 0.025 (justo en el óptimo de 0.01–0.06) en solo 4.5 m² de superficie de tanque.",
+      "traps": [
+        "Olvidar incluir el caudal de recirculación R dentro del área hidráulica total del DAF: Área = (Q + R) / SOR, ¡NO Q / SOR!",
+        "Operar el saturador por debajo de 3.5 bar produce burbujas gruesas (>100 µm) que rompen los flóculos por cizallamiento en lugar de flotarlos.",
+        "Omitir la coagulación/floculación previa al DAF en aceites emulsionados de alimentos: el aceite libre flota solo, pero las grasas emulsionadas (FOG) requieren desestabilización previa con PAC y polímero."
+      ],
+      "benchmarks": [
+        [
+          "Relación A/S Óptima",
+          "0.010 – 0.060 kg/kg",
+          "Espesamiento de lodos: 0.02–0.04; Grasas FOG: 0.015–0.03"
+        ],
+        [
+          "Presión del Saturador",
+          "4.5 – 6.0 bar (65–85 PSI)",
+          "Genera agua blanca uniforme de microburbujas 20–50 µm"
+        ],
+        [
+          "SOR DAF Convencional",
+          "4 – 8 m³/m²·h",
+          "El DAF con paquete lamelar admite 10–18 m³/m²·h"
+        ],
+        [
+          "Concentración de Sólidos en Natas",
+          "3% – 6% DS",
+          "Mucho más concentrado que la purga de un clarificador por gravedad"
+        ]
+      ],
+      "faqs": [
+        [
+          "¿Por qué los sistemas DAF disuelven aire a 5 bar en vez de inyectarlo por el fondo?",
+          "Presurizar agua a 5 bar disuelve ~5× más aire según la Ley de Henry; al liberar presión en válvulas de aguja precipitan microburbujas de 20–50 µm que se adhieren a grasas y flóculos livianos sin turbulencia destructiva."
+        ],
+        [
+          "¿Qué ocasiona una relación A/S inferior a 0.01?",
+          "No se adhieren suficientes microburbujas a la masa de sólidos, provocando que los flóculos pesados se hundan hacia la tolva de fondo en lugar de formar un manto flotante espeso."
+        ],
+        [
+          "¿Cómo afecta el agua residual industrial tibia (40°C) al proceso DAF?",
+          "La solubilidad del aire cae marcadamente al aumentar la temperatura (~30% menos aire disuelto a 40°C que a 20°C), exigiendo mayor porcentaje de recirculación o mayor presión de saturación."
+        ]
+      ]
+    },
+    "mbr-membrane-flux-tmp-area-calculator": {
+      "cat": "BIORREACTOR DE MEMBRANAS (MBR)",
+      "title": "Calculadora MBR: Área de Membrana, Flujo Neto vs. Bruto (LMH/GFD), TMP y Aire de Limpieza",
+      "desc": "Dimensiona el área de membranas sumergidas PVDF en biorreactores de membranas (MBR) (m²), el flujo bruto frente al flujo neto (LMH) con ciclos de relajación, la permeabilidad (LMH/bar), la presión transmembrana (TMP) y la demanda específica de aire de barrido (SADm).",
+      "lab_name": "Lab #11: Ensuciamiento MBR, Aumento de TMP y Fibras Huecas de 0.04 µm",
+      "presets": [
+        "MBR Municipal (500 m³/d · 18 LMH)",
+        "¡Trampa Ensuciamiento por Alto Flujo (30 LMH)!",
+        "MBR Industrial Alto MLSS (12 LMH)"
+      ],
+      "fields": {
+        "flow": {
+          "label": "Caudal Diario de Permeado Q (m³/d)",
+          "hint": "",
+          "options": []
+        },
+        "net_flux": {
+          "label": "Flujo Neto de Diseño J_net (LMH)",
+          "hint": "Municipal prom.: 15–22 LMH · Industrial: 10–15 LMH",
+          "options": []
+        },
+        "run_min": {
+          "label": "Tiempo de Permeación (min)",
+          "hint": "",
+          "options": []
+        },
+        "relax_min": {
+          "label": "Tiempo de Relajación / Retrolavado (min)",
+          "hint": "",
+          "options": []
+        },
+        "tmp_bar": {
+          "label": "Presión Transmembrana TMP Operativa (bar)",
+          "hint": "Limpia: 0.08–0.15 · Gatillo CIP: 0.45–0.60 bar",
+          "options": []
+        },
+        "sadm": {
+          "label": "Demanda Específica de Aire SADm (Nm³/m²·h)",
+          "hint": "Fibra hueca: 0.20–0.35 · Placa plana: 0.45–0.75",
+          "options": []
+        }
+      },
+      "example": "Para 500 m³/d (20,833 L/h) a un flujo neto sostenible J_net = 18 LMH con ciclo de 9 min operación / 1 min relajación (90% ciclo útil), el área de membrana requerida es 1,157 m², el flujo bruto instantáneo es 20.0 LMH y el aire de barrido de burbuja gruesa es 347 Nm³/h.",
+      "traps": [
+        "Confundir flujo neto con flujo bruto: un ciclo 9 min activo / 1 min en reposo exige un flujo instantáneo de succión 11.1% mayor durante la permeación, ¡lo que puede superar el flujo crítico!",
+        "Omitir tamices finos perforados/de tambor de 1–2 mm aguas arriba del MBR: cabellos y fibras se trenzan en las fibras huecas y dañan irreversiblemente los módulos.",
+        "Dejar que el licor mezclado (MLSS) supere 12,000–14,000 mg/L dispara la viscosidad del lodo y recorta a la mitad el factor alfa de transferencia de oxígeno."
+      ],
+      "benchmarks": [
+        [
+          "Flujo Neto Municipal Sostenible",
+          "15 – 22 LMH (9–13 GFD)",
+          "Flujo pico breve en tormenta ≤ 28–32 LMH"
+        ],
+        [
+          "MLSS Operativo (Tanque de Membranas)",
+          "8,000 – 12,000 mg/L",
+          "Mantener reactor aerobio en 6,000–9,000 mg/L (recirculación 4Q)"
+        ],
+        [
+          "Umbral de Limpieza Química (CIP)",
+          "TMP ≥ 0.45 – 0.60 bar",
+          "NaOCl (ensuciamiento orgánico) + Ácido Cítrico (incrustación inorgánica)"
+        ],
+        [
+          "Tamizado Fino Obligatorio",
+          "≤ 1 – 2 mm perforado",
+          "Protege las fibras huecas contra trenzado y cabellos"
+        ]
+      ],
+      "faqs": [
+        [
+          "¿Qué tamaño de poro tienen las membranas de ultrafiltración MBR?",
+          "Típicamente entre 0.03 y 0.04 micras (µm), bloqueando físicamente sólidos suspendidos, flóculos y >99.99% de bacterias para entregar un efluente <0.2 NTU sin clarificador secundario."
+        ],
+        [
+          "¿Por qué los sistemas MBR hacen 1 minuto de relajación cada 9 minutos?",
+          "Detener la succión de permeado mientras continúa el aire de barrido permite que las burbujas en flujo cruzado desprendan la torta reversible antes de que se compacte en ensuciamiento irreversible."
+        ],
+        [
+          "¿Cuánta electricidad consume el aire de limpieza de membranas en un MBR?",
+          "El aire de barrido representa típicamente 30–50% del consumo eléctrico total de una planta MBR (~0.3–0.6 kWh/m³), por lo que la aireación cíclica/intermitente genera grandes ahorros de OPEX."
+        ]
+      ]
+    },
+    "grit-chamber-vortex-stokes-settling-calculator": {
+      "cat": "PRETRATAMIENTO Y DESARENADO",
+      "title": "Calculadora de Desarenador: Velocidad de Sedimentación de Stokes, Diámetro Vórtice y Carga Superficial",
+      "desc": "Calcula la velocidad de sedimentación en régimen de Stokes y transición para arena de cuarzo de 0.15–0.21 mm (SG 2.65), verifica el diámetro y la carga hidráulica superficial (SOR) de desarenadores tipo vórtice y estima el volumen diario de arenas.",
+      "lab_name": "Lab #03: Simulador de Desarenador Helicoidal Tipo Vórtice",
+      "presets": [
+        "Arena Estándar 0.21 mm (250 m³/h Pico)",
+        "Arena Fina 0.15 mm Protección MBR",
+        "Vórtice Sobrecargado Arrastre (¡110 m/h!)"
+      ],
+      "fields": {
+        "q_peak": {
+          "label": "Caudal Pico Horario Q_peak (m³/h)",
+          "hint": "",
+          "options": []
+        },
+        "d_grit": {
+          "label": "Diámetro de Corte de Arena d (mm)",
+          "hint": "Estándar: 0.21 mm (malla 65) · Estricto: 0.15 mm",
+          "options": []
+        },
+        "sg": {
+          "label": "Gravedad Específica de la Arena SG",
+          "hint": "Arena de cuarzo = 2.65 · Orgánicos ≈ 1.02–1.10",
+          "options": []
+        },
+        "temp_c": {
+          "label": "Temperatura del Agua (°C)",
+          "hint": "",
+          "options": []
+        },
+        "sor": {
+          "label": "Carga Hidráulica Superficial de Diseño SOR (m³/m²·h)",
+          "hint": "Vórtice típico: 40–70 m/h (bandeja 360°: mayor)",
+          "options": []
+        }
+      },
+      "example": "A 20°C, la arena de cuarzo de 0.21 mm (SG 2.65) sedimenta a ~2.1 cm/s (76 m/h) — casi 20× más rápido que los sólidos orgánicos fecales. Con 250 m³/h de caudal pico y SOR = 60 m/h, un desarenador vórtice de Ø 2.30 m captura el 95% de la arena mientras deja pasar la materia orgánica hacia el tratamiento biológico.",
+      "traps": [
+        "Aplicar la Ley de Stokes pura sin corrección de arrastre en régimen de transición sobreestima la velocidad de sedimentación de arena de 0.21 mm en ~45%.",
+        "Diseñar desarenadores de canal horizontal demasiado anchos reduce la velocidad por debajo de 0.20 m/s, provocando que los orgánicos putrescibles sedimenten junto con la arena.",
+        "El agua invernal fría a 10°C es 30% más viscosa que a 20°C, disminuyendo la captura de arenas finas."
+      ],
+      "benchmarks": [
+        [
+          "Velocidad en Desarenador Horizontal",
+          "0.30 m/s (1.0 ft/s)",
+          "Controlada mediante vertedero proporcional Sutro o canaleta Parshall"
+        ],
+        [
+          "Tiempo de Retención Desarenador Aireado",
+          "3 – 5 min @ Pico",
+          "Velocidad helicoidal 0.6–0.8 m/s mantiene en suspensión los orgánicos"
+        ],
+        [
+          "Carga Superficial Desarenador Vórtice",
+          "40 – 75 m³/m²·h",
+          "95% de captura para arena ≥ 0.21 mm (malla 65)"
+        ],
+        [
+          "Producción Típica de Arenas",
+          "15 – 50 mL / m³",
+          "Aumenta 3–5× durante tormentas en alcantarillado combinado"
+        ]
+      ],
+      "faqs": [
+        [
+          "¿Por qué 0.30 m/s es la velocidad clave en desarenadores horizontales?",
+          "A 0.30 m/s (1 ft/s), la arena inorgánica densa (SG 2.65) sedimenta limpiamente al fondo mientras los sólidos orgánicos más livianos (SG 1.02–1.05) permanecen en suspensión y avanzan al reactor biológico."
+        ],
+        [
+          "¿Qué tamaño de partículas de arena causan el mayor daño a bombas y digestores?",
+          "La sílice abrasiva fina entre 0.15 mm y 0.21 mm (mallas 100–65) destruye sellos mecánicos de bombas, tornillos de centrífugas y se acumula permanentemente dentro de los digestores anaerobios."
+        ],
+        [
+          "¿Por qué usar un desarenador tipo vórtice en lugar de un canal horizontal largo?",
+          "Los desarenadores vórtice logran una separación fiable ante variaciones diarias de caudal de hasta 5:1 en una huella circular compacta mediante un agitador central de baja velocidad."
+        ]
+      ]
+    },
+    "anaerobic-digester-vs-reduction-biogas-calculator": {
+      "cat": "ESTABILIZACIÓN DE LODOS Y BIOGÁS",
+      "title": "Calculadora de Digestor Anaerobio: Volumen, Reducción de SV Van Kleeck (VSR) y Balance Térmico",
+      "desc": "Calcula el volumen del digestor anaerobio mesofílico (35°C), la carga de sólidos volátiles (VSLR), el porcentaje de destrucción de sólidos volátiles por Van Kleeck (VSR, EPA 503 ≥ 38%), la energía de biogás y los kW de calentamiento de lodo crudo.",
+      "lab_name": "Lab #12: Digestión Anaerobia y Laboratorio de Energía de Biogás",
+      "presets": [
+        "Mesofílico Alta Tasa (20d · 35°C)",
+        "Trampa Lavado SRT Corto (¡10d!)",
+        "Calentamiento Clima Frío Invierno (8°C)"
+      ],
+      "fields": {
+        "q_sludge": {
+          "label": "Caudal de Lodo Crudo Espesado (m³/d)",
+          "hint": "",
+          "options": []
+        },
+        "ts_pct": {
+          "label": "Sólidos Totales de Alimentación (% TS)",
+          "hint": "Primario + WAS espesado: 4–6% TS",
+          "options": []
+        },
+        "vs_in": {
+          "label": "Sólidos Volátiles Afluentes (% de TS)",
+          "hint": "",
+          "options": []
+        },
+        "vs_out": {
+          "label": "Sólidos Volátiles Digeridos (% de TS)",
+          "hint": "¡Bajar de 75% → 55% = 59% de VSR por Van Kleeck!",
+          "options": []
+        },
+        "srt_d": {
+          "label": "Edad del Lodo / Retención del Digestor SRT (días)",
+          "hint": "Mínimo mesofílico a 35°C: 15–20 días",
+          "options": []
+        },
+        "t_feed": {
+          "label": "Temperatura del Lodo de Alimentación (°C)",
+          "hint": "",
+          "options": []
+        }
+      },
+      "example": "Si el lodo crudo entra con 75% de sólidos volátiles y sale con 55% de SV, la destrucción real (VSR) NO es 20%: mediante la ecuación de balance de masa de Van Kleeck (¡las cenizas fijas no cambian!), VSR = (0.75 − 0.55) / [0.75 × (1 − 0.55)] = 59.3%, superando ampliamente el requisito del 38% de Clase B.",
+      "traps": [
+        "Restar directamente VS_in − VS_out (75% − 55% = 20%) en lugar de usar la ecuación de Van Kleeck: ¡trampa clásica de exámenes de operador y FE!",
+        "Reducir la edad del lodo (SRT) por debajo de 15 días a 35°C lava las arqueas metanogénicas de crecimiento lento, disparando los ácidos grasos volátiles (VFA) y desplomando el pH del digestor.",
+        "Alimentar purga de lodos (WAS) al 1% sin espesar desperdicia 5× el volumen del digestor y calor de caldera solo calentando agua."
+      ],
+      "benchmarks": [
+        [
+          "Temperatura Operativa Mesofílica",
+          "35 – 37°C (95–98°F)",
+          "Mantener variación diaria de temperatura ≤ ±0.5°C"
+        ],
+        [
+          "SRT / VSLR de Diseño Alta Tasa",
+          "15–20 d · 1.6–4.8 kg VS/m³·d",
+          "EPA 503 Clase B exige ≥ 15 d @ 35°C y ≥ 38% VSR"
+        ],
+        [
+          "Composición del Biogás",
+          "60–65% CH₄ · 35–40% CO₂",
+          "Poder calorífico inferior ~6.2 kWh/Nm³ biogás"
+        ],
+        [
+          "Relación Saludable VFA / Alcalinidad",
+          "0.10 – 0.30",
+          "> 0.4 advierte acidificación inminente del digestor"
+        ]
+      ],
+      "faqs": [
+        [
+          "¿Por qué se requiere la fórmula de Van Kleeck para la reducción de sólidos volátiles (VSR)?",
+          "Porque los sólidos totales disminuyen conforme los orgánicos volátiles se convierten en biogás mientras la fracción mineral fija permanece constante. Van Kleeck corrige automáticamente esa reducción del denominador."
+        ],
+        [
+          "¿Qué indica una relación VFA/Alcalinidad en aumento?",
+          "Que las bacterias acidogénicas producen ácidos más rápido de lo que las metanogénicas los consumen. Por encima de 0.35–0.40, reduce la carga de alimentación o revisa mezclado y temperatura antes de que colapse el pH."
+        ],
+        [
+          "¿Puede el biogás del digestor anaerobio alimentar su propia caldera de calentamiento?",
+          "Sí: los digestores anaerobios mesofílicos municipales suelen generar entre 3× y 6× más energía térmica en biogás que la necesaria para calentar el lodo espesado entrante."
+        ]
+      ]
+    },
+    "chemical-phosphorus-removal-alum-ferric-calculator": {
+      "cat": "PRECIPITACIÓN QUÍMICA DE FÓSFORO",
+      "title": "Calculadora de Remoción Química de Fósforo (FeCl₃ / Sulfato de Aluminio): Relación Molar y Lodo Químico",
+      "desc": "Calcula la tasa de dosificación exacta de cloruro férrico (40%) o sulfato de aluminio líquido (48%) para remover Fósforo Total (< 1.0 o < 0.5 mg/L), el consumo de alcalinidad y la masa extra de lodo químico.",
+      "lab_name": "Lab #26: Química de Coagulación y Sedimentación Lamelar 60°",
+      "presets": [
+        "FeCl₃ 40% a PT < 0.8 mg/L (1,000 m³/d)",
+        "PT Ultrabajo < 0.3 mg/L (Límite Lago)",
+        "Alumbre Líquido 48% a PT < 1.0 mg/L"
+      ],
+      "fields": {
+        "flow": {
+          "label": "Caudal Q (m³/d)",
+          "hint": "",
+          "options": []
+        },
+        "p_in": {
+          "label": "Fósforo Soluble Afluente P (mg/L)",
+          "hint": "",
+          "options": []
+        },
+        "p_out": {
+          "label": "Fósforo Total Efluente Objetivo PT (mg/L)",
+          "hint": "¡Metas más estrictas (<0.5) exigen mayor relación Me:P!",
+          "options": []
+        },
+        "chem": {
+          "label": "Coagulante Metálico",
+          "hint": "",
+          "options": [
+            "Cloruro Férrico (FeCl₃ · 40% líquido)",
+            "Sulfato de Aluminio (Alumbre · 48% líquido)"
+          ]
+        }
+      },
+      "example": "Remover 6.2 mg/L de P en 1,000 m³/d (6.2 kg P/d) para alcanzar 0.8 mg/L requiere una relación molar práctica Fe:P de ~1.8 (¡no 1.0!) debido a la formación competitiva de Fe(OH)₃: equivale a 146 kg/d de solución FeCl₃ al 40%, añadiendo +47 kg/d de lodo químico seco.",
+      "traps": [
+        "Usar la estequiometría teórica 1:1 Me:P: la formación competitiva de hidróxidos metálicos exige 1.5–1.8 mol/mol para 1 mg/L de PT y 2.2–2.5+ mol/mol por debajo de 0.5 mg/L.",
+        "Olvidar el 25–40% de masa adicional de lodo químico al dimensionar clarificadores y equipos de deshidratación.",
+        "Sobredosificar férrico o alumbre en aguas de baja alcalinidad agota el tampón carbonato y desploma el pH de nitrificación."
+      ],
+      "benchmarks": [
+        [
+          "Meta PT = 1.0 mg/L",
+          "Me:P = 1.4 – 1.8 mol/mol",
+          "Coprecipitación directa en reactor aerobio o clarificador"
+        ],
+        [
+          "Meta PT = 0.5 mg/L",
+          "Me:P = 2.0 – 2.5 mol/mol",
+          "Usualmente combinada con filtración terciaria"
+        ],
+        [
+          "pH Óptimo de Precipitación",
+          "Fe³⁺: 5.5–7.5 · Al³⁺: 6.0–7.0",
+          "Ventana de mínima solubilidad de fosfato metálico"
+        ],
+        [
+          "Lodo Químico Adicional",
+          "4–8 kg DS por kg P removido",
+          "Más denso y de mejor deshidratación que el WAS puro"
+        ]
+      ],
+      "faqs": [
+        [
+          "¿Por qué se necesita más de 1 mol de hierro o aluminio por mol de fósforo?",
+          "A pH neutro de agua residual (6.5–7.5), los iones OH⁻ compiten fuertemente con PO₄³⁻, convirtiendo parte del Fe³⁺ o Al³⁺ en precipitados de hidróxido metálico, sobre todo al acercarse a residuales < 0.5 mg/L."
+        ],
+        [
+          "¿Cuál es el mejor punto para dosificar FeCl₃ o sulfato de aluminio?",
+          "La dosificación multipunto ofrece los mejores resultados: dosis parcial antes del sedimentador primario/secundario para remoción masiva y un ajuste fino antes de filtros terciarios para límites < 0.3 mg/L."
+        ],
+        [
+          "¿Afecta el cloruro férrico a la desinfección UV?",
+          "Sí: el exceso de hierro disuelto absorbe luz UV de 254 nm e incrusta rápidamente las camisas de cuarzo, por lo que debe evitarse sobredosificar FeCl₃ justo antes de un canal UV."
+        ]
+      ]
+    },
+    "chromium-vi-reduction-orp-cyanide-calculator": {
+      "cat": "GALVANOPLASTIA INDUSTRIAL",
+      "title": "Calculadora de Reducción de Cromo Hexavalente Cr(VI) (Na₂S₂O₅ · pH 2.0–2.5 · ORP) y Precipitación",
+      "desc": "Calcula la tasa de dosificación de metabisulfito de sodio (Na₂S₂O₅) para reducir Cr(VI) → Cr(III) en galvanoplastia (incluyendo demanda por oxígeno disuelto), control de pH/ORP/HRT y lodo de Cr(OH)₃.",
+      "lab_name": "Lab #23: Planta Industrial de Metales Pesados y Alta DQO",
+      "presets": [
+        "Enjuague Cromado 45 mg/L Cr⁶⁺ (pH 2.3)",
+        "Trampa Reacción pH 3.5 (¡Fuga Cr⁶⁺!)",
+        "Arrastre Alta Carga (180 mg/L)"
+      ],
+      "fields": {
+        "flow": {
+          "label": "Caudal de Corriente Crómica Q (m³/d)",
+          "hint": "",
+          "options": []
+        },
+        "cr6": {
+          "label": "Concentración Afluente de Cr(VI) (mg/L)",
+          "hint": "",
+          "options": []
+        },
+        "do_mgl": {
+          "label": "Oxígeno Disuelto en Agua de Enjuague (mg/L)",
+          "hint": "¡El OD consume 5.94 mg de SMBS por mg de O₂!",
+          "options": []
+        },
+        "ph_red": {
+          "label": "pH del Tanque de Reducción Etapa 1",
+          "hint": "Mantener estrictamente 2.0–2.5 durante 20–30 min HRT",
+          "options": []
+        }
+      },
+      "example": "Para 60 m³/d de enjuague de galvanoplastia con 45 mg/L de Cr(VI) y 6 mg/L de OD: el SMBS teórico es 2.74×45 = 123 mg/L, MÁS 36 mg/L consumidos por oxígeno disuelto, MÁS 15% de margen de seguridad = 183 mg/L (11.0 kg/d de Na₂S₂O₅) a pH 2.3 y ORP +200..+250 mV, seguido de neutralización con cal o sosa a pH 8.5–9.0.",
+      "traps": [
+        "REGLA DE SEGURIDAD LETAL: Nunca mezcles baños con cianuro (CN⁻) en un tanque ácido de Cr(VI) (pH 2.0–2.5): ¡acidificar el cianuro libera instantáneamente gas letal de cianuro de hidrógeno (HCN)!",
+        "Elevar el pH de precipitación de la Etapa 2 por encima de 10.0 redisuelve el Cr(OH)₃ anfótero de vuelta a iones cromito solubles.",
+        "Ignorar la demanda de oxígeno disuelto en corrientes de enjuague aireadas subdosifica el Na₂S₂O₅ y deja Cr(VI) amarillo tóxico en el efluente."
+      ],
+      "benchmarks": [
+        [
+          "Ventana de Reducción Etapa 1",
+          "pH 2.0 – 2.5 · ORP +200..+250 mV",
+          "Se completa en 20–30 min de HRT"
+        ],
+        [
+          "Ventana de Precipitación Etapa 2",
+          "pH 8.5 – 9.0 (¡Estricto!)",
+          "Mínima solubilidad de Cr(OH)₃ (~0.05–0.1 mg/L)"
+        ],
+        [
+          "Estequiometría de SMBS",
+          "2.74 mg Na₂S₂O₅ / mg Cr⁶⁺",
+          "Más 5.94 mg SMBS / mg de O₂ disuelto"
+        ],
+        [
+          "Oxidación de Cianuro (¡Segregada!)",
+          "pH 10.5–11.5 · ORP +350/+600 mV",
+          "Cloración alcalina en 2 etapas estrictamente separada"
+        ]
+      ],
+      "faqs": [
+        [
+          "¿Por qué no se puede precipitar el Cr(VI) directamente con NaOH o cal?",
+          "El cromo hexavalente existe como anión cromato/dicromato soluble (CrO₄²⁻/Cr₂O₇²⁻) que NO forma hidróxido insoluble a pH alto: primero debe reducirse químicamente a Cr(III) trivalente a pH 2.0–2.5."
+        ],
+        [
+          "¿Por qué se utiliza ORP (+200 a +250 mV) para controlar las bombas de metabisulfito?",
+          "El ORP sigue directamente el cambio redox al agotarse el Cr(VI) oxidante, ajustando automáticamente la dosificación durante picos de arrastre sin desperdiciar reactivo."
+        ],
+        [
+          "¿Qué sucede si el pH de precipitación en la Etapa 2 llega a 11.0?",
+          "El hidróxido de cromo Cr(OH)₃ es anfótero: por encima de pH 10.0 se transforma en Cr(OH)₄⁻ soluble y el cromo total efluente vuelve a incumplir la norma."
+        ]
+      ]
+    },
+    "h2s-odor-control-scrubber-carbon-calculator": {
+      "cat": "CONTROL DE OLORES Y CORROSIÓN",
+      "title": "Calculadora de Control de Olores H₂S: Vida de Carbón Activado, EBCT y Lavador Químico (Scrubber)",
+      "desc": "Calcula la carga másica de sulfuro de hidrógeno (H₂S, kg/d), el tiempo de contacto en lecho vacío (EBCT) de carbón activado, la vida útil del medio (meses) y la demanda química de NaOH/NaOCl en lavador húmedo.",
+      "lab_name": "Lab #18: Corrosión en Clave de Colectores por H₂S y Control de Olores",
+      "presets": [
+        "Torre Carbón Pretratamiento (35 ppm)",
+        "Pico Alto H₂S Fosa Séptica (¡120 ppm!)",
+        "Ruptura por EBCT Corto (¡<1.5 s!)"
+      ],
+      "fields": {
+        "air_m3h": {
+          "label": "Caudal de Extracción de Aire Maloliente (m³/h)",
+          "hint": "",
+          "options": []
+        },
+        "h2s_ppm": {
+          "label": "Concentración Media de H₂S (ppmv)",
+          "hint": "Cabecera: 10–50 ppm · Deshidratación lodos: 30–150 ppm",
+          "options": []
+        },
+        "media_m3": {
+          "label": "Volumen del Lecho de Carbón Activado (m³)",
+          "hint": "",
+          "options": []
+        },
+        "cap_pct": {
+          "label": "Capacidad de Adsorción de H₂S (% en peso)",
+          "hint": "Catalítico / impregnado con álcali: 15–25%",
+          "options": []
+        }
+      },
+      "example": "Tratar 3,600 m³/h (1.0 m³/s) con 35 ppmv de H₂S transporta 4.20 kg H₂S/day. Un lecho de 3.5 m³ de carbón catalítico (1,680 kg al 18% de capacidad = 302 kg de H₂S total) ofrece un EBCT seguro de 3.5 s pero dura solo ~2.4 meses — ¡demostrando por qué corrientes >25 ppm requieren un biofiltro percolador o lavador húmedo aguas arriba!",
+      "traps": [
+        "Instalar carbón activado solo para aire de cabecera con > 30–50 ppm de H₂S consume $15k–$30k en reemplazo de medio cada 2–3 meses.",
+        "Omitir un eliminador de niebla (demister) antes de los lechos de carbón: humedad relativa >85% o gotas de agua saturan instantáneamente los poros del carbón.",
+        "Usar carbón virgen estándar de fase líquida en vez de carbón catalítico o impregnado de fase vapor reduce la capacidad de H₂S de 18–25% a <3%."
+      ],
+      "benchmarks": [
+        [
+          "EBCT Mínimo en Carbón",
+          "2.5 – 4.0 segundos",
+          "Velocidad frontal ≤ 0.25–0.35 m/s a través del lecho"
+        ],
+        [
+          "Rango Óptimo Carbón Independiente",
+          "< 10 – 15 ppmv prom. H₂S",
+          "Vida económica del medio de 12–24+ meses"
+        ],
+        [
+          "Biofiltro Percolador + Pulimento Carbón",
+          "20 – 200+ ppmv H₂S",
+          "Cero gasto químico para 95–99% de remoción masiva de H₂S"
+        ],
+        [
+          "Seguridad Humana H₂S IDLH",
+          "100 ppmv (OSHA STEL 15)",
+          "¡La fatiga olfativa oculta concentraciones letales >100 ppm!"
+        ]
+      ],
+      "faqs": [
+        [
+          "¿Cuándo elegir un biofiltro percolador o lavador húmedo en vez de solo carbón?",
+          "Siempre que el H₂S promedio supere ~15–20 ppmv o la carga másica exceda 1–2 kg/day, emplea un biofiltro percolador o un lavador húmedo con NaOH/NaOCl para remoción masiva y reserva el carbón solo como pulimento final."
+        ],
+        [
+          "¿Qué significa EBCT en equipos de control de olores?",
+          "Tiempo de Contacto en Lecho Vacío (EBCT = Volumen de Medio ÷ Caudal Volumétrico de Aire en m³/s): mide el tiempo de residencia del aire contaminado dentro del lecho; mantener ≥ 3.0 segundos para captura fiable de H₂S."
+        ],
+        [
+          "¿Por qué el H₂S es peligroso incluso cuando dejas de percibir olor a huevo podrido?",
+          "Por encima de ~100 ppmv, el sulfuro de hidrógeno paraliza rápidamente el nervio olfativo (fatiga olfativa), haciendo que concentraciones letales parezcan completamente inodoras."
+        ]
+      ]
+    },
+    "cooling-tower-cycles-silica-makeup-blowdown-calculator": {
+      "cat": "CENTROS DE DATOS Y REÚSO EN ENFRIAMIENTO",
+      "title": "Calculadora de Ciclos de Concentración en Torres de Enfriamiento (CoC), Evaporación, Purga y Sílice (150 mg/L)",
+      "desc": "Calcula la evaporación, purga (blowdown), agua de reposición y ciclos de concentración seguros máximos (CoC) antes de alcanzar el límite de incrustación por sílice amorfa de 150 mg/L.",
+      "lab_name": "Lab #08: Reúso en Enfriamiento de Centros de Datos y Techo de 150 mg/L de Sílice",
+      "presets": [
+        "Reposición Reúso Clase A (32 mg/L SiO₂)",
+        "Reposición Pulida RO (3 mg/L SiO₂ · 10×)",
+        "¡Incrustación Alta Sílice (6× CoC)!"
+      ],
+      "fields": {
+        "q_circ": {
+          "label": "Caudal de Recirculación Q_circ (m³/h)",
+          "hint": "",
+          "options": []
+        },
+        "delta_t": {
+          "label": "Salto Térmico ΔT (°C)",
+          "hint": "Típico HVAC / Centro de Datos: 5–7°C (9–12°F)",
+          "options": []
+        },
+        "coc": {
+          "label": "Ciclos de Concentración Objetivo (CoC)",
+          "hint": "",
+          "options": []
+        },
+        "sio2_in": {
+          "label": "Sílice SiO₂ en Agua de Reposición (mg/L)",
+          "hint": "Reúso Clase A: 20–40 · Permeado RO: <2–5",
+          "options": []
+        }
+      },
+      "example": "Un circuito de enfriamiento de 1,500 m³/h con ΔT = 6°C evapora 13.8 m³/h de agua pura. Usar agua residual regenerada Clase A con 32 mg/L de SiO₂ disuelta a CoC = 5.0 eleva la sílice en balsa a 160 mg/L — ¡superando el techo de 150 mg/L de incrustación vítrea de sílice amorfa! La ósmosis inversa (RO) en corriente parcial baja la SiO₂ de reposición a <5 mg/L, habilitando CoC 8–10×.",
+      "traps": [
+        "Suponer que un efluente terciario Clase A (<2 NTU) está listo para torres de enfriamiento con altos CoC: ¡la filtración remueve turbidez, NO sílice disuelta (SiO₂)!",
+        "A diferencia de la incrustación de carbonato de calcio, la incrustación vítrea de sílice amorfa NO puede eliminarse con lavados ácidos y daña de forma permanente los tubos del condensador.",
+        "Forzar CoC de 6× a 12× ahorra mucha menos agua que pasar de 2× a 5× (¡porque la purga B = E / (CoC − 1) sigue una curva pronunciada 1/x!)."
+      ],
+      "benchmarks": [
+        [
+          "Techo de Sílice Amorfa",
+          "≤ 150 mg/L como SiO₂",
+          "Hasta 180–200 mg/L solo con dispersantes especializados"
+        ],
+        [
+          "Factor de Evaporación (SI / US)",
+          "0.00153·Q·ΔT(°C)",
+          "US: 0.00085 × GPM × ΔT(°F)"
+        ],
+        [
+          "Fórmula de Purga (Blowdown)",
+          "B = E ÷ (CoC − 1)",
+          "CoC 2 = 100% E; CoC 5 = 25% E; CoC 8 = 14% E"
+        ],
+        [
+          "Ventana de Control LSI",
+          "0.0 a +1.5 (con inhibidor)",
+          "Controlar pH + antiincrustante para evitar CaCO₃ y corrosión"
+        ]
+      ],
+      "faqs": [
+        [
+          "¿Por qué 150 mg/L de sílice es un límite tan estricto en torres de enfriamiento?",
+          "Por encima de ~150 mg/L al pH y temperatura del circuito de enfriamiento, la sílice disuelta polimeriza formando una incrustación vítrea sumamente dura sobre los intercambiadores de calor que la limpieza ácida convencional no puede disolver."
+        ],
+        [
+          "¿Cómo reducen el agua de reposición los Ciclos de Concentración (CoC)?",
+          "La evaporación elimina solo H₂O pura dejando los minerales en la balsa. Duplicar CoC de 2 a 4 recorta la purga residual en 67%, reduciendo significativamente la captación total de agua."
+        ],
+        [
+          "¿Por qué los centros de datos añaden ósmosis inversa (RO) parcial al agua regenerada Clase A?",
+          "Incluso el agua regenerada municipal Clase A cristalina sigue conteniendo 20–40 mg/L de SiO₂ disuelta y TDS. Tratar una corriente parcial con RO baja la sílice de reposición permitiendo operar con seguridad entre 6 y 10 ciclos."
+        ]
+      ]
+    },
+    "fenton-aop-cod-h2o2-feso4-calculator": {
+      "cat": "OXIDACIÓN AVANZADA (AOP)",
+      "title": "Calculadora de Oxidación Avanzada Fenton AOP (H₂O₂ : Fe²⁺ · pH 3.0), Remoción de DQO y Lodo Férrico",
+      "desc": "Calcula las dosis comerciales de H₂O₂ (35%/50%) y FeSO₄·7H₂O para pulimento de DQO industrial refractaria mediante oxidación Fenton a pH 2.8–3.2, más el lodo de Fe(OH)₃ tras neutralización.",
+      "lab_name": "Lab #23: Ampliación Fenton AOP en Parque Industrial de 5,000 m³/d",
+      "presets": [
+        "Pulimento Parque Industrial (ΔDQO 250)",
+        "Lixiviado de Relleno (ΔDQO 1,200)",
+        "Grado Comercial H₂O₂ al 35%"
+      ],
+      "fields": {
+        "flow": {
+          "label": "Caudal Q (m³/d)",
+          "hint": "",
+          "options": []
+        },
+        "cod_rem": {
+          "label": "ΔDQO Refractaria Objetivo a Remover (mg/L)",
+          "hint": "",
+          "options": []
+        },
+        "h2o2_ratio": {
+          "label": "Relación Másica H₂O₂ : ΔDQO",
+          "hint": "Estequiométrica = 2.125 (campo 1.5–2.5)",
+          "options": []
+        },
+        "fe_ratio": {
+          "label": "Relación Másica H₂O₂ : Fe²⁺",
+          "hint": "Rango óptimo: 5:1 a 10:1",
+          "options": []
+        },
+        "h2o2_pct": {
+          "label": "Concentración Comercial de H₂O₂ (%)",
+          "hint": "Grados habituales: 35% o 50%",
+          "options": []
+        }
+      },
+      "example": "Pulir 250 mg/L de DQO no biodegradable en 500 m³/d (relación 2.125 H₂O₂:DQO y 8:1 H₂O₂:Fe²⁺) requiere 531 kg/d de H₂O₂ al 50% y 165 kg/d de FeSO₄·7H₂O a pH 3.0 — generando ~63 kg/d de lodo seco de Fe(OH)₃ después de neutralizar a pH 8.0.",
+      "traps": [
+        "Trampa de falso positivo de DQO por H₂O₂ residual: ¡cada 1 mg/L de H₂O₂ sin reaccionar añade ~0.47 mg/L de DQO FALSA en el ensayo estándar con dicromato! Elimina el H₂O₂ residual con aireación, bisulfito o catalasa antes de muestrear.",
+        "Operar Fenton por encima de pH 4.0 precipita prematuramente el Fe³⁺ como hidróxido inactivo y detiene la generación de radicales hidroxilo ·OH.",
+        "Subestimar el alto costo de disposición del lodo químico de Fe(OH)₃: corrientes con DQO >1,500 mg/L deben pasar primero por tratamiento biológico o UASB antes del pulimento Fenton."
+      ],
+      "benchmarks": [
+        [
+          "pH Óptimo de Reacción",
+          "2.8 – 3.2 (¡Estricto!)",
+          "Acidificar con H₂SO₄ antes de dosificar FeSO₄ y H₂O₂"
+        ],
+        [
+          "Estequiometría H₂O₂:DQO",
+          "2.125 g H₂O₂ / g DQO",
+          "1 g H₂O₂ libera 0.4706 g de oxígeno activo"
+        ],
+        [
+          "Relación Másica H₂O₂ : Fe²⁺",
+          "5:1 – 10:1",
+          "El exceso de Fe²⁺ secuestra ·OH e infla el lodo férrico"
+        ],
+        [
+          "HRT de Reacción y Neutralización",
+          "45–60 min · pH 7.5–8.5",
+          "Airear suavemente durante la neutralización para agotar el H₂O₂ residual"
+        ]
+      ],
+      "faqs": [
+        [
+          "¿Por qué SUBIÓ la DQO de mi efluente después de añadir más H₂O₂ en Fenton?",
+          "El peróxido de hidrógeno sin reaccionar reduce el dicromato de potasio en el análisis de laboratorio de DQO, generando ~0.47 mg/L de falso positivo de DQO por cada 1 mg/L de H₂O₂ residual."
+        ],
+        [
+          "¿Por qué el proceso Fenton debe operar estrictamente alrededor de pH 3.0?",
+          "Por encima de pH 4, el catalizador ferroso/férrico precipita como hidróxido de hierro inactivo; por debajo de pH 2, el exceso de H⁺ secuestra radicales ·OH y frena la regeneración del hierro."
+        ],
+        [
+          "¿Qué efecto tiene Fenton sobre la relación DBO₅/DQO?",
+          "Incluso una oxidación Fenton parcial rompe anillos aromáticos refractarios (colorantes, ácidos húmicos de lixiviados) en ácidos biodegradables más pequeños, elevando DBO₅/DQO de <0.15 hasta >0.35."
+        ]
+      ]
+    },
+    "epa-eu-who-effluent-standards-comparator": {
+      "cat": "LÍMITES INTERNACIONALES DE EFLUENTES",
+      "title": "Verificador de Límites Internacionales de Descarga y Reúso (US EPA · Title 22 · EU UWWTD · WHO)",
+      "desc": "Compara tu efluente (DBO₅, DQO, SST, NH₄⁺-N, Nitrógeno Total, Fósforo Total y Turbidez) frente a US EPA Tratamiento Secundario (40 CFR 133), California Title 22 Reúso, EU UWWTD Zonas Sensibles y guías WHO.",
+      "lab_name": "Lab #08: Reúso Urbano Clase A y Estándares Multibarrera",
+      "presets": [
+        "US EPA Secundario (Chequeo 30/30)",
+        "CA Title 22 Reúso Sin Restricciones",
+        "EU UWWTD Zona Sensible (>100k PE)"
+      ],
+      "fields": {
+        "regime": {
+          "label": "Marco Normativo de Referencia",
+          "hint": "",
+          "options": [
+            "US EPA Tratamiento Secundario (40 CFR 133)",
+            "California Title 22 Reúso Sin Restricciones",
+            "EU UWWTD Zona Sensible (>100,000 PE)",
+            "WHO Reúso Agrícola Sin Restricciones"
+          ]
+        },
+        "bod5": {
+          "label": "DBO₅ Efluente (mg/L)",
+          "hint": "",
+          "options": []
+        },
+        "cod": {
+          "label": "DQO Efluente (mg/L)",
+          "hint": "",
+          "options": []
+        },
+        "tss": {
+          "label": "SST Efluente (mg/L)",
+          "hint": "",
+          "options": []
+        },
+        "nh4": {
+          "label": "NH₄⁺-N Efluente (mg/L)",
+          "hint": "",
+          "options": []
+        },
+        "tn": {
+          "label": "Nitrógeno Total Efluente NT (mg/L)",
+          "hint": "",
+          "options": []
+        },
+        "tp": {
+          "label": "Fósforo Total Efluente PT (mg/L)",
+          "hint": "",
+          "options": []
+        },
+        "turb": {
+          "label": "Turbidez Efluente (NTU)",
+          "hint": "",
+          "options": []
+        }
+      },
+      "example": "Una planta de lodos activados convencional que descarga 18 mg/L de DBO₅, 15 mg/L de SST, 12 mg/L de NT y 2.5 NTU cumple holgadamente US EPA 30/30 Tratamiento Secundario — pero INCUMPLE EU UWWTD Zona Sensible (TN ≤ 10, TP ≤ 1.0 mg/L) y California Title 22 (Turbidez ≤ 2.0 NTU) si no incorpora filtración terciaria y BNR.",
+      "traps": [
+        "Confundir los límites promedios de 30 días de Tratamiento Secundario US EPA (30/30 mg/L) con permisos NPDES específicos de cuenca (¡que a menudo exigen NH₃-N < 1–2 mg/L y PT < 0.1–0.5 mg/L!).",
+        "Suponer que el límite de 25 mg/L DBO₅ de EU UWWTD aplica por igual en todas partes: las cuencas sensibles a eutrofización añaden requisitos estrictos de TN ≤ 10–15 mg/L y TP ≤ 1–2 mg/L.",
+        "California Title 22 para reúso sin restricciones exige TANTO turbidez filtrada ≤ 2 NTU COMO producto CT de cloro ≥ 450 mg·min/L (o dosis UV validada ≥ 80–100 mJ/cm²)."
+      ],
+      "benchmarks": [
+        [
+          "US EPA 40 CFR 133",
+          "DBO₅ ≤ 30 · SST ≤ 30 mg/L",
+          "Promedio 30 días + remoción ≥ 85%; pH 6.0–9.0"
+        ],
+        [
+          "EU UWWTD Sensible (>100k PE)",
+          "TN ≤ 10 · TP ≤ 1.0 mg/L",
+          "Además DBO₅ ≤ 25, DQO ≤ 125, SST ≤ 35 mg/L"
+        ],
+        [
+          "CA Title 22 Reúso Urbano",
+          "Turbidez ≤ 2.0 NTU",
+          "Inactivación viral 5-log (Cl₂ CT ≥ 450 o UV validado)"
+        ],
+        [
+          "Guías WHO Riego Agrícola",
+          "≤ 10³ E. coli / 100 mL",
+          "Meta sanitaria multibarrera (10⁻⁶ DALY)"
+        ]
+      ],
+      "faqs": [
+        [
+          "¿Qué es la regla 30/30 de US EPA para aguas residuales municipales?",
+          "Bajo 40 CFR Part 133, las PTAR de tratamiento secundario deben lograr un promedio de 30 días ≤ 30 mg/L de DBO₅ y ≤ 30 mg/L de SST (más ≥ 85% de remoción), mientras que los permisos NPDES locales endurecen amonio, nitrógeno y fósforo."
+        ],
+        [
+          "¿Por qué California Title 22 se cita a nivel mundial para reúso de agua?",
+          "Title 22 estableció el estándar global para reúso urbano y en torres de enfriamiento sin restricciones: efluente coagulado y filtrado ≤ 2 NTU combinado con desinfección viral de 5-log."
+        ],
+        [
+          "¿Incluye esta herramienta normativas nacionales locales?",
+          "Esta página compara referentes globales US EPA/Title 22/EU UWWTD/WHO. Verifica siempre los límites exactos de descarga vigentes ante tu autoridad ambiental estatal, municipal o nacional."
+        ]
+      ]
+    },
+    "equalization-basin-volume-mixing-calculator": {
+      "cat": "ECUALIZACIÓN DE CAUDALES Y MEZCLADO",
+      "title": "Calculadora de Tanque de Ecualización (EQ): Volumen, Laminación de Picos y Aire de Mezclado",
+      "desc": "Dimensiona el volumen útil del tanque de ecualización (EQ), el tirante mínimo de resguardo para cavitación (NPSHa) de bombas, la relación de laminación de picos y la demanda de aire de mezclado con burbuja gruesa (0.015 m³/m³·min).",
+      "lab_name": "Lab #21: Tetris de Tanques Subterráneos y Reconversión de Tanque EQ",
+      "presets": [
+        "EQ Hotel / Hospital (500 m³/d · 6h)",
+        "EQ Industrial por Turnos (12h HRT)",
+        "Trampa Séptica Submezclada (¡0.006!)"
+      ],
+      "fields": {
+        "flow": {
+          "label": "Caudal Medio Diario Q (m³/d)",
+          "hint": "",
+          "options": []
+        },
+        "hrt_h": {
+          "label": "Tiempo de Retención de Diseño EQ (horas)",
+          "hint": "Doméstico: 4–8 h · Industrial por lotes: 8–16 h",
+          "options": []
+        },
+        "pf": {
+          "label": "Factor Pico Horario Diurno (PF)",
+          "hint": "",
+          "options": []
+        },
+        "mix_rate": {
+          "label": "Intensidad de Mezclado por Aire (m³/m³·min)",
+          "hint": "Mínimo anti-sedimentación: 0.010–0.015 m³/m³·min",
+          "options": []
+        },
+        "depth": {
+          "label": "Tirante Útil de Agua H (m)",
+          "hint": "",
+          "options": []
+        }
+      },
+      "example": "Una PTAR de hotel de 500 m³/d con picos matutinos de 2.2× (45.8 m³/h) emplea un tanque de ecualización (EQ) de 6 horas (125 m³ útiles) para laminar la alimentación aguas abajo a un caudal constante de 24 m³/h. El mezclado de burbuja gruesa a 0.015 m³/m³·min requiere 113 Nm³/h de aire para mantener frescos y en suspensión los sólidos.",
+      "traps": [
+        "Instalar difusores de membrana EPDM de burbuja fina dentro de tanques EQ de agua cruda sin tamizado fino: trapos, cabellos y los niveles fluctuantes desgarran las membranas y obstruyen los poros — ¡usa difusores de burbuja gruesa o mezcladores sumergibles!",
+        "Vaciar por completo el tanque EQ genera vórtices en la aspiración y entrada de aire en las bombas de transferencia: reserva 15–20% de tirante mínimo de seguridad.",
+        "Sub-airear tanques EQ por debajo de 0.010 m³/m³·min convierte el tanque en una fuente séptica de malos olores y H₂S."
+      ],
+      "benchmarks": [
+        [
+          "Retención EQ Municipal",
+          "4 – 8 horas (15–25% Q)",
+          "Amortigua picos horarios matutinos y nocturnos"
+        ],
+        [
+          "EQ Industrial por Lotes",
+          "8 – 24 horas",
+          "Amortigua choques de pH, temperatura y DQO"
+        ],
+        [
+          "Tasa de Mezclado Burbuja Gruesa",
+          "0.010 – 0.015 m³/m³·min",
+          "O potencia de mezclador sumergible: 5–10 W/m³"
+        ],
+        [
+          "Tirante Mínimo de Bombeo",
+          "≥ 15–20% tirante (≥ 0.6 m)",
+          "Protege el NPSHa y la sumergencia de bombas de transferencia"
+        ]
+      ],
+      "faqs": [
+        [
+          "¿Por qué no deben usarse difusores de burbuja fina en un tanque de ecualización?",
+          "El agua residual cruda arrastra arenas, grasas y fibras mientras el nivel del EQ sube y baja a diario. Los difusores de acero inoxidable de burbuja gruesa o los mezcladores sumergibles de hélice/chorro resisten mucho mejor el taponamiento y los ciclos de presión."
+        ],
+        [
+          "¿Cuánta potencia necesita un mezclador sumergible en un tanque EQ?",
+          "Típicamente entre 5 y 10 W por m³ de volumen útil en agua residual doméstica (hasta 12–15 W/m³ para sólidos industriales pesados)."
+        ],
+        [
+          "¿Reduce un tanque de ecualización el costo del clarificador y MBR aguas abajo?",
+          "Sí: laminar un pico horario de 2.5× hasta 1.2× reduce directamente entre 30% y 50% el área del clarificador secundario, los módulos de membrana MBR y los tanques de contacto de cloro o UV."
+        ]
+      ]
+    }
+  }
+}

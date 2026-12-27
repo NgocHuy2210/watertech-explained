@@ -24,7 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <script src="../assets/theme.js?v=10"></script>
   <link rel="stylesheet" href="../tools/calc_common.css?v=3" />
-  <link rel="stylesheet" href="guides_common.css?v=2" />
+  <link rel="stylesheet" href="guides_common.css?v=3" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "name": "Cutting WWTP Aeration Power by 30–45%: VFD Cube Law, Diffuser Fouling & DO Feedback Control", "description": "Aeration accounts for 50–65% of WWTP electricity. Learn why slowing blowers to 80% speed saves 49% power (for turbo/centrifugal), how diffuser fouling kills alpha factor, and how to tune DO loops.", "url": "https://watertechexplained.tech/guides/aeration-blower-vfd-energy-audit-cube-law.html", "step": [{"@type": "HowToStep", "position": 1, "name": "Stop Over-Aerating Night-Time Low Loads (DO > 4.0 mg/L!)", "text": "Most plants run fixed-speed blowers sized for afternoon peak load 24/7 — pushing night DO to 5–6 mg/L. Because oxygen transfer driving force drops as DO approaches saturation, holding DO at 5 mg/L wastes ~40% extra air vs. 2.0 mg/L!"}, {"@type": "HowToStep", "position": 2, "name": "Know Your Blower Physics: Roots (Linear) vs. Turbo/Centrifugal (Cube)", "text": "Positive-displacement Roots blowers work against fixed water depth head (P ∝ N approximately linear with flow); high-speed Turbo/centrifugal blowers follow affinity laws closer to P ∝ N²·⁵–N³ at lower system head. NEVER throttle a Roots blower outlet valve!"}, {"@type": "HowToStep", "position": 3, "name": "Install Online Optical DO Probes + VFD Feedback Loop", "text": "Mount luminescent optical DO probes (zero membrane replacement) tied to blower VFD PID control with a minimum-mixing floor (typically ≥ 0.6–0.9 Nm³/m²·h diffuser flux) so solids never settle."}, {"@type": "HowToStep", "position": 4, "name": "Inspect EPDM Fine-Bubble Diffuser Fouling & Backpressure", "text": "Monitor discharge header pressure (mbar) at constant airflow. A +20–30 mbar rise or coarse 'boil' spots signals bio-slime/calcium scaling on EPDM slits (cutting α-factor from 0.65 down to 0.35!)."}, {"@type": "HowToStep", "position": 5, "name": "Flex EPDM Membranes Daily & Acid-Clean Every 1–2 Years", "text": "Brief 2-minute high-flow 'bump/flex' cycles dislodge soft slime; formic acid vapor injection or drained high-pressure washing restores clean-membrane SOTE without replacing discs."}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Troubleshooting Guides", "item": "https://watertechexplained.tech/guides/"}, {"@type": "ListItem", "position": 3, "name": "Cutting WWTP Aeration Power by 30–45%: VFD Cube Law, Diffuser Fouling & DO Feedback Control", "item": "https://watertechexplained.tech/guides/aeration-blower-vfd-energy-audit-cube-law.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is fine-bubble aeration ~2× more efficient than coarse bubbles?", "acceptedAnswer": {"@type": "Answer", "text": "Smaller bubbles (1–3 mm) rise slower and expose far more air-water surface area, giving 18–28% SOTE at 4.5 m depth vs. 7–10% for coarse bubbles."}}, {"@type": "Question", "name": "What is a healthy specific energy benchmark for a modern WWTP?", "acceptedAnswer": {"@type": "Answer", "text": "0.35–0.60 kWh/m³ for conventional CAS/MBBR with VFD control; 0.65–1.05 kWh/m³ for MBR due to membrane scour air."}}, {"@type": "Question", "name": "How often should optical DO probes be calibrated?", "acceptedAnswer": {"@type": "Answer", "text": "Verify against a handheld meter monthly and replace the luminescent sensor cap every 12–24 months."}}]}]}</script>
 </head>
 <body class="guides-page guides-detail" data-default-lang="en" data-guide-slug="aeration-blower-vfd-energy-audit-cube-law">
@@ -32,192 +32,191 @@
   <div class="topbar-inner">
     <div class="tb-group">
       <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
-      <a class="tb-pill" href="index.html"><span class="t-en">← All 29 Playbooks</span><span class="t-vi">← Tất cả 30 Cẩm nang</span></a>
-      <a class="tb-pill" href="../tools/index.html"><span class="t-en">🧮 30 Calculators</span><span class="t-vi">🧮 31 Công cụ tính</span></a>
-      <a class="tb-pill" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+      <a class="tb-pill" href="index.html"><span class="t-en" data-i18n="back_guides">← All 29 Playbooks</span><span class="t-vi">← Tất cả 30 Cẩm nang</span></a>
+      <a class="tb-pill" href="../tools/index.html"><span class="t-en" data-i18n="nav_calcs">🧮 30 Calculators</span><span class="t-vi">🧮 31 Công cụ tính</span></a>
+      <a class="tb-pill" href="../study_pack.html"><span class="t-en" data-i18n="nav_study">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
     </div>
     <div class="tb-group">
-      <button type="button" class="tb-pill" data-set-lang="en">EN</button>
-      <button type="button" class="tb-pill" data-set-lang="vi">VI</button>
-      <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
-      <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en" data-i18n="nav_theme">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
+      <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en" data-i18n="nav_builder">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
     </div>
   </div>
 </header>
 <main class="container">
   <nav class="breadcrumbs" aria-label="Breadcrumb">
-    <a href="../index.html"><span class="t-en">Home</span><span class="t-vi">Trang chủ</span></a> <span aria-hidden="true">/</span>
-    <a href="index.html"><span class="t-en">Troubleshooting Playbooks</span><span class="t-vi">Cẩm nang Xử lý Sự cố</span></a> <span aria-hidden="true">/</span>
-    <span><span class="t-en">ENERGY &amp; BLOWERS</span><span class="t-vi">NĂNG LƯỢNG &amp; MÁY THỔI KHÍ</span></span>
+    <a href="../index.html"><span class="t-en" data-i18n="crumb_home">Home</span><span class="t-vi">Trang chủ</span></a> <span aria-hidden="true">/</span>
+    <a href="index.html"><span class="t-en" data-i18n="crumb_guides">Troubleshooting Playbooks</span><span class="t-vi">Cẩm nang Xử lý Sự cố</span></a> <span aria-hidden="true">/</span>
+    <span><span class="t-en" data-g-detail="crumb_cat">ENERGY &amp; BLOWERS</span><span class="t-vi">NĂNG LƯỢNG &amp; MÁY THỔI KHÍ</span></span>
   </nav>
 
   <section class="hero-card">
-    <div class="hero-badge"><span class="t-en">● FIELD ENGINEERING PLAYBOOK · ENERGY &amp; BLOWERS</span><span class="t-vi">● CẨM NANG KỸ THUẬT THỰC CHIẾN · NĂNG LƯỢNG &amp; MÁY THỔI KHÍ</span></div>
-    <h1><span class="t-en">Cutting WWTP Aeration Power by 30–45%: VFD Cube Law, Diffuser Fouling &amp; DO Feedback Control</span><span class="t-vi">Cắt Giảm 30–45% Tiền Điện Bể Sục Khí: Định Luật Lập Phương VFD, Tắc Đĩa Khí &amp; Tự Động Hóa DO</span></h1>
-    <p class="hero-sub"><span class="t-en">Aeration accounts for 50–65% of WWTP electricity. Learn why slowing blowers to 80% speed saves 49% power (for turbo/centrifugal), how diffuser fouling kills alpha factor, and how to tune DO loops.</span><span class="t-vi">Sục khí chiếm 50–65% hóa đơn điện trạm XLNT. Hiểu rõ quy luật VFD (chú ý phân biệt Roots Blower tuyến tính vs. Turbo lập phương), cách làm sạch đĩa khí EPDM và tối ưu cảm biến DO.</span></p>
+    <div class="hero-badge"><span class="t-en" data-g-detail="badge">● FIELD ENGINEERING PLAYBOOK · ENERGY &amp; BLOWERS</span><span class="t-vi">● CẨM NANG KỸ THUẬT THỰC CHIẾN · NĂNG LƯỢNG &amp; MÁY THỔI KHÍ</span></div>
+    <h1><span class="t-en" data-g-detail="title">Cutting WWTP Aeration Power by 30–45%: VFD Cube Law, Diffuser Fouling &amp; DO Feedback Control</span><span class="t-vi">Cắt Giảm 30–45% Tiền Điện Bể Sục Khí: Định Luật Lập Phương VFD, Tắc Đĩa Khí &amp; Tự Động Hóa DO</span></h1>
+    <p class="hero-sub"><span class="t-en" data-g-detail="desc">Aeration accounts for 50–65% of WWTP electricity. Learn why slowing blowers to 80% speed saves 49% power (for turbo/centrifugal), how diffuser fouling kills alpha factor, and how to tune DO loops.</span><span class="t-vi">Sục khí chiếm 50–65% hóa đơn điện trạm XLNT. Hiểu rõ quy luật VFD (chú ý phân biệt Roots Blower tuyến tính vs. Turbo lập phương), cách làm sạch đĩa khí EPDM và tối ưu cảm biến DO.</span></p>
     <div class="guide-kpi-grid"><div class="guide-kpi">
-  <div class="guide-kpi-lbl"><span class="t-en">Aeration Share</span><span class="t-vi">Tỷ trọng điện sục khí</span></div>
+  <div class="guide-kpi-lbl"><span class="t-en" data-g-detail="kpi_0">Aeration Share</span><span class="t-vi">Tỷ trọng điện sục khí</span></div>
   <div class="guide-kpi-val">50% – 65% plant kWh</div>
 </div>
 <div class="guide-kpi">
-  <div class="guide-kpi-lbl"><span class="t-en">Target Energy</span><span class="t-vi">Suất điện trạm chuẩn</span></div>
+  <div class="guide-kpi-lbl"><span class="t-en" data-g-detail="kpi_1">Target Energy</span><span class="t-vi">Suất điện trạm chuẩn</span></div>
   <div class="guide-kpi-val">0.35 – 0.65 kWh/m³</div>
 </div>
 <div class="guide-kpi">
-  <div class="guide-kpi-lbl"><span class="t-en">Target DO Setpoint</span><span class="t-vi">Tránh dư DO &gt; 4 mg/L</span></div>
+  <div class="guide-kpi-lbl"><span class="t-en" data-g-detail="kpi_2">Target DO Setpoint</span><span class="t-vi">Tránh dư DO &gt; 4 mg/L</span></div>
   <div class="guide-kpi-val">2.0 – 2.5 mg/L</div>
 </div>
 <div class="guide-kpi">
-  <div class="guide-kpi-lbl"><span class="t-en">Diffuser Headloss</span><span class="t-vi">Áp suất tăng báo tắc</span></div>
+  <div class="guide-kpi-lbl"><span class="t-en" data-g-detail="kpi_3">Diffuser Headloss</span><span class="t-vi">Áp suất tăng báo tắc</span></div>
   <div class="guide-kpi-val">+15–30 mbar = Clean!</div>
 </div></div>
     <nav class="guide-toc" aria-label="Quick section jump">
-      <a href="#sec-checklist"><span class="t-en">✅ 5-Step Checklist</span><span class="t-vi">✅ Checklist 5 Bước</span></a>
-      <a href="#sec-matrix"><span class="t-en">🔎 Diagnostic Matrix</span><span class="t-vi">🔎 Ma Trận Chẩn Đoán</span></a>
-      <a href="#sec-case"><span class="t-en">📋 Worked Case Study</span><span class="t-vi">📋 Công Trình Thực Tế</span></a>
-      <a href="#sec-faq"><span class="t-en">❓ Field &amp; Exam FAQs</span><span class="t-vi">❓ Câu Hỏi Thường Gặp</span></a>
-      <a href="../simulations/aeration_vfd_lab.html"><span class="t-en">▶ Launch 60fps Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a href="#sec-checklist"><span class="t-en" data-i18n="toc_checklist">✅ 5-Step Checklist</span><span class="t-vi">✅ Checklist 5 Bước</span></a>
+      <a href="#sec-matrix"><span class="t-en" data-i18n="toc_matrix">🔎 Diagnostic Matrix</span><span class="t-vi">🔎 Ma Trận Chẩn Đoán</span></a>
+      <a href="#sec-case"><span class="t-en" data-i18n="toc_case">📋 Worked Case Study</span><span class="t-vi">📋 Công Trình Thực Tế</span></a>
+      <a href="#sec-faq"><span class="t-en" data-i18n="toc_faq">❓ Field &amp; Exam FAQs</span><span class="t-vi">❓ Câu Hỏi Thường Gặp</span></a>
+      <a href="../simulations/aeration_vfd_lab.html"><span class="t-en" data-i18n="toc_lab">▶ Launch 60fps Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
     </nav>
   </section>
 
   <section class="content-section" id="sec-checklist">
     <div class="checklist-head">
-      <h2 style="margin:0;"><span class="t-en">✅ Interactive 5-Step Field Diagnostic Checklist</span><span class="t-vi">✅ Checklist 5 Bước Chẩn Đoán &amp; Khắc Phục Ngoài Trạm</span></h2>
+      <h2 style="margin:0;"><span class="t-en" data-i18n="checklist_h2">✅ Interactive 5-Step Field Diagnostic Checklist</span><span class="t-vi">✅ Checklist 5 Bước Chẩn Đoán &amp; Khắc Phục Ngoài Trạm</span></h2>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <span id="guide-chk-count" style="font:700 12.5px var(--mono);color:var(--ok);">0 / 5</span>
-        <button type="button" class="btn-sec" id="guide-chk-reset" style="min-height:36px;padding:5px 11px;font-size:12px;"><span class="t-en">↺ Reset</span><span class="t-vi">↺ Làm lại</span></button>
+        <button type="button" class="btn-sec" id="guide-chk-reset" style="min-height:36px;padding:5px 11px;font-size:12px;"><span class="t-en" data-i18n="checklist_reset">↺ Reset</span><span class="t-vi">↺ Làm lại</span></button>
       </div>
     </div>
     <progress class="guide-prog" id="guide-chk-prog" max="5" value="0" aria-label="Troubleshooting checklist progress"></progress>
     <div class="step-list"><label class="step-item" for="step-1">
   <input class="step-chk" type="checkbox" id="step-1" />
   <div>
-    <div class="step-title"><span class="step-num">1</span><span class="t-en">Stop Over-Aerating Night-Time Low Loads (DO &gt; 4.0 mg/L!)</span><span class="t-vi">Chấm dứt chạy dư khí ban đêm (DO vọt 4–6 mg/L!)</span></div>
-    <p class="step-desc"><span class="t-en">Most plants run fixed-speed blowers sized for afternoon peak load 24/7 — pushing night DO to 5–6 mg/L. Because oxygen transfer driving force drops as DO approaches saturation, holding DO at 5 mg/L wastes ~40% extra air vs. 2.0 mg/L!</span><span class="t-vi">Đa số trạm chạy máy thổi khí tốc độ cố định 24/7 theo giờ đỉnh, khiến DO ban đêm lên 5–6 mg/L. Khi DO tiến sát bão hòa, động lực hòa tan giảm mạnh — giữ DO 5 mg/L tốn thêm tới ~40% khí so với giữ chuẩn 2,0 mg/L!</span></p>
+    <div class="step-title"><span class="step-num">1</span><span class="t-en" data-g-detail="step_t_0">Stop Over-Aerating Night-Time Low Loads (DO &gt; 4.0 mg/L!)</span><span class="t-vi">Chấm dứt chạy dư khí ban đêm (DO vọt 4–6 mg/L!)</span></div>
+    <p class="step-desc"><span class="t-en" data-g-detail="step_d_0">Most plants run fixed-speed blowers sized for afternoon peak load 24/7 — pushing night DO to 5–6 mg/L. Because oxygen transfer driving force drops as DO approaches saturation, holding DO at 5 mg/L wastes ~40% extra air vs. 2.0 mg/L!</span><span class="t-vi">Đa số trạm chạy máy thổi khí tốc độ cố định 24/7 theo giờ đỉnh, khiến DO ban đêm lên 5–6 mg/L. Khi DO tiến sát bão hòa, động lực hòa tan giảm mạnh — giữ DO 5 mg/L tốn thêm tới ~40% khí so với giữ chuẩn 2,0 mg/L!</span></p>
   </div>
 </label>
 <label class="step-item" for="step-2">
   <input class="step-chk" type="checkbox" id="step-2" />
   <div>
-    <div class="step-title"><span class="step-num">2</span><span class="t-en">Know Your Blower Physics: Roots (Linear) vs. Turbo/Centrifugal (Cube)</span><span class="t-vi">Hiểu đúng đặc tính: Máy Roots (gần tuyến tính) vs. Ly tâm/Turbo (gần bậc 3)</span></div>
-    <p class="step-desc"><span class="t-en">Positive-displacement Roots blowers work against fixed water depth head (P ∝ N approximately linear with flow); high-speed Turbo/centrifugal blowers follow affinity laws closer to P ∝ N²·⁵–N³ at lower system head. NEVER throttle a Roots blower outlet valve!</span><span class="t-vi">Máy thổi khí Roots (thể tích) đẩy qua cột nước bể cố định nên điện năng giảm gần tuyến tính theo lưu lượng VFD; máy Turbo/bơm ly tâm tiết kiệm mạnh hơn theo luật đồng dạng. TUYỆT ĐỐI không đóng van đầu đẩy máy Roots!</span></p>
+    <div class="step-title"><span class="step-num">2</span><span class="t-en" data-g-detail="step_t_1">Know Your Blower Physics: Roots (Linear) vs. Turbo/Centrifugal (Cube)</span><span class="t-vi">Hiểu đúng đặc tính: Máy Roots (gần tuyến tính) vs. Ly tâm/Turbo (gần bậc 3)</span></div>
+    <p class="step-desc"><span class="t-en" data-g-detail="step_d_1">Positive-displacement Roots blowers work against fixed water depth head (P ∝ N approximately linear with flow); high-speed Turbo/centrifugal blowers follow affinity laws closer to P ∝ N²·⁵–N³ at lower system head. NEVER throttle a Roots blower outlet valve!</span><span class="t-vi">Máy thổi khí Roots (thể tích) đẩy qua cột nước bể cố định nên điện năng giảm gần tuyến tính theo lưu lượng VFD; máy Turbo/bơm ly tâm tiết kiệm mạnh hơn theo luật đồng dạng. TUYỆT ĐỐI không đóng van đầu đẩy máy Roots!</span></p>
   </div>
 </label>
 <label class="step-item" for="step-3">
   <input class="step-chk" type="checkbox" id="step-3" />
   <div>
-    <div class="step-title"><span class="step-num">3</span><span class="t-en">Install Online Optical DO Probes + VFD Feedback Loop</span><span class="t-vi">Gắn cảm biến DO quang học + Điều khiển VFD tự động</span></div>
-    <p class="step-desc"><span class="t-en">Mount luminescent optical DO probes (zero membrane replacement) tied to blower VFD PID control with a minimum-mixing floor (typically ≥ 0.6–0.9 Nm³/m²·h diffuser flux) so solids never settle.</span><span class="t-vi">Dùng đầu dò DO quang học (ít bảo trì) nối vòng điều khiển PID biến tần VFD, nhưng luôn đặt ngưỡng tốc độ tối thiểu (đảm bảo mật độ khí khuấy ≥ 0,6–0,9 Nm³/m²·h) để bùn không bị lắng đáy.</span></p>
+    <div class="step-title"><span class="step-num">3</span><span class="t-en" data-g-detail="step_t_2">Install Online Optical DO Probes + VFD Feedback Loop</span><span class="t-vi">Gắn cảm biến DO quang học + Điều khiển VFD tự động</span></div>
+    <p class="step-desc"><span class="t-en" data-g-detail="step_d_2">Mount luminescent optical DO probes (zero membrane replacement) tied to blower VFD PID control with a minimum-mixing floor (typically ≥ 0.6–0.9 Nm³/m²·h diffuser flux) so solids never settle.</span><span class="t-vi">Dùng đầu dò DO quang học (ít bảo trì) nối vòng điều khiển PID biến tần VFD, nhưng luôn đặt ngưỡng tốc độ tối thiểu (đảm bảo mật độ khí khuấy ≥ 0,6–0,9 Nm³/m²·h) để bùn không bị lắng đáy.</span></p>
   </div>
 </label>
 <label class="step-item" for="step-4">
   <input class="step-chk" type="checkbox" id="step-4" />
   <div>
-    <div class="step-title"><span class="step-num">4</span><span class="t-en">Inspect EPDM Fine-Bubble Diffuser Fouling &amp; Backpressure</span><span class="t-vi">Theo dõi áp suất đường ống khí phát hiện tắc đĩa EPDM</span></div>
-    <p class="step-desc"><span class="t-en">Monitor discharge header pressure (mbar) at constant airflow. A +20–30 mbar rise or coarse &#x27;boil&#x27; spots signals bio-slime/calcium scaling on EPDM slits (cutting α-factor from 0.65 down to 0.35!).</span><span class="t-vi">Áp suất đầu đẩy tăng thêm +20–30 mbar ở cùng lưu lượng hoặc xuất hiện cột bọt lớn cục bộ chứng tỏ đĩa khí bị đóng cặn vôi/màng nhầy (kéo hệ số α từ 0,65 tụt xuống 0,35!).</span></p>
+    <div class="step-title"><span class="step-num">4</span><span class="t-en" data-g-detail="step_t_3">Inspect EPDM Fine-Bubble Diffuser Fouling &amp; Backpressure</span><span class="t-vi">Theo dõi áp suất đường ống khí phát hiện tắc đĩa EPDM</span></div>
+    <p class="step-desc"><span class="t-en" data-g-detail="step_d_3">Monitor discharge header pressure (mbar) at constant airflow. A +20–30 mbar rise or coarse &#x27;boil&#x27; spots signals bio-slime/calcium scaling on EPDM slits (cutting α-factor from 0.65 down to 0.35!).</span><span class="t-vi">Áp suất đầu đẩy tăng thêm +20–30 mbar ở cùng lưu lượng hoặc xuất hiện cột bọt lớn cục bộ chứng tỏ đĩa khí bị đóng cặn vôi/màng nhầy (kéo hệ số α từ 0,65 tụt xuống 0,35!).</span></p>
   </div>
 </label>
 <label class="step-item" for="step-5">
   <input class="step-chk" type="checkbox" id="step-5" />
   <div>
-    <div class="step-title"><span class="step-num">5</span><span class="t-en">Flex EPDM Membranes Daily &amp; Acid-Clean Every 1–2 Years</span><span class="t-vi">Xả rũ màng đĩa khí định kỳ &amp; Rửa phục hồi mỗi 1–2 năm</span></div>
-    <p class="step-desc"><span class="t-en">Brief 2-minute high-flow &#x27;bump/flex&#x27; cycles dislodge soft slime; formic acid vapor injection or drained high-pressure washing restores clean-membrane SOTE without replacing discs.</span><span class="t-vi">Chạy nhịp tăng tải 2 phút/ngày (flexing) để bong cặn mềm, kết hợp phun hơi axit formic hoặc xịt rửa định kỳ khi bảo trì bể giúp phục hồi hiệu suất SOTE như mới.</span></p>
+    <div class="step-title"><span class="step-num">5</span><span class="t-en" data-g-detail="step_t_4">Flex EPDM Membranes Daily &amp; Acid-Clean Every 1–2 Years</span><span class="t-vi">Xả rũ màng đĩa khí định kỳ &amp; Rửa phục hồi mỗi 1–2 năm</span></div>
+    <p class="step-desc"><span class="t-en" data-g-detail="step_d_4">Brief 2-minute high-flow &#x27;bump/flex&#x27; cycles dislodge soft slime; formic acid vapor injection or drained high-pressure washing restores clean-membrane SOTE without replacing discs.</span><span class="t-vi">Chạy nhịp tăng tải 2 phút/ngày (flexing) để bong cặn mềm, kết hợp phun hơi axit formic hoặc xịt rửa định kỳ khi bảo trì bể giúp phục hồi hiệu suất SOTE như mới.</span></p>
   </div>
 </label></div>
   </section>
 
   <section class="cta-strip">
     <div>
-      <h3><span class="t-en">🎬 Test This Exact Failure Mode Live at 60fps &amp; Run the Math</span><span class="t-vi">🎬 Tự Tay Kéo Thanh Trượt Mô Phỏng 60fps &amp; Bấm Máy Tính Ngay</span></h3>
-      <p><span class="t-en">Simulate the physics inside <strong>Lab #14: Roots Blower, Diffuser Fouling &amp; VFD Control</strong> and verify your plant numbers using <strong>Blower SOTR, Air Flow &amp; kW Calculator</strong> — 100% free, zero signup.</span><span class="t-vi">Trực quan hóa sự cố ngay trong <strong>Lab #14: Máy thổi khí Roots/Turbo, Tắc đĩa khí &amp; VFD</strong> và tính số liệu thực tế tại <strong>Công cụ tính Khí SOTR &amp; Công suất Máy thổi khí</strong> — miễn phí 100%.</span></p>
+      <h3><span class="t-en" data-i18n="cta_detail_h3">🎬 Test This Exact Failure Mode Live at 60fps &amp; Run the Math</span><span class="t-vi">🎬 Tự Tay Kéo Thanh Trượt Mô Phỏng 60fps &amp; Bấm Máy Tính Ngay</span></h3>
+      <p><span class="t-en" data-g-detail="cta_p">Simulate the physics inside <strong>Lab #14: Roots Blower, Diffuser Fouling &amp; VFD Control</strong> and verify your plant numbers using <strong>Blower SOTR, Air Flow &amp; kW Calculator</strong> — 100% free, zero signup.</span><span class="t-vi">Trực quan hóa sự cố ngay trong <strong>Lab #14: Máy thổi khí Roots/Turbo, Tắc đĩa khí &amp; VFD</strong> và tính số liệu thực tế tại <strong>Công cụ tính Khí SOTR &amp; Công suất Máy thổi khí</strong> — miễn phí 100%.</span></p>
     </div>
     <div class="cta-actions">
-      <a class="cta-btn" href="../simulations/aeration_vfd_lab.html"><span class="t-en">▶ Open 60fps Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
-      <a class="cta-btn gold" href="../tools/blower-aeration-sotr-kw-calculator.html"><span class="t-en">🧮 Open Calculator</span><span class="t-vi">🧮 Mở Máy Tính</span></a>
-      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+      <a class="cta-btn" href="../simulations/aeration_vfd_lab.html"><span class="t-en" data-i18n="btn_open_lab">▶ Open 60fps Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a class="cta-btn gold" href="../tools/blower-aeration-sotr-kw-calculator.html"><span class="t-en" data-i18n="btn_open_calc">🧮 Open Calculator</span><span class="t-vi">🧮 Mở Máy Tính</span></a>
+      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en" data-i18n="btn_study">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
     </div>
   </section>
 
   <section class="content-section" id="sec-matrix">
-    <h2><span class="t-en">🔎 Rapid Symptom → Root Cause → Action Matrix</span><span class="t-vi">🔎 Bảng Tra Nhanh: Hiện Tượng → Nguyên Nhân → Cách Xử Lý</span></h2>
+    <h2><span class="t-en" data-i18n="matrix_h2">🔎 Rapid Symptom → Root Cause → Action Matrix</span><span class="t-vi">🔎 Bảng Tra Nhanh: Hiện Tượng → Nguyên Nhân → Cách Xử Lý</span></h2>
     <div tabindex="0" role="region" aria-labelledby="diag-mat-cap" class="table-wrapper">
       <table class="wt-table">
-        <caption id="diag-mat-cap"><span class="t-en">Field Diagnostic Matrix (Verified Engineering Criteria)</span><span class="t-vi">Ma trận chẩn đoán sự cố hiện trường (Chuẩn giáo trình &amp; vận hành thực tế)</span></caption>
+        <caption id="diag-mat-cap"><span class="t-en" data-i18n="matrix_cap">Field Diagnostic Matrix (Verified Engineering Criteria)</span><span class="t-vi">Ma trận chẩn đoán sự cố hiện trường (Chuẩn giáo trình &amp; vận hành thực tế)</span></caption>
         <thead>
           <tr>
-            <th><span class="t-en">Observed Symptom</span><span class="t-vi">Hiện tượng quan sát</span></th>
-            <th><span class="t-en">Primary Root Cause</span><span class="t-vi">Nguyên nhân gốc rễ</span></th>
-            <th><span class="t-en">Verified Corrective Action</span><span class="t-vi">Biện pháp khắc phục chuẩn</span></th>
+            <th><span class="t-en" data-i18n="th_sym">Observed Symptom</span><span class="t-vi">Hiện tượng quan sát</span></th>
+            <th><span class="t-en" data-i18n="th_cause">Primary Root Cause</span><span class="t-vi">Nguyên nhân gốc rễ</span></th>
+            <th><span class="t-en" data-i18n="th_fix">Verified Corrective Action</span><span class="t-vi">Biện pháp khắc phục chuẩn</span></th>
           </tr>
         </thead>
         <tbody><tr>
-  <th><span class="t-en">Night DO &gt; 4.5 mg/L, flat kWh 24/7</span><span class="t-vi">DO ban đêm &gt; 4.5 mg/L, điện năng tiêu thụ kWh đi ngang 24/7</span></th>
-  <td data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en">Fixed-speed blower running at peak design</span><span class="t-vi">Máy thổi khí chạy tốc độ cố định theo tải thiết kế đỉnh</span></td>
-  <td data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en">Add VFD + optical DO probe (2.0 mg/L setpoint)</span><span class="t-vi">Lắp biến tần VFD kết hợp đầu dò DO quang học (điểm đặt 2.0 mg/L)</span></td>
+  <th><span class="t-en" data-g-detail="mat_s_0">Night DO &gt; 4.5 mg/L, flat kWh 24/7</span><span class="t-vi">DO ban đêm &gt; 4.5 mg/L, điện năng tiêu thụ kWh đi ngang 24/7</span></th>
+  <td data-col-kind="cause" data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en" data-g-detail="mat_c_0">Fixed-speed blower running at peak design</span><span class="t-vi">Máy thổi khí chạy tốc độ cố định theo tải thiết kế đỉnh</span></td>
+  <td data-col-kind="fix" data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en" data-g-detail="mat_f_0">Add VFD + optical DO probe (2.0 mg/L setpoint)</span><span class="t-vi">Lắp biến tần VFD kết hợp đầu dò DO quang học (điểm đặt 2.0 mg/L)</span></td>
 </tr>
 <tr>
-  <th><span class="t-en">Blower discharge pressure up +30 mbar</span><span class="t-vi">Áp suất đầu đẩy máy thổi khí tăng thêm +30 mbar</span></th>
-  <td data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en">Calcified/bio-fouled EPDM diffuser discs</span><span class="t-vi">Đĩa phân phối khí EPDM bị đóng cặn vôi hoặc bám màng sinh học</span></td>
-  <td data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en">Flex membranes; formic-acid dose or drain &amp; wash</span><span class="t-vi">Sục khí mạnh làm co giãn màng; châm axit formic định kỳ hoặc rút cạn bể để rửa</span></td>
+  <th><span class="t-en" data-g-detail="mat_s_1">Blower discharge pressure up +30 mbar</span><span class="t-vi">Áp suất đầu đẩy máy thổi khí tăng thêm +30 mbar</span></th>
+  <td data-col-kind="cause" data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en" data-g-detail="mat_c_1">Calcified/bio-fouled EPDM diffuser discs</span><span class="t-vi">Đĩa phân phối khí EPDM bị đóng cặn vôi hoặc bám màng sinh học</span></td>
+  <td data-col-kind="fix" data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en" data-g-detail="mat_f_1">Flex membranes; formic-acid dose or drain &amp; wash</span><span class="t-vi">Sục khí mạnh làm co giãn màng; châm axit formic định kỳ hoặc rút cạn bể để rửa</span></td>
 </tr>
 <tr>
-  <th><span class="t-en">Giant rolling geyser in one tank spot</span><span class="t-vi">Cột nước sủi bọt cuộn lớn bất thường tại một điểm trong bể</span></th>
-  <td data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en">Torn EPDM disc membrane or cracked pipe</span><span class="t-vi">Màng đĩa khí EPDM bị rách hoặc nứt gãy ống phân phối khí</span></td>
-  <td data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en">Isolate drop leg; replace torn membrane disc</span><span class="t-vi">Cô lập nhánh ống đứng; thay mới đĩa màng khí bị rách</span></td>
+  <th><span class="t-en" data-g-detail="mat_s_2">Giant rolling geyser in one tank spot</span><span class="t-vi">Cột nước sủi bọt cuộn lớn bất thường tại một điểm trong bể</span></th>
+  <td data-col-kind="cause" data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en" data-g-detail="mat_c_2">Torn EPDM disc membrane or cracked pipe</span><span class="t-vi">Màng đĩa khí EPDM bị rách hoặc nứt gãy ống phân phối khí</span></td>
+  <td data-col-kind="fix" data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en" data-g-detail="mat_f_2">Isolate drop leg; replace torn membrane disc</span><span class="t-vi">Cô lập nhánh ống đứng; thay mới đĩa màng khí bị rách</span></td>
 </tr>
 <tr>
-  <th><span class="t-en">Roots blower trips overload on valve test</span><span class="t-vi">Máy thổi khí Roots nhảy bảo vệ quá tải khi thử khép van</span></th>
-  <td data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en">Throttled discharge on positive-displacement</span><span class="t-vi">Khép van đầu đẩy trên dòng máy thổi khí thể tích</span></td>
-  <td data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en">Never throttle Roots! Control speed strictly via VFD</span><span class="t-vi">Tuyệt đối không khép van tiết lưu máy Roots! Chỉ điều chỉnh lưu lượng bằng biến tần VFD</span></td>
+  <th><span class="t-en" data-g-detail="mat_s_3">Roots blower trips overload on valve test</span><span class="t-vi">Máy thổi khí Roots nhảy bảo vệ quá tải khi thử khép van</span></th>
+  <td data-col-kind="cause" data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en" data-g-detail="mat_c_3">Throttled discharge on positive-displacement</span><span class="t-vi">Khép van đầu đẩy trên dòng máy thổi khí thể tích</span></td>
+  <td data-col-kind="fix" data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en" data-g-detail="mat_f_3">Never throttle Roots! Control speed strictly via VFD</span><span class="t-vi">Tuyệt đối không khép van tiết lưu máy Roots! Chỉ điều chỉnh lưu lượng bằng biến tần VFD</span></td>
 </tr></tbody>
       </table>
     </div>
 
-    <h3 id="sec-case"><span class="t-en">📋 Worked Real-Plant Case Study</span><span class="t-vi">📋 Ví Dụ Xử Lý Công Trình Thực Tế</span></h3>
-    <div class="case-callout"><span class="t-en">A 5,000 m³/d municipal plant ran two 37 kW blowers continuously (1,776 kWh/d, DO averaging 4.6 mg/L). Adding VFDs + 2 optical DO probes (setpoint 2.0 mg/L) and washing fouled EPDM discs cut daily aeration electricity to 1,140 kWh/d — saving 232,000 kWh/yr (~$28,000/yr, payback &lt; 11 months).</span><span class="t-vi">Trạm XLNT đô thị 5.000 m³/ngày chạy cố định 2 máy thổi khí 37 kW suốt 24/7 (1.776 kWh/ngày, DO trung bình tới 4,6 mg/L). Sau khi lắp VFD + 2 đầu dò DO quang (giữ 2,0 mg/L) và vệ sinh giàn đĩa khí EPDM, điện năng sục khí giảm còn 1.140 kWh/ngày — tiết kiệm 232.000 kWh/năm (gần 580 triệu đồng/năm, hoàn vốn &lt; 11 tháng!).</span></div>
+    <h3 id="sec-case"><span class="t-en" data-i18n="case_h3">📋 Worked Real-Plant Case Study</span><span class="t-vi">📋 Ví Dụ Xử Lý Công Trình Thực Tế</span></h3>
+    <div class="case-callout"><span class="t-en" data-g-detail="case">A 5,000 m³/d municipal plant ran two 37 kW blowers continuously (1,776 kWh/d, DO averaging 4.6 mg/L). Adding VFDs + 2 optical DO probes (setpoint 2.0 mg/L) and washing fouled EPDM discs cut daily aeration electricity to 1,140 kWh/d — saving 232,000 kWh/yr (~$28,000/yr, payback &lt; 11 months).</span><span class="t-vi">Trạm XLNT đô thị 5.000 m³/ngày chạy cố định 2 máy thổi khí 37 kW suốt 24/7 (1.776 kWh/ngày, DO trung bình tới 4,6 mg/L). Sau khi lắp VFD + 2 đầu dò DO quang (giữ 2,0 mg/L) và vệ sinh giàn đĩa khí EPDM, điện năng sục khí giảm còn 1.140 kWh/ngày — tiết kiệm 232.000 kWh/năm (gần 580 triệu đồng/năm, hoàn vốn &lt; 11 tháng!).</span></div>
 
-    <h3><span class="t-en">⚠️ Expensive Operator &amp; Design Traps to Avoid</span><span class="t-vi">⚠️ Những Sai Lầm Đắt Giá Hay Mắc Phải</span></h3>
-    <ul class="t-en"><li>Applying the fan/pump Cube Law (0.8³ = 51%) blindly to positive-displacement Roots blowers against fixed static water depth (real Roots VFD savings at 80% flow are ~20–24%, still huge — just don&#x27;t over-promise 49%!).</li><li>Sizing blowers on AOTR instead of SOTR (forgetting α ≈ 0.55–0.65, β ≈ 0.95, and elevation/temp correction under-sizes blowers by 40–50%!).</li></ul>
+    <h3><span class="t-en" data-i18n="traps_h3">⚠️ Expensive Operator &amp; Design Traps to Avoid</span><span class="t-vi">⚠️ Những Sai Lầm Đắt Giá Hay Mắc Phải</span></h3>
+    <ul class="t-en" data-g-traps="1"><li>Applying the fan/pump Cube Law (0.8³ = 51%) blindly to positive-displacement Roots blowers against fixed static water depth (real Roots VFD savings at 80% flow are ~20–24%, still huge — just don&#x27;t over-promise 49%!).</li><li>Sizing blowers on AOTR instead of SOTR (forgetting α ≈ 0.55–0.65, β ≈ 0.95, and elevation/temp correction under-sizes blowers by 40–50%!).</li></ul>
     <ul class="t-vi"><li>Áp máy móc định luật lập phương (0,8³ = 51%) cho máy thổi khí Roots đẩy vào cột nước tĩnh cố định (máy Roots giảm 20% tốc độ thực tế tiết kiệm ~20–24% điện, khác với quạt gió/bơm không cột áp tĩnh!).</li><li>Tính công suất máy thổi khí bằng AOTR mà quên chia hệ số α (0,55–0,65) và β (0,95) sang SOTR, làm chọn thiếu máy thổi khí tới 40–50%!</li></ul>
   </section>
 
   <section class="content-section" id="sec-faq">
-    <h2><span class="t-en">❓ Frequently Asked Field &amp; Exam Questions</span><span class="t-vi">❓ Câu Hỏi Thường Gặp (FAQ)</span></h2>
+    <h2><span class="t-en" data-i18n="faq_h2">❓ Frequently Asked Field &amp; Exam Questions</span><span class="t-vi">❓ Câu Hỏi Thường Gặp (FAQ)</span></h2>
     <details class="faq">
-  <summary><span class="t-en">Why is fine-bubble aeration ~2× more efficient than coarse bubbles?</span><span class="t-vi">Tại sao sục khí bọt mịn hiệu quả hơn khoảng ~2× so với bọt thô?</span></summary>
-  <p><span class="t-en">Smaller bubbles (1–3 mm) rise slower and expose far more air-water surface area, giving 18–28% SOTE at 4.5 m depth vs. 7–10% for coarse bubbles.</span><span class="t-vi">Bọt khí nhỏ hơn (1–3 mm) nổi lên chậm hơn và tạo diện tích tiếp xúc khí-nước lớn hơn nhiều, đạt hiệu suất truyền oxy tiêu chuẩn SOTE 18–28% ở độ sâu ngập nước 4.5 m so với chỉ 7–10% ở đĩa bọt thô.</span></p>
+  <summary><span class="t-en" data-g-detail="faq_q_0">Why is fine-bubble aeration ~2× more efficient than coarse bubbles?</span><span class="t-vi">Tại sao sục khí bọt mịn hiệu quả hơn khoảng ~2× so với bọt thô?</span></summary>
+  <p><span class="t-en" data-g-detail="faq_a_0">Smaller bubbles (1–3 mm) rise slower and expose far more air-water surface area, giving 18–28% SOTE at 4.5 m depth vs. 7–10% for coarse bubbles.</span><span class="t-vi">Bọt khí nhỏ hơn (1–3 mm) nổi lên chậm hơn và tạo diện tích tiếp xúc khí-nước lớn hơn nhiều, đạt hiệu suất truyền oxy tiêu chuẩn SOTE 18–28% ở độ sâu ngập nước 4.5 m so với chỉ 7–10% ở đĩa bọt thô.</span></p>
 </details>
 <details class="faq">
-  <summary><span class="t-en">What is a healthy specific energy benchmark for a modern WWTP?</span><span class="t-vi">Suất tiêu hao điện năng hợp lý của một trạm XLNT (WWTP) hiện đại là bao nhiêu?</span></summary>
-  <p><span class="t-en">0.35–0.60 kWh/m³ for conventional CAS/MBBR with VFD control; 0.65–1.05 kWh/m³ for MBR due to membrane scour air.</span><span class="t-vi">0.35–0.60 kWh/m³ đối với công nghệ bùn hoạt tính truyền thống CAS/MBBR có điều khiển VFD; 0.65–1.05 kWh/m³ đối với công nghệ MBR do tốn thêm khí sục rửa màng.</span></p>
+  <summary><span class="t-en" data-g-detail="faq_q_1">What is a healthy specific energy benchmark for a modern WWTP?</span><span class="t-vi">Suất tiêu hao điện năng hợp lý của một trạm XLNT (WWTP) hiện đại là bao nhiêu?</span></summary>
+  <p><span class="t-en" data-g-detail="faq_a_1">0.35–0.60 kWh/m³ for conventional CAS/MBBR with VFD control; 0.65–1.05 kWh/m³ for MBR due to membrane scour air.</span><span class="t-vi">0.35–0.60 kWh/m³ đối với công nghệ bùn hoạt tính truyền thống CAS/MBBR có điều khiển VFD; 0.65–1.05 kWh/m³ đối với công nghệ MBR do tốn thêm khí sục rửa màng.</span></p>
 </details>
 <details class="faq">
-  <summary><span class="t-en">How often should optical DO probes be calibrated?</span><span class="t-vi">Tần suất hiệu chuẩn đầu dò DO quang học nên là bao lâu?</span></summary>
-  <p><span class="t-en">Verify against a handheld meter monthly and replace the luminescent sensor cap every 12–24 months.</span><span class="t-vi">Kiểm tra đối chứng hàng tháng với máy đo cầm tay và thay nắp cảm biến phát quang mỗi 12–24 tháng.</span></p>
+  <summary><span class="t-en" data-g-detail="faq_q_2">How often should optical DO probes be calibrated?</span><span class="t-vi">Tần suất hiệu chuẩn đầu dò DO quang học nên là bao lâu?</span></summary>
+  <p><span class="t-en" data-g-detail="faq_a_2">Verify against a handheld meter monthly and replace the luminescent sensor cap every 12–24 months.</span><span class="t-vi">Kiểm tra đối chứng hàng tháng với máy đo cầm tay và thay nắp cảm biến phát quang mỗi 12–24 tháng.</span></p>
 </details>
   </section>
 
   <section class="content-section">
-    <h2><span class="t-en">🔗 Related Troubleshooting Guides</span><span class="t-vi">🔗 Cẩm Nang Xử Lý Sự Cố Liên Quan</span></h2>
-    <div class="related-grid"><a class="rel-link" href="prevent-pump-cavitation-npsha-water-hammer.html"><span class="t-en">How to Prevent Centrifugal Pump Cavitation (NPSHa vs. NPSHr) &amp; Joukowsky Water Hammer →</span><span class="t-vi">Cách Chống Xâm Thực Bơm (NPSHa &gt; NPSHr) &amp; Cắt Sóng Búa Nước Joukowsky Trên Đường Ống →</span></a>
-<a class="rel-link" href="fix-high-svi-filamentous-bulking.html"><span class="t-en">How to Fix High SVI (&gt; 150 mL/g) &amp; Filamentous Sludge Bulking in Activated Sludge →</span><span class="t-vi">Cách Xử Lý Chỉ Số SVI Cao (&gt; 150 mL/g) &amp; Trương Nở Bùn Sợi Trong Bể Aerotank →</span></a>
-<a class="rel-link" href="mbbr-carrier-washout-media-fill-retrofit.html"><span class="t-en">MBBR &amp; IFAS Retrofit Guide: Fixing Carrier Clumping, Sieve Blinding &amp; DO Penetration →</span><span class="t-vi">Hướng Dẫn Vận Hành &amp; Cải Tạo MBBR: Chống Đọng Giá Thể, Nghẹt Lưới Chắn &amp; Thiếu DO →</span></a></div>
+    <h2><span class="t-en" data-i18n="related_h2">🔗 Related Troubleshooting Guides</span><span class="t-vi">🔗 Cẩm Nang Xử Lý Sự Cố Liên Quan</span></h2>
+    <div class="related-grid"><a class="rel-link" href="prevent-pump-cavitation-npsha-water-hammer.html"><span class="t-en" data-g-rel="prevent-pump-cavitation-npsha-water-hammer">How to Prevent Centrifugal Pump Cavitation (NPSHa vs. NPSHr) &amp; Joukowsky Water Hammer →</span><span class="t-vi">Cách Chống Xâm Thực Bơm (NPSHa &gt; NPSHr) &amp; Cắt Sóng Búa Nước Joukowsky Trên Đường Ống →</span></a>
+<a class="rel-link" href="fix-high-svi-filamentous-bulking.html"><span class="t-en" data-g-rel="fix-high-svi-filamentous-bulking">How to Fix High SVI (&gt; 150 mL/g) &amp; Filamentous Sludge Bulking in Activated Sludge →</span><span class="t-vi">Cách Xử Lý Chỉ Số SVI Cao (&gt; 150 mL/g) &amp; Trương Nở Bùn Sợi Trong Bể Aerotank →</span></a>
+<a class="rel-link" href="mbbr-carrier-washout-media-fill-retrofit.html"><span class="t-en" data-g-rel="mbbr-carrier-washout-media-fill-retrofit">MBBR &amp; IFAS Retrofit Guide: Fixing Carrier Clumping, Sieve Blinding &amp; DO Penetration →</span><span class="t-vi">Hướng Dẫn Vận Hành &amp; Cải Tạo MBBR: Chống Đọng Giá Thể, Nghẹt Lưới Chắn &amp; Thiếu DO →</span></a></div>
   </section>
 
   <footer class="wt-foot">
     <span>
-      <span class="t-en">© 2026 WaterTech Explained · Open-Access Engineering Playbooks (30 Labs · 30 Calculators · 29 Guides)</span>
+      <span class="t-en" data-i18n="foot_hub">© 2026 WaterTech Explained · Open-Access Engineering Playbooks (30 Labs · 30 Calculators · 29 Guides)</span>
       <span class="t-vi">© 2026 WaterTech Explained · Kho Cẩm Nang Kỹ Thuật Mở (30 Mô Phỏng · 31 Công cụ tính · 30 Cẩm nang)</span>
     </span>
     <span>
-      <a href="../index.html"><span class="t-en">30 Labs Home</span><span class="t-vi">30 Mô Phỏng</span></a> ·
-      <a href="index.html"><span class="t-en">All Guides</span><span class="t-vi">Tất cả Cẩm nang</span></a> ·
-      <a href="../tools/index.html"><span class="t-en">Calculators</span><span class="t-vi">Công cụ tính</span></a> ·
-      <a href="../study_pack.html"><span class="t-en">Study Pack</span><span class="t-vi">Study Pack</span></a> ·
-      <a href="../privacy.html"><span class="t-en">Privacy</span><span class="t-vi">Bảo mật</span></a>
+      <a href="../index.html"><span class="t-en" data-i18n="foot_labs">30 Labs Home</span><span class="t-vi">30 Mô Phỏng</span></a> ·
+      <a href="index.html"><span class="t-en" data-i18n="foot_all_guides">All Guides</span><span class="t-vi">Tất cả Cẩm nang</span></a> ·
+      <a href="../tools/index.html"><span class="t-en" data-i18n="foot_calcs">Calculators</span><span class="t-vi">Công cụ tính</span></a> ·
+      <a href="../study_pack.html"><span class="t-en" data-i18n="foot_study">Study Pack</span><span class="t-vi">Study Pack</span></a> ·
+      <a href="../privacy.html"><span class="t-en" data-i18n="foot_privacy">Privacy</span><span class="t-vi">Bảo mật</span></a>
     </span>
   </footer>
 </main>
-<script defer src="guide_ui.js?v=2"></script>
+<script defer src="guide_ui.js?v=3"></script>
 </body>
 </html>

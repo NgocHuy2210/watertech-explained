@@ -24,7 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <script src="../assets/theme.js?v=10"></script>
   <link rel="stylesheet" href="../tools/calc_common.css?v=3" />
-  <link rel="stylesheet" href="guides_common.css?v=2" />
+  <link rel="stylesheet" href="guides_common.css?v=3" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "name": "Pin-Floc vs. Dispersed Growth: Fixing Cloudy Secondary Clarifier Effluent (SRT & Toxicity)", "description": "Why SVI < 60 mL/g can still violate TSS permits: separate over-oxidized old pin-floc from toxic/young dispersed growth and adjust SRT, shear, and nutrient balance.", "url": "https://watertechexplained.tech/guides/fix-pin-floc-straggler-floc-cloudy-effluent.html", "step": [{"@type": "HowToStep", "position": 1, "name": "Inspect Supernatant Clarity in a 1L Jar", "text": "Pin-floc settles super fast (SVI < 70 mL/g) leaving tiny discrete black/brown pinpoint particles suspended above a tight blanket. Dispersed growth stays uniformly milky-gray with poor floc formation."}, {"@type": "HowToStep", "position": 2, "name": "Check SRT & MLVSS/MLSS Ratio for Old-Sludge Pin-Floc", "text": "If SRT > 25–30 days and MLVSS/MLSS drops below 0.65, bacteria lack filamentous backbone and break into pinpoint ash. Increase WAS wasting 10–15%/day to rejuvenate biomass."}, {"@type": "HowToStep", "position": 3, "name": "Check Aeration Over-Mixing & Pump Shear", "text": "Excessive DO (> 4–5 mg/L) or oversized high-RPM centrifugal RAS pumps shear delicate bioflocs apart before they enter the clarifier. Trim blower VFD to 2.0–2.5 mg/L DO."}, {"@type": "HowToStep", "position": 4, "name": "Screen for Toxic Shock or High F/M (Dispersed Growth)", "text": "If supernatant is uniformly milky AND effluent BOD/COD jumped suddenly, check influent pH spikes (< 5.5 or > 9.5), heavy metals, disinfectants, or high F/M (> 0.6 d⁻¹)."}, {"@type": "HowToStep", "position": 5, "name": "Verify Clarifier Flocculation Center Well & Polymer Aid", "text": "Ensure the clarifier center baffle dissipates inlet jet velocity (< 0.03 m/s). During acute recovery, trace anionic polymer (0.3–0.8 mg/L) at the clarifier inlet restores capture."}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Troubleshooting Guides", "item": "https://watertechexplained.tech/guides/"}, {"@type": "ListItem", "position": 3, "name": "Pin-Floc vs. Dispersed Growth: Fixing Cloudy Secondary Clarifier Effluent (SRT & Toxicity)", "item": "https://watertechexplained.tech/guides/fix-pin-floc-straggler-floc-cloudy-effluent.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why do healthy flocs need a small number of filaments?", "acceptedAnswer": {"@type": "Answer", "text": "A moderate internal backbone of filaments acts like rebar in concrete, giving activated sludge flocs tensile strength to trap fine colloids."}}, {"@type": "Question", "name": "What does low MLVSS/MLSS (< 0.65) indicate?", "acceptedAnswer": {"@type": "Answer", "text": "Accumulation of inert inorganic ash or grit in the reactor — usually from very long SRT or poor upstream grit removal."}}, {"@type": "Question", "name": "How can I distinguish toxic shock from high F/M dispersed growth?", "acceptedAnswer": {"@type": "Answer", "text": "Measure Oxygen Uptake Rate (OUR) or watch DO: toxic shock causes DO to spike rapidly (bacteria stopped respiring), while high F/M drags DO down sharply."}}]}]}</script>
 </head>
 <body class="guides-page guides-detail" data-default-lang="en" data-guide-slug="fix-pin-floc-straggler-floc-cloudy-effluent">
@@ -32,192 +32,191 @@
   <div class="topbar-inner">
     <div class="tb-group">
       <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
-      <a class="tb-pill" href="index.html"><span class="t-en">← All 29 Playbooks</span><span class="t-vi">← Tất cả 30 Cẩm nang</span></a>
-      <a class="tb-pill" href="../tools/index.html"><span class="t-en">🧮 30 Calculators</span><span class="t-vi">🧮 31 Công cụ tính</span></a>
-      <a class="tb-pill" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+      <a class="tb-pill" href="index.html"><span class="t-en" data-i18n="back_guides">← All 29 Playbooks</span><span class="t-vi">← Tất cả 30 Cẩm nang</span></a>
+      <a class="tb-pill" href="../tools/index.html"><span class="t-en" data-i18n="nav_calcs">🧮 30 Calculators</span><span class="t-vi">🧮 31 Công cụ tính</span></a>
+      <a class="tb-pill" href="../study_pack.html"><span class="t-en" data-i18n="nav_study">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
     </div>
     <div class="tb-group">
-      <button type="button" class="tb-pill" data-set-lang="en">EN</button>
-      <button type="button" class="tb-pill" data-set-lang="vi">VI</button>
-      <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
-      <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en" data-i18n="nav_theme">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
+      <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en" data-i18n="nav_builder">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
     </div>
   </div>
 </header>
 <main class="container">
   <nav class="breadcrumbs" aria-label="Breadcrumb">
-    <a href="../index.html"><span class="t-en">Home</span><span class="t-vi">Trang chủ</span></a> <span aria-hidden="true">/</span>
-    <a href="index.html"><span class="t-en">Troubleshooting Playbooks</span><span class="t-vi">Cẩm nang Xử lý Sự cố</span></a> <span aria-hidden="true">/</span>
-    <span><span class="t-en">ACTIVATED SLUDGE</span><span class="t-vi">BÙN HOẠT TÍNH</span></span>
+    <a href="../index.html"><span class="t-en" data-i18n="crumb_home">Home</span><span class="t-vi">Trang chủ</span></a> <span aria-hidden="true">/</span>
+    <a href="index.html"><span class="t-en" data-i18n="crumb_guides">Troubleshooting Playbooks</span><span class="t-vi">Cẩm nang Xử lý Sự cố</span></a> <span aria-hidden="true">/</span>
+    <span><span class="t-en" data-g-detail="crumb_cat">ACTIVATED SLUDGE</span><span class="t-vi">BÙN HOẠT TÍNH</span></span>
   </nav>
 
   <section class="hero-card">
-    <div class="hero-badge"><span class="t-en">● FIELD ENGINEERING PLAYBOOK · ACTIVATED SLUDGE</span><span class="t-vi">● CẨM NANG KỸ THUẬT THỰC CHIẾN · BÙN HOẠT TÍNH</span></div>
-    <h1><span class="t-en">Pin-Floc vs. Dispersed Growth: Fixing Cloudy Secondary Clarifier Effluent (SRT &amp; Toxicity)</span><span class="t-vi">Phân Biệt Bùn Vụn (Pin-Floc) &amp; Bùn Phân Tán: Xử Lý Nước Sau Bể Lắng Bị Đục Mờ</span></h1>
-    <p class="hero-sub"><span class="t-en">Why SVI &lt; 60 mL/g can still violate TSS permits: separate over-oxidized old pin-floc from toxic/young dispersed growth and adjust SRT, shear, and nutrient balance.</span><span class="t-vi">Vì sao SVI &lt; 60 mL/g nhưng nước ra bể lắng vẫn đục TSS cao: phân biệt bùn già vỡ bông (Pin-floc) với sốc độc/bùn non phân tán và cách khắc phục chuẩn.</span></p>
+    <div class="hero-badge"><span class="t-en" data-g-detail="badge">● FIELD ENGINEERING PLAYBOOK · ACTIVATED SLUDGE</span><span class="t-vi">● CẨM NANG KỸ THUẬT THỰC CHIẾN · BÙN HOẠT TÍNH</span></div>
+    <h1><span class="t-en" data-g-detail="title">Pin-Floc vs. Dispersed Growth: Fixing Cloudy Secondary Clarifier Effluent (SRT &amp; Toxicity)</span><span class="t-vi">Phân Biệt Bùn Vụn (Pin-Floc) &amp; Bùn Phân Tán: Xử Lý Nước Sau Bể Lắng Bị Đục Mờ</span></h1>
+    <p class="hero-sub"><span class="t-en" data-g-detail="desc">Why SVI &lt; 60 mL/g can still violate TSS permits: separate over-oxidized old pin-floc from toxic/young dispersed growth and adjust SRT, shear, and nutrient balance.</span><span class="t-vi">Vì sao SVI &lt; 60 mL/g nhưng nước ra bể lắng vẫn đục TSS cao: phân biệt bùn già vỡ bông (Pin-floc) với sốc độc/bùn non phân tán và cách khắc phục chuẩn.</span></p>
     <div class="guide-kpi-grid"><div class="guide-kpi">
-  <div class="guide-kpi-lbl"><span class="t-en">Pin-Floc SVI</span><span class="t-vi">SVI quá thấp (bùn già)</span></div>
+  <div class="guide-kpi-lbl"><span class="t-en" data-g-detail="kpi_0">Pin-Floc SVI</span><span class="t-vi">SVI quá thấp (bùn già)</span></div>
   <div class="guide-kpi-val">&lt; 60 – 70 mL/g</div>
 </div>
 <div class="guide-kpi">
-  <div class="guide-kpi-lbl"><span class="t-en">Target Eff TSS</span><span class="t-vi">TSS sau lắng chuẩn</span></div>
+  <div class="guide-kpi-lbl"><span class="t-en" data-g-detail="kpi_1">Target Eff TSS</span><span class="t-vi">TSS sau lắng chuẩn</span></div>
   <div class="guide-kpi-val">&lt; 10 – 15 mg/L</div>
 </div>
 <div class="guide-kpi">
-  <div class="guide-kpi-lbl"><span class="t-en">Target MLVSS/MLSS</span><span class="t-vi">Tỷ lệ chất hữu cơ</span></div>
+  <div class="guide-kpi-lbl"><span class="t-en" data-g-detail="kpi_2">Target MLVSS/MLSS</span><span class="t-vi">Tỷ lệ chất hữu cơ</span></div>
   <div class="guide-kpi-val">0.70 – 0.80</div>
 </div>
 <div class="guide-kpi">
-  <div class="guide-kpi-lbl"><span class="t-en">Aeration Shear</span><span class="t-vi">Tránh sục khí quá mạnh</span></div>
+  <div class="guide-kpi-lbl"><span class="t-en" data-g-detail="kpi_3">Aeration Shear</span><span class="t-vi">Tránh sục khí quá mạnh</span></div>
   <div class="guide-kpi-val">DO ≤ 3.5 mg/L</div>
 </div></div>
     <nav class="guide-toc" aria-label="Quick section jump">
-      <a href="#sec-checklist"><span class="t-en">✅ 5-Step Checklist</span><span class="t-vi">✅ Checklist 5 Bước</span></a>
-      <a href="#sec-matrix"><span class="t-en">🔎 Diagnostic Matrix</span><span class="t-vi">🔎 Ma Trận Chẩn Đoán</span></a>
-      <a href="#sec-case"><span class="t-en">📋 Worked Case Study</span><span class="t-vi">📋 Công Trình Thực Tế</span></a>
-      <a href="#sec-faq"><span class="t-en">❓ Field &amp; Exam FAQs</span><span class="t-vi">❓ Câu Hỏi Thường Gặp</span></a>
-      <a href="../simulations/aerotank_ecosystem.html"><span class="t-en">▶ Launch 60fps Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a href="#sec-checklist"><span class="t-en" data-i18n="toc_checklist">✅ 5-Step Checklist</span><span class="t-vi">✅ Checklist 5 Bước</span></a>
+      <a href="#sec-matrix"><span class="t-en" data-i18n="toc_matrix">🔎 Diagnostic Matrix</span><span class="t-vi">🔎 Ma Trận Chẩn Đoán</span></a>
+      <a href="#sec-case"><span class="t-en" data-i18n="toc_case">📋 Worked Case Study</span><span class="t-vi">📋 Công Trình Thực Tế</span></a>
+      <a href="#sec-faq"><span class="t-en" data-i18n="toc_faq">❓ Field &amp; Exam FAQs</span><span class="t-vi">❓ Câu Hỏi Thường Gặp</span></a>
+      <a href="../simulations/aerotank_ecosystem.html"><span class="t-en" data-i18n="toc_lab">▶ Launch 60fps Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
     </nav>
   </section>
 
   <section class="content-section" id="sec-checklist">
     <div class="checklist-head">
-      <h2 style="margin:0;"><span class="t-en">✅ Interactive 5-Step Field Diagnostic Checklist</span><span class="t-vi">✅ Checklist 5 Bước Chẩn Đoán &amp; Khắc Phục Ngoài Trạm</span></h2>
+      <h2 style="margin:0;"><span class="t-en" data-i18n="checklist_h2">✅ Interactive 5-Step Field Diagnostic Checklist</span><span class="t-vi">✅ Checklist 5 Bước Chẩn Đoán &amp; Khắc Phục Ngoài Trạm</span></h2>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <span id="guide-chk-count" style="font:700 12.5px var(--mono);color:var(--ok);">0 / 5</span>
-        <button type="button" class="btn-sec" id="guide-chk-reset" style="min-height:36px;padding:5px 11px;font-size:12px;"><span class="t-en">↺ Reset</span><span class="t-vi">↺ Làm lại</span></button>
+        <button type="button" class="btn-sec" id="guide-chk-reset" style="min-height:36px;padding:5px 11px;font-size:12px;"><span class="t-en" data-i18n="checklist_reset">↺ Reset</span><span class="t-vi">↺ Làm lại</span></button>
       </div>
     </div>
     <progress class="guide-prog" id="guide-chk-prog" max="5" value="0" aria-label="Troubleshooting checklist progress"></progress>
     <div class="step-list"><label class="step-item" for="step-1">
   <input class="step-chk" type="checkbox" id="step-1" />
   <div>
-    <div class="step-title"><span class="step-num">1</span><span class="t-en">Inspect Supernatant Clarity in a 1L Jar</span><span class="t-vi">Quan sát lớp nước trong trên mặt ống đong 1L</span></div>
-    <p class="step-desc"><span class="t-en">Pin-floc settles super fast (SVI &lt; 70 mL/g) leaving tiny discrete black/brown pinpoint particles suspended above a tight blanket. Dispersed growth stays uniformly milky-gray with poor floc formation.</span><span class="t-vi">Bùn vụn (Pin-floc) lắng cực nhanh (SVI &lt; 70 mL/g) nhưng để lại vô số hạt bụi nâu đen nhỏ li ti lơ lửng không chịu lắng. Bùn phân tán (Dispersed) thì toàn cột nước đục sữa đồng nhất, không kết bông.</span></p>
+    <div class="step-title"><span class="step-num">1</span><span class="t-en" data-g-detail="step_t_0">Inspect Supernatant Clarity in a 1L Jar</span><span class="t-vi">Quan sát lớp nước trong trên mặt ống đong 1L</span></div>
+    <p class="step-desc"><span class="t-en" data-g-detail="step_d_0">Pin-floc settles super fast (SVI &lt; 70 mL/g) leaving tiny discrete black/brown pinpoint particles suspended above a tight blanket. Dispersed growth stays uniformly milky-gray with poor floc formation.</span><span class="t-vi">Bùn vụn (Pin-floc) lắng cực nhanh (SVI &lt; 70 mL/g) nhưng để lại vô số hạt bụi nâu đen nhỏ li ti lơ lửng không chịu lắng. Bùn phân tán (Dispersed) thì toàn cột nước đục sữa đồng nhất, không kết bông.</span></p>
   </div>
 </label>
 <label class="step-item" for="step-2">
   <input class="step-chk" type="checkbox" id="step-2" />
   <div>
-    <div class="step-title"><span class="step-num">2</span><span class="t-en">Check SRT &amp; MLVSS/MLSS Ratio for Old-Sludge Pin-Floc</span><span class="t-vi">Kiểm tra tuổi bùn SRT &amp; tỷ lệ MLVSS/MLSS cho bùn già Pin-floc</span></div>
-    <p class="step-desc"><span class="t-en">If SRT &gt; 25–30 days and MLVSS/MLSS drops below 0.65, bacteria lack filamentous backbone and break into pinpoint ash. Increase WAS wasting 10–15%/day to rejuvenate biomass.</span><span class="t-vi">Khi SRT &gt; 25–30 ngày và MLVSS/MLSS tụt dưới 0,65, bùn bị khoáng hóa quá mức, thiếu khung sợi liên kết nên vỡ vụn. Tăng xả bùn dư WAS 10–15%/ngày để trẻ hóa sinh khối.</span></p>
+    <div class="step-title"><span class="step-num">2</span><span class="t-en" data-g-detail="step_t_1">Check SRT &amp; MLVSS/MLSS Ratio for Old-Sludge Pin-Floc</span><span class="t-vi">Kiểm tra tuổi bùn SRT &amp; tỷ lệ MLVSS/MLSS cho bùn già Pin-floc</span></div>
+    <p class="step-desc"><span class="t-en" data-g-detail="step_d_1">If SRT &gt; 25–30 days and MLVSS/MLSS drops below 0.65, bacteria lack filamentous backbone and break into pinpoint ash. Increase WAS wasting 10–15%/day to rejuvenate biomass.</span><span class="t-vi">Khi SRT &gt; 25–30 ngày và MLVSS/MLSS tụt dưới 0,65, bùn bị khoáng hóa quá mức, thiếu khung sợi liên kết nên vỡ vụn. Tăng xả bùn dư WAS 10–15%/ngày để trẻ hóa sinh khối.</span></p>
   </div>
 </label>
 <label class="step-item" for="step-3">
   <input class="step-chk" type="checkbox" id="step-3" />
   <div>
-    <div class="step-title"><span class="step-num">3</span><span class="t-en">Check Aeration Over-Mixing &amp; Pump Shear</span><span class="t-vi">Kiểm tra cắt vỡ bông bùn do sục khí quá mạnh hoặc bơm cánh hở</span></div>
-    <p class="step-desc"><span class="t-en">Excessive DO (&gt; 4–5 mg/L) or oversized high-RPM centrifugal RAS pumps shear delicate bioflocs apart before they enter the clarifier. Trim blower VFD to 2.0–2.5 mg/L DO.</span><span class="t-vi">Sục khí quá dư (DO &gt; 4,5–5 mg/L) hoặc bơm tuần hoàn tốc độ cao xé nát bông bùn ngay trước khi vào bể lắng. Giảm tần số VFD máy thổi khí về DO 2,0–2,5 mg/L.</span></p>
+    <div class="step-title"><span class="step-num">3</span><span class="t-en" data-g-detail="step_t_2">Check Aeration Over-Mixing &amp; Pump Shear</span><span class="t-vi">Kiểm tra cắt vỡ bông bùn do sục khí quá mạnh hoặc bơm cánh hở</span></div>
+    <p class="step-desc"><span class="t-en" data-g-detail="step_d_2">Excessive DO (&gt; 4–5 mg/L) or oversized high-RPM centrifugal RAS pumps shear delicate bioflocs apart before they enter the clarifier. Trim blower VFD to 2.0–2.5 mg/L DO.</span><span class="t-vi">Sục khí quá dư (DO &gt; 4,5–5 mg/L) hoặc bơm tuần hoàn tốc độ cao xé nát bông bùn ngay trước khi vào bể lắng. Giảm tần số VFD máy thổi khí về DO 2,0–2,5 mg/L.</span></p>
   </div>
 </label>
 <label class="step-item" for="step-4">
   <input class="step-chk" type="checkbox" id="step-4" />
   <div>
-    <div class="step-title"><span class="step-num">4</span><span class="t-en">Screen for Toxic Shock or High F/M (Dispersed Growth)</span><span class="t-vi">Tầm soát sốc độc hoặc tải cao F/M (Bùn phân tán đục sữa)</span></div>
-    <p class="step-desc"><span class="t-en">If supernatant is uniformly milky AND effluent BOD/COD jumped suddenly, check influent pH spikes (&lt; 5.5 or &gt; 9.5), heavy metals, disinfectants, or high F/M (&gt; 0.6 d⁻¹).</span><span class="t-vi">Nếu nước đục sữa đồng nhất KÈM COD/BOD đầu ra tăng vọt, kiểm tra ngay sốc pH (&lt; 5,5 hoặc &gt; 9,5), hóa chất tẩy rửa/khử trùng, kim loại nặng hoặc F/M &gt; 0,6 ngày⁻¹.</span></p>
+    <div class="step-title"><span class="step-num">4</span><span class="t-en" data-g-detail="step_t_3">Screen for Toxic Shock or High F/M (Dispersed Growth)</span><span class="t-vi">Tầm soát sốc độc hoặc tải cao F/M (Bùn phân tán đục sữa)</span></div>
+    <p class="step-desc"><span class="t-en" data-g-detail="step_d_3">If supernatant is uniformly milky AND effluent BOD/COD jumped suddenly, check influent pH spikes (&lt; 5.5 or &gt; 9.5), heavy metals, disinfectants, or high F/M (&gt; 0.6 d⁻¹).</span><span class="t-vi">Nếu nước đục sữa đồng nhất KÈM COD/BOD đầu ra tăng vọt, kiểm tra ngay sốc pH (&lt; 5,5 hoặc &gt; 9,5), hóa chất tẩy rửa/khử trùng, kim loại nặng hoặc F/M &gt; 0,6 ngày⁻¹.</span></p>
   </div>
 </label>
 <label class="step-item" for="step-5">
   <input class="step-chk" type="checkbox" id="step-5" />
   <div>
-    <div class="step-title"><span class="step-num">5</span><span class="t-en">Verify Clarifier Flocculation Center Well &amp; Polymer Aid</span><span class="t-vi">Kiểm tra ống phân phối trung tâm bể lắng &amp; trợ lắng tạm thời</span></div>
-    <p class="step-desc"><span class="t-en">Ensure the clarifier center baffle dissipates inlet jet velocity (&lt; 0.03 m/s). During acute recovery, trace anionic polymer (0.3–0.8 mg/L) at the clarifier inlet restores capture.</span><span class="t-vi">Đảm bảo ống trung tâm triệt tiêu dòng tia (&lt; 0,03 m/s). Trong giai đoạn khôi phục sự cố, có thể châm tạm 0,3–0,8 mg/L Polymer Anion tại mương dẫn sang bể lắng.</span></p>
+    <div class="step-title"><span class="step-num">5</span><span class="t-en" data-g-detail="step_t_4">Verify Clarifier Flocculation Center Well &amp; Polymer Aid</span><span class="t-vi">Kiểm tra ống phân phối trung tâm bể lắng &amp; trợ lắng tạm thời</span></div>
+    <p class="step-desc"><span class="t-en" data-g-detail="step_d_4">Ensure the clarifier center baffle dissipates inlet jet velocity (&lt; 0.03 m/s). During acute recovery, trace anionic polymer (0.3–0.8 mg/L) at the clarifier inlet restores capture.</span><span class="t-vi">Đảm bảo ống trung tâm triệt tiêu dòng tia (&lt; 0,03 m/s). Trong giai đoạn khôi phục sự cố, có thể châm tạm 0,3–0,8 mg/L Polymer Anion tại mương dẫn sang bể lắng.</span></p>
   </div>
 </label></div>
   </section>
 
   <section class="cta-strip">
     <div>
-      <h3><span class="t-en">🎬 Test This Exact Failure Mode Live at 60fps &amp; Run the Math</span><span class="t-vi">🎬 Tự Tay Kéo Thanh Trượt Mô Phỏng 60fps &amp; Bấm Máy Tính Ngay</span></h3>
-      <p><span class="t-en">Simulate the physics inside <strong>Lab #02: Activated Sludge Ecosystem &amp; Floc Health</strong> and verify your plant numbers using <strong>BOD/COD &amp; 100:5:1 Nutrient Calculator</strong> — 100% free, zero signup.</span><span class="t-vi">Trực quan hóa sự cố ngay trong <strong>Lab #02: Hệ sinh thái Bùn hoạt tính &amp; Cấu trúc bông bùn</strong> và tính số liệu thực tế tại <strong>Công cụ tính BOD/COD &amp; Dinh dưỡng 100:5:1</strong> — miễn phí 100%.</span></p>
+      <h3><span class="t-en" data-i18n="cta_detail_h3">🎬 Test This Exact Failure Mode Live at 60fps &amp; Run the Math</span><span class="t-vi">🎬 Tự Tay Kéo Thanh Trượt Mô Phỏng 60fps &amp; Bấm Máy Tính Ngay</span></h3>
+      <p><span class="t-en" data-g-detail="cta_p">Simulate the physics inside <strong>Lab #02: Activated Sludge Ecosystem &amp; Floc Health</strong> and verify your plant numbers using <strong>BOD/COD &amp; 100:5:1 Nutrient Calculator</strong> — 100% free, zero signup.</span><span class="t-vi">Trực quan hóa sự cố ngay trong <strong>Lab #02: Hệ sinh thái Bùn hoạt tính &amp; Cấu trúc bông bùn</strong> và tính số liệu thực tế tại <strong>Công cụ tính BOD/COD &amp; Dinh dưỡng 100:5:1</strong> — miễn phí 100%.</span></p>
     </div>
     <div class="cta-actions">
-      <a class="cta-btn" href="../simulations/aerotank_ecosystem.html"><span class="t-en">▶ Open 60fps Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
-      <a class="cta-btn gold" href="../tools/bod-cod-nutrient-ratio-100-5-1-calculator.html"><span class="t-en">🧮 Open Calculator</span><span class="t-vi">🧮 Mở Máy Tính</span></a>
-      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+      <a class="cta-btn" href="../simulations/aerotank_ecosystem.html"><span class="t-en" data-i18n="btn_open_lab">▶ Open 60fps Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a class="cta-btn gold" href="../tools/bod-cod-nutrient-ratio-100-5-1-calculator.html"><span class="t-en" data-i18n="btn_open_calc">🧮 Open Calculator</span><span class="t-vi">🧮 Mở Máy Tính</span></a>
+      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en" data-i18n="btn_study">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
     </div>
   </section>
 
   <section class="content-section" id="sec-matrix">
-    <h2><span class="t-en">🔎 Rapid Symptom → Root Cause → Action Matrix</span><span class="t-vi">🔎 Bảng Tra Nhanh: Hiện Tượng → Nguyên Nhân → Cách Xử Lý</span></h2>
+    <h2><span class="t-en" data-i18n="matrix_h2">🔎 Rapid Symptom → Root Cause → Action Matrix</span><span class="t-vi">🔎 Bảng Tra Nhanh: Hiện Tượng → Nguyên Nhân → Cách Xử Lý</span></h2>
     <div tabindex="0" role="region" aria-labelledby="diag-mat-cap" class="table-wrapper">
       <table class="wt-table">
-        <caption id="diag-mat-cap"><span class="t-en">Field Diagnostic Matrix (Verified Engineering Criteria)</span><span class="t-vi">Ma trận chẩn đoán sự cố hiện trường (Chuẩn giáo trình &amp; vận hành thực tế)</span></caption>
+        <caption id="diag-mat-cap"><span class="t-en" data-i18n="matrix_cap">Field Diagnostic Matrix (Verified Engineering Criteria)</span><span class="t-vi">Ma trận chẩn đoán sự cố hiện trường (Chuẩn giáo trình &amp; vận hành thực tế)</span></caption>
         <thead>
           <tr>
-            <th><span class="t-en">Observed Symptom</span><span class="t-vi">Hiện tượng quan sát</span></th>
-            <th><span class="t-en">Primary Root Cause</span><span class="t-vi">Nguyên nhân gốc rễ</span></th>
-            <th><span class="t-en">Verified Corrective Action</span><span class="t-vi">Biện pháp khắc phục chuẩn</span></th>
+            <th><span class="t-en" data-i18n="th_sym">Observed Symptom</span><span class="t-vi">Hiện tượng quan sát</span></th>
+            <th><span class="t-en" data-i18n="th_cause">Primary Root Cause</span><span class="t-vi">Nguyên nhân gốc rễ</span></th>
+            <th><span class="t-en" data-i18n="th_fix">Verified Corrective Action</span><span class="t-vi">Biện pháp khắc phục chuẩn</span></th>
           </tr>
         </thead>
         <tbody><tr>
-  <th><span class="t-en">Fast settling, SVI &lt; 65, pinpoint specks</span><span class="t-vi">Bùn lắng nhanh, SVI &lt; 65, lẫn nhiều hạt bùn li ti như đầu kim</span></th>
-  <td data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en">Old over-oxidized sludge (Pin-floc)</span><span class="t-vi">Bùn quá già bị oxy hóa quá mức (Pin-floc)</span></td>
-  <td data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en">Increase WAS to reduce SRT; trim excessive DO</span><span class="t-vi">Tăng xả bùn dư (WAS) để hạ SRT; cắt giảm lượng DO dư thừa</span></td>
+  <th><span class="t-en" data-g-detail="mat_s_0">Fast settling, SVI &lt; 65, pinpoint specks</span><span class="t-vi">Bùn lắng nhanh, SVI &lt; 65, lẫn nhiều hạt bùn li ti như đầu kim</span></th>
+  <td data-col-kind="cause" data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en" data-g-detail="mat_c_0">Old over-oxidized sludge (Pin-floc)</span><span class="t-vi">Bùn quá già bị oxy hóa quá mức (Pin-floc)</span></td>
+  <td data-col-kind="fix" data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en" data-g-detail="mat_f_0">Increase WAS to reduce SRT; trim excessive DO</span><span class="t-vi">Tăng xả bùn dư (WAS) để hạ SRT; cắt giảm lượng DO dư thừa</span></td>
 </tr>
 <tr>
-  <th><span class="t-en">Milky uniform turbidity + high sCOD</span><span class="t-vi">Nước đục trắng sữa đồng nhất kèm sCOD đầu ra cao</span></th>
-  <td data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en">Toxic shock / pH spike / surfactant</span><span class="t-vi">Sốc độc tố / sốc pH đột ngột / chất hoạt động bề mặt</span></td>
-  <td data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en">Divert shock to EQ; neutralize pH; reseed biomass</span><span class="t-vi">Chuyển dòng nước sốc vào bể điều hòa (EQ); trung hòa pH; cấy bổ sung lại bùn vi sinh</span></td>
+  <th><span class="t-en" data-g-detail="mat_s_1">Milky uniform turbidity + high sCOD</span><span class="t-vi">Nước đục trắng sữa đồng nhất kèm sCOD đầu ra cao</span></th>
+  <td data-col-kind="cause" data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en" data-g-detail="mat_c_1">Toxic shock / pH spike / surfactant</span><span class="t-vi">Sốc độc tố / sốc pH đột ngột / chất hoạt động bề mặt</span></td>
+  <td data-col-kind="fix" data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en" data-g-detail="mat_f_1">Divert shock to EQ; neutralize pH; reseed biomass</span><span class="t-vi">Chuyển dòng nước sốc vào bể điều hòa (EQ); trung hòa pH; cấy bổ sung lại bùn vi sinh</span></td>
 </tr>
 <tr>
-  <th><span class="t-en">Milky turbidity + young white foam</span><span class="t-vi">Nước đục trắng sữa kèm bọt trắng bùn non</span></th>
-  <td data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en">Start-up / excessive WAS (high F/M)</span><span class="t-vi">Giai đoạn khởi động / xả bùn dư quá mức (F/M cao)</span></td>
-  <td data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en">Stop wasting (WAS = 0) until MLSS builds to target</span><span class="t-vi">Ngừng xả bùn dư (WAS = 0) cho đến khi MLSS tăng đạt giá trị mục tiêu</span></td>
+  <th><span class="t-en" data-g-detail="mat_s_2">Milky turbidity + young white foam</span><span class="t-vi">Nước đục trắng sữa kèm bọt trắng bùn non</span></th>
+  <td data-col-kind="cause" data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en" data-g-detail="mat_c_2">Start-up / excessive WAS (high F/M)</span><span class="t-vi">Giai đoạn khởi động / xả bùn dư quá mức (F/M cao)</span></td>
+  <td data-col-kind="fix" data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en" data-g-detail="mat_f_2">Stop wasting (WAS = 0) until MLSS builds to target</span><span class="t-vi">Ngừng xả bùn dư (WAS = 0) cho đến khi MLSS tăng đạt giá trị mục tiêu</span></td>
 </tr>
 <tr>
-  <th><span class="t-en">Flocs break near clarifier inlet</span><span class="t-vi">Bông bùn bị vỡ vụn ngay khu vực đầu vào bể lắng</span></th>
-  <td data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en">Mechanical/hydraulic shear</span><span class="t-vi">Lực cắt cơ học hoặc thủy lực quá mạnh</span></td>
-  <td data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en">Lower blower DO; inspect inlet center-well baffle</span><span class="t-vi">Giảm cường độ sục khí/DO; kiểm tra ống phân phối trung tâm đầu vào bể lắng</span></td>
+  <th><span class="t-en" data-g-detail="mat_s_3">Flocs break near clarifier inlet</span><span class="t-vi">Bông bùn bị vỡ vụn ngay khu vực đầu vào bể lắng</span></th>
+  <td data-col-kind="cause" data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en" data-g-detail="mat_c_3">Mechanical/hydraulic shear</span><span class="t-vi">Lực cắt cơ học hoặc thủy lực quá mạnh</span></td>
+  <td data-col-kind="fix" data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en" data-g-detail="mat_f_3">Lower blower DO; inspect inlet center-well baffle</span><span class="t-vi">Giảm cường độ sục khí/DO; kiểm tra ống phân phối trung tâm đầu vào bể lắng</span></td>
 </tr></tbody>
       </table>
     </div>
 
-    <h3 id="sec-case"><span class="t-en">📋 Worked Real-Plant Case Study</span><span class="t-vi">📋 Ví Dụ Xử Lý Công Trình Thực Tế</span></h3>
-    <div class="case-callout"><span class="t-en">An extended-aeration hotel WWTP (350 m³/d) ran with zero WAS wasting for 4 months (MLSS 5,800 mg/L, SVI = 54 mL/g, DO = 5.2 mg/L). Effluent TSS hit 48 mg/L from pin-floc carryover. Lowering DO to 2.2 mg/L and wasting 12 m³/d WAS brought MLSS to 3,400 mg/L, SVI to 95 mL/g, and effluent TSS down to 9 mg/L.</span><span class="t-vi">Trạm XLNT khách sạn 350 m³/ngày chạy sục khí kéo dài không xả bùn suốt 4 tháng (MLSS 5.800 mg/L, SVI = 54 mL/g, DO = 5,2 mg/L) khiến TSS đầu ra lên 48 mg/L do bùn vụn lơ lửng. Giảm DO về 2,2 mg/L và xả đều 12 m³/ngày WAS đã đưa MLSS về 3.400 mg/L, SVI 95 mL/g và TSS đầu ra tụt xuống 9 mg/L.</span></div>
+    <h3 id="sec-case"><span class="t-en" data-i18n="case_h3">📋 Worked Real-Plant Case Study</span><span class="t-vi">📋 Ví Dụ Xử Lý Công Trình Thực Tế</span></h3>
+    <div class="case-callout"><span class="t-en" data-g-detail="case">An extended-aeration hotel WWTP (350 m³/d) ran with zero WAS wasting for 4 months (MLSS 5,800 mg/L, SVI = 54 mL/g, DO = 5.2 mg/L). Effluent TSS hit 48 mg/L from pin-floc carryover. Lowering DO to 2.2 mg/L and wasting 12 m³/d WAS brought MLSS to 3,400 mg/L, SVI to 95 mL/g, and effluent TSS down to 9 mg/L.</span><span class="t-vi">Trạm XLNT khách sạn 350 m³/ngày chạy sục khí kéo dài không xả bùn suốt 4 tháng (MLSS 5.800 mg/L, SVI = 54 mL/g, DO = 5,2 mg/L) khiến TSS đầu ra lên 48 mg/L do bùn vụn lơ lửng. Giảm DO về 2,2 mg/L và xả đều 12 m³/ngày WAS đã đưa MLSS về 3.400 mg/L, SVI 95 mL/g và TSS đầu ra tụt xuống 9 mg/L.</span></div>
 
-    <h3><span class="t-en">⚠️ Expensive Operator &amp; Design Traps to Avoid</span><span class="t-vi">⚠️ Những Sai Lầm Đắt Giá Hay Mắc Phải</span></h3>
-    <ul class="t-en"><li>Thinking lower SVI is always better — SVI below 60–70 mL/g usually signals brittle pin-floc with worse effluent TSS than SVI = 100 mL/g!</li><li>Stopping WAS wasting when seeing cloudy pin-floc makes old sludge even older and cloudier.</li></ul>
+    <h3><span class="t-en" data-i18n="traps_h3">⚠️ Expensive Operator &amp; Design Traps to Avoid</span><span class="t-vi">⚠️ Những Sai Lầm Đắt Giá Hay Mắc Phải</span></h3>
+    <ul class="t-en" data-g-traps="1"><li>Thinking lower SVI is always better — SVI below 60–70 mL/g usually signals brittle pin-floc with worse effluent TSS than SVI = 100 mL/g!</li><li>Stopping WAS wasting when seeing cloudy pin-floc makes old sludge even older and cloudier.</li></ul>
     <ul class="t-vi"><li>Tưởng SVI càng thấp càng tốt — SVI dưới 60–70 mL/g thường là bùn già vỡ vụn gây TSS đầu ra CAO hơn cả khi SVI = 100 mL/g!</li><li>Thấy nước đục lại cắt xả bùn dư khi đang bị Pin-floc sẽ khiến bùn càng già và càng vỡ vụn nặng hơn.</li></ul>
   </section>
 
   <section class="content-section" id="sec-faq">
-    <h2><span class="t-en">❓ Frequently Asked Field &amp; Exam Questions</span><span class="t-vi">❓ Câu Hỏi Thường Gặp (FAQ)</span></h2>
+    <h2><span class="t-en" data-i18n="faq_h2">❓ Frequently Asked Field &amp; Exam Questions</span><span class="t-vi">❓ Câu Hỏi Thường Gặp (FAQ)</span></h2>
     <details class="faq">
-  <summary><span class="t-en">Why do healthy flocs need a small number of filaments?</span><span class="t-vi">Tại sao bông bùn hoạt tính khỏe mạnh vẫn cần một lượng nhỏ vi khuẩn sợi?</span></summary>
-  <p><span class="t-en">A moderate internal backbone of filaments acts like rebar in concrete, giving activated sludge flocs tensile strength to trap fine colloids.</span><span class="t-vi">Một bộ khung vi khuẩn sợi vừa phải bên trong đóng vai trò như cốt thép trong bê tông, giúp bông bùn hoạt tính có độ bền kéo để giữ chặt các hạt keo mịn.</span></p>
+  <summary><span class="t-en" data-g-detail="faq_q_0">Why do healthy flocs need a small number of filaments?</span><span class="t-vi">Tại sao bông bùn hoạt tính khỏe mạnh vẫn cần một lượng nhỏ vi khuẩn sợi?</span></summary>
+  <p><span class="t-en" data-g-detail="faq_a_0">A moderate internal backbone of filaments acts like rebar in concrete, giving activated sludge flocs tensile strength to trap fine colloids.</span><span class="t-vi">Một bộ khung vi khuẩn sợi vừa phải bên trong đóng vai trò như cốt thép trong bê tông, giúp bông bùn hoạt tính có độ bền kéo để giữ chặt các hạt keo mịn.</span></p>
 </details>
 <details class="faq">
-  <summary><span class="t-en">What does low MLVSS/MLSS (&lt; 0.65) indicate?</span><span class="t-vi">Tỷ lệ MLVSS/MLSS thấp (&lt; 0.65) cho biết điều gì?</span></summary>
-  <p><span class="t-en">Accumulation of inert inorganic ash or grit in the reactor — usually from very long SRT or poor upstream grit removal.</span><span class="t-vi">Cho thấy sự tích tụ tro vô cơ trơ hoặc cát mịn trong bể phản ứng — thường do tuổi bùn SRT kéo dài quá mức hoặc cụm tách cát đầu vào hoạt động kém hiệu quả.</span></p>
+  <summary><span class="t-en" data-g-detail="faq_q_1">What does low MLVSS/MLSS (&lt; 0.65) indicate?</span><span class="t-vi">Tỷ lệ MLVSS/MLSS thấp (&lt; 0.65) cho biết điều gì?</span></summary>
+  <p><span class="t-en" data-g-detail="faq_a_1">Accumulation of inert inorganic ash or grit in the reactor — usually from very long SRT or poor upstream grit removal.</span><span class="t-vi">Cho thấy sự tích tụ tro vô cơ trơ hoặc cát mịn trong bể phản ứng — thường do tuổi bùn SRT kéo dài quá mức hoặc cụm tách cát đầu vào hoạt động kém hiệu quả.</span></p>
 </details>
 <details class="faq">
-  <summary><span class="t-en">How can I distinguish toxic shock from high F/M dispersed growth?</span><span class="t-vi">Làm sao phân biệt hiện tượng sốc độc tố với bùn phân tán do tải trọng F/M cao?</span></summary>
-  <p><span class="t-en">Measure Oxygen Uptake Rate (OUR) or watch DO: toxic shock causes DO to spike rapidly (bacteria stopped respiring), while high F/M drags DO down sharply.</span><span class="t-vi">Hãy đo tốc độ tiêu thụ oxy (OUR) hoặc theo dõi DO: sốc độc tố làm DO tăng vọt rất nhanh (vi sinh ngừng hô hấp), trong khi F/M cao lại kéo DO tụt xuống đột ngột.</span></p>
+  <summary><span class="t-en" data-g-detail="faq_q_2">How can I distinguish toxic shock from high F/M dispersed growth?</span><span class="t-vi">Làm sao phân biệt hiện tượng sốc độc tố với bùn phân tán do tải trọng F/M cao?</span></summary>
+  <p><span class="t-en" data-g-detail="faq_a_2">Measure Oxygen Uptake Rate (OUR) or watch DO: toxic shock causes DO to spike rapidly (bacteria stopped respiring), while high F/M drags DO down sharply.</span><span class="t-vi">Hãy đo tốc độ tiêu thụ oxy (OUR) hoặc theo dõi DO: sốc độc tố làm DO tăng vọt rất nhanh (vi sinh ngừng hô hấp), trong khi F/M cao lại kéo DO tụt xuống đột ngột.</span></p>
 </details>
   </section>
 
   <section class="content-section">
-    <h2><span class="t-en">🔗 Related Troubleshooting Guides</span><span class="t-vi">🔗 Cẩm Nang Xử Lý Sự Cố Liên Quan</span></h2>
-    <div class="related-grid"><a class="rel-link" href="fix-high-svi-filamentous-bulking.html"><span class="t-en">How to Fix High SVI (&gt; 150 mL/g) &amp; Filamentous Sludge Bulking in Activated Sludge →</span><span class="t-vi">Cách Xử Lý Chỉ Số SVI Cao (&gt; 150 mL/g) &amp; Trương Nở Bùn Sợi Trong Bể Aerotank →</span></a>
-<a class="rel-link" href="grit-chamber-velocity-control-vortex-vs-channel.html"><span class="t-en">Grit Chamber Troubleshooting: Holding 0.30 m/s Velocity to Capture Sand Without Trapping Organics →</span><span class="t-vi">Tối Ưu Bể Lắng Cát: Giữ Vận Tốc 0,30 m/s Để Tách Sạch Cát Mà Không Giữ Bùn Hữu Cơ →</span></a>
-<a class="rel-link" href="coagulation-jar-test-pac-overdose-zeta-potential.html"><span class="t-en">Jar Test &amp; Coagulation Troubleshooting: Avoiding PAC Overdose Charge Reversal &amp; Lamella Carryover →</span><span class="t-vi">Kỹ Thuật Jar Test &amp; Xử Lý Sự Cố Keo Tụ PAC: Tránh Bẫy Quá Liều Đảo Điện Tích Zeta &amp; Trôi Bông Lamella →</span></a></div>
+    <h2><span class="t-en" data-i18n="related_h2">🔗 Related Troubleshooting Guides</span><span class="t-vi">🔗 Cẩm Nang Xử Lý Sự Cố Liên Quan</span></h2>
+    <div class="related-grid"><a class="rel-link" href="fix-high-svi-filamentous-bulking.html"><span class="t-en" data-g-rel="fix-high-svi-filamentous-bulking">How to Fix High SVI (&gt; 150 mL/g) &amp; Filamentous Sludge Bulking in Activated Sludge →</span><span class="t-vi">Cách Xử Lý Chỉ Số SVI Cao (&gt; 150 mL/g) &amp; Trương Nở Bùn Sợi Trong Bể Aerotank →</span></a>
+<a class="rel-link" href="grit-chamber-velocity-control-vortex-vs-channel.html"><span class="t-en" data-g-rel="grit-chamber-velocity-control-vortex-vs-channel">Grit Chamber Troubleshooting: Holding 0.30 m/s Velocity to Capture Sand Without Trapping Organics →</span><span class="t-vi">Tối Ưu Bể Lắng Cát: Giữ Vận Tốc 0,30 m/s Để Tách Sạch Cát Mà Không Giữ Bùn Hữu Cơ →</span></a>
+<a class="rel-link" href="coagulation-jar-test-pac-overdose-zeta-potential.html"><span class="t-en" data-g-rel="coagulation-jar-test-pac-overdose-zeta-potential">Jar Test &amp; Coagulation Troubleshooting: Avoiding PAC Overdose Charge Reversal &amp; Lamella Carryover →</span><span class="t-vi">Kỹ Thuật Jar Test &amp; Xử Lý Sự Cố Keo Tụ PAC: Tránh Bẫy Quá Liều Đảo Điện Tích Zeta &amp; Trôi Bông Lamella →</span></a></div>
   </section>
 
   <footer class="wt-foot">
     <span>
-      <span class="t-en">© 2026 WaterTech Explained · Open-Access Engineering Playbooks (30 Labs · 30 Calculators · 29 Guides)</span>
+      <span class="t-en" data-i18n="foot_hub">© 2026 WaterTech Explained · Open-Access Engineering Playbooks (30 Labs · 30 Calculators · 29 Guides)</span>
       <span class="t-vi">© 2026 WaterTech Explained · Kho Cẩm Nang Kỹ Thuật Mở (30 Mô Phỏng · 31 Công cụ tính · 30 Cẩm nang)</span>
     </span>
     <span>
-      <a href="../index.html"><span class="t-en">30 Labs Home</span><span class="t-vi">30 Mô Phỏng</span></a> ·
-      <a href="index.html"><span class="t-en">All Guides</span><span class="t-vi">Tất cả Cẩm nang</span></a> ·
-      <a href="../tools/index.html"><span class="t-en">Calculators</span><span class="t-vi">Công cụ tính</span></a> ·
-      <a href="../study_pack.html"><span class="t-en">Study Pack</span><span class="t-vi">Study Pack</span></a> ·
-      <a href="../privacy.html"><span class="t-en">Privacy</span><span class="t-vi">Bảo mật</span></a>
+      <a href="../index.html"><span class="t-en" data-i18n="foot_labs">30 Labs Home</span><span class="t-vi">30 Mô Phỏng</span></a> ·
+      <a href="index.html"><span class="t-en" data-i18n="foot_all_guides">All Guides</span><span class="t-vi">Tất cả Cẩm nang</span></a> ·
+      <a href="../tools/index.html"><span class="t-en" data-i18n="foot_calcs">Calculators</span><span class="t-vi">Công cụ tính</span></a> ·
+      <a href="../study_pack.html"><span class="t-en" data-i18n="foot_study">Study Pack</span><span class="t-vi">Study Pack</span></a> ·
+      <a href="../privacy.html"><span class="t-en" data-i18n="foot_privacy">Privacy</span><span class="t-vi">Bảo mật</span></a>
     </span>
   </footer>
 </main>
-<script defer src="guide_ui.js?v=2"></script>
+<script defer src="guide_ui.js?v=3"></script>
 </body>
 </html>

@@ -7,6 +7,9 @@
   <meta name="color-scheme" content="dark light" />
   <title>How to Diagnose &amp; Fix High TMP &amp; Membrane Fouling in MBR Wastewater Plants | WaterTech Explained</title>
   <link rel="canonical" href="https://watertechexplained.tech/guides/fix-mbr-high-tmp-membrane-fouling.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/guides/fix-mbr-high-tmp-membrane-fouling.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/guides/es/fix-mbr-high-tmp-membrane-fouling.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/guides/fix-mbr-high-tmp-membrane-fouling.html" />
   <meta name="description" content="Diagnose biological slime vs. inorganic scaling vs. hair-braiding ragging in submerged PVDF MBR cassettes, optimize net flux (12–20 LMH), air scouring, and NaOCl/Citric CIP." />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="WaterTech Explained" />
@@ -24,7 +27,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <script src="../assets/theme.js?v=10"></script>
   <link rel="stylesheet" href="../tools/calc_common.css?v=3" />
-  <link rel="stylesheet" href="guides_common.css?v=2" />
+  <link rel="stylesheet" href="guides_common.css?v=3" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "name": "How to Diagnose & Fix High TMP & Membrane Fouling in MBR Wastewater Plants", "description": "Diagnose biological slime vs. inorganic scaling vs. hair-braiding ragging in submerged PVDF MBR cassettes, optimize net flux (12–20 LMH), air scouring, and NaOCl/Citric CIP.", "url": "https://watertechexplained.tech/guides/fix-mbr-high-tmp-membrane-fouling.html", "step": [{"@type": "HowToStep", "position": 1, "name": "Check Temperature-Corrected Permeability First", "text": "Cold water is more viscous! Always normalize permeability to 20°C (μ₂₀ / μ_T) before assuming biological fouling — a 10°C drop raises TMP by ~25% automatically."}, {"@type": "HowToStep", "position": 2, "name": "Inspect Fine Screen (≤ 2 mm) & Hair Braiding", "text": "If TMP climbs rapidly and cleaning barely helps, lift a cassette and inspect for hair/fiber ragging tangled around hollow fibers. Any screen bypass > 2 mm ruins MBR modules in weeks."}, {"@type": "HowToStep", "position": 3, "name": "Verify Scour Air Flow & MLSS Viscosity (8–12 g/L)", "text": "Keep MLSS inside the MBR tank strictly in the 8,000–12,000 mg/L band (never > 14,000 mg/L, where viscosity spikes exponentially and starves air scour). Confirm coarse-bubble scour blowers deliver full design SAD_m (0.25–0.40 Nm³/m²·h)."}, {"@type": "HowToStep", "position": 4, "name": "Run Relaxation + Maintenance Clean (MC) Before Deep CIP", "text": "Standard cycle: 8–9 min permeate + 1–2 min relaxation (zero suction, scour air ON), plus weekly NaOCl maintenance clean (200–500 mg/L). Never wait until TMP hits 50 kPa!"}, {"@type": "HowToStep", "position": 5, "name": "Match Deep Recovery CIP Chemical to Foulant Type", "text": "Organic/EPS biofouling → 1,000–3,000 mg/L NaOCl (pH ~10–11, never exceed manufacturer ppm·hr chlorine limit!). Calcium/iron inorganic scaling → 1–2% Citric Acid (pH 2.0–2.5). NEVER mix acid and bleach simultaneously (toxic Cl₂ gas)!"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Troubleshooting Guides", "item": "https://watertechexplained.tech/guides/"}, {"@type": "ListItem", "position": 3, "name": "How to Diagnose & Fix High TMP & Membrane Fouling in MBR Wastewater Plants", "item": "https://watertechexplained.tech/guides/fix-mbr-high-tmp-membrane-fouling.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long do PVDF MBR membranes typically last?", "acceptedAnswer": {"@type": "Answer", "text": "6 to 10 years with proper ≤ 2 mm fine screening, conservative net flux (14–18 LMH), and scheduled maintenance cleans."}}, {"@type": "Question", "name": "Why must MBR never see high FOG (> 50–80 mg/L)?", "acceptedAnswer": {"@type": "Answer", "text": "Emulsified fats coat hydrophobic membrane surfaces and trap biomass inside fiber bundles, requiring DAF or grease separation upstream."}}, {"@type": "Question", "name": "What is critical flux in MBR operation?", "acceptedAnswer": {"@type": "Answer", "text": "The flux threshold above which colloidal particles deposit faster than air-scour shear can sweep them away, causing exponential TMP rise."}}]}]}</script>
 </head>
 <body class="guides-page guides-detail" data-default-lang="en" data-guide-slug="fix-mbr-high-tmp-membrane-fouling">
@@ -32,192 +35,191 @@
   <div class="topbar-inner">
     <div class="tb-group">
       <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
-      <a class="tb-pill" href="index.html"><span class="t-en">← All 29 Playbooks</span><span class="t-vi">← Tất cả 30 Cẩm nang</span></a>
-      <a class="tb-pill" href="../tools/index.html"><span class="t-en">🧮 30 Calculators</span><span class="t-vi">🧮 31 Công cụ tính</span></a>
-      <a class="tb-pill" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+      <a class="tb-pill" href="index.html"><span class="t-en" data-i18n="back_guides">← All 29 Playbooks</span><span class="t-vi">← Tất cả 30 Cẩm nang</span></a>
+      <a class="tb-pill" href="../tools/index.html"><span class="t-en" data-i18n="nav_calcs">🧮 30 Calculators</span><span class="t-vi">🧮 31 Công cụ tính</span></a>
+      <a class="tb-pill" href="../study_pack.html"><span class="t-en" data-i18n="nav_study">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
     </div>
     <div class="tb-group">
-      <button type="button" class="tb-pill" data-set-lang="en">EN</button>
-      <button type="button" class="tb-pill" data-set-lang="vi">VI</button>
-      <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
-      <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en" data-i18n="nav_theme">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
+      <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en" data-i18n="nav_builder">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
     </div>
   </div>
 </header>
 <main class="container">
   <nav class="breadcrumbs" aria-label="Breadcrumb">
-    <a href="../index.html"><span class="t-en">Home</span><span class="t-vi">Trang chủ</span></a> <span aria-hidden="true">/</span>
-    <a href="index.html"><span class="t-en">Troubleshooting Playbooks</span><span class="t-vi">Cẩm nang Xử lý Sự cố</span></a> <span aria-hidden="true">/</span>
-    <span><span class="t-en">MBR MEMBRANES</span><span class="t-vi">MÀNG LỌC MBR</span></span>
+    <a href="../index.html"><span class="t-en" data-i18n="crumb_home">Home</span><span class="t-vi">Trang chủ</span></a> <span aria-hidden="true">/</span>
+    <a href="index.html"><span class="t-en" data-i18n="crumb_guides">Troubleshooting Playbooks</span><span class="t-vi">Cẩm nang Xử lý Sự cố</span></a> <span aria-hidden="true">/</span>
+    <span><span class="t-en" data-g-detail="crumb_cat">MBR MEMBRANES</span><span class="t-vi">MÀNG LỌC MBR</span></span>
   </nav>
 
   <section class="hero-card">
-    <div class="hero-badge"><span class="t-en">● FIELD ENGINEERING PLAYBOOK · MBR MEMBRANES</span><span class="t-vi">● CẨM NANG KỸ THUẬT THỰC CHIẾN · MÀNG LỌC MBR</span></div>
-    <h1><span class="t-en">How to Diagnose &amp; Fix High TMP &amp; Membrane Fouling in MBR Wastewater Plants</span><span class="t-vi">Cách Chẩn Đoán &amp; Xử Lý Tăng Áp Xuyên Màng (TMP) &amp; Nghẹt Màng MBR</span></h1>
-    <p class="hero-sub"><span class="t-en">Diagnose biological slime vs. inorganic scaling vs. hair-braiding ragging in submerged PVDF MBR cassettes, optimize net flux (12–20 LMH), air scouring, and NaOCl/Citric CIP.</span><span class="t-vi">Phân biệt chuẩn tắc màng sinh học, cáu cặn vô cơ và quấn tóc rác tinh trên module màng PVDF MBR; tối ưu thông lượng (12–20 LMH), khí sục rửa màng và quy trình rửa hóa chất CIP.</span></p>
+    <div class="hero-badge"><span class="t-en" data-g-detail="badge">● FIELD ENGINEERING PLAYBOOK · MBR MEMBRANES</span><span class="t-vi">● CẨM NANG KỸ THUẬT THỰC CHIẾN · MÀNG LỌC MBR</span></div>
+    <h1><span class="t-en" data-g-detail="title">How to Diagnose &amp; Fix High TMP &amp; Membrane Fouling in MBR Wastewater Plants</span><span class="t-vi">Cách Chẩn Đoán &amp; Xử Lý Tăng Áp Xuyên Màng (TMP) &amp; Nghẹt Màng MBR</span></h1>
+    <p class="hero-sub"><span class="t-en" data-g-detail="desc">Diagnose biological slime vs. inorganic scaling vs. hair-braiding ragging in submerged PVDF MBR cassettes, optimize net flux (12–20 LMH), air scouring, and NaOCl/Citric CIP.</span><span class="t-vi">Phân biệt chuẩn tắc màng sinh học, cáu cặn vô cơ và quấn tóc rác tinh trên module màng PVDF MBR; tối ưu thông lượng (12–20 LMH), khí sục rửa màng và quy trình rửa hóa chất CIP.</span></p>
     <div class="guide-kpi-grid"><div class="guide-kpi">
-  <div class="guide-kpi-lbl"><span class="t-en">Design Net Flux</span><span class="t-vi">Thông lượng thiết kế</span></div>
+  <div class="guide-kpi-lbl"><span class="t-en" data-g-detail="kpi_0">Design Net Flux</span><span class="t-vi">Thông lượng thiết kế</span></div>
   <div class="guide-kpi-val">12 – 20 LMH</div>
 </div>
 <div class="guide-kpi">
-  <div class="guide-kpi-lbl"><span class="t-en">Warning TMP</span><span class="t-vi">Ngưỡng rửa bảo trì</span></div>
+  <div class="guide-kpi-lbl"><span class="t-en" data-g-detail="kpi_1">Warning TMP</span><span class="t-vi">Ngưỡng rửa bảo trì</span></div>
   <div class="guide-kpi-val">25 – 35 kPa</div>
 </div>
 <div class="guide-kpi">
-  <div class="guide-kpi-lbl"><span class="t-en">Max Alarm TMP</span><span class="t-vi">Ngưỡng rửa CIP sâu</span></div>
+  <div class="guide-kpi-lbl"><span class="t-en" data-g-detail="kpi_2">Max Alarm TMP</span><span class="t-vi">Ngưỡng rửa CIP sâu</span></div>
   <div class="guide-kpi-val">45 – 50 kPa</div>
 </div>
 <div class="guide-kpi">
-  <div class="guide-kpi-lbl"><span class="t-en">Fine Screen</span><span class="t-vi">Lược rác tinh bắt buộc</span></div>
+  <div class="guide-kpi-lbl"><span class="t-en" data-g-detail="kpi_3">Fine Screen</span><span class="t-vi">Lược rác tinh bắt buộc</span></div>
   <div class="guide-kpi-val">≤ 1 – 2 mm</div>
 </div></div>
     <nav class="guide-toc" aria-label="Quick section jump">
-      <a href="#sec-checklist"><span class="t-en">✅ 5-Step Checklist</span><span class="t-vi">✅ Checklist 5 Bước</span></a>
-      <a href="#sec-matrix"><span class="t-en">🔎 Diagnostic Matrix</span><span class="t-vi">🔎 Ma Trận Chẩn Đoán</span></a>
-      <a href="#sec-case"><span class="t-en">📋 Worked Case Study</span><span class="t-vi">📋 Công Trình Thực Tế</span></a>
-      <a href="#sec-faq"><span class="t-en">❓ Field &amp; Exam FAQs</span><span class="t-vi">❓ Câu Hỏi Thường Gặp</span></a>
-      <a href="../simulations/mbr_fouling_lab.html"><span class="t-en">▶ Launch 60fps Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a href="#sec-checklist"><span class="t-en" data-i18n="toc_checklist">✅ 5-Step Checklist</span><span class="t-vi">✅ Checklist 5 Bước</span></a>
+      <a href="#sec-matrix"><span class="t-en" data-i18n="toc_matrix">🔎 Diagnostic Matrix</span><span class="t-vi">🔎 Ma Trận Chẩn Đoán</span></a>
+      <a href="#sec-case"><span class="t-en" data-i18n="toc_case">📋 Worked Case Study</span><span class="t-vi">📋 Công Trình Thực Tế</span></a>
+      <a href="#sec-faq"><span class="t-en" data-i18n="toc_faq">❓ Field &amp; Exam FAQs</span><span class="t-vi">❓ Câu Hỏi Thường Gặp</span></a>
+      <a href="../simulations/mbr_fouling_lab.html"><span class="t-en" data-i18n="toc_lab">▶ Launch 60fps Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
     </nav>
   </section>
 
   <section class="content-section" id="sec-checklist">
     <div class="checklist-head">
-      <h2 style="margin:0;"><span class="t-en">✅ Interactive 5-Step Field Diagnostic Checklist</span><span class="t-vi">✅ Checklist 5 Bước Chẩn Đoán &amp; Khắc Phục Ngoài Trạm</span></h2>
+      <h2 style="margin:0;"><span class="t-en" data-i18n="checklist_h2">✅ Interactive 5-Step Field Diagnostic Checklist</span><span class="t-vi">✅ Checklist 5 Bước Chẩn Đoán &amp; Khắc Phục Ngoài Trạm</span></h2>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <span id="guide-chk-count" style="font:700 12.5px var(--mono);color:var(--ok);">0 / 5</span>
-        <button type="button" class="btn-sec" id="guide-chk-reset" style="min-height:36px;padding:5px 11px;font-size:12px;"><span class="t-en">↺ Reset</span><span class="t-vi">↺ Làm lại</span></button>
+        <button type="button" class="btn-sec" id="guide-chk-reset" style="min-height:36px;padding:5px 11px;font-size:12px;"><span class="t-en" data-i18n="checklist_reset">↺ Reset</span><span class="t-vi">↺ Làm lại</span></button>
       </div>
     </div>
     <progress class="guide-prog" id="guide-chk-prog" max="5" value="0" aria-label="Troubleshooting checklist progress"></progress>
     <div class="step-list"><label class="step-item" for="step-1">
   <input class="step-chk" type="checkbox" id="step-1" />
   <div>
-    <div class="step-title"><span class="step-num">1</span><span class="t-en">Check Temperature-Corrected Permeability First</span><span class="t-vi">Quy đổi độ thẩm thấu về 20°C trước khi kết luận tắc màng</span></div>
-    <p class="step-desc"><span class="t-en">Cold water is more viscous! Always normalize permeability to 20°C (μ₂₀ / μ_T) before assuming biological fouling — a 10°C drop raises TMP by ~25% automatically.</span><span class="t-vi">Nước lạnh có độ nhớt cao hơn — nhiệt độ giảm 10°C tự động làm TMP tăng ~25% mà màng hoàn toàn chưa bẩn! Luôn hiệu chỉnh theo hệ số độ nhớt trước khi rửa hóa chất.</span></p>
+    <div class="step-title"><span class="step-num">1</span><span class="t-en" data-g-detail="step_t_0">Check Temperature-Corrected Permeability First</span><span class="t-vi">Quy đổi độ thẩm thấu về 20°C trước khi kết luận tắc màng</span></div>
+    <p class="step-desc"><span class="t-en" data-g-detail="step_d_0">Cold water is more viscous! Always normalize permeability to 20°C (μ₂₀ / μ_T) before assuming biological fouling — a 10°C drop raises TMP by ~25% automatically.</span><span class="t-vi">Nước lạnh có độ nhớt cao hơn — nhiệt độ giảm 10°C tự động làm TMP tăng ~25% mà màng hoàn toàn chưa bẩn! Luôn hiệu chỉnh theo hệ số độ nhớt trước khi rửa hóa chất.</span></p>
   </div>
 </label>
 <label class="step-item" for="step-2">
   <input class="step-chk" type="checkbox" id="step-2" />
   <div>
-    <div class="step-title"><span class="step-num">2</span><span class="t-en">Inspect Fine Screen (≤ 2 mm) &amp; Hair Braiding</span><span class="t-vi">Kiểm tra lược rác trống tinh ≤ 2 mm &amp; hiện tượng quấn tóc</span></div>
-    <p class="step-desc"><span class="t-en">If TMP climbs rapidly and cleaning barely helps, lift a cassette and inspect for hair/fiber ragging tangled around hollow fibers. Any screen bypass &gt; 2 mm ruins MBR modules in weeks.</span><span class="t-vi">Nếu TMP tăng dựng đứng và rửa hóa chất không hạ, nhấc thử 1 cassette kiểm tra tóc/sợi vải quấn chặt chân sợi màng. Chỉ cần rò rỉ rác &gt; 2 mm là màng sẽ bó cứng sau vài tuần.</span></p>
+    <div class="step-title"><span class="step-num">2</span><span class="t-en" data-g-detail="step_t_1">Inspect Fine Screen (≤ 2 mm) &amp; Hair Braiding</span><span class="t-vi">Kiểm tra lược rác trống tinh ≤ 2 mm &amp; hiện tượng quấn tóc</span></div>
+    <p class="step-desc"><span class="t-en" data-g-detail="step_d_1">If TMP climbs rapidly and cleaning barely helps, lift a cassette and inspect for hair/fiber ragging tangled around hollow fibers. Any screen bypass &gt; 2 mm ruins MBR modules in weeks.</span><span class="t-vi">Nếu TMP tăng dựng đứng và rửa hóa chất không hạ, nhấc thử 1 cassette kiểm tra tóc/sợi vải quấn chặt chân sợi màng. Chỉ cần rò rỉ rác &gt; 2 mm là màng sẽ bó cứng sau vài tuần.</span></p>
   </div>
 </label>
 <label class="step-item" for="step-3">
   <input class="step-chk" type="checkbox" id="step-3" />
   <div>
-    <div class="step-title"><span class="step-num">3</span><span class="t-en">Verify Scour Air Flow &amp; MLSS Viscosity (8–12 g/L)</span><span class="t-vi">Kiểm tra lưu lượng khí thổi rửa màng &amp; độ nhớt MLSS (8–12 g/L)</span></div>
-    <p class="step-desc"><span class="t-en">Keep MLSS inside the MBR tank strictly in the 8,000–12,000 mg/L band (never &gt; 14,000 mg/L, where viscosity spikes exponentially and starves air scour). Confirm coarse-bubble scour blowers deliver full design SAD_m (0.25–0.40 Nm³/m²·h).</span><span class="t-vi">Giữ MLSS trong bể MBR đúng dải 8.000–12.000 mg/L (tuyệt đối tránh vượt 14.000 mg/L vì độ nhớt tăng hàm mũ làm chết khí rửa màng). Kiểm tra khí thổi thô đạt 0,25–0,40 Nm³/m²·h.</span></p>
+    <div class="step-title"><span class="step-num">3</span><span class="t-en" data-g-detail="step_t_2">Verify Scour Air Flow &amp; MLSS Viscosity (8–12 g/L)</span><span class="t-vi">Kiểm tra lưu lượng khí thổi rửa màng &amp; độ nhớt MLSS (8–12 g/L)</span></div>
+    <p class="step-desc"><span class="t-en" data-g-detail="step_d_2">Keep MLSS inside the MBR tank strictly in the 8,000–12,000 mg/L band (never &gt; 14,000 mg/L, where viscosity spikes exponentially and starves air scour). Confirm coarse-bubble scour blowers deliver full design SAD_m (0.25–0.40 Nm³/m²·h).</span><span class="t-vi">Giữ MLSS trong bể MBR đúng dải 8.000–12.000 mg/L (tuyệt đối tránh vượt 14.000 mg/L vì độ nhớt tăng hàm mũ làm chết khí rửa màng). Kiểm tra khí thổi thô đạt 0,25–0,40 Nm³/m²·h.</span></p>
   </div>
 </label>
 <label class="step-item" for="step-4">
   <input class="step-chk" type="checkbox" id="step-4" />
   <div>
-    <div class="step-title"><span class="step-num">4</span><span class="t-en">Run Relaxation + Maintenance Clean (MC) Before Deep CIP</span><span class="t-vi">Duy trì chu kỳ Hút–Nghỉ &amp; Rửa bảo trì (MC) định kỳ</span></div>
-    <p class="step-desc"><span class="t-en">Standard cycle: 8–9 min permeate + 1–2 min relaxation (zero suction, scour air ON), plus weekly NaOCl maintenance clean (200–500 mg/L). Never wait until TMP hits 50 kPa!</span><span class="t-vi">Vận hành chuẩn: hút 8–9 phút → nghỉ 1–2 phút (tắt bơm hút, vẫn thổi khí rửa), kèm rửa bảo trì hàng tuần NaOCl 200–500 mg/L — đừng đợi TMP vọt lên 45–50 kPa mới rửa!</span></p>
+    <div class="step-title"><span class="step-num">4</span><span class="t-en" data-g-detail="step_t_3">Run Relaxation + Maintenance Clean (MC) Before Deep CIP</span><span class="t-vi">Duy trì chu kỳ Hút–Nghỉ &amp; Rửa bảo trì (MC) định kỳ</span></div>
+    <p class="step-desc"><span class="t-en" data-g-detail="step_d_3">Standard cycle: 8–9 min permeate + 1–2 min relaxation (zero suction, scour air ON), plus weekly NaOCl maintenance clean (200–500 mg/L). Never wait until TMP hits 50 kPa!</span><span class="t-vi">Vận hành chuẩn: hút 8–9 phút → nghỉ 1–2 phút (tắt bơm hút, vẫn thổi khí rửa), kèm rửa bảo trì hàng tuần NaOCl 200–500 mg/L — đừng đợi TMP vọt lên 45–50 kPa mới rửa!</span></p>
   </div>
 </label>
 <label class="step-item" for="step-5">
   <input class="step-chk" type="checkbox" id="step-5" />
   <div>
-    <div class="step-title"><span class="step-num">5</span><span class="t-en">Match Deep Recovery CIP Chemical to Foulant Type</span><span class="t-vi">Chọn đúng hóa chất CIP phục hồi theo loại cáu cặn</span></div>
-    <p class="step-desc"><span class="t-en">Organic/EPS biofouling → 1,000–3,000 mg/L NaOCl (pH ~10–11, never exceed manufacturer ppm·hr chlorine limit!). Calcium/iron inorganic scaling → 1–2% Citric Acid (pH 2.0–2.5). NEVER mix acid and bleach simultaneously (toxic Cl₂ gas)!</span><span class="t-vi">Cáu bẩn hữu cơ/EPS → ngâm NaOCl 1.000–3.000 mg/L (tuân thủ giới hạn tổng ppm·giờ của hãng). Cáu cặn vôi/sắt → ngâm Axit Citric 1–2% (pH 2,0–2,5). TUYỆT ĐỐI rửa sạch nước giữa 2 bước — không trộn Axit với Javen gây khí độc Cl₂!</span></p>
+    <div class="step-title"><span class="step-num">5</span><span class="t-en" data-g-detail="step_t_4">Match Deep Recovery CIP Chemical to Foulant Type</span><span class="t-vi">Chọn đúng hóa chất CIP phục hồi theo loại cáu cặn</span></div>
+    <p class="step-desc"><span class="t-en" data-g-detail="step_d_4">Organic/EPS biofouling → 1,000–3,000 mg/L NaOCl (pH ~10–11, never exceed manufacturer ppm·hr chlorine limit!). Calcium/iron inorganic scaling → 1–2% Citric Acid (pH 2.0–2.5). NEVER mix acid and bleach simultaneously (toxic Cl₂ gas)!</span><span class="t-vi">Cáu bẩn hữu cơ/EPS → ngâm NaOCl 1.000–3.000 mg/L (tuân thủ giới hạn tổng ppm·giờ của hãng). Cáu cặn vôi/sắt → ngâm Axit Citric 1–2% (pH 2,0–2,5). TUYỆT ĐỐI rửa sạch nước giữa 2 bước — không trộn Axit với Javen gây khí độc Cl₂!</span></p>
   </div>
 </label></div>
   </section>
 
   <section class="cta-strip">
     <div>
-      <h3><span class="t-en">🎬 Test This Exact Failure Mode Live at 60fps &amp; Run the Math</span><span class="t-vi">🎬 Tự Tay Kéo Thanh Trượt Mô Phỏng 60fps &amp; Bấm Máy Tính Ngay</span></h3>
-      <p><span class="t-en">Simulate the physics inside <strong>Lab #04: MBR Membrane Fouling, Flux &amp; TMP Lab</strong> and verify your plant numbers using <strong>MBR Flux, Area &amp; TMP Calculator</strong> — 100% free, zero signup.</span><span class="t-vi">Trực quan hóa sự cố ngay trong <strong>Lab #04: Màng lọc MBR, Thông lượng LMH &amp; Tắc màng TMP</strong> và tính số liệu thực tế tại <strong>Công cụ tính Diện tích &amp; Thông lượng MBR</strong> — miễn phí 100%.</span></p>
+      <h3><span class="t-en" data-i18n="cta_detail_h3">🎬 Test This Exact Failure Mode Live at 60fps &amp; Run the Math</span><span class="t-vi">🎬 Tự Tay Kéo Thanh Trượt Mô Phỏng 60fps &amp; Bấm Máy Tính Ngay</span></h3>
+      <p><span class="t-en" data-g-detail="cta_p">Simulate the physics inside <strong>Lab #04: MBR Membrane Fouling, Flux &amp; TMP Lab</strong> and verify your plant numbers using <strong>MBR Flux, Area &amp; TMP Calculator</strong> — 100% free, zero signup.</span><span class="t-vi">Trực quan hóa sự cố ngay trong <strong>Lab #04: Màng lọc MBR, Thông lượng LMH &amp; Tắc màng TMP</strong> và tính số liệu thực tế tại <strong>Công cụ tính Diện tích &amp; Thông lượng MBR</strong> — miễn phí 100%.</span></p>
     </div>
     <div class="cta-actions">
-      <a class="cta-btn" href="../simulations/mbr_fouling_lab.html"><span class="t-en">▶ Open 60fps Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
-      <a class="cta-btn gold" href="../tools/mbr-membrane-flux-tmp-area-calculator.html"><span class="t-en">🧮 Open Calculator</span><span class="t-vi">🧮 Mở Máy Tính</span></a>
-      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+      <a class="cta-btn" href="../simulations/mbr_fouling_lab.html"><span class="t-en" data-i18n="btn_open_lab">▶ Open 60fps Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a class="cta-btn gold" href="../tools/mbr-membrane-flux-tmp-area-calculator.html"><span class="t-en" data-i18n="btn_open_calc">🧮 Open Calculator</span><span class="t-vi">🧮 Mở Máy Tính</span></a>
+      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en" data-i18n="btn_study">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
     </div>
   </section>
 
   <section class="content-section" id="sec-matrix">
-    <h2><span class="t-en">🔎 Rapid Symptom → Root Cause → Action Matrix</span><span class="t-vi">🔎 Bảng Tra Nhanh: Hiện Tượng → Nguyên Nhân → Cách Xử Lý</span></h2>
+    <h2><span class="t-en" data-i18n="matrix_h2">🔎 Rapid Symptom → Root Cause → Action Matrix</span><span class="t-vi">🔎 Bảng Tra Nhanh: Hiện Tượng → Nguyên Nhân → Cách Xử Lý</span></h2>
     <div tabindex="0" role="region" aria-labelledby="diag-mat-cap" class="table-wrapper">
       <table class="wt-table">
-        <caption id="diag-mat-cap"><span class="t-en">Field Diagnostic Matrix (Verified Engineering Criteria)</span><span class="t-vi">Ma trận chẩn đoán sự cố hiện trường (Chuẩn giáo trình &amp; vận hành thực tế)</span></caption>
+        <caption id="diag-mat-cap"><span class="t-en" data-i18n="matrix_cap">Field Diagnostic Matrix (Verified Engineering Criteria)</span><span class="t-vi">Ma trận chẩn đoán sự cố hiện trường (Chuẩn giáo trình &amp; vận hành thực tế)</span></caption>
         <thead>
           <tr>
-            <th><span class="t-en">Observed Symptom</span><span class="t-vi">Hiện tượng quan sát</span></th>
-            <th><span class="t-en">Primary Root Cause</span><span class="t-vi">Nguyên nhân gốc rễ</span></th>
-            <th><span class="t-en">Verified Corrective Action</span><span class="t-vi">Biện pháp khắc phục chuẩn</span></th>
+            <th><span class="t-en" data-i18n="th_sym">Observed Symptom</span><span class="t-vi">Hiện tượng quan sát</span></th>
+            <th><span class="t-en" data-i18n="th_cause">Primary Root Cause</span><span class="t-vi">Nguyên nhân gốc rễ</span></th>
+            <th><span class="t-en" data-i18n="th_fix">Verified Corrective Action</span><span class="t-vi">Biện pháp khắc phục chuẩn</span></th>
           </tr>
         </thead>
         <tbody><tr>
-  <th><span class="t-en">TMP jumps fast, NaOCl CIP restores permeability</span><span class="t-vi">Áp suất xuyên màng (TMP) tăng nhanh, rửa CIP bằng NaOCl giúp phục hồi độ thấm</span></th>
-  <td data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en">Organic EPS / colloidal biofouling</span><span class="t-vi">Nghẹt màng sinh học do chất keo hữu cơ / polymer ngoại bào (EPS)</span></td>
-  <td data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en">Check low DO, high F/M, or FOG &gt; 50 mg/L; tighten MC</span><span class="t-vi">Kiểm tra tình trạng thiếu DO, F/M cao hoặc dầu mỡ FOG &gt; 50 mg/L; rút ngắn chu kỳ rửa bảo trì (MC)</span></td>
+  <th><span class="t-en" data-g-detail="mat_s_0">TMP jumps fast, NaOCl CIP restores permeability</span><span class="t-vi">Áp suất xuyên màng (TMP) tăng nhanh, rửa CIP bằng NaOCl giúp phục hồi độ thấm</span></th>
+  <td data-col-kind="cause" data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en" data-g-detail="mat_c_0">Organic EPS / colloidal biofouling</span><span class="t-vi">Nghẹt màng sinh học do chất keo hữu cơ / polymer ngoại bào (EPS)</span></td>
+  <td data-col-kind="fix" data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en" data-g-detail="mat_f_0">Check low DO, high F/M, or FOG &gt; 50 mg/L; tighten MC</span><span class="t-vi">Kiểm tra tình trạng thiếu DO, F/M cao hoặc dầu mỡ FOG &gt; 50 mg/L; rút ngắn chu kỳ rửa bảo trì (MC)</span></td>
 </tr>
 <tr>
-  <th><span class="t-en">NaOCl fails; Citric Acid (pH 2.2) restores flow</span><span class="t-vi">Rửa NaOCl không hiệu quả; rửa Axit Citric (pH 2.2) phục hồi lại lưu lượng</span></th>
-  <td data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en">Inorganic CaCO₃ / Fe / Mg scaling</span><span class="t-vi">Đóng cáu cặn vô cơ CaCO₃ / Fe / Mg</span></td>
-  <td data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en">Check high pH / hardness / iron coagulant carryover</span><span class="t-vi">Kiểm tra pH cao, độ cứng nước hoặc lượng phèn sắt keo tụ bị cuốn trôi sang bể màng</span></td>
+  <th><span class="t-en" data-g-detail="mat_s_1">NaOCl fails; Citric Acid (pH 2.2) restores flow</span><span class="t-vi">Rửa NaOCl không hiệu quả; rửa Axit Citric (pH 2.2) phục hồi lại lưu lượng</span></th>
+  <td data-col-kind="cause" data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en" data-g-detail="mat_c_1">Inorganic CaCO₃ / Fe / Mg scaling</span><span class="t-vi">Đóng cáu cặn vô cơ CaCO₃ / Fe / Mg</span></td>
+  <td data-col-kind="fix" data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en" data-g-detail="mat_f_1">Check high pH / hardness / iron coagulant carryover</span><span class="t-vi">Kiểm tra pH cao, độ cứng nước hoặc lượng phèn sắt keo tụ bị cuốn trôi sang bể màng</span></td>
 </tr>
 <tr>
-  <th><span class="t-en">Neither NaOCl nor Citric restores flow</span><span class="t-vi">Cả rửa NaOCl lẫn Axit Citric đều không phục hồi được lưu lượng</span></th>
-  <td data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en">Physical sludging / hair braiding</span><span class="t-vi">Đóng bánh bùn cơ học / tóc và rác sợi quấn bó sợi màng</span></td>
-  <td data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en">Inspect ≤2mm drum screen; manual hose-rinse cassettes</span><span class="t-vi">Kiểm tra lược rác tinh dạng trống ≤ 2 mm; nhấc cụm module màng lên xịt rửa thủ công</span></td>
+  <th><span class="t-en" data-g-detail="mat_s_2">Neither NaOCl nor Citric restores flow</span><span class="t-vi">Cả rửa NaOCl lẫn Axit Citric đều không phục hồi được lưu lượng</span></th>
+  <td data-col-kind="cause" data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en" data-g-detail="mat_c_2">Physical sludging / hair braiding</span><span class="t-vi">Đóng bánh bùn cơ học / tóc và rác sợi quấn bó sợi màng</span></td>
+  <td data-col-kind="fix" data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en" data-g-detail="mat_f_2">Inspect ≤2mm drum screen; manual hose-rinse cassettes</span><span class="t-vi">Kiểm tra lược rác tinh dạng trống ≤ 2 mm; nhấc cụm module màng lên xịt rửa thủ công</span></td>
 </tr>
 <tr>
-  <th><span class="t-en">Permeate turbidity &gt; 1 NTU + low TMP</span><span class="t-vi">Độ đục nước thấm &gt; 1 NTU kèm TMP giảm thấp bất thường</span></th>
-  <td data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en">Broken hollow fiber / O-ring leak</span><span class="t-vi">Đứt sợi màng rỗng hoặc rò rỉ gioăng cao su (O-ring)</span></td>
-  <td data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en">Run air-pressure decay test; pin faulty fiber</span><span class="t-vi">Thực hiện phép thử suy giảm áp suất khí; chốt bít sợi màng bị thủng</span></td>
+  <th><span class="t-en" data-g-detail="mat_s_3">Permeate turbidity &gt; 1 NTU + low TMP</span><span class="t-vi">Độ đục nước thấm &gt; 1 NTU kèm TMP giảm thấp bất thường</span></th>
+  <td data-col-kind="cause" data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en" data-g-detail="mat_c_3">Broken hollow fiber / O-ring leak</span><span class="t-vi">Đứt sợi màng rỗng hoặc rò rỉ gioăng cao su (O-ring)</span></td>
+  <td data-col-kind="fix" data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en" data-g-detail="mat_f_3">Run air-pressure decay test; pin faulty fiber</span><span class="t-vi">Thực hiện phép thử suy giảm áp suất khí; chốt bít sợi màng bị thủng</span></td>
 </tr></tbody>
       </table>
     </div>
 
-    <h3 id="sec-case"><span class="t-en">📋 Worked Real-Plant Case Study</span><span class="t-vi">📋 Ví Dụ Xử Lý Công Trình Thực Tế</span></h3>
-    <div class="case-callout"><span class="t-en">A 1,500 m³/d dairy MBR ran at 24 LMH flux and MLSS = 15,200 mg/L, hitting TMP = 48 kPa every 5 days. Dropping MLSS to 9,800 mg/L via increased WAS, adding a 5-bar DAF to cut FOG from 180 to 22 mg/L, and running at 16 LMH extended deep CIP intervals from 5 days to 4.5 months.</span><span class="t-vi">Trạm MBR nhà máy sữa 1.500 m³/ngày chạy thông lượng 24 LMH và MLSS tới 15.200 mg/L, khiến TMP chạm 48 kPa mỗi 5 ngày. Hạ MLSS về 9.800 mg/L, bổ sung DAF 5 bar cắt FOG từ 180 còn 22 mg/L và vận hành ở 16 LMH đã kéo giãn chu kỳ rửa CIP sâu từ 5 ngày lên 4,5 tháng.</span></div>
+    <h3 id="sec-case"><span class="t-en" data-i18n="case_h3">📋 Worked Real-Plant Case Study</span><span class="t-vi">📋 Ví Dụ Xử Lý Công Trình Thực Tế</span></h3>
+    <div class="case-callout"><span class="t-en" data-g-detail="case">A 1,500 m³/d dairy MBR ran at 24 LMH flux and MLSS = 15,200 mg/L, hitting TMP = 48 kPa every 5 days. Dropping MLSS to 9,800 mg/L via increased WAS, adding a 5-bar DAF to cut FOG from 180 to 22 mg/L, and running at 16 LMH extended deep CIP intervals from 5 days to 4.5 months.</span><span class="t-vi">Trạm MBR nhà máy sữa 1.500 m³/ngày chạy thông lượng 24 LMH và MLSS tới 15.200 mg/L, khiến TMP chạm 48 kPa mỗi 5 ngày. Hạ MLSS về 9.800 mg/L, bổ sung DAF 5 bar cắt FOG từ 180 còn 22 mg/L và vận hành ở 16 LMH đã kéo giãn chu kỳ rửa CIP sâu từ 5 ngày lên 4,5 tháng.</span></div>
 
-    <h3><span class="t-en">⚠️ Expensive Operator &amp; Design Traps to Avoid</span><span class="t-vi">⚠️ Những Sai Lầm Đắt Giá Hay Mắc Phải</span></h3>
-    <ul class="t-en"><li>Running MBR at peak instantaneous flux (&gt; 30 LMH) without an Equalization tank causes irreversible pore plugging inside the membrane wall.</li><li>Using cationic polymer upstream of MBR — residual cationic polymer bonds irreversibly to negatively charged PVDF membranes!</li></ul>
+    <h3><span class="t-en" data-i18n="traps_h3">⚠️ Expensive Operator &amp; Design Traps to Avoid</span><span class="t-vi">⚠️ Những Sai Lầm Đắt Giá Hay Mắc Phải</span></h3>
+    <ul class="t-en" data-g-traps="1"><li>Running MBR at peak instantaneous flux (&gt; 30 LMH) without an Equalization tank causes irreversible pore plugging inside the membrane wall.</li><li>Using cationic polymer upstream of MBR — residual cationic polymer bonds irreversibly to negatively charged PVDF membranes!</li></ul>
     <ul class="t-vi"><li>Chạy màng MBR ở thông lượng đỉnh &gt; 30 LMH không có bể Điều hòa làm cáu bẩn chui sâu vào lỗ màng, không thể phục hồi.</li><li>Châm Polymer Cation ở bậc hóa lý trước màng MBR — lượng Polymer Cation dư bám dính vĩnh viễn làm chết màng PVDF tích điện âm!</li></ul>
   </section>
 
   <section class="content-section" id="sec-faq">
-    <h2><span class="t-en">❓ Frequently Asked Field &amp; Exam Questions</span><span class="t-vi">❓ Câu Hỏi Thường Gặp (FAQ)</span></h2>
+    <h2><span class="t-en" data-i18n="faq_h2">❓ Frequently Asked Field &amp; Exam Questions</span><span class="t-vi">❓ Câu Hỏi Thường Gặp (FAQ)</span></h2>
     <details class="faq">
-  <summary><span class="t-en">How long do PVDF MBR membranes typically last?</span><span class="t-vi">Tuổi thọ trung bình của màng MBR vật liệu PVDF là bao lâu?</span></summary>
-  <p><span class="t-en">6 to 10 years with proper ≤ 2 mm fine screening, conservative net flux (14–18 LMH), and scheduled maintenance cleans.</span><span class="t-vi">Từ 6 đến 10 năm nếu có lược rác tinh ≤ 2 mm đạt chuẩn, vận hành ở thông lượng thực an toàn (14–18 LMH) và thực hiện rửa bảo trì đúng định kỳ.</span></p>
+  <summary><span class="t-en" data-g-detail="faq_q_0">How long do PVDF MBR membranes typically last?</span><span class="t-vi">Tuổi thọ trung bình của màng MBR vật liệu PVDF là bao lâu?</span></summary>
+  <p><span class="t-en" data-g-detail="faq_a_0">6 to 10 years with proper ≤ 2 mm fine screening, conservative net flux (14–18 LMH), and scheduled maintenance cleans.</span><span class="t-vi">Từ 6 đến 10 năm nếu có lược rác tinh ≤ 2 mm đạt chuẩn, vận hành ở thông lượng thực an toàn (14–18 LMH) và thực hiện rửa bảo trì đúng định kỳ.</span></p>
 </details>
 <details class="faq">
-  <summary><span class="t-en">Why must MBR never see high FOG (&gt; 50–80 mg/L)?</span><span class="t-vi">Tại sao bể MBR tuyệt đối không được tiếp nhận dầu mỡ (FOG) cao (&gt; 50–80 mg/L)?</span></summary>
-  <p><span class="t-en">Emulsified fats coat hydrophobic membrane surfaces and trap biomass inside fiber bundles, requiring DAF or grease separation upstream.</span><span class="t-vi">Dầu mỡ nhũ tương sẽ bám dính lên bề mặt màng kỵ nước và bết chặt bùn vi sinh vào sâu bên trong các bó sợi màng, do đó bắt buộc phải bố trí bể tuyển nổi DAF hoặc bể tách mỡ phía trước.</span></p>
+  <summary><span class="t-en" data-g-detail="faq_q_1">Why must MBR never see high FOG (&gt; 50–80 mg/L)?</span><span class="t-vi">Tại sao bể MBR tuyệt đối không được tiếp nhận dầu mỡ (FOG) cao (&gt; 50–80 mg/L)?</span></summary>
+  <p><span class="t-en" data-g-detail="faq_a_1">Emulsified fats coat hydrophobic membrane surfaces and trap biomass inside fiber bundles, requiring DAF or grease separation upstream.</span><span class="t-vi">Dầu mỡ nhũ tương sẽ bám dính lên bề mặt màng kỵ nước và bết chặt bùn vi sinh vào sâu bên trong các bó sợi màng, do đó bắt buộc phải bố trí bể tuyển nổi DAF hoặc bể tách mỡ phía trước.</span></p>
 </details>
 <details class="faq">
-  <summary><span class="t-en">What is critical flux in MBR operation?</span><span class="t-vi">Thông lượng tới hạn (critical flux) trong vận hành màng MBR là gì?</span></summary>
-  <p><span class="t-en">The flux threshold above which colloidal particles deposit faster than air-scour shear can sweep them away, causing exponential TMP rise.</span><span class="t-vi">Là ngưỡng thông lượng mà nếu vượt qua, tốc độ hạt keo bám lên màng sẽ nhanh hơn lực cắt dòng sục khí thổi rửa bề mặt, khiến áp suất TMP tăng vọt theo hàm mũ.</span></p>
+  <summary><span class="t-en" data-g-detail="faq_q_2">What is critical flux in MBR operation?</span><span class="t-vi">Thông lượng tới hạn (critical flux) trong vận hành màng MBR là gì?</span></summary>
+  <p><span class="t-en" data-g-detail="faq_a_2">The flux threshold above which colloidal particles deposit faster than air-scour shear can sweep them away, causing exponential TMP rise.</span><span class="t-vi">Là ngưỡng thông lượng mà nếu vượt qua, tốc độ hạt keo bám lên màng sẽ nhanh hơn lực cắt dòng sục khí thổi rửa bề mặt, khiến áp suất TMP tăng vọt theo hàm mũ.</span></p>
 </details>
   </section>
 
   <section class="content-section">
-    <h2><span class="t-en">🔗 Related Troubleshooting Guides</span><span class="t-vi">🔗 Cẩm Nang Xử Lý Sự Cố Liên Quan</span></h2>
-    <div class="related-grid"><a class="rel-link" href="ro-membrane-silica-scaling-lsi-fouling.html"><span class="t-en">RO Membrane Scaling &amp; Biofouling Troubleshooting: LSI, Silica Ceiling &amp; Differential Pressure →</span><span class="t-vi">Xử Lý Cáu Cặn &amp; Nghẹt Màng RO Tái Sử Dụng: Chỉ Số LSI, Giới Hạn Silic &amp; Chênh Áp ΔP →</span></a>
-<a class="rel-link" href="daf-flotation-microbubble-shear-air-to-solids.html"><span class="t-en">DAF Dissolved Air Flotation Troubleshooting: Fixing Weak Float, Shear &amp; Low A/S Ratio →</span><span class="t-vi">Xử Lý Sự Cố Tuyển Nổi DAF: Bọt To Phá Bông, Thiếu Tỷ Lệ Khí/Rắn (A/S) &amp; Trôi Dầu Mỡ →</span></a>
-<a class="rel-link" href="mbbr-carrier-washout-media-fill-retrofit.html"><span class="t-en">MBBR &amp; IFAS Retrofit Guide: Fixing Carrier Clumping, Sieve Blinding &amp; DO Penetration →</span><span class="t-vi">Hướng Dẫn Vận Hành &amp; Cải Tạo MBBR: Chống Đọng Giá Thể, Nghẹt Lưới Chắn &amp; Thiếu DO →</span></a></div>
+    <h2><span class="t-en" data-i18n="related_h2">🔗 Related Troubleshooting Guides</span><span class="t-vi">🔗 Cẩm Nang Xử Lý Sự Cố Liên Quan</span></h2>
+    <div class="related-grid"><a class="rel-link" href="ro-membrane-silica-scaling-lsi-fouling.html"><span class="t-en" data-g-rel="ro-membrane-silica-scaling-lsi-fouling">RO Membrane Scaling &amp; Biofouling Troubleshooting: LSI, Silica Ceiling &amp; Differential Pressure →</span><span class="t-vi">Xử Lý Cáu Cặn &amp; Nghẹt Màng RO Tái Sử Dụng: Chỉ Số LSI, Giới Hạn Silic &amp; Chênh Áp ΔP →</span></a>
+<a class="rel-link" href="daf-flotation-microbubble-shear-air-to-solids.html"><span class="t-en" data-g-rel="daf-flotation-microbubble-shear-air-to-solids">DAF Dissolved Air Flotation Troubleshooting: Fixing Weak Float, Shear &amp; Low A/S Ratio →</span><span class="t-vi">Xử Lý Sự Cố Tuyển Nổi DAF: Bọt To Phá Bông, Thiếu Tỷ Lệ Khí/Rắn (A/S) &amp; Trôi Dầu Mỡ →</span></a>
+<a class="rel-link" href="mbbr-carrier-washout-media-fill-retrofit.html"><span class="t-en" data-g-rel="mbbr-carrier-washout-media-fill-retrofit">MBBR &amp; IFAS Retrofit Guide: Fixing Carrier Clumping, Sieve Blinding &amp; DO Penetration →</span><span class="t-vi">Hướng Dẫn Vận Hành &amp; Cải Tạo MBBR: Chống Đọng Giá Thể, Nghẹt Lưới Chắn &amp; Thiếu DO →</span></a></div>
   </section>
 
   <footer class="wt-foot">
     <span>
-      <span class="t-en">© 2026 WaterTech Explained · Open-Access Engineering Playbooks (30 Labs · 30 Calculators · 29 Guides)</span>
+      <span class="t-en" data-i18n="foot_hub">© 2026 WaterTech Explained · Open-Access Engineering Playbooks (30 Labs · 30 Calculators · 29 Guides)</span>
       <span class="t-vi">© 2026 WaterTech Explained · Kho Cẩm Nang Kỹ Thuật Mở (30 Mô Phỏng · 31 Công cụ tính · 30 Cẩm nang)</span>
     </span>
     <span>
-      <a href="../index.html"><span class="t-en">30 Labs Home</span><span class="t-vi">30 Mô Phỏng</span></a> ·
-      <a href="index.html"><span class="t-en">All Guides</span><span class="t-vi">Tất cả Cẩm nang</span></a> ·
-      <a href="../tools/index.html"><span class="t-en">Calculators</span><span class="t-vi">Công cụ tính</span></a> ·
-      <a href="../study_pack.html"><span class="t-en">Study Pack</span><span class="t-vi">Study Pack</span></a> ·
-      <a href="../privacy.html"><span class="t-en">Privacy</span><span class="t-vi">Bảo mật</span></a>
+      <a href="../index.html"><span class="t-en" data-i18n="foot_labs">30 Labs Home</span><span class="t-vi">30 Mô Phỏng</span></a> ·
+      <a href="index.html"><span class="t-en" data-i18n="foot_all_guides">All Guides</span><span class="t-vi">Tất cả Cẩm nang</span></a> ·
+      <a href="../tools/index.html"><span class="t-en" data-i18n="foot_calcs">Calculators</span><span class="t-vi">Công cụ tính</span></a> ·
+      <a href="../study_pack.html"><span class="t-en" data-i18n="foot_study">Study Pack</span><span class="t-vi">Study Pack</span></a> ·
+      <a href="../privacy.html"><span class="t-en" data-i18n="foot_privacy">Privacy</span><span class="t-vi">Bảo mật</span></a>
     </span>
   </footer>
 </main>
-<script defer src="guide_ui.js?v=2"></script>
+<script defer src="guide_ui.js?v=3"></script>
 </body>
 </html>

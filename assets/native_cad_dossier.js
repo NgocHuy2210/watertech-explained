@@ -265,36 +265,8 @@
     return computeBoqJsFallback(snap);
   }
 
-  /* ── Custom Consultant Branding (Shared with Process Builder via localStorage) ── */
-  function readConsultantBrand() {
-    try {
-      var raw = localStorage.getItem("wt_consultant_branding_v1");
-      if (!raw) return null;
-      var b = JSON.parse(raw);
-      if (!b || typeof b !== "object") return null;
-      var hasAny = Boolean(
-        (b.company && b.company.trim()) ||
-        (b.projectCode && b.projectCode.trim()) ||
-        (b.leadEng && b.leadEng.trim()) ||
-        (b.designer && b.designer.trim()) ||
-        (b.checker && b.checker.trim()) ||
-        (b.logoDataUrl && b.logoDataUrl.indexOf("data:image/") === 0)
-      );
-      return hasAny ? b : null;
-    } catch (_) {
-      return null;
-    }
-  }
-  var __activeBrand = null;
-  var __activeBrandLogo = null;
-
   /* ── Authentic Vietnamese Project CAD Drawing Frame (Khung bản vẽ dự án TCVN 7285:2003) ── */
   function createFramedSheet(meta) {
-    var brand = meta.brand || __activeBrand || null;
-    var brandLogo = meta.brandLogo || __activeBrandLogo || null;
-    var dwgNoFull = (brand && brand.projectCode && brand.projectCode.trim())
-      ? (brand.projectCode.trim().toUpperCase().slice(0, 14) + "-" + (meta.dwgNo || "XLNT-01"))
-      : (meta.dwgNo || "XLNT-01");
     var c = document.createElement("canvas");
     c.width = W;
     c.height = H;
@@ -368,7 +340,7 @@
     ctx.textAlign = "right";
     ctx.fillStyle = "#bae6fd";
     ctx.font = '800 13px "JetBrains Mono", monospace';
-    ctx.fillText(dwgNoFull + "  |  " + meta.sheetIndex, W - inM - 16, inM + 2 + hdrH * 0.5);
+    ctx.fillText(meta.dwgNo + "  |  " + meta.sheetIndex, W - inM - 16, inM + 2 + hdrH * 0.5);
     ctx.textAlign = "left";
 
     // Bottom-Right Authentic Vietnamese Engineering Title Block (Khung Tên Bản Vẽ TCVN)
@@ -402,33 +374,16 @@
       ctx.beginPath(); ctx.moveTo(bx, r3); ctx.lineTo(bx, tbY + tbH); ctx.stroke();
     });
 
-    // Left brand/consultant stamp strip (supports Custom Consultant Logo & Firm Name!)
-    if (brandLogo) {
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(tbX + 1, tbY + 1, 110, 32);
-      drawContain(ctx, brandLogo, tbX + 2, tbY + 2, 108, 30, 2);
-      ctx.textAlign = "center";
-    } else if (brand && brand.company && brand.company.trim()) {
-      ctx.fillStyle = "#0f2744";
-      ctx.fillRect(tbX + 1, tbY + 1, 110, 32);
-      ctx.fillStyle = "#38bdf8";
-      ctx.font = '900 9.5px "JetBrains Mono", monospace';
-      ctx.textAlign = "center";
-      ctx.fillText(wrapLines(ctx, brand.company.trim().toUpperCase(), 102, 1)[0], tbX + 56, tbY + 13);
-      ctx.fillStyle = "#e2e8f0";
-      ctx.font = '700 8px "Inter", system-ui, sans-serif';
-      ctx.fillText(wrapLines(ctx, (brand.subtitle || "CONSULTING").trim().toUpperCase(), 102, 1)[0], tbX + 56, tbY + 25);
-    } else {
-      ctx.fillStyle = "#0f2744";
-      ctx.fillRect(tbX + 1, tbY + 1, 110, 32);
-      ctx.fillStyle = "#38bdf8";
-      ctx.font = '900 11px "JetBrains Mono", monospace';
-      ctx.textAlign = "center";
-      ctx.fillText("WATERTECH", tbX + 56, tbY + 13);
-      ctx.fillStyle = "#e2e8f0";
-      ctx.font = '700 8.5px "Inter", system-ui, sans-serif';
-      ctx.fillText("CAD STUDIO", tbX + 56, tbY + 25);
-    }
+    // Left brand/consultant stamp strip
+    ctx.fillStyle = "#0f2744";
+    ctx.fillRect(tbX + 1, tbY + 1, 110, 32);
+    ctx.fillStyle = "#38bdf8";
+    ctx.font = '900 11px "JetBrains Mono", monospace';
+    ctx.textAlign = "center";
+    ctx.fillText("WATERTECH", tbX + 56, tbY + 13);
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = '700 8.5px "Inter", system-ui, sans-serif';
+    ctx.fillText("CAD STUDIO", tbX + 56, tbY + 25);
 
     ctx.fillStyle = "#334155";
     ctx.font = '800 9.5px "Inter", system-ui, sans-serif';
@@ -455,7 +410,7 @@
     var cells = [
       { x: tbX, w: 120, k: "TỶ LỆ", v: meta.scale || "1:100 / NTS" },
       { x: tbX + 120, w: 120, k: "NGÀY LẬP", v: dateStr() },
-      { x: tbX + 240, w: 170, k: "KÝ HIỆU BẢN VẼ", v: dwgNoFull, hi: true },
+      { x: tbX + 240, w: 170, k: "KÝ HIỆU BẢN VẼ", v: meta.dwgNo || "XLNT-01", hi: true },
       { x: tbX + 410, w: 130, k: "KHỔ / TỜ", v: "A3 · " + (meta.sheetIndex || "01/08") }
     ];
     cells.forEach(function (ce) {
@@ -495,11 +450,6 @@
     });
 
     var sBoxW = (tbX - 8 - sigSplit) / 3;
-    var sigNames = [
-      brand && brand.leadEng ? brand.leadEng.trim() : "",
-      brand && brand.designer ? brand.designer.trim() : "",
-      brand && brand.checker ? brand.checker.trim() : ""
-    ];
     ["CHỦ TRÌ THIẾT KẾ", "THIẾT KẾ / LẬP", "KIỂM TRA / THẨM TRA"].forEach(function (lbl, si) {
       var sx = sigSplit + si * sBoxW;
       if (si > 0) {
@@ -509,11 +459,6 @@
       ctx.font = '800 9.5px "Inter", system-ui, sans-serif';
       ctx.textAlign = "center";
       ctx.fillText(lbl, sx + sBoxW * 0.5, tbY + 18);
-      if (sigNames[si]) {
-        ctx.fillStyle = "#0f172a";
-        ctx.font = '800 10.5px "Inter", system-ui, sans-serif';
-        ctx.fillText(wrapLines(ctx, sigNames[si], sBoxW - 10, 1)[0], sx + sBoxW * 0.5, tbY + tbH - 36);
-      }
       ctx.fillStyle = "#94a3b8";
       ctx.font = '600 9px "Inter", system-ui, sans-serif';
       ctx.fillText("(Ký & ghi rõ họ tên)", sx + sBoxW * 0.5, tbY + tbH - 18);
@@ -1091,8 +1036,6 @@
 
   /* ── Build Complete 8-Sheet Framed Multi-Discipline PDF Drawing Package ── */
   async function renderAllDossierSheets(snap, boq) {
-    __activeBrand = readConsultantBrand();
-    __activeBrandLogo = (__activeBrand && __activeBrand.logoDataUrl) ? await loadImg(__activeBrand.logoDataUrl) : null;
     var bridge = window.__wtStudioBridge;
     var imgHero = null, imgCivil = null, imgProc = null, imgMe = null, imgElec = null;
 

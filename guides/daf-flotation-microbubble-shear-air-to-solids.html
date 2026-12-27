@@ -7,6 +7,9 @@
   <meta name="color-scheme" content="dark light" />
   <title>DAF Dissolved Air Flotation Troubleshooting: Fixing Weak Float, Shear &amp; Low A/S Ratio | WaterTech Explained</title>
   <link rel="canonical" href="https://watertechexplained.tech/guides/daf-flotation-microbubble-shear-air-to-solids.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/guides/daf-flotation-microbubble-shear-air-to-solids.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/guides/es/daf-flotation-microbubble-shear-air-to-solids.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/guides/daf-flotation-microbubble-shear-air-to-solids.html" />
   <meta name="description" content="Diagnose why DAF tanks fail on seafood, dairy, and slaughterhouse wastewater: maintain 4.5–6.0 bar saturator pressure, 20–40% recycle, 30–60 µm microbubbles, and right A/S ratio." />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="WaterTech Explained" />
@@ -24,7 +27,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <script src="../assets/theme.js?v=10"></script>
   <link rel="stylesheet" href="../tools/calc_common.css?v=3" />
-  <link rel="stylesheet" href="guides_common.css?v=2" />
+  <link rel="stylesheet" href="guides_common.css?v=3" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "name": "DAF Dissolved Air Flotation Troubleshooting: Fixing Weak Float, Shear & Low A/S Ratio", "description": "Diagnose why DAF tanks fail on seafood, dairy, and slaughterhouse wastewater: maintain 4.5–6.0 bar saturator pressure, 20–40% recycle, 30–60 µm microbubbles, and right A/S ratio.", "url": "https://watertechexplained.tech/guides/daf-flotation-microbubble-shear-air-to-solids.html", "step": [{"@type": "HowToStep", "position": 1, "name": "Perform the Clear-Beaker 'Milky Cloud' Test on Recycle Water", "text": "Sample right after the pressure-release nozzle: good whitewater looks like opaque milk and clears slowly from the bottom up in 45–60s (30–60 µm bubbles). Large rising fizz bubbles (> 200 µm) mean low pressure or worn release valves!"}, {"@type": "HowToStep", "position": 2, "name": "Check Saturator Pressure (4.5–6.0 bar) & Air-Water Level", "text": "If saturator pressure falls below 4.0 bar, Henry's Law cuts dissolved air sharply. Verify compressed air supply is oil-free and saturator level stays at 40–60% (flooded vessel = zero air dissolution!)."}, {"@type": "HowToStep", "position": 3, "name": "Audit Air-to-Solids Ratio (A/S) & Recycle Flow", "text": "High TSS/FOG industrial streams (> 1,500 mg/L) starve for bubbles at 15% recycle. Raise clean-effluent recycle to 30–40% (never pressurize raw dirty influent, which clogs nozzles and shreds flocs!)."}, {"@type": "HowToStep", "position": 4, "name": "Verify Coagulation/Flocculation Pipe-Flocculator pH & Polymer", "text": "Emulsified oils will NOT float with air alone! Crack the emulsion with PAC/FeCl₃ at pH 6.0–7.0 followed by polymer in a plug-flow pipe flocculator (3–5 min) before the DAF contact zone."}, {"@type": "HowToStep", "position": 5, "name": "Tune Surface Skimmer Speed (Avoid Pushing Float Back Down)", "text": "Running scraper flights too fast shears the float blanket and drags solids back into the subnatant. Set intermittent skimming to yield thick 3–5% DS float sludge."}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Troubleshooting Guides", "item": "https://watertechexplained.tech/guides/"}, {"@type": "ListItem", "position": 3, "name": "DAF Dissolved Air Flotation Troubleshooting: Fixing Weak Float, Shear & Low A/S Ratio", "item": "https://watertechexplained.tech/guides/daf-flotation-microbubble-shear-air-to-solids.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why do 30–60 µm microbubbles work so much better than coarse air bubbles?", "acceptedAnswer": {"@type": "Answer", "text": "Microbubbles rise slowly without turbulence, attach smoothly onto hydrophobic oil/floc surfaces, and have ~100× higher surface-area-to-volume ratio than 1 mm bubbles."}}, {"@type": "Question", "name": "Does warmer wastewater (> 35°C) hurt DAF performance?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — air solubility drops with temperature (Henry's Law), requiring slightly higher saturator pressure (5.5–6.0 bar) or higher recycle %."}}, {"@type": "Question", "name": "What solids concentration does DAF float typically achieve?", "acceptedAnswer": {"@type": "Answer", "text": "3% to 5% dry solids (compared to 0.5–1.0% in gravity settlers), saving huge volume in sludge thickening and dewatering."}}]}]}</script>
 </head>
 <body class="guides-page guides-detail" data-default-lang="en" data-guide-slug="daf-flotation-microbubble-shear-air-to-solids">
@@ -32,192 +35,191 @@
   <div class="topbar-inner">
     <div class="tb-group">
       <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
-      <a class="tb-pill" href="index.html"><span class="t-en">← All 29 Playbooks</span><span class="t-vi">← Tất cả 30 Cẩm nang</span></a>
-      <a class="tb-pill" href="../tools/index.html"><span class="t-en">🧮 30 Calculators</span><span class="t-vi">🧮 31 Công cụ tính</span></a>
-      <a class="tb-pill" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+      <a class="tb-pill" href="index.html"><span class="t-en" data-i18n="back_guides">← All 29 Playbooks</span><span class="t-vi">← Tất cả 30 Cẩm nang</span></a>
+      <a class="tb-pill" href="../tools/index.html"><span class="t-en" data-i18n="nav_calcs">🧮 30 Calculators</span><span class="t-vi">🧮 31 Công cụ tính</span></a>
+      <a class="tb-pill" href="../study_pack.html"><span class="t-en" data-i18n="nav_study">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
     </div>
     <div class="tb-group">
-      <button type="button" class="tb-pill" data-set-lang="en">EN</button>
-      <button type="button" class="tb-pill" data-set-lang="vi">VI</button>
-      <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
-      <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en" data-i18n="nav_theme">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
+      <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en" data-i18n="nav_builder">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
     </div>
   </div>
 </header>
 <main class="container">
   <nav class="breadcrumbs" aria-label="Breadcrumb">
-    <a href="../index.html"><span class="t-en">Home</span><span class="t-vi">Trang chủ</span></a> <span aria-hidden="true">/</span>
-    <a href="index.html"><span class="t-en">Troubleshooting Playbooks</span><span class="t-vi">Cẩm nang Xử lý Sự cố</span></a> <span aria-hidden="true">/</span>
-    <span><span class="t-en">PHYS-CHEM &amp; FOG REMOVAL</span><span class="t-vi">TUYỂN NỔI SIÊU VI BỌT DAF</span></span>
+    <a href="../index.html"><span class="t-en" data-i18n="crumb_home">Home</span><span class="t-vi">Trang chủ</span></a> <span aria-hidden="true">/</span>
+    <a href="index.html"><span class="t-en" data-i18n="crumb_guides">Troubleshooting Playbooks</span><span class="t-vi">Cẩm nang Xử lý Sự cố</span></a> <span aria-hidden="true">/</span>
+    <span><span class="t-en" data-g-detail="crumb_cat">PHYS-CHEM &amp; FOG REMOVAL</span><span class="t-vi">TUYỂN NỔI SIÊU VI BỌT DAF</span></span>
   </nav>
 
   <section class="hero-card">
-    <div class="hero-badge"><span class="t-en">● FIELD ENGINEERING PLAYBOOK · PHYS-CHEM &amp; FOG REMOVAL</span><span class="t-vi">● CẨM NANG KỸ THUẬT THỰC CHIẾN · TUYỂN NỔI SIÊU VI BỌT DAF</span></div>
-    <h1><span class="t-en">DAF Dissolved Air Flotation Troubleshooting: Fixing Weak Float, Shear &amp; Low A/S Ratio</span><span class="t-vi">Xử Lý Sự Cố Tuyển Nổi DAF: Bọt To Phá Bông, Thiếu Tỷ Lệ Khí/Rắn (A/S) &amp; Trôi Dầu Mỡ</span></h1>
-    <p class="hero-sub"><span class="t-en">Diagnose why DAF tanks fail on seafood, dairy, and slaughterhouse wastewater: maintain 4.5–6.0 bar saturator pressure, 20–40% recycle, 30–60 µm microbubbles, and right A/S ratio.</span><span class="t-vi">Chẩn đoán lý do bể tuyển nổi DAF xử lý kém nước thải thủy sản, sữa, giết mổ: giữ áp bồn bão hòa 4,5–6,0 bar, hồi lưu 20–40%, kích thước bọt 30–60 µm và tỷ lệ khí/rắn A/S chuẩn.</span></p>
+    <div class="hero-badge"><span class="t-en" data-g-detail="badge">● FIELD ENGINEERING PLAYBOOK · PHYS-CHEM &amp; FOG REMOVAL</span><span class="t-vi">● CẨM NANG KỸ THUẬT THỰC CHIẾN · TUYỂN NỔI SIÊU VI BỌT DAF</span></div>
+    <h1><span class="t-en" data-g-detail="title">DAF Dissolved Air Flotation Troubleshooting: Fixing Weak Float, Shear &amp; Low A/S Ratio</span><span class="t-vi">Xử Lý Sự Cố Tuyển Nổi DAF: Bọt To Phá Bông, Thiếu Tỷ Lệ Khí/Rắn (A/S) &amp; Trôi Dầu Mỡ</span></h1>
+    <p class="hero-sub"><span class="t-en" data-g-detail="desc">Diagnose why DAF tanks fail on seafood, dairy, and slaughterhouse wastewater: maintain 4.5–6.0 bar saturator pressure, 20–40% recycle, 30–60 µm microbubbles, and right A/S ratio.</span><span class="t-vi">Chẩn đoán lý do bể tuyển nổi DAF xử lý kém nước thải thủy sản, sữa, giết mổ: giữ áp bồn bão hòa 4,5–6,0 bar, hồi lưu 20–40%, kích thước bọt 30–60 µm và tỷ lệ khí/rắn A/S chuẩn.</span></p>
     <div class="guide-kpi-grid"><div class="guide-kpi">
-  <div class="guide-kpi-lbl"><span class="t-en">Saturator Press.</span><span class="t-vi">Áp suất bồn bão hòa</span></div>
+  <div class="guide-kpi-lbl"><span class="t-en" data-g-detail="kpi_0">Saturator Press.</span><span class="t-vi">Áp suất bồn bão hòa</span></div>
   <div class="guide-kpi-val">4.5 – 6.0 bar</div>
 </div>
 <div class="guide-kpi">
-  <div class="guide-kpi-lbl"><span class="t-en">Microbubble Size</span><span class="t-vi">Bọt trắng sữa chuẩn</span></div>
+  <div class="guide-kpi-lbl"><span class="t-en" data-g-detail="kpi_1">Microbubble Size</span><span class="t-vi">Bọt trắng sữa chuẩn</span></div>
   <div class="guide-kpi-val">30 – 60 µm (Milky)</div>
 </div>
 <div class="guide-kpi">
-  <div class="guide-kpi-lbl"><span class="t-en">A/S Ratio</span><span class="t-vi">Tỷ lệ Khí / Chất rắn</span></div>
+  <div class="guide-kpi-lbl"><span class="t-en" data-g-detail="kpi_2">A/S Ratio</span><span class="t-vi">Tỷ lệ Khí / Chất rắn</span></div>
   <div class="guide-kpi-val">0.02 – 0.06 kg/kg</div>
 </div>
 <div class="guide-kpi">
-  <div class="guide-kpi-lbl"><span class="t-en">Recycle Ratio</span><span class="t-vi">Hồi lưu nước trong</span></div>
+  <div class="guide-kpi-lbl"><span class="t-en" data-g-detail="kpi_3">Recycle Ratio</span><span class="t-vi">Hồi lưu nước trong</span></div>
   <div class="guide-kpi-val">20% – 40% Q</div>
 </div></div>
     <nav class="guide-toc" aria-label="Quick section jump">
-      <a href="#sec-checklist"><span class="t-en">✅ 5-Step Checklist</span><span class="t-vi">✅ Checklist 5 Bước</span></a>
-      <a href="#sec-matrix"><span class="t-en">🔎 Diagnostic Matrix</span><span class="t-vi">🔎 Ma Trận Chẩn Đoán</span></a>
-      <a href="#sec-case"><span class="t-en">📋 Worked Case Study</span><span class="t-vi">📋 Công Trình Thực Tế</span></a>
-      <a href="#sec-faq"><span class="t-en">❓ Field &amp; Exam FAQs</span><span class="t-vi">❓ Câu Hỏi Thường Gặp</span></a>
-      <a href="../simulations/daf_flotation_lab.html"><span class="t-en">▶ Launch 60fps Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a href="#sec-checklist"><span class="t-en" data-i18n="toc_checklist">✅ 5-Step Checklist</span><span class="t-vi">✅ Checklist 5 Bước</span></a>
+      <a href="#sec-matrix"><span class="t-en" data-i18n="toc_matrix">🔎 Diagnostic Matrix</span><span class="t-vi">🔎 Ma Trận Chẩn Đoán</span></a>
+      <a href="#sec-case"><span class="t-en" data-i18n="toc_case">📋 Worked Case Study</span><span class="t-vi">📋 Công Trình Thực Tế</span></a>
+      <a href="#sec-faq"><span class="t-en" data-i18n="toc_faq">❓ Field &amp; Exam FAQs</span><span class="t-vi">❓ Câu Hỏi Thường Gặp</span></a>
+      <a href="../simulations/daf_flotation_lab.html"><span class="t-en" data-i18n="toc_lab">▶ Launch 60fps Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
     </nav>
   </section>
 
   <section class="content-section" id="sec-checklist">
     <div class="checklist-head">
-      <h2 style="margin:0;"><span class="t-en">✅ Interactive 5-Step Field Diagnostic Checklist</span><span class="t-vi">✅ Checklist 5 Bước Chẩn Đoán &amp; Khắc Phục Ngoài Trạm</span></h2>
+      <h2 style="margin:0;"><span class="t-en" data-i18n="checklist_h2">✅ Interactive 5-Step Field Diagnostic Checklist</span><span class="t-vi">✅ Checklist 5 Bước Chẩn Đoán &amp; Khắc Phục Ngoài Trạm</span></h2>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <span id="guide-chk-count" style="font:700 12.5px var(--mono);color:var(--ok);">0 / 5</span>
-        <button type="button" class="btn-sec" id="guide-chk-reset" style="min-height:36px;padding:5px 11px;font-size:12px;"><span class="t-en">↺ Reset</span><span class="t-vi">↺ Làm lại</span></button>
+        <button type="button" class="btn-sec" id="guide-chk-reset" style="min-height:36px;padding:5px 11px;font-size:12px;"><span class="t-en" data-i18n="checklist_reset">↺ Reset</span><span class="t-vi">↺ Làm lại</span></button>
       </div>
     </div>
     <progress class="guide-prog" id="guide-chk-prog" max="5" value="0" aria-label="Troubleshooting checklist progress"></progress>
     <div class="step-list"><label class="step-item" for="step-1">
   <input class="step-chk" type="checkbox" id="step-1" />
   <div>
-    <div class="step-title"><span class="step-num">1</span><span class="t-en">Perform the Clear-Beaker &#x27;Milky Cloud&#x27; Test on Recycle Water</span><span class="t-vi">Thử cốc &#x27;Mây Trắng Sữa&#x27; kiểm tra kích thước siêu vi bọt</span></div>
-    <p class="step-desc"><span class="t-en">Sample right after the pressure-release nozzle: good whitewater looks like opaque milk and clears slowly from the bottom up in 45–60s (30–60 µm bubbles). Large rising fizz bubbles (&gt; 200 µm) mean low pressure or worn release valves!</span><span class="t-vi">Hứng cốc nước ngay sau van giảm áp: nước bão hòa chuẩn phải đục trắng như sữa và trong dần từ đáy lên trong 45–60 giây (bọt 30–60 µm). Nếu nổi bọt khí lớn sôi lục bục (&gt; 200 µm) là do tụt áp hoặc hỏng van giảm áp!</span></p>
+    <div class="step-title"><span class="step-num">1</span><span class="t-en" data-g-detail="step_t_0">Perform the Clear-Beaker &#x27;Milky Cloud&#x27; Test on Recycle Water</span><span class="t-vi">Thử cốc &#x27;Mây Trắng Sữa&#x27; kiểm tra kích thước siêu vi bọt</span></div>
+    <p class="step-desc"><span class="t-en" data-g-detail="step_d_0">Sample right after the pressure-release nozzle: good whitewater looks like opaque milk and clears slowly from the bottom up in 45–60s (30–60 µm bubbles). Large rising fizz bubbles (&gt; 200 µm) mean low pressure or worn release valves!</span><span class="t-vi">Hứng cốc nước ngay sau van giảm áp: nước bão hòa chuẩn phải đục trắng như sữa và trong dần từ đáy lên trong 45–60 giây (bọt 30–60 µm). Nếu nổi bọt khí lớn sôi lục bục (&gt; 200 µm) là do tụt áp hoặc hỏng van giảm áp!</span></p>
   </div>
 </label>
 <label class="step-item" for="step-2">
   <input class="step-chk" type="checkbox" id="step-2" />
   <div>
-    <div class="step-title"><span class="step-num">2</span><span class="t-en">Check Saturator Pressure (4.5–6.0 bar) &amp; Air-Water Level</span><span class="t-vi">Kiểm tra áp suất bồn bão hòa (4,5–6,0 bar) &amp; mực nước trong bồn</span></div>
-    <p class="step-desc"><span class="t-en">If saturator pressure falls below 4.0 bar, Henry&#x27;s Law cuts dissolved air sharply. Verify compressed air supply is oil-free and saturator level stays at 40–60% (flooded vessel = zero air dissolution!).</span><span class="t-vi">Áp suất tụt dưới 4,0 bar làm lượng khí hòa tan theo định luật Henry giảm mạnh. Kiểm tra kính thủy mực nước bồn bão hòa ở 40–60% (đầy ngập nước = không hòa tan được khí!).</span></p>
+    <div class="step-title"><span class="step-num">2</span><span class="t-en" data-g-detail="step_t_1">Check Saturator Pressure (4.5–6.0 bar) &amp; Air-Water Level</span><span class="t-vi">Kiểm tra áp suất bồn bão hòa (4,5–6,0 bar) &amp; mực nước trong bồn</span></div>
+    <p class="step-desc"><span class="t-en" data-g-detail="step_d_1">If saturator pressure falls below 4.0 bar, Henry&#x27;s Law cuts dissolved air sharply. Verify compressed air supply is oil-free and saturator level stays at 40–60% (flooded vessel = zero air dissolution!).</span><span class="t-vi">Áp suất tụt dưới 4,0 bar làm lượng khí hòa tan theo định luật Henry giảm mạnh. Kiểm tra kính thủy mực nước bồn bão hòa ở 40–60% (đầy ngập nước = không hòa tan được khí!).</span></p>
   </div>
 </label>
 <label class="step-item" for="step-3">
   <input class="step-chk" type="checkbox" id="step-3" />
   <div>
-    <div class="step-title"><span class="step-num">3</span><span class="t-en">Audit Air-to-Solids Ratio (A/S) &amp; Recycle Flow</span><span class="t-vi">Tính lại tỷ lệ Khí/Rắn (A/S) &amp; tỷ lệ hồi lưu nước trong</span></div>
-    <p class="step-desc"><span class="t-en">High TSS/FOG industrial streams (&gt; 1,500 mg/L) starve for bubbles at 15% recycle. Raise clean-effluent recycle to 30–40% (never pressurize raw dirty influent, which clogs nozzles and shreds flocs!).</span><span class="t-vi">Nước thải thủy sản/sữa có TSS+FOG &gt; 1.500 mg/L bị thiếu bọt nếu chỉ hồi lưu 15%. Tăng hồi lưu nước trong lên 30–40% (tuyệt đối không bơm nước thô bẩn qua bơm cao áp kẻo nghẹt vòi phun và xé nát bông!).</span></p>
+    <div class="step-title"><span class="step-num">3</span><span class="t-en" data-g-detail="step_t_2">Audit Air-to-Solids Ratio (A/S) &amp; Recycle Flow</span><span class="t-vi">Tính lại tỷ lệ Khí/Rắn (A/S) &amp; tỷ lệ hồi lưu nước trong</span></div>
+    <p class="step-desc"><span class="t-en" data-g-detail="step_d_2">High TSS/FOG industrial streams (&gt; 1,500 mg/L) starve for bubbles at 15% recycle. Raise clean-effluent recycle to 30–40% (never pressurize raw dirty influent, which clogs nozzles and shreds flocs!).</span><span class="t-vi">Nước thải thủy sản/sữa có TSS+FOG &gt; 1.500 mg/L bị thiếu bọt nếu chỉ hồi lưu 15%. Tăng hồi lưu nước trong lên 30–40% (tuyệt đối không bơm nước thô bẩn qua bơm cao áp kẻo nghẹt vòi phun và xé nát bông!).</span></p>
   </div>
 </label>
 <label class="step-item" for="step-4">
   <input class="step-chk" type="checkbox" id="step-4" />
   <div>
-    <div class="step-title"><span class="step-num">4</span><span class="t-en">Verify Coagulation/Flocculation Pipe-Flocculator pH &amp; Polymer</span><span class="t-vi">Phá nhũ tương dầu mỡ bằng ống tạo bông PAC + Polymer</span></div>
-    <p class="step-desc"><span class="t-en">Emulsified oils will NOT float with air alone! Crack the emulsion with PAC/FeCl₃ at pH 6.0–7.0 followed by polymer in a plug-flow pipe flocculator (3–5 min) before the DAF contact zone.</span><span class="t-vi">Dầu mỡ nhũ tương không thể tự nổi nếu chỉ dùng bọt khí! Phải phá nhũ bằng PAC/FeCl₃ ở pH 6,0–7,0 và tạo bông bằng Polymer trong ống zích-zắc (3–5 phút) trước ngăn tiếp xúc DAF.</span></p>
+    <div class="step-title"><span class="step-num">4</span><span class="t-en" data-g-detail="step_t_3">Verify Coagulation/Flocculation Pipe-Flocculator pH &amp; Polymer</span><span class="t-vi">Phá nhũ tương dầu mỡ bằng ống tạo bông PAC + Polymer</span></div>
+    <p class="step-desc"><span class="t-en" data-g-detail="step_d_3">Emulsified oils will NOT float with air alone! Crack the emulsion with PAC/FeCl₃ at pH 6.0–7.0 followed by polymer in a plug-flow pipe flocculator (3–5 min) before the DAF contact zone.</span><span class="t-vi">Dầu mỡ nhũ tương không thể tự nổi nếu chỉ dùng bọt khí! Phải phá nhũ bằng PAC/FeCl₃ ở pH 6,0–7,0 và tạo bông bằng Polymer trong ống zích-zắc (3–5 phút) trước ngăn tiếp xúc DAF.</span></p>
   </div>
 </label>
 <label class="step-item" for="step-5">
   <input class="step-chk" type="checkbox" id="step-5" />
   <div>
-    <div class="step-title"><span class="step-num">5</span><span class="t-en">Tune Surface Skimmer Speed (Avoid Pushing Float Back Down)</span><span class="t-vi">Chỉnh tốc độ gạt váng bề mặt hợp lý</span></div>
-    <p class="step-desc"><span class="t-en">Running scraper flights too fast shears the float blanket and drags solids back into the subnatant. Set intermittent skimming to yield thick 3–5% DS float sludge.</span><span class="t-vi">Thanh gạt chạy quá nhanh đánh vỡ lớp váng bọt làm cặn chìm ngược xuống nước trong. Cài đặt gạt gián đoạn để thu váng đặc 3–5% chất khô.</span></p>
+    <div class="step-title"><span class="step-num">5</span><span class="t-en" data-g-detail="step_t_4">Tune Surface Skimmer Speed (Avoid Pushing Float Back Down)</span><span class="t-vi">Chỉnh tốc độ gạt váng bề mặt hợp lý</span></div>
+    <p class="step-desc"><span class="t-en" data-g-detail="step_d_4">Running scraper flights too fast shears the float blanket and drags solids back into the subnatant. Set intermittent skimming to yield thick 3–5% DS float sludge.</span><span class="t-vi">Thanh gạt chạy quá nhanh đánh vỡ lớp váng bọt làm cặn chìm ngược xuống nước trong. Cài đặt gạt gián đoạn để thu váng đặc 3–5% chất khô.</span></p>
   </div>
 </label></div>
   </section>
 
   <section class="cta-strip">
     <div>
-      <h3><span class="t-en">🎬 Test This Exact Failure Mode Live at 60fps &amp; Run the Math</span><span class="t-vi">🎬 Tự Tay Kéo Thanh Trượt Mô Phỏng 60fps &amp; Bấm Máy Tính Ngay</span></h3>
-      <p><span class="t-en">Simulate the physics inside <strong>Lab #15: DAF Flotation, Microbubbles &amp; A/S Ratio</strong> and verify your plant numbers using <strong>DAF Air-to-Solids (A/S) &amp; Recycle Calculator</strong> — 100% free, zero signup.</span><span class="t-vi">Trực quan hóa sự cố ngay trong <strong>Lab #15: Tuyển nổi DAF 5-Bar, Bọt siêu mịn &amp; Tỷ lệ A/S</strong> và tính số liệu thực tế tại <strong>Công cụ tính Tỷ lệ Khí/Rắn (A/S) &amp; Hồi lưu DAF</strong> — miễn phí 100%.</span></p>
+      <h3><span class="t-en" data-i18n="cta_detail_h3">🎬 Test This Exact Failure Mode Live at 60fps &amp; Run the Math</span><span class="t-vi">🎬 Tự Tay Kéo Thanh Trượt Mô Phỏng 60fps &amp; Bấm Máy Tính Ngay</span></h3>
+      <p><span class="t-en" data-g-detail="cta_p">Simulate the physics inside <strong>Lab #15: DAF Flotation, Microbubbles &amp; A/S Ratio</strong> and verify your plant numbers using <strong>DAF Air-to-Solids (A/S) &amp; Recycle Calculator</strong> — 100% free, zero signup.</span><span class="t-vi">Trực quan hóa sự cố ngay trong <strong>Lab #15: Tuyển nổi DAF 5-Bar, Bọt siêu mịn &amp; Tỷ lệ A/S</strong> và tính số liệu thực tế tại <strong>Công cụ tính Tỷ lệ Khí/Rắn (A/S) &amp; Hồi lưu DAF</strong> — miễn phí 100%.</span></p>
     </div>
     <div class="cta-actions">
-      <a class="cta-btn" href="../simulations/daf_flotation_lab.html"><span class="t-en">▶ Open 60fps Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
-      <a class="cta-btn gold" href="../tools/daf-air-to-solids-ratio-recycle-calculator.html"><span class="t-en">🧮 Open Calculator</span><span class="t-vi">🧮 Mở Máy Tính</span></a>
-      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+      <a class="cta-btn" href="../simulations/daf_flotation_lab.html"><span class="t-en" data-i18n="btn_open_lab">▶ Open 60fps Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a class="cta-btn gold" href="../tools/daf-air-to-solids-ratio-recycle-calculator.html"><span class="t-en" data-i18n="btn_open_calc">🧮 Open Calculator</span><span class="t-vi">🧮 Mở Máy Tính</span></a>
+      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en" data-i18n="btn_study">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
     </div>
   </section>
 
   <section class="content-section" id="sec-matrix">
-    <h2><span class="t-en">🔎 Rapid Symptom → Root Cause → Action Matrix</span><span class="t-vi">🔎 Bảng Tra Nhanh: Hiện Tượng → Nguyên Nhân → Cách Xử Lý</span></h2>
+    <h2><span class="t-en" data-i18n="matrix_h2">🔎 Rapid Symptom → Root Cause → Action Matrix</span><span class="t-vi">🔎 Bảng Tra Nhanh: Hiện Tượng → Nguyên Nhân → Cách Xử Lý</span></h2>
     <div tabindex="0" role="region" aria-labelledby="diag-mat-cap" class="table-wrapper">
       <table class="wt-table">
-        <caption id="diag-mat-cap"><span class="t-en">Field Diagnostic Matrix (Verified Engineering Criteria)</span><span class="t-vi">Ma trận chẩn đoán sự cố hiện trường (Chuẩn giáo trình &amp; vận hành thực tế)</span></caption>
+        <caption id="diag-mat-cap"><span class="t-en" data-i18n="matrix_cap">Field Diagnostic Matrix (Verified Engineering Criteria)</span><span class="t-vi">Ma trận chẩn đoán sự cố hiện trường (Chuẩn giáo trình &amp; vận hành thực tế)</span></caption>
         <thead>
           <tr>
-            <th><span class="t-en">Observed Symptom</span><span class="t-vi">Hiện tượng quan sát</span></th>
-            <th><span class="t-en">Primary Root Cause</span><span class="t-vi">Nguyên nhân gốc rễ</span></th>
-            <th><span class="t-en">Verified Corrective Action</span><span class="t-vi">Biện pháp khắc phục chuẩn</span></th>
+            <th><span class="t-en" data-i18n="th_sym">Observed Symptom</span><span class="t-vi">Hiện tượng quan sát</span></th>
+            <th><span class="t-en" data-i18n="th_cause">Primary Root Cause</span><span class="t-vi">Nguyên nhân gốc rễ</span></th>
+            <th><span class="t-en" data-i18n="th_fix">Verified Corrective Action</span><span class="t-vi">Biện pháp khắc phục chuẩn</span></th>
           </tr>
         </thead>
         <tbody><tr>
-  <th><span class="t-en">Large boiling bubbles tearing flocs apart</span><span class="t-vi">Bọt khí to sôi mạnh làm vỡ nát bông cặn</span></th>
-  <td data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en">Worn release nozzle or saturator pressure &lt; 3.5 bar</span><span class="t-vi">Vòi giải áp bị mòn hoặc áp suất bồn bão hòa &lt; 3.5 bar</span></td>
-  <td data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en">Rebuild release valves; restore 5.0–5.5 bar pressure</span><span class="t-vi">Phục hồi/thay mới van giải áp; khôi phục áp suất 5.0–5.5 bar</span></td>
+  <th><span class="t-en" data-g-detail="mat_s_0">Large boiling bubbles tearing flocs apart</span><span class="t-vi">Bọt khí to sôi mạnh làm vỡ nát bông cặn</span></th>
+  <td data-col-kind="cause" data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en" data-g-detail="mat_c_0">Worn release nozzle or saturator pressure &lt; 3.5 bar</span><span class="t-vi">Vòi giải áp bị mòn hoặc áp suất bồn bão hòa &lt; 3.5 bar</span></td>
+  <td data-col-kind="fix" data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en" data-g-detail="mat_f_0">Rebuild release valves; restore 5.0–5.5 bar pressure</span><span class="t-vi">Phục hồi/thay mới van giải áp; khôi phục áp suất 5.0–5.5 bar</span></td>
 </tr>
 <tr>
-  <th><span class="t-en">Whitewater is crystal clear (no milk cloud)</span><span class="t-vi">Nước trắng hoàn toàn trong suốt (không có màn bọt mịn trắng đục như sữa)</span></th>
-  <td data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en">Air compressor off or saturator tank flooded</span><span class="t-vi">Máy nén khí đã tắt hoặc bồn bão hòa khí bị ngập nước</span></td>
-  <td data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en">Check air check-valve, solenoid &amp; level controller</span><span class="t-vi">Kiểm tra van một chiều đường khí, van điện từ và bộ điều khiển mực nước</span></td>
+  <th><span class="t-en" data-g-detail="mat_s_1">Whitewater is crystal clear (no milk cloud)</span><span class="t-vi">Nước trắng hoàn toàn trong suốt (không có màn bọt mịn trắng đục như sữa)</span></th>
+  <td data-col-kind="cause" data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en" data-g-detail="mat_c_1">Air compressor off or saturator tank flooded</span><span class="t-vi">Máy nén khí đã tắt hoặc bồn bão hòa khí bị ngập nước</span></td>
+  <td data-col-kind="fix" data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en" data-g-detail="mat_f_1">Check air check-valve, solenoid &amp; level controller</span><span class="t-vi">Kiểm tra van một chiều đường khí, van điện từ và bộ điều khiển mực nước</span></td>
 </tr>
 <tr>
-  <th><span class="t-en">Subnatant stays cloudy with emulsified fat</span><span class="t-vi">Nước sau tuyển nổi vẫn đục do dầu mỡ nhũ tương hóa</span></th>
-  <td data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en">Under-dosed coagulant or wrong pH</span><span class="t-vi">Thiếu liều lượng chất keo tụ hoặc sai ngưỡng pH</span></td>
-  <td data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en">Run Jar Test with PAC/FeCl₃ + anionic polymer</span><span class="t-vi">Chạy thí nghiệm Jar Test với PAC/FeCl₃ kết hợp polymer anion</span></td>
+  <th><span class="t-en" data-g-detail="mat_s_2">Subnatant stays cloudy with emulsified fat</span><span class="t-vi">Nước sau tuyển nổi vẫn đục do dầu mỡ nhũ tương hóa</span></th>
+  <td data-col-kind="cause" data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en" data-g-detail="mat_c_2">Under-dosed coagulant or wrong pH</span><span class="t-vi">Thiếu liều lượng chất keo tụ hoặc sai ngưỡng pH</span></td>
+  <td data-col-kind="fix" data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en" data-g-detail="mat_f_2">Run Jar Test with PAC/FeCl₃ + anionic polymer</span><span class="t-vi">Chạy thí nghiệm Jar Test với PAC/FeCl₃ kết hợp polymer anion</span></td>
 </tr>
 <tr>
-  <th><span class="t-en">Thick float sinks back down in tank</span><span class="t-vi">Lớp váng nổi dày bị chìm ngược trở lại đáy bể</span></th>
-  <td data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en">Skimmer too slow or A/S ratio &lt; 0.015</span><span class="t-vi">Thanh gạt váng chạy quá chậm hoặc tỷ lệ A/S &lt; 0.015</span></td>
-  <td data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en">Increase recycle ratio to 30–40%; tune skimmer timer</span><span class="t-vi">Tăng tỷ lệ tuần hoàn nước bão hòa lên 30–40%; hiệu chỉnh bộ định thời thanh gạt váng</span></td>
+  <th><span class="t-en" data-g-detail="mat_s_3">Thick float sinks back down in tank</span><span class="t-vi">Lớp váng nổi dày bị chìm ngược trở lại đáy bể</span></th>
+  <td data-col-kind="cause" data-label="Root Cause" data-label-en="Root Cause" data-label-vi="Nguyên nhân gốc"><span class="t-en" data-g-detail="mat_c_3">Skimmer too slow or A/S ratio &lt; 0.015</span><span class="t-vi">Thanh gạt váng chạy quá chậm hoặc tỷ lệ A/S &lt; 0.015</span></td>
+  <td data-col-kind="fix" data-label="Field Fix" data-label-en="Field Fix" data-label-vi="Cách khắc phục"><span class="t-en" data-g-detail="mat_f_3">Increase recycle ratio to 30–40%; tune skimmer timer</span><span class="t-vi">Tăng tỷ lệ tuần hoàn nước bão hòa lên 30–40%; hiệu chỉnh bộ định thời thanh gạt váng</span></td>
 </tr></tbody>
       </table>
     </div>
 
-    <h3 id="sec-case"><span class="t-en">📋 Worked Real-Plant Case Study</span><span class="t-vi">📋 Ví Dụ Xử Lý Công Trình Thực Tế</span></h3>
-    <div class="case-callout"><span class="t-en">A 900 m³/d seafood processing plant (FOG 420 mg/L, TSS 680 mg/L) achieved only 38% FOG removal in its DAF because operators ran at 3.1 bar and 15% recycle (A/S = 0.008). Restoring 5.2 bar pressure, 35% clean recycle (A/S = 0.028), and 90 mg/L PAC + 1.5 mg/L polymer lifted FOG removal to 93% and protected the downstream UASB + MBR.</span><span class="t-vi">Nhà máy chế biến thủy sản 900 m³/ngày (FOG 420 mg/L, TSS 680 mg/L) chạy bể DAF chỉ đạt hiệu suất tách mỡ 38% do áp bồn chỉ 3,1 bar và hồi lưu 15% (A/S = 0,008). Sau khi nâng áp lên 5,2 bar, hồi lưu nước trong 35% (A/S = 0,028) và tối ưu 90 mg/L PAC + 1,5 mg/L Polymer, hiệu suất tách dầu mỡ đạt 93%, bảo vệ an toàn cụm UASB + MBR phía sau.</span></div>
+    <h3 id="sec-case"><span class="t-en" data-i18n="case_h3">📋 Worked Real-Plant Case Study</span><span class="t-vi">📋 Ví Dụ Xử Lý Công Trình Thực Tế</span></h3>
+    <div class="case-callout"><span class="t-en" data-g-detail="case">A 900 m³/d seafood processing plant (FOG 420 mg/L, TSS 680 mg/L) achieved only 38% FOG removal in its DAF because operators ran at 3.1 bar and 15% recycle (A/S = 0.008). Restoring 5.2 bar pressure, 35% clean recycle (A/S = 0.028), and 90 mg/L PAC + 1.5 mg/L polymer lifted FOG removal to 93% and protected the downstream UASB + MBR.</span><span class="t-vi">Nhà máy chế biến thủy sản 900 m³/ngày (FOG 420 mg/L, TSS 680 mg/L) chạy bể DAF chỉ đạt hiệu suất tách mỡ 38% do áp bồn chỉ 3,1 bar và hồi lưu 15% (A/S = 0,008). Sau khi nâng áp lên 5,2 bar, hồi lưu nước trong 35% (A/S = 0,028) và tối ưu 90 mg/L PAC + 1,5 mg/L Polymer, hiệu suất tách dầu mỡ đạt 93%, bảo vệ an toàn cụm UASB + MBR phía sau.</span></div>
 
-    <h3><span class="t-en">⚠️ Expensive Operator &amp; Design Traps to Avoid</span><span class="t-vi">⚠️ Những Sai Lầm Đắt Giá Hay Mắc Phải</span></h3>
-    <ul class="t-en"><li>Using raw influent as the high-pressure recycle stream — pumps chop raw fat into microscopic un-settleable emulsions and plug release nozzles!</li><li>Oversizing hydraulic loading rate (&gt; 8–10 m/h without lamella plates inside DAF) sweeps microbubbles straight into the outlet.</li></ul>
+    <h3><span class="t-en" data-i18n="traps_h3">⚠️ Expensive Operator &amp; Design Traps to Avoid</span><span class="t-vi">⚠️ Những Sai Lầm Đắt Giá Hay Mắc Phải</span></h3>
+    <ul class="t-en" data-g-traps="1"><li>Using raw influent as the high-pressure recycle stream — pumps chop raw fat into microscopic un-settleable emulsions and plug release nozzles!</li><li>Oversizing hydraulic loading rate (&gt; 8–10 m/h without lamella plates inside DAF) sweeps microbubbles straight into the outlet.</li></ul>
     <ul class="t-vi"><li>Lấy thẳng nước thải thô bơm vào bồn áp lực cao — cánh bơm ly tâm đánh nhuyễn dầu mỡ thành nhũ tương siêu bền không thể tách nổi!</li><li>Vượt tải bề mặt (&gt; 8–10 m/h với DAF thường) cuốn thẳng mây bọt mịn theo dòng nước ra ngoài.</li></ul>
   </section>
 
   <section class="content-section" id="sec-faq">
-    <h2><span class="t-en">❓ Frequently Asked Field &amp; Exam Questions</span><span class="t-vi">❓ Câu Hỏi Thường Gặp (FAQ)</span></h2>
+    <h2><span class="t-en" data-i18n="faq_h2">❓ Frequently Asked Field &amp; Exam Questions</span><span class="t-vi">❓ Câu Hỏi Thường Gặp (FAQ)</span></h2>
     <details class="faq">
-  <summary><span class="t-en">Why do 30–60 µm microbubbles work so much better than coarse air bubbles?</span><span class="t-vi">Tại sao vi bọt khí kích thước 30–60 µm lại hiệu quả hơn nhiều so với bọt khí thô?</span></summary>
-  <p><span class="t-en">Microbubbles rise slowly without turbulence, attach smoothly onto hydrophobic oil/floc surfaces, and have ~100× higher surface-area-to-volume ratio than 1 mm bubbles.</span><span class="t-vi">Vi bọt khí nổi lên chậm mà không gây xáo trộn thủy lực, bám dính êm lên bề mặt kỵ nước của giọt dầu/bông cặn và có tỷ lệ diện tích bề mặt trên thể tích lớn hơn khoảng ~100× so với bọt khí 1 mm.</span></p>
+  <summary><span class="t-en" data-g-detail="faq_q_0">Why do 30–60 µm microbubbles work so much better than coarse air bubbles?</span><span class="t-vi">Tại sao vi bọt khí kích thước 30–60 µm lại hiệu quả hơn nhiều so với bọt khí thô?</span></summary>
+  <p><span class="t-en" data-g-detail="faq_a_0">Microbubbles rise slowly without turbulence, attach smoothly onto hydrophobic oil/floc surfaces, and have ~100× higher surface-area-to-volume ratio than 1 mm bubbles.</span><span class="t-vi">Vi bọt khí nổi lên chậm mà không gây xáo trộn thủy lực, bám dính êm lên bề mặt kỵ nước của giọt dầu/bông cặn và có tỷ lệ diện tích bề mặt trên thể tích lớn hơn khoảng ~100× so với bọt khí 1 mm.</span></p>
 </details>
 <details class="faq">
-  <summary><span class="t-en">Does warmer wastewater (&gt; 35°C) hurt DAF performance?</span><span class="t-vi">Nước thải có nhiệt độ cao (&gt; 35°C) có làm giảm hiệu quả bể DAF không?</span></summary>
-  <p><span class="t-en">Yes — air solubility drops with temperature (Henry&#x27;s Law), requiring slightly higher saturator pressure (5.5–6.0 bar) or higher recycle %.</span><span class="t-vi">Có — độ hòa tan của không khí giảm khi nhiệt độ tăng (định luật Henry), do đó cần tăng nhẹ áp suất bồn bão hòa (5.5–6.0 bar) hoặc nâng tỷ lệ % tuần hoàn.</span></p>
+  <summary><span class="t-en" data-g-detail="faq_q_1">Does warmer wastewater (&gt; 35°C) hurt DAF performance?</span><span class="t-vi">Nước thải có nhiệt độ cao (&gt; 35°C) có làm giảm hiệu quả bể DAF không?</span></summary>
+  <p><span class="t-en" data-g-detail="faq_a_1">Yes — air solubility drops with temperature (Henry&#x27;s Law), requiring slightly higher saturator pressure (5.5–6.0 bar) or higher recycle %.</span><span class="t-vi">Có — độ hòa tan của không khí giảm khi nhiệt độ tăng (định luật Henry), do đó cần tăng nhẹ áp suất bồn bão hòa (5.5–6.0 bar) hoặc nâng tỷ lệ % tuần hoàn.</span></p>
 </details>
 <details class="faq">
-  <summary><span class="t-en">What solids concentration does DAF float typically achieve?</span><span class="t-vi">Lớp váng bùn nổi từ bể DAF thường đạt nồng độ chất rắn khô bao nhiêu?</span></summary>
-  <p><span class="t-en">3% to 5% dry solids (compared to 0.5–1.0% in gravity settlers), saving huge volume in sludge thickening and dewatering.</span><span class="t-vi">Đạt từ 3% đến 5% chất rắn khô (so với 0.5–1.0% ở bể lắng trọng lực), giúp tiết kiệm rất lớn thể tích ở khâu nén bùn và ép tách nước bùn.</span></p>
+  <summary><span class="t-en" data-g-detail="faq_q_2">What solids concentration does DAF float typically achieve?</span><span class="t-vi">Lớp váng bùn nổi từ bể DAF thường đạt nồng độ chất rắn khô bao nhiêu?</span></summary>
+  <p><span class="t-en" data-g-detail="faq_a_2">3% to 5% dry solids (compared to 0.5–1.0% in gravity settlers), saving huge volume in sludge thickening and dewatering.</span><span class="t-vi">Đạt từ 3% đến 5% chất rắn khô (so với 0.5–1.0% ở bể lắng trọng lực), giúp tiết kiệm rất lớn thể tích ở khâu nén bùn và ép tách nước bùn.</span></p>
 </details>
   </section>
 
   <section class="content-section">
-    <h2><span class="t-en">🔗 Related Troubleshooting Guides</span><span class="t-vi">🔗 Cẩm Nang Xử Lý Sự Cố Liên Quan</span></h2>
-    <div class="related-grid"><a class="rel-link" href="coagulation-jar-test-pac-overdose-zeta-potential.html"><span class="t-en">Jar Test &amp; Coagulation Troubleshooting: Avoiding PAC Overdose Charge Reversal &amp; Lamella Carryover →</span><span class="t-vi">Kỹ Thuật Jar Test &amp; Xử Lý Sự Cố Keo Tụ PAC: Tránh Bẫy Quá Liều Đảo Điện Tích Zeta &amp; Trôi Bông Lamella →</span></a>
-<a class="rel-link" href="uasb-sludge-granule-washout-vfa-alkalinity.html"><span class="t-en">UASB Anaerobic Reactor Troubleshooting: VFA/Alkalinity Ratio, Souring &amp; Granule Washout →</span><span class="t-vi">Xử Lý Sự Cố Bể Kỵ Khí UASB: Tỷ Lệ VFA/Độ Kiềm, Chua Bể &amp; Trôi Bùn Hạt →</span></a>
-<a class="rel-link" href="fix-mbr-high-tmp-membrane-fouling.html"><span class="t-en">How to Diagnose &amp; Fix High TMP &amp; Membrane Fouling in MBR Wastewater Plants →</span><span class="t-vi">Cách Chẩn Đoán &amp; Xử Lý Tăng Áp Xuyên Màng (TMP) &amp; Nghẹt Màng MBR →</span></a></div>
+    <h2><span class="t-en" data-i18n="related_h2">🔗 Related Troubleshooting Guides</span><span class="t-vi">🔗 Cẩm Nang Xử Lý Sự Cố Liên Quan</span></h2>
+    <div class="related-grid"><a class="rel-link" href="coagulation-jar-test-pac-overdose-zeta-potential.html"><span class="t-en" data-g-rel="coagulation-jar-test-pac-overdose-zeta-potential">Jar Test &amp; Coagulation Troubleshooting: Avoiding PAC Overdose Charge Reversal &amp; Lamella Carryover →</span><span class="t-vi">Kỹ Thuật Jar Test &amp; Xử Lý Sự Cố Keo Tụ PAC: Tránh Bẫy Quá Liều Đảo Điện Tích Zeta &amp; Trôi Bông Lamella →</span></a>
+<a class="rel-link" href="uasb-sludge-granule-washout-vfa-alkalinity.html"><span class="t-en" data-g-rel="uasb-sludge-granule-washout-vfa-alkalinity">UASB Anaerobic Reactor Troubleshooting: VFA/Alkalinity Ratio, Souring &amp; Granule Washout →</span><span class="t-vi">Xử Lý Sự Cố Bể Kỵ Khí UASB: Tỷ Lệ VFA/Độ Kiềm, Chua Bể &amp; Trôi Bùn Hạt →</span></a>
+<a class="rel-link" href="fix-mbr-high-tmp-membrane-fouling.html"><span class="t-en" data-g-rel="fix-mbr-high-tmp-membrane-fouling">How to Diagnose &amp; Fix High TMP &amp; Membrane Fouling in MBR Wastewater Plants →</span><span class="t-vi">Cách Chẩn Đoán &amp; Xử Lý Tăng Áp Xuyên Màng (TMP) &amp; Nghẹt Màng MBR →</span></a></div>
   </section>
 
   <footer class="wt-foot">
     <span>
-      <span class="t-en">© 2026 WaterTech Explained · Open-Access Engineering Playbooks (30 Labs · 30 Calculators · 29 Guides)</span>
+      <span class="t-en" data-i18n="foot_hub">© 2026 WaterTech Explained · Open-Access Engineering Playbooks (30 Labs · 30 Calculators · 29 Guides)</span>
       <span class="t-vi">© 2026 WaterTech Explained · Kho Cẩm Nang Kỹ Thuật Mở (30 Mô Phỏng · 31 Công cụ tính · 30 Cẩm nang)</span>
     </span>
     <span>
-      <a href="../index.html"><span class="t-en">30 Labs Home</span><span class="t-vi">30 Mô Phỏng</span></a> ·
-      <a href="index.html"><span class="t-en">All Guides</span><span class="t-vi">Tất cả Cẩm nang</span></a> ·
-      <a href="../tools/index.html"><span class="t-en">Calculators</span><span class="t-vi">Công cụ tính</span></a> ·
-      <a href="../study_pack.html"><span class="t-en">Study Pack</span><span class="t-vi">Study Pack</span></a> ·
-      <a href="../privacy.html"><span class="t-en">Privacy</span><span class="t-vi">Bảo mật</span></a>
+      <a href="../index.html"><span class="t-en" data-i18n="foot_labs">30 Labs Home</span><span class="t-vi">30 Mô Phỏng</span></a> ·
+      <a href="index.html"><span class="t-en" data-i18n="foot_all_guides">All Guides</span><span class="t-vi">Tất cả Cẩm nang</span></a> ·
+      <a href="../tools/index.html"><span class="t-en" data-i18n="foot_calcs">Calculators</span><span class="t-vi">Công cụ tính</span></a> ·
+      <a href="../study_pack.html"><span class="t-en" data-i18n="foot_study">Study Pack</span><span class="t-vi">Study Pack</span></a> ·
+      <a href="../privacy.html"><span class="t-en" data-i18n="foot_privacy">Privacy</span><span class="t-vi">Bảo mật</span></a>
     </span>
   </footer>
 </main>
-<script defer src="guide_ui.js?v=2"></script>
+<script defer src="guide_ui.js?v=3"></script>
 </body>
 </html>

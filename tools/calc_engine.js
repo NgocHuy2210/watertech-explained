@@ -1202,14 +1202,237 @@
     }
   };
 
-  function setLang(lang) {
-    const clean = lang === "vi" ? "vi" : "en";
-    document.documentElement.setAttribute("data-calc-lang", clean);
-    document.documentElement.lang = clean;
+  const SUPPORTED_LANGS = ["en", "vi", "es", "ja", "zh", "ar"];
+  const EXTRA_TOOL_LANGS = { es: 1, ja: 1, zh: 1, ar: 1 };
+  const TOOL_FONTS = {
+    ja: "https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;800&display=swap",
+    zh: "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;800&display=swap",
+    ar: "https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@500;700;800&display=swap"
+  };
+  let currentToolLang = "en";
+  let activeToolPack = null;
+  const toolPackCache = {};
+
+  function normToolLang(raw) {
+    const c = String(raw || "").trim().toLowerCase().slice(0, 2);
+    return SUPPORTED_LANGS.includes(c) ? c : "";
+  }
+
+  function ensureToolFont(lang) {
+    const href = TOOL_FONTS[lang];
+    if (!href) return;
+    const id = "wt-tfont-" + lang;
+    if (document.getElementById(id)) return;
+    const lk = document.createElement("link");
+    lk.id = id; lk.rel = "stylesheet"; lk.href = href;
+    document.head.appendChild(lk);
+  }
+
+  async function loadToolPack(lang) {
+    if (!EXTRA_TOOL_LANGS[lang]) return null;
+    if (toolPackCache[lang]) return toolPackCache[lang];
+    try {
+      const r = await fetch(`i18n/tools_${lang}.json?v=1`, { cache: "force-cache" });
+      if (!r.ok) return null;
+      const d = await r.json();
+      toolPackCache[lang] = d;
+      return d;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function stashText(el, val) {
+    if (!el) return;
+    if (el.__wtEnTxt === undefined) el.__wtEnTxt = el.textContent;
+    el.textContent = val == null ? el.__wtEnTxt : String(val);
+  }
+
+  function stashHtml(el, val) {
+    if (!el) return;
+    if (el.__wtEnHtml === undefined) el.__wtEnHtml = el.innerHTML;
+    el.innerHTML = val == null ? el.__wtEnHtml : String(val);
+  }
+
+  function escT(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, (c) => (
+      c === "&" ? "&amp;" : (c === "<" ? "&lt;" : (c === ">" ? "&gt;" : "&quot;"))
+    ));
+  }
+
+  function restoreToolEnglish() {
+    document.querySelectorAll("[data-i18n], [data-t-card], [data-t-detail], [data-t-rel], [data-t-preset], [data-t-field-lbl], [data-t-field-hint], [data-t-opt]").forEach((el) => {
+      if (el.__wtEnHtml !== undefined) el.innerHTML = el.__wtEnHtml;
+      else if (el.__wtEnTxt !== undefined) el.textContent = el.__wtEnTxt;
+    });
+    const trapsUl = document.querySelector("ul.t-en[data-t-traps]");
+    if (trapsUl && trapsUl.__wtEnHtml !== undefined) trapsUl.innerHTML = trapsUl.__wtEnHtml;
+  }
+
+  function applyToolPackToDom(pack) {
+    if (!pack || !pack.ui) return;
+    const ui = pack.ui;
+    const tMap = pack.tools || {};
+    const slug = document.body.getAttribute("data-tool-slug") || "";
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const k = el.getAttribute("data-i18n");
+      if (k && Object.prototype.hasOwnProperty.call(ui, k)) stashText(el, ui[k]);
+    });
+
+    // Hub cards
+    document.querySelectorAll(".hub-card[data-slug]").forEach((card) => {
+      const s = card.getAttribute("data-slug");
+      const td = s && tMap[s];
+      if (!td) return;
+      stashText(card.querySelector('[data-t-card="cat"]'), td.cat);
+      stashText(card.querySelector('[data-t-card="title"]'), td.title);
+      stashText(card.querySelector('[data-t-card="desc"]'), td.desc);
+      stashText(card.querySelector('[data-t-card="open"]'), ui.open_calc);
+    });
+
+    // Detail tool page
+    if (slug && tMap[slug]) {
+      const td = tMap[slug];
+      stashText(document.querySelector('[data-t-detail="crumb_cat"]'), td.cat);
+      stashText(document.querySelector('[data-t-detail="badge"]'), (ui.tool_badge_prefix || "● ") + td.cat);
+      stashText(document.querySelector('[data-t-detail="title"]'), td.title);
+      stashText(document.querySelector('[data-t-detail="desc"]'), td.desc);
+
+      if (Array.isArray(td.presets)) {
+        document.querySelectorAll("[data-t-preset]").forEach((el) => {
+          const i = parseInt(el.getAttribute("data-t-preset"), 10);
+          if (td.presets[i]) stashText(el, td.presets[i]);
+        });
+      }
+      if (td.fields) {
+        Object.keys(td.fields).forEach((fname) => {
+          const fd = td.fields[fname];
+          if (!fd) return;
+          if (fd.label) stashText(document.querySelector(`[data-t-field-lbl="${fname}"]`), fd.label);
+          if (fd.hint) stashText(document.querySelector(`[data-t-field-hint="${fname}"]`), fd.hint);
+          if (Array.isArray(fd.options)) {
+            fd.options.forEach((olbl, oi) => {
+              stashText(document.querySelector(`[data-t-opt="${fname}:${oi}"]`), olbl);
+            });
+          }
+        });
+      }
+      const ctaP = document.querySelector('[data-t-detail="cta_p"]');
+      if (ctaP && ui.cta_p_tpl) {
+        stashHtml(ctaP, escT(ui.cta_p_tpl).replace("{lab}", `<strong>${escT(td.lab_name || "")}</strong>`));
+      }
+      if (td.example) stashText(document.querySelector('[data-t-detail="example"]'), td.example);
+      if (Array.isArray(td.benchmarks)) {
+        td.benchmarks.forEach((row, i) => {
+          if (!Array.isArray(row)) return;
+          stashText(document.querySelector(`[data-t-detail="bm_p_${i}"]`), row[0]);
+          stashText(document.querySelector(`[data-t-detail="bm_n_${i}"]`), row[2]);
+        });
+      }
+      const trapsUl = document.querySelector("ul.t-en[data-t-traps]");
+      if (trapsUl && Array.isArray(td.traps)) {
+        stashHtml(trapsUl, td.traps.map((x) => `<li>${escT(x)}</li>`).join(""));
+      }
+      if (Array.isArray(td.faqs)) {
+        td.faqs.forEach((pair, i) => {
+          if (!Array.isArray(pair)) return;
+          stashText(document.querySelector(`[data-t-detail="faq_q_${i}"]`), pair[0]);
+          stashText(document.querySelector(`[data-t-detail="faq_a_${i}"]`), pair[1]);
+        });
+      }
+      document.querySelectorAll("[data-t-rel]").forEach((el) => {
+        const rs = el.getAttribute("data-t-rel");
+        if (rs && tMap[rs] && tMap[rs].title) stashText(el, tMap[rs].title + " →");
+      });
+    }
+  }
+
+  function updateToolHubFilter() {
+    const hubSearch = document.getElementById("hub-search-input");
+    const cards = Array.from(document.querySelectorAll(".hub-card[data-slug]"));
+    if (!cards.length) return;
+    const isVi = currentToolLang === "vi";
+    const q = (hubSearch ? hubSearch.value : "").trim().toLowerCase();
+    let avail = 0, shown = 0;
+    cards.forEach((card) => {
+      if (!isVi && card.classList.contains("vi-only-card")) {
+        card.hidden = true;
+        return;
+      }
+      avail++;
+      const hay = (card.textContent + " " + (card.getAttribute("data-tags") || "")).toLowerCase();
+      const vis = !q || hay.includes(q);
+      card.hidden = !vis;
+      if (vis) shown++;
+    });
+    const badge = document.getElementById("tools-visible-count");
+    if (badge) {
+      if (activeToolPack && activeToolPack.ui && activeToolPack.ui.showing_tpl) {
+        badge.textContent = activeToolPack.ui.showing_tpl.replace("{shown}", shown).replace("{total}", avail);
+      } else {
+        badge.textContent = isVi ? `Hiển thị ${shown} / ${avail} công cụ` : `Showing ${shown} / ${avail} calculators`;
+      }
+    }
+  }
+
+  function updateToolLocalizedAttrs(lang, pack) {
+    const isVi = lang === "vi";
+    const hubSearch = document.getElementById("hub-search-input");
+    if (hubSearch) {
+      if (pack && pack.ui && pack.ui.search_ph) hubSearch.placeholder = pack.ui.search_ph;
+      else {
+        const ph = hubSearch.getAttribute(isVi ? "data-ph-vi" : "data-ph-en");
+        if (ph) hubSearch.placeholder = ph;
+      }
+    }
+    document.querySelectorAll("td[data-label-vi]").forEach((td) => {
+      if (pack && pack.ui) {
+        const kind = td.getAttribute("data-col-kind");
+        td.setAttribute("data-label", kind === "range" ? (pack.ui.th_range || "Design Range") : (pack.ui.th_note || "Engineering Note"));
+      } else {
+        td.setAttribute("data-label", td.getAttribute(isVi ? "data-label-vi" : "data-label-en") || "");
+      }
+    });
+  }
+
+  async function setLang(lang) {
+    const clean = normToolLang(lang) || "en";
+    currentToolLang = clean;
     try { localStorage.setItem("wt_lang", clean); } catch (_) {}
     document.querySelectorAll("[data-set-lang]").forEach((b) => {
-      b.classList.toggle("active-lang", b.getAttribute("data-set-lang") === clean);
+      const act = b.getAttribute("data-set-lang") === clean;
+      b.classList.toggle("active-lang", act);
+      b.setAttribute("aria-pressed", act ? "true" : "false");
     });
+    document.documentElement.lang = clean;
+    document.documentElement.dir = clean === "ar" ? "rtl" : "ltr";
+
+    if (clean === "vi") {
+      activeToolPack = null;
+      restoreToolEnglish();
+      document.documentElement.setAttribute("data-calc-lang", "vi");
+      updateToolLocalizedAttrs("vi", null);
+    } else if (clean === "en") {
+      activeToolPack = null;
+      restoreToolEnglish();
+      document.documentElement.setAttribute("data-calc-lang", "en");
+      updateToolLocalizedAttrs("en", null);
+    } else {
+      ensureToolFont(clean);
+      document.documentElement.setAttribute("data-calc-lang", "en"); // hides .vi-only-card (QCVN)
+      const pack = await loadToolPack(clean);
+      if (currentToolLang !== clean) return;
+      activeToolPack = pack;
+      if (pack) {
+        applyToolPackToDom(pack);
+        updateToolLocalizedAttrs(clean, pack);
+      } else {
+        restoreToolEnglish();
+        updateToolLocalizedAttrs("en", null);
+      }
+    }
+    updateToolHubFilter();
     runActiveCalc();
   }
 
@@ -1249,15 +1472,14 @@
   function init() {
     // 1. Language bootstrap (URL ?lang= > localStorage wt_lang > default)
     const params = new URLSearchParams(window.location.search);
-    const defaultLang = document.body.getAttribute("data-default-lang") || "en";
-    let initLang = params.get("lang") || "";
-    if (!initLang) {
+    const defaultLang = normToolLang(document.body.getAttribute("data-default-lang")) || "en";
+    let initLang = normToolLang(params.get("lang"));
+    if (!initLang && defaultLang !== "vi") {
       try {
-        const stored = localStorage.getItem("wt_lang");
-        if (stored === "vi" || stored === "en") initLang = stored;
+        initLang = normToolLang(localStorage.getItem("wt_lang"));
       } catch (_) {}
     }
-    if (initLang !== "vi" && initLang !== "en") initLang = defaultLang;
+    if (!initLang) initLang = defaultLang;
 
     document.querySelectorAll("[data-set-lang]").forEach((btn) => {
       btn.addEventListener("click", () => setLang(btn.getAttribute("data-set-lang")));
@@ -1308,9 +1530,12 @@
         copyBtn.addEventListener("click", () => {
           if (!lastResultText || !navigator.clipboard) return;
           navigator.clipboard.writeText(lastResultText).then(() => {
-            const orig = copyBtn.textContent;
-            copyBtn.textContent = L("✓ Copied Summary!", "✓ Đã sao chép kết quả!");
-            setTimeout(() => { copyBtn.textContent = orig; }, 1800);
+            const orig = copyBtn.innerHTML;
+            const okMsg = (activeToolPack && activeToolPack.ui && activeToolPack.ui.btn_copied)
+              ? activeToolPack.ui.btn_copied
+              : L("✓ Copied Summary!", "✓ Đã sao chép kết quả!");
+            copyBtn.textContent = okMsg;
+            setTimeout(() => { copyBtn.innerHTML = orig; }, 1800);
           }).catch(() => {});
         });
       }
@@ -1319,13 +1544,7 @@
     // 3. Hub page live search filter
     const hubSearch = document.getElementById("hub-search-input");
     if (hubSearch) {
-      hubSearch.addEventListener("input", () => {
-        const q = hubSearch.value.trim().toLowerCase();
-        document.querySelectorAll(".hub-card").forEach((card) => {
-          const hay = (card.textContent + " " + (card.getAttribute("data-tags") || "")).toLowerCase();
-          card.hidden = Boolean(q && !hay.includes(q));
-        });
-      });
+      hubSearch.addEventListener("input", updateToolHubFilter);
     }
 
     setLang(initLang);

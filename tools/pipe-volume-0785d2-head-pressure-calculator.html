@@ -13,70 +13,72 @@
   <meta property="og:url" content="https://watertechexplained.tech/tools/pipe-volume-0785d2-head-pressure-calculator.html" />
   <meta property="og:title" content="Pipe Area (0.785 D²), Volume, Flow Velocity &amp; Hydrostatic Head (2.31 ft/PSI · 10.2 m/bar) Calculator | WaterTech Explained" />
   <meta property="og:description" content="Calculate circular pipe cross-sectional area (0.785 D²), pipe water volume (m³ &amp; US gal), flow velocity (m/s) with self-cleansing check, and hydrostatic pressure (m head ↔ bar ↔ PSI)." />
-  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Pipe Area (0.785 D²), Volume, Flow Velocity &amp; Hydrostatic Head (2.31 ft/PSI · 10.2 m/bar) Calculator | WaterTech Explained" />
   <meta name="twitter:description" content="Calculate circular pipe cross-sectional area (0.785 D²), pipe water volume (m³ &amp; US gal), flow velocity (m/s) with self-cleansing check, and hydrostatic pressure (m head ↔ bar ↔ PSI)." />
-  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=5" />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <script src="../assets/theme.js?v=10"></script>
-  <link rel="stylesheet" href="calc_common.css?v=3" />
+  <link rel="stylesheet" href="calc_common.css?v=4" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Pipe Area (0.785 D²), Volume, Flow Velocity & Hydrostatic Head (2.31 ft/PSI · 10.2 m/bar) Calculator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/pipe-volume-0785d2-head-pressure-calculator.html", "description": "Calculate circular pipe cross-sectional area (0.785 D²), pipe water volume (m³ & US gal), flow velocity (m/s) with self-cleansing check, and hydrostatic pressure (m head ↔ bar ↔ PSI).", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Engineering Calculators", "item": "https://watertechexplained.tech/tools/"}, {"@type": "ListItem", "position": 3, "name": "Pipe Area (0.785 D²), Volume, Flow Velocity & Hydrostatic Head (2.31 ft/PSI · 10.2 m/bar) Calculator", "item": "https://watertechexplained.tech/tools/pipe-volume-0785d2-head-pressure-calculator.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is 0.785 × D² the same as π × r²?", "acceptedAnswer": {"@type": "Answer", "text": "Because radius r = D/2, so π × (D/2)² = (π / 4) × D² = 0.7854 × D². It tells you a circle fills 78.5% of a D × D square."}}, {"@type": "Question", "name": "What is the ideal velocity in a wastewater force main?", "acceptedAnswer": {"@type": "Answer", "text": "Between 0.9 and 2.0 m/s (3–6.5 ft/s): fast enough to scour settled solids (> 0.6 m/s) without causing excessive friction or water hammer (> 2.5 m/s)."}}, {"@type": "Question", "name": "How many meters of water equal 1 bar?", "acceptedAnswer": {"@type": "Answer", "text": "10.197 meters (commonly rounded to 10.2 m in engineering) at 20°C — or 2.31 feet per PSI in US units."}}]}]}</script>
 </head>
-<body data-default-lang="en">
+<body class="tools-page tools-detail" data-default-lang="en" data-tool-slug="pipe-volume-0785d2-head-pressure-calculator">
 <header class="topbar">
-  <div class="tb-group">
-    <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
-    <a class="tb-pill" href="index.html"><span class="t-en">← All 30 Calculators</span><span class="t-vi">← Tất cả 31 Công cụ tính</span></a>
-    <a class="tb-pill" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
-  </div>
-  <div class="tb-group">
-    <button type="button" class="tb-pill" data-set-lang="en">EN</button>
-    <button type="button" class="tb-pill" data-set-lang="vi">VI</button>
-    <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
-    <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html"><span class="t-en" data-i18n="back_tools">← All 30 Calculators</span><span class="t-vi">← Tất cả 31 Công cụ tính</span></a>
+      <a class="tb-pill" href="../guides/index.html"><span class="t-en" data-i18n="nav_guides">📘 29 Playbooks</span><span class="t-vi">📘 30 Cẩm nang</span></a>
+      <a class="tb-pill" href="../study_pack.html"><span class="t-en" data-i18n="nav_study">🎓 Free Study Pack</span><span class="t-vi">🎓 Study Pack Miễn Phí</span></a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn"><span class="t-en" data-i18n="nav_theme">🌓 Theme</span><span class="t-vi">🌓 Giao diện</span></button>
+      <a class="tb-pill primary" href="../simulations/custom_process_builder.html"><span class="t-en" data-i18n="nav_builder">⚡ Process Builder</span><span class="t-vi">⚡ Bộ Dựng Sơ Đồ</span></a>
+    </div>
   </div>
 </header>
 <main class="container">
   <nav class="breadcrumbs" aria-label="Breadcrumb">
-    <a href="../index.html">Home</a> <span aria-hidden="true">/</span>
-    <a href="index.html"><span class="t-en">Engineering Calculators</span><span class="t-vi">Công cụ tính kỹ thuật</span></a> <span aria-hidden="true">/</span>
-    <span><span class="t-en">PIPE HYDRAULICS &amp; MATH</span><span class="t-vi">THỦY LỰC ĐƯỜNG ỐNG &amp; ÁP SUẤT</span></span>
+    <a href="../index.html"><span class="t-en" data-i18n="crumb_home">Home</span><span class="t-vi">Trang chủ</span></a> <span aria-hidden="true">/</span>
+    <a href="index.html"><span class="t-en" data-i18n="crumb_tools">Engineering Calculators</span><span class="t-vi">Công cụ tính kỹ thuật</span></a> <span aria-hidden="true">/</span>
+    <span><span class="t-en" data-t-detail="crumb_cat">PIPE HYDRAULICS &amp; MATH</span><span class="t-vi">THỦY LỰC ĐƯỜNG ỐNG &amp; ÁP SUẤT</span></span>
   </nav>
 
   <section class="hero-card">
-    <div class="hero-badge"><span class="t-en">● FREE ONLINE CALCULATOR · PIPE HYDRAULICS &amp; MATH</span><span class="t-vi">● CÔNG CỤ TÍNH MIỄN PHÍ · THỦY LỰC ĐƯỜNG ỐNG &amp; ÁP SUẤT</span></div>
-    <h1><span class="t-en">Pipe Area (0.785 D²), Volume, Flow Velocity &amp; Hydrostatic Head (2.31 ft/PSI · 10.2 m/bar) Calculator</span><span class="t-vi">Tính Tiết Diện Ống (0.785 D²), Vận Tốc Chảy &amp; Quy Đổi Cột Áp (m ↔ bar ↔ PSI)</span></h1>
-    <p class="hero-sub"><span class="t-en">Calculate circular pipe cross-sectional area (0.785 D²), pipe water volume (m³ &amp; US gal), flow velocity (m/s) with self-cleansing check, and hydrostatic pressure (m head ↔ bar ↔ PSI).</span><span class="t-vi">Tính tiết diện ống tròn (0.785 D²), thể tích nước trong ống, vận tốc chảy tự làm sạch (0.6–2.0 m/s) và quy đổi nhanh cột áp thủy tĩnh (m nước ↔ bar ↔ PSI).</span></p>
+    <div class="hero-badge"><span class="t-en" data-t-detail="badge">● FREE ONLINE CALCULATOR · PIPE HYDRAULICS &amp; MATH</span><span class="t-vi">● CÔNG CỤ TÍNH MIỄN PHÍ · THỦY LỰC ĐƯỜNG ỐNG &amp; ÁP SUẤT</span></div>
+    <h1><span class="t-en" data-t-detail="title">Pipe Area (0.785 D²), Volume, Flow Velocity &amp; Hydrostatic Head (2.31 ft/PSI · 10.2 m/bar) Calculator</span><span class="t-vi">Tính Tiết Diện Ống (0.785 D²), Vận Tốc Chảy &amp; Quy Đổi Cột Áp (m ↔ bar ↔ PSI)</span></h1>
+    <p class="hero-sub"><span class="t-en" data-t-detail="desc">Calculate circular pipe cross-sectional area (0.785 D²), pipe water volume (m³ &amp; US gal), flow velocity (m/s) with self-cleansing check, and hydrostatic pressure (m head ↔ bar ↔ PSI).</span><span class="t-vi">Tính tiết diện ống tròn (0.785 D²), thể tích nước trong ống, vận tốc chảy tự làm sạch (0.6–2.0 m/s) và quy đổi nhanh cột áp thủy tĩnh (m nước ↔ bar ↔ PSI).</span></p>
     <div class="formula-banner">A = 0.785 × D²  |  v = Q ÷ A  |  1 bar = 10.2 m head  |  1 PSI = 2.31 ft head</div>
   </section>
 
   <section class="calc-grid" aria-label="Calculator">
     <div class="panel">
-      <h2><span class="t-en">⚙️ Design Inputs &amp; Quick Scenarios</span><span class="t-vi">⚙️ Thông số đầu vào &amp; Kịch bản mẫu</span></h2>
-      <div class="preset-row" role="group" aria-label="Presets"><button type="button" class="preset-btn active" data-preset="{&quot;dia_mm&quot;: 200, &quot;len_m&quot;: 100, &quot;q_m3h&quot;: 120, &quot;head_m&quot;: 25}">DN200 Force Main (120 m³/h)</button>
-<button type="button" class="preset-btn" data-preset="{&quot;dia_mm&quot;: 100, &quot;len_m&quot;: 100, &quot;q_m3h&quot;: 120, &quot;head_m&quot;: 35}">Too Small DN100 (High Vel!)</button>
-<button type="button" class="preset-btn" data-preset="{&quot;dia_mm&quot;: 400, &quot;len_m&quot;: 100, &quot;q_m3h&quot;: 120, &quot;head_m&quot;: 15}">Too Big DN400 (Grit Settles!)</button></div>
+      <h2><span class="t-en" data-i18n="inputs_h2">⚙️ Design Inputs &amp; Quick Scenarios</span><span class="t-vi">⚙️ Thông số đầu vào &amp; Kịch bản mẫu</span></h2>
+      <div class="preset-row" role="group" aria-label="Presets"><button type="button" class="preset-btn active" data-preset="{&quot;dia_mm&quot;: 200, &quot;len_m&quot;: 100, &quot;q_m3h&quot;: 120, &quot;head_m&quot;: 25}"><span class="t-en" data-t-preset="0">DN200 Force Main (120 m³/h)</span><span class="t-vi">Ống đẩy DN200 (120 m³/h)</span></button>
+<button type="button" class="preset-btn" data-preset="{&quot;dia_mm&quot;: 100, &quot;len_m&quot;: 100, &quot;q_m3h&quot;: 120, &quot;head_m&quot;: 35}"><span class="t-en" data-t-preset="1">Too Small DN100 (High Vel!)</span><span class="t-vi">Ống DN100 quá nhỏ (Vận tốc cao!)</span></button>
+<button type="button" class="preset-btn" data-preset="{&quot;dia_mm&quot;: 400, &quot;len_m&quot;: 100, &quot;q_m3h&quot;: 120, &quot;head_m&quot;: 15}"><span class="t-en" data-t-preset="2">Too Big DN400 (Grit Settles!)</span><span class="t-vi">Ống DN400 quá lớn (Lắng cát!)</span></button></div>
       <form id="wt-calc-form" data-calc="pipe_0785d2" novalidate>
         <fieldset class="calc-fs">
-          <legend><span class="t-en">Enter Plant / Exam Values</span><span class="t-vi">Nhập số liệu trạm / bài toán</span></legend>
-          <div class="field-grid"><div class="field"><label for="f-dia_mm"><span class="t-en">Internal Pipe Diameter DN (mm)</span><span class="t-vi">Đường kính trong ống DN (mm)</span></label><input id="f-dia_mm" name="dia_mm" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="200" /></div>
-<div class="field"><label for="f-len_m"><span class="t-en">Pipe Length L (m)</span><span class="t-vi">Chiều dài đoạn ống L (m)</span></label><input id="f-len_m" name="len_m" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="100" /></div>
-<div class="field"><label for="f-q_m3h"><span class="t-en">Flow Rate Q (m³/h)</span><span class="t-vi">Lưu lượng chảy Q (m³/h)</span></label><input id="f-q_m3h" name="q_m3h" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="120" /></div>
-<div class="field"><label for="f-head_m"><span class="t-en">Water Column Head H (m)</span><span class="t-vi">Chiều cao cột nước H (m)</span></label><input id="f-head_m" name="head_m" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="25" /></div></div>
+          <legend><span class="t-en" data-i18n="inputs_legend">Enter Plant / Exam Values</span><span class="t-vi">Nhập số liệu trạm / bài toán</span></legend>
+          <div class="field-grid"><div class="field"><label for="f-dia_mm"><span class="t-en" data-t-field-lbl="dia_mm">Internal Pipe Diameter DN (mm)</span><span class="t-vi">Đường kính trong ống DN (mm)</span></label><input id="f-dia_mm" name="dia_mm" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="200" /></div>
+<div class="field"><label for="f-len_m"><span class="t-en" data-t-field-lbl="len_m">Pipe Length L (m)</span><span class="t-vi">Chiều dài đoạn ống L (m)</span></label><input id="f-len_m" name="len_m" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="100" /></div>
+<div class="field"><label for="f-q_m3h"><span class="t-en" data-t-field-lbl="q_m3h">Flow Rate Q (m³/h)</span><span class="t-vi">Lưu lượng chảy Q (m³/h)</span></label><input id="f-q_m3h" name="q_m3h" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="120" /></div>
+<div class="field"><label for="f-head_m"><span class="t-en" data-t-field-lbl="head_m">Water Column Head H (m)</span><span class="t-vi">Chiều cao cột nước H (m)</span></label><input id="f-head_m" name="head_m" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="25" /></div></div>
         </fieldset>
         <div class="btn-row">
-          <button type="submit" class="btn-calc"><span class="t-en">Recalculate</span><span class="t-vi">Tính ngay</span></button>
-          <button type="button" class="btn-sec" id="calc-copy-btn"><span class="t-en">📋 Copy Result Summary</span><span class="t-vi">📋 Sao chép kết quả</span></button>
+          <button type="submit" class="btn-calc"><span class="t-en" data-i18n="btn_calc">Recalculate</span><span class="t-vi">Tính ngay</span></button>
+          <button type="button" class="btn-sec" id="calc-copy-btn"><span class="t-en" data-i18n="btn_copy">📋 Copy Result Summary</span><span class="t-vi">📋 Sao chép kết quả</span></button>
         </div>
       </form>
     </div>
 
     <div class="panel">
-      <h2><span class="t-en">📊 Engineering Output &amp; Diagnostic Check</span><span class="t-vi">📊 Kết quả tính toán &amp; Cảnh báo vận hành</span></h2>
+      <h2><span class="t-en" data-i18n="output_h2">📊 Engineering Output &amp; Diagnostic Check</span><span class="t-vi">📊 Kết quả tính toán &amp; Cảnh báo vận hành</span></h2>
       <output id="calc-output" role="status" aria-live="polite" style="display:block;">
         <div id="calc-status" class="status-banner">Calculating…</div>
         <div id="calc-kpis" class="kpi-grid"></div>
@@ -87,55 +89,95 @@
 
   <section class="cta-strip">
     <div>
-      <h3><span class="t-en">🎬 See This Exact Physics Animated Live at 60fps</span><span class="t-vi">🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</span></h3>
-      <p><span class="t-en">Drag sliders and watch particles, hydraulics, and process responses live inside <strong>Lab #25: Visual 0.785 D², Volume &amp; 2.31 ft/PSI Head</strong> — plus download our 100% Free Study Pack &amp; 60 MB Offline Android App.</span><span class="t-vi">Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #25: Trực quan 0.785 D², Thể tích bể &amp; Cột áp 2.31 ft/PSI</strong> — kèm bộ Study Pack ôn thi &amp; App Android chạy Offline 100%.</span></p>
+      <h3><span class="t-en" data-i18n="cta_h3">🎬 See This Exact Physics Animated Live at 60fps</span><span class="t-vi">🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</span></h3>
+      <p><span class="t-en" data-t-detail="cta_p">Drag sliders and watch particles, hydraulics, and process responses live inside <strong>Lab #25: Visual 0.785 D², Volume &amp; 2.31 ft/PSI Head</strong> — plus download our 100% Free Study Pack &amp; 60 MB Offline Android App.</span><span class="t-vi">Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #25: Trực quan 0.785 D², Thể tích bể &amp; Cột áp 2.31 ft/PSI</strong> — kèm bộ Study Pack ôn thi &amp; App Android chạy Offline 100%.</span></p>
     </div>
     <div class="cta-actions">
-      <a class="cta-btn" href="../simulations/pipe_tank_head_math_lab.html"><span class="t-en">▶ Open Interactive Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
-      <a class="cta-btn gold" href="../simulations/custom_process_builder.html"><span class="t-en">⚡ Full Plant CAD &amp; BOQ</span><span class="t-vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</span></a>
-      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
+      <a class="cta-btn" href="../simulations/pipe_tank_head_math_lab.html"><span class="t-en" data-i18n="btn_open_lab">▶ Open Interactive Lab</span><span class="t-vi">▶ Mở Mô Phỏng 60fps</span></a>
+      <a class="cta-btn gold" href="../simulations/custom_process_builder.html"><span class="t-en" data-i18n="btn_builder">⚡ Full Plant CAD &amp; BOQ</span><span class="t-vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</span></a>
+      <a class="cta-btn sec" href="../study_pack.html"><span class="t-en" data-i18n="btn_study">📘 Free Study Pack</span><span class="t-vi">📘 Study Pack Miễn Phí</span></a>
     </div>
   </section>
 
   <section class="content-section">
-    <h2><span class="t-en">📐 Worked Engineering Example &amp; Design Benchmarks</span><span class="t-vi">📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</span></h2>
-    <p><span class="t-en">Doubling pipe diameter from DN100 to DN200 multiplies cross-sectional area (0.785 D²) by 4× — dropping flow velocity from 4.24 m/s (dangerous surge) right into the sweet spot of 1.06 m/s! A 25 m water column equals 2.45 bar (35.5 PSI).</span><span class="t-vi">Tăng đường kính ống gấp đôi từ DN100 lên DN200 làm tiết diện (0.785 D²) tăng GẤP 4 LẦN — kéo vận tốc từ 4.24 m/s (tổn thất cực lớn) về đúng vùng tối ưu 1.06 m/s! Cột nước 25 m tương đương 2.45 bar (35.5 PSI).</span></p>
+    <h2><span class="t-en" data-i18n="example_h2">📐 Worked Engineering Example &amp; Design Benchmarks</span><span class="t-vi">📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</span></h2>
+    <p><span class="t-en" data-t-detail="example">Doubling pipe diameter from DN100 to DN200 multiplies cross-sectional area (0.785 D²) by 4× — dropping flow velocity from 4.24 m/s (dangerous surge) right into the sweet spot of 1.06 m/s! A 25 m water column equals 2.45 bar (35.5 PSI).</span><span class="t-vi">Tăng đường kính ống gấp đôi từ DN100 lên DN200 làm tiết diện (0.785 D²) tăng GẤP 4 LẦN — kéo vận tốc từ 4.24 m/s (tổn thất cực lớn) về đúng vùng tối ưu 1.06 m/s! Cột nước 25 m tương đương 2.45 bar (35.5 PSI).</span></p>
 
     <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
       <table class="wt-table">
-        <caption id="bench-cap"><span class="t-en">Reference Design Criteria (Metcalf &amp; Eddy 5th Ed / WEF MOP 8 / US EPA / AWWA)</span><span class="t-vi">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</span></caption>
-        <thead><tr><th>Parameter</th><th>Design Range</th><th>Engineering Note</th></tr></thead>
-        <tbody><tr><th>Gravity Sewer Min Velocity</th><td class="mono" data-label="Design Range">≥ 0.6 – 0.7 m/s</td><td data-label="Engineering Note">Prevents grit &amp; solids deposition (TCVN 7957)</td></tr>
-<tr><th>Pumped Force Main Optimal</th><td class="mono" data-label="Design Range">1.0 – 2.0 m/s</td><td data-label="Engineering Note">Balances friction head vs. self-cleansing</td></tr>
-<tr><th>Hydrostatic Head Conversion</th><td class="mono" data-label="Design Range">1 bar = 10.2 m · 1 PSI = 2.31 ft</td><td data-label="Engineering Note">Independent of pipe or tank width!</td></tr>
-<tr><th>Circle Area Factor</th><td class="mono" data-label="Design Range">π / 4 = 0.7854</td><td data-label="Engineering Note">Circle fills 78.5% of its bounding square D×D</td></tr></tbody>
+        <caption id="bench-cap"><span class="t-en" data-i18n="bench_cap">Reference Design Criteria (Metcalf &amp; Eddy 5th Ed / WEF MOP 8 / US EPA / AWWA)</span><span class="t-vi">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</span></caption>
+        <thead>
+          <tr>
+            <th><span class="t-en" data-i18n="th_param">Parameter</span><span class="t-vi">Thông số</span></th>
+            <th><span class="t-en" data-i18n="th_range">Design Range</span><span class="t-vi">Ngưỡng thiết kế</span></th>
+            <th><span class="t-en" data-i18n="th_note">Engineering Note</span><span class="t-vi">Ghi chú kỹ thuật</span></th>
+          </tr>
+        </thead>
+        <tbody><tr>
+  <th><span class="t-en" data-t-detail="bm_p_0">Gravity Sewer Min Velocity</span><span class="t-vi">Vận tốc tối thiểu cống tự chảy</span></th>
+  <td class="mono" data-col-kind="range" data-label="Design Range" data-label-en="Design Range" data-label-vi="Ngưỡng thiết kế">≥ 0.6 – 0.7 m/s</td>
+  <td data-col-kind="note" data-label="Engineering Note" data-label-en="Engineering Note" data-label-vi="Ghi chú kỹ thuật"><span class="t-en" data-t-detail="bm_n_0">Prevents grit &amp; solids deposition (Ten States / EN 752)</span><span class="t-vi">Ngăn lắng đọng cát và cặn rắn (TCVN 7957)</span></td>
+</tr>
+<tr>
+  <th><span class="t-en" data-t-detail="bm_p_1">Pumped Force Main Optimal</span><span class="t-vi">Vận tốc tối ưu ống đẩy áp lực</span></th>
+  <td class="mono" data-col-kind="range" data-label="Design Range" data-label-en="Design Range" data-label-vi="Ngưỡng thiết kế">1.0 – 2.0 m/s</td>
+  <td data-col-kind="note" data-label="Engineering Note" data-label-en="Engineering Note" data-label-vi="Ghi chú kỹ thuật"><span class="t-en" data-t-detail="bm_n_1">Balances friction head vs. self-cleansing</span><span class="t-vi">Cân bằng giữa tổn thất ma sát và khả năng tự làm sạch</span></td>
+</tr>
+<tr>
+  <th><span class="t-en" data-t-detail="bm_p_2">Hydrostatic Head Conversion</span><span class="t-vi">Quy đổi cột áp thủy tĩnh</span></th>
+  <td class="mono" data-col-kind="range" data-label="Design Range" data-label-en="Design Range" data-label-vi="Ngưỡng thiết kế">1 bar = 10.2 m · 1 PSI = 2.31 ft</td>
+  <td data-col-kind="note" data-label="Engineering Note" data-label-en="Engineering Note" data-label-vi="Ghi chú kỹ thuật"><span class="t-en" data-t-detail="bm_n_2">Independent of pipe or tank width!</span><span class="t-vi">Không phụ thuộc vào đường kính ống hay bề rộng bể!</span></td>
+</tr>
+<tr>
+  <th><span class="t-en" data-t-detail="bm_p_3">Circle Area Factor</span><span class="t-vi">Hệ số diện tích hình tròn</span></th>
+  <td class="mono" data-col-kind="range" data-label="Design Range" data-label-en="Design Range" data-label-vi="Ngưỡng thiết kế">π / 4 = 0.7854</td>
+  <td data-col-kind="note" data-label="Engineering Note" data-label-en="Engineering Note" data-label-vi="Ghi chú kỹ thuật"><span class="t-en" data-t-detail="bm_n_3">Circle fills 78.5% of its bounding square D×D</span><span class="t-vi">Hình tròn chiếm 78.5% diện tích hình vuông ngoại tiếp D×D</span></td>
+</tr></tbody>
       </table>
     </div>
 
-    <h3><span class="t-en">⚠️ Common Field &amp; Licensing Exam Traps</span><span class="t-vi">⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</span></h3>
-    <ul class="t-en"><li>Using diameter in inches inside 0.785 D² without converting to feet (1 ft = 12 in → area is 144× off!).</li><li>Thinking doubling diameter only doubles pipe capacity — area scales with D², so doubling diameter quadruples (4×) volume and flow capacity!</li><li>Thinking hydrostatic pressure depends on tank width — a 10 m tall straw and a 10 m tall ocean dam exert the exact same ~1.0 bar bottom pressure.</li></ul>
+    <h3><span class="t-en" data-i18n="traps_h3">⚠️ Common Field &amp; Licensing Exam Traps</span><span class="t-vi">⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</span></h3>
+    <ul class="t-en" data-t-traps="1"><li>Using diameter in inches inside 0.785 D² without converting to feet (1 ft = 12 in → area is 144× off!).</li><li>Thinking doubling diameter only doubles pipe capacity — area scales with D², so doubling diameter quadruples (4×) volume and flow capacity!</li><li>Thinking hydrostatic pressure depends on tank width — a 10 m tall straw and a 10 m tall ocean dam exert the exact same ~1.0 bar bottom pressure.</li></ul>
     <ul class="t-vi"><li>Tưởng tăng đường kính gấp đôi chỉ tăng lưu lượng gấp đôi: thực tế tiết diện tỷ lệ theo D² nên tăng gấp 4 lần!</li><li>Chọn ống đẩy quá to khiến vận tốc &lt; 0.6 m/s → cát và bùn lắng đọng gây tắc ống; quá nhỏ (&gt; 2.5 m/s) → tốn điện bơm và nguy cơ búa nước.</li><li>Quên đổi đường kính từ mm sang mét (chia 1.000) trước khi bình phương D².</li></ul>
   </section>
 
   <section class="content-section">
-    <h2><span class="t-en">❓ Frequently Asked Engineering Questions</span><span class="t-vi">❓ Câu hỏi kỹ thuật thường gặp (FAQ)</span></h2>
-    <details class="faq"><summary>Why is 0.785 × D² the same as π × r²?</summary><p>Because radius r = D/2, so π × (D/2)² = (π / 4) × D² = 0.7854 × D². It tells you a circle fills 78.5% of a D × D square.</p></details>
-<details class="faq"><summary>What is the ideal velocity in a wastewater force main?</summary><p>Between 0.9 and 2.0 m/s (3–6.5 ft/s): fast enough to scour settled solids (&gt; 0.6 m/s) without causing excessive friction or water hammer (&gt; 2.5 m/s).</p></details>
-<details class="faq"><summary>How many meters of water equal 1 bar?</summary><p>10.197 meters (commonly rounded to 10.2 m in engineering) at 20°C — or 2.31 feet per PSI in US units.</p></details>
+    <h2><span class="t-en" data-i18n="faq_h2">❓ Frequently Asked Engineering Questions</span><span class="t-vi">❓ Câu hỏi kỹ thuật thường gặp (FAQ)</span></h2>
+    <details class="faq">
+  <summary><span class="t-en" data-t-detail="faq_q_0">Why is 0.785 × D² the same as π × r²?</span><span class="t-vi">Tại sao công thức 0.785 × D² lại tương đương với π × r²?</span></summary>
+  <p><span class="t-en" data-t-detail="faq_a_0">Because radius r = D/2, so π × (D/2)² = (π / 4) × D² = 0.7854 × D². It tells you a circle fills 78.5% of a D × D square.</span><span class="t-vi">Vì bán kính r = D/2, nên π × (D/2)² = (π / 4) × D² = 0.7854 × D². Hệ số này cho thấy hình tròn chiếm đúng 78.5% diện tích của hình vuông cạnh D × D.</span></p>
+</details>
+<details class="faq">
+  <summary><span class="t-en" data-t-detail="faq_q_1">What is the ideal velocity in a wastewater force main?</span><span class="t-vi">Vận tốc lý tưởng trong đường ống đẩy nước thải là bao nhiêu?</span></summary>
+  <p><span class="t-en" data-t-detail="faq_a_1">Between 0.9 and 2.0 m/s (3–6.5 ft/s): fast enough to scour settled solids (&gt; 0.6 m/s) without causing excessive friction or water hammer (&gt; 2.5 m/s).</span><span class="t-vi">Từ 0.9 đến 2.0 m/s (3–6.5 ft/s): đủ nhanh để cuốn trôi cặn lắng (&gt; 0.6 m/s) mà không gây tổn thất ma sát quá lớn hay búa nước nguy hiểm (&gt; 2.5 m/s).</span></p>
+</details>
+<details class="faq">
+  <summary><span class="t-en" data-t-detail="faq_q_2">How many meters of water equal 1 bar?</span><span class="t-vi">1 bar tương đương bao nhiêu mét cột nước?</span></summary>
+  <p><span class="t-en" data-t-detail="faq_a_2">10.197 meters (commonly rounded to 10.2 m in engineering) at 20°C — or 2.31 feet per PSI in US units.</span><span class="t-vi">Bằng 10.197 mét cột nước (kỹ thuật thường làm tròn 10.2 m) ở 20°C — hoặc tương đương 2.31 ft cho mỗi 1 PSI theo hệ đơn vị Mỹ.</span></p>
+</details>
   </section>
 
   <section class="content-section">
-    <h2><span class="t-en">🔗 Related Wastewater Engineering Calculators</span><span class="t-vi">🔗 Công cụ tính toán liên quan</span></h2>
-    <div class="related-grid"><a class="rel-link" href="pump-npsh-water-hammer-vfd-calculator.html"><span class="t-en">Pump NPSHa Cavitation, Joukowsky Water Hammer (ΔP) &amp; VFD Affinity Calculator →</span><span class="t-vi">Tính Xâm Thực Bơm (NPSHa), Xung Áp Búa Nước Joukowsky &amp; Biến Tần VFD →</span></a>
-<a class="rel-link" href="lbs-day-834-dosage-calculator.html"><span class="t-en">8.34 lbs/day &amp; kg/day Wastewater Loading &amp; Chemical Dosage Calculator →</span><span class="t-vi">Tính Tải Lượng Ô Nhiễm (8.34 lbs/day &amp; kg/ngày) &amp; Liều Lượng Hóa Chất →</span></a>
-<a class="rel-link" href="tank-buoyancy-uplift-safety-factor-calculator.html"><span class="t-en">Buried Concrete Tank Buoyancy / Uplift Safety Factor (FS ≥ 1.15) Calculator →</span><span class="t-vi">Kiểm Toán Chống Đẩy Nổi Bể Ngầm Bê Tông Cốt Thép (Hệ Số FS ≥ 1.15) →</span></a></div>
+    <h2><span class="t-en" data-i18n="related_h2">🔗 Related Wastewater Engineering Calculators</span><span class="t-vi">🔗 Công cụ tính toán liên quan</span></h2>
+    <div class="related-grid"><a class="rel-link" href="pump-npsh-water-hammer-vfd-calculator.html"><span class="t-en" data-t-rel="pump-npsh-water-hammer-vfd-calculator">Pump NPSHa Cavitation, Joukowsky Water Hammer (ΔP) &amp; VFD Affinity Calculator →</span><span class="t-vi">Tính Xâm Thực Bơm (NPSHa), Xung Áp Búa Nước Joukowsky &amp; Biến Tần VFD →</span></a>
+<a class="rel-link" href="lbs-day-834-dosage-calculator.html"><span class="t-en" data-t-rel="lbs-day-834-dosage-calculator">8.34 lbs/day &amp; kg/day Wastewater Loading &amp; Chemical Dosage Calculator →</span><span class="t-vi">Tính Tải Lượng Ô Nhiễm (8.34 lbs/day &amp; kg/ngày) &amp; Liều Lượng Hóa Chất →</span></a>
+<a class="rel-link" href="tank-buoyancy-uplift-safety-factor-calculator.html"><span class="t-en" data-t-rel="tank-buoyancy-uplift-safety-factor-calculator">Buried Concrete Tank Buoyancy / Uplift Safety Factor (FS ≥ 1.15) Calculator →</span><span class="t-vi">Kiểm Toán Chống Đẩy Nổi Bể Ngầm Bê Tông Cốt Thép (Hệ Số FS ≥ 1.15) →</span></a></div>
   </section>
 
   <footer class="wt-foot">
-    <span>© 2026 WaterTech Explained · Free Engineering Workbench (27 Interactive Labs · 30 Calculators · 6 Languages)</span>
-    <span><a href="../index.html">Labs Home</a> · <a href="index.html">All Calculators</a> · <a href="../study_pack.html">Free Study Pack</a> · <a href="../privacy.html">Privacy</a></span>
+    <span>
+      <span class="t-en" data-i18n="foot_hub">© 2026 WaterTech Explained · Free Engineering Workbench (30 Interactive Labs · 30 Calculators · 6 Languages)</span>
+      <span class="t-vi">© 2026 WaterTech Explained · Kho Công Cụ Kỹ Thuật Miễn Phí (30 Mô Phỏng 60fps · 31 Công cụ tính · 6 Ngôn ngữ)</span>
+    </span>
+    <span>
+      <a href="../index.html"><span class="t-en" data-i18n="foot_labs">30 Labs Home</span><span class="t-vi">30 Mô Phỏng</span></a> ·
+      <a href="index.html"><span class="t-en" data-i18n="foot_all_tools">All Calculators</span><span class="t-vi">Tất cả Công cụ</span></a> ·
+      <a href="../guides/index.html"><span class="t-en" data-i18n="foot_guides">Guides</span><span class="t-vi">Cẩm nang</span></a> ·
+      <a href="../study_pack.html"><span class="t-en" data-i18n="foot_study">Study Pack</span><span class="t-vi">Study Pack</span></a> ·
+      <a href="../privacy.html"><span class="t-en" data-i18n="foot_privacy">Privacy</span><span class="t-vi">Bảo mật</span></a>
+    </span>
   </footer>
 </main>
-<script defer src="calc_engine.js?v=2"></script>
+<script defer src="calc_engine.js?v=3"></script>
 </body>
 </html>

@@ -1,0 +1,2271 @@
+{
+  "lang": "es",
+  "ui": {
+    "back_labs": "← 30 Laboratorios 60fps",
+    "back_guides": "← Todas las 29 Guías",
+    "nav_calcs": "🧮 30 Calculadoras",
+    "nav_study": "📘 Guía de Estudio Gratis",
+    "nav_theme": "🌓 Tema",
+    "nav_builder": "⚡ Diseñador de Procesos",
+    "crumb_home": "Inicio",
+    "crumb_guides": "Guías de Diagnóstico",
+    "hub_badge": "● 29 GUÍAS DE DIAGNÓSTICO Y CASOS DE INGENIERÍA",
+    "hub_h1": "Guías de Diagnóstico de Plantas de Tratamiento y Casos de Ingeniería",
+    "hub_sub": "Manuales técnicos verificados con listas de verificación de 5 pasos en campo, matrices de diagnóstico rápido y enlace directo a 30 simuladores 60fps y 30 calculadoras.",
+    "search_lbl": "Filtro rápido",
+    "search_ph": "Buscar SVI, TMP, 7.14, SBR, RO, NPSH...",
+    "showing_tpl": "Mostrando {shown} / {total} guías",
+    "steps_chip": "{n} pasos",
+    "read_more": "Ver guía →",
+    "empty_msg": "No se encontró ninguna guía para este filtro.",
+    "empty_reset": "↺ Mostrar todas las guías",
+    "cats": {
+      "all": "Todas las Guías",
+      "bio": "Lodos Activados y BNR",
+      "membrane": "MBR, MBBR, UASB y RO",
+      "physchem": "Fisicoquímico y Desinfección",
+      "hydraulics": "Bombas, Alcantarillado y Civil",
+      "sludge": "Lodos y Biogás",
+      "exam": "Exámenes y Casos de Diseño"
+    },
+    "playbook_badge_prefix": "● GUÍA TÉCNICA DE CAMPO · ",
+    "toc_checklist": "✅ Lista de 5 Pasos",
+    "toc_matrix": "🔎 Matriz de Diagnóstico",
+    "toc_case": "📋 Caso Real Resuelto",
+    "toc_faq": "❓ Preguntas Frecuentes",
+    "toc_lab": "▶ Abrir Lab 60fps",
+    "checklist_h2": "✅ Lista Interactiva de Diagnóstico en Campo (5 Pasos)",
+    "checklist_count_tpl": "{done} / {total} verificaciones completadas",
+    "checklist_reset": "↺ Reiniciar",
+    "cta_detail_h3": "🎬 Simula esta falla en vivo a 60fps y verifica los cálculos",
+    "cta_detail_p_tpl": "Explora la física en {lab} y calcula tus datos reales con {tool} — 100% gratis, sin registro.",
+    "btn_open_lab": "▶ Abrir Lab 60fps",
+    "btn_open_calc": "🧮 Abrir Calculadora",
+    "btn_study": "📘 Guía de Estudio Gratis",
+    "matrix_h2": "🔎 Matriz Rápida: Síntoma → Causa Raíz → Acción Correctiva",
+    "matrix_cap": "Matriz de Diagnóstico en Campo (Criterios Verificados de Ingeniería)",
+    "th_sym": "Síntoma Observado",
+    "th_cause": "Causa Raíz Principal",
+    "th_fix": "Acción Correctiva Verificada",
+    "lbl_cause": "Causa Raíz",
+    "lbl_fix": "Acción Correctiva",
+    "case_h3": "📋 Caso Práctico de Planta Real",
+    "traps_h3": "⚠️ Errores Costosos de Operación y Diseño a Evitar",
+    "faq_h2": "❓ Preguntas Frecuentes de Campo y Examen",
+    "related_h2": "🔗 Guías de Diagnóstico Relacionadas",
+    "hub_cta_h3": "⚡ ¿Listo para dimensionar una PTAR, comparar Opciones A/B/C y exportar CAD / BOQ?",
+    "hub_cta_p": "Abre el Diseñador Multi-Objetivo de Procesos (A/B/C + Marca de Consultor + PDF 8 planos + AutoCAD .DXF) o practica gratis con 120 preguntas de examen.",
+    "foot_hub": "© 2026 WaterTech Explained · Guías Técnicas de Acceso Abierto (30 Labs · 30 Calculadoras · 29 Guías)",
+    "foot_labs": "30 Labs 60fps",
+    "foot_all_guides": "Todas las Guías",
+    "foot_calcs": "Calculadoras",
+    "foot_study": "Guía de Estudio",
+    "foot_privacy": "Privacidad"
+  },
+  "guides": {
+    "fix-high-svi-filamentous-bulking": {
+      "cat": "LODOS ACTIVADOS",
+      "title": "Cómo Solucionar el SVI Alto (> 150 mL/g) y el Esponjamiento Filamentoso (Bulking) en Lodos Activados",
+      "desc": "Guía de diagnóstico en campo paso a paso para SVI alto (> 150 mL/g) y esponjamiento filamentoso (bulking): distingue el bulking real del MLSS alto, identifica causas por bajo DO, relación F/M o nutrientes, y recupera la sedimentación del clarificador de forma segura.",
+      "lab_name": "Lab #02: Ecosistema de Lodos Activados y Rescate en 60s",
+      "tool_name": "Calculadora de SVI, Relación F/M y SRT",
+      "kpi_labels": [
+        "SVI Objetivo",
+        "Alerta Bulking",
+        "DO en Aireación",
+        "BOD : N : P"
+      ],
+      "steps": [
+        [
+          "Verificar SVI Real vs. MLSS Alto",
+          "Realiza una prueba de sedimentación de 30 min (SV30) Y mide los sólidos suspendidos en el licor mezclado (MLSS). Si SV30 = 600 mL/L con MLSS = 6,000 mg/L, el índice volumétrico de lodos (SVI) es 100 mL/g — tienes lodo sobreconcentrado (aumenta la purga de lodos WAS), ¡no esponjamiento filamentoso (bulking)!"
+        ],
+        [
+          "Revisar el Oxígeno Disuelto en Todas las Zonas",
+          "Traza el perfil de DO en la entrada, el centro y la salida del tanque de aireación. Un DO < 1.0 mg/L prolongado en la zona de entrada favorece el crecimiento de bacterias filamentosas Sphaerotilus natans y Tipo 1701."
+        ],
+        [
+          "Auditar la Relación BOD:N:P del Influente y la Septicidad",
+          "Las descargas industriales o de alimentos con relación BOD:N:P peor que 100:5:1 (o con H₂S/ácidos orgánicos > 5 mg/L) desencadenan esponjamiento por Thiothrix y Tipo 021N. Dosifica urea o fosfato diamónico (DAP) solo tras confirmar NH₄-N soluble < 1 mg/L o PO₄-P < 0.5 mg/L."
+        ],
+        [
+          "Inspeccionar la Relación F/M y Aplicar un Selector",
+          "Una relación F/M crónicamente baja (< 0.10 d⁻¹) y una edad del lodo (SRT) alta (> 20 d) seleccionan Microthrix parvicella y Tipo 0041. Incrementa la purga de lodos (WAS) gradualmente (≤ 10–15%/día) y conduce la recirculación de lodos (RAS) + agua residual cruda hacia un selector anóxico o anaerobio."
+        ],
+        [
+          "Cloración de Emergencia en RAS (Solo Último Recurso)",
+          "Si el manto de lodos amenaza con arrastre hacia el efluente (SVI > 250 mL/g), dosifica 2–6 kg Cl₂ por cada 1,000 kg MLSS·d en la línea de RAS monitoreando diariamente la turbidez del efluente — detén la cloración en cuanto el SVI baje de 150 mL/g."
+        ]
+      ],
+      "matrix": [
+        [
+          "DO < 1.0 mg/L en la entrada",
+          "Sphaerotilus natans, Tipo 1701",
+          "Subir velocidad del soplador con VFD; limpiar difusores tapados; mantener DO ≥ 2.0 mg/L"
+        ],
+        [
+          "F/M baja (< 0.10), SRT alta",
+          "Tipo 0041, Tipo 0675, Microthrix",
+          "Aumentar WAS 10%/día para bajar la SRT; agregar selector anóxico"
+        ],
+        [
+          "Influente séptico / sulfuros altos",
+          "Thiothrix, Beggiatoa, Tipo 021N",
+          "Preairear cárcamo húmedo; dosificar nitrato o sal férrica contra sulfuros"
+        ],
+        [
+          "Deficiencia de nutrientes (N o P)",
+          "Tipo 021N, Nostocoida limicola",
+          "Suplementar urea/amoniaco o ácido fosfórico hasta 100:5:1"
+        ]
+      ],
+      "case": "Una planta de lodos activados convencionales (CAS) de procesamiento de alimentos de 2,500 m³/d registró SV30 = 810 mL/L con MLSS = 3,200 mg/L (SVI = 253 mL/g). Los análisis de laboratorio mostraron NH₄-N en el efluente = 0.2 mg/L y DO de entrada = 0.4 mg/L. Aumentar la aireación en cabecera a 2.4 mg/L de DO y dosificar 18 kg/d de urea restableció el SVI a 128 mL/g en 11 días sin necesidad de clorar la RAS.",
+      "traps": [
+        "¡Subir el caudal de RAS al 150–200% durante el esponjamiento empuja MÁS carga hidráulica de sólidos al clarificador secundario, acelerando el arrastre del manto de lodos!",
+        "Sobredosificar cloro en la RAS (> 8 kg/1,000 kg MLSS·d) destruye las bacterias formadoras de flóculo y las nitrificantes, convirtiendo un problema de bulking en un incumplimiento por efluente lechoso de TSS y amonio."
+      ],
+      "faqs": [
+        [
+          "¿Aumentar la recirculación de lodos (RAS) corrige el esponjamiento filamentoso?",
+          "No. Incrementar la RAS traslada lodo temporalmente del clarificador secundario al tanque de aireación, pero una RAS elevada aumenta la tasa de carga de sólidos (SLR) en el clarificador y puede agravar el arrastre si el lodo sedimenta lentamente."
+        ],
+        [
+          "¿Qué tan rápido se recupera el SVI tras corregir la causa raíz?",
+          "Se requieren entre 1 y 2 edades del lodo (SRT, típicamente 10–21 días) para que las bacterias formadoras de flóculo nuevas y densas reemplacen a los filamentos existentes."
+        ],
+        [
+          "¿Cuándo debo medir el SVI diluido (DSVI)?",
+          "Siempre que SV30 supere 300 mL/L, diluye el licor mezclado 1:1 o 1:3 con efluente para mantener el volumen sedimentado por debajo de 200 mL/L — obteniendo un DSVI preciso y libre de efecto de pared."
+        ]
+      ]
+    },
+    "fix-rising-sludge-denitrification-clarifier": {
+      "cat": "LODOS ACTIVADOS",
+      "title": "Cómo Detener el Lodo Flotante por Desnitrificación y Burbujas de Gas en Clarificadores Secundarios",
+      "desc": "Distingue el lodo flotante por desnitrificación (burbujas de N₂) del esponjamiento filamentoso (bulking), reduce el tiempo de residencia del manto de lodos en el clarificador secundario e incorpora una zona anóxica de desnitrificación.",
+      "lab_name": "Lab #02: Ecosistema de Lodos Activados y Clarificador",
+      "tool_name": "Calculadora de SOR, Vertedero y SLR de Clarificadores",
+      "kpi_labels": [
+        "Manto en Clarificador",
+        "NO₃⁻-N en Efluente",
+        "SRT_bot Clarificador",
+        "DO Salida Aireación"
+      ],
+      "steps": [
+        [
+          "Confirmar el Lodo Flotante Mediante Prueba en Probeta de 60 Minutos",
+          "Observa la probeta de SV30 más allá de los 30 minutos, hasta los 60–90 minutos. Si el lodo sedimenta bien a los 30 min (SVI < 130 mL/g) y luego sube en grumos oscuros empujados por diminutas burbujas, se trata del clásico lodo flotante por desnitrificación."
+        ],
+        [
+          "Medir la Profundidad del Manto de Lodos y Subir la RAS de Inmediato",
+          "A diferencia del esponjamiento filamentoso, el lodo flotante por desnitrificación se corrige rápido bajando el manto del clarificador (< 0.6 m) para que las bacterias salgan antes de que el DO llegue a cero. Aumenta la RAS moderadamente (75–100% Q) y revisa la velocidad de la rastra."
+        ],
+        [
+          "Verificar el DO al Final de Aireación y la Concentración de Nitratos",
+          "Cuando el DO en la salida del tanque de aireación cae por debajo de 1.5 mg/L y el NO₃⁻-N del efluente supera 12–15 mg/L en agua cálida (> 22°C), las bacterias facultativas cambian a respiración de nitratos dentro del clarificador secundario en 45–60 minutos."
+        ],
+        [
+          "Habilitar u Optimizar la Desnitrificación Preanóxica (MLE)",
+          "Agrega o ajusta una zona anóxica aguas arriba con recirculación interna (IR = 200–300% Q) para que el nitrato se reduzca a gas N₂ de forma segura en el tanque anóxico mezclado y no en el clarificador en reposo."
+        ],
+        [
+          "Revisar la SRT de Verano (Evitar Nitrificación Total No Deseada)",
+          "Si tu permiso de descarga no exige límite de amonio y las temperaturas cálidas de verano provocan nitrificación no deseada, reducir ligeramente la edad del lodo (SRT, p. ej., de 6 → 3.5 días) puede eliminar por completo la formación de nitratos."
+        ]
+      ],
+      "matrix": [
+        [
+          "Sedimenta a los 30 min, flota a los 60–90 min",
+          "Gas N₂ por desnitrificación en el clarificador",
+          "Aumentar RAS para bajar el manto < 0.6 m; revisar rastra"
+        ],
+        [
+          "NO₃⁻-N alto en el efluente (> 15 mg/L)",
+          "Nitrificación completa sin zona anóxica",
+          "Activar/optimizar MLE anóxica + recirculación IR 200–300%"
+        ],
+        [
+          "Trozos sépticos oscuros + olor a huevo podrido",
+          "Zonas muertas / falla en la rastra de lodos",
+          "Inspeccionar brazo de rastra, interruptor de torque y tolva"
+        ],
+        [
+          "Espuma grasosa marrón claro espesa en superficie",
+          "Nata de Nocardia / Microthrix (no gas N₂)",
+          "Revisar mampara de natas, reducir SRT y retirar espuma atrapada"
+        ]
+      ],
+      "case": "Una planta municipal de 4,000 m³/d a 28°C presentaba placas de lodo flotante cada tarde pese a tener SVI = 98 mL/g. La altura del manto era de 1.8 m y el NO₃⁻-N del efluente alcanzaba 24 mg/L. Subir la RAS de 45% a 85% Q bajó el manto a 0.45 m, y aumentar la recirculación interna anóxica a 250% redujo el NO₃⁻-N del efluente a 7.2 mg/L, eliminando el lodo flotante en 48 horas.",
+      "traps": [
+        "Confundir lodo flotante por desnitrificación con esponjamiento filamentoso y clorar la RAS — ¡la cloración empeora la desnitrificación al destruir la estructura del flóculo mientras los nitratos siguen altos!",
+        "Detener las bombas de RAS durante la noche para ahorrar electricidad garantiza un manto anaerobio/anóxico en el clarificador que erupciona durante el pico de caudal matutino."
+      ],
+      "faqs": [
+        [
+          "¿Por qué el lodo flotante por desnitrificación empeora mucho más en verano que en invierno?",
+          "La velocidad de reacción de la desnitrificación aproximadamente se duplica por cada 10°C de aumento en la temperatura del agua, Y además el agua caliente retiene menos oxígeno disuelto al entrar al clarificador."
+        ],
+        [
+          "¿Cuál es la prueba más rápida para confirmar lodo flotante por desnitrificación?",
+          "Observa de cerca un grumo flotante en un vaso de precipitados y golpea suavemente la pared del vaso: si se desprenden diminutas burbujas de gas y el flóculo oscuro vuelve a hundirse de inmediato al fondo, es lodo flotante por N₂."
+        ],
+        [
+          "¿Una RAS baja puede causar lodo flotante incluso con SVI normal?",
+          "¡Sí! Una RAS baja deja que el lodo sedimentado permanezca en el clarificador durante > 2–3 horas, dando tiempo de sobra a las bacterias desnitrificantes para agotar el DO residual y liberar gas N₂."
+        ]
+      ]
+    },
+    "fix-nitrification-ph-crash-714-alkalinity": {
+      "cat": "NITRIFICACIÓN Y QUÍMICA",
+      "title": "Por Qué la Nitrificación Desploma el pH (Regla de Alcalinidad 7.14) y Dosificación de NaHCO₃",
+      "desc": "Comprende por qué oxidar 1 mg/L de NH₄⁺-N consume 7.14 mg/L de alcalinidad (como CaCO₃), por qué la caída de pH detiene la nitrificación por debajo de pH 6.5 y cómo calcular el NaHCO₃ o la recuperación anóxica de alcalinidad.",
+      "lab_name": "Lab #08: Desplome de Alcalinidad 7.14 y Nitrificación",
+      "tool_name": "Calculadora de Alcalinidad 7.14 y NaHCO₃",
+      "kpi_labels": [
+        "Alc. Consumida",
+        "Crédito Anóxico",
+        "Residual Seguro",
+        "pH Objetivo"
+      ],
+      "steps": [
+        [
+          "Verificar la Alcalinidad del Efluente Antes de Que Caiga el pH",
+          "La alcalinidad es el amortiguador del pH. En cuanto la alcalinidad del efluente cae por debajo de 50 mg/L como CaCO₃, el pH se desploma rápidamente de 7.0 a 5.5–6.0 en cuestión de horas."
+        ],
+        [
+          "Realizar el Balance de la Regla 7.14",
+          "Multiplica el NH₄⁺-N nitrificado (mg/L) × 7.14 para obtener la alcalinidad destruida. Resta 3.57 × NO₃⁻-N desnitrificado si hay una zona anóxica activa. Mantén siempre un residual ≥ 70–80 mg/L como CaCO₃."
+        ],
+        [
+          "Dimensionar con Precisión la Dosificación Química de Alcalinidad",
+          "Para aportar 1 mg/L de alcalinidad (como CaCO₃): dosifica 1.68 mg/L de bicarbonato de sodio (NaHCO₃, el más seguro y autoamortiguador cerca de pH 8.3), o 1.06 mg/L de carbonato de sodio (Na₂CO₃), o 0.80 mg/L de NaOH (riesgo de sobrepaso de pH)."
+        ],
+        [
+          "Activar o Aumentar la Desnitrificación Preanóxica (Crédito Gratuito del 50%)",
+          "Cada 1 mg/L de NO₃⁻-N desnitrificado en la zona anóxica devuelve 3.57 mg/L de alcalinidad como CaCO₃ — reduciendo permanentemente el gasto en bicarbonato de sodio entre 40–50%."
+        ],
+        [
+          "Revisar Aguas Blandas o Corrientes de Alto Amonio (Hospitales, Centrado, Lixiviados)",
+          "Las aguas municipales blandas (< 120 mg/L de alcalinidad) o las corrientes con alto NH₄⁺ (> 60 mg/L, p. ej., hospitales o centrado de deshidratación) casi SIEMPRE agotan la alcalinidad sin dosificación dedicada."
+        ]
+      ],
+      "matrix": [
+        [
+          "pH 6.2, NH₄⁺ subiendo, DO = 3.0 mg/L",
+          "Alcalinidad agotada (< 30 mg/L CaCO₃)",
+          "Dosificar NaHCO₃ de inmediato para restaurar Alc. ≥ 80 mg/L"
+        ],
+        [
+          "Hospital / Residencia con NH₄⁺ = 85 mg/L",
+          "¡Se necesitan 7.14 × 80 = 571 mg/L de Alc.!",
+          "Instalar dosificación alcalina controlada por pH + recirculación anóxica"
+        ],
+        [
+          "Adición previa de alumbre/férrico para fósforo",
+          "¡Los coagulantes consumen alcalinidad adicional!",
+          "Sumar 0.50 mg Alc. por mg de alumbre o 0.93 por mg de FeCl₃"
+        ],
+        [
+          "Factura química muy alta por NaHCO₃",
+          "Sin recirculación interna hacia el tanque anóxico",
+          "Subir recirculación IR (200–300%) para aprovechar crédito 3.57"
+        ]
+      ],
+      "case": "Una planta MBR de un centro médico de 600 m³/d tenía un influente con NH₄⁺-N = 75 mg/L y alcalinidad = 190 mg/L. Nitrificar 70 mg/L exigía 70 × 7.14 = 500 mg/L como CaCO₃. Incluso con 35 mg/L desnitrificados (crédito de +125 mg/L), el déficit neto para mantener 80 mg/L residuales fue 500 − 190 − 125 + 80 = 265 mg/L CaCO₃ → 600 × 265 × 1.68 / 1,000 = 267 kg/d de NaHCO₃.",
+      "traps": [
+        "Usar 1.0 mg de NaHCO₃ por 1.0 mg de déficit de CaCO₃ — ¡el factor molar de conversión es 1.68 (porque PM NaHCO₃ = 84 frente a peso eq. CaCO₃ = 50, así que 84/50 = 1.68)!",
+        "Suponer que un pH neutro de 7.2 en el influente garantiza suficiente alcalinidad — ¡el agua blanda puede tener pH 7.3 con apenas 40 mg/L de alcalinidad como CaCO₃!"
+      ],
+      "faqs": [
+        [
+          "¿A qué pH se detiene la nitrificación?",
+          "La nitrificación cae bruscamente por debajo de pH 6.8 (perdiendo aproximadamente 50% de actividad a pH 6.3) y prácticamente se detiene por debajo de pH 5.8–6.0."
+        ],
+        [
+          "¿Por qué se prefiere NaHCO₃ frente a NaOH en plantas pequeñas y medianas?",
+          "El bicarbonato de sodio amortigua naturalmente alrededor de pH 8.3, de modo que una sobredosis accidental de bomba no puede disparar el pH de aireación a 10+ ni matar la biomasa como ocurre con la sosa cáustica (NaOH)."
+        ],
+        [
+          "¿Cuánta alcalinidad destruyen el alumbre o el cloruro férrico?",
+          "El sulfato de aluminio líquido comercial (alumbre) consume ~0.50 mg CaCO₃ por mg de alumbre, y el cloruro férrico (FeCl₃) consume ~0.93 mg CaCO₃ por mg de FeCl₃ — inclúyelo siempre en tu balance de 7.14."
+        ]
+      ]
+    },
+    "fix-nocardia-brown-foam-aeration-tank": {
+      "cat": "LODOS ACTIVADOS",
+      "title": "Cómo Identificar y Eliminar la Espuma Marrón Espesa de Nocardia / Microthrix en Tanques de Aireación",
+      "desc": "Diagnostica la espuma blanca esponjosa de lodo joven frente a la espuma biológica marrón chocolate de Nocardia/Microthrix, rompe el ciclo de recirculación de natas atrapadas y restaura la superficie limpia del tanque.",
+      "lab_name": "Lab #02: Ecosistema de Lodos Activados y Diagnóstico de Espumas",
+      "tool_name": "Calculadora de SVI, F/M y Edad del Lodo (SRT)",
+      "kpi_labels": [
+        "Tipo de Espuma",
+        "Causa Raíz",
+        "SRT Objetivo",
+        "FOG Influente"
+      ],
+      "steps": [
+        [
+          "Clasificar Primero el Color y la Textura de la Espuma",
+          "Espuma BLANCA esponjosa y viva = lodo joven / MLSS bajo / detergentes (reducir WAS). Mousse grasoso MARRÓN CHOCOLATE espeso y viscoso = Nocardia (Gordonia) o Microthrix parvicella (lodo viejo + grasas y aceites FOG)."
+        ],
+        [
+          "Eliminar Natas Atrapadas y Lazos de Recirculación",
+          "¡Revisa cada mampara sumergida y canaleta de natas! Atrapar espuma marrón detrás de mamparas sumergidas otorga a Nocardia una SRT infinita en la superficie — NUNCA devuelvas las natas del clarificador a la obra de cabecera."
+        ],
+        [
+          "Controlar las Grasas y Aceites (FOG) del Influente",
+          "Nocardia y Microthrix prosperan con ácidos grasos de cadena larga. Verifica que las trampas de grasas o desnatadores DAF aguas arriba mantengan el FOG que entra al proceso biológico por debajo de 35–50 mg/L."
+        ],
+        [
+          "Reducir Gradualmente la SRT (Lavar los Microorganismos Espumantes)",
+          "Aumenta la purga de lodos (WAS) 10–15%/día para ajustar la edad del lodo (SRT) hacia el mínimo requerido para nitrificar (p. ej., 8–10 días a 22°C). La purga selectiva superficial (retirando espuma desde arriba) actúa 5× más rápido que la purga de fondo."
+        ],
+        [
+          "Aspersión Localizada de Cloro en Superficie (Sin Dosificación Masiva)",
+          "Pulveriza una niebla fina de NaOCl diluido al 0.5–1.0% directamente sobre las capas de espuma atrapadas (2–3 g Cl₂/m² de superficie de espuma) en lugar de verter cloro en todo el tanque de aireación."
+        ]
+      ],
+      "matrix": [
+        [
+          "Espuma blanca esponjosa y voluminosa",
+          "Lodo joven (MLSS bajo / F/M alta) o detergentes",
+          "Reducir WAS para subir MLSS; evitar exceso de antiespumante"
+        ],
+        [
+          "Mousse marrón oscuro espeso y grasoso",
+          "Nocardia / Microthrix (SRT alta + FOG)",
+          "Desnatar y purgar espuma (nunca recircular); bajar SRT; cortar FOG"
+        ],
+        [
+          "Nata aceitosa gris/negra + mal olor",
+          "Lodo séptico / bolsas anaerobias",
+          "Revisar mezcladores y zonas muertas de aireación; limpiar arena"
+        ],
+        [
+          "Capa ligera beige delgada y espumosa",
+          "Biomasa sana en maduración normal",
+          "No requiere acción correctiva — monitorear SVI"
+        ]
+      ],
+      "case": "Una planta MBBR-CAS de un resort de 1,200 m³/d acumuló 25 cm de espuma marrón oscuro de Nocardia cuando la grasa de cocina pasó por alto un interceptor tapado (FOG = 145 mg/L) y los operadores bombearon las natas del clarificador de vuelta al tanque de ecualización (EQ). Limpiar la trampa de grasas, enviar las natas directo al espesador de lodos y bajar la SRT de 24 d a 11 d eliminó el 95% de la espuma en 14 días.",
+      "traps": [
+        "Aplicar grandes cantidades de antiespumantes de silicona sobre espuma de Nocardia — ¡muchos antiespumantes a base de petróleo o silicona sirven de ALIMENTO para Nocardia y hacen que la espuma regrese aún más espesa!",
+        "Rociar con manguera la espuma marrón de vuelta al tanque de aireación solo vuelve a sembrar el reactor biológico."
+      ],
+      "faqs": [
+        [
+          "¿Puedo distinguir Nocardia de la espuma de lodo joven sin microscopio?",
+          "Sí: la espuma de Nocardia es persistente, color marrón oscuro/chocolate, pegajosa como crema de cacahuate y sigue flotando incluso con los sopladores apagados. La espuma blanca de lodo joven colapsa rápido al reducir la aireación."
+        ],
+        [
+          "¿Por qué las mamparas sumergidas empeoran la espuma de Nocardia?",
+          "Porque las células hidrofóbicas de Nocardia flotan hacia la superficie; las mamparas de salida sumergidas las atrapan permanentemente dentro del tanque mientras el flóculo sano sale por debajo."
+        ],
+        [
+          "¿Reducir la SRT pone en riesgo la nitrificación?",
+          "Sí, si se baja demasiado rápido o demasiado bajo. Monitorea el NH₄⁺-N del efluente a diario y mantén la SRT por encima del mínimo corregido por temperatura (~6–8 d a 25°C, ~10–12 d a 15°C)."
+        ]
+      ]
+    },
+    "fix-pin-floc-straggler-floc-cloudy-effluent": {
+      "cat": "LODOS ACTIVADOS",
+      "title": "Flóculo Fino (Pin-Floc) vs. Crecimiento Disperso: Cómo Corregir Efluente Turbio en el Clarificador Secundario (SRT y Toxicidad)",
+      "desc": "Por qué un SVI < 60 mL/g puede seguir incumpliendo los permisos de TSS: distingue el flóculo fino (pin-floc) por lodo viejo sobreoxidado del crecimiento disperso por toxicidad o lodo joven, y ajusta SRT, cizallamiento y balance de nutrientes.",
+      "lab_name": "Lab #02: Ecosistema de Lodos Activados y Salud del Flóculo",
+      "tool_name": "Calculadora de BOD/COD y Nutrientes 100:5:1",
+      "kpi_labels": [
+        "SVI Pin-Floc",
+        "TSS Efluente Obj.",
+        "MLVSS/MLSS Obj.",
+        "Cizalla Aireación"
+      ],
+      "steps": [
+        [
+          "Inspeccionar la Claridad del Sobrenadante en una Probeta de 1L",
+          "El flóculo fino (pin-floc) sedimenta muy rápido (SVI < 70 mL/g) dejando diminutas partículas oscuras/marrones discretas suspendidas sobre un manto compacto. El crecimiento disperso permanece uniformemente gris lechoso con pobre floculación."
+        ],
+        [
+          "Revisar la SRT y la Relación MLVSS/MLSS para Pin-Floc de Lodo Viejo",
+          "Si la edad del lodo (SRT) supera 25–30 días y MLVSS/MLSS cae por debajo de 0.65, las bacterias carecen de esqueleto filamentoso y se fragmentan en ceniza puntual. Incrementa la purga WAS 10–15%/día para rejuvenecer la biomasa."
+        ],
+        [
+          "Revisar el Exceso de Mezclado en Aireación y el Cizallamiento de Bombas",
+          "Un DO excesivo (> 4–5 mg/L) o bombas centrífugas de RAS sobredimensionadas a altas RPM rompen por cizallamiento los bioflóculos delicados antes del clarificador. Ajusta el VFD del soplador a 2.0–2.5 mg/L de DO."
+        ],
+        [
+          "Descartar Choque Tóxico o F/M Alta (Crecimiento Disperso)",
+          "Si el sobrenadante está uniformemente lechoso Y la BOD/COD del efluente saltó de golpe, verifica picos de pH en el influente (< 5.5 o > 9.5), metales pesados, desinfectantes o una relación F/M alta (> 0.6 d⁻¹)."
+        ],
+        [
+          "Verificar la Campana Deflectora Central del Clarificador y Apoyo con Polímero",
+          "Asegúrate de que la campana central del clarificador disipe la velocidad del chorro de entrada (< 0.03 m/s). Durante una recuperación aguda, dosificar trazas de polímero aniónico (0.3–0.8 mg/L) a la entrada del clarificador restablece la captura."
+        ]
+      ],
+      "matrix": [
+        [
+          "Sedimentación rápida, SVI < 65, motas puntuales",
+          "Lodo viejo sobreoxidado (flóculo fino / pin-floc)",
+          "Aumentar WAS para bajar SRT; recortar exceso de DO"
+        ],
+        [
+          "Turbidez lechosa uniforme + sCOD alta",
+          "Choque tóxico / pico de pH / surfactantes",
+          "Desviar choque a EQ; neutralizar pH; resembrar biomasa"
+        ],
+        [
+          "Turbidez lechosa + espuma blanca joven",
+          "Arranque / exceso de WAS (F/M alta)",
+          "Suspender purga (WAS = 0) hasta alcanzar MLSS objetivo"
+        ],
+        [
+          "Los flóculos se rompen en la entrada del clarificador",
+          "Cizallamiento mecánico o hidráulico",
+          "Bajar DO del soplador; revisar campana deflectora central"
+        ]
+      ],
+      "case": "Una PTAR de hotel con aireación extendida (350 m³/d) operó con purga WAS igual a cero durante 4 meses (MLSS 5,800 mg/L, SVI = 54 mL/g, DO = 5.2 mg/L). Los TSS del efluente alcanzaron 48 mg/L por arrastre de flóculo fino (pin-floc). Bajar el DO a 2.2 mg/L y purgar 12 m³/d de WAS llevó los MLSS a 3,400 mg/L, el SVI a 95 mL/g y redujo los TSS del efluente a 9 mg/L.",
+      "traps": [
+        "Creer que un SVI más bajo siempre es mejor — ¡un SVI por debajo de 60–70 mL/g suele indicar flóculo fino (pin-floc) quebradizo con peores TSS en el efluente que un SVI = 100 mL/g!",
+        "Detener la purga de lodos (WAS) al ver flóculo fino turbio envejece aún más el lodo y aumenta la turbidez."
+      ],
+      "faqs": [
+        [
+          "¿Por qué los flóculos sanos necesitan una pequeña cantidad de filamentos?",
+          "Una estructura interna moderada de filamentos actúa como el acero de refuerzo en el concreto, dando al flóculo de lodos activados resistencia a la tracción para atrapar coloides finos."
+        ],
+        [
+          "¿Qué indica una relación MLVSS/MLSS baja (< 0.65)?",
+          "Acumulación de ceniza inorgánica inerte o arena en el reactor — generalmente por una SRT muy prolongada o un desarenado deficiente aguas arriba."
+        ],
+        [
+          "¿Cómo distingo un choque tóxico de un crecimiento disperso por F/M alta?",
+          "Mide la Tasa de Consumo de Oxígeno (OUR) u observa el DO: un choque tóxico dispara el DO hacia arriba rápidamente (las bacterias dejan de respirar), mientras que una F/M alta desploma el DO bruscamente."
+        ]
+      ]
+    },
+    "anoxic-vs-anaerobic-zones-bardenpho-a2o": {
+      "cat": "BNR · NITRÓGENO Y FÓSFORO",
+      "title": "Zonas Anóxica vs. Anaerobia vs. Aerobia: Cómo Evitar el Envenenamiento por Nitratos en A²/O y BNR",
+      "desc": "Domina las ventanas de ORP, por qué el O₂ libre o el NO₃⁻ en la zona anaerobia destruyen la remoción biológica de fósforo (Bio-P / EBPR) y cómo ajustar la RAS + recirculación interna (IR) en plantas MLE y A²/O.",
+      "lab_name": "Lab #06: Tríada Anaerobia vs. Anóxica vs. Aerobia",
+      "tool_name": "Calculadora de BOD/COD y Nutrientes C:N:P",
+      "kpi_labels": [
+        "ORP Anaerobio",
+        "ORP Anóxico",
+        "ORP Aerobio",
+        "IR Óptima MLE"
+      ],
+      "steps": [
+        [
+          "Diferenciar Claramente los Tres Aceptores de Electrones",
+          "La zona aerobia usa O₂ libre (DO 2–3 mg/L); la anóxica tiene DO < 0.3 mg/L pero usa el oxígeno ligado del NO₃⁻ (desnitrificación); la zona anaerobia verdadera no tiene NI O₂ NI NO₃⁻ (indispensable para que las PAOs liberen P y capten VFAs)."
+        ],
+        [
+          "Diagnosticar el Envenenamiento por Nitratos en la Zona Anaerobia A²/O",
+          "Si falla el Bio-P (TP alto en el efluente), mide el NO₃⁻-N en la RAS que entra al tanque anaerobio. Las heterótrofas ordinarias consumen primero los VFA usando NO₃⁻, dejando sin alimento a las PAOs cuando el NO₃⁻-N en la RAS supera 4–6 mg/L."
+        ],
+        [
+          "Verificar la Relación Carbono/Nitrógeno (rbCOD / BOD:TKN)",
+          "La desnitrificación completa requiere ~4–5 mg de BOD₅ por mg de NO₃⁻-N removido. Las aguas con baja relación C:N (BOD/NH₄ < 4, p. ej., hospitales o pretratamiento séptico) necesitan carbono externo (metanol/acetato/melaza) o alimentación escalonada."
+        ],
+        [
+          "Evitar el Arrastre de Oxígeno Disuelto en la Recirculación Interna (IR)",
+          "No tomes el licor mezclado de la IR desde una zona de DO alto (> 3.5 mg/L) ni lo descargues en caída libre salpicando al tanque anóxico — el O₂ arrastrado quema la valiosa BOD del influente antes de que comience la desnitrificación."
+        ],
+        [
+          "Optimizar la Relación de Recirculación Interna (Evitar > 400% Q)",
+          "La remoción teórica máxima de NO₃⁻ es = (IR + RAS) / (1 + IR + RAS). Con RAS = 100% e IR = 300%, la remoción máxima es 80%; elevar la IR > 400% desperdicia energía de bombeo e inunda la zona anóxica con oxígeno disuelto."
+        ]
+      ],
+      "matrix": [
+        [
+          "ORP anóxico > +80 mV, pobre remoción de TN",
+          "Exceso de DO arrastrado por la IR o vórtice del mezclador",
+          "Bajar DO al final de aireación a 1.8–2.0; sumergir descarga IR"
+        ],
+        [
+          "TP alto en efluente A²/O pese al tanque anaerobio",
+          "Nitrato en RAS (> 5 mg/L) envenenando la zona anaerobia",
+          "Mejorar desnitrificación anóxica o cambiar a UCT / Johannesburg"
+        ],
+        [
+          "BOD/NH₄ baja (< 3.5), NO₃⁻ permanece > 15 mg/L",
+          "Desnitrificación limitada por carbono",
+          "Dosificar carbono externo (3 kg MeOH/kg NO₃-N) o derivar primario"
+        ],
+        [
+          "NH₄⁺ alto + NO₃⁻ alto simultáneamente",
+          "SRT corta o temperatura fría (< 15°C)",
+          "Aumentar SRT reduciendo WAS; verificar alcalinidad ≥ 80 mg/L"
+        ]
+      ],
+      "case": "Una planta municipal A²/O de 5,000 m³/d lograba NH₄⁺-N < 1.5 mg/L pero incumplía Nitrógeno Total (19 mg/L) y Fósforo Total (3.8 mg/L). Las sondas de ORP en campo marcaron ORP anóxico = +95 mV porque el DO al final de aireación era 4.8 mg/L y la IR estaba en 400% Q. Recortar el DO final a 2.0 mg/L y fijar la IR en 250% bajó el ORP anóxico a −20 mV, reduciendo el TN del efluente a 8.4 mg/L y el TP a 1.1 mg/L.",
+      "traps": [
+        "Usar 'anóxico' y 'anaerobio' como sinónimos — en ingeniería de aguas residuales son estrictamente distintos (¡en anóxico HAY nitrato; en anaerobio hay CERO nitrato y CERO DO!).",
+        "Olvidar la RAS en la fórmula de desnitrificación máxima MLE: el retorno total es IR + RAS, no solo IR."
+      ],
+      "faqs": [
+        [
+          "¿Por qué siguen siendo importantes los mezcladores sumergidos en tanques anóxicos si los sopladores están apagados?",
+          "Sin un mezclado suave (8–12 W/m³), la biomasa se asienta en el fondo y deja de entrar en contacto con el agua rica en nitratos. Evita turbulencia superficial de alta velocidad que incorpore aire."
+        ],
+        [
+          "¿Qué hacer si el influente carece de VFA para la remoción biológica de fósforo (Bio-P)?",
+          "Añade un fermentador lateral de lodo primario, o complementa el Bio-P con una pequeña dosis de afinación de alumbre/férrico (0.5–1.0 mol metal/mol P) antes del clarificador secundario."
+        ],
+        [
+          "¿Cuánta alcalinidad se recupera en la zona anóxica?",
+          "3.57 mg CaCO₃ por cada mg de NO₃⁻-N desnitrificado — exactamente el 50% de los 7.14 mg CaCO₃ consumidos durante la nitrificación."
+        ]
+      ]
+    },
+    "sbr-decant-surge-cycle-troubleshooting": {
+      "cat": "REACTORES DISCONTINUOS SBR",
+      "title": "Diagnóstico de Ciclos SBR y Pico de Decantación 2.1×: Solución a TSS Altos y Fallas de Desinfección",
+      "desc": "Domina el ciclo SBR de 4 fases (Llenado, Reacción, Sedimentación, Decantación), por qué los picos de descarga del decantador SBR alcanzan 2–3× el caudal medio y cómo prevenir fallas de CT en desinfección y succión de flóculos por vórtice.",
+      "lab_name": "Lab #29: Reactor SBR de 5 Fases y Laboratorio de Decantador",
+      "tool_name": "Calculadora de Ciclo SBR y Dimensionamiento de Decantador",
+      "kpi_labels": [
+        "Pico Decantación",
+        "Fase Sedimentación",
+        "Margen de Altura",
+        "Duración de Ciclo"
+      ],
+      "steps": [
+        [
+          "Verificar las Unidades Aguas Abajo con el Pico de Decantación (¡No Q_avg!)",
+          "Un SBR que descarga el 25% del caudal diario en una ventana de decantación de 45 min genera un caudal instantáneo 2.1–3.2× superior a Q_avg. Dimensiona tanques de contacto de cloro, canales UV y tuberías de salida para Q_decant — o instala un tanque de ecualización post-SBR."
+        ],
+        [
+          "Verificar la Altura Libre Mínima Entre Decantador y Manto de Lodos",
+          "Mide la altura del lodo sedimentado al final de los 45–60 min de Sedimentación. Mantén ≥ 0.6–1.0 m de colchón de agua clara entre la cota mínima del vertedero del decantador SBR y la parte superior del manto de lodos para evitar que el vórtice succione sólidos."
+        ],
+        [
+          "Usar Llenado Anóxico como Selector Natural y Desnitrificación",
+          "Opera el primer 30–50% del Llenado con mezcladores ENCENDIDOS y sopladores APAGADOS (Llenado Anóxico). Esto consume los nitratos del ciclo previo, recupera 3.57 de alcalinidad y suprime naturalmente el esponjamiento filamentoso."
+        ],
+        [
+          "Auditar Válvulas Actuadas por PLC e Interruptores de Nivel del Decantador",
+          "Una válvula motorizada de aire atascada o un transmisor ultrasónico de nivel descalibrado provoca aireación + decantación simultáneas — ¡arrastrando licor mezclado de inmediato hacia el efluente!"
+        ],
+        [
+          "Ajustar el Tiempo de Ciclo Durante Tormentas o Caudales Pico",
+          "Configura el modo tormenta en el PLC para acortar con seguridad las fases de Reposo/Reacción (preservando siempre ≥ 45 min de Sedimentación) de modo que los caudales altos nunca activen el rebose de emergencia."
+        ]
+      ],
+      "matrix": [
+        [
+          "Coliformes del efluente fallan solo al decantar",
+          "Tanque de cloro dimensionado con Q_avg y no Q_decant",
+          "Agregar ecualización post-SBR o dosificación Cl₂ proporcional al caudal"
+        ],
+        [
+          "Picos de TSS en los últimos 10 min de decantación",
+          "Manto de lodos muy cerca del nivel mínimo de agua",
+          "Aumentar WAS para bajar MLSS; subir el BWL en 0.2–0.3 m"
+        ],
+        [
+          "NO₃⁻-N alto en el efluente (> 15 mg/L)",
+          "Aireación continua durante toda la fase de Llenado",
+          "Cambiar los primeros 45 min de Llenado a Llenado Anóxico sin airear"
+        ],
+        [
+          "El lodo flota durante la fase de Sedimentación",
+          "Desnitrificación dentro de la ventana de 60 min",
+          "Acortar Sedimentación a 45 min; reforzar desnitrificación en Llenado Anóxico"
+        ]
+      ],
+      "case": "Una planta SBR de parque industrial de 5,000 m³/d (2 tanques, ciclo de 4h, 45 min de decantación) tenía Q_avg = 208 m³/h, pero Q_decant instantáneo llegó a 444 m³/h (2.13× Q_avg). Su tanque de contacto de cloro de 105 m³ apenas ofrecía 14 min de HRT nominal al decantar, provocando fallas de E. coli. Agregar un tanque regulador post-SBR de 180 m³ ecualizó la salida a 210 m³/h y redujo el costo de capital en UV/Cl₂ en 38%.",
+      "traps": [
+        "Dimensionar la desinfección aguas abajo, los filtros de arena o el UV con el caudal medio diario Q_avg en lugar de Q_decant — ¡el rechazo #1 en revisiones de ingeniería de SBR!",
+        "Operar un solo tanque SBR sin un tanque de Ecualización aguas arriba (¡no hay dónde almacenar el agua residual continua durante Sedimentación + Decantación!)."
+      ],
+      "faqs": [
+        [
+          "¿Cuántos reactores SBR se necesitan para caudal continuo sin un tanque EQ enorme?",
+          "Al menos 2 tanques (idealmente 3–4 para plantas > 2,000 m³/d) desfasados para que un reactor esté siempre en Llenado mientras otro sedimenta y decanta."
+        ],
+        [
+          "¿Cuál es una carga hidráulica segura para el vertedero del decantador?",
+          "Mantén la carga sobre el vertedero del decantador flotante por debajo de 15–25 m³/h por metro de longitud de vertedero para evitar el arrastre del manto por vórtice."
+        ],
+        [
+          "¿Un SBR requiere clarificador secundario separado o bomba de RAS?",
+          "No — la clarificación ocurre dentro del propio reactor durante la fase quieta de Sedimentación, reduciendo la huella de concreto en ~15–25% respecto a CAS convencional."
+        ]
+      ]
+    },
+    "fix-mbr-high-tmp-membrane-fouling": {
+      "cat": "MEMBRANAS MBR",
+      "title": "Cómo Diagnosticar y Corregir TMP Alta y Ensuciamiento de Membranas en Plantas MBR",
+      "desc": "Diagnostica biopelícula orgánica vs. incrustación mineral inorgánica vs. trenzado de cabello/fibras en módulos sumergidos de PVDF de biorreactor de membrana (MBR); optimiza flujo neto (12–20 LMH), aireación de fregado y CIP con NaOCl/ácido cítrico.",
+      "lab_name": "Lab #04: Ensuciamiento de Membranas MBR, Flujo y TMP",
+      "tool_name": "Calculadora de Flujo (LMH), Área y TMP de MBR",
+      "kpi_labels": [
+        "Flujo Neto Diseño",
+        "TMP de Alerta",
+        "TMP Alarma Máx.",
+        "Tamiz Fino"
+      ],
+      "steps": [
+        [
+          "Revisar Primero la Permeabilidad Corregida por Temperatura",
+          "¡El agua fría es más viscosa! Normaliza siempre la permeabilidad a 20°C (μ₂₀ / μ_T) antes de asumir bioensuciamiento — una caída de 10°C aumenta la presión transmembrana (TMP) en ~25% automáticamente."
+        ],
+        [
+          "Inspeccionar el Tamiz Fino (≤ 2 mm) y el Trenzado de Cabello",
+          "Si la TMP sube rápido y las limpiezas apenas ayudan, iza un casete e inspecciona si hay cabello o fibras enredadas alrededor de las fibras huecas. Cualquier paso de sólidos > 2 mm arruina los módulos MBR en semanas."
+        ],
+        [
+          "Verificar el Aire de Fregado y la Viscosidad de MLSS (8–12 g/L)",
+          "Mantén los MLSS dentro del tanque MBR estrictamente en la banda de 8,000–12,000 mg/L (nunca > 14,000 mg/L, donde la viscosidad se dispara exponencialmente y ahoga el fregado por aire). Confirma que los sopladores de burbuja gruesa entreguen toda la SAD_m de diseño (0.25–0.40 Nm³/m²·h)."
+        ],
+        [
+          "Ejecutar Relajación + Limpieza de Mantenimiento (MC) Antes del CIP Profundo",
+          "Ciclo estándar: 8–9 min de permeación + 1–2 min de relajación (succión cero, aire de fregado ENCENDIDO), más limpieza semanal de mantenimiento con NaOCl (200–500 mg/L). ¡Nunca esperes a que la TMP alcance 50 kPa!"
+        ],
+        [
+          "Ajustar el Químico del CIP de Recuperación al Tipo de Ensuciante",
+          "Bioensuciamiento orgánico/EPS → 1,000–3,000 mg/L de NaOCl (pH ~10–11, ¡nunca superes el límite acumulado ppm·hr de cloro del fabricante!). Incrustación mineral inorgánica de calcio/hierro → ácido cítrico al 1–2% (pH 2.0–2.5). ¡NUNCA mezcles ácido e hipoclorito a la vez (gas Cl₂ tóxico)!"
+        ]
+      ],
+      "matrix": [
+        [
+          "TMP sube rápido, el CIP con NaOCl restaura permeabilidad",
+          "Bioensuciamiento orgánico por EPS / coloides",
+          "Revisar DO bajo, F/M alta o FOG > 50 mg/L; reforzar MC"
+        ],
+        [
+          "NaOCl falla; ácido cítrico (pH 2.2) restaura el flujo",
+          "Incrustación mineral de CaCO₃ / Fe / Mg",
+          "Revisar pH alto / dureza / arrastre de coagulante de hierro"
+        ],
+        [
+          "Ni NaOCl ni ácido cítrico restauran el flujo",
+          "Atascamiento físico de lodo / trenzado de cabello",
+          "Inspeccionar tamiz rotativo ≤2mm; lavar casetes manualmente con manguera"
+        ],
+        [
+          "Turbidez del permeado > 1 NTU + TMP baja",
+          "Fibra hueca rota / fuga en sello O-ring",
+          "Realizar prueba de caída de presión de aire; taponar fibra dañada"
+        ]
+      ],
+      "case": "Una planta MBR láctea de 1,500 m³/d operaba a un flujo de 24 LMH y MLSS = 15,200 mg/L, alcanzando TMP = 48 kPa cada 5 días. Bajar los MLSS a 9,800 mg/L aumentando la purga WAS, agregar un DAF de 5 bar para reducir el FOG de 180 a 22 mg/L y operar a 16 LMH amplió el intervalo de CIP profundo de 5 días a 4.5 meses.",
+      "traps": [
+        "Operar un MBR a flujos pico instantáneos (> 30 LMH) sin un tanque de Ecualización provoca obstrucción irreversible dentro de los poros de la pared de la membrana.",
+        "Usar polímero catiónico aguas arriba del MBR — ¡el polímero catiónico residual se adhiere de forma irreversible a las membranas PVDF con carga negativa!"
+      ],
+      "faqs": [
+        [
+          "¿Cuánto duran típicamente las membranas MBR de PVDF?",
+          "Entre 6 y 10 años con un tamizado fino adecuado ≤ 2 mm, un flujo neto conservador (14–18 LMH) y limpiezas de mantenimiento programadas."
+        ],
+        [
+          "¿Por qué un MBR nunca debe recibir FOG alto (> 50–80 mg/L)?",
+          "Las grasas emulsionadas recubren las superficies hidrofóbicas de la membrana y atrapan biomasa dentro de los haces de fibras, exigiendo DAF o separación de grasas aguas arriba."
+        ],
+        [
+          "¿Qué es el flujo crítico en la operación de MBR?",
+          "Es el umbral de flujo por encima del cual las partículas coloidales se depositan más rápido de lo que el cizallamiento del aire de fregado logra barrerlas, provocando un aumento exponencial de la TMP."
+        ]
+      ]
+    },
+    "mbbr-carrier-washout-media-fill-retrofit": {
+      "cat": "BIOPELÍCULA MBBR E IFAS",
+      "title": "Guía de Modernización MBBR e IFAS: Solución a Aglomeración de Medios, Taponamiento de Tamices y Penetración de DO",
+      "desc": "Evita las 4 fallas clásicas en MBBR: superar el 65% de llenado de medio portador plástico MBBR, tapar los tamices de retención, subairear la biopelícula (DO < 3 mg/L para nitrificación) y mal dimensionar la carga superficial (SALR).",
+      "lab_name": "Lab #11: Tank Tetris y Ampliación Compacta de Capacidad MBBR",
+      "tool_name": "Calculadora de Volumen de Medio MBBR y SALR",
+      "kpi_labels": [
+        "Llenado Óptimo",
+        "SALR de BOD",
+        "SALR de NH₄-N",
+        "DO Nitrificante"
+      ],
+      "steps": [
+        [
+          "Nunca Superar el 65–67% de Fracción de Llenado de Medio",
+          "Por encima del 65% de llenado, el medio portador plástico MBBR de HDPE se traba formando balsas estancadas que bloquean la circulación y crean zonas muertas anaerobias. Mantén el llenado de diseño en 30–55% (dejando margen para ampliaciones futuras)."
+        ],
+        [
+          "Mantener Mayor DO en el Licor (3.0–4.5 mg/L) para Nitrificación en Biopelícula",
+          "Dado que el oxígeno debe difundirse hacia el interior de la biopelícula, la nitrificación en MBBR exige 3.0–4.5 mg/L de DO en el seno del líquido (frente a 2.0 mg/L en CAS). Verifica las parrillas de difusores de acero inoxidable de burbuja gruesa/media para asegurar una agitación uniforme."
+        ],
+        [
+          "Dimensionar los Tamices de Retención para Velocidad de Aproximación ≤ 15–20 m/h",
+          "Los tamices de salida subdimensionados atrapan los portadores contra las ranuras en caudal pico, elevando el tirante de agua y desbordando el medio sobre el muro. Instala tuberías de barrido de aire directamente bajo tamices cilíndricos de alambre en cuña (wedge-wire)."
+        ],
+        [
+          "Evitar Espesor Excesivo de Biopelícula y Flotación del Medio",
+          "Cuando la carga orgánica es demasiado alta (> 20 g BOD/m²·d), una baba heterótrofa gruesa tapona los orificios de los portadores K1/K3 y asfixia a las nitrificantes. Separa la remoción de BOD (MBBR Etapa 1) de la nitrificación (MBBR Etapa 2)."
+        ],
+        [
+          "Contemplar la Separación de Sólidos Aguas Abajo (¡Sigue Siendo Necesaria!)",
+          "Un MBBR puro genera sólidos de biopelícula desprendida finos y ligeros que NO sedimentan bien sin un sedimentador lamelar/DAF + trazas de coagulante o una etapa floculante IFAS/CAS."
+        ]
+      ],
+      "matrix": [
+        [
+          "Los portadores se apilan contra el tamiz de salida",
+          "Velocidad en tamiz > 25 m/h o falta barrido de aire",
+          "Instalar tamiz cilíndrico wedge-wire + cuchilla de aire inferior"
+        ],
+        [
+          "Portadores estáticos/muertos en esquinas del tanque",
+          "Llenado > 65% o mala distribución de difusores",
+          "Reducir llenado ≤ 60%; rebalancear cabezal de aireación"
+        ],
+        [
+          "Buena remoción de BOD, pero falla NH₄⁺ en MBBR",
+          "DO < 2.5 mg/L o heterótrofas sobrecreciendo el medio",
+          "Subir DO a 3.5–4.0 mg/L; dividir en MBBR de 2 etapas"
+        ],
+        [
+          "TSS altos en el efluente tras MBBR puro",
+          "Sólidos suspendidos finos de biopelícula desprendida",
+          "Agregar afinación con lamelar/DAF o microdosis de PAC (10–20 mg/L)"
+        ]
+      ],
+      "case": "Un tanque CAS sobrecargado de un resort de 1,000 m³/d necesitaba alcanzar 1,800 m³/d sin terreno disponible. Incorporar 45% de llenado de medio portador plástico MBBR de HDPE (SSA = 500 m²/m³) convirtió el tanque existente de 380 m³ en un sistema IFAS-MBBR, aumentando la capacidad efectiva de nitrificación en 95% y logrando NH₄⁺-N < 1.8 mg/L sin colar un solo metro cúbico de concreto nuevo.",
+      "traps": [
+        "Usar el área superficial total del portador en lugar del área superficial específica PROTEGIDA (SSA) al calcular el volumen de medio — ¡las caras externas se desgastan limpias por colisión!",
+        "Esperar que el MBBR elimine el clarificador secundario (¡solo el MBR o el SBR prescinden del clarificador!)."
+      ],
+      "faqs": [
+        [
+          "¿Cuánto tarda un medio MBBR virgen de HDPE en formar biopelícula?",
+          "Típicamente 2–4 semanas para remoción de BOD y 4–8 semanas para nitrificación completa; los portadores preacondicionados o hidrofílicos reducen el arranque a la mitad."
+        ],
+        [
+          "¿Cuál es la diferencia entre MBBR e IFAS?",
+          "El MBBR puro no tiene recirculación de lodos RAS (toda la biología vive en los portadores). El IFAS combina medio portador CON lodo suspendido recirculado (RAS) dentro del mismo tanque."
+        ],
+        [
+          "¿Se pueden usar difusores de burbuja fina de EPDM en MBBR?",
+          "Sí en IFAS/MBBR con protección cuidadosa de la parrilla, aunque en MBBR puro se prefieren cabezales de acero inoxidable de burbuja media por su mayor impulso de giro del medio y cero riesgo de rasgadura de membranas."
+        ]
+      ]
+    },
+    "uasb-sludge-granule-washout-vfa-alkalinity": {
+      "cat": "ANAEROBIO Y BIOGÁS",
+      "title": "Diagnóstico de Reactores Anaerobios UASB: Relación VFA/Alcalinidad, Acidificación y Arrastre de Gránulos",
+      "desc": "Detecta a tiempo la acidificación del reactor anaerobio con la relación VFA/Alcalinidad (< 0.30), mantén la velocidad ascensional por debajo de 1.0 m/h para retener el gránulo anaerobio UASB denso y protege a las metanogénicas de choques de sulfatos y pH.",
+      "lab_name": "Lab #09: Manto Granular UASB y Biogás",
+      "tool_name": "Calculadora de Dimensionamiento UASB y Biogás CH₄",
+      "kpi_labels": [
+        "Relación VFA / Alc.",
+        "Peligro Acidific.",
+        "Veloc. Ascensional",
+        "pH del Reactor"
+      ],
+      "steps": [
+        [
+          "Monitorear Diariamente la Relación VFA / Alcalinidad (¡Nunca Esperes al pH!)",
+          "Para cuando el pH del UASB cae por debajo de 6.4, las arqueas metanogénicas ya están muriendo. Una relación VFA/Alcalinidad sana es 0.10–0.25; ¡por encima de 0.35 recorta de inmediato la alimentación de COD y dosifica alcalinidad!"
+        ],
+        [
+          "Controlar la Velocidad Ascensional (v_up ≤ 1.0 m/h) y los Deflectores GLS",
+          "Los picos hidráulicos (> 1.2–1.5 m/h) o los conos separadores de 3 fases Gas-Líquido-Sólido (GLS) tapados levantan el manto de gránulo anaerobio UASB directamente sobre los vertederos en V del efluente. Añade recirculación de efluente solo dentro de los límites de velocidad."
+        ],
+        [
+          "Mantener Bajos los TSS (< 300–500 mg/L) y FOG (< 100 mg/L) del Influente",
+          "Las grasas crudas y los sólidos suspendidos altos recubren los gránulos, haciéndolos flotar y lavarse fuera del reactor. Opera siempre tamizado + DAF o sedimentación primaria aguas arriba del UASB en corrientes de alimentos, mariscos o lácteos."
+        ],
+        [
+          "Revisar la Inhibición por Sulfatos (SO₄²⁻) y la Estabilidad Térmica",
+          "Si la relación COD/SO₄²⁻ cae por debajo de 10:1, las bacterias sulfatorreductoras desplazan a las metanogénicas y producen H₂S disuelto tóxico. Mantén estable la temperatura mesofílica en 30–37°C (variación máxima ± 2°C/día)."
+        ],
+        [
+          "Verificar el Rendimiento Teórico de Metano (~0.35 Nm³ CH₄/kg COD_rem)",
+          "Una caída repentina en el % de CH₄ del biogás (< 55%) y el aumento de CO₂% (> 40%) es el indicador en tiempo real más temprano de que la acidogénesis está superando a la metanogénesis."
+        ]
+      ],
+      "matrix": [
+        [
+          "VFA/Alc. salta de 0.2 a 0.45, baja el % de CH₄",
+          "Choque orgánico / inicio de acidificación",
+          "Reducir carga 50%; dosificar NaHCO₃ para mantener Alc. > 2,000 mg/L"
+        ],
+        [
+          "Gránulos negros rebosan por el vertedero de salida",
+          "Velocidad ascensional > 1.2 m/h o GLS obstruido",
+          "Limitar caudal pico de bombeo; limpiar campana GLS y distribución"
+        ],
+        [
+          "Nata blanca de grasa flotante + pérdida de gránulos",
+          "FOG alto (> 150 mg/L) entrando al UASB",
+          "Optimizar DAF / trampa de grasas previa; desnatar parte superior UASB"
+        ],
+        [
+          "H₂S en biogás > 2,000 ppm + baja remoción de COD",
+          "Sulfatos altos (COD/SO₄ < 10)",
+          "Desgasificar H₂S; dosificar sal férrica o subir pH a 7.2–7.4"
+        ]
+      ],
+      "case": "Un reactor UASB cervecero de 1,200 m³/d (COD 3,800 mg/L) sufrió descargas súbitas de CIP cáustico/ácido que elevaron la relación VFA/Alc. a 0.52 y desplomaron la remoción de COD de 82% a 44%. Instalar un tanque de Ecualización de 6h + neutralización automática de pH antes del UASB y dosificar NaHCO₃ durante 5 días recuperó la remoción de COD al 83% y restableció 1,180 Nm³/d de biogás CH₄.",
+      "traps": [
+        "Confiar únicamente en el pH del efluente para vigilar el UASB — ¡el amortiguamiento por bicarbonato oculta el ascenso de los VFA hasta que el sistema amortiguador colapsa súbitamente y todo el reactor se acidifica!",
+        "Aplicar UASB a aguas residuales municipales diluidas (< 500 mg/L de COD) en climas fríos (< 18°C), donde el metano disuelto escapa con el efluente y los gránulos no logran formarse."
+      ],
+      "faqs": [
+        [
+          "¿Cuál es la Carga Orgánica Volumétrica (OLR) ideal para un UASB granular?",
+          "Típicamente 6–12 kg COD/m³·d para efluentes industriales mesofílicos (hasta 15 kg/m³·d en aguas muy solubles de cervecería o almidón con gránulos maduros)."
+        ],
+        [
+          "¿Cuánto metano produce 1 kg de COD removido?",
+          "A condiciones estándar STP (0°C, 1 atm), 0.35 Nm³ de CH₄ por kg de COD convertido (neto ~0.30–0.32 Nm³ después de que ~10% se destine a nueva biomasa anaerobia)."
+        ],
+        [
+          "¿Puede un UASB cumplir por sí solo límites estrictos de descarga?",
+          "No — el efluente anaerobio suele conservar 150–400 mg/L de COD y prácticamente TODO el NH₄⁺-N del influente, por lo que siempre requiere una etapa aerobia de pulimiento (MBBR/CAS/MBR) aguas abajo."
+        ]
+      ]
+    },
+    "ro-membrane-silica-scaling-lsi-fouling": {
+      "cat": "RO Y REÚSO DE AGUA",
+      "title": "Diagnóstico de Incrustación Mineral y Bioensuciamiento en Ósmosis Inversa (RO): LSI, Techo de Sílice y ΔP",
+      "desc": "Distingue en segundos el bioensuciamiento de Etapa 1 de la incrustación mineral de Etapa 2 mediante ΔP, paso de sales y flujo normalizado — y mantén el SiO₂ del rechazo (concentrado) y el LSI seguros bajo los límites de incrustación.",
+      "lab_name": "Lab #30: Incrustación de Membranas RO, Sílice LSI y Recuperación CIP",
+      "tool_name": "Calculadora de Recuperación, Flujo y LSI de Ósmosis Inversa (RO)",
+      "kpi_labels": [
+        "Disparador CIP",
+        "SDI₁₅ Alimento",
+        "SiO₂ en Rechazo",
+        "Cloro Libre"
+      ],
+      "steps": [
+        [
+          "Verificar Qué Etapa de RO Muestra Primero el Aumento de ΔP",
+          "Aumento de ΔP en Etapa 1 (elemento inicial) = sólidos suspendidos, coloides o bioensuciamiento (revisar integridad UF y SDI₁₅). Aumento de ΔP en Etapa 2/3 (elemento final) + caída de flujo = incrustación mineral (CaCO₃, CaSO₄, BaSO₄ o SiO₂)."
+        ],
+        [
+          "Confirmar CERO Cloro Libre Llegando a las Membranas RO de Poliamida",
+          "Las membranas de ósmosis inversa (RO) de poliamida de película delgada se oxidan irreversiblemente por encima de 0.05–0.1 mg/L de Cl₂ libre (¡disparando el paso de sales!). Confirma la dosificación de bisulfito SMBS + ORP en línea < 250 mV antes de la RO."
+        ],
+        [
+          "Calcular el Factor de Concentración del Rechazo (CF = 1 / (1 − R))",
+          "Al 75% de recuperación, CF = 4×; ¡al 80% de recuperación, CF = 5×! Si el agua de alimentación tiene 35 mg/L de SiO₂, operar al 80% eleva el SiO₂ del rechazo (concentrado) a 175 mg/L — superando la solubilidad de la sílice amorfa (120 mg/L) salvo que se dosifique antiincrustante especializado."
+        ],
+        [
+          "Controlar el Índice de Saturación de Langelier (LSI) en el Concentrado",
+          "Mantén el LSI del concentrado < 0 (o < +1.8–2.2 estrictamente con antiincrustante verificado). Acidificar ligeramente la alimentación (pH 6.2–6.8) elimina rápidamente la incrustación mineral de CaCO₃."
+        ],
+        [
+          "Ejecutar la Secuencia CIP Correcta (Alcalino Primero para Bio, Ácido para Sales)",
+          "Aplica CIP de pH alto (pH 11–12 NaOH + EDTA/SDS) PRIMERO contra materia orgánica/bioensuciamiento, seguido de CIP de pH bajo (pH 2–3 cítrico/HCl) contra incrustación mineral. ¡Limpiar con ácido primero sobre bioensuciamiento puede cementar los orgánicos en el espaciador!"
+        ]
+      ],
+      "matrix": [
+        [
+          "Sube ΔP en Etapa 1, baja flujo, sales normales",
+          "Bioensuciamiento / ensuciamiento coloidal",
+          "Revisar filtros UF/cartucho; ejecutar CIP pH alto + biocida"
+        ],
+        [
+          "Sube ΔP en Etapa 2/3, aumenta el paso de sales",
+          "Incrustación mineral de CaCO₃ / CaSO₄ / Sílice",
+          "Reducir recuperación R; verificar antiincrustante; CIP pH bajo"
+        ],
+        [
+          "El flujo AUMENTA + el paso de sales se dispara",
+          "Ataque oxidativo por cloro / fuga en O-ring",
+          "Revisar bomba SMBS y ORP; sondear tubos por O-ring dañado"
+        ],
+        [
+          "Elementos finales vítreos/duros, falla CIP ácido",
+          "Incrustación por sílice polimerizada (SiO₂)",
+          "Reducir recuperación; evaluar CIP alcalino tibio / ABF especial"
+        ]
+      ],
+      "case": "Una planta RO de reúso industrial de 2,000 m³/d operaba al 82% de recuperación (CF = 5.56×) con 29 mg/L de SiO₂ en alimentación, llevando el SiO₂ del rechazo final a 161 mg/L. El ΔP de cola se duplicó en 3 semanas y el CIP ácido falló. Bajar la recuperación al 75% (SiO₂ en rechazo = 116 mg/L) y cambiar a un antiincrustante dispersante de sílice estabilizó el ΔP durante 6+ meses.",
+      "traps": [
+        "Esperar a que el caudal de permeado caiga 30% antes de hacer CIP — para entonces la compactación del ensuciamiento es irreversible; ¡limpia SIEMPRE al +15% de ΔP o −10% de flujo normalizado!",
+        "Dosificar coagulantes o polímeros catiónicos antes de la RO sin remoción total — las trazas catiónicas se pegan firmemente a la superficie aniónica de las membranas de poliamida."
+      ],
+      "faqs": [
+        [
+          "¿Pueden las cloraminas entrar en contacto seguro con membranas RO de poliamida?",
+          "Sí, una concentración baja de monocloramina (1–3 mg/L, Cl₂ libre = 0, sin hierro/manganeso catalítico) se usa ampliamente en reúso municipal UF-RO (como NEWater) para suprimir el bioensuciamiento de forma segura."
+        ],
+        [
+          "¿Por qué se teme tanto a la incrustación por sílice polimerizada en plantas RO?",
+          "A diferencia del CaCO₃ (que se disuelve fácil con ácido cítrico), la SiO₂ amorfa polimerizada es esencialmente vidrio y resulta sumamente difícil y costosa de remover."
+        ],
+        [
+          "¿Qué compensa el Flujo de Permeado Normalizado (NPF)?",
+          "La temperatura del agua de alimentación, la presión osmótica por TDS del influente y la presión neta motriz (NDP), permitiendo ver el ensuciamiento real independientemente de los cambios estacionales."
+        ]
+      ]
+    },
+    "cooling-tower-silica-150-mgl-reuse-guide": {
+      "cat": "REÚSO DE AGUA Y ENFRIAMIENTO",
+      "title": "Guía de Reúso en Torres de Enfriamiento: Por Qué 150 mg/L de SiO₂ Limitan los Ciclos de Concentración",
+      "desc": "Calcula los Ciclos de Concentración (CoC) máximos, purga y agua de reposición para torres de enfriamiento con agua regenerada evitando incrustación mineral pétrea de sílice, bioensuciamiento y riesgo de Legionella.",
+      "lab_name": "Lab #10: Reúso en Torres de Enfriamiento y Techo de 150 mg/L SiO₂",
+      "tool_name": "Calculadora de CoC, Sílice y Purga en Torres de Enfriamiento",
+      "kpi_labels": [
+        "Tope SiO₂ Balsa",
+        "Fórmula CoC Máx.",
+        "Fórmula Purga",
+        "Reposición Reúso"
+      ],
+      "steps": [
+        [
+          "Identificar el Ion Limitante (¡Casi Siempre es la Sílice SiO₂!)",
+          "El H₂O pura se evapora mientras los minerales disueltos quedan en la balsa. Incluso si la dureza de CaCO₃ se suaviza, la sílice amorfa precipita irreversiblemente por encima de 150 mg/L de SiO₂ (a pH < 8.5) — fijando CoC_max = 150 ÷ SiO₂_makeup."
+        ],
+        [
+          "Calcular con Exactitud la Purga y el Ahorro de Agua",
+          "Purga B = Evaporación E / (CoC − 1), y Reposición M = E + B. Observa la curva: subir CoC de 2 a 5 recorta la purga en 75%, mientras que forzar CoC de 6 a 10 ahorra muy poca agua extra pero dispara el riesgo de incrustación severa."
+        ],
+        [
+          "Verificar Amonio y Fósforo en el Agua Regenerada Antes del Reúso",
+          "El amonio (> 2 mg/L) en el agua de reposición regenerada alimenta nitrificantes dentro de la torre cálida (¡causando corrosión ácida repentina!) y ataca los tubos de condensador de aleación de cobre. Mantén BOD < 10, TSS < 5 y NH₄⁺-N < 2 mg/L en la reposición."
+        ],
+        [
+          "Inspeccionar la Temperatura de Aproximación del Chiller y Señales de Incrustación",
+          "Un alza de +1.5°C en la temperatura de aproximación del condensador señala ensuciamiento o incrustación mineral dentro de los tubos del intercambiador, desperdiciando 3–5% extra de electricidad del chiller de inmediato."
+        ],
+        [
+          "Mantener Purga Automática por Conductividad + Biocida Oxidante",
+          "Vincula las válvulas automáticas de purga a la conductividad de la balsa calibrada a CoC_max, y opera un programa dual de biocidas (oxidante Cl₂/Br₂ + no oxidante) para controlar biopelícula y Legionella."
+        ]
+      ],
+      "matrix": [
+        [
+          "SiO₂ reposición = 35 mg/L, CoC fijado en 6",
+          "¡SiO₂ en balsa llega a 210 mg/L → incrustación vítrea!",
+          "Limitar CoC a 4.0–4.2 (SiO₂ en balsa ≤ 147 mg/L) o usar RO"
+        ],
+        [
+          "El pH de la balsa cae de golpe de 8.2 a 6.5",
+          "¡Nitrificación de NH₄⁺ del agua regenerada!",
+          "Verificar nitrificación en PTAR (NH₄ < 2 mg/L); reforzar biocida"
+        ],
+        [
+          "Algas viscosas marrones sobre el relleno",
+          "PO₄-P alto + orgánicos en el agua regenerada",
+          "Agregar pulimiento de P (< 1 mg/L) y programa biocida dual"
+        ],
+        [
+          "Factura de agua enorme a CoC = 2.0",
+          "Válvula de purga trabada abierta o consigna EC baja",
+          "Subir CoC hacia 4–5 dentro de los límites de LSI y SiO₂"
+        ]
+      ],
+      "case": "Una torre de enfriamiento de un centro de datos (E = 400 m³/d de evaporación) alimentada con agua regenerada por UF con 30 mg/L de SiO₂ fijó CoC_max = 150 / 30 = 5.0. Purga = 400 / (5 − 1) = 100 m³/d, Reposición = 500 m³/d. Al instalar una RO lateral tratando 40% de la reposición, la mezcla bajó a 18 mg/L de SiO₂ → CoC subió a 8.0, recortando la purga en 43% (a 57 m³/d).",
+      "traps": [
+        "Usar B = E / CoC en vez de B = E / (CoC − 1) — ¡ese error clásico de examen y diseño subestima la purga entre 25–50%!",
+        "Ignorar la incrustación de silicato de magnesio cuando el pH de la balsa supera 8.5 (donde Mg × SiO₂ precipita incluso por debajo de 150 mg/L de SiO₂)."
+      ],
+      "faqs": [
+        [
+          "¿Por qué el suavizado estándar por intercambio iónico no remueve la sílice?",
+          "Los suavizadores intercambian cationes Ca²⁺/Mg²⁺ por Na⁺, mientras que la sílice disuelta (H₄SiO₄) no tiene carga a pH neutro — solo la ósmosis inversa (RO) o el intercambio aniónico de base fuerte / ablandamiento con cal remueven la sílice."
+        ],
+        [
+          "¿Cuál es la tasa típica de evaporación por tonelada de refrigeración?",
+          "Aproximadamente 1.8% del caudal de recirculación por cada 10°C (18°F) de salto térmico en la torre, o ~3 gpm por cada 100 toneladas de refrigeración."
+        ],
+        [
+          "¿Es segura el agua regenerada de una PTAR para torres de enfriamiento?",
+          "Sí, siempre que se trate a estándares de reúso terciario (BOD < 10, TSS < 5, NH₄ < 2, desinfectada < 2.2 MPN/100 mL) con eliminadores de rocío (< 0.001% de arrastre) y control biocida."
+        ]
+      ]
+    },
+    "coagulation-jar-test-pac-overdose-zeta-potential": {
+      "cat": "COAGULACIÓN Y LAMELAR",
+      "title": "Prueba de Jarras y Coagulación: Evitar la Inversión de Carga por Sobredosis de PAC y el Arrastre Lamelar",
+      "desc": "Aprende por qué sobredosificar PAC o alumbre vuelve el agua MÁS turbia (inversión de carga del potencial Zeta de −30 mV pasando por 0 mV hasta +20 mV), cómo ejecutar una prueba de jarras de 6 vasos y dimensionar placas de sedimentador lamelar a 60°.",
+      "lab_name": "Lab #26: Prueba de Jarras (PAC/Potencial Zeta) y Lamelar 60°",
+      "tool_name": "Calculadora de Área Proyectada y SOR de Sedimentador Lamelar",
+      "kpi_labels": [
+        "Potencial Zeta Obj.",
+        "Mezcla Rápida G",
+        "Floculación G",
+        "Ángulo Lamelar"
+      ],
+      "steps": [
+        [
+          "Revisar la Ventana de pH de Coagulación ANTES de Subir la Dosis de PAC",
+          "El sulfato de aluminio (alumbre) trabaja mejor a pH 5.8–7.2; el PAC tiene rango más amplio a pH 6.0–8.0; el cloruro férrico a pH 4.5–8.5. Fuera de esa banda, el hidróxido metálico no precipita y el Al³⁺/Fe³⁺ soluble pasa directo al efluente."
+        ],
+        [
+          "Ejecutar una Prueba de Jarras de 6 Vasos en Rangos Amplio y Estrecho",
+          "Ensaya 6 dosis (p. ej., 20, 40, 60, 80, 120, 180 mg/L): 1 min de mezcla rápida (150–200 RPM) → 15–20 min de mezcla lenta de floculación (25–35 RPM, agrega 0.5–1.5 mg/L de polímero aniónico en el min 3) → 15 min de sedimentación → mide la turbidez del sobrenadante."
+        ],
+        [
+          "Vigilar la Trampa de Reestabilización por Sobredosis (Zeta > +15 mV)",
+          "Los coloides inician alrededor de −25 a −35 mV. La dosis óptima de PAC neutraliza el potencial Zeta cerca de 0 mV para que las partículas se unan. Duplicar la dosis invierte las partículas a +20 mV y vuelven a repelerse — ¡empeorando la turbidez respecto a una dosis menor!"
+        ],
+        [
+          "Verificar el Cizallamiento del Flóculo y la Maduración del Polímero",
+          "Nunca inyectes polímero seco sin 45–60 min de maduración en solución al 0.1–0.2%, ni estrangules agua floculada a través de una válvula de alta pérdida de carga antes de entrar al sedimentador lamelar."
+        ],
+        [
+          "Auditar el Espaciamiento de Placas Lamelares a 60° y la SOR Proyectada",
+          "Mantén el ángulo de placas en 55–60° (para que el lodo sedimentado deslice hacia abajo sin tapar los módulos), espaciamiento de 50–80 mm y tasa de desbordamiento superficial proyectada (SOR) de 0.5–1.2 m³/m²·h."
+        ]
+      ],
+      "matrix": [
+        [
+          "Más PAC vuelve el efluente MÁS turbio",
+          "Inversión de carga (potencial Zeta > +15 mV)",
+          "Recortar dosis de PAC 30–50% y confirmar mínimo con prueba de jarras"
+        ],
+        [
+          "Flóculos diminutos no sedimentan",
+          "pH incorrecto o falta de polímero aniónico",
+          "Ajustar pH a 6.5–7.5; agregar 0.5–1.5 mg/L de polímero madurado"
+        ],
+        [
+          "Flóculos grandes se rompen al entrar al lamelar",
+          "Turbulencia de entrada / cizalla de bomba",
+          "Ampliar canal de transferencia (v < 0.25 m/s); bajar RPM floculación"
+        ],
+        [
+          "Módulos lamelares colmatados con puenteo de lodo",
+          "Ángulo de placa < 50° o lavado poco frecuente",
+          "Vaciar y lavar módulos con manguera; mantener ángulo ≥ 55–60°"
+        ]
+      ],
+      "case": "Un tren fisicoquímico de parque industrial de 700 m³/d subía continuamente el PAC de 80 a 220 mg/L porque el efluente del clarificador salía lechoso (TSS = 68 mg/L). Una prueba de jarras de 6 vasos en 20 minutos demostró que 75 mg/L de PAC + 1.0 mg/L de polímero aniónico lograban potencial Zeta ≈ −2 mV con TSS de 11 mg/L — recortando el gasto químico en 65% de inmediato.",
+      "traps": [
+        "Multiplicar mal la huella horizontal lamelar por cos(60°) — ¡cada placa aporta A_proj = L × W × cos(60°) = 0.5 × área de placa, apilada en N placas para reducir la huella 3–4×!",
+        "Omitir la prueba de jarras tras cambios de turbidez en temporada de lluvias y dejar las bombas dosificadoras fijas todo el año."
+      ],
+      "faqs": [
+        [
+          "¿Por qué el PAC consume menos alcalinidad que el sulfato de aluminio (alumbre)?",
+          "El PAC está prehidrolizado (ya parcialmente neutralizado con OH⁻ en fábrica), por lo que destruye ~50–60% menos alcalinidad y baja mucho menos el pH del agua que el sulfato de aluminio."
+        ],
+        [
+          "¿Por qué las placas lamelares a 60° reducen el área del clarificador en ~75%?",
+          "La sedimentación depende del área superficial horizontal proyectada (ley de Hazen), no de la profundidad. Apilar placas inclinadas cada 50 mm concentra 4–6 m² de área útil de sedimentación en 1 m² de huella de tanque."
+        ],
+        [
+          "¿Deben agregarse el coagulante y el polímero exactamente en el mismo punto?",
+          "¡Nunca! Añade PAC/alumbre primero en el tanque de mezcla rápida de alta energía para desestabilizar coloides, y luego inyecta el polímero 2–3 minutos después en el floculador suave para que las cadenas largas formen puentes sin romperse."
+        ]
+      ]
+    },
+    "breakpoint-chlorination-zone-3-residual-drop": {
+      "cat": "DESINFECCIÓN Y QUÍMICA",
+      "title": "Por Qué Agregar Más Cloro Desploma tu Residual: Cloración al Punto de Quiebre 7.6:1 y Curva HOCl pH 7.5",
+      "desc": "Resuelve el misterio #1 de exámenes y plantas: por qué el cloro residual cae entre 5:1 y 7.6:1 de Cl₂:NH₃-N (caída de Zona 3) y por qué un pH > 8.0 reduce en 90% el poder bactericida del HOCl activo.",
+      "lab_name": "Lab #27: Cloración al Punto de Quiebre 7.6:1 y pH/HOCl",
+      "tool_name": "Calculadora de Cloración al Punto de Quiebre y CT",
+      "kpi_labels": [
+        "Quiebre Estequiom.",
+        "Quiebre en Campo",
+        "pKa HOCl / OCl⁻",
+        "Potencia HOCl"
+      ],
+      "steps": [
+        [
+          "Medir de Inmediato el Amonio (NH₃-N) del Efluente",
+          "Si el residual cae al subir la bomba de cloro, mide NH₃-N justo antes del tanque de contacto de cloro. ¡Incluso 2 mg/L de amonio fugado crean un muro de cloración al punto de quiebre de 15–20 mg/L de cloro!"
+        ],
+        [
+          "Ubicar Dónde Estás en la Curva de 4 Zonas del Punto de Quiebre",
+          "Zona 1 (demanda por Fe/H₂S/orgánicos) → Zona 2 (0–5:1, la monocloramina sube hasta la joroba) → Zona 3 (5:1–7.6:1, las cloraminas se oxidan a gas N₂ y el residual CAE) → Zona 4 (> 7.6:1, el Cl₂ libre real sube linealmente)."
+        ],
+        [
+          "Decidir: Corregir la Nitrificación Previa vs. Dosificar Pasado el Quiebre",
+          "Perseguir 10 mg/L de NH₃-N con 90 mg/L de hipoclorito resulta costosísimo y genera subproductos DBP/THM. Corrige primero la nitrificación aguas arriba (DO, SRT, alcalinidad 7.14) para mantener NH₃-N < 1 mg/L."
+        ],
+        [
+          "Revisar el pH del Tanque de Contacto (Reparto HOCl vs. OCl⁻)",
+          "A pH 6.5, el 91% del cloro libre es HOCl neutro (penetra fácilmente la pared celular). A pH 7.5 es 50/50. A pH 8.5 solo el 9% es HOCl — ¡necesitas un CT ~5–8× mayor para lograr la misma inactivación de coliformes!"
+        ],
+        [
+          "Verificar la Pureza Comercial (Hipoclorito 10–12.5% vs. HTH 65%)",
+          "¡El NaOCl líquido pierde ~1–2% de concentración por mes bajo sol intenso! Mide la concentración real del lote y divide la demanda de Cl₂ puro entre la pureza real (p. ej., ÷ 0.10, nunca × 0.10)."
+        ]
+      ],
+      "matrix": [
+        [
+          "Más Cl₂ dosificado → ¡El residual cae!",
+          "Atrapado en Zona 3 (5:1 a 7.6:1 Cl₂:NH₃)",
+          "Medir NH₃-N; corregir nitrificación previa o cruzar 7.6:1"
+        ],
+        [
+          "Cl₂ libre = 1.5 mg/L pero fallan coliformes",
+          "pH alto (> 8.2) o cortocircuito hidráulico T₁₀",
+          "Revisar pH (% HOCl en pKa 7.5) y factor de deflectores BF"
+        ],
+        [
+          "Olor intenso a piscina/tricloramina en el tanque",
+          "Formación de dicloramina/NCl₃ en Zona 3",
+          "Ventilar tanque; bajar NH₃-N entrante a < 1 mg/L"
+        ],
+        [
+          "Bomba de hipoclorito al tope en verano",
+          "NaOCl degradado (< 7% Cl₂ activo)",
+          "Proteger tanque del sol; titular lote; dimensionar bomba al 8%"
+        ]
+      ],
+      "case": "Un operador midió 2.0 mg/L de NH₃-N en el efluente del clarificador y subió la dosis de cloro de 10 a 14 mg/L esperando alcanzar 1.0 mg/L de Cl₂ libre — ¡en cambio, el residual total se desplomó de 8.2 a 1.8 mg/L! El punto de quiebre teórico era 7.6 × 2.0 = 15.2 mg/L (en campo ~17 mg/L), así que 14 mg/L caía justo en el fondo de la depresión de Zona 3.",
+      "traps": [
+        "Usar tiras de Cloro Total cuando se exige cloro libre — ¡la Zona 2 marca Cloro Total alto aunque el Cloro Libre sea CERO!",
+        "Olvidar que el NaOCl eleva el pH del agua (empujando HOCl hacia el débil OCl⁻), mientras que el Cl₂ gas baja el pH del agua."
+      ],
+      "faqs": [
+        [
+          "¿Por qué la relación teórica del punto de quiebre es exactamente 7.6:1?",
+          "De la estequiometría redox balanceada 2NH₃ + 3Cl₂ → N₂ + 6HCl: (3 × 70.9 g Cl₂) / (2 × 14.0 g N) = 7.60 mg Cl₂ por mg de NH₃-N."
+        ],
+        [
+          "¿Por qué en campo el punto de quiebre suele ser 8:1 a 10:1 en lugar de 7.6:1?",
+          "Porque el efluente también contiene materia orgánica disuelta, nitritos (¡el NO₂⁻ consume 5 mg Cl₂/mg!) y hierro/manganeso reducidos que demandan cloro antes que el amonio."
+        ],
+        [
+          "¿La desinfección UV sufre la trampa del punto de quiebre por amonio?",
+          "¡No! La luz UV-C (254 nm) inactiva el ADN directamente sin reaccionar con el amonio, aunque exige TSS bajos (< 10 mg/L) y transmitancia UV (UVT) alta (> 65%)."
+        ]
+      ]
+    },
+    "chlorine-contact-tank-short-circuiting-t10-ct": {
+      "cat": "DESINFECCIÓN E HIDRÁULICA",
+      "title": "Cómo Corregir Cortocircuitos en el Tanque de Contacto de Cloro: Factor de Deflectores (BF), T₁₀ y Fallas de Coliformes",
+      "desc": "Por qué un tanque de contacto de cloro de 45 minutos sigue fallando conteos de coliformes: aprende cómo el cortocircuito hidráulico recorta el T₁₀ real en 70–90% y cómo los deflectores serpentín 40:1 arreglan el CT a bajo costo.",
+      "lab_name": "Lab #16: Cloro CT (T₁₀), Factor de Deflectores y Dosificación",
+      "tool_name": "Calculadora de Punto de Quiebre y CT Real (T₁₀)",
+      "kpi_labels": [
+        "Fórmula CT Real",
+        "Caja sin Mamparas",
+        "Deflector Serpentín",
+        "HRT Contacto Pico"
+      ],
+      "steps": [
+        [
+          "Nunca Calcular el CT Usando el HRT Nominal = V / Q",
+          "Los reguladores (US EPA, Title 22) exigen T₁₀ — el tiempo en que sale el 10% más rápido del agua del tanque (T₁₀ = HRT nominal × Factor de Deflectores BF). ¡Un tanque cuadrado sin mamparas tiene BF = 0.10!"
+        ],
+        [
+          "Verificar la Base de Caudal: Hora Pico (o Decantación SBR), Nunca Q_avg",
+          "Un tanque con 45 min de HRT a Q_avg cae a 22 min a 2.0× Q_peak — ¡y con BF = 0.30, el T₁₀ verdadero es de apenas 6.6 minutos!"
+        ],
+        [
+          "Inspeccionar el Mezclado en el Punto de Inyección de Cloro",
+          "Inyectar NaOCl suavemente en una esquina permite que la mitad del caudal pase sin clorar. Instala un mezclador estático en línea o un vertedero de salto hidráulico de mezcla rápida (G > 500 s⁻¹) antes del Canal 1."
+        ],
+        [
+          "Adaptar Mamparas Serpentín Ligeras (Objetivo L:W ≥ 40:1)",
+          "Instalar mamparas deflectoras de HDPE/FRP/concreto que conviertan una caja abierta en 4–6 canales estrechos en serpentín eleva el BF de 0.25 a 0.70 — ¡casi TRIPLICANDO el CT real sin agregar volumen de concreto!"
+        ],
+        [
+          "Medir el Residual a la Salida (¡No en la Entrada!) y Vigilar la Decloración",
+          "El CT utiliza el residual C en la salida del tanque. Si descargas a cuerpos receptores sensibles (límite Cl₂ total < 0.05–0.1 mg/L), agrega decloración con bisulfito de sodio justo después del vertedero de salida."
+        ]
+      ],
+      "matrix": [
+        [
+          "Dosis alta de Cl₂ (5 mg/L) pero fallan coliformes",
+          "Cortocircuito en tanque sin deflectores (BF ≈ 0.1–0.2)",
+          "Añadir mamparas serpentín hasta L:W ≥ 40:1 (BF = 0.70)"
+        ],
+        [
+          "Falla solo en pico matutino o decantación SBR",
+          "Tanque dimensionado con Q_avg, no Q_peak/Q_decant",
+          "Verificar T₁₀ a Q_peak; añadir tanque regulador post-SBR"
+        ],
+        [
+          "Acumulación de lodo en los giros de mamparas",
+          "Velocidad baja (< 0.05 m/s) + TSS altos del clarificador",
+          "Limpiar esquinas muertas; añadir drenajes de fondo; bajar TSS"
+        ],
+        [
+          "Toxicidad acuática / exceso de Cl₂ en efluente",
+          "Sobredosificación para compensar mal deflectado",
+          "Mejorar mamparas primero, luego recortar Cl₂ o usar bisulfito"
+        ]
+      ],
+      "case": "Una planta de 2,000 m³/d tenía un tanque de contacto de cloro rectangular abierto de 50 m³ (Q_peak = 150 m³/h → HRT_peak = 20 min, BF = 0.20 → T₁₀ = 4.0 min). Incluso con 4.0 mg/L de Cl₂ (CT = 16), los coliformes fallaban. Instalar 5 mamparas serpentín de fibra de vidrio elevó el BF a 0.70 (T₁₀ = 14.0 min), reduciendo a la mitad la dosis de Cl₂ requerida con 100% de cumplimiento en coliformes.",
+      "traps": [
+        "Construir canales deflectores demasiado anchos (L:W < 10:1) — ¡los giros anchos forman remolinos gigantes que actúan como volumen muerto en lugar de flujo pistón!",
+        "Medir C junto al difusor de entrada de cloro en lugar de hacerlo en el vertedero de salida del tanque."
+      ],
+      "faqs": [
+        [
+          "¿Cómo se mide el Factor de Deflectores (BF) en un tanque existente?",
+          "Mediante una prueba con trazador de fluoruro, litio o Rodamina-WT: se registra el tiempo T₁₀ en que sale el 10% de la masa del trazador y se divide entre el V/Q teórico."
+        ],
+        [
+          "¿Qué relación L:W logra un Deflectado Superior (BF = 0.70)?",
+          "Longitud total del recorrido serpentín dividida entre el ancho del canal ≥ 40:1, combinada con muros difusores perforados en entrada y salida."
+        ],
+        [
+          "¿Qué valor de CT exige California Title 22 para reúso de agua sin restricciones?",
+          "California Title 22 exige CT ≥ 450 mg·min/L con un tiempo modal de contacto ≥ 90 minutos (y turbidez ≤ 2 NTU) para 5-log de inactivación viral."
+        ]
+      ]
+    },
+    "daf-flotation-microbubble-shear-air-to-solids": {
+      "cat": "FISICOQUÍMICO Y REMOCIÓN DE FOG",
+      "title": "Diagnóstico de Flotación por Aire Disuelto (DAF): Solución a Flotado Débil, Cizalla y Baja Relación A/S",
+      "desc": "Diagnostica por qué fallan las unidades DAF en aguas de mariscos, lácteos y rastros: mantén presión del saturador en 4.5–6.0 bar, recirculación 20–40%, microburbujas de 30–60 µm y la relación aire-sólidos (A/S) correcta.",
+      "lab_name": "Lab #15: Flotación DAF, Microburbujas y Relación A/S",
+      "tool_name": "Calculadora de Relación Aire-Sólidos (A/S) y Recirculación DAF",
+      "kpi_labels": [
+        "Presión Saturador",
+        "Tamaño Microburbuja",
+        "Relación A/S",
+        "Tasa Recirculación"
+      ],
+      "steps": [
+        [
+          "Hacer la Prueba de 'Nube Lechosa' en Vaso Transparente del Agua Recirculada",
+          "Toma muestra justo tras la boquilla despresurizadora: una buena agua blanca parece leche opaca y aclara lentamente de abajo hacia arriba en 45–60s (burbujas de 30–60 µm). ¡Burbujas grandes efervescentes (> 200 µm) indican baja presión o válvulas desgastadas!"
+        ],
+        [
+          "Verificar la Presión del Saturador (4.5–6.0 bar) y el Nivel Aire-Agua",
+          "Si la presión del saturador baja de 4.0 bar, la Ley de Henry reduce bruscamente el aire disuelto. Confirma suministro de aire comprimido libre de aceite y nivel del saturador en 40–60% (¡tanque inundado = cero disolución de aire!)."
+        ],
+        [
+          "Auditar la Relación Aire-Sólidos (A/S) y el Caudal de Recirculación",
+          "Las aguas industriales con TSS/FOG altos (> 1,500 mg/L) se quedan sin burbujas con 15% de recirculación. Sube la recirculación de efluente limpio a 30–40% (¡nunca presurices influente crudo sucio, que tapa boquillas y tritura flóculos!)."
+        ],
+        [
+          "Verificar pH y Polímero del Floculador Tubular de Coagulación/Floculación",
+          "¡Los aceites emulsionados NO flotan solo con aire! Rompe la emulsión con PAC/FeCl₃ a pH 6.0–7.0 seguido de polímero en un floculador tubular de flujo pistón (3–5 min) antes de la zona de contacto del DAF."
+        ],
+        [
+          "Ajustar la Velocidad del Desnatador Superficial (Evitar Hundir el Flotado)",
+          "Operar los raspadores demasiado rápido cizalla la capa flotada y arrastra sólidos de vuelta al subnadante. Programa barrido intermitente para obtener lodo flotado espeso de 3–5% DS."
+        ]
+      ],
+      "matrix": [
+        [
+          "Burbujas grandes hirviendo que rompen flóculos",
+          "Boquilla desgastada o presión del saturador < 3.5 bar",
+          "Reconstruir válvulas de liberación; restaurar presión 5.0–5.5 bar"
+        ],
+        [
+          "El agua blanca sale cristalina (sin nube lechosa)",
+          "Compresor de aire apagado o saturador inundado",
+          "Revisar válvula de retención de aire, solenoide y control de nivel"
+        ],
+        [
+          "El subnadante sigue turbio con grasa emulsionada",
+          "Coagulante subdosificado o pH incorrecto",
+          "Ejecutar prueba de jarras con PAC/FeCl₃ + polímero aniónico"
+        ],
+        [
+          "El manto flotado denso vuelve a hundirse",
+          "Desnatador muy lento o relación A/S < 0.015",
+          "Subir recirculación a 30–40%; ajustar temporizador del desnatador"
+        ]
+      ],
+      "case": "Una planta procesadora de mariscos de 900 m³/d (FOG 420 mg/L, TSS 680 mg/L) lograba solo 38% de remoción de FOG en su DAF porque operaba a 3.1 bar y 15% de recirculación (A/S = 0.008). Restablecer 5.2 bar de presión, 35% de recirculación limpia (A/S = 0.028) y 90 mg/L de PAC + 1.5 mg/L de polímero elevó la remoción de FOG al 93% y protegió el UASB + MBR aguas abajo.",
+      "traps": [
+        "Usar agua residual cruda como corriente de recirculación a alta presión — ¡las bombas pulverizan la grasa cruda en emulsiones microscópicas imposibles de separar y tapan las boquillas!",
+        "Sobrepasar la carga hidráulica superficial (> 8–10 m/h sin paquetes lamelares dentro del DAF) arrastra las microburbujas directo hacia la salida."
+      ],
+      "faqs": [
+        [
+          "¿Por qué las microburbujas de 30–60 µm funcionan mucho mejor que las burbujas gruesas?",
+          "Las microburbujas ascienden lentamente sin turbulencia, se adhieren suavemente sobre superficies hidrofóbicas de aceite/flóculo y tienen ~100× mayor relación área superficial/volumen que las burbujas de 1 mm."
+        ],
+        [
+          "¿El agua residual más caliente (> 35°C) perjudica el rendimiento del DAF?",
+          "Sí — la solubilidad del aire disminuye con la temperatura (Ley de Henry), exigiendo una presión ligeramente mayor en el saturador (5.5–6.0 bar) o un mayor % de recirculación."
+        ],
+        [
+          "¿Qué concentración de sólidos logra típicamente el lodo flotado de un DAF?",
+          "Entre 3% y 5% de sólidos secos (frente a 0.5–1.0% en sedimentadores por gravedad), ahorrando enorme volumen en espesamiento y deshidratación de lodos."
+        ]
+      ]
+    },
+    "chemical-phosphorus-removal-alum-ferric-dosing": {
+      "cat": "REMOCIÓN DE FÓSFORO",
+      "title": "Remoción Química de Fósforo: Relación Molar Alumbre vs. Cloruro Férrico e Impacto en Lodos",
+      "desc": "Por qué la dosis estequiométrica 1:1 falla por debajo de 1.0 mg/L de TP: aplica relaciones molares reales Al:P / Fe:P (1.5–3.0:1), revisa el consumo de alcalinidad y predice el lodo químico adicional.",
+      "lab_name": "Lab #26: Coagulación, Sales Metálicas y Sedimentador Lamelar",
+      "tool_name": "Calculadora de Remoción Química de Fósforo (Alumbre / Férrico)",
+      "kpi_labels": [
+        "TP ≤ 1.0 mg/L",
+        "TP ≤ 0.3 mg/L",
+        "pH Óptimo",
+        "Lodo Adicional"
+      ],
+      "steps": [
+        [
+          "Distinguir Ortofosfato (PO₄-P) vs. Fósforo Particulado/Orgánico",
+          "Las sales metálicas precipitan ortofosfato disuelto (AlPO₄ / FePO₄). Si el TP del efluente es mayormente fósforo particulado dentro de los TSS que escapan, ¡corrige la sedimentación del clarificador o añade filtración en lugar de agregar más férrico!"
+        ],
+        [
+          "Aplicar Relaciones Molares No Lineales (Me:P) para Metas Bajas",
+          "La estequiometría indica 1 mol de Al o Fe por 1 mol de P (0.87 mg Al o 1.80 mg Fe por mg P). En la práctica, la formación competitiva de hidróxidos exige Me:P = 1.5–2.0 para TP < 1.0 mg/L, y 2.5–3.5 para TP < 0.3 mg/L."
+        ],
+        [
+          "Elegir el Mejor Punto de Dosificación (Simultánea vs. Terciaria)",
+          "La dosificación simultánea a la salida del tanque de aireación / entrada del clarificador aprovecha los clarificadores existentes a bajo costo (requiere buena mezcla rápida). La coagulación-floculación-lamelar/filtración terciaria alcanza TP ultrabajo < 0.1–0.3 mg/L."
+        ],
+        [
+          "¡Presupuestar Alcalinidad Adicional y Lodo Químico Adicional!",
+          "Cada 10 mg/L de FeCl₃ consume ~9.3 mg/L de alcalinidad como CaCO₃ y genera precipitados tanto de FePO₄ como de Fe(OH)₃ — ¡aumentando fácilmente la masa total de lodo seco de la planta en 15–30%!"
+        ],
+        [
+          "Evitar Sobredosificar Hierro Antes de Canales de Desinfección UV",
+          "El hierro disuelto arrastrado recubre las camisas de cuarzo de las lámparas UV en pocos días, desplomando la transmitancia UV (UVT) y provocando fallas de desinfección."
+        ]
+      ],
+      "matrix": [
+        [
+          "TP = 2.5 mg/L, PO₄-P = 0.2 mg/L, TSS = 28",
+          "Fósforo particulado escapando en los TSS",
+          "Mejorar sedimentación / filtración (¡no añadir Fe!)"
+        ],
+        [
+          "TP = 3.2 mg/L, PO₄-P = 2.8 mg/L",
+          "Sal metálica subdosificada o mala mezcla",
+          "Dosificar FeCl₃/alumbre a Me:P = 1.8–2.2 con mezcla rápida"
+        ],
+        [
+          "El pH se desploma al iniciar alumbre/FeCl₃",
+          "Consumo de alcalinidad del coagulante + regla 7.14",
+          "Agregar amortiguador (NaHCO₃) o cambiar a PAC"
+        ],
+        [
+          "Alarmas de intensidad UV tras dosificar FeCl₃",
+          "Incrustación de hierro en camisas de cuarzo",
+          "Cambiar a alumbre/PAC u optimizar filtración terciaria"
+        ]
+      ],
+      "case": "Una planta municipal de 3,000 m³/d debía bajar el TP del efluente de 4.8 mg/L hasta ≤ 0.8 mg/L (ΔP = 4.0 mg/L). Con Me:P = 2.0 mol Fe/mol P, el Fe puro necesario fue = 4.0 × (55.85/30.97) × 2.0 = 14.4 mg/L Fe → 41.9 mg/L FeCl₃ puro → 126 kg/d FeCl₃ puro (315 kg/d de FeCl₃ líquido al 40%), generando ~82 kg DS/d adicionales de lodo químico.",
+      "traps": [
+        "¡Usar el peso molecular del FeCl₃ seco sin dividir entre la concentración de la solución comercial (típicamente FeCl₃ líquido al 38–42% p/p)!",
+        "Privar a las bacterias biológicas del fósforo nutriente esencial al sobredosificar coagulante en el clarificador primario (¡mantén P soluble ≥ 0.5 mg/L al entrar a aireación!)."
+      ],
+      "faqs": [
+        [
+          "¿Es mejor el sulfato de aluminio (alumbre) o el cloruro férrico para remoción simultánea de P?",
+          "Ambos funcionan bien; el cloruro férrico además fija el olor a H₂S en los digestores de lodos, mientras que el alumbre/PAC evita manchas de hierro en las camisas de cuarzo UV y en el concreto."
+        ],
+        [
+          "¿Puede combinarse la remoción química de P con la remoción biológica (EBPR)?",
+          "¡Sí! Usar EBPR para remover 70–80% del P biológicamente y aplicar una pequeña dosis de afinación de alumbre/PAC recorta el costo químico y la masa de lodo en 60–75%."
+        ],
+        [
+          "¿El lodo químico de fósforo se deshidrata de forma distinta?",
+          "Los flóculos de hidróxidos metálicos retienen agua ligada con fuerza, por lo que se recomienda reoptimizar el acondicionamiento con polímero en el filtro banda o centrífuga."
+        ]
+      ]
+    },
+    "fenton-aop-recalcitrant-cod-textile-leachate": {
+      "cat": "AOP INDUSTRIAL Y COLOR",
+      "title": "Diagnóstico de Fenton AOP para COD Textil y Lixiviados: Ventana pH 3.0 y Captura de Radicales por H₂O₂",
+      "desc": "Domina la oxidación Fenton (Fe²⁺ + H₂O₂ → •OH) para COD refractaria y color verdadero: por qué el pH debe fijarse en 2.8–3.5, por qué el exceso de H₂O₂ falsea la prueba de COD y cómo reducir el lodo de hierro.",
+      "lab_name": "Insignia: Diseñador de Procesos (Preajuste Textil Coag + AOP)",
+      "tool_name": "Calculadora de Dosificación Fenton AOP (H₂O₂ / FeSO₄)",
+      "kpi_labels": [
+        "pH de Reacción",
+        "H₂O₂ : COD_rem",
+        "Fe²⁺ : H₂O₂",
+        "pH Neutraliz."
+      ],
+      "steps": [
+        [
+          "Fijar el pH del Tanque de Reacción Estrictamente en 2.8–3.5",
+          "Por encima de pH 4.0, el Fe²⁺/Fe³⁺ precipita como lodo inerte de Fe(OH)₃ y deja de generar radicales •OH. Por debajo de pH 2.5, el exceso de H⁺ secuestra radicales •OH. Usa sondas duales de pH calibradas con dosificación de H₂SO₄."
+        ],
+        [
+          "Dosificar PRIMERO el Catalizador FeSO₄ y Luego el H₂O₂ Gradualmente",
+          "Mezcla bien el FeSO₄·7H₂O antes de añadir H₂O₂ al 30–50% en etapas controladas (45–90 min de reacción). Verter todo el H₂O₂ de golpe provoca autosecuestro de radicales (•OH + H₂O₂ → HO₂• + H₂O) y espuma violenta."
+        ],
+        [
+          "¡Cuidado con la Trampa de Laboratorio de Falsa COD por H₂O₂ Residual!",
+          "¡Cada 1 mg/L de H₂O₂ residual sin reaccionar consume dicromato de potasio en el ensayo estándar de COD y marca +0.47 mg/L de COD FALSA! Elimina/neutraliza siempre el H₂O₂ residual (mediante aireación/MnO₂/bisulfito o subiendo pH a 8.5) antes de muestrear COD."
+        ],
+        [
+          "Neutralizar a pH 7.8–8.5 + Desgasificar Antes del Sedimentador Lamelar",
+          "Tras la oxidación, sube el pH con cal/NaOH para precipitar flóculos de hidróxido de hierro (¡que co-remueven otro 15–25% de color/COD!), desgasifica las microburbujas de O₂ por 15 min para que los flóculos no floten y luego dosifica polímero aniónico."
+        ],
+        [
+          "Usar Fenton como Pretratamiento (Aumento BOD/COD) O Pulimiento Terciario — No Ambos",
+          "Para aguas textiles o lixiviados con alta COD (> 1,500 mg/L), operar primero el tratamiento biológico elimina la COD biodegradable económica para que el costoso Fenton ataque únicamente la fracción refractaria restante de 150–300 mg/L."
+        ]
+      ],
+      "matrix": [
+        [
+          "¡COD del efluente MÁS ALTA tras Fenton que antes!",
+          "H₂O₂ residual sin reaccionar causando COD falsa (+0.47×)",
+          "Probar tira de peróxido; subir pH 8.5 + airear/neutralizar antes de COD"
+        ],
+        [
+          "Flóculos naranjas de hierro flotando en el clarificador",
+          "Microburbujas de O₂ por descomposición de H₂O₂ adheridas al flóculo",
+          "Añadir cámara de desgasificación/mezcla suave de 15 min antes de sedimentar"
+        ],
+        [
+          "Pobre remoción de color/COD pese a H₂O₂ alto",
+          "pH de reacción derivó > 4.2 o falta de Fe²⁺",
+          "Recalibrar sonda de pH a 3.0; verificar Fe²⁺:H₂O₂ = 1:5–1:10"
+        ],
+        [
+          "Factura química enorme y exceso de lodo marrón de hierro",
+          "Aplicar Fenton sobre COD cruda biodegradable",
+          "Reubicar Fenton aguas abajo del tratamiento biológico"
+        ]
+      ],
+      "case": "Una tintorería textil de 600 m³/d pulió su efluente biológico (COD 185 mg/L, Color 240 Pt-Co) con Fenton terciario a pH 3.1, H₂O₂ = 220 mg/L (1.6× ΔCOD), FeSO₄·7H₂O = 180 mg/L, seguido de neutralización con cal a pH 8.2 + desgasificación + sedimentador lamelar. El efluente bajó limpiamente a COD 48 mg/L y Color 22 Pt-Co.",
+      "traps": [
+        "Usar HCl en vez de H₂SO₄ para acidificar el Fenton — ¡los iones cloruro (Cl⁻) secuestran radicales •OH y forman radicales de cloro mucho menos reactivos!",
+        "Subestimar el costo de disposición del lodo de hidróxido de hierro (típicamente 1.5–2.5 kg de lodo seco por cada kg de Fe²⁺ dosificado)."
+      ],
+      "faqs": [
+        [
+          "¿Cómo verifico rápidamente si queda H₂O₂ residual en planta?",
+          "Sumerge una tira reactiva de peróxido de 0–100 mg/L en el efluente neutralizado; debe marcar 0 mg/L antes del ensayo de COD o de descargar a un reactor biológico."
+        ],
+        [
+          "¿Por qué a veces se elige ozono o UV-H₂O₂ en lugar de Fenton?",
+          "El ozono y el UV-H₂O₂ generan cero lodo de hierro y no requieren oscilaciones de ácido/álcali, aunque su CAPEX y consumo eléctrico son mayores que los del Fenton."
+        ],
+        [
+          "¿Qué efecto tiene el Fenton sobre la relación BOD₅/COD?",
+          "La oxidación parcial Fenton rompe los anillos aromáticos de los colorantes en ácidos orgánicos más pequeños, elevando la relación BOD₅/COD de 0.15 hasta 0.40+ para que la etapa biológica posterior complete el tratamiento."
+        ]
+      ]
+    },
+    "prevent-pump-cavitation-npsha-water-hammer": {
+      "cat": "BOMBAS E HIDRÁULICA",
+      "title": "Cómo Prevenir la Cavitación en Bombas Centrífugas (NPSHa vs. NPSHr) y el Golpe de Ariete de Joukowsky",
+      "desc": "Detén el ruido a grava por cavitación (NPSHa / NPSHr) que pica los impulsores (NPSHa ≥ NPSHr + 1.0 m) y protege las líneas de impulsión contra sobrepresiones catastróficas por golpe de ariete de Joukowsky (ΔP = ρ·a·Δv).",
+      "lab_name": "Lab #24: Cavitación de Bombas (NPSH), Golpe de Ariete y VFD",
+      "tool_name": "Calculadora de NPSH, Golpe de Ariete y VFD de Bombas",
+      "kpi_labels": [
+        "Seguridad NPSH",
+        "Veloc. Succión",
+        "Pico Joukowsky",
+        "Onda en Agua a"
+      ],
+      "steps": [
+        [
+          "Escuchar el Ruido a 'Bombeo de Grava' y Revisar el Manómetro de Succión",
+          "Sonido a grava/canicas + vibración del manómetro de descarga + caída de caudal = cavitación en la succión (burbujas de vapor implosionando a 1,000+ bar sobre el ojo del impulsor)."
+        ],
+        [
+          "Calcular el NPSHa Real al Nivel Mínimo del Cárcamo y Temperatura Máxima",
+          "NPSHa = P_atm/γ + z_static − h_f,suction − P_vapor/γ. ¡Cuidado con aguas residuales industriales calientes (50°C eleva P_vapor de 0.24 m a 1.26 m!) y canastillas o filtros de succión obstruidos."
+        ],
+        [
+          "¡Nunca Estrangules la Válvula de Succión para Regular el Caudal!",
+          "Cerrar una válvula de compuerta en la succión crea una pérdida de carga masiva justo antes del ojo del impulsor, detonando cavitación instantánea. Regula siempre en la descarga — ¡o mejor aún, reduce la velocidad con un VFD!"
+        ],
+        [
+          "Calcular el Golpe de Ariete de Joukowsky por Cierre Rápido o Corte Eléctrico",
+          "Si agua circulando a 2.0 m/s en una tubería de acero (a = 1,050 m/s) se detiene más rápido que 2L/a, la sobrepresión ΔH = (1,050 / 9.81) × 2.0 = +214 m (¡21 bar!) — reventando tuberías PN16 al instante."
+        ],
+        [
+          "Instalar Protección Antiariete: Rampa VFD, Válvula de Retención Silenciosa y Tanque Hidroneumático",
+          "Reemplaza las válvulas de retención de columpio por válvulas de retención silenciosas de cierre rápido con resorte o disco inclinado, añade una rampa de parada suave VFD de 15–30s e instala un tanque antiariete de vejiga precargado + válvulas de admisión y expulsión de aire en puntos altos."
+        ]
+      ],
+      "matrix": [
+        [
+          "Ruido a grava + ojo del impulsor picado",
+          "NPSHa bajo (< NPSHr + 0.6 m)",
+          "Subir nivel de paro del cárcamo; ampliar/limpiar tubería de succión"
+        ],
+        [
+          "Golpe fuerte cada vez que se apaga la bomba",
+          "Golpe de cierre en válvula de retención de columpio (golpe de ariete)",
+          "Instalar válvula de retención silenciosa con resorte + rampa suave VFD"
+        ],
+        [
+          "Rotura de tubería de descarga en corte eléctrico",
+          "Pico de Joukowsky sin amortiguar > clase PN de tubería",
+          "Instalar tanque antiariete hidroneumático + ventosa combinada"
+        ],
+        [
+          "Bomba se calienta y vibra a bajo caudal",
+          "Operando muy a la izquierda del BEP (recirculación)",
+          "Reducir velocidad con VFD; mantener punto entre 70–120% BEP"
+        ]
+      ],
+      "case": "Una estación de bombeo de 6,000 m³/d (hierro dúctil DN250, L = 1,200 m, v = 1.8 m/s) sufrió dos roturas de empaques de brida durante cortes eléctricos cuando una válvula de retención lenta cerró de golpe (¡sobrepresión ΔH = 192 m en una línea PN16!). Cambiar a una válvula de retención silenciosa antiariete + tanque antiariete de vejiga de 800 L redujo la presión transitoria pico de 22.4 bar a 6.8 bar.",
+      "traps": [
+        "Olvidar que las ciudades a gran altitud (p. ej., 1,500 m s.n.m.) pierden ~1.7 m de carga de presión atmosférica — ¡reduciendo el NPSHa en 1.7 m frente a los catálogos a nivel del mar!",
+        "Instalar una reducción excéntrica con el lado plano hacia ABAJO en una succión horizontal (atrapa una bolsa de aire justo antes de la bomba; ¡instálala SIEMPRE con el lado plano hacia ARRIBA!)."
+      ],
+      "faqs": [
+        [
+          "¿Por qué las tuberías de PVC/HDPE presentan picos menores de golpe de ariete que el acero?",
+          "Las paredes plásticas flexibles se expanden ligeramente ante la onda de presión, bajando la celeridad 'a' de ~1,100 m/s (acero) a ~300–400 m/s (HDPE/PVC) — reduciendo ΔP en ~65%."
+        ],
+        [
+          "¿Qué es el tiempo crítico de cierre T_c = 2L / a?",
+          "El tiempo de ida y vuelta que tarda una onda de presión en viajar al depósito y reflejarse. Cualquier cierre más rápido que 2L/a genera la máxima sobrepresión completa de Joukowsky."
+        ],
+        [
+          "¿Cuánto margen de seguridad debe tener NPSHa sobre NPSHr?",
+          "Al menos 1.0 m (3 ft) o 1.3 × NPSHr en todo el rango de operación, especialmente a caudal máximo donde el NPSHr crece con rapidez."
+        ]
+      ]
+    },
+    "aeration-blower-vfd-energy-audit-cube-law": {
+      "cat": "ENERGÍA Y SOPLADORES",
+      "title": "Cómo Reducir 30–45% la Energía de Aireación en PTAR: Ley del Cubo VFD, Ensuciamiento de Difusores y Control de DO",
+      "desc": "La aireación representa 50–65% de la electricidad de una PTAR. Aprende por qué bajar sopladores al 80% de velocidad ahorra 49% de potencia (en turbo/centrífugos), cómo el ensuciamiento de difusores desploma el factor alfa y cómo sintonizar lazos de DO.",
+      "lab_name": "Lab #14: Soplador Roots, Ensuciamiento de Difusores y Control VFD",
+      "tool_name": "Calculadora de SOTR, Caudal de Aire y kW de Sopladores",
+      "kpi_labels": [
+        "Peso de Aireación",
+        "Energía Objetivo",
+        "Consigna de DO",
+        "Pérdida Difusor"
+      ],
+      "steps": [
+        [
+          "Dejar de Sobreairear en Cargas Nocturnas Bajas (¡DO > 4.0 mg/L!)",
+          "La mayoría de plantas operan sopladores de velocidad fija dimensionados para el pico vespertino 24/7 — empujando el DO nocturno a 5–6 mg/L. Como la fuerza motriz de transferencia de oxígeno cae al acercarse a saturación, ¡mantener DO en 5 mg/L desperdicia ~40% de aire extra frente a 2.0 mg/L!"
+        ],
+        [
+          "Conocer la Física del Soplador: Roots (Lineal) vs. Turbo/Centrífugo (Cúbica)",
+          "Los sopladores Roots de desplazamiento positivo trabajan contra la columna fija de agua (P ∝ N casi lineal con el caudal); los sopladores turbo/centrífugos de alta velocidad siguen las leyes de afinidad más cerca de P ∝ N²·⁵–N³ a menor carga del sistema. ¡NUNCA estrangules la válvula de descarga de un soplador Roots!"
+        ],
+        [
+          "Instalar Sondas Ópticas de DO en Línea + Lazo de Control con VFD",
+          "Monta sondas ópticas luminiscentes de DO (sin reemplazo de membrana) conectadas al control PID del soplador con variador de frecuencia (VFD), con un piso mínimo de mezclado (típicamente ≥ 0.6–0.9 Nm³/m²·h de flujo en difusor) para que los sólidos nunca sedimenten."
+        ],
+        [
+          "Inspeccionar el Ensuciamiento y la Contrapresión de Difusores de Burbuja Fina EPDM",
+          "Monitorea la presión del cabezal de descarga (mbar) a caudal de aire constante. Un aumento de +20–30 mbar o zonas de ebullición gruesa indica biopelícula o incrustación cálcica en las ranuras de EPDM (¡bajando el factor α de 0.65 a 0.35!)."
+        ],
+        [
+          "Flexionar Membranas EPDM a Diario y Hacer Limpieza Ácida Cada 1–2 Años",
+          "Ciclos breves de flexión a alto flujo de 2 minutos desprenden la biopelícula blanda; la inyección de vapor de ácido fórmico o el lavado a presión con tanque drenado restauran la SOTE de membrana limpia sin reemplazar discos."
+        ]
+      ],
+      "matrix": [
+        [
+          "DO nocturno > 4.5 mg/L, kWh plano 24/7",
+          "Soplador de velocidad fija al caudal de pico",
+          "Instalar VFD + sonda óptica de DO (consigna 2.0 mg/L)"
+        ],
+        [
+          "Presión de descarga del soplador sube +30 mbar",
+          "Discos difusores EPDM calcificados/ensuciados",
+          "Flexionar membranas; dosificar ácido fórmico o drenar y lavar"
+        ],
+        [
+          "Géiser gigante en un punto del tanque",
+          "Membrana EPDM rasgada o tubería fisurada",
+          "Aislar bajante; reemplazar disco de membrana roto"
+        ],
+        [
+          "Soplador Roots dispara sobrecarga en prueba de válvula",
+          "Descarga estrangulada en desplazamiento positivo",
+          "¡Nunca estrangular Roots! Controlar velocidad solo por VFD"
+        ]
+      ],
+      "case": "Una planta municipal de 5,000 m³/d operaba dos sopladores de 37 kW de forma continua (1,776 kWh/d, DO promedio 4.6 mg/L). Instalar sopladores con variador de frecuencia (VFD) + 2 sondas ópticas de DO (consigna 2.0 mg/L) y lavar los discos EPDM ensuciados redujo la electricidad diaria de aireación a 1,140 kWh/d — ahorrando 232,000 kWh/año (~$28,000/año, retorno < 11 meses).",
+      "traps": [
+        "Aplicar a ciegas la Ley del Cubo (0.8³ = 51%) a sopladores Roots de desplazamiento positivo contra una columna estática fija de agua (el ahorro real de un Roots con VFD al 80% de caudal es ~20–24%, todavía enorme — ¡solo no prometas 49%!).",
+        "Dimensionar sopladores con AOTR en lugar de SOTR (¡olvidar α ≈ 0.55–0.65, β ≈ 0.95 y la corrección por altitud/temperatura subdimensiona los sopladores en 40–50%!)"
+      ],
+      "faqs": [
+        [
+          "¿Por qué la aireación de burbuja fina es ~2× más eficiente que la de burbuja gruesa?",
+          "Las burbujas más pequeñas (1–3 mm) suben más despacio y exponen mucha mayor área interfacial aire-agua, logrando 18–28% de SOTE a 4.5 m de profundidad frente a 7–10% con burbuja gruesa."
+        ],
+        [
+          "¿Cuál es un consumo energético específico saludable para una PTAR moderna?",
+          "0.35–0.60 kWh/m³ para CAS/MBBR convencional con control VFD; 0.65–1.05 kWh/m³ para MBR debido al aire de fregado de membranas."
+        ],
+        [
+          "¿Con qué frecuencia deben calibrarse las sondas ópticas de DO?",
+          "Verifica mensualmente contra un medidor portátil y reemplaza la cápsula óptica luminiscente cada 12–24 meses."
+        ]
+      ]
+    },
+    "stop-h2s-sewer-crown-corrosion-sulfide-control": {
+      "cat": "ALCANTARILLADO Y CORROSIÓN H₂S",
+      "title": "Cómo Detener la Corrosión por H₂S en Clave de Colectores (pH < 2): Velocidad de Autolimpieza, Colectores Ovoides y Nitratos",
+      "desc": "Comprende la corrosión inducida microbiológicamente (MIC) que convierte el gas H₂S en ácido sulfúrico a pH 1.5 sobre la clave del concreto, además de soluciones hidráulicas (v ≥ 0.6–0.7 m/s), revestimientos y control químico.",
+      "lab_name": "Lab #18: Corrosión por H₂S en Clave de Colectores y Protección",
+      "tool_name": "Calculadora de Control de Olores H₂S y Lavador de Gases",
+      "kpi_labels": [
+        "Vel. Autolimpieza",
+        "pH Ácido en Clave",
+        "Pérdida Concreto",
+        "Tope OSHA H₂S"
+      ],
+      "steps": [
+        [
+          "Comprender la Cadena MIC de 2 Pasos (¡No es Ácido Disuelto!)",
+          "La biopelícula anaerobia bajo la línea de agua convierte sulfatos en sulfuro disuelto → la turbulencia libera gas H₂S al espacio aéreo superior → las bacterias Thiobacillus sobre la clave húmeda del concreto oxidan H₂S + O₂ en H₂SO₄ concentrado (pH 1–2) que devora el concreto y el acero de refuerzo."
+        ],
+        [
+          "Mantener la Velocidad de Autolimpieza (v ≥ 0.60–0.75 m/s)",
+          "El bajo caudal nocturno (< 15% de llenado) en colectores circulares sobredimensionados frena la velocidad por debajo de 0.4 m/s, depositando sedimentos sépticos. ¡Los colectores ovoides se estrechan en la plantilla para conservar la velocidad de autolimpieza incluso con el hilo de agua de las 3 a.m.!"
+        ],
+        [
+          "Eliminar Caídas Hidráulicas Innecesarias y Turbulencia en Impulsiones",
+          "¡El H₂S se desprende 10× más rápido en pozos de caída turbulentos y cajas de descarga de líneas de impulsión! Utiliza tubos de caída sumergidos y transiciones hidráulicas suaves."
+        ],
+        [
+          "Proteger Concreto Nuevo y Rehabilitado con HDPE T-Lock o Aluminato de Calcio",
+          "Para colectores interceptores y cárcamos con alto H₂S, especifica revestimientos de HDPE T-Lock colados en sitio de 2–3 mm, mortero epóxico o recubrimientos de cemento aluminoso en lugar de concreto Portland desnudo."
+        ],
+        [
+          "Dosificar Control Químico Aguas Arriba en Líneas de Impulsión Largas",
+          "Inyecta nitrato de calcio (aporta NO₃⁻ para que las bacterias respiren nitrato en lugar de sulfato), sales de hierro (FeCl₂/FeCl₃ precipita FeS negro insoluble) o hidróxido de magnesio (sube el pH > 8.5 manteniendo el H₂S disuelto como HS⁻)."
+        ]
+      ],
+      "matrix": [
+        [
+          "Acero expuesto y pasta blanca de yeso en la clave",
+          "Ataque MIC severo por H₂SO₄ (pH < 2)",
+          "Rehabilitar con revestimiento HDPE / geopolímero; atacar H₂S aguas arriba"
+        ],
+        [
+          "Olor a huevo podrido en descarga de impulsión",
+          "Retención anaerobia séptica en tubería a presión",
+          "Dosificar nitrato de calcio o FeCl₂ en el cárcamo de bombeo"
+        ],
+        [
+          "Sedimentos de limo y H₂S en tubería circular plana",
+          "Velocidad < 0.60 m/s en caudal bajo de estiaje",
+          "Limpiar periódicamente; usar mayor pendiente o sección ovoide"
+        ],
+        [
+          "Olor y corrosión en sótano de PTAR subterránea",
+          "Obra de cabecera abierta liberando H₂S + NH₃",
+          "Cubrir EQ/tamiz + biofiltro/lavador cáustico de 2 etapas"
+        ]
+      ],
+      "case": "Una línea de impulsión DN400 de 2.4 km (4.5h de retención a 30°C) descargaba 14 mg/L de sulfuro disuelto a un interceptor por gravedad, corroyendo 8 mm/año en la clave de concreto y generando quejas vecinales. Dosificar 35 mg/L de nitrato de calcio en la estación de bombeo redujo el H₂S en el espacio gaseoso de 165 ppm a < 4 ppm en 72 horas.",
+      "traps": [
+        "Entrada a espacios confinados sin detector de 4 gases: ¡el H₂S paraliza el sentido del olfato por encima de 100 ppm — crees que el olor desapareció justo antes de perder el conocimiento!",
+        "Suponer que la corrosión del alcantarillado ocurre bajo el agua en la plantilla — en realidad destruye la CLAVE húmeda de concreto por encima de la superficie del agua."
+      ],
+      "faqs": [
+        [
+          "¿Por qué subir el pH del agua residual detiene el olor a H₂S?",
+          "El H₂S tiene un pKa ≈ 7.0. A pH 6.5, ~76% está como gas volátil H₂S; a pH 8.5, >96% pasa a ion disuelto no volátil HS⁻ que no puede escapar al aire."
+        ],
+        [
+          "¿Qué nos dice la ecuación de Manning sobre tuberías parcialmente llenas?",
+          "Una tubería circular alcanza su velocidad máxima a ~81% de tirante y su capacidad máxima a ~93.8% de tirante — NO al 100% llena, porque la fricción contra la clave frena el flujo a sección plena."
+        ],
+        [
+          "¿Cómo se trata el aire de extracción con H₂S de una PTAR subterránea?",
+          "Mediante un sistema de control de olores de 2 etapas (biofiltro biológico de cáscara de coco/roca volcánica + lavador químico cáustico NaOH/NaOCl o pulidor de carbón activado) dimensionado para 6–12 renovaciones de aire/hora."
+        ]
+      ]
+    },
+    "hydraulic-grade-line-hgl-backwater-flooding": {
+      "cat": "HIDRÁULICA DE PLANTA (HGL)",
+      "title": "Cómo Verificar la Línea Piezométrica / Perfil Hidráulico (HGL) de una PTAR y Evitar Inundación de Vertederos en Caudal Pico",
+      "desc": "Calcula siempre la línea piezométrica / perfil hidráulico (HGL) de tu planta de atrás hacia adelante desde el nivel de crecida de 100 años del cuerpo receptor a Q_peak — evita vertederos ahogados, retrocesos en tamices y rebombeos imprevistos.",
+      "lab_name": "Lab #03: Simulador de Perfil Hidráulico (HGL) de PTAR",
+      "tool_name": "Calculadora de Pérdidas Hazen-Williams y Bombas",
+      "kpi_labels": [
+        "Sentido Cálculo",
+        "Base de Caudal",
+        "Caída Típica PTAR",
+        "Margen Borde Libre"
+      ],
+      "steps": [
+        [
+          "Comenzar SIEMPRE Hacia Atrás Desde el Nivel de Descarga Aguas Abajo",
+          "Inicia en la cota máxima de crecida del río o emisario receptor (p. ej., periodo de retorno de 25 o 100 años) y SUMA paso a paso cada pérdida de carga aguas arriba hasta las bombas elevadoras de EQ."
+        ],
+        [
+          "Dimensionar Cada Tubería, Vertedero y Compuerta a Caudal Horario Pico (Q_peak)",
+          "¡Las pérdidas de carga escalan con la velocidad al CUADRADO (h_f ∝ Q²)! Una tubería que pierde solo 0.08 m a Q_avg pierde 0.32 m a 2× Q_peak y 0.72 m a un pico pluvial de 3×."
+        ],
+        [
+          "Contabilizar TODAS las Pérdidas Locales (¡No Solo la Fricción en Tubería!)",
+          "En PTAR compactas las longitudes de tubería son cortas — ¡del 70–85% de la caída total de HGL proviene de pérdidas de entrada/salida (K = 1.5), codos de 90°, vertederos en V, mamparas sumergidas, canaletas Parshall y tamices!"
+        ],
+        [
+          "Proteger los Vertederos del Clarificador Secundario Contra Sumergencia por Remanso",
+          "Mantén al menos 0.15–0.30 m de caída libre por debajo de la cresta del vertedero en V del clarificador secundario a Q_peak para que el remanso de filtros o desinfección NUNCA ahogue el clarificador."
+        ],
+        [
+          "Verificar Borde Libre Mínimo (≥ 0.40 m) en Todos los Muros de Concreto",
+          "Compara la cota de superficie de agua (WSEL) de la HGL pico contra la cota de coronamiento del muro en cada unidad — sobre todo al modernizar con tamices MBR/MBBR que añaden 0.15–0.25 m extra de pérdida."
+        ]
+      ],
+      "matrix": [
+        [
+          "El vertedero del clarificador se ahoga con lluvia pico",
+          "Nivel de descarga / remanso de desinfección muy alto",
+          "Bajar vertedero de salida o agregar bombeo de compuerta de crecida"
+        ],
+        [
+          "El tanque MBBR desborda sobre el muro divisor",
+          "Tamiz de retención de medio tapado sumando 0.4 m de pérdida",
+          "Activar barrido con aire en tamiz; ampliar área abierta de malla"
+        ],
+        [
+          "El agua residual cruda retrocede hacia la cabecera",
+          "Tubería de transferencia subdimensionada (v > 2.0 m/s)",
+          "Aumentar 1–2 diámetros la tubería (reduce pérdidas ~60–75%)"
+        ],
+        [
+          "Estación de rebombeo intermedia innecesaria",
+          "Fondos de tanques proyectados arbitrariamente planos",
+          "Escalonar cotas de muros y vertederos siguiendo la HGL"
+        ]
+      ],
+      "case": "Durante la puesta en marcha de una PTAR de 3,000 m³/d, llevar el caudal a Q_peak (250 m³/h) hizo que la tubería de transferencia de anóxico a aireación (DN200, v = 2.2 m/s, 4 codos) generara un remanso de 0.62 m inundando el pasillo del anóxico. Ampliar la tubería de transferencia a DN300 bajó la velocidad a 0.98 m/s y redujo la pérdida a 0.12 m (¡una caída del 81%!).",
+      "traps": [
+        "Calcular la HGL hacia adelante desde la obra de cabecera asumiendo que el río aceptará cualquier cota que llegue — ¡provocando inundación por reflujo durante tormentas!",
+        "Usar coeficiente Hazen-Williams de tubería limpia C = 140 para líneas de agua residual cruda o lodos en lugar de C = 100–120 envejecido."
+      ],
+      "faqs": [
+        [
+          "¿Cuál es una velocidad segura en tuberías de transferencia por gravedad dentro de una PTAR?",
+          "0.60–1.20 m/s (2–4 ft/s): suficientemente rápida para evitar sedimentación de lodo en la tubería y suficientemente lenta para mantener pérdidas por debajo de 10–15 cm por unidad."
+        ],
+        [
+          "¿Cuánta pérdida total de HGL debo prever para una PTAR típica?",
+          "Normalmente 2.0–3.5 m desde la salida del tamiz fino hasta el vertedero de descarga final en plantas convencionales por gravedad (añade ~0.5–1.0 m si incluye filtros terciarios de arena o tela)."
+        ],
+        [
+          "¿Una PTAR subterránea necesita bombas elevadoras de efluente?",
+          "Casi siempre sí cuando el tanque final de desinfección queda por debajo de la cota de crecida del drenaje pluvial o río receptor."
+        ]
+      ]
+    },
+    "underground-tank-buoyancy-uplift-safety-factor": {
+      "cat": "CIVIL Y ESTRUCTURAL",
+      "title": "Por Qué los Tanques de Concreto Vacíos Flotan Fuera del Suelo: Subpresión / Flotación Hidrostática (SF ≥ 1.20) y Control",
+      "desc": "Previene la flotación catastrófica de tanques de concreto durante el vaciado de mantenimiento: calcula la fuerza de subpresión de Arquímedes, cumple ACI 350 (SF ≥ 1.20–1.25 con tanque vacío) y diseña zarpas, pilotes o válvulas de alivio.",
+      "lab_name": "Lab #05: Subpresión y Flotación Hidrostática en Tanques Enterrados",
+      "tool_name": "Calculadora de Factor de Seguridad contra Subpresión de Tanques",
+      "kpi_labels": [
+        "Factor Seg. Mín.",
+        "Fuerza Subpresión",
+        "Peso Agua γ_w",
+        "Concreto γ_c"
+      ],
+      "steps": [
+        [
+          "Ejecutar SIEMPRE la Verificación por Subpresión con Tanque VACÍO (¡Cero Agua Interna!)",
+          "Un tanque lleno rara vez flota porque el agua residual interior equilibra el nivel freático. El desastre ocurre durante la construcción, pruebas hidrostáticas o mantenimiento de difusores al vaciar el tanque mientras el agua subterránea está cerca de la rasante."
+        ],
+        [
+          "Calcular la Fuerza de Subpresión del Agua Desplazada F_up",
+          "F_up = 9.81 kN/m³ × Área de Huella Exterior (L × B) × Profundidad Sumergida bajo el nivel freático máximo (h_gw). Un tanque de 20 m × 12 m sumergido 4.5 m sufre un empuje ascendente descomunal de 10,595 kN (~1,080 toneladas métricas)."
+        ],
+        [
+          "Sumar el Peso Muerto Confiable W_dead (¡Excluir Cargas Vivas!)",
+          "Suma la losa de fondo + muros + mamparas internas + losa de techo + relleno permanente de suelo sobre el techo (¡usando peso sumergido del suelo γ' ≈ 9–10 kN/m³ si está bajo el nivel freático!). NUNCA cuentes vehículos temporales ni agua interna."
+        ],
+        [
+          "Verificar el Factor de Seguridad SF = W_dead / F_up ≥ 1.20 (ACI 350)",
+          "Si SF < 1.20, DEBES agregar resistencia contra subpresión / flotación hidrostática: (1) aumentar espesor de la losa de fondo, (2) proyectar zarpas perimetrales (0.5–1.0 m) para movilizar el peso del relleno, (3) instalar pilotes de tracción o anclajes al terreno, o (4) añadir válvulas redundantes de alivio hidrostático."
+        ],
+        [
+          "Redactar Procedimientos Estrictos (SOP) de Vaciado de Tanques para Operadores",
+          "Nunca vacíes a la vez toda una planta subterránea monolítica en temporada de lluvias — ¡vacía un compartimento a la vez manteniendo llenas las cámaras vecinas y los pozos de abatimiento (wellpoints) operando!"
+        ]
+      ],
+      "matrix": [
+        [
+          "SF = 0.85–1.05 en tanque enterrado vacío",
+          "Cascarón ligero de concreto desplazando agua profunda",
+          "Agregar zarpa perimetral de 0.6–1.0 m + losa base más gruesa"
+        ],
+        [
+          "Nivel freático alto en resort costero (< 0.5 m)",
+          "Subpresión extrema (~45 kPa a 4.5 m de profundidad)",
+          "Usar pilotes de tracción / anclajes al terreno (SF ≥ 1.25)"
+        ],
+        [
+          "Necesidad de vaciar 1 tanque para cambiar difusores",
+          "Nivel freático de temporada húmeda cerca de superficie",
+          "Vaciar solo 1 módulo; mantener módulos vecinos llenos; bombear wellpoints"
+        ],
+        [
+          "Losa de fondo fisurada hacia arriba en el centro",
+          "Momento flexionante por subpresión sin refuerzo superior",
+          "Reforzar siempre la parrilla superior de la losa base para subpresión en vacío"
+        ]
+      ],
+      "case": "Un resort costero enterró un monolito MBBR subterráneo de 16 m × 10 m × 4.5 m en arena con nivel freático a −0.5 m. La fuerza de subpresión fue = 16 × 10 × 4.0 × 9.81 = 6,278 kN, mientras el peso del concreto desnudo era solo 5,150 kN (¡SF = 0.82 — flotación garantizada!). Extender una zarpa perimetral de 0.8 m en la losa base movilizó 2,680 kN de arena sumergida, elevando el SF a 1.25 económicamente.",
+      "traps": [
+        "Usar densidad de suelo seco (18 kN/m³) en lugar de densidad SUMERGIDA boyante (~9–10 kN/m³) para el relleno sobre la zarpa bajo el nivel freático — ¡sobrestimando la seguridad casi 2×!",
+        "Contar la fricción lateral de muros en arcillas blandas o rellenos sin compactar sin verificación geotécnica."
+      ],
+      "faqs": [
+        [
+          "¿Pueden las válvulas de alivio de presión hidrostática reemplazar al peso muerto?",
+          "Son un buen respaldo secundario en tanques existentes, pero pueden taparse con limo/óxido y dejan entrar agua freática a una zona de trabajo seca — el peso muerto o los pilotes de tracción son mucho más confiables en diseños nuevos."
+        ],
+        [
+          "¿Un tanque superficial necesita verificación contra flotación?",
+          "Solo para la porción enterrada (típicamente 1.0–1.5 m bajo rasante), donde el peso propio del concreto suele superar con holgura la subpresión."
+        ],
+        [
+          "¿Qué resistencia mínima de concreto se usa para tanques subterráneos estancos?",
+          "Típicamente B25–B30 (M300–M350 / 4,000–5,000 psi) con baja relación a/c (w/c ≤ 0.42), aditivo impermeabilizante B8 y bandas waterstop de PVC en cada junta constructiva (ACI 350)."
+        ]
+      ]
+    },
+    "grit-chamber-velocity-control-vortex-vs-channel": {
+      "cat": "PRETRATAMIENTO Y DESARENADO",
+      "title": "Diagnóstico de Desarenadores: Mantener 0.30 m/s para Capturar Arena sin Atrapar Materia Orgánica",
+      "desc": "Por qué un desarenador deja pasar arena abrasiva hacia los digestores o se convierte en fosa séptica maloliente: mantén la velocidad horizontal en 0.30 m/s (1.0 ft/s) o migra a un desarenador de vórtice helicoidal.",
+      "lab_name": "Lab #17: Desarenador de Vórtice Helicoidal y Control de 0.30 m/s",
+      "tool_name": "Calculadora de Desarenador y Sedimentación de Stokes",
+      "kpi_labels": [
+        "Velocidad en Canal",
+        "Tamaño Arena Obj.",
+        "SG Arena vs. Org.",
+        "SOR de Vórtice"
+      ],
+      "steps": [
+        [
+          "Comprender el Punto Óptimo de 0.30 m/s (SG 2.65 vs. 1.05)",
+          "La arena (SG 2.65, 0.2 mm) sedimenta a ~2.0 cm/s mientras los sólidos orgánicos fecales/alimentarios (SG 1.05) sedimentan a < 0.2 cm/s. A 0.30 m/s (1.0 ft/s), la arena cae a la tolva mientras los orgánicos continúan limpiamente hacia el proceso biológico."
+        ],
+        [
+          "Diagnosticar la Deriva de Velocidad (Demasiado Lenta vs. Demasiado Rápida)",
+          "Velocidad < 0.15 m/s → arena negra putrescible y maloliente (> 20% sólidos volátiles) que ensucia los lavadores de arena. Velocidad > 0.45 m/s → ¡la arena abrasiva pasa directo a los tanques de aireación, bombas y digestores!"
+        ],
+        [
+          "Instalar un Vertedero Proporcional o Canaleta Parshall Aguas Abajo",
+          "Los canales rectangulares simples pierden velocidad cuando baja el caudal nocturno. Un vertedero proporcional Sutro o una canaleta Parshall regulan automáticamente el tirante para mantener la velocidad cerca de 0.30 m/s ante amplias variaciones de caudal."
+        ],
+        [
+          "Ajustar el Caudal de Aire en Desarenadores Aireados (0.3–0.5 m³/min·m)",
+          "En desarenadores aireados, el aire de rotación controla la velocidad de barrido en el fondo (~0.30 m/s) independientemente del caudal entrante. Demasiado aire mantiene la arena en suspensión; muy poco aire atrapa orgánicos pesados."
+        ],
+        [
+          "Inspeccionar la Velocidad de Paletas de Vórtice y el Lavado en Clasificador",
+          "En desarenadores de vórtice helicoidal, ajusta la velocidad de la paleta para que la arena fina descienda en espiral hacia la tolva central (¡sin acelerar en exceso!) y lava la arena extraída hasta < 10–15% de sólidos volátiles antes de disponerla en relleno."
+        ]
+      ],
+      "matrix": [
+        [
+          "Arena negra y fétida (> 25% orgánicos)",
+          "Velocidad < 0.15 m/s o bajo giro de aireación",
+          "Subir aire de rotación; revisar Parshall / aislar 1 canal"
+        ],
+        [
+          "Arena acumulándose en tanque de aireación y bombas",
+          "Velocidad > 0.45 m/s o desarenador sobreaireado",
+          "Poner 2.º canal en línea en pico; recortar exceso de aire"
+        ],
+        [
+          "Tolva del desarenador de vórtice tapada sólida",
+          "Ciclo poco frecuente de bombeo de arenas",
+          "Bombear arenas cada hora (pulsos cortos) + fluidizador de aire"
+        ],
+        [
+          "Trapos atascando bombas de arena a diario",
+          "Paso de rejilla gruesa > 10–15 mm",
+          "Instalar tamiz mecánico ≤ 6 mm aguas arriba del desarenador"
+        ]
+      ],
+      "case": "Una planta municipal de 10,000 m³/d perdió el 22% del volumen de aireación por arena sedimentada en 3 años porque los operadores dejaban abiertos ambos canales de desarenador en estiaje (la velocidad caía a 0.14 m/s y luego subía a 0.58 m/s en tormentas). Automatizar la compuerta del 2.º canal por encima de 450 m³/h y ajustar el giro aireado elevó la captura de arena de 0.2 mm del 52% al 91%.",
+      "traps": [
+        "Colocar el desarenador AGUAS ARRIBA de los tamices finos — ¡los trapos se enredan al instante en las paletas del vórtice y tapan las bombas de arena!",
+        "Creer que un mayor tiempo de retención siempre mejora el desarenado — mayor retención baja la velocidad y convierte la tolva de arenas en un sedimentador primario séptico."
+      ],
+      "faqs": [
+        [
+          "¿Cuánta arena genera típicamente el agua residual municipal?",
+          "Aproximadamente de 5 a 40 mL de arena por m³ de agua residual (hasta 100+ mL/m³ durante el primer lavado de tormentas en alcantarillados combinados)."
+        ],
+        [
+          "¿Por qué los desarenadores de vórtice helicoidal reemplazan a los canales horizontales largos?",
+          "Los desarenadores de vórtice capturan arena fina de 0.15 mm en ~75% menos superficie, mantienen desempeño estable ante variaciones de caudal 4:1 y controlan mejor los olores."
+        ],
+        [
+          "¿Qué sucede si la arena entra a un digestor anaerobio?",
+          "La arena se asienta irreversiblemente en el cono, desgasta bombas de recirculación y consume del 15–30% del volumen útil del digestor, exigiendo una costosa limpieza por succión."
+        ]
+      ]
+    },
+    "sludge-dewatering-belt-blinding-polymer-overdose": {
+      "cat": "DESHIDRATACIÓN DE LODOS",
+      "title": "Diagnóstico de Deshidratación de Lodos: Cegamiento de Filtro Banda, Sobredosis de Polímero y Carga Oculta del Filtrado",
+      "desc": "Comprende la reducción de volumen de 20× al pasar de 1% a 20% de sólidos secos, distingue subdosificación vs. deslizamiento viscoso por sobredosis de polímero, corrige el cegamiento del filtro banda y contempla el 15–25% de carga oculta de NH₄⁺/P del filtrado.",
+      "lab_name": "Lab #12: Deshidratación de Lodos, Cegamiento de Banda y Lazo de Filtrado",
+      "tool_name": "Calculadora de Volumen de Lodo 99% → 80% y Polímero",
+      "kpi_labels": [
+        "Reducción Vol (1→20%)",
+        "Dosis de Polímero",
+        "Captura de Sólidos",
+        "NH₄⁺ en Filtrado"
+      ],
+      "steps": [
+        [
+          "Dominar la Regla 20× de Conservación de Masa (V₁·C₁ = V₂·C₂)",
+          "Pasar de 99% de humedad (1% DS) a 80% de humedad (20% DS) NO reduce el volumen en 19% — ¡lo reduce en 95% (20× menos, de 100 m³/d a 5 m³/d)! Por eso el espesamiento + deshidratación tiene el retorno más rápido."
+        ],
+        [
+          "Distinguir Subdosificación de Polímero vs. Deslizamiento Viscoso por Sobredosis",
+          "El lodo subdosificado drena lento y exprime filtrado turbio por los bordes de la banda. El lodo sobredosificado se siente resbaloso como clara de huevo cruda, tapa la malla con gel de polímero sin reaccionar y sale disparado por los costados bajo la presión de los rodillos."
+        ],
+        [
+          "Ejecutar una Prueba Rápida de Drenaje Libre por Gravedad en 2 Minutos",
+          "Mezcla 500 mL de lodo espesado + polímero por 15–30s y viértelo sobre una muestra de tela del filtro banda: la dosis óptima produce flóculos grandes tipo cuajada y un drenaje rápido y cristalino en 10–15 segundos."
+        ],
+        [
+          "Revisar la Presión de Agua de Lavado de Bandas (5–7 bar) y Boquillas Tapadas",
+          "Una presión baja de lavado (< 4 bar) o boquillas rociadoras tapadas ciegan rápido las telas filtrantes, bajando la sequedad de la torta del 20% al 13% y duplicando el costo de acarreo."
+        ],
+        [
+          "¡Presupuestar la Carga Oculta de Retorno del Filtrado / Centrado!",
+          "¡El centrado/filtrado de un digestor anaerobio transporta 400–1,000 mg/L de NH₄⁺-N! Devolver 8h de filtrado de deshidratación en una sola descarga diurna puede disparar la carga de amonio de la planta entre 20–30% — ecualiza el filtrado y dosifícalo lentamente durante la noche."
+        ]
+      ],
+      "matrix": [
+        [
+          "Brillo viscoso, la torta se escapa por bordes de banda",
+          "SOBREDOSIS de polímero (deslizamiento y cegamiento por gel)",
+          "Recortar bomba de polímero 20–35%; verificar dilución 0.1–0.2%"
+        ],
+        [
+          "Filtrado turbio, flóculos débiles y aguados",
+          "SUBDOSIS de polímero o carga iónica incorrecta",
+          "Subir polímero catiónico; verificar maduración de 45 min"
+        ],
+        [
+          "Bordes de banda húmedos, rodillo de presión patina",
+          "Boquillas de lavado tapadas (< 4 bar) o tela gastada",
+          "Limpiar flautas de lavado; revisar bomba presurizadora de 5–7 bar"
+        ],
+        [
+          "Pico vespertino de NH₄⁺ en días de operación de prensa",
+          "Descarga de filtrado rico en amonio sin ecualizar",
+          "Almacenar filtrado y retornar lentamente en caudal nocturno bajo"
+        ]
+      ],
+      "case": "Una planta de 4,000 m³/d acarreaba 28 m³/d de torta aguada al 12% ($1,260/día) gastando además $95/d en polímero catiónico (14 kg/t DS). La prueba de drenaje libre reveló una severa sobredosis de polímero que cegaba la banda. Bajar el polímero a 7.2 kg/t DS y restablecer agua de lavado a 6 bar elevó la torta a 21% DS — reduciendo el acarreo a 16 m³/d y ahorrando > $190,000/año.",
+      "traps": [
+        "Usar polímero aniónico en lodo biológico WAS — ¡las bacterias de lodos activados tienen carga negativa y requieren polímero CATIÓNICO para deshidratarse!",
+        "Omitir el espesamiento por gravedad (0.8% → 2.5–3% DS) antes de un filtro banda desperdicia 3× más capacidad hidráulica del equipo."
+      ],
+      "faqs": [
+        [
+          "Filtro banda vs. prensa de tornillo vs. centrífuga — ¿cuál conviene a mi planta?",
+          "La prensa de tornillo destaca en plantas pequeñas/medianas (< 2,000 m³/d: silenciosa, bajo consumo, torta 16–20%, tolera lodo grasoso); el filtro banda encaja en plantas medianas (torta 18–22%); la centrífuga destaca en plantas grandes o cerradas contra olores (torta 22–28%, mayores kW)."
+        ],
+        [
+          "¿Por qué el polímero necesita 45–60 minutos de maduración tras mezclarse?",
+          "Las perlas de polímero seco deben desenrollar completamente sus largas cadenas moleculares en agua; los grumos sin madurar ('ojos de pescado') desperdician 30–50% del producto y tapan las mallas."
+        ],
+        [
+          "¿Qué significa el % de Captura de Sólidos?",
+          "La fracción de sólidos secos entrantes retenida en la torta en lugar de escapar al filtrado — ¡busca ≥ 95% para no crear un bucle infinito de recirculación de sólidos!"
+        ]
+      ]
+    },
+    "wastewater-operator-exam-top-10-math-traps": {
+      "cat": "EXÁMENES DE OPERADOR Y FE",
+      "title": "Guía para Exámenes de Operador de PTAR y FE WRE: Las 10 Trampas Principales de Fórmulas y Unidades",
+      "desc": "Supera las trampas exactas que reprueban al 60% de los candidatos ABC Grado 1–4 y FE/PE WRE: dividir entre pureza en 8.34, radio vs. diámetro en 0.785 D², 2.31 ft/PSI, alcalinidad 7.14, regla 20× de lodos 99%→80% y VSR de Van Kleeck.",
+      "lab_name": "Lab #13: Intuición Matemática para Exámenes de PTAR y Constante 8.34",
+      "tool_name": "Calculadora de Dosificación 8.34 lbs/día y kg/día",
+      "kpi_labels": [
+        "Fórmula de Carga",
+        "Área Circular",
+        "Carga y Presión",
+        "Volumen de Agua"
+      ],
+      "steps": [
+        [
+          "Trampa #1 — Dividir Entre la Pureza Química (¡Nunca Multiplicar!)",
+          "Cl₂ puro = MGD × mg/L × 8.34. Hipoclorito comercial (12.5%) = Puro ÷ 0.125 (¡8× MÁS peso!). Multiplicar por 0.125 es el error individual más común en exámenes."
+        ],
+        [
+          "Trampa #2 — Ingresar el Radio (R) en Área = 0.785 × D²",
+          "¡0.785 = π / 4 ya está formulado para el Diámetro! Ingresar el Radio vuelve el área y el volumen del tanque 4× DEMASIADO PEQUEÑOS. Revisa siempre si el enunciado da radio o diámetro."
+        ],
+        [
+          "Trampa #3 — Confundir la Reducción de Humedad 99% → 80% (¡Es 20× Menor, No 19%!)",
+          "¡Sigue los SÓLIDOS SECOS (1% → 20%), nunca el agua! V₂ = V₁ × (1% / 20%) = V₁ / 20 (95% de reducción de volumen)."
+        ],
+        [
+          "Trampa #4 — Usar GPM o m³/h Directamente Sin Convertir a Día",
+          "Convierte GPM → MGD (× 1,440 ÷ 1,000,000) antes de multiplicar por 8.34; convierte m³/h → m³/d (× 24) antes de dividir entre 1,000."
+        ],
+        [
+          "Trampa #5 — Mezclar Alcalinidad 7.14, Punto de Quiebre 7.6 y VSR de Van Kleeck",
+          "7.14 mg CaCO₃/mg NH₄-N (pérdida alcalinidad en nitrificación); 3.57 recuperación (anóxico); 7.6 mg Cl₂/mg NH₃-N (punto de quiebre); VSR de Van Kleeck = (VS_in − VS_out) / [VS_in − (VS_in × VS_out)] — ¡nunca restes simplemente VS_in − VS_out!"
+        ]
+      ],
+      "matrix": [
+        [
+          "8.34 lbs/día y SI kg/día",
+          "Dividir entre % pureza; convertir GPM→MGD o m³/h→m³/d",
+          "Verificar cancelación de unidades en cada línea"
+        ],
+        [
+          "0.785 D² y 7.48 gal/ft³",
+          "Diámetro D (¡no R!); 1 ft³ = 7.48 gal",
+          "Comprobar tanque 10 ft diám. = 78.5 ft², no 19.6 ft²"
+        ],
+        [
+          "WHP → BHP → kW Motor",
+          "DIVIDIR entre eficiencia bomba y motor (¡motor > agua!)",
+          "Siempre se cumple WHP < BHP < kW de entrada"
+        ],
+        [
+          "VSR Van Kleeck (70%→50%)",
+          "VSR = (0.7−0.5)/(0.7−0.35) = 57.1% (¡NO 20%!)",
+          "Los VS y los sólidos totales se reducen a la vez"
+        ]
+      ],
+      "case": "Problema Clásico de Examen Grado 3: Un clarificador de 40-ft de diámetro y 12-ft de profundidad recibe 2.0 MGD. ¿Cuál es el tiempo de retención hidráulica (HRT) en horas? Área = 0.7854 × 40² = 1,256.6 ft²; Vol = 1,256.6 × 12 × 7.48 = 112,796 gal; Caudal = 2,000,000 / 24 = 83,333 gal/h → HRT = 112,796 / 83,333 = 1.35 horas.",
+      "traps": [
+        "Multiplicar por la eficiencia de la bomba al calcular Potencia al Freno (BHP = WHP ÷ eff_pump — ¡el motor DEBE entregar MÁS potencia de la que recibe el agua!).",
+        "Usar MLSS en lugar de MLVSS en el denominador de F/M, u olvidar incluir RAS + WAS al revisar la carga de sólidos del clarificador."
+      ],
+      "faqs": [
+        [
+          "¿Dónde puedo practicar gratis 120 preguntas reales por niveles de examen de aguas residuales?",
+          "Abre nuestra Guía de Estudio WaterTech 100% gratis (enlazada arriba): 12 módulos de fórmulas, 25 trampas resueltas, banco de 120 preguntas en 4 niveles y 36 tarjetas SRS sin conexión."
+        ],
+        [
+          "¿Debo memorizar las fórmulas en sistema imperial US y en SI métrico?",
+          "Memoriza el sentido físico (masa = caudal × concentración; tiempo = volumen ÷ caudal) — ¡con solo 4 constantes puente (8.34, 7.48, 2.31, 3,785.4) cubres el 95% de todos los exámenes!"
+        ],
+        [
+          "¿Cómo verifico mi respuesta de examen en 5 segundos?",
+          "Comprueba el orden de magnitud: químico comercial > químico puro; kW del motor > kW hidráulicos; SRT (días) >> HRT (horas); VSR% de Van Kleeck > simple resta (VS_in − VS_out)%."
+        ]
+      ]
+    },
+    "retrofitting-existing-wwtp-capacity-upgrade-case-study": {
+      "cat": "CASO DE DISEÑO",
+      "title": "Caso de Estudio: Triplicar la Capacidad de una PTAR Existente Sin Nuevo Terreno (MBBR + Lamelar 60° + EQ)",
+      "desc": "Plano práctico de ingeniería para ampliación de PTAR existente (brownfield): elimina cuellos de botella en tanques de concreto usando 45% de medio portador plástico MBBR, placas lamelares a 60°, sopladores VFD y verificación HGL.",
+      "lab_name": "Lab #11: Simulador Tank Tetris de Ampliación de PTAR Existente",
+      "tool_name": "Calculadora de Llenado y Área de Modernización MBBR",
+      "kpi_labels": [
+        "Mejora Biológica",
+        "Refuerzo Clarif.",
+        "CAPEX Ahorrado",
+        "Revisión Clave"
+      ],
+      "steps": [
+        [
+          "Paso 1 — Auditar Primero los 4 Cuellos de Botella Reales (¡No Adivines!)",
+          "Nunca amplíes el biológico antes de revisar: (1) capacidad hidráulica de tuberías/vertederos al nuevo Q_peak, (2) SOR/SLR del clarificador en caudal pico, (3) capacidad de oxígeno de sopladores (SOTR) y (4) capacidad de deshidratación de lodos."
+        ],
+        [
+          "Paso 2 — Intensificar los Tanques de Aireación Existentes con IFAS / MBBR",
+          "Añadir 35–50% de medio portador plástico MBBR de HDPE + tamices de retención SUS304 dentro de los tanques de aireación de concreto existentes duplica o triplica la capacidad de nitrificación y BOD sin colar nuevos muros."
+        ],
+        [
+          "Paso 3 — Duplicar la Capacidad del Clarificador Secundario con Paquetes Lamelares a 60°",
+          "Instalar módulos de placas inclinadas de sedimentador lamelar a 60° (o convertir un tanque existente a casetes MBR sumergidos) reduce la huella requerida entre 60–75% manteniendo TSS del efluente < 15 mg/L."
+        ],
+        [
+          "Paso 4 — Reverificar la Línea Piezométrica (HGL) y Tuberías de Transferencia",
+          "¡Triplicar el caudal eleva las pérdidas de carga 9× (Δh ∝ Q²)! Amplía tuberías y vertederos entre tanques y verifica la pérdida en tamices MBBR (< 0.15 m) para que las unidades aguas arriba nunca rebosen."
+        ],
+        [
+          "Paso 5 — Actualizar Sopladores (VFD) y Deshidratación Antes de la Puesta en Marcha",
+          "¡Duplicar la masa de COD/NH₄⁺ duplica la demanda de O₂ y la producción de lodo de purga! Moderniza difusores + sopladores con VFD y confirma que el espesador y la prensa de tornillo cubran la nueva carga de sólidos secos."
+        ]
+      ],
+      "matrix": [
+        [
+          "SRT biológica demasiado corta al nuevo caudal",
+          "Volumen del tanque de aireación existente fijo",
+          "Instalar 40–50% de medio MBBR (IFAS) + mampara anóxica"
+        ],
+        [
+          "La SOR del clarificador salta > 1.8 m/h en pico",
+          "Área del clarificador existente insuficiente",
+          "Instalar módulos lamelares a 60° o reconvertir a MBR"
+        ],
+        [
+          "Las tuberías de interconexión inundan al 2× caudal",
+          "Las pérdidas de carga escalan con Q²",
+          "Perforar con corona una derivación mayor / vertedero en canal abierto"
+        ],
+        [
+          "Presupuesto ajustado frente a obra nueva (greenfield)",
+          "La obra civil y excavación cuesta 45–55% del CAPEX",
+          "Reutilizar estructura sana de concreto; invertir en equipos y medio"
+        ]
+      ],
+      "case": "Una PTAR de parque alimentario de 1,200 m³/d requería 3,200 m³/d en un predio sin terrenos libres. Reutilizando la obra civil sana, instalando 45% de medio MBBR + tamices inoxidables, agregando módulos lamelares a 60° en el clarificador, ampliando 3 tuberías de transferencia (DN200 → DN350) y actualizando sopladores con VFD, el CAPEX total fue $410k frente a $890k de una planta nueva de concreto (54% de ahorro, cambio por fases en 4 meses sin paro).",
+      "traps": [
+        "¡Olvidar inspeccionar la corrosión del acero de refuerzo y la estanqueidad hidrostática del concreto viejo antes de invertir $300k en equipos nuevos dentro de un tanque fisurado de 20 años!",
+        "Ignorar la HGL pico al duplicar el caudal a través de pasamuros existentes DN150–DN200."
+      ],
+      "faqs": [
+        [
+          "¿Podemos modernizar una planta existente sin detener el tratamiento de aguas residuales?",
+          "Sí, si la planta tiene 2 trenes en paralelo (se moderniza el Tren A mientras el Tren B atiende el caudal, o se usan tanques móviles temporales durante los empalmes de tubería)."
+        ],
+        [
+          "MBBR vs. MBR para ampliación de planta existente — ¿cómo elijo?",
+          "¡Usa nuestro Optimizador Multi-Objetivo Opción A / B / C del Diseñador de Procesos! En general, MBBR + Lamelar gana en menor OPEX/CAPEX a 10 años para descarga estándar; MBR gana con restricciones extremas de terreno o reúso Clase A (TSS < 5 mg/L)."
+        ],
+        [
+          "¿Cuánta potencia eléctrica extra exige una ampliación de capacidad?",
+          "Revisa primero la reserva del transformador y los alimentadores del CCM (MCC) — pasar de 1,000 a 3,000 m³/d suele exigir 2–2.5× los kW de sopladores e interruptores MCC de mayor capacidad."
+        ]
+      ]
+    },
+    "anaerobic-digester-foaming-vsr-biogas-troubleshooting": {
+      "cat": "DIGESTIÓN ANAEROBIA",
+      "title": "Diagnóstico de Digestor Anaerobio de Lodos: Espumación, VSR% de Van Kleeck y Caída de Biogás",
+      "desc": "Corrige la espumación en digestor anaerobio mesofílico (relación Nocardia/WAS), controla la relación ácidos volátiles/alcalinidad (< 0.25), calcula la reducción de sólidos volátiles (VSR) real de Van Kleeck (≥ 38%) y estabiliza el CH₄.",
+      "lab_name": "Lab #28: Digestor Anaerobio Mesofílico, VSR de Van Kleeck y Biogás",
+      "tool_name": "Calculadora de VSR Van Kleeck y Biogás de Digestor Anaerobio",
+      "kpi_labels": [
+        "VSR% Objetivo",
+        "Temp. Mesofílica",
+        "Relación VA / Alc.",
+        "SRT Digestor"
+      ],
+      "steps": [
+        [
+          "Revisar la Relación VA/Alk y el % de CO₂ Antes de Que Escale la Acidificación",
+          "Los digestores mesofílicos sanos mantienen Ácidos Volátiles < 300 mg/L, Alcalinidad de 2,500–4,000 mg/L (VA/Alk < 0.15) y biogás con 60–65% CH₄ / 35–40% CO₂. Si VA/Alk supera 0.30, detén las cargas por bache y dosifica bicarbonato de sodio de inmediato."
+        ],
+        [
+          "Diagnosticar Espumación del Digestor: Alta Fracción de WAS y Filamentos Nocardia",
+          "Alimentar > 50% de lodo de purga WAS (especialmente WAS cargado con espuma de Nocardia/Microthrix) o bombear por baches erráticos provoca expansión violenta de espuma que tapa domos de gas y levanta cubiertas flotantes. ¡Alimenta uniformemente 24/7 en pulsos pequeños!"
+        ],
+        [
+          "Verificar Mezclado Real y Control Térmico Estricto (35–37°C)",
+          "Una variación térmica brusca de 2–3°C desestabiliza a las metanogénicas de crecimiento lento. Inspecciona los intercambiadores de calor por incrustación de estruvita y verifica que el mezclado por tubo de tiro/lanzas de gas conserve > 85% de volumen activo (¡extrae la arena acumulada!)."
+        ],
+        [
+          "Calcular la Reducción de Sólidos Volátiles (VSR) Real con la Fórmula de Van Kleeck",
+          "¡Nunca restes VS_in − VS_out! Como los sólidos secos totales disminuyen conforme los VS se transforman en gas, la VSR real es = (VS_in − VS_out) / [VS_in − (VS_in × VS_out)]. Pasar de 72% VS a 54% VS equivale a 54.3% VSR (cumpliendo EPA Clase B ≥ 38% de reducción de atracción de vectores)."
+        ],
+        [
+          "Controlar H₂S y Siloxanos del Biogás Antes de la Cogeneración",
+          "Dosifica pequeñas cantidades de cloruro férrico (FeCl₃) en el lodo de alimentación para fijar el H₂S como FeS inerte dentro del digestor (protegiendo motores CHP y calderas de la corrosión ácida) y revisa semanalmente trampas de espuma y arrestallamas."
+        ]
+      ],
+      "matrix": [
+        [
+          "Espuma invadiendo tuberías de gas y válvulas de alivio",
+          "Alta carga de WAS/Nocardia + alimentación por baches",
+          "Cambiar a alimentación continua lenta 24/7; bajar nivel 0.5 m"
+        ],
+        [
+          "VA/Alk > 0.35, CO₂ > 42%, pH < 6.7",
+          "Acidificación / sobrecarga / choque térmico frío",
+          "Cortar alimentación 50%; mantener 36°C; amortiguar con NaHCO₃"
+        ],
+        [
+          "Producción de biogás cae lentamente 25% en 3 años",
+          "Arena y costra de natas reduciendo el volumen útil",
+          "Realizar trazador/sondeos; programar limpieza del digestor"
+        ],
+        [
+          "Corrosión en motor CHP + H₂S > 1,500 ppm",
+          "Lodo de alimentación rico en proteínas/sulfatos",
+          "Dosificar FeCl₃ en lodo entrante + lavador de esponja de hierro"
+        ]
+      ],
+      "case": "Una planta municipal de 15,000 m³/d sufría erupciones de espuma del digestor hacia las líneas de gas cada lunes tras bombear el lodo almacenado del fin de semana en baches de 4 horas. Convertir las bombas de alimentación a dosificación continua con VFD de 15 min/hora, ajustar la relación lodo primario/WAS y estabilizar a 36.0°C eliminó la espuma y subió el biogás de 1,450 a 1,820 Nm³/d (VSR = 52%).",
+      "traps": [
+        "Calcular VSR como (70% − 50%) = 20% en lugar del 57.1% de Van Kleeck — ¡reprobando tanto los reportes EPA Part 503 como los exámenes de licencia Grado 3/4!",
+        "Nunca abrir una escotilla del digestor sin ventilación y monitoreo de gas LEL — ¡las mezclas metano-aire entre 5% y 15% son violentamente explosivas!"
+      ],
+      "faqs": [
+        [
+          "¿Cuánto biogás produce 1 kg de Sólidos Volátiles destruidos?",
+          "Típicamente entre 0.80 y 1.10 Nm³ de biogás (60–65% CH₄, ~6.0–6.5 kWh de energía térmica por Nm³) por cada kg de VS destruido."
+        ],
+        [
+          "¿Cuál es la diferencia entre digestión mesofílica y termofílica?",
+          "La mesofílica opera a 35–37°C (más estable, menos olor, biosólidos estándar Clase B); la termofílica opera a 52–56°C (inactivación más rápida para biosólidos Clase A, mayor consumo energético y control de proceso más estricto)."
+        ],
+        [
+          "¿Por qué el centrado de deshidratación del digestor dispara el amonio en la planta?",
+          "La descomposición anaerobia de proteínas libera 600–1,200 mg/L de NH₄⁺-N en la fase líquida, que regresa a la obra de cabecera al deshidratar el lodo digerido."
+        ]
+      ]
+    },
+    "uv-disinfection-low-uvt-quartz-fouling-troubleshooting": {
+      "cat": "DESINFECCIÓN UV",
+      "title": "Diagnóstico de Desinfección UV: Solución a UVT Baja (< 65%), Ensuciamiento de Camisas de Cuarzo y Fallas de Coliformes",
+      "desc": "Por qué los sistemas UV incumplen límites de E. coli aunque las lámparas brillen: diagnostica transmitancia UV (UVT) baja (< 65%), apantallamiento por partículas (TSS > 15 mg/L), incrustación de hierro/dureza en camisa de cuarzo y envejecimiento de lámparas.",
+      "lab_name": "Lab #07: Laboratorio de Desinfección Multibarrera UF-RO-UV",
+      "tool_name": "Calculadora de Dosis UV y Transmitancia UVT%",
+      "kpi_labels": [
+        "Dosis UV Secundaria",
+        "Reúso Title 22",
+        "UVT Mín. Efluente",
+        "TSS Máx. Efluente"
+      ],
+      "steps": [
+        [
+          "Medir la Transmitancia UV Real a 254 nm (UVT%) — ¡No Solo la Claridad Visual!",
+          "¡El agua puede verse cristalina al ojo humano mientras compuestos húmicos, colorantes textiles o hierro férrico absorben la luz UV-C de 254 nm! Bajar la UVT de 65% a 50% reduce la intensidad UV efectiva en el canal en casi 50%."
+        ],
+        [
+          "Inspeccionar los TSS del Efluente (< 10–15 mg/L) por Apantallamiento de Partículas",
+          "Las bacterias incrustadas dentro de flóculos suspendidos (> 20–30 µm) quedan a la 'sombra' de los rayos UV y sobreviven incluso a 60 mJ/cm². Corrige el flóculo fino (pin-floc) del clarificador o añade filtración de tela/disco aguas arriba."
+        ],
+        [
+          "Inspeccionar las Camisas de Cuarzo por Incrustación de Hierro, Calcio y Algas",
+          "El hierro alto (> 0.1–0.3 mg/L por remoción de P con cloruro férrico) o la dureza (> 140 mg/L) se hornean sobre la camisa de cuarzo caliente, bloqueando la emisión de 254 nm. Verifica limpiadores mecánicos/químicos automáticos y limpia periódicamente con ácido cítrico o fosfórico."
+        ],
+        [
+          "Verificar las Horas de Operación de Lámparas (Fin de Vida Útil 8,000–12,000 h)",
+          "¡Las lámparas UV siguen brillando en azul visible mucho después de que su salida germicida de 254 nm caiga por debajo de 70–80%! Controla las horas de balastro y calibra los sensores UV en línea cada trimestre."
+        ],
+        [
+          "Verificar el Tirante del Canal y la Sumergencia Hidráulica en Caudal Pico",
+          "Si baja el nivel del vertedero de salida, las lámparas superiores quedan expuestas al aire (sobrecalentando camisas y dejando pasar el flujo por debajo). A caudal pico, confirma que tiempo de contacto × intensidad siga cumpliendo la dosis RED de diseño."
+        ]
+      ],
+      "matrix": [
+        [
+          "Lámparas encendidas, sensor UV bajo, agua clara",
+          "UVT baja (< 55%) por color disuelto, húmicos o Fe",
+          "Medir UVT a 254 nm; revisar fugas de FeCl₃ o colorantes previos"
+        ],
+        [
+          "Costra marrón/blanca adherida sobre camisas de cuarzo",
+          "Incrustación de hierro o dureza CaCO₃ en camisa",
+          "Limpiar camisas con ácido cítrico; revisar sellos de limpiador / cambiar a PAC"
+        ],
+        [
+          "UVT = 70%, Dosis = 45 mJ/cm², fallan coliformes",
+          "Apantallamiento por partículas (TSS > 20 mg/L)",
+          "Corregir flóculo fino del clarificador o agregar filtro terciario disco/arena"
+        ],
+        [
+          "Coliformes fallan solo con lluvia o decantación SBR",
+          "Pico hidráulico reduciendo el tiempo de contacto UV",
+          "Activar banco UV de respaldo por señal de caudal / agregar regulador"
+        ]
+      ],
+      "case": "Una PTAR municipal de 3,500 m³/d cambió de alumbre a cloruro férrico para remover P e incumplió E. coli dos semanas después pese a tener 40 mJ/cm² de dosis de diseño. La inspección reveló una película marrón de hierro en cada camisa de cuarzo y una caída de UVT de 68% a 49%. Limpiar con ácido las camisas, cambiar a PAC e instalar un filtro de disco de 10 µm restauró la UVT al 72% y logró < 10 MPN/100 mL de E. coli.",
+      "traps": [
+        "Asumir que las lámparas UV encendidas en azul siguen desinfectando — ¡la luz visible tiene CERO efecto germicida; solo cuenta la emisión UV-C de 254 nm medida por un sensor calibrado!",
+        "Olvidar que la desinfección UV deja CERO desinfectante residual aguas abajo — si tanques de almacenamiento o redes de riego retienen el agua por horas, puede ocurrir fotorreactivación o recrecimiento salvo que se mantenga una traza residual de cloramina/cloro."
+      ],
+      "faqs": [
+        [
+          "¿Por qué 254 nm es la longitud de onda clave para la desinfección UV?",
+          "El ADN y ARN microbianos absorben la luz UV con máxima intensidad cerca de 254–260 nm, formando dímeros de timina que impiden permanentemente la reproducción de bacterias y virus."
+        ],
+        [
+          "¿Cuándo es mejor la desinfección UV que la cloración?",
+          "Cuando el amonio del efluente fluctúa (¡cero trampa de punto de quiebre 7.6:1!), cuando existen límites estrictos de toxicidad acuática por Cl₂ (sin necesidad de decloración) o cuando se requiere inactivar Cryptosporidium y Giardia."
+        ],
+        [
+          "¿Qué dosis UV exige California Title 22 para agua regenerada?",
+          "Al menos 100 mJ/cm² tras filtración en medio granular, 80 mJ/cm² tras membranas MF/UF y 50 mJ/cm² para permeado de ósmosis inversa (RO)."
+        ]
+      ]
+    }
+  }
+}
