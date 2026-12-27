@@ -1026,6 +1026,230 @@
     .ed-door-desc { font-size: 13px; line-height: 1.4; color: var(--muted); }
     .ed-door-arr { font-size: 16px; font-weight: 700; color: #94a3b8; flex-shrink: 0; }
     .ed-door:hover .ed-door-arr { color: #0284c7; }
+
+    /* ── Brilliant-Style Mobile App Showcase Band (Web Only; hidden inside Native App) ── */
+    .app-showcase {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      align-items: stretch;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 22px;
+      overflow: hidden;
+      margin: 22px 0 28px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+    }
+    html[data-wt-mode="dark"] .app-showcase {
+      background: #0d1829;
+      border-color: rgba(148, 163, 184, 0.16);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.32);
+    }
+    body.wt-native-app .app-showcase { display: none !important; }
+    .app-sc-copy {
+      padding: 36px 34px 36px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      text-align: start;
+    }
+    .app-sc-pill {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #0369a1;
+    }
+    .app-sc-pill::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+    html[data-wt-mode="dark"] .app-sc-pill {
+      background: rgba(56, 189, 248, 0.1);
+      border-color: rgba(56, 189, 248, 0.24);
+      color: #7dd3fc;
+    }
+    .app-sc-title {
+      margin: 0;
+      font-size: clamp(22px, 2.5vw, 29px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      color: var(--fg);
+      text-wrap: balance;
+    }
+    .app-sc-desc {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.56;
+      color: var(--muted);
+      max-width: 44ch;
+    }
+    .app-sc-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 12px;
+      margin-top: 4px;
+    }
+    .app-sc-dl {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
+      transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .app-sc-dl:hover {
+      background: #1e293b;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22);
+    }
+    html[data-wt-mode="dark"] .app-sc-dl {
+      background: #38bdf8;
+      color: #041322;
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.22);
+    }
+    html[data-wt-mode="dark"] .app-sc-dl:hover { background: #7dd3fc; }
+    .app-sc-play {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: #475569;
+      font-size: 13px;
+      font-weight: 650;
+    }
+    html[data-wt-mode="dark"] .app-sc-play {
+      background: rgba(15, 23, 42, 0.55);
+      border-color: rgba(148, 163, 184, 0.2);
+      color: #cbd5e1;
+    }
+    .app-sc-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .app-sc-pwa {
+      border: none;
+      background: transparent;
+      padding: 0;
+      color: #0284c7;
+      font: 650 12.5px/1.3 inherit;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    html[data-wt-mode="dark"] .app-sc-pwa { color: #38bdf8; }
+    .app-sc-visual {
+      position: relative;
+      min-height: 360px;
+      background: linear-gradient(145deg, #f2f7fd 0%, #e4effa 100%);
+      border-inline-start: 1px solid #e2e8f0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+      padding: 26px 22px 0;
+    }
+    html[data-wt-mode="dark"] .app-sc-visual {
+      background: linear-gradient(145deg, #101f35 0%, #091322 100%);
+      border-inline-start-color: rgba(148, 163, 184, 0.14);
+    }
+    .app-sc-phones {
+      position: relative;
+      width: 390px;
+      max-width: 100%;
+      height: 334px;
+    }
+    .app-phone {
+      position: absolute;
+      bottom: -36px;
+      width: 204px;
+      border-radius: 28px;
+      padding: 6px;
+      background: #0f172a;
+      box-shadow: 0 22px 44px rgba(15, 23, 42, 0.22), 0 0 0 1px rgba(255, 255, 255, 0.14) inset;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .app-phone::before {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.24);
+      z-index: 3;
+    }
+    .app-phone img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 22px;
+      background: #eef4fa;
+    }
+    .app-phone-front {
+      left: 16px;
+      z-index: 2;
+      transform: rotate(-1.5deg);
+    }
+    .app-phone-back {
+      right: 12px;
+      bottom: -58px;
+      width: 192px;
+      z-index: 1;
+      transform: rotate(4.5deg);
+      opacity: 0.96;
+    }
+    .app-showcase:hover .app-phone-front { transform: translateY(-4px) rotate(-1deg); }
+    .app-showcase:hover .app-phone-back { transform: translateY(-2px) rotate(5.2deg); }
+    html[lang="ar"] .app-showcase { direction: rtl; }
+    html[lang="ar"] .app-phone-front { left: auto; right: 16px; transform: rotate(1.5deg); }
+    html[lang="ar"] .app-phone-back { right: auto; left: 12px; transform: rotate(-4.5deg); }
+    @media (max-width: 900px) {
+      .app-showcase { grid-template-columns: 1fr; }
+      .app-sc-copy { padding: 24px 20px 22px; }
+      .app-sc-visual {
+        min-height: 290px;
+        border-inline-start: none;
+        border-top: 1px solid #e2e8f0;
+        padding: 20px 14px 0;
+      }
+      html[data-wt-mode="dark"] .app-sc-visual { border-top-color: rgba(148, 163, 184, 0.14); }
+      .app-sc-phones { width: 326px; height: 274px; }
+      .app-phone { width: 174px; border-radius: 24px; padding: 5px; bottom: -46px; }
+      .app-phone img { border-radius: 19px; }
+      .app-phone-front { left: 8px; }
+      .app-phone-back { right: 6px; width: 164px; bottom: -64px; }
+    }
+
     html[lang="ar"] .gallery-head,
     html[lang="ar"] .filter-bar,
     html[lang="ar"] .ed-doors { direction: rtl; }
@@ -1743,6 +1967,37 @@
           <span class="ed-door-arr" aria-hidden="true">→</span>
         </a>
       </div>
+
+      <!-- Brilliant-Style Mobile App Showcase (Real Android Screens + Single Clean Download) -->
+      <section class="app-showcase" id="wt-app-showcase" aria-label="WaterTech Android Mobile App">
+        <div class="app-sc-copy">
+          <span class="app-sc-pill" id="app-sc-pill">Android Offline App · v2.4.3</span>
+          <h3 class="app-sc-title" id="app-sc-title">Learn and size plants anywhere — even offline.</h3>
+          <p class="app-sc-desc" id="app-sc-desc">All 30 interactive 60fps labs, 200-question Study Pack, 3D CAD viewer &amp; on-device Offline AI in one Android app.</p>
+          <div class="app-sc-actions">
+            <a class="app-sc-dl" id="app-sc-dl" href="https://github.com/NgocHuy2210/watertech-explained/releases/download/v2.4.3/WaterTech-Explained-v2.4.3-arm64.apk" download>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.523 15.341a1.003 1.003 0 1 1 0-2.005 1.003 1.003 0 0 1 0 2.005zm-11.046 0a1.003 1.003 0 1 1 0-2.005 1.003 1.003 0 0 1 0 2.005zm11.405-6.02 1.997-3.46a.416.416 0 0 0-.152-.567.416.416 0 0 0-.568.152l-2.022 3.503a12.167 12.167 0 0 0-5.137-1.12c-1.853 0-3.597.402-5.137 1.12L4.841 5.446a.416.416 0 0 0-.568-.152.416.416 0 0 0-.152.567l1.997 3.46C2.688 11.186.343 14.658 0 18.761h24c-.343-4.103-2.688-7.575-6.118-9.44z"/></svg>
+              <span id="app-sc-dl-txt">Download Android APK · v2.4.3</span>
+            </a>
+            <span class="app-sc-play" id="app-sc-play">▶ Google Play · Jan 13</span>
+          </div>
+          <div class="app-sc-foot">
+            <span id="app-sc-meta">Free core labs · Zero ads · Auto OTA updates</span>
+            <button type="button" class="app-sc-pwa" id="app-pwa-trigger">iPhone / Desktop PWA guide →</button>
+          </div>
+        </div>
+        <div class="app-sc-visual">
+          <div class="app-sc-phones">
+            <div class="app-phone app-phone-front">
+              <img id="app-sc-img-front" src="assets/app_preview_home_en.webp" alt="WaterTech Android App 3D Lab Gallery" width="420" height="862" loading="lazy" decoding="async" />
+            </div>
+            <div class="app-phone app-phone-back">
+              <img id="app-sc-img-back" src="assets/app_preview_lab_en.webp" alt="WaterTech Android App Offline Study Pack" width="420" height="862" loading="lazy" decoding="async" />
+            </div>
+          </div>
+        </div>
+      </section>
+
       <div id="wt-vip-strip-mount"></div>
     </section>
 
@@ -2209,6 +2464,81 @@
         setTxt("footer-audit-link", L.footAudit);
         setTxt("footer-guides-link", L.footGuides);
         setTxt("footer-journey-link", L.footJourney);
+
+        const APP_SC = {
+          en: {
+            pill: "Android Offline App · v2.4.3",
+            title: "Learn and size plants anywhere — even offline.",
+            desc: "All 30 interactive 60fps labs, 200-question Study Pack, 3D CAD viewer & on-device Offline AI in one Android app.",
+            dl: "Download Android APK · v2.4.3",
+            play: "▶ Google Play · Jan 13",
+            meta: "Free core labs · Zero ads · Auto OTA updates",
+            pwa: "iPhone / Desktop PWA guide →",
+            imgLang: "en"
+          },
+          vi: {
+            pill: "Ứng dụng Android Offline · v2.4.3",
+            title: "Học và tính trạm mọi lúc — ngay cả khi mất mạng.",
+            desc: "Đủ 30 mô phỏng 60fps, 200 câu Study Pack, bản vẽ 3D CAD và AI chuyên ngành chạy trực tiếp trên điện thoại Android.",
+            dl: "Tải APK Android · v2.4.3 (61 MB)",
+            play: "▶ Sắp lên Google Play · 13/01",
+            meta: "Miễn phí phần cốt lõi · 0 quảng cáo · Tự cập nhật OTA",
+            pwa: "Cài trên iPhone / Máy tính (PWA) →",
+            imgLang: "vi"
+          },
+          es: {
+            pill: "App Offline Android · v2.4.3",
+            title: "Aprende y dimensiona plantas en cualquier lugar — sin conexión.",
+            desc: "Los 30 laboratorios a 60fps, Study Pack de 200 preguntas, visor 3D CAD e IA offline en una sola app Android.",
+            dl: "Descargar APK Android · v2.4.3",
+            play: "▶ Google Play · 13 Ene",
+            meta: "Núcleo gratis · Sin anuncios · Actualizaciones OTA",
+            pwa: "Guía iPhone / PC (PWA) →",
+            imgLang: "en"
+          },
+          ja: {
+            pill: "Android オフラインアプリ · v2.4.3",
+            title: "オフラインでも、いつでも現場で学び・設計できる。",
+            desc: "全30種の60fpsシミュレーション、200問学習パック、3D CAD表示、端末内オフラインAIを1つのAndroidアプリに集約。",
+            dl: "Android APKをダウンロード · v2.4.3",
+            play: "▶ Google Play · 1月13日公開予定",
+            meta: "基本機能無料 · 広告なし · 自動OTA更新",
+            pwa: "iPhone / PC (PWA) 導入ガイド →",
+            imgLang: "en"
+          },
+          zh: {
+            pill: "Android 离线应用 · v2.4.3",
+            title: "随时随地学习与工艺计算——断网也能全功能运行。",
+            desc: "集成全部 30 个 60fps 仿真实验、200 题学习包、3D CAD 视图与端侧离线 AI，现场无网也能随时使用。",
+            dl: "下载 Android APK · v2.4.3",
+            play: "▶ Google Play · 1月13日上线",
+            meta: "核心免费 · 零广告 · 自动 OTA 更新",
+            pwa: "iPhone / 电脑 PWA 安装指引 →",
+            imgLang: "en"
+          },
+          ar: {
+            pill: "تطبيق Android دون إنترنت · v2.4.3",
+            title: "تعلّم وصمّم المحطات في أي مكان — حتى بدون إنترنت.",
+            desc: "جميع المختبرات الـ 30 بسرعة 60fps، حزمة 200 سؤال، عارض 3D CAD وذكاء اصطناعي يعمل محلياً داخل تطبيق Android واحد.",
+            dl: "تحميل Android APK · v2.4.3",
+            play: "▶ Google Play · 13 يناير",
+            meta: "مختبرات أساسية مجانية · دون إعلانات · تحديث OTA تلقائي",
+            pwa: "دليل iPhone والحاسوب (PWA) ←",
+            imgLang: "en"
+          }
+        };
+        const A = APP_SC[lang] || APP_SC.en;
+        setTxt("app-sc-pill", A.pill);
+        setTxt("app-sc-title", A.title);
+        setTxt("app-sc-desc", A.desc);
+        setTxt("app-sc-dl-txt", A.dl);
+        setTxt("app-sc-play", A.play);
+        setTxt("app-sc-meta", A.meta);
+        setTxt("app-pwa-trigger", A.pwa);
+        const imF = document.getElementById("app-sc-img-front");
+        const imB = document.getElementById("app-sc-img-back");
+        if (imF) imF.src = `assets/app_preview_home_${A.imgLang}.webp`;
+        if (imB) imB.src = `assets/app_preview_lab_${A.imgLang}.webp`;
       }
 
       const heroAiForm = document.getElementById("hero-ai-form");
@@ -2697,6 +3027,8 @@
       window.addEventListener("load", syncInstallLabel);
       if (btn && modal) btn.addEventListener("click", openAppModal);
       if (heroGuideBtn && modal) heroGuideBtn.addEventListener("click", openAppModal);
+      var appPwaBtn = document.getElementById("app-pwa-trigger");
+      if (appPwaBtn && modal) appPwaBtn.addEventListener("click", openAppModal);
       if (pwaQuickBtn) {
         pwaQuickBtn.addEventListener("click", function () {
           if (!deferredPrompt) return;
