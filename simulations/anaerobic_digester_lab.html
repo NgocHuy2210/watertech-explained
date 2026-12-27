@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<title>Anaerobic Sludge Digester (Van Kleeck VSR, VA/Alk Alarm &amp; Biogas CHP) Lab | WaterTech Explained</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #050d17;
+    --panel: rgba(8, 22, 39, 0.94);
+    --border: rgba(56, 189, 248, 0.25);
+    --ink: #e8f2fc;
+    --muted: #8ea9c6;
+    --cyan: #38bdf8;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --violet: #a78bfa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    user-select: none;
+  }
+  #app { position: relative; width: 100vw; height: 100vh; display: flex; flex-direction: column; }
+  .sim-head {
+    position: relative; z-index: 10; display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 18px; border-bottom: 1px solid rgba(56, 189, 248, 0.14);
+    background: rgba(5, 13, 23, 0.92); gap: 10px; flex-wrap: wrap;
+  }
+  .sim-brand {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 800; letter-spacing: 0.04em;
+    background: rgba(14, 165, 233, 0.14); border: 1px solid rgba(56, 189, 248, 0.4); color: #bae6fd;
+    text-decoration: none;
+  }
+  .sim-brand .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
+  .sim-pill {
+    padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: 0.04em;
+    background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.42); color: #a7f3d0;
+  }
+  .stage-wrap { position: relative; flex: 1; min-height: 0; width: 100%; }
+  canvas#sim { width: 100%; height: 100%; display: block; }
+  .sim-controls {
+    position: relative; z-index: 10; padding: 10px 18px max(12px, env(safe-area-inset-bottom, 0px));
+    background: rgba(5, 13, 23, 0.96); border-top: 1px solid rgba(56, 189, 248, 0.16);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .ctrl-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .ctrl-item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .btn {
+    min-block-size: 28px; padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(56, 189, 248, 0.28);
+    background: rgba(15, 31, 53, 0.92); color: #dbeafe; font-size: 12px; font-weight: 700;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .btn:hover { border-color: var(--cyan); background: rgba(14, 165, 233, 0.2); }
+  .btn:focus-visible, input[type="range"]:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  .btn.active { background: var(--cyan); color: #04111f; border-color: var(--cyan); font-weight: 800; }
+  .ctrl-lbl { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .ctrl-val { font-size: 12px; font-weight: 800; color: #38bdf8; min-width: 64px; }
+  input[type="range"] { width: 112px; accent-color: var(--cyan); cursor: pointer; }
+  .cap-panel {
+    padding: 8px 14px; border-radius: 10px; background: rgba(8, 22, 39, 0.92);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+  }
+  .cap-sub { font-size: 11px; font-weight: 800; letter-spacing: 0.04em; color: var(--amber); text-transform: uppercase; margin-bottom: 2px; }
+  .cap-main { font-size: 13px; font-weight: 600; color: #f1f5f9; line-height: 1.4; }
+  .prog-track { position: fixed; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(148,163,184,0.16); z-index: 30; display: none; }
+  .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #0ea5e9, #10b981); }
+
+  body.capture-mode .sim-head { position: fixed; top: 18px; left: 24px; right: 24px; background: transparent; border: none; padding: 0; pointer-events: none; }
+  body.capture-mode .sim-brand { background: rgba(6, 18, 34, 0.88); font-size: 15px; padding: 8px 16px; }
+  body.capture-mode .sim-pill { background: rgba(6, 18, 34, 0.88); font-size: 15px; padding: 8px 16px; color: #e0f2fe; border-color: rgba(56,189,248,0.45); }
+  body.capture-mode .sim-controls { position: fixed; left: 24px; right: 24px; bottom: 26px; background: transparent; border: none; padding: 0; pointer-events: none; }
+  body.capture-mode .ctrl-row { display: none !important; }
+  body.capture-mode .cap-panel { background: rgba(6, 17, 32, 0.92); border: 2px solid rgba(56, 189, 248, 0.42); padding: 14px 22px; border-radius: 14px; }
+  body.capture-mode .cap-sub { font-size: 14px; margin-bottom: 4px; }
+  body.capture-mode .cap-main { font-size: 23px; font-weight: 700; line-height: 1.35; }
+  body.capture-mode .prog-track { display: block; }
+  @media (max-aspect-ratio: 1/1) {
+    body.capture-mode .sim-head { top: 44px; flex-direction: column; align-items: flex-start; gap: 10px; }
+    body.capture-mode .sim-controls { bottom: 64px; left: 22px; right: 22px; }
+    body.capture-mode .cap-main { font-size: 25px; }
+  }
+  @media (max-width: 700px) {
+    body:not(.capture-mode) .sim-head { padding: 7px 10px; }
+    body:not(.capture-mode) .sim-controls { padding: 8px 10px max(10px, env(safe-area-inset-bottom, 0px)); }
+    body:not(.capture-mode) .btn { font-size: 11px; padding: 5px 8px; }
+    body:not(.capture-mode) input[type="range"] { width: 86px; }
+    body:not(.capture-mode) .cap-main { font-size: 11.5px; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="sim-head">
+    <a class="sim-brand" href="../index.html"><span class="dot"></span><span id="brandText">WEB LAB · @WATERTECHEXPLAINED</span></a>
+    <div class="sim-pill" id="capPill">ANAEROBIC DIGESTER · VAN KLEECK VSR &amp; VA/ALK ALARM</div>
+  </header>
+  <div class="stage-wrap">
+    <canvas id="sim"></canvas>
+  </div>
+  <section class="sim-controls">
+    <div class="ctrl-row">
+      <button type="button" class="btn active" data-mode="meso_healthy">🔥 Mesophilic 35°C</button>
+      <button type="button" class="btn" data-mode="va_alk_alarm">⚠️ VA/Alk Early Alarm</button>
+      <button type="button" class="btn" data-mode="sour_foam_crash">💥 Sour &amp; Foam Crash</button>
+      <button type="button" class="btn" data-mode="thermo_class_a">🛡️ Thermophilic 55°C</button>
+      <span class="ctrl-item"><label class="ctrl-lbl" for="tempSlider">Temp:</label><span class="ctrl-val" id="tempVal">35°C</span><input type="range" id="tempSlider" min="20" max="58" step="1" value="35" /></span>
+      <span class="ctrl-item"><label class="ctrl-lbl" for="olrSlider">OLR:</label><span class="ctrl-val" id="olrVal">2.2 kgVS/m³·d</span><input type="range" id="olrSlider" min="1.0" max="5.5" step="0.1" value="2.2" /></span>
+      <span class="ctrl-item"><label class="ctrl-lbl" for="srtSlider">SRT:</label><span class="ctrl-val" id="srtVal">20 d</span><input type="range" id="srtSlider" min="8" max="35" step="1" value="20" /></span>
+    </div>
+    <div class="cap-panel">
+      <div class="cap-sub" id="capSub">VAN KLEECK FIXED-ASH PROOF + 3–5 DAY VA/ALK EARLY WARNING BEFORE pH COLLAPSE</div>
+      <div class="cap-main" id="capMain">Because 25% inert fixed ash never digests, raw sludge dropping from 75% to 58% VS achieves 53.9% true Van Kleeck VSR—not 22.7%! Watch VA/Alk warn 3–5 days before pH crashes!</div>
+    </div>
+  </section>
+  <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+</div>
+
+<script>
+(() => {
+  const CAPTURE = /[?&]capture=1\b/.test(location.search);
+  if (CAPTURE) {
+    document.body.classList.add("capture-mode");
+    const bt = document.getElementById("brandText");
+    if (bt) bt.textContent = "@WATERTECHEXPLAINED";
+  }
+
+  const canvas = document.getElementById("sim");
+  const ctx = canvas.getContext("2d");
+  const capPill = document.getElementById("capPill");
+  const capSub = document.getElementById("capSub");
+  const capMain = document.getElementById("capMain");
+  const progFill = document.getElementById("progFill");
+  const tempSlider = document.getElementById("tempSlider");
+  const olrSlider = document.getElementById("olrSlider");
+  const srtSlider = document.getElementById("srtSlider");
+  const tempVal = document.getElementById("tempVal");
+  const olrVal = document.getElementById("olrVal");
+  const srtVal = document.getElementById("srtVal");
+
+  const MODE_META = {
+    meso_healthy: {
+      temp: 35, olr: 2.2, srt: 20,
+      pill: "MESOPHILIC 35°C · VA/ALK 0.16 · VSR 54%",
+      sub: "STABLE METHANOGENESIS · 65% CH₄ BIOGAS & 53.9% VAN KLEECK VSR",
+      caption: "At 35°C and 20-day SRT, methanogens consume volatile acids as fast as acidogens make them—holding VA/Alk near 0.16, pH 7.1, 65% CH₄ biogas, and 53.9% Van Kleeck VS destruction."
+    },
+    va_alk_alarm: {
+      temp: 35, olr: 4.3, srt: 12,
+      pill: "EARLY SOURING ALARM · VA/ALK 0.42 (pH STILL 6.9!)",
+      sub: "VA/ALK SPIKES 3–5 DAYS BEFORE pH FALLS · CUT FEED & ADD ALKALINITY NOW",
+      caption: "Bicarbonate alkalinity masks rising fatty acids for days! pH still reads a deceptive 6.9 while VA/Alk climbs past 0.40 and CO₂ rises—giving operators a critical 3–5 day rescue window."
+    },
+    sour_foam_crash: {
+      temp: 27, olr: 5.2, srt: 9,
+      pill: "SOUR DIGESTER CRASH · VA/ALK 0.76 · pH 6.1",
+      sub: "METHANOGENS STALLED · FOAM ERUPTS INTO GAS DOME & CH₄ COLLAPSES",
+      caption: "Cold shock plus heavy sludge shock-loading overwhelms slow methanogens. Volatile acids destroy bicarbonate buffer, pH plummets to 6.1, gas turns 54% CO₂, and foam clogs gas lines!"
+    },
+    thermo_class_a: {
+      temp: 55, olr: 3.1, srt: 15,
+      pill: "THERMOPHILIC 55°C · CLASS-A PATHOGEN KILL",
+      sub: "FASTER KINETICS + HIGH BIOGAS · AVOID THE 42–48°C THERMAL DEAD-ZONE",
+      caption: "Thermophilic 55°C digestion destroys pathogens to Class-A biosolids and boosts biogas rate—but demands tighter temperature control (±0.5°C) and higher heat-exchanger load."
+    }
+  };
+
+  const state = {
+    mode: "meso_healthy",
+    temp: 35, targetTemp: 35,
+    olr: 2.2, targetOlr: 2.2,
+    srt: 20, targetSrt: 20,
+    time: 0, tick: 0
+  };
+
+  let seed = 4219;
+  function rand() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+
+  const bubbles = [];
+  for (let i = 0; i < 60; i++) {
+    bubbles.push({ x: 0.16 + rand() * 0.68, y: rand(), r: 1.8 + rand() * 3.0, spd: 0.14 + rand() * 0.22, ph: rand() * Math.PI * 2 });
+  }
+  const flocs = [];
+  for (let i = 0; i < 42; i++) {
+    flocs.push({ a: rand() * Math.PI * 2, rad: 0.14 + rand() * 0.32, y: 0.35 + rand() * 0.56, r: 2.2 + rand() * 2.8 });
+  }
+
+  function tempFactor(T) {
+    // Realistic dual-peak anaerobic kinetics: Mesophilic peak 35-37°C, dead-zone 43-47°C, Thermophilic peak 54-56°C
+    const meso = Math.exp(-Math.pow((T - 36) / 9.2, 2));
+    const thermo = 1.07 * Math.exp(-Math.pow((T - 55) / 5.5, 2));
+    return Math.max(0.22, Math.min(1.08, Math.max(meso, thermo)));
+  }
+
+  function computePhysics() {
+    const tf = tempFactor(state.temp);
+    const srtFac = 1 - Math.exp(-state.srt / 12.5);
+    const stress = (state.olr / (2.9 * tf)) * (16 / Math.max(8, state.srt));
+    const vaAlk = Math.max(0.08, Math.min(0.92, 0.11 + 0.19 * Math.pow(stress, 1.55)));
+    const alk = Math.max(900, Math.min(4200, 3450 - vaAlk * 2650));
+    const va = vaAlk * alk;
+    // Bicarbonate cliff: pH holds ~6.9-7.2 until VA/Alk > 0.45, then collapses rapidly
+    const ph = vaAlk <= 0.35
+      ? 7.22 - vaAlk * 0.55
+      : Math.max(5.55, 7.03 - Math.pow((vaAlk - 0.35) / 0.38, 1.75) * 0.92);
+
+    const vsIn = 0.75; // 75% VS, 25% fixed ash
+    const sourPenalty = vaAlk > 0.42 ? Math.max(0.28, 1 - (vaAlk - 0.42) * 1.45) : 1.0;
+    const vsrPct = Math.max(18, Math.min(64.5, 59.8 * tf * srtFac * sourPenalty));
+    const vsr = vsrPct / 100;
+    // Invert Van Kleeck formula: VSR = (VSin - VSout) / (VSin - VSin*VSout)
+    // => VSout = VSin*(1 - VSR) / (1 - VSin*VSR)
+    const vsOut = (vsIn * (1 - vsr)) / (1 - vsIn * vsr);
+    const vsOutPct = vsOut * 100;
+    const simpleDiffPct = ((vsIn - vsOut) / vsIn) * 100;
+
+    // 1,200 m3 digester volume reference
+    const volM3 = 1200;
+    const vsFeedKg = state.olr * volM3;
+    const vsDestKg = vsFeedKg * vsr;
+    const ch4Pct = Math.max(38, Math.min(68.5, 66.5 - Math.max(0, vaAlk - 0.25) * 44));
+    const co2Pct = Math.max(29, Math.min(59, 98.5 - ch4Pct));
+    const biogasM3 = vsDestKg * 0.92 * (ch4Pct / 65);
+    const ch4M3 = biogasM3 * (ch4Pct / 100);
+    const chpKwh = Math.round(ch4M3 * 2.15); // ~36% electrical efficiency CHP
+    const foamLevel = Math.max(0.05, Math.min(1.0, (vaAlk - 0.22) * 1.35 + (state.olr > 3.8 ? 0.18 : 0)));
+
+    let status = "HEALTHY METHANOGENESIS";
+    let statusCol = "#10b981";
+    let regime = state.temp >= 50 ? "THERMOPHILIC (CLASS-A)" : (state.temp >= 42 ? "THERMAL DEAD-ZONE!" : (state.temp >= 31 ? "MESOPHILIC OPTIMAL" : "COLD UNDER-HEATED"));
+    if (vaAlk >= 0.50 || ph < 6.6) { status = "SOUR DIGESTER CRASH!"; statusCol = "#ef4444"; }
+    else if (vaAlk >= 0.30) { status = "EARLY ALARM · VA/ALK > 0.30"; statusCol = "#f59e0b"; }
+    else if (state.temp >= 42 && state.temp <= 48) { status = "42–48°C DEAD-ZONE DIP"; statusCol = "#f59e0b"; }
+
+    return {
+      vaAlk, va, alk, ph, vsInPct: 75, vsOutPct, vsrPct, simpleDiffPct,
+      ch4Pct, co2Pct, biogasM3, chpKwh, foamLevel, status, statusCol, regime, tf
+    };
+  }
+
+  function resize() {
+    const dpr = CAPTURE ? 1 : Math.min(window.__WT_ZOOM_DPR__ || Math.min(window.devicePixelRatio || 1, 2), 4);
+    const rect = (canvas.parentElement || canvas).getBoundingClientRect();
+    const nw = Math.max(300, Math.round(rect.width * dpr));
+    const nh = Math.max(200, Math.round(rect.height * dpr));
+    if (canvas.width !== nw || canvas.height !== nh) {
+      canvas.width = nw;
+      canvas.height = nh;
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw();
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  function step(dt) {
+    state.time += dt;
+    state.tick += 1;
+    const k = Math.min(1, dt * 6.5);
+    state.temp += (state.targetTemp - state.temp) * k;
+    state.olr += (state.targetOlr - state.olr) * k;
+    state.srt += (state.targetSrt - state.srt) * k;
+    const m = computePhysics();
+    const bRate = 0.4 + (m.biogasM3 / 1800) * 1.1;
+    for (const b of bubbles) {
+      b.y -= dt * b.spd * bRate;
+      if (b.y < 0.08) { b.y = 0.96; b.x = 0.16 + rand() * 0.68; }
+    }
+    for (const f of flocs) {
+      f.a += dt * 0.85;
+    }
+  }
+
+  function rr(x, y, w, h, r) {
+    r = Math.max(0, Math.min(r, w / 2, h / 2));
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function draw() {
+    const dpr = CAPTURE ? 1 : Math.min(window.__WT_ZOOM_DPR__ || Math.min(window.devicePixelRatio || 1, 2), 4);
+    const W = canvas.width / dpr, H = canvas.height / dpr;
+    const portrait = (H > W * 1.05) || (!CAPTURE && window.innerWidth < 700 && window.innerHeight > window.innerWidth);
+    const m = computePhysics();
+
+    ctx.fillStyle = "#050d17";
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = "rgba(56, 189, 248, 0.05)";
+    ctx.lineWidth = 1;
+    for (let x = 0; x < W; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for (let y = 0; y < H; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+    const topPadBase = CAPTURE ? (portrait ? 182 : 88) : (portrait ? 10 : 18);
+    const botPadBase = CAPTURE ? (portrait ? 385 : 152) : (portrait ? 10 : 18);
+    const sidePadBase = portrait ? 12 : 28;
+    const rawAvailW = W - sidePadBase * 2;
+    const rawAvailH = Math.max(240, H - topPadBase - botPadBase);
+
+    const availW = (!portrait && !CAPTURE) ? Math.min(rawAvailW, 1720) : rawAvailW;
+    const availH = (!portrait && !CAPTURE) ? Math.min(rawAvailH, 900) : rawAvailH;
+    const sidePad = (!portrait && !CAPTURE) ? Math.round((W - availW) / 2) : sidePadBase;
+    const topPad = (!portrait && !CAPTURE) ? Math.round(topPadBase + Math.max(0, (rawAvailH - availH) * 0.40)) : topPadBase;
+    const sc = portrait ? 1 : Math.max(0.95, Math.min(1.24, availW / 1280));
+
+    const kpiH = CAPTURE && portrait ? 92 : (portrait ? 58 : Math.round(74 * sc));
+    const mathBarH = CAPTURE && portrait ? 52 : (portrait ? 38 : Math.round(48 * sc));
+    const gap = portrait ? 10 : Math.round(14 * sc);
+
+    // 1. Top 4 KPI Cards
+    const kpiItems = [
+      { label: "VA / ALK RATIO", val: m.vaAlk.toFixed(2), sub: m.vaAlk < 0.30 ? "SAFE 0.10–0.30" : (m.vaAlk < 0.50 ? "ALARM · 3–5d LEAD" : "SOUR > 0.50!"), col: m.vaAlk < 0.30 ? "#10b981" : (m.vaAlk < 0.50 ? "#f59e0b" : "#ef4444") },
+      { label: "VAN KLEECK VSR", val: `${m.vsrPct.toFixed(1)}%`, sub: `VS 75% → ${m.vsOutPct.toFixed(1)}% (Ash fixed)`, col: m.vsrPct >= 45 ? "#38bdf8" : "#f59e0b" },
+      { label: "DIGESTER pH / CO₂", val: `pH ${m.ph.toFixed(2)}`, sub: `${m.ch4Pct.toFixed(0)}% CH₄ · ${m.co2Pct.toFixed(0)}% CO₂`, col: m.ph >= 6.8 ? "#10b981" : (m.ph >= 6.5 ? "#f59e0b" : "#ef4444") },
+      { label: "BIOGAS CHP POWER", val: `${m.chpKwh.toLocaleString()} kWh/d`, sub: `${Math.round(m.biogasM3).toLocaleString()} Nm³/d · ${state.temp.toFixed(0)}°C`, col: "#a78bfa" }
+    ];
+    const kw = (availW - gap * 3) / 4;
+    const capPort = CAPTURE && portrait;
+    kpiItems.forEach((k, i) => {
+      const kx = sidePad + i * (kw + gap);
+      rr(kx, topPad, kw, kpiH, 11);
+      ctx.fillStyle = "rgba(10, 26, 46, 0.92)";
+      ctx.fill();
+      ctx.strokeStyle = k.col;
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+      const padX = portrait && !capPort ? 7 : Math.round(14 * sc);
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = `800 ${capPort ? 14 : (portrait ? 8.5 : Math.round(11.5 * sc))}px Inter, sans-serif`;
+      ctx.fillText(k.label, kx + padX, topPad + (capPort ? 22 : (portrait ? 14 : Math.round(21 * sc))), kw - padX * 2);
+      ctx.fillStyle = k.col;
+      ctx.font = `900 ${capPort ? 24 : (portrait ? 13 : Math.round(22 * sc))}px Inter, sans-serif`;
+      ctx.fillText(k.val, kx + padX, topPad + (capPort ? 56 : (portrait ? 34 : Math.round(48 * sc))), kw - padX * 2);
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = `600 ${capPort ? 12.5 : (portrait ? 7.8 : Math.round(11.5 * sc))}px Inter, sans-serif`;
+      ctx.fillText(k.sub, kx + padX, topPad + kpiH - (capPort ? 12 : (portrait ? 7 : Math.round(10 * sc))), kw - padX * 2);
+    });
+
+    // 2. Main Stage
+    const stageY = topPad + kpiH + gap;
+    const stageH = Math.max(180, availH - kpiH - mathBarH - gap * 2);
+    const leftW = portrait ? availW : Math.round(availW * 0.50);
+    const rightW = portrait ? availW : availW - leftW - gap;
+    const leftH = portrait ? Math.round(stageH * 0.52) : stageH;
+    const rightY = portrait ? stageY + leftH + gap : stageY;
+    const rightH = portrait ? stageH - leftH - gap : stageH;
+    const rightX = portrait ? sidePad : sidePad + leftW + gap;
+
+    // LEFT PANEL: Animated Anaerobic Digester Cutaway + Heat Loop + CHP
+    rr(sidePad, stageY, leftW, leftH, 14);
+    ctx.fillStyle = "rgba(8, 20, 36, 0.94)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(56, 189, 248, 0.28)";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Regime badge
+    const badgeW = portrait ? 108 : Math.round(178 * sc);
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = `800 ${portrait ? 10.5 : Math.round(14 * sc)}px Inter, sans-serif`;
+    ctx.fillText("1,200 m³ ANAEROBIC DIGESTER CUTAWAY", sidePad + 12, stageY + (portrait ? 19 : 26), leftW - badgeW - 30);
+
+    rr(sidePad + leftW - badgeW - 10, stageY + 7, badgeW, portrait ? 18 : 24, 999);
+    ctx.fillStyle = "rgba(7, 19, 34, 0.92)";
+    ctx.fill();
+    ctx.strokeStyle = m.statusCol;
+    ctx.lineWidth = 1.3;
+    ctx.stroke();
+    ctx.fillStyle = m.statusCol;
+    ctx.font = `800 ${portrait ? 8.2 : Math.round(10.5 * sc)}px Inter, sans-serif`;
+    ctx.textAlign = "center";
+    ctx.fillText(m.regime, sidePad + leftW - badgeW / 2 - 10, stageY + (portrait ? 19 : 23), badgeW - 10);
+    ctx.textAlign = "left";
+
+    // Draw cylindrical/domed digester vessel
+    const vx = sidePad + Math.round(leftW * (portrait ? 0.08 : 0.14));
+    const vw = Math.round(leftW * (portrait ? 0.56 : 0.56));
+    const vy = stageY + (portrait ? 34 : 60);
+    const vh = Math.max(70, leftH - (portrait ? 48 : 96));
+    const domeH = Math.round(vh * 0.22);
+    const liqTop = vy + domeH + Math.round(vh * 0.08);
+    const liqBot = vy + vh;
+
+    // Gas dome arch
+    ctx.beginPath();
+    ctx.moveTo(vx, vy + domeH);
+    ctx.quadraticCurveTo(vx + vw / 2, vy - domeH * 0.45, vx + vw, vy + domeH);
+    ctx.lineTo(vx + vw, liqBot);
+    ctx.lineTo(vx + vw * 0.62, liqBot + 14);
+    ctx.lineTo(vx + vw * 0.38, liqBot + 14);
+    ctx.lineTo(vx, liqBot);
+    ctx.closePath();
+    ctx.fillStyle = "rgba(15, 34, 58, 0.85)";
+    ctx.fill();
+    ctx.strokeStyle = "#38bdf8";
+    ctx.lineWidth = 2.2;
+    ctx.stroke();
+
+    // Biogas headspace glow
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(vx + 2, vy + domeH);
+    ctx.quadraticCurveTo(vx + vw / 2, vy - domeH * 0.42, vx + vw - 2, vy + domeH);
+    ctx.lineTo(vx + vw - 2, liqTop);
+    ctx.lineTo(vx + 2, liqTop);
+    ctx.closePath();
+    const gasGrad = ctx.createLinearGradient(0, vy, 0, liqTop);
+    gasGrad.addColorStop(0, m.vaAlk > 0.48 ? "rgba(239, 68, 68, 0.28)" : "rgba(167, 139, 250, 0.30)");
+    gasGrad.addColorStop(1, "rgba(14, 165, 233, 0.08)");
+    ctx.fillStyle = gasGrad;
+    ctx.fill();
+    ctx.restore();
+
+    // Sludge liquid zone (dark organic brown -> sour olive-red when crashed)
+    const sludgeGrad = ctx.createLinearGradient(0, liqTop, 0, liqBot);
+    if (m.vaAlk > 0.50) {
+      sludgeGrad.addColorStop(0, "rgba(127, 45, 28, 0.85)");
+      sludgeGrad.addColorStop(1, "rgba(69, 22, 16, 0.95)");
+    } else {
+      sludgeGrad.addColorStop(0, "rgba(56, 42, 28, 0.88)");
+      sludgeGrad.addColorStop(1, "rgba(31, 24, 18, 0.96)");
+    }
+    ctx.fillStyle = sludgeGrad;
+    ctx.fillRect(vx + 2, liqTop, vw - 4, liqBot - liqTop - 2);
+
+    // Foam / scum blanket layer at liquid interface
+    const foamH = Math.round(6 + m.foamLevel * Math.min(34, domeH * 0.95));
+    ctx.fillStyle = m.vaAlk > 0.45 ? "rgba(251, 146, 60, 0.78)" : "rgba(226, 200, 156, 0.40)";
+    for (let fx = vx + 6; fx < vx + vw - 10; fx += 14) {
+      const wave = Math.sin(state.time * 2.5 + fx * 0.12) * 3;
+      ctx.beginPath();
+      ctx.arc(fx + 5, liqTop - foamH * 0.35 + wave, Math.max(4, foamH * 0.46), 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Central Draft Tube Mixer
+    const dtW = Math.max(14, Math.round(vw * 0.10));
+    const dtX = vx + vw / 2 - dtW / 2;
+    ctx.fillStyle = "rgba(148, 163, 184, 0.25)";
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.7)";
+    ctx.lineWidth = 1.4;
+    ctx.fillRect(dtX, liqTop + 14, dtW, (liqBot - liqTop) * 0.72);
+    ctx.strokeRect(dtX, liqTop + 14, dtW, (liqBot - liqTop) * 0.72);
+
+    // Swirling sludge flocs
+    for (const f of flocs) {
+      const cx = vx + vw / 2 + Math.cos(f.a) * (vw * f.rad);
+      const cy = liqTop + (liqBot - liqTop) * f.y * 0.88 + Math.sin(f.a * 2) * 5;
+      ctx.fillStyle = "rgba(180, 130, 75, 0.52)";
+      ctx.beginPath();
+      ctx.arc(cx, cy, f.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Rising CH4 / CO2 gas bubbles
+    for (const b of bubbles) {
+      const bx = vx + b.x * vw + Math.sin(state.time * 3 + b.ph) * 4;
+      const by = liqTop + b.y * (liqBot - liqTop - 10);
+      ctx.fillStyle = m.vaAlk > 0.48 ? "rgba(248, 113, 113, 0.75)" : "rgba(192, 132, 252, 0.75)";
+      ctx.beginPath();
+      ctx.arc(bx, by, b.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Gas Dome Label
+    ctx.fillStyle = "#e9d5ff";
+    ctx.font = `800 ${portrait ? 9.5 : Math.round(11.5 * sc)}px Inter, sans-serif`;
+    ctx.textAlign = "center";
+    ctx.fillText(`BIOGAS: ${m.ch4Pct.toFixed(0)}% CH₄ · ${m.co2Pct.toFixed(0)}% CO₂`, vx + vw / 2, vy + domeH * 0.56, vw - 16);
+    if (m.foamLevel > 0.48) {
+      ctx.fillStyle = "#fed7aa";
+      ctx.fillText("⚠ FOAMING INTO GAS LINE!", vx + vw / 2, liqTop - foamH * 0.5, vw - 12);
+    }
+    ctx.textAlign = "left";
+
+    // Right side of Left Panel: Heat Exchanger + CHP Box
+    const auxX = vx + vw + Math.round(leftW * 0.04);
+    const auxW = Math.max(66, sidePad + leftW - auxX - 10);
+    // Gas pipe to CHP
+    const chpY = vy + (portrait ? 2 : 6);
+    const chpH = Math.max(34, Math.round(vh * 0.44));
+    ctx.strokeStyle = "#a78bfa";
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(vx + vw / 2, vy - domeH * 0.14);
+    ctx.lineTo(vx + vw / 2, vy - domeH * 0.28);
+    ctx.lineTo(auxX + auxW / 2, vy - domeH * 0.28);
+    ctx.lineTo(auxX + auxW / 2, chpY);
+    ctx.stroke();
+
+    rr(auxX, chpY, auxW, chpH, 9);
+    ctx.fillStyle = "rgba(30, 20, 55, 0.92)";
+    ctx.fill();
+    ctx.strokeStyle = "#a78bfa";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = "#c4b5fd";
+    ctx.font = `800 ${portrait ? 8 : Math.round(11 * sc)}px Inter, sans-serif`;
+    ctx.fillText("CHP GEN", auxX + 7, chpY + (portrait ? 12 : 18), auxW - 12);
+    ctx.fillStyle = "#f8fafc";
+    ctx.font = `900 ${portrait ? 10.5 : Math.round(15 * sc)}px Inter, sans-serif`;
+    ctx.fillText(`${m.chpKwh} kWh`, auxX + 7, chpY + (portrait ? 26 : 44), auxW - 12);
+    if (!portrait || chpH >= 46) {
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = `600 ${portrait ? 7.5 : Math.round(10 * sc)}px Inter, sans-serif`;
+      ctx.fillText(`${Math.round(m.biogasM3)} Nm³/d`, auxX + 7, chpY + (portrait ? 38 : 64), auxW - 12);
+    }
+
+    // Heat Exchanger Box
+    const hxY = chpY + chpH + (portrait ? 6 : 12);
+    const hxH = Math.max(32, liqBot - hxY);
+    rr(auxX, hxY, auxW, hxH, 9);
+    ctx.fillStyle = "rgba(42, 20, 18, 0.92)";
+    ctx.fill();
+    ctx.strokeStyle = state.temp >= 33 ? "#f59e0b" : "#38bdf8";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = "#fcd34d";
+    ctx.font = `800 ${portrait ? 8 : Math.round(10.5 * sc)}px Inter, sans-serif`;
+    ctx.fillText("HEAT LOOP", auxX + 7, hxY + (portrait ? 12 : 18), auxW - 12);
+    ctx.fillStyle = "#fff";
+    ctx.font = `900 ${portrait ? 10.5 : Math.round(15 * sc)}px Inter, sans-serif`;
+    ctx.fillText(`${state.temp.toFixed(0)}°C · ${state.srt.toFixed(0)}d`, auxX + 7, hxY + (portrait ? 26 : 42), auxW - 12);
+
+    // RIGHT PANEL: Top = VA/Alk vs pH Early Alarm Curve | Bottom = Van Kleeck Fixed-Ash Mass Balance
+    rr(rightX, rightY, rightW, rightH, 14);
+    ctx.fillStyle = "rgba(8, 20, 36, 0.94)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(56, 189, 248, 0.28)";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    const splitY = rightY + Math.round(rightH * (portrait ? 0.50 : 0.56));
+    // Top Chart: 7-Day VA/Alk Lead Time vs pH Cliff
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = `800 ${portrait ? 9.5 : Math.round(13.5 * sc)}px Inter, sans-serif`;
+    ctx.fillText("VA/ALK EARLY ALARM VS. pH CLIFF (7-DAY SHOCK RESPONSE)", rightX + 12, rightY + (portrait ? 14 : 24), rightW - 24);
+
+    const cx0 = rightX + (portrait ? 14 : 44);
+    const cw = rightW - (portrait ? 28 : 64);
+    const cy0 = rightY + (portrait ? 20 : 36);
+    const ch = Math.max(28, splitY - cy0 - (portrait ? 15 : 24));
+
+    // Danger band VA/Alk > 0.50 and Warning band 0.30-0.50
+    ctx.fillStyle = "rgba(239, 68, 68, 0.14)";
+    ctx.fillRect(cx0, cy0, cw, ch * 0.44);
+    ctx.fillStyle = "rgba(245, 158, 11, 0.12)";
+    ctx.fillRect(cx0, cy0 + ch * 0.44, cw, ch * 0.22);
+    ctx.fillStyle = "rgba(16, 185, 129, 0.08)";
+    ctx.fillRect(cx0, cy0 + ch * 0.66, cw, ch * 0.34);
+
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.3)";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(cx0, cy0, cw, ch);
+
+    // Plot VA/Alk curve (amber/red) rising from Day 1..7 toward m.vaAlk
+    ctx.beginPath();
+    for (let i = 0; i <= 28; i++) {
+      const u = i / 28; // Day 0..7
+      const val = 0.14 + (m.vaAlk - 0.14) * Math.pow(u, 1.15);
+      const px = cx0 + u * cw;
+      const py = cy0 + ch * (1 - Math.min(0.92, val) / 0.92);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.strokeStyle = "#f59e0b";
+    ctx.lineWidth = 2.6;
+    ctx.stroke();
+
+    // Plot pH curve (cyan) holding flat until Day 4-5 then plummeting!
+    ctx.beginPath();
+    for (let i = 0; i <= 28; i++) {
+      const u = i / 28;
+      const localVa = 0.14 + (m.vaAlk - 0.14) * Math.pow(u, 1.15);
+      const localPh = localVa <= 0.38 ? 7.18 - localVa * 0.45 : Math.max(5.55, 7.01 - Math.pow((localVa - 0.38) / 0.36, 1.8) * 0.92);
+      const px = cx0 + u * cw;
+      const py = cy0 + ch * (1 - Math.max(0, Math.min(1, (localPh - 5.5) / 2.0)));
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.strokeStyle = "#38bdf8";
+    ctx.lineWidth = 2.6;
+    ctx.stroke();
+
+    // Legend & axis labels
+    ctx.fillStyle = "#f59e0b";
+    ctx.font = `700 ${portrait ? 8.5 : Math.round(10.5 * sc)}px Inter, sans-serif`;
+    ctx.fillText(`● VA/Alk (${m.vaAlk.toFixed(2)})`, cx0 + 6, cy0 + 13);
+    ctx.fillStyle = "#38bdf8";
+    ctx.fillText(`● pH (${m.ph.toFixed(2)})`, cx0 + (portrait ? 96 : 126), cy0 + 13);
+    ctx.fillStyle = "#94a3b8";
+    ctx.fillText("Day 1", cx0, cy0 + ch + 13);
+    ctx.fillText("Day 4 (VA/Alk Alarm!)", cx0 + cw * 0.36, cy0 + ch + 13);
+    ctx.fillText("Day 7", cx0 + cw - 28, cy0 + ch + 13);
+
+    // Bottom Sub-Panel: Van Kleeck Fixed-Ash Mass Balance Proof
+    ctx.strokeStyle = "rgba(56, 189, 248, 0.18)";
+    ctx.beginPath(); ctx.moveTo(rightX + 12, splitY); ctx.lineTo(rightX + rightW - 12, splitY); ctx.stroke();
+
+    const botRoom = rightY + rightH - splitY;
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = `800 ${portrait ? 9.2 : Math.round(13 * sc)}px Inter, sans-serif`;
+    ctx.fillText("VAN KLEECK FIXED-ASH PROOF (WHY 75% → 58% VS ≠ 22.7%)", rightX + 12, splitY + (portrait ? 13 : 22), rightW - 24);
+
+    const barX = rightX + 12;
+    const barW = rightW - 24;
+    const compactBot = portrait && botRoom < 95;
+    const barH = compactBot ? Math.max(12, Math.floor((botRoom - 34) / 2)) : (portrait ? 16 : Math.round(24 * sc));
+    const b1Y = splitY + (compactBot ? 18 : (portrait ? 22 : 34));
+    const b2Y = b1Y + barH + (compactBot ? 5 : (portrait ? 8 : 24));
+
+    // Raw sludge bar: 100 kg TS = 25 kg Fixed Ash + 75 kg VS
+    const ashW = barW * 0.25;
+    const rawVsW = barW * 0.75;
+    ctx.fillStyle = "#64748b";
+    ctx.fillRect(barX, b1Y, ashW, barH);
+    ctx.fillStyle = "#0ea5e9";
+    ctx.fillRect(barX + ashW, b1Y, rawVsW, barH);
+    ctx.fillStyle = "#fff";
+    ctx.font = `800 ${portrait ? 8.5 : Math.round(10.5 * sc)}px Inter, sans-serif`;
+    ctx.fillText("25% ASH", barX + 6, b1Y + barH * 0.68, ashW - 8);
+    ctx.fillText("RAW SLUDGE: 75% VOLATILE SOLIDS (100 kg TS)", barX + ashW + 8, b1Y + barH * 0.68, rawVsW - 12);
+
+    // Digested sludge bar: SAME 25 kg Fixed Ash + remaining VS!
+    const remVsFrac = 0.75 * (1 - m.vsrPct / 100);
+    const remVsW = barW * remVsFrac;
+    const gasW = rawVsW - remVsW;
+    ctx.fillStyle = "#64748b";
+    ctx.fillRect(barX, b2Y, ashW, barH);
+    ctx.fillStyle = "#10b981";
+    ctx.fillRect(barX + ashW, b2Y, remVsW, barH);
+    ctx.strokeStyle = "#a78bfa";
+    ctx.setLineDash([4, 3]);
+    ctx.strokeRect(barX + ashW + remVsW, b2Y, gasW, barH);
+    ctx.setLineDash([]);
+    ctx.fillStyle = "rgba(167, 139, 250, 0.16)";
+    ctx.fillRect(barX + ashW + remVsW, b2Y, gasW, barH);
+
+    ctx.fillStyle = "#fff";
+    ctx.fillText("25 kg FIXED", barX + 6, b2Y + barH * 0.68, ashW - 8);
+    ctx.fillText(`${m.vsOutPct.toFixed(1)}% VS LEFT`, barX + ashW + 6, b2Y + barH * 0.68, Math.max(40, remVsW - 8));
+    ctx.fillStyle = "#e9d5ff";
+    ctx.fillText(`→ BIOGAS (${m.vsrPct.toFixed(1)}% VSR!)`, barX + ashW + remVsW + 6, b2Y + barH * 0.68, Math.max(40, gasW - 8));
+
+    // Bottom status note (only render when enough vertical room so bars never collide)
+    if (!compactBot || (b2Y + barH + 14 <= rightY + rightH)) {
+      ctx.fillStyle = m.statusCol;
+      ctx.font = `800 ${portrait ? 8.2 : Math.round(11 * sc)}px Inter, sans-serif`;
+      ctx.fillText(
+        `Status: ${m.status}  |  Wrong Simple Math = ${m.simpleDiffPct.toFixed(1)}% vs True Van Kleeck = ${m.vsrPct.toFixed(1)}%`,
+        barX,
+        Math.min(rightY + rightH - 5, b2Y + barH + (portrait ? 12 : 20)),
+        barW
+      );
+    }
+
+    // 3. Bottom Equation Bar
+    const mbY = stageY + stageH + gap;
+    rr(sidePad, mbY, availW, mathBarH, 10);
+    ctx.fillStyle = "rgba(9, 24, 42, 0.94)";
+    ctx.fill();
+    ctx.strokeStyle = "#1d4368";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = "#10b981";
+    ctx.font = `800 ${portrait ? 9.5 : Math.round(13.5 * sc)}px Inter, sans-serif`;
+    ctx.textAlign = portrait ? "left" : "center";
+    ctx.fillText(
+      `VSR = (VS_in − VS_out) / (VS_in − VS_in·VS_out) = ${m.vsrPct.toFixed(1)}%  |  VA/Alk = ${m.vaAlk.toFixed(2)} (Safe 0.10–0.30 · Sour > 0.50)  |  0.90 m³ Biogas/kg VS`,
+      portrait ? (sidePad + 12) : (sidePad + availW / 2),
+      mbY + Math.round(mathBarH * 0.62),
+      availW - 24
+    );
+    ctx.textAlign = "left";
+  }
+
+  function syncLabels() {
+    if (tempVal) tempVal.textContent = `${state.targetTemp.toFixed(0)}°C`;
+    if (olrVal) olrVal.textContent = `${state.targetOlr.toFixed(1)} kgVS/m³·d`;
+    if (srtVal) srtVal.textContent = `${state.targetSrt.toFixed(0)} d`;
+    if (tempSlider) tempSlider.setAttribute("aria-valuetext", `${state.targetTemp.toFixed(0)}°C`);
+    if (olrSlider) olrSlider.setAttribute("aria-valuetext", `${state.targetOlr.toFixed(1)} kgVS/m³·d`);
+    if (srtSlider) srtSlider.setAttribute("aria-valuetext", `${state.targetSrt.toFixed(0)} d`);
+  }
+
+  function applyStateObj(o) {
+    if (!o) return;
+    if (o.mode && MODE_META[o.mode]) {
+      state.mode = o.mode;
+      const meta = MODE_META[o.mode];
+      document.querySelectorAll(".btn[data-mode]").forEach((b) => b.classList.toggle("active", b.dataset.mode === o.mode));
+      if (typeof o.temp !== "number") { state.targetTemp = meta.temp; state.temp = meta.temp; if (tempSlider) tempSlider.value = String(meta.temp); }
+      if (typeof o.olr !== "number") { state.targetOlr = meta.olr; state.olr = meta.olr; if (olrSlider) olrSlider.value = String(meta.olr); }
+      if (typeof o.srt !== "number") { state.targetSrt = meta.srt; state.srt = meta.srt; if (srtSlider) srtSlider.value = String(meta.srt); }
+      if (!CAPTURE && !o.pill && capPill) capPill.textContent = meta.pill;
+      if (!CAPTURE && !o.sub && capSub) capSub.textContent = meta.sub;
+      if (!CAPTURE && !o.caption && capMain) capMain.textContent = meta.caption;
+    }
+    if (typeof o.temp === "number") { state.targetTemp = Math.max(20, Math.min(58, o.temp)); if (o.instant) state.temp = state.targetTemp; if (tempSlider) tempSlider.value = String(state.targetTemp); }
+    if (typeof o.olr === "number") { state.targetOlr = Math.max(1.0, Math.min(5.5, o.olr)); if (o.instant) state.olr = state.targetOlr; if (olrSlider) olrSlider.value = String(state.targetOlr); }
+    if (typeof o.srt === "number") { state.targetSrt = Math.max(8, Math.min(35, o.srt)); if (o.instant) state.srt = state.targetSrt; if (srtSlider) srtSlider.value = String(state.targetSrt); }
+    if (o.pill && capPill) capPill.textContent = o.pill;
+    if (o.sub && capSub) capSub.textContent = o.sub;
+    if (o.caption && capMain) capMain.textContent = o.caption;
+    syncLabels();
+  }
+
+  document.querySelectorAll(".btn[data-mode]").forEach((b) => b.addEventListener("click", () => applyStateObj({ mode: b.dataset.mode })));
+  if (tempSlider) tempSlider.addEventListener("input", () => { state.targetTemp = Number(tempSlider.value); syncLabels(); });
+  if (olrSlider) olrSlider.addEventListener("input", () => { state.targetOlr = Number(olrSlider.value); syncLabels(); });
+  if (srtSlider) srtSlider.addEventListener("input", () => { state.targetSrt = Number(srtSlider.value); syncLabels(); });
+
+  window.__SIM__ = {
+    resize() { resize(); draw(); },
+    setTargetParams(p) { applyStateObj(p); },
+    applyCue(c) { if (c && c.params) applyStateObj(c.params); applyStateObj(c); },
+    setProgress(pct) { if (progFill) progFill.style.width = `${Math.max(0, Math.min(100, Number(pct) || 0)).toFixed(2)}%`; },
+    setChapter(p, s, t) { applyStateObj({ pill: p, sub: s, caption: t }); },
+    warmup(n, dt = 1 / 60) { for (let i = 0; i < n; i++) step(dt); draw(); },
+    step(dt = 1 / 60) { step(dt); draw(); return { tick: state.tick, mode: state.mode, temp: Number(state.temp.toFixed(0)), olr: Number(state.olr.toFixed(1)) }; }
+  };
+
+  syncLabels();
+  draw();
+  if (!CAPTURE) {
+    let last = performance.now();
+    (function loop(now) {
+      step(Math.min(0.05, Math.max(0.005, (now - last) / 1000)));
+      last = now;
+      draw();
+      requestAnimationFrame(loop);
+    })(last);
+  }
+})();
+</script>
+<script>
+  if (!/[?&]capture=1\b/.test(location.search) && location.protocol.startsWith("http")) {
+    const gc = document.createElement("script");
+    gc.setAttribute("data-goatcounter", "https://watertech.goatcounter.com/count");
+    gc.async = true;
+    gc.src = "https://gc.zgo.at/count.js";
+    document.head.appendChild(gc);
+  }
+</script>
+<script defer src="../assets/i18n.js?v=53"></script>
+<script defer src="../assets/watertech_chat.js?v=46"></script>
+<script defer src="../assets/sim_glove.js?v=2"></script>
+</body>
+</html>

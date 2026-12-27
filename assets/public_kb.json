@@ -1,5 +1,5 @@
 {
-  "version": "1.12",
+  "version": "1.13",
   "channel": "@WaterTechExplained",
   "site_url": "https://watertechexplained.tech/",
   "card_count": 185,
@@ -8343,6 +8343,128 @@
           "LAB-CUSTOM_PROCESS_BUILDER",
           "PRO-ADV-27",
           "PRO-WSD-12"
+        ]
+      }
+    },
+    {
+      "id": "LAB-ANAEROBIC_DIGESTER_LAB",
+      "category": "interactive_lab",
+      "title": "Interactive Lab #28: Anaerobic Sludge Digester, Van Kleeck VSR, VA/Alk Early Alarm & Biogas CHP",
+      "title_vi": "Mô phỏng Lab #28: Bể Phân Hủy Kỵ Khí Bùn, Van Kleeck VSR, Báo Động Sớm VA/Alk & Biogas CHP",
+      "summary": "Prove visually why raw sludge dropping from 75% to 58% VS achieves 53.9% true Van Kleeck VSR (not 22.7%) because 25% inert fixed ash never digests. Sweep OLR, SRT, and temperature (Mesophilic 35C vs Thermophilic 55C, avoiding the 42-48C dead-zone) to see VA/Alk rise above 0.30 and warn 3-5 days before pH collapses below 6.6 and foam erupts into the gas dome.",
+      "summary_vi": "Chứng minh trực quan vì sao bùn từ 75% xuống 58% VS đạt hiệu suất phân hủy Van Kleeck 53,9% (không phải 22,7%) do 25% tro trơ không phân hủy. Điều chỉnh OLR, SRT và nhiệt độ (ưa ấm 35°C vs ưa nhiệt 55°C, tránh vùng chết 42–48°C) để thấy tỷ lệ VA/Alk vượt 0,30 báo động chua bể trước 3–5 ngày tụt pH và nổ bọt.",
+      "constants": "Van Kleeck VSR = (VSin - VSout)/(VSin - VSin*VSout); Safe VA/Alk = 0.10-0.30, Alarm > 0.35, Sour > 0.50; Mesophilic 35C / Thermophilic 55C; Biogas ~0.90 m3/kg VS destroyed (65% CH4)",
+      "constants_vi": "Van Kleeck VSR = (VS_vào − VS_ra)/(VS_vào − VS_vào×VS_ra); VA/Alk khỏe 0,10–0,30, cảnh báo > 0,35, chua bể > 0,50; Ưa ấm 35°C / Ưa nhiệt 55°C; Sinh khí ~0,90 m³/kg VS phân hủy (65% CH4)",
+      "lab_url": "simulations/anaerobic_digester_lab.html",
+      "intl_refs": [
+        "Metcalf & Eddy 5th Ed. Ch. 13",
+        "US EPA 40 CFR Part 503 Biosolids",
+        "WEF MOP 8"
+      ],
+      "vn_refs": [
+        "TCVN 7957:2023 (Xử lý bùn cặn)"
+      ],
+      "tags": [
+        "anaerobic digester",
+        "van kleeck",
+        "vsr",
+        "va alk",
+        "volatile acids",
+        "alkalinity",
+        "biogas",
+        "chp",
+        "mesophilic",
+        "thermophilic",
+        "sour digester",
+        "foaming",
+        "phan huy ky khi",
+        "bun can",
+        "chua be"
+      ],
+      "edges": {
+        "related_lab": [
+          "LAB-UASB_BIOGAS_LAB",
+          "LAB-SLUDGE_DEWATERING_LAB"
+        ]
+      }
+    },
+    {
+      "id": "LAB-SBR_CYCLE_LAB",
+      "category": "interactive_lab",
+      "title": "Interactive Lab #29: Sequencing Batch Reactor (SBR 5-Phase Cycle, Decanter Washout & Anoxic BNR)",
+      "title_vi": "Mô phỏng Lab #29: Bể Xử Lý Theo Mẻ SBR (5 Pha, Bẫy Hút Bùn Decanter & Khử Nitơ Thiếu Khí BNR)",
+      "summary": "Control all 5 sequential phases (Fill, React, Settle, Decant, Idle) inside a single SBR basin (TWL 5.0 m / BWL 3.25 m, VER 35%). Observe how high SVI (>180 mL/g) or short settling (<30 min) shrinks decanter safety buffer below 0.35 m and triggers severe sludge blanket washout, while anoxic Fill drives free denitrification and tight floc selection.",
+      "summary_vi": "Điều khiển đủ 5 pha tuần tự (Fill – React – Settle – Decant – Idle) trong một bể SBR duy nhất (TWL 5,0 m / BWL 3,25 m, VER 35%). Quan sát SVI tăng cao (>180 mL/g) hoặc thời gian lắng ngắn (<30 phút) làm thu hẹp khoảng đệm an toàn decanter xuống dưới 0,35 m gây hút bùn ra ngoài, đồng thời dùng pha Fill thiếu khí để khử Nitơ và giảm SVI.",
+      "constants": "Cycle 4-8 h; VER = (TWL - BWL)/TWL = 25-40%; Min decanter clearance >= 0.50 m above sludge blanket; Typical settle 45-60 min; Anoxic Fill = free BOD carbon for denitrification",
+      "constants_vi": "Chu kỳ 4–8 giờ; VER = (TWL − BWL)/TWL = 25–40%; Khoảng đệm decanter ≥ 0,50 m trên mặt tầng bùn; Thời gian lắng chuẩn 45–60 phút; Fill thiếu khí tận dụng BOD khử nitrat miễn phí",
+      "lab_url": "simulations/sbr_cycle_lab.html",
+      "intl_refs": [
+        "WEF MOP 8 Ch. 14 (SBR Design)",
+        "Metcalf & Eddy 5th Ed. Ch. 8",
+        "US EPA SBR Fact Sheet"
+      ],
+      "vn_refs": [
+        "TCVN 7957:2023 (Bể sinh học SBR)"
+      ],
+      "tags": [
+        "sbr",
+        "sequencing batch reactor",
+        "decanter",
+        "washout",
+        "fill react settle decant idle",
+        "twl",
+        "bwl",
+        "ver",
+        "bnr",
+        "svi",
+        "be me tuan tu",
+        "mang thu nuoc"
+      ],
+      "edges": {
+        "related_lab": [
+          "LAB-AEROTANK_ECOSYSTEM",
+          "LAB-OXYGEN_ZONES_TRIAD"
+        ]
+      }
+    },
+    {
+      "id": "LAB-RO_MEMBRANE_SCALING_LAB",
+      "category": "interactive_lab",
+      "title": "Interactive Lab #30: Reverse Osmosis (RO Recovery Paradox, Concentration Polarization & CIP Scaling)",
+      "title_vi": "Mô phỏng Lab #30: Hệ Màng Thẩm Thấu Ngược RO (Nghịch Lý Thu Hồi, Phân Cực Nồng Độ & Rửa CIP)",
+      "summary": "See why pushing RO recovery from 75% to 90% multiplies brine Concentration Factor CF = 1/(1-R) from 4.0x to 10.0x and triggers exponential silica (SiO2) and CaCO3 scaling on tail element #6. Compare untreated vs phosphonate antiscalant solubility limits (120 -> 240 mg/L SiO2) and Acid (pH 2.5) vs Alkali (pH 11.5) CIP cleaning.",
+      "summary_vi": "Quan sát vì sao nâng tỷ lệ thu hồi RO từ 75% lên 90% làm hệ số cô đặc CF = 1/(1−R) vọt từ 4,0× lên 10,0× gây đóng cặn SiO2 và CaCO3 trên phần tử màng cuối #6. So sánh giới hạn hòa tan SiO2 trước và sau khi châm Antiscalant (120 → 240 mg/L) cùng quy trình rửa CIP Acid (pH 2,5) và Kiềm (pH 11,5).",
+      "constants": "CF = 1/(1-R): 50%=2x, 75%=4x, 85%=6.7x, 90%=10x; Osmotic pressure pi ~ 0.00078*TDS (bar); SiO2 limit 120 mg/L raw -> 240 mg/L with antiscalant; CIP trigger: dP +15% or normalized flow -10% (Acid pH 2.5 mineral / Alkali pH 11.5 organics)",
+      "constants_vi": "CF = 1/(1−R): 50%=2×, 75%=4×, 85%=6,7×, 90%=10×; Áp suất thẩm thấu π ≈ 0,00078×TDS (bar); Giới hạn SiO2 120 mg/L tăng lên 240 mg/L nhờ Antiscalant; Ngưỡng rửa CIP: ΔP +15% hoặc lưu lượng chuẩn hóa −10% (Acid pH 2,5 cặn khoáng / Kiềm pH 11,5 màng sinh học)",
+      "lab_url": "simulations/ro_membrane_scaling_lab.html",
+      "intl_refs": [
+        "DuPont FilmTec Technical Manual",
+        "Crittenden Water Treatment Ch. 17 (RO)",
+        "AWWA M46 Reverse Osmosis"
+      ],
+      "vn_refs": [
+        "TCVN 13606 / Quy chuẩn tái sử dụng nước công nghiệp"
+      ],
+      "tags": [
+        "reverse osmosis",
+        "ro",
+        "recovery",
+        "concentration factor",
+        "concentration polarization",
+        "silica",
+        "sio2",
+        "caco3",
+        "scaling",
+        "antiscalant",
+        "cip",
+        "mang ro",
+        "tham thau nguoc",
+        "cau can"
+      ],
+      "edges": {
+        "related_lab": [
+          "LAB-NEWATER_MULTIBARRIER_LAB",
+          "LAB-COOLING_TOWER_REUSE_LAB"
         ]
       }
     }

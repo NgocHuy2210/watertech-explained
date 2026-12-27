@@ -36,7 +36,7 @@
   // ── 1. Homepage (index.html) UI Dictionary ──
   const UI_TEXT = {
     en: {
-      labsCount: "27 Labs",
+      labsCount: "30 Labs",
       searchPlaceholder: "Search labs, formulas (8.34, SVI, MBBR, SiO₂, H₂S)...",
       askAiTutor: "Ask AI Tutor",
       heroTitle: "See How Water Infrastructure Actually Works",
@@ -63,7 +63,7 @@
       openLab: "Open Lab →",
       askAi: "Ask AI",
       emptyMsg: "No simulations matched your filter. Try keywords like 8.34, MBBR, SVI, SiO₂, or ask the AI Tutor on the right.",
-      resetBtn: "Show All 27 Labs",
+      resetBtn: "Show All 30 Labs",
       footerCopy: "© WaterTech Explained · Open Interactive Engineering Labs",
       footerYt: "YouTube Channel",
       footerPrivacy: "Privacy",
@@ -86,12 +86,12 @@
       ],
     },
     vi: {
-      labsCount: "27 bài lab",
+      labsCount: "30 bài lab",
       searchPlaceholder: "Tìm bài mô phỏng, công thức (8,34, SVI, MBBR, SiO₂, H₂S)...",
       askAiTutor: "Hỏi trợ lý AI",
       heroTitle: "Hiểu bản chất công trình xử lý nước qua mô phỏng 60fps",
       heroSub:
-        "27 mô phỏng kỹ thuật tương tác do kỹ sư môi trường thực chiến xây dựng. Trực tiếp điều chỉnh thông số vận hành, tái hiện sự cố công trình hoặc trao đổi với Trợ lý AI bên phải theo TCVN/QCVN.",
+        "30 mô phỏng kỹ thuật tương tác do kỹ sư môi trường thực chiến xây dựng. Trực tiếp điều chỉnh thông số vận hành, tái hiện sự cố công trình hoặc trao đổi với Trợ lý AI bên phải theo TCVN/QCVN.",
       startHere: "Chọn nhanh theo mục tiêu học tập",
       pathExamTitle: "Ôn thi vận hành & công thức cốt lõi",
       pathExamCount: "6 bài lab →",
@@ -113,7 +113,7 @@
       openLab: "Mở mô phỏng →",
       askAi: "Hỏi AI",
       emptyMsg: "Không tìm thấy bài mô phỏng phù hợp. Hãy thử từ khóa 8.34, MBBR, SVI, SiO₂ hoặc hỏi trực tiếp Trợ lý AI bên phải.",
-      resetBtn: "Xem đủ 27 bài mô phỏng",
+      resetBtn: "Xem đủ 30 bài mô phỏng",
       footerCopy: "© WaterTech Explained · Thư viện mô phỏng kỹ thuật xử lý nước",
       footerYt: "Kênh YouTube",
       footerPrivacy: "Chính sách bảo mật",
@@ -135,12 +135,12 @@
       ],
     },
     es: {
-      labsCount: "27 labs",
+      labsCount: "30 labs",
       searchPlaceholder: "Buscar simulaciones o fórmulas (8.34, SVI, MBBR, SiO₂, H₂S)...",
       askAiTutor: "Tutor IA",
       heroTitle: "Entiende cómo funciona la infraestructura del agua en 60fps",
       heroSub:
-        "27 simulaciones interactivas diseñadas por ingenieros ambientales. Ajusta variables reales de operación, reproduce fallas de planta o consulta al Tutor IA a la derecha.",
+        "30 simulaciones interactivas diseñadas por ingenieros ambientales. Ajusta variables reales de operación, reproduce fallas de planta o consulta al Tutor IA a la derecha.",
       startHere: "Elige tu ruta de aprendizaje",
       pathExamTitle: "Examen de operador y fórmulas clave",
       pathExamCount: "6 labs →",
@@ -162,7 +162,7 @@
       openLab: "Abrir simulación →",
       askAi: "Preguntar IA",
       emptyMsg: "No hay simulaciones que coincidan. Prueba con 8.34, MBBR, SVI o pregunta al Tutor IA.",
-      resetBtn: "Ver las 27 simulaciones",
+      resetBtn: "Ver las 30 simulaciones",
       footerCopy: "© WaterTech Explained · Simuladores interactivos de ingeniería del agua",
       footerYt: "Canal de YouTube",
       footerPrivacy: "Privacidad",
@@ -184,7 +184,7 @@
       ],
     },
     ja: {
-      labsCount: "27 ラボ",
+      labsCount: "30 ラボ",
       searchPlaceholder: "シミュレーション・公式を検索 (8.34, SVI, MBBR, SiO₂, H₂S)...",
       askAiTutor: "AIチューター",
       heroTitle: "水処理プラントの原理を60fpsシミュレーションで直感理解",
@@ -211,7 +211,7 @@
       openLab: "シミュレーションを開く →",
       askAi: "AIに質問",
       emptyMsg: "該当するラボが見つかりません。8.34・MBBR・SVIで検索するか、右側のAIに質問してください。",
-      resetBtn: "全27ラボを表示",
+      resetBtn: "全30ラボを表示",
       footerCopy: "© WaterTech Explained · 水処理エンジニアリング・シミュレーター",
       footerYt: "YouTubeチャンネル",
       footerPrivacy: "プライバシー",
@@ -233,7 +233,7 @@
       ],
     },
     zh: {
-      labsCount: "27 个仿真",
+      labsCount: "30 个仿真",
       searchPlaceholder: "搜索仿真实验、公式 (8.34, SVI, MBBR, SiO₂, H₂S)...",
       askAiTutor: "AI 工程导师",
       heroTitle: "用 60fps 交互仿真看懂水处理工艺与水厂设计",
@@ -260,7 +260,7 @@
       openLab: "进入仿真 →",
       askAi: "问 AI",
       emptyMsg: "未找到匹配的仿真实验。请尝试搜索 8.34、MBBR、SVI、SiO₂，或直接向右侧 AI 提问。",
-      resetBtn: "显示全部 27 个仿真",
+      resetBtn: "显示全部 30 个仿真",
       footerCopy: "© WaterTech Explained · 水处理工程交互仿真平台",
       footerYt: "YouTube 频道",
       footerPrivacy: "隐私政策",
@@ -282,7 +282,7 @@
       ],
     },
     ar: {
-      labsCount: "27 مختبراً",
+      labsCount: "30 مختبراً",
       searchPlaceholder: "ابحث في المختبرات والمعادلات (8.34، SVI، MBBR، SiO₂، H₂S)...",
       askAiTutor: "اسأل المعلم الذكي",
       heroTitle: "شاهد كيف تعمل محطات معالجة المياه فعلياً",
@@ -309,7 +309,7 @@
       openLab: "افتح المختبر ←",
       askAi: "اسأل AI",
       emptyMsg: "لم تطابق أي محاكاة بحثك. جرّب كلمات مثل 8.34 أو MBBR أو SVI أو SiO₂، أو اسأل المعلم الذكي.",
-      resetBtn: "عرض جميع الـ 27 مختبراً",
+      resetBtn: "عرض جميع الـ 30 مختبراً",
       footerCopy: "© WaterTech Explained · مختبرات محاكاة هندسة المياه التفاعلية",
       footerYt: "قناة YouTube",
       footerPrivacy: "سياسة الخصوصية",
@@ -1006,6 +1006,102 @@
         ask: "اشرح بصرياً صيغة المساحة 0.785 D² وثوابت 7.48 gal/ft³ و2.31 ft/PSI وحساب قدرة المضخة من WHP إلى BHP ثم kW.",
       },
     },
+    "anaerobic_digester_lab.html": {
+      vi: {
+        badge: "Phân hủy kỵ khí · Van Kleeck & VA/Alk",
+        title: "Bể phân hủy kỵ khí bùn (Van Kleeck VSR, Báo động VA/Alk & Biogas CHP)",
+        desc: "Chứng minh trực quan vì sao 75% → 58% VS cho hiệu suất phân hủy Van Kleeck 53,9% (không phải 22,7% do tro trơ 25%), theo dõi tỷ lệ VA/Alk cảnh báo sớm trước 3–5 ngày tụt pH và so sánh 35°C vs 55°C.",
+        ask: "Giải thích công thức Van Kleeck tính hiệu suất phân hủy chất rắn bay hơi VSR, vì sao tỷ lệ VA/Alk báo động chua bể trước pH 3–5 ngày và cách tránh vùng chết nhiệt độ 42–48°C.",
+      },
+      es: {
+        badge: "Digestor anaerobio · Van Kleeck y VA/Alk",
+        title: "Digestor Anaerobio de Lodos (VSR Van Kleeck, Alarma VA/Alk y Biogás CHP)",
+        desc: "Demuestra visualmente por qué pasar de 75% a 58% SV equivale a 53,9% VSR de Van Kleeck (no 22,7%), vigila la relación VA/Alk 3–5 días antes de la caída de pH y compara 35°C frente a 55°C.",
+        ask: "Explica la ecuación de Van Kleeck para destrucción de sólidos volátiles (VSR), por qué la relación VA/Alk alerta 3–5 días antes del desplome de pH y cómo gestionar un digestor acidificado.",
+      },
+      ja: {
+        badge: "嫌気性消化 · Van Kleeck＆VA/Alk",
+        title: "嫌気性汚泥消化槽（Van Kleeck分解率・VA/Alk早期警報＆CHP発電）",
+        desc: "強熱減量75%→58%が単純差22.7%ではなくVan Kleeck式で53.9%となる理由、pH急落の3〜5日前に兆候を示すVA/Alk比、および中温35℃と高温55℃の違いを体感します。",
+        ask: "嫌気性消化におけるVan Kleeck式の有機物分解率(VSR)、pH低下より3〜5日早く異常を示すVA/Alk比、および42〜48℃の停滞温度帯を避ける理由を解説してください。",
+      },
+      zh: {
+        badge: "厌氧消化 · Van Kleeck 与 VA/Alk",
+        title: "污泥厌氧消化池（Van Kleeck 降解率、VA/Alk 酸化预警与沼气热电联产）",
+        desc: "直观验证为何挥发性固体从 75% 降至 58% 对应 53.9% 的 Van Kleeck 降解率（而非 22.7%），追踪提前 3–5 天预警酸化的 VA/Alk 比值，并对比 35°C 中温与 55°C 高温消化。",
+        ask: "请解释厌氧消化 Van Kleeck 挥发性固体降解率公式、为何 VA/Alk 比值比 pH 提前 3–5 天预警酸化，以及中温 35°C 与高温 55°C 消化的差异。",
+      },
+      ar: {
+        badge: "الهضم اللاهوائي · Van Kleeck و VA/Alk",
+        title: "هاضم الحمأة اللاهوائي (معادلة Van Kleeck، إنذار VA/Alk والغاز الحيوي CHP)",
+        desc: "شاهد بصرياً لماذا يعني انخفاض VS من 75% إلى 58% تدميراً حقيقياً 53.9% وفق Van Kleeck (وليس 22.7%)، وراقب نسبة VA/Alk قبل هبوط pH بـ 3–5 أيام وقارن 35°C مع 55°C.",
+        ask: "اشرح معادلة Van Kleeck لحساب تدمير المواد الصلبة المتطايرة VSR، ولماذا تنبه نسبة VA/Alk لتحمض الهاضم قبل هبوط pH بـ 3–5 أيام.",
+      },
+    },
+    "sbr_cycle_lab.html": {
+      vi: {
+        badge: "Bể mẻ SBR · 5 pha & Bẫy Decanter",
+        title: "Bể xử lý theo mẻ SBR (5 pha Fill–React–Settle–Decant–Idle & Bẫy hút bùn)",
+        desc: "Theo dõi toàn bộ 5 pha trong một bể duy nhất (TWL 5,0 m / BWL 3,25 m), kích hoạt sự cố SVI tăng cao hoặc lắng quá ngắn khiến máng thu nước Decanter hút nhầm tầng bùn, và tối ưu khử Nitơ thiếu khí.",
+        ask: "Giải thích chu kỳ 5 pha của bể SBR, cách tính khoảng an toàn ΔH giữa mực BWL của decanter và mặt tầng bùn lắng, cùng cách thiết lập pha Fill thiếu khí để khử Nitơ và giảm SVI.",
+      },
+      es: {
+        badge: "Reactor SBR · 5 fases y Decantador",
+        title: "Reactor Biológico Secuencial SBR (Ciclo 5 Fases, Arrastre del Decantador y BNR)",
+        desc: "Controla las 5 fases en un solo tanque (TWL 5,0 m / BWL 3,25 m), provoca el arrastre de lodos por el decantador flotante cuando sube el IVL o falta sedimentación, y optimiza el llenado anóxico BNR.",
+        ask: "Explica las 5 fases de un reactor SBR, el margen de seguridad entre el nivel BWL del decantador y el manto de lodos, y cómo el llenado anóxico mejora la eliminación de nitrógeno y controla el IVL.",
+      },
+      ja: {
+        badge: "回分式SBR · 5工程＆デカンタ流出",
+        title: "回分式活性汚泥法 SBR（5工程サイクル・デカンタ汚泥流出＆窒素除去）",
+        desc: "単一槽での流入・反応・沈殿・放流・休止の5工程と水位変動（TWL/BWL）を可視化し、SVI上昇や沈殿不足によるデカンタ汚泥巻き込みと嫌気・無酸素流入の脱窒効果を検証します。",
+        ask: "SBRの5工程サイクル設計、デカンタ下限水位(BWL)と汚泥界面の安全余裕ΔH、および無酸素流入による脱窒・バルキング抑制メカニズムを解説してください。",
+      },
+      zh: {
+        badge: "SBR 序批式 · 五阶段与滗水器跑泥",
+        title: "SBR 序批式活性污泥反应器（五阶段周期、滗水器跑泥陷阱与脱氮）",
+        desc: "在同一反应池内动态模拟进水、反应、沉淀、滗水与闲置五阶段（TWL/BWL 水位变化），复现高 SVI 或沉淀不足引发的滗水器吸泥事故，并演示缺氧进水生物脱氮。",
+        ask: "请解释 SBR 五阶段运行周期、滗水器最低水位 BWL 与泥面之间的安全余量 ΔH，以及缺氧进水如何实现脱氮并抑制丝状菌膨胀。",
+      },
+      ar: {
+        badge: "مفاعل SBR · 5 مراحل وهروب الحمأة",
+        title: "المفاعل البيولوجي المتتابع SBR (دورة 5 مراحل، انجراف الديكانتر وإزالة النيتروجين)",
+        desc: "تتبع المراحل الخمس داخل حوض واحد مع تغير المنسوب TWL/BWL، وشاهد كيف يؤدي ارتفاع SVI أو قصر الترسيب إلى سحب طبقة الحمأة عبر الديكانتر، واضبط الملء اللاأكسجيني لخفض النيتروجين.",
+        ask: "اشرح دورة المراحل الخمس في مفاعل SBR، وهامش الأمان بين منسوب الديكانتر BWL وطبقة الحمأة، ودور الملء اللاأكسجيني في إزالة النيتروجين وتقليل SVI.",
+      },
+    },
+    "ro_membrane_scaling_lab.html": {
+      vi: {
+        badge: "Màng RO · Bẫy thu hồi 88% & Rửa CIP",
+        title: "Hệ màng thẩm thấu ngược RO (Nghịch lý thu hồi, Phân cực nồng độ & Rửa CIP)",
+        desc: "Quan sát hệ số cô đặc CF = 1/(1−R) tăng vọt theo hàm mũ từ 4,0× (75%) lên 10,0× (90%) làm đóng cặn CaCO₃/SiO₂ trên phần tử màng cuối, châm chất chống cáu cặn Antiscalant và rửa CIP Acid/Kiềm.",
+        ask: "Giải thích nghịch lý tỷ lệ thu hồi màng RO qua hệ số cô đặc CF = 1/(1-R), hiện tượng phân cực nồng độ tại phần tử cuối, vai trò của Antiscalant với SiO₂ và nguyên tắc rửa CIP acid pH 2,5 so với kiềm pH 11,5.",
+      },
+      es: {
+        badge: "Membrana RO · Recuperación y CIP",
+        title: "Ósmosis Inversa RO (Paradoja de Recuperación, Polarización y Limpieza CIP)",
+        desc: "Comprueba cómo el factor de concentración CF = 1/(1−R) salta de 4,0× (75%) a 10,0× (90%) incrustando CaCO₃ y SiO₂ en el elemento de cola, dosifica antiincrustante y ejecuta CIP ácido/alcalino.",
+        ask: "Explica la paradoja de recuperación en ósmosis inversa con CF = 1/(1-R), la polarización por concentración en el elemento final, el control de sílice con antiincrustante y el orden de limpieza CIP ácida y alcalina.",
+      },
+      ja: {
+        badge: "RO膜 · 回収率の罠＆CIP薬品洗浄",
+        title: "逆浸透膜 RO（回収率パラドックス・濃度分極＆酸/アルカリCIP洗浄）",
+        desc: "回収率を75%から90%へ上げると濃縮係数CF=1/(1-R)が4倍から10倍へ急増し末端エレメントにCaCO₃・シリカが析出する現象、スケール防止剤の効果、酸/アルカリCIPを可視化します。",
+        ask: "RO膜における濃縮係数CF=1/(1-R)と濃度分極による末端エレメントのスケーリング機構、シリカ限界とスケール防止剤、および酸(pH 2.5)/アルカリ(pH 11.5) CIP洗浄の使い分けを教えてください。",
+      },
+      zh: {
+        badge: "反渗透 RO · 回收率陷阱与 CIP 清洗",
+        title: "反渗透膜 RO（回收率浓缩悖论、浓差极化结垢与酸碱 CIP 清洗）",
+        desc: "直观看见回收率从 75% 提至 90% 时浓缩倍数 CF=1/(1−R) 从 4 倍飙升至 10 倍导致末端膜元件结垢（CaCO₃/SiO₂），测试阻垢剂对硅限值的提升与酸/碱双步 CIP 清洗。",
+        ask: "请解释反渗透 RO 的浓缩倍数 CF=1/(1-R) 与浓差极化为何先导致末端膜元件结垢、阻垢剂如何提高二氧化硅结垢极限，以及酸洗(pH 2.5)与碱洗(pH 11.5) CIP 的区别。",
+      },
+      ar: {
+        badge: "أغشية RO · الاسترداد وتنظيف CIP",
+        title: "التناضح العكسي RO (مفارقة نسبة الاسترداد، استقطاب التركيز وتنظيف CIP)",
+        desc: "شاهد كيف يقفز معامل التركيز CF=1/(1−R) من 4× (75%) إلى 10× (90%) مسبباً ترسب CaCO₃ والسيليكا في العنصر الأخير، واختبر مانع الترسب وتنظيف CIP الحمضي والقلوي.",
+        ask: "اشرح مفارقة نسبة الاسترداد في التناضح العكسي عبر معامل التركيز CF=1/(1-R)، واستقطاب التركيز عند العنصر الأخير، ودور مانع الترسب مع السيليكا، والفرق بين التنظيف الحمضي والقلوي CIP.",
+      },
+    },
     "coagulation_lamella_lab.html": {
       vi: {
         badge: "Jar Test · Zeta & Lamella 60°",
@@ -1201,7 +1297,7 @@
   };
 
   // ── 3. Lazy-Loaded Engineering Phrase Packs (assets/i18n/{vi,es,ja,zh,ar}.json) ──
-  const PACK_VER = "20261227-abc-brand";
+  const PACK_VER = "20261227-30labs";
   const SIM_GLOSSARY = {};
   const PACK_PROMISES = {};
   let clearCanvasTxCache = null;

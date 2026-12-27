@@ -926,6 +926,21 @@
       "t": "Dimensionamiento de grupo electrógeno diésel de respaldo y tablero ATS para PTAR y estaciones de bombeo (corriente de arranque)",
       "s": "Los grupos electrógenos de respaldo en PTAR deben dimensionarse tanto para los kW en marcha de las cargas esenciales (bombeo de llegada, sopladores, RAS, desinfección, SCADA) como para el pico de kVA de arranque del mayor motor con arranque directo (DOL, 5–7× FLA). Instalar variadores VFD o arrancadores suaves en bombas y sopladores grandes reduce los kVA de arranque en 60–70%, permitiendo un generador mucho más compacto y económico con rearranque escalonado vía ATS.",
       "c": "Carga esencial = ~70–85% de los kW instalados en servicio · Arranque DOL = 5–7× FLA vs. VFD = 1.1–1.3× FLA · Tanque de combustible >= 24–72 h · Prueba automática semanal"
+    },
+    "LAB-ANAEROBIC_DIGESTER_LAB": {
+      "t": "Laboratorio #28: Digestor Anaerobio de Lodos, VSR Van Kleeck, Alarma VA/Alk y Biogás CHP",
+      "s": "Demuestra visualmente por qué pasar de 75% a 58% SV equivale a 53.9% de destrucción real de Van Kleeck (no 22.7%) ya que la ceniza fija no se digiere. Ajusta OLR, SRT y temperatura (35°C mesofílica frente a 55°C termofílica) para detectar la subida de VA/Alk 3-5 días antes de la caída del pH.",
+      "c": "Van Kleeck VSR = (SVin - SVout)/(SVin - SVin*SVout) · VA/Alk sano 0.10-0.30 · Alarma > 0.35 · Ácido > 0.50 · Biogás ~0.90 m3/kg SV (65% CH4)"
+    },
+    "LAB-SBR_CYCLE_LAB": {
+      "t": "Laboratorio #29: Reactor Biológico Secuencial SBR (Ciclo 5 Fases, Arrastre del Decantador y BNR)",
+      "s": "Controla las 5 fases secuenciales (Llenado, Reacción, Sedimentación, Decantación, Reposo) en un solo tanque SBR (TWL 5.0 m / BWL 3.25 m). Observa cómo un IVL elevado o una sedimentación corta reducen el margen libre del decantador y arrastran lodos al efluente, mientras el llenado anóxico impulsa la desnitrificación.",
+      "c": "Ciclo 4-8 h · VER = (TWL - BWL)/TWL = 25-40% · Margen mínimo decantador >= 0.50 m · Sedimentación típica 45-60 min"
+    },
+    "LAB-RO_MEMBRANE_SCALING_LAB": {
+      "t": "Laboratorio #30: Ósmosis Inversa RO (Paradoja de Recuperación, Polarización y Limpieza CIP)",
+      "s": "Observa por qué subir la recuperación RO de 75% a 90% multiplica el factor de concentración CF=1/(1-R) de 4x a 10x e incrusta CaCO3 y sílice (SiO2) en el elemento de cola. Compara el límite de sílice con antiincrustante (120 a 240 mg/L) y el CIP ácido (pH 2.5) frente al alcalino (pH 11.5).",
+      "c": "CF = 1/(1-R) (75%=4x, 90%=10x) · Presión osmótica ~0.00078*TDS bar · Límite SiO2 120->240 mg/L con antiincrustante · CIP: dP +15% o flujo -10%"
     }
   }
 }

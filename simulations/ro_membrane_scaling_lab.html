@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<title>Reverse Osmosis (RO Recovery Paradox, Concentration Polarization &amp; CIP Scaling) Lab | WaterTech Explained</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #050d17;
+    --panel: rgba(8, 22, 39, 0.94);
+    --border: rgba(56, 189, 248, 0.25);
+    --ink: #e8f2fc;
+    --muted: #8ea9c6;
+    --cyan: #38bdf8;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --violet: #a78bfa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--ink);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    user-select: none;
+  }
+  #app { position: relative; width: 100vw; height: 100vh; display: flex; flex-direction: column; }
+  .sim-head {
+    position: relative; z-index: 10; display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 18px; border-bottom: 1px solid rgba(56, 189, 248, 0.14);
+    background: rgba(5, 13, 23, 0.92); gap: 10px; flex-wrap: wrap;
+  }
+  .sim-brand {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 800; letter-spacing: 0.04em;
+    background: rgba(14, 165, 233, 0.14); border: 1px solid rgba(56, 189, 248, 0.4); color: #bae6fd;
+    text-decoration: none;
+  }
+  .sim-brand .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
+  .sim-pill {
+    padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: 0.04em;
+    background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.42); color: #a7f3d0;
+  }
+  .stage-wrap { position: relative; flex: 1; min-height: 0; width: 100%; }
+  canvas#sim { width: 100%; height: 100%; display: block; }
+  .sim-controls {
+    position: relative; z-index: 10; padding: 10px 18px max(12px, env(safe-area-inset-bottom, 0px));
+    background: rgba(5, 13, 23, 0.96); border-top: 1px solid rgba(56, 189, 248, 0.16);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .ctrl-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .ctrl-item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .btn {
+    min-block-size: 28px; padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(56, 189, 248, 0.28);
+    background: rgba(15, 31, 53, 0.92); color: #dbeafe; font-size: 12px; font-weight: 700;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .btn:hover { border-color: var(--cyan); background: rgba(14, 165, 233, 0.2); }
+  .btn:focus-visible, input[type="range"]:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  .btn.active { background: var(--cyan); color: #04111f; border-color: var(--cyan); font-weight: 800; }
+  .ctrl-lbl { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .ctrl-val { font-size: 12px; font-weight: 800; color: #38bdf8; min-width: 64px; }
+  input[type="range"] { width: 110px; accent-color: var(--cyan); cursor: pointer; }
+  .cap-panel {
+    padding: 8px 14px; border-radius: 10px; background: rgba(8, 22, 39, 0.92);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+  }
+  .cap-sub { font-size: 11px; font-weight: 800; letter-spacing: 0.04em; color: var(--amber); text-transform: uppercase; margin-bottom: 2px; }
+  .cap-main { font-size: 13px; font-weight: 600; color: #f1f5f9; line-height: 1.4; }
+  .prog-track { position: fixed; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(148,163,184,0.16); z-index: 30; display: none; }
+  .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #0ea5e9, #10b981); }
+
+  body.capture-mode .sim-head { position: fixed; top: 18px; left: 24px; right: 24px; background: transparent; border: none; padding: 0; pointer-events: none; }
+  body.capture-mode .sim-brand { background: rgba(6, 18, 34, 0.88); font-size: 15px; padding: 8px 16px; }
+  body.capture-mode .sim-pill { background: rgba(6, 18, 34, 0.88); font-size: 15px; padding: 8px 16px; color: #e0f2fe; border-color: rgba(56,189,248,0.45); }
+  body.capture-mode .sim-controls { position: fixed; left: 24px; right: 24px; bottom: 26px; background: transparent; border: none; padding: 0; pointer-events: none; }
+  body.capture-mode .ctrl-row { display: none !important; }
+  body.capture-mode .cap-panel { background: rgba(6, 17, 32, 0.92); border: 2px solid rgba(56, 189, 248, 0.42); padding: 14px 22px; border-radius: 14px; }
+  body.capture-mode .cap-sub { font-size: 14px; margin-bottom: 4px; }
+  body.capture-mode .cap-main { font-size: 23px; font-weight: 700; line-height: 1.35; }
+  body.capture-mode .prog-track { display: block; }
+  @media (max-aspect-ratio: 1/1) {
+    body.capture-mode .sim-head { top: 44px; flex-direction: column; align-items: flex-start; gap: 10px; }
+    body.capture-mode .sim-controls { bottom: 64px; left: 22px; right: 22px; }
+    body.capture-mode .cap-main { font-size: 25px; }
+  }
+  @media (max-width: 700px) {
+    body:not(.capture-mode) .sim-head { padding: 7px 10px; }
+    body:not(.capture-mode) .sim-controls { padding: 8px 10px max(10px, env(safe-area-inset-bottom, 0px)); }
+    body:not(.capture-mode) .btn { font-size: 11px; padding: 5px 8px; }
+    body:not(.capture-mode) input[type="range"] { width: 84px; }
+    body:not(.capture-mode) .cap-main { font-size: 11.5px; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="sim-head">
+    <a class="sim-brand" href="../index.html"><span class="dot"></span><span id="brandText">WEB LAB · @WATERTECHEXPLAINED</span></a>
+    <div class="sim-pill" id="capPill">REVERSE OSMOSIS (RO) · RECOVERY PARADOX &amp; CIP SCALING</div>
+  </header>
+  <div class="stage-wrap">
+    <canvas id="sim"></canvas>
+  </div>
+  <section class="sim-controls">
+    <div class="ctrl-row">
+      <button type="button" class="btn active" data-mode="ro_optimal">💧 75% Optimal Reuse</button>
+      <button type="button" class="btn" data-mode="recovery_trap">⚠️ 88% Tail Scaling Trap</button>
+      <button type="button" class="btn" data-mode="antiscalant_shield">🧪 Antiscalant Shield</button>
+      <button type="button" class="btn" data-mode="cip_flush">🧼 Acid + Alkali CIP</button>
+      <span class="ctrl-item"><label class="ctrl-lbl" for="recSlider">Recovery:</label><span class="ctrl-val" id="recVal">75%</span><input type="range" id="recSlider" min="50" max="90" step="1" value="75" /></span>
+      <span class="ctrl-item"><label class="ctrl-lbl" for="tdsSlider">Feed TDS:</label><span class="ctrl-val" id="tdsVal">1,500 mg/L</span><input type="range" id="tdsSlider" min="400" max="5000" step="100" value="1500" /></span>
+      <span class="ctrl-item"><label class="ctrl-lbl" for="asSlider">Antiscalant:</label><span class="ctrl-val" id="asVal">3.0 mg/L</span><input type="range" id="asSlider" min="0" max="6.0" step="0.5" value="3.0" /></span>
+    </div>
+    <div class="cap-panel">
+      <div class="cap-sub" id="capSub">CONCENTRATION FACTOR CF = 1 / (1 − R) · WHY TAIL ELEMENTS SCALE FIRST ABOVE 80% RECOVERY</div>
+      <div class="cap-main" id="capMain">Pushing RO recovery from 75% to 90% looks like a small +15% gain—yet it multiplies brine salt concentration 2.5× (from 4.0× to 10.0×!), triggering explosive CaCO₃ &amp; SiO₂ crystal scaling on the tail membrane!</div>
+    </div>
+  </section>
+  <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+</div>
+
+<script>
+(() => {
+  const CAPTURE = /[?&]capture=1\b/.test(location.search);
+  if (CAPTURE) {
+    document.body.classList.add("capture-mode");
+    const bt = document.getElementById("brandText");
+    if (bt) bt.textContent = "@WATERTECHEXPLAINED";
+  }
+
+  const canvas = document.getElementById("sim");
+  const ctx = canvas.getContext("2d");
+  const capPill = document.getElementById("capPill");
+  const capSub = document.getElementById("capSub");
+  const capMain = document.getElementById("capMain");
+  const progFill = document.getElementById("progFill");
+  const recSlider = document.getElementById("recSlider");
+  const tdsSlider = document.getElementById("tdsSlider");
+  const asSlider = document.getElementById("asSlider");
+  const recVal = document.getElementById("recVal");
+  const tdsVal = document.getElementById("tdsVal");
+  const asVal = document.getElementById("asVal");
+
+  const MODE_META = {
+    ro_optimal: {
+      rec: 75, tds: 1500, antiscalant: 3.0,
+      pill: "75% RECOVERY · CF = 4.0× · STABLE ΔP 0.9 BAR",
+      sub: "TAIL SiO₂ 140 mg/L (BELOW 220 mg/L ANTISCALANT LIMIT) · 99.3% SALT REJECTION",
+      caption: "At 75% recovery with 3.0 mg/L phosphonate antiscalant, brine concentrates 4.0×, silica stays safely soluble, differential pressure holds at 0.9 bar, and permeate TDS drops below 15 mg/L!"
+    },
+    recovery_trap: {
+      rec: 88, tds: 2600, antiscalant: 0.5,
+      pill: "88% RECOVERY TRAP · CF = 8.3× · TAIL SCALING!",
+      sub: "CONCENTRATION POLARIZATION + SUPERSATURATED SiO₂/CaCO₃ CLOGS ELEMENT #6",
+      caption: "Cranking the brine throttle to 88% skyrockets Concentration Factor to 8.3×! Silica hits 300+ mg/L at the membrane wall, mineral crust plugs the feed spacer, ΔP jumps > 3.5 bar, and flux collapses!"
+    },
+    antiscalant_shield: {
+      rec: 83, tds: 2400, antiscalant: 4.5,
+      pill: "ANTISCALANT SHIELD · SAFE HIGH-RECOVERY 83%",
+      sub: "THRESHOLD INHIBITION DOUBLES SiO₂ SOLUBILITY LIMIT (120 → 240 mg/L)",
+      caption: "Dosing 4.5 mg/L polymer/phosphonate antiscalant distorts CaCO₃ & SiO₂ crystal lattices before nuclei can bind—safely unlocking 83% industrial water reuse while cutting brine disposal 32%!"
+    },
+    cip_flush: {
+      rec: 75, tds: 1500, antiscalant: 3.5,
+      pill: "DUAL-STAGE CIP · ACID pH 2.5 + ALKALI pH 11.5",
+      sub: "ACID DISSOLVES CaCO₃/Fe SCALE · ALKALI STRIPS BIOFILM & SILICA · +96% FLUX RESTORED",
+      caption: "When ΔP climbs +15% or normalized flow drops −10%, run targeted Clean-In-Place: Low-pH Citric/HCl (pH 2.5) dissolves mineral scale first, then High-pH NaOH/SDS (pH 11.5) removes organics & biofilm!"
+    }
+  };
+
+  const state = {
+    mode: "ro_optimal",
+    rec: 75, targetRec: 75,
+    tds: 1500, targetTds: 1500,
+    antiscalant: 3.0, targetAs: 3.0,
+    time: 0, tick: 0
+  };
+
+  let seed = 6131;
+  function rand() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+
+  const ions = [];
+  for (let i = 0; i < 90; i++) {
+    ions.push({ x: rand(), y: rand(), spd: 0.14 + rand() * 0.14, isPerm: i % 4 === 0, r: 1.7 + rand() * 1.9 });
+  }
+
+  function computePhysics() {
+    const R = state.rec / 100;
+    const cf = 1 / Math.max(0.08, 1 - R);
+    // Concentration polarization factor beta at tail element
+    const beta = Math.exp(0.32 * R * (1 + (R > 0.78 ? (R - 0.78) * 3.5 : 0)));
+    const brineTds = state.tds * cf;
+    const wallTds = brineTds * beta;
+    const rawSio2 = 30; // typical brackish/reuse feed silica 30 mg/L
+    const tailSio2 = rawSio2 * cf * beta;
+    const sio2Limit = 120 + Math.min(130, state.antiscalant * 32); // 120 -> 250 mg/L with antiscalant
+    const scaleRatio = state.mode === "cip_flush" ? 0.38 : (tailSio2 / sio2Limit);
+    const scaling = scaleRatio > 1.0;
+
+    // Osmotic pressure pi ~ 0.00078 * TDS (bar)
+    const piAvg = 0.00078 * state.tds * ((1 + cf) / 2);
+    const piTail = 0.00078 * wallTds;
+    const dpBar = state.mode === "cip_flush"
+      ? 0.85
+      : Math.min(4.8, 0.72 + 0.18 * (cf / 4) + (scaling ? Math.pow(scaleRatio - 1, 1.35) * 3.2 : 0));
+    const feedBar = Math.max(6.5, piAvg + 5.2 + dpBar);
+    const rejPct = Math.max(94.5, Math.min(99.6, 99.45 - (scaling ? (scaleRatio - 1) * 2.4 : 0) - (R > 0.85 ? (R - 0.85) * 8 : 0)));
+    const permTds = Math.max(4, state.tds * ((1 + cf) / 2) * (1 - rejPct / 100));
+    const secKwh = (feedBar / 36.0) / Math.max(0.45, R * 0.78); // kWh/m3 permeate
+
+    let status = "CLEAN MEMBRANE · SAFE FLUX";
+    let statusCol = "#10b981";
+    if (state.mode === "cip_flush") { status = "CIP ACTIVE · RESTORING +96% FLUX"; statusCol = "#38bdf8"; }
+    else if (scaleRatio >= 1.20) { status = "SEVERE TAIL SCALING · CIP NOW!"; statusCol = "#ef4444"; }
+    else if (scaleRatio >= 0.95) { status = "SCALING THRESHOLD · DOSE ANTISCALANT"; statusCol = "#f59e0b"; }
+
+    return {
+      R, cf, beta, brineTds, wallTds, tailSio2, sio2Limit, scaleRatio, scaling,
+      piAvg, piTail, dpBar, feedBar, rejPct, permTds, secKwh, status, statusCol
+    };
+  }
+
+  function resize() {
+    const dpr = CAPTURE ? 1 : Math.min(window.__WT_ZOOM_DPR__ || Math.min(window.devicePixelRatio || 1, 2), 4);
+    const rect = (canvas.parentElement || canvas).getBoundingClientRect();
+    const nw = Math.max(300, Math.round(rect.width * dpr));
+    const nh = Math.max(200, Math.round(rect.height * dpr));
+    if (canvas.width !== nw || canvas.height !== nh) {
+      canvas.width = nw;
+      canvas.height = nh;
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw();
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  function step(dt) {
+    state.time += dt;
+    state.tick += 1;
+    const k = Math.min(1, dt * 6.5);
+    state.rec += (state.targetRec - state.rec) * k;
+    state.tds += (state.targetTds - state.tds) * k;
+    state.antiscalant += (state.targetAs - state.antiscalant) * k;
+    for (const p of ions) {
+      p.x += dt * p.spd;
+      if (p.x > 1.0) { p.x = 0.0; p.y = rand(); }
+    }
+  }
+
+  function rr(x, y, w, h, r) {
+    r = Math.max(0, Math.min(r, w / 2, h / 2));
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function draw() {
+    const dpr = CAPTURE ? 1 : Math.min(window.__WT_ZOOM_DPR__ || Math.min(window.devicePixelRatio || 1, 2), 4);
+    const W = canvas.width / dpr, H = canvas.height / dpr;
+    const portrait = (H > W * 1.05) || (!CAPTURE && window.innerWidth < 700 && window.innerHeight > window.innerWidth);
+    const m = computePhysics();
+
+    ctx.fillStyle = "#050d17";
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = "rgba(56, 189, 248, 0.05)";
+    ctx.lineWidth = 1;
+    for (let x = 0; x < W; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for (let y = 0; y < H; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+    const topPadBase = CAPTURE ? (portrait ? 182 : 88) : (portrait ? 10 : 18);
+    const botPadBase = CAPTURE ? (portrait ? 385 : 152) : (portrait ? 10 : 18);
+    const sidePadBase = portrait ? 12 : 28;
+    const rawAvailW = W - sidePadBase * 2;
+    const rawAvailH = Math.max(240, H - topPadBase - botPadBase);
+
+    const availW = (!portrait && !CAPTURE) ? Math.min(rawAvailW, 1720) : rawAvailW;
+    const availH = (!portrait && !CAPTURE) ? Math.min(rawAvailH, 900) : rawAvailH;
+    const sidePad = (!portrait && !CAPTURE) ? Math.round((W - availW) / 2) : sidePadBase;
+    const topPad = (!portrait && !CAPTURE) ? Math.round(topPadBase + Math.max(0, (rawAvailH - availH) * 0.40)) : topPadBase;
+    const sc = portrait ? 1 : Math.max(0.95, Math.min(1.24, availW / 1280));
+
+    const kpiH = CAPTURE && portrait ? 92 : (portrait ? 58 : Math.round(74 * sc));
+    const mathBarH = CAPTURE && portrait ? 52 : (portrait ? 38 : Math.round(48 * sc));
+    const gap = portrait ? 10 : Math.round(14 * sc);
+
+    // 1. Top 4 KPI Cards
+    const kpiItems = [
+      { label: "CONCENTRATION FACTOR", val: `${m.cf.toFixed(1)}×`, sub: `Recovery ${state.rec.toFixed(0)}% · β = ${m.beta.toFixed(2)}`, col: m.cf <= 4.5 ? "#10b981" : (m.cf <= 6.5 ? "#f59e0b" : "#ef4444") },
+      { label: "TAIL WALL SiO₂", val: `${Math.round(m.tailSio2)} mg/L`, sub: `Limit ${Math.round(m.sio2Limit)} mg/L (${m.scaling ? "SCALING!" : "SOLUBLE"})`, col: m.scaleRatio < 0.92 ? "#10b981" : (m.scaleRatio < 1.15 ? "#f59e0b" : "#ef4444") },
+      { label: "FEED P / VESSEL ΔP", val: `${m.feedBar.toFixed(1)} bar`, sub: `ΔP ${m.dpBar.toFixed(2)} bar · π_tail ${m.piTail.toFixed(1)} bar`, col: m.dpBar < 1.6 ? "#38bdf8" : (m.dpBar < 2.6 ? "#f59e0b" : "#ef4444") },
+      { label: "PERMEATE TDS", val: `${m.permTds.toFixed(0)} mg/L`, sub: `Rej ${m.rejPct.toFixed(1)}% · ${m.secKwh.toFixed(2)} kWh/m³`, col: "#a78bfa" }
+    ];
+    const kw = (availW - gap * 3) / 4;
+    const capPort = CAPTURE && portrait;
+    kpiItems.forEach((k, i) => {
+      const kx = sidePad + i * (kw + gap);
+      rr(kx, topPad, kw, kpiH, 11);
+      ctx.fillStyle = "rgba(10, 26, 46, 0.92)";
+      ctx.fill();
+      ctx.strokeStyle = k.col;
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+      const padX = portrait && !capPort ? 7 : Math.round(14 * sc);
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = `800 ${capPort ? 14 : (portrait ? 8.5 : Math.round(11.5 * sc))}px Inter, sans-serif`;
+      ctx.fillText(k.label, kx + padX, topPad + (capPort ? 22 : (portrait ? 14 : Math.round(21 * sc))), kw - padX * 2);
+      ctx.fillStyle = k.col;
+      ctx.font = `900 ${capPort ? 24 : (portrait ? 13 : Math.round(22 * sc))}px Inter, sans-serif`;
+      ctx.fillText(k.val, kx + padX, topPad + (capPort ? 56 : (portrait ? 34 : Math.round(48 * sc))), kw - padX * 2);
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = `600 ${capPort ? 12.5 : (portrait ? 7.8 : Math.round(11.5 * sc))}px Inter, sans-serif`;
+      ctx.fillText(k.sub, kx + padX, topPad + kpiH - (capPort ? 12 : (portrait ? 7 : Math.round(10 * sc))), kw - padX * 2);
+    });
+
+    // 2. Main Stage
+    const stageY = topPad + kpiH + gap;
+    const stageH = Math.max(180, availH - kpiH - mathBarH - gap * 2);
+    const leftW = portrait ? availW : Math.round(availW * 0.55);
+    const rightW = portrait ? availW : availW - leftW - gap;
+    const leftH = portrait ? Math.round(stageH * 0.52) : stageH;
+    const rightY = portrait ? stageY + leftH + gap : stageY;
+    const rightH = portrait ? stageH - leftH - gap : stageH;
+    const rightX = portrait ? sidePad : sidePad + leftW + gap;
+
+    // LEFT PANEL: 6-Element Spiral-Wound RO Pressure Vessel Cutaway
+    rr(sidePad, stageY, leftW, leftH, 14);
+    ctx.fillStyle = "rgba(8, 20, 36, 0.94)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(56, 189, 248, 0.28)";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = `800 ${portrait ? 11.5 : Math.round(14 * sc)}px Inter, sans-serif`;
+    ctx.fillText("6-ELEMENT 8\" RO PRESSURE VESSEL (LEAD → TAIL CONCENTRATION)", sidePad + 16, stageY + (portrait ? 20 : 26), leftW - 32);
+
+    const vx = sidePad + (portrait ? 14 : 34);
+    const vw = leftW - (portrait ? 28 : 68);
+    const vy = stageY + (portrait ? 28 : 64);
+    const vh = Math.max(54, Math.min(portrait ? 82 : Math.round(190 * sc), leftH - (portrait ? 74 : 130)));
+
+    // Outer FRP Pressure Vessel shell
+    rr(vx, vy, vw, vh, 18);
+    ctx.fillStyle = "rgba(12, 30, 52, 0.92)";
+    ctx.fill();
+    ctx.strokeStyle = state.mode === "cip_flush" ? "#38bdf8" : "#64748b";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // 6 Elements in series showing progressive brine concentration & tail scaling
+    const padIn = 10;
+    const elGap = 5;
+    const elW = (vw - padIn * 2 - elGap * 5) / 6;
+    const elY = vy + 10;
+    const elH = vh - 20;
+    const tubeH = Math.max(14, Math.round(elH * 0.22));
+    const tubeY = elY + elH / 2 - tubeH / 2;
+
+    for (let i = 0; i < 6; i++) {
+      const ex = vx + padIn + i * (elW + elGap);
+      const frac = (i + 1) / 6; // 0.17 .. 1.0 (lead -> tail)
+      const localCf = 1 + (m.cf - 1) * Math.pow(frac, 1.55);
+      const localScale = Math.max(0, (m.scaleRatio * Math.pow(frac, 1.35)) - 0.85);
+
+      // Membrane wrap body (cyan -> amber -> red at scaled tail)
+      rr(ex, elY, elW, elH, 6);
+      const rCol = state.mode === "cip_flush"
+        ? "rgba(56, 189, 248, 0.28)"
+        : (localScale > 0.25 ? "rgba(239, 68, 68, 0.36)" : (localScale > 0.05 ? "rgba(245, 158, 11, 0.28)" : "rgba(14, 165, 233, 0.18)"));
+      ctx.fillStyle = rCol;
+      ctx.fill();
+      ctx.strokeStyle = localScale > 0.25 ? "#ef4444" : (localScale > 0.05 ? "#f59e0b" : "rgba(56, 189, 248, 0.5)");
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      // Scale crystals on tail elements when scaling > 0
+      if (localScale > 0.05 && state.mode !== "cip_flush") {
+        const nCryst = Math.min(18, Math.round(localScale * 24));
+        ctx.fillStyle = "rgba(254, 240, 138, 0.85)";
+        for (let c = 0; c < nCryst; c++) {
+          const cx = ex + 4 + ((c * 17 + i * 7) % Math.max(8, Math.round(elW - 8)));
+          const cy = (c % 2 === 0 ? elY + 5 + (c % 5) * 3 : elY + elH - 6 - (c % 5) * 3);
+          ctx.fillRect(cx, cy, 4, 4);
+        }
+      }
+
+      // Element label & local CF
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = `800 ${portrait ? 8 : Math.round(10 * sc)}px Inter, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.fillText(`E${i + 1}`, ex + elW / 2, elY + 13);
+      ctx.fillStyle = localScale > 0.2 ? "#fca5a5" : "#bae6fd";
+      ctx.font = `700 ${portrait ? 7.5 : Math.round(9.5 * sc)}px Inter, sans-serif`;
+      ctx.fillText(`${localCf.toFixed(1)}×`, ex + elW / 2, elY + elH - 5);
+    }
+    ctx.textAlign = "left";
+
+    // Central Permeate Collector Tube (sparkling clean cyan)
+    ctx.fillStyle = "rgba(56, 189, 248, 0.82)";
+    ctx.fillRect(vx + 6, tubeY, vw - 12, tubeH);
+    ctx.fillStyle = "#04111f";
+    ctx.font = `900 ${portrait ? 7.8 : Math.round(10.5 * sc)}px Inter, sans-serif`;
+    ctx.textAlign = "center";
+    ctx.fillText(
+      state.mode === "cip_flush"
+        ? (portrait ? "CIP FLUSH (pH 2.5 → 11.5)" : "CIP FLUSH LOOP (ACID pH 2.5 → ALKALI pH 11.5)")
+        : (portrait ? `PERMEATE ${m.permTds.toFixed(0)} mg/L · ${state.rec.toFixed(0)}%` : `CLEAN PERMEATE COLLECTOR (${m.permTds.toFixed(0)} mg/L TDS · ${state.rec.toFixed(0)}% FLOW)`),
+      vx + vw / 2,
+      tubeY + tubeH * 0.72,
+      vw - 24
+    );
+    ctx.textAlign = "left";
+
+    // Animated salt ions vs clean permeate droplets
+    for (const p of ions) {
+      const ix = vx + 10 + p.x * (vw - 20);
+      const iy = p.isPerm
+        ? tubeY + 3 + p.y * (tubeH - 6)
+        : (p.y < 0.5 ? elY + 14 + p.y * (tubeY - elY - 18) : tubeY + tubeH + 4 + (p.y - 0.5) * (elY + elH - tubeY - tubeH - 18));
+      ctx.fillStyle = p.isPerm ? "#ffffff" : (p.x > 0.65 && m.scaling ? "#f87171" : "#fbbf24");
+      ctx.beginPath();
+      ctx.arc(ix, iy, p.isPerm ? 1.8 : p.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Feed / Concentrate / CIP legend strip below vessel
+    const legY = vy + vh + (portrait ? 14 : 20);
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = `700 ${portrait ? 8.5 : Math.round(11 * sc)}px Inter, sans-serif`;
+    ctx.fillText(`→ FEED: ${state.tds.toLocaleString()} mg/L · ${m.feedBar.toFixed(1)} bar`, vx, legY, vw * 0.52);
+    ctx.fillStyle = m.scaling ? "#fca5a5" : "#fde68a";
+    ctx.textAlign = "right";
+    ctx.fillText(`BRINE OUT (${(100 - state.rec).toFixed(0)}%): ${Math.round(m.brineTds).toLocaleString()} mg/L →`, vx + vw, legY, vw * 0.50);
+    ctx.textAlign = "left";
+
+    // CIP / Status banner inside Left Panel bottom
+    const bY = Math.min(stageY + leftH - (portrait ? 24 : 34), legY + (portrait ? 10 : 14));
+    rr(vx, bY, vw, portrait ? 20 : 26, 8);
+    ctx.fillStyle = "rgba(6, 17, 32, 0.92)";
+    ctx.fill();
+    ctx.strokeStyle = m.statusCol;
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.fillStyle = m.statusCol;
+    ctx.font = `800 ${portrait ? 9 : Math.round(11.5 * sc)}px Inter, sans-serif`;
+    ctx.textAlign = "center";
+    ctx.fillText(m.status, vx + vw / 2, bY + (portrait ? 13 : 17), vw - 14);
+    ctx.textAlign = "left";
+
+    // RIGHT PANEL: Exponential CF = 1/(1-R) & Silica Scaling Cliff Chart
+    rr(rightX, rightY, rightW, rightH, 14);
+    ctx.fillStyle = "rgba(8, 20, 36, 0.94)";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(56, 189, 248, 0.28)";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    ctx.fillStyle = "#e2e8f0";
+    ctx.font = `800 ${portrait ? 11 : Math.round(13.5 * sc)}px Inter, sans-serif`;
+    ctx.fillText("RECOVERY PARADOX: CF = 1/(1 − R) & SILICA SCALING CLIFF", rightX + 14, rightY + (portrait ? 18 : 24), rightW - 28);
+
+    const gx = rightX + (portrait ? 16 : 48);
+    const gw = rightW - (portrait ? 32 : 68);
+    const gy = rightY + (portrait ? 24 : 40);
+    const gh = Math.max(38, rightH - (portrait ? 58 : 104));
+
+    ctx.fillStyle = "rgba(6, 16, 30, 0.88)";
+    ctx.fillRect(gx, gy, gw, gh);
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.25)";
+    ctx.strokeRect(gx, gy, gw, gh);
+
+    // Silica solubility threshold line (shifts up with Antiscalant!)
+    const maxSio2Plot = 460;
+    const limY = gy + gh * (1 - Math.min(1, m.sio2Limit / maxSio2Plot));
+    ctx.fillStyle = "rgba(239, 68, 68, 0.14)";
+    ctx.fillRect(gx, gy, gw, Math.max(0, limY - gy));
+    ctx.setLineDash([5, 4]);
+    ctx.strokeStyle = "#10b981";
+    ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(gx, limY); ctx.lineTo(gx + gw, limY); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#a7f3d0";
+    ctx.font = `700 ${portrait ? 8.5 : Math.round(10.5 * sc)}px Inter, sans-serif`;
+    ctx.fillText(`SiO₂ Limit (${Math.round(m.sio2Limit)} mg/L @ ${state.antiscalant.toFixed(1)} mg/L AS)`, gx + 6, Math.max(gy + 12, limY - 5), gw - 12);
+
+    // Plot Tail Wall SiO2 exponential curve from R = 50% -> 90%
+    ctx.beginPath();
+    for (let i = 0; i <= 40; i++) {
+      const rPct = 50 + i;
+      const rrFrac = rPct / 100;
+      const cLocal = 1 / (1 - rrFrac);
+      const bLocal = Math.exp(0.32 * rrFrac * (1 + (rrFrac > 0.78 ? (rrFrac - 0.78) * 3.5 : 0)));
+      const sLocal = 30 * cLocal * bLocal;
+      const px = gx + (i / 40) * gw;
+      const py = gy + gh * (1 - Math.min(1, sLocal / maxSio2Plot));
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.strokeStyle = "#f59e0b";
+    ctx.lineWidth = 2.8;
+    ctx.stroke();
+
+    // Operating point marker
+    const curPx = gx + ((state.rec - 50) / 40) * gw;
+    const curPy = gy + gh * (1 - Math.min(1, m.tailSio2 / maxSio2Plot));
+    ctx.fillStyle = m.statusCol;
+    ctx.beginPath();
+    ctx.arc(curPx, curPy, 6.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#fff";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // X-axis labels
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = `700 ${portrait ? 8.5 : Math.round(10 * sc)}px Inter, sans-serif`;
+    for (const rMark of [50, 60, 70, 75, 80, 85, 90]) {
+      const mx = gx + ((rMark - 50) / 40) * gw;
+      ctx.fillText(`${rMark}%`, mx - 10, gy + gh + 14);
+    }
+
+    // CIP Reference Strip at bottom of Right Panel
+    const cipY = rightY + rightH - (portrait ? 6 : 12);
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = `700 ${portrait ? 8 : Math.round(10.5 * sc)}px Inter, sans-serif`;
+    ctx.fillText(
+      "CIP Rule: Acid pH 2.5 (CaCO₃ / Fe scale)  •  Alkali pH 11.5 (Biofilm / Organics / SiO₂)",
+      rightX + 12,
+      cipY,
+      rightW - 24
+    );
+
+    // 3. Bottom Equation Bar
+    const mbY = stageY + stageH + gap;
+    rr(sidePad, mbY, availW, mathBarH, 10);
+    ctx.fillStyle = "rgba(9, 24, 42, 0.94)";
+    ctx.fill();
+    ctx.strokeStyle = "#1d4368";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = "#10b981";
+    ctx.font = `800 ${portrait ? 9.5 : Math.round(13.5 * sc)}px Inter, sans-serif`;
+    ctx.textAlign = portrait ? "left" : "center";
+    ctx.fillText(
+      `CF = 1/(1 − R) = ${m.cf.toFixed(1)}×  |  Wall Conc. = CF · β · C_feed (${Math.round(m.wallTds).toLocaleString()} mg/L)  |  CIP Trigger: ΔP +15% or Flow −10%`,
+      portrait ? (sidePad + 12) : (sidePad + availW / 2),
+      mbY + Math.round(mathBarH * 0.62),
+      availW - 24
+    );
+    ctx.textAlign = "left";
+  }
+
+  function syncLabels() {
+    if (recVal) recVal.textContent = `${state.targetRec.toFixed(0)}%`;
+    if (tdsVal) tdsVal.textContent = `${Math.round(state.targetTds).toLocaleString()} mg/L`;
+    if (asVal) asVal.textContent = `${state.targetAs.toFixed(1)} mg/L`;
+    if (recSlider) recSlider.setAttribute("aria-valuetext", `${state.targetRec.toFixed(0)}%`);
+    if (tdsSlider) tdsSlider.setAttribute("aria-valuetext", `${Math.round(state.targetTds)} mg/L`);
+    if (asSlider) asSlider.setAttribute("aria-valuetext", `${state.targetAs.toFixed(1)} mg/L`);
+  }
+
+  function applyStateObj(o) {
+    if (!o) return;
+    if (o.mode && MODE_META[o.mode]) {
+      state.mode = o.mode;
+      const meta = MODE_META[o.mode];
+      document.querySelectorAll(".btn[data-mode]").forEach((b) => b.classList.toggle("active", b.dataset.mode === o.mode));
+      if (typeof o.rec !== "number") { state.targetRec = meta.rec; state.rec = meta.rec; if (recSlider) recSlider.value = String(meta.rec); }
+      if (typeof o.tds !== "number") { state.targetTds = meta.tds; state.tds = meta.tds; if (tdsSlider) tdsSlider.value = String(meta.tds); }
+      if (typeof o.antiscalant !== "number") { state.targetAs = meta.antiscalant; state.antiscalant = meta.antiscalant; if (asSlider) asSlider.value = String(meta.antiscalant); }
+      if (!CAPTURE && !o.pill && capPill) capPill.textContent = meta.pill;
+      if (!CAPTURE && !o.sub && capSub) capSub.textContent = meta.sub;
+      if (!CAPTURE && !o.caption && capMain) capMain.textContent = meta.caption;
+    }
+    if (typeof o.rec === "number") { state.targetRec = Math.max(50, Math.min(90, o.rec)); if (o.instant) state.rec = state.targetRec; if (recSlider) recSlider.value = String(state.targetRec); }
+    if (typeof o.tds === "number") { state.targetTds = Math.max(400, Math.min(5000, o.tds)); if (o.instant) state.tds = state.targetTds; if (tdsSlider) tdsSlider.value = String(state.targetTds); }
+    if (typeof o.antiscalant === "number") { state.targetAs = Math.max(0, Math.min(6.0, o.antiscalant)); if (o.instant) state.antiscalant = state.targetAs; if (asSlider) asSlider.value = String(state.targetAs); }
+    if (o.pill && capPill) capPill.textContent = o.pill;
+    if (o.sub && capSub) capSub.textContent = o.sub;
+    if (o.caption && capMain) capMain.textContent = o.caption;
+    syncLabels();
+  }
+
+  document.querySelectorAll(".btn[data-mode]").forEach((b) => b.addEventListener("click", () => applyStateObj({ mode: b.dataset.mode })));
+  if (recSlider) recSlider.addEventListener("input", () => { state.targetRec = Number(recSlider.value); syncLabels(); });
+  if (tdsSlider) tdsSlider.addEventListener("input", () => { state.targetTds = Number(tdsSlider.value); syncLabels(); });
+  if (asSlider) asSlider.addEventListener("input", () => { state.targetAs = Number(asSlider.value); syncLabels(); });
+
+  window.__SIM__ = {
+    resize() { resize(); draw(); },
+    setTargetParams(p) { applyStateObj(p); },
+    applyCue(c) { if (c && c.params) applyStateObj(c.params); applyStateObj(c); },
+    setProgress(pct) { if (progFill) progFill.style.width = `${Math.max(0, Math.min(100, Number(pct) || 0)).toFixed(2)}%`; },
+    setChapter(p, s, t) { applyStateObj({ pill: p, sub: s, caption: t }); },
+    warmup(n, dt = 1 / 60) { for (let i = 0; i < n; i++) step(dt); draw(); },
+    step(dt = 1 / 60) { step(dt); draw(); return { tick: state.tick, mode: state.mode, rec: Number(state.rec.toFixed(0)), tds: Math.round(state.tds) }; }
+  };
+
+  syncLabels();
+  draw();
+  if (!CAPTURE) {
+    let last = performance.now();
+    (function loop(now) {
+      step(Math.min(0.05, Math.max(0.005, (now - last) / 1000)));
+      last = now;
+      draw();
+      requestAnimationFrame(loop);
+    })(last);
+  }
+})();
+</script>
+<script>
+  if (!/[?&]capture=1\b/.test(location.search) && location.protocol.startsWith("http")) {
+    const gc = document.createElement("script");
+    gc.setAttribute("data-goatcounter", "https://watertech.goatcounter.com/count");
+    gc.async = true;
+    gc.src = "https://gc.zgo.at/count.js";
+    document.head.appendChild(gc);
+  }
+</script>
+<script defer src="../assets/i18n.js?v=53"></script>
+<script defer src="../assets/watertech_chat.js?v=46"></script>
+<script defer src="../assets/sim_glove.js?v=2"></script>
+</body>
+</html>
