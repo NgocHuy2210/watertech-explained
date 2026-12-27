@@ -2313,7 +2313,7 @@
     if (isSim) {
       if (!window.WaterTechTheme && !document.querySelector('script[src*="theme.js"]')) {
         const ts = document.createElement("script");
-        ts.src = "../assets/theme.js?v=13";
+        ts.src = "../assets/theme.js?v=14";
         document.head.appendChild(ts);
       }
       installCanvasTranslator();
@@ -2323,7 +2323,7 @@
         !document.querySelector('script[src*="canvas_interact.js"]')
       ) {
         const ci = document.createElement("script");
-        ci.src = "../assets/canvas_interact.js?v=17";
+        ci.src = "../assets/canvas_interact.js?v=18";
         ci.defer = true;
         document.body.appendChild(ci);
       }

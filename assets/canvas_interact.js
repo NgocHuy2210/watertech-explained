@@ -932,6 +932,12 @@
     .wt-ci-host {
       position: relative !important;
       overflow: hidden !important;
+      touch-action: pan-y;
+    }
+    .wt-ci-host.wt-ci-fs,
+    .wt-ci-host:has(.wt-ci-zoomed),
+    .wt-ci-host:has(.wt-ci-inspect) {
+      touch-action: none;
     }
     html.wt-ci-fs-lock,
     html.wt-ci-fs-lock body {

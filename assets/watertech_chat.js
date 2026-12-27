@@ -1051,14 +1051,14 @@
         transform: translateX(-50%);
         width: auto;
         max-width: calc(100vw - 24px);
-        height: 36px;
+        height: 34px;
         z-index: 9998;
         display: inline-flex;
         align-items: stretch;
         border-radius: 999px;
         overflow: hidden;
         border: 1px solid rgba(15, 23, 42, 0.18);
-        box-shadow: 0 8px 22px rgba(15, 23, 42, 0.24);
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.24);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
         transition: opacity 0.18s ease, transform 0.18s ease;

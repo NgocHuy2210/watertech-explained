@@ -194,7 +194,34 @@ body:not(.capture-mode) .prog-track {
   }
 }
 
-/* Ultra-short split-screen fallback: allow smooth vertical scroll so footer is NEVER clipped */
+/* Narrow portrait phones & ultra-short split-screen: unlock <html> & <body> for native iOS WKWebView scroll */
+@media (max-width: 640px), (max-height: 500px) {
+  html:not(.wt-ci-fs-lock):has(body:not(.capture-mode)) {
+    height: auto !important;
+    max-height: none !important;
+    min-height: 100%;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  html:not(.wt-ci-fs-lock) body:not(.capture-mode) {
+    height: auto !important;
+    max-height: none !important;
+    min-height: 100%;
+    overflow-y: visible !important;
+    overflow-x: hidden !important;
+  }
+  html:not(.wt-ci-fs-lock) body:not(.capture-mode):not(.wt-native-app) {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  }
+  html:not(.wt-ci-fs-lock) body:not(.capture-mode) .stage-wrap {
+    flex: 0 0 auto !important;
+    height: 450px;
+    min-height: 400px;
+  }
+}
+
+/* Original ultra-short marker preserved */
 @media (max-height: 500px) {
   html:has(body:not(.capture-mode)),
   body:not(.capture-mode) {

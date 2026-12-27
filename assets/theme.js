@@ -802,26 +802,42 @@
         text-overflow: ellipsis !important;
         max-width: 100% !important;
       }
-      /* Prevent mobile lab controls & explanation cards from being hidden behind the floating bottom dock */
-      html[data-wt-theme] body:not(.capture-mode):not(.wt-native-app) #app {
+      /* Unlock BOTH <html> and <body> for native iOS Safari/Chrome (WKWebView) vertical scroll inside lab iframes
+         (strictly excluding Full-Screen lock, ?capture=1, and 3D WebGL #viewport OrbitControls). */
+      html[data-wt-theme]:not(.wt-ci-fs-lock):has(body:not(.capture-mode):not(.capture)):not(:has(#viewport)) {
         height: auto !important;
+        max-height: none !important;
         min-height: 100% !important;
         overflow-y: auto !important;
-        -webkit-overflow-scrolling: touch;
+        overflow-x: hidden !important;
+        -webkit-overflow-scrolling: touch !important;
       }
-      html[data-wt-theme]:has(#app .sim-controls) body:not(.capture-mode):not(.wt-native-app) {
-        overflow-y: auto !important;
+      html[data-wt-theme]:not(.wt-ci-fs-lock):not(:has(#viewport)) body:not(.capture-mode):not(.capture) {
         height: auto !important;
+        max-height: none !important;
+        min-height: 100% !important;
+        overflow-y: visible !important;
+        overflow-x: hidden !important;
       }
-      html[data-wt-theme] body:not(.capture-mode):not(.wt-native-app) #app > .stage-wrap {
+      html[data-wt-theme]:not(.wt-ci-fs-lock) body:not(.capture-mode):not(.capture) #app {
+        height: auto !important;
+        max-height: none !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+      }
+      html[data-wt-theme]:not(.wt-ci-fs-lock) body:not(.capture-mode):not(.capture) #app > .stage-wrap,
+      html[data-wt-theme]:not(.wt-ci-fs-lock) body:not(.capture-mode):not(.capture) > .stage-wrap {
         flex: 0 0 auto !important;
-        height: 490px !important;
-        min-height: 470px !important;
+        height: 460px !important;
+        min-height: 420px !important;
       }
-      html[data-wt-theme] body:not(.capture-mode):not(.wt-native-app) .sim-controls,
-      html[data-wt-theme] body:not(.capture-mode):not(.wt-native-app) .controls,
-      html[data-wt-theme] body:not(.capture-mode):not(.wt-native-app) #controls {
-        padding-bottom: 68px !important;
+      /* Keep every bottom button, slider & caption card cleanly reachable above floating #wt-mobile-dock */
+      html[data-wt-theme]:not(.wt-ci-fs-lock):not(:has(#viewport)) body:not(.capture-mode):not(.capture):not(.wt-native-app) {
+        padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+      html[data-wt-theme]:not(.wt-ci-fs-lock) body:not(.capture-mode):not(.capture):not(.wt-native-app) .sim-controls,
+      html[data-wt-theme]:not(.wt-ci-fs-lock) body:not(.capture-mode):not(.capture):not(.wt-native-app) .bottom-dock {
+        padding-bottom: 20px !important;
       }
     }
     /* Calm single-icon theme toggle across subpages (hide redundant "Theme / Giao diện" text pill) */
