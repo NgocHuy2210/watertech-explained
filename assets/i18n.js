@@ -1297,7 +1297,7 @@
   };
 
   // ── 3. Lazy-Loaded Engineering Phrase Packs (assets/i18n/{vi,es,ja,zh,ar}.json) ──
-  const PACK_VER = "20261227-30labs";
+  const PACK_VER = "20261227-30labs-v2";
   const SIM_GLOSSARY = {};
   const PACK_PROMISES = {};
   let clearCanvasTxCache = null;

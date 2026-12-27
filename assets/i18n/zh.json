@@ -1,5 +1,855 @@
 [
   [
+    "^5-PHASE TIMELINE \\(([^)]+) CYCLE\\) & BNR PROFILE$",
+    "i",
+    "5阶段时序（$1周期）与BNR脱氮曲线"
+  ],
+  [
+    "^([\\d.]+h) cycle · VER (\\d+%)$",
+    "i",
+    "周期 $1 · 排水比 VER $2"
+  ],
+  [
+    "^NH₄ ([\\d.]+ mg/L) · 1 Basin$",
+    "i",
+    "NH₄ $1 · 单座池"
+  ],
+  [
+    "^BWL ([\\d.]+m) \\(Decanter Stop\\)$",
+    "i",
+    "最低水位 BWL $1（滗水器停机）"
+  ],
+  [
+    "^SLUDGE BLANKET \\(([\\d.]+m)\\) · BUFFER ΔH = ([−-]?[\\d.]+m)$",
+    "i",
+    "污泥界面 ($1) · 清液安全缓冲 ΔH = $2"
+  ],
+  [
+    "^● DO \\(Aerobic React\\)$",
+    "",
+    "● 溶解氧 DO（好氧反应）"
+  ],
+  [
+    "^● NO₃-N \\(Denit\\. in Fill\\)$",
+    "",
+    "● 硝态氮 NO₃-N（进水反硝化）"
+  ],
+  [
+    "^Status: CLEAR DECANT · SAFE BUFFER\\s+\\|\\s+Settle (\\d+) min\\s+\\|\\s+SVI (\\d+) mL/g$",
+    "i",
+    "状态：清澈滗水 · 缓冲安全  |  沉淀 $1 分钟  |  SVI $2 mL/g"
+  ],
+  [
+    "^Status: DECANTER SLUDGE WASHOUT!\\s+\\|\\s+Settle (\\d+) min\\s+\\|\\s+SVI (\\d+) mL/g$",
+    "i",
+    "状态：滗水器严重跑泥！  |  沉淀 $1 分钟  |  SVI $2 mL/g"
+  ],
+  [
+    "^Status: LOW BUFFER · EXTEND SETTLE\\s+\\|\\s+Settle (\\d+) min\\s+\\|\\s+SVI (\\d+) mL/g$",
+    "i",
+    "状态：清液缓冲偏薄 · 需延长沉淀  |  沉淀 $1 分钟  |  SVI $2 mL/g"
+  ],
+  [
+    "^VER = \\(TWL − BWL\\)/TWL = (\\d+%)\\s+\\|\\s+Clearance ΔH = BWL − Z_blanket = ([−-]?[\\d.]+ m) \\(Target ≥ 0\\.50 m\\)\\s+\\|\\s+Anoxic Fill = Free Denitrification$",
+    "i",
+    "排水比 VER = $1  |  清液间距 ΔH = BWL − 泥面 = $2（目标 ≥ 0.50 m）  |  缺氧进水 = 免费反硝化"
+  ],
+  [
+    "^FILL$",
+    "",
+    "进水"
+  ],
+  [
+    "^REACT$",
+    "",
+    "反应"
+  ],
+  [
+    "^SETTLE$",
+    "",
+    "沉淀"
+  ],
+  [
+    "^DECANT$",
+    "",
+    "滗水"
+  ],
+  [
+    "^IDLE$",
+    "",
+    "闲置"
+  ],
+  [
+    "^(\\d+) min$",
+    "",
+    "$1 分钟"
+  ],
+  [
+    "^SAFE 0\\.10–0\\.30$",
+    "i",
+    "安全范围 0.10–0.30"
+  ],
+  [
+    "^ALARM · 3–5d LEAD$",
+    "i",
+    "预警 · 提前3–5天"
+  ],
+  [
+    "^VS 75% → ([\\d.]+%) \\(Ash fixed\\)$",
+    "i",
+    "VS 75% → $1（灰分不变）"
+  ],
+  [
+    "^BIOGAS: (\\d+%) CH₄ · (\\d+%) CO₂$",
+    "i",
+    "沼气成分：$1 CH₄ · $2 CO₂"
+  ],
+  [
+    "^CHP GEN$",
+    "",
+    "热电联产 CHP"
+  ],
+  [
+    "^HEAT LOOP$",
+    "",
+    "加热循环"
+  ],
+  [
+    "^Day 1$",
+    "",
+    "第1天"
+  ],
+  [
+    "^Day 4 \\(VA/Alk Alarm!\\)$",
+    "",
+    "第4天（VA/碱度报警！）"
+  ],
+  [
+    "^Day 7$",
+    "",
+    "第7天"
+  ],
+  [
+    "^25% ASH$",
+    "",
+    "25% 灰分"
+  ],
+  [
+    "^25 kg FIXED$",
+    "",
+    "25 kg 固定"
+  ],
+  [
+    "^([\\d.]+%) VS LEFT$",
+    "i",
+    "剩余 $1 VS"
+  ],
+  [
+    "^→ BIOGAS \\(([\\d.]+%) VSR!\\)$",
+    "i",
+    "→ 产沼气（去除率 $1！）"
+  ],
+  [
+    "^Status: HEALTHY METHANOGENESIS\\s+\\|\\s+Wrong Simple Math = ([\\d.]+%) vs True Van Kleeck = ([\\d.]+%)$",
+    "i",
+    "状态：产甲烷正常  |  错误直减 = $1 vs 范克里克真值 = $2"
+  ],
+  [
+    "^Status: EARLY ALARM · VA/ALK > 0\\.30\\s+\\|\\s+Wrong Simple Math = ([\\d.]+%) vs True Van Kleeck = ([\\d.]+%)$",
+    "i",
+    "状态：早期预警 · VA/碱度 > 0.30  |  错误直减 = $1 vs 范克里克真值 = $2"
+  ],
+  [
+    "^Status: SOUR DIGESTER CRASH!\\s+\\|\\s+Wrong Simple Math = ([\\d.]+%) vs True Van Kleeck = ([\\d.]+%)$",
+    "i",
+    "状态：消化池酸化崩溃！  |  错误直减 = $1 vs 范克里克真值 = $2"
+  ],
+  [
+    "^Status: 42–48°C DEAD-ZONE DIP\\s+\\|\\s+Wrong Simple Math = ([\\d.]+%) vs True Van Kleeck = ([\\d.]+%)$",
+    "i",
+    "状态：42–48°C 温度死区衰退  |  错误直减 = $1 vs 范克里克真值 = $2"
+  ],
+  [
+    "^VSR = \\(VS_in − VS_out\\) / \\(VS_in − VS_in·VS_out\\) = ([\\d.]+%)\\s+\\|\\s+VA/Alk = ([\\d.]+) \\(Safe 0\\.10–0\\.30 · Sour > 0\\.50\\)\\s+\\|\\s+0\\.90 m³ Biogas/kg VS$",
+    "i",
+    "VSR = (VS进 − VS出)/(VS进 − VS进·VS出) = $1  |  VA/碱度 = $2（安全 0.10–0.30 · 酸化 > 0.50）  |  0.90 m³ 沼气/kg VS"
+  ],
+  [
+    "^Recovery (\\d+%) · β = ([\\d.]+)$",
+    "i",
+    "回收率 $1 · 浓差极化 β = $2"
+  ],
+  [
+    "^Limit (\\d+ mg/L) \\(SOLUBLE\\)$",
+    "i",
+    "上限 $1（安全溶解）"
+  ],
+  [
+    "^Limit (\\d+ mg/L) \\(SCALING!\\)$",
+    "i",
+    "上限 $1（结垢超标！）"
+  ],
+  [
+    "^→ FEED: ([\\d.,]+ mg/L) · ([\\d.]+ bar)$",
+    "i",
+    "→ 原水进水：$1 · $2"
+  ],
+  [
+    "^BRINE OUT \\((\\d+%)\\): ([\\d.,]+ mg/L) →$",
+    "i",
+    "浓水排放（$1）：$2 →"
+  ],
+  [
+    "^CLEAN PERMEATE COLLECTOR \\(([\\d.,]+ mg/L) TDS · (\\d+%) FLOW\\)$",
+    "i",
+    "产水收集管（TDS $1 · 产水率 $2）"
+  ],
+  [
+    "^CIP FLUSH LOOP \\(ACID pH 2\\.5 → ALKALI pH 11\\.5\\)$",
+    "i",
+    "CIP化学清洗循环（酸 pH 2.5 → 碱 pH 11.5）"
+  ],
+  [
+    "^SiO₂ Limit \\((\\d+ mg/L) @ ([\\d.]+ mg/L) AS\\)$",
+    "i",
+    "SiO₂ 溶解上限（$1 @ 阻垢剂 $2）"
+  ],
+  [
+    "^CF = 1/\\(1 − R\\) = ([\\d.]+×)\\s+\\|\\s+Wall Conc\\. = CF · β · C_feed \\(([\\d.,]+ mg/L)\\)\\s+\\|\\s+CIP Trigger: ΔP \\+15% or Flow −10%$",
+    "i",
+    "浓缩倍数 CF = $1  |  膜面浓度 = CF·β·C进 ($2)  |  CIP清洗阈值：压差 +15% 或产水量 −10%"
+  ],
+  [
+    "^PHASE 0 COMMISSIONING · (\\d+ m³) POTABLE FILL & FLUSH SLUG BEFORE RECLAIMED TIE-IN$",
+    "i",
+    "0期调试 · 接入回用水前需 $1 市政自来水完成冲洗与首充"
+  ],
+  [
+    "^1\\. MAKEUP & BLOWDOWN vs\\. CYCLES \\(Evap = 200 m³/d\\)$",
+    "i",
+    "1. 补水与排污水量随浓缩倍数变化（蒸发 = 200 m³/d）"
+  ],
+  [
+    "^2\\. WHERE ALL 4 CHEMISTRY LIMITS BITE \\(% OF CEILING\\)$",
+    "i",
+    "2. 4项水质指标触顶比例（上限 %）"
+  ],
+  [
+    "^CYCLES TRADE-OFF: MAKEUP & BLOWDOWN vs\\. WHERE 4 LIMITS BITE \\((.+)\\)$",
+    "i",
+    "浓缩倍数权衡：补水排污与4项水质瓶颈（$1）"
+  ],
+  [
+    "^SAFE OPERATION: (\\d+) mg/L SiO₂ \\(<150\\) · (\\d+) mg/L CaCO₃ · ZERO SCALE!$",
+    "i",
+    "安全运行：$1 mg/L SiO₂ (<150) · $2 mg/L CaCO₃ · 零结垢！"
+  ],
+  [
+    "^⚠ 100% LIMIT CEILING \\(SCALING / Cu CORROSION ZONE\\)$",
+    "i",
+    "⚠ 100% 水质红线（结垢 / 铜腐蚀风险区）"
+  ],
+  [
+    "^⚠ REJECT / BRINE: (\\d+%) \\(~(\\d+) m³/d\\)$",
+    "i",
+    "⚠ RO 浓水排放：$1（约 $2 m³/d）"
+  ],
+  [
+    "^DECK SKID: P-TRIM \\+ UF \\+ SPLIT RO$",
+    "i",
+    "撬装工艺：除磷 + 超滤 UF + 分流 RO"
+  ],
+  [
+    "^LOW-SILICA SKID: P-TRIM \\+ UF \\+ Na⁺ IX$",
+    "i",
+    "低硅撬装：除磷 + UF + 钠离子软化"
+  ],
+  [
+    "^UF SKID ONLY \\(0\\.02 μm PORES\\)$",
+    "i",
+    "仅用超滤 UF（0.02 μm 孔径）"
+  ],
+  [
+    "^STAGED CAMPUS WATER DEMAND TIMELINE \\(POTABLE PRE-OPS SPIKES vs\\. RECLAIMED STEADY-STATE\\)$",
+    "i",
+    "园区阶段用水时序（调试期自来水峰值 vs 稳态回用水）"
+  ],
+  [
+    "^Staged ~10–12 MW Building Loop \\((\\d+ m³) hold-up\\) · Commissioning Slug = (\\d+ m³) \\(~[^)]+\\) BEFORE Steady Ops!$",
+    "i",
+    "约10–12 MW 机房环路（容积 $1）· 稳态运行前需一次性 $2 冲洗首充水！"
+  ],
+  [
+    "^1\\. Reclaimed Pipe Lag: Reserve temp potable / hydrant supply for Phase 0 fill & flush\\.$",
+    "i",
+    "1. 回水管滞后：为0期首充与冲洗预留临时自来水/消防水源。"
+  ],
+  [
+    "^2\\. Flush Disposal Permit: Dechlorinate & permit high-flow flush discharge separately from brine\\.$",
+    "i",
+    "2. 冲洗排水许可：脱氯处理并将大流量冲洗水与浓水分开申报排放许可。"
+  ],
+  [
+    "^3\\. Copper & Steel Passivation: Passivate on clean fill; keep NH₃-N < 5 mg/L to prevent Cu SCC\\.$",
+    "i",
+    "3. 铜钢钝化保护：用清水预膜钝化，保持 NH₃-N < 5 mg/L 防止铜管应力腐蚀开裂。"
+  ],
+  [
+    "^4\\. Switch-Over Gate: Tie in reclaimed UF \\+ Split RO skid only after flush clears TSS < 5 mg/L\\.$",
+    "i",
+    "4. 切换门槛：仅在冲洗出水 TSS < 5 mg/L 后再切入 UF + 分流 RO 系统。"
+  ],
+  [
+    "^• First Chemistry Limit to Bite: ([^@]+) @ ([\\d.]+×) COC$",
+    "i",
+    "• 最先触顶的水质瓶颈：$1 @ 浓缩 $2 倍"
+  ],
+  [
+    "^• Flush \\+ First Fill Slug \\(3\\.5× V_loop\\): (\\d+ m³) \\(~[^)]+\\)$",
+    "i",
+    "• 冲洗+首充总水量（3.5倍容积）：$1"
+  ],
+  [
+    "^• Loop Hold-Up \\(Basins \\+ Headers \\+ HX\\): (\\d+ m³) \\(~[^)]+\\)$",
+    "i",
+    "• 循环系统保有水量（水池+母管+换热器）：$1"
+  ],
+  [
+    "^• Steady Reclaimed @ ([\\d.]+×) COC: (\\d+) m³/d \\(Blowdown (\\d+) m³/d\\)$",
+    "i",
+    "• 稳态回用（$1倍）：$2 m³/d（排污 $3 m³/d）"
+  ],
+  [
+    "^• Hardness: (\\d+) × ([\\d.]+) = (\\d+) mg/L CaCO₃$",
+    "i",
+    "• 总硬度：$1 × $2 = $3 mg/L CaCO₃"
+  ],
+  [
+    "^• Holds Silt Density Index \\(SDI\\) < 3 so RO does not foul$",
+    "i",
+    "• 保持污染指数 SDI < 3，保护下游 RO 膜不污堵"
+  ],
+  [
+    "^• Removes 99\\.99% bacteria, colloids & turbidity \\(<0\\.2 NTU\\)$",
+    "i",
+    "• 截留 99.99% 细菌、胶体与浊度（< 0.2 NTU）"
+  ],
+  [
+    "^Hardness: (\\d+) / (\\d+) mg/L$",
+    "i",
+    "硬度：$1 / $2 mg/L"
+  ],
+  [
+    "^Hardness:>(.+)$",
+    "i",
+    "硬度: >$1"
+  ],
+  [
+    "^Blowdown: (\\d+) m³/d \\((-\\d+% vs \\d+×)\\)$",
+    "i",
+    "排污：$1 m³/d（$2）"
+  ],
+  [
+    "^Blowdown: (\\d+) m³/d$",
+    "i",
+    "排污：$1 m³/d"
+  ],
+  [
+    "^\\+Tower Blowdown$",
+    "i",
+    "+ 冷却塔排污水"
+  ],
+  [
+    "^2× Pressurized Sand Filters \\(<2 NTU\\)$",
+    "i",
+    "2台压力砂滤罐（< 2 NTU）"
+  ],
+  [
+    "^Blocks turbidity — ions slip straight through!$",
+    "i",
+    "仅截留浊度——溶解性离子直接穿透！"
+  ],
+  [
+    "^Removes 90% Ca²⁺/Mg²⁺ · Low Reject$",
+    "i",
+    "去除 90% 钙镁硬度 · 排浓水少"
+  ],
+  [
+    "^90% Hardness Cut$",
+    "i",
+    "削减90%硬度"
+  ],
+  [
+    "^96–98% Salt & SiO₂ Cut$",
+    "i",
+    "脱除96–98%盐与硅"
+  ],
+  [
+    "^SDI < 3 Only$",
+    "i",
+    "仅控制 SDI < 3"
+  ],
+  [
+    "^HARDNESS & PO₄-P$",
+    "i",
+    "硬度与磷酸盐"
+  ],
+  [
+    "^PRE-OPS vs\\. STEADY WATER BUDGET$",
+    "i",
+    "调试期与稳态水量对比"
+  ],
+  [
+    "^PHASE 0A: Hydro-Test & 2\\.5× Flush$",
+    "i",
+    "0A期：水压试验与2.5倍冲洗"
+  ],
+  [
+    "^PHASE 0B: First Fill \\+ Passivate$",
+    "i",
+    "0B期：首次充水与预膜钝化"
+  ],
+  [
+    "^PHASE 1: Bldg 1 @ ([\\d.]+×) COC$",
+    "i",
+    "1期：1号楼 $1倍浓缩运行"
+  ],
+  [
+    "^PHASE 2: Bldg 2 Staged Fill\\+Flush$",
+    "i",
+    "2期：2号楼分阶段充水冲洗"
+  ],
+  [
+    "^POTABLE / PERMEATE$",
+    "i",
+    "自来水 / 产水"
+  ],
+  [
+    "^Reclaimed pipe NOT built yet!$",
+    "i",
+    "回用管网尚未建成！"
+  ],
+  [
+    "^Protect new Cu/steel tubes$",
+    "i",
+    "保护新建铜管/钢管"
+  ],
+  [
+    "^Side-stream tapped BEFORE Ca\\(OCl\\)₂$",
+    "i",
+    "在加氯前引出分流"
+  ],
+  [
+    "^→ Existing Landscape Irrigation Line$",
+    "i",
+    "→ 接至现有绿化灌溉管网"
+  ],
+  [
+    "^RO BRINE$",
+    "i",
+    "RO 浓水"
+  ],
+  [
+    "^DISPOSAL$",
+    "i",
+    "排放处置"
+  ],
+  [
+    "^PERMIT GATE$",
+    "i",
+    "许可门槛"
+  ],
+  [
+    "^TDS / Sewer Cap$",
+    "i",
+    "TDS / 排管上限"
+  ],
+  [
+    "^SEPTIC \\(27h HRT\\) \\+ GREASE TRAP \\(3\\.2h\\) → PROTECTS FINE-BUBBLE DIFFUSERS$",
+    "i",
+    "化粪池(27h) + 隔油池(3.2h) → 保护微孔曝气盘不堵塞"
+  ],
+  [
+    "^SUBMERGED SLOT \\(500×400 mm\\)$",
+    "i",
+    "水下潜孔过水口（500×400 mm）"
+  ],
+  [
+    "^TOP OVERFLOW SKIMS GREASE →$",
+    "i",
+    "顶部溢流直接带走浮油 →"
+  ],
+  [
+    "^OIL & SCUM ESCAPE$",
+    "i",
+    "浮油浮渣逃逸"
+  ],
+  [
+    "^88% CARRIED OVER!$",
+    "i",
+    "88% 被带入下级！"
+  ],
+  [
+    "^DIFFUSER FOULING$",
+    "i",
+    "曝气盘堵塞"
+  ],
+  [
+    "^SEVERE WAX CLOG$",
+    "i",
+    "严重油蜡堵塞"
+  ],
+  [
+    "^POWER USED$",
+    "i",
+    "耗电量"
+  ],
+  [
+    "^POWER REQUIRED$",
+    "i",
+    "所需电耗"
+  ],
+  [
+    "^0 kWh \\(BAD DESIGN\\)$",
+    "i",
+    "0 kWh（错误设计）"
+  ],
+  [
+    "^0\\.0 kWh GRAVITY$",
+    "i",
+    "0.0 kWh 纯重力流"
+  ],
+  [
+    "^SCUM & FOG TRAPPED$",
+    "i",
+    "浮渣油脂全截留"
+  ],
+  [
+    "^SLOT ELEVATION$",
+    "i",
+    "潜孔标高"
+  ],
+  [
+    "^CRITICAL FLUX EXCEEDED \\((\\d+ LMH)\\) → TMP SPIKES TO (\\d+ kPa)!$",
+    "i",
+    "超过临界通量（$1）→ 跨膜压差 TMP 飙升至 $2！"
+  ],
+  [
+    "^NO 2 mm FINE SCREEN → HAIR BRAIDS AROUND FIBERS & SNAPS CASSETTES!$",
+    "i",
+    "缺失 2 mm 细格栅 → 毛发缠绕中空纤维并拉断膜组件！"
+  ],
+  [
+    "^Hidden OPEX Truth: Membrane air scouring eats ~40–50% of total MBR electricity \\(([\\d.]+ kWh/m³) vs\\. 0\\.40 CAS\\)$",
+    "i",
+    "隐性电耗真相：膜擦洗曝气占 MBR 总电耗 40–50%（$1 对比 CAS 0.40）"
+  ],
+  [
+    "^6 mm BAR SCREEN \\(TOO COARSE!\\)$",
+    "i",
+    "6 mm 粗格栅（过粗失效！）"
+  ],
+  [
+    "^⚠ Hair & wet wipes pass → braid fibers!$",
+    "i",
+    "⚠ 毛发湿巾穿透 → 缠绕拉断膜丝！"
+  ],
+  [
+    "^✓ Captures hair, lint & trash before MBR$",
+    "i",
+    "✓ 在进入 MBR 前彻底截留毛发与纤维杂物"
+  ],
+  [
+    "^Flux: (\\d+ LMH) · 1\\.8 NTU \\(Fiber tear!\\)$",
+    "i",
+    "通量：$1 · 1.8 NTU（膜丝断裂！）"
+  ],
+  [
+    "^1\\.8 NTU \\(Fiber tear!\\)$",
+    "i",
+    "1.8 NTU（膜丝断裂！）"
+  ],
+  [
+    "^CIP alarm \\(>45 kPa!\\)$",
+    "i",
+    "CIP 清洗报警（> 45 kPa！）"
+  ],
+  [
+    "^Scour air: (\\d+%) design$",
+    "i",
+    "膜擦洗曝气：设计值 $1"
+  ],
+  [
+    "^FIELD O₂ TRANSFER \\(FOTE\\)$",
+    "i",
+    "实际氧转移效率（FOTE）"
+  ],
+  [
+    "^VFD Locked 2\\.0 mg/L$",
+    "i",
+    "变频器稳控 DO 2.0 mg/L"
+  ],
+  [
+    "^Saves (\\d+%) vs Coarse!$",
+    "i",
+    "相比粗气泡节能 $1！"
+  ],
+  [
+    "^FINE EPDM DISCS \\+ MANUAL VALVES \\(Best CAPEX for Small/Mid Plants · -40% kW\\)$",
+    "i",
+    "微孔 EPDM 曝气盘 + 手动阀（中小型厂低投资优选 · −40% kW）"
+  ],
+  [
+    "^FINE EPDM \\+ VFD \\+ DO PROBE \\(Best for Large 5,000–10,000\\+ m³/d Plants · Saves 52–60%!\\)$",
+    "i",
+    "微孔 EPDM + 变频 VFD + DO 探头（≥5,000 m³/d 大型厂优选 · 节能 52–60%！）"
+  ],
+  [
+    "^FINE EPDM \\+ VFD ROOTS · (\\d+) HZ · (\\d+) kW \\(SAVES (\\d+%)\\!\\)$",
+    "i",
+    "微孔 EPDM + 变频罗茨风机 · $1 Hz · $2 kW（节能 $3！）"
+  ],
+  [
+    "^On large 5,000–10,000\\+ m³/d plants, VFD \\+ optical DO pays back in 1\\.5–2\\.5 yrs — slowing a constant-torque Roots blower linearly \\(P ∝ N\\) down to (\\d+) Hz \\((\\d+) kW\\) at night!$",
+    "i",
+    "在 5,000–10,000+ m³/d 大型污水厂，变频器加荧光法 DO 仪 1.5–2.5 年即可回本——夜间将罗茨风机按 P ∝ N 线性降至 $1 Hz（$2 kW）！"
+  ],
+  [
+    "^EXAM MATH INTUITION LAB$",
+    "i",
+    "水处理考试公式直觉实验室"
+  ],
+  [
+    "^1\\.\\s+1 ft³ = 7\\.48 GALLONS\\s+\\(DETENTION TIME DT = V / Q\\)$",
+    "i",
+    "1.  1 ft³ = 7.48 加仑  （水力停留时间 HRT = V / Q）"
+  ],
+  [
+    "^2\\.\\s+2\\.31 FEET OF WATER = 1 PSI\\s+\\(PUMP HEAD\\)$",
+    "i",
+    "2.  2.31 英尺水柱 = 1 PSI  （水泵扬程）"
+  ],
+  [
+    "^1 ft³ water = 62\\.4 lbs ÷ 144 in² = 0\\.433 PSI / ft$",
+    "i",
+    "1 ft³ 水重 62.4 磅 ÷ 144 in² = 0.433 PSI / ft"
+  ],
+  [
+    "^Metric shortcut: 10\\.2 meters of water column ≈ 1 bar \\(100 kPa\\)\\.$",
+    "i",
+    "公制速算：10.2 米水柱 ≈ 1 bar（100 kPa）。"
+  ],
+  [
+    "^Volume \\(gal\\) = L × W × D \\(ft³\\) × 7\\.48\\s+→\\s+DT = Volume ÷ Flow$",
+    "i",
+    "容积(gal) = 长×宽×深(ft³) × 7.48  →  停留时间 = 容积 ÷ 流量"
+  ],
+  [
+    "^Food entering per day \\(lbs BOD\\)\\s+÷\\s+Microbes living in tank \\(lbs MLVSS\\)\\. Zero new equations!$",
+    "i",
+    "每日进水食料（BOD）÷ 池内活性微生物（MLVSS），本质一目了然！"
+  ],
+  [
+    "^HIGH F/M \\(>0\\.50\\) — YOUNG SLUDGE · BILLOWING WHITE FOAM!$",
+    "i",
+    "高 F/M（> 0.50）— 污泥过嫩 · 翻涌大量白色泡沫！"
+  ],
+  [
+    "^SWEET SPOT \\(0\\.20–0\\.40\\) — CRISP FLOC & CLEAR EFFLUENT!$",
+    "i",
+    "黄金区间（0.20–0.40）— 絮体密实且出水清澈！"
+  ],
+  [
+    "^Effective DT = ([\\d.]+) min$",
+    "i",
+    "有效停留时间 = $1 分钟"
+  ],
+  [
+    "^Influent BOD \\(mg/L\\)\\s*$",
+    "",
+    "进水 BOD (mg/L) "
+  ],
+  [
+    "^Tank MLVSS \\(mg/L\\)\\s*$",
+    "",
+    "池内 MLVSS (mg/L) "
+  ],
+  [
+    "^Old Pin-Floc$",
+    "",
+    "老化针状絮体"
+  ],
+  [
+    "^Young Foam \\(>0\\.5\\)$",
+    "",
+    "年轻污泥白泡 (>0.5)"
+  ],
+  [
+    "^CALCIUM NITRATE SEPTICITY DOSING · FORCE MAIN CONTROL$",
+    "i",
+    "投加硝酸钙抑制腐败 · 压力输水管硫化氢控制"
+  ],
+  [
+    "^Dosing nitrate shifts bacteria to anoxic respiration \\(breathing NO₃⁻ instead of sulfate SO₄²⁻\\), shutting down H₂S formation along long flat mains\\.$",
+    "i",
+    "投加硝酸盐可促使细菌转为缺氧呼吸（利用 NO₃⁻ 替代硫酸盐 SO₄²⁻），从源头阻断长距离平缓管道内的 H₂S 生成。"
+  ],
+  [
+    "^HDPE T-LOCK SHIELDED$",
+    "i",
+    "HDPE T-Lock 内衬防护"
+  ],
+  [
+    "^HDPE T-Lock blocks H₂SO₄$",
+    "i",
+    "HDPE 内衬完全阻隔硫酸"
+  ],
+  [
+    "^Fast v >= 0\\.78 m/s strips slime$",
+    "i",
+    "流速 ≥ 0.78 m/s 冲刷生物黏泥"
+  ],
+  [
+    "^Self-cleansing >= 0\\.70$",
+    "i",
+    "自清流速 ≥ 0.70 m/s"
+  ],
+  [
+    "^Zero concrete loss \\(100 yr\\)$",
+    "i",
+    "混凝土零腐蚀（百年寿命）"
+  ],
+  [
+    "^CRUSHED GRAVEL UNDERDRAIN BLANKET \\(FEEDS FLOOR PRV\\)$",
+    "i",
+    "底部碎石盲沟排水层（连通底板减压阀 PRV）"
+  ],
+  [
+    "^EMPTY FOR MAINTENANCE \\(0%\\)$",
+    "i",
+    "检修放空状态（0%）"
+  ],
+  [
+    "^Extended 1\\.5 m Toe Slab \\+ Thick Ballast Floor$",
+    "i",
+    "外挑 1.5 m 抗浮底板 + 加厚压重底板"
+  ],
+  [
+    "^PRV OPEN · PRESSURE EQUALIZED$",
+    "i",
+    "减压阀开启 · 水压已平衡"
+  ],
+  [
+    "^PRV Open · Zero Net Uplift$",
+    "i",
+    "减压阀开启 · 净浮力归零"
+  ],
+  [
+    "^SAFE \\(Target FS ≥ 1\\.25\\)$",
+    "i",
+    "安全（目标安全系数 FS ≥ 1.25）"
+  ],
+  [
+    "^99% WATER \\(100 m³\\) → ([\\d.]+%) WATER \\(([\\d.]+ m³)\\) = ([\\d.]+×) VOLUME DROP!$",
+    "i",
+    "99% 含水（100 m³）→ $1 含水（$2）= 体积骤减 $3！"
+  ],
+  [
+    "^2\\. HIGH-PRESSURE DEWATERING \\(30% DS\\)$",
+    "i",
+    "2. 高压深度脱水（含固率 30% DS）"
+  ],
+  [
+    "^([\\d.]+%) water · ([\\d.]+) trucks/d$",
+    "i",
+    "$1 含水 · $2 车/天"
+  ],
+  [
+    "^OFF! Colloids stay dispersed$",
+    "i",
+    "关闭！胶体分散无法成团"
+  ],
+  [
+    "^12% DS \\(88% Water\\)$",
+    "i",
+    "12% 干固（88% 含水）"
+  ],
+  [
+    "^Never put a centrifugal pump between Aeration and Clarifier \\(it shreds flocs before settling!\\)\\. Pumping is only valid in EQ \\(inlet\\) or AFTER the clarifier for pressure filters!$",
+    "i",
+    "切勿在曝气池与二沉池之间设置离心泵（叶轮会打碎活性污泥絮体！）。仅允许在调节池进水端或二沉池出水后加压泵送！"
+  ],
+  [
+    "^← BACKWATER SURGE DROWNS WEIRS & OVERTOPS \\+0\\.00m!$",
+    "i",
+    "← 顶托回水淹没出水堰并漫溢 +0.00m 池顶！"
+  ],
+  [
+    "^Backwater washout$",
+    "i",
+    "顶托跑泥"
+  ],
+  [
+    "^FLOC SHEAR!$",
+    "i",
+    "絮体剪碎！"
+  ],
+  [
+    "^BROKEN FLOAT LAYER — OIL SLIPPING TO EFFLUENT!$",
+    "i",
+    "浮渣层破裂 — 油脂穿透进入出水！"
+  ],
+  [
+    "^ERROR: PRESSURIZING RAW FEED EMULSIFIES OIL INTO PERMANENT MILK!$",
+    "i",
+    "错误：直接加压原水会将油脂乳化成难以破乳的乳白液！"
+  ],
+  [
+    "^SILT BUILDUP$",
+    "i",
+    "底部淤积"
+  ],
+  [
+    "^✅ SELF-CLEANSING \\(≥ 0\\.70 m/s\\)$",
+    "i",
+    "✅ 自清流速达标（≥ 0.70 m/s）"
+  ],
+  [
+    "^(\\d+%) CH₄ · ([\\d.,]+) biogas$",
+    "i",
+    "$1 CH₄ · $2 沼气"
+  ],
+  [
+    "^4\\. Methanogenesis → CH₄ \\+ CO₂!$",
+    "i",
+    "4. 产甲烷阶段 → CH₄ + CO₂！"
+  ],
+  [
+    "^← RAS Return Pump \\(TOO SLOW · ANOXIC BUILDUP!\\)$",
+    "i",
+    "← 污泥回流泵 RAS（过慢 · 底部缺氧反硝化！）"
+  ],
+  [
+    "^⚠ BOD SHOCK LOAD · EFF (\\d+ mg/L)$",
+    "i",
+    "⚠ BOD 冲击负荷 · 出水 $1"
+  ],
+  [
+    "^Vol / Area$",
+    "",
+    "容积 / 面积"
+  ],
+  [
+    "^Baffled CT ≥30 min$",
+    "",
+    "折流接触 CT ≥ 30分钟"
+  ],
+  [
+    "^✓ Compliant with (.+?): Eff COD (\\d+) / BOD (\\d+) / TSS (\\d+) / NH₄ ([\\d.]+)$",
+    "i",
+    "✓ 符合 $1：出水 COD $2 / BOD $3 / TSS $4 / NH₄ $5"
+  ],
+  [
     "^SAFE > 0\\.50 m$",
     "i",
     "安全 > 0.50 m"
@@ -3400,11 +4250,6 @@
     "← 实验室首页 · "
   ],
   [
-    "99% WATER \\(100 m³\\) → 80% WATER \\(5 m³\\) = 20× VOLUME DROP!",
-    "gi",
-    "99% 含水 (100 m³) → 80% 含水 (5 m³) = 体积缩减 20×!"
-  ],
-  [
     "99% WATER \\(100 m³\\) → 80% WATER \\(5 m³\\) = 20× VOLUME REDUCTION!",
     "gi",
     "99% 含水 (100 m³) → 80% 含水 (5 m³) = 体积缩减 20×!"
@@ -6545,9 +7390,9 @@
     "模块化 MBR 膜池"
   ],
   [
-    "^Banquet Flow Q:$",
+    "^Banquet Flow Q:\\s*$",
     "g",
-    "宴会峰值水量 Q:"
+    "宴会峰值水量 Q: "
   ],
   [
     "^BANQUET SURGE!$",
@@ -7295,9 +8140,9 @@
     "旁通失效！"
   ],
   [
-    "^Monthly Peak COD:$",
+    "^Monthly Peak COD:\\s*$",
     "",
-    "月度峰值 COD:"
+    "月度峰值 COD: "
   ],
   [
     "Footprint",

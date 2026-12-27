@@ -1,5 +1,855 @@
 [
   [
+    "^5-PHASE TIMELINE \\(([^)]+) CYCLE\\) & BNR PROFILE$",
+    "i",
+    "LÍNEA DE 5 FASES (CICLO $1) Y PERFIL BNR"
+  ],
+  [
+    "^([\\d.]+h) cycle · VER (\\d+%)$",
+    "i",
+    "Ciclo $1 · VER $2"
+  ],
+  [
+    "^NH₄ ([\\d.]+ mg/L) · 1 Basin$",
+    "i",
+    "NH₄ $1 · 1 cuba"
+  ],
+  [
+    "^BWL ([\\d.]+m) \\(Decanter Stop\\)$",
+    "i",
+    "BWL $1 (Parada decantador)"
+  ],
+  [
+    "^SLUDGE BLANKET \\(([\\d.]+m)\\) · BUFFER ΔH = ([−-]?[\\d.]+m)$",
+    "i",
+    "MANTO DE LODOS ($1) · MARGEN ΔH = $2"
+  ],
+  [
+    "^● DO \\(Aerobic React\\)$",
+    "",
+    "● OD (Reacción aerobia)"
+  ],
+  [
+    "^● NO₃-N \\(Denit\\. in Fill\\)$",
+    "",
+    "● NO₃-N (Desnit. en Llenado)"
+  ],
+  [
+    "^Status: CLEAR DECANT · SAFE BUFFER\\s+\\|\\s+Settle (\\d+) min\\s+\\|\\s+SVI (\\d+) mL/g$",
+    "i",
+    "Estado: DECANTACIÓN CLARA · MARGEN SEGURO  |  Sediment. $1 min  |  SVI $2 mL/g"
+  ],
+  [
+    "^Status: DECANTER SLUDGE WASHOUT!\\s+\\|\\s+Settle (\\d+) min\\s+\\|\\s+SVI (\\d+) mL/g$",
+    "i",
+    "Estado: ¡ARRASTRE DE LODOS EN DECANTADOR!  |  Sediment. $1 min  |  SVI $2 mL/g"
+  ],
+  [
+    "^Status: LOW BUFFER · EXTEND SETTLE\\s+\\|\\s+Settle (\\d+) min\\s+\\|\\s+SVI (\\d+) mL/g$",
+    "i",
+    "Estado: MARGEN BAJO · PROLONGAR SEDIMENTACIÓN  |  Sediment. $1 min  |  SVI $2 mL/g"
+  ],
+  [
+    "^VER = \\(TWL − BWL\\)/TWL = (\\d+%)\\s+\\|\\s+Clearance ΔH = BWL − Z_blanket = ([−-]?[\\d.]+ m) \\(Target ≥ 0\\.50 m\\)\\s+\\|\\s+Anoxic Fill = Free Denitrification$",
+    "i",
+    "VER = (TWL − BWL)/TWL = $1  |  Margen ΔH = BWL − Z_lodo = $2 (Meta ≥ 0,50 m)  |  Llenado anóxico = Desnitrificación gratuita"
+  ],
+  [
+    "^FILL$",
+    "",
+    "LLENADO"
+  ],
+  [
+    "^REACT$",
+    "",
+    "REACCIÓN"
+  ],
+  [
+    "^SETTLE$",
+    "",
+    "SEDIM."
+  ],
+  [
+    "^DECANT$",
+    "",
+    "DECANT."
+  ],
+  [
+    "^IDLE$",
+    "",
+    "REPOSO"
+  ],
+  [
+    "^(\\d+) min$",
+    "",
+    "$1 min"
+  ],
+  [
+    "^SAFE 0\\.10–0\\.30$",
+    "i",
+    "Seguro 0,10–0,30"
+  ],
+  [
+    "^ALARM · 3–5d LEAD$",
+    "i",
+    "Alerta · 3–5 d antes"
+  ],
+  [
+    "^VS 75% → ([\\d.]+%) \\(Ash fixed\\)$",
+    "i",
+    "SV 75% → $1 (Ceniza fija)"
+  ],
+  [
+    "^BIOGAS: (\\d+%) CH₄ · (\\d+%) CO₂$",
+    "i",
+    "BIOGÁS: $1 CH₄ · $2 CO₂"
+  ],
+  [
+    "^CHP GEN$",
+    "",
+    "COGEN. CHP"
+  ],
+  [
+    "^HEAT LOOP$",
+    "",
+    "CALEFACCIÓN"
+  ],
+  [
+    "^Day 1$",
+    "",
+    "Día 1"
+  ],
+  [
+    "^Day 4 \\(VA/Alk Alarm!\\)$",
+    "",
+    "Día 4 (¡Alarma VA/Alc!)"
+  ],
+  [
+    "^Day 7$",
+    "",
+    "Día 7"
+  ],
+  [
+    "^25% ASH$",
+    "",
+    "25% CENIZA"
+  ],
+  [
+    "^25 kg FIXED$",
+    "",
+    "25 kg FIJO"
+  ],
+  [
+    "^([\\d.]+%) VS LEFT$",
+    "i",
+    "Queda $1 SV"
+  ],
+  [
+    "^→ BIOGAS \\(([\\d.]+%) VSR!\\)$",
+    "i",
+    "→ BIOGÁS ($1 VSR!)"
+  ],
+  [
+    "^Status: HEALTHY METHANOGENESIS\\s+\\|\\s+Wrong Simple Math = ([\\d.]+%) vs True Van Kleeck = ([\\d.]+%)$",
+    "i",
+    "Estado: METANOGÉNESIS SANA  |  Resta simple errónea = $1 vs Van Kleeck real = $2"
+  ],
+  [
+    "^Status: EARLY ALARM · VA/ALK > 0\\.30\\s+\\|\\s+Wrong Simple Math = ([\\d.]+%) vs True Van Kleeck = ([\\d.]+%)$",
+    "i",
+    "Estado: ALERTA TEMPRANA · VA/ALC > 0,30  |  Resta simple errónea = $1 vs Van Kleeck real = $2"
+  ],
+  [
+    "^Status: SOUR DIGESTER CRASH!\\s+\\|\\s+Wrong Simple Math = ([\\d.]+%) vs True Van Kleeck = ([\\d.]+%)$",
+    "i",
+    "Estado: ¡COLAPSO ÁCIDO DEL DIGESTOR!  |  Resta simple errónea = $1 vs Van Kleeck real = $2"
+  ],
+  [
+    "^Status: 42–48°C DEAD-ZONE DIP\\s+\\|\\s+Wrong Simple Math = ([\\d.]+%) vs True Van Kleeck = ([\\d.]+%)$",
+    "i",
+    "Estado: ZONA MUERTA TÉRMICA 42–48°C  |  Resta simple errónea = $1 vs Van Kleeck real = $2"
+  ],
+  [
+    "^VSR = \\(VS_in − VS_out\\) / \\(VS_in − VS_in·VS_out\\) = ([\\d.]+%)\\s+\\|\\s+VA/Alk = ([\\d.]+) \\(Safe 0\\.10–0\\.30 · Sour > 0\\.50\\)\\s+\\|\\s+0\\.90 m³ Biogas/kg VS$",
+    "i",
+    "VSR = (SV_ent − SV_sal)/(SV_ent − SV_ent·SV_sal) = $1  |  VA/Alc = $2 (Seguro 0,10–0,30 · Ácido > 0,50)  |  0,90 m³ Biogás/kg SV"
+  ],
+  [
+    "^Recovery (\\d+%) · β = ([\\d.]+)$",
+    "i",
+    "Recuperación $1 · β = $2"
+  ],
+  [
+    "^Limit (\\d+ mg/L) \\(SOLUBLE\\)$",
+    "i",
+    "Límite $1 (Soluble)"
+  ],
+  [
+    "^Limit (\\d+ mg/L) \\(SCALING!\\)$",
+    "i",
+    "Límite $1 (¡INCRUSTACIÓN!)"
+  ],
+  [
+    "^→ FEED: ([\\d.,]+ mg/L) · ([\\d.]+ bar)$",
+    "i",
+    "→ ALIMENTACIÓN: $1 · $2"
+  ],
+  [
+    "^BRINE OUT \\((\\d+%)\\): ([\\d.,]+ mg/L) →$",
+    "i",
+    "RECHAZO ($1): $2 →"
+  ],
+  [
+    "^CLEAN PERMEATE COLLECTOR \\(([\\d.,]+ mg/L) TDS · (\\d+%) FLOW\\)$",
+    "i",
+    "COLECTOR DE PERMEADO LIMPIO ($1 TDS · $2 CAUDAL)"
+  ],
+  [
+    "^CIP FLUSH LOOP \\(ACID pH 2\\.5 → ALKALI pH 11\\.5\\)$",
+    "i",
+    "CIRCUITO CIP (ÁCIDO pH 2,5 → ÁLCALI pH 11,5)"
+  ],
+  [
+    "^SiO₂ Limit \\((\\d+ mg/L) @ ([\\d.]+ mg/L) AS\\)$",
+    "i",
+    "Límite SiO₂ ($1 a $2 antiinc.)"
+  ],
+  [
+    "^CF = 1/\\(1 − R\\) = ([\\d.]+×)\\s+\\|\\s+Wall Conc\\. = CF · β · C_feed \\(([\\d.,]+ mg/L)\\)\\s+\\|\\s+CIP Trigger: ΔP \\+15% or Flow −10%$",
+    "i",
+    "CF = 1/(1−R) = $1  |  Conc. pared = CF·β·C_alim ($2)  |  Disparo CIP: ΔP +15% o Caudal −10%"
+  ],
+  [
+    "^PHASE 0 COMMISSIONING · (\\d+ m³) POTABLE FILL & FLUSH SLUG BEFORE RECLAIMED TIE-IN$",
+    "i",
+    "PUESTA EN MARCHA FASE 0 · $1 DE AGUA POTABLE PARA LLENADO Y PURGA PREVIA"
+  ],
+  [
+    "^1\\. MAKEUP & BLOWDOWN vs\\. CYCLES \\(Evap = 200 m³/d\\)$",
+    "i",
+    "1. APORTE Y PURGA vs. CICLOS (Evap = 200 m³/d)"
+  ],
+  [
+    "^2\\. WHERE ALL 4 CHEMISTRY LIMITS BITE \\(% OF CEILING\\)$",
+    "i",
+    "2. LÍMITES QUÍMICOS CRÍTICOS (% DEL TECHO)"
+  ],
+  [
+    "^CYCLES TRADE-OFF: MAKEUP & BLOWDOWN vs\\. WHERE 4 LIMITS BITE \\((.+)\\)$",
+    "i",
+    "COMPROMISO DE CICLOS: APORTE/PURGA vs. 4 LÍMITES ($1)"
+  ],
+  [
+    "^SAFE OPERATION: (\\d+) mg/L SiO₂ \\(<150\\) · (\\d+) mg/L CaCO₃ · ZERO SCALE!$",
+    "i",
+    "OPERACIÓN SEGURA: $1 mg/L SiO₂ (<150) · $2 mg/L CaCO₃ · ¡CERO INCRUSTACIÓN!"
+  ],
+  [
+    "^⚠ 100% LIMIT CEILING \\(SCALING / Cu CORROSION ZONE\\)$",
+    "i",
+    "⚠ TECHO 100% (ZONA DE INCRUSTACIÓN / CORROSIÓN DE Cu)"
+  ],
+  [
+    "^⚠ REJECT / BRINE: (\\d+%) \\(~(\\d+) m³/d\\)$",
+    "i",
+    "⚠ RECHAZO / SALMUERA: $1 (~$2 m³/d)"
+  ],
+  [
+    "^DECK SKID: P-TRIM \\+ UF \\+ SPLIT RO$",
+    "i",
+    "SKID: CORTE P + UF + RO PARCIAL"
+  ],
+  [
+    "^LOW-SILICA SKID: P-TRIM \\+ UF \\+ Na⁺ IX$",
+    "i",
+    "SKID BAJA SÍLICE: CORTE P + UF + INTERCAMBIO Na⁺"
+  ],
+  [
+    "^UF SKID ONLY \\(0\\.02 μm PORES\\)$",
+    "i",
+    "SOLO SKID UF (POROS 0,02 μm)"
+  ],
+  [
+    "^STAGED CAMPUS WATER DEMAND TIMELINE \\(POTABLE PRE-OPS SPIKES vs\\. RECLAIMED STEADY-STATE\\)$",
+    "i",
+    "DEMANDA DE AGUA POR FASES (PICOS POTABLES PRE-OPS vs. REÚSO ESTABLE)"
+  ],
+  [
+    "^Staged ~10–12 MW Building Loop \\((\\d+ m³) hold-up\\) · Commissioning Slug = (\\d+ m³) \\(~[^)]+\\) BEFORE Steady Ops!$",
+    "i",
+    "Circuito edificio ~10–12 MW (volumen $1) · Pico inicial de $2 ANTES de operar en régimen!"
+  ],
+  [
+    "^1\\. Reclaimed Pipe Lag: Reserve temp potable / hydrant supply for Phase 0 fill & flush\\.$",
+    "i",
+    "1. Retraso red reúso: Reservar agua potable temporal para llenado y purga de Fase 0."
+  ],
+  [
+    "^2\\. Flush Disposal Permit: Dechlorinate & permit high-flow flush discharge separately from brine\\.$",
+    "i",
+    "2. Permiso de descarga: Declorar y tramitar permiso de purga separado de la salmuera."
+  ],
+  [
+    "^3\\. Copper & Steel Passivation: Passivate on clean fill; keep NH₃-N < 5 mg/L to prevent Cu SCC\\.$",
+    "i",
+    "3. Pasivación Cu y acero: Pasivar con agua limpia; mantener NH₃-N < 5 mg/L contra corrosión."
+  ],
+  [
+    "^4\\. Switch-Over Gate: Tie in reclaimed UF \\+ Split RO skid only after flush clears TSS < 5 mg/L\\.$",
+    "i",
+    "4. Puerta de cambio: Conectar skid UF + RO solo tras alcanzar TSS < 5 mg/L en la purga."
+  ],
+  [
+    "^• First Chemistry Limit to Bite: ([^@]+) @ ([\\d.]+×) COC$",
+    "i",
+    "• Primer límite químico crítico: $1 a $2 ciclos"
+  ],
+  [
+    "^• Flush \\+ First Fill Slug \\(3\\.5× V_loop\\): (\\d+ m³) \\(~[^)]+\\)$",
+    "i",
+    "• Volumen total purga + primer llenado (3,5× V): $1"
+  ],
+  [
+    "^• Loop Hold-Up \\(Basins \\+ Headers \\+ HX\\): (\\d+ m³) \\(~[^)]+\\)$",
+    "i",
+    "• Volumen del circuito (Balsas + Colectores + Intercambiador): $1"
+  ],
+  [
+    "^• Steady Reclaimed @ ([\\d.]+×) COC: (\\d+) m³/d \\(Blowdown (\\d+) m³/d\\)$",
+    "i",
+    "• Régimen estable a $1 ciclos: $2 m³/d (Purga $3 m³/d)"
+  ],
+  [
+    "^• Hardness: (\\d+) × ([\\d.]+) = (\\d+) mg/L CaCO₃$",
+    "i",
+    "• Dureza: $1 × $2 = $3 mg/L CaCO₃"
+  ],
+  [
+    "^• Holds Silt Density Index \\(SDI\\) < 3 so RO does not foul$",
+    "i",
+    "• Mantiene el índice SDI < 3 para evitar ensuciamiento en RO"
+  ],
+  [
+    "^• Removes 99\\.99% bacteria, colloids & turbidity \\(<0\\.2 NTU\\)$",
+    "i",
+    "• Elimina 99,99% de bacterias, coloides y turbidez (< 0,2 NTU)"
+  ],
+  [
+    "^Hardness: (\\d+) / (\\d+) mg/L$",
+    "i",
+    "Dureza: $1 / $2 mg/L"
+  ],
+  [
+    "^Hardness:>(.+)$",
+    "i",
+    "Dureza: >$1"
+  ],
+  [
+    "^Blowdown: (\\d+) m³/d \\((-\\d+% vs \\d+×)\\)$",
+    "i",
+    "Purga: $1 m³/d ($2)"
+  ],
+  [
+    "^Blowdown: (\\d+) m³/d$",
+    "i",
+    "Purga: $1 m³/d"
+  ],
+  [
+    "^\\+Tower Blowdown$",
+    "i",
+    "+ Purga de torre"
+  ],
+  [
+    "^2× Pressurized Sand Filters \\(<2 NTU\\)$",
+    "i",
+    "2× Filtros de arena a presión (< 2 NTU)"
+  ],
+  [
+    "^Blocks turbidity — ions slip straight through!$",
+    "i",
+    "Bloquea turbidez — ¡los iones pasan directo!"
+  ],
+  [
+    "^Removes 90% Ca²⁺/Mg²⁺ · Low Reject$",
+    "i",
+    "Elimina 90% Ca²⁺/Mg²⁺ · Bajo rechazo"
+  ],
+  [
+    "^90% Hardness Cut$",
+    "i",
+    "−90% Dureza"
+  ],
+  [
+    "^96–98% Salt & SiO₂ Cut$",
+    "i",
+    "−96–98% Sales y SiO₂"
+  ],
+  [
+    "^SDI < 3 Only$",
+    "i",
+    "Solo SDI < 3"
+  ],
+  [
+    "^HARDNESS & PO₄-P$",
+    "i",
+    "DUREZA Y PO₄-P"
+  ],
+  [
+    "^PRE-OPS vs\\. STEADY WATER BUDGET$",
+    "i",
+    "BALANCE PRE-OPS vs. RÉGIMEN"
+  ],
+  [
+    "^PHASE 0A: Hydro-Test & 2\\.5× Flush$",
+    "i",
+    "FASE 0A: Prueba hidro y purga 2,5×"
+  ],
+  [
+    "^PHASE 0B: First Fill \\+ Passivate$",
+    "i",
+    "FASE 0B: Primer llenado y pasivación"
+  ],
+  [
+    "^PHASE 1: Bldg 1 @ ([\\d.]+×) COC$",
+    "i",
+    "FASE 1: Edif. 1 a $1 ciclos"
+  ],
+  [
+    "^PHASE 2: Bldg 2 Staged Fill\\+Flush$",
+    "i",
+    "FASE 2: Edif. 2 llenado+purga"
+  ],
+  [
+    "^POTABLE / PERMEATE$",
+    "i",
+    "POTABLE / PERMEADO"
+  ],
+  [
+    "^Reclaimed pipe NOT built yet!$",
+    "i",
+    "¡Red de reúso aún sin construir!"
+  ],
+  [
+    "^Protect new Cu/steel tubes$",
+    "i",
+    "Protege tubos nuevos de Cu/acero"
+  ],
+  [
+    "^Side-stream tapped BEFORE Ca\\(OCl\\)₂$",
+    "i",
+    "Derivación ANTES de Ca(OCl)₂"
+  ],
+  [
+    "^→ Existing Landscape Irrigation Line$",
+    "i",
+    "→ Línea existente de riego paisajístico"
+  ],
+  [
+    "^RO BRINE$",
+    "i",
+    "SALMUERA RO"
+  ],
+  [
+    "^DISPOSAL$",
+    "i",
+    "DESCARGA"
+  ],
+  [
+    "^PERMIT GATE$",
+    "i",
+    "CONTROL PERMISO"
+  ],
+  [
+    "^TDS / Sewer Cap$",
+    "i",
+    "Tope TDS / Alcantarilla"
+  ],
+  [
+    "^SEPTIC \\(27h HRT\\) \\+ GREASE TRAP \\(3\\.2h\\) → PROTECTS FINE-BUBBLE DIFFUSERS$",
+    "i",
+    "FOSA SÉPTICA (27h) + TRAMPA GRASAS (3,2h) → PROTEGE DIFUSORES FINOS"
+  ],
+  [
+    "^SUBMERGED SLOT \\(500×400 mm\\)$",
+    "i",
+    "RANURA SUMERGIDA (500×400 mm)"
+  ],
+  [
+    "^TOP OVERFLOW SKIMS GREASE →$",
+    "i",
+    "REBOSE SUPERIOR ARRASTRA GRASA →"
+  ],
+  [
+    "^OIL & SCUM ESCAPE$",
+    "i",
+    "FUGA DE ACEITE Y ESPUMA"
+  ],
+  [
+    "^88% CARRIED OVER!$",
+    "i",
+    "¡88% ARRASTRADO!"
+  ],
+  [
+    "^DIFFUSER FOULING$",
+    "i",
+    "OBSTRUCCIÓN DIFUSORES"
+  ],
+  [
+    "^SEVERE WAX CLOG$",
+    "i",
+    "TAPONAMIENTO SEVERO"
+  ],
+  [
+    "^POWER USED$",
+    "i",
+    "ENERGÍA USADA"
+  ],
+  [
+    "^POWER REQUIRED$",
+    "i",
+    "ENERGÍA REQUERIDA"
+  ],
+  [
+    "^0 kWh \\(BAD DESIGN\\)$",
+    "i",
+    "0 kWh (MAL DISEÑO)"
+  ],
+  [
+    "^0\\.0 kWh GRAVITY$",
+    "i",
+    "0,0 kWh GRAVEDAD"
+  ],
+  [
+    "^SCUM & FOG TRAPPED$",
+    "i",
+    "GRASAS RETENIDAS"
+  ],
+  [
+    "^SLOT ELEVATION$",
+    "i",
+    "COTA DE RANURA"
+  ],
+  [
+    "^CRITICAL FLUX EXCEEDED \\((\\d+ LMH)\\) → TMP SPIKES TO (\\d+ kPa)!$",
+    "i",
+    "¡FLUJO CRÍTICO SUPERADO ($1) → TMP SE DISPARA A $2!"
+  ],
+  [
+    "^NO 2 mm FINE SCREEN → HAIR BRAIDS AROUND FIBERS & SNAPS CASSETTES!$",
+    "i",
+    "SIN TAMIZ FINO DE 2 mm → ¡EL CABELLO ENREDA Y ROMPE LAS FIBRAS!"
+  ],
+  [
+    "^Hidden OPEX Truth: Membrane air scouring eats ~40–50% of total MBR electricity \\(([\\d.]+ kWh/m³) vs\\. 0\\.40 CAS\\)$",
+    "i",
+    "OPEX oculto: El aire de lavado consume ~40–50% de la energía MBR ($1 vs. 0,40 CAS)"
+  ],
+  [
+    "^6 mm BAR SCREEN \\(TOO COARSE!\\)$",
+    "i",
+    "REJA 6 mm (¡MUY GRUESA!)"
+  ],
+  [
+    "^⚠ Hair & wet wipes pass → braid fibers!$",
+    "i",
+    "⚠ ¡Pasan cabellos y toallitas → enredan fibras!"
+  ],
+  [
+    "^✓ Captures hair, lint & trash before MBR$",
+    "i",
+    "✓ Retiene cabello, fibras y sólidos antes del MBR"
+  ],
+  [
+    "^Flux: (\\d+ LMH) · 1\\.8 NTU \\(Fiber tear!\\)$",
+    "i",
+    "Flujo: $1 · 1,8 NTU (¡Rotura de fibra!)"
+  ],
+  [
+    "^1\\.8 NTU \\(Fiber tear!\\)$",
+    "i",
+    "1,8 NTU (¡Rotura de fibra!)"
+  ],
+  [
+    "^CIP alarm \\(>45 kPa!\\)$",
+    "i",
+    "Alarma CIP (> 45 kPa!)"
+  ],
+  [
+    "^Scour air: (\\d+%) design$",
+    "i",
+    "Aire de lavado: $1 diseño"
+  ],
+  [
+    "^FIELD O₂ TRANSFER \\(FOTE\\)$",
+    "i",
+    "TRANSFERENCIA O₂ EN CAMPO (FOTE)"
+  ],
+  [
+    "^VFD Locked 2\\.0 mg/L$",
+    "i",
+    "VFD fijo en 2,0 mg/L"
+  ],
+  [
+    "^Saves (\\d+%) vs Coarse!$",
+    "i",
+    "¡Ahorra $1 frente a burbuja gruesa!"
+  ],
+  [
+    "^FINE EPDM DISCS \\+ MANUAL VALVES \\(Best CAPEX for Small/Mid Plants · -40% kW\\)$",
+    "i",
+    "DISCOS EPDM FINOS + VÁLVULAS MANUALES (Óptimo CAPEX planta pequeña/media · −40% kW)"
+  ],
+  [
+    "^FINE EPDM \\+ VFD \\+ DO PROBE \\(Best for Large 5,000–10,000\\+ m³/d Plants · Saves 52–60%!\\)$",
+    "i",
+    "EPDM FINO + VFD + SONDA OD (Óptimo en plantas ≥ 5.000 m³/d · ¡Ahorra 52–60%!)"
+  ],
+  [
+    "^FINE EPDM \\+ VFD ROOTS · (\\d+) HZ · (\\d+) kW \\(SAVES (\\d+%)\\!\\)$",
+    "i",
+    "EPDM FINO + ROOTS VFD · $1 HZ · $2 kW (¡AHORRA $3!)"
+  ],
+  [
+    "^On large 5,000–10,000\\+ m³/d plants, VFD \\+ optical DO pays back in 1\\.5–2\\.5 yrs — slowing a constant-torque Roots blower linearly \\(P ∝ N\\) down to (\\d+) Hz \\((\\d+) kW\\) at night!$",
+    "i",
+    "En plantas de 5.000–10.000+ m³/d, VFD + sonda OD óptica se amortiza en 1,5–2,5 años al bajar el soplador Roots linealmente (P ∝ N) a $1 Hz ($2 kW) de noche."
+  ],
+  [
+    "^EXAM MATH INTUITION LAB$",
+    "i",
+    "LABORATORIO INTUITIVO DE CÁLCULO DE EXAMEN"
+  ],
+  [
+    "^1\\.\\s+1 ft³ = 7\\.48 GALLONS\\s+\\(DETENTION TIME DT = V / Q\\)$",
+    "i",
+    "1.  1 ft³ = 7,48 GALONES  (TIEMPO DE RETENCIÓN TRH = V / Q)"
+  ],
+  [
+    "^2\\.\\s+2\\.31 FEET OF WATER = 1 PSI\\s+\\(PUMP HEAD\\)$",
+    "i",
+    "2.  2,31 PIES DE AGUA = 1 PSI  (ALTURA DE BOMBEO)"
+  ],
+  [
+    "^1 ft³ water = 62\\.4 lbs ÷ 144 in² = 0\\.433 PSI / ft$",
+    "i",
+    "1 ft³ agua = 62,4 lbs ÷ 144 in² = 0,433 PSI / ft"
+  ],
+  [
+    "^Metric shortcut: 10\\.2 meters of water column ≈ 1 bar \\(100 kPa\\)\\.$",
+    "i",
+    "Atajo métrico: 10,2 metros de columna de agua ≈ 1 bar (100 kPa)."
+  ],
+  [
+    "^Volume \\(gal\\) = L × W × D \\(ft³\\) × 7\\.48\\s+→\\s+DT = Volume ÷ Flow$",
+    "i",
+    "Volumen (gal) = L × A × P (ft³) × 7,48  →  TRH = Volumen ÷ Caudal"
+  ],
+  [
+    "^Food entering per day \\(lbs BOD\\)\\s+÷\\s+Microbes living in tank \\(lbs MLVSS\\)\\. Zero new equations!$",
+    "i",
+    "Alimento diario (lbs DBO)  ÷  Microbios en el tanque (lbs MLVSS). ¡Sin ecuaciones nuevas!"
+  ],
+  [
+    "^HIGH F/M \\(>0\\.50\\) — YOUNG SLUDGE · BILLOWING WHITE FOAM!$",
+    "i",
+    "F/M ALTA (> 0,50) — LODO JOVEN · ¡ESPUMA BLANCA ESPONJOSA!"
+  ],
+  [
+    "^SWEET SPOT \\(0\\.20–0\\.40\\) — CRISP FLOC & CLEAR EFFLUENT!$",
+    "i",
+    "ZONA ÓPTIMA (0,20–0,40) — ¡FLÓCULO DENSO Y EFLUENTE CLARO!"
+  ],
+  [
+    "^Effective DT = ([\\d.]+) min$",
+    "i",
+    "TRH efectivo = $1 min"
+  ],
+  [
+    "^Influent BOD \\(mg/L\\)\\s*$",
+    "",
+    "DBO afluente (mg/L) "
+  ],
+  [
+    "^Tank MLVSS \\(mg/L\\)\\s*$",
+    "",
+    "MLVSS en tanque (mg/L) "
+  ],
+  [
+    "^Old Pin-Floc$",
+    "",
+    "Lodo viejo (Pin-Floc)"
+  ],
+  [
+    "^Young Foam \\(>0\\.5\\)$",
+    "",
+    "Espuma joven (>0,5)"
+  ],
+  [
+    "^CALCIUM NITRATE SEPTICITY DOSING · FORCE MAIN CONTROL$",
+    "i",
+    "DOSIFICACIÓN DE NITRATO DE CALCIO · CONTROL EN IMPULSIÓN"
+  ],
+  [
+    "^Dosing nitrate shifts bacteria to anoxic respiration \\(breathing NO₃⁻ instead of sulfate SO₄²⁻\\), shutting down H₂S formation along long flat mains\\.$",
+    "i",
+    "Dosificar nitrato cambia las bacterias a respiración anóxica (usando NO₃⁻ en vez de sulfato SO₄²⁻), bloqueando la formación de H₂S en colectores largos."
+  ],
+  [
+    "^HDPE T-LOCK SHIELDED$",
+    "i",
+    "REVESTIDO HDPE T-LOCK"
+  ],
+  [
+    "^HDPE T-Lock blocks H₂SO₄$",
+    "i",
+    "HDPE T-Lock bloquea H₂SO₄"
+  ],
+  [
+    "^Fast v >= 0\\.78 m/s strips slime$",
+    "i",
+    "Velocidad ≥ 0,78 m/s limpia biopelícula"
+  ],
+  [
+    "^Self-cleansing >= 0\\.70$",
+    "i",
+    "Autolimpieza ≥ 0,70 m/s"
+  ],
+  [
+    "^Zero concrete loss \\(100 yr\\)$",
+    "i",
+    "Cero pérdida de hormigón (100 años)"
+  ],
+  [
+    "^CRUSHED GRAVEL UNDERDRAIN BLANKET \\(FEEDS FLOOR PRV\\)$",
+    "i",
+    "CAPA DE GRAVA DRENANTE (ALIMENTA VÁLVULA PRV DE FONDO)"
+  ],
+  [
+    "^EMPTY FOR MAINTENANCE \\(0%\\)$",
+    "i",
+    "VACÍO POR MANTENIMIENTO (0%)"
+  ],
+  [
+    "^Extended 1\\.5 m Toe Slab \\+ Thick Ballast Floor$",
+    "i",
+    "Zarpa extendida 1,5 m + Losa de lastre gruesa"
+  ],
+  [
+    "^PRV OPEN · PRESSURE EQUALIZED$",
+    "i",
+    "PRV ABIERTA · PRESIÓN EQUILIBRADA"
+  ],
+  [
+    "^PRV Open · Zero Net Uplift$",
+    "i",
+    "PRV abierta · Empuje neto cero"
+  ],
+  [
+    "^SAFE \\(Target FS ≥ 1\\.25\\)$",
+    "i",
+    "SEGURO (Meta FS ≥ 1,25)"
+  ],
+  [
+    "^99% WATER \\(100 m³\\) → ([\\d.]+%) WATER \\(([\\d.]+ m³)\\) = ([\\d.]+×) VOLUME DROP!$",
+    "i",
+    "99% AGUA (100 m³) → $1 AGUA ($2) = ¡REDUCCIÓN $3!"
+  ],
+  [
+    "^2\\. HIGH-PRESSURE DEWATERING \\(30% DS\\)$",
+    "i",
+    "2. DESHIDRATACIÓN ALTA PRESIÓN (30% MS)"
+  ],
+  [
+    "^([\\d.]+%) water · ([\\d.]+) trucks/d$",
+    "i",
+    "$1 agua · $2 camiones/d"
+  ],
+  [
+    "^OFF! Colloids stay dispersed$",
+    "i",
+    "¡APAGADO! Coloides siguen dispersos"
+  ],
+  [
+    "^12% DS \\(88% Water\\)$",
+    "i",
+    "12% MS (88% agua)"
+  ],
+  [
+    "^Never put a centrifugal pump between Aeration and Clarifier \\(it shreds flocs before settling!\\)\\. Pumping is only valid in EQ \\(inlet\\) or AFTER the clarifier for pressure filters!$",
+    "i",
+    "Nunca instales una bomba centrífuga entre Aireación y Clarificador (destruye los flóculos). Solo bombea en ecualización o DESPUÉS del clarificador."
+  ],
+  [
+    "^← BACKWATER SURGE DROWNS WEIRS & OVERTOPS \\+0\\.00m!$",
+    "i",
+    "← ¡REMOLINO DE REMANSO ANEGA VERTEDEROS Y REBOSA +0,00 m!"
+  ],
+  [
+    "^Backwater washout$",
+    "i",
+    "Lavado por remanso"
+  ],
+  [
+    "^FLOC SHEAR!$",
+    "i",
+    "¡CIZALLA DE FLÓCULOS!"
+  ],
+  [
+    "^BROKEN FLOAT LAYER — OIL SLIPPING TO EFFLUENT!$",
+    "i",
+    "CAPA FLOTANTE ROTA — ¡ACEITE PASA AL EFLUENTE!"
+  ],
+  [
+    "^ERROR: PRESSURIZING RAW FEED EMULSIFIES OIL INTO PERMANENT MILK!$",
+    "i",
+    "ERROR: ¡PRESURIZAR EL AGUA CRUDA EMULSIONA EL ACEITE EN LECHE PERMANENTE!"
+  ],
+  [
+    "^SILT BUILDUP$",
+    "i",
+    "ACUMULACIÓN DE SEDIMENTO"
+  ],
+  [
+    "^✅ SELF-CLEANSING \\(≥ 0\\.70 m/s\\)$",
+    "i",
+    "✅ AUTOLIMPIEZA (≥ 0,70 m/s)"
+  ],
+  [
+    "^(\\d+%) CH₄ · ([\\d.,]+) biogas$",
+    "i",
+    "$1 CH₄ · $2 biogás"
+  ],
+  [
+    "^4\\. Methanogenesis → CH₄ \\+ CO₂!$",
+    "i",
+    "4. Metanogénesis → CH₄ + CO₂!"
+  ],
+  [
+    "^← RAS Return Pump \\(TOO SLOW · ANOXIC BUILDUP!\\)$",
+    "i",
+    "← Bomba RAS (¡MUY LENTA · ACUMULACIÓN ANÓXICA!)"
+  ],
+  [
+    "^⚠ BOD SHOCK LOAD · EFF (\\d+ mg/L)$",
+    "i",
+    "⚠ CHOQUE DE DBO · EFLUENTE $1"
+  ],
+  [
+    "^Vol / Area$",
+    "",
+    "Vol. / Área"
+  ],
+  [
+    "^Baffled CT ≥30 min$",
+    "",
+    "CT con bafles ≥ 30 min"
+  ],
+  [
+    "^✓ Compliant with (.+?): Eff COD (\\d+) / BOD (\\d+) / TSS (\\d+) / NH₄ ([\\d.]+)$",
+    "i",
+    "✓ Cumple $1: Efluente DQO $2 / DBO $3 / TSS $4 / NH₄ $5"
+  ],
+  [
     "^SAFE > 0\\.50 m$",
     "i",
     "SEGURO > 0,50 m"
@@ -3400,11 +4250,6 @@
     "← Inicio · "
   ],
   [
-    "99% WATER \\(100 m³\\) → 80% WATER \\(5 m³\\) = 20× VOLUME DROP!",
-    "gi",
-    "99% AGUA (100 m³) → 80% AGUA (5 m³) = ¡20× MENOS VOLUMEN!"
-  ],
-  [
     "99% WATER \\(100 m³\\) → 80% WATER \\(5 m³\\) = 20× VOLUME REDUCTION!",
     "gi",
     "99% AGUA (100 m³) → 80% AGUA (5 m³) = ¡20× MENOS VOLUMEN!"
@@ -6545,9 +7390,9 @@
     "TANQUE MBR MODULAR"
   ],
   [
-    "^Banquet Flow Q:$",
+    "^Banquet Flow Q:\\s*$",
     "g",
-    "Caudal pico Q:"
+    "Caudal pico Q: "
   ],
   [
     "^BANQUET SURGE!$",
@@ -7295,9 +8140,9 @@
     "¡OMITIDO · FALLO!"
   ],
   [
-    "^Monthly Peak COD:$",
+    "^Monthly Peak COD:\\s*$",
     "",
-    "DQO pico mensual:"
+    "DQO pico mensual: "
   ],
   [
     "Footprint",

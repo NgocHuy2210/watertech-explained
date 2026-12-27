@@ -1,5 +1,855 @@
 [
   [
+    "^5-PHASE TIMELINE \\(([^)]+) CYCLE\\) & BNR PROFILE$",
+    "i",
+    "BIỂU ĐỒ 5 PHA (CHU KỲ $1) & ĐƯỜNG CONG KHỬ NITƠ BNR"
+  ],
+  [
+    "^([\\d.]+h) cycle · VER (\\d+%)$",
+    "i",
+    "Chu kỳ $1 · Hệ số xả VER $2"
+  ],
+  [
+    "^NH₄ ([\\d.]+ mg/L) · 1 Basin$",
+    "i",
+    "NH₄ $1 · 1 bể đơn"
+  ],
+  [
+    "^BWL ([\\d.]+m) \\(Decanter Stop\\)$",
+    "i",
+    "Mực thấp BWL $1 (Dừng Decanter)"
+  ],
+  [
+    "^SLUDGE BLANKET \\(([\\d.]+m)\\) · BUFFER ΔH = ([−-]?[\\d.]+m)$",
+    "i",
+    "TẦNG BÙN LẮNG ($1) · ĐỆM NƯỚC TRONG ΔH = $2"
+  ],
+  [
+    "^● DO \\(Aerobic React\\)$",
+    "",
+    "● DO (Sục khí phản ứng)"
+  ],
+  [
+    "^● NO₃-N \\(Denit\\. in Fill\\)$",
+    "",
+    "● NO₃-N (Khử nitrat pha Nạp)"
+  ],
+  [
+    "^Status: CLEAR DECANT · SAFE BUFFER\\s+\\|\\s+Settle (\\d+) min\\s+\\|\\s+SVI (\\d+) mL/g$",
+    "i",
+    "Trạng thái: XẢ NƯỚC TRONG · ĐỆM AN TOÀN  |  Lắng $1 phút  |  SVI $2 mL/g"
+  ],
+  [
+    "^Status: DECANTER SLUDGE WASHOUT!\\s+\\|\\s+Settle (\\d+) min\\s+\\|\\s+SVI (\\d+) mL/g$",
+    "i",
+    "Trạng thái: HÚT TRÔI BÙN DECANTER!  |  Lắng $1 phút  |  SVI $2 mL/g"
+  ],
+  [
+    "^Status: LOW BUFFER · EXTEND SETTLE\\s+\\|\\s+Settle (\\d+) min\\s+\\|\\s+SVI (\\d+) mL/g$",
+    "i",
+    "Trạng thái: ĐỆM THẤP · CẦN TĂNG THỜI GIAN LẮNG  |  Lắng $1 phút  |  SVI $2 mL/g"
+  ],
+  [
+    "^VER = \\(TWL − BWL\\)/TWL = (\\d+%)\\s+\\|\\s+Clearance ΔH = BWL − Z_blanket = ([−-]?[\\d.]+ m) \\(Target ≥ 0\\.50 m\\)\\s+\\|\\s+Anoxic Fill = Free Denitrification$",
+    "i",
+    "VER = (TWL − BWL)/TWL = $1  |  Khoảng đệm ΔH = BWL − Z_bùn = $2 (Đạt ≥ 0,50 m)  |  Nạp thiếu khí = Khử Nitơ không tốn cacbon"
+  ],
+  [
+    "^FILL$",
+    "",
+    "NẠP"
+  ],
+  [
+    "^REACT$",
+    "",
+    "PHẢN ỨNG"
+  ],
+  [
+    "^SETTLE$",
+    "",
+    "LẮNG"
+  ],
+  [
+    "^DECANT$",
+    "",
+    "XẢ GẠN"
+  ],
+  [
+    "^IDLE$",
+    "",
+    "NGHỈ"
+  ],
+  [
+    "^(\\d+) min$",
+    "",
+    "$1 phút"
+  ],
+  [
+    "^SAFE 0\\.10–0\\.30$",
+    "i",
+    "An toàn 0,10–0,30"
+  ],
+  [
+    "^ALARM · 3–5d LEAD$",
+    "i",
+    "Báo sớm trước 3–5 ngày"
+  ],
+  [
+    "^VS 75% → ([\\d.]+%) \\(Ash fixed\\)$",
+    "i",
+    "VS 75% → $1 (Tro trơ cố định)"
+  ],
+  [
+    "^BIOGAS: (\\d+%) CH₄ · (\\d+%) CO₂$",
+    "i",
+    "KHÍ BIOGAS: $1 CH₄ · $2 CO₂"
+  ],
+  [
+    "^CHP GEN$",
+    "",
+    "PHÁT ĐIỆN CHP"
+  ],
+  [
+    "^HEAT LOOP$",
+    "",
+    "GIA NHIỆT"
+  ],
+  [
+    "^Day 1$",
+    "",
+    "Ngày 1"
+  ],
+  [
+    "^Day 4 \\(VA/Alk Alarm!\\)$",
+    "",
+    "Ngày 4 (Báo động VA/Kiềm!)"
+  ],
+  [
+    "^Day 7$",
+    "",
+    "Ngày 7"
+  ],
+  [
+    "^25% ASH$",
+    "",
+    "25% TRO"
+  ],
+  [
+    "^25 kg FIXED$",
+    "",
+    "25 kg TRO TRƠ"
+  ],
+  [
+    "^([\\d.]+%) VS LEFT$",
+    "i",
+    "Còn $1 VS"
+  ],
+  [
+    "^→ BIOGAS \\(([\\d.]+%) VSR!\\)$",
+    "i",
+    "→ BIOGAS ($1 VSR!)"
+  ],
+  [
+    "^Status: HEALTHY METHANOGENESIS\\s+\\|\\s+Wrong Simple Math = ([\\d.]+%) vs True Van Kleeck = ([\\d.]+%)$",
+    "i",
+    "Trạng thái: SINH MÊ-TAN ỔN ĐỊNH  |  Trừ đơn giản sai = $1 vs Van Kleeck chuẩn = $2"
+  ],
+  [
+    "^Status: EARLY ALARM · VA/ALK > 0\\.30\\s+\\|\\s+Wrong Simple Math = ([\\d.]+%) vs True Van Kleeck = ([\\d.]+%)$",
+    "i",
+    "Trạng thái: BÁO ĐỘNG SỚM · VA/KIỀM > 0,30  |  Trừ đơn giản sai = $1 vs Van Kleeck chuẩn = $2"
+  ],
+  [
+    "^Status: SOUR DIGESTER CRASH!\\s+\\|\\s+Wrong Simple Math = ([\\d.]+%) vs True Van Kleeck = ([\\d.]+%)$",
+    "i",
+    "Trạng thái: CHUA BỂ & SẬP PHÂN HỦY!  |  Trừ đơn giản sai = $1 vs Van Kleeck chuẩn = $2"
+  ],
+  [
+    "^Status: 42–48°C DEAD-ZONE DIP\\s+\\|\\s+Wrong Simple Math = ([\\d.]+%) vs True Van Kleeck = ([\\d.]+%)$",
+    "i",
+    "Trạng thái: VÙNG CHẾT NHIỆT 42–48°C  |  Trừ đơn giản sai = $1 vs Van Kleeck chuẩn = $2"
+  ],
+  [
+    "^VSR = \\(VS_in − VS_out\\) / \\(VS_in − VS_in·VS_out\\) = ([\\d.]+%)\\s+\\|\\s+VA/Alk = ([\\d.]+) \\(Safe 0\\.10–0\\.30 · Sour > 0\\.50\\)\\s+\\|\\s+0\\.90 m³ Biogas/kg VS$",
+    "i",
+    "VSR = (VS_vào − VS_ra)/(VS_vào − VS_vào·VS_ra) = $1  |  VA/Kiềm = $2 (An toàn 0,10–0,30 · Chua > 0,50)  |  0,90 m³ Biogas/kg VS"
+  ],
+  [
+    "^Recovery (\\d+%) · β = ([\\d.]+)$",
+    "i",
+    "Thu hồi $1 · Phân cực β = $2"
+  ],
+  [
+    "^Limit (\\d+ mg/L) \\(SOLUBLE\\)$",
+    "i",
+    "Ngưỡng $1 (Hòa tan an toàn)"
+  ],
+  [
+    "^Limit (\\d+ mg/L) \\(SCALING!\\)$",
+    "i",
+    "Ngưỡng $1 (ĐÓNG CẶN!)"
+  ],
+  [
+    "^→ FEED: ([\\d.,]+ mg/L) · ([\\d.]+ bar)$",
+    "i",
+    "→ NƯỚC VÀO: $1 · $2"
+  ],
+  [
+    "^BRINE OUT \\((\\d+%)\\): ([\\d.,]+ mg/L) →$",
+    "i",
+    "XẢ ĐẬM ĐẶC ($1): $2 →"
+  ],
+  [
+    "^CLEAN PERMEATE COLLECTOR \\(([\\d.,]+ mg/L) TDS · (\\d+%) FLOW\\)$",
+    "i",
+    "ỐNG GOM NƯỚC SẠCH RO ($1 TDS · $2 LƯU LƯỢNG)"
+  ],
+  [
+    "^CIP FLUSH LOOP \\(ACID pH 2\\.5 → ALKALI pH 11\\.5\\)$",
+    "i",
+    "TUẦN HOÀN RỬA CIP (AXIT pH 2,5 → KIỀM pH 11,5)"
+  ],
+  [
+    "^SiO₂ Limit \\((\\d+ mg/L) @ ([\\d.]+ mg/L) AS\\)$",
+    "i",
+    "Ngưỡng SiO₂ ($1 ở liều $2 chống cặn)"
+  ],
+  [
+    "^CF = 1/\\(1 − R\\) = ([\\d.]+×)\\s+\\|\\s+Wall Conc\\. = CF · β · C_feed \\(([\\d.,]+ mg/L)\\)\\s+\\|\\s+CIP Trigger: ΔP \\+15% or Flow −10%$",
+    "i",
+    "CF = 1/(1−R) = $1  |  Nồng độ sát màng = CF·β·C_vào ($2)  |  Mốc rửa CIP: ΔP +15% hoặc Lưu lượng −10%"
+  ],
+  [
+    "^PHASE 0 COMMISSIONING · (\\d+ m³) POTABLE FILL & FLUSH SLUG BEFORE RECLAIMED TIE-IN$",
+    "i",
+    "CHẠY THỬ PHA 0 · CẦN $1 NƯỚC SẠCH SÚC RỬA & NẠP ĐẦY TRƯỚC KHI ĐẤU NỐI NƯỚC TÁI SỬ DỤNG"
+  ],
+  [
+    "^1\\. MAKEUP & BLOWDOWN vs\\. CYCLES \\(Evap = 200 m³/d\\)$",
+    "i",
+    "1. NƯỚC BÙ & XẢ ĐÁY THEO CHU KỲ CÔ ĐẶC (Bay hơi = 200 m³/ngày)"
+  ],
+  [
+    "^2\\. WHERE ALL 4 CHEMISTRY LIMITS BITE \\(% OF CEILING\\)$",
+    "i",
+    "2. NGƯỠNG CHẠM TRẦN CỦA 4 CHỈ TIÊU HÓA HỌC (% GIỚI HẠN)"
+  ],
+  [
+    "^CYCLES TRADE-OFF: MAKEUP & BLOWDOWN vs\\. WHERE 4 LIMITS BITE \\((.+)\\)$",
+    "i",
+    "ĐÁNH ĐỔI CHU KỲ CÔ ĐẶC: NƯỚC BÙ / XẢ ĐÁY & 4 GIỚI HẠN HÓA HỌC ($1)"
+  ],
+  [
+    "^SAFE OPERATION: (\\d+) mg/L SiO₂ \\(<150\\) · (\\d+) mg/L CaCO₃ · ZERO SCALE!$",
+    "i",
+    "VẬN HÀNH AN TOÀN: $1 mg/L SiO₂ (<150) · $2 mg/L CaCO₃ · KHÔNG CÁU CẶN!"
+  ],
+  [
+    "^⚠ 100% LIMIT CEILING \\(SCALING / Cu CORROSION ZONE\\)$",
+    "i",
+    "⚠ TRẦN GIỚI HẠN 100% (VÙNG CÁU CẶN / ĂN MÒN ĐỒNG Cu)"
+  ],
+  [
+    "^⚠ REJECT / BRINE: (\\d+%) \\(~(\\d+) m³/d\\)$",
+    "i",
+    "⚠ DÒNG THẢI ĐẬM ĐẶC RO: $1 (~$2 m³/ngày)"
+  ],
+  [
+    "^DECK SKID: P-TRIM \\+ UF \\+ SPLIT RO$",
+    "i",
+    "CỤM THIẾT BỊ: KHỬ P + MÀNG UF + RO TÁCH DÒNG"
+  ],
+  [
+    "^LOW-SILICA SKID: P-TRIM \\+ UF \\+ Na⁺ IX$",
+    "i",
+    "CỤM SILICA THẤP: KHỬ P + MÀNG UF + LÀM MỀM Na⁺"
+  ],
+  [
+    "^UF SKID ONLY \\(0\\.02 μm PORES\\)$",
+    "i",
+    "CHỈ DÙNG MÀNG UF (LỖ 0,02 μm)"
+  ],
+  [
+    "^STAGED CAMPUS WATER DEMAND TIMELINE \\(POTABLE PRE-OPS SPIKES vs\\. RECLAIMED STEADY-STATE\\)$",
+    "i",
+    "BIỂU ĐỒ NHU CẦU NƯỚC THEO GIAI ĐOẠN (ĐỈNH SÚC RỬA NƯỚC SẠCH vs. VẬN HÀNH ỔN ĐỊNH)"
+  ],
+  [
+    "^Staged ~10–12 MW Building Loop \\((\\d+ m³) hold-up\\) · Commissioning Slug = (\\d+ m³) \\(~[^)]+\\) BEFORE Steady Ops!$",
+    "i",
+    "Vòng lạnh tòa nhà ~10–12 MW (dung tích $1) · Cần đột biến $2 nước sạch súc rửa TRƯỚC khi vận hành ổn định!"
+  ],
+  [
+    "^1\\. Reclaimed Pipe Lag: Reserve temp potable / hydrant supply for Phase 0 fill & flush\\.$",
+    "i",
+    "1. Độ trễ tuyến nước tái sử dụng: Dự phòng cấp nước sạch/trụ cứu hỏa tạm cho Pha 0."
+  ],
+  [
+    "^2\\. Flush Disposal Permit: Dechlorinate & permit high-flow flush discharge separately from brine\\.$",
+    "i",
+    "2. Phép xả nước súc rửa: Khử clo dư & xin phép xả lưu lượng lớn tách riêng với dòng brine."
+  ],
+  [
+    "^3\\. Copper & Steel Passivation: Passivate on clean fill; keep NH₃-N < 5 mg/L to prevent Cu SCC\\.$",
+    "i",
+    "3. Thụ động hóa đồng & thép: Tạo màng bảo vệ bằng nước sạch; giữ NH₃-N < 5 mg/L chống nứt ăn mòn ống đồng."
+  ],
+  [
+    "^4\\. Switch-Over Gate: Tie in reclaimed UF \\+ Split RO skid only after flush clears TSS < 5 mg/L\\.$",
+    "i",
+    "4. Cổng chuyển nguồn: Chỉ đấu nối cụm UF + RO tách dòng sau khi nước súc rửa đạt TSS < 5 mg/L."
+  ],
+  [
+    "^• First Chemistry Limit to Bite: ([^@]+) @ ([\\d.]+×) COC$",
+    "i",
+    "• Giới hạn hóa học chạm trần đầu tiên: $1 tại chu kỳ $2"
+  ],
+  [
+    "^• Flush \\+ First Fill Slug \\(3\\.5× V_loop\\): (\\d+ m³) \\(~[^)]+\\)$",
+    "i",
+    "• Tổng nước súc rửa + nạp đầy (3,5× V_vòng): $1"
+  ],
+  [
+    "^• Loop Hold-Up \\(Basins \\+ Headers \\+ HX\\): (\\d+ m³) \\(~[^)]+\\)$",
+    "i",
+    "• Dung tích vòng tuần hoàn (Bể + Ống góp + Trao đổi nhiệt): $1"
+  ],
+  [
+    "^• Steady Reclaimed @ ([\\d.]+×) COC: (\\d+) m³/d \\(Blowdown (\\d+) m³/d\\)$",
+    "i",
+    "• Vận hành ổn định tại $1 chu kỳ: $2 m³/ngày (Xả đáy $3 m³/ngày)"
+  ],
+  [
+    "^• Hardness: (\\d+) × ([\\d.]+) = (\\d+) mg/L CaCO₃$",
+    "i",
+    "• Độ cứng: $1 × $2 = $3 mg/L CaCO₃"
+  ],
+  [
+    "^• Holds Silt Density Index \\(SDI\\) < 3 so RO does not foul$",
+    "i",
+    "• Giữ chỉ số mật độ bùn SDI < 3 giúp màng RO không bị tắc"
+  ],
+  [
+    "^• Removes 99\\.99% bacteria, colloids & turbidity \\(<0\\.2 NTU\\)$",
+    "i",
+    "• Loại bỏ 99,99% vi khuẩn, hạt keo & độ đục (< 0,2 NTU)"
+  ],
+  [
+    "^Hardness: (\\d+) / (\\d+) mg/L$",
+    "i",
+    "Độ cứng: $1 / $2 mg/L"
+  ],
+  [
+    "^Hardness:>(.+)$",
+    "i",
+    "Độ cứng: >$1"
+  ],
+  [
+    "^Blowdown: (\\d+) m³/d \\((-\\d+% vs \\d+×)\\)$",
+    "i",
+    "Xả đáy: $1 m³/ngày ($2)"
+  ],
+  [
+    "^Blowdown: (\\d+) m³/d$",
+    "i",
+    "Xả đáy: $1 m³/ngày"
+  ],
+  [
+    "^\\+Tower Blowdown$",
+    "i",
+    "+ Nước xả đáy tháp"
+  ],
+  [
+    "^2× Pressurized Sand Filters \\(<2 NTU\\)$",
+    "i",
+    "2× Bồn lọc cát áp lực (< 2 NTU)"
+  ],
+  [
+    "^Blocks turbidity — ions slip straight through!$",
+    "i",
+    "Chỉ chặn độ đục — ion hòa tan vẫn lọt thẳng qua!"
+  ],
+  [
+    "^Removes 90% Ca²⁺/Mg²⁺ · Low Reject$",
+    "i",
+    "Khử 90% Ca²⁺/Mg²⁺ · Tỷ lệ thải thấp"
+  ],
+  [
+    "^90% Hardness Cut$",
+    "i",
+    "Cắt 90% Độ cứng"
+  ],
+  [
+    "^96–98% Salt & SiO₂ Cut$",
+    "i",
+    "Cắt 96–98% Muối & SiO₂"
+  ],
+  [
+    "^SDI < 3 Only$",
+    "i",
+    "Chỉ đạt SDI < 3"
+  ],
+  [
+    "^HARDNESS & PO₄-P$",
+    "i",
+    "ĐỘ CỨNG & PO₄-P"
+  ],
+  [
+    "^PRE-OPS vs\\. STEADY WATER BUDGET$",
+    "i",
+    "CÂN BẰNG NƯỚC SÚC RỬA vs. VẬN HÀNH"
+  ],
+  [
+    "^PHASE 0A: Hydro-Test & 2\\.5× Flush$",
+    "i",
+    "PHA 0A: Thử áp & Súc rửa 2,5×"
+  ],
+  [
+    "^PHASE 0B: First Fill \\+ Passivate$",
+    "i",
+    "PHA 0B: Nạp đầy đầu & Thụ động hóa"
+  ],
+  [
+    "^PHASE 1: Bldg 1 @ ([\\d.]+×) COC$",
+    "i",
+    "PHA 1: Tòa nhà 1 ở $1 chu kỳ"
+  ],
+  [
+    "^PHASE 2: Bldg 2 Staged Fill\\+Flush$",
+    "i",
+    "PHA 2: Tòa nhà 2 nạp & súc rửa nối tiếp"
+  ],
+  [
+    "^POTABLE / PERMEATE$",
+    "i",
+    "NƯỚC SẠCH / NƯỚC RO"
+  ],
+  [
+    "^Reclaimed pipe NOT built yet!$",
+    "i",
+    "Chưa có đường ống tái sử dụng!"
+  ],
+  [
+    "^Protect new Cu/steel tubes$",
+    "i",
+    "Bảo vệ ống đồng/thép mới"
+  ],
+  [
+    "^Side-stream tapped BEFORE Ca\\(OCl\\)₂$",
+    "i",
+    "Tách nhánh lọc TRƯỚC khi châm Clo"
+  ],
+  [
+    "^→ Existing Landscape Irrigation Line$",
+    "i",
+    "→ Tuyến tưới cây cảnh quan sẵn có"
+  ],
+  [
+    "^RO BRINE$",
+    "i",
+    "NƯỚC THẢI RO"
+  ],
+  [
+    "^DISPOSAL$",
+    "i",
+    "XẢ THẢI"
+  ],
+  [
+    "^PERMIT GATE$",
+    "i",
+    "CỔNG PHÉP XẢ"
+  ],
+  [
+    "^TDS / Sewer Cap$",
+    "i",
+    "Giới hạn TDS / Cống"
+  ],
+  [
+    "^SEPTIC \\(27h HRT\\) \\+ GREASE TRAP \\(3\\.2h\\) → PROTECTS FINE-BUBBLE DIFFUSERS$",
+    "i",
+    "BỂ TỰ HOẠI (27h) + BỂ TÁCH MỠ (3,2h) → BẢO VỆ ĐĨA SỤC KHÍ BỌT MỊN"
+  ],
+  [
+    "^SUBMERGED SLOT \\(500×400 mm\\)$",
+    "i",
+    "KHE THÔNG VÁCH CHÌM (500×400 mm)"
+  ],
+  [
+    "^TOP OVERFLOW SKIMS GREASE →$",
+    "i",
+    "TRÀN ĐỈNH CUỐN TRÔI VÁNG MỠ →"
+  ],
+  [
+    "^OIL & SCUM ESCAPE$",
+    "i",
+    "THẤT THOÁT DẦU MỠ"
+  ],
+  [
+    "^88% CARRIED OVER!$",
+    "i",
+    "88% BỊ CUỐN TRÔI!"
+  ],
+  [
+    "^DIFFUSER FOULING$",
+    "i",
+    "NGHẸT ĐĨA KHÍ"
+  ],
+  [
+    "^SEVERE WAX CLOG$",
+    "i",
+    "BÍT SÁP MỠ NẶNG"
+  ],
+  [
+    "^POWER USED$",
+    "i",
+    "ĐIỆN TIÊU THỤ"
+  ],
+  [
+    "^POWER REQUIRED$",
+    "i",
+    "ĐIỆN NĂNG YÊU CẦU"
+  ],
+  [
+    "^0 kWh \\(BAD DESIGN\\)$",
+    "i",
+    "0 kWh (THIẾT KẾ SAI)"
+  ],
+  [
+    "^0\\.0 kWh GRAVITY$",
+    "i",
+    "0,0 kWh TỰ CHẢY"
+  ],
+  [
+    "^SCUM & FOG TRAPPED$",
+    "i",
+    "GIỮ CHẶT VÁNG & MỠ"
+  ],
+  [
+    "^SLOT ELEVATION$",
+    "i",
+    "CAO ĐỘ KHE NGẦM"
+  ],
+  [
+    "^CRITICAL FLUX EXCEEDED \\((\\d+ LMH)\\) → TMP SPIKES TO (\\d+ kPa)!$",
+    "i",
+    "VƯỢT THÔNG LƯỢNG TỚI HẠN ($1) → ÁP SUẤT TMP VỌT LÊN $2!"
+  ],
+  [
+    "^NO 2 mm FINE SCREEN → HAIR BRAIDS AROUND FIBERS & SNAPS CASSETTES!$",
+    "i",
+    "THIẾU LỌC TINH 2 mm → TÓC BỆN QUẤN SỢI MÀNG & ĐỨT MODULE!"
+  ],
+  [
+    "^Hidden OPEX Truth: Membrane air scouring eats ~40–50% of total MBR electricity \\(([\\d.]+ kWh/m³) vs\\. 0\\.40 CAS\\)$",
+    "i",
+    "Sự thật OPEX ẩn: Khí thổi rửa màng ngốn ~40–50% tổng điện MBR ($1 so với 0,40 của CAS)"
+  ],
+  [
+    "^6 mm BAR SCREEN \\(TOO COARSE!\\)$",
+    "i",
+    "SONG RÁC 6 mm (QUÁ THÔ!)"
+  ],
+  [
+    "^⚠ Hair & wet wipes pass → braid fibers!$",
+    "i",
+    "⚠ Tóc & khăn ướt lọt qua → bện rối sợi màng!"
+  ],
+  [
+    "^✓ Captures hair, lint & trash before MBR$",
+    "i",
+    "✓ Chặn sạch tóc, xơ vải & rác trước bể MBR"
+  ],
+  [
+    "^Flux: (\\d+ LMH) · 1\\.8 NTU \\(Fiber tear!\\)$",
+    "i",
+    "Thông lượng: $1 · 1,8 NTU (Rách sợi màng!)"
+  ],
+  [
+    "^1\\.8 NTU \\(Fiber tear!\\)$",
+    "i",
+    "1,8 NTU (Rách sợi màng!)"
+  ],
+  [
+    "^CIP alarm \\(>45 kPa!\\)$",
+    "i",
+    "Báo rửa CIP (> 45 kPa!)"
+  ],
+  [
+    "^Scour air: (\\d+%) design$",
+    "i",
+    "Khí thổi rửa màng: $1 thiết kế"
+  ],
+  [
+    "^FIELD O₂ TRANSFER \\(FOTE\\)$",
+    "i",
+    "HIỆU SUẤT TRUYỀN O₂ THỰC (FOTE)"
+  ],
+  [
+    "^VFD Locked 2\\.0 mg/L$",
+    "i",
+    "Biến tần khóa chuẩn 2,0 mg/L"
+  ],
+  [
+    "^Saves (\\d+%) vs Coarse!$",
+    "i",
+    "Tiết kiệm $1 so với bọt thô!"
+  ],
+  [
+    "^FINE EPDM DISCS \\+ MANUAL VALVES \\(Best CAPEX for Small/Mid Plants · -40% kW\\)$",
+    "i",
+    "ĐĨA BỌT MỊN EPDM + VAN TAY (Tối ưu CAPEX cho trạm nhỏ/vừa · −40% kW)"
+  ],
+  [
+    "^FINE EPDM \\+ VFD \\+ DO PROBE \\(Best for Large 5,000–10,000\\+ m³/d Plants · Saves 52–60%!\\)$",
+    "i",
+    "ĐĨA BỌT MỊN EPDM + BIẾN TẦN VFD + CẢM BIẾN DO (Tối ưu trạm lớn ≥ 5.000 m³/ngày · Tiết kiệm 52–60%!)"
+  ],
+  [
+    "^FINE EPDM \\+ VFD ROOTS · (\\d+) HZ · (\\d+) kW \\(SAVES (\\d+%)\\!\\)$",
+    "i",
+    "ĐĨA MỊN EPDM + ROOTS BIẾN TẦN · $1 HZ · $2 kW (TIẾT KIỆM $3!)"
+  ],
+  [
+    "^On large 5,000–10,000\\+ m³/d plants, VFD \\+ optical DO pays back in 1\\.5–2\\.5 yrs — slowing a constant-torque Roots blower linearly \\(P ∝ N\\) down to (\\d+) Hz \\((\\d+) kW\\) at night!$",
+    "i",
+    "Với trạm lớn 5.000–10.000+ m³/ngày, bộ VFD + cảm biến DO quang học hoàn vốn trong 1,5–2,5 năm — giảm tốc máy thổi khí Roots tuyến tính (P ∝ N) xuống còn $1 Hz ($2 kW) vào ban đêm!"
+  ],
+  [
+    "^EXAM MATH INTUITION LAB$",
+    "i",
+    "PHÒNG THÍ NGHIỆM TRỰC QUAN TOÁN ÔN THI"
+  ],
+  [
+    "^1\\.\\s+1 ft³ = 7\\.48 GALLONS\\s+\\(DETENTION TIME DT = V / Q\\)$",
+    "i",
+    "1.  1 ft³ = 7,48 GALLON  (THỜI GIAN LƯU NƯỚC HRT = V / Q)"
+  ],
+  [
+    "^2\\.\\s+2\\.31 FEET OF WATER = 1 PSI\\s+\\(PUMP HEAD\\)$",
+    "i",
+    "2.  2,31 FEET CỘT NƯỚC = 1 PSI  (CỘT ÁP BƠM)"
+  ],
+  [
+    "^1 ft³ water = 62\\.4 lbs ÷ 144 in² = 0\\.433 PSI / ft$",
+    "i",
+    "1 ft³ nước = 62,4 lbs ÷ 144 in² = 0,433 PSI / ft"
+  ],
+  [
+    "^Metric shortcut: 10\\.2 meters of water column ≈ 1 bar \\(100 kPa\\)\\.$",
+    "i",
+    "Mẹo quy đổi hệ mét: 10,2 mét cột nước ≈ 1 bar (100 kPa)."
+  ],
+  [
+    "^Volume \\(gal\\) = L × W × D \\(ft³\\) × 7\\.48\\s+→\\s+DT = Volume ÷ Flow$",
+    "i",
+    "Thể tích (gal) = Dài × Rộng × Sâu (ft³) × 7,48  →  HRT = Thể tích ÷ Lưu lượng"
+  ],
+  [
+    "^Food entering per day \\(lbs BOD\\)\\s+÷\\s+Microbes living in tank \\(lbs MLVSS\\)\\. Zero new equations!$",
+    "i",
+    "Thức ăn nạp vào mỗi ngày (lbs BOD)  ÷  Vi sinh vật đang sống trong bể (lbs MLVSS). Không cần nhớ thêm công thức mới!"
+  ],
+  [
+    "^HIGH F/M \\(>0\\.50\\) — YOUNG SLUDGE · BILLOWING WHITE FOAM!$",
+    "i",
+    "F/M CAO (> 0,50) — BÙN NON · BỌT TRẮNG BỒNG BỀNH!"
+  ],
+  [
+    "^SWEET SPOT \\(0\\.20–0\\.40\\) — CRISP FLOC & CLEAR EFFLUENT!$",
+    "i",
+    "VÙNG VÀNG (0,20–0,40) — BÔNG BÙN ĐẸP & NƯỚC RA TRONG VẮT!"
+  ],
+  [
+    "^Effective DT = ([\\d.]+) min$",
+    "i",
+    "Thời gian lưu thực = $1 phút"
+  ],
+  [
+    "^Influent BOD \\(mg/L\\)\\s*$",
+    "",
+    "BOD đầu vào (mg/L) "
+  ],
+  [
+    "^Tank MLVSS \\(mg/L\\)\\s*$",
+    "",
+    "MLVSS trong bể (mg/L) "
+  ],
+  [
+    "^Old Pin-Floc$",
+    "",
+    "Bùn già (Pin-Floc)"
+  ],
+  [
+    "^Young Foam \\(>0\\.5\\)$",
+    "",
+    "Bùn non tạo bọt (>0,5)"
+  ],
+  [
+    "^CALCIUM NITRATE SEPTICITY DOSING · FORCE MAIN CONTROL$",
+    "i",
+    "CHÂM CANXI NITRAT CHỐNG PHÂN HỦY KỴ KHÍ · KIỂM SOÁT TUYẾN ỐNG ĐẨY"
+  ],
+  [
+    "^Dosing nitrate shifts bacteria to anoxic respiration \\(breathing NO₃⁻ instead of sulfate SO₄²⁻\\), shutting down H₂S formation along long flat mains\\.$",
+    "i",
+    "Châm nitrat chuyển vi khuẩn sang hô hấp thiếu khí (dùng NO₃⁻ thay vì sunfat SO₄²⁻), cắt đứt hoàn toàn quá trình sinh khí H₂S dọc các tuyến cống dài bằng phẳng."
+  ],
+  [
+    "^HDPE T-LOCK SHIELDED$",
+    "i",
+    "BỌC LÓT HDPE T-LOCK"
+  ],
+  [
+    "^HDPE T-Lock blocks H₂SO₄$",
+    "i",
+    "Tấm lót HDPE chặn axit H₂SO₄"
+  ],
+  [
+    "^Fast v >= 0\\.78 m/s strips slime$",
+    "i",
+    "Vận tốc ≥ 0,78 m/s cuốn trôi màng nhớt"
+  ],
+  [
+    "^Self-cleansing >= 0\\.70$",
+    "i",
+    "Tự làm sạch ≥ 0,70 m/s"
+  ],
+  [
+    "^Zero concrete loss \\(100 yr\\)$",
+    "i",
+    "0 ăn mòn bê tông (tuổi thọ 100 năm)"
+  ],
+  [
+    "^CRUSHED GRAVEL UNDERDRAIN BLANKET \\(FEEDS FLOOR PRV\\)$",
+    "i",
+    "TẦNG ĐỆM ĐÁ DĂM THOÁT NƯỚC NGẦM (CẤP CHO VAN GIẢM ÁP ĐÁY)"
+  ],
+  [
+    "^EMPTY FOR MAINTENANCE \\(0%\\)$",
+    "i",
+    "RÚT CẠN BẢO TRÌ (0%)"
+  ],
+  [
+    "^Extended 1\\.5 m Toe Slab \\+ Thick Ballast Floor$",
+    "i",
+    "Mở rộng mũi đáy 1,5 m + Đáy bê tông đối trọng dày"
+  ],
+  [
+    "^PRV OPEN · PRESSURE EQUALIZED$",
+    "i",
+    "VAN GIẢM ÁP MỞ · ĐÃ CÂN BẰNG ÁP LỰC"
+  ],
+  [
+    "^PRV Open · Zero Net Uplift$",
+    "i",
+    "Van giảm áp mở · Triệt tiêu đẩy nổi"
+  ],
+  [
+    "^SAFE \\(Target FS ≥ 1\\.25\\)$",
+    "i",
+    "AN TOÀN (Mục tiêu FS ≥ 1,25)"
+  ],
+  [
+    "^99% WATER \\(100 m³\\) → ([\\d.]+%) WATER \\(([\\d.]+ m³)\\) = ([\\d.]+×) VOLUME DROP!$",
+    "i",
+    "99% NƯỚC (100 m³) → $1 NƯỚC ($2) = GIẢM THỂ TÍCH $3!"
+  ],
+  [
+    "^2\\. HIGH-PRESSURE DEWATERING \\(30% DS\\)$",
+    "i",
+    "2. ÉP BÙN ÁP SUẤT CAO (30% CHẤT KHÔ DS)"
+  ],
+  [
+    "^([\\d.]+%) water · ([\\d.]+) trucks/d$",
+    "i",
+    "$1 nước · $2 xe bùn/ngày"
+  ],
+  [
+    "^OFF! Colloids stay dispersed$",
+    "i",
+    "TẮT! Hạt keo phân tán không kết bông"
+  ],
+  [
+    "^12% DS \\(88% Water\\)$",
+    "i",
+    "12% chất khô (88% nước)"
+  ],
+  [
+    "^Never put a centrifugal pump between Aeration and Clarifier \\(it shreds flocs before settling!\\)\\. Pumping is only valid in EQ \\(inlet\\) or AFTER the clarifier for pressure filters!$",
+    "i",
+    "Tuyệt đối không đặt bơm ly tâm giữa bể Sục khí và bể Lắng (cánh bơm sẽ xé vụn bông bùn trước khi lắng!). Chỉ được bơm ở bể Điều hòa đầu vào hoặc SAU bể lắng để cấp cho lọc áp lực!"
+  ],
+  [
+    "^← BACKWATER SURGE DROWNS WEIRS & OVERTOPS \\+0\\.00m!$",
+    "i",
+    "← NƯỚC DỀNH NGƯỢC LÀM NGẬP MÁNG TRÀN & TRÀN MẶT SÀN +0,00 m!"
+  ],
+  [
+    "^Backwater washout$",
+    "i",
+    "Dềnh ngược trôi bùn"
+  ],
+  [
+    "^FLOC SHEAR!$",
+    "i",
+    "XÉ VỤN BÔNG BÙN!"
+  ],
+  [
+    "^BROKEN FLOAT LAYER — OIL SLIPPING TO EFFLUENT!$",
+    "i",
+    "VỠ LỚP VÁNG NỔI — DẦU MỠ TRÔI SANG NƯỚC ĐẦU RA!"
+  ],
+  [
+    "^ERROR: PRESSURIZING RAW FEED EMULSIFIES OIL INTO PERMANENT MILK!$",
+    "i",
+    "LỖI: TĂNG ÁP TRỰC TIẾP NƯỚC THẢI THÔ SẼ NHŨ TƯƠNG HÓA DẦU THÀNH SỮA ĐỤC VĨNH VIỄN!"
+  ],
+  [
+    "^SILT BUILDUP$",
+    "i",
+    "ĐỌNG CÁT BÙN ĐÁY"
+  ],
+  [
+    "^✅ SELF-CLEANSING \\(≥ 0\\.70 m/s\\)$",
+    "i",
+    "✅ TỰ LÀM SẠCH (≥ 0,70 m/s)"
+  ],
+  [
+    "^(\\d+%) CH₄ · ([\\d.,]+) biogas$",
+    "i",
+    "$1 CH₄ · $2 m³ biogas"
+  ],
+  [
+    "^4\\. Methanogenesis → CH₄ \\+ CO₂!$",
+    "i",
+    "4. Sinh mê-tan → CH₄ + CO₂!"
+  ],
+  [
+    "^← RAS Return Pump \\(TOO SLOW · ANOXIC BUILDUP!\\)$",
+    "i",
+    "← Bơm hồi lưu bùn RAS (QUÁ CHẬM · TÍCH TỤ THIẾU KHÍ!)"
+  ],
+  [
+    "^⚠ BOD SHOCK LOAD · EFF (\\d+ mg/L)$",
+    "i",
+    "⚠ SỐC TẢI BOD · ĐẦU RA $1"
+  ],
+  [
+    "^Vol / Area$",
+    "",
+    "Thể tích / Diện tích"
+  ],
+  [
+    "^Baffled CT ≥30 min$",
+    "",
+    "Vách ngăn CT ≥ 30 phút"
+  ],
+  [
+    "^✓ Compliant with (.+?): Eff COD (\\d+) / BOD (\\d+) / TSS (\\d+) / NH₄ ([\\d.]+)$",
+    "i",
+    "✓ Đạt chuẩn $1: Đầu ra COD $2 / BOD $3 / TSS $4 / NH₄ $5"
+  ],
+  [
     "^SAFE > 0\\.50 m$",
     "i",
     "AN TOÀN > 0,50 m"
@@ -3400,11 +4250,6 @@
     "← Trang chủ · "
   ],
   [
-    "99% WATER \\(100 m³\\) → 80% WATER \\(5 m³\\) = 20× VOLUME DROP!",
-    "gi",
-    "99% NƯỚC (100 m³) → 80% NƯỚC (5 m³) = GIẢM 20× THỂ TÍCH!"
-  ],
-  [
     "99% WATER \\(100 m³\\) → 80% WATER \\(5 m³\\) = 20× VOLUME REDUCTION!",
     "gi",
     "99% NƯỚC (100 m³) → 80% NƯỚC (5 m³) = GIẢM 20× THỂ TÍCH!"
@@ -6545,9 +7390,9 @@
     "BỒN MÀNG MBR MODULE"
   ],
   [
-    "^Banquet Flow Q:$",
+    "^Banquet Flow Q:\\s*$",
     "g",
-    "Lưu lượng tiệc đỉnh Q:"
+    "Lưu lượng tiệc đỉnh Q: "
   ],
   [
     "^BANQUET SURGE!$",
@@ -7295,9 +8140,9 @@
     "BỎ QUA · KHÔNG ĐẠT!"
   ],
   [
-    "^Monthly Peak COD:$",
+    "^Monthly Peak COD:\\s*$",
     "",
-    "COD đỉnh tháng:"
+    "COD đỉnh tháng: "
   ],
   [
     "Footprint",

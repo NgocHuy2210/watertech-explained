@@ -1,5 +1,855 @@
 [
   [
+    "^5-PHASE TIMELINE \\(([^)]+) CYCLE\\) & BNR PROFILE$",
+    "i",
+    "الجدول الزمني للمراحل الخمس (دورة $1) ومنحنى إزالة النيتروجين"
+  ],
+  [
+    "^([\\d.]+h) cycle · VER (\\d+%)$",
+    "i",
+    "دورة $1 · نسبة التصريف $2"
+  ],
+  [
+    "^NH₄ ([\\d.]+ mg/L) · 1 Basin$",
+    "i",
+    "NH₄ $1 · حوض واحد"
+  ],
+  [
+    "^BWL ([\\d.]+m) \\(Decanter Stop\\)$",
+    "i",
+    "أدنى منسوب BWL $1 (توقف المصرف)"
+  ],
+  [
+    "^SLUDGE BLANKET \\(([\\d.]+m)\\) · BUFFER ΔH = ([−-]?[\\d.]+m)$",
+    "i",
+    "طبقة الحمأة ($1) · هامش الأمان ΔH = $2"
+  ],
+  [
+    "^● DO \\(Aerobic React\\)$",
+    "",
+    "● الأكسجين المذاب (التفاعل الهوائي)"
+  ],
+  [
+    "^● NO₃-N \\(Denit\\. in Fill\\)$",
+    "",
+    "● النترات NO₃-N (نزع النترات أثناء الملء)"
+  ],
+  [
+    "^Status: CLEAR DECANT · SAFE BUFFER\\s+\\|\\s+Settle (\\d+) min\\s+\\|\\s+SVI (\\d+) mL/g$",
+    "i",
+    "الحالة: تصريف صافٍ · هامش أمان كافٍ  |  ترسيب $1 د  |  SVI $2 مل/غ"
+  ],
+  [
+    "^Status: DECANTER SLUDGE WASHOUT!\\s+\\|\\s+Settle (\\d+) min\\s+\\|\\s+SVI (\\d+) mL/g$",
+    "i",
+    "الحالة: جرف الحمأة عبر المصرف!  |  ترسيب $1 د  |  SVI $2 مل/غ"
+  ],
+  [
+    "^Status: LOW BUFFER · EXTEND SETTLE\\s+\\|\\s+Settle (\\d+) min\\s+\\|\\s+SVI (\\d+) mL/g$",
+    "i",
+    "الحالة: هامش منخفض · مدّد الترسيب  |  ترسيب $1 د  |  SVI $2 مل/غ"
+  ],
+  [
+    "^VER = \\(TWL − BWL\\)/TWL = (\\d+%)\\s+\\|\\s+Clearance ΔH = BWL − Z_blanket = ([−-]?[\\d.]+ m) \\(Target ≥ 0\\.50 m\\)\\s+\\|\\s+Anoxic Fill = Free Denitrification$",
+    "i",
+    "نسبة التصريف VER = $1  |  هامش الأمان ΔH = $2 (الهدف ≥ 0.50 م)  |  الملء اللاهوائي الجزئي = نزع نترات مجاني"
+  ],
+  [
+    "^FILL$",
+    "",
+    "ملء"
+  ],
+  [
+    "^REACT$",
+    "",
+    "تفاعل"
+  ],
+  [
+    "^SETTLE$",
+    "",
+    "ترسيب"
+  ],
+  [
+    "^DECANT$",
+    "",
+    "تصريف"
+  ],
+  [
+    "^IDLE$",
+    "",
+    "خمول"
+  ],
+  [
+    "^(\\d+) min$",
+    "",
+    "$1 دقيقة"
+  ],
+  [
+    "^SAFE 0\\.10–0\\.30$",
+    "i",
+    "آمن 0.10–0.30"
+  ],
+  [
+    "^ALARM · 3–5d LEAD$",
+    "i",
+    "إنذار مبكر 3–5 أيام"
+  ],
+  [
+    "^VS 75% → ([\\d.]+%) \\(Ash fixed\\)$",
+    "i",
+    "المواد المتطايرة 75% ← $1 (الرماد ثابت)"
+  ],
+  [
+    "^BIOGAS: (\\d+%) CH₄ · (\\d+%) CO₂$",
+    "i",
+    "الغاز الحيوي: $1 CH₄ · $2 CO₂"
+  ],
+  [
+    "^CHP GEN$",
+    "",
+    "توليد طاقة CHP"
+  ],
+  [
+    "^HEAT LOOP$",
+    "",
+    "دائرة التسخين"
+  ],
+  [
+    "^Day 1$",
+    "",
+    "اليوم 1"
+  ],
+  [
+    "^Day 4 \\(VA/Alk Alarm!\\)$",
+    "",
+    "اليوم 4 (إنذار VA/القلوية!)"
+  ],
+  [
+    "^Day 7$",
+    "",
+    "اليوم 7"
+  ],
+  [
+    "^25% ASH$",
+    "",
+    "25% رماد"
+  ],
+  [
+    "^25 kg FIXED$",
+    "",
+    "25 كغ ثابت"
+  ],
+  [
+    "^([\\d.]+%) VS LEFT$",
+    "i",
+    "متبقي $1 VS"
+  ],
+  [
+    "^→ BIOGAS \\(([\\d.]+%) VSR!\\)$",
+    "i",
+    "← غاز حيوي ($1 VSR!)"
+  ],
+  [
+    "^Status: HEALTHY METHANOGENESIS\\s+\\|\\s+Wrong Simple Math = ([\\d.]+%) vs True Van Kleeck = ([\\d.]+%)$",
+    "i",
+    "الحالة: إنتاج ميثان مستقر  |  الطرح البسيط الخاطئ = $1 مقابل فان كليك الحقيقي = $2"
+  ],
+  [
+    "^Status: EARLY ALARM · VA/ALK > 0\\.30\\s+\\|\\s+Wrong Simple Math = ([\\d.]+%) vs True Van Kleeck = ([\\d.]+%)$",
+    "i",
+    "الحالة: إنذار مبكر · VA/القلوية > 0.30  |  الطرح الخاطئ = $1 مقابل فان كليك = $2"
+  ],
+  [
+    "^Status: SOUR DIGESTER CRASH!\\s+\\|\\s+Wrong Simple Math = ([\\d.]+%) vs True Van Kleeck = ([\\d.]+%)$",
+    "i",
+    "الحالة: تحمّض وانهيار الهاضم!  |  الطرح الخاطئ = $1 مقابل فان كليك = $2"
+  ],
+  [
+    "^Status: 42–48°C DEAD-ZONE DIP\\s+\\|\\s+Wrong Simple Math = ([\\d.]+%) vs True Van Kleeck = ([\\d.]+%)$",
+    "i",
+    "الحالة: انخفاض المنطقة الحرارية الميتة 42–48°م  |  الطرح الخاطئ = $1 مقابل فان كليك = $2"
+  ],
+  [
+    "^VSR = \\(VS_in − VS_out\\) / \\(VS_in − VS_in·VS_out\\) = ([\\d.]+%)\\s+\\|\\s+VA/Alk = ([\\d.]+) \\(Safe 0\\.10–0\\.30 · Sour > 0\\.50\\)\\s+\\|\\s+0\\.90 m³ Biogas/kg VS$",
+    "i",
+    "VSR = $1  |  نسبة VA/القلوية = $2 (آمن 0.10–0.30 · حامضي > 0.50)  |  0.90 م³ غاز حيوي/كغ VS"
+  ],
+  [
+    "^Recovery (\\d+%) · β = ([\\d.]+)$",
+    "i",
+    "الاسترجاع $1 · الاستقطاب β = $2"
+  ],
+  [
+    "^Limit (\\d+ mg/L) \\(SOLUBLE\\)$",
+    "i",
+    "الحد $1 (قابل للذوبان)"
+  ],
+  [
+    "^Limit (\\d+ mg/L) \\(SCALING!\\)$",
+    "i",
+    "الحد $1 (تكلّس حاد!)"
+  ],
+  [
+    "^→ FEED: ([\\d.,]+ mg/L) · ([\\d.]+ bar)$",
+    "i",
+    "← مياه التغذية: $1 · $2"
+  ],
+  [
+    "^BRINE OUT \\((\\d+%)\\): ([\\d.,]+ mg/L) →$",
+    "i",
+    "تصريف المحلول المركز ($1): $2 ←"
+  ],
+  [
+    "^CLEAN PERMEATE COLLECTOR \\(([\\d.,]+ mg/L) TDS · (\\d+%) FLOW\\)$",
+    "i",
+    "مجمّع المياه النقية ($1 أملاح ذائبة · تدفق $2)"
+  ],
+  [
+    "^CIP FLUSH LOOP \\(ACID pH 2\\.5 → ALKALI pH 11\\.5\\)$",
+    "i",
+    "دورة غسيل CIP (حمض pH 2.5 ← قلوي pH 11.5)"
+  ],
+  [
+    "^SiO₂ Limit \\((\\d+ mg/L) @ ([\\d.]+ mg/L) AS\\)$",
+    "i",
+    "حد السيليكا ($1 عند $2 مانع تكلّس)"
+  ],
+  [
+    "^CF = 1/\\(1 − R\\) = ([\\d.]+×)\\s+\\|\\s+Wall Conc\\. = CF · β · C_feed \\(([\\d.,]+ mg/L)\\)\\s+\\|\\s+CIP Trigger: ΔP \\+15% or Flow −10%$",
+    "i",
+    "معامل التركيز CF = $1  |  تركيز الجدار الغشائي = $2  |  مؤشر غسيل CIP: فرق الضغط +15% أو التدفق −10%"
+  ],
+  [
+    "^PHASE 0 COMMISSIONING · (\\d+ m³) POTABLE FILL & FLUSH SLUG BEFORE RECLAIMED TIE-IN$",
+    "i",
+    "التشغيل المبدئي مرحلة 0 · $1 مياه شرب للملء والشطف قبل ربط المياه المعاد استخدامها"
+  ],
+  [
+    "^1\\. MAKEUP & BLOWDOWN vs\\. CYCLES \\(Evap = 200 m³/d\\)$",
+    "i",
+    "1. مياه التعويض والتصريف مقابل دورات التركيز (تبخر = 200 م³/يوم)"
+  ],
+  [
+    "^2\\. WHERE ALL 4 CHEMISTRY LIMITS BITE \\(% OF CEILING\\)$",
+    "i",
+    "2. حدود المؤشرات الكيميائية الأربعة (% من الحد الأقصى)"
+  ],
+  [
+    "^CYCLES TRADE-OFF: MAKEUP & BLOWDOWN vs\\. WHERE 4 LIMITS BITE \\((.+)\\)$",
+    "i",
+    "المفاضلة بين الدورات: التعويض والتصريف مقابل الحدود الأربعة ($1)"
+  ],
+  [
+    "^SAFE OPERATION: (\\d+) mg/L SiO₂ \\(<150\\) · (\\d+) mg/L CaCO₃ · ZERO SCALE!$",
+    "i",
+    "تشغيل آمن: $1 ملغ/ل سيليكا (<150) · $2 ملغ/ل كربونات · بلا تكلس!"
+  ],
+  [
+    "^⚠ 100% LIMIT CEILING \\(SCALING / Cu CORROSION ZONE\\)$",
+    "i",
+    "⚠ سقف الحد 100% (منطقة التكلس وتآكل النحاس)"
+  ],
+  [
+    "^⚠ REJECT / BRINE: (\\d+%) \\(~(\\d+) m³/d\\)$",
+    "i",
+    "⚠ المحلول المركز المرفوض: $1 (~$2 م³/يوم)"
+  ],
+  [
+    "^DECK SKID: P-TRIM \\+ UF \\+ SPLIT RO$",
+    "i",
+    "وحدة المعالجة: إزالة الفوسفور + UF + RO جزئي"
+  ],
+  [
+    "^LOW-SILICA SKID: P-TRIM \\+ UF \\+ Na⁺ IX$",
+    "i",
+    "وحدة منخفضة السيليكا: إزالة الفوسفور + UF + تليين Na⁺"
+  ],
+  [
+    "^UF SKID ONLY \\(0\\.02 μm PORES\\)$",
+    "i",
+    "وحدة UF فقط (مسام 0.02 ميكرون)"
+  ],
+  [
+    "^STAGED CAMPUS WATER DEMAND TIMELINE \\(POTABLE PRE-OPS SPIKES vs\\. RECLAIMED STEADY-STATE\\)$",
+    "i",
+    "جدول الطلب المرحلي للمياه (ذروة الشطف المبدئي مقابل التشغيل المستقر)"
+  ],
+  [
+    "^Staged ~10–12 MW Building Loop \\((\\d+ m³) hold-up\\) · Commissioning Slug = (\\d+ m³) \\(~[^)]+\\) BEFORE Steady Ops!$",
+    "i",
+    "حلقة مبنى 10–12 ميغاواط (سعة $1) · يتطلب $2 للشطف المبدئي قبل التشغيل المستقر!"
+  ],
+  [
+    "^1\\. Reclaimed Pipe Lag: Reserve temp potable / hydrant supply for Phase 0 fill & flush\\.$",
+    "i",
+    "1. تأخر خط المياه المعاد استخدامها: حجز مصدر مياه شرب مؤقت لمرحلة 0."
+  ],
+  [
+    "^2\\. Flush Disposal Permit: Dechlorinate & permit high-flow flush discharge separately from brine\\.$",
+    "i",
+    "2. تصريح تصريف الشطف: إزالة الكلور وترخيص تصريف الشطف منفصلاً عن المحلول المركز."
+  ],
+  [
+    "^3\\. Copper & Steel Passivation: Passivate on clean fill; keep NH₃-N < 5 mg/L to prevent Cu SCC\\.$",
+    "i",
+    "3. تخميل النحاس والصلب: التخميل بمياه نقية وإبقاء NH₃-N < 5 ملغ/ل لمنع تآكل النحاس."
+  ],
+  [
+    "^4\\. Switch-Over Gate: Tie in reclaimed UF \\+ Split RO skid only after flush clears TSS < 5 mg/L\\.$",
+    "i",
+    "4. بوابة التحويل: ربط وحدة UF + RO فقط بعد انخفاض TSS الشطف دون 5 ملغ/ل."
+  ],
+  [
+    "^• First Chemistry Limit to Bite: ([^@]+) @ ([\\d.]+×) COC$",
+    "i",
+    "• أول حد كيميائي حرج: $1 عند تركيز $2"
+  ],
+  [
+    "^• Flush \\+ First Fill Slug \\(3\\.5× V_loop\\): (\\d+ m³) \\(~[^)]+\\)$",
+    "i",
+    "• إجمالي مياه الشطف والملء الأولي (3.5× الحجم): $1"
+  ],
+  [
+    "^• Loop Hold-Up \\(Basins \\+ Headers \\+ HX\\): (\\d+ m³) \\(~[^)]+\\)$",
+    "i",
+    "• سعة دائرة التبريد (الأحواض + المجمعات + المبادلات): $1"
+  ],
+  [
+    "^• Steady Reclaimed @ ([\\d.]+×) COC: (\\d+) m³/d \\(Blowdown (\\d+) m³/d\\)$",
+    "i",
+    "• التشغيل المستقر عند $1 دورات: $2 م³/يوم (تصريف $3 م³/يوم)"
+  ],
+  [
+    "^• Hardness: (\\d+) × ([\\d.]+) = (\\d+) mg/L CaCO₃$",
+    "i",
+    "• العسر الكلي: $1 × $2 = $3 ملغ/ل CaCO₃"
+  ],
+  [
+    "^• Holds Silt Density Index \\(SDI\\) < 3 so RO does not foul$",
+    "i",
+    "• يحافظ على مؤشر SDI < 3 لحماية أغشية RO من الانسداد"
+  ],
+  [
+    "^• Removes 99\\.99% bacteria, colloids & turbidity \\(<0\\.2 NTU\\)$",
+    "i",
+    "• يزيل 99.99% من البكتيريا والغرويات والعكارة (< 0.2 NTU)"
+  ],
+  [
+    "^Hardness: (\\d+) / (\\d+) mg/L$",
+    "i",
+    "العسر: $1 / $2 ملغ/ل"
+  ],
+  [
+    "^Hardness:>(.+)$",
+    "i",
+    "العسر: >$1"
+  ],
+  [
+    "^Blowdown: (\\d+) m³/d \\((-\\d+% vs \\d+×)\\)$",
+    "i",
+    "التصريف: $1 م³/يوم ($2)"
+  ],
+  [
+    "^Blowdown: (\\d+) m³/d$",
+    "i",
+    "التصريف: $1 م³/يوم"
+  ],
+  [
+    "^\\+Tower Blowdown$",
+    "i",
+    "+ تصريف برج التبريد"
+  ],
+  [
+    "^2× Pressurized Sand Filters \\(<2 NTU\\)$",
+    "i",
+    "2× مرشح رملي مضغوط (< 2 NTU)"
+  ],
+  [
+    "^Blocks turbidity — ions slip straight through!$",
+    "i",
+    "يحجب العكارة فقط — بينما تمر الأيونات مباشرة!"
+  ],
+  [
+    "^Removes 90% Ca²⁺/Mg²⁺ · Low Reject$",
+    "i",
+    "يزيل 90% Ca²⁺/Mg²⁺ · فاقد منخفض"
+  ],
+  [
+    "^90% Hardness Cut$",
+    "i",
+    "خفض العسر 90%"
+  ],
+  [
+    "^96–98% Salt & SiO₂ Cut$",
+    "i",
+    "إزالة 96–98% أملاح وسيليكا"
+  ],
+  [
+    "^SDI < 3 Only$",
+    "i",
+    "SDI < 3 فقط"
+  ],
+  [
+    "^HARDNESS & PO₄-P$",
+    "i",
+    "العسر والفوسفات"
+  ],
+  [
+    "^PRE-OPS vs\\. STEADY WATER BUDGET$",
+    "i",
+    "موازنة المياه المبدئية والمستقرة"
+  ],
+  [
+    "^PHASE 0A: Hydro-Test & 2\\.5× Flush$",
+    "i",
+    "مرحلة 0A: اختبار الضغط وشطف 2.5×"
+  ],
+  [
+    "^PHASE 0B: First Fill \\+ Passivate$",
+    "i",
+    "مرحلة 0B: الملء الأول والتخميل"
+  ],
+  [
+    "^PHASE 1: Bldg 1 @ ([\\d.]+×) COC$",
+    "i",
+    "مرحلة 1: المبنى 1 عند $1 دورات"
+  ],
+  [
+    "^PHASE 2: Bldg 2 Staged Fill\\+Flush$",
+    "i",
+    "مرحلة 2: ملء وشطف المبنى 2"
+  ],
+  [
+    "^POTABLE / PERMEATE$",
+    "i",
+    "مياه شرب / نقية"
+  ],
+  [
+    "^Reclaimed pipe NOT built yet!$",
+    "i",
+    "خط المياه المعاد استخدامها غير جاهز بعد!"
+  ],
+  [
+    "^Protect new Cu/steel tubes$",
+    "i",
+    "حماية أنابيب النحاس والصلب الجديدة"
+  ],
+  [
+    "^Side-stream tapped BEFORE Ca\\(OCl\\)₂$",
+    "i",
+    "سحب جانبي قبل حقن الكلور"
+  ],
+  [
+    "^→ Existing Landscape Irrigation Line$",
+    "i",
+    "← خط ري المسطحات القائم"
+  ],
+  [
+    "^RO BRINE$",
+    "i",
+    "محلول RO المركز"
+  ],
+  [
+    "^DISPOSAL$",
+    "i",
+    "التصريف"
+  ],
+  [
+    "^PERMIT GATE$",
+    "i",
+    "بوابة التصريح"
+  ],
+  [
+    "^TDS / Sewer Cap$",
+    "i",
+    "حد الأملاح / الصرف"
+  ],
+  [
+    "^SEPTIC \\(27h HRT\\) \\+ GREASE TRAP \\(3\\.2h\\) → PROTECTS FINE-BUBBLE DIFFUSERS$",
+    "i",
+    "خزان التحليل (27 س) + مصيدة الشحوم (3.2 س) ← حماية ناشرات الفقاعات الدقيقة"
+  ],
+  [
+    "^SUBMERGED SLOT \\(500×400 mm\\)$",
+    "i",
+    "فتحة مغمورة (500×400 مم)"
+  ],
+  [
+    "^TOP OVERFLOW SKIMS GREASE →$",
+    "i",
+    "الفيضان العلوي يجرف الشحوم ←"
+  ],
+  [
+    "^OIL & SCUM ESCAPE$",
+    "i",
+    "هروب الزيوت والشحوم"
+  ],
+  [
+    "^88% CARRIED OVER!$",
+    "i",
+    "انجراف 88%!"
+  ],
+  [
+    "^DIFFUSER FOULING$",
+    "i",
+    "انسداد الناشرات"
+  ],
+  [
+    "^SEVERE WAX CLOG$",
+    "i",
+    "انسداد شمعي حاد"
+  ],
+  [
+    "^POWER USED$",
+    "i",
+    "الطاقة المستهلكة"
+  ],
+  [
+    "^POWER REQUIRED$",
+    "i",
+    "الطاقة المطلوبة"
+  ],
+  [
+    "^0 kWh \\(BAD DESIGN\\)$",
+    "i",
+    "0 ك.و.س (تصميم خاطئ)"
+  ],
+  [
+    "^0\\.0 kWh GRAVITY$",
+    "i",
+    "0.0 ك.و.س بالجاذبية"
+  ],
+  [
+    "^SCUM & FOG TRAPPED$",
+    "i",
+    "احتجاز الزيوت والشحوم"
+  ],
+  [
+    "^SLOT ELEVATION$",
+    "i",
+    "منسوب الفتحة المغمورة"
+  ],
+  [
+    "^CRITICAL FLUX EXCEEDED \\((\\d+ LMH)\\) → TMP SPIKES TO (\\d+ kPa)!$",
+    "i",
+    "تجاوز التدفق الحرج ($1) ← قفزة ضغط الغشاء إلى $2!"
+  ],
+  [
+    "^NO 2 mm FINE SCREEN → HAIR BRAIDS AROUND FIBERS & SNAPS CASSETTES!$",
+    "i",
+    "غياب المصفاة الدقيقة 2 مم ← تشابك الشعر وتمزق ألياف الغشاء!"
+  ],
+  [
+    "^Hidden OPEX Truth: Membrane air scouring eats ~40–50% of total MBR electricity \\(([\\d.]+ kWh/m³) vs\\. 0\\.40 CAS\\)$",
+    "i",
+    "حقيقة التشغيل المخفية: هواء تنظيف الأغشية يستهلك 40–50% من كهرباء MBR ($1 مقابل 0.40 CAS)"
+  ],
+  [
+    "^6 mm BAR SCREEN \\(TOO COARSE!\\)$",
+    "i",
+    "مصفاة 6 مم (خشنة جداً!)"
+  ],
+  [
+    "^⚠ Hair & wet wipes pass → braid fibers!$",
+    "i",
+    "⚠ مرور الشعر والمناديل ← تشابك الألياف!"
+  ],
+  [
+    "^✓ Captures hair, lint & trash before MBR$",
+    "i",
+    "✓ يحتجز الشعر والألياف قبل حوض MBR"
+  ],
+  [
+    "^Flux: (\\d+ LMH) · 1\\.8 NTU \\(Fiber tear!\\)$",
+    "i",
+    "التدفق: $1 · 1.8 NTU (تمزق الألياف!)"
+  ],
+  [
+    "^1\\.8 NTU \\(Fiber tear!\\)$",
+    "i",
+    "1.8 NTU (تمزق الألياف!)"
+  ],
+  [
+    "^CIP alarm \\(>45 kPa!\\)$",
+    "i",
+    "إنذار غسيل CIP (> 45 ك.باسكال!)"
+  ],
+  [
+    "^Scour air: (\\d+%) design$",
+    "i",
+    "هواء تنظيف الغشاء: $1 من التصميم"
+  ],
+  [
+    "^FIELD O₂ TRANSFER \\(FOTE\\)$",
+    "i",
+    "كفاءة نقل الأكسجين الفعلية (FOTE)"
+  ],
+  [
+    "^VFD Locked 2\\.0 mg/L$",
+    "i",
+    "مثبّت بالعاكس عند 2.0 ملغ/ل"
+  ],
+  [
+    "^Saves (\\d+%) vs Coarse!$",
+    "i",
+    "يوفر $1 مقارنة بالفقاعات الخشنة!"
+  ],
+  [
+    "^FINE EPDM DISCS \\+ MANUAL VALVES \\(Best CAPEX for Small/Mid Plants · -40% kW\\)$",
+    "i",
+    "أقراص EPDM دقيقة + صمامات يدوية (الأمثل للمحطات الصغيرة · −40% ك.و)"
+  ],
+  [
+    "^FINE EPDM \\+ VFD \\+ DO PROBE \\(Best for Large 5,000–10,000\\+ m³/d Plants · Saves 52–60%!\\)$",
+    "i",
+    "EPDM دقيق + عاكس VFD + حساس DO (للمحطات الكبيرة ≥5,000 م³/يوم · وفر 52–60%!)"
+  ],
+  [
+    "^FINE EPDM \\+ VFD ROOTS · (\\d+) HZ · (\\d+) kW \\(SAVES (\\d+%)\\!\\)$",
+    "i",
+    "EPDM دقيق + نافخ روتس بعاكس · $1 هرتز · $2 ك.و (توفير $3!)"
+  ],
+  [
+    "^On large 5,000–10,000\\+ m³/d plants, VFD \\+ optical DO pays back in 1\\.5–2\\.5 yrs — slowing a constant-torque Roots blower linearly \\(P ∝ N\\) down to (\\d+) Hz \\((\\d+) kW\\) at night!$",
+    "i",
+    "في المحطات الكبيرة (5,000–10,000+ م³/يوم)، يسترد العاكس VFD وحساس DO تكلفتهما خلال 1.5–2.5 سنة بخفض سرعة النافخ ليلاً إلى $1 هرتز ($2 ك.و)!"
+  ],
+  [
+    "^EXAM MATH INTUITION LAB$",
+    "i",
+    "مختبر الحدس الرياضي لاختبارات المعالجة"
+  ],
+  [
+    "^1\\.\\s+1 ft³ = 7\\.48 GALLONS\\s+\\(DETENTION TIME DT = V / Q\\)$",
+    "i",
+    "1.  1 قدم³ = 7.48 غالون  (زمن المكوث HRT = V / Q)"
+  ],
+  [
+    "^2\\.\\s+2\\.31 FEET OF WATER = 1 PSI\\s+\\(PUMP HEAD\\)$",
+    "i",
+    "2.  2.31 قدم ماء = 1 PSI  (ضغط المضخة)"
+  ],
+  [
+    "^1 ft³ water = 62\\.4 lbs ÷ 144 in² = 0\\.433 PSI / ft$",
+    "i",
+    "1 قدم³ ماء = 62.4 رطل ÷ 144 بوصة² = 0.433 PSI / قدم"
+  ],
+  [
+    "^Metric shortcut: 10\\.2 meters of water column ≈ 1 bar \\(100 kPa\\)\\.$",
+    "i",
+    "اختصار متري: 10.2 متر عمود ماء ≈ 1 بار (100 ك.باسكال)."
+  ],
+  [
+    "^Volume \\(gal\\) = L × W × D \\(ft³\\) × 7\\.48\\s+→\\s+DT = Volume ÷ Flow$",
+    "i",
+    "الحجم (غالون) = الطول×العرض×العمق × 7.48 ← زمن المكوث = الحجم ÷ التدفق"
+  ],
+  [
+    "^Food entering per day \\(lbs BOD\\)\\s+÷\\s+Microbes living in tank \\(lbs MLVSS\\)\\. Zero new equations!$",
+    "i",
+    "الغذاء الداخل يومياً (BOD) ÷ الكائنات الدقيقة في الحوض (MLVSS). بلا معادلات إضافية!"
+  ],
+  [
+    "^HIGH F/M \\(>0\\.50\\) — YOUNG SLUDGE · BILLOWING WHITE FOAM!$",
+    "i",
+    "نسبة F/M عالية (> 0.50) — حمأة فتية ورغوة بيضاء كثيفة!"
+  ],
+  [
+    "^SWEET SPOT \\(0\\.20–0\\.40\\) — CRISP FLOC & CLEAR EFFLUENT!$",
+    "i",
+    "النطاق المثالي (0.20–0.40) — ندَف متماسكة ومياه صافية!"
+  ],
+  [
+    "^Effective DT = ([\\d.]+) min$",
+    "i",
+    "زمن المكوث الفعلي = $1 دقيقة"
+  ],
+  [
+    "^Influent BOD \\(mg/L\\)\\s*$",
+    "",
+    "BOD الداخل (ملغ/ل) "
+  ],
+  [
+    "^Tank MLVSS \\(mg/L\\)\\s*$",
+    "",
+    "MLVSS في الحوض (ملغ/ل) "
+  ],
+  [
+    "^Old Pin-Floc$",
+    "",
+    "حمأة مسنّة (ندف دقيقة)"
+  ],
+  [
+    "^Young Foam \\(>0\\.5\\)$",
+    "",
+    "رغوة حمأة فتية (>0.5)"
+  ],
+  [
+    "^CALCIUM NITRATE SEPTICITY DOSING · FORCE MAIN CONTROL$",
+    "i",
+    "حقن نترات الكالسيوم لمنع التعفن والتحكم في خطوط الضخ"
+  ],
+  [
+    "^Dosing nitrate shifts bacteria to anoxic respiration \\(breathing NO₃⁻ instead of sulfate SO₄²⁻\\), shutting down H₂S formation along long flat mains\\.$",
+    "i",
+    "يُحوّل حقن النترات البكتيريا إلى التنفس اللاهوائي الجزئي (باستخدام NO₃⁻ بدلاً من الكبريتات)، مما يوقف تكوّن H₂S على طول الخطوط الطويلة."
+  ],
+  [
+    "^HDPE T-LOCK SHIELDED$",
+    "i",
+    "مبطّن بغشاء HDPE T-Lock"
+  ],
+  [
+    "^HDPE T-Lock blocks H₂SO₄$",
+    "i",
+    "بطانة HDPE تمنع حمض H₂SO₄"
+  ],
+  [
+    "^Fast v >= 0\\.78 m/s strips slime$",
+    "i",
+    "السرعة ≥ 0.78 م/ث تزيل الطبقة اللزجة"
+  ],
+  [
+    "^Self-cleansing >= 0\\.70$",
+    "i",
+    "تنظيف ذاتي ≥ 0.70 م/ث"
+  ],
+  [
+    "^Zero concrete loss \\(100 yr\\)$",
+    "i",
+    "تآكل خرسانة صفر (عمر 100 سنة)"
+  ],
+  [
+    "^CRUSHED GRAVEL UNDERDRAIN BLANKET \\(FEEDS FLOOR PRV\\)$",
+    "i",
+    "طبقة حصى تصريف سفلية (تغذي صمام تخفيف الضغط)"
+  ],
+  [
+    "^EMPTY FOR MAINTENANCE \\(0%\\)$",
+    "i",
+    "فارغ للصيانة (0%)"
+  ],
+  [
+    "^Extended 1\\.5 m Toe Slab \\+ Thick Ballast Floor$",
+    "i",
+    "بروز قاعدة 1.5 م + بلاطة ثقل سميكة"
+  ],
+  [
+    "^PRV OPEN · PRESSURE EQUALIZED$",
+    "i",
+    "صمام PRV مفتوح · الضغط متوازن"
+  ],
+  [
+    "^PRV Open · Zero Net Uplift$",
+    "i",
+    "صمام مفتوح · صافي الطفو صفر"
+  ],
+  [
+    "^SAFE \\(Target FS ≥ 1\\.25\\)$",
+    "i",
+    "آمن (الهدف FS ≥ 1.25)"
+  ],
+  [
+    "^99% WATER \\(100 m³\\) → ([\\d.]+%) WATER \\(([\\d.]+ m³)\\) = ([\\d.]+×) VOLUME DROP!$",
+    "i",
+    "99% ماء (100 م³) ← $1 ماء ($2) = تقلص الحجم $3!"
+  ],
+  [
+    "^2\\. HIGH-PRESSURE DEWATERING \\(30% DS\\)$",
+    "i",
+    "2. تجفيف بالضغط العالي (30% مواد جافة)"
+  ],
+  [
+    "^([\\d.]+%) water · ([\\d.]+) trucks/d$",
+    "i",
+    "$1 ماء · $2 شاحنة/يوم"
+  ],
+  [
+    "^OFF! Colloids stay dispersed$",
+    "i",
+    "متوقف! تبقى الغرويات مشتتة"
+  ],
+  [
+    "^12% DS \\(88% Water\\)$",
+    "i",
+    "12% جاف (88% ماء)"
+  ],
+  [
+    "^Never put a centrifugal pump between Aeration and Clarifier \\(it shreds flocs before settling!\\)\\. Pumping is only valid in EQ \\(inlet\\) or AFTER the clarifier for pressure filters!$",
+    "i",
+    "لا تضع مضخة طرد مركزي أبداً بين التهوية والترسيب لأنها تمزق الندَف! يُسمح بالضخ في حوض الموازنة أو بعد حوض الترسيب فقط."
+  ],
+  [
+    "^← BACKWATER SURGE DROWNS WEIRS & OVERTOPS \\+0\\.00m!$",
+    "i",
+    "← ارتداد المياه يغمر الهدارات ويفيض فوق +0.00 م!"
+  ],
+  [
+    "^Backwater washout$",
+    "i",
+    "جرف بالارتداد"
+  ],
+  [
+    "^FLOC SHEAR!$",
+    "i",
+    "تمزق الندَف!"
+  ],
+  [
+    "^BROKEN FLOAT LAYER — OIL SLIPPING TO EFFLUENT!$",
+    "i",
+    "تمزق الطبقة الطافية — تسرب الزيوت للمياه الخارجة!"
+  ],
+  [
+    "^ERROR: PRESSURIZING RAW FEED EMULSIFIES OIL INTO PERMANENT MILK!$",
+    "i",
+    "خطأ: ضغط المياه الخام مباشرة يستحلب الزيت إلى مستحلب دائم!"
+  ],
+  [
+    "^SILT BUILDUP$",
+    "i",
+    "تراكم الطمي"
+  ],
+  [
+    "^✅ SELF-CLEANSING \\(≥ 0\\.70 m/s\\)$",
+    "i",
+    "✅ تنظيف ذاتي (≥ 0.70 م/ث)"
+  ],
+  [
+    "^(\\d+%) CH₄ · ([\\d.,]+) biogas$",
+    "i",
+    "$1 CH₄ · $2 غاز حيوي"
+  ],
+  [
+    "^4\\. Methanogenesis → CH₄ \\+ CO₂!$",
+    "i",
+    "4. تكوين الميثان ← CH₄ + CO₂!"
+  ],
+  [
+    "^← RAS Return Pump \\(TOO SLOW · ANOXIC BUILDUP!\\)$",
+    "i",
+    "← مضخة إرجاع الحمأة RAS (بطيئة جداً · تراكم لا هوائي!)"
+  ],
+  [
+    "^⚠ BOD SHOCK LOAD · EFF (\\d+ mg/L)$",
+    "i",
+    "⚠ صدمة حمل BOD · الخارج $1"
+  ],
+  [
+    "^Vol / Area$",
+    "",
+    "الحجم / المساحة"
+  ],
+  [
+    "^Baffled CT ≥30 min$",
+    "",
+    "تلامس بحواجز CT ≥ 30 د"
+  ],
+  [
+    "^✓ Compliant with (.+?): Eff COD (\\d+) / BOD (\\d+) / TSS (\\d+) / NH₄ ([\\d.]+)$",
+    "i",
+    "✓ مطابق لـ $1: الخارج COD $2 / BOD $3 / TSS $4 / NH₄ $5"
+  ],
+  [
     "^SAFE > 0\\.50 m$",
     "i",
     "آمن > 0.50 m"
@@ -3400,11 +4250,6 @@
     "← الرئيسية · "
   ],
   [
-    "99% WATER \\(100 m³\\) → 80% WATER \\(5 m³\\) = 20× VOLUME DROP!",
-    "gi",
-    "99% ماء (100 m³) → 80% ماء (5 m³) = تقليص الحجم 20×!"
-  ],
-  [
     "99% WATER \\(100 m³\\) → 80% WATER \\(5 m³\\) = 20× VOLUME REDUCTION!",
     "gi",
     "99% ماء (100 m³) → 80% ماء (5 m³) = تقليص الحجم 20×!"
@@ -6545,9 +7390,9 @@
     "خزان MBR نمطي"
   ],
   [
-    "^Banquet Flow Q:$",
+    "^Banquet Flow Q:\\s*$",
     "g",
-    "تدفق ذروة الولائم Q:"
+    "تدفق ذروة الولائم Q: "
   ],
   [
     "^BANQUET SURGE!$",
@@ -7295,9 +8140,9 @@
     "تم التجاوز · فشل!"
   ],
   [
-    "^Monthly Peak COD:$",
+    "^Monthly Peak COD:\\s*$",
     "",
-    "ذروة COD الشهرية:"
+    "ذروة COD الشهرية: "
   ],
   [
     "Footprint",
