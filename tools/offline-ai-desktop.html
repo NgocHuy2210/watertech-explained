@@ -23,7 +23,15 @@
   <script src="../assets/theme.js?v=10"></script>
   <link rel="stylesheet" href="calc_common.css?v=5" />
   <style>
-    .kit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-block: 18px; }
+    .topbar { padding: 10px clamp(16px, 3vw, 32px); }
+    .topbar-inner {
+      max-inline-size: 1320px; margin-inline: auto; inline-size: 100%;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    main.kit-container { max-inline-size: 1320px; margin-inline: auto; padding: 24px clamp(16px, 3vw, 32px) 56px; }
+    .hero-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: clamp(20px, 3vw, 28px); margin-block-end: 20px; }
+    .hero-card .hero-sub { max-inline-size: 94ch; margin: 0; }
+    .kit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-block: 20px; }
     @media (max-width: 860px) { .kit-grid { grid-template-columns: 1fr; } }
     .kit-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
     .kit-card h2 { margin: 0 0 10px; font-size: 1.08rem; color: var(--ink); }
@@ -95,33 +103,35 @@
 </head>
 <body>
 <header class="topbar">
-  <div class="tb-left">
-    <a class="brand" href="index.html" data-k="nav_back">← All Calculators</a>
-    <a class="tb-pill" href="../index.html" data-k="nav_labs">🧪 30 Labs</a>
-    <a class="tb-pill" href="../guides/index.html" data-k="nav_guides">📘 Playbooks</a>
-    <a class="tb-pill" href="wwtp-health-audit-retrofit.html" data-k="nav_audit">🩺 60s Audit</a>
-  </div>
-  <div class="tb-right">
-    <div class="lang-bar" role="group" aria-label="Language switcher">
-      <button type="button" class="lang-pill" data-set-lang="en" aria-pressed="true">EN</button>
-      <button type="button" class="lang-pill" data-set-lang="vi" aria-pressed="false">VI</button>
-      <button type="button" class="lang-pill" data-set-lang="es" aria-pressed="false">ES</button>
-      <button type="button" class="lang-pill" data-set-lang="ja" aria-pressed="false">JA</button>
-      <button type="button" class="lang-pill" data-set-lang="zh" aria-pressed="false">ZH</button>
-      <button type="button" class="lang-pill" data-set-lang="ar" aria-pressed="false">AR</button>
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="index.html" data-k="nav_back">← All Calculators</a>
+      <a class="tb-pill" href="../index.html" data-k="nav_labs">🧪 30 Labs</a>
+      <a class="tb-pill" href="../guides/index.html" data-k="nav_guides">📘 Playbooks</a>
+      <a class="tb-pill" href="wwtp-health-audit-retrofit.html" data-k="nav_audit">🩺 60s Audit</a>
     </div>
-    <button type="button" class="tb-pill" id="kit-theme-btn" data-k="nav_theme">🌓 Theme</button>
+    <div class="tb-group">
+      <div class="lang-bar" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-pill" data-set-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-pill" data-set-lang="vi" aria-pressed="false">VI</button>
+        <button type="button" class="lang-pill" data-set-lang="es" aria-pressed="false">ES</button>
+        <button type="button" class="lang-pill" data-set-lang="ja" aria-pressed="false">JA</button>
+        <button type="button" class="lang-pill" data-set-lang="zh" aria-pressed="false">ZH</button>
+        <button type="button" class="lang-pill" data-set-lang="ar" aria-pressed="false">AR</button>
+      </div>
+      <button type="button" class="tb-pill" id="kit-theme-btn" data-k="nav_theme">🌓 Theme</button>
+    </div>
   </div>
 </header>
 
-<main class="wrap">
-  <nav class="crumbs" aria-label="Breadcrumb">
-    <a href="../index.html" data-k="c_home">Home</a> ›
-    <a href="index.html" data-k="c_tools">Calculators</a> ›
+<main class="kit-container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../index.html" data-k="c_home">Home</a> <span aria-hidden="true">›</span>
+    <a href="index.html" data-k="c_tools">Calculators</a> <span aria-hidden="true">›</span>
     <span data-k="c_cur">Offline AI 8B Desktop Kit</span>
   </nav>
 
-  <section class="hero">
+  <section class="hero-card">
     <div class="hero-badge" data-k="badge">● 100% AIR-GAPPED DESKTOP AI · QWEN3-8B Q4_K_M (4.68 GiB) · 6 LANGUAGES</div>
     <h1 data-k="h1">WaterTech Offline AI 8B Desktop Kit (Ollama &amp; llama.cpp)</h1>
     <p class="hero-sub" data-k="sub">Run our fine-tuned 8-billion-parameter wastewater engineering model directly on your laptop or workstation — zero cloud fees, zero latency, and zero confidential plant dossier uploads.</p>
