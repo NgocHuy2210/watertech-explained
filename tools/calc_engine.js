@@ -1517,11 +1517,13 @@
     const themeBtn = document.getElementById("calc-theme-btn");
     if (themeBtn) {
       themeBtn.addEventListener("click", () => {
-        if (window.WaterTechTheme && typeof window.WaterTechTheme.toggleMode === "function") {
-          window.WaterTechTheme.toggleMode();
+        if (window.WaterTechTheme && typeof window.WaterTechTheme.toggle === "function") {
+          window.WaterTechTheme.toggle();
         } else {
           const cur = document.documentElement.getAttribute("data-wt-mode") === "light" ? "dark" : "light";
           document.documentElement.setAttribute("data-wt-mode", cur);
+          document.documentElement.setAttribute("data-theme", cur);
+          document.documentElement.style.removeProperty("--bg");
         }
       });
     }

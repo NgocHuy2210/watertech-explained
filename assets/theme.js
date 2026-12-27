@@ -1221,6 +1221,7 @@
     const root = document.documentElement;
     root.setAttribute("data-wt-theme", t.id);
     root.setAttribute("data-wt-mode", t.mode);
+    root.setAttribute("data-theme", t.mode);
     root.style.colorScheme = t.mode;
     for (const [k, v] of Object.entries(t.vars)) {
       root.style.setProperty(k, v);
@@ -1459,6 +1460,7 @@
     getMode: () => currentTheme.mode,
     setTheme: (id) => applyTheme(id, true),
     toggle: toggleLightDark,
+    toggleMode: toggleLightDark,
     list: () => THEMES.map((t) => ({ id: t.id, mode: t.mode })),
   };
 })();

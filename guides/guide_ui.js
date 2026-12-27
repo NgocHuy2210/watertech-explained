@@ -279,12 +279,13 @@
   const themeBtn = document.getElementById("calc-theme-btn");
   if (themeBtn) {
     themeBtn.addEventListener("click", () => {
-      if (window.WaterTechTheme && typeof window.WaterTechTheme.toggleMode === "function") {
-        window.WaterTechTheme.toggleMode();
+      if (window.WaterTechTheme && typeof window.WaterTechTheme.toggle === "function") {
+        window.WaterTechTheme.toggle();
       } else {
         const cur = htmlEl.getAttribute("data-wt-mode") === "light" ? "dark" : "light";
         htmlEl.setAttribute("data-wt-mode", cur);
         htmlEl.setAttribute("data-theme", cur);
+        htmlEl.style.removeProperty("--bg");
       }
     });
   }
