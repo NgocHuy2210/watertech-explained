@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" data-wt-theme-native="1">
+<html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -7,6 +7,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>WaterTech Arena (Beta) — Học XLNT Qua Game Thực Chiến</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <script src="assets/theme.js?v=16"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
@@ -36,7 +37,7 @@
     }
 
     html[data-wt-mode="light"] {
-      --bg: #f1f5f9;
+      --bg: #f6f8fb;
       --surface: #ffffff;
       --surface-2: #f8fafc;
       --border: #cbd5e1;
@@ -70,9 +71,9 @@
     }
 
     .app {
-      max-width: 780px;
+      max-width: 880px;
       margin: 0 auto;
-      padding: 16px 14px 48px;
+      padding: 24px 16px 48px;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -487,17 +488,24 @@
     let mode = 'train';
     let totalXP = 0;
 
-    // Theme init (default dark matching watertechexplained.tech, toggleable to light)
-    let isLight = localStorage.getItem('wt_arena_theme') === 'light';
-    function applyTheme() {
-      document.documentElement.setAttribute('data-wt-mode', isLight ? 'light' : 'dark');
-      document.getElementById('themeBtn').textContent = isLight ? '🌙' : '☀️';
+    // Theme sync with site-wide Light-First Porcelain theme.js
+    function syncArenaThemeIcon() {
+      const isDark = document.documentElement.getAttribute('data-wt-mode') === 'dark';
+      const tb = document.getElementById('themeBtn');
+      if (tb) tb.textContent = isDark ? '☀️' : '🌙';
     }
-    applyTheme();
+    if (!document.documentElement.getAttribute('data-wt-mode')) {
+      document.documentElement.setAttribute('data-wt-mode', 'light');
+    }
+    syncArenaThemeIcon();
     document.getElementById('themeBtn').onclick = () => {
-      isLight = !isLight;
-      localStorage.setItem('wt_arena_theme', isLight ? 'light' : 'dark');
-      applyTheme();
+      if (window.WaterTechTheme && typeof window.WaterTechTheme.toggle === 'function') {
+        window.WaterTechTheme.toggle();
+      } else {
+        const next = document.documentElement.getAttribute('data-wt-mode') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-wt-mode', next);
+      }
+      syncArenaThemeIcon();
     };
 
     function addXP(pts) {
@@ -1231,6 +1239,8 @@
 
     document.getElementById('langBtn').onclick = () => {
       lang = lang === 'vi' ? 'en' : 'vi';
+      document.documentElement.lang = lang;
+      window.dispatchEvent(new CustomEvent('watertech:langchange', { detail: { lang } }));
       syncChrome();
       renderTrain();
       renderConn();

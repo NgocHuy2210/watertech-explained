@@ -1527,6 +1527,36 @@
   installCanvasThemeHook();
   applyTheme(currentTheme.id, false);
 
+  // Auto-load Unified Porcelain Site Shell across all non-simulation content pages
+  (function loadUnifiedSiteShell() {
+    const p = location.pathname || "/";
+    if (
+      window.self !== window.top ||
+      location.search.includes("embed=1") ||
+      location.search.includes("capture=1") ||
+      p.includes("/simulations/") ||
+      p.includes("/journey/") ||
+      p.includes("/assets/formula_map")
+    ) {
+      return;
+    }
+    const root = /\/(?:guides|tools)\/(?:vi|es|ja|zh|ar)\//.test(p)
+      ? "../../"
+      : (/\/(?:guides|tools)\//.test(p) ? "../" : "");
+    if (!document.querySelector('link[href*="site_shell.css"]')) {
+      const lk = document.createElement("link");
+      lk.rel = "stylesheet";
+      lk.href = `${root}assets/site_shell.css?v=2`;
+      (document.head || document.documentElement).appendChild(lk);
+    }
+    if (!document.querySelector('script[src*="site_shell.js"]')) {
+      const sc = document.createElement("script");
+      sc.src = `${root}assets/site_shell.js?v=1`;
+      sc.defer = true;
+      (document.head || document.documentElement).appendChild(sc);
+    }
+  })();
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", () => {
       mountWidget();

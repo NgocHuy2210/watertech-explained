@@ -1,0 +1,482 @@
+/* WaterTech Explained — Unified Porcelain Site Shell (Single Layout Across All 260+ Pages) */
+:root {
+  --wt-shell-max: 1240px;
+  --wt-shell-h: 58px;
+}
+
+/* ── 1. Unified Container Width & Calm Porcelain Surface (1240px everywhere) ── */
+body.wt-shell-ready {
+  background: var(--bg, #f6f8fb);
+  color: var(--ink, var(--fg, #0f172a));
+  padding-block-end: 0 !important;
+}
+html[data-wt-mode="light"] body.wt-shell-ready,
+html[data-theme="light"] body.wt-shell-ready {
+  background: #f6f8fb;
+  color: #0f172a;
+}
+html[data-wt-mode="dark"] body.wt-shell-ready {
+  background: #050d17;
+  color: #eaf4fc;
+}
+
+body.wt-shell-ready .container,
+body.wt-shell-ready.guides-hub .container,
+body.wt-shell-ready.guides-detail .container,
+body.wt-shell-ready .kit-container,
+body.wt-shell-ready .cmp-container,
+body.wt-shell-ready .wrap {
+  max-inline-size: var(--wt-shell-max) !important;
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 3vw, 28px);
+}
+
+/* ── 2. Unified Sticky 3-Part Header (Matches Homepage Gold Standard 58px) ── */
+header.wt-sh-topbar,
+header.wt-sh-topbar *,
+footer.wt-sh-footer,
+footer.wt-sh-footer * {
+  box-sizing: border-box;
+}
+header.wt-sh-topbar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 80;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.92);
+  border-block-end: 1px solid #e2e8f0;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  font-family: "Be Vietnam Pro", "Inter", system-ui, -apple-system, sans-serif;
+}
+html[data-wt-mode="dark"] header.wt-sh-topbar,
+html[data-theme="dark"] header.wt-sh-topbar {
+  background: rgba(5, 13, 23, 0.92);
+  border-block-end-color: #1a3550;
+}
+
+.wt-sh-inner {
+  max-inline-size: var(--wt-shell-max);
+  margin-inline: auto;
+  min-height: var(--wt-shell-h);
+  padding: 8px clamp(16px, 3vw, 28px);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Brand mark */
+.wt-sh-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+html[data-wt-mode="dark"] .wt-sh-brand,
+html[data-theme="dark"] .wt-sh-brand {
+  color: #f1f5f9;
+}
+.wt-sh-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #0284c7;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+  flex-shrink: 0;
+}
+html[data-wt-mode="dark"] .wt-sh-dot,
+html[data-theme="dark"] .wt-sh-dot {
+  background: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+}
+
+/* Center primary nav (clean text links, active underline) */
+.wt-sh-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.wt-sh-nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #475569;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.wt-sh-nav a:hover {
+  color: #0f172a;
+  background: #f1f5f9;
+}
+.wt-sh-nav a[aria-current="page"] {
+  color: #0284c7;
+  font-weight: 750;
+}
+.wt-sh-nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 12px 1px;
+  border-block-end: 2px solid #0284c7;
+  border-radius: 2px;
+}
+html[data-wt-mode="dark"] .wt-sh-nav a,
+html[data-theme="dark"] .wt-sh-nav a {
+  color: #93b0cb;
+}
+html[data-wt-mode="dark"] .wt-sh-nav a:hover,
+html[data-theme="dark"] .wt-sh-nav a:hover {
+  color: #ffffff;
+  background: rgba(56, 189, 248, 0.10);
+}
+html[data-wt-mode="dark"] .wt-sh-nav a[aria-current="page"],
+html[data-theme="dark"] .wt-sh-nav a[aria-current="page"] {
+  color: #38bdf8;
+}
+html[data-wt-mode="dark"] .wt-sh-nav a[aria-current="page"]::after,
+html[data-theme="dark"] .wt-sh-nav a[aria-current="page"]::after {
+  border-block-end-color: #38bdf8;
+}
+
+/* Right utility bar */
+.wt-sh-right {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Uniform 32x32 circular theme toggle across ALL pages (preserves native ID & listeners!) */
+.wt-sh-right .wt-theme-trigger {
+  display: none !important;
+}
+.wt-sh-right #theme-switcher-mount {
+  display: inline-flex;
+  align-items: center;
+}
+.wt-sh-right #calc-theme-btn,
+.wt-sh-right #cmp-theme-btn,
+.wt-sh-right #audit-theme-btn,
+.wt-sh-right #kit-theme-btn,
+.wt-sh-right #wt-sh-theme-btn {
+  width: 34px;
+  height: 34px;
+  min-height: 34px;
+  min-width: 34px;
+  padding: 0 !important;
+  border-radius: 999px !important;
+  border: 1px solid #e2e8f0 !important;
+  background: #ffffff !important;
+  color: #334155 !important;
+  font-size: 0 !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.wt-sh-right #calc-theme-btn::after,
+.wt-sh-right #cmp-theme-btn::after,
+.wt-sh-right #audit-theme-btn::after,
+.wt-sh-right #kit-theme-btn::after,
+.wt-sh-right #wt-sh-theme-btn::after {
+  content: "🌙";
+  font-size: 14px;
+  line-height: 1;
+}
+html[data-wt-mode="dark"] .wt-sh-right #calc-theme-btn,
+html[data-wt-mode="dark"] .wt-sh-right #cmp-theme-btn,
+html[data-wt-mode="dark"] .wt-sh-right #audit-theme-btn,
+html[data-wt-mode="dark"] .wt-sh-right #kit-theme-btn,
+html[data-wt-mode="dark"] .wt-sh-right #wt-sh-theme-btn {
+  border-color: #1e3a5f !important;
+  background: #0a1829 !important;
+  color: #fde68a !important;
+}
+html[data-wt-mode="dark"] .wt-sh-right #calc-theme-btn::after,
+html[data-wt-mode="dark"] .wt-sh-right #cmp-theme-btn::after,
+html[data-wt-mode="dark"] .wt-sh-right #audit-theme-btn::after,
+html[data-wt-mode="dark"] .wt-sh-right #kit-theme-btn::after,
+html[data-wt-mode="dark"] .wt-sh-right #wt-sh-theme-btn::after {
+  content: "☀️";
+}
+.wt-sh-right #calc-theme-btn:hover,
+.wt-sh-right #cmp-theme-btn:hover,
+.wt-sh-right #audit-theme-btn:hover,
+.wt-sh-right #kit-theme-btn:hover,
+.wt-sh-right #wt-sh-theme-btn:hover {
+  border-color: #0284c7 !important;
+}
+
+/* Uniform compact language pill wrapper */
+.wt-sh-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+html[data-wt-mode="dark"] .wt-sh-lang {
+  border-color: #1e3a5f;
+  background: #071322;
+}
+.wt-sh-lang .lang-seg,
+.wt-sh-lang .lang-toggle {
+  border: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 2px;
+}
+.wt-sh-lang a,
+.wt-sh-lang button {
+  min-height: 26px !important;
+  height: 26px;
+  padding: 0 8px !important;
+  border-radius: 999px !important;
+  border: none !important;
+  background: transparent;
+  color: #475569;
+  font: 700 11.5px/1 "Inter", system-ui, sans-serif !important;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+html[data-wt-mode="dark"] .wt-sh-lang a,
+html[data-wt-mode="dark"] .wt-sh-lang button {
+  color: #94a3b8;
+}
+.wt-sh-lang a.active-lang,
+.wt-sh-lang button.active-lang,
+.wt-sh-lang a.active,
+.wt-sh-lang button.active,
+.wt-sh-lang button[aria-pressed="true"] {
+  background: #0284c7 !important;
+  color: #ffffff !important;
+}
+.wt-sh-lang select {
+  height: 28px;
+  border: none !important;
+  background: transparent !important;
+  color: #0f172a !important;
+  font: 700 12px/1 "Inter", system-ui, sans-serif !important;
+  padding: 0 8px !important;
+  cursor: pointer;
+  outline: none;
+}
+.wt-sh-lang select option {
+  background: #ffffff;
+  color: #0f172a;
+}
+html[data-wt-mode="dark"] .wt-sh-lang select {
+  color: #f1f5f9 !important;
+}
+html[data-wt-mode="dark"] .wt-sh-lang select option {
+  background: #0a1829;
+  color: #f1f5f9;
+}
+
+/* Arena internal header cleanup when unified site shell is mounted */
+body.wt-shell-ready .app #themeBtn {
+  display: none !important;
+}
+
+/* Uniform right CTA pill (matches homepage #topbar-vip-btn warm porcelain pill) */
+.wt-sh-cta,
+.wt-sh-right #vip-status-pill {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  min-height: 34px;
+  padding: 0 13px !important;
+  border-radius: 999px !important;
+  border: 1px solid #f59e0b !important;
+  background: #fffbeb !important;
+  color: #92400e !important;
+  font: 700 12.5px/1 "Be Vietnam Pro", "Inter", system-ui, sans-serif !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.wt-sh-cta:hover,
+.wt-sh-right #vip-status-pill:hover {
+  background: #fef3c7 !important;
+  border-color: #d97706 !important;
+}
+html[data-wt-mode="dark"] .wt-sh-cta,
+html[data-wt-mode="dark"] .wt-sh-right #vip-status-pill {
+  background: rgba(245, 158, 11, 0.14) !important;
+  border-color: rgba(245, 158, 11, 0.45) !important;
+  color: #fde68a !important;
+}
+
+/* Study Pack moved hero action strip (cleanly out of topbar) */
+.wt-sh-page-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* ── 3. Unified Single-Row Hairline Footer Across ALL Pages ── */
+footer.wt-sh-footer {
+  margin-top: 56px;
+  border-top: 1px solid #e2e8f0;
+  background: transparent;
+  font-family: "Be Vietnam Pro", "Inter", system-ui, -apple-system, sans-serif;
+}
+html[data-wt-mode="dark"] footer.wt-sh-footer {
+  border-top-color: #1a3550;
+}
+.wt-sh-footer-inner {
+  max-inline-size: var(--wt-shell-max);
+  margin-inline: auto;
+  padding: 24px clamp(16px, 3vw, 28px) 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.wt-sh-footer-copy {
+  font-size: 13px;
+  color: #64748b;
+  font-weight: 500;
+}
+.wt-sh-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 13px;
+}
+.wt-sh-footer-links a {
+  color: #0284c7;
+  font-weight: 600;
+  text-decoration: none;
+}
+.wt-sh-footer-links a:hover {
+  text-decoration: underline;
+}
+html[data-wt-mode="dark"] .wt-sh-footer-links a {
+  color: #38bdf8;
+}
+
+/* Hide legacy fragmented footers replaced by unified footer */
+footer.wt-sh-legacy-hidden {
+  display: none !important;
+}
+
+/* ── 4. Mobile Uniform Responsive Topbar (<= 820px) ── */
+@media (max-width: 820px) {
+  .wt-sh-inner {
+    grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    row-gap: 6px;
+    column-gap: 6px;
+    padding: 8px 12px 6px;
+    min-height: 0;
+  }
+  .wt-sh-brand {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 13px;
+    gap: 6px;
+  }
+  .wt-sh-right {
+    grid-column: 2;
+    grid-row: 1;
+    gap: 5px;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .wt-sh-right #calc-theme-btn,
+  .wt-sh-right #cmp-theme-btn,
+  .wt-sh-right #audit-theme-btn,
+  .wt-sh-right #kit-theme-btn,
+  .wt-sh-right #wt-sh-theme-btn,
+  .wt-sh-right #wt-theme-quick {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    min-height: 30px !important;
+  }
+  .wt-sh-lang {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .wt-sh-lang::-webkit-scrollbar { display: none; }
+  .wt-sh-lang select {
+    max-width: 148px;
+    font-size: 11px !important;
+    padding: 0 5px !important;
+    text-overflow: ellipsis;
+  }
+  .wt-sh-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+    border-top: 1px solid #f1f5f9;
+    padding-top: 5px;
+    margin-inline: -12px;
+    padding-inline: 12px;
+  }
+  html[data-wt-mode="dark"] .wt-sh-nav {
+    border-top-color: #12273f;
+  }
+  .wt-sh-nav::-webkit-scrollbar { display: none; }
+  .wt-sh-nav a {
+    padding: 5px 10px;
+    font-size: 12.5px;
+  }
+  .wt-sh-cta,
+  .wt-sh-right #vip-status-pill {
+    display: none !important;
+  }
+  .wt-sh-lang a,
+  .wt-sh-lang button {
+    padding: 0 5px !important;
+    font-size: 10.5px !important;
+    height: 24px !important;
+    min-height: 24px !important;
+  }
+}
+
+/* Print cleanliness */
+@media print {
+  header.wt-sh-topbar,
+  footer.wt-sh-footer {
+    display: none !important;
+  }
+}
+
+/* Android Capacitor APK keeps native shell */
+body.wt-native-app header.wt-sh-topbar,
+body.wt-native-app footer.wt-sh-footer {
+  display: none !important;
+}

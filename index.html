@@ -469,19 +469,35 @@
       flex-shrink: 0;
     }
     .brand-count { display: none; }
+    body:not(.lab-open) .topbar {
+      padding-inline: max(clamp(16px, 3vw, 28px), calc((100% - 1240px) / 2 + clamp(16px, 3vw, 28px)));
+    }
     .top-nav {
       display: inline-flex;
       align-items: center;
-      gap: 24px;
+      gap: 8px;
     }
     .top-nav a {
+      position: relative;
+      padding: 7px 12px;
+      border-radius: 8px;
       color: var(--muted);
       text-decoration: none;
-      font-size: 14px;
-      font-weight: 550;
-      transition: color 0.15s ease;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: color 0.15s ease, background 0.15s ease;
     }
-    .top-nav a:hover { color: var(--fg); }
+    .top-nav a:hover { color: var(--fg); background: rgba(148, 163, 184, 0.12); }
+    .top-nav a[aria-current="page"] { color: #0284c7; font-weight: 750; }
+    .top-nav a[aria-current="page"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 12px 1px;
+      border-bottom: 2px solid #0284c7;
+      border-radius: 2px;
+    }
+    html[data-wt-mode="dark"] .top-nav a[aria-current="page"] { color: #38bdf8; }
+    html[data-wt-mode="dark"] .top-nav a[aria-current="page"]::after { border-bottom-color: #38bdf8; }
     body.lab-open .top-nav { display: none; }
     .search-wrap {
       width: clamp(290px, 30vw, 370px);
@@ -2054,9 +2070,9 @@
     <footer>
       <span>© WaterTech Explained · Open Interactive Engineering Labs</span>
       <div class="foot-links">
-        <a id="footer-tools-link" href="tools/index.html">30 Engineering Calculators</a>
+        <a id="footer-tools-link" href="tools/index.html">31 Engineering Calculators</a>
         <a id="footer-audit-link" href="tools/wwtp-health-audit-retrofit.html">60s Plant Audit</a>
-        <a id="footer-guides-link" href="guides/index.html">29 Troubleshooting Guides</a>
+        <a id="footer-guides-link" href="guides/index.html">30 Troubleshooting Guides</a>
         <a id="footer-journey-link" href="journey/index.html">2.5D Plant Journey</a>
         <a href="study_pack.html">Study Pack</a>
         <a href="https://www.youtube.com/@WaterTechExplained" target="_blank" rel="noopener">YouTube Channel</a>
@@ -3115,7 +3131,7 @@
       document.head.appendChild(gc);
     }
   </script>
-  <script defer src="assets/theme.js?v=15"></script>
+  <script defer src="assets/theme.js?v=16"></script>
   <script defer src="assets/i18n.js?v=62"></script>
   <script defer src="assets/guided_start.js?v=7"></script>
   <script defer src="assets/focus_audio.js?v=11"></script>
