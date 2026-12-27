@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="vi" data-calc-lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>30 Cẩm Nang Xử Lý Sự Cố Vận Hành &amp; Thiết Kế Trạm XLNT (QCVN 2025) | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/guides/vi/" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/guides/" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/guides/vi/" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/guides/es/" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/guides/ja/" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/guides/zh/" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/guides/ar/" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/guides/" />
+  <meta name="description" content="Kho 30 cẩm nang kỹ thuật thực chiến bằng tiếng Việt: xử lý bùn nở SVI cao, bùn nổi bể lắng 2, tụt pH độ kiềm 7.14, tắc màng MBR TMP, bể SBR, MBBR, UASB, màng RO Silic, Jar Test keo tụ PAC, điểm gãy Clo 7.6:1, DAF, búa nước bơm, phân hủy kỵ khí và nâng cấp đạt QCVN 14/40:2025." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/guides/vi/" />
+  <meta property="og:title" content="30 Cẩm Nang Xử Lý Sự Cố Vận Hành &amp; Thiết Kế Trạm XLNT (QCVN 2025) | WaterTech Explained" />
+  <meta property="og:description" content="Kho 30 cẩm nang kỹ thuật thực chiến bằng tiếng Việt: xử lý bùn nở SVI cao, bùn nổi bể lắng 2, tụt pH độ kiềm 7.14, tắc màng MBR TMP, bể SBR, MBBR, UASB, màng RO Silic, Jar Test keo tụ PAC, điểm gãy Clo 7.6:1, DAF, búa nước bơm, phân hủy kỵ khí và nâng cấp đạt QCVN 14/40:2025." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="30 Cẩm Nang Xử Lý Sự Cố Vận Hành &amp; Thiết Kế Trạm XLNT (QCVN 2025) | WaterTech Explained" />
+  <meta name="twitter:description" content="Kho 30 cẩm nang kỹ thuật thực chiến bằng tiếng Việt: xử lý bùn nở SVI cao, bùn nổi bể lắng 2, tụt pH độ kiềm 7.14, tắc màng MBR TMP, bể SBR, MBBR, UASB, màng RO Silic, Jar Test keo tụ PAC, điểm gãy Clo 7.6:1, DAF, búa nước bơm, phân hủy kỵ khí và nâng cấp đạt QCVN 14/40:2025." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../../tools/calc_common.css?v=4" />
+  <link rel="stylesheet" href="../guides_common.css?v=4" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "inLanguage": "vi", "name": "30 Cẩm Nang Xử Lý Sự Cố Vận Hành & Thiết Kế Trạm XLNT (QCVN 2025) | WaterTech Explained", "url": "https://watertechexplained.tech/guides/vi/", "description": "Kho 30 cẩm nang kỹ thuật thực chiến bằng tiếng Việt: xử lý bùn nở SVI cao, bùn nổi bể lắng 2, tụt pH độ kiềm 7.14, tắc màng MBR TMP, bể SBR, MBBR, UASB, màng RO Silic, Jar Test keo tụ PAC, điểm gãy Clo 7.6:1, DAF, búa nước bơm, phân hủy kỵ khí và nâng cấp đạt QCVN 14/40:2025.", "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Cách Xử Lý Chỉ Số SVI Cao (> 150 mL/g) & Trương Nở Bùn Sợi Trong Bể Aerotank", "url": "https://watertechexplained.tech/guides/vi/fix-high-svi-filamentous-bulking.html"}, {"@type": "ListItem", "position": 2, "name": "Cách Xử Lý Bùn Nổi Từng Mảng Do Khử Nitrat (N₂) Tại Bể Lắng Thứ Cấp", "url": "https://watertechexplained.tech/guides/vi/fix-rising-sludge-denitrification-clarifier.html"}, {"@type": "ListItem", "position": 3, "name": "Tại Sao Nitrat Hóa Làm Tụt pH Bể Aerotank (Quy Tắc 7,14) & Cách Châm Bù Kiềm", "url": "https://watertechexplained.tech/guides/vi/fix-nitrification-ph-crash-714-alkalinity.html"}, {"@type": "ListItem", "position": 4, "name": "Cách Phân Biệt & Xử Lý Bọt Nâu Đậm Nocardia / Microthrix Trên Bể Hiếu Khí", "url": "https://watertechexplained.tech/guides/vi/fix-nocardia-brown-foam-aeration-tank.html"}, {"@type": "ListItem", "position": 5, "name": "Phân Biệt Bùn Vụn (Pin-Floc) & Bùn Phân Tán: Xử Lý Nước Sau Bể Lắng Bị Đục Mờ", "url": "https://watertechexplained.tech/guides/vi/fix-pin-floc-straggler-floc-cloudy-effluent.html"}, {"@type": "ListItem", "position": 6, "name": "Phân Biệt Chuẩn Ngăn Thiếu Khí (Anoxic) & Kỵ Khí (Anaerobic): Chống Ngộ Độc Nitrat Trong A²/O", "url": "https://watertechexplained.tech/guides/vi/anoxic-vs-anaerobic-zones-bardenpho-a2o.html"}, {"@type": "ListItem", "position": 7, "name": "Xử Lý Sự Cố Bể SBR & Bẫy Đỉnh Xả Gạn 2,1×: Tránh Trôi Bùn Và Trượt Khử Trùng", "url": "https://watertechexplained.tech/guides/vi/sbr-decant-surge-cycle-troubleshooting.html"}, {"@type": "ListItem", "position": 8, "name": "Cách Chẩn Đoán & Xử Lý Tăng Áp Xuyên Màng (TMP) & Nghẹt Màng MBR", "url": "https://watertechexplained.tech/guides/vi/fix-mbr-high-tmp-membrane-fouling.html"}, {"@type": "ListItem", "position": 9, "name": "Hướng Dẫn Vận Hành & Cải Tạo MBBR: Chống Đọng Giá Thể, Nghẹt Lưới Chắn & Thiếu DO", "url": "https://watertechexplained.tech/guides/vi/mbbr-carrier-washout-media-fill-retrofit.html"}, {"@type": "ListItem", "position": 10, "name": "Xử Lý Sự Cố Bể Kỵ Khí UASB: Tỷ Lệ VFA/Độ Kiềm, Chua Bể & Trôi Bùn Hạt", "url": "https://watertechexplained.tech/guides/vi/uasb-sludge-granule-washout-vfa-alkalinity.html"}, {"@type": "ListItem", "position": 11, "name": "Xử Lý Cáu Cặn & Nghẹt Màng RO Tái Sử Dụng: Chỉ Số LSI, Giới Hạn Silic & Chênh Áp ΔP", "url": "https://watertechexplained.tech/guides/vi/ro-membrane-silica-scaling-lsi-fouling.html"}, {"@type": "ListItem", "position": 12, "name": "Tái Sử Dụng Nước Thải Cho Tháp Giải Nhiệt: Vì Sao Ngưỡng 150 mg/L SiO₂ Khóa Chu Kỳ Cô Đặc CoC", "url": "https://watertechexplained.tech/guides/vi/cooling-tower-silica-150-mgl-reuse-guide.html"}, {"@type": "ListItem", "position": 13, "name": "Kỹ Thuật Jar Test & Xử Lý Sự Cố Keo Tụ PAC: Tránh Bẫy Quá Liều Đảo Điện Tích Zeta & Trôi Bông Lamella", "url": "https://watertechexplained.tech/guides/vi/coagulation-jar-test-pac-overdose-zeta-potential.html"}, {"@type": "ListItem", "position": 14, "name": "Vì Sao Châm Thêm Clo Lại Làm Clo Dư Tụt Xuống 0? Bản Chất Điểm Gãy 7,6:1 & Đường Cong HOCl", "url": "https://watertechexplained.tech/guides/vi/breakpoint-chlorination-zone-3-residual-drop.html"}, {"@type": "ListItem", "position": 15, "name": "Chống Chảy Tắt Trong Bể Khử Trùng Clo: Hệ Số Vách Ngăn (BF), Thời Gian T₁₀ & Chỉ Số CT", "url": "https://watertechexplained.tech/guides/vi/chlorine-contact-tank-short-circuiting-t10-ct.html"}, {"@type": "ListItem", "position": 16, "name": "Xử Lý Sự Cố Tuyển Nổi DAF: Bọt To Phá Bông, Thiếu Tỷ Lệ Khí/Rắn (A/S) & Trôi Dầu Mỡ", "url": "https://watertechexplained.tech/guides/vi/daf-flotation-microbubble-shear-air-to-solids.html"}, {"@type": "ListItem", "position": 17, "name": "Hướng Dẫn Khử Phốt-Pho Hóa Lý Bằng Phèn Nhôm (Alum) & FeCl₃: Tỷ Lệ Mol & Lượng Bùn Phát Sinh", "url": "https://watertechexplained.tech/guides/vi/chemical-phosphorus-removal-alum-ferric-dosing.html"}, {"@type": "ListItem", "position": 18, "name": "Vận Hành & Xử Lý Sự Cố Fenton AOP Cho Nước Thải Dệt Nhuộm / Rỉ Rác: Cửa Sổ pH 3,0 & Bẫy Dư H₂O₂", "url": "https://watertechexplained.tech/guides/vi/fenton-aop-recalcitrant-cod-textile-leachate.html"}, {"@type": "ListItem", "position": 19, "name": "Cách Chống Xâm Thực Bơm (NPSHa > NPSHr) & Cắt Sóng Búa Nước Joukowsky Trên Đường Ống", "url": "https://watertechexplained.tech/guides/vi/prevent-pump-cavitation-npsha-water-hammer.html"}, {"@type": "ListItem", "position": 20, "name": "Cắt Giảm 30–45% Tiền Điện Bể Sục Khí: Định Luật Lập Phương VFD, Tắc Đĩa Khí & Tự Động Hóa DO", "url": "https://watertechexplained.tech/guides/vi/aeration-blower-vfd-energy-audit-cube-law.html"}, {"@type": "ListItem", "position": 21, "name": "Ngăn Chặn Ăn Mòn Đỉnh Cống Do Khí H₂S (pH < 2): Vận Tốc Tự Làm Sạch, Cống Trứng & Châm Nitrat", "url": "https://watertechexplained.tech/guides/vi/stop-h2s-sewer-crown-corrosion-sulfide-control.html"}, {"@type": "ListItem", "position": 22, "name": "Cách Kiểm Tra Trắc Dọc Thủy Lực Nhà Máy (HGL) & Tránh Tràn Bể Khi Lưu Lượng Đỉnh", "url": "https://watertechexplained.tech/guides/vi/hydraulic-grade-line-hgl-backwater-flooding.html"}, {"@type": "ListItem", "position": 23, "name": "Tại Sao Bể Bê Tông Ngầm Bị Đẩy Nổi Khi Hút Cạn? Kiểm Tra Hệ Số An Toàn SF ≥ 1,20 & Giải Pháp Neo", "url": "https://watertechexplained.tech/guides/vi/underground-tank-buoyancy-uplift-safety-factor.html"}, {"@type": "ListItem", "position": 24, "name": "Tối Ưu Bể Lắng Cát: Giữ Vận Tốc 0,30 m/s Để Tách Sạch Cát Mà Không Giữ Bùn Hữu Cơ", "url": "https://watertechexplained.tech/guides/vi/grit-chamber-velocity-control-vortex-vs-channel.html"}, {"@type": "ListItem", "position": 25, "name": "Xử Lý Sự Cố Máy Ép Bùn: Nghẹt Lưới Băng Tải, Bẫy Trượt Do Dư Polymer & Tải Tuần Hoàn Nước Ép", "url": "https://watertechexplained.tech/guides/vi/sludge-dewatering-belt-blinding-polymer-overdose.html"}, {"@type": "ListItem", "position": 26, "name": "Cẩm Nang Ôn Thi Vận Hành & Kỹ Sư Môi Trường: 10 Bẫy Công Thức & Đổi Đơn Vị Hay Sai Nhất", "url": "https://watertechexplained.tech/guides/vi/wastewater-operator-exam-top-10-math-traps.html"}, {"@type": "ListItem", "position": 27, "name": "Hồ Sơ Thực Chiến: Nâng Gấp 3 Công Suất Trạm XLNT Trên Đúng Mặt Bằng Cũ (MBBR + Lamella + EQ)", "url": "https://watertechexplained.tech/guides/vi/retrofitting-existing-wwtp-capacity-upgrade-case-study.html"}, {"@type": "ListItem", "position": 28, "name": "Hướng Dẫn Thực Chiến Nâng Cấp Trạm XLNT Đạt QCVN 14:2025 & QCVN 40:2025/BTNMT (Bỏ Hệ Số Kq/Kf)", "url": "https://watertechexplained.tech/guides/vi/nang-cap-tram-xlnt-dat-qcvn-14-40-2025-bo-kq-kf.html"}, {"@type": "ListItem", "position": 29, "name": "Xử Lý Sự Cố Bể Phân Hủy Kỵ Khí Bùn (Digester): Bọt Trào Mái, Van Kleeck VSR% & Tụt Khí Biogas", "url": "https://watertechexplained.tech/guides/vi/anaerobic-digester-foaming-vsr-biogas-troubleshooting.html"}, {"@type": "ListItem", "position": 30, "name": "Xử Lý Sự Cố Khử Trùng Đèn UV: Hệ Số Truyền Tia UVT Thấp (< 65%), Đóng Cặn Thạch Anh & Trượt Coliform", "url": "https://watertechexplained.tech/guides/vi/uv-disinfection-low-uvt-quartz-fouling-troubleshooting.html"}]}}</script>
+</head>
+<body class="guides-page guides-hub" data-default-lang="vi" data-static-lang="vi" data-show-tpl="Hiển thị {shown} / {total} cẩm nang" data-i18n-prefix="../i18n/">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=vi">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="../../index.html?lang=vi">← 30 Mô Phỏng 60fps</a>
+      <a class="tb-pill" href="../../tools/vi/index.html">🧮 31 Công cụ tính</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=vi">📘 Study Pack Miễn Phí</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 Giao diện</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=vi">⚡ Bộ Dựng Sơ Đồ</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <section class="hub-hero">
+    <div class="hub-hero-top">
+      <div class="hub-hero-copy">
+        <div class="hero-badge">● 30 CẨM NANG XỬ LÝ SỰ CỐ &amp; THIẾT KẾ XLNT (GỒM QCVN 14/40:2025)</div>
+        <h1>Kho Cẩm Nang Xử Lý Sự Cố Vận Hành &amp; Hồ Sơ Thiết Kế XLNT</h1>
+        <p class="hero-sub">Tài liệu tra cứu sự cố chuẩn thực chiến tích hợp checklist 5 bước ngoài trạm, ma trận chẩn đoán nhanh và liên kết thẳng tới 30 mô phỏng 60fps cùng 31 công cụ tính (kèm lộ trình nâng cấp đạt QCVN 14/40:2025).</p>
+      </div>
+      <search class="hub-search-box">
+        <div class="hub-search-label">
+          <label for="guide-search-input">Tìm nhanh cẩm nang</label>
+          <span class="hub-count-badge" id="guide-visible-count">30 / 30</span>
+        </div>
+        <div class="hub-search-input-wrap">
+          <span class="hub-search-ico" aria-hidden="true">🔎</span>
+          <input id="guide-search-input" type="search" placeholder="Tìm SVI, bùn nổi, pH 7.14, MBR, RO, QCVN..." autocomplete="off" spellcheck="false" />
+          <button type="button" class="hub-search-clear" id="guide-search-clear" aria-label="Xóa từ khóa">✕</button>
+        </div>
+      </search>
+    </div>
+    <div class="cat-pills" role="group" aria-label="Danh mục cẩm nang"><button type="button" class="cat-pill" data-filter-cat="all" aria-pressed="true">Tất cả Cẩm nang <span class="pill-cnt">30</span></button>
+<button type="button" class="cat-pill" data-filter-cat="bio" aria-pressed="false">Bùn hoạt tính &amp; BNR <span class="pill-cnt">7</span></button>
+<button type="button" class="cat-pill" data-filter-cat="membrane" aria-pressed="false">Màng MBR, MBBR, UASB &amp; RO <span class="pill-cnt">5</span></button>
+<button type="button" class="cat-pill" data-filter-cat="physchem" aria-pressed="false">Hóa lý &amp; Khử trùng <span class="pill-cnt">7</span></button>
+<button type="button" class="cat-pill" data-filter-cat="hydraulics" aria-pressed="false">Bơm, Cống &amp; Kết cấu <span class="pill-cnt">6</span></button>
+<button type="button" class="cat-pill" data-filter-cat="sludge" aria-pressed="false">Bùn &amp; Biogas <span class="pill-cnt">2</span></button>
+<button type="button" class="cat-pill" data-filter-cat="exam" aria-pressed="false">Ôn thi &amp; Cải tạo <span class="pill-cnt">2</span></button>
+<button type="button" class="cat-pill" data-filter-cat="vn2025" aria-pressed="false">Quy chuẩn QCVN 2025 <span class="pill-cnt">1</span></button></div>
+  </section>
+
+  <section class="hub-grid" aria-label="Danh mục 30 Cẩm nang XLNT tiếng Việt">
+    <a class="hub-card cat-bio" href="fix-high-svi-filamentous-bulking.html" data-slug="fix-high-svi-filamentous-bulking" data-cat="bio" data-tags="SVI high 150 200 filamentous bulking sludge settling clarifier blanket Type 021N Sphaerotilus RAS WAS">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>BÙN HOẠT TÍNH</span></div>
+    <span class="hub-steps-chip">5 bước</span>
+  </div>
+  <h2 class="hub-title">Cách Xử Lý Chỉ Số SVI Cao (&gt; 150 mL/g) &amp; Trương Nở Bùn Sợi Trong Bể Aerotank</h2>
+  <p class="hub-desc">Hướng dẫn thực chiến chẩn đoán và xử lý SVI &gt; 150 mL/g, trương nở bùn sợi: phân biệt bùn đặc với bùn sợi, tìm đúng nguyên nhân thiếu DO/dinh dưỡng/F:M thấp và cứu bể lắng an toàn.</p>
+  <div class="hub-foot">
+    <span>Xem cẩm nang →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-bio" href="fix-rising-sludge-denitrification-clarifier.html" data-slug="fix-rising-sludge-denitrification-clarifier" data-cat="bio" data-tags="rising sludge floating clumps denitrification N2 bubbles secondary clarifier nitrate blanket RAS">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>BÙN HOẠT TÍNH</span></div>
+    <span class="hub-steps-chip">5 bước</span>
+  </div>
+  <h2 class="hub-title">Cách Xử Lý Bùn Nổi Từng Mảng Do Khử Nitrat (N₂) Tại Bể Lắng Thứ Cấp</h2>
+  <p class="hub-desc">Phân biệt chuẩn bùn nổi do khí N₂ khử Nitrat với bùn trương nở, rút ngắn thời gian lưu bùn tại đáy bể lắng và điều chỉnh tuần hoàn Anoxic triệt để.</p>
+  <div class="hub-foot">
+    <span>Xem cẩm nang →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-bio" href="fix-nitrification-ph-crash-714-alkalinity.html" data-slug="fix-nitrification-ph-crash-714-alkalinity" data-cat="bio" data-tags="nitrification pH drop crash 7.14 alkalinity CaCO3 NaHCO3 soda ash anoxic 3.57 ammonia violation">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>NITRAT HÓA &amp; ĐỘ KIỀM</span></div>
+    <span class="hub-steps-chip">5 bước</span>
+  </div>
+  <h2 class="hub-title">Tại Sao Nitrat Hóa Làm Tụt pH Bể Aerotank (Quy Tắc 7,14) &amp; Cách Châm Bù Kiềm</h2>
+  <p class="hub-desc">Giải thích bản chất quy tắc 7,14 mg CaCO₃ / mg NH₄⁺-N, vì sao tụt pH &lt; 6,5 làm tê liệt quá trình khử Amoni và cách tính chính xác lượng NaHCO₃ hoặc hồi kiềm bằng bể Anoxic.</p>
+  <div class="hub-foot">
+    <span>Xem cẩm nang →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-bio" href="fix-nocardia-brown-foam-aeration-tank.html" data-slug="fix-nocardia-brown-foam-aeration-tank" data-cat="bio" data-tags="Nocardia Microthrix brown foam scum aeration tank grease FOG SRT selector chlorination">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>BÙN HOẠT TÍNH</span></div>
+    <span class="hub-steps-chip">5 bước</span>
+  </div>
+  <h2 class="hub-title">Cách Phân Biệt &amp; Xử Lý Bọt Nâu Đậm Nocardia / Microthrix Trên Bể Hiếu Khí</h2>
+  <p class="hub-desc">Phân biệt chuẩn bọt trắng bùn non với bọt nâu sô-cô-la Nocardia/Microthrix, cắt vòng lặp giữ bọt tại bể lắng và hạ SRT/FOG đúng kỹ thuật.</p>
+  <div class="hub-foot">
+    <span>Xem cẩm nang →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-bio" href="fix-pin-floc-straggler-floc-cloudy-effluent.html" data-slug="fix-pin-floc-straggler-floc-cloudy-effluent" data-cat="bio" data-tags="pin floc straggler floc dispersed growth cloudy turbid clarifier effluent low SVI old sludge toxicity">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>BÙN HOẠT TÍNH</span></div>
+    <span class="hub-steps-chip">5 bước</span>
+  </div>
+  <h2 class="hub-title">Phân Biệt Bùn Vụn (Pin-Floc) &amp; Bùn Phân Tán: Xử Lý Nước Sau Bể Lắng Bị Đục Mờ</h2>
+  <p class="hub-desc">Vì sao SVI &lt; 60 mL/g nhưng nước ra bể lắng vẫn đục TSS cao: phân biệt bùn già vỡ bông (Pin-floc) với sốc độc/bùn non phân tán và cách khắc phục chuẩn.</p>
+  <div class="hub-foot">
+    <span>Xem cẩm nang →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-bio" href="anoxic-vs-anaerobic-zones-bardenpho-a2o.html" data-slug="anoxic-vs-anaerobic-zones-bardenpho-a2o" data-cat="bio" data-tags="anoxic anaerobic aerobic ORP A2O Bardenpho EBPR Bio-P nitrate poisoning PAO internal recycle IR">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>KHỬ NITƠ &amp; PHỐT-PHO (A²/O)</span></div>
+    <span class="hub-steps-chip">5 bước</span>
+  </div>
+  <h2 class="hub-title">Phân Biệt Chuẩn Ngăn Thiếu Khí (Anoxic) &amp; Kỵ Khí (Anaerobic): Chống Ngộ Độc Nitrat Trong A²/O</h2>
+  <p class="hub-desc">Nắm vững dải ORP, lý do O₂ hoặc NO₃⁻ lọt vào ngăn Kỵ khí (Anaerobic) phá hủy khử Phốt-pho sinh học (EBPR) và cách chỉnh tỷ lệ hồi lưu RAS + IR trong A²/O &amp; MLE.</p>
+  <div class="hub-foot">
+    <span>Xem cẩm nang →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-bio" href="sbr-decant-surge-cycle-troubleshooting.html" data-slug="sbr-decant-surge-cycle-troubleshooting" data-cat="bio" data-tags="SBR sequencing batch reactor decanter 2.1x decant surge cycle settle fill disinfection CT TSS">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>BỂ PHẢN ỨNG THEO MẺ SBR</span></div>
+    <span class="hub-steps-chip">5 bước</span>
+  </div>
+  <h2 class="hub-title">Xử Lý Sự Cố Bể SBR &amp; Bẫy Đỉnh Xả Gạn 2,1×: Tránh Trôi Bùn Và Trượt Khử Trùng</h2>
+  <p class="hub-desc">Làm chủ chu trình 4 pha bể SBR (Nạp, Phản ứng, Lắng, Chắt nước), lý do đỉnh xả Decanter gấp 2–3 lần Q_tb làm trượt khử trùng CT và cách tính an toàn.</p>
+  <div class="hub-foot">
+    <span>Xem cẩm nang →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-membrane" href="fix-mbr-high-tmp-membrane-fouling.html" data-slug="fix-mbr-high-tmp-membrane-fouling" data-cat="membrane" data-tags="MBR membrane fouling high TMP transmembrane pressure flux LMH scour air CIP NaOCl citric fine screen 2mm">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>MÀNG LỌC MBR</span></div>
+    <span class="hub-steps-chip">5 bước</span>
+  </div>
+  <h2 class="hub-title">Cách Chẩn Đoán &amp; Xử Lý Tăng Áp Xuyên Màng (TMP) &amp; Nghẹt Màng MBR</h2>
+  <p class="hub-desc">Phân biệt chuẩn tắc màng sinh học, cáu cặn vô cơ và quấn tóc rác tinh trên module màng PVDF MBR; tối ưu thông lượng (12–20 LMH), khí sục rửa màng và quy trình rửa hóa chất CIP.</p>
+  <div class="hub-foot">
+    <span>Xem cẩm nang →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-membrane" href="mbbr-carrier-washout-media-fill-retrofit.html" data-slug="mbbr-carrier-washout-media-fill-retrofit" data-cat="membrane" data-tags="MBBR IFAS moving bed biofilm carrier fill percentage retention sieve blinding SALR nitrification DO retrofit">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>GIÁ THỂ DI ĐỘNG MBBR</span></div>
+    <span class="hub-steps-chip">5 bước</span>
+  </div>
+  <h2 class="hub-title">Hướng Dẫn Vận Hành &amp; Cải Tạo MBBR: Chống Đọng Giá Thể, Nghẹt Lưới Chắn &amp; Thiếu DO</h2>
+  <p class="hub-desc">Tránh 4 lỗi kinh điển của bể MBBR: đổ giá thể vượt 65%, nghẹt lưới chắn SUS304, để DO &lt; 3 mg/L làm suy yếu màng sinh học Nitrat hóa và tính sai tải diện tích bề mặt SALR.</p>
+  <div class="hub-foot">
+    <span>Xem cẩm nang →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-membrane" href="uasb-sludge-granule-washout-vfa-alkalinity.html" data-slug="uasb-sludge-granule-washout-vfa-alkalinity" data-cat="membrane" data-tags="UASB anaerobic reactor granule washout VFA alkalinity ratio souring acidification biogas methane upflow velocity">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>KỴ KHÍ UASB &amp; BIOGAS</span></div>
+    <span class="hub-steps-chip">5 bước</span>
+  </div>
+  <h2 class="hub-title">Xử Lý Sự Cố Bể Kỵ Khí UASB: Tỷ Lệ VFA/Độ Kiềm, Chua Bể &amp; Trôi Bùn Hạt</h2>
+  <p class="hub-desc">Phát hiện sớm nguy cơ chua bể UASB bằng tỷ lệ VFA/Kiềm (&lt; 0,30), kiểm soát vận tốc dòng dâng &lt; 1,0 m/h giữ bùn hạt và bảo vệ vi khuẩn sinh Mê-tan khỏi sốc pH/Sunfat.</p>
+  <div class="hub-foot">
+    <span>Xem cẩm nang →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-membrane" href="ro-membrane-silica-scaling-lsi-fouling.html" data-slug="ro-membrane-silica-scaling-lsi-fouling" data-cat="membrane" data-tags="RO reverse osmosis scaling biofouling LSI silica 120 150 differential pressure dP CIP antiscalant SDI">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>MÀNG RO &amp; TÁI SỬ DỤNG</span></div>
+    <span class="hub-steps-chip">5 bước</span>
+  </div>
+  <h2 class="hub-title">Xử Lý Cáu Cặn &amp; Nghẹt Màng RO Tái Sử Dụng: Chỉ Số LSI, Giới Hạn Silic &amp; Chênh Áp ΔP</h2>
+  <p class="hub-desc">Phân biệt trong 30 giây giữa nghẹt sinh học ở Stage 1 và cáu cặn khoáng ở Stage 2 qua ΔP, độ dẫn và lưu lượng thấm — kiểm soát chuẩn LSI &amp; giới hạn Silic dòng thải.</p>
+  <div class="hub-foot">
+    <span>Xem cẩm nang →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-membrane" href="cooling-tower-silica-150-mgl-reuse-guide.html" data-slug="cooling-tower-silica-150-mgl-reuse-guide" data-cat="membrane" data-tags="cooling tower water reuse silica 150 mg/L cycles of concentration CoC blowdown makeup evaporation ASHRAE">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>THÁP GIẢI NHIỆT &amp; TÁI SỬ DỤNG</span></div>
+    <span class="hub-steps-chip">5 bước</span>
+  </div>
+  <h2 class="hub-title">Tái Sử Dụng Nước Thải Cho Tháp Giải Nhiệt: Vì Sao Ngưỡng 150 mg/L SiO₂ Khóa Chu Kỳ Cô Đặc CoC</h2>
+  <p class="hub-desc">Cách tính Chu kỳ cô đặc cực đại CoC, lưu lượng xả đáy và nước bù cho tháp giải nhiệt dùng nước tái sử dụng — tránh đóng cặn Silic cứng như thủy tinh và kiểm soát vi sinh.</p>
+  <div class="hub-foot">
+    <span>Xem cẩm nang →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-physchem" href="coagulation-jar-test-pac-overdose-zeta-potential.html" data-slug="coagulation-jar-test-pac-overdose-zeta-potential" data-cat="physchem" data-tags="jar test coagulation PAC alum overdose charge reversal zeta potential 0 mV lamella 60 degree clarifier turbidity">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>KEO TỤ – TẠO BÔNG &amp; LAMELLA</span></div>
+    <span class="hub-steps-chip">5 bước</span>
+  </div>
+  <h2 class="hub-title">Kỹ Thuật Jar Test &amp; Xử Lý Sự Cố Keo Tụ PAC: Tránh Bẫy Quá Liều Đảo Điện Tích Zeta &amp; Trôi Bông Lamella</h2>
+  <p class="hub-desc">Hiểu bản chất vì sao châm quá liều PAC/Phèn nhôm lại làm nước ĐỤC TRỞ LẠI (đảo điện thế Zeta từ −30 mV vượt qua 0 lên +20 mV), quy trình chạy Jar Test 6 cốc và tối ưu tấm lắng nghiêng 60° Lamella.</p>
+  <div class="hub-foot">
+    <span>Xem cẩm nang →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-physchem" href="breakpoint-chlorination-zone-3-residual-drop.html" data-slug="breakpoint-chlorination-zone-3-residual-drop" data-cat="physchem" data-tags="breakpoint chlorination 7.6:1 zone 3 dip residual drops HOCl OCl pKa 7.5 ammonia chloramines pH">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>KHỬ TRÙNG CLO &amp; pH</span></div>
+    <span class="hub-steps-chip">5 bước</span>
+  </div>
+  <h2 class="hub-title">Vì Sao Châm Thêm Clo Lại Làm Clo Dư Tụt Xuống 0? Bản Chất Điểm Gãy 7,6:1 &amp; Đường Cong HOCl</h2>
+  <p class="hub-desc">Giải mã bí ẩn số 1 ngoài trạm &amp; trong đề thi: vì sao Clo dư tụt giảm trong Vùng 3 (5:1 đến 7,6:1 Cl₂:NH₃-N), và vì sao pH &gt; 8,0 làm mất tới 90% sức diệt khuẩn của HOCl.</p>
+  <div class="hub-foot">
+    <span>Xem cẩm nang →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-physchem" href="chlorine-contact-tank-short-circuiting-t10-ct.html" data-slug="chlorine-contact-tank-short-circuiting-t10-ct" data-cat="physchem" data-tags="chlorine contact tank short circuiting T10 baffling factor BF CT disinfection coliform serpentine baffle">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>KHỬ TRÙNG &amp; THỦY LỰC BỂ</span></div>
+    <span class="hub-steps-chip">5 bước</span>
+  </div>
+  <h2 class="hub-title">Chống Chảy Tắt Trong Bể Khử Trùng Clo: Hệ Số Vách Ngăn (BF), Thời Gian T₁₀ &amp; Chỉ Số CT</h2>
+  <p class="hub-desc">Vì sao bể khử trùng tính HRT 45 phút vẫn trượt Coliform: hiểu cơ chế chảy tắt làm tụt thời gian thực T₁₀ mất 70–90% và cách bố trí vách ngăn zích-zắc L:W ≥ 40:1.</p>
+  <div class="hub-foot">
+    <span>Xem cẩm nang →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-physchem" href="daf-flotation-microbubble-shear-air-to-solids.html" data-slug="daf-flotation-microbubble-shear-air-to-solids" data-cat="physchem" data-tags="DAF dissolved air flotation microbubble 30 60 micron saturator pressure 5 bar air to solids A/S ratio FOG recycle">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>TUYỂN NỔI SIÊU VI BỌT DAF</span></div>
+    <span class="hub-steps-chip">5 bước</span>
+  </div>
+  <h2 class="hub-title">Xử Lý Sự Cố Tuyển Nổi DAF: Bọt To Phá Bông, Thiếu Tỷ Lệ Khí/Rắn (A/S) &amp; Trôi Dầu Mỡ</h2>
+  <p class="hub-desc">Chẩn đoán lý do bể tuyển nổi DAF xử lý kém nước thải thủy sản, sữa, giết mổ: giữ áp bồn bão hòa 4,5–6,0 bar, hồi lưu 20–40%, kích thước bọt 30–60 µm và tỷ lệ khí/rắn A/S chuẩn.</p>
+  <div class="hub-foot">
+    <span>Xem cẩm nang →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-physchem" href="chemical-phosphorus-removal-alum-ferric-dosing.html" data-slug="chemical-phosphorus-removal-alum-ferric-dosing" data-cat="physchem" data-tags="chemical phosphorus removal TP orthophosphate alum ferric chloride FeCl3 molar ratio Al:P Fe:P sludge">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>KHỬ PHỐT-PHO HÓA LÝ</span></div>
+    <span class="hub-steps-chip">5 bước</span>
+  </div>
+  <h2 class="hub-title">Hướng Dẫn Khử Phốt-Pho Hóa Lý Bằng Phèn Nhôm (Alum) &amp; FeCl₃: Tỷ Lệ Mol &amp; Lượng Bùn Phát Sinh</h2>
+  <p class="hub-desc">Vì sao tỷ lệ mol lý thuyết 1:1 không thể kéo Tổng P xuống &lt; 1,0 mg/L: áp dụng chuẩn tỷ lệ Al:P / Fe:P thực tế (1,5–3,0:1), kiểm tra độ kiềm tiêu thụ và dự trù bùn hóa lý tăng thêm.</p>
+  <div class="hub-foot">
+    <span>Xem cẩm nang →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-physchem" href="fenton-aop-recalcitrant-cod-textile-leachate.html" data-slug="fenton-aop-recalcitrant-cod-textile-leachate" data-cat="physchem" data-tags="Fenton AOP advanced oxidation textile color leachate refractory COD H2O2 FeSO4 pH 3 hydroxyl radical">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>OXY HÓA BẬC CAO FENTON AOP</span></div>
+    <span class="hub-steps-chip">5 bước</span>
+  </div>
+  <h2 class="hub-title">Vận Hành &amp; Xử Lý Sự Cố Fenton AOP Cho Nước Thải Dệt Nhuộm / Rỉ Rác: Cửa Sổ pH 3,0 &amp; Bẫy Dư H₂O₂</h2>
+  <p class="hub-desc">Làm chủ công nghệ oxy hóa Fenton (Fe²⁺ + H₂O₂ → •OH) xử lý COD khó phân hủy và độ màu: vì sao bắt buộc giữ pH 2,8–3,5, bẫy dư H₂O₂ làm ảo kết quả đo COD và cách tối ưu bùn sắt.</p>
+  <div class="hub-foot">
+    <span>Xem cẩm nang →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-hydraulics" href="prevent-pump-cavitation-npsha-water-hammer.html" data-slug="prevent-pump-cavitation-npsha-water-hammer" data-cat="hydraulics" data-tags="pump cavitation NPSHa NPSHr water hammer Joukowsky surge check valve VFD impeller damage">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>BƠM, XÂM THỰC &amp; BÚA NƯỚC</span></div>
+    <span class="hub-steps-chip">5 bước</span>
+  </div>
+  <h2 class="hub-title">Cách Chống Xâm Thực Bơm (NPSHa &gt; NPSHr) &amp; Cắt Sóng Búa Nước Joukowsky Trên Đường Ống</h2>
+  <p class="hub-desc">Xử lý triệt để tiếng lạo xạo xâm thực phá cánh bơm (NPSHa ≥ NPSHr + 1,0 m) và ngăn vỡ ống áp lực PN10/PN16 do sóng búa nước Joukowsky (ΔP = ρ·a·Δv) khi mất điện đột ngột.</p>
+  <div class="hub-foot">
+    <span>Xem cẩm nang →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-hydraulics" href="aeration-blower-vfd-energy-audit-cube-law.html" data-slug="aeration-blower-vfd-energy-audit-cube-law" data-cat="hydraulics" data-tags="aeration blower VFD cube law energy savings SOTR alpha factor fine bubble diffuser fouling DO control kWh/m3">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>NĂNG LƯỢNG &amp; MÁY THỔI KHÍ</span></div>
+    <span class="hub-steps-chip">5 bước</span>
+  </div>
+  <h2 class="hub-title">Cắt Giảm 30–45% Tiền Điện Bể Sục Khí: Định Luật Lập Phương VFD, Tắc Đĩa Khí &amp; Tự Động Hóa DO</h2>
+  <p class="hub-desc">Sục khí chiếm 50–65% hóa đơn điện trạm XLNT. Hiểu rõ quy luật VFD (chú ý phân biệt Roots Blower tuyến tính vs. Turbo lập phương), cách làm sạch đĩa khí EPDM và tối ưu cảm biến DO.</p>
+  <div class="hub-foot">
+    <span>Xem cẩm nang →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-hydraulics" href="stop-h2s-sewer-crown-corrosion-sulfide-control.html" data-slug="stop-h2s-sewer-crown-corrosion-sulfide-control" data-cat="hydraulics" data-tags="H2S sewer crown corrosion MIC sulfuric acid concrete Thiobacillus egg shaped sewer self cleansing velocity nitrate">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>CỐNG THOÁT NƯỚC &amp; ĂN MÒN H₂S</span></div>
+    <span class="hub-steps-chip">5 bước</span>
+  </div>
+  <h2 class="hub-title">Ngăn Chặn Ăn Mòn Đỉnh Cống Do Khí H₂S (pH &lt; 2): Vận Tốc Tự Làm Sạch, Cống Trứng &amp; Châm Nitrat</h2>
+  <p class="hub-desc">Hiểu cơ chế vi sinh ăn mòn đỉnh cống bê tông (H₂S → H₂SO₄ pH 1,5), lý do cống hình trứng giữ vận tốc tự làm sạch tốt hơn cống tròn và các giải pháp lót HDPE / châm Canxi Nitrat.</p>
+  <div class="hub-foot">
+    <span>Xem cẩm nang →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-hydraulics" href="hydraulic-grade-line-hgl-backwater-flooding.html" data-slug="hydraulic-grade-line-hgl-backwater-flooding" data-cat="hydraulics" data-tags="hydraulic grade line HGL backwater flooding weir submergence Hazen Williams headloss peak flow WWTP profile">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>TRẮC DỌC THỦY LỰC (HGL)</span></div>
+    <span class="hub-steps-chip">5 bước</span>
+  </div>
+  <h2 class="hub-title">Cách Kiểm Tra Trắc Dọc Thủy Lực Nhà Máy (HGL) &amp; Tránh Tràn Bể Khi Lưu Lượng Đỉnh</h2>
+  <p class="hub-desc">Nguyên tắc vàng lập trắc dọc thủy lực HGL: luôn tính NGƯỢC từ mực nước lũ nguồn tiếp nhận ở Q_đỉnh — tránh ngập máng tràn bể lắng, tràn ngược lược rác và phải bơm lại tốn điện.</p>
+  <div class="hub-foot">
+    <span>Xem cẩm nang →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-hydraulics" href="underground-tank-buoyancy-uplift-safety-factor.html" data-slug="underground-tank-buoyancy-uplift-safety-factor" data-cat="hydraulics" data-tags="underground concrete tank buoyancy uplift safety factor 1.20 ACI 350 groundwater float empty tank dewatering">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>KẾT CẤU BỂ NGẦM</span></div>
+    <span class="hub-steps-chip">5 bước</span>
+  </div>
+  <h2 class="hub-title">Tại Sao Bể Bê Tông Ngầm Bị Đẩy Nổi Khi Hút Cạn? Kiểm Tra Hệ Số An Toàn SF ≥ 1,20 &amp; Giải Pháp Neo</h2>
+  <p class="hub-desc">Phòng tránh thảm họa đẩy nổi nứt vỡ bể BTCT ngầm khi hút cạn bảo trì: tính lực đẩy Ác-si-mét, đảm bảo hệ số an toàn SF ≥ 1,20–1,25 và chọn giải pháp mở rộng móng bè, cọc neo hoặc van giảm áp.</p>
+  <div class="hub-foot">
+    <span>Xem cẩm nang →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-hydraulics" href="grit-chamber-velocity-control-vortex-vs-channel.html" data-slug="grit-chamber-velocity-control-vortex-vs-channel" data-cat="hydraulics" data-tags="grit chamber velocity 0.30 m/s 1 ft/s vortex aerated Parshall flume Stokes settling sand organics abrasion">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>TIỀN XỬ LÝ &amp; BỂ LẮNG CÁT</span></div>
+    <span class="hub-steps-chip">5 bước</span>
+  </div>
+  <h2 class="hub-title">Tối Ưu Bể Lắng Cát: Giữ Vận Tốc 0,30 m/s Để Tách Sạch Cát Mà Không Giữ Bùn Hữu Cơ</h2>
+  <p class="hub-desc">Giải thích vì sao bể lắng cát thường bị trôi cát mòn bơm hoặc đọng bùn hữu cơ hôi thối: giữ chuẩn vận tốc 0,30 m/s bằng máng Parshall hoặc chuyển sang bể lắng cát xoáy Vortex.</p>
+  <div class="hub-foot">
+    <span>Xem cẩm nang →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-sludge" href="sludge-dewatering-belt-blinding-polymer-overdose.html" data-slug="sludge-dewatering-belt-blinding-polymer-overdose" data-cat="sludge" data-tags="sludge dewatering belt filter press screw press centrifuge belt blinding polymer overdose slip 99% to 80% filtrate recycle">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>XỬ LÝ &amp; ÉP BÙN</span></div>
+    <span class="hub-steps-chip">5 bước</span>
+  </div>
+  <h2 class="hub-title">Xử Lý Sự Cố Máy Ép Bùn: Nghẹt Lưới Băng Tải, Bẫy Trượt Do Dư Polymer &amp; Tải Tuần Hoàn Nước Ép</h2>
+  <p class="hub-desc">Hiểu quy luật cắt giảm 20 lần thể tích từ bùn 1% lên bánh bùn 20% DS, phân biệt thiếu vs. dư Polymer gây trượt băng tải, xử lý nghẹt lưới và tính tải Amoni/P ẩn trong nước ép bùn.</p>
+  <div class="hub-foot">
+    <span>Xem cẩm nang →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-exam" href="wastewater-operator-exam-top-10-math-traps.html" data-slug="wastewater-operator-exam-top-10-math-traps" data-cat="exam" data-tags="wastewater operator exam math traps ABC grade 1 2 3 4 FE PE WRE 8.34 0.785 D2 7.48 2.31 PSI Van Kleeck">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>ÔN THI VẬN HÀNH &amp; KỸ SƯ</span></div>
+    <span class="hub-steps-chip">5 bước</span>
+  </div>
+  <h2 class="hub-title">Cẩm Nang Ôn Thi Vận Hành &amp; Kỹ Sư Môi Trường: 10 Bẫy Công Thức &amp; Đổi Đơn Vị Hay Sai Nhất</h2>
+  <p class="hub-desc">Phá giải 10 cái bẫy kinh điển khiến thí sinh và kỹ sư mới mất điểm oan: chia độ tinh khiết hóa chất, nhập bán kính vào 0,785 D², đổi PSI/bar, quy tắc 7,14, ép bùn 20 lần và công thức Van Kleeck.</p>
+  <div class="hub-foot">
+    <span>Xem cẩm nang →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-exam" href="retrofitting-existing-wwtp-capacity-upgrade-case-study.html" data-slug="retrofitting-existing-wwtp-capacity-upgrade-case-study" data-cat="exam" data-tags="WWTP retrofit upgrade capacity expansion brownfield MBBR lamella clarifier HGL bottleneck case study">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>HỒ SƠ CẢI TẠO NÂNG TẢI</span></div>
+    <span class="hub-steps-chip">5 bước</span>
+  </div>
+  <h2 class="hub-title">Hồ Sơ Thực Chiến: Nâng Gấp 3 Công Suất Trạm XLNT Trên Đúng Mặt Bằng Cũ (MBBR + Lamella + EQ)</h2>
+  <p class="hub-desc">Bản thiết kế thực chiến cải tạo nâng công suất trạm XLNT hiện hữu không có thêm quỹ đất: gỡ nút thắt cổ chai bằng 45% giá thể MBBR, tấm lắng Lamella 60°, máy thổi khí VFD và kiểm tra lại HGL.</p>
+  <div class="hub-foot">
+    <span>Xem cẩm nang →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-vn2025" href="nang-cap-tram-xlnt-dat-qcvn-14-40-2025-bo-kq-kf.html" data-slug="nang-cap-tram-xlnt-dat-qcvn-14-40-2025-bo-kq-kf" data-cat="vn2025" data-tags="QCVN 14:2025 QCVN 40:2025 BTNMT TT 05/2025 TT 06/2025 bo he so Kq Kf nang cap tram XLNT y te KCN Cot A B">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>QUY CHUẨN VN 2025</span></div>
+    <span class="hub-steps-chip">5 bước</span>
+  </div>
+  <h2 class="hub-title">Hướng Dẫn Thực Chiến Nâng Cấp Trạm XLNT Đạt QCVN 14:2025 &amp; QCVN 40:2025/BTNMT (Bỏ Hệ Số Kq/Kf)</h2>
+  <p class="hub-desc">Lộ trình kỹ thuật và pháp lý nâng cấp trạm XLNT sinh hoạt, y tế &amp; KCN đạt QCVN 14:2025 (TT 05/2025) và QCVN 40:2025 (TT 06/2025, hiệu lực 01/09/2025 — bỏ hoàn toàn hệ số K / Kq×Kf).</p>
+  <div class="hub-foot">
+    <span>Xem cẩm nang →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-sludge" href="anaerobic-digester-foaming-vsr-biogas-troubleshooting.html" data-slug="anaerobic-digester-foaming-vsr-biogas-troubleshooting" data-cat="sludge" data-tags="anaerobic digester foaming Van Kleeck VSR volatile solids reduction 38% biogas CH4 mesophilic 35C VFA alkalinity">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>PHÂN HỦY KỴ KHÍ BÙN</span></div>
+    <span class="hub-steps-chip">5 bước</span>
+  </div>
+  <h2 class="hub-title">Xử Lý Sự Cố Bể Phân Hủy Kỵ Khí Bùn (Digester): Bọt Trào Mái, Van Kleeck VSR% &amp; Tụt Khí Biogas</h2>
+  <p class="hub-desc">Xử lý hiện tượng sôi bọt tràn mái bể phân hủy bùn kỵ khí, kiểm soát tỷ lệ axit bay hơi/độ kiềm (&lt; 0,25), tính đúng hiệu suất giảm chất hữu cơ Van Kleeck VSR% (≥ 38%) và ổn định khí sinh học CH₄.</p>
+  <div class="hub-foot">
+    <span>Xem cẩm nang →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-physchem" href="uv-disinfection-low-uvt-quartz-fouling-troubleshooting.html" data-slug="uv-disinfection-low-uvt-quartz-fouling-troubleshooting" data-cat="physchem" data-tags="UV disinfection UVT transmittance 254 nm quartz sleeve fouling iron hardness TSS particle shielding coliform dose mJ/cm2">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>KHỬ TRÙNG TIA CỰC TÍM UV</span></div>
+    <span class="hub-steps-chip">5 bước</span>
+  </div>
+  <h2 class="hub-title">Xử Lý Sự Cố Khử Trùng Đèn UV: Hệ Số Truyền Tia UVT Thấp (&lt; 65%), Đóng Cặn Thạch Anh &amp; Trượt Coliform</h2>
+  <p class="hub-desc">Vì sao đèn UV vẫn sáng bình thường nhưng nước đầu ra vẫn vượt chuẩn Coliform: chẩn đoán tụt hệ số truyền tia UVT (&lt; 65%), cặn TSS che chắn vi khuẩn, bám sắt/vôi trên ống thạch anh và lão hóa bóng đèn.</p>
+  <div class="hub-foot">
+    <span>Xem cẩm nang →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+  </section>
+
+  <div class="hub-empty" id="guide-empty-state" role="status" aria-live="polite">
+    <p>Không tìm thấy cẩm nang phù hợp với từ khóa hoặc bộ lọc hiện tại.</p>
+    <button type="button" class="btn-sec" id="guide-empty-reset">↺ Hiện tất cả Cẩm nang</button>
+  </div>
+
+  <section class="cta-strip">
+    <div>
+      <h3>⚡ Cần Thiết Kế Trọn Trạm, Tối Ưu Phương Án A/B/C &amp; Xuất CAD / BOQ?</h3>
+      <p>Mở ngay Bộ dựng sơ đồ XLNT (Tối ưu A/B/C, Khung tên tư vấn, 8 bản vẽ PDF, AutoCAD .DXF &amp; Excel BOQ) hoặc luyện miễn phí 200 câu thi Study Pack.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=vi">⚡ Bộ Dựng Sơ Đồ</a>
+      <a class="cta-btn" href="../index.html?lang=vi">Tất cả Cẩm nang (29)</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=vi">📘 Study Pack Miễn Phí</a>
+    </div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Kho Cẩm Nang Kỹ Thuật XLNT Mở (30 Mô Phỏng · 31 Công cụ tính · 30 Cẩm nang)</span>
+    <span>
+      <a href="../../index.html?lang=vi">30 Mô Phỏng 60fps</a> ·
+      <a href="../index.html?lang=vi">Tất cả Cẩm nang</a> ·
+      <a href="../../tools/index.html?lang=vi">Công cụ tính</a> ·
+      <a href="../../privacy.html">Bảo mật</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../guide_ui.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>7.14 硝化碱度消耗、反硝化碱度回收与纯碱投加计算器 | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/zh/alkalinity-nitrification-714-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/alkalinity-nitrification-714-calculator.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/tools/vi/alkalinity-nitrification-714-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/alkalinity-nitrification-714-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/tools/ja/alkalinity-nitrification-714-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/tools/zh/alkalinity-nitrification-714-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/tools/ar/alkalinity-nitrification-714-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/alkalinity-nitrification-714-calculator.html" />
+  <meta name="description" content="精确计算硝化过程消耗的碱度（7.14 mg CaCO₃/mg NH₄-N）、缺氧反硝化回收的碱度（3.57×）、出水 pH 崩溃风险，以及每日 Na₂CO₃ / NaHCO₃ / Ca(OH)₂ 投加量。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/zh/alkalinity-nitrification-714-calculator.html" />
+  <meta property="og:title" content="7.14 硝化碱度消耗、反硝化碱度回收与纯碱投加计算器 | WaterTech Explained" />
+  <meta property="og:description" content="精确计算硝化过程消耗的碱度（7.14 mg CaCO₃/mg NH₄-N）、缺氧反硝化回收的碱度（3.57×）、出水 pH 崩溃风险，以及每日 Na₂CO₃ / NaHCO₃ / Ca(OH)₂ 投加量。" />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="7.14 硝化碱度消耗、反硝化碱度回收与纯碱投加计算器 | WaterTech Explained" />
+  <meta name="twitter:description" content="精确计算硝化过程消耗的碱度（7.14 mg CaCO₃/mg NH₄-N）、缺氧反硝化回收的碱度（3.57×）、出水 pH 崩溃风险，以及每日 Na₂CO₃ / NaHCO₃ / Ca(OH)₂ 投加量。" />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=5" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "zh", "name": "7.14 硝化碱度消耗、反硝化碱度回收与纯碱投加计算器", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/zh/alkalinity-nitrification-714-calculator.html", "description": "精确计算硝化过程消耗的碱度（7.14 mg CaCO₃/mg NH₄-N）、缺氧反硝化回收的碱度（3.57×）、出水 pH 崩溃风险，以及每日 Na₂CO₃ / NaHCO₃ / Ca(OH)₂ 投加量。", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "中文工艺计算器", "item": "https://watertechexplained.tech/tools/zh/"}, {"@type": "ListItem", "position": 3, "name": "7.14 硝化碱度消耗、反硝化碱度回收与纯碱投加计算器", "item": "https://watertechexplained.tech/tools/zh/alkalinity-nitrification-714-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "zh", "mainEntity": [{"@type": "Question", "name": "为什么硝化反应会使污水酸化、pH 下降？", "acceptedAnswer": {"@type": "Answer", "text": "自养硝化菌将 NH₄⁺ 氧化为 NO₃⁻ 时，每氧化 1 mol 氮会释放 2 mol H⁺ 酸，相当于每硝化 1 mg NH₄⁺-N 消耗 7.14 mg 碱度（以 CaCO₃ 计）。"}}, {"@type": "Question", "name": "为什么增设缺氧池可以大幅节省补碱药剂费用？", "acceptedAnswer": {"@type": "Answer", "text": "异养反硝化菌在将 NO₃⁻ 还原为 N₂ 气体时会消耗 H⁺，每还原 1 mg NO₃⁻-N 可返还 3.57 mg 碱度（以 CaCO₃ 计），几乎将补碱成本减半。"}}, {"@type": "Question", "name": "投加片碱（NaOH）比小苏打（NaHCO₃）更好吗？", "acceptedAnswer": {"@type": "Answer", "text": "NaOH 会使 pH 急剧拉升但几乎不提供碳酸盐缓冲容量，极易过调冲破 8.5；纯碱（Na₂CO₃）或小苏打（NaHCO₃）则能提供稳定的碳酸氢盐缓冲体系。"}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="zh" data-static-lang="zh" data-in-top15="1" data-copied-msg="✅ 已复制结果摘要" data-i18n-prefix="../i18n/" data-tool-slug="alkalinity-nitrification-714-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=zh">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 15 个中文工艺计算器</a>
+      <a class="tb-pill" href="../../guides/zh/index.html">📖 29 篇故障排查指南</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=zh">📘 免费备考资料包</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 主题</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=zh">⚡ 工艺生成器</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=zh">首页</a> <span aria-hidden="true">/</span>
+    <a href="index.html">中文工艺计算器</a> <span aria-hidden="true">/</span>
+    <span>硝化与 pH 缓冲</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● 免费在线计算器 · 硝化与 pH 缓冲</div>
+    <h1>7.14 硝化碱度消耗、反硝化碱度回收与纯碱投加计算器</h1>
+    <p class="hero-sub">精确计算硝化过程消耗的碱度（7.14 mg CaCO₃/mg NH₄-N）、缺氧反硝化回收的碱度（3.57×）、出水 pH 崩溃风险，以及每日 Na₂CO₃ / NaHCO₃ / Ca(OH)₂ 投加量。</p>
+    <div class="formula-banner">Alk_used = 7.14 × ΔNH₄-N  |  Alk_recovered = 3.57 × ΔNO₃-N  |  Na₂CO₃ = 1.06 × Deficit</div>
+  </section>
+
+  <section class="calc-grid" aria-label="工艺计算器">
+    <div class="panel">
+      <h2>⚙️ 设计输入参数与快捷工况</h2>
+      <div class="preset-row" role="group" aria-label="快捷工况"><button type="button" class="preset-btn active" data-preset="{&quot;flow&quot;: 500, &quot;nh4_rem&quot;: 38, &quot;no3_denit&quot;: 0, &quot;alk_in&quot;: 180, &quot;alk_target&quot;: 80}">软水 pH 崩溃（无缺氧区）</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 500, &quot;nh4_rem&quot;: 38, &quot;no3_denit&quot;: 26, &quot;alk_in&quot;: 180, &quot;alk_target&quot;: 80}">配置缺氧区碱度回收（安全！）</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 300, &quot;nh4_rem&quot;: 75, &quot;no3_denit&quot;: 50, &quot;alk_in&quot;: 260, &quot;alk_target&quot;: 100}">高氨氮工业废水（80 mg/L）</button></div>
+      <form id="wt-calc-form" data-calc="alkalinity_714" novalidate>
+        <fieldset class="calc-fs">
+          <legend>输入水厂运行或考试计算参数</legend>
+          <div class="field-grid"><div class="field"><label for="f-flow">进水流量 Q（m³/d）</label><input id="f-flow" name="flow" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="500" /></div>
+<div class="field"><label for="f-nh4_rem">硝化氨氮量 ΔNH₄-N（mg/L）</label><input id="f-nh4_rem" name="nh4_rem" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="35" /></div>
+<div class="field"><label for="f-no3_denit">反硝化硝态氮量 ΔNO₃-N（mg/L）</label><input id="f-no3_denit" name="no3_denit" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="22" /><span class="hint">若无缺氧区请填 0</span></div>
+<div class="field"><label for="f-alk_in">进水碱度（mg/L，以 CaCO₃ 计）</label><input id="f-alk_in" name="alk_in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="180" /></div>
+<div class="field"><label for="f-alk_target">目标出水剩余碱度缓冲（mg/L，以 CaCO₃ 计）</label><input id="f-alk_target" name="alk_target" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="80" /><span class="hint">保持 ≥ 70–100 mg/L 以稳定 pH</span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">重新计算</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 复制结果摘要</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 工程计算结果与运行诊断</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">计算中…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 60fps 实时动态观察背后物理与工艺原理</h3>
+      <p>在 <strong>实验室 #06：7.14 碱度法则与硝化 pH 崩溃</strong> 中拖动滑块，实时观察颗粒运动、水力学与工艺响应——还可下载 100% 免费的备考资料包与 60 MB 离线 Android 应用。</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/alkalinity_nitrification_lab.html?lang=zh">▶ 打开交互式实验室</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=zh">⚡ 全厂 CAD 与工程量清单</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=zh">📘 免费备考资料包</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 工程计算算例与设计基准</h2>
+    <p>硝化 35 mg/L NH₄⁺-N 将消耗 7.14 × 35 = 250 mg/L CaCO₃ 碱度。若无缺氧反硝化，180 mg/L 的进水碱度将骤降至 −70 mg/L，pH 跌破 6.0！增设前置缺氧区反硝化 22 mg/L NO₃⁻-N，可免费回收 3.57 × 22 = +78.5 mg/L 碱度（以 CaCO₃ 计）。</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">参考设计标准（Metcalf &amp; Eddy 第 5 版 / WEF MOP 8 / US EPA / AWWA / GB 50014）</caption>
+        <thead><tr><th>参数</th><th>设计范围</th><th>工程说明</th></tr></thead>
+        <tbody><tr><th>硝化碱度消耗</th><td class="mono" data-label="设计范围">7.14 mg CaCO₃ / mg NH₄-N</td><td data-label="工程说明">每氧化 1 mol NH₄⁺ 释放 2 mol H⁺ 氢离子</td></tr>
+<tr><th>反硝化碱度回收</th><td class="mono" data-label="设计范围">+3.57 mg CaCO₃ / mg NO₃-N</td><td data-label="工程说明">回收 50% 碱度，同时回收 2.86 g O₂/g N</td></tr>
+<tr><th>最低出水剩余碱度缓冲</th><td class="mono" data-label="设计范围">≥ 70 – 100 mg/L CaCO₃</td><td data-label="工程说明">防止混合液 pH 跌破 6.5</td></tr>
+<tr><th>补碱药剂当量换算</th><td class="mono" data-label="设计范围">1.06 Na₂CO₃ · 1.68 NaHCO₃</td><td data-label="工程说明">每补充 1.00 mg/L（以 CaCO₃ 计）碱度所需药剂量</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ 现场运行与执业考试常见陷阱</h3>
+    <ul><li>按出水剩余碱度等于 0 mg/L 设计：出水必须保留 70–100 mg/L（以 CaCO₃ 计）缓冲碱度，否则 pH 会骤降至 6.5 以下导致硝化停滞。</li><li>把纯 CaCO₃ 碱度缺口直接当作商品碱剂投加量：纯碱（Na₂CO₃）需按 CaCO₃ 缺口的 1.06× 投加，小苏打（NaHCO₃）需按 1.68× 投加。</li><li>忽视前置缺氧反硝化的双重收益：既可节省近 50% 的补碱药剂费，又能回收电子受体减少曝气风机需氧量。</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ 工程常见问题解答（FAQ）</h2>
+    <details class="faq"><summary>为什么硝化反应会使污水酸化、pH 下降？</summary><p>自养硝化菌将 NH₄⁺ 氧化为 NO₃⁻ 时，每氧化 1 mol 氮会释放 2 mol H⁺ 酸，相当于每硝化 1 mg NH₄⁺-N 消耗 7.14 mg 碱度（以 CaCO₃ 计）。</p></details>
+<details class="faq"><summary>为什么增设缺氧池可以大幅节省补碱药剂费用？</summary><p>异养反硝化菌在将 NO₃⁻ 还原为 N₂ 气体时会消耗 H⁺，每还原 1 mg NO₃⁻-N 可返还 3.57 mg 碱度（以 CaCO₃ 计），几乎将补碱成本减半。</p></details>
+<details class="faq"><summary>投加片碱（NaOH）比小苏打（NaHCO₃）更好吗？</summary><p>NaOH 会使 pH 急剧拉升但几乎不提供碳酸盐缓冲容量，极易过调冲破 8.5；纯碱（Na₂CO₃）或小苏打（NaHCO₃）则能提供稳定的碳酸氢盐缓冲体系。</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 相关污水处理工程计算器</h2>
+    <div class="related-grid"><a class="rel-link" href="../epa-eu-who-effluent-standards-comparator.html?lang=zh">国际污水排放与再生回用限值校核器（US EPA · Title 22 · EU UWWTD · WHO） →</a>
+<a class="rel-link" href="svi-fm-ratio-sludge-age-calculator.html">污泥容积指数（SVI）、F/M 负荷、污泥龄（SRT/MCRT）与活性污泥计算器 →</a>
+<a class="rel-link" href="blower-aeration-sotr-kw-calculator.html">曝气鼓风机 AOTR/SOTR、供风量（Nm³/h）与轴功率（kW）计算器 →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · 免费开放工程计算工作台（30 个交互式实验室 · 30 个计算器 · 6 种语言）</span>
+    <span>
+      <a href="../../index.html?lang=zh">交互式实验室首页</a> ·
+      <a href="index.html">15 计算器 (ZH)</a> ·
+      <a href="../index.html?lang=zh">全部计算器</a> ·
+      <a href="../../guides/zh/index.html">故障排查指南</a> ·
+      <a href="../../privacy.html">隐私政策</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=5"></script>
+</body>
+</html>

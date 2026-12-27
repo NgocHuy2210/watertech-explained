@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>حاسبة الكلورة عند نقطة الانكسار (7.6:1) ونسبة HOCl/OCl⁻ عند pKa 7.5 ومعامل CT (T₁₀) | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/ar/breakpoint-chlorination-ct-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/breakpoint-chlorination-ct-calculator.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/tools/vi/breakpoint-chlorination-ct-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/breakpoint-chlorination-ct-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/tools/ja/breakpoint-chlorination-ct-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/tools/zh/breakpoint-chlorination-ct-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/tools/ar/breakpoint-chlorination-ct-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/breakpoint-chlorination-ct-calculator.html" />
+  <meta name="description" content="احسب طلب الكلور النظري (7.6:1) والميداني (10:1) للوصول إلى نقطة الانكسار، ونسبة HOCl الفعّال عند أي قيمة pH (pKa 7.5)، وقيمة التطهير الفعلية CT = C × T₁₀ وفق معامل الحواجز (BF)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/ar/breakpoint-chlorination-ct-calculator.html" />
+  <meta property="og:title" content="حاسبة الكلورة عند نقطة الانكسار (7.6:1) ونسبة HOCl/OCl⁻ عند pKa 7.5 ومعامل CT (T₁₀) | WaterTech Explained" />
+  <meta property="og:description" content="احسب طلب الكلور النظري (7.6:1) والميداني (10:1) للوصول إلى نقطة الانكسار، ونسبة HOCl الفعّال عند أي قيمة pH (pKa 7.5)، وقيمة التطهير الفعلية CT = C × T₁₀ وفق معامل الحواجز (BF)." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="حاسبة الكلورة عند نقطة الانكسار (7.6:1) ونسبة HOCl/OCl⁻ عند pKa 7.5 ومعامل CT (T₁₀) | WaterTech Explained" />
+  <meta name="twitter:description" content="احسب طلب الكلور النظري (7.6:1) والميداني (10:1) للوصول إلى نقطة الانكسار، ونسبة HOCl الفعّال عند أي قيمة pH (pKa 7.5)، وقيمة التطهير الفعلية CT = C × T₁₀ وفق معامل الحواجز (BF)." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=5" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "ar", "name": "حاسبة الكلورة عند نقطة الانكسار (7.6:1) ونسبة HOCl/OCl⁻ عند pKa 7.5 ومعامل CT (T₁₀)", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/ar/breakpoint-chlorination-ct-calculator.html", "description": "احسب طلب الكلور النظري (7.6:1) والميداني (10:1) للوصول إلى نقطة الانكسار، ونسبة HOCl الفعّال عند أي قيمة pH (pKa 7.5)، وقيمة التطهير الفعلية CT = C × T₁₀ وفق معامل الحواجز (BF).", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "حاسبات عربية", "item": "https://watertechexplained.tech/tools/ar/"}, {"@type": "ListItem", "position": 3, "name": "حاسبة الكلورة عند نقطة الانكسار (7.6:1) ونسبة HOCl/OCl⁻ عند pKa 7.5 ومعامل CT (T₁₀)", "item": "https://watertechexplained.tech/tools/ar/breakpoint-chlorination-ct-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "ar", "mainEntity": [{"@type": "Question", "name": "لماذا ينخفض الكلور المتبقي عند إضافة المزيد من الكلور؟", "acceptedAnswer": {"@type": "Answer", "text": "بين النسبتين 5:1 و 7.6:1 من Cl₂:NH₃-N (المنطقة 3 من منحنى نقطة الانكسار)، يؤكسد الكلور المضاف أحادي وثنائي الكلورامين إلى غاز النيتروجين (N₂)، مما يستهلك الكلور المتبقي حتى تزول الأمونيا بالكامل."}}, {"@type": "Question", "name": "لماذا يُعد HOCl أقوى بكثير من OCl⁻؟", "acceptedAnswer": {"@type": "Answer", "text": "جزيء HOCl متعادل كهربائياً ويخترق جدران الخلايا البكتيرية سالبة الشحنة بسهولة، مما يجعله أكثر فعالية بمقدار 80–100× من أيون OCl⁻ سالب الشحنة."}}, {"@type": "Question", "name": "ما المقصود بـ T₁₀ في حسابات CT للكلورة؟", "acceptedAnswer": {"@type": "Answer", "text": "T₁₀ هو الزمن الذي يستغرقه أسرع 10% من المياه للعبور عبر حوض التلامس بالكلور (T₁₀ = HRT الاسمي × معامل الحواجز BF)، وذلك لمراعاة القصر الهيدروليكي."}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="ar" data-static-lang="ar" data-in-top15="1" data-copied-msg="✓ تم نسخ الملخص!" data-i18n-prefix="../i18n/" data-tool-slug="breakpoint-chlorination-ct-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=ar">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 15 حاسبة بالعربية</a>
+      <a class="tb-pill" href="../../guides/ar/index.html">📖 29 دليلاً فنياً</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=ar">📘 حزمة الدراسة المجانية</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 المظهر</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=ar">⚡ منشئ العمليات</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=ar">الرئيسية</a> <span aria-hidden="true">/</span>
+    <a href="index.html">حاسبات عربية</a> <span aria-hidden="true">/</span>
+    <span>التطهير وكيمياء المياه</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● حاسبة هندسية مجانية · التطهير وكيمياء المياه</div>
+    <h1>حاسبة الكلورة عند نقطة الانكسار (7.6:1) ونسبة HOCl/OCl⁻ عند pKa 7.5 ومعامل CT (T₁₀)</h1>
+    <p class="hero-sub">احسب طلب الكلور النظري (7.6:1) والميداني (10:1) للوصول إلى نقطة الانكسار، ونسبة HOCl الفعّال عند أي قيمة pH (pKa 7.5)، وقيمة التطهير الفعلية CT = C × T₁₀ وفق معامل الحواجز (BF).</p>
+    <div class="formula-banner">Breakpoint ≈ 7.6 × NH₃-N (field ~10×)  |  %HOCl = 100 / (1 + 10^(pH − 7.5))  |  CT = Free Cl₂ × (HRT × BF)</div>
+  </section>
+
+  <section class="calc-grid" aria-label="حاسبة هندسية">
+    <div class="panel">
+      <h2>⚙️ المدخلات التصميمية والسيناريوهات السريعة</h2>
+      <div class="preset-row" role="group" aria-label="سيناريوهات جاهزة"><button type="button" class="preset-btn active" data-preset="{&quot;nh3&quot;: 2.0, &quot;dose&quot;: 13.0, &quot;ph&quot;: 7.2, &quot;hrt&quot;: 45, &quot;bf&quot;: 0.5}">فخ هبوط المنطقة 3 (13 mg/L Cl₂)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;nh3&quot;: 1.5, &quot;dose&quot;: 14.0, &quot;ph&quot;: 7.0, &quot;hrt&quot;: 45, &quot;bf&quot;: 0.7}">كلور حر مثالي (pH 7.0)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;nh3&quot;: 1.0, &quot;dose&quot;: 10.0, &quot;ph&quot;: 8.5, &quot;hrt&quot;: 45, &quot;bf&quot;: 0.3}">فخ pH 8.5 المرتفع (OCl⁻ ضعيف)</button></div>
+      <form id="wt-calc-form" data-calc="breakpoint_ct" novalidate>
+        <fieldset class="calc-fs">
+          <legend>أدخل قيم المحطة أو المسألة</legend>
+          <div class="field-grid"><div class="field"><label for="f-nh3">أمونيا المياه المعالجة NH₃-N (mg/L)</label><input id="f-nh3" name="nh3" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="2.0" /></div>
+<div class="field"><label for="f-dose">جرعة الكلور المحقونة (mg/L)</label><input id="f-dose" name="dose" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="18.0" /></div>
+<div class="field"><label for="f-ph">الأس الهيدروجيني للماء pH</label><input id="f-ph" name="ph" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="7.2" /><span class="hint">pKa = 7.5 (50% HOCl / 50% OCl⁻)</span></div>
+<div class="field"><label for="f-hrt">زمن المكوث الهيدروليكي (HRT) الاسمي لحوض التلامس (min)</label><input id="f-hrt" name="hrt" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="45" /></div>
+<div class="field"><label for="f-bf">معامل الحواجز (BF = T₁₀ / HRT)</label><input id="f-bf" name="bf" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.5" /><span class="hint">0.1 دون حواجز · 0.5 متوسط · 0.7 ممتاز</span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">إعادة الحساب</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 نسخ ملخص النتائج</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 المخرجات الهندسية والفحص التشخيصي</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">جارٍ الحساب…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 شاهد هذه الفيزياء نفسها في محاكاة حية بسرعة 60fps</h3>
+      <p>اسحب أشرطة التحكم وشاهد الجسيمات والهيدروليكا واستجابة العملية مباشرة داخل <strong>المختبر #27: الكلورة عند نقطة الانكسار 7.6:1 وتوازن pH/HOCl</strong> — بالإضافة إلى تنزيل حزمة الدراسة المجانية 100% وتطبيق Android يعمل دون إنترنت (60 MB).</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/breakpoint_chlorine_ph_lab.html?lang=ar">▶ افتح المختبر التفاعلي</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=ar">⚡ مخطط المحطة الكامل CAD و BOQ</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=ar">📘 حزمة الدراسة المجانية</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 مثال هندسي محلول والمعايير التصميمية المرجعية</h2>
+    <p>عند تركيز 2.0 mg/L NH₃-N تكون نقطة الانكسار النظرية 7.6 × 2.0 = 15.2 mg/L. حقن 13 mg/L يضعك داخل المنطقة 3 حيث ينخفض المتبقي فعلياً مع أكسدة الكلورامينات إلى غاز N₂! وعند pH 7.2 تبلغ نسبة HOCl الفعّال 66.6%؛ أما رفع pH إلى 8.5 فيُسقط HOCl إلى 9.1%.</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">معايير التصميم المرجعية (Metcalf &amp; Eddy 5th Ed / WEF MOP 8 / US EPA / AWWA)</caption>
+        <thead><tr><th>المعامل</th><th>النطاق التصميمي</th><th>ملاحظة هندسية</th></tr></thead>
+        <tbody><tr><th>نقطة الانكسار الستوكيومترية</th><td class="mono" data-label="النطاق التصميمي">7.6 mg Cl₂ / mg NH₃-N</td><td data-label="ملاحظة هندسية">الطلب الميداني عادةً 8–10 mg/mg بسبب المواد العضوية</td></tr>
+<tr><th>هيمنة HOCl (pKa 7.5)</th><td class="mono" data-label="النطاق التصميمي">pH 6.5 → 91% HOCl</td><td data-label="ملاحظة هندسية">pH 7.5 → 50% HOCl · pH 8.5 → 9% HOCl</td></tr>
+<tr><th>حواجز متعرجة ممتازة</th><td class="mono" data-label="النطاق التصميمي">BF = 0.70 (L:W ≥ 40:1)</td><td data-label="ملاحظة هندسية">حوض دون حواجز BF = 0.10–0.30</td></tr>
+<tr><th>قيمة CT لإعادة الاستخدام Title 22</th><td class="mono" data-label="النطاق التصميمي">≥ 450 mg·min/L</td><td data-label="ملاحظة هندسية">زمن تلامس نمطي ≥ 90 min لتحقيق إزالة 5-log للفيروسات</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ الأخطاء الشائعة في التشغيل الميداني واختبارات الترخيص</h3>
+    <ul><li>الاعتقاد بأن زيادة جرعة الكلور ترفع الكلور المتبقي دائماً — داخل المنطقة 3 (من 5:1 إلى 7.6:1 نسبة Cl₂:NH₃-N)، تؤدي إضافة المزيد من الكلور إلى استهلاك المتبقي المرتبط حتى تجاوز نقطة الانكسار!</li><li>استخدام زمن المكوث الهيدروليكي (HRT) الاسمي بدلاً من T₁₀ = HRT × BF في حسابات CT (الحوض الصندوقي دون حواجز له معامل حواجز BF = 0.1–0.3، مما يخفض CT الفعلي بنسبة 70–90%!).</li><li>إغفال ارتفاع pH (&gt; 8.0) حيث يهيمن أيون OCl⁻ الضعيف (أضعف تطهيراً بمقدار 80–100× من HOCl).</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ الأسئلة الهندسية الشائعة</h2>
+    <details class="faq"><summary>لماذا ينخفض الكلور المتبقي عند إضافة المزيد من الكلور؟</summary><p>بين النسبتين 5:1 و 7.6:1 من Cl₂:NH₃-N (المنطقة 3 من منحنى نقطة الانكسار)، يؤكسد الكلور المضاف أحادي وثنائي الكلورامين إلى غاز النيتروجين (N₂)، مما يستهلك الكلور المتبقي حتى تزول الأمونيا بالكامل.</p></details>
+<details class="faq"><summary>لماذا يُعد HOCl أقوى بكثير من OCl⁻؟</summary><p>جزيء HOCl متعادل كهربائياً ويخترق جدران الخلايا البكتيرية سالبة الشحنة بسهولة، مما يجعله أكثر فعالية بمقدار 80–100× من أيون OCl⁻ سالب الشحنة.</p></details>
+<details class="faq"><summary>ما المقصود بـ T₁₀ في حسابات CT للكلورة؟</summary><p>T₁₀ هو الزمن الذي يستغرقه أسرع 10% من المياه للعبور عبر حوض التلامس بالكلور (T₁₀ = HRT الاسمي × معامل الحواجز BF)، وذلك لمراعاة القصر الهيدروليكي.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 حاسبات هندسة معالجة مياه الصرف ذات الصلة</h2>
+    <div class="related-grid"><a class="rel-link" href="lbs-day-834-dosage-calculator.html">حاسبة الأحمال الهيدروليكية وجرعات المواد الكيميائية (8.34 lbs/day و kg/day) →</a>
+<a class="rel-link" href="../epa-eu-who-effluent-standards-comparator.html?lang=ar">فاحص المعايير الدولية لتصريف وإعادة استخدام مياه الصرف (US EPA · Title 22 · EU UWWTD · WHO) →</a>
+<a class="rel-link" href="alkalinity-nitrification-714-calculator.html">حاسبة استهلاك القلوية (7.14) واسترداد إزالة النيتروجين وجرعات رماد الصودا →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · منصة هندسية مجانية مفتوحة (30 مختبراً تفاعلياً · 30 حاسبة · 6 لغات)</span>
+    <span>
+      <a href="../../index.html?lang=ar">30 مختبراً تفاعلياً</a> ·
+      <a href="index.html">15 حاسبة (AR)</a> ·
+      <a href="../index.html?lang=ar">جميع الحاسبات</a> ·
+      <a href="../../guides/ar/index.html">الأدلة الفنية</a> ·
+      <a href="../../privacy.html">الخصوصية</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=5"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>序批式反应器（SBR）池容、运行周期与滗水器选型计算器 | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/zh/sbr-cycle-decanter-sizing-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/sbr-cycle-decanter-sizing-calculator.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/tools/vi/sbr-cycle-decanter-sizing-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/sbr-cycle-decanter-sizing-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/tools/ja/sbr-cycle-decanter-sizing-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/tools/zh/sbr-cycle-decanter-sizing-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/tools/ar/sbr-cycle-decanter-sizing-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/sbr-cycle-decanter-sizing-calculator.html" />
+  <meta name="description" content="计算序批式反应器（SBR）有效反应池容、充水比、沉降污泥层上方清水保护层厚度（含 SVI 校核）以及峰值滗水排放流量。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/zh/sbr-cycle-decanter-sizing-calculator.html" />
+  <meta property="og:title" content="序批式反应器（SBR）池容、运行周期与滗水器选型计算器 | WaterTech Explained" />
+  <meta property="og:description" content="计算序批式反应器（SBR）有效反应池容、充水比、沉降污泥层上方清水保护层厚度（含 SVI 校核）以及峰值滗水排放流量。" />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="序批式反应器（SBR）池容、运行周期与滗水器选型计算器 | WaterTech Explained" />
+  <meta name="twitter:description" content="计算序批式反应器（SBR）有效反应池容、充水比、沉降污泥层上方清水保护层厚度（含 SVI 校核）以及峰值滗水排放流量。" />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=5" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "zh", "name": "序批式反应器（SBR）池容、运行周期与滗水器选型计算器", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/zh/sbr-cycle-decanter-sizing-calculator.html", "description": "计算序批式反应器（SBR）有效反应池容、充水比、沉降污泥层上方清水保护层厚度（含 SVI 校核）以及峰值滗水排放流量。", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "中文工艺计算器", "item": "https://watertechexplained.tech/tools/zh/"}, {"@type": "ListItem", "position": 3, "name": "序批式反应器（SBR）池容、运行周期与滗水器选型计算器", "item": "https://watertechexplained.tech/tools/zh/sbr-cycle-decanter-sizing-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "zh", "mainEntity": [{"@type": "Question", "name": "为什么 SBR 滗水器的瞬时流量远高于污水厂平均流量？", "acceptedAnswer": {"@type": "Answer", "text": "因为整整 6 小时蓄积的一批水量必须在短短 45–60 分钟的滗水阶段集中排出，从而对下游单元形成 3×–5× 的瞬时水力冲击。"}}, {"@type": "Question", "name": "序批式反应器（SBR）还需要单独建二沉池和污泥回流泵房吗？", "acceptedAnswer": {"@type": "Answer", "text": "不需要——生化反应与静置泥水分离按时间顺序在同一座反应池内交替完成，无需外置二沉池和回流污泥（RAS）系统。"}}, {"@type": "Question", "name": "为防止滗水期抽吸污泥，清水保护层最小厚度应保持多少？", "acceptedAnswer": {"@type": "Answer", "text": "按设计 SVI 校核时，最低滗水进水口标高与静沉污泥层顶面之间至少应保留 0.60 m（2 ft）的澄清上清液保护层。"}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="zh" data-static-lang="zh" data-in-top15="1" data-copied-msg="✅ 已复制结果摘要" data-i18n-prefix="../i18n/" data-tool-slug="sbr-cycle-decanter-sizing-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=zh">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 15 个中文工艺计算器</a>
+      <a class="tb-pill" href="../../guides/zh/index.html">📖 29 篇故障排查指南</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=zh">📘 免费备考资料包</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 主题</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=zh">⚡ 工艺生成器</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=zh">首页</a> <span aria-hidden="true">/</span>
+    <a href="index.html">中文工艺计算器</a> <span aria-hidden="true">/</span>
+    <span>间歇生物工艺设计</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● 免费在线计算器 · 间歇生物工艺设计</div>
+    <h1>序批式反应器（SBR）池容、运行周期与滗水器选型计算器</h1>
+    <p class="hero-sub">计算序批式反应器（SBR）有效反应池容、充水比、沉降污泥层上方清水保护层厚度（含 SVI 校核）以及峰值滗水排放流量。</p>
+    <div class="formula-banner">V_fill = Q / (N · Cycles/d)  |  V_tank = V_fill / FillRatio  |  Q_decant = V_fill / t_decant</div>
+  </section>
+
+  <section class="calc-grid" aria-label="工艺计算器">
+    <div class="panel">
+      <h2>⚙️ 设计输入参数与快捷工况</h2>
+      <div class="preset-row" role="group" aria-label="快捷工况"><button type="button" class="preset-btn active" data-preset="{&quot;flow&quot;: 500, &quot;n_tanks&quot;: 2, &quot;cycle_h&quot;: 6, &quot;decant_h&quot;: 1.0, &quot;mlss&quot;: 3500, &quot;svi&quot;: 120, &quot;fill_ratio&quot;: 0.35, &quot;depth&quot;: 4.5}">2 座 500 m³/d SBR 池（6 h 周期）</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 500, &quot;n_tanks&quot;: 2, &quot;cycle_h&quot;: 6, &quot;decant_h&quot;: 1.0, &quot;mlss&quot;: 4200, &quot;svi&quot;: 190, &quot;fill_ratio&quot;: 0.45, &quot;depth&quot;: 4.5}">高 SVI 污泥膨胀风险（SVI 190）</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 2000, &quot;n_tanks&quot;: 3, &quot;cycle_h&quot;: 4, &quot;decant_h&quot;: 0.75, &quot;mlss&quot;: 3200, &quot;svi&quot;: 110, &quot;fill_ratio&quot;: 0.3, &quot;depth&quot;: 5.0}">3 座市政 2,000 m³/d SBR（4 h 周期）</button></div>
+      <form id="wt-calc-form" data-calc="sbr_sizing" novalidate>
+        <fieldset class="calc-fs">
+          <legend>输入水厂运行或考试计算参数</legend>
+          <div class="field-grid"><div class="field"><label for="f-flow">日处理流量 Q（m³/d）</label><input id="f-flow" name="flow" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="500" /></div>
+<div class="field"><label for="f-n_tanks">SBR 反应池座数</label><input id="f-n_tanks" name="n_tanks" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="2" /></div>
+<div class="field"><label for="f-cycle_h">单周期总时长（小时）</label><input id="f-cycle_h" name="cycle_h" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="6" /><span class="hint">典型值：4、6 或 8 h</span></div>
+<div class="field"><label for="f-decant_h">滗水阶段时长（小时）</label><input id="f-decant_h" name="decant_h" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1.0" /></div>
+<div class="field"><label for="f-mlss">最高水位设计 MLSS（mg/L）</label><input id="f-mlss" name="mlss" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="3500" /></div>
+<div class="field"><label for="f-svi">设计污泥容积指数 SVI（mL/g）</label><input id="f-svi" name="svi" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="120" /><span class="hint">建议取 120–150 mL/g 以预留安全滗水余量</span></div>
+<div class="field"><label for="f-fill_ratio">充水比（V_fill / V_tank）</label><input id="f-fill_ratio" name="fill_ratio" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.35" /><span class="hint">典型安全范围：0.25–0.40</span></div>
+<div class="field"><label for="f-depth">最高有效水深 H（m）</label><input id="f-depth" name="depth" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="4.5" /></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">重新计算</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 复制结果摘要</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 工程计算结果与运行诊断</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">计算中…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 60fps 实时动态观察背后物理与工艺原理</h3>
+      <p>在 <strong>实验室 #04：好氧、缺氧与厌氧功能区解析</strong> 中拖动滑块，实时观察颗粒运动、水力学与工艺响应——还可下载 100% 免费的备考资料包与 60 MB 离线 Android 应用。</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/sbr_cycle_lab.html?lang=zh">▶ 打开交互式实验室</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=zh">⚡ 全厂 CAD 与工程量清单</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=zh">📘 免费备考资料包</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 工程计算算例与设计基准</h2>
+    <p>500 m³/d 污水由 2 座 SBR 池按 6 小时周期（每池 4 周期/天）运行，每批进水量为 62.5 m³。取充水比 0.35，单池有效容积需 179 m³；若在 1.0 h 内完成滗水，则滗水器及下游消毒池的峰值设计流量为 62.5 m³/h。</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">参考设计标准（Metcalf &amp; Eddy 第 5 版 / WEF MOP 8 / US EPA / AWWA / GB 50014）</caption>
+        <thead><tr><th>参数</th><th>设计范围</th><th>工程说明</th></tr></thead>
+        <tbody><tr><th>充水比（V_fill / V_tot）</th><td class="mono" data-label="设计范围">0.25 – 0.40</td><td data-label="工程说明">充水比偏高虽可缩减池容，但增大滗水带泥风险</td></tr>
+<tr><th>清水保护层安全缓冲</th><td class="mono" data-label="设计范围">≥ 0.60 m (2.0 ft)</td><td data-label="工程说明">最低滗水堰口与沉降泥面之间的最小垂直间距</td></tr>
+<tr><th>标准 4–6 h 周期分配</th><td class="mono" data-label="设计范围">50% React · 25% Settle</td><td data-label="工程说明">15–20% 滗水 + 5–10% 闲置 / 排剩余污泥</td></tr>
+<tr><th>下游构筑物流量校核准则</th><td class="mono" data-label="设计范围">Q_design = Q_decanter</td><td data-label="工程说明">加氯、UV 消毒及过滤单元必须按峰值滗水流量设计</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ 现场运行与执业考试常见陷阱</h3>
+    <ul><li>下游紫外消毒或氯接触池误按平均流量（20.8 m³/h）而非滗水器峰值排水流量（62.5 m³/h，高达 3×！）设计。</li><li>忽视高 SVI 引发的泥层膨胀：若 MLSS 为 4,000 mg/L 且 SVI 升至 180 mL/g，静沉后泥层将占去 72% 水深，污泥会直接被吸入滗水器跑泥。</li><li>全天 24/7 连续进水工况下仅设 1 座 SBR 池却未配套前置调节池。</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ 工程常见问题解答（FAQ）</h2>
+    <details class="faq"><summary>为什么 SBR 滗水器的瞬时流量远高于污水厂平均流量？</summary><p>因为整整 6 小时蓄积的一批水量必须在短短 45–60 分钟的滗水阶段集中排出，从而对下游单元形成 3×–5× 的瞬时水力冲击。</p></details>
+<details class="faq"><summary>序批式反应器（SBR）还需要单独建二沉池和污泥回流泵房吗？</summary><p>不需要——生化反应与静置泥水分离按时间顺序在同一座反应池内交替完成，无需外置二沉池和回流污泥（RAS）系统。</p></details>
+<details class="faq"><summary>为防止滗水期抽吸污泥，清水保护层最小厚度应保持多少？</summary><p>按设计 SVI 校核时，最低滗水进水口标高与静沉污泥层顶面之间至少应保留 0.60 m（2 ft）的澄清上清液保护层。</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 相关污水处理工程计算器</h2>
+    <div class="related-grid"><a class="rel-link" href="svi-fm-ratio-sludge-age-calculator.html">污泥容积指数（SVI）、F/M 负荷、污泥龄（SRT/MCRT）与活性污泥计算器 →</a>
+<a class="rel-link" href="../equalization-basin-volume-mixing-calculator.html?lang=zh">调节池（EQ）有效容积、削峰调蓄与粗泡曝气搅拌需气量计算器 →</a>
+<a class="rel-link" href="blower-aeration-sotr-kw-calculator.html">曝气鼓风机 AOTR/SOTR、供风量（Nm³/h）与轴功率（kW）计算器 →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · 免费开放工程计算工作台（30 个交互式实验室 · 30 个计算器 · 6 种语言）</span>
+    <span>
+      <a href="../../index.html?lang=zh">交互式实验室首页</a> ·
+      <a href="index.html">15 计算器 (ZH)</a> ·
+      <a href="../index.html?lang=zh">全部计算器</a> ·
+      <a href="../../guides/zh/index.html">故障排查指南</a> ·
+      <a href="../../privacy.html">隐私政策</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=5"></script>
+</body>
+</html>

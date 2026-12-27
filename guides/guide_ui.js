@@ -225,10 +225,14 @@
       btn.setAttribute("aria-pressed", act ? "true" : "false");
     });
 
-    // If user is on a static localized SEO page (/guides/{es,ja,zh,ar}/*.html) and picks another language, navigate cleanly
+    // If user is on a static localized SEO page (/guides/{vi,es,ja,zh,ar}/*.html) and picks another language, navigate cleanly
     if (staticLang && l !== staticLang) {
-      if (EXTRA_LANGS[l]) {
-        const target = slug ? `../${l}/${slug}.html` : `../${l}/index.html`;
+      if (l === "vi") {
+        const target = slug ? `../vi/${slug}.html` : `../vi/index.html`;
+        location.href = target;
+      } else if (EXTRA_LANGS[l]) {
+        const isTop15 = document.body.getAttribute("data-in-top15") === "1";
+        const target = !slug ? `../${l}/index.html` : (isTop15 ? `../${l}/${slug}.html` : `../${slug}.html?lang=${l}`);
         location.href = target;
       } else {
         const target = slug ? `../${slug}.html?lang=${l}` : `../index.html?lang=${l}`;

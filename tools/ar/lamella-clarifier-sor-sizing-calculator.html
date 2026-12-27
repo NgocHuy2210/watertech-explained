@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>حاسبة حوض الترسيب بالألواح المائلة Lamella 60° (هازن) والحمل السطحي (SOR) وجرعة PAC | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/ar/lamella-clarifier-sor-sizing-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/lamella-clarifier-sor-sizing-calculator.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/tools/vi/lamella-clarifier-sor-sizing-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/lamella-clarifier-sor-sizing-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/tools/ja/lamella-clarifier-sor-sizing-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/tools/zh/lamella-clarifier-sor-sizing-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/tools/ar/lamella-clarifier-sor-sizing-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/lamella-clarifier-sor-sizing-calculator.html" />
+  <meta name="description" content="احسب مساحة الترسيب المسقطة الفعّالة لألواح اللاميلا A_eff = N·W·L·cos(θ)، والحمل الهيدروليكي السطحي (SOR) وفق هازن، وفحص زاوية التنظيف الذاتي (≥55°–60°)، والطلب اليومي لمادة PAC." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/ar/lamella-clarifier-sor-sizing-calculator.html" />
+  <meta property="og:title" content="حاسبة حوض الترسيب بالألواح المائلة Lamella 60° (هازن) والحمل السطحي (SOR) وجرعة PAC | WaterTech Explained" />
+  <meta property="og:description" content="احسب مساحة الترسيب المسقطة الفعّالة لألواح اللاميلا A_eff = N·W·L·cos(θ)، والحمل الهيدروليكي السطحي (SOR) وفق هازن، وفحص زاوية التنظيف الذاتي (≥55°–60°)، والطلب اليومي لمادة PAC." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="حاسبة حوض الترسيب بالألواح المائلة Lamella 60° (هازن) والحمل السطحي (SOR) وجرعة PAC | WaterTech Explained" />
+  <meta name="twitter:description" content="احسب مساحة الترسيب المسقطة الفعّالة لألواح اللاميلا A_eff = N·W·L·cos(θ)، والحمل الهيدروليكي السطحي (SOR) وفق هازن، وفحص زاوية التنظيف الذاتي (≥55°–60°)، والطلب اليومي لمادة PAC." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=5" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "ar", "name": "حاسبة حوض الترسيب بالألواح المائلة Lamella 60° (هازن) والحمل السطحي (SOR) وجرعة PAC", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/ar/lamella-clarifier-sor-sizing-calculator.html", "description": "احسب مساحة الترسيب المسقطة الفعّالة لألواح اللاميلا A_eff = N·W·L·cos(θ)، والحمل الهيدروليكي السطحي (SOR) وفق هازن، وفحص زاوية التنظيف الذاتي (≥55°–60°)، والطلب اليومي لمادة PAC.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "حاسبات عربية", "item": "https://watertechexplained.tech/tools/ar/"}, {"@type": "ListItem", "position": 3, "name": "حاسبة حوض الترسيب بالألواح المائلة Lamella 60° (هازن) والحمل السطحي (SOR) وجرعة PAC", "item": "https://watertechexplained.tech/tools/ar/lamella-clarifier-sor-sizing-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "ar", "mainEntity": [{"@type": "Question", "name": "لماذا تميل ألواح اللاميلا دائماً بزاوية 55° إلى 60°؟", "acceptedAnswer": {"@type": "Answer", "text": "عند زاوية 55°–60° تتغلب الجاذبية على احتكاك الجدار، فتنزلق الندف المترسبة باستمرار للأسفل بعكس اتجاه الجريان نحو قمع الحمأة دون انسداد قنوات 50 mm."}}, {"@type": "Question", "name": "لماذا تزيد الجرعة الزائدة من PAC من عكارة الماء؟", "acceptedAnswer": {"@type": "Answer", "text": "تعكس أيونات الألومنيوم الموجبة الفائضة جهد زيتا للغرويات متجاوزةً 0 mV إلى +15 mV (انعكاس الشحنة)، ما يدفع الجسيمات للتنافر مجدداً مكونةً عكارة حليبية عنيدة."}}, {"@type": "Question", "name": "كم من المساحة يوفر حوض اللاميلا؟", "acceptedAnswer": {"@type": "Answer", "text": "يوفر عادةً 70–85% من المساحة الأفقية مقارنةً بحوض ترسيب دائري تقليدي بنفس قدرة الترسيب."}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="ar" data-static-lang="ar" data-in-top15="1" data-copied-msg="✓ تم نسخ الملخص!" data-i18n-prefix="../i18n/" data-tool-slug="lamella-clarifier-sor-sizing-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=ar">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 15 حاسبة بالعربية</a>
+      <a class="tb-pill" href="../../guides/ar/index.html">📖 29 دليلاً فنياً</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=ar">📘 حزمة الدراسة المجانية</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 المظهر</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=ar">⚡ منشئ العمليات</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=ar">الرئيسية</a> <span aria-hidden="true">/</span>
+    <a href="index.html">حاسبات عربية</a> <span aria-hidden="true">/</span>
+    <span>التخثير وأحواض اللاميلا</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● حاسبة هندسية مجانية · التخثير وأحواض اللاميلا</div>
+    <h1>حاسبة حوض الترسيب بالألواح المائلة Lamella 60° (هازن) والحمل السطحي (SOR) وجرعة PAC</h1>
+    <p class="hero-sub">احسب مساحة الترسيب المسقطة الفعّالة لألواح اللاميلا A_eff = N·W·L·cos(θ)، والحمل الهيدروليكي السطحي (SOR) وفق هازن، وفحص زاوية التنظيف الذاتي (≥55°–60°)، والطلب اليومي لمادة PAC.</p>
+    <div class="formula-banner">A_eff = N × W × L × cos(θ)  |  SOR = Q (m³/h) ÷ A_eff  |  Self-Cleaning Angle θ ≥ 55°–60°</div>
+  </section>
+
+  <section class="calc-grid" aria-label="حاسبة هندسية">
+    <div class="panel">
+      <h2>⚙️ المدخلات التصميمية والسيناريوهات السريعة</h2>
+      <div class="preset-row" role="group" aria-label="سيناريوهات جاهزة"><button type="button" class="preset-btn active" data-preset="{&quot;flow&quot;: 700, &quot;n_plates&quot;: 32, &quot;plate_w&quot;: 1.6, &quot;plate_l&quot;: 1.2, &quot;ang&quot;: 60, &quot;pac&quot;: 85}">حماية صناعية 700 m³/d (60°)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 700, &quot;n_plates&quot;: 32, &quot;plate_w&quot;: 1.6, &quot;plate_l&quot;: 1.2, &quot;ang&quot;: 40, &quot;pac&quot;: 85}">فخ الانسداد بزاوية 40° (ينسد!)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 700, &quot;n_plates&quot;: 32, &quot;plate_w&quot;: 1.6, &quot;plate_l&quot;: 1.2, &quot;ang&quot;: 60, &quot;pac&quot;: 220}">جرعة PAC زائدة 220 mg/L (+mV)</button></div>
+      <form id="wt-calc-form" data-calc="lamella_sizing" novalidate>
+        <fieldset class="calc-fs">
+          <legend>أدخل قيم المحطة أو المسألة</legend>
+          <div class="field-grid"><div class="field"><label for="f-flow">معدل التدفق Q (m³/d)</label><input id="f-flow" name="flow" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="700" /></div>
+<div class="field"><label for="f-n_plates">عدد الألواح N</label><input id="f-n_plates" name="n_plates" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="32" /></div>
+<div class="field"><label for="f-plate_w">عرض اللوح W (m)</label><input id="f-plate_w" name="plate_w" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1.6" /></div>
+<div class="field"><label for="f-plate_l">طول اللوح المائل L (m)</label><input id="f-plate_l" name="plate_l" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1.2" /></div>
+<div class="field"><label for="f-ang">زاوية ميل الألواح θ (°)</label><input id="f-ang" name="ang" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="60" /><span class="hint">يجب أن تكون ≥ 55°–60° للتنظيف الذاتي</span></div>
+<div class="field"><label for="f-pac">جرعة المخثّر PAC (mg/L)</label><input id="f-pac" name="pac" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="85" /><span class="hint">الجرعة المثلى باختبار الجرة عادةً 60–115 mg/L</span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">إعادة الحساب</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 نسخ ملخص النتائج</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 المخرجات الهندسية والفحص التشخيصي</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">جارٍ الحساب…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 شاهد هذه الفيزياء نفسها في محاكاة حية بسرعة 60fps</h3>
+      <p>اسحب أشرطة التحكم وشاهد الجسيمات والهيدروليكا واستجابة العملية مباشرة داخل <strong>المختبر #26: اختبار الجرة وجهد زيتا وأحواض اللاميلا 60°</strong> — بالإضافة إلى تنزيل حزمة الدراسة المجانية 100% وتطبيق Android يعمل دون إنترنت (60 MB).</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/coagulation_lamella_lab.html?lang=ar">▶ افتح المختبر التفاعلي</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=ar">⚡ مخطط المحطة الكامل CAD و BOQ</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=ar">📘 حزمة الدراسة المجانية</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 مثال هندسي محلول والمعايير التصميمية المرجعية</h2>
+    <p>لتدفق 700 m³/d (29.2 m³/h) باستخدام 32 لوحاً بأبعاد (1.6 m × 1.2 m) بزاوية 60°: المساحة الفعالة A_eff = 32 × 1.6 × 1.2 × cos(60°) = 30.7 m²، مما يحقق حملاً هيدروليكياً سطحياً (SOR) وفق هازن قدره 0.95 m³/m²·h بأقل من 25% من المساحة الخرسانية لحوض الترسيب التقليدي!</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">معايير التصميم المرجعية (Metcalf &amp; Eddy 5th Ed / WEF MOP 8 / US EPA / AWWA)</caption>
+        <thead><tr><th>المعامل</th><th>النطاق التصميمي</th><th>ملاحظة هندسية</th></tr></thead>
+        <tbody><tr><th>زاوية الألواح ذاتية التنظيف</th><td class="mono" data-label="النطاق التصميمي">55° – 60°</td><td data-label="ملاحظة هندسية">لا تقل أبداً عن 55° للحمأة الكيميائية أو البيولوجية</td></tr>
+<tr><th>الحمل الهيدروليكي السطحي (SOR) لهازن</th><td class="mono" data-label="النطاق التصميمي">0.5 – 1.5 m³/m²·h</td><td data-label="ملاحظة هندسية">محسوب على المساحة الأفقية المسقطة A_eff</td></tr>
+<tr><th>التباعد بين القنوات</th><td class="mono" data-label="النطاق التصميمي">50 mm (2 inches)</td><td data-label="ملاحظة هندسية">يختصر مسافة الهبوط الرأسي من 3.5 m → 5 cm</td></tr>
+<tr><th>قيمة G للخلط السريع مقابل البطيء</th><td class="mono" data-label="النطاق التصميمي">800 s⁻¹ → 30 s⁻¹</td><td data-label="ملاحظة هندسية">خلط سريع 1 min + تنديف متدرج 15 min</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ الأخطاء الشائعة في التشغيل الميداني واختبارات الترخيص</h3>
+    <ul><li>اختيار ألواح بزاوية 40°–45° لمجرد أن cos(40°) &gt; cos(60°): تفشل حمأة الهيدروكسيد اللزجة في الانزلاق دون زاوية 55° فتنسد جميع القنوات تماماً!</li><li>زيادة جرعة PAC (&gt; 150–200 mg/L) تقلب جهد زيتا للغرويات من 0 mV إلى +15 mV (انعكاس الشحنة)، مما يحوّل المياه الرائقة إلى عكارة حليبية بيضاء.</li><li>استخدام ميول لقمع الحمأة أقل من 55°–60° يسبب تكوّن أنفاق (rat-holing) وتعفن الحمأة وتكتلها عند صمام التفريغ.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ الأسئلة الهندسية الشائعة</h2>
+    <details class="faq"><summary>لماذا تميل ألواح اللاميلا دائماً بزاوية 55° إلى 60°؟</summary><p>عند زاوية 55°–60° تتغلب الجاذبية على احتكاك الجدار، فتنزلق الندف المترسبة باستمرار للأسفل بعكس اتجاه الجريان نحو قمع الحمأة دون انسداد قنوات 50 mm.</p></details>
+<details class="faq"><summary>لماذا تزيد الجرعة الزائدة من PAC من عكارة الماء؟</summary><p>تعكس أيونات الألومنيوم الموجبة الفائضة جهد زيتا للغرويات متجاوزةً 0 mV إلى +15 mV (انعكاس الشحنة)، ما يدفع الجسيمات للتنافر مجدداً مكونةً عكارة حليبية عنيدة.</p></details>
+<details class="faq"><summary>كم من المساحة يوفر حوض اللاميلا؟</summary><p>يوفر عادةً 70–85% من المساحة الأفقية مقارنةً بحوض ترسيب دائري تقليدي بنفس قدرة الترسيب.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 حاسبات هندسة معالجة مياه الصرف ذات الصلة</h2>
+    <div class="related-grid"><a class="rel-link" href="clarifier-sor-weir-loading-slr-calculator.html">حاسبة الحمل الهيدروليكي السطحي (SOR) وحمل الهدار (WOR) وحمل المواد الصلبة (SLR) لحوض الترسيب الثانوي →</a>
+<a class="rel-link" href="../chemical-phosphorus-removal-alum-ferric-calculator.html?lang=ar">حاسبة الإزالة الكيميائية للفوسفور (FeCl₃ / الشبة) والنسبة المولية والحمأة الكيميائية →</a>
+<a class="rel-link" href="lbs-day-834-dosage-calculator.html">حاسبة الأحمال الهيدروليكية وجرعات المواد الكيميائية (8.34 lbs/day و kg/day) →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · منصة هندسية مجانية مفتوحة (30 مختبراً تفاعلياً · 30 حاسبة · 6 لغات)</span>
+    <span>
+      <a href="../../index.html?lang=ar">30 مختبراً تفاعلياً</a> ·
+      <a href="index.html">15 حاسبة (AR)</a> ·
+      <a href="../index.html?lang=ar">جميع الحاسبات</a> ·
+      <a href="../../guides/ar/index.html">الأدلة الفنية</a> ·
+      <a href="../../privacy.html">الخصوصية</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=5"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi" data-calc-lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Kiểm Toán Chống Đẩy Nổi Bể Ngầm Bê Tông Cốt Thép (Hệ Số FS ≥ 1.15) | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/vi/tank-buoyancy-uplift-safety-factor-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/tank-buoyancy-uplift-safety-factor-calculator.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/tools/vi/tank-buoyancy-uplift-safety-factor-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/tank-buoyancy-uplift-safety-factor-calculator.html" />
+  <meta name="description" content="Kiểm toán hệ số an toàn chống đẩy nổi khi bể rỗng (FS ≥ 1.15) cho bể bê tông cốt thép chôn ngầm dưới mực nước ngầm, tính kèm trọng lượng đất đè mũi bản đáy (toe slab)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/vi/tank-buoyancy-uplift-safety-factor-calculator.html" />
+  <meta property="og:title" content="Kiểm Toán Chống Đẩy Nổi Bể Ngầm Bê Tông Cốt Thép (Hệ Số FS ≥ 1.15) | WaterTech Explained" />
+  <meta property="og:description" content="Kiểm toán hệ số an toàn chống đẩy nổi khi bể rỗng (FS ≥ 1.15) cho bể bê tông cốt thép chôn ngầm dưới mực nước ngầm, tính kèm trọng lượng đất đè mũi bản đáy (toe slab)." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kiểm Toán Chống Đẩy Nổi Bể Ngầm Bê Tông Cốt Thép (Hệ Số FS ≥ 1.15) | WaterTech Explained" />
+  <meta name="twitter:description" content="Kiểm toán hệ số an toàn chống đẩy nổi khi bể rỗng (FS ≥ 1.15) cho bể bê tông cốt thép chôn ngầm dưới mực nước ngầm, tính kèm trọng lượng đất đè mũi bản đáy (toe slab)." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=5" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "vi", "name": "Kiểm Toán Chống Đẩy Nổi Bể Ngầm Bê Tông Cốt Thép (Hệ Số FS ≥ 1.15)", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/vi/tank-buoyancy-uplift-safety-factor-calculator.html", "description": "Kiểm toán hệ số an toàn chống đẩy nổi khi bể rỗng (FS ≥ 1.15) cho bể bê tông cốt thép chôn ngầm dưới mực nước ngầm, tính kèm trọng lượng đất đè mũi bản đáy (toe slab).", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Công cụ Tiếng Việt", "item": "https://watertechexplained.tech/tools/vi/"}, {"@type": "ListItem", "position": 3, "name": "Kiểm Toán Chống Đẩy Nổi Bể Ngầm Bê Tông Cốt Thép (Hệ Số FS ≥ 1.15)", "item": "https://watertechexplained.tech/tools/vi/tank-buoyancy-uplift-safety-factor-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "vi", "mainEntity": [{"@type": "Question", "name": "Một bể xử lý nước thải bằng bê tông nặng hàng trăm tấn có thực sự bị đẩy nổi khỏi mặt đất không?", "acceptedAnswer": {"@type": "Answer", "text": "Có! Bể bê tông khi hút cạn chủ yếu là không khí nằm trong một vỏ kín nước. Hễ trọng lượng khối nước ngầm bị chiếm chỗ lớn hơn tổng trọng lượng bê tông + đất đè (FS < 1.0), bể sẽ trồi lên như con tàu và làm gãy toàn bộ đường ống đấu nối."}}, {"@type": "Question", "name": "Hệ số an toàn tối thiểu chống đẩy nổi do nước ngầm là bao nhiêu?", "acceptedAnswer": {"@type": "Answer", "text": "Tiêu chuẩn ACI 350 và các quy chuẩn thiết kế trạm XLNT quốc tế yêu cầu FS ≥ 1.15 (thường lấy 1.20–1.25 ở vùng ngập lụt ven biển) trong tổ hợp tải trọng bể rỗng gặp mực nước ngầm cao."}}, {"@type": "Question", "name": "Bản đáy mở rộng (toe-slab) giúp chống đẩy nổi bằng cách nào?", "acceptedAnswer": {"@type": "Answer", "text": "Mở rộng bản đáy vươn ra ngoài thành bể 0.5–1.0 m giúp huy động thêm trọng lượng đẩy nổi của cột đất đắp nằm trực tiếp phía trên gờ đáy để ghìm bể xuống."}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="vi" data-static-lang="vi" data-in-top15="0" data-copied-msg="✓ Đã sao chép kết quả!" data-i18n-prefix="../i18n/" data-tool-slug="tank-buoyancy-uplift-safety-factor-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=vi">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 31 Công Cụ (Tiếng Việt)</a>
+      <a class="tb-pill" href="../../guides/vi/index.html">📘 30 Cẩm nang</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=vi">🎓 Study Pack Miễn Phí</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 Giao diện</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=vi">⚡ Bộ Dựng Sơ Đồ</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=vi">Trang chủ</a> <span aria-hidden="true">/</span>
+    <a href="index.html">Công cụ Tiếng Việt</a> <span aria-hidden="true">/</span>
+    <span>KẾT CẤU &amp; CHỐNG ĐẨY NỔI BỂ NGẦM</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● CÔNG CỤ TÍNH MIỄN PHÍ · KẾT CẤU &amp; CHỐNG ĐẨY NỔI BỂ NGẦM</div>
+    <h1>Kiểm Toán Chống Đẩy Nổi Bể Ngầm Bê Tông Cốt Thép (Hệ Số FS ≥ 1.15)</h1>
+    <p class="hero-sub">Kiểm toán hệ số an toàn chống đẩy nổi khi bể rỗng (FS ≥ 1.15) cho bể bê tông cốt thép chôn ngầm dưới mực nước ngầm, tính kèm trọng lượng đất đè mũi bản đáy (toe slab).</p>
+    <div class="formula-banner">FS = (W_concrete + W_toe_soil) ÷ (A_slab × H_gwt × 9.81 kN/m³) ≥ 1.15 (Empty Tank!)</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Máy tính kỹ thuật">
+    <div class="panel">
+      <h2>⚙️ Thông số đầu vào &amp; Kịch bản mẫu</h2>
+      <div class="preset-row" role="group" aria-label="Kịch bản mẫu"><button type="button" class="preset-btn active" data-preset="{&quot;len&quot;: 12, &quot;wid&quot;: 8, &quot;dep&quot;: 4.5, &quot;twall&quot;: 0.25, &quot;tslab&quot;: 0.35, &quot;gwt_sub&quot;: 4.2, &quot;toe&quot;: 0.0}">Mực nước ngầm cao gây nổi (FS &lt; 1!)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;len&quot;: 12, &quot;wid&quot;: 8, &quot;dep&quot;: 4.5, &quot;twall&quot;: 0.3, &quot;tslab&quot;: 0.5, &quot;gwt_sub&quot;: 4.0, &quot;toe&quot;: 0.85}">Có gờ đáy mở rộng 0.8m (An toàn)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;len&quot;: 10, &quot;wid&quot;: 6, &quot;dep&quot;: 3.0, &quot;twall&quot;: 0.25, &quot;tslab&quot;: 0.35, &quot;gwt_sub&quot;: 1.8, &quot;toe&quot;: 0.3}">Bể khách sạn nông (Nước ngầm thấp)</button></div>
+      <form id="wt-calc-form" data-calc="tank_buoyancy" novalidate>
+        <fieldset class="calc-fs">
+          <legend>Nhập số liệu trạm / bài toán</legend>
+          <div class="field-grid"><div class="field"><label for="f-len">Chiều dài lòng bể L (m)</label><input id="f-len" name="len" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="12" /></div>
+<div class="field"><label for="f-wid">Chiều rộng lòng bể W (m)</label><input id="f-wid" name="wid" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="8" /></div>
+<div class="field"><label for="f-dep">Chiều cao thành bể H (m)</label><input id="f-dep" name="dep" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="4.5" /></div>
+<div class="field"><label for="f-twall">Bề dày thành bê tông (m)</label><input id="f-twall" name="twall" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.30" /></div>
+<div class="field"><label for="f-tslab">Bề dày bản đáy bê tông (m)</label><input id="f-tslab" name="tslab" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.40" /></div>
+<div class="field"><label for="f-gwt_sub">Chiều cao mực nước ngầm trên mặt đáy (m)</label><input id="f-gwt_sub" name="gwt_sub" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="4.0" /></div>
+<div class="field"><label for="f-toe">Mũi bản đáy vươn ra ngoài (Toe, m)</label><input id="f-toe" name="toe" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.40" /><span class="hint">Cột đất đè lên mũi bản đáy giúp giữ bể</span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">Tính ngay</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 Sao chép kết quả</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 Kết quả tính toán &amp; Cảnh báo vận hành</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Đang tính toán…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</h3>
+      <p>Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #03: Kiểm toán chống đẩy nổi bể ngầm bê tông cốt thép</strong> — kèm bộ Study Pack 200 câu &amp; App Android chạy Offline 100%.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/tank_buoyancy_lab.html?lang=vi">▶ Mở Mô Phỏng 60fps</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=vi">📘 Study Pack Miễn Phí</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</h2>
+    <p>Bể BTCT 12 × 8 × 4.5 m ngập 4.2 m dưới mực nước ngầm (không có mũi toe) chịu lực đẩy nổi ~4.800 kN trong khi trọng lượng bê tông chỉ ~2.450 kN (FS = 0.51) — bể sẽ TRỒI LÊN NHƯ TÀU THỦY ngay khi hút cạn bảo trì nếu không làm mũi bản đáy, van giảm áp hoặc cọc chống nhổ!</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</caption>
+        <thead><tr><th>Thông số</th><th>Ngưỡng thiết kế</th><th>Ghi chú kỹ thuật</th></tr></thead>
+        <tbody><tr><th>Hệ số an toàn khi bể rỗng</th><td class="mono" data-label="Ngưỡng thiết kế">FS ≥ 1.15 – 1.25</td><td data-label="Ghi chú kỹ thuật">Quy phạm chống đẩy nổi kết cấu theo ACI 350 / TCVN</td></tr>
+<tr><th>Trọng lượng riêng bê tông cốt thép</th><td class="mono" data-label="Ngưỡng thiết kế">24.5 – 25.0 kN/m³</td><td data-label="Ghi chú kỹ thuật">Bê tông cốt thép chứa nước tiêu chuẩn</td></tr>
+<tr><th>Đất đắp đè ngập nước (đẩy nổi)</th><td class="mono" data-label="Ngưỡng thiết kế">9.0 – 10.5 kN/m³</td><td data-label="Ghi chú kỹ thuật">γ_sat − γ_w (trọng lượng riêng đẩy nổi hữu hiệu)</td></tr>
+<tr><th>Giải pháp chống đẩy nổi</th><td class="mono" data-label="Ngưỡng thiết kế">Toe Slab · Thick Base · Piles</td><td data-label="Ghi chú kỹ thuật">Hoặc lắp van giảm áp thủy tĩnh đáy bể (nếu cho phép)</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</h3>
+    <ul><li>Tính chống đẩy nổi lúc bể đầy nước: trạng thái nguy hiểm nhất LUÔN là lúc BỂ RỖNG khi thi công hoặc hút cạn thay đĩa khí!</li><li>Lấy dung trọng đất khô (18 kN/m³) thay vì dung trọng đẩy nổi trong nước (~9–10 kN/m³) cho cột đất đè mũi đáy sẽ tính thừa gần gấp đôi lực giữ.</li><li>Đất ven biển / đồng bằng mực nước ngầm cao sát mặt đất hầu như bắt buộc phải kết hợp cọc neo chống nhổ hoặc tăng dày bản đáy + mũi toe.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ Câu hỏi kỹ thuật thường gặp (FAQ)</h2>
+    <details class="faq"><summary>Một bể xử lý nước thải bằng bê tông nặng hàng trăm tấn có thực sự bị đẩy nổi khỏi mặt đất không?</summary><p>Có! Bể bê tông khi hút cạn chủ yếu là không khí nằm trong một vỏ kín nước. Hễ trọng lượng khối nước ngầm bị chiếm chỗ lớn hơn tổng trọng lượng bê tông + đất đè (FS &lt; 1.0), bể sẽ trồi lên như con tàu và làm gãy toàn bộ đường ống đấu nối.</p></details>
+<details class="faq"><summary>Hệ số an toàn tối thiểu chống đẩy nổi do nước ngầm là bao nhiêu?</summary><p>Tiêu chuẩn ACI 350 và các quy chuẩn thiết kế trạm XLNT quốc tế yêu cầu FS ≥ 1.15 (thường lấy 1.20–1.25 ở vùng ngập lụt ven biển) trong tổ hợp tải trọng bể rỗng gặp mực nước ngầm cao.</p></details>
+<details class="faq"><summary>Bản đáy mở rộng (toe-slab) giúp chống đẩy nổi bằng cách nào?</summary><p>Mở rộng bản đáy vươn ra ngoài thành bể 0.5–1.0 m giúp huy động thêm trọng lượng đẩy nổi của cột đất đắp nằm trực tiếp phía trên gờ đáy để ghìm bể xuống.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 Công cụ tính toán liên quan</h2>
+    <div class="related-grid"><a class="rel-link" href="clarifier-sor-weir-loading-slr-calculator.html">Tính Tải Bề Mặt SOR, Tải Máng Tràn WOR &amp; Tải Bùn SLR Bể Lắng Đứng/Tròn →</a>
+<a class="rel-link" href="pipe-volume-0785d2-head-pressure-calculator.html">Tính Tiết Diện Ống (0.785 D²), Vận Tốc Chảy &amp; Quy Đổi Cột Áp (m ↔ bar ↔ PSI) →</a>
+<a class="rel-link" href="lamella-clarifier-sor-sizing-calculator.html">Tính Bể Lắng Tấm Nghiêng Lamella 60° (Hazen A_eff), SOR &amp; Liều PAC →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Kho Công Cụ Tính Toán Mở (30 Mô Phỏng · 31 Công cụ · 6 Ngôn ngữ)</span>
+    <span>
+      <a href="../../index.html?lang=vi">30 Mô Phỏng 60fps</a> ·
+      <a href="index.html">31 Công cụ (VI)</a> ·
+      <a href="../index.html?lang=vi">Tất cả Công cụ</a> ·
+      <a href="../../guides/vi/index.html">Cẩm nang</a> ·
+      <a href="../../privacy.html">Bảo mật</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=5"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>反渗透（RO）回收率、膜通量（LMH/GFD）、脱盐率与朗格利尔饱和指数（LSI）结垢计算器 | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/zh/ro-recovery-flux-lsi-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/ro-recovery-flux-lsi-calculator.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/tools/vi/ro-recovery-flux-lsi-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/ro-recovery-flux-lsi-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/tools/ja/ro-recovery-flux-lsi-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/tools/zh/ro-recovery-flux-lsi-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/tools/ar/ro-recovery-flux-lsi-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/ro-recovery-flux-lsi-calculator.html" />
+  <meta name="description" content="计算反渗透（RO）系统回收率（%）、浓缩倍数（CF）、膜通量（LMH 与 GFD）、脱盐率（%）以及进水与浓水侧的朗格利尔饱和指数（LSI）结垢风险。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/zh/ro-recovery-flux-lsi-calculator.html" />
+  <meta property="og:title" content="反渗透（RO）回收率、膜通量（LMH/GFD）、脱盐率与朗格利尔饱和指数（LSI）结垢计算器 | WaterTech Explained" />
+  <meta property="og:description" content="计算反渗透（RO）系统回收率（%）、浓缩倍数（CF）、膜通量（LMH 与 GFD）、脱盐率（%）以及进水与浓水侧的朗格利尔饱和指数（LSI）结垢风险。" />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="反渗透（RO）回收率、膜通量（LMH/GFD）、脱盐率与朗格利尔饱和指数（LSI）结垢计算器 | WaterTech Explained" />
+  <meta name="twitter:description" content="计算反渗透（RO）系统回收率（%）、浓缩倍数（CF）、膜通量（LMH 与 GFD）、脱盐率（%）以及进水与浓水侧的朗格利尔饱和指数（LSI）结垢风险。" />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=5" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "zh", "name": "反渗透（RO）回收率、膜通量（LMH/GFD）、脱盐率与朗格利尔饱和指数（LSI）结垢计算器", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/zh/ro-recovery-flux-lsi-calculator.html", "description": "计算反渗透（RO）系统回收率（%）、浓缩倍数（CF）、膜通量（LMH 与 GFD）、脱盐率（%）以及进水与浓水侧的朗格利尔饱和指数（LSI）结垢风险。", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "中文工艺计算器", "item": "https://watertechexplained.tech/tools/zh/"}, {"@type": "ListItem", "position": 3, "name": "反渗透（RO）回收率、膜通量（LMH/GFD）、脱盐率与朗格利尔饱和指数（LSI）结垢计算器", "item": "https://watertechexplained.tech/tools/zh/ro-recovery-flux-lsi-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "zh", "mainEntity": [{"@type": "Question", "name": "朗格利尔饱和指数（LSI）为正值和负值分别代表什么？", "acceptedAnswer": {"@type": "Answer", "text": "LSI > 0 表示水体中碳酸钙处于过饱和状态，具有结垢倾向；LSI < 0 表示碳酸钙欠饱和，水体对混凝土与金属管道具有腐蚀性。"}}, {"@type": "Question", "name": "产水 30 m³/h 的再生水 RO 需要配置多少支 8040 膜元件？", "acceptedAnswer": {"@type": "Answer", "text": "每支标准 8040 膜元件的有效膜面积约 37.2 m²（400 ft²）。按安全回用膜通量 18 LMH 计算，需膜面积 30,000 / 18 = 1,667 m² → 约 45 支膜元件（例如 2:1 排列的 6 芯装膜壳）。"}}, {"@type": "Question", "name": "回收率提升如何影响浓水含盐量？", "acceptedAnswer": {"@type": "Answer", "text": "两者呈高度非线性关系 CF = 1 / (1 − R)：回收率从 75% 提高到 90% 时，浓水含盐量会从 4× 骤增至 10×！"}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="zh" data-static-lang="zh" data-in-top15="1" data-copied-msg="✅ 已复制结果摘要" data-i18n-prefix="../i18n/" data-tool-slug="ro-recovery-flux-lsi-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=zh">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 15 个中文工艺计算器</a>
+      <a class="tb-pill" href="../../guides/zh/index.html">📖 29 篇故障排查指南</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=zh">📘 免费备考资料包</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 主题</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=zh">⚡ 工艺生成器</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=zh">首页</a> <span aria-hidden="true">/</span>
+    <a href="index.html">中文工艺计算器</a> <span aria-hidden="true">/</span>
+    <span>膜法处理与水回用</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● 免费在线计算器 · 膜法处理与水回用</div>
+    <h1>反渗透（RO）回收率、膜通量（LMH/GFD）、脱盐率与朗格利尔饱和指数（LSI）结垢计算器</h1>
+    <p class="hero-sub">计算反渗透（RO）系统回收率（%）、浓缩倍数（CF）、膜通量（LMH 与 GFD）、脱盐率（%）以及进水与浓水侧的朗格利尔饱和指数（LSI）结垢风险。</p>
+    <div class="formula-banner">Recovery = Q_p / Q_f  |  CF = 1 / (1 − R)  |  Flux (LMH) = Q_p(L/h) / A(m²)  |  LSI = pH − pHs</div>
+  </section>
+
+  <section class="calc-grid" aria-label="工艺计算器">
+    <div class="panel">
+      <h2>⚙️ 设计输入参数与快捷工况</h2>
+      <div class="preset-row" role="group" aria-label="快捷工况"><button type="button" class="preset-btn active" data-preset="{&quot;q_feed&quot;: 40, &quot;q_perm&quot;: 30, &quot;area&quot;: 1660, &quot;tds_feed&quot;: 1200, &quot;tds_perm&quot;: 25, &quot;ph&quot;: 7.2, &quot;ca_hard&quot;: 140, &quot;alk&quot;: 110, &quot;temp&quot;: 25}">新生水回用 RO（75% · 18 LMH）</button>
+<button type="button" class="preset-btn" data-preset="{&quot;q_feed&quot;: 40, &quot;q_perm&quot;: 35.2, &quot;area&quot;: 1200, &quot;tds_feed&quot;: 2500, &quot;tds_perm&quot;: 70, &quot;ph&quot;: 8.0, &quot;ca_hard&quot;: 280, &quot;alk&quot;: 220, &quot;temp&quot;: 28}">过度推高至 88% 回收率结垢预警！</button>
+<button type="button" class="preset-btn" data-preset="{&quot;q_feed&quot;: 50, &quot;q_perm&quot;: 40, &quot;area&quot;: 2200, &quot;tds_feed&quot;: 3500, &quot;tds_perm&quot;: 60, &quot;ph&quot;: 7.5, &quot;ca_hard&quot;: 200, &quot;alk&quot;: 150, &quot;temp&quot;: 25}">苦咸水反渗透 RO（80% 回收率）</button></div>
+      <form id="wt-calc-form" data-calc="ro_flux_lsi" novalidate>
+        <fieldset class="calc-fs">
+          <legend>输入水厂运行或考试计算参数</legend>
+          <div class="field-grid"><div class="field"><label for="f-q_feed">反渗透进水流量 Q_feed（m³/h）</label><input id="f-q_feed" name="q_feed" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="40" /></div>
+<div class="field"><label for="f-q_perm">产水流量 Q_perm（m³/h）</label><input id="f-q_perm" name="q_perm" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="30" /></div>
+<div class="field"><label for="f-area">膜组件总有效面积（m²）</label><input id="f-area" name="area" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1660" /><span class="hint">1 支 8040 膜元件 ≈ 37.2 m²（400 ft²）</span></div>
+<div class="field"><label for="f-tds_feed">进水 TDS（mg/L）</label><input id="f-tds_feed" name="tds_feed" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1200" /></div>
+<div class="field"><label for="f-tds_perm">产水 TDS（mg/L）</label><input id="f-tds_perm" name="tds_perm" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="25" /></div>
+<div class="field"><label for="f-ph">进水 pH 值</label><input id="f-ph" name="ph" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="7.5" /></div>
+<div class="field"><label for="f-ca_hard">钙硬度（mg/L，以 CaCO₃ 计）</label><input id="f-ca_hard" name="ca_hard" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="180" /></div>
+<div class="field"><label for="f-alk">总碱度（mg/L，以 CaCO₃ 计）</label><input id="f-alk" name="alk" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="140" /></div>
+<div class="field"><label for="f-temp">进水温度（°C）</label><input id="f-temp" name="temp" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="25" /></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">重新计算</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 复制结果摘要</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 工程计算结果与运行诊断</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">计算中…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 60fps 实时动态观察背后物理与工艺原理</h3>
+      <p>在 <strong>实验室 #08：多屏障反渗透（RO）膜回用与结垢控制</strong> 中拖动滑块，实时观察颗粒运动、水力学与工艺响应——还可下载 100% 免费的备考资料包与 60 MB 离线 Android 应用。</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/ro_membrane_scaling_lab.html?lang=zh">▶ 打开交互式实验室</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=zh">⚡ 全厂 CAD 与工程量清单</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=zh">📘 免费备考资料包</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 工程计算算例与设计基准</h2>
+    <p>在 75% 回收率下（进水 40 m³/h、产水 30 m³/h），浓缩倍数 CF = 1 / (1 − 0.75) = 4.0×，浓水 TDS 浓缩为进水的 4 倍！配置 45 支 8040 膜元件（总面积 1,674 m²）时，平均膜通量为 17.9 LMH（10.5 GFD），非常契合再生水回用工况。</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">参考设计标准（Metcalf &amp; Eddy 第 5 版 / WEF MOP 8 / US EPA / AWWA / GB 50014）</caption>
+        <thead><tr><th>参数</th><th>设计范围</th><th>工程说明</th></tr></thead>
+        <tbody><tr><th>再生水回用 RO 膜通量</th><td class="mono" data-label="设计范围">14 – 20 LMH (8–12 GFD)</td><td data-label="工程说明">苦咸地下水源：20–26 LMH</td></tr>
+<tr><th>浓缩倍数 CF</th><td class="mono" data-label="设计范围">75% → 4× · 80% → 5×</td><td data-label="工程说明">90% 回收率对应 10× 浓水盐度浓缩！</td></tr>
+<tr><th>浓水 LSI 控制上限</th><td class="mono" data-label="设计范围">≤ 0 without antiscalant</td><td data-label="工程说明">投加专用阻垢剂后可放宽至 +1.8–2.2</td></tr>
+<tr><th>二氧化硅硬上限</th><td class="mono" data-label="设计范围">120–150 mg/L in brine</td><td data-label="工程说明">超过 150–180 mg/L 会发生不可逆聚合硅垢</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ 现场运行与执业考试常见陷阱</h3>
+    <ul><li>未校核浓水朗格利尔饱和指数（LSI）和二氧化硅浓度（&gt; 120–150 mg/L SiO₂）就盲目将再生水 RO 回收率推高至 85% 以上：末端膜元件几周内便会硬性结垢堵死！</li><li>再生水 RO 膜通量超过 20–22 LMH 运行，会迅速诱发不可逆有机物生物污堵。</li><li>哪怕仅有 0.1 mg/L 游离氯进入聚酰胺 RO 膜，也会永久氧化破坏脱盐表皮层（必须投加亚硫酸氢钠 SBS 还原并设在线 ORP 仪表联锁！）。</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ 工程常见问题解答（FAQ）</h2>
+    <details class="faq"><summary>朗格利尔饱和指数（LSI）为正值和负值分别代表什么？</summary><p>LSI &gt; 0 表示水体中碳酸钙处于过饱和状态，具有结垢倾向；LSI &lt; 0 表示碳酸钙欠饱和，水体对混凝土与金属管道具有腐蚀性。</p></details>
+<details class="faq"><summary>产水 30 m³/h 的再生水 RO 需要配置多少支 8040 膜元件？</summary><p>每支标准 8040 膜元件的有效膜面积约 37.2 m²（400 ft²）。按安全回用膜通量 18 LMH 计算，需膜面积 30,000 / 18 = 1,667 m² → 约 45 支膜元件（例如 2:1 排列的 6 芯装膜壳）。</p></details>
+<details class="faq"><summary>回收率提升如何影响浓水含盐量？</summary><p>两者呈高度非线性关系 CF = 1 / (1 − R)：回收率从 75% 提高到 90% 时，浓水含盐量会从 4× 骤增至 10×！</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 相关污水处理工程计算器</h2>
+    <div class="related-grid"><a class="rel-link" href="../cooling-tower-cycles-silica-makeup-blowdown-calculator.html?lang=zh">冷却塔浓缩倍数（CoC）、蒸发量、排污量与 150 mg/L 二氧化硅上限计算器 →</a>
+<a class="rel-link" href="../uv-disinfection-dose-uvt-calculator.html?lang=zh">紫外（UV）消毒剂量（mJ/cm²）、254 nm 紫外穿透率（UVT）与对数灭活计算器 →</a>
+<a class="rel-link" href="../epa-eu-who-effluent-standards-comparator.html?lang=zh">国际污水排放与再生回用限值校核器（US EPA · Title 22 · EU UWWTD · WHO） →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · 免费开放工程计算工作台（30 个交互式实验室 · 30 个计算器 · 6 种语言）</span>
+    <span>
+      <a href="../../index.html?lang=zh">交互式实验室首页</a> ·
+      <a href="index.html">15 计算器 (ZH)</a> ·
+      <a href="../index.html?lang=zh">全部计算器</a> ·
+      <a href="../../guides/zh/index.html">故障排查指南</a> ·
+      <a href="../../privacy.html">隐私政策</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=5"></script>
+</body>
+</html>

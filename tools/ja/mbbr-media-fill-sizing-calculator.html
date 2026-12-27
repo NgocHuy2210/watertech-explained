@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>流動床担体（MBBR）充填率（30–67%）・有効表面積＆槽容積 計算ツール | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/ja/mbbr-media-fill-sizing-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/mbbr-media-fill-sizing-calculator.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/tools/vi/mbbr-media-fill-sizing-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/mbbr-media-fill-sizing-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/tools/ja/mbbr-media-fill-sizing-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/tools/zh/mbbr-media-fill-sizing-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/tools/ar/mbbr-media-fill-sizing-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/mbbr-media-fill-sizing-calculator.html" />
+  <meta name="description" content="流動床担体（MBBR）の担体容積（m³）、有効生物膜保護表面積（m²）、反応タンク容積、および水理学的滞留時間（HRT）を表面積負荷（SALR）基準から算定します。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/ja/mbbr-media-fill-sizing-calculator.html" />
+  <meta property="og:title" content="流動床担体（MBBR）充填率（30–67%）・有効表面積＆槽容積 計算ツール | WaterTech Explained" />
+  <meta property="og:description" content="流動床担体（MBBR）の担体容積（m³）、有効生物膜保護表面積（m²）、反応タンク容積、および水理学的滞留時間（HRT）を表面積負荷（SALR）基準から算定します。" />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="流動床担体（MBBR）充填率（30–67%）・有効表面積＆槽容積 計算ツール | WaterTech Explained" />
+  <meta name="twitter:description" content="流動床担体（MBBR）の担体容積（m³）、有効生物膜保護表面積（m²）、反応タンク容積、および水理学的滞留時間（HRT）を表面積負荷（SALR）基準から算定します。" />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=5" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "ja", "name": "流動床担体（MBBR）充填率（30–67%）・有効表面積＆槽容積 計算ツール", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/ja/mbbr-media-fill-sizing-calculator.html", "description": "流動床担体（MBBR）の担体容積（m³）、有効生物膜保護表面積（m²）、反応タンク容積、および水理学的滞留時間（HRT）を表面積負荷（SALR）基準から算定します。", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "日本語計算ツール", "item": "https://watertechexplained.tech/tools/ja/"}, {"@type": "ListItem", "position": 3, "name": "流動床担体（MBBR）充填率（30–67%）・有効表面積＆槽容積 計算ツール", "item": "https://watertechexplained.tech/tools/ja/mbbr-media-fill-sizing-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "流動床担体（MBBR）の最大充填率はいくつですか？", "acceptedAnswer": {"@type": "Answer", "text": "槽容積に対して見かけ充填率 65–67% を超えてはなりません。67% を超えると流動空間が失われ、流出防止スクリーンに担体が圧密閉塞します。"}}, {"@type": "Question", "name": "純粋な MBBR 法には返送汚泥（RAS）が必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "純粋な MBBR では微生物が浮遊 HDPE 担体に付着生育するため返送汚泥（RAS）は不要です。一方、IFAS ハイブリッド法では浮遊活性汚泥（RAS併用）と MBBR 担体を組み合わせます。"}}, {"@type": "Question", "name": "MBBR は標準活性汚泥法（CAS）と比べてどの程度コンパクトになりますか？", "acceptedAnswer": {"@type": "Answer", "text": "一般に反応タンク容積を 50–70% 縮小でき（CAS の HRT 6–8時間に対し MBBR は 2–4時間）、地下ピットや敷地制約の厳しい既設更新に最適です。"}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="ja" data-static-lang="ja" data-in-top15="1" data-copied-msg="✓ サマリーをコピーしました！" data-i18n-prefix="../i18n/" data-tool-slug="mbbr-media-fill-sizing-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=ja">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 日本語計算ツール15選</a>
+      <a class="tb-pill" href="../../guides/ja/index.html">📘 29種の技術ガイド</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=ja">📘 無料スタディパック</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 テーマ</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=ja">⚡ プロセス設計ビルダー</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=ja">ホーム</a> <span aria-hidden="true">/</span>
+    <a href="index.html">日本語計算ツール</a> <span aria-hidden="true">/</span>
+    <span>生物膜プロセス設計</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● 無料オンライン計算ツール · 生物膜プロセス設計</div>
+    <h1>流動床担体（MBBR）充填率（30–67%）・有効表面積＆槽容積 計算ツール</h1>
+    <p class="hero-sub">流動床担体（MBBR）の担体容積（m³）、有効生物膜保護表面積（m²）、反応タンク容積、および水理学的滞留時間（HRT）を表面積負荷（SALR）基準から算定します。</p>
+    <div class="formula-banner">Area (m²) = BOD_rem (g/d) ÷ SALR  |  V_media = Area ÷ SSA  |  V_tank = V_media ÷ Fill%</div>
+  </section>
+
+  <section class="calc-grid" aria-label="設計計算ツール">
+    <div class="panel">
+      <h2>⚙️ 設計入力値・サンプル条件</h2>
+      <div class="preset-row" role="group" aria-label="プリセット"><button type="button" class="preset-btn active" data-preset="{&quot;flow&quot;: 500, &quot;bod_in&quot;: 240, &quot;bod_out&quot;: 25, &quot;ssa&quot;: 500, &quot;fill&quot;: 50, &quot;salr&quot;: 10}">ホテル改修（500 m³/d · K1担体）</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 500, &quot;bod_in&quot;: 240, &quot;bod_out&quot;: 25, &quot;ssa&quot;: 800, &quot;fill&quot;: 45, &quot;salr&quot;: 10}">高比表面積 K5担体（800 m²/m³）</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 500, &quot;bod_in&quot;: 40, &quot;bod_out&quot;: 5, &quot;ssa&quot;: 500, &quot;fill&quot;: 55, &quot;salr&quot;: 1.2}">硝化仕上げ工程（SALR 1.2）</button></div>
+      <form id="wt-calc-form" data-calc="mbbr_sizing" novalidate>
+        <fieldset class="calc-fs">
+          <legend>処理場データ／試験問題の数値を入力</legend>
+          <div class="field-grid"><div class="field"><label for="f-flow">流量 Q（m³/d）</label><input id="f-flow" name="flow" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="500" /></div>
+<div class="field"><label for="f-bod_in">流入 BOD₅（mg/L）</label><input id="f-bod_in" name="bod_in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="250" /></div>
+<div class="field"><label for="f-bod_out">目標処理水 BOD₅（mg/L）</label><input id="f-bod_out" name="bod_out" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="25" /></div>
+<div class="field"><label for="f-ssa">有効保護比表面積 SSA（m²/m³）</label><input id="f-ssa" name="ssa" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="500" /><span class="hint">K1 ≈ 500 · K3 ≈ 500 · K5 ≈ 800 m²/m³</span></div>
+<div class="field"><label for="f-fill">担体充填率（%）</label><input id="f-fill" name="fill" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="50" /><span class="hint">安全流動上限：60–67%</span></div>
+<div class="field"><label for="f-salr">設計表面積負荷 SALR（g BOD / m²·d）</label><input id="f-salr" name="salr" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="10" /><span class="hint">BOD除去：7–15 · 硝化：0.8–1.5</span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">再計算する</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 計算結果サマリーをコピー</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 設計計算結果・運転診断チェック</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">計算中…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 この物理・化学挙動を60fpsのライブアニメーションで体感</h3>
+      <p>スライダーを操作して、<strong>ラボ #11：MBR vs. MBBR vs. 標準活性汚泥法（CAS）徹底比較</strong> 内の粒子挙動・水理特性・プロセス応答をリアルタイムに確認できます。さらに100%無料のスタディパック＆60 MBオフラインAndroidアプリもダウンロード可能です。</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/mbr_fouling_lab.html?lang=ja">▶ インタラクティブラボを開く</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=ja">⚡ プラントCAD・積算（BOQ）</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=ja">📘 無料スタディパック</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 実務計算例・設計基準値</h2>
+    <p>流量 500 m³/d で BOD₅ を 225 mg/L 除去（112.5 kg/d = 112,500 g/d）する場合、SALR = 10 g/m²·d なら必要生物膜面積は 11,250 m²。K1担体（500 m²/m³）では担体 22.5 m³ となり、充填率 50% で MBBR 槽容積はわずか 45 m³（HRT = 2.16 h、標準活性汚泥法の1/3！）で済みます。</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">参考設計基準値（Metcalf &amp; Eddy 第5版 / WEF MOP 8 / US EPA / AWWA / JSWA）</caption>
+        <thead><tr><th>パラメータ</th><th>設計範囲</th><th>技術メモ</th></tr></thead>
+        <tbody><tr><th>安全担体充填率</th><td class="mono" data-label="設計範囲">30% – 60% (Max 67%)</td><td data-label="技術メモ">将来の能力増強余地を残すため初期は 40–50% を推奨</td></tr>
+<tr><th>BOD除去用 SALR</th><td class="mono" data-label="設計範囲">7 – 15 g BOD/m²·d</td><td data-label="技術メモ">高負荷粗除去では最大 20–25 g/m²·d</td></tr>
+<tr><th>硝化用 SALR</th><td class="mono" data-label="設計範囲">0.8 – 1.5 g NH₄-N/m²·d</td><td data-label="技術メモ">生物膜内部まで酸素拡散させるため DO ≥ 3.0–4.0 mg/L が必要</td></tr>
+<tr><th>流出防止スクリーンスリット幅</th><td class="mono" data-label="設計範囲">0.6 × carrier diameter</td><td data-label="技術メモ">SUS316L ウェッジワイヤースクリーン＋エアナイフ洗浄</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ 現場運転・資格試験でよくある落とし穴</h3>
+    <ul><li>流動床担体（MBBR）の充填率を 65–67% 超に過充填するミス：担体が塊状にロックして循環流動が止まり、死水域やスクリーン目詰まりを引き起こします。</li><li>有効「保護」内部比表面積ではなく外周を含む総表面積で設計するミス（担体外周面は担体同士の衝突で生物膜が剥離します）。</li><li>中・粗気泡散気グリッドの軽視：MBBR では高い DO（硝化時 3–4 mg/L）と担体を均一流動させる十分な撹拌エネルギーが不可欠です。</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ 技術FAQ（よくある質問）</h2>
+    <details class="faq"><summary>流動床担体（MBBR）の最大充填率はいくつですか？</summary><p>槽容積に対して見かけ充填率 65–67% を超えてはなりません。67% を超えると流動空間が失われ、流出防止スクリーンに担体が圧密閉塞します。</p></details>
+<details class="faq"><summary>純粋な MBBR 法には返送汚泥（RAS）が必要ですか？</summary><p>純粋な MBBR では微生物が浮遊 HDPE 担体に付着生育するため返送汚泥（RAS）は不要です。一方、IFAS ハイブリッド法では浮遊活性汚泥（RAS併用）と MBBR 担体を組み合わせます。</p></details>
+<details class="faq"><summary>MBBR は標準活性汚泥法（CAS）と比べてどの程度コンパクトになりますか？</summary><p>一般に反応タンク容積を 50–70% 縮小でき（CAS の HRT 6–8時間に対し MBBR は 2–4時間）、地下ピットや敷地制約の厳しい既設更新に最適です。</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 関連する下水・排水処理計算ツール</h2>
+    <div class="related-grid"><a class="rel-link" href="blower-aeration-sotr-kw-calculator.html">曝気ブロワ AOTR/SOTR・送風量（Nm³/h）＆ 軸動力（kW）計算ツール →</a>
+<a class="rel-link" href="lamella-clarifier-sor-sizing-calculator.html">60°傾斜板沈殿池（ラメラ）有効面積（Hazen）・水面積負荷（SOR）＆ PAC注入量 計算ツール →</a>
+<a class="rel-link" href="../mbr-membrane-flux-tmp-area-calculator.html?lang=ja">MBR 膜面積・正味／総透過流束（LMH / GFD）・膜間差圧（TMP）透過性＆膜洗浄空気量 計算ツール →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · 無料エンジニアリング計算ワークベンチ（30インタラクティブラボ · 30計算ツール · 多言語対応）</span>
+    <span>
+      <a href="../../index.html?lang=ja">ラボ一覧</a> ·
+      <a href="index.html">15計算ツール (JA)</a> ·
+      <a href="../index.html?lang=ja">全計算ツール</a> ·
+      <a href="../../guides/ja/index.html">現場ガイド</a> ·
+      <a href="../../privacy.html">プライバシー</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=5"></script>
+</body>
+</html>

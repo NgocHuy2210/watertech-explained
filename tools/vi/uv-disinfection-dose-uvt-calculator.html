@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi" data-calc-lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Tính Liều Chiếu Xạ UV (mJ/cm²), Độ Truyền Quang UVT 254nm &amp; Tiêu Chuẩn Tái Sử Dụng | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/vi/uv-disinfection-dose-uvt-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/uv-disinfection-dose-uvt-calculator.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/tools/vi/uv-disinfection-dose-uvt-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/uv-disinfection-dose-uvt-calculator.html" />
+  <meta name="description" content="Tính cường độ tia UV trung bình theo định luật Beer-Lambert, liều chiếu xạ hữu hiệu (mJ/cm²), độ hấp thụ A₂₅₄ và kiểm tra đạt ngưỡng khử trùng theo độ truyền quang UVT%." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/vi/uv-disinfection-dose-uvt-calculator.html" />
+  <meta property="og:title" content="Tính Liều Chiếu Xạ UV (mJ/cm²), Độ Truyền Quang UVT 254nm &amp; Tiêu Chuẩn Tái Sử Dụng | WaterTech Explained" />
+  <meta property="og:description" content="Tính cường độ tia UV trung bình theo định luật Beer-Lambert, liều chiếu xạ hữu hiệu (mJ/cm²), độ hấp thụ A₂₅₄ và kiểm tra đạt ngưỡng khử trùng theo độ truyền quang UVT%." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tính Liều Chiếu Xạ UV (mJ/cm²), Độ Truyền Quang UVT 254nm &amp; Tiêu Chuẩn Tái Sử Dụng | WaterTech Explained" />
+  <meta name="twitter:description" content="Tính cường độ tia UV trung bình theo định luật Beer-Lambert, liều chiếu xạ hữu hiệu (mJ/cm²), độ hấp thụ A₂₅₄ và kiểm tra đạt ngưỡng khử trùng theo độ truyền quang UVT%." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=5" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "vi", "name": "Tính Liều Chiếu Xạ UV (mJ/cm²), Độ Truyền Quang UVT 254nm & Tiêu Chuẩn Tái Sử Dụng", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/vi/uv-disinfection-dose-uvt-calculator.html", "description": "Tính cường độ tia UV trung bình theo định luật Beer-Lambert, liều chiếu xạ hữu hiệu (mJ/cm²), độ hấp thụ A₂₅₄ và kiểm tra đạt ngưỡng khử trùng theo độ truyền quang UVT%.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Công cụ Tiếng Việt", "item": "https://watertechexplained.tech/tools/vi/"}, {"@type": "ListItem", "position": 3, "name": "Tính Liều Chiếu Xạ UV (mJ/cm²), Độ Truyền Quang UVT 254nm & Tiêu Chuẩn Tái Sử Dụng", "item": "https://watertechexplained.tech/tools/vi/uv-disinfection-dose-uvt-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "vi", "mainEntity": [{"@type": "Question", "name": "Tại sao chỉ số UVT lại quan trọng hơn độ đục khi thiết kế khử trùng UV?", "acceptedAnswer": {"@type": "Answer", "text": "UVT đo trực tiếp tỷ lệ truyền qua của tia diệt khuẩn bước sóng 254 nm qua lớp nước dày 1 cm. Hợp chất hữu cơ hòa tan, sắt và độ màu làm sụt giảm UVT cực mạnh ngay cả khi độ đục rất thấp."}}, {"@type": "Question", "name": "Khử trùng bằng tia UV có để lại dư lượng bảo vệ trong đường ống phân phối không?", "acceptedAnswer": {"@type": "Answer", "text": "Không — tia UV bất hoạt vi sinh vật tức thì bằng cách phá hủy ADN/ARN mà không tạo sản phẩm phụ độc hại (DBPs), nhưng không duy trì tác nhân diệt khuẩn dư trong bể chứa hay mạng lưới đường ống."}}, {"@type": "Question", "name": "Sự khác nhau giữa đèn UV áp suất thấp (LP) và áp suất trung bình (MP) là gì?", "acceptedAnswer": {"@type": "Answer", "text": "Đèn áp suất thấp công suất cao (LPHO) phát bức xạ đơn sắc 254 nm với hiệu suất điện cao (~35–40%); đèn áp suất trung bình phát phổ rộng trong không gian lắp đặt gọn hơn nhưng tiêu thụ nhiều kWh hơn."}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="vi" data-static-lang="vi" data-in-top15="0" data-copied-msg="✓ Đã sao chép kết quả!" data-i18n-prefix="../i18n/" data-tool-slug="uv-disinfection-dose-uvt-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=vi">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 31 Công Cụ (Tiếng Việt)</a>
+      <a class="tb-pill" href="../../guides/vi/index.html">📘 30 Cẩm nang</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=vi">🎓 Study Pack Miễn Phí</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 Giao diện</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=vi">⚡ Bộ Dựng Sơ Đồ</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=vi">Trang chủ</a> <span aria-hidden="true">/</span>
+    <a href="index.html">Công cụ Tiếng Việt</a> <span aria-hidden="true">/</span>
+    <span>KHỬ TRÙNG TIA CỰC TÍM UV</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● CÔNG CỤ TÍNH MIỄN PHÍ · KHỬ TRÙNG TIA CỰC TÍM UV</div>
+    <h1>Tính Liều Chiếu Xạ UV (mJ/cm²), Độ Truyền Quang UVT 254nm &amp; Tiêu Chuẩn Tái Sử Dụng</h1>
+    <p class="hero-sub">Tính cường độ tia UV trung bình theo định luật Beer-Lambert, liều chiếu xạ hữu hiệu (mJ/cm²), độ hấp thụ A₂₅₄ và kiểm tra đạt ngưỡng khử trùng theo độ truyền quang UVT%.</p>
+    <div class="formula-banner">A₂₅₄ = −log₁₀(UVT)  |  I_avg = I₀·(1−10^(−A·L)) / (2.303·A·L)  |  Dose = I_avg × t</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Máy tính kỹ thuật">
+    <div class="panel">
+      <h2>⚙️ Thông số đầu vào &amp; Kịch bản mẫu</h2>
+      <div class="preset-row" role="group" aria-label="Kịch bản mẫu"><button type="button" class="preset-btn active" data-preset="{&quot;uvt&quot;: 65, &quot;intensity&quot;: 14, &quot;path_cm&quot;: 2.5, &quot;contact_s&quot;: 12, &quot;target_dose&quot;: 40}">Nước sau lắng 2 (UVT 65% · 40 mJ)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;uvt&quot;: 85, &quot;intensity&quot;: 16, &quot;path_cm&quot;: 2.0, &quot;contact_s&quot;: 10, &quot;target_dose&quot;: 100}">Tái sử dụng Title 22 (UVT 85% · 100 mJ)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;uvt&quot;: 35, &quot;intensity&quot;: 14, &quot;path_cm&quot;: 2.5, &quot;contact_s&quot;: 12, &quot;target_dose&quot;: 40}">Nước dệt nhuộm đục (UVT 35% Trượt!)</button></div>
+      <form id="wt-calc-form" data-calc="uv_disinfection" novalidate>
+        <fieldset class="calc-fs">
+          <legend>Nhập số liệu trạm / bài toán</legend>
+          <div class="field-grid"><div class="field"><label for="f-uvt">Độ truyền quang nước UVT (% tại 254 nm)</label><input id="f-uvt" name="uvt" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="65" /><span class="hint">Sau lắng 2: 55–70% · Sau lọc/UF: 75–95%</span></div>
+<div class="field"><label for="f-intensity">Cường độ tại ống thạch anh I₀ (mW/cm²)</label><input id="f-intensity" name="intensity" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="14" /></div>
+<div class="field"><label for="f-path_cm">Chiều dày lớp nước chiếu xạ L (cm)</label><input id="f-path_cm" name="path_cm" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="2.5" /></div>
+<div class="field"><label for="f-contact_s">Thời gian tiếp xúc tia UV t (giây)</label><input id="f-contact_s" name="contact_s" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="12" /></div>
+<div class="field"><label for="f-target_dose">Liều UV mục tiêu thiết kế (mJ/cm²)</label><input id="f-target_dose" name="target_dose" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="40" /><span class="hint">30–40 xả thải · 80–100 tái sử dụng</span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">Tính ngay</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 Sao chép kết quả</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 Kết quả tính toán &amp; Cảnh báo vận hành</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Đang tính toán…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</h3>
+      <p>Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #08: Đa rào cản Tái sử dụng nước (UF + RO + UV)</strong> — kèm bộ Study Pack 200 câu &amp; App Android chạy Offline 100%.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/newater_multibarrier_lab.html?lang=vi">▶ Mở Mô Phỏng 60fps</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=vi">📘 Study Pack Miễn Phí</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</h2>
+    <p>Với UVT = 65% (A₂₅₄ = 0.187 cm⁻¹), lớp nước 2.5 cm, cường độ 14 mW/cm² trong 12 giây, tia UV bị suy giảm theo Beer-Lambert còn trung bình 8.6 mW/cm² → Liều đạt 103 mJ/cm². Nếu nước đục làm UVT tụt còn 35%, liều hữu hiệu sụt giảm nghiêm trọng!</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</caption>
+        <thead><tr><th>Thông số</th><th>Ngưỡng thiết kế</th><th>Ghi chú kỹ thuật</th></tr></thead>
+        <tbody><tr><th>Liều UV xả thải đô thị</th><td class="mono" data-label="Ngưỡng thiết kế">30 – 40 mJ/cm²</td><td data-label="Ghi chú kỹ thuật">Đạt hầu hết quy chuẩn E. coli / coliform phân thông thường</td></tr>
+<tr><th>Tái sử dụng không hạn chế Title 22</th><td class="mono" data-label="Ngưỡng thiết kế">80 – 100 mJ/cm²</td><td data-label="Ghi chú kỹ thuật">Thẩm định diệt 5-log poliovirus / thực khuẩn thể MS2</td></tr>
+<tr><th>Diệt 3-Log Cryptosporidium / Giardia</th><td class="mono" data-label="Ngưỡng thiết kế">11 – 12 mJ/cm²</td><td data-label="Ghi chú kỹ thuật">Hiệu quả vượt trội hơn nhiều so với clo đối với Cryptosporidium!</td></tr>
+<tr><th>Bất hoạt 4-Log Adenovirus</th><td class="mono" data-label="Ngưỡng thiết kế">186 mJ/cm²</td><td data-label="Ghi chú kỹ thuật">Loại virus đường nước kháng tia UV mạnh nhất (EPA LT2)</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</h3>
+    <ul><li>Chỉ đo độ đục NTU mà không đo UVT 254nm: sắt hòa tan, axit humic hay màu công nghiệp có thể trong suốt mắt thường nhưng hấp thụ sạch tia UV!</li><li>Quên hệ số già hóa bóng đèn (EOLL ≈ 0.75) và lớp cáu cặn bám trên ống thạch anh (quartz sleeve fouling).</li><li>Nước vào có TSS &gt; 20–30 mg/L sẽ tạo hiệu ứng che bóng (particle shielding) khiến vi khuẩn trốn trong hạt cặn sống sót.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ Câu hỏi kỹ thuật thường gặp (FAQ)</h2>
+    <details class="faq"><summary>Tại sao chỉ số UVT lại quan trọng hơn độ đục khi thiết kế khử trùng UV?</summary><p>UVT đo trực tiếp tỷ lệ truyền qua của tia diệt khuẩn bước sóng 254 nm qua lớp nước dày 1 cm. Hợp chất hữu cơ hòa tan, sắt và độ màu làm sụt giảm UVT cực mạnh ngay cả khi độ đục rất thấp.</p></details>
+<details class="faq"><summary>Khử trùng bằng tia UV có để lại dư lượng bảo vệ trong đường ống phân phối không?</summary><p>Không — tia UV bất hoạt vi sinh vật tức thì bằng cách phá hủy ADN/ARN mà không tạo sản phẩm phụ độc hại (DBPs), nhưng không duy trì tác nhân diệt khuẩn dư trong bể chứa hay mạng lưới đường ống.</p></details>
+<details class="faq"><summary>Sự khác nhau giữa đèn UV áp suất thấp (LP) và áp suất trung bình (MP) là gì?</summary><p>Đèn áp suất thấp công suất cao (LPHO) phát bức xạ đơn sắc 254 nm với hiệu suất điện cao (~35–40%); đèn áp suất trung bình phát phổ rộng trong không gian lắp đặt gọn hơn nhưng tiêu thụ nhiều kWh hơn.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 Công cụ tính toán liên quan</h2>
+    <div class="related-grid"><a class="rel-link" href="breakpoint-chlorination-ct-calculator.html">Tính Điểm Gãy Clo Hóa (7.6:1), Tỷ Lệ HOCl Theo pH &amp; Chỉ Số CT (T₁₀) →</a>
+<a class="rel-link" href="ro-recovery-flux-lsi-calculator.html">Tính Thu Hồi Màng RO, Thông Lượng Flux (LMH/GFD) &amp; Chỉ Số Đóng Cáu Cặn LSI →</a>
+<a class="rel-link" href="epa-eu-who-effluent-standards-comparator.html">So Sánh &amp; Kiểm Tra Ngưỡng Xả Thải Quốc Tế (US EPA · California Title 22 · EU UWWTD · WHO) →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Kho Công Cụ Tính Toán Mở (30 Mô Phỏng · 31 Công cụ · 6 Ngôn ngữ)</span>
+    <span>
+      <a href="../../index.html?lang=vi">30 Mô Phỏng 60fps</a> ·
+      <a href="index.html">31 Công cụ (VI)</a> ·
+      <a href="../index.html?lang=vi">Tất cả Công cụ</a> ·
+      <a href="../../guides/vi/index.html">Cẩm nang</a> ·
+      <a href="../../privacy.html">Bảo mật</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=5"></script>
+</body>
+</html>

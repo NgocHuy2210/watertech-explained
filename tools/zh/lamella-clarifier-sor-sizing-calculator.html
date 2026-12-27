@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>60° 斜板（Lamella）沉淀池有效面积（Hazen）、表面水力负荷（SOR）与 PAC 投加计算器 | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/zh/lamella-clarifier-sor-sizing-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/lamella-clarifier-sor-sizing-calculator.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/tools/vi/lamella-clarifier-sor-sizing-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/lamella-clarifier-sor-sizing-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/tools/ja/lamella-clarifier-sor-sizing-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/tools/zh/lamella-clarifier-sor-sizing-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/tools/ar/lamella-clarifier-sor-sizing-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/lamella-clarifier-sor-sizing-calculator.html" />
+  <meta name="description" content="计算斜板沉淀池有效水平投影沉淀面积 A_eff = N·W·L·cos(θ)、哈森表面水力负荷（SOR）、自清滑泥倾角校核（≥55°–60°）及每日 PAC 混凝剂消耗量。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/zh/lamella-clarifier-sor-sizing-calculator.html" />
+  <meta property="og:title" content="60° 斜板（Lamella）沉淀池有效面积（Hazen）、表面水力负荷（SOR）与 PAC 投加计算器 | WaterTech Explained" />
+  <meta property="og:description" content="计算斜板沉淀池有效水平投影沉淀面积 A_eff = N·W·L·cos(θ)、哈森表面水力负荷（SOR）、自清滑泥倾角校核（≥55°–60°）及每日 PAC 混凝剂消耗量。" />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="60° 斜板（Lamella）沉淀池有效面积（Hazen）、表面水力负荷（SOR）与 PAC 投加计算器 | WaterTech Explained" />
+  <meta name="twitter:description" content="计算斜板沉淀池有效水平投影沉淀面积 A_eff = N·W·L·cos(θ)、哈森表面水力负荷（SOR）、自清滑泥倾角校核（≥55°–60°）及每日 PAC 混凝剂消耗量。" />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=5" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "zh", "name": "60° 斜板（Lamella）沉淀池有效面积（Hazen）、表面水力负荷（SOR）与 PAC 投加计算器", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/zh/lamella-clarifier-sor-sizing-calculator.html", "description": "计算斜板沉淀池有效水平投影沉淀面积 A_eff = N·W·L·cos(θ)、哈森表面水力负荷（SOR）、自清滑泥倾角校核（≥55°–60°）及每日 PAC 混凝剂消耗量。", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "中文工艺计算器", "item": "https://watertechexplained.tech/tools/zh/"}, {"@type": "ListItem", "position": 3, "name": "60° 斜板（Lamella）沉淀池有效面积（Hazen）、表面水力负荷（SOR）与 PAC 投加计算器", "item": "https://watertechexplained.tech/tools/zh/lamella-clarifier-sor-sizing-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "zh", "mainEntity": [{"@type": "Question", "name": "为什么斜板沉淀池的斜板总是采用 55° 至 60° 倾角？", "acceptedAnswer": {"@type": "Answer", "text": "在 55°–60° 倾角下，污泥重力分力能够克服板面摩阻力，使沉降絮体逆流持续滑入底部泥斗，从而避免 50 mm 窄流道发生堵塞。"}}, {"@type": "Question", "name": "为什么 PAC 投加过量反而会让出水更浑浊？", "acceptedAnswer": {"@type": "Answer", "text": "过量的正价铝离子会将胶体颗粒的 Zeta 电位从 0 mV 过度中和并反转为 +15 mV（电荷反转），使颗粒重新相互排斥，形成难以沉降的乳白色浊度。"}}, {"@type": "Question", "name": "斜板沉淀池比常规沉淀池能节省多少占地？", "acceptedAnswer": {"@type": "Answer", "text": "在同等沉淀能力下，斜板沉淀池通常比常规圆形辐流沉淀池节省 70–85% 的平面占地面积。"}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="zh" data-static-lang="zh" data-in-top15="1" data-copied-msg="✅ 已复制结果摘要" data-i18n-prefix="../i18n/" data-tool-slug="lamella-clarifier-sor-sizing-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=zh">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 15 个中文工艺计算器</a>
+      <a class="tb-pill" href="../../guides/zh/index.html">📖 29 篇故障排查指南</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=zh">📘 免费备考资料包</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 主题</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=zh">⚡ 工艺生成器</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=zh">首页</a> <span aria-hidden="true">/</span>
+    <a href="index.html">中文工艺计算器</a> <span aria-hidden="true">/</span>
+    <span>混凝与斜板沉淀</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● 免费在线计算器 · 混凝与斜板沉淀</div>
+    <h1>60° 斜板（Lamella）沉淀池有效面积（Hazen）、表面水力负荷（SOR）与 PAC 投加计算器</h1>
+    <p class="hero-sub">计算斜板沉淀池有效水平投影沉淀面积 A_eff = N·W·L·cos(θ)、哈森表面水力负荷（SOR）、自清滑泥倾角校核（≥55°–60°）及每日 PAC 混凝剂消耗量。</p>
+    <div class="formula-banner">A_eff = N × W × L × cos(θ)  |  SOR = Q (m³/h) ÷ A_eff  |  Self-Cleaning Angle θ ≥ 55°–60°</div>
+  </section>
+
+  <section class="calc-grid" aria-label="工艺计算器">
+    <div class="panel">
+      <h2>⚙️ 设计输入参数与快捷工况</h2>
+      <div class="preset-row" role="group" aria-label="快捷工况"><button type="button" class="preset-btn active" data-preset="{&quot;flow&quot;: 700, &quot;n_plates&quot;: 32, &quot;plate_w&quot;: 1.6, &quot;plate_l&quot;: 1.2, &quot;ang&quot;: 60, &quot;pac&quot;: 85}">700 m³/d 工业斜板沉淀（60°）</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 700, &quot;n_plates&quot;: 32, &quot;plate_w&quot;: 1.6, &quot;plate_l&quot;: 1.2, &quot;ang&quot;: 40, &quot;pac&quot;: 85}">40° 堵泥陷阱（板间堵塞！）</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 700, &quot;n_plates&quot;: 32, &quot;plate_w&quot;: 1.6, &quot;plate_l&quot;: 1.2, &quot;ang&quot;: 60, &quot;pac&quot;: 220}">220 mg/L PAC 过量投加（+mV）</button></div>
+      <form id="wt-calc-form" data-calc="lamella_sizing" novalidate>
+        <fieldset class="calc-fs">
+          <legend>输入水厂运行或考试计算参数</legend>
+          <div class="field-grid"><div class="field"><label for="f-flow">设计流量 Q（m³/d）</label><input id="f-flow" name="flow" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="700" /></div>
+<div class="field"><label for="f-n_plates">斜板片数 N</label><input id="f-n_plates" name="n_plates" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="32" /></div>
+<div class="field"><label for="f-plate_w">单块斜板宽度 W（m）</label><input id="f-plate_w" name="plate_w" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1.6" /></div>
+<div class="field"><label for="f-plate_l">斜板斜长 L（m）</label><input id="f-plate_l" name="plate_l" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1.2" /></div>
+<div class="field"><label for="f-ang">斜板倾角 θ（°）</label><input id="f-ang" name="ang" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="60" /><span class="hint">须 ≥ 55°–60° 以确保污泥自滑脱落</span></div>
+<div class="field"><label for="f-pac">PAC 混凝剂投加量（mg/L）</label><input id="f-pac" name="pac" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="85" /><span class="hint">烧杯试验最佳投加量通常为 60–115 mg/L</span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">重新计算</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 复制结果摘要</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 工程计算结果与运行诊断</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">计算中…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 60fps 实时动态观察背后物理与工艺原理</h3>
+      <p>在 <strong>实验室 #26：混凝烧杯试验 Zeta 电位与 60° 斜板沉淀</strong> 中拖动滑块，实时观察颗粒运动、水力学与工艺响应——还可下载 100% 免费的备考资料包与 60 MB 离线 Android 应用。</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/coagulation_lamella_lab.html?lang=zh">▶ 打开交互式实验室</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=zh">⚡ 全厂 CAD 与工程量清单</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=zh">📘 免费备考资料包</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 工程计算算例与设计基准</h2>
+    <p>处理 700 m³/d（29.2 m³/h）污水，采用 32 块 1.6 m × 1.2 m、倾角 60° 的斜板：A_eff = 32 × 1.6 × 1.2 × cos(60°) = 30.7 m²，对应哈森表面水力负荷（SOR）= 0.95 m³/m²·h，而土建占地不到常规沉淀池的 25%！</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">参考设计标准（Metcalf &amp; Eddy 第 5 版 / WEF MOP 8 / US EPA / AWWA / GB 50014）</caption>
+        <thead><tr><th>参数</th><th>设计范围</th><th>工程说明</th></tr></thead>
+        <tbody><tr><th>自清洁斜板倾角</th><td class="mono" data-label="设计范围">55° – 60°</td><td data-label="工程说明">化学污泥与生物污泥倾角绝不可小于 55°</td></tr>
+<tr><th>哈森表面水力负荷（SOR）</th><td class="mono" data-label="设计范围">0.5 – 1.5 m³/m²·h</td><td data-label="工程说明">按有效水平投影面积 A_eff 核算</td></tr>
+<tr><th>斜板板间距</th><td class="mono" data-label="设计范围">50 mm (2 inches)</td><td data-label="工程说明">将颗粒垂直沉降距离从 3.5 m 缩短至 5 cm</td></tr>
+<tr><th>快速混合 vs 慢速絮凝 G 值</th><td class="mono" data-label="设计范围">800 s⁻¹ → 30 s⁻¹</td><td data-label="工程说明">1 min 快速混合 + 15 min 梯度絮凝</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ 现场运行与执业考试常见陷阱</h3>
+    <ul><li>因 cos(40°) &gt; cos(60°) 而贪图投影面积选用 40°–45° 斜板：粘性氢氧化物污泥在低于 55° 时无法下滑，迅速堵死全部板间流道！</li><li>过量投加 PAC（&gt; 150–200 mg/L）会使胶体 Zeta 电位越过 0 mV 翻转为 +15 mV（电荷反转复稳），导致出水浑浊发白。</li><li>泥斗壁倾角缓于 55°–60° 会在排泥阀上方造成穿孔抽空与积泥架桥厌氧发臭。</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ 工程常见问题解答（FAQ）</h2>
+    <details class="faq"><summary>为什么斜板沉淀池的斜板总是采用 55° 至 60° 倾角？</summary><p>在 55°–60° 倾角下，污泥重力分力能够克服板面摩阻力，使沉降絮体逆流持续滑入底部泥斗，从而避免 50 mm 窄流道发生堵塞。</p></details>
+<details class="faq"><summary>为什么 PAC 投加过量反而会让出水更浑浊？</summary><p>过量的正价铝离子会将胶体颗粒的 Zeta 电位从 0 mV 过度中和并反转为 +15 mV（电荷反转），使颗粒重新相互排斥，形成难以沉降的乳白色浊度。</p></details>
+<details class="faq"><summary>斜板沉淀池比常规沉淀池能节省多少占地？</summary><p>在同等沉淀能力下，斜板沉淀池通常比常规圆形辐流沉淀池节省 70–85% 的平面占地面积。</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 相关污水处理工程计算器</h2>
+    <div class="related-grid"><a class="rel-link" href="clarifier-sor-weir-loading-slr-calculator.html">二沉池表面水力负荷（SOR）、堰口负荷（WOR）与固体负荷（SLR）计算器 →</a>
+<a class="rel-link" href="../chemical-phosphorus-removal-alum-ferric-calculator.html?lang=zh">化学除磷（三氯化铁 FeCl₃ / 硫酸铝）摩尔投加比与化学污泥量计算器 →</a>
+<a class="rel-link" href="lbs-day-834-dosage-calculator.html">8.34 lbs/day 与 kg/day 污水负荷及药剂投加量计算器 →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · 免费开放工程计算工作台（30 个交互式实验室 · 30 个计算器 · 6 种语言）</span>
+    <span>
+      <a href="../../index.html?lang=zh">交互式实验室首页</a> ·
+      <a href="index.html">15 计算器 (ZH)</a> ·
+      <a href="../index.html?lang=zh">全部计算器</a> ·
+      <a href="../../guides/zh/index.html">故障排查指南</a> ·
+      <a href="../../privacy.html">隐私政策</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=5"></script>
+</body>
+</html>

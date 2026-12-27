@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>曼宁明渠重力污水管流、非满流流速与自清流速计算器 | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/zh/manning-open-channel-sewer-velocity-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/manning-open-channel-sewer-velocity-calculator.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/tools/vi/manning-open-channel-sewer-velocity-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/manning-open-channel-sewer-velocity-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/tools/ja/manning-open-channel-sewer-velocity-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/tools/zh/manning-open-channel-sewer-velocity-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/tools/ar/manning-open-channel-sewer-velocity-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/manning-open-channel-sewer-velocity-calculator.html" />
+  <meta name="description" content="计算圆形重力污水管非满流过水流量（Q）、曼宁流速（v）、水力半径（Rh）、弗劳德数，并校核最小自清流速（≥ 0.60 m/s）以防止淤积与 H₂S 腐化。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/zh/manning-open-channel-sewer-velocity-calculator.html" />
+  <meta property="og:title" content="曼宁明渠重力污水管流、非满流流速与自清流速计算器 | WaterTech Explained" />
+  <meta property="og:description" content="计算圆形重力污水管非满流过水流量（Q）、曼宁流速（v）、水力半径（Rh）、弗劳德数，并校核最小自清流速（≥ 0.60 m/s）以防止淤积与 H₂S 腐化。" />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="曼宁明渠重力污水管流、非满流流速与自清流速计算器 | WaterTech Explained" />
+  <meta name="twitter:description" content="计算圆形重力污水管非满流过水流量（Q）、曼宁流速（v）、水力半径（Rh）、弗劳德数，并校核最小自清流速（≥ 0.60 m/s）以防止淤积与 H₂S 腐化。" />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=5" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "zh", "name": "曼宁明渠重力污水管流、非满流流速与自清流速计算器", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/zh/manning-open-channel-sewer-velocity-calculator.html", "description": "计算圆形重力污水管非满流过水流量（Q）、曼宁流速（v）、水力半径（Rh）、弗劳德数，并校核最小自清流速（≥ 0.60 m/s）以防止淤积与 H₂S 腐化。", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "中文工艺计算器", "item": "https://watertechexplained.tech/tools/zh/"}, {"@type": "ListItem", "position": 3, "name": "曼宁明渠重力污水管流、非满流流速与自清流速计算器", "item": "https://watertechexplained.tech/tools/zh/manning-open-channel-sewer-velocity-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "zh", "mainEntity": [{"@type": "Question", "name": "为什么圆形排水管在 94% 充满度时比 100% 满管输水量还大？", "acceptedAnswer": {"@type": "Answer", "text": "接近圆管顶部时，最后 6% 的液位上升会大幅拉长湿周（管壁摩擦阻力骤增），但新增过水断面积微乎其微，导致水力半径 Rh 反而略有下降。"}}, {"@type": "Question", "name": "DN200（8 英寸）生活污水管的最小设计坡度是多少？", "acceptedAnswer": {"@type": "Answer", "text": "通常取 0.40% 至 0.50%（公制经验法则 1/D：1/200 = 0.5%），以确保设计流量下维持 ≥ 0.60 m/s 的自清流速。"}}, {"@type": "Question", "name": "蛋形截面污水管为何能改善低流量流速？", "acceptedAnswer": {"@type": "Answer", "text": "蛋形管底部呈窄 V 形收口，可将凌晨 3 点的极小流量汇集形成更大的水深与水力半径，无需加深管道埋设坡度即可保持 ≥ 0.60 m/s 自清流速。"}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="zh" data-static-lang="zh" data-in-top15="1" data-copied-msg="✅ 已复制结果摘要" data-i18n-prefix="../i18n/" data-tool-slug="manning-open-channel-sewer-velocity-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=zh">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 15 个中文工艺计算器</a>
+      <a class="tb-pill" href="../../guides/zh/index.html">📖 29 篇故障排查指南</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=zh">📘 免费备考资料包</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 主题</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=zh">⚡ 工艺生成器</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=zh">首页</a> <span aria-hidden="true">/</span>
+    <a href="index.html">中文工艺计算器</a> <span aria-hidden="true">/</span>
+    <span>重力排水管渠水力学</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● 免费在线计算器 · 重力排水管渠水力学</div>
+    <h1>曼宁明渠重力污水管流、非满流流速与自清流速计算器</h1>
+    <p class="hero-sub">计算圆形重力污水管非满流过水流量（Q）、曼宁流速（v）、水力半径（Rh）、弗劳德数，并校核最小自清流速（≥ 0.60 m/s）以防止淤积与 H₂S 腐化。</p>
+    <div class="formula-banner">v = (1/n) · Rh^(2/3) · S^(1/2)  |  Q = A · v  |  Self-Cleansing v ≥ 0.60 m/s (2.0 ft/s)</div>
+  </section>
+
+  <section class="calc-grid" aria-label="工艺计算器">
+    <div class="panel">
+      <h2>⚙️ 设计输入参数与快捷工况</h2>
+      <div class="preset-row" role="group" aria-label="快捷工况"><button type="button" class="preset-btn active" data-preset="{&quot;diam_mm&quot;: 300, &quot;slope_pct&quot;: 0.5, &quot;n_manning&quot;: 0.013, &quot;fill_pct&quot;: 50}">DN300 重力污水管（坡度 0.5% · 充满度 50%）</button>
+<button type="button" class="preset-btn" data-preset="{&quot;diam_mm&quot;: 400, &quot;slope_pct&quot;: 0.25, &quot;n_manning&quot;: 0.013, &quot;fill_pct&quot;: 15}">凌晨 3 点低流量淤积陷阱（充满度 15%）</button>
+<button type="button" class="preset-btn" data-preset="{&quot;diam_mm&quot;: 600, &quot;slope_pct&quot;: 0.35, &quot;n_manning&quot;: 0.012, &quot;fill_pct&quot;: 93}">峰值最大过流能力（充满度 93%）</button></div>
+      <form id="wt-calc-form" data-calc="manning_sewer" novalidate>
+        <fieldset class="calc-fs">
+          <legend>输入水厂运行或考试计算参数</legend>
+          <div class="field-grid"><div class="field"><label for="f-diam_mm">管道内径 D（mm）</label><input id="f-diam_mm" name="diam_mm" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="300" /></div>
+<div class="field"><label for="f-slope_pct">管底坡度 S（%）</label><input id="f-slope_pct" name="slope_pct" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.5" /><span class="hint">0.5% = 0.005 m/m（5 mm/m）</span></div>
+<div class="field"><label for="f-n_manning">曼宁粗糙系数 n</label><input id="f-n_manning" name="n_manning" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.013" /><span class="hint">PVC/HDPE 管：0.010–0.011 · 混凝土管：0.013</span></div>
+<div class="field"><label for="f-fill_pct">水深充满度 y/D（%）</label><input id="f-fill_pct" name="fill_pct" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="50" /><span class="hint">重力圆管最大过流量出现在 93.8% 充满度！</span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">重新计算</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 复制结果摘要</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 工程计算结果与运行诊断</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">计算中…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 60fps 实时动态观察背后物理与工艺原理</h3>
+      <p>在 <strong>实验室 #19：蛋形断面 vs. 圆形管道非满流污水管对比</strong> 中拖动滑块，实时观察颗粒运动、水力学与工艺响应——还可下载 100% 免费的备考资料包与 60 MB 离线 Android 应用。</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/egg_sewer_hydraulics.html?lang=zh">▶ 打开交互式实验室</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=zh">⚡ 全厂 CAD 与工程量清单</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=zh">📘 免费备考资料包</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 工程计算算例与设计基准</h2>
+    <p>一根坡度 0.50% 的 DN300 混凝土污水管（n = 0.013）在半满流（y/D = 50%）时过流量为 34.4 L/s（2,970 m³/d）、流速 0.97 m/s，安全高于 0.60 m/s 自清流速。而在旱季 15% 低液位细流时，流速跌至 0.50 m/s，砂粒开始沉积！</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">参考设计标准（Metcalf &amp; Eddy 第 5 版 / WEF MOP 8 / US EPA / AWWA / GB 50014）</caption>
+        <thead><tr><th>参数</th><th>设计范围</th><th>工程说明</th></tr></thead>
+        <tbody><tr><th>最小自清流速</th><td class="mono" data-label="设计范围">≥ 0.60 – 0.70 m/s (2.0 ft/s)</td><td data-label="工程说明">防止有机沉砂淤积与厌氧 H₂S 腐化</td></tr>
+<tr><th>混凝土管最大防冲刷流速</th><td class="mono" data-label="设计范围">≤ 3.0 – 4.0 m/s</td><td data-label="工程说明">流速过高会吹脱 H₂S 并磨损管底</td></tr>
+<tr><th>峰值设计充满度</th><td class="mono" data-label="设计范围">50% – 75% (max 80%)</td><td data-label="工程说明">顶部预留通风空间及水力冲击余量</td></tr>
+<tr><th>曼宁粗糙系数 n 典型值</th><td class="mono" data-label="设计范围">HDPE 0.011 · Concrete 0.013</td><td data-label="工程说明">波纹金属管：0.022–0.024</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ 现场运行与执业考试常见陷阱</h3>
+    <ul><li>误以为 100% 满管时流量最大：圆管重力最大输水能力出现在充满度 y/D = 93.8%（约为满管流量的 107.6%），因为水面贴近管顶会急剧增加湿周摩阻却几乎不增加过水面积！</li><li>盲目“放大一号”选粗重力污水管会压低旱季水深 y/D，使流速跌破 0.60 m/s，把污水管变成产生 H₂S 恶臭的腐化池。</li><li>混淆百分比坡度（0.5%）与小数坡度（0.005 m/m）——会导致流速计算偏离整整 10 倍量级！</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ 工程常见问题解答（FAQ）</h2>
+    <details class="faq"><summary>为什么圆形排水管在 94% 充满度时比 100% 满管输水量还大？</summary><p>接近圆管顶部时，最后 6% 的液位上升会大幅拉长湿周（管壁摩擦阻力骤增），但新增过水断面积微乎其微，导致水力半径 Rh 反而略有下降。</p></details>
+<details class="faq"><summary>DN200（8 英寸）生活污水管的最小设计坡度是多少？</summary><p>通常取 0.40% 至 0.50%（公制经验法则 1/D：1/200 = 0.5%），以确保设计流量下维持 ≥ 0.60 m/s 的自清流速。</p></details>
+<details class="faq"><summary>蛋形截面污水管为何能改善低流量流速？</summary><p>蛋形管底部呈窄 V 形收口，可将凌晨 3 点的极小流量汇集形成更大的水深与水力半径，无需加深管道埋设坡度即可保持 ≥ 0.60 m/s 自清流速。</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 相关污水处理工程计算器</h2>
+    <div class="related-grid"><a class="rel-link" href="../pipe-volume-0785d2-head-pressure-calculator.html?lang=zh">圆管截面积（0.785 D²）、管容、流速与静水头压力（2.31 ft/PSI · 10.2 m/bar）计算器 →</a>
+<a class="rel-link" href="../h2s-odor-control-scrubber-carbon-calculator.html?lang=zh">污水厂 H₂S 恶臭治理活性炭床寿命、空床停留时间（EBCT）与湿式洗涤塔计算器 →</a>
+<a class="rel-link" href="../grit-chamber-vortex-stokes-settling-calculator.html?lang=zh">沉砂池斯托克斯沉降速度、旋流沉砂池直径与表面水力负荷计算器 →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · 免费开放工程计算工作台（30 个交互式实验室 · 30 个计算器 · 6 种语言）</span>
+    <span>
+      <a href="../../index.html?lang=zh">交互式实验室首页</a> ·
+      <a href="index.html">15 计算器 (ZH)</a> ·
+      <a href="../index.html?lang=zh">全部计算器</a> ·
+      <a href="../../guides/zh/index.html">故障排查指南</a> ·
+      <a href="../../privacy.html">隐私政策</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=5"></script>
+</body>
+</html>

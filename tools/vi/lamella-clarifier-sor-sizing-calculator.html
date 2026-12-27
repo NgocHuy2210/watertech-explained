@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi" data-calc-lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Tính Bể Lắng Tấm Nghiêng Lamella 60° (Hazen A_eff), SOR &amp; Liều PAC | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/vi/lamella-clarifier-sor-sizing-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/lamella-clarifier-sor-sizing-calculator.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/tools/vi/lamella-clarifier-sor-sizing-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/lamella-clarifier-sor-sizing-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/tools/ja/lamella-clarifier-sor-sizing-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/tools/zh/lamella-clarifier-sor-sizing-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/tools/ar/lamella-clarifier-sor-sizing-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/lamella-clarifier-sor-sizing-calculator.html" />
+  <meta name="description" content="Tính diện tích lắng hữu hiệu bể tấm nghiêng Lamella A_eff = N·W·L·cos(θ), tải bề mặt Hazen (SOR), kiểm tra góc tự trượt bùn ≥ 55°–60° và liều keo tụ PAC tránh đảo thế Zeta (+mV)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/vi/lamella-clarifier-sor-sizing-calculator.html" />
+  <meta property="og:title" content="Tính Bể Lắng Tấm Nghiêng Lamella 60° (Hazen A_eff), SOR &amp; Liều PAC | WaterTech Explained" />
+  <meta property="og:description" content="Tính diện tích lắng hữu hiệu bể tấm nghiêng Lamella A_eff = N·W·L·cos(θ), tải bề mặt Hazen (SOR), kiểm tra góc tự trượt bùn ≥ 55°–60° và liều keo tụ PAC tránh đảo thế Zeta (+mV)." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tính Bể Lắng Tấm Nghiêng Lamella 60° (Hazen A_eff), SOR &amp; Liều PAC | WaterTech Explained" />
+  <meta name="twitter:description" content="Tính diện tích lắng hữu hiệu bể tấm nghiêng Lamella A_eff = N·W·L·cos(θ), tải bề mặt Hazen (SOR), kiểm tra góc tự trượt bùn ≥ 55°–60° và liều keo tụ PAC tránh đảo thế Zeta (+mV)." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=5" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "vi", "name": "Tính Bể Lắng Tấm Nghiêng Lamella 60° (Hazen A_eff), SOR & Liều PAC", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/vi/lamella-clarifier-sor-sizing-calculator.html", "description": "Tính diện tích lắng hữu hiệu bể tấm nghiêng Lamella A_eff = N·W·L·cos(θ), tải bề mặt Hazen (SOR), kiểm tra góc tự trượt bùn ≥ 55°–60° và liều keo tụ PAC tránh đảo thế Zeta (+mV).", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Công cụ Tiếng Việt", "item": "https://watertechexplained.tech/tools/vi/"}, {"@type": "ListItem", "position": 3, "name": "Tính Bể Lắng Tấm Nghiêng Lamella 60° (Hazen A_eff), SOR & Liều PAC", "item": "https://watertechexplained.tech/tools/vi/lamella-clarifier-sor-sizing-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "vi", "mainEntity": [{"@type": "Question", "name": "Tại sao các tấm lắng Lamella luôn được đặt nghiêng từ 55° đến 60°?", "acceptedAnswer": {"@type": "Answer", "text": "Ở góc 55°–60°, trọng lực thắng lực ma sát bề mặt tấm nên bông cặn lắng liên tục trượt ngược dòng xuống hố thu bùn mà không gây bít tắc các khe rộng 50 mm."}}, {"@type": "Question", "name": "Tại sao châm quá liều PAC lại làm nước đục hơn?", "acceptedAnswer": {"@type": "Answer", "text": "Ion nhôm mang điện dương dư thừa sẽ đảo ngược thế Zeta của hạt keo vượt qua 0 mV lên tới +15 mV (hiện tượng đảo dấu điện tích), khiến các hạt lại đẩy nhau và tạo màng đục trắng sữa rất khó lắng."}}, {"@type": "Question", "name": "Bể lắng Lamella tiết kiệm được bao nhiêu diện tích đất?", "acceptedAnswer": {"@type": "Answer", "text": "Thường giảm 70–85% diện tích mặt bằng xây dựng so với bể lắng tròn truyền thống có cùng công suất tách cặn."}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="vi" data-static-lang="vi" data-in-top15="1" data-copied-msg="✓ Đã sao chép kết quả!" data-i18n-prefix="../i18n/" data-tool-slug="lamella-clarifier-sor-sizing-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=vi">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 31 Công Cụ (Tiếng Việt)</a>
+      <a class="tb-pill" href="../../guides/vi/index.html">📘 30 Cẩm nang</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=vi">🎓 Study Pack Miễn Phí</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 Giao diện</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=vi">⚡ Bộ Dựng Sơ Đồ</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=vi">Trang chủ</a> <span aria-hidden="true">/</span>
+    <a href="index.html">Công cụ Tiếng Việt</a> <span aria-hidden="true">/</span>
+    <span>KEO TỤ &amp; LẮNG LAMELLA 60°</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● CÔNG CỤ TÍNH MIỄN PHÍ · KEO TỤ &amp; LẮNG LAMELLA 60°</div>
+    <h1>Tính Bể Lắng Tấm Nghiêng Lamella 60° (Hazen A_eff), SOR &amp; Liều PAC</h1>
+    <p class="hero-sub">Tính diện tích lắng hữu hiệu bể tấm nghiêng Lamella A_eff = N·W·L·cos(θ), tải bề mặt Hazen (SOR), kiểm tra góc tự trượt bùn ≥ 55°–60° và liều keo tụ PAC tránh đảo thế Zeta (+mV).</p>
+    <div class="formula-banner">A_eff = N × W × L × cos(θ)  |  SOR = Q (m³/h) ÷ A_eff  |  Self-Cleaning Angle θ ≥ 55°–60°</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Máy tính kỹ thuật">
+    <div class="panel">
+      <h2>⚙️ Thông số đầu vào &amp; Kịch bản mẫu</h2>
+      <div class="preset-row" role="group" aria-label="Kịch bản mẫu"><button type="button" class="preset-btn active" data-preset="{&quot;flow&quot;: 700, &quot;n_plates&quot;: 32, &quot;plate_w&quot;: 1.6, &quot;plate_l&quot;: 1.2, &quot;ang&quot;: 60, &quot;pac&quot;: 85}">Trạm công nghiệp 700 m³/d (60°)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 700, &quot;n_plates&quot;: 32, &quot;plate_w&quot;: 1.6, &quot;plate_l&quot;: 1.2, &quot;ang&quot;: 40, &quot;pac&quot;: 85}">Bẫy góc nghiêng 40° (Nghẹt bùn!)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 700, &quot;n_plates&quot;: 32, &quot;plate_w&quot;: 1.6, &quot;plate_l&quot;: 1.2, &quot;ang&quot;: 60, &quot;pac&quot;: 220}">Quá liều PAC 220 mg/L (+mV)</button></div>
+      <form id="wt-calc-form" data-calc="lamella_sizing" novalidate>
+        <fieldset class="calc-fs">
+          <legend>Nhập số liệu trạm / bài toán</legend>
+          <div class="field-grid"><div class="field"><label for="f-flow">Lưu lượng thiết kế Q (m³/ngày)</label><input id="f-flow" name="flow" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="700" /></div>
+<div class="field"><label for="f-n_plates">Số lượng tấm lắng N</label><input id="f-n_plates" name="n_plates" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="32" /></div>
+<div class="field"><label for="f-plate_w">Chiều rộng tấm W (m)</label><input id="f-plate_w" name="plate_w" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1.6" /></div>
+<div class="field"><label for="f-plate_l">Chiều dài nghiêng tấm L (m)</label><input id="f-plate_l" name="plate_l" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1.2" /></div>
+<div class="field"><label for="f-ang">Góc nghiêng tấm lắng θ (°)</label><input id="f-ang" name="ang" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="60" /><span class="hint">Bắt buộc ≥ 55°–60° để bùn tự trượt</span></div>
+<div class="field"><label for="f-pac">Liều châm PAC (mg/L)</label><input id="f-pac" name="pac" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="85" /><span class="hint">Tối ưu qua Jar Test thường 60–115 mg/L</span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">Tính ngay</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 Sao chép kết quả</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 Kết quả tính toán &amp; Cảnh báo vận hành</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Đang tính toán…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</h3>
+      <p>Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #26: Keo tụ Jar Test Thế Zeta &amp; Bể lắng Lamella 60°</strong> — kèm bộ Study Pack 200 câu &amp; App Android chạy Offline 100%.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/coagulation_lamella_lab.html?lang=vi">▶ Mở Mô Phỏng 60fps</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=vi">📘 Study Pack Miễn Phí</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</h2>
+    <p>Với trạm công nghiệp 700 m³/ngày (29.2 m³/h) dùng 32 tấm lắng 1.6 × 1.2 m nghiêng 60°: A_eff = 32 × 1.6 × 1.2 × cos(60°) = 30.7 m² → tải bề mặt Hazen SOR = 0.95 m/h với diện tích đất nhỏ hơn tới 75% bể lắng truyền thống!</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</caption>
+        <thead><tr><th>Thông số</th><th>Ngưỡng thiết kế</th><th>Ghi chú kỹ thuật</th></tr></thead>
+        <tbody><tr><th>Góc nghiêng tấm lắng tự làm sạch</th><td class="mono" data-label="Ngưỡng thiết kế">55° – 60°</td><td data-label="Ghi chú kỹ thuật">Không bao giờ đặt dưới 55° đối với bùn hóa lý/sinh học</td></tr>
+<tr><th>Tải trọng bề mặt Hazen (SOR)</th><td class="mono" data-label="Ngưỡng thiết kế">0.5 – 1.5 m³/m²·h</td><td data-label="Ghi chú kỹ thuật">Tính theo diện tích hình chiếu bằng hiệu dụng A_eff</td></tr>
+<tr><th>Khoảng cách giữa các tấm lắng</th><td class="mono" data-label="Ngưỡng thiết kế">50 mm (2 inches)</td><td data-label="Ghi chú kỹ thuật">Rút ngắn quãng đường rơi thẳng đứng từ 3.5 m → 5 cm</td></tr>
+<tr><th>Gradient vận tốc G khuấy nhanh / chậm</th><td class="mono" data-label="Ngưỡng thiết kế">800 s⁻¹ → 30 s⁻¹</td><td data-label="Ghi chú kỹ thuật">1 phút khuấy trộn nhanh + 15 phút tạo bông giảm dần cường độ</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</h3>
+    <ul><li>Chọn góc nghiêng 40°–45° vì thấy cos(40°) lớn hơn trên giấy: bùn keo tụ Al(OH)₃ bám dính sẽ nghẹt cứng toàn bộ tấm lắng nếu góc nhỏ hơn 55°!</li><li>Châm quá liều PAC làm đảo điện tích thế Zeta sang dương (+15 mV), nước đầu ra đục trắng sữa còn bẩn hơn đầu vào.</li><li>Góc nghiêng phễu thu bùn đáy cũng phải ≥ 55°–60° để tránh đọng bùn chết.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ Câu hỏi kỹ thuật thường gặp (FAQ)</h2>
+    <details class="faq"><summary>Tại sao các tấm lắng Lamella luôn được đặt nghiêng từ 55° đến 60°?</summary><p>Ở góc 55°–60°, trọng lực thắng lực ma sát bề mặt tấm nên bông cặn lắng liên tục trượt ngược dòng xuống hố thu bùn mà không gây bít tắc các khe rộng 50 mm.</p></details>
+<details class="faq"><summary>Tại sao châm quá liều PAC lại làm nước đục hơn?</summary><p>Ion nhôm mang điện dương dư thừa sẽ đảo ngược thế Zeta của hạt keo vượt qua 0 mV lên tới +15 mV (hiện tượng đảo dấu điện tích), khiến các hạt lại đẩy nhau và tạo màng đục trắng sữa rất khó lắng.</p></details>
+<details class="faq"><summary>Bể lắng Lamella tiết kiệm được bao nhiêu diện tích đất?</summary><p>Thường giảm 70–85% diện tích mặt bằng xây dựng so với bể lắng tròn truyền thống có cùng công suất tách cặn.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 Công cụ tính toán liên quan</h2>
+    <div class="related-grid"><a class="rel-link" href="clarifier-sor-weir-loading-slr-calculator.html">Tính Tải Bề Mặt SOR, Tải Máng Tràn WOR &amp; Tải Bùn SLR Bể Lắng Đứng/Tròn →</a>
+<a class="rel-link" href="chemical-phosphorus-removal-alum-ferric-calculator.html">Tính Khử Tổng Phốt-pho Hóa Lý (FeCl₃ / Phèn Nhôm), Tỷ Lệ Mol Me:P &amp; Bùn Phát Sinh →</a>
+<a class="rel-link" href="lbs-day-834-dosage-calculator.html">Tính Tải Lượng Ô Nhiễm (8.34 lbs/day &amp; kg/ngày) &amp; Liều Lượng Hóa Chất →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Kho Công Cụ Tính Toán Mở (30 Mô Phỏng · 31 Công cụ · 6 Ngôn ngữ)</span>
+    <span>
+      <a href="../../index.html?lang=vi">30 Mô Phỏng 60fps</a> ·
+      <a href="index.html">31 Công cụ (VI)</a> ·
+      <a href="../index.html?lang=vi">Tất cả Công cụ</a> ·
+      <a href="../../guides/vi/index.html">Cẩm nang</a> ·
+      <a href="../../privacy.html">Bảo mật</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=5"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>حاسبة التكهف (NPSHa / NPSHr) والمطرقة المائية (Joukowsky ΔP) وقوانين التشابه لمغيّر التردد (VFD) | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/ar/pump-npsh-water-hammer-vfd-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/pump-npsh-water-hammer-vfd-calculator.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/tools/vi/pump-npsh-water-hammer-vfd-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/pump-npsh-water-hammer-vfd-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/tools/ja/pump-npsh-water-hammer-vfd-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/tools/zh/pump-npsh-water-hammer-vfd-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/tools/ar/pump-npsh-water-hammer-vfd-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/pump-npsh-water-hammer-vfd-calculator.html" />
+  <meta name="description" content="تحقق من هامش أمان التكهف NPSHa مقابل NPSHr (≥0.6 m)، والزمن الحرج لغلق الصمام Tc = 2L/a، وضغط صدمة المطرقة المائية وفق جوكوفسكي (bar)، ووفورات الطاقة التكعيبية لمغيّر التردد (VFD) (P ∝ N³)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/ar/pump-npsh-water-hammer-vfd-calculator.html" />
+  <meta property="og:title" content="حاسبة التكهف (NPSHa / NPSHr) والمطرقة المائية (Joukowsky ΔP) وقوانين التشابه لمغيّر التردد (VFD) | WaterTech Explained" />
+  <meta property="og:description" content="تحقق من هامش أمان التكهف NPSHa مقابل NPSHr (≥0.6 m)، والزمن الحرج لغلق الصمام Tc = 2L/a، وضغط صدمة المطرقة المائية وفق جوكوفسكي (bar)، ووفورات الطاقة التكعيبية لمغيّر التردد (VFD) (P ∝ N³)." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="حاسبة التكهف (NPSHa / NPSHr) والمطرقة المائية (Joukowsky ΔP) وقوانين التشابه لمغيّر التردد (VFD) | WaterTech Explained" />
+  <meta name="twitter:description" content="تحقق من هامش أمان التكهف NPSHa مقابل NPSHr (≥0.6 m)، والزمن الحرج لغلق الصمام Tc = 2L/a، وضغط صدمة المطرقة المائية وفق جوكوفسكي (bar)، ووفورات الطاقة التكعيبية لمغيّر التردد (VFD) (P ∝ N³)." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=5" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "ar", "name": "حاسبة التكهف (NPSHa / NPSHr) والمطرقة المائية (Joukowsky ΔP) وقوانين التشابه لمغيّر التردد (VFD)", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/ar/pump-npsh-water-hammer-vfd-calculator.html", "description": "تحقق من هامش أمان التكهف NPSHa مقابل NPSHr (≥0.6 m)، والزمن الحرج لغلق الصمام Tc = 2L/a، وضغط صدمة المطرقة المائية وفق جوكوفسكي (bar)، ووفورات الطاقة التكعيبية لمغيّر التردد (VFD) (P ∝ N³).", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "حاسبات عربية", "item": "https://watertechexplained.tech/tools/ar/"}, {"@type": "ListItem", "position": 3, "name": "حاسبة التكهف (NPSHa / NPSHr) والمطرقة المائية (Joukowsky ΔP) وقوانين التشابه لمغيّر التردد (VFD)", "item": "https://watertechexplained.tech/tools/ar/pump-npsh-water-hammer-vfd-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "ar", "mainEntity": [{"@type": "Question", "name": "كيف تغلي مياه صرف باردة عند 25°C داخل المضخة؟", "acceptedAnswer": {"@type": "Answer", "text": "يغلي الماء متى هبط الضغط الموضعي إلى ضغط بخاره (0.032 bar abs عند 25°C). وتُولّد السرعة العالية عند عين المروحة تخلخلاً موضعياً يشكل فقاعات بخار تنهار بضغط يتجاوز >1,000 MPa."}}, {"@type": "Question", "name": "ما معنى Tc = 2L/a في حسابات المطرقة المائية؟", "acceptedAnswer": {"@type": "Answer", "text": "هو زمن رحلة الذهاب والإياب لموجة الضغط حتى تصل إلى الخزان وتنعكس عائدةً. أي غلق للصمام أسرع من 2L/a يولّد أقصى ارتفاع ضغط نظري وفق جوكوفسكي."}}, {"@type": "Question", "name": "لماذا يوفر خفض سرعة المضخة بنسبة 20% قرابة 50% من الطاقة؟", "acceptedAnswer": {"@type": "Answer", "text": "تخضع المضخات الطاردة المركزية لقوانين التشابه: التدفق Q ∝ N، والعلو H ∝ N²، وقدرة العمود P ∝ N³. وبذلك فإن 0.80³ = 0.512 (خفض 48.8% في القدرة)."}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="ar" data-static-lang="ar" data-in-top15="1" data-copied-msg="✓ تم نسخ الملخص!" data-i18n-prefix="../i18n/" data-tool-slug="pump-npsh-water-hammer-vfd-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=ar">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 15 حاسبة بالعربية</a>
+      <a class="tb-pill" href="../../guides/ar/index.html">📖 29 دليلاً فنياً</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=ar">📘 حزمة الدراسة المجانية</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 المظهر</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=ar">⚡ منشئ العمليات</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=ar">الرئيسية</a> <span aria-hidden="true">/</span>
+    <a href="index.html">حاسبات عربية</a> <span aria-hidden="true">/</span>
+    <span>الضخ والصدمات الهيدروليكية</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● حاسبة هندسية مجانية · الضخ والصدمات الهيدروليكية</div>
+    <h1>حاسبة التكهف (NPSHa / NPSHr) والمطرقة المائية (Joukowsky ΔP) وقوانين التشابه لمغيّر التردد (VFD)</h1>
+    <p class="hero-sub">تحقق من هامش أمان التكهف NPSHa مقابل NPSHr (≥0.6 m)، والزمن الحرج لغلق الصمام Tc = 2L/a، وضغط صدمة المطرقة المائية وفق جوكوفسكي (bar)، ووفورات الطاقة التكعيبية لمغيّر التردد (VFD) (P ∝ N³).</p>
+    <div class="formula-banner">NPSHa = 10.33 + Hs − hf − hv  |  Tc = 2L / a  |  ΔH = a·Δv / g  |  P/P₀ = (N/N₀)³</div>
+  </section>
+
+  <section class="calc-grid" aria-label="حاسبة هندسية">
+    <div class="panel">
+      <h2>⚙️ المدخلات التصميمية والسيناريوهات السريعة</h2>
+      <div class="preset-row" role="group" aria-label="سيناريوهات جاهزة"><button type="button" class="preset-btn active" data-preset="{&quot;hs&quot;: 1.5, &quot;hf&quot;: 0.5, &quot;npshr&quot;: 4.0, &quot;pipe_l&quot;: 600, &quot;vel&quot;: 1.85, &quot;wave_a&quot;: 1050, &quot;tc&quot;: 0.5, &quot;hz&quot;: 50}">انفجار إغلاق صمام 0.5s (PN16!)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;hs&quot;: -6.5, &quot;hf&quot;: 1.0, &quot;npshr&quot;: 4.2, &quot;pipe_l&quot;: 600, &quot;vel&quot;: 1.6, &quot;wave_a&quot;: 1050, &quot;tc&quot;: 8.0, &quot;hz&quot;: 50}">تكهف سحب سالب (-6.5m)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;hs&quot;: 1.5, &quot;hf&quot;: 0.5, &quot;npshr&quot;: 4.0, &quot;pipe_l&quot;: 600, &quot;vel&quot;: 1.5, &quot;wave_a&quot;: 1050, &quot;tc&quot;: 8.0, &quot;hz&quot;: 40}">إغلاق بطيء آمن 8s + VFD 40 Hz</button></div>
+      <form id="wt-calc-form" data-calc="pump_npsh_hammer" novalidate>
+        <fieldset class="calc-fs">
+          <legend>أدخل قيم المحطة أو المسألة</legend>
+          <div class="field-grid"><div class="field"><label for="f-hs">علو السحب الاستاتيكي Hs (m)</label><input id="f-hs" name="hs" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1.5" /><span class="hint">+ سحب مغمور؛ − رفع سحب</span></div>
+<div class="field"><label for="f-hf">فاقد الاحتكاك في خط السحب hf (m)</label><input id="f-hf" name="hf" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.5" /></div>
+<div class="field"><label for="f-npshr">صافي ضغط السحب المطلوب للمضخة NPSHr (m)</label><input id="f-npshr" name="npshr" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="4.0" /></div>
+<div class="field"><label for="f-pipe_l">طول خط الطرد L (m)</label><input id="f-pipe_l" name="pipe_l" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="600" /></div>
+<div class="field"><label for="f-vel">سرعة الجريان في الأنبوب v (m/s)</label><input id="f-vel" name="vel" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1.85" /></div>
+<div class="field"><label for="f-wave_a">سرعة الموجة الصوتية a (m/s)</label><input id="f-wave_a" name="wave_a" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1050" /><span class="hint">حديد دكتايل DI/فولاذ ~1,050 · HDPE ~350–450</span></div>
+<div class="field"><label for="f-tc">زمن غلق الصمام Tc (s)</label><input id="f-tc" name="tc" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.5" /></div>
+<div class="field"><label for="f-hz">تردد مغيّر التردد (VFD) (Hz، الأساس 50)</label><input id="f-hz" name="hz" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="40" /></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">إعادة الحساب</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 نسخ ملخص النتائج</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 المخرجات الهندسية والفحص التشخيصي</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">جارٍ الحساب…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 شاهد هذه الفيزياء نفسها في محاكاة حية بسرعة 60fps</h3>
+      <p>اسحب أشرطة التحكم وشاهد الجسيمات والهيدروليكا واستجابة العملية مباشرة داخل <strong>المختبر #24: المطرقة المائية والتكهف ومنحنيات مغيّر التردد (VFD)</strong> — بالإضافة إلى تنزيل حزمة الدراسة المجانية 100% وتطبيق Android يعمل دون إنترنت (60 MB).</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/pump_hammer_npsh_lab.html?lang=ar">▶ افتح المختبر التفاعلي</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=ar">⚡ مخطط المحطة الكامل CAD و BOQ</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=ar">📘 حزمة الدراسة المجانية</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 مثال هندسي محلول والمعايير التصميمية المرجعية</h2>
+    <p>في خط طرد من حديد الدكتايل بطول 600 m (a = 1,050 m/s)، يكون الزمن الحرج Tc = 2×600/1050 = 1.14 s. إغلاق صمام عدم الرجوع فجأة خلال 0.5 s عند v = 1.85 m/s يُطلق صدمة جوكوفسكي كاملة ΔH = 1050 × 1.85 / 9.81 = +198 m (+19.4 bar) — ما يؤدي لانفجار أنبوب PN16! تمديد الإغلاق إلى 8.0 s مع خزان موازنة N₂ يخفض الصدمة بأكثر من &gt;75%.</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">معايير التصميم المرجعية (Metcalf &amp; Eddy 5th Ed / WEF MOP 8 / US EPA / AWWA)</caption>
+        <thead><tr><th>المعامل</th><th>النطاق التصميمي</th><th>ملاحظة هندسية</th></tr></thead>
+        <tbody><tr><th>هامش أمان التكهف (NPSHa / NPSHr)</th><td class="mono" data-label="النطاق التصميمي">NPSHa ≥ NPSHr + 0.6 m</td><td data-label="ملاحظة هندسية">الحد الأدنى وفق معيار Hydraulic Institute ANSI/HI 9.6.1</td></tr>
+<tr><th>قاعدة الغلق البطيء للصمام</th><td class="mono" data-label="النطاق التصميمي">Tc &gt; 5 × (2L / a)</td><td data-label="ملاحظة هندسية">تُقترن بخزان غشائي مشحون مسبقاً بغاز N₂ على الخطوط الطويلة</td></tr>
+<tr><th>سرعة الموجة: DI / الفولاذ مقابل HDPE</th><td class="mono" data-label="النطاق التصميمي">1,050 vs 400 m/s</td><td data-label="ملاحظة هندسية">مرونة HDPE تخفض ذروة جوكوفسكي بنحو ~60%</td></tr>
+<tr><th>وفورات الطاقة التكعيبية عبر VFD</th><td class="mono" data-label="النطاق التصميمي">40 Hz = 51% kW</td><td data-label="ملاحظة هندسية">35 Hz = 34% kW (للأنظمة ذات العلو الاستاتيكي المنخفض)</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ الأخطاء الشائعة في التشغيل الميداني واختبارات الترخيص</h3>
+    <ul><li>تركيب صمام عدم رجوع نابضي سريع الغلق (&lt; 2L/a) يُثبّت ذروة جوكوفسكي الكاملة بدلاً من منعها.</li><li>خنق صمام خط السحب للمضخة يرفع hf بشكل حاد ويسبب التكهف (NPSHa / NPSHr) الفوري عند عين المروحة.</li><li>إغفال درجة حرارة السائل: المياه الساخنة عند 60°C لها ضغط بخار يعادل 2.0 m مقابل 0.32 m عند 25°C، مما يستنزف NPSHa!</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ الأسئلة الهندسية الشائعة</h2>
+    <details class="faq"><summary>كيف تغلي مياه صرف باردة عند 25°C داخل المضخة؟</summary><p>يغلي الماء متى هبط الضغط الموضعي إلى ضغط بخاره (0.032 bar abs عند 25°C). وتُولّد السرعة العالية عند عين المروحة تخلخلاً موضعياً يشكل فقاعات بخار تنهار بضغط يتجاوز &gt;1,000 MPa.</p></details>
+<details class="faq"><summary>ما معنى Tc = 2L/a في حسابات المطرقة المائية؟</summary><p>هو زمن رحلة الذهاب والإياب لموجة الضغط حتى تصل إلى الخزان وتنعكس عائدةً. أي غلق للصمام أسرع من 2L/a يولّد أقصى ارتفاع ضغط نظري وفق جوكوفسكي.</p></details>
+<details class="faq"><summary>لماذا يوفر خفض سرعة المضخة بنسبة 20% قرابة 50% من الطاقة؟</summary><p>تخضع المضخات الطاردة المركزية لقوانين التشابه: التدفق Q ∝ N، والعلو H ∝ N²، وقدرة العمود P ∝ N³. وبذلك فإن 0.80³ = 0.512 (خفض 48.8% في القدرة).</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 حاسبات هندسة معالجة مياه الصرف ذات الصلة</h2>
+    <div class="related-grid"><a class="rel-link" href="../pipe-volume-0785d2-head-pressure-calculator.html?lang=ar">حاسبة مساحة الأنبوب (0.785 D²) والحجم وسرعة الجريان والضغط الهيدروستاتيكي (2.31 ft/PSI · 10.2 m/bar) →</a>
+<a class="rel-link" href="blower-aeration-sotr-kw-calculator.html">حاسبة نوافاخ التهوية AOTR/SOTR ومعدل الهواء (Nm³/h) وقدرة العمود (kW) →</a>
+<a class="rel-link" href="clarifier-sor-weir-loading-slr-calculator.html">حاسبة الحمل الهيدروليكي السطحي (SOR) وحمل الهدار (WOR) وحمل المواد الصلبة (SLR) لحوض الترسيب الثانوي →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · منصة هندسية مجانية مفتوحة (30 مختبراً تفاعلياً · 30 حاسبة · 6 لغات)</span>
+    <span>
+      <a href="../../index.html?lang=ar">30 مختبراً تفاعلياً</a> ·
+      <a href="index.html">15 حاسبة (AR)</a> ·
+      <a href="../index.html?lang=ar">جميع الحاسبات</a> ·
+      <a href="../../guides/ar/index.html">الأدلة الفنية</a> ·
+      <a href="../../privacy.html">الخصوصية</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=5"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi" data-calc-lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Tính Tổn Thất Ma Sát Ống Hazen-Williams, Cột Áp TDH &amp; Công Suất Điện Bơm (kW) | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/vi/hazen-williams-pipe-headloss-pump-kw-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/hazen-williams-pipe-headloss-pump-kw-calculator.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/tools/vi/hazen-williams-pipe-headloss-pump-kw-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/hazen-williams-pipe-headloss-pump-kw-calculator.html" />
+  <meta name="description" content="Tính tổn thất dọc đường ống đẩy theo công thức Hazen-Williams, tổng cột áp bơm TDH, vận tốc dòng chảy, công suất thủy lực, công suất điện thực (kW/HP) và suất điện năng kWh/m³." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/vi/hazen-williams-pipe-headloss-pump-kw-calculator.html" />
+  <meta property="og:title" content="Tính Tổn Thất Ma Sát Ống Hazen-Williams, Cột Áp TDH &amp; Công Suất Điện Bơm (kW) | WaterTech Explained" />
+  <meta property="og:description" content="Tính tổn thất dọc đường ống đẩy theo công thức Hazen-Williams, tổng cột áp bơm TDH, vận tốc dòng chảy, công suất thủy lực, công suất điện thực (kW/HP) và suất điện năng kWh/m³." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tính Tổn Thất Ma Sát Ống Hazen-Williams, Cột Áp TDH &amp; Công Suất Điện Bơm (kW) | WaterTech Explained" />
+  <meta name="twitter:description" content="Tính tổn thất dọc đường ống đẩy theo công thức Hazen-Williams, tổng cột áp bơm TDH, vận tốc dòng chảy, công suất thủy lực, công suất điện thực (kW/HP) và suất điện năng kWh/m³." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=5" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "vi", "name": "Tính Tổn Thất Ma Sát Ống Hazen-Williams, Cột Áp TDH & Công Suất Điện Bơm (kW)", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/vi/hazen-williams-pipe-headloss-pump-kw-calculator.html", "description": "Tính tổn thất dọc đường ống đẩy theo công thức Hazen-Williams, tổng cột áp bơm TDH, vận tốc dòng chảy, công suất thủy lực, công suất điện thực (kW/HP) và suất điện năng kWh/m³.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Công cụ Tiếng Việt", "item": "https://watertechexplained.tech/tools/vi/"}, {"@type": "ListItem", "position": 3, "name": "Tính Tổn Thất Ma Sát Ống Hazen-Williams, Cột Áp TDH & Công Suất Điện Bơm (kW)", "item": "https://watertechexplained.tech/tools/vi/hazen-williams-pipe-headloss-pump-kw-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "vi", "mainEntity": [{"@type": "Question", "name": "Tại sao đường kính ống lại tác động dữ dội đến tổn thất ma sát như vậy?", "acceptedAnswer": {"@type": "Answer", "text": "Vì tổn thất ma sát tỷ lệ nghịch với đường kính lũy thừa 4.87 (1/D^4.87). Tăng gấp đôi đường kính ống sẽ giảm tổn thất ma sát gần 30 lần!"}}, {"@type": "Question", "name": "Khi nào công thức Hazen-Williams KHÔNG còn hợp lệ?", "acceptedAnswer": {"@type": "Answer", "text": "Hazen-Williams chỉ áp dụng cho nước chảy rối quanh 15–25°C trong ống đường kính ≥ 50 mm. Đối với bùn đặc sau phân hủy (>2% chất rắn) hoặc hóa chất độ nhớt cao, phải dùng Darcy-Weisbach kèm mô hình lưu biến phi Newton."}}, {"@type": "Question", "name": "Hiệu suất tổng từ lưới điện tới nước (Wire-to-Water) là gì?", "acceptedAnswer": {"@type": "Answer", "text": "Là tỷ số giữa công suất thủy lực thực tế truyền cho dòng nước chia cho tổng công suất điện kW lấy từ tủ điện (η_bơm × η_động_cơ × η_VFD)."}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="vi" data-static-lang="vi" data-in-top15="0" data-copied-msg="✓ Đã sao chép kết quả!" data-i18n-prefix="../i18n/" data-tool-slug="hazen-williams-pipe-headloss-pump-kw-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=vi">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 31 Công Cụ (Tiếng Việt)</a>
+      <a class="tb-pill" href="../../guides/vi/index.html">📘 30 Cẩm nang</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=vi">🎓 Study Pack Miễn Phí</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 Giao diện</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=vi">⚡ Bộ Dựng Sơ Đồ</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=vi">Trang chủ</a> <span aria-hidden="true">/</span>
+    <a href="index.html">Công cụ Tiếng Việt</a> <span aria-hidden="true">/</span>
+    <span>TỔN THẤT ỐNG &amp; CÔNG SUẤT BƠM</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● CÔNG CỤ TÍNH MIỄN PHÍ · TỔN THẤT ỐNG &amp; CÔNG SUẤT BƠM</div>
+    <h1>Tính Tổn Thất Ma Sát Ống Hazen-Williams, Cột Áp TDH &amp; Công Suất Điện Bơm (kW)</h1>
+    <p class="hero-sub">Tính tổn thất dọc đường ống đẩy theo công thức Hazen-Williams, tổng cột áp bơm TDH, vận tốc dòng chảy, công suất thủy lực, công suất điện thực (kW/HP) và suất điện năng kWh/m³.</p>
+    <div class="formula-banner">hf = 10.67 · L · Q^1.852 / (C^1.852 · D^4.87)  |  TDH = Hs + hf + hm  |  P_kW = ρ·g·Q·TDH / (1000·η)</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Máy tính kỹ thuật">
+    <div class="panel">
+      <h2>⚙️ Thông số đầu vào &amp; Kịch bản mẫu</h2>
+      <div class="preset-row" role="group" aria-label="Kịch bản mẫu"><button type="button" class="preset-btn active" data-preset="{&quot;flow_m3h&quot;: 120, &quot;diam_mm&quot;: 200, &quot;len_m&quot;: 450, &quot;c_hw&quot;: 130, &quot;static_h&quot;: 12, &quot;minor_h&quot;: 1.5, &quot;eff_pct&quot;: 68}">Ống đẩy DN200 (120 m³/h · C=130)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow_m3h&quot;: 120, &quot;diam_mm&quot;: 125, &quot;len_m&quot;: 450, &quot;c_hw&quot;: 130, &quot;static_h&quot;: 12, &quot;minor_h&quot;: 1.5, &quot;eff_pct&quot;: 68}">Bẫy tổn thất ống DN125 quá nhỏ!</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow_m3h&quot;: 250, &quot;diam_mm&quot;: 250, &quot;len_m&quot;: 800, &quot;c_hw&quot;: 150, &quot;static_h&quot;: 18, &quot;minor_h&quot;: 2.0, &quot;eff_pct&quot;: 72}">Ống HDPE mới (C=150 · 250 m³/h)</button></div>
+      <form id="wt-calc-form" data-calc="hazen_williams" novalidate>
+        <fieldset class="calc-fs">
+          <legend>Nhập số liệu trạm / bài toán</legend>
+          <div class="field-grid"><div class="field"><label for="f-flow_m3h">Lưu lượng bơm Q (m³/h)</label><input id="f-flow_m3h" name="flow_m3h" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="120" /></div>
+<div class="field"><label for="f-diam_mm">Đường kính trong ống đẩy D (mm)</label><input id="f-diam_mm" name="diam_mm" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="200" /></div>
+<div class="field"><label for="f-len_m">Chiều dài tuyến ống đẩy L (m)</label><input id="f-len_m" name="len_m" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="450" /></div>
+<div class="field"><label for="f-c_hw">Hệ số nhám Hazen-Williams C</label><input id="f-c_hw" name="c_hw" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="130" /><span class="hint">HDPE/PVC 140–150 · Gang 130 · Thép cũ 100</span></div>
+<div class="field"><label for="f-static_h">Chênh cao địa hình tĩnh Hs (m)</label><input id="f-static_h" name="static_h" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="12" /></div>
+<div class="field"><label for="f-minor_h">Tổn thất cục bộ cút/van hm (m)</label><input id="f-minor_h" name="minor_h" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1.5" /></div>
+<div class="field"><label for="f-eff_pct">Hiệu suất tổng bơm-động cơ η (%)</label><input id="f-eff_pct" name="eff_pct" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="68" /><span class="hint">Hiệu suất bơm × động cơ (60–75%)</span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">Tính ngay</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 Sao chép kết quả</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 Kết quả tính toán &amp; Cảnh báo vận hành</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Đang tính toán…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</h3>
+      <p>Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #07: Trắc dọc thủy lực (HGL) &amp; Tổn thất cột áp</strong> — kèm bộ Study Pack 200 câu &amp; App Android chạy Offline 100%.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/hydraulic_profile_lab.html?lang=vi">▶ Mở Mô Phỏng 60fps</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=vi">📘 Study Pack Miễn Phí</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</h2>
+    <p>Bơm 120 m³/h qua 450 m ống DN200 (C = 130) cho vận tốc 1.06 m/s, tổn thất hf = 2.66 m (TDH = 16.2 m, điện năng 7.8 kW). Nếu tiết kiệm lắp ống DN125, tổn thất ma sát tăng vọt gấp 9.9 lần lên 26.3 m, tốn gấp 3 tiền điện mỗi năm!</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</caption>
+        <thead><tr><th>Thông số</th><th>Ngưỡng thiết kế</th><th>Ghi chú kỹ thuật</th></tr></thead>
+        <tbody><tr><th>Dải vận tốc ống đẩy áp lực</th><td class="mono" data-label="Ngưỡng thiết kế">0.80 – 2.20 m/s</td><td data-label="Ghi chú kỹ thuật">≥ 0.75 m/s chống lắng cặn; ≤ 2.5 m/s hạn chế búa nước &amp; kWh</td></tr>
+<tr><th>Hệ số nhám Hazen-Williams C (Nước thải)</th><td class="mono" data-label="Ngưỡng thiết kế">120 – 130 design</td><td data-label="Ghi chú kỹ thuật">Chọn hệ số C thấp hơn để dự phòng lớp màng nhớt/dầu mỡ lâu dài</td></tr>
+<tr><th>Hiệu suất tổng bơm chìm nước thải</th><td class="mono" data-label="Ngưỡng thiết kế">55% – 72%</td><td data-label="Ghi chú kỹ thuật">Đã bao gồm tổn thất cánh bơm, động cơ và cáp điện</td></tr>
+<tr><th>Quy đổi đơn vị công suất</th><td class="mono" data-label="Ngưỡng thiết kế">1 kW = 1.341 HP</td><td data-label="Ghi chú kỹ thuật">Suất tiêu hao điện = kW ÷ Q (m³/h) tính bằng kWh/m³</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</h3>
+    <ul><li>Chủ quan với lũy thừa D^4.87: giảm đường kính ống 20% làm tổn thất ma sát tăng gần gấp 3 lần suốt 25 năm vận hành bơm!</li><li>Lấy C = 150 như ống nước sạch mới cho tuyến ống đẩy nước thải: lớp mỡ và màng sinh học sẽ kéo C thực tế xuống 110–120.</li><li>Quên chia cho hiệu suất tổng (bơm × động cơ × biến tần) khi chọn công suất động cơ.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ Câu hỏi kỹ thuật thường gặp (FAQ)</h2>
+    <details class="faq"><summary>Tại sao đường kính ống lại tác động dữ dội đến tổn thất ma sát như vậy?</summary><p>Vì tổn thất ma sát tỷ lệ nghịch với đường kính lũy thừa 4.87 (1/D^4.87). Tăng gấp đôi đường kính ống sẽ giảm tổn thất ma sát gần 30 lần!</p></details>
+<details class="faq"><summary>Khi nào công thức Hazen-Williams KHÔNG còn hợp lệ?</summary><p>Hazen-Williams chỉ áp dụng cho nước chảy rối quanh 15–25°C trong ống đường kính ≥ 50 mm. Đối với bùn đặc sau phân hủy (&gt;2% chất rắn) hoặc hóa chất độ nhớt cao, phải dùng Darcy-Weisbach kèm mô hình lưu biến phi Newton.</p></details>
+<details class="faq"><summary>Hiệu suất tổng từ lưới điện tới nước (Wire-to-Water) là gì?</summary><p>Là tỷ số giữa công suất thủy lực thực tế truyền cho dòng nước chia cho tổng công suất điện kW lấy từ tủ điện (η_bơm × η_động_cơ × η_VFD).</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 Công cụ tính toán liên quan</h2>
+    <div class="related-grid"><a class="rel-link" href="pump-npsh-water-hammer-vfd-calculator.html">Tính Xâm Thực Bơm (NPSHa), Xung Áp Búa Nước Joukowsky &amp; Biến Tần VFD →</a>
+<a class="rel-link" href="pipe-volume-0785d2-head-pressure-calculator.html">Tính Tiết Diện Ống (0.785 D²), Vận Tốc Chảy &amp; Quy Đổi Cột Áp (m ↔ bar ↔ PSI) →</a>
+<a class="rel-link" href="manning-open-channel-sewer-velocity-calculator.html">Tính Thủy Lực Cống Tự Chảy Manning (Chảy Không Đầy), Vận Tốc Tự Làm Sạch &amp; Độ Dốc →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Kho Công Cụ Tính Toán Mở (30 Mô Phỏng · 31 Công cụ · 6 Ngôn ngữ)</span>
+    <span>
+      <a href="../../index.html?lang=vi">30 Mô Phỏng 60fps</a> ·
+      <a href="index.html">31 Công cụ (VI)</a> ·
+      <a href="../index.html?lang=vi">Tất cả Công cụ</a> ·
+      <a href="../../guides/vi/index.html">Cẩm nang</a> ·
+      <a href="../../privacy.html">Bảo mật</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=5"></script>
+</body>
+</html>

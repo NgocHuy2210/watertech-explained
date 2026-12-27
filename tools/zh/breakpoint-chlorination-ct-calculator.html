@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>折点加氯（7.6:1）、HOCl/OCl⁻（pKa 7.5）与 CT（T₁₀）计算器 | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/zh/breakpoint-chlorination-ct-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/breakpoint-chlorination-ct-calculator.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/tools/vi/breakpoint-chlorination-ct-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/breakpoint-chlorination-ct-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/tools/ja/breakpoint-chlorination-ct-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/tools/zh/breakpoint-chlorination-ct-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/tools/ar/breakpoint-chlorination-ct-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/breakpoint-chlorination-ct-calculator.html" />
+  <meta name="description" content="计算理论（7.6:1）与工程实际（10:1）折点加氯需氯量、任意 pH 下的有效次氯酸 HOCl 占比（pKa 7.5），以及计入折流系数的实际消毒 CT = C × T₁₀。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/zh/breakpoint-chlorination-ct-calculator.html" />
+  <meta property="og:title" content="折点加氯（7.6:1）、HOCl/OCl⁻（pKa 7.5）与 CT（T₁₀）计算器 | WaterTech Explained" />
+  <meta property="og:description" content="计算理论（7.6:1）与工程实际（10:1）折点加氯需氯量、任意 pH 下的有效次氯酸 HOCl 占比（pKa 7.5），以及计入折流系数的实际消毒 CT = C × T₁₀。" />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="折点加氯（7.6:1）、HOCl/OCl⁻（pKa 7.5）与 CT（T₁₀）计算器 | WaterTech Explained" />
+  <meta name="twitter:description" content="计算理论（7.6:1）与工程实际（10:1）折点加氯需氯量、任意 pH 下的有效次氯酸 HOCl 占比（pKa 7.5），以及计入折流系数的实际消毒 CT = C × T₁₀。" />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=5" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "zh", "name": "折点加氯（7.6:1）、HOCl/OCl⁻（pKa 7.5）与 CT（T₁₀）计算器", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/zh/breakpoint-chlorination-ct-calculator.html", "description": "计算理论（7.6:1）与工程实际（10:1）折点加氯需氯量、任意 pH 下的有效次氯酸 HOCl 占比（pKa 7.5），以及计入折流系数的实际消毒 CT = C × T₁₀。", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "中文工艺计算器", "item": "https://watertechexplained.tech/tools/zh/"}, {"@type": "ListItem", "position": 3, "name": "折点加氯（7.6:1）、HOCl/OCl⁻（pKa 7.5）与 CT（T₁₀）计算器", "item": "https://watertechexplained.tech/tools/zh/breakpoint-chlorination-ct-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "zh", "mainEntity": [{"@type": "Question", "name": "为什么多投加氯气后，测得的余氯反而下降了？", "acceptedAnswer": {"@type": "Answer", "text": "在 Cl₂:NH₃-N 介于 5:1 到 7.6:1 之间（折点加氯曲线第 3 区），继续投加的氯会将一氯胺和二氯胺氧化成氮气（N₂），不断消耗化合余氯，直至氨氮完全耗尽。"}}, {"@type": "Question", "name": "为什么次氯酸 HOCl 的消毒能力远强于次氯酸根 OCl⁻？", "acceptedAnswer": {"@type": "Answer", "text": "HOCl 呈电中性，能轻松穿透带负电荷的细菌细胞壁；而带负电的 OCl⁻ 受静电排斥难以进入细胞，因此 HOCl 的杀菌效力是 OCl⁻ 的 80–100×。"}}, {"@type": "Question", "name": "加氯消毒 CT 计算中的 T₁₀ 代表什么？", "acceptedAnswer": {"@type": "Answer", "text": "T₁₀ 指通过氯接触池最快的前 10% 水流所经历的实际停留时间（T₁₀ = 名义 HRT × 折流系数 BF），用于计入接触池内的水力短流效应。"}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="zh" data-static-lang="zh" data-in-top15="1" data-copied-msg="✅ 已复制结果摘要" data-i18n-prefix="../i18n/" data-tool-slug="breakpoint-chlorination-ct-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=zh">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 15 个中文工艺计算器</a>
+      <a class="tb-pill" href="../../guides/zh/index.html">📖 29 篇故障排查指南</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=zh">📘 免费备考资料包</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 主题</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=zh">⚡ 工艺生成器</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=zh">首页</a> <span aria-hidden="true">/</span>
+    <a href="index.html">中文工艺计算器</a> <span aria-hidden="true">/</span>
+    <span>消毒与水化学</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● 免费在线计算器 · 消毒与水化学</div>
+    <h1>折点加氯（7.6:1）、HOCl/OCl⁻（pKa 7.5）与 CT（T₁₀）计算器</h1>
+    <p class="hero-sub">计算理论（7.6:1）与工程实际（10:1）折点加氯需氯量、任意 pH 下的有效次氯酸 HOCl 占比（pKa 7.5），以及计入折流系数的实际消毒 CT = C × T₁₀。</p>
+    <div class="formula-banner">Breakpoint ≈ 7.6 × NH₃-N (field ~10×)  |  %HOCl = 100 / (1 + 10^(pH − 7.5))  |  CT = Free Cl₂ × (HRT × BF)</div>
+  </section>
+
+  <section class="calc-grid" aria-label="工艺计算器">
+    <div class="panel">
+      <h2>⚙️ 设计输入参数与快捷工况</h2>
+      <div class="preset-row" role="group" aria-label="快捷工况"><button type="button" class="preset-btn active" data-preset="{&quot;nh3&quot;: 2.0, &quot;dose&quot;: 13.0, &quot;ph&quot;: 7.2, &quot;hrt&quot;: 45, &quot;bf&quot;: 0.5}">第 3 区余氯骤降陷阱（13 mg/L Cl₂）</button>
+<button type="button" class="preset-btn" data-preset="{&quot;nh3&quot;: 1.5, &quot;dose&quot;: 14.0, &quot;ph&quot;: 7.0, &quot;hrt&quot;: 45, &quot;bf&quot;: 0.7}">最佳游离氯工况（pH 7.0）</button>
+<button type="button" class="preset-btn" data-preset="{&quot;nh3&quot;: 1.0, &quot;dose&quot;: 10.0, &quot;ph&quot;: 8.5, &quot;hrt&quot;: 45, &quot;bf&quot;: 0.3}">高 pH 8.5 陷阱（弱杀菌 OCl⁻）</button></div>
+      <form id="wt-calc-form" data-calc="breakpoint_ct" novalidate>
+        <fieldset class="calc-fs">
+          <legend>输入水厂运行或考试计算参数</legend>
+          <div class="field-grid"><div class="field"><label for="f-nh3">出水氨氮 NH₃-N（mg/L）</label><input id="f-nh3" name="nh3" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="2.0" /></div>
+<div class="field"><label for="f-dose">投加氯剂量（mg/L）</label><input id="f-dose" name="dose" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="18.0" /></div>
+<div class="field"><label for="f-ph">水体 pH 值</label><input id="f-ph" name="ph" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="7.2" /><span class="hint">pKa = 7.5（50% HOCl / 50% OCl⁻）</span></div>
+<div class="field"><label for="f-hrt">接触池名义水力停留时间 HRT（min）</label><input id="f-hrt" name="hrt" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="45" /></div>
+<div class="field"><label for="f-bf">折流系数（BF = T₁₀ / HRT）</label><input id="f-bf" name="bf" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.5" /><span class="hint">无折流板 0.1 · 一般 0.5 · 优良 0.7</span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">重新计算</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 复制结果摘要</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 工程计算结果与运行诊断</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">计算中…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 60fps 实时动态观察背后物理与工艺原理</h3>
+      <p>在 <strong>实验室 #27：折点加氯 7.6:1 曲线与 pH/HOCl 平衡</strong> 中拖动滑块，实时观察颗粒运动、水力学与工艺响应——还可下载 100% 免费的备考资料包与 60 MB 离线 Android 应用。</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/breakpoint_chlorine_ph_lab.html?lang=zh">▶ 打开交互式实验室</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=zh">⚡ 全厂 CAD 与工程量清单</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=zh">📘 免费备考资料包</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 工程计算算例与设计基准</h2>
+    <p>当出水含 2.0 mg/L NH₃-N 时，理论折点加氯量为 7.6 × 2.0 = 15.2 mg/L。若仅投加 13 mg/L，则正好落入第 3 区——氯胺被氧化为 N₂ 气体，余氯反而下降！pH 为 7.2 时活性 HOCl 占 66.6%；若 pH 升至 8.5，HOCl 占比骤降至 9.1%。</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">参考设计标准（Metcalf &amp; Eddy 第 5 版 / WEF MOP 8 / US EPA / AWWA / GB 50014）</caption>
+        <thead><tr><th>参数</th><th>设计范围</th><th>工程说明</th></tr></thead>
+        <tbody><tr><th>化学计量折点加氯比</th><td class="mono" data-label="设计范围">7.6 mg Cl₂ / mg NH₃-N</td><td data-label="工程说明">受有机物消耗影响，现场实测常为 8–10 mg/mg</td></tr>
+<tr><th>HOCl 占比（pKa 7.5）</th><td class="mono" data-label="设计范围">pH 6.5 → 91% HOCl</td><td data-label="工程说明">pH 7.5 → 50% HOCl · pH 8.5 → 9% HOCl</td></tr>
+<tr><th>优良廊道折流效果</th><td class="mono" data-label="设计范围">BF = 0.70 (L:W ≥ 40:1)</td><td data-label="工程说明">无折流板池体 BF 仅 0.10–0.30</td></tr>
+<tr><th>加州 Title 22 再生水 CT 值</th><td class="mono" data-label="设计范围">≥ 450 mg·min/L</td><td data-label="工程说明">峰值接触时间 ≥ 90 min，满足 5-log 病毒灭活</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ 现场运行与执业考试常见陷阱</h3>
+    <ul><li>误以为加大投氯量余氯一定上升——在折点曲线第 3 区（Cl₂:NH₃-N 处于 5:1 至 7.6:1），继续加氯反而会分解化合余氯，直到越过折点为止！</li><li>在 CT 计算中直接用名义 HRT 代替 T₁₀ = HRT × BF（无折流板的方形接触池 BF 仅 0.1–0.3，会让实际 CT 缩水 70–90%！）。</li><li>忽视高 pH（&gt; 8.0）的影响：此时消毒效力比 HOCl 弱 80–100× 的 OCl⁻ 离子占主导地位。</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ 工程常见问题解答（FAQ）</h2>
+    <details class="faq"><summary>为什么多投加氯气后，测得的余氯反而下降了？</summary><p>在 Cl₂:NH₃-N 介于 5:1 到 7.6:1 之间（折点加氯曲线第 3 区），继续投加的氯会将一氯胺和二氯胺氧化成氮气（N₂），不断消耗化合余氯，直至氨氮完全耗尽。</p></details>
+<details class="faq"><summary>为什么次氯酸 HOCl 的消毒能力远强于次氯酸根 OCl⁻？</summary><p>HOCl 呈电中性，能轻松穿透带负电荷的细菌细胞壁；而带负电的 OCl⁻ 受静电排斥难以进入细胞，因此 HOCl 的杀菌效力是 OCl⁻ 的 80–100×。</p></details>
+<details class="faq"><summary>加氯消毒 CT 计算中的 T₁₀ 代表什么？</summary><p>T₁₀ 指通过氯接触池最快的前 10% 水流所经历的实际停留时间（T₁₀ = 名义 HRT × 折流系数 BF），用于计入接触池内的水力短流效应。</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 相关污水处理工程计算器</h2>
+    <div class="related-grid"><a class="rel-link" href="lbs-day-834-dosage-calculator.html">8.34 lbs/day 与 kg/day 污水负荷及药剂投加量计算器 →</a>
+<a class="rel-link" href="../epa-eu-who-effluent-standards-comparator.html?lang=zh">国际污水排放与再生回用限值校核器（US EPA · Title 22 · EU UWWTD · WHO） →</a>
+<a class="rel-link" href="alkalinity-nitrification-714-calculator.html">7.14 硝化碱度消耗、反硝化碱度回收与纯碱投加计算器 →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · 免费开放工程计算工作台（30 个交互式实验室 · 30 个计算器 · 6 种语言）</span>
+    <span>
+      <a href="../../index.html?lang=zh">交互式实验室首页</a> ·
+      <a href="index.html">15 计算器 (ZH)</a> ·
+      <a href="../index.html?lang=zh">全部计算器</a> ·
+      <a href="../../guides/zh/index.html">故障排查指南</a> ·
+      <a href="../../privacy.html">隐私政策</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=5"></script>
+</body>
+</html>

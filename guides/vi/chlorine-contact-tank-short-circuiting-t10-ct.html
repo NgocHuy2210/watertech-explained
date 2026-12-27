@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi" data-calc-lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Chống Chảy Tắt Trong Bể Khử Trùng Clo: Hệ Số Vách Ngăn (BF), Thời Gian T₁₀ &amp; Chỉ Số CT | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/guides/vi/chlorine-contact-tank-short-circuiting-t10-ct.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/guides/chlorine-contact-tank-short-circuiting-t10-ct.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/guides/vi/chlorine-contact-tank-short-circuiting-t10-ct.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/guides/chlorine-contact-tank-short-circuiting-t10-ct.html" />
+  <meta name="description" content="Vì sao bể khử trùng tính HRT 45 phút vẫn trượt Coliform: hiểu cơ chế chảy tắt làm tụt thời gian thực T₁₀ mất 70–90% và cách bố trí vách ngăn zích-zắc L:W ≥ 40:1." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/guides/vi/chlorine-contact-tank-short-circuiting-t10-ct.html" />
+  <meta property="og:title" content="Chống Chảy Tắt Trong Bể Khử Trùng Clo: Hệ Số Vách Ngăn (BF), Thời Gian T₁₀ &amp; Chỉ Số CT | WaterTech Explained" />
+  <meta property="og:description" content="Vì sao bể khử trùng tính HRT 45 phút vẫn trượt Coliform: hiểu cơ chế chảy tắt làm tụt thời gian thực T₁₀ mất 70–90% và cách bố trí vách ngăn zích-zắc L:W ≥ 40:1." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Chống Chảy Tắt Trong Bể Khử Trùng Clo: Hệ Số Vách Ngăn (BF), Thời Gian T₁₀ &amp; Chỉ Số CT | WaterTech Explained" />
+  <meta name="twitter:description" content="Vì sao bể khử trùng tính HRT 45 phút vẫn trượt Coliform: hiểu cơ chế chảy tắt làm tụt thời gian thực T₁₀ mất 70–90% và cách bố trí vách ngăn zích-zắc L:W ≥ 40:1." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../../tools/calc_common.css?v=4" />
+  <link rel="stylesheet" href="../guides_common.css?v=4" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "inLanguage": "vi", "name": "Chống Chảy Tắt Trong Bể Khử Trùng Clo: Hệ Số Vách Ngăn (BF), Thời Gian T₁₀ & Chỉ Số CT", "description": "Vì sao bể khử trùng tính HRT 45 phút vẫn trượt Coliform: hiểu cơ chế chảy tắt làm tụt thời gian thực T₁₀ mất 70–90% và cách bố trí vách ngăn zích-zắc L:W ≥ 40:1.", "url": "https://watertechexplained.tech/guides/vi/chlorine-contact-tank-short-circuiting-t10-ct.html", "step": [{"@type": "HowToStep", "position": 1, "name": "Tuyệt đối không tính CT bằng HRT danh nghĩa V / Q", "text": "Tiêu chuẩn hiện đại yêu cầu dùng T₁₀ (thời gian 10% dòng nước nhanh nhất thoát ra khỏi bể: T₁₀ = HRT × BF). Một bể hình vuông không vách ngăn có BF chỉ 0,10 — tức mất trắng 90% thể tích hữu ích!"}, {"@type": "HowToStep", "position": 2, "name": "Kiểm tra lưu lượng giờ cao điểm (hoặc đỉnh xả SBR 2,1×)", "text": "Bể có HRT 45 phút ở Q_tb chỉ còn 22 phút ở giờ cao điểm 2× — nếu không vách ngăn (BF = 0,30) thì T₁₀ thực tế chỉ vỏn vẹn 6,6 phút!"}, {"@type": "HowToStep", "position": 3, "name": "Kiểm tra trộn nhanh ngay điểm châm Clo", "text": "Nhỏ giọt Javen vào góc bể khiến một nửa dòng nước đi tắt không tiếp xúc Clo. Gắn bộ trộn tĩnh trong ống (Static Mixer) hoặc đập tràn trộn nhanh ngay đầu ngăn 1."}, {"@type": "HowToStep", "position": 4, "name": "Lắp bổ sung vách ngăn zích-zắc (Mục tiêu tỷ lệ L:W ≥ 40:1)", "text": "Dựng 4–6 vách ngăn hướng dòng bằng tấm FRP/HDPE hoặc tường gạch nâng hệ số BF từ 0,25 lên 0,70 — tăng gần GẤP 3 hiệu quả khử trùng CT mà không cần xây thêm bể!"}, {"@type": "HowToStep", "position": 5, "name": "Đo Clo dư tại ĐẦU RA (Không phải đầu vào!) & Kiểm tra khử Clo dư", "text": "Giá trị C trong công thức CT là nồng độ Clo dư ở cửa ra bể tiếp xúc. Nếu nguồn tiếp nhận khắt khe Clo dư (< 0,1 mg/L), châm thêm NaHSO₃ khử Clo ngay sau máng tràn ra."}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Cẩm Nang Tiếng Việt", "item": "https://watertechexplained.tech/guides/vi/"}, {"@type": "ListItem", "position": 3, "name": "Chống Chảy Tắt Trong Bể Khử Trùng Clo: Hệ Số Vách Ngăn (BF), Thời Gian T₁₀ & Chỉ Số CT", "item": "https://watertechexplained.tech/guides/vi/chlorine-contact-tank-short-circuiting-t10-ct.html"}]}, {"@type": "FAQPage", "inLanguage": "vi", "mainEntity": [{"@type": "Question", "name": "Hệ số vách ngăn (BF) trên bể khử trùng hiện hữu được đo như thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Thông qua thử nghiệm chất đánh dấu bằng florua, liti hoặc thuốc nhuộm Rhodamine-WT: ghi nhận thời điểm T₁₀ khi 10% khối lượng chất đánh dấu thoát ra đầu ra, sau đó chia cho thời gian lưu lý thuyết V/Q."}}, {"@type": "Question", "name": "Tỷ lệ chiều dài trên chiều rộng (L:W) bao nhiêu thì đạt cấp vách ngăn ưu việt (BF = 0.70)?", "acceptedAnswer": {"@type": "Answer", "text": "Tổng chiều dài đường chảy zíc-zắc chia cho bề rộng kênh dẫn phải ≥ 40:1, kết hợp với tường phân phối đục lỗ ở cả đầu vào và đầu ra."}}, {"@type": "Question", "name": "Tiêu chuẩn California Title 22 yêu cầu giá trị CT bao nhiêu cho tái sử dụng nước không hạn chế?", "acceptedAnswer": {"@type": "Answer", "text": "Tiêu chuẩn California Title 22 yêu cầu CT ≥ 450 mg·min/L với thời gian tiếp xúc theo đỉnh phân bố (modal contact time) ≥ 90 phút (và độ đục ≤ 2 NTU) để đạt mức bất hoạt vi-rút 5-log."}}]}]}</script>
+</head>
+<body class="guides-page guides-detail" data-default-lang="vi" data-static-lang="vi" data-in-top15="0" data-chk-tpl="Đã kiểm tra {done} / {total} bước" data-i18n-prefix="../i18n/" data-guide-slug="chlorine-contact-tank-short-circuiting-t10-ct">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=vi">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 30 Cẩm Nang (Tiếng Việt)</a>
+      <a class="tb-pill" href="../../tools/vi/index.html">🧮 31 Công cụ tính</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=vi">📘 Study Pack Miễn Phí</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 Giao diện</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=vi">⚡ Bộ Dựng Sơ Đồ</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=vi">Trang chủ</a> <span aria-hidden="true">/</span>
+    <a href="index.html">Cẩm Nang Tiếng Việt</a> <span aria-hidden="true">/</span>
+    <span>KHỬ TRÙNG &amp; THỦY LỰC BỂ</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● CẨM NANG KỸ THUẬT THỰC CHIẾN · KHỬ TRÙNG &amp; THỦY LỰC BỂ</div>
+    <h1>Chống Chảy Tắt Trong Bể Khử Trùng Clo: Hệ Số Vách Ngăn (BF), Thời Gian T₁₀ &amp; Chỉ Số CT</h1>
+    <p class="hero-sub">Vì sao bể khử trùng tính HRT 45 phút vẫn trượt Coliform: hiểu cơ chế chảy tắt làm tụt thời gian thực T₁₀ mất 70–90% và cách bố trí vách ngăn zích-zắc L:W ≥ 40:1.</p>
+    <div class="guide-kpi-grid"><div class="guide-kpi"><div class="guide-kpi-lbl">Công thức chuẩn EPA</div><div class="guide-kpi-val">CT = C × (HRT × BF)</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">Chảy tắt mất 70–90%</div><div class="guide-kpi-val">BF = 0.10 – 0.30</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">Đạt chuẩn dòng đẩy</div><div class="guide-kpi-val">BF = 0.70 (L:W≥40:1)</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">HRT tối thiểu giờ đỉnh</div><div class="guide-kpi-val">≥ 30 min @ Q_peak</div></div></div>
+    <nav class="guide-toc" aria-label="Chuyển nhanh mục">
+      <a href="#sec-checklist">✅ Checklist 5 Bước</a>
+      <a href="#sec-matrix">🔎 Ma Trận Chẩn Đoán</a>
+      <a href="#sec-case">📋 Công Trình Thực Tế</a>
+      <a href="#sec-faq">❓ Câu Hỏi Thường Gặp</a>
+      <a href="../../simulations/chlorine_ct_dosing_lab.html?lang=vi">▶ Mở Mô Phỏng 60fps</a>
+    </nav>
+  </section>
+
+  <section class="content-section" id="sec-checklist">
+    <div class="checklist-head">
+      <h2 style="margin:0;">✅ Checklist 5 Bước Chẩn Đoán &amp; Khắc Phục Ngoài Trạm</h2>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span id="guide-chk-count" style="font:700 12.5px var(--mono);color:var(--ok);">0 / 5</span>
+        <button type="button" class="btn-sec" id="guide-chk-reset" style="min-height:36px;padding:5px 11px;font-size:12px;">↺ Làm lại</button>
+      </div>
+    </div>
+    <progress class="guide-prog" id="guide-chk-prog" max="5" value="0" aria-label="Tiến độ checklist hiện trường"></progress>
+    <div class="step-list"><label class="step-item" for="step-1">
+  <input class="step-chk" type="checkbox" id="step-1" />
+  <div>
+    <div class="step-title"><span class="step-num">1</span><span>Tuyệt đối không tính CT bằng HRT danh nghĩa V / Q</span></div>
+    <p class="step-desc">Tiêu chuẩn hiện đại yêu cầu dùng T₁₀ (thời gian 10% dòng nước nhanh nhất thoát ra khỏi bể: T₁₀ = HRT × BF). Một bể hình vuông không vách ngăn có BF chỉ 0,10 — tức mất trắng 90% thể tích hữu ích!</p>
+  </div>
+</label>
+<label class="step-item" for="step-2">
+  <input class="step-chk" type="checkbox" id="step-2" />
+  <div>
+    <div class="step-title"><span class="step-num">2</span><span>Kiểm tra lưu lượng giờ cao điểm (hoặc đỉnh xả SBR 2,1×)</span></div>
+    <p class="step-desc">Bể có HRT 45 phút ở Q_tb chỉ còn 22 phút ở giờ cao điểm 2× — nếu không vách ngăn (BF = 0,30) thì T₁₀ thực tế chỉ vỏn vẹn 6,6 phút!</p>
+  </div>
+</label>
+<label class="step-item" for="step-3">
+  <input class="step-chk" type="checkbox" id="step-3" />
+  <div>
+    <div class="step-title"><span class="step-num">3</span><span>Kiểm tra trộn nhanh ngay điểm châm Clo</span></div>
+    <p class="step-desc">Nhỏ giọt Javen vào góc bể khiến một nửa dòng nước đi tắt không tiếp xúc Clo. Gắn bộ trộn tĩnh trong ống (Static Mixer) hoặc đập tràn trộn nhanh ngay đầu ngăn 1.</p>
+  </div>
+</label>
+<label class="step-item" for="step-4">
+  <input class="step-chk" type="checkbox" id="step-4" />
+  <div>
+    <div class="step-title"><span class="step-num">4</span><span>Lắp bổ sung vách ngăn zích-zắc (Mục tiêu tỷ lệ L:W ≥ 40:1)</span></div>
+    <p class="step-desc">Dựng 4–6 vách ngăn hướng dòng bằng tấm FRP/HDPE hoặc tường gạch nâng hệ số BF từ 0,25 lên 0,70 — tăng gần GẤP 3 hiệu quả khử trùng CT mà không cần xây thêm bể!</p>
+  </div>
+</label>
+<label class="step-item" for="step-5">
+  <input class="step-chk" type="checkbox" id="step-5" />
+  <div>
+    <div class="step-title"><span class="step-num">5</span><span>Đo Clo dư tại ĐẦU RA (Không phải đầu vào!) &amp; Kiểm tra khử Clo dư</span></div>
+    <p class="step-desc">Giá trị C trong công thức CT là nồng độ Clo dư ở cửa ra bể tiếp xúc. Nếu nguồn tiếp nhận khắt khe Clo dư (&lt; 0,1 mg/L), châm thêm NaHSO₃ khử Clo ngay sau máng tràn ra.</p>
+  </div>
+</label></div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 Tự Tay Kéo Thanh Trượt Mô Phỏng 60fps &amp; Bấm Máy Tính Ngay</h3>
+      <p>Trực quan hóa sự cố ngay trong <strong>Lab #16: Chỉ số CT (T₁₀), Hệ số vách ngăn &amp; Châm Clo</strong> và tính số liệu thực tế tại <strong>Công cụ tính Điểm gãy Clo &amp; CT (T₁₀)</strong> — miễn phí 100%.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/chlorine_ct_dosing_lab.html?lang=vi">▶ Mở Mô Phỏng 60fps</a>
+      <a class="cta-btn gold" href="../../tools/vi/breakpoint-chlorination-ct-calculator.html">🧮 Mở Máy Tính</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=vi">📘 Study Pack Miễn Phí</a>
+    </div>
+  </section>
+
+  <section class="content-section" id="sec-matrix">
+    <h2>🔎 Bảng Tra Nhanh: Hiện Tượng → Nguyên Nhân → Cách Xử Lý</h2>
+    <div tabindex="0" role="region" aria-labelledby="diag-mat-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="diag-mat-cap">Ma trận chẩn đoán sự cố hiện trường (Chuẩn giáo trình &amp; TCVN/QCVN)</caption>
+        <thead><tr><th>Hiện tượng quan sát</th><th>Nguyên nhân gốc rễ</th><th>Biện pháp khắc phục chuẩn</th></tr></thead>
+        <tbody><tr><th>Châm Cl₂ liều cao (5 mg/L) nhưng chỉ tiêu Coliform vẫn không đạt</th><td data-label="Nguyên nhân gốc">Bể không vách ngăn bị chảy tắt nghiêm trọng (BF ≈ 0.1–0.2)</td><td data-label="Cách khắc phục">Lắp vách ngăn zíc-zắc để đạt tỷ lệ dài:rộng L:W ≥ 40:1 (BF = 0.70)</td></tr>
+<tr><th>Chỉ bị trượt chỉ tiêu vào giờ cao điểm sáng hoặc lúc bể SBR xả gạn</th><td data-label="Nguyên nhân gốc">Bể thiết kế theo Q_avg thay vì lưu lượng đỉnh Q_peak/Q_decant</td><td data-label="Cách khắc phục">Kiểm tra lại T₁₀ tại Q_peak; bổ sung bể đệm sau SBR nếu cần thiết</td></tr>
+<tr><th>Bùn lắng đọng thành đống tại các góc cua vách ngăn</th><td data-label="Nguyên nhân gốc">Vận tốc dòng chảy quá thấp (&lt; 0.05 m/s) kèm TSS sau bể lắng cao</td><td data-label="Cách khắc phục">Nạo vét các góc chết; bổ sung van xả cặn đáy; xử lý hạ TSS bể lắng</td></tr>
+<tr><th>Gây độc tính thủy sinh / dư thừa Cl₂ trong nước xả thải</th><td data-label="Nguyên nhân gốc">Châm quá liều clo để bù đắp cho thiết kế vách ngăn kém</td><td data-label="Cách khắc phục">Cải tạo vách ngăn trước, sau đó giảm liều Cl₂ hoặc bổ sung natri bisunfit khử clo dư</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3 id="sec-case">📋 Ví Dụ Xử Lý Công Trình Thực Tế</h3>
+    <div class="case-callout">Trạm XLNT 2.000 m³/ngày có bể khử trùng 50 m³ dạng hộp trống không vách (Q_đỉnh = 150 m³/h → HRT_đỉnh = 20 phút, BF = 0,20 → T₁₀ chỉ 4,0 phút) nên dù châm tới 4,0 mg/L Clo vẫn trượt Coliform. Lắp thêm 5 vách ngăn FRP zích-zắc nâng BF lên 0,70 (T₁₀ = 14,0 phút), giảm một nửa lượng Javen tiêu thụ mà đạt 100% chuẩn Coliform.</div>
+
+    <h3>⚠️ Những Sai Lầm Đắt Giá Hay Mắc Phải</h3>
+    <ul><li>Xây các ngăn zích-zắc quá rộng (tỷ lệ dài/rộng L:W &lt; 10:1) tạo xoáy quẩn lớn làm mất dòng đẩy Plug-flow!</li><li>Lấy mẫu đo Clo dư ngay đầu vào bể khử trùng thay vì cửa ra, làm phóng đại sai lệch chỉ số CT.</li></ul>
+  </section>
+
+  <section class="content-section" id="sec-faq">
+    <h2>❓ Câu Hỏi Thường Gặp (FAQ)</h2>
+    <details class="faq"><summary>Hệ số vách ngăn (BF) trên bể khử trùng hiện hữu được đo như thế nào?</summary><p>Thông qua thử nghiệm chất đánh dấu bằng florua, liti hoặc thuốc nhuộm Rhodamine-WT: ghi nhận thời điểm T₁₀ khi 10% khối lượng chất đánh dấu thoát ra đầu ra, sau đó chia cho thời gian lưu lý thuyết V/Q.</p></details>
+<details class="faq"><summary>Tỷ lệ chiều dài trên chiều rộng (L:W) bao nhiêu thì đạt cấp vách ngăn ưu việt (BF = 0.70)?</summary><p>Tổng chiều dài đường chảy zíc-zắc chia cho bề rộng kênh dẫn phải ≥ 40:1, kết hợp với tường phân phối đục lỗ ở cả đầu vào và đầu ra.</p></details>
+<details class="faq"><summary>Tiêu chuẩn California Title 22 yêu cầu giá trị CT bao nhiêu cho tái sử dụng nước không hạn chế?</summary><p>Tiêu chuẩn California Title 22 yêu cầu CT ≥ 450 mg·min/L với thời gian tiếp xúc theo đỉnh phân bố (modal contact time) ≥ 90 phút (và độ đục ≤ 2 NTU) để đạt mức bất hoạt vi-rút 5-log.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 Cẩm Nang Xử Lý Sự Cố Liên Quan</h2>
+    <div class="related-grid"><a class="rel-link" href="breakpoint-chlorination-zone-3-residual-drop.html">Vì Sao Châm Thêm Clo Lại Làm Clo Dư Tụt Xuống 0? Bản Chất Điểm Gãy 7,6:1 &amp; Đường Cong HOCl →</a>
+<a class="rel-link" href="sbr-decant-surge-cycle-troubleshooting.html">Xử Lý Sự Cố Bể SBR &amp; Bẫy Đỉnh Xả Gạn 2,1×: Tránh Trôi Bùn Và Trượt Khử Trùng →</a>
+<a class="rel-link" href="hydraulic-grade-line-hgl-backwater-flooding.html">Cách Kiểm Tra Trắc Dọc Thủy Lực Nhà Máy (HGL) &amp; Tránh Tràn Bể Khi Lưu Lượng Đỉnh →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Kho Cẩm Nang Kỹ Thuật XLNT Mở (30 Mô Phỏng · 31 Công cụ tính · 30 Cẩm nang)</span>
+    <span>
+      <a href="../../index.html?lang=vi">30 Mô Phỏng 60fps</a> ·
+      <a href="index.html">30 Cẩm Nang (VI)</a> ·
+      <a href="../index.html?lang=vi">Tất cả Cẩm nang</a> ·
+      <a href="../../tools/index.html?lang=vi">Công cụ tính</a> ·
+      <a href="../../privacy.html">Bảo mật</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../guide_ui.js?v=4"></script>
+</body>
+</html>

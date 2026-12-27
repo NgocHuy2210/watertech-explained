@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi" data-calc-lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Tính Thủy Lực Cống Tự Chảy Manning (Chảy Không Đầy), Vận Tốc Tự Làm Sạch &amp; Độ Dốc | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/vi/manning-open-channel-sewer-velocity-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/manning-open-channel-sewer-velocity-calculator.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/tools/vi/manning-open-channel-sewer-velocity-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/manning-open-channel-sewer-velocity-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/tools/ja/manning-open-channel-sewer-velocity-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/tools/zh/manning-open-channel-sewer-velocity-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/tools/ar/manning-open-channel-sewer-velocity-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/manning-open-channel-sewer-velocity-calculator.html" />
+  <meta name="description" content="Tính lưu lượng cống tròn tự chảy không đầy theo công thức Manning, bán kính thủy lực Rh, số Froude và kiểm tra vận tốc tự làm sạch ≥ 0.60 m/s chống lắng cặn &amp; ăn mòn khí H₂S." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/vi/manning-open-channel-sewer-velocity-calculator.html" />
+  <meta property="og:title" content="Tính Thủy Lực Cống Tự Chảy Manning (Chảy Không Đầy), Vận Tốc Tự Làm Sạch &amp; Độ Dốc | WaterTech Explained" />
+  <meta property="og:description" content="Tính lưu lượng cống tròn tự chảy không đầy theo công thức Manning, bán kính thủy lực Rh, số Froude và kiểm tra vận tốc tự làm sạch ≥ 0.60 m/s chống lắng cặn &amp; ăn mòn khí H₂S." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tính Thủy Lực Cống Tự Chảy Manning (Chảy Không Đầy), Vận Tốc Tự Làm Sạch &amp; Độ Dốc | WaterTech Explained" />
+  <meta name="twitter:description" content="Tính lưu lượng cống tròn tự chảy không đầy theo công thức Manning, bán kính thủy lực Rh, số Froude và kiểm tra vận tốc tự làm sạch ≥ 0.60 m/s chống lắng cặn &amp; ăn mòn khí H₂S." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=5" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "vi", "name": "Tính Thủy Lực Cống Tự Chảy Manning (Chảy Không Đầy), Vận Tốc Tự Làm Sạch & Độ Dốc", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/vi/manning-open-channel-sewer-velocity-calculator.html", "description": "Tính lưu lượng cống tròn tự chảy không đầy theo công thức Manning, bán kính thủy lực Rh, số Froude và kiểm tra vận tốc tự làm sạch ≥ 0.60 m/s chống lắng cặn & ăn mòn khí H₂S.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Công cụ Tiếng Việt", "item": "https://watertechexplained.tech/tools/vi/"}, {"@type": "ListItem", "position": 3, "name": "Tính Thủy Lực Cống Tự Chảy Manning (Chảy Không Đầy), Vận Tốc Tự Làm Sạch & Độ Dốc", "item": "https://watertechexplained.tech/tools/vi/manning-open-channel-sewer-velocity-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "vi", "mainEntity": [{"@type": "Question", "name": "Tại sao cống tròn lại tải được NHIỀU nước hơn ở độ đầy 94% so với đầy 100%?", "acceptedAnswer": {"@type": "Answer", "text": "Ở phần đỉnh hình tròn, lấp kín 6% chiều sâu cuối cùng làm tăng mạnh chu vi ướt (ma sát thành ống) trong khi gần như không tăng thêm diện tích mặt cắt, khiến bán kính thủy lực Rh giảm nhẹ."}}, {"@type": "Question", "name": "Độ dốc tối thiểu của cống thoát nước thải DN200 (8 inch) là bao nhiêu?", "acceptedAnswer": {"@type": "Answer", "text": "Thường từ 0.40% đến 0.50% (quy tắc 1/D theo hệ mét: 1/200 = 0.5%) nhằm duy trì vận tốc tự làm sạch ≥ 0.60 m/s tại lưu lượng thiết kế."}}, {"@type": "Question", "name": "Cống tiết diện hình trứng cải thiện vận tốc lưu lượng thấp bằng cách nào?", "acceptedAnswer": {"@type": "Answer", "text": "Đáy cống thu hẹp hình chữ V giúp gom dòng chảy nhỏ lúc 3 giờ sáng dâng cao hơn, tăng bán kính thủy lực và giữ vận tốc trên 0.60 m/s mà không cần đào sâu tăng độ dốc."}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="vi" data-static-lang="vi" data-in-top15="1" data-copied-msg="✓ Đã sao chép kết quả!" data-i18n-prefix="../i18n/" data-tool-slug="manning-open-channel-sewer-velocity-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=vi">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 31 Công Cụ (Tiếng Việt)</a>
+      <a class="tb-pill" href="../../guides/vi/index.html">📘 30 Cẩm nang</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=vi">🎓 Study Pack Miễn Phí</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 Giao diện</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=vi">⚡ Bộ Dựng Sơ Đồ</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=vi">Trang chủ</a> <span aria-hidden="true">/</span>
+    <a href="index.html">Công cụ Tiếng Việt</a> <span aria-hidden="true">/</span>
+    <span>THỦY LỰC CỐNG THOÁT NƯỚC</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● CÔNG CỤ TÍNH MIỄN PHÍ · THỦY LỰC CỐNG THOÁT NƯỚC</div>
+    <h1>Tính Thủy Lực Cống Tự Chảy Manning (Chảy Không Đầy), Vận Tốc Tự Làm Sạch &amp; Độ Dốc</h1>
+    <p class="hero-sub">Tính lưu lượng cống tròn tự chảy không đầy theo công thức Manning, bán kính thủy lực Rh, số Froude và kiểm tra vận tốc tự làm sạch ≥ 0.60 m/s chống lắng cặn &amp; ăn mòn khí H₂S.</p>
+    <div class="formula-banner">v = (1/n) · Rh^(2/3) · S^(1/2)  |  Q = A · v  |  Self-Cleansing v ≥ 0.60 m/s (2.0 ft/s)</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Máy tính kỹ thuật">
+    <div class="panel">
+      <h2>⚙️ Thông số đầu vào &amp; Kịch bản mẫu</h2>
+      <div class="preset-row" role="group" aria-label="Kịch bản mẫu"><button type="button" class="preset-btn active" data-preset="{&quot;diam_mm&quot;: 300, &quot;slope_pct&quot;: 0.5, &quot;n_manning&quot;: 0.013, &quot;fill_pct&quot;: 50}">Cống tự chảy DN300 (0.5% · Đầy 50%)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;diam_mm&quot;: 400, &quot;slope_pct&quot;: 0.25, &quot;n_manning&quot;: 0.013, &quot;fill_pct&quot;: 15}">Bẫy bồi lắng dòng 3 giờ sáng (Đầy 15%)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;diam_mm&quot;: 600, &quot;slope_pct&quot;: 0.35, &quot;n_manning&quot;: 0.012, &quot;fill_pct&quot;: 93}">Lưu lượng đỉnh tối đa (Đầy 93%)</button></div>
+      <form id="wt-calc-form" data-calc="manning_sewer" novalidate>
+        <fieldset class="calc-fs">
+          <legend>Nhập số liệu trạm / bài toán</legend>
+          <div class="field-grid"><div class="field"><label for="f-diam_mm">Đường kính trong cống D (mm)</label><input id="f-diam_mm" name="diam_mm" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="300" /></div>
+<div class="field"><label for="f-slope_pct">Độ dốc đáy cống S (%)</label><input id="f-slope_pct" name="slope_pct" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.5" /><span class="hint">0.5% = 0.005 m/m (5 mm mỗi mét)</span></div>
+<div class="field"><label for="f-n_manning">Hệ số nhám Manning n</label><input id="f-n_manning" name="n_manning" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.013" /><span class="hint">PVC/HDPE: 0.010–0.011 · Bê tông: 0.013</span></div>
+<div class="field"><label for="f-fill_pct">Độ đầy nước trong cống y/D (%)</label><input id="f-fill_pct" name="fill_pct" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="50" /><span class="hint">Lưu lượng cực đại xảy ra ở độ đầy 93.8%!</span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">Tính ngay</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 Sao chép kết quả</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 Kết quả tính toán &amp; Cảnh báo vận hành</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Đang tính toán…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</h3>
+      <p>Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #19: Cống hình trứng vs Cống tròn &amp; Vận tốc tự làm sạch</strong> — kèm bộ Study Pack 200 câu &amp; App Android chạy Offline 100%.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/egg_sewer_hydraulics.html?lang=vi">▶ Mở Mô Phỏng 60fps</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=vi">📘 Study Pack Miễn Phí</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</h2>
+    <p>Cống bê tông DN300 (n = 0.013) đặt dốc 0.50% chảy nửa ống (y/D = 50%) tải 34.4 L/s (2.970 m³/ngày) ở vận tốc 0.97 m/s — đạt chuẩn tự làm sạch ≥ 0.60 m/s. Nếu lưu lượng ban đêm chỉ đầy 15%, vận tốc tụt dưới 0.6 m/s gây lắng cặn!</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</caption>
+        <thead><tr><th>Thông số</th><th>Ngưỡng thiết kế</th><th>Ghi chú kỹ thuật</th></tr></thead>
+        <tbody><tr><th>Vận tốc tự làm sạch tối thiểu</th><td class="mono" data-label="Ngưỡng thiết kế">≥ 0.60 – 0.70 m/s (2.0 ft/s)</td><td data-label="Ghi chú kỹ thuật">Ngăn lắng đọng cát hữu cơ và phân hủy kỵ khí sinh H₂S</td></tr>
+<tr><th>Vận tốc mài mòn tối đa cống bê tông</th><td class="mono" data-label="Ngưỡng thiết kế">≤ 3.0 – 4.0 m/s</td><td data-label="Ghi chú kỹ thuật">Vận tốc lớn hơn gây tách khí H₂S và mài mòn đáy cống</td></tr>
+<tr><th>Độ đầy thiết kế giờ cao điểm</th><td class="mono" data-label="Ngưỡng thiết kế">50% – 75% (max 80%)</td><td data-label="Ghi chú kỹ thuật">Chừa khoảng không khí phía trên để thông hơi và dự phòng xung lưu lượng</td></tr>
+<tr><th>Hệ số nhám Manning n</th><td class="mono" data-label="Ngưỡng thiết kế">HDPE 0.011 · Concrete 0.013</td><td data-label="Ghi chú kỹ thuật">Ống kim loại gợn sóng: 0.022–0.024</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</h3>
+    <ul><li>Lầm tưởng cống chảy đầy 100% có lưu lượng lớn nhất: thực tế lưu lượng cực đại ở độ đầy 93.8% (lớn hơn 107.6% so với chảy đầy 100% do ma sát đỉnh vòm!).</li><li>Chọn đường kính cống quá lớn &#x27;cho dư&#x27; khiến mực nước ban đêm quá nông, vận tốc tụt dưới 0.6 m/s gây lắng bùn và sinh khí H₂S ăn mòn vòm cống.</li><li>Nhầm giữa độ dốc % (0.5%) và độ dốc thập phân i = 0.005 (sai lệch vận tốc gấp 10 lần!).</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ Câu hỏi kỹ thuật thường gặp (FAQ)</h2>
+    <details class="faq"><summary>Tại sao cống tròn lại tải được NHIỀU nước hơn ở độ đầy 94% so với đầy 100%?</summary><p>Ở phần đỉnh hình tròn, lấp kín 6% chiều sâu cuối cùng làm tăng mạnh chu vi ướt (ma sát thành ống) trong khi gần như không tăng thêm diện tích mặt cắt, khiến bán kính thủy lực Rh giảm nhẹ.</p></details>
+<details class="faq"><summary>Độ dốc tối thiểu của cống thoát nước thải DN200 (8 inch) là bao nhiêu?</summary><p>Thường từ 0.40% đến 0.50% (quy tắc 1/D theo hệ mét: 1/200 = 0.5%) nhằm duy trì vận tốc tự làm sạch ≥ 0.60 m/s tại lưu lượng thiết kế.</p></details>
+<details class="faq"><summary>Cống tiết diện hình trứng cải thiện vận tốc lưu lượng thấp bằng cách nào?</summary><p>Đáy cống thu hẹp hình chữ V giúp gom dòng chảy nhỏ lúc 3 giờ sáng dâng cao hơn, tăng bán kính thủy lực và giữ vận tốc trên 0.60 m/s mà không cần đào sâu tăng độ dốc.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 Công cụ tính toán liên quan</h2>
+    <div class="related-grid"><a class="rel-link" href="pipe-volume-0785d2-head-pressure-calculator.html">Tính Tiết Diện Ống (0.785 D²), Vận Tốc Chảy &amp; Quy Đổi Cột Áp (m ↔ bar ↔ PSI) →</a>
+<a class="rel-link" href="h2s-odor-control-scrubber-carbon-calculator.html">Tính Tháp Khử Mùi H₂S Than Hoạt Tính (EBCT, Tuổi Thọ Than) &amp; Tháp Hấp Thụ NaOH/Javen →</a>
+<a class="rel-link" href="grit-chamber-vortex-stokes-settling-calculator.html">Tính Vận Tốc Lắng Cát (Stokes), Đường Kính Bể Lắng Cát Xoáy Vortex &amp; Lượng Cát →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Kho Công Cụ Tính Toán Mở (30 Mô Phỏng · 31 Công cụ · 6 Ngôn ngữ)</span>
+    <span>
+      <a href="../../index.html?lang=vi">30 Mô Phỏng 60fps</a> ·
+      <a href="index.html">31 Công cụ (VI)</a> ·
+      <a href="../index.html?lang=vi">Tất cả Công cụ</a> ·
+      <a href="../../guides/vi/index.html">Cẩm nang</a> ·
+      <a href="../../privacy.html">Bảo mật</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=5"></script>
+</body>
+</html>

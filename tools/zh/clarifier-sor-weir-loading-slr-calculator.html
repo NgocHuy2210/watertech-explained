@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>二沉池表面水力负荷（SOR）、堰口负荷（WOR）与固体负荷（SLR）计算器 | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/zh/clarifier-sor-weir-loading-slr-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/clarifier-sor-weir-loading-slr-calculator.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/tools/vi/clarifier-sor-weir-loading-slr-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/clarifier-sor-weir-loading-slr-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/tools/ja/clarifier-sor-weir-loading-slr-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/tools/zh/clarifier-sor-weir-loading-slr-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/tools/ar/clarifier-sor-weir-loading-slr-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/clarifier-sor-weir-loading-slr-calculator.html" />
+  <meta name="description" content="依据 Metcalf &amp; Eddy 与 WEF MOP 8 防跑泥限值，校核圆形二沉池的表面水力负荷（SOR）、堰口负荷（WOR）及峰值固体负荷（SLR）。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/zh/clarifier-sor-weir-loading-slr-calculator.html" />
+  <meta property="og:title" content="二沉池表面水力负荷（SOR）、堰口负荷（WOR）与固体负荷（SLR）计算器 | WaterTech Explained" />
+  <meta property="og:description" content="依据 Metcalf &amp; Eddy 与 WEF MOP 8 防跑泥限值，校核圆形二沉池的表面水力负荷（SOR）、堰口负荷（WOR）及峰值固体负荷（SLR）。" />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="二沉池表面水力负荷（SOR）、堰口负荷（WOR）与固体负荷（SLR）计算器 | WaterTech Explained" />
+  <meta name="twitter:description" content="依据 Metcalf &amp; Eddy 与 WEF MOP 8 防跑泥限值，校核圆形二沉池的表面水力负荷（SOR）、堰口负荷（WOR）及峰值固体负荷（SLR）。" />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=5" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "zh", "name": "二沉池表面水力负荷（SOR）、堰口负荷（WOR）与固体负荷（SLR）计算器", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/zh/clarifier-sor-weir-loading-slr-calculator.html", "description": "依据 Metcalf & Eddy 与 WEF MOP 8 防跑泥限值，校核圆形二沉池的表面水力负荷（SOR）、堰口负荷（WOR）及峰值固体负荷（SLR）。", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "中文工艺计算器", "item": "https://watertechexplained.tech/tools/zh/"}, {"@type": "ListItem", "position": 3, "name": "二沉池表面水力负荷（SOR）、堰口负荷（WOR）与固体负荷（SLR）计算器", "item": "https://watertechexplained.tech/tools/zh/clarifier-sor-weir-loading-slr-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "zh", "mainEntity": [{"@type": "Question", "name": "为什么计算固体负荷（SLR）必须计入回流污泥（RAS），而表面水力负荷（SOR）却不计入？", "acceptedAnswer": {"@type": "Answer", "text": "因为表面水力负荷（SOR）衡量的是流向顶部出水堰的上升水流速度（只有进水流量 Q 从顶部溢流），而固体负荷（SLR）衡量的是落向池底的总固体通量（Q 与 Q_RAS 共同携带 MLSS 进入中心稳流筒）。"}}, {"@type": "Question", "name": "暴雨峰值期间导致二沉池跑泥的根本原因是什么？", "acceptedAnswer": {"@type": "Answer", "text": "峰值水力流量使上升流速 SOR 超过活性污泥絮体的沉降速度，同时骤增的固体负荷 SLR 将泥水界面顶升至出水堰区域引发跑泥。"}}, {"@type": "Question", "name": "什么时候应选择斜板沉淀池而不是圆形二沉池？", "acceptedAnswer": {"@type": "Answer", "text": "当厂区用地紧张或处理化学氢氧化物絮体时优选斜板沉淀池，其可将表面占地面积缩减 70–80%。"}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="zh" data-static-lang="zh" data-in-top15="1" data-copied-msg="✅ 已复制结果摘要" data-i18n-prefix="../i18n/" data-tool-slug="clarifier-sor-weir-loading-slr-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=zh">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 15 个中文工艺计算器</a>
+      <a class="tb-pill" href="../../guides/zh/index.html">📖 29 篇故障排查指南</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=zh">📘 免费备考资料包</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 主题</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=zh">⚡ 工艺生成器</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=zh">首页</a> <span aria-hidden="true">/</span>
+    <a href="index.html">中文工艺计算器</a> <span aria-hidden="true">/</span>
+    <span>二沉池水力设计</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● 免费在线计算器 · 二沉池水力设计</div>
+    <h1>二沉池表面水力负荷（SOR）、堰口负荷（WOR）与固体负荷（SLR）计算器</h1>
+    <p class="hero-sub">依据 Metcalf &amp; Eddy 与 WEF MOP 8 防跑泥限值，校核圆形二沉池的表面水力负荷（SOR）、堰口负荷（WOR）及峰值固体负荷（SLR）。</p>
+    <div class="formula-banner">SOR = Q ÷ A  |  SLR = Q_peak · (1 + RAS%) · MLSS ÷ A  |  WOR = Q_peak ÷ L_weir</div>
+  </section>
+
+  <section class="calc-grid" aria-label="工艺计算器">
+    <div class="panel">
+      <h2>⚙️ 设计输入参数与快捷工况</h2>
+      <div class="preset-row" role="group" aria-label="快捷工况"><button type="button" class="preset-btn active" data-preset="{&quot;flow&quot;: 1000, &quot;flow_peak&quot;: 1800, &quot;dia&quot;: 10, &quot;mlss&quot;: 3200, &quot;ras_pct&quot;: 75}">均衡 Ø10 m 二沉池（1,000 m³/d）</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 1000, &quot;flow_peak&quot;: 2200, &quot;dia&quot;: 7, &quot;mlss&quot;: 4200, &quot;ras_pct&quot;: 100}">雨季峰值跑泥陷阱（Ø7 m）</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 6000, &quot;flow_peak&quot;: 11000, &quot;dia&quot;: 24, &quot;mlss&quot;: 3000, &quot;ras_pct&quot;: 75}">大型市政 Ø24 m 二沉池（6,000 m³/d）</button></div>
+      <form id="wt-calc-form" data-calc="clarifier_sor_slr" novalidate>
+        <fieldset class="calc-fs">
+          <legend>输入水厂运行或考试计算参数</legend>
+          <div class="field-grid"><div class="field"><label for="f-flow">平均日流量 Q_avg（m³/d）</label><input id="f-flow" name="flow" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1000" /></div>
+<div class="field"><label for="f-flow_peak">最高时流量 Q_peak（m³/d）</label><input id="f-flow_peak" name="flow_peak" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1800" /></div>
+<div class="field"><label for="f-dia">二沉池直径 D（m）</label><input id="f-dia" name="dia" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="10" /></div>
+<div class="field"><label for="f-mlss">曝气池混合液 MLSS（mg/L）</label><input id="f-mlss" name="mlss" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="3200" /></div>
+<div class="field"><label for="f-ras_pct">回流污泥比 RAS（占 Q 百分比 %）</label><input id="f-ras_pct" name="ras_pct" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="75" /></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">重新计算</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 复制结果摘要</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 工程计算结果与运行诊断</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">计算中…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 60fps 实时动态观察背后物理与工艺原理</h3>
+      <p>在 <strong>实验室 #02：二沉池与活性污泥生态系统</strong> 中拖动滑块，实时观察颗粒运动、水力学与工艺响应——还可下载 100% 免费的备考资料包与 60 MB 离线 Android 应用。</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/aerotank_ecosystem.html?lang=zh">▶ 打开交互式实验室</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=zh">⚡ 全厂 CAD 与工程量清单</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=zh">📘 免费备考资料包</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 工程计算算例与设计基准</h2>
+    <p>一座 Ø10 m 圆形二沉池（A = 78.5 m²），平均流量 1,000 m³/d、峰值 1,800 m³/d，MLSS = 3,200 mg/L、回流污泥比 75%，其平均 SOR_avg = 12.7 m/d、峰值 SOR_peak = 22.9 m/d、峰值固体负荷 SLR_peak = 128 kg/m²·d，均安全低于 150–180 kg/m²·d 的泥层翻泥跑泥极限。</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">参考设计标准（Metcalf &amp; Eddy 第 5 版 / WEF MOP 8 / US EPA / AWWA / GB 50014）</caption>
+        <thead><tr><th>参数</th><th>设计范围</th><th>工程说明</th></tr></thead>
+        <tbody><tr><th>表面水力负荷（SOR）平均 / 峰值</th><td class="mono" data-label="设计范围">16–24 / ≤ 40 m³/m²·d</td><td data-label="工程说明">平均 0.65–1.0 m/h · 峰值 ≤ 1.65 m/h</td></tr>
+<tr><th>固体负荷（SLR）平均 / 峰值</th><td class="mono" data-label="设计范围">≤ 100 / ≤ 150–180 kg/m²·d</td><td data-label="工程说明">必须按 (Q + Q_RAS) × MLSS 核算！</td></tr>
+<tr><th>堰口负荷（WOR）</th><td class="mono" data-label="设计范围">≤ 125–250 m³/m·d</td><td data-label="工程说明">超标时应增设双侧内移式集水槽</td></tr>
+<tr><th>池边有效水深 SWD</th><td class="mono" data-label="设计范围">3.5 – 4.5 m</td><td data-label="工程说明">防止异重流卷起底部活性污泥</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ 现场运行与执业考试常见陷阱</h3>
+    <ul><li>在固体负荷（SLR）公式中漏算回流污泥流量 RAS：进入二沉池底部的总污泥量等于 (Q + Q_RAS) × MLSS，漏算 RAS 会将 SLR 低估 40–50%！</li><li>只校核平均流量而不校核雨季峰值流量（而二沉池污泥层翻越出水堰跑泥恰恰发生在峰值流量时刻）。</li><li>忽略池边有效水深（SWD ≥ 3.5–4.5 m），导致雨季水力冲击时缺少污泥浓缩与缓冲容积。</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ 工程常见问题解答（FAQ）</h2>
+    <details class="faq"><summary>为什么计算固体负荷（SLR）必须计入回流污泥（RAS），而表面水力负荷（SOR）却不计入？</summary><p>因为表面水力负荷（SOR）衡量的是流向顶部出水堰的上升水流速度（只有进水流量 Q 从顶部溢流），而固体负荷（SLR）衡量的是落向池底的总固体通量（Q 与 Q_RAS 共同携带 MLSS 进入中心稳流筒）。</p></details>
+<details class="faq"><summary>暴雨峰值期间导致二沉池跑泥的根本原因是什么？</summary><p>峰值水力流量使上升流速 SOR 超过活性污泥絮体的沉降速度，同时骤增的固体负荷 SLR 将泥水界面顶升至出水堰区域引发跑泥。</p></details>
+<details class="faq"><summary>什么时候应选择斜板沉淀池而不是圆形二沉池？</summary><p>当厂区用地紧张或处理化学氢氧化物絮体时优选斜板沉淀池，其可将表面占地面积缩减 70–80%。</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 相关污水处理工程计算器</h2>
+    <div class="related-grid"><a class="rel-link" href="lamella-clarifier-sor-sizing-calculator.html">60° 斜板（Lamella）沉淀池有效面积（Hazen）、表面水力负荷（SOR）与 PAC 投加计算器 →</a>
+<a class="rel-link" href="svi-fm-ratio-sludge-age-calculator.html">污泥容积指数（SVI）、F/M 负荷、污泥龄（SRT/MCRT）与活性污泥计算器 →</a>
+<a class="rel-link" href="../tank-buoyancy-uplift-safety-factor-calculator.html?lang=zh">地下混凝土水池地下水浮力 / 抗浮安全系数（FS ≥ 1.15）计算器 →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · 免费开放工程计算工作台（30 个交互式实验室 · 30 个计算器 · 6 种语言）</span>
+    <span>
+      <a href="../../index.html?lang=zh">交互式实验室首页</a> ·
+      <a href="index.html">15 计算器 (ZH)</a> ·
+      <a href="../index.html?lang=zh">全部计算器</a> ·
+      <a href="../../guides/zh/index.html">故障排查指南</a> ·
+      <a href="../../privacy.html">隐私政策</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=5"></script>
+</body>
+</html>

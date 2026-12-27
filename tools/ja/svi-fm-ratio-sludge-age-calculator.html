@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>汚泥容量指標（SVI）・F/M比・汚泥滞留時間（SRT / MCRT）・HRT 計算ツール | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/ja/svi-fm-ratio-sludge-age-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/svi-fm-ratio-sludge-age-calculator.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/tools/vi/svi-fm-ratio-sludge-age-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/svi-fm-ratio-sludge-age-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/tools/ja/svi-fm-ratio-sludge-age-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/tools/zh/svi-fm-ratio-sludge-age-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/tools/ar/svi-fm-ratio-sludge-age-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/svi-fm-ratio-sludge-age-calculator.html" />
+  <meta name="description" content="活性汚泥の汚泥容量指標（SVI）、BOD-SS負荷（F/M比）、汚泥滞留時間（SRT / MCRT）、水理学的滞留時間（HRT）を算出し、糸状性バルキングのリスクを即時診断します。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/ja/svi-fm-ratio-sludge-age-calculator.html" />
+  <meta property="og:title" content="汚泥容量指標（SVI）・F/M比・汚泥滞留時間（SRT / MCRT）・HRT 計算ツール | WaterTech Explained" />
+  <meta property="og:description" content="活性汚泥の汚泥容量指標（SVI）、BOD-SS負荷（F/M比）、汚泥滞留時間（SRT / MCRT）、水理学的滞留時間（HRT）を算出し、糸状性バルキングのリスクを即時診断します。" />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="汚泥容量指標（SVI）・F/M比・汚泥滞留時間（SRT / MCRT）・HRT 計算ツール | WaterTech Explained" />
+  <meta name="twitter:description" content="活性汚泥の汚泥容量指標（SVI）、BOD-SS負荷（F/M比）、汚泥滞留時間（SRT / MCRT）、水理学的滞留時間（HRT）を算出し、糸状性バルキングのリスクを即時診断します。" />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=5" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "ja", "name": "汚泥容量指標（SVI）・F/M比・汚泥滞留時間（SRT / MCRT）・HRT 計算ツール", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/ja/svi-fm-ratio-sludge-age-calculator.html", "description": "活性汚泥の汚泥容量指標（SVI）、BOD-SS負荷（F/M比）、汚泥滞留時間（SRT / MCRT）、水理学的滞留時間（HRT）を算出し、糸状性バルキングのリスクを即時診断します。", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "日本語計算ツール", "item": "https://watertechexplained.tech/tools/ja/"}, {"@type": "ListItem", "position": 3, "name": "汚泥容量指標（SVI）・F/M比・汚泥滞留時間（SRT / MCRT）・HRT 計算ツール", "item": "https://watertechexplained.tech/tools/ja/svi-fm-ratio-sludge-age-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "活性汚泥における良好な汚泥容量指標（SVI）の目安はいくつですか？", "acceptedAnswer": {"@type": "Answer", "text": "80〜150 mL/g が目安です。150 mL/g を超えると糸状性バルキングのリスクが高まり、70 mL/g 未満では過酸化した古いピンフロックとなり上澄水が白濁しやすくなります。"}}, {"@type": "Question", "name": "MLSS が高くなりすぎた場合、汚泥滞留時間（SRT）を安全に下げる方法は？", "acceptedAnswer": {"@type": "Answer", "text": "処理水のアンモニア性窒素を監視しながら、余剰汚泥（Q_WAS）の引抜量を1日あたり10–15%以内で段階的に増やし、硝化細菌のウォッシュアウトを防ぎます。"}}, {"@type": "Question", "name": "水理学的滞留時間（HRT）がわずか6時間なのに、なぜ汚泥滞留時間（SRT）は12日にもなるのですか？", "acceptedAnswer": {"@type": "Answer", "text": "最終沈殿池で活性汚泥を固液分離し、返送汚泥（RAS）として反応タンク（曝気槽）へ循環させることで、微生物の滞留時間（SRT）と水の滞留時間（HRT）を切り離せるためです。"}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="ja" data-static-lang="ja" data-in-top15="1" data-copied-msg="✓ サマリーをコピーしました！" data-i18n-prefix="../i18n/" data-tool-slug="svi-fm-ratio-sludge-age-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=ja">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 日本語計算ツール15選</a>
+      <a class="tb-pill" href="../../guides/ja/index.html">📘 29種の技術ガイド</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=ja">📘 無料スタディパック</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 テーマ</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=ja">⚡ プロセス設計ビルダー</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=ja">ホーム</a> <span aria-hidden="true">/</span>
+    <a href="index.html">日本語計算ツール</a> <span aria-hidden="true">/</span>
+    <span>活性汚泥プロセス制御</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● 無料オンライン計算ツール · 活性汚泥プロセス制御</div>
+    <h1>汚泥容量指標（SVI）・F/M比・汚泥滞留時間（SRT / MCRT）・HRT 計算ツール</h1>
+    <p class="hero-sub">活性汚泥の汚泥容量指標（SVI）、BOD-SS負荷（F/M比）、汚泥滞留時間（SRT / MCRT）、水理学的滞留時間（HRT）を算出し、糸状性バルキングのリスクを即時診断します。</p>
+    <div class="formula-banner">SVI = (SV30 × 1,000) / MLSS  |  F/M = (Q · BOD) / (V · MLVSS)  |  SRT = (V · MLSS) / (Q_WAS · X_RAS)</div>
+  </section>
+
+  <section class="calc-grid" aria-label="設計計算ツール">
+    <div class="panel">
+      <h2>⚙️ 設計入力値・サンプル条件</h2>
+      <div class="preset-row" role="group" aria-label="プリセット"><button type="button" class="preset-btn active" data-preset="{&quot;sv30&quot;: 360, &quot;mlss&quot;: 3000, &quot;mlvss_ratio&quot;: 0.78, &quot;flow&quot;: 1000, &quot;bod&quot;: 220, &quot;vol&quot;: 280, &quot;q_was&quot;: 14, &quot;ras_ss&quot;: 7500}">健全な標準活性汚泥法（SVI 120）</button>
+<button type="button" class="preset-btn" data-preset="{&quot;sv30&quot;: 720, &quot;mlss&quot;: 3000, &quot;mlvss_ratio&quot;: 0.8, &quot;flow&quot;: 1000, &quot;bod&quot;: 180, &quot;vol&quot;: 320, &quot;q_was&quot;: 8, &quot;ras_ss&quot;: 6500}">糸状性バルキング状態（SVI 240）</button>
+<button type="button" class="preset-btn" data-preset="{&quot;sv30&quot;: 260, &quot;mlss&quot;: 4200, &quot;mlvss_ratio&quot;: 0.72, &quot;flow&quot;: 500, &quot;bod&quot;: 200, &quot;vol&quot;: 420, &quot;q_was&quot;: 10, &quot;ras_ss&quot;: 8500}">長時間曝気法（SRT 20日）</button></div>
+      <form id="wt-calc-form" data-calc="svi_fm_srt" novalidate>
+        <fieldset class="calc-fs">
+          <legend>処理場データ／試験問題の数値を入力</legend>
+          <div class="field-grid"><div class="field"><label for="f-sv30">SV30（1Lメスシリンダー・mL/L）</label><input id="f-sv30" name="sv30" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="360" /><span class="hint">30分間静置後の沈殿汚泥体積</span></div>
+<div class="field"><label for="f-mlss">MLSS（mg/L）</label><input id="f-mlss" name="mlss" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="3000" /><span class="hint">標準活性汚泥法の目安：2,500–4,000 mg/L</span></div>
+<div class="field"><label for="f-mlvss_ratio">MLVSS / MLSS 比</label><input id="f-mlvss_ratio" name="mlvss_ratio" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.78" /><span class="hint">一般的な範囲：0.72–0.82</span></div>
+<div class="field"><label for="f-flow">流入水量 Q（m³/d）</label><input id="f-flow" name="flow" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1000" /></div>
+<div class="field"><label for="f-bod">流入 BOD₅（mg/L）</label><input id="f-bod" name="bod" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="220" /></div>
+<div class="field"><label for="f-vol">反応タンク（曝気槽）容積 V（m³）</label><input id="f-vol" name="vol" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="280" /></div>
+<div class="field"><label for="f-q_was">余剰汚泥引抜量 Q_WAS（m³/d）</label><input id="f-q_was" name="q_was" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="14" /></div>
+<div class="field"><label for="f-ras_ss">余剰汚泥 / 返送汚泥濃度（mg/L）</label><input id="f-ras_ss" name="ras_ss" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="7500" /></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">再計算する</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 計算結果サマリーをコピー</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 設計計算結果・運転診断チェック</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">計算中…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 この物理・化学挙動を60fpsのライブアニメーションで体感</h3>
+      <p>スライダーを操作して、<strong>ラボ #02：活性汚泥の生態系＆60秒トラブル復旧</strong> 内の粒子挙動・水理特性・プロセス応答をリアルタイムに確認できます。さらに100%無料のスタディパック＆60 MBオフラインAndroidアプリもダウンロード可能です。</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/aerotank_ecosystem.html?lang=ja">▶ インタラクティブラボを開く</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=ja">⚡ プラントCAD・積算（BOQ）</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=ja">📘 無料スタディパック</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 実務計算例・設計基準値</h2>
+    <p>SV30 = 360 mL/L、MLSS = 3,000 mg/L のとき、汚泥容量指標（SVI）= (360 × 1,000) / 3,000 = 120 mL/g（良好な沈降性）。Q = 1,000 m³/d、BOD₅ = 220 mg/L、V = 280 m³、MLVSS = 2,340 mg/L では、F/M = 220 / 655.2 = 0.34 kg BOD/kg MLVSS·d となります。</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">参考設計基準値（Metcalf &amp; Eddy 第5版 / WEF MOP 8 / US EPA / AWWA / JSWA）</caption>
+        <thead><tr><th>パラメータ</th><th>設計範囲</th><th>技術メモ</th></tr></thead>
+        <tbody><tr><th>最適 SVI</th><td class="mono" data-label="設計範囲">80 – 150 mL/g</td><td data-label="技術メモ">圧密なフロック、清澄な上澄水</td></tr>
+<tr><th>糸状性バルキング領域</th><td class="mono" data-label="設計範囲">&gt; 150 – 200 mL/g</td><td data-label="技術メモ">低DO、低F/M、または N/P 栄養塩不足を点検</td></tr>
+<tr><th>標準活性汚泥法（CAS）F/M比</th><td class="mono" data-label="設計範囲">0.20 – 0.40 d⁻¹</td><td data-label="技術メモ">汚泥滞留時間（SRT）5–12日、水理学的滞留時間（HRT）6–8時間</td></tr>
+<tr><th>硝化・高度処理（BNR）SRT</th><td class="mono" data-label="設計範囲">10 – 20 days</td><td data-label="技術メモ">増殖速度の遅い硝化細菌を系内に保持するために必要</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ 現場運転・資格試験でよくある落とし穴</h3>
+    <ul><li>F/M比の分母に MLVSS ではなく MLSS を使うと、算出される F/M比が実際より約20–25%過小評価されます。</li><li>水理学的滞留時間（HRT：水が反応タンク内に留まる時間）と汚泥滞留時間（SRT：返送汚泥により微生物が系内に留まる日数）の混同。</li><li>SV30 の値だけでバルキングと断定するミス：MLSS = 6,000 mg/L で SV30 = 600 mL/L なら SVI = 100 mL/g であり、高濃度なだけの正常汚泥です。</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ 技術FAQ（よくある質問）</h2>
+    <details class="faq"><summary>活性汚泥における良好な汚泥容量指標（SVI）の目安はいくつですか？</summary><p>80〜150 mL/g が目安です。150 mL/g を超えると糸状性バルキングのリスクが高まり、70 mL/g 未満では過酸化した古いピンフロックとなり上澄水が白濁しやすくなります。</p></details>
+<details class="faq"><summary>MLSS が高くなりすぎた場合、汚泥滞留時間（SRT）を安全に下げる方法は？</summary><p>処理水のアンモニア性窒素を監視しながら、余剰汚泥（Q_WAS）の引抜量を1日あたり10–15%以内で段階的に増やし、硝化細菌のウォッシュアウトを防ぎます。</p></details>
+<details class="faq"><summary>水理学的滞留時間（HRT）がわずか6時間なのに、なぜ汚泥滞留時間（SRT）は12日にもなるのですか？</summary><p>最終沈殿池で活性汚泥を固液分離し、返送汚泥（RAS）として反応タンク（曝気槽）へ循環させることで、微生物の滞留時間（SRT）と水の滞留時間（HRT）を切り離せるためです。</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 関連する下水・排水処理計算ツール</h2>
+    <div class="related-grid"><a class="rel-link" href="../bod-cod-nutrient-ratio-100-5-1-calculator.html?lang=ja">BOD₅:N:P（100:5:1）栄養塩バランス・尿素／DAP注入量＆ BOD/COD比 計算ツール →</a>
+<a class="rel-link" href="clarifier-sor-weir-loading-slr-calculator.html">最終沈殿池 水面積負荷（SOR）・越流負荷（WOR）＆ 固形物負荷（SLR）計算ツール →</a>
+<a class="rel-link" href="alkalinity-nitrification-714-calculator.html">7.14 アルカリ度（CaCO₃換算）消費・脱窒回復＆ソーダ灰注入量 計算ツール →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · 無料エンジニアリング計算ワークベンチ（30インタラクティブラボ · 30計算ツール · 多言語対応）</span>
+    <span>
+      <a href="../../index.html?lang=ja">ラボ一覧</a> ·
+      <a href="index.html">15計算ツール (JA)</a> ·
+      <a href="../index.html?lang=ja">全計算ツール</a> ·
+      <a href="../../guides/ja/index.html">現場ガイド</a> ·
+      <a href="../../privacy.html">プライバシー</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=5"></script>
+</body>
+</html>

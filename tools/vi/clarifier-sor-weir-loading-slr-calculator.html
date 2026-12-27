@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi" data-calc-lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Tính Tải Bề Mặt SOR, Tải Máng Tràn WOR &amp; Tải Bùn SLR Bể Lắng Đứng/Tròn | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/vi/clarifier-sor-weir-loading-slr-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/clarifier-sor-weir-loading-slr-calculator.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/tools/vi/clarifier-sor-weir-loading-slr-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/clarifier-sor-weir-loading-slr-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/tools/ja/clarifier-sor-weir-loading-slr-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/tools/zh/clarifier-sor-weir-loading-slr-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/tools/ar/clarifier-sor-weir-loading-slr-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/clarifier-sor-weir-loading-slr-calculator.html" />
+  <meta name="description" content="Kiểm tra tải trọng bề mặt SOR, tải máng tràn WOR và tải trọng bùn đỉnh SLR (đã bao gồm RAS) của bể lắng thứ cấp tròn theo tiêu chuẩn Metcalf &amp; Eddy &amp; TCVN 7957." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/vi/clarifier-sor-weir-loading-slr-calculator.html" />
+  <meta property="og:title" content="Tính Tải Bề Mặt SOR, Tải Máng Tràn WOR &amp; Tải Bùn SLR Bể Lắng Đứng/Tròn | WaterTech Explained" />
+  <meta property="og:description" content="Kiểm tra tải trọng bề mặt SOR, tải máng tràn WOR và tải trọng bùn đỉnh SLR (đã bao gồm RAS) của bể lắng thứ cấp tròn theo tiêu chuẩn Metcalf &amp; Eddy &amp; TCVN 7957." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tính Tải Bề Mặt SOR, Tải Máng Tràn WOR &amp; Tải Bùn SLR Bể Lắng Đứng/Tròn | WaterTech Explained" />
+  <meta name="twitter:description" content="Kiểm tra tải trọng bề mặt SOR, tải máng tràn WOR và tải trọng bùn đỉnh SLR (đã bao gồm RAS) của bể lắng thứ cấp tròn theo tiêu chuẩn Metcalf &amp; Eddy &amp; TCVN 7957." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=5" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "vi", "name": "Tính Tải Bề Mặt SOR, Tải Máng Tràn WOR & Tải Bùn SLR Bể Lắng Đứng/Tròn", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/vi/clarifier-sor-weir-loading-slr-calculator.html", "description": "Kiểm tra tải trọng bề mặt SOR, tải máng tràn WOR và tải trọng bùn đỉnh SLR (đã bao gồm RAS) của bể lắng thứ cấp tròn theo tiêu chuẩn Metcalf & Eddy & TCVN 7957.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Công cụ Tiếng Việt", "item": "https://watertechexplained.tech/tools/vi/"}, {"@type": "ListItem", "position": 3, "name": "Tính Tải Bề Mặt SOR, Tải Máng Tràn WOR & Tải Bùn SLR Bể Lắng Đứng/Tròn", "item": "https://watertechexplained.tech/tools/vi/clarifier-sor-weir-loading-slr-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "vi", "mainEntity": [{"@type": "Question", "name": "Tại sao lưu lượng RAS được cộng vào khi tính SLR nhưng KHÔNG cộng vào SOR?", "acceptedAnswer": {"@type": "Answer", "text": "Vì SOR đo vận tốc nước dâng hướng lên máng tràn đầu ra (chỉ có lưu lượng Q thoát ra phía trên), trong khi SLR đo tổng thông lượng khối chất rắn đổ xuống đáy bể lắng (cả Q + Q_RAS đều mang MLSS đi vào ống phân phối trung tâm)."}}, {"@type": "Question", "name": "Nguyên nhân nào gây trôi bùn ở bể lắng đợt 2 khi có mưa lớn?", "acceptedAnswer": {"@type": "Answer", "text": "Lưu lượng thủy lực đỉnh đẩy SOR vượt quá vận tốc lắng của bông bùn, đồng thời SLR tăng vọt đẩy bề mặt tầng bùn dâng lên sát vùng máng tràn."}}, {"@type": "Question", "name": "Khi nào nên chọn bể lắng tấm nghiêng Lamella thay cho bể lắng tròn?", "acceptedAnswer": {"@type": "Answer", "text": "Khi mặt bằng chật hẹp hoặc cần lắng bông cặn hydroxit hóa lý; các khối tấm Lamella giúp thu gọn 70–80% diện tích bề mặt."}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="vi" data-static-lang="vi" data-in-top15="1" data-copied-msg="✓ Đã sao chép kết quả!" data-i18n-prefix="../i18n/" data-tool-slug="clarifier-sor-weir-loading-slr-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=vi">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 31 Công Cụ (Tiếng Việt)</a>
+      <a class="tb-pill" href="../../guides/vi/index.html">📘 30 Cẩm nang</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=vi">🎓 Study Pack Miễn Phí</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 Giao diện</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=vi">⚡ Bộ Dựng Sơ Đồ</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=vi">Trang chủ</a> <span aria-hidden="true">/</span>
+    <a href="index.html">Công cụ Tiếng Việt</a> <span aria-hidden="true">/</span>
+    <span>THIẾT KẾ BỂ LẮNG THỨ CẤP</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● CÔNG CỤ TÍNH MIỄN PHÍ · THIẾT KẾ BỂ LẮNG THỨ CẤP</div>
+    <h1>Tính Tải Bề Mặt SOR, Tải Máng Tràn WOR &amp; Tải Bùn SLR Bể Lắng Đứng/Tròn</h1>
+    <p class="hero-sub">Kiểm tra tải trọng bề mặt SOR, tải máng tràn WOR và tải trọng bùn đỉnh SLR (đã bao gồm RAS) của bể lắng thứ cấp tròn theo tiêu chuẩn Metcalf &amp; Eddy &amp; TCVN 7957.</p>
+    <div class="formula-banner">SOR = Q ÷ A  |  SLR = Q_peak · (1 + RAS%) · MLSS ÷ A  |  WOR = Q_peak ÷ L_weir</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Máy tính kỹ thuật">
+    <div class="panel">
+      <h2>⚙️ Thông số đầu vào &amp; Kịch bản mẫu</h2>
+      <div class="preset-row" role="group" aria-label="Kịch bản mẫu"><button type="button" class="preset-btn active" data-preset="{&quot;flow&quot;: 1000, &quot;flow_peak&quot;: 1800, &quot;dia&quot;: 10, &quot;mlss&quot;: 3200, &quot;ras_pct&quot;: 75}">Bể lắng Ø10m cân bằng (1,000 m³/d)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 1000, &quot;flow_peak&quot;: 2200, &quot;dia&quot;: 7, &quot;mlss&quot;: 4200, &quot;ras_pct&quot;: 100}">Bẫy trôi bùn đỉnh mưa (Ø7m)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 6000, &quot;flow_peak&quot;: 11000, &quot;dia&quot;: 24, &quot;mlss&quot;: 3000, &quot;ras_pct&quot;: 75}">Đô thị lớn Ø24m (6,000 m³/d)</button></div>
+      <form id="wt-calc-form" data-calc="clarifier_sor_slr" novalidate>
+        <fieldset class="calc-fs">
+          <legend>Nhập số liệu trạm / bài toán</legend>
+          <div class="field-grid"><div class="field"><label for="f-flow">Lưu lượng trung bình Q_tb (m³/ngày)</label><input id="f-flow" name="flow" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1000" /></div>
+<div class="field"><label for="f-flow_peak">Lưu lượng giờ đỉnh Q_max (m³/ngày)</label><input id="f-flow_peak" name="flow_peak" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1800" /></div>
+<div class="field"><label for="f-dia">Đường kính bể lắng D (m)</label><input id="f-dia" name="dia" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="10" /></div>
+<div class="field"><label for="f-mlss">Nồng độ bùn MLSS (mg/L)</label><input id="f-mlss" name="mlss" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="3200" /></div>
+<div class="field"><label for="f-ras_pct">Tỷ lệ tuần hoàn bùn RAS (% Q)</label><input id="f-ras_pct" name="ras_pct" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="75" /></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">Tính ngay</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 Sao chép kết quả</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 Kết quả tính toán &amp; Cảnh báo vận hành</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Đang tính toán…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</h3>
+      <p>Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #02: Thủy lực bể lắng thứ cấp &amp; Bùn hoạt tính</strong> — kèm bộ Study Pack 200 câu &amp; App Android chạy Offline 100%.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/aerotank_ecosystem.html?lang=vi">▶ Mở Mô Phỏng 60fps</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=vi">📘 Study Pack Miễn Phí</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</h2>
+    <p>Bể lắng tròn đường kính D = 10 m (A = 78.5 m²) xử lý 1.000 m³/d TB / 1.800 m³/d đỉnh, MLSS 3.200 mg/L, RAS 75% đạt SOR_tb = 12.7 m/d, SOR_đỉnh = 22.9 m/d và tải bùn SLR = 128 kg/m²·d — an toàn dưới ngưỡng 150–180 kg/m²·d.</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</caption>
+        <thead><tr><th>Thông số</th><th>Ngưỡng thiết kế</th><th>Ghi chú kỹ thuật</th></tr></thead>
+        <tbody><tr><th>Tải trọng bề mặt SOR (TB / Đỉnh)</th><td class="mono" data-label="Ngưỡng thiết kế">16–24 / ≤ 40 m³/m²·d</td><td data-label="Ghi chú kỹ thuật">0.65–1.0 m/h TB · ≤ 1.65 m/h giờ cao điểm</td></tr>
+<tr><th>Tải trọng chất rắn SLR (TB / Đỉnh)</th><td class="mono" data-label="Ngưỡng thiết kế">≤ 100 / ≤ 150–180 kg/m²·d</td><td data-label="Ghi chú kỹ thuật">Bắt buộc phải tính đủ (Q + Q_RAS) × MLSS!</td></tr>
+<tr><th>Tải trọng máng tràn WOR</th><td class="mono" data-label="Ngưỡng thiết kế">≤ 125–250 m³/m·d</td><td data-label="Ghi chú kỹ thuật">Bố trí máng tràn hai bên đặt lùi vào trong nếu vượt ngưỡng</td></tr>
+<tr><th>Chiều sâu công tác thành bể SWD</th><td class="mono" data-label="Ngưỡng thiết kế">3.5 – 4.5 m</td><td data-label="Ghi chú kỹ thuật">Ngăn dòng chảy tỷ trọng cuốn bùn lắng lên máng tràn</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</h3>
+    <ul><li>Tính tải bùn SLR mà quên cộng lưu lượng bùn tuần hoàn RAS vào (Q + Q_RAS): bỏ sót RAS sẽ tính thiếu tải bùn gần một nửa!</li><li>Chỉ kiểm tra SOR theo lưu lượng trung bình ngày mà quên kiểm tra giờ cao điểm K_h = 1.8–2.2 (lúc bùn thực sự bị cuốn trôi qua máng tràn).</li><li>Chiều sâu công tác thành bể (SWD) quá nông (&lt; 3.0 m) không đủ vùng đệm giữ tầng bùn khi lưu lượng tăng đột ngột.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ Câu hỏi kỹ thuật thường gặp (FAQ)</h2>
+    <details class="faq"><summary>Tại sao lưu lượng RAS được cộng vào khi tính SLR nhưng KHÔNG cộng vào SOR?</summary><p>Vì SOR đo vận tốc nước dâng hướng lên máng tràn đầu ra (chỉ có lưu lượng Q thoát ra phía trên), trong khi SLR đo tổng thông lượng khối chất rắn đổ xuống đáy bể lắng (cả Q + Q_RAS đều mang MLSS đi vào ống phân phối trung tâm).</p></details>
+<details class="faq"><summary>Nguyên nhân nào gây trôi bùn ở bể lắng đợt 2 khi có mưa lớn?</summary><p>Lưu lượng thủy lực đỉnh đẩy SOR vượt quá vận tốc lắng của bông bùn, đồng thời SLR tăng vọt đẩy bề mặt tầng bùn dâng lên sát vùng máng tràn.</p></details>
+<details class="faq"><summary>Khi nào nên chọn bể lắng tấm nghiêng Lamella thay cho bể lắng tròn?</summary><p>Khi mặt bằng chật hẹp hoặc cần lắng bông cặn hydroxit hóa lý; các khối tấm Lamella giúp thu gọn 70–80% diện tích bề mặt.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 Công cụ tính toán liên quan</h2>
+    <div class="related-grid"><a class="rel-link" href="lamella-clarifier-sor-sizing-calculator.html">Tính Bể Lắng Tấm Nghiêng Lamella 60° (Hazen A_eff), SOR &amp; Liều PAC →</a>
+<a class="rel-link" href="svi-fm-ratio-sludge-age-calculator.html">Tính Chỉ Số Bùn SVI, Tỷ Lệ F/M, Tuổi Bùn SRT (MCRT) &amp; HRT →</a>
+<a class="rel-link" href="tank-buoyancy-uplift-safety-factor-calculator.html">Kiểm Toán Chống Đẩy Nổi Bể Ngầm Bê Tông Cốt Thép (Hệ Số FS ≥ 1.15) →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Kho Công Cụ Tính Toán Mở (30 Mô Phỏng · 31 Công cụ · 6 Ngôn ngữ)</span>
+    <span>
+      <a href="../../index.html?lang=vi">30 Mô Phỏng 60fps</a> ·
+      <a href="index.html">31 Công cụ (VI)</a> ·
+      <a href="../index.html?lang=vi">Tất cả Công cụ</a> ·
+      <a href="../../guides/vi/index.html">Cẩm nang</a> ·
+      <a href="../../privacy.html">Bảo mật</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=5"></script>
+</body>
+</html>

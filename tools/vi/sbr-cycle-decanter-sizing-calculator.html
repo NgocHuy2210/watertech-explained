@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi" data-calc-lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Tính Thể Tích Bể SBR, Chu Kỳ Mẻ (Fill/React/Settle/Decant) &amp; Lưu Lượng Decanter | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/vi/sbr-cycle-decanter-sizing-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/sbr-cycle-decanter-sizing-calculator.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/tools/vi/sbr-cycle-decanter-sizing-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/sbr-cycle-decanter-sizing-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/tools/ja/sbr-cycle-decanter-sizing-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/tools/zh/sbr-cycle-decanter-sizing-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/tools/ar/sbr-cycle-decanter-sizing-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/sbr-cycle-decanter-sizing-calculator.html" />
+  <meta name="description" content="Tính thể tích bể phản ứng theo mẻ SBR, tỷ lệ nạp nước, lớp đệm nước trong an toàn phía trên mặt bùn lắng theo SVI và lưu lượng thiết bị thu nước Decanter." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/vi/sbr-cycle-decanter-sizing-calculator.html" />
+  <meta property="og:title" content="Tính Thể Tích Bể SBR, Chu Kỳ Mẻ (Fill/React/Settle/Decant) &amp; Lưu Lượng Decanter | WaterTech Explained" />
+  <meta property="og:description" content="Tính thể tích bể phản ứng theo mẻ SBR, tỷ lệ nạp nước, lớp đệm nước trong an toàn phía trên mặt bùn lắng theo SVI và lưu lượng thiết bị thu nước Decanter." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tính Thể Tích Bể SBR, Chu Kỳ Mẻ (Fill/React/Settle/Decant) &amp; Lưu Lượng Decanter | WaterTech Explained" />
+  <meta name="twitter:description" content="Tính thể tích bể phản ứng theo mẻ SBR, tỷ lệ nạp nước, lớp đệm nước trong an toàn phía trên mặt bùn lắng theo SVI và lưu lượng thiết bị thu nước Decanter." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=5" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "vi", "name": "Tính Thể Tích Bể SBR, Chu Kỳ Mẻ (Fill/React/Settle/Decant) & Lưu Lượng Decanter", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/vi/sbr-cycle-decanter-sizing-calculator.html", "description": "Tính thể tích bể phản ứng theo mẻ SBR, tỷ lệ nạp nước, lớp đệm nước trong an toàn phía trên mặt bùn lắng theo SVI và lưu lượng thiết bị thu nước Decanter.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Công cụ Tiếng Việt", "item": "https://watertechexplained.tech/tools/vi/"}, {"@type": "ListItem", "position": 3, "name": "Tính Thể Tích Bể SBR, Chu Kỳ Mẻ (Fill/React/Settle/Decant) & Lưu Lượng Decanter", "item": "https://watertechexplained.tech/tools/vi/sbr-cycle-decanter-sizing-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "vi", "mainEntity": [{"@type": "Question", "name": "Tại sao lưu lượng xả của decanter lại cao hơn rất nhiều so với lưu lượng trung bình của trạm?", "acceptedAnswer": {"@type": "Answer", "text": "Vì toàn bộ thể tích nước tích lũy trong một mẻ 6 giờ phải được rút ra chỉ trong 45–60 phút của pha Rút nước (Decant), tạo ra xung lưu lượng thủy lực gấp 3×–5× cho các công trình phía sau."}}, {"@type": "Question", "name": "Trạm xử lý SBR có cần bể lắng đợt 2 hay bơm tuần hoàn RAS không?", "acceptedAnswer": {"@type": "Answer", "text": "Không — quá trình phản ứng sinh học và lắng tĩnh diễn ra trong cùng một bể, phân tách theo thời gian thay vì không gian, nên loại bỏ hoàn toàn bể lắng riêng và cụm bơm RAS."}}, {"@type": "Question", "name": "Chiều sâu lớp nước trong đệm tối thiểu bao nhiêu để tránh cuốn trôi bùn khi rút nước?", "acceptedAnswer": {"@type": "Answer", "text": "Cần duy trì tối thiểu 0.60 m (2 ft) lớp nước trong giữa cao trình cửa hút decanter ở mực nước thấp nhất và mặt trên tầng bùn đã lắng ứng với giá trị SVI thiết kế."}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="vi" data-static-lang="vi" data-in-top15="1" data-copied-msg="✓ Đã sao chép kết quả!" data-i18n-prefix="../i18n/" data-tool-slug="sbr-cycle-decanter-sizing-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=vi">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 31 Công Cụ (Tiếng Việt)</a>
+      <a class="tb-pill" href="../../guides/vi/index.html">📘 30 Cẩm nang</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=vi">🎓 Study Pack Miễn Phí</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 Giao diện</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=vi">⚡ Bộ Dựng Sơ Đồ</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=vi">Trang chủ</a> <span aria-hidden="true">/</span>
+    <a href="index.html">Công cụ Tiếng Việt</a> <span aria-hidden="true">/</span>
+    <span>THIẾT KẾ BỂ MẺ SBR</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● CÔNG CỤ TÍNH MIỄN PHÍ · THIẾT KẾ BỂ MẺ SBR</div>
+    <h1>Tính Thể Tích Bể SBR, Chu Kỳ Mẻ (Fill/React/Settle/Decant) &amp; Lưu Lượng Decanter</h1>
+    <p class="hero-sub">Tính thể tích bể phản ứng theo mẻ SBR, tỷ lệ nạp nước, lớp đệm nước trong an toàn phía trên mặt bùn lắng theo SVI và lưu lượng thiết bị thu nước Decanter.</p>
+    <div class="formula-banner">V_fill = Q / (N · Cycles/d)  |  V_tank = V_fill / FillRatio  |  Q_decant = V_fill / t_decant</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Máy tính kỹ thuật">
+    <div class="panel">
+      <h2>⚙️ Thông số đầu vào &amp; Kịch bản mẫu</h2>
+      <div class="preset-row" role="group" aria-label="Kịch bản mẫu"><button type="button" class="preset-btn active" data-preset="{&quot;flow&quot;: 500, &quot;n_tanks&quot;: 2, &quot;cycle_h&quot;: 6, &quot;decant_h&quot;: 1.0, &quot;mlss&quot;: 3500, &quot;svi&quot;: 120, &quot;fill_ratio&quot;: 0.35, &quot;depth&quot;: 4.5}">SBR 2 bể 500 m³/d (Chu kỳ 6h)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 500, &quot;n_tanks&quot;: 2, &quot;cycle_h&quot;: 6, &quot;decant_h&quot;: 1.0, &quot;mlss&quot;: 4200, &quot;svi&quot;: 190, &quot;fill_ratio&quot;: 0.45, &quot;depth&quot;: 4.5}">Rủi ro SVI cao trương nở (SVI 190)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 2000, &quot;n_tanks&quot;: 3, &quot;cycle_h&quot;: 4, &quot;decant_h&quot;: 0.75, &quot;mlss&quot;: 3200, &quot;svi&quot;: 110, &quot;fill_ratio&quot;: 0.3, &quot;depth&quot;: 5.0}">Đô thị 3 bể 2,000 m³/d (4h)</button></div>
+      <form id="wt-calc-form" data-calc="sbr_sizing" novalidate>
+        <fieldset class="calc-fs">
+          <legend>Nhập số liệu trạm / bài toán</legend>
+          <div class="field-grid"><div class="field"><label for="f-flow">Lưu lượng ngày Q (m³/ngày)</label><input id="f-flow" name="flow" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="500" /></div>
+<div class="field"><label for="f-n_tanks">Số bể SBR song song</label><input id="f-n_tanks" name="n_tanks" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="2" /></div>
+<div class="field"><label for="f-cycle_h">Thời gian 1 chu kỳ mẻ (giờ)</label><input id="f-cycle_h" name="cycle_h" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="6" /><span class="hint">Thường 4, 6 hoặc 8 giờ</span></div>
+<div class="field"><label for="f-decant_h">Thời gian xả nước Decant (giờ)</label><input id="f-decant_h" name="decant_h" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1.0" /></div>
+<div class="field"><label for="f-mlss">Nồng độ MLSS mực nước cao (mg/L)</label><input id="f-mlss" name="mlss" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="3500" /></div>
+<div class="field"><label for="f-svi">Chỉ số bùn thiết kế SVI (mL/g)</label><input id="f-svi" name="svi" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="120" /><span class="hint">Nên lấy 120–150 mL/g để dự phòng</span></div>
+<div class="field"><label for="f-fill_ratio">Tỷ lệ nạp nước (V_fill / V_tank)</label><input id="f-fill_ratio" name="fill_ratio" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.35" /><span class="hint">Dải an toàn: 0.25–0.40</span></div>
+<div class="field"><label for="f-depth">Chiều sâu mực nước tối đa H (m)</label><input id="f-depth" name="depth" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="4.5" /></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">Tính ngay</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 Sao chép kết quả</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 Kết quả tính toán &amp; Cảnh báo vận hành</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Đang tính toán…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</h3>
+      <p>Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #29: Bể Mẻ SBR 5 Pha &amp; Đỉnh Xả Decanter</strong> — kèm bộ Study Pack 200 câu &amp; App Android chạy Offline 100%.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/sbr_cycle_lab.html?lang=vi">▶ Mở Mô Phỏng 60fps</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=vi">📘 Study Pack Miễn Phí</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</h2>
+    <p>Với 500 m³/ngày chia 2 bể SBR chạy chu kỳ 6 giờ (4 mẻ/ngày/bể), mỗi mẻ nạp 62.5 m³. Ở tỷ lệ nạp 0.35, mỗi bể cần 179 m³; xả trong 1 giờ yêu cầu Decanter và bể khử trùng sau đó chịu được đỉnh 62.5 m³/h.</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</caption>
+        <thead><tr><th>Thông số</th><th>Ngưỡng thiết kế</th><th>Ghi chú kỹ thuật</th></tr></thead>
+        <tbody><tr><th>Tỷ lệ nạp nước (V_fill / V_tot)</th><td class="mono" data-label="Ngưỡng thiết kế">0.25 – 0.40</td><td data-label="Ghi chú kỹ thuật">Tỷ lệ cao giúp giảm thể tích bể nhưng dễ cuốn trôi lớp bùn lắng</td></tr>
+<tr><th>Lớp nước trong đệm an toàn khi rút nước</th><td class="mono" data-label="Ngưỡng thiết kế">≥ 0.60 m (2.0 ft)</td><td data-label="Ghi chú kỹ thuật">Khoảng hở đứng giữa cửa thu decanter mực thấp nhất và mặt tầng bùn</td></tr>
+<tr><th>Phân bổ chu kỳ chuẩn 4–6 h</th><td class="mono" data-label="Ngưỡng thiết kế">50% React · 25% Settle</td><td data-label="Ghi chú kỹ thuật">15–20% Rút nước (Decant) + 5–10% Chờ / Xả bùn dư WAS</td></tr>
+<tr><th>Quy tắc tính công trình phía sau</th><td class="mono" data-label="Ngưỡng thiết kế">Q_design = Q_decanter</td><td data-label="Ghi chú kỹ thuật">Luôn tính bể khử trùng clo/UV/lọc theo lưu lượng xả đỉnh của decanter</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</h3>
+    <ul><li>Thiết kế bể khử trùng/lọc sau SBR theo lưu lượng trung bình thay vì lưu lượng đỉnh lúc xả Decanter (thường gấp 3–4 lần lưu lượng trung bình!).</li><li>Quên kiểm tra chiều cao lớp đệm nước trong tối thiểu ≥ 0.6 m trên mặt bùn lắng ở kịch bản SVI xấu (150–180 mL/g).</li><li>Chỉ làm 1 bể SBR nhưng không có bể điều hòa đủ lớn để chứa nước trong lúc bể đang lắng và xả.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ Câu hỏi kỹ thuật thường gặp (FAQ)</h2>
+    <details class="faq"><summary>Tại sao lưu lượng xả của decanter lại cao hơn rất nhiều so với lưu lượng trung bình của trạm?</summary><p>Vì toàn bộ thể tích nước tích lũy trong một mẻ 6 giờ phải được rút ra chỉ trong 45–60 phút của pha Rút nước (Decant), tạo ra xung lưu lượng thủy lực gấp 3×–5× cho các công trình phía sau.</p></details>
+<details class="faq"><summary>Trạm xử lý SBR có cần bể lắng đợt 2 hay bơm tuần hoàn RAS không?</summary><p>Không — quá trình phản ứng sinh học và lắng tĩnh diễn ra trong cùng một bể, phân tách theo thời gian thay vì không gian, nên loại bỏ hoàn toàn bể lắng riêng và cụm bơm RAS.</p></details>
+<details class="faq"><summary>Chiều sâu lớp nước trong đệm tối thiểu bao nhiêu để tránh cuốn trôi bùn khi rút nước?</summary><p>Cần duy trì tối thiểu 0.60 m (2 ft) lớp nước trong giữa cao trình cửa hút decanter ở mực nước thấp nhất và mặt trên tầng bùn đã lắng ứng với giá trị SVI thiết kế.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 Công cụ tính toán liên quan</h2>
+    <div class="related-grid"><a class="rel-link" href="svi-fm-ratio-sludge-age-calculator.html">Tính Chỉ Số Bùn SVI, Tỷ Lệ F/M, Tuổi Bùn SRT (MCRT) &amp; HRT →</a>
+<a class="rel-link" href="equalization-basin-volume-mixing-calculator.html">Tính Thể Tích Bể Điều Hòa (EQ), Cắt Đỉnh Lưu Lượng &amp; Lưu Lượng Khí Sục Khuấy Trộn →</a>
+<a class="rel-link" href="blower-aeration-sotr-kw-calculator.html">Tính Lưu Lượng Máy Thổi Khí (Nm³/h), AOTR/SOTR &amp; Công Suất Điện (kW) →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Kho Công Cụ Tính Toán Mở (30 Mô Phỏng · 31 Công cụ · 6 Ngôn ngữ)</span>
+    <span>
+      <a href="../../index.html?lang=vi">30 Mô Phỏng 60fps</a> ·
+      <a href="index.html">31 Công cụ (VI)</a> ·
+      <a href="../index.html?lang=vi">Tất cả Công cụ</a> ·
+      <a href="../../guides/vi/index.html">Cẩm nang</a> ·
+      <a href="../../privacy.html">Bảo mật</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=5"></script>
+</body>
+</html>

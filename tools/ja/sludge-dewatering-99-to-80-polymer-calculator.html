@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>汚泥脱水の減容計算（含水率 99% → 80% のパラドックス）＆ 高分子凝集剤注入量 計算ツール | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/ja/sludge-dewatering-99-to-80-polymer-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/sludge-dewatering-99-to-80-polymer-calculator.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/tools/vi/sludge-dewatering-99-to-80-polymer-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/sludge-dewatering-99-to-80-polymer-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/tools/ja/sludge-dewatering-99-to-80-polymer-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/tools/zh/sludge-dewatering-99-to-80-polymer-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/tools/ar/sludge-dewatering-99-to-80-polymer-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/sludge-dewatering-99-to-80-polymer-calculator.html" />
+  <meta name="description" content="脱水ケーキの厳密な減容倍率（V₂ = V₁ × %DS₁/%DS₂）、乾燥固形物重量、ベルトプレス脱水機・遠心脱水機の高分子凝集剤（ポリマー）必要量（kg/tDS）、脱離液返流量、および処分費を算定します。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/ja/sludge-dewatering-99-to-80-polymer-calculator.html" />
+  <meta property="og:title" content="汚泥脱水の減容計算（含水率 99% → 80% のパラドックス）＆ 高分子凝集剤注入量 計算ツール | WaterTech Explained" />
+  <meta property="og:description" content="脱水ケーキの厳密な減容倍率（V₂ = V₁ × %DS₁/%DS₂）、乾燥固形物重量、ベルトプレス脱水機・遠心脱水機の高分子凝集剤（ポリマー）必要量（kg/tDS）、脱離液返流量、および処分費を算定します。" />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="汚泥脱水の減容計算（含水率 99% → 80% のパラドックス）＆ 高分子凝集剤注入量 計算ツール | WaterTech Explained" />
+  <meta name="twitter:description" content="脱水ケーキの厳密な減容倍率（V₂ = V₁ × %DS₁/%DS₂）、乾燥固形物重量、ベルトプレス脱水機・遠心脱水機の高分子凝集剤（ポリマー）必要量（kg/tDS）、脱離液返流量、および処分費を算定します。" />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=5" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "ja", "name": "汚泥脱水の減容計算（含水率 99% → 80% のパラドックス）＆ 高分子凝集剤注入量 計算ツール", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/ja/sludge-dewatering-99-to-80-polymer-calculator.html", "description": "脱水ケーキの厳密な減容倍率（V₂ = V₁ × %DS₁/%DS₂）、乾燥固形物重量、ベルトプレス脱水機・遠心脱水機の高分子凝集剤（ポリマー）必要量（kg/tDS）、脱離液返流量、および処分費を算定します。", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "日本語計算ツール", "item": "https://watertechexplained.tech/tools/ja/"}, {"@type": "ListItem", "position": 3, "name": "汚泥脱水の減容計算（含水率 99% → 80% のパラドックス）＆ 高分子凝集剤注入量 計算ツール", "item": "https://watertechexplained.tech/tools/ja/sludge-dewatering-99-to-80-polymer-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "なぜ含水率 99% から 80% に下げると汚泥体積が 20分の1 になるのですか？", "acceptedAnswer": {"@type": "Answer", "text": "乾燥固形物（DS）の質量は一定だからです。1% DS では 1トンの固形物に 99トンの水が伴い計 100トンになりますが、20% DS では同じ 1トンの固形物に水が 4トンしか伴わないため計 5トン（1/20！）になります。"}}, {"@type": "Question", "name": "ベルトプレス脱水機の高分子凝集剤（ポリマー）消費量は通常どの程度ですか？", "acceptedAnswer": {"@type": "Answer", "text": "一般に乾燥固形物 1トンあたり有効成分 4〜8 kg（8–16 lb/dry ton）程度であり、ビーカー凝集試験や毛管吸引時間（CST）試験で最適値を決定します。"}}, {"@type": "Question", "name": "脱水機から絞り出された脱離液（ろ液・分離液）はどう処理されますか？", "acceptedAnswer": {"@type": "Answer", "text": "水処理の沈砂池や流量調整槽へ返流されます。嫌気性消化汚泥の場合、この返流水（サイドストリーム）が処理場全体のアンモニア負荷の 15–25% を占めることがあります。"}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="ja" data-static-lang="ja" data-in-top15="1" data-copied-msg="✓ サマリーをコピーしました！" data-i18n-prefix="../i18n/" data-tool-slug="sludge-dewatering-99-to-80-polymer-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=ja">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 日本語計算ツール15選</a>
+      <a class="tb-pill" href="../../guides/ja/index.html">📘 29種の技術ガイド</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=ja">📘 無料スタディパック</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 テーマ</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=ja">⚡ プロセス設計ビルダー</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=ja">ホーム</a> <span aria-hidden="true">/</span>
+    <a href="index.html">日本語計算ツール</a> <span aria-hidden="true">/</span>
+    <span>汚泥脱水・運転コスト（OPEX）</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● 無料オンライン計算ツール · 汚泥脱水・運転コスト（OPEX）</div>
+    <h1>汚泥脱水の減容計算（含水率 99% → 80% のパラドックス）＆ 高分子凝集剤注入量 計算ツール</h1>
+    <p class="hero-sub">脱水ケーキの厳密な減容倍率（V₂ = V₁ × %DS₁/%DS₂）、乾燥固形物重量、ベルトプレス脱水機・遠心脱水機の高分子凝集剤（ポリマー）必要量（kg/tDS）、脱離液返流量、および処分費を算定します。</p>
+    <div class="formula-banner">V₂ = V₁ × (%DS₁ ÷ %DS₂)  |  Dry Solids (tDS/d) = V₁ × %DS₁  |  Polymer = tDS × Dose (kg/tDS)</div>
+  </section>
+
+  <section class="calc-grid" aria-label="設計計算ツール">
+    <div class="panel">
+      <h2>⚙️ 設計入力値・サンプル条件</h2>
+      <div class="preset-row" role="group" aria-label="プリセット"><button type="button" class="preset-btn active" data-preset="{&quot;vol_in&quot;: 100, &quot;ds_in&quot;: 1.0, &quot;ds_out&quot;: 20.0, &quot;poly_dose&quot;: 6.5, &quot;haul_cost&quot;: 65}">1% 余剰汚泥 → 20% ベルトプレス（1/20減容！）</button>
+<button type="button" class="preset-btn" data-preset="{&quot;vol_in&quot;: 40, &quot;ds_in&quot;: 3.0, &quot;ds_out&quot;: 26.0, &quot;poly_dose&quot;: 8.5, &quot;haul_cost&quot;: 65}">3% 濃縮汚泥 → 26% 遠心脱水機</button>
+<button type="button" class="preset-btn" data-preset="{&quot;vol_in&quot;: 100, &quot;ds_in&quot;: 1.0, &quot;ds_out&quot;: 16.0, &quot;poly_dose&quot;: 16.0, &quot;haul_cost&quot;: 65}">ポリマー過剰注入の罠（16 kg/tDS）</button></div>
+      <form id="wt-calc-form" data-calc="sludge_dewatering" novalidate>
+        <fieldset class="calc-fs">
+          <legend>処理場データ／試験問題の数値を入力</legend>
+          <div class="field-grid"><div class="field"><label for="f-vol_in">供給液状汚泥量（m³/d）</label><input id="f-vol_in" name="vol_in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="100" /></div>
+<div class="field"><label for="f-ds_in">供給汚泥 固形物濃度（% DS）</label><input id="f-ds_in" name="ds_in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1.0" /><span class="hint">余剰汚泥 ≈ 0.8–1.2% · 濃縮汚泥 ≈ 2.5–4.0%</span></div>
+<div class="field"><label for="f-ds_out">脱水ケーキ 固形物濃度（% DS）</label><input id="f-ds_out" name="ds_out" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="20.0" /><span class="hint">ベルトプレス 16–22% · 遠心 20–28% · フィルタプレス 30–40%</span></div>
+<div class="field"><label for="f-poly_dose">カチオン系高分子凝集剤添加率（kg / tDS）</label><input id="f-poly_dose" name="poly_dose" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="6.5" /><span class="hint">標準最適範囲：4–10 kg/tDS</span></div>
+<div class="field"><label for="f-haul_cost">脱水ケーキ運搬・処分単価（$ / 湿トン）</label><input id="f-haul_cost" name="haul_cost" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="65" /></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">再計算する</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 計算結果サマリーをコピー</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 設計計算結果・運転診断チェック</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">計算中…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 この物理・化学挙動を60fpsのライブアニメーションで体感</h3>
+      <p>スライダーを操作して、<strong>ラボ #09：含水率 99%→80% 汚泥脱水パラドックスの物理</strong> 内の粒子挙動・水理特性・プロセス応答をリアルタイムに確認できます。さらに100%無料のスタディパック＆60 MBオフラインAndroidアプリもダウンロード可能です。</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/sludge_dewatering_lab.html?lang=ja">▶ インタラクティブラボを開く</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=ja">⚡ プラントCAD・積算（BOQ）</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=ja">📘 無料スタディパック</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 実務計算例・設計基準値</h2>
+    <p>含水率 99%（固形物 1% = 1,000 kg DS/d）の汚泥 100 m³/d を含水率 80%（固形物 20% DS）へ脱水すると、体積は 19% 減ではなく「20分の1（20× 減容）」になり、100 m³ がわずか 5.0 湿トン/日まで縮小します！</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">参考設計基準値（Metcalf &amp; Eddy 第5版 / WEF MOP 8 / US EPA / AWWA / JSWA）</caption>
+        <thead><tr><th>パラメータ</th><th>設計範囲</th><th>技術メモ</th></tr></thead>
+        <tbody><tr><th>重力濃縮槽</th><td class="mono" data-label="設計範囲">2.5% – 4.5% DS</td><td data-label="技術メモ">機械脱水前に余剰汚泥容積を 3–4分の1へ減容</td></tr>
+<tr><th>ベルトプレス脱水機 / スクリュープレス</th><td class="mono" data-label="設計範囲">16% – 22% DS</td><td data-label="技術メモ">低電力原単位 · カチオン系ポリマー 4–8 kg/tDS</td></tr>
+<tr><th>デカンタ型遠心脱水機</th><td class="mono" data-label="設計範囲">20% – 28% DS</td><td data-label="技術メモ">密閉・臭気対策に優れる · ポリマー 7–12 kg/tDS</td></tr>
+<tr><th>圧搾フィルタプレス</th><td class="mono" data-label="設計範囲">30% – 42% DS</td><td data-label="技術メモ">金属水酸化物系産業汚泥で最高レベルの低含水率</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ 現場運転・資格試験でよくある落とし穴</h3>
+    <ul><li>含水率 99% → 80% で汚泥体積が 19% しか減らないと錯覚するミス：体積は固形物濃度比（%DS₂ / %DS₁ = 20 / 1 = 20倍減容！）で決まります。</li><li>カチオン系ポリマーを 12–15 kg/tDS 超まで過剰添加すると、フロックが粘着化してろ布目詰まりやサイドリーク（ケーキのはみ出し）を引き起こします。</li><li>絞り出された 95 m³/d の高アンモニア・高リン脱離液（ろ液）が水処理系統の最初へ返流される負荷の見落とし。</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ 技術FAQ（よくある質問）</h2>
+    <details class="faq"><summary>なぜ含水率 99% から 80% に下げると汚泥体積が 20分の1 になるのですか？</summary><p>乾燥固形物（DS）の質量は一定だからです。1% DS では 1トンの固形物に 99トンの水が伴い計 100トンになりますが、20% DS では同じ 1トンの固形物に水が 4トンしか伴わないため計 5トン（1/20！）になります。</p></details>
+<details class="faq"><summary>ベルトプレス脱水機の高分子凝集剤（ポリマー）消費量は通常どの程度ですか？</summary><p>一般に乾燥固形物 1トンあたり有効成分 4〜8 kg（8–16 lb/dry ton）程度であり、ビーカー凝集試験や毛管吸引時間（CST）試験で最適値を決定します。</p></details>
+<details class="faq"><summary>脱水機から絞り出された脱離液（ろ液・分離液）はどう処理されますか？</summary><p>水処理の沈砂池や流量調整槽へ返流されます。嫌気性消化汚泥の場合、この返流水（サイドストリーム）が処理場全体のアンモニア負荷の 15–25% を占めることがあります。</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 関連する下水・排水処理計算ツール</h2>
+    <div class="related-grid"><a class="rel-link" href="anaerobic-digester-vs-reduction-biogas-calculator.html">嫌気性消化槽 容積・Van Kleeck 有機物分解率（VSR）＆ 加温熱収支 計算ツール →</a>
+<a class="rel-link" href="svi-fm-ratio-sludge-age-calculator.html">汚泥容量指標（SVI）・F/M比・汚泥滞留時間（SRT / MCRT）・HRT 計算ツール →</a>
+<a class="rel-link" href="../chemical-phosphorus-removal-alum-ferric-calculator.html?lang=ja">化学的リン除去（塩化第二鉄 FeCl₃ / 硫酸バンド）モル比＆化学汚泥量 計算ツール →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · 無料エンジニアリング計算ワークベンチ（30インタラクティブラボ · 30計算ツール · 多言語対応）</span>
+    <span>
+      <a href="../../index.html?lang=ja">ラボ一覧</a> ·
+      <a href="index.html">15計算ツール (JA)</a> ·
+      <a href="../index.html?lang=ja">全計算ツール</a> ·
+      <a href="../../guides/ja/index.html">現場ガイド</a> ·
+      <a href="../../privacy.html">プライバシー</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=5"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>حاسبة مؤشر حجم الحمأة (SVI) ونسبة F/M وعمر الحمأة (SRT / MCRT) والحمأة المنشطة | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/ar/svi-fm-ratio-sludge-age-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/svi-fm-ratio-sludge-age-calculator.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/tools/vi/svi-fm-ratio-sludge-age-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/svi-fm-ratio-sludge-age-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/tools/ja/svi-fm-ratio-sludge-age-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/tools/zh/svi-fm-ratio-sludge-age-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/tools/ar/svi-fm-ratio-sludge-age-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/svi-fm-ratio-sludge-age-calculator.html" />
+  <meta name="description" content="احسب مؤشر حجم الحمأة (SVI) ونسبة الغذاء إلى الكائنات الدقيقة (F/M) وعمر الحمأة (SRT/MCRT) وزمن المكوث الهيدروليكي (HRT) مع تنبيهات فورية لانتفاخ الحمأة الخيطي." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/ar/svi-fm-ratio-sludge-age-calculator.html" />
+  <meta property="og:title" content="حاسبة مؤشر حجم الحمأة (SVI) ونسبة F/M وعمر الحمأة (SRT / MCRT) والحمأة المنشطة | WaterTech Explained" />
+  <meta property="og:description" content="احسب مؤشر حجم الحمأة (SVI) ونسبة الغذاء إلى الكائنات الدقيقة (F/M) وعمر الحمأة (SRT/MCRT) وزمن المكوث الهيدروليكي (HRT) مع تنبيهات فورية لانتفاخ الحمأة الخيطي." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="حاسبة مؤشر حجم الحمأة (SVI) ونسبة F/M وعمر الحمأة (SRT / MCRT) والحمأة المنشطة | WaterTech Explained" />
+  <meta name="twitter:description" content="احسب مؤشر حجم الحمأة (SVI) ونسبة الغذاء إلى الكائنات الدقيقة (F/M) وعمر الحمأة (SRT/MCRT) وزمن المكوث الهيدروليكي (HRT) مع تنبيهات فورية لانتفاخ الحمأة الخيطي." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=5" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "ar", "name": "حاسبة مؤشر حجم الحمأة (SVI) ونسبة F/M وعمر الحمأة (SRT / MCRT) والحمأة المنشطة", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/ar/svi-fm-ratio-sludge-age-calculator.html", "description": "احسب مؤشر حجم الحمأة (SVI) ونسبة الغذاء إلى الكائنات الدقيقة (F/M) وعمر الحمأة (SRT/MCRT) وزمن المكوث الهيدروليكي (HRT) مع تنبيهات فورية لانتفاخ الحمأة الخيطي.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "حاسبات عربية", "item": "https://watertechexplained.tech/tools/ar/"}, {"@type": "ListItem", "position": 3, "name": "حاسبة مؤشر حجم الحمأة (SVI) ونسبة F/M وعمر الحمأة (SRT / MCRT) والحمأة المنشطة", "item": "https://watertechexplained.tech/tools/ar/svi-fm-ratio-sludge-age-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "ar", "mainEntity": [{"@type": "Question", "name": "ما القيمة الجيدة لمؤشر حجم الحمأة (SVI) في الحمأة المنشطة؟", "acceptedAnswer": {"@type": "Answer", "text": "تتراوح بين 80 و 150 mL/g. تجاوز 150 mL/g يشير إلى خطر انتفاخ الحمأة الخيطي؛ أما الانخفاض عن 70 mL/g فيشير إلى حمأة قديمة مفرطة الأكسدة (pin-floc) تترك مياهاً عكرة."}}, {"@type": "Question", "name": "كيف تخفض عمر الحمأة (SRT) عند ارتفاع MLSS أكثر من اللازم؟", "acceptedAnswer": {"@type": "Answer", "text": "زد معدل ضخ الحمأة الفائضة (Q_WAS) تدريجياً (بما لا يتجاوز 10–15% يومياً) مع مراقبة الأمونيا الخارجة حتى لا تجرف بكتيريا النترجة."}}, {"@type": "Question", "name": "لماذا يمكن أن يكون عمر الحمأة (SRT) 12 يوماً بينما زمن المكوث الهيدروليكي (HRT) 6 ساعات فقط؟", "acceptedAnswer": {"@type": "Answer", "text": "لأن حوض الترسيب الثانوي يحتجز البكتيريا ويعيد ضخها إلى حوض التهوية عبر الحمأة المعادة (RAS)، مما يفصل زمن بقاء المواد الصلبة (SRT) عن زمن بقاء السائل (HRT)."}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="ar" data-static-lang="ar" data-in-top15="1" data-copied-msg="✓ تم نسخ الملخص!" data-i18n-prefix="../i18n/" data-tool-slug="svi-fm-ratio-sludge-age-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=ar">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 15 حاسبة بالعربية</a>
+      <a class="tb-pill" href="../../guides/ar/index.html">📖 29 دليلاً فنياً</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=ar">📘 حزمة الدراسة المجانية</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 المظهر</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=ar">⚡ منشئ العمليات</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=ar">الرئيسية</a> <span aria-hidden="true">/</span>
+    <a href="index.html">حاسبات عربية</a> <span aria-hidden="true">/</span>
+    <span>التحكم في الحمأة المنشطة</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● حاسبة هندسية مجانية · التحكم في الحمأة المنشطة</div>
+    <h1>حاسبة مؤشر حجم الحمأة (SVI) ونسبة F/M وعمر الحمأة (SRT / MCRT) والحمأة المنشطة</h1>
+    <p class="hero-sub">احسب مؤشر حجم الحمأة (SVI) ونسبة الغذاء إلى الكائنات الدقيقة (F/M) وعمر الحمأة (SRT/MCRT) وزمن المكوث الهيدروليكي (HRT) مع تنبيهات فورية لانتفاخ الحمأة الخيطي.</p>
+    <div class="formula-banner">SVI = (SV30 × 1,000) / MLSS  |  F/M = (Q · BOD) / (V · MLVSS)  |  SRT = (V · MLSS) / (Q_WAS · X_RAS)</div>
+  </section>
+
+  <section class="calc-grid" aria-label="حاسبة هندسية">
+    <div class="panel">
+      <h2>⚙️ المدخلات التصميمية والسيناريوهات السريعة</h2>
+      <div class="preset-row" role="group" aria-label="سيناريوهات جاهزة"><button type="button" class="preset-btn active" data-preset="{&quot;sv30&quot;: 360, &quot;mlss&quot;: 3000, &quot;mlvss_ratio&quot;: 0.78, &quot;flow&quot;: 1000, &quot;bod&quot;: 220, &quot;vol&quot;: 280, &quot;q_was&quot;: 14, &quot;ras_ss&quot;: 7500}">محطة CAS سليمة (SVI 120)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;sv30&quot;: 720, &quot;mlss&quot;: 3000, &quot;mlvss_ratio&quot;: 0.8, &quot;flow&quot;: 1000, &quot;bod&quot;: 180, &quot;vol&quot;: 320, &quot;q_was&quot;: 8, &quot;ras_ss&quot;: 6500}">انتفاخ خيطي للحمأة (SVI 240)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;sv30&quot;: 260, &quot;mlss&quot;: 4200, &quot;mlvss_ratio&quot;: 0.72, &quot;flow&quot;: 500, &quot;bod&quot;: 200, &quot;vol&quot;: 420, &quot;q_was&quot;: 10, &quot;ras_ss&quot;: 8500}">تهوية ممتدة (SRT 20d)</button></div>
+      <form id="wt-calc-form" data-calc="svi_fm_srt" novalidate>
+        <fieldset class="calc-fs">
+          <legend>أدخل قيم المحطة أو المسألة</legend>
+          <div class="field-grid"><div class="field"><label for="f-sv30">حجم الحمأة المترسبة SV30 (mL/L في مخبار 1L)</label><input id="f-sv30" name="sv30" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="360" /><span class="hint">حجم الحمأة المترسبة بعد 30 min</span></div>
+<div class="field"><label for="f-mlss">تركيز المواد الصلبة العالقة MLSS (mg/L)</label><input id="f-mlss" name="mlss" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="3000" /><span class="hint">النطاق القياسي لـ CAS: 2,500–4,000 mg/L</span></div>
+<div class="field"><label for="f-mlvss_ratio">نسبة MLVSS / MLSS</label><input id="f-mlvss_ratio" name="mlvss_ratio" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.78" /><span class="hint">عادةً بين 0.72–0.82</span></div>
+<div class="field"><label for="f-flow">التدفق الداخل Q (m³/d)</label><input id="f-flow" name="flow" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1000" /></div>
+<div class="field"><label for="f-bod">تركيز BOD₅ الداخل (mg/L)</label><input id="f-bod" name="bod" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="220" /></div>
+<div class="field"><label for="f-vol">حجم حوض التهوية V (m³)</label><input id="f-vol" name="vol" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="280" /></div>
+<div class="field"><label for="f-q_was">معدل تصريف الحمأة الفائضة Q_WAS (m³/d)</label><input id="f-q_was" name="q_was" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="14" /></div>
+<div class="field"><label for="f-ras_ss">تركيز المواد الصلبة في الحمأة الفائضة (WAS) / الحمأة المعادة (RAS) (mg/L)</label><input id="f-ras_ss" name="ras_ss" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="7500" /></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">إعادة الحساب</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 نسخ ملخص النتائج</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 المخرجات الهندسية والفحص التشخيصي</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">جارٍ الحساب…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 شاهد هذه الفيزياء نفسها في محاكاة حية بسرعة 60fps</h3>
+      <p>اسحب أشرطة التحكم وشاهد الجسيمات والهيدروليكا واستجابة العملية مباشرة داخل <strong>المختبر #02: منظومة الحمأة المنشطة وإنقاذ التشغيل في 60s</strong> — بالإضافة إلى تنزيل حزمة الدراسة المجانية 100% وتطبيق Android يعمل دون إنترنت (60 MB).</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/aerotank_ecosystem.html?lang=ar">▶ افتح المختبر التفاعلي</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=ar">⚡ مخطط المحطة الكامل CAD و BOQ</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=ar">📘 حزمة الدراسة المجانية</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 مثال هندسي محلول والمعايير التصميمية المرجعية</h2>
+    <p>عند SV30 = 360 mL/L و MLSS = 3,000 mg/L، يكون مؤشر حجم الحمأة (SVI) = (360 × 1,000) / 3,000 = 120 mL/g (ترسيب سليم). وعند Q = 1,000 m³/d و BOD₅ = 220 mg/L و V = 280 m³ و MLVSS = 2,340 mg/L: تكون نسبة F/M = 220 / 655.2 = 0.34 kg BOD/kg MLVSS·d.</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">معايير التصميم المرجعية (Metcalf &amp; Eddy 5th Ed / WEF MOP 8 / US EPA / AWWA)</caption>
+        <thead><tr><th>المعامل</th><th>النطاق التصميمي</th><th>ملاحظة هندسية</th></tr></thead>
+        <tbody><tr><th>مؤشر حجم الحمأة (SVI) المثالي</th><td class="mono" data-label="النطاق التصميمي">80 – 150 mL/g</td><td data-label="ملاحظة هندسية">ندف متماسكة ومياه رائقة صافية</td></tr>
+<tr><th>انتفاخ الحمأة الخيطي</th><td class="mono" data-label="النطاق التصميمي">&gt; 150 – 200 mL/g</td><td data-label="ملاحظة هندسية">افحص انخفاض DO أو انخفاض F/M أو نقص N/P</td></tr>
+<tr><th>نسبة F/M في CAS التقليدي</th><td class="mono" data-label="النطاق التصميمي">0.20 – 0.40 d⁻¹</td><td data-label="ملاحظة هندسية">عمر الحمأة (SRT) 5–12 يوماً، وزمن المكوث الهيدروليكي (HRT) 6–8 h</td></tr>
+<tr><th>عمر الحمأة (SRT) للنترجة / BNR</th><td class="mono" data-label="النطاق التصميمي">10 – 20 days</td><td data-label="ملاحظة هندسية">ضروري للاحتفاظ ببكتيريا النترجة بطيئة النمو</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ الأخطاء الشائعة في التشغيل الميداني واختبارات الترخيص</h3>
+    <ul><li>استخدام MLSS بدلاً من MLVSS في مقام نسبة F/M يخفض القيمة المحسوبة لـ F/M بشكل مضلل بنحو 20–25%.</li><li>الخلط بين زمن المكوث الهيدروليكي (HRT) (الساعات التي تقضيها المياه في الحوض) وعمر الحمأة (SRT) (الأيام التي تبقى فيها البكتيريا في النظام عبر إعادة الحمأة المعادة (RAS)).</li><li>ارتفاع SV30 وحده لا يثبت وجود انتفاخ خيطي: قيمة SV30 = 600 mL/L عند MLSS = 6,000 mg/L تعطي SVI = 100 mL/g (حمأة مركّزة طبيعية!).</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ الأسئلة الهندسية الشائعة</h2>
+    <details class="faq"><summary>ما القيمة الجيدة لمؤشر حجم الحمأة (SVI) في الحمأة المنشطة؟</summary><p>تتراوح بين 80 و 150 mL/g. تجاوز 150 mL/g يشير إلى خطر انتفاخ الحمأة الخيطي؛ أما الانخفاض عن 70 mL/g فيشير إلى حمأة قديمة مفرطة الأكسدة (pin-floc) تترك مياهاً عكرة.</p></details>
+<details class="faq"><summary>كيف تخفض عمر الحمأة (SRT) عند ارتفاع MLSS أكثر من اللازم؟</summary><p>زد معدل ضخ الحمأة الفائضة (Q_WAS) تدريجياً (بما لا يتجاوز 10–15% يومياً) مع مراقبة الأمونيا الخارجة حتى لا تجرف بكتيريا النترجة.</p></details>
+<details class="faq"><summary>لماذا يمكن أن يكون عمر الحمأة (SRT) 12 يوماً بينما زمن المكوث الهيدروليكي (HRT) 6 ساعات فقط؟</summary><p>لأن حوض الترسيب الثانوي يحتجز البكتيريا ويعيد ضخها إلى حوض التهوية عبر الحمأة المعادة (RAS)، مما يفصل زمن بقاء المواد الصلبة (SRT) عن زمن بقاء السائل (HRT).</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 حاسبات هندسة معالجة مياه الصرف ذات الصلة</h2>
+    <div class="related-grid"><a class="rel-link" href="../bod-cod-nutrient-ratio-100-5-1-calculator.html?lang=ar">حاسبة توازن المغذيات BOD₅:N:P (100:5:1) وجرعة اليوريا/DAP ونسبة BOD/COD →</a>
+<a class="rel-link" href="clarifier-sor-weir-loading-slr-calculator.html">حاسبة الحمل الهيدروليكي السطحي (SOR) وحمل الهدار (WOR) وحمل المواد الصلبة (SLR) لحوض الترسيب الثانوي →</a>
+<a class="rel-link" href="alkalinity-nitrification-714-calculator.html">حاسبة استهلاك القلوية (7.14) واسترداد إزالة النيتروجين وجرعات رماد الصودا →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · منصة هندسية مجانية مفتوحة (30 مختبراً تفاعلياً · 30 حاسبة · 6 لغات)</span>
+    <span>
+      <a href="../../index.html?lang=ar">30 مختبراً تفاعلياً</a> ·
+      <a href="index.html">15 حاسبة (AR)</a> ·
+      <a href="../index.html?lang=ar">جميع الحاسبات</a> ·
+      <a href="../../guides/ar/index.html">الأدلة الفنية</a> ·
+      <a href="../../privacy.html">الخصوصية</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=5"></script>
+</body>
+</html>

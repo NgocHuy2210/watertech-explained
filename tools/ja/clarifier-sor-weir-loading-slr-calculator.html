@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>最終沈殿池 水面積負荷（SOR）・越流負荷（WOR）＆ 固形物負荷（SLR）計算ツール | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/ja/clarifier-sor-weir-loading-slr-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/clarifier-sor-weir-loading-slr-calculator.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/tools/vi/clarifier-sor-weir-loading-slr-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/clarifier-sor-weir-loading-slr-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/tools/ja/clarifier-sor-weir-loading-slr-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/tools/zh/clarifier-sor-weir-loading-slr-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/tools/ar/clarifier-sor-weir-loading-slr-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/clarifier-sor-weir-loading-slr-calculator.html" />
+  <meta name="description" content="円形最終沈殿池の水面積負荷（SOR）、越流負荷（WOR）、および時間最大固形物負荷（SLR）を Metcalf &amp; Eddy・WEF MOP 8 の汚泥流出限界値に対して照査します。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/ja/clarifier-sor-weir-loading-slr-calculator.html" />
+  <meta property="og:title" content="最終沈殿池 水面積負荷（SOR）・越流負荷（WOR）＆ 固形物負荷（SLR）計算ツール | WaterTech Explained" />
+  <meta property="og:description" content="円形最終沈殿池の水面積負荷（SOR）、越流負荷（WOR）、および時間最大固形物負荷（SLR）を Metcalf &amp; Eddy・WEF MOP 8 の汚泥流出限界値に対して照査します。" />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="最終沈殿池 水面積負荷（SOR）・越流負荷（WOR）＆ 固形物負荷（SLR）計算ツール | WaterTech Explained" />
+  <meta name="twitter:description" content="円形最終沈殿池の水面積負荷（SOR）、越流負荷（WOR）、および時間最大固形物負荷（SLR）を Metcalf &amp; Eddy・WEF MOP 8 の汚泥流出限界値に対して照査します。" />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=5" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "ja", "name": "最終沈殿池 水面積負荷（SOR）・越流負荷（WOR）＆ 固形物負荷（SLR）計算ツール", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/ja/clarifier-sor-weir-loading-slr-calculator.html", "description": "円形最終沈殿池の水面積負荷（SOR）、越流負荷（WOR）、および時間最大固形物負荷（SLR）を Metcalf & Eddy・WEF MOP 8 の汚泥流出限界値に対して照査します。", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "日本語計算ツール", "item": "https://watertechexplained.tech/tools/ja/"}, {"@type": "ListItem", "position": 3, "name": "最終沈殿池 水面積負荷（SOR）・越流負荷（WOR）＆ 固形物負荷（SLR）計算ツール", "item": "https://watertechexplained.tech/tools/ja/clarifier-sor-weir-loading-slr-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "なぜ返送汚泥（RAS）は固形物負荷（SLR）には含め、水面積負荷（SOR）には含めないのですか？", "acceptedAnswer": {"@type": "Answer", "text": "SOR は越流堰へ向かう上向流速（上部から流出するのは流入水量 Q のみ）を表す一方、SLR は池底へ沈降する全固形物フラックス（流入水量 Q と返送汚泥 Q_RAS の両方が MLSS をフィードウェルへ運ぶ）を表すためです。"}}, {"@type": "Question", "name": "雨天増水時に最終沈殿池から汚泥が流出（キャリーオーバー）する原因は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "ピーク水量により水面積負荷（SOR）が汚泥の界面沈降速度を上回り、同時に上昇した固形物負荷（SLR）が汚泥界面を越流堰付近まで押し上げるためです。"}}, {"@type": "Question", "name": "円形最終沈殿池ではなく傾斜板（ラメラ）沈殿池を選ぶべきケースは？", "acceptedAnswer": {"@type": "Answer", "text": "敷地面積に厳しい制約がある場合や化学凝集水酸化物フロックの分離に適しており、傾斜板パックにより水面積を 70–80% 削減できます。"}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="ja" data-static-lang="ja" data-in-top15="1" data-copied-msg="✓ サマリーをコピーしました！" data-i18n-prefix="../i18n/" data-tool-slug="clarifier-sor-weir-loading-slr-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=ja">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 日本語計算ツール15選</a>
+      <a class="tb-pill" href="../../guides/ja/index.html">📘 29種の技術ガイド</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=ja">📘 無料スタディパック</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 テーマ</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=ja">⚡ プロセス設計ビルダー</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=ja">ホーム</a> <span aria-hidden="true">/</span>
+    <a href="index.html">日本語計算ツール</a> <span aria-hidden="true">/</span>
+    <span>最終沈殿池水理設計</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● 無料オンライン計算ツール · 最終沈殿池水理設計</div>
+    <h1>最終沈殿池 水面積負荷（SOR）・越流負荷（WOR）＆ 固形物負荷（SLR）計算ツール</h1>
+    <p class="hero-sub">円形最終沈殿池の水面積負荷（SOR）、越流負荷（WOR）、および時間最大固形物負荷（SLR）を Metcalf &amp; Eddy・WEF MOP 8 の汚泥流出限界値に対して照査します。</p>
+    <div class="formula-banner">SOR = Q ÷ A  |  SLR = Q_peak · (1 + RAS%) · MLSS ÷ A  |  WOR = Q_peak ÷ L_weir</div>
+  </section>
+
+  <section class="calc-grid" aria-label="設計計算ツール">
+    <div class="panel">
+      <h2>⚙️ 設計入力値・サンプル条件</h2>
+      <div class="preset-row" role="group" aria-label="プリセット"><button type="button" class="preset-btn active" data-preset="{&quot;flow&quot;: 1000, &quot;flow_peak&quot;: 1800, &quot;dia&quot;: 10, &quot;mlss&quot;: 3200, &quot;ras_pct&quot;: 75}">標準バランス Ø10m 最終沈殿池（1,000 m³/d）</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 1000, &quot;flow_peak&quot;: 2200, &quot;dia&quot;: 7, &quot;mlss&quot;: 4200, &quot;ras_pct&quot;: 100}">雨天ピーク流出リスク（Ø7m）</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 6000, &quot;flow_peak&quot;: 11000, &quot;dia&quot;: 24, &quot;mlss&quot;: 3000, &quot;ras_pct&quot;: 75}">大型都市下水 Ø24m（6,000 m³/d）</button></div>
+      <form id="wt-calc-form" data-calc="clarifier_sor_slr" novalidate>
+        <fieldset class="calc-fs">
+          <legend>処理場データ／試験問題の数値を入力</legend>
+          <div class="field-grid"><div class="field"><label for="f-flow">日平均流入水量 Q_avg（m³/d）</label><input id="f-flow" name="flow" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1000" /></div>
+<div class="field"><label for="f-flow_peak">時間最大流入水量 Q_peak（m³/d）</label><input id="f-flow_peak" name="flow_peak" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1800" /></div>
+<div class="field"><label for="f-dia">最終沈殿池直径 D（m）</label><input id="f-dia" name="dia" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="10" /></div>
+<div class="field"><label for="f-mlss">反応タンク（曝気槽）MLSS（mg/L）</label><input id="f-mlss" name="mlss" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="3200" /></div>
+<div class="field"><label for="f-ras_pct">返送汚泥率（対流入水量 Q・%）</label><input id="f-ras_pct" name="ras_pct" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="75" /></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">再計算する</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 計算結果サマリーをコピー</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 設計計算結果・運転診断チェック</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">計算中…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 この物理・化学挙動を60fpsのライブアニメーションで体感</h3>
+      <p>スライダーを操作して、<strong>ラボ #02：最終沈殿池＆活性汚泥生態系シミュレーター</strong> 内の粒子挙動・水理特性・プロセス応答をリアルタイムに確認できます。さらに100%無料のスタディパック＆60 MBオフラインAndroidアプリもダウンロード可能です。</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/aerotank_ecosystem.html?lang=ja">▶ インタラクティブラボを開く</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=ja">⚡ プラントCAD・積算（BOQ）</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=ja">📘 無料スタディパック</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 実務計算例・設計基準値</h2>
+    <p>直径 Ø10 m（面積 A = 78.5 m²）の最終沈殿池で日平均 1,000 m³/d・時間最大 1,800 m³/d、MLSS = 3,200 mg/L、返送汚泥率 75% の場合、SOR_avg = 12.7 m/d、SOR_peak = 22.9 m/d、SLR_peak = 128 kg/m²·d となり、汚泥界面流出限界（150–180 kg/m²·d）を余裕をもってクリアします。</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">参考設計基準値（Metcalf &amp; Eddy 第5版 / WEF MOP 8 / US EPA / AWWA / JSWA）</caption>
+        <thead><tr><th>パラメータ</th><th>設計範囲</th><th>技術メモ</th></tr></thead>
+        <tbody><tr><th>水面積負荷（SOR）平均 / 最大</th><td class="mono" data-label="設計範囲">16–24 / ≤ 40 m³/m²·d</td><td data-label="技術メモ">平均 0.65–1.0 m/h · 時間最大 ≤ 1.65 m/h</td></tr>
+<tr><th>固形物負荷（SLR）平均 / 最大</th><td class="mono" data-label="設計範囲">≤ 100 / ≤ 150–180 kg/m²·d</td><td data-label="技術メモ">必ず (Q + Q_RAS) × MLSS で算定すること！</td></tr>
+<tr><th>越流負荷（WOR）</th><td class="mono" data-label="設計範囲">≤ 125–250 m³/m·d</td><td data-label="技術メモ">超過時は内側両面越流トラフ（インボードロンダー）を追加</td></tr>
+<tr><th>側壁有効水深（SWD）</th><td class="mono" data-label="設計範囲">3.5 – 4.5 m</td><td data-label="技術メモ">密度流による汚泥巻上げを防止</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ 現場運転・資格試験でよくある落とし穴</h3>
+    <ul><li>固形物負荷（SLR）の式から返送汚泥（RAS）流量を抜かすミス：最終沈殿池へ入る全固形物は (Q + Q_RAS) × MLSS であり、RAS を省くと SLR を 40–50% も過小評価します。</li><li>日平均水量のみで照査し、実際に汚泥界面が越流堰から流出する雨天時・時間最大流量を確認しないミス。</li><li>ピーク流入時に濃縮汚泥界面を貯留するための有効水深（SWD ≥ 3.5–4.5 m）の不足。</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ 技術FAQ（よくある質問）</h2>
+    <details class="faq"><summary>なぜ返送汚泥（RAS）は固形物負荷（SLR）には含め、水面積負荷（SOR）には含めないのですか？</summary><p>SOR は越流堰へ向かう上向流速（上部から流出するのは流入水量 Q のみ）を表す一方、SLR は池底へ沈降する全固形物フラックス（流入水量 Q と返送汚泥 Q_RAS の両方が MLSS をフィードウェルへ運ぶ）を表すためです。</p></details>
+<details class="faq"><summary>雨天増水時に最終沈殿池から汚泥が流出（キャリーオーバー）する原因は何ですか？</summary><p>ピーク水量により水面積負荷（SOR）が汚泥の界面沈降速度を上回り、同時に上昇した固形物負荷（SLR）が汚泥界面を越流堰付近まで押し上げるためです。</p></details>
+<details class="faq"><summary>円形最終沈殿池ではなく傾斜板（ラメラ）沈殿池を選ぶべきケースは？</summary><p>敷地面積に厳しい制約がある場合や化学凝集水酸化物フロックの分離に適しており、傾斜板パックにより水面積を 70–80% 削減できます。</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 関連する下水・排水処理計算ツール</h2>
+    <div class="related-grid"><a class="rel-link" href="lamella-clarifier-sor-sizing-calculator.html">60°傾斜板沈殿池（ラメラ）有効面積（Hazen）・水面積負荷（SOR）＆ PAC注入量 計算ツール →</a>
+<a class="rel-link" href="svi-fm-ratio-sludge-age-calculator.html">汚泥容量指標（SVI）・F/M比・汚泥滞留時間（SRT / MCRT）・HRT 計算ツール →</a>
+<a class="rel-link" href="../tank-buoyancy-uplift-safety-factor-calculator.html?lang=ja">地下コンクリート水槽の揚圧力による浮上安全率（FS ≥ 1.15）計算ツール →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · 無料エンジニアリング計算ワークベンチ（30インタラクティブラボ · 30計算ツール · 多言語対応）</span>
+    <span>
+      <a href="../../index.html?lang=ja">ラボ一覧</a> ·
+      <a href="index.html">15計算ツール (JA)</a> ·
+      <a href="../index.html?lang=ja">全計算ツール</a> ·
+      <a href="../../guides/ja/index.html">現場ガイド</a> ·
+      <a href="../../privacy.html">プライバシー</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=5"></script>
+</body>
+</html>

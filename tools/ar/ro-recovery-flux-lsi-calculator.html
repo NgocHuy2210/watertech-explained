@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>حاسبة استرداد التناضح العكسي (RO) والتدفق (LMH/GFD) وطرد الأملاح ومؤشر لانجلييه (LSI) للترسبات الكلسية | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/ar/ro-recovery-flux-lsi-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/ro-recovery-flux-lsi-calculator.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/tools/vi/ro-recovery-flux-lsi-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/ro-recovery-flux-lsi-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/tools/ja/ro-recovery-flux-lsi-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/tools/zh/ro-recovery-flux-lsi-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/tools/ar/ro-recovery-flux-lsi-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/ro-recovery-flux-lsi-calculator.html" />
+  <meta name="description" content="احسب نسبة استرداد التناضح العكسي (RO) %، ومعامل التركيز (CF)، وتدفق الغشاء (LMH و GFD)، ونسبة طرد الأملاح %، وخطر الترسبات الكلسية عبر مؤشر لانجلييه (LSI) في مياه التغذية والرجيع الملحي." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/ar/ro-recovery-flux-lsi-calculator.html" />
+  <meta property="og:title" content="حاسبة استرداد التناضح العكسي (RO) والتدفق (LMH/GFD) وطرد الأملاح ومؤشر لانجلييه (LSI) للترسبات الكلسية | WaterTech Explained" />
+  <meta property="og:description" content="احسب نسبة استرداد التناضح العكسي (RO) %، ومعامل التركيز (CF)، وتدفق الغشاء (LMH و GFD)، ونسبة طرد الأملاح %، وخطر الترسبات الكلسية عبر مؤشر لانجلييه (LSI) في مياه التغذية والرجيع الملحي." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="حاسبة استرداد التناضح العكسي (RO) والتدفق (LMH/GFD) وطرد الأملاح ومؤشر لانجلييه (LSI) للترسبات الكلسية | WaterTech Explained" />
+  <meta name="twitter:description" content="احسب نسبة استرداد التناضح العكسي (RO) %، ومعامل التركيز (CF)، وتدفق الغشاء (LMH و GFD)، ونسبة طرد الأملاح %، وخطر الترسبات الكلسية عبر مؤشر لانجلييه (LSI) في مياه التغذية والرجيع الملحي." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=5" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "ar", "name": "حاسبة استرداد التناضح العكسي (RO) والتدفق (LMH/GFD) وطرد الأملاح ومؤشر لانجلييه (LSI) للترسبات الكلسية", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/ar/ro-recovery-flux-lsi-calculator.html", "description": "احسب نسبة استرداد التناضح العكسي (RO) %، ومعامل التركيز (CF)، وتدفق الغشاء (LMH و GFD)، ونسبة طرد الأملاح %، وخطر الترسبات الكلسية عبر مؤشر لانجلييه (LSI) في مياه التغذية والرجيع الملحي.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "حاسبات عربية", "item": "https://watertechexplained.tech/tools/ar/"}, {"@type": "ListItem", "position": 3, "name": "حاسبة استرداد التناضح العكسي (RO) والتدفق (LMH/GFD) وطرد الأملاح ومؤشر لانجلييه (LSI) للترسبات الكلسية", "item": "https://watertechexplained.tech/tools/ar/ro-recovery-flux-lsi-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "ar", "mainEntity": [{"@type": "Question", "name": "ماذا يعني مؤشر لانجلييه (LSI) الموجب مقابل السالب؟", "acceptedAnswer": {"@type": "Answer", "text": "LSI > 0 يعني أن المياه فوق مشبعة بكربونات الكالسيوم وتميل لتكوين الترسبات الكلسية؛ أما LSI < 0 فيعني أن المياه دون الإشباع وتسبب تآكلاً للخرسانة والأنابيب المعدنية."}}, {"@type": "Question", "name": "كم عدد عناصر أغشية RO مقاس 8040 المطلوبة لإنتاج 30 m³/h؟", "acceptedAnswer": {"@type": "Answer", "text": "يوفر كل عنصر 8040 مساحة تقارب ~37.2 m² (400 ft²). وعند تدفق آمن لإعادة الاستخدام يبلغ 18 LMH، تحتاج إلى 30,000 / 18 = 1,667 m² → نحو ~45 عنصراً (مثل مصفوفة 2:1 بأوعية تضم 6 عناصر)."}}, {"@type": "Question", "name": "كيف تؤثر نسبة الاسترداد على تركيز الرجيع الملحي؟", "acceptedAnswer": {"@type": "Answer", "text": "بشكل غير خطي وفق CF = 1 / (1 − R): القفز من 75% إلى 90% استرداد يرفع أملاح الرجيع من 4× إلى 10×!"}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="ar" data-static-lang="ar" data-in-top15="1" data-copied-msg="✓ تم نسخ الملخص!" data-i18n-prefix="../i18n/" data-tool-slug="ro-recovery-flux-lsi-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=ar">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 15 حاسبة بالعربية</a>
+      <a class="tb-pill" href="../../guides/ar/index.html">📖 29 دليلاً فنياً</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=ar">📘 حزمة الدراسة المجانية</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 المظهر</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=ar">⚡ منشئ العمليات</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=ar">الرئيسية</a> <span aria-hidden="true">/</span>
+    <a href="index.html">حاسبات عربية</a> <span aria-hidden="true">/</span>
+    <span>الأغشية وإعادة استخدام المياه</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● حاسبة هندسية مجانية · الأغشية وإعادة استخدام المياه</div>
+    <h1>حاسبة استرداد التناضح العكسي (RO) والتدفق (LMH/GFD) وطرد الأملاح ومؤشر لانجلييه (LSI) للترسبات الكلسية</h1>
+    <p class="hero-sub">احسب نسبة استرداد التناضح العكسي (RO) %، ومعامل التركيز (CF)، وتدفق الغشاء (LMH و GFD)، ونسبة طرد الأملاح %، وخطر الترسبات الكلسية عبر مؤشر لانجلييه (LSI) في مياه التغذية والرجيع الملحي.</p>
+    <div class="formula-banner">Recovery = Q_p / Q_f  |  CF = 1 / (1 − R)  |  Flux (LMH) = Q_p(L/h) / A(m²)  |  LSI = pH − pHs</div>
+  </section>
+
+  <section class="calc-grid" aria-label="حاسبة هندسية">
+    <div class="panel">
+      <h2>⚙️ المدخلات التصميمية والسيناريوهات السريعة</h2>
+      <div class="preset-row" role="group" aria-label="سيناريوهات جاهزة"><button type="button" class="preset-btn active" data-preset="{&quot;q_feed&quot;: 40, &quot;q_perm&quot;: 30, &quot;area&quot;: 1660, &quot;tds_feed&quot;: 1200, &quot;tds_perm&quot;: 25, &quot;ph&quot;: 7.2, &quot;ca_hard&quot;: 140, &quot;alk&quot;: 110, &quot;temp&quot;: 25}">RO لإعادة الاستخدام NEWater (75% · 18 LMH)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;q_feed&quot;: 40, &quot;q_perm&quot;: 35.2, &quot;area&quot;: 1200, &quot;tds_feed&quot;: 2500, &quot;tds_perm&quot;: 70, &quot;ph&quot;: 8.0, &quot;ca_hard&quot;: 280, &quot;alk&quot;: 220, &quot;temp&quot;: 28}">تنبيه ترسبات عند دفع الاسترداد 88%!</button>
+<button type="button" class="preset-btn" data-preset="{&quot;q_feed&quot;: 50, &quot;q_perm&quot;: 40, &quot;area&quot;: 2200, &quot;tds_feed&quot;: 3500, &quot;tds_perm&quot;: 60, &quot;ph&quot;: 7.5, &quot;ca_hard&quot;: 200, &quot;alk&quot;: 150, &quot;temp&quot;: 25}">تناضح عكسي لمياه قليلة الملوحة (استرداد 80%)</button></div>
+      <form id="wt-calc-form" data-calc="ro_flux_lsi" novalidate>
+        <fieldset class="calc-fs">
+          <legend>أدخل قيم المحطة أو المسألة</legend>
+          <div class="field-grid"><div class="field"><label for="f-q_feed">تدفق التغذية لـ RO Q_feed (m³/h)</label><input id="f-q_feed" name="q_feed" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="40" /></div>
+<div class="field"><label for="f-q_perm">تدفق المياه المنتجة Q_perm (m³/h)</label><input id="f-q_perm" name="q_perm" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="30" /></div>
+<div class="field"><label for="f-area">إجمالي مساحة الأغشية (m²)</label><input id="f-area" name="area" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1660" /><span class="hint">عنصر 1 × 8040 ≈ 37.2 m² (400 ft²)</span></div>
+<div class="field"><label for="f-tds_feed">الأملاح الذائبة الكلية بالتغذية TDS (mg/L)</label><input id="f-tds_feed" name="tds_feed" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1200" /></div>
+<div class="field"><label for="f-tds_perm">الأملاح الذائبة بالمياه المنتجة TDS (mg/L)</label><input id="f-tds_perm" name="tds_perm" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="25" /></div>
+<div class="field"><label for="f-ph">الأس الهيدروجيني لمياه التغذية pH</label><input id="f-ph" name="ph" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="7.5" /></div>
+<div class="field"><label for="f-ca_hard">عسر الكالسيوم (mg/L CaCO₃)</label><input id="f-ca_hard" name="ca_hard" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="180" /></div>
+<div class="field"><label for="f-alk">القلوية الكلية (كـ CaCO₃) (mg/L CaCO₃)</label><input id="f-alk" name="alk" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="140" /></div>
+<div class="field"><label for="f-temp">درجة حرارة الماء (°C)</label><input id="f-temp" name="temp" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="25" /></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">إعادة الحساب</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 نسخ ملخص النتائج</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 المخرجات الهندسية والفحص التشخيصي</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">جارٍ الحساب…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 شاهد هذه الفيزياء نفسها في محاكاة حية بسرعة 60fps</h3>
+      <p>اسحب أشرطة التحكم وشاهد الجسيمات والهيدروليكا واستجابة العملية مباشرة داخل <strong>المختبر #08: إعادة استخدام المياه متعددة الحواجز بالتناضح العكسي (RO) والترسبات الكلسية</strong> — بالإضافة إلى تنزيل حزمة الدراسة المجانية 100% وتطبيق Android يعمل دون إنترنت (60 MB).</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/ro_membrane_scaling_lab.html?lang=ar">▶ افتح المختبر التفاعلي</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=ar">⚡ مخطط المحطة الكامل CAD و BOQ</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=ar">📘 حزمة الدراسة المجانية</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 مثال هندسي محلول والمعايير التصميمية المرجعية</h2>
+    <p>عند نسبة استرداد 75% (30 m³/h مياه منتجة من 40 m³/h تغذية)، يكون معامل التركيز CF = 1 / (1 − 0.75) = 4.0×، فتتضاعف ملوحة الرجيع TDS أربع مرات! وعبر 45 × 8040 عنصر غشائي (1,674 m²)، يبلغ متوسط التدفق (LMH) 17.9 LMH (10.5 GFD) — وهو مثالي لإعادة استخدام مياه الصرف.</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">معايير التصميم المرجعية (Metcalf &amp; Eddy 5th Ed / WEF MOP 8 / US EPA / AWWA)</caption>
+        <thead><tr><th>المعامل</th><th>النطاق التصميمي</th><th>ملاحظة هندسية</th></tr></thead>
+        <tbody><tr><th>تدفق RO لإعادة استخدام مياه الصرف</th><td class="mono" data-label="النطاق التصميمي">14 – 20 LMH (8–12 GFD)</td><td data-label="ملاحظة هندسية">المياه الجوفية قليلة الملوحة: 20–26 LMH</td></tr>
+<tr><th>معامل التركيز CF</th><td class="mono" data-label="النطاق التصميمي">75% → 4× · 80% → 5×</td><td data-label="ملاحظة هندسية">استرداد 90% = تركيز 10× في الرجيع!</td></tr>
+<tr><th>حد مؤشر لانجلييه (LSI) للرجيع</th><td class="mono" data-label="النطاق التصميمي">≤ 0 without antiscalant</td><td data-label="ملاحظة هندسية">حتى +1.8–2.2 مع مانع الترسبات الكلسية</td></tr>
+<tr><th>السقف الحرج للسيليكا</th><td class="mono" data-label="النطاق التصميمي">120–150 mg/L in brine</td><td data-label="ملاحظة هندسية">تتبلمر بشكل غير عكسي فوق 150–180 mg/L</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ الأخطاء الشائعة في التشغيل الميداني واختبارات الترخيص</h3>
+    <ul><li>دفع التناضح العكسي (RO) لإعادة الاستخدام فوق استرداد 85% دون فحص مؤشر لانجلييه (LSI) والسيليكا في الرجيع (&gt; 120–150 mg/L SiO₂): تتكلس عناصر الذيل كالصخر خلال أسابيع!</li><li>تشغيل التناضح العكسي لمياه الصرف بتدفق أعلى من 20–22 LMH يطلق اتساخاً حيوياً عضوياً غير قابل للعكس.</li><li>السماح حتى بـ 0.1 mg/L من الكلور الحر بالوصول إلى أغشية البولي أميد يؤكسد طبقة طرد الأملاح بشكل دائم (احقن دائماً بيسلفيت الصوديوم SBS مع حساس ORP!).</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ الأسئلة الهندسية الشائعة</h2>
+    <details class="faq"><summary>ماذا يعني مؤشر لانجلييه (LSI) الموجب مقابل السالب؟</summary><p>LSI &gt; 0 يعني أن المياه فوق مشبعة بكربونات الكالسيوم وتميل لتكوين الترسبات الكلسية؛ أما LSI &lt; 0 فيعني أن المياه دون الإشباع وتسبب تآكلاً للخرسانة والأنابيب المعدنية.</p></details>
+<details class="faq"><summary>كم عدد عناصر أغشية RO مقاس 8040 المطلوبة لإنتاج 30 m³/h؟</summary><p>يوفر كل عنصر 8040 مساحة تقارب ~37.2 m² (400 ft²). وعند تدفق آمن لإعادة الاستخدام يبلغ 18 LMH، تحتاج إلى 30,000 / 18 = 1,667 m² → نحو ~45 عنصراً (مثل مصفوفة 2:1 بأوعية تضم 6 عناصر).</p></details>
+<details class="faq"><summary>كيف تؤثر نسبة الاسترداد على تركيز الرجيع الملحي؟</summary><p>بشكل غير خطي وفق CF = 1 / (1 − R): القفز من 75% إلى 90% استرداد يرفع أملاح الرجيع من 4× إلى 10×!</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 حاسبات هندسة معالجة مياه الصرف ذات الصلة</h2>
+    <div class="related-grid"><a class="rel-link" href="../cooling-tower-cycles-silica-makeup-blowdown-calculator.html?lang=ar">حاسبة دورات التركيز لأبراج التبريد (CoC) والتبخر والتفريغ وسقف السيليكا (150 mg/L) →</a>
+<a class="rel-link" href="../uv-disinfection-dose-uvt-calculator.html?lang=ar">حاسبة جرعة التطهير بالأشعة فوق البنفسجية (mJ/cm²) ونفاذية الأشعة فوق البنفسجية (UVT 254 nm) ومعدل الإبادة اللوغاريتمية →</a>
+<a class="rel-link" href="../epa-eu-who-effluent-standards-comparator.html?lang=ar">فاحص المعايير الدولية لتصريف وإعادة استخدام مياه الصرف (US EPA · Title 22 · EU UWWTD · WHO) →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · منصة هندسية مجانية مفتوحة (30 مختبراً تفاعلياً · 30 حاسبة · 6 لغات)</span>
+    <span>
+      <a href="../../index.html?lang=ar">30 مختبراً تفاعلياً</a> ·
+      <a href="index.html">15 حاسبة (AR)</a> ·
+      <a href="../index.html?lang=ar">جميع الحاسبات</a> ·
+      <a href="../../guides/ar/index.html">الأدلة الفنية</a> ·
+      <a href="../../privacy.html">الخصوصية</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=5"></script>
+</body>
+</html>

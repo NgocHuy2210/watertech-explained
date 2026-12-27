@@ -1413,14 +1413,20 @@
     });
 
     if (staticLang && clean !== staticLang) {
-      const target = slug ? `../${slug}.html?lang=${clean}` : `../index.html?lang=${clean}`;
-      window.location.href = target;
+      const isTop15 = document.body.getAttribute("data-in-top15") === "1";
+      if (clean === "vi") {
+        window.location.href = slug ? `../vi/${slug}.html` : "../vi/index.html";
+      } else if (EXTRA_TOOL_LANGS[clean]) {
+        window.location.href = !slug ? `../${clean}/index.html` : (isTop15 ? `../${clean}/${slug}.html` : `../${slug}.html?lang=${clean}`);
+      } else {
+        window.location.href = slug ? `../${slug}.html?lang=${clean}` : `../index.html?lang=${clean}`;
+      }
       return;
     }
     if (staticLang && clean === staticLang) {
       document.documentElement.lang = clean;
       document.documentElement.dir = clean === "ar" ? "rtl" : "ltr";
-      document.documentElement.setAttribute("data-calc-lang", "en");
+      document.documentElement.setAttribute("data-calc-lang", clean === "vi" ? "vi" : "en");
       updateToolHubFilter();
       runActiveCalc();
       return;

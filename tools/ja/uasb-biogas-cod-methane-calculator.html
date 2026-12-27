@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>UASB 反応槽容積・上向流速＆バイオガス／メタン発電量 計算ツール | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/ja/uasb-biogas-cod-methane-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/uasb-biogas-cod-methane-calculator.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/tools/vi/uasb-biogas-cod-methane-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/uasb-biogas-cod-methane-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/tools/ja/uasb-biogas-cod-methane-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/tools/zh/uasb-biogas-cod-methane-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/tools/ar/uasb-biogas-cod-methane-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/uasb-biogas-cod-methane-calculator.html" />
+  <meta name="description" content="上向流嫌気性汚泥床（UASB）の槽容積を算定し、グラニュール流出限界の上向流速（0.5–0.9 m/h）照査、メタン（CH₄）発生量（0.35 Nm³/kg COD）および CHP 発電出力（kW）を計算します。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/ja/uasb-biogas-cod-methane-calculator.html" />
+  <meta property="og:title" content="UASB 反応槽容積・上向流速＆バイオガス／メタン発電量 計算ツール | WaterTech Explained" />
+  <meta property="og:description" content="上向流嫌気性汚泥床（UASB）の槽容積を算定し、グラニュール流出限界の上向流速（0.5–0.9 m/h）照査、メタン（CH₄）発生量（0.35 Nm³/kg COD）および CHP 発電出力（kW）を計算します。" />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="UASB 反応槽容積・上向流速＆バイオガス／メタン発電量 計算ツール | WaterTech Explained" />
+  <meta name="twitter:description" content="上向流嫌気性汚泥床（UASB）の槽容積を算定し、グラニュール流出限界の上向流速（0.5–0.9 m/h）照査、メタン（CH₄）発生量（0.35 Nm³/kg COD）および CHP 発電出力（kW）を計算します。" />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=5" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "ja", "name": "UASB 反応槽容積・上向流速＆バイオガス／メタン発電量 計算ツール", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/ja/uasb-biogas-cod-methane-calculator.html", "description": "上向流嫌気性汚泥床（UASB）の槽容積を算定し、グラニュール流出限界の上向流速（0.5–0.9 m/h）照査、メタン（CH₄）発生量（0.35 Nm³/kg COD）および CHP 発電出力（kW）を計算します。", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "日本語計算ツール", "item": "https://watertechexplained.tech/tools/ja/"}, {"@type": "ListItem", "position": 3, "name": "UASB 反応槽容積・上向流速＆バイオガス／メタン発電量 計算ツール", "item": "https://watertechexplained.tech/tools/ja/uasb-biogas-cod-methane-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "COD 1 kg の嫌気性除去でメタンガスはどれくらい発生しますか？", "acceptedAnswer": {"@type": "Answer", "text": "標準状態（STP）において、嫌気性分解された COD 1 kg あたり理論上 0.35 Nm³ の純メタン（CH₄）ガスが生成します。"}}, {"@type": "Question", "name": "UASB の上向流速が 1.0 m/h を超えるとどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "グラニュール汚泥床が膨張して気液固三相分離器（GLS）へ流入・流出し、COD 除去性能が急落します。"}}, {"@type": "Question", "name": "UASB 単独で厳しい放流水質基準（Class A）を満たせますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。UASB は高濃度 COD の 75–85% を低コストで除去しつつエネルギー回収する前処理に優れ、後段にコンパクトな好気性仕上げ処理（MBBR / CAS / MBR）を組み合わせて BOD・アンモニアを高度除去します。"}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="ja" data-static-lang="ja" data-in-top15="1" data-copied-msg="✓ サマリーをコピーしました！" data-i18n-prefix="../i18n/" data-tool-slug="uasb-biogas-cod-methane-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=ja">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 日本語計算ツール15選</a>
+      <a class="tb-pill" href="../../guides/ja/index.html">📘 29種の技術ガイド</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=ja">📘 無料スタディパック</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 テーマ</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=ja">⚡ プロセス設計ビルダー</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=ja">ホーム</a> <span aria-hidden="true">/</span>
+    <a href="index.html">日本語計算ツール</a> <span aria-hidden="true">/</span>
+    <span>嫌気性処理・バイオガス発電</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● 無料オンライン計算ツール · 嫌気性処理・バイオガス発電</div>
+    <h1>UASB 反応槽容積・上向流速＆バイオガス／メタン発電量 計算ツール</h1>
+    <p class="hero-sub">上向流嫌気性汚泥床（UASB）の槽容積を算定し、グラニュール流出限界の上向流速（0.5–0.9 m/h）照査、メタン（CH₄）発生量（0.35 Nm³/kg COD）および CHP 発電出力（kW）を計算します。</p>
+    <div class="formula-banner">V = (Q · COD) ÷ OLR  |  v_up = Q_h ÷ A  |  CH₄ = 0.35 × COD_removed  |  1 Nm³ CH₄ ≈ 9.97 kWh_th</div>
+  </section>
+
+  <section class="calc-grid" aria-label="設計計算ツール">
+    <div class="panel">
+      <h2>⚙️ 設計入力値・サンプル条件</h2>
+      <div class="preset-row" role="group" aria-label="プリセット"><button type="button" class="preset-btn active" data-preset="{&quot;flow&quot;: 1200, &quot;cod_in&quot;: 4500, &quot;eff&quot;: 80, &quot;olr&quot;: 8, &quot;height&quot;: 6.0}">ビール・食品工場（COD 4,500 mg/L）</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 800, &quot;cod_in&quot;: 12000, &quot;eff&quot;: 82, &quot;olr&quot;: 10, &quot;height&quot;: 6.0}">澱粉・パーム油 高濃度COD（12k）</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 2500, &quot;cod_in&quot;: 1200, &quot;eff&quot;: 72, &quot;olr&quot;: 8, &quot;height&quot;: 6.5}">グラニュール流出の罠（低COD！）</button></div>
+      <form id="wt-calc-form" data-calc="uasb_biogas" novalidate>
+        <fieldset class="calc-fs">
+          <legend>処理場データ／試験問題の数値を入力</legend>
+          <div class="field-grid"><div class="field"><label for="f-flow">流量 Q（m³/d）</label><input id="f-flow" name="flow" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1200" /></div>
+<div class="field"><label for="f-cod_in">流入 COD（mg/L）</label><input id="f-cod_in" name="cod_in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="4500" /><span class="hint">UASB が経済的な目安：1,500–2,000 mg/L 以上</span></div>
+<div class="field"><label for="f-eff">COD 除去率（%）</label><input id="f-eff" name="eff" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="80" /></div>
+<div class="field"><label for="f-olr">容積有機物負荷 OLR（kg COD/m³·d）</label><input id="f-olr" name="olr" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="8" /><span class="hint">グラニュール UASB：5–12 kg/m³·d</span></div>
+<div class="field"><label for="f-height">反応槽有効水深 H（m）</label><input id="f-height" name="height" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="6.0" /><span class="hint">一般的な範囲：5.0–7.0 m</span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">再計算する</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 計算結果サマリーをコピー</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 設計計算結果・運転診断チェック</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">計算中…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 この物理・化学挙動を60fpsのライブアニメーションで体感</h3>
+      <p>スライダーを操作して、<strong>ラボ #12：UASB 嫌気性グラニュール＆バイオガスエネルギー</strong> 内の粒子挙動・水理特性・プロセス応答をリアルタイムに確認できます。さらに100%無料のスタディパック＆60 MBオフラインAndroidアプリもダウンロード可能です。</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/uasb_biogas_lab.html?lang=ja">▶ インタラクティブラボを開く</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=ja">⚡ プラントCAD・積算（BOQ）</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=ja">📘 無料スタディパック</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 実務計算例・設計基準値</h2>
+    <p>COD 4,500 mg/L の食品工場排水 1,200 m³/d（5,400 kg COD/d）を OLR = 8 kg/m³·d で処理する場合、UASB 槽容積 675 m³（H = 6 m、A = 112.5 m²、上向流速 v_up = 0.44 m/h）。除去率 80%（4,320 kg COD/d）で 1,512 Nm³/d の CH₄（バイオガス約 2,160 Nm³/d）が発生し、約 220 kW の連続 CHP 発電が可能です。</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">参考設計基準値（Metcalf &amp; Eddy 第5版 / WEF MOP 8 / US EPA / AWWA / JSWA）</caption>
+        <thead><tr><th>パラメータ</th><th>設計範囲</th><th>技術メモ</th></tr></thead>
+        <tbody><tr><th>理論メタン生成量</th><td class="mono" data-label="設計範囲">0.35 Nm³ CH₄ / kg COD_rem</td><td data-label="技術メモ">標準状態 STP（0°C, 1 atm）；25°C では約 0.38 m³</td></tr>
+<tr><th>安全上向流速</th><td class="mono" data-label="設計範囲">0.5 – 0.9 m/h (Max 1.0)</td><td data-label="技術メモ">これを超えると嫌気性グラニュールが流出</td></tr>
+<tr><th>設計 OLR（中温 35°C）</th><td class="mono" data-label="設計範囲">5 – 12 kg COD/m³·d</td><td data-label="技術メモ">曝気動力 0 kW で好気性 CAS の10倍の高負荷処理</td></tr>
+<tr><th>バイオガス組成</th><td class="mono" data-label="設計範囲">65–75% CH₄ · 25–35% CO₂</td><td data-label="技術メモ">低位発熱量（LHV）約 6.5–7.0 kWh/Nm³ バイオガス</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ 現場運転・資格試験でよくある落とし穴</h3>
+    <ul><li>低濃度の生活下水（COD &lt; 800 mg/L）へ高 OLR で UASB を適用するミス：上向流速が 1.0 m/h を超え、高価なグラニュール汚泥が三相分離器（GLS）から流出します。</li><li>硫酸イオン（SO₄²⁻ &gt; 500 mg/L）の見落とし：硫酸塩還元細菌が COD を奪い、CH₄ の代わりに有毒・腐食性の H₂S ガスを生成します。</li><li>CHP ガスエンジン前段の脱硫設備（酸化鉄 Fe₂O₃ / 生物脱硫）の省略：H₂S が 200 ppm を超えると発電機ピストンを腐食破損させます。</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ 技術FAQ（よくある質問）</h2>
+    <details class="faq"><summary>COD 1 kg の嫌気性除去でメタンガスはどれくらい発生しますか？</summary><p>標準状態（STP）において、嫌気性分解された COD 1 kg あたり理論上 0.35 Nm³ の純メタン（CH₄）ガスが生成します。</p></details>
+<details class="faq"><summary>UASB の上向流速が 1.0 m/h を超えるとどうなりますか？</summary><p>グラニュール汚泥床が膨張して気液固三相分離器（GLS）へ流入・流出し、COD 除去性能が急落します。</p></details>
+<details class="faq"><summary>UASB 単独で厳しい放流水質基準（Class A）を満たせますか？</summary><p>いいえ。UASB は高濃度 COD の 75–85% を低コストで除去しつつエネルギー回収する前処理に優れ、後段にコンパクトな好気性仕上げ処理（MBBR / CAS / MBR）を組み合わせて BOD・アンモニアを高度除去します。</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 関連する下水・排水処理計算ツール</h2>
+    <div class="related-grid"><a class="rel-link" href="blower-aeration-sotr-kw-calculator.html">曝気ブロワ AOTR/SOTR・送風量（Nm³/h）＆ 軸動力（kW）計算ツール →</a>
+<a class="rel-link" href="../bod-cod-nutrient-ratio-100-5-1-calculator.html?lang=ja">BOD₅:N:P（100:5:1）栄養塩バランス・尿素／DAP注入量＆ BOD/COD比 計算ツール →</a>
+<a class="rel-link" href="anaerobic-digester-vs-reduction-biogas-calculator.html">嫌気性消化槽 容積・Van Kleeck 有機物分解率（VSR）＆ 加温熱収支 計算ツール →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · 無料エンジニアリング計算ワークベンチ（30インタラクティブラボ · 30計算ツール · 多言語対応）</span>
+    <span>
+      <a href="../../index.html?lang=ja">ラボ一覧</a> ·
+      <a href="index.html">15計算ツール (JA)</a> ·
+      <a href="../index.html?lang=ja">全計算ツール</a> ·
+      <a href="../../guides/ja/index.html">現場ガイド</a> ·
+      <a href="../../privacy.html">プライバシー</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=5"></script>
+</body>
+</html>

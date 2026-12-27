@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>ポンプ キャビテーション（NPSHa / NPSHr）・ジュコフスキー水撃作用（ΔP）＆ インバータ制御（VFD）計算ツール | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/ja/pump-npsh-water-hammer-vfd-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/pump-npsh-water-hammer-vfd-calculator.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/tools/vi/pump-npsh-water-hammer-vfd-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/pump-npsh-water-hammer-vfd-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/tools/ja/pump-npsh-water-hammer-vfd-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/tools/zh/pump-npsh-water-hammer-vfd-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/tools/ar/pump-npsh-water-hammer-vfd-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/pump-npsh-water-hammer-vfd-calculator.html" />
+  <meta name="description" content="ポンプのキャビテーション（NPSHa / NPSHr）安全余裕（≥0.6 m）、限界弁閉鎖時間 Tc = 2L/a、ジュコフスキー水撃作用の圧力上昇（bar）、およびインバータ制御（VFD）の3乗則省エネ効果（P ∝ N³）を検証します。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/ja/pump-npsh-water-hammer-vfd-calculator.html" />
+  <meta property="og:title" content="ポンプ キャビテーション（NPSHa / NPSHr）・ジュコフスキー水撃作用（ΔP）＆ インバータ制御（VFD）計算ツール | WaterTech Explained" />
+  <meta property="og:description" content="ポンプのキャビテーション（NPSHa / NPSHr）安全余裕（≥0.6 m）、限界弁閉鎖時間 Tc = 2L/a、ジュコフスキー水撃作用の圧力上昇（bar）、およびインバータ制御（VFD）の3乗則省エネ効果（P ∝ N³）を検証します。" />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ポンプ キャビテーション（NPSHa / NPSHr）・ジュコフスキー水撃作用（ΔP）＆ インバータ制御（VFD）計算ツール | WaterTech Explained" />
+  <meta name="twitter:description" content="ポンプのキャビテーション（NPSHa / NPSHr）安全余裕（≥0.6 m）、限界弁閉鎖時間 Tc = 2L/a、ジュコフスキー水撃作用の圧力上昇（bar）、およびインバータ制御（VFD）の3乗則省エネ効果（P ∝ N³）を検証します。" />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=5" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "ja", "name": "ポンプ キャビテーション（NPSHa / NPSHr）・ジュコフスキー水撃作用（ΔP）＆ インバータ制御（VFD）計算ツール", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/ja/pump-npsh-water-hammer-vfd-calculator.html", "description": "ポンプのキャビテーション（NPSHa / NPSHr）安全余裕（≥0.6 m）、限界弁閉鎖時間 Tc = 2L/a、ジュコフスキー水撃作用の圧力上昇（bar）、およびインバータ制御（VFD）の3乗則省エネ効果（P ∝ N³）を検証します。", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "日本語計算ツール", "item": "https://watertechexplained.tech/tools/ja/"}, {"@type": "ListItem", "position": 3, "name": "ポンプ キャビテーション（NPSHa / NPSHr）・ジュコフスキー水撃作用（ΔP）＆ インバータ制御（VFD）計算ツール", "item": "https://watertechexplained.tech/tools/ja/pump-npsh-water-hammer-vfd-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "なぜ 25°C の冷たい下水がポンプ内部で沸騰するのですか？", "acceptedAnswer": {"@type": "Answer", "text": "局所圧力がその温度の飽和蒸気圧（25°C で絶対圧 0.032 bar）以下になると水は沸騰します。羽根車入口の高速流で局所減圧が起こり、発生した気泡が >1,000 MPa の衝撃で崩壊します。"}}, {"@type": "Question", "name": "水撃作用における Tc = 2L/a は何を意味しますか？", "acceptedAnswer": {"@type": "Answer", "text": "圧力波が管路末端の水槽まで到達して反射・往復する時間です。弁閉鎖時間が 2L/a より短い場合、理論上最大のジュコフスキー圧力上昇が生じます。"}}, {"@type": "Question", "name": "ポンプ回転数を20%下げると、なぜ消費電力が約50%も削減できるのですか？", "acceptedAnswer": {"@type": "Answer", "text": "遠心ポンプは相似則（アフィニティ則）に従い、流量 Q ∝ N、揚程 H ∝ N²、軸動力 P ∝ N³ となるためです。0.80³ = 0.512 となり、約 48.8% の省電力化が実現します。"}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="ja" data-static-lang="ja" data-in-top15="1" data-copied-msg="✓ サマリーをコピーしました！" data-i18n-prefix="../i18n/" data-tool-slug="pump-npsh-water-hammer-vfd-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=ja">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 日本語計算ツール15選</a>
+      <a class="tb-pill" href="../../guides/ja/index.html">📘 29種の技術ガイド</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=ja">📘 無料スタディパック</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 テーマ</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=ja">⚡ プロセス設計ビルダー</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=ja">ホーム</a> <span aria-hidden="true">/</span>
+    <a href="index.html">日本語計算ツール</a> <span aria-hidden="true">/</span>
+    <span>ポンプ・水撃作用（サージ）</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● 無料オンライン計算ツール · ポンプ・水撃作用（サージ）</div>
+    <h1>ポンプ キャビテーション（NPSHa / NPSHr）・ジュコフスキー水撃作用（ΔP）＆ インバータ制御（VFD）計算ツール</h1>
+    <p class="hero-sub">ポンプのキャビテーション（NPSHa / NPSHr）安全余裕（≥0.6 m）、限界弁閉鎖時間 Tc = 2L/a、ジュコフスキー水撃作用の圧力上昇（bar）、およびインバータ制御（VFD）の3乗則省エネ効果（P ∝ N³）を検証します。</p>
+    <div class="formula-banner">NPSHa = 10.33 + Hs − hf − hv  |  Tc = 2L / a  |  ΔH = a·Δv / g  |  P/P₀ = (N/N₀)³</div>
+  </section>
+
+  <section class="calc-grid" aria-label="設計計算ツール">
+    <div class="panel">
+      <h2>⚙️ 設計入力値・サンプル条件</h2>
+      <div class="preset-row" role="group" aria-label="プリセット"><button type="button" class="preset-btn active" data-preset="{&quot;hs&quot;: 1.5, &quot;hf&quot;: 0.5, &quot;npshr&quot;: 4.0, &quot;pipe_l&quot;: 600, &quot;vel&quot;: 1.85, &quot;wave_a&quot;: 1050, &quot;tc&quot;: 0.5, &quot;hz&quot;: 50}">0.5秒 弁急閉による破裂（PN16超過！）</button>
+<button type="button" class="preset-btn" data-preset="{&quot;hs&quot;: -6.5, &quot;hf&quot;: 1.0, &quot;npshr&quot;: 4.2, &quot;pipe_l&quot;: 600, &quot;vel&quot;: 1.6, &quot;wave_a&quot;: 1050, &quot;tc&quot;: 8.0, &quot;hz&quot;: 50}">吸込揚程キャビテーション（-6.5m）</button>
+<button type="button" class="preset-btn" data-preset="{&quot;hs&quot;: 1.5, &quot;hf&quot;: 0.5, &quot;npshr&quot;: 4.0, &quot;pipe_l&quot;: 600, &quot;vel&quot;: 1.5, &quot;wave_a&quot;: 1050, &quot;tc&quot;: 8.0, &quot;hz&quot;: 40}">安全な 8秒緩閉＋40 Hz VFD運転</button></div>
+      <form id="wt-calc-form" data-calc="pump_npsh_hammer" novalidate>
+        <fieldset class="calc-fs">
+          <legend>処理場データ／試験問題の数値を入力</legend>
+          <div class="field-grid"><div class="field"><label for="f-hs">吸込実揚程 Hs（m）</label><input id="f-hs" name="hs" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1.5" /><span class="hint">+ 押込吸込（フラッデッド）；− 吸上げ揚程</span></div>
+<div class="field"><label for="f-hf">吸込管摩擦損失水頭 hf（m）</label><input id="f-hf" name="hf" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.5" /></div>
+<div class="field"><label for="f-npshr">ポンプ必要 NPSHr（m）</label><input id="f-npshr" name="npshr" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="4.0" /></div>
+<div class="field"><label for="f-pipe_l">圧送管延長 L（m）</label><input id="f-pipe_l" name="pipe_l" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="600" /></div>
+<div class="field"><label for="f-vel">管内流速 v（m/s）</label><input id="f-vel" name="vel" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1.85" /></div>
+<div class="field"><label for="f-wave_a">圧力波伝播速度 a（m/s）</label><input id="f-wave_a" name="wave_a" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1050" /><span class="hint">ダクタイル鋳鉄/鋼管 ~1,050 · HDPE ~350–450</span></div>
+<div class="field"><label for="f-tc">弁閉鎖時間 Tc（秒）</label><input id="f-tc" name="tc" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.5" /></div>
+<div class="field"><label for="f-hz">インバータ周波数（Hz、定格 50）</label><input id="f-hz" name="hz" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="40" /></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">再計算する</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 計算結果サマリーをコピー</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 設計計算結果・運転診断チェック</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">計算中…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 この物理・化学挙動を60fpsのライブアニメーションで体感</h3>
+      <p>スライダーを操作して、<strong>ラボ #24：水撃作用・ポンプキャビテーション＆VFD特性曲線</strong> 内の粒子挙動・水理特性・プロセス応答をリアルタイムに確認できます。さらに100%無料のスタディパック＆60 MBオフラインAndroidアプリもダウンロード可能です。</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/pump_hammer_npsh_lab.html?lang=ja">▶ インタラクティブラボを開く</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=ja">⚡ プラントCAD・積算（BOQ）</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=ja">📘 無料スタディパック</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 実務計算例・設計基準値</h2>
+    <p>延長 600 m のダクタイル鋳鉄管（a = 1,050 m/s）では、限界時間 Tc = 2×600/1050 = 1.14 s。流速 v = 1.85 m/s で逆止弁が 0.5 s で急閉すると、最大ジュコフスキー衝撃 ΔH = 1050 × 1.85 / 9.81 = +198 m（+19.4 bar）が発生し PN16 管が破裂します！閉鎖時間を 8.0 s に延ばし N₂ ブラダ式サージタンクを併用すると衝撃圧を 75%以上低減できます。</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">参考設計基準値（Metcalf &amp; Eddy 第5版 / WEF MOP 8 / US EPA / AWWA / JSWA）</caption>
+        <thead><tr><th>パラメータ</th><th>設計範囲</th><th>技術メモ</th></tr></thead>
+        <tbody><tr><th>NPSH 安全余裕</th><td class="mono" data-label="設計範囲">NPSHa ≥ NPSHr + 0.6 m</td><td data-label="技術メモ">米国油圧協会 ANSI/HI 9.6.1 最小基準</td></tr>
+<tr><th>緩閉弁の設計則</th><td class="mono" data-label="設計範囲">Tc &gt; 5 × (2L / a)</td><td data-label="技術メモ">長距離圧送管では N₂ 封入ブラダ式サージタンクを併用</td></tr>
+<tr><th>圧力波速度（鋳鉄/鋼管 vs HDPE）</th><td class="mono" data-label="設計範囲">1,050 vs 400 m/s</td><td data-label="技術メモ">可撓性のある HDPE 管は水撃圧を約60%低減</td></tr>
+<tr><th>インバータ制御（VFD）省エネ則</th><td class="mono" data-label="設計範囲">40 Hz = 51% kW</td><td data-label="技術メモ">35 Hz = 34% kW（実揚程の小さい系統において）</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ 現場運転・資格試験でよくある落とし穴</h3>
+    <ul><li>閉鎖時間が 2L/a 未満の高速スプリング逆止弁を設置すると、水撃作用を防ぐどころか最大ジュコフスキー圧力スパイクをそのまま発生させてしまいます。</li><li>ポンプの吸込側バルブを絞ると hf が急増し、羽根車入口で瞬時にキャビテーション（NPSHa / NPSHr）が発生します。</li><li>水温の見落とし：60°C の温水は飽和蒸気圧水頭が 2.0 m（25°C では 0.32 m）に達し、有効 NPSHa を大幅に低下させます。</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ 技術FAQ（よくある質問）</h2>
+    <details class="faq"><summary>なぜ 25°C の冷たい下水がポンプ内部で沸騰するのですか？</summary><p>局所圧力がその温度の飽和蒸気圧（25°C で絶対圧 0.032 bar）以下になると水は沸騰します。羽根車入口の高速流で局所減圧が起こり、発生した気泡が &gt;1,000 MPa の衝撃で崩壊します。</p></details>
+<details class="faq"><summary>水撃作用における Tc = 2L/a は何を意味しますか？</summary><p>圧力波が管路末端の水槽まで到達して反射・往復する時間です。弁閉鎖時間が 2L/a より短い場合、理論上最大のジュコフスキー圧力上昇が生じます。</p></details>
+<details class="faq"><summary>ポンプ回転数を20%下げると、なぜ消費電力が約50%も削減できるのですか？</summary><p>遠心ポンプは相似則（アフィニティ則）に従い、流量 Q ∝ N、揚程 H ∝ N²、軸動力 P ∝ N³ となるためです。0.80³ = 0.512 となり、約 48.8% の省電力化が実現します。</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 関連する下水・排水処理計算ツール</h2>
+    <div class="related-grid"><a class="rel-link" href="../pipe-volume-0785d2-head-pressure-calculator.html?lang=ja">管断面積（0.785 D²）・管内体積・流速＆静水圧（2.31 ft/PSI · 10.2 m/bar）計算ツール →</a>
+<a class="rel-link" href="blower-aeration-sotr-kw-calculator.html">曝気ブロワ AOTR/SOTR・送風量（Nm³/h）＆ 軸動力（kW）計算ツール →</a>
+<a class="rel-link" href="clarifier-sor-weir-loading-slr-calculator.html">最終沈殿池 水面積負荷（SOR）・越流負荷（WOR）＆ 固形物負荷（SLR）計算ツール →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · 無料エンジニアリング計算ワークベンチ（30インタラクティブラボ · 30計算ツール · 多言語対応）</span>
+    <span>
+      <a href="../../index.html?lang=ja">ラボ一覧</a> ·
+      <a href="index.html">15計算ツール (JA)</a> ·
+      <a href="../index.html?lang=ja">全計算ツール</a> ·
+      <a href="../../guides/ja/index.html">現場ガイド</a> ·
+      <a href="../../privacy.html">プライバシー</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=5"></script>
+</body>
+</html>

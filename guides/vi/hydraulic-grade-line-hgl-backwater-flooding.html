@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="vi" data-calc-lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Cách Kiểm Tra Trắc Dọc Thủy Lực Nhà Máy (HGL) &amp; Tránh Tràn Bể Khi Lưu Lượng Đỉnh | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/guides/vi/hydraulic-grade-line-hgl-backwater-flooding.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/guides/hydraulic-grade-line-hgl-backwater-flooding.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/guides/vi/hydraulic-grade-line-hgl-backwater-flooding.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/guides/hydraulic-grade-line-hgl-backwater-flooding.html" />
+  <meta name="description" content="Nguyên tắc vàng lập trắc dọc thủy lực HGL: luôn tính NGƯỢC từ mực nước lũ nguồn tiếp nhận ở Q_đỉnh — tránh ngập máng tràn bể lắng, tràn ngược lược rác và phải bơm lại tốn điện." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/guides/vi/hydraulic-grade-line-hgl-backwater-flooding.html" />
+  <meta property="og:title" content="Cách Kiểm Tra Trắc Dọc Thủy Lực Nhà Máy (HGL) &amp; Tránh Tràn Bể Khi Lưu Lượng Đỉnh | WaterTech Explained" />
+  <meta property="og:description" content="Nguyên tắc vàng lập trắc dọc thủy lực HGL: luôn tính NGƯỢC từ mực nước lũ nguồn tiếp nhận ở Q_đỉnh — tránh ngập máng tràn bể lắng, tràn ngược lược rác và phải bơm lại tốn điện." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cách Kiểm Tra Trắc Dọc Thủy Lực Nhà Máy (HGL) &amp; Tránh Tràn Bể Khi Lưu Lượng Đỉnh | WaterTech Explained" />
+  <meta name="twitter:description" content="Nguyên tắc vàng lập trắc dọc thủy lực HGL: luôn tính NGƯỢC từ mực nước lũ nguồn tiếp nhận ở Q_đỉnh — tránh ngập máng tràn bể lắng, tràn ngược lược rác và phải bơm lại tốn điện." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../../tools/calc_common.css?v=4" />
+  <link rel="stylesheet" href="../guides_common.css?v=4" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "inLanguage": "vi", "name": "Cách Kiểm Tra Trắc Dọc Thủy Lực Nhà Máy (HGL) & Tránh Tràn Bể Khi Lưu Lượng Đỉnh", "description": "Nguyên tắc vàng lập trắc dọc thủy lực HGL: luôn tính NGƯỢC từ mực nước lũ nguồn tiếp nhận ở Q_đỉnh — tránh ngập máng tràn bể lắng, tràn ngược lược rác và phải bơm lại tốn điện.", "url": "https://watertechexplained.tech/guides/vi/hydraulic-grade-line-hgl-backwater-flooding.html", "step": [{"@type": "HowToStep", "position": 1, "name": "LUÔN tính NGƯỢC từ mực nước cao nhất nguồn tiếp nhận về đầu nhà máy", "text": "Xuất phát từ cốt mực nước lũ thiết kế tại cửa xả (chu kỳ 25–100 năm), rồi CỘNG DỒN từng tổn thất thủy lực ngược về phía bể Điều hòa/Trạm bơm đầu vào."}, {"@type": "HowToStep", "position": 2, "name": "Tính toàn bộ ống, máng tràn & cửa phai ở lưu lượng ĐỈNH (Q_peak)", "text": "Tổn thất thủy lực tỷ lệ với BÌNH PHƯƠNG vận tốc (h ∝ Q²)! Một đoạn ống chỉ tốn 8 cm ở Q_tb sẽ vọt lên 32 cm ở Q_đỉnh 2× và 72 cm khi đỉnh mưa 3×."}, {"@type": "HowToStep", "position": 3, "name": "Cộng đủ Tổn thất Cục bộ (Chiếm tới 70–85% tổng cột áp trạm!)", "text": "Trong trạm XLNT đường ống rất ngắn — phần lớn sụt áp đến từ cửa vào/ra (K = 1,5), cút 90°, máng răng cưa, vách hướng dòng, mương Parshall và lưới chắn giá thể MBBR."}, {"@type": "HowToStep", "position": 4, "name": "Giữ máng tràn bể lắng thứ cấp KHÔNG BỊ NGẬP NGƯỢC", "text": "Chừa tối thiểu 0,15–0,30 m chiều cao rơi tự do dưới đỉnh răng cưa máng tràn bể lắng ở Q_đỉnh để nước dâng từ bể lọc/khử trùng phía sau không làm ngập hỏng phân phối dòng bể lắng."}, {"@type": "HowToStep", "position": 5, "name": "Kiểm tra chiều cao an toàn thành bể (Freeboard ≥ 0,40 m) cho mọi bể", "text": "Đối chiếu cốt mực nước đỉnh WSEL với cốt đỉnh tường bê tông — đặc biệt khi cải tạo lắp thêm lưới chắn MBBR làm tăng thêm 15–25 cm tổn thất cột nước."}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Cẩm Nang Tiếng Việt", "item": "https://watertechexplained.tech/guides/vi/"}, {"@type": "ListItem", "position": 3, "name": "Cách Kiểm Tra Trắc Dọc Thủy Lực Nhà Máy (HGL) & Tránh Tràn Bể Khi Lưu Lượng Đỉnh", "item": "https://watertechexplained.tech/guides/vi/hydraulic-grade-line-hgl-backwater-flooding.html"}]}, {"@type": "FAQPage", "inLanguage": "vi", "mainEntity": [{"@type": "Question", "name": "Vận tốc an toàn cho ống tự chảy liên kết các công trình trong trạm XLNT là bao nhiêu?", "acceptedAnswer": {"@type": "Answer", "text": "0.60–1.20 m/s (2–4 ft/s): đủ nhanh để tránh lắng bùn trong lòng ống, đồng thời đủ chậm để giữ tổn thất thủy lực dưới 10–15 cm cho mỗi công trình đơn vị."}}, {"@type": "Question", "name": "Cần dự trù tổng tổn thất thủy lực HGL bao nhiêu cho một trạm XLNT điển hình?", "acceptedAnswer": {"@type": "Answer", "text": "Thường khoảng 2.0–3.5 m tính từ sau song chắn rác tinh đến máng tràn xả cuối cùng đối với trạm tự chảy thông thường (cộng thêm ~0.5–1.0 m nếu có lọc cát hoặc lọc đĩa vải bậc 3)."}}, {"@type": "Question", "name": "Trạm XLNT đặt ngầm có cần bơm đẩy nước sau xử lý không?", "acceptedAnswer": {"@type": "Answer", "text": "Hầu như luôn cần nếu bể khử trùng cuối nằm thấp hơn cao trình mực nước lũ của cống thoát nước mưa hoặc sông nguồn tiếp nhận."}}]}]}</script>
+</head>
+<body class="guides-page guides-detail" data-default-lang="vi" data-static-lang="vi" data-in-top15="0" data-chk-tpl="Đã kiểm tra {done} / {total} bước" data-i18n-prefix="../i18n/" data-guide-slug="hydraulic-grade-line-hgl-backwater-flooding">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=vi">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 30 Cẩm Nang (Tiếng Việt)</a>
+      <a class="tb-pill" href="../../tools/vi/index.html">🧮 31 Công cụ tính</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=vi">📘 Study Pack Miễn Phí</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 Giao diện</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=vi">⚡ Bộ Dựng Sơ Đồ</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=vi">Trang chủ</a> <span aria-hidden="true">/</span>
+    <a href="index.html">Cẩm Nang Tiếng Việt</a> <span aria-hidden="true">/</span>
+    <span>TRẮC DỌC THỦY LỰC (HGL)</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● CẨM NANG KỸ THUẬT THỰC CHIẾN · TRẮC DỌC THỦY LỰC (HGL)</div>
+    <h1>Cách Kiểm Tra Trắc Dọc Thủy Lực Nhà Máy (HGL) &amp; Tránh Tràn Bể Khi Lưu Lượng Đỉnh</h1>
+    <p class="hero-sub">Nguyên tắc vàng lập trắc dọc thủy lực HGL: luôn tính NGƯỢC từ mực nước lũ nguồn tiếp nhận ở Q_đỉnh — tránh ngập máng tràn bể lắng, tràn ngược lược rác và phải bơm lại tốn điện.</p>
+    <div class="guide-kpi-grid"><div class="guide-kpi"><div class="guide-kpi-lbl">Tính ngược từ đầu ra</div><div class="guide-kpi-val">BACKWARD (Out → In)</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">Tính ở lưu lượng đỉnh</div><div class="guide-kpi-val">Q_peak (Max Hour)</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">Tổng chênh cốt tự chảy</div><div class="guide-kpi-val">2.0 – 3.5 m total</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">Chiều cao an toàn thành</div><div class="guide-kpi-val">≥ 0.30 – 0.50 m</div></div></div>
+    <nav class="guide-toc" aria-label="Chuyển nhanh mục">
+      <a href="#sec-checklist">✅ Checklist 5 Bước</a>
+      <a href="#sec-matrix">🔎 Ma Trận Chẩn Đoán</a>
+      <a href="#sec-case">📋 Công Trình Thực Tế</a>
+      <a href="#sec-faq">❓ Câu Hỏi Thường Gặp</a>
+      <a href="../../simulations/hydraulic_profile_lab.html?lang=vi">▶ Mở Mô Phỏng 60fps</a>
+    </nav>
+  </section>
+
+  <section class="content-section" id="sec-checklist">
+    <div class="checklist-head">
+      <h2 style="margin:0;">✅ Checklist 5 Bước Chẩn Đoán &amp; Khắc Phục Ngoài Trạm</h2>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span id="guide-chk-count" style="font:700 12.5px var(--mono);color:var(--ok);">0 / 5</span>
+        <button type="button" class="btn-sec" id="guide-chk-reset" style="min-height:36px;padding:5px 11px;font-size:12px;">↺ Làm lại</button>
+      </div>
+    </div>
+    <progress class="guide-prog" id="guide-chk-prog" max="5" value="0" aria-label="Tiến độ checklist hiện trường"></progress>
+    <div class="step-list"><label class="step-item" for="step-1">
+  <input class="step-chk" type="checkbox" id="step-1" />
+  <div>
+    <div class="step-title"><span class="step-num">1</span><span>LUÔN tính NGƯỢC từ mực nước cao nhất nguồn tiếp nhận về đầu nhà máy</span></div>
+    <p class="step-desc">Xuất phát từ cốt mực nước lũ thiết kế tại cửa xả (chu kỳ 25–100 năm), rồi CỘNG DỒN từng tổn thất thủy lực ngược về phía bể Điều hòa/Trạm bơm đầu vào.</p>
+  </div>
+</label>
+<label class="step-item" for="step-2">
+  <input class="step-chk" type="checkbox" id="step-2" />
+  <div>
+    <div class="step-title"><span class="step-num">2</span><span>Tính toàn bộ ống, máng tràn &amp; cửa phai ở lưu lượng ĐỈNH (Q_peak)</span></div>
+    <p class="step-desc">Tổn thất thủy lực tỷ lệ với BÌNH PHƯƠNG vận tốc (h ∝ Q²)! Một đoạn ống chỉ tốn 8 cm ở Q_tb sẽ vọt lên 32 cm ở Q_đỉnh 2× và 72 cm khi đỉnh mưa 3×.</p>
+  </div>
+</label>
+<label class="step-item" for="step-3">
+  <input class="step-chk" type="checkbox" id="step-3" />
+  <div>
+    <div class="step-title"><span class="step-num">3</span><span>Cộng đủ Tổn thất Cục bộ (Chiếm tới 70–85% tổng cột áp trạm!)</span></div>
+    <p class="step-desc">Trong trạm XLNT đường ống rất ngắn — phần lớn sụt áp đến từ cửa vào/ra (K = 1,5), cút 90°, máng răng cưa, vách hướng dòng, mương Parshall và lưới chắn giá thể MBBR.</p>
+  </div>
+</label>
+<label class="step-item" for="step-4">
+  <input class="step-chk" type="checkbox" id="step-4" />
+  <div>
+    <div class="step-title"><span class="step-num">4</span><span>Giữ máng tràn bể lắng thứ cấp KHÔNG BỊ NGẬP NGƯỢC</span></div>
+    <p class="step-desc">Chừa tối thiểu 0,15–0,30 m chiều cao rơi tự do dưới đỉnh răng cưa máng tràn bể lắng ở Q_đỉnh để nước dâng từ bể lọc/khử trùng phía sau không làm ngập hỏng phân phối dòng bể lắng.</p>
+  </div>
+</label>
+<label class="step-item" for="step-5">
+  <input class="step-chk" type="checkbox" id="step-5" />
+  <div>
+    <div class="step-title"><span class="step-num">5</span><span>Kiểm tra chiều cao an toàn thành bể (Freeboard ≥ 0,40 m) cho mọi bể</span></div>
+    <p class="step-desc">Đối chiếu cốt mực nước đỉnh WSEL với cốt đỉnh tường bê tông — đặc biệt khi cải tạo lắp thêm lưới chắn MBBR làm tăng thêm 15–25 cm tổn thất cột nước.</p>
+  </div>
+</label></div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 Tự Tay Kéo Thanh Trượt Mô Phỏng 60fps &amp; Bấm Máy Tính Ngay</h3>
+      <p>Trực quan hóa sự cố ngay trong <strong>Lab #03: Trắc dọc Thủy lực HGL &amp; Kiểm tra ngập máng tràn</strong> và tính số liệu thực tế tại <strong>Công cụ tính Tổn thất áp ống Hazen-Williams</strong> — miễn phí 100%.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/hydraulic_profile_lab.html?lang=vi">▶ Mở Mô Phỏng 60fps</a>
+      <a class="cta-btn gold" href="../../tools/vi/hazen-williams-pipe-headloss-pump-kw-calculator.html">🧮 Mở Máy Tính</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=vi">📘 Study Pack Miễn Phí</a>
+    </div>
+  </section>
+
+  <section class="content-section" id="sec-matrix">
+    <h2>🔎 Bảng Tra Nhanh: Hiện Tượng → Nguyên Nhân → Cách Xử Lý</h2>
+    <div tabindex="0" role="region" aria-labelledby="diag-mat-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="diag-mat-cap">Ma trận chẩn đoán sự cố hiện trường (Chuẩn giáo trình &amp; TCVN/QCVN)</caption>
+        <thead><tr><th>Hiện tượng quan sát</th><th>Nguyên nhân gốc rễ</th><th>Biện pháp khắc phục chuẩn</th></tr></thead>
+        <tbody><tr><th>Máng tràn bể lắng bị ngập khi mưa lớn lưu lượng đỉnh</th><td data-label="Nguyên nhân gốc">Mực nước hạ lưu hoặc mực nước dềnh từ bể khử trùng quá cao</td><td data-label="Cách khắc phục">Hạ cao trình máng tràn đầu ra hoặc bổ sung bơm cưỡng bức chống ngập cửa xả</td></tr>
+<tr><th>Bể MBBR bị tràn nước qua tường ngăn</th><td data-label="Nguyên nhân gốc">Lưới chắn giá thể bị nghẹt làm tăng thêm 0.4 m tổn thất cột áp</td><td data-label="Cách khắc phục">Lắp ống sục khí thổi sạch lưới chắn; mở rộng diện tích bề mặt thoáng của lưới</td></tr>
+<tr><th>Nước thải đầu vào dềnh ngược trở lại cụm tiếp nhận</th><td data-label="Nguyên nhân gốc">Đường ống dẫn chuyển tiếp bị chọn cỡ quá nhỏ (v &gt; 2.0 m/s)</td><td data-label="Cách khắc phục">Tăng đường kính ống lên 1–2 cấp (giúp giảm ~60–75% tổn thất thủy lực)</td></tr>
+<tr><th>Phải bố trí trạm bơm trung gian không cần thiết</th><td data-label="Nguyên nhân gốc">Cao trình đáy các bể bị đặt phẳng tùy tiện</td><td data-label="Cách khắc phục">Giật cấp cao trình tường bể/máng tràn bê tông bám sát đường năng thủy lực HGL</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3 id="sec-case">📋 Ví Dụ Xử Lý Công Trình Thực Tế</h3>
+    <div class="case-callout">Khi chạy thử trạm 3.000 m³/ngày ở đỉnh Q_peak = 250 m³/h, tuyến ống nối Anoxic sang Aerotank (DN200, v = 2,2 m/s, 4 cút 90°) gây dâng áp ngược tới 0,62 m làm tràn sàn thao tác. Nâng ống nối lên DN300 hạ vận tốc còn 0,98 m/s và kéo tổn thất áp tụt xuống chỉ còn 0,12 m (giảm 81%!).</div>
+
+    <h3>⚠️ Những Sai Lầm Đắt Giá Hay Mắc Phải</h3>
+    <ul><li>Tính trắc dọc xuôi từ đầu vào rồi bỏ quên cốt mực nước lũ nguồn tiếp nhận, dẫn tới nước sông chảy ngược vào nhà máy mùa mưa!</li><li>Dùng hệ số nhám C = 140 của ống mới sạch cho ống nước thải thô/bùn thay vì hệ số thiết kế C = 100–110.</li></ul>
+  </section>
+
+  <section class="content-section" id="sec-faq">
+    <h2>❓ Câu Hỏi Thường Gặp (FAQ)</h2>
+    <details class="faq"><summary>Vận tốc an toàn cho ống tự chảy liên kết các công trình trong trạm XLNT là bao nhiêu?</summary><p>0.60–1.20 m/s (2–4 ft/s): đủ nhanh để tránh lắng bùn trong lòng ống, đồng thời đủ chậm để giữ tổn thất thủy lực dưới 10–15 cm cho mỗi công trình đơn vị.</p></details>
+<details class="faq"><summary>Cần dự trù tổng tổn thất thủy lực HGL bao nhiêu cho một trạm XLNT điển hình?</summary><p>Thường khoảng 2.0–3.5 m tính từ sau song chắn rác tinh đến máng tràn xả cuối cùng đối với trạm tự chảy thông thường (cộng thêm ~0.5–1.0 m nếu có lọc cát hoặc lọc đĩa vải bậc 3).</p></details>
+<details class="faq"><summary>Trạm XLNT đặt ngầm có cần bơm đẩy nước sau xử lý không?</summary><p>Hầu như luôn cần nếu bể khử trùng cuối nằm thấp hơn cao trình mực nước lũ của cống thoát nước mưa hoặc sông nguồn tiếp nhận.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 Cẩm Nang Xử Lý Sự Cố Liên Quan</h2>
+    <div class="related-grid"><a class="rel-link" href="prevent-pump-cavitation-npsha-water-hammer.html">Cách Chống Xâm Thực Bơm (NPSHa &gt; NPSHr) &amp; Cắt Sóng Búa Nước Joukowsky Trên Đường Ống →</a>
+<a class="rel-link" href="stop-h2s-sewer-crown-corrosion-sulfide-control.html">Ngăn Chặn Ăn Mòn Đỉnh Cống Do Khí H₂S (pH &lt; 2): Vận Tốc Tự Làm Sạch, Cống Trứng &amp; Châm Nitrat →</a>
+<a class="rel-link" href="underground-tank-buoyancy-uplift-safety-factor.html">Tại Sao Bể Bê Tông Ngầm Bị Đẩy Nổi Khi Hút Cạn? Kiểm Tra Hệ Số An Toàn SF ≥ 1,20 &amp; Giải Pháp Neo →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Kho Cẩm Nang Kỹ Thuật XLNT Mở (30 Mô Phỏng · 31 Công cụ tính · 30 Cẩm nang)</span>
+    <span>
+      <a href="../../index.html?lang=vi">30 Mô Phỏng 60fps</a> ·
+      <a href="index.html">30 Cẩm Nang (VI)</a> ·
+      <a href="../index.html?lang=vi">Tất cả Cẩm nang</a> ·
+      <a href="../../tools/index.html?lang=vi">Công cụ tính</a> ·
+      <a href="../../privacy.html">Bảo mật</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../guide_ui.js?v=4"></script>
+</body>
+</html>

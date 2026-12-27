@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>逆浸透膜（RO）回収率・透過流束（LMH / GFD）・脱塩率＆ランゲリア指数（LSI）スケーリング計算ツール | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/ja/ro-recovery-flux-lsi-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/ro-recovery-flux-lsi-calculator.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/tools/vi/ro-recovery-flux-lsi-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/ro-recovery-flux-lsi-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/tools/ja/ro-recovery-flux-lsi-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/tools/zh/ro-recovery-flux-lsi-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/tools/ar/ro-recovery-flux-lsi-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/ro-recovery-flux-lsi-calculator.html" />
+  <meta name="description" content="逆浸透膜（RO）の回収率（%）、濃縮倍率（CF）、透過流束（LMH・GFD）、脱塩率（%）、および給水・濃縮水側のランゲリア指数（LSI）によるスケーリングリスクを算出します。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/ja/ro-recovery-flux-lsi-calculator.html" />
+  <meta property="og:title" content="逆浸透膜（RO）回収率・透過流束（LMH / GFD）・脱塩率＆ランゲリア指数（LSI）スケーリング計算ツール | WaterTech Explained" />
+  <meta property="og:description" content="逆浸透膜（RO）の回収率（%）、濃縮倍率（CF）、透過流束（LMH・GFD）、脱塩率（%）、および給水・濃縮水側のランゲリア指数（LSI）によるスケーリングリスクを算出します。" />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="逆浸透膜（RO）回収率・透過流束（LMH / GFD）・脱塩率＆ランゲリア指数（LSI）スケーリング計算ツール | WaterTech Explained" />
+  <meta name="twitter:description" content="逆浸透膜（RO）の回収率（%）、濃縮倍率（CF）、透過流束（LMH・GFD）、脱塩率（%）、および給水・濃縮水側のランゲリア指数（LSI）によるスケーリングリスクを算出します。" />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=5" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "ja", "name": "逆浸透膜（RO）回収率・透過流束（LMH / GFD）・脱塩率＆ランゲリア指数（LSI）スケーリング計算ツール", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/ja/ro-recovery-flux-lsi-calculator.html", "description": "逆浸透膜（RO）の回収率（%）、濃縮倍率（CF）、透過流束（LMH・GFD）、脱塩率（%）、および給水・濃縮水側のランゲリア指数（LSI）によるスケーリングリスクを算出します。", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "日本語計算ツール", "item": "https://watertechexplained.tech/tools/ja/"}, {"@type": "ListItem", "position": 3, "name": "逆浸透膜（RO）回収率・透過流束（LMH / GFD）・脱塩率＆ランゲリア指数（LSI）スケーリング計算ツール", "item": "https://watertechexplained.tech/tools/ja/ro-recovery-flux-lsi-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "ランゲリア指数（LSI）の正（+）と負（−）は何を意味しますか？", "acceptedAnswer": {"@type": "Answer", "text": "LSI > 0 は炭酸カルシウムが過飽和でスケーリング（析出）傾向にあることを示し、LSI < 0 は未飽和でコンクリートや金属配管に対して腐食傾向であることを示します。"}}, {"@type": "Question", "name": "透過水量 30 m³/h に必要な 8040 RO膜エレメントの本数は？", "acceptedAnswer": {"@type": "Answer", "text": "8040エレメント 1本の有効膜面積は約 37.2 m²（400 ft²）です。安全な再利用透過流束 18 LMH で設計すると 30,000 / 18 = 1,667 m² → 約 45本（例：6本装填ベッセルの 2:1 配列）が必要です。"}}, {"@type": "Question", "name": "回収率の変化は濃縮水濃度にどのように影響しますか？", "acceptedAnswer": {"@type": "Answer", "text": "CF = 1 / (1 − R) の非線形関係に従うため、回収率を 75% から 90% へ上げるだけで濃縮水の塩類濃度は 4倍から 10倍へ急増します。"}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="ja" data-static-lang="ja" data-in-top15="1" data-copied-msg="✓ サマリーをコピーしました！" data-i18n-prefix="../i18n/" data-tool-slug="ro-recovery-flux-lsi-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=ja">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 日本語計算ツール15選</a>
+      <a class="tb-pill" href="../../guides/ja/index.html">📘 29種の技術ガイド</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=ja">📘 無料スタディパック</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 テーマ</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=ja">⚡ プロセス設計ビルダー</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=ja">ホーム</a> <span aria-hidden="true">/</span>
+    <a href="index.html">日本語計算ツール</a> <span aria-hidden="true">/</span>
+    <span>膜処理・水再利用（再生水）</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● 無料オンライン計算ツール · 膜処理・水再利用（再生水）</div>
+    <h1>逆浸透膜（RO）回収率・透過流束（LMH / GFD）・脱塩率＆ランゲリア指数（LSI）スケーリング計算ツール</h1>
+    <p class="hero-sub">逆浸透膜（RO）の回収率（%）、濃縮倍率（CF）、透過流束（LMH・GFD）、脱塩率（%）、および給水・濃縮水側のランゲリア指数（LSI）によるスケーリングリスクを算出します。</p>
+    <div class="formula-banner">Recovery = Q_p / Q_f  |  CF = 1 / (1 − R)  |  Flux (LMH) = Q_p(L/h) / A(m²)  |  LSI = pH − pHs</div>
+  </section>
+
+  <section class="calc-grid" aria-label="設計計算ツール">
+    <div class="panel">
+      <h2>⚙️ 設計入力値・サンプル条件</h2>
+      <div class="preset-row" role="group" aria-label="プリセット"><button type="button" class="preset-btn active" data-preset="{&quot;q_feed&quot;: 40, &quot;q_perm&quot;: 30, &quot;area&quot;: 1660, &quot;tds_feed&quot;: 1200, &quot;tds_perm&quot;: 25, &quot;ph&quot;: 7.2, &quot;ca_hard&quot;: 140, &quot;alk&quot;: 110, &quot;temp&quot;: 25}">NEWater 再生水RO（回収率75% · 18 LMH）</button>
+<button type="button" class="preset-btn" data-preset="{&quot;q_feed&quot;: 40, &quot;q_perm&quot;: 35.2, &quot;area&quot;: 1200, &quot;tds_feed&quot;: 2500, &quot;tds_perm&quot;: 70, &quot;ph&quot;: 8.0, &quot;ca_hard&quot;: 280, &quot;alk&quot;: 220, &quot;temp&quot;: 28}">88% 過回収スケーリング警告！</button>
+<button type="button" class="preset-btn" data-preset="{&quot;q_feed&quot;: 50, &quot;q_perm&quot;: 40, &quot;area&quot;: 2200, &quot;tds_feed&quot;: 3500, &quot;tds_perm&quot;: 60, &quot;ph&quot;: 7.5, &quot;ca_hard&quot;: 200, &quot;alk&quot;: 150, &quot;temp&quot;: 25}">かん水脱塩RO（回収率80%）</button></div>
+      <form id="wt-calc-form" data-calc="ro_flux_lsi" novalidate>
+        <fieldset class="calc-fs">
+          <legend>処理場データ／試験問題の数値を入力</legend>
+          <div class="field-grid"><div class="field"><label for="f-q_feed">RO給水流量 Q_feed（m³/h）</label><input id="f-q_feed" name="q_feed" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="40" /></div>
+<div class="field"><label for="f-q_perm">透過水流量 Q_perm（m³/h）</label><input id="f-q_perm" name="q_perm" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="30" /></div>
+<div class="field"><label for="f-area">総膜面積（m²）</label><input id="f-area" name="area" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1660" /><span class="hint">8040エレメント 1本 ≈ 37.2 m²（400 ft²）</span></div>
+<div class="field"><label for="f-tds_feed">給水 TDS（mg/L）</label><input id="f-tds_feed" name="tds_feed" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1200" /></div>
+<div class="field"><label for="f-tds_perm">透過水 TDS（mg/L）</label><input id="f-tds_perm" name="tds_perm" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="25" /></div>
+<div class="field"><label for="f-ph">給水 pH</label><input id="f-ph" name="ph" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="7.5" /></div>
+<div class="field"><label for="f-ca_hard">カルシウム硬度（mg/L CaCO₃換算）</label><input id="f-ca_hard" name="ca_hard" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="180" /></div>
+<div class="field"><label for="f-alk">総アルカリ度（mg/L CaCO₃換算）</label><input id="f-alk" name="alk" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="140" /></div>
+<div class="field"><label for="f-temp">水温（°C）</label><input id="f-temp" name="temp" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="25" /></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">再計算する</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 計算結果サマリーをコピー</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 設計計算結果・運転診断チェック</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">計算中…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 この物理・化学挙動を60fpsのライブアニメーションで体感</h3>
+      <p>スライダーを操作して、<strong>ラボ #08：マルチバリア逆浸透膜（RO）水再利用＆スケーリング解析</strong> 内の粒子挙動・水理特性・プロセス応答をリアルタイムに確認できます。さらに100%無料のスタディパック＆60 MBオフラインAndroidアプリもダウンロード可能です。</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/ro_membrane_scaling_lab.html?lang=ja">▶ インタラクティブラボを開く</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=ja">⚡ プラントCAD・積算（BOQ）</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=ja">📘 無料スタディパック</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 実務計算例・設計基準値</h2>
+    <p>回収率 75%（給水 40 m³/h から透過水 30 m³/h）のとき、濃縮倍率 CF = 1 / (1 − 0.75) = 4.0× となり、濃縮水 TDS は4倍に上昇します。8040エレメント 45本（1,674 m²）では平均透過流束 17.9 LMH（10.5 GFD）となり、排水再利用に最適な運転条件です。</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">参考設計基準値（Metcalf &amp; Eddy 第5版 / WEF MOP 8 / US EPA / AWWA / JSWA）</caption>
+        <thead><tr><th>パラメータ</th><th>設計範囲</th><th>技術メモ</th></tr></thead>
+        <tbody><tr><th>排水再利用 RO 透過流束</th><td class="mono" data-label="設計範囲">14 – 20 LMH (8–12 GFD)</td><td data-label="技術メモ">かん水井戸水の場合：20–26 LMH</td></tr>
+<tr><th>濃縮倍率 CF</th><td class="mono" data-label="設計範囲">75% → 4× · 80% → 5×</td><td data-label="技術メモ">回収率 90% では濃縮水が10倍に濃縮！</td></tr>
+<tr><th>濃縮水 ランゲリア指数（LSI）上限</th><td class="mono" data-label="設計範囲">≤ 0 without antiscalant</td><td data-label="技術メモ">スケール防止剤併用で +1.8–2.2 まで許容</td></tr>
+<tr><th>濃縮水シリカ上限</th><td class="mono" data-label="設計範囲">120–150 mg/L in brine</td><td data-label="技術メモ">150–180 mg/L 超で不可逆的に重合・固化</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ 現場運転・資格試験でよくある落とし穴</h3>
+    <ul><li>濃縮水のランゲリア指数（LSI）とシリカ（SiO₂ &gt; 120–150 mg/L）を確認せず、排水再利用ROの回収率を 85% 超へ引き上げるミス：後段エレメントが数週間で岩石状にスケーリング閉塞します。</li><li>排水再利用ROを透過流束 20–22 LMH 超で運転すると、不可逆的な有機物バイオファウリングを引き起こします。</li><li>遊離塩素がわずか 0.1 mg/L でもポリアミド系RO膜に到達すると、脱塩機能層が永久に酸化劣化します（必ず重亜硫酸ナトリウム SBS 注入＋ORP計監視を設置すること）。</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ 技術FAQ（よくある質問）</h2>
+    <details class="faq"><summary>ランゲリア指数（LSI）の正（+）と負（−）は何を意味しますか？</summary><p>LSI &gt; 0 は炭酸カルシウムが過飽和でスケーリング（析出）傾向にあることを示し、LSI &lt; 0 は未飽和でコンクリートや金属配管に対して腐食傾向であることを示します。</p></details>
+<details class="faq"><summary>透過水量 30 m³/h に必要な 8040 RO膜エレメントの本数は？</summary><p>8040エレメント 1本の有効膜面積は約 37.2 m²（400 ft²）です。安全な再利用透過流束 18 LMH で設計すると 30,000 / 18 = 1,667 m² → 約 45本（例：6本装填ベッセルの 2:1 配列）が必要です。</p></details>
+<details class="faq"><summary>回収率の変化は濃縮水濃度にどのように影響しますか？</summary><p>CF = 1 / (1 − R) の非線形関係に従うため、回収率を 75% から 90% へ上げるだけで濃縮水の塩類濃度は 4倍から 10倍へ急増します。</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 関連する下水・排水処理計算ツール</h2>
+    <div class="related-grid"><a class="rel-link" href="../cooling-tower-cycles-silica-makeup-blowdown-calculator.html?lang=ja">冷却塔 濃縮倍数（CoC）・蒸発量・ブロー量＆シリカ上限（150 mg/L）計算ツール →</a>
+<a class="rel-link" href="../uv-disinfection-dose-uvt-calculator.html?lang=ja">UV 紫外線照射量（mJ/cm²）・紫外線透過率（UVT 254 nm）＆ 不活化率（Log-Kill）計算ツール →</a>
+<a class="rel-link" href="../epa-eu-who-effluent-standards-comparator.html?lang=ja">国際下水放流・再生水基準チェッカー（US EPA · Title 22 · EU UWWTD · WHO） →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · 無料エンジニアリング計算ワークベンチ（30インタラクティブラボ · 30計算ツール · 多言語対応）</span>
+    <span>
+      <a href="../../index.html?lang=ja">ラボ一覧</a> ·
+      <a href="index.html">15計算ツール (JA)</a> ·
+      <a href="../index.html?lang=ja">全計算ツール</a> ·
+      <a href="../../guides/ja/index.html">現場ガイド</a> ·
+      <a href="../../privacy.html">プライバシー</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=5"></script>
+</body>
+</html>

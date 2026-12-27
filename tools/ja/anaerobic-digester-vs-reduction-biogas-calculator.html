@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>嫌気性消化槽 容積・Van Kleeck 有機物分解率（VSR）＆ 加温熱収支 計算ツール | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/ja/anaerobic-digester-vs-reduction-biogas-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/anaerobic-digester-vs-reduction-biogas-calculator.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/tools/vi/anaerobic-digester-vs-reduction-biogas-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/anaerobic-digester-vs-reduction-biogas-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/tools/ja/anaerobic-digester-vs-reduction-biogas-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/tools/zh/anaerobic-digester-vs-reduction-biogas-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/tools/ar/anaerobic-digester-vs-reduction-biogas-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/anaerobic-digester-vs-reduction-biogas-calculator.html" />
+  <meta name="description" content="中温（35°C）嫌気性消化槽の槽容積、揮発性固形物負荷（VSLR）、Van Kleeck 式による VSR（EPA 503 基準 ≥38%）、バイオガス熱量、および生汚泥加温必要出力（kW）を算定します。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/ja/anaerobic-digester-vs-reduction-biogas-calculator.html" />
+  <meta property="og:title" content="嫌気性消化槽 容積・Van Kleeck 有機物分解率（VSR）＆ 加温熱収支 計算ツール | WaterTech Explained" />
+  <meta property="og:description" content="中温（35°C）嫌気性消化槽の槽容積、揮発性固形物負荷（VSLR）、Van Kleeck 式による VSR（EPA 503 基準 ≥38%）、バイオガス熱量、および生汚泥加温必要出力（kW）を算定します。" />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="嫌気性消化槽 容積・Van Kleeck 有機物分解率（VSR）＆ 加温熱収支 計算ツール | WaterTech Explained" />
+  <meta name="twitter:description" content="中温（35°C）嫌気性消化槽の槽容積、揮発性固形物負荷（VSLR）、Van Kleeck 式による VSR（EPA 503 基準 ≥38%）、バイオガス熱量、および生汚泥加温必要出力（kW）を算定します。" />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=5" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "ja", "name": "嫌気性消化槽 容積・Van Kleeck 有機物分解率（VSR）＆ 加温熱収支 計算ツール", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/ja/anaerobic-digester-vs-reduction-biogas-calculator.html", "description": "中温（35°C）嫌気性消化槽の槽容積、揮発性固形物負荷（VSLR）、Van Kleeck 式による VSR（EPA 503 基準 ≥38%）、バイオガス熱量、および生汚泥加温必要出力（kW）を算定します。", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "日本語計算ツール", "item": "https://watertechexplained.tech/tools/ja/"}, {"@type": "ListItem", "position": 3, "name": "嫌気性消化槽 容積・Van Kleeck 有機物分解率（VSR）＆ 加温熱収支 計算ツール", "item": "https://watertechexplained.tech/tools/ja/anaerobic-digester-vs-reduction-biogas-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "なぜ揮発性固形物分解率（VSR）の計算に Van Kleeck 式が必要なのですか？", "acceptedAnswer": {"@type": "Answer", "text": "揮発性有機物がガス化すると全固形物（分母）自体が減少する一方、無機灰分質量は不変だからです。Van Kleeck 式はこの分母縮小を厳密に補正します。"}}, {"@type": "Question", "name": "VFA / アルカリ度（CaCO₃換算）比が上昇している場合、何を意味しますか？", "acceptedAnswer": {"@type": "Answer", "text": "酸生成菌の反応速度がメタン生成菌を上回り始めているサインです。0.35–0.40 を超えたら pH が急落する前に汚泥投入負荷を下げ、撹拌と加温温度を点検します。"}}, {"@type": "Question", "name": "嫌気性消化槽のバイオガスだけで自槽の加温ボイラ熱量を賄えますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。一般的な都市下水の中温嫌気性消化槽は、投入濃縮汚泥の加温に必要な熱エネルギーの 3倍〜6倍のバイオガス熱量を生成します。"}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="ja" data-static-lang="ja" data-in-top15="1" data-copied-msg="✓ サマリーをコピーしました！" data-i18n-prefix="../i18n/" data-tool-slug="anaerobic-digester-vs-reduction-biogas-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=ja">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 日本語計算ツール15選</a>
+      <a class="tb-pill" href="../../guides/ja/index.html">📘 29種の技術ガイド</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=ja">📘 無料スタディパック</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 テーマ</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=ja">⚡ プロセス設計ビルダー</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=ja">ホーム</a> <span aria-hidden="true">/</span>
+    <a href="index.html">日本語計算ツール</a> <span aria-hidden="true">/</span>
+    <span>汚泥安定化・バイオガス回収</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● 無料オンライン計算ツール · 汚泥安定化・バイオガス回収</div>
+    <h1>嫌気性消化槽 容積・Van Kleeck 有機物分解率（VSR）＆ 加温熱収支 計算ツール</h1>
+    <p class="hero-sub">中温（35°C）嫌気性消化槽の槽容積、揮発性固形物負荷（VSLR）、Van Kleeck 式による VSR（EPA 503 基準 ≥38%）、バイオガス熱量、および生汚泥加温必要出力（kW）を算定します。</p>
+    <div class="formula-banner">VS_red% = (VS_in − VS_out) ÷ [VS_in · (1 − VS_out)]  |  V = Q · SRT  |  Q_heat = m·Cp·ΔT</div>
+  </section>
+
+  <section class="calc-grid" aria-label="設計計算ツール">
+    <div class="panel">
+      <h2>⚙️ 設計入力値・サンプル条件</h2>
+      <div class="preset-row" role="group" aria-label="プリセット"><button type="button" class="preset-btn active" data-preset="{&quot;q_sludge&quot;: 40, &quot;ts_pct&quot;: 5.0, &quot;vs_in&quot;: 75, &quot;vs_out&quot;: 55, &quot;srt_d&quot;: 20, &quot;t_feed&quot;: 20}">高率中温消化（SRT 20日 · 35°C）</button>
+<button type="button" class="preset-btn" data-preset="{&quot;q_sludge&quot;: 60, &quot;ts_pct&quot;: 6.0, &quot;vs_in&quot;: 78, &quot;vs_out&quot;: 68, &quot;srt_d&quot;: 10, &quot;t_feed&quot;: 15}">短SRT ウォッシュアウトの罠（10日！）</button>
+<button type="button" class="preset-btn" data-preset="{&quot;q_sludge&quot;: 50, &quot;ts_pct&quot;: 5.0, &quot;vs_in&quot;: 75, &quot;vs_out&quot;: 54, &quot;srt_d&quot;: 22, &quot;t_feed&quot;: 8}">寒冷地・冬季汚泥加温（8°C）</button></div>
+      <form id="wt-calc-form" data-calc="anaerobic_digester" novalidate>
+        <fieldset class="calc-fs">
+          <legend>処理場データ／試験問題の数値を入力</legend>
+          <div class="field-grid"><div class="field"><label for="f-q_sludge">濃縮生汚泥投入量（m³/d）</label><input id="f-q_sludge" name="q_sludge" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="40" /></div>
+<div class="field"><label for="f-ts_pct">投入汚泥 全固形物濃度（% TS）</label><input id="f-ts_pct" name="ts_pct" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="5.0" /><span class="hint">濃縮初沈＋余剰汚泥：4–6% TS</span></div>
+<div class="field"><label for="f-vs_in">投入汚泥 強熱減量・揮発性固形物（% of TS）</label><input id="f-vs_in" name="vs_in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="75" /></div>
+<div class="field"><label for="f-vs_out">消化汚泥 揮発性固形物（% of TS）</label><input id="f-vs_out" name="vs_out" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="55" /><span class="hint">75% → 55% 低下 = Van Kleeck VSR 59%！</span></div>
+<div class="field"><label for="f-srt_d">消化槽 汚泥滞留時間（SRT）（日）</label><input id="f-srt_d" name="srt_d" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="20" /><span class="hint">中温 35°C の下限目安：15–20 日</span></div>
+<div class="field"><label for="f-t_feed">投入生汚泥水温（°C）</label><input id="f-t_feed" name="t_feed" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="20" /></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">再計算する</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 計算結果サマリーをコピー</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 設計計算結果・運転診断チェック</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">計算中…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 この物理・化学挙動を60fpsのライブアニメーションで体感</h3>
+      <p>スライダーを操作して、<strong>ラボ #12：嫌気性消化＆バイオガスエネルギー回収ラボ</strong> 内の粒子挙動・水理特性・プロセス応答をリアルタイムに確認できます。さらに100%無料のスタディパック＆60 MBオフラインAndroidアプリもダウンロード可能です。</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/anaerobic_digester_lab.html?lang=ja">▶ インタラクティブラボを開く</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=ja">⚡ プラントCAD・積算（BOQ）</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=ja">📘 無料スタディパック</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 実務計算例・設計基準値</h2>
+    <p>生汚泥の揮発性固形物（VS）が 75% で投入され、消化汚泥が 55% で引き抜かれた場合、実際の有機物分解率（VSR）は 20% ではありません。無機灰分質量が不変であることを考慮した Van Kleeck 質量収支式より、VSR = (0.75 − 0.55) / [0.75 × (1 − 0.55)] = 59.3% となり、EPA Class-B 基準（38%以上）を十分に上回ります。</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">参考設計基準値（Metcalf &amp; Eddy 第5版 / WEF MOP 8 / US EPA / AWWA / JSWA）</caption>
+        <thead><tr><th>パラメータ</th><th>設計範囲</th><th>技術メモ</th></tr></thead>
+        <tbody><tr><th>中温消化 運転温度</th><td class="mono" data-label="設計範囲">35 – 37°C (95–98°F)</td><td data-label="技術メモ">日温度変動は ≤ ±0.5°C 以内に制御</td></tr>
+<tr><th>高率消化 設計 SRT / VSLR</th><td class="mono" data-label="設計範囲">15–20 d · 1.6–4.8 kg VS/m³·d</td><td data-label="技術メモ">EPA 503 Class B は 35°C で ≥ 15日 ＆ VSR ≥ 38% を規定</td></tr>
+<tr><th>消化ガス（バイオガス）組成</th><td class="mono" data-label="設計範囲">60–65% CH₄ · 35–40% CO₂</td><td data-label="技術メモ">低位発熱量 約 6.2 kWh/Nm³ バイオガス</td></tr>
+<tr><th>健全な VFA / アルカリ度比</th><td class="mono" data-label="設計範囲">0.10 – 0.30</td><td data-label="技術メモ">&gt; 0.4 は酸敗・pH崩壊の予兆</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ 現場運転・資格試験でよくある落とし穴</h3>
+    <ul><li>Van Kleeck 式を使わずに単純引き算（75% − 55% = 20%）をしてしまうミス：運転管理・FE 資格試験の定番トラップです。</li><li>35°C 中温消化で SRT を 15日未満に下げると増殖の遅いメタン生成古細菌が流出し、揮発性脂肪酸（VFA）が急増して消化槽 pH が急落（酸敗）します。</li><li>濃縮していない 1% 余剰汚泥（WAS）をそのまま投入すると、単なる水を温めるためだけに消化槽容積とボイラ熱量を5倍も浪費します。</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ 技術FAQ（よくある質問）</h2>
+    <details class="faq"><summary>なぜ揮発性固形物分解率（VSR）の計算に Van Kleeck 式が必要なのですか？</summary><p>揮発性有機物がガス化すると全固形物（分母）自体が減少する一方、無機灰分質量は不変だからです。Van Kleeck 式はこの分母縮小を厳密に補正します。</p></details>
+<details class="faq"><summary>VFA / アルカリ度（CaCO₃換算）比が上昇している場合、何を意味しますか？</summary><p>酸生成菌の反応速度がメタン生成菌を上回り始めているサインです。0.35–0.40 を超えたら pH が急落する前に汚泥投入負荷を下げ、撹拌と加温温度を点検します。</p></details>
+<details class="faq"><summary>嫌気性消化槽のバイオガスだけで自槽の加温ボイラ熱量を賄えますか？</summary><p>はい。一般的な都市下水の中温嫌気性消化槽は、投入濃縮汚泥の加温に必要な熱エネルギーの 3倍〜6倍のバイオガス熱量を生成します。</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 関連する下水・排水処理計算ツール</h2>
+    <div class="related-grid"><a class="rel-link" href="uasb-biogas-cod-methane-calculator.html">UASB 反応槽容積・上向流速＆バイオガス／メタン発電量 計算ツール →</a>
+<a class="rel-link" href="sludge-dewatering-99-to-80-polymer-calculator.html">汚泥脱水の減容計算（含水率 99% → 80% のパラドックス）＆ 高分子凝集剤注入量 計算ツール →</a>
+<a class="rel-link" href="svi-fm-ratio-sludge-age-calculator.html">汚泥容量指標（SVI）・F/M比・汚泥滞留時間（SRT / MCRT）・HRT 計算ツール →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · 無料エンジニアリング計算ワークベンチ（30インタラクティブラボ · 30計算ツール · 多言語対応）</span>
+    <span>
+      <a href="../../index.html?lang=ja">ラボ一覧</a> ·
+      <a href="index.html">15計算ツール (JA)</a> ·
+      <a href="../index.html?lang=ja">全計算ツール</a> ·
+      <a href="../../guides/ja/index.html">現場ガイド</a> ·
+      <a href="../../privacy.html">プライバシー</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=5"></script>
+</body>
+</html>

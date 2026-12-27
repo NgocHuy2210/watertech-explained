@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>悬浮填料（MBBR）填充率（30–67%）、生物膜比表面积与池容计算器 | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/zh/mbbr-media-fill-sizing-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/mbbr-media-fill-sizing-calculator.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/tools/vi/mbbr-media-fill-sizing-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/mbbr-media-fill-sizing-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/tools/ja/mbbr-media-fill-sizing-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/tools/zh/mbbr-media-fill-sizing-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/tools/ar/mbbr-media-fill-sizing-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/mbbr-media-fill-sizing-calculator.html" />
+  <meta name="description" content="依据表面面积负荷率（SALR）设计标准，计算悬浮填料（MBBR）投加体积（m³）、有效受保护生物膜面积（m²）、反应池容积及水力停留时间（HRT）。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/zh/mbbr-media-fill-sizing-calculator.html" />
+  <meta property="og:title" content="悬浮填料（MBBR）填充率（30–67%）、生物膜比表面积与池容计算器 | WaterTech Explained" />
+  <meta property="og:description" content="依据表面面积负荷率（SALR）设计标准，计算悬浮填料（MBBR）投加体积（m³）、有效受保护生物膜面积（m²）、反应池容积及水力停留时间（HRT）。" />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="悬浮填料（MBBR）填充率（30–67%）、生物膜比表面积与池容计算器 | WaterTech Explained" />
+  <meta name="twitter:description" content="依据表面面积负荷率（SALR）设计标准，计算悬浮填料（MBBR）投加体积（m³）、有效受保护生物膜面积（m²）、反应池容积及水力停留时间（HRT）。" />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=5" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "zh", "name": "悬浮填料（MBBR）填充率（30–67%）、生物膜比表面积与池容计算器", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/zh/mbbr-media-fill-sizing-calculator.html", "description": "依据表面面积负荷率（SALR）设计标准，计算悬浮填料（MBBR）投加体积（m³）、有效受保护生物膜面积（m²）、反应池容积及水力停留时间（HRT）。", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "中文工艺计算器", "item": "https://watertechexplained.tech/tools/zh/"}, {"@type": "ListItem", "position": 3, "name": "悬浮填料（MBBR）填充率（30–67%）、生物膜比表面积与池容计算器", "item": "https://watertechexplained.tech/tools/zh/mbbr-media-fill-sizing-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "zh", "mainEntity": [{"@type": "Question", "name": "悬浮填料（MBBR）的最大允许填充率是多少？", "acceptedAnswer": {"@type": "Answer", "text": "填料堆积体积占反应池有效容积的比例绝不可超过 65–67%。超过 67% 时，填料失去流化空间并在出水拦截筛网前堆积抱团。"}}, {"@type": "Question", "name": "纯 MBBR 工艺需要回流污泥（RAS）吗？", "acceptedAnswer": {"@type": "Answer", "text": "纯悬浮填料（MBBR）工艺不需要回流污泥（RAS），因为微生物附着生长在漂浮的 HDPE 载体上。而复合泥膜工艺（IFAS）则同时保留悬浮态 MLSS（配 RAS 回流）与悬浮填料。"}}, {"@type": "Question", "name": "悬浮填料（MBBR）比常规活性污泥法（CAS）能节省多少池容？", "acceptedAnswer": {"@type": "Answer", "text": "通常可缩减 50–70% 的生物池容积（HRT 仅 2–4 h，对比 CAS 的 6–8 h），非常适合地下室、酒店及零新增用地提标改造项目。"}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="zh" data-static-lang="zh" data-in-top15="1" data-copied-msg="✅ 已复制结果摘要" data-i18n-prefix="../i18n/" data-tool-slug="mbbr-media-fill-sizing-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=zh">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 15 个中文工艺计算器</a>
+      <a class="tb-pill" href="../../guides/zh/index.html">📖 29 篇故障排查指南</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=zh">📘 免费备考资料包</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 主题</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=zh">⚡ 工艺生成器</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=zh">首页</a> <span aria-hidden="true">/</span>
+    <a href="index.html">中文工艺计算器</a> <span aria-hidden="true">/</span>
+    <span>生物膜工艺设计</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● 免费在线计算器 · 生物膜工艺设计</div>
+    <h1>悬浮填料（MBBR）填充率（30–67%）、生物膜比表面积与池容计算器</h1>
+    <p class="hero-sub">依据表面面积负荷率（SALR）设计标准，计算悬浮填料（MBBR）投加体积（m³）、有效受保护生物膜面积（m²）、反应池容积及水力停留时间（HRT）。</p>
+    <div class="formula-banner">Area (m²) = BOD_rem (g/d) ÷ SALR  |  V_media = Area ÷ SSA  |  V_tank = V_media ÷ Fill%</div>
+  </section>
+
+  <section class="calc-grid" aria-label="工艺计算器">
+    <div class="panel">
+      <h2>⚙️ 设计输入参数与快捷工况</h2>
+      <div class="preset-row" role="group" aria-label="快捷工况"><button type="button" class="preset-btn active" data-preset="{&quot;flow&quot;: 500, &quot;bod_in&quot;: 240, &quot;bod_out&quot;: 25, &quot;ssa&quot;: 500, &quot;fill&quot;: 50, &quot;salr&quot;: 10}">酒店污水厂改造（500 m³/d · K1 填料）</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 500, &quot;bod_in&quot;: 240, &quot;bod_out&quot;: 25, &quot;ssa&quot;: 800, &quot;fill&quot;: 45, &quot;salr&quot;: 10}">高比表面积 K5 填料（800 m²/m³）</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 500, &quot;bod_in&quot;: 40, &quot;bod_out&quot;: 5, &quot;ssa&quot;: 500, &quot;fill&quot;: 55, &quot;salr&quot;: 1.2}">硝化深度抛光（SALR 1.2）</button></div>
+      <form id="wt-calc-form" data-calc="mbbr_sizing" novalidate>
+        <fieldset class="calc-fs">
+          <legend>输入水厂运行或考试计算参数</legend>
+          <div class="field-grid"><div class="field"><label for="f-flow">设计流量 Q（m³/d）</label><input id="f-flow" name="flow" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="500" /></div>
+<div class="field"><label for="f-bod_in">进水 BOD₅（mg/L）</label><input id="f-bod_in" name="bod_in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="250" /></div>
+<div class="field"><label for="f-bod_out">目标出水 BOD₅（mg/L）</label><input id="f-bod_out" name="bod_out" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="25" /></div>
+<div class="field"><label for="f-ssa">有效受保护比表面积 SSA（m²/m³）</label><input id="f-ssa" name="ssa" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="500" /><span class="hint">K1 ≈ 500 · K3 ≈ 500 · K5 ≈ 800 m²/m³</span></div>
+<div class="field"><label for="f-fill">悬浮填料填充率（%）</label><input id="f-fill" name="fill" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="50" /><span class="hint">安全流化上限：60–67%</span></div>
+<div class="field"><label for="f-salr">设计面积负荷 SALR（g BOD / m²·d）</label><input id="f-salr" name="salr" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="10" /><span class="hint">除 BOD：7–15 · 硝化：0.8–1.5</span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">重新计算</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 复制结果摘要</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 工程计算结果与运行诊断</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">计算中…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 60fps 实时动态观察背后物理与工艺原理</h3>
+      <p>在 <strong>实验室 #11：MBR vs. MBBR vs. 常规活性污泥全面对比</strong> 中拖动滑块，实时观察颗粒运动、水力学与工艺响应——还可下载 100% 免费的备考资料包与 60 MB 离线 Android 应用。</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/mbr_fouling_lab.html?lang=zh">▶ 打开交互式实验室</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=zh">⚡ 全厂 CAD 与工程量清单</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=zh">📘 免费备考资料包</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 工程计算算例与设计基准</h2>
+    <p>某 500 m³/d 项目需去除 225 mg/L BOD₅（112.5 kg/d = 112,500 g/d），取 SALR = 10 g/m²·d，所需生物膜面积为 11,250 m²。采用 K1 悬浮填料（500 m²/m³）需填料 22.5 m³；按 50% 填充率计算，MBBR 反应池仅需 45 m³（HRT = 2.16 h，容积仅为常规活性污泥法的 1/3！）。</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">参考设计标准（Metcalf &amp; Eddy 第 5 版 / WEF MOP 8 / US EPA / AWWA / GB 50014）</caption>
+        <thead><tr><th>参数</th><th>设计范围</th><th>工程说明</th></tr></thead>
+        <tbody><tr><th>安全填充率范围</th><td class="mono" data-label="设计范围">30% – 60% (Max 67%)</td><td data-label="工程说明">初期宜按 40–50% 投加，预留远期扩容余量</td></tr>
+<tr><th>除碳 BOD 面积负荷 SALR</th><td class="mono" data-label="设计范围">7 – 15 g BOD/m²·d</td><td data-label="工程说明">高负荷粗处理可达 20–25 g/m²·d</td></tr>
+<tr><th>硝化面积负荷 SALR</th><td class="mono" data-label="设计范围">0.8 – 1.5 g NH₄-N/m²·d</td><td data-label="工程说明">须维持 DO ≥ 3.0–4.0 mg/L 以保证氧穿透生物膜</td></tr>
+<tr><th>出水拦截筛网缝隙</th><td class="mono" data-label="设计范围">0.6 × carrier diameter</td><td data-label="工程说明">采用 316L 不锈钢楔形丝网并配底部气冲吹扫</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ 现场运行与执业考试常见陷阱</h3>
+    <ul><li>悬浮填料填充率超过 65–67%：填料相互锁死成团无法流化翻滚，产生严重死区并堵塞出水拦截筛网。</li><li>误用填料总外表积代替“有效受保护内表面积”——填料外缘在相互碰撞摩擦中生物膜会被不断冲刷脱落！</li><li>省去中/粗气泡穿孔曝气布气管：MBBR 需要更高溶解氧（硝化段 3–4 mg/L）及足够搅拌气水比来维持填料流化。</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ 工程常见问题解答（FAQ）</h2>
+    <details class="faq"><summary>悬浮填料（MBBR）的最大允许填充率是多少？</summary><p>填料堆积体积占反应池有效容积的比例绝不可超过 65–67%。超过 67% 时，填料失去流化空间并在出水拦截筛网前堆积抱团。</p></details>
+<details class="faq"><summary>纯 MBBR 工艺需要回流污泥（RAS）吗？</summary><p>纯悬浮填料（MBBR）工艺不需要回流污泥（RAS），因为微生物附着生长在漂浮的 HDPE 载体上。而复合泥膜工艺（IFAS）则同时保留悬浮态 MLSS（配 RAS 回流）与悬浮填料。</p></details>
+<details class="faq"><summary>悬浮填料（MBBR）比常规活性污泥法（CAS）能节省多少池容？</summary><p>通常可缩减 50–70% 的生物池容积（HRT 仅 2–4 h，对比 CAS 的 6–8 h），非常适合地下室、酒店及零新增用地提标改造项目。</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 相关污水处理工程计算器</h2>
+    <div class="related-grid"><a class="rel-link" href="blower-aeration-sotr-kw-calculator.html">曝气鼓风机 AOTR/SOTR、供风量（Nm³/h）与轴功率（kW）计算器 →</a>
+<a class="rel-link" href="lamella-clarifier-sor-sizing-calculator.html">60° 斜板（Lamella）沉淀池有效面积（Hazen）、表面水力负荷（SOR）与 PAC 投加计算器 →</a>
+<a class="rel-link" href="../mbr-membrane-flux-tmp-area-calculator.html?lang=zh">MBR 膜面积、净通量 vs. 瞬时膜通量（LMH/GFD）、跨膜压差（TMP）透水率与膜擦洗曝气计算器 →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · 免费开放工程计算工作台（30 个交互式实验室 · 30 个计算器 · 6 种语言）</span>
+    <span>
+      <a href="../../index.html?lang=zh">交互式实验室首页</a> ·
+      <a href="index.html">15 计算器 (ZH)</a> ·
+      <a href="../index.html?lang=zh">全部计算器</a> ·
+      <a href="../../guides/zh/index.html">故障排查指南</a> ·
+      <a href="../../privacy.html">隐私政策</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=5"></script>
+</body>
+</html>

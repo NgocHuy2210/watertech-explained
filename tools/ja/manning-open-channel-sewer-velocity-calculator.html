@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>マニング公式 開水路下水管流量・部分満管流速＆掃流流速 計算ツール | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/ja/manning-open-channel-sewer-velocity-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/manning-open-channel-sewer-velocity-calculator.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/tools/vi/manning-open-channel-sewer-velocity-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/manning-open-channel-sewer-velocity-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/tools/ja/manning-open-channel-sewer-velocity-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/tools/zh/manning-open-channel-sewer-velocity-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/tools/ar/manning-open-channel-sewer-velocity-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/manning-open-channel-sewer-velocity-calculator.html" />
+  <meta name="description" content="円形自然流下下水管の部分満管流量（Q）、マニング流速（v）、径深（Rh）、フルード数、および H₂S 腐敗・堆積を防ぐ掃流流速（≥ 0.60 m/s）を算定します。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/ja/manning-open-channel-sewer-velocity-calculator.html" />
+  <meta property="og:title" content="マニング公式 開水路下水管流量・部分満管流速＆掃流流速 計算ツール | WaterTech Explained" />
+  <meta property="og:description" content="円形自然流下下水管の部分満管流量（Q）、マニング流速（v）、径深（Rh）、フルード数、および H₂S 腐敗・堆積を防ぐ掃流流速（≥ 0.60 m/s）を算定します。" />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="マニング公式 開水路下水管流量・部分満管流速＆掃流流速 計算ツール | WaterTech Explained" />
+  <meta name="twitter:description" content="円形自然流下下水管の部分満管流量（Q）、マニング流速（v）、径深（Rh）、フルード数、および H₂S 腐敗・堆積を防ぐ掃流流速（≥ 0.60 m/s）を算定します。" />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=5" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "ja", "name": "マニング公式 開水路下水管流量・部分満管流速＆掃流流速 計算ツール", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/ja/manning-open-channel-sewer-velocity-calculator.html", "description": "円形自然流下下水管の部分満管流量（Q）、マニング流速（v）、径深（Rh）、フルード数、および H₂S 腐敗・堆積を防ぐ掃流流速（≥ 0.60 m/s）を算定します。", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "日本語計算ツール", "item": "https://watertechexplained.tech/tools/ja/"}, {"@type": "ListItem", "position": 3, "name": "マニング公式 開水路下水管流量・部分満管流速＆掃流流速 計算ツール", "item": "https://watertechexplained.tech/tools/ja/manning-open-channel-sewer-velocity-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "なぜ円形下水管は 100% 満管より 94% 水深の方が多く流れるのですか？", "acceptedAnswer": {"@type": "Answer", "text": "管頂付近の残り 6% を満たす際、通水断面積はほとんど増えない一方で壁面摩擦を生む潤辺長が急増するため、径深 Rh がわずかに低下するからです。"}}, {"@type": "Question", "name": "DN200（8インチ）汚水管の最小勾配の目安は？", "acceptedAnswer": {"@type": "Answer", "text": "設計流量時に 0.60 m/s 以上の掃流流速を確保するため、一般に 0.40%〜0.50%（メートル法 1/D 則：1/200 = 0.5%）が目安です。"}}, {"@type": "Question", "name": "卵形管はなぜ低水時の流速を改善できるのですか？", "acceptedAnswer": {"@type": "Answer", "text": "底部が狭いV字形状になっているため、深夜3時のような少量流でも水深と径深 Rh を大きく保ち、掘削勾配を急にすることなく 0.60 m/s 以上を維持できるためです。"}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="ja" data-static-lang="ja" data-in-top15="1" data-copied-msg="✓ サマリーをコピーしました！" data-i18n-prefix="../i18n/" data-tool-slug="manning-open-channel-sewer-velocity-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=ja">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 日本語計算ツール15選</a>
+      <a class="tb-pill" href="../../guides/ja/index.html">📘 29種の技術ガイド</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=ja">📘 無料スタディパック</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 テーマ</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=ja">⚡ プロセス設計ビルダー</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=ja">ホーム</a> <span aria-hidden="true">/</span>
+    <a href="index.html">日本語計算ツール</a> <span aria-hidden="true">/</span>
+    <span>自然流下管きょ水理</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● 無料オンライン計算ツール · 自然流下管きょ水理</div>
+    <h1>マニング公式 開水路下水管流量・部分満管流速＆掃流流速 計算ツール</h1>
+    <p class="hero-sub">円形自然流下下水管の部分満管流量（Q）、マニング流速（v）、径深（Rh）、フルード数、および H₂S 腐敗・堆積を防ぐ掃流流速（≥ 0.60 m/s）を算定します。</p>
+    <div class="formula-banner">v = (1/n) · Rh^(2/3) · S^(1/2)  |  Q = A · v  |  Self-Cleansing v ≥ 0.60 m/s (2.0 ft/s)</div>
+  </section>
+
+  <section class="calc-grid" aria-label="設計計算ツール">
+    <div class="panel">
+      <h2>⚙️ 設計入力値・サンプル条件</h2>
+      <div class="preset-row" role="group" aria-label="プリセット"><button type="button" class="preset-btn active" data-preset="{&quot;diam_mm&quot;: 300, &quot;slope_pct&quot;: 0.5, &quot;n_manning&quot;: 0.013, &quot;fill_pct&quot;: 50}">DN300 自然流下管（勾配 0.5% · 水深比 50%）</button>
+<button type="button" class="preset-btn" data-preset="{&quot;diam_mm&quot;: 400, &quot;slope_pct&quot;: 0.25, &quot;n_manning&quot;: 0.013, &quot;fill_pct&quot;: 15}">深夜3時 少量流の土砂堆積（水深比 15%）</button>
+<button type="button" class="preset-btn" data-preset="{&quot;diam_mm&quot;: 600, &quot;slope_pct&quot;: 0.35, &quot;n_manning&quot;: 0.012, &quot;fill_pct&quot;: 93}">ピーク最大流下能力（水深比 93%）</button></div>
+      <form id="wt-calc-form" data-calc="manning_sewer" novalidate>
+        <fieldset class="calc-fs">
+          <legend>処理場データ／試験問題の数値を入力</legend>
+          <div class="field-grid"><div class="field"><label for="f-diam_mm">管内径 D（mm）</label><input id="f-diam_mm" name="diam_mm" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="300" /></div>
+<div class="field"><label for="f-slope_pct">管底勾配 S（%）</label><input id="f-slope_pct" name="slope_pct" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.5" /><span class="hint">0.5% = 0.005 m/m（5 mm/m）</span></div>
+<div class="field"><label for="f-n_manning">マニング粗度係数 n</label><input id="f-n_manning" name="n_manning" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.013" /><span class="hint">PVC/HDPE：0.010–0.011 · コンクリート：0.013</span></div>
+<div class="field"><label for="f-fill_pct">水深比 y/D（%）</label><input id="f-fill_pct" name="fill_pct" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="50" /><span class="hint">自然流下の最大流量は水深比 93.8% で発生！</span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">再計算する</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 計算結果サマリーをコピー</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 設計計算結果・運転診断チェック</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">計算中…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 この物理・化学挙動を60fpsのライブアニメーションで体感</h3>
+      <p>スライダーを操作して、<strong>ラボ #19：卵形管 vs. 円形管の部分満管流況比較</strong> 内の粒子挙動・水理特性・プロセス応答をリアルタイムに確認できます。さらに100%無料のスタディパック＆60 MBオフラインAndroidアプリもダウンロード可能です。</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/egg_sewer_hydraulics.html?lang=ja">▶ インタラクティブラボを開く</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=ja">⚡ プラントCAD・積算（BOQ）</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=ja">📘 無料スタディパック</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 実務計算例・設計基準値</h2>
+    <p>勾配 0.50% の DN300 コンクリート下水管（n = 0.013）が半満管（y/D = 50%）で流れると、流量 34.4 L/s（2,970 m³/d）、流速 0.97 m/s となり掃流流速 0.60 m/s 以上を安全に満たします。一方、晴天時低水（水深比 15%）では流速が 0.50 m/s へ低下し土砂が堆積します。</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">参考設計基準値（Metcalf &amp; Eddy 第5版 / WEF MOP 8 / US EPA / AWWA / JSWA）</caption>
+        <thead><tr><th>パラメータ</th><th>設計範囲</th><th>技術メモ</th></tr></thead>
+        <tbody><tr><th>最小掃流流速</th><td class="mono" data-label="設計範囲">≥ 0.60 – 0.70 m/s (2.0 ft/s)</td><td data-label="技術メモ">有機性土砂の堆積と H₂S 腐敗を防止</td></tr>
+<tr><th>コンクリート管 最大許容流速</th><td class="mono" data-label="設計範囲">≤ 3.0 – 4.0 m/s</td><td data-label="技術メモ">過大流速は H₂S 放散と管底摩耗を促進</td></tr>
+<tr><th>設計最大水深比</th><td class="mono" data-label="設計範囲">50% – 75% (max 80%)</td><td data-label="技術メモ">換気と急増水への余裕空間を確保</td></tr>
+<tr><th>マニング粗度係数 n</th><td class="mono" data-label="設計範囲">HDPE 0.011 · Concrete 0.013</td><td data-label="技術メモ">コルゲート金属管：0.022–0.024</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ 現場運転・資格試験でよくある落とし穴</h3>
+    <ul><li>100% 満管時に最大流量になるという誤解：自然流下円形管の最大通水能力は水深比 y/D = 93.8%（満管流量の約 107.6%）で生じます。管頂に接すると断面積はほとんど増えずに潤辺摩擦だけが急増するためです。</li><li>「念のため」と自然流下管を過大口径にすると、晴天時の水深比 y/D が浅くなり流速が 0.60 m/s 未満へ低下し、管内が H₂S ガス発生源と化します。</li><li>%表記勾配（0.5%）と小数勾配（0.005 m/m）の取り違え：流速が 10倍狂います。</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ 技術FAQ（よくある質問）</h2>
+    <details class="faq"><summary>なぜ円形下水管は 100% 満管より 94% 水深の方が多く流れるのですか？</summary><p>管頂付近の残り 6% を満たす際、通水断面積はほとんど増えない一方で壁面摩擦を生む潤辺長が急増するため、径深 Rh がわずかに低下するからです。</p></details>
+<details class="faq"><summary>DN200（8インチ）汚水管の最小勾配の目安は？</summary><p>設計流量時に 0.60 m/s 以上の掃流流速を確保するため、一般に 0.40%〜0.50%（メートル法 1/D 則：1/200 = 0.5%）が目安です。</p></details>
+<details class="faq"><summary>卵形管はなぜ低水時の流速を改善できるのですか？</summary><p>底部が狭いV字形状になっているため、深夜3時のような少量流でも水深と径深 Rh を大きく保ち、掘削勾配を急にすることなく 0.60 m/s 以上を維持できるためです。</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 関連する下水・排水処理計算ツール</h2>
+    <div class="related-grid"><a class="rel-link" href="../pipe-volume-0785d2-head-pressure-calculator.html?lang=ja">管断面積（0.785 D²）・管内体積・流速＆静水圧（2.31 ft/PSI · 10.2 m/bar）計算ツール →</a>
+<a class="rel-link" href="../h2s-odor-control-scrubber-carbon-calculator.html?lang=ja">H₂S 臭気対策 活性炭交換寿命・空塔接触時間（EBCT）＆ 薬液洗浄塔 計算ツール →</a>
+<a class="rel-link" href="../grit-chamber-vortex-stokes-settling-calculator.html?lang=ja">沈砂池 ストークス沈降速度・旋回流（ボルテックス）径＆水面積負荷（SOR）計算ツール →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · 無料エンジニアリング計算ワークベンチ（30インタラクティブラボ · 30計算ツール · 多言語対応）</span>
+    <span>
+      <a href="../../index.html?lang=ja">ラボ一覧</a> ·
+      <a href="index.html">15計算ツール (JA)</a> ·
+      <a href="../index.html?lang=ja">全計算ツール</a> ·
+      <a href="../../guides/ja/index.html">現場ガイド</a> ·
+      <a href="../../privacy.html">プライバシー</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=5"></script>
+</body>
+</html>

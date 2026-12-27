@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi" data-calc-lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Tính Xâm Thực Bơm (NPSHa), Xung Áp Búa Nước Joukowsky &amp; Biến Tần VFD | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/vi/pump-npsh-water-hammer-vfd-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/pump-npsh-water-hammer-vfd-calculator.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/tools/vi/pump-npsh-water-hammer-vfd-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/pump-npsh-water-hammer-vfd-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/tools/ja/pump-npsh-water-hammer-vfd-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/tools/zh/pump-npsh-water-hammer-vfd-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/tools/ar/pump-npsh-water-hammer-vfd-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/pump-npsh-water-hammer-vfd-calculator.html" />
+  <meta name="description" content="Kiểm toán biên an toàn xâm thực bơm (NPSHa ≥ NPSHr + 0.6 m), thời gian đóng van tới hạn Tc = 2L/a, đỉnh xung áp búa nước Joukowsky (bar) và mức tiết kiệm điện biến tần VFD (P ∝ N³)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/vi/pump-npsh-water-hammer-vfd-calculator.html" />
+  <meta property="og:title" content="Tính Xâm Thực Bơm (NPSHa), Xung Áp Búa Nước Joukowsky &amp; Biến Tần VFD | WaterTech Explained" />
+  <meta property="og:description" content="Kiểm toán biên an toàn xâm thực bơm (NPSHa ≥ NPSHr + 0.6 m), thời gian đóng van tới hạn Tc = 2L/a, đỉnh xung áp búa nước Joukowsky (bar) và mức tiết kiệm điện biến tần VFD (P ∝ N³)." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tính Xâm Thực Bơm (NPSHa), Xung Áp Búa Nước Joukowsky &amp; Biến Tần VFD | WaterTech Explained" />
+  <meta name="twitter:description" content="Kiểm toán biên an toàn xâm thực bơm (NPSHa ≥ NPSHr + 0.6 m), thời gian đóng van tới hạn Tc = 2L/a, đỉnh xung áp búa nước Joukowsky (bar) và mức tiết kiệm điện biến tần VFD (P ∝ N³)." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=5" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "vi", "name": "Tính Xâm Thực Bơm (NPSHa), Xung Áp Búa Nước Joukowsky & Biến Tần VFD", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/vi/pump-npsh-water-hammer-vfd-calculator.html", "description": "Kiểm toán biên an toàn xâm thực bơm (NPSHa ≥ NPSHr + 0.6 m), thời gian đóng van tới hạn Tc = 2L/a, đỉnh xung áp búa nước Joukowsky (bar) và mức tiết kiệm điện biến tần VFD (P ∝ N³).", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Công cụ Tiếng Việt", "item": "https://watertechexplained.tech/tools/vi/"}, {"@type": "ListItem", "position": 3, "name": "Tính Xâm Thực Bơm (NPSHa), Xung Áp Búa Nước Joukowsky & Biến Tần VFD", "item": "https://watertechexplained.tech/tools/vi/pump-npsh-water-hammer-vfd-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "vi", "mainEntity": [{"@type": "Question", "name": "Tại sao nước thải lạnh 25°C vẫn có thể sôi bên trong máy bơm?", "acceptedAnswer": {"@type": "Answer", "text": "Nước sẽ sôi bất cứ khi nào áp suất cục bộ giảm xuống bằng áp suất hơi bão hòa (0.032 bar tuyệt đối ở 25°C). Vận tốc dòng chảy cao tại mắt cánh bơm tạo vùng chân không cục bộ, làm hình thành bọt hơi và vỡ bọt với xung áp >1,000 MPa."}}, {"@type": "Question", "name": "Giá trị Tc = 2L/a có ý nghĩa gì trong hiện tượng búa nước?", "acceptedAnswer": {"@type": "Answer", "text": "Đây là thời gian khứ hồi để sóng áp suất truyền dọc đường ống tới bể chứa rồi phản xạ ngược trở lại. Mọi thao tác đóng van nhanh hơn 2L/a đều tạo ra xung áp Joukowsky cực đại theo lý thuyết."}}, {"@type": "Question", "name": "Tại sao giảm tốc độ bơm 20% lại tiết kiệm gần 50% điện năng?", "acceptedAnswer": {"@type": "Answer", "text": "Bơm ly tâm tuân theo định luật đồng dạng (Affinity Laws): Lưu lượng Q ∝ N, Cột áp H ∝ N², và Công suất trục P ∝ N³. Do đó 0.80³ = 0.512 (giảm 48.8% công suất điện)."}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="vi" data-static-lang="vi" data-in-top15="1" data-copied-msg="✓ Đã sao chép kết quả!" data-i18n-prefix="../i18n/" data-tool-slug="pump-npsh-water-hammer-vfd-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=vi">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 31 Công Cụ (Tiếng Việt)</a>
+      <a class="tb-pill" href="../../guides/vi/index.html">📘 30 Cẩm nang</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=vi">🎓 Study Pack Miễn Phí</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 Giao diện</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=vi">⚡ Bộ Dựng Sơ Đồ</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=vi">Trang chủ</a> <span aria-hidden="true">/</span>
+    <a href="index.html">Công cụ Tiếng Việt</a> <span aria-hidden="true">/</span>
+    <span>BƠM · XÂM THỰC · BÚA NƯỚC</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● CÔNG CỤ TÍNH MIỄN PHÍ · BƠM · XÂM THỰC · BÚA NƯỚC</div>
+    <h1>Tính Xâm Thực Bơm (NPSHa), Xung Áp Búa Nước Joukowsky &amp; Biến Tần VFD</h1>
+    <p class="hero-sub">Kiểm toán biên an toàn xâm thực bơm (NPSHa ≥ NPSHr + 0.6 m), thời gian đóng van tới hạn Tc = 2L/a, đỉnh xung áp búa nước Joukowsky (bar) và mức tiết kiệm điện biến tần VFD (P ∝ N³).</p>
+    <div class="formula-banner">NPSHa = 10.33 + Hs − hf − hv  |  Tc = 2L / a  |  ΔH = a·Δv / g  |  P/P₀ = (N/N₀)³</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Máy tính kỹ thuật">
+    <div class="panel">
+      <h2>⚙️ Thông số đầu vào &amp; Kịch bản mẫu</h2>
+      <div class="preset-row" role="group" aria-label="Kịch bản mẫu"><button type="button" class="preset-btn active" data-preset="{&quot;hs&quot;: 1.5, &quot;hf&quot;: 0.5, &quot;npshr&quot;: 4.0, &quot;pipe_l&quot;: 600, &quot;vel&quot;: 1.85, &quot;wave_a&quot;: 1050, &quot;tc&quot;: 0.5, &quot;hz&quot;: 50}">Đóng van 0.5s nổ ống (PN16!)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;hs&quot;: -6.5, &quot;hf&quot;: 1.0, &quot;npshr&quot;: 4.2, &quot;pipe_l&quot;: 600, &quot;vel&quot;: 1.6, &quot;wave_a&quot;: 1050, &quot;tc&quot;: 8.0, &quot;hz&quot;: 50}">Xâm thực hút sâu (-6.5m)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;hs&quot;: 1.5, &quot;hf&quot;: 0.5, &quot;npshr&quot;: 4.0, &quot;pipe_l&quot;: 600, &quot;vel&quot;: 1.5, &quot;wave_a&quot;: 1050, &quot;tc&quot;: 8.0, &quot;hz&quot;: 40}">Đóng chậm 8s an toàn + VFD 40 Hz</button></div>
+      <form id="wt-calc-form" data-calc="pump_npsh_hammer" novalidate>
+        <fieldset class="calc-fs">
+          <legend>Nhập số liệu trạm / bài toán</legend>
+          <div class="field-grid"><div class="field"><label for="f-hs">Cột áp hút tĩnh Hs (m)</label><input id="f-hs" name="hs" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1.5" /><span class="hint">+ hút ngập (an toàn); − hút sâu (dễ xâm thực)</span></div>
+<div class="field"><label for="f-hf">Tổn thất đường ống hút hf (m)</label><input id="f-hf" name="hf" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.5" /></div>
+<div class="field"><label for="f-npshr">NPSHr yêu cầu của bơm (m)</label><input id="f-npshr" name="npshr" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="4.0" /></div>
+<div class="field"><label for="f-pipe_l">Chiều dài tuyến ống đẩy L (m)</label><input id="f-pipe_l" name="pipe_l" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="600" /></div>
+<div class="field"><label for="f-vel">Vận tốc trong ống v (m/s)</label><input id="f-vel" name="vel" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1.85" /></div>
+<div class="field"><label for="f-wave_a">Tốc độ sóng âm a (m/s)</label><input id="f-wave_a" name="wave_a" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1050" /><span class="hint">Gang/Thép ~1.050 · HDPE ~350–450</span></div>
+<div class="field"><label for="f-tc">Thời gian đóng van Tc (giây)</label><input id="f-tc" name="tc" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.5" /></div>
+<div class="field"><label for="f-hz">Tần số biến tần VFD (Hz / chuẩn 50)</label><input id="f-hz" name="hz" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="40" /></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">Tính ngay</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 Sao chép kết quả</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 Kết quả tính toán &amp; Cảnh báo vận hành</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Đang tính toán…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</h3>
+      <p>Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #24: Thủy kích Búa nước, Xâm thực NPSH &amp; Biến tần VFD</strong> — kèm bộ Study Pack 200 câu &amp; App Android chạy Offline 100%.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/pump_hammer_npsh_lab.html?lang=vi">▶ Mở Mô Phỏng 60fps</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=vi">📘 Study Pack Miễn Phí</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</h2>
+    <p>Trên tuyến ống gang 600 m (a = 1.050 m/s), thời gian tới hạn Tc = 2×600/1050 = 1.14 giây. Đóng van trong 0.5 giây ở v = 1.85 m/s sinh xung áp +198 m (+19.4 bar), phá vỡ ống PN16! Kéo dài đóng van lên 8 giây + bình tích áp N₂ giảm xung &gt;75%.</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</caption>
+        <thead><tr><th>Thông số</th><th>Ngưỡng thiết kế</th><th>Ghi chú kỹ thuật</th></tr></thead>
+        <tbody><tr><th>Hệ số dự phòng an toàn NPSH</th><td class="mono" data-label="Ngưỡng thiết kế">NPSHa ≥ NPSHr + 0.6 m</td><td data-label="Ghi chú kỹ thuật">Ngưỡng tối thiểu theo chuẩn Viện Thủy lực ANSI/HI 9.6.1</td></tr>
+<tr><th>Quy tắc đóng van chậm chống búa nước</th><td class="mono" data-label="Ngưỡng thiết kế">Tc &gt; 5 × (2L / a)</td><td data-label="Ghi chú kỹ thuật">Kết hợp bình tích áp màng khí N₂ nén sẵn trên tuyến ống dài</td></tr>
+<tr><th>Vận tốc sóng ống gang / thép so với HDPE</th><td class="mono" data-label="Ngưỡng thiết kế">1,050 vs 400 m/s</td><td data-label="Ghi chú kỹ thuật">Ống HDPE đàn hồi giúp giảm xung áp Joukowsky ~60%</td></tr>
+<tr><th>Tiết kiệm điện năng theo lũy thừa bậc 3 VFD</th><td class="mono" data-label="Ngưỡng thiết kế">40 Hz = 51% kW</td><td data-label="Ghi chú kỹ thuật">35 Hz = 34% kW (áp dụng cho hệ cột áp tĩnh thấp)</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</h3>
+    <ul><li>Khép van ở đường HÚT làm tăng vọt tổn thất hf và gây xâm thực phá hủy cánh bơm ngay lập tức — chỉ bao giờ điều tiết ở van ĐẨY hoặc bằng biến tần VFD.</li><li>Đóng van nhanh hơn Tc = 2L/a luôn tạo đỉnh xung áp Joukowsky cực đại bất kể nhanh hơn bao nhiêu.</li><li>Giảm tần số biến tần từ 50 Hz xuống 40 Hz (80% tốc độ) giúp công suất trục giảm theo lập phương xuống 0.8³ = 51.2%!</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ Câu hỏi kỹ thuật thường gặp (FAQ)</h2>
+    <details class="faq"><summary>Tại sao nước thải lạnh 25°C vẫn có thể sôi bên trong máy bơm?</summary><p>Nước sẽ sôi bất cứ khi nào áp suất cục bộ giảm xuống bằng áp suất hơi bão hòa (0.032 bar tuyệt đối ở 25°C). Vận tốc dòng chảy cao tại mắt cánh bơm tạo vùng chân không cục bộ, làm hình thành bọt hơi và vỡ bọt với xung áp &gt;1,000 MPa.</p></details>
+<details class="faq"><summary>Giá trị Tc = 2L/a có ý nghĩa gì trong hiện tượng búa nước?</summary><p>Đây là thời gian khứ hồi để sóng áp suất truyền dọc đường ống tới bể chứa rồi phản xạ ngược trở lại. Mọi thao tác đóng van nhanh hơn 2L/a đều tạo ra xung áp Joukowsky cực đại theo lý thuyết.</p></details>
+<details class="faq"><summary>Tại sao giảm tốc độ bơm 20% lại tiết kiệm gần 50% điện năng?</summary><p>Bơm ly tâm tuân theo định luật đồng dạng (Affinity Laws): Lưu lượng Q ∝ N, Cột áp H ∝ N², và Công suất trục P ∝ N³. Do đó 0.80³ = 0.512 (giảm 48.8% công suất điện).</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 Công cụ tính toán liên quan</h2>
+    <div class="related-grid"><a class="rel-link" href="pipe-volume-0785d2-head-pressure-calculator.html">Tính Tiết Diện Ống (0.785 D²), Vận Tốc Chảy &amp; Quy Đổi Cột Áp (m ↔ bar ↔ PSI) →</a>
+<a class="rel-link" href="blower-aeration-sotr-kw-calculator.html">Tính Lưu Lượng Máy Thổi Khí (Nm³/h), AOTR/SOTR &amp; Công Suất Điện (kW) →</a>
+<a class="rel-link" href="clarifier-sor-weir-loading-slr-calculator.html">Tính Tải Bề Mặt SOR, Tải Máng Tràn WOR &amp; Tải Bùn SLR Bể Lắng Đứng/Tròn →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Kho Công Cụ Tính Toán Mở (30 Mô Phỏng · 31 Công cụ · 6 Ngôn ngữ)</span>
+    <span>
+      <a href="../../index.html?lang=vi">30 Mô Phỏng 60fps</a> ·
+      <a href="index.html">31 Công cụ (VI)</a> ·
+      <a href="../index.html?lang=vi">Tất cả Công cụ</a> ·
+      <a href="../../guides/vi/index.html">Cẩm nang</a> ·
+      <a href="../../privacy.html">Bảo mật</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=5"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>水泵气蚀（NPSHa）、儒科夫斯基水锤效应（ΔP）与变频控制（VFD）相似律计算器 | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/zh/pump-npsh-water-hammer-vfd-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/pump-npsh-water-hammer-vfd-calculator.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/tools/vi/pump-npsh-water-hammer-vfd-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/pump-npsh-water-hammer-vfd-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/tools/ja/pump-npsh-water-hammer-vfd-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/tools/zh/pump-npsh-water-hammer-vfd-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/tools/ar/pump-npsh-water-hammer-vfd-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/pump-npsh-water-hammer-vfd-calculator.html" />
+  <meta name="description" content="校核水泵有效汽蚀余量 NPSHa 与必需汽蚀余量 NPSHr 的安全裕度（≥0.6 m）、临界关阀时间 Tc = 2L/a、儒科夫斯基水锤冲击压力（bar）以及变频控制（VFD）立方律节能效果（P ∝ N³）。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/zh/pump-npsh-water-hammer-vfd-calculator.html" />
+  <meta property="og:title" content="水泵气蚀（NPSHa）、儒科夫斯基水锤效应（ΔP）与变频控制（VFD）相似律计算器 | WaterTech Explained" />
+  <meta property="og:description" content="校核水泵有效汽蚀余量 NPSHa 与必需汽蚀余量 NPSHr 的安全裕度（≥0.6 m）、临界关阀时间 Tc = 2L/a、儒科夫斯基水锤冲击压力（bar）以及变频控制（VFD）立方律节能效果（P ∝ N³）。" />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="水泵气蚀（NPSHa）、儒科夫斯基水锤效应（ΔP）与变频控制（VFD）相似律计算器 | WaterTech Explained" />
+  <meta name="twitter:description" content="校核水泵有效汽蚀余量 NPSHa 与必需汽蚀余量 NPSHr 的安全裕度（≥0.6 m）、临界关阀时间 Tc = 2L/a、儒科夫斯基水锤冲击压力（bar）以及变频控制（VFD）立方律节能效果（P ∝ N³）。" />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=5" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "zh", "name": "水泵气蚀（NPSHa）、儒科夫斯基水锤效应（ΔP）与变频控制（VFD）相似律计算器", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/zh/pump-npsh-water-hammer-vfd-calculator.html", "description": "校核水泵有效汽蚀余量 NPSHa 与必需汽蚀余量 NPSHr 的安全裕度（≥0.6 m）、临界关阀时间 Tc = 2L/a、儒科夫斯基水锤冲击压力（bar）以及变频控制（VFD）立方律节能效果（P ∝ N³）。", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "中文工艺计算器", "item": "https://watertechexplained.tech/tools/zh/"}, {"@type": "ListItem", "position": 3, "name": "水泵气蚀（NPSHa）、儒科夫斯基水锤效应（ΔP）与变频控制（VFD）相似律计算器", "item": "https://watertechexplained.tech/tools/zh/pump-npsh-water-hammer-vfd-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "zh", "mainEntity": [{"@type": "Question", "name": "为什么 25°C 的常温污水也会在泵内发生沸腾气蚀？", "acceptedAnswer": {"@type": "Answer", "text": "只要局部静压降至该温度下的饱和蒸汽压（25°C 为 0.032 bar 绝对压力），水就会汽化沸腾。叶轮进口高速流产生的局部低压使气泡闪蒸并在高压区以 >1,000 MPa 冲击力溃灭，剥蚀叶轮金属。"}}, {"@type": "Question", "name": "水锤计算中的临界时间 Tc = 2L/a 是什么物理意义？", "acceptedAnswer": {"@type": "Answer", "text": "它是压力波从阀门传至末端水池再反射回阀门的往返相长周期。任何快于 2L/a 的关阀动作都会触发理论最大儒科夫斯基直接水锤升压。"}}, {"@type": "Question", "name": "为什么水泵降速 20% 就能节省接近 50% 的电耗？", "acceptedAnswer": {"@type": "Answer", "text": "离心泵遵循相似定律：流量 Q ∝ N、扬程 H ∝ N²、轴功率 P ∝ N³。转速降至 80% 时，0.80³ = 0.512，即轴功率降低 48.8%。"}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="zh" data-static-lang="zh" data-in-top15="1" data-copied-msg="✅ 已复制结果摘要" data-i18n-prefix="../i18n/" data-tool-slug="pump-npsh-water-hammer-vfd-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=zh">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 15 个中文工艺计算器</a>
+      <a class="tb-pill" href="../../guides/zh/index.html">📖 29 篇故障排查指南</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=zh">📘 免费备考资料包</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 主题</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=zh">⚡ 工艺生成器</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=zh">首页</a> <span aria-hidden="true">/</span>
+    <a href="index.html">中文工艺计算器</a> <span aria-hidden="true">/</span>
+    <span>水泵与水力瞬变</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● 免费在线计算器 · 水泵与水力瞬变</div>
+    <h1>水泵气蚀（NPSHa）、儒科夫斯基水锤效应（ΔP）与变频控制（VFD）相似律计算器</h1>
+    <p class="hero-sub">校核水泵有效汽蚀余量 NPSHa 与必需汽蚀余量 NPSHr 的安全裕度（≥0.6 m）、临界关阀时间 Tc = 2L/a、儒科夫斯基水锤冲击压力（bar）以及变频控制（VFD）立方律节能效果（P ∝ N³）。</p>
+    <div class="formula-banner">NPSHa = 10.33 + Hs − hf − hv  |  Tc = 2L / a  |  ΔH = a·Δv / g  |  P/P₀ = (N/N₀)³</div>
+  </section>
+
+  <section class="calc-grid" aria-label="工艺计算器">
+    <div class="panel">
+      <h2>⚙️ 设计输入参数与快捷工况</h2>
+      <div class="preset-row" role="group" aria-label="快捷工况"><button type="button" class="preset-btn active" data-preset="{&quot;hs&quot;: 1.5, &quot;hf&quot;: 0.5, &quot;npshr&quot;: 4.0, &quot;pipe_l&quot;: 600, &quot;vel&quot;: 1.85, &quot;wave_a&quot;: 1050, &quot;tc&quot;: 0.5, &quot;hz&quot;: 50}">0.5 s 猛关阀爆管（PN16！）</button>
+<button type="button" class="preset-btn" data-preset="{&quot;hs&quot;: -6.5, &quot;hf&quot;: 1.0, &quot;npshr&quot;: 4.2, &quot;pipe_l&quot;: 600, &quot;vel&quot;: 1.6, &quot;wave_a&quot;: 1050, &quot;tc&quot;: 8.0, &quot;hz&quot;: 50}">吸上工况气蚀（-6.5 m）</button>
+<button type="button" class="preset-btn" data-preset="{&quot;hs&quot;: 1.5, &quot;hf&quot;: 0.5, &quot;npshr&quot;: 4.0, &quot;pipe_l&quot;: 600, &quot;vel&quot;: 1.5, &quot;wave_a&quot;: 1050, &quot;tc&quot;: 8.0, &quot;hz&quot;: 40}">安全 8 s 缓闭 + 40 Hz 变频</button></div>
+      <form id="wt-calc-form" data-calc="pump_npsh_hammer" novalidate>
+        <fieldset class="calc-fs">
+          <legend>输入水厂运行或考试计算参数</legend>
+          <div class="field-grid"><div class="field"><label for="f-hs">静吸程 Hs（m）</label><input id="f-hs" name="hs" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1.5" /><span class="hint">+ 为自灌式吸水；− 为吸上式吸水</span></div>
+<div class="field"><label for="f-hf">吸水管沿程及局部水头损失 hf（m）</label><input id="f-hf" name="hf" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.5" /></div>
+<div class="field"><label for="f-npshr">水泵必需汽蚀余量 NPSHr（m）</label><input id="f-npshr" name="npshr" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="4.0" /></div>
+<div class="field"><label for="f-pipe_l">压力输水管长度 L（m）</label><input id="f-pipe_l" name="pipe_l" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="600" /></div>
+<div class="field"><label for="f-vel">管内流速 v（m/s）</label><input id="f-vel" name="vel" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1.85" /></div>
+<div class="field"><label for="f-wave_a">水锤压力波速 a（m/s）</label><input id="f-wave_a" name="wave_a" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1050" /><span class="hint">球墨铸铁/钢管约 1,050 · HDPE 管约 350–450</span></div>
+<div class="field"><label for="f-tc">阀门关闭时间 Tc（s）</label><input id="f-tc" name="tc" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.5" /></div>
+<div class="field"><label for="f-hz">变频控制（VFD）运行频率（Hz，工频 50）</label><input id="f-hz" name="hz" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="40" /></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">重新计算</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 复制结果摘要</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 工程计算结果与运行诊断</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">计算中…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 60fps 实时动态观察背后物理与工艺原理</h3>
+      <p>在 <strong>实验室 #24：水锤效应、水泵气蚀与变频控制曲线</strong> 中拖动滑块，实时观察颗粒运动、水力学与工艺响应——还可下载 100% 免费的备考资料包与 60 MB 离线 Android 应用。</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/pump_hammer_npsh_lab.html?lang=zh">▶ 打开交互式实验室</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=zh">⚡ 全厂 CAD 与工程量清单</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=zh">📘 免费备考资料包</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 工程计算算例与设计基准</h2>
+    <p>在 600 m 长球墨铸铁压力管（a = 1,050 m/s）中，相长临界时间 Tc = 2×600/1050 = 1.14 s。若流速 v = 1.85 m/s 时止回阀在 0.5 s 内猛然关闭，将激发完整儒科夫斯基直接水锤 ΔH = 1050 × 1.85 / 9.81 = +198 m（+19.4 bar）——直接震爆 PN16 管道！将关阀延长至 8.0 s 并增设 N₂ 气压水锤消除罐可削减 75% 以上升压。</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">参考设计标准（Metcalf &amp; Eddy 第 5 版 / WEF MOP 8 / US EPA / AWWA / GB 50014）</caption>
+        <thead><tr><th>参数</th><th>设计范围</th><th>工程说明</th></tr></thead>
+        <tbody><tr><th>汽蚀余量安全裕度</th><td class="mono" data-label="设计范围">NPSHa ≥ NPSHr + 0.6 m</td><td data-label="工程说明">美国水力学会 ANSI/HI 9.6.1 最低要求</td></tr>
+<tr><th>慢闭防直接水锤准则</th><td class="mono" data-label="设计范围">Tc &gt; 5 × (2L / a)</td><td data-label="工程说明">长距离压力管应配套预充 N₂ 隔膜式水锤消除罐</td></tr>
+<tr><th>球墨铸铁/钢管 vs HDPE 波速</th><td class="mono" data-label="设计范围">1,050 vs 400 m/s</td><td data-label="工程说明">柔性 HDPE 管可将水锤冲击峰值降低约 60%</td></tr>
+<tr><th>变频控制（VFD）立方律节能</th><td class="mono" data-label="设计范围">40 Hz = 51% kW</td><td data-label="工程说明">35 Hz = 34% kW（适用于低静扬程系统）</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ 现场运行与执业考试常见陷阱</h3>
+    <ul><li>盲目更换关闭更快的弹簧止回阀（&lt; 2L/a），非但不能削峰，反而会锁定最大儒科夫斯基直接水锤峰值。</li><li>通过关小水泵吸入侧阀门来节流调量，会使 hf 剧增并立刻在叶轮进口引发剧烈气蚀。</li><li>忽略水温对饱和蒸汽压的影响：60°C 热水汽化水头高达 2.0 m（25°C 时仅 0.32 m），会大幅削减 NPSHa！</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ 工程常见问题解答（FAQ）</h2>
+    <details class="faq"><summary>为什么 25°C 的常温污水也会在泵内发生沸腾气蚀？</summary><p>只要局部静压降至该温度下的饱和蒸汽压（25°C 为 0.032 bar 绝对压力），水就会汽化沸腾。叶轮进口高速流产生的局部低压使气泡闪蒸并在高压区以 &gt;1,000 MPa 冲击力溃灭，剥蚀叶轮金属。</p></details>
+<details class="faq"><summary>水锤计算中的临界时间 Tc = 2L/a 是什么物理意义？</summary><p>它是压力波从阀门传至末端水池再反射回阀门的往返相长周期。任何快于 2L/a 的关阀动作都会触发理论最大儒科夫斯基直接水锤升压。</p></details>
+<details class="faq"><summary>为什么水泵降速 20% 就能节省接近 50% 的电耗？</summary><p>离心泵遵循相似定律：流量 Q ∝ N、扬程 H ∝ N²、轴功率 P ∝ N³。转速降至 80% 时，0.80³ = 0.512，即轴功率降低 48.8%。</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 相关污水处理工程计算器</h2>
+    <div class="related-grid"><a class="rel-link" href="../pipe-volume-0785d2-head-pressure-calculator.html?lang=zh">圆管截面积（0.785 D²）、管容、流速与静水头压力（2.31 ft/PSI · 10.2 m/bar）计算器 →</a>
+<a class="rel-link" href="blower-aeration-sotr-kw-calculator.html">曝气鼓风机 AOTR/SOTR、供风量（Nm³/h）与轴功率（kW）计算器 →</a>
+<a class="rel-link" href="clarifier-sor-weir-loading-slr-calculator.html">二沉池表面水力负荷（SOR）、堰口负荷（WOR）与固体负荷（SLR）计算器 →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · 免费开放工程计算工作台（30 个交互式实验室 · 30 个计算器 · 6 种语言）</span>
+    <span>
+      <a href="../../index.html?lang=zh">交互式实验室首页</a> ·
+      <a href="index.html">15 计算器 (ZH)</a> ·
+      <a href="../index.html?lang=zh">全部计算器</a> ·
+      <a href="../../guides/zh/index.html">故障排查指南</a> ·
+      <a href="../../privacy.html">隐私政策</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=5"></script>
+</body>
+</html>

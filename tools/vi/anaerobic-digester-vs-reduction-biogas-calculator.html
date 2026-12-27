@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi" data-calc-lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Tính Bể Phân Hủy Bùn Kỵ Khí (SRT/VSLR), Hiệu Suất Giảm VS (Van Kleeck) &amp; Gia Nhiệt | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/vi/anaerobic-digester-vs-reduction-biogas-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/anaerobic-digester-vs-reduction-biogas-calculator.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/tools/vi/anaerobic-digester-vs-reduction-biogas-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/anaerobic-digester-vs-reduction-biogas-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/tools/ja/anaerobic-digester-vs-reduction-biogas-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/tools/zh/anaerobic-digester-vs-reduction-biogas-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/tools/ar/anaerobic-digester-vs-reduction-biogas-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/anaerobic-digester-vs-reduction-biogas-calculator.html" />
+  <meta name="description" content="Tính thể tích bể phân hủy bùn kỵ khí ưa ấm (35°C), tải trọng hữu cơ VSLR, tỷ lệ giảm chất rắn bay hơi Van Kleeck (≥38%), sản lượng Biogas và công suất gia nhiệt bùn." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/vi/anaerobic-digester-vs-reduction-biogas-calculator.html" />
+  <meta property="og:title" content="Tính Bể Phân Hủy Bùn Kỵ Khí (SRT/VSLR), Hiệu Suất Giảm VS (Van Kleeck) &amp; Gia Nhiệt | WaterTech Explained" />
+  <meta property="og:description" content="Tính thể tích bể phân hủy bùn kỵ khí ưa ấm (35°C), tải trọng hữu cơ VSLR, tỷ lệ giảm chất rắn bay hơi Van Kleeck (≥38%), sản lượng Biogas và công suất gia nhiệt bùn." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tính Bể Phân Hủy Bùn Kỵ Khí (SRT/VSLR), Hiệu Suất Giảm VS (Van Kleeck) &amp; Gia Nhiệt | WaterTech Explained" />
+  <meta name="twitter:description" content="Tính thể tích bể phân hủy bùn kỵ khí ưa ấm (35°C), tải trọng hữu cơ VSLR, tỷ lệ giảm chất rắn bay hơi Van Kleeck (≥38%), sản lượng Biogas và công suất gia nhiệt bùn." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=5" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "vi", "name": "Tính Bể Phân Hủy Bùn Kỵ Khí (SRT/VSLR), Hiệu Suất Giảm VS (Van Kleeck) & Gia Nhiệt", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/vi/anaerobic-digester-vs-reduction-biogas-calculator.html", "description": "Tính thể tích bể phân hủy bùn kỵ khí ưa ấm (35°C), tải trọng hữu cơ VSLR, tỷ lệ giảm chất rắn bay hơi Van Kleeck (≥38%), sản lượng Biogas và công suất gia nhiệt bùn.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Công cụ Tiếng Việt", "item": "https://watertechexplained.tech/tools/vi/"}, {"@type": "ListItem", "position": 3, "name": "Tính Bể Phân Hủy Bùn Kỵ Khí (SRT/VSLR), Hiệu Suất Giảm VS (Van Kleeck) & Gia Nhiệt", "item": "https://watertechexplained.tech/tools/vi/anaerobic-digester-vs-reduction-biogas-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "vi", "mainEntity": [{"@type": "Question", "name": "Tại sao bắt buộc phải dùng công thức Van Kleeck để tính hiệu suất giảm chất rắn bay hơi (VS)?", "acceptedAnswer": {"@type": "Answer", "text": "Vì tổng chất rắn co giảm khi chất hữu cơ bay hơi chuyển hóa thành khí, trong khi lượng tro vô cơ không bay hơi giữ nguyên. Công thức Van Kleeck tự động hiệu chỉnh sự thay đổi của mẫu số này."}}, {"@type": "Question", "name": "Tỷ lệ VFA trên Độ kiềm tăng cao báo hiệu điều gì?", "acceptedAnswer": {"@type": "Answer", "text": "Vi khuẩn tạo axit đang lấn át vi khuẩn sinh mê-tan. Khi tỷ lệ vượt 0.35–0.40, cần giảm tải nạp bùn hoặc kiểm tra khuấy trộn/nhiệt độ trước khi pH sập hẳn."}}, {"@type": "Question", "name": "Khí biogas sinh ra từ bể phân hủy có đủ cấp nhiệt cho chính lò hơi gia nhiệt của nó không?", "acceptedAnswer": {"@type": "Answer", "text": "Có — các bể phân hủy ưa ấm đô thị thông thường tạo ra năng lượng nhiệt trong biogas gấp 3× đến 6× nhu cầu cần thiết để gia nhiệt lượng bùn nén nạp vào."}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="vi" data-static-lang="vi" data-in-top15="1" data-copied-msg="✓ Đã sao chép kết quả!" data-i18n-prefix="../i18n/" data-tool-slug="anaerobic-digester-vs-reduction-biogas-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=vi">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 31 Công Cụ (Tiếng Việt)</a>
+      <a class="tb-pill" href="../../guides/vi/index.html">📘 30 Cẩm nang</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=vi">🎓 Study Pack Miễn Phí</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 Giao diện</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=vi">⚡ Bộ Dựng Sơ Đồ</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=vi">Trang chủ</a> <span aria-hidden="true">/</span>
+    <a href="index.html">Công cụ Tiếng Việt</a> <span aria-hidden="true">/</span>
+    <span>PHÂN HỦY BÙN KỴ KHÍ &amp; BIOGAS</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● CÔNG CỤ TÍNH MIỄN PHÍ · PHÂN HỦY BÙN KỴ KHÍ &amp; BIOGAS</div>
+    <h1>Tính Bể Phân Hủy Bùn Kỵ Khí (SRT/VSLR), Hiệu Suất Giảm VS (Van Kleeck) &amp; Gia Nhiệt</h1>
+    <p class="hero-sub">Tính thể tích bể phân hủy bùn kỵ khí ưa ấm (35°C), tải trọng hữu cơ VSLR, tỷ lệ giảm chất rắn bay hơi Van Kleeck (≥38%), sản lượng Biogas và công suất gia nhiệt bùn.</p>
+    <div class="formula-banner">VS_red% = (VS_in − VS_out) ÷ [VS_in · (1 − VS_out)]  |  V = Q · SRT  |  Q_heat = m·Cp·ΔT</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Máy tính kỹ thuật">
+    <div class="panel">
+      <h2>⚙️ Thông số đầu vào &amp; Kịch bản mẫu</h2>
+      <div class="preset-row" role="group" aria-label="Kịch bản mẫu"><button type="button" class="preset-btn active" data-preset="{&quot;q_sludge&quot;: 40, &quot;ts_pct&quot;: 5.0, &quot;vs_in&quot;: 75, &quot;vs_out&quot;: 55, &quot;srt_d&quot;: 20, &quot;t_feed&quot;: 20}">Ưa ấm tốc độ cao (20d · 35°C)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;q_sludge&quot;: 60, &quot;ts_pct&quot;: 6.0, &quot;vs_in&quot;: 78, &quot;vs_out&quot;: 68, &quot;srt_d&quot;: 10, &quot;t_feed&quot;: 15}">Bẫy SRT ngắn trôi vi sinh (10d!)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;q_sludge&quot;: 50, &quot;ts_pct&quot;: 5.0, &quot;vs_in&quot;: 75, &quot;vs_out&quot;: 54, &quot;srt_d&quot;: 22, &quot;t_feed&quot;: 8}">Gia nhiệt mùa đông xứ lạnh (8°C)</button></div>
+      <form id="wt-calc-form" data-calc="anaerobic_digester" novalidate>
+        <fieldset class="calc-fs">
+          <legend>Nhập số liệu trạm / bài toán</legend>
+          <div class="field-grid"><div class="field"><label for="f-q_sludge">Lưu lượng bùn nén cấp vào (m³/ngày)</label><input id="f-q_sludge" name="q_sludge" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="40" /></div>
+<div class="field"><label for="f-ts_pct">Nồng độ chất khô bùn vào (% TS)</label><input id="f-ts_pct" name="ts_pct" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="5.0" /><span class="hint">Bùn sau nén trọng lực/ly tâm: 4–6%</span></div>
+<div class="field"><label for="f-vs_in">Tỷ lệ chất hữu cơ bay hơi VS vào (%)</label><input id="f-vs_in" name="vs_in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="75" /></div>
+<div class="field"><label for="f-vs_out">Tỷ lệ chất hữu cơ bay hơi VS ra (%)</label><input id="f-vs_out" name="vs_out" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="55" /><span class="hint">Giảm 75% → 55% tương đương 59% Van Kleeck!</span></div>
+<div class="field"><label for="f-srt_d">Thời gian lưu bùn SRT (ngày)</label><input id="f-srt_d" name="srt_d" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="20" /><span class="hint">Ưa ấm 35°C tối thiểu 15–20 ngày</span></div>
+<div class="field"><label for="f-t_feed">Nhiệt độ bùn đầu vào (°C)</label><input id="f-t_feed" name="t_feed" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="20" /></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">Tính ngay</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 Sao chép kết quả</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 Kết quả tính toán &amp; Cảnh báo vận hành</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Đang tính toán…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</h3>
+      <p>Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #28: Bể Phân Hủy Bùn Kỵ Khí, Van Kleeck VSR% &amp; Biogas</strong> — kèm bộ Study Pack 200 câu &amp; App Android chạy Offline 100%.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/anaerobic_digester_lab.html?lang=vi">▶ Mở Mô Phỏng 60fps</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=vi">📘 Study Pack Miễn Phí</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</h2>
+    <p>Nếu bùn vào có 75% VS và bùn ra còn 55% VS, hiệu suất phân hủy KHÔNG phải 20% — theo công thức cân bằng tro Van Kleeck, hiệu suất thực = (0.75 − 0.55) / [0.75 × (1 − 0.55)] = 59.3%, vượt xa ngưỡng ổn định 38%!</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</caption>
+        <thead><tr><th>Thông số</th><th>Ngưỡng thiết kế</th><th>Ghi chú kỹ thuật</th></tr></thead>
+        <tbody><tr><th>Nhiệt độ vận hành chế độ ưa ấm</th><td class="mono" data-label="Ngưỡng thiết kế">35 – 37°C (95–98°F)</td><td data-label="Ghi chú kỹ thuật">Giữ biên độ dao động nhiệt ngày ≤ ±0.5°C</td></tr>
+<tr><th>Thiết kế tốc độ cao SRT / VSLR</th><td class="mono" data-label="Ngưỡng thiết kế">15–20 d · 1.6–4.8 kg VS/m³·d</td><td data-label="Ghi chú kỹ thuật">Chuẩn EPA 503 Class B yêu cầu ≥ 15 d @ 35°C &amp; khử ≥ 38% VS</td></tr>
+<tr><th>Thành phần khí sinh học Biogas</th><td class="mono" data-label="Ngưỡng thiết kế">60–65% CH₄ · 35–40% CO₂</td><td data-label="Ghi chú kỹ thuật">Nhiệt trị thấp khoảng ~6.2 kWh/Nm³ biogas</td></tr>
+<tr><th>Tỷ lệ VFA / Độ kiềm ổn định</th><td class="mono" data-label="Ngưỡng thiết kế">0.10 – 0.30</td><td data-label="Ghi chú kỹ thuật">&gt; 0.4 cảnh báo nguy cơ sắp bị chua hóa / axit hóa</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</h3>
+    <ul><li>Trừ thẳng 75% − 55% = 20% thay vì dùng công thức Van Kleeck: sai lệch hoàn toàn vì khối lượng tổng TS cũng giảm theo!</li><li>Chạy SRT dưới 15 ngày ở 35°C làm rửa trôi vi khuẩn sinh Metan, tích tụ axit béo bay hơi (VFA) gây chua chết bể.</li><li>Bơm bùn loãng 1% chưa nén vào bể phân hủy làm tốn gấp 5 lần thể tích bê tông và năng lượng gia nhiệt nước.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ Câu hỏi kỹ thuật thường gặp (FAQ)</h2>
+    <details class="faq"><summary>Tại sao bắt buộc phải dùng công thức Van Kleeck để tính hiệu suất giảm chất rắn bay hơi (VS)?</summary><p>Vì tổng chất rắn co giảm khi chất hữu cơ bay hơi chuyển hóa thành khí, trong khi lượng tro vô cơ không bay hơi giữ nguyên. Công thức Van Kleeck tự động hiệu chỉnh sự thay đổi của mẫu số này.</p></details>
+<details class="faq"><summary>Tỷ lệ VFA trên Độ kiềm tăng cao báo hiệu điều gì?</summary><p>Vi khuẩn tạo axit đang lấn át vi khuẩn sinh mê-tan. Khi tỷ lệ vượt 0.35–0.40, cần giảm tải nạp bùn hoặc kiểm tra khuấy trộn/nhiệt độ trước khi pH sập hẳn.</p></details>
+<details class="faq"><summary>Khí biogas sinh ra từ bể phân hủy có đủ cấp nhiệt cho chính lò hơi gia nhiệt của nó không?</summary><p>Có — các bể phân hủy ưa ấm đô thị thông thường tạo ra năng lượng nhiệt trong biogas gấp 3× đến 6× nhu cầu cần thiết để gia nhiệt lượng bùn nén nạp vào.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 Công cụ tính toán liên quan</h2>
+    <div class="related-grid"><a class="rel-link" href="uasb-biogas-cod-methane-calculator.html">Tính Bể Kỵ Khí UASB, Vận Tốc Nước Dâng &amp; Sản Lượng Biogas / Phát Điện →</a>
+<a class="rel-link" href="sludge-dewatering-99-to-80-polymer-calculator.html">Tính Nghịch Lý Ép Bùn 99% → 80% (Giảm 20× Thể Tích), Bánh Bùn &amp; Liều Polymer →</a>
+<a class="rel-link" href="svi-fm-ratio-sludge-age-calculator.html">Tính Chỉ Số Bùn SVI, Tỷ Lệ F/M, Tuổi Bùn SRT (MCRT) &amp; HRT →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Kho Công Cụ Tính Toán Mở (30 Mô Phỏng · 31 Công cụ · 6 Ngôn ngữ)</span>
+    <span>
+      <a href="../../index.html?lang=vi">30 Mô Phỏng 60fps</a> ·
+      <a href="index.html">31 Công cụ (VI)</a> ·
+      <a href="../index.html?lang=vi">Tất cả Công cụ</a> ·
+      <a href="../../guides/vi/index.html">Cẩm nang</a> ·
+      <a href="../../privacy.html">Bảo mật</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=5"></script>
+</body>
+</html>

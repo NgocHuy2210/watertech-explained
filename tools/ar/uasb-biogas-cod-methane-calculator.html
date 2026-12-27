@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>حاسبة حجم مفاعل UASB وسرعة الصعود وإنتاج الغاز الحيوي / طاقة الميثان | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/ar/uasb-biogas-cod-methane-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/uasb-biogas-cod-methane-calculator.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/tools/vi/uasb-biogas-cod-methane-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/uasb-biogas-cod-methane-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/tools/ja/uasb-biogas-cod-methane-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/tools/zh/uasb-biogas-cod-methane-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/tools/ar/uasb-biogas-cod-methane-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/uasb-biogas-cod-methane-calculator.html" />
+  <meta name="description" content="احسب حجم مفاعل UASB (بطانية الحمأة اللاهوائية الصاعدة)، وتحقق من سرعة الصعود لمنع انجراف الحبيبات (0.5–0.9 m/h)، واحسب إنتاج الميثان CH₄ (0.35 Nm³/kg COD) والقدرة الكهربائية لوحدة التوليد المشترك CHP (kW)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/ar/uasb-biogas-cod-methane-calculator.html" />
+  <meta property="og:title" content="حاسبة حجم مفاعل UASB وسرعة الصعود وإنتاج الغاز الحيوي / طاقة الميثان | WaterTech Explained" />
+  <meta property="og:description" content="احسب حجم مفاعل UASB (بطانية الحمأة اللاهوائية الصاعدة)، وتحقق من سرعة الصعود لمنع انجراف الحبيبات (0.5–0.9 m/h)، واحسب إنتاج الميثان CH₄ (0.35 Nm³/kg COD) والقدرة الكهربائية لوحدة التوليد المشترك CHP (kW)." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="حاسبة حجم مفاعل UASB وسرعة الصعود وإنتاج الغاز الحيوي / طاقة الميثان | WaterTech Explained" />
+  <meta name="twitter:description" content="احسب حجم مفاعل UASB (بطانية الحمأة اللاهوائية الصاعدة)، وتحقق من سرعة الصعود لمنع انجراف الحبيبات (0.5–0.9 m/h)، واحسب إنتاج الميثان CH₄ (0.35 Nm³/kg COD) والقدرة الكهربائية لوحدة التوليد المشترك CHP (kW)." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=5" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "ar", "name": "حاسبة حجم مفاعل UASB وسرعة الصعود وإنتاج الغاز الحيوي / طاقة الميثان", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/ar/uasb-biogas-cod-methane-calculator.html", "description": "احسب حجم مفاعل UASB (بطانية الحمأة اللاهوائية الصاعدة)، وتحقق من سرعة الصعود لمنع انجراف الحبيبات (0.5–0.9 m/h)، واحسب إنتاج الميثان CH₄ (0.35 Nm³/kg COD) والقدرة الكهربائية لوحدة التوليد المشترك CHP (kW).", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "حاسبات عربية", "item": "https://watertechexplained.tech/tools/ar/"}, {"@type": "ListItem", "position": 3, "name": "حاسبة حجم مفاعل UASB وسرعة الصعود وإنتاج الغاز الحيوي / طاقة الميثان", "item": "https://watertechexplained.tech/tools/ar/uasb-biogas-cod-methane-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "ar", "mainEntity": [{"@type": "Question", "name": "كم ينتج 1 kg من COD المزَال من غاز الميثان؟", "acceptedAnswer": {"@type": "Answer", "text": "في ظروف الحرارة والضغط القياسية (STP)، ينتج 1 kg من COD المحوّل لاهوائياً نظرياً 0.35 Nm³ من غاز الميثان CH₄ النقي."}}, {"@type": "Question", "name": "ماذا يحدث إذا تجاوزت سرعة الصعود في UASB قيمة 1.0 m/h؟", "acceptedAnswer": {"@type": "Answer", "text": "تتمدد طبقة الكتلة الحيوية الحبيبية داخل فاصل الأطوار الثلاثة غاز-سائل-صلب (GLS) وتنجرف للخارج، ما يؤدي لانهيار كفاءة إزالة COD."}}, {"@type": "Question", "name": "هل يحقق مفاعل UASB معايير التصريف من الفئة A بمفرده؟", "acceptedAnswer": {"@type": "Answer", "text": "لا — يزيل UASB نحو 75–85% من COD عالي التركيز بتكلفة منخفضة وينتج طاقة، ثم تتولى مرحلة تلميع هوائية مدمجة (MBBR/CAS/MBR) إنهاء إزالة BOD والأمونيا للوصول إلى الفئة A."}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="ar" data-static-lang="ar" data-in-top15="1" data-copied-msg="✓ تم نسخ الملخص!" data-i18n-prefix="../i18n/" data-tool-slug="uasb-biogas-cod-methane-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=ar">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 15 حاسبة بالعربية</a>
+      <a class="tb-pill" href="../../guides/ar/index.html">📖 29 دليلاً فنياً</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=ar">📘 حزمة الدراسة المجانية</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 المظهر</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=ar">⚡ منشئ العمليات</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=ar">الرئيسية</a> <span aria-hidden="true">/</span>
+    <a href="index.html">حاسبات عربية</a> <span aria-hidden="true">/</span>
+    <span>المعالجة اللاهوائية وطاقة الغاز الحيوي</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● حاسبة هندسية مجانية · المعالجة اللاهوائية وطاقة الغاز الحيوي</div>
+    <h1>حاسبة حجم مفاعل UASB وسرعة الصعود وإنتاج الغاز الحيوي / طاقة الميثان</h1>
+    <p class="hero-sub">احسب حجم مفاعل UASB (بطانية الحمأة اللاهوائية الصاعدة)، وتحقق من سرعة الصعود لمنع انجراف الحبيبات (0.5–0.9 m/h)، واحسب إنتاج الميثان CH₄ (0.35 Nm³/kg COD) والقدرة الكهربائية لوحدة التوليد المشترك CHP (kW).</p>
+    <div class="formula-banner">V = (Q · COD) ÷ OLR  |  v_up = Q_h ÷ A  |  CH₄ = 0.35 × COD_removed  |  1 Nm³ CH₄ ≈ 9.97 kWh_th</div>
+  </section>
+
+  <section class="calc-grid" aria-label="حاسبة هندسية">
+    <div class="panel">
+      <h2>⚙️ المدخلات التصميمية والسيناريوهات السريعة</h2>
+      <div class="preset-row" role="group" aria-label="سيناريوهات جاهزة"><button type="button" class="preset-btn active" data-preset="{&quot;flow&quot;: 1200, &quot;cod_in&quot;: 4500, &quot;eff&quot;: 80, &quot;olr&quot;: 8, &quot;height&quot;: 6.0}">صناعات غذائية / مشروبات (4,500 mg/L COD)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 800, &quot;cod_in&quot;: 12000, &quot;eff&quot;: 82, &quot;olr&quot;: 10, &quot;height&quot;: 6.0}">نشاء / زيت نخيل عالي COD (12k)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 2500, &quot;cod_in&quot;: 1200, &quot;eff&quot;: 72, &quot;olr&quot;: 8, &quot;height&quot;: 6.5}">فخ انجراف الحبيبات (COD منخفض!)</button></div>
+      <form id="wt-calc-form" data-calc="uasb_biogas" novalidate>
+        <fieldset class="calc-fs">
+          <legend>أدخل قيم المحطة أو المسألة</legend>
+          <div class="field-grid"><div class="field"><label for="f-flow">معدل التدفق Q (m³/d)</label><input id="f-flow" name="flow" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1200" /></div>
+<div class="field"><label for="f-cod_in">تركيز COD الداخل (mg/L)</label><input id="f-cod_in" name="cod_in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="4500" /><span class="hint">يكون UASB اقتصادياً فوق 1,500–2,000 mg/L</span></div>
+<div class="field"><label for="f-eff">كفاءة إزالة COD (%)</label><input id="f-eff" name="eff" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="80" /></div>
+<div class="field"><label for="f-olr">معدل التحميل العضوي OLR (kg COD/m³·d)</label><input id="f-olr" name="olr" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="8" /><span class="hint">UASB الحبيبي: 5–12 kg/m³·d</span></div>
+<div class="field"><label for="f-height">ارتفاع السائل في المفاعل H (m)</label><input id="f-height" name="height" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="6.0" /><span class="hint">عادةً 5.0–7.0 m</span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">إعادة الحساب</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 نسخ ملخص النتائج</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 المخرجات الهندسية والفحص التشخيصي</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">جارٍ الحساب…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 شاهد هذه الفيزياء نفسها في محاكاة حية بسرعة 60fps</h3>
+      <p>اسحب أشرطة التحكم وشاهد الجسيمات والهيدروليكا واستجابة العملية مباشرة داخل <strong>المختبر #12: حبيبات مفاعل UASB اللاهوائي وطاقة الغاز الحيوي</strong> — بالإضافة إلى تنزيل حزمة الدراسة المجانية 100% وتطبيق Android يعمل دون إنترنت (60 MB).</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/uasb_biogas_lab.html?lang=ar">▶ افتح المختبر التفاعلي</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=ar">⚡ مخطط المحطة الكامل CAD و BOQ</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=ar">📘 حزمة الدراسة المجانية</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 مثال هندسي محلول والمعايير التصميمية المرجعية</h2>
+    <p>مصنع أغذية بتدفق 1,200 m³/d وتركيز 4,500 mg/L COD (5,400 kg COD/d) عند OLR = 8 kg/m³·d يحتاج إلى مفاعل UASB بحجم 675 m³ (H = 6 m، A = 112.5 m²، v_up = 0.44 m/h). وعند كفاءة إزالة 80% (4,320 kg COD/d) ينتج 1,512 Nm³/d من CH₄ (~2,160 Nm³/d غاز حيوي) بقيمة نحو ~220 kW كهرباء مستمرة عبر CHP!</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">معايير التصميم المرجعية (Metcalf &amp; Eddy 5th Ed / WEF MOP 8 / US EPA / AWWA)</caption>
+        <thead><tr><th>المعامل</th><th>النطاق التصميمي</th><th>ملاحظة هندسية</th></tr></thead>
+        <tbody><tr><th>إنتاجية الميثان النظرية</th><td class="mono" data-label="النطاق التصميمي">0.35 Nm³ CH₄ / kg COD_rem</td><td data-label="ملاحظة هندسية">في الظروف القياسية STP (0°C, 1 atm)؛ ~0.38 m³ عند 25°C</td></tr>
+<tr><th>سرعة الصعود الآمنة</th><td class="mono" data-label="النطاق التصميمي">0.5 – 0.9 m/h (Max 1.0)</td><td data-label="ملاحظة هندسية">السرعات الأعلى تجرف الحبيبات اللاهوائية</td></tr>
+<tr><th>التحميل التصميمي OLR (حرارة متوسطة 35°C)</th><td class="mono" data-label="النطاق التصميمي">5 – 12 kg COD/m³·d</td><td data-label="ملاحظة هندسية">أعلى بـ 10× من CAS الهوائي مع 0 kW للنوافاخ!</td></tr>
+<tr><th>تركيب الغاز الحيوي</th><td class="mono" data-label="النطاق التصميمي">65–75% CH₄ · 25–35% CO₂</td><td data-label="ملاحظة هندسية">القيمة الحرارية الدنيا ~6.5–7.0 kWh/Nm³ غاز حيوي</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ الأخطاء الشائعة في التشغيل الميداني واختبارات الترخيص</h3>
+    <ul><li>استخدام UASB لمياه الصرف المنزلي الضعيفة (&lt; 800 mg/L COD) عند OLR مرتفع يرفع سرعة الصعود فوق &gt; 1.0 m/h ويجرف الحمأة الحبيبية باهظة الثمن مباشرةً عبر فاصل GLS!</li><li>تجاهل الكبريتات (SO₄²⁻ &gt; 500 mg/L): تستحوذ البكتيريا المختزلة للكبريتات على COD لإنتاج غاز H₂S السام والمسبب للتآكل بدلاً من CH₄.</li><li>نسيان وحدة تنقية الغاز الحيوي (Fe₂O₃ / بيولوجي) قبل محركات CHP — تركيز H₂S فوق 200 ppm يدمر مكابس المولدات.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ الأسئلة الهندسية الشائعة</h2>
+    <details class="faq"><summary>كم ينتج 1 kg من COD المزَال من غاز الميثان؟</summary><p>في ظروف الحرارة والضغط القياسية (STP)، ينتج 1 kg من COD المحوّل لاهوائياً نظرياً 0.35 Nm³ من غاز الميثان CH₄ النقي.</p></details>
+<details class="faq"><summary>ماذا يحدث إذا تجاوزت سرعة الصعود في UASB قيمة 1.0 m/h؟</summary><p>تتمدد طبقة الكتلة الحيوية الحبيبية داخل فاصل الأطوار الثلاثة غاز-سائل-صلب (GLS) وتنجرف للخارج، ما يؤدي لانهيار كفاءة إزالة COD.</p></details>
+<details class="faq"><summary>هل يحقق مفاعل UASB معايير التصريف من الفئة A بمفرده؟</summary><p>لا — يزيل UASB نحو 75–85% من COD عالي التركيز بتكلفة منخفضة وينتج طاقة، ثم تتولى مرحلة تلميع هوائية مدمجة (MBBR/CAS/MBR) إنهاء إزالة BOD والأمونيا للوصول إلى الفئة A.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 حاسبات هندسة معالجة مياه الصرف ذات الصلة</h2>
+    <div class="related-grid"><a class="rel-link" href="blower-aeration-sotr-kw-calculator.html">حاسبة نوافاخ التهوية AOTR/SOTR ومعدل الهواء (Nm³/h) وقدرة العمود (kW) →</a>
+<a class="rel-link" href="../bod-cod-nutrient-ratio-100-5-1-calculator.html?lang=ar">حاسبة توازن المغذيات BOD₅:N:P (100:5:1) وجرعة اليوريا/DAP ونسبة BOD/COD →</a>
+<a class="rel-link" href="anaerobic-digester-vs-reduction-biogas-calculator.html">حاسبة حجم الهاضم اللاهوائي ونسبة اختزال المواد المتطايرة VSR (Van Kleeck) وميزان التسخين →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · منصة هندسية مجانية مفتوحة (30 مختبراً تفاعلياً · 30 حاسبة · 6 لغات)</span>
+    <span>
+      <a href="../../index.html?lang=ar">30 مختبراً تفاعلياً</a> ·
+      <a href="index.html">15 حاسبة (AR)</a> ·
+      <a href="../index.html?lang=ar">جميع الحاسبات</a> ·
+      <a href="../../guides/ar/index.html">الأدلة الفنية</a> ·
+      <a href="../../privacy.html">الخصوصية</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=5"></script>
+</body>
+</html>

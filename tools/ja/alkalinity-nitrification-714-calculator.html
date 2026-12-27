@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>7.14 アルカリ度（CaCO₃換算）消費・脱窒回復＆ソーダ灰注入量 計算ツール | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/ja/alkalinity-nitrification-714-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/alkalinity-nitrification-714-calculator.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/tools/vi/alkalinity-nitrification-714-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/alkalinity-nitrification-714-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/tools/ja/alkalinity-nitrification-714-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/tools/zh/alkalinity-nitrification-714-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/tools/ar/alkalinity-nitrification-714-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/alkalinity-nitrification-714-calculator.html" />
+  <meta name="description" content="硝化反応によるアルカリ度（CaCO₃換算）消費量（7.14 mg CaCO₃/mg NH₄-N）、無酸素脱窒による回収量（3.57倍）、pH低下リスク、および Na₂CO₃ / NaHCO₃ / Ca(OH)₂ の日薬注量を算出します。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/ja/alkalinity-nitrification-714-calculator.html" />
+  <meta property="og:title" content="7.14 アルカリ度（CaCO₃換算）消費・脱窒回復＆ソーダ灰注入量 計算ツール | WaterTech Explained" />
+  <meta property="og:description" content="硝化反応によるアルカリ度（CaCO₃換算）消費量（7.14 mg CaCO₃/mg NH₄-N）、無酸素脱窒による回収量（3.57倍）、pH低下リスク、および Na₂CO₃ / NaHCO₃ / Ca(OH)₂ の日薬注量を算出します。" />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="7.14 アルカリ度（CaCO₃換算）消費・脱窒回復＆ソーダ灰注入量 計算ツール | WaterTech Explained" />
+  <meta name="twitter:description" content="硝化反応によるアルカリ度（CaCO₃換算）消費量（7.14 mg CaCO₃/mg NH₄-N）、無酸素脱窒による回収量（3.57倍）、pH低下リスク、および Na₂CO₃ / NaHCO₃ / Ca(OH)₂ の日薬注量を算出します。" />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=5" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "ja", "name": "7.14 アルカリ度（CaCO₃換算）消費・脱窒回復＆ソーダ灰注入量 計算ツール", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/ja/alkalinity-nitrification-714-calculator.html", "description": "硝化反応によるアルカリ度（CaCO₃換算）消費量（7.14 mg CaCO₃/mg NH₄-N）、無酸素脱窒による回収量（3.57倍）、pH低下リスク、および Na₂CO₃ / NaHCO₃ / Ca(OH)₂ の日薬注量を算出します。", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "日本語計算ツール", "item": "https://watertechexplained.tech/tools/ja/"}, {"@type": "ListItem", "position": 3, "name": "7.14 アルカリ度（CaCO₃換算）消費・脱窒回復＆ソーダ灰注入量 計算ツール", "item": "https://watertechexplained.tech/tools/ja/alkalinity-nitrification-714-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "なぜ硝化反応が進むと下水が酸性化するのですか？", "acceptedAnswer": {"@type": "Answer", "text": "独立栄養性硝化細菌が NH₄⁺ を NO₃⁻ に酸化する際、窒素1モルあたり2モルの酸（H⁺）を放出するため、NH₄⁺-N 1 mg あたり 7.14 mg のアルカリ度（CaCO₃換算）を消費します。"}}, {"@type": "Question", "name": "なぜ無酸素槽を設けるとアルカリ剤コストを節約できるのですか？", "acceptedAnswer": {"@type": "Answer", "text": "従属栄養性脱窒細菌が NO₃⁻ を窒素ガス（N₂）へ還元する際に H⁺ を消費し、還元 NO₃⁻-N 1 mg あたり 3.57 mg（CaCO₃換算）のアルカリ度を回復させるため、薬品費をほぼ半減できます。"}}, {"@type": "Question", "name": "苛性ソーダ（NaOH）は重炭酸ナトリウム（NaHCO₃）より優れていますか？", "acceptedAnswer": {"@type": "Answer", "text": "NaOH は炭酸塩緩衝能を持たないため pH が急上昇し pH 8.5 を超えるオーバーシュートの危険があります。ソーダ灰（Na₂CO₃）や重曹（NaHCO₃）の方が安定した炭酸塩緩衝能を与えます。"}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="ja" data-static-lang="ja" data-in-top15="1" data-copied-msg="✓ サマリーをコピーしました！" data-i18n-prefix="../i18n/" data-tool-slug="alkalinity-nitrification-714-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=ja">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 日本語計算ツール15選</a>
+      <a class="tb-pill" href="../../guides/ja/index.html">📘 29種の技術ガイド</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=ja">📘 無料スタディパック</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 テーマ</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=ja">⚡ プロセス設計ビルダー</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=ja">ホーム</a> <span aria-hidden="true">/</span>
+    <a href="index.html">日本語計算ツール</a> <span aria-hidden="true">/</span>
+    <span>硝化・pH緩衝（アルカリ度）</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● 無料オンライン計算ツール · 硝化・pH緩衝（アルカリ度）</div>
+    <h1>7.14 アルカリ度（CaCO₃換算）消費・脱窒回復＆ソーダ灰注入量 計算ツール</h1>
+    <p class="hero-sub">硝化反応によるアルカリ度（CaCO₃換算）消費量（7.14 mg CaCO₃/mg NH₄-N）、無酸素脱窒による回収量（3.57倍）、pH低下リスク、および Na₂CO₃ / NaHCO₃ / Ca(OH)₂ の日薬注量を算出します。</p>
+    <div class="formula-banner">Alk_used = 7.14 × ΔNH₄-N  |  Alk_recovered = 3.57 × ΔNO₃-N  |  Na₂CO₃ = 1.06 × Deficit</div>
+  </section>
+
+  <section class="calc-grid" aria-label="設計計算ツール">
+    <div class="panel">
+      <h2>⚙️ 設計入力値・サンプル条件</h2>
+      <div class="preset-row" role="group" aria-label="プリセット"><button type="button" class="preset-btn active" data-preset="{&quot;flow&quot;: 500, &quot;nh4_rem&quot;: 38, &quot;no3_denit&quot;: 0, &quot;alk_in&quot;: 180, &quot;alk_target&quot;: 80}">軟水のpH急落（無酸素槽なし）</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 500, &quot;nh4_rem&quot;: 38, &quot;no3_denit&quot;: 26, &quot;alk_in&quot;: 180, &quot;alk_target&quot;: 80}">無酸素脱窒による回復あり（安全！）</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 300, &quot;nh4_rem&quot;: 75, &quot;no3_denit&quot;: 50, &quot;alk_in&quot;: 260, &quot;alk_target&quot;: 100}">高アンモニア産業排水（80 mg/L）</button></div>
+      <form id="wt-calc-form" data-calc="alkalinity_714" novalidate>
+        <fieldset class="calc-fs">
+          <legend>処理場データ／試験問題の数値を入力</legend>
+          <div class="field-grid"><div class="field"><label for="f-flow">流量 Q（m³/d）</label><input id="f-flow" name="flow" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="500" /></div>
+<div class="field"><label for="f-nh4_rem">硝化されるアンモニア ΔNH₄-N（mg/L）</label><input id="f-nh4_rem" name="nh4_rem" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="35" /></div>
+<div class="field"><label for="f-no3_denit">脱窒される硝酸 ΔNO₃-N（mg/L）</label><input id="f-no3_denit" name="no3_denit" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="22" /><span class="hint">無酸素槽がない場合は 0 を入力</span></div>
+<div class="field"><label for="f-alk_in">流入アルカリ度（mg/L CaCO₃換算）</label><input id="f-alk_in" name="alk_in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="180" /></div>
+<div class="field"><label for="f-alk_target">処理水目標残留アルカリ度（mg/L CaCO₃換算）</label><input id="f-alk_target" name="alk_target" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="80" /><span class="hint">pH安定のため ≥ 70–100 mg/L を維持</span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">再計算する</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 計算結果サマリーをコピー</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 設計計算結果・運転診断チェック</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">計算中…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 この物理・化学挙動を60fpsのライブアニメーションで体感</h3>
+      <p>スライダーを操作して、<strong>ラボ #06：7.14 アルカリ度消費則＆pH急落メカニズム</strong> 内の粒子挙動・水理特性・プロセス応答をリアルタイムに確認できます。さらに100%無料のスタディパック＆60 MBオフラインAndroidアプリもダウンロード可能です。</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/alkalinity_nitrification_lab.html?lang=ja">▶ インタラクティブラボを開く</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=ja">⚡ プラントCAD・積算（BOQ）</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=ja">📘 無料スタディパック</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 実務計算例・設計基準値</h2>
+    <p>NH₄⁺-N を 35 mg/L 硝化すると、7.14 × 35 = 250 mg/L（CaCO₃換算）のアルカリ度が消費されます。無酸素脱窒がないと流入アルカリ度 180 mg/L は −70 mg/L となり pH が 6.0 未満へ急落します。無酸素槽を設けて NO₃⁻-N を 22 mg/L 脱窒すると、3.57 × 22 = +78.5 mg/L のアルカリ度を無料で回収できます。</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">参考設計基準値（Metcalf &amp; Eddy 第5版 / WEF MOP 8 / US EPA / AWWA / JSWA）</caption>
+        <thead><tr><th>パラメータ</th><th>設計範囲</th><th>技術メモ</th></tr></thead>
+        <tbody><tr><th>硝化によるアルカリ度消費</th><td class="mono" data-label="設計範囲">7.14 mg CaCO₃ / mg NH₄-N</td><td data-label="技術メモ">NH₄⁺ 1モルの酸化につき H⁺ を2モル生成</td></tr>
+<tr><th>脱窒によるアルカリ度回復</th><td class="mono" data-label="設計範囲">+3.57 mg CaCO₃ / mg NO₃-N</td><td data-label="技術メモ">消費アルカリ度の50%と酸素 2.86 g O₂/g N を回収</td></tr>
+<tr><th>処理水最小残留アルカリ度</th><td class="mono" data-label="設計範囲">≥ 70 – 100 mg/L CaCO₃</td><td data-label="技術メモ">pH 6.5 未満への急落を防止</td></tr>
+<tr><th>市販アルカリ剤換算係数</th><td class="mono" data-label="設計範囲">1.06 Na₂CO₃ · 1.68 NaHCO₃</td><td data-label="技術メモ">必要アルカリ度 1.00 mg/L（CaCO₃換算）あたり</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ 現場運転・資格試験でよくある落とし穴</h3>
+    <ul><li>処理水残留アルカリ度を 0 mg/L に合わせて設計するミス：pH が 6.5 未満に急落して硝化が停止するのを防ぐため、70–100 mg/L（CaCO₃換算）の緩衝能を残す必要があります。</li><li>CaCO₃ 換算不足量と市販薬品注入量の混同：ソーダ灰（Na₂CO₃）は 1.06倍、重炭酸ナトリウム（NaHCO₃）は 1.68倍の質量が必要です。</li><li>循環式硝化脱窒法（前置無酸素槽）の導入により、アルカリ剤コストとブロワ酸素需要の双方を最大50%削減できる効果の見落とし。</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ 技術FAQ（よくある質問）</h2>
+    <details class="faq"><summary>なぜ硝化反応が進むと下水が酸性化するのですか？</summary><p>独立栄養性硝化細菌が NH₄⁺ を NO₃⁻ に酸化する際、窒素1モルあたり2モルの酸（H⁺）を放出するため、NH₄⁺-N 1 mg あたり 7.14 mg のアルカリ度（CaCO₃換算）を消費します。</p></details>
+<details class="faq"><summary>なぜ無酸素槽を設けるとアルカリ剤コストを節約できるのですか？</summary><p>従属栄養性脱窒細菌が NO₃⁻ を窒素ガス（N₂）へ還元する際に H⁺ を消費し、還元 NO₃⁻-N 1 mg あたり 3.57 mg（CaCO₃換算）のアルカリ度を回復させるため、薬品費をほぼ半減できます。</p></details>
+<details class="faq"><summary>苛性ソーダ（NaOH）は重炭酸ナトリウム（NaHCO₃）より優れていますか？</summary><p>NaOH は炭酸塩緩衝能を持たないため pH が急上昇し pH 8.5 を超えるオーバーシュートの危険があります。ソーダ灰（Na₂CO₃）や重曹（NaHCO₃）の方が安定した炭酸塩緩衝能を与えます。</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 関連する下水・排水処理計算ツール</h2>
+    <div class="related-grid"><a class="rel-link" href="../epa-eu-who-effluent-standards-comparator.html?lang=ja">国際下水放流・再生水基準チェッカー（US EPA · Title 22 · EU UWWTD · WHO） →</a>
+<a class="rel-link" href="svi-fm-ratio-sludge-age-calculator.html">汚泥容量指標（SVI）・F/M比・汚泥滞留時間（SRT / MCRT）・HRT 計算ツール →</a>
+<a class="rel-link" href="blower-aeration-sotr-kw-calculator.html">曝気ブロワ AOTR/SOTR・送風量（Nm³/h）＆ 軸動力（kW）計算ツール →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · 無料エンジニアリング計算ワークベンチ（30インタラクティブラボ · 30計算ツール · 多言語対応）</span>
+    <span>
+      <a href="../../index.html?lang=ja">ラボ一覧</a> ·
+      <a href="index.html">15計算ツール (JA)</a> ·
+      <a href="../index.html?lang=ja">全計算ツール</a> ·
+      <a href="../../guides/ja/index.html">現場ガイド</a> ·
+      <a href="../../privacy.html">プライバシー</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=5"></script>
+</body>
+</html>

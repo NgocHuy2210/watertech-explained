@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi" data-calc-lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Tính Thu Hồi Màng RO, Thông Lượng Flux (LMH/GFD) &amp; Chỉ Số Đóng Cáu Cặn LSI | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/vi/ro-recovery-flux-lsi-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/ro-recovery-flux-lsi-calculator.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/tools/vi/ro-recovery-flux-lsi-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/ro-recovery-flux-lsi-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/tools/ja/ro-recovery-flux-lsi-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/tools/zh/ro-recovery-flux-lsi-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/tools/ar/ro-recovery-flux-lsi-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/ro-recovery-flux-lsi-calculator.html" />
+  <meta name="description" content="Tính tỷ lệ thu hồi màng thẩm thấu ngược RO (%), hệ số cô đặc CF, thông lượng Flux (LMH/GFD), khả năng khử muối và chỉ số đóng cáu cặn Langelier (LSI) trên nước cấp &amp; dòng thải đậm đặc." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/vi/ro-recovery-flux-lsi-calculator.html" />
+  <meta property="og:title" content="Tính Thu Hồi Màng RO, Thông Lượng Flux (LMH/GFD) &amp; Chỉ Số Đóng Cáu Cặn LSI | WaterTech Explained" />
+  <meta property="og:description" content="Tính tỷ lệ thu hồi màng thẩm thấu ngược RO (%), hệ số cô đặc CF, thông lượng Flux (LMH/GFD), khả năng khử muối và chỉ số đóng cáu cặn Langelier (LSI) trên nước cấp &amp; dòng thải đậm đặc." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tính Thu Hồi Màng RO, Thông Lượng Flux (LMH/GFD) &amp; Chỉ Số Đóng Cáu Cặn LSI | WaterTech Explained" />
+  <meta name="twitter:description" content="Tính tỷ lệ thu hồi màng thẩm thấu ngược RO (%), hệ số cô đặc CF, thông lượng Flux (LMH/GFD), khả năng khử muối và chỉ số đóng cáu cặn Langelier (LSI) trên nước cấp &amp; dòng thải đậm đặc." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=5" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "vi", "name": "Tính Thu Hồi Màng RO, Thông Lượng Flux (LMH/GFD) & Chỉ Số Đóng Cáu Cặn LSI", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/vi/ro-recovery-flux-lsi-calculator.html", "description": "Tính tỷ lệ thu hồi màng thẩm thấu ngược RO (%), hệ số cô đặc CF, thông lượng Flux (LMH/GFD), khả năng khử muối và chỉ số đóng cáu cặn Langelier (LSI) trên nước cấp & dòng thải đậm đặc.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Công cụ Tiếng Việt", "item": "https://watertechexplained.tech/tools/vi/"}, {"@type": "ListItem", "position": 3, "name": "Tính Thu Hồi Màng RO, Thông Lượng Flux (LMH/GFD) & Chỉ Số Đóng Cáu Cặn LSI", "item": "https://watertechexplained.tech/tools/vi/ro-recovery-flux-lsi-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "vi", "mainEntity": [{"@type": "Question", "name": "Chỉ số LSI dương và LSI âm có ý nghĩa gì?", "acceptedAnswer": {"@type": "Answer", "text": "LSI > 0 nghĩa là nước quá bão hòa canxi cacbonat và có xu hướng đóng cáu cặn; LSI < 0 nghĩa là nước chưa bão hòa và có tính ăn mòn đường ống kim loại/bê tông."}}, {"@type": "Question", "name": "Cần bao nhiêu màng RO 8040 cho lưu lượng nước thấm 30 m³/h?", "acceptedAnswer": {"@type": "Answer", "text": "Mỗi phần tử màng 8040 có diện tích ~37.2 m² (400 ft²). Ở thông lượng tái sử dụng an toàn 18 LMH, bạn cần 30,000 / 18 = 1,667 m² → khoảng ~45 phần tử màng (ví dụ cấu hình 2:1 dùng vỏ áp lực 6 màng)."}}, {"@type": "Question", "name": "Tỷ lệ thu hồi ảnh hưởng đến nồng độ muối dòng thải đậm đặc như thế nào?", "acceptedAnswer": {"@type": "Answer", "text": "Theo quy luật phi tuyến CF = 1 / (1 − R): tăng tỷ lệ thu hồi từ 75% lên 90% sẽ đẩy nồng độ muối trong dòng thải tăng vọt từ 4× lên tới 10×!"}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="vi" data-static-lang="vi" data-in-top15="1" data-copied-msg="✓ Đã sao chép kết quả!" data-i18n-prefix="../i18n/" data-tool-slug="ro-recovery-flux-lsi-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=vi">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 31 Công Cụ (Tiếng Việt)</a>
+      <a class="tb-pill" href="../../guides/vi/index.html">📘 30 Cẩm nang</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=vi">🎓 Study Pack Miễn Phí</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 Giao diện</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=vi">⚡ Bộ Dựng Sơ Đồ</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=vi">Trang chủ</a> <span aria-hidden="true">/</span>
+    <a href="index.html">Công cụ Tiếng Việt</a> <span aria-hidden="true">/</span>
+    <span>MÀNG RO · TÁI SỬ DỤNG · LSI</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● CÔNG CỤ TÍNH MIỄN PHÍ · MÀNG RO · TÁI SỬ DỤNG · LSI</div>
+    <h1>Tính Thu Hồi Màng RO, Thông Lượng Flux (LMH/GFD) &amp; Chỉ Số Đóng Cáu Cặn LSI</h1>
+    <p class="hero-sub">Tính tỷ lệ thu hồi màng thẩm thấu ngược RO (%), hệ số cô đặc CF, thông lượng Flux (LMH/GFD), khả năng khử muối và chỉ số đóng cáu cặn Langelier (LSI) trên nước cấp &amp; dòng thải đậm đặc.</p>
+    <div class="formula-banner">Recovery = Q_p / Q_f  |  CF = 1 / (1 − R)  |  Flux (LMH) = Q_p(L/h) / A(m²)  |  LSI = pH − pHs</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Máy tính kỹ thuật">
+    <div class="panel">
+      <h2>⚙️ Thông số đầu vào &amp; Kịch bản mẫu</h2>
+      <div class="preset-row" role="group" aria-label="Kịch bản mẫu"><button type="button" class="preset-btn active" data-preset="{&quot;q_feed&quot;: 40, &quot;q_perm&quot;: 30, &quot;area&quot;: 1660, &quot;tds_feed&quot;: 1200, &quot;tds_perm&quot;: 25, &quot;ph&quot;: 7.2, &quot;ca_hard&quot;: 140, &quot;alk&quot;: 110, &quot;temp&quot;: 25}">RO tái sử dụng NEWater (75% · 18 LMH)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;q_feed&quot;: 40, &quot;q_perm&quot;: 35.2, &quot;area&quot;: 1200, &quot;tds_feed&quot;: 2500, &quot;tds_perm&quot;: 70, &quot;ph&quot;: 8.0, &quot;ca_hard&quot;: 280, &quot;alk&quot;: 220, &quot;temp&quot;: 28}">Cảnh báo ép thu hồi 88% đóng cặn!</button>
+<button type="button" class="preset-btn" data-preset="{&quot;q_feed&quot;: 50, &quot;q_perm&quot;: 40, &quot;area&quot;: 2200, &quot;tds_feed&quot;: 3500, &quot;tds_perm&quot;: 60, &quot;ph&quot;: 7.5, &quot;ca_hard&quot;: 200, &quot;alk&quot;: 150, &quot;temp&quot;: 25}">RO nước lợ (Thu hồi 80%)</button></div>
+      <form id="wt-calc-form" data-calc="ro_flux_lsi" novalidate>
+        <fieldset class="calc-fs">
+          <legend>Nhập số liệu trạm / bài toán</legend>
+          <div class="field-grid"><div class="field"><label for="f-q_feed">Lưu lượng nước cấp RO (m³/h)</label><input id="f-q_feed" name="q_feed" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="40" /></div>
+<div class="field"><label for="f-q_perm">Lưu lượng nước tinh khiết Permeate (m³/h)</label><input id="f-q_perm" name="q_perm" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="30" /></div>
+<div class="field"><label for="f-area">Tổng diện tích màng RO (m²)</label><input id="f-area" name="area" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1660" /><span class="hint">1 màng RO 8040 chuẩn ≈ 37.2 m²</span></div>
+<div class="field"><label for="f-tds_feed">Tổng chất rắn hòa tan TDS vào (mg/L)</label><input id="f-tds_feed" name="tds_feed" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1200" /></div>
+<div class="field"><label for="f-tds_perm">TDS nước sạch Permeate (mg/L)</label><input id="f-tds_perm" name="tds_perm" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="25" /></div>
+<div class="field"><label for="f-ph">pH nước cấp</label><input id="f-ph" name="ph" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="7.5" /></div>
+<div class="field"><label for="f-ca_hard">Độ cứng Canxi (mg/L CaCO₃)</label><input id="f-ca_hard" name="ca_hard" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="180" /></div>
+<div class="field"><label for="f-alk">Tổng độ kiềm (mg/L CaCO₃)</label><input id="f-alk" name="alk" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="140" /></div>
+<div class="field"><label for="f-temp">Nhiệt độ nước (°C)</label><input id="f-temp" name="temp" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="25" /></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">Tính ngay</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 Sao chép kết quả</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 Kết quả tính toán &amp; Cảnh báo vận hành</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Đang tính toán…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</h3>
+      <p>Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #30: Cáu Cặn Màng RO, Silic LSI &amp; Rửa Hóa Chất CIP</strong> — kèm bộ Study Pack 200 câu &amp; App Android chạy Offline 100%.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/ro_membrane_scaling_lab.html?lang=vi">▶ Mở Mô Phỏng 60fps</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=vi">📘 Study Pack Miễn Phí</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</h2>
+    <p>Ở tỷ lệ thu hồi 75% (30 m³/h từ 40 m³/h cấp), hệ số cô đặc CF = 1/(1−0.75) = 4.0 lần → TDS và độ cứng trong dòng thải đậm đặc tăng gấp 4! Với 45 màng 8040 (1.674 m²), thông lượng đạt 17.9 LMH — rất bền màng cho tái sử dụng nước.</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</caption>
+        <thead><tr><th>Thông số</th><th>Ngưỡng thiết kế</th><th>Ghi chú kỹ thuật</th></tr></thead>
+        <tbody><tr><th>Thông lượng RO tái sử dụng nước thải</th><td class="mono" data-label="Ngưỡng thiết kế">14 – 20 LMH (8–12 GFD)</td><td data-label="Ghi chú kỹ thuật">Nước giếng nhiễm lợ: 20–26 LMH</td></tr>
+<tr><th>Hệ số cô đặc CF</th><td class="mono" data-label="Ngưỡng thiết kế">75% → 4× · 80% → 5×</td><td data-label="Ghi chú kỹ thuật">Thu hồi 90% làm nồng độ muối dòng thải tăng 10×!</td></tr>
+<tr><th>Giới hạn chỉ số LSI dòng thải muối</th><td class="mono" data-label="Ngưỡng thiết kế">≤ 0 without antiscalant</td><td data-label="Ghi chú kỹ thuật">Cho phép tới +1.8–2.2 khi có hóa chất chống cáu cặn</td></tr>
+<tr><th>Trần giới hạn cứng của Silica</th><td class="mono" data-label="Ngưỡng thiết kế">120–150 mg/L in brine</td><td data-label="Ghi chú kỹ thuật">Polyme hóa đóng cặn không hồi phục trên 150–180 mg/L</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</h3>
+    <ul><li>Ép tỷ lệ thu hồi lên 85–90% mà không kiểm tra LSI và Silica (SiO₂ &gt; 120–150 mg/L) trong dòng đậm đặc: màng cuối bị đóng cáu cặn không rửa CIP ra nổi!</li><li>Để lọt Clo tự do (&gt; 0.1 mg/L) vào màng RO Polyamide sẽ phá hủy lớp màng lọc vĩnh viễn (luôn khử bằng SBS + đo ORP!).</li><li>Ép thông lượng vượt 22–25 LMH trên nước thải tái sử dụng khiến chênh áp ΔP tăng vọt liên tục.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ Câu hỏi kỹ thuật thường gặp (FAQ)</h2>
+    <details class="faq"><summary>Chỉ số LSI dương và LSI âm có ý nghĩa gì?</summary><p>LSI &gt; 0 nghĩa là nước quá bão hòa canxi cacbonat và có xu hướng đóng cáu cặn; LSI &lt; 0 nghĩa là nước chưa bão hòa và có tính ăn mòn đường ống kim loại/bê tông.</p></details>
+<details class="faq"><summary>Cần bao nhiêu màng RO 8040 cho lưu lượng nước thấm 30 m³/h?</summary><p>Mỗi phần tử màng 8040 có diện tích ~37.2 m² (400 ft²). Ở thông lượng tái sử dụng an toàn 18 LMH, bạn cần 30,000 / 18 = 1,667 m² → khoảng ~45 phần tử màng (ví dụ cấu hình 2:1 dùng vỏ áp lực 6 màng).</p></details>
+<details class="faq"><summary>Tỷ lệ thu hồi ảnh hưởng đến nồng độ muối dòng thải đậm đặc như thế nào?</summary><p>Theo quy luật phi tuyến CF = 1 / (1 − R): tăng tỷ lệ thu hồi từ 75% lên 90% sẽ đẩy nồng độ muối trong dòng thải tăng vọt từ 4× lên tới 10×!</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 Công cụ tính toán liên quan</h2>
+    <div class="related-grid"><a class="rel-link" href="cooling-tower-cycles-silica-makeup-blowdown-calculator.html">Tính Chu Kỳ Cô Đặc Tháp Giải Nhiệt (CoC), Bay Hơi, Xả Đáy &amp; Trần Cáu Cặn Silica 150 mg/L →</a>
+<a class="rel-link" href="uv-disinfection-dose-uvt-calculator.html">Tính Liều Chiếu Xạ UV (mJ/cm²), Độ Truyền Quang UVT 254nm &amp; Tiêu Chuẩn Tái Sử Dụng →</a>
+<a class="rel-link" href="epa-eu-who-effluent-standards-comparator.html">So Sánh &amp; Kiểm Tra Ngưỡng Xả Thải Quốc Tế (US EPA · California Title 22 · EU UWWTD · WHO) →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Kho Công Cụ Tính Toán Mở (30 Mô Phỏng · 31 Công cụ · 6 Ngôn ngữ)</span>
+    <span>
+      <a href="../../index.html?lang=vi">30 Mô Phỏng 60fps</a> ·
+      <a href="index.html">31 Công cụ (VI)</a> ·
+      <a href="../index.html?lang=vi">Tất cả Công cụ</a> ·
+      <a href="../../guides/vi/index.html">Cẩm nang</a> ·
+      <a href="../../privacy.html">Bảo mật</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=5"></script>
+</body>
+</html>

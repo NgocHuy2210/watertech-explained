@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi" data-calc-lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Tính Vận Tốc Lắng Cát (Stokes), Đường Kính Bể Lắng Cát Xoáy Vortex &amp; Lượng Cát | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/vi/grit-chamber-vortex-stokes-settling-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/grit-chamber-vortex-stokes-settling-calculator.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/tools/vi/grit-chamber-vortex-stokes-settling-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/grit-chamber-vortex-stokes-settling-calculator.html" />
+  <meta name="description" content="Tính vận tốc lắng hạt cát thạch anh 0.15–0.21 mm (SG 2.65) theo Stokes hiệu chỉnh, chọn đường kính bể lắng cát xoáy Vortex và ước tính thể tích cát tách ra mỗi ngày." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/vi/grit-chamber-vortex-stokes-settling-calculator.html" />
+  <meta property="og:title" content="Tính Vận Tốc Lắng Cát (Stokes), Đường Kính Bể Lắng Cát Xoáy Vortex &amp; Lượng Cát | WaterTech Explained" />
+  <meta property="og:description" content="Tính vận tốc lắng hạt cát thạch anh 0.15–0.21 mm (SG 2.65) theo Stokes hiệu chỉnh, chọn đường kính bể lắng cát xoáy Vortex và ước tính thể tích cát tách ra mỗi ngày." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tính Vận Tốc Lắng Cát (Stokes), Đường Kính Bể Lắng Cát Xoáy Vortex &amp; Lượng Cát | WaterTech Explained" />
+  <meta name="twitter:description" content="Tính vận tốc lắng hạt cát thạch anh 0.15–0.21 mm (SG 2.65) theo Stokes hiệu chỉnh, chọn đường kính bể lắng cát xoáy Vortex và ước tính thể tích cát tách ra mỗi ngày." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=5" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "vi", "name": "Tính Vận Tốc Lắng Cát (Stokes), Đường Kính Bể Lắng Cát Xoáy Vortex & Lượng Cát", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/vi/grit-chamber-vortex-stokes-settling-calculator.html", "description": "Tính vận tốc lắng hạt cát thạch anh 0.15–0.21 mm (SG 2.65) theo Stokes hiệu chỉnh, chọn đường kính bể lắng cát xoáy Vortex và ước tính thể tích cát tách ra mỗi ngày.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Công cụ Tiếng Việt", "item": "https://watertechexplained.tech/tools/vi/"}, {"@type": "ListItem", "position": 3, "name": "Tính Vận Tốc Lắng Cát (Stokes), Đường Kính Bể Lắng Cát Xoáy Vortex & Lượng Cát", "item": "https://watertechexplained.tech/tools/vi/grit-chamber-vortex-stokes-settling-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "vi", "mainEntity": [{"@type": "Question", "name": "Tại sao 0.30 m/s lại là vận tốc vàng trong bể lắng cát ngang?", "acceptedAnswer": {"@type": "Answer", "text": "Tại vận tốc 0.30 m/s (1 ft/s), hạt cát vô cơ nặng (SG 2.65) lắng sạch xuống đáy trong khi các chất rắn hữu cơ nhẹ hơn (SG 1.02–1.05) vẫn lơ lửng đi tiếp sang công trình xử lý sinh học."}}, {"@type": "Question", "name": "Cỡ hạt cát nào gây hư hại nặng nhất cho bơm và bể phân hủy bùn?", "acceptedAnswer": {"@type": "Answer", "text": "Hạt cát thạch anh mịn mài mòn từ 0.15 mm đến 0.21 mm (100–65 mesh) phá hỏng phớt bơm, trục vít máy ly tâm và tích tụ vĩnh viễn dưới đáy bể phân hủy kỵ khí."}}, {"@type": "Question", "name": "Tại sao nên dùng bể lắng cát xoáy Vortex thay vì bể lắng cát ngang dài?", "acceptedAnswer": {"@type": "Answer", "text": "Bể lắng cát xoáy tách cát ổn định qua dải biến thiên lưu lượng ngày đêm tới 5:1 chỉ trong mặt bằng tròn nhỏ gọn nhờ cánh khuấy tâm quay chậm."}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="vi" data-static-lang="vi" data-in-top15="0" data-copied-msg="✓ Đã sao chép kết quả!" data-i18n-prefix="../i18n/" data-tool-slug="grit-chamber-vortex-stokes-settling-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=vi">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 31 Công Cụ (Tiếng Việt)</a>
+      <a class="tb-pill" href="../../guides/vi/index.html">📘 30 Cẩm nang</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=vi">🎓 Study Pack Miễn Phí</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 Giao diện</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=vi">⚡ Bộ Dựng Sơ Đồ</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=vi">Trang chủ</a> <span aria-hidden="true">/</span>
+    <a href="index.html">Công cụ Tiếng Việt</a> <span aria-hidden="true">/</span>
+    <span>TIỀN XỬ LÝ &amp; BỂ LẮNG CÁT</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● CÔNG CỤ TÍNH MIỄN PHÍ · TIỀN XỬ LÝ &amp; BỂ LẮNG CÁT</div>
+    <h1>Tính Vận Tốc Lắng Cát (Stokes), Đường Kính Bể Lắng Cát Xoáy Vortex &amp; Lượng Cát</h1>
+    <p class="hero-sub">Tính vận tốc lắng hạt cát thạch anh 0.15–0.21 mm (SG 2.65) theo Stokes hiệu chỉnh, chọn đường kính bể lắng cát xoáy Vortex và ước tính thể tích cát tách ra mỗi ngày.</p>
+    <div class="formula-banner">v_s = g·(SG−1)·d² / (18·ν)  |  Ø = √(4·Q_peak / (π·SOR))  |  Channel Rule v_h = 0.30 m/s</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Máy tính kỹ thuật">
+    <div class="panel">
+      <h2>⚙️ Thông số đầu vào &amp; Kịch bản mẫu</h2>
+      <div class="preset-row" role="group" aria-label="Kịch bản mẫu"><button type="button" class="preset-btn active" data-preset="{&quot;q_peak&quot;: 250, &quot;d_grit&quot;: 0.21, &quot;sg&quot;: 2.65, &quot;temp_c&quot;: 20, &quot;sor&quot;: 60}">Cát chuẩn 0.21 mm (Đỉnh 250 m³/h)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;q_peak&quot;: 250, &quot;d_grit&quot;: 0.15, &quot;sg&quot;: 2.65, &quot;temp_c&quot;: 20, &quot;sor&quot;: 40}">Cát mịn 0.15 mm bảo vệ màng MBR</button>
+<button type="button" class="preset-btn" data-preset="{&quot;q_peak&quot;: 400, &quot;d_grit&quot;: 0.15, &quot;sg&quot;: 2.65, &quot;temp_c&quot;: 15, &quot;sor&quot;: 110}">Vortex quá tải trôi cát (110 m/h!)</button></div>
+      <form id="wt-calc-form" data-calc="grit_vortex" novalidate>
+        <fieldset class="calc-fs">
+          <legend>Nhập số liệu trạm / bài toán</legend>
+          <div class="field-grid"><div class="field"><label for="f-q_peak">Lưu lượng đỉnh theo giờ Q_peak (m³/h)</label><input id="f-q_peak" name="q_peak" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="250" /></div>
+<div class="field"><label for="f-d_grit">Đường kính hạt cát cần tách d (mm)</label><input id="f-d_grit" name="d_grit" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.21" /><span class="hint">Tiêu chuẩn: 0.21 mm · Bắt cát mịn: 0.15 mm</span></div>
+<div class="field"><label for="f-sg">Tỷ trọng hạt cát SG</label><input id="f-sg" name="sg" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="2.65" /><span class="hint">Cát thạch anh = 2.65 · Hữu cơ ≈ 1.02–1.10</span></div>
+<div class="field"><label for="f-temp_c">Nhiệt độ nước (°C)</label><input id="f-temp_c" name="temp_c" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="20" /></div>
+<div class="field"><label for="f-sor">Tải trọng bề mặt thiết kế SOR (m/h)</label><input id="f-sor" name="sor" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="60" /><span class="hint">Bể xoáy thường: 40–70 m/h</span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">Tính ngay</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 Sao chép kết quả</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 Kết quả tính toán &amp; Cảnh báo vận hành</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Đang tính toán…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 Xem Bản Chất Vật Lý Mô Phỏng Trực Quan 60fps</h3>
+      <p>Kéo thanh trượt và xem phản ứng công trình trực tiếp trong <strong>Lab #03: Mô phỏng Bể lắng cát xoáy Vortex</strong> — kèm bộ Study Pack 200 câu &amp; App Android chạy Offline 100%.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/grit_chamber_vortex.html?lang=vi">▶ Mở Mô Phỏng 60fps</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=vi">⚡ Dựng Sơ Đồ &amp; Dự Toán</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=vi">📘 Study Pack Miễn Phí</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 Ví dụ tính toán thực chiến &amp; Ngưỡng tiêu chuẩn</h2>
+    <p>Ở 20°C, hạt cát thạch anh 0.21 mm (SG 2.65) lắng với vận tốc ~2.1 cm/s (76 m/h) — nhanh gấp ~20 lần cặn hữu cơ! Với đỉnh 250 m³/h và SOR = 60 m/h, bể lắng cát xoáy Ø 2.30 m tách sạch cát mà không lắng lẫn phân hữu cơ gây thối.</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">Bảng thông số tiêu chuẩn thiết kế (Metcalf &amp; Eddy / TCVN 7957:2023 / QCVN 2025)</caption>
+        <thead><tr><th>Thông số</th><th>Ngưỡng thiết kế</th><th>Ghi chú kỹ thuật</th></tr></thead>
+        <tbody><tr><th>Vận tốc bể lắng cát ngang</th><td class="mono" data-label="Ngưỡng thiết kế">0.30 m/s (1.0 ft/s)</td><td data-label="Ghi chú kỹ thuật">Ổn định dòng bằng đập tràn tỷ lệ Sutro hoặc máng Parshall</td></tr>
+<tr><th>Thời gian lưu bể lắng cát thổi khí</th><td class="mono" data-label="Ngưỡng thiết kế">3 – 5 min @ Peak</td><td data-label="Ghi chú kỹ thuật">Vận tốc dòng xoắn ốc 0.6–0.8 m/s giữ chất hữu cơ không lắng</td></tr>
+<tr><th>Tải trọng bề mặt bể lắng cát xoáy Vortex</th><td class="mono" data-label="Ngưỡng thiết kế">40 – 75 m³/m²·h</td><td data-label="Ghi chú kỹ thuật">Tách 95% hạt cát kích thước ≥ 0.21 mm (lưới 65-mesh)</td></tr>
+<tr><th>Lượng cát phát sinh điển hình</th><td class="mono" data-label="Ngưỡng thiết kế">15 – 50 mL / m³</td><td data-label="Ghi chú kỹ thuật">Tăng vọt 3–5× trong các trận mưa ở hệ thống cống chung</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ Các bẫy hay sai nhất ngoài thực tế &amp; trong đề thi</h3>
+    <ul><li>Dùng công thức Stokes thô không hiệu chỉnh cản chuyển tiếp sẽ tính vống tốc độ lắng hạt cát 0.21 mm lên quá cao (~45%)!</li><li>Mương lắng cát quá rộng làm vận tốc giảm dưới 0.20 m/s khiến cặn hữu cơ lắng chung với cát gây mùi hôi thối.</li><li>Bỏ qua bể lắng cát làm mòn cánh bơm, tắc ống phân phối khí và bồi lấp 20–30% thể tích bể kỵ khí/Aerotank chỉ sau vài năm.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ Câu hỏi kỹ thuật thường gặp (FAQ)</h2>
+    <details class="faq"><summary>Tại sao 0.30 m/s lại là vận tốc vàng trong bể lắng cát ngang?</summary><p>Tại vận tốc 0.30 m/s (1 ft/s), hạt cát vô cơ nặng (SG 2.65) lắng sạch xuống đáy trong khi các chất rắn hữu cơ nhẹ hơn (SG 1.02–1.05) vẫn lơ lửng đi tiếp sang công trình xử lý sinh học.</p></details>
+<details class="faq"><summary>Cỡ hạt cát nào gây hư hại nặng nhất cho bơm và bể phân hủy bùn?</summary><p>Hạt cát thạch anh mịn mài mòn từ 0.15 mm đến 0.21 mm (100–65 mesh) phá hỏng phớt bơm, trục vít máy ly tâm và tích tụ vĩnh viễn dưới đáy bể phân hủy kỵ khí.</p></details>
+<details class="faq"><summary>Tại sao nên dùng bể lắng cát xoáy Vortex thay vì bể lắng cát ngang dài?</summary><p>Bể lắng cát xoáy tách cát ổn định qua dải biến thiên lưu lượng ngày đêm tới 5:1 chỉ trong mặt bằng tròn nhỏ gọn nhờ cánh khuấy tâm quay chậm.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 Công cụ tính toán liên quan</h2>
+    <div class="related-grid"><a class="rel-link" href="manning-open-channel-sewer-velocity-calculator.html">Tính Thủy Lực Cống Tự Chảy Manning (Chảy Không Đầy), Vận Tốc Tự Làm Sạch &amp; Độ Dốc →</a>
+<a class="rel-link" href="clarifier-sor-weir-loading-slr-calculator.html">Tính Tải Bề Mặt SOR, Tải Máng Tràn WOR &amp; Tải Bùn SLR Bể Lắng Đứng/Tròn →</a>
+<a class="rel-link" href="equalization-basin-volume-mixing-calculator.html">Tính Thể Tích Bể Điều Hòa (EQ), Cắt Đỉnh Lưu Lượng &amp; Lưu Lượng Khí Sục Khuấy Trộn →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Kho Công Cụ Tính Toán Mở (30 Mô Phỏng · 31 Công cụ · 6 Ngôn ngữ)</span>
+    <span>
+      <a href="../../index.html?lang=vi">30 Mô Phỏng 60fps</a> ·
+      <a href="index.html">31 Công cụ (VI)</a> ·
+      <a href="../index.html?lang=vi">Tất cả Công cụ</a> ·
+      <a href="../../guides/vi/index.html">Cẩm nang</a> ·
+      <a href="../../privacy.html">Bảo mật</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=5"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>曝気ブロワ AOTR/SOTR・送風量（Nm³/h）＆ 軸動力（kW）計算ツール | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/ja/blower-aeration-sotr-kw-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/blower-aeration-sotr-kw-calculator.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/tools/vi/blower-aeration-sotr-kw-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/blower-aeration-sotr-kw-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/tools/ja/blower-aeration-sotr-kw-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/tools/zh/blower-aeration-sotr-kw-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/tools/ar/blower-aeration-sotr-kw-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/blower-aeration-sotr-kw-calculator.html" />
+  <meta name="description" content="実酸素移動速度・標準酸素移動速度（AOTR/SOTR）、微細気泡散気装置の必要送風量（Nm³/h）、断熱圧縮ブロワ軸動力（kW）、および曝気電力原単位（kWh/m³）を算定します。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/ja/blower-aeration-sotr-kw-calculator.html" />
+  <meta property="og:title" content="曝気ブロワ AOTR/SOTR・送風量（Nm³/h）＆ 軸動力（kW）計算ツール | WaterTech Explained" />
+  <meta property="og:description" content="実酸素移動速度・標準酸素移動速度（AOTR/SOTR）、微細気泡散気装置の必要送風量（Nm³/h）、断熱圧縮ブロワ軸動力（kW）、および曝気電力原単位（kWh/m³）を算定します。" />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="曝気ブロワ AOTR/SOTR・送風量（Nm³/h）＆ 軸動力（kW）計算ツール | WaterTech Explained" />
+  <meta name="twitter:description" content="実酸素移動速度・標準酸素移動速度（AOTR/SOTR）、微細気泡散気装置の必要送風量（Nm³/h）、断熱圧縮ブロワ軸動力（kW）、および曝気電力原単位（kWh/m³）を算定します。" />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=5" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "ja", "name": "曝気ブロワ AOTR/SOTR・送風量（Nm³/h）＆ 軸動力（kW）計算ツール", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/ja/blower-aeration-sotr-kw-calculator.html", "description": "実酸素移動速度・標準酸素移動速度（AOTR/SOTR）、微細気泡散気装置の必要送風量（Nm³/h）、断熱圧縮ブロワ軸動力（kW）、および曝気電力原単位（kWh/m³）を算定します。", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "日本語計算ツール", "item": "https://watertechexplained.tech/tools/ja/"}, {"@type": "ListItem", "position": 3, "name": "曝気ブロワ AOTR/SOTR・送風量（Nm³/h）＆ 軸動力（kW）計算ツール", "item": "https://watertechexplained.tech/tools/ja/blower-aeration-sotr-kw-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "なぜブロワが下水処理場の消費電力の60%も占めるのですか？", "acceptedAnswer": {"@type": "Answer", "text": "水深・SOTE・実排水 α 係数を考慮すると、吹き込んだ酸素のうち実際に溶解するのは約 10–15% に過ぎず、4–5 m の水頭圧に抗して大量の空気を圧縮する動力が支配的になるためです。"}}, {"@type": "Question", "name": "AOTR と SOTR の違いは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "AOTR（実酸素移動速度）は現場水温・DO・汚水条件下での実際の必要酸素移動量であり、SOTR（標準酸素移動速度）はブロワ・散気装置選定に用いる 20°C・清水・DO=0 基準の換算値です。"}}, {"@type": "Question", "name": "ルーツブロワとターボブロワのどちらを選ぶべきですか？", "acceptedAnswer": {"@type": "Answer", "text": "小規模処理場（< 1,500 m³/d）では VFD＋N+1 予備機構成のルーツブロワが堅牢で経済的です。3,000–5,000 m³/d 以上では磁気軸受ターボブロワにより 15–25% の省電力化が見込めます。"}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="ja" data-static-lang="ja" data-in-top15="1" data-copied-msg="✓ サマリーをコピーしました！" data-i18n-prefix="../i18n/" data-tool-slug="blower-aeration-sotr-kw-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=ja">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 日本語計算ツール15選</a>
+      <a class="tb-pill" href="../../guides/ja/index.html">📘 29種の技術ガイド</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=ja">📘 無料スタディパック</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 テーマ</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=ja">⚡ プロセス設計ビルダー</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=ja">ホーム</a> <span aria-hidden="true">/</span>
+    <a href="index.html">日本語計算ツール</a> <span aria-hidden="true">/</span>
+    <span>曝気・エネルギー（OPEX）</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● 無料オンライン計算ツール · 曝気・エネルギー（OPEX）</div>
+    <h1>曝気ブロワ AOTR/SOTR・送風量（Nm³/h）＆ 軸動力（kW）計算ツール</h1>
+    <p class="hero-sub">実酸素移動速度・標準酸素移動速度（AOTR/SOTR）、微細気泡散気装置の必要送風量（Nm³/h）、断熱圧縮ブロワ軸動力（kW）、および曝気電力原単位（kWh/m³）を算定します。</p>
+    <div class="formula-banner">AOTR = Q·(1.15·ΔBOD + 4.57·ΔNH₄)  |  SOTR = AOTR ÷ α  |  Air = SOTR ÷ (0.28 × SOTE)</div>
+  </section>
+
+  <section class="calc-grid" aria-label="設計計算ツール">
+    <div class="panel">
+      <h2>⚙️ 設計入力値・サンプル条件</h2>
+      <div class="preset-row" role="group" aria-label="プリセット"><button type="button" class="preset-btn active" data-preset="{&quot;flow&quot;: 500, &quot;bod_rem&quot;: 220, &quot;nh4_rem&quot;: 30, &quot;depth&quot;: 4.5, &quot;sote_m&quot;: 5.5, &quot;alpha&quot;: 0.55, &quot;eff&quot;: 0.68}">500 m³/d 微細気泡散気（水深 4.5 m）</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 500, &quot;bod_rem&quot;: 220, &quot;nh4_rem&quot;: 30, &quot;depth&quot;: 4.5, &quot;sote_m&quot;: 2.2, &quot;alpha&quot;: 0.75, &quot;eff&quot;: 0.65}">粗気泡散気（消費電力大！）</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 5000, &quot;bod_rem&quot;: 200, &quot;nh4_rem&quot;: 28, &quot;depth&quot;: 5.5, &quot;sote_m&quot;: 6.0, &quot;alpha&quot;: 0.58, &quot;eff&quot;: 0.74}">5,000 m³/d 都市下水処理場</button></div>
+      <form id="wt-calc-form" data-calc="blower_aeration" novalidate>
+        <fieldset class="calc-fs">
+          <legend>処理場データ／試験問題の数値を入力</legend>
+          <div class="field-grid"><div class="field"><label for="f-flow">流量 Q（m³/d）</label><input id="f-flow" name="flow" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="500" /></div>
+<div class="field"><label for="f-bod_rem">除去 BOD₅（mg/L）</label><input id="f-bod_rem" name="bod_rem" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="220" /></div>
+<div class="field"><label for="f-nh4_rem">硝化 NH₄⁺-N（mg/L）</label><input id="f-nh4_rem" name="nh4_rem" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="30" /></div>
+<div class="field"><label for="f-depth">散気水深（m）</label><input id="f-depth" name="depth" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="4.5" /></div>
+<div class="field"><label for="f-sote_m">清水酸素移動効率 SOTE（%/m水深）</label><input id="f-sote_m" name="sote_m" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="5.5" /><span class="hint">微細気泡：5–6.5%/m · 粗気泡：2%/m</span></div>
+<div class="field"><label for="f-alpha">実排水酸素移動補正係数 α</label><input id="f-alpha" name="alpha" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.55" /><span class="hint">実下水での微細気泡散気：0.45–0.65</span></div>
+<div class="field"><label for="f-eff">ブロワ総合効率（電力→空気）</label><input id="f-eff" name="eff" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.68" /><span class="hint">ルーツ式：0.60–0.68 · ターボ式：0.75–0.82</span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">再計算する</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 計算結果サマリーをコピー</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 設計計算結果・運転診断チェック</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">計算中…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 この物理・化学挙動を60fpsのライブアニメーションで体感</h3>
+      <p>スライダーを操作して、<strong>ラボ #05：曝気ブロワ VFD制御＆10%酸素移動の壁</strong> 内の粒子挙動・水理特性・プロセス応答をリアルタイムに確認できます。さらに100%無料のスタディパック＆60 MBオフラインAndroidアプリもダウンロード可能です。</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/aeration_vfd_lab.html?lang=ja">▶ インタラクティブラボを開く</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=ja">⚡ プラントCAD・積算（BOQ）</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=ja">📘 無料スタディパック</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 実務計算例・設計基準値</h2>
+    <p>流量 500 m³/d で BOD 220 mg/L 除去・NH₄-N 30 mg/L 硝化を行うと、AOTR = 195 kg O₂/d。α = 0.55 で除して SOTR = 355 kg/d。水深 4.5 m（SOTE 24.8%）での必要送風量は 213 Nm³/h、連続ブロワ動力は約 5.1 kW となります。</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">参考設計基準値（Metcalf &amp; Eddy 第5版 / WEF MOP 8 / US EPA / AWWA / JSWA）</caption>
+        <thead><tr><th>パラメータ</th><th>設計範囲</th><th>技術メモ</th></tr></thead>
+        <tbody><tr><th>BOD 酸素需要量</th><td class="mono" data-label="設計範囲">1.1 – 1.2 kg O₂ / kg BOD₅</td><td data-label="技術メモ">長 SRT では内生呼吸によりさらに増加</td></tr>
+<tr><th>硝化酸素需要量</th><td class="mono" data-label="設計範囲">4.57 kg O₂ / kg NH₄-N</td><td data-label="技術メモ">脱窒工程により 2.86 kg O₂ / kg NO₃-N を回収可能</td></tr>
+<tr><th>乾燥空気中の酸素量</th><td class="mono" data-label="設計範囲">0.28 kg O₂ / Nm³ air</td><td data-label="技術メモ">体積比 21% O₂ ≈ 質量比 23.2%</td></tr>
+<tr><th>曝気電力のプラント比率</th><td class="mono" data-label="設計範囲">50% – 65% of total kWh</td><td data-label="技術メモ">DO制御＋インバータ制御（VFD）が最大のOPEX削減策</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ 現場運転・資格試験でよくある落とし穴</h3>
+    <ul><li>硝化酸素需要（4.57 kg O₂ / kg NH₄⁺-N）の計上漏れ：窒素負荷はしばしば BOD 以上に酸素を消費します。</li><li>実排水の α 係数（α ≈ 0.50–0.60）を掛けずに清水 SOTE だけで算定すると、ブロワ容量が約2倍も過小設計になります。</li><li>DO 4–5 mg/L までの過剰曝気は、BOD除去率をほとんど上げずに処理場総電力量の 25–40% を浪費します。</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ 技術FAQ（よくある質問）</h2>
+    <details class="faq"><summary>なぜブロワが下水処理場の消費電力の60%も占めるのですか？</summary><p>水深・SOTE・実排水 α 係数を考慮すると、吹き込んだ酸素のうち実際に溶解するのは約 10–15% に過ぎず、4–5 m の水頭圧に抗して大量の空気を圧縮する動力が支配的になるためです。</p></details>
+<details class="faq"><summary>AOTR と SOTR の違いは何ですか？</summary><p>AOTR（実酸素移動速度）は現場水温・DO・汚水条件下での実際の必要酸素移動量であり、SOTR（標準酸素移動速度）はブロワ・散気装置選定に用いる 20°C・清水・DO=0 基準の換算値です。</p></details>
+<details class="faq"><summary>ルーツブロワとターボブロワのどちらを選ぶべきですか？</summary><p>小規模処理場（&lt; 1,500 m³/d）では VFD＋N+1 予備機構成のルーツブロワが堅牢で経済的です。3,000–5,000 m³/d 以上では磁気軸受ターボブロワにより 15–25% の省電力化が見込めます。</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 関連する下水・排水処理計算ツール</h2>
+    <div class="related-grid"><a class="rel-link" href="alkalinity-nitrification-714-calculator.html">7.14 アルカリ度（CaCO₃換算）消費・脱窒回復＆ソーダ灰注入量 計算ツール →</a>
+<a class="rel-link" href="mbbr-media-fill-sizing-calculator.html">流動床担体（MBBR）充填率（30–67%）・有効表面積＆槽容積 計算ツール →</a>
+<a class="rel-link" href="pump-npsh-water-hammer-vfd-calculator.html">ポンプ キャビテーション（NPSHa / NPSHr）・ジュコフスキー水撃作用（ΔP）＆ インバータ制御（VFD）計算ツール →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · 無料エンジニアリング計算ワークベンチ（30インタラクティブラボ · 30計算ツール · 多言語対応）</span>
+    <span>
+      <a href="../../index.html?lang=ja">ラボ一覧</a> ·
+      <a href="index.html">15計算ツール (JA)</a> ·
+      <a href="../index.html?lang=ja">全計算ツール</a> ·
+      <a href="../../guides/ja/index.html">現場ガイド</a> ·
+      <a href="../../privacy.html">プライバシー</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=5"></script>
+</body>
+</html>

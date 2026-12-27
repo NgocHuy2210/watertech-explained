@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi" data-calc-lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Cách Chẩn Đoán &amp; Xử Lý Tăng Áp Xuyên Màng (TMP) &amp; Nghẹt Màng MBR | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/guides/vi/fix-mbr-high-tmp-membrane-fouling.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/guides/fix-mbr-high-tmp-membrane-fouling.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/guides/vi/fix-mbr-high-tmp-membrane-fouling.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/guides/es/fix-mbr-high-tmp-membrane-fouling.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/guides/ja/fix-mbr-high-tmp-membrane-fouling.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/guides/zh/fix-mbr-high-tmp-membrane-fouling.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/guides/ar/fix-mbr-high-tmp-membrane-fouling.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/guides/fix-mbr-high-tmp-membrane-fouling.html" />
+  <meta name="description" content="Phân biệt chuẩn tắc màng sinh học, cáu cặn vô cơ và quấn tóc rác tinh trên module màng PVDF MBR; tối ưu thông lượng (12–20 LMH), khí sục rửa màng và quy trình rửa hóa chất CIP." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/guides/vi/fix-mbr-high-tmp-membrane-fouling.html" />
+  <meta property="og:title" content="Cách Chẩn Đoán &amp; Xử Lý Tăng Áp Xuyên Màng (TMP) &amp; Nghẹt Màng MBR | WaterTech Explained" />
+  <meta property="og:description" content="Phân biệt chuẩn tắc màng sinh học, cáu cặn vô cơ và quấn tóc rác tinh trên module màng PVDF MBR; tối ưu thông lượng (12–20 LMH), khí sục rửa màng và quy trình rửa hóa chất CIP." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cách Chẩn Đoán &amp; Xử Lý Tăng Áp Xuyên Màng (TMP) &amp; Nghẹt Màng MBR | WaterTech Explained" />
+  <meta name="twitter:description" content="Phân biệt chuẩn tắc màng sinh học, cáu cặn vô cơ và quấn tóc rác tinh trên module màng PVDF MBR; tối ưu thông lượng (12–20 LMH), khí sục rửa màng và quy trình rửa hóa chất CIP." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../../tools/calc_common.css?v=4" />
+  <link rel="stylesheet" href="../guides_common.css?v=4" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "inLanguage": "vi", "name": "Cách Chẩn Đoán & Xử Lý Tăng Áp Xuyên Màng (TMP) & Nghẹt Màng MBR", "description": "Phân biệt chuẩn tắc màng sinh học, cáu cặn vô cơ và quấn tóc rác tinh trên module màng PVDF MBR; tối ưu thông lượng (12–20 LMH), khí sục rửa màng và quy trình rửa hóa chất CIP.", "url": "https://watertechexplained.tech/guides/vi/fix-mbr-high-tmp-membrane-fouling.html", "step": [{"@type": "HowToStep", "position": 1, "name": "Quy đổi độ thẩm thấu về 20°C trước khi kết luận tắc màng", "text": "Nước lạnh có độ nhớt cao hơn — nhiệt độ giảm 10°C tự động làm TMP tăng ~25% mà màng hoàn toàn chưa bẩn! Luôn hiệu chỉnh theo hệ số độ nhớt trước khi rửa hóa chất."}, {"@type": "HowToStep", "position": 2, "name": "Kiểm tra lược rác trống tinh ≤ 2 mm & hiện tượng quấn tóc", "text": "Nếu TMP tăng dựng đứng và rửa hóa chất không hạ, nhấc thử 1 cassette kiểm tra tóc/sợi vải quấn chặt chân sợi màng. Chỉ cần rò rỉ rác > 2 mm là màng sẽ bó cứng sau vài tuần."}, {"@type": "HowToStep", "position": 3, "name": "Kiểm tra lưu lượng khí thổi rửa màng & độ nhớt MLSS (8–12 g/L)", "text": "Giữ MLSS trong bể MBR đúng dải 8.000–12.000 mg/L (tuyệt đối tránh vượt 14.000 mg/L vì độ nhớt tăng hàm mũ làm chết khí rửa màng). Kiểm tra khí thổi thô đạt 0,25–0,40 Nm³/m²·h."}, {"@type": "HowToStep", "position": 4, "name": "Duy trì chu kỳ Hút–Nghỉ & Rửa bảo trì (MC) định kỳ", "text": "Vận hành chuẩn: hút 8–9 phút → nghỉ 1–2 phút (tắt bơm hút, vẫn thổi khí rửa), kèm rửa bảo trì hàng tuần NaOCl 200–500 mg/L — đừng đợi TMP vọt lên 45–50 kPa mới rửa!"}, {"@type": "HowToStep", "position": 5, "name": "Chọn đúng hóa chất CIP phục hồi theo loại cáu cặn", "text": "Cáu bẩn hữu cơ/EPS → ngâm NaOCl 1.000–3.000 mg/L (tuân thủ giới hạn tổng ppm·giờ của hãng). Cáu cặn vôi/sắt → ngâm Axit Citric 1–2% (pH 2,0–2,5). TUYỆT ĐỐI rửa sạch nước giữa 2 bước — không trộn Axit với Javen gây khí độc Cl₂!"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Cẩm Nang Tiếng Việt", "item": "https://watertechexplained.tech/guides/vi/"}, {"@type": "ListItem", "position": 3, "name": "Cách Chẩn Đoán & Xử Lý Tăng Áp Xuyên Màng (TMP) & Nghẹt Màng MBR", "item": "https://watertechexplained.tech/guides/vi/fix-mbr-high-tmp-membrane-fouling.html"}]}, {"@type": "FAQPage", "inLanguage": "vi", "mainEntity": [{"@type": "Question", "name": "Tuổi thọ trung bình của màng MBR vật liệu PVDF là bao lâu?", "acceptedAnswer": {"@type": "Answer", "text": "Từ 6 đến 10 năm nếu có lược rác tinh ≤ 2 mm đạt chuẩn, vận hành ở thông lượng thực an toàn (14–18 LMH) và thực hiện rửa bảo trì đúng định kỳ."}}, {"@type": "Question", "name": "Tại sao bể MBR tuyệt đối không được tiếp nhận dầu mỡ (FOG) cao (> 50–80 mg/L)?", "acceptedAnswer": {"@type": "Answer", "text": "Dầu mỡ nhũ tương sẽ bám dính lên bề mặt màng kỵ nước và bết chặt bùn vi sinh vào sâu bên trong các bó sợi màng, do đó bắt buộc phải bố trí bể tuyển nổi DAF hoặc bể tách mỡ phía trước."}}, {"@type": "Question", "name": "Thông lượng tới hạn (critical flux) trong vận hành màng MBR là gì?", "acceptedAnswer": {"@type": "Answer", "text": "Là ngưỡng thông lượng mà nếu vượt qua, tốc độ hạt keo bám lên màng sẽ nhanh hơn lực cắt dòng sục khí thổi rửa bề mặt, khiến áp suất TMP tăng vọt theo hàm mũ."}}]}]}</script>
+</head>
+<body class="guides-page guides-detail" data-default-lang="vi" data-static-lang="vi" data-in-top15="1" data-chk-tpl="Đã kiểm tra {done} / {total} bước" data-i18n-prefix="../i18n/" data-guide-slug="fix-mbr-high-tmp-membrane-fouling">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=vi">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 30 Cẩm Nang (Tiếng Việt)</a>
+      <a class="tb-pill" href="../../tools/vi/index.html">🧮 31 Công cụ tính</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=vi">📘 Study Pack Miễn Phí</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 Giao diện</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=vi">⚡ Bộ Dựng Sơ Đồ</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=vi">Trang chủ</a> <span aria-hidden="true">/</span>
+    <a href="index.html">Cẩm Nang Tiếng Việt</a> <span aria-hidden="true">/</span>
+    <span>MÀNG LỌC MBR</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● CẨM NANG KỸ THUẬT THỰC CHIẾN · MÀNG LỌC MBR</div>
+    <h1>Cách Chẩn Đoán &amp; Xử Lý Tăng Áp Xuyên Màng (TMP) &amp; Nghẹt Màng MBR</h1>
+    <p class="hero-sub">Phân biệt chuẩn tắc màng sinh học, cáu cặn vô cơ và quấn tóc rác tinh trên module màng PVDF MBR; tối ưu thông lượng (12–20 LMH), khí sục rửa màng và quy trình rửa hóa chất CIP.</p>
+    <div class="guide-kpi-grid"><div class="guide-kpi"><div class="guide-kpi-lbl">Thông lượng thiết kế</div><div class="guide-kpi-val">12 – 20 LMH</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">Ngưỡng rửa bảo trì</div><div class="guide-kpi-val">25 – 35 kPa</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">Ngưỡng rửa CIP sâu</div><div class="guide-kpi-val">45 – 50 kPa</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">Lược rác tinh bắt buộc</div><div class="guide-kpi-val">≤ 1 – 2 mm</div></div></div>
+    <nav class="guide-toc" aria-label="Chuyển nhanh mục">
+      <a href="#sec-checklist">✅ Checklist 5 Bước</a>
+      <a href="#sec-matrix">🔎 Ma Trận Chẩn Đoán</a>
+      <a href="#sec-case">📋 Công Trình Thực Tế</a>
+      <a href="#sec-faq">❓ Câu Hỏi Thường Gặp</a>
+      <a href="../../simulations/mbr_fouling_lab.html?lang=vi">▶ Mở Mô Phỏng 60fps</a>
+    </nav>
+  </section>
+
+  <section class="content-section" id="sec-checklist">
+    <div class="checklist-head">
+      <h2 style="margin:0;">✅ Checklist 5 Bước Chẩn Đoán &amp; Khắc Phục Ngoài Trạm</h2>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span id="guide-chk-count" style="font:700 12.5px var(--mono);color:var(--ok);">0 / 5</span>
+        <button type="button" class="btn-sec" id="guide-chk-reset" style="min-height:36px;padding:5px 11px;font-size:12px;">↺ Làm lại</button>
+      </div>
+    </div>
+    <progress class="guide-prog" id="guide-chk-prog" max="5" value="0" aria-label="Tiến độ checklist hiện trường"></progress>
+    <div class="step-list"><label class="step-item" for="step-1">
+  <input class="step-chk" type="checkbox" id="step-1" />
+  <div>
+    <div class="step-title"><span class="step-num">1</span><span>Quy đổi độ thẩm thấu về 20°C trước khi kết luận tắc màng</span></div>
+    <p class="step-desc">Nước lạnh có độ nhớt cao hơn — nhiệt độ giảm 10°C tự động làm TMP tăng ~25% mà màng hoàn toàn chưa bẩn! Luôn hiệu chỉnh theo hệ số độ nhớt trước khi rửa hóa chất.</p>
+  </div>
+</label>
+<label class="step-item" for="step-2">
+  <input class="step-chk" type="checkbox" id="step-2" />
+  <div>
+    <div class="step-title"><span class="step-num">2</span><span>Kiểm tra lược rác trống tinh ≤ 2 mm &amp; hiện tượng quấn tóc</span></div>
+    <p class="step-desc">Nếu TMP tăng dựng đứng và rửa hóa chất không hạ, nhấc thử 1 cassette kiểm tra tóc/sợi vải quấn chặt chân sợi màng. Chỉ cần rò rỉ rác &gt; 2 mm là màng sẽ bó cứng sau vài tuần.</p>
+  </div>
+</label>
+<label class="step-item" for="step-3">
+  <input class="step-chk" type="checkbox" id="step-3" />
+  <div>
+    <div class="step-title"><span class="step-num">3</span><span>Kiểm tra lưu lượng khí thổi rửa màng &amp; độ nhớt MLSS (8–12 g/L)</span></div>
+    <p class="step-desc">Giữ MLSS trong bể MBR đúng dải 8.000–12.000 mg/L (tuyệt đối tránh vượt 14.000 mg/L vì độ nhớt tăng hàm mũ làm chết khí rửa màng). Kiểm tra khí thổi thô đạt 0,25–0,40 Nm³/m²·h.</p>
+  </div>
+</label>
+<label class="step-item" for="step-4">
+  <input class="step-chk" type="checkbox" id="step-4" />
+  <div>
+    <div class="step-title"><span class="step-num">4</span><span>Duy trì chu kỳ Hút–Nghỉ &amp; Rửa bảo trì (MC) định kỳ</span></div>
+    <p class="step-desc">Vận hành chuẩn: hút 8–9 phút → nghỉ 1–2 phút (tắt bơm hút, vẫn thổi khí rửa), kèm rửa bảo trì hàng tuần NaOCl 200–500 mg/L — đừng đợi TMP vọt lên 45–50 kPa mới rửa!</p>
+  </div>
+</label>
+<label class="step-item" for="step-5">
+  <input class="step-chk" type="checkbox" id="step-5" />
+  <div>
+    <div class="step-title"><span class="step-num">5</span><span>Chọn đúng hóa chất CIP phục hồi theo loại cáu cặn</span></div>
+    <p class="step-desc">Cáu bẩn hữu cơ/EPS → ngâm NaOCl 1.000–3.000 mg/L (tuân thủ giới hạn tổng ppm·giờ của hãng). Cáu cặn vôi/sắt → ngâm Axit Citric 1–2% (pH 2,0–2,5). TUYỆT ĐỐI rửa sạch nước giữa 2 bước — không trộn Axit với Javen gây khí độc Cl₂!</p>
+  </div>
+</label></div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 Tự Tay Kéo Thanh Trượt Mô Phỏng 60fps &amp; Bấm Máy Tính Ngay</h3>
+      <p>Trực quan hóa sự cố ngay trong <strong>Lab #04: Màng lọc MBR, Thông lượng LMH &amp; Tắc màng TMP</strong> và tính số liệu thực tế tại <strong>Công cụ tính Diện tích &amp; Thông lượng MBR</strong> — miễn phí 100%.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/mbr_fouling_lab.html?lang=vi">▶ Mở Mô Phỏng 60fps</a>
+      <a class="cta-btn gold" href="../../tools/vi/mbr-membrane-flux-tmp-area-calculator.html">🧮 Mở Máy Tính</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=vi">📘 Study Pack Miễn Phí</a>
+    </div>
+  </section>
+
+  <section class="content-section" id="sec-matrix">
+    <h2>🔎 Bảng Tra Nhanh: Hiện Tượng → Nguyên Nhân → Cách Xử Lý</h2>
+    <div tabindex="0" role="region" aria-labelledby="diag-mat-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="diag-mat-cap">Ma trận chẩn đoán sự cố hiện trường (Chuẩn giáo trình &amp; TCVN/QCVN)</caption>
+        <thead><tr><th>Hiện tượng quan sát</th><th>Nguyên nhân gốc rễ</th><th>Biện pháp khắc phục chuẩn</th></tr></thead>
+        <tbody><tr><th>Áp suất xuyên màng (TMP) tăng nhanh, rửa CIP bằng NaOCl giúp phục hồi độ thấm</th><td data-label="Nguyên nhân gốc">Nghẹt màng sinh học do chất keo hữu cơ / polymer ngoại bào (EPS)</td><td data-label="Cách khắc phục">Kiểm tra tình trạng thiếu DO, F/M cao hoặc dầu mỡ FOG &gt; 50 mg/L; rút ngắn chu kỳ rửa bảo trì (MC)</td></tr>
+<tr><th>Rửa NaOCl không hiệu quả; rửa Axit Citric (pH 2.2) phục hồi lại lưu lượng</th><td data-label="Nguyên nhân gốc">Đóng cáu cặn vô cơ CaCO₃ / Fe / Mg</td><td data-label="Cách khắc phục">Kiểm tra pH cao, độ cứng nước hoặc lượng phèn sắt keo tụ bị cuốn trôi sang bể màng</td></tr>
+<tr><th>Cả rửa NaOCl lẫn Axit Citric đều không phục hồi được lưu lượng</th><td data-label="Nguyên nhân gốc">Đóng bánh bùn cơ học / tóc và rác sợi quấn bó sợi màng</td><td data-label="Cách khắc phục">Kiểm tra lược rác tinh dạng trống ≤ 2 mm; nhấc cụm module màng lên xịt rửa thủ công</td></tr>
+<tr><th>Độ đục nước thấm &gt; 1 NTU kèm TMP giảm thấp bất thường</th><td data-label="Nguyên nhân gốc">Đứt sợi màng rỗng hoặc rò rỉ gioăng cao su (O-ring)</td><td data-label="Cách khắc phục">Thực hiện phép thử suy giảm áp suất khí; chốt bít sợi màng bị thủng</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3 id="sec-case">📋 Ví Dụ Xử Lý Công Trình Thực Tế</h3>
+    <div class="case-callout">Trạm MBR nhà máy sữa 1.500 m³/ngày chạy thông lượng 24 LMH và MLSS tới 15.200 mg/L, khiến TMP chạm 48 kPa mỗi 5 ngày. Hạ MLSS về 9.800 mg/L, bổ sung DAF 5 bar cắt FOG từ 180 còn 22 mg/L và vận hành ở 16 LMH đã kéo giãn chu kỳ rửa CIP sâu từ 5 ngày lên 4,5 tháng.</div>
+
+    <h3>⚠️ Những Sai Lầm Đắt Giá Hay Mắc Phải</h3>
+    <ul><li>Chạy màng MBR ở thông lượng đỉnh &gt; 30 LMH không có bể Điều hòa làm cáu bẩn chui sâu vào lỗ màng, không thể phục hồi.</li><li>Châm Polymer Cation ở bậc hóa lý trước màng MBR — lượng Polymer Cation dư bám dính vĩnh viễn làm chết màng PVDF tích điện âm!</li></ul>
+  </section>
+
+  <section class="content-section" id="sec-faq">
+    <h2>❓ Câu Hỏi Thường Gặp (FAQ)</h2>
+    <details class="faq"><summary>Tuổi thọ trung bình của màng MBR vật liệu PVDF là bao lâu?</summary><p>Từ 6 đến 10 năm nếu có lược rác tinh ≤ 2 mm đạt chuẩn, vận hành ở thông lượng thực an toàn (14–18 LMH) và thực hiện rửa bảo trì đúng định kỳ.</p></details>
+<details class="faq"><summary>Tại sao bể MBR tuyệt đối không được tiếp nhận dầu mỡ (FOG) cao (&gt; 50–80 mg/L)?</summary><p>Dầu mỡ nhũ tương sẽ bám dính lên bề mặt màng kỵ nước và bết chặt bùn vi sinh vào sâu bên trong các bó sợi màng, do đó bắt buộc phải bố trí bể tuyển nổi DAF hoặc bể tách mỡ phía trước.</p></details>
+<details class="faq"><summary>Thông lượng tới hạn (critical flux) trong vận hành màng MBR là gì?</summary><p>Là ngưỡng thông lượng mà nếu vượt qua, tốc độ hạt keo bám lên màng sẽ nhanh hơn lực cắt dòng sục khí thổi rửa bề mặt, khiến áp suất TMP tăng vọt theo hàm mũ.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 Cẩm Nang Xử Lý Sự Cố Liên Quan</h2>
+    <div class="related-grid"><a class="rel-link" href="ro-membrane-silica-scaling-lsi-fouling.html">Xử Lý Cáu Cặn &amp; Nghẹt Màng RO Tái Sử Dụng: Chỉ Số LSI, Giới Hạn Silic &amp; Chênh Áp ΔP →</a>
+<a class="rel-link" href="daf-flotation-microbubble-shear-air-to-solids.html">Xử Lý Sự Cố Tuyển Nổi DAF: Bọt To Phá Bông, Thiếu Tỷ Lệ Khí/Rắn (A/S) &amp; Trôi Dầu Mỡ →</a>
+<a class="rel-link" href="mbbr-carrier-washout-media-fill-retrofit.html">Hướng Dẫn Vận Hành &amp; Cải Tạo MBBR: Chống Đọng Giá Thể, Nghẹt Lưới Chắn &amp; Thiếu DO →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Kho Cẩm Nang Kỹ Thuật XLNT Mở (30 Mô Phỏng · 31 Công cụ tính · 30 Cẩm nang)</span>
+    <span>
+      <a href="../../index.html?lang=vi">30 Mô Phỏng 60fps</a> ·
+      <a href="index.html">30 Cẩm Nang (VI)</a> ·
+      <a href="../index.html?lang=vi">Tất cả Cẩm nang</a> ·
+      <a href="../../tools/index.html?lang=vi">Công cụ tính</a> ·
+      <a href="../../privacy.html">Bảo mật</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../guide_ui.js?v=4"></script>
+</body>
+</html>

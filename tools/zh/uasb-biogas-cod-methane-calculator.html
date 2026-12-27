@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>UASB 厌氧反应器容积、上升流速与沼气 / 甲烷产能计算器 | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/zh/uasb-biogas-cod-methane-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/uasb-biogas-cod-methane-calculator.html" />
+  <link rel="alternate" hreflang="vi" href="https://watertechexplained.tech/tools/vi/uasb-biogas-cod-methane-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/uasb-biogas-cod-methane-calculator.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/tools/ja/uasb-biogas-cod-methane-calculator.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/tools/zh/uasb-biogas-cod-methane-calculator.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/tools/ar/uasb-biogas-cod-methane-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/uasb-biogas-cod-methane-calculator.html" />
+  <meta name="description" content="计算上流式厌氧污泥床（UASB）有效容积，校核防颗粒污泥流失上升流速（0.5–0.9 m/h），并估算甲烷 CH₄ 产气量（0.35 Nm³/kg COD）与热电联产（CHP）发电功率（kW）。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/zh/uasb-biogas-cod-methane-calculator.html" />
+  <meta property="og:title" content="UASB 厌氧反应器容积、上升流速与沼气 / 甲烷产能计算器 | WaterTech Explained" />
+  <meta property="og:description" content="计算上流式厌氧污泥床（UASB）有效容积，校核防颗粒污泥流失上升流速（0.5–0.9 m/h），并估算甲烷 CH₄ 产气量（0.35 Nm³/kg COD）与热电联产（CHP）发电功率（kW）。" />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="UASB 厌氧反应器容积、上升流速与沼气 / 甲烷产能计算器 | WaterTech Explained" />
+  <meta name="twitter:description" content="计算上流式厌氧污泥床（UASB）有效容积，校核防颗粒污泥流失上升流速（0.5–0.9 m/h），并估算甲烷 CH₄ 产气量（0.35 Nm³/kg COD）与热电联产（CHP）发电功率（kW）。" />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=5" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "zh", "name": "UASB 厌氧反应器容积、上升流速与沼气 / 甲烷产能计算器", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/zh/uasb-biogas-cod-methane-calculator.html", "description": "计算上流式厌氧污泥床（UASB）有效容积，校核防颗粒污泥流失上升流速（0.5–0.9 m/h），并估算甲烷 CH₄ 产气量（0.35 Nm³/kg COD）与热电联产（CHP）发电功率（kW）。", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "中文工艺计算器", "item": "https://watertechexplained.tech/tools/zh/"}, {"@type": "ListItem", "position": 3, "name": "UASB 厌氧反应器容积、上升流速与沼气 / 甲烷产能计算器", "item": "https://watertechexplained.tech/tools/zh/uasb-biogas-cod-methane-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "zh", "mainEntity": [{"@type": "Question", "name": "厌氧每去除 1 kg COD 理论上能产生多少甲烷？", "acceptedAnswer": {"@type": "Answer", "text": "在标准温度和压力（STP）下，厌氧每转化去除 1 kg COD 理论上可产生 0.35 Nm³ 纯甲烷（CH₄）气体。"}}, {"@type": "Question", "name": "UASB 上升流速超过 1.0 m/h 会发生什么后果？", "acceptedAnswer": {"@type": "Answer", "text": "厌氧颗粒污泥床会剧烈膨胀并涌入气-液-固（GLS）三相分离器随出水流失，导致系统 COD 去除率崩溃。"}}, {"@type": "Question", "name": "单靠 UASB 工艺出水能否直接达到一级 A 排放标准？", "acceptedAnswer": {"@type": "Answer", "text": "不能——UASB 负责低能耗去除高浓度废水中 75–85% 的 COD 并回收沼气能源，后端仍需配置紧凑的好氧深度处理单元（MBBR/CAS/MBR）将 BOD 与氨氮削减至一级 A 标准。"}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="zh" data-static-lang="zh" data-in-top15="1" data-copied-msg="✅ 已复制结果摘要" data-i18n-prefix="../i18n/" data-tool-slug="uasb-biogas-cod-methane-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=zh">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 15 个中文工艺计算器</a>
+      <a class="tb-pill" href="../../guides/zh/index.html">📖 29 篇故障排查指南</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=zh">📘 免费备考资料包</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 主题</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=zh">⚡ 工艺生成器</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=zh">首页</a> <span aria-hidden="true">/</span>
+    <a href="index.html">中文工艺计算器</a> <span aria-hidden="true">/</span>
+    <span>厌氧处理与沼气能源</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● 免费在线计算器 · 厌氧处理与沼气能源</div>
+    <h1>UASB 厌氧反应器容积、上升流速与沼气 / 甲烷产能计算器</h1>
+    <p class="hero-sub">计算上流式厌氧污泥床（UASB）有效容积，校核防颗粒污泥流失上升流速（0.5–0.9 m/h），并估算甲烷 CH₄ 产气量（0.35 Nm³/kg COD）与热电联产（CHP）发电功率（kW）。</p>
+    <div class="formula-banner">V = (Q · COD) ÷ OLR  |  v_up = Q_h ÷ A  |  CH₄ = 0.35 × COD_removed  |  1 Nm³ CH₄ ≈ 9.97 kWh_th</div>
+  </section>
+
+  <section class="calc-grid" aria-label="工艺计算器">
+    <div class="panel">
+      <h2>⚙️ 设计输入参数与快捷工况</h2>
+      <div class="preset-row" role="group" aria-label="快捷工况"><button type="button" class="preset-btn active" data-preset="{&quot;flow&quot;: 1200, &quot;cod_in&quot;: 4500, &quot;eff&quot;: 80, &quot;olr&quot;: 8, &quot;height&quot;: 6.0}">啤酒 / 食品废水（4,500 mg/L COD）</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 800, &quot;cod_in&quot;: 12000, &quot;eff&quot;: 82, &quot;olr&quot;: 10, &quot;height&quot;: 6.0}">淀粉 / 棕榈油高 COD 废水（12k）</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 2500, &quot;cod_in&quot;: 1200, &quot;eff&quot;: 72, &quot;olr&quot;: 8, &quot;height&quot;: 6.5}">颗粒污泥流失陷阱（低 COD！）</button></div>
+      <form id="wt-calc-form" data-calc="uasb_biogas" novalidate>
+        <fieldset class="calc-fs">
+          <legend>输入水厂运行或考试计算参数</legend>
+          <div class="field-grid"><div class="field"><label for="f-flow">进水流量 Q（m³/d）</label><input id="f-flow" name="flow" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1200" /></div>
+<div class="field"><label for="f-cod_in">进水 COD（mg/L）</label><input id="f-cod_in" name="cod_in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="4500" /><span class="hint">通常 COD 高于 1,500–2,000 mg/L 时采用 UASB 较具经济性</span></div>
+<div class="field"><label for="f-eff">COD 去除率（%）</label><input id="f-eff" name="eff" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="80" /></div>
+<div class="field"><label for="f-olr">容积有机负荷 OLR（kg COD/m³·d）</label><input id="f-olr" name="olr" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="8" /><span class="hint">颗粒污泥 UASB 典型值：5–12 kg/m³·d</span></div>
+<div class="field"><label for="f-height">反应器有效液位高度 H（m）</label><input id="f-height" name="height" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="6.0" /><span class="hint">典型范围：5.0–7.0 m</span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">重新计算</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 复制结果摘要</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 工程计算结果与运行诊断</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">计算中…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+      
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 60fps 实时动态观察背后物理与工艺原理</h3>
+      <p>在 <strong>实验室 #12：UASB 厌氧颗粒污泥与沼气能源</strong> 中拖动滑块，实时观察颗粒运动、水力学与工艺响应——还可下载 100% 免费的备考资料包与 60 MB 离线 Android 应用。</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/uasb_biogas_lab.html?lang=zh">▶ 打开交互式实验室</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=zh">⚡ 全厂 CAD 与工程量清单</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=zh">📘 免费备考资料包</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 工程计算算例与设计基准</h2>
+    <p>某 1,200 m³/d 食品厂废水 COD 为 4,500 mg/L（5,400 kg COD/d），按 OLR = 8 kg/m³·d 设计需 675 m³ UASB（H = 6 m，A = 112.5 m²，v_up = 0.44 m/h）。按 80% 去除率（4,320 kg COD/d）计，可日产 1,512 Nm³/d 纯 CH₄（约 2,160 Nm³/d 沼气），对应约 220 kW 连续 CHP 发电功率！</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">参考设计标准（Metcalf &amp; Eddy 第 5 版 / WEF MOP 8 / US EPA / AWWA / GB 50014）</caption>
+        <thead><tr><th>参数</th><th>设计范围</th><th>工程说明</th></tr></thead>
+        <tbody><tr><th>理论甲烷产率</th><td class="mono" data-label="设计范围">0.35 Nm³ CH₄ / kg COD_rem</td><td data-label="工程说明">标准状况 STP（0°C，1 atm）；25°C 下约 0.38 m³</td></tr>
+<tr><th>安全上升流速</th><td class="mono" data-label="设计范围">0.5 – 0.9 m/h (Max 1.0)</td><td data-label="工程说明">超速将导致厌氧颗粒污泥冲刷流失</td></tr>
+<tr><th>设计容积负荷 OLR（35°C 中温）</th><td class="mono" data-label="设计范围">5 – 12 kg COD/m³·d</td><td data-label="工程说明">负荷达好氧 CAS 的 10×，且曝气风机电耗为 0 kW！</td></tr>
+<tr><th>沼气典型组分</th><td class="mono" data-label="设计范围">65–75% CH₄ · 25–35% CO₂</td><td data-label="工程说明">沼气低位热值约 6.5–7.0 kWh/Nm³</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ 现场运行与执业考试常见陷阱</h3>
+    <ul><li>对低浓度生活污水（&lt; 800 mg/L COD）强行套用高 OLR 设计 UASB，会导致上升流速 &gt; 1.0 m/h，把昂贵的厌氧颗粒污泥直接冲出三相分离器（GLS）！</li><li>忽略高硫酸盐影响（SO₄²⁻ &gt; 500 mg/L）：硫酸盐还原菌会抢占 COD 生成剧毒强腐蚀性的 H₂S 气体而非 CH₄。</li><li>沼气进入 CHP 发电机前未设脱硫装置（氧化铁 Fe₂O₃ 干法 / 生物脱硫）——超过 200 ppm 的 H₂S 会迅速腐蚀损坏发动机活塞。</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ 工程常见问题解答（FAQ）</h2>
+    <details class="faq"><summary>厌氧每去除 1 kg COD 理论上能产生多少甲烷？</summary><p>在标准温度和压力（STP）下，厌氧每转化去除 1 kg COD 理论上可产生 0.35 Nm³ 纯甲烷（CH₄）气体。</p></details>
+<details class="faq"><summary>UASB 上升流速超过 1.0 m/h 会发生什么后果？</summary><p>厌氧颗粒污泥床会剧烈膨胀并涌入气-液-固（GLS）三相分离器随出水流失，导致系统 COD 去除率崩溃。</p></details>
+<details class="faq"><summary>单靠 UASB 工艺出水能否直接达到一级 A 排放标准？</summary><p>不能——UASB 负责低能耗去除高浓度废水中 75–85% 的 COD 并回收沼气能源，后端仍需配置紧凑的好氧深度处理单元（MBBR/CAS/MBR）将 BOD 与氨氮削减至一级 A 标准。</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 相关污水处理工程计算器</h2>
+    <div class="related-grid"><a class="rel-link" href="blower-aeration-sotr-kw-calculator.html">曝气鼓风机 AOTR/SOTR、供风量（Nm³/h）与轴功率（kW）计算器 →</a>
+<a class="rel-link" href="../bod-cod-nutrient-ratio-100-5-1-calculator.html?lang=zh">BOD₅:N:P（100:5:1）营养均衡、尿素/磷酸二铵投加与 BOD/COD 比值计算器 →</a>
+<a class="rel-link" href="anaerobic-digester-vs-reduction-biogas-calculator.html">厌氧消化池容积、Van Kleeck 挥发性固体降解率（VSR）与热平衡计算器 →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · 免费开放工程计算工作台（30 个交互式实验室 · 30 个计算器 · 6 种语言）</span>
+    <span>
+      <a href="../../index.html?lang=zh">交互式实验室首页</a> ·
+      <a href="index.html">15 计算器 (ZH)</a> ·
+      <a href="../index.html?lang=zh">全部计算器</a> ·
+      <a href="../../guides/zh/index.html">故障排查指南</a> ·
+      <a href="../../privacy.html">隐私政策</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=5"></script>
+</body>
+</html>
