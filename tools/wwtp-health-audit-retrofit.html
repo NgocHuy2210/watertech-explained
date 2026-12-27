@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>60-Second WWTP Health Audit &amp; Non-Demolition Retrofit Estimator | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/wwtp-health-audit-retrofit.html" />
+  <meta name="description" content="Free 60-second interactive wastewater treatment plant (WWTP) health audit and non-demolition retrofit estimator in 6 languages: score your plant 0-100 across HRT, F/M, SRT, SVI, SOR, SLR, 7.14 alkalinity, and blower O2, size IFAS/MBBR, 60-deg Lamella &amp; Pre-Anoxic MLE retrofits, and print a 2-page A4 executive report." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/wwtp-health-audit-retrofit.html" />
+  <meta property="og:title" content="60-Second WWTP Health Audit &amp; Non-Demolition Retrofit Estimator | WaterTech Explained" />
+  <meta property="og:description" content="Audit hydraulic &amp; biological bottlenecks in 60 seconds, size drop-in IFAS/MBBR, 60-deg Lamella &amp; MLE retrofits, and print a 2-page A4 report — 100% free, offline, 6 languages." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="60-Second WWTP Health Audit &amp; Non-Demolition Retrofit Estimator" />
+  <meta name="twitter:description" content="Score any activated sludge WWTP 0-100 across 8 engineering checks &amp; size 3 drop-in non-demolition retrofits with a printable 2-page A4 PDF report." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="calc_common.css?v=4" />
+  <style>
+    /* 60-Second WWTP Health Audit & Retrofit Estimator — Modern Web Guidance (Progress Ring + Logical RTL + 2-Page A4 Print) */
+    @property --value {
+      syntax: '<number>';
+      inherits: true;
+      initial-value: 0;
+    }
+
+    body.audit-page .container { max-inline-size: 1260px; }
+    body.audit-page .topbar { padding: 10px 20px; }
+    body.audit-page .topbar-inner {
+      width: 100%;
+      max-inline-size: 1260px;
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .lang-seg {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .lang-seg .lang-btn {
+      min-height: 30px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      font: 800 11.5px/1 var(--mono);
+    }
+    .lang-seg .lang-btn.active-lang {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #05101c;
+    }
+    html[lang="ja"] body { font-family: "Noto Sans JP", "Inter", system-ui, sans-serif; }
+    html[lang="zh"] body { font-family: "Noto Sans SC", "Inter", system-ui, sans-serif; }
+    html[lang="ar"] body { font-family: "Noto Sans Arabic", "Inter", system-ui, sans-serif; }
+    html[lang="ar"] * { letter-spacing: 0 !important; }
+    html[lang="ar"] .hero-badge { font-family: "Noto Sans Arabic", "Inter", system-ui, sans-serif; }
+    html[dir="rtl"] .kpi .k-val,
+    html[dir="rtl"] .audit-num,
+    html[dir="rtl"] .score-num {
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .audit-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.12fr);
+      gap: 20px;
+      align-items: start;
+      margin-block-end: 24px;
+    }
+    @media (max-width: 960px) {
+      .audit-layout { grid-template-columns: 1fr; }
+    }
+
+    /* Accessible Modern Progress Ring Gauge */
+    .score-hero {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 20px;
+      align-items: center;
+      padding: 18px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-block-end: 16px;
+    }
+    @media (max-width: 520px) {
+      .score-hero { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+    }
+    .progress-ring-wrapper {
+      position: relative;
+      display: grid;
+      place-items: center;
+      inline-size: 138px;
+      block-size: 138px;
+      flex-shrink: 0;
+    }
+    progress.progress-ring::-webkit-progress-bar { display: none; background: none; }
+    progress.progress-ring::-webkit-progress-value { display: none; background: none; }
+    progress.progress-ring::-moz-progress-bar { display: none; background: none; }
+    progress.progress-ring::slider-fill { display: none; background: none; }
+    progress.progress-ring {
+      --size: 138px;
+      --thickness: 14px;
+      --track-color: rgba(148, 163, 184, 0.22);
+      --fill-color: #10b981;
+      --value: attr(value type(<number>));
+      -webkit-appearance: none;
+      appearance: none;
+      inline-size: var(--size);
+      block-size: var(--size);
+      border-radius: 50%;
+      background: conic-gradient(var(--fill-color) calc(var(--value) * 1%), var(--track-color) 0);
+      background-clip: border-area;
+      border: var(--thickness) solid transparent;
+      background-origin: border-box;
+      transition: --value 0s ease-in-out;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      progress.progress-ring { transition-duration: 0.45s; }
+    }
+    @media (forced-colors: active) {
+      progress.progress-ring {
+        forced-color-adjust: none;
+        --fill-color: CanvasText;
+        --track-color: Canvas;
+      }
+    }
+    @supports not (background-clip: border-area) {
+      progress.progress-ring {
+        mask-image: radial-gradient(farthest-side, transparent calc(100% - var(--thickness)), black calc(100% - var(--thickness) + 1px));
+        -webkit-mask-image: radial-gradient(farthest-side, transparent calc(100% - var(--thickness)), black calc(100% - var(--thickness) + 1px));
+        border: 0;
+      }
+    }
+    .progress-ring-content {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.05;
+      pointer-events: none;
+    }
+    .score-num {
+      font-family: var(--mono);
+      font-size: 2.05rem;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .score-sub {
+      font: 800 0.72rem/1.2 var(--mono);
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-block-start: 3px;
+    }
+    .score-verdict-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      margin: 0 0 6px;
+      color: var(--ink);
+    }
+    .score-verdict-desc {
+      margin: 0 0 10px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .score-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font: 800 0.76rem/1.2 var(--mono);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .score-pill.ok { border-color: var(--ok); color: var(--ok); background: var(--ok-soft); }
+    .score-pill.warn { border-color: var(--warn); color: var(--warn); background: var(--warn-soft); }
+    .score-pill.err { border-color: var(--err); color: var(--err); background: var(--err-soft); }
+
+    /* Diagnostic Bottleneck Cards */
+    .diag-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 560px) {
+      .diag-grid { grid-template-columns: 1fr; }
+    }
+    .diag-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--border-hi);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .diag-card.ok { border-inline-start-color: var(--ok); }
+    .diag-card.warn { border-inline-start-color: var(--warn); }
+    .diag-card.err { border-inline-start-color: var(--err); }
+    .diag-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-block-end: 4px;
+    }
+    .diag-name { font-size: 0.78rem; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+    .diag-badge {
+      font: 800 0.7rem/1.1 var(--mono);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .diag-card.ok .diag-badge { background: var(--ok-soft); color: var(--ok); }
+    .diag-card.warn .diag-badge { background: var(--warn-soft); color: var(--warn); }
+    .diag-card.err .diag-badge { background: var(--err-soft); color: var(--err); }
+    .diag-val {
+      font-family: var(--mono);
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--ink);
+      margin-block-end: 3px;
+    }
+    .diag-note { font-size: 0.8rem; color: var(--muted); line-height: 1.42; }
+
+    /* 3 Non-Demolition Retrofit Proposals */
+    .retrofit-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-block-end: 24px;
+    }
+    .retrofit-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-block-end: 16px;
+    }
+    .retrofit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 920px) {
+      .retrofit-grid { grid-template-columns: 1fr; }
+    }
+    .ret-card {
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ret-card.priority { border-color: var(--accent); box-shadow: 0 8px 24px rgba(56, 189, 248, 0.12); }
+    .ret-tag {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font: 800 0.72rem/1.2 var(--mono);
+      background: var(--ok-soft);
+      color: var(--ok);
+      border: 1px solid var(--ok);
+    }
+    .ret-card.priority .ret-tag { background: rgba(56, 189, 248, 0.15); color: var(--accent); border-color: var(--accent); }
+    .ret-title { margin: 0; font-size: 1.02rem; font-weight: 800; color: var(--ink); line-height: 1.32; }
+    .ret-summary { margin: 0; font-size: 0.87rem; color: var(--muted); line-height: 1.5; }
+    .ret-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-block-start: auto;
+      padding-block-start: 10px;
+      border-block-start: 1px dashed var(--border);
+    }
+    .ret-m {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+    }
+    .ret-m-lbl { font-size: 0.7rem; font-weight: 700; color: var(--muted); }
+    .ret-m-val { font: 800 0.92rem/1.25 var(--mono); color: var(--ink); margin-block-start: 2px; }
+
+    .unit-toggle {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      margin-block-end: 14px;
+    }
+    .unit-btn {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font: 800 0.8rem/1 var(--mono);
+      cursor: pointer;
+    }
+    .unit-btn[aria-pressed="true"] {
+      background: var(--accent-deep);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .print-only-header { display: none; }
+
+    /* Clean 2-Page A4 Executive Print Stylesheet */
+    @media print {
+      @page { size: A4 portrait; margin: 12mm; }
+      :root, html, html[data-wt-mode="dark"], html[data-theme="dark"], body.audit-page {
+        color-scheme: light !important;
+        --bg: #ffffff !important;
+        --surface: #ffffff !important;
+        --surface-2: #f8fafc !important;
+        --border: #cbd5e1 !important;
+        --border-hi: #64748b !important;
+        --ink: #0f172a !important;
+        --muted: #334155 !important;
+        --accent: #0284c7 !important;
+        --ok: #047857 !important;
+        --ok-soft: #d1fae5 !important;
+        --warn: #b45309 !important;
+        --warn-soft: #fef3c7 !important;
+        --err: #b91c1c !important;
+        --err-soft: #fee2e2 !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 0 !important;
+        font-size: 10pt;
+      }
+      .topbar, .breadcrumbs, .preset-row, .btn-row, .cta-strip, .wt-foot, .unit-toggle, .no-print {
+        display: none !important;
+      }
+      .print-only-header {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid #0284c7;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+        color: #0f172a !important;
+      }
+      .container { max-inline-size: 100% !important; padding: 0 !important; }
+      html body.audit-page .print-only-header,
+      html body.audit-page .hero-card,
+      html body.audit-page .panel,
+      html body.audit-page .retrofit-section,
+      html body.audit-page .diag-card,
+      html body.audit-page .ret-card,
+      html body.audit-page .score-hero,
+      html body.audit-page .ret-m,
+      html body.audit-page .formula-banner {
+        background: #ffffff !important;
+        background-color: #ffffff !important;
+        color: #0f172a !important;
+        border-color: #cbd5e1 !important;
+        box-shadow: none !important;
+      }
+      html body.audit-page h1,
+      html body.audit-page h2,
+      html body.audit-page h3,
+      html body.audit-page label,
+      html body.audit-page legend,
+      html body.audit-page strong,
+      html body.audit-page .score-num,
+      html body.audit-page .diag-val,
+      html body.audit-page .ret-title,
+      html body.audit-page .ret-m-val,
+      html body.audit-page .score-verdict-title {
+        color: #0f172a !important;
+      }
+      html body.audit-page .hero-sub,
+      html body.audit-page .diag-note,
+      html body.audit-page .ret-summary,
+      html body.audit-page .score-verdict-desc,
+      html body.audit-page .field .hint,
+      html body.audit-page .diag-name,
+      html body.audit-page .ret-m-lbl,
+      html body.audit-page .score-sub {
+        color: #334155 !important;
+      }
+      html body.audit-page .hero-card { padding: 12px 14px !important; margin-bottom: 12px !important; }
+      html body.audit-page .audit-layout { grid-template-columns: 0.9fr 1.1fr !important; gap: 12px !important; }
+      html body.audit-page .field input,
+      html body.audit-page .field select {
+        background: #f8fafc !important;
+        background-color: #f8fafc !important;
+        color: #0f172a !important;
+        border: 1px solid #94a3b8 !important;
+        min-height: 28px !important;
+        padding: 3px 6px !important;
+        font-size: 9.5pt !important;
+      }
+      .field-grid { gap: 6px !important; grid-template-columns: repeat(2, 1fr) !important; }
+      .retrofit-section { page-break-before: always; break-before: page; padding: 14px !important; }
+      .retrofit-grid { grid-template-columns: 1fr !important; gap: 10px !important; }
+      .ret-card, .diag-card { break-inside: avoid; }
+    }
+  </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"60-Second WWTP Health Audit & Non-Demolition Retrofit Estimator","applicationCategory":"UtilitiesApplication","operatingSystem":"Web Browser, Android","url":"https://watertechexplained.tech/tools/wwtp-health-audit-retrofit.html","description":"Interactive 6-language wastewater treatment plant health audit scoring 8 hydraulic and biological checks (0-100) and sizing drop-in IFAS/MBBR, 60-degree Lamella, and Pre-Anoxic MLE retrofits with printable 2-page A4 PDF report.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"WaterTech Explained","item":"https://watertechexplained.tech/"},{"@type":"ListItem","position":2,"name":"Engineering Calculators","item":"https://watertechexplained.tech/tools/"},{"@type":"ListItem","position":3,"name":"60-Second WWTP Health Audit","item":"https://watertechexplained.tech/tools/wwtp-health-audit-retrofit.html"}]}]}</script>
+</head>
+<body class="tools-page audit-page" data-default-lang="en">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../index.html">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html" data-a-i18n="back_tools">← All 30 Calculators</a>
+      <a class="tb-pill" href="../guides/index.html" data-a-i18n="nav_guides">📘 29 Playbooks</a>
+      <a class="tb-pill" href="../study_pack.html" data-a-i18n="nav_study">🎓 Free Study Pack</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language">
+        <button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button>
+        <button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button>
+        <button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button>
+        <button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button>
+        <button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button>
+        <button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button>
+      </div>
+      <button type="button" class="tb-pill" id="audit-theme-btn" data-a-i18n="nav_theme">🌓 Theme</button>
+      <a class="tb-pill primary" href="../simulations/custom_process_builder.html" data-a-i18n="nav_builder">⚡ Process Builder</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="print-only-header">
+    <div>
+      <strong style="font-size:13pt;">WaterTech Explained — 60-Second WWTP Health Audit Report</strong>
+      <div id="print-meta-line" style="font-size:9pt;color:#475569;"></div>
+    </div>
+    <div style="font-family:monospace;font-size:9pt;text-align:right;">watertechexplained.tech<br/>Metcalf &amp; Eddy 5th Ed / WEF MOP 8</div>
+  </div>
+
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../index.html" data-a-i18n="crumb_home">Home</a> <span aria-hidden="true">/</span>
+    <a href="index.html" data-a-i18n="crumb_tools">Engineering Calculators</a> <span aria-hidden="true">/</span>
+    <span data-a-i18n="crumb_cur">60-Second WWTP Health Audit</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge" data-a-i18n="hero_badge">● FREE 60-SECOND ENGINEERING AUDIT · 6 LANGUAGES · 2-PAGE A4 PDF REPORT</div>
+    <h1 data-a-i18n="hero_h1">60-Second WWTP Health Audit &amp; Non-Demolition Retrofit Estimator</h1>
+    <p class="hero-sub" data-a-i18n="hero_sub">Enter your existing plant flow, influent load, aeration volume, clarifier area, SVI, and blower airflow. Get an instant 0–100 Health Score across 8 Metcalf &amp; Eddy / WEF MOP 8 checks plus 3 sized drop-in retrofits (IFAS/MBBR, 60° Lamella &amp; Pre-Anoxic MLE) — 100% client-side, zero upload.</p>
+    <div class="formula-banner">Score (0–100) = HRT + F/M + SRT(T) + SVI + Peak SOR/SLR + 7.14 Alkalinity + Blower SOTR + Specific kWh/m³</div>
+  </section>
+
+  <section class="audit-layout" aria-label="WWTP Health Audit Inputs and Live Score">
+    <div class="panel">
+      <h2 data-a-i18n="in_h2">⚙️ Existing Plant Parameters &amp; Quick Scenarios</h2>
+      <div class="unit-toggle" role="group" aria-label="Flow unit system">
+        <button type="button" class="unit-btn" data-unit="si" aria-pressed="true">SI Metric (m³/d)</button>
+        <button type="button" class="unit-btn" data-unit="us" aria-pressed="false">US Customary (MGD)</button>
+      </div>
+      <div class="preset-row" role="group" aria-label="Plant presets">
+        <button type="button" class="preset-btn active" data-audit-preset="overloaded" data-a-i18n="pre_overloaded">🚨 Overloaded Municipal CAS</button>
+        <button type="button" class="preset-btn" data-audit-preset="soft_nh4" data-a-i18n="pre_soft">⚠️ Soft-Water pH Crash</button>
+        <button type="button" class="preset-btn" data-audit-preset="balanced" data-a-i18n="pre_balanced">✅ Balanced BNR Plant</button>
+      </div>
+      <form id="wt-audit-form" novalidate>
+        <fieldset class="calc-fs">
+          <legend data-a-i18n="in_legend">Plant Flow, Influent Load &amp; Existing Basins</legend>
+          <div class="field-grid">
+            <div class="field">
+              <label for="a-flow" id="lbl-flow" data-a-i18n="f_flow_si">Average Flow Q (m³/d)</label>
+              <input id="a-flow" name="flow" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="2500" required />
+              <span class="hint" id="hint-flow" data-a-i18n="h_flow">Design or current average daily flow</span>
+            </div>
+            <div class="field">
+              <label for="a-pf" data-a-i18n="f_pf">Peak Hydraulic Factor (PF)</label>
+              <input id="a-pf" name="pf" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="2.0" required />
+              <span class="hint" data-a-i18n="h_pf">Typical 1.5–2.5× Q_avg</span>
+            </div>
+            <div class="field">
+              <label for="a-bod" data-a-i18n="f_bod">Influent BOD₅ (mg/L)</label>
+              <input id="a-bod" name="bod" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="280" required />
+            </div>
+            <div class="field">
+              <label for="a-nh4" data-a-i18n="f_nh4">Influent NH₄⁺-N (mg/L)</label>
+              <input id="a-nh4" name="nh4" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="42" required />
+            </div>
+            <div class="field">
+              <label for="a-alk" data-a-i18n="f_alk">Influent Alkalinity (mg/L CaCO₃)</label>
+              <input id="a-alk" name="alk" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="195" required />
+            </div>
+            <div class="field">
+              <label for="a-temp" data-a-i18n="f_temp">Min Wastewater Temp (°C)</label>
+              <input id="a-temp" name="temp" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="18" required />
+            </div>
+            <div class="field">
+              <label for="a-vaer" data-a-i18n="f_vaer">Aeration Tank Volume V (m³)</label>
+              <input id="a-vaer" name="vaer" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="480" required />
+              <span class="hint" data-a-i18n="h_vaer">Total active aerobic basin volume</span>
+            </div>
+            <div class="field">
+              <label for="a-aclar" data-a-i18n="f_aclar">Clarifier Surface Area A (m²)</label>
+              <input id="a-aclar" name="aclar" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="110" required />
+              <span class="hint" data-a-i18n="h_aclar">Total secondary clarifier plan area</span>
+            </div>
+            <div class="field">
+              <label for="a-mlss" data-a-i18n="f_mlss">Operating MLSS (mg/L)</label>
+              <input id="a-mlss" name="mlss" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="3600" required />
+            </div>
+            <div class="field">
+              <label for="a-sv30" data-a-i18n="f_sv30">SV30 Settled Volume (mL/L)</label>
+              <input id="a-sv30" name="sv30" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="660" required />
+            </div>
+            <div class="field">
+              <label for="a-blower" data-a-i18n="f_blower">Installed Blower Airflow (Nm³/h)</label>
+              <input id="a-blower" name="blower" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1600" required />
+              <span class="hint" data-a-i18n="h_blower">Active duty blower capacity @ 4.5 m depth</span>
+            </div>
+            <div class="field">
+              <label for="a-anoxic" data-a-i18n="f_anoxic">Existing Pre-Anoxic Zone?</label>
+              <select id="a-anoxic" name="anoxic">
+                <option value="no" data-a-opt="anoxic:no">No — Aerobic Only (CAS)</option>
+                <option value="yes" data-a-opt="anoxic:yes">Yes — Anoxic MLE / A²O (IR ≥ 200%)</option>
+              </select>
+            </div>
+            <div class="field" style="grid-column: 1 / -1;">
+              <label for="a-std" data-a-i18n="f_std">Target Discharge / Reuse Standard</label>
+              <select id="a-std" name="std">
+                <option value="epa" data-a-opt="std:epa">US EPA Secondary + Ammonia Control (BOD 30 · TSS 30 · NH₄ &lt; 5 mg/L)</option>
+                <option value="eu_bnr" data-a-opt="std:eu_bnr">EU UWWTD Sensitive Area BNR (BOD 25 · TN &lt; 10 · TP &lt; 1 mg/L)</option>
+                <option value="reuse" data-a-opt="std:reuse">CA Title 22 / Industrial Water Reuse (BOD &lt; 10 · TSS &lt; 5 · NH₄ &lt; 2 mg/L)</option>
+                <option value="qcvn_vn" id="opt-qcvn-vn" hidden>QCVN 14/40:2025/BTNMT Cột A (Bỏ Kq/Kf · BOD ≤ 30 · NH₄ ≤ 4–5 · TN ≤ 20)</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc" data-a-i18n="btn_run">⚡ Re-Run 60s Audit</button>
+          <button type="button" class="btn-sec" id="audit-print-btn" data-a-i18n="btn_print">🖨️ Print / Save 2-Page A4 PDF</button>
+          <button type="button" class="btn-sec" id="audit-copy-btn" data-a-i18n="btn_copy">📋 Copy Audit Summary</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2 data-a-i18n="out_h2">🩺 Live Plant Health Score &amp; 8 Bottleneck Checks</h2>
+      <output id="audit-output" role="status" aria-live="polite" style="display:block;">
+        <div class="score-hero">
+          <div class="progress-ring-wrapper">
+            <progress id="health-ring" class="progress-ring" value="0" max="100" aria-label="WWTP Health Score"></progress>
+            <div class="progress-ring-content" aria-hidden="true">
+              <span class="score-num" id="score-num">--</span>
+              <span class="score-sub">/ 100</span>
+            </div>
+          </div>
+          <div>
+            <h3 class="score-verdict-title" id="score-verdict-title">Analyzing plant hydraulics &amp; biology…</h3>
+            <p class="score-verdict-desc" id="score-verdict-desc"></p>
+            <div class="score-pills" id="score-pills"></div>
+          </div>
+        </div>
+        <div class="diag-grid" id="diag-grid"></div>
+      </output>
+    </div>
+  </section>
+
+  <section class="retrofit-section" aria-label="3 Non-Demolition Retrofit Proposals">
+    <div class="retrofit-head">
+      <div>
+        <h2 style="margin:0 0 6px;" data-a-i18n="ret_h2">🏗️ 3 Auto-Sized Non-Demolition Retrofit Proposals (Inside Existing Concrete)</h2>
+        <p class="hero-sub" style="margin:0;" data-a-i18n="ret_sub">Ranked automatically against your plant's red/amber bottlenecks so you avoid excavating new tanks where drop-in upgrades deliver higher ROI.</p>
+      </div>
+      <div class="no-print">
+        <a class="tb-pill primary" href="../simulations/custom_process_builder.html" data-a-i18n="ret_cta_builder">⚡ Export Full CAD &amp; BOQ →</a>
+      </div>
+    </div>
+    <div class="retrofit-grid" id="retrofit-grid"></div>
+    <p style="margin:14px 0 0;font-size:0.8rem;color:var(--muted);" data-a-i18n="disclaimer">Engineering screening estimate based on Metcalf &amp; Eddy 5th Ed. &amp; WEF MOP 8 steady-state mass balances. Always verify Hydraulic Grade Line (HGL), structural basin integrity, and Jar Test / pilot data prior to final construction drawings.</p>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3 data-a-i18n="cta_h3">🎬 Verify Every Bottleneck Live at 60fps &amp; Generate 8-Sheet CAD Drawings</h3>
+      <p data-a-i18n="cta_p">Launch our Multi-Objective Process Builder for Option A/B/C CAPEX+OPEX comparison + AutoCAD .DXF export, or study free with 30 simulators &amp; 200 exam questions.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn gold" href="../simulations/custom_process_builder.html" data-a-i18n="cta_b1">⚡ Open Process Builder</a>
+      <a class="cta-btn" href="../index.html" data-a-i18n="cta_b2">🧪 30 Interactive Labs</a>
+      <a class="cta-btn sec" href="../study_pack.html" data-a-i18n="cta_b3">📘 Free 200Q Study Pack</a>
+    </div>
+  </section>
+
+  <footer class="wt-foot">
+    <span data-a-i18n="foot_txt">© 2026 WaterTech Explained · 60-Second WWTP Health Audit &amp; Retrofit Estimator (6 Languages · 100% Client-Side)</span>
+    <span>
+      <a href="../index.html" data-a-i18n="foot_labs">30 Labs Home</a> ·
+      <a href="index.html" data-a-i18n="foot_tools">All Calculators</a> ·
+      <a href="../guides/index.html" data-a-i18n="foot_guides">Playbooks</a> ·
+      <a href="../study_pack.html" data-a-i18n="foot_study">Study Pack</a> ·
+      <a href="../privacy.html" data-a-i18n="foot_privacy">Privacy</a>
+    </span>
+  </footer>
+</main>
+<script defer src="wwtp_health_audit.js?v=1"></script>
+</body>
+</html>
