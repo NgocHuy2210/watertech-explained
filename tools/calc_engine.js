@@ -1232,7 +1232,8 @@
     if (!EXTRA_TOOL_LANGS[lang]) return null;
     if (toolPackCache[lang]) return toolPackCache[lang];
     try {
-      const r = await fetch(`i18n/tools_${lang}.json?v=1`, { cache: "force-cache" });
+      const prefix = document.body.getAttribute("data-i18n-prefix") || "i18n/";
+      const r = await fetch(`${prefix}tools_${lang}.json?v=1`, { cache: "force-cache" });
       if (!r.ok) return null;
       const d = await r.json();
       toolPackCache[lang] = d;
@@ -1368,8 +1369,11 @@
     });
     const badge = document.getElementById("tools-visible-count");
     if (badge) {
+      const staticShow = document.body.getAttribute("data-show-tpl") || "";
       if (activeToolPack && activeToolPack.ui && activeToolPack.ui.showing_tpl) {
         badge.textContent = activeToolPack.ui.showing_tpl.replace("{shown}", shown).replace("{total}", avail);
+      } else if (staticShow) {
+        badge.textContent = staticShow.replace("{shown}", shown).replace("{total}", avail);
       } else {
         badge.textContent = isVi ? `Hiển thị ${shown} / ${avail} công cụ` : `Showing ${shown} / ${avail} calculators`;
       }
@@ -1398,6 +1402,8 @@
 
   async function setLang(lang) {
     const clean = normToolLang(lang) || "en";
+    const staticLang = normToolLang(document.body.getAttribute("data-static-lang"));
+    const slug = document.body.getAttribute("data-tool-slug") || "";
     currentToolLang = clean;
     try { localStorage.setItem("wt_lang", clean); } catch (_) {}
     document.querySelectorAll("[data-set-lang]").forEach((b) => {
@@ -1405,6 +1411,21 @@
       b.classList.toggle("active-lang", act);
       b.setAttribute("aria-pressed", act ? "true" : "false");
     });
+
+    if (staticLang && clean !== staticLang) {
+      const target = slug ? `../${slug}.html?lang=${clean}` : `../index.html?lang=${clean}`;
+      window.location.href = target;
+      return;
+    }
+    if (staticLang && clean === staticLang) {
+      document.documentElement.lang = clean;
+      document.documentElement.dir = clean === "ar" ? "rtl" : "ltr";
+      document.documentElement.setAttribute("data-calc-lang", "en");
+      updateToolHubFilter();
+      runActiveCalc();
+      return;
+    }
+
     document.documentElement.lang = clean;
     document.documentElement.dir = clean === "ar" ? "rtl" : "ltr";
 
@@ -1470,10 +1491,12 @@
   }
 
   function init() {
-    // 1. Language bootstrap (URL ?lang= > localStorage wt_lang > default)
+    // 1. Language bootstrap (URL ?lang= > staticLang > localStorage wt_lang > default)
     const params = new URLSearchParams(window.location.search);
+    const staticLang = normToolLang(document.body.getAttribute("data-static-lang"));
     const defaultLang = normToolLang(document.body.getAttribute("data-default-lang")) || "en";
     let initLang = normToolLang(params.get("lang"));
+    if (!initLang && staticLang) initLang = staticLang;
     if (!initLang && defaultLang !== "vi") {
       try {
         initLang = normToolLang(localStorage.getItem("wt_lang"));
@@ -1531,9 +1554,10 @@
           if (!lastResultText || !navigator.clipboard) return;
           navigator.clipboard.writeText(lastResultText).then(() => {
             const orig = copyBtn.innerHTML;
-            const okMsg = (activeToolPack && activeToolPack.ui && activeToolPack.ui.btn_copied)
+            const staticCopied = document.body.getAttribute("data-copied-msg");
+            const okMsg = staticCopied || ((activeToolPack && activeToolPack.ui && activeToolPack.ui.btn_copied)
               ? activeToolPack.ui.btn_copied
-              : L("✓ Copied Summary!", "✓ Đã sao chép kết quả!");
+              : L("✓ Copied Summary!", "✓ Đã sao chép kết quả!"));
             copyBtn.textContent = okMsg;
             setTimeout(() => { copyBtn.innerHTML = orig; }, 1800);
           }).catch(() => {});

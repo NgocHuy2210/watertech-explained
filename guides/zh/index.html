@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>15 份污水处理故障排查与工艺诊断实操手册（GB 50014 / WEF）| WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/guides/zh/" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/guides/" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/guides/es/" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/guides/ja/" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/guides/zh/" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/guides/ar/" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/guides/" />
+  <meta name="description" content="面向污水处理厂运行与工艺工程师的 15 份中文故障排查实操手册：高 SVI 丝状菌膨胀、二沉池反硝化浮泥、硝化 7.14 碱度崩溃、MBR 跨膜压差 TMP 污堵、SBR、MBBR、UASB、反渗透 RO 硅垢、混凝烧杯试验、折点加氯、气浮 DAF、水锤与气蚀、厌氧消化池起泡。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/guides/zh/" />
+  <meta property="og:title" content="15 份污水处理故障排查与工艺诊断实操手册（GB 50014 / WEF）| WaterTech Explained" />
+  <meta property="og:description" content="面向污水处理厂运行与工艺工程师的 15 份中文故障排查实操手册：高 SVI 丝状菌膨胀、二沉池反硝化浮泥、硝化 7.14 碱度崩溃、MBR 跨膜压差 TMP 污堵、SBR、MBBR、UASB、反渗透 RO 硅垢、混凝烧杯试验、折点加氯、气浮 DAF、水锤与气蚀、厌氧消化池起泡。" />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="15 份污水处理故障排查与工艺诊断实操手册（GB 50014 / WEF）| WaterTech Explained" />
+  <meta name="twitter:description" content="面向污水处理厂运行与工艺工程师的 15 份中文故障排查实操手册：高 SVI 丝状菌膨胀、二沉池反硝化浮泥、硝化 7.14 碱度崩溃、MBR 跨膜压差 TMP 污堵、SBR、MBBR、UASB、反渗透 RO 硅垢、混凝烧杯试验、折点加氯、气浮 DAF、水锤与气蚀、厌氧消化池起泡。" />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../../tools/calc_common.css?v=4" />
+  <link rel="stylesheet" href="../guides_common.css?v=4" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "inLanguage": "zh", "name": "15 份污水处理故障排查与工艺诊断实操手册（GB 50014 / WEF）| WaterTech Explained", "url": "https://watertechexplained.tech/guides/zh/", "description": "面向污水处理厂运行与工艺工程师的 15 份中文故障排查实操手册：高 SVI 丝状菌膨胀、二沉池反硝化浮泥、硝化 7.14 碱度崩溃、MBR 跨膜压差 TMP 污堵、SBR、MBBR、UASB、反渗透 RO 硅垢、混凝烧杯试验、折点加氯、气浮 DAF、水锤与气蚀、厌氧消化池起泡。", "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "如何解决活性污泥高 SVI（> 150 mL/g）与丝状菌污泥膨胀", "url": "https://watertechexplained.tech/guides/zh/fix-high-svi-filamentous-bulking.html"}, {"@type": "ListItem", "position": 2, "name": "如何消除二沉池反硝化浮泥与氮气夹带污泥上浮", "url": "https://watertechexplained.tech/guides/zh/fix-rising-sludge-denitrification-clarifier.html"}, {"@type": "ListItem", "position": 3, "name": "为何硝化反应会导致 pH 骤降（7.14 碱度法则）及 NaHCO₃ 投加方案", "url": "https://watertechexplained.tech/guides/zh/fix-nitrification-ph-crash-714-alkalinity.html"}, {"@type": "ListItem", "position": 4, "name": "如何识别并消除曝气池厚重棕色诺卡氏菌／微丝菌生物泡沫", "url": "https://watertechexplained.tech/guides/zh/fix-nocardia-brown-foam-aeration-tank.html"}, {"@type": "ListItem", "position": 5, "name": "序批式反应器（SBR）周期与 2.1× 滗水峰值冲击排查：解决高 TSS 与消毒失效", "url": "https://watertechexplained.tech/guides/zh/sbr-decant-surge-cycle-troubleshooting.html"}, {"@type": "ListItem", "position": 6, "name": "如何诊断并解决膜生物反应器（MBR）高跨膜压差（TMP）与膜污染", "url": "https://watertechexplained.tech/guides/zh/fix-mbr-high-tmp-membrane-fouling.html"}, {"@type": "ListItem", "position": 7, "name": "MBBR 与 IFAS 扩容改造指南：解决悬浮填料结团、拦截筛网堵塞与 DO 穿透不足", "url": "https://watertechexplained.tech/guides/zh/mbbr-carrier-washout-media-fill-retrofit.html"}, {"@type": "ListItem", "position": 8, "name": "UASB 厌氧反应器故障排查：VFA/碱度比、酸化发酸与颗粒污泥流失", "url": "https://watertechexplained.tech/guides/zh/uasb-sludge-granule-washout-vfa-alkalinity.html"}, {"@type": "ListItem", "position": 9, "name": "反渗透（RO）膜结垢与生物污染排查：LSI、二氧化硅上限与压差 ΔP", "url": "https://watertechexplained.tech/guides/zh/ro-membrane-silica-scaling-lsi-fouling.html"}, {"@type": "ListItem", "position": 10, "name": "烧杯混凝试验（Jar Test）与混凝排查：避免 PAC 过量投加导致 Zeta 电位反转及斜管跑矾花", "url": "https://watertechexplained.tech/guides/zh/coagulation-jar-test-pac-overdose-zeta-potential.html"}, {"@type": "ListItem", "position": 11, "name": "为何加氯越多余氯反而越低：7.6:1 折点加氯与 HOCl pH 7.5 离解曲线", "url": "https://watertechexplained.tech/guides/zh/breakpoint-chlorination-zone-3-residual-drop.html"}, {"@type": "ListItem", "position": 12, "name": "溶气气浮（DAF）故障排查：解决浮渣松散、微气泡剪切破碎与低气固比（A/S）", "url": "https://watertechexplained.tech/guides/zh/daf-flotation-microbubble-shear-air-to-solids.html"}, {"@type": "ListItem", "position": 13, "name": "如何防止离心泵气蚀（NPSHa 与 NPSHr）及茹科夫斯基（Joukowsky）水锤效应", "url": "https://watertechexplained.tech/guides/zh/prevent-pump-cavitation-npsha-water-hammer.html"}, {"@type": "ListItem", "position": 14, "name": "厌氧消化池故障排查：池顶冒泡溢流、范克莱克（Van Kleeck）VSR% 与沼气减产", "url": "https://watertechexplained.tech/guides/zh/anaerobic-digester-foaming-vsr-biogas-troubleshooting.html"}, {"@type": "ListItem", "position": 15, "name": "污水处理运营师与 FE WRE 执业考试攻略：十大公式与单位换算高频陷阱", "url": "https://watertechexplained.tech/guides/zh/wastewater-operator-exam-top-10-math-traps.html"}]}}</script>
+</head>
+<body class="guides-page guides-hub" data-default-lang="zh" data-static-lang="zh" data-show-tpl="当前显示 {shown} / {total} 份排查手册" data-i18n-prefix="../i18n/">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=zh">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="../../index.html?lang=zh">← 30 个交互式仿真实验室</a>
+      <a class="tb-pill" href="../../tools/index.html?lang=zh">🧮 30 个工艺计算器</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=zh">📘 免费学习资料包</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 主题切换</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=zh">⚡ 工艺流程生成器</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <section class="hub-hero">
+    <div class="hub-hero-top">
+      <div class="hub-hero-copy">
+        <div class="hero-badge">● 中文版 15 份污水处理故障排查手册（GB 50014 / EPA / WEF）</div>
+        <h1>污水处理故障排查手册与工程设计案例库</h1>
+        <p class="hero-sub">依据权威设计标准与教材校核的实用根因排查手册，内置交互式五步现场排查清单、快速诊断矩阵，并直连 30 个 60fps 交互仿真实验室与 30 个工艺计算器。</p>
+      </div>
+      <search class="hub-search-box">
+        <div class="hub-search-label">
+          <label for="guide-search-input">快速筛选</label>
+          <span class="hub-count-badge" id="guide-visible-count">15 / 15</span>
+        </div>
+        <div class="hub-search-input-wrap">
+          <span class="hub-search-ico" aria-hidden="true">🔎</span>
+          <input id="guide-search-input" type="search" placeholder="搜索 SVI、TMP、7.14 碱度、SBR、RO..." autocomplete="off" spellcheck="false" />
+          <button type="button" class="hub-search-clear" id="guide-search-clear" aria-label="清除搜索">✕</button>
+        </div>
+      </search>
+    </div>
+    <div class="cat-pills" role="group" aria-label="工艺分类"><button type="button" class="cat-pill" data-filter-cat="all" aria-pressed="true">全部排查手册 <span class="pill-cnt">15</span></button>
+<button type="button" class="cat-pill" data-filter-cat="bio" aria-pressed="false">活性污泥与生物脱氮除磷（BNR） <span class="pill-cnt">5</span></button>
+<button type="button" class="cat-pill" data-filter-cat="membrane" aria-pressed="false">MBR、MBBR、UASB 与 RO <span class="pill-cnt">4</span></button>
+<button type="button" class="cat-pill" data-filter-cat="physchem" aria-pressed="false">物化处理与消毒 <span class="pill-cnt">3</span></button>
+<button type="button" class="cat-pill" data-filter-cat="hydraulics" aria-pressed="false">水泵、管网与水工结构 <span class="pill-cnt">1</span></button>
+<button type="button" class="cat-pill" data-filter-cat="sludge" aria-pressed="false">污泥处理与沼气 <span class="pill-cnt">1</span></button>
+<button type="button" class="cat-pill" data-filter-cat="exam" aria-pressed="false">执业考试与改扩建案例 <span class="pill-cnt">1</span></button></div>
+  </section>
+
+  <section class="hub-grid" aria-label="中文污水处理故障排查手册目录">
+    <a class="hub-card cat-bio" href="fix-high-svi-filamentous-bulking.html" data-slug="fix-high-svi-filamentous-bulking" data-cat="bio" data-tags="SVI high 150 200 filamentous bulking sludge settling clarifier blanket Type 021N Sphaerotilus RAS WAS">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>活性污泥</span></div>
+    <span class="hub-steps-chip">5 步</span>
+  </div>
+  <h2 class="hub-title">如何解决活性污泥高 SVI（&gt; 150 mL/g）与丝状菌污泥膨胀</h2>
+  <p class="hub-desc">针对污泥容积指数（SVI）偏高（&gt; 150 mL/g）与丝状菌污泥膨胀的分步现场排查手册：准确区分真性污泥膨胀与高 MLSS 浓度，定位低 DO、低 F/M 或营养失衡诱因，安全恢复二沉池沉降性能。</p>
+  <div class="hub-foot">
+    <span>阅读排查手册 →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-bio" href="fix-rising-sludge-denitrification-clarifier.html" data-slug="fix-rising-sludge-denitrification-clarifier" data-cat="bio" data-tags="rising sludge floating clumps denitrification N2 bubbles secondary clarifier nitrate blanket RAS">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>活性污泥</span></div>
+    <span class="hub-steps-chip">5 步</span>
+  </div>
+  <h2 class="hub-title">如何消除二沉池反硝化浮泥与氮气夹带污泥上浮</h2>
+  <p class="hub-desc">准确区分反硝化浮泥（N₂ 气泡夹带）与丝状菌污泥膨胀，缩短二沉池泥层停留时间，并通过前置缺氧反硝化区彻底根治上浮问题。</p>
+  <div class="hub-foot">
+    <span>阅读排查手册 →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-bio" href="fix-nitrification-ph-crash-714-alkalinity.html" data-slug="fix-nitrification-ph-crash-714-alkalinity" data-cat="bio" data-tags="nitrification pH drop crash 7.14 alkalinity CaCO3 NaHCO3 soda ash anoxic 3.57 ammonia violation">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>硝化反应与水化学</span></div>
+    <span class="hub-steps-chip">5 步</span>
+  </div>
+  <h2 class="hub-title">为何硝化反应会导致 pH 骤降（7.14 碱度法则）及 NaHCO₃ 投加方案</h2>
+  <p class="hub-desc">深入解析每氧化 1 mg/L NH₄⁺-N 消耗 7.14 mg/L 碱度（以 CaCO₃ 计）的化学机理、为何 pH 低于 6.5 会阻断硝化，以及如何精确计算碳酸氢钠（NaHCO₃）投加量与缺氧碱度回收。</p>
+  <div class="hub-foot">
+    <span>阅读排查手册 →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-bio" href="fix-nocardia-brown-foam-aeration-tank.html" data-slug="fix-nocardia-brown-foam-aeration-tank" data-cat="bio" data-tags="Nocardia Microthrix brown foam scum aeration tank grease FOG SRT selector chlorination">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>活性污泥</span></div>
+    <span class="hub-steps-chip">5 步</span>
+  </div>
+  <h2 class="hub-title">如何识别并消除曝气池厚重棕色诺卡氏菌／微丝菌生物泡沫</h2>
+  <p class="hub-desc">区分蓬松白色年轻污泥泡沫与黏稠巧克力棕色诺卡氏菌／微丝菌生物泡沫，切断浮渣截留回流恶性循环，恢复池面清洁。</p>
+  <div class="hub-foot">
+    <span>阅读排查手册 →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-bio" href="sbr-decant-surge-cycle-troubleshooting.html" data-slug="sbr-decant-surge-cycle-troubleshooting" data-cat="bio" data-tags="SBR sequencing batch reactor decanter 2.1x decant surge cycle settle fill disinfection CT TSS">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>序批式反应器（SBR）</span></div>
+    <span class="hub-steps-chip">5 步</span>
+  </div>
+  <h2 class="hub-title">序批式反应器（SBR）周期与 2.1× 滗水峰值冲击排查：解决高 TSS 与消毒失效</h2>
+  <p class="hub-desc">掌握 SBR 四阶段运行周期（进水、反应、沉淀、滗水），解析为何滗水器瞬时排水流量可达平均流量的 2–3 倍，并防范下游消毒 CT 不足与漩涡吸泥跑泥。</p>
+  <div class="hub-foot">
+    <span>阅读排查手册 →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-membrane" href="fix-mbr-high-tmp-membrane-fouling.html" data-slug="fix-mbr-high-tmp-membrane-fouling" data-cat="membrane" data-tags="MBR membrane fouling high TMP transmembrane pressure flux LMH scour air CIP NaOCl citric fine screen 2mm">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>膜生物反应器（MBR）</span></div>
+    <span class="hub-steps-chip">5 步</span>
+  </div>
+  <h2 class="hub-title">如何诊断并解决膜生物反应器（MBR）高跨膜压差（TMP）与膜污染</h2>
+  <p class="hub-desc">精准鉴别浸没式 PVDF MBR 膜组件的生物黏泥污染、无机结垢与毛发纤维缠绕，优化净膜通量（LMH：12–20 LMH）、膜面曝气擦洗及次氯酸钠／柠檬酸在线化学清洗（CIP）。</p>
+  <div class="hub-foot">
+    <span>阅读排查手册 →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-membrane" href="mbbr-carrier-washout-media-fill-retrofit.html" data-slug="mbbr-carrier-washout-media-fill-retrofit" data-cat="membrane" data-tags="MBBR IFAS moving bed biofilm carrier fill percentage retention sieve blinding SALR nitrification DO retrofit">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>MBBR 与 IFAS 生物膜</span></div>
+    <span class="hub-steps-chip">5 步</span>
+  </div>
+  <h2 class="hub-title">MBBR 与 IFAS 扩容改造指南：解决悬浮填料结团、拦截筛网堵塞与 DO 穿透不足</h2>
+  <p class="hub-desc">规避移动床生物膜反应器（MBBR）四大经典失误：填料填充率超过 65%、出水拦截筛网糊死、硝化期生物膜缺氧（DO &lt; 3 mg/L）以及表面负荷率（SALR）核算失误。</p>
+  <div class="hub-foot">
+    <span>阅读排查手册 →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-membrane" href="uasb-sludge-granule-washout-vfa-alkalinity.html" data-slug="uasb-sludge-granule-washout-vfa-alkalinity" data-cat="membrane" data-tags="UASB anaerobic reactor granule washout VFA alkalinity ratio souring acidification biogas methane upflow velocity">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>厌氧处理与沼气</span></div>
+    <span class="hub-steps-chip">5 步</span>
+  </div>
+  <h2 class="hub-title">UASB 厌氧反应器故障排查：VFA/碱度比、酸化发酸与颗粒污泥流失</h2>
+  <p class="hub-desc">利用 VFA/碱度比（&lt; 0.30）提前预警厌氧反应器酸化，控制上升流速低于 1.0 m/h 以截留致密颗粒污泥（UASB），并保护产甲烷菌免受硫酸盐与 pH 冲击。</p>
+  <div class="hub-foot">
+    <span>阅读排查手册 →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-membrane" href="ro-membrane-silica-scaling-lsi-fouling.html" data-slug="ro-membrane-silica-scaling-lsi-fouling" data-cat="membrane" data-tags="RO reverse osmosis scaling biofouling LSI silica 120 150 differential pressure dP CIP antiscalant SDI">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>反渗透（RO）与再生水回用</span></div>
+    <span class="hub-steps-chip">5 步</span>
+  </div>
+  <h2 class="hub-title">反渗透（RO）膜结垢与生物污染排查：LSI、二氧化硅上限与压差 ΔP</h2>
+  <p class="hub-desc">借助段间压差（ΔP）、透盐率与标准化产水流量，在数秒内区分一段生物污染与二段无机结垢，并将浓水 SiO₂ 与朗格利尔饱和指数（LSI）严格控制在结垢红线以内。</p>
+  <div class="hub-foot">
+    <span>阅读排查手册 →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-physchem" href="coagulation-jar-test-pac-overdose-zeta-potential.html" data-slug="coagulation-jar-test-pac-overdose-zeta-potential" data-cat="physchem" data-tags="jar test coagulation PAC alum overdose charge reversal zeta potential 0 mV lamella 60 degree clarifier turbidity">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>混凝沉淀与斜管（拉美拉）</span></div>
+    <span class="hub-steps-chip">5 步</span>
+  </div>
+  <h2 class="hub-title">烧杯混凝试验（Jar Test）与混凝排查：避免 PAC 过量投加导致 Zeta 电位反转及斜管跑矾花</h2>
+  <p class="hub-desc">揭示过量投加 PAC 或硫酸铝反而导致出水更浑浊的机理（Zeta 电位从 −30 mV 跨过 0 mV 反转至 +20 mV），掌握六联烧杯混凝试验规范及 60° 斜管沉淀池（拉美拉）设计要点。</p>
+  <div class="hub-foot">
+    <span>阅读排查手册 →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-physchem" href="breakpoint-chlorination-zone-3-residual-drop.html" data-slug="breakpoint-chlorination-zone-3-residual-drop" data-cat="physchem" data-tags="breakpoint chlorination 7.6:1 zone 3 dip residual drops HOCl OCl pKa 7.5 ammonia chloramines pH">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>加氯消毒与水化学</span></div>
+    <span class="hub-steps-chip">5 步</span>
+  </div>
+  <h2 class="hub-title">为何加氯越多余氯反而越低：7.6:1 折点加氯与 HOCl pH 7.5 离解曲线</h2>
+  <p class="hub-desc">破解运营执业考试与水厂现场头号谜题：为何在 Cl₂:NH₃-N 为 5:1 至 7.6:1 区间（第 3 区）余氯不升反降，以及为何 pH &gt; 8.0 会使有效 HOCl 杀菌力骤降 90%。</p>
+  <div class="hub-foot">
+    <span>阅读排查手册 →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-physchem" href="daf-flotation-microbubble-shear-air-to-solids.html" data-slug="daf-flotation-microbubble-shear-air-to-solids" data-cat="physchem" data-tags="DAF dissolved air flotation microbubble 30 60 micron saturator pressure 5 bar air to solids A/S ratio FOG recycle">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>物化处理与除油（DAF）</span></div>
+    <span class="hub-steps-chip">5 步</span>
+  </div>
+  <h2 class="hub-title">溶气气浮（DAF）故障排查：解决浮渣松散、微气泡剪切破碎与低气固比（A/S）</h2>
+  <p class="hub-desc">排查水产加工、乳品与屠宰废水溶气气浮（DAF）失效根因：稳控 4.5–6.0 bar 溶气罐压力、20–40% 回流比、30–60 µm 微气泡品质及合理气固比（A/S）。</p>
+  <div class="hub-foot">
+    <span>阅读排查手册 →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-hydraulics" href="prevent-pump-cavitation-npsha-water-hammer.html" data-slug="prevent-pump-cavitation-npsha-water-hammer" data-cat="hydraulics" data-tags="pump cavitation NPSHa NPSHr water hammer Joukowsky surge check valve VFD impeller damage">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>水泵与管路水力学</span></div>
+    <span class="hub-steps-chip">5 步</span>
+  </div>
+  <h2 class="hub-title">如何防止离心泵气蚀（NPSHa 与 NPSHr）及茹科夫斯基（Joukowsky）水锤效应</h2>
+  <p class="hub-desc">消除「抽碎石」般的气蚀异响与叶轮点蚀破坏（保证 NPSHa ≥ NPSHr + 1.0 m），并保护压力输送干管免遭灾难性水锤压力峰值（ΔP = ρ·a·Δv）爆管。</p>
+  <div class="hub-foot">
+    <span>阅读排查手册 →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-sludge" href="anaerobic-digester-foaming-vsr-biogas-troubleshooting.html" data-slug="anaerobic-digester-foaming-vsr-biogas-troubleshooting" data-cat="sludge" data-tags="anaerobic digester foaming Van Kleeck VSR volatile solids reduction 38% biogas CH4 mesophilic 35C VFA alkalinity">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>污泥厌氧消化</span></div>
+    <span class="hub-steps-chip">5 步</span>
+  </div>
+  <h2 class="hub-title">厌氧消化池故障排查：池顶冒泡溢流、范克莱克（Van Kleeck）VSR% 与沼气减产</h2>
+  <p class="hub-desc">根治中温厌氧消化池起泡（高剩余污泥 WAS 占比／诺卡氏菌），盯紧挥发酸／碱度比（VA/Alk &lt; 0.25），精确核算范克莱克挥发性固体降解率（VSR ≥ 38%）并稳产甲烷沼气。</p>
+  <div class="hub-foot">
+    <span>阅读排查手册 →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-exam" href="wastewater-operator-exam-top-10-math-traps.html" data-slug="wastewater-operator-exam-top-10-math-traps" data-cat="exam" data-tags="wastewater operator exam math traps ABC grade 1 2 3 4 FE PE WRE 8.34 0.785 D2 7.48 2.31 PSI Van Kleeck">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>水厂运营与 FE 考试</span></div>
+    <span class="hub-steps-chip">5 步</span>
+  </div>
+  <h2 class="hub-title">污水处理运营师与 FE WRE 执业考试攻略：十大公式与单位换算高频陷阱</h2>
+  <p class="hub-desc">逐一攻克令 60% 的 ABC 1–4 级与 FE/PE WRE 考生失分的经典陷阱：8.34 药剂纯度除法、0.785 D² 半径与直径混淆、2.31 ft/PSI、7.14 碱度、99%→80% 污泥 20 倍定律及范克莱克（Van Kleeck）VSR。</p>
+  <div class="hub-foot">
+    <span>阅读排查手册 →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+  </section>
+
+  <div class="hub-empty" id="guide-empty-state" role="status" aria-live="polite">
+    <p>未找到符合当前筛选条件的故障排查手册。</p>
+    <button type="button" class="btn-sec" id="guide-empty-reset">↺ 显示全部排查手册</button>
+  </div>
+
+  <section class="cta-strip">
+    <div>
+      <h3>⚡ 需要全厂工艺选型、方案 A/B/C 比选并导出 CAD / 工程量清单（BOQ）？</h3>
+      <p>立即打开多目标工艺流程生成器（方案 A/B/C 优化器 + 咨询图签定制 + 8 张 CAD PDF 图纸 + .DXF 导出），或使用免费 200 题执业考试题库备考。</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=zh">⚡ 工艺流程生成器</a>
+      <a class="cta-btn" href="../index.html?lang=zh">全部排查指南 (29)</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=zh">📘 免费学习资料包</a>
+    </div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · 开放获取污水处理工程排查手册（30 个仿真实验室 · 30 个工艺计算器 · 29 份指南）</span>
+    <span>
+      <a href="../../index.html?lang=zh">30 个仿真实验室</a> ·
+      <a href="../index.html?lang=zh">全部排查指南</a> ·
+      <a href="../../tools/index.html?lang=zh">工艺计算器</a> ·
+      <a href="../../privacy.html">隐私说明</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../guide_ui.js?v=4"></script>
+</body>
+</html>

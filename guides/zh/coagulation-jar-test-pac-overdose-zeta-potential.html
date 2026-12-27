@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>烧杯混凝试验（Jar Test）与混凝排查：避免 PAC 过量投加导致 Zeta 电位反转及斜管跑矾花 | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/guides/zh/coagulation-jar-test-pac-overdose-zeta-potential.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/guides/coagulation-jar-test-pac-overdose-zeta-potential.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/guides/es/coagulation-jar-test-pac-overdose-zeta-potential.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/guides/ja/coagulation-jar-test-pac-overdose-zeta-potential.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/guides/zh/coagulation-jar-test-pac-overdose-zeta-potential.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/guides/ar/coagulation-jar-test-pac-overdose-zeta-potential.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/guides/coagulation-jar-test-pac-overdose-zeta-potential.html" />
+  <meta name="description" content="揭示过量投加 PAC 或硫酸铝反而导致出水更浑浊的机理（Zeta 电位从 −30 mV 跨过 0 mV 反转至 +20 mV），掌握六联烧杯混凝试验规范及 60° 斜管沉淀池（拉美拉）设计要点。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/guides/zh/coagulation-jar-test-pac-overdose-zeta-potential.html" />
+  <meta property="og:title" content="烧杯混凝试验（Jar Test）与混凝排查：避免 PAC 过量投加导致 Zeta 电位反转及斜管跑矾花 | WaterTech Explained" />
+  <meta property="og:description" content="揭示过量投加 PAC 或硫酸铝反而导致出水更浑浊的机理（Zeta 电位从 −30 mV 跨过 0 mV 反转至 +20 mV），掌握六联烧杯混凝试验规范及 60° 斜管沉淀池（拉美拉）设计要点。" />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="烧杯混凝试验（Jar Test）与混凝排查：避免 PAC 过量投加导致 Zeta 电位反转及斜管跑矾花 | WaterTech Explained" />
+  <meta name="twitter:description" content="揭示过量投加 PAC 或硫酸铝反而导致出水更浑浊的机理（Zeta 电位从 −30 mV 跨过 0 mV 反转至 +20 mV），掌握六联烧杯混凝试验规范及 60° 斜管沉淀池（拉美拉）设计要点。" />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../../tools/calc_common.css?v=4" />
+  <link rel="stylesheet" href="../guides_common.css?v=4" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "inLanguage": "zh", "name": "烧杯混凝试验（Jar Test）与混凝排查：避免 PAC 过量投加导致 Zeta 电位反转及斜管跑矾花", "description": "揭示过量投加 PAC 或硫酸铝反而导致出水更浑浊的机理（Zeta 电位从 −30 mV 跨过 0 mV 反转至 +20 mV），掌握六联烧杯混凝试验规范及 60° 斜管沉淀池（拉美拉）设计要点。", "url": "https://watertechexplained.tech/guides/zh/coagulation-jar-test-pac-overdose-zeta-potential.html", "step": [{"@type": "HowToStep", "position": 1, "name": "加大 PAC 投加量之前先核查混凝最佳 pH 窗口", "text": "硫酸铝最佳窗口为 pH 5.8–7.2；聚合氯化铝（PAC）适应范围更宽，为 pH 6.0–8.0；三氯化铁为 pH 4.5–8.5。偏离最佳 pH 时金属氢氧化物无法有效析出，溶解态 Al³⁺/Fe³⁺ 会直接穿透出水。"}, {"@type": "HowToStep", "position": 2, "name": "按宽幅与精细梯度规范开展六联烧杯混凝试验（Jar Test）", "text": "设置 6 组投加量（如 20、40、60、80、120、180 mg/L）：快速混合 1 分钟（150–200 RPM）→ 慢速絮凝 15–20 分钟（25–35 RPM，第 3 分钟补加 0.5–1.5 mg/L 阴离子聚丙烯酰胺）→ 静置沉淀 15 分钟 → 测定上清液浊度。"}, {"@type": "HowToStep", "position": 3, "name": "警惕过量投加导致的胶体再稳陷阱（Zeta 电位 > +15 mV）", "text": "原水胶体初始 Zeta 电位约 −25 至 −35 mV，最佳 PAC 投量将其电荷中和至接近 0 mV 以利于脱稳架桥。若加倍投药，颗粒电荷将反转为 +20 mV 重新相互排斥——导致出水浊度比低投加量更差！"}, {"@type": "HowToStep", "position": 4, "name": "严控絮体水力剪切与聚丙烯酰胺熟化时间", "text": "干粉聚丙烯酰胺严禁未经 45–60 分钟充分熟化即直接投加（配制浓度 0.1–0.2%），且絮凝后的水流在进入斜管沉淀池（拉美拉）前严禁经过高水头节流阀剪切。"}, {"@type": "HowToStep", "position": 5, "name": "校核 60° 斜管／斜板间距与有效投影表面负荷（SOR）", "text": "保持斜管／斜板倾角 55–60°（确保沉泥自动滑落不堵管）、板间距 50–80 mm，并将有效投影表面负荷（SOR）控制在 0.5–1.2 m³/m²·h。"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "中文排查手册", "item": "https://watertechexplained.tech/guides/zh/"}, {"@type": "ListItem", "position": 3, "name": "烧杯混凝试验（Jar Test）与混凝排查：避免 PAC 过量投加导致 Zeta 电位反转及斜管跑矾花", "item": "https://watertechexplained.tech/guides/zh/coagulation-jar-test-pac-overdose-zeta-potential.html"}]}, {"@type": "FAQPage", "inLanguage": "zh", "mainEntity": [{"@type": "Question", "name": "为什么聚合氯化铝（PAC）消耗的碱度比硫酸铝少？", "acceptedAnswer": {"@type": "Answer", "text": "PAC 属于预水解型混凝剂（生产过程中已预先引入部分 OH⁻ 中和），因此对水体碱度的消耗比硫酸铝低约 50–60%，引起 pH 下降的幅度也小得多。"}}, {"@type": "Question", "name": "为什么 60° 斜管／斜板沉淀池能节省约 75% 的池体占地？", "acceptedAnswer": {"@type": "Answer", "text": "依据浅池沉淀理论（Hazen 定律），颗粒沉降效率取决于水平投影表面积而非水深。按 50 mm 间距密排斜板，可在 1 m² 池体占地内折叠出 4–6 m² 的有效沉降面积。"}}, {"@type": "Question", "name": "混凝剂（PAC）和助凝剂（聚丙烯酰胺）可以在同一点投加吗？", "acceptedAnswer": {"@type": "Answer", "text": "绝不可以！应先在高强度快混池投加 PAC／硫酸铝使胶体电荷脱稳，2–3 分钟后再于温和的慢混絮凝池投加聚丙烯酰胺，让长分子链在不被剪断的前提下充分吸附架桥。"}}]}]}</script>
+</head>
+<body class="guides-page guides-detail" data-default-lang="zh" data-static-lang="zh" data-chk-tpl="已完成 {done} / {total} 项现场排查" data-i18n-prefix="../i18n/" data-guide-slug="coagulation-jar-test-pac-overdose-zeta-potential">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=zh">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 15 份中文排查手册</a>
+      <a class="tb-pill" href="../../tools/index.html?lang=zh">🧮 30 个工艺计算器</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=zh">📘 免费学习资料包</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 主题切换</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=zh">⚡ 工艺流程生成器</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=zh">首页</a> <span aria-hidden="true">/</span>
+    <a href="index.html">中文排查手册</a> <span aria-hidden="true">/</span>
+    <span>混凝沉淀与斜管（拉美拉）</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● 现场工程排查手册 · 混凝沉淀与斜管（拉美拉）</div>
+    <h1>烧杯混凝试验（Jar Test）与混凝排查：避免 PAC 过量投加导致 Zeta 电位反转及斜管跑矾花</h1>
+    <p class="hero-sub">揭示过量投加 PAC 或硫酸铝反而导致出水更浑浊的机理（Zeta 电位从 −30 mV 跨过 0 mV 反转至 +20 mV），掌握六联烧杯混凝试验规范及 60° 斜管沉淀池（拉美拉）设计要点。</p>
+    <div class="guide-kpi-grid"><div class="guide-kpi"><div class="guide-kpi-lbl">最佳 Zeta 电位</div><div class="guide-kpi-val">−5 to +5 mV (≈ 0)</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">快速混合 G 值</div><div class="guide-kpi-val">700 – 1,000 s⁻¹ (30s)</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">絮凝慢混 G 值</div><div class="guide-kpi-val">20 – 60 s⁻¹ (20m)</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">斜管倾角</div><div class="guide-kpi-val">55° – 60° Self-clean</div></div></div>
+    <nav class="guide-toc" aria-label="快速跳转">
+      <a href="#sec-checklist">✅ 五步现场清单</a>
+      <a href="#sec-matrix">🔎 快速诊断矩阵</a>
+      <a href="#sec-case">📋 工程实操案例</a>
+      <a href="#sec-faq">❓ 现场与考试问答</a>
+      <a href="../../simulations/coagulation_lamella_lab.html?lang=zh">▶ 启动 60fps 仿真实验</a>
+    </nav>
+  </section>
+
+  <section class="content-section" id="sec-checklist">
+    <div class="checklist-head">
+      <h2 style="margin:0;">✅ 交互式五步现场诊断与排查清单</h2>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span id="guide-chk-count" style="font:700 12.5px var(--mono);color:var(--ok);">0 / 5</span>
+        <button type="button" class="btn-sec" id="guide-chk-reset" style="min-height:36px;padding:5px 11px;font-size:12px;">↺ 重置</button>
+      </div>
+    </div>
+    <progress class="guide-prog" id="guide-chk-prog" max="5" value="0" aria-label="现场排查清单进度"></progress>
+    <div class="step-list"><label class="step-item" for="step-1">
+  <input class="step-chk" type="checkbox" id="step-1" />
+  <div>
+    <div class="step-title"><span class="step-num">1</span><span>加大 PAC 投加量之前先核查混凝最佳 pH 窗口</span></div>
+    <p class="step-desc">硫酸铝最佳窗口为 pH 5.8–7.2；聚合氯化铝（PAC）适应范围更宽，为 pH 6.0–8.0；三氯化铁为 pH 4.5–8.5。偏离最佳 pH 时金属氢氧化物无法有效析出，溶解态 Al³⁺/Fe³⁺ 会直接穿透出水。</p>
+  </div>
+</label>
+<label class="step-item" for="step-2">
+  <input class="step-chk" type="checkbox" id="step-2" />
+  <div>
+    <div class="step-title"><span class="step-num">2</span><span>按宽幅与精细梯度规范开展六联烧杯混凝试验（Jar Test）</span></div>
+    <p class="step-desc">设置 6 组投加量（如 20、40、60、80、120、180 mg/L）：快速混合 1 分钟（150–200 RPM）→ 慢速絮凝 15–20 分钟（25–35 RPM，第 3 分钟补加 0.5–1.5 mg/L 阴离子聚丙烯酰胺）→ 静置沉淀 15 分钟 → 测定上清液浊度。</p>
+  </div>
+</label>
+<label class="step-item" for="step-3">
+  <input class="step-chk" type="checkbox" id="step-3" />
+  <div>
+    <div class="step-title"><span class="step-num">3</span><span>警惕过量投加导致的胶体再稳陷阱（Zeta 电位 &gt; +15 mV）</span></div>
+    <p class="step-desc">原水胶体初始 Zeta 电位约 −25 至 −35 mV，最佳 PAC 投量将其电荷中和至接近 0 mV 以利于脱稳架桥。若加倍投药，颗粒电荷将反转为 +20 mV 重新相互排斥——导致出水浊度比低投加量更差！</p>
+  </div>
+</label>
+<label class="step-item" for="step-4">
+  <input class="step-chk" type="checkbox" id="step-4" />
+  <div>
+    <div class="step-title"><span class="step-num">4</span><span>严控絮体水力剪切与聚丙烯酰胺熟化时间</span></div>
+    <p class="step-desc">干粉聚丙烯酰胺严禁未经 45–60 分钟充分熟化即直接投加（配制浓度 0.1–0.2%），且絮凝后的水流在进入斜管沉淀池（拉美拉）前严禁经过高水头节流阀剪切。</p>
+  </div>
+</label>
+<label class="step-item" for="step-5">
+  <input class="step-chk" type="checkbox" id="step-5" />
+  <div>
+    <div class="step-title"><span class="step-num">5</span><span>校核 60° 斜管／斜板间距与有效投影表面负荷（SOR）</span></div>
+    <p class="step-desc">保持斜管／斜板倾角 55–60°（确保沉泥自动滑落不堵管）、板间距 50–80 mm，并将有效投影表面负荷（SOR）控制在 0.5–1.2 m³/m²·h。</p>
+  </div>
+</label></div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 在 60fps 交互仿真中复现该故障并立即核验工艺计算</h3>
+      <p>在「<strong>实验 #26：烧杯混凝试验（PAC/Zeta 电位）与 60° 斜管沉淀池</strong>」中实时模拟该工况物理机制，并使用「<strong>斜管沉淀池（拉美拉）投影面积与表面负荷（SOR）计算器</strong>」核验水厂运行参数——100% 免费，无需注册。</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/coagulation_lamella_lab.html?lang=zh">▶ 打开 60fps 仿真实验</a>
+      <a class="cta-btn gold" href="../../tools/lamella-clarifier-sor-sizing-calculator.html?lang=zh">🧮 打开工艺计算器</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=zh">📘 免费学习资料包</a>
+    </div>
+  </section>
+
+  <section class="content-section" id="sec-matrix">
+    <h2>🔎 快速排查矩阵：运行现象 → 根本原因 → 处置措施</h2>
+    <div tabindex="0" role="region" aria-labelledby="diag-mat-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="diag-mat-cap">现场故障诊断矩阵（经工程设计规范与运行实践校核）</caption>
+        <thead><tr><th>现场观测现象</th><th>主要根本原因</th><th>经验证的处置措施</th></tr></thead>
+        <tbody><tr><th>PAC 投得越多，出水反而越浑浊</th><td data-label="根本原因">胶体电荷反转再稳（Zeta &gt; +15 mV）</td><td data-label="处置措施">将 PAC 投加量下调 30–50%，通过烧杯试验重新锁定最低浊度点</td></tr>
+<tr><th>矾花细如针尖，久沉不下</th><td data-label="根本原因">混凝 pH 偏离或缺少阴离子助凝剂</td><td data-label="处置措施">将 pH 调至 6.5–7.5；补加 0.5–1.5 mg/L 充分熟化的聚丙烯酰胺</td></tr>
+<tr><th>大块矾花在进入斜管池时被打碎</th><td data-label="根本原因">入口湍流过大或水泵剪切破碎</td><td data-label="处置措施">拓宽配水渠将流速压至 v &lt; 0.25 m/s；调低絮凝搅拌转速</td></tr>
+<tr><th>斜管／斜板填料架泥堵塞</th><td data-label="根本原因">倾角 &lt; 50° 或长期未反冲洗</td><td data-label="处置措施">放空并用高压水枪冲洗斜管；设计倾角保持 ≥ 55–60°</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3 id="sec-case">📋 水厂实操工程案例解析</h3>
+    <div class="case-callout">某 700 m³/d 工业园区物化处理线因二沉出水泛白浑浊（TSS = 68 mg/L），操作人员不断将 PAC 从 80 mg/L 加码至 220 mg/L。一次耗时 20 分钟的六联烧杯混凝试验（Jar Test）证实：75 mg/L PAC + 1.0 mg/L 阴离子聚丙烯酰胺即可使 Zeta 电位接近 −2 mV、出水 TSS 降至 11 mg/L，当场削减药剂费用 65%。</div>
+
+    <h3>⚠️ 常见高代价运行与设计误区</h3>
+    <ul><li>算错斜管（拉美拉）投影面积的 cos(60°) 系数——单块斜板贡献的水平投影面积为 A_proj = L × W × cos(60°) = 0.5 × 单板面积，多层 N 块叠加可实现占地缩小 3–4 倍！</li><li>雨季原水浊度大幅变化后不做烧杯试验，全年死守固定加药泵频率。</li></ul>
+  </section>
+
+  <section class="content-section" id="sec-faq">
+    <h2>❓ 现场运行与执业考试常见问题（FAQ）</h2>
+    <details class="faq"><summary>为什么聚合氯化铝（PAC）消耗的碱度比硫酸铝少？</summary><p>PAC 属于预水解型混凝剂（生产过程中已预先引入部分 OH⁻ 中和），因此对水体碱度的消耗比硫酸铝低约 50–60%，引起 pH 下降的幅度也小得多。</p></details>
+<details class="faq"><summary>为什么 60° 斜管／斜板沉淀池能节省约 75% 的池体占地？</summary><p>依据浅池沉淀理论（Hazen 定律），颗粒沉降效率取决于水平投影表面积而非水深。按 50 mm 间距密排斜板，可在 1 m² 池体占地内折叠出 4–6 m² 的有效沉降面积。</p></details>
+<details class="faq"><summary>混凝剂（PAC）和助凝剂（聚丙烯酰胺）可以在同一点投加吗？</summary><p>绝不可以！应先在高强度快混池投加 PAC／硫酸铝使胶体电荷脱稳，2–3 分钟后再于温和的慢混絮凝池投加聚丙烯酰胺，让长分子链在不被剪断的前提下充分吸附架桥。</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 相关故障排查指南</h2>
+    <div class="related-grid"><a class="rel-link" href="../chemical-phosphorus-removal-alum-ferric-dosing.html?lang=zh">化学除磷设计指南：硫酸铝与三氯化铁摩尔投加比及产泥量核算 →</a>
+<a class="rel-link" href="daf-flotation-microbubble-shear-air-to-solids.html">溶气气浮（DAF）故障排查：解决浮渣松散、微气泡剪切破碎与低气固比（A/S） →</a>
+<a class="rel-link" href="../fenton-aop-recalcitrant-cod-textile-leachate.html?lang=zh">印染与垃圾渗滤液难降解 COD 芬顿（Fenton）高级氧化排查：pH 3.0 窗口与 H₂O₂ 淬灭 →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · 开放获取污水处理工程排查手册（30 个仿真实验室 · 30 个工艺计算器 · 29 份指南）</span>
+    <span>
+      <a href="../../index.html?lang=zh">30 个仿真实验室</a> ·
+      <a href="index.html">15 份指南 (ZH)</a> ·
+      <a href="../index.html?lang=zh">全部排查指南</a> ·
+      <a href="../../tools/index.html?lang=zh">工艺计算器</a> ·
+      <a href="../../privacy.html">隐私说明</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../guide_ui.js?v=4"></script>
+</body>
+</html>

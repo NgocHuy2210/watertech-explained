@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Calculadora de Cavitación (NPSHa / NPSHr), Golpe de Ariete Joukowsky (ΔP) y Leyes de Afinidad VFD | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/es/pump-npsh-water-hammer-vfd-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/pump-npsh-water-hammer-vfd-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/pump-npsh-water-hammer-vfd-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/pump-npsh-water-hammer-vfd-calculator.html" />
+  <meta name="description" content="Verifica el margen de seguridad contra cavitación (NPSHa / NPSHr ≥ 0.6 m), el tiempo crítico de cierre de válvula Tc = 2L/a, la sobrepresión por golpe de ariete Joukowsky (bar) y el ahorro cúbico de potencia con variador de frecuencia (VFD) según P ∝ N³." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/es/pump-npsh-water-hammer-vfd-calculator.html" />
+  <meta property="og:title" content="Calculadora de Cavitación (NPSHa / NPSHr), Golpe de Ariete Joukowsky (ΔP) y Leyes de Afinidad VFD | WaterTech Explained" />
+  <meta property="og:description" content="Verifica el margen de seguridad contra cavitación (NPSHa / NPSHr ≥ 0.6 m), el tiempo crítico de cierre de válvula Tc = 2L/a, la sobrepresión por golpe de ariete Joukowsky (bar) y el ahorro cúbico de potencia con variador de frecuencia (VFD) según P ∝ N³." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Calculadora de Cavitación (NPSHa / NPSHr), Golpe de Ariete Joukowsky (ΔP) y Leyes de Afinidad VFD | WaterTech Explained" />
+  <meta name="twitter:description" content="Verifica el margen de seguridad contra cavitación (NPSHa / NPSHr ≥ 0.6 m), el tiempo crítico de cierre de válvula Tc = 2L/a, la sobrepresión por golpe de ariete Joukowsky (bar) y el ahorro cúbico de potencia con variador de frecuencia (VFD) según P ∝ N³." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=4" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "es", "name": "Calculadora de Cavitación (NPSHa / NPSHr), Golpe de Ariete Joukowsky (ΔP) y Leyes de Afinidad VFD", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/es/pump-npsh-water-hammer-vfd-calculator.html", "description": "Verifica el margen de seguridad contra cavitación (NPSHa / NPSHr ≥ 0.6 m), el tiempo crítico de cierre de válvula Tc = 2L/a, la sobrepresión por golpe de ariete Joukowsky (bar) y el ahorro cúbico de potencia con variador de frecuencia (VFD) según P ∝ N³.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Calculadoras en Español", "item": "https://watertechexplained.tech/tools/es/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de Cavitación (NPSHa / NPSHr), Golpe de Ariete Joukowsky (ΔP) y Leyes de Afinidad VFD", "item": "https://watertechexplained.tech/tools/es/pump-npsh-water-hammer-vfd-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "es", "mainEntity": [{"@type": "Question", "name": "¿Cómo puede hervir agua residual fría a 25°C dentro de una bomba?", "acceptedAnswer": {"@type": "Answer", "text": "El agua hierve siempre que la presión local cae hasta su presión de vapor (0.032 bar abs a 25°C). La alta velocidad en el ojo del impulsor crea un vacío local, generando burbujas de vapor que implotan a >1,000 MPa."}}, {"@type": "Question", "name": "¿Qué significa Tc = 2L/a en el golpe de ariete?", "acceptedAnswer": {"@type": "Answer", "text": "Es el tiempo de ida y vuelta de la onda de presión hasta el reservorio y su reflejo. Cualquier cierre de válvula más rápido que 2L/a genera la máxima sobrepresión teórica de Joukowsky."}}, {"@type": "Question", "name": "¿Por qué reducir la velocidad de una bomba un 20% ahorra casi 50% de potencia?", "acceptedAnswer": {"@type": "Answer", "text": "Las bombas centrífugas siguen las Leyes de Afinidad: Caudal Q ∝ N, Altura H ∝ N² y Potencia en el eje P ∝ N³. Así, 0.80³ = 0.512 (48.8% de reducción de potencia)."}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="es" data-static-lang="es" data-copied-msg="✓ ¡Resumen copiado!" data-i18n-prefix="../i18n/" data-tool-slug="pump-npsh-water-hammer-vfd-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=es">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 15 Calculadoras (ES)</a>
+      <a class="tb-pill" href="../../guides/es/index.html">📘 29 Guías Técnicas</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=es">🎓 Guía de Estudio Gratis</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 Tema</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=es">⚡ Diseñador de Procesos</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=es">Inicio</a> <span aria-hidden="true">/</span>
+    <a href="index.html">Calculadoras (ES)</a> <span aria-hidden="true">/</span>
+    <span>BOMBEO Y TRANSITORIOS HIDRÁULICOS</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● CALCULADORA GRATUITA · BOMBEO Y TRANSITORIOS HIDRÁULICOS</div>
+    <h1>Calculadora de Cavitación (NPSHa / NPSHr), Golpe de Ariete Joukowsky (ΔP) y Leyes de Afinidad VFD</h1>
+    <p class="hero-sub">Verifica el margen de seguridad contra cavitación (NPSHa / NPSHr ≥ 0.6 m), el tiempo crítico de cierre de válvula Tc = 2L/a, la sobrepresión por golpe de ariete Joukowsky (bar) y el ahorro cúbico de potencia con variador de frecuencia (VFD) según P ∝ N³.</p>
+    <div class="formula-banner">NPSHa = 10.33 + Hs − hf − hv  |  Tc = 2L / a  |  ΔH = a·Δv / g  |  P/P₀ = (N/N₀)³</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Calculadora">
+    <div class="panel">
+      <h2>⚙️ Parámetros de Diseño y Escenarios Rápidos</h2>
+      <div class="preset-row" role="group" aria-label="Escenarios"><button type="button" class="preset-btn active" data-preset="{&quot;hs&quot;: 1.5, &quot;hf&quot;: 0.5, &quot;npshr&quot;: 4.0, &quot;pipe_l&quot;: 600, &quot;vel&quot;: 1.85, &quot;wave_a&quot;: 1050, &quot;tc&quot;: 0.5, &quot;hz&quot;: 50}">Cierre Brusco 0.5s Rotura (¡PN16!)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;hs&quot;: -6.5, &quot;hf&quot;: 1.0, &quot;npshr&quot;: 4.2, &quot;pipe_l&quot;: 600, &quot;vel&quot;: 1.6, &quot;wave_a&quot;: 1050, &quot;tc&quot;: 8.0, &quot;hz&quot;: 50}">Cavitación por Aspiración (-6.5m)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;hs&quot;: 1.5, &quot;hf&quot;: 0.5, &quot;npshr&quot;: 4.0, &quot;pipe_l&quot;: 600, &quot;vel&quot;: 1.5, &quot;wave_a&quot;: 1050, &quot;tc&quot;: 8.0, &quot;hz&quot;: 40}">Cierre Lento 8s Seguro + VFD 40 Hz</button></div>
+      <form id="wt-calc-form" data-calc="pump_npsh_hammer" novalidate>
+        <fieldset class="calc-fs">
+          <legend>Ingrese datos de planta o examen</legend>
+          <div class="field-grid"><div class="field"><label for="f-hs">Altura Estática de Succión Hs (m)</label><input id="f-hs" name="hs" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1.5" /><span class="hint">+ succión inundada; − altura de aspiración</span></div>
+<div class="field"><label for="f-hf">Pérdida por Fricción en Succión hf (m)</label><input id="f-hf" name="hf" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.5" /></div>
+<div class="field"><label for="f-npshr">NPSHr de la Bomba (m)</label><input id="f-npshr" name="npshr" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="4.0" /></div>
+<div class="field"><label for="f-pipe_l">Longitud de la Línea de Impulsión L (m)</label><input id="f-pipe_l" name="pipe_l" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="600" /></div>
+<div class="field"><label for="f-vel">Velocidad en Tubería v (m/s)</label><input id="f-vel" name="vel" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1.85" /></div>
+<div class="field"><label for="f-wave_a">Celeridad de Onda Acústica a (m/s)</label><input id="f-wave_a" name="wave_a" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1050" /><span class="hint">Hierro dúctil/Acero ~1,050 · HDPE ~350–450</span></div>
+<div class="field"><label for="f-tc">Tiempo de Cierre de Válvula Tc (s)</label><input id="f-tc" name="tc" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.5" /></div>
+<div class="field"><label for="f-hz">Frecuencia del VFD (Hz, base 50)</label><input id="f-hz" name="hz" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="40" /></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">Recalcular</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 Copiar Resumen</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 Resultado de Ingeniería y Diagnóstico</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Calculando…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 Observa esta física animada en vivo a 60fps</h3>
+      <p>Mueve controles deslizantes y observa la respuesta hidráulica y biológica en <strong>Lab #24: Golpe de Ariete, Cavitación de Bombas y Curvas VFD</strong> — con Guía de Estudio gratis y App Android Offline.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/pump_hammer_npsh_lab.html?lang=es">▶ Abrir Lab 60fps</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=es">⚡ CAD y BOQ Completo</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=es">📘 Guía de Estudio Gratis</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 Ejemplo Resuelto y Criterios de Diseño</h2>
+    <p>En una línea de impulsión de hierro dúctil de 600 m (a = 1,050 m/s), el tiempo crítico es Tc = 2×600/1050 = 1.14 s. Cerrar de golpe una válvula de retención en 0.5 s a v = 1.85 m/s dispara el choque completo de Joukowsky ΔH = 1050 × 1.85 / 9.81 = +198 m (+19.4 bar) — ¡reventando tubería PN16! Extender el cierre a 8.0 s + tanque hidroneumático con vejiga de N₂ reduce la sobrepresión en &gt;75%.</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">Criterios de Diseño de Referencia (Metcalf &amp; Eddy 5.ª ed. / WEF MOP 8 / US EPA / AWWA)</caption>
+        <thead><tr><th>Parámetro</th><th>Rango de Diseño</th><th>Nota de Ingeniería</th></tr></thead>
+        <tbody><tr><th>Margen de Seguridad NPSH</th><td class="mono" data-label="Rango de Diseño">NPSHa ≥ NPSHr + 0.6 m</td><td data-label="Nota de Ingeniería">Mínimo del Hydraulic Institute ANSI/HI 9.6.1</td></tr>
+<tr><th>Regla de Cierre Lento de Válvula</th><td class="mono" data-label="Rango de Diseño">Tc &gt; 5 × (2L / a)</td><td data-label="Nota de Ingeniería">Combinar con tanque antiariete precargado con N₂ en impulsiones largas</td></tr>
+<tr><th>Celeridad Hierro Dúctil/Acero vs HDPE</th><td class="mono" data-label="Rango de Diseño">1,050 vs 400 m/s</td><td data-label="Nota de Ingeniería">El HDPE flexible reduce el pico de Joukowsky ~60%</td></tr>
+<tr><th>Ahorro Cúbico de Potencia VFD</th><td class="mono" data-label="Rango de Diseño">40 Hz = 51% kW</td><td data-label="Nota de Ingeniería">35 Hz = 34% kW (en sistemas con baja carga estática)</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ Errores Comunes en Planta y Exámenes</h3>
+    <ul><li>Instalar una válvula de retención con resorte más rápida (&lt; 2L/a) provoca el pico COMPLETO de Joukowsky en lugar de prevenirlo.</li><li>Estrangular la válvula de succión de una bomba dispara hf y desencadena cavitación instantánea en el ojo del impulsor.</li><li>Ignorar la temperatura del fluido: agua caliente a 60°C tiene 2.0 m de presión de vapor frente a 0.32 m a 25°C, ¡desplomando el NPSHa!</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ Preguntas Frecuentes de Ingeniería</h2>
+    <details class="faq"><summary>¿Cómo puede hervir agua residual fría a 25°C dentro de una bomba?</summary><p>El agua hierve siempre que la presión local cae hasta su presión de vapor (0.032 bar abs a 25°C). La alta velocidad en el ojo del impulsor crea un vacío local, generando burbujas de vapor que implotan a &gt;1,000 MPa.</p></details>
+<details class="faq"><summary>¿Qué significa Tc = 2L/a en el golpe de ariete?</summary><p>Es el tiempo de ida y vuelta de la onda de presión hasta el reservorio y su reflejo. Cualquier cierre de válvula más rápido que 2L/a genera la máxima sobrepresión teórica de Joukowsky.</p></details>
+<details class="faq"><summary>¿Por qué reducir la velocidad de una bomba un 20% ahorra casi 50% de potencia?</summary><p>Las bombas centrífugas siguen las Leyes de Afinidad: Caudal Q ∝ N, Altura H ∝ N² y Potencia en el eje P ∝ N³. Así, 0.80³ = 0.512 (48.8% de reducción de potencia).</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 Calculadoras Relacionadas</h2>
+    <div class="related-grid"><a class="rel-link" href="../pipe-volume-0785d2-head-pressure-calculator.html?lang=es">Calculadora de Área de Tubería (0.785 D²), Volumen, Velocidad y Carga Hidrostática (2.31 ft/PSI · 10.2 m/bar) →</a>
+<a class="rel-link" href="blower-aeration-sotr-kw-calculator.html">Calculadora de Sopladores AOTR/SOTR, Caudal de Aire (Nm³/h) y Potencia en el Eje (kW) →</a>
+<a class="rel-link" href="clarifier-sor-weir-loading-slr-calculator.html">Calculadora de Clarificador Secundario: Carga Superficial (SOR), Vertedero (WOR) y Carga de Sólidos (SLR) →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Calculadoras de Ingeniería de Acceso Abierto (30 Labs · 30 Calculadoras · 6 Idiomas)</span>
+    <span>
+      <a href="../../index.html?lang=es">30 Labs 60fps</a> ·
+      <a href="index.html">15 Calculadoras (ES)</a> ·
+      <a href="../index.html?lang=es">Todas las Calculadoras</a> ·
+      <a href="../../guides/es/index.html">Guías</a> ·
+      <a href="../../privacy.html">Privacidad</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=4"></script>
+</body>
+</html>

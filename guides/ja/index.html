@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ja" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>下水・排水処理 トラブルシューティング・ガイド15選（JSWA / WEF準拠）| WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/guides/ja/" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/guides/" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/guides/es/" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/guides/ja/" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/guides/zh/" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/guides/ar/" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/guides/" />
+  <meta name="description" content="下水・工場排水処理場の運転管理者・技術者向け日本語実務マニュアル15選：高SVI糸状性バルキング、脱窒浮上汚泥、硝化アルカリ度7.14、MBR膜閉塞、SBR、MBBR、UASB、ROシリカスケール、ジャーテスト、不連続点塩素処理、DAF、水撃・キャビテーション、嫌気性消化発泡。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/guides/ja/" />
+  <meta property="og:title" content="下水・排水処理 トラブルシューティング・ガイド15選（JSWA / WEF準拠）| WaterTech Explained" />
+  <meta property="og:description" content="下水・工場排水処理場の運転管理者・技術者向け日本語実務マニュアル15選：高SVI糸状性バルキング、脱窒浮上汚泥、硝化アルカリ度7.14、MBR膜閉塞、SBR、MBBR、UASB、ROシリカスケール、ジャーテスト、不連続点塩素処理、DAF、水撃・キャビテーション、嫌気性消化発泡。" />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="下水・排水処理 トラブルシューティング・ガイド15選（JSWA / WEF準拠）| WaterTech Explained" />
+  <meta name="twitter:description" content="下水・工場排水処理場の運転管理者・技術者向け日本語実務マニュアル15選：高SVI糸状性バルキング、脱窒浮上汚泥、硝化アルカリ度7.14、MBR膜閉塞、SBR、MBBR、UASB、ROシリカスケール、ジャーテスト、不連続点塩素処理、DAF、水撃・キャビテーション、嫌気性消化発泡。" />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../../tools/calc_common.css?v=4" />
+  <link rel="stylesheet" href="../guides_common.css?v=4" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "inLanguage": "ja", "name": "下水・排水処理 トラブルシューティング・ガイド15選（JSWA / WEF準拠）| WaterTech Explained", "url": "https://watertechexplained.tech/guides/ja/", "description": "下水・工場排水処理場の運転管理者・技術者向け日本語実務マニュアル15選：高SVI糸状性バルキング、脱窒浮上汚泥、硝化アルカリ度7.14、MBR膜閉塞、SBR、MBBR、UASB、ROシリカスケール、ジャーテスト、不連続点塩素処理、DAF、水撃・キャビテーション、嫌気性消化発泡。", "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "高SVI（> 150 mL/g）および糸状性バルキングの対策方法（活性汚泥法）", "url": "https://watertechexplained.tech/guides/ja/fix-high-svi-filamentous-bulking.html"}, {"@type": "ListItem", "position": 2, "name": "最終沈殿池における脱窒による汚泥浮上（N₂ガス浮上）の防止方法", "url": "https://watertechexplained.tech/guides/ja/fix-rising-sludge-denitrification-clarifier.html"}, {"@type": "ListItem", "position": 3, "name": "硝化によるpH急低下のメカニズム（アルカリ度7.14則）とNaHCO₃添加による対策", "url": "https://watertechexplained.tech/guides/ja/fix-nitrification-ph-crash-714-alkalinity.html"}, {"@type": "ListItem", "position": 4, "name": "反応タンクの粘稠な褐色Nocardia／Microthrix発泡の識別と除去方法", "url": "https://watertechexplained.tech/guides/ja/fix-nocardia-brown-foam-aeration-tank.html"}, {"@type": "ListItem", "position": 5, "name": "SBRサイクル＆2.1倍デカント急増トラブル対策：高TSS流出と消毒不良の防止", "url": "https://watertechexplained.tech/guides/ja/sbr-decant-surge-cycle-troubleshooting.html"}, {"@type": "ListItem", "position": 6, "name": "MBR排水処理における高TMP（膜間差圧上昇）および膜ファウリングの診断・対策", "url": "https://watertechexplained.tech/guides/ja/fix-mbr-high-tmp-membrane-fouling.html"}, {"@type": "ListItem", "position": 7, "name": "MBBR・IFAS改修ガイド：流動床担体の塊状化、スクリーン閉塞、DO浸透不足の対策", "url": "https://watertechexplained.tech/guides/ja/mbbr-carrier-washout-media-fill-retrofit.html"}, {"@type": "ListItem", "position": 8, "name": "UASB嫌気性反応槽トラブル対策：VFA/アルカリ度比、酸敗およびグラニュール汚泥流出", "url": "https://watertechexplained.tech/guides/ja/uasb-sludge-granule-washout-vfa-alkalinity.html"}, {"@type": "ListItem", "position": 9, "name": "逆浸透膜（RO）のスケーリング（スケール障害）＆バイオファウリング対策：LSI、シリカ上限と差圧ΔP", "url": "https://watertechexplained.tech/guides/ja/ro-membrane-silica-scaling-lsi-fouling.html"}, {"@type": "ListItem", "position": 10, "name": "ジャーテスト＆凝集トラブル対策：PAC過剰注入による電荷反転と傾斜板沈殿池流出の防止", "url": "https://watertechexplained.tech/guides/ja/coagulation-jar-test-pac-overdose-zeta-potential.html"}, {"@type": "ListItem", "position": 11, "name": "塩素を増やすほど残留塩素が下がる理由：7.6:1不連続点塩素処理とHOClのpH 7.5曲線", "url": "https://watertechexplained.tech/guides/ja/breakpoint-chlorination-zone-3-residual-drop.html"}, {"@type": "ListItem", "position": 12, "name": "加圧浮上法（DAF）トラブル対策：脆弱なスカム、フロック剪断、低気固比（A/S）の解消", "url": "https://watertechexplained.tech/guides/ja/daf-flotation-microbubble-shear-air-to-solids.html"}, {"@type": "ListItem", "position": 13, "name": "遠心ポンプのキャビテーション（NPSHa / NPSHr）およびジュコフスキー水撃作用（ウォーターハンマー）の防止法", "url": "https://watertechexplained.tech/guides/ja/prevent-pump-cavitation-npsha-water-hammer.html"}, {"@type": "ListItem", "position": 14, "name": "嫌気性消化槽トラブル対策：発泡、Van Kleeck揮発性固形物分解率（VSR%）およびバイオガス低下", "url": "https://watertechexplained.tech/guides/ja/anaerobic-digester-foaming-vsr-biogas-troubleshooting.html"}, {"@type": "ListItem", "position": 15, "name": "下水処理運転資格＆FE WRE試験プレイブック：公式・単位換算の定番10大トラップ", "url": "https://watertechexplained.tech/guides/ja/wastewater-operator-exam-top-10-math-traps.html"}]}}</script>
+</head>
+<body class="guides-page guides-hub" data-default-lang="ja" data-static-lang="ja" data-show-tpl="{shown} / {total} 件のガイドを表示中" data-i18n-prefix="../i18n/">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=ja">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="../../index.html?lang=ja">← 30種のインタラクティブ・ラボ</a>
+      <a class="tb-pill" href="../../tools/index.html?lang=ja">🧮 30種の計算ツール</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=ja">📘 無料学習パック</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 テーマ</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=ja">⚡ プロセス設計ビルダー</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <section class="hub-hero">
+    <div class="hub-hero-top">
+      <div class="hub-hero-copy">
+        <div class="hero-badge">● 日本語版 15の現場トラブルシューティング・ガイド（JSWA / EPA / WEF準拠）</div>
+        <h1>下水・排水処理 トラブルシューティング・ガイド＆設計事例集</h1>
+        <p class="hero-sub">専門書・維持管理指針に基づく実践的な原因究明ガイド。現場用5段階インタラクティブ・チェックリスト、迅速診断マトリクスに加え、30種の60fpsシミュレーターと30種の設計計算ツールに直結しています。</p>
+      </div>
+      <search class="hub-search-box">
+        <div class="hub-search-label">
+          <label for="guide-search-input">クイック検索</label>
+          <span class="hub-count-badge" id="guide-visible-count">15 / 15</span>
+        </div>
+        <div class="hub-search-input-wrap">
+          <span class="hub-search-ico" aria-hidden="true">🔎</span>
+          <input id="guide-search-input" type="search" placeholder="SVI、TMP、7.14、SBR、ROなどを検索..." autocomplete="off" spellcheck="false" />
+          <button type="button" class="hub-search-clear" id="guide-search-clear" aria-label="検索をクリア">✕</button>
+        </div>
+      </search>
+    </div>
+    <div class="cat-pills" role="group" aria-label="カテゴリ"><button type="button" class="cat-pill" data-filter-cat="all" aria-pressed="true">すべてのガイド <span class="pill-cnt">15</span></button>
+<button type="button" class="cat-pill" data-filter-cat="bio" aria-pressed="false">活性汚泥・高度処理（BNR） <span class="pill-cnt">5</span></button>
+<button type="button" class="cat-pill" data-filter-cat="membrane" aria-pressed="false">MBR・MBBR・UASB・RO <span class="pill-cnt">4</span></button>
+<button type="button" class="cat-pill" data-filter-cat="physchem" aria-pressed="false">物理化学処理・消毒 <span class="pill-cnt">3</span></button>
+<button type="button" class="cat-pill" data-filter-cat="hydraulics" aria-pressed="false">ポンプ・管渠・土木構造 <span class="pill-cnt">1</span></button>
+<button type="button" class="cat-pill" data-filter-cat="sludge" aria-pressed="false">汚泥処理・バイオガス <span class="pill-cnt">1</span></button>
+<button type="button" class="cat-pill" data-filter-cat="exam" aria-pressed="false">試験対策・設計改修事例 <span class="pill-cnt">1</span></button></div>
+  </section>
+
+  <section class="hub-grid" aria-label="日本語トラブルシューティング・ガイド一覧">
+    <a class="hub-card cat-bio" href="fix-high-svi-filamentous-bulking.html" data-slug="fix-high-svi-filamentous-bulking" data-cat="bio" data-tags="SVI high 150 200 filamentous bulking sludge settling clarifier blanket Type 021N Sphaerotilus RAS WAS">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>活性汚泥</span></div>
+    <span class="hub-steps-chip">5ステップ</span>
+  </div>
+  <h2 class="hub-title">高SVI（&gt; 150 mL/g）および糸状性バルキングの対策方法（活性汚泥法）</h2>
+  <p class="hub-desc">高SVI（&gt; 150 mL/g）および糸状性バルキングの段階的現場診断ガイド。高MLSSによる見かけの沈降不良と真のバルキングを切り分け、低DO・低F/M・栄養塩不足の誘因を特定して最終沈殿池の沈降性を安全に回復させます。</p>
+  <div class="hub-foot">
+    <span>ガイドを読む →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-bio" href="fix-rising-sludge-denitrification-clarifier.html" data-slug="fix-rising-sludge-denitrification-clarifier" data-cat="bio" data-tags="rising sludge floating clumps denitrification N2 bubbles secondary clarifier nitrate blanket RAS">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>活性汚泥</span></div>
+    <span class="hub-steps-chip">5ステップ</span>
+  </div>
+  <h2 class="hub-title">最終沈殿池における脱窒による汚泥浮上（N₂ガス浮上）の防止方法</h2>
+  <p class="hub-desc">脱窒による汚泥浮上（窒素ガス気泡）と糸状性バルキングを的確に見分け、最終沈殿池の汚泥滞留時間を短縮するとともに、無酸素脱窒槽を導入・最適化する方法を解説します。</p>
+  <div class="hub-foot">
+    <span>ガイドを読む →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-bio" href="fix-nitrification-ph-crash-714-alkalinity.html" data-slug="fix-nitrification-ph-crash-714-alkalinity" data-cat="bio" data-tags="nitrification pH drop crash 7.14 alkalinity CaCO3 NaHCO3 soda ash anoxic 3.57 ammonia violation">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>硝化・水質化学</span></div>
+    <span class="hub-steps-chip">5ステップ</span>
+  </div>
+  <h2 class="hub-title">硝化によるpH急低下のメカニズム（アルカリ度7.14則）とNaHCO₃添加による対策</h2>
+  <p class="hub-desc">NH₄⁺-N 1 mg/Lの硝化でアルカリ度（CaCO₃換算）が7.14 mg/L消費される理由、pH 6.5以下で硝化が停止する要因、および重曹（NaHCO₃）注入量や無酸素脱窒によるアルカリ度回収の計算方法を解説します。</p>
+  <div class="hub-foot">
+    <span>ガイドを読む →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-bio" href="fix-nocardia-brown-foam-aeration-tank.html" data-slug="fix-nocardia-brown-foam-aeration-tank" data-cat="bio" data-tags="Nocardia Microthrix brown foam scum aeration tank grease FOG SRT selector chlorination">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>活性汚泥</span></div>
+    <span class="hub-steps-chip">5ステップ</span>
+  </div>
+  <h2 class="hub-title">反応タンクの粘稠な褐色Nocardia／Microthrix発泡の識別と除去方法</h2>
+  <p class="hub-desc">若い汚泥による白い泡と、チョコレート色の粘稠なNocardia／Microthrix生物性発泡を識別し、スカム滞留ループを断ち切って反応タンク水面を正常化する手法を解説します。</p>
+  <div class="hub-foot">
+    <span>ガイドを読む →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-bio" href="sbr-decant-surge-cycle-troubleshooting.html" data-slug="sbr-decant-surge-cycle-troubleshooting" data-cat="bio" data-tags="SBR sequencing batch reactor decanter 2.1x decant surge cycle settle fill disinfection CT TSS">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>回分式活性汚泥法（SBR）</span></div>
+    <span class="hub-steps-chip">5ステップ</span>
+  </div>
+  <h2 class="hub-title">SBRサイクル＆2.1倍デカント急増トラブル対策：高TSS流出と消毒不良の防止</h2>
+  <p class="hub-desc">SBRの4工程（流入・反応・沈殿・排出）を徹底解説。回分式活性汚泥法（SBR）デカンター排出時の2–3倍ピーク流量が後段消毒CT不足や渦巻き汚泥吸引を引き起こす原因と対策を示します。</p>
+  <div class="hub-foot">
+    <span>ガイドを読む →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-membrane" href="fix-mbr-high-tmp-membrane-fouling.html" data-slug="fix-mbr-high-tmp-membrane-fouling" data-cat="membrane" data-tags="MBR membrane fouling high TMP transmembrane pressure flux LMH scour air CIP NaOCl citric fine screen 2mm">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>膜分離活性汚泥法（MBR）</span></div>
+    <span class="hub-steps-chip">5ステップ</span>
+  </div>
+  <h2 class="hub-title">MBR排水処理における高TMP（膜間差圧上昇）および膜ファウリングの診断・対策</h2>
+  <p class="hub-desc">浸漬型PVDF膜分離活性汚泥法（MBR）カセットにおける生物スライム、無機スケーリング（スケール障害）、毛髪・繊維の絡み付きを的確に診断し、実効透過流束（12–20 LMH）、膜面洗浄空気量、NaOCl・クエン酸CIPを最適化します。</p>
+  <div class="hub-foot">
+    <span>ガイドを読む →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-membrane" href="mbbr-carrier-washout-media-fill-retrofit.html" data-slug="mbbr-carrier-washout-media-fill-retrofit" data-cat="membrane" data-tags="MBBR IFAS moving bed biofilm carrier fill percentage retention sieve blinding SALR nitrification DO retrofit">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>MBBR・IFAS生物膜法</span></div>
+    <span class="hub-steps-chip">5ステップ</span>
+  </div>
+  <h2 class="hub-title">MBBR・IFAS改修ガイド：流動床担体の塊状化、スクリーン閉塞、DO浸透不足の対策</h2>
+  <p class="hub-desc">流動床担体（MBBR）における4大失敗（充填率65%超過、流出防止スクリーンの目詰まり、硝化用DO &lt; 3 mg/L不足、表面積負荷SALRの設計誤り）を回避する実践ガイドです。</p>
+  <div class="hub-foot">
+    <span>ガイドを読む →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-membrane" href="uasb-sludge-granule-washout-vfa-alkalinity.html" data-slug="uasb-sludge-granule-washout-vfa-alkalinity" data-cat="membrane" data-tags="UASB anaerobic reactor granule washout VFA alkalinity ratio souring acidification biogas methane upflow velocity">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>嫌気性処理・バイオガス</span></div>
+    <span class="hub-steps-chip">5ステップ</span>
+  </div>
+  <h2 class="hub-title">UASB嫌気性反応槽トラブル対策：VFA/アルカリ度比、酸敗およびグラニュール汚泥流出</h2>
+  <p class="hub-desc">VFA/アルカリ度比（&lt; 0.30）で嫌気性反応槽の酸敗を早期検知し、上昇流速を1.0 m/h未満に抑えて緻密なグラニュール汚泥（UASB）を保持し、硫酸塩・pHショックからメタン生成菌を保護します。</p>
+  <div class="hub-foot">
+    <span>ガイドを読む →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-membrane" href="ro-membrane-silica-scaling-lsi-fouling.html" data-slug="ro-membrane-silica-scaling-lsi-fouling" data-cat="membrane" data-tags="RO reverse osmosis scaling biofouling LSI silica 120 150 differential pressure dP CIP antiscalant SDI">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>RO膜・水再利用</span></div>
+    <span class="hub-steps-chip">5ステップ</span>
+  </div>
+  <h2 class="hub-title">逆浸透膜（RO）のスケーリング（スケール障害）＆バイオファウリング対策：LSI、シリカ上限と差圧ΔP</h2>
+  <p class="hub-desc">差圧ΔP・塩通過率・正規化透過流量から第1段バイオファウリングと第2段無機スケーリングを即座に切り分け、濃縮水SiO₂およびLSIをスケール限界未満に安全管理します。</p>
+  <div class="hub-foot">
+    <span>ガイドを読む →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-physchem" href="coagulation-jar-test-pac-overdose-zeta-potential.html" data-slug="coagulation-jar-test-pac-overdose-zeta-potential" data-cat="physchem" data-tags="jar test coagulation PAC alum overdose charge reversal zeta potential 0 mV lamella 60 degree clarifier turbidity">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>凝集沈殿・傾斜板（ラメラ）</span></div>
+    <span class="hub-steps-chip">5ステップ</span>
+  </div>
+  <h2 class="hub-title">ジャーテスト＆凝集トラブル対策：PAC過剰注入による電荷反転と傾斜板沈殿池流出の防止</h2>
+  <p class="hub-desc">PACや硫酸バンドを過剰注入するとかえって濁度が悪化する理由（ゼータ電位が−30 mVから0 mVを超え+20 mVへ電荷反転）、6連ジャーテストの手順、60°傾斜板沈殿池（ラメラ）の設計法を解説します。</p>
+  <div class="hub-foot">
+    <span>ガイドを読む →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-physchem" href="breakpoint-chlorination-zone-3-residual-drop.html" data-slug="breakpoint-chlorination-zone-3-residual-drop" data-cat="physchem" data-tags="breakpoint chlorination 7.6:1 zone 3 dip residual drops HOCl OCl pKa 7.5 ammonia chloramines pH">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>消毒・水質化学</span></div>
+    <span class="hub-steps-chip">5ステップ</span>
+  </div>
+  <h2 class="hub-title">塩素を増やすほど残留塩素が下がる理由：7.6:1不連続点塩素処理とHOClのpH 7.5曲線</h2>
+  <p class="hub-desc">現場と資格試験最大の謎を解明。Cl₂:NH₃-N比5:1〜7.6:1（第3領域）で残留塩素が急落する不連続点塩素処理の仕組みと、pH &gt; 8.0で活性HOClの殺菌力が90%低下する理由を解説します。</p>
+  <div class="hub-foot">
+    <span>ガイドを読む →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-physchem" href="daf-flotation-microbubble-shear-air-to-solids.html" data-slug="daf-flotation-microbubble-shear-air-to-solids" data-cat="physchem" data-tags="DAF dissolved air flotation microbubble 30 60 micron saturator pressure 5 bar air to solids A/S ratio FOG recycle">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>物理化学処理・油脂除去</span></div>
+    <span class="hub-steps-chip">5ステップ</span>
+  </div>
+  <h2 class="hub-title">加圧浮上法（DAF）トラブル対策：脆弱なスカム、フロック剪断、低気固比（A/S）の解消</h2>
+  <p class="hub-desc">水産加工・乳業・食肉加工排水で加圧浮上法（DAF）が不調になる原因を診断。4.5–6.0 barの加圧タンク圧力、20–40%循環率、30–60 µmマイクロバブル、適正気固比（A/S）の維持方法を解説します。</p>
+  <div class="hub-foot">
+    <span>ガイドを読む →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-hydraulics" href="prevent-pump-cavitation-npsha-water-hammer.html" data-slug="prevent-pump-cavitation-npsha-water-hammer" data-cat="hydraulics" data-tags="pump cavitation NPSHa NPSHr water hammer Joukowsky surge check valve VFD impeller damage">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>ポンプ・水理学</span></div>
+    <span class="hub-steps-chip">5ステップ</span>
+  </div>
+  <h2 class="hub-title">遠心ポンプのキャビテーション（NPSHa / NPSHr）およびジュコフスキー水撃作用（ウォーターハンマー）の防止法</h2>
+  <p class="hub-desc">羽根車を壊食する砂利音のようなキャビテーション（NPSHa ≥ NPSHr + 1.0 m）を止め、圧送管路を破壊的なジュコフスキー水撃圧（ΔP = ρ·a·Δv）から守る設計・対策を解説します。</p>
+  <div class="hub-foot">
+    <span>ガイドを読む →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-sludge" href="anaerobic-digester-foaming-vsr-biogas-troubleshooting.html" data-slug="anaerobic-digester-foaming-vsr-biogas-troubleshooting" data-cat="sludge" data-tags="anaerobic digester foaming Van Kleeck VSR volatile solids reduction 38% biogas CH4 mesophilic 35C VFA alkalinity">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>嫌気性汚泥消化</span></div>
+    <span class="hub-steps-chip">5ステップ</span>
+  </div>
+  <h2 class="hub-title">嫌気性消化槽トラブル対策：発泡、Van Kleeck揮発性固形物分解率（VSR%）およびバイオガス低下</h2>
+  <p class="hub-desc">中温嫌気性消化槽の発泡（Nocardia／WAS投入比）対策、揮発性脂肪酸/アルカリ度比（&lt; 0.25）管理、正確なVan Kleeck揮発性固形物分解率（VSR ≥ 38%）計算、CH₄発生量安定化を解説します。</p>
+  <div class="hub-foot">
+    <span>ガイドを読む →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+<a class="hub-card cat-exam" href="wastewater-operator-exam-top-10-math-traps.html" data-slug="wastewater-operator-exam-top-10-math-traps" data-cat="exam" data-tags="wastewater operator exam math traps ABC grade 1 2 3 4 FE PE WRE 8.34 0.785 D2 7.48 2.31 PSI Van Kleeck">
+  <div class="hub-card-top">
+    <div class="hub-cat"><span class="hub-cat-dot" aria-hidden="true"></span><span>資格試験・FE対策</span></div>
+    <span class="hub-steps-chip">5ステップ</span>
+  </div>
+  <h2 class="hub-title">下水処理運転資格＆FE WRE試験プレイブック：公式・単位換算の定番10大トラップ</h2>
+  <p class="hub-desc">ABC Grade 1–4およびFE/PE WRE受験者の60%が失点する罠を完全克服。8.34純度割り算、0.785 D²の半径誤用、2.31 ft/PSI、7.14アルカリ度、99%→80%汚泥20倍則、Van Kleeck VSRを解説します。</p>
+  <div class="hub-foot">
+    <span>ガイドを読む →</span>
+    <span class="hub-lab-tag">▶ 60fps Lab</span>
+  </div>
+</a>
+  </section>
+
+  <div class="hub-empty" id="guide-empty-state" role="status" aria-live="polite">
+    <p>指定された条件に一致するトラブルシューティング・ガイドが見つかりませんでした。</p>
+    <button type="button" class="btn-sec" id="guide-empty-reset">↺ すべてのガイドを表示</button>
+  </div>
+
+  <section class="cta-strip">
+    <div>
+      <h3>⚡ 処理場全体の容量設計、A/B/C案比較、CAD・数量表（BOQ）出力が必要ですか？</h3>
+      <p>多目的プロセス設計ビルダー（A/B/C案最適化・コンサルタント図面枠・8枚組CAD PDF・.DXF出力）を開くか、無料の200問試験対策バンクで学習できます。</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=ja">⚡ プロセス設計ビルダー</a>
+      <a class="cta-btn" href="../index.html?lang=ja">全ガイド一覧 (29)</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=ja">📘 無料学習パック</a>
+    </div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · オープンアクセス下水・排水処理エンジニアリングガイド（30ラボ・30計算ツール・29ガイド）</span>
+    <span>
+      <a href="../../index.html?lang=ja">30ラボ ホーム</a> ·
+      <a href="../index.html?lang=ja">全ガイド一覧</a> ·
+      <a href="../../tools/index.html?lang=ja">設計計算ツール</a> ·
+      <a href="../../privacy.html">プライバシー</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../guide_ui.js?v=4"></script>
+</body>
+</html>

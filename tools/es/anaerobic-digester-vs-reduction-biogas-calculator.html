@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Calculadora de Digestor Anaerobio: Volumen, Reducción de SV Van Kleeck (VSR) y Balance Térmico | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/es/anaerobic-digester-vs-reduction-biogas-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/anaerobic-digester-vs-reduction-biogas-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/anaerobic-digester-vs-reduction-biogas-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/anaerobic-digester-vs-reduction-biogas-calculator.html" />
+  <meta name="description" content="Calcula el volumen del digestor anaerobio mesofílico (35°C), la carga de sólidos volátiles (VSLR), el porcentaje de destrucción de sólidos volátiles por Van Kleeck (VSR, EPA 503 ≥ 38%), la energía de biogás y los kW de calentamiento de lodo crudo." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/es/anaerobic-digester-vs-reduction-biogas-calculator.html" />
+  <meta property="og:title" content="Calculadora de Digestor Anaerobio: Volumen, Reducción de SV Van Kleeck (VSR) y Balance Térmico | WaterTech Explained" />
+  <meta property="og:description" content="Calcula el volumen del digestor anaerobio mesofílico (35°C), la carga de sólidos volátiles (VSLR), el porcentaje de destrucción de sólidos volátiles por Van Kleeck (VSR, EPA 503 ≥ 38%), la energía de biogás y los kW de calentamiento de lodo crudo." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Calculadora de Digestor Anaerobio: Volumen, Reducción de SV Van Kleeck (VSR) y Balance Térmico | WaterTech Explained" />
+  <meta name="twitter:description" content="Calcula el volumen del digestor anaerobio mesofílico (35°C), la carga de sólidos volátiles (VSLR), el porcentaje de destrucción de sólidos volátiles por Van Kleeck (VSR, EPA 503 ≥ 38%), la energía de biogás y los kW de calentamiento de lodo crudo." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=4" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "es", "name": "Calculadora de Digestor Anaerobio: Volumen, Reducción de SV Van Kleeck (VSR) y Balance Térmico", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/es/anaerobic-digester-vs-reduction-biogas-calculator.html", "description": "Calcula el volumen del digestor anaerobio mesofílico (35°C), la carga de sólidos volátiles (VSLR), el porcentaje de destrucción de sólidos volátiles por Van Kleeck (VSR, EPA 503 ≥ 38%), la energía de biogás y los kW de calentamiento de lodo crudo.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Calculadoras en Español", "item": "https://watertechexplained.tech/tools/es/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de Digestor Anaerobio: Volumen, Reducción de SV Van Kleeck (VSR) y Balance Térmico", "item": "https://watertechexplained.tech/tools/es/anaerobic-digester-vs-reduction-biogas-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "es", "mainEntity": [{"@type": "Question", "name": "¿Por qué se requiere la fórmula de Van Kleeck para la reducción de sólidos volátiles (VSR)?", "acceptedAnswer": {"@type": "Answer", "text": "Porque los sólidos totales disminuyen conforme los orgánicos volátiles se convierten en biogás mientras la fracción mineral fija permanece constante. Van Kleeck corrige automáticamente esa reducción del denominador."}}, {"@type": "Question", "name": "¿Qué indica una relación VFA/Alcalinidad en aumento?", "acceptedAnswer": {"@type": "Answer", "text": "Que las bacterias acidogénicas producen ácidos más rápido de lo que las metanogénicas los consumen. Por encima de 0.35–0.40, reduce la carga de alimentación o revisa mezclado y temperatura antes de que colapse el pH."}}, {"@type": "Question", "name": "¿Puede el biogás del digestor anaerobio alimentar su propia caldera de calentamiento?", "acceptedAnswer": {"@type": "Answer", "text": "Sí: los digestores anaerobios mesofílicos municipales suelen generar entre 3× y 6× más energía térmica en biogás que la necesaria para calentar el lodo espesado entrante."}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="es" data-static-lang="es" data-copied-msg="✓ ¡Resumen copiado!" data-i18n-prefix="../i18n/" data-tool-slug="anaerobic-digester-vs-reduction-biogas-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=es">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 15 Calculadoras (ES)</a>
+      <a class="tb-pill" href="../../guides/es/index.html">📘 29 Guías Técnicas</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=es">🎓 Guía de Estudio Gratis</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 Tema</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=es">⚡ Diseñador de Procesos</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=es">Inicio</a> <span aria-hidden="true">/</span>
+    <a href="index.html">Calculadoras (ES)</a> <span aria-hidden="true">/</span>
+    <span>ESTABILIZACIÓN DE LODOS Y BIOGÁS</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● CALCULADORA GRATUITA · ESTABILIZACIÓN DE LODOS Y BIOGÁS</div>
+    <h1>Calculadora de Digestor Anaerobio: Volumen, Reducción de SV Van Kleeck (VSR) y Balance Térmico</h1>
+    <p class="hero-sub">Calcula el volumen del digestor anaerobio mesofílico (35°C), la carga de sólidos volátiles (VSLR), el porcentaje de destrucción de sólidos volátiles por Van Kleeck (VSR, EPA 503 ≥ 38%), la energía de biogás y los kW de calentamiento de lodo crudo.</p>
+    <div class="formula-banner">VS_red% = (VS_in − VS_out) ÷ [VS_in · (1 − VS_out)]  |  V = Q · SRT  |  Q_heat = m·Cp·ΔT</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Calculadora">
+    <div class="panel">
+      <h2>⚙️ Parámetros de Diseño y Escenarios Rápidos</h2>
+      <div class="preset-row" role="group" aria-label="Escenarios"><button type="button" class="preset-btn active" data-preset="{&quot;q_sludge&quot;: 40, &quot;ts_pct&quot;: 5.0, &quot;vs_in&quot;: 75, &quot;vs_out&quot;: 55, &quot;srt_d&quot;: 20, &quot;t_feed&quot;: 20}">Mesofílico Alta Tasa (20d · 35°C)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;q_sludge&quot;: 60, &quot;ts_pct&quot;: 6.0, &quot;vs_in&quot;: 78, &quot;vs_out&quot;: 68, &quot;srt_d&quot;: 10, &quot;t_feed&quot;: 15}">Trampa Lavado SRT Corto (¡10d!)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;q_sludge&quot;: 50, &quot;ts_pct&quot;: 5.0, &quot;vs_in&quot;: 75, &quot;vs_out&quot;: 54, &quot;srt_d&quot;: 22, &quot;t_feed&quot;: 8}">Calentamiento Clima Frío Invierno (8°C)</button></div>
+      <form id="wt-calc-form" data-calc="anaerobic_digester" novalidate>
+        <fieldset class="calc-fs">
+          <legend>Ingrese datos de planta o examen</legend>
+          <div class="field-grid"><div class="field"><label for="f-q_sludge">Caudal de Lodo Crudo Espesado (m³/d)</label><input id="f-q_sludge" name="q_sludge" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="40" /></div>
+<div class="field"><label for="f-ts_pct">Sólidos Totales de Alimentación (% TS)</label><input id="f-ts_pct" name="ts_pct" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="5.0" /><span class="hint">Primario + WAS espesado: 4–6% TS</span></div>
+<div class="field"><label for="f-vs_in">Sólidos Volátiles Afluentes (% de TS)</label><input id="f-vs_in" name="vs_in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="75" /></div>
+<div class="field"><label for="f-vs_out">Sólidos Volátiles Digeridos (% de TS)</label><input id="f-vs_out" name="vs_out" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="55" /><span class="hint">¡Bajar de 75% → 55% = 59% de VSR por Van Kleeck!</span></div>
+<div class="field"><label for="f-srt_d">Edad del Lodo / Retención del Digestor SRT (días)</label><input id="f-srt_d" name="srt_d" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="20" /><span class="hint">Mínimo mesofílico a 35°C: 15–20 días</span></div>
+<div class="field"><label for="f-t_feed">Temperatura del Lodo de Alimentación (°C)</label><input id="f-t_feed" name="t_feed" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="20" /></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">Recalcular</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 Copiar Resumen</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 Resultado de Ingeniería y Diagnóstico</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Calculando…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 Observa esta física animada en vivo a 60fps</h3>
+      <p>Mueve controles deslizantes y observa la respuesta hidráulica y biológica en <strong>Lab #12: Digestión Anaerobia y Laboratorio de Energía de Biogás</strong> — con Guía de Estudio gratis y App Android Offline.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/anaerobic_digester_lab.html?lang=es">▶ Abrir Lab 60fps</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=es">⚡ CAD y BOQ Completo</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=es">📘 Guía de Estudio Gratis</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 Ejemplo Resuelto y Criterios de Diseño</h2>
+    <p>Si el lodo crudo entra con 75% de sólidos volátiles y sale con 55% de SV, la destrucción real (VSR) NO es 20%: mediante la ecuación de balance de masa de Van Kleeck (¡las cenizas fijas no cambian!), VSR = (0.75 − 0.55) / [0.75 × (1 − 0.55)] = 59.3%, superando ampliamente el requisito del 38% de Clase B.</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">Criterios de Diseño de Referencia (Metcalf &amp; Eddy 5.ª ed. / WEF MOP 8 / US EPA / AWWA)</caption>
+        <thead><tr><th>Parámetro</th><th>Rango de Diseño</th><th>Nota de Ingeniería</th></tr></thead>
+        <tbody><tr><th>Temperatura Operativa Mesofílica</th><td class="mono" data-label="Rango de Diseño">35 – 37°C (95–98°F)</td><td data-label="Nota de Ingeniería">Mantener variación diaria de temperatura ≤ ±0.5°C</td></tr>
+<tr><th>SRT / VSLR de Diseño Alta Tasa</th><td class="mono" data-label="Rango de Diseño">15–20 d · 1.6–4.8 kg VS/m³·d</td><td data-label="Nota de Ingeniería">EPA 503 Clase B exige ≥ 15 d @ 35°C y ≥ 38% VSR</td></tr>
+<tr><th>Composición del Biogás</th><td class="mono" data-label="Rango de Diseño">60–65% CH₄ · 35–40% CO₂</td><td data-label="Nota de Ingeniería">Poder calorífico inferior ~6.2 kWh/Nm³ biogás</td></tr>
+<tr><th>Relación Saludable VFA / Alcalinidad</th><td class="mono" data-label="Rango de Diseño">0.10 – 0.30</td><td data-label="Nota de Ingeniería">&gt; 0.4 advierte acidificación inminente del digestor</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ Errores Comunes en Planta y Exámenes</h3>
+    <ul><li>Restar directamente VS_in − VS_out (75% − 55% = 20%) en lugar de usar la ecuación de Van Kleeck: ¡trampa clásica de exámenes de operador y FE!</li><li>Reducir la edad del lodo (SRT) por debajo de 15 días a 35°C lava las arqueas metanogénicas de crecimiento lento, disparando los ácidos grasos volátiles (VFA) y desplomando el pH del digestor.</li><li>Alimentar purga de lodos (WAS) al 1% sin espesar desperdicia 5× el volumen del digestor y calor de caldera solo calentando agua.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ Preguntas Frecuentes de Ingeniería</h2>
+    <details class="faq"><summary>¿Por qué se requiere la fórmula de Van Kleeck para la reducción de sólidos volátiles (VSR)?</summary><p>Porque los sólidos totales disminuyen conforme los orgánicos volátiles se convierten en biogás mientras la fracción mineral fija permanece constante. Van Kleeck corrige automáticamente esa reducción del denominador.</p></details>
+<details class="faq"><summary>¿Qué indica una relación VFA/Alcalinidad en aumento?</summary><p>Que las bacterias acidogénicas producen ácidos más rápido de lo que las metanogénicas los consumen. Por encima de 0.35–0.40, reduce la carga de alimentación o revisa mezclado y temperatura antes de que colapse el pH.</p></details>
+<details class="faq"><summary>¿Puede el biogás del digestor anaerobio alimentar su propia caldera de calentamiento?</summary><p>Sí: los digestores anaerobios mesofílicos municipales suelen generar entre 3× y 6× más energía térmica en biogás que la necesaria para calentar el lodo espesado entrante.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 Calculadoras Relacionadas</h2>
+    <div class="related-grid"><a class="rel-link" href="uasb-biogas-cod-methane-calculator.html">Calculadora de Volumen Reactor UASB, Velocidad Ascensional y Energía de Biogás / Metano →</a>
+<a class="rel-link" href="sludge-dewatering-99-to-80-polymer-calculator.html">Calculadora de Reducción de Volumen de Lodos (Paradoja 99% → 80%) y Dosis de Polímero →</a>
+<a class="rel-link" href="svi-fm-ratio-sludge-age-calculator.html">Calculadora de SVI, Relación F/M, Edad del Lodo (SRT / MCRT) y Lodos Activados →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Calculadoras de Ingeniería de Acceso Abierto (30 Labs · 30 Calculadoras · 6 Idiomas)</span>
+    <span>
+      <a href="../../index.html?lang=es">30 Labs 60fps</a> ·
+      <a href="index.html">15 Calculadoras (ES)</a> ·
+      <a href="../index.html?lang=es">Todas las Calculadoras</a> ·
+      <a href="../../guides/es/index.html">Guías</a> ·
+      <a href="../../privacy.html">Privacidad</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=4"></script>
+</body>
+</html>

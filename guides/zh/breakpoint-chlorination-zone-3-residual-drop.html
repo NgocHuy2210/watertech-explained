@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>为何加氯越多余氯反而越低：7.6:1 折点加氯与 HOCl pH 7.5 离解曲线 | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/guides/zh/breakpoint-chlorination-zone-3-residual-drop.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/guides/breakpoint-chlorination-zone-3-residual-drop.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/guides/es/breakpoint-chlorination-zone-3-residual-drop.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/guides/ja/breakpoint-chlorination-zone-3-residual-drop.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/guides/zh/breakpoint-chlorination-zone-3-residual-drop.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/guides/ar/breakpoint-chlorination-zone-3-residual-drop.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/guides/breakpoint-chlorination-zone-3-residual-drop.html" />
+  <meta name="description" content="破解运营执业考试与水厂现场头号谜题：为何在 Cl₂:NH₃-N 为 5:1 至 7.6:1 区间（第 3 区）余氯不升反降，以及为何 pH &gt; 8.0 会使有效 HOCl 杀菌力骤降 90%。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/guides/zh/breakpoint-chlorination-zone-3-residual-drop.html" />
+  <meta property="og:title" content="为何加氯越多余氯反而越低：7.6:1 折点加氯与 HOCl pH 7.5 离解曲线 | WaterTech Explained" />
+  <meta property="og:description" content="破解运营执业考试与水厂现场头号谜题：为何在 Cl₂:NH₃-N 为 5:1 至 7.6:1 区间（第 3 区）余氯不升反降，以及为何 pH &gt; 8.0 会使有效 HOCl 杀菌力骤降 90%。" />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="为何加氯越多余氯反而越低：7.6:1 折点加氯与 HOCl pH 7.5 离解曲线 | WaterTech Explained" />
+  <meta name="twitter:description" content="破解运营执业考试与水厂现场头号谜题：为何在 Cl₂:NH₃-N 为 5:1 至 7.6:1 区间（第 3 区）余氯不升反降，以及为何 pH &gt; 8.0 会使有效 HOCl 杀菌力骤降 90%。" />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../../tools/calc_common.css?v=4" />
+  <link rel="stylesheet" href="../guides_common.css?v=4" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "inLanguage": "zh", "name": "为何加氯越多余氯反而越低：7.6:1 折点加氯与 HOCl pH 7.5 离解曲线", "description": "破解运营执业考试与水厂现场头号谜题：为何在 Cl₂:NH₃-N 为 5:1 至 7.6:1 区间（第 3 区）余氯不升反降，以及为何 pH > 8.0 会使有效 HOCl 杀菌力骤降 90%。", "url": "https://watertechexplained.tech/guides/zh/breakpoint-chlorination-zone-3-residual-drop.html", "step": [{"@type": "HowToStep", "position": 1, "name": "立即测定消毒池进水氨氮（NH₃-N）浓度", "text": "若调大加氯泵后余氯反而下跌，应第一时间化验接触池前端氨氮。哪怕仅有 2 mg/L 逃逸氨氮，也会筑起 15–20 mg/L 的折点加氯消耗壁垒！"}, {"@type": "HowToStep", "position": 2, "name": "准确定位当前工况所处的折点加氯四区段", "text": "第 1 区（被 Fe／H₂S／有机物消耗）→ 第 2 区（0–5:1，一氯胺生成使总余氯爬升至波峰）→ 第 3 区（5:1–7.6:1，氯胺被氧化为 N₂ 逸出，余氯反降！）→ 第 4 区（> 7.6:1，真正的游离余氯呈线性上升）。"}, {"@type": "HowToStep", "position": 3, "name": "权衡决策：修复上游硝化还是强行越过折点加氯", "text": "为压制 10 mg/L 氨氮而投加 90 mg/L 漂白水不仅药费惊人，还会生成大量消毒副产物（DBPs/THMs）。应优先修复上游硝化（DO、SRT、7.14 碱度），将进消毒池 NH₃-N 稳控在 < 1 mg/L。"}, {"@type": "HowToStep", "position": 4, "name": "核查消毒接触池 pH（HOCl 与 OCl⁻ 形态分配）", "text": "pH 6.5 时，91% 游离氯以易穿透细胞壁的中性次氯酸（HOCl）存在；pH 7.5 时两者各占 50/50；pH 8.5 时 HOCl 仅剩 9%——达到同等大肠菌群灭活率所需 CT 将暴增约 5–8 倍！"}, {"@type": "HowToStep", "position": 5, "name": "核实商品含氯药剂实际有效纯度（10–12.5% 次氯酸钠 vs. 65% 漂粉精 HTH）", "text": "液态次氯酸钠（NaOCl）在高温日晒下每月有效氯衰减约 1–2%！务必检测储罐实测浓度，并用纯氯需求量除以实际纯度（例如 ÷ 0.10，绝非 × 0.10）。"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "中文排查手册", "item": "https://watertechexplained.tech/guides/zh/"}, {"@type": "ListItem", "position": 3, "name": "为何加氯越多余氯反而越低：7.6:1 折点加氯与 HOCl pH 7.5 离解曲线", "item": "https://watertechexplained.tech/guides/zh/breakpoint-chlorination-zone-3-residual-drop.html"}]}, {"@type": "FAQPage", "inLanguage": "zh", "mainEntity": [{"@type": "Question", "name": "为什么理论折点加氯比恰好是 7.6:1？", "acceptedAnswer": {"@type": "Answer", "text": "由配平的氧化还原化学计量式 2NH₃ + 3Cl₂ → N₂ + 6HCl 推得：(3 × 70.9 g Cl₂) / (2 × 14.0 g N) = 7.60 mg Cl₂ / mg NH₃-N。"}}, {"@type": "Question", "name": "为什么水厂现场实际折点通常是 8:1 到 10:1 而非 7.6:1？", "acceptedAnswer": {"@type": "Answer", "text": "因为二级出水中还含有溶解性有机物、亚硝酸盐（每 mg NO₂⁻ 额外消耗 5 mg Cl₂！）及还原态铁／锰离子，会在氨氮之前抢先耗氯。"}}, {"@type": "Question", "name": "紫外线（UV）消毒会遇到氨氮折点陷阱吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会！254 nm UV-C 紫外线直接破坏微生物 DNA 且不与氨氮反应，但紫外消毒要求低 TSS（< 10 mg/L）与较高紫外穿透率（UVT > 65%）。"}}]}]}</script>
+</head>
+<body class="guides-page guides-detail" data-default-lang="zh" data-static-lang="zh" data-chk-tpl="已完成 {done} / {total} 项现场排查" data-i18n-prefix="../i18n/" data-guide-slug="breakpoint-chlorination-zone-3-residual-drop">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=zh">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 15 份中文排查手册</a>
+      <a class="tb-pill" href="../../tools/index.html?lang=zh">🧮 30 个工艺计算器</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=zh">📘 免费学习资料包</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 主题切换</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=zh">⚡ 工艺流程生成器</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=zh">首页</a> <span aria-hidden="true">/</span>
+    <a href="index.html">中文排查手册</a> <span aria-hidden="true">/</span>
+    <span>加氯消毒与水化学</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● 现场工程排查手册 · 加氯消毒与水化学</div>
+    <h1>为何加氯越多余氯反而越低：7.6:1 折点加氯与 HOCl pH 7.5 离解曲线</h1>
+    <p class="hero-sub">破解运营执业考试与水厂现场头号谜题：为何在 Cl₂:NH₃-N 为 5:1 至 7.6:1 区间（第 3 区）余氯不升反降，以及为何 pH &gt; 8.0 会使有效 HOCl 杀菌力骤降 90%。</p>
+    <div class="guide-kpi-grid"><div class="guide-kpi"><div class="guide-kpi-lbl">理论折点比</div><div class="guide-kpi-val">7.6 : 1 (Cl₂:NH₃-N)</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">现场折点比</div><div class="guide-kpi-val">8 – 10 : 1</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">HOCl / OCl⁻ pKa</div><div class="guide-kpi-val">pH = 7.5 (50/50)</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">HOCl 杀菌优势</div><div class="guide-kpi-val">80–100× &gt; OCl⁻</div></div></div>
+    <nav class="guide-toc" aria-label="快速跳转">
+      <a href="#sec-checklist">✅ 五步现场清单</a>
+      <a href="#sec-matrix">🔎 快速诊断矩阵</a>
+      <a href="#sec-case">📋 工程实操案例</a>
+      <a href="#sec-faq">❓ 现场与考试问答</a>
+      <a href="../../simulations/breakpoint_chlorine_ph_lab.html?lang=zh">▶ 启动 60fps 仿真实验</a>
+    </nav>
+  </section>
+
+  <section class="content-section" id="sec-checklist">
+    <div class="checklist-head">
+      <h2 style="margin:0;">✅ 交互式五步现场诊断与排查清单</h2>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span id="guide-chk-count" style="font:700 12.5px var(--mono);color:var(--ok);">0 / 5</span>
+        <button type="button" class="btn-sec" id="guide-chk-reset" style="min-height:36px;padding:5px 11px;font-size:12px;">↺ 重置</button>
+      </div>
+    </div>
+    <progress class="guide-prog" id="guide-chk-prog" max="5" value="0" aria-label="现场排查清单进度"></progress>
+    <div class="step-list"><label class="step-item" for="step-1">
+  <input class="step-chk" type="checkbox" id="step-1" />
+  <div>
+    <div class="step-title"><span class="step-num">1</span><span>立即测定消毒池进水氨氮（NH₃-N）浓度</span></div>
+    <p class="step-desc">若调大加氯泵后余氯反而下跌，应第一时间化验接触池前端氨氮。哪怕仅有 2 mg/L 逃逸氨氮，也会筑起 15–20 mg/L 的折点加氯消耗壁垒！</p>
+  </div>
+</label>
+<label class="step-item" for="step-2">
+  <input class="step-chk" type="checkbox" id="step-2" />
+  <div>
+    <div class="step-title"><span class="step-num">2</span><span>准确定位当前工况所处的折点加氯四区段</span></div>
+    <p class="step-desc">第 1 区（被 Fe／H₂S／有机物消耗）→ 第 2 区（0–5:1，一氯胺生成使总余氯爬升至波峰）→ 第 3 区（5:1–7.6:1，氯胺被氧化为 N₂ 逸出，余氯反降！）→ 第 4 区（&gt; 7.6:1，真正的游离余氯呈线性上升）。</p>
+  </div>
+</label>
+<label class="step-item" for="step-3">
+  <input class="step-chk" type="checkbox" id="step-3" />
+  <div>
+    <div class="step-title"><span class="step-num">3</span><span>权衡决策：修复上游硝化还是强行越过折点加氯</span></div>
+    <p class="step-desc">为压制 10 mg/L 氨氮而投加 90 mg/L 漂白水不仅药费惊人，还会生成大量消毒副产物（DBPs/THMs）。应优先修复上游硝化（DO、SRT、7.14 碱度），将进消毒池 NH₃-N 稳控在 &lt; 1 mg/L。</p>
+  </div>
+</label>
+<label class="step-item" for="step-4">
+  <input class="step-chk" type="checkbox" id="step-4" />
+  <div>
+    <div class="step-title"><span class="step-num">4</span><span>核查消毒接触池 pH（HOCl 与 OCl⁻ 形态分配）</span></div>
+    <p class="step-desc">pH 6.5 时，91% 游离氯以易穿透细胞壁的中性次氯酸（HOCl）存在；pH 7.5 时两者各占 50/50；pH 8.5 时 HOCl 仅剩 9%——达到同等大肠菌群灭活率所需 CT 将暴增约 5–8 倍！</p>
+  </div>
+</label>
+<label class="step-item" for="step-5">
+  <input class="step-chk" type="checkbox" id="step-5" />
+  <div>
+    <div class="step-title"><span class="step-num">5</span><span>核实商品含氯药剂实际有效纯度（10–12.5% 次氯酸钠 vs. 65% 漂粉精 HTH）</span></div>
+    <p class="step-desc">液态次氯酸钠（NaOCl）在高温日晒下每月有效氯衰减约 1–2%！务必检测储罐实测浓度，并用纯氯需求量除以实际纯度（例如 ÷ 0.10，绝非 × 0.10）。</p>
+  </div>
+</label></div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 在 60fps 交互仿真中复现该故障并立即核验工艺计算</h3>
+      <p>在「<strong>实验 #27：7.6:1 折点加氯与 pH/HOCl 曲线</strong>」中实时模拟该工况物理机制，并使用「<strong>折点加氯与 CT 消毒计算器</strong>」核验水厂运行参数——100% 免费，无需注册。</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/breakpoint_chlorine_ph_lab.html?lang=zh">▶ 打开 60fps 仿真实验</a>
+      <a class="cta-btn gold" href="../../tools/breakpoint-chlorination-ct-calculator.html?lang=zh">🧮 打开工艺计算器</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=zh">📘 免费学习资料包</a>
+    </div>
+  </section>
+
+  <section class="content-section" id="sec-matrix">
+    <h2>🔎 快速排查矩阵：运行现象 → 根本原因 → 处置措施</h2>
+    <div tabindex="0" role="region" aria-labelledby="diag-mat-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="diag-mat-cap">现场故障诊断矩阵（经工程设计规范与运行实践校核）</caption>
+        <thead><tr><th>现场观测现象</th><th>主要根本原因</th><th>经验证的处置措施</th></tr></thead>
+        <tbody><tr><th>加大加氯量后，余氯读数反而下降！</th><td data-label="根本原因">落入折点曲线第 3 区（Cl₂:NH₃ 处于 5:1 至 7.6:1）</td><td data-label="处置措施">测定 NH₃-N；修复上游硝化反应，或继续加量越过 7.6:1 折点</td></tr>
+<tr><th>游离氯达 1.5 mg/L 但大肠菌群仍超标</th><td data-label="根本原因">水体 pH 偏高（&gt; 8.2）或接触池短流导致 T₁₀ 过短</td><td data-label="处置措施">核查 pH（pKa 7.5 对应的 HOCl%）及折流系数 BF</td></tr>
+<tr><th>消毒池散发强烈泳池刺鼻三氯胺气味</th><td data-label="根本原因">第 3 区生成大量二氯胺与三氯胺（NCl₃）</td><td data-label="处置措施">加强池区通风；将进水 NH₃-N 控制在 &lt; 1 mg/L</td></tr>
+<tr><th>夏季次氯酸钠加药泵满负荷仍不够用</th><td data-label="根本原因">NaOCl 储存分解失效（有效氯 &lt; 7%）</td><td data-label="处置措施">储罐遮阳降温；实测药液浓度；按 8% 有效氯校核泵流量</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3 id="sec-case">📋 水厂实操工程案例解析</h3>
+    <div class="case-callout">某水厂操作工在二沉池出水 NH₃-N 为 2.0 mg/L 时，为达到 1.0 mg/L 游离氯将加氯量从 10 mg/L 提至 14 mg/L，结果总余氯竟从 8.2 mg/L 暴跌至 1.8 mg/L！原因在于理论折点为 7.6 × 2.0 = 15.2 mg/L（现场约 17 mg/L），14 mg/L 恰好落在第 3 区波谷底部。</div>
+
+    <h3>⚠️ 常见高代价运行与设计误区</h3>
+    <ul><li>需要监测游离氯时误用总氯试纸——在第 2 区即使游离氯为零，总氯读数也会很高！</li><li>忽略次氯酸钠（NaOCl）呈碱性会抬高水体 pH（将强杀菌 HOCl 推向弱杀菌 OCl⁻），而液氯（Cl₂ 气体）则会降低水体 pH。</li></ul>
+  </section>
+
+  <section class="content-section" id="sec-faq">
+    <h2>❓ 现场运行与执业考试常见问题（FAQ）</h2>
+    <details class="faq"><summary>为什么理论折点加氯比恰好是 7.6:1？</summary><p>由配平的氧化还原化学计量式 2NH₃ + 3Cl₂ → N₂ + 6HCl 推得：(3 × 70.9 g Cl₂) / (2 × 14.0 g N) = 7.60 mg Cl₂ / mg NH₃-N。</p></details>
+<details class="faq"><summary>为什么水厂现场实际折点通常是 8:1 到 10:1 而非 7.6:1？</summary><p>因为二级出水中还含有溶解性有机物、亚硝酸盐（每 mg NO₂⁻ 额外消耗 5 mg Cl₂！）及还原态铁／锰离子，会在氨氮之前抢先耗氯。</p></details>
+<details class="faq"><summary>紫外线（UV）消毒会遇到氨氮折点陷阱吗？</summary><p>不会！254 nm UV-C 紫外线直接破坏微生物 DNA 且不与氨氮反应，但紫外消毒要求低 TSS（&lt; 10 mg/L）与较高紫外穿透率（UVT &gt; 65%）。</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 相关故障排查指南</h2>
+    <div class="related-grid"><a class="rel-link" href="../chlorine-contact-tank-short-circuiting-t10-ct.html?lang=zh">消除消毒接触池水力短流：折流系数（BF）、有效接触时间 T₁₀ 与大肠菌群超标排查 →</a>
+<a class="rel-link" href="fix-nitrification-ph-crash-714-alkalinity.html">为何硝化反应会导致 pH 骤降（7.14 碱度法则）及 NaHCO₃ 投加方案 →</a>
+<a class="rel-link" href="wastewater-operator-exam-top-10-math-traps.html">污水处理运营师与 FE WRE 执业考试攻略：十大公式与单位换算高频陷阱 →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · 开放获取污水处理工程排查手册（30 个仿真实验室 · 30 个工艺计算器 · 29 份指南）</span>
+    <span>
+      <a href="../../index.html?lang=zh">30 个仿真实验室</a> ·
+      <a href="index.html">15 份指南 (ZH)</a> ·
+      <a href="../index.html?lang=zh">全部排查指南</a> ·
+      <a href="../../tools/index.html?lang=zh">工艺计算器</a> ·
+      <a href="../../privacy.html">隐私说明</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../guide_ui.js?v=4"></script>
+</body>
+</html>

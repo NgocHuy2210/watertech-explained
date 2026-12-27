@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Calculadora de Clarificador Secundario: Carga Superficial (SOR), Vertedero (WOR) y Carga de Sólidos (SLR) | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/es/clarifier-sor-weir-loading-slr-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/clarifier-sor-weir-loading-slr-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/clarifier-sor-weir-loading-slr-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/clarifier-sor-weir-loading-slr-calculator.html" />
+  <meta name="description" content="Verifica la carga hidráulica superficial (SOR), la carga sobre vertedero (WOR) y la carga de sólidos pico (SLR) en clarificadores secundarios circulares frente a los límites de arrastre de Metcalf &amp; Eddy y WEF MOP 8." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/es/clarifier-sor-weir-loading-slr-calculator.html" />
+  <meta property="og:title" content="Calculadora de Clarificador Secundario: Carga Superficial (SOR), Vertedero (WOR) y Carga de Sólidos (SLR) | WaterTech Explained" />
+  <meta property="og:description" content="Verifica la carga hidráulica superficial (SOR), la carga sobre vertedero (WOR) y la carga de sólidos pico (SLR) en clarificadores secundarios circulares frente a los límites de arrastre de Metcalf &amp; Eddy y WEF MOP 8." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Calculadora de Clarificador Secundario: Carga Superficial (SOR), Vertedero (WOR) y Carga de Sólidos (SLR) | WaterTech Explained" />
+  <meta name="twitter:description" content="Verifica la carga hidráulica superficial (SOR), la carga sobre vertedero (WOR) y la carga de sólidos pico (SLR) en clarificadores secundarios circulares frente a los límites de arrastre de Metcalf &amp; Eddy y WEF MOP 8." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=4" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "es", "name": "Calculadora de Clarificador Secundario: Carga Superficial (SOR), Vertedero (WOR) y Carga de Sólidos (SLR)", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/es/clarifier-sor-weir-loading-slr-calculator.html", "description": "Verifica la carga hidráulica superficial (SOR), la carga sobre vertedero (WOR) y la carga de sólidos pico (SLR) en clarificadores secundarios circulares frente a los límites de arrastre de Metcalf & Eddy y WEF MOP 8.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Calculadoras en Español", "item": "https://watertechexplained.tech/tools/es/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de Clarificador Secundario: Carga Superficial (SOR), Vertedero (WOR) y Carga de Sólidos (SLR)", "item": "https://watertechexplained.tech/tools/es/clarifier-sor-weir-loading-slr-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "es", "mainEntity": [{"@type": "Question", "name": "¿Por qué se incluye la recirculación (RAS) en la SLR pero NO en la SOR?", "acceptedAnswer": {"@type": "Answer", "text": "Porque la carga hidráulica superficial (SOR) mide la velocidad ascendente del líquido hacia el vertedero efluente (solo Q sale por arriba), mientras que la carga de sólidos (SLR) mide el flujo másico total de sólidos que llegan al fondo del clarificador (tanto Q como Q_RAS transportan MLSS hacia la campana central)."}}, {"@type": "Question", "name": "¿Qué provoca el arrastre de sólidos en el clarificador secundario durante tormentas?", "acceptedAnswer": {"@type": "Answer", "text": "El caudal hidráulico pico eleva la SOR por encima de la velocidad de sedimentación mientras una SLR excesiva empuja el manto de lodos hasta la zona del vertedero efluente."}}, {"@type": "Question", "name": "¿Cuándo conviene elegir placas lamelares en lugar de un clarificador circular?", "acceptedAnswer": {"@type": "Answer", "text": "Cuando el espacio en obra es reducido o para flóculos de hidróxidos químicos; los módulos lamelares reducen la huella superficial en 70–80%."}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="es" data-static-lang="es" data-copied-msg="✓ ¡Resumen copiado!" data-i18n-prefix="../i18n/" data-tool-slug="clarifier-sor-weir-loading-slr-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=es">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 15 Calculadoras (ES)</a>
+      <a class="tb-pill" href="../../guides/es/index.html">📘 29 Guías Técnicas</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=es">🎓 Guía de Estudio Gratis</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 Tema</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=es">⚡ Diseñador de Procesos</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=es">Inicio</a> <span aria-hidden="true">/</span>
+    <a href="index.html">Calculadoras (ES)</a> <span aria-hidden="true">/</span>
+    <span>HIDRÁULICA DE CLARIFICADORES</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● CALCULADORA GRATUITA · HIDRÁULICA DE CLARIFICADORES</div>
+    <h1>Calculadora de Clarificador Secundario: Carga Superficial (SOR), Vertedero (WOR) y Carga de Sólidos (SLR)</h1>
+    <p class="hero-sub">Verifica la carga hidráulica superficial (SOR), la carga sobre vertedero (WOR) y la carga de sólidos pico (SLR) en clarificadores secundarios circulares frente a los límites de arrastre de Metcalf &amp; Eddy y WEF MOP 8.</p>
+    <div class="formula-banner">SOR = Q ÷ A  |  SLR = Q_peak · (1 + RAS%) · MLSS ÷ A  |  WOR = Q_peak ÷ L_weir</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Calculadora">
+    <div class="panel">
+      <h2>⚙️ Parámetros de Diseño y Escenarios Rápidos</h2>
+      <div class="preset-row" role="group" aria-label="Escenarios"><button type="button" class="preset-btn active" data-preset="{&quot;flow&quot;: 1000, &quot;flow_peak&quot;: 1800, &quot;dia&quot;: 10, &quot;mlss&quot;: 3200, &quot;ras_pct&quot;: 75}">Clarificador Equilibrado Ø10m (1,000 m³/d)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 1000, &quot;flow_peak&quot;: 2200, &quot;dia&quot;: 7, &quot;mlss&quot;: 4200, &quot;ras_pct&quot;: 100}">Trampa Arrastre en Tormenta (Ø7m)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 6000, &quot;flow_peak&quot;: 11000, &quot;dia&quot;: 24, &quot;mlss&quot;: 3000, &quot;ras_pct&quot;: 75}">Municipal Grande Ø24m (6,000 m³/d)</button></div>
+      <form id="wt-calc-form" data-calc="clarifier_sor_slr" novalidate>
+        <fieldset class="calc-fs">
+          <legend>Ingrese datos de planta o examen</legend>
+          <div class="field-grid"><div class="field"><label for="f-flow">Caudal Medio Q_avg (m³/d)</label><input id="f-flow" name="flow" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1000" /></div>
+<div class="field"><label for="f-flow_peak">Caudal Pico Horario Q_peak (m³/d)</label><input id="f-flow_peak" name="flow_peak" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1800" /></div>
+<div class="field"><label for="f-dia">Diámetro del Clarificador D (m)</label><input id="f-dia" name="dia" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="10" /></div>
+<div class="field"><label for="f-mlss">Licor Mezclado MLSS en Aireación (mg/L)</label><input id="f-mlss" name="mlss" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="3200" /></div>
+<div class="field"><label for="f-ras_pct">Relación de Recirculación RAS (% de Q)</label><input id="f-ras_pct" name="ras_pct" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="75" /></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">Recalcular</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 Copiar Resumen</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 Resultado de Ingeniería y Diagnóstico</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Calculando…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 Observa esta física animada en vivo a 60fps</h3>
+      <p>Mueve controles deslizantes y observa la respuesta hidráulica y biológica en <strong>Lab #02: Clarificador Secundario y Ecosistema de Lodos Activados</strong> — con Guía de Estudio gratis y App Android Offline.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/aerotank_ecosystem.html?lang=es">▶ Abrir Lab 60fps</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=es">⚡ CAD y BOQ Completo</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=es">📘 Guía de Estudio Gratis</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 Ejemplo Resuelto y Criterios de Diseño</h2>
+    <p>Un clarificador de Ø10 m (A = 78.5 m²) que trata 1,000 m³/d medio / 1,800 m³/d pico con MLSS = 3,200 mg/L y 75% de recirculación (RAS) arroja SOR_avg = 12.7 m/d, SOR_peak = 22.9 m/d y SLR_peak = 128 kg/m²·d — holgadamente debajo del límite de lavado del manto de 150–180 kg/m²·d.</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">Criterios de Diseño de Referencia (Metcalf &amp; Eddy 5.ª ed. / WEF MOP 8 / US EPA / AWWA)</caption>
+        <thead><tr><th>Parámetro</th><th>Rango de Diseño</th><th>Nota de Ingeniería</th></tr></thead>
+        <tbody><tr><th>SOR Medio / Pico</th><td class="mono" data-label="Rango de Diseño">16–24 / ≤ 40 m³/m²·d</td><td data-label="Nota de Ingeniería">0.65–1.0 m/h medio · ≤ 1.65 m/h pico</td></tr>
+<tr><th>SLR Media / Pico</th><td class="mono" data-label="Rango de Diseño">≤ 100 / ≤ 150–180 kg/m²·d</td><td data-label="Nota de Ingeniería">¡Debe incluir (Q + Q_RAS) × MLSS!</td></tr>
+<tr><th>Carga sobre Vertedero (WOR)</th><td class="mono" data-label="Rango de Diseño">≤ 125–250 m³/m·d</td><td data-label="Nota de Ingeniería">Añadir canaleta interior de doble cresta si se excede</td></tr>
+<tr><th>Profundidad Lateral SWD</th><td class="mono" data-label="Rango de Diseño">3.5 – 4.5 m</td><td data-label="Nota de Ingeniería">Evita corrientes de densidad que levanten el lodo</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ Errores Comunes en Planta y Exámenes</h3>
+    <ul><li>Excluir el caudal de recirculación (RAS) de la fórmula de carga de sólidos (SLR): TODOS los sólidos que entran al clarificador provienen de (Q + Q_RAS) × MLSS; ¡omitir el RAS subestima la SLR en 40–50%!</li><li>Verificar solo el caudal medio diario en lugar del caudal pico de tormenta (que es cuando el manto de lodos rebosa realmente por el vertedero).</li><li>Olvidar la profundidad lateral (SWD ≥ 3.5–4.5 m) necesaria para almacenar el manto de lodo espesado durante picos de lluvia.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ Preguntas Frecuentes de Ingeniería</h2>
+    <details class="faq"><summary>¿Por qué se incluye la recirculación (RAS) en la SLR pero NO en la SOR?</summary><p>Porque la carga hidráulica superficial (SOR) mide la velocidad ascendente del líquido hacia el vertedero efluente (solo Q sale por arriba), mientras que la carga de sólidos (SLR) mide el flujo másico total de sólidos que llegan al fondo del clarificador (tanto Q como Q_RAS transportan MLSS hacia la campana central).</p></details>
+<details class="faq"><summary>¿Qué provoca el arrastre de sólidos en el clarificador secundario durante tormentas?</summary><p>El caudal hidráulico pico eleva la SOR por encima de la velocidad de sedimentación mientras una SLR excesiva empuja el manto de lodos hasta la zona del vertedero efluente.</p></details>
+<details class="faq"><summary>¿Cuándo conviene elegir placas lamelares en lugar de un clarificador circular?</summary><p>Cuando el espacio en obra es reducido o para flóculos de hidróxidos químicos; los módulos lamelares reducen la huella superficial en 70–80%.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 Calculadoras Relacionadas</h2>
+    <div class="related-grid"><a class="rel-link" href="lamella-clarifier-sor-sizing-calculator.html">Calculadora de Sedimentador Lamelar 60° (Hazen), Carga Superficial (SOR) y Dosis de PAC →</a>
+<a class="rel-link" href="svi-fm-ratio-sludge-age-calculator.html">Calculadora de SVI, Relación F/M, Edad del Lodo (SRT / MCRT) y Lodos Activados →</a>
+<a class="rel-link" href="../tank-buoyancy-uplift-safety-factor-calculator.html?lang=es">Calculadora de Subpresión y Flotación Hidrostática en Tanques Enterrados de Concreto (FS ≥ 1.15) →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Calculadoras de Ingeniería de Acceso Abierto (30 Labs · 30 Calculadoras · 6 Idiomas)</span>
+    <span>
+      <a href="../../index.html?lang=es">30 Labs 60fps</a> ·
+      <a href="index.html">15 Calculadoras (ES)</a> ·
+      <a href="../index.html?lang=es">Todas las Calculadoras</a> ·
+      <a href="../../guides/es/index.html">Guías</a> ·
+      <a href="../../privacy.html">Privacidad</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=4"></script>
+</body>
+</html>

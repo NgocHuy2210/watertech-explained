@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>为何硝化反应会导致 pH 骤降（7.14 碱度法则）及 NaHCO₃ 投加方案 | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/guides/zh/fix-nitrification-ph-crash-714-alkalinity.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/guides/fix-nitrification-ph-crash-714-alkalinity.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/guides/es/fix-nitrification-ph-crash-714-alkalinity.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/guides/ja/fix-nitrification-ph-crash-714-alkalinity.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/guides/zh/fix-nitrification-ph-crash-714-alkalinity.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/guides/ar/fix-nitrification-ph-crash-714-alkalinity.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/guides/fix-nitrification-ph-crash-714-alkalinity.html" />
+  <meta name="description" content="深入解析每氧化 1 mg/L NH₄⁺-N 消耗 7.14 mg/L 碱度（以 CaCO₃ 计）的化学机理、为何 pH 低于 6.5 会阻断硝化，以及如何精确计算碳酸氢钠（NaHCO₃）投加量与缺氧碱度回收。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/guides/zh/fix-nitrification-ph-crash-714-alkalinity.html" />
+  <meta property="og:title" content="为何硝化反应会导致 pH 骤降（7.14 碱度法则）及 NaHCO₃ 投加方案 | WaterTech Explained" />
+  <meta property="og:description" content="深入解析每氧化 1 mg/L NH₄⁺-N 消耗 7.14 mg/L 碱度（以 CaCO₃ 计）的化学机理、为何 pH 低于 6.5 会阻断硝化，以及如何精确计算碳酸氢钠（NaHCO₃）投加量与缺氧碱度回收。" />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="为何硝化反应会导致 pH 骤降（7.14 碱度法则）及 NaHCO₃ 投加方案 | WaterTech Explained" />
+  <meta name="twitter:description" content="深入解析每氧化 1 mg/L NH₄⁺-N 消耗 7.14 mg/L 碱度（以 CaCO₃ 计）的化学机理、为何 pH 低于 6.5 会阻断硝化，以及如何精确计算碳酸氢钠（NaHCO₃）投加量与缺氧碱度回收。" />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../../tools/calc_common.css?v=4" />
+  <link rel="stylesheet" href="../guides_common.css?v=4" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "inLanguage": "zh", "name": "为何硝化反应会导致 pH 骤降（7.14 碱度法则）及 NaHCO₃ 投加方案", "description": "深入解析每氧化 1 mg/L NH₄⁺-N 消耗 7.14 mg/L 碱度（以 CaCO₃ 计）的化学机理、为何 pH 低于 6.5 会阻断硝化，以及如何精确计算碳酸氢钠（NaHCO₃）投加量与缺氧碱度回收。", "url": "https://watertechexplained.tech/guides/zh/fix-nitrification-ph-crash-714-alkalinity.html", "step": [{"@type": "HowToStep", "position": 1, "name": "在 pH 跌落前提前监测出水碱度", "text": "碱度是水体 pH 的缓冲垫。一旦出水碱度（以 CaCO₃ 计）跌破 50 mg/L，曝气池 pH 会在数小时内从 7.0 骤降至 5.5–6.0。"}, {"@type": "HowToStep", "position": 2, "name": "核算 7.14 碱度平衡方程", "text": "用硝化去除的 NH₄⁺-N（mg/L）× 7.14 得到硝化耗碱量；若启用缺氧池，再减去反硝化去除的 NO₃⁻-N × 3.57 的返碱量。出水务必保留 ≥ 70–80 mg/L（以 CaCO₃ 计）剩余碱度。"}, {"@type": "HowToStep", "position": 3, "name": "精确核算化学补碱药剂投加量", "text": "每补充 1 mg/L 碱度（以 CaCO₃ 计），需投加 1.68 mg/L 碳酸氢钠（NaHCO₃，最安全且在 pH 8.3 附近自缓冲）、1.06 mg/L 纯碱（Na₂CO₃）或 0.80 mg/L 氢氧化钠（NaOH，存在 pH 过冲风险）。"}, {"@type": "HowToStep", "position": 4, "name": "启用或强化前置缺氧反硝化（免费回收 50% 碱度）", "text": "在缺氧池每反硝化去除 1 mg/L NO₃⁻-N 可回收 3.57 mg/L 碱度（以 CaCO₃ 计），可永久削减 40–50% 的碳酸氢钠药剂费用。"}, {"@type": "HowToStep", "position": 5, "name": "重点排查低硬度软水与高氨氮来水（医院、脱水滤液、渗滤液）", "text": "低碱度软水市政污水（碱度 < 120 mg/L）或高氨氮来水（NH₄⁺ > 60 mg/L，如医院污水或污泥脱水离心液）若不设专用补碱系统，几乎必然发生碱度耗尽。"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "中文排查手册", "item": "https://watertechexplained.tech/guides/zh/"}, {"@type": "ListItem", "position": 3, "name": "为何硝化反应会导致 pH 骤降（7.14 碱度法则）及 NaHCO₃ 投加方案", "item": "https://watertechexplained.tech/guides/zh/fix-nitrification-ph-crash-714-alkalinity.html"}]}, {"@type": "FAQPage", "inLanguage": "zh", "mainEntity": [{"@type": "Question", "name": "pH 降到多少时硝化反应会停止？", "acceptedAnswer": {"@type": "Answer", "text": "pH 低于 6.8 时硝化速率急剧下滑（pH 6.3 时约损失 50%），跌破 pH 5.8–6.0 后硝化反应近乎完全停滞。"}}, {"@type": "Question", "name": "为何中小型水厂优先选用 NaHCO₃ 而非 NaOH？", "acceptedAnswer": {"@type": "Answer", "text": "碳酸氢钠在 pH 8.3 附近具有天然自缓冲特性，即便加药泵误动作过量投加，也不会像烧碱（NaOH）那样将曝气池 pH 推高至 10 以上而杀死微生物。"}}, {"@type": "Question", "name": "硫酸铝或三氯化铁会额外消耗多少碱度？", "acceptedAnswer": {"@type": "Answer", "text": "商品液态硫酸铝约消耗 0.50 mg CaCO₃ / mg 硫酸铝，三氯化铁（FeCl₃）约消耗 0.93 mg CaCO₃ / mg FeCl₃——核算 7.14 碱度平衡时必须一并计入。"}}]}]}</script>
+</head>
+<body class="guides-page guides-detail" data-default-lang="zh" data-static-lang="zh" data-chk-tpl="已完成 {done} / {total} 项现场排查" data-i18n-prefix="../i18n/" data-guide-slug="fix-nitrification-ph-crash-714-alkalinity">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=zh">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 15 份中文排查手册</a>
+      <a class="tb-pill" href="../../tools/index.html?lang=zh">🧮 30 个工艺计算器</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=zh">📘 免费学习资料包</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 主题切换</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=zh">⚡ 工艺流程生成器</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=zh">首页</a> <span aria-hidden="true">/</span>
+    <a href="index.html">中文排查手册</a> <span aria-hidden="true">/</span>
+    <span>硝化反应与水化学</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● 现场工程排查手册 · 硝化反应与水化学</div>
+    <h1>为何硝化反应会导致 pH 骤降（7.14 碱度法则）及 NaHCO₃ 投加方案</h1>
+    <p class="hero-sub">深入解析每氧化 1 mg/L NH₄⁺-N 消耗 7.14 mg/L 碱度（以 CaCO₃ 计）的化学机理、为何 pH 低于 6.5 会阻断硝化，以及如何精确计算碳酸氢钠（NaHCO₃）投加量与缺氧碱度回收。</p>
+    <div class="guide-kpi-grid"><div class="guide-kpi"><div class="guide-kpi-lbl">硝化耗碱量</div><div class="guide-kpi-val">7.14 mg/mg NH₄-N</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">缺氧返碱量</div><div class="guide-kpi-val">+3.57 mg/mg NO₃-N</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">安全剩余碱度</div><div class="guide-kpi-val">≥ 60 – 80 mg/L</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">目标运行 pH</div><div class="guide-kpi-val">6.8 – 7.6</div></div></div>
+    <nav class="guide-toc" aria-label="快速跳转">
+      <a href="#sec-checklist">✅ 五步现场清单</a>
+      <a href="#sec-matrix">🔎 快速诊断矩阵</a>
+      <a href="#sec-case">📋 工程实操案例</a>
+      <a href="#sec-faq">❓ 现场与考试问答</a>
+      <a href="../../simulations/alkalinity_nitrification_lab.html?lang=zh">▶ 启动 60fps 仿真实验</a>
+    </nav>
+  </section>
+
+  <section class="content-section" id="sec-checklist">
+    <div class="checklist-head">
+      <h2 style="margin:0;">✅ 交互式五步现场诊断与排查清单</h2>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span id="guide-chk-count" style="font:700 12.5px var(--mono);color:var(--ok);">0 / 5</span>
+        <button type="button" class="btn-sec" id="guide-chk-reset" style="min-height:36px;padding:5px 11px;font-size:12px;">↺ 重置</button>
+      </div>
+    </div>
+    <progress class="guide-prog" id="guide-chk-prog" max="5" value="0" aria-label="现场排查清单进度"></progress>
+    <div class="step-list"><label class="step-item" for="step-1">
+  <input class="step-chk" type="checkbox" id="step-1" />
+  <div>
+    <div class="step-title"><span class="step-num">1</span><span>在 pH 跌落前提前监测出水碱度</span></div>
+    <p class="step-desc">碱度是水体 pH 的缓冲垫。一旦出水碱度（以 CaCO₃ 计）跌破 50 mg/L，曝气池 pH 会在数小时内从 7.0 骤降至 5.5–6.0。</p>
+  </div>
+</label>
+<label class="step-item" for="step-2">
+  <input class="step-chk" type="checkbox" id="step-2" />
+  <div>
+    <div class="step-title"><span class="step-num">2</span><span>核算 7.14 碱度平衡方程</span></div>
+    <p class="step-desc">用硝化去除的 NH₄⁺-N（mg/L）× 7.14 得到硝化耗碱量；若启用缺氧池，再减去反硝化去除的 NO₃⁻-N × 3.57 的返碱量。出水务必保留 ≥ 70–80 mg/L（以 CaCO₃ 计）剩余碱度。</p>
+  </div>
+</label>
+<label class="step-item" for="step-3">
+  <input class="step-chk" type="checkbox" id="step-3" />
+  <div>
+    <div class="step-title"><span class="step-num">3</span><span>精确核算化学补碱药剂投加量</span></div>
+    <p class="step-desc">每补充 1 mg/L 碱度（以 CaCO₃ 计），需投加 1.68 mg/L 碳酸氢钠（NaHCO₃，最安全且在 pH 8.3 附近自缓冲）、1.06 mg/L 纯碱（Na₂CO₃）或 0.80 mg/L 氢氧化钠（NaOH，存在 pH 过冲风险）。</p>
+  </div>
+</label>
+<label class="step-item" for="step-4">
+  <input class="step-chk" type="checkbox" id="step-4" />
+  <div>
+    <div class="step-title"><span class="step-num">4</span><span>启用或强化前置缺氧反硝化（免费回收 50% 碱度）</span></div>
+    <p class="step-desc">在缺氧池每反硝化去除 1 mg/L NO₃⁻-N 可回收 3.57 mg/L 碱度（以 CaCO₃ 计），可永久削减 40–50% 的碳酸氢钠药剂费用。</p>
+  </div>
+</label>
+<label class="step-item" for="step-5">
+  <input class="step-chk" type="checkbox" id="step-5" />
+  <div>
+    <div class="step-title"><span class="step-num">5</span><span>重点排查低硬度软水与高氨氮来水（医院、脱水滤液、渗滤液）</span></div>
+    <p class="step-desc">低碱度软水市政污水（碱度 &lt; 120 mg/L）或高氨氮来水（NH₄⁺ &gt; 60 mg/L，如医院污水或污泥脱水离心液）若不设专用补碱系统，几乎必然发生碱度耗尽。</p>
+  </div>
+</label></div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 在 60fps 交互仿真中复现该故障并立即核验工艺计算</h3>
+      <p>在「<strong>实验 #08：7.14 碱度崩溃与硝化反应</strong>」中实时模拟该工况物理机制，并使用「<strong>7.14 碱度平衡与 NaHCO₃ 投加计算器</strong>」核验水厂运行参数——100% 免费，无需注册。</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/alkalinity_nitrification_lab.html?lang=zh">▶ 打开 60fps 仿真实验</a>
+      <a class="cta-btn gold" href="../../tools/alkalinity-nitrification-714-calculator.html?lang=zh">🧮 打开工艺计算器</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=zh">📘 免费学习资料包</a>
+    </div>
+  </section>
+
+  <section class="content-section" id="sec-matrix">
+    <h2>🔎 快速排查矩阵：运行现象 → 根本原因 → 处置措施</h2>
+    <div tabindex="0" role="region" aria-labelledby="diag-mat-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="diag-mat-cap">现场故障诊断矩阵（经工程设计规范与运行实践校核）</caption>
+        <thead><tr><th>现场观测现象</th><th>主要根本原因</th><th>经验证的处置措施</th></tr></thead>
+        <tbody><tr><th>pH 降至 6.2、NH₄⁺ 上升、DO = 3.0 mg/L</th><td data-label="根本原因">碱度耗尽（&lt; 30 mg/L，以 CaCO₃ 计）</td><td data-label="处置措施">立即投加 NaHCO₃，将剩余碱度恢复至 ≥ 80 mg/L</td></tr>
+<tr><th>医院／宿舍污水 NH₄⁺ = 85 mg/L</th><td data-label="根本原因">耗碱高达 7.14 × 80 = 571 mg/L！</td><td data-label="处置措施">增设 pH 联动自动加碱系统并强化缺氧内回流</td></tr>
+<tr><th>上游新增铝盐／铁盐化学除磷</th><td data-label="根本原因">混凝剂额外消耗大量碱度！</td><td data-label="处置措施">每投加 1 mg 硫酸铝需补 0.50 mg 碱度，每 mg FeCl₃ 需补 0.93 mg</td></tr>
+<tr><th>NaHCO₃ 补碱药耗居高不下</th><td data-label="根本原因">未向缺氧池开启硝化液内回流</td><td data-label="处置措施">将内回流比（IR）提至 200–300%，获取 3.57 返碱效益</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3 id="sec-case">📋 水厂实操工程案例解析</h3>
+    <div class="case-callout">某 600 m³/d 医疗中心 MBR 水厂进水 NH₄⁺-N = 75 mg/L、碱度 = 190 mg/L。硝化 70 mg/L 氨氮耗碱 70 × 7.14 = 500 mg/L（以 CaCO₃ 计）。即便反硝化 35 mg/L 回收 +125 mg/L 碱度，为维持 80 mg/L 剩余碱度，净缺口仍为 500 − 190 − 125 + 80 = 265 mg/L（以 CaCO₃ 计）→ 需投加 NaHCO₃ = 600 × 265 × 1.68 / 1,000 = 267 kg/d。</div>
+
+    <h3>⚠️ 常见高代价运行与设计误区</h3>
+    <ul><li>按 1.0 mg NaHCO₃ 抵 1.0 mg CaCO₃ 估算药量——实际摩尔换算系数为 1.68（NaHCO₃ 分子量 84 ÷ CaCO₃ 当量 50 = 1.68）！</li><li>误以为进水 pH = 7.2 中性就代表碱度充足——软水完全可能 pH 7.3 而碱度仅有 40 mg/L（以 CaCO₃ 计）！</li></ul>
+  </section>
+
+  <section class="content-section" id="sec-faq">
+    <h2>❓ 现场运行与执业考试常见问题（FAQ）</h2>
+    <details class="faq"><summary>pH 降到多少时硝化反应会停止？</summary><p>pH 低于 6.8 时硝化速率急剧下滑（pH 6.3 时约损失 50%），跌破 pH 5.8–6.0 后硝化反应近乎完全停滞。</p></details>
+<details class="faq"><summary>为何中小型水厂优先选用 NaHCO₃ 而非 NaOH？</summary><p>碳酸氢钠在 pH 8.3 附近具有天然自缓冲特性，即便加药泵误动作过量投加，也不会像烧碱（NaOH）那样将曝气池 pH 推高至 10 以上而杀死微生物。</p></details>
+<details class="faq"><summary>硫酸铝或三氯化铁会额外消耗多少碱度？</summary><p>商品液态硫酸铝约消耗 0.50 mg CaCO₃ / mg 硫酸铝，三氯化铁（FeCl₃）约消耗 0.93 mg CaCO₃ / mg FeCl₃——核算 7.14 碱度平衡时必须一并计入。</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 相关故障排查指南</h2>
+    <div class="related-grid"><a class="rel-link" href="../anoxic-vs-anaerobic-zones-bardenpho-a2o.html?lang=zh">缺氧区、厌氧区与好氧区辨析：防止 A²/O 与 BNR 工艺中的硝酸盐毒害 →</a>
+<a class="rel-link" href="fix-rising-sludge-denitrification-clarifier.html">如何消除二沉池反硝化浮泥与氮气夹带污泥上浮 →</a>
+<a class="rel-link" href="wastewater-operator-exam-top-10-math-traps.html">污水处理运营师与 FE WRE 执业考试攻略：十大公式与单位换算高频陷阱 →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · 开放获取污水处理工程排查手册（30 个仿真实验室 · 30 个工艺计算器 · 29 份指南）</span>
+    <span>
+      <a href="../../index.html?lang=zh">30 个仿真实验室</a> ·
+      <a href="index.html">15 份指南 (ZH)</a> ·
+      <a href="../index.html?lang=zh">全部排查指南</a> ·
+      <a href="../../tools/index.html?lang=zh">工艺计算器</a> ·
+      <a href="../../privacy.html">隐私说明</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../guide_ui.js?v=4"></script>
+</body>
+</html>

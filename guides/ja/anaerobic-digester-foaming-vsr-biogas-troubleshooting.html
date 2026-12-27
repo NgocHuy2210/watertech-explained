@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>嫌気性消化槽トラブル対策：発泡、Van Kleeck揮発性固形物分解率（VSR%）およびバイオガス低下 | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/guides/ja/anaerobic-digester-foaming-vsr-biogas-troubleshooting.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/guides/anaerobic-digester-foaming-vsr-biogas-troubleshooting.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/guides/es/anaerobic-digester-foaming-vsr-biogas-troubleshooting.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/guides/ja/anaerobic-digester-foaming-vsr-biogas-troubleshooting.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/guides/zh/anaerobic-digester-foaming-vsr-biogas-troubleshooting.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/guides/ar/anaerobic-digester-foaming-vsr-biogas-troubleshooting.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/guides/anaerobic-digester-foaming-vsr-biogas-troubleshooting.html" />
+  <meta name="description" content="中温嫌気性消化槽の発泡（Nocardia／WAS投入比）対策、揮発性脂肪酸/アルカリ度比（&lt; 0.25）管理、正確なVan Kleeck揮発性固形物分解率（VSR ≥ 38%）計算、CH₄発生量安定化を解説します。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/guides/ja/anaerobic-digester-foaming-vsr-biogas-troubleshooting.html" />
+  <meta property="og:title" content="嫌気性消化槽トラブル対策：発泡、Van Kleeck揮発性固形物分解率（VSR%）およびバイオガス低下 | WaterTech Explained" />
+  <meta property="og:description" content="中温嫌気性消化槽の発泡（Nocardia／WAS投入比）対策、揮発性脂肪酸/アルカリ度比（&lt; 0.25）管理、正確なVan Kleeck揮発性固形物分解率（VSR ≥ 38%）計算、CH₄発生量安定化を解説します。" />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="嫌気性消化槽トラブル対策：発泡、Van Kleeck揮発性固形物分解率（VSR%）およびバイオガス低下 | WaterTech Explained" />
+  <meta name="twitter:description" content="中温嫌気性消化槽の発泡（Nocardia／WAS投入比）対策、揮発性脂肪酸/アルカリ度比（&lt; 0.25）管理、正確なVan Kleeck揮発性固形物分解率（VSR ≥ 38%）計算、CH₄発生量安定化を解説します。" />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../../tools/calc_common.css?v=4" />
+  <link rel="stylesheet" href="../guides_common.css?v=4" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "inLanguage": "ja", "name": "嫌気性消化槽トラブル対策：発泡、Van Kleeck揮発性固形物分解率（VSR%）およびバイオガス低下", "description": "中温嫌気性消化槽の発泡（Nocardia／WAS投入比）対策、揮発性脂肪酸/アルカリ度比（< 0.25）管理、正確なVan Kleeck揮発性固形物分解率（VSR ≥ 38%）計算、CH₄発生量安定化を解説します。", "url": "https://watertechexplained.tech/guides/ja/anaerobic-digester-foaming-vsr-biogas-troubleshooting.html", "step": [{"@type": "HowToStep", "position": 1, "name": "消化槽の酸敗が進行する前にVA/Alk比とCO₂%を確認する", "text": "健全な中温嫌気性消化槽は揮発性脂肪酸（VA）< 300 mg/L、アルカリ度 2,500–4,000 mg/L（VA/Alk < 0.15）、バイオガス組成 60–65% CH₄／35–40% CO₂を維持します。VA/Alkが0.30を超えたら一括投入を止め、直ちに重曹（NaHCO₃）を添加してください。"}, {"@type": "HowToStep", "position": 2, "name": "消化槽発泡を診断する：高WAS比率およびNocardia糸状菌", "text": "余剰汚泥（WAS）比率が50%を超える投入（特にNocardia／Microthrix発泡を含むWAS）や不規則なバッチ大量投入は激しい発泡膨張を引き起こし、ガスドーム閉塞や浮屋根持上げを招きます。24時間均等な小パルス連続投入へ切り替えてください！"}, {"@type": "HowToStep", "position": 3, "name": "実効攪拌状態と厳密な温度制御（35–37°C）を検証する", "text": "2–3°Cの急激な温度変動でも増殖の遅いメタン生成菌はショックを受けます。熱交換器ループのストルバイトスケール付着を点検し、ドラフトチューブ／ガスランス攪拌で有効容積 > 85%が確保されているか確認します（堆積砂を定期除去！）。"}, {"@type": "HowToStep", "position": 4, "name": "Van Kleeck公式で真の揮発性固形物分解率（VSR）を計算する", "text": "決して VS_in − VS_out の単純引き算をしてはいけません！VSがガス化して総乾燥固形物も同時に減少するため、真のVSR = (VS_in − VS_out) / [VS_in − (VS_in × VS_out)] となります。VS 72%から54%への減少は54.3% VSR（EPA Class B基準 ≥ 38% 媒介生物誘引低減をクリア）に相当します。"}, {"@type": "HowToStep", "position": 5, "name": "コージェネレーション（ガス発電）前段でH₂Sとシロキサンを制御する", "text": "投入汚泥へ少量の塩化第二鉄（FeCl₃）を添加して槽内でH₂Sを不活性FeSとして固定（CHPエンジン・ボイラーの酸腐食を防止）し、フォームトラップおよびフレームアレスターを毎週点検してください。"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "日本語ガイド", "item": "https://watertechexplained.tech/guides/ja/"}, {"@type": "ListItem", "position": 3, "name": "嫌気性消化槽トラブル対策：発泡、Van Kleeck揮発性固形物分解率（VSR%）およびバイオガス低下", "item": "https://watertechexplained.tech/guides/ja/anaerobic-digester-foaming-vsr-biogas-troubleshooting.html"}]}, {"@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "分解された揮発性固形物（VS）1 kgあたりどのくらいのバイオガスが発生しますか？", "acceptedAnswer": {"@type": "Answer", "text": "分解VS 1 kgあたり通常0.80〜1.10 Nm³のバイオガス（CH₄ 60–65%、1 Nm³あたり約6.0–6.5 kWhの熱エネルギー）が発生します。"}}, {"@type": "Question", "name": "中温消化と高温消化の違いは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "中温消化は35–37°Cで運転（安定性が高く臭気も少ない標準的なClass B仕様）、高温消化は52–56°Cで運転（Class Aバイオソリッド向けの高速殺菌が可能だが、加温エネルギーとより厳密なプロセス制御が必要）です。"}}, {"@type": "Question", "name": "なぜ消化汚泥の脱水分離液は処理場のアンモニア負荷を急増させるのですか？", "acceptedAnswer": {"@type": "Answer", "text": "嫌気性分解によってタンパク質から600–1,200 mg/LのNH₄⁺-Nが液相へ放出され、汚泥脱水時にそのまま水処理系の上流へ返流されるためです。"}}]}]}</script>
+</head>
+<body class="guides-page guides-detail" data-default-lang="ja" data-static-lang="ja" data-chk-tpl="{done} / {total} 項目を確認済み" data-i18n-prefix="../i18n/" data-guide-slug="anaerobic-digester-foaming-vsr-biogas-troubleshooting">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=ja">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 日本語ガイド15選</a>
+      <a class="tb-pill" href="../../tools/index.html?lang=ja">🧮 30種の計算ツール</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=ja">📘 無料学習パック</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 テーマ</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=ja">⚡ プロセス設計ビルダー</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=ja">ホーム</a> <span aria-hidden="true">/</span>
+    <a href="index.html">日本語ガイド</a> <span aria-hidden="true">/</span>
+    <span>嫌気性汚泥消化</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● 実務エンジニアリング・プレイブック · 嫌気性汚泥消化</div>
+    <h1>嫌気性消化槽トラブル対策：発泡、Van Kleeck揮発性固形物分解率（VSR%）およびバイオガス低下</h1>
+    <p class="hero-sub">中温嫌気性消化槽の発泡（Nocardia／WAS投入比）対策、揮発性脂肪酸/アルカリ度比（&lt; 0.25）管理、正確なVan Kleeck揮発性固形物分解率（VSR ≥ 38%）計算、CH₄発生量安定化を解説します。</p>
+    <div class="guide-kpi-grid"><div class="guide-kpi"><div class="guide-kpi-lbl">目標VSR%</div><div class="guide-kpi-val">≥ 38% – 55% (EPA 503)</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">中温消化温度</div><div class="guide-kpi-val">35 – 37°C (± 0.5°C)</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">VA / アルカリ度比</div><div class="guide-kpi-val">0.05 – 0.25 (Safe)</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">消化槽SRT</div><div class="guide-kpi-val">15 – 25 days</div></div></div>
+    <nav class="guide-toc" aria-label="セクション移動">
+      <a href="#sec-checklist">✅ 5段階チェックリスト</a>
+      <a href="#sec-matrix">🔎 診断マトリクス</a>
+      <a href="#sec-case">📋 実処理場の事例</a>
+      <a href="#sec-faq">❓ 現場・試験FAQ</a>
+      <a href="../../simulations/anaerobic_digester_lab.html?lang=ja">▶ 60fpsラボを起動</a>
+    </nav>
+  </section>
+
+  <section class="content-section" id="sec-checklist">
+    <div class="checklist-head">
+      <h2 style="margin:0;">✅ 現場対応 5段階インタラクティブ診断チェックリスト</h2>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span id="guide-chk-count" style="font:700 12.5px var(--mono);color:var(--ok);">0 / 5</span>
+        <button type="button" class="btn-sec" id="guide-chk-reset" style="min-height:36px;padding:5px 11px;font-size:12px;">↺ リセット</button>
+      </div>
+    </div>
+    <progress class="guide-prog" id="guide-chk-prog" max="5" value="0" aria-label="チェックリスト進捗"></progress>
+    <div class="step-list"><label class="step-item" for="step-1">
+  <input class="step-chk" type="checkbox" id="step-1" />
+  <div>
+    <div class="step-title"><span class="step-num">1</span><span>消化槽の酸敗が進行する前にVA/Alk比とCO₂%を確認する</span></div>
+    <p class="step-desc">健全な中温嫌気性消化槽は揮発性脂肪酸（VA）&lt; 300 mg/L、アルカリ度 2,500–4,000 mg/L（VA/Alk &lt; 0.15）、バイオガス組成 60–65% CH₄／35–40% CO₂を維持します。VA/Alkが0.30を超えたら一括投入を止め、直ちに重曹（NaHCO₃）を添加してください。</p>
+  </div>
+</label>
+<label class="step-item" for="step-2">
+  <input class="step-chk" type="checkbox" id="step-2" />
+  <div>
+    <div class="step-title"><span class="step-num">2</span><span>消化槽発泡を診断する：高WAS比率およびNocardia糸状菌</span></div>
+    <p class="step-desc">余剰汚泥（WAS）比率が50%を超える投入（特にNocardia／Microthrix発泡を含むWAS）や不規則なバッチ大量投入は激しい発泡膨張を引き起こし、ガスドーム閉塞や浮屋根持上げを招きます。24時間均等な小パルス連続投入へ切り替えてください！</p>
+  </div>
+</label>
+<label class="step-item" for="step-3">
+  <input class="step-chk" type="checkbox" id="step-3" />
+  <div>
+    <div class="step-title"><span class="step-num">3</span><span>実効攪拌状態と厳密な温度制御（35–37°C）を検証する</span></div>
+    <p class="step-desc">2–3°Cの急激な温度変動でも増殖の遅いメタン生成菌はショックを受けます。熱交換器ループのストルバイトスケール付着を点検し、ドラフトチューブ／ガスランス攪拌で有効容積 &gt; 85%が確保されているか確認します（堆積砂を定期除去！）。</p>
+  </div>
+</label>
+<label class="step-item" for="step-4">
+  <input class="step-chk" type="checkbox" id="step-4" />
+  <div>
+    <div class="step-title"><span class="step-num">4</span><span>Van Kleeck公式で真の揮発性固形物分解率（VSR）を計算する</span></div>
+    <p class="step-desc">決して VS_in − VS_out の単純引き算をしてはいけません！VSがガス化して総乾燥固形物も同時に減少するため、真のVSR = (VS_in − VS_out) / [VS_in − (VS_in × VS_out)] となります。VS 72%から54%への減少は54.3% VSR（EPA Class B基準 ≥ 38% 媒介生物誘引低減をクリア）に相当します。</p>
+  </div>
+</label>
+<label class="step-item" for="step-5">
+  <input class="step-chk" type="checkbox" id="step-5" />
+  <div>
+    <div class="step-title"><span class="step-num">5</span><span>コージェネレーション（ガス発電）前段でH₂Sとシロキサンを制御する</span></div>
+    <p class="step-desc">投入汚泥へ少量の塩化第二鉄（FeCl₃）を添加して槽内でH₂Sを不活性FeSとして固定（CHPエンジン・ボイラーの酸腐食を防止）し、フォームトラップおよびフレームアレスターを毎週点検してください。</p>
+  </div>
+</label></div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 この障害モードを60fpsで再現し、設計計算を検証</h3>
+      <p>「<strong>ラボ #28：中温嫌気性消化槽・Van Kleeck VSR＆バイオガスラボ</strong>」で現象の物理メカニズムをリアルタイムにシミュレーションし、「<strong>嫌気性消化槽 Van Kleeck VSR＆バイオガス計算ツール</strong>」で処理場の運転数値を検証できます — 完全無料・登録不要。</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/anaerobic_digester_lab.html?lang=ja">▶ 60fpsラボを開く</a>
+      <a class="cta-btn gold" href="../../tools/anaerobic-digester-vs-reduction-biogas-calculator.html?lang=ja">🧮 計算ツールを開く</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=ja">📘 無料学習パック</a>
+    </div>
+  </section>
+
+  <section class="content-section" id="sec-matrix">
+    <h2>🔎 症状 → 根本原因 → 対策 クイック診断マトリクス</h2>
+    <div tabindex="0" role="region" aria-labelledby="diag-mat-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="diag-mat-cap">現場トラブル診断マトリクス（検証済み設計・運転基準）</caption>
+        <thead><tr><th>確認される症状</th><th>主な根本原因</th><th>検証済みの対策・処置</th></tr></thead>
+        <tbody><tr><th>ガス配管・安全弁へ泡が溢れ出す</th><td data-label="根本原因">高WAS／Nocardia投入＋バッチ一括投入</td><td data-label="現場での対策">24時間連続緩速投入へ切替え、液位を0.5 m低下</td></tr>
+<tr><th>VA/Alk &gt; 0.35、CO₂ &gt; 42%、pH &lt; 6.7</th><td data-label="根本原因">酸敗／過負荷／低温ショック</td><td data-label="現場での対策">投入負荷50%削減、36°C保持、NaHCO₃でアルカリ度緩衝</td></tr>
+<tr><th>3年間でバイオガス発生量が緩やかに25%減少</th><td data-label="根本原因">沈砂・スカム層による有効消化容積の減少</td><td data-label="現場での対策">トレーサー・測深調査を実施し、消化槽清掃を計画</td></tr>
+<tr><th>CHPエンジン腐食＋H₂S &gt; 1,500 ppm</th><td data-label="根本原因">高タンパク・高硫酸塩汚泥の投入</td><td data-label="現場での対策">投入汚泥へのFeCl₃添加＋酸化鉄系脱硫塔を導入</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3 id="sec-case">📋 実処理場での解決事例</h3>
+    <div class="case-callout">処理能力15,000 m³/dの都市下水処理場では、週末に貯留した汚泥を月曜日に4時間バッチで一括投入していたため、毎週月曜に消化槽発泡がガス配管へ噴出していました。投入ポンプを毎時15分の連続VFD運転へ変更し、初沈汚泥対WAS比を調整して36.0°Cに安定させた結果、発泡が解消しバイオガス発生量は1,450から1,820 Nm³/d（VSR = 52%）へ増加しました。</div>
+
+    <h3>⚠️ 現場運転・設計で避けるべき重大な落とし穴</h3>
+    <ul><li>VSRをVan Kleeckの57.1%ではなく (70% − 50%) = 20% と計算してしまう誤り — EPA Part 503報告でもGrade 3/4資格試験でも不合格になります！</li><li>換気およびLEL可燃性ガス検知なしで消化槽ハッチを開放すること。空気中のメタン濃度5%〜15%は激しく爆発します！</li></ul>
+  </section>
+
+  <section class="content-section" id="sec-faq">
+    <h2>❓ よくある現場・試験の質問（FAQ）</h2>
+    <details class="faq"><summary>分解された揮発性固形物（VS）1 kgあたりどのくらいのバイオガスが発生しますか？</summary><p>分解VS 1 kgあたり通常0.80〜1.10 Nm³のバイオガス（CH₄ 60–65%、1 Nm³あたり約6.0–6.5 kWhの熱エネルギー）が発生します。</p></details>
+<details class="faq"><summary>中温消化と高温消化の違いは何ですか？</summary><p>中温消化は35–37°Cで運転（安定性が高く臭気も少ない標準的なClass B仕様）、高温消化は52–56°Cで運転（Class Aバイオソリッド向けの高速殺菌が可能だが、加温エネルギーとより厳密なプロセス制御が必要）です。</p></details>
+<details class="faq"><summary>なぜ消化汚泥の脱水分離液は処理場のアンモニア負荷を急増させるのですか？</summary><p>嫌気性分解によってタンパク質から600–1,200 mg/LのNH₄⁺-Nが液相へ放出され、汚泥脱水時にそのまま水処理系の上流へ返流されるためです。</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 関連するトラブルシューティング・ガイド</h2>
+    <div class="related-grid"><a class="rel-link" href="uasb-sludge-granule-washout-vfa-alkalinity.html">UASB嫌気性反応槽トラブル対策：VFA/アルカリ度比、酸敗およびグラニュール汚泥流出 →</a>
+<a class="rel-link" href="../sludge-dewatering-belt-blinding-polymer-overdose.html?lang=ja">汚泥脱水トラブル対策：ろ布目詰まり、ポリマー過剰スリップ、および見落とされる脱水分離液負荷 →</a>
+<a class="rel-link" href="fix-nocardia-brown-foam-aeration-tank.html">反応タンクの粘稠な褐色Nocardia／Microthrix発泡の識別と除去方法 →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · オープンアクセス下水・排水処理エンジニアリングガイド（30ラボ・30計算ツール・29ガイド）</span>
+    <span>
+      <a href="../../index.html?lang=ja">30ラボ ホーム</a> ·
+      <a href="index.html">15ガイド (JA)</a> ·
+      <a href="../index.html?lang=ja">全ガイド一覧</a> ·
+      <a href="../../tools/index.html?lang=ja">設計計算ツール</a> ·
+      <a href="../../privacy.html">プライバシー</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../guide_ui.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Calculadora de Porcentaje de Llenado MBBR (30–67%), Área de Biopelícula y Dimensionamiento de Reactor | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/es/mbbr-media-fill-sizing-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/mbbr-media-fill-sizing-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/mbbr-media-fill-sizing-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/mbbr-media-fill-sizing-calculator.html" />
+  <meta name="description" content="Dimensiona el volumen de medio portador MBBR (m³), el área superficial protegida de biopelícula (m²), el volumen del tanque y el tiempo de retención hidráulica (HRT) según criterios SALR." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/es/mbbr-media-fill-sizing-calculator.html" />
+  <meta property="og:title" content="Calculadora de Porcentaje de Llenado MBBR (30–67%), Área de Biopelícula y Dimensionamiento de Reactor | WaterTech Explained" />
+  <meta property="og:description" content="Dimensiona el volumen de medio portador MBBR (m³), el área superficial protegida de biopelícula (m²), el volumen del tanque y el tiempo de retención hidráulica (HRT) según criterios SALR." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Calculadora de Porcentaje de Llenado MBBR (30–67%), Área de Biopelícula y Dimensionamiento de Reactor | WaterTech Explained" />
+  <meta name="twitter:description" content="Dimensiona el volumen de medio portador MBBR (m³), el área superficial protegida de biopelícula (m²), el volumen del tanque y el tiempo de retención hidráulica (HRT) según criterios SALR." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=4" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "es", "name": "Calculadora de Porcentaje de Llenado MBBR (30–67%), Área de Biopelícula y Dimensionamiento de Reactor", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/es/mbbr-media-fill-sizing-calculator.html", "description": "Dimensiona el volumen de medio portador MBBR (m³), el área superficial protegida de biopelícula (m²), el volumen del tanque y el tiempo de retención hidráulica (HRT) según criterios SALR.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Calculadoras en Español", "item": "https://watertechexplained.tech/tools/es/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de Porcentaje de Llenado MBBR (30–67%), Área de Biopelícula y Dimensionamiento de Reactor", "item": "https://watertechexplained.tech/tools/es/mbbr-media-fill-sizing-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "es", "mainEntity": [{"@type": "Question", "name": "¿Cuál es el porcentaje máximo de llenado para medio portador MBBR?", "acceptedAnswer": {"@type": "Answer", "text": "Nunca superes el 65–67% de llenado aparente respecto al volumen del tanque. Por encima del 67%, los portadores pierden espacio de fluidización y se compactan contra las cribas de salida."}}, {"@type": "Question", "name": "¿Requiere el MBBR recirculación de lodos (RAS)?", "acceptedAnswer": {"@type": "Answer", "text": "Un MBBR puro no requiere recirculación (RAS) porque la biomasa crece adherida a los portadores flotantes de HDPE. Sin embargo, los híbridos IFAS combinan MLSS en suspensión (con RAS) más medio portador MBBR."}}, {"@type": "Question", "name": "¿Cuánto más pequeño es un MBBR frente a lodos activados convencionales?", "acceptedAnswer": {"@type": "Answer", "text": "Típicamente 50–70% menos volumen de reactor (HRT de 2–4 h frente a 6–8 h en CAS), lo que hace al MBBR ideal para hoteles subterráneos y ampliaciones sin terreno disponible."}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="es" data-static-lang="es" data-copied-msg="✓ ¡Resumen copiado!" data-i18n-prefix="../i18n/" data-tool-slug="mbbr-media-fill-sizing-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=es">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 15 Calculadoras (ES)</a>
+      <a class="tb-pill" href="../../guides/es/index.html">📘 29 Guías Técnicas</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=es">🎓 Guía de Estudio Gratis</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 Tema</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=es">⚡ Diseñador de Procesos</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=es">Inicio</a> <span aria-hidden="true">/</span>
+    <a href="index.html">Calculadoras (ES)</a> <span aria-hidden="true">/</span>
+    <span>DISEÑO DE PROCESOS DE BIOPELÍCULA</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● CALCULADORA GRATUITA · DISEÑO DE PROCESOS DE BIOPELÍCULA</div>
+    <h1>Calculadora de Porcentaje de Llenado MBBR (30–67%), Área de Biopelícula y Dimensionamiento de Reactor</h1>
+    <p class="hero-sub">Dimensiona el volumen de medio portador MBBR (m³), el área superficial protegida de biopelícula (m²), el volumen del tanque y el tiempo de retención hidráulica (HRT) según criterios SALR.</p>
+    <div class="formula-banner">Area (m²) = BOD_rem (g/d) ÷ SALR  |  V_media = Area ÷ SSA  |  V_tank = V_media ÷ Fill%</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Calculadora">
+    <div class="panel">
+      <h2>⚙️ Parámetros de Diseño y Escenarios Rápidos</h2>
+      <div class="preset-row" role="group" aria-label="Escenarios"><button type="button" class="preset-btn active" data-preset="{&quot;flow&quot;: 500, &quot;bod_in&quot;: 240, &quot;bod_out&quot;: 25, &quot;ssa&quot;: 500, &quot;fill&quot;: 50, &quot;salr&quot;: 10}">Reconversión Hotel (500 m³/d · K1)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 500, &quot;bod_in&quot;: 240, &quot;bod_out&quot;: 25, &quot;ssa&quot;: 800, &quot;fill&quot;: 45, &quot;salr&quot;: 10}">Medio Alta SSA K5 (800 m²/m³)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 500, &quot;bod_in&quot;: 40, &quot;bod_out&quot;: 5, &quot;ssa&quot;: 500, &quot;fill&quot;: 55, &quot;salr&quot;: 1.2}">Pulimento Nitrificación (SALR 1.2)</button></div>
+      <form id="wt-calc-form" data-calc="mbbr_sizing" novalidate>
+        <fieldset class="calc-fs">
+          <legend>Ingrese datos de planta o examen</legend>
+          <div class="field-grid"><div class="field"><label for="f-flow">Caudal Q (m³/d)</label><input id="f-flow" name="flow" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="500" /></div>
+<div class="field"><label for="f-bod_in">DBO₅ Afluente (mg/L)</label><input id="f-bod_in" name="bod_in" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="250" /></div>
+<div class="field"><label for="f-bod_out">DBO₅ Efluente Objetivo (mg/L)</label><input id="f-bod_out" name="bod_out" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="25" /></div>
+<div class="field"><label for="f-ssa">Área Superficial Protegida SSA (m²/m³)</label><input id="f-ssa" name="ssa" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="500" /><span class="hint">K1 ≈ 500 · K3 ≈ 500 · K5 ≈ 800 m²/m³</span></div>
+<div class="field"><label for="f-fill">Porcentaje de Llenado de Medio Portador (%)</label><input id="f-fill" name="fill" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="50" /><span class="hint">Límite seguro de fluidización: 60–67%</span></div>
+<div class="field"><label for="f-salr">Carga Superficial SALR (g DBO₅ / m²·d)</label><input id="f-salr" name="salr" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="10" /><span class="hint">Remoción DBO₅: 7–15 · Nitrificación: 0.8–1.5</span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">Recalcular</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 Copiar Resumen</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 Resultado de Ingeniería y Diagnóstico</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Calculando…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 Observa esta física animada en vivo a 60fps</h3>
+      <p>Mueve controles deslizantes y observa la respuesta hidráulica y biológica en <strong>Lab #11: Comparativa MBR vs. MBBR vs. CAS</strong> — con Guía de Estudio gratis y App Android Offline.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/mbr_fouling_lab.html?lang=es">▶ Abrir Lab 60fps</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=es">⚡ CAD y BOQ Completo</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=es">📘 Guía de Estudio Gratis</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 Ejemplo Resuelto y Criterios de Diseño</h2>
+    <p>Para 500 m³/d removiendo 225 mg/L de DBO₅ (112.5 kg/d = 112,500 g/d) con SALR = 10 g/m²·d: el área de biopelícula requerida es 11,250 m². Usando medio portador MBBR K1 (500 m²/m³) se requieren 22.5 m³ de relleno; al 50% de llenado, el reactor MBBR mide solo 45 m³ (HRT = 2.16 h — ¡3× más pequeño que CAS!).</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">Criterios de Diseño de Referencia (Metcalf &amp; Eddy 5.ª ed. / WEF MOP 8 / US EPA / AWWA)</caption>
+        <thead><tr><th>Parámetro</th><th>Rango de Diseño</th><th>Nota de Ingeniería</th></tr></thead>
+        <tbody><tr><th>Rango Seguro de Llenado</th><td class="mono" data-label="Rango de Diseño">30% – 60% (Max 67%)</td><td data-label="Nota de Ingeniería">Iniciar en 40–50% para permitir ampliaciones futuras de capacidad</td></tr>
+<tr><th>SALR Remoción de DBO₅</th><td class="mono" data-label="Rango de Diseño">7 – 15 g BOD/m²·d</td><td data-label="Nota de Ingeniería">Desbaste de alta tasa hasta 20–25 g/m²·d</td></tr>
+<tr><th>SALR Nitrificación</th><td class="mono" data-label="Rango de Diseño">0.8 – 1.5 g NH₄-N/m²·d</td><td data-label="Nota de Ingeniería">Requiere OD ≥ 3.0–4.0 mg/L para penetrar la biopelícula</td></tr>
+<tr><th>Abertura de Criba de Retención</th><td class="mono" data-label="Rango de Diseño">0.6 × carrier diameter</td><td data-label="Nota de Ingeniería">Cribas tipo wedge-wire en acero inoxidable 316L con cuchilla de aire</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ Errores Comunes en Planta y Exámenes</h3>
+    <ul><li>Sobrellenar tanques MBBR por encima de 65–67%: el medio portador se bloquea como una masa sólida, deja de recircular y provoca zonas muertas y taponamiento de las cribas de retención.</li><li>Usar el área superficial exterior total en lugar del área interna PROTEGIDA (¡los bordes externos se erosionan por colisión entre portadores!).</li><li>Omitir parrillas de aireación de burbuja gruesa/media: el MBBR exige mayor OD (3–4 mg/L para nitrificación) y energía de mezclado vigorosa para mantener el medio en rodadura.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ Preguntas Frecuentes de Ingeniería</h2>
+    <details class="faq"><summary>¿Cuál es el porcentaje máximo de llenado para medio portador MBBR?</summary><p>Nunca superes el 65–67% de llenado aparente respecto al volumen del tanque. Por encima del 67%, los portadores pierden espacio de fluidización y se compactan contra las cribas de salida.</p></details>
+<details class="faq"><summary>¿Requiere el MBBR recirculación de lodos (RAS)?</summary><p>Un MBBR puro no requiere recirculación (RAS) porque la biomasa crece adherida a los portadores flotantes de HDPE. Sin embargo, los híbridos IFAS combinan MLSS en suspensión (con RAS) más medio portador MBBR.</p></details>
+<details class="faq"><summary>¿Cuánto más pequeño es un MBBR frente a lodos activados convencionales?</summary><p>Típicamente 50–70% menos volumen de reactor (HRT de 2–4 h frente a 6–8 h en CAS), lo que hace al MBBR ideal para hoteles subterráneos y ampliaciones sin terreno disponible.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 Calculadoras Relacionadas</h2>
+    <div class="related-grid"><a class="rel-link" href="blower-aeration-sotr-kw-calculator.html">Calculadora de Sopladores AOTR/SOTR, Caudal de Aire (Nm³/h) y Potencia en el Eje (kW) →</a>
+<a class="rel-link" href="lamella-clarifier-sor-sizing-calculator.html">Calculadora de Sedimentador Lamelar 60° (Hazen), Carga Superficial (SOR) y Dosis de PAC →</a>
+<a class="rel-link" href="../mbr-membrane-flux-tmp-area-calculator.html?lang=es">Calculadora MBR: Área de Membrana, Flujo Neto vs. Bruto (LMH/GFD), TMP y Aire de Limpieza →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Calculadoras de Ingeniería de Acceso Abierto (30 Labs · 30 Calculadoras · 6 Idiomas)</span>
+    <span>
+      <a href="../../index.html?lang=es">30 Labs 60fps</a> ·
+      <a href="index.html">15 Calculadoras (ES)</a> ·
+      <a href="../index.html?lang=es">Todas las Calculadoras</a> ·
+      <a href="../../guides/es/index.html">Guías</a> ·
+      <a href="../../privacy.html">Privacidad</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=4"></script>
+</body>
+</html>

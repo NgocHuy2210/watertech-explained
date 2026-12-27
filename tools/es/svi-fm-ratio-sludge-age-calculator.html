@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Calculadora de SVI, Relación F/M, Edad del Lodo (SRT / MCRT) y Lodos Activados | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/es/svi-fm-ratio-sludge-age-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/svi-fm-ratio-sludge-age-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/svi-fm-ratio-sludge-age-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/svi-fm-ratio-sludge-age-calculator.html" />
+  <meta name="description" content="Calcula el índice volumétrico de lodos (SVI), la relación alimento/microorganismo (F/M) con licor mezclado (MLSS / MLVSS), la edad del lodo (SRT/MCRT) y el tiempo de retención hidráulica (HRT) con alertas instantáneas de esponjamiento filamentoso." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/es/svi-fm-ratio-sludge-age-calculator.html" />
+  <meta property="og:title" content="Calculadora de SVI, Relación F/M, Edad del Lodo (SRT / MCRT) y Lodos Activados | WaterTech Explained" />
+  <meta property="og:description" content="Calcula el índice volumétrico de lodos (SVI), la relación alimento/microorganismo (F/M) con licor mezclado (MLSS / MLVSS), la edad del lodo (SRT/MCRT) y el tiempo de retención hidráulica (HRT) con alertas instantáneas de esponjamiento filamentoso." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Calculadora de SVI, Relación F/M, Edad del Lodo (SRT / MCRT) y Lodos Activados | WaterTech Explained" />
+  <meta name="twitter:description" content="Calcula el índice volumétrico de lodos (SVI), la relación alimento/microorganismo (F/M) con licor mezclado (MLSS / MLVSS), la edad del lodo (SRT/MCRT) y el tiempo de retención hidráulica (HRT) con alertas instantáneas de esponjamiento filamentoso." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=4" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "es", "name": "Calculadora de SVI, Relación F/M, Edad del Lodo (SRT / MCRT) y Lodos Activados", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/es/svi-fm-ratio-sludge-age-calculator.html", "description": "Calcula el índice volumétrico de lodos (SVI), la relación alimento/microorganismo (F/M) con licor mezclado (MLSS / MLVSS), la edad del lodo (SRT/MCRT) y el tiempo de retención hidráulica (HRT) con alertas instantáneas de esponjamiento filamentoso.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Calculadoras en Español", "item": "https://watertechexplained.tech/tools/es/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de SVI, Relación F/M, Edad del Lodo (SRT / MCRT) y Lodos Activados", "item": "https://watertechexplained.tech/tools/es/svi-fm-ratio-sludge-age-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "es", "mainEntity": [{"@type": "Question", "name": "¿Cuál es un buen valor de índice volumétrico de lodos (SVI) en lodos activados?", "acceptedAnswer": {"@type": "Answer", "text": "Entre 80 y 150 mL/g. Por encima de 150 mL/g indica riesgo de esponjamiento filamentoso; por debajo de 70 mL/g indica lodo viejo y sobreoxidado (pin-floc) que deja un sobrenadante turbio."}}, {"@type": "Question", "name": "¿Cómo reducir la edad del lodo (SRT) cuando los MLSS suben demasiado?", "acceptedAnswer": {"@type": "Answer", "text": "Aumenta el caudal de purga de lodos (Q_WAS) de forma gradual (no más de 10–15% por día) monitoreando el amonio efluente para no lavar las bacterias nitrificantes."}}, {"@type": "Question", "name": "¿Por qué la edad del lodo (SRT) puede ser de 12 días mientras el HRT es de solo 6 horas?", "acceptedAnswer": {"@type": "Answer", "text": "Porque el clarificador secundario retiene las bacterias y las bombea de regreso al tanque de aireación mediante la recirculación (RAS), desacoplando la edad del lodo (SRT) del tiempo de retención hidráulica (HRT)."}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="es" data-static-lang="es" data-copied-msg="✓ ¡Resumen copiado!" data-i18n-prefix="../i18n/" data-tool-slug="svi-fm-ratio-sludge-age-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=es">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 15 Calculadoras (ES)</a>
+      <a class="tb-pill" href="../../guides/es/index.html">📘 29 Guías Técnicas</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=es">🎓 Guía de Estudio Gratis</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 Tema</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=es">⚡ Diseñador de Procesos</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=es">Inicio</a> <span aria-hidden="true">/</span>
+    <a href="index.html">Calculadoras (ES)</a> <span aria-hidden="true">/</span>
+    <span>CONTROL DE LODOS ACTIVADOS</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● CALCULADORA GRATUITA · CONTROL DE LODOS ACTIVADOS</div>
+    <h1>Calculadora de SVI, Relación F/M, Edad del Lodo (SRT / MCRT) y Lodos Activados</h1>
+    <p class="hero-sub">Calcula el índice volumétrico de lodos (SVI), la relación alimento/microorganismo (F/M) con licor mezclado (MLSS / MLVSS), la edad del lodo (SRT/MCRT) y el tiempo de retención hidráulica (HRT) con alertas instantáneas de esponjamiento filamentoso.</p>
+    <div class="formula-banner">SVI = (SV30 × 1,000) / MLSS  |  F/M = (Q · BOD) / (V · MLVSS)  |  SRT = (V · MLSS) / (Q_WAS · X_RAS)</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Calculadora">
+    <div class="panel">
+      <h2>⚙️ Parámetros de Diseño y Escenarios Rápidos</h2>
+      <div class="preset-row" role="group" aria-label="Escenarios"><button type="button" class="preset-btn active" data-preset="{&quot;sv30&quot;: 360, &quot;mlss&quot;: 3000, &quot;mlvss_ratio&quot;: 0.78, &quot;flow&quot;: 1000, &quot;bod&quot;: 220, &quot;vol&quot;: 280, &quot;q_was&quot;: 14, &quot;ras_ss&quot;: 7500}">PTAR CAS Saludable (SVI 120)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;sv30&quot;: 720, &quot;mlss&quot;: 3000, &quot;mlvss_ratio&quot;: 0.8, &quot;flow&quot;: 1000, &quot;bod&quot;: 180, &quot;vol&quot;: 320, &quot;q_was&quot;: 8, &quot;ras_ss&quot;: 6500}">Esponjamiento Filamentoso (SVI 240)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;sv30&quot;: 260, &quot;mlss&quot;: 4200, &quot;mlvss_ratio&quot;: 0.72, &quot;flow&quot;: 500, &quot;bod&quot;: 200, &quot;vol&quot;: 420, &quot;q_was&quot;: 10, &quot;ras_ss&quot;: 8500}">Aireación Extendida (SRT 20d)</button></div>
+      <form id="wt-calc-form" data-calc="svi_fm_srt" novalidate>
+        <fieldset class="calc-fs">
+          <legend>Ingrese datos de planta o examen</legend>
+          <div class="field-grid"><div class="field"><label for="f-sv30">SV30 (mL/L en probeta de 1 L)</label><input id="f-sv30" name="sv30" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="360" /><span class="hint">Volumen de lodo sedimentado a 30 min</span></div>
+<div class="field"><label for="f-mlss">Licor Mezclado MLSS (mg/L)</label><input id="f-mlss" name="mlss" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="3000" /><span class="hint">CAS típico: 2,500–4,000 mg/L</span></div>
+<div class="field"><label for="f-mlvss_ratio">Relación MLVSS / MLSS</label><input id="f-mlvss_ratio" name="mlvss_ratio" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.78" /><span class="hint">Típicamente 0.72–0.82</span></div>
+<div class="field"><label for="f-flow">Caudal Afluente Q (m³/d)</label><input id="f-flow" name="flow" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1000" /></div>
+<div class="field"><label for="f-bod">DBO₅ Afluente (mg/L)</label><input id="f-bod" name="bod" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="220" /></div>
+<div class="field"><label for="f-vol">Volumen del Reactor Biológico V (m³)</label><input id="f-vol" name="vol" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="280" /></div>
+<div class="field"><label for="f-q_was">Caudal de Purga de Lodos Q_WAS (m³/d)</label><input id="f-q_was" name="q_was" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="14" /></div>
+<div class="field"><label for="f-ras_ss">Sólidos en Purga/Recirculación WAS / RAS (mg/L)</label><input id="f-ras_ss" name="ras_ss" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="7500" /></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">Recalcular</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 Copiar Resumen</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 Resultado de Ingeniería y Diagnóstico</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Calculando…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 Observa esta física animada en vivo a 60fps</h3>
+      <p>Mueve controles deslizantes y observa la respuesta hidráulica y biológica en <strong>Lab #02: Ecosistema de Lodos Activados y Rescate en 60s</strong> — con Guía de Estudio gratis y App Android Offline.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/aerotank_ecosystem.html?lang=es">▶ Abrir Lab 60fps</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=es">⚡ CAD y BOQ Completo</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=es">📘 Guía de Estudio Gratis</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 Ejemplo Resuelto y Criterios de Diseño</h2>
+    <p>Con SV30 = 360 mL/L y MLSS = 3,000 mg/L, SVI = (360 × 1,000) / 3,000 = 120 mL/g (sedimentación saludable). Con Q = 1,000 m³/d, DBO₅ = 220 mg/L, V = 280 m³ y MLVSS = 2,340 mg/L: F/M = 220 / 655.2 = 0.34 kg DBO₅/kg MLVSS·d.</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">Criterios de Diseño de Referencia (Metcalf &amp; Eddy 5.ª ed. / WEF MOP 8 / US EPA / AWWA)</caption>
+        <thead><tr><th>Parámetro</th><th>Rango de Diseño</th><th>Nota de Ingeniería</th></tr></thead>
+        <tbody><tr><th>SVI Óptimo</th><td class="mono" data-label="Rango de Diseño">80 – 150 mL/g</td><td data-label="Nota de Ingeniería">Flóculos compactos, sobrenadante clarificado</td></tr>
+<tr><th>Esponjamiento Filamentoso</th><td class="mono" data-label="Rango de Diseño">&gt; 150 – 200 mL/g</td><td data-label="Nota de Ingeniería">Revisar bajo OD, baja F/M o déficit de N/P</td></tr>
+<tr><th>F/M en CAS Convencional</th><td class="mono" data-label="Rango de Diseño">0.20 – 0.40 d⁻¹</td><td data-label="Nota de Ingeniería">SRT 5–12 días, HRT 6–8 h</td></tr>
+<tr><th>SRT para Nitrificación / BNR</th><td class="mono" data-label="Rango de Diseño">10 – 20 days</td><td data-label="Nota de Ingeniería">Necesario para retener bacterias nitrificantes de crecimiento lento</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ Errores Comunes en Planta y Exámenes</h3>
+    <ul><li>Usar MLSS en lugar de MLVSS en el denominador de F/M reduce artificialmente la relación F/M calculada en ~20–25%.</li><li>Confundir el tiempo de retención hidráulica (HRT, horas que el agua permanece en el tanque) con la edad del lodo (SRT, días que las bacterias permanecen en el sistema mediante recirculación RAS).</li><li>Un SV30 alto por sí solo no demuestra esponjamiento (bulking): SV30 = 600 mL/L con MLSS = 6,000 mg/L equivale a SVI = 100 mL/g (¡lodo concentrado normal!).</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ Preguntas Frecuentes de Ingeniería</h2>
+    <details class="faq"><summary>¿Cuál es un buen valor de índice volumétrico de lodos (SVI) en lodos activados?</summary><p>Entre 80 y 150 mL/g. Por encima de 150 mL/g indica riesgo de esponjamiento filamentoso; por debajo de 70 mL/g indica lodo viejo y sobreoxidado (pin-floc) que deja un sobrenadante turbio.</p></details>
+<details class="faq"><summary>¿Cómo reducir la edad del lodo (SRT) cuando los MLSS suben demasiado?</summary><p>Aumenta el caudal de purga de lodos (Q_WAS) de forma gradual (no más de 10–15% por día) monitoreando el amonio efluente para no lavar las bacterias nitrificantes.</p></details>
+<details class="faq"><summary>¿Por qué la edad del lodo (SRT) puede ser de 12 días mientras el HRT es de solo 6 horas?</summary><p>Porque el clarificador secundario retiene las bacterias y las bombea de regreso al tanque de aireación mediante la recirculación (RAS), desacoplando la edad del lodo (SRT) del tiempo de retención hidráulica (HRT).</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 Calculadoras Relacionadas</h2>
+    <div class="related-grid"><a class="rel-link" href="../bod-cod-nutrient-ratio-100-5-1-calculator.html?lang=es">Calculadora Relación DBO₅:N:P (100:5:1), Dosificación de Urea/DAP y Relación DBO₅/DQO →</a>
+<a class="rel-link" href="clarifier-sor-weir-loading-slr-calculator.html">Calculadora de Clarificador Secundario: Carga Superficial (SOR), Vertedero (WOR) y Carga de Sólidos (SLR) →</a>
+<a class="rel-link" href="alkalinity-nitrification-714-calculator.html">Calculadora Regla 7.14 de Alcalinidad, Recuperación por Desnitrificación y Dosificación de Carbonato →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Calculadoras de Ingeniería de Acceso Abierto (30 Labs · 30 Calculadoras · 6 Idiomas)</span>
+    <span>
+      <a href="../../index.html?lang=es">30 Labs 60fps</a> ·
+      <a href="index.html">15 Calculadoras (ES)</a> ·
+      <a href="../index.html?lang=es">Todas las Calculadoras</a> ·
+      <a href="../../guides/es/index.html">Guías</a> ·
+      <a href="../../privacy.html">Privacidad</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=4"></script>
+</body>
+</html>

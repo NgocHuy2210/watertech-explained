@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Calculadora de Manning en Canal Abierto y Alcantarillado: Tirante Parcial, Velocidad y Autolimpieza | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/es/manning-open-channel-sewer-velocity-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/manning-open-channel-sewer-velocity-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/manning-open-channel-sewer-velocity-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/manning-open-channel-sewer-velocity-calculator.html" />
+  <meta name="description" content="Calcula el caudal en alcantarillado circular parcialmente lleno (Q), la velocidad de Manning (v), el radio hidráulico (Rh), el número de Froude y la autolimpieza (≥ 0.60 m/s) para prevenir septicidad y H₂S." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/es/manning-open-channel-sewer-velocity-calculator.html" />
+  <meta property="og:title" content="Calculadora de Manning en Canal Abierto y Alcantarillado: Tirante Parcial, Velocidad y Autolimpieza | WaterTech Explained" />
+  <meta property="og:description" content="Calcula el caudal en alcantarillado circular parcialmente lleno (Q), la velocidad de Manning (v), el radio hidráulico (Rh), el número de Froude y la autolimpieza (≥ 0.60 m/s) para prevenir septicidad y H₂S." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Calculadora de Manning en Canal Abierto y Alcantarillado: Tirante Parcial, Velocidad y Autolimpieza | WaterTech Explained" />
+  <meta name="twitter:description" content="Calcula el caudal en alcantarillado circular parcialmente lleno (Q), la velocidad de Manning (v), el radio hidráulico (Rh), el número de Froude y la autolimpieza (≥ 0.60 m/s) para prevenir septicidad y H₂S." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=4" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "es", "name": "Calculadora de Manning en Canal Abierto y Alcantarillado: Tirante Parcial, Velocidad y Autolimpieza", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/es/manning-open-channel-sewer-velocity-calculator.html", "description": "Calcula el caudal en alcantarillado circular parcialmente lleno (Q), la velocidad de Manning (v), el radio hidráulico (Rh), el número de Froude y la autolimpieza (≥ 0.60 m/s) para prevenir septicidad y H₂S.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Calculadoras en Español", "item": "https://watertechexplained.tech/tools/es/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de Manning en Canal Abierto y Alcantarillado: Tirante Parcial, Velocidad y Autolimpieza", "item": "https://watertechexplained.tech/tools/es/manning-open-channel-sewer-velocity-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "es", "mainEntity": [{"@type": "Question", "name": "¿Por qué un colector circular conduce MÁS agua al 94% lleno que al 100% lleno?", "acceptedAnswer": {"@type": "Answer", "text": "Cerca de la clave del círculo, cerrar el último 6% de tirante incrementa bruscamente el perímetro mojado (fricción de pared) mientras agrega casi cero área hidráulica, reduciendo ligeramente el radio hidráulico Rh."}}, {"@type": "Question", "name": "¿Cuál es la pendiente mínima para un colector sanitario DN200 (8 pulgadas)?", "acceptedAnswer": {"@type": "Answer", "text": "Típicamente 0.40% a 0.50% (regla 1/D en métrico: 1/200 = 0.5%) para mantener una velocidad de autolimpieza ≥ 0.60 m/s al caudal de diseño."}}, {"@type": "Question", "name": "¿Cómo mejoran los colectores ovoides la velocidad a bajos caudales?", "acceptedAnswer": {"@type": "Answer", "text": "Su fondo estrecho en forma de V concentra los caudales mínimos de las 3 AM en un radio hidráulico más profundo, sosteniendo la velocidad sobre 0.60 m/s sin requerir excavaciones más profundas."}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="es" data-static-lang="es" data-copied-msg="✓ ¡Resumen copiado!" data-i18n-prefix="../i18n/" data-tool-slug="manning-open-channel-sewer-velocity-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=es">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 15 Calculadoras (ES)</a>
+      <a class="tb-pill" href="../../guides/es/index.html">📘 29 Guías Técnicas</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=es">🎓 Guía de Estudio Gratis</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 Tema</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=es">⚡ Diseñador de Procesos</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=es">Inicio</a> <span aria-hidden="true">/</span>
+    <a href="index.html">Calculadoras (ES)</a> <span aria-hidden="true">/</span>
+    <span>HIDRÁULICA DE ALCANTARILLADO POR GRAVEDAD</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● CALCULADORA GRATUITA · HIDRÁULICA DE ALCANTARILLADO POR GRAVEDAD</div>
+    <h1>Calculadora de Manning en Canal Abierto y Alcantarillado: Tirante Parcial, Velocidad y Autolimpieza</h1>
+    <p class="hero-sub">Calcula el caudal en alcantarillado circular parcialmente lleno (Q), la velocidad de Manning (v), el radio hidráulico (Rh), el número de Froude y la autolimpieza (≥ 0.60 m/s) para prevenir septicidad y H₂S.</p>
+    <div class="formula-banner">v = (1/n) · Rh^(2/3) · S^(1/2)  |  Q = A · v  |  Self-Cleansing v ≥ 0.60 m/s (2.0 ft/s)</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Calculadora">
+    <div class="panel">
+      <h2>⚙️ Parámetros de Diseño y Escenarios Rápidos</h2>
+      <div class="preset-row" role="group" aria-label="Escenarios"><button type="button" class="preset-btn active" data-preset="{&quot;diam_mm&quot;: 300, &quot;slope_pct&quot;: 0.5, &quot;n_manning&quot;: 0.013, &quot;fill_pct&quot;: 50}">Colector DN300 (0.5% · 50% Llenado)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;diam_mm&quot;: 400, &quot;slope_pct&quot;: 0.25, &quot;n_manning&quot;: 0.013, &quot;fill_pct&quot;: 15}">Trampa Azolve 3 AM (15% Llenado)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;diam_mm&quot;: 600, &quot;slope_pct&quot;: 0.35, &quot;n_manning&quot;: 0.012, &quot;fill_pct&quot;: 93}">Capacidad Máxima Pico (93% Llenado)</button></div>
+      <form id="wt-calc-form" data-calc="manning_sewer" novalidate>
+        <fieldset class="calc-fs">
+          <legend>Ingrese datos de planta o examen</legend>
+          <div class="field-grid"><div class="field"><label for="f-diam_mm">Diámetro Interno de Tubería D (mm)</label><input id="f-diam_mm" name="diam_mm" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="300" /></div>
+<div class="field"><label for="f-slope_pct">Pendiente de Plantilla S (%)</label><input id="f-slope_pct" name="slope_pct" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.5" /><span class="hint">0.5% = 0.005 m/m (5 mm/m)</span></div>
+<div class="field"><label for="f-n_manning">Coeficiente de Rugosidad de Manning n</label><input id="f-n_manning" name="n_manning" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.013" /><span class="hint">PVC/HDPE: 0.010–0.011 · Concreto: 0.013</span></div>
+<div class="field"><label for="f-fill_pct">Relación de Tirante y/D (%)</label><input id="f-fill_pct" name="fill_pct" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="50" /><span class="hint">¡El caudal máximo por gravedad ocurre al 93.8% de llenado!</span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">Recalcular</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 Copiar Resumen</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 Resultado de Ingeniería y Diagnóstico</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Calculando…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 Observa esta física animada en vivo a 60fps</h3>
+      <p>Mueve controles deslizantes y observa la respuesta hidráulica y biológica en <strong>Lab #19: Colector Ovoide vs. Circular a Sección Parcial</strong> — con Guía de Estudio gratis y App Android Offline.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/egg_sewer_hydraulics.html?lang=es">▶ Abrir Lab 60fps</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=es">⚡ CAD y BOQ Completo</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=es">📘 Guía de Estudio Gratis</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 Ejemplo Resuelto y Criterios de Diseño</h2>
+    <p>Un colector de concreto DN300 (n = 0.013) instalado con pendiente de 0.50% trabajando a medio tubo (y/D = 50%) conduce 34.4 L/s (2,970 m³/d) a 0.97 m/s — con holgura sobre la velocidad de autolimpieza de 0.60 m/s. Al 15% de llenado nocturno, la velocidad cae a 0.50 m/s y la arena sedimenta.</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">Criterios de Diseño de Referencia (Metcalf &amp; Eddy 5.ª ed. / WEF MOP 8 / US EPA / AWWA)</caption>
+        <thead><tr><th>Parámetro</th><th>Rango de Diseño</th><th>Nota de Ingeniería</th></tr></thead>
+        <tbody><tr><th>Velocidad Mínima de Autolimpieza</th><td class="mono" data-label="Rango de Diseño">≥ 0.60 – 0.70 m/s (2.0 ft/s)</td><td data-label="Nota de Ingeniería">Evita sedimentación de arenas orgánicas y septicidad por H₂S</td></tr>
+<tr><th>Velocidad Máxima de Erosión en Concreto</th><td class="mono" data-label="Rango de Diseño">≤ 3.0 – 4.0 m/s</td><td data-label="Nota de Ingeniería">Velocidades mayores desprenden H₂S y desgastan la solera</td></tr>
+<tr><th>Relación de Tirante Pico de Diseño</th><td class="mono" data-label="Rango de Diseño">50% – 75% (max 80%)</td><td data-label="Nota de Ingeniería">Reserva cámara de aire para ventilación y picos</td></tr>
+<tr><th>Valores de Manning n</th><td class="mono" data-label="Rango de Diseño">HDPE 0.011 · Concrete 0.013</td><td data-label="Nota de Ingeniería">Metal corrugado: 0.022–0.024</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ Errores Comunes en Planta y Exámenes</h3>
+    <ul><li>Suponer que la descarga máxima ocurre a tubo 100% lleno: la capacidad máxima por gravedad ocurre a y/D = 93.8% (~107.6% del caudal a sección llena) porque tocar la clave añade perímetro mojado de fricción sin apenas aportar área.</li><li>Sobredimensionar colectores &#x27;por seguridad&#x27; reduce el tirante y/D en tiempo seco, bajando la velocidad por debajo de 0.60 m/s y convirtiendo el colector en un generador séptico de gas H₂S.</li><li>Confundir pendiente en porcentaje (0.5%) con pendiente decimal (0.005 m/m) — ¡introduce un error de factor 10 en la velocidad!</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ Preguntas Frecuentes de Ingeniería</h2>
+    <details class="faq"><summary>¿Por qué un colector circular conduce MÁS agua al 94% lleno que al 100% lleno?</summary><p>Cerca de la clave del círculo, cerrar el último 6% de tirante incrementa bruscamente el perímetro mojado (fricción de pared) mientras agrega casi cero área hidráulica, reduciendo ligeramente el radio hidráulico Rh.</p></details>
+<details class="faq"><summary>¿Cuál es la pendiente mínima para un colector sanitario DN200 (8 pulgadas)?</summary><p>Típicamente 0.40% a 0.50% (regla 1/D en métrico: 1/200 = 0.5%) para mantener una velocidad de autolimpieza ≥ 0.60 m/s al caudal de diseño.</p></details>
+<details class="faq"><summary>¿Cómo mejoran los colectores ovoides la velocidad a bajos caudales?</summary><p>Su fondo estrecho en forma de V concentra los caudales mínimos de las 3 AM en un radio hidráulico más profundo, sosteniendo la velocidad sobre 0.60 m/s sin requerir excavaciones más profundas.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 Calculadoras Relacionadas</h2>
+    <div class="related-grid"><a class="rel-link" href="../pipe-volume-0785d2-head-pressure-calculator.html?lang=es">Calculadora de Área de Tubería (0.785 D²), Volumen, Velocidad y Carga Hidrostática (2.31 ft/PSI · 10.2 m/bar) →</a>
+<a class="rel-link" href="../h2s-odor-control-scrubber-carbon-calculator.html?lang=es">Calculadora de Control de Olores H₂S: Vida de Carbón Activado, EBCT y Lavador Químico (Scrubber) →</a>
+<a class="rel-link" href="../grit-chamber-vortex-stokes-settling-calculator.html?lang=es">Calculadora de Desarenador: Velocidad de Sedimentación de Stokes, Diámetro Vórtice y Carga Superficial →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Calculadoras de Ingeniería de Acceso Abierto (30 Labs · 30 Calculadoras · 6 Idiomas)</span>
+    <span>
+      <a href="../../index.html?lang=es">30 Labs 60fps</a> ·
+      <a href="index.html">15 Calculadoras (ES)</a> ·
+      <a href="../index.html?lang=es">Todas las Calculadoras</a> ·
+      <a href="../../guides/es/index.html">Guías</a> ·
+      <a href="../../privacy.html">Privacidad</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=4"></script>
+</body>
+</html>

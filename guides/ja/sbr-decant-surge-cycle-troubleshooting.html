@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>SBRサイクル＆2.1倍デカント急増トラブル対策：高TSS流出と消毒不良の防止 | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/guides/ja/sbr-decant-surge-cycle-troubleshooting.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/guides/sbr-decant-surge-cycle-troubleshooting.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/guides/es/sbr-decant-surge-cycle-troubleshooting.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/guides/ja/sbr-decant-surge-cycle-troubleshooting.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/guides/zh/sbr-decant-surge-cycle-troubleshooting.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/guides/ar/sbr-decant-surge-cycle-troubleshooting.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/guides/sbr-decant-surge-cycle-troubleshooting.html" />
+  <meta name="description" content="SBRの4工程（流入・反応・沈殿・排出）を徹底解説。回分式活性汚泥法（SBR）デカンター排出時の2–3倍ピーク流量が後段消毒CT不足や渦巻き汚泥吸引を引き起こす原因と対策を示します。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/guides/ja/sbr-decant-surge-cycle-troubleshooting.html" />
+  <meta property="og:title" content="SBRサイクル＆2.1倍デカント急増トラブル対策：高TSS流出と消毒不良の防止 | WaterTech Explained" />
+  <meta property="og:description" content="SBRの4工程（流入・反応・沈殿・排出）を徹底解説。回分式活性汚泥法（SBR）デカンター排出時の2–3倍ピーク流量が後段消毒CT不足や渦巻き汚泥吸引を引き起こす原因と対策を示します。" />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SBRサイクル＆2.1倍デカント急増トラブル対策：高TSS流出と消毒不良の防止 | WaterTech Explained" />
+  <meta name="twitter:description" content="SBRの4工程（流入・反応・沈殿・排出）を徹底解説。回分式活性汚泥法（SBR）デカンター排出時の2–3倍ピーク流量が後段消毒CT不足や渦巻き汚泥吸引を引き起こす原因と対策を示します。" />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../../tools/calc_common.css?v=4" />
+  <link rel="stylesheet" href="../guides_common.css?v=4" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "inLanguage": "ja", "name": "SBRサイクル＆2.1倍デカント急増トラブル対策：高TSS流出と消毒不良の防止", "description": "SBRの4工程（流入・反応・沈殿・排出）を徹底解説。回分式活性汚泥法（SBR）デカンター排出時の2–3倍ピーク流量が後段消毒CT不足や渦巻き汚泥吸引を引き起こす原因と対策を示します。", "url": "https://watertechexplained.tech/guides/ja/sbr-decant-surge-cycle-troubleshooting.html", "step": [{"@type": "HowToStep", "position": 1, "name": "後段設備の設計流量を平均流量（Q_avg）ではなく排出ピーク（Q_decant）で確認する", "text": "日流入量の25%を45分間の排出工程で放流するSBRでは、瞬間流量がQ_avgの2.1–3.2倍に達します。塩素混和池、UV水路、流出管路は必ずQ_decant基準で設計するか、SBR後段に放流調整槽を設置してください。"}, {"@type": "HowToStep", "position": 2, "name": "デカンターと汚泥界面の最小クリアランス（余裕高）を確認する", "text": "45–60分間の沈殿工程終了時に沈殿汚泥界面高さを実測します。渦流による固形物吸引を防ぐため、最低デカンター越流堰標高と汚泥界面上面の間に常に≥ 0.6–1.0 mの清澄水バッファを確保します。"}, {"@type": "HowToStep", "position": 3, "name": "無酸素流入（Anoxic Fill）を自然セレクターおよび脱窒に活用する", "text": "流入工程の前半30–50%を攪拌機ON・ブロワOFF（無酸素流入）で運転します。これにより前サイクルの硝酸を消費し、3.57のアルカリ度を回収するとともに糸状性バルキングを自然に抑制できます。"}, {"@type": "HowToStep", "position": 4, "name": "PLC電動弁およびデカンター水位計を点検する", "text": "電動空気弁の固着や超音波水位計のドリフトが起きると、曝気と排出が同時に作動して反応タンク混合液がそのまま処理水側へ流出してしまいます！"}, {"@type": "HowToStep", "position": 5, "name": "雨天・ピーク流入時のサイクル時間制御を設定する", "text": "高流入時に緊急越流を起こさないよう、PLCの雨天モードで沈殿工程（≥ 45分）を確実に維持しながら待機（Idle）・反応工程を安全に短縮する制御を組み込みます。"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "日本語ガイド", "item": "https://watertechexplained.tech/guides/ja/"}, {"@type": "ListItem", "position": 3, "name": "SBRサイクル＆2.1倍デカント急増トラブル対策：高TSS流出と消毒不良の防止", "item": "https://watertechexplained.tech/guides/ja/sbr-decant-surge-cycle-troubleshooting.html"}]}, {"@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "大型の流量調整槽なしで連続流入を処理するには何槽のSBRが必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "最低2槽（2,000 m³/d超の処理場では理想的には3–4槽）とし、他槽が沈殿・排出している間に常に1槽が流入工程となるよう位相をずらして運転します。"}}, {"@type": "Question", "name": "安全なデカンター越流堰負荷の目安はどのくらいですか？", "acceptedAnswer": {"@type": "Answer", "text": "汚泥界面への渦巻き吸引を防ぐため、フロート式デカンターの越流堰負荷は堰長1 mあたり15–25 m³/h未満に抑えてください。"}}, {"@type": "Question", "name": "SBRには独立した最終沈殿池や返送汚泥（RAS）ポンプが必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。静置沈殿工程で反応タンク内自体が固液分離を担うため、標準活性汚泥法（CAS）と比較してコンクリート設置面積を約15–25%削減できます。"}}]}]}</script>
+</head>
+<body class="guides-page guides-detail" data-default-lang="ja" data-static-lang="ja" data-chk-tpl="{done} / {total} 項目を確認済み" data-i18n-prefix="../i18n/" data-guide-slug="sbr-decant-surge-cycle-troubleshooting">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=ja">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 日本語ガイド15選</a>
+      <a class="tb-pill" href="../../tools/index.html?lang=ja">🧮 30種の計算ツール</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=ja">📘 無料学習パック</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 テーマ</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=ja">⚡ プロセス設計ビルダー</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=ja">ホーム</a> <span aria-hidden="true">/</span>
+    <a href="index.html">日本語ガイド</a> <span aria-hidden="true">/</span>
+    <span>回分式活性汚泥法（SBR）</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● 実務エンジニアリング・プレイブック · 回分式活性汚泥法（SBR）</div>
+    <h1>SBRサイクル＆2.1倍デカント急増トラブル対策：高TSS流出と消毒不良の防止</h1>
+    <p class="hero-sub">SBRの4工程（流入・反応・沈殿・排出）を徹底解説。回分式活性汚泥法（SBR）デカンター排出時の2–3倍ピーク流量が後段消毒CT不足や渦巻き汚泥吸引を引き起こす原因と対策を示します。</p>
+    <div class="guide-kpi-grid"><div class="guide-kpi"><div class="guide-kpi-lbl">排出ピーク倍率</div><div class="guide-kpi-val">2.0 – 3.0× Q_avg</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">沈殿工程時間</div><div class="guide-kpi-val">45 – 60 min</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">界面余裕高</div><div class="guide-kpi-val">≥ 0.6 – 1.0 m</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">1サイクル時間</div><div class="guide-kpi-val">4 – 6 h / cycle</div></div></div>
+    <nav class="guide-toc" aria-label="セクション移動">
+      <a href="#sec-checklist">✅ 5段階チェックリスト</a>
+      <a href="#sec-matrix">🔎 診断マトリクス</a>
+      <a href="#sec-case">📋 実処理場の事例</a>
+      <a href="#sec-faq">❓ 現場・試験FAQ</a>
+      <a href="../../simulations/sbr_cycle_lab.html?lang=ja">▶ 60fpsラボを起動</a>
+    </nav>
+  </section>
+
+  <section class="content-section" id="sec-checklist">
+    <div class="checklist-head">
+      <h2 style="margin:0;">✅ 現場対応 5段階インタラクティブ診断チェックリスト</h2>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span id="guide-chk-count" style="font:700 12.5px var(--mono);color:var(--ok);">0 / 5</span>
+        <button type="button" class="btn-sec" id="guide-chk-reset" style="min-height:36px;padding:5px 11px;font-size:12px;">↺ リセット</button>
+      </div>
+    </div>
+    <progress class="guide-prog" id="guide-chk-prog" max="5" value="0" aria-label="チェックリスト進捗"></progress>
+    <div class="step-list"><label class="step-item" for="step-1">
+  <input class="step-chk" type="checkbox" id="step-1" />
+  <div>
+    <div class="step-title"><span class="step-num">1</span><span>後段設備の設計流量を平均流量（Q_avg）ではなく排出ピーク（Q_decant）で確認する</span></div>
+    <p class="step-desc">日流入量の25%を45分間の排出工程で放流するSBRでは、瞬間流量がQ_avgの2.1–3.2倍に達します。塩素混和池、UV水路、流出管路は必ずQ_decant基準で設計するか、SBR後段に放流調整槽を設置してください。</p>
+  </div>
+</label>
+<label class="step-item" for="step-2">
+  <input class="step-chk" type="checkbox" id="step-2" />
+  <div>
+    <div class="step-title"><span class="step-num">2</span><span>デカンターと汚泥界面の最小クリアランス（余裕高）を確認する</span></div>
+    <p class="step-desc">45–60分間の沈殿工程終了時に沈殿汚泥界面高さを実測します。渦流による固形物吸引を防ぐため、最低デカンター越流堰標高と汚泥界面上面の間に常に≥ 0.6–1.0 mの清澄水バッファを確保します。</p>
+  </div>
+</label>
+<label class="step-item" for="step-3">
+  <input class="step-chk" type="checkbox" id="step-3" />
+  <div>
+    <div class="step-title"><span class="step-num">3</span><span>無酸素流入（Anoxic Fill）を自然セレクターおよび脱窒に活用する</span></div>
+    <p class="step-desc">流入工程の前半30–50%を攪拌機ON・ブロワOFF（無酸素流入）で運転します。これにより前サイクルの硝酸を消費し、3.57のアルカリ度を回収するとともに糸状性バルキングを自然に抑制できます。</p>
+  </div>
+</label>
+<label class="step-item" for="step-4">
+  <input class="step-chk" type="checkbox" id="step-4" />
+  <div>
+    <div class="step-title"><span class="step-num">4</span><span>PLC電動弁およびデカンター水位計を点検する</span></div>
+    <p class="step-desc">電動空気弁の固着や超音波水位計のドリフトが起きると、曝気と排出が同時に作動して反応タンク混合液がそのまま処理水側へ流出してしまいます！</p>
+  </div>
+</label>
+<label class="step-item" for="step-5">
+  <input class="step-chk" type="checkbox" id="step-5" />
+  <div>
+    <div class="step-title"><span class="step-num">5</span><span>雨天・ピーク流入時のサイクル時間制御を設定する</span></div>
+    <p class="step-desc">高流入時に緊急越流を起こさないよう、PLCの雨天モードで沈殿工程（≥ 45分）を確実に維持しながら待機（Idle）・反応工程を安全に短縮する制御を組み込みます。</p>
+  </div>
+</label></div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 この障害モードを60fpsで再現し、設計計算を検証</h3>
+      <p>「<strong>ラボ #29：SBR 5工程回分式活性汚泥法＆デカンターラボ</strong>」で現象の物理メカニズムをリアルタイムにシミュレーションし、「<strong>SBRサイクル・デカンター容量設計計算ツール</strong>」で処理場の運転数値を検証できます — 完全無料・登録不要。</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/sbr_cycle_lab.html?lang=ja">▶ 60fpsラボを開く</a>
+      <a class="cta-btn gold" href="../../tools/sbr-cycle-decanter-sizing-calculator.html?lang=ja">🧮 計算ツールを開く</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=ja">📘 無料学習パック</a>
+    </div>
+  </section>
+
+  <section class="content-section" id="sec-matrix">
+    <h2>🔎 症状 → 根本原因 → 対策 クイック診断マトリクス</h2>
+    <div tabindex="0" role="region" aria-labelledby="diag-mat-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="diag-mat-cap">現場トラブル診断マトリクス（検証済み設計・運転基準）</caption>
+        <thead><tr><th>確認される症状</th><th>主な根本原因</th><th>検証済みの対策・処置</th></tr></thead>
+        <tbody><tr><th>排出工程時のみ処理水大腸菌群が基準超過</th><td data-label="根本原因">塩素混和池をQ_decantではなくQ_avgで設計</td><td data-label="現場での対策">SBR後段に放流調整槽を追加、または流量比例塩素注入を実施</td></tr>
+<tr><th>排出工程の最後の10分間でTSSが急上昇</th><td data-label="根本原因">汚泥界面が最低水位（BWL）に近すぎる</td><td data-label="現場での対策">WASを増量してMLSSを下げ、BWLを0.2–0.3 m引き上げる</td></tr>
+<tr><th>処理水NO₃⁻-Nが高い（&gt; 15 mg/L）</th><td data-label="根本原因">流入工程全体で連続曝気している</td><td data-label="現場での対策">流入工程の最初の45分間を非曝気の無酸素流入へ切替</td></tr>
+<tr><th>沈殿工程中に汚泥が浮上する</th><td data-label="根本原因">60分の沈殿時間中に池内で脱窒が進行</td><td data-label="現場での対策">沈殿時間を45分へ短縮し、無酸素流入での脱窒を強化</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3 id="sec-case">📋 実処理場での解決事例</h3>
+    <div class="case-callout">処理能力5,000 m³/dの工業団地SBR処理場（2槽・4時間サイクル・排出45分）では、Q_avg = 208 m³/hに対して瞬間排出流量Q_decantが444 m³/h（2.13× Q_avg）に達していました。105 m³の塩素混和池は排出時の公称水理学的滞留時間（HRT）がわずか14分しかなく、大腸菌群の基準超過が発生。SBR後段に180 m³の放流調整槽を追加して流出を210 m³/hへ平滑化した結果、UV・塩素設備の設備投資（CAPEX）も38%削減できました。</div>
+
+    <h3>⚠️ 現場運転・設計で避けるべき重大な落とし穴</h3>
+    <ul><li>後段の消毒設備、砂ろ過、UV装置をQ_decantではなく日平均流量Q_avgで設計すること — SBR設計審査で最も多い却下理由です！</li><li>上流の流量調整槽なしで1槽のみのSBRを運転すること（沈殿・排出工程中に連続流入する下水の行き場がなくなります！）。</li></ul>
+  </section>
+
+  <section class="content-section" id="sec-faq">
+    <h2>❓ よくある現場・試験の質問（FAQ）</h2>
+    <details class="faq"><summary>大型の流量調整槽なしで連続流入を処理するには何槽のSBRが必要ですか？</summary><p>最低2槽（2,000 m³/d超の処理場では理想的には3–4槽）とし、他槽が沈殿・排出している間に常に1槽が流入工程となるよう位相をずらして運転します。</p></details>
+<details class="faq"><summary>安全なデカンター越流堰負荷の目安はどのくらいですか？</summary><p>汚泥界面への渦巻き吸引を防ぐため、フロート式デカンターの越流堰負荷は堰長1 mあたり15–25 m³/h未満に抑えてください。</p></details>
+<details class="faq"><summary>SBRには独立した最終沈殿池や返送汚泥（RAS）ポンプが必要ですか？</summary><p>いいえ。静置沈殿工程で反応タンク内自体が固液分離を担うため、標準活性汚泥法（CAS）と比較してコンクリート設置面積を約15–25%削減できます。</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 関連するトラブルシューティング・ガイド</h2>
+    <div class="related-grid"><a class="rel-link" href="../chlorine-contact-tank-short-circuiting-t10-ct.html?lang=ja">塩素混和池の短絡流対策：バッフル係数（BF）、T₁₀および大腸菌群不適合の解消 →</a>
+<a class="rel-link" href="fix-rising-sludge-denitrification-clarifier.html">最終沈殿池における脱窒による汚泥浮上（N₂ガス浮上）の防止方法 →</a>
+<a class="rel-link" href="../retrofitting-existing-wwtp-capacity-upgrade-case-study.html?lang=ja">設計事例：新規用地なしで既設処理場の能力を3倍化する改修（MBBR＋60°傾斜板＋調整槽） →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · オープンアクセス下水・排水処理エンジニアリングガイド（30ラボ・30計算ツール・29ガイド）</span>
+    <span>
+      <a href="../../index.html?lang=ja">30ラボ ホーム</a> ·
+      <a href="index.html">15ガイド (JA)</a> ·
+      <a href="../index.html?lang=ja">全ガイド一覧</a> ·
+      <a href="../../tools/index.html?lang=ja">設計計算ツール</a> ·
+      <a href="../../privacy.html">プライバシー</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../guide_ui.js?v=4"></script>
+</body>
+</html>

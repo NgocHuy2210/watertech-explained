@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Calculadora de Recuperación en Ósmosis Inversa (RO), Flujo (LMH/GFD), Rechazo de Sales e Índice LSI | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/es/ro-recovery-flux-lsi-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/ro-recovery-flux-lsi-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/ro-recovery-flux-lsi-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/ro-recovery-flux-lsi-calculator.html" />
+  <meta name="description" content="Calcula el porcentaje de recuperación de ósmosis inversa (RO), el factor de concentración (CF), el flujo de membrana (LMH y GFD), el rechazo de sales (%) y el riesgo de incrustación mediante el índice de Langelier (LSI) en alimentación y salmuera." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/es/ro-recovery-flux-lsi-calculator.html" />
+  <meta property="og:title" content="Calculadora de Recuperación en Ósmosis Inversa (RO), Flujo (LMH/GFD), Rechazo de Sales e Índice LSI | WaterTech Explained" />
+  <meta property="og:description" content="Calcula el porcentaje de recuperación de ósmosis inversa (RO), el factor de concentración (CF), el flujo de membrana (LMH y GFD), el rechazo de sales (%) y el riesgo de incrustación mediante el índice de Langelier (LSI) en alimentación y salmuera." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Calculadora de Recuperación en Ósmosis Inversa (RO), Flujo (LMH/GFD), Rechazo de Sales e Índice LSI | WaterTech Explained" />
+  <meta name="twitter:description" content="Calcula el porcentaje de recuperación de ósmosis inversa (RO), el factor de concentración (CF), el flujo de membrana (LMH y GFD), el rechazo de sales (%) y el riesgo de incrustación mediante el índice de Langelier (LSI) en alimentación y salmuera." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=4" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "es", "name": "Calculadora de Recuperación en Ósmosis Inversa (RO), Flujo (LMH/GFD), Rechazo de Sales e Índice LSI", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/es/ro-recovery-flux-lsi-calculator.html", "description": "Calcula el porcentaje de recuperación de ósmosis inversa (RO), el factor de concentración (CF), el flujo de membrana (LMH y GFD), el rechazo de sales (%) y el riesgo de incrustación mediante el índice de Langelier (LSI) en alimentación y salmuera.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Calculadoras en Español", "item": "https://watertechexplained.tech/tools/es/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de Recuperación en Ósmosis Inversa (RO), Flujo (LMH/GFD), Rechazo de Sales e Índice LSI", "item": "https://watertechexplained.tech/tools/es/ro-recovery-flux-lsi-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "es", "mainEntity": [{"@type": "Question", "name": "¿Qué significa un índice de Langelier (LSI) positivo frente a uno negativo?", "acceptedAnswer": {"@type": "Answer", "text": "LSI > 0 indica agua sobresaturada de carbonato de calcio con tendencia a la incrustación; LSI < 0 indica agua subsaturada y corrosiva para tuberías metálicas y de concreto."}}, {"@type": "Question", "name": "¿Cuántas membranas RO 8040 necesito para 30 m³/h?", "acceptedAnswer": {"@type": "Answer", "text": "Cada elemento 8040 aporta ~37.2 m² (400 ft²). A un flujo seguro de reúso de 18 LMH necesitas 30,000 / 18 = 1,667 m² → ~45 elementos (p. ej., arreglo 2:1 de tubos de presión de 6 elementos)."}}, {"@type": "Question", "name": "¿Cómo afecta la recuperación a la concentración de salmuera?", "acceptedAnswer": {"@type": "Answer", "text": "De forma no lineal según CF = 1 / (1 − R): saltar de 75% a 90% de recuperación dispara las sales de la salmuera de 4× a 10×."}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="es" data-static-lang="es" data-copied-msg="✓ ¡Resumen copiado!" data-i18n-prefix="../i18n/" data-tool-slug="ro-recovery-flux-lsi-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=es">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 15 Calculadoras (ES)</a>
+      <a class="tb-pill" href="../../guides/es/index.html">📘 29 Guías Técnicas</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=es">🎓 Guía de Estudio Gratis</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 Tema</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=es">⚡ Diseñador de Procesos</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=es">Inicio</a> <span aria-hidden="true">/</span>
+    <a href="index.html">Calculadoras (ES)</a> <span aria-hidden="true">/</span>
+    <span>MEMBRANAS Y REÚSO DE AGUA</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● CALCULADORA GRATUITA · MEMBRANAS Y REÚSO DE AGUA</div>
+    <h1>Calculadora de Recuperación en Ósmosis Inversa (RO), Flujo (LMH/GFD), Rechazo de Sales e Índice LSI</h1>
+    <p class="hero-sub">Calcula el porcentaje de recuperación de ósmosis inversa (RO), el factor de concentración (CF), el flujo de membrana (LMH y GFD), el rechazo de sales (%) y el riesgo de incrustación mediante el índice de Langelier (LSI) en alimentación y salmuera.</p>
+    <div class="formula-banner">Recovery = Q_p / Q_f  |  CF = 1 / (1 − R)  |  Flux (LMH) = Q_p(L/h) / A(m²)  |  LSI = pH − pHs</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Calculadora">
+    <div class="panel">
+      <h2>⚙️ Parámetros de Diseño y Escenarios Rápidos</h2>
+      <div class="preset-row" role="group" aria-label="Escenarios"><button type="button" class="preset-btn active" data-preset="{&quot;q_feed&quot;: 40, &quot;q_perm&quot;: 30, &quot;area&quot;: 1660, &quot;tds_feed&quot;: 1200, &quot;tds_perm&quot;: 25, &quot;ph&quot;: 7.2, &quot;ca_hard&quot;: 140, &quot;alk&quot;: 110, &quot;temp&quot;: 25}">RO Reúso NEWater (75% · 18 LMH)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;q_feed&quot;: 40, &quot;q_perm&quot;: 35.2, &quot;area&quot;: 1200, &quot;tds_feed&quot;: 2500, &quot;tds_perm&quot;: 70, &quot;ph&quot;: 8.0, &quot;ca_hard&quot;: 280, &quot;alk&quot;: 220, &quot;temp&quot;: 28}">¡Alerta Incrustación al 88%!</button>
+<button type="button" class="preset-btn" data-preset="{&quot;q_feed&quot;: 50, &quot;q_perm&quot;: 40, &quot;area&quot;: 2200, &quot;tds_feed&quot;: 3500, &quot;tds_perm&quot;: 60, &quot;ph&quot;: 7.5, &quot;ca_hard&quot;: 200, &quot;alk&quot;: 150, &quot;temp&quot;: 25}">RO Agua Salobre (80% Rec.)</button></div>
+      <form id="wt-calc-form" data-calc="ro_flux_lsi" novalidate>
+        <fieldset class="calc-fs">
+          <legend>Ingrese datos de planta o examen</legend>
+          <div class="field-grid"><div class="field"><label for="f-q_feed">Caudal de Alimentación RO Q_feed (m³/h)</label><input id="f-q_feed" name="q_feed" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="40" /></div>
+<div class="field"><label for="f-q_perm">Caudal de Permeado Q_perm (m³/h)</label><input id="f-q_perm" name="q_perm" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="30" /></div>
+<div class="field"><label for="f-area">Área Total de Membrana (m²)</label><input id="f-area" name="area" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1660" /><span class="hint">1 elemento 8040 ≈ 37.2 m² (400 ft²)</span></div>
+<div class="field"><label for="f-tds_feed">TDS en Alimentación (mg/L)</label><input id="f-tds_feed" name="tds_feed" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="1200" /></div>
+<div class="field"><label for="f-tds_perm">TDS en Permeado (mg/L)</label><input id="f-tds_perm" name="tds_perm" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="25" /></div>
+<div class="field"><label for="f-ph">pH del Agua de Alimentación</label><input id="f-ph" name="ph" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="7.5" /></div>
+<div class="field"><label for="f-ca_hard">Dureza Cálcica (mg/L como CaCO₃)</label><input id="f-ca_hard" name="ca_hard" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="180" /></div>
+<div class="field"><label for="f-alk">Alcalinidad Total (mg/L como CaCO₃)</label><input id="f-alk" name="alk" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="140" /></div>
+<div class="field"><label for="f-temp">Temperatura del Agua (°C)</label><input id="f-temp" name="temp" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="25" /></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">Recalcular</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 Copiar Resumen</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 Resultado de Ingeniería y Diagnóstico</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Calculando…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 Observa esta física animada en vivo a 60fps</h3>
+      <p>Mueve controles deslizantes y observa la respuesta hidráulica y biológica en <strong>Lab #08: Reúso con Ósmosis Inversa (RO) Multibarrera e Incrustación</strong> — con Guía de Estudio gratis y App Android Offline.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/ro_membrane_scaling_lab.html?lang=es">▶ Abrir Lab 60fps</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=es">⚡ CAD y BOQ Completo</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=es">📘 Guía de Estudio Gratis</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 Ejemplo Resuelto y Criterios de Diseño</h2>
+    <p>Al 75% de recuperación (30 m³/h de permeado desde 40 m³/h de alimentación), el factor de concentración es CF = 1 / (1 − 0.75) = 4.0×, ¡cuadruplicando los TDS en la salmuera! En 45 elementos 8040 (1,674 m²), el flujo (LMH) promedio es 17.9 LMH (10.5 GFD) — ideal para reúso de agua residual.</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">Criterios de Diseño de Referencia (Metcalf &amp; Eddy 5.ª ed. / WEF MOP 8 / US EPA / AWWA)</caption>
+        <thead><tr><th>Parámetro</th><th>Rango de Diseño</th><th>Nota de Ingeniería</th></tr></thead>
+        <tbody><tr><th>Flujo RO Reúso Agua Residual</th><td class="mono" data-label="Rango de Diseño">14 – 20 LMH (8–12 GFD)</td><td data-label="Nota de Ingeniería">Agua de pozo salobre: 20–26 LMH</td></tr>
+<tr><th>Factor de Concentración CF</th><td class="mono" data-label="Rango de Diseño">75% → 4× · 80% → 5×</td><td data-label="Nota de Ingeniería">¡90% de recuperación = 10× concentración en salmuera!</td></tr>
+<tr><th>Límite LSI en Salmuera</th><td class="mono" data-label="Rango de Diseño">≤ 0 without antiscalant</td><td data-label="Nota de Ingeniería">Hasta +1.8–2.2 con inhibidor de incrustación</td></tr>
+<tr><th>Techo Crítico de Sílice</th><td class="mono" data-label="Rango de Diseño">120–150 mg/L in brine</td><td data-label="Nota de Ingeniería">Polimeriza de forma irreversible sobre 150–180 mg/L</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ Errores Comunes en Planta y Exámenes</h3>
+    <ul><li>Forzar una RO de reúso de agua residual por encima del 85% de recuperación sin revisar el índice de Langelier (LSI) y la sílice (&gt; 120–150 mg/L SiO₂) en salmuera: ¡los elementos de cola sufren incrustación pétrea en semanas!</li><li>Operar RO de agua residual por encima de 20–22 LMH de flujo desencadena ensuciamiento orgánico (biofouling) irreversible.</li><li>Dejar que incluso 0.1 mg/L de cloro libre llegue a las membranas de poliamida RO oxida de forma permanente la capa de rechazo salino (¡dosificar siempre bisulfito SBS + medidor ORP!).</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ Preguntas Frecuentes de Ingeniería</h2>
+    <details class="faq"><summary>¿Qué significa un índice de Langelier (LSI) positivo frente a uno negativo?</summary><p>LSI &gt; 0 indica agua sobresaturada de carbonato de calcio con tendencia a la incrustación; LSI &lt; 0 indica agua subsaturada y corrosiva para tuberías metálicas y de concreto.</p></details>
+<details class="faq"><summary>¿Cuántas membranas RO 8040 necesito para 30 m³/h?</summary><p>Cada elemento 8040 aporta ~37.2 m² (400 ft²). A un flujo seguro de reúso de 18 LMH necesitas 30,000 / 18 = 1,667 m² → ~45 elementos (p. ej., arreglo 2:1 de tubos de presión de 6 elementos).</p></details>
+<details class="faq"><summary>¿Cómo afecta la recuperación a la concentración de salmuera?</summary><p>De forma no lineal según CF = 1 / (1 − R): saltar de 75% a 90% de recuperación dispara las sales de la salmuera de 4× a 10×.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 Calculadoras Relacionadas</h2>
+    <div class="related-grid"><a class="rel-link" href="../cooling-tower-cycles-silica-makeup-blowdown-calculator.html?lang=es">Calculadora de Ciclos de Concentración en Torres de Enfriamiento (CoC), Evaporación, Purga y Sílice (150 mg/L) →</a>
+<a class="rel-link" href="../uv-disinfection-dose-uvt-calculator.html?lang=es">Calculadora de Dosis de Desinfección UV (mJ/cm²), Transmitancia UV (UVT 254 nm) e Inactivación Log →</a>
+<a class="rel-link" href="../epa-eu-who-effluent-standards-comparator.html?lang=es">Verificador de Límites Internacionales de Descarga y Reúso (US EPA · Title 22 · EU UWWTD · WHO) →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Calculadoras de Ingeniería de Acceso Abierto (30 Labs · 30 Calculadoras · 6 Idiomas)</span>
+    <span>
+      <a href="../../index.html?lang=es">30 Labs 60fps</a> ·
+      <a href="index.html">15 Calculadoras (ES)</a> ·
+      <a href="../index.html?lang=es">Todas las Calculadoras</a> ·
+      <a href="../../guides/es/index.html">Guías</a> ·
+      <a href="../../privacy.html">Privacidad</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=4"></script>
+</body>
+</html>

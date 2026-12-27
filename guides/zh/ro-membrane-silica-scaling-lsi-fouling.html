@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>反渗透（RO）膜结垢与生物污染排查：LSI、二氧化硅上限与压差 ΔP | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/guides/zh/ro-membrane-silica-scaling-lsi-fouling.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/guides/ro-membrane-silica-scaling-lsi-fouling.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/guides/es/ro-membrane-silica-scaling-lsi-fouling.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/guides/ja/ro-membrane-silica-scaling-lsi-fouling.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/guides/zh/ro-membrane-silica-scaling-lsi-fouling.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/guides/ar/ro-membrane-silica-scaling-lsi-fouling.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/guides/ro-membrane-silica-scaling-lsi-fouling.html" />
+  <meta name="description" content="借助段间压差（ΔP）、透盐率与标准化产水流量，在数秒内区分一段生物污染与二段无机结垢，并将浓水 SiO₂ 与朗格利尔饱和指数（LSI）严格控制在结垢红线以内。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/guides/zh/ro-membrane-silica-scaling-lsi-fouling.html" />
+  <meta property="og:title" content="反渗透（RO）膜结垢与生物污染排查：LSI、二氧化硅上限与压差 ΔP | WaterTech Explained" />
+  <meta property="og:description" content="借助段间压差（ΔP）、透盐率与标准化产水流量，在数秒内区分一段生物污染与二段无机结垢，并将浓水 SiO₂ 与朗格利尔饱和指数（LSI）严格控制在结垢红线以内。" />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="反渗透（RO）膜结垢与生物污染排查：LSI、二氧化硅上限与压差 ΔP | WaterTech Explained" />
+  <meta name="twitter:description" content="借助段间压差（ΔP）、透盐率与标准化产水流量，在数秒内区分一段生物污染与二段无机结垢，并将浓水 SiO₂ 与朗格利尔饱和指数（LSI）严格控制在结垢红线以内。" />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../../tools/calc_common.css?v=4" />
+  <link rel="stylesheet" href="../guides_common.css?v=4" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "inLanguage": "zh", "name": "反渗透（RO）膜结垢与生物污染排查：LSI、二氧化硅上限与压差 ΔP", "description": "借助段间压差（ΔP）、透盐率与标准化产水流量，在数秒内区分一段生物污染与二段无机结垢，并将浓水 SiO₂ 与朗格利尔饱和指数（LSI）严格控制在结垢红线以内。", "url": "https://watertechexplained.tech/guides/zh/ro-membrane-silica-scaling-lsi-fouling.html", "step": [{"@type": "HowToStep", "position": 1, "name": "先判断是哪一段（Stage）率先出现压差 ΔP 上升", "text": "一段（首端膜元件）ΔP 上升 = 悬浮物、胶体或生物污染（核查超滤 UF 完整性与进水 SDI₁₅）。二段／三段（末端膜元件）ΔP 上升伴随通量衰减 = 无机盐结垢（CaCO₃、CaSO₄、BaSO₄ 或 SiO₂）。"}, {"@type": "HowToStep", "position": 2, "name": "确认到达聚酰胺 RO 膜面的游离氯严格为零", "text": "复合聚酰胺反渗透（RO）膜一旦接触超过 0.05–0.1 mg/L 的游离氯 Cl₂ 即会发生不可逆氧化损伤（导致透盐率飙升！）。务必核查亚硫酸氢钠（SMBS）还原剂投加及 RO 进水在线 ORP < 250 mV。"}, {"@type": "HowToStep", "position": 3, "name": "核算浓水浓缩倍数（CF = 1 / (1 − R)）", "text": "75% 回收率对应浓缩倍数 CF = 4×；80% 回收率对应 CF = 5×！若进水 SiO₂ 为 35 mg/L，80% 回收率会把浓水 SiO₂ 推高至 175 mg/L——超出无定形二氧化硅溶解度上限（120 mg/L），除非投加专用硅阻垢剂。"}, {"@type": "HowToStep", "position": 4, "name": "严格控制浓水侧朗格利尔饱和指数（LSI）", "text": "将浓水 LSI 控制在 < 0（仅在投加经验证的阻垢剂时可放宽至 < +1.8–2.2）。对进水适度加酸微调（pH 6.2–6.8）即可快速消除 CaCO₃ 结垢风险。"}, {"@type": "HowToStep", "position": 5, "name": "严格执行正确 CIP 清洗顺序（生物污染先碱后酸，结垢用酸）", "text": "针对有机／生物污染必须先执行高 pH 碱洗（pH 11–12，NaOH + EDTA/SDS），再执行低 pH 酸洗（pH 2–3，柠檬酸／盐酸）去除无机垢。若对生物污染先酸洗，会将有机物固化板结在浓水格网中！"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "中文排查手册", "item": "https://watertechexplained.tech/guides/zh/"}, {"@type": "ListItem", "position": 3, "name": "反渗透（RO）膜结垢与生物污染排查：LSI、二氧化硅上限与压差 ΔP", "item": "https://watertechexplained.tech/guides/zh/ro-membrane-silica-scaling-lsi-fouling.html"}]}, {"@type": "FAQPage", "inLanguage": "zh", "mainEntity": [{"@type": "Question", "name": "氯胺可以安全接触聚酰胺 RO 膜吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。低浓度一氯胺（1–3 mg/L，游离 Cl₂ = 0，且不含催化氧化的铁／锰离子）广泛应用于市政 UF-RO 再生水项目（如新加坡新生水 NEWater）以安全抑制生物污染。"}}, {"@type": "Question", "name": "为什么反渗透水厂最忌惮聚合态二氧化硅结垢？", "acceptedAnswer": {"@type": "Answer", "text": "不同于易被柠檬酸溶解的 CaCO₃，聚合态无定形 SiO₂ 质地几乎等同于玻璃，极难清洗且化学恢复成本高昂。"}}, {"@type": "Question", "name": "标准化产水流量（NPF）校正了哪些影响因素？", "acceptedAnswer": {"@type": "Answer", "text": "校正了进水水温、进水 TDS 渗透压以及净驱动压（NDP），使运行人员能够剥离季节水温变化，准确识别真实膜污染趋势。"}}]}]}</script>
+</head>
+<body class="guides-page guides-detail" data-default-lang="zh" data-static-lang="zh" data-chk-tpl="已完成 {done} / {total} 项现场排查" data-i18n-prefix="../i18n/" data-guide-slug="ro-membrane-silica-scaling-lsi-fouling">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=zh">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 15 份中文排查手册</a>
+      <a class="tb-pill" href="../../tools/index.html?lang=zh">🧮 30 个工艺计算器</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=zh">📘 免费学习资料包</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 主题切换</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=zh">⚡ 工艺流程生成器</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=zh">首页</a> <span aria-hidden="true">/</span>
+    <a href="index.html">中文排查手册</a> <span aria-hidden="true">/</span>
+    <span>反渗透（RO）与再生水回用</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● 现场工程排查手册 · 反渗透（RO）与再生水回用</div>
+    <h1>反渗透（RO）膜结垢与生物污染排查：LSI、二氧化硅上限与压差 ΔP</h1>
+    <p class="hero-sub">借助段间压差（ΔP）、透盐率与标准化产水流量，在数秒内区分一段生物污染与二段无机结垢，并将浓水 SiO₂ 与朗格利尔饱和指数（LSI）严格控制在结垢红线以内。</p>
+    <div class="guide-kpi-grid"><div class="guide-kpi"><div class="guide-kpi-lbl">清洗触发阈值</div><div class="guide-kpi-val">ΔP +15% or Q −10%</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">进水 SDI₁₅</div><div class="guide-kpi-val">&lt; 3.0 (UF &lt; 1.0)</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">浓水 SiO₂ 上限</div><div class="guide-kpi-val">≤ 120 mg/L (no AS)</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">进水游离氯</div><div class="guide-kpi-val">&lt; 0.05 mg/L (ZERO!)</div></div></div>
+    <nav class="guide-toc" aria-label="快速跳转">
+      <a href="#sec-checklist">✅ 五步现场清单</a>
+      <a href="#sec-matrix">🔎 快速诊断矩阵</a>
+      <a href="#sec-case">📋 工程实操案例</a>
+      <a href="#sec-faq">❓ 现场与考试问答</a>
+      <a href="../../simulations/ro_membrane_scaling_lab.html?lang=zh">▶ 启动 60fps 仿真实验</a>
+    </nav>
+  </section>
+
+  <section class="content-section" id="sec-checklist">
+    <div class="checklist-head">
+      <h2 style="margin:0;">✅ 交互式五步现场诊断与排查清单</h2>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span id="guide-chk-count" style="font:700 12.5px var(--mono);color:var(--ok);">0 / 5</span>
+        <button type="button" class="btn-sec" id="guide-chk-reset" style="min-height:36px;padding:5px 11px;font-size:12px;">↺ 重置</button>
+      </div>
+    </div>
+    <progress class="guide-prog" id="guide-chk-prog" max="5" value="0" aria-label="现场排查清单进度"></progress>
+    <div class="step-list"><label class="step-item" for="step-1">
+  <input class="step-chk" type="checkbox" id="step-1" />
+  <div>
+    <div class="step-title"><span class="step-num">1</span><span>先判断是哪一段（Stage）率先出现压差 ΔP 上升</span></div>
+    <p class="step-desc">一段（首端膜元件）ΔP 上升 = 悬浮物、胶体或生物污染（核查超滤 UF 完整性与进水 SDI₁₅）。二段／三段（末端膜元件）ΔP 上升伴随通量衰减 = 无机盐结垢（CaCO₃、CaSO₄、BaSO₄ 或 SiO₂）。</p>
+  </div>
+</label>
+<label class="step-item" for="step-2">
+  <input class="step-chk" type="checkbox" id="step-2" />
+  <div>
+    <div class="step-title"><span class="step-num">2</span><span>确认到达聚酰胺 RO 膜面的游离氯严格为零</span></div>
+    <p class="step-desc">复合聚酰胺反渗透（RO）膜一旦接触超过 0.05–0.1 mg/L 的游离氯 Cl₂ 即会发生不可逆氧化损伤（导致透盐率飙升！）。务必核查亚硫酸氢钠（SMBS）还原剂投加及 RO 进水在线 ORP &lt; 250 mV。</p>
+  </div>
+</label>
+<label class="step-item" for="step-3">
+  <input class="step-chk" type="checkbox" id="step-3" />
+  <div>
+    <div class="step-title"><span class="step-num">3</span><span>核算浓水浓缩倍数（CF = 1 / (1 − R)）</span></div>
+    <p class="step-desc">75% 回收率对应浓缩倍数 CF = 4×；80% 回收率对应 CF = 5×！若进水 SiO₂ 为 35 mg/L，80% 回收率会把浓水 SiO₂ 推高至 175 mg/L——超出无定形二氧化硅溶解度上限（120 mg/L），除非投加专用硅阻垢剂。</p>
+  </div>
+</label>
+<label class="step-item" for="step-4">
+  <input class="step-chk" type="checkbox" id="step-4" />
+  <div>
+    <div class="step-title"><span class="step-num">4</span><span>严格控制浓水侧朗格利尔饱和指数（LSI）</span></div>
+    <p class="step-desc">将浓水 LSI 控制在 &lt; 0（仅在投加经验证的阻垢剂时可放宽至 &lt; +1.8–2.2）。对进水适度加酸微调（pH 6.2–6.8）即可快速消除 CaCO₃ 结垢风险。</p>
+  </div>
+</label>
+<label class="step-item" for="step-5">
+  <input class="step-chk" type="checkbox" id="step-5" />
+  <div>
+    <div class="step-title"><span class="step-num">5</span><span>严格执行正确 CIP 清洗顺序（生物污染先碱后酸，结垢用酸）</span></div>
+    <p class="step-desc">针对有机／生物污染必须先执行高 pH 碱洗（pH 11–12，NaOH + EDTA/SDS），再执行低 pH 酸洗（pH 2–3，柠檬酸／盐酸）去除无机垢。若对生物污染先酸洗，会将有机物固化板结在浓水格网中！</p>
+  </div>
+</label></div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 在 60fps 交互仿真中复现该故障并立即核验工艺计算</h3>
+      <p>在「<strong>实验 #30：反渗透（RO）膜结垢、硅垢 LSI 与 CIP 清洗恢复实验</strong>」中实时模拟该工况物理机制，并使用「<strong>反渗透（RO）回收率、膜通量与 LSI 计算器</strong>」核验水厂运行参数——100% 免费，无需注册。</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/ro_membrane_scaling_lab.html?lang=zh">▶ 打开 60fps 仿真实验</a>
+      <a class="cta-btn gold" href="../../tools/ro-recovery-flux-lsi-calculator.html?lang=zh">🧮 打开工艺计算器</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=zh">📘 免费学习资料包</a>
+    </div>
+  </section>
+
+  <section class="content-section" id="sec-matrix">
+    <h2>🔎 快速排查矩阵：运行现象 → 根本原因 → 处置措施</h2>
+    <div tabindex="0" role="region" aria-labelledby="diag-mat-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="diag-mat-cap">现场故障诊断矩阵（经工程设计规范与运行实践校核）</caption>
+        <thead><tr><th>现场观测现象</th><th>主要根本原因</th><th>经验证的处置措施</th></tr></thead>
+        <tbody><tr><th>一段 ΔP 飙升、产水通量下降、脱盐率正常</th><td data-label="根本原因">生物污染／胶体污染</td><td data-label="处置措施">核查 UF 与保安过滤器；执行高 pH 碱洗 CIP + 非氧化性杀菌剂</td></tr>
+<tr><th>二／三段 ΔP 飙升且透盐率上升</th><td data-label="根本原因">CaCO₃／CaSO₄／二氧化硅结垢</td><td data-label="处置措施">降低系统回收率 R；核查阻垢剂投加；执行低 pH 酸洗 CIP</td></tr>
+<tr><th>产水通量不降反升 + 透盐率暴涨</th><td data-label="根本原因">游离氯氧化损伤或 O 型圈内漏</td><td data-label="处置措施">排查 SMBS 加药泵与 ORP；逐支探测压力容器定位破损 O 型圈</td></tr>
+<tr><th>末端膜元件表面玻璃化板结，常规酸洗无效</th><td data-label="根本原因">聚合态二氧化硅（SiO₂）硅垢</td><td data-label="处置措施">降低回收率；评估温热氟化氢铵（ABF）／特种碱洗 CIP</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3 id="sec-case">📋 水厂实操工程案例解析</h3>
+    <div class="case-callout">某 2,000 m³/d 工业再生水反渗透（RO）系统在进水 SiO₂ 为 29 mg/L 条件下以 82% 回收率（CF = 5.56×）运行，将末端浓水 SiO₂ 推高至 161 mg/L，3 周内末端 ΔP 翻倍且酸洗无效。将回收率回调至 75%（浓水 SiO₂ = 116 mg/L）并换用硅分散型阻垢剂后，ΔP 连续稳定运行超过 6 个月。</div>
+
+    <h3>⚠️ 常见高代价运行与设计误区</h3>
+    <ul><li>等到产水流量衰减 30% 才安排 CIP 清洗——届时污染层已被高压不可逆压实；务必在 ΔP 上升 +15% 或标准化通量下降 −10% 时立即清洗！</li><li>在 RO 上游投加阳离子混凝剂／聚丙烯酰胺且未彻底去除——微量阳离子聚合物会牢固粘附在带负电的聚酰胺 RO 膜面上。</li></ul>
+  </section>
+
+  <section class="content-section" id="sec-faq">
+    <h2>❓ 现场运行与执业考试常见问题（FAQ）</h2>
+    <details class="faq"><summary>氯胺可以安全接触聚酰胺 RO 膜吗？</summary><p>可以。低浓度一氯胺（1–3 mg/L，游离 Cl₂ = 0，且不含催化氧化的铁／锰离子）广泛应用于市政 UF-RO 再生水项目（如新加坡新生水 NEWater）以安全抑制生物污染。</p></details>
+<details class="faq"><summary>为什么反渗透水厂最忌惮聚合态二氧化硅结垢？</summary><p>不同于易被柠檬酸溶解的 CaCO₃，聚合态无定形 SiO₂ 质地几乎等同于玻璃，极难清洗且化学恢复成本高昂。</p></details>
+<details class="faq"><summary>标准化产水流量（NPF）校正了哪些影响因素？</summary><p>校正了进水水温、进水 TDS 渗透压以及净驱动压（NDP），使运行人员能够剥离季节水温变化，准确识别真实膜污染趋势。</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 相关故障排查指南</h2>
+    <div class="related-grid"><a class="rel-link" href="../cooling-tower-silica-150-mgl-reuse-guide.html?lang=zh">冷却塔再生水回用指南：为何 150 mg/L SiO₂ 上限锁死了浓缩倍数 →</a>
+<a class="rel-link" href="fix-mbr-high-tmp-membrane-fouling.html">如何诊断并解决膜生物反应器（MBR）高跨膜压差（TMP）与膜污染 →</a>
+<a class="rel-link" href="coagulation-jar-test-pac-overdose-zeta-potential.html">烧杯混凝试验（Jar Test）与混凝排查：避免 PAC 过量投加导致 Zeta 电位反转及斜管跑矾花 →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · 开放获取污水处理工程排查手册（30 个仿真实验室 · 30 个工艺计算器 · 29 份指南）</span>
+    <span>
+      <a href="../../index.html?lang=zh">30 个仿真实验室</a> ·
+      <a href="index.html">15 份指南 (ZH)</a> ·
+      <a href="../index.html?lang=zh">全部排查指南</a> ·
+      <a href="../../tools/index.html?lang=zh">工艺计算器</a> ·
+      <a href="../../privacy.html">隐私说明</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../guide_ui.js?v=4"></script>
+</body>
+</html>

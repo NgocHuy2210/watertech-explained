@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>厌氧消化池故障排查：池顶冒泡溢流、范克莱克（Van Kleeck）VSR% 与沼气减产 | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/guides/zh/anaerobic-digester-foaming-vsr-biogas-troubleshooting.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/guides/anaerobic-digester-foaming-vsr-biogas-troubleshooting.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/guides/es/anaerobic-digester-foaming-vsr-biogas-troubleshooting.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/guides/ja/anaerobic-digester-foaming-vsr-biogas-troubleshooting.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/guides/zh/anaerobic-digester-foaming-vsr-biogas-troubleshooting.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/guides/ar/anaerobic-digester-foaming-vsr-biogas-troubleshooting.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/guides/anaerobic-digester-foaming-vsr-biogas-troubleshooting.html" />
+  <meta name="description" content="根治中温厌氧消化池起泡（高剩余污泥 WAS 占比／诺卡氏菌），盯紧挥发酸／碱度比（VA/Alk &lt; 0.25），精确核算范克莱克挥发性固体降解率（VSR ≥ 38%）并稳产甲烷沼气。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/guides/zh/anaerobic-digester-foaming-vsr-biogas-troubleshooting.html" />
+  <meta property="og:title" content="厌氧消化池故障排查：池顶冒泡溢流、范克莱克（Van Kleeck）VSR% 与沼气减产 | WaterTech Explained" />
+  <meta property="og:description" content="根治中温厌氧消化池起泡（高剩余污泥 WAS 占比／诺卡氏菌），盯紧挥发酸／碱度比（VA/Alk &lt; 0.25），精确核算范克莱克挥发性固体降解率（VSR ≥ 38%）并稳产甲烷沼气。" />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="厌氧消化池故障排查：池顶冒泡溢流、范克莱克（Van Kleeck）VSR% 与沼气减产 | WaterTech Explained" />
+  <meta name="twitter:description" content="根治中温厌氧消化池起泡（高剩余污泥 WAS 占比／诺卡氏菌），盯紧挥发酸／碱度比（VA/Alk &lt; 0.25），精确核算范克莱克挥发性固体降解率（VSR ≥ 38%）并稳产甲烷沼气。" />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../../tools/calc_common.css?v=4" />
+  <link rel="stylesheet" href="../guides_common.css?v=4" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "inLanguage": "zh", "name": "厌氧消化池故障排查：池顶冒泡溢流、范克莱克（Van Kleeck）VSR% 与沼气减产", "description": "根治中温厌氧消化池起泡（高剩余污泥 WAS 占比／诺卡氏菌），盯紧挥发酸／碱度比（VA/Alk < 0.25），精确核算范克莱克挥发性固体降解率（VSR ≥ 38%）并稳产甲烷沼气。", "url": "https://watertechexplained.tech/guides/zh/anaerobic-digester-foaming-vsr-biogas-troubleshooting.html", "step": [{"@type": "HowToStep", "position": 1, "name": "在消化池全面酸化恶化前密切监测 VA/Alk 与沼气 CO₂%", "text": "健康中温厌氧消化池应保持挥发酸 < 300 mg/L、碱度 2,500–4,000 mg/L（VA/Alk < 0.15），沼气组分 60–65% CH₄ / 35–40% CO₂。一旦 VA/Alk 攀升超过 0.30，须立即停止冲击进泥并补加碳酸氢钠。"}, {"@type": "HowToStep", "position": 2, "name": "排查消化池起泡根因：高 WAS 进泥占比与诺卡氏菌丝状体", "text": "进泥中剩余活性污泥（WAS）占比超过 50%（尤其夹带诺卡氏菌／微丝菌泡沫）或大批量间歇冲击进泥，极易引发剧烈冒泡膨胀、堵死集气罩甚至顶歪浮动池盖。务必改为全天候 24/7 少量高频均匀进泥！"}, {"@type": "HowToStep", "position": 3, "name": "核查池内真实搅拌效率与精密温控（35–37°C）", "text": "2–3°C 的突发降温即会重创生长缓慢的产甲烷菌。定期排查污泥换热器鸟粪石结垢，并核验导流筒／沼气搅拌系统确保有效活跃容积 > 85%（及时清掏池底积砂！）。"}, {"@type": "HowToStep", "position": 4, "name": "严格采用范克莱克（Van Kleeck）公式计算真实挥发性固体降解率（VSR）", "text": "严禁直接拿 VS_in − VS_out 相减！由于挥发性固体转化为沼气时总干固体也在缩减，真实 VSR = (VS_in − VS_out) / [VS_in − (VS_in × VS_out)]。例如 VS 从 72% 降至 54%，真实 VSR 高达 54.3%（轻松满足 EPA B 类生物固体 ≥ 38% 病媒吸引削减要求）。"}, {"@type": "HowToStep", "position": 5, "name": "热电联产（CHP）发电前先控制沼气 H₂S 与硅氧烷", "text": "向消化进泥中微量投加三氯化铁（FeCl₃）可将 H₂S 在池内固定为惰性 FeS（保护 CHP 内燃机与锅炉免遭酸蚀），并每周例行巡检除沫器与阻火器。"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "中文排查手册", "item": "https://watertechexplained.tech/guides/zh/"}, {"@type": "ListItem", "position": 3, "name": "厌氧消化池故障排查：池顶冒泡溢流、范克莱克（Van Kleeck）VSR% 与沼气减产", "item": "https://watertechexplained.tech/guides/zh/anaerobic-digester-foaming-vsr-biogas-troubleshooting.html"}]}, {"@type": "FAQPage", "inLanguage": "zh", "mainEntity": [{"@type": "Question", "name": "每降解 1 kg 挥发性固体（VS）可产生多少沼气？", "acceptedAnswer": {"@type": "Answer", "text": "通常每降解 1 kg VS 可产沼气 0.80 至 1.10 Nm³（甲烷体积分数 60–65%，每 Nm³ 沼气约含热能 6.0–6.5 kWh）。"}}, {"@type": "Question", "name": "中温厌氧消化与高温厌氧消化有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "中温消化运行于 35–37°C（过程更稳定、臭味更轻，产出标准 B 类生物固体）；高温消化运行于 52–56°C（病原体灭活更快、可达 A 类标准，但能耗更高且工艺控制更严苛）。"}}, {"@type": "Question", "name": "为什么消化污泥脱水离心液会造成全厂氨氮冲击？", "acceptedAnswer": {"@type": "Answer", "text": "厌氧分解蛋白质会向液相释放高达 600–1,200 mg/L 的 NH₄⁺-N，在污泥脱水环节随离心液／滤液回流至进水端。"}}]}]}</script>
+</head>
+<body class="guides-page guides-detail" data-default-lang="zh" data-static-lang="zh" data-chk-tpl="已完成 {done} / {total} 项现场排查" data-i18n-prefix="../i18n/" data-guide-slug="anaerobic-digester-foaming-vsr-biogas-troubleshooting">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=zh">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 15 份中文排查手册</a>
+      <a class="tb-pill" href="../../tools/index.html?lang=zh">🧮 30 个工艺计算器</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=zh">📘 免费学习资料包</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 主题切换</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=zh">⚡ 工艺流程生成器</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=zh">首页</a> <span aria-hidden="true">/</span>
+    <a href="index.html">中文排查手册</a> <span aria-hidden="true">/</span>
+    <span>污泥厌氧消化</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● 现场工程排查手册 · 污泥厌氧消化</div>
+    <h1>厌氧消化池故障排查：池顶冒泡溢流、范克莱克（Van Kleeck）VSR% 与沼气减产</h1>
+    <p class="hero-sub">根治中温厌氧消化池起泡（高剩余污泥 WAS 占比／诺卡氏菌），盯紧挥发酸／碱度比（VA/Alk &lt; 0.25），精确核算范克莱克挥发性固体降解率（VSR ≥ 38%）并稳产甲烷沼气。</p>
+    <div class="guide-kpi-grid"><div class="guide-kpi"><div class="guide-kpi-lbl">目标降解率 VSR%</div><div class="guide-kpi-val">≥ 38% – 55% (EPA 503)</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">中温消化温度</div><div class="guide-kpi-val">35 – 37°C (± 0.5°C)</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">挥发酸 / 碱度比</div><div class="guide-kpi-val">0.05 – 0.25 (Safe)</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">消化停留时间 SRT</div><div class="guide-kpi-val">15 – 25 days</div></div></div>
+    <nav class="guide-toc" aria-label="快速跳转">
+      <a href="#sec-checklist">✅ 五步现场清单</a>
+      <a href="#sec-matrix">🔎 快速诊断矩阵</a>
+      <a href="#sec-case">📋 工程实操案例</a>
+      <a href="#sec-faq">❓ 现场与考试问答</a>
+      <a href="../../simulations/anaerobic_digester_lab.html?lang=zh">▶ 启动 60fps 仿真实验</a>
+    </nav>
+  </section>
+
+  <section class="content-section" id="sec-checklist">
+    <div class="checklist-head">
+      <h2 style="margin:0;">✅ 交互式五步现场诊断与排查清单</h2>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span id="guide-chk-count" style="font:700 12.5px var(--mono);color:var(--ok);">0 / 5</span>
+        <button type="button" class="btn-sec" id="guide-chk-reset" style="min-height:36px;padding:5px 11px;font-size:12px;">↺ 重置</button>
+      </div>
+    </div>
+    <progress class="guide-prog" id="guide-chk-prog" max="5" value="0" aria-label="现场排查清单进度"></progress>
+    <div class="step-list"><label class="step-item" for="step-1">
+  <input class="step-chk" type="checkbox" id="step-1" />
+  <div>
+    <div class="step-title"><span class="step-num">1</span><span>在消化池全面酸化恶化前密切监测 VA/Alk 与沼气 CO₂%</span></div>
+    <p class="step-desc">健康中温厌氧消化池应保持挥发酸 &lt; 300 mg/L、碱度 2,500–4,000 mg/L（VA/Alk &lt; 0.15），沼气组分 60–65% CH₄ / 35–40% CO₂。一旦 VA/Alk 攀升超过 0.30，须立即停止冲击进泥并补加碳酸氢钠。</p>
+  </div>
+</label>
+<label class="step-item" for="step-2">
+  <input class="step-chk" type="checkbox" id="step-2" />
+  <div>
+    <div class="step-title"><span class="step-num">2</span><span>排查消化池起泡根因：高 WAS 进泥占比与诺卡氏菌丝状体</span></div>
+    <p class="step-desc">进泥中剩余活性污泥（WAS）占比超过 50%（尤其夹带诺卡氏菌／微丝菌泡沫）或大批量间歇冲击进泥，极易引发剧烈冒泡膨胀、堵死集气罩甚至顶歪浮动池盖。务必改为全天候 24/7 少量高频均匀进泥！</p>
+  </div>
+</label>
+<label class="step-item" for="step-3">
+  <input class="step-chk" type="checkbox" id="step-3" />
+  <div>
+    <div class="step-title"><span class="step-num">3</span><span>核查池内真实搅拌效率与精密温控（35–37°C）</span></div>
+    <p class="step-desc">2–3°C 的突发降温即会重创生长缓慢的产甲烷菌。定期排查污泥换热器鸟粪石结垢，并核验导流筒／沼气搅拌系统确保有效活跃容积 &gt; 85%（及时清掏池底积砂！）。</p>
+  </div>
+</label>
+<label class="step-item" for="step-4">
+  <input class="step-chk" type="checkbox" id="step-4" />
+  <div>
+    <div class="step-title"><span class="step-num">4</span><span>严格采用范克莱克（Van Kleeck）公式计算真实挥发性固体降解率（VSR）</span></div>
+    <p class="step-desc">严禁直接拿 VS_in − VS_out 相减！由于挥发性固体转化为沼气时总干固体也在缩减，真实 VSR = (VS_in − VS_out) / [VS_in − (VS_in × VS_out)]。例如 VS 从 72% 降至 54%，真实 VSR 高达 54.3%（轻松满足 EPA B 类生物固体 ≥ 38% 病媒吸引削减要求）。</p>
+  </div>
+</label>
+<label class="step-item" for="step-5">
+  <input class="step-chk" type="checkbox" id="step-5" />
+  <div>
+    <div class="step-title"><span class="step-num">5</span><span>热电联产（CHP）发电前先控制沼气 H₂S 与硅氧烷</span></div>
+    <p class="step-desc">向消化进泥中微量投加三氯化铁（FeCl₃）可将 H₂S 在池内固定为惰性 FeS（保护 CHP 内燃机与锅炉免遭酸蚀），并每周例行巡检除沫器与阻火器。</p>
+  </div>
+</label></div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 在 60fps 交互仿真中复现该故障并立即核验工艺计算</h3>
+      <p>在「<strong>实验 #28：中温厌氧消化池、范克莱克 VSR 与沼气产率实验</strong>」中实时模拟该工况物理机制，并使用「<strong>厌氧消化池范克莱克 VSR 与沼气计算器</strong>」核验水厂运行参数——100% 免费，无需注册。</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/anaerobic_digester_lab.html?lang=zh">▶ 打开 60fps 仿真实验</a>
+      <a class="cta-btn gold" href="../../tools/anaerobic-digester-vs-reduction-biogas-calculator.html?lang=zh">🧮 打开工艺计算器</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=zh">📘 免费学习资料包</a>
+    </div>
+  </section>
+
+  <section class="content-section" id="sec-matrix">
+    <h2>🔎 快速排查矩阵：运行现象 → 根本原因 → 处置措施</h2>
+    <div tabindex="0" role="region" aria-labelledby="diag-mat-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="diag-mat-cap">现场故障诊断矩阵（经工程设计规范与运行实践校核）</caption>
+        <thead><tr><th>现场观测现象</th><th>主要根本原因</th><th>经验证的处置措施</th></tr></thead>
+        <tbody><tr><th>泡沫涌入沼气管网与安全泄压阀</th><td data-label="根本原因">进泥 WAS／诺卡氏菌占比高 + 间歇批量冲击进泥</td><td data-label="处置措施">改为 24/7 连续均匀慢速进泥；将泥位下调 0.5 m</td></tr>
+<tr><th>VA/Alk &gt; 0.35、CO₂ &gt; 42%、pH &lt; 6.7</th><td data-label="根本原因">消化池酸化／有机过载／低温热冲击</td><td data-label="处置措施">进泥量削减 50%；稳控 36°C 池温；投加 NaHCO₃ 缓冲</td></tr>
+<tr><th>3 年内沼气产量缓慢衰减 25%</th><td data-label="根本原因">池底积砂与顶部硬质浮渣层侵占有效容积</td><td data-label="处置措施">开展示踪或测深检查；安排停池清砂清渣</td></tr>
+<tr><th>CHP 发电机组腐蚀且沼气 H₂S &gt; 1,500 ppm</th><td data-label="根本原因">进泥含高蛋白或高硫酸盐</td><td data-label="处置措施">消化进泥投加 FeCl₃ + 末端氧化铁脱硫塔</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3 id="sec-case">📋 水厂实操工程案例解析</h3>
+    <div class="case-callout">某 15,000 m³/d 市政污水处理厂每逢周一将周末囤积的污泥在 4 小时内集中泵入消化池后，泡沫均剧烈冲进沼气管路。将进泥泵改造为每小时运行 15 分钟的连续 VFD 均匀进泥、微调初沉污泥与 WAS 配比并稳控 36.0°C 后，彻底消除起泡，日沼气产量由 1,450 跃升至 1,820 Nm³/d（VSR = 52%）。</div>
+
+    <h3>⚠️ 常见高代价运行与设计误区</h3>
+    <ul><li>把 VSR 错算成 (70% − 50%) = 20% 而非范克莱克公式得出的 57.1%——这在 EPA Part 503 合规申报与 3/4 级执业考试中都会直接判错！</li><li>未经充分通风置换与爆炸下限（LEL）气体检测绝不可开启消化池人孔——甲烷与空气混合浓度在 5% 至 15% 区间遇火花会发生剧烈爆炸！</li></ul>
+  </section>
+
+  <section class="content-section" id="sec-faq">
+    <h2>❓ 现场运行与执业考试常见问题（FAQ）</h2>
+    <details class="faq"><summary>每降解 1 kg 挥发性固体（VS）可产生多少沼气？</summary><p>通常每降解 1 kg VS 可产沼气 0.80 至 1.10 Nm³（甲烷体积分数 60–65%，每 Nm³ 沼气约含热能 6.0–6.5 kWh）。</p></details>
+<details class="faq"><summary>中温厌氧消化与高温厌氧消化有什么区别？</summary><p>中温消化运行于 35–37°C（过程更稳定、臭味更轻，产出标准 B 类生物固体）；高温消化运行于 52–56°C（病原体灭活更快、可达 A 类标准，但能耗更高且工艺控制更严苛）。</p></details>
+<details class="faq"><summary>为什么消化污泥脱水离心液会造成全厂氨氮冲击？</summary><p>厌氧分解蛋白质会向液相释放高达 600–1,200 mg/L 的 NH₄⁺-N，在污泥脱水环节随离心液／滤液回流至进水端。</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 相关故障排查指南</h2>
+    <div class="related-grid"><a class="rel-link" href="uasb-sludge-granule-washout-vfa-alkalinity.html">UASB 厌氧反应器故障排查：VFA/碱度比、酸化发酸与颗粒污泥流失 →</a>
+<a class="rel-link" href="../sludge-dewatering-belt-blinding-polymer-overdose.html?lang=zh">污泥脱水故障排查：带式压滤机滤布糊网、聚丙烯酰胺过量打滑与隐藏滤液回流负荷 →</a>
+<a class="rel-link" href="fix-nocardia-brown-foam-aeration-tank.html">如何识别并消除曝气池厚重棕色诺卡氏菌／微丝菌生物泡沫 →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · 开放获取污水处理工程排查手册（30 个仿真实验室 · 30 个工艺计算器 · 29 份指南）</span>
+    <span>
+      <a href="../../index.html?lang=zh">30 个仿真实验室</a> ·
+      <a href="index.html">15 份指南 (ZH)</a> ·
+      <a href="../index.html?lang=zh">全部排查指南</a> ·
+      <a href="../../tools/index.html?lang=zh">工艺计算器</a> ·
+      <a href="../../privacy.html">隐私说明</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../guide_ui.js?v=4"></script>
+</body>
+</html>

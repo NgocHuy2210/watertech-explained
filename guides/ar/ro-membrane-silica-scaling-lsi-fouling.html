@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>معالجة أعطال الترسبات الكلسية والتلوث الحيوي لأغشية RO: مؤشر LSI وسقف السيليكا وفرق الضغط | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/guides/ar/ro-membrane-silica-scaling-lsi-fouling.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/guides/ro-membrane-silica-scaling-lsi-fouling.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/guides/es/ro-membrane-silica-scaling-lsi-fouling.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/guides/ja/ro-membrane-silica-scaling-lsi-fouling.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/guides/zh/ro-membrane-silica-scaling-lsi-fouling.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/guides/ar/ro-membrane-silica-scaling-lsi-fouling.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/guides/ro-membrane-silica-scaling-lsi-fouling.html" />
+  <meta name="description" content="التمييز خلال ثوانٍ بين التلوث الحيوي (Biofouling) في المرحلة الأولى والترسبات الكلسية (Scaling) في المرحلة الثانية باستخدام ΔP ونفاذية الأملاح والتدفق المعايَر — وإبقاء SiO₂ وLSI في المحلول المركّز (الرجيع) دون حدود الترسّب بأمان." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/guides/ar/ro-membrane-silica-scaling-lsi-fouling.html" />
+  <meta property="og:title" content="معالجة أعطال الترسبات الكلسية والتلوث الحيوي لأغشية RO: مؤشر LSI وسقف السيليكا وفرق الضغط | WaterTech Explained" />
+  <meta property="og:description" content="التمييز خلال ثوانٍ بين التلوث الحيوي (Biofouling) في المرحلة الأولى والترسبات الكلسية (Scaling) في المرحلة الثانية باستخدام ΔP ونفاذية الأملاح والتدفق المعايَر — وإبقاء SiO₂ وLSI في المحلول المركّز (الرجيع) دون حدود الترسّب بأمان." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="معالجة أعطال الترسبات الكلسية والتلوث الحيوي لأغشية RO: مؤشر LSI وسقف السيليكا وفرق الضغط | WaterTech Explained" />
+  <meta name="twitter:description" content="التمييز خلال ثوانٍ بين التلوث الحيوي (Biofouling) في المرحلة الأولى والترسبات الكلسية (Scaling) في المرحلة الثانية باستخدام ΔP ونفاذية الأملاح والتدفق المعايَر — وإبقاء SiO₂ وLSI في المحلول المركّز (الرجيع) دون حدود الترسّب بأمان." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../../tools/calc_common.css?v=4" />
+  <link rel="stylesheet" href="../guides_common.css?v=4" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "inLanguage": "ar", "name": "معالجة أعطال الترسبات الكلسية والتلوث الحيوي لأغشية RO: مؤشر LSI وسقف السيليكا وفرق الضغط", "description": "التمييز خلال ثوانٍ بين التلوث الحيوي (Biofouling) في المرحلة الأولى والترسبات الكلسية (Scaling) في المرحلة الثانية باستخدام ΔP ونفاذية الأملاح والتدفق المعايَر — وإبقاء SiO₂ وLSI في المحلول المركّز (الرجيع) دون حدود الترسّب بأمان.", "url": "https://watertechexplained.tech/guides/ar/ro-membrane-silica-scaling-lsi-fouling.html", "step": [{"@type": "HowToStep", "position": 1, "name": "تحديد أي مرحلة RO يرتفع فيها فرق الضغط ΔP أولاً", "text": "ارتفاع ΔP في المرحلة الأولى (العنصر الأمامي) = مواد صلبة عالقة أو غرويات أو تلوث حيوي (Biofouling) — افحص سلامة UF ومؤشر SDI₁₅. أما ارتفاع ΔP في المرحلة 2/3 (العناصر الخلفية) مع هبوط التدفق = ترسبات كلسية معدنية (Scaling من CaCO₃ أو CaSO₄ أو BaSO₄ أو SiO₂)."}, {"@type": "HowToStep", "position": 2, "name": "التأكد من وصول صفر كلور حر إلى أغشية RO البولي أميدية", "text": "تتأكسد أغشية التناضح العكسي (RO) البولي أميدية بشكل غير قابل للعكس فوق 0.05–0.1 mg/L كلور حر (مما يقفز بنفاذية الأملاح!). تأكد من حقن ميتا بيسلفيت الصوديوم (SMBS) وبقاء ORP اللحظي < 250 mV قبل RO."}, {"@type": "HowToStep", "position": 3, "name": "حساب معامل التركيز في المحلول المركّز (CF = 1 / (1 − R))", "text": "عند استرداد 75% يكون CF = 4×؛ وعند استرداد 80% يصبح CF = 5×! إذا كانت SiO₂ في التغذية 35 mg/L، فإن استرداد 80% يرفع SiO₂ في المحلول المركّز (الرجيع) إلى 175 mg/L — متجاوزاً ذوبانية السيليكا غير المتبلورة (120 mg/L) ما لم يُحقن مانع ترسب متخصص."}, {"@type": "HowToStep", "position": 4, "name": "التحكم في مؤشر لانجلييه للتشبع (LSI) في المحلول المركّز", "text": "أبقِ LSI للمحلول المركّز < 0 (أو < +1.8–2.2 حصراً مع مانع ترسب معتمد). تحميض مياه التغذية قليلاً (pH 6.2–6.8) يمنع الترسبات الكلسية لـ CaCO₃ بسرعة."}, {"@type": "HowToStep", "position": 5, "name": "تنفيذ تسلسل الغسل CIP الصحيح (القلوي أولاً للحيوي، والحمضي للكلس)", "text": "نفّذ الغسل القلوي عالي pH (pH 11–12 باستخدام NaOH + EDTA/SDS) أولاً للتلوث العضوي والحيوي، يليه الغسل الحمضي منخفض pH (pH 2–3 بحمض الستريك/HCl) للترسبات المعدنية. البدء بالحمض على تلوث حيوي قد يثبّت المواد العضوية داخل الفواصل!"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "أدلة عربية", "item": "https://watertechexplained.tech/guides/ar/"}, {"@type": "ListItem", "position": 3, "name": "معالجة أعطال الترسبات الكلسية والتلوث الحيوي لأغشية RO: مؤشر LSI وسقف السيليكا وفرق الضغط", "item": "https://watertechexplained.tech/guides/ar/ro-membrane-silica-scaling-lsi-fouling.html"}]}, {"@type": "FAQPage", "inLanguage": "ar", "mainEntity": [{"@type": "Question", "name": "هل يمكن للكلورامينات ملامسة أغشية RO البولي أميدية بأمان؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم، يُستخدم أحادي الكلورامين بتركيز منخفض (1–3 mg/L مع صفر كلور حر ودون حديد/منغنيز محفّز) على نطاق واسع في محطات إعادة الاستخدام UF-RO (مثل NEWater) لكبح التلوث الحيوي بأمان."}}, {"@type": "Question", "name": "لماذا تُخشى ترسبات السيليكا المتبلمرة بشدة في محطات RO؟", "acceptedAnswer": {"@type": "Answer", "text": "بخلاف CaCO₃ (الذي يذوب بسهولة بحمض الستريك)، فإن السيليكا غير المتبلورة المتبلمرة (SiO₂) تشبه الزجاج فعلياً وتكون إزالتها بالغة الصعوبة والتكلفة."}}, {"@type": "Question", "name": "ما العوامل التي يصحّحها التدفق المنتج المعايَر (NPF)؟", "acceptedAnswer": {"@type": "Answer", "text": "يصحّح لدرجة حرارة مياه التغذية، والضغط الأسموزي لـ TDS الداخل، وصافي الضغط الدافع (NDP) حتى ترى التلوث الحقيقي للغشاء بمعزل عن التغيرات الموسمية."}}]}]}</script>
+</head>
+<body class="guides-page guides-detail" data-default-lang="ar" data-static-lang="ar" data-chk-tpl="تم إنجاز {done} / {total} من فحوصات الميدان" data-i18n-prefix="../i18n/" data-guide-slug="ro-membrane-silica-scaling-lsi-fouling">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=ar">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 15 دليلاً بالعربية</a>
+      <a class="tb-pill" href="../../tools/index.html?lang=ar">🧮 30 حاسبة هندسية</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=ar">📘 حزمة الدراسة المجانية</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 المظهر</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=ar">⚡ منشئ المخطط</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=ar">الرئيسية</a> <span aria-hidden="true">/</span>
+    <a href="index.html">أدلة عربية</a> <span aria-hidden="true">/</span>
+    <span>التناضح العكسي (RO) وإعادة استخدام المياه</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● دليل الهندسة الميدانية · التناضح العكسي (RO) وإعادة استخدام المياه</div>
+    <h1>معالجة أعطال الترسبات الكلسية والتلوث الحيوي لأغشية RO: مؤشر LSI وسقف السيليكا وفرق الضغط</h1>
+    <p class="hero-sub">التمييز خلال ثوانٍ بين التلوث الحيوي (Biofouling) في المرحلة الأولى والترسبات الكلسية (Scaling) في المرحلة الثانية باستخدام ΔP ونفاذية الأملاح والتدفق المعايَر — وإبقاء SiO₂ وLSI في المحلول المركّز (الرجيع) دون حدود الترسّب بأمان.</p>
+    <div class="guide-kpi-grid"><div class="guide-kpi"><div class="guide-kpi-lbl">عتبة الغسل الكيميائي</div><div class="guide-kpi-val">ΔP +15% or Q −10%</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">مؤشر SDI₁₅ للتغذية</div><div class="guide-kpi-val">&lt; 3.0 (UF &lt; 1.0)</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">سيليكا الرجيع SiO₂</div><div class="guide-kpi-val">≤ 120 mg/L (no AS)</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">الكلور الحر</div><div class="guide-kpi-val">&lt; 0.05 mg/L (ZERO!)</div></div></div>
+    <nav class="guide-toc" aria-label="تنقل سريع">
+      <a href="#sec-checklist">✅ قائمة الفحص (5 خطوات)</a>
+      <a href="#sec-matrix">🔎 مصفوفة التشخيص</a>
+      <a href="#sec-case">📋 دراسة حالة تطبيقية</a>
+      <a href="#sec-faq">❓ الأسئلة الشائعة</a>
+      <a href="../../simulations/ro_membrane_scaling_lab.html?lang=ar">▶ تشغيل المختبر التفاعلي (60fps)</a>
+    </nav>
+  </section>
+
+  <section class="content-section" id="sec-checklist">
+    <div class="checklist-head">
+      <h2 style="margin:0;">✅ قائمة الفحص الميداني التفاعلية من 5 خطوات</h2>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span id="guide-chk-count" style="font:700 12.5px var(--mono);color:var(--ok);">0 / 5</span>
+        <button type="button" class="btn-sec" id="guide-chk-reset" style="min-height:36px;padding:5px 11px;font-size:12px;">↺ إعادة ضبط</button>
+      </div>
+    </div>
+    <progress class="guide-prog" id="guide-chk-prog" max="5" value="0" aria-label="تقدم قائمة الفحص الميداني"></progress>
+    <div class="step-list"><label class="step-item" for="step-1">
+  <input class="step-chk" type="checkbox" id="step-1" />
+  <div>
+    <div class="step-title"><span class="step-num">1</span><span>تحديد أي مرحلة RO يرتفع فيها فرق الضغط ΔP أولاً</span></div>
+    <p class="step-desc">ارتفاع ΔP في المرحلة الأولى (العنصر الأمامي) = مواد صلبة عالقة أو غرويات أو تلوث حيوي (Biofouling) — افحص سلامة UF ومؤشر SDI₁₅. أما ارتفاع ΔP في المرحلة 2/3 (العناصر الخلفية) مع هبوط التدفق = ترسبات كلسية معدنية (Scaling من CaCO₃ أو CaSO₄ أو BaSO₄ أو SiO₂).</p>
+  </div>
+</label>
+<label class="step-item" for="step-2">
+  <input class="step-chk" type="checkbox" id="step-2" />
+  <div>
+    <div class="step-title"><span class="step-num">2</span><span>التأكد من وصول صفر كلور حر إلى أغشية RO البولي أميدية</span></div>
+    <p class="step-desc">تتأكسد أغشية التناضح العكسي (RO) البولي أميدية بشكل غير قابل للعكس فوق 0.05–0.1 mg/L كلور حر (مما يقفز بنفاذية الأملاح!). تأكد من حقن ميتا بيسلفيت الصوديوم (SMBS) وبقاء ORP اللحظي &lt; 250 mV قبل RO.</p>
+  </div>
+</label>
+<label class="step-item" for="step-3">
+  <input class="step-chk" type="checkbox" id="step-3" />
+  <div>
+    <div class="step-title"><span class="step-num">3</span><span>حساب معامل التركيز في المحلول المركّز (CF = 1 / (1 − R))</span></div>
+    <p class="step-desc">عند استرداد 75% يكون CF = 4×؛ وعند استرداد 80% يصبح CF = 5×! إذا كانت SiO₂ في التغذية 35 mg/L، فإن استرداد 80% يرفع SiO₂ في المحلول المركّز (الرجيع) إلى 175 mg/L — متجاوزاً ذوبانية السيليكا غير المتبلورة (120 mg/L) ما لم يُحقن مانع ترسب متخصص.</p>
+  </div>
+</label>
+<label class="step-item" for="step-4">
+  <input class="step-chk" type="checkbox" id="step-4" />
+  <div>
+    <div class="step-title"><span class="step-num">4</span><span>التحكم في مؤشر لانجلييه للتشبع (LSI) في المحلول المركّز</span></div>
+    <p class="step-desc">أبقِ LSI للمحلول المركّز &lt; 0 (أو &lt; +1.8–2.2 حصراً مع مانع ترسب معتمد). تحميض مياه التغذية قليلاً (pH 6.2–6.8) يمنع الترسبات الكلسية لـ CaCO₃ بسرعة.</p>
+  </div>
+</label>
+<label class="step-item" for="step-5">
+  <input class="step-chk" type="checkbox" id="step-5" />
+  <div>
+    <div class="step-title"><span class="step-num">5</span><span>تنفيذ تسلسل الغسل CIP الصحيح (القلوي أولاً للحيوي، والحمضي للكلس)</span></div>
+    <p class="step-desc">نفّذ الغسل القلوي عالي pH (pH 11–12 باستخدام NaOH + EDTA/SDS) أولاً للتلوث العضوي والحيوي، يليه الغسل الحمضي منخفض pH (pH 2–3 بحمض الستريك/HCl) للترسبات المعدنية. البدء بالحمض على تلوث حيوي قد يثبّت المواد العضوية داخل الفواصل!</p>
+  </div>
+</label></div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 اختبر نمط العطل هذا مباشرة بسرعة 60fps وأجرِ الحسابات الهندسية</h3>
+      <p>حاكِ الظواهر الفيزيائية والحيوية داخل <strong>المختبر #30: الترسبات الكلسية بأغشية RO والسيليكا ومؤشر LSI والغسل الكيميائي CIP</strong> وتحقّق من أرقام محطتك عبر <strong>حاسبة الاسترداد والتدفق ومؤشر LSI للتناضح العكسي (RO)</strong> — مجاناً 100% ودون تسجيل.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/ro_membrane_scaling_lab.html?lang=ar">▶ افتح المختبر (60fps)</a>
+      <a class="cta-btn gold" href="../../tools/ro-recovery-flux-lsi-calculator.html?lang=ar">🧮 افتح الحاسبة</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=ar">📘 حزمة الدراسة المجانية</a>
+    </div>
+  </section>
+
+  <section class="content-section" id="sec-matrix">
+    <h2>🔎 مصفوفة التشخيص السريع: العَرَض ← السبب الجذري ← الإجراء التصحيحي</h2>
+    <div tabindex="0" role="region" aria-labelledby="diag-mat-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="diag-mat-cap">مصفوفة التشخيص الميداني (معايير هندسية موثّقة)</caption>
+        <thead><tr><th>العَرَض الملاحظ</th><th>السبب الجذري الرئيسي</th><th>الإجراء التصحيحي المعتمد</th></tr></thead>
+        <tbody><tr><th>قفز ΔP المرحلة 1، هبوط التدفق، نفاذية الأملاح طبيعية</th><td data-label="السبب الجذري">تلوث حيوي (Biofouling) أو تلوث غروي</td><td data-label="الحل الميداني">افحص مرشحات UF/الخرطوشية؛ نفّذ CIP قلوي + مبيد حيوي</td></tr>
+<tr><th>قفز ΔP المرحلة 2/3 وارتفاع نفاذية الأملاح</th><td data-label="السبب الجذري">ترسبات كلسية (CaCO₃ / CaSO₄ / سيليكا)</td><td data-label="الحل الميداني">خفّض الاسترداد R؛ تحقّق من مانع الترسب؛ نفّذ CIP حمضي</td></tr>
+<tr><th>ارتفاع التدفق + قفزة هائلة في نفاذية الأملاح</th><td data-label="السبب الجذري">تلف تأكسدي بالكلور أو تسرب حلقة O-ring</td><td data-label="الحل الميداني">افحص مضخة SMBS وجهد ORP؛ افحص الأوعية للعثور على O-ring تالف</td></tr>
+<tr><th>تصلّب زجاجي بالعناصر الخلفية وفشل CIP الحمضي</th><td data-label="السبب الجذري">ترسّب سيليكا متبلمرة (SiO₂)</td><td data-label="الحل الميداني">خفّض الاسترداد؛ ادرس CIP قلوياً دافئاً متخصصاً أو ABF</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3 id="sec-case">📋 دراسة حالة تطبيقية من محطة فعلية</h3>
+    <div class="case-callout">عملت وحدة تناضح عكسي (RO) لإعادة استخدام المياه الصناعية بقدرة 2,000 m³/d عند استرداد 82% (CF = 5.56×) مع تغذية SiO₂ = 29 mg/L، مما رفع SiO₂ في المحلول المركّز الخلفي إلى 161 mg/L. تضاعف ΔP الخلفي خلال 3 أسابيع وفشل الغسل الحمضي. خفض الاسترداد إلى 75% (SiO₂ بالرجيع = 116 mg/L) والتحول لمانع ترسب مشتّت للسيليكا ثبّتا ΔP لأكثر من 6 أشهر.</div>
+
+    <h3>⚠️ أخطاء تشغيلية وتصميمية مكلفة يجب تجنّبها</h3>
+    <ul><li>الانتظار حتى يهبط تدفق المياه المنتجة 30% قبل تنفيذ CIP — عندها يكون انضغاط الملوثات غير قابل للعكس؛ اغسل دائماً عند +15% في ΔP أو −10% في التدفق المعايَر!</li><li>حقن مخثرات أو بوليمرات كاتيونية قبل RO دون إزالة تامة — فآثار البوليمرات الكاتيونية تلتصق بقوة بأسطح أغشية RO البولي أميدية سالبة الشحنة.</li></ul>
+  </section>
+
+  <section class="content-section" id="sec-faq">
+    <h2>❓ الأسئلة الشائعة في الميدان والاختبارات الهندسية</h2>
+    <details class="faq"><summary>هل يمكن للكلورامينات ملامسة أغشية RO البولي أميدية بأمان؟</summary><p>نعم، يُستخدم أحادي الكلورامين بتركيز منخفض (1–3 mg/L مع صفر كلور حر ودون حديد/منغنيز محفّز) على نطاق واسع في محطات إعادة الاستخدام UF-RO (مثل NEWater) لكبح التلوث الحيوي بأمان.</p></details>
+<details class="faq"><summary>لماذا تُخشى ترسبات السيليكا المتبلمرة بشدة في محطات RO؟</summary><p>بخلاف CaCO₃ (الذي يذوب بسهولة بحمض الستريك)، فإن السيليكا غير المتبلورة المتبلمرة (SiO₂) تشبه الزجاج فعلياً وتكون إزالتها بالغة الصعوبة والتكلفة.</p></details>
+<details class="faq"><summary>ما العوامل التي يصحّحها التدفق المنتج المعايَر (NPF)؟</summary><p>يصحّح لدرجة حرارة مياه التغذية، والضغط الأسموزي لـ TDS الداخل، وصافي الضغط الدافع (NDP) حتى ترى التلوث الحقيقي للغشاء بمعزل عن التغيرات الموسمية.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 أدلة معالجة الأعطال ذات الصلة</h2>
+    <div class="related-grid"><a class="rel-link" href="../cooling-tower-silica-150-mgl-reuse-guide.html?lang=ar">دليل إعادة استخدام المياه في أبراج التبريد: لماذا يحدّ سقف 150 mg/L من SiO₂ دورات التركيز (CoC) →</a>
+<a class="rel-link" href="fix-mbr-high-tmp-membrane-fouling.html">كيفية تشخيص ومعالجة ارتفاع الضغط عبر الغشاء (TMP) وتلوث الأغشية في محطات MBR →</a>
+<a class="rel-link" href="coagulation-jar-test-pac-overdose-zeta-potential.html">معالجة أعطال التخثير واختبار الجرار (Jar Test): تجنّب انقلاب الشحنة بجرعة PAC الزائدة وهروب الندف بالمرسب الصفائحي →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · أدلة هندسية مفتوحة الوصول لمعالجة المياه (30 مختبراً · 30 حاسبة · 29 دليلاً)</span>
+    <span>
+      <a href="../../index.html?lang=ar">30 مختبراً تفاعلياً</a> ·
+      <a href="index.html">15 دليلاً (AR)</a> ·
+      <a href="../index.html?lang=ar">جميع الأدلة</a> ·
+      <a href="../../tools/index.html?lang=ar">الحاسبات الهندسية</a> ·
+      <a href="../../privacy.html">الخصوصية</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../guide_ui.js?v=4"></script>
+</body>
+</html>

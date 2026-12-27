@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>كيفية منع التكهف (NPSHa / NPSHr) في المضخات الطاردة المركزية والمطرقة المائية (Water Hammer) وفق جوكوفسكي | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/guides/ar/prevent-pump-cavitation-npsha-water-hammer.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/guides/prevent-pump-cavitation-npsha-water-hammer.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/guides/es/prevent-pump-cavitation-npsha-water-hammer.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/guides/ja/prevent-pump-cavitation-npsha-water-hammer.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/guides/zh/prevent-pump-cavitation-npsha-water-hammer.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/guides/ar/prevent-pump-cavitation-npsha-water-hammer.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/guides/prevent-pump-cavitation-npsha-water-hammer.html" />
+  <meta name="description" content="إيقاف صوت الحصى الناتج عن التكهف الذي ينقر دفاعات المضخات (NPSHa ≥ NPSHr + 1.0 m) وحماية خطوط الطرد من ضغوط المطرقة المائية الكارثية وفق جوكوفسكي (ΔP = ρ·a·Δv)." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/guides/ar/prevent-pump-cavitation-npsha-water-hammer.html" />
+  <meta property="og:title" content="كيفية منع التكهف (NPSHa / NPSHr) في المضخات الطاردة المركزية والمطرقة المائية (Water Hammer) وفق جوكوفسكي | WaterTech Explained" />
+  <meta property="og:description" content="إيقاف صوت الحصى الناتج عن التكهف الذي ينقر دفاعات المضخات (NPSHa ≥ NPSHr + 1.0 m) وحماية خطوط الطرد من ضغوط المطرقة المائية الكارثية وفق جوكوفسكي (ΔP = ρ·a·Δv)." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="كيفية منع التكهف (NPSHa / NPSHr) في المضخات الطاردة المركزية والمطرقة المائية (Water Hammer) وفق جوكوفسكي | WaterTech Explained" />
+  <meta name="twitter:description" content="إيقاف صوت الحصى الناتج عن التكهف الذي ينقر دفاعات المضخات (NPSHa ≥ NPSHr + 1.0 m) وحماية خطوط الطرد من ضغوط المطرقة المائية الكارثية وفق جوكوفسكي (ΔP = ρ·a·Δv)." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../../tools/calc_common.css?v=4" />
+  <link rel="stylesheet" href="../guides_common.css?v=4" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "inLanguage": "ar", "name": "كيفية منع التكهف (NPSHa / NPSHr) في المضخات الطاردة المركزية والمطرقة المائية (Water Hammer) وفق جوكوفسكي", "description": "إيقاف صوت الحصى الناتج عن التكهف الذي ينقر دفاعات المضخات (NPSHa ≥ NPSHr + 1.0 m) وحماية خطوط الطرد من ضغوط المطرقة المائية الكارثية وفق جوكوفسكي (ΔP = ρ·a·Δv).", "url": "https://watertechexplained.tech/guides/ar/prevent-pump-cavitation-npsha-water-hammer.html", "step": [{"@type": "HowToStep", "position": 1, "name": "الإنصات لصوت «ضخ الحصى» وفحص مقياس ضغط السحب", "text": "صوت طقطقة كالحصى + اهتزاز مقياس ضغط الطرد + هبوط التدفق = التكهف (NPSHa / NPSHr) على خط السحب (انهيار فقاعات البخار بضغط يتجاوز 1,000+ bar على عين الدفّاعة)."}, {"@type": "HowToStep", "position": 2, "name": "حساب NPSHa الحقيقي عند أدنى منسوب لبئر السحب وأعلى حرارة", "text": "NPSHa = P_atm/γ + z_static − h_f,suction − P_vapor/γ. انتبه للمياه الصناعية الساخنة (حرارة 50°C ترفع P_vapor من 0.24 m إلى 1.26 m!) ولمصافي السحب المسدودة."}, {"@type": "HowToStep", "position": 3, "name": "لا تخنق صمام السحب أبداً للتحكم في التدفق!", "text": "إغلاق صمام بوابة السحب يولّد فاقد ضغط ضخماً مباشرة أمام عين الدفّاعة، مما يطلق التكهف فوراً. تحكّم دائماً بالخنق على جهة الطرد — والأفضل خفض السرعة عبر مغيّر التردد (VFD)!"}, {"@type": "HowToStep", "position": 4, "name": "حساب المطرقة المائية (Water Hammer) عند الإغلاق السريع أو انقطاع الكهرباء", "text": "إذا توقفت المياه الجارية بسرعة 2.0 m/s في خط فولاذي (a = 1,050 m/s) في زمن أقصر من 2L/a، فإن ارتفاع ضغط الصدمة ΔH = (1,050 / 9.81) × 2.0 = +214 m (نحو 21 bar!) — مما يفجّر أنابيب PN16 فوراً."}, {"@type": "HowToStep", "position": 5, "name": "تركيب الحماية من الصدمات: تباطؤ VFD، وصمام عدم رجوع صامت، وخزان صدمات", "text": "استبدل صمامات عدم الرجوع المتأرجحة بصمامات صامتة بزنبرك أو قرص مائل مانعة للطرق، وأضف تباطؤ إيقاف ناعم عبر VFD لمدة 15–30s، وركّب وعاء صدمات هيدروهوائياً مشحوناً مسبقاً وصمامات هواء وتفريغ عند النقاط العالية."}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "أدلة عربية", "item": "https://watertechexplained.tech/guides/ar/"}, {"@type": "ListItem", "position": 3, "name": "كيفية منع التكهف (NPSHa / NPSHr) في المضخات الطاردة المركزية والمطرقة المائية (Water Hammer) وفق جوكوفسكي", "item": "https://watertechexplained.tech/guides/ar/prevent-pump-cavitation-npsha-water-hammer.html"}]}, {"@type": "FAQPage", "inLanguage": "ar", "mainEntity": [{"@type": "Question", "name": "لماذا تسجّل أنابيب PVC وHDPE قفزات مطرقة مائية أقل من الفولاذ؟", "acceptedAnswer": {"@type": "Answer", "text": "تتمدد جدران الأنابيب البلاستيكية المرنة قليلاً أثناء مرور موجة الضغط، مما يخفض سرعة الموجة 'a' من ~1,100 m/s (الفولاذ) إلى ~300–400 m/s (HDPE/PVC) — فيقلّص ΔP بنحو 65%."}}, {"@type": "Question", "name": "ما هو الزمن الحرج للإغلاق T_c = 2L / a؟", "acceptedAnswer": {"@type": "Answer", "text": "هو زمن ذهاب موجة الضغط وإيابها إلى الخزان والارتداد منه. أي إغلاق للصمام أسرع من 2L/a يولّد كامل ضغط الصدمة الأقصى لجوكوفسكي."}}, {"@type": "Question", "name": "ما هامش الأمان المطلوب لـ NPSHa فوق NPSHr؟", "acceptedAnswer": {"@type": "Answer", "text": "ما لا يقل عن 1.0 m (أي 3 ft) أو 1.3 × NPSHr عبر كامل نطاق التشغيل، وخاصةً عند التدفق الأقصى حيث يرتفع NPSHr بشدة."}}]}]}</script>
+</head>
+<body class="guides-page guides-detail" data-default-lang="ar" data-static-lang="ar" data-chk-tpl="تم إنجاز {done} / {total} من فحوصات الميدان" data-i18n-prefix="../i18n/" data-guide-slug="prevent-pump-cavitation-npsha-water-hammer">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=ar">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 15 دليلاً بالعربية</a>
+      <a class="tb-pill" href="../../tools/index.html?lang=ar">🧮 30 حاسبة هندسية</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=ar">📘 حزمة الدراسة المجانية</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 المظهر</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=ar">⚡ منشئ المخطط</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=ar">الرئيسية</a> <span aria-hidden="true">/</span>
+    <a href="index.html">أدلة عربية</a> <span aria-hidden="true">/</span>
+    <span>المضخات والهيدروليكا</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● دليل الهندسة الميدانية · المضخات والهيدروليكا</div>
+    <h1>كيفية منع التكهف (NPSHa / NPSHr) في المضخات الطاردة المركزية والمطرقة المائية (Water Hammer) وفق جوكوفسكي</h1>
+    <p class="hero-sub">إيقاف صوت الحصى الناتج عن التكهف الذي ينقر دفاعات المضخات (NPSHa ≥ NPSHr + 1.0 m) وحماية خطوط الطرد من ضغوط المطرقة المائية الكارثية وفق جوكوفسكي (ΔP = ρ·a·Δv).</p>
+    <div class="guide-kpi-grid"><div class="guide-kpi"><div class="guide-kpi-lbl">هامش أمان NPSH</div><div class="guide-kpi-val">NPSHa ≥ NPSHr + 1.0m</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">سرعة خط السحب</div><div class="guide-kpi-val">0.8 – 1.5 m/s</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">موجة صدمة جوكوفسكي</div><div class="guide-kpi-val">ΔH = (a / g) · Δv</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">سرعة الموجة المائية a</div><div class="guide-kpi-val">~1,000–1,200 m/s</div></div></div>
+    <nav class="guide-toc" aria-label="تنقل سريع">
+      <a href="#sec-checklist">✅ قائمة الفحص (5 خطوات)</a>
+      <a href="#sec-matrix">🔎 مصفوفة التشخيص</a>
+      <a href="#sec-case">📋 دراسة حالة تطبيقية</a>
+      <a href="#sec-faq">❓ الأسئلة الشائعة</a>
+      <a href="../../simulations/pump_hammer_npsh_lab.html?lang=ar">▶ تشغيل المختبر التفاعلي (60fps)</a>
+    </nav>
+  </section>
+
+  <section class="content-section" id="sec-checklist">
+    <div class="checklist-head">
+      <h2 style="margin:0;">✅ قائمة الفحص الميداني التفاعلية من 5 خطوات</h2>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span id="guide-chk-count" style="font:700 12.5px var(--mono);color:var(--ok);">0 / 5</span>
+        <button type="button" class="btn-sec" id="guide-chk-reset" style="min-height:36px;padding:5px 11px;font-size:12px;">↺ إعادة ضبط</button>
+      </div>
+    </div>
+    <progress class="guide-prog" id="guide-chk-prog" max="5" value="0" aria-label="تقدم قائمة الفحص الميداني"></progress>
+    <div class="step-list"><label class="step-item" for="step-1">
+  <input class="step-chk" type="checkbox" id="step-1" />
+  <div>
+    <div class="step-title"><span class="step-num">1</span><span>الإنصات لصوت «ضخ الحصى» وفحص مقياس ضغط السحب</span></div>
+    <p class="step-desc">صوت طقطقة كالحصى + اهتزاز مقياس ضغط الطرد + هبوط التدفق = التكهف (NPSHa / NPSHr) على خط السحب (انهيار فقاعات البخار بضغط يتجاوز 1,000+ bar على عين الدفّاعة).</p>
+  </div>
+</label>
+<label class="step-item" for="step-2">
+  <input class="step-chk" type="checkbox" id="step-2" />
+  <div>
+    <div class="step-title"><span class="step-num">2</span><span>حساب NPSHa الحقيقي عند أدنى منسوب لبئر السحب وأعلى حرارة</span></div>
+    <p class="step-desc">NPSHa = P_atm/γ + z_static − h_f,suction − P_vapor/γ. انتبه للمياه الصناعية الساخنة (حرارة 50°C ترفع P_vapor من 0.24 m إلى 1.26 m!) ولمصافي السحب المسدودة.</p>
+  </div>
+</label>
+<label class="step-item" for="step-3">
+  <input class="step-chk" type="checkbox" id="step-3" />
+  <div>
+    <div class="step-title"><span class="step-num">3</span><span>لا تخنق صمام السحب أبداً للتحكم في التدفق!</span></div>
+    <p class="step-desc">إغلاق صمام بوابة السحب يولّد فاقد ضغط ضخماً مباشرة أمام عين الدفّاعة، مما يطلق التكهف فوراً. تحكّم دائماً بالخنق على جهة الطرد — والأفضل خفض السرعة عبر مغيّر التردد (VFD)!</p>
+  </div>
+</label>
+<label class="step-item" for="step-4">
+  <input class="step-chk" type="checkbox" id="step-4" />
+  <div>
+    <div class="step-title"><span class="step-num">4</span><span>حساب المطرقة المائية (Water Hammer) عند الإغلاق السريع أو انقطاع الكهرباء</span></div>
+    <p class="step-desc">إذا توقفت المياه الجارية بسرعة 2.0 m/s في خط فولاذي (a = 1,050 m/s) في زمن أقصر من 2L/a، فإن ارتفاع ضغط الصدمة ΔH = (1,050 / 9.81) × 2.0 = +214 m (نحو 21 bar!) — مما يفجّر أنابيب PN16 فوراً.</p>
+  </div>
+</label>
+<label class="step-item" for="step-5">
+  <input class="step-chk" type="checkbox" id="step-5" />
+  <div>
+    <div class="step-title"><span class="step-num">5</span><span>تركيب الحماية من الصدمات: تباطؤ VFD، وصمام عدم رجوع صامت، وخزان صدمات</span></div>
+    <p class="step-desc">استبدل صمامات عدم الرجوع المتأرجحة بصمامات صامتة بزنبرك أو قرص مائل مانعة للطرق، وأضف تباطؤ إيقاف ناعم عبر VFD لمدة 15–30s، وركّب وعاء صدمات هيدروهوائياً مشحوناً مسبقاً وصمامات هواء وتفريغ عند النقاط العالية.</p>
+  </div>
+</label></div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 اختبر نمط العطل هذا مباشرة بسرعة 60fps وأجرِ الحسابات الهندسية</h3>
+      <p>حاكِ الظواهر الفيزيائية والحيوية داخل <strong>المختبر #24: تكهف المضخات (NPSH) والمطرقة المائية ومغيّر التردد (VFD)</strong> وتحقّق من أرقام محطتك عبر <strong>حاسبة التكهف (NPSH) والمطرقة المائية ومغيّر التردد (VFD)</strong> — مجاناً 100% ودون تسجيل.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/pump_hammer_npsh_lab.html?lang=ar">▶ افتح المختبر (60fps)</a>
+      <a class="cta-btn gold" href="../../tools/pump-npsh-water-hammer-vfd-calculator.html?lang=ar">🧮 افتح الحاسبة</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=ar">📘 حزمة الدراسة المجانية</a>
+    </div>
+  </section>
+
+  <section class="content-section" id="sec-matrix">
+    <h2>🔎 مصفوفة التشخيص السريع: العَرَض ← السبب الجذري ← الإجراء التصحيحي</h2>
+    <div tabindex="0" role="region" aria-labelledby="diag-mat-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="diag-mat-cap">مصفوفة التشخيص الميداني (معايير هندسية موثّقة)</caption>
+        <thead><tr><th>العَرَض الملاحظ</th><th>السبب الجذري الرئيسي</th><th>الإجراء التصحيحي المعتمد</th></tr></thead>
+        <tbody><tr><th>صوت حصى + نقر وتآكل في عين الدفّاعة</th><td data-label="السبب الجذري">انخفاض NPSHa (&lt; NPSHr + 0.6 m)</td><td data-label="الحل الميداني">ارفع منسوب إيقاف بئر السحب؛ كبّر/نظّف أنبوب السحب</td></tr>
+<tr><th>طرقعة عالية عند كل توقف للمضخة</th><td data-label="السبب الجذري">انغلاق صمام عدم الرجوع المتأرجح بعنف (المطرقة المائية)</td><td data-label="الحل الميداني">ركّب صمام عدم رجوع صامت بزنبرك + تباطؤ VFD</td></tr>
+<tr><th>انفجار أنبوب الطرد عند انقطاع الكهرباء</th><td data-label="السبب الجذري">موجة جوكوفسكي غير محكومة تتجاوز تصنيف PN للأنبوب</td><td data-label="الحل الميداني">أضف خزان صدمات هيدروهوائياً + صمام هواء وتفريغ</td></tr>
+<tr><th>سخونة واهتزاز المضخة عند التدفق المنخفض</th><td data-label="السبب الجذري">التشغيل بعيداً إلى يسار نقطة الكفاءة المثلى BEP (تدوير داخلي)</td><td data-label="الحل الميداني">خفّض السرعة بـ VFD؛ أبقِ نقطة التشغيل ضمن 70–120% BEP</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3 id="sec-case">📋 دراسة حالة تطبيقية من محطة فعلية</h3>
+    <div class="case-callout">تعرّضت محطة رفع بقدرة 6,000 m³/d (خط حديد مرن DN250، طول L = 1,200 m، سرعة v = 1.8 m/s) لانفجار حشيتَي شفة أثناء انقطاع الكهرباء عندما أُغلق صمام عدم الرجوع المتأرجح بعنف (صدمة ΔH = 192 m على أنبوب PN16!). التحوّل لصمام عدم رجوع صامت مانع للطرق + خزان صدمات بغشاء سعة 800 L خفّض ذروة الضغط العابر من 22.4 bar إلى 6.8 bar.</div>
+
+    <h3>⚠️ أخطاء تشغيلية وتصميمية مكلفة يجب تجنّبها</h3>
+    <ul><li>نسيان أن المدن المرتفعة (مثل ارتفاع 1,500 m) تفقد نحو 1.7 m من عمود الضغط الجوي — مما ينقص NPSHa بمقدار 1.7 m مقارنة بكتالوجات مستوى سطح البحر!</li><li>تركيب النقّاصة اللامركزية (Eccentric Reducer) بجانبها المسطح للأسفل على خط سحب أفقي (يحتجز جيباً هوائياً أمام المضخة مباشرة؛ ركّبها دائماً بجانبها المسطح للأعلى!).</li></ul>
+  </section>
+
+  <section class="content-section" id="sec-faq">
+    <h2>❓ الأسئلة الشائعة في الميدان والاختبارات الهندسية</h2>
+    <details class="faq"><summary>لماذا تسجّل أنابيب PVC وHDPE قفزات مطرقة مائية أقل من الفولاذ؟</summary><p>تتمدد جدران الأنابيب البلاستيكية المرنة قليلاً أثناء مرور موجة الضغط، مما يخفض سرعة الموجة &#x27;a&#x27; من ~1,100 m/s (الفولاذ) إلى ~300–400 m/s (HDPE/PVC) — فيقلّص ΔP بنحو 65%.</p></details>
+<details class="faq"><summary>ما هو الزمن الحرج للإغلاق T_c = 2L / a؟</summary><p>هو زمن ذهاب موجة الضغط وإيابها إلى الخزان والارتداد منه. أي إغلاق للصمام أسرع من 2L/a يولّد كامل ضغط الصدمة الأقصى لجوكوفسكي.</p></details>
+<details class="faq"><summary>ما هامش الأمان المطلوب لـ NPSHa فوق NPSHr؟</summary><p>ما لا يقل عن 1.0 m (أي 3 ft) أو 1.3 × NPSHr عبر كامل نطاق التشغيل، وخاصةً عند التدفق الأقصى حيث يرتفع NPSHr بشدة.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 أدلة معالجة الأعطال ذات الصلة</h2>
+    <div class="related-grid"><a class="rel-link" href="../aeration-blower-vfd-energy-audit-cube-law.html?lang=ar">خفض استهلاك طاقة التهوية بالمحطة بنسبة 30–45%: قانون التكعيب لـ VFD وتلوث الموزّعات والتحكم الراجع بـ DO →</a>
+<a class="rel-link" href="../hydraulic-grade-line-hgl-backwater-flooding.html?lang=ar">كيفية تدقيق خط الانحدار الهيدروليكي (HGL) لمحطة الصرف الصحي ومنع غمر الهدّارات عند الذروة →</a>
+<a class="rel-link" href="wastewater-operator-exam-top-10-math-traps.html">دليل اختبارات مشغّلي الصرف الصحي وFE WRE: أشهر 10 أفخاخ في المعادلات وتحويل الوحدات →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · أدلة هندسية مفتوحة الوصول لمعالجة المياه (30 مختبراً · 30 حاسبة · 29 دليلاً)</span>
+    <span>
+      <a href="../../index.html?lang=ar">30 مختبراً تفاعلياً</a> ·
+      <a href="index.html">15 دليلاً (AR)</a> ·
+      <a href="../index.html?lang=ar">جميع الأدلة</a> ·
+      <a href="../../tools/index.html?lang=ar">الحاسبات الهندسية</a> ·
+      <a href="../../privacy.html">الخصوصية</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../guide_ui.js?v=4"></script>
+</body>
+</html>

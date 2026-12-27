@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Calculadora de Sopladores AOTR/SOTR, Caudal de Aire (Nm³/h) y Potencia en el Eje (kW) | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/tools/es/blower-aeration-sotr-kw-calculator.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/tools/es/blower-aeration-sotr-kw-calculator.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/blower-aeration-sotr-kw-calculator.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/blower-aeration-sotr-kw-calculator.html" />
+  <meta name="description" content="Calcula la tasa real y estándar de transferencia de oxígeno (AOTR/SOTR), el caudal de aire para difusores de burbuja fina (Nm³/h), la potencia adiabática en el eje del soplador (kW) y la energía específica de aireación (kWh/m³)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/es/blower-aeration-sotr-kw-calculator.html" />
+  <meta property="og:title" content="Calculadora de Sopladores AOTR/SOTR, Caudal de Aire (Nm³/h) y Potencia en el Eje (kW) | WaterTech Explained" />
+  <meta property="og:description" content="Calcula la tasa real y estándar de transferencia de oxígeno (AOTR/SOTR), el caudal de aire para difusores de burbuja fina (Nm³/h), la potencia adiabática en el eje del soplador (kW) y la energía específica de aireación (kWh/m³)." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Calculadora de Sopladores AOTR/SOTR, Caudal de Aire (Nm³/h) y Potencia en el Eje (kW) | WaterTech Explained" />
+  <meta name="twitter:description" content="Calcula la tasa real y estándar de transferencia de oxígeno (AOTR/SOTR), el caudal de aire para difusores de burbuja fina (Nm³/h), la potencia adiabática en el eje del soplador (kW) y la energía específica de aireación (kWh/m³)." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../calc_common.css?v=4" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "inLanguage": "es", "name": "Calculadora de Sopladores AOTR/SOTR, Caudal de Aire (Nm³/h) y Potencia en el Eje (kW)", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web Browser, Android", "url": "https://watertechexplained.tech/tools/es/blower-aeration-sotr-kw-calculator.html", "description": "Calcula la tasa real y estándar de transferencia de oxígeno (AOTR/SOTR), el caudal de aire para difusores de burbuja fina (Nm³/h), la potencia adiabática en el eje del soplador (kW) y la energía específica de aireación (kWh/m³).", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "Calculadoras en Español", "item": "https://watertechexplained.tech/tools/es/"}, {"@type": "ListItem", "position": 3, "name": "Calculadora de Sopladores AOTR/SOTR, Caudal de Aire (Nm³/h) y Potencia en el Eje (kW)", "item": "https://watertechexplained.tech/tools/es/blower-aeration-sotr-kw-calculator.html"}]}, {"@type": "FAQPage", "inLanguage": "es", "mainEntity": [{"@type": "Question", "name": "¿Por qué los sopladores consumen el 60% de la electricidad de una PTAR?", "acceptedAnswer": {"@type": "Answer", "text": "Solo ~10–15% del oxígeno inyectado al agua residual logra disolverse realmente (descontando sumergencia, SOTE y factor alfa), por lo que comprimir aire contra 4–5 m de columna de agua domina los kWh de planta."}}, {"@type": "Question", "name": "¿Cuál es la diferencia entre AOTR y SOTR?", "acceptedAnswer": {"@type": "Answer", "text": "AOTR es el oxígeno transferido realmente en agua residual sucia a temperatura y OD de campo; SOTR es la capacidad estandarizada en agua limpia a 20°C que usan los fabricantes para dimensionar sopladores."}}, {"@type": "Question", "name": "¿Conviene comprar sopladores Roots o turbosopladores?", "acceptedAnswer": {"@type": "Answer", "text": "Para plantas pequeñas (< 1,500 m³/d), los sopladores Roots con VFD y reserva N+1 son robustos y económicos; por encima de 3,000–5,000 m³/d, los turbosopladores de cojinetes magnéticos ahorran 15–25% de energía."}}]}]}</script>
+</head>
+<body class="tools-page tools-detail" data-default-lang="es" data-static-lang="es" data-copied-msg="✓ ¡Resumen copiado!" data-i18n-prefix="../i18n/" data-tool-slug="blower-aeration-sotr-kw-calculator">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=es">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 15 Calculadoras (ES)</a>
+      <a class="tb-pill" href="../../guides/es/index.html">📘 29 Guías Técnicas</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=es">🎓 Guía de Estudio Gratis</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 Tema</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=es">⚡ Diseñador de Procesos</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=es">Inicio</a> <span aria-hidden="true">/</span>
+    <a href="index.html">Calculadoras (ES)</a> <span aria-hidden="true">/</span>
+    <span>AIREACIÓN Y OPEX ENERGÉTICO</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● CALCULADORA GRATUITA · AIREACIÓN Y OPEX ENERGÉTICO</div>
+    <h1>Calculadora de Sopladores AOTR/SOTR, Caudal de Aire (Nm³/h) y Potencia en el Eje (kW)</h1>
+    <p class="hero-sub">Calcula la tasa real y estándar de transferencia de oxígeno (AOTR/SOTR), el caudal de aire para difusores de burbuja fina (Nm³/h), la potencia adiabática en el eje del soplador (kW) y la energía específica de aireación (kWh/m³).</p>
+    <div class="formula-banner">AOTR = Q·(1.15·ΔBOD + 4.57·ΔNH₄)  |  SOTR = AOTR ÷ α  |  Air = SOTR ÷ (0.28 × SOTE)</div>
+  </section>
+
+  <section class="calc-grid" aria-label="Calculadora">
+    <div class="panel">
+      <h2>⚙️ Parámetros de Diseño y Escenarios Rápidos</h2>
+      <div class="preset-row" role="group" aria-label="Escenarios"><button type="button" class="preset-btn active" data-preset="{&quot;flow&quot;: 500, &quot;bod_rem&quot;: 220, &quot;nh4_rem&quot;: 30, &quot;depth&quot;: 4.5, &quot;sote_m&quot;: 5.5, &quot;alpha&quot;: 0.55, &quot;eff&quot;: 0.68}">500 m³/d Burbuja Fina (4.5 m)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 500, &quot;bod_rem&quot;: 220, &quot;nh4_rem&quot;: 30, &quot;depth&quot;: 4.5, &quot;sote_m&quot;: 2.2, &quot;alpha&quot;: 0.75, &quot;eff&quot;: 0.65}">Burbuja Gruesa (¡Alta Potencia!)</button>
+<button type="button" class="preset-btn" data-preset="{&quot;flow&quot;: 5000, &quot;bod_rem&quot;: 200, &quot;nh4_rem&quot;: 28, &quot;depth&quot;: 5.5, &quot;sote_m&quot;: 6.0, &quot;alpha&quot;: 0.58, &quot;eff&quot;: 0.74}">PTAR Municipal 5,000 m³/d</button></div>
+      <form id="wt-calc-form" data-calc="blower_aeration" novalidate>
+        <fieldset class="calc-fs">
+          <legend>Ingrese datos de planta o examen</legend>
+          <div class="field-grid"><div class="field"><label for="f-flow">Caudal Q (m³/d)</label><input id="f-flow" name="flow" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="500" /></div>
+<div class="field"><label for="f-bod_rem">DBO₅ Removida (mg/L)</label><input id="f-bod_rem" name="bod_rem" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="220" /></div>
+<div class="field"><label for="f-nh4_rem">NH₄⁺-N Nitrificado (mg/L)</label><input id="f-nh4_rem" name="nh4_rem" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="30" /></div>
+<div class="field"><label for="f-depth">Profundidad de Sumergencia del Difusor (m)</label><input id="f-depth" name="depth" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="4.5" /></div>
+<div class="field"><label for="f-sote_m">SOTE en Agua Limpia (%/m de profundidad)</label><input id="f-sote_m" name="sote_m" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="5.5" /><span class="hint">Burbuja fina: 5–6.5%/m · Gruesa: 2%/m</span></div>
+<div class="field"><label for="f-alpha">Factor de Corrección Alfa en Campo α</label><input id="f-alpha" name="alpha" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.55" /><span class="hint">Burbuja fina en agua residual: 0.45–0.65</span></div>
+<div class="field"><label for="f-eff">Eficiencia Global Cable-a-Aire del Soplador</label><input id="f-eff" name="eff" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="0.68" /><span class="hint">Roots: 0.60–0.68 · Turbo: 0.75–0.82</span></div></div>
+        </fieldset>
+        <div class="btn-row">
+          <button type="submit" class="btn-calc">Recalcular</button>
+          <button type="button" class="btn-sec" id="calc-copy-btn">📋 Copiar Resumen</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>📊 Resultado de Ingeniería y Diagnóstico</h2>
+      <output id="calc-output" role="status" aria-live="polite" style="display:block;">
+        <div id="calc-status" class="status-banner">Calculando…</div>
+        <div id="calc-kpis" class="kpi-grid"></div>
+      </output>
+    </div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 Observa esta física animada en vivo a 60fps</h3>
+      <p>Mueve controles deslizantes y observa la respuesta hidráulica y biológica en <strong>Lab #05: Sopladores con VFD y el Impuesto del 10% de Oxígeno</strong> — con Guía de Estudio gratis y App Android Offline.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/aeration_vfd_lab.html?lang=es">▶ Abrir Lab 60fps</a>
+      <a class="cta-btn gold" href="../../simulations/custom_process_builder.html?lang=es">⚡ CAD y BOQ Completo</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=es">📘 Guía de Estudio Gratis</a>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>📐 Ejemplo Resuelto y Criterios de Diseño</h2>
+    <p>Una PTAR de 500 m³/d que remueve 220 mg/L de DBO₅ y 30 mg/L de NH₄-N requiere AOTR = 195 kg O₂/d. Al dividir entre α = 0.55 se obtiene SOTR = 355 kg/d. A 4.5 m de sumergencia (SOTE 24.8%), el caudal de aire es 213 Nm³/h con ~5.1 kW continuos de soplador.</p>
+
+    <div tabindex="0" role="region" aria-labelledby="bench-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="bench-cap">Criterios de Diseño de Referencia (Metcalf &amp; Eddy 5.ª ed. / WEF MOP 8 / US EPA / AWWA)</caption>
+        <thead><tr><th>Parámetro</th><th>Rango de Diseño</th><th>Nota de Ingeniería</th></tr></thead>
+        <tbody><tr><th>Demanda de Oxígeno por DBO₅</th><td class="mono" data-label="Rango de Diseño">1.1 – 1.2 kg O₂ / kg BOD₅</td><td data-label="Nota de Ingeniería">Mayor a alta edad del lodo SRT (respiración endógena)</td></tr>
+<tr><th>Demanda de O₂ por Nitrificación</th><td class="mono" data-label="Rango de Diseño">4.57 kg O₂ / kg NH₄-N</td><td data-label="Nota de Ingeniería">La desnitrificación acredita 2.86 kg O₂/kg NO₃-N</td></tr>
+<tr><th>Oxígeno en Aire Seco</th><td class="mono" data-label="Rango de Diseño">0.28 kg O₂ / Nm³ air</td><td data-label="Nota de Ingeniería">21% O₂ en volumen ≈ 23.2% en masa</td></tr>
+<tr><th>Peso de la Aireación en Energía PTAR</th><td class="mono" data-label="Rango de Diseño">50% – 65% of total kWh</td><td data-label="Nota de Ingeniería">Mayor palanca de ahorro OPEX mediante control de OD + VFD</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3>⚠️ Errores Comunes en Planta y Exámenes</h3>
+    <ul><li>Olvidar la demanda de 4.57 kg O₂ por kg de NH₄⁺-N nitrificado: ¡el nitrógeno suele consumir MÁS oxígeno que la propia DBO₅!</li><li>Usar el SOTE en agua limpia sin aplicar el factor alfa del agua residual (α ≈ 0.50–0.60) subdimensiona los sopladores casi en un factor de 2×.</li><li>Sobre-airear hasta OD de 4–5 mg/L desperdicia 25–40% de la electricidad total de la planta sin aportar remoción adicional de DBO₅.</li></ul>
+  </section>
+
+  <section class="content-section">
+    <h2>❓ Preguntas Frecuentes de Ingeniería</h2>
+    <details class="faq"><summary>¿Por qué los sopladores consumen el 60% de la electricidad de una PTAR?</summary><p>Solo ~10–15% del oxígeno inyectado al agua residual logra disolverse realmente (descontando sumergencia, SOTE y factor alfa), por lo que comprimir aire contra 4–5 m de columna de agua domina los kWh de planta.</p></details>
+<details class="faq"><summary>¿Cuál es la diferencia entre AOTR y SOTR?</summary><p>AOTR es el oxígeno transferido realmente en agua residual sucia a temperatura y OD de campo; SOTR es la capacidad estandarizada en agua limpia a 20°C que usan los fabricantes para dimensionar sopladores.</p></details>
+<details class="faq"><summary>¿Conviene comprar sopladores Roots o turbosopladores?</summary><p>Para plantas pequeñas (&lt; 1,500 m³/d), los sopladores Roots con VFD y reserva N+1 son robustos y económicos; por encima de 3,000–5,000 m³/d, los turbosopladores de cojinetes magnéticos ahorran 15–25% de energía.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 Calculadoras Relacionadas</h2>
+    <div class="related-grid"><a class="rel-link" href="alkalinity-nitrification-714-calculator.html">Calculadora Regla 7.14 de Alcalinidad, Recuperación por Desnitrificación y Dosificación de Carbonato →</a>
+<a class="rel-link" href="mbbr-media-fill-sizing-calculator.html">Calculadora de Porcentaje de Llenado MBBR (30–67%), Área de Biopelícula y Dimensionamiento de Reactor →</a>
+<a class="rel-link" href="pump-npsh-water-hammer-vfd-calculator.html">Calculadora de Cavitación (NPSHa / NPSHr), Golpe de Ariete Joukowsky (ΔP) y Leyes de Afinidad VFD →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Calculadoras de Ingeniería de Acceso Abierto (30 Labs · 30 Calculadoras · 6 Idiomas)</span>
+    <span>
+      <a href="../../index.html?lang=es">30 Labs 60fps</a> ·
+      <a href="index.html">15 Calculadoras (ES)</a> ·
+      <a href="../index.html?lang=es">Todas las Calculadoras</a> ·
+      <a href="../../guides/es/index.html">Guías</a> ·
+      <a href="../../privacy.html">Privacidad</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../calc_engine.js?v=4"></script>
+</body>
+</html>

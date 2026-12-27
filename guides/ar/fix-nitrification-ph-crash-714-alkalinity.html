@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>لماذا تؤدي النترتة إلى انهيار الرقم الهيدروجيني pH (قاعدة القلوية 7.14) وحل الحقن بـ NaHCO₃ | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/guides/ar/fix-nitrification-ph-crash-714-alkalinity.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/guides/fix-nitrification-ph-crash-714-alkalinity.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/guides/es/fix-nitrification-ph-crash-714-alkalinity.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/guides/ja/fix-nitrification-ph-crash-714-alkalinity.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/guides/zh/fix-nitrification-ph-crash-714-alkalinity.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/guides/ar/fix-nitrification-ph-crash-714-alkalinity.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/guides/fix-nitrification-ph-crash-714-alkalinity.html" />
+  <meta name="description" content="افهم لماذا يستهلك تحويل 1 mg/L من NH₄⁺-N مقدار 7.14 mg/L من القلوية (كـ CaCO₃)، ولماذا يتوقف تفاعل النترتة عند هبوط pH دون 6.5، وكيفية حساب جرعة NaHCO₃ أو استرداد القلوية عبر نزع النيتروجين." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/guides/ar/fix-nitrification-ph-crash-714-alkalinity.html" />
+  <meta property="og:title" content="لماذا تؤدي النترتة إلى انهيار الرقم الهيدروجيني pH (قاعدة القلوية 7.14) وحل الحقن بـ NaHCO₃ | WaterTech Explained" />
+  <meta property="og:description" content="افهم لماذا يستهلك تحويل 1 mg/L من NH₄⁺-N مقدار 7.14 mg/L من القلوية (كـ CaCO₃)، ولماذا يتوقف تفاعل النترتة عند هبوط pH دون 6.5، وكيفية حساب جرعة NaHCO₃ أو استرداد القلوية عبر نزع النيتروجين." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="لماذا تؤدي النترتة إلى انهيار الرقم الهيدروجيني pH (قاعدة القلوية 7.14) وحل الحقن بـ NaHCO₃ | WaterTech Explained" />
+  <meta name="twitter:description" content="افهم لماذا يستهلك تحويل 1 mg/L من NH₄⁺-N مقدار 7.14 mg/L من القلوية (كـ CaCO₃)، ولماذا يتوقف تفاعل النترتة عند هبوط pH دون 6.5، وكيفية حساب جرعة NaHCO₃ أو استرداد القلوية عبر نزع النيتروجين." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../../tools/calc_common.css?v=4" />
+  <link rel="stylesheet" href="../guides_common.css?v=4" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "inLanguage": "ar", "name": "لماذا تؤدي النترتة إلى انهيار الرقم الهيدروجيني pH (قاعدة القلوية 7.14) وحل الحقن بـ NaHCO₃", "description": "افهم لماذا يستهلك تحويل 1 mg/L من NH₄⁺-N مقدار 7.14 mg/L من القلوية (كـ CaCO₃)، ولماذا يتوقف تفاعل النترتة عند هبوط pH دون 6.5، وكيفية حساب جرعة NaHCO₃ أو استرداد القلوية عبر نزع النيتروجين.", "url": "https://watertechexplained.tech/guides/ar/fix-nitrification-ph-crash-714-alkalinity.html", "step": [{"@type": "HowToStep", "position": 1, "name": "راقب قلوية المياه الخارجة قبل هبوط pH", "text": "القلوية (كـ CaCO₃) هي المصدّ المنظّم للرقم الهيدروجيني pH. بمجرد انخفاض القلوية الخارجة دون 50 mg/L كـ CaCO₃، ينهار pH بسرعة من 7.0 إلى 5.5–6.0 خلال ساعات قليلة."}, {"@type": "HowToStep", "position": 2, "name": "إجراء حساب توازن القلوية 7.14 بدقة", "text": "اضرب تركيز NH₄⁺-N المؤكسد بالنترتة (mg/L) × 7.14 لحساب القلوية المستهلكة، ثم اطرح 3.57 × تركيز NO₃⁻-N المنزوع إذا كانت المنطقة ناقصة الأكسجين فعّالة. حافظ دائماً على قلوية متبقية ≥ 70–80 mg/L كـ CaCO₃."}, {"@type": "HowToStep", "position": 3, "name": "حساب جرعة القلوية الكيميائية بدقة", "text": "لإضافة 1 mg/L قلوية (كـ CaCO₃): احقن 1.68 mg/L من بيكربونات الصوديوم (NaHCO₃ — الأكثر أماناً وذاتية التنظيم قرب pH 8.3)، أو 1.06 mg/L من رماد الصودا (Na₂CO₃)، أو 0.80 mg/L من NaOH (مع خطر تجاوز pH)."}, {"@type": "HowToStep", "position": 4, "name": "تفعيل أو تعزيز نزع النيتروجين الأمامي (استرداد مجاني بنسبة 50%)", "text": "كل 1 mg/L من NO₃⁻-N يتم نزعه في المنطقة ناقصة الأكسجين يعيد 3.57 mg/L من القلوية (كـ CaCO₃) — مما يخفض فاتورة بيكربونات الصوديوم بنسبة تصل إلى 40–50% بشكل دائم."}, {"@type": "HowToStep", "position": 5, "name": "فحص المياه اليسرة وتدفقات الأمونيا العالية (المستشفيات، الراشح، عصارة المطامر)", "text": "المياه البلدية اليسرة (قلوية < 120 mg/L) أو التدفقات عالية الأمونيا (> 60 mg/L مثل المستشفيات أو راشح تجفيف الحمأة) تستنفد القلوية حتماً ما لم تتوفر منظومة حقن قلوية مخصصة."}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "أدلة عربية", "item": "https://watertechexplained.tech/guides/ar/"}, {"@type": "ListItem", "position": 3, "name": "لماذا تؤدي النترتة إلى انهيار الرقم الهيدروجيني pH (قاعدة القلوية 7.14) وحل الحقن بـ NaHCO₃", "item": "https://watertechexplained.tech/guides/ar/fix-nitrification-ph-crash-714-alkalinity.html"}]}, {"@type": "FAQPage", "inLanguage": "ar", "mainEntity": [{"@type": "Question", "name": "عند أي قيمة pH تتوقف عملية النترتة؟", "acceptedAnswer": {"@type": "Answer", "text": "تتباطأ النترتة بشدة دون pH 6.8 (تُفقد نحو 50% من الكفاءة عند pH 6.3) وتتوقف شبه كلياً دون pH 5.8–6.0."}}, {"@type": "Question", "name": "لماذا يُفضَّل NaHCO₃ على NaOH في المحطات الصغيرة والمتوسطة؟", "acceptedAnswer": {"@type": "Answer", "text": "بيكربونات الصوديوم تنظّم المحلول طبيعياً قرب pH 8.3، فلا يمكن لأي جرعة زائدة عرضية أن ترفع pH حوض التهوية إلى 10+ وتقتل البكتيريا كما يفعل الصودا الكاوية (NaOH)."}}, {"@type": "Question", "name": "ما مقدار القلوية التي يستهلكها الشب (Alum) أو كلوريد الحديديك؟", "acceptedAnswer": {"@type": "Answer", "text": "يستهلك الشب السائل التجاري نحو 0.50 mg CaCO₃ لكل mg شب، ويستهلك كلوريد الحديديك (FeCl₃) نحو 0.93 mg CaCO₃ لكل mg FeCl₃ — ويجب دائماً إضافتهما إلى ميزانية القلوية 7.14."}}]}]}</script>
+</head>
+<body class="guides-page guides-detail" data-default-lang="ar" data-static-lang="ar" data-chk-tpl="تم إنجاز {done} / {total} من فحوصات الميدان" data-i18n-prefix="../i18n/" data-guide-slug="fix-nitrification-ph-crash-714-alkalinity">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=ar">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 15 دليلاً بالعربية</a>
+      <a class="tb-pill" href="../../tools/index.html?lang=ar">🧮 30 حاسبة هندسية</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=ar">📘 حزمة الدراسة المجانية</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 المظهر</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=ar">⚡ منشئ المخطط</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=ar">الرئيسية</a> <span aria-hidden="true">/</span>
+    <a href="index.html">أدلة عربية</a> <span aria-hidden="true">/</span>
+    <span>النترتة والكيمياء</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● دليل الهندسة الميدانية · النترتة والكيمياء</div>
+    <h1>لماذا تؤدي النترتة إلى انهيار الرقم الهيدروجيني pH (قاعدة القلوية 7.14) وحل الحقن بـ NaHCO₃</h1>
+    <p class="hero-sub">افهم لماذا يستهلك تحويل 1 mg/L من NH₄⁺-N مقدار 7.14 mg/L من القلوية (كـ CaCO₃)، ولماذا يتوقف تفاعل النترتة عند هبوط pH دون 6.5، وكيفية حساب جرعة NaHCO₃ أو استرداد القلوية عبر نزع النيتروجين.</p>
+    <div class="guide-kpi-grid"><div class="guide-kpi"><div class="guide-kpi-lbl">القلوية المستهلكة</div><div class="guide-kpi-val">7.14 mg/mg NH₄-N</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">استرداد المنطقة اللاهوائية-الناقصة</div><div class="guide-kpi-val">+3.57 mg/mg NO₃-N</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">القلوية المتبقية الآمنة</div><div class="guide-kpi-val">≥ 60 – 80 mg/L</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">قيمة pH المستهدفة</div><div class="guide-kpi-val">6.8 – 7.6</div></div></div>
+    <nav class="guide-toc" aria-label="تنقل سريع">
+      <a href="#sec-checklist">✅ قائمة الفحص (5 خطوات)</a>
+      <a href="#sec-matrix">🔎 مصفوفة التشخيص</a>
+      <a href="#sec-case">📋 دراسة حالة تطبيقية</a>
+      <a href="#sec-faq">❓ الأسئلة الشائعة</a>
+      <a href="../../simulations/alkalinity_nitrification_lab.html?lang=ar">▶ تشغيل المختبر التفاعلي (60fps)</a>
+    </nav>
+  </section>
+
+  <section class="content-section" id="sec-checklist">
+    <div class="checklist-head">
+      <h2 style="margin:0;">✅ قائمة الفحص الميداني التفاعلية من 5 خطوات</h2>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span id="guide-chk-count" style="font:700 12.5px var(--mono);color:var(--ok);">0 / 5</span>
+        <button type="button" class="btn-sec" id="guide-chk-reset" style="min-height:36px;padding:5px 11px;font-size:12px;">↺ إعادة ضبط</button>
+      </div>
+    </div>
+    <progress class="guide-prog" id="guide-chk-prog" max="5" value="0" aria-label="تقدم قائمة الفحص الميداني"></progress>
+    <div class="step-list"><label class="step-item" for="step-1">
+  <input class="step-chk" type="checkbox" id="step-1" />
+  <div>
+    <div class="step-title"><span class="step-num">1</span><span>راقب قلوية المياه الخارجة قبل هبوط pH</span></div>
+    <p class="step-desc">القلوية (كـ CaCO₃) هي المصدّ المنظّم للرقم الهيدروجيني pH. بمجرد انخفاض القلوية الخارجة دون 50 mg/L كـ CaCO₃، ينهار pH بسرعة من 7.0 إلى 5.5–6.0 خلال ساعات قليلة.</p>
+  </div>
+</label>
+<label class="step-item" for="step-2">
+  <input class="step-chk" type="checkbox" id="step-2" />
+  <div>
+    <div class="step-title"><span class="step-num">2</span><span>إجراء حساب توازن القلوية 7.14 بدقة</span></div>
+    <p class="step-desc">اضرب تركيز NH₄⁺-N المؤكسد بالنترتة (mg/L) × 7.14 لحساب القلوية المستهلكة، ثم اطرح 3.57 × تركيز NO₃⁻-N المنزوع إذا كانت المنطقة ناقصة الأكسجين فعّالة. حافظ دائماً على قلوية متبقية ≥ 70–80 mg/L كـ CaCO₃.</p>
+  </div>
+</label>
+<label class="step-item" for="step-3">
+  <input class="step-chk" type="checkbox" id="step-3" />
+  <div>
+    <div class="step-title"><span class="step-num">3</span><span>حساب جرعة القلوية الكيميائية بدقة</span></div>
+    <p class="step-desc">لإضافة 1 mg/L قلوية (كـ CaCO₃): احقن 1.68 mg/L من بيكربونات الصوديوم (NaHCO₃ — الأكثر أماناً وذاتية التنظيم قرب pH 8.3)، أو 1.06 mg/L من رماد الصودا (Na₂CO₃)، أو 0.80 mg/L من NaOH (مع خطر تجاوز pH).</p>
+  </div>
+</label>
+<label class="step-item" for="step-4">
+  <input class="step-chk" type="checkbox" id="step-4" />
+  <div>
+    <div class="step-title"><span class="step-num">4</span><span>تفعيل أو تعزيز نزع النيتروجين الأمامي (استرداد مجاني بنسبة 50%)</span></div>
+    <p class="step-desc">كل 1 mg/L من NO₃⁻-N يتم نزعه في المنطقة ناقصة الأكسجين يعيد 3.57 mg/L من القلوية (كـ CaCO₃) — مما يخفض فاتورة بيكربونات الصوديوم بنسبة تصل إلى 40–50% بشكل دائم.</p>
+  </div>
+</label>
+<label class="step-item" for="step-5">
+  <input class="step-chk" type="checkbox" id="step-5" />
+  <div>
+    <div class="step-title"><span class="step-num">5</span><span>فحص المياه اليسرة وتدفقات الأمونيا العالية (المستشفيات، الراشح، عصارة المطامر)</span></div>
+    <p class="step-desc">المياه البلدية اليسرة (قلوية &lt; 120 mg/L) أو التدفقات عالية الأمونيا (&gt; 60 mg/L مثل المستشفيات أو راشح تجفيف الحمأة) تستنفد القلوية حتماً ما لم تتوفر منظومة حقن قلوية مخصصة.</p>
+  </div>
+</label></div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 اختبر نمط العطل هذا مباشرة بسرعة 60fps وأجرِ الحسابات الهندسية</h3>
+      <p>حاكِ الظواهر الفيزيائية والحيوية داخل <strong>المختبر #08: انهيار القلوية 7.14 وعملية النترتة</strong> وتحقّق من أرقام محطتك عبر <strong>حاسبة القلوية 7.14 وجرعة بيكربونات الصوديوم (NaHCO₃)</strong> — مجاناً 100% ودون تسجيل.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/alkalinity_nitrification_lab.html?lang=ar">▶ افتح المختبر (60fps)</a>
+      <a class="cta-btn gold" href="../../tools/alkalinity-nitrification-714-calculator.html?lang=ar">🧮 افتح الحاسبة</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=ar">📘 حزمة الدراسة المجانية</a>
+    </div>
+  </section>
+
+  <section class="content-section" id="sec-matrix">
+    <h2>🔎 مصفوفة التشخيص السريع: العَرَض ← السبب الجذري ← الإجراء التصحيحي</h2>
+    <div tabindex="0" role="region" aria-labelledby="diag-mat-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="diag-mat-cap">مصفوفة التشخيص الميداني (معايير هندسية موثّقة)</caption>
+        <thead><tr><th>العَرَض الملاحظ</th><th>السبب الجذري الرئيسي</th><th>الإجراء التصحيحي المعتمد</th></tr></thead>
+        <tbody><tr><th>pH = 6.2، وارتفاع NH₄⁺، مع DO = 3.0 mg/L</th><td data-label="السبب الجذري">استنفاد القلوية (&lt; 30 mg/L كـ CaCO₃)</td><td data-label="الحل الميداني">احقن NaHCO₃ فوراً لاستعادة القلوية ≥ 80 mg/L</td></tr>
+<tr><th>مياه مستشفيات أو مجمعات سكنية بـ NH₄⁺ = 85 mg/L</th><td data-label="السبب الجذري">القلوية المطلوبة 7.14 × 80 = 571 mg/L!</td><td data-label="الحل الميداني">ركّب منظومة حقن قلوية مضبوطة بـ pH + تدوير للمنطقة ناقصة الأكسجين</td></tr>
+<tr><th>إضافة الشب (Alum) أو الحديديك لإزالة الفوسفور مسبقاً</th><td data-label="السبب الجذري">المخثّرات تستهلك قلوية إضافية!</td><td data-label="الحل الميداني">أضف 0.50 mg قلوية لكل mg شب أو 0.93 لكل mg FeCl₃</td></tr>
+<tr><th>فاتورة كيميائية مرتفعة لـ NaHCO₃</th><td data-label="السبب الجذري">غياب التدوير الداخلي إلى الحوض ناقص الأكسجين</td><td data-label="الحل الميداني">ارفع التدوير الداخلي IR (200–300%) لاسترداد 3.57 قلوية</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3 id="sec-case">📋 دراسة حالة تطبيقية من محطة فعلية</h3>
+    <div class="case-callout">بلغ تركيز NH₄⁺-N الداخل لمحطة مفاعل حيوي غشائي (MBR) لمركز طبي بقدرة 600 m³/d قيمة 75 mg/L والقلوية 190 mg/L. تطلّبت نترتة 70 mg/L استهلاك 70 × 7.14 = 500 mg/L كـ CaCO₃. وحتى مع نزع 35 mg/L نيتروجين (استرداد +125 mg/L)، بلغ العجز الصافي للحفاظ على متبقي 80 mg/L نحو 500 − 190 − 125 + 80 = 265 mg/L كـ CaCO₃ ← أي 600 × 265 × 1.68 / 1,000 = 267 kg/d من NaHCO₃.</div>
+
+    <h3>⚠️ أخطاء تشغيلية وتصميمية مكلفة يجب تجنّبها</h3>
+    <ul><li>استخدام 1.0 mg من NaHCO₃ لكل 1.0 mg عجز CaCO₃ — معامل التحويل المولي الصحيح هو 1.68 (لأن الوزن الجزيئي لـ NaHCO₃ = 84 مقابل الوزن المكافئ لـ CaCO₃ = 50، أي 84/50 = 1.68)!</li><li>افتراض أن pH الداخل المتعادل 7.2 يعني توفر قلوية كافية — إذ يمكن للمياه اليسرة أن تكون عند pH 7.3 بقلوية لا تتجاوز 40 mg/L كـ CaCO₃!</li></ul>
+  </section>
+
+  <section class="content-section" id="sec-faq">
+    <h2>❓ الأسئلة الشائعة في الميدان والاختبارات الهندسية</h2>
+    <details class="faq"><summary>عند أي قيمة pH تتوقف عملية النترتة؟</summary><p>تتباطأ النترتة بشدة دون pH 6.8 (تُفقد نحو 50% من الكفاءة عند pH 6.3) وتتوقف شبه كلياً دون pH 5.8–6.0.</p></details>
+<details class="faq"><summary>لماذا يُفضَّل NaHCO₃ على NaOH في المحطات الصغيرة والمتوسطة؟</summary><p>بيكربونات الصوديوم تنظّم المحلول طبيعياً قرب pH 8.3، فلا يمكن لأي جرعة زائدة عرضية أن ترفع pH حوض التهوية إلى 10+ وتقتل البكتيريا كما يفعل الصودا الكاوية (NaOH).</p></details>
+<details class="faq"><summary>ما مقدار القلوية التي يستهلكها الشب (Alum) أو كلوريد الحديديك؟</summary><p>يستهلك الشب السائل التجاري نحو 0.50 mg CaCO₃ لكل mg شب، ويستهلك كلوريد الحديديك (FeCl₃) نحو 0.93 mg CaCO₃ لكل mg FeCl₃ — ويجب دائماً إضافتهما إلى ميزانية القلوية 7.14.</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 أدلة معالجة الأعطال ذات الصلة</h2>
+    <div class="related-grid"><a class="rel-link" href="../anoxic-vs-anaerobic-zones-bardenpho-a2o.html?lang=ar">المناطق ناقصة الأكسجين مقابل اللاهوائية والهوائية: منع تسمّم النترات في أنظمة A²/O وBNR →</a>
+<a class="rel-link" href="fix-rising-sludge-denitrification-clarifier.html">كيفية إيقاف طفو الحمأة بسبب نزع النيتروجين وتصاعد غاز N₂ في أحواض الترسيب الثانوي →</a>
+<a class="rel-link" href="wastewater-operator-exam-top-10-math-traps.html">دليل اختبارات مشغّلي الصرف الصحي وFE WRE: أشهر 10 أفخاخ في المعادلات وتحويل الوحدات →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · أدلة هندسية مفتوحة الوصول لمعالجة المياه (30 مختبراً · 30 حاسبة · 29 دليلاً)</span>
+    <span>
+      <a href="../../index.html?lang=ar">30 مختبراً تفاعلياً</a> ·
+      <a href="index.html">15 دليلاً (AR)</a> ·
+      <a href="../index.html?lang=ar">جميع الأدلة</a> ·
+      <a href="../../tools/index.html?lang=ar">الحاسبات الهندسية</a> ·
+      <a href="../../privacy.html">الخصوصية</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../guide_ui.js?v=4"></script>
+</body>
+</html>

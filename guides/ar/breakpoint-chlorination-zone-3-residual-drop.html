@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-calc-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>لماذا يؤدي حقن مزيد من الكلور إلى هبوط المتبقي: منحنى الكلورة عند نقطة الانكسار 7.6:1 ومنحنى HOCl عند pH 7.5 | WaterTech Explained</title>
+  <link rel="canonical" href="https://watertechexplained.tech/guides/ar/breakpoint-chlorination-zone-3-residual-drop.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/guides/breakpoint-chlorination-zone-3-residual-drop.html" />
+  <link rel="alternate" hreflang="es" href="https://watertechexplained.tech/guides/es/breakpoint-chlorination-zone-3-residual-drop.html" />
+  <link rel="alternate" hreflang="ja" href="https://watertechexplained.tech/guides/ja/breakpoint-chlorination-zone-3-residual-drop.html" />
+  <link rel="alternate" hreflang="zh" href="https://watertechexplained.tech/guides/zh/breakpoint-chlorination-zone-3-residual-drop.html" />
+  <link rel="alternate" hreflang="ar" href="https://watertechexplained.tech/guides/ar/breakpoint-chlorination-zone-3-residual-drop.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/guides/breakpoint-chlorination-zone-3-residual-drop.html" />
+  <meta name="description" content="حلّ اللغز الأول في اختبارات المشغّلين والمحطات: لماذا ينخفض الكلور المتبقي بين نسبتَي 5:1 و7.6:1 من Cl₂:NH₃-N (هبوط المنطقة 3)، ولماذا يخفض ارتفاع pH &gt; 8.0 قوة التطهير الفعّالة لـ HOCl بنسبة 90%." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/guides/ar/breakpoint-chlorination-zone-3-residual-drop.html" />
+  <meta property="og:title" content="لماذا يؤدي حقن مزيد من الكلور إلى هبوط المتبقي: منحنى الكلورة عند نقطة الانكسار 7.6:1 ومنحنى HOCl عند pH 7.5 | WaterTech Explained" />
+  <meta property="og:description" content="حلّ اللغز الأول في اختبارات المشغّلين والمحطات: لماذا ينخفض الكلور المتبقي بين نسبتَي 5:1 و7.6:1 من Cl₂:NH₃-N (هبوط المنطقة 3)، ولماذا يخفض ارتفاع pH &gt; 8.0 قوة التطهير الفعّالة لـ HOCl بنسبة 90%." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="لماذا يؤدي حقن مزيد من الكلور إلى هبوط المتبقي: منحنى الكلورة عند نقطة الانكسار 7.6:1 ومنحنى HOCl عند pH 7.5 | WaterTech Explained" />
+  <meta name="twitter:description" content="حلّ اللغز الأول في اختبارات المشغّلين والمحطات: لماذا ينخفض الكلور المتبقي بين نسبتَي 5:1 و7.6:1 من Cl₂:NH₃-N (هبوط المنطقة 3)، ولماذا يخفض ارتفاع pH &gt; 8.0 قوة التطهير الفعّالة لـ HOCl بنسبة 90%." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=6" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@500;700;800&amp;display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../../tools/calc_common.css?v=4" />
+  <link rel="stylesheet" href="../guides_common.css?v=4" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "HowTo", "inLanguage": "ar", "name": "لماذا يؤدي حقن مزيد من الكلور إلى هبوط المتبقي: منحنى الكلورة عند نقطة الانكسار 7.6:1 ومنحنى HOCl عند pH 7.5", "description": "حلّ اللغز الأول في اختبارات المشغّلين والمحطات: لماذا ينخفض الكلور المتبقي بين نسبتَي 5:1 و7.6:1 من Cl₂:NH₃-N (هبوط المنطقة 3)، ولماذا يخفض ارتفاع pH > 8.0 قوة التطهير الفعّالة لـ HOCl بنسبة 90%.", "url": "https://watertechexplained.tech/guides/ar/breakpoint-chlorination-zone-3-residual-drop.html", "step": [{"@type": "HowToStep", "position": 1, "name": "قياس أمونيا المخرج (NH₃-N) فوراً", "text": "إذا هبط الكلور المتبقي عند رفع مضخة الكلور، افحص تركيز NH₃-N مباشرة قبل حوض التلامس بالكلور. حتى 2 mg/L من الأمونيا الهاربة تنشئ حاجز نقطة انكسار يحتاج 15–20 mg/L من الكلور!"}, {"@type": "HowToStep", "position": 2, "name": "تحديد موقعك على منحنى نقطة الانكسار ذي المناطق الأربع", "text": "المنطقة 1 (الطلب بسبب Fe/H₂S/العضويات) ← المنطقة 2 (0–5:1، ارتفاع أحادي الكلورامين حتى القمة) ← المنطقة 3 (5:1–7.6:1، تتأكسد الكلورامينات إلى غاز N₂ فيهبط المتبقي!) ← المنطقة 4 (> 7.6:1، يرتفع الكلور الحر الحقيقي خطياً)."}, {"@type": "HowToStep", "position": 3, "name": "المفاضلة: إصلاح النترتة الأمامية مقابل تجاوز نقطة الانكسار بالكلور", "text": "مطاردة 10 mg/L من NH₃-N بضخ 90 mg/L من المبيّض مكلفة للغاية وتولّد نواتج التطهير الثانوية (DBPs/THMs). أصلِح النترتة الأمامية (DO، SRT، والقلوية 7.14) أولاً لإبقاء NH₃-N < 1 mg/L."}, {"@type": "HowToStep", "position": 4, "name": "فحص pH حوض التلامس بالكلور (توزيع HOCl مقابل OCl⁻)", "text": "عند pH 6.5 يكون 91% من الكلور الحر بصورة حمض الهيبوكلوروس المتعادل HOCl (يخترق جدران الخلايا بسهولة). وعند pH 7.5 يصبح التوزيع 50/50. أما عند pH 8.5 فلا يبقى سوى 9% كـ HOCl — فتحتاج CT أعلى بنحو 5–8× لتحقيق نفس قتل القولونيات!"}, {"@type": "HowToStep", "position": 5, "name": "التحقق من نقاوة المنتج التجاري (مبيّض 10–12.5% مقابل HTH 65%)", "text": "يتحلل هيبوكلوريت الصوديوم السائل NaOCl بمعدل 1–2% شهرياً تحت الشمس الحارة! افحص تركيز الدفعة واقسم طلب الكلور النقي على النقاوة الفعلية (مثلاً ÷ 0.10، لا × 0.10 أبداً)."}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "WaterTech Explained", "item": "https://watertechexplained.tech/"}, {"@type": "ListItem", "position": 2, "name": "أدلة عربية", "item": "https://watertechexplained.tech/guides/ar/"}, {"@type": "ListItem", "position": 3, "name": "لماذا يؤدي حقن مزيد من الكلور إلى هبوط المتبقي: منحنى الكلورة عند نقطة الانكسار 7.6:1 ومنحنى HOCl عند pH 7.5", "item": "https://watertechexplained.tech/guides/ar/breakpoint-chlorination-zone-3-residual-drop.html"}]}, {"@type": "FAQPage", "inLanguage": "ar", "mainEntity": [{"@type": "Question", "name": "لماذا تساوي النسبة النظرية لنقطة الانكسار 7.6:1 بالضبط؟", "acceptedAnswer": {"@type": "Answer", "text": "من معادلة الأكسدة والاختزال المتوازنة 2NH₃ + 3Cl₂ → N₂ + 6HCl: فإن (3 × 70.9 g Cl₂) / (2 × 14.0 g N) = 7.60 mg Cl₂ لكل mg NH₃-N."}}, {"@type": "Question", "name": "لماذا تبلغ نقطة الانكسار الميدانية عادةً 8:1 إلى 10:1 بدلاً من 7.6:1؟", "acceptedAnswer": {"@type": "Answer", "text": "لأن المياه الخارجة تحتوي أيضاً على مواد عضوية ذائبة، والنيتريت (NO₂⁻ يستهلك 5 mg Cl₂/mg!)، والحديد والمنغنيز المختزلين الذين يستهلكون الكلور قبل الأمونيا."}}, {"@type": "Question", "name": "هل يعاني التطهير بالأشعة فوق البنفسجية (UV) من فخ نقطة انكسار الأمونيا؟", "acceptedAnswer": {"@type": "Answer", "text": "لا! تُعطِّل أشعة UV-C (بطول موجي 254 nm) الحمض النووي DNA مباشرة دون التفاعل مع الأمونيا، لكنها تتطلب انخفاض TSS (< 10 mg/L) وارتفاع نفاذية الأشعة فوق البنفسجية UVT (> 65%)."}}]}]}</script>
+</head>
+<body class="guides-page guides-detail" data-default-lang="ar" data-static-lang="ar" data-chk-tpl="تم إنجاز {done} / {total} من فحوصات الميدان" data-i18n-prefix="../i18n/" data-guide-slug="breakpoint-chlorination-zone-3-residual-drop">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="tb-group">
+      <a class="tb-pill" href="../../index.html?lang=ar">💧 WaterTech Explained</a>
+      <a class="tb-pill" href="index.html">← 15 دليلاً بالعربية</a>
+      <a class="tb-pill" href="../../tools/index.html?lang=ar">🧮 30 حاسبة هندسية</a>
+      <a class="tb-pill" href="../../study_pack.html?lang=ar">📘 حزمة الدراسة المجانية</a>
+    </div>
+    <div class="tb-group">
+      <div class="lang-seg" role="group" aria-label="Language"><button type="button" class="tb-pill lang-btn" data-set-lang="en">EN</button><button type="button" class="tb-pill lang-btn" data-set-lang="vi">VI</button><button type="button" class="tb-pill lang-btn" data-set-lang="es">ES</button><button type="button" class="tb-pill lang-btn" data-set-lang="ja">JA</button><button type="button" class="tb-pill lang-btn" data-set-lang="zh">ZH</button><button type="button" class="tb-pill lang-btn" data-set-lang="ar">AR</button></div>
+      <button type="button" class="tb-pill" id="calc-theme-btn">🌓 المظهر</button>
+      <a class="tb-pill primary" href="../../simulations/custom_process_builder.html?lang=ar">⚡ منشئ المخطط</a>
+    </div>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="../../index.html?lang=ar">الرئيسية</a> <span aria-hidden="true">/</span>
+    <a href="index.html">أدلة عربية</a> <span aria-hidden="true">/</span>
+    <span>التطهير والكيمياء</span>
+  </nav>
+
+  <section class="hero-card">
+    <div class="hero-badge">● دليل الهندسة الميدانية · التطهير والكيمياء</div>
+    <h1>لماذا يؤدي حقن مزيد من الكلور إلى هبوط المتبقي: منحنى الكلورة عند نقطة الانكسار 7.6:1 ومنحنى HOCl عند pH 7.5</h1>
+    <p class="hero-sub">حلّ اللغز الأول في اختبارات المشغّلين والمحطات: لماذا ينخفض الكلور المتبقي بين نسبتَي 5:1 و7.6:1 من Cl₂:NH₃-N (هبوط المنطقة 3)، ولماذا يخفض ارتفاع pH &gt; 8.0 قوة التطهير الفعّالة لـ HOCl بنسبة 90%.</p>
+    <div class="guide-kpi-grid"><div class="guide-kpi"><div class="guide-kpi-lbl">نقطة الانكسار النظرية</div><div class="guide-kpi-val">7.6 : 1 (Cl₂:NH₃-N)</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">نقطة الانكسار الميدانية</div><div class="guide-kpi-val">8 – 10 : 1</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">ثابت تفكك HOCl / OCl⁻ (pKa)</div><div class="guide-kpi-val">pH = 7.5 (50/50)</div></div>
+<div class="guide-kpi"><div class="guide-kpi-lbl">قوة تطهير HOCl</div><div class="guide-kpi-val">80–100× &gt; OCl⁻</div></div></div>
+    <nav class="guide-toc" aria-label="تنقل سريع">
+      <a href="#sec-checklist">✅ قائمة الفحص (5 خطوات)</a>
+      <a href="#sec-matrix">🔎 مصفوفة التشخيص</a>
+      <a href="#sec-case">📋 دراسة حالة تطبيقية</a>
+      <a href="#sec-faq">❓ الأسئلة الشائعة</a>
+      <a href="../../simulations/breakpoint_chlorine_ph_lab.html?lang=ar">▶ تشغيل المختبر التفاعلي (60fps)</a>
+    </nav>
+  </section>
+
+  <section class="content-section" id="sec-checklist">
+    <div class="checklist-head">
+      <h2 style="margin:0;">✅ قائمة الفحص الميداني التفاعلية من 5 خطوات</h2>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span id="guide-chk-count" style="font:700 12.5px var(--mono);color:var(--ok);">0 / 5</span>
+        <button type="button" class="btn-sec" id="guide-chk-reset" style="min-height:36px;padding:5px 11px;font-size:12px;">↺ إعادة ضبط</button>
+      </div>
+    </div>
+    <progress class="guide-prog" id="guide-chk-prog" max="5" value="0" aria-label="تقدم قائمة الفحص الميداني"></progress>
+    <div class="step-list"><label class="step-item" for="step-1">
+  <input class="step-chk" type="checkbox" id="step-1" />
+  <div>
+    <div class="step-title"><span class="step-num">1</span><span>قياس أمونيا المخرج (NH₃-N) فوراً</span></div>
+    <p class="step-desc">إذا هبط الكلور المتبقي عند رفع مضخة الكلور، افحص تركيز NH₃-N مباشرة قبل حوض التلامس بالكلور. حتى 2 mg/L من الأمونيا الهاربة تنشئ حاجز نقطة انكسار يحتاج 15–20 mg/L من الكلور!</p>
+  </div>
+</label>
+<label class="step-item" for="step-2">
+  <input class="step-chk" type="checkbox" id="step-2" />
+  <div>
+    <div class="step-title"><span class="step-num">2</span><span>تحديد موقعك على منحنى نقطة الانكسار ذي المناطق الأربع</span></div>
+    <p class="step-desc">المنطقة 1 (الطلب بسبب Fe/H₂S/العضويات) ← المنطقة 2 (0–5:1، ارتفاع أحادي الكلورامين حتى القمة) ← المنطقة 3 (5:1–7.6:1، تتأكسد الكلورامينات إلى غاز N₂ فيهبط المتبقي!) ← المنطقة 4 (&gt; 7.6:1، يرتفع الكلور الحر الحقيقي خطياً).</p>
+  </div>
+</label>
+<label class="step-item" for="step-3">
+  <input class="step-chk" type="checkbox" id="step-3" />
+  <div>
+    <div class="step-title"><span class="step-num">3</span><span>المفاضلة: إصلاح النترتة الأمامية مقابل تجاوز نقطة الانكسار بالكلور</span></div>
+    <p class="step-desc">مطاردة 10 mg/L من NH₃-N بضخ 90 mg/L من المبيّض مكلفة للغاية وتولّد نواتج التطهير الثانوية (DBPs/THMs). أصلِح النترتة الأمامية (DO، SRT، والقلوية 7.14) أولاً لإبقاء NH₃-N &lt; 1 mg/L.</p>
+  </div>
+</label>
+<label class="step-item" for="step-4">
+  <input class="step-chk" type="checkbox" id="step-4" />
+  <div>
+    <div class="step-title"><span class="step-num">4</span><span>فحص pH حوض التلامس بالكلور (توزيع HOCl مقابل OCl⁻)</span></div>
+    <p class="step-desc">عند pH 6.5 يكون 91% من الكلور الحر بصورة حمض الهيبوكلوروس المتعادل HOCl (يخترق جدران الخلايا بسهولة). وعند pH 7.5 يصبح التوزيع 50/50. أما عند pH 8.5 فلا يبقى سوى 9% كـ HOCl — فتحتاج CT أعلى بنحو 5–8× لتحقيق نفس قتل القولونيات!</p>
+  </div>
+</label>
+<label class="step-item" for="step-5">
+  <input class="step-chk" type="checkbox" id="step-5" />
+  <div>
+    <div class="step-title"><span class="step-num">5</span><span>التحقق من نقاوة المنتج التجاري (مبيّض 10–12.5% مقابل HTH 65%)</span></div>
+    <p class="step-desc">يتحلل هيبوكلوريت الصوديوم السائل NaOCl بمعدل 1–2% شهرياً تحت الشمس الحارة! افحص تركيز الدفعة واقسم طلب الكلور النقي على النقاوة الفعلية (مثلاً ÷ 0.10، لا × 0.10 أبداً).</p>
+  </div>
+</label></div>
+  </section>
+
+  <section class="cta-strip">
+    <div>
+      <h3>🎬 اختبر نمط العطل هذا مباشرة بسرعة 60fps وأجرِ الحسابات الهندسية</h3>
+      <p>حاكِ الظواهر الفيزيائية والحيوية داخل <strong>المختبر #27: الكلورة عند نقطة الانكسار 7.6:1 ومنحنى pH/HOCl</strong> وتحقّق من أرقام محطتك عبر <strong>حاسبة الكلورة عند نقطة الانكسار وقيمة CT</strong> — مجاناً 100% ودون تسجيل.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn" href="../../simulations/breakpoint_chlorine_ph_lab.html?lang=ar">▶ افتح المختبر (60fps)</a>
+      <a class="cta-btn gold" href="../../tools/breakpoint-chlorination-ct-calculator.html?lang=ar">🧮 افتح الحاسبة</a>
+      <a class="cta-btn sec" href="../../study_pack.html?lang=ar">📘 حزمة الدراسة المجانية</a>
+    </div>
+  </section>
+
+  <section class="content-section" id="sec-matrix">
+    <h2>🔎 مصفوفة التشخيص السريع: العَرَض ← السبب الجذري ← الإجراء التصحيحي</h2>
+    <div tabindex="0" role="region" aria-labelledby="diag-mat-cap" class="table-wrapper">
+      <table class="wt-table">
+        <caption id="diag-mat-cap">مصفوفة التشخيص الميداني (معايير هندسية موثّقة)</caption>
+        <thead><tr><th>العَرَض الملاحظ</th><th>السبب الجذري الرئيسي</th><th>الإجراء التصحيحي المعتمد</th></tr></thead>
+        <tbody><tr><th>زيادة حقن Cl₂ ← هبوط الكلور المتبقي!</th><td data-label="السبب الجذري">الوقوع داخل المنطقة 3 (نسبة 5:1 إلى 7.6:1 Cl₂:NH₃)</td><td data-label="الحل الميداني">افحص NH₃-N؛ أصلح النترتة الأمامية أو تجاوز نسبة 7.6:1</td></tr>
+<tr><th>الكلور الحر = 1.5 mg/L لكن القولونيات تخفق</th><td data-label="السبب الجذري">ارتفاع pH (&gt; 8.2) أو قصر المسار الهيدروليكي T₁₀</td><td data-label="الحل الميداني">افحص pH (نسبة HOCl عند pKa 7.5) ومعامل الحواجز BF</td></tr>
+<tr><th>رائحة مسبح/ثلاثي كلورامين نفاذة عند الحوض</th><td data-label="السبب الجذري">تكوّن ثنائي الكلورامين وNCl₃ في المنطقة 3</td><td data-label="الحل الميداني">هوِّ الحوض؛ خفّض NH₃-N الداخل إلى &lt; 1 mg/L</td></tr>
+<tr><th>وصول مضخة المبيّض لأقصى طاقتها صيفاً</th><td data-label="السبب الجذري">تحلّل NaOCl (&lt; 7% كلور فعّال)</td><td data-label="الحل الميداني">ظلّل الخزان؛ افحص تركيز المخزون؛ صمّم المضخة على 8%</td></tr></tbody>
+      </table>
+    </div>
+
+    <h3 id="sec-case">📋 دراسة حالة تطبيقية من محطة فعلية</h3>
+    <div class="case-callout">قاس مشغّل تركيز 2.0 mg/L NH₃-N في مخرج حوض الترسيب ورفع جرعة الكلور من 10 إلى 14 mg/L أملاً في الوصول إلى 1.0 mg/L كلور حر — لكن الكلور الكلي المتبقي هوى بدلاً من ذلك من 8.2 إلى 1.8 mg/L! كانت نقطة الانكسار النظرية 7.6 × 2.0 = 15.2 mg/L (والميدانية نحو 17 mg/L)، فوقع عند قاع هبوط المنطقة 3 تماماً.</div>
+
+    <h3>⚠️ أخطاء تشغيلية وتصميمية مكلفة يجب تجنّبها</h3>
+    <ul><li>استخدام شرائط فحص الكلور الكلي عندما يكون المطلوب هو الكلور الحر — فالمنطقة 2 تعطي قراءة عالية للكلور الكلي رغم أن الكلور الحر يساوي صفراً!</li><li>نسيان أن NaOCl يرفع pH المياه (مدفعاً HOCl نحو أيون OCl⁻ الضعيف)، بينما يخفض غاز Cl₂ قيمة pH المياه.</li></ul>
+  </section>
+
+  <section class="content-section" id="sec-faq">
+    <h2>❓ الأسئلة الشائعة في الميدان والاختبارات الهندسية</h2>
+    <details class="faq"><summary>لماذا تساوي النسبة النظرية لنقطة الانكسار 7.6:1 بالضبط؟</summary><p>من معادلة الأكسدة والاختزال المتوازنة 2NH₃ + 3Cl₂ → N₂ + 6HCl: فإن (3 × 70.9 g Cl₂) / (2 × 14.0 g N) = 7.60 mg Cl₂ لكل mg NH₃-N.</p></details>
+<details class="faq"><summary>لماذا تبلغ نقطة الانكسار الميدانية عادةً 8:1 إلى 10:1 بدلاً من 7.6:1؟</summary><p>لأن المياه الخارجة تحتوي أيضاً على مواد عضوية ذائبة، والنيتريت (NO₂⁻ يستهلك 5 mg Cl₂/mg!)، والحديد والمنغنيز المختزلين الذين يستهلكون الكلور قبل الأمونيا.</p></details>
+<details class="faq"><summary>هل يعاني التطهير بالأشعة فوق البنفسجية (UV) من فخ نقطة انكسار الأمونيا؟</summary><p>لا! تُعطِّل أشعة UV-C (بطول موجي 254 nm) الحمض النووي DNA مباشرة دون التفاعل مع الأمونيا، لكنها تتطلب انخفاض TSS (&lt; 10 mg/L) وارتفاع نفاذية الأشعة فوق البنفسجية UVT (&gt; 65%).</p></details>
+  </section>
+
+  <section class="content-section">
+    <h2>🔗 أدلة معالجة الأعطال ذات الصلة</h2>
+    <div class="related-grid"><a class="rel-link" href="../chlorine-contact-tank-short-circuiting-t10-ct.html?lang=ar">إصلاح قصر المسار في حوض التلامس بالكلور: معامل الحواجز (BF)، وزمن T₁₀، وإخفاق القولونيات →</a>
+<a class="rel-link" href="fix-nitrification-ph-crash-714-alkalinity.html">لماذا تؤدي النترتة إلى انهيار الرقم الهيدروجيني pH (قاعدة القلوية 7.14) وحل الحقن بـ NaHCO₃ →</a>
+<a class="rel-link" href="wastewater-operator-exam-top-10-math-traps.html">دليل اختبارات مشغّلي الصرف الصحي وFE WRE: أشهر 10 أفخاخ في المعادلات وتحويل الوحدات →</a></div>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · أدلة هندسية مفتوحة الوصول لمعالجة المياه (30 مختبراً · 30 حاسبة · 29 دليلاً)</span>
+    <span>
+      <a href="../../index.html?lang=ar">30 مختبراً تفاعلياً</a> ·
+      <a href="index.html">15 دليلاً (AR)</a> ·
+      <a href="../index.html?lang=ar">جميع الأدلة</a> ·
+      <a href="../../tools/index.html?lang=ar">الحاسبات الهندسية</a> ·
+      <a href="../../privacy.html">الخصوصية</a>
+    </span>
+  </footer>
+</main>
+<script defer src="../guide_ui.js?v=4"></script>
+</body>
+</html>

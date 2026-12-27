@@ -10,7 +10,9 @@
 
   const htmlEl = document.documentElement;
   const defaultLang = (document.body.getAttribute("data-default-lang") || "en").toLowerCase();
-  const isStaticEs = document.body.getAttribute("data-static-lang") === "es";
+  const staticLang = (document.body.getAttribute("data-static-lang") || "").toLowerCase();
+  const staticChkTpl = document.body.getAttribute("data-chk-tpl") || "";
+  const staticShowTpl = document.body.getAttribute("data-show-tpl") || "";
   const i18nPrefix = document.body.getAttribute("data-i18n-prefix") || "i18n/";
   const slug = document.body.getAttribute("data-guide-slug") || "";
   const searchInp = document.getElementById("guide-search-input");
@@ -34,7 +36,7 @@
   function getInitialLang() {
     const u = normalizeLang(new URLSearchParams(location.search).get("lang"));
     if (u) return u;
-    if (isStaticEs) return "es";
+    if (staticLang) return staticLang;
     if (defaultLang === "vi") return "vi";
     try {
       const saved = normalizeLang(localStorage.getItem("wt_lang"));
@@ -223,10 +225,15 @@
       btn.setAttribute("aria-pressed", act ? "true" : "false");
     });
 
-    // If user is on a static Spanish SEO page (/guides/es/*.html) and picks another language, navigate cleanly
-    if (isStaticEs && l !== "es") {
-      const target = slug ? `../${slug}.html?lang=${l}` : `../index.html?lang=${l}`;
-      location.href = target;
+    // If user is on a static localized SEO page (/guides/{es,ja,zh,ar}/*.html) and picks another language, navigate cleanly
+    if (staticLang && l !== staticLang) {
+      if (EXTRA_LANGS[l]) {
+        const target = slug ? `../${l}/${slug}.html` : `../${l}/index.html`;
+        location.href = target;
+      } else {
+        const target = slug ? `../${slug}.html?lang=${l}` : `../index.html?lang=${l}`;
+        location.href = target;
+      }
       return;
     }
 
@@ -301,8 +308,8 @@
     if (countEl) {
       if (activePack && activePack.ui && activePack.ui.checklist_count_tpl) {
         countEl.textContent = activePack.ui.checklist_count_tpl.replace("{done}", done).replace("{total}", checks.length);
-      } else if (isStaticEs) {
-        countEl.textContent = `${done} / ${checks.length} verificaciones completadas`;
+      } else if (staticLang && staticChkTpl) {
+        countEl.textContent = staticChkTpl.replace("{done}", done).replace("{total}", checks.length);
       } else {
         const vi = currentLang === "vi";
         countEl.textContent = vi ? `Đã kiểm tra ${done} / ${checks.length} bước` : `${done} / ${checks.length} field checks completed`;
@@ -360,8 +367,8 @@
     if (countBadge) {
       if (activePack && activePack.ui && activePack.ui.showing_tpl) {
         countBadge.textContent = activePack.ui.showing_tpl.replace("{shown}", shown).replace("{total}", totalAvail);
-      } else if (isStaticEs) {
-        countBadge.textContent = `Mostrando ${shown} / ${totalAvail} guías`;
+      } else if (staticLang && staticShowTpl) {
+        countBadge.textContent = staticShowTpl.replace("{shown}", shown).replace("{total}", totalAvail);
       } else {
         countBadge.textContent = isVi
           ? `Hiển thị ${shown} / ${totalAvail} cẩm nang`
@@ -394,8 +401,8 @@
     });
   });
 
-  if (isStaticEs) {
-    document.querySelectorAll('[data-set-lang="es"]').forEach((b) => {
+  if (staticLang) {
+    document.querySelectorAll(`[data-set-lang="${staticLang}"]`).forEach((b) => {
       b.classList.add("active-lang");
       b.setAttribute("aria-pressed", "true");
     });
