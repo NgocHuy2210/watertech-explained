@@ -37,7 +37,7 @@
   const UI_TEXT = {
     en: {
       labsCount: "30 Labs",
-      searchPlaceholder: "Search labs, formulas (8.34, SVI, MBBR, SiO₂, H₂S)...",
+      searchPlaceholder: "Search 30 labs (SVI, 8.34, MBBR, PAC)...",
       askAiTutor: "Ask AI Tutor",
       heroTitle: "Visual engineering tools for water treatment",
       heroSub:
@@ -87,7 +87,7 @@
     },
     vi: {
       labsCount: "30 bài lab",
-      searchPlaceholder: "Tìm bài mô phỏng, công thức (8,34, SVI, MBBR, SiO₂, H₂S)...",
+      searchPlaceholder: "Tìm 30 mô phỏng (SVI, 7,14, MBBR, PAC)...",
       askAiTutor: "Hỏi trợ lý AI",
       heroTitle: "Công cụ trực quan cho kỹ sư xử lý nước",
       heroSub:
@@ -136,7 +136,7 @@
     },
     es: {
       labsCount: "30 labs",
-      searchPlaceholder: "Buscar simulaciones o fórmulas (8.34, SVI, MBBR, SiO₂, H₂S)...",
+      searchPlaceholder: "Buscar 30 labs (SVI, 8.34, MBBR, PAC)...",
       askAiTutor: "Tutor IA",
       heroTitle: "Herramientas visuales de ingeniería del agua",
       heroSub:
@@ -185,7 +185,7 @@
     },
     ja: {
       labsCount: "30 ラボ",
-      searchPlaceholder: "シミュレーション・公式を検索 (8.34, SVI, MBBR, SiO₂, H₂S)...",
+      searchPlaceholder: "30ラボを検索 (SVI, 8.34, MBBR, PAC)...",
       askAiTutor: "AIチューター",
       heroTitle: "水処理エンジニアのための視覚的ワークベンチ",
       heroSub:
@@ -234,7 +234,7 @@
     },
     zh: {
       labsCount: "30 个仿真",
-      searchPlaceholder: "搜索仿真实验、公式 (8.34, SVI, MBBR, SiO₂, H₂S)...",
+      searchPlaceholder: "搜索 30 个仿真 (SVI、7.14、MBBR、PAC)...",
       askAiTutor: "AI 工程导师",
       heroTitle: "面向水处理工程师的可视化工具平台",
       heroSub:
@@ -283,7 +283,7 @@
     },
     ar: {
       labsCount: "30 مختبراً",
-      searchPlaceholder: "ابحث في المختبرات والمعادلات (8.34، SVI، MBBR، SiO₂، H₂S)...",
+      searchPlaceholder: "ابحث في 30 مختبراً (SVI، 8.34، MBBR، PAC)...",
       askAiTutor: "اسأل المعلم الذكي",
       heroTitle: "أدوات هندسية بصرية لمعالجة المياه",
       heroSub:

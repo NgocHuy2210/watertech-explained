@@ -173,15 +173,46 @@ body.wt-native-app:not(.wt-in-iframe).lab-open main.wrap {
   pointer-events: none !important;
 }
 
-/* Hide web landing-page marketing hero, redundant track pills, duplicate AI dock, Builder spotlight, VIP promo banners & web footer.
+/* Hide web landing-page marketing hero, web-only top nav, Direction C expand chrome, web-only SEO/tools band (404 offline!), VIP promo banners & web footer.
    (Replaced by sleek Role-Focused Workspace + 5 dedicated value-pillar Bottom Nav tabs!) */
+body.wt-native-app:not(.wt-in-iframe) header.topbar .top-nav,
 body.wt-native-app:not(.wt-in-iframe) section.hero,
 body.wt-native-app:not(.wt-in-iframe) .hero-top,
 body.wt-native-app:not(.wt-in-iframe) #hero-ai-dock,
 body.wt-native-app:not(.wt-in-iframe) #wb-spotlight,
 body.wt-native-app:not(.wt-in-iframe) #wt-vip-strip,
+body.wt-native-app:not(.wt-in-iframe) .wt-workbench-band,
+body.wt-native-app:not(.wt-in-iframe) #expand-labs-wrap,
+body.wt-native-app:not(.wt-in-iframe) .gallery-title,
 body.wt-native-app:not(.wt-in-iframe) .paths-label,
 body.wt-native-app:not(.wt-in-iframe) main.wrap > footer {
+  display: none !important;
+}
+
+/* Native App Gallery Search Header: compact, full-width, zero web divider bloat */
+body.wt-native-app:not(.wt-in-iframe) .gallery-head {
+  padding-top: 2px !important;
+  border-top: none !important;
+  margin-bottom: 10px !important;
+  gap: 8px !important;
+}
+
+body.wt-native-app:not(.wt-in-iframe) .gallery-head .search-wrap {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+body.wt-native-app:not(.wt-in-iframe) .gallery-head .search-kbd {
+  display: none !important;
+}
+
+/* Always unlock all 30 labs in Native App so Role Switcher + Topic Filters own visibility */
+body.wt-native-app:not(.wt-in-iframe) #lab-grid .card:nth-child(n + 7) {
+  display: flex;
+}
+
+body.wt-native-app:not(.wt-in-iframe) #lab-grid .card.hidden,
+body.wt-native-app:not(.wt-in-iframe) #lab-grid .card.wt-role-hidden {
   display: none !important;
 }
 
@@ -303,17 +334,26 @@ body.wt-native-app:not(.wt-in-iframe) .result-meta {
   gap: 4px;
 }
 
-/* Compact, Scannable App Cards (6+ Labs immediately visible on first screen!) */
+/* Full-bleed 3D Porcelain App Cards (edge-to-edge thumbnails, crisp native typography) */
 body.wt-native-app:not(.wt-in-iframe) #lab-grid {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)) !important;
-  gap: 11px !important;
+  gap: 13px !important;
 }
 
 body.wt-native-app:not(.wt-in-iframe) #lab-grid .card {
-  padding: 13px 14px !important;
-  border-radius: 14px !important;
-  gap: 9px !important;
+  padding: 0 !important;
+  border-radius: 16px !important;
+  gap: 0 !important;
+  overflow: hidden !important;
   cursor: pointer;
+}
+
+body.wt-native-app:not(.wt-in-iframe) #lab-grid .card > div:not(.card-actions) {
+  padding: 12px 14px 14px !important;
+}
+
+body.wt-native-app:not(.wt-in-iframe) #lab-grid .card .card-thumb {
+  border-radius: 0 !important;
 }
 
 body.wt-native-app:not(.wt-in-iframe) #lab-grid .card:active {

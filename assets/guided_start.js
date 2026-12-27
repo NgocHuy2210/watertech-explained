@@ -404,56 +404,98 @@
     }
   }
 
+  function fillStageBg(w, h, light) {
+    const bg = ctx.createRadialGradient(w * 0.34, h * 0.25, w * 0.04, w * 0.5, h * 0.55, w * 0.78);
+    if (light) {
+      bg.addColorStop(0, "#f8fbff");
+      bg.addColorStop(0.6, "#eef4fa");
+      bg.addColorStop(1, "#e5eef7");
+    } else {
+      bg.addColorStop(0, "#102036");
+      bg.addColorStop(0.65, "#0b1626");
+      bg.addColorStop(1, "#08101c");
+    }
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+  }
+
   function drawPacScene(w, h, light, L) {
     const p = calcPac(pacDose);
     const narrow = w < 620;
     const padX = w * (narrow ? 0.045 : 0.055);
-    const padY = h * 0.08;
-    const tankW = w * (narrow ? 0.49 : 0.59);
-    const tankH = h - padY * 2;
+    const padY = h * 0.11;
+    const tankW = w * (narrow ? 0.48 : 0.56);
+    const tankH = h - padY * 2.05;
     const tankX = padX, tankY = padY;
+    const radCorner = Math.max(12, w * 0.016);
 
-    ctx.fillStyle = light ? "#eef4fa" : "#0b1626";
-    ctx.fillRect(0, 0, w, h);
+    fillStageBg(w, h, light);
+
+    // Soft porcelain studio ground shadow beneath the borosilicate beaker
+    ctx.save();
+    ctx.fillStyle = light ? "rgba(15, 23, 42, 0.09)" : "rgba(0, 0, 0, 0.36)";
+    ctx.beginPath();
+    ctx.ellipse(tankX + tankW * 0.5, tankY + tankH + h * 0.024, tankW * 0.46, Math.max(4, h * 0.024), 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Subtle frosted glass back wall
+    ctx.fillStyle = light ? "rgba(255,255,255,0.68)" : "rgba(15,29,48,0.65)";
+    ctx.beginPath();
+    ctx.roundRect(tankX, tankY, tankW, tankH, [4, 4, radCorner, radCorner]);
+    ctx.fill();
 
     const clearAmt = p.clarity;
-    const rTop = Math.round(light ? (212 * (1 - clearAmt) + 184 * clearAmt) : (74 * (1 - clearAmt) + 14 * clearAmt));
-    const gTop = Math.round(light ? (184 * (1 - clearAmt) + 234 * clearAmt) : (56 * (1 - clearAmt) + 84 * clearAmt));
-    const bTop = Math.round(light ? (134 * (1 - clearAmt) + 252 * clearAmt) : (32 * (1 - clearAmt) + 130 * clearAmt));
-    const rBot = Math.round(light ? (178 * (1 - clearAmt) + 122 * clearAmt) : (48 * (1 - clearAmt) + 9 * clearAmt));
-    const gBot = Math.round(light ? (145 * (1 - clearAmt) + 210 * clearAmt) : (36 * (1 - clearAmt) + 52 * clearAmt));
-    const bBot = Math.round(light ? (94 * (1 - clearAmt) + 244 * clearAmt) : (20 * (1 - clearAmt) + 92 * clearAmt));
+    const rTop = Math.round(light ? (210 * (1 - clearAmt) + 178 * clearAmt) : (78 * (1 - clearAmt) + 16 * clearAmt));
+    const gTop = Math.round(light ? (178 * (1 - clearAmt) + 234 * clearAmt) : (56 * (1 - clearAmt) + 94 * clearAmt));
+    const bTop = Math.round(light ? (122 * (1 - clearAmt) + 253 * clearAmt) : (30 * (1 - clearAmt) + 144 * clearAmt));
+    const rBot = Math.round(light ? (168 * (1 - clearAmt) + 104 * clearAmt) : (48 * (1 - clearAmt) + 8 * clearAmt));
+    const gBot = Math.round(light ? (134 * (1 - clearAmt) + 202 * clearAmt) : (34 * (1 - clearAmt) + 58 * clearAmt));
+    const bBot = Math.round(light ? (82 * (1 - clearAmt) + 242 * clearAmt) : (18 * (1 - clearAmt) + 102 * clearAmt));
 
-    const waterTop = tankY + tankH * 0.10;
-    const waterH = tankH * 0.90;
+    const inset = Math.max(3, w * 0.004);
+    const waterTop = tankY + tankH * 0.14;
+    const waterH = tankH * 0.86 - inset;
+
+    // Clipped water volume
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(tankX + inset, waterTop, tankW - inset * 2, waterH, [0, 0, radCorner - 2, radCorner - 2]);
+    ctx.clip();
+
     const wg = ctx.createLinearGradient(0, waterTop, 0, tankY + tankH);
     wg.addColorStop(0, `rgb(${rTop},${gTop},${bTop})`);
     wg.addColorStop(1, `rgb(${rBot},${gBot},${bBot})`);
     ctx.fillStyle = wg;
+    ctx.fillRect(tankX, waterTop, tankW, waterH + 6);
+
+    // Subtle submerged jar-test stainless impeller blade rotating inside water
+    const shaftX = tankX + tankW * 0.5;
+    const paddleY = waterTop + waterH * 0.56;
+    const bladeSpan = tankW * 0.19 * (0.28 + 0.72 * Math.abs(Math.cos(tSec * 2.1)));
+    const bladeH = Math.max(8, waterH * 0.12);
+    const shaftGrad = ctx.createLinearGradient(shaftX - 3, 0, shaftX + 3, 0);
+    shaftGrad.addColorStop(0, light ? "#94a3b8" : "#64748b");
+    shaftGrad.addColorStop(0.5, "#e2e8f0");
+    shaftGrad.addColorStop(1, light ? "#64748b" : "#475569");
+    ctx.fillStyle = shaftGrad;
+    ctx.fillRect(shaftX - Math.max(2, w * 0.003), tankY - padY * 0.5, Math.max(4, w * 0.006), paddleY - (tankY - padY * 0.5) + bladeH * 0.4);
+    ctx.fillStyle = light ? "rgba(100,116,139,0.52)" : "rgba(203,213,225,0.45)";
     ctx.beginPath();
-    ctx.roundRect(tankX, waterTop, tankW, waterH, [0, 0, 12, 12]);
+    ctx.roundRect(shaftX - bladeSpan, paddleY - bladeH * 0.5, bladeSpan * 2, bladeH, 3);
     ctx.fill();
 
-    ctx.strokeStyle = light ? "rgba(2,132,199,0.6)" : "rgba(125,211,252,0.65)";
-    ctx.lineWidth = Math.max(1.8, w * 0.0022);
-    ctx.beginPath();
-    for (let i = 0; i <= 40; i++) {
-      const fx = i / 40;
-      const wx = tankX + fx * tankW;
-      const wy = waterTop + Math.sin(fx * 10 + tSec * 2.4) * (h * 0.009);
-      if (i === 0) ctx.moveTo(wx, wy); else ctx.lineTo(wx, wy);
-    }
-    ctx.stroke();
-
+    // Settled golden-amber floc blanket
     const blanketH = waterH * (0.04 + 0.19 * clearAmt);
     const bg = ctx.createLinearGradient(0, tankY + tankH - blanketH, 0, tankY + tankH);
-    bg.addColorStop(0, light ? "rgba(120,76,26,0.45)" : "rgba(146,96,38,0.62)");
-    bg.addColorStop(1, light ? "rgba(82,48,14,0.82)" : "rgba(74,44,14,0.92)");
+    bg.addColorStop(0, light ? "rgba(138,88,28,0.48)" : "rgba(160,104,38,0.62)");
+    bg.addColorStop(1, light ? "rgba(86,50,14,0.84)" : "rgba(74,44,14,0.92)");
     ctx.fillStyle = bg;
     ctx.beginPath();
-    ctx.roundRect(tankX + 2, tankY + tankH - blanketH, tankW - 4, blanketH - 2, [8, 8, 10, 10]);
+    ctx.roundRect(tankX + inset, tankY + tankH - inset - blanketH, tankW - inset * 2, blanketH + 4, [10, 10, 0, 0]);
     ctx.fill();
 
+    // Colloid / Floc particles (soft multi-lobe flocs when clumping)
     const dt = reducedMotion ? 0 : 0.016;
     particles.forEach((pt, idx) => {
       if (!reducedMotion) {
@@ -473,44 +515,99 @@
           if (pt.y > 0.86) { pt.y = 0.86; pt.vy = -Math.abs(pt.vy); }
         }
       }
-      const px = tankX + 10 + pt.x * (tankW - 20);
+      const px = tankX + 12 + pt.x * (tankW - 24);
       const py = waterTop + 8 + pt.y * (waterH - 16);
-      const rad = Math.max(2, (pt.r * (0.85 + clearAmt * 1.15)) * (w / 920));
+      const rad = Math.max(2, (pt.r * (0.85 + clearAmt * 1.2)) * (w / 920));
       ctx.beginPath();
       ctx.arc(px, py, rad, 0, Math.PI * 2);
       ctx.fillStyle = clearAmt > 0.55
-        ? (light ? "rgba(124,74,20,0.85)" : "rgba(251,191,36,0.88)")
-        : (p.state === "over" ? (light ? "rgba(180,83,9,0.75)" : "rgba(251,146,60,0.78)") : (light ? "rgba(133,77,14,0.72)" : "rgba(217,170,104,0.72)"));
+        ? (light ? "rgba(124,74,20,0.82)" : "rgba(251,191,36,0.88)")
+        : (p.state === "over" ? (light ? "rgba(180,83,9,0.72)" : "rgba(251,146,60,0.78)") : (light ? "rgba(133,77,14,0.68)" : "rgba(217,170,104,0.72)"));
       ctx.fill();
     });
 
-    ctx.strokeStyle = light ? "#94a3b8" : "rgba(148,163,184,0.5)";
-    ctx.lineWidth = Math.max(2, w * 0.0024);
+    // Translucent glass specular highlight ribbons (left & right walls)
+    const specL = ctx.createLinearGradient(tankX + inset, 0, tankX + tankW * 0.16, 0);
+    specL.addColorStop(0, light ? "rgba(255,255,255,0.46)" : "rgba(255,255,255,0.14)");
+    specL.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = specL;
+    ctx.fillRect(tankX + inset, waterTop, tankW * 0.15, waterH);
+    ctx.restore();
+
+    // Above-water shaft + minimalist motor cap
+    const shaftX2 = tankX + tankW * 0.5;
+    ctx.fillStyle = light ? "#94a3b8" : "#64748b";
+    ctx.fillRect(shaftX2 - Math.max(2, w * 0.0028), tankY - padY * 0.45, Math.max(4, w * 0.0056), waterTop - (tankY - padY * 0.45));
+    ctx.fillStyle = light ? "#cbd5e1" : "#334155";
     ctx.beginPath();
-    ctx.moveTo(tankX, tankY);
-    ctx.lineTo(tankX, tankY + tankH - 12);
-    ctx.quadraticCurveTo(tankX, tankY + tankH, tankX + 12, tankY + tankH);
-    ctx.lineTo(tankX + tankW - 12, tankY + tankH);
-    ctx.quadraticCurveTo(tankX + tankW, tankY + tankH, tankX + tankW, tankY + tankH - 12);
-    ctx.lineTo(tankX + tankW, tankY);
+    ctx.roundRect(shaftX2 - w * 0.04, tankY - padY * 0.58, w * 0.08, padY * 0.42, 4);
+    ctx.fill();
+
+    // Animated water meniscus highlight line
+    ctx.strokeStyle = light ? "rgba(255,255,255,0.88)" : "rgba(186,230,253,0.72)";
+    ctx.lineWidth = Math.max(2, w * 0.0026);
+    ctx.beginPath();
+    for (let i = 0; i <= 40; i++) {
+      const fx = i / 40;
+      const wx = tankX + inset + fx * (tankW - inset * 2);
+      const wy = waterTop + Math.sin(fx * 10 + tSec * 2.4) * (h * 0.008);
+      if (i === 0) ctx.moveTo(wx, wy); else ctx.lineTo(wx, wy);
+    }
     ctx.stroke();
 
-    const gx = tankX + tankW + w * (narrow ? 0.045 : 0.055);
-    const gw = w - gx - padX;
-    const midY = h * 0.50;
-    const fsBig = Math.round(Math.max(17, Math.min(34, gw * 0.165)));
-    const fsSm = Math.round(Math.max(11, Math.min(14, gw * 0.072)));
+    // Crisp double-walled borosilicate glass beaker outline + subtle graduation ticks
+    ctx.strokeStyle = light ? "rgba(100,116,139,0.52)" : "rgba(148,163,184,0.48)";
+    ctx.lineWidth = Math.max(2, w * 0.0024);
+    ctx.beginPath();
+    ctx.moveTo(tankX - 3, tankY);
+    ctx.lineTo(tankX, tankY + 4);
+    ctx.lineTo(tankX, tankY + tankH - radCorner);
+    ctx.quadraticCurveTo(tankX, tankY + tankH, tankX + radCorner, tankY + tankH);
+    ctx.lineTo(tankX + tankW - radCorner, tankY + tankH);
+    ctx.quadraticCurveTo(tankX + tankW, tankY + tankH, tankX + tankW, tankY + tankH - radCorner);
+    ctx.lineTo(tankX + tankW, tankY + 4);
+    ctx.lineTo(tankX + tankW + 3, tankY);
+    ctx.stroke();
 
-    ctx.textAlign = "left";
+    // Minimal glass measurement ticks on left inner edge
+    ctx.strokeStyle = light ? "rgba(15,23,42,0.18)" : "rgba(226,232,240,0.22)";
+    ctx.lineWidth = 1.2;
+    for (let k = 1; k <= 3; k++) {
+      const ty = waterTop + waterH * (k / 4);
+      ctx.beginPath();
+      ctx.moveTo(tankX + inset + 4, ty);
+      ctx.lineTo(tankX + inset + (k === 2 ? 14 : 9), ty);
+      ctx.stroke();
+    }
+
+    // Right readout panel: sleek status pill + crisp NTU + Zeta gauge
+    const gx = tankX + tankW + w * (narrow ? 0.05 : 0.06);
+    const gw = w - gx - padX;
+    const midY = h * 0.54;
+    const fsBig = Math.round(Math.max(18, Math.min(35, gw * 0.165)));
+    const fsSm = Math.round(Math.max(10.5, Math.min(13.5, gw * 0.066)));
+
+    const pillText = p.state === "opt" ? L.pac.tankOpt : (p.state === "over" ? L.pac.tankOver : L.pac.tankLow);
+    const pillBg = p.state === "opt"
+      ? (light ? "rgba(16,185,129,0.13)" : "rgba(16,185,129,0.18)")
+      : (p.state === "over" ? (light ? "rgba(245,158,11,0.16)" : "rgba(245,158,11,0.20)") : (light ? "rgba(15,23,42,0.06)" : "rgba(148,163,184,0.14)"));
+    const pillFg = p.state === "opt" ? (light ? "#047857" : "#34d399") : (p.state === "over" ? (light ? "#b45309" : "#fbbf24") : (light ? "#475569" : "#cbd5e1"));
     ctx.font = `700 ${fsSm}px Inter, system-ui, sans-serif`;
-    ctx.fillStyle = p.state === "opt" ? (light ? "#047857" : "#34d399") : (p.state === "over" ? (light ? "#b45309" : "#fbbf24") : (light ? "#475569" : "#94a3b8"));
-    ctx.fillText(p.state === "opt" ? L.pac.tankOpt : (p.state === "over" ? L.pac.tankOver : L.pac.tankLow), gx, padY + fsSm + 4, gw);
+    const pillW = Math.min(gw, ctx.measureText(pillText).width + 18);
+    const pillH = fsSm + 11;
+    ctx.fillStyle = pillBg;
+    ctx.beginPath();
+    ctx.roundRect(gx, padY, pillW, pillH, 999);
+    ctx.fill();
+    ctx.textAlign = "left";
+    ctx.fillStyle = pillFg;
+    ctx.fillText(pillText, gx + 9, padY + fsSm + 4, gw - 18);
 
     ctx.font = `800 ${fsBig}px Inter, system-ui, sans-serif`;
     ctx.fillStyle = light ? "#0f172a" : "#f8fafc";
-    ctx.fillText(`${p.ntu.toFixed(1)} NTU`, gx, padY + fsSm + fsBig + 16, gw);
+    ctx.fillText(`${p.ntu.toFixed(1)} NTU`, gx, padY + pillH + fsBig + 12, gw);
 
-    const barY = midY + h * 0.08;
+    const barY = midY + h * 0.11;
     const barH = Math.max(9, h * 0.044);
     const barGrad = ctx.createLinearGradient(gx, 0, gx + gw, 0);
     barGrad.addColorStop(0, "#d97706");
@@ -531,12 +628,18 @@
 
     const zNorm = Math.max(0, Math.min(1, (p.zeta + 28) / 53));
     const dotX = gx + zNorm * gw;
+    ctx.save();
+    ctx.shadowColor = light ? "rgba(15,23,42,0.22)" : "rgba(0,0,0,0.45)";
+    ctx.shadowBlur = 6;
     ctx.beginPath();
-    ctx.arc(dotX, barY + barH / 2, barH * 0.74, 0, Math.PI * 2);
+    ctx.arc(dotX, barY + barH / 2, barH * 0.78, 0, Math.PI * 2);
     ctx.fillStyle = "#ffffff";
     ctx.fill();
+    ctx.restore();
     ctx.strokeStyle = "#0284c7";
     ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.arc(dotX, barY + barH / 2, barH * 0.78, 0, Math.PI * 2);
     ctx.stroke();
 
     ctx.font = `600 ${fsSm}px Inter, system-ui, sans-serif`;
@@ -553,32 +656,52 @@
 
   function drawSludgeScene(w, h, light, L) {
     const s = calcSludge(sludgeMoist);
-    ctx.fillStyle = light ? "#eef4fa" : "#0b1626";
-    ctx.fillRect(0, 0, w, h);
+    fillStageBg(w, h, light);
 
-    const padX = w * 0.06, padY = h * 0.10, cylW = w * 0.24, cylH = h - padY * 2;
-    ctx.fillStyle = light ? "#e2e8f0" : "#112238";
+    const padX = w * 0.06, padY = h * 0.11, cylW = w * 0.23, cylH = h - padY * 2.1;
+
+    // Ground shadow beneath graduated cylinder
+    ctx.fillStyle = light ? "rgba(15, 23, 42, 0.08)" : "rgba(0, 0, 0, 0.34)";
+    ctx.beginPath();
+    ctx.ellipse(padX + cylW * 0.5, padY + cylH + h * 0.025, cylW * 0.48, Math.max(4, h * 0.024), 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = light ? "rgba(255,255,255,0.72)" : "rgba(17,34,56,0.78)";
     ctx.beginPath(); ctx.roundRect(padX, padY, cylW, cylH, 12); ctx.fill();
 
     const volH = Math.max(cylH * 0.09, cylH * s.ratio);
-    const solidsH = Math.max(8, cylH * 0.048);
+    const solidsH = Math.max(8, cylH * 0.05);
     const waterH = Math.max(0, volH - solidsH);
 
     if (waterH > 1) {
       const wg = ctx.createLinearGradient(0, padY + cylH - volH, 0, padY + cylH - solidsH);
-      wg.addColorStop(0, "#38bdf8"); wg.addColorStop(1, "#0284c7");
+      wg.addColorStop(0, "#7dd3fc"); wg.addColorStop(0.35, "#38bdf8"); wg.addColorStop(1, "#0284c7");
       ctx.fillStyle = wg;
       ctx.beginPath(); ctx.roundRect(padX + 3, padY + cylH - volH, cylW - 6, waterH, [8, 8, 0, 0]); ctx.fill();
     }
     ctx.fillStyle = light ? "#b45309" : "#f59e0b";
     ctx.beginPath(); ctx.roundRect(padX + 3, padY + cylH - solidsH - 2, cylW - 6, solidsH, [4, 4, 9, 9]); ctx.fill();
 
-    ctx.strokeStyle = light ? "#94a3b8" : "rgba(148,163,184,0.45)";
+    // Glass specular highlight + graduation ticks
+    const spec = ctx.createLinearGradient(padX + 3, 0, padX + cylW * 0.35, 0);
+    spec.addColorStop(0, light ? "rgba(255,255,255,0.52)" : "rgba(255,255,255,0.16)");
+    spec.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = spec;
+    ctx.beginPath(); ctx.roundRect(padX + 3, padY + 3, cylW * 0.32, cylH - 6, [9, 0, 0, 9]); ctx.fill();
+
+    ctx.strokeStyle = light ? "rgba(15,23,42,0.18)" : "rgba(226,232,240,0.22)";
+    ctx.lineWidth = 1.2;
+    for (let k = 1; k <= 3; k++) {
+      const ty = padY + cylH * (k / 4);
+      ctx.beginPath(); ctx.moveTo(padX + cylW - 14, ty); ctx.lineTo(padX + cylW - 4, ty); ctx.stroke();
+    }
+
+    ctx.strokeStyle = light ? "rgba(100,116,139,0.55)" : "rgba(148,163,184,0.48)";
     ctx.lineWidth = 2;
     ctx.beginPath(); ctx.roundRect(padX, padY, cylW, cylH, 12); ctx.stroke();
 
     const gx = padX + cylW + w * 0.07, gw = w - gx - padX;
-    const cols = 5, rows = 4, cellW = gw / cols, cellH = (cylH * 0.72) / rows, topY = padY + cylH * 0.24;
+    const cols = 5, rows = 4, cellW = gw / cols, cellH = (cylH * 0.72) / rows, topY = padY + cylH * 0.25;
     const activeCount = Math.max(1, Math.round(s.trucks));
     const fsBig = Math.round(Math.max(18, Math.min(32, w * 0.034)));
     const fsSm = Math.round(Math.max(11, Math.min(14, w * 0.015)));
@@ -595,7 +718,7 @@
       const r = Math.floor(i / cols), c = i % cols;
       const tx = gx + c * cellW + 4, ty = topY + r * cellH + 4, tw = cellW - 12, th = cellH - 12;
       const on = i < activeCount;
-      ctx.globalAlpha = on ? 1 : (light ? 0.16 : 0.12);
+      ctx.globalAlpha = on ? 1 : (light ? 0.14 : 0.12);
       ctx.fillStyle = on ? (s.state === "low" ? "#059669" : "#0284c7") : "#94a3b8";
       ctx.beginPath(); ctx.roundRect(tx, ty + th * 0.16, tw * 0.72, th * 0.56, 6); ctx.fill();
       ctx.beginPath(); ctx.roundRect(tx + tw * 0.74, ty + th * 0.28, tw * 0.24, th * 0.44, 4); ctx.fill();
@@ -610,28 +733,43 @@
 
   function drawCl2Scene(w, h, light, L) {
     const c = calcCl2(cl2Dose);
-    ctx.fillStyle = light ? "#eef4fa" : "#0b1626";
-    ctx.fillRect(0, 0, w, h);
+    fillStageBg(w, h, light);
 
-    const padL = w * 0.09, padR = w * 0.06, padT = h * 0.15, padB = h * 0.18;
+    const padL = w * 0.09, padR = w * 0.06, padT = h * 0.15, padB = h * 0.19;
     const pw = w - padL - padR, ph = h - padT - padB;
     const mapX = (x) => padL + (x / 20) * pw;
     const mapY = (y) => padT + ph - (y / 9) * ph;
 
-    ctx.fillStyle = "rgba(245,158,11,0.14)";
+    ctx.fillStyle = light ? "rgba(245,158,11,0.13)" : "rgba(245,158,11,0.16)";
     ctx.fillRect(mapX(10), padT, mapX(15.2) - mapX(10), ph);
 
-    ctx.strokeStyle = light ? "rgba(15,23,42,0.08)" : "rgba(148,163,184,0.12)";
+    ctx.strokeStyle = light ? "rgba(15,23,42,0.07)" : "rgba(148,163,184,0.12)";
     ctx.lineWidth = 1;
     for (let y = 0; y <= 8; y += 2) {
       ctx.beginPath(); ctx.moveTo(padL, mapY(y)); ctx.lineTo(padL + pw, mapY(y)); ctx.stroke();
     }
+
+    // Soft area fill under breakpoint curve
+    const areaG = ctx.createLinearGradient(0, padT, 0, padT + ph);
+    areaG.addColorStop(0, light ? "rgba(2,132,199,0.20)" : "rgba(56,189,248,0.22)");
+    areaG.addColorStop(1, "rgba(2,132,199,0.01)");
+    ctx.fillStyle = areaG;
+    ctx.beginPath();
+    ctx.moveTo(mapX(0), mapY(0));
+    for (let i = 0; i <= 100; i++) {
+      const dx = (i / 100) * 20;
+      ctx.lineTo(mapX(dx), mapY(calcCl2(dx).res));
+    }
+    ctx.lineTo(mapX(20), mapY(0));
+    ctx.closePath();
+    ctx.fill();
+
     ctx.strokeStyle = light ? "#64748b" : "#475569";
     ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + ph); ctx.lineTo(padL + pw, padT + ph); ctx.stroke();
 
     ctx.strokeStyle = light ? "#0284c7" : "#38bdf8";
-    ctx.lineWidth = Math.max(2.6, w * 0.0034);
+    ctx.lineWidth = Math.max(2.8, w * 0.0036);
     ctx.beginPath();
     for (let i = 0; i <= 100; i++) {
       const dx = (i / 100) * 20;
@@ -652,17 +790,17 @@
     ctx.beginPath(); ctx.arc(cx, cy, Math.max(10, w * 0.015) * pulse, 0, Math.PI * 2);
     ctx.fillStyle = c.zone === "z3" ? "rgba(245,158,11,0.28)" : (c.zone === "z4" ? "rgba(16,185,129,0.28)" : "rgba(2,132,199,0.26)");
     ctx.fill();
-    ctx.beginPath(); ctx.arc(cx, cy, Math.max(5.5, w * 0.008), 0, Math.PI * 2);
+    ctx.beginPath(); ctx.arc(cx, cy, Math.max(5.8, w * 0.0085), 0, Math.PI * 2);
     ctx.fillStyle = dotCol; ctx.fill();
-    ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.2; ctx.stroke();
 
-    const fsSm = Math.round(Math.max(11, Math.min(14, w * 0.015)));
+    const fsSm = Math.round(Math.max(10.5, Math.min(13.5, w * 0.0145)));
     ctx.font = `700 ${fsSm}px Inter, system-ui, sans-serif`;
     ctx.fillStyle = light ? "#b45309" : "#fbbf24";
     ctx.textAlign = "center";
     ctx.fillText("7.6:1", mapX(15.2), padT - 6);
     ctx.fillStyle = light ? "#475569" : "#94a3b8";
-    ctx.fillText(L.cl2.axisX, padL + pw * 0.5, h - 8);
+    ctx.fillText(L.cl2.axisX, padL + pw * 0.5, h - 7);
     ctx.textAlign = "left";
     ctx.fillText(L.cl2.axisY, padL + 6, padT + fsSm);
   }

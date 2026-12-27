@@ -777,9 +777,14 @@
       btn.setAttribute("aria-label", "Search");
       btn.textContent = "🔍";
       btn.addEventListener("click", function () {
-        document.body.classList.toggle("wt-search-open");
-        if (document.body.classList.contains("wt-search-open")) {
-          setTimeout(function () { searchInput.focus(); }, 60);
+        if (searchInput.closest("header.topbar")) {
+          document.body.classList.toggle("wt-search-open");
+          if (document.body.classList.contains("wt-search-open")) {
+            setTimeout(function () { searchInput.focus(); }, 60);
+          }
+        } else {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          setTimeout(function () { searchInput.focus(); }, 180);
         }
       });
       nav.insertBefore(btn, nav.firstChild);
@@ -2500,6 +2505,7 @@
     polishChatStrings();
     initTactileLabHaptics();
     if (!isIframe) {
+      document.body.classList.add("show-all-labs");
       mountTopbarHelpers();
       mountSearchAndHomePolish();
       mountBottomTabBar();
