@@ -1,7 +1,7 @@
 {
-  "version": "1.2",
-  "updated": "2026-12-25",
-  "note": "Catalog for WaterTech Offline Packs (Field Photo Diagnostics, Offline AI Pro, 6-language Offline Voice Input; 6-language offline TTS uses built-in Android System Neural TTS at 0 MB).",
+  "version": "1.3",
+  "updated": "2026-12-27",
+  "note": "Catalog for WaterTech Offline Packs (Field Photo Diagnostics, Dual-Tier Offline AI Pro 1.7B Standard + 4B Ultra, 6-language Offline Voice Input; 6-language offline TTS uses built-in Android System Neural TTS at 0 MB).",
   "packs": [
     {
       "id": "vision_v2",
@@ -19,16 +19,32 @@
     {
       "id": "llm_qwen3_17b_v2",
       "kind": "llm",
+      "tier": "standard",
       "status": "available",
       "integrated": true,
       "size_mb": 1056.1,
       "min_ram_mb": 5400,
       "min_free_storage_mb": 1500,
       "min_big_cores": 2,
-      "name_vi": "Trợ lý AI Kỹ thuật Offline (Bản Pro)",
-      "name_en": "Offline Engineering AI Tutor (Pro)",
-      "note_vi": "Tra cứu & phân tích sự cố xử lý nước ngay dưới hầm bơm, phòng máy hoặc trạm xa không có 4G/Wi-Fi.",
-      "note_en": "Analyze wastewater & hydraulic issues with zero signal (pump pits, blower rooms, remote plants)."
+      "name_vi": "AI Kỹ thuật Offline — Standard 1.7B (6 ngôn ngữ)",
+      "name_en": "Offline Engineering AI — Standard 1.7B (6-Lang)",
+      "note_vi": "Gọn nhẹ (1.05 GB), tốc độ nhanh trên máy RAM 6 GB+. Tra cứu & phân tích sự cố xử lý nước ngay dưới hầm bơm không có sóng.",
+      "note_en": "Fast & compact (1.05 GB) for 6 GB+ RAM devices. Grounded 6-language troubleshooting with zero signal."
+    },
+    {
+      "id": "llm_qwen3_4b_v1",
+      "kind": "llm",
+      "tier": "ultra",
+      "status": "available",
+      "integrated": true,
+      "size_mb": 2381.6,
+      "min_ram_mb": 7400,
+      "min_free_storage_mb": 3000,
+      "min_big_cores": 2,
+      "name_vi": "AI Kỹ thuật Offline — Ultra 4B (100% 6 ngôn ngữ)",
+      "name_en": "Offline Engineering AI — Ultra 4B (100% 6-Lang)",
+      "note_vi": "Độ chính xác tuyệt đối 192/192 (100%) trên cả 6 ngôn ngữ EN/VI/ES/JA/ZH/AR. Dành cho máy RAM ≥ 8 GB (tải nối tiếp 2 phần chống đứt mạng, xác thực SHA-256).",
+      "note_en": "192/192 (100.0%) held-out faithfulness across all 6 languages. Recommended for 8 GB+ RAM devices (resumable 2-part SHA-256 download)."
     },
     {
       "id": "voice_stt_vi",

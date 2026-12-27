@@ -2,6 +2,14 @@
 (function () {
   const htmlEl = document.documentElement;
   const defaultLang = document.body.getAttribute("data-default-lang") || "en";
+  const searchInp = document.getElementById("guide-search-input");
+  const clearBtn = document.getElementById("guide-search-clear");
+  const countBadge = document.getElementById("guide-visible-count");
+  const emptyBox = document.getElementById("guide-empty-state");
+  const resetEmptyBtn = document.getElementById("guide-empty-reset");
+  const cards = Array.from(document.querySelectorAll(".hub-card[data-cat]"));
+  const catBtns = Array.from(document.querySelectorAll("[data-filter-cat]"));
+  let activeCat = "all";
 
   function getInitialLang() {
     const u = (new URLSearchParams(location.search).get("lang") || "").toLowerCase();
@@ -10,6 +18,22 @@
     const saved = (localStorage.getItem("wt_lang") || "").toLowerCase();
     if (saved === "vi" || saved === "en") return saved;
     return defaultLang;
+  }
+
+  function updateLocalizedAttrs(lang) {
+    const isVi = lang === "vi";
+    if (searchInp) {
+      const ph = searchInp.getAttribute(isVi ? "data-ph-vi" : "data-ph-en");
+      if (ph) searchInp.placeholder = ph;
+    }
+    document.querySelectorAll("td[data-label-vi]").forEach((td) => {
+      td.setAttribute("data-label", td.getAttribute(isVi ? "data-label-vi" : "data-label-en") || "");
+    });
+    // If user switched to EN while filtered on VN-only category, cleanly reset to All
+    if (!isVi && activeCat === "vn2025") {
+      activeCat = "all";
+      catBtns.forEach((b) => b.setAttribute("aria-pressed", b.getAttribute("data-filter-cat") === "all" ? "true" : "false"));
+    }
   }
 
   function applyLang(lang) {
@@ -22,7 +46,9 @@
       btn.classList.toggle("active-lang", act);
       btn.setAttribute("aria-pressed", act ? "true" : "false");
     });
+    updateLocalizedAttrs(l);
     updateChecklistProgress();
+    filterHub();
   }
 
   document.querySelectorAll("[data-set-lang]").forEach((btn) => {
@@ -93,25 +119,52 @@
     }
   }
 
-  // Hub search & category filter
-  const searchInp = document.getElementById("guide-search-input");
-  const cards = Array.from(document.querySelectorAll(".hub-card[data-cat]"));
-  const catBtns = Array.from(document.querySelectorAll("[data-filter-cat]"));
-  let activeCat = "all";
-
+  // Hub search, clear button, live counter & category filter
   function filterHub() {
     if (!cards.length) return;
+    const isVi = htmlEl.getAttribute("data-calc-lang") === "vi";
     const q = (searchInp ? searchInp.value : "").trim().toLowerCase();
+    if (clearBtn) clearBtn.classList.toggle("show", q.length > 0);
+    let totalAvail = 0;
+    let shown = 0;
     cards.forEach((c) => {
+      const isViOnly = c.classList.contains("vi-only-card");
+      if (!isVi && isViOnly) {
+        c.style.display = "none";
+        return;
+      }
+      totalAvail++;
       const cat = c.getAttribute("data-cat") || "";
       const hay = ((c.getAttribute("data-tags") || "") + " " + c.textContent).toLowerCase();
       const catOk = activeCat === "all" || cat === activeCat;
       const qOk = !q || hay.includes(q);
-      c.style.display = catOk && qOk ? "" : "none";
+      const vis = catOk && qOk;
+      c.style.display = vis ? "" : "none";
+      if (vis) shown++;
     });
+    if (countBadge) {
+      countBadge.textContent = isVi
+        ? `Hiển thị ${shown} / ${totalAvail} cẩm nang`
+        : `Showing ${shown} / ${totalAvail} playbooks`;
+    }
+    if (emptyBox) emptyBox.classList.toggle("show", shown === 0);
   }
 
   if (searchInp) searchInp.addEventListener("input", filterHub);
+  if (clearBtn) {
+    clearBtn.addEventListener("click", () => {
+      if (searchInp) { searchInp.value = ""; searchInp.focus(); }
+      filterHub();
+    });
+  }
+  if (resetEmptyBtn) {
+    resetEmptyBtn.addEventListener("click", () => {
+      if (searchInp) searchInp.value = "";
+      activeCat = "all";
+      catBtns.forEach((b) => b.setAttribute("aria-pressed", b.getAttribute("data-filter-cat") === "all" ? "true" : "false"));
+      filterHub();
+    });
+  }
   catBtns.forEach((b) => {
     b.addEventListener("click", () => {
       activeCat = b.getAttribute("data-filter-cat") || "all";

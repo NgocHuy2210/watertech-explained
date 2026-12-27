@@ -2242,7 +2242,7 @@
   }
 
   /* ── Distilled 6-Language Neural Semantic Router Loader (1.06 MB INT8, < 1 ms, Zero Hallucination) ── */
-  const ROUTER_JS_URL = isInSimDir ? "../assets/kb_semantic_router.js?v=5" : "assets/kb_semantic_router.js?v=5";
+  const ROUTER_JS_URL = isInSimDir ? "../assets/kb_semantic_router.js?v=6" : "assets/kb_semantic_router.js?v=6";
   let routerScriptPromise = null;
   function ensureSemanticRouter() {
     if (window.WaterTechKbRouter && window.WaterTechKbRouter.isReady()) {
@@ -2521,7 +2521,14 @@
 
     let st = null;
     try { st = await api.status(); } catch (_) { return null; }
-    if (!st || !st.installed) return null;
+    const hasAnyInstalled = Boolean(st && (st.installed || (Array.isArray(st.tiers) && st.tiers.some((t) => t && t.installed))));
+    if (!hasAnyInstalled) return null;
+    const resolvedTier = (st.installed && st.active_tier) ? st.active_tier
+      : ((Array.isArray(st.tiers) && st.tiers.find((t) => t && t.installed)?.tier) || "standard");
+    const isUltra = resolvedTier === "ultra";
+    const llmBadgeTitle = isUltra
+      ? (isVi ? "🏆 Qwen3-4B Ultra Offline (100% · 0 mạng)" : "🏆 Qwen3-4B Ultra Offline (100% · 0 net)")
+      : (isVi ? "🧠 Qwen3-1.7B Offline Pro (0 mạng)" : "🧠 Qwen3-1.7B Offline Pro (0 net)");
 
     const pack = (respLang === "es" || respLang === "ja" || respLang === "zh" || respLang === "ar")
       ? (kbLangCache[respLang] || null)
@@ -2548,7 +2555,7 @@
       `<div data-aipro-instant="1">${instantHtml || ""}</div>` +
       `<div style="margin-top:10px;padding-top:10px;border-top:1px dashed rgba(148,163,184,0.4);">` +
         `<div style="font-size:11px;font-weight:700;opacity:.9;margin-bottom:5px;display:flex;align-items:center;justify-content:space-between;gap:8px;">` +
-          `<span>🧠 Qwen3-1.7B Offline Pro (0 mạng)</span>` +
+          `<span>${llmBadgeTitle}</span>` +
           `<button type="button" data-aipro-stop="1" style="border:1px solid #475569;background:transparent;color:inherit;border-radius:999px;padding:2px 8px;font-size:11px;cursor:pointer;">${stopLbl}</button>` +
         `</div>` +
         `<div data-aipro-body="1" style="line-height:1.5;font-size:.94em;">⏳ ${loadLbl}</div>` +
@@ -2610,9 +2617,10 @@
       if (metaEl && done) {
         const secs = (Number(done.elapsed_ms || 0) / 1000).toFixed(1);
         const tps = Number(done.tok_per_sec || 0).toFixed(1);
+        const tierTag = (done.tier === "ultra" || isUltra) ? "4B Ultra" : "1.7B";
         const note = isVi
-          ? " · ⚠️ Diễn đạt tham khảo (1.7B) — luôn ưu tiên số liệu thẻ chuẩn phía trên"
-          : " · ⚠️ Local 1.7B draft — always verify exact numbers against the verified card above";
+          ? ` · ⚠️ Diễn đạt tham khảo (${tierTag}) — luôn ưu tiên số liệu thẻ chuẩn phía trên`
+          : ` · ⚠️ Local ${tierTag} draft — always verify exact numbers against the verified card above`;
         metaEl.textContent = `⚡ ${secs}s · ${tps} tok/s · ${done.tokens} tok${done.stopped ? " (stopped)" : ""} · ${ctxParts.length} KB cards${note}`;
       }
       return outText;

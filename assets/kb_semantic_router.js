@@ -13,7 +13,7 @@
   if (window.WaterTechKbRouter) return;
 
   var isInSimDir = /\/simulations\//.test(window.location.pathname || "");
-  var MODEL_URL = isInSimDir ? "../assets/models/wt_kb_router.json?v=5" : "assets/models/wt_kb_router.json?v=5";
+  var MODEL_URL = isInSimDir ? "../assets/models/wt_kb_router.json?v=6" : "assets/models/wt_kb_router.json?v=6";
 
   var state = {
     loading: null,
