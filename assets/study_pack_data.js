@@ -4300,6 +4300,2246 @@ window.WT_STUDY_PACK_DATA = {
         "ans": 1,
         "exp": "Kết cấu chứa chất lỏng xâm thực đòi hỏi khống chế khe nứt ≤ 0,1–0,2 mm, lớp bê tông bảo vệ dày (≥ 50 mm), băng cản nước waterstop và xi măng bền sunfat để đảm bảo tuổi thọ 40–50 năm."
       }
+    },
+    {
+      "id": "Q121",
+      "tier": "t1",
+      "cat": "biology",
+      "free": true,
+      "en": {
+        "q": "In Monod microbial growth kinetics (μ = μ_max · S / (K_s + S)), what does the half-velocity constant K_s physically represent?",
+        "opts": [
+          "The maximum possible substrate concentration before biomass toxicity occurs",
+          "The hydraulic detention time required to remove 50% of influent BOD₅",
+          "The limiting substrate concentration S at which specific growth rate μ equals half of μ_max",
+          "The endogenous decay rate at which bacteria die in the absence of food"
+        ],
+        "ans": 2,
+        "exp": "Setting S = K_s in the Monod equation gives μ = μ_max · K_s / (K_s + K_s) = 0.5 · μ_max. Physically, K_s measures substrate affinity: organisms with a lower K_s (such as many filamentous bacteria) grow faster under low-substrate, famine conditions."
+      },
+      "vi": {
+        "q": "Trong phương trình động học sinh trưởng vi sinh vật Monod (μ = μ_max · S / (K_s + S)), hằng số bán vận tốc K_s mang ý nghĩa vật lý gì?",
+        "opts": [
+          "Nồng độ cơ chất tối đa trước khi vi sinh vật bị ngộ độc ức chế",
+          "Thời gian lưu nước cần thiết để xử lý 50% BOD₅ đầu vào",
+          "Nồng độ cơ chất giới hạn S tại đó tốc độ sinh trưởng riêng μ bằng đúng một nửa μ_max",
+          "Hệ số phân hủy nội bào khi vi sinh vật chết đi trong điều kiện thiếu thức ăn"
+        ],
+        "ans": 2,
+        "exp": "Khi thay S = K_s vào phương trình Monod, ta có μ = μ_max · K_s / (2 · K_s) = 0,5 · μ_max. K_s phản ánh ái lực với cơ chất: loài có K_s nhỏ hơn (ví dụ nhiều vi khuẩn dạng sợi) bắt mồi hiệu quả hơn và cạnh tranh thắng ở môi trường nghèo cơ chất."
+      }
+    },
+    {
+      "id": "Q122",
+      "tier": "t1",
+      "cat": "loading",
+      "free": true,
+      "en": {
+        "q": "Using the classic first-order carbonaceous BOD kinetic model (BOD_t = BOD_u · (1 − e^(−k·t))) with k = 0.23 d⁻¹ (base e, at 20 °C), roughly what percentage of ultimate carbonaceous BOD (BOD_u) is exerted during the standard 5-day BOD₅ test?",
+        "opts": [
+          "Approximately 68% (so BOD_u ≈ 1.46 × BOD₅)",
+          "Approximately 32% (so BOD_u ≈ 3.1 × BOD₅)",
+          "Approximately 50% (so BOD_u ≈ 2.0 × BOD₅)",
+          "Approximately 95% (so BOD_u ≈ 1.05 × BOD₅)"
+        ],
+        "ans": 0,
+        "exp": "Substitute k = 0.23 d⁻¹ and t = 5 d: BOD₅ / BOD_u = 1 − e^(−0.23 × 5) = 1 − e^(−1.15) = 1 − 0.3166 = 0.6834 (≈ 68.3%). Thus ultimate CBOD is roughly 1 / 0.6834 ≈ 1.46 × BOD₅ for typical domestic sewage (Metcalf & Eddy 5th Ed.)."
+      },
+      "vi": {
+        "q": "Theo mô hình động học bậc nhất kinh điển của BOD cacbon (BOD_t = BOD_u · (1 − e^(−k·t))) với k = 0,23 ngày⁻¹ (cơ số e, ở 20 °C), phép thử chuẩn 5 ngày (BOD₅) phản ánh xấp xỉ bao nhiêu phần trăm BOD toàn phần (BOD_u)?",
+        "opts": [
+          "Xấp xỉ 68% (nên BOD_u ≈ 1,46 × BOD₅)",
+          "Xấp xỉ 32% (nên BOD_u ≈ 3,1 × BOD₅)",
+          "Xấp xỉ 50% (nên BOD_u ≈ 2,0 × BOD₅)",
+          "Xấp xỉ 95% (nên BOD_u ≈ 1,05 × BOD₅)"
+        ],
+        "ans": 0,
+        "exp": "Thay k = 0,23 ngày⁻¹ và t = 5 ngày: BOD₅ / BOD_u = 1 − e^(−0,23 × 5) = 1 − e^(−1,15) = 1 − 0,3166 = 0,6834 (≈ 68,3%). Do đó BOD toàn phần giai đoạn cacbon thường lớn gấp khoảng 1 / 0,6834 ≈ 1,46 lần BOD₅ đối với nước thải sinh hoạt."
+      }
+    },
+    {
+      "id": "Q123",
+      "tier": "t1",
+      "cat": "loading",
+      "free": true,
+      "en": {
+        "q": "Based on complete aerobic oxidation of glucose (C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O; MW = 180 g/mol), what is the Theoretical Oxygen Demand (ThOD) of a 300 mg/L pure glucose solution?",
+        "opts": [
+          "180 mg/L O₂",
+          "240 mg/L O₂",
+          "300 mg/L O₂",
+          "320 mg/L O₂"
+        ],
+        "ans": 3,
+        "exp": "One mole of glucose (180 g) consumes 6 moles of O₂ (6 × 32 = 192 g), giving a stoichiometric ratio of 192 / 180 = 1.0667 mg O₂ per mg glucose. For 300 mg/L glucose: ThOD = 300 × (192 / 180) = 320.0 mg/L O₂ (used worldwide as the primary COD/BOD lab calibration standard)."
+      },
+      "vi": {
+        "q": "Dựa trên phản ứng oxy hóa hiếu khí hoàn toàn glucose (C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O; M = 180 g/mol), Nhu cầu Oxy Lý thuyết (ThOD) của dung dịch chứa 300 mg/L glucose tinh khiết là bao nhiêu?",
+        "opts": [
+          "180 mg/L O₂",
+          "240 mg/L O₂",
+          "300 mg/L O₂",
+          "320 mg/L O₂"
+        ],
+        "ans": 3,
+        "exp": "1 mol glucose (180 g) cần đúng 6 mol O₂ (6 × 32 = 192 g), tương ứng tỷ lệ hóa học 192 / 180 = 1,0667 mg O₂/mg glucose. Với 300 mg/L glucose: ThOD = 300 × (192 / 180) = 320,0 mg/L O₂ (đây chính là cơ sở pha dung dịch chuẩn kiểm tra phép đo COD/BOD trong phòng thí nghiệm)."
+      }
+    },
+    {
+      "id": "Q124",
+      "tier": "t1",
+      "cat": "biology",
+      "free": true,
+      "en": {
+        "q": "When fresh water in an aeration basin warms from 10 °C in winter to 30 °C in summer (at 1 atm), how does Dissolved Oxygen saturation (C_s) change and why does summer create a severe aeration squeeze?",
+        "opts": [
+          "C_s rises from ~7.6 to ~11.3 mg/L, making summer aeration easier than winter",
+          "C_s drops ~33% (from ~11.3 to ~7.6 mg/L), shrinking the transfer driving force (C_s − C) while microbial respiration spikes",
+          "C_s stays constant at 9.1 mg/L regardless of temperature; only altitude changes DO saturation",
+          "C_s drops to ~1.5 mg/L, making aerobic activated sludge physically impossible above 25 °C"
+        ],
+        "ans": 1,
+        "exp": "Gas solubility decreases as water warms (Henry's Law): C_s falls from 11.29 mg/L at 10 °C to 7.56 mg/L at 30 °C (a 33.0% drop). That shrinks the oxygen transfer gradient (C_s − C) at the exact time warmer water accelerates biological oxygen uptake rate (OUR), requiring higher blower airflow."
+      },
+      "vi": {
+        "q": "Khi nước trong bể hiếu khí ấm lên từ 10 °C (mùa đông) lên 30 °C (mùa hè) ở áp suất 1 atm, nồng độ Oxy hòa tan bão hòa (C_s) biến đổi thế nào và vì sao mùa hè thường gây áp lực lớn cho hệ thống thổi khí?",
+        "opts": [
+          "C_s tăng từ ~7,6 lên ~11,3 mg/L, giúp cấp khí mùa hè nhẹ tải hơn mùa đông",
+          "C_s giảm ~33% (từ ~11,3 xuống ~7,6 mg/L), làm hẹp chênh lệch truyền khối (C_s − C) đúng lúc tốc độ hô hấp vi sinh tăng mạnh",
+          "C_s giữ nguyên 9,1 mg/L ở mọi nhiệt độ, chỉ thay đổi theo độ cao so với mực nước biển",
+          "C_s tụt xuống còn ~1,5 mg/L, khiến quá trình bùn hoạt tính hiếu khí không thể vận hành trên 25 °C"
+        ],
+        "ans": 1,
+        "exp": "Theo định luật Henry, độ hòa tan của khí oxy giảm khi nhiệt độ nước tăng: C_s hạ từ 11,29 mg/L (10 °C) xuống 7,56 mg/L (30 °C), tức giảm 33,0%. Động lực khuếch tán (C_s − C) co hẹp đúng lúc vi sinh tiêu thụ oxy (OUR) tăng mạnh theo nhiệt độ, buộc máy thổi khí phải chạy tải cao hơn."
+      }
+    },
+    {
+      "id": "Q125",
+      "tier": "t1",
+      "cat": "pretreat",
+      "free": true,
+      "en": {
+        "q": "In a well-designed municipal primary clarifier (SOR 30–50 m³/m²·d, HRT 1.5–2.5 h), what are the typical removal efficiencies for TSS and BOD₅, and why is BOD₅ removal significantly lower than TSS removal?",
+        "opts": [
+          "90–95% TSS and 85–90% BOD₅, because primary basins provide full biological oxidation",
+          "10–20% TSS and 60–75% BOD₅, because dissolved organics settle faster than suspended solids",
+          "50–70% TSS and 25–40% BOD₅, because gravity settling removes only settleable particulate organics while soluble BOD passes through",
+          "50–70% TSS and 0% BOD₅, because suspended solids contain no biodegradable organic carbon"
+        ],
+        "ans": 2,
+        "exp": "Per Metcalf & Eddy (5th Ed.) and WEF MOP 8, typical primary clarifiers remove 50–70% of TSS and 25–40% of BOD₅. Gravity sedimentation can only capture settleable particulate BOD, whereas dissolved (soluble) and colloidal BOD pass directly to secondary biological treatment."
+      },
+      "vi": {
+        "q": "Tại một bể lắng sơ cấp (bể lắng đợt 1) đô thị thiết kế chuẩn (tải trọng bề mặt SOR 30–50 m³/m²·ngày, HRT 1,5–2,5 giờ), hiệu suất xử lý TSS và BOD₅ điển hình là bao nhiêu và vì sao hiệu suất khử BOD₅ luôn thấp hơn TSS?",
+        "opts": [
+          "90–95% TSS và 85–90% BOD₅ vì bể lắng sơ cấp đã oxy hóa sinh học hoàn toàn chất hữu cơ",
+          "10–20% TSS và 60–75% BOD₅ vì chất hữu cơ hòa tan lắng nhanh hơn chất rắn lơ lửng",
+          "50–70% TSS và 25–40% BOD₅ vì lắng trọng lực chỉ tách được cặn hữu cơ có khả năng lắng, còn BOD hòa tan đi thẳng qua bể",
+          "50–70% TSS và 0% BOD₅ vì chất rắn lơ lửng hoàn toàn là cát vô cơ không chứa BOD"
+        ],
+        "ans": 2,
+        "exp": "Theo Metcalf & Eddy (Ấn bản 5) và WEF MOP 8, bể lắng sơ cấp khử trung bình 50–70% TSS và 25–40% BOD₅. Lắng trọng lực chỉ loại bỏ phần BOD gắn với hạt cặn lơ lửng lắng được; phần BOD hòa tan và keo lơ lửng tiếp tục sang công trình sinh học bậc hai."
+      }
+    },
+    {
+      "id": "Q126",
+      "tier": "t1",
+      "cat": "pretreat",
+      "free": true,
+      "en": {
+        "q": "Under laminar discrete Type I settling (Stokes' Law: v_s = g·(ρ_p − ρ_w)·d² / (18·μ)), if a mineral grit grain's diameter doubles (2×) at constant density and water temperature, how does its terminal settling velocity change?",
+        "opts": [
+          "It increases by a factor of 4× (quadruples)",
+          "It increases by a factor of 2× (doubles)",
+          "It increases by a factor of 8× (octuples)",
+          "It remains unchanged because density is identical"
+        ],
+        "ans": 0,
+        "exp": "In Stokes' Law, terminal settling velocity v_s is proportional to the square of particle diameter (v_s ∝ d²). Doubling d increases v_s by 2² = 4×. This sharp d² dependence explains why standard grit chambers trap 0.21 mm sand (SG ≈ 2.65) easily while fine silt (< 0.10 mm) escapes downstream."
+      },
+      "vi": {
+        "q": "Theo định luật Stokes cho quá trình lắng rời loại I ở chế độ chảy tầng (v_s = g·(ρ_p − ρ_w)·d² / (18·μ)), nếu đường kính hạt cát tăng gấp đôi (2×) ở cùng tỷ trọng và nhiệt độ nước, vận tốc lắng giới hạn v_s sẽ thay đổi thế nào?",
+        "opts": [
+          "Tăng gấp 4 lần (v_s ∝ d²)",
+          "Tăng gấp 2 lần (tỷ lệ thuận bậc nhất với d)",
+          "Tăng gấp 8 lần (tỷ lệ thuận với thể tích hạt d³)",
+          "Không đổi vì khối lượng riêng của hạt cát giữ nguyên"
+        ],
+        "ans": 0,
+        "exp": "Trong định luật Stokes, vận tốc lắng v_s tỷ lệ thuận với bình phương đường kính hạt (d²). Khi d tăng 2 lần, v_s tăng 2² = 4 lần. Quy luật này lý giải vì sao bể lắng cát dễ giữ hạt cát ≥ 0,2 mm (tỷ trọng ~2,65) nhưng hạt bùn mịn < 0,1 mm rất dễ bị cuốn trôi sang bể sau."
+      }
+    },
+    {
+      "id": "Q127",
+      "tier": "t1",
+      "cat": "chemical",
+      "free": true,
+      "en": {
+        "q": "In chemical coagulation–flocculation design (Metcalf & Eddy), what are the standard velocity gradient (G) and dimensionless Camp number (G·t) targets inside the slow-mix FLOCCULATION basin, and why must G be strictly bounded?",
+        "opts": [
+          "G = 700–1,000 s⁻¹ and G·t < 1,000, to maximize high-shear turbulence and shred particles",
+          "G = 20–75 s⁻¹ and G·t = 10⁴–10⁵, balancing gentle collisions to build large flocs without shearing them apart",
+          "G = 0 s⁻¹ (completely stagnant water) so flocs grow solely by Brownian diffusion",
+          "G = 300–500 s⁻¹ and G·t > 10⁷, to keep precipitated alum permanently suspended"
+        ],
+        "ans": 1,
+        "exp": "Velocity gradient G = √(P / (μ·V)) measures mixing intensity. Rapid-mix coagulation uses high G (700–1,000 s⁻¹ for 10–30 s) to disperse coagulant instantly, whereas slow-mix flocculation uses tapered low G (20–75 s⁻¹ for 20–30 min, G·t ≈ 10⁴–10⁵): too low stalls collisions, too high shears fragile flocs."
+      },
+      "vi": {
+        "q": "Trong thiết kế keo tụ – tạo bông hóa lý (Metcalf & Eddy), dải giá trị chuẩn của gradient vận tốc G và chuẩn số không thứ nguyên Camp (G·t) tại bể TẠO BÔNG (khuấy chậm) là bao nhiêu và vì sao cần khống chế chặt giá trị G?",
+        "opts": [
+          "G = 700–1.000 s⁻¹ và G·t < 1.000 nhằm tạo lực cắt mạnh xé nhỏ cặn lơ lửng",
+          "G = 20–75 s⁻¹ và G·t = 10⁴–10⁵ nhằm thúc đẩy va chạm nhẹ để bông cặn kết dính lớn dần mà không bị đánh vỡ",
+          "G = 0 s⁻¹ (nước đứng yên tuyệt đối) để bông cặn tự kết tụ nhờ khuếch tán Brown",
+          "G = 300–500 s⁻¹ và G·t > 10⁷ nhằm giữ bông phèn luôn lơ lửng không lắng"
+        ],
+        "ans": 1,
+        "exp": "Gradient vận tốc G = √(P / (μ·V)) biểu thị cường độ khuấy. Bể khuấy nhanh keo tụ cần G lớn (700–1.000 s⁻¹ trong 10–30 giây) để phân tán phèn tức thì; ngược lại bể tạo bông khuấy chậm giảm dần G từ ~60 xuống 20 s⁻¹ (20–30 phút, G·t ≈ 10⁴–10⁵): G quá nhỏ bông khó chạm nhau, G quá lớn sẽ đánh vỡ bông cặn."
+      }
+    },
+    {
+      "id": "Q128",
+      "tier": "t1",
+      "cat": "sludge",
+      "free": true,
+      "en": {
+        "q": "In the four sequential stages of anaerobic digestion (Hydrolysis → Acidogenesis → Acetogenesis → Methanogenesis) treating particulate municipal sludge, which stage is typically rate-limiting and which microbial group is most sensitive to low pH (< 6.6) and VFA buildup?",
+        "opts": [
+          "Acidogenesis is rate-limiting; hydrolytic bacteria are the most sensitive to pH drops",
+          "Methanogenesis is rate-limiting for raw particulate solids; acidogens die immediately below pH 7.0",
+          "Acetogenesis converts methane into acetic acid; hydrolytic fungi are the slowest growers",
+          "Hydrolysis of complex particulate solids is typically rate-limiting; strict-anaerobic Methanogens are the slowest-growing and most sensitive to pH/VFA shocks"
+        ],
+        "ans": 3,
+        "exp": "Extracellular enzymatic breakdown of insoluble proteins, lipids, and cellulose (Hydrolysis) limits overall speed on particulate municipal sludge. Meanwhile, strict-anaerobic Methanogens (converting acetate and H₂/CO₂ to CH₄) grow very slowly and are inhibited first when fast-growing acidogens flood the reactor with volatile fatty acids (VFAs) and depress pH below 6.6."
+      },
+      "vi": {
+        "q": "Trong 4 giai đoạn nối tiếp của quá trình phân hủy kỵ khí bùn (Thủy phân → Axit hóa → Axetat hóa → Metan hóa) xử lý bùn thải đô thị giàu cặn rắn, giai đoạn nào thường giới hạn tốc độ chung và nhóm vi sinh nào nhạy cảm nhất khi pH giảm (< 6,6) và tích tụ VFA?",
+        "opts": [
+          "Axit hóa là bước giới hạn tốc độ; vi khuẩn thủy phân nhạy cảm nhất với tụt pH",
+          "Metan hóa luôn giới hạn tốc độ phá vỡ chất rắn thô; vi khuẩn axit hóa chết ngay dưới pH 7,0",
+          "Axetat hóa chuyển hóa khí CH₄ thành axit axetic; nấm thủy phân sinh trưởng chậm nhất",
+          "Thủy phân cặn rắn phức tạp thường là bước giới hạn tốc độ; vi sinh Metan hóa kỵ khí bắt buộc sinh trưởng chậm nhất và dễ bị ức chế nhất trước sốc pH/VFA"
+        ],
+        "ans": 3,
+        "exp": "Với bùn giàu cặn lơ lửng (protein, lipid, xenlulo), quá trình tiết enzyme ngoại bào phá vỡ chất rắn không tan (Thủy phân) quyết định tốc độ chung. Trong khi đó, nhóm cổ khuẩn Metan hóa (chuyển axetat và H₂/CO₂ thành CH₄) sinh trưởng rất chậm và ngừng hoạt động đầu tiên khi nhóm axit hóa tạo quá nhiều VFA làm pH tụt dưới 6,6."
+      }
+    },
+    {
+      "id": "Q129",
+      "tier": "t1",
+      "cat": "biology",
+      "free": true,
+      "en": {
+        "q": "How does a Sequencing Batch Reactor (SBR) eliminate the need for a separate secondary clarifier and RAS pump station, and what does its Volume Exchange Ratio (VER) represent?",
+        "opts": [
+          "It uses microfiltration membranes inside the aeration tank; VER is the air-to-water ratio",
+          "It discharges mixed liquor directly to rivers; VER is the ratio of sludge wasted per day",
+          "Biological reaction and quiescent settling occur sequentially in time inside the same basin; VER = ΔV / V_TWL is the fraction of top-water volume decanted per cycle (typically 25–40%)",
+          "It rotates baffles continuously like a trickling filter; VER is the recirculation ratio back to the primary tank"
+        ],
+        "ans": 2,
+        "exp": "Unlike continuous-flow CAS (where aeration and settling are separated in space across two tanks with RAS pumping), an SBR separates Fill, React, Settle, Decant, and Idle in time inside one vessel. VER = (TWL − BWL) / TWL typically ranges from 25% to 40% to keep a safe clear-water buffer above the settled sludge blanket."
+      },
+      "vi": {
+        "q": "Vì sao bể xử lý sinh học theo mẻ SBR không cần xây bể lắng thứ cấp riêng và trạm bơm tuần hoàn bùn RAS, đồng thời Tỷ lệ trao đổi thể tích (VER) biểu thị điều gì?",
+        "opts": [
+          "Vì bể lắp màng vi lọc ngay trong vùng hiếu khí; VER là tỷ lệ lưu lượng khí trên lưu lượng nước",
+          "Vì bể xả thẳng hỗn hợp bùn hoạt tính ra nguồn; VER là tỷ lệ bùn dư xả mỗi ngày",
+          "Vì phản ứng sinh học và lắng tĩnh diễn ra luân phiên theo thời gian trong cùng một bể; VER = ΔV / V_TWL là tỷ lệ thể tích nước trong rút ra mỗi mẻ (thường 25–40%)",
+          "Vì bể quay vách ngăn liên tục như bể lọc sinh học nhỏ giọt; VER là tỷ lệ hồi lưu về bể lắng 1"
+        ],
+        "ans": 2,
+        "exp": "Khác với bùn hoạt tính dòng chảy liên tục (tách riêng bể hiếu khí và bể lắng 2 theo không gian, cần bơm RAS), SBR thực hiện tuần tự 5 pha Fill–React–Settle–Decant–Idle theo thời gian trong một bể duy nhất. Tỷ lệ VER = (TWL − BWL) / TWL thường chọn 25–40% để giữ khoảng đệm an toàn tránh hút cuốn lớp bùn đáy."
+      }
+    },
+    {
+      "id": "Q130",
+      "tier": "t1",
+      "cat": "reuse",
+      "free": true,
+      "en": {
+        "q": "Using the practical Reverse Osmosis (RO) osmotic pressure rule of thumb (~0.75 bar or ~11 psi per 1,000 mg/L NaCl TDS at 25 °C), approximately what is the osmotic pressure of brackish reclaimed water (2,000 mg/L TDS) vs. seawater (35,000 mg/L TDS), and why does this govern feed pump design?",
+        "opts": [
+          "~1.5 bar vs. ~26 bar; applied feed pressure must overcome average brine osmotic pressure plus headloss to keep Net Driving Pressure (NDP) positive",
+          "~26 bar vs. ~1.5 bar; fresher water requires higher pump pressure because it lacks conductive ions",
+          "Both equal ~1.0 bar because osmotic pressure depends only on water temperature, not salinity",
+          "~15 bar vs. ~350 bar, which is why RO can only treat distilled water"
+        ],
+        "ans": 0,
+        "exp": "By van 't Hoff's law (π = i·M·R·T), ~1,000 mg/L NaCl exerts ~0.75 bar osmotic pressure. Thus 2,000 mg/L brackish reuse water has π ≈ 1.5 bar (typical feed pressure 10–15 bar), whereas 35,000 mg/L seawater has π ≈ 26.3 bar (and reaches >50 bar in the 50%-recovery brine, requiring 55–70 bar high-pressure pumps)."
+      },
+      "vi": {
+        "q": "Áp dụng quy tắc thực hành áp suất thẩm thấu màng RO (~0,75 bar cho mỗi 1.000 mg/L muối NaCl TDS ở 25 °C), áp suất thẩm thấu của nước tái sử dụng lợ nhẹ (2.000 mg/L TDS) so với nước biển (35.000 mg/L TDS) xấp xỉ bao nhiêu và vì sao yếu tố này quyết định bơm cao áp?",
+        "opts": [
+          "~1,5 bar so với ~26 bar; áp suất bơm cấp phải lớn hơn áp suất thẩm thấu trung bình của dòng muối đậm đặc cộng tổn thất áp để duy trì áp suất dẫn động ròng NDP dương",
+          "~26 bar so với ~1,5 bar; nước càng ít muối càng cần bơm áp suất lớn vì thiếu ion dẫn điện",
+          "Cả hai đều bằng ~1,0 bar do áp suất thẩm thấu chỉ phụ thuộc nhiệt độ nước chứ không phụ thuộc độ mặn",
+          "~15 bar so với ~350 bar, nên màng RO chỉ dùng được cho nước đã chưng cất"
+        ],
+        "ans": 0,
+        "exp": "Theo định luật van 't Hoff (π = i·M·R·T), mỗi 1.000 mg/L NaCl tạo ~0,75 bar áp suất thẩm thấu. Nước tái sử dụng 2.000 mg/L TDS có π ≈ 1,5 bar (bơm RO chạy ~10–15 bar), còn nước biển 35.000 mg/L có π ≈ 26,3 bar (vùng nước muối thải ở thu hồi 50% vượt 50 bar), đòi hỏi bơm cao áp 55–70 bar."
+      }
+    },
+    {
+      "id": "Q131",
+      "tier": "t1",
+      "cat": "standards",
+      "free": true,
+      "en": {
+        "q": "Under US EPA 40 CFR Part 136 and APHA Standard Methods, which group of wastewater parameters MUST ALWAYS be collected as a GRAB sample rather than a 24-hour refrigerated composite sample?",
+        "opts": [
+          "BOD₅, COD, Total Suspended Solids (TSS), and Total Phosphorus (TP)",
+          "pH, Dissolved Oxygen (DO), total chlorine residual, oil & grease (FOG), and E. coli / fecal coliform",
+          "Total Kjeldahl Nitrogen (TKN), nitrate (NO₃⁻-N), and total dissolved solids (TDS)",
+          "Heavy metals such as total copper, zinc, and nickel"
+        ],
+        "ans": 1,
+        "exp": "Parameters that rapidly shift, volatilize, react, adhere to autosampler tubing, or multiply/die off — specifically pH, DO, temperature, chlorine residual, FOG, sulfide, VOCs, and coliform bacteria — cannot be composited over 24 hours and must be collected as discrete grab samples (with pH, DO, and Cl₂ analyzed immediately on site)."
+      },
+      "vi": {
+        "q": "Theo quy định kỹ thuật lấy mẫu quan trắc nước thải (US EPA 40 CFR 136 / APHA Standard Methods / TCVN 6663), nhóm thông số nào BẮT BUỘC phải lấy MẪU ĐƠN (grab sample) mà tuyệt đối không được lấy mẫu tổ hợp 24 giờ?",
+        "opts": [
+          "BOD₅, COD, Tổng chất rắn lơ lửng (TSS) và Tổng Phốt pho (TP)",
+          "pH, Oxy hòa tan (DO), Clo dư tổng, Dầu mỡ (FOG) và vi sinh Coliform / E. coli",
+          "Tổng Nitơ Kjeldahl (TKN), Nitrat (NO₃⁻-N) và Tổng chất rắn hòa tan (TDS)",
+          "Các kim loại nặng như Đồng (Cu), Kẽm (Zn) và Niken (Ni) tổng"
+        ],
+        "ans": 1,
+        "exp": "Các chỉ tiêu dễ biến đổi tức thời, bay hơi, phản ứng hóa học, bám dính thành ống lấy mẫu tự động hoặc sinh sôi/chết đi theo thời gian — gồm pH, DO, nhiệt độ, Clo dư, dầu mỡ, sunfua, VOC và Coliform/E. coli — bắt buộc lấy mẫu đơn (riêng pH, DO, Clo dư phải đo ngay tại hiện trường)."
+      }
+    },
+    {
+      "id": "Q132",
+      "tier": "t1",
+      "cat": "chemical",
+      "free": true,
+      "en": {
+        "q": "Two municipal wastewaters both measure pH = 7.2, yet Plant A has 250 mg/L alkalinity (as CaCO₃) while Plant B has only 45 mg/L. What is the fundamental difference between pH and alkalinity?",
+        "opts": [
+          "pH and alkalinity are identical; Plant B's pH meter must be miscalibrated",
+          "Alkalinity measures total dissolved salt (TDS), whereas pH measures total hardness",
+          "pH measures carbonate concentration, whereas alkalinity measures temperature-corrected oxygen",
+          "pH measures only instantaneous free H⁺ activity, whereas alkalinity measures acid-neutralizing buffering capacity (chiefly HCO₃⁻ at neutral pH) that resists pH crashes during nitrification"
+        ],
+        "ans": 3,
+        "exp": "pH = −log₁₀[H⁺] is an intensity snapshot of free hydrogen ions right now, while alkalinity (mg/L as CaCO₃) is a capacity measurement of buffering bases (mainly bicarbonate HCO₃⁻ between pH 6.3 and 8.3). Because nitrification consumes 7.14 mg CaCO₃ per mg NH₄⁺-N oxidized, Plant B (45 mg/L) will suffer a rapid pH crash without supplemental soda ash, lime, or caustic."
+      },
+      "vi": {
+        "q": "Hai dòng nước thải đô thị đều đo được pH = 7,2, nhưng Trạm A có độ kiềm 250 mg/L (tính theo CaCO₃) còn Trạm B chỉ có 45 mg/L. Khác biệt bản chất giữa pH và độ kiềm là gì?",
+        "opts": [
+          "pH và độ kiềm là một; máy đo pH của Trạm B chắc chắn bị sai lệch hiệu chuẩn",
+          "Độ kiềm đo tổng muối hòa tan (TDS), còn pH đo tổng độ cứng của nước",
+          "pH đo nồng độ ion cacbonat, còn độ kiềm đo nồng độ oxy hiệu chỉnh theo nhiệt độ",
+          "pH chỉ phản ánh cường độ ion H⁺ tự do tại thời điểm đo, còn độ kiềm đo năng lực đệm trung hòa axit (chủ yếu là HCO₃⁻ ở pH trung tính) giúp chống tụt pH khi nitrat hóa"
+        ],
+        "ans": 3,
+        "exp": "pH = −log₁₀[H⁺] chỉ là ảnh chụp tức thời nồng độ H⁺, còn độ kiềm (mg/L CaCO₃) là 'bình dự trữ' các gốc bazơ trung hòa axit (chủ yếu bicacbonat HCO₃⁻ trong vùng pH 6,3–8,3). Do quá trình nitrat hóa tiêu tốn 7,14 mg CaCO₃ cho mỗi mg NH₄⁺-N bị oxy hóa, Trạm B (45 mg/L) sẽ tụt pH đột ngột nếu không châm bổ sung Na₂CO₃, NaOH hoặc vôi."
+      }
+    },
+    {
+      "id": "Q133",
+      "tier": "t1",
+      "cat": "chemical",
+      "free": true,
+      "en": {
+        "q": "Chemically, which dissolved ions cause Total Hardness in water and reclaimed cooling makeup, and how does hardness differ from alkalinity?",
+        "opts": [
+          "Hardness is caused by multivalent cations — chiefly Ca²⁺ and Mg²⁺ (expressed as mg/L CaCO₃) — whereas alkalinity is caused by acid-neutralizing anions (HCO₃⁻, CO₃²⁻, OH⁻)",
+          "Hardness is caused by Na⁺ and Cl⁻ ions, whereas alkalinity is caused by Ca²⁺ and Mg²⁺",
+          "Hardness and alkalinity are always numerically equal because both are expressed in mg/L as CaCO₃",
+          "Hardness is caused strictly by suspended silica sand (SiO₂), whereas alkalinity is caused by dissolved CO₂ gas"
+        ],
+        "ans": 0,
+        "exp": "Although both are conventionally reported in equivalent units of mg/L as CaCO₃, Total Hardness measures polyvalent cations (primarily Ca²⁺ and Mg²⁺, which form heat-exchanger scale and soap curd), while Alkalinity measures basic anions (HCO₃⁻, CO₃²⁻, OH⁻). For example, Na⁺ ion-exchange softening removes Ca²⁺/Mg²⁺ hardness completely while leaving alkalinity virtually unchanged."
+      },
+      "vi": {
+        "q": "Về bản chất hóa học, các ion hòa tan nào gây ra Độ cứng tổng (Total Hardness) trong nước cấp / nước tái sử dụng giải nhiệt, và độ cứng khác gì với độ kiềm?",
+        "opts": [
+          "Độ cứng do các cation đa hóa trị — chủ yếu Ca²⁺ và Mg²⁺ (quy đổi mg/L CaCO₃) — gây ra, còn độ kiềm do các anion trung hòa axit (HCO₃⁻, CO₃²⁻, OH⁻) gây ra",
+          "Độ cứng do ion Na⁺ và Cl⁻ gây ra, còn độ kiềm do Ca²⁺ và Mg²⁺ gây ra",
+          "Độ cứng và độ kiềm luôn bằng nhau về trị số vì cả hai cùng dùng đơn vị mg/L theo CaCO₃",
+          "Độ cứng chỉ do hạt cát silic lơ lửng (SiO₂) gây ra, còn độ kiềm do khí CO₂ hòa tan"
+        ],
+        "ans": 0,
+        "exp": "Tuy cả hai đều quy đổi chung về đơn vị mg/L theo CaCO₃, Độ cứng tổng phản ánh nồng độ cation đa hóa trị (chính là Ca²⁺, Mg²⁺ gây đóng cáu cặn trao đổi nhiệt), còn Độ kiềm phản ánh anion bazơ (HCO₃⁻, CO₃²⁻, OH⁻). Ví dụ: cột làm mềm trao đổi ion Na⁺ loại bỏ sạch độ cứng Ca²⁺/Mg²⁺ nhưng hầu như không làm thay đổi độ kiềm."
+      }
+    },
+    {
+      "id": "Q134",
+      "tier": "t1",
+      "cat": "hydraulics",
+      "free": true,
+      "en": {
+        "q": "In wastewater settling theory (Metcalf & Eddy's four sedimentation types), which type governs the settling of concentrated activated sludge (MLSS 2,500–4,000 mg/L) in a secondary clarifier where flocs settle together as a distinct blanket interface?",
+        "opts": [
+          "Type I — Discrete particle settling (independent non-flocculating spheres like sand)",
+          "Type II — Flocculent settling (dilute primary solids colliding as they fall)",
+          "Type III — Hindered (Zone) settling, where inter-particle forces cause the entire mass to subside as a unified blanket",
+          "Type IV — Compression settling, which occurs exclusively at the clarifier effluent weir"
+        ],
+        "ans": 2,
+        "exp": "Secondary clarifiers operate primarily in Type III (Hindered / Zone) settling: at MLSS 2,500–4,000 mg/L, neighboring flocs impede upward water displacement and settle together behind a sharp solid-liquid interface. Beneath the zone settling layer, Type IV (Compression) compacts sludge at the hopper floor."
+      },
+      "vi": {
+        "q": "Trong 4 chế độ lắng cơ bản của kỹ thuật xử lý nước thải (Metcalf & Eddy), loại lắng nào chi phối quá trình lắng của bùn hoạt tính đậm đặc (MLSS 2.500–4.000 mg/L) trong bể lắng thứ cấp khi các bông bùn chìm đồng loạt tạo thành mặt phân cách lớp bùn rõ rệt?",
+        "opts": [
+          "Lắng loại I — Lắng rời (các hạt độc lập không kết dính như cát)",
+          "Lắng loại II — Lắng keo tụ (cặn loãng trong bể lắng sơ cấp va chạm kết bông khi rơi)",
+          "Lắng loại III — Lắng theo vùng / lắng cản trở (Hindered/Zone settling), các bông bùn cản trở nhau tạo thành khối lắng đồng bộ với ranh giới nước trong – bùn rõ nét",
+          "Lắng loại IV — Lắng nén, chỉ xảy ra ở vùng máng tràn nước ra của bể lắng"
+        ],
+        "ans": 2,
+        "exp": "Ở nồng độ MLSS 2.500–4.000 mg/L trong bể lắng thứ cấp, chế độ chủ đạo là lắng loại III (lắng cản trở/theo vùng): các bông bùn nằm sát nhau cản dòng nước thoát ngược lên và hạ xuống như một lớp chăn đồng nhất. Xuống sát đáy phễu thu bùn mới chuyển sang lắng loại IV (lắng nén)."
+      }
+    },
+    {
+      "id": "Q135",
+      "tier": "t1",
+      "cat": "sludge",
+      "free": true,
+      "en": {
+        "q": "Under US EPA 40 CFR Part 503 biosolids regulations, what fundamentally distinguishes Class A biosolids from Class B biosolids for land application?",
+        "opts": [
+          "Class A requires at least 50% dry solids content, whereas Class B requires liquid sludge below 5% solids",
+          "Class A reduces pathogens below detectable thresholds (< 1,000 MPN fecal coliform/g DS) allowing unrestricted public/lawn use, whereas Class B (< 2 × 10⁶ MPN/g DS) requires strict site, crop-harvest, and public-access restrictions",
+          "Class A applies only to industrial heavy-metal sludges, whereas Class B applies only to septic tanks",
+          "Class B biosolids cannot be applied to any agricultural land and must always be incinerated"
+        ],
+        "ans": 1,
+        "exp": "US EPA 40 CFR 503.32 sets Class A pathogen limits at < 1,000 MPN fecal coliform/g dry solids (or < 3 MPN Salmonella per 4 g DS, typically via thermophilic digestion, composting, or thermal drying) for unrestricted distribution, while Class B allows < 2 × 10⁶ MPN/g DS (e.g., mesophilic digestion ≥ 15 d at 35 °C) paired with mandatory crop and access waiting periods."
+      },
+      "vi": {
+        "q": "Theo quy chuẩn quản lý bùn sinh học US EPA 40 CFR Part 503 (tham chiếu quốc tế cho tái sử dụng bùn làm phân bón), điểm khác biệt cốt lõi giữa bùn Loại A (Class A) và Loại B (Class B) là gì?",
+        "opts": [
+          "Loại A bắt buộc độ khô ≥ 50% chất rắn, còn Loại B là bùn lỏng dưới 5% chất rắn",
+          "Loại A khử mầm bệnh xuống ngưỡng cực thấp (< 1.000 MPN Fecal Coliform/g DS) được phân phối không hạn chế cho cây trồng/công viên, còn Loại B (< 2 × 10⁶ MPN/g DS) phải kèm quy định cách ly đất và thời gian chờ thu hoạch",
+          "Loại A chỉ áp dụng cho bùn kim loại nặng công nghiệp, còn Loại B chỉ dùng cho bể tự hoại",
+          "Bùn Loại B bị cấm sử dụng hoàn toàn cho nông nghiệp và bắt buộc phải mang đi đốt"
+        ],
+        "ans": 1,
+        "exp": "Theo 40 CFR 503.32, bùn Class A yêu cầu Fecal Coliform < 1.000 MPN/g chất rắn khô (thường đạt qua ủ nhiệt ưa nhiệt, sấy nhiệt hoặc composting chuẩn) để bón trực tiếp không hạn chế; còn Class B cho phép < 2 × 10⁶ MPN/g DS (như phân hủy kỵ khí ấm ≥ 15 ngày ở 35 °C) đi kèm điều kiện cách ly tiếp xúc và thời gian chờ thu hoạch nông sản."
+      }
+    },
+    {
+      "id": "Q136",
+      "tier": "t1",
+      "cat": "standards",
+      "free": true,
+      "en": {
+        "q": "Under US EPA Secondary Treatment Standards (40 CFR 133.102(a)(4)), when a discharge permit substitutes CBOD₅ for BOD₅ (inhibiting nitrification in the lab bottle), what are the standard 30-day and 7-day average CBOD₅ limits?",
+        "opts": [
+          "30 mg/L (30-day average) and 45 mg/L (7-day average), identical to BOD₅",
+          "10 mg/L (30-day average) and 15 mg/L (7-day average)",
+          "45 mg/L (30-day average) and 65 mg/L (7-day average)",
+          "25 mg/L (30-day average) and 40 mg/L (7-day average), with ≥ 85% removal"
+        ],
+        "ans": 3,
+        "exp": "Because adding a nitrification inhibitor removes nitrogenous oxygen demand (NBOD) from the 5-day bottle test, US EPA 40 CFR 133.102 sets CBOD₅ limits 5 mg/L tighter than BOD₅: 25 mg/L (30-day avg) and 40 mg/L (7-day avg) vs. 30/45 mg/L for uninhibited BOD₅, while retaining ≥ 85% 30-day average removal."
+      },
+      "vi": {
+        "q": "Theo QCVN 14:2025/BTNMT (Bảng 1, Cột A, quy mô F ≤ 2.000 m³/ngày), giới hạn Tổng Phốt pho (TP) xả vào nguồn tiếp nhận là HỒ, AO, ĐẦM khác thế nào so với SÔNG, SUỐI và vì sao có sự phân biệt này?",
+        "opts": [
+          "Cả hồ và sông đều áp dụng chung mức TP ≤ 10,0 mg/L như nhau",
+          "Hồ, ao, đầm cho phép lỏng hơn (≤ 6,0 mg/L) so với sông, suối (≤ 2,0 mg/L) vì nước hồ có thể tích lớn",
+          "Chỉ kiểm soát TP khi xả ra biển, không quy định giới hạn TP cho hồ và sông",
+          "Hồ, ao, đầm siết chặt TP ≤ 2,0 mg/L so với ≤ 4,0 mg/L đối với sông, suối nhằm ngăn hiện tượng phú dưỡng và nở hoa tảo độc ở thủy vực nước tĩnh"
+        ],
+        "ans": 3,
+        "exp": "Trong QCVN 14:2025/BTNMT (hiệu lực 01/09/2025), Cột A quy định TP ≤ 2,0 mg/L khi xả vào hồ/ao/đầm (nước lưu chuyển chậm rất dễ phú dưỡng bùng phát tảo lam khi thừa phốt pho) và TP ≤ 4,0 mg/L khi xả vào sông/suối có khả năng tự làm sạch và pha loãng tốt hơn."
+      }
+    },
+    {
+      "id": "Q137",
+      "tier": "t1",
+      "cat": "standards",
+      "free": true,
+      "en": {
+        "q": "In US EPA Surface Water Treatment Rule (SWTR) and WEF MOP 8 disinfection design, what does the CT value (C × t) represent, and which hydraulic contact time (t) must be used inside a chlorine contact basin?",
+        "opts": [
+          "Effluent disinfectant residual concentration (C) multiplied by T₁₀ (time for the first 10% of tracer to exit), accounting for hydraulic short-circuiting",
+          "Influent chlorine dose multiplied by theoretical detention time (V / Q), assuming ideal plug flow",
+          "Total chlorine demand multiplied by basin surface area divided by flow",
+          "Chlorine tank volume multiplied by water temperature in °C"
+        ],
+        "ans": 0,
+        "exp": "CT = C × T₁₀ (mg·min/L), where C is the measured residual at the contact zone outlet and T₁₀ is the conservative tracer contact time when the fastest 10% of water exits. Because real tanks short-circuit (baffling factor T₁₀ / HRT is often 0.3–0.7), using theoretical HRT = V / Q dangerously overestimates pathogen kill."
+      },
+      "vi": {
+        "q": "Theo QCVN 40:2025/BTNMT về nước thải công nghiệp (TT 06/2025, hiệu lực 01/09/2025, đã bãi bỏ hệ số Kq × Kf), giá trị giới hạn Cột A cho ba chỉ tiêu BOD₅, COD và TSS đối với cơ sở xả thải quy mô lớn (F > 2.000 m³/ngày) là bao nhiêu?",
+        "opts": [
+          "BOD₅ ≤ 30 mg/L, COD ≤ 60 mg/L và TSS ≤ 30 mg/L",
+          "BOD₅ ≤ 50 mg/L, COD ≤ 150 mg/L và TSS ≤ 100 mg/L",
+          "BOD₅ ≤ 10 mg/L, COD ≤ 20 mg/L và TSS ≤ 10 mg/L",
+          "BOD₅ ≤ 40 mg/L, COD ≤ 100 mg/L và TSS ≤ 50 mg/L (giữ nguyên hệ số Kq = 0,9)"
+        ],
+        "ans": 0,
+        "exp": "QCVN 40:2025/BTNMT bỏ hoàn toàn hệ số Kq × Kf và siết ngưỡng theo quy mô lưu lượng: ở Cột A với F > 2.000 m³/ngày, ngưỡng áp thẳng là BOD₅ ≤ 30 mg/L, COD ≤ 60 mg/L và TSS ≤ 30 mg/L (nghiêm ngặt hơn mức 40 / 65 / 40 mg/L áp dụng cho quy mô F ≤ 2.000 m³/ngày)."
+      }
+    },
+    {
+      "id": "Q138",
+      "tier": "t1",
+      "cat": "standards",
+      "free": true,
+      "en": {
+        "q": "Why do tertiary water reuse standards (California Title 22, US EPA Reuse Guidelines, WHO) require continuous online TURBIDITY (NTU) monitoring after filtration/membranes rather than relying solely on laboratory TSS tests?",
+        "opts": [
+          "Because turbidity directly measures dissolved ammonia and nitrate concentrations",
+          "Because TSS cannot be measured in reclaimed water with conductivity below 1,000 μS/cm",
+          "Because online nephelometric turbidity detects filter breakthroughs or broken membrane fibers instantaneously down to < 0.2 NTU, whereas gravimetric TSS takes hours and loses precision below ~2–5 mg/L",
+          "Because turbidity automatically disinfects water while measuring suspended particles"
+        ],
+        "ans": 2,
+        "exp": "Pathogen-shielding breakthrough can pass a tertiary filter or cracked UF hollow fiber within minutes. Continuous online turbidimeters react immediately to spikes > 0.2 NTU (membranes) or > 2.0 NTU (granular filters) to trigger automatic diversion, whereas lab TSS requires hours of filtering/oven drying and cannot reliably resolve sub-1 mg/L changes."
+      },
+      "vi": {
+        "q": "Theo TCVN 7957:2023 (Thoát nước – Mạng lưới và công trình bên ngoài), vì sao độ đầy thiết kế tối đa (h/D) của cống thoát nước thải sinh hoạt tự chảy được giới hạn trong khoảng 0,60–0,80 thay vì thiết kế chảy đầy 100% tiết diện?",
+        "opts": [
+          "Vì nước thải không thể chảy được trong ống tròn khi mực nước vượt quá nửa ống",
+          "Để giảm vận tốc dòng chảy xuống dưới 0,3 m/s cho cát lắng ngay trong lòng cống",
+          "Để chừa khoảng không gian thông gió tự nhiên phía đỉnh cống, hạn chế tích tụ khí độc H₂S ăn mòn bê tông và dự phòng lưu lượng đỉnh/nước thấm nhập",
+          "Vì vật liệu ống bê tông sẽ nổ tức thì nếu độ đầy vượt 0,80 ở áp suất khí quyển"
+        ],
+        "ans": 2,
+        "exp": "TCVN 7957:2023 giới hạn độ đầy thiết kế h/D tối đa trong khoảng 0,60–0,80 (tùy đường kính cống) để duy trì khoảng không thông khí phía đỉnh ống — giúp thoát khí H₂S/CH₄, giảm ăn mòn sinh hóa vòm cống và tạo dung tích dự phòng an toàn khi gặp lưu lượng giờ cao điểm hoặc nước mưa thấm nhập."
+      }
+    },
+    {
+      "id": "Q139",
+      "tier": "t1",
+      "cat": "biology",
+      "free": true,
+      "en": {
+        "q": "Why does anaerobic biological treatment (such as a UASB reactor or anaerobic digester) generate roughly 5–10× LESS excess waste sludge per kg COD removed than aerobic activated sludge?",
+        "opts": [
+          "Because anaerobic bacteria dissolve all inorganic grit into pure water",
+          "Because most substrate chemical energy stays conserved in methane gas (CH₄) instead of ATP synthesis, yielding very low biomass growth (Y ≈ 0.04–0.10 vs. aerobic 0.40–0.60 g VSS/g COD)",
+          "Because anaerobic reactors run at 95 °C, which incinerates new bacterial cells continuously",
+          "Because anaerobic microbes do not reproduce and rely entirely on daily external seed dosing"
+        ],
+        "ans": 1,
+        "exp": "Aerobic respiration releases large free energy per mole of COD oxidized, allowing heterotrophs to convert ~40–60% of COD into new cells (Y ≈ 0.40–0.60 g VSS/g COD). In anaerobic methanogenesis, ~85–90% of removed COD energy exits as combustible CH₄ gas, leaving very little ATP for cell synthesis (Y ≈ 0.04–0.10 g VSS/g COD) — slashing sludge dewatering costs."
+      },
+      "vi": {
+        "q": "Vì sao xử lý sinh học kỵ khí (như bể UASB hay bể phân hủy kỵ khí) phát sinh lượng bùn dư thấp hơn gấp 5–10 lần trên mỗi kg COD xử lý so với bể bùn hoạt tính hiếu khí?",
+        "opts": [
+          "Vì vi khuẩn kỵ khí hòa tan hoàn toàn cát vô cơ thành nước tinh khiết",
+          "Vì phần lớn năng lượng hóa học của cơ chất được chuyển thành khí metan (CH₄) thay vì tổng hợp ATP tạo tế bào mới, nên hệ số sinh khối cực thấp (Y ≈ 0,04–0,10 so với hiếu khí 0,40–0,60 g VSS/g COD)",
+          "Vì bể kỵ khí vận hành ở 95 °C nên tự thiêu hủy liên tục tế bào vi sinh mới sinh",
+          "Vì vi khuẩn kỵ khí không tự sinh sản mà hoàn toàn dựa vào bùn giống châm hàng ngày"
+        ],
+        "ans": 1,
+        "exp": "Hô hấp hiếu khí giải phóng năng lượng rất lớn nên vi khuẩn dị dưỡng chuyển hóa tới 40–60% COD thành sinh khối mới (Y ≈ 0,40–0,60 g VSS/g COD). Ngược lại, trong quá trình kỵ khí, 85–90% năng lượng COD thoát ra dưới dạng khí sinh học CH₄, chỉ còn rất ít năng lượng tạo tế bào mới (Y ≈ 0,04–0,10), giúp giảm mạnh chi phí xử lý bùn."
+      }
+    },
+    {
+      "id": "Q140",
+      "tier": "t1",
+      "cat": "reuse",
+      "free": true,
+      "en": {
+        "q": "How does low-pressure UV-C disinfection (254 nm) inactivate pathogens compared to chlorination, and what key operational limitation must engineers account for in a reclaimed-water distribution network?",
+        "opts": [
+          "UV-C boils bacteria locally and leaves a 24-hour glowing sterilization residual in downstream pipes",
+          "UV-C oxidizes ammonia into nitrate and raises effluent salinity significantly",
+          "UV-C precipitates heavy metals out of solution, eliminating the need for tertiary filtration",
+          "UV-C damages microbial DNA/RNA (thymine dimerization) without forming chlorinated DBPs, but leaves NO disinfectant residual in pipes so secondary chlorination is still needed for reuse distribution"
+        ],
+        "ans": 3,
+        "exp": "At 254 nm, UV-C penetrates cell walls and fuses adjacent DNA/RNA thymine bases, blocking reproduction without adding chemicals or forming trihalomethanes (THMs). However, UV provides zero lasting residual after the reactor — so reclaimed water piped to parks or cooling towers still receives a small chlorine/chloramine residual to prevent biofilm regrowth."
+      },
+      "vi": {
+        "q": "Đèn khử trùng UV-C bước sóng 254 nm tiêu diệt mầm bệnh theo cơ chế nào so với Clo, và đâu là hạn chế vận hành quan trọng mà kỹ sư phải lưu ý khi cấp nước tái sử dụng vào mạng lưới đường ống?",
+        "opts": [
+          "UV-C đun sôi cục bộ vi khuẩn và để lại dư lượng diệt khuẩn kéo dài 24 giờ trong đường ống",
+          "UV-C oxy hóa amoni thành nitrat và làm tăng mạnh độ mặn đầu ra",
+          "UV-C kết tủa kim loại nặng khỏi nước nên có thể bỏ hoàn toàn cụm lọc bậc ba",
+          "UV-C phá hủy DNA/RNA vi sinh (tạo dimer thymine) mà không sinh sản phẩm phụ clo hóa (DBP), nhưng KHÔNG để lại dư lượng khử trùng trong đường ống nên mạng cấp nước tái sử dụng vẫn phải châm thêm ít Clo/Chloramine"
+        ],
+        "ans": 3,
+        "exp": "Tia UV-C (254 nm) xuyên qua màng tế bào làm biến dạng chuỗi DNA/RNA khiến vi sinh vật mất khả năng nhân đôi mà không phát sinh chất phụ THM độc hại. Tuy nhiên, UV không duy trì tác dụng bảo vệ sau khi rời buồng đèn — nên mạng đường ống tái sử dụng vẫn cần châm bổ sung dư lượng Clo nhẹ để chống tái nhiễm màng sinh học."
+      }
+    },
+    {
+      "id": "Q141",
+      "tier": "t2",
+      "cat": "loading",
+      "free": true,
+      "en": {
+        "q": "An operator feeds 41.7 lbs/day of pure chlorine gas into a wastewater effluent flow of 1.25 MGD. Using the standard 8.34 lbs/gal conversion factor, what is the applied chlorine dosage in mg/L?",
+        "opts": [
+          "2.0 mg/L",
+          "4.0 mg/L",
+          "5.0 mg/L",
+          "33.4 mg/L"
+        ],
+        "ans": 1,
+        "exp": "Rearrange the Davidson Pie loading equation: Load (lbs/d) = Flow (MGD) × Dose (mg/L) × 8.34 ⇒ Dose = Load / (Flow × 8.34) = 41.7 / (1.25 × 8.34) = 41.7 / 10.425 = 4.0 mg/L. (Exam trap: forgetting 8.34 gives 33.4 mg/L!)"
+      },
+      "vi": {
+        "q": "Một trạm xử lý (dùng hệ đơn vị Mỹ) châm 41,7 lbs/ngày khí Clo tinh khiết vào lưu lượng nước thải đầu ra 1,25 MGD. Áp dụng hằng số quy đổi chuẩn 8,34 lbs/gal, liều lượng Clo đang châm (mg/L) là bao nhiêu?",
+        "opts": [
+          "2,0 mg/L",
+          "4,0 mg/L",
+          "5,0 mg/L",
+          "33,4 mg/L"
+        ],
+        "ans": 1,
+        "exp": "Từ công thức tải lượng chuẩn Load (lbs/ngày) = Q (MGD) × C (mg/L) × 8,34 ⇒ C = 41,7 / (1,25 × 8,34) = 41,7 / 10,425 = 4,0 mg/L. (Bẫy thi kinh điển: quên chia hệ số 8,34 sẽ ra sai 33,4 mg/L!)"
+      }
+    },
+    {
+      "id": "Q142",
+      "tier": "t2",
+      "cat": "loading",
+      "free": true,
+      "en": {
+        "q": "A continuous industrial wastewater line flows at 180 m³/h (24 hours/day) with an average COD of 350 mg/L. What is the daily COD mass loading in kg/day?",
+        "opts": [
+          "63 kg/day",
+          "630 kg/day",
+          "756 kg/day",
+          "1,512 kg/day"
+        ],
+        "ans": 3,
+        "exp": "First convert hourly flow to daily flow: Q = 180 m³/h × 24 h/d = 4,320 m³/d. Then apply the SI mass-loading formula (1 mg/L = 1 g/m³): Load = (4,320 m³/d × 350 g/m³) / 1,000 g/kg = 1,512 kg COD/day. (Trap: forgetting × 24 h/d gives 63 kg/h, not kg/day!)"
+      },
+      "vi": {
+        "q": "Một tuyến nước thải công nghiệp chảy liên tục 24 giờ/ngày với lưu lượng 180 m³/h và nồng độ COD trung bình 350 mg/L. Tải lượng khối lượng COD hàng ngày (kg/ngày) bằng bao nhiêu?",
+        "opts": [
+          "63 kg/ngày",
+          "630 kg/ngày",
+          "756 kg/ngày",
+          "1.512 kg/ngày"
+        ],
+        "ans": 3,
+        "exp": "Bước 1 đổi lưu lượng giờ sang ngày: Q = 180 × 24 = 4.320 m³/ngày. Bước 2 tính tải lượng SI (1 mg/L = 1 g/m³): L = (4.320 × 350) / 1.000 = 1.512 kg COD/ngày. (Bẫy thường gặp: quên nhân 24 giờ sẽ ra 63 kg/h thay vì kg/ngày!)"
+      }
+    },
+    {
+      "id": "Q143",
+      "tier": "t2",
+      "cat": "chemical",
+      "free": true,
+      "en": {
+        "q": "A 2.4 MGD plant disinfects effluent at 5.0 mg/L Cl₂ using commercial 12.5% (by weight) liquid sodium hypochlorite bleach having Specific Gravity SG = 1.20. How many gallons/day of bleach must be pumped?",
+        "opts": [
+          "80.0 gal/day",
+          "96.0 gal/day",
+          "100.1 gal/day",
+          "120.0 gal/day"
+        ],
+        "ans": 0,
+        "exp": "Step 1 — Pure Cl₂ needed: 2.4 MGD × 5.0 mg/L × 8.34 = 100.08 lbs Cl₂/day. Step 2 — Active Cl₂ per gallon of heavy bleach: 8.34 lb/gal × 1.20 (SG) × 0.125 = 1.251 lbs Cl₂/gal. Step 3 — Bleach volume: 100.08 / 1.251 = 80.0 gal/day. (Grade 2 trap: ignoring SG = 1.20 yields 96.0 gal/day — a 20% overdose!)"
+      },
+      "vi": {
+        "q": "Một trạm công suất 2,4 MGD khử trùng ở liều 5,0 mg/L Cl₂ bằng dung dịch Javen NaOCl thương mại 12,5% (theo khối lượng) có tỷ trọng SG = 1,20. Cần bơm bao nhiêu gallon/ngày dung dịch Javen?",
+        "opts": [
+          "80,0 gal/ngày",
+          "96,0 gal/ngày",
+          "100,1 gal/ngày",
+          "120,0 gal/ngày"
+        ],
+        "ans": 0,
+        "exp": "Bước 1 — Lượng Cl₂ tinh khiết: 2,4 × 5,0 × 8,34 = 100,08 lbs/ngày. Bước 2 — Lượng Cl₂ hoạt tính trong 1 gallon Javen: 8,34 × 1,20 (SG) × 0,125 = 1,251 lbs Cl₂/gal. Bước 3 — Lưu lượng Javen: 100,08 / 1,251 = 80,0 gal/ngày. (Bẫy thi vận hành: bỏ quên tỷ trọng SG = 1,20 sẽ tính ra 96,0 gal/ngày, gây châm dư 20%!)"
+      }
+    },
+    {
+      "id": "Q144",
+      "tier": "t2",
+      "cat": "chemical",
+      "free": true,
+      "en": {
+        "q": "A standard 150-lb chlorine gas cylinder has a maximum safe withdrawal rate of ~40 lbs/day at 20 °C (68 °F). If a plant requires 100 lbs/day of chlorine gas, what is the minimum number of 150-lb cylinders that must be manifolded online simultaneously, and why?",
+        "opts": [
+          "1 cylinder, because a single cylinder holds 150 lbs which exceeds 100 lbs/day",
+          "2 cylinders, because 40 lbs/day is only a winter guideline",
+          "3 cylinders, because drawing > 40 lbs/day per cylinder causes evaporative cooling, frosting, pressure collapse, and chlorinator failure",
+          "5 cylinders, because chlorine cylinders may never be withdrawn faster than 20 lbs/day"
+        ],
+        "ans": 2,
+        "exp": "Required online cylinders = 100 lbs/day ÷ 40 lbs/day per cylinder = 2.5 ⇒ round UP to 3 cylinders manifolded in service. Drawing gaseous Cl₂ too fast from liquid chlorine steals latent heat of vaporization, frosting the cylinder and dropping vapor pressure until the vacuum regulator starves."
+      },
+      "vi": {
+        "q": "Một bình khí Clo tiêu chuẩn loại 150 lb (~68 kg) có tốc độ xả khí an toàn tối đa khoảng 40 lbs/ngày (~18 kg/ngày) ở 20 °C. Nếu trạm cần 100 lbs/ngày khí Clo, phải đấu song song ít nhất bao nhiêu bình đang cấp đồng thời và vì sao?",
+        "opts": [
+          "1 bình, vì sức chứa 1 bình là 150 lb lớn hơn nhu cầu 100 lbs/ngày",
+          "2 bình, vì giới hạn 40 lbs/ngày chỉ áp dụng vào mùa đông",
+          "3 bình, vì xả vượt 40 lbs/ngày mỗi bình sẽ gây thu nhiệt hóa hơi mạnh làm đóng băng vỏ bình, tụt áp suất và nghẽn bộ điều áp Clo",
+          "5 bình, vì mỗi bình Clo không bao giờ được xả quá 20 lbs/ngày"
+        ],
+        "ans": 2,
+        "exp": "Số bình cấp đồng thời = 100 / 40 = 2,5 ⇒ làm tròn LÊN tối thiểu 3 bình đấu chung ống góp. Rút khí Clo quá nhanh làm Clo lỏng bay hơi thu nhiệt mạnh, gây đóng tuyết thân bình, tụt áp suất hơi và làm gián đoạn hệ thống định lượng khử trùng."
+      }
+    },
+    {
+      "id": "Q145",
+      "tier": "t2",
+      "cat": "hydraulics",
+      "free": true,
+      "en": {
+        "q": "A circular primary clarifier has a diameter D = 20 m and side-water depth H = 4.0 m. If it receives a steady flow Q = 15,080 m³/d, what is its Hydraulic Retention Time (HRT)?",
+        "opts": [
+          "1.0 hour",
+          "2.0 hours",
+          "4.0 hours",
+          "8.0 hours"
+        ],
+        "ans": 1,
+        "exp": "Surface area A = (π/4) × D² = 0.7854 × 20² = 314.16 m². Volume V = A × H = 314.16 × 4.0 = 1,256.6 m³. Hourly flow Q_h = 15,080 / 24 = 628.3 m³/h. Therefore HRT = V / Q_h = 1,256.6 / 628.3 = 2.0 hours — right in the ideal 1.5–2.5 h primary clarifier window."
+      },
+      "vi": {
+        "q": "Một bể lắng sơ cấp hình tròn có đường kính D = 20 m và chiều cao cột nước H = 4,0 m, tiếp nhận lưu lượng ổn định Q = 15.080 m³/ngày. Thời gian lưu nước (HRT) của bể bằng bao nhiêu?",
+        "opts": [
+          "1,0 giờ",
+          "2,0 giờ",
+          "4,0 giờ",
+          "8,0 giờ"
+        ],
+        "ans": 1,
+        "exp": "Diện tích bề mặt A = 0,7854 × 20² = 314,16 m². Thể tích bể V = 314,16 × 4,0 = 1.256,6 m³. Lưu lượng giờ Q_h = 15.080 / 24 = 628,3 m³/h ⇒ HRT = 1.256,6 / 628,3 = 2,0 giờ (nằm đúng dải thiết kế lý tưởng 1,5–2,5 giờ của bể lắng sơ cấp)."
+      }
+    },
+    {
+      "id": "Q146",
+      "tier": "t2",
+      "cat": "hydraulics",
+      "free": true,
+      "en": {
+        "q": "A rectangular secondary clarifier (L = 100 ft, W = 25 ft) treats plant influent flow Q = 1.50 MGD while its bottom hopper returns RAS flow Q_r = 0.75 MGD back to aeration. What is the true Surface Overflow Rate (SOR) in gpd/ft²?",
+        "opts": [
+          "300 gpd/ft²",
+          "900 gpd/ft²",
+          "1,500 gpd/ft²",
+          "600 gpd/ft²"
+        ],
+        "ans": 3,
+        "exp": "Clarifier area A = 100 × 25 = 2,500 ft². CRITICAL EXAM RULE: Surface Overflow Rate uses ONLY the upward effluent flow Q (1,500,000 gpd) — NEVER Q + Q_r — because RAS exits through the bottom hopper, not over the top weir! SOR = 1,500,000 / 2,500 = 600 gpd/ft². (By contrast, Solids Loading Rate DOES use Q + Q_r.)"
+      },
+      "vi": {
+        "q": "Một bể lắng thứ cấp hình chữ nhật (dài L = 100 ft, rộng W = 25 ft) tiếp nhận lưu lượng nước thải đầu vào Q = 1,50 MGD và bơm tuần hoàn bùn đáy RAS với Q_r = 0,75 MGD về bể hiếu khí. Tải trọng thủy lực bề mặt (SOR) đúng bằng bao nhiêu gpd/ft²?",
+        "opts": [
+          "300 gpd/ft²",
+          "900 gpd/ft²",
+          "1.500 gpd/ft²",
+          "600 gpd/ft²"
+        ],
+        "ans": 3,
+        "exp": "Diện tích bể A = 100 × 25 = 2.500 ft². QUY TẮC THI QUAN TRỌNG: Tải trọng bề mặt SOR chỉ tính theo lưu lượng nước tràn lên máng thu Q (1.500.000 gpd), TUYỆT ĐỐI KHÔNG cộng Q_r vì bùn RAS được rút ở đáy bể! Do đó SOR = 1.500.000 / 2.500 = 600 gpd/ft². (Chỉ khi tính tải trọng rắn SLR mới dùng Q + Q_r.)"
+      }
+    },
+    {
+      "id": "Q147",
+      "tier": "t2",
+      "cat": "hydraulics",
+      "free": true,
+      "en": {
+        "q": "A circular secondary clarifier receives Q = 13,823 m³/d and uses an inboard DOUBLE-SIDED V-notch effluent launder with centerline diameter D_L = 22 m (water overflows both the inner and outer weir edges). What is the Weir Overflow Rate (WOR)?",
+        "opts": [
+          "100 m³/m·d",
+          "200 m³/m·d",
+          "314 m³/m·d",
+          "628 m³/m·d"
+        ],
+        "ans": 0,
+        "exp": "Because the inboard launder overflows on BOTH sides, total effective weir length is twice the circumference: L_weir = 2 × π × 22 = 138.23 m. Therefore WOR = 13,823 / 138.23 = 100.0 m³/m·d (well below the 125–250 m³/m·d guideline to prevent updraft scour of light floc). Forgetting the factor of 2 gives the trap answer 200 m³/m·d."
+      },
+      "vi": {
+        "q": "Một bể lắng thứ cấp tròn nhận lưu lượng Q = 13.823 m³/ngày, lắp máng thu nước tràn răng cưa HAI MẶT đặt lùi vào trong với đường kính tim máng D_L = 22 m (nước tràn qua cả mép trong và mép ngoài máng). Tải trọng máng tràn (WOR) bằng bao nhiêu?",
+        "opts": [
+          "100 m³/m·ngày",
+          "200 m³/m·ngày",
+          "314 m³/m·ngày",
+          "628 m³/m·ngày"
+        ],
+        "ans": 0,
+        "exp": "Do máng thu nước tràn đồng thời cả hai mép trong và ngoài, tổng chiều dài mép tràn hiệu dụng gấp đôi chu vi: L = 2 × π × 22 = 138,23 m. Suy ra WOR = 13.823 / 138,23 = 100,0 m³/m·ngày (thấp hơn ngưỡng 125–250 m³/m·ngày nên hạn chế dòng kéo ngược cuốn bùn). Quên nhân 2 sẽ rơi vào bẫy 200 m³/m·ngày."
+      }
+    },
+    {
+      "id": "Q148",
+      "tier": "t2",
+      "cat": "sludge",
+      "free": true,
+      "en": {
+        "q": "In a sludge solids lab test, a dry evaporating dish weighs 42.00 g. With wet thickened sludge added, it weighs 92.00 g. After oven drying at 105 °C, it weighs 44.50 g. After ignition at 550 °C in a muffle furnace, it weighs 42.70 g. What are the Total Solids (% TS) and Volatile Solids (% VS of TS)?",
+        "opts": [
+          "TS = 2.5% and VS = 28.0%",
+          "TS = 5.0% and VS = 28.0%",
+          "TS = 5.0% and VS = 72.0%",
+          "TS = 7.2% and VS = 50.0%"
+        ],
+        "ans": 2,
+        "exp": "Wet sample mass = 92.00 − 42.00 = 50.00 g. Dry total solids = 44.50 − 42.00 = 2.50 g ⇒ % TS = (2.50 / 50.00) × 100% = 5.0%. Volatile solids burned off at 550 °C = 44.50 − 42.70 = 1.80 g ⇒ % VS = (1.80 / 2.50) × 100% = 72.0% (the remaining 0.70 g or 28.0% is inert fixed ash)."
+      },
+      "vi": {
+        "q": "Trong thí nghiệm phân tích bùn: chén sứ khô cân nặng 42,00 g; chén + bùn ướt nặng 92,00 g; sau sấy khô 105 °C nặng 44,50 g; sau nung lò 550 °C còn 42,70 g. Hàm lượng chất rắn tổng (% TS) và chất rắn bay hơi (% VS trên TS) lần lượt là bao nhiêu?",
+        "opts": [
+          "TS = 2,5% và VS = 28,0%",
+          "TS = 5,0% và VS = 28,0%",
+          "TS = 5,0% và VS = 72,0%",
+          "TS = 7,2% và VS = 50,0%"
+        ],
+        "ans": 2,
+        "exp": "Khối lượng mẫu bùn ướt = 92,00 − 42,00 = 50,00 g. Chất rắn khô TS = 44,50 − 42,00 = 2,50 g ⇒ % TS = (2,50 / 50,00) × 100% = 5,0%. Phần chất hữu cơ bay hơi ở 550 °C = 44,50 − 42,70 = 1,80 g ⇒ % VS = (1,80 / 2,50) × 100% = 72,0% (còn lại 0,70 g tương ứng 28,0% là tro vô cơ)."
+      }
+    },
+    {
+      "id": "Q149",
+      "tier": "t2",
+      "cat": "biology",
+      "free": true,
+      "en": {
+        "q": "An aeration basin runs at MLSS = 5,000 mg/L and its undiluted SV₃₀ hits 950 mL/L (severe compaction interference). The operator runs a Diluted SVI (DSVI) test using 200 mL mixed liquor + 800 mL secondary effluent (1:5 dilution), and the diluted SV₃₀ settles to 240 mL/L. What is the true DSVI?",
+        "opts": [
+          "240 mL/g — revealing true filamentous bulking that undiluted SVI (190 mL/g) masked",
+          "48 mL/g — proving the sludge is super dense and healthy",
+          "190 mL/g — dilution never changes SVI results",
+          "1,200 mL/g — because you multiply 240 by 5 without dividing by MLSS"
+        ],
+        "ans": 0,
+        "exp": "With a 1:5 dilution (200 mL / 1,000 mL), diluted MLSS = 5,000 / 5 = 1,000 mg/L = 1.0 g/L. Because diluted SV₃₀ = 240 mL/L is valid (≤ 250 mL/L), DSVI = 240 / 1.0 = 240 mL/g (equivalently 240 × 5 / 5.0 = 240 mL/g). At 5,000 mg/L, undiluted SVI is physically capped at ≤ 200 mL/g and hides severe bulking!"
+      },
+      "vi": {
+        "q": "Bể hiếu khí chạy MLSS = 5.000 mg/L có chỉ số SV₃₀ không pha loãng lên tới 950 mL/L (bị nghẽn thành ống đong). Kỹ sư làm phép đo SVI pha loãng (DSVI) tỷ lệ 1:5 (200 mL bùn + 800 mL nước trong sau lắng), đọc được SV₃₀ sau pha loãng là 240 mL/L. Giá trị DSVI thực tế bằng bao nhiêu?",
+        "opts": [
+          "240 mL/g — phơi bày tình trạng bùn nổi dạng sợi nặng mà SVI thô (190 mL/g) đã che giấu",
+          "48 mL/g — chứng tỏ bùn rất đặc và lắng cực tốt",
+          "190 mL/g — pha loãng không bao giờ làm thay đổi chỉ số SVI",
+          "1.200 mL/g — vì lấy 240 nhân hệ số pha loãng 5 mà không chia MLSS"
+        ],
+        "ans": 0,
+        "exp": "Khi pha loãng 1:5 (200 mL bùn trong 1.000 mL), MLSS pha loãng = 5.000 / 5 = 1.000 mg/L = 1,0 g/L. Do SV₃₀ pha loãng = 240 mL/L đạt chuẩn (≤ 250 mL/L), ta có DSVI = 240 / 1,0 = 240 mL/g (tức 240 × 5 / 5,0). Ở MLSS 5.000 mg/L, SVI không pha loãng bị trần vật lý ≤ 200 mL/g nên che lấp hiện tượng bulking nặng!"
+      }
+    },
+    {
+      "id": "Q150",
+      "tier": "t2",
+      "cat": "biology",
+      "free": true,
+      "en": {
+        "q": "A municipal plant receives average influent flow Q = 4,800 m³/d and the operator sets the Return Activated Sludge (RAS) recycle ratio to 60% of Q. What is the required RAS pumping rate in m³/h, and what happens if RAS is blindly cranked up to 150% Q?",
+        "opts": [
+          "2,880 m³/h; higher RAS always creates thicker return sludge",
+          "80 m³/h; higher RAS decreases the solids loading rate on the secondary clarifier",
+          "200 m³/h; higher RAS stops all nitrification instantly",
+          "120 m³/h (2,880 m³/d); excessive RAS dilutes return sludge, increases clarifier solids loading & turbulence, and risks washing out the sludge blanket"
+        ],
+        "ans": 3,
+        "exp": "Daily RAS flow Q_r = 0.60 × 4,800 = 2,880 m³/d. Convert to hourly pumping rate: 2,880 / 24 = 120.0 m³/h. Pushing RAS blindly to 150% Q pulls thinner sludge through the hopper, raises total clarifier solids flux (Q + Q_r)·MLSS / A, and can scour solids over the weir."
+      },
+      "vi": {
+        "q": "Một nhà máy có lưu lượng đầu vào trung bình Q = 4.800 m³/ngày, nhân viên vận hành cài tỷ lệ bơm tuần hoàn bùn hoạt tính (RAS) bằng 60% Q. Lưu lượng bơm RAS cần cài đặt theo giờ (m³/h) là bao nhiêu và chuyện gì xảy ra nếu vặn RAS quá cao lên 150% Q?",
+        "opts": [
+          "2.880 m³/h; tăng RAS càng cao thì bùn hoàn lưu càng đặc",
+          "80 m³/h; tăng RAS giúp giảm tải trọng chất rắn lên bể lắng thứ cấp",
+          "200 m³/h; tăng RAS làm ngừng hoàn toàn quá trình nitrat hóa ngay lập tức",
+          "120 m³/h (2.880 m³/ngày); tăng RAS quá mức làm loãng bùn đáy, tăng tải trọng rắn & xáo trộn thủy lực bể lắng, dễ kéo cuốn bùn ra ngoài"
+        ],
+        "ans": 3,
+        "exp": "Lưu lượng RAS ngày Q_r = 0,60 × 4.800 = 2.880 m³/ngày ⇒ lưu lượng bơm giờ = 2.880 / 24 = 120,0 m³/h. Nếu đẩy RAS bừa bãi lên 150% Q sẽ hút lẫn nước làm loãng bùn hoàn lưu, đẩy tải trọng chất rắn (Q + Q_r)·MLSS/A vượt ngưỡng và gây cuốn trôi bùn qua máng tràn."
+      }
+    },
+    {
+      "id": "Q151",
+      "tier": "t2",
+      "cat": "sludge",
+      "free": true,
+      "en": {
+        "q": "A wastewater plant generates 1,800 kg/day of dry sludge solids (DS) that are dewatered by a belt filter press to a 20% dry solids cake (80% moisture). How many metric tons per day of WET cake must be hauled off-site?",
+        "opts": [
+          "3.6 metric tons/day",
+          "9.0 metric tons/day",
+          "2.16 metric tons/day",
+          "36.0 metric tons/day"
+        ],
+        "ans": 1,
+        "exp": "Wet cake mass = Dry Solids Mass ÷ Dry Solids Fraction = 1,800 kg DS/d ÷ 0.20 = 9,000 kg/d = 9.0 metric tons/day (consisting of 1.8 t dry solids + 7.2 t trapped water). Classic operator trap: multiplying 1,800 × 0.20 instead of dividing by 0.20!"
+      },
+      "vi": {
+        "q": "Một trạm xử lý phát sinh 1.800 kg chất rắn khô (DS)/ngày và dùng máy ép bùn băng tải ép đạt độ khô bánh bùn 20% (độ ẩm 80%). Mỗi ngày xe tải phải chở đi bao nhiêu tấn bánh bùn ƯỚT?",
+        "opts": [
+          "3,6 tấn/ngày",
+          "9,0 tấn/ngày",
+          "2,16 tấn/ngày",
+          "36,0 tấn/ngày"
+        ],
+        "ans": 1,
+        "exp": "Khối lượng bùn ướt = Khối lượng chất rắn khô ÷ Độ khô = 1.800 / 0,20 = 9.000 kg/ngày = 9,0 tấn/ngày (gồm 1,8 tấn chất khô + 7,2 tấn nước ngậm trong bánh bùn). Bẫy tính toán phổ biến là nhân 1.800 × 0,20 thay vì chia cho 0,20!"
+      }
+    },
+    {
+      "id": "Q152",
+      "tier": "t2",
+      "cat": "hydraulics",
+      "free": true,
+      "en": {
+        "q": "A sewage lift pump has a pump hydraulic efficiency η_p = 80% and motor efficiency η_m = 90%. If the motor draws 25.0 kW continuously (24 h/day) at an electricity rate of $0.12/kWh, what are its wire-to-water efficiency and daily power cost?",
+        "opts": [
+          "85% wire-to-water efficiency and $36.00/day",
+          "170% wire-to-water efficiency and $60.00/day",
+          "72% wire-to-water efficiency and $72.00/day (600 kWh/day)",
+          "72% wire-to-water efficiency and $30.00/day (250 kWh/day)"
+        ],
+        "ans": 2,
+        "exp": "Wire-to-water efficiency is the product (not average!) of efficiencies: η_w2w = 0.80 × 0.90 = 0.72 = 72%. Daily electrical energy = 25.0 kW × 24 h/d = 600 kWh/day. Daily electricity cost = 600 kWh/d × $0.12/kWh = $72.00/day (over $26,280/year!)."
+      },
+      "vi": {
+        "q": "Một bơm nâng nước thải có hiệu suất thủy lực bơm η_p = 80% và hiệu suất động cơ η_m = 90%. Nếu động cơ tiêu thụ 25,0 kW điện liên tục 24 giờ/ngày với đơn giá điện $0,12/kWh, hiệu suất tổng (wire-to-water) và chi phí điện mỗi ngày là bao nhiêu?",
+        "opts": [
+          "Hiệu suất tổng 85% và $36,00/ngày",
+          "Hiệu suất tổng 170% và $60,00/ngày",
+          "Hiệu suất tổng 72% và $72,00/ngày (600 kWh/ngày)",
+          "Hiệu suất tổng 72% và $30,00/ngày (250 kWh/ngày)"
+        ],
+        "ans": 2,
+        "exp": "Hiệu suất tổng từ dây điện tới nước là TÍCH (không phải trung bình cộng) các hiệu suất thành phần: η_tổng = 0,80 × 0,90 = 0,72 (72%). Điện năng tiêu thụ mỗi ngày = 25,0 kW × 24 h = 600 kWh/ngày ⇒ Chi phí điện = 600 × $0,12 = $72,00/ngày (hơn $26.280/năm!)."
+      }
+    },
+    {
+      "id": "Q153",
+      "tier": "t2",
+      "cat": "standards",
+      "free": true,
+      "en": {
+        "q": "Under OSHA 29 CFR 1910.146 permit-required confined space entry rules for sewer wet wells and digester galleries, what is the maximum safe combustible gas threshold (% LEL) and mandatory atmospheric testing sequence?",
+        "opts": [
+          "< 10% LEL, testing strictly in the order: 1. Oxygen (O₂) → 2. Combustible gases (% LEL) → 3. Toxic gases (H₂S, CO) at top, middle, and bottom elevations",
+          "< 50% LEL, testing Toxic gases first and Oxygen last at the manhole rim only",
+          "< 25% LEL, testing Combustible gases first because methane is heavier than air",
+          "< 100% LEL, since gases cannot ignite until reaching 100% LEL"
+        ],
+        "ans": 0,
+        "exp": "OSHA mandates < 10% LEL (10× safety margin below explosion) and testing in exact order: (1) O₂ first (19.5–23.5%), because catalytic-bead LEL sensors fail and read falsely low in O₂-deficient air; (2) % LEL; (3) Toxics (H₂S < 10 ppm alarm, CO < 25 ppm). Always stratify top (CH₄ floats), middle (CO), and bottom (H₂S sinks, SG ≈ 1.19)."
+      },
+      "vi": {
+        "q": "Theo quy định an toàn không gian hạn chế (OSHA 29 CFR 1910.146) khi xuống hầm bơm nước thải hoặc hành lang bể phân hủy bùn, ngưỡng khí dễ cháy nổ tối đa cho phép (% LEL) và thứ tự đo khí bắt buộc bằng máy đo 4 khí là gì?",
+        "opts": [
+          "< 10% LEL, đo đúng thứ tự: 1. Oxy (O₂) → 2. Khí cháy nổ (% LEL) → 3. Khí độc (H₂S, CO) ở cả 3 tầng trên, giữa và đáy hầm",
+          "< 50% LEL, đo khí độc trước rồi mới đo Oxy tại miệng hố ga",
+          "< 25% LEL, đo khí cháy nổ trước vì khí metan nặng hơn không khí",
+          "< 100% LEL, vì khí chỉ cháy nổ khi vượt quá 100% LEL"
+        ],
+        "ans": 0,
+        "exp": "Ngưỡng an toàn khí cháy nổ bắt buộc < 10% LEL (hệ số an toàn 10 lần). Phải kiểm tra đúng thứ tự: (1) O₂ (19,5–23,5%) trước vì cảm biến xúc tác đo LEL sẽ báo sai cực thấp nếu thiếu oxy; (2) % LEL; (3) Khí độc (H₂S < 10 ppm, CO < 25 ppm), thả dây đo đủ 3 tầng do CH₄ nhẹ nổi trên còn H₂S nặng (tỷ trọng ~1,19) chìm sát đáy."
+      }
+    },
+    {
+      "id": "Q154",
+      "tier": "t2",
+      "cat": "biology",
+      "free": true,
+      "en": {
+        "q": "During the final 10 minutes of the DECANT phase in an SBR (TWL = 5.0 m, BWL = 3.5 m), an operator observes cloudy effluent and dark floc being pulled into the floating decanter. What is the direct operational cause and immediate corrective action?",
+        "opts": [
+          "Influent valves are leaking; immediately turn aeration blowers ON during Decant to push floc down",
+          "The decanter is too high; lower BWL by 1.0 m to increase VER and discharge faster",
+          "The settled sludge blanket rose into the decant safety zone (high SVI/MLSS or short Settle time); immediately stop/shorten decant depth, check SV₃₀ & blanket depth, increase WAS wasting, and extend Settle time",
+          "Nitrification is too complete; stop all WAS wasting to build higher MLSS"
+        ],
+        "ans": 2,
+        "exp": "SBR decanters rely on a ≥ 0.4–0.6 m clear-water buffer above the settled sludge blanket at BWL. When MLSS creeps too high, SVI rises (> 160–180 mL/g), or Settle time is too short, the sludge interface reaches the decanter weir late in Decant. Never run aeration during Decant — instead check blanket depth, waste excess WAS, and extend Settle or trim VER temporarily."
+      },
+      "vi": {
+        "q": "Trong 10 phút cuối của pha RÚT NƯỚC (Decant) ở bể SBR (mực cao TWL = 5,0 m, mực thấp BWL = 3,5 m), người vận hành thấy nước đầu ra đục hẳn và bông bùn đen bị kéo vào máng thu nước nổi (decanter). Nguyên nhân trực tiếp và thao tác xử lý ngay là gì?",
+        "opts": [
+          "Van nước vào bị hở; lập tức bật máy thổi khí ngay trong pha Decant để đẩy bùn xuống",
+          "Máng decanter đặt quá cao; hạ sâu BWL thêm 1,0 m để tăng VER và xả nước nhanh hơn",
+          "Mặt lớp bùn lắng dâng chạm vùng đệm hút nước (do MLSS/SVI tăng cao hoặc pha Settle quá ngắn); cần giới hạn mực rút sớm, kiểm tra SV₃₀ & chiều cao lớp bùn, tăng xả bùn dư WAS và kéo dài pha lắng Settle",
+          "Quá trình nitrat hóa quá triệt để; cần ngừng hoàn toàn xả bùn WAS để tăng MLSS lên cao hơn"
+        ],
+        "ans": 2,
+        "exp": "Máng decanter bể SBR cần lớp đệm nước trong an toàn tối thiểu 0,4–0,6 m phía trên mặt bùn ở mực BWL. Khi MLSS tích tụ quá cao, bùn khó lắng (SVI > 160–180 mL/g) hoặc thời gian lắng Settle quá ngắn, mặt bùn sẽ dâng vào vùng hút ở cuối pha Decant. Tuyệt đối không bật sục khí khi đang rút nước — phải kiểm tra lớp bùn, tăng xả WAS và nới thêm pha Settle hoặc giảm tạm VER."
+      }
+    },
+    {
+      "id": "Q155",
+      "tier": "t2",
+      "cat": "biology",
+      "free": true,
+      "en": {
+        "q": "An SBR basin runs 4 identical cycles per day (6.0 hours total per cycle) with Fill = 1.5 h, React = 2.5 h, Settle = 1.0 h, and Decant = 0.75 h. How long is the IDLE phase per cycle, and what routine task is commonly performed during Idle (or end of Settle)?",
+        "opts": [
+          "60 minutes; dosing raw influent sewage at peak flow",
+          "45 minutes; backwashing the fine-bubble diffusers with sulfuric acid",
+          "30 minutes; draining the entire tank completely dry",
+          "15 minutes (0.25 h); pumping concentrated settled Waste Activated Sludge (WAS) to sludge thickening/digestion"
+        ],
+        "ans": 3,
+        "exp": "Total cycle = 24 h / 4 cycles = 6.0 h. Sum of active phases = 1.5 + 2.5 + 1.0 + 0.75 = 5.75 h ⇒ Idle = 6.0 − 5.75 = 0.25 h = 15 minutes. Wasting WAS during Idle (or late Settle/Decant) draws settled sludge at 2–3× higher concentration than mixed liquor, minimizing water volume sent to thickeners."
+      },
+      "vi": {
+        "q": "Một bể SBR vận hành 4 chu kỳ giống nhau mỗi ngày (tổng 6,0 giờ/chu kỳ) gồm: Nạp nước (Fill) = 1,5 h, Phản ứng (React) = 2,5 h, Lắng (Settle) = 1,0 h và Rút nước (Decant) = 0,75 h. Pha NGHỈ (Idle) kéo dài bao lâu mỗi chu kỳ và công việc vận hành thường làm trong pha này (hoặc cuối pha lắng) là gì?",
+        "opts": [
+          "60 phút; bơm nạp nước thải thô ở lưu lượng đỉnh",
+          "45 phút; rửa ngược đĩa thổi khí tinh bằng axit sunfuric",
+          "30 phút; xả cạn khô hoàn toàn toàn bộ bể",
+          "15 phút (0,25 h); bơm xả bùn dư (WAS) đã lắng đặc dưới đáy bể sang công đoạn nén/xử lý bùn"
+        ],
+        "ans": 3,
+        "exp": "Tổng thời gian 1 chu kỳ = 24 / 4 = 6,0 giờ. Tổng 4 pha chính = 1,5 + 2,5 + 1,0 + 0,75 = 5,75 giờ ⇒ Pha Idle = 6,0 − 5,75 = 0,25 giờ = 15 phút. Bơm xả bùn dư WAS vào pha Idle (hoặc cuối Settle/Decant) giúp thu được bùn đặc hơn 2–3 lần so với hỗn hợp MLSS, tiết kiệm dung tích bể nén và máy ép bùn."
+      }
+    },
+    {
+      "id": "Q156",
+      "tier": "t2",
+      "cat": "sludge",
+      "free": true,
+      "en": {
+        "q": "Lab results from a mesophilic anaerobic digester (35 °C) show Volatile Acids (VA) = 1,260 mg/L (as acetic acid) and Total Alkalinity (Alk) = 2,800 mg/L (as CaCO₃), while pH still reads 6.9. What is the VA/Alk ratio and what does it signal?",
+        "opts": [
+          "VA/Alk = 0.15 — normal, rock-steady methanogenesis; increase raw sludge feed by 25%",
+          "VA/Alk = 0.45 — warning of rapid VFA buildup & imminent souring before pH crashes; cut raw sludge feed, check heating/mixing, and supplement alkalinity",
+          "VA/Alk = 2.22 — severe caustic overdose; inject hydrochloric acid immediately",
+          "VA/Alk = 0.45 — harmless because digesters stay healthy until pH drops below 5.5"
+        ],
+        "ans": 1,
+        "exp": "VA / Alk = 1,260 / 2,800 = 0.45. Healthy mesophilic digesters run at VA/Alk = 0.10–0.25 (Alk 2,500–4,000 mg/L). Once VA/Alk climbs past 0.30–0.40, acidogenesis is outpacing methanogenesis; pH (6.9) looks deceptively normal only because remaining bicarbonate is temporarily absorbing acid — waiting for pH to crash triggers full digester failure."
+      },
+      "vi": {
+        "q": "Kết quả phân tích bể phân hủy kỵ khí bùn ưa ấm (35 °C) ghi nhận Axit béo bay hơi (VA) = 1.260 mg/L (theo axit axetic) và Độ kiềm tổng (Alk) = 2.800 mg/L (theo CaCO₃), trong khi pH vẫn đo được 6,9. Tỷ lệ VA/Alk bằng bao nhiêu và báo hiệu tình trạng gì?",
+        "opts": [
+          "VA/Alk = 0,15 — hệ phân hủy rất khỏe mạnh; có thể tăng tải nạp bùn thô thêm 25%",
+          "VA/Alk = 0,45 — cảnh báo tích tụ VFA và nguy cơ chua hóa bể trước khi pH sập; cần giảm tải nạp bùn tươi, kiểm tra gia nhiệt/khuấy trộn và bổ sung độ kiềm",
+          "VA/Alk = 2,22 — bể bị quá liều xút kiềm; cần châm ngay axit HCl để trung hòa",
+          "VA/Alk = 0,45 — hoàn toàn vô hại vì bể kỵ khí chỉ gặp sự cố khi pH tụt dưới 5,5"
+        ],
+        "ans": 1,
+        "exp": "VA / Alk = 1.260 / 2.800 = 0,45. Bể phân hủy kỵ khí ổn định luôn duy trì VA/Alk ở 0,10–0,25. Khi vượt 0,30–0,40, nhóm tạo axit đang lấn át nhóm metan hóa; pH = 6,9 chỉ là 'cảm giác an toàn giả' do độ kiềm còn sót lại tạm gánh axit — nếu đợi tới lúc pH sập dưới 6,6 thì bể đã bị chua nặng rất khó cứu."
+      }
+    },
+    {
+      "id": "Q157",
+      "tier": "t2",
+      "cat": "reuse",
+      "free": true,
+      "en": {
+        "q": "During a 15-minute Silt Density Index (SDI₁₅) test on UF-pretreated RO feedwater (at 30 psi through a 0.45 μm filter), initial 500 mL collection takes t_i = 21 s and final 500 mL collection after 15 min takes t_f = 30 s. What is SDI₁₅ and is the feed acceptable for spiral-wound RO membranes?",
+        "opts": [
+          "SDI₁₅ = 2.0 — ACCEPTABLE (meets the ≤ 3.0 target and < 5.0 OEM warranty ceiling for spiral-wound RO)",
+          "SDI₁₅ = 6.0 — FAILED (exceeds the 5.0 max limit; shut down RO immediately)",
+          "SDI₁₅ = 0.30 — ultra-pure deionized water",
+          "SDI₁₅ = 4.67 — borderline fouling failure requiring acid CIP"
+        ],
+        "ans": 0,
+        "exp": "Using ASTM D4189: SDI₁₅ = [1 − (t_i / t_f)] / T × 100 = [1 − (21 / 30)] / 15 × 100 = (1 − 0.70) / 15 × 100 = (0.30 / 15) × 100 = 2.00. Spiral-wound RO OEMs typically require SDI₁₅ < 5.0 maximum and ≤ 3.0 preferred (healthy UF permeate normally achieves < 2.0–2.5; a sudden jump > 3.0 signals broken UF fibers)."
+      },
+      "vi": {
+        "q": "Trong phép đo chỉ số mật độ bùn SDI₁₅ kéo dài 15 phút cho nước cấp vào màng RO sau lọc UF (áp suất 30 psi qua màng lọc 0,45 μm), thời gian hứng 500 mL ban đầu là t_i = 21 giây và sau 15 phút là t_f = 30 giây. Giá trị SDI₁₅ bằng bao nhiêu và có đạt yêu cầu cấp vào màng RO xoắn ốc không?",
+        "opts": [
+          "SDI₁₅ = 2,0 — ĐẠT CHUẨN (thỏa mãn mục tiêu ≤ 3,0 và dưới ngưỡng trần bảo hành < 5,0 của hãng màng RO)",
+          "SDI₁₅ = 6,0 — KHÔNG ĐẠT (vượt giới hạn tối đa 5,0; phải dừng hệ RO ngay lập tức)",
+          "SDI₁₅ = 0,30 — tương đương nước siêu tinh khiết khử khoáng",
+          "SDI₁₅ = 4,67 — sát ngưỡng nghẹt màng nặng, cần tẩy rửa axit CIP ngay"
+        ],
+        "ans": 0,
+        "exp": "Theo tiêu chuẩn ASTM D4189: SDI₁₅ = [1 − (t_i / t_f)] / T × 100 = [1 − (21 / 30)] / 15 × 100 = (0,30 / 15) × 100 = 2,00. Các hãng màng RO xoắn ốc yêu cầu SDI₁₅ < 5,0 tối đa và khuyến nghị ≤ 3,0 (nước sau màng UF tốt thường đạt < 2,0–2,5; nếu SDI₁₅ vọt lên > 3,0 cần kiểm tra ngay rách sợi màng UF)."
+      }
+    },
+    {
+      "id": "Q158",
+      "tier": "t2",
+      "cat": "reuse",
+      "free": true,
+      "en": {
+        "q": "Why must free chlorine be completely neutralized ahead of thin-film composite (TFC) polyamide RO membranes using Sodium Metabisulfite (SMBS, Na₂S₂O₅), what practical SMBS : Cl₂ dose ratio is used, and what ORP ceiling triggers RO feed shutdown?",
+        "opts": [
+          "Free chlorine causes benign iron staining only; operators dose 0.5 mg SMBS per mg Cl₂ and keep ORP > 650 mV",
+          "Free chlorine only damages stainless steel piping; SMBS is dosed after the RO permeate tank at ORP = 500 mV",
+          "Polyamide RO membranes tolerate up to 10 mg/L free chlorine continuously without ORP monitoring",
+          "Free chlorine irreversibly oxidizes polyamide bonds and destroys salt rejection; operators dose ~2.5–3.0 mg SMBS per mg Cl₂ (above 1.34 stoichiometric) and interlock feed ORP < 250–300 mV"
+        ],
+        "ans": 3,
+        "exp": "Stoichiometrically, 1.34 mg Na₂S₂O₅ neutralizes 1.0 mg Cl₂ (Na₂S₂O₅ + 2 Cl₂ + 3 H₂O → 2 NaHSO₄ + 4 HCl), but real plants dose 2.5–3.0 mg/mg to cover dissolved oxygen side-reactions and chlorine spikes. Because polyamide TFC membranes suffer permanent oxidation damage from even 0.1 mg/L free Cl₂, online ORP interlocks automatically divert/trip RO feed above 250–300 mV."
+      },
+      "vi": {
+        "q": "Vì sao bắt buộc phải khử sạch Clo tự do trước màng RO polyamide (TFC) bằng Sodium Metabisulfite (SMBS, Na₂S₂O₅), tỷ lệ châm thực tế SMBS : Cl₂ là bao nhiêu và ngưỡng ORP nào sẽ kích hoạt liên động dừng bơm RO?",
+        "opts": [
+          "Clo tự do chỉ gây ố vàng nhẹ do sắt; chỉ cần châm 0,5 mg SMBS/mg Cl₂ và giữ ORP > 650 mV",
+          "Clo tự do chỉ ăn mòn ống inox; SMBS được châm sau bồn nước thành phẩm RO ở ORP = 500 mV",
+          "Màng RO polyamide chịu được liên tục tới 10 mg/L Clo tự do nên không cần giám sát ORP",
+          "Clo tự do oxy hóa phá hủy vĩnh viễn lớp màng polyamide làm mất khả năng khử muối; thực tế châm ~2,5–3,0 mg SMBS/mg Cl₂ (dư trên tỷ lệ lý thuyết 1,34) và cài liên động khóa bơm RO khi ORP > 250–300 mV"
+        ],
+        "ans": 3,
+        "exp": "Theo hóa lượng (Na₂S₂O₅ + 2 Cl₂ + 3 H₂O → 2 NaHSO₄ + 4 HCl), 1,34 mg SMBS khử 1,0 mg Cl₂; thực tế vận hành châm 2,5–3,0 mg/mg để bù phản ứng phụ với oxy hòa tan và biến động nồng độ. Do màng RO TFC bị cháy thủng không thể phục hồi ngay cả ở 0,1 mg/L Clo tự do, cảm biến ORP liên động cắt hệ thống khi ORP vượt 250–300 mV."
+      }
+    },
+    {
+      "id": "Q159",
+      "tier": "t2",
+      "cat": "pretreat",
+      "free": true,
+      "en": {
+        "q": "A rectangular horizontal-flow grit channel is 1.2 m wide with a water depth of 0.5 m and carries a flow of Q = 648 m³/h. Using the continuity equation (Q = A · v), what is the horizontal flow velocity v, and is it on target?",
+        "opts": [
+          "0.15 m/s — too slow; heavy putrescible organics will settle with the grit",
+          "0.30 m/s — right on the classic horizontal grit-chamber target (~0.30 m/s / 1.0 ft/s) to settle sand while scouring organics",
+          "0.60 m/s — too fast; sand grit will be washed through to downstream pumps",
+          "1.08 m/s — extreme scour velocity requiring immediate channel widening"
+        ],
+        "ans": 1,
+        "exp": "Cross-sectional flow area A = 1.2 m × 0.5 m = 0.60 m². Convert flow to m³/s: Q = 648 / 3,600 = 0.180 m³/s. Velocity v = Q / A = 0.180 / 0.60 = 0.30 m/s (≈ 1.0 ft/s), matching the textbook horizontal grit channel velocity that traps ≥ 0.21 mm sand while keeping lighter organic solids in suspension."
+      },
+      "vi": {
+        "q": "Một kênh lắng cát chảy ngang tiết diện chữ nhật rộng 1,2 m, chiều sâu nước 0,5 m đang dẫn lưu lượng Q = 648 m³/h. Áp dụng phương trình liên tục (Q = A · v), vận tốc dòng chảy ngang v bằng bao nhiêu và có đạt chuẩn thiết kế không?",
+        "opts": [
+          "0,15 m/s — quá chậm, cặn hữu cơ dễ thối rữa sẽ lắng lẫn cùng cát",
+          "0,30 m/s — đạt đúng vận tốc chuẩn kinh điển (~0,30 m/s) để cát lắng sạch trong khi cặn hữu cơ vẫn trôi tiếp",
+          "0,60 m/s — quá nhanh, hạt cát sẽ bị cuốn thẳng sang làm mòn cánh bơm phía sau",
+          "1,08 m/s — vận tốc xói cực lớn, buộc phải mở rộng kênh ngay lập tức"
+        ],
+        "ans": 1,
+        "exp": "Tiết diện ướt A = 1,2 × 0,5 = 0,60 m². Đổi lưu lượng sang m³/s: Q = 648 / 3.600 = 0,180 m³/s ⇒ Vận tốc v = 0,180 / 0,60 = 0,30 m/s — khớp chính xác mục tiêu thiết kế bể lắng cát ngang (~0,30 m/s) giúp tách cát vô cơ mà không kéo lắng rác hữu cơ."
+      }
+    },
+    {
+      "id": "Q160",
+      "tier": "t2",
+      "cat": "sludge",
+      "free": true,
+      "en": {
+        "q": "A completely mixed mesophilic anaerobic digester (35 °C, no sludge recycle) has an active liquid volume of 1,500 m³ and is fed 60 m³/day of thickened raw sludge (4.5% TS). What is its detention time (HRT = SRT), and does it satisfy standard design?",
+        "opts": [
+          "10.0 days — dangerously short; slow-growing methanogens will wash out",
+          "15.0 days — right at the bare minimum with zero safety margin",
+          "25.0 days — meets and exceeds the standard 15–20 day mesophilic minimum for stable digestion and US EPA 503 Class B reduction",
+          "40.0 days — excessive retention time causing immediate sulfide explosion"
+        ],
+        "ans": 2,
+        "exp": "In a completely mixed digester without solids recycle, SRT equals HRT: SRT = V / Q = 1,500 m³ / 60 m³/d = 25.0 days. Standard high-rate mesophilic digesters (35 °C) require ≥ 15 days minimum (commonly designed for 20–30 days) so slow-growing methanogens do not wash out and volatile solids reduction achieves ≥ 38% (EPA 503 Class B)."
+      },
+      "vi": {
+        "q": "Một bể phân hủy bùn kỵ khí khuấy trộn hoàn toàn ở chế độ ưa ấm (35 °C, không tuần hoàn bùn) có thể tích hữu ích 1.500 m³ và tiếp nhận 60 m³/ngày bùn tươi đã nén (4,5% TS). Thời gian lưu bùn (HRT = SRT) của bể bằng bao nhiêu và có đạt chuẩn thiết kế không?",
+        "opts": [
+          "10,0 ngày — quá ngắn nguy hiểm, vi sinh metan hóa sinh trưởng chậm sẽ bị rửa trôi",
+          "15,0 ngày — chạm đúng ngưỡng tối thiểu, không còn biên dự phòng an toàn",
+          "25,0 ngày — đạt và vượt ngưỡng tối thiểu 15–20 ngày của phân hủy kỵ khí ưa ấm (ổn định sinh khí và đáp ứng mức khử chất rắn bay hơi chuẩn)",
+          "40,0 ngày — lưu quá lâu gây nổ khí sunfua tức thì"
+        ],
+        "ans": 2,
+        "exp": "Trong bể phân hủy kỵ khí khuấy trộn hoàn toàn không tuần hoàn bùn, SRT = HRT = V / Q = 1.500 / 60 = 25,0 ngày. Bể phân hủy ưa ấm (35 °C) yêu cầu tối thiểu ≥ 15 ngày (thường thiết kế 20–30 ngày) để tránh rửa trôi cổ khuẩn metan và đạt hiệu suất khử chất rắn bay hơi ≥ 38%."
+      }
+    },
+    {
+      "id": "Q161",
+      "tier": "t3",
+      "cat": "sludge",
+      "free": true,
+      "en": {
+        "q": "In a mesophilic anaerobic digester, raw feed sludge has 75% volatile solids (VS_in = 0.75) and digested sludge exits at 58% VS (VS_out = 0.58). Using the Van Kleeck equation, what is the true Volatile Solids Reduction (VSR%), and does it meet US EPA 40 CFR 503 Class B vector attraction reduction (≥ 38%)?",
+        "opts": [
+          "17.0% — fails EPA 503 because simple percentage-point subtraction is below 38%",
+          "22.7% — fails EPA 503 because (75 − 58) / 75 = 22.7%",
+          "54.0% — passes EPA 503 comfortably; fixed ash stays constant while VS mass shrinks!",
+          "68.4% — passes EPA 503 because ash also digests at 35 °C"
+        ],
+        "ans": 2,
+        "exp": "Van Kleeck equation: VSR = (VS_in − VS_out) / [VS_in × (1 − VS_out)] = (0.75 − 0.58) / [0.75 × (1 − 0.58)] = 0.17 / 0.315 = 53.97% ≈ 54.0% (well above the 38% EPA 40 CFR 503 Class B requirement). Naive subtraction (22.7%) is wrong because the 25% inert fixed ash never digests, inflating the ash percentage in digested sludge."
+      },
+      "vi": {
+        "q": "Tại bể phân hủy kỵ khí ưa ấm, bùn tươi đầu vào có 75% chất hữu cơ bay hơi (VS_in = 0,75) và bùn sau phân hủy còn 58% VS (VS_out = 0,58). Theo công thức Van Kleeck, hiệu suất phân hủy chất hữu cơ thực (VSR%) là bao nhiêu và có đạt chuẩn giảm mùi/ruồi bọ Class B của US EPA 40 CFR 503 (≥ 38%) không?",
+        "opts": [
+          "17,0% — không đạt chuẩn EPA 503 vì lấy 75% − 58% = 17%",
+          "22,7% — không đạt chuẩn EPA 503 vì tính đơn giản (75 − 58) / 75 = 22,7%",
+          "54,0% — đạt vượt chuẩn EPA 503; lượng tro trơ giữ nguyên trong khi khối lượng VS giảm mạnh!",
+          "68,4% — đạt chuẩn EPA 503 vì tro vô cơ cũng bị phân hủy ở 35 °C"
+        ],
+        "ans": 2,
+        "exp": "Công thức Van Kleeck: VSR = (VS_in − VS_out) / [VS_in × (1 − VS_out)] = (0,75 − 0,58) / [0,75 × (1 − 0,58)] = 0,17 / 0,315 = 53,97% ≈ 54,0% (vượt xa ngưỡng 38% của EPA 40 CFR 503 Class B). Tính trừ đơn giản (22,7%) sai vì 25% tro vô cơ không bị phân hủy nên tổng khối lượng chất khô giảm theo."
+      }
+    },
+    {
+      "id": "Q162",
+      "tier": "t3",
+      "cat": "sludge",
+      "free": true,
+      "en": {
+        "q": "Lab titration of an anaerobic digester shows Volatile Acids (VA) = 1,050 mg/L as acetic acid and Total Alkalinity (Alk) = 2,500 mg/L as CaCO₃, while pH still reads a seemingly normal 6.95. What is the VA/Alk ratio and the immediate operator response?",
+        "opts": [
+          "VA/Alk = 0.21 — completely healthy; increase raw sludge feed rate by 25%",
+          "VA/Alk = 0.42 — early souring alarm (0.35–0.50 warning zone); reduce sludge feed shock, verify 35 °C heating/mixing, and buffer with NaHCO₃ before pH crashes!",
+          "VA/Alk = 2.38 — digester is over-alkaline; inject hydrochloric acid immediately",
+          "Ignore VA/Alk because pH 6.95 proves methanogens are completely unaffected"
+        ],
+        "ans": 1,
+        "exp": "VA/Alk = 1,050 / 2,500 = 0.42. Healthy digesters operate at 0.10–0.25; ratios of 0.35–0.50 trigger a 3–5 day early warning BEFORE bicarbonate alkalinity collapses and pH dives below 6.6 (> 0.50–0.80 = sour crash). Cutting overload and adding sodium bicarbonate (NaHCO₃) rescues methanogens in time."
+      },
+      "vi": {
+        "q": "Kết quả chuẩn độ mẫu bể phân hủy kỵ khí cho thấy Axit bay hơi (VA) = 1.050 mg/L (theo axit axetic) và Độ kiềm tổng (Alk) = 2.500 mg/L (theo CaCO₃), trong khi pH vẫn đọc 6,95 tưởng như bình thường. Tỷ số VA/Alk là bao nhiêu và người vận hành cần làm gì ngay?",
+        "opts": [
+          "VA/Alk = 0,21 — hoàn toàn khỏe mạnh; tăng ngay lưu lượng nạp bùn thêm 25%",
+          "VA/Alk = 0,42 — cảnh báo chua bể sớm (vùng nguy hiểm 0,35–0,50); giảm sốc tải nạp bùn, kiểm tra gia nhiệt 35 °C/khuấy trộn và châm đệm NaHCO₃ trước khi pH sập!",
+          "VA/Alk = 2,38 — bể quá kiềm; phải châm ngay axit HCl để hạ pH",
+          "Bỏ qua VA/Alk vì pH 6,95 chứng tỏ vi khuẩn sinh metan vẫn ổn định hoàn toàn"
+        ],
+        "ans": 1,
+        "exp": "VA/Alk = 1.050 / 2.500 = 0,42. Bể khỏe mạnh chạy ở 0,10–0,25; khi vượt 0,35–0,50 là cảnh báo sớm trước 3–5 ngày trước khi hệ đệm bicacbonat kiệt quệ làm pH tụt dưới 6,6 (> 0,50 là chua bể nặng). Giảm tải nạp và bổ sung NaHCO₃ sẽ cứu kịp hệ vi sinh sinh metan."
+      }
+    },
+    {
+      "id": "Q163",
+      "tier": "t3",
+      "cat": "sludge",
+      "free": true,
+      "en": {
+        "q": "A plant plans to convert a mesophilic anaerobic digester (35 °C, Class B) to thermophilic operation (55 °C, Class A pathogen kill). Why must operators avoid parking the digester in the 42–48 °C temperature band, and what daily temperature drift limit applies?",
+        "opts": [
+          "42–48 °C is a biological 'dead zone'—too hot for mesophiles yet too cool for thermophiles—causing VFA spikes and gas collapse; keep steady-state drift within ±0.5–1.0 °C/day!",
+          "42–48 °C causes methane to liquefy inside the digester dome",
+          "42–48 °C is actually the fastest dual-species optimum with zero foaming risk",
+          "Digester microbes tolerate ±8 °C daily swings with no loss in VSR"
+        ],
+        "ans": 0,
+        "exp": "Anaerobic kinetics have two distinct optima: mesophilic (~35–37 °C) and thermophilic (~54–56 °C). Between 42 and 48 °C lies a thermal dead zone where mesophilic methanogens die off before thermophiles establish, triggering souring and foam. Thermophilic systems also demand tighter thermal control (±0.5 °C/d) than mesophilic (±1.0 °C/d)."
+      },
+      "vi": {
+        "q": "Nhà máy dự định chuyển đổi bể phân hủy kỵ khí từ chế độ ưa ấm (35 °C, bùn Class B) sang ưa nhiệt (55 °C, diệt mầm bệnh Class A). Vì sao vận hành tuyệt đối không được để nhiệt độ dừng lại trong vùng 42–48 °C và giới hạn dao động nhiệt hàng ngày là bao nhiêu?",
+        "opts": [
+          "Vùng 42–48 °C là 'vùng chết sinh học' — quá nóng với vi sinh ưa ấm nhưng quá nguội với ưa nhiệt — làm tăng vọt VFA và tụt khí biogas; cần giữ dao động ổn định ≤ ±0,5–1,0 °C/ngày!",
+          "Ở 42–48 °C khí metan sẽ hóa lỏng ngay bên trong vòm chứa khí",
+          "42–48 °C thực chất là vùng tối ưu kép cho tốc độ sinh khí nhanh nhất mà không tạo bọt",
+          "Vi sinh kỵ khí chịu được sốc nhiệt ±8 °C mỗi ngày mà không ảnh hưởng VSR"
+        ],
+        "ans": 0,
+        "exp": "Động học kỵ khí có hai đỉnh riêng biệt: ưa ấm (~35–37 °C) và ưa nhiệt (~54–56 °C). Giữa 42–48 °C là vùng chết nhiệt khiến hệ ưa ấm suy kiệt trong khi hệ ưa nhiệt chưa kịp phát triển, dẫn tới chua bể và trào bọt. Chế độ ưa nhiệt đòi hỏi kiểm soát nhiệt chặt hơn (±0,5 °C/ngày) so với ưa ấm (±1,0 °C/ngày)."
+      }
+    },
+    {
+      "id": "Q164",
+      "tier": "t3",
+      "cat": "sludge",
+      "free": true,
+      "en": {
+        "q": "A mesophilic anaerobic digester suddenly erupts with thick, stable dark foam clogging gas lines and lifting pressure relief valves after the plant raised the Waste Activated Sludge (WAS) fraction in feed sludge from 30% to 70% during an aeration-basin scum bloom. What is the root cause and best control strategy?",
+        "opts": [
+          "Excess dissolved oxygen from primary sludge; fix by injecting pure air into the digester",
+          "Low organic loading; fix by doubling raw grease trap trucked-in waste overnight",
+          "Excess iron salts; fix by shutting down digester heating for 72 hours",
+          "Hydrophobic mycolic-acid filaments (Nocardia/Gordonia & Microthrix) in WAS act as biosurfactants stabilizing biogas bubbles; mitigate by wasting/disposing aeration scum separately, steadying feed/WAS ratio, and avoiding gas-mixing surges!"
+        ],
+        "ans": 3,
+        "exp": "Filamentous actinomycetes (Gordonia/Nocardia) and Microthrix parvicella carry hydrophobic mycolic acids that survive anaerobically and trap rising CH₄/CO₂ bubbles into persistent foam—especially when WAS share exceeds ~50% or feed/temperature fluctuates. Control begins upstream (selective scum removal, anoxic selector) plus steady feeding and lower gas-recirculation shear."
+      },
+      "vi": {
+        "q": "Bể phân hủy kỵ khí ưa ấm đột ngột bùng phát lớp bọt đen dày đặc làm nghẹt đường ống biogas và bật van xả áp sau khi nhà máy tăng tỷ lệ bùn hoạt tính dư (WAS) nạp vào từ 30% lên 70% đúng đợt bể hiếu khí đang nổi váng. Nguyên nhân gốc và biện pháp xử lý hiệu quả nhất là gì?",
+        "opts": [
+          "Do dư oxy hòa tan từ bùn sơ cấp; xử lý bằng cách sục thêm không khí vào bể kỵ khí",
+          "Do tải hữu cơ quá thấp; xử lý bằng cách đổ gấp đôi bùn dầu mỡ từ xe bồn trong một đêm",
+          "Do dư muối sắt; xử lý bằng cách tắt hệ thống gia nhiệt bể kỵ khí trong 72 giờ",
+          "Vi khuẩn sợi kỵ nước (Nocardia/Gordonia & Microthrix) trong WAS đóng vai trò chất hoạt động bề mặt giữ chặt bọt khí biogas; xử lý bằng cách vớt/thải bỏ váng bể hiếu khí riêng, ổn định tỷ lệ WAS nạp và tránh sốc khuấy trộn khí!"
+        ],
+        "ans": 3,
+        "exp": "Các vi khuẩn sợi (Gordonia/Nocardia) và Microthrix có thành tế bào chứa axit mycolic kỵ nước không phân hủy nhanh trong môi trường kỵ khí, tạo màng bền bọc lấy bọt CH₄/CO₂ gây trào bọt — nhất là khi tỷ lệ WAS vượt ~50% hoặc tải nạp/nhiệt độ dao động. Phải tách váng từ bể hiếu khí, giữ nạp bùn đều và giảm cường độ sục khí tuần hoàn."
+      }
+    },
+    {
+      "id": "Q165",
+      "tier": "t3",
+      "cat": "sludge",
+      "free": true,
+      "en": {
+        "q": "A healthy mesophilic anaerobic digester receives 4,000 kg VS/day and achieves 55% Volatile Solids Reduction (VSR). Using a typical specific biogas yield of 0.90 m³ biogas/kg VS destroyed (range 0.8–1.1 m³/kg) with 65% CH₄ content, how much total biogas and pure methane (CH₄) are produced daily?",
+        "opts": [
+          "1,080 m³/d biogas and 702 m³/d CH₄",
+          "3,600 m³/d biogas and 2,340 m³/d CH₄",
+          "1,980 m³/d biogas and 1,287 m³/d CH₄",
+          "4,000 m³/d biogas and 2,600 m³/d CH₄"
+        ],
+        "ans": 2,
+        "exp": "Step 1: VS destroyed = 4,000 kg/d × 0.55 = 2,200 kg VS/d. Step 2: Total biogas = 2,200 × 0.90 = 1,980 m³/d. Step 3: Pure CH₄ = 1,980 × 0.65 = 1,287 m³/d. (At ~9.97 kWh_th/Nm³ CH₄ and 35% CHP electrical efficiency, this produces ~4,490 kWh/d of renewable plant electricity!)"
+      },
+      "vi": {
+        "q": "Một bể phân hủy kỵ khí ưa ấm khỏe mạnh tiếp nhận 4.000 kg VS/ngày và đạt hiệu suất phân hủy VSR = 55%. Với suất sinh khí biogas tiêu biểu 0,90 m³/kg VS bị phân hủy (dải 0,8–1,1 m³/kg) và hàm lượng 65% CH₄, lượng biogas tổng và khí metan (CH₄) tinh khiết sinh ra mỗi ngày là bao nhiêu?",
+        "opts": [
+          "1.080 m³/ngày biogas và 702 m³/ngày CH₄",
+          "3.600 m³/ngày biogas và 2.340 m³/ngày CH₄",
+          "1.980 m³/ngày biogas và 1.287 m³/ngày CH₄",
+          "4.000 m³/ngày biogas và 2.600 m³/ngày CH₄"
+        ],
+        "ans": 2,
+        "exp": "Bước 1: Lượng VS bị phân hủy = 4.000 × 0,55 = 2.200 kg VS/ngày. Bước 2: Tổng biogas = 2.200 × 0,90 = 1.980 m³/ngày. Bước 3: Khí CH₄ nguyên chất = 1.980 × 0,65 = 1.287 m³/ngày (đủ phát ~4.490 kWh điện/ngày qua tổ máy phát điện CHP hiệu suất 35%)."
+      }
+    },
+    {
+      "id": "Q166",
+      "tier": "t3",
+      "cat": "biology",
+      "free": true,
+      "en": {
+        "q": "A 2-basin Sequencing Batch Reactor (SBR) runs a 6.0-hour dry-weather cycle (Fill 1.5 h, React 2.5 h, Settle 1.0 h, Decant 0.75 h, Idle 0.25 h). When heavy storm inflow forces PLC Storm Mode (4.0-hour cycle), which phase adjustment is operationally sound without causing effluent TSS washout?",
+        "opts": [
+          "Eliminate Idle (0 min) and compress React/Fill duration while strictly protecting a minimum Settle time (≥ 40–50 min) so the sludge blanket clears the decanter",
+          "Cut Settle time to 10 minutes while keeping Idle at 45 minutes",
+          "Run aeration blowers continuously during Decant to keep DO above 4 mg/L",
+          "Eliminate Decant completely and allow mixed liquor to overflow the emergency weir"
+        ],
+        "ans": 0,
+        "exp": "In SBR Storm Mode, Idle is purely hydraulic buffer and is dropped first, followed by shortening React (storm sewage is diluted, needing less oxidation time). Settle time MUST be protected (typically ≥ 40–50 min minimum) because cutting Settle causes the floating decanter to draw straight from the rising sludge blanket."
+      },
+      "vi": {
+        "q": "Hệ thống bể SBR gồm 2 đơn nguyên chạy chu kỳ mùa khô 6,0 giờ (Nạp 1,5 h, Phản ứng 2,5 h, Lắng 1,0 h, Xả nước 0,75 h, Chờ 0,25 h). Khi mưa bão buộc PLC chuyển sang Chế độ Mưa (chu kỳ 4,0 giờ), cách cắt giảm thời gian pha nào đúng kỹ thuật để không gây trôi bùn đầu ra?",
+        "opts": [
+          "Cắt bỏ hoàn toàn pha Chờ (0 phút) và rút ngắn pha Phản ứng/Nạp, đồng thời bảo vệ nghiêm ngặt thời gian pha Lắng tối thiểu (≥ 40–50 phút) để lớp bùn hạ thấp dưới máng thu nước",
+          "Rút pha Lắng xuống còn 10 phút nhưng giữ pha Chờ 45 phút",
+          "Bật máy thổi khí liên tục trong lúc Xả nước (Decant) để duy trì DO > 4 mg/L",
+          "Bỏ pha Xả nước và để bùn hoạt tính tràn tự do qua máng xả sự cố"
+        ],
+        "ans": 0,
+        "exp": "Trong chế độ mưa của SBR, pha Chờ (Idle) bị cắt bỏ đầu tiên, tiếp đến rút ngắn pha Phản ứng (vì nước mưa đã pha loãng tải BOD). Thời gian pha Lắng bắt buộc giữ ở mức an toàn (≥ 40–50 phút) để tránh ống decanter hút trực tiếp vào lớp bùn lơ lửng."
+      }
+    },
+    {
+      "id": "Q167",
+      "tier": "t3",
+      "cat": "hydraulics",
+      "free": true,
+      "en": {
+        "q": "A 3-basin SBR treats an average flow Q_avg = 3,600 m³/d (150 m³/h). Each basin completes 4 cycles/day (12 staggered decants/day total, one basin decanting at a time), and each decant lasts 48 minutes (0.80 h). What is the instantaneous decanter discharge rate and surge factor relative to Q_avg?",
+        "opts": [
+          "150 m³/h (1.0× Q_avg — no post-SBR equalization required)",
+          "250 m³/h (1.67× Q_avg)",
+          "300 m³/h (2.0× Q_avg)",
+          "375 m³/h (2.5× Q_avg — falling right in the classic 2–3× SBR decanter surge band requiring downstream equalization or oversized UV/filters!)"
+        ],
+        "ans": 3,
+        "exp": "Volume per decant = 3,600 m³/d ÷ 12 decants/d = 300 m³/decant. Instantaneous decant flow = 300 m³ ÷ 0.80 h = 375 m³/h. Surge factor = 375 / 150 = 2.50× Q_avg. Because SBRs discharge intermittently, downstream cloth filters, UV banks, or chlorine contact basins must either include an effluent equalization basin or be sized for 2–3× (or higher in 2-basin plants) peak decant flow."
+      },
+      "vi": {
+        "q": "Trạm SBR gồm 3 bể xử lý lưu lượng trung bình Q_tb = 3.600 m³/ngày (150 m³/h). Mỗi bể chạy 4 chu kỳ/ngày (tổng 12 lần xả lệch pha/ngày, mỗi thời điểm chỉ 1 bể xả), mỗi lần xả kéo dài 48 phút (0,80 giờ). Lưu lượng xả tức thời của decanter và hệ số xung đỉnh so với Q_tb là bao nhiêu?",
+        "opts": [
+          "150 m³/h (1,0× Q_tb — không cần bể điều hòa sau SBR)",
+          "250 m³/h (1,67× Q_tb)",
+          "300 m³/h (2,0× Q_tb)",
+          "375 m³/h (2,5× Q_tb — rơi đúng vùng xung đỉnh 2–3× kinh điển của SBR, đòi hỏi bể đệm sau SBR hoặc thiết kế UV/lọc theo đỉnh xả!)"
+        ],
+        "ans": 3,
+        "exp": "Thể tích mỗi lần xả = 3.600 ÷ 12 = 300 m³. Lưu lượng xả tức thời = 300 ÷ 0,80 = 375 m³/h. Hệ số xung đỉnh = 375 / 150 = 2,50× Q_tb. Do SBR xả theo mẻ gián đoạn, các công trình phía sau (lọc đĩa, UV, khử trùng) bắt buộc có bể điều hòa sau SBR hoặc thiết kế chịu lưu lượng đỉnh 2–3× Q_tb."
+      }
+    },
+    {
+      "id": "Q168",
+      "tier": "t3",
+      "cat": "biology",
+      "free": true,
+      "en": {
+        "q": "An SBR operates with Top Water Level (TWL) = 5.0 m, Bottom Water Level (BWL, lowest decanter elevation) = 3.5 m, and MLSS = 3,500 mg/L (3.5 g/L). Using the settled-blanket depth estimate H_b ≈ TWL × (MLSS_g/L × SVI / 1,000), what happens to the clear-water buffer (ΔH = BWL − H_b) when filamentous bulking pushes SVI from 100 to 180 mL/g?",
+        "opts": [
+          "Buffer stays at 1.75 m because SVI does not change blanket height",
+          "Buffer collapses from a safe 1.75 m down to 0.35 m (violating the mandatory ≥ 0.6–1.0 m clear-water margin!), creating imminent decanter sludge washout",
+          "Buffer increases to 2.80 m because filamentous flocs compact tighter",
+          "Blanket drops to 0.50 m, allowing the decanter to lower all the way to 1.0 m"
+        ],
+        "ans": 1,
+        "exp": "At SVI = 100 mL/g: H_b = 5.0 × (3.5 × 100 / 1,000) = 1.75 m → ΔH = 3.50 − 1.75 = 1.75 m (safe ≥ 0.6–1.0 m). At SVI = 180 mL/g: H_b = 5.0 × (3.5 × 180 / 1,000) = 3.15 m → ΔH = 3.50 − 3.15 = 0.35 m! With < 0.6 m clearance, suction vortices pull sludge straight into the decanter. Immediate fixes: increase WAS wasting to lower MLSS, raise BWL / reduce decant depth, extend Settle, and restore anoxic selector."
+      },
+      "vi": {
+        "q": "Một bể SBR có mực nước cao nhất TWL = 5,0 m, mực nước thấp nhất sau xả BWL = 3,5 m và MLSS = 3.500 mg/L (3,5 g/L). Ước tính chiều cao lớp bùn lắng H_b ≈ TWL × (MLSS_g/L × SVI / 1.000), lớp đệm nước trong (ΔH = BWL − H_b) biến đổi thế nào khi bùn khó lắng đẩy SVI từ 100 lên 180 mL/g?",
+        "opts": [
+          "Lớp đệm vẫn giữ nguyên 1,75 m vì SVI không ảnh hưởng chiều cao lớp bùn",
+          "Lớp đệm sụt từ mức an toàn 1,75 m xuống chỉ còn 0,35 m (vi phạm giới hạn tối thiểu ≥ 0,6–1,0 m!), gây nguy cơ trôi bùn trực tiếp vào decanter",
+          "Lớp đệm tăng lên 2,80 m vì vi khuẩn sợi giúp bùn nén chặt hơn",
+          "Lớp bùn hạ xuống 0,50 m cho phép hạ decanter xuống tận cao trình 1,0 m"
+        ],
+        "ans": 1,
+        "exp": "Ở SVI = 100 mL/g: H_b = 5,0 × (3,5 × 100 / 1.000) = 1,75 m ⇒ ΔH = 3,50 − 1,75 = 1,75 m (an toàn ≥ 0,6–1,0 m). Khi SVI = 180 mL/g: H_b = 5,0 × (3,5 × 180 / 1.000) = 3,15 m ⇒ ΔH chỉ còn 3,50 − 3,15 = 0,35 m! Dòng xoáy hút của decanter sẽ kéo thẳng bùn ra ngoài. Cần tăng xả bùn dư hạ MLSS, nâng BWL, kéo dài pha Lắng và khôi phục pha Nạp thiếu khí."
+      }
+    },
+    {
+      "id": "Q169",
+      "tier": "t3",
+      "cat": "biology",
+      "free": true,
+      "en": {
+        "q": "In a biological nutrient removal (BNR) SBR, operators convert the first 45 minutes of Fill from aerated fill to mixed, un-aerated ANOXIC Fill, denitrifying 20 mg/L of residual NO₃⁻-N using raw influent BOD. What three simultaneous benefits are achieved?",
+        "opts": [
+          "Higher blower kWh, zero nitrogen removal, and lower SVI",
+          "Complete kill of nitrifying bacteria, 100% phosphorus precipitation, and lower pH",
+          "Free denitrification without external carbon, recovery of ~71.4 mg/L CaCO₃ alkalinity (3.57 mg/mg NO₃⁻-N), and a high-F/M feast-famine selector that suppresses filamentous bulking!",
+          "Elimination of the Settle phase and doubling of sludge yield"
+        ],
+        "ans": 2,
+        "exp": "Mixed Anoxic Fill is the secret weapon of modern SBR operation: (1) heterotrophs consume raw influent readily biodegradable COD (rbCOD) to reduce residual NO₃⁻ from the previous cycle to N₂ gas (saving aeration O₂ and external methanol), (2) denitrification recovers 3.57 × 20 = 71.4 mg/L CaCO₃ alkalinity (half of nitrification's 7.14 demand), and (3) high initial substrate gradient favors dense floc-formers over low-F/M filaments."
+      },
+      "vi": {
+        "q": "Trong bể SBR xử lý dinh dưỡng sinh học (BNR), người vận hành chuyển 45 phút đầu pha Nạp từ sục khí sang Nạp THIẾU KHÍ có khuấy trộn (tắt máy thổi khí), khử nitrat được 20 mg/L NO₃⁻-N tồn dư nhờ BOD đầu vào. Ba lợi ích đồng thời đạt được là gì?",
+        "opts": [
+          "Tăng điện năng máy thổi khí, không khử được Nitơ và giảm SVI",
+          "Diệt sạch vi khuẩn nitrat hóa, kết tủa 100% Phốt pho và hạ thấp pH",
+          "Khử Nitrat miễn phí không tốn nguồn cacbon ngoài, thu hồi ~71,4 mg/L độ kiềm CaCO₃ (3,57 mg/mg NO₃⁻-N) và tạo hiệu ứng chọn lọc 'no–đói' F/M cao giúp ức chế bùn nổi sợi!",
+          "Loại bỏ hoàn toàn pha Lắng và tăng gấp đôi sản lượng bùn dư"
+        ],
+        "ans": 2,
+        "exp": "Nạp thiếu khí khuấy trộn là kỹ thuật cốt lõi của SBR hiện đại: (1) vi khuẩn dị dưỡng dùng ngay rbCOD nước thải thô để khử NO₃⁻ chu kỳ trước thành khí N₂ (tiết kiệm oxy và methanol), (2) thu hồi 3,57 × 20 = 71,4 mg/L độ kiềm CaCO₃ (bù một nửa lượng 7,14 bị tiêu hao khi nitrat hóa), và (3) tạo gradien cơ chất cao giúp vi khuẩn tạo bông đặc thắng thế vi khuẩn sợi."
+      }
+    },
+    {
+      "id": "Q170",
+      "tier": "t3",
+      "cat": "reuse",
+      "free": true,
+      "en": {
+        "q": "To reduce brine disposal volume, an operator proposes raising a brackish RO skid's recovery from 75% to 90% on a feed containing 35 mg/L reactive silica (SiO₂). Using Concentration Factor CF = 1 / (1 − R), how do CF and bulk brine SiO₂ change?",
+        "opts": [
+          "CF jumps 2.5×—from 4.0× (140 mg/L SiO₂) to 10.0× (350 mg/L SiO₂)—shattering even antiscalant limits and causing severe tail-element silica scaling!",
+          "CF increases only 15%—from 4.0× to 4.6×—keeping SiO₂ safely at 161 mg/L",
+          "CF rises from 1.33× to 1.11×, making brine less concentrated",
+          "CF stays fixed at 5.0× regardless of recovery rate"
+        ],
+        "ans": 0,
+        "exp": "At R = 0.75: CF = 1 / (1 − 0.75) = 4.0× → bulk brine SiO₂ = 35 × 4.0 = 140 mg/L (manageable with antiscalant). At R = 0.90: CF = 1 / (1 − 0.90) = 10.0× → bulk brine SiO₂ = 35 × 10.0 = 350 mg/L (and even higher at the membrane wall due to concentration polarization β!). A seemingly small +15% recovery gain multiplies brine scaling load by 2.5×."
+      },
+      "vi": {
+        "q": "Để giảm lượng nước thải đậm đặc (brine), nhân viên vận hành đề xuất tăng tỷ lệ thu hồi của hệ RO nước lợ từ 75% lên 90% với nước cấp có 35 mg/L silic hòa tan (SiO₂). Theo hệ số cô đặc CF = 1 / (1 − R), CF và nồng độ SiO₂ trong dòng thải thay đổi thế nào?",
+        "opts": [
+          "CF tăng vọt 2,5 lần — từ 4,0× (140 mg/L SiO₂) lên 10,0× (350 mg/L SiO₂) — phá vỡ cả giới hạn hóa chất chống cáu cặn và gây đóng cặn silic nghiêm trọng ở màng cuối!",
+          "CF chỉ tăng nhẹ 15% — từ 4,0× lên 4,6× — giữ SiO₂ an toàn ở 161 mg/L",
+          "CF giảm từ 1,33× xuống 1,11× giúp dòng thải loãng hơn",
+          "CF luôn cố định ở 5,0× bất kể tỷ lệ thu hồi"
+        ],
+        "ans": 0,
+        "exp": "Ở R = 75%: CF = 1 / (1 − 0,75) = 4,0× ⇒ SiO₂ dòng brine = 35 × 4,0 = 140 mg/L (an toàn khi có antiscalant). Ở R = 90%: CF = 1 / (1 − 0,90) = 10,0× ⇒ SiO₂ vọt lên 35 × 10,0 = 350 mg/L (chưa kể hiệu ứng phân cực nồng độ β tại bề mặt màng!). Tăng thu hồi thêm 15% làm tải đóng cặn tăng gấp 2,5 lần."
+      }
+    },
+    {
+      "id": "Q171",
+      "tier": "t3",
+      "cat": "reuse",
+      "free": true,
+      "en": {
+        "q": "In a 2-stage (2:1 array) brackish water RO train, Stage 1 differential pressure (ΔP₁) climbs +45% over two weeks while Stage 2 ΔP₂ barely changes, and feed SDI₁₅ has drifted to 4.5. How do Stage 1 vs. Stage 2 fouling diagnostics differ?",
+        "opts": [
+          "Stage 1 ΔP spikes indicate CaCO₃ mineral scaling, while Stage 2 ΔP spikes indicate coarse sand",
+          "Stage 1 and Stage 2 always foul identically from chlorine oxidation",
+          "Stage 1 ΔP spikes only occur when permeate conductivity is zero",
+          "Stage 1 lead elements suffer particulate silt and biological fouling (biofilm feeding on fresh nutrients), whereas Stage 2 tail elements suffer mineral scaling (CaCO₃, CaSO₄, SiO₂) where Concentration Factor peaks!"
+        ],
+        "ans": 3,
+        "exp": "Always read RO differential pressure stage-by-stage: Lead elements (Stage 1) act as a mechanical/biological filter catching suspended colloids (high SDI₁₅ > 3) and growing biofilm where biodegradable nutrients enter first. Tail elements (Stage 2) experience maximum Concentration Factor (CF) and concentration polarization, so mineral scale (CaCO₃, gypsum, silica) always precipitates there first."
+      },
+      "vi": {
+        "q": "Trong hệ RO nước lợ 2 cấp (cấu hình 2:1), độ chênh áp cấp 1 (ΔP₁) tăng vọt +45% trong hai tuần trong khi ΔP₂ cấp 2 hầu như không đổi, kèm chỉ số SDI₁₅ nước cấp trôi lên 4,5. Cách chẩn đoán tắc nghẽn giữa Cấp 1 và Cấp 2 khác nhau như thế nào?",
+        "opts": [
+          "Tăng ΔP cấp 1 báo hiệu cáu cặn khoáng CaCO₃, còn tăng ΔP cấp 2 báo hiệu cát thô",
+          "Cấp 1 và Cấp 2 luôn tắc giống hệt nhau do oxy hóa clo",
+          "Tăng ΔP cấp 1 chỉ xảy ra khi độ dẫn điện nước thấm bằng 0",
+          "Các màng đầu Cấp 1 bị nghẹt cặn lơ lửng/bùn keo và màng sinh học (biofouling ăn dinh dưỡng đầu vào), còn các màng cuối Cấp 2 bị đóng cáu cặn khoáng (CaCO₃, CaSO₄, SiO₂) nơi hệ số cô đặc CF đạt đỉnh!"
+        ],
+        "ans": 3,
+        "exp": "Chẩn đoán RO bắt buộc theo dõi ΔP từng cấp: Cấp 1 (đầu nguồn) chặn cặn keo (khi SDI₁₅ > 3) và nuôi màng vi sinh đầu tiên nên ΔP₁ tăng trước. Cấp 2 (cuối dãy) chịu hệ số cô đặc CF và phân cực nồng độ lớn nhất nên cáu cặn khoáng (CaCO₃, thạch cao, silic) luôn kết tinh ở đây trước."
+      }
+    },
+    {
+      "id": "Q172",
+      "tier": "t3",
+      "cat": "reuse",
+      "free": true,
+      "en": {
+        "q": "A water-reuse RO feed contains 36 mg/L dissolved reactive silica (SiO₂) at 25 °C (pH 7.5). Using typical amorphous silica brine ceilings of 120 mg/L WITHOUT antiscalant vs. 240 mg/L WITH a silica-dispersant antiscalant (neglecting polarization β for screening), what is the maximum safe RO recovery in each case?",
+        "opts": [
+          "50% without antiscalant vs. 75% with antiscalant",
+          "70% without antiscalant vs. 85% with antiscalant",
+          "80% without antiscalant vs. 95% with antiscalant",
+          "30% without antiscalant vs. 60% with antiscalant"
+        ],
+        "ans": 1,
+        "exp": "Since C_brine = C_feed / (1 − R), maximum recovery R_max = 1 − (C_feed / C_limit). Without antiscalant: CF_max = 120 / 36 = 3.33× → R_max = 1 − 36/120 = 0.70 = 70.0%. With antiscalant: CF_max = 240 / 36 = 6.67× → R_max = 1 − 36/240 = 0.85 = 85.0%. (In detailed membrane projection software, wall polarization β ≈ 1.1–1.2 lowers design R by another ~2–4% margin.)"
+      },
+      "vi": {
+        "q": "Nước cấp hệ RO tái sử dụng chứa 36 mg/L silic hòa tan (SiO₂) ở 25 °C (pH 7,5). Lấy giới hạn hòa tan SiO₂ trong dòng brine là 120 mg/L khi KHÔNG dùng antiscalant và 240 mg/L khi CÓ dùng antiscalant phân tán silic (bỏ qua β khi tính sơ bộ), tỷ lệ thu hồi RO an toàn tối đa trong hai trường hợp là bao nhiêu?",
+        "opts": [
+          "50% khi không dùng và 75% khi có antiscalant",
+          "70% khi không dùng và 85% khi có antiscalant",
+          "80% khi không dùng và 95% khi có antiscalant",
+          "30% khi không dùng và 60% khi có antiscalant"
+        ],
+        "ans": 1,
+        "exp": "Từ C_brine = C_feed / (1 − R) ⇒ R_max = 1 − (C_feed / C_giới_hạn). Không có antiscalant: R_max = 1 − 36/120 = 70,0% (CF = 3,33×). Có antiscalant: R_max = 1 − 36/240 = 85,0% (CF = 6,67×). Khi chạy phần mềm thiết kế màng thực tế, hệ số phân cực nồng độ β ≈ 1,1–1,2 sẽ trừ thêm ~2–4% biên an toàn."
+      }
+    },
+    {
+      "id": "Q173",
+      "tier": "t3",
+      "cat": "reuse",
+      "free": true,
+      "en": {
+        "q": "In polyamide RO Clean-in-Place (CIP), what are the correct pH regimes for dissolving inorganic CaCO₃/iron scale versus stripping organic biofilm/silica—and what normalized performance shift triggers a CIP?",
+        "opts": [
+          "Acid CIP (pH 2–3, citric/HCl) dissolves CaCO₃ and iron hydroxides; Alkaline CIP (pH 11–12, NaOH + surfactant/EDTA) removes biofilm, organics, and silica—triggered when normalized flow drops 10–15% or ΔP climbs +15%!",
+          "Alkaline CIP (pH 12) dissolves CaCO₃ scale, while Acid CIP (pH 2) dissolves biofilm and grease—triggered only after permeate flow drops 50%",
+          "Free chlorine soak (50 mg/L NaOCl at pH 7) removes both scale and biofilm safely on polyamide RO",
+          "Neutral distilled water at 65 °C removes all mineral scale with zero chemicals"
+        ],
+        "ans": 0,
+        "exp": "Industry membrane guidelines (DuPont FilmTec / Hydranautics) trigger CIP at −10–15% normalized permeate flow, +15% vessel ΔP, or +10% salt passage—waiting until −30–50% causes irreversible spacer plugging. Low-pH citric/HCl (pH 2–3) dissolves inorganic CaCO₃/Fe/Mn scale; high-pH NaOH + SDS/EDTA (pH 11–12, ≤ 35 °C) saponifies and lifts organics, biofilm, and polymerized silica. Never soak polyamide RO in free chlorine!"
+      },
+      "vi": {
+        "q": "Trong quy trình rửa hóa chất tại chỗ (CIP) cho màng RO polyamide, dải pH chuẩn để hòa tan cáu cặn vô cơ CaCO₃/sắt so với bóc tách màng vi sinh/silic là gì — và ngưỡng suy giảm hiệu suất chuẩn hóa nào báo hiệu cần rửa CIP?",
+        "opts": [
+          "CIP Axit (pH 2–3, axit citric/HCl) hòa tan cáu cặn CaCO₃ và sắt; CIP Kiềm (pH 11–12, NaOH + chất hoạt động bề mặt/EDTA) bóc màng vi sinh, hữu cơ và silic — kích hoạt khi lưu lượng thấm chuẩn hóa giảm 10–15% hoặc ΔP tăng +15%!",
+          "CIP Kiềm (pH 12) hòa tan cặn CaCO₃, còn CIP Axit (pH 2) tẩy dầu mỡ và vi sinh — chỉ rửa khi lưu lượng giảm 50%",
+          "Ngâm clo tự do (50 mg/L NaOCl ở pH 7) tẩy sạch an toàn cả cáu cặn lẫn vi sinh trên màng RO polyamide",
+          "Xả nước cất trung tính ở 65 °C đánh tan toàn bộ cặn khoáng không cần hóa chất"
+        ],
+        "ans": 0,
+        "exp": "Hướng dẫn các hãng màng (FilmTec / Hydranautics) quy định rửa CIP ngay khi lưu lượng thấm chuẩn hóa giảm 10–15%, ΔP tăng +15%, hoặc độ lọt muối tăng +10% (để muộn sẽ tắc chết lưới đệm). Axit pH 2–3 tan cặn CaCO₃/Fe; Kiềm pH 11–12 (≤ 35 °C) kèm SDS/EDTA bóc màng sinh học, hữu cơ và silic. Tuyệt đối cấm dùng clo tự do cho màng polyamide!"
+      }
+    },
+    {
+      "id": "Q174",
+      "tier": "t3",
+      "cat": "reuse",
+      "free": true,
+      "en": {
+        "q": "Thin-Film Composite (TFC) polyamide RO membranes have a strict free chlorine tolerance of < 0.05 mg/L (< 1,000 ppm·h lifetime exposure). If chlorinated UF filtrate enters an RO skid at 2.0 mg/L free Cl₂, what failure occurs without dechlorination, and what practical Sodium Bisulfite (NaHSO₃) dose is used?",
+        "opts": [
+          "Chlorine coats the membrane with reversible CaCO₃; dose 0.5 mg/L NaHSO₃",
+          "Chlorine increases salt rejection to 99.99%; no dechlorination is required",
+          "Free Cl₂ irreversibly oxidizes polyamide amide bonds (spiking salt passage & flux permanently!); dose ~5–6 mg/L NaHSO₃ (2.5–3.0× Cl₂ vs. 1.47 stoichiometric) and verify ORP < 250–300 mV!",
+          "Chlorine only harms the fiberglass pressure vessel, never the membrane polymer"
+        ],
+        "ans": 2,
+        "exp": "Free chlorine (HOCl/OCl⁻) attacks the aromatic amide cross-links of TFC polyamide membranes, permanently widening pores so salt passage skyrockets (permeate TDS spikes while feed pressure drops—a classic oxidation fingerprint!). Stoichiometric dechlorination needs 1.47 mg NaHSO₃ per mg Cl₂; field design uses 2.5–3.0 mg/mg (~5–6 mg/L for 2.0 mg/L Cl₂) to consume dissolved O₂ side-reactions, interlocked with redundant ORP meters."
+      },
+      "vi": {
+        "q": "Màng RO polyamide dạng màng mỏng phức hợp (TFC) chỉ chịu được clo tự do < 0,05 mg/L (< 1.000 ppm·giờ cả vòng đời). Nếu nước sau lọc UF còn 2,0 mg/L clo tự do đi vào cụm RO mà không khử clo, hư hại gì xảy ra và liều Natri Bisunfit (NaHSO₃) thực tế cần châm là bao nhiêu?",
+        "opts": [
+          "Clo chỉ tạo lớp cặn CaCO₃ rửa được; châm 0,5 mg/L NaHSO₃",
+          "Clo giúp tăng khả năng khử muối lên 99,99%; không cần khử clo",
+          "Clo tự do oxy hóa phá hủy vĩnh viễn liên kết amit của màng polyamide (làm độ lọt muối và TDS nước thấm tăng vọt không phục hồi!); châm ~5–6 mg/L NaHSO₃ (gấp 2,5–3,0 lần Cl₂ so với lý thuyết 1,47) và khóa liên động ORP < 250–300 mV!",
+          "Clo chỉ ăn mòn vỏ áp lực composite FRP chứ không ảnh hưởng vật liệu màng"
+        ],
+        "ans": 2,
+        "exp": "Clo tự do cắt đứt liên kết chéo polyamide khiến màng bị thủng vi mô vĩnh viễn: TDS nước thấm tăng vọt trong khi áp suất chạy lại giảm (dấu hiệu điển hình của oxy hóa màng!). Tỷ lệ hóa học là 1,47 mg NaHSO₃/mg Cl₂, nhưng thực tế châm 2,5–3,0 mg/mg (~5–6 mg/L cho 2,0 mg/L Cl₂) để bù phần phản ứng với O₂ hòa tan, kèm cảm biến ORP dự phòng kép."
+      }
+    },
+    {
+      "id": "Q175",
+      "tier": "t3",
+      "cat": "biology",
+      "free": true,
+      "en": {
+        "q": "In a 5-Stage Bardenpho biological nutrient removal (BNR) plant targeting TN < 3 mg/L and TP < 0.5 mg/L, effluent PO₄³⁻-P suddenly climbs from 0.4 to 3.2 mg/L after RAS nitrate (NO₃⁻-N) entering the front Anaerobic zone rises to 8 mg/L. Why did EBPR fail, and what process modification resolves it?",
+        "opts": [
+          "PAOs need nitrate to release phosphorus, so operators should add even more nitrate",
+          "High aeration DO in Stage 3 destroyed phosphorus ions chemically",
+          "The second anoxic zone (Stage 4) is unnecessary and must be bypassed",
+          "Denitrifiers outcompete PAOs for volatile fatty acids (VFAs) in the anaerobic zone using RAS NO₃⁻ (true anaerobic state lost!); add a RAS pre-anoxic zone (Johannesburg/UCT) or boost VFA fermentation while curbing excess aeration/recycle NO₃⁻!"
+        ],
+        "ans": 3,
+        "exp": "Enhanced Biological Phosphorus Removal (EBPR) requires a true anaerobic zone (zero O₂ AND zero NO₃⁻) so Polyphosphate-Accumulating Organisms (PAOs) can sequester VFAs as intracellular PHA. When RAS brings 8 mg/L NO₃⁻-N into the anaerobic zone, ordinary heterotrophs burn ~35–50 mg/L of rbCOD/VFA reducing nitrate instead. Routing RAS through a dedicated pre-anoxic zone (Johannesburg or UCT layout) strips NO₃⁻ before RAS enters the anaerobic selector."
+      },
+      "vi": {
+        "q": "Tại nhà máy Bardenpho 5 bậc (mục tiêu TN < 3 mg/L, TP < 0,5 mg/L), nồng độ PO₄³⁻-P đầu ra đột ngột vọt từ 0,4 lên 3,2 mg/L khi dòng bùn tuần hoàn RAS mang 8 mg/L NO₃⁻-N quay về ngăn Kỵ khí đầu tiên. Vì sao cơ chế khử Phốt pho sinh học (EBPR) sụp đổ và giải pháp công nghệ là gì?",
+        "opts": [
+          "Vi khuẩn PAO cần nitrat để nhả phốt pho nên cần châm thêm nitrat",
+          "DO cao ở ngăn hiếu khí bậc 3 đã phá hủy hóa học ion phốt phát",
+          "Ngăn thiếu khí bậc 2 (Bậc 4) bị dư thừa nên cần mở van đi tắt bỏ qua",
+          "Vi khuẩn khử nitrat giành ăn hết axit béo bay hơi (VFA) nhờ NO₃⁻ từ RAS (mất điều kiện kỵ khí thực sự của PAO!); khắc phục bằng cách thêm ngăn tiền thiếu khí khử NO₃⁻ dòng RAS (cấu hình Johannesburg/UCT) hoặc tăng lên men tạo VFA!"
+        ],
+        "ans": 3,
+        "exp": "Để khử Phốt pho sinh học (EBPR), ngăn Kỵ khí phải hoàn toàn không có cả O₂ lẫn NO₃⁻ thì vi khuẩn PAO mới hấp thu VFA tạo dự trữ PHA. Khi RAS mang 8 mg/L NO₃⁻-N về, vi khuẩn dị dưỡng dùng ngay nguồn VFA quý giá để khử nitrat, làm PAO mất lợi thế cạnh tranh. Đưa RAS qua ngăn tiền thiếu khí (Johannesburg hoặc UCT) giúp khử sạch NO₃⁻ trước khi vào vùng kỵ khí."
+      }
+    },
+    {
+      "id": "Q176",
+      "tier": "t3",
+      "cat": "biology",
+      "free": true,
+      "en": {
+        "q": "A submerged hollow-fiber MBR running at constant net flux of 20 LMH experiences a rapid 'TMP jump' from 0.18 bar to 0.55 bar within 48 hours after one membrane-scour blower trips offline. What happened to membrane permeability (LMH/bar), what caused the sudden exponential jump, and what is the recovery action?",
+        "opts": [
+          "Permeability rose from 36 to 111 LMH/bar; simply double permeate flux to flush solids out",
+          "Permeability plunged 67% (from 111 to 36 LMH/bar) due to lost coarse-bubble air scouring pushing local flux above Critical Flux and compressing a dense EPS cake layer; immediately restore air scour (SAD_m ≈ 0.3–0.5 Nm³/m²·h), lower flux, and run recovery CIP!",
+          "TMP 0.55 bar is caused by low MLSS; turn off WAS wasting to raise MLSS above 18,000 mg/L",
+          "Permeability is unchanged at 20 LMH/bar; replace all blowers with fine-bubble diffusers under the fibers"
+        ],
+        "ans": 1,
+        "exp": "Permeability K = Flux / TMP. Initial K₁ = 20 / 0.18 = 111.1 LMH/bar; fouled K₂ = 20 / 0.55 = 36.4 LMH/bar — a 67.3% drop! In MBRs, coarse-bubble air scouring creates cross-flow shear to keep cake off fibers. Losing air scour collapses critical flux: uneven pore blocking forces remaining open pores above critical flux, triggering an exponential TMP jump. Restore coarse air scour immediately, reduce flux/relax, and perform NaOCl/citric recovery CIP."
+      },
+      "vi": {
+        "q": "Hệ MBR sợi rỗng nhúng chìm chạy ở thông lượng thực không đổi 20 LMH bỗng xảy ra hiện tượng 'nhảy áp xuyên màng (TMP jump)' từ 0,18 bar lên 0,55 bar chỉ trong 48 giờ sau khi một máy thổi khí sục rửa màng bị sự cố dừng máy. Độ thấm màng (LMH/bar) đã biến đổi ra sao, nguyên nhân nào gây nhảy áp đột ngột và cách khắc phục?",
+        "opts": [
+          "Độ thấm tăng từ 36 lên 111 LMH/bar; chỉ cần tăng gấp đôi thông lượng hút để đẩy bùn ra",
+          "Độ thấm tụt 67% (từ 111 xuống 36 LMH/bar) do mất lực cắt khí bọt thô làm thông lượng cục bộ vượt Thông lượng Tới hạn và nén chặt lớp bánh bùn EPS; cần khôi phục ngay khí sục rửa màng (SAD_m ≈ 0,3–0,5 Nm³/m²·h), giảm thông lượng và rửa CIP phục hồi!",
+          "TMP 0,55 bar là do MLSS quá thấp; tắt xả bùn dư để nâng MLSS vượt 18.000 mg/L",
+          "Độ thấm giữ nguyên 20 LMH/bar; thay toàn bộ ống sục bọt thô dưới màng bằng đĩa bọt mịn"
+        ],
+        "ans": 1,
+        "exp": "Độ thấm K = Thông lượng / TMP. Ban đầu K₁ = 20 / 0,18 = 111,1 LMH/bar; sau tắc K₂ = 20 / 0,55 = 36,4 LMH/bar (giảm 67,3%!). Trong MBR, sục khí bọt thô dưới mô-đun tạo lực cắt chống bám bánh bùn. Mất sục khí làm thông lượng cục bộ tại các lỗ màng còn trống vượt ngưỡng tới hạn (Critical Flux), gây nén lớp bánh EPS và nhảy vọt TMP theo hàm mũ. Phải khôi phục sục khí thô, giảm lưu lượng hút và rửa CIP NaOCl/citric."
+      }
+    },
+    {
+      "id": "Q177",
+      "tier": "t3",
+      "cat": "biology",
+      "free": true,
+      "en": {
+        "q": "A tertiary nitrifying MBBR tank (V = 200 m³, 50% fill with 500 m²/m³ plastic carriers = 50,000 m² protected area) receives 45 kg NH₄⁺-N/d at 15 °C. What is its Surface Area Loading Rate (SALR), and why does effluent NH₄⁺-N spike when operators reduce bulk DO from 4.5 to 1.8 mg/L?",
+        "opts": [
+          "SALR = 9.0 g N/m²·d; nitrification fails because 1.8 mg/L DO is too high for biofilms",
+          "SALR = 0.225 g N/m²·d; lowering DO causes plastic carriers to sink permanently",
+          "SALR = 0.90 g NH₄⁺-N/m²·d (healthy 0.8–1.2 design range), but nitrification in fixed biofilms is O₂-diffusion-limited—requiring bulk DO of 4–6 mg/L to drive oxygen deep past the boundary layer into autotrophic biofilm!",
+          "SALR = 4.5 g N/m²·d; MBBR requires strictly anoxic conditions (DO < 0.5 mg/L) for nitrification"
+        ],
+        "ans": 2,
+        "exp": "Protected area A = 200 m³ × 0.50 × 500 m²/m³ = 50,000 m². SALR = (45 × 1,000 g/d) / 50,000 m² = 0.90 g NH₄⁺-N/m²·d (right inside the typical 0.8–1.2 g N/m²·d tertiary nitrification window). Unlike suspended activated sludge (which nitrifies fine at DO = 2.0 mg/L), MBBR nitrification rate scales almost linearly with bulk DO up to 4–6 mg/L because oxygen must diffuse through the stagnant liquid film and outer biofilm layer."
+      },
+      "vi": {
+        "q": "Một bể MBBR nitrat hóa bậc ba (V = 200 m³, điền đầy 50% giá thể 500 m²/m³ ⇒ tổng diện tích bảo vệ 50.000 m²) tiếp nhận tải lượng 45 kg NH₄⁺-N/ngày ở 15 °C. Tải lượng bề mặt SALR là bao nhiêu và vì sao NH₄⁺-N đầu ra tăng vọt khi vận hành hạ DO trong nước từ 4,5 xuống 1,8 mg/L?",
+        "opts": [
+          "SALR = 9,0 g N/m²·ngày; nitrat hóa hỏng vì DO 1,8 mg/L quá cao với màng sinh học",
+          "SALR = 0,225 g N/m²·ngày; hạ DO làm giá thể nhựa chìm hoàn toàn xuống đáy",
+          "SALR = 0,90 g NH₄⁺-N/m²·ngày (nằm chuẩn trong dải thiết kế 0,8–1,2), nhưng nitrat hóa trong màng sinh học cố định bị giới hạn bởi khuếch tán O₂ — bắt buộc giữ DO tổng 4–6 mg/L để đẩy oxy thấm qua lớp biên vào sâu bên trong màng!",
+          "SALR = 4,5 g N/m²·ngày; MBBR cần điều kiện thiếu khí (DO < 0,5 mg/L) để nitrat hóa"
+        ],
+        "ans": 2,
+        "exp": "Diện tích bề mặt bảo vệ A = 200 × 0,50 × 500 = 50.000 m². SALR = 45.000 / 50.000 = 0,90 g NH₄⁺-N/m²·ngày (chuẩn thiết kế). Khác với bùn hoạt tính lơ lửng (chỉ cần DO ~2,0 mg/L), tốc độ nitrat hóa trong giá thể MBBR phụ thuộc tuyến tính vào DO khối nước tới 4–6 mg/L do lực cản khuếch tán oxy qua màng biên lỏng và lớp màng sinh học dị dưỡng bên ngoài."
+      }
+    },
+    {
+      "id": "Q178",
+      "tier": "t3",
+      "cat": "biology",
+      "free": true,
+      "en": {
+        "q": "A rectangular UASB reactor (plan area 10 m × 8 m = 80 m²) treats 1,440 m³/d (60 m³/h) of food-processing wastewater. To dilute high influent COD and buffer pH, an operator opens the effluent recycle pump to R = 200% (120 m³/h, making total upflow 180 m³/h). What is the resulting upflow velocity (v_up) and operational risk?",
+        "opts": [
+          "v_up triples from 0.75 m/h to 2.25 m/h—exceeding the 1.0–1.5 m/h granular UASB peak limit and washing precious anaerobic granules out through the 3-phase GLS separator!",
+          "v_up drops from 0.75 m/h to 0.25 m/h, causing anaerobic dead zones",
+          "v_up rises to 1.50 m/h, which is completely safe with zero bed expansion",
+          "Effluent recycle does not affect v_up because recycled water bypasses the sludge bed"
+        ],
+        "ans": 0,
+        "exp": "Influent flow Q = 1,440 / 24 = 60 m³/h → base v_up = 60 / 80 = 0.75 m/h (ideal 0.5–1.0 m/h). Adding R = 200% recycle (Q_r = 120 m³/h) into the bottom distribution grid pushes Q_total = 180 m³/h → v_up = 180 / 80 = 2.25 m/h! Exceeding ~1.2–1.5 m/h in a conventional UASB lifts and shears granules past the Gas-Liquid-Solid (GLS) baffles, stripping biomass inventory. (Only tall EGSB/IC reactors are engineered for 4–10 m/h.)"
+      },
+      "vi": {
+        "q": "Một bể UASB hình chữ nhật (diện tích mặt bằng 10 m × 8 m = 80 m²) xử lý 1.440 m³/ngày (60 m³/h) nước thải chế biến thực phẩm. Để pha loãng COD và đệm pH, nhân viên mở bơm tuần hoàn nước sau xử lý với tỷ lệ R = 200% (120 m³/h, nâng tổng lưu lượng dâng lên 180 m³/h). Vận tốc dòng dâng (v_up) mới và rủi ro vận hành là gì?",
+        "opts": [
+          "v_up tăng gấp 3 từ 0,75 m/h lên 2,25 m/h — vượt xa giới hạn đỉnh 1,0–1,5 m/h của UASB bùn hạt và cuốn trôi hàng loạt hạt bùn kỵ khí quý giá qua bộ tách 3 pha GLS!",
+          "v_up giảm từ 0,75 m/h xuống 0,25 m/h gây vùng chết kỵ khí",
+          "v_up tăng lên 1,50 m/h, hoàn toàn an toàn và không giãn nở tầng bùn",
+          "Tuần hoàn nước đầu ra không ảnh hưởng v_up vì nước tuần hoàn đi vòng qua tầng bùn"
+        ],
+        "ans": 0,
+        "exp": "Lưu lượng vào Q = 1.440 / 24 = 60 m³/h ⇒ v_up ban đầu = 60 / 80 = 0,75 m/h (lý tưởng 0,5–1,0 m/h). Cộng thêm tuần hoàn R = 200% (120 m³/h) vào giàn phân phối đáy nâng Q_tổng = 180 m³/h ⇒ v_up = 180 / 80 = 2,25 m/h! Vượt ngưỡng 1,2–1,5 m/h ở bể UASB tiêu chuẩn sẽ đẩy vỡ và rửa trôi bùn hạt qua vách tách 3 pha GLS (chỉ bể cao EGSB/IC mới chịu được 4–10 m/h)."
+      }
+    },
+    {
+      "id": "Q179",
+      "tier": "t3",
+      "cat": "pretreat",
+      "free": true,
+      "en": {
+        "q": "A Dissolved Air Flotation (DAF) thickener treats Waste Activated Sludge with feed solids S_a = 3,750 mg/L. Its packed saturator at 5 bar releases 75 mg of micro-bubble air per liter of pressurized recycle water. If the plant currently runs recycle ratio R = 50% (yielding A/S = 0.010 and sinking sludge), what recycle ratio R = Q_r / Q achieves the optimal target A/S = 0.030?",
+        "opts": [
+          "R = 75% (0.75)",
+          "R = 150% (1.50)",
+          "R = 300% (3.00)",
+          "R = 25% (0.25)"
+        ],
+        "ans": 1,
+        "exp": "Mass balance for pressurized-recycle DAF: A/S = (C_air_released × R) / S_a, where C_air_released = 1.3 × s_a × (f·P − 1) ≈ 75 mg/L at 20 °C (s_a = 18.7 mL/L, f = 0.80, P ≈ 5.1 atm abs). Solving for R at target A/S = 0.030 (middle of optimal 0.02–0.04 band): R = (A/S × S_a) / C_air = (0.030 × 3,750) / 75 = 1.50 = 150% recycle!"
+      },
+      "vi": {
+        "q": "Bể tuyển nổi khí hòa tan (DAF) làm đặc bùn hoạt tính dư có nồng độ đầu vào S_a = 3.750 mg/L. Bình bão hòa khí áp suất 5 bar giải phóng 75 mg vi bọt khí trên mỗi lít nước tuần hoàn có áp. Nếu nhà máy đang chạy tỷ lệ tuần hoàn R = 50% (chỉ đạt A/S = 0,010 khiến bùn bị chìm), cần đặt tỷ lệ tuần hoàn R = Q_r / Q bằng bao nhiêu để đạt mục tiêu tối ưu A/S = 0,030?",
+        "opts": [
+          "R = 75% (0,75)",
+          "R = 150% (1,50)",
+          "R = 300% (3,00)",
+          "R = 25% (0,25)"
+        ],
+        "ans": 1,
+        "exp": "Cân bằng khối lượng DAF tuần hoàn có áp: A/S = (C_khí_nhả × R) / S_a (với C_khí_nhả = 1,3 × s_a × (f·P − 1) ≈ 75 mg/L ở 20 °C). Để đạt A/S = 0,030 (giữa dải tối ưu 0,02–0,04): R = (0,030 × 3.750) / 75 = 1,50 = 150%!"
+      }
+    },
+    {
+      "id": "Q180",
+      "tier": "t3",
+      "cat": "sludge",
+      "free": true,
+      "en": {
+        "q": "A dewatering centrifuge receives thickened sludge at C_feed = 3.0% TS. Normally it produces 22.0% cake with 0.04% (400 mg/L) centrate solids (98.8% solids capture). After an operator severely overdoses cationic polymer, viscous blinding drops cake to 16.0% and spikes centrate to 0.45% (4,500 mg/L). Using Capture% = [C_cake × (C_feed − C_cent)] / [C_feed × (C_cake − C_cent)] × 100, what is the degraded Solids Capture Efficiency?",
+        "opts": [
+          "96.5% — negligible impact on the main plant",
+          "72.0% — almost one-third of all solids are lost",
+          "99.2% — polymer overdose always raises capture efficiency",
+          "87.5% — recirculating 12.5% of fine solids back to the headworks, driving up aeration oxygen demand and secondary clarifier load!"
+        ],
+        "ans": 3,
+        "exp": "Capture% = [16.0 × (3.0 − 0.45)] / [3.0 × (16.0 − 0.45)] × 100 = (16.0 × 2.55) / (3.0 × 15.55) × 100 = 40.80 / 46.65 × 100 = 87.46% ≈ 87.5%! Dropping from 98.8% to 87.5% sends 12.5% of dewatered solids (fine colloids + unattached polymer) straight back to the liquid train, causing a 'solids merry-go-round' that degrades effluent clarity and wastes polymer."
+      },
+      "vi": {
+        "q": "Máy ép bùn ly tâm nhận bùn đặc đầu vào C_feed = 3,0% chất khô (TS). Bình thường máy ép được bánh bùn 22,0% với nước tách bùn 0,04% (400 mg/L), đạt hiệu suất thu hồi rắn 98,8%. Khi vận hành châm quá liều mạnh polymer cation, hiện tượng nhớt bít lưới làm bánh bùn tụt còn 16,0% và nước tách vọt lên 0,45% (4.500 mg/L). Theo công thức Capture% = [C_cake × (C_feed − C_cent)] / [C_feed × (C_cake − C_cent)] × 100, hiệu suất thu hồi chất rắn mới còn bao nhiêu?",
+        "opts": [
+          "96,5% — ảnh hưởng không đáng kể tới nhà máy",
+          "72,0% — mất gần một phần ba tổng lượng bùn",
+          "99,2% — châm dư polymer luôn tăng hiệu suất thu hồi",
+          "87,5% — hoàn lưu tới 12,5% cặn mịn quay ngược lại đầu nhà máy, làm tăng tải oxy hiếu khí và quá tải bể lắng thứ cấp!"
+        ],
+        "ans": 3,
+        "exp": "Capture% = [16,0 × (3,0 − 0,45)] / [3,0 × (16,0 − 0,45)] × 100 = (16,0 × 2,55) / (3,0 × 15,55) × 100 = 40,80 / 46,65 × 100 = 87,46% ≈ 87,5%! Hiệu suất tụt từ 98,8% xuống 87,5% đẩy 12,5% bùn mịn quay vòng về đầu vào (vòng luẩn quẩn bùn) vừa tốn polymer vừa làm đục nước đầu ra."
+      }
+    },
+    {
+      "id": "Q181",
+      "tier": "t4",
+      "cat": "biology",
+      "free": true,
+      "en": {
+        "q": "Using Monod growth kinetics for autotrophic nitrifiers at 15 °C with maximum specific growth rate μ_max = 0.45 d⁻¹ and endogenous decay coefficient k_d = 0.05 d⁻¹, what are the theoretical washout minimum SRT (θ_c,min) and the required design SRT applying a Safety Factor SF = 2.5?",
+        "opts": [
+          "θ_c,min = 2.00 d; Design SRT = 5.00 d",
+          "θ_c,min = 2.50 d; Design SRT = 6.25 d",
+          "θ_c,min = 2.22 d; Design SRT = 5.56 d",
+          "θ_c,min = 5.00 d; Design SRT = 12.5 d"
+        ],
+        "ans": 1,
+        "exp": "At substrate saturation (washout boundary), 1 / θ_c,min = μ_max − k_d = 0.45 − 0.05 = 0.40 d⁻¹ → θ_c,min = 1 / 0.40 = 2.50 days. Applying the peak-load/temperature Safety Factor SF = 2.5 gives Design SRT = 2.50 × 2.5 = 6.25 days (aerobic SRT!). Operating below 2.50 days washes nitrifiers out faster than they can divide."
+      },
+      "vi": {
+        "q": "Áp dụng động học sinh trưởng Monod cho vi khuẩn nitrat hóa tự dưỡng ở 15 °C với tốc độ sinh trưởng riêng cực đại μ_max = 0,45 ngày⁻¹ và hệ số phân hủy nội bào k_d = 0,05 ngày⁻¹, tuổi bùn rửa trôi tối thiểu lý thuyết (θ_c,min) và tuổi bùn thiết kế với hệ số an toàn SF = 2,5 là bao nhiêu?",
+        "opts": [
+          "θ_c,min = 2,00 ngày; SRT thiết kế = 5,00 ngày",
+          "θ_c,min = 2,50 ngày; SRT thiết kế = 6,25 ngày",
+          "θ_c,min = 2,22 ngày; SRT thiết kế = 5,56 ngày",
+          "θ_c,min = 5,00 ngày; SRT thiết kế = 12,5 ngày"
+        ],
+        "ans": 1,
+        "exp": "Tại ngưỡng rửa trôi (cơ chất bão hòa), 1 / θ_c,min = μ_max − k_d = 0,45 − 0,05 = 0,40 ngày⁻¹ ⇒ θ_c,min = 1 / 0,40 = 2,50 ngày. Nhân hệ số an toàn SF = 2,5 cho ra SRT thiết kế (vùng hiếu khí) = 2,50 × 2,5 = 6,25 ngày. Nếu chạy dưới 2,50 ngày, vi khuẩn nitrat hóa sẽ bị rửa trôi nhanh hơn tốc độ sinh sản."
+      }
+    },
+    {
+      "id": "Q182",
+      "tier": "t4",
+      "cat": "biology",
+      "free": true,
+      "en": {
+        "q": "An aeration basin requires an Actual Oxygen Transfer Rate AOTR = 80 kg O₂/h at T = 25 °C (sea level) and operating DO C_L = 2.0 mg/L. Given α = 0.55, diffuser fouling factor F = 0.90, β = 0.95, field saturation C_s,25 = 8.26 mg/L, clean-water standard C_s,20 = 9.09 mg/L, and θ = 1.024, what clean-water SOTR must be specified?",
+        "opts": [
+          "80 kg O₂/h (no correction needed)",
+          "125 kg O₂/h (AOTR/SOTR = 0.64)",
+          "162 kg O₂/h (AOTR/SOTR = 0.495)",
+          "223 kg O₂/h (AOTR/SOTR = 0.358 — nearly 2.8× the actual field oxygen demand!)"
+        ],
+        "ans": 3,
+        "exp": "AOTR / SOTR = α · F · [(β · C_s,25 − C_L) / C_s,20] · θ^(T − 20) = 0.55 × 0.90 × [(0.95 × 8.26 − 2.0) / 9.09] × 1.024^5 = 0.495 × (5.847 / 9.09) × 1.1259 = 0.3585. Therefore SOTR = 80 / 0.3585 = 223.2 ≈ 223 kg O₂/h! (In submerged diffuser design, mid-depth submergence C_∞ replaces surface C_s using the exact same formula structure.)"
+      },
+      "vi": {
+        "q": "Một bể hiếu khí cần tốc độ truyền oxy thực tế AOTR = 80 kg O₂/h ở nhiệt độ T = 25 °C (mực nước biển) và DO vận hành C_L = 2,0 mg/L. Cho α = 0,55, hệ số bám bẩn đĩa khí F = 0,90, β = 0,95, nồng độ bão hòa C_s,25 = 8,26 mg/L, chuẩn nước sạch C_s,20 = 9,09 mg/L và θ = 1,024. Tốc độ truyền oxy tiêu chuẩn SOTR cần đặt hàng thiết kế là bao nhiêu?",
+        "opts": [
+          "80 kg O₂/h (không cần hiệu chỉnh)",
+          "125 kg O₂/h (AOTR/SOTR = 0,64)",
+          "162 kg O₂/h (AOTR/SOTR = 0,495)",
+          "223 kg O₂/h (AOTR/SOTR = 0,358 — gấp gần 2,8 lần nhu cầu oxy thực tế!)"
+        ],
+        "ans": 3,
+        "exp": "AOTR / SOTR = α · F · [(β · C_s,25 − C_L) / C_s,20] · θ^(T − 20) = 0,55 × 0,90 × [(0,95 × 8,26 − 2,0) / 9,09] × 1,024^5 = 0,495 × 0,6432 × 1,1259 = 0,3585. Suy ra SOTR = 80 / 0,3585 = 223,2 ≈ 223 kg O₂/h! Quên hệ số α, F hoặc chênh lệch bão hòa sẽ làm thiếu hụt công suất máy thổi khí gần 3 lần."
+      }
+    },
+    {
+      "id": "Q183",
+      "tier": "t4",
+      "cat": "hydraulics",
+      "free": true,
+      "en": {
+        "q": "A 1,200 m ductile-iron force main (Hazen-Williams C = 120) conveys Q = 0.15 m³/s. Using h_f = 10.67 · L · Q^1.852 / (C^1.852 · D^4.87), how much friction headloss is saved by upsizing from DN 300 (D = 0.30 m) to DN 400 (D = 0.40 m)?",
+        "opts": [
+          "Headloss drops 75.4%—from 18.9 m down to 4.7 m (saving 14.3 m of continuous pumping head thanks to the D^4.87 exponent!)",
+          "Headloss drops only 25%—from 18.9 m down to 14.2 m",
+          "Headloss drops 44%—from 18.9 m down to 10.6 m (proportional to D²)",
+          "Headloss stays nearly identical at 18.9 m because C = 120 is unchanged"
+        ],
+        "ans": 0,
+        "exp": "For D₁ = 0.30 m: h_f1 = 10.67 × 1,200 × (0.15^1.852) / (120^1.852 × 0.30^4.87) = 18.93 m. Because h_f ∝ 1 / D^4.87, upsizing 33% to D₂ = 0.40 m multiplies friction loss by (0.30 / 0.40)^4.87 = 0.2464 → h_f2 = 4.66 m! Saving 14.3 m of dynamic head dramatically cuts 20-year lifecycle pumping energy."
+      },
+      "vi": {
+        "q": "Tuyến ống áp lực gang dẻo dài 1.200 m (hệ số Hazen-Williams C = 120) dẫn lưu lượng Q = 0,15 m³/s. Theo công thức h_f = 10,67 · L · Q^1,852 / (C^1,852 · D^4,87), nâng cỡ ống từ DN 300 (0,30 m) lên DN 400 (0,40 m) giảm được bao nhiêu tổn thất cột áp ma sát?",
+        "opts": [
+          "Tổn thất giảm tới 75,4% — từ 18,9 m xuống còn 4,7 m (tiết kiệm 14,3 m cột áp bơm liên tục nhờ lũy thừa D^4,87!)",
+          "Tổn thất chỉ giảm 25% — từ 18,9 m xuống 14,2 m",
+          "Tổn thất giảm 44% — từ 18,9 m xuống 10,6 m (tỷ lệ theo D²)",
+          "Tổn thất gần như không đổi ở 18,9 m vì hệ số C = 120 giữ nguyên"
+        ],
+        "ans": 0,
+        "exp": "Với D₁ = 0,30 m: h_f1 = 10,67 × 1.200 × (0,15^1,852) / (120^1,852 × 0,30^4,87) = 18,93 m. Do h_f tỷ lệ nghịch D^4,87, nâng đường kính lên 0,40 m làm tổn thất còn (0,30/0,40)^4,87 = 0,2464 lần ⇒ h_f2 = 4,66 m, tiết kiệm 14,3 m cột áp và lượng điện bơm khổng lồ suốt vòng đời 20 năm."
+      }
+    },
+    {
+      "id": "Q184",
+      "tier": "t4",
+      "cat": "hydraulics",
+      "free": true,
+      "en": {
+        "q": "A circular concrete sanitary sewer with diameter D = 0.60 m and Manning's n = 0.013 is laid at slope S = 0.0025 m/m. Using Manning's equation V = (1/n) · R_h^(2/3) · S^(1/2), what are its full-pipe velocity (V_full), full discharge (Q_full), and velocity at exactly half-full depth (d/D = 0.50)?",
+        "opts": [
+          "V_full = 0.54 m/s, Q_full = 153 L/s, and V_half = 0.27 m/s",
+          "V_full = 2.17 m/s, Q_full = 614 L/s, and V_half = 1.54 m/s",
+          "V_full = 1.09 m/s, Q_full = 307 L/s (0.307 m³/s), and V_half = 1.09 m/s (identical to V_full because R_h = D/4 at both full and half-full!)",
+          "V_full = 1.09 m/s, Q_full = 307 L/s, and V_half = 0.54 m/s"
+        ],
+        "ans": 2,
+        "exp": "Hydraulic radius when full: R_h = A / P = (πD²/4) / (πD) = D / 4 = 0.60 / 4 = 0.150 m. V_full = (1 / 0.013) × (0.150^(2/3)) × (0.0025^0.5) = 76.923 × 0.2823 × 0.05 = 1.086 ≈ 1.09 m/s. Area A_full = π × 0.60² / 4 = 0.2827 m² → Q_full = 0.2827 × 1.086 = 0.307 m³/s (307 L/s). At half-full (d/D = 0.50), both A and P are halved so R_h = D/4 is unchanged → V_half = V_full = 1.09 m/s!"
+      },
+      "vi": {
+        "q": "Một tuyến cống thoát nước thải bê tông tròn đường kính D = 0,60 m, độ nhám Manning n = 0,013, đặt dốc S = 0,0025 m/m. Theo công thức Manning V = (1/n) · R_h^(2/3) · S^(1/2), vận tốc chảy đầy (V_full), lưu lượng chảy đầy (Q_full) và vận tốc khi chảy đúng nửa ống (d/D = 0,50) là bao nhiêu?",
+        "opts": [
+          "V_full = 0,54 m/s, Q_full = 153 L/s và V_half = 0,27 m/s",
+          "V_full = 2,17 m/s, Q_full = 614 L/s và V_half = 1,54 m/s",
+          "V_full = 1,09 m/s, Q_full = 307 L/s (0,307 m³/s) và V_half = 1,09 m/s (bằng đúng V_full vì bán kính thủy lực R_h = D/4 ở cả hai trạng thái!)",
+          "V_full = 1,09 m/s, Q_full = 307 L/s và V_half = 0,54 m/s"
+        ],
+        "ans": 2,
+        "exp": "Bán kính thủy lực khi chảy đầy: R_h = D / 4 = 0,60 / 4 = 0,150 m. V_full = (1 / 0,013) × 0,150^(2/3) × 0,0025^(1/2) = 76,923 × 0,2823 × 0,05 = 1,086 ≈ 1,09 m/s. Tiết diện A = π × 0,60² / 4 = 0,2827 m² ⇒ Q_full = 0,307 m³/s (307 L/s). Ở mực nửa ống (d/D = 0,50), cả A và chu vi ướt P đều giảm một nửa nên R_h không đổi ⇒ V_half = V_full = 1,09 m/s!"
+      }
+    },
+    {
+      "id": "Q185",
+      "tier": "t4",
+      "cat": "hydraulics",
+      "free": true,
+      "en": {
+        "q": "In a circular gravity sewer with constant Manning's n, dry-weather night flow drops to depth ratio d/D = 0.15 (where hydraulic elements give R_h / R_h,full = 0.372 and V / V_full = 0.517). What minimum V_full is required to still preserve the 0.60 m/s self-cleansing velocity at d/D = 0.15—and why does an egg-shaped sewer outperform a circular pipe here?",
+        "opts": [
+          "V_full ≥ 0.60 m/s; circular pipes have higher hydraulic radius at low flow than egg-shaped pipes",
+          "V_full ≥ 1.16 m/s (0.60 / 0.517); an egg-shaped invert concentrates low flow into a narrow radius, keeping R_h and velocity higher so grit does not deposit and turn septic!",
+          "V_full ≥ 0.31 m/s; shallow depth always speeds up gravity sewer flow",
+          "V_full ≥ 3.00 m/s; egg-shaped sewers are only used to reduce concrete cost"
+        ],
+        "ans": 1,
+        "exp": "At d/D = 0.15 in a circular pipe, V / V_full = (R_h / R_h,full)^(2/3) = 0.3715^(2/3) = 0.517 (carrying only 4.9% of Q_full!). To maintain V ≥ 0.60 m/s at night low flow, V_full must be at least 0.60 / 0.517 = 1.16 m/s (steep slope!). Egg-shaped (ovoid) profiles narrow at the invert so R_h = A/P stays significantly larger at 5–15% flow, sustaining self-cleansing velocity at flatter grades."
+      },
+      "vi": {
+        "q": "Trong cống tròn tự chảy có hệ số nhám n không đổi, dòng chảy thấp ban đêm mùa khô hạ xuống độ đầy d/D = 0,15 (tra bảng thủy lực có R_h / R_h,full = 0,372 và V / V_full = 0,517). Cần vận tốc chảy đầy V_full tối thiểu bao nhiêu để vẫn giữ vận tốc tự làm sạch 0,60 m/s ở d/D = 0,15 — và vì sao cống hình trứng vượt trội hơn cống tròn trong tình huống này?",
+        "opts": [
+          "V_full ≥ 0,60 m/s; cống tròn có bán kính thủy lực lớn hơn cống hình trứng ở lưu lượng nhỏ",
+          "V_full ≥ 1,16 m/s (0,60 / 0,517); đáy hình chữ V hẹp của cống trứng gom dòng chảy nhỏ dâng cao hơn, giữ R_h và vận tốc lớn hơn giúp không lắng cát và sinh khí H₂S!",
+          "V_full ≥ 0,31 m/s; mực nước càng nông thì dòng chảy càng nhanh",
+          "V_full ≥ 3,00 m/s; cống hình trứng chỉ dùng để giảm chi phí bê tông"
+        ],
+        "ans": 1,
+        "exp": "Ở độ đầy d/D = 0,15 của ống tròn, V / V_full = 0,3715^(2/3) = 0,517 (lưu lượng chỉ bằng 4,9% Q_full). Để vẫn giữ vận tốc tự làm sạch ≥ 0,60 m/s, cần V_full ≥ 0,60 / 0,517 = 1,16 m/s (phải đào dốc sâu!). Tiết diện hình trứng (ovoid) thu hẹp đáy giúp duy trì R_h = A/P cao hơn hẳn khi lưu lượng nhỏ, chống lắng cặn và ăn mòn H₂S ngay cả ở độ dốc thoải."
+      }
+    },
+    {
+      "id": "Q186",
+      "tier": "t4",
+      "cat": "hydraulics",
+      "free": true,
+      "en": {
+        "q": "A 1,800 m ductile-iron sewage force main (wave speed a = 950 m/s, normal static head H₀ = 35 m, flow velocity v = 1.8 m/s) suffers a sudden power trip and its swing check valve slams shut in T_v = 3.0 s. Comparing T_v to critical time T_c = 2L / a, what is the peak total pressure head (H₀ + ΔH) and will a PN16 (16 bar) pipe survive?",
+        "opts": [
+          "T_c = 1.89 s < T_v, so surge is mild (H_max = 65 m / 6.4 bar); PN16 pipe is safe",
+          "T_c = 3.79 s; ΔH = 17.4 m → H_max = 52.4 m (5.1 bar); PN16 pipe is safe",
+          "T_c = 0.95 s; Joukowsky does not apply to sewage pumps",
+          "T_v (3.0 s) < T_c (3.79 s), triggering FULL Joukowsky surge ΔH = 174.3 m → H_max = 209.3 m (~20.5 bar), bursting a PN16 pipe unless a surge bladder tank or slow-closing check valve is installed!"
+        ],
+        "ans": 3,
+        "exp": "Critical wave round-trip time T_c = 2L / a = (2 × 1,800) / 950 = 3.79 s. Because valve closure T_v = 3.0 s < T_c = 3.79 s, the closure is hydraulically 'rapid' and produces full Joukowsky surge: ΔH = a · Δv / g = (950 × 1.8) / 9.81 = 174.3 m! Peak total head H_max = 35 + 174.3 = 209.3 m (209.3 × 9.81 / 100 = 20.5 bar > 16 bar PN16 rating!). Mitigation: hydro-pneumatic surge vessel, damped non-slam check valve, or VFD coast-down flywheel."
+      },
+      "vi": {
+        "q": "Tuyến ống áp lực nước thải bằng gang dẻo dài 1.800 m (vận tốc sóng a = 950 m/s, cột áp tĩnh H₀ = 35 m, vận tốc dòng v = 1,8 m/s) gặp sự cố mất điện đột ngột làm van một chiều đóng sập trong T_v = 3,0 giây. So sánh T_v với thời gian tới hạn T_c = 2L / a, cột áp đỉnh tổng (H₀ + ΔH) là bao nhiêu và ống PN16 (16 bar) có chịu nổi không?",
+        "opts": [
+          "T_c = 1,89 s < T_v nên nước va nhẹ (H_max = 65 m / 6,4 bar); ống PN16 an toàn",
+          "T_c = 3,79 s; ΔH = 17,4 m ⇒ H_max = 52,4 m (5,1 bar); ống PN16 an toàn",
+          "T_c = 0,95 s; công thức Joukowsky không áp dụng cho bơm nước thải",
+          "T_v (3,0 s) < T_c (3,79 s) gây nước va Joukowsky TOÀN PHẦN ΔH = 174,3 m ⇒ H_max = 209,3 m (~20,5 bar), phá vỡ ống PN16 nếu không lắp bình tích áp chống nước va hoặc van một chiều đóng êm!"
+        ],
+        "ans": 3,
+        "exp": "Thời gian tới hạn T_c = 2L / a = (2 × 1.800) / 950 = 3,79 giây. Do van đóng trong 3,0 s < 3,79 s (đóng nhanh), áp suất nước va đạt cực đại Joukowsky: ΔH = a · Δv / g = (950 × 1,8) / 9,81 = 174,3 m! Tổng cột áp đỉnh = 35 + 174,3 = 209,3 m (~20,5 bar > 16 bar của ống PN16!). Cần lắp bình điều áp khí nén (surge vessel) hoặc van một chiều giảm chấn."
+      }
+    },
+    {
+      "id": "Q187",
+      "tier": "t4",
+      "cat": "hydraulics",
+      "free": true,
+      "en": {
+        "q": "A centrifugal pump with NPSHr = 5.5 m lifts hot 60 °C industrial effluent from an open sump with static suction lift Z_s = −2.0 m and suction friction h_f = 1.2 m. At 60 °C, water has γ = 9.65 kN/m³, atmospheric pressure head h_atm = 101.3 / 9.65 = 10.50 m, and vapor pressure head h_v = 19.9 / 9.65 = 2.06 m (vs. 0.24 m at 20 °C). What is NPSHa, and will the pump cavitate?",
+        "opts": [
+          "NPSHa = 9.24 m > 5.5 m — safely avoids cavitation",
+          "NPSHa = 7.06 m > 5.5 m — temperature has negligible impact on NPSHa",
+          "NPSHa = 5.24 m < 5.5 m — YES, it cavitates at 60 °C even though it ran safely at 20 °C (NPSHa = 6.91 m)!",
+          "NPSHa = 1.24 m — vapor pressure only matters above 100 °C"
+        ],
+        "ans": 2,
+        "exp": "NPSHa = h_atm + Z_s − h_f − h_v = 10.50 − 2.00 − 1.20 − 2.06 = 5.24 m! Because NPSHa (5.24 m) < NPSHr (5.50 m), water flashes to vapor bubbles in the impeller eye and cavitates violently. At 20 °C, h_v was only 0.24 m (NPSHa = 6.91 m, safe). Hot industrial/thermophilic sludge pumps should always use flooded suction (positive Z_s) or submersible mounting!"
+      },
+      "vi": {
+        "q": "Một bơm ly tâm có NPSHr = 5,5 m hút nước thải công nghiệp nóng 60 °C từ bể hở với chiều cao hút tĩnh Z_s = −2,0 m và tổn thất ống hút h_f = 1,2 m. Ở 60 °C, nước có γ = 9,65 kN/m³, cột áp khí quyển h_atm = 101,3 / 9,65 = 10,50 m và cột áp hơi bão hòa h_v = 19,9 / 9,65 = 2,06 m (so với chỉ 0,24 m ở 20 °C). Giá trị NPSHa là bao nhiêu và bơm có bị xâm thực không?",
+        "opts": [
+          "NPSHa = 9,24 m > 5,5 m — hoàn toàn không bị xâm thực",
+          "NPSHa = 7,06 m > 5,5 m — nhiệt độ hầu như không ảnh hưởng tới NPSHa",
+          "NPSHa = 5,24 m < 5,5 m — CÓ, bơm bị xâm thực nặng ở 60 °C dù ở 20 °C chạy hoàn toàn an toàn (NPSHa = 6,91 m)!",
+          "NPSHa = 1,24 m — áp suất hơi chỉ cần xét khi nước trên 100 °C"
+        ],
+        "ans": 2,
+        "exp": "NPSHa = h_atm + Z_s − h_f − h_v = 10,50 − 2,00 − 1,20 − 2,06 = 5,24 m < NPSHr (5,50 m) ⇒ nước sôi hóa hơi tại tâm cánh bơm gây xâm thực rỗ cánh! Ở 20 °C, h_v chỉ 0,24 m (NPSHa = 6,91 m nên an toàn). Bơm nước thải nóng hoặc bùn kỵ khí ưa nhiệt bắt buộc đặt hút ngập dương (Z_s > 0) hoặc dùng bơm chìm."
+      }
+    },
+    {
+      "id": "Q188",
+      "tier": "t4",
+      "cat": "standards",
+      "free": true,
+      "en": {
+        "q": "An underground rectangular concrete basin (outer footprint 12 m × 8 m) sits 4.5 m below design high groundwater table (γ_w = 9.81 kN/m³). When drained empty for maintenance, its structural dead weight is W = 3,800 kN. To satisfy ACI 350 buoyancy uplift Safety Factor FS ≥ 1.20, how much additional resisting downward force (e.g., perimeter toe-slab soil overburden or tension piles) is needed?",
+        "opts": [
+          "1,286 kN (F_b = 4,238 kN, current FS = 0.90 < 1.0 → would pop out of the ground without ballast/toe-slab overburden or piles!)",
+          "438 kN (only enough to reach FS = 1.00)",
+          "0 kN — empty concrete tanks never float because concrete is denser than water",
+          "5,086 kN — the entire buoyancy force must be added on top of W"
+        ],
+        "ans": 0,
+        "exp": "Hydrostatic uplift force F_b = V_displaced × γ_w = (12 × 8 × 4.5) × 9.81 = 432 × 9.81 = 4,237.9 kN. Initial FS = 3,800 / 4,237.9 = 0.90 (< 1.0 — tank floats!). For ACI 350 FS ≥ 1.20: W_req = 1.20 × 4,237.9 = 5,085.5 kN. Additional resisting force required = 5,085.5 − 3,800 = 1,285.5 ≈ 1,286 kN, economically achieved via an extended base toe-slab engaging saturated backfill weight, buoyant ballast concrete, tension micropiles, or pressure-relief flap valves."
+      },
+      "vi": {
+        "q": "Một bể bê tông ngầm hình chữ nhật (kích thước ngoài 12 m × 8 m) nằm ngập 4,5 m dưới mực nước ngầm thiết kế cao nhất (γ_w = 9,81 kN/m³). Khi tháo cạn để bảo trì, tổng trọng lượng bản thân kết cấu là W = 3.800 kN. Để đạt hệ số an toàn chống đẩy nổi FS ≥ 1,20 theo ACI 350, cần bổ sung tối thiểu bao nhiêu lực giữ chống nổi (nhờ mở rộng bản cánh đáy gánh đất đắp hoặc cọc chịu nhổ)?",
+        "opts": [
+          "1.286 kN (lực đẩy nổi F_b = 4.238 kN, FS hiện tại chỉ 0,90 < 1,0 ⇒ bể sẽ bị đẩy trồi khỏi mặt đất nếu không có cánh đáy giữ đất, đối trọng hoặc cọc nhổ!)",
+          "438 kN (chỉ cần đủ để đạt FS = 1,00)",
+          "0 kN — bể bê tông rỗng không bao giờ nổi vì bê tông nặng hơn nước",
+          "5.086 kN — phải cộng thêm toàn bộ lực đẩy nổi lên trên W"
+        ],
+        "ans": 0,
+        "exp": "Lực đẩy nổi thủy tĩnh F_b = (12 × 8 × 4,5) × 9,81 = 432 × 9,81 = 4.237,9 kN. Hiện tại FS = 3.800 / 4.237,9 = 0,90 (< 1,0, bể bị trồi!). Để đạt FS ≥ 1,20 (ACI 350): W_yc = 1,20 × 4.237,9 = 5.085,5 kN ⇒ lực chống nổi cần bổ sung = 5.085,5 − 3.800 = 1.285,5 ≈ 1.286 kN bằng bản cánh đáy mở rộng (toe-slab) giữ cột đất đắp bão hòa, tăng dày đáy hoặc cọc chịu nhổ."
+      }
+    },
+    {
+      "id": "Q189",
+      "tier": "t4",
+      "cat": "hydraulics",
+      "free": true,
+      "en": {
+        "q": "A Lamella inclined-plate clarifier contains N = 120 plates, each 1.2 m wide × 2.5 m long (3.0 m²), inclined at θ = 60° to the horizontal. Applying Hazen's surface-loading theory with effective horizontal projected area A_eff = N · A_p · cos θ and a design projected overflow rate SOR_proj = 1.2 m/h, what is the maximum design flow Q_max?",
+        "opts": [
+          "432 m³/h (using full unprojected plate area 360 m²)",
+          "216 m³/h (5,184 m³/d) based on A_eff = 180 m² — proving how stacked plates multiply settling area ~6–10× within a tiny tank footprint!",
+          "374 m³/h (using sin 60° = 0.866 instead of cos 60°)",
+          "90 m³/h (only the open tank plan area counts in Hazen theory)"
+        ],
+        "ans": 1,
+        "exp": "Under Hazen's discrete settling theory, removal depends on horizontal projected settling area, not tank depth. Each plate has area A_p = 1.2 × 2.5 = 3.0 m². At θ = 60° (needed for gravity sludge self-sliding), cos 60° = 0.50 → A_eff = 120 × 3.0 × 0.50 = 180.0 m². Maximum flow Q_max = A_eff × SOR_proj = 180.0 × 1.2 = 216.0 m³/h (5,184 m³/d)! (Using sin 60° is a classic FE/PE trig trap.)"
+      },
+      "vi": {
+        "q": "Một bể lắng tấm nghiêng Lamella gồm N = 120 tấm kích thước mỗi tấm rộng 1,2 m × dài 2,5 m (3,0 m²), đặt nghiêng góc θ = 60° so với phương ngang. Áp dụng lý thuyết lắng Hazen với diện tích chiếu ngang hữu hiệu A_eff = N · A_p · cos θ và tải trọng bề mặt thiết kế SOR_proj = 1,2 m/h, lưu lượng xử lý tối đa Q_max là bao nhiêu?",
+        "opts": [
+          "432 m³/h (tính theo diện tích bản tấm chưa chiếu 360 m²)",
+          "216 m³/h (5.184 m³/ngày) dựa trên A_eff = 180 m² — cho thấy xếp chồng tấm nghiêng nhân diện tích lắng lên ~6–10 lần trên diện tích đất rất nhỏ!",
+          "374 m³/h (dùng sin 60° = 0,866 thay vì cos 60°)",
+          "90 m³/h (chỉ tính diện tích mặt bằng bể theo lý thuyết Hazen)"
+        ],
+        "ans": 1,
+        "exp": "Theo lý thuyết Hazen, hiệu quả lắng phụ thuộc diện tích chiếu ngang chứ không phụ thuộc chiều sâu. Mỗi tấm có A_p = 1,2 × 2,5 = 3,0 m², góc nghiêng 60° (để bùn tự trượt) có cos 60° = 0,50 ⇒ A_eff = 120 × 3,0 × 0,50 = 180,0 m². Suy ra Q_max = 180,0 × 1,2 = 216,0 m³/h (5.184 m³/ngày). Dùng sin 60° là bẫy lượng giác kinh điển trong đề thi!"
+      }
+    },
+    {
+      "id": "Q190",
+      "tier": "t4",
+      "cat": "chemical",
+      "free": true,
+      "en": {
+        "q": "A textile-dyeing polishing plant uses Fenton's AOP (pH 3.0) to oxidize ΔCOD = 400 mg/L across Q = 500 m³/d (200 kg COD/d). Using practical design mass ratios H₂O₂ : ΔCOD = 1.5 : 1 and H₂O₂ : Fe²⁺ = 5 : 1, how much pure H₂O₂, Fe²⁺ catalyst, and dry Fe(OH)₃ chemical sludge (after lime neutralization to pH 7.5) are generated daily?",
+        "opts": [
+          "100 kg/d H₂O₂, 20 kg/d Fe²⁺, and 0 kg/d iron sludge (catalyst completely vanishes)",
+          "200 kg/d H₂O₂, 100 kg/d Fe²⁺, and 100 kg/d Fe(OH)₃ sludge",
+          "600 kg/d H₂O₂, 30 kg/d Fe²⁺, and 30 kg/d Fe(OH)₃ sludge",
+          "300 kg/d pure H₂O₂ (~857 kg/d of 35% commercial H₂O₂), 60 kg/d Fe²⁺, and ~115 kg/d dry Fe(OH)₃ chemical sludge!"
+        ],
+        "ans": 3,
+        "exp": "Step 1: Pure H₂O₂ = 200 kg COD/d × 1.5 = 300 kg/d (at 35% commercial strength: 300 / 0.35 = 857.1 kg/d). Step 2: Fe²⁺ catalyst = 300 / 5 = 60 kg/d. Step 3: Upon neutralizing from pH 3.0 to 7.5, Fe³⁺ precipitates as Fe(OH)₃ (MW 106.87 vs Fe 55.85 → factor 1.914): dry Fe(OH)₃ sludge = 60 × 1.914 = 114.8 ≈ 115 kg/d! Always budget this iron sludge in Fenton OPEX."
+      },
+      "vi": {
+        "q": "Hệ xử lý đánh bóng nước thải dệt nhuộm dùng oxy hóa bậc cao Fenton (pH 3,0) khử ΔCOD = 400 mg/L cho lưu lượng Q = 500 m³/ngày (200 kg COD/ngày). Với tỷ lệ khối lượng thực tế H₂O₂ : ΔCOD = 1,5 : 1 và H₂O₂ : Fe²⁺ = 5 : 1, lượng H₂O₂ nguyên chất, xúc tác Fe²⁺ và bùn hóa lý khô Fe(OH)₃ (sau khi trung hòa vôi lên pH 7,5) phát sinh mỗi ngày là bao nhiêu?",
+        "opts": [
+          "100 kg/ngày H₂O₂, 20 kg/ngày Fe²⁺ và 0 kg/ngày bùn sắt (xúc tác tự biến mất)",
+          "200 kg/ngày H₂O₂, 100 kg/ngày Fe²⁺ và 100 kg/ngày bùn Fe(OH)₃",
+          "600 kg/ngày H₂O₂, 30 kg/ngày Fe²⁺ và 30 kg/ngày bùn Fe(OH)₃",
+          "300 kg/ngày H₂O₂ nguyên chất (~857 kg/ngày dung dịch H₂O₂ 35%), 60 kg/ngày Fe²⁺ và ~115 kg/ngày bùn khô Fe(OH)₃!"
+        ],
+        "ans": 3,
+        "exp": "Bước 1: H₂O₂ nguyên chất = 200 × 1,5 = 300 kg/ngày (dung dịch thương phẩm 35%: 300 / 0,35 = 857,1 kg/ngày). Bước 2: Fe²⁺ = 300 / 5 = 60 kg/ngày. Bước 3: Khi nâng pH từ 3,0 lên 7,5, sắt kết tủa thành Fe(OH)₃ (M = 106,87 so với Fe = 55,85 ⇒ hệ số 1,914): bùn khô Fe(OH)₃ = 60 × 1,914 = 114,8 ≈ 115 kg/ngày! Đây là khoản chi phí thải bỏ bùn lớn nhất của Fenton."
+      }
+    },
+    {
+      "id": "Q191",
+      "tier": "t4",
+      "cat": "reuse",
+      "free": true,
+      "en": {
+        "q": "An industrial cooling tower evaporates E = 500 m³/d (drift negligible). By upgrading makeup polishing, the plant raises Cycles of Concentration from CoC = 3 to CoC = 6. Using blowdown B = E / (CoC − 1) and makeup M = E + B, how much makeup water is saved daily and by what percentage is blowdown reduced?",
+        "opts": [
+          "Saves 150 m³/d of makeup water (750 → 600 m³/d) and cuts blowdown discharge by 60% (250 → 100 m³/d)!",
+          "Saves 300 m³/d of makeup water and cuts blowdown by 90%",
+          "Saves 50 m³/d of makeup water and cuts blowdown by 25%",
+          "Makeup water stays fixed at 500 m³/d because evaporation E did not change"
+        ],
+        "ans": 0,
+        "exp": "At CoC = 3: B₃ = 500 / (3 − 1) = 250 m³/d → M₃ = 500 + 250 = 750 m³/d. At CoC = 6: B₆ = 500 / (6 − 1) = 100 m³/d → M₆ = 500 + 100 = 600 m³/d. Daily water savings = 750 − 600 = 150 m³/d, and blowdown drops from 250 to 100 m³/d (−60%!). Note the law of diminishing returns: pushing CoC from 6 to 10 saves only 44 m³/d while raising silica/corrosion risk sharply."
+      },
+      "vi": {
+        "q": "Một tháp giải nhiệt công nghiệp bốc hơi E = 500 m³/ngày (bỏ qua lượng bay sương). Nhờ nâng cấp xử lý nước cấp, nhà máy nâng số chu kỳ cô đặc từ CoC = 3 lên CoC = 6. Theo công thức xả đáy B = E / (CoC − 1) và nước cấp bổ sung M = E + B, nhà máy tiết kiệm được bao nhiêu nước cấp mỗi ngày và giảm bao nhiêu % lưu lượng xả đáy?",
+        "opts": [
+          "Tiết kiệm 150 m³/ngày nước cấp (750 → 600 m³/ngày) và cắt giảm 60% lưu lượng xả đáy (250 → 100 m³/ngày)!",
+          "Tiết kiệm 300 m³/ngày nước cấp và cắt giảm 90% xả đáy",
+          "Tiết kiệm 50 m³/ngày nước cấp và cắt giảm 25% xả đáy",
+          "Nước cấp giữ nguyên 500 m³/ngày vì lượng bốc hơi E không đổi"
+        ],
+        "ans": 0,
+        "exp": "Ở CoC = 3: B₃ = 500 / (3 − 1) = 250 m³/ngày ⇒ M₃ = 500 + 250 = 750 m³/ngày. Ở CoC = 6: B₆ = 500 / (6 − 1) = 100 m³/ngày ⇒ M₆ = 500 + 100 = 600 m³/ngày. Tiết kiệm nước cấp = 150 m³/ngày và giảm xả đáy (250 − 100)/250 = 60%! Lưu ý quy luật hiệu quả giảm dần: tăng tiếp từ CoC 6 lên 10 chỉ tiết kiệm thêm 44 m³/ngày nhưng tăng mạnh nguy cơ cáu cặn."
+      }
+    },
+    {
+      "id": "Q192",
+      "tier": "t4",
+      "cat": "hydraulics",
+      "free": true,
+      "en": {
+        "q": "During a plant Hydraulic Grade Line (HGL) backwater check at Peak Hourly Flow, the receiving river's 100-year flood elevation at the outfall is +4.20 m. Moving upstream, total headlosses are: outfall pipe + exit = 0.65 m, chlorine contact tank + weir = 0.55 m, secondary clarifier launder/weir free-fall + piping = 0.80 m, and aeration outlet weir + splitter box = 0.70 m. What minimum water surface elevation (WSEL) is required in the aeration basin?",
+        "opts": [
+          "+4.20 m (same as the river flood elevation)",
+          "+5.40 m (only pipe friction counts, not weir free-falls)",
+          "+6.90 m (summing every hydraulic loss and free-fall backwards upstream from the +4.20 m flood tailwater!)",
+          "+1.50 m (subtracting losses from the outfall elevation)"
+        ],
+        "ans": 2,
+        "exp": "HGL profiles for gravity WWTP trains MUST be computed upstream from the controlling tailwater flood elevation: WSEL_aeration = 4.20 + 0.65 + 0.55 + 0.80 + 0.70 = +6.90 m! If the aeration basin top wall is built too low, the 100-year river flood backs up, submerging secondary clarifier V-notch weirs and causing uneven flow split and solids washout."
+      },
+      "vi": {
+        "q": "Khi tính đường mặt nước (HGL) ngược dòng cho nhà máy xử lý nước thải ở Lưu lượng Giờ cao điểm, mực nước lũ chu kỳ 100 năm tại cửa xả sông là +4,20 m. Đi ngược về thượng lưu, các tổn thất gồm: ống xả + cửa ra = 0,65 m, bể khử trùng + máng tràn = 0,55 m, máng thu/bậc rơi tự do bể lắng thứ cấp + đường ống = 0,80 m, máng tràn bể hiếu khí + hố phân phối = 0,70 m. Cao trình mực nước tối thiểu (WSEL) cần thiết tại bể hiếu khí là bao nhiêu?",
+        "opts": [
+          "+4,20 m (ngang bằng mực lũ sông)",
+          "+5,40 m (chỉ cộng tổn thất ma sát ống, bỏ qua bậc rơi máng tràn)",
+          "+6,90 m (cộng dồn toàn bộ tổn thất thủy lực và độ rơi tự do đi ngược từ cao trình lũ hạ lưu +4,20 m!)",
+          "+1,50 m (lấy cao trình cửa xả trừ đi tổn thất)"
+        ],
+        "ans": 2,
+        "exp": "Đường mặt nước HGL cho dây chuyền tự chảy bắt buộc tính ngược từ mực nước kiểm soát hạ lưu lên thượng lưu: WSEL_hiếu_khí = 4,20 + 0,65 + 0,55 + 0,80 + 0,70 = +6,90 m! Nếu đặt cao trình bể thấp hơn, lũ 100 năm sẽ dâng ngược làm ngập chìm máng răng cưa bể lắng thứ cấp và phá vỡ phân phối dòng."
+      }
+    },
+    {
+      "id": "Q193",
+      "tier": "t4",
+      "cat": "hydraulics",
+      "free": true,
+      "en": {
+        "q": "A centrifugal sewage lift pump operates at TDH = 25 m (20 m STATIC elevation lift + only 5 m friction head) with a 100%-speed shutoff head of 30 m. An engineer slows its VFD to 70% speed expecting cubic Affinity Law power savings (0.70³ = 34.3%). What actually happens?",
+        "opts": [
+          "Power cleanly drops to 34.3% while flow holds at 70%",
+          "Efficiency rises to 100% because static lift disappears at lower speed",
+          "Static head also scales down as N² to 9.8 m, so flow stays normal",
+          "Pump shutoff head plunges as N² (30 × 0.70² = 14.7 m < 20 m static lift!), causing ZERO flow (dead-heading/churning) and overheating—the cubic law only holds for friction-dominated systems!"
+        ],
+        "ans": 3,
+        "exp": "The cubic Affinity Law (P ∝ N³) applies ONLY when system head is almost 100% friction (e.g., blowers or closed chilled-water loops). Because gravity static lift (20 m) NEVER decreases with speed while pump head collapses as N² (0.70² = 0.49 → max head 14.7 m < 20 m), the pump dead-heads against the check valve with zero flow, churning fluid into heat! Always plot the shifted pump curve against the true static + friction system curve."
+      },
+      "vi": {
+        "q": "Một bơm ly tâm nâng nước thải làm việc ở cột áp TDH = 25 m (gồm 20 m cột áp TĨNH hình học và chỉ 5 m tổn thất ma sát), cột áp đóng van ở 100% tốc độ là 30 m. Một kỹ sư giảm tần số biến tần VFD xuống 70% tốc độ với kỳ vọng công suất giảm theo luật lập phương (0,70³ = 34,3%). Chuyện gì thực sự xảy ra?",
+        "opts": [
+          "Công suất giảm đẹp về đúng 34,3% trong khi lưu lượng giữ ở 70%",
+          "Hiệu suất bơm tăng lên 100% vì cột áp tĩnh biến mất khi chạy chậm",
+          "Cột áp tĩnh cũng tự giảm theo N² xuống 9,8 m nên bơm vẫn đẩy bình thường",
+          "Cột áp cực đại của bơm sụt theo N² (30 × 0,70² = 14,7 m < 20 m cột áp tĩnh!) khiến lưu lượng về KHÔNG (bơm quay tù đóng van) và quá nhiệt — luật lập phương chỉ đúng với hệ thống ma sát chiếm ưu thế!"
+        ],
+        "ans": 3,
+        "exp": "Luật đồng dạng lập phương (P ∝ N³) chỉ đúng khi tổn thất hệ thống chủ yếu là ma sát (như quạt gió hoặc vòng tuần hoàn kín). Cột áp tĩnh do trọng lực (20 m) KHÔNG BAO GIỜ giảm theo tốc độ bơm, trong khi cột áp bơm tụt theo N² (còn 14,7 m < 20 m), làm bơm không thắng nổi van một chiều (chạy cụt dòng gây nóng nước). Luôn phải vẽ giao điểm đường đặc tính bơm ở tốc độ mới với đường đặc tính hệ thống!"
+      }
+    },
+    {
+      "id": "Q194",
+      "tier": "t4",
+      "cat": "pretreat",
+      "free": true,
+      "en": {
+        "q": "A 1,200 m³ industrial equalization (EQ) basin uses coarse-bubble diffused air for solids suspension and odor control. Using Metcalf & Eddy's standard coarse-air mixing rate of 0.015 m³ air / (m³ basin volume · min), what total blower airflow is required—and why are coarse-bubble diffusers specified over fine-bubble discs in raw EQ basins?",
+        "opts": [
+          "1.8 m³/min (108 m³/h); fine-bubble discs are actually better in raw EQ basins",
+          "18.0 m³/min (1,080 m³/h); coarse-bubble diffusers resist ragging, FOG fouling, and grit clogging in unclarified raw sewage while delivering vigorous mixing roll!",
+          "180 m³/min (10,800 m³/h); coarse bubbles strip 100% of COD into the air",
+          "9.0 m³/min (540 m³/h); mixing is only needed when the basin is completely empty"
+        ],
+        "ans": 1,
+        "exp": "Mixing air requirement Q_air = 1,200 m³ × 0.015 m³/(m³·min) = 18.0 m³/min = 18.0 × 60 = 1,080 m³/h (typically 10–15 L/m³·min for municipal/industrial EQ basins). Coarse-bubble stainless/PVC spargers are chosen over EPDM fine-bubble membranes in raw EQ basins because raw wastewater carries fats, grit, and fibers that quickly foul fine pores, and EQ prioritizes mixing scour over high oxygen transfer efficiency."
+      },
+      "vi": {
+        "q": "Một bể điều hòa công nghiệp (EQ) dung tích 1.200 m³ dùng hệ sục khí bọt thô để khuấy trộn chống lắng cặn và ngăn mùi hôi. Theo định mức khuấy trộn khí bọt thô tiêu chuẩn của Metcalf & Eddy là 0,015 m³ khí / (m³ bể · phút), tổng lưu lượng khí cấp cần thiết là bao nhiêu — và vì sao ưu tiên ống bọt thô thay vì đĩa bọt mịn trong bể điều hòa nước thô?",
+        "opts": [
+          "1,8 m³/phút (108 m³/h); thực ra đĩa bọt mịn tốt hơn trong bể điều hòa nước thô",
+          "18,0 m³/phút (1.080 m³/h); ống bọt thô chống tắc rác sợi, dầu mỡ và cát trong nước thải chưa lắng trong khi tạo dòng cuộn khuấy trộn mạnh!",
+          "180 m³/phút (10.800 m³/h); bọt thô thổi bay 100% COD ra không khí",
+          "9,0 m³/phút (540 m³/h); chỉ cần sục khí khi bể điều hòa đã cạn nước"
+        ],
+        "ans": 1,
+        "exp": "Lưu lượng khí khuấy trộn Q_khí = 1.200 m³ × 0,015 m³/(m³·phút) = 18,0 m³/phút = 1.080 m³/h (định mức chuẩn 10–15 L/m³·phút). Bể điều hòa tiếp nhận nước thải thô nhiều dầu mỡ, cát và sợi rác nên ống bọt thô không bị nghẹt màng EPDM như đĩa bọt mịn, ưu tiên độ bền và lực cuộn chống lắng."
+      }
+    },
+    {
+      "id": "Q195",
+      "tier": "t4",
+      "cat": "reuse",
+      "free": true,
+      "en": {
+        "q": "Filtered secondary effluent exhibits a 254 nm spectrophotometer absorbance of A₂₅₄ = 0.187 cm⁻¹ (1 cm cuvette). Using the Beer-Lambert law UVT(%) = 10^(−A₂₅₄) × 100, what is its UV Transmittance (UVT%), and what UV dose (D = I_avg · t) is delivered in a reactor with average intensity I_avg = 12.0 mW/cm² and contact time t = 4.5 s?",
+        "opts": [
+          "UVT = 65.0% and delivered UV dose = 54.0 mJ/cm² (exceeding typical 30–40 mJ/cm² secondary discharge targets, though below California Title 22's 100 mJ/cm² media-filter reuse standard!)",
+          "UVT = 81.3% and delivered UV dose = 2.67 mJ/cm²",
+          "UVT = 18.7% and delivered UV dose = 54.0 mJ/cm²",
+          "UVT = 65.0% and delivered UV dose = 165 mJ/cm²"
+        ],
+        "ans": 0,
+        "exp": "Beer-Lambert law: UVT = 10^(−0.187) × 100 = 0.6501 × 100 = 65.0%. Delivered UV fluence (dose): D = I_avg × t = 12.0 mW/cm² × 4.5 s = 54.0 mJ/cm² (since 1 mW·s = 1 mJ). Note that Title 22 unrestricted reuse requires 100 mJ/cm² for granular-media filtrate (≥ 55% UVT) or 80 mJ/cm² for MF/UF filtrate (≥ 65% UVT), so lamp intensity or contact time would need scaling up for Title 22 reuse."
+      },
+      "vi": {
+        "q": "Nước thải sau xử lý bậc hai lọc tinh có độ hấp thụ quang phổ ở bước sóng 254 nm là A₂₅₄ = 0,187 cm⁻¹ (cuvet 1 cm). Theo định luật Beer-Lambert UVT(%) = 10^(−A₂₅₄) × 100, độ truyền quang UVT% là bao nhiêu và liều bức xạ UV (D = I_avg · t) nhận được trong máng UV có cường độ trung bình I_avg = 12,0 mW/cm² và thời gian tiếp xúc t = 4,5 giây là bao nhiêu?",
+        "opts": [
+          "UVT = 65,0% và liều UV = 54,0 mJ/cm² (vượt yêu cầu khử trùng xả thải bậc hai 30–40 mJ/cm², nhưng chưa đạt chuẩn tái sử dụng lọc vật liệu hạt 100 mJ/cm² của California Title 22!)",
+          "UVT = 81,3% và liều UV = 2,67 mJ/cm²",
+          "UVT = 18,7% và liều UV = 54,0 mJ/cm²",
+          "UVT = 65,0% và liều UV = 165 mJ/cm²"
+        ],
+        "ans": 0,
+        "exp": "Định luật Beer-Lambert: UVT = 10^(−0,187) × 100 = 65,0%. Liều UV: D = I_avg × t = 12,0 mW/cm² × 4,5 s = 54,0 mJ/cm² (vì 1 mW·s = 1 mJ). Mức này đủ khử trùng xả thải tiêu chuẩn (30–40 mJ/cm²), nhưng nếu tái sử dụng theo Title 22 cần 80 mJ/cm² (sau màng UF) hoặc 100 mJ/cm² (sau lọc cát)."
+      }
+    },
+    {
+      "id": "Q196",
+      "tier": "t4",
+      "cat": "biology",
+      "free": true,
+      "en": {
+        "q": "An activated sludge plant treats Q = 5,000 m³/d, removing ΔBOD₅ = 220 mg/L (1,100 kg BOD₅/d). Given true biomass yield Y = 0.60 kg VSS/kg BOD₅, endogenous decay k_d = 0.06 d⁻¹, and design SRT = 10 days, what are the Observed Yield Y_obs = Y / (1 + k_d · SRT) and net biological VSS produced daily (P_x,VSS)?",
+        "opts": [
+          "Y_obs = 0.600 kg VSS/kg BOD₅ and P_x,VSS = 660 kg VSS/d",
+          "Y_obs = 0.250 kg VSS/kg BOD₅ and P_x,VSS = 275 kg VSS/d",
+          "Y_obs = 0.375 kg VSS/kg BOD₅ and P_x,VSS = 412.5 kg VSS/d (~516 kg TSS/d at 80% VSS/TSS)",
+          "Y_obs = 0.960 kg VSS/kg BOD₅ and P_x,VSS = 1,056 kg VSS/d"
+        ],
+        "ans": 2,
+        "exp": "Observed Yield Y_obs = Y / (1 + k_d · SRT) = 0.60 / (1 + 0.06 × 10) = 0.60 / 1.60 = 0.375 kg VSS/kg BOD₅ removed. Daily biological VSS produced P_x,VSS = 1,100 × 0.375 = 412.5 kg VSS/d (converting at VSS/TSS = 0.80 yields 412.5 / 0.80 = 515.6 kg TSS/d of biological sludge, plus any unbiodegradable influent nbVSS/inert TSS)."
+      },
+      "vi": {
+        "q": "Một nhà máy bùn hoạt tính xử lý Q = 5.000 m³/ngày, khử được ΔBOD₅ = 220 mg/L (1.100 kg BOD₅/ngày). Cho hệ số sinh trưởng thực Y = 0,60 kg VSS/kg BOD₅, hệ số phân hủy nội bào k_d = 0,06 ngày⁻¹ và tuổi bùn thiết kế SRT = 10 ngày. Hệ số sinh bùn quan sát Y_obs = Y / (1 + k_d · SRT) và lượng bùn sinh học VSS phát sinh ròng mỗi ngày (P_x,VSS) là bao nhiêu?",
+        "opts": [
+          "Y_obs = 0,600 kg VSS/kg BOD₅ và P_x,VSS = 660 kg VSS/ngày",
+          "Y_obs = 0,250 kg VSS/kg BOD₅ và P_x,VSS = 275 kg VSS/ngày",
+          "Y_obs = 0,375 kg VSS/kg BOD₅ và P_x,VSS = 412,5 kg VSS/ngày (~516 kg TSS/ngày ở tỷ lệ VSS/TSS = 80%)",
+          "Y_obs = 0,960 kg VSS/kg BOD₅ và P_x,VSS = 1.056 kg VSS/ngày"
+        ],
+        "ans": 2,
+        "exp": "Hệ số sinh bùn quan sát Y_obs = 0,60 / (1 + 0,06 × 10) = 0,60 / 1,60 = 0,375 kg VSS/kg BOD₅ khử. Lượng VSS sinh học mới = 1.100 × 0,375 = 412,5 kg VSS/ngày (chia 0,80 cho ra ~515,6 kg TSS/ngày bùn sinh học, chưa cộng cặn trơ không phân hủy từ đầu vào). Tuổi bùn càng dài, phân hủy nội bào càng lớn nên lượng bùn dư càng giảm."
+      }
+    },
+    {
+      "id": "Q197",
+      "tier": "t4",
+      "cat": "hydraulics",
+      "free": true,
+      "en": {
+        "q": "A circular secondary clarifier (surface area A = 400 m²) receives influent flow Q = 6,000 m³/d plus Return Activated Sludge RAS = 50% Q (Q_r = 3,000 m³/d) at aeration MLSS = 3,600 mg/L (3.6 kg/m³). What is its true Solids Loading Rate SLR = (Q + Q_r) · MLSS / A?",
+        "opts": [
+          "81.0 kg TSS/m²·d (3.38 kg/m²·h) — safely within typical 100–140 kg/m²·d average design limits; always include Q_r in the numerator!",
+          "54.0 kg TSS/m²·d (forgetting Q_r in the solids flux balance)",
+          "27.0 kg TSS/m²·d (using only Q_r)",
+          "162.0 kg TSS/m²·d — severely overloaded"
+        ],
+        "ans": 0,
+        "exp": "Unlike hydraulic Surface Overflow Rate (SOR = Q / A, which uses only effluent flow Q), every drop of BOTH Q and Q_r enters the clarifier center feedwell carrying MLSS down into the thickening zone! Thus SLR = (Q + Q_r) × MLSS / A = (6,000 + 3,000) × 3.6 / 400 = 32,400 / 400 = 81.0 kg TSS/m²·d (3.38 kg/m²·h). Omitting Q_r underestimates clarifier solids flux by 33%!"
+      },
+      "vi": {
+        "q": "Một bể lắng thứ cấp hình tròn (diện tích bề mặt A = 400 m²) tiếp nhận lưu lượng đầu vào Q = 6.000 m³/ngày cộng thêm bùn tuần hoàn RAS = 50% Q (Q_r = 3.000 m³/ngày) với nồng độ MLSS = 3.600 mg/L (3,6 kg/m³). Tải lượng chất rắn thực SLR = (Q + Q_r) · MLSS / A là bao nhiêu?",
+        "opts": [
+          "81,0 kg TSS/m²·ngày (3,38 kg/m²·h) — an toàn dưới giới hạn trung bình 100–140 kg/m²·ngày; luôn phải cộng Q_r trên tử số!",
+          "54,0 kg TSS/m²·ngày (bỏ quên Q_r trong cân bằng thông lượng bùn)",
+          "27,0 kg TSS/m²·ngày (chỉ tính riêng Q_r)",
+          "162,0 kg TSS/m²·ngày — quá tải nghiêm trọng"
+        ],
+        "ans": 0,
+        "exp": "Khác với tải trọng thủy lực SOR = Q / A (chỉ tính nước tràn ra), toàn bộ cả Q và Q_r đều đi qua ống trung tâm mang theo bùn MLSS xuống vùng nén bùn! Do đó SLR = (6.000 + 3.000) × 3,6 / 400 = 32.400 / 400 = 81,0 kg TSS/m²·ngày (3,38 kg/m²·h). Quên cộng Q_r là lỗi phổ biến nhất khiến tính thiếu tải bùn tới 33%!"
+      }
+    },
+    {
+      "id": "Q198",
+      "tier": "t4",
+      "cat": "chemical",
+      "free": true,
+      "en": {
+        "q": "A serpentine chlorine contact basin has a theoretical hydraulic detention time T = V/Q = 40 minutes at peak flow, a tracer-verified hydraulic baffling factor BF = T₁₀ / T = 0.65 (superior baffling), and an outlet free chlorine residual C = 1.5 mg/L. What is the regulatory effective disinfection CT value (CT = C × T₁₀)?",
+        "opts": [
+          "60.0 mg·min/L (using theoretical detention time T = 40 min)",
+          "26.0 mg·min/L (forgetting to multiply by C)",
+          "92.3 mg·min/L (dividing by BF instead of multiplying)",
+          "39.0 mg·min/L (using T₁₀ = 26.0 min — vs. only 6.0 mg·min/L in an unbaffled short-circuiting tank with BF = 0.10!)"
+        ],
+        "ans": 3,
+        "exp": "Disinfection credit is governed by T₁₀ (the time for the fastest 10% of tracer fluid to exit), NOT average V/Q! T₁₀ = T × BF = 40 × 0.65 = 26.0 min → Effective CT = C × T₁₀ = 1.5 × 26.0 = 39.0 mg·min/L. Adding serpentine baffle walls (L:W ≥ 40:1) lifts BF from 0.10 (unbaffled) to 0.65–0.70, boosting disinfection credit 6.5× with zero extra concrete volume!"
+      },
+      "vi": {
+        "q": "Một bể tiếp xúc khử trùng clo có vách ngăn zích-zắc đạt thời gian lưu lý thuyết T = V/Q = 40 phút ở lưu lượng đỉnh, hệ số vách ngăn kiểm chứng bằng chất đánh dấu BF = T₁₀ / T = 0,65 và clo dư tự do đầu ra C = 1,5 mg/L. Giá trị CT khử trùng hiệu dụng theo quy chuẩn (CT = C × T₁₀) là bao nhiêu?",
+        "opts": [
+          "60,0 mg·phút/L (dùng nhầm thời gian lưu lý thuyết T = 40 phút)",
+          "26,0 mg·phút/L (quên nhân với nồng độ C)",
+          "92,3 mg·phút/L (chia cho BF thay vì nhân)",
+          "39,0 mg·phút/L (với T₁₀ = 26,0 phút — so với chỉ 6,0 mg·phút/L ở bể không vách ngăn bị chảy tắt có BF = 0,10!)"
+        ],
+        "ans": 3,
+        "exp": "Hiệu quả khử trùng theo quy chuẩn tính theo T₁₀ (thời gian 10% dòng chảy nhanh nhất thoát ra), KHÔNG dùng V/Q trung bình! T₁₀ = 40 × 0,65 = 26,0 phút ⇒ CT hiệu dụng = 1,5 × 26,0 = 39,0 mg·phút/L. Bố trí vách hướng dòng dài (L:W ≥ 40:1) nâng BF từ 0,10 lên 0,65–0,70 giúp tăng hiệu lực khử trùng gấp 6,5 lần mà không cần mở rộng thể tích bể."
+      }
+    },
+    {
+      "id": "Q199",
+      "tier": "t4",
+      "cat": "sludge",
+      "free": true,
+      "en": {
+        "q": "A municipal WWTP produces 3,000 kg VS/d in thickened combined sludge at 5.0% TS (50 kg TS/m³) and 75% VS/TS (37.5 kg VS/m³ → Q_sludge = 80 m³/d). For a high-rate mesophilic anaerobic digester (35 °C) constrained by BOTH SRT ≥ 20 days AND Volatile Solids Loading Rate VSLR ≤ 2.5 kg VS/m³·d, what minimum active digester volume governs?",
+        "opts": [
+          "1,200 m³ (VSLR governs)",
+          "1,600 m³ (SRT governs: 80 m³/d × 20 d = 1,600 m³ > VSLR's 1,200 m³ — pre-thickening sludge to 7% TS would cut this hydraulic volume!)",
+          "2,800 m³ (sum of both volumes)",
+          "800 m³ (average of Q_sludge and VSLR)"
+        ],
+        "ans": 1,
+        "exp": "Dual-constraint digester sizing check: (1) Hydraulic SRT constraint: V_SRT = Q_sludge × SRT = 80 m³/d × 20 d = 1,600 m³ (giving actual VSLR = 3,000 / 1,600 = 1.88 kg VS/m³·d ≤ 2.5). (2) Organic VSLR constraint: V_VSLR = 3,000 / 2.5 = 1,200 m³ (which would give SRT = 15 d < 20 d!). Therefore, the larger volume V = 1,600 m³ (SRT) governs. Note: thickening feed from 5% to 7% TS cuts Q_sludge to 57.1 m³/d, slashing digester tank concrete & heating cost by ~25%!"
+      },
+      "vi": {
+        "q": "Một nhà máy xử lý nước thải đô thị phát sinh 3.000 kg VS/ngày trong bùn hỗn hợp sau cô đặc ở nồng độ 5,0% TS (50 kg TS/m³) và 75% VS/TS (37,5 kg VS/m³ ⇒ Q_bùn = 80 m³/ngày). Khi thiết kế bể phân hủy kỵ khí ưa ấm cao tải (35 °C) thỏa mãn ĐỒNG THỜI tuổi bùn SRT ≥ 20 ngày VÀ tải hữu cơ VSLR ≤ 2,5 kg VS/m³·ngày, thể tích hữu ích tối thiểu nào quyết định thiết kế?",
+        "opts": [
+          "1.200 m³ (VSLR quyết định)",
+          "1.600 m³ (SRT quyết định: 80 m³/ngày × 20 ngày = 1.600 m³ > 1.200 m³ của VSLR — cô đặc bùn lên 7% TS sẽ giúp giảm mạnh thể tích bể!)",
+          "2.800 m³ (cộng tổng hai thể tích)",
+          "800 m³ (trung bình của Q_bùn và VSLR)"
+        ],
+        "ans": 1,
+        "exp": "Kiểm tra đồng thời 2 ràng buộc: (1) Theo SRT: V_SRT = 80 × 20 = 1.600 m³ (khi đó VSLR thực = 3.000 / 1.600 = 1,88 ≤ 2,5 kg VS/m³·ngày). (2) Theo VSLR: V_VSLR = 3.000 / 2,5 = 1.200 m³ (nhưng SRT chỉ đạt 15 ngày < 20 ngày!). Do đó lấy giá trị lớn hơn V = 1.600 m³ (SRT chi phối). Cô đặc bùn đầu vào từ 5% lên 7% TS giúp giảm Q_bùn còn 57,1 m³/ngày, tiết kiệm ~25% chi phí xây bể và gia nhiệt!"
+      }
+    },
+    {
+      "id": "Q200",
+      "tier": "t4",
+      "cat": "loading",
+      "free": true,
+      "en": {
+        "q": "A WWTP discharges Q_w = 0.20 m³/s (ultimate BOD_u = 25.0 mg/L, DO = 4.0 mg/L) into a river flowing at Q_r = 1.80 m³/s (BOD_u = 3.0 mg/L, DO = 8.5 mg/L). Immediately after complete mixing at the outfall (x = 0), what are the initial mixed river DO₀ and BOD₀—and where does the Streeter-Phelps minimum oxygen sag (DO_min) occur?",
+        "opts": [
+          "DO₀ = 6.25 mg/L and BOD₀ = 14.0 mg/L; DO_min occurs right at the outfall pipe (x = 0)",
+          "DO₀ = 4.00 mg/L and BOD₀ = 25.0 mg/L; DO drops continuously to zero forever",
+          "DO₀ = 8.05 mg/L and BOD₀ = 5.20 mg/L; DO_min occurs hours downstream at the critical travel time t_c where deoxygenation rate equals atmospheric reaeration rate (k_d · L_t = k_r · D_c)!",
+          "DO₀ = 8.50 mg/L and BOD₀ = 3.00 mg/L; river dilution eliminates all downstream oxygen sag"
+        ],
+        "ans": 2,
+        "exp": "Complete-mix mass balance (Q_total = 0.20 + 1.80 = 2.00 m³/s): DO₀ = (0.20 × 4.0 + 1.80 × 8.5) / 2.00 = (0.80 + 15.30) / 2.00 = 8.05 mg/L. BOD₀ = (0.20 × 25.0 + 1.80 × 3.0) / 2.00 = (5.00 + 5.40) / 2.00 = 5.20 mg/L. Downstream, microbial decay (plus NBOD = 4.57 × TKN if un-nitrified!) consumes O₂ faster than surface reaeration until the critical sag point t_c where dD/dt = 0 (k_d · L_t = k_r · D_c), after which the river recovers."
+      },
+      "vi": {
+        "q": "Một nhà máy xử lý nước thải xả Q_w = 0,20 m³/s (BOD_u = 25,0 mg/L, DO = 4,0 mg/L) vào con sông có lưu lượng Q_r = 1,80 m³/s (BOD_u = 3,0 mg/L, DO = 8,5 mg/L). Ngay sau khi xáo trộn hoàn toàn tại cửa xả (x = 0), nồng độ DO₀ và BOD₀ hỗn hợp là bao nhiêu — và điểm võng oxy cực tiểu (DO_min) theo mô hình Streeter-Phelps xuất hiện ở đâu?",
+        "opts": [
+          "DO₀ = 6,25 mg/L và BOD₀ = 14,0 mg/L; DO_min xuất hiện ngay tại miệng ống xả (x = 0)",
+          "DO₀ = 4,00 mg/L và BOD₀ = 25,0 mg/L; DO giảm mãi xuống 0 không phục hồi",
+          "DO₀ = 8,05 mg/L và BOD₀ = 5,20 mg/L; DO_min xuất hiện cách nhiều giờ về phía hạ lưu tại thời điểm tới hạn t_c nơi tốc độ tiêu thụ oxy cân bằng với tốc độ tái nạp khí từ khí quyển (k_d · L_t = k_r · D_c)!",
+          "DO₀ = 8,50 mg/L và BOD₀ = 3,00 mg/L; pha loãng sông xóa bỏ hoàn toàn hiện tượng võng oxy"
+        ],
+        "ans": 2,
+        "exp": "Cân bằng khối lượng xáo trộn hoàn toàn (Q_tổng = 2,00 m³/s): DO₀ = (0,20 × 4,0 + 1,80 × 8,5) / 2,00 = 16,10 / 2,00 = 8,05 mg/L. BOD₀ = (0,20 × 25,0 + 1,80 × 3,0) / 2,00 = 10,40 / 2,00 = 5,20 mg/L. Xuôi dòng, vi sinh tiêu thụ oxy để phân hủy BOD (và NBOD = 4,57 × TKN nếu chưa nitrat hóa!) nhanh hơn tốc độ thoáng khí mặt nước cho đến điểm võng tới hạn t_c (dD/dt = 0), sau đó sông mới dần tự làm sạch."
+      }
     }
   ]
 };

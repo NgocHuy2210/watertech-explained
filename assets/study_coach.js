@@ -104,7 +104,7 @@
       filterDue: (n) => `⏰ Đến hạn (${n})`,
       filterWeak: (n) => `🔴 Hay nhầm (${n})`,
       filterAll: (n) => `📚 Tất cả (${n})`,
-      loadOfflineDeckBtn: "⚡ Mở ngay 36 Thẻ SRS Cốt Lõi (100% Offline)",
+      loadOfflineDeckBtn: "⚡ Mở ngay 60 Thẻ SRS Cốt Lõi (100% Offline)",
       masteryQuizBtn: "🎯 Kiểm tra chốt chặng",
       addCardBtn: "➕ Thêm thẻ thủ công",
       listToggleBtn: "📋 Danh sách thẻ",
@@ -190,7 +190,7 @@
       filterDue: (n) => `⏰ Due Today (${n})`,
       filterWeak: (n) => `🔴 Weak (${n})`,
       filterAll: (n) => `📚 All Cards (${n})`,
-      loadOfflineDeckBtn: "⚡ Load Built-in 36-Card Core SRS Deck (Offline)",
+      loadOfflineDeckBtn: "⚡ Load Built-in 60-Card Core SRS Deck (Offline)",
       masteryQuizBtn: "🎯 Mastery Check Quiz",
       addCardBtn: "➕ Add Custom Card",
       listToggleBtn: "📋 Card List",
@@ -276,7 +276,7 @@
       filterDue: (n) => `⏰ المستحق اليوم (${n})`,
       filterWeak: (n) => `🔴 صعبة (${n})`,
       filterAll: (n) => `📚 كل البطاقات (${n})`,
-      loadOfflineDeckBtn: "⚡ تحميل 36 بطاقة SRS أساسية (100% أوفلاين)",
+      loadOfflineDeckBtn: "⚡ تحميل 60 بطاقة SRS أساسية (100% أوفلاين)",
       masteryQuizBtn: "🎯 اختبار إتقان المجموعة",
       addCardBtn: "➕ إضافة بطاقة يدوية",
       listToggleBtn: "📋 قائمة البطاقات",
@@ -362,7 +362,7 @@
       filterDue: (n) => `⏰ Hoy (${n})`,
       filterWeak: (n) => `🔴 Difíciles (${n})`,
       filterAll: (n) => `📚 Todas (${n})`,
-      loadOfflineDeckBtn: "⚡ Cargar Mazo SRS de 36 Tarjetas Clave (Offline)",
+      loadOfflineDeckBtn: "⚡ Cargar Mazo SRS de 60 Tarjetas Clave (Offline)",
       masteryQuizBtn: "🎯 Prueba de dominio",
       addCardBtn: "➕ Tarjeta manual",
       listToggleBtn: "📋 Lista",
@@ -448,7 +448,7 @@
       filterDue: (n) => `⏰ 本日分 (${n})`,
       filterWeak: (n) => `🔴 要復習 (${n})`,
       filterAll: (n) => `📚 すべて (${n})`,
-      loadOfflineDeckBtn: "⚡ 厳選36枚コアSRSデッキを開く（オフライン）",
+      loadOfflineDeckBtn: "⚡ 厳選60枚コアSRSデッキを開く（オフライン）",
       masteryQuizBtn: "🎯 定着チェックテスト",
       addCardBtn: "➕ カード追加",
       listToggleBtn: "📋 一覧",
@@ -534,7 +534,7 @@
       filterDue: (n) => `⏰ 今日到期 (${n})`,
       filterWeak: (n) => `🔴 易错 (${n})`,
       filterAll: (n) => `📚 全部卡片 (${n})`,
-      loadOfflineDeckBtn: "⚡ 打开内置 36 张核心 SRS 闪卡（100% 离线）",
+      loadOfflineDeckBtn: "⚡ 打开内置 60 张核心 SRS 闪卡（100% 离线）",
       masteryQuizBtn: "🎯 掌握度测验",
       addCardBtn: "➕ 手动加卡",
       listToggleBtn: "📋 卡片列表",
@@ -1676,55 +1676,55 @@
       vi: {
         frontMod: (t) => `Hãy tự nhớ lại công thức chuẩn & bẫy thiết kế của chuyên đề: ${t}`,
         srcMod: "Sổ tay 12 Chuyên đề WaterTech · Metcalf & Eddy",
-        srcQuiz: "Ngân hàng 120 Câu WaterTech (Offline)",
+        srcQuiz: "Ngân hàng 200 Câu WaterTech (Offline)",
         tiers: ["Cấp 1 · Nền tảng", "Cấp 2 · Bậc 1–2", "Cấp 3 · Bậc 3–4", "Cấp 4 · Thiết kế"],
-        title: "⚡ Bộ 36 Thẻ SRS Cốt Lõi: Công Thức & Bẫy Thi 4 Cấp (Offline)",
-        topic: "Trọn bộ 12 công thức chuẩn & 24 bẫy thi 4 cấp độ (chạy 100% offline)",
+        title: "⚡ Bộ 60 Thẻ SRS Cốt Lõi: Công Thức & Bẫy Thi 4 Cấp (Offline)",
+        topic: "Trọn bộ 12 công thức chuẩn & 48 bẫy thi 4 cấp độ (chạy 100% offline)",
         labFallback: "Mở Lab minh họa",
       },
       en: {
         frontMod: (t) => `Recall the core formula, design range & classic exam trap for: ${t}`,
         srcMod: "WaterTech 12-Module Handbook · Metcalf & Eddy",
-        srcQuiz: "WaterTech 120Q Exam Bank (Offline)",
+        srcQuiz: "WaterTech 200Q Exam Bank (Offline)",
         tiers: ["Tier 1 · Core", "Tier 2 · Grade 1–2", "Tier 3 · Grade 3–4", "Tier 4 · FE/PE Design"],
-        title: "⚡ Built-in 36-Card Core Formulas & 4-Tier Exam Traps (Offline)",
-        topic: "12 core formulas & 24 4-tier exam traps (100% offline)",
+        title: "⚡ Built-in 60-Card Core Formulas & 4-Tier Exam Traps (Offline)",
+        topic: "12 core formulas & 48 4-tier exam traps (100% offline)",
         labFallback: "Interactive Lab",
       },
       es: {
         frontMod: (t) => `Recuerda la fórmula clave, rango de diseño y trampa clásica de: ${t}`,
         srcMod: "Manual WaterTech 12 Módulos · Metcalf & Eddy",
-        srcQuiz: "Banco WaterTech 120 Preguntas (Offline)",
+        srcQuiz: "Banco WaterTech 200 Preguntas (Offline)",
         tiers: ["N1 · Base", "N2 · Grado 1–2", "N3 · Grado 3–4", "N4 · Diseño FE/PE"],
-        title: "⚡ Mazo SRS de 36 Tarjetas: Fórmulas Clave y Trampas (Offline)",
-        topic: "12 fórmulas clave y 24 trampas de examen en 4 niveles (100% offline)",
+        title: "⚡ Mazo SRS de 60 Tarjetas: Fórmulas Clave y Trampas (Offline)",
+        topic: "12 fórmulas clave y 48 trampas de examen en 4 niveles (100% offline)",
         labFallback: "Abrir Lab",
       },
       ja: {
         frontMod: (t) => `次の章の重要公式・設計基準・定番の落とし穴を思い出してください：${t}`,
         srcMod: "WaterTech 12章ハンドブック · Metcalf & Eddy",
-        srcQuiz: "WaterTech 120問模試バンク（オフライン）",
+        srcQuiz: "WaterTech 200問模試バンク（オフライン）",
         tiers: ["L1 · 基礎", "L2 · 1–2級", "L3 · 3–4級", "L4 · FE/PE設計"],
-        title: "⚡ 厳選36枚SRSデッキ：必須公式＆4段階模試トラップ（オフライン）",
-        topic: "12の必須公式と4段階24問の重要ポイント（完全オフライン）",
+        title: "⚡ 厳選60枚SRSデッキ：必須公式＆4段階模試トラップ（オフライン）",
+        topic: "12の必須公式と4段階48問の重要ポイント（完全オフライン）",
         labFallback: "ラボを開く",
       },
       zh: {
         frontMod: (t) => `请回忆本章节的核心公式、设计参数范围与常见避坑要点：${t}`,
         srcMod: "WaterTech 12章手册 · Metcalf & Eddy",
-        srcQuiz: "WaterTech 120题4级题库（离线）",
+        srcQuiz: "WaterTech 200题4级题库（离线）",
         tiers: ["1级 · 基础", "2级 · 运行1–2", "3级 · 运行3–4", "4级 · 工程设计"],
-        title: "⚡ 内置 36 张核心 SRS 闪卡：必背公式与 4 级避坑题（离线）",
-        topic: "12 章核心公式与 24 道 4 级高频考题（100% 离线运行）",
+        title: "⚡ 内置 60 张核心 SRS 闪卡：必背公式与 4 级避坑题（离线）",
+        topic: "12 章核心公式与 48 道 4 级高频考题（100% 离线运行）",
         labFallback: "打开仿真",
       },
       ar: {
         frontMod: (t) => `استرجع المعادلة الأساسية ونطاق التصميم والفخ الهندسي الشائع لوحدة: ${t}`,
         srcMod: "دليل WaterTech من 12 وحدة · Metcalf & Eddy",
-        srcQuiz: "بنك WaterTech من 120 سؤالاً (أوفلاين)",
+        srcQuiz: "بنك WaterTech من 200 سؤال (أوفلاين)",
         tiers: ["م1 · الأساسيات", "م2 · درجة 1–2", "م3 · درجة 3–4", "م4 · تصميم FE/PE"],
-        title: "⚡ مجموعة 36 بطاقة SRS أساسية: المعادلات وأفخاخ الاختبار (أوفلاين)",
-        topic: "12 معادلة أساسية و24 سؤال فخ في 4 مستويات (100% دون إنترنت)",
+        title: "⚡ مجموعة 60 بطاقة SRS أساسية: المعادلات وأفخاخ الاختبار (أوفلاين)",
+        topic: "12 معادلة أساسية و48 سؤال فخ في 4 مستويات (100% دون إنترنت)",
         labFallback: "فتح المختبر",
       },
     };
@@ -1770,13 +1770,14 @@
           lapses: 0,
         });
       });
-      // 24 stratified high-yield MCQ trap/case cards (6 per tier t1..t4)
+      // 48 stratified high-yield MCQ trap/case cards (12 per tier t1..t4: 6 core + 6 Wave-2 new labs/topics)
       ["t1", "t2", "t3", "t4"].forEach((tk, ti) => {
-        const sub = quiz.filter((q) => (q.tier || "t2") === tk).slice(0, 6);
+        const allTier = quiz.filter((q) => (q.tier || "t2") === tk);
+        const sub = allTier.length > 12 ? allTier.slice(0, 6).concat(allTier.slice(-6)) : allTier.slice(0, 12);
         sub.forEach((q, qi) => {
           const loc = resolveSpLoc("quiz", q, code);
           cards.push({
-            id: `off_q_${q.id || (ti * 6 + qi)}`,
+            id: `off_q_${q.id || (ti * 12 + qi)}`,
             day: ti + 3,
             type: qi % 2 === 0 ? "trap" : "case",
             domain: copy.tiers[ti],
@@ -1818,7 +1819,7 @@
       const code = OFFLINE_DECK_COPY[lang] ? lang : "en";
       if (["es", "ja", "zh", "ar"].includes(code) && !(window.WT_SP_I18N_CACHE && window.WT_SP_I18N_CACHE[code])) {
         try {
-          const r = await fetch(`assets/i18n/study_pack_${code}.json?v=1`);
+          const r = await fetch(`assets/i18n/study_pack_${code}.json?v=2`);
           if (r.ok) {
             const d = await r.json();
             if (d && d.handbook && d.quiz) {
@@ -1834,6 +1835,17 @@
         existing = buildOfflineStarterDeck(code);
         state.decks.unshift(existing);
         scheduleCloudSave();
+      } else if ((existing.cards || []).length < 60) {
+        const fresh = buildOfflineStarterDeck(code);
+        const haveIds = new Set((existing.cards || []).map((c) => c.id));
+        const extra = fresh.cards.filter((c) => !haveIds.has(c.id));
+        if (extra.length) {
+          existing.cards = (existing.cards || []).concat(extra);
+          existing.title = fresh.title;
+          existing.topic = fresh.topic;
+          existing.updatedAt = Date.now();
+          scheduleCloudSave();
+        }
       }
       openDeckForStudy(existing.id, "due");
     }
