@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>UV Disinfection vs. Chlorine (NaOCl) vs. Ozone: Wastewater Engineering Comparison — WaterTech Explained</title>
+  <meta name="description" content="Compare UV-C lamps, Sodium Hypochlorite (Chlorination + Dechlorination), and Ozone across DBPs/THMs, Cryptosporidium kill, UVT sensitivity, contact tank footprint, CAPEX, and OPEX." />
+  <link rel="canonical" href="https://watertechexplained.tech/guides/compare-uv-vs-chlorine-vs-ozone-disinfection.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/guides/compare-uv-vs-chlorine-vs-ozone-disinfection.html" />
+  <meta property="og:title" content="UV Disinfection vs. Chlorine (NaOCl) vs. Ozone: Wastewater Engineering Comparison" />
+  <meta property="og:description" content="Compare UV-C lamps, Sodium Hypochlorite (Chlorination + Dechlorination), and Ozone across DBPs/THMs, Cryptosporidium kill, UVT sensitivity, contact tank footprint, CAPEX, and OPEX." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=7" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../tools/calc_common.css?v=5" />
+  <style>
+.cmp-hero { margin-block: 16px 22px; }
+.cmp-badge {
+  display: inline-block; padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--border-hi); background: var(--surface-2);
+  color: var(--accent); font: 800 0.75rem/1.2 var(--mono); letter-spacing: 0.04em;
+  margin-block-end: 10px;
+}
+.cmp-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 20px; margin-block: 18px;
+}
+.cmp-card h2 { margin: 0 0 12px; font-size: 1.15rem; color: var(--ink); }
+.table-wrapper {
+  overflow: auto; max-inline-size: 100%; max-block-size: min(640px, 78vh);
+  border: 1px solid var(--border); border-radius: 12px; container-type: inline-size;
+}
+.cmp-tbl { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.88rem; }
+.cmp-tbl caption {
+  text-align: start; padding: 10px 14px; font-weight: 800; color: var(--ink);
+  background: var(--surface-2); border-bottom: 1px solid var(--border);
+}
+.cmp-tbl thead { position: sticky; inset-block-start: 0; z-index: 2; }
+.cmp-tbl thead th {
+  background: #0f2744; color: #f8fafc; text-align: start; padding: 11px 12px;
+  border-bottom: 1px solid var(--border); font-weight: 800; white-space: nowrap;
+}
+.cmp-tbl tbody th {
+  position: sticky; inset-inline-start: 0; z-index: 1;
+  background: var(--surface-2); color: var(--ink); text-align: start;
+  padding: 10px 12px; border-bottom: 1px solid var(--border); font-weight: 800;
+  min-inline-size: 170px;
+}
+.cmp-tbl td {
+  padding: 10px 12px; border-bottom: 1px solid var(--border); color: var(--muted);
+  vertical-align: top; line-height: 1.5; min-inline-size: 165px;
+}
+.cmp-tbl tbody tr:nth-child(even) td { background: rgba(148,163,184,0.04); }
+@container (width < 620px) {
+  .cmp-tbl, .cmp-tbl caption, .cmp-tbl thead, .cmp-tbl tbody, .cmp-tbl tr, .cmp-tbl th, .cmp-tbl td { display: block; width: 100%; }
+  .cmp-tbl thead { display: none; }
+  .cmp-tbl tr { margin-block-end: 12px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .cmp-tbl tbody th { position: sticky; inset-block-start: 0; border-bottom: 1px solid var(--border); }
+  .cmp-tbl td { min-inline-size: 0; }
+  .cmp-tbl td::before { content: attr(data-col) ": "; font-weight: 800; color: var(--ink); }
+}
+.pick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.pick-item {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--accent); border-radius: 12px; padding: 14px;
+}
+.pick-item h3 { margin: 0 0 6px; font-size: 0.96rem; color: var(--ink); }
+.pick-item p { margin: 0; font-size: 0.87rem; color: var(--muted); line-height: 1.55; }
+.accordion details {
+  border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2);
+  padding: 12px 15px; margin-block-end: 10px;
+}
+.accordion summary {
+  list-style: none; display: flex; align-items: center; gap: 8px;
+  cursor: pointer; font-weight: 800; color: var(--ink); font-size: 0.94rem;
+}
+.accordion summary::before { content: "▸"; color: var(--accent); transition: rotate 0.2s; }
+.accordion details[open] > summary::before { rotate: 90deg; }
+.accordion details > p { margin: 10px 0 0; color: var(--muted); font-size: 0.89rem; line-height: 1.6; }
+.cmp-cta {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+  background: linear-gradient(135deg, rgba(14,165,233,0.14), rgba(245,158,11,0.12));
+  border: 1px solid var(--border-hi); border-radius: 16px; padding: 18px 20px; margin-block: 18px;
+}
+.cmp-cta h3 { margin: 0 0 5px; font-size: 1.05rem; color: var(--ink); }
+.cmp-cta p { margin: 0; font-size: 0.88rem; color: var(--muted); max-width: 660px; }
+.cmp-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.lang-toggle { display: inline-flex; gap: 5px; }
+.lang-btn {
+  padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--ink); font: 800 0.76rem/1.2 var(--mono); cursor: pointer;
+}
+.lang-btn[aria-pressed="true"] { background: var(--accent); color: #051322; border-color: var(--accent); }
+</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does UV disinfection fail even when lamps are brand new?", "acceptedAnswer": {"@type": "Answer", "text": "Low UV Transmittance (UVT < 60% from dissolved color/iron) decays UV intensity exponentially (Beer-Lambert law), while TSS > 20 mg/L physically shields coliforms inside floc particles."}}, {"@type": "Question", "name": "Why did adding MORE chlorine make our free chlorine residual drop to zero?", "acceptedAnswer": {"@type": "Answer", "text": "You entered Zone 3 of the Breakpoint Curve (5:1 to 7.6:1 Cl₂:NH₃-N), where newly added chlorine actively destroys chloramines before free residual can climb past 7.6:1!"}}]}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="tb-left">
+    <a class="brand" href="index.html">← All Playbooks</a>
+    <a class="tb-pill" href="../index.html">🧪 30 Labs</a>
+    <a class="tb-pill" href="../tools/index.html">🧮 Calculators</a>
+    <a class="tb-pill" href="../tools/wwtp-health-audit-retrofit.html">🩺 60s Audit</a>
+  </div>
+  <div class="tb-right" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+    <div class="lang-toggle" role="group" aria-label="Language"><button type="button" class="lang-btn" data-cl="en" aria-pressed="true">EN</button><button type="button" class="lang-btn" data-cl="vi" aria-pressed="false">VI</button></div>
+    <button type="button" class="tb-pill" onclick="window.WaterTechTheme&&window.WaterTechTheme.toggleMode()">🌓 Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a> ›
+    <a href="index.html">Playbooks</a> ›
+    <span>UV Disinfection vs. Chlorine (NaOCl) vs. Ozone: Wastewater Engineering Comparison</span>
+  </nav>
+
+  <section class="cmp-hero">
+    <div class="cmp-badge" id="c-badge">● DISINFECTION ENGINEERING · CT BAFFLING, UVT &amp; DBP CONTROL</div>
+    <h1 id="c-h1">UV Disinfection vs. Chlorine (NaOCl) vs. Ozone: Wastewater Engineering Comparison</h1>
+    <p class="hero-sub" id="c-desc">Compare UV-C lamps, Sodium Hypochlorite (Chlorination + Dechlorination), and Ozone across DBPs/THMs, Cryptosporidium kill, UVT sensitivity, contact tank footprint, CAPEX, and OPEX.</p>
+    <div class="cmp-btns">
+      <a class="btn-calc" id="c-lab-btn" href="../simulations/breakpoint_chlorine_ph_lab.html">🧪 Explore 7.6:1 Breakpoint &amp; HOCl pH Lab →</a>
+      <a class="btn-sec" id="c-tool-btn" href="../tools/uv-disinfection-dose-uvt-calculator.html">🧮 Open UV Beer-Lambert Dose &amp; CT Calculators →</a>
+    </div>
+  </section>
+
+  <section class="cmp-card">
+    <h2 id="c-h-mat">📊 Side-by-Side Engineering Comparison Matrix</h2>
+    <div id="c-tbl-host"><div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cmp-cap"><table class="cmp-tbl"><caption id="cmp-cap">UV Disinfection vs. Chlorine (NaOCl) vs. Ozone: Wastewater Engineering Comparison</caption><thead><tr><th>Disinfection Criterion</th><th>UV-C Disinfection (254 nm)</th><th>Chlorine / NaOCl (Bleach)</th><th>Ozone (O₃ On-Site Gen.)</th></tr></thead><tbody><tr><th>Contact Time &amp; Footprint</th><td data-col="UV-C Disinfection (254 nm)">5 – 15 seconds (tiny open channel)</td><td data-col="Chlorine / NaOCl (Bleach)">30 – 45 min @ Q_peak (large baffled tank)</td><td data-col="Ozone (O₃ On-Site Gen.)">5 – 15 min (sealed contactor + destruct)</td></tr><tr><th>Toxic Disinfection Byproducts</th><td data-col="UV-C Disinfection (254 nm)">ZERO THMs / HAAs / residual toxicity</td><td data-col="Chlorine / NaOCl (Bleach)">Forms THMs, HAAs &amp; toxic Chloramines</td><td data-col="Ozone (O₃ On-Site Gen.)">Bromate risk if Br⁻ present; zero Cl₂ residual</td></tr><tr><th>Dechlorination Required?</th><td data-col="UV-C Disinfection (254 nm)">NO (zero chemical added)</td><td data-col="Chlorine / NaOCl (Bleach)">YES (Sodium Bisulfite before river discharge)</td><td data-col="Ozone (O₃ On-Site Gen.)">NO (off-gas thermal/catalytic destruct needed)</td></tr><tr><th>Cryptosporidium / Giardia Kill</th><td data-col="UV-C Disinfection (254 nm)">Excellent (DNA dimerization at low dose)</td><td data-col="Chlorine / NaOCl (Bleach)">Poor against Cryptosporidium oocysts</td><td data-col="Ozone (O₃ On-Site Gen.)">Excellent (strongest chemical oxidant)</td></tr><tr><th>Water Quality Sensitivity</th><td data-col="UV-C Disinfection (254 nm)">High! Requires UVT ≥ 65% &amp; TSS ≤ 15 mg/L</td><td data-col="Chlorine / NaOCl (Bleach)">Sensitive to pH (pKa 7.5) &amp; NH₃ (7.6:1 trap)</td><td data-col="Ozone (O₃ On-Site Gen.)">Consumed rapidly by high COD/color</td></tr><tr><th>Residual Protection in Reuse Pipes</th><td data-col="UV-C Disinfection (254 nm)">NONE (zero downstream residual)</td><td data-col="Chlorine / NaOCl (Bleach)">YES (keeps reuse/irrigation pipes clean)</td><td data-col="Ozone (O₃ On-Site Gen.)">NONE (decays back to O₂ in minutes)</td></tr><tr><th>Relative CAPEX</th><td data-col="UV-C Disinfection (254 nm)">Moderate–High (lamps, quartz, ballasts)</td><td data-col="Chlorine / NaOCl (Bleach)">Lowest tank+dosing (higher if dechlor needed)</td><td data-col="Ozone (O₃ On-Site Gen.)">Highest (O₂/PSA gen + ozone + destruct)</td></tr><tr><th>Key Maintenance Burden</th><td data-col="UV-C Disinfection (254 nm)">Quartz sleeve fouling &amp; 12,000 h lamp swap</td><td data-col="Chlorine / NaOCl (Bleach)">Safe bleach handling, scaling &amp; pump priming</td><td data-col="Ozone (O₃ On-Site Gen.)">Dry feed gas (-60°C dewpoint) &amp; leak sensors</td></tr></tbody></table></div></div>
+  </section>
+
+  <section class="cmp-card">
+    <h2 id="c-h-pick">🎯 Engineering Decision Guide: When to Choose Each Option</h2>
+    <div class="pick-grid" id="c-picks"><article class="pick-item"><h3>Choose UV-C</h3><p>For modern municipal &amp; MBR/tertiary plants with clear effluent (UVT ≥ 65%, TSS ≤ 15 mg/L) discharging to sensitive rivers where chemical handling &amp; THMs must be eliminated.</p></article><article class="pick-item"><h3>Choose Chlorine (NaOCl)</h3><p>For reclaimed-water distribution networks needing a lasting residual, or budget-constrained plants — always maintain L:W ≥ 40:1 baffling (BF ≥ 0.7) and watch the 7.6:1 ammonia breakpoint!</p></article><article class="pick-item"><h3>Choose Ozone</h3><p>When you simultaneously need disinfection PLUS color removal, odor elimination, or micropollutant/pharmaceutical oxidation.</p></article></div>
+  </section>
+
+  <section class="cmp-card accordion" aria-labelledby="c-h-faq">
+    <h2 id="c-h-faq">❓ Common Engineering &amp; Exam Questions</h2>
+    <div id="c-faqs"><details><summary>Why does UV disinfection fail even when lamps are brand new?</summary><p>Low UV Transmittance (UVT &lt; 60% from dissolved color/iron) decays UV intensity exponentially (Beer-Lambert law), while TSS &gt; 20 mg/L physically shields coliforms inside floc particles.</p></details><details><summary>Why did adding MORE chlorine make our free chlorine residual drop to zero?</summary><p>You entered Zone 3 of the Breakpoint Curve (5:1 to 7.6:1 Cl₂:NH₃-N), where newly added chlorine actively destroys chloramines before free residual can climb past 7.6:1!</p></details></div>
+  </section>
+
+  <section class="cmp-cta">
+    <div>
+      <h3 id="c-cta-h">📘 Download Free 11-Page Wastewater Field Handbook Sample (PDF)</h3>
+      <p id="c-cta-p">Includes 8 core formula modules, 6 emergency 5-step operator checklists, and 12 quick design benchmarks — zero signup required.</p>
+    </div>
+    <a class="btn-calc" id="c-cta-pdf" target="_blank" rel="noopener noreferrer" href="../assets/WaterTech_Field_Handbook_Sample_EN.pdf">⬇ Free 11-Page Handbook PDF (EN)</a>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Engineering Technology Comparison Series</span>
+    <span>
+      <a href="../index.html">30 Labs</a> ·
+      <a href="index.html">Playbooks</a> ·
+      <a href="../tools/index.html">Calculators</a> ·
+      <a href="../tools/offline-ai-desktop.html">Offline AI 8B</a> ·
+      <a href="../privacy.html">Privacy</a>
+    </span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  const DATA = {"en": {"badge": "DISINFECTION ENGINEERING · CT BAFFLING, UVT & DBP CONTROL", "title": "UV Disinfection vs. Chlorine (NaOCl) vs. Ozone: Wastewater Engineering Comparison", "desc": "Compare UV-C lamps, Sodium Hypochlorite (Chlorination + Dechlorination), and Ozone across DBPs/THMs, Cryptosporidium kill, UVT sensitivity, contact tank footprint, CAPEX, and OPEX.", "cols": ["Disinfection Criterion", "UV-C Disinfection (254 nm)", "Chlorine / NaOCl (Bleach)", "Ozone (O₃ On-Site Gen.)"], "rows": [["Contact Time & Footprint", "5 – 15 seconds (tiny open channel)", "30 – 45 min @ Q_peak (large baffled tank)", "5 – 15 min (sealed contactor + destruct)"], ["Toxic Disinfection Byproducts", "ZERO THMs / HAAs / residual toxicity", "Forms THMs, HAAs & toxic Chloramines", "Bromate risk if Br⁻ present; zero Cl₂ residual"], ["Dechlorination Required?", "NO (zero chemical added)", "YES (Sodium Bisulfite before river discharge)", "NO (off-gas thermal/catalytic destruct needed)"], ["Cryptosporidium / Giardia Kill", "Excellent (DNA dimerization at low dose)", "Poor against Cryptosporidium oocysts", "Excellent (strongest chemical oxidant)"], ["Water Quality Sensitivity", "High! Requires UVT ≥ 65% & TSS ≤ 15 mg/L", "Sensitive to pH (pKa 7.5) & NH₃ (7.6:1 trap)", "Consumed rapidly by high COD/color"], ["Residual Protection in Reuse Pipes", "NONE (zero downstream residual)", "YES (keeps reuse/irrigation pipes clean)", "NONE (decays back to O₂ in minutes)"], ["Relative CAPEX", "Moderate–High (lamps, quartz, ballasts)", "Lowest tank+dosing (higher if dechlor needed)", "Highest (O₂/PSA gen + ozone + destruct)"], ["Key Maintenance Burden", "Quartz sleeve fouling & 12,000 h lamp swap", "Safe bleach handling, scaling & pump priming", "Dry feed gas (-60°C dewpoint) & leak sensors"]], "picks": [["Choose UV-C", "For modern municipal & MBR/tertiary plants with clear effluent (UVT ≥ 65%, TSS ≤ 15 mg/L) discharging to sensitive rivers where chemical handling & THMs must be eliminated."], ["Choose Chlorine (NaOCl)", "For reclaimed-water distribution networks needing a lasting residual, or budget-constrained plants — always maintain L:W ≥ 40:1 baffling (BF ≥ 0.7) and watch the 7.6:1 ammonia breakpoint!"], ["Choose Ozone", "When you simultaneously need disinfection PLUS color removal, odor elimination, or micropollutant/pharmaceutical oxidation."]], "faqs": [["Why does UV disinfection fail even when lamps are brand new?", "Low UV Transmittance (UVT < 60% from dissolved color/iron) decays UV intensity exponentially (Beer-Lambert law), while TSS > 20 mg/L physically shields coliforms inside floc particles."], ["Why did adding MORE chlorine make our free chlorine residual drop to zero?", "You entered Zone 3 of the Breakpoint Curve (5:1 to 7.6:1 Cl₂:NH₃-N), where newly added chlorine actively destroys chloramines before free residual can climb past 7.6:1!"]], "lab_lbl": "🧪 Explore 7.6:1 Breakpoint & HOCl pH Lab →", "tool_lbl": "🧮 Open UV Beer-Lambert Dose & CT Calculators →", "back": "← All Playbooks", "labs": "🧪 30 Labs", "tools": "🧮 Calculators", "audit": "🩺 60s Audit", "theme": "🌓 Theme", "c_home": "Home", "c_guides": "Playbooks", "h_matrix": "📊 Side-by-Side Engineering Comparison Matrix", "h_picks": "🎯 Engineering Decision Guide: When to Choose Each Option", "h_faq": "❓ Common Engineering & Exam Questions", "cta_h": "📘 Download Free 11-Page Wastewater Field Handbook Sample (PDF)", "cta_p": "Includes 8 core formula modules, 6 emergency 5-step operator checklists, and 12 quick design benchmarks — zero signup required.", "cta_pdf": "⬇ Free 11-Page Handbook PDF (EN)", "pdf_href": "../assets/WaterTech_Field_Handbook_Sample_EN.pdf", "foot": "© 2026 WaterTech Explained · Engineering Technology Comparison Series"}, "vi": {"badge": "SO SÁNH KHỬ TRÙNG · TIA UV vs. CLO (NaOCl) vs. OZONE (O₃)", "title": "So Sánh Khử Trùng UV vs. Clo (NaOCl) vs. Ozone (O₃): Chọn Giải Pháp Nào?", "desc": "So sánh chi tiết 3 công nghệ khử trùng (Đèn UV, Clo/Javen NaOCl, Ozone O₃) về sản phẩm phụ độc hại DBPs, khả năng diệt virus/Cryptosporidium, độ truyền tia UVT, diện tích bể và chi phí vận hành.", "cols": ["Tiêu Chí Khử Trùng", "Khử Trùng Tia Cực Tím (UV-C)", "Clo / Javen (NaOCl)", "Ozone (O₃ Tạo Tại Chỗ)"], "rows": [["Thời gian tiếp xúc & Diện tích", "5 – 15 giây (kênh hở cực nhỏ gọn)", "30 – 45 phút tại Q_peak (bể vách ngăn lớn)", "5 – 15 phút (bể kín + bộ hủy Ozone dư)"], ["Sản phẩm phụ độc hại (DBPs)", "KHÔNG tạo THMs / không dư Clo độc thủy sinh", "Sinh THMs, HAAs & Chloramine độc cá", "Có thể tạo Bromat nếu có Br⁻; không dư Clo"], ["Có cần khử Clo dư trước khi xả?", "KHÔNG (không dùng hóa chất)", "CÓ (thường cần châm NaHSO₃ khử Clo dư)", "KHÔNG (chỉ cần bộ hủy khí O₃ dư trên nắp)"], ["Diệt kén Cryptosporidium / Virus", "Rất mạnh (phá hủy DNA ở liều thấp)", "Kém với bào nang Cryptosporidium", "Cực mạnh (oxy hóa phá màng + khử màu/mùi)"], ["Độ nhạy chất lượng nước đầu vào", "Rất nhạy! Cần UVT ≥ 65% & TSS ≤ 15 mg/L", "Nhạy pH (pKa 7,5) & bẫy Amoni 7,6:1", "Tốn liều mạnh nếu COD và độ màu còn cao"], ["Khả năng bảo vệ đường ống tái sử dụng", "KHÔNG có chất khử trùng dư", "CÓ (giữ nước sạch dọc mạng ống tái sử dụng)", "KHÔNG (tự phân hủy thành O₂ sau vài phút)"], ["Suất đầu tư CAPEX tương đối", "Trung bình – Cao (bóng UV, ống thạch anh)", "Thấp nhất (dễ mua Javen phổ thông)", "Cao nhất (máy phát O₃ + máy tạo oxy + hủy O₃)"], ["Bảo trì vận hành chính", "Vệ sinh cáu cặn ống thạch anh & thay bóng 12.000h", "Bơm định lượng chống đóng khí & an toàn hóa chất", "Giữ khí cấp khô tuyệt đối (-60°C) & cảm biến rò rỉ"]], "picks": [["Chọn Đèn UV-C", "Cho trạm hiện đại có nước sau lắng/MBR trong (UVT ≥ 65%, TSS ≤ 15 mg/L), đất chật và muốn loại bỏ hoàn toàn hóa chất/sản phẩm phụ THMs."], ["Chọn Clo / Javen (NaOCl)", "Cho trạm cần giữ dư khử trùng trong đường ống tái sử dụng hoặc vốn đầu tư gọn — nhớ chia vách ngăn zích-zắc L:W ≥ 40:1 và giữ pH ≤ 7,5!"], ["Chọn Ozone (O₃)", "Khi cần kết hợp khử trùng ĐỒNG THỜI khử màu/khử mùi hoặc phân hủy chất hữu cơ vi lượng khó phân hủy."]], "faqs": [["Tại sao bóng đèn UV mới tinh mà nước ra vẫn vượt Coliform?", "Do độ truyền tia UVT tụt dưới 60% (nước còn màu/sắt hòa tan làm suy giảm cường độ theo hàm mũ Beer-Lambert) hoặc TSS > 20 mg/L che bóng vi khuẩn trong hạt cặn."], ["Tại sao tăng liều châm Clo mà Clo dư đo được lại tụt về 0?", "Bạn đang đi vào Vùng 3 của đường cong Điểm Gãy (tỷ lệ Cl₂:NH₃ từ 5:1 đến 7,6:1), nơi Clo mới châm vào phản ứng phá hủy ngược lại Chloramine trước khi xuất hiện Clo dư tự do!"]], "lab_lbl": "🧪 Mở Lab Điểm Gãy Clo 7,6:1 & Đường Cong HOCl →", "tool_lbl": "🧮 Mở Công Cụ Tính Liều UV & Bể Khử Trùng CT →", "back": "← 30 Cẩm nang", "labs": "🧪 30 Mô phỏng", "tools": "🧮 31 Công cụ tính", "audit": "🩺 Kiểm toán 60s", "theme": "🌓 Giao diện", "c_home": "Trang chủ", "c_guides": "Cẩm nang", "h_matrix": "📊 Ma Trận So Sánh Thông Số Kỹ Thuật & Chi Phí", "h_picks": "🎯 Hướng Dẫn Chọn Công Nghệ Theo Bài Toán Thực Tế", "h_faq": "❓ Câu Hỏi Kỹ Thuật & Bẫy Vận Hành Hay Gặp", "cta_h": "📘 Tải Miễn Phí Sổ Tay Kỹ Thuật XLNT Bản Rút Gọn 11 Trang (PDF)", "cta_p": "Gồm 8 mô-đun công thức cốt lõi (7,14 / 8,34 / SVI / Van Kleeck), 6 checklist sự cố khẩn cấp và 12 bảng hằng số thiết kế.", "cta_pdf": "⬇ Tải Sổ Tay PDF 11 Trang (Tiếng Việt)", "pdf_href": "../assets/WaterTech_Field_Handbook_Sample_VI.pdf", "foot": "© 2026 WaterTech Explained · Chuyên Đề So Sánh Công Nghệ Xử Lý Nước Thải"}};
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function setLang(l){
+    const d = DATA[l] || DATA.en;
+    document.documentElement.lang = l;
+    try { localStorage.setItem("wt_lang", l); } catch(_){}
+    document.querySelectorAll("[data-cl]").forEach(b => b.setAttribute("aria-pressed", b.getAttribute("data-cl")===l ? "true" : "false"));
+    document.getElementById("c-badge").textContent = d.badge;
+    document.getElementById("c-h1").textContent = d.title;
+    document.getElementById("c-desc").textContent = d.desc;
+    document.getElementById("c-h-mat").textContent = d.h_matrix;
+    document.getElementById("c-h-pick").textContent = d.h_picks;
+    document.getElementById("c-h-faq").textContent = d.h_faq;
+    document.getElementById("c-cta-h").textContent = d.cta_h;
+    document.getElementById("c-cta-p").textContent = d.cta_p;
+    const pdfBtn = document.getElementById("c-cta-pdf");
+    pdfBtn.textContent = d.cta_pdf; pdfBtn.href = d.pdf_href;
+    document.getElementById("c-lab-btn").textContent = d.lab_lbl;
+    document.getElementById("c-tool-btn").textContent = d.tool_lbl;
+    const ths = d.cols.map(c => `<th>${esc(c)}</th>`).join("");
+    const trs = d.rows.map(r => `<tr><th>${esc(r[0])}</th>` + r.slice(1).map((v,i)=>`<td data-col="${esc(d.cols[i+1]||'')}">${esc(v)}</td>`).join("") + `</tr>`).join("");
+    document.getElementById("c-tbl-host").innerHTML = `<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cmp-cap"><table class="cmp-tbl"><caption id="cmp-cap">${esc(d.title)}</caption><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`;
+    document.getElementById("c-picks").innerHTML = d.picks.map(([h,p]) => `<article class="pick-item"><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join("");
+    document.getElementById("c-faqs").innerHTML = d.faqs.map(([q,a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+  }
+  document.querySelectorAll("[data-cl]").forEach(b => b.addEventListener("click", () => setLang(b.getAttribute("data-cl"))));
+  const p = new URLSearchParams(location.search).get("lang");
+  if (p === "vi") setLang("vi");
+})();
+</script>
+</body>
+</html>

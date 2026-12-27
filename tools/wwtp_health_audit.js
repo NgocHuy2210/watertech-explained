@@ -489,7 +489,9 @@
 
   function runAudit() {
     if (!form) return;
-    const rawQ = Math.max(10, num("flow", 2500));
+    const minRawQ = unitMode === "us" ? 0.005 : 10;
+    const defRawQ = unitMode === "us" ? 0.660 : 2500;
+    const rawQ = Math.max(minRawQ, num("flow", defRawQ));
     const qM3d = unitMode === "us" ? rawQ * 3785.411784 : rawQ;
     const pf = Math.max(1.0, Math.min(4.0, num("pf", 2.0)));
     const bod = Math.max(20, num("bod", 280));
@@ -705,7 +707,7 @@
   function applyPreset(key) {
     const p = PRESETS[key];
     if (!p || !form) return;
-    form.elements["flow"].value = unitMode === "us" ? (p.flowSi / 3785.411784).toFixed(2) : String(p.flowSi);
+    form.elements["flow"].value = unitMode === "us" ? (p.flowSi / 3785.411784).toFixed(3) : String(p.flowSi);
     form.elements["pf"].value = String(p.pf);
     form.elements["bod"].value = String(p.bod);
     form.elements["nh4"].value = String(p.nh4);
@@ -736,7 +738,7 @@
           b.setAttribute("aria-pressed", b.getAttribute("data-unit") === unitMode ? "true" : "false");
         });
         form.elements["flow"].value = unitMode === "us"
-          ? (curVal / 3785.411784).toFixed(2)
+          ? (curVal / 3785.411784).toFixed(3)
           : String(Math.round(curVal * 3785.411784));
         const lblFlow = document.getElementById("lbl-flow");
         if (lblFlow) lblFlow.textContent = unitMode === "us" ? T("f_flow_us") : T("f_flow_si");

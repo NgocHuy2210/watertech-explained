@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Offline AI 8B Desktop Kit (Ollama &amp; llama.cpp) — WaterTech Explained</title>
+  <meta name="description" content="Run WaterTech-Qwen3-8B-v1-6Lang (4.68 GiB Q4_K_M GGUF) 100% offline on Windows, macOS, or Linux via Ollama or LM Studio. Verify localhost API connection right in your browser — zero cloud upload." />
+  <link rel="canonical" href="https://watertechexplained.tech/tools/offline-ai-desktop.html" />
+  <link rel="alternate" hreflang="en" href="https://watertechexplained.tech/tools/offline-ai-desktop.html" />
+  <link rel="alternate" hreflang="x-default" href="https://watertechexplained.tech/tools/offline-ai-desktop.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/tools/offline-ai-desktop.html" />
+  <meta property="og:title" content="WaterTech Offline AI 8B Desktop Kit — Air-Gapped Wastewater Engineering LLM" />
+  <meta property="og:description" content="Download & verify WaterTech-Qwen3-8B-v1-6Lang GGUF (4.68 GiB) with 1-click Ollama Modelfile & live localhost connection tester." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=7" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="calc_common.css?v=5" />
+  <style>
+    .kit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-block: 18px; }
+    @media (max-width: 860px) { .kit-grid { grid-template-columns: 1fr; } }
+    .kit-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+    .kit-card h2 { margin: 0 0 10px; font-size: 1.08rem; color: var(--ink); }
+    .kit-card p { margin: 0 0 12px; color: var(--muted); font-size: 0.92rem; line-height: 1.55; }
+    .code-box {
+      position: relative; background: #07111e; color: #e2e8f0; border: 1px solid #1e3a5f;
+      border-radius: 10px; padding: 12px 14px; font-family: var(--mono); font-size: 0.8rem;
+      overflow-x: auto; line-height: 1.55; margin: 10px 0 12px; direction: ltr; text-align: left;
+    }
+    .copy-btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 8px;
+      border: 1px solid var(--border-hi); background: var(--surface-2); color: var(--ink);
+      font: 700 0.8rem/1.2 var(--sans); cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .probe-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-block: 10px; }
+    .status-dot {
+      display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px;
+      font: 800 0.78rem/1.2 var(--mono); border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
+    }
+    .status-dot.ok { border-color: var(--ok); color: var(--ok); background: var(--ok-soft); }
+    .status-dot.err { border-color: var(--err); color: var(--err); background: var(--err-soft); }
+    .table-wrapper {
+      overflow: auto; max-inline-size: 100%; border: 1px solid var(--border); border-radius: 12px;
+      container-type: inline-size; margin-block: 12px;
+    }
+    .hw-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.88rem; }
+    .hw-table caption { text-align: start; padding: 10px 14px; font-weight: 800; color: var(--ink); background: var(--surface-2); border-bottom: 1px solid var(--border); }
+    .hw-table thead { position: sticky; inset-block-start: 0; z-index: 1; }
+    .hw-table th { background: var(--surface-2); color: var(--ink); text-align: start; padding: 10px 12px; border-bottom: 1px solid var(--border); font-weight: 800; }
+    .hw-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); color: var(--muted); }
+    .hw-table tbody th { background: var(--surface); color: var(--ink); font-weight: 700; position: sticky; inset-inline-start: 0; }
+    .accordion details {
+      border: 1px solid var(--border); border-radius: 12px; background: var(--surface);
+      padding: 12px 16px; margin-block-end: 10px;
+    }
+    .accordion summary {
+      list-style: none; display: flex; align-items: center; gap: 8px; cursor: pointer;
+      font-weight: 800; color: var(--ink); font-size: 0.94rem;
+    }
+    .accordion summary::before { content: "▸"; color: var(--accent); transition: rotate 0.2s; display: inline-block; }
+    .accordion details[open] > summary::before { rotate: 90deg; }
+    .accordion details > div { margin-block-start: 10px; color: var(--muted); font-size: 0.89rem; line-height: 1.6; }
+    .sha-pill {
+      display: block; word-break: break-all; font-family: var(--mono); font-size: 0.76rem;
+      padding: 8px 10px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--accent); direction: ltr; text-align: left;
+    }
+    .local-chat-box { display: grid; gap: 10px; margin-top: 12px; }
+    .local-chat-box textarea {
+      width: 100%; min-height: 76px; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border-hi); background: var(--surface-2); color: var(--ink);
+      font-family: var(--sans); font-size: 0.9rem; resize: vertical;
+    }
+    .local-chat-out {
+      min-height: 72px; padding: 12px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--ink);
+      font-size: 0.88rem; line-height: 1.6; white-space: pre-wrap;
+    }
+    .tb-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .lang-bar { display: flex; flex-wrap: wrap; gap: 5px; }
+    .lang-pill {
+      padding: 4px 9px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--ink); font: 700 0.75rem/1.2 var(--mono); cursor: pointer;
+    }
+    .lang-pill[aria-pressed="true"] { background: var(--accent); color: #051322; border-color: var(--accent); }
+    html[lang="ar"] .hero-badge { font-family: "Noto Sans Arabic", "Inter", system-ui, sans-serif; }
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <div class="tb-left">
+    <a class="brand" href="index.html" data-k="nav_back">← All Calculators</a>
+    <a class="tb-pill" href="../index.html" data-k="nav_labs">🧪 30 Labs</a>
+    <a class="tb-pill" href="../guides/index.html" data-k="nav_guides">📘 Playbooks</a>
+    <a class="tb-pill" href="wwtp-health-audit-retrofit.html" data-k="nav_audit">🩺 60s Audit</a>
+  </div>
+  <div class="tb-right">
+    <div class="lang-bar" role="group" aria-label="Language switcher">
+      <button type="button" class="lang-pill" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" class="lang-pill" data-set-lang="vi" aria-pressed="false">VI</button>
+      <button type="button" class="lang-pill" data-set-lang="es" aria-pressed="false">ES</button>
+      <button type="button" class="lang-pill" data-set-lang="ja" aria-pressed="false">JA</button>
+      <button type="button" class="lang-pill" data-set-lang="zh" aria-pressed="false">ZH</button>
+      <button type="button" class="lang-pill" data-set-lang="ar" aria-pressed="false">AR</button>
+    </div>
+    <button type="button" class="tb-pill" id="kit-theme-btn" data-k="nav_theme">🌓 Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../index.html" data-k="c_home">Home</a> ›
+    <a href="index.html" data-k="c_tools">Calculators</a> ›
+    <span data-k="c_cur">Offline AI 8B Desktop Kit</span>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-badge" data-k="badge">● 100% AIR-GAPPED DESKTOP AI · QWEN3-8B Q4_K_M (4.68 GiB) · 6 LANGUAGES</div>
+    <h1 data-k="h1">WaterTech Offline AI 8B Desktop Kit (Ollama &amp; llama.cpp)</h1>
+    <p class="hero-sub" data-k="sub">Run our fine-tuned 8-billion-parameter wastewater engineering model directly on your laptop or workstation — zero cloud fees, zero latency, and zero confidential plant dossier uploads.</p>
+  </section>
+
+  <section class="kit-grid" aria-label="Download and Local Connection">
+    <article class="kit-card">
+      <h2 data-k="dl_h2">📦 1. Official 3-Part GGUF Release &amp; SHA-256</h2>
+      <p data-k="dl_p">Hosted on GitHub Releases as 3 split binary parts (&lt;2 GiB each) for reliable resumable downloads on any plant network.</p>
+      <div class="probe-row">
+        <a class="btn-calc" target="_blank" rel="noopener noreferrer" href="https://github.com/NgocHuy2210/watertech-models/releases/tag/qwen3-8b-v1-6lang" data-k="dl_btn">⬇ Open GitHub Release (qwen3-8b-v1-6lang)</a>
+      </div>
+      <p style="margin-bottom:4px;font-weight:700;color:var(--ink);font-size:0.82rem;" data-k="sha_lbl">Combined GGUF SHA-256 Checksum (5,027,791,232 bytes):</p>
+      <code class="sha-pill">d8176dbec741e710dae44bffc9e87a241603afb6318c5333e06fdcf6df4179ad</code>
+      <p style="margin-top:12px;margin-bottom:4px;font-weight:700;color:var(--ink);font-size:0.84rem;" data-k="cmd_lbl">Quick macOS / Linux Reassemble &amp; Ollama Import:</p>
+      <pre class="code-box" id="cmd-unix">BASE="https://github.com/NgocHuy2210/watertech-models/releases/download/qwen3-8b-v1-6lang"
+for p in part01 part02 part03; do
+  curl -fL -C - -O "$BASE/watertech-qwen3-8b-v1-6lang-q4_k_m.gguf.$p"
+done
+cat watertech-qwen3-8b-v1-6lang-q4_k_m.gguf.part0* &gt; watertech-qwen3-8b-v1-6lang-q4_k_m.gguf
+sha256sum watertech-qwen3-8b-v1-6lang-q4_k_m.gguf
+ollama create watertech-8b -f Modelfile &amp;&amp; ollama run watertech-8b</pre>
+      <button type="button" class="copy-btn" data-copy="cmd-unix" data-k="btn_copy">📋 Copy Command</button>
+    </article>
+
+    <article class="kit-card">
+      <h2 data-k="probe_h2">🔌 2. Live Localhost AI Connection Tester</h2>
+      <p data-k="probe_p">Already running Ollama (<code>127.0.0.1:11434</code>) or llama-server (<code>127.0.0.1:8081</code>)? Ping your local machine directly from this browser — data never leaves your PC.</p>
+      <div class="probe-row">
+        <button type="button" class="btn-calc" id="btn-probe" data-k="probe_btn">⚡ Detect Local AI Engine</button>
+        <span class="status-dot" id="probe-status" data-k="probe_idle">● Not checked yet</span>
+      </div>
+      <div class="local-chat-box">
+        <label for="local-q" style="font-weight:700;font-size:0.84rem;color:var(--ink);" data-k="test_lbl">Test Prompt to Local WaterTech-8B:</label>
+        <textarea id="local-q">Calculate Soda Ash (Na2CO3) required for Q = 1,500 m3/d oxidizing 35 mg/L NH4-N with influent alkalinity 160 mg/L CaCO3 and no anoxic zone (target residual 80 mg/L).</textarea>
+        <div class="probe-row">
+          <button type="button" class="copy-btn" id="btn-ask-local" data-k="ask_btn">🚀 Send to Localhost AI</button>
+          <span style="font-size:0.78rem;color:var(--muted);" id="active-ep">Target: auto-detect</span>
+        </div>
+        <output class="local-chat-out" id="local-out" role="status" aria-live="polite" data-k="out_idle">Click "Detect Local AI Engine" after starting Ollama or llama-server.</output>
+      </div>
+    </article>
+  </section>
+
+  <section class="kit-card" style="margin-block:18px;">
+    <h2 data-k="hw_h2">💻 3. Hardware Sizing &amp; Expected Token Speed</h2>
+    <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="hw-cap">
+      <table class="hw-table">
+        <caption id="hw-cap" data-k="hw_cap">WaterTech-Qwen3-8B-v1-6Lang (Q4_K_M · 4.68 GiB) Desktop Performance</caption>
+        <thead>
+          <tr>
+            <th data-k="th_tier">Workstation Tier</th>
+            <th data-k="th_spec">Recommended Hardware</th>
+            <th data-k="th_spd">Expected Speed</th>
+            <th data-k="th_ctx">Context Window</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th data-k="r1_t">Apple Silicon (Best Silent)</th>
+            <td>MacBook / Mac mini M1–M4 (16 GB+ Unified RAM)</td>
+            <td>25–45 tok/s</td>
+            <td>8,192 tokens</td>
+          </tr>
+          <tr>
+            <th data-k="r2_t">NVIDIA GPU Workstation</th>
+            <td>RTX 3060 / 4060 / 4070 (6–8 GB+ VRAM)</td>
+            <td>40–75 tok/s</td>
+            <td>8,192 tokens</td>
+          </tr>
+          <tr>
+            <th data-k="r3_t">CPU-Only Field Laptop</th>
+            <td>16 GB RAM · 8+ cores (AVX2 / ARM64)</td>
+            <td>6–14 tok/s</td>
+            <td>4,096–8,192 tokens</td>
+          </tr>
+          <tr>
+            <th data-k="r4_t">Mobile Phone (Android APK)</th>
+            <td>Use our 1.7B Q4_K_M built into WaterTech APK v2.4.3</td>
+            <td>10–22 tok/s</td>
+            <td>4,096 tokens</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="accordion" aria-labelledby="faq-h2" style="margin-block:18px;">
+    <h2 id="faq-h2" style="margin:0 0 12px;font-size:1.1rem;" data-k="faq_h2">❓ Setup Tips &amp; Air-Gapped Privacy FAQ</h2>
+    <details>
+      <summary data-k="f1_q">How do I enable browser CORS for Ollama on Windows or macOS?</summary>
+      <div data-k="f1_a">Set environment variable <code>OLLAMA_ORIGINS=https://watertechexplained.tech</code> (Windows: <code>setx OLLAMA_ORIGINS "https://watertechexplained.tech"</code>; macOS: <code>launchctl setenv OLLAMA_ORIGINS "https://watertechexplained.tech"</code>) and restart Ollama. All inference stays 100% on <code>127.0.0.1</code>.</div>
+    </details>
+    <details>
+      <summary data-k="f2_q">Why is the 8B GGUF split into 3 parts on GitHub Releases?</summary>
+      <div data-k="f2_a">GitHub Releases limits individual assets to 2 GiB. Splitting into 3 parts (1.75 + 1.75 + 1.53 GB) also enables clean resumable downloads on slow plant Wi-Fi. Our installer scripts verify the exact SHA-256 hash after joining.</div>
+    </details>
+    <details>
+      <summary data-k="f3_q">What is the difference between the 1.7B Mobile model and 8B Desktop model?</summary>
+      <div data-k="f3_a">Both models are fine-tuned on the exact same verified engineering corpus (6 languages). The 1.7B Q4_K_M (~1.1 GB) runs effortlessly on Android phones, whereas the 8B Q4_K_M (4.68 GiB) delivers deeper multi-step mass-balance reasoning and long-form engineering report drafting on laptops and desktops.</div>
+    </details>
+  </section>
+
+  <footer class="wt-foot">
+    <span data-k="foot">© 2026 WaterTech Explained · Offline AI 8B Desktop Kit (100% Local · Zero Cloud Upload)</span>
+    <span>
+      <a href="../index.html">30 Labs</a> ·
+      <a href="index.html">Calculators</a> ·
+      <a href="../guides/index.html">Playbooks</a> ·
+      <a href="../privacy.html">Privacy</a>
+    </span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  const FONT_URLS = {
+    ja: "https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;800&display=swap",
+    zh: "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;800&display=swap",
+    ar: "https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@500;700;800&display=swap"
+  };
+  const I18N = {
+    en: {
+      nav_back: "← All Calculators", nav_labs: "🧪 30 Labs", nav_guides: "📘 Playbooks", nav_audit: "🩺 60s Audit", nav_theme: "🌓 Theme",
+      c_home: "Home", c_tools: "Calculators", c_cur: "Offline AI 8B Desktop Kit",
+      badge: "● 100% AIR-GAPPED DESKTOP AI · QWEN3-8B Q4_K_M (4.68 GiB) · 6 LANGUAGES",
+      h1: "WaterTech Offline AI 8B Desktop Kit (Ollama & llama.cpp)",
+      sub: "Run our fine-tuned 8-billion-parameter wastewater engineering model directly on your laptop or workstation — zero cloud fees, zero latency, and zero confidential plant dossier uploads.",
+      dl_h2: "📦 1. Official 3-Part GGUF Release & SHA-256",
+      dl_p: "Hosted on GitHub Releases as 3 split binary parts (<2 GiB each) for reliable resumable downloads on any plant network.",
+      dl_btn: "⬇ Open GitHub Release (qwen3-8b-v1-6lang)", sha_lbl: "Combined GGUF SHA-256 Checksum (5,027,791,232 bytes):",
+      cmd_lbl: "Quick macOS / Linux Reassemble & Ollama Import:", btn_copy: "📋 Copy Command",
+      probe_h2: "🔌 2. Live Localhost AI Connection Tester",
+      probe_p: "Already running Ollama (127.0.0.1:11434) or llama-server (127.0.0.1:8081)? Ping your local machine directly from this browser — data never leaves your PC.",
+      probe_btn: "⚡ Detect Local AI Engine", probe_idle: "● Not checked yet",
+      test_lbl: "Test Prompt to Local WaterTech-8B:", ask_btn: "🚀 Send to Localhost AI",
+      out_idle: "Click \"Detect Local AI Engine\" after starting Ollama or llama-server.",
+      hw_h2: "💻 3. Hardware Sizing & Expected Token Speed",
+      hw_cap: "WaterTech-Qwen3-8B-v1-6Lang (Q4_K_M · 4.68 GiB) Desktop Performance",
+      th_tier: "Workstation Tier", th_spec: "Recommended Hardware", th_spd: "Expected Speed", th_ctx: "Context Window",
+      r1_t: "Apple Silicon (Best Silent)", r2_t: "NVIDIA GPU Workstation", r3_t: "CPU-Only Field Laptop", r4_t: "Mobile Phone (Android APK)",
+      faq_h2: "❓ Setup Tips & Air-Gapped Privacy FAQ",
+      f1_q: "How do I enable browser CORS for Ollama on Windows or macOS?",
+      f1_a: "Set OLLAMA_ORIGINS=https://watertechexplained.tech and restart Ollama. All inference stays 100% on 127.0.0.1.",
+      f2_q: "Why is the 8B GGUF split into 3 parts on GitHub Releases?",
+      f2_a: "GitHub Releases caps single files at 2 GiB. Splitting into 3 parts (1.75 + 1.75 + 1.53 GB) allows clean resumable downloads on plant Wi-Fi, verified via SHA-256.",
+      f3_q: "What is the difference between the 1.7B Mobile model and 8B Desktop model?",
+      f3_a: "Both share the same verified 6-language wastewater corpus. 1.7B (~1.1 GB) runs on Android phones; 8B (4.68 GiB) provides deeper multi-step mass-balance reasoning on laptops/desktops.",
+      foot: "© 2026 WaterTech Explained · Offline AI 8B Desktop Kit (100% Local · Zero Cloud Upload)"
+    },
+    vi: {
+      nav_back: "← 31 Công cụ tính", nav_labs: "🧪 30 Mô phỏng", nav_guides: "📘 30 Cẩm nang", nav_audit: "🩺 Kiểm toán 60s", nav_theme: "🌓 Giao diện",
+      c_home: "Trang chủ", c_tools: "Công cụ tính", c_cur: "Bộ Cài AI 8B Offline Máy Tính",
+      badge: "● AI KỸ THUẬT CHẠY OFFLINE 100% · QWEN3-8B Q4_K_M (4,68 GiB) · 6 NGÔN NGỮ + QCVN 2025",
+      h1: "Bộ Cài AI Kỹ Thuật XLNT 8B Offline Cho Máy Tính (Ollama & llama.cpp)",
+      sub: "Chạy mô hình chuyên ngành xử lý nước thải 8 tỷ tham số ngay trên laptop/PC của bạn — không tốn phí API, dùng được ngoài nhà máy không có mạng, tuyệt đối không đẩy hồ sơ dự án mật lên đám mây (tích hợp QCVN 14/40:2025 bỏ Kq/Kf).",
+      dl_h2: "📦 1. Tải 3 Mảnh GGUF Chính Thức & Mã Kiểm Toàn Vẹn SHA-256",
+      dl_p: "Lưu trữ trên GitHub Releases thành 3 mảnh (<2 GiB/mảnh) để tải bền vững, tự tải tiếp nếu rớt mạng công trường.",
+      dl_btn: "⬇ Mở GitHub Release (qwen3-8b-v1-6lang)", sha_lbl: "Mã SHA-256 sau khi ghép (5.027.791.232 byte):",
+      cmd_lbl: "Lệnh tải, ghép & nạp vào Ollama nhanh (macOS / Linux):", btn_copy: "📋 Sao chép lệnh",
+      probe_h2: "🔌 2. Kiểm Tra Kết Nối AI Localhost Trực Tiếp",
+      probe_p: "Đã bật Ollama (127.0.0.1:11434) hoặc llama-server (127.0.0.1:8081)? Kiểm tra kết nối trực tiếp từ trình duyệt — dữ liệu không bao giờ rời khỏi máy tính của bạn.",
+      probe_btn: "⚡ Dò Tìm AI Localhost", probe_idle: "● Chưa kiểm tra",
+      test_lbl: "Thử gửi bài toán kỹ thuật tới WaterTech-8B nội bộ:", ask_btn: "🚀 Gửi tới AI Localhost",
+      out_idle: "Bấm \"Dò Tìm AI Localhost\" sau khi khởi động Ollama hoặc llama-server trên máy tính.",
+      hw_h2: "💻 3. Bảng Chọn Phần Cứng & Tốc Độ Dự Kiến",
+      hw_cap: "Hiệu năng thực tế WaterTech-Qwen3-8B-v1-6Lang (Q4_K_M · 4,68 GiB)",
+      th_tier: "Cấu Hình Máy", th_spec: "Phần Cứng Khuyến Nghị", th_spd: "Tốc Độ Dự Kiến", th_ctx: "Độ Dài Ngữ Cảnh",
+      r1_t: "Apple Silicon (Êm & Nhanh)", r2_t: "PC/Laptop Card Rời NVIDIA", r3_t: "Laptop Chạy CPU Thuần", r4_t: "Điện Thoại (App Android APK)",
+      faq_h2: "❓ Hướng Dẫn Thiết Lập & Bảo Mật Nội Bộ",
+      f1_q: "Làm sao bật quyền CORS cho Ollama để thử trực tiếp trên trình duyệt?",
+      f1_a: "Đặt biến môi trường OLLAMA_ORIGINS=https://watertechexplained.tech rồi khởi động lại Ollama. Mọi dữ liệu chỉ chạy nội bộ trên 127.0.0.1.",
+      f2_q: "Tại sao file GGUF 8B được tách thành 3 phần trên GitHub Releases?",
+      f2_a: "GitHub Releases giới hạn 2 GiB/file. Tách 3 mảnh (1,75 + 1,75 + 1,53 GB) giúp tải lại từng phần nếu Wi-Fi nhà máy chập chờn và đối chiếu khớp chuẩn SHA-256.",
+      f3_q: "Bản 8B Máy Tính khác gì so với bản 1.7B trên App Android?",
+      f3_a: "Cùng huấn luyện trên bộ tri thức 6 ngôn ngữ đã kiểm toán. Bản 1.7B (~1,1 GB) tối ưu chạy mượt trên điện thoại; bản 8B (4,68 GiB) cho khả năng tính toán nhiều bước & soạn thảo báo cáo BOD chuyên sâu hơn trên máy tính.",
+      foot: "© 2026 WaterTech Explained · Bộ Cài AI 8B Offline Máy Tính (100% Nội Bộ)"
+    },
+    es: {
+      nav_back: "← Calculadoras", nav_labs: "🧪 30 Labs", nav_guides: "📘 Guías", nav_audit: "🩺 Auditoría 60s", nav_theme: "🌓 Tema",
+      c_home: "Inicio", c_tools: "Calculadoras", c_cur: "Kit AI 8B Offline Escritorio",
+      badge: "● IA DE ESCRITORIO 100% OFFLINE · QWEN3-8B Q4_K_M (4.68 GiB) · 6 IDIOMAS",
+      h1: "Kit WaterTech IA 8B Offline para Escritorio (Ollama y llama.cpp)",
+      sub: "Ejecuta nuestro modelo especializado de ingeniería de aguas residuales de 8B parámetros localmente en tu portátil o PC: cero costos API y cero subida de datos confidenciales.",
+      dl_h2: "📦 1. Lanzamiento Oficial GGUF (3 Partes) y SHA-256",
+      dl_p: "Alojado en GitHub Releases en 3 archivos (<2 GiB cada uno) para descargas reanudables.",
+      dl_btn: "⬇ Abrir GitHub Release (qwen3-8b-v1-6lang)", sha_lbl: "Suma SHA-256 del GGUF unido (5,027,791,232 bytes):",
+      cmd_lbl: "Comando rápido macOS / Linux para unir e importar en Ollama:", btn_copy: "📋 Copiar comando",
+      probe_h2: "🔌 2. Probador de Conexión Localhost AI",
+      probe_p: "¿Ejecutando Ollama (127.0.0.1:11434) o llama-server (127.0.0.1:8081)? Verifica la conexión local desde tu navegador.",
+      probe_btn: "⚡ Detectar Motor Local", probe_idle: "● Sin verificar",
+      test_lbl: "Prueba con WaterTech-8B local:", ask_btn: "🚀 Enviar a Localhost AI",
+      out_idle: "Pulsa \"Detectar Motor Local\" tras iniciar Ollama o llama-server.",
+      hw_h2: "💻 3. Requisitos de Hardware y Velocidad",
+      hw_cap: "Rendimiento WaterTech-Qwen3-8B-v1-6Lang (Q4_K_M · 4.68 GiB)",
+      th_tier: "Nivel de Equipo", th_spec: "Hardware Recomendado", th_spd: "Velocidad Est.", th_ctx: "Contexto",
+      r1_t: "Apple Silicon", r2_t: "Estación GPU NVIDIA", r3_t: "Portátil solo CPU", r4_t: "Móvil (Android APK)",
+      faq_h2: "❓ Preguntas Frecuentes y Privacidad Local",
+      f1_q: "¿Cómo activar CORS en Ollama?", f1_a: "Define OLLAMA_ORIGINS=https://watertechexplained.tech y reinicia Ollama.",
+      f2_q: "¿Por qué está dividido en 3 partes?", f2_a: "GitHub Releases limita cada archivo a 2 GiB; el script une y verifica el SHA-256 exacto.",
+      f3_q: "¿Diferencia entre 1.7B móvil y 8B escritorio?", f3_a: "1.7B corre ligero en teléfonos Android; 8B ofrece razonamiento multi-paso más profundo en PC/Mac.",
+      foot: "© 2026 WaterTech Explained · Kit AI 8B Offline (100% Local)"
+    },
+    ja: {
+      nav_back: "← 全計算ツール", nav_labs: "🧪 30ラボ", nav_guides: "📘 ガイド", nav_audit: "🩺 60秒診断", nav_theme: "🌓 テーマ",
+      c_home: "ホーム", c_tools: "計算ツール", c_cur: "オフラインAI 8B デスクトップ版",
+      badge: "● 完全ローカル動作AI · QWEN3-8B Q4_K_M (4.68 GiB) · 6言語対応",
+      h1: "WaterTech オフラインAI 8B デスクトップキット (Ollama / llama.cpp)",
+      sub: "水処理・下水処理専門の80億パラメータAIをお手元のPCで完全オフライン実行。クラウド送信ゼロ、API課金ゼロで設計計算を支援します。",
+      dl_h2: "📦 1. 公式GGUF 3分割リリース＆SHA-256検証",
+      dl_p: "GitHub Releasesから2 GiB未満の3ファイルに分割配布。現場回線でも途中再開できます。",
+      dl_btn: "⬇ GitHub Releaseを開く (qwen3-8b-v1-6lang)", sha_lbl: "結合後GGUFのSHA-256ハッシュ (5,027,791,232 bytes):",
+      cmd_lbl: "macOS / Linux 結合＆Ollama登録コマンド:", btn_copy: "📋 コマンドをコピー",
+      probe_h2: "🔌 2. ローカルAI接続テスター (127.0.0.1)",
+      probe_p: "Ollama (127.0.0.1:11434) または llama-server (127.0.0.1:8081) が起動中なら、ブラウザから直接ローカル応答を確認できます。",
+      probe_btn: "⚡ ローカルAIを検出", probe_idle: "● 未確認",
+      test_lbl: "ローカル WaterTech-8B へのテスト質問:", ask_btn: "🚀 ローカルAIへ送信",
+      out_idle: "Ollamaまたはllama-server起動後に「ローカルAIを検出」を押してください。",
+      hw_h2: "💻 3. 推奨ハードウェアと生成速度",
+      hw_cap: "WaterTech-Qwen3-8B-v1-6Lang (Q4_K_M · 4.68 GiB) 性能目安",
+      th_tier: "構成区分", th_spec: "推奨ハードウェア", th_spd: "推定速度", th_ctx: "コンテキスト長",
+      r1_t: "Apple Silicon (静音推奨)", r2_t: "NVIDIA GPU 搭載PC", r3_t: "CPU専用ノートPC", r4_t: "スマートフォン (Android)",
+      faq_h2: "❓ セットアップ＆セキュリティFAQ",
+      f1_q: "ブラウザからOllamaへ接続するCORS設定は？", f1_a: "環境変数 OLLAMA_ORIGINS=https://watertechexplained.tech を設定してOllamaを再起動してください。",
+      f2_q: "なぜ3ファイルに分割されていますか？", f2_a: "GitHub Releasesの1ファイル2 GiB上限に対応するためです。結合後にSHA-256で完全一致を検証します。",
+      f3_q: "1.7Bモバイル版と8Bデスクトップ版の違いは？", f3_a: "1.7Bはスマホ向け軽量版、8BはPC向けに多段階の物質収支推論と長文設計書作成を強化した上位版です。",
+      foot: "© 2026 WaterTech Explained · オフラインAI 8B デスクトップキット"
+    },
+    zh: {
+      nav_back: "← 全部计算器", nav_labs: "🧪 30 仿真", nav_guides: "📘 排查指南", nav_audit: "🩺 60 秒体检", nav_theme: "🌓 主题",
+      c_home: "首页", c_tools: "计算器", c_cur: "桌面端离线 AI 8B 套件",
+      badge: "● 100% 本地离线水处理大模型 · QWEN3-8B Q4_K_M (4.68 GiB) · 6 种语言",
+      h1: "WaterTech 桌面端离线 AI 8B 套件（Ollama & llama.cpp）",
+      sub: "在您的笔记本或工作站本地运行 80 亿参数水处理专业大模型——零云端费用、零涉密图纸外传，断网也能做工艺核算。",
+      dl_h2: "📦 1. 官方 3 分卷 GGUF 下载与 SHA-256 校验",
+      dl_p: "托管于 GitHub Releases，拆分为 3 个小于 2 GiB 的分卷，支持断点续传。",
+      dl_btn: "⬇ 打开 GitHub Release (qwen3-8b-v1-6lang)", sha_lbl: "合并后 GGUF 完整 SHA-256（5,027,791,232 字节）：",
+      cmd_lbl: "macOS / Linux 一键合并并导入 Ollama：", btn_copy: "📋 复制命令",
+      probe_h2: "🔌 2. 本地 Localhost AI 实时连接测试",
+      probe_p: "已启动 Ollama (127.0.0.1:11434) 或 llama-server (127.0.0.1:8081)？直接从浏览器检测本地服务，数据不离开本机。",
+      probe_btn: "⚡ 检测本地 AI 引擎", probe_idle: "● 尚未检测",
+      test_lbl: "向本地 WaterTech-8B 发送测试题：", ask_btn: "🚀 发送到本地 AI",
+      out_idle: "启动 Ollama 或 llama-server 后点击“检测本地 AI 引擎”。",
+      hw_h2: "💻 3. 硬件配置与推理速度参考",
+      hw_cap: "WaterTech-Qwen3-8B-v1-6Lang (Q4_K_M · 4.68 GiB) 性能参考",
+      th_tier: "硬件档位", th_spec: "推荐配置", th_spd: "预计速度", th_ctx: "上下文长度",
+      r1_t: "Apple Silicon (静音首选)", r2_t: "NVIDIA 独显工作站", r3_t: "纯 CPU 办公笔记本", r4_t: "手机端 (Android APK)",
+      faq_h2: "❓ 安装提示与本地隐私问答",
+      f1_q: "如何为 Ollama 开启浏览器 CORS 允许？", f1_a: "设置环境变量 OLLAMA_ORIGINS=https://watertechexplained.tech 并重启 Ollama，推理全程留在 127.0.0.1。",
+      f2_q: "为什么 8B 模型要拆成 3 个分卷？", f2_a: "GitHub Releases 单文件上限为 2 GiB；拆分后便于水厂弱网续传，脚本会自动校验 SHA-256。",
+      f3_q: "1.7B 手机版和 8B 桌面版有什么区别？", f3_a: "1.7B（~1.1 GB）专为安卓手机端优化；8B（4.68 GiB）具备更强的多步物料衡算与方案编写深度。",
+      foot: "© 2026 WaterTech Explained · 桌面端离线 AI 8B 套件（100% 本地运行）"
+    },
+    ar: {
+      nav_back: "← جميع الحاسبات", nav_labs: "🧪 30 مختبراً", nav_guides: "📘 الأدلة", nav_audit: "🩺 فحص 60 ثانية", nav_theme: "🌓 المظهر",
+      c_home: "الرئيسية", c_tools: "الحاسبات", c_cur: "حزمة الذكاء الاصطناعي 8B دون إنترنت",
+      badge: "● ذكاء اصطناعي محلي 100% · QWEN3-8B Q4_K_M (4.68 GiB) · 6 لغات",
+      h1: "حزمة WaterTech للذكاء الاصطناعي 8B على سطح المكتب (Ollama و llama.cpp)",
+      sub: "شغّل نموذجنا الهندسي المتخصص لمعالجة المياه بقدرة 8 مليارات معلمة محلياً على حاسوبك — دون رسوم سحابية ودون رفع أي بيانات محطة سرية.",
+      dl_h2: "📦 1. تنزيل ملف GGUF الرسمي (3 أجزاء) والتحقق SHA-256",
+      dl_p: "مقسّم إلى 3 أجزاء أقل من 2 غيغابايت على GitHub Releases لسهولة الاستئناف على شبكات المحطات.",
+      dl_btn: "⬇ فتح إصدار GitHub (qwen3-8b-v1-6lang)", sha_lbl: "بصمة SHA-256 للملف المدمج (5,027,791,232 بايت):",
+      cmd_lbl: "أمر الدمج والاستيراد السريع في Ollama (macOS / Linux):", btn_copy: "📋 نسخ الأمر",
+      probe_h2: "🔌 2. فاحص الاتصال المحلي المباشر (Localhost)",
+      probe_p: "هل تشغّل Ollama (127.0.0.1:11434) أو llama-server (127.0.0.1:8081)؟ اختبر الاتصال مباشرة من المتصفح.",
+      probe_btn: "⚡ فحص المحرك المحلي", probe_idle: "● لم يُفحص بعد",
+      test_lbl: "سؤال اختباري إلى WaterTech-8B المحلي:", ask_btn: "🚀 إرسال إلى الذكاء المحلي",
+      out_idle: "اضغط «فحص المحرك المحلي» بعد تشغيل Ollama أو llama-server.",
+      hw_h2: "💻 3. متطلبات العتاد والسرعة المتوقعة",
+      hw_cap: "أداء WaterTech-Qwen3-8B-v1-6Lang (Q4_K_M · 4.68 GiB)",
+      th_tier: "فئة الجهاز", th_spec: "العتاد الموصى به", th_spd: "السرعة المتوقعة", th_ctx: "نافذة السياق",
+      r1_t: "Apple Silicon", r2_t: "محطة عمل NVIDIA GPU", r3_t: "حاسوب محمول CPU فقط", r4_t: "هاتف محمول (Android APK)",
+      faq_h2: "❓ أسئلة شائعة وإعداد الخصوصية المحلية",
+      f1_q: "كيف أفعّل CORS لمتصفح الويب مع Ollama؟", f1_a: "عيّن المتغير OLLAMA_ORIGINS=https://watertechexplained.tech وأعد تشغيل Ollama.",
+      f2_q: "لماذا تم تقسيم ملف 8B إلى 3 أجزاء؟", f2_a: "لأن حد الملف الواحد في GitHub هو 2 غيغابايت، ويتم التحقق الكامل عبر SHA-256 بعد الدمج.",
+      f3_q: "ما الفرق بين نموذج 1.7B للهاتف و 8B للحاسوب؟", f3_a: "1.7B خفيف لهواتف أندرويد، بينما 8B يمنح استدلالاً هندسياً متعدد الخطوات أعمق على الحواسيب.",
+      foot: "© 2026 WaterTech Explained · حزمة AI 8B المحلية (خصوصية 100%)"
+    }
+  };
+
+  let curLang = "en";
+  let activeMode = null; // "ollama" | "llama"
+
+  function ensureFont(lang) {
+    if (!FONT_URLS[lang] || document.getElementById("wt-font-" + lang)) return;
+    const lk = document.createElement("link");
+    lk.id = "wt-font-" + lang; lk.rel = "stylesheet"; lk.href = FONT_URLS[lang];
+    document.head.appendChild(lk);
+  }
+
+  function applyLang(l) {
+    curLang = I18N[l] ? l : "en";
+    document.documentElement.lang = curLang;
+    document.documentElement.dir = curLang === "ar" ? "rtl" : "ltr";
+    ensureFont(curLang);
+    try { localStorage.setItem("wt_lang", curLang); } catch (_) {}
+    document.querySelectorAll("[data-set-lang]").forEach((b) => {
+      b.setAttribute("aria-pressed", b.getAttribute("data-set-lang") === curLang ? "true" : "false");
+    });
+    const dict = I18N[curLang];
+    document.querySelectorAll("[data-k]").forEach((el) => {
+      const k = el.getAttribute("data-k");
+      if (dict[k]) el.textContent = dict[k];
+    });
+  }
+
+  async function probeLocal() {
+    const st = document.getElementById("probe-status");
+    const ep = document.getElementById("active-ep");
+    st.className = "status-dot";
+    st.textContent = "● Probing 127.0.0.1...";
+    // 1. Try Ollama
+    try {
+      const r = await fetch("http://127.0.0.1:11434/api/tags", { signal: AbortSignal.timeout(2200) });
+      if (r.ok) {
+        const d = await r.json();
+        const names = (d.models || []).map((m) => m.name);
+        activeMode = "ollama";
+        st.className = "status-dot ok";
+        st.textContent = `● Ollama ONLINE (${names.length} models)`;
+        ep.textContent = "Target: http://127.0.0.1:11434 (watertech-8b)";
+        return;
+      }
+    } catch (_) {}
+    // 2. Try llama-server
+    try {
+      const r = await fetch("http://127.0.0.1:8081/health", { signal: AbortSignal.timeout(2200) });
+      if (r.ok) {
+        activeMode = "llama";
+        st.className = "status-dot ok";
+        st.textContent = "● llama-server ONLINE (:8081)";
+        ep.textContent = "Target: http://127.0.0.1:8081/v1/chat/completions";
+        return;
+      }
+    } catch (_) {}
+    activeMode = null;
+    st.className = "status-dot err";
+    st.textContent = "● Offline (start Ollama or llama-server + CORS)";
+    ep.textContent = "Target: not detected";
+  }
+
+  async function askLocal() {
+    const out = document.getElementById("local-out");
+    const q = document.getElementById("local-q").value.trim();
+    if (!q) return;
+    if (!activeMode) await probeLocal();
+    if (!activeMode) {
+      out.textContent = "No local engine detected on 127.0.0.1:11434 or 127.0.0.1:8081. Start Ollama with OLLAMA_ORIGINS=https://watertechexplained.tech or llama-server first.";
+      return;
+    }
+    out.textContent = "Running local 8B inference on your machine...";
+    try {
+      if (activeMode === "ollama") {
+        const r = await fetch("http://127.0.0.1:11434/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ model: "watertech-8b", stream: false, messages: [{ role: "user", content: q }] })
+        });
+        const d = await r.json();
+        out.textContent = (d.message && d.message.content) || JSON.stringify(d);
+      } else {
+        const r = await fetch("http://127.0.0.1:8081/v1/chat/completions", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ model: "watertech-8b", temperature: 0.15, messages: [{ role: "user", content: q }] })
+        });
+        const d = await r.json();
+        out.textContent = (d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content) || JSON.stringify(d);
+      }
+    } catch (e) {
+      out.textContent = "Local request failed: " + e.message;
+    }
+  }
+
+  document.querySelectorAll("[data-set-lang]").forEach((b) => b.addEventListener("click", () => applyLang(b.getAttribute("data-set-lang"))));
+  document.querySelectorAll("[data-copy]").forEach((b) => {
+    b.addEventListener("click", () => {
+      const el = document.getElementById(b.getAttribute("data-copy"));
+      if (el && navigator.clipboard) {
+        navigator.clipboard.writeText(el.textContent).then(() => {
+          const orig = b.textContent; b.textContent = "✓ Copied!";
+          setTimeout(() => { b.textContent = orig; }, 1500);
+        }).catch(() => {});
+      }
+    });
+  });
+  document.getElementById("btn-probe").addEventListener("click", probeLocal);
+  document.getElementById("btn-ask-local").addEventListener("click", askLocal);
+  document.getElementById("kit-theme-btn").addEventListener("click", () => {
+    if (window.WaterTechTheme && window.WaterTechTheme.toggleMode) window.WaterTechTheme.toggleMode();
+  });
+
+  const p = new URLSearchParams(window.location.search);
+  let initL = (p.get("lang") || "").slice(0, 2).toLowerCase();
+  if (!I18N[initL]) { try { initL = (localStorage.getItem("wt_lang") || "").slice(0, 2).toLowerCase(); } catch (_) {} }
+  applyLang(I18N[initL] ? initL : "en");
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Belt Filter Press vs. Decanter Centrifuge vs. Volute Screw Press: Engineering Comparison — WaterTech Explained</title>
+  <meta name="description" content="Compare Belt Filter Presses, High-G Decanter Centrifuges, and Volute Multi-Disc Screw Presses across cake dryness (% DS), polymer dose (kg/t DS), power (kWh/t), wash water, odor, and 20× hauling savings." />
+  <link rel="canonical" href="https://watertechexplained.tech/guides/compare-belt-press-vs-centrifuge-vs-screw-press.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/guides/compare-belt-press-vs-centrifuge-vs-screw-press.html" />
+  <meta property="og:title" content="Belt Filter Press vs. Decanter Centrifuge vs. Volute Screw Press: Engineering Comparison" />
+  <meta property="og:description" content="Compare Belt Filter Presses, High-G Decanter Centrifuges, and Volute Multi-Disc Screw Presses across cake dryness (% DS), polymer dose (kg/t DS), power (kWh/t), wash water, odor, and 20× hauling savings." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=7" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../tools/calc_common.css?v=5" />
+  <style>
+.cmp-hero { margin-block: 16px 22px; }
+.cmp-badge {
+  display: inline-block; padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--border-hi); background: var(--surface-2);
+  color: var(--accent); font: 800 0.75rem/1.2 var(--mono); letter-spacing: 0.04em;
+  margin-block-end: 10px;
+}
+.cmp-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 20px; margin-block: 18px;
+}
+.cmp-card h2 { margin: 0 0 12px; font-size: 1.15rem; color: var(--ink); }
+.table-wrapper {
+  overflow: auto; max-inline-size: 100%; max-block-size: min(640px, 78vh);
+  border: 1px solid var(--border); border-radius: 12px; container-type: inline-size;
+}
+.cmp-tbl { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.88rem; }
+.cmp-tbl caption {
+  text-align: start; padding: 10px 14px; font-weight: 800; color: var(--ink);
+  background: var(--surface-2); border-bottom: 1px solid var(--border);
+}
+.cmp-tbl thead { position: sticky; inset-block-start: 0; z-index: 2; }
+.cmp-tbl thead th {
+  background: #0f2744; color: #f8fafc; text-align: start; padding: 11px 12px;
+  border-bottom: 1px solid var(--border); font-weight: 800; white-space: nowrap;
+}
+.cmp-tbl tbody th {
+  position: sticky; inset-inline-start: 0; z-index: 1;
+  background: var(--surface-2); color: var(--ink); text-align: start;
+  padding: 10px 12px; border-bottom: 1px solid var(--border); font-weight: 800;
+  min-inline-size: 170px;
+}
+.cmp-tbl td {
+  padding: 10px 12px; border-bottom: 1px solid var(--border); color: var(--muted);
+  vertical-align: top; line-height: 1.5; min-inline-size: 165px;
+}
+.cmp-tbl tbody tr:nth-child(even) td { background: rgba(148,163,184,0.04); }
+@container (width < 620px) {
+  .cmp-tbl, .cmp-tbl caption, .cmp-tbl thead, .cmp-tbl tbody, .cmp-tbl tr, .cmp-tbl th, .cmp-tbl td { display: block; width: 100%; }
+  .cmp-tbl thead { display: none; }
+  .cmp-tbl tr { margin-block-end: 12px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .cmp-tbl tbody th { position: sticky; inset-block-start: 0; border-bottom: 1px solid var(--border); }
+  .cmp-tbl td { min-inline-size: 0; }
+  .cmp-tbl td::before { content: attr(data-col) ": "; font-weight: 800; color: var(--ink); }
+}
+.pick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.pick-item {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--accent); border-radius: 12px; padding: 14px;
+}
+.pick-item h3 { margin: 0 0 6px; font-size: 0.96rem; color: var(--ink); }
+.pick-item p { margin: 0; font-size: 0.87rem; color: var(--muted); line-height: 1.55; }
+.accordion details {
+  border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2);
+  padding: 12px 15px; margin-block-end: 10px;
+}
+.accordion summary {
+  list-style: none; display: flex; align-items: center; gap: 8px;
+  cursor: pointer; font-weight: 800; color: var(--ink); font-size: 0.94rem;
+}
+.accordion summary::before { content: "▸"; color: var(--accent); transition: rotate 0.2s; }
+.accordion details[open] > summary::before { rotate: 90deg; }
+.accordion details > p { margin: 10px 0 0; color: var(--muted); font-size: 0.89rem; line-height: 1.6; }
+.cmp-cta {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+  background: linear-gradient(135deg, rgba(14,165,233,0.14), rgba(245,158,11,0.12));
+  border: 1px solid var(--border-hi); border-radius: 16px; padding: 18px 20px; margin-block: 18px;
+}
+.cmp-cta h3 { margin: 0 0 5px; font-size: 1.05rem; color: var(--ink); }
+.cmp-cta p { margin: 0; font-size: 0.88rem; color: var(--muted); max-width: 660px; }
+.cmp-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.lang-toggle { display: inline-flex; gap: 5px; }
+.lang-btn {
+  padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--ink); font: 800 0.76rem/1.2 var(--mono); cursor: pointer;
+}
+.lang-btn[aria-pressed="true"] { background: var(--accent); color: #051322; border-color: var(--accent); }
+</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does raising cake dryness from 16% to 22% DS save so much money?", "acceptedAnswer": {"@type": "Answer", "text": "Wet cake tonnage = Dry Solids ÷ DS%. Going from 16% to 22% DS cuts wet hauling weight by 27% every single day — often paying back a higher-CAPEX press in 18–30 months!"}}, {"@type": "Question", "name": "Why does dewatering filtrate spike aeration tank Ammonia?", "acceptedAnswer": {"@type": "Answer", "text": "Anaerobic digester & sludge-holding centrate/filtrate carries 400–1,000 mg/L NH₄⁺-N. Returning it during daytime peak flow can add 15–25% hidden ammonia load — always equalize and bleed at night!"}}]}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="tb-left">
+    <a class="brand" href="index.html">← All Playbooks</a>
+    <a class="tb-pill" href="../index.html">🧪 30 Labs</a>
+    <a class="tb-pill" href="../tools/index.html">🧮 Calculators</a>
+    <a class="tb-pill" href="../tools/wwtp-health-audit-retrofit.html">🩺 60s Audit</a>
+  </div>
+  <div class="tb-right" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+    <div class="lang-toggle" role="group" aria-label="Language"><button type="button" class="lang-btn" data-cl="en" aria-pressed="true">EN</button><button type="button" class="lang-btn" data-cl="vi" aria-pressed="false">VI</button></div>
+    <button type="button" class="tb-pill" onclick="window.WaterTechTheme&&window.WaterTechTheme.toggleMode()">🌓 Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a> ›
+    <a href="index.html">Playbooks</a> ›
+    <span>Belt Filter Press vs. Decanter Centrifuge vs. Volute Screw Press: Engineering Comparison</span>
+  </nav>
+
+  <section class="cmp-hero">
+    <div class="cmp-badge" id="c-badge">● SLUDGE DEWATERING · CAKE DRY SOLIDS, POLYMER &amp; LIFECYCLE OPEX</div>
+    <h1 id="c-h1">Belt Filter Press vs. Decanter Centrifuge vs. Volute Screw Press: Engineering Comparison</h1>
+    <p class="hero-sub" id="c-desc">Compare Belt Filter Presses, High-G Decanter Centrifuges, and Volute Multi-Disc Screw Presses across cake dryness (% DS), polymer dose (kg/t DS), power (kWh/t), wash water, odor, and 20× hauling savings.</p>
+    <div class="cmp-btns">
+      <a class="btn-calc" id="c-lab-btn" href="../simulations/sludge_dewatering_lab.html">🧪 Compare Belt vs. Centrifuge vs. Press Live →</a>
+      <a class="btn-sec" id="c-tool-btn" href="../tools/sludge-dewatering-99-to-80-polymer-calculator.html">🧮 Open 99%→80% Dewatering &amp; Polymer Calculator →</a>
+    </div>
+  </section>
+
+  <section class="cmp-card">
+    <h2 id="c-h-mat">📊 Side-by-Side Engineering Comparison Matrix</h2>
+    <div id="c-tbl-host"><div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cmp-cap"><table class="cmp-tbl"><caption id="cmp-cap">Belt Filter Press vs. Decanter Centrifuge vs. Volute Screw Press: Engineering Comparison</caption><thead><tr><th>Dewatering Metric</th><th>Belt Filter Press (BFP)</th><th>Decanter Centrifuge</th><th>Volute Multi-Disc Screw Press</th></tr></thead><tbody><tr><th>Typical Cake Dryness (WAS)</th><td data-col="Belt Filter Press (BFP)">15 – 20% DS</td><td data-col="Decanter Centrifuge">20 – 25% DS (driest continuous)</td><td data-col="Volute Multi-Disc Screw Press">16 – 22% DS (best on oily/DAF sludge!)</td></tr><tr><th>Cationic Polymer Dosage</th><td data-col="Belt Filter Press (BFP)">5 – 8 kg/t DS (lowest)</td><td data-col="Decanter Centrifuge">8 – 13 kg/t DS (highest shear)</td><td data-col="Volute Multi-Disc Screw Press">6 – 10 kg/t DS (moderate)</td></tr><tr><th>Electrical Power Consumption</th><td data-col="Belt Filter Press (BFP)">15 – 30 kWh/t DS (low)</td><td data-col="Decanter Centrifuge">50 – 90 kWh/t DS (high-G motor)</td><td data-col="Volute Multi-Disc Screw Press">5 – 15 kWh/t DS (ultra-low ~2–5 RPM!)</td></tr><tr><th>Continuous Wash Water Needed</th><td data-col="Belt Filter Press (BFP)">HIGH (50–100% of sludge flow!)</td><td data-col="Decanter Centrifuge">Very Low (flush only at shutdown)</td><td data-col="Volute Multi-Disc Screw Press">Very Low (~1–5% intermittent spray)</td></tr><tr><th>Odor Containment &amp; Noise</th><td data-col="Belt Filter Press (BFP)">Open frame (high odor/aerosol)</td><td data-col="Decanter Centrifuge">Fully enclosed (zero odor, noisy)</td><td data-col="Volute Multi-Disc Screw Press">Compact enclosed hood (quiet, low odor)</td></tr><tr><th>Oily / DAF / Grease Sludge</th><td data-col="Belt Filter Press (BFP)">Poor — blinds belt weave quickly!</td><td data-col="Decanter Centrifuge">Good (handles high-oil waste)</td><td data-col="Volute Multi-Disc Screw Press">EXCELLENT (self-cleaning moving rings!)</td></tr><tr><th>Unattended 24/7 Automation</th><td data-col="Belt Filter Press (BFP)">Low (needs operator watching belt)</td><td data-col="Decanter Centrifuge">High (automated torque control)</td><td data-col="Volute Multi-Disc Screw Press">VERY HIGH (runs 24/7 unattended)</td></tr><tr><th>Wear Parts &amp; Overhaul Cost</th><td data-col="Belt Filter Press (BFP)">Belt cloths &amp; bearings (moderate)</td><td data-col="Decanter Centrifuge">Scroll hard-facing rebuild (high)</td><td data-col="Volute Multi-Disc Screw Press">Moving rings (long 5–8 yr life, low cost)</td></tr></tbody></table></div></div>
+  </section>
+
+  <section class="cmp-card">
+    <h2 id="c-h-pick">🎯 Engineering Decision Guide: When to Choose Each Option</h2>
+    <div class="pick-grid" id="c-picks"><article class="pick-item"><h3>Choose Volute Screw Press</h3><p>For small-to-medium plants (&lt;10,000 m³/d), oily food/DAF sludge, unattended overnight runs, and ultra-low electricity + wash-water bills.</p></article><article class="pick-item"><h3>Choose Decanter Centrifuge</h3><p>For large municipal plants (&gt;10,000 m³/d) where every +3% cake dryness slashes massive wet-cake hauling tariffs and odor enclosure is mandatory.</p></article><article class="pick-item"><h3>Choose Belt Filter Press</h3><p>When upfront CAPEX is tight and wash water + daytime operator staffing are readily available — avoid on sticky grease-heavy sludges!</p></article></div>
+  </section>
+
+  <section class="cmp-card accordion" aria-labelledby="c-h-faq">
+    <h2 id="c-h-faq">❓ Common Engineering &amp; Exam Questions</h2>
+    <div id="c-faqs"><details><summary>Why does raising cake dryness from 16% to 22% DS save so much money?</summary><p>Wet cake tonnage = Dry Solids ÷ DS%. Going from 16% to 22% DS cuts wet hauling weight by 27% every single day — often paying back a higher-CAPEX press in 18–30 months!</p></details><details><summary>Why does dewatering filtrate spike aeration tank Ammonia?</summary><p>Anaerobic digester &amp; sludge-holding centrate/filtrate carries 400–1,000 mg/L NH₄⁺-N. Returning it during daytime peak flow can add 15–25% hidden ammonia load — always equalize and bleed at night!</p></details></div>
+  </section>
+
+  <section class="cmp-cta">
+    <div>
+      <h3 id="c-cta-h">📘 Download Free 11-Page Wastewater Field Handbook Sample (PDF)</h3>
+      <p id="c-cta-p">Includes 8 core formula modules, 6 emergency 5-step operator checklists, and 12 quick design benchmarks — zero signup required.</p>
+    </div>
+    <a class="btn-calc" id="c-cta-pdf" target="_blank" rel="noopener noreferrer" href="../assets/WaterTech_Field_Handbook_Sample_EN.pdf">⬇ Free 11-Page Handbook PDF (EN)</a>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Engineering Technology Comparison Series</span>
+    <span>
+      <a href="../index.html">30 Labs</a> ·
+      <a href="index.html">Playbooks</a> ·
+      <a href="../tools/index.html">Calculators</a> ·
+      <a href="../tools/offline-ai-desktop.html">Offline AI 8B</a> ·
+      <a href="../privacy.html">Privacy</a>
+    </span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  const DATA = {"en": {"badge": "SLUDGE DEWATERING · CAKE DRY SOLIDS, POLYMER & LIFECYCLE OPEX", "title": "Belt Filter Press vs. Decanter Centrifuge vs. Volute Screw Press: Engineering Comparison", "desc": "Compare Belt Filter Presses, High-G Decanter Centrifuges, and Volute Multi-Disc Screw Presses across cake dryness (% DS), polymer dose (kg/t DS), power (kWh/t), wash water, odor, and 20× hauling savings.", "cols": ["Dewatering Metric", "Belt Filter Press (BFP)", "Decanter Centrifuge", "Volute Multi-Disc Screw Press"], "rows": [["Typical Cake Dryness (WAS)", "15 – 20% DS", "20 – 25% DS (driest continuous)", "16 – 22% DS (best on oily/DAF sludge!)"], ["Cationic Polymer Dosage", "5 – 8 kg/t DS (lowest)", "8 – 13 kg/t DS (highest shear)", "6 – 10 kg/t DS (moderate)"], ["Electrical Power Consumption", "15 – 30 kWh/t DS (low)", "50 – 90 kWh/t DS (high-G motor)", "5 – 15 kWh/t DS (ultra-low ~2–5 RPM!)"], ["Continuous Wash Water Needed", "HIGH (50–100% of sludge flow!)", "Very Low (flush only at shutdown)", "Very Low (~1–5% intermittent spray)"], ["Odor Containment & Noise", "Open frame (high odor/aerosol)", "Fully enclosed (zero odor, noisy)", "Compact enclosed hood (quiet, low odor)"], ["Oily / DAF / Grease Sludge", "Poor — blinds belt weave quickly!", "Good (handles high-oil waste)", "EXCELLENT (self-cleaning moving rings!)"], ["Unattended 24/7 Automation", "Low (needs operator watching belt)", "High (automated torque control)", "VERY HIGH (runs 24/7 unattended)"], ["Wear Parts & Overhaul Cost", "Belt cloths & bearings (moderate)", "Scroll hard-facing rebuild (high)", "Moving rings (long 5–8 yr life, low cost)"]], "picks": [["Choose Volute Screw Press", "For small-to-medium plants (<10,000 m³/d), oily food/DAF sludge, unattended overnight runs, and ultra-low electricity + wash-water bills."], ["Choose Decanter Centrifuge", "For large municipal plants (>10,000 m³/d) where every +3% cake dryness slashes massive wet-cake hauling tariffs and odor enclosure is mandatory."], ["Choose Belt Filter Press", "When upfront CAPEX is tight and wash water + daytime operator staffing are readily available — avoid on sticky grease-heavy sludges!"]], "faqs": [["Why does raising cake dryness from 16% to 22% DS save so much money?", "Wet cake tonnage = Dry Solids ÷ DS%. Going from 16% to 22% DS cuts wet hauling weight by 27% every single day — often paying back a higher-CAPEX press in 18–30 months!"], ["Why does dewatering filtrate spike aeration tank Ammonia?", "Anaerobic digester & sludge-holding centrate/filtrate carries 400–1,000 mg/L NH₄⁺-N. Returning it during daytime peak flow can add 15–25% hidden ammonia load — always equalize and bleed at night!"]], "lab_lbl": "🧪 Compare Belt vs. Centrifuge vs. Press Live →", "tool_lbl": "🧮 Open 99%→80% Dewatering & Polymer Calculator →", "back": "← All Playbooks", "labs": "🧪 30 Labs", "tools": "🧮 Calculators", "audit": "🩺 60s Audit", "theme": "🌓 Theme", "c_home": "Home", "c_guides": "Playbooks", "h_matrix": "📊 Side-by-Side Engineering Comparison Matrix", "h_picks": "🎯 Engineering Decision Guide: When to Choose Each Option", "h_faq": "❓ Common Engineering & Exam Questions", "cta_h": "📘 Download Free 11-Page Wastewater Field Handbook Sample (PDF)", "cta_p": "Includes 8 core formula modules, 6 emergency 5-step operator checklists, and 12 quick design benchmarks — zero signup required.", "cta_pdf": "⬇ Free 11-Page Handbook PDF (EN)", "pdf_href": "../assets/WaterTech_Field_Handbook_Sample_EN.pdf", "foot": "© 2026 WaterTech Explained · Engineering Technology Comparison Series"}, "vi": {"badge": "SO SÁNH MÁY ÉP BÙN · BĂNG TẢI vs. LY TÂM vs. TRỤC VÍT ĐA ĐĨA", "title": "So Sánh Máy Ép Bùn Băng Tải vs. Máy Ép Ly Tâm vs. Máy Ép Trục Vít (Volute)", "desc": "So sánh chi tiết 3 dòng máy ép bùn phổ biến (Băng tải, Ly tâm Decanter, Trục vít đa đĩa Volute) về độ khô bùn bánh (% DS), liều Polymer, điện năng kWh/tấn, nước rửa băng, mùi hôi và chi phí đổ bùn.", "cols": ["Chỉ Tiêu Ép Bùn", "Máy Ép Băng Tải (BFP)", "Máy Ép Bùn Ly Tâm (Decanter)", "Máy Ép Trục Vít Đa Đĩa (Volute)"], "rows": [["Độ khô bùn bánh sau ép (WAS)", "15 – 20% DS", "20 – 25% DS (khô nhất dòng liên tục)", "16 – 22% DS (rất mạnh với bùn dầu/DAF!)"], ["Liều lượng Polymer Cation", "5 – 8 kg/tấn DS (thấp nhất)", "8 – 13 kg/tấn DS (cao do lực cắt lớn)", "6 – 10 kg/tấn DS (trung bình)"], ["Tiêu hao điện năng", "15 – 30 kWh/tấn DS (thấp)", "50 – 90 kWh/tấn DS (vòng tua cao)", "5 – 15 kWh/tấn DS (siêu tiết kiệm, 2–5 vòng/ph!)"], ["Nước sạch rửa băng liên tục", "RẤT LỚN (bằng 50–100% lưu lượng bùn!)", "Rất ít (chỉ tráng khi dừng máy)", "Cực ít (~1–5%, xịt gián đoạn)"], ["Kiểm soát mùi hôi & độ ồn", "Khung hở (dễ phát tán mùi/hơi ẩm)", "Kín hoàn toàn (ít mùi, tiếng ồn cao)", "Vỏ che kín gọn (siêu êm, ít mùi)"], ["Xử lý bùn dầu mỡ / bùn DAF", "Kém — nhanh bít tắc lưới băng tải!", "Tốt (chịu được hàm lượng dầu cao)", "XUẤT SẮC (vòng di động tự gạt chống nghẹt!)"], ["Chạy tự động 24/7 không người trực", "Thấp (hay phải canh lệch băng tải)", "Cao (tự chỉnh mô-men vi sai)", "RẤT CAO (chạy xuyên đêm không cần trực)"], ["Chi phí phụ tùng bảo dưỡng", "Thay vải băng tải & vòng bi (vừa)", "Đắp cứng trục vít ly tâm (đắt)", "Thay đĩa động/tĩnh (bền 5–8 năm, rẻ)"]], "picks": [["Chọn Máy Ép Trục Vít (Volute)", "Cho trạm nhỏ–vừa (< 10.000 m³/ngđ), bùn thực phẩm/DAF nhiều dầu mỡ, cần chạy tự động 24/7 ít tốn điện và gần như không tốn nước rửa."], ["Chọn Máy Ép Ly Tâm (Decanter)", "Cho trạm đô thị lớn (> 10.000 m³/ngđ) nơi mỗi 3% tăng độ khô giúp tiết kiệm hàng tỷ đồng tiền thuê đổ bùn mỗi năm và yêu cầu kín mùi."], ["Chọn Máy Ép Băng Tải", "Khi ngân sách CAPEX ban đầu gọn, có sẵn nhân công trực ca ngày và nguồn nước rửa dồi dào (tránh dùng cho bùn chứa nhiều mỡ/keo)."]], "faqs": [["Tại sao nâng độ khô bùn bánh từ 16% lên 22% DS lại tiết kiệm tiền lớn đến vậy?", "Khối lượng bùn ướt phải thuê đổ = Bùn khô ÷ %DS. Tăng từ 16% lên 22% cắt giảm ngay 27% số tấn bùn thuê chở mỗi ngày — thường hoàn vốn chênh lệch máy chỉ sau 1,5–2,5 năm!"], ["Tại sao nước ép bùn hồi về đầu trạm lại làm tăng vọt Amoni bể Aerotank?", "Nước tách bùn từ bể nén/phân hủy chứa 400–1.000 mg/L NH₄⁺-N, có thể cộng thêm 15–25% tải Amoni ẩn cho trạm. Luôn hồi từ từ vào ban đêm qua bể điều hòa!"]], "lab_lbl": "🧪 Mở Lab So Sánh Máy Ép Bùn & 20× Giảm Thể Tích →", "tool_lbl": "🧮 Mở Công Cụ Tính Ép Bùn & Liều Polymer →", "back": "← 30 Cẩm nang", "labs": "🧪 30 Mô phỏng", "tools": "🧮 31 Công cụ tính", "audit": "🩺 Kiểm toán 60s", "theme": "🌓 Giao diện", "c_home": "Trang chủ", "c_guides": "Cẩm nang", "h_matrix": "📊 Ma Trận So Sánh Thông Số Kỹ Thuật & Chi Phí", "h_picks": "🎯 Hướng Dẫn Chọn Công Nghệ Theo Bài Toán Thực Tế", "h_faq": "❓ Câu Hỏi Kỹ Thuật & Bẫy Vận Hành Hay Gặp", "cta_h": "📘 Tải Miễn Phí Sổ Tay Kỹ Thuật XLNT Bản Rút Gọn 11 Trang (PDF)", "cta_p": "Gồm 8 mô-đun công thức cốt lõi (7,14 / 8,34 / SVI / Van Kleeck), 6 checklist sự cố khẩn cấp và 12 bảng hằng số thiết kế.", "cta_pdf": "⬇ Tải Sổ Tay PDF 11 Trang (Tiếng Việt)", "pdf_href": "../assets/WaterTech_Field_Handbook_Sample_VI.pdf", "foot": "© 2026 WaterTech Explained · Chuyên Đề So Sánh Công Nghệ Xử Lý Nước Thải"}};
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function setLang(l){
+    const d = DATA[l] || DATA.en;
+    document.documentElement.lang = l;
+    try { localStorage.setItem("wt_lang", l); } catch(_){}
+    document.querySelectorAll("[data-cl]").forEach(b => b.setAttribute("aria-pressed", b.getAttribute("data-cl")===l ? "true" : "false"));
+    document.getElementById("c-badge").textContent = d.badge;
+    document.getElementById("c-h1").textContent = d.title;
+    document.getElementById("c-desc").textContent = d.desc;
+    document.getElementById("c-h-mat").textContent = d.h_matrix;
+    document.getElementById("c-h-pick").textContent = d.h_picks;
+    document.getElementById("c-h-faq").textContent = d.h_faq;
+    document.getElementById("c-cta-h").textContent = d.cta_h;
+    document.getElementById("c-cta-p").textContent = d.cta_p;
+    const pdfBtn = document.getElementById("c-cta-pdf");
+    pdfBtn.textContent = d.cta_pdf; pdfBtn.href = d.pdf_href;
+    document.getElementById("c-lab-btn").textContent = d.lab_lbl;
+    document.getElementById("c-tool-btn").textContent = d.tool_lbl;
+    const ths = d.cols.map(c => `<th>${esc(c)}</th>`).join("");
+    const trs = d.rows.map(r => `<tr><th>${esc(r[0])}</th>` + r.slice(1).map((v,i)=>`<td data-col="${esc(d.cols[i+1]||'')}">${esc(v)}</td>`).join("") + `</tr>`).join("");
+    document.getElementById("c-tbl-host").innerHTML = `<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cmp-cap"><table class="cmp-tbl"><caption id="cmp-cap">${esc(d.title)}</caption><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`;
+    document.getElementById("c-picks").innerHTML = d.picks.map(([h,p]) => `<article class="pick-item"><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join("");
+    document.getElementById("c-faqs").innerHTML = d.faqs.map(([q,a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+  }
+  document.querySelectorAll("[data-cl]").forEach(b => b.addEventListener("click", () => setLang(b.getAttribute("data-cl"))));
+  const p = new URLSearchParams(location.search).get("lang");
+  if (p === "vi") setLang("vi");
+})();
+</script>
+</body>
+</html>

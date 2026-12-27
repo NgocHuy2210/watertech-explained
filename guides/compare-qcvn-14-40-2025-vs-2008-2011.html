@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>So Sánh Chi Tiết QCVN 14:2025 &amp; 40:2025/BTNMT (Bỏ Kq/Kf) vs. Quy Chuẩn Cũ 2008/2011 — WaterTech Explained</title>
+  <meta name="description" content="Phân tích thay đổi cốt lõi có hiệu lực từ 01/09/2025 theo Thông tư 05/2025 &amp; 06/2025/TT-BTNMT: bãi bỏ hoàn toàn hệ số Kq, Kf, K — siết trực tiếp Tổng Nitơ, Tổng Phốt-pho, Amoni và lộ trình cải tạo trạm cũ." />
+  <link rel="canonical" href="https://watertechexplained.tech/guides/compare-qcvn-14-40-2025-vs-2008-2011.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/guides/compare-qcvn-14-40-2025-vs-2008-2011.html" />
+  <meta property="og:title" content="So Sánh Chi Tiết QCVN 14:2025 &amp; 40:2025/BTNMT (Bỏ Kq/Kf) vs. Quy Chuẩn Cũ 2008/2011" />
+  <meta property="og:description" content="Phân tích thay đổi cốt lõi có hiệu lực từ 01/09/2025 theo Thông tư 05/2025 &amp; 06/2025/TT-BTNMT: bãi bỏ hoàn toàn hệ số Kq, Kf, K — siết trực tiếp Tổng Nitơ, Tổng Phốt-pho, Amoni và lộ trình cải tạo trạm cũ." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=7" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../tools/calc_common.css?v=5" />
+  <style>
+.cmp-hero { margin-block: 16px 22px; }
+.cmp-badge {
+  display: inline-block; padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--border-hi); background: var(--surface-2);
+  color: var(--accent); font: 800 0.75rem/1.2 var(--mono); letter-spacing: 0.04em;
+  margin-block-end: 10px;
+}
+.cmp-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 20px; margin-block: 18px;
+}
+.cmp-card h2 { margin: 0 0 12px; font-size: 1.15rem; color: var(--ink); }
+.table-wrapper {
+  overflow: auto; max-inline-size: 100%; max-block-size: min(640px, 78vh);
+  border: 1px solid var(--border); border-radius: 12px; container-type: inline-size;
+}
+.cmp-tbl { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.88rem; }
+.cmp-tbl caption {
+  text-align: start; padding: 10px 14px; font-weight: 800; color: var(--ink);
+  background: var(--surface-2); border-bottom: 1px solid var(--border);
+}
+.cmp-tbl thead { position: sticky; inset-block-start: 0; z-index: 2; }
+.cmp-tbl thead th {
+  background: #0f2744; color: #f8fafc; text-align: start; padding: 11px 12px;
+  border-bottom: 1px solid var(--border); font-weight: 800; white-space: nowrap;
+}
+.cmp-tbl tbody th {
+  position: sticky; inset-inline-start: 0; z-index: 1;
+  background: var(--surface-2); color: var(--ink); text-align: start;
+  padding: 10px 12px; border-bottom: 1px solid var(--border); font-weight: 800;
+  min-inline-size: 170px;
+}
+.cmp-tbl td {
+  padding: 10px 12px; border-bottom: 1px solid var(--border); color: var(--muted);
+  vertical-align: top; line-height: 1.5; min-inline-size: 165px;
+}
+.cmp-tbl tbody tr:nth-child(even) td { background: rgba(148,163,184,0.04); }
+@container (width < 620px) {
+  .cmp-tbl, .cmp-tbl caption, .cmp-tbl thead, .cmp-tbl tbody, .cmp-tbl tr, .cmp-tbl th, .cmp-tbl td { display: block; width: 100%; }
+  .cmp-tbl thead { display: none; }
+  .cmp-tbl tr { margin-block-end: 12px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .cmp-tbl tbody th { position: sticky; inset-block-start: 0; border-bottom: 1px solid var(--border); }
+  .cmp-tbl td { min-inline-size: 0; }
+  .cmp-tbl td::before { content: attr(data-col) ": "; font-weight: 800; color: var(--ink); }
+}
+.pick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.pick-item {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--accent); border-radius: 12px; padding: 14px;
+}
+.pick-item h3 { margin: 0 0 6px; font-size: 0.96rem; color: var(--ink); }
+.pick-item p { margin: 0; font-size: 0.87rem; color: var(--muted); line-height: 1.55; }
+.accordion details {
+  border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2);
+  padding: 12px 15px; margin-block-end: 10px;
+}
+.accordion summary {
+  list-style: none; display: flex; align-items: center; gap: 8px;
+  cursor: pointer; font-weight: 800; color: var(--ink); font-size: 0.94rem;
+}
+.accordion summary::before { content: "▸"; color: var(--accent); transition: rotate 0.2s; }
+.accordion details[open] > summary::before { rotate: 90deg; }
+.accordion details > p { margin: 10px 0 0; color: var(--muted); font-size: 0.89rem; line-height: 1.6; }
+.cmp-cta {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+  background: linear-gradient(135deg, rgba(14,165,233,0.14), rgba(245,158,11,0.12));
+  border: 1px solid var(--border-hi); border-radius: 16px; padding: 18px 20px; margin-block: 18px;
+}
+.cmp-cta h3 { margin: 0 0 5px; font-size: 1.05rem; color: var(--ink); }
+.cmp-cta p { margin: 0; font-size: 0.88rem; color: var(--muted); max-width: 660px; }
+.cmp-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.lang-toggle { display: inline-flex; gap: 5px; }
+.lang-btn {
+  padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--ink); font: 800 0.76rem/1.2 var(--mono); cursor: pointer;
+}
+.lang-btn[aria-pressed="true"] { background: var(--accent); color: #051322; border-color: var(--accent); }
+</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Cơ sở đang vận hành theo giấy phép môi trường cũ có bị áp ngay 01/09/2025 không?", "acceptedAnswer": {"@type": "Answer", "text": "Theo Thông tư 05 & 06/2025/TT-BTNMT, dự án mới áp dụng ngay từ 01/09/2025; cơ sở đang vận hành có lộ trình chuyển tiếp (đến hết 31/12/2031 tùy điều kiện) nhưng mọi đợt nâng cấp/cấp lại giấy phép môi trường mới đều phải thiết kế đạt ngưỡng 2025."}}, {"@type": "Question", "name": "Tại sao bỏ Kq/Kf lại đánh mạnh nhất vào chỉ tiêu Amoni và Tổng Nitơ?", "acceptedAnswer": {"@type": "Answer", "text": "Trước đây trạm nhỏ xả ra sông lớn được nhân Kq×Kf tới 1,2–1,44× nên Amoni 6–7 mg/L vẫn đạt. Nay mất hệ số nhân và bổ sung ngưỡng Tổng Nitơ chặt buộc hệ sinh học phải giữ SRT ≥ 10–12 ngày và có vùng Anoxic."}}]}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="tb-left">
+    <a class="brand" href="vi/index.html">← 30 Cẩm nang</a>
+    <a class="tb-pill" href="../index.html">🧪 30 Mô phỏng</a>
+    <a class="tb-pill" href="../tools/vi/index.html">🧮 31 Công cụ tính</a>
+    <a class="tb-pill" href="../tools/wwtp-health-audit-retrofit.html?lang=vi">🩺 Kiểm toán 60s</a>
+  </div>
+  <div class="tb-right" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+    
+    <button type="button" class="tb-pill" onclick="window.WaterTechTheme&&window.WaterTechTheme.toggleMode()">🌓 Giao diện</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Trang chủ</a> ›
+    <a href="vi/index.html">Cẩm nang</a> ›
+    <span>So Sánh Chi Tiết QCVN 14:2025 &amp; 40:2025/BTNMT (Bỏ Kq/Kf) vs. Quy Chuẩn Cũ 2008/2011</span>
+  </nav>
+
+  <section class="cmp-hero">
+    <div class="cmp-badge" id="c-badge">● CẬP NHẬT PHÁP LÝ 01/09/2025 · QCVN 14:2025 &amp; QCVN 40:2025/BTNMT</div>
+    <h1 id="c-h1">So Sánh Chi Tiết QCVN 14:2025 &amp; 40:2025/BTNMT (Bỏ Kq/Kf) vs. Quy Chuẩn Cũ 2008/2011</h1>
+    <p class="hero-sub" id="c-desc">Phân tích thay đổi cốt lõi có hiệu lực từ 01/09/2025 theo Thông tư 05/2025 &amp; 06/2025/TT-BTNMT: bãi bỏ hoàn toàn hệ số Kq, Kf, K — siết trực tiếp Tổng Nitơ, Tổng Phốt-pho, Amoni và lộ trình cải tạo trạm cũ.</p>
+    <div class="cmp-btns">
+      <a class="btn-calc" id="c-lab-btn" href="../tools/vi/qcvn-14-40-2025-lookup.html">📋 Mở Công Cụ Tra Cứu Trực Tiếp QCVN 14/40:2025 →</a>
+      <a class="btn-sec" id="c-tool-btn" href="../tools/wwtp-health-audit-retrofit.html?lang=vi">🩺 Chạy Kiểm Toán Trạm XLNT 60s (Có Cột A 2025) →</a>
+    </div>
+  </section>
+
+  <section class="cmp-card">
+    <h2 id="c-h-mat">📊 Ma Trận So Sánh Thông Số Kỹ Thuật &amp; Chi Phí</h2>
+    <div id="c-tbl-host"><div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cmp-cap"><table class="cmp-tbl"><caption id="cmp-cap">So Sánh Chi Tiết QCVN 14:2025 &amp; 40:2025/BTNMT (Bỏ Kq/Kf) vs. Quy Chuẩn Cũ 2008/2011</caption><thead><tr><th>Nội Dung So Sánh</th><th>Quy Chuẩn Cũ (QCVN 14:2008 &amp; 40:2011)</th><th>QUY CHUẨN MỚI (QCVN 14:2025 &amp; 40:2025 — Từ 01/09/2025)</th></tr></thead><tbody><tr><th>Công thức tính C_max</th><td data-col="Quy Chuẩn Cũ (QCVN 14:2008 &amp; 40:2011)">C_max = C × Kq × Kf (hoặc C × K với SH) — trạm nhỏ thường được nới lỏng 1,2×</td><td data-col="QUY CHUẨN MỚI (QCVN 14:2025 &amp; 40:2025 — Từ 01/09/2025)">BÃI BỎ HOÀN TOÀN Kq, Kf, K! Áp trực tiếp giá trị giới hạn tuyệt đối theo Cột A/B/C!</td></tr><tr><th>Phân loại cột xả thải</th><td data-col="Quy Chuẩn Cũ (QCVN 14:2008 &amp; 40:2011)">2 Cột (A: cấp nước sinh hoạt; B: không cấp SH)</td><td data-col="QUY CHUẨN MỚI (QCVN 14:2025 &amp; 40:2025 — Từ 01/09/2025)">3 Cột theo chức năng nguồn tiếp nhận (Cột A: bảo vệ nghiêm ngặt; B: trung bình; C: kém nhạy cảm hơn)</td></tr><tr><th>Hệ quả với trạm nhỏ (&lt; 50–500 m³/ngđ)</th><td data-col="Quy Chuẩn Cũ (QCVN 14:2008 &amp; 40:2011)">Được hưởng Kf = 1,2 giúp BOD/COD/NH₄ nới thêm 20%</td><td data-col="QUY CHUẨN MỚI (QCVN 14:2025 &amp; 40:2025 — Từ 01/09/2025)">Mất hoàn toàn biên an toàn 20%! Nhiều trạm cũ sát ngưỡng sẽ vượt chuẩn ngay nếu không tối ưu</td></tr><tr><th>BOD₅ Cột A (Sinh hoạt / Công nghiệp)</th><td data-col="Quy Chuẩn Cũ (QCVN 14:2008 &amp; 40:2011)">30 mg/L × K (thực tế thường lên 36 mg/L)</td><td data-col="QUY CHUẨN MỚI (QCVN 14:2025 &amp; 40:2025 — Từ 01/09/2025)">30 mg/L tuyệt đối (công trình &gt; 2.000 m³/ngđ yêu cầu kiểm soát ổn định chặt hơn)</td></tr><tr><th>Amoni NH₄⁺-N Cột A</th><td data-col="Quy Chuẩn Cũ (QCVN 14:2008 &amp; 40:2011)">5 mg/L × K (QCVN 14:2008 &amp; 40:2011)</td><td data-col="QUY CHUẨN MỚI (QCVN 14:2025 &amp; 40:2025 — Từ 01/09/2025)">4 – 5 mg/L tuyệt đối (QCVN 40:2025 Cột A siết chặt còn 4 mg/L; cần Nitrat hóa toàn phần + bù kiềm 7,14)</td></tr><tr><th>Tổng Nitơ (TN) &amp; Tổng Phốt-pho (TP)</th><td data-col="Quy Chuẩn Cũ (QCVN 14:2008 &amp; 40:2011)">QCVN 14:2008 không siết Tổng Nitơ trực tiếp</td><td data-col="QUY CHUẨN MỚI (QCVN 14:2025 &amp; 40:2025 — Từ 01/09/2025)">Bắt buộc kiểm soát chặt Tổng Nitơ (≤ 15–20 mg/L Cột A) và Tổng Phốt-pho (≤ 2–4 mg/L, đặc biệt nguồn hồ/đầm!)</td></tr><tr><th>Yêu cầu công nghệ xử lý tối thiểu</th><td data-col="Quy Chuẩn Cũ (QCVN 14:2008 &amp; 40:2011)">Aerotank hiếu khí đơn thuần (CAS) vẫn dễ qua</td><td data-col="QUY CHUẨN MỚI (QCVN 14:2025 &amp; 40:2025 — Từ 01/09/2025)">BẮT BUỘC có Anoxic (MLE / A²O / SBR) khử Nitơ + hóa lý phèn khử P nếu xả vào Cột A / hồ</td></tr><tr><th>Giải pháp cải tạo trạm hiện hữu rẻ nhất</th><td data-col="Quy Chuẩn Cũ (QCVN 14:2008 &amp; 40:2011)">Xây thêm bể bê tông mới</td><td data-col="QUY CHUẨN MỚI (QCVN 14:2025 &amp; 40:2025 — Từ 01/09/2025)">Ngăn 25% đầu bể làm Anoxic + thả 45% giá thể IFAS/MBBR + lắp Lamella 60° (KHÔNG đập phá bể cũ!)</td></tr></tbody></table></div></div>
+  </section>
+
+  <section class="cmp-card">
+    <h2 id="c-h-pick">🎯 Hướng Dẫn Chọn Công Nghệ Theo Bài Toán Thực Tế</h2>
+    <div class="pick-grid" id="c-picks"><article class="pick-item"><h3>Rà soát ngay trạm cũ trước hạn chuyển tiếp</h3><p>Kiểm tra lại toàn bộ chỉ tiêu BOD₅, COD, NH₄⁺-N, TN, TP theo giá trị tuyệt đối MỚI (không còn nhân Kq/Kf). Đặc biệt kiểm tra trạm xả vào hồ/đầm (ngưỡng TP siết tới 2 mg/L).</p></article><article class="pick-item"><h3>Nếu trạm chỉ có Aerotank hiếu khí (thiếu Anoxic)</h3><p>Vách ngăn 25% đầu bể làm ngăn Thiếu khí MLE + bơm tuần hoàn nội bộ 250% vừa đạt chuẩn Tổng Nitơ, vừa hồi miễn phí 3,57× độ kiềm tránh tụt pH.</p></article><article class="pick-item"><h3>Nếu thiếu thể tích Nitrat hóa hoặc bể lắng quá tải</h3><p>Thả giá thể IFAS/MBBR (45% độ đầy) + lắp khối tấm lắng Lamella 60° trong vỏ bể cũ giúp đạt Cột A QCVN 2025 với CAPEX chỉ bằng 35–45% xây mới.</p></article></div>
+  </section>
+
+  <section class="cmp-card accordion" aria-labelledby="c-h-faq">
+    <h2 id="c-h-faq">❓ Câu Hỏi Kỹ Thuật &amp; Bẫy Vận Hành Hay Gặp</h2>
+    <div id="c-faqs"><details><summary>Cơ sở đang vận hành theo giấy phép môi trường cũ có bị áp ngay 01/09/2025 không?</summary><p>Theo Thông tư 05 &amp; 06/2025/TT-BTNMT, dự án mới áp dụng ngay từ 01/09/2025; cơ sở đang vận hành có lộ trình chuyển tiếp (đến hết 31/12/2031 tùy điều kiện) nhưng mọi đợt nâng cấp/cấp lại giấy phép môi trường mới đều phải thiết kế đạt ngưỡng 2025.</p></details><details><summary>Tại sao bỏ Kq/Kf lại đánh mạnh nhất vào chỉ tiêu Amoni và Tổng Nitơ?</summary><p>Trước đây trạm nhỏ xả ra sông lớn được nhân Kq×Kf tới 1,2–1,44× nên Amoni 6–7 mg/L vẫn đạt. Nay mất hệ số nhân và bổ sung ngưỡng Tổng Nitơ chặt buộc hệ sinh học phải giữ SRT ≥ 10–12 ngày và có vùng Anoxic.</p></details></div>
+  </section>
+
+  <section class="cmp-cta">
+    <div>
+      <h3 id="c-cta-h">📘 Tải Miễn Phí Sổ Tay Kỹ Thuật XLNT Bản Rút Gọn 11 Trang (PDF)</h3>
+      <p id="c-cta-p">Gồm 8 mô-đun công thức cốt lõi (7,14 / 8,34 / SVI / Van Kleeck), 6 checklist sự cố khẩn cấp (kèm QCVN 14/40:2025) và 12 bảng hằng số thiết kế.</p>
+    </div>
+    <a class="btn-calc" id="c-cta-pdf" target="_blank" rel="noopener noreferrer" href="../assets/WaterTech_Field_Handbook_Sample_VI.pdf">⬇ Tải Sổ Tay PDF 11 Trang (Tiếng Việt)</a>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Chuyên Đề So Sánh Công Nghệ Xử Lý Nước Thải</span>
+    <span>
+      <a href="../index.html">30 Labs</a> ·
+      <a href="index.html">Playbooks</a> ·
+      <a href="../tools/index.html">Calculators</a> ·
+      <a href="../tools/offline-ai-desktop.html">Offline AI 8B</a> ·
+      <a href="../privacy.html">Privacy</a>
+    </span>
+  </footer>
+</main>
+
+</body>
+</html>

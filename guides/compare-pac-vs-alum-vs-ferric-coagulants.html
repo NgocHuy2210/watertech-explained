@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>PAC vs. Alum vs. Ferric Chloride: Coagulant Engineering Comparison — WaterTech Explained</title>
+  <meta name="description" content="Compare Polyaluminum Chloride (PAC), Aluminum Sulfate (Alum), and Ferric Chloride across effective pH window, alkalinity destruction, cold-water floc density, phosphorus removal, and sludge volume." />
+  <link rel="canonical" href="https://watertechexplained.tech/guides/compare-pac-vs-alum-vs-ferric-coagulants.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/guides/compare-pac-vs-alum-vs-ferric-coagulants.html" />
+  <meta property="og:title" content="PAC vs. Alum vs. Ferric Chloride: Coagulant Engineering Comparison" />
+  <meta property="og:description" content="Compare Polyaluminum Chloride (PAC), Aluminum Sulfate (Alum), and Ferric Chloride across effective pH window, alkalinity destruction, cold-water floc density, phosphorus removal, and sludge volume." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=7" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../tools/calc_common.css?v=5" />
+  <style>
+.cmp-hero { margin-block: 16px 22px; }
+.cmp-badge {
+  display: inline-block; padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--border-hi); background: var(--surface-2);
+  color: var(--accent); font: 800 0.75rem/1.2 var(--mono); letter-spacing: 0.04em;
+  margin-block-end: 10px;
+}
+.cmp-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 20px; margin-block: 18px;
+}
+.cmp-card h2 { margin: 0 0 12px; font-size: 1.15rem; color: var(--ink); }
+.table-wrapper {
+  overflow: auto; max-inline-size: 100%; max-block-size: min(640px, 78vh);
+  border: 1px solid var(--border); border-radius: 12px; container-type: inline-size;
+}
+.cmp-tbl { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.88rem; }
+.cmp-tbl caption {
+  text-align: start; padding: 10px 14px; font-weight: 800; color: var(--ink);
+  background: var(--surface-2); border-bottom: 1px solid var(--border);
+}
+.cmp-tbl thead { position: sticky; inset-block-start: 0; z-index: 2; }
+.cmp-tbl thead th {
+  background: #0f2744; color: #f8fafc; text-align: start; padding: 11px 12px;
+  border-bottom: 1px solid var(--border); font-weight: 800; white-space: nowrap;
+}
+.cmp-tbl tbody th {
+  position: sticky; inset-inline-start: 0; z-index: 1;
+  background: var(--surface-2); color: var(--ink); text-align: start;
+  padding: 10px 12px; border-bottom: 1px solid var(--border); font-weight: 800;
+  min-inline-size: 170px;
+}
+.cmp-tbl td {
+  padding: 10px 12px; border-bottom: 1px solid var(--border); color: var(--muted);
+  vertical-align: top; line-height: 1.5; min-inline-size: 165px;
+}
+.cmp-tbl tbody tr:nth-child(even) td { background: rgba(148,163,184,0.04); }
+@container (width < 620px) {
+  .cmp-tbl, .cmp-tbl caption, .cmp-tbl thead, .cmp-tbl tbody, .cmp-tbl tr, .cmp-tbl th, .cmp-tbl td { display: block; width: 100%; }
+  .cmp-tbl thead { display: none; }
+  .cmp-tbl tr { margin-block-end: 12px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .cmp-tbl tbody th { position: sticky; inset-block-start: 0; border-bottom: 1px solid var(--border); }
+  .cmp-tbl td { min-inline-size: 0; }
+  .cmp-tbl td::before { content: attr(data-col) ": "; font-weight: 800; color: var(--ink); }
+}
+.pick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.pick-item {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--accent); border-radius: 12px; padding: 14px;
+}
+.pick-item h3 { margin: 0 0 6px; font-size: 0.96rem; color: var(--ink); }
+.pick-item p { margin: 0; font-size: 0.87rem; color: var(--muted); line-height: 1.55; }
+.accordion details {
+  border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2);
+  padding: 12px 15px; margin-block-end: 10px;
+}
+.accordion summary {
+  list-style: none; display: flex; align-items: center; gap: 8px;
+  cursor: pointer; font-weight: 800; color: var(--ink); font-size: 0.94rem;
+}
+.accordion summary::before { content: "▸"; color: var(--accent); transition: rotate 0.2s; }
+.accordion details[open] > summary::before { rotate: 90deg; }
+.accordion details > p { margin: 10px 0 0; color: var(--muted); font-size: 0.89rem; line-height: 1.6; }
+.cmp-cta {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+  background: linear-gradient(135deg, rgba(14,165,233,0.14), rgba(245,158,11,0.12));
+  border: 1px solid var(--border-hi); border-radius: 16px; padding: 18px 20px; margin-block: 18px;
+}
+.cmp-cta h3 { margin: 0 0 5px; font-size: 1.05rem; color: var(--ink); }
+.cmp-cta p { margin: 0; font-size: 0.88rem; color: var(--muted); max-width: 660px; }
+.cmp-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.lang-toggle { display: inline-flex; gap: 5px; }
+.lang-btn {
+  padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--ink); font: 800 0.76rem/1.2 var(--mono); cursor: pointer;
+}
+.lang-btn[aria-pressed="true"] { background: var(--accent); color: #051322; border-color: var(--accent); }
+</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does adding MORE PAC suddenly make the effluent cloudier?", "acceptedAnswer": {"@type": "Answer", "text": "Colloids carry negative Zeta Potential (−25 to −35 mV). Overdosing PAC flips the surface charge past 0 mV into +15 to +25 mV, causing particles to repel each other again (charge reversal). Always run a 6-beaker Jar Test!"}}, {"@type": "Question", "name": "How does coagulant choice affect downstream biological nitrification?", "acceptedAnswer": {"@type": "Answer", "text": "Every mg/L of Alum consumes 0.50 mg/L CaCO₃ alkalinity and FeCl₃ consumes 0.93 mg/L — starving downstream nitrifiers if total alkalinity is already tight under the 7.14 rule."}}]}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="tb-left">
+    <a class="brand" href="index.html">← All Playbooks</a>
+    <a class="tb-pill" href="../index.html">🧪 30 Labs</a>
+    <a class="tb-pill" href="../tools/index.html">🧮 Calculators</a>
+    <a class="tb-pill" href="../tools/wwtp-health-audit-retrofit.html">🩺 60s Audit</a>
+  </div>
+  <div class="tb-right" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+    <div class="lang-toggle" role="group" aria-label="Language"><button type="button" class="lang-btn" data-cl="en" aria-pressed="true">EN</button><button type="button" class="lang-btn" data-cl="vi" aria-pressed="false">VI</button></div>
+    <button type="button" class="tb-pill" onclick="window.WaterTechTheme&&window.WaterTechTheme.toggleMode()">🌓 Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a> ›
+    <a href="index.html">Playbooks</a> ›
+    <span>PAC vs. Alum vs. Ferric Chloride: Coagulant Engineering Comparison</span>
+  </nav>
+
+  <section class="cmp-hero">
+    <div class="cmp-badge" id="c-badge">● PHYSICAL-CHEMICAL COAGULATION · JAR TEST &amp; ZETA POTENTIAL</div>
+    <h1 id="c-h1">PAC vs. Alum vs. Ferric Chloride: Coagulant Engineering Comparison</h1>
+    <p class="hero-sub" id="c-desc">Compare Polyaluminum Chloride (PAC), Aluminum Sulfate (Alum), and Ferric Chloride across effective pH window, alkalinity destruction, cold-water floc density, phosphorus removal, and sludge volume.</p>
+    <div class="cmp-btns">
+      <a class="btn-calc" id="c-lab-btn" href="../simulations/coagulation_lamella_lab.html">🧪 Test PAC Zeta Reversal in 6-Beaker Jar Lab →</a>
+      <a class="btn-sec" id="c-tool-btn" href="../tools/chemical-phosphorus-removal-alum-ferric-calculator.html">🧮 Open Chemical P &amp; Coagulant Calculator →</a>
+    </div>
+  </section>
+
+  <section class="cmp-card">
+    <h2 id="c-h-mat">📊 Side-by-Side Engineering Comparison Matrix</h2>
+    <div id="c-tbl-host"><div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cmp-cap"><table class="cmp-tbl"><caption id="cmp-cap">PAC vs. Alum vs. Ferric Chloride: Coagulant Engineering Comparison</caption><thead><tr><th>Engineering Parameter</th><th>PAC (Polyaluminum Chloride)</th><th>Alum (Al₂(SO₄)₃·14H₂O)</th><th>Ferric Chloride (FeCl₃)</th></tr></thead><tbody><tr><th>Optimal pH Operating Window</th><td data-col="PAC (Polyaluminum Chloride)">5.0 – 8.5 (broadest, minimal pH drop)</td><td data-col="Alum (Al₂(SO₄)₃·14H₂O)">5.8 – 7.5 (narrow — fails outside range)</td><td data-col="Ferric Chloride (FeCl₃)">4.0 – 11.0 (very wide, works in high pH)</td></tr><tr><th>Alkalinity Destroyed per mg/L</th><td data-col="PAC (Polyaluminum Chloride)">~0.15 – 0.25 mg CaCO₃ (pre-hydrolyzed!)</td><td data-col="Alum (Al₂(SO₄)₃·14H₂O)">0.50 mg CaCO₃ (heavy pH drop)</td><td data-col="Ferric Chloride (FeCl₃)">0.93 mg CaCO₃ (highest acidity!)</td></tr><tr><th>Cold Water Performance (&lt;12°C)</th><td data-col="PAC (Polyaluminum Chloride)">Excellent (fast pre-polymerized floc)</td><td data-col="Alum (Al₂(SO₄)₃·14H₂O)">Poor (slow fragile pinpoint floc)</td><td data-col="Ferric Chloride (FeCl₃)">Good (dense heavy iron hydroxide floc)</td></tr><tr><th>Floc Settling Speed (Lamella)</th><td data-col="PAC (Polyaluminum Chloride)">Fast, dense shear-resistant flocs</td><td data-col="Alum (Al₂(SO₄)₃·14H₂O)">Lighter floc (needs polymer aid)</td><td data-col="Ferric Chloride (FeCl₃)">Heaviest floc (best for rapid settling)</td></tr><tr><th>Chemical Sludge Produced</th><td data-col="PAC (Polyaluminum Chloride)">Lowest (~20–30% less vs Alum)</td><td data-col="Alum (Al₂(SO₄)₃·14H₂O)">Moderate (voluminous Al(OH)₃ gel)</td><td data-col="Ferric Chloride (FeCl₃)">Higher dry mass (dense Fe(OH)₃)</td></tr><tr><th>Chemical Phosphorus Removal</th><td data-col="PAC (Polyaluminum Chloride)">Good (Al:P molar 1.5–2.5:1)</td><td data-col="Alum (Al₂(SO₄)₃·14H₂O)">Standard (Al:P molar 1.5–3.0:1)</td><td data-col="Ferric Chloride (FeCl₃)">Excellent (Fe:P 1.5–2.5:1 + controls H₂S!)</td></tr><tr><th>Overdose Trap (Zeta Reversal)</th><td data-col="PAC (Polyaluminum Chloride)">High risk! &gt;120–180 mg/L flips Zeta +20 mV</td><td data-col="Alum (Al₂(SO₄)₃·14H₂O)">Moderate risk of restabilization</td><td data-col="Ferric Chloride (FeCl₃)">Corrosive liquid (needs FRP/HDPE + safety)</td></tr><tr><th>Typical Unit Chemical Cost</th><td data-col="PAC (Polyaluminum Chloride)">Moderate–Higher $/kg (lower dose needed)</td><td data-col="Alum (Al₂(SO₄)₃·14H₂O)">Lowest $/kg (higher dose + alkali needed)</td><td data-col="Ferric Chloride (FeCl₃)">Low–Moderate $/kg (corrosive storage)</td></tr></tbody></table></div></div>
+  </section>
+
+  <section class="cmp-card">
+    <h2 id="c-h-pick">🎯 Engineering Decision Guide: When to Choose Each Option</h2>
+    <div class="pick-grid" id="c-picks"><article class="pick-item"><h3>Choose PAC</h3><p>For soft/low-alkalinity waters, cold climates, tight Lamella clarifiers, or when you want to avoid buying extra caustic/lime for pH correction.</p></article><article class="pick-item"><h3>Choose Alum</h3><p>When influent alkalinity is abundant (&gt;150 mg/L), pH sits naturally at 6.5–7.2, and lowest raw chemical price is critical.</p></article><article class="pick-item"><h3>Choose Ferric Chloride</h3><p>For high-color industrial wastewater, simultaneous Phosphorus + H₂S odor control, or heavy settling — always specify corrosion-resistant FRP/PVC piping!</p></article></div>
+  </section>
+
+  <section class="cmp-card accordion" aria-labelledby="c-h-faq">
+    <h2 id="c-h-faq">❓ Common Engineering &amp; Exam Questions</h2>
+    <div id="c-faqs"><details><summary>Why does adding MORE PAC suddenly make the effluent cloudier?</summary><p>Colloids carry negative Zeta Potential (−25 to −35 mV). Overdosing PAC flips the surface charge past 0 mV into +15 to +25 mV, causing particles to repel each other again (charge reversal). Always run a 6-beaker Jar Test!</p></details><details><summary>How does coagulant choice affect downstream biological nitrification?</summary><p>Every mg/L of Alum consumes 0.50 mg/L CaCO₃ alkalinity and FeCl₃ consumes 0.93 mg/L — starving downstream nitrifiers if total alkalinity is already tight under the 7.14 rule.</p></details></div>
+  </section>
+
+  <section class="cmp-cta">
+    <div>
+      <h3 id="c-cta-h">📘 Download Free 11-Page Wastewater Field Handbook Sample (PDF)</h3>
+      <p id="c-cta-p">Includes 8 core formula modules, 6 emergency 5-step operator checklists, and 12 quick design benchmarks — zero signup required.</p>
+    </div>
+    <a class="btn-calc" id="c-cta-pdf" target="_blank" rel="noopener noreferrer" href="../assets/WaterTech_Field_Handbook_Sample_EN.pdf">⬇ Free 11-Page Handbook PDF (EN)</a>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Engineering Technology Comparison Series</span>
+    <span>
+      <a href="../index.html">30 Labs</a> ·
+      <a href="index.html">Playbooks</a> ·
+      <a href="../tools/index.html">Calculators</a> ·
+      <a href="../tools/offline-ai-desktop.html">Offline AI 8B</a> ·
+      <a href="../privacy.html">Privacy</a>
+    </span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  const DATA = {"en": {"badge": "PHYSICAL-CHEMICAL COAGULATION · JAR TEST & ZETA POTENTIAL", "title": "PAC vs. Alum vs. Ferric Chloride: Coagulant Engineering Comparison", "desc": "Compare Polyaluminum Chloride (PAC), Aluminum Sulfate (Alum), and Ferric Chloride across effective pH window, alkalinity destruction, cold-water floc density, phosphorus removal, and sludge volume.", "cols": ["Engineering Parameter", "PAC (Polyaluminum Chloride)", "Alum (Al₂(SO₄)₃·14H₂O)", "Ferric Chloride (FeCl₃)"], "rows": [["Optimal pH Operating Window", "5.0 – 8.5 (broadest, minimal pH drop)", "5.8 – 7.5 (narrow — fails outside range)", "4.0 – 11.0 (very wide, works in high pH)"], ["Alkalinity Destroyed per mg/L", "~0.15 – 0.25 mg CaCO₃ (pre-hydrolyzed!)", "0.50 mg CaCO₃ (heavy pH drop)", "0.93 mg CaCO₃ (highest acidity!)"], ["Cold Water Performance (<12°C)", "Excellent (fast pre-polymerized floc)", "Poor (slow fragile pinpoint floc)", "Good (dense heavy iron hydroxide floc)"], ["Floc Settling Speed (Lamella)", "Fast, dense shear-resistant flocs", "Lighter floc (needs polymer aid)", "Heaviest floc (best for rapid settling)"], ["Chemical Sludge Produced", "Lowest (~20–30% less vs Alum)", "Moderate (voluminous Al(OH)₃ gel)", "Higher dry mass (dense Fe(OH)₃)"], ["Chemical Phosphorus Removal", "Good (Al:P molar 1.5–2.5:1)", "Standard (Al:P molar 1.5–3.0:1)", "Excellent (Fe:P 1.5–2.5:1 + controls H₂S!)"], ["Overdose Trap (Zeta Reversal)", "High risk! >120–180 mg/L flips Zeta +20 mV", "Moderate risk of restabilization", "Corrosive liquid (needs FRP/HDPE + safety)"], ["Typical Unit Chemical Cost", "Moderate–Higher $/kg (lower dose needed)", "Lowest $/kg (higher dose + alkali needed)", "Low–Moderate $/kg (corrosive storage)"]], "picks": [["Choose PAC", "For soft/low-alkalinity waters, cold climates, tight Lamella clarifiers, or when you want to avoid buying extra caustic/lime for pH correction."], ["Choose Alum", "When influent alkalinity is abundant (>150 mg/L), pH sits naturally at 6.5–7.2, and lowest raw chemical price is critical."], ["Choose Ferric Chloride", "For high-color industrial wastewater, simultaneous Phosphorus + H₂S odor control, or heavy settling — always specify corrosion-resistant FRP/PVC piping!"]], "faqs": [["Why does adding MORE PAC suddenly make the effluent cloudier?", "Colloids carry negative Zeta Potential (−25 to −35 mV). Overdosing PAC flips the surface charge past 0 mV into +15 to +25 mV, causing particles to repel each other again (charge reversal). Always run a 6-beaker Jar Test!"], ["How does coagulant choice affect downstream biological nitrification?", "Every mg/L of Alum consumes 0.50 mg/L CaCO₃ alkalinity and FeCl₃ consumes 0.93 mg/L — starving downstream nitrifiers if total alkalinity is already tight under the 7.14 rule."]], "lab_lbl": "🧪 Test PAC Zeta Reversal in 6-Beaker Jar Lab →", "tool_lbl": "🧮 Open Chemical P & Coagulant Calculator →", "back": "← All Playbooks", "labs": "🧪 30 Labs", "tools": "🧮 Calculators", "audit": "🩺 60s Audit", "theme": "🌓 Theme", "c_home": "Home", "c_guides": "Playbooks", "h_matrix": "📊 Side-by-Side Engineering Comparison Matrix", "h_picks": "🎯 Engineering Decision Guide: When to Choose Each Option", "h_faq": "❓ Common Engineering & Exam Questions", "cta_h": "📘 Download Free 11-Page Wastewater Field Handbook Sample (PDF)", "cta_p": "Includes 8 core formula modules, 6 emergency 5-step operator checklists, and 12 quick design benchmarks — zero signup required.", "cta_pdf": "⬇ Free 11-Page Handbook PDF (EN)", "pdf_href": "../assets/WaterTech_Field_Handbook_Sample_EN.pdf", "foot": "© 2026 WaterTech Explained · Engineering Technology Comparison Series"}, "vi": {"badge": "SO SÁNH HÓA CHẤT KEO TỤ · JAR TEST & ĐIỆN THẾ ZETA", "title": "So Sánh Phèn PAC vs. Phèn Nhôm (Alum) vs. Phèn Sắt (FeCl₃) Trong XLNT", "desc": "So sánh toàn diện PAC (Polyaluminium Chloride), Phèn Nhôm Sunfat và Phèn Sắt Ba (FeCl₃) về dải pH hoạt động, mức tiêu thụ độ kiềm, độ nặng bông cặn, khử Phốt-pho và thể tích bùn phát sinh.", "cols": ["Thông Số Kỹ Thuật", "PAC (Polyaluminium Chloride)", "Phèn Nhôm (Alum)", "Phèn Sắt Ba (FeCl₃)"], "rows": [["Dải pH hoạt động tối ưu", "5,0 – 8,5 (rộng, rất ít làm tụt pH)", "5,8 – 7,5 (hẹp — sai pH là vỡ bông)", "4,0 – 11,0 (cực rộng, chịu pH cao tốt)"], ["Độ kiềm tiêu thụ mỗi mg/L", "~0,15 – 0,25 mg CaCO₃ (đã tiền thủy phân)", "0,50 mg CaCO₃ (dễ tụt pH mạnh)", "0,93 mg CaCO₃ (tính axit mạnh nhất!)"], ["Hiệu quả ở nước lạnh / đục thấp", "Rất tốt (bông hình thành nhanh)", "Kém (bông mảnh, khó lắng)", "Tốt (bông sắt nặng, lắng nhanh)"], ["Tốc độ lắng (Bể Lamella 60°)", "Bông to, chắc, chịu cắt tốt", "Bông nhẹ hơn (thường cần thêm Polymer)", "Bông nặng nhất (lắng rất nhanh)"], ["Lượng bùn hóa lý phát sinh", "Thấp nhất (ít hơn phèn nhôm 20–30%)", "Trung bình (bùn keo Al(OH)₃ xốp)", "Khối lượng khô lớn hơn nhưng dễ ép"], ["Khử Phốt-pho hóa lý (TP)", "Tốt (tỷ lệ mol Al:P = 1,5–2,5:1)", "Chuẩn (Al:P = 1,5–3,0:1)", "Rất mạnh (Fe:P = 1,5–2,5:1 + khử mùi H₂S!)"], ["Bẫy quá liều / An toàn lưu trữ", "Dễ đảo điện tích Zeta nếu châm quá liều!", "Tốn thêm xút/vôi nâng lại pH", "Ăn mòn cực mạnh (bắt buộc bồn FRP/HDPE)"], ["Chi phí vận hành thực tế", "Giá/kg cao hơn nhưng liều dùng nhỏ", "Giá/kg rẻ nhất nhưng hay tốn thêm kiềm", "Kinh tế cho nước dệt nhuộm/giấy/P cao"]], "picks": [["Chọn PAC", "Khi nước đầu vào độ kiềm thấp, muốn ít chỉnh pH, giảm 20–30% bùn hóa lý và tối ưu lắng Lamella 60°."], ["Chọn Phèn Nhôm (Alum)", "Khi nước có sẵn đệm kiềm tốt (>150 mg/L), pH ổn định 6,5–7,2 và ưu tiên đơn giá mua hóa chất thấp nhất."], ["Chọn Phèn Sắt Ba (FeCl₃)", "Khi xử lý nước thải dệt nhuộm/màu đậm, cần khử Phốt-pho sâu kết hợp khử khí H₂S — lưu ý bồn/ống chống ăn mòn."]], "faqs": [["Tại sao châm thêm PAC mà nước trong bể lắng lại ĐỤC TRỞ LẠI?", "Hạt keo mang điện tích âm (−25 đến −35 mV). Quá liều PAC đẩy điện thế Zeta vượt qua 0 mV lên dương (+15 đến +25 mV), làm các hạt keo lại đẩy nhau bung bông (đảo điện tích). Luôn làm Jar Test 6 cốc!"], ["Châm phèn hóa lý trước bể sinh học ảnh hưởng gì tới Nitrat hóa?", "Phèn nhôm tiêu thụ 0,50 mg kiềm và FeCl₃ tiêu thụ 0,93 mg kiềm cho mỗi mg phèn — có thể gây tụt pH bể Aerotank nếu không cộng gộp vào cân bằng kiềm 7,14."]], "lab_lbl": "🧪 Thử Bẫy Đảo Điện Tích PAC Trong Lab Jar Test →", "tool_lbl": "🧮 Mở Công Cụ Tính Phèn Khử Phốt-pho →", "back": "← 30 Cẩm nang", "labs": "🧪 30 Mô phỏng", "tools": "🧮 31 Công cụ tính", "audit": "🩺 Kiểm toán 60s", "theme": "🌓 Giao diện", "c_home": "Trang chủ", "c_guides": "Cẩm nang", "h_matrix": "📊 Ma Trận So Sánh Thông Số Kỹ Thuật & Chi Phí", "h_picks": "🎯 Hướng Dẫn Chọn Công Nghệ Theo Bài Toán Thực Tế", "h_faq": "❓ Câu Hỏi Kỹ Thuật & Bẫy Vận Hành Hay Gặp", "cta_h": "📘 Tải Miễn Phí Sổ Tay Kỹ Thuật XLNT Bản Rút Gọn 11 Trang (PDF)", "cta_p": "Gồm 8 mô-đun công thức cốt lõi (7,14 / 8,34 / SVI / Van Kleeck), 6 checklist sự cố khẩn cấp và 12 bảng hằng số thiết kế.", "cta_pdf": "⬇ Tải Sổ Tay PDF 11 Trang (Tiếng Việt)", "pdf_href": "../assets/WaterTech_Field_Handbook_Sample_VI.pdf", "foot": "© 2026 WaterTech Explained · Chuyên Đề So Sánh Công Nghệ Xử Lý Nước Thải"}};
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function setLang(l){
+    const d = DATA[l] || DATA.en;
+    document.documentElement.lang = l;
+    try { localStorage.setItem("wt_lang", l); } catch(_){}
+    document.querySelectorAll("[data-cl]").forEach(b => b.setAttribute("aria-pressed", b.getAttribute("data-cl")===l ? "true" : "false"));
+    document.getElementById("c-badge").textContent = d.badge;
+    document.getElementById("c-h1").textContent = d.title;
+    document.getElementById("c-desc").textContent = d.desc;
+    document.getElementById("c-h-mat").textContent = d.h_matrix;
+    document.getElementById("c-h-pick").textContent = d.h_picks;
+    document.getElementById("c-h-faq").textContent = d.h_faq;
+    document.getElementById("c-cta-h").textContent = d.cta_h;
+    document.getElementById("c-cta-p").textContent = d.cta_p;
+    const pdfBtn = document.getElementById("c-cta-pdf");
+    pdfBtn.textContent = d.cta_pdf; pdfBtn.href = d.pdf_href;
+    document.getElementById("c-lab-btn").textContent = d.lab_lbl;
+    document.getElementById("c-tool-btn").textContent = d.tool_lbl;
+    const ths = d.cols.map(c => `<th>${esc(c)}</th>`).join("");
+    const trs = d.rows.map(r => `<tr><th>${esc(r[0])}</th>` + r.slice(1).map((v,i)=>`<td data-col="${esc(d.cols[i+1]||'')}">${esc(v)}</td>`).join("") + `</tr>`).join("");
+    document.getElementById("c-tbl-host").innerHTML = `<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cmp-cap"><table class="cmp-tbl"><caption id="cmp-cap">${esc(d.title)}</caption><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`;
+    document.getElementById("c-picks").innerHTML = d.picks.map(([h,p]) => `<article class="pick-item"><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join("");
+    document.getElementById("c-faqs").innerHTML = d.faqs.map(([q,a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+  }
+  document.querySelectorAll("[data-cl]").forEach(b => b.addEventListener("click", () => setLang(b.getAttribute("data-cl"))));
+  const p = new URLSearchParams(location.search).get("lang");
+  if (p === "vi") setLang("vi");
+})();
+</script>
+</body>
+</html>

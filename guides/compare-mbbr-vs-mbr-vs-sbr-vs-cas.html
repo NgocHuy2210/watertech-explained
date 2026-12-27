@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <title>MBBR vs. MBR vs. SBR vs. Conventional CAS: Complete WWTP Engineering Comparison — WaterTech Explained</title>
+  <meta name="description" content="Head-to-head engineering comparison of MBBR, MBR, SBR, and Conventional Activated Sludge across footprint, CAPEX, aeration kWh/m³, effluent BOD/TSS/TN, operator skill, and non-demolition retrofits." />
+  <link rel="canonical" href="https://watertechexplained.tech/guides/compare-mbbr-vs-mbr-vs-sbr-vs-cas.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/guides/compare-mbbr-vs-mbr-vs-sbr-vs-cas.html" />
+  <meta property="og:title" content="MBBR vs. MBR vs. SBR vs. Conventional CAS: Complete WWTP Engineering Comparison" />
+  <meta property="og:description" content="Head-to-head engineering comparison of MBBR, MBR, SBR, and Conventional Activated Sludge across footprint, CAPEX, aeration kWh/m³, effluent BOD/TSS/TN, operator skill, and non-demolition retrofits." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=7" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script src="../assets/theme.js?v=10"></script>
+  <link rel="stylesheet" href="../tools/calc_common.css?v=5" />
+  <style>
+.cmp-hero { margin-block: 16px 22px; }
+.cmp-badge {
+  display: inline-block; padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--border-hi); background: var(--surface-2);
+  color: var(--accent); font: 800 0.75rem/1.2 var(--mono); letter-spacing: 0.04em;
+  margin-block-end: 10px;
+}
+.cmp-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 20px; margin-block: 18px;
+}
+.cmp-card h2 { margin: 0 0 12px; font-size: 1.15rem; color: var(--ink); }
+.table-wrapper {
+  overflow: auto; max-inline-size: 100%; max-block-size: min(640px, 78vh);
+  border: 1px solid var(--border); border-radius: 12px; container-type: inline-size;
+}
+.cmp-tbl { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.88rem; }
+.cmp-tbl caption {
+  text-align: start; padding: 10px 14px; font-weight: 800; color: var(--ink);
+  background: var(--surface-2); border-bottom: 1px solid var(--border);
+}
+.cmp-tbl thead { position: sticky; inset-block-start: 0; z-index: 2; }
+.cmp-tbl thead th {
+  background: #0f2744; color: #f8fafc; text-align: start; padding: 11px 12px;
+  border-bottom: 1px solid var(--border); font-weight: 800; white-space: nowrap;
+}
+.cmp-tbl tbody th {
+  position: sticky; inset-inline-start: 0; z-index: 1;
+  background: var(--surface-2); color: var(--ink); text-align: start;
+  padding: 10px 12px; border-bottom: 1px solid var(--border); font-weight: 800;
+  min-inline-size: 170px;
+}
+.cmp-tbl td {
+  padding: 10px 12px; border-bottom: 1px solid var(--border); color: var(--muted);
+  vertical-align: top; line-height: 1.5; min-inline-size: 165px;
+}
+.cmp-tbl tbody tr:nth-child(even) td { background: rgba(148,163,184,0.04); }
+@container (width < 620px) {
+  .cmp-tbl, .cmp-tbl caption, .cmp-tbl thead, .cmp-tbl tbody, .cmp-tbl tr, .cmp-tbl th, .cmp-tbl td { display: block; width: 100%; }
+  .cmp-tbl thead { display: none; }
+  .cmp-tbl tr { margin-block-end: 12px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .cmp-tbl tbody th { position: sticky; inset-block-start: 0; border-bottom: 1px solid var(--border); }
+  .cmp-tbl td { min-inline-size: 0; }
+  .cmp-tbl td::before { content: attr(data-col) ": "; font-weight: 800; color: var(--ink); }
+}
+.pick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.pick-item {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--accent); border-radius: 12px; padding: 14px;
+}
+.pick-item h3 { margin: 0 0 6px; font-size: 0.96rem; color: var(--ink); }
+.pick-item p { margin: 0; font-size: 0.87rem; color: var(--muted); line-height: 1.55; }
+.accordion details {
+  border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2);
+  padding: 12px 15px; margin-block-end: 10px;
+}
+.accordion summary {
+  list-style: none; display: flex; align-items: center; gap: 8px;
+  cursor: pointer; font-weight: 800; color: var(--ink); font-size: 0.94rem;
+}
+.accordion summary::before { content: "▸"; color: var(--accent); transition: rotate 0.2s; }
+.accordion details[open] > summary::before { rotate: 90deg; }
+.accordion details > p { margin: 10px 0 0; color: var(--muted); font-size: 0.89rem; line-height: 1.6; }
+.cmp-cta {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+  background: linear-gradient(135deg, rgba(14,165,233,0.14), rgba(245,158,11,0.12));
+  border: 1px solid var(--border-hi); border-radius: 16px; padding: 18px 20px; margin-block: 18px;
+}
+.cmp-cta h3 { margin: 0 0 5px; font-size: 1.05rem; color: var(--ink); }
+.cmp-cta p { margin: 0; font-size: 0.88rem; color: var(--muted); max-width: 660px; }
+.cmp-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.lang-toggle { display: inline-flex; gap: 5px; }
+.lang-btn {
+  padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--ink); font: 800 0.76rem/1.2 var(--mono); cursor: pointer;
+}
+.lang-btn[aria-pressed="true"] { background: var(--accent); color: #051322; border-color: var(--accent); }
+</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I upgrade an existing CAS tank to IFAS/MBBR without building a new clarifier?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Adding 40–50% HDPE carriers + 316L wedge-wire screens doubles nitrifying capacity inside existing concrete while keeping MLSS low — pair with 60° Lamella plates if clarifier peak SOR exceeds 36 m/d."}}, {"@type": "Question", "name": "Why does MBR consume almost 2× more electricity than CAS?", "acceptedAnswer": {"@type": "Answer", "text": "Submerged PVDF membranes require continuous coarse-bubble air scour (SADm 0.25–0.35 Nm³/h·m²) to keep cake fouling off the fibers, plus lower alpha oxygen transfer efficiency at 8,000–10,000 mg/L MLSS."}}, {"@type": "Question", "name": "What is the #1 hidden design trap in SBR plants?", "acceptedAnswer": {"@type": "Answer", "text": "Decanting 30% of tank volume in 45 minutes generates a downstream hydraulic surge 2.0–4.0× higher than average flow, washing out undersized chlorine contact tanks and UV channels unless an effluent EQ basin is installed."}}]}</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="tb-left">
+    <a class="brand" href="index.html">← All Playbooks</a>
+    <a class="tb-pill" href="../index.html">🧪 30 Labs</a>
+    <a class="tb-pill" href="../tools/index.html">🧮 Calculators</a>
+    <a class="tb-pill" href="../tools/wwtp-health-audit-retrofit.html">🩺 60s Audit</a>
+  </div>
+  <div class="tb-right" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+    <div class="lang-toggle" role="group" aria-label="Language"><button type="button" class="lang-btn" data-cl="en" aria-pressed="true">EN</button><button type="button" class="lang-btn" data-cl="vi" aria-pressed="false">VI</button></div>
+    <button type="button" class="tb-pill" onclick="window.WaterTechTheme&&window.WaterTechTheme.toggleMode()">🌓 Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../index.html">Home</a> ›
+    <a href="index.html">Playbooks</a> ›
+    <span>MBBR vs. MBR vs. SBR vs. Conventional CAS: Complete WWTP Engineering Comparison</span>
+  </nav>
+
+  <section class="cmp-hero">
+    <div class="cmp-badge" id="c-badge">● BIOLOGICAL PROCESS SELECTION · METCALF &amp; EDDY 5TH ED. / WEF MOP 8</div>
+    <h1 id="c-h1">MBBR vs. MBR vs. SBR vs. Conventional CAS: Complete WWTP Engineering Comparison</h1>
+    <p class="hero-sub" id="c-desc">Head-to-head engineering comparison of MBBR, MBR, SBR, and Conventional Activated Sludge across footprint, CAPEX, aeration kWh/m³, effluent BOD/TSS/TN, operator skill, and non-demolition retrofits.</p>
+    <div class="cmp-btns">
+      <a class="btn-calc" id="c-lab-btn" href="../simulations/custom_process_builder.html">⚡ Compare A/B/C Live in Process Builder →</a>
+      <a class="btn-sec" id="c-tool-btn" href="../tools/wwtp-health-audit-retrofit.html">🩺 Run 60-Second WWTP Health Audit →</a>
+    </div>
+  </section>
+
+  <section class="cmp-card">
+    <h2 id="c-h-mat">📊 Side-by-Side Engineering Comparison Matrix</h2>
+    <div id="c-tbl-host"><div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cmp-cap"><table class="cmp-tbl"><caption id="cmp-cap">MBBR vs. MBR vs. SBR vs. Conventional CAS: Complete WWTP Engineering Comparison</caption><thead><tr><th>Engineering Criterion</th><th>Conventional CAS / BNR</th><th>MBBR / IFAS Biofilm</th><th>MBR (Hollow-Fiber PVDF)</th><th>SBR (Sequencing Batch)</th></tr></thead><tbody><tr><th>Operating MLSS</th><td data-col="Conventional CAS / BNR">2,500 – 4,000 mg/L</td><td data-col="MBBR / IFAS Biofilm">Protected Biofilm (500 m²/m³) + low TSS</td><td data-col="MBR (Hollow-Fiber PVDF)">8,000 – 10,000 mg/L</td><td data-col="SBR (Sequencing Batch)">3,000 – 4,500 mg/L (cycle avg)</td></tr><tr><th>Relative Tank Footprint</th><td data-col="Conventional CAS / BNR">1.00× Baseline (largest)</td><td data-col="MBBR / IFAS Biofilm">0.45 – 0.60× (compact basin)</td><td data-col="MBR (Hollow-Fiber PVDF)">0.30 – 0.45× (no secondary clarifier!)</td><td data-col="SBR (Sequencing Batch)">0.75 – 0.85× (no separate clarifier)</td></tr><tr><th>Typical Effluent BOD₅ / TSS</th><td data-col="Conventional CAS / BNR">10–20 / 10–20 mg/L</td><td data-col="MBBR / IFAS Biofilm">10–20 / 15–25 mg/L (needs clarifier/DAF)</td><td data-col="MBR (Hollow-Fiber PVDF)">&lt; 5 / &lt; 2 mg/L (direct Title 22 reuse!)</td><td data-col="SBR (Sequencing Batch)">10–20 / 10–20 mg/L (watch decant surge)</td></tr><tr><th>Aeration &amp; Scour Energy</th><td data-col="Conventional CAS / BNR">0.25 – 0.40 kWh/m³ (lowest)</td><td data-col="MBBR / IFAS Biofilm">0.35 – 0.50 kWh/m³ (DO ≥ 3.5–4.5 mg/L)</td><td data-col="MBR (Hollow-Fiber PVDF)">0.55 – 0.90 kWh/m³ (SADm air scour)</td><td data-col="SBR (Sequencing Batch)">0.30 – 0.45 kWh/m³ (intermittent blowers)</td></tr><tr><th>Relative CAPEX (2,500 m³/d)</th><td data-col="Conventional CAS / BNR">1.0× Baseline</td><td data-col="MBBR / IFAS Biofilm">1.05 – 1.15× (media + 316L screens)</td><td data-col="MBR (Hollow-Fiber PVDF)">1.35 – 1.65× (cassettes + 2mm fine screen)</td><td data-col="SBR (Sequencing Batch)">0.95 – 1.05× (decanters + PLC valves)</td></tr><tr><th>Major Consumable / Renewal</th><td data-col="Conventional CAS / BNR">Diffuser membranes (7–10 yr)</td><td data-col="MBBR / IFAS Biofilm">Virtually zero (HDPE lasts 15–20+ yr)</td><td data-col="MBR (Hollow-Fiber PVDF)">Membrane replacement every 7–10 yr + CIP</td><td data-col="SBR (Sequencing Batch)">Actuated valves &amp; decanter seals (5–8 yr)</td></tr><tr><th>Sludge Bulking Sensitivity</th><td data-col="Conventional CAS / BNR">High (SVI &gt; 150 causes washout)</td><td data-col="MBBR / IFAS Biofilm">Very Low (biofilm stays inside reactor)</td><td data-col="MBR (Hollow-Fiber PVDF)">Immune to SVI washout (physical barrier)</td><td data-col="SBR (Sequencing Batch)">Moderate (good selector if anoxic fill used)</td></tr><tr><th>Best Retrofit / Greenfield Fit</th><td data-col="Conventional CAS / BNR">Large municipal plants with open land</td><td data-col="MBBR / IFAS Biofilm">Doubling capacity inside existing concrete!</td><td data-col="MBR (Hollow-Fiber PVDF)">Hotels, hospitals, tight urban reuse plants</td><td data-col="SBR (Sequencing Batch)">Small/medium seasonal flows (50–5,000 m³/d)</td></tr></tbody></table></div></div>
+  </section>
+
+  <section class="cmp-card">
+    <h2 id="c-h-pick">🎯 Engineering Decision Guide: When to Choose Each Option</h2>
+    <div class="pick-grid" id="c-picks"><article class="pick-item"><h3>Choose Conventional CAS / BNR</h3><p>When land is available, flow exceeds 5,000 m³/d, and lowest 20-year electrical OPEX (0.25–0.35 kWh/m³) is your top priority.</p></article><article class="pick-item"><h3>Choose MBBR / IFAS</h3><p>When retrofitting an overloaded tank without excavation, handling shock industrial loads, or simplifying operator maintenance.</p></article><article class="pick-item"><h3>Choose MBR</h3><p>When footprint is severely tight (basement/hospital/resort) or effluent must meet strict water reuse limits (TSS &lt; 2 mg/L, Turbidity &lt; 0.2 NTU).</p></article><article class="pick-item"><h3>Choose SBR</h3><p>When flow varies widely by season/shift and you want single-basin N &amp; P removal — just size downstream UV/Cl₂ for the 2.5× peak decant surge!</p></article></div>
+  </section>
+
+  <section class="cmp-card accordion" aria-labelledby="c-h-faq">
+    <h2 id="c-h-faq">❓ Common Engineering &amp; Exam Questions</h2>
+    <div id="c-faqs"><details><summary>Can I upgrade an existing CAS tank to IFAS/MBBR without building a new clarifier?</summary><p>Yes. Adding 40–50% HDPE carriers + 316L wedge-wire screens doubles nitrifying capacity inside existing concrete while keeping MLSS low — pair with 60° Lamella plates if clarifier peak SOR exceeds 36 m/d.</p></details><details><summary>Why does MBR consume almost 2× more electricity than CAS?</summary><p>Submerged PVDF membranes require continuous coarse-bubble air scour (SADm 0.25–0.35 Nm³/h·m²) to keep cake fouling off the fibers, plus lower alpha oxygen transfer efficiency at 8,000–10,000 mg/L MLSS.</p></details><details><summary>What is the #1 hidden design trap in SBR plants?</summary><p>Decanting 30% of tank volume in 45 minutes generates a downstream hydraulic surge 2.0–4.0× higher than average flow, washing out undersized chlorine contact tanks and UV channels unless an effluent EQ basin is installed.</p></details></div>
+  </section>
+
+  <section class="cmp-cta">
+    <div>
+      <h3 id="c-cta-h">📘 Download Free 11-Page Wastewater Field Handbook Sample (PDF)</h3>
+      <p id="c-cta-p">Includes 8 core formula modules, 6 emergency 5-step operator checklists, and 12 quick design benchmarks — zero signup required.</p>
+    </div>
+    <a class="btn-calc" id="c-cta-pdf" target="_blank" rel="noopener noreferrer" href="../assets/WaterTech_Field_Handbook_Sample_EN.pdf">⬇ Free 11-Page Handbook PDF (EN)</a>
+  </section>
+
+  <footer class="wt-foot">
+    <span>© 2026 WaterTech Explained · Engineering Technology Comparison Series</span>
+    <span>
+      <a href="../index.html">30 Labs</a> ·
+      <a href="index.html">Playbooks</a> ·
+      <a href="../tools/index.html">Calculators</a> ·
+      <a href="../tools/offline-ai-desktop.html">Offline AI 8B</a> ·
+      <a href="../privacy.html">Privacy</a>
+    </span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  const DATA = {"en": {"badge": "BIOLOGICAL PROCESS SELECTION · METCALF & EDDY 5TH ED. / WEF MOP 8", "title": "MBBR vs. MBR vs. SBR vs. Conventional CAS: Complete WWTP Engineering Comparison", "desc": "Head-to-head engineering comparison of MBBR, MBR, SBR, and Conventional Activated Sludge across footprint, CAPEX, aeration kWh/m³, effluent BOD/TSS/TN, operator skill, and non-demolition retrofits.", "cols": ["Engineering Criterion", "Conventional CAS / BNR", "MBBR / IFAS Biofilm", "MBR (Hollow-Fiber PVDF)", "SBR (Sequencing Batch)"], "rows": [["Operating MLSS", "2,500 – 4,000 mg/L", "Protected Biofilm (500 m²/m³) + low TSS", "8,000 – 10,000 mg/L", "3,000 – 4,500 mg/L (cycle avg)"], ["Relative Tank Footprint", "1.00× Baseline (largest)", "0.45 – 0.60× (compact basin)", "0.30 – 0.45× (no secondary clarifier!)", "0.75 – 0.85× (no separate clarifier)"], ["Typical Effluent BOD₅ / TSS", "10–20 / 10–20 mg/L", "10–20 / 15–25 mg/L (needs clarifier/DAF)", "< 5 / < 2 mg/L (direct Title 22 reuse!)", "10–20 / 10–20 mg/L (watch decant surge)"], ["Aeration & Scour Energy", "0.25 – 0.40 kWh/m³ (lowest)", "0.35 – 0.50 kWh/m³ (DO ≥ 3.5–4.5 mg/L)", "0.55 – 0.90 kWh/m³ (SADm air scour)", "0.30 – 0.45 kWh/m³ (intermittent blowers)"], ["Relative CAPEX (2,500 m³/d)", "1.0× Baseline", "1.05 – 1.15× (media + 316L screens)", "1.35 – 1.65× (cassettes + 2mm fine screen)", "0.95 – 1.05× (decanters + PLC valves)"], ["Major Consumable / Renewal", "Diffuser membranes (7–10 yr)", "Virtually zero (HDPE lasts 15–20+ yr)", "Membrane replacement every 7–10 yr + CIP", "Actuated valves & decanter seals (5–8 yr)"], ["Sludge Bulking Sensitivity", "High (SVI > 150 causes washout)", "Very Low (biofilm stays inside reactor)", "Immune to SVI washout (physical barrier)", "Moderate (good selector if anoxic fill used)"], ["Best Retrofit / Greenfield Fit", "Large municipal plants with open land", "Doubling capacity inside existing concrete!", "Hotels, hospitals, tight urban reuse plants", "Small/medium seasonal flows (50–5,000 m³/d)"]], "picks": [["Choose Conventional CAS / BNR", "When land is available, flow exceeds 5,000 m³/d, and lowest 20-year electrical OPEX (0.25–0.35 kWh/m³) is your top priority."], ["Choose MBBR / IFAS", "When retrofitting an overloaded tank without excavation, handling shock industrial loads, or simplifying operator maintenance."], ["Choose MBR", "When footprint is severely tight (basement/hospital/resort) or effluent must meet strict water reuse limits (TSS < 2 mg/L, Turbidity < 0.2 NTU)."], ["Choose SBR", "When flow varies widely by season/shift and you want single-basin N & P removal — just size downstream UV/Cl₂ for the 2.5× peak decant surge!"]], "faqs": [["Can I upgrade an existing CAS tank to IFAS/MBBR without building a new clarifier?", "Yes. Adding 40–50% HDPE carriers + 316L wedge-wire screens doubles nitrifying capacity inside existing concrete while keeping MLSS low — pair with 60° Lamella plates if clarifier peak SOR exceeds 36 m/d."], ["Why does MBR consume almost 2× more electricity than CAS?", "Submerged PVDF membranes require continuous coarse-bubble air scour (SADm 0.25–0.35 Nm³/h·m²) to keep cake fouling off the fibers, plus lower alpha oxygen transfer efficiency at 8,000–10,000 mg/L MLSS."], ["What is the #1 hidden design trap in SBR plants?", "Decanting 30% of tank volume in 45 minutes generates a downstream hydraulic surge 2.0–4.0× higher than average flow, washing out undersized chlorine contact tanks and UV channels unless an effluent EQ basin is installed."]], "lab_lbl": "⚡ Compare A/B/C Live in Process Builder →", "tool_lbl": "🩺 Run 60-Second WWTP Health Audit →", "back": "← All Playbooks", "labs": "🧪 30 Labs", "tools": "🧮 Calculators", "audit": "🩺 60s Audit", "theme": "🌓 Theme", "c_home": "Home", "c_guides": "Playbooks", "h_matrix": "📊 Side-by-Side Engineering Comparison Matrix", "h_picks": "🎯 Engineering Decision Guide: When to Choose Each Option", "h_faq": "❓ Common Engineering & Exam Questions", "cta_h": "📘 Download Free 11-Page Wastewater Field Handbook Sample (PDF)", "cta_p": "Includes 8 core formula modules, 6 emergency 5-step operator checklists, and 12 quick design benchmarks — zero signup required.", "cta_pdf": "⬇ Free 11-Page Handbook PDF (EN)", "pdf_href": "../assets/WaterTech_Field_Handbook_Sample_EN.pdf", "foot": "© 2026 WaterTech Explained · Engineering Technology Comparison Series"}, "vi": {"badge": "SO SÁNH CÔNG NGHỆ SINH HỌC · METCALF & EDDY", "title": "So Sánh MBBR vs. MBR vs. SBR vs. Aerotank (CAS): Chọn Công Nghệ XLNT Nào Tối Ưu?", "desc": "So sánh chi tiết 4 công nghệ sinh học chủ lực (MBBR, MBR, SBR, CAS-BNR) về diện tích xây dựng, suất đầu tư CAPEX, điện năng kWh/m³, chất lượng nước ra đạt chuẩn xả thải nghiêm ngặt và khả năng nâng cấp cải tạo.", "cols": ["Tiêu Chí Kỹ Thuật", "Aerotank Truyền Thống (CAS/BNR)", "Giá Thể Di Động (MBBR / IFAS)", "Màng Lọc Sinh Học (MBR)", "Bể Phản Ứng Theo Mẻ (SBR)"], "rows": [["Nồng độ bùn MLSS", "2.500 – 4.000 mg/L", "Màng sinh học (500 m²/m³) + bùn thấp", "8.000 – 10.000 mg/L", "3.000 – 4.500 mg/L (theo chu kỳ)"], ["Diện tích mặt bằng", "1,00× Chuẩn (lớn nhất)", "0,45 – 0,60× (gọn hơn rõ rệt)", "0,30 – 0,45× (bỏ hẳn bể lắng II!)", "0,75 – 0,85× (gộp lắng trong bể)"], ["Chất lượng BOD₅ / TSS đầu ra", "10–20 / 10–20 mg/L (Đạt Cột A)", "10–20 / 15–25 mg/L (cần lắng/Lamella)", "< 5 / < 2 mg/L (Tái sử dụng trực tiếp!)", "10–20 / 10–20 mg/L (chú ý đỉnh xả gạn)"], ["Suất tiêu thụ điện năng", "0,25 – 0,40 kWh/m³ (thấp nhất)", "0,35 – 0,50 kWh/m³ (cần DO ≥ 4 mg/L)", "0,55 – 0,90 kWh/m³ (thêm khí rửa màng)", "0,30 – 0,45 kWh/m³ (chạy gián đoạn)"], ["Suất đầu tư CAPEX tương đối", "1,0× Chuẩn", "1,05 – 1,15× (giá thể + lưới SUS316L)", "1,35 – 1,65× (module màng + lọc rác tinh 2mm)", "0,95 – 1,05× (decanter + van tự động)"], ["Chi phí thay thế định kỳ", "Thay màng đĩa EPDM (7–10 năm)", "Gần như bằng 0 (nhựa HDPE bền >15 năm)", "Thay màng PVDF mỗi 7–10 năm + hóa chất CIP", "Bảo dưỡng van điện & khớp Decanter (5–8 năm)"], ["Chống sốc trương nở bùn SVI", "Yếu (SVI > 150 dễ trôi bùn)", "Rất mạnh (vi sinh bám cố định trên giá thể)", "Miễn nhiễm trôi bùn (chặn tuyệt đối bằng lỗ 0,04 µm)", "Trung bình (tốt nếu chạy nạp thiếu khí)"], ["Ứng dụng tối ưu nhất", "Trạm đô thị lớn có sẵn quỹ đất", "Nâng công suất 2× ngay trong vỏ bể cũ!", "Bệnh viện, resort, tòa nhà tái sử dụng nước", "Trạm vừa & nhỏ biến động tải (50–5.000 m³/ngđ)"]], "picks": [["Chọn CAS / BNR (MLE, A²O)", "Khi có sẵn quỹ đất, công suất lớn (> 5.000 m³/ngđ) và ưu tiên tiền điện vận hành OPEX thấp nhất vòng đời 20 năm."], ["Chọn MBBR / IFAS", "Khi cần nâng tải trạm cũ đạt chuẩn Cột A mà KHÔNG đập xây thêm bể bê tông, hoặc nước thải công nghiệp hay sốc tải."], ["Chọn MBR", "Khi mặt bằng cực chật (tầng hầm, bệnh viện, khách sạn) hoặc cần nước đầu ra siêu trong để tái sử dụng tưới cây/tháp giải nhiệt."], ["Chọn SBR", "Khi lưu lượng dao động mạnh theo ca/mùa — lưu ý luôn tính bể khử trùng/UV theo đỉnh xả gạn gấp 2,5 lần Q_tb!"]], "faqs": [["Có thể nâng cấp bể Aerotank cũ lên IFAS/MBBR mà không đập bể không?", "Hoàn toàn được. Thả 40–50% giá thể HDPE + lưới chắn SUS316L giúp nhân đôi sinh khối Nitrat hóa ngay trong vỏ bể cũ mà không tăng tải bùn cho bể lắng II."], ["Tại sao trạm MBR tốn điện gấp ~2 lần so với Aerotank truyền thống?", "Màng MBR cần hệ máy thổi khí sục rửa bề mặt liên tục (SADm 0,25–0,35 Nm³/h·m²) chống bám cặn, đồng thời hệ số truyền oxy alpha giảm khi MLSS ở mức 8.000–10.000 mg/L."], ["Bẫy thiết kế hay sai nhất khi làm bể SBR là gì?", "Xả gạn nhanh trong 45 phút tạo lưu lượng đỉnh đầu ra gấp 2,0–4,0 lần Q_tb, dễ làm tràn hoặc tụt thời gian tiếp xúc ở bể khử trùng Clo/UV nếu không có ngăn điều hòa sau SBR."]], "lab_lbl": "⚡ So Sánh Trực Tiếp Phương Án A/B/C →", "tool_lbl": "🩺 Chạy Kiểm Toán Trạm XLNT 60s →", "back": "← 30 Cẩm nang", "labs": "🧪 30 Mô phỏng", "tools": "🧮 31 Công cụ tính", "audit": "🩺 Kiểm toán 60s", "theme": "🌓 Giao diện", "c_home": "Trang chủ", "c_guides": "Cẩm nang", "h_matrix": "📊 Ma Trận So Sánh Thông Số Kỹ Thuật & Chi Phí", "h_picks": "🎯 Hướng Dẫn Chọn Công Nghệ Theo Bài Toán Thực Tế", "h_faq": "❓ Câu Hỏi Kỹ Thuật & Bẫy Vận Hành Hay Gặp", "cta_h": "📘 Tải Miễn Phí Sổ Tay Kỹ Thuật XLNT Bản Rút Gọn 11 Trang (PDF)", "cta_p": "Gồm 8 mô-đun công thức cốt lõi (7,14 / 8,34 / SVI / Van Kleeck), 6 checklist sự cố khẩn cấp và 12 bảng hằng số thiết kế.", "cta_pdf": "⬇ Tải Sổ Tay PDF 11 Trang (Tiếng Việt)", "pdf_href": "../assets/WaterTech_Field_Handbook_Sample_VI.pdf", "foot": "© 2026 WaterTech Explained · Chuyên Đề So Sánh Công Nghệ Xử Lý Nước Thải"}};
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function setLang(l){
+    const d = DATA[l] || DATA.en;
+    document.documentElement.lang = l;
+    try { localStorage.setItem("wt_lang", l); } catch(_){}
+    document.querySelectorAll("[data-cl]").forEach(b => b.setAttribute("aria-pressed", b.getAttribute("data-cl")===l ? "true" : "false"));
+    document.getElementById("c-badge").textContent = d.badge;
+    document.getElementById("c-h1").textContent = d.title;
+    document.getElementById("c-desc").textContent = d.desc;
+    document.getElementById("c-h-mat").textContent = d.h_matrix;
+    document.getElementById("c-h-pick").textContent = d.h_picks;
+    document.getElementById("c-h-faq").textContent = d.h_faq;
+    document.getElementById("c-cta-h").textContent = d.cta_h;
+    document.getElementById("c-cta-p").textContent = d.cta_p;
+    const pdfBtn = document.getElementById("c-cta-pdf");
+    pdfBtn.textContent = d.cta_pdf; pdfBtn.href = d.pdf_href;
+    document.getElementById("c-lab-btn").textContent = d.lab_lbl;
+    document.getElementById("c-tool-btn").textContent = d.tool_lbl;
+    const ths = d.cols.map(c => `<th>${esc(c)}</th>`).join("");
+    const trs = d.rows.map(r => `<tr><th>${esc(r[0])}</th>` + r.slice(1).map((v,i)=>`<td data-col="${esc(d.cols[i+1]||'')}">${esc(v)}</td>`).join("") + `</tr>`).join("");
+    document.getElementById("c-tbl-host").innerHTML = `<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cmp-cap"><table class="cmp-tbl"><caption id="cmp-cap">${esc(d.title)}</caption><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`;
+    document.getElementById("c-picks").innerHTML = d.picks.map(([h,p]) => `<article class="pick-item"><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join("");
+    document.getElementById("c-faqs").innerHTML = d.faqs.map(([q,a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+  }
+  document.querySelectorAll("[data-cl]").forEach(b => b.addEventListener("click", () => setLang(b.getAttribute("data-cl"))));
+  const p = new URLSearchParams(location.search).get("lang");
+  if (p === "vi") setLang("vi");
+})();
+</script>
+</body>
+</html>

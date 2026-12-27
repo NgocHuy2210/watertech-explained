@@ -160,7 +160,7 @@
       stripLeadBtn: "📄 Formula Map PDF →",
       stripVipBadge: "WATERTECH VIP · LIFETIME",
       stripVipTitle: "Deep RAG + Offline Field AI + 2D/3D CAD Studio & BOQ",
-      stripVipDesc: "200 AI Q/day (438+ EPA/WEF/ISO cards), Offline AI Pro (1.7B / Ultra 4B), Multi-Objective A/B/C Optimizer, Consultant Branding Header, 8-Sheet CAD PDF, AutoCAD .DXF & 5-Sheet Excel BOQ (3 devices).",
+      stripVipDesc: "200 AI Q/day (438+ EPA/WEF/ISO cards), Offline AI Pro (1.7B Mobile / 4B / 8B Desktop), 12-Sheet Excel Suite & Field Handbook, Multi-Objective A/B/C Optimizer, 8-Sheet CAD PDF, .DXF & BOQ (3 devices).",
       stripVipBtn: "Explore VIP →",
       stripVipBtnActive: "Manage VIP Key ✓",
       stripBuilderBtn: "⚡ Process Builder →",
@@ -186,6 +186,8 @@
       leadSuccess: "Unlocked! Open your printable 1-Page Formula Map below (Ctrl+P → Save as PDF):",
       openMapEn: "📄 Open Formula Map (Imperial + Metric)",
       openMapVi: "🇻🇳 Open Vietnamese Map",
+      openHandbookPdf: "📘 Free 11-Page Field Handbook Sample (PDF)",
+      openDesktopAi: "💻 Offline AI 8B Desktop Kit (Ollama) →",
       invalidEmail: "Please enter a valid email address.",
       vipHeadline: "One Lifetime Pass — Study, Pass Exams & Design Plants Faster.",
       vipFreeCol: "Free Tier (Forever Free)",
@@ -199,8 +201,8 @@
       ],
       vipRoadmapTitle: "🚀 Coming Soon — Included FREE for Early Lifetime VIP",
       vipRoadmapItems: [
-        "🧠 Ultra Offline AI Pro (4B 6-Lang Engine) for 8+ GB RAM Phones, Tablets & Desktop",
-        "📍 Site Survey GPS Sludge Audit Log & Plant Energy / Hydraulic Audit PDF Export",
+        "📊 12-Sheet Formula-Live WWTP Excel Design Suite & Full 37-Page Field Handbook PDF (Pro Bonus)",
+        "💻 Offline AI 8B Desktop Kit (Ollama / llama.cpp, 6 Languages) & Site Survey GPS Audit Log",
       ],
       vipRoadmapNote: "🔥 Lock in the $12 Early Lifetime Pass today — automatically unlocks every new Pro release at $0 extra cost.",
       vipJoinBtn: "Grab Free 1-Page Formula Map →",
@@ -240,7 +242,7 @@
       stripLeadBtn: "📄 Nhận bản đồ PDF →",
       stripVipBadge: "THÀNH VIÊN VIP · TRỌN ĐỜI",
       stripVipTitle: "Deep RAG + AI Pro Offline + 3D Studio 5 Layer & Dự toán BOQ",
-      stripVipDesc: "200 câu AI/ngày (438+ thẻ QCVN/EPA), AI Pro Offline (1.7B / Ultra 4B), Tối ưu đa mục tiêu A/B/C, Khung tên Tư vấn tùy biến, 8 bản vẽ PDF TCVN, AutoCAD .DXF 7 layer & Excel 5 Sheet BOQ (3 thiết bị).",
+      stripVipDesc: "200 câu AI/ngày (438+ thẻ QCVN/EPA), AI Pro Offline (1.7B / 4B / 8B Máy tính), Bộ Excel 12-Sheet QCVN 2025 & Sổ tay 38 trang, Tối ưu A/B/C, Khung tên Tư vấn, 8 bản vẽ PDF TCVN, AutoCAD .DXF & BOQ (3 thiết bị).",
       stripVipBtn: "Xem quyền lợi VIP →",
       stripVipBtnActive: "Quản lý mã VIP ✓",
       stripBuilderBtn: "⚡ Bộ dựng sơ đồ →",
@@ -266,6 +268,8 @@
       leadSuccess: "Đã mở khóa! Mở bản đồ bên dưới rồi bấm Ctrl+P để lưu thành file PDF 1 trang:",
       openMapVi: "🇻🇳 Mở bản tiếng Việt (TCVN/QCVN)",
       openMapEn: "🇺🇸 Mở bản tiếng Anh (Imperial + Metric)",
+      openHandbookPdf: "📘 Tải Sổ Tay XLNT Rút Gọn 11 Trang (PDF · QCVN 2025)",
+      openDesktopAi: "💻 Bộ Cài AI 8B Offline Máy Tính (Ollama) →",
       invalidEmail: "Vui lòng nhập địa chỉ email hợp lệ.",
       vipHeadline: "Mua 1 lần — Mở trọn bộ học tập, ôn thi, 3D Studio & xuất bản vẽ/dự toán BOQ.",
       vipFreeCol: "Bản miễn phí (dùng vĩnh viễn)",
@@ -279,8 +283,8 @@
       ],
       vipRoadmapTitle: "🚀 Sắp ra mắt — Tặng MIỄN PHÍ cho VIP mua sớm",
       vipRoadmapItems: [
-        "🧠 AI Pro Offline 4B (6 ngôn ngữ) chuyên sâu cho máy RAM ≥ 8 GB & máy tính bảng công trường",
-        "📍 Nhật ký khảo sát hiện trường GPS & Báo cáo Kiểm toán Năng lượng / Thủy lực nhà máy PDF",
+        "📊 Bộ Excel 12-Sheet Công Thức Sống Chuẩn QCVN 14/40:2025 & Sổ Tay Vận Hành 38 Trang PDF (Tặng kèm VIP)",
+        "💻 Bộ Cài AI Kỹ Thuật 8B Offline Cho Máy Tính (Ollama / llama.cpp) & Nhật Ký Khảo Sát GPS",
       ],
       vipRoadmapNote: "🔥 Khóa ngay ưu đãi 249.000đ Trọn đời hôm nay — khi ra mắt thêm các công cụ thiết kế mới, tài khoản VIP được tự động mở khóa miễn phí 100%.",
       vipJoinBtn: "Nhận bản đồ công thức miễn phí →",
@@ -321,7 +325,7 @@
       stripLeadBtn: "📄 Mapa PDF gratis →",
       stripVipBadge: "MEMBRESÍA VIP · VITALICIA",
       stripVipTitle: "Deep RAG + IA Offline + Estudio 3D 5 Capas y Presupuesto",
-      stripVipDesc: "200 consultas IA/día (438+ fichas), IA Pro Offline (1.7B / Ultra 4B), Optimizador A/B/C, Membrete de Consultoría, 8 planos PDF, AutoCAD .DXF 7 capas y Excel BOQ de 5 hojas (3 dispositivos).",
+      stripVipDesc: "200 consultas IA/día (438+ fichas), IA Pro Offline (1.7B / 4B / 8B Escritorio), Suite Excel 12 Hojas y Manual PDF, Optimizador A/B/C, 8 planos PDF, AutoCAD .DXF y BOQ (3 dispositivos).",
       stripVipBtn: "Ver beneficios VIP →",
       stripVipBtnActive: "Gestionar clave VIP ✓",
       stripBuilderBtn: "⚡ Constructor PFD →",
@@ -346,6 +350,8 @@
       leadSuccess: "¡Desbloqueado! Abre el mapa e imprime o guarda como PDF (Ctrl+P):",
       openMapEn: "🇺🇸 Abrir mapa en inglés",
       openMapVi: "🇻🇳 Abrir mapa en vietnamita",
+      openHandbookPdf: "📘 Muestra Manual de Campo 11 Págs. (PDF Gratis)",
+      openDesktopAi: "💻 Kit IA 8B Offline para Escritorio (Ollama) →",
       invalidEmail: "Introduce un correo válido.",
       vipHeadline: "Un solo pase vitalicio para estudiar, aprobar exámenes y diseñar plantas.",
       vipFreeCol: "Gratis (para siempre)",
@@ -359,8 +365,8 @@
       ],
       vipRoadmapTitle: "🚀 Próximamente — Gratis para VIP Vitalicio",
       vipRoadmapItems: [
-        "🧠 Motor Ultra IA Pro Offline 4B (6 idiomas) para teléfonos y tablets de 8+ GB RAM",
-        "📍 Bitácora GPS de lodos en campo y Auditoría Energética e Hidráulica PDF",
+        "📊 Suite Excel PTAR 12 Hojas con Fórmulas y Manual Técnico PDF Completo (Bono VIP)",
+        "💻 Kit IA 8B Offline Escritorio (Ollama / llama.cpp) y Bitácora GPS de Campo",
       ],
       vipRoadmapNote: "🔥 Asegura hoy el pase vitalicio de $12 y recibe gratis todas las próximas herramientas Pro.",
       vipJoinBtn: "Obtener mapa gratis y lista VIP →",
@@ -400,7 +406,7 @@
       stripLeadBtn: "📄 公式マップ PDF →",
       stripVipBadge: "WATERTECH VIP・買切り",
       stripVipTitle: "Deep RAG + オフラインAI + 3D 5レイヤー図面＆概算見積",
-      stripVipDesc: "1日200回AI(438+カード)、オフラインAI Pro(1.7B/4B)、多目的A/B/C最適化・社名ロゴ表題欄・図面8枚PDF・7層AutoCAD .DXF・5シートExcel見積（3台）。",
+      stripVipDesc: "1日200回AI(438+カード)、オフラインAI Pro(1.7B/4B/8B PC版)、12シートExcel設計集＆技術ハンドブック、多目的A/B/C最適化・図面8枚PDF・.DXF・概算見積（3台）。",
       stripVipBtn: "VIP特典を見る →",
       stripVipBtnActive: "VIPキー管理 ✓",
       stripBuilderBtn: "⚡ 処理フロー生成 →",
@@ -425,6 +431,8 @@
       leadSuccess: "解放されました！下のボタンから開き、Ctrl+PでPDF保存できます:",
       openMapEn: "🇺🇸 英語版マップを開く",
       openMapVi: "🇻🇳 ベトナム語版を開く",
+      openHandbookPdf: "📘 無料11ページ現場ハンドブック試読版 (PDF)",
+      openDesktopAi: "💻 オフラインAI 8B デスクトップ版 (Ollama) →",
       invalidEmail: "有効なメールアドレスを入力してください。",
       vipHeadline: "一度の買切りで、学習・試験対策・概略設計まで完結。",
       vipFreeCol: "無料プラン (永久無料)",
@@ -438,8 +446,8 @@
       ],
       vipRoadmapTitle: "🚀 近日公開 — 先行VIPは追加料金なしで利用可能",
       vipRoadmapItems: [
-        "🧠 Ultra オフラインAI Pro 4B（6言語・RAM 8GB以上端末向け）",
-        "📍 現場GPS汚泥調査ログ＆省エネ・水理監査PDFレポート",
+        "📊 数式連動12シートExcel設計スイート＆37ページ技術ハンドブックPDF（VIP特典）",
+        "💻 オフラインAI 8B デスクトップキット（Ollama / llama.cpp）＆現場GPS汚泥ログ",
       ],
       vipRoadmapNote: "🔥 今$12の買切りパスを確保すると、今後リリースされるPro機能もすべて追加費用$0で利用できます。",
       vipJoinBtn: "無料マップ取得 & VIP先行登録 →",
@@ -479,7 +487,7 @@
       stripLeadBtn: "📄 免费公式图 PDF →",
       stripVipBadge: "WATERTECH VIP · 终身买断",
       stripVipTitle: "深度 RAG + 现场离线 AI + 3D 5图层成套图纸与概算",
-      stripVipDesc: "每日 200 次 AI (438+ 专业卡)、离线 AI Pro (1.7B/4B)、多目标 A/B/C 优化、顾问单位定制页眉与 Logo、8 张 CAD PDF、7 图层 .DXF 与 5 表 Excel BOQ（3 设备）。",
+      stripVipDesc: "每日 200 次 AI (438+ 专业卡)、离线 AI Pro (1.7B/4B/8B 桌面端)、12 表联动 Excel 设计套件与工艺手册、多目标 A/B/C 优化、8 张 CAD PDF、.DXF 与 BOQ（3 设备）。",
       stripVipBtn: "查看 VIP 权益 →",
       stripVipBtnActive: "管理 VIP 密钥 ✓",
       stripBuilderBtn: "⚡ 工艺流程生成 →",
@@ -504,6 +512,8 @@
       leadSuccess: "已解锁！点击下方打开页面后按 Ctrl+P 即可保存为 1 页 PDF：",
       openMapEn: "🇺🇸 打开英文版公式图",
       openMapVi: "🇻🇳 打开越南语版公式图",
+      openHandbookPdf: "📘 免费下载 11 页水处理现场手册试读版 (PDF)",
+      openDesktopAi: "💻 桌面端离线 AI 8B 套件 (Ollama) →",
       invalidEmail: "请输入有效的邮箱地址。",
       vipHeadline: "一次终身买断，覆盖学习、备考与工艺初步设计全流程。",
       vipFreeCol: "免费版 (永久免费)",
@@ -517,8 +527,8 @@
       ],
       vipRoadmapTitle: "🚀 即将上线 — 早鸟 VIP 免费自动解锁",
       vipRoadmapItems: [
-        "🧠 Ultra 离线 AI Pro 4B 引擎（6 语言，适配 8+ GB 内存手机与平板）",
-        "📍 现场 GPS 污泥巡检日志与水厂能耗/水力审计 PDF 报告",
+        "📊 12 表公式联动 Excel 污水厂设计套件与 37 页工艺手册 PDF（VIP 专属附赠）",
+        "💻 桌面端离线 AI 8B 套件（Ollama / llama.cpp）与现场 GPS 巡检日志",
       ],
       vipRoadmapNote: "🔥 立即锁定 $12 早鸟买断价，未来所有 Pro 新工具均 $0 自动升级。",
       vipJoinBtn: "领取免费公式图并加入候补 →",
@@ -558,7 +568,7 @@
       stripLeadBtn: "📄 خريطة المعادلات PDF ←",
       stripVipBadge: "WATERTECH VIP · مدى الحياة",
       stripVipTitle: "Deep RAG + ذكاء اصطناعي أوفلاين + استوديو 3D بـ 5 طبقات و BOQ",
-      stripVipDesc: "200 سؤال AI/يوم (438+ بطاقة)، AI Pro أوفلاين (1.7B/4B)، محسّن البدائل A/B/C وترويسة المكتب الاستشاري، 8 لوحات CAD PDF و.DXF وExcel BOQ من 5 صفحات (3 أجهزة).",
+      stripVipDesc: "200 سؤال AI/يوم (438+ بطاقة)، AI Pro أوفلاين (1.7B/4B/8B حاسوب)، حزمة Excel من 12 ورقة ودليل هندسي PDF، محسّن A/B/C، 8 لوحات CAD PDF و.DXF وBOQ (3 أجهزة).",
       stripVipBtn: "عرض مزايا VIP ←",
       stripVipBtnActive: "إدارة مفتاح VIP ✓",
       stripBuilderBtn: "⚡ مصمم المحطات ←",
@@ -583,6 +593,8 @@
       leadSuccess: "تم الفتح بنجاح! افتح الخريطة أدناه ثم اضغط Ctrl+P للحفظ كملف PDF:",
       openMapEn: "🇺🇸 فتح الخريطة بالإنجليزية",
       openMapVi: "🇻🇳 فتح الخريطة بالفيتنامية",
+      openHandbookPdf: "📘 عينة مجانية 11 صفحة من الدليل الميداني (PDF)",
+      openDesktopAi: "💻 حزمة الذكاء الاصطناعي 8B للحاسوب (Ollama) ←",
       invalidEmail: "يرجى إدخال بريد إلكتروني صحيح.",
       vipHeadline: "دفعة واحدة مدى الحياة تغطي الدراسة والاختبارات والتصميم المبدئي للمحطات.",
       vipFreeCol: "النسخة المجانية (للأبد)",
@@ -596,8 +608,8 @@
       ],
       vipRoadmapTitle: "🚀 قريباً — مجاناً تلقائياً لأعضاء VIP الأوائل",
       vipRoadmapItems: [
-        "🧠 محرك Ultra AI Pro أوفلاين 4B (6 لغات للأجهزة بذاكرة 8+ GB RAM)",
-        "📍 سجل فحص الحمأة بـ GPS وتقارير تدقيق الطاقة والهيدروليكا PDF",
+        "📊 حزمة Excel بـ 12 ورقة معادلات حية والدليل الهندسي الكامل 37 صفحة PDF (مكافأة VIP)",
+        "💻 حزمة الذكاء الاصطناعي 8B للحاسوب (Ollama / llama.cpp) وسجل GPS للموقع",
       ],
       vipRoadmapNote: "🔥 ثبّت سعر الإطلاق $12 مدى الحياة الآن واحصل على جميع الأدوات القادمة مجاناً.",
       vipJoinBtn: "احصل على الخريطة المجانية ←",
@@ -1611,11 +1623,14 @@
     }
 
     function renderMapLinksHtml(s, lang) {
+      const pdfFile = lang === "vi" ? "assets/WaterTech_Field_Handbook_Sample_VI.pdf" : "assets/WaterTech_Field_Handbook_Sample_EN.pdf";
+      const hbLink = `<a href="${pdfFile}" target="_blank" rel="noopener">${s.openHandbookPdf || "📘 Free 11-Page Field Handbook Sample (PDF)"}</a>`;
+      const deskLink = `<a href="tools/offline-ai-desktop.html?lang=${encodeURIComponent(lang || "en")}" target="_blank" rel="noopener">${s.openDesktopAi || "💻 Offline AI 8B Desktop Kit →"}</a>`;
       const spLink = `<a href="study_pack.html?lang=${lang === "vi" ? "vi" : "en"}" target="_blank" rel="noopener">${lang === "vi" ? "📘 Mở Bộ Study Pack & Thi thử (12 Chuyên đề + 25 Bẫy) →" : "📘 Open Visual Study Pack & Mock Exam (12 Modules + 25 Traps) →"}</a>`;
       if (lang === "vi") {
-        return `<div class="wt-map-links"><a href="assets/formula_map.html?lang=vi" target="_blank" rel="noopener">${s.openMapVi}</a><a href="assets/formula_map.html?lang=en" target="_blank" rel="noopener">${s.openMapEn}</a>${spLink}</div>`;
+        return `<div class="wt-map-links"><a href="assets/formula_map.html?lang=vi" target="_blank" rel="noopener">${s.openMapVi}</a><a href="assets/formula_map.html?lang=en" target="_blank" rel="noopener">${s.openMapEn}</a>${hbLink}${spLink}${deskLink}</div>`;
       }
-      return `<div class="wt-map-links"><a href="assets/formula_map.html?lang=en" target="_blank" rel="noopener">${s.openMapEn}</a>${spLink}</div>`;
+      return `<div class="wt-map-links"><a href="assets/formula_map.html?lang=en" target="_blank" rel="noopener">${s.openMapEn}</a>${hbLink}${spLink}${deskLink}</div>`;
     }
 
     function renderModal() {
