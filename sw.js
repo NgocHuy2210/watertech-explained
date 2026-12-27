@@ -4,7 +4,7 @@
  * - Caches visited same-origin static assets as offline fallback so installed Android/iOS
  *   PWAs launch fast and reliably in field/plant environments.
  */
-const CACHE_NAME = "watertech-pwa-v63";
+const CACHE_NAME = "watertech-pwa-v64";
 const PRECACHE = [
   "/",
   "/manifest.webmanifest",
@@ -59,9 +59,15 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // NetworkFirst for HTML navigations & unversioned files so updates arrive immediately
+  // NetworkFirst for HTML navigations & unversioned files so updates arrive immediately.
+  // Revalidate HTML navigations via cache:"no-cache" (spec-safe URL fetch, since
+  // new Request(navigateReq, init) throws in Fetch spec) so GitHub Pages' 10-min
+  // max-age=600 header cannot serve stale cached HTML on previously visited URLs.
+  const fetchPromise = req.mode === "navigate"
+    ? fetch(req.url, { cache: "no-cache", credentials: "same-origin" })
+    : fetch(req);
   event.respondWith(
-    fetch(req)
+    fetchPromise
       .then((res) => {
         if (res && res.ok && res.type === "basic") {
           const clone = res.clone();
