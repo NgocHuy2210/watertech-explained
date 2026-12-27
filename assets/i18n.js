@@ -41,7 +41,7 @@
       askAiTutor: "Ask AI Tutor",
       heroTitle: "See How Water Infrastructure Actually Works",
       heroSub:
-        "Interactive 60fps process simulations built by practicing environmental engineers. Drag real operating controls, trigger plant failures, or ask the AI Tutor on the right for design formulas & standard criteria.",
+        "Drag the control right below to watch real water physics react live, then explore 30 interactive engineering labs.",
       startHere: "Start Here — Choose Your Track",
       pathExamTitle: "Operator & FE Exam Prep",
       pathExamCount: "6 Labs →",
@@ -91,7 +91,7 @@
       askAiTutor: "Hỏi trợ lý AI",
       heroTitle: "Hiểu bản chất công trình xử lý nước qua mô phỏng 60fps",
       heroSub:
-        "30 mô phỏng kỹ thuật tương tác do kỹ sư môi trường thực chiến xây dựng. Trực tiếp điều chỉnh thông số vận hành, tái hiện sự cố công trình hoặc trao đổi với Trợ lý AI bên phải theo TCVN/QCVN.",
+        "Kéo thử thanh điều khiển ngay bên dưới để thấy phản ứng xử lý nước sống động, rồi khám phá đủ 30 mô phỏng 60fps.",
       startHere: "Chọn nhanh theo mục tiêu học tập",
       pathExamTitle: "Ôn thi vận hành & công thức cốt lõi",
       pathExamCount: "6 bài lab →",
@@ -140,7 +140,7 @@
       askAiTutor: "Tutor IA",
       heroTitle: "Entiende cómo funciona la infraestructura del agua en 60fps",
       heroSub:
-        "30 simulaciones interactivas diseñadas por ingenieros ambientales. Ajusta variables reales de operación, reproduce fallas de planta o consulta al Tutor IA a la derecha.",
+        "Arrastra el control debajo para ver reaccionar el agua en tiempo real y explora 30 simulaciones interactivas.",
       startHere: "Elige tu ruta de aprendizaje",
       pathExamTitle: "Examen de operador y fórmulas clave",
       pathExamCount: "6 labs →",
@@ -189,7 +189,7 @@
       askAiTutor: "AIチューター",
       heroTitle: "水処理プラントの原理を60fpsシミュレーションで直感理解",
       heroSub:
-        "実務の水処理エンジニアが設計した30種のインタラクティブ教材。運転条件を操作して異常現象を再現し、右側のAIチューターに設計式や基準を質問できます。",
+        "下のスライダーを動かして水処理の反応をリアルタイムに体感し、30種のインタラクティブ教材を探求しましょう。",
       startHere: "目的に合わせてコースを選択",
       pathExamTitle: "運転管理・基本計算マスター",
       pathExamCount: "6 ラボ →",
@@ -238,7 +238,7 @@
       askAiTutor: "AI 工程导师",
       heroTitle: "用 60fps 交互仿真看懂水处理工艺与水厂设计",
       heroSub:
-        "由一线环境工程师打造的 30 个污水处理与再生水交互仿真。直接拖动运行参数、复现典型工况故障，或在右侧随时向 AI 导师查阅设计规范与计算公式。",
+        "拖动下方滑块亲眼观察真实水处理物理反应，再探索全部 30 个 60fps 交互仿真实验室。",
       startHere: "按学习目标快速选择路径",
       pathExamTitle: "运行管理与核心公式",
       pathExamCount: "6 个仿真 →",
@@ -287,7 +287,7 @@
       askAiTutor: "اسأل المعلم الذكي",
       heroTitle: "شاهد كيف تعمل محطات معالجة المياه فعلياً",
       heroSub:
-        "30 محاكاة هندسية تفاعلية بسرعة 60fps صممها مهندسو مياه وبيئة. عدّل ظروف التشغيل مباشرةً، وحاكِ أعطال المحطات، أو اسأل المعلم الذكي عن معادلات التصميم والمعايير الدولية.",
+        "اسحب شريط التحكم أدناه لتشاهد تفاعل المعالجة مباشرة، ثم استكشف 30 مختبراً تفاعلياً بسرعة 60fps.",
       startHere: "ابدأ من هنا — اختر مسارك",
       pathExamTitle: "تحضير اختبارات التشغيل والمعادلات",
       pathExamCount: "6 مختبرات ←",

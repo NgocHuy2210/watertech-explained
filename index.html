@@ -71,21 +71,15 @@
     html { scroll-behavior: smooth; }
     body {
       background-color: var(--bg);
-      background-image:
-        linear-gradient(rgba(56, 189, 248, 0.038) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(56, 189, 248, 0.038) 1px, transparent 1px),
-        radial-gradient(circle at top right, #0c2744 0%, var(--bg) 52%);
-      background-size: 26px 26px, 26px 26px, 100% 100%;
-      background-attachment: fixed, fixed, scroll;
+      background-image: radial-gradient(ellipse 85% 48% at 50% -8%, rgba(14, 116, 144, 0.20), transparent 66%);
+      background-repeat: no-repeat;
       color: var(--fg);
       font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
       min-height: 100vh;
     }
     html[data-wt-mode="light"] body {
-      background-image:
-        linear-gradient(rgba(15, 23, 42, 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
-        var(--bg-grad, linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%));
+      background-color: #f8fafc;
+      background-image: radial-gradient(ellipse 85% 46% at 50% -10%, rgba(14, 165, 233, 0.11), transparent 64%);
     }
     .mono {
       font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -403,30 +397,37 @@
       .ai-cmd-go { flex: 1; }
     }
 
-    /* ── 1. Sticky Top Bar ── */
+    /* ── 1. Ultra-Clean Sticky Top Bar (5 quiet items) ── */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 100;
-      min-height: 54px;
-      background: rgba(5, 13, 23, 0.90);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 7px 14px;
+      min-height: 58px;
+      background: rgba(5, 13, 23, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      padding: 8px clamp(16px, 3vw, 36px);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px 10px;
+      gap: 16px;
       container-type: inline-size;
       container-name: topbar;
     }
-    #topbar-ai-btn { display: none !important; }
+    html[data-wt-mode="light"] .topbar {
+      background: rgba(248, 250, 252, 0.86);
+      border-bottom-color: rgba(15, 23, 42, 0.09);
+    }
+    #topbar-ai-btn,
+    body:not(.lab-open) #audio-switcher-mount,
+    body:not(.lab-open) #topbar-install-btn {
+      display: none !important;
+    }
     .topbar-left {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       flex-shrink: 0;
     }
     .brand {
@@ -436,8 +437,8 @@
       text-decoration: none;
       color: var(--fg);
       font-weight: 800;
-      font-size: 15px;
-      letter-spacing: -0.01em;
+      font-size: 16.5px;
+      letter-spacing: -0.02em;
       white-space: nowrap;
     }
     .dot {
@@ -445,25 +446,30 @@
       height: 9px;
       border-radius: 50%;
       background: var(--emerald);
-      box-shadow: 0 0 10px var(--emerald);
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
       flex-shrink: 0;
     }
-    .brand-count {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--primary);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 2px 8px;
-      border-radius: 999px;
+    .brand-count { display: none; }
+    .top-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 24px;
     }
+    .top-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.15s ease;
+    }
+    .top-nav a:hover { color: var(--fg); }
+    body.lab-open .top-nav { display: none; }
     .search-wrap {
-      flex: 1 1 180px;
-      min-width: 170px;
-      max-width: clamp(220px, 22vw, 320px);
+      width: clamp(230px, 24vw, 320px);
       position: relative;
       display: flex;
       align-items: center;
+      flex-shrink: 0;
     }
     .search-icon {
       position: absolute;
@@ -529,234 +535,198 @@
 
     /* ── Main Container ── */
     .wrap {
-      max-width: min(1720px, 95vw);
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 28px clamp(16px, 2.5vw, 40px) 64px;
+      padding: clamp(20px, 3vh, 34px) clamp(16px, 3vw, 36px) 80px;
     }
     body.wt-chat-open .wrap {
-      max-width: min(1680px, 96%);
-      padding: 24px clamp(14px, 2vw, 28px) 64px;
+      max-width: min(1240px, 96%);
+      padding: 20px clamp(14px, 2vw, 28px) 64px;
     }
 
-    /* ── 2. Compact Hero + Start Here Paths ── */
+    /* ── 2. Centered Monumental Hero + Living 60fps Interactive Stage ── */
     .hero {
-      margin-bottom: 24px;
+      text-align: center;
+      margin-bottom: 52px;
     }
     .hero-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(1.9rem, 3.85vw, 3.05rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      max-width: 22ch;
+      margin: 0 auto;
+    }
+    .hero-sub {
+      margin: 0 auto;
+      font-size: clamp(15px, 1.3vw, 17px);
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 54ch;
+    }
+    .paths-label,
+    .paths-grid { display: none; }
+
+    /* ── 3. Gallery Heading + Filter & Search Toolbar ── */
+    .gallery-head {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 14px;
       margin-bottom: 18px;
     }
-    .hero h1 {
-      font-size: clamp(24px, 3.2vw, 36px);
+    .gallery-title {
+      font-size: clamp(22px, 2.4vw, 28px);
       font-weight: 800;
       letter-spacing: -0.02em;
-      line-height: 1.15;
-    }
-    .hero-sub {
-      margin-top: 8px;
-      font-size: 15px;
-      line-height: 1.55;
-      color: var(--muted);
-      max-width: 780px;
-    }
-    .paths-label {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--dim);
-      margin-bottom: 10px;
-    }
-    .paths-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .path-card {
-      background: linear-gradient(145deg, #0b1b2f 0%, #071322 100%);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 14px 16px;
-      text-align: left;
-      color: inherit;
-      font-family: inherit;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      transition: border-color 0.15s ease, transform 0.14s ease, background 0.15s ease;
-    }
-    .path-card:hover,
-    .path-card.active {
-      border-color: var(--primary);
-      background: #0e233c;
-      transform: translateY(-2px);
-    }
-    .path-title {
-      font-size: 14px;
-      font-weight: 800;
       color: var(--fg);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
     }
-    .path-title span { font-size: 11px; font-weight: 700; color: var(--primary); }
-    .path-desc {
-      font-size: 12.5px;
-      line-height: 1.45;
-      color: var(--muted);
-    }
-
-    /* ── 3. Topic Category Tabs ── */
     .filter-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
-      padding: 14px 0 18px;
-      border-top: 1px solid var(--border);
+      gap: 12px 16px;
+      padding: 0 0 22px;
+      border-top: none;
     }
     .tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
     }
     .tab-btn {
-      background: var(--card);
-      border: 1px solid var(--border);
+      background: transparent;
+      border: 1px solid transparent;
       color: var(--muted);
       padding: 7px 13px;
       border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 700;
+      font-size: 13.5px;
+      font-weight: 650;
       font-family: inherit;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: all 0.14s ease;
+      gap: 5px;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
     }
-    .tab-btn:hover { border-color: var(--border-hi); color: var(--fg); }
+    .tab-btn:hover { background: rgba(148, 163, 184, 0.10); color: var(--fg); }
     .tab-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #04101d;
+      background: var(--fg);
+      border-color: var(--fg);
+      color: var(--bg);
+    }
+    html[data-wt-mode="light"] .tab-btn.active {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #ffffff;
     }
     .tab-count {
-      font-size: 11px;
-      opacity: 0.78;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.72;
     }
     .result-meta {
-      font-size: 12.5px;
-      color: var(--dim);
+      font-size: 13px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
 
-    /* ── 4. Lab Cards Grid ── */
+    /* ── 4. Visual 16:9 Lab Gallery Grid ── */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-      gap: clamp(14px, 1.3vw, 20px);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px 20px;
+    }
+    @media (max-width: 1020px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; gap: 18px; }
     }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 19px;
+      background: rgba(11, 24, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 16px;
+      padding: 0;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+      justify-content: flex-start;
+      gap: 0;
+      cursor: pointer;
+      transition: border-color 0.18s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
+    }
+    html[data-wt-mode="light"] .card {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.10);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
     .card:hover {
-      border-color: var(--primary);
-      background: var(--card-hover);
-      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.55);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px rgba(2, 132, 199, 0.14);
     }
-    /* Isolate per-card layout/style recalculations without WebKit click-deferral side effects */
-    #lab-grid .card {
-      contain: layout style;
+    html[data-wt-mode="light"] .card:hover {
+      border-color: #0284c7;
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.09);
     }
+    #lab-grid .card { contain: layout style; }
     .card.hidden { display: none; }
-    .card-badges {
+    .card-thumb {
+      display: block;
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #061221;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card:hover .card-thumb img { transform: scale(1.035); }
+    .card > div:not(.card-actions) {
+      padding: 15px 17px 17px;
       display: flex;
-      align-items: center;
-      flex-wrap: wrap;
+      flex-direction: column;
       gap: 6px;
-      margin-bottom: 9px;
     }
-    .pill {
-      display: inline-block;
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--emerald);
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.32);
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-    .pill-flagship {
-      color: #fcd34d;
-      background: rgba(245, 158, 11, 0.14);
-      border-color: rgba(245, 158, 11, 0.4);
-    }
+    .card-badges,
+    .card-actions,
+    .dwg-bar { display: none !important; }
     .card h2 {
-      font-size: 17.5px;
-      font-weight: 800;
-      line-height: 1.3;
+      font-size: 16px;
+      font-weight: 750;
+      line-height: 1.32;
+      letter-spacing: -0.01em;
     }
     .card h2 a {
       color: var(--fg);
       text-decoration: none;
     }
-    .card h2 a:hover { color: var(--primary); }
+    .card:hover h2 a { color: var(--primary); }
     .card p {
       font-size: 13.5px;
-      line-height: 1.55;
+      line-height: 1.5;
       color: var(--muted);
-      margin-top: 8px;
-    }
-    .card-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(26, 53, 80, 0.7);
-    }
-    .card-launch {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--primary);
-      text-decoration: none;
-    }
-    .card-launch:hover { text-decoration: underline; }
-    .card-ask {
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.32);
-      color: #93c5fd;
-      font-size: 11.5px;
-      font-weight: 700;
-      font-family: inherit;
-      padding: 5px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
-    }
-    .card-ask:hover {
-      background: rgba(56, 189, 248, 0.24);
-      border-color: var(--primary);
-      color: #fff;
+      margin-top: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .empty-state {
@@ -799,330 +769,333 @@
       .paths-grid { grid-template-columns: 1fr; }
       .brand-count, .search-kbd { display: none; }
     }
-    /* ── Guided First Screen: 90-Second Active-Recall Pre-Test + 3 Clear Goal Doors ── */
+    /* ── Living Interactive Hero Stage (Hướng A: Show, Don't Tell) ── */
     .guided-stage {
-      display: grid;
-      grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
-      gap: 16px;
-      align-items: stretch;
-      margin: 14px 0 14px;
+      max-width: 920px;
+      margin: 0 auto;
+      text-align: start;
     }
-    @media (max-width: 980px) {
-      .guided-stage { grid-template-columns: 1fr; }
-    }
-    .gt-card {
-      background: linear-gradient(155deg, rgba(14, 34, 58, 0.94) 0%, rgba(8, 21, 38, 0.96) 100%);
-      border: 1px solid var(--border-hi, #2b547c);
-      border-radius: 15px;
-      padding: 18px 20px;
+    .hs-stage {
+      background: rgba(9, 21, 37, 0.86);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 20px;
+      padding: 18px 20px 20px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.32);
       display: flex;
       flex-direction: column;
+      gap: 16px;
+    }
+    html[data-wt-mode="light"] .hs-stage {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.10);
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.08);
+    }
+    .hs-seg {
+      align-self: center;
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    html[data-wt-mode="light"] .hs-seg {
+      background: #f1f5f9;
+      border-color: #e2e8f0;
+    }
+    .hs-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font: 650 13.5px/1.2 inherit;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+    .hs-tab:hover { color: var(--fg); }
+    .hs-tab.active {
+      background: var(--primary);
+      color: #041322;
+      font-weight: 750;
+    }
+    html[data-wt-mode="light"] .hs-tab.active {
+      background: #0284c7;
+      color: #ffffff;
+    }
+    .hs-canvas-wrap {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      aspect-ratio: 16 / 6.0;
+      background: #061120;
+    }
+    html[data-wt-mode="light"] .hs-canvas-wrap {
+      border-color: #e2e8f0;
+      background: #f4f8fc;
+    }
+    .hs-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .hs-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) auto;
+      align-items: center;
+      gap: 16px 28px;
+    }
+    .hs-slider-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
       gap: 12px;
-      box-shadow: 0 12px 32px rgba(2, 132, 199, 0.14);
+      margin-bottom: 2px;
     }
-    html[data-wt-mode="light"] .gt-card {
-      background: linear-gradient(155deg, #ffffff 0%, #f0f9ff 100%);
-      border-color: #7dd3fc;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+    .hs-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--fg);
     }
-    .gt-head {
+    .hs-val {
+      font-size: 16px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+    /* Modern Web Guidance accessible native range slider */
+    .hs-range {
+      --slider-track-size: 0.5rem;
+      --slider-thumb-size: 1.35rem;
+      --slider-track-radius: 999px;
+      --slider-thumb-radius: 50%;
+      --slider-track-color: rgba(148, 163, 184, 0.28);
+      --slider-fill-color: #38bdf8;
+      --slider-thumb-color: #ffffff;
+      --slider-direction: to right;
+      --attr-min: 0;
+      --attr-max: 200;
+      --control-value: 35;
+      --slider-progress: calc(progress(var(--control-value), var(--attr-min), var(--attr-max)) * 100%);
+      appearance: none;
+      -webkit-appearance: none;
+      inline-size: 100%;
+      block-size: 2.4rem;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    .hs-range:dir(rtl) { --slider-direction: to left; }
+    html[data-wt-mode="light"] .hs-range {
+      --slider-track-color: #cbd5e1;
+      --slider-fill-color: #0284c7;
+      --slider-thumb-color: #0284c7;
+    }
+    @supports not (opacity: progress(1, 0, 100)) {
+      .hs-range {
+        --slider-progress: calc((var(--control-value) - var(--attr-min)) / (var(--attr-max) - var(--attr-min)) * 100%);
+      }
+    }
+    .hs-range::-webkit-slider-runnable-track {
+      block-size: var(--slider-track-size);
+      border: 0;
+      border-radius: var(--slider-track-radius);
+      background: linear-gradient(var(--slider-direction), var(--slider-fill-color) var(--slider-progress), var(--slider-track-color) var(--slider-progress));
+    }
+    .hs-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      inline-size: var(--slider-thumb-size);
+      block-size: var(--slider-thumb-size);
+      margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+      border: 2.5px solid var(--slider-fill-color);
+      border-radius: var(--slider-thumb-radius);
+      background: var(--slider-thumb-color);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+    .hs-range::-moz-range-track {
+      block-size: var(--slider-track-size);
+      border: 0;
+      border-radius: var(--slider-track-radius);
+      background: var(--slider-track-color);
+    }
+    .hs-range::-moz-range-progress {
+      block-size: var(--slider-track-size);
+      border-radius: var(--slider-track-radius);
+      background: var(--slider-fill-color);
+    }
+    .hs-range::-moz-range-thumb {
+      inline-size: var(--slider-thumb-size);
+      block-size: var(--slider-thumb-size);
+      border: 2.5px solid var(--slider-fill-color);
+      border-radius: var(--slider-thumb-radius);
+      background: var(--slider-thumb-color);
+    }
+    .hs-range:focus-visible {
+      outline: 2px solid var(--slider-fill-color);
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+    .hs-metrics {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+    .hs-metric {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 96px;
+    }
+    .hs-m-lbl {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .hs-m-val {
+      font-size: 16px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--fg);
+    }
+    .hs-m-val[data-tone="ok"] { color: #34d399; }
+    .hs-m-val[data-tone="warn"] { color: #fbbf24; }
+    html[data-wt-mode="light"] .hs-m-val[data-tone="ok"] { color: #047857; }
+    html[data-wt-mode="light"] .hs-m-val[data-tone="warn"] { color: #b45309; }
+    .hs-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
     }
-    .gt-kicker {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      color: #f59e0b;
-    }
-    html[data-wt-mode="light"] .gt-kicker { color: #b45309; }
-    .gt-progress {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.4);
-      color: #34d399;
-    }
-    html[data-wt-mode="light"] .gt-progress {
-      background: #d1fae5;
-      border-color: #34d399;
-      color: #047857;
-    }
-    .gt-q {
-      font-size: clamp(15px, 1.55vw, 17.5px);
-      font-weight: 800;
-      line-height: 1.42;
+    html[data-wt-mode="light"] .hs-footer { border-top-color: #e2e8f0; }
+    .hs-note {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.5;
       color: var(--fg);
+      flex: 1;
     }
-    .gt-opts {
-      display: grid;
-      gap: 9px;
-    }
-    .gt-opt {
-      width: 100%;
-      text-align: start;
-      padding: 11px 14px;
+    .hs-note[data-tone="ok"] { color: #6ee7b7; }
+    .hs-note[data-tone="warn"] { color: #fcd34d; font-weight: 600; }
+    html[data-wt-mode="light"] .hs-note[data-tone="ok"] { color: #065f46; }
+    html[data-wt-mode="light"] .hs-note[data-tone="warn"] { color: #92400e; }
+    .hs-cta {
+      flex-shrink: 0;
+      padding: 10px 18px;
       border-radius: 10px;
-      border: 1px solid var(--border-hi, #2b547c);
-      background: var(--card, #0a1829);
-      color: var(--fg);
-      font: 700 13.5px/1.4 inherit;
-      cursor: pointer;
-      transition: border-color 0.14s ease, transform 0.12s ease, background 0.14s ease;
-    }
-    html[data-wt-mode="light"] .gt-opt {
-      background: #ffffff;
-      border-color: #cbd5e1;
-      color: #0f172a;
-    }
-    .gt-opt:hover { border-color: var(--primary); transform: translateY(-1px); }
-    .gt-opt.correct {
-      background: rgba(16, 185, 129, 0.18);
-      border-color: #10b981;
-      color: #a7f3d0;
-    }
-    html[data-wt-mode="light"] .gt-opt.correct { background: #d1fae5; border-color: #059669; color: #065f46; }
-    .gt-opt.wrong {
-      background: rgba(239, 68, 68, 0.16);
-      border-color: #ef4444;
-      color: #fecaca;
-    }
-    html[data-wt-mode="light"] .gt-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
-    .gt-opt.dim { opacity: 0.58; }
-    .gt-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .gt-pill {
-      padding: 4px 9px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--card, #0a1829);
-      color: var(--muted);
-      font-family: "JetBrains Mono", ui-monospace, monospace;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
-    }
-    html[data-wt-mode="light"] .gt-pill { background: #f8fafc; border-color: #cbd5e1; color: #475569; }
-    .gt-pill:hover { border-color: var(--primary); color: var(--fg); }
-    .gt-pill.active {
-      background: rgba(56, 189, 248, 0.18);
-      border-color: var(--primary);
-      color: #7dd3fc;
-    }
-    html[data-wt-mode="light"] .gt-pill.active { background: #e0f2fe; border-color: #0284c7; color: #0369a1; }
-    .gt-pill.done:not(.active) {
-      border-color: rgba(16, 185, 129, 0.45);
-      color: #34d399;
-    }
-    html[data-wt-mode="light"] .gt-pill.done:not(.active) { border-color: #10b981; color: #047857; background: #ecfdf5; }
-    .gt-pre-foot {
-      margin-top: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      padding-top: 10px;
-      border-top: 1px dashed rgba(56, 189, 248, 0.22);
-    }
-    html[data-wt-mode="light"] .gt-pre-foot { border-top-color: #cbd5e1; }
-    .gt-cycle {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 5px 6px;
-    }
-    .gt-step {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      color: #7dd3fc;
-    }
-    html[data-wt-mode="light"] .gt-step { background: #f0f9ff; border-color: #bae6fd; color: #0369a1; }
-    .gt-arr { color: var(--dim); font-size: 11px; font-weight: 700; }
-    html[lang="ar"] #wt-guided-stage { direction: rtl; text-align: right; }
-    html[lang="ar"] .gt-arr { transform: scaleX(-1); display: inline-block; }
-    .gt-hint { font-size: 12.5px; color: var(--muted); }
-    .gt-reveal {
-      border-radius: 11px;
-      padding: 12px 14px;
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      background: rgba(16, 185, 129, 0.1);
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-    .gt-reveal.trap {
-      border-color: rgba(245, 158, 11, 0.55);
-      background: rgba(245, 158, 11, 0.1);
-    }
-    html[data-wt-mode="light"] .gt-reveal { background: #ecfdf5; border-color: #10b981; }
-    html[data-wt-mode="light"] .gt-reveal.trap { background: #fffbeb; border-color: #f59e0b; }
-    .gt-rev-tag { font-size: 12px; font-weight: 900; letter-spacing: 0.04em; color: #34d399; }
-    .gt-reveal.trap .gt-rev-tag { color: #fbbf24; }
-    html[data-wt-mode="light"] .gt-rev-tag { color: #047857; }
-    html[data-wt-mode="light"] .gt-reveal.trap .gt-rev-tag { color: #b45309; }
-    .gt-rev-exp { font-size: 13px; line-height: 1.5; color: var(--fg); margin: 0; }
-    .gt-hook {
-      font-size: 12.5px;
-      line-height: 1.45;
-      color: var(--fg);
-      background: rgba(56, 189, 248, 0.12);
-      border-inline-start: 3px solid var(--primary);
-      padding: 6px 10px;
-      border-radius: 6px;
-    }
-    html[data-wt-mode="light"] .gt-hook { background: #e0f2fe; color: #0c4a6e; }
-    .gt-rev-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 3px; }
-    .gt-btn-sim {
-      padding: 8px 14px;
-      border-radius: 9px;
       border: none;
-      background: linear-gradient(135deg, #38bdf8, #0284c7);
-      color: #03111d;
-      font: 800 12.5px/1.2 inherit;
+      background: var(--primary);
+      color: #041322;
+      font: 750 14px/1.2 inherit;
       cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), filter 0.16s ease;
     }
-    html[data-wt-mode="light"] .gt-btn-sim { color: #ffffff; background: linear-gradient(135deg, #0284c7, #0369a1); }
-    .gt-btn-sec {
-      padding: 7px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--border-hi);
-      background: var(--card);
-      color: var(--fg);
-      font: 700 12.5px/1.2 inherit;
-      cursor: pointer;
-    }
-    html[data-wt-mode="light"] .gt-btn-sec { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
-    .gt-link-srs { font-size: 12px; font-weight: 700; color: var(--primary); text-decoration: none; margin-inline-start: auto; }
-    .gt-link-srs:hover { text-decoration: underline; }
+    html[data-wt-mode="light"] .hs-cta { background: #0284c7; color: #ffffff; }
+    .hs-cta:hover { filter: brightness(1.08); transform: translateY(-1px); }
 
-    .gd-col { display: flex; flex-direction: column; gap: 8px; }
-    .gd-lbl {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
+    /* Calm 3-Column Resource Section Below Gallery */
+    .wt-workbench-band {
+      margin-top: 72px;
+      padding-top: 44px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
     }
-    .gd-stack { display: grid; gap: 10px; flex: 1; }
-    .gd-door {
-      background: var(--card, #0a1829);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 12px 14px;
+    .res-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin: 20px 0 28px;
+    }
+    .res-card {
+      background: rgba(11, 24, 42, 0.56);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 16px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
-      transition: border-color 0.14s ease;
+      gap: 10px;
     }
-    html[data-wt-mode="light"] .gd-door { background: #ffffff; border-color: #cbd5e1; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04); }
-    .gd-door:hover { border-color: var(--primary); }
-    .gd-badge {
-      align-self: flex-start;
-      font-family: "JetBrains Mono", ui-monospace, monospace;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      letter-spacing: 0.04em;
+    html[data-wt-mode="light"] .res-card {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.10);
     }
-    .gd-badge.ok { background: rgba(16, 185, 129, 0.16); color: #34d399; }
-    .gd-badge.cyan { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
-    .gd-badge.gold { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
-    html[data-wt-mode="light"] .gd-badge.ok { background: #d1fae5; color: #047857; }
-    html[data-wt-mode="light"] .gd-badge.cyan { background: #e0f2fe; color: #0369a1; }
-    html[data-wt-mode="light"] .gd-badge.gold { background: #fef3c7; color: #b45309; }
-    .gd-title { font-size: 14.5px; font-weight: 800; color: var(--fg); line-height: 1.25; }
-    .gd-desc { font-size: 12.2px; color: var(--muted); line-height: 1.42; }
-    .gd-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-    .gd-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 6px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border-hi);
-      background: var(--card2, #081322);
+    .res-card h3 {
+      font-size: 17px;
+      font-weight: 750;
       color: var(--fg);
-      font: 700 12px/1.2 inherit;
-      text-decoration: none;
-      cursor: pointer;
+      line-height: 1.3;
     }
-    html[data-wt-mode="light"] .gd-cta { background: #f8fafc; color: #0f172a; border-color: #cbd5e1; }
-    .gd-cta:hover { border-color: var(--primary); color: var(--primary); text-decoration: none; }
-    .gd-cta.primary { background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.5); color: #7dd3fc; }
-    html[data-wt-mode="light"] .gd-cta.primary { background: #0284c7; border-color: #0284c7; color: #ffffff; }
-    .gd-cta.gold { background: rgba(245, 158, 11, 0.18); border-color: rgba(245, 158, 11, 0.55); color: #fcd34d; }
-    html[data-wt-mode="light"] .gd-cta.gold { background: #d97706; border-color: #d97706; color: #ffffff; }
+    .res-card p {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--muted);
+      flex: 1;
+    }
+    .res-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 4px;
+    }
+    .res-link {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .res-link:hover { text-decoration: underline; }
+    html[data-wt-mode="light"] .res-link { color: #0284c7; }
 
-    /* Compact 1-line AI command dock */
-    .ai-cmd-dock.compact { margin: 0 0 12px; padding: 9px 12px; }
-    .ai-cmd-dock.compact .ai-cmd-top { display: none; }
-    .ai-cmd-dock.compact .ai-cmd-chips { margin-top: 7px; }
-    .wt-workbench-band { margin-top: 34px; padding-top: 24px; border-top: 1px solid var(--border); }
-
+    @media (max-width: 900px) {
+      .top-nav { display: none; }
+      .hs-controls { grid-template-columns: 1fr; gap: 10px; }
+      .hs-footer { flex-direction: column; align-items: stretch; }
+      .hs-cta { text-align: center; }
+      .res-grid { grid-template-columns: 1fr; }
+    }
     @media (max-width: 640px) {
       .topbar {
         height: auto;
-        padding: 6px 9px;
+        padding: 8px 12px;
         flex-wrap: wrap;
-        gap: 6px 6px;
+        gap: 6px 8px;
       }
-      .topbar-left {
-        order: 1;
-        flex: 1 1 54%;
-        min-width: 0;
-        gap: 6px;
+      .topbar-left { flex: 1 1 auto; }
+      .nav-actions { gap: 6px; }
+      .hs-stage { padding: 14px; border-radius: 16px; gap: 13px; }
+      .hs-seg {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        border-radius: 12px;
       }
-      .brand-count { display: none; }
-      .nav-actions { display: contents; }
-      .topbar .nav-btn:not(#topbar-install-btn):not(#topbar-vip-btn),
-      .topbar #audio-switcher-mount {
-        display: none !important;
+      .hs-tab {
+        padding: 7px 5px;
+        font-size: 11.5px;
+        text-align: center;
+        border-radius: 9px;
       }
-      #topbar-vip-btn {
-        order: 2;
-        padding: 5px 9px;
-        font-size: 11px;
-        white-space: nowrap;
+      .hs-canvas-wrap { aspect-ratio: 16 / 10; }
+      .gallery-head { align-items: stretch; }
+      .search-wrap { width: 100%; }
+      .tabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        width: 100%;
+        padding-bottom: 2px;
       }
-      #theme-switcher-mount { order: 3; }
-      #lang-switcher-mount { order: 4; }
-      #topbar-install-btn {
-        order: 5;
-        margin-inline-start: auto;
-        padding: 5px 9px;
-        font-size: 11px;
-        white-space: nowrap;
-      }
-      .search-wrap {
-        order: 6;
-        min-width: 0;
-        max-width: none;
-        flex: 1 1 100%;
-      }
-      .scada-strip,
-      .ai-cmd-dock.compact .ai-cmd-chips {
-        display: none;
-      }
-      .wrap { padding: 12px 11px 76px; }
-      .hero { margin-bottom: 14px; }
-      .hero-top { margin-bottom: 10px; }
-      .gt-card { padding: 14px; }
+      .tabs::-webkit-scrollbar { display: none; }
+      .tab-btn { flex-shrink: 0; font-size: 12.5px; padding: 6px 11px; }
+      .wrap { padding: 18px 14px 76px; }
+      .hero { margin-bottom: 36px; }
     }
     #hub-back-btn {
       display: none;
@@ -1206,7 +1179,7 @@
   </style>
 </head>
 <body>
-  <!-- 1. Compact Sticky Top Bar -->
+  <!-- 1. Ultra-Clean Sticky Top Bar -->
   <header class="topbar">
     <div class="topbar-left">
       <button id="hub-back-btn" type="button">← All Labs</button>
@@ -1217,18 +1190,11 @@
       </a>
     </div>
 
-    <div class="search-wrap">
-      <span class="search-icon">⌕</span>
-      <input
-        id="lab-search"
-        class="search-input"
-        type="search"
-        placeholder="Search labs, formulas (8.34, SVI, MBBR, SiO₂, H₂S)..."
-        autocomplete="off"
-        aria-label="Search interactive labs"
-      />
-      <span class="search-kbd">/</span>
-    </div>
+    <nav class="top-nav" aria-label="Primary navigation">
+      <a href="#labs-section" id="nav-labs-link">Simulations</a>
+      <a href="study_pack.html" id="nav-study-link">Study Pack</a>
+      <a href="guides/index.html" id="nav-guides-link">Guides &amp; Tools</a>
+    </nav>
 
     <div class="nav-actions">
       <div id="theme-switcher-mount"></div>
@@ -1241,58 +1207,36 @@
   </header>
 
   <main class="wrap">
-    <!-- 2. Focused Guided First Screen: 90s Active Recall + 3 Clear Goal Doors -->
+    <!-- 2. Calm Monumental Hero + Living 60fps Laboratory Stage -->
     <section class="hero">
       <div class="hero-top">
-        <div>
-          <div class="scada-strip" id="scada-strip">
-            <span><span class="scada-led"></span> LIVE WORKBENCH</span>
-            <span class="scada-sep">|</span>
-            <span>30 × 60FPS SIMS</span>
-            <span class="scada-sep">|</span>
-            <span id="scada-std-pill">EPA / ISO / TITLE 22</span>
-            <span class="scada-sep">|</span>
-            <span>438+ DEEP RAG CARDS</span>
-          </div>
-          <h1>See How Water Infrastructure Actually Works</h1>
-          <p class="hero-sub">
-            Interactive 60fps process simulations built by practicing environmental engineers. Drag real operating controls, trigger plant failures, or ask the AI Tutor on the right for design formulas &amp; standard criteria.
-          </p>
-        </div>
+        <h1>See How Water Infrastructure Actually Works</h1>
+        <p class="hero-sub">
+          Drag real operating controls right below, watch water chemistry react live, then explore 30 interactive simulations.
+        </p>
       </div>
 
-      <!-- 90-Second Active-Recall Challenge + 3 Clean Goal Doors (Populated by assets/guided_start.js) -->
+      <!-- Living 60fps Interactive Laboratory Stage (Populated by assets/guided_start.js) -->
       <div id="wt-guided-stage" class="guided-stage"></div>
-
-      <!-- Compact 1-Line Engineering AI Assistant Bar -->
-      <div class="ai-cmd-dock compact" id="hero-ai-dock">
-        <div class="ai-cmd-top">
-          <span class="ai-cmd-status"><span class="scada-led"></span> <span id="cmd-ai-title">WaterTech Engineering Assistant · Ready</span></span>
-          <span class="ai-cmd-kbd">Ctrl+K</span>
-        </div>
-        <form class="ai-cmd-form" id="hero-ai-form">
-          <input
-            class="ai-cmd-input"
-            id="hero-ai-input"
-            type="text"
-            maxlength="380"
-            autocomplete="off"
-            placeholder="Ask formulas (7.14, 8.34, SVI), check effluent limits, troubleshoot bulking, or describe a WWTP to size..."
-          />
-          <button class="ai-cmd-mic" id="hero-ai-voice" type="button" title="Hands-Free 2-Way Voice Assistant" aria-label="Voice Assistant">🎙️</button>
-          <button class="ai-cmd-go" id="hero-ai-submit" type="submit">Ask AI →</button>
-        </form>
-        <div class="ai-cmd-chips" id="hero-ai-chips">
-          <button class="ai-cmd-chip" type="button" data-ai-cmd="size">📐 Size a 500 m³/d Plant</button>
-          <button class="ai-cmd-chip" type="button" data-ai-cmd="permit">📋 Check Effluent Limits</button>
-          <button class="ai-cmd-chip" type="button" data-ai-cmd="trouble">🔧 Diagnose Sludge Bulking</button>
-          <button class="ai-cmd-chip" type="button" data-ai-cmd="voice">🎧 Hands-Free Voice</button>
-        </div>
-      </div>
     </section>
 
-    <!-- 3. Topic Category Tabs -->
-    <section class="filter-bar" id="labs-section" aria-label="Filter labs by engineering topic">
+    <!-- 3. Visual 30-Lab Gallery Heading + Filter & Search Toolbar -->
+    <div class="gallery-head" id="labs-section">
+      <h2 class="gallery-title" id="gallery-title">30 Interactive Simulations</h2>
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input
+          id="lab-search"
+          class="search-input"
+          type="search"
+          placeholder="Search labs, formulas (8.34, SVI, MBBR, SiO₂, H₂S)..."
+          autocomplete="off"
+          aria-label="Search interactive labs"
+        />
+        <span class="search-kbd">/</span>
+      </div>
+    </div>
+    <section class="filter-bar" aria-label="Filter labs by engineering topic">
       <div class="tabs" role="tablist">
         <button class="tab-btn active" type="button" data-cat="all">All <span class="tab-count">(30)</span></button>
         <button class="tab-btn" type="button" data-cat="hydraulics">Headworks &amp; Hydraulics <span class="tab-count">(7)</span></button>
@@ -1805,73 +1749,32 @@
       <button type="button" id="reset-filters-btn">Show All 30 Labs</button>
     </div>
 
-    <!-- 5. Deep Workbench, Curated Tracks & VIP Membership Band (Moved below Labs to keep Screen 1 calm) -->
-    <section id="wt-workbench-band" class="wt-workbench-band" aria-label="Process Builder Workbench, Tracks & VIP Membership">
-      <div class="paths-label">Start Here — Choose Your Track</div>
-      <div class="paths-grid" style="margin-bottom:18px;">
-        <button class="path-card" type="button" data-path="exam">
-          <div class="path-title">Operator &amp; FE Exam Prep <span>6 Labs →</span></div>
-          <div class="path-desc">0.785 D² &amp; 2.31 ft/PSI, 8.34 Davidson Pie, Chlorine CT (T₁₀), 7.14 Alkalinity pH crash, SVI/F:M bulking, and Anoxic redox.</div>
-        </button>
-        <button class="path-card" type="button" data-path="reuse">
-          <div class="path-title">Industrial &amp; Data Center Reuse <span>6 Labs →</span></div>
-          <div class="path-desc">Cooling tower SiO₂ ceilings, Industrial 700→5,000 m³/d Class A (Fenton AOP), Split RO, NEWater, MBR, DAF &amp; UASB.</div>
-        </button>
-        <button class="path-card" type="button" data-path="design">
-          <div class="path-title">Plant Design &amp; Civil CAD <span>9 Labs →</span></div>
-          <div class="path-desc">Water Hammer &amp; NPSH, 500 m³/d MBBR (2D + 3D), 5,000 m³/d Peer Audit, Tank Tetris, Chlorine CT, HGL &amp; Buoyancy.</div>
-        </button>
-      </div>
-
-      <div class="wb-spotlight" id="wb-spotlight">
-        <div>
-          <div class="wb-spot-eyebrow" id="wb-spot-eyebrow">FLAGSHIP WORKBENCH · DWG-00 · 2D CAD + 3D CUTAWAY</div>
-          <div class="wb-spot-title" id="wb-spot-title">Parametric WWTP Designer, A vs. B Screening &amp; 4-Page BOD PDF</div>
-          <div class="wb-spot-desc" id="wb-spot-desc">
-            Calculate Step-0 flow demand, size all concrete basins &amp; N+1 blowers, compare MBBR/MBR/SBR/CAS lifecycle OPEX/m³, run automated Pre-Review Audits, and export a 4-page executive BOD PDF.
-          </div>
-          <div class="wb-spot-actions">
-            <a class="wb-spot-primary wb-open-lab" id="wb-spot-launch" href="simulations/custom_process_builder.html">⚡ Launch Process Builder →</a>
-            <a class="wb-preset-btn wb-open-lab" id="wb-pre-resort" href="simulations/custom_process_builder.html?preset=resort_180">🏨 Resort 180 m³/d</a>
-            <a class="wb-preset-btn wb-open-lab" id="wb-pre-hosp" href="simulations/custom_process_builder.html?preset=hospital_330">🏥 Hospital 330 m³/d</a>
-            <a class="wb-preset-btn wb-open-lab" id="wb-pre-ind" href="simulations/custom_process_builder.html?preset=ind_700">🏭 Industrial 700 m³/d</a>
+    <!-- 5. Calm 3-Column Engineering Resources & VIP Membership -->
+    <section id="wt-workbench-band" class="wt-workbench-band" aria-label="Study Pack, Field Tools & Process Builder">
+      <h2 class="gallery-title" id="resources-title">Go Deeper — Study, Audit &amp; Design</h2>
+      <div class="res-grid">
+        <div class="res-card">
+          <h3 id="res1-t">Free Study Pack &amp; 60 SRS Cards</h3>
+          <p id="res1-d">Practice 200 tiered operator &amp; FE exam questions with worked solutions and spaced-repetition flashcards offline.</p>
+          <div class="res-links">
+            <a class="res-link" id="res1-a" href="study_pack.html">Open Study Pack →</a>
           </div>
         </div>
-        <div class="wb-spot-svg" aria-hidden="true">
-          <svg viewBox="0 0 360 128" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="wbWater" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32" />
-                <stop offset="100%" stop-color="#0284c7" stop-opacity="0.14" />
-              </linearGradient>
-            </defs>
-            <path d="M0 32 H360 M0 64 H360 M0 96 H360 M72 0 V128 M144 0 V128 M216 0 V128 M288 0 V128" stroke="#38bdf8" stroke-opacity="0.09" stroke-width="1" />
-            <polyline class="svg-hgl-line" points="18,22 86,28 158,34 232,42 308,48 348,51" fill="none" stroke="#34d399" stroke-width="1.6" stroke-dasharray="4 3" />
-            <text class="svg-hgl-txt" x="16" y="15" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">HGL +4.00 m</text>
-            <text class="svg-hgl-txt" x="286" y="42" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">+1.20 m OUT</text>
-            <g class="svg-tank-box" stroke="#38bdf8" stroke-width="1.2" fill="url(#wbWater)">
-              <rect x="14" y="44" width="54" height="54" rx="3" />
-              <rect x="82" y="48" width="56" height="50" rx="3" />
-              <rect x="152" y="50" width="66" height="48" rx="3" />
-              <rect x="232" y="54" width="54" height="44" rx="3" />
-              <rect x="300" y="58" width="46" height="40" rx="3" />
-            </g>
-            <path class="wb-flow-dash" d="M68 70 H82 M138 72 H152 M218 74 H232 M286 76 H300" fill="none" stroke="#0284c7" stroke-width="2" />
-            <g fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" text-anchor="middle">
-              <text class="svg-tk-id" x="41" y="68">TK-02</text>
-              <text class="svg-tk-sub" x="41" y="80" fill="#7dd3fc" font-size="7.5">EQ 6.5h</text>
-              <text class="svg-tk-id" x="110" y="70">TK-05</text>
-              <text class="svg-tk-sub" x="110" y="82" fill="#a5b4fc" font-size="7.5">ANOX</text>
-              <text class="svg-tk-id" x="185" y="71">TK-06</text>
-              <text class="svg-tk-sub" x="185" y="83" fill="#34d399" font-size="7.5">MBBR/MBR</text>
-              <text class="svg-tk-id" x="259" y="74">TK-07</text>
-              <text class="svg-tk-sub" x="259" y="86" fill="#5eead4" font-size="7.5">CLAR</text>
-              <text class="svg-tk-id" x="323" y="76">TK-09</text>
-              <text class="svg-tk-sub" x="323" y="88" fill="#d8b4fe" font-size="7.5">CL₂/UV</text>
-            </g>
-            <line x1="14" y1="112" x2="346" y2="112" stroke="#64748b" stroke-width="0.9" />
-            <text class="svg-foot-txt" x="180" y="122" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="8" text-anchor="middle">MONOLITHIC RC BASIN TRAIN · AUTO-SIZED HGL &amp; N+1 BLOWERS</text>
-          </svg>
+        <div class="res-card">
+          <h3 id="res2-t">60-Second Plant Audit &amp; Field Tools</h3>
+          <p id="res2-d">Score plant bottlenecks in 60 seconds, follow 5-step troubleshooting guides, and verify 30 sizing calculators.</p>
+          <div class="res-links">
+            <a class="res-link" id="res2-a" href="tools/wwtp-health-audit-retrofit.html">Run 60s Audit →</a>
+            <a class="res-link" id="res2-b" href="guides/index.html">Guides</a>
+            <a class="res-link" id="res2-c" href="tools/index.html">Calculators</a>
+          </div>
+        </div>
+        <div class="res-card">
+          <h3 id="res3-t">Parametric WWTP Designer &amp; CAD</h3>
+          <p id="res3-d">Compare MBBR, MBR, SBR, and CAS flowsheets side-by-side, size N+1 blowers, and export BOD PDF &amp; AutoCAD .DXF.</p>
+          <div class="res-links">
+            <a class="res-link wb-open-lab" id="res3-a" href="simulations/custom_process_builder.html">Launch Process Builder →</a>
+          </div>
         </div>
       </div>
 
@@ -2064,49 +1967,40 @@
         });
       });
 
-      // ── Blueprint / SCADA Engineering Card Drawing Tags (DWG-01..DWG-20) ──
-      const DWG_SPECS = {
-        "custom_process_builder.html": ["DWG-01", "2D/3D · 4-PG BOD PDF · OPEX/m³"],
-        "aerotank_ecosystem.html": ["DWG-02", "DO · SRT · SVI · 60S RESCUE"],
-        "monolithic_plant_v3.html": ["DWG-03", "500 m³/d · -3.0m SLOTS · 30°"],
-        "cooling_tower_reuse_lab.html": ["DWG-04", "SiO₂ ≤ 150 mg/L · SPLIT RO"],
-        "exam_math_intuition_lab.html": ["DWG-05", "8.34 · 7.48 · 2.31 · F/M"],
-        "monolithic_plant_3d.html": ["DWG-06", "WEBGL 3D · X-RAY CUTAWAY"],
-        "alkalinity_nitrification_lab.html": ["DWG-07", "7.14 mg CaCO₃ / mg NH₄-N"],
-        "oxygen_zones_triad.html": ["DWG-08", "DO > 2 · NO₃⁻ · ANAEROBIC CH₄"],
-        "hydraulic_profile_lab.html": ["DWG-09", "HGL +4.0m → +1.2m · 2.5× PEAK"],
-        "tank_buoyancy_lab.html": ["DWG-10", "ACI 350.4R · SF ≥ 1.20 UPLIFT"],
-        "newater_multibarrier_lab.html": ["DWG-11", "MF/UF 0.04µm · RO · UV-AOP"],
-        "mbr_fouling_lab.html": ["DWG-12", "PVDF 0.04µm · TMP · ≤2mm SCR"],
-        "grit_chamber_vortex.html": ["DWG-13", "v = 0.30 m/s · 200µm GRIT"],
-        "daf_flotation_lab.html": ["DWG-14", "5-BAR · 30–60µm · A/S RATIO"],
-        "sludge_dewatering_lab.html": ["DWG-15", "99% → 80% = 20× VOLUME CUT"],
-        "uasb_biogas_lab.html": ["DWG-16", "OLR 5–15 · 0.35 m³ CH₄/kg COD"],
-        "aeration_vfd_lab.html": ["DWG-17", "10% O₂ TAX · BLOWER VFD kW"],
-        "h2s_sewer_corrosion_lab.html": ["DWG-18", "H₂S → H₂SO₄ · CROWN pH < 2"],
-        "egg_sewer_hydraulics.html": ["DWG-19", "SELF-CLEANSING v ≥ 0.60 m/s"],
-        "septic_slots_cutaway.html": ["DWG-20", "-3.0m SLOTS · NO SHORT-CIRCUIT"],
-        "tank_tetris_retrofit_lab.html": ["DWG-21", "60→100 m³/d · 0 m² LAND · SUS304"],
-        "chlorine_ct_dosing_lab.html": ["DWG-22", "T₁₀ = HRT·BF · 30m DUTY TRAP"],
-        "industrial_upgrade_5000_lab.html": ["DWG-23", "5,000 m³/d · FENTON AOP · 7 TRAPS"],
-        "pump_hammer_npsh_lab.html": ["DWG-24", "ΔP = ρ·a·Δv · NPSH · P ∝ N³"],
-        "pipe_tank_head_math_lab.html": ["DWG-25", "0.785 D² · 7.48 · 2.31 PSI"],
-        "coagulation_lamella_lab.html": ["DWG-26", "PAC · ZETA 0 mV · 60° LAMELLA"],
-        "breakpoint_chlorine_ph_lab.html": ["DWG-27", "7.6:1 BREAKPOINT · pH · HOCl"],
-        "anaerobic_digester_lab.html": ["DWG-28", "VAN KLEECK · VA/ALK · BIOGAS CHP"],
-        "sbr_cycle_lab.html": ["DWG-29", "5-PHASE SBR · DECANTER · BNR"],
-        "ro_membrane_scaling_lab.html": ["DWG-30", "CF = 1/(1−R) · SiO₂ · ACID/ALK CIP"],
-      };
+      // ── Visual 16:9 Real Lab Thumbnails Injection (30 WebP Cutaways + Whole-Card Click) ──
       document.querySelectorAll("#lab-grid .card").forEach((card, idx) => {
-        const link = card.querySelector('a[href^="simulations/"]');
-        if (!link || card.querySelector(".dwg-bar")) return;
-        const slug = link.getAttribute("href").split("/").pop();
-        const meta = DWG_SPECS[slug] || [`DWG-${String(idx + 1).padStart(2, "0")}`, "60FPS INTERACTIVE"];
-        const bar = document.createElement("div");
-        bar.className = "dwg-bar";
-        bar.innerHTML = `<span class="dwg-code">${meta[0]}</span><span class="dwg-spec">${meta[1]}</span>`;
-        const body = card.firstElementChild;
-        if (body) body.insertBefore(bar, body.firstChild);
+        const link = card.querySelector('h2 a[href^="simulations/"]');
+        if (!link || card.querySelector(".card-thumb")) return;
+        const href = link.getAttribute("href");
+        const stem = href.split("/").pop().replace(/\.html$/, "");
+        const thumbA = document.createElement("a");
+        thumbA.className = "card-thumb";
+        thumbA.href = href;
+        thumbA.setAttribute("tabindex", "-1");
+        thumbA.setAttribute("aria-hidden", "true");
+        const img = document.createElement("img");
+        img.src = `assets/thumbs/${stem}.webp`;
+        img.alt = "";
+        img.width = 768;
+        img.height = 432;
+        img.decoding = "async";
+        if (idx === 0) {
+          img.setAttribute("fetchpriority", "high");
+        } else if (idx >= 3) {
+          img.loading = "lazy";
+        }
+        thumbA.appendChild(img);
+        card.insertBefore(thumbA, card.firstChild);
+
+        thumbA.addEventListener("click", (e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+          e.preventDefault();
+          openLabOverlay(href, true);
+        });
+        card.addEventListener("click", (e) => {
+          if (e.target.closest("a, button")) return;
+          openLabOverlay(href, true);
+        });
       });
 
       // ── Always-Ready Hero AI Assistant Command Bar + 5-Language Blueprint Sync ──
@@ -2263,26 +2157,56 @@
       function syncEngineeringHubLang(lang) {
         const L = HUB_PRO_STRINGS[lang] || HUB_PRO_STRINGS.en;
         const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-        setTxt("scada-std-pill", L.stdPill);
-        setTxt("cmd-ai-title", L.cmdTitle);
-        setTxt("hero-ai-submit", L.cmdGo);
-        setTxt("wb-spot-eyebrow", L.eyebrow);
-        setTxt("wb-spot-title", L.wbTitle);
-        setTxt("wb-spot-desc", L.wbDesc);
-        setTxt("wb-spot-launch", L.wbLaunch);
-        setTxt("wb-pre-resort", L.preResort);
-        setTxt("wb-pre-hosp", L.preHosp);
-        setTxt("wb-pre-ind", L.preInd);
+        const setHref = (id, v) => { const el = document.getElementById(id); if (el) el.setAttribute("href", v); };
+        const NAV_L = {
+          en: { n1: "Simulations", n2: "Study Pack", n3: "Guides & Tools", gal: "30 Interactive Simulations", res: "Study, Audit & Plant Design",
+                r1t: "Free Study Pack & 60 SRS Cards", r1d: "200 tiered operator & FE exam questions with worked solutions and offline spaced-repetition cards.", r1a: "Open Study Pack →",
+                r2t: "60-Second Plant Audit & Field Tools", r2d: "Score plant bottlenecks in 60 seconds, follow 5-step troubleshooting guides, and verify 30 calculators.", r2a: "Run 60s Audit →", r2b: "Guides", r2c: "Calculators",
+                r3t: "Parametric WWTP Designer & CAD", r3d: "Compare MBBR, MBR, SBR, and CAS flowsheets side-by-side, size N+1 blowers, and export BOD PDF & .DXF.", r3a: "Launch Process Builder →",
+                gh: "guides/index.html", th: "tools/index.html", ah: "tools/wwtp-health-audit-retrofit.html?lang=en", sh: "study_pack.html?lang=en" },
+          vi: { n1: "Mô phỏng", n2: "Ôn thi", n3: "Cẩm nang & Công cụ", gal: "30 Mô phỏng tương tác", res: "Học sâu, Cứu trạm & Thiết kế",
+                r1t: "Study Pack Miễn Phí & 60 Thẻ SRS", r1d: "200 câu hỏi 4 cấp độ kèm lời giải chi tiết và 60 thẻ lặp lại ngắt quãng chạy offline.", r1a: "Mở Study Pack →",
+                r2t: "Kiểm Toán Trạm 60s & Tra QCVN 2025", r2d: "Chấm điểm nút thắt nhà máy trong 60 giây, 30 cẩm nang xử lý sự cố và 31 công cụ tính (bỏ Kq/Kf).", r2a: "Kiểm toán trạm 60s →", r2b: "30 Cẩm nang", r2c: "Tra QCVN 2025",
+                r3t: "Bộ Dựng Sơ Đồ XLNT & Bản Vẽ CAD", r3d: "So sánh MBBR/MBR/SBR/CAS, tính máy thổi khí N+1 và xuất 8 bản vẽ PDF TCVN, AutoCAD .DXF & BOQ.", r3a: "Mở Bộ Dựng Sơ Đồ →",
+                gh: "guides/vi/index.html", th: "tools/vi/qcvn-14-40-2025-lookup.html", ah: "tools/wwtp-health-audit-retrofit.html?lang=vi", sh: "study_pack.html?lang=vi" },
+          es: { n1: "Simulaciones", n2: "Study Pack", n3: "Guías y Herramientas", gal: "30 Simulaciones Interactivas", res: "Estudio, Auditoría y Diseño",
+                r1t: "Study Pack Gratis y 60 Tarjetas SRS", r1d: "200 preguntas por nivel con soluciones paso a paso y tarjetas de repaso espaciado offline.", r1a: "Abrir Study Pack →",
+                r2t: "Auditoría PTAR 60s y Calculadoras", r2d: "Evalúa cuellos de botella en 60 segundos, consulta guías paso a paso y 30 calculadoras.", r2a: "Auditoría 60s →", r2b: "Guías", r2c: "Calculadoras",
+                r3t: "Diseñador Paramétrico PTAR y CAD", r3d: "Compara MBBR, MBR, SBR y CAS, dimensiona sopladores N+1 y exporta planos PDF y .DXF.", r3a: "Abrir Constructor →",
+                gh: "guides/es/index.html", th: "tools/es/index.html", ah: "tools/wwtp-health-audit-retrofit.html?lang=es", sh: "study_pack.html?lang=es" },
+          ja: { n1: "シミュレーション", n2: "学習パック", n3: "ガイド・計算", gal: "30種のインタラクティブ・ラボ", res: "学習・診断・概略設計",
+                r1t: "無料Study Pack＆60枚SRSカード", r1d: "4段階200問の試験問題とオフライン対応の反復暗記カードで基礎を定着。", r1a: "Study Packを開く →",
+                r2t: "60秒処理場診断＆計算ツール", r2d: "処理場のボトルネックを60秒で採点し、現場対策ガイドと30種の設計計算を活用。", r2a: "60秒診断へ →", r2b: "ガイド", r2c: "計算ツール",
+                r3t: "パラメトリック処理場設計＆CAD", r3d: "MBBR/MBR/SBR/CAS比較からN+1ブロワ選定、CAD PDF・.DXF出力まで一括実行。", r3a: "設計ビルダーを起動 →",
+                gh: "guides/ja/index.html", th: "tools/ja/index.html", ah: "tools/wwtp-health-audit-retrofit.html?lang=ja", sh: "study_pack.html?lang=ja" },
+          zh: { n1: "交互仿真", n2: "学习题库", n3: "指南与计算", gal: "30 个水处理交互仿真", res: "刷题、体检与工艺设计",
+                r1t: "免费学习包与 60 张 SRS 闪卡", r1d: "200 道分级考题配详细解析，以及支持离线的间隔重复记忆卡片。", r1a: "打开学习包 →",
+                r2t: "60 秒污水厂体检与工程工具", r2d: "60 秒定位工艺瓶颈，配套 5 步排障指南与 30 款在线工程计算器。", r2a: "开始 60 秒体检 →", r2b: "排查指南", r2c: "计算器",
+                r3t: "参数化工艺生成器与 CAD", r3d: "一键对比 MBBR/MBR/SBR/CAS，选型 N+1 风机并导出 BOD PDF 与 .DXF。", r3a: "启动工艺生成器 →",
+                gh: "guides/zh/index.html", th: "tools/zh/index.html", ah: "tools/wwtp-health-audit-retrofit.html?lang=zh", sh: "study_pack.html?lang=zh" },
+          ar: { n1: "المحاكاة", n2: "حزمة الدراسة", n3: "الأدلة والحاسبات", gal: "30 مختبراً تفاعلياً", res: "الدراسة والفحص والتصميم",
+                r1t: "حزمة الدراسة المجانية و60 بطاقة SRS", r1d: "200 سؤال متدرج بالحلول التفصيلية مع بطاقات تكرار متباعد تعمل دون إنترنت.", r1a: "افتح حزمة الدراسة ←",
+                r2t: "فحص المحطة في 60 ثانية والأدوات", r2d: "قيّم اختناقات المحطة خلال 60 ثانية، وتصفح أدلة التشغيل و30 حاسبة هندسية.", r2a: "ابدأ فحص 60 ثانية ←", r2b: "الأدلة", r2c: "الحاسبات",
+                r3t: "مصمم المحطات البارامتري وCAD", r3d: "قارن بين MBBR وMBR وSBR وCAS وصدّر مخططات PDF وملفات AutoCAD .DXF.", r3a: "افتح مصمم المحطات ←",
+                gh: "guides/ar/index.html", th: "tools/ar/index.html", ah: "tools/wwtp-health-audit-retrofit.html?lang=ar", sh: "study_pack.html?lang=ar" }
+        };
+        const N = NAV_L[lang] || NAV_L.en;
+        setTxt("nav-labs-link", N.n1);
+        setTxt("nav-study-link", N.n2);
+        setTxt("nav-guides-link", N.n3);
+        setHref("nav-study-link", N.sh);
+        setHref("nav-guides-link", N.gh);
+        setTxt("gallery-title", N.gal);
+        setTxt("resources-title", N.res);
+        setTxt("res1-t", N.r1t); setTxt("res1-d", N.r1d); setTxt("res1-a", N.r1a); setHref("res1-a", N.sh);
+        setTxt("res2-t", N.r2t); setTxt("res2-d", N.r2d); setTxt("res2-a", N.r2a); setHref("res2-a", N.ah);
+        setTxt("res2-b", N.r2b); setHref("res2-b", N.gh);
+        setTxt("res2-c", N.r2c); setHref("res2-c", N.th);
+        setTxt("res3-t", N.r3t); setTxt("res3-d", N.r3d); setTxt("res3-a", N.r3a);
         setTxt("footer-tools-link", L.footTools);
         setTxt("footer-audit-link", L.footAudit);
         setTxt("footer-guides-link", L.footGuides);
         setTxt("footer-journey-link", L.footJourney);
-        const inp = document.getElementById("hero-ai-input");
-        if (inp) inp.placeholder = L.cmdPh;
-        document.querySelectorAll("#hero-ai-chips [data-ai-cmd]").forEach((btn) => {
-          const k = btn.getAttribute("data-ai-cmd");
-          if (L.chips[k]) btn.textContent = L.chips[k][0];
-        });
       }
 
       const heroAiForm = document.getElementById("hero-ai-form");
@@ -2799,8 +2723,8 @@
     }
   </script>
   <script defer src="assets/theme.js?v=11"></script>
-  <script defer src="assets/i18n.js?v=54"></script>
-  <script defer src="assets/guided_start.js?v=2"></script>
+  <script defer src="assets/i18n.js?v=55"></script>
+  <script defer src="assets/guided_start.js?v=4"></script>
   <script defer src="assets/focus_audio.js?v=11"></script>
   <script defer src="assets/vip_hub.js?v=44"></script>
   <script defer src="assets/watertech_chat.js?v=46"></script>
