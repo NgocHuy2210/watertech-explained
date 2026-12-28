@@ -912,6 +912,273 @@
       color: var(--accent);
       margin-bottom: 4px;
     }
+
+    /* ── Visual 3D Cutaway + Vector SVG Mental-Model Diagrams ── */
+    .ch-visual-row {
+      display: grid;
+      grid-template-columns: 168px minmax(0, 1fr);
+      gap: 10px;
+      align-items: stretch;
+      margin: 4px 0 6px;
+    }
+    @media (max-width: 680px) {
+      .ch-visual-row { grid-template-columns: 1fr; }
+    }
+    .ch-thumb-btn {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      overflow: hidden;
+      padding: 0;
+      background: var(--surface-2);
+      cursor: pointer;
+      display: block;
+      aspect-ratio: 16 / 10;
+      width: 100%;
+    }
+    .ch-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .ch-thumb-btn:hover img { transform: scale(1.04); }
+    .ch-thumb-play {
+      position: absolute;
+      inset: auto 6px 6px 6px;
+      background: rgba(5, 13, 23, 0.82);
+      color: #f8fafc;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 999px;
+      text-align: center;
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+    }
+    .ch-svg-wrap {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: var(--surface-2);
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+    }
+    .ch-svg-diagram {
+      width: 100%;
+      height: auto;
+      max-height: 122px;
+      display: block;
+    }
+    .ch-lab-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .ch-lab-chip {
+      border: 1px solid rgba(14, 165, 233, 0.35);
+      background: rgba(14, 165, 233, 0.09);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+    .ch-lab-chip:hover {
+      background: var(--accent-strong);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .ch-lobby-head-wrap {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      min-width: 0;
+    }
+    .ch-lobby-thumb {
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* ── Inline Interactive Lab Viewer Modal ── */
+    .sp-lab-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10020;
+      background: var(--bg, #050d17);
+      display: none;
+      flex-direction: column;
+    }
+    .sp-lab-modal.open { display: flex; }
+    .sp-lab-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+    #sp-lab-iframe {
+      flex: 1;
+      width: 100%;
+      border: 0;
+      background: #050d17;
+    }
+
+    /* ── Embedded Socratic AI Tutor Companion ── */
+    .sp-hint-wrap {
+      margin-top: 12px;
+    }
+    .sp-hint-btn {
+      width: 100%;
+      justify-content: center;
+      border-style: dashed;
+      border-color: rgba(14, 165, 233, 0.5);
+      background: rgba(14, 165, 233, 0.06);
+      color: var(--accent);
+      padding: 9px 12px;
+    }
+    .sp-tutor-reply {
+      margin-top: 9px;
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1px solid rgba(14, 165, 233, 0.36);
+      background: rgba(14, 165, 233, 0.07);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .sp-tutor-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+      font-size: 12.5px;
+      color: var(--accent);
+    }
+    .sp-tutor-box {
+      margin-top: 11px;
+      padding: 12px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(14, 165, 233, 0.34);
+      background: linear-gradient(180deg, rgba(14, 165, 233, 0.06), var(--surface));
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .sp-tutor-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .sp-tutor-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--accent);
+    }
+    .sp-tutor-roles {
+      display: inline-flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .sp-role-chip {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .sp-role-chip[aria-pressed="true"] {
+      background: var(--accent-strong);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .sp-tutor-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .sp-tutor-thread {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sp-tutor-msg {
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .sp-tutor-msg.user {
+      align-self: flex-end;
+      background: var(--accent-strong);
+      color: #ffffff;
+      font-weight: 700;
+      max-width: 90%;
+    }
+    .sp-tutor-msg.ai {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+    .sp-tutor-md p { margin: 0 0 6px; }
+    .sp-tutor-md p:last-child { margin-bottom: 0; }
+    .sp-tutor-md ul, .sp-tutor-md ol { margin: 4px 0 6px 18px; }
+    .sp-tutor-loading {
+      color: var(--muted);
+      font-style: italic;
+      font-size: 12.5px;
+    }
+    .sp-tutor-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--ok);
+    }
+    .sp-tutor-form {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+    .sp-tutor-input {
+      flex: 1;
+      min-width: 0;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .sp-tutor-input:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: -1px;
+    }
     .domain-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -1410,7 +1677,8 @@
     </section>
   </main>
 
-  <script src="assets/study_pack_data.js?v=7"></script>
+  <script src="assets/study_pack_data.js?v=8"></script>
+  <script src="assets/study_pack_visual_tutor.js?v=1"></script>
   <script src="assets/i18n.js?v=62" defer></script>
   <script src="assets/vip_hub.js?v=44" defer></script>
   <script src="assets/study_coach.js?v=13" defer></script>
@@ -1473,14 +1741,14 @@
           mapBtn: "📄 Bản đồ 1 trang",
           printBtn: "🖨️ In / Lưu PDF",
           kicker: "🎓 WATERTECH STUDY PACK · 100% MIỄN PHÍ CHO SINH VIÊN & KỸ SƯ",
-          title: "Giáo Trình 10 Chương, 25 Bài Mẫu & Ngân Hàng 200 Câu Luyện Tập XLNT",
-          sub: "Cấu trúc chuẩn giáo trình chuyên ngành (Lâm Minh Triết · Trần Đức Hạ · Trịnh Xuân Lai · Metcalf & Eddy 5e): 10 chương công thức, 25 bài toán mẫu, 200 câu hỏi chuẩn đề thi theo từng chương (Cơ bản → Thiết kế), 60 thẻ SRS & 6 máy tính — 100% miễn phí.",
-          stMods: "Chương giáo trình", stProbs: "Bài giải mẫu", stQuiz: "Câu luyện tập", stCalcs: "Máy tính", stKb: "Thẻ Deep RAG",
-          tabs: ["🧭 Lộ trình & 60 Card SRS", "📖 Giáo trình 10 Chương", "🧠 25 Bài toán Mẫu", "🎯 Luyện Chương & Thi thử", "🧮 6 Máy tính Offline"],
+          title: "Học Trực Quan 10 Chương XLNT · 25 Bài Mẫu · 200 Câu & Gia Sư AI 1-1",
+          sub: "Học bằng sơ đồ trực quan, mô phỏng 3D tương tác và Gia sư AI kèm sát từng câu (gợi ý không lộ đáp án, giải thích lỗi sai) trên 10 chương kỹ thuật chuẩn quốc tế & QCVN 2025 — 100% miễn phí.",
+          stMods: "Chương trực quan", stProbs: "Bài giải mẫu", stQuiz: "Câu luyện tập", stCalcs: "Máy tính", stKb: "Thẻ Deep RAG",
+          tabs: ["🧭 Lộ trình & 60 Card SRS", "📖 10 Chương Trực Quan", "🧠 25 Bài toán Mẫu", "🎯 Luyện Chương & Thi thử", "🧮 6 Máy tính Offline"],
           vipActive: "⭐ VIP Pro Đang Bật",
           vipPreview: "🎓 Học & In PDF Miễn Phí · ⚡ VIP Pro",
-          modFreeNote: "🎓 Mở miễn phí 100% trọn bộ Giáo trình 10 Chương (đối chiếu Lâm Minh Triết · Trần Đức Hạ · Trịnh Xuân Lai), 25 bài mẫu & in PDF A4.",
-          modVipNote: "✅ Mở trọn bộ Giáo trình 10 Chương & in PDF A4 không giới hạn · Tài khoản VIP Pro đang hoạt động.",
+          modFreeNote: "🎓 Mở miễn phí 100% trọn bộ 10 Chương trực quan (sơ đồ + mô phỏng tương tác + Gia sư AI 1-1), 25 bài mẫu & in PDF A4.",
+          modVipNote: "✅ Mở trọn bộ 10 Chương trực quan & in PDF A4 không giới hạn · Tài khoản VIP Pro đang hoạt động.",
           modeChapters: "📚 Luyện theo 10 Chương (Chuẩn Giáo trình)",
           modeMock: "⏱️ Thi Tổng Hợp & Bấm Giờ",
           chAllPill: "Tất cả 10 Chương",
@@ -1488,7 +1756,7 @@
           chDrillMissedBtn: (n) => `🔁 Ôn ${n} câu sai`,
           chFormulaBtn: "📖 Công thức",
           chProbsBtn: (n) => `🧠 ${n} bài mẫu`,
-          chRefLbl: "📖 Đối chiếu giáo trình:",
+          chRefLbl: "📖 Tiêu chuẩn & Tài liệu đối chiếu:",
           chOrderHint: "Câu hỏi trong từng chương tự sắp xếp theo trình tự Cơ bản (Cấp 1) → Vận hành (Cấp 2–3) → Thiết kế (Cấp 4).",
           chNextBtn: (num) => `▶ Luyện tiếp Chương ${num} →`,
           chMasteredLbl: (m, t) => `Đã vững ${m}/${t} câu`,
@@ -2218,7 +2486,7 @@
         function hasBlockingOverlay() {
           return Boolean(
             document.querySelector(
-              "#wt-chat-drawer.open, #wt-settings-backdrop.open, #wt-field-toolkit-modal.open, #wt-vip-backdrop.open, .wt-modal.open, #wt-ea-modal, #wt-pm-modal"
+              "#sp-lab-modal.open, #wt-chat-drawer.open, #wt-settings-backdrop.open, #wt-field-toolkit-modal.open, #wt-vip-backdrop.open, .wt-modal.open, #wt-ea-modal, #wt-pm-modal"
             )
           );
         }
@@ -2433,6 +2701,27 @@
             `;
           }
 
+          const vt = window.WaterTechStudyVisualTutor;
+          const vtUi = vt ? vt.getUi(lang) : null;
+          const chLabs = Array.isArray(ch.labs) ? ch.labs : [];
+          const primaryLabFile = (chLabs[0] && chLabs[0].file) || labHref.replace(/^simulations\//, "");
+          const visualRowHtml = `
+            <div class="ch-visual-row no-print">
+              ${ch.thumb ? `
+                <button type="button" class="ch-thumb-btn" data-open-sim="${esc(primaryLabFile)}" data-open-sim-title="${esc(chLoc.short)}">
+                  <img src="${esc(ch.thumb)}" alt="${esc(chLoc.short)}" loading="lazy" />
+                  <span class="ch-thumb-play">${esc(vtUi ? vtUi.playLabOverlay : "▶ Interactive Lab")}</span>
+                </button>
+              ` : ""}
+              <div class="ch-svg-wrap">${vt ? vt.renderChapterSvg(ch.id, lang) : ""}</div>
+            </div>
+            ${chLabs.length ? `
+              <div class="ch-lab-strip no-print">
+                ${chLabs.map((lb) => `<button type="button" class="ch-lab-chip" data-open-sim="${esc(lb.file)}" data-open-sim-title="${esc(lang === "vi" ? lb.vi : lb.en)}">🔬 ${esc(lang === "vi" ? lb.vi : lb.en)}</button>`).join("")}
+              </div>
+            ` : ""}
+          `;
+
           const card = document.createElement("article");
           card.className = "mod-card";
           card.setAttribute("data-locked", "0");
@@ -2445,17 +2734,47 @@
               <span class="ch-badge">${esc((s.chMasteredLbl || STR.en.chMasteredLbl)(mastered, chQuiz.length))}</span>
             </div>
             <progress class="wt-prog" style="block-size:5px;margin:2px 0 4px;" max="${Math.max(1, chQuiz.length)}" value="${mastered}" aria-label="${esc(chLoc.short)} mastery"></progress>
+            ${visualRowHtml}
             ${modulesHtml}
             <div class="mod-foot no-print" style="flex-wrap:wrap;gap:8px;padding-top:8px;">
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <button type="button" class="btn btn-primary" style="padding:6px 11px;font-size:12px;" data-drill-ch="${ch.id}">${esc((s.chPracticeBtn || STR.en.chPracticeBtn)(chQuiz.length))}</button>
+                <button type="button" class="btn btn-ok" style="padding:6px 10px;font-size:12px;" data-tutor-ch="${ch.id}">${esc(vtUi ? vtUi.tutorBtn : "🧑‍🏫 AI Tutor")}</button>
                 ${chProbs.length ? `<button type="button" class="btn" style="padding:6px 10px;font-size:12px;" data-probs-ch="${ch.id}">${esc((s.chProbsBtn || STR.en.chProbsBtn)(chProbs.length))}</button>` : ""}
               </div>
               ${labHref ? `<a href="${esc(labHref)}" target="_blank" rel="noopener">${esc(labLabel)}</a>` : ""}
             </div>
+            <div class="no-print" data-ch-tutor-slot="${ch.id}" style="display:none;"></div>
           `;
+          card.querySelectorAll("[data-open-sim]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const simF = btn.getAttribute("data-open-sim");
+              const simT = btn.getAttribute("data-open-sim-title") || chLoc.short;
+              if (vt && typeof vt.openInlineLab === "function") vt.openInlineLab(simF, simT, lang);
+              else window.open(`simulations/${simF}`, "_blank", "noopener");
+            });
+          });
           const drillBtn = card.querySelector("[data-drill-ch]");
           if (drillBtn) drillBtn.addEventListener("click", () => openChapterDrill(ch.id, false));
+          const tutorBtn = card.querySelector("[data-tutor-ch]");
+          const tutorSlot = card.querySelector(`[data-ch-tutor-slot="${ch.id}"]`);
+          if (tutorBtn && tutorSlot && vt) {
+            tutorBtn.addEventListener("click", () => {
+              const openNow = tutorSlot.style.display === "none";
+              tutorSlot.style.display = openNow ? "block" : "none";
+              if (openNow && !tutorSlot.dataset.mounted) {
+                tutorSlot.dataset.mounted = "1";
+                vt.mountInlineTutor(tutorSlot, {
+                  kind: "chapter",
+                  lang,
+                  chapterTitle: chLoc.title,
+                  summary: chLoc.ref,
+                  labFile: primaryLabFile,
+                  labTitle: chLoc.short,
+                });
+              }
+            });
+          }
           const probsBtn = card.querySelector("[data-probs-ch]");
           if (probsBtn) probsBtn.addEventListener("click", () => {
             probFilter = ch.id;
@@ -2522,6 +2841,9 @@
           det.setAttribute("data-locked", "0");
           if (idx === 0) det.open = true;
 
+          const vt = window.WaterTechStudyVisualTutor;
+          const vtUi = vt ? vt.getUi(lang) : null;
+          const probLabFile = ch && Array.isArray(ch.labs) && ch.labs[0] ? ch.labs[0].file : "";
           const stepsHtml = hasFullSolution ? loc.steps.map((st) => `<li>${fmtMath(st)}</li>`).join("") : "";
           const innerContent = hasFullSolution
             ? `
@@ -2532,7 +2854,11 @@
                 <strong>${esc(s.stepTitle)}</strong>
                 <ol class="prob-steps">${stepsHtml}</ol>
               </div>
-              <div class="prob-ans">${esc(s.ansLbl)} ${fmtMath(loc.ans)}</div>
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+                <div class="prob-ans">${esc(s.ansLbl)} ${fmtMath(loc.ans)}</div>
+                <button type="button" class="btn btn-ok no-print" style="padding:6px 11px;font-size:12px;" data-prob-tutor="1">${esc(vtUi ? vtUi.tutorBtn : "🧑‍🏫 AI Tutor")}</button>
+              </div>
+              <div class="no-print" data-prob-tutor-slot="1" style="display:none;"></div>
             `
             : `<p><strong>${esc(probLbl)}</strong> ${fmtMath(loc.q)}</p>`;
 
@@ -2543,6 +2869,27 @@
             </summary>
             <div class="prob-body">${innerContent}</div>
           `;
+          const pTutBtn = det.querySelector("[data-prob-tutor]");
+          const pTutSlot = det.querySelector("[data-prob-tutor-slot]");
+          if (pTutBtn && pTutSlot && vt) {
+            pTutBtn.addEventListener("click", () => {
+              const openNow = pTutSlot.style.display === "none";
+              pTutSlot.style.display = openNow ? "block" : "none";
+              if (openNow && !pTutSlot.dataset.mounted) {
+                pTutSlot.dataset.mounted = "1";
+                vt.mountInlineTutor(pTutSlot, {
+                  kind: "problem",
+                  lang,
+                  title: loc.title,
+                  question: loc.q,
+                  trap: loc.trap,
+                  answer: loc.ans,
+                  labFile: probLabFile,
+                  labTitle: chLoc.short,
+                });
+              }
+            });
+          }
           list.appendChild(det);
         });
         syncToggleAllBtn();
@@ -2703,13 +3050,19 @@
             const filtInCh = selectedTier === "all" ? allInCh : allInCh.filter((q) => (q.tier || "t2") === selectedTier);
             const mCnt = filtInCh.filter((q) => mastery[q.id]?.status === "mastered").length;
             const missInCh = filtInCh.filter((q) => mastery[q.id]?.status === "missed");
+            const firstSim = (Array.isArray(ch.labs) && ch.labs[0] && ch.labs[0].file) || "";
             return `
               <div class="chapter-card">
                 <div class="ch-card-head">
-                  <div class="ch-card-title">${esc(ch.icon || "📘")} ${esc(chLoc.title)}</div>
+                  <div class="ch-lobby-head-wrap">
+                    ${ch.thumb ? `<img class="ch-lobby-thumb" src="${esc(ch.thumb)}" alt="${esc(chLoc.short)}" loading="lazy" data-lobby-sim="${esc(firstSim)}" data-lobby-sim-title="${esc(chLoc.short)}" />` : ""}
+                    <div>
+                      <div class="ch-card-title">${esc(ch.icon || "📘")} ${esc(chLoc.title)}</div>
+                      <div class="ch-ref" style="margin-top:3px;">📖 ${esc(chLoc.ref)}</div>
+                    </div>
+                  </div>
                   <span class="ch-badge">${mCnt}/${filtInCh.length}</span>
                 </div>
-                <div class="ch-ref">📖 ${esc(chLoc.ref)}</div>
                 <progress class="wt-prog" style="block-size:6px;margin:2px 0;" max="${Math.max(1, filtInCh.length)}" value="${mCnt}" aria-label="${esc(chLoc.short)} mastery"></progress>
                 <div class="ch-card-acts">
                   <button type="button" class="btn btn-primary" style="padding:7px 12px;font-size:12.5px;" data-start-ch="${ch.id}" ${filtInCh.length === 0 ? "disabled" : ""}>${esc((s.chPracticeBtn || STR.en.chPracticeBtn)(filtInCh.length))}</button>
@@ -2814,6 +3167,14 @@
               modFilter = btn.getAttribute("data-formula-ch") || "all";
               renderHandbook();
               selectTab(1, false);
+            });
+          });
+          root.querySelectorAll("[data-lobby-sim]").forEach((img) => {
+            img.addEventListener("click", () => {
+              const simF = img.getAttribute("data-lobby-sim");
+              const simT = img.getAttribute("data-lobby-sim-title") || "";
+              const vt = window.WaterTechStudyVisualTutor;
+              if (simF && vt && typeof vt.openInlineLab === "function") vt.openInlineLab(simF, simT, lang);
             });
           });
 
@@ -2952,18 +3313,46 @@
               return `<button type="button" class="${cls}" data-opt="${oi}" ${picked !== null ? "disabled" : ""}><strong>${letters[oi]}.</strong><span>${fmtMath(opt)}</span></button>`;
             }).join("")}
           </div>
-          ${picked !== null ? `
+          ${picked === null ? `<div id="quiz-hint-slot"></div>` : `
             <div class="quiz-exp">
               <strong>${picked === loc.ans ? "✅ " : "❌ "}</strong>${fmtMath(loc.exp)}
               ${chLoc.ref ? `<div class="ch-exp-ref">${esc(s.chRefLbl || STR.en.chRefLbl)} ${esc(chLoc.ref)}</div>` : ""}
+              <div id="quiz-tutor-slot"></div>
             </div>
             <div style="display:flex;justify-content:flex-end;margin-top:14px;">
               <button type="button" class="btn btn-primary" id="next-q-btn">
                 ${quizState.idx + 1 < quizState.pool.length ? esc(s.quizNext) : esc(s.quizFinish)}
               </button>
             </div>
-          ` : ""}
+          `}
         `;
+
+        const vt = window.WaterTechStudyVisualTutor;
+        const chSimFile = ch && Array.isArray(ch.labs) && ch.labs[0] ? ch.labs[0].file : "";
+        if (vt) {
+          if (picked === null) {
+            vt.mountQuizHint(document.getElementById("quiz-hint-slot"), {
+              lang,
+              chapterTitle: chLoc.title || chLoc.short || "",
+              question: loc.q,
+            });
+          } else {
+            vt.mountInlineTutor(document.getElementById("quiz-tutor-slot"), {
+              kind: "quiz",
+              lang,
+              chapterTitle: chLoc.title || chLoc.short || "",
+              question: loc.q,
+              isWrong: picked !== loc.ans,
+              pickedLetter: letters[picked],
+              pickedText: loc.opts[picked] || "",
+              correctLetter: letters[loc.ans],
+              correctText: loc.opts[loc.ans] || "",
+              explanation: loc.exp,
+              labFile: chSimFile,
+              labTitle: chLoc.short || "",
+            });
+          }
+        }
 
         document.getElementById("quit-quiz-btn").addEventListener("click", () => {
           stopQuizTimer();

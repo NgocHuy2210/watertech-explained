@@ -1,9 +1,9 @@
 /**
- * WaterTech Explained — Textbook-Structured 10-Chapter Study Pack & 200-Question Exam Bank (100% Free)
- * - 10 canonical wastewater engineering textbook chapters aligned to Lâm Minh Triết, Trần Đức Hạ,
- *   Trịnh Xuân Lai, Hoàng Huệ (VI) & Metcalf & Eddy 5th Ed. / WEF MOP 8 (EN/ES/JA/ZH/AR).
+ * WaterTech Explained — Visual 10-Chapter Study Pack & 200-Question Exam Bank (100% Free)
+ * - 10 canonical wastewater engineering chapters paired with 3D visual labs, SVG mental models & AI Tutor.
  * - 12 core formula cards, 25 worked step-by-step problems, and 200 exam-grade balanced MCQs (4 tiers).
  * - Strict locale isolation: QCVN/TCVN standards appear strictly in VI; EN/ES/JA/ZH/AR use EPA/Title 22/ISO.
+ * - Public-safe attribution: international handbooks & public statutory standards only (zero private textbook citations).
  */
 window.WT_STUDY_PACK_DATA = {
   "meta": {
@@ -6789,7 +6789,7 @@ window.WT_STUDY_PACK_DATA = {
       "vi": {
         "short": "Ch.1 · Đặc tính & Tải lượng",
         "title": "Chương 1 · Đặc tính nước thải, Phân tích & Tải lượng ô nhiễm",
-        "ref": "GS.TS. Lâm Minh Triết (T1 Ch.1–2) · TS. Trịnh Xuân Lai (Ch.I–II)"
+        "ref": "Metcalf & Eddy 5e (Ch. 2–3) · Standard Methods · Nguyên lý Kỹ thuật XLNT"
       },
       "en": {
         "short": "Ch.1 · Characteristics & Loads",
@@ -6815,7 +6815,20 @@ window.WT_STUDY_PACK_DATA = {
         "short": "ف1 · الخصائص والأحمال",
         "title": "الفصل 1 · خصائص مياه الصرف والتحليل المخبري والأحمال الكتلية",
         "ref": "Metcalf & Eddy 5e (Ch. 2–3) · Standard Methods"
-      }
+      },
+      "thumb": "assets/thumbs/exam_math_intuition_lab.webp",
+      "labs": [
+        {
+          "file": "exam_math_intuition_lab.html",
+          "vi": "Bánh 8,34 & Tải lượng",
+          "en": "8.34 Loading Pie"
+        },
+        {
+          "file": "pipe_tank_head_math_lab.html",
+          "vi": "Đổi đơn vị & Hình học bể",
+          "en": "Units & Tank Math"
+        }
+      ]
     },
     {
       "id": "ch02",
@@ -6825,7 +6838,7 @@ window.WT_STUDY_PACK_DATA = {
       "vi": {
         "short": "Ch.2 · Xử lý Cơ học",
         "title": "Chương 2 · Xử lý Cơ học & Tiền xử lý (SCR, Điều hòa, Lắng cát, Lắng I)",
-        "ref": "GS.TS. Lâm Minh Triết (T1 Ch.3) · PGS.TS. Trần Đức Hạ (Ch.3) · TS. Trịnh Xuân Lai (Ch.IV)"
+        "ref": "Metcalf & Eddy 5e (Ch. 5) · TCVN 7957:2023"
       },
       "en": {
         "short": "Ch.2 · Physical & Preliminary",
@@ -6851,7 +6864,25 @@ window.WT_STUDY_PACK_DATA = {
         "short": "ف2 · المعالجة الميكانيكية",
         "title": "الفصل 2 · العمليات الفيزيائية والمعالجة التمهيدية (المصافي، الرمال، الترسيب الأولي)",
         "ref": "Metcalf & Eddy 5e (Ch. 5: Physical Unit Processes)"
-      }
+      },
+      "thumb": "assets/thumbs/grit_chamber_vortex.webp",
+      "labs": [
+        {
+          "file": "grit_chamber_vortex.html",
+          "vi": "Bể lắng cát xoáy 0,3 m/s",
+          "en": "0.3 m/s Grit Vortex"
+        },
+        {
+          "file": "coagulation_lamella_lab.html",
+          "vi": "Lắng tấm nghiêng Lamella",
+          "en": "Lamella Settling"
+        },
+        {
+          "file": "septic_slots_cutaway.html",
+          "vi": "Bể tự hoại & Khe ngập",
+          "en": "Septic Baffle Slots"
+        }
+      ]
     },
     {
       "id": "ch03",
@@ -6861,7 +6892,7 @@ window.WT_STUDY_PACK_DATA = {
       "vi": {
         "short": "Ch.3 · Hóa học & Hóa lý",
         "title": "Chương 3 · Xử lý Hóa học & Hóa lý (Keo tụ, DAF, Kiềm, Fenton, GAC)",
-        "ref": "GS.TS. Lâm Minh Triết (T2 Ch.3–4) · TS. Trịnh Xuân Lai (Ch.III)",
+        "ref": "Metcalf & Eddy 5e (Ch. 6 & 11) · WEF MOP 8",
         "formula": "Khuấy nhanh keo tụ: G = 600–1.000 s⁻¹, t = 15–45 s (G·t = 15.000–30.000)\nKhuấy chậm tạo bông: G = 20–70 s⁻¹, t = 15–30 phút (G·t = 20.000–100.000)\nDAF: P_bão_hòa = 4–6 bar, R = 15–30% Q, A/S = 0,01–0,04 kg khí/kg TSS",
         "ranges": "Phèn nhôm Al₂(SO₄)₃ tối ưu pH 5,5–7,5 · PAC tối ưu pH 5,0–8,5 · Fenton tối ưu pH 2,8–3,5 · GAC EBCT = 10–20 phút · FeCl₃ khử P thực tế Fe:P = 1,5–2,5 mol/mol",
         "trap": "Bẫy thiết kế hóa lý: Khuấy quá mạnh (G > 80 s⁻¹) ở ngăn tạo bông sẽ cắt vỡ bông cặn; chạy Fenton ở pH > 5 kết tủa sạch Fe(OH)₃ mất xúc tác Fe²⁺.",
@@ -6911,7 +6942,20 @@ window.WT_STUDY_PACK_DATA = {
         "ranges": "الشب pH 5.5–7.5 · PAC pH 5.0–8.5 · فنتون pH 2.8–3.5 · الكربون GAC EBCT 10–20 د · Fe:P = 1.5–2.5",
         "trap": "فخ تصميمي: تجاوز G > 80 s⁻¹ في التلبيد يمزّق الندف، وتشغيل فنتون عند pH > 5 يرسّب Fe(OH)₃ ويوقف التفاعل.",
         "labLabel": "فتح مختبر التعويم DAF ←"
-      }
+      },
+      "thumb": "assets/thumbs/daf_flotation_lab.webp",
+      "labs": [
+        {
+          "file": "daf_flotation_lab.html",
+          "vi": "Tuyển nổi khí hòa tan DAF",
+          "en": "DAF 5-Bar Flotation"
+        },
+        {
+          "file": "coagulation_lamella_lab.html",
+          "vi": "Keo tụ – Tạo bông G·t",
+          "en": "Coagulation & Floc"
+        }
+      ]
     },
     {
       "id": "ch04",
@@ -6921,7 +6965,7 @@ window.WT_STUDY_PACK_DATA = {
       "vi": {
         "short": "Ch.4 · Bùn hoạt tính & Lắng II",
         "title": "Chương 4 · Sinh học Hiếu khí Bùn hoạt tính & Bể lắng đợt II",
-        "ref": "GS.TS. Lâm Minh Triết (T1 Ch.4) · PGS.TS. Trần Đức Hạ (Ch.6) · TS. Trịnh Xuân Lai (Ch.VI, IX)"
+        "ref": "Metcalf & Eddy 5e (Ch. 7–8) · WEF MOP 8"
       },
       "en": {
         "short": "Ch.4 · Activated Sludge",
@@ -6947,7 +6991,25 @@ window.WT_STUDY_PACK_DATA = {
         "short": "ف4 · الحمأة المنشطة والترسيب 2",
         "title": "الفصل 4 · الحمأة المنشطة الهوائية وأحواض الترسيب الثانوي",
         "ref": "Metcalf & Eddy 5e (Ch. 7–8) · WEF MOP 8"
-      }
+      },
+      "thumb": "assets/thumbs/aerotank_ecosystem.webp",
+      "labs": [
+        {
+          "file": "aerotank_ecosystem.html",
+          "vi": "Hệ sinh thái Aerotank & SVI",
+          "en": "Aerotank & SVI Lab"
+        },
+        {
+          "file": "monolithic_plant_v3.html",
+          "vi": "Mặt cắt Nhà máy 2D",
+          "en": "Full Plant 2D"
+        },
+        {
+          "file": "monolithic_plant_3d.html",
+          "vi": "Nhà máy 3D trực quan",
+          "en": "Full Plant 3D"
+        }
+      ]
     },
     {
       "id": "ch05",
@@ -6957,7 +7019,7 @@ window.WT_STUDY_PACK_DATA = {
       "vi": {
         "short": "Ch.5 · BNR (N–P), SBR & MBBR",
         "title": "Chương 5 · Sinh học Dính bám, SBR & Khử Nitơ – Phốtpho (A/O, A²/O, MBBR)",
-        "ref": "GS.TS. Lâm Minh Triết (T1 Ch.5, 8) · TS. Trịnh Xuân Lai (Ch.V, VIII, XI)"
+        "ref": "Metcalf & Eddy 5e (Ch. 8–9 & 15) · WEF MOP 8"
       },
       "en": {
         "short": "Ch.5 · BNR (N–P), SBR & MBBR",
@@ -6983,7 +7045,30 @@ window.WT_STUDY_PACK_DATA = {
         "short": "ف5 · إزالة المغذيات وSBR/MBBR",
         "title": "الفصل 5 · النمو الملتصق وSBR وإزالة النيتروجين والفوسفور بيولوجياً",
         "ref": "Metcalf & Eddy 5e (Ch. 8–9 & 15)"
-      }
+      },
+      "thumb": "assets/thumbs/alkalinity_nitrification_lab.webp",
+      "labs": [
+        {
+          "file": "alkalinity_nitrification_lab.html",
+          "vi": "Quy tắc 7,14 Kiềm",
+          "en": "7.14 Alkalinity Crash"
+        },
+        {
+          "file": "oxygen_zones_triad.html",
+          "vi": "3 Vùng Oxy (A²/O)",
+          "en": "3 Oxygen Zones"
+        },
+        {
+          "file": "sbr_cycle_lab.html",
+          "vi": "Chu kỳ Bể SBR",
+          "en": "SBR Cycle Lab"
+        },
+        {
+          "file": "tank_tetris_retrofit_lab.html",
+          "vi": "Cải tạo MBBR/IFAS",
+          "en": "MBBR Retrofit"
+        }
+      ]
     },
     {
       "id": "ch06",
@@ -6993,7 +7078,7 @@ window.WT_STUDY_PACK_DATA = {
       "vi": {
         "short": "Ch.6 · Kỵ khí & Xử lý Bùn",
         "title": "Chương 6 · Xử lý Sinh học Kỵ khí (UASB), Biogas & Xử lý Bùn cặn",
-        "ref": "GS.TS. Lâm Minh Triết (T1 Ch.6, T2 Ch.2) · PGS.TS. Trần Đức Hạ (Ch.4) · TS. Trịnh Xuân Lai (Ch.XII–XIV)"
+        "ref": "Metcalf & Eddy 5e (Ch. 10, 13–14) · US EPA Part 503"
       },
       "en": {
         "short": "Ch.6 · Anaerobic & Biosolids",
@@ -7019,7 +7104,25 @@ window.WT_STUDY_PACK_DATA = {
         "short": "ف6 · اللاهوائية والحمأة",
         "title": "الفصل 6 · المعالجة اللاهوائية (UASB) والغاز الحيوي ومعالجة الحمأة وتجفيفها",
         "ref": "Metcalf & Eddy 5e (Ch. 10, 13–14)"
-      }
+      },
+      "thumb": "assets/thumbs/uasb_biogas_lab.webp",
+      "labs": [
+        {
+          "file": "uasb_biogas_lab.html",
+          "vi": "Kỵ khí UASB & Biogas",
+          "en": "UASB & Biogas"
+        },
+        {
+          "file": "anaerobic_digester_lab.html",
+          "vi": "Phân hủy bùn & VA/Alk",
+          "en": "Anaerobic Digester"
+        },
+        {
+          "file": "sludge_dewatering_lab.html",
+          "vi": "Ép bùn giảm 20×",
+          "en": "20x Dewatering"
+        }
+      ]
     },
     {
       "id": "ch07",
@@ -7029,7 +7132,7 @@ window.WT_STUDY_PACK_DATA = {
       "vi": {
         "short": "Ch.7 · Màng lọc & Tái sử dụng",
         "title": "Chương 7 · Màng lọc (MBR, UF, RO) & Tái sử dụng nước công nghiệp",
-        "ref": "GS.TS. Lâm Minh Triết (T2 Ch.1, 6) · ASHRAE / CTI 159"
+        "ref": "Metcalf & Eddy 5e (Ch. 8, 11 & 16) · ASHRAE / CTI 159"
       },
       "en": {
         "short": "Ch.7 · Membranes & Water Reuse",
@@ -7055,17 +7158,40 @@ window.WT_STUDY_PACK_DATA = {
         "short": "ف7 · الأغشية وإعادة الاستخدام",
         "title": "الفصل 7 · أغشية MBR وUF/RO وإعادة استخدام المياه الصناعية",
         "ref": "Metcalf & Eddy 5e (Ch. 8, 11 & 16) · ASHRAE / CTI 159"
-      }
+      },
+      "thumb": "assets/thumbs/mbr_fouling_lab.webp",
+      "labs": [
+        {
+          "file": "mbr_fouling_lab.html",
+          "vi": "Màng MBR & TMP",
+          "en": "MBR Flux & TMP"
+        },
+        {
+          "file": "ro_membrane_scaling_lab.html",
+          "vi": "Tắc màng RO & CF",
+          "en": "RO Scaling & CF"
+        },
+        {
+          "file": "cooling_tower_reuse_lab.html",
+          "vi": "Tháp giải nhiệt SiO₂",
+          "en": "Cooling Tower SiO₂"
+        },
+        {
+          "file": "newater_multibarrier_lab.html",
+          "vi": "Đa hàng rào UF-RO-UV",
+          "en": "Multi-Barrier Reuse"
+        }
+      ]
     },
     {
       "id": "ch08",
       "num": 8,
       "icon": "💧",
-      "lab": "../simulations/chlorine_ct_baffle_lab.html",
+      "lab": "../simulations/chlorine_ct_dosing_lab.html",
       "vi": {
         "short": "Ch.8 · Khử trùng Clo & UV",
         "title": "Chương 8 · Khử trùng Nước thải (Clo, CT/T₁₀, Bơm định lượng & UV-C)",
-        "ref": "GS.TS. Lâm Minh Triết (T2 Ch.5) · PGS.TS. Trần Đức Hạ (Ch.7) · TS. Trịnh Xuân Lai (Ch.XV)"
+        "ref": "Metcalf & Eddy 5e (Ch. 12) · US EPA Disinfection Manual"
       },
       "en": {
         "short": "Ch.8 · Disinfection (Cl₂ & UV)",
@@ -7091,7 +7217,20 @@ window.WT_STUDY_PACK_DATA = {
         "short": "ف8 · التطهير بالكلور وUV",
         "title": "الفصل 8 · تطهير مياه الصرف (الكلور CT ومضخات الجرعات والأشعة UV-C)",
         "ref": "Metcalf & Eddy 5e (Ch. 12: Disinfection Processes)"
-      }
+      },
+      "thumb": "assets/thumbs/chlorine_ct_dosing_lab.webp",
+      "labs": [
+        {
+          "file": "chlorine_ct_dosing_lab.html",
+          "vi": "Khử trùng CT & Bơm Clo",
+          "en": "Chlorine CT & Dosing"
+        },
+        {
+          "file": "breakpoint_chlorine_ph_lab.html",
+          "vi": "Clo vượt điểm gãy & pH",
+          "en": "Breakpoint & pH"
+        }
+      ]
     },
     {
       "id": "ch09",
@@ -7101,7 +7240,7 @@ window.WT_STUDY_PACK_DATA = {
       "vi": {
         "short": "Ch.9 · Thủy lực, Bơm & VFD",
         "title": "Chương 9 · Thủy lực Trạm, Mạng lưới Cống, Bơm ly tâm & Cấp khí VFD",
-        "ref": "PGS.TS. Trần Đức Hạ (Ch.8–9) · PGS.TS. Hoàng Huệ (Mạng lưới) · TS. Trịnh Xuân Lai (Ch.VII)"
+        "ref": "Metcalf & Eddy 5e (Ch. 4 & 17) · TCVN 7957:2023"
       },
       "en": {
         "short": "Ch.9 · Hydraulics, Pumps & VFD",
@@ -7127,7 +7266,30 @@ window.WT_STUDY_PACK_DATA = {
         "short": "ف9 · الهيدروليكا والمضخات",
         "title": "الفصل 9 · هيدروليكا المحطة (HGL) والشبكات والمضخات والمنفاخ VFD",
         "ref": "Metcalf & Eddy 5e (Ch. 4 & 17)"
-      }
+      },
+      "thumb": "assets/thumbs/hydraulic_profile_lab.webp",
+      "labs": [
+        {
+          "file": "hydraulic_profile_lab.html",
+          "vi": "Trắc dọc thủy lực HGL",
+          "en": "Hydraulic Profile HGL"
+        },
+        {
+          "file": "aeration_vfd_lab.html",
+          "vi": "Máy thổi khí VFD (P∝N³)",
+          "en": "VFD Blower Cube Law"
+        },
+        {
+          "file": "pump_hammer_npsh_lab.html",
+          "vi": "Xâm thực NPSH & Nước va",
+          "en": "NPSH & Water Hammer"
+        },
+        {
+          "file": "egg_sewer_hydraulics.html",
+          "vi": "Cống trứng & Manning",
+          "en": "Egg Sewer Hydraulics"
+        }
+      ]
     },
     {
       "id": "ch10",
@@ -7163,7 +7325,25 @@ window.WT_STUDY_PACK_DATA = {
         "short": "ف10 · الإنشاءات والسلامة والمعايير",
         "title": "الفصل 10 · إنشائيات الخزانات وسلامة الأماكن المحصورة وأخذ العينات والمعايير",
         "ref": "US EPA 40 CFR · CA Title 22 · ACI 350 · OSHA 1910.146"
-      }
+      },
+      "thumb": "assets/thumbs/tank_buoyancy_lab.webp",
+      "labs": [
+        {
+          "file": "tank_buoyancy_lab.html",
+          "vi": "Chống đẩy nổi bể ngầm",
+          "en": "Tank Buoyancy Uplift"
+        },
+        {
+          "file": "industrial_upgrade_5000_lab.html",
+          "vi": "Cải tạo đạt QCVN 2025",
+          "en": "5,000 m³/d Upgrade"
+        },
+        {
+          "file": "h2s_sewer_corrosion_lab.html",
+          "vi": "An toàn khí H₂S & Ăn mòn",
+          "en": "H₂S Safety & Corrosion"
+        }
+      ]
     }
   ]
 };
