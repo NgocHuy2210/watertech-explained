@@ -774,11 +774,143 @@
     .opt-btn.wrong { border-color: var(--err); background: var(--err-soft); }
     .quiz-exp {
       margin-top: 14px;
-      padding: 12px 14px;
+      padding: 13px 15px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       font-size: 13.5px;
+      line-height: 1.55;
+    }
+    .ch-exp-ref {
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .wt-sub, .wt-sup {
+      font-size: 0.74em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+    }
+    .wt-sub { bottom: -0.22em; }
+    .wt-sup { top: -0.42em; }
+
+    /* ── Textbook 10-Chapter Curriculum UI ── */
+    .quiz-mode-switch {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      max-width: 100%;
+      flex-wrap: wrap;
+    }
+    .quiz-mode-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .quiz-mode-btn[aria-pressed="true"] {
+      background: var(--accent-strong);
+      color: #ffffff;
+    }
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+    }
+    @media (max-width: 780px) {
+      .chapter-grid { grid-template-columns: 1fr; }
+    }
+    .chapter-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      transition: border-color 0.15s ease;
+    }
+    .chapter-card:hover { border-color: var(--accent); }
+    .ch-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ch-card-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      line-height: 1.38;
+      color: var(--ink);
+    }
+    .ch-ref {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.4;
+      font-weight: 600;
+    }
+    .ch-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.13);
+      border: 1px solid rgba(16, 185, 129, 0.36);
+      color: #34d399;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    html[data-theme="light"] .ch-badge,
+    html[data-wt-mode="light"] .ch-badge {
+      color: #047857;
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(5, 150, 105, 0.35);
+    }
+    .ch-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .ch-card-acts {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+    .ch-module-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 2px;
+    }
+    .ch-submod-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 4px;
     }
     .domain-grid {
       display: grid;
@@ -1203,9 +1335,9 @@
         </p>
       </div>
       <div class="hero-stats">
-        <div class="stat-chip"><strong id="st-mods">12</strong><span id="st-mods-lbl">Chuyên đề</span></div>
-        <div class="stat-chip"><strong id="st-probs">25</strong><span id="st-probs-lbl">Bài giải bẫy</span></div>
-        <div class="stat-chip"><strong id="st-quiz">200</strong><span id="st-quiz-lbl">Câu thi thử</span></div>
+        <div class="stat-chip"><strong id="st-mods">10</strong><span id="st-mods-lbl">Chương giáo trình</span></div>
+        <div class="stat-chip"><strong id="st-probs">25</strong><span id="st-probs-lbl">Bài giải mẫu</span></div>
+        <div class="stat-chip"><strong id="st-quiz">200</strong><span id="st-quiz-lbl">Câu luyện tập</span></div>
         <div class="stat-chip"><strong id="st-calcs">6</strong><span id="st-calcs-lbl">Máy tính nhanh</span></div>
       </div>
     </section>
@@ -1278,10 +1410,10 @@
     </section>
   </main>
 
-  <script src="assets/study_pack_data.js?v=6"></script>
+  <script src="assets/study_pack_data.js?v=7"></script>
   <script src="assets/i18n.js?v=62" defer></script>
   <script src="assets/vip_hub.js?v=44" defer></script>
-  <script src="assets/study_coach.js?v=12" defer></script>
+  <script src="assets/study_coach.js?v=13" defer></script>
   <script src="assets/watertech_chat.js?v=50" defer></script>
   <script>
     (function () {
@@ -1307,7 +1439,7 @@
         if (!["es", "ja", "zh", "ar"].includes(targetLang)) return true;
         if (SP_I18N_CACHE[targetLang]) return true;
         if (SP_I18N_INFLIGHT[targetLang]) return SP_I18N_INFLIGHT[targetLang];
-        SP_I18N_INFLIGHT[targetLang] = fetch(`assets/i18n/study_pack_${targetLang}.json?v=2`)
+        SP_I18N_INFLIGHT[targetLang] = fetch(`assets/i18n/study_pack_${targetLang}.json?v=3`)
           .then((r) => (r.ok ? r.json() : null))
           .then((d) => {
             if (d && d.handbook && d.problems && d.quiz) {
@@ -1341,14 +1473,25 @@
           mapBtn: "📄 Bản đồ 1 trang",
           printBtn: "🖨️ In / Lưu PDF",
           kicker: "🎓 WATERTECH STUDY PACK · 100% MIỄN PHÍ CHO SINH VIÊN & KỸ SƯ",
-          title: "Sổ Tay Công Thức, 25 Bẫy Thi & Ngân Hàng 200 Câu Thi Thử XLNT",
-          sub: "Trọn bộ 12 chuyên đề công thức cốt lõi, 25 bài toán bẫy thi có lời giải từng bước, ngân hàng 200 câu thi thử 4 cấp độ (ĐH Môi trường, Vận hành Bậc 1–4, FE/PE), 60 thẻ SRS offline & 6 máy tính — 100% miễn phí.",
-          stMods: "Chuyên đề", stProbs: "Bài giải bẫy", stQuiz: "Câu thi thử (4 cấp)", stCalcs: "Máy tính", stKb: "Thẻ Deep RAG",
-          tabs: ["🧭 Lộ trình & 60 Card SRS", "📘 Sổ tay 12 Chuyên đề", "🧠 25 Bài toán Bẫy thi", "🎯 Ngân hàng 200 Câu thi", "🧮 6 Máy tính Offline"],
+          title: "Giáo Trình 10 Chương, 25 Bài Mẫu & Ngân Hàng 200 Câu Luyện Tập XLNT",
+          sub: "Cấu trúc chuẩn giáo trình chuyên ngành (Lâm Minh Triết · Trần Đức Hạ · Trịnh Xuân Lai · Metcalf & Eddy 5e): 10 chương công thức, 25 bài toán mẫu, 200 câu hỏi chuẩn đề thi theo từng chương (Cơ bản → Thiết kế), 60 thẻ SRS & 6 máy tính — 100% miễn phí.",
+          stMods: "Chương giáo trình", stProbs: "Bài giải mẫu", stQuiz: "Câu luyện tập", stCalcs: "Máy tính", stKb: "Thẻ Deep RAG",
+          tabs: ["🧭 Lộ trình & 60 Card SRS", "📖 Giáo trình 10 Chương", "🧠 25 Bài toán Mẫu", "🎯 Luyện Chương & Thi thử", "🧮 6 Máy tính Offline"],
           vipActive: "⭐ VIP Pro Đang Bật",
           vipPreview: "🎓 Học & In PDF Miễn Phí · ⚡ VIP Pro",
-          modFreeNote: "🎓 Mở miễn phí 100% trọn bộ 12/12 chuyên đề, 25 bài giải bẫy & in/lưu PDF A4 sắc nét cho sinh viên và kỹ sư.",
-          modVipNote: "✅ Mở trọn bộ 12/12 chuyên đề & in PDF A4 không giới hạn · Tài khoản VIP Pro đang hoạt động.",
+          modFreeNote: "🎓 Mở miễn phí 100% trọn bộ Giáo trình 10 Chương (đối chiếu Lâm Minh Triết · Trần Đức Hạ · Trịnh Xuân Lai), 25 bài mẫu & in PDF A4.",
+          modVipNote: "✅ Mở trọn bộ Giáo trình 10 Chương & in PDF A4 không giới hạn · Tài khoản VIP Pro đang hoạt động.",
+          modeChapters: "📚 Luyện theo 10 Chương (Chuẩn Giáo trình)",
+          modeMock: "⏱️ Thi Tổng Hợp & Bấm Giờ",
+          chAllPill: "Tất cả 10 Chương",
+          chPracticeBtn: (n) => `▶ Luyện Chương (${n} câu · Dễ → Khó)`,
+          chDrillMissedBtn: (n) => `🔁 Ôn ${n} câu sai`,
+          chFormulaBtn: "📖 Công thức",
+          chProbsBtn: (n) => `🧠 ${n} bài mẫu`,
+          chRefLbl: "📖 Đối chiếu giáo trình:",
+          chOrderHint: "Câu hỏi trong từng chương tự sắp xếp theo trình tự Cơ bản (Cấp 1) → Vận hành (Cấp 2–3) → Thiết kế (Cấp 4).",
+          chNextBtn: (num) => `▶ Luyện tiếp Chương ${num} →`,
+          chMasteredLbl: (m, t) => `Đã vững ${m}/${t} câu`,
           expandAll: "Mở rộng tất cả", collapseAll: "Thu gọn tất cả",
           cats: {
             all: "Tất cả", loading: "Tải lượng & Lab", biology: "Sinh học & F/M/SRT",
@@ -1365,7 +1508,7 @@
           lockKeyBtn: "🔑 Nhập mã VIP",
           calcNote: "🎓 Miễn phí trọn bộ 6/6 máy tính kỹ thuật — chạy 100% offline ngay trên điện thoại ngoài công trường & phòng học.",
           ctaTitle: "⚡ Bộ Ôn Thi & In PDF Miễn Phí Mãi Mãi — Cần Công Cụ Thiết Kế & Công Trường? Xem VIP Pro",
-          ctaDesc: "Toàn bộ 12 chuyên đề, 25 bẫy thi, ngân hàng 200 câu thi 4 cấp độ, 60 thẻ SRS offline, 6 máy tính & in PDF A4 đều miễn phí cho sinh viên. Nâng cấp VIP (249.000đ / $12 trọn đời) khi cần xuất 8 bản vẽ PDF khung tên TCVN, AutoCAD .DXF 7 layer, Dự toán BOQ, 200 câu AI/ngày & AI Pro Offline hầm bơm.",
+          ctaDesc: "Toàn bộ 10 chương giáo trình, 25 bài toán mẫu, ngân hàng 200 câu luyện tập 4 cấp độ, 60 thẻ SRS offline, 6 máy tính & in PDF A4 đều miễn phí cho sinh viên. Nâng cấp VIP (249.000đ / $12 trọn đời) khi cần xuất 8 bản vẽ PDF khung tên TCVN, AutoCAD .DXF 7 layer, Dự toán BOQ, 200 câu AI/ngày & AI Pro Offline hầm bơm.",
           ctaBuy: "⚡ Xem quyền lợi VIP Pro →",
           ctaKey: "🔑 Nhập mã VIP",
           tiers: {
@@ -1403,21 +1546,32 @@
           quizNeedWork: "📘 CẦN ÔN THÊM — Xem kỹ lời giải các câu sai bên dưới nhé!",
           quizRetryMissed: (n) => `🔁 Làm lại riêng ${n} câu sai`,
           quizBackLobby: "← Chọn lại chế độ thi",
-          quizDomainBreakdown: "Phân tích năng lực theo từng chuyên đề:",
+          quizDomainBreakdown: "Phân tích năng lực theo từng Chương giáo trình:",
         },
         en: {
           back: "← WaterTech Web Lab",
           mapBtn: "📄 1-Page Map",
           printBtn: "🖨️ Print / Save PDF",
           kicker: "🎓 WATERTECH STUDY PACK · 100% FREE FOR STUDENTS & ENGINEERS",
-          title: "Wastewater Math Visual Study Pack & 200-Question Tiered Exam Bank",
-          sub: "Complete 12-module formula & design-trap handbook, 25 worked step-by-step problems, 200-question 4-tier exam simulator (Core, Grade 1–2, Grade 3–4, FE/PE WRE), 60 offline SRS cards & 6 pocket calculators — 100% free.",
-          stMods: "Modules", stProbs: "Worked Traps", stQuiz: "Exam Questions", stCalcs: "Calculators",
-          tabs: ["🧭 Study Roadmap & 60 SRS", "📘 12-Module Handbook", "🧠 25 Worked Traps", "🎯 200Q Tiered Exam", "🧮 6 Offline Calculators"],
+          title: "10-Chapter Wastewater Engineering Textbook, 25 Worked Problems & 200Q Exam Bank",
+          sub: "Structured chapter-by-chapter like Metcalf & Eddy (5th Ed.) & WEF MOP 8: 10 canonical chapters, 25 worked step-by-step problems, 200 balanced exam-grade MCQs organized by chapter (Core → Design), 60 offline SRS cards & 6 calculators — 100% free.",
+          stMods: "Textbook Chapters", stProbs: "Worked Problems", stQuiz: "Exam Questions", stCalcs: "Calculators",
+          tabs: ["🧭 Study Roadmap & 60 SRS", "📖 10-Chapter Syllabus", "🧠 25 Worked Problems", "🎯 Chapter Drills & Mock", "🧮 6 Offline Calculators"],
           vipActive: "⭐ VIP Pro Active",
           vipPreview: "🎓 Free Study & PDF · ⚡ VIP Pro",
-          modFreeNote: "🎓 100% Free for students & operators — all 12/12 handbook modules, 25 worked traps & clean A4 PDF print/save unlocked.",
-          modVipNote: "✅ All 12/12 handbook modules & clean A4 PDF export unlocked · VIP Pro Active.",
+          modFreeNote: "🎓 100% Free — complete 10-chapter textbook syllabus (Metcalf & Eddy 5e / WEF MOP 8), 25 worked problems & A4 PDF export.",
+          modVipNote: "✅ Complete 10-chapter textbook syllabus & A4 PDF export unlocked · VIP Pro Active.",
+          modeChapters: "📚 Practice by Chapter (10 Chapters)",
+          modeMock: "⏱️ Mixed Timed Mock Exams",
+          chAllPill: "All 10 Chapters",
+          chPracticeBtn: (n) => `▶ Drill Chapter (${n} Q · Core → Design)`,
+          chDrillMissedBtn: (n) => `🔁 Drill ${n} Missed`,
+          chFormulaBtn: "📖 Formulas",
+          chProbsBtn: (n) => `🧠 ${n} Worked`,
+          chRefLbl: "📖 Textbook Reference:",
+          chOrderHint: "Questions inside each chapter progress cleanly from Fundamentals (T1) → Operations (T2–T3) → Plant Design (T4).",
+          chNextBtn: (num) => `▶ Continue to Ch. ${num} →`,
+          chMasteredLbl: (m, t) => `${m}/${t} mastered`,
           expandAll: "Expand all", collapseAll: "Collapse all",
           cats: {
             all: "All", loading: "Loading & Lab", biology: "Biology & F/M/SRT",
@@ -1434,7 +1588,7 @@
           lockKeyBtn: "🔑 Enter VIP Key",
           calcNote: "🎓 All 6/6 offline engineering calculators are 100% free — runs in browser & mobile with zero signal.",
           ctaTitle: "⚡ Study Pack & PDF Are Free Forever — Need Pro Plant Design & Field AI?",
-          ctaDesc: "All 12 modules, 25 worked traps, 200-question 4-tier exam bank, 60 offline SRS cards, 6 calculators & A4 PDF printing are 100% free forever. Upgrade to VIP Pro ($12 Lifetime) for 8-Sheet CAD PDF + 7-Layer AutoCAD .DXF + BOQ, 200 AI Q/day & Offline AI Pro.",
+          ctaDesc: "All 10 textbook chapters, 25 worked problems, 200-question exam bank, 60 offline SRS cards, 6 calculators & A4 PDF printing are 100% free forever. Upgrade to VIP Pro ($12 Lifetime) for 8-Sheet CAD PDF + 7-Layer AutoCAD .DXF + BOQ, 200 AI Q/day & Offline AI Pro.",
           ctaBuy: "⚡ Explore VIP Pro →",
           ctaKey: "🔑 Enter VIP Key",
           tiers: {
@@ -1472,7 +1626,7 @@
           quizNeedWork: "📘 KEEP DRILLING — Review the missed traps below!",
           quizRetryMissed: (n) => `🔁 Drill ${n} Missed Question(s)`,
           quizBackLobby: "← Back to Exam Modes",
-          quizDomainBreakdown: "Accuracy by Engineering Domain:",
+          quizDomainBreakdown: "Accuracy by Textbook Chapter:",
         },
         ar: {
           back: "← كل المختبرات",
@@ -1481,12 +1635,23 @@
           kicker: "🎓 حزمة WATERTECH الدراسية · مجانية 100% للطلاب والمهندسين",
           title: "دليل معادلات معالجة المياه وبنك 200 سؤال اختبار (4 مستويات)",
           sub: "12 وحدة للمعادلات، و25 مسألة محلولة، وبنك 200 سؤال اختبار في 4 مستويات (أساسيات، تشغيل 1–4، تصميم FE/PE)، و60 بطاقة SRS أوفلاين و6 حاسبات — مجاناً 100%.",
-          stMods: "وحدات", stProbs: "مسائل محلولة", stQuiz: "سؤال اختبار", stCalcs: "حاسبات",
-          tabs: ["🧭 خطة الدراسة و60 SRS", "📘 دليل 12 وحدة", "🧠 25 فخاً محلولاً", "🎯 بنك 200 سؤال", "🧮 6 حاسبات أوفلاين"],
+          stMods: "فصول المنهج", stProbs: "مسائل محلولة", stQuiz: "سؤال اختبار", stCalcs: "حاسبات",
+          tabs: ["🧭 خطة الدراسة و60 SRS", "📖 المنهج (10 فصول)", "🧠 25 مسألة محلولة", "🎯 تدريب الفصول والاختبار", "🧮 6 حاسبات أوفلاين"],
           vipActive: "⭐ VIP Pro مفعّل",
           vipPreview: "🎓 دراسة وPDF مجاناً · ⚡ VIP Pro",
-          modFreeNote: "🎓 مجاني 100% للطلاب — جميع الـ 12 وحدة و25 مسألة محلولة وطباعة وحفظ PDF مفتوحة بالكامل.",
-          modVipNote: "✅ جميع الـ 12 وحدة وتصدير PDF مفتوحة بالكامل · حساب VIP Pro مفعّل.",
+          modFreeNote: "🎓 مجاني 100% للطلاب — المنهج الكامل في 10 فصول و25 مسألة محلولة وطباعة وحفظ PDF مفتوحة بالكامل.",
+          modVipNote: "✅ جميع الـ 10 فصول وتصدير PDF مفتوحة بالكامل · حساب VIP Pro مفعّل.",
+          modeChapters: "📚 التدريب حسب الفصول (10 فصول)",
+          modeMock: "⏱️ اختبارات محاكاة شاملة ومؤقتة",
+          chAllPill: "كل الـ 10 فصول",
+          chPracticeBtn: (n) => `▶ تدرّب على الفصل (${n} سؤالاً)`,
+          chDrillMissedBtn: (n) => `🔁 راجع ${n} خاطئاً`,
+          chFormulaBtn: "📖 المعادلات",
+          chProbsBtn: (n) => `🧠 ${n} مسألة`,
+          chRefLbl: "📖 المرجع الدراسي:",
+          chOrderHint: "تتدرّج الأسئلة داخل كل فصل من الأساسيات (م1) إلى التشغيل (م2–م3) ثم التصميم الهندسي (م4).",
+          chNextBtn: (num) => `▶ الانتقال إلى الفصل ${num} ←`,
+          chMasteredLbl: (m, t) => `إتقان ${m}/${t}`,
           expandAll: "توسيع الكل", collapseAll: "طي الكل",
           cats: {
             all: "الكل", loading: "الأحمال والمختبر", biology: "البيولوجيا و F/M/SRT",
@@ -1551,12 +1716,23 @@
           kicker: "🎓 WATERTECH STUDY PACK · 100% GRATIS PARA ESTUDIANTES",
           title: "Manual de Fórmulas, 25 Trampas y Banco de 200 Preguntas PTAR",
           sub: "12 módulos de fórmulas, 25 problemas resueltos, banco de 200 preguntas en 4 niveles (Fundamentos, Operador 1–4, Diseño FE/PE), 60 tarjetas SRS offline y 6 calculadoras — 100% gratis.",
-          stMods: "Módulos", stProbs: "Problemas", stQuiz: "Preguntas", stCalcs: "Calculadoras",
-          tabs: ["🧭 Plan IA y 60 SRS", "📘 Manual 12 Módulos", "🧠 25 Trampas", "🎯 Banco 200 Preguntas", "🧮 6 Calculadoras Offline"],
+          stMods: "Capítulos", stProbs: "Problemas", stQuiz: "Preguntas", stCalcs: "Calculadoras",
+          tabs: ["🧭 Plan IA y 60 SRS", "📖 Temario 10 Capítulos", "🧠 25 Problemas", "🎯 Capítulos y Simulacro", "🧮 6 Calculadoras Offline"],
           vipActive: "⭐ VIP Pro Activo",
           vipPreview: "🎓 Estudio y PDF Gratis · ⚡ VIP Pro",
-          modFreeNote: "🎓 100% Gratis para estudiantes — los 12/12 módulos, 25 problemas e impresión PDF A4 están desbloqueados.",
-          modVipNote: "✅ Todos los 12/12 módulos y exportación PDF desbloqueados · VIP Pro Activo.",
+          modFreeNote: "🎓 100% Gratis — temario completo de 10 capítulos (Metcalf & Eddy 5e), 25 problemas e impresión PDF A4.",
+          modVipNote: "✅ Todos los 10 capítulos y exportación PDF desbloqueados · VIP Pro Activo.",
+          modeChapters: "📚 Practicar por Capítulo (10 Capítulos)",
+          modeMock: "⏱️ Simulacros Mixtos Cronometrados",
+          chAllPill: "Todos (10 Cap.)",
+          chPracticeBtn: (n) => `▶ Practicar Capítulo (${n} P)`,
+          chDrillMissedBtn: (n) => `🔁 Repasar ${n} fallos`,
+          chFormulaBtn: "📖 Fórmulas",
+          chProbsBtn: (n) => `🧠 ${n} problemas`,
+          chRefLbl: "📖 Referencia bibliográfica:",
+          chOrderHint: "Las preguntas de cada capítulo avanzan progresivamente de Fundamentos (N1) a Operación (N2–N3) y Diseño (N4).",
+          chNextBtn: (num) => `▶ Seguir al Cap. ${num} →`,
+          chMasteredLbl: (m, t) => `${m}/${t} dominadas`,
           expandAll: "Expandir todo", collapseAll: "Contraer todo",
           cats: {
             all: "Todo", loading: "Cargas y Lab", biology: "Biología y F/M/SRT",
@@ -1610,12 +1786,23 @@
           kicker: "🎓 WATERTECH STUDY PACK · 学生・技術者向け完全無料",
           title: "水処理公式ハンドブック・25難問解説＆200問4段階模擬試験",
           sub: "全12章の公式解説、25問のステップ解法、200問4段階模試バンク（基礎・運転1–4級・設計FE/PE）、60枚オフラインSRSカード、計算機6種を完全無料で提供。",
-          stMods: "章", stProbs: "解説問題", stQuiz: "模試問題", stCalcs: "計算機",
-          tabs: ["🧭 AI学習＆60枚SRS", "📘 12章ハンドブック", "🧠 25の計算罠", "🎯 200問4段階模試", "🧮 オフライン計算6種"],
+          stMods: "教科書章", stProbs: "解説問題", stQuiz: "模試問題", stCalcs: "計算機",
+          tabs: ["🧭 AI学習＆60枚SRS", "📖 全10章テキスト", "🧠 25の演習問題", "🎯 章別演習＆模擬試験", "🧮 オフライン計算6種"],
           vipActive: "⭐ VIP Pro 有効",
           vipPreview: "🎓 学習＆PDF無料 · ⚡ VIP Pro",
-          modFreeNote: "🎓 学生・現場向け完全無料 — 全12章・25問解説・A4 PDF印刷＆保存をすべて利用可能。",
-          modVipNote: "✅ 全12章＆A4 PDF出力利用可能 · VIP Pro有効。",
+          modFreeNote: "🎓 完全無料 — 全10章テキスト（Metcalf & Eddy 第5版準拠）・25問解説・A4 PDF出力を利用可能。",
+          modVipNote: "✅ 全10章テキスト＆A4 PDF出力利用可能 · VIP Pro有効。",
+          modeChapters: "📚 章別トレーニング（全10章）",
+          modeMock: "⏱️ 総合模擬試験（タイマー付）",
+          chAllPill: "全10章",
+          chPracticeBtn: (n) => `▶ この章を解く (${n}問・基礎→設計)`,
+          chDrillMissedBtn: (n) => `🔁 誤答 ${n} 問を復習`,
+          chFormulaBtn: "📖 公式集",
+          chProbsBtn: (n) => `🧠 例題 ${n} 問`,
+          chRefLbl: "📖 参考教科書:",
+          chOrderHint: "各章の問題は基礎（L1）→ 運転管理（L2–L3）→ プロセス設計（L4）の順に体系化されています。",
+          chNextBtn: (num) => `▶ 第${num}章へ進む →`,
+          chMasteredLbl: (m, t) => `習得 ${m}/${t} 問`,
           expandAll: "すべて展開", collapseAll: "すべて閉じる",
           cats: {
             all: "すべて", loading: "負荷・水質", biology: "生物処理・F/M/SRT",
@@ -1669,12 +1856,23 @@
           kicker: "🎓 WATERTECH 学习宝典 · 面向学生与工程师 100% 免费",
           title: "污水处理公式手册、25道避坑题与 200 题 4 级模拟考场",
           sub: "完整 12 章核心公式手册、25 道分步精解、200 题 4 级分层题库（基础、运行 1–4 级、工程设计 FE/PE）、60 张离线 SRS 闪卡与 6 款计算器 — 全部免费。",
-          stMods: "章节", stProbs: "避坑精解", stQuiz: "模考题", stCalcs: "计算器",
-          tabs: ["🧭 AI 路线与 60 闪卡", "📘 12章手册", "🧠 25道避坑题", "🎯 200题4级题库", "🧮 6款离线计算器"],
+          stMods: "教材章节", stProbs: "例题精解", stQuiz: "题库习题", stCalcs: "计算器",
+          tabs: ["🧭 AI 路线与 60 闪卡", "📖 10章系统教材", "🧠 25道例题精解", "🎯 分章练习与模考", "🧮 6款离线计算器"],
           vipActive: "⭐ VIP Pro 已激活",
           vipPreview: "🎓 免费学习与PDF · ⚡ VIP Pro",
-          modFreeNote: "🎓 100% 免费开放 — 全部 12/12 章手册、25 道精解及 A4 PDF 打印/保存均可免费使用。",
-          modVipNote: "✅ 全部 12/12 章与 A4 PDF 导出已开放 · VIP Pro 已激活。",
+          modFreeNote: "🎓 100% 免费 — 10 章完整专业教材体系（对标 Metcalf & Eddy 第5版）、25 道精解及 A4 PDF 导出。",
+          modVipNote: "✅ 10 章系统教材与 A4 PDF 导出已开放 · VIP Pro 已激活。",
+          modeChapters: "📚 按章节系统练习（10章）",
+          modeMock: "⏱️ 综合计时模拟考",
+          chAllPill: "全部 10 章",
+          chPracticeBtn: (n) => `▶ 练习本章 (${n} 题 · 易→难)`,
+          chDrillMissedBtn: (n) => `🔁 专练 ${n} 道错题`,
+          chFormulaBtn: "📖 本章公式",
+          chProbsBtn: (n) => `🧠 ${n} 道例题`,
+          chRefLbl: "📖 参考教材:",
+          chOrderHint: "每章习题按 基础概念(1级) → 运行计算(2–3级) → 工程设计(4级) 循序排列。",
+          chNextBtn: (num) => `▶ 继续练习第 ${num} 章 →`,
+          chMasteredLbl: (m, t) => `已掌握 ${m}/${t} 题`,
           expandAll: "全部展开", collapseAll: "全部收起",
           cats: {
             all: "全部", loading: "负荷与化验", biology: "生化与 F/M/SRT",
@@ -1902,6 +2100,30 @@
           .replace(/"/g, "&quot;");
       }
 
+      /* Render engineering subscripts/superscripts cleanly (XSS-safe: always escapes first) */
+      function fmtMath(s) {
+        let h = esc(s);
+        h = h.replace(/\b(NPSH)_(khả dụng|yêu cầu|available|required|a|r)\b/g, '$1<sub class="wt-sub">$2</sub>');
+        h = h.replace(/\b(N)_(hữu cơ|hc)\b/g, '$1<sub class="wt-sub">$2</sub>');
+        h = h.replace(/\b(BOD|COD|TSS|VSS|MLSS|MLVSS|DO|VS|DS|SOR|CoC|P|Q|v|V|A|C|X|H|h|T|t|K|S|Z|Y|R|F|d|s|μ|η|γ|ρ|θ)_([A-Za-z0-9À-ỹ]+)\b/g, '$1<sub class="wt-sub">$2</sub>');
+        h = h.replace(/\^\(([^)]{1,14})\)/g, '<sup class="wt-sup">$1</sup>');
+        h = h.replace(/\^([0-9]+(?:[.,][0-9]+)?)/g, '<sup class="wt-sup">$1</sup>');
+        return h;
+      }
+
+      function getChapters() {
+        return Array.isArray(DATA.chapters) ? DATA.chapters : [];
+      }
+
+      function getChapterById(chId) {
+        return getChapters().find((c) => c.id === chId) || null;
+      }
+
+      function getChLoc(ch) {
+        if (!ch) return { short: "", title: "", ref: "" };
+        return ch[lang] || ch.en || ch.vi || { short: ch.id, title: ch.id, ref: "" };
+      }
+
       /* ── Accessible Tabs + Horizontal Swipe (Modern Web Guidance) ── */
       const tablistEl = document.getElementById("main-tablist");
       const tabs = Array.from(document.querySelectorAll('#main-tablist [role="tab"]'));
@@ -2124,94 +2346,127 @@
         host.addEventListener("touchcancel", () => finish(true), { passive: true });
       })();
 
-      /* ── Render Handbook (Tab 1) ── */
-      function renderFilters(el, current, onPick) {
-        const cats = STR[lang].cats;
+      /* ── Render 10-Chapter Textbook Syllabus & Formula Handbook (Tab 1) ── */
+      function renderChapterFilters(el, current, onPick, countFn) {
+        const s = STR[lang] || STR.en;
+        const chs = getChapters();
         el.innerHTML = "";
-        Object.keys(cats).forEach((k) => {
+        const allBtn = document.createElement("button");
+        allBtn.type = "button";
+        allBtn.className = "pill" + (current === "all" ? " active" : "");
+        allBtn.textContent = s.chAllPill || s.cats.all;
+        allBtn.addEventListener("click", () => onPick("all"));
+        el.appendChild(allBtn);
+
+        chs.forEach((ch) => {
+          const cnt = typeof countFn === "function" ? countFn(ch.id) : null;
+          if (cnt === 0) return;
+          const loc = getChLoc(ch);
           const b = document.createElement("button");
           b.type = "button";
-          b.className = "pill" + (current === k ? " active" : "");
-          b.textContent = cats[k];
-          b.addEventListener("click", () => onPick(k));
+          b.className = "pill" + (current === ch.id ? " active" : "");
+          b.textContent = cnt !== null ? `${loc.short} (${cnt})` : loc.short;
+          b.addEventListener("click", () => onPick(ch.id));
           el.appendChild(b);
         });
       }
 
+      function openChapterDrill(chId, onlyMissed = false) {
+        const mastery = loadExamMastery();
+        const tierRank = { t1: 1, t2: 2, t3: 3, t4: 4 };
+        let pool = DATA.quiz
+          .filter((q) => q.ch === chId)
+          .sort((a, b) => (tierRank[a.tier] || 2) - (tierRank[b.tier] || 2));
+        if (onlyMissed) {
+          const missed = pool.filter((q) => mastery[q.id]?.status === "missed");
+          if (missed.length) pool = missed;
+        }
+        if (!pool.length) return;
+        quizLobbyMode = "chapters";
+        activeChapterDrillId = chId;
+        selectTab(3, false);
+        startQuiz("chapter", pool, chId);
+      }
+
       function renderHandbook() {
-        const s = STR[lang];
+        const s = STR[lang] || STR.en;
         const vip = isVip();
+        const mastery = loadExamMastery();
         document.getElementById("mod-access-note").textContent = vip ? s.modVipNote : s.modFreeNote;
-        renderFilters(document.getElementById("mod-filters"), modFilter, (k) => {
+        renderChapterFilters(document.getElementById("mod-filters"), modFilter, (k) => {
           modFilter = k;
           renderHandbook();
         });
         const grid = document.getElementById("handbook-grid");
         grid.innerHTML = "";
-        DATA.handbook
-          .filter((m) => modFilter === "all" || m.cat === modFilter)
-          .forEach((m) => {
-            const loc = getLoc("handbook", m);
-            const unlocked = true;
-            const hasFullBody = Boolean(loc.formula);
-            const labHref = (m.lab || "").replace(/^\.\.\//, "");
-            const card = document.createElement("article");
-            card.className = "mod-card";
-            card.setAttribute("data-locked", "0");
-            const badge = `<span class="badge badge-free">${s.freeTag}</span>`;
 
-            const maskedPreviewHtml = `
-              <div class="formula-box">████████████████████████████\n██████████████████████</div>
-              <div class="range-line">██████████ · ██████████████ · ██████████</div>
-              <div class="trap-box">${s.trapPrefix}██████████████████████████████████████</div>
-            `;
-            const bodyHtml = hasFullBody
-              ? `
-                <div class="formula-box">${esc(loc.formula)}</div>
-                <div class="range-line">${esc(loc.ranges)}</div>
-                <div class="trap-box">${s.trapPrefix}${esc(loc.trap)}</div>
-                <div class="mod-foot no-print">
-                  <span style="color:var(--muted);">${esc(s.cats[m.cat] || m.cat)}</span>
-                  <a href="${esc(labHref)}" target="_blank" rel="noopener">${esc(loc.labLabel || "")}</a>
+        const chapters = getChapters().filter((ch) => modFilter === "all" || ch.id === modFilter);
+        chapters.forEach((ch) => {
+          const chLoc = getChLoc(ch);
+          const mods = DATA.handbook.filter((m) => m.ch === ch.id);
+          const chQuiz = DATA.quiz.filter((q) => q.ch === ch.id);
+          const chProbs = DATA.problems.filter((p) => p.ch === ch.id);
+          const mastered = chQuiz.filter((q) => mastery[q.id]?.status === "mastered").length;
+          const labHref = ((mods[0] && mods[0].lab) || ch.lab || "").replace(/^\.\.\//, "");
+          const labLabel = (mods[0] && getLoc("handbook", mods[0]).labLabel) || chLoc.labLabel || (lang === "vi" ? "Mở Lab mô phỏng →" : "Open Interactive Lab →");
+
+          let modulesHtml = "";
+          if (mods.length) {
+            modulesHtml = `<div class="ch-module-stack">` + mods.map((m) => {
+              const loc = getLoc("handbook", m);
+              return `
+                <div>
+                  ${mods.length > 1 ? `<div class="ch-submod-title">${fmtMath(loc.title)}</div>` : ""}
+                  <div class="formula-box">${fmtMath(loc.formula)}</div>
+                  <div class="range-line" style="margin-top:6px;">${fmtMath(loc.ranges)}</div>
+                  <div class="trap-box" style="margin-top:6px;">${s.trapPrefix}${fmtMath(loc.trap)}</div>
                 </div>
-              `
-              : `
-                <div class="formula-box" style="color:var(--muted);">${
-                  proLoadError
-                    ? (lang === "vi" ? "⚠️ Không tải được nội dung VIP từ máy chủ. Bấm để thử lại." : "⚠️ Could not load VIP module from server. Tap to retry.")
-                    : (lang === "vi" ? "⏳ Đang tải công thức VIP từ máy chủ..." : "⏳ Loading server-protected VIP formula...")
-                }</div>
-                ${proLoadError ? `<button type="button" class="btn btn-gold" data-retry-pro="1">${lang === "vi" ? "↻ Thử tải lại VIP" : "↻ Retry VIP Sync"}</button>` : ""}
               `;
-            card.innerHTML = `
-              <div class="mod-head">
-                <h2 class="mod-title">${esc(loc.title)}</h2>
-                ${badge}
+            }).join("") + `</div>`;
+          } else if (chLoc.formula) {
+            modulesHtml = `
+              <div class="ch-module-stack">
+                <div class="formula-box">${fmtMath(chLoc.formula)}</div>
+                <div class="range-line">${fmtMath(chLoc.ranges || "")}</div>
+                <div class="trap-box">${s.trapPrefix}${fmtMath(chLoc.trap || "")}</div>
               </div>
-              ${unlocked ? bodyHtml : `
-                <div class="locked-body">
-                  <div class="locked-blur">${maskedPreviewHtml}</div>
-                  <div class="lock-overlay">
-                    <p>🔒 ${esc(s.lockTitle)}</p>
-                    <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;">
-                      <button type="button" class="btn btn-gold" data-open-vip="vip">${esc(s.lockBtn)}</button>
-                      <button type="button" class="btn" data-open-vip="key">${esc(s.lockKeyBtn)}</button>
-                    </div>
-                  </div>
-                </div>
-              `}
             `;
-            card.querySelectorAll("[data-open-vip]").forEach((btn) => {
-              btn.addEventListener("click", () => openVip(btn.getAttribute("data-open-vip")));
-            });
-            card.querySelectorAll("[data-retry-pro]").forEach((btn) => {
-              btn.addEventListener("click", () => ensureProStudyPackLoaded(true));
-            });
-            grid.appendChild(card);
+          }
+
+          const card = document.createElement("article");
+          card.className = "mod-card";
+          card.setAttribute("data-locked", "0");
+          card.innerHTML = `
+            <div class="mod-head">
+              <div>
+                <h2 class="mod-title">${esc(ch.icon || "📘")} ${esc(chLoc.title)}</h2>
+                <div class="ch-ref" style="margin-top:3px;">📖 ${esc(chLoc.ref)}</div>
+              </div>
+              <span class="ch-badge">${esc((s.chMasteredLbl || STR.en.chMasteredLbl)(mastered, chQuiz.length))}</span>
+            </div>
+            <progress class="wt-prog" style="block-size:5px;margin:2px 0 4px;" max="${Math.max(1, chQuiz.length)}" value="${mastered}" aria-label="${esc(chLoc.short)} mastery"></progress>
+            ${modulesHtml}
+            <div class="mod-foot no-print" style="flex-wrap:wrap;gap:8px;padding-top:8px;">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary" style="padding:6px 11px;font-size:12px;" data-drill-ch="${ch.id}">${esc((s.chPracticeBtn || STR.en.chPracticeBtn)(chQuiz.length))}</button>
+                ${chProbs.length ? `<button type="button" class="btn" style="padding:6px 10px;font-size:12px;" data-probs-ch="${ch.id}">${esc((s.chProbsBtn || STR.en.chProbsBtn)(chProbs.length))}</button>` : ""}
+              </div>
+              ${labHref ? `<a href="${esc(labHref)}" target="_blank" rel="noopener">${esc(labLabel)}</a>` : ""}
+            </div>
+          `;
+          const drillBtn = card.querySelector("[data-drill-ch]");
+          if (drillBtn) drillBtn.addEventListener("click", () => openChapterDrill(ch.id, false));
+          const probsBtn = card.querySelector("[data-probs-ch]");
+          if (probsBtn) probsBtn.addEventListener("click", () => {
+            probFilter = ch.id;
+            renderProblems();
+            selectTab(2, false);
           });
+          grid.appendChild(card);
+        });
       }
 
-      /* ── Render 25 Worked Trap Problems (Tab 2 — Native <details> Accordion) ── */
+      /* ── Render 25 Worked Textbook Problems Organized by Chapter (Tab 2) ── */
       function syncToggleAllBtn() {
         const list = document.getElementById("prob-list");
         const items = Array.from(list.querySelectorAll(":scope > details"));
@@ -2236,92 +2491,70 @@
       }, { capture: true });
 
       function renderProblems() {
-        const s = STR[lang];
-        const vip = isVip();
-        renderFilters(document.getElementById("prob-filters"), probFilter, (k) => {
-          probFilter = k;
-          renderProblems();
-        });
+        const s = STR[lang] || STR.en;
+        renderChapterFilters(
+          document.getElementById("prob-filters"),
+          probFilter,
+          (k) => {
+            probFilter = k;
+            renderProblems();
+          },
+          (chId) => DATA.problems.filter((p) => p.ch === chId).length
+        );
         const list = document.getElementById("prob-list");
         list.innerHTML = "";
-        DATA.problems
-          .filter((p) => probFilter === "all" || p.cat === probFilter)
-          .forEach((p, idx) => {
-            const loc = getLoc("problems", p);
-            const probLbl = s.probLbl || (lang === "vi" ? "Đề bài:" : "Problem:");
-            const trapLbl = s.trapLbl || (lang === "vi" ? "⚠️ Bẫy hay mắc:" : "⚠️ Classic Trap:");
-            const unlocked = true;
-            const hasFullSolution = Array.isArray(loc.steps) && loc.steps.length > 0;
-            const det = document.createElement("details");
-            det.className = "prob-item";
-            det.setAttribute("data-locked", "0");
-            if (idx === 0) det.open = true;
+        const chOrder = {};
+        getChapters().forEach((c, i) => { chOrder[c.id] = i; });
+        const sortedProbs = DATA.problems
+          .filter((p) => probFilter === "all" || p.ch === probFilter)
+          .slice()
+          .sort((a, b) => (chOrder[a.ch] ?? 99) - (chOrder[b.ch] ?? 99));
 
-            const badge = `<span class="badge badge-free">${s.freeTag}</span>`;
+        sortedProbs.forEach((p, idx) => {
+          const loc = getLoc("problems", p);
+          const ch = getChapterById(p.ch);
+          const chLoc = getChLoc(ch);
+          const probLbl = s.probLbl || (lang === "vi" ? "Đề bài:" : "Problem:");
+          const trapLbl = s.trapLbl || (lang === "vi" ? "⚠️ Bẫy hay mắc:" : "⚠️ Classic Trap:");
+          const hasFullSolution = Array.isArray(loc.steps) && loc.steps.length > 0;
+          const det = document.createElement("details");
+          det.className = "prob-item";
+          det.setAttribute("data-locked", "0");
+          if (idx === 0) det.open = true;
 
-            const maskedProbHtml = `
-              <div class="trap-box"><strong>${lang === "vi" ? "⚠️ Bẫy hay mắc:" : "⚠️ Classic Trap:"}</strong> ██████████████████████████</div>
-              <ol class="prob-steps"><li>████████████████████████</li><li>██████████████████████</li><li>████████████████████</li></ol>
-              <div class="prob-ans">${esc(s.ansLbl)} ██████████</div>
-            `;
-            const stepsHtml = hasFullSolution ? loc.steps.map((st) => `<li>${esc(st)}</li>`).join("") : "";
-            const innerContent = hasFullSolution
-              ? `
-                <p><strong>${esc(probLbl)}</strong> ${esc(loc.q)}</p>
-                <div class="trap-box"><strong>${esc(trapLbl)}</strong> ${esc(loc.trap)}</div>
-                <div>
-                  <strong>${esc(s.stepTitle)}</strong>
-                  <ol class="prob-steps">${stepsHtml}</ol>
-                </div>
-                <div class="prob-ans">${esc(s.ansLbl)} ${esc(loc.ans)}</div>
-              `
-              : `
-                <p><strong>${esc(probLbl)}</strong> ${esc(loc.q)}</p>
-                <div class="formula-box" style="color:var(--muted);">${
-                  proLoadError
-                    ? (lang === "vi" ? "⚠️ Không tải được lời giải VIP từ máy chủ." : "⚠️ Could not load VIP solution from server.")
-                    : (lang === "vi" ? "⏳ Đang tải lời giải VIP từ máy chủ..." : "⏳ Loading server-protected VIP solution...")
-                }</div>
-                ${proLoadError ? `<button type="button" class="btn btn-gold" data-retry-pro="1">${lang === "vi" ? "↻ Thử tải lại VIP" : "↻ Retry VIP Sync"}</button>` : ""}
-              `;
-
-            det.innerHTML = `
-              <summary>
-                <span class="prob-sum-text">${esc(loc.title)}</span>
-                ${badge}
-              </summary>
-              <div class="prob-body">
-                ${unlocked ? innerContent : `
-                  <p><strong>${lang === "vi" ? "Đề bài:" : "Problem:"}</strong> ${esc(loc.q)}</p>
-                  <div class="locked-body">
-                    <div class="locked-blur">${maskedProbHtml}</div>
-                    <div class="lock-overlay">
-                      <p>🔒 ${esc(s.lockTitle)}</p>
-                      <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;">
-                        <button type="button" class="btn btn-gold" data-open-vip="vip">${esc(s.lockBtn)}</button>
-                        <button type="button" class="btn" data-open-vip="key">${esc(s.lockKeyBtn)}</button>
-                      </div>
-                    </div>
-                  </div>
-                `}
+          const stepsHtml = hasFullSolution ? loc.steps.map((st) => `<li>${fmtMath(st)}</li>`).join("") : "";
+          const innerContent = hasFullSolution
+            ? `
+              ${chLoc.ref ? `<div class="ch-ref" style="margin-bottom:8px;">📖 ${esc(chLoc.title)} · ${esc(chLoc.ref)}</div>` : ""}
+              <p><strong>${esc(probLbl)}</strong> ${fmtMath(loc.q)}</p>
+              <div class="trap-box"><strong>${esc(trapLbl)}</strong> ${fmtMath(loc.trap)}</div>
+              <div>
+                <strong>${esc(s.stepTitle)}</strong>
+                <ol class="prob-steps">${stepsHtml}</ol>
               </div>
-            `;
-            det.querySelectorAll("[data-open-vip]").forEach((btn) => {
-              btn.addEventListener("click", () => openVip(btn.getAttribute("data-open-vip")));
-            });
-            det.querySelectorAll("[data-retry-pro]").forEach((btn) => {
-              btn.addEventListener("click", () => ensureProStudyPackLoaded(true));
-            });
-            list.appendChild(det);
-          });
+              <div class="prob-ans">${esc(s.ansLbl)} ${fmtMath(loc.ans)}</div>
+            `
+            : `<p><strong>${esc(probLbl)}</strong> ${fmtMath(loc.q)}</p>`;
+
+          det.innerHTML = `
+            <summary>
+              <span class="prob-sum-text">${fmtMath(loc.title)}</span>
+              ${ch ? `<span class="ch-badge">${esc(chLoc.short)}</span>` : `<span class="badge badge-free">${s.freeTag}</span>`}
+            </summary>
+            <div class="prob-body">${innerContent}</div>
+          `;
+          list.appendChild(det);
+        });
         syncToggleAllBtn();
       }
 
-      /* ── Render Interactive 120-Question Tiered Exam Simulator (Tab 3) ── */
+      /* ── Render Chapter-Structured Practice & Timed Exam Simulator (Tab 3) ── */
       const MASTERY_KEY = "wt_exam_mastery_v1";
       const TIER_KEYS = ["t1", "t2", "t3", "t4"];
       let selectedTier = "all";
-      let quizState = { active: false, mode: "quick", timed: false, pool: [], idx: 0, answers: [], timerSec: 0, timerId: null, finished: false };
+      let quizLobbyMode = "chapters"; // "chapters" (default textbook order) | "mock" (timed mixed exams)
+      let activeChapterDrillId = null;
+      let quizState = { active: false, mode: "chapter", chapterId: null, timed: false, pool: [], idx: 0, answers: [], timerSec: 0, timerId: null, finished: false };
 
       function loadExamMastery() {
         try {
@@ -2378,7 +2611,7 @@
         return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
       }
 
-      async function startQuiz(mode, customPool = null) {
+      async function startQuiz(mode, customPool = null, chapterId = null) {
         stopQuizTimer();
         const tierPool = getTierPool(selectedTier);
         let pool;
@@ -2398,12 +2631,12 @@
           timed = true;
           timerSec = Math.round(pool.length * 1.2) * 60;
         } else {
-          // complete tier / marathon
           pool = tierPool.slice();
         }
         quizState = {
           active: true,
           mode,
+          chapterId: chapterId || null,
           timed,
           pool,
           idx: 0,
@@ -2464,21 +2697,30 @@
             `;
           }).join("");
 
-          root.innerHTML = `
-            <div class="mastery-panel">
-              <div class="mastery-head">
-                <span>${esc((s.masteryTitle || STR.en.masteryTitle)(masteredAll, totalAll))}</span>
-                <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
-                  ${missedPool.length ? `<button type="button" class="btn btn-gold" id="drill-missed-global" style="padding:5px 10px;font-size:12px;">${esc((s.drillMissedBtn || STR.en.drillMissedBtn)(missedPool.length))}</button>` : ""}
-                  ${masteredAll + missedPool.length > 0 ? `<button type="button" class="btn" id="reset-mastery-btn" style="padding:5px 9px;font-size:11.5px;">${esc(s.resetMasteryBtn || STR.en.resetMasteryBtn)}</button>` : ""}
+          const chaptersHtml = getChapters().map((ch) => {
+            const chLoc = getChLoc(ch);
+            const allInCh = DATA.quiz.filter((q) => q.ch === ch.id);
+            const filtInCh = selectedTier === "all" ? allInCh : allInCh.filter((q) => (q.tier || "t2") === selectedTier);
+            const mCnt = filtInCh.filter((q) => mastery[q.id]?.status === "mastered").length;
+            const missInCh = filtInCh.filter((q) => mastery[q.id]?.status === "missed");
+            return `
+              <div class="chapter-card">
+                <div class="ch-card-head">
+                  <div class="ch-card-title">${esc(ch.icon || "📘")} ${esc(chLoc.title)}</div>
+                  <span class="ch-badge">${mCnt}/${filtInCh.length}</span>
+                </div>
+                <div class="ch-ref">📖 ${esc(chLoc.ref)}</div>
+                <progress class="wt-prog" style="block-size:6px;margin:2px 0;" max="${Math.max(1, filtInCh.length)}" value="${mCnt}" aria-label="${esc(chLoc.short)} mastery"></progress>
+                <div class="ch-card-acts">
+                  <button type="button" class="btn btn-primary" style="padding:7px 12px;font-size:12.5px;" data-start-ch="${ch.id}" ${filtInCh.length === 0 ? "disabled" : ""}>${esc((s.chPracticeBtn || STR.en.chPracticeBtn)(filtInCh.length))}</button>
+                  ${missInCh.length ? `<button type="button" class="btn btn-gold" style="padding:6px 10px;font-size:12px;" data-missed-ch="${ch.id}">${esc((s.chDrillMissedBtn || STR.en.chDrillMissedBtn)(missInCh.length))}</button>` : ""}
+                  <button type="button" class="btn" style="padding:6px 10px;font-size:12px;" data-formula-ch="${ch.id}">${esc(s.chFormulaBtn || STR.en.chFormulaBtn)}</button>
                 </div>
               </div>
-              <progress class="wt-prog" max="${totalAll}" value="${masteredAll}" aria-label="Overall exam bank mastery"></progress>
-              <div class="tier-mini-grid">${tierMiniHtml}</div>
-            </div>
+            `;
+          }).join("");
 
-            <div class="tier-bar" role="group" aria-label="Exam difficulty tiers">${tierPillsHtml}</div>
-
+          const mockHtml = `
             <div class="quiz-lobby">
               <div class="mode-card">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
@@ -2517,16 +2759,72 @@
               </div>
             </div>
           `;
+
+          root.innerHTML = `
+            <div class="mastery-panel">
+              <div class="mastery-head">
+                <span>${esc((s.masteryTitle || STR.en.masteryTitle)(masteredAll, totalAll))}</span>
+                <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
+                  ${missedPool.length ? `<button type="button" class="btn btn-gold" id="drill-missed-global" style="padding:5px 10px;font-size:12px;">${esc((s.drillMissedBtn || STR.en.drillMissedBtn)(missedPool.length))}</button>` : ""}
+                  ${masteredAll + missedPool.length > 0 ? `<button type="button" class="btn" id="reset-mastery-btn" style="padding:5px 9px;font-size:11.5px;">${esc(s.resetMasteryBtn || STR.en.resetMasteryBtn)}</button>` : ""}
+                </div>
+              </div>
+              <progress class="wt-prog" max="${totalAll}" value="${masteredAll}" aria-label="Overall exam bank mastery"></progress>
+              <div class="tier-mini-grid">${tierMiniHtml}</div>
+            </div>
+
+            <div class="quiz-mode-switch" role="group" aria-label="Practice mode">
+              <button type="button" class="quiz-mode-btn" data-lobby-mode="chapters" aria-pressed="${quizLobbyMode === "chapters" ? "true" : "false"}">${esc(s.modeChapters || STR.en.modeChapters)}</button>
+              <button type="button" class="quiz-mode-btn" data-lobby-mode="mock" aria-pressed="${quizLobbyMode === "mock" ? "true" : "false"}">${esc(s.modeMock || STR.en.modeMock)}</button>
+            </div>
+
+            <div class="tier-bar" role="group" aria-label="Exam difficulty tiers">${tierPillsHtml}</div>
+
+            ${quizLobbyMode === "chapters"
+              ? `<p style="font-size:12.5px;color:var(--muted);margin:-4px 0 12px;">${esc(s.chOrderHint || STR.en.chOrderHint)}</p><div class="chapter-grid">${chaptersHtml}</div>`
+              : mockHtml}
+          `;
+
+          root.querySelectorAll("[data-lobby-mode]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              quizLobbyMode = btn.getAttribute("data-lobby-mode") || "chapters";
+              renderQuiz();
+            });
+          });
           root.querySelectorAll("[data-pick-tier]").forEach((btn) => {
             btn.addEventListener("click", () => {
               selectedTier = btn.getAttribute("data-pick-tier") || "all";
               renderQuiz();
             });
           });
-          document.getElementById("start-quick-btn").addEventListener("click", () => startQuiz("quick"));
-          document.getElementById("start-std-btn").addEventListener("click", () => startQuiz("standard"));
-          document.getElementById("start-endur-btn").addEventListener("click", () => startQuiz("endurance"));
-          document.getElementById("start-bank-btn").addEventListener("click", () => startQuiz("bank"));
+          root.querySelectorAll("[data-start-ch]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const chId = btn.getAttribute("data-start-ch");
+              const tierRank = { t1: 1, t2: 2, t3: 3, t4: 4 };
+              let pool = DATA.quiz.filter((q) => q.ch === chId && (selectedTier === "all" || (q.tier || "t2") === selectedTier));
+              pool.sort((a, b) => (tierRank[a.tier] || 2) - (tierRank[b.tier] || 2));
+              if (pool.length) startQuiz("chapter", pool, chId);
+            });
+          });
+          root.querySelectorAll("[data-missed-ch]").forEach((btn) => {
+            btn.addEventListener("click", () => openChapterDrill(btn.getAttribute("data-missed-ch"), true));
+          });
+          root.querySelectorAll("[data-formula-ch]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              modFilter = btn.getAttribute("data-formula-ch") || "all";
+              renderHandbook();
+              selectTab(1, false);
+            });
+          });
+
+          const qBtn = document.getElementById("start-quick-btn");
+          if (qBtn) qBtn.addEventListener("click", () => startQuiz("quick"));
+          const sBtn = document.getElementById("start-std-btn");
+          if (sBtn) sBtn.addEventListener("click", () => startQuiz("standard"));
+          const eBtn = document.getElementById("start-endur-btn");
+          if (eBtn) eBtn.addEventListener("click", () => startQuiz("endurance"));
+          const bBtn = document.getElementById("start-bank-btn");
+          if (bBtn) bBtn.addEventListener("click", () => startQuiz("bank"));
           const dmg = document.getElementById("drill-missed-global");
           if (dmg) dmg.addEventListener("click", () => startQuiz("drill", shuffleCopy(missedPool)));
           const rmb = document.getElementById("reset-mastery-btn");
@@ -2535,6 +2833,7 @@
               if (confirm(s.resetMasteryConfirm || STR.en.resetMasteryConfirm)) {
                 localStorage.removeItem(MASTERY_KEY);
                 renderQuiz();
+                renderHandbook();
               }
             });
           }
@@ -2552,9 +2851,10 @@
             const ok = picked === loc.ans;
             if (ok) correct++;
             else missed.push(item);
-            domStats[item.cat] = domStats[item.cat] || { ok: 0, total: 0 };
-            domStats[item.cat].total++;
-            if (ok) domStats[item.cat].ok++;
+            const key = item.ch || item.cat || "other";
+            domStats[key] = domStats[key] || { ok: 0, total: 0 };
+            domStats[key].total++;
+            if (ok) domStats[key].ok++;
           });
           const total = quizState.pool.length;
           const pct = Math.round((correct / total) * 100);
@@ -2567,19 +2867,31 @@
           const domHtml = Object.keys(domStats).map((k) => {
             const d = domStats[k];
             const dp = Math.round((d.ok / d.total) * 100);
-            return `<div class="domain-box"><strong>${esc(s.cats[k] || k)}</strong><div style="color:${dp >= 70 ? "var(--ok)" : "var(--warn)"};font-weight:800;margin-top:3px;">${d.ok}/${d.total} (${dp}%)</div></div>`;
+            const ch = getChapterById(k);
+            const label = ch ? getChLoc(ch).short : (s.cats[k] || k);
+            return `<div class="domain-box"><strong>${esc(label)}</strong><div style="color:${dp >= 70 ? "var(--ok)" : "var(--warn)"};font-weight:800;margin-top:3px;">${d.ok}/${d.total} (${dp}%)</div></div>`;
           }).join("");
 
           const reviewHtml = missed.map((item) => {
             const loc = getLoc("quiz", item);
+            const ch = getChapterById(item.ch);
+            const chLoc = getChLoc(ch);
             return `
               <div class="quiz-exp" style="margin-top:8px;">
-                <div style="font-weight:700;margin-bottom:4px;">❌ ${esc(loc.q)}</div>
-                <div style="color:var(--ok);font-weight:700;margin-bottom:3px;">✅ ${esc(loc.opts[loc.ans])}</div>
-                <div style="color:var(--muted);">${esc(loc.exp)}</div>
+                <div style="font-weight:700;margin-bottom:4px;">❌ ${fmtMath(loc.q)}</div>
+                <div style="color:var(--ok);font-weight:700;margin-bottom:3px;">✅ ${fmtMath(loc.opts[loc.ans])}</div>
+                <div style="color:var(--muted);">${fmtMath(loc.exp)}</div>
+                ${chLoc.ref ? `<div class="ch-exp-ref">${esc(s.chRefLbl || STR.en.chRefLbl)} ${esc(chLoc.ref)}</div>` : ""}
               </div>
             `;
           }).join("");
+
+          let nextChapter = null;
+          if (quizState.chapterId) {
+            const chs = getChapters();
+            const cIdx = chs.findIndex((c) => c.id === quizState.chapterId);
+            if (cIdx >= 0 && cIdx + 1 < chs.length) nextChapter = chs[cIdx + 1];
+          }
 
           root.innerHTML = `
             <h2 style="font-size:20px;font-weight:900;margin-bottom:6px;">${esc(s.quizResultTitle)}: <span style="color:${pct >= 70 ? "var(--ok)" : "var(--warn)"};">${correct}/${total} (${pct}%)</span></h2>
@@ -2588,21 +2900,27 @@
             <div class="domain-grid">${domHtml}</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;">
               ${missed.length ? `<button type="button" class="btn btn-gold" id="retry-missed-btn">${esc(s.quizRetryMissed(missed.length))}</button>` : ""}
+              ${nextChapter ? `<button type="button" class="btn btn-ok" id="next-chapter-btn">${esc((s.chNextBtn || STR.en.chNextBtn)(nextChapter.num))}</button>` : ""}
               <button type="button" class="btn btn-primary" id="back-lobby-btn">${esc(s.quizBackLobby)}</button>
             </div>
             ${reviewHtml}
           `;
           const rm = document.getElementById("retry-missed-btn");
-          if (rm) rm.addEventListener("click", () => startQuiz("drill", missed));
+          if (rm) rm.addEventListener("click", () => startQuiz("drill", missed, quizState.chapterId));
+          const ncb = document.getElementById("next-chapter-btn");
+          if (ncb && nextChapter) ncb.addEventListener("click", () => openChapterDrill(nextChapter.id, false));
           document.getElementById("back-lobby-btn").addEventListener("click", () => {
             quizState.active = false;
             renderQuiz();
+            renderHandbook();
           });
           return;
         }
 
         const item = quizState.pool[quizState.idx];
         const loc = getLoc("quiz", item);
+        const ch = getChapterById(item.ch);
+        const chLoc = getChLoc(ch);
         const picked = quizState.answers[quizState.idx];
         const currentScore = quizState.pool.reduce((acc, it, idx) => acc + (quizState.answers[idx] === getLoc("quiz", it).ans ? 1 : 0), 0);
         const answeredCount = quizState.idx + (picked !== null ? 1 : 0);
@@ -2613,8 +2931,8 @@
           <div class="quiz-hud">
             <span style="display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap;">
               <span>${esc(s.quizQuestionOf(quizState.idx + 1, quizState.pool.length))}</span>
+              ${ch ? `<span class="ch-badge">${esc(chLoc.short)}</span>` : ""}
               ${qTierTag ? `<span class="tier-badge">${esc(qTierTag)}</span>` : ""}
-              <span style="color:var(--muted);">${esc(s.cats[item.cat] || item.cat)}</span>
             </span>
             <div style="display:flex;gap:12px;align-items:center;">
               <span style="color:var(--ok);">${esc(s.quizScore(currentScore))}</span>
@@ -2623,7 +2941,7 @@
             </div>
           </div>
           <progress class="wt-prog" max="${quizState.pool.length}" value="${answeredCount}" aria-label="Exam progress"></progress>
-          <div class="quiz-q">${esc(loc.q)}</div>
+          <div class="quiz-q">${fmtMath(loc.q)}</div>
           <div class="quiz-opts">
             ${loc.opts.map((opt, oi) => {
               let cls = "opt-btn";
@@ -2631,12 +2949,13 @@
                 if (oi === loc.ans) cls += " correct";
                 else if (oi === picked) cls += " wrong";
               }
-              return `<button type="button" class="${cls}" data-opt="${oi}" ${picked !== null ? "disabled" : ""}><strong>${letters[oi]}.</strong><span>${esc(opt)}</span></button>`;
+              return `<button type="button" class="${cls}" data-opt="${oi}" ${picked !== null ? "disabled" : ""}><strong>${letters[oi]}.</strong><span>${fmtMath(opt)}</span></button>`;
             }).join("")}
           </div>
           ${picked !== null ? `
             <div class="quiz-exp">
-              <strong>${picked === loc.ans ? "✅ " : "❌ "}</strong>${esc(loc.exp)}
+              <strong>${picked === loc.ans ? "✅ " : "❌ "}</strong>${fmtMath(loc.exp)}
+              ${chLoc.ref ? `<div class="ch-exp-ref">${esc(s.chRefLbl || STR.en.chRefLbl)} ${esc(chLoc.ref)}</div>` : ""}
             </div>
             <div style="display:flex;justify-content:flex-end;margin-top:14px;">
               <button type="button" class="btn btn-primary" id="next-q-btn">
@@ -2650,6 +2969,7 @@
           stopQuizTimer();
           quizState.active = false;
           renderQuiz();
+          renderHandbook();
         });
         root.querySelectorAll("[data-opt]").forEach((btn) => {
           btn.addEventListener("click", () => {
@@ -2870,6 +3190,7 @@
       function renderAll() {
         const s = STR[lang] || STR.en;
         const vip = isVip();
+        const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
         document.documentElement.lang = lang;
         document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
         const spSel = document.getElementById("sp-lang-select");
@@ -2878,32 +3199,37 @@
           ensureStudyPackLangLoaded(lang);
         }
 
-        document.getElementById("back-link").textContent = s.back;
-        document.getElementById("btn-1page").textContent = s.mapBtn;
-        document.getElementById("btn-1page").href = `assets/formula_map.html?lang=${lang}`;
-        document.getElementById("btn-print-pdf").textContent = s.printBtn;
+        setTxt("back-link", s.back);
+        const mapBtn = document.getElementById("btn-1page");
+        if (mapBtn) {
+          mapBtn.textContent = s.mapBtn;
+          mapBtn.href = `assets/formula_map.html?lang=${lang}`;
+        }
+        setTxt("btn-print-pdf", s.printBtn);
 
         const pill = document.getElementById("vip-status-pill");
-        pill.textContent = vip ? s.vipActive : s.vipPreview;
-        pill.className = "vip-pill" + (vip ? " active" : "");
+        if (pill) {
+          pill.textContent = vip ? s.vipActive : s.vipPreview;
+          pill.className = "vip-pill" + (vip ? " active" : "");
+        }
 
-        document.getElementById("hero-kicker").textContent = s.kicker;
-        document.getElementById("hero-title").textContent = s.title;
-        document.getElementById("hero-sub").textContent = s.sub;
-        document.getElementById("print-title").textContent = s.title;
-        document.getElementById("st-mods-lbl").textContent = s.stMods;
-        document.getElementById("st-probs-lbl").textContent = s.stProbs;
-        document.getElementById("st-quiz-lbl").textContent = s.stQuiz;
-        document.getElementById("st-calcs-lbl").textContent = s.stCalcs;
+        setTxt("hero-kicker", s.kicker);
+        setTxt("hero-title", s.title);
+        setTxt("hero-sub", s.sub);
+        setTxt("print-title", s.title);
+        setTxt("st-mods-lbl", s.stMods);
+        setTxt("st-probs-lbl", s.stProbs);
+        setTxt("st-quiz-lbl", s.stQuiz);
+        setTxt("st-calcs-lbl", s.stCalcs);
 
         tabs.forEach((t, i) => { t.textContent = s.tabs[i]; });
 
         const banner = document.getElementById("vip-cta-banner");
-        banner.style.display = vip ? "none" : "flex";
-        document.getElementById("cta-title").textContent = s.ctaTitle;
-        document.getElementById("cta-desc").textContent = s.ctaDesc;
-        document.getElementById("cta-buy-btn").textContent = s.ctaBuy;
-        document.getElementById("cta-key-btn").textContent = s.ctaKey;
+        if (banner) banner.style.display = vip ? "none" : "flex";
+        setTxt("cta-title", s.ctaTitle);
+        setTxt("cta-desc", s.ctaDesc);
+        setTxt("cta-buy-btn", s.ctaBuy);
+        setTxt("cta-key-btn", s.ctaKey);
 
         renderHandbook();
         renderProblems();
@@ -2930,10 +3256,14 @@
           renderAll();
         }
       });
-      document.getElementById("vip-status-pill").addEventListener("click", () => openVip(isVip() ? "key" : "vip"));
-      document.getElementById("cta-buy-btn").addEventListener("click", () => openVip("vip"));
-      document.getElementById("cta-key-btn").addEventListener("click", () => openVip("key"));
-      document.getElementById("btn-print-pdf").addEventListener("click", () => {
+      const vipPillEl = document.getElementById("vip-status-pill");
+      if (vipPillEl) vipPillEl.addEventListener("click", () => openVip(isVip() ? "key" : "vip"));
+      const ctaBuyEl = document.getElementById("cta-buy-btn");
+      if (ctaBuyEl) ctaBuyEl.addEventListener("click", () => openVip("vip"));
+      const ctaKeyEl = document.getElementById("cta-key-btn");
+      if (ctaKeyEl) ctaKeyEl.addEventListener("click", () => openVip("key"));
+      const printBtnEl = document.getElementById("btn-print-pdf");
+      if (printBtnEl) printBtnEl.addEventListener("click", () => {
         if (window.WaterTechStudyCoach && typeof window.WaterTechStudyCoach.openPrintPicker === "function") {
           window.WaterTechStudyCoach.openPrintPicker();
           return;

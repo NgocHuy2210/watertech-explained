@@ -1819,7 +1819,7 @@
       const code = OFFLINE_DECK_COPY[lang] ? lang : "en";
       if (["es", "ja", "zh", "ar"].includes(code) && !(window.WT_SP_I18N_CACHE && window.WT_SP_I18N_CACHE[code])) {
         try {
-          const r = await fetch(`assets/i18n/study_pack_${code}.json?v=2`);
+          const r = await fetch(`assets/i18n/study_pack_${code}.json?v=3`);
           if (r.ok) {
             const d = await r.json();
             if (d && d.handbook && d.quiz) {
