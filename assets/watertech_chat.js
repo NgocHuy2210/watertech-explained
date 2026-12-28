@@ -695,13 +695,96 @@
       color: #fff;
     }
     .wt-form {
-      padding: 12px 14px;
+      padding: 10px 12px;
       background: #0a1829;
       border-top: 1px solid #1a3550;
       display: flex;
-      gap: 8px;
+      gap: 6px;
       align-items: center;
     }
+    .wt-photo-btn {
+      background: var(--bg, #050d17);
+      border: 1px solid var(--border, #1a3550);
+      color: var(--fg, #eaf4fc);
+      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+      position: relative;
+      transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+    }
+    .wt-photo-btn:hover { border-color: var(--primary, #38bdf8); color: var(--primary, #38bdf8); }
+    .wt-photo-btn.has-photos { border-color: #10b981; background: rgba(16, 185, 129, 0.16); color: #10b981; }
+    .wt-photo-badge {
+      position: absolute; top: -4px; right: -4px; min-width: 17px; height: 17px; padding: 0 4px;
+      border-radius: 999px; background: #10b981; color: #fff; font-size: 10px; font-weight: 800;
+      display: none; align-items: center; justify-content: center; line-height: 1;
+    }
+    .wt-photo-btn.has-photos .wt-photo-badge { display: inline-flex; }
+    .wt-photo-tray {
+      display: none; flex-direction: column; gap: 6px; padding: 8px 12px;
+      background: var(--bg-elev, #081526); border-top: 1px solid var(--border, #1a3550);
+    }
+    .wt-photo-tray.open { display: flex; }
+    .wt-pt-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; font-weight: 700; color: var(--muted, #8fb1cc); }
+    .wt-pt-clear { background: none; border: 0; color: #f87171; font-size: 11.5px; font-weight: 700; cursor: pointer; padding: 2px 6px; }
+    .wt-pt-strip { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px; }
+    .wt-pt-thumb { position: relative; flex: 0 0 54px; height: 54px; border-radius: 9px; overflow: hidden; border: 1.5px solid rgba(56, 189, 248, 0.45); background: #0f172a; }
+    .wt-pt-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .wt-pt-del { position: absolute; top: 1px; right: 1px; width: 18px; height: 18px; border: 0; border-radius: 50%; background: rgba(220,38,38,0.92); color: #fff; font-size: 11px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; line-height: 1; }
+    .wt-pt-add { flex: 0 0 54px; height: 54px; border-radius: 9px; border: 1.5px dashed #38bdf8; background: transparent; color: #38bdf8; font-size: 16px; font-weight: 800; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .wt-pt-add small { font-size: 9.5px; }
+    .wt-tr-card { display: flex; flex-direction: column; gap: 8px; font-size: 12.8px; line-height: 1.5; }
+    .wt-tr-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+    .wt-tr-pill { font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 999px; }
+    .wt-tr-pill.need_more_info { background: rgba(245,158,11,0.18); color: #f59e0b; border: 1px solid rgba(245,158,11,0.45); }
+    .wt-tr-pill.concluded { background: rgba(16,185,129,0.18); color: #10b981; border: 1px solid rgba(16,185,129,0.45); }
+    .wt-tr-pill.non_wastewater { background: rgba(239,68,68,0.18); color: #f87171; border: 1px solid rgba(239,68,68,0.45); }
+    .wt-tr-conf { font-size: 11.5px; opacity: 0.85; }
+    .wt-tr-title { font-size: 14px; font-weight: 800; }
+    .wt-tr-sec { border-top: 1px solid rgba(148,163,184,0.22); padding-top: 7px; }
+    .wt-tr-sh { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; color: #38bdf8; margin-bottom: 5px; }
+    .wt-tr-ul { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 3px; }
+    .wt-tr-hyp { margin-bottom: 7px; }
+    .wt-tr-hlbl { display: flex; justify-content: space-between; gap: 8px; font-size: 12.2px; font-weight: 700; margin-bottom: 3px; }
+    .wt-tr-bar { height: 7px; border-radius: 999px; background: rgba(148,163,184,0.24); overflow: hidden; }
+    .wt-tr-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #0ea5e9, #10b981); }
+    .wt-tr-fill.sub { background: #64748b; }
+    .wt-tr-cue { font-size: 11.5px; margin-top: 2px; }
+    .wt-tr-cue.ok { color: #34d399; }
+    .wt-tr-cue.miss { color: #fbbf24; }
+    .wt-tr-ask { padding: 9px 10px; border-radius: 10px; background: rgba(2,132,199,0.12); border: 1px solid rgba(56,189,248,0.42); display: flex; flex-direction: column; gap: 8px; }
+    .wt-tr-q { display: flex; flex-direction: column; gap: 5px; }
+    .wt-tr-qtxt { font-size: 12.2px; font-weight: 700; }
+    .wt-tr-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .wt-tr-qchip { min-height: 32px; padding: 5px 9px; border-radius: 999px; border: 1px solid rgba(148,163,184,0.4); background: rgba(15,23,42,0.55); color: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer; text-align: left; }
+    .wt-tr-qchip.active { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    .wt-tr-extra { width: 100%; min-width: 0; padding: 6px 9px; border-radius: 8px; border: 1px solid rgba(148,163,184,0.4); background: rgba(15,23,42,0.5); color: inherit; font-size: 12px; }
+    .wt-tr-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+    .wt-tr-btn { min-height: 34px; padding: 6px 11px; border-radius: 9px; border: 1px solid transparent; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .wt-tr-btn.pri { background: #0284c7; color: #fff; }
+    .wt-tr-btn.sec { background: rgba(148,163,184,0.18); border-color: rgba(148,163,184,0.4); color: inherit; }
+    .wt-tr-btn.gold { background: #d97706; color: #fff; }
+    .wt-tr-warn { padding: 7px 9px; border-radius: 9px; background: rgba(220,38,38,0.14); border: 1px solid rgba(239,68,68,0.45); margin-top: 5px; }
+    .wt-user-photos { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+    .wt-user-photos img { width: 52px; height: 52px; object-fit: cover; border-radius: 7px; border: 1px solid rgba(255,255,255,0.28); }
+    html[data-wt-mode="light"] .wt-tr-sh { color: #0369a1; }
+    html[data-wt-mode="light"] .wt-tr-ask { background: #f0f9ff; border-color: #7dd3fc; }
+    html[data-wt-mode="light"] .wt-tr-qchip { background: #fff; color: #0f172a; border-color: #cbd5e1; }
+    html[data-wt-mode="light"] .wt-tr-qchip.active { background: #0284c7; border-color: #0284c7; color: #fff; }
+    html[data-wt-mode="light"] .wt-tr-extra { background: #fff; color: #0f172a; border-color: #cbd5e1; }
+    html[data-wt-mode="light"] .wt-tr-cue.ok { color: #047857; }
+    html[data-wt-mode="light"] .wt-tr-cue.miss { color: #b45309; }
+    html[data-wt-mode="light"] .wt-tr-pill.need_more_info { background: #fffbeb; color: #b45309; border-color: #fcd34d; }
+    html[data-wt-mode="light"] .wt-tr-pill.concluded { background: #ecfdf5; color: #047857; border-color: #6ee7b7; }
+    html[data-wt-mode="light"] .wt-tr-warn { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
+    html[data-wt-mode="light"] .wt-photo-tray { background: #f8fafc; border-top-color: #e2e8f0; }
+    html[data-wt-mode="light"] .wt-pt-head { color: #475569; }
     .wt-mic {
       background: var(--bg, #050d17);
       border: 1px solid var(--border, #1a3550);
@@ -2764,7 +2847,10 @@
         <button class="wt-hf-stop" id="wt-hf-stop" type="button">Stop</button>
       </div>
       <div class="wt-voice-bar" id="wt-voice-bar"></div>
+      <div class="wt-photo-tray" id="wt-photo-tray" aria-live="polite"></div>
+      <input type="file" id="wt-photo-input" accept="image/*" multiple hidden />
       <form class="wt-form" id="wt-form">
+        <button class="wt-photo-btn" id="wt-photo-btn" type="button" title="AI Field Doctor: attach 1–6 plant photos" aria-label="Attach 1 to 6 field photos for AI diagnosis">📷<span class="wt-photo-badge" id="wt-photo-badge">0</span></button>
         <button class="wt-mic" id="wt-mic-btn" type="button" title="Ask by voice (Whisper AI)" aria-label="Ask by voice">🎙️</button>
         <input class="wt-input" id="wt-input" type="text" placeholder="Ask about SVI, 8.34, MBBR, DAF, UASB..." autocomplete="off" maxlength="400" />
         <button class="wt-send" id="wt-send" type="submit">Ask</button>
@@ -2808,6 +2894,10 @@
     const startersBox = drawer.querySelector("#wt-starters");
     const form = drawer.querySelector("#wt-form");
     const input = drawer.querySelector("#wt-input");
+    const photoBtn = drawer.querySelector("#wt-photo-btn");
+    const photoBadge = drawer.querySelector("#wt-photo-badge");
+    const photoInput = drawer.querySelector("#wt-photo-input");
+    const photoTray = drawer.querySelector("#wt-photo-tray");
     const micBtn = drawer.querySelector("#wt-mic-btn");
     const ttsBtn = drawer.querySelector("#wt-tts-btn");
     const hfBtn = drawer.querySelector("#wt-hf-btn");
@@ -3258,6 +3348,7 @@
       activeSessionId = "s_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6);
       activeSessionMode = forcedMode || (isOnBuilderPage() ? "builder" : "general");
       builderGuardDismissed = false;
+      if (typeof resetChatPhotoCase === "function") resetChatPhotoCase();
       msgBox.innerHTML = "";
       msgBox.appendChild(welcomeDiv);
       const ui = window.WaterTechI18n ? window.WaterTechI18n.getUI() : null;
@@ -3392,6 +3483,22 @@
       }
       if (!qs || !qs.length) return;
       startersBox.innerHTML = "";
+      const photoChipLbl = {
+        vi: "🩺 Chẩn đoán sự cố từ ảnh (1–6 ảnh)",
+        en: "🩺 Diagnose plant photos (1–6 photos)",
+        es: "🩺 Diagnosticar fotos de planta (1–6 fotos)",
+        ja: "🩺 現場写真からAI診断（1〜6枚）",
+        zh: "🩺 上传现场照片AI会诊（1–6张）",
+        ar: "🩺 تشخيص أعطال المحطة بالصور (1–6 صور)",
+      };
+      const phChip = document.createElement("button");
+      phChip.type = "button";
+      phChip.className = "wt-chip";
+      phChip.textContent = photoChipLbl[lang] || photoChipLbl.en;
+      phChip.addEventListener("click", () => {
+        if (photoInput) photoInput.click();
+      });
+      startersBox.appendChild(phChip);
       qs.forEach((q) => {
         const btn = document.createElement("button");
         btn.type = "button";
@@ -4584,10 +4691,411 @@
 
     syncActiveLabUI();
 
+    /* ── Multi-Photo Clinical Field Doctor (1–6 photos · 2-round multi-criteria triage) ── */
+    let chatPendingPhotos = [];
+    let chatActiveCase = null; // { photos: [...], symptom: "", history: [], lastResult: null }
+
+    const TRIAGE_UI_COPY = {
+      vi: {
+        tray: (n) => `🩺 Hồ sơ ảnh hiện trường (${n}/6) — bấm Gửi để Bác sĩ AI hội chẩn`,
+        clear: "Xóa ảnh",
+        add: "Thêm",
+        thinking: (n) => `🩺 Bác sĩ AI đang phân tích đa tiêu chí ${n} ảnh hiện trường...`,
+        offline: "⚠️ Bác sĩ ảnh AI cần kết nối mạng. Khi offline trên App Android, hãy dùng mục Công cụ Hiện trường → AI Ảnh Offline hoặc Thước SV30!",
+        pillNeed: (r, m) => `🩺 Hội chẩn · Vòng ${r}/${m}`,
+        pillDone: "✅ Đã chốt chẩn đoán",
+        pillNon: "🚫 Ảnh ngoài phạm vi XLNT",
+        conf: "Tin cậy",
+        photosLbl: "ảnh",
+        obsH: "👁️ Quan sát thực chứng từng ảnh",
+        hypH: "⚖️ Chẩn đoán phân biệt đa tiêu chí",
+        askH: "🩺 Bác sĩ hỏi thêm để phân tách đúng bệnh (chạm chọn nhanh):",
+        extraPh: "Số đo thêm nếu có (SV30 mL/L, DO, pH, RAS, mùi...)",
+        reqH: "📷 Ảnh chụp bổ sung gợi ý (tùy chọn):",
+        addMore: "📷 Thêm ảnh vào ca này",
+        sendRefine: "🩺 Gửi trả lời & Hội chẩn tiếp",
+        concludeNow: "✅ Chốt ngay với ảnh hiện có",
+        rxPrelim: "💊 Hướng dẫn an toàn tạm thời (0–24h)",
+        rxFinal: "💊 Phác đồ xử lý vận hành",
+        immH: "⚡ Làm ngay (0–24h):",
+        avoidH: "⛔ Tuyệt đối tránh:",
+        stabH: "🔧 Ổn định (3–14 ngày):",
+        verH: "✅ Kiểm chứng sau 24–48h:",
+        photoBtnTitle: "Bác sĩ ảnh AI: đính kèm 1–6 ảnh hiện trường",
+      },
+      en: {
+        tray: (n) => `🩺 Field photo case (${n}/6) — press Ask for Multi-Criteria AI Doctor`,
+        clear: "Clear",
+        add: "Add",
+        thinking: (n) => `🩺 AI Field Doctor is evaluating ${n} field photo(s)...`,
+        offline: "⚠️ Online AI Field Doctor requires internet. Offline on Android App, use Field Toolkit → Offline AI or SV30 Ruler!",
+        pillNeed: (r, m) => `🩺 Triage · Round ${r}/${m}`,
+        pillDone: "✅ Clinical Conclusion",
+        pillNon: "🚫 Non-Wastewater Photo",
+        conf: "Confidence",
+        photosLbl: "photo(s)",
+        obsH: "👁️ Visual Evidence by Photo",
+        hypH: "⚖️ Multi-Criteria Differential Diagnosis",
+        askH: "🩺 Targeted Questions to Confirm Root Cause (tap to select):",
+        extraPh: "Optional meter readings (SV30 mL/L, DO, pH, RAS, odor...)",
+        reqH: "📷 Suggested Extra Photo (optional):",
+        addMore: "📷 Add Photo to Case",
+        sendRefine: "🩺 Send Answers & Refine",
+        concludeNow: "✅ Conclude with Current Photos",
+        rxPrelim: "💊 Safe Preliminary Guidance (0–24h)",
+        rxFinal: "💊 Actionable Treatment Plan",
+        immH: "⚡ Immediate (0–24h):",
+        avoidH: "⛔ Do NOT Do:",
+        stabH: "🔧 Stabilize (3–14 days):",
+        verH: "✅ Verify in 24–48h:",
+        photoBtnTitle: "AI Field Doctor: attach 1–6 plant photos",
+      },
+    };
+    function getTriageCopy() {
+      const l = window.WaterTechI18n ? window.WaterTechI18n.getLang() : (localStorage.getItem("wt_lang") || "en");
+      return l === "vi" ? TRIAGE_UI_COPY.vi : TRIAGE_UI_COPY.en;
+    }
+    function escHtmlSimple(s) {
+      return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function compressChatPhoto(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const rawUrl = String(reader.result || "");
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 960;
+            let w = img.naturalWidth || img.width || 800;
+            let h = img.naturalHeight || img.height || 600;
+            if (Math.max(w, h) > maxDim) {
+              const sc = maxDim / Math.max(w, h);
+              w = Math.max(1, Math.round(w * sc));
+              h = Math.max(1, Math.round(h * sc));
+            }
+            const c = document.createElement("canvas");
+            c.width = w; c.height = h;
+            c.getContext("2d").drawImage(img, 0, 0, w, h);
+            let outUrl = rawUrl;
+            try { outUrl = c.toDataURL("image/jpeg", 0.78); } catch (_) {}
+            resolve({ id: "cp_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), label: (file.name || "Photo").replace(/\.[^.]+$/, "").slice(0, 40), dataUrl: outUrl });
+          };
+          img.onerror = () => resolve(null);
+          img.src = rawUrl;
+        };
+        reader.onerror = () => resolve(null);
+        reader.readAsDataURL(file);
+      });
+    }
+    function resetChatPhotoCase() {
+      chatPendingPhotos = [];
+      chatActiveCase = null;
+      renderChatPhotoTray();
+    }
+    function renderChatPhotoTray() {
+      if (!photoTray || !photoBtn || !photoBadge) return;
+      const cp = getTriageCopy();
+      photoBtn.title = cp.photoBtnTitle;
+      const n = chatPendingPhotos.length;
+      photoBadge.textContent = String(n);
+      photoBtn.classList.toggle("has-photos", n > 0);
+      if (!n) {
+        photoTray.classList.remove("open");
+        photoTray.innerHTML = "";
+        return;
+      }
+      photoTray.classList.add("open");
+      photoTray.innerHTML = `
+        <div class="wt-pt-head">
+          <span>${escHtmlSimple(cp.tray(n))}</span>
+          <button type="button" class="wt-pt-clear" id="wt-pt-clear">${escHtmlSimple(cp.clear)}</button>
+        </div>
+        <div class="wt-pt-strip">
+          ${chatPendingPhotos.map((p, idx) => `
+            <div class="wt-pt-thumb">
+              <img src="${p.dataUrl}" alt="Photo ${idx + 1}" />
+              <button type="button" class="wt-pt-del" data-cp-del="${idx}" aria-label="Remove photo ${idx + 1}">×</button>
+            </div>`).join("")}
+          ${n < 6 ? `<button type="button" class="wt-pt-add" id="wt-pt-add" aria-label="Add photo">＋<small>${escHtmlSimple(cp.add)}</small></button>` : ""}
+        </div>
+      `;
+      const clr = photoTray.querySelector("#wt-pt-clear");
+      if (clr) clr.addEventListener("click", () => { chatPendingPhotos = []; renderChatPhotoTray(); });
+      const addB = photoTray.querySelector("#wt-pt-add");
+      if (addB && photoInput) addB.addEventListener("click", () => photoInput.click());
+      photoTray.querySelectorAll("[data-cp-del]").forEach((b) => {
+        b.addEventListener("click", () => {
+          const i = parseInt(b.getAttribute("data-cp-del"), 10);
+          if (isFinite(i) && i >= 0 && i < chatPendingPhotos.length) {
+            chatPendingPhotos.splice(i, 1);
+            renderChatPhotoTray();
+          }
+        });
+      });
+    }
+    if (photoBtn && photoInput) {
+      photoBtn.addEventListener("click", () => {
+        if (!isSending) photoInput.click();
+      });
+      photoInput.addEventListener("change", async () => {
+        const capLeft = Math.max(0, 6 - chatPendingPhotos.length);
+        const files = Array.from(photoInput.files || []).slice(0, capLeft);
+        photoInput.value = "";
+        for (const f of files) {
+          const item = await compressChatPhoto(f);
+          if (item) chatPendingPhotos.push(item);
+        }
+        renderChatPhotoTray();
+        if (chatPendingPhotos.length) input.focus();
+      });
+    }
+
+    function renderChatTriageCard(targetDiv, tr, caseRef) {
+      const cp = getTriageCopy();
+      const st = tr.status || "concluded";
+      const pillTxt = st === "non_wastewater" ? cp.pillNon : (st === "need_more_info" ? cp.pillNeed(tr.round || 1, tr.max_rounds || 2) : cp.pillDone);
+      const selectedMap = {};
+
+      function paint() {
+        let html = `<div class="wt-tr-card" aria-live="polite">
+          <div class="wt-tr-top">
+            <span class="wt-tr-pill ${escHtmlSimple(st)}">${escHtmlSimple(pillTxt)}</span>
+            <span class="wt-tr-conf">${escHtmlSimple(cp.conf)}: <b>${Number(tr.confidence_pct) || 0}%</b> · ${tr.photo_count || 1} ${escHtmlSimple(cp.photosLbl)}</span>
+          </div>
+          <div class="wt-tr-title">${escHtmlSimple(tr.case_title || "")}</div>`;
+
+        if (tr.photo_observations && tr.photo_observations.length) {
+          html += `<div class="wt-tr-sec"><div class="wt-tr-sh">${escHtmlSimple(cp.obsH)}</div><ul class="wt-tr-ul">` +
+            tr.photo_observations.map((p) => `<li><b>#${p.photo_index}${p.scene ? ` (${escHtmlSimple(p.scene)})` : ""}:</b> ${escHtmlSimple(p.findings)}</li>`).join("") +
+            `</ul></div>`;
+        }
+        if (tr.hypotheses && tr.hypotheses.length) {
+          html += `<div class="wt-tr-sec"><div class="wt-tr-sh">${escHtmlSimple(cp.hypH)}</div>` +
+            tr.hypotheses.map((h, i) => {
+              const pct = Math.max(1, Math.min(100, Number(h.likelihood_pct) || 30));
+              return `<div class="wt-tr-hyp">
+                <div class="wt-tr-hlbl"><span>#${i + 1} ${escHtmlSimple(h.name)}</span><span>${pct}%</span></div>
+                <div class="wt-tr-bar"><div class="wt-tr-fill ${i === 0 ? "" : "sub"}" style="width:${pct}%"></div></div>
+                ${h.supporting && h.supporting.length ? `<div class="wt-tr-cue ok">✓ ${escHtmlSimple(h.supporting.join(" · "))}</div>` : ""}
+                ${h.missing_or_against && h.missing_or_against.length ? `<div class="wt-tr-cue miss">? ${escHtmlSimple(h.missing_or_against.join(" · "))}</div>` : ""}
+              </div>`;
+            }).join("") + `</div>`;
+        }
+
+        if (st === "need_more_info") {
+          html += `<div class="wt-tr-ask"><div class="wt-tr-sh">${escHtmlSimple(cp.askH)}</div>`;
+          (tr.triage_questions || []).forEach((q) => {
+            html += `<div class="wt-tr-q"><div class="wt-tr-qtxt">${escHtmlSimple(q.question)}</div><div class="wt-tr-chips">` +
+              (q.quick_options || []).map((opt) => {
+                const act = selectedMap[q.id] === opt;
+                return `<button type="button" class="wt-tr-qchip${act ? " active" : ""}" aria-pressed="${act ? "true" : "false"}" data-qid="${escHtmlSimple(q.id)}" data-opt="${escHtmlSimple(opt)}">${escHtmlSimple(opt)}</button>`;
+              }).join("") + `</div></div>`;
+          });
+          html += `<input type="text" class="wt-tr-extra" placeholder="${escHtmlSimple(cp.extraPh)}" />`;
+          if (tr.requested_photos && tr.requested_photos.length) {
+            html += `<div style="font-size:11.8px;"><b>${escHtmlSimple(cp.reqH)}</b><ul class="wt-tr-ul">${tr.requested_photos.map((rp) => `<li>${escHtmlSimple(rp)}</li>`).join("")}</ul></div>`;
+          }
+          html += `<div class="wt-tr-acts">
+            <button type="button" class="wt-tr-btn pri" data-tr-act="refine">${escHtmlSimple(cp.sendRefine)}</button>
+            ${caseRef.photos.length < 6 ? `<button type="button" class="wt-tr-btn sec" data-tr-act="addphoto">${escHtmlSimple(cp.addMore)} (${caseRef.photos.length}/6)</button>` : ""}
+            <button type="button" class="wt-tr-btn gold" data-tr-act="conclude">${escHtmlSimple(cp.concludeNow)}</button>
+          </div></div>`;
+        }
+
+        const rx = tr.prescription || {};
+        if ((rx.immediate_0_24h && rx.immediate_0_24h.length) || (rx.do_not_do && rx.do_not_do.length) || (rx.stabilize_3_14d && rx.stabilize_3_14d.length)) {
+          html += `<div class="wt-tr-sec"><div class="wt-tr-sh">${escHtmlSimple(st === "need_more_info" ? cp.rxPrelim : cp.rxFinal)}</div>`;
+          if (rx.immediate_0_24h && rx.immediate_0_24h.length) {
+            html += `<div style="font-weight:700;font-size:12px;margin-bottom:3px;">${escHtmlSimple(cp.immH)}</div><ul class="wt-tr-ul">${rx.immediate_0_24h.map((s) => `<li>${escHtmlSimple(s)}</li>`).join("")}</ul>`;
+          }
+          if (rx.do_not_do && rx.do_not_do.length) {
+            html += `<div class="wt-tr-warn"><b>${escHtmlSimple(cp.avoidH)}</b><ul class="wt-tr-ul">${rx.do_not_do.map((s) => `<li>${escHtmlSimple(s)}</li>`).join("")}</ul></div>`;
+          }
+          if (rx.stabilize_3_14d && rx.stabilize_3_14d.length) {
+            html += `<div style="font-weight:700;font-size:12px;margin:6px 0 3px;">${escHtmlSimple(cp.stabH)}</div><ul class="wt-tr-ul">${rx.stabilize_3_14d.map((s) => `<li>${escHtmlSimple(s)}</li>`).join("")}</ul>`;
+          }
+          if (rx.verify_after_24h && rx.verify_after_24h.length) {
+            html += `<div style="font-weight:700;font-size:12px;margin:6px 0 3px;">${escHtmlSimple(cp.verH)}</div><ul class="wt-tr-ul">${rx.verify_after_24h.map((s) => `<li>${escHtmlSimple(s)}</li>`).join("")}</ul>`;
+          }
+          if (rx.safety_and_standards) {
+            html += `<div style="font-size:11.5px;opacity:.88;margin-top:5px;">🛡️ ${escHtmlSimple(rx.safety_and_standards)}</div>`;
+          }
+          html += `</div>`;
+        }
+        if (tr.scope_note) {
+          html += `<div style="font-size:11.5px;opacity:.82;font-style:italic;">ℹ️ ${escHtmlSimple(tr.scope_note)}</div>`;
+        }
+        html += `</div>`;
+        targetDiv.innerHTML = html;
+
+        const extraEl = targetDiv.querySelector(".wt-tr-extra");
+        targetDiv.querySelectorAll(".wt-tr-qchip").forEach((b) => {
+          b.addEventListener("click", () => {
+            const qid = b.getAttribute("data-qid");
+            const opt = b.getAttribute("data-opt");
+            selectedMap[qid] = selectedMap[qid] === opt ? "" : opt;
+            b.classList.toggle("active", selectedMap[qid] === opt);
+            b.setAttribute("aria-pressed", selectedMap[qid] === opt ? "true" : "false");
+          });
+        });
+        const addBtn = targetDiv.querySelector('[data-tr-act="addphoto"]');
+        if (addBtn && photoInput) {
+          addBtn.addEventListener("click", () => photoInput.click());
+        }
+        const refBtn = targetDiv.querySelector('[data-tr-act="refine"]');
+        if (refBtn) {
+          refBtn.addEventListener("click", () => {
+            const answers = [];
+            (tr.triage_questions || []).forEach((q) => {
+              if (selectedMap[q.id]) answers.push(`${q.question} => ${selectedMap[q.id]}`);
+            });
+            const extraNote = extraEl ? extraEl.value.trim() : "";
+            runChatPhotoTriage({ isFollowUp: true, forceConclude: false, answers, extraNote, caseRef });
+          });
+        }
+        const concBtn = targetDiv.querySelector('[data-tr-act="conclude"]');
+        if (concBtn) {
+          concBtn.addEventListener("click", () => {
+            const answers = [];
+            (tr.triage_questions || []).forEach((q) => {
+              if (selectedMap[q.id]) answers.push(`${q.question} => ${selectedMap[q.id]}`);
+            });
+            const extraNote = extraEl ? extraEl.value.trim() : "";
+            runChatPhotoTriage({ isFollowUp: true, forceConclude: true, answers, extraNote, caseRef });
+          });
+        }
+        targetDiv.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      paint();
+    }
+
+    async function runChatPhotoTriage({ isFollowUp = false, forceConclude = false, symptomText = "", answers = [], extraNote = "", caseRef = null } = {}) {
+      if (isSending) return;
+      const cp = getTriageCopy();
+      const uiLang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : (localStorage.getItem("wt_lang") || "en");
+
+      let active = isFollowUp && caseRef ? caseRef : null;
+      if (!active) {
+        active = {
+          photos: chatPendingPhotos.slice(0, 6),
+          symptom: symptomText || "",
+          history: [],
+          lastResult: null,
+        };
+        chatPendingPhotos = [];
+        renderChatPhotoTray();
+      } else if (chatPendingPhotos.length) {
+        const merged = active.photos.concat(chatPendingPhotos).slice(0, 6);
+        active.photos = merged;
+        chatPendingPhotos = [];
+        renderChatPhotoTray();
+      }
+      if (!active.photos.length) return;
+      chatActiveCase = active;
+
+      // Render user bubble with attached thumbnails / follow-up answers
+      const userDiv = document.createElement("div");
+      userDiv.className = "wt-msg wt-user";
+      let uHtml = "";
+      if (!isFollowUp || active.photos.length > (active.lastResult ? active.lastResult.photo_count : 0)) {
+        uHtml += `<div class="wt-user-photos">${active.photos.map((p, i) => `<img src="${p.dataUrl}" alt="Photo ${i + 1}" />`).join("")}</div>`;
+      }
+      const userSummary = isFollowUp
+        ? (forceConclude
+          ? `${cp.concludeNow}${answers.length ? " · " + answers.join(" | ") : ""}${extraNote ? " · " + extraNote : ""}`
+          : ([...answers, extraNote].filter(Boolean).join(" | ") || `📸 ${active.photos.length} ${cp.photosLbl}`))
+        : (active.symptom || `🩺 ${active.photos.length} ${cp.photosLbl}`);
+      uHtml += `<div>${escHtmlSimple(userSummary)}</div>`;
+      userDiv.innerHTML = uHtml;
+      msgBox.appendChild(userDiv);
+      startersBox.style.display = "none";
+      msgBox.scrollTop = msgBox.scrollHeight;
+
+      if (!DEFAULT_ENDPOINT || !isNetworkUsable()) {
+        appendMsg("bot", cp.offline);
+        return;
+      }
+
+      isSending = true;
+      sendBtn.disabled = true;
+      syncVoiceButtons();
+      const thinking = appendMsg("bot", cp.thinking(active.photos.length));
+
+      const nextHist = active.history.slice();
+      if (isFollowUp && active.lastResult) {
+        nextHist.push({
+          round: active.lastResult.round || (nextHist.length + 1),
+          ai_summary: `${active.lastResult.case_title || ""} — ${(active.lastResult.hypotheses || []).map((h) => `${h.name} (${h.likelihood_pct}%)`).join("; ")}`,
+          user_answers: answers,
+          user_note: extraNote,
+        });
+      }
+
+      const proKey = (localStorage.getItem("wt_pro_key") || "").trim();
+      let deviceId = (localStorage.getItem("wt_device_id") || "").trim();
+      if (!deviceId || deviceId.length < 8) {
+        deviceId = typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : "dev_" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+        localStorage.setItem("wt_device_id", deviceId);
+      }
+
+      try {
+        const res = await fetch(DEFAULT_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "field_vision_triage",
+            images: active.photos.map((p, idx) => ({ id: p.id, label: p.label || `Photo #${idx + 1}`, mime_type: "image/jpeg", data_base64: p.dataUrl })),
+            category: "auto",
+            symptom: active.symptom,
+            history: nextHist,
+            force_conclude: forceConclude,
+            pro_key: proKey || undefined,
+            device_id: deviceId,
+            lang: uiLang,
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data && data.ok) {
+          active.history = nextHist;
+          active.lastResult = data;
+          renderChatTriageCard(thinking, data, active);
+          history.push({ role: "user", text: `[Field Photos ×${active.photos.length}] ${userSummary}` });
+          history.push({ role: "assistant", text: data.summary_markdown || data.case_title || "" });
+          saveActiveVipSession(false);
+        } else {
+          thinking.innerHTML = renderRichText(`⚠️ ${data.error || `HTTP ${res.status}`}`);
+        }
+      } catch (err) {
+        thinking.innerHTML = renderRichText(cp.offline);
+      } finally {
+        isSending = false;
+        sendBtn.disabled = false;
+        syncVoiceButtons();
+        if (thinking && thinking.querySelector(".wt-tr-card")) {
+          thinking.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          msgBox.scrollTop = msgBox.scrollHeight;
+        }
+      }
+    }
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const q = input.value.trim();
-      if (!q || isSending) return;
+      if (isSending) return;
+      if (chatPendingPhotos.length > 0) {
+        input.value = "";
+        const joinOngoing = Boolean(chatActiveCase && chatActiveCase.lastResult && chatActiveCase.lastResult.status === "need_more_info");
+        await runChatPhotoTriage({
+          isFollowUp: joinOngoing,
+          forceConclude: false,
+          symptomText: q,
+          extraNote: joinOngoing ? q : "",
+          caseRef: joinOngoing ? chatActiveCase : null,
+        });
+        return;
+      }
+      if (!q) return;
       input.value = "";
       appendMsg("user", q);
       startersBox.style.display = "none";
@@ -4803,7 +5311,11 @@
         isSending = false;
         sendBtn.disabled = false;
         syncVoiceButtons();
-        msgBox.scrollTop = msgBox.scrollHeight;
+        if (thinking && thinking.querySelector(".wt-tr-card")) {
+          thinking.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          msgBox.scrollTop = msgBox.scrollHeight;
+        }
       }
     });
 

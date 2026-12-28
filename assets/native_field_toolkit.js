@@ -29,6 +29,12 @@
     gpsStatus: "",
     rawPhotoUrl: "",
     stampedPhotoUrl: "",
+    photos: [],
+    activePhotoIdx: 0,
+    triageResult: null,
+    triageHistory: [],
+    triageAnswers: {},
+    triageExtraNote: "",
     diagnosis: "",
     diagnosisProvider: "",
     diagnosisBusy: false,
@@ -389,11 +395,76 @@
       .replace(/\n/g, "<br>");
   }
 
-  async function runAiVisionDiagnosis() {
-    if (!state.stampedPhotoUrl || state.diagnosisBusy) return;
+  function compressPhotoForTriage(dataUrl, cb) {
+    var img = new Image();
+    img.onload = function () {
+      var maxDim = 960;
+      var w = img.naturalWidth || img.width || 800;
+      var h = img.naturalHeight || img.height || 600;
+      if (Math.max(w, h) > maxDim) {
+        var r = maxDim / Math.max(w, h);
+        w = Math.max(1, Math.round(w * r));
+        h = Math.max(1, Math.round(h * r));
+      }
+      var c = document.createElement("canvas");
+      c.width = w;
+      c.height = h;
+      c.getContext("2d").drawImage(img, 0, 0, w, h);
+      try {
+        cb(c.toDataURL("image/jpeg", 0.78));
+      } catch (_) {
+        cb(dataUrl);
+      }
+    };
+    img.onerror = function () { cb(dataUrl); };
+    img.src = dataUrl;
+  }
+
+  function syncActivePhotoState() {
+    if (!state.photos.length) {
+      state.activePhotoIdx = 0;
+      state.rawPhotoUrl = "";
+      state.stampedPhotoUrl = "";
+      return;
+    }
+    if (state.activePhotoIdx >= state.photos.length) state.activePhotoIdx = state.photos.length - 1;
+    if (state.activePhotoIdx < 0) state.activePhotoIdx = 0;
+    var cur = state.photos[state.activePhotoIdx];
+    state.rawPhotoUrl = cur.rawUrl || "";
+    state.stampedPhotoUrl = cur.stampedUrl || cur.rawUrl || "";
+  }
+
+  function resetTriageSession(clearPhotos) {
+    state.triageResult = null;
+    state.triageHistory = [];
+    state.triageAnswers = {};
+    state.triageExtraNote = "";
+    state.diagnosis = "";
+    state.diagnosisProvider = "";
+    state.offlineVisionLast = null;
+    if (clearPhotos) {
+      state.photos = [];
+      state.activePhotoIdx = 0;
+      syncActivePhotoState();
+    }
+  }
+
+  async function runAiVisionDiagnosis(opts) {
+    var forceConclude = Boolean(opts && opts.forceConclude);
+    var isFollowUp = Boolean(opts && opts.isFollowUp);
+    if (!state.photos.length && !state.stampedPhotoUrl) return;
+    if (state.diagnosisBusy) return;
     var vi = isVi();
     state.diagnosisBusy = true;
-    state.diagnosis = vi ? "⏳ Đang gửi ảnh hiện trường cho AI Vision phân tích..." : "⏳ Analyzing field photo with AI Vision...";
+    if (!isFollowUp) {
+      state.triageHistory = [];
+      state.triageAnswers = {};
+      state.triageExtraNote = "";
+      state.triageResult = null;
+    }
+    state.diagnosis = vi
+      ? ("🩺 Bác sĩ AI đang hội chẩn " + Math.max(1, state.photos.length) + " ảnh theo ma trận đa tiêu chí...")
+      : ("🩺 AI Field Doctor is analyzing " + Math.max(1, state.photos.length) + " photo(s) across multi-criteria checks...");
     state.diagnosisProvider = "";
     renderCameraDiagnosis();
     haptic("tick");
@@ -412,6 +483,7 @@
         return;
       }
       state.diagnosisBusy = false;
+      state.triageResult = null;
       state.diagnosis = buildOfflineFieldFallback(state.category, vi);
       state.diagnosisProvider = "offline_handbook";
       renderCameraDiagnosis();
@@ -437,37 +509,73 @@
         if (devId) headers["X-Device-Id"] = devId;
       } catch (_) {}
 
+      // If follow-up round, snapshot prior AI summary + operator chip answers into triageHistory
+      var nextHistory = state.triageHistory.slice();
+      if (isFollowUp && state.triageResult) {
+        var ansList = [];
+        var qs = state.triageResult.triage_questions || [];
+        for (var qi = 0; qi < qs.length; qi++) {
+          var qObj = qs[qi];
+          var chosen = state.triageAnswers[qObj.id];
+          if (chosen) ansList.push(qObj.question + " => " + chosen);
+        }
+        nextHistory.push({
+          round: state.triageResult.round || (nextHistory.length + 1),
+          ai_summary: (state.triageResult.case_title || "") + " — " + (state.triageResult.hypotheses || []).map(function (h) { return h.name + " (" + h.likelihood_pct + "%)"; }).join("; "),
+          user_answers: ansList,
+          user_note: (state.triageExtraNote || "").trim()
+        });
+      }
+
+      var imagesPayload = (state.photos.length ? state.photos : [{ uploadB64: state.stampedPhotoUrl, label: getCategoryLabel(state.category, vi) }])
+        .slice(0, 6)
+        .map(function (p, i) {
+          return {
+            id: p.id || ("p" + (i + 1)),
+            label: p.label || (getCategoryLabel(state.category, vi) + " #" + (i + 1)),
+            mime_type: "image/jpeg",
+            data_base64: p.uploadB64 || p.stampedUrl || p.rawUrl
+          };
+        });
+
       var res = await fetch(API_URL, {
         method: "POST",
         headers: headers,
         body: JSON.stringify({
-          action: "field_vision",
+          action: "field_vision_triage",
           pro_key: proKey || undefined,
           device_id: devId || undefined,
-          image_base64: state.stampedPhotoUrl,
-          mime_type: "image/jpeg",
+          images: imagesPayload,
           category: state.category,
           plant_name: state.plantName,
-          note: state.note,
+          symptom: state.note,
           sensor_summary: getSensorSummaryText(),
+          history: nextHistory,
+          force_conclude: forceConclude,
           lang: getLangCode()
         })
       });
       var data = await res.json().catch(function () { return {}; });
-      if (res.ok && data && data.ok && data.diagnosis) {
+      if (res.ok && data && data.ok) {
         state.offlineVisionLast = null;
-        state.diagnosis = data.diagnosis;
-        state.diagnosisProvider = (data.provider || "gemini_vision") +
+        state.triageHistory = nextHistory;
+        state.triageResult = data;
+        state.triageAnswers = {};
+        state.triageExtraNote = "";
+        state.diagnosis = data.summary_markdown || data.case_title || "";
+        state.diagnosisProvider = (vi ? "Bác sĩ AI Đa tiêu chí" : "Multi-Criteria AI Doctor") +
           (typeof data.remaining === "number" ? (" · " + (vi ? "Còn " : "Left: ") + data.remaining + (vi ? " lượt/ngày" : "/day")) : "");
         haptic("ok");
       } else {
         state.offlineVisionLast = null;
+        state.triageResult = null;
         state.diagnosis = "⚠️ " + (data.error || ("HTTP " + res.status)) + "\n\n" + buildOfflineFieldFallback(state.category, vi);
         state.diagnosisProvider = "fallback";
         haptic("warn");
       }
     } catch (e) {
       state.offlineVisionLast = null;
+      state.triageResult = null;
       state.diagnosis = buildOfflineFieldFallback(state.category, vi);
       state.diagnosisProvider = "offline_fallback";
     } finally {
@@ -779,13 +887,158 @@
   function renderCameraDiagnosis() {
     var box = document.getElementById("wt-ft-diag-box");
     if (!box) return;
-    if (!state.diagnosis) {
+    box.setAttribute("aria-live", "polite");
+    if (!state.diagnosis && !state.triageResult) {
       box.style.display = "none";
       return;
     }
     var vi = isVi();
     box.style.display = "block";
-    var badge = state.diagnosisProvider ? ('<div class="wt-ft-diag-meta">🤖 ' + esc(state.diagnosisProvider) + '</div>') : "";
+    var badge = state.diagnosisProvider ? ('<div class="wt-ft-diag-meta">🩺 ' + esc(state.diagnosisProvider) + '</div>') : "";
+
+    // Rich Interactive Multi-Photo Clinical Triage Doctor View
+    if (state.triageResult && !state.diagnosisBusy) {
+      var tr = state.triageResult;
+      var st = tr.status || "concluded";
+      var stBadge = st === "non_wastewater"
+        ? (vi ? "🚫 Ảnh ngoài phạm vi XLNT" : "🚫 Non-Wastewater Photo")
+        : (st === "need_more_info"
+          ? (vi ? ("🩺 Đang hội chẩn · Vòng " + (tr.round || 1) + "/" + (tr.max_rounds || 2)) : ("🩺 Triage Round " + (tr.round || 1) + "/" + (tr.max_rounds || 2)))
+          : (vi ? "✅ Chẩn đoán chốt (Đa tiêu chí)" : "✅ Clinical Conclusion"));
+      var confPct = Math.max(0, Math.min(100, Number(tr.confidence_pct) || 0));
+
+      var html = badge +
+        '<div class="wt-ft-tr-head">' +
+          '<span class="wt-ft-tr-pill ' + esc(st) + '">' + esc(stBadge) + '</span>' +
+          '<span class="wt-ft-tr-conf">' + (vi ? "Tin cậy: " : "Confidence: ") + '<b>' + confPct + '%</b> · ' + (tr.photo_count || 1) + ' ' + (vi ? "ảnh" : "photo(s)") + '</span>' +
+        '</div>' +
+        '<div class="wt-ft-tr-title">' + esc(tr.case_title || "") + '</div>';
+
+      if (tr.photo_observations && tr.photo_observations.length) {
+        html += '<div class="wt-ft-tr-sec"><div class="wt-ft-tr-sec-h">👁️ ' + (vi ? "Quan sát thực chứng từ ảnh" : "Visual Evidence") + '</div><ul class="wt-ft-tr-list">' +
+          tr.photo_observations.map(function (p) {
+            return '<li><b>' + (vi ? "Ảnh " : "Photo ") + p.photo_index + (p.scene ? (" (" + esc(p.scene) + ")") : "") + ':</b> ' + esc(p.findings) + '</li>';
+          }).join("") + '</ul></div>';
+      }
+
+      if (tr.hypotheses && tr.hypotheses.length) {
+        html += '<div class="wt-ft-tr-sec"><div class="wt-ft-tr-sec-h">⚖️ ' + (vi ? "Chẩn đoán phân biệt đa tiêu chí" : "Differential Diagnosis") + '</div>' +
+          tr.hypotheses.map(function (h, i) {
+            var pct = Math.max(1, Math.min(100, Number(h.likelihood_pct) || 30));
+            return '<div class="wt-ft-hyp">' +
+              '<div class="wt-ft-ov-lbl"><span>#' + (i + 1) + ' ' + esc(h.name) + '</span><b>' + pct + '%</b></div>' +
+              '<div class="wt-ft-ov-track"><div class="wt-ft-ov-fill ' + (i === 0 ? "ok" : "sub") + '" style="width:' + pct + '%;"></div></div>' +
+              (h.supporting && h.supporting.length ? '<div class="wt-ft-hyp-sub ok">✓ ' + esc(h.supporting.join(" · ")) + '</div>' : '') +
+              (h.missing_or_against && h.missing_or_against.length ? '<div class="wt-ft-hyp-sub miss">? ' + esc(h.missing_or_against.join(" · ")) + '</div>' : '') +
+            '</div>';
+          }).join("") + '</div>';
+      }
+
+      if (st === "need_more_info") {
+        html += '<div class="wt-ft-tr-ask">' +
+          '<div class="wt-ft-tr-sec-h">🩺 ' + (vi ? "Bác sĩ hỏi thêm để chốt đúng nguyên nhân (chạm chọn nhanh):" : "Targeted Questions to Confirm Root Cause (tap to answer):") + '</div>';
+        (tr.triage_questions || []).forEach(function (q) {
+          var sel = state.triageAnswers[q.id] || "";
+          html += '<div class="wt-ft-qblock">' +
+            '<div class="wt-ft-qtxt">' + esc(q.question) + '</div>' +
+            '<div class="wt-ft-qchips">' +
+              (q.quick_options || []).map(function (opt) {
+                var active = sel === opt;
+                return '<button type="button" class="wt-ft-qchip' + (active ? " active" : "") + '" aria-pressed="' + (active ? "true" : "false") + '" data-qid="' + esc(q.id) + '" data-qopt="' + esc(opt) + '">' + esc(opt) + '</button>';
+              }).join("") +
+            '</div>' +
+          '</div>';
+        });
+
+        html += '<div class="wt-ft-qextra">' +
+          '<label for="wt-ft-tr-extra">' + (vi ? "Số đo thêm nếu có (SV30 mL/L, DO, pH, mùi, RAS...):" : "Optional extra meter readings (SV30 mL/L, DO, pH, RAS...):") + '</label>' +
+          '<input type="text" id="wt-ft-tr-extra" value="' + esc(state.triageExtraNote) + '" placeholder="' + (vi ? "VD: SV30 30p = 280 mL/L, DO = 2.5 mg/L..." : "e.g. SV30 30m = 280 mL/L, DO = 2.5 mg/L...") + '" />' +
+        '</div>';
+
+        if (tr.requested_photos && tr.requested_photos.length) {
+          html += '<div class="wt-ft-req-photos">' +
+            '<div><b>📷 ' + (vi ? "Ảnh chụp thêm gợi ý (nếu tiện):" : "Suggested Extra Photo (optional):") + '</b></div>' +
+            '<ul>' + tr.requested_photos.map(function (rp) { return '<li>' + esc(rp) + '</li>'; }).join("") + '</ul>' +
+            (state.photos.length < 6
+              ? '<div class="wt-ft-btn-row cols-2" style="margin-top:6px;">' +
+                  '<button type="button" class="wt-ft-mini-btn" id="wt-ft-tr-addcam">📷 ' + (vi ? "Chụp bổ sung" : "Add Photo") + ' (' + state.photos.length + '/6)</button>' +
+                  '<button type="button" class="wt-ft-mini-btn" id="wt-ft-tr-addgal">🖼️ ' + (vi ? "Thêm từ thư viện" : "From Gallery") + '</button>' +
+                '</div>'
+              : '') +
+          '</div>';
+        }
+
+        html += '<div class="wt-ft-btn-row cols-2" style="margin-top:10px;">' +
+          '<button type="button" class="wt-ft-btn primary" id="wt-ft-tr-submit">🩺 ' + (vi ? "Gửi & Hội chẩn tiếp" : "Send & Refine") + '</button>' +
+          '<button type="button" class="wt-ft-btn gold" id="wt-ft-tr-conclude">✅ ' + (vi ? "Chốt với ảnh hiện có" : "Conclude Now") + '</button>' +
+        '</div></div>';
+      }
+
+      var rx = tr.prescription || {};
+      if ((rx.immediate_0_24h && rx.immediate_0_24h.length) || (rx.do_not_do && rx.do_not_do.length) || (rx.stabilize_3_14d && rx.stabilize_3_14d.length)) {
+        html += '<div class="wt-ft-tr-sec"><div class="wt-ft-tr-sec-h">💊 ' +
+          (st === "need_more_info" ? (vi ? "Hướng dẫn an toàn tạm thời (0–24h)" : "Safe Preliminary Guidance (0–24h)") : (vi ? "Phác đồ xử lý vận hành" : "Actionable Treatment Plan")) + '</div>';
+        if (rx.immediate_0_24h && rx.immediate_0_24h.length) {
+          html += '<div class="wt-ft-rx-lbl">⚡ ' + (vi ? "Làm ngay (0–24h):" : "Immediate (0–24h):") + '</div><ul class="wt-ft-tr-list">' +
+            rx.immediate_0_24h.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join("") + '</ul>';
+        }
+        if (rx.do_not_do && rx.do_not_do.length) {
+          html += '<div class="wt-ft-rx-warn"><b>⛔ ' + (vi ? "Tuyệt đối tránh:" : "Do NOT Do:") + '</b><ul>' +
+            rx.do_not_do.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join("") + '</ul></div>';
+        }
+        if (rx.stabilize_3_14d && rx.stabilize_3_14d.length) {
+          html += '<div class="wt-ft-rx-lbl">🔧 ' + (vi ? "Ổn định dài hạn (3–14 ngày):" : "Stabilize (3–14 days):") + '</div><ul class="wt-ft-tr-list">' +
+            rx.stabilize_3_14d.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join("") + '</ul>';
+        }
+        if (rx.verify_after_24h && rx.verify_after_24h.length) {
+          html += '<div class="wt-ft-rx-lbl">✅ ' + (vi ? "Kiểm chứng sau 24–48h:" : "Verify in 24–48h:") + '</div><ul class="wt-ft-tr-list">' +
+            rx.verify_after_24h.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join("") + '</ul>';
+        }
+        if (rx.safety_and_standards) {
+          html += '<div class="wt-ft-footnote" style="margin-top:6px;">🛡️ ' + esc(rx.safety_and_standards) + '</div>';
+        }
+        html += '</div>';
+      }
+
+      if (tr.scope_note) {
+        html += '<div class="wt-ft-footnote" style="margin-top:8px;font-style:italic;">ℹ️ ' + esc(tr.scope_note) + '</div>';
+      }
+
+      box.innerHTML = html;
+
+      box.querySelectorAll(".wt-ft-qchip").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var qid = btn.getAttribute("data-qid");
+          var opt = btn.getAttribute("data-qopt");
+          state.triageAnswers[qid] = (state.triageAnswers[qid] === opt) ? "" : opt;
+          haptic("tick");
+          renderCameraDiagnosis();
+        });
+      });
+      var exInp = box.querySelector("#wt-ft-tr-extra");
+      if (exInp) {
+        exInp.addEventListener("input", function () { state.triageExtraNote = exInp.value; });
+      }
+      var addCam = box.querySelector("#wt-ft-tr-addcam");
+      if (addCam) addCam.addEventListener("click", function () {
+        var b = document.getElementById("wt-ft-btn-cam");
+        if (b) b.click();
+      });
+      var addGal = box.querySelector("#wt-ft-tr-addgal");
+      if (addGal) addGal.addEventListener("click", function () {
+        var b = document.getElementById("wt-ft-btn-gal");
+        if (b) b.click();
+      });
+      var subBtn = box.querySelector("#wt-ft-tr-submit");
+      if (subBtn) subBtn.addEventListener("click", function () {
+        runAiVisionDiagnosis({ isFollowUp: true, forceConclude: false });
+      });
+      var concBtn = box.querySelector("#wt-ft-tr-conclude");
+      if (concBtn) concBtn.addEventListener("click", function () {
+        runAiVisionDiagnosis({ isFollowUp: true, forceConclude: true });
+      });
+      return;
+    }
 
     var probsHtml = "";
     if (state.offlineVisionLast && Array.isArray(state.offlineVisionLast.probabilities)) {
@@ -807,8 +1060,8 @@
     var gateCtaHtml = "";
     if (state.offlineVisionLast && !state.offlineVisionLast.passed_gate) {
       gateCtaHtml = '<div style="margin-top:8px;">' +
-        '<button type="button" class="wt-ft-btn gold" id="wt-ft-gate-online" style="width:100%;">🤖 ' +
-          (vi ? "Phân tích sâu bằng AI Online (Gemini Vision)" : "Analyze Deeply with Online AI (Gemini Vision)") +
+        '<button type="button" class="wt-ft-btn gold" id="wt-ft-gate-online" style="width:100%;">🩺 ' +
+          (vi ? "Hội chẩn sâu bằng Bác sĩ AI Online" : "Run Deep Multi-Criteria Online Doctor") +
         '</button>' +
       '</div>';
     }
@@ -1661,11 +1914,36 @@
   });
 
   function handleIncomingRawPhoto(dataUrl) {
-    state.rawPhotoUrl = dataUrl;
-    state.diagnosis = "";
-    state.diagnosisProvider = "";
-    state.offlineVisionLast = null;
-    state.caliperOpen = (state.category === "sv30");
+    var vi = isVi();
+    if (state.photos.length >= 6) {
+      showToast(vi ? "⚠️ Tối đa 6 ảnh cho mỗi ca hội chẩn." : "⚠️ Maximum 6 photos per diagnostic case.");
+      return;
+    }
+    var keepOngoingTriage = Boolean(state.triageResult && state.triageResult.status === "need_more_info");
+    if (!keepOngoingTriage) {
+      state.diagnosis = "";
+      state.diagnosisProvider = "";
+      state.triageResult = null;
+      state.triageHistory = [];
+      state.triageAnswers = {};
+      state.offlineVisionLast = null;
+    }
+    state.caliperOpen = (state.category === "sv30" && state.photos.length === 0);
+    var catLbl = getCategoryLabel(state.category, vi).replace(/[^\w\sÀ-ỹ()./\-:+]/g, "").trim();
+    var entry = {
+      id: "ph_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+      rawUrl: dataUrl,
+      stampedUrl: dataUrl,
+      uploadB64: dataUrl,
+      label: catLbl
+    };
+    state.photos.push(entry);
+    state.activePhotoIdx = state.photos.length - 1;
+    syncActivePhotoState();
+
+    compressPhotoForTriage(dataUrl, function (compressed) {
+      entry.uploadB64 = compressed;
+    });
     stampPhotoDataUrl(
       dataUrl,
       {
@@ -1677,7 +1955,8 @@
         timestamp: formatTimestamp(new Date())
       },
       function (stamped) {
-        state.stampedPhotoUrl = stamped;
+        entry.stampedUrl = stamped;
+        syncActivePhotoState();
         haptic("ok");
         if (state.open && state.tab === "camera") renderTabBody();
       }
@@ -1705,7 +1984,7 @@
         '<div class="wt-ft-body" id="wt-ft-body"></div>' +
       '</div>' +
       '<input type="file" id="wt-ft-file-cam" accept="image/*" capture="environment" style="display:none" />' +
-      '<input type="file" id="wt-ft-file-gal" accept="image/*" style="display:none" />';
+      '<input type="file" id="wt-ft-file-gal" accept="image/*" multiple style="display:none" />';
 
     el.addEventListener("click", function (e) {
       if (e.target === el) closeToolkit();
@@ -1752,14 +2031,15 @@
       var inp = el.querySelector("#" + id);
       if (!inp) return;
       inp.addEventListener("change", function () {
-        var f = inp.files && inp.files[0];
+        var files = Array.prototype.slice.call(inp.files || [], 0, Math.max(0, 6 - state.photos.length));
         inp.value = "";
-        if (!f) return;
-        var reader = new FileReader();
-        reader.onload = function () {
-          if (typeof reader.result === "string") handleIncomingRawPhoto(reader.result);
-        };
-        reader.readAsDataURL(f);
+        files.forEach(function (f) {
+          var reader = new FileReader();
+          reader.onload = function () {
+            if (typeof reader.result === "string") handleIncomingRawPhoto(reader.result);
+          };
+          reader.readAsDataURL(f);
+        });
       });
     }
     wireFileInput("wt-ft-file-cam");
@@ -1841,6 +2121,25 @@
 
       (state.stampedPhotoUrl
         ? '<div class="wt-ft-card">' +
+            '<div class="wt-ft-tray-head">' +
+              '<span class="wt-ft-sub">📸 ' + (vi ? ("Hồ sơ ca bệnh (" + state.photos.length + "/6 ảnh)") : ("Diagnostic Case (" + state.photos.length + "/6 photos)")) + '</span>' +
+              '<button type="button" class="wt-ft-mini-btn danger" id="wt-ft-new-case">↺ ' + (vi ? "Ca mới" : "New Case") + '</button>' +
+            '</div>' +
+            '<div class="wt-ft-tray-strip">' +
+              state.photos.map(function (ph, idx) {
+                var act = idx === state.activePhotoIdx;
+                return '<div class="wt-ft-tray-item' + (act ? " active" : "") + '">' +
+                  '<button type="button" class="wt-ft-tray-sel" data-ph-idx="' + idx + '" aria-label="' + (vi ? ("Xem ảnh " + (idx + 1)) : ("View photo " + (idx + 1))) + '">' +
+                    '<img src="' + ph.stampedUrl + '" alt="Photo ' + (idx + 1) + '" />' +
+                    '<span class="wt-ft-tray-num">#' + (idx + 1) + '</span>' +
+                  '</button>' +
+                  '<button type="button" class="wt-ft-tray-del" data-ph-del="' + idx + '" aria-label="' + (vi ? ("Xóa ảnh " + (idx + 1)) : ("Remove photo " + (idx + 1))) + '">×</button>' +
+                '</div>';
+              }).join("") +
+              (state.photos.length < 6
+                ? '<button type="button" class="wt-ft-tray-add" id="wt-ft-tray-add">＋<small>' + (vi ? "Thêm" : "Add") + '</small></button>'
+                : '') +
+            '</div>' +
             (state.caliperOpen
               ? '<div class="wt-ft-caliper-wrap" id="wt-ft-caliper-wrap">' +
                   '<img id="wt-ft-caliper-img" class="wt-ft-photo" src="' + (state.rawPhotoUrl || state.stampedPhotoUrl) + '" alt="SV30 Caliper" />' +
@@ -1858,9 +2157,9 @@
                 '</div>'
               : '<img id="wt-ft-photo-preview" class="wt-ft-photo" src="' + state.stampedPhotoUrl + '" alt="Stamped Field Photo" />') +
             '<div class="wt-ft-btn-row cols-3" style="margin-top:10px;">' +
-              '<button type="button" class="wt-ft-btn offline" id="wt-ft-btn-offline">⚡ ' + (vi ? "AI Ảnh Offline" : "Offline AI") + '</button>' +
-              '<button type="button" class="wt-ft-btn secondary" id="wt-ft-btn-caliper">📏 ' + (state.caliperOpen ? (vi ? "Ẩn thước SV30" : "Hide Ruler") : (vi ? "Thước SV30" : "SV30 Ruler")) + '</button>' +
-              '<button type="button" class="wt-ft-btn gold" id="wt-ft-btn-ai">🤖 ' + (vi ? "AI Online" : "Online AI") + '</button>' +
+              '<button type="button" class="wt-ft-btn gold" id="wt-ft-btn-ai">🩺 ' + (vi ? ("Bác sĩ AI (" + state.photos.length + " ảnh)") : ("AI Doctor (" + state.photos.length + ")")) + '</button>' +
+              '<button type="button" class="wt-ft-btn offline" id="wt-ft-btn-offline">⚡ ' + (vi ? "AI Offline" : "Offline AI") + '</button>' +
+              '<button type="button" class="wt-ft-btn secondary" id="wt-ft-btn-caliper">📏 ' + (state.caliperOpen ? (vi ? "Ẩn thước" : "Hide Ruler") : (vi ? "Thước SV30" : "SV30 Ruler")) + '</button>' +
               '<button type="button" class="wt-ft-btn primary" id="wt-ft-btn-pdf">📄 ' + (vi ? "Xuất PDF" : "Export PDF") + '</button>' +
               '<button type="button" class="wt-ft-btn secondary" id="wt-ft-btn-save">💾 ' + (vi ? "Lưu Log" : "Save Log") + '</button>' +
               '<button type="button" class="wt-ft-btn secondary" id="wt-ft-btn-shareimg">📤 ' + (vi ? "Gửi ảnh" : "Share JPG") + '</button>' +
@@ -1869,8 +2168,8 @@
           '</div>'
         : '<div class="wt-ft-empty">' +
             (vi
-              ? "📸 Chụp trực tiếp ống đong <b>SV30</b>, <b>bọt bể hiếu khí</b>, <b>tủ MCC / máy thổi khí</b> hoặc <b>mặt bằng</b>.<br>Ảnh tự động đóng dấu <b>GPS + Ngày giờ + Tên trạm</b>, chẩn đoán bằng <b>AI Vision</b> và xuất ngay <b>Biên bản PDF A4</b> gửi Zalo/Email!"
-              : "📸 Capture <b>SV30 jar</b>, <b>basin foam</b>, <b>MCC / blower</b>, or <b>site survey</b>.<br>Photos auto-stamp <b>GPS + Timestamp + Site</b>, run <b>AI Vision Diagnosis</b>, and export an <b>A4 PDF Report</b> to Share Sheet!") +
+              ? "🩺 Chụp hoặc chọn <b>1–6 ảnh sự cố</b> (bọt/váng bể lắng, bình SV30, màng MBR/RO, cống, thiết bị...).<br><b>Bác sĩ AI</b> sẽ phân tích đa tiêu chí, hỏi thêm đúng 2–3 câu chốt bệnh (chọn nhanh bằng nút) rồi xuất <b>Biên bản PDF A4</b>!"
+              : "🩺 Capture or pick <b>1–6 field photos</b> (basin foam/scum, SV30 jar, MBR/RO membrane, sewer, equipment...).<br><b>AI Field Doctor</b> runs multi-criteria differential triage, asks 2–3 targeted questions, and exports an <b>A4 PDF Report</b>!") +
           '</div>');
 
     renderCameraDiagnosis();
@@ -1998,7 +2297,39 @@
     }
 
     var aiBtn = body.querySelector("#wt-ft-btn-ai");
-    if (aiBtn) aiBtn.addEventListener("click", runAiVisionDiagnosis);
+    if (aiBtn) aiBtn.addEventListener("click", function () { runAiVisionDiagnosis({ isFollowUp: false, forceConclude: false }); });
+
+    var newCaseBtn = body.querySelector("#wt-ft-new-case");
+    if (newCaseBtn) newCaseBtn.addEventListener("click", function () {
+      resetTriageSession(true);
+      haptic("tick");
+      renderCameraTab(body);
+    });
+    body.querySelectorAll("[data-ph-idx]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.activePhotoIdx = parseInt(b.getAttribute("data-ph-idx"), 10) || 0;
+        syncActivePhotoState();
+        haptic("tick");
+        renderCameraTab(body);
+      });
+    });
+    body.querySelectorAll("[data-ph-del]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var idx = parseInt(b.getAttribute("data-ph-del"), 10);
+        if (isFinite(idx) && idx >= 0 && idx < state.photos.length) {
+          state.photos.splice(idx, 1);
+          syncActivePhotoState();
+          if (!state.photos.length) resetTriageSession(false);
+          haptic("tick");
+          renderCameraTab(body);
+        }
+      });
+    });
+    var trayAdd = body.querySelector("#wt-ft-tray-add");
+    if (trayAdd) trayAdd.addEventListener("click", function () {
+      var gal = body.querySelector("#wt-ft-btn-gal");
+      if (gal) gal.click();
+    });
 
     var saveBtn = body.querySelector("#wt-ft-btn-save");
     if (saveBtn) saveBtn.addEventListener("click", saveCurrentLogToVault);
