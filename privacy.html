@@ -63,7 +63,7 @@
     <h2>4. Data Retention &amp; Deletion (Self-Service)</h2>
     <ul>
       <li><strong>Local Device Data:</strong> You can permanently erase all locally stored field logs, VIP keys, Hardware Keystore credentials, and study progress at any time in one tap via <strong>App Settings &rarr; Hardware Security &amp; Privacy &rarr; Erase Local Data</strong>, or by uninstalling the app.</li>
-      <li><strong>Cloud Account / Sync Data Deletion:</strong> To delete your optional Email OTP study sync profile and associated cloud records, email <!--email_off--><a href="mailto:wonderful19922@gmail.com?subject=WaterTech%20Explained%20Data%20Deletion%20Request">wonderful19922@gmail.com</a><!--/email_off--> from your registered email address with the subject <em>"WaterTech Explained Data Deletion Request"</em>. All cloud records are permanently deleted within 7 business days.</li>
+      <li><strong>Cloud Account / Sync Data Deletion:</strong> To delete your optional Email OTP study sync profile and associated cloud records, email <a class="wt-mail" data-u="wonderful19922" data-d="gmail.com" data-s="WaterTech Explained Data Deletion Request" href="#contact">wonderful19922 [at] gmail.com</a> from your registered email address with the subject <em>"WaterTech Explained Data Deletion Request"</em>. All cloud records are permanently deleted within 7 business days.</li>
     </ul>
 
     <h2>5. Children's Privacy</h2>
@@ -74,9 +74,17 @@
     <h2>6. Contact Us</h2>
     <p>
       For privacy inquiries, data deletion requests, or support, contact the developer:<br />
-      <strong>WaterTech Explained</strong> &middot; Email: <!--email_off--><a href="mailto:wonderful19922@gmail.com">wonderful19922@gmail.com</a><!--/email_off-->
+      <strong>WaterTech Explained</strong> &middot; Email: <a class="wt-mail" data-u="wonderful19922" data-d="gmail.com" href="#contact">wonderful19922 [at] gmail.com</a>
     </p>
   </main>
   </div>
+  <script>
+    document.querySelectorAll("a.wt-mail").forEach(function (a) {
+      var addr = a.getAttribute("data-u") + String.fromCharCode(64) + a.getAttribute("data-d");
+      var subj = a.getAttribute("data-s");
+      a.textContent = addr;
+      a.href = "mail" + "to:" + addr + (subj ? ("?subject=" + encodeURIComponent(subj)) : "");
+    });
+  </script>
 </body>
 </html>
