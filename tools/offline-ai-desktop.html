@@ -142,8 +142,16 @@
       <h2 data-k="dl_h2">📦 1. Official 3-Part GGUF Release &amp; SHA-256</h2>
       <p data-k="dl_p">Hosted on GitHub Releases as 3 split binary parts (&lt;2 GiB each) for reliable resumable downloads on any plant network.</p>
       <div class="probe-row">
-        <a class="btn-calc" target="_blank" rel="noopener noreferrer" href="https://github.com/NgocHuy2210/watertech-models/releases/tag/qwen3-8b-v1-6lang" data-k="dl_btn">⬇ Open GitHub Release (qwen3-8b-v1-6lang)</a>
+        <a class="btn-calc" target="_blank" rel="noopener noreferrer" href="https://huggingface.co/WaterTechExplained" data-k="hf_btn">🤗 Open Hugging Face (1-Line Ollama)</a>
+        <a class="copy-btn" target="_blank" rel="noopener noreferrer" href="https://github.com/NgocHuy2210/watertech-models/releases/tag/qwen3-8b-v1-6lang" data-k="dl_btn" style="text-decoration:none;">⬇ GitHub Release (3-Part)</a>
       </div>
+      <p style="margin-top:8px;margin-bottom:4px;font-weight:700;color:var(--ink);font-size:0.84rem;" data-k="hf_cmd_lbl">Fastest 1-Command Run via Hugging Face + Ollama (No Splitting):</p>
+      <pre class="code-box" id="cmd-hf"># Flagship 4B-v2 (2.38 GiB · 192/192 = 100% Anti-Hallucination)
+ollama run hf.co/WaterTechExplained/WaterTech-Qwen3-4B-v2-GGUF:Q4_K_M
+
+# Workstation 8B-v1 (4.68 GiB · 98.9% Anti-Hallucination)
+ollama run hf.co/WaterTechExplained/WaterTech-Qwen3-8B-v1-GGUF:Q4_K_M</pre>
+      <button type="button" class="copy-btn" data-copy="cmd-hf" data-k="btn_copy" style="margin-bottom:12px;">📋 Copy Command</button>
       <p style="margin-bottom:4px;font-weight:700;color:var(--ink);font-size:0.82rem;" data-k="sha_lbl">Combined GGUF SHA-256 Checksum (5,027,791,232 bytes):</p>
       <code class="sha-pill">d8176dbec741e710dae44bffc9e87a241603afb6318c5333e06fdcf6df4179ad</code>
       <p style="margin-top:12px;margin-bottom:4px;font-weight:700;color:var(--ink);font-size:0.84rem;" data-k="cmd_lbl">Quick macOS / Linux Reassemble &amp; Ollama Import:</p>
@@ -263,7 +271,8 @@ ollama create watertech-8b -f Modelfile &amp;&amp; ollama run watertech-8b</pre>
       sub: "Run our fine-tuned 8-billion-parameter wastewater engineering model directly on your laptop or workstation — zero cloud fees, zero latency, and zero confidential plant dossier uploads.",
       dl_h2: "📦 1. Official 3-Part GGUF Release & SHA-256",
       dl_p: "Hosted on GitHub Releases as 3 split binary parts (<2 GiB each) for reliable resumable downloads on any plant network.",
-      dl_btn: "⬇ Open GitHub Release (qwen3-8b-v1-6lang)", sha_lbl: "Combined GGUF SHA-256 Checksum (5,027,791,232 bytes):",
+      hf_btn: "🤗 Open Hugging Face (1-Line Ollama)", hf_cmd_lbl: "Fastest 1-Command Run via Hugging Face + Ollama (No Splitting):",
+      dl_btn: "⬇ GitHub Release (3-Part Mirror)", sha_lbl: "Combined GGUF SHA-256 Checksum (5,027,791,232 bytes):",
       cmd_lbl: "Quick macOS / Linux Reassemble & Ollama Import:", btn_copy: "📋 Copy Command",
       probe_h2: "🔌 2. Live Localhost AI Connection Tester",
       probe_p: "Already running Ollama (127.0.0.1:11434) or llama-server (127.0.0.1:8081)? Ping your local machine directly from this browser — data never leaves your PC.",
@@ -291,7 +300,8 @@ ollama create watertech-8b -f Modelfile &amp;&amp; ollama run watertech-8b</pre>
       sub: "Chạy mô hình chuyên ngành xử lý nước thải 8 tỷ tham số ngay trên laptop/PC của bạn — không tốn phí API, dùng được ngoài nhà máy không có mạng, tuyệt đối không đẩy hồ sơ dự án mật lên đám mây (tích hợp QCVN 14/40:2025 bỏ Kq/Kf).",
       dl_h2: "📦 1. Tải 3 Mảnh GGUF Chính Thức & Mã Kiểm Toàn Vẹn SHA-256",
       dl_p: "Lưu trữ trên GitHub Releases thành 3 mảnh (<2 GiB/mảnh) để tải bền vững, tự tải tiếp nếu rớt mạng công trường.",
-      dl_btn: "⬇ Mở GitHub Release (qwen3-8b-v1-6lang)", sha_lbl: "Mã SHA-256 sau khi ghép (5.027.791.232 byte):",
+      hf_btn: "🤗 Mở Hugging Face (Chạy 1 Lệnh Ollama)", hf_cmd_lbl: "Cách chạy nhanh nhất qua Hugging Face + Ollama (1 dòng, không cần ghép file):",
+      dl_btn: "⬇ Mirror GitHub Release (3 Mảnh)", sha_lbl: "Mã SHA-256 sau khi ghép (5.027.791.232 byte):",
       cmd_lbl: "Lệnh tải, ghép & nạp vào Ollama nhanh (macOS / Linux):", btn_copy: "📋 Sao chép lệnh",
       probe_h2: "🔌 2. Kiểm Tra Kết Nối AI Localhost Trực Tiếp",
       probe_p: "Đã bật Ollama (127.0.0.1:11434) hoặc llama-server (127.0.0.1:8081)? Kiểm tra kết nối trực tiếp từ trình duyệt — dữ liệu không bao giờ rời khỏi máy tính của bạn.",
@@ -319,7 +329,8 @@ ollama create watertech-8b -f Modelfile &amp;&amp; ollama run watertech-8b</pre>
       sub: "Ejecuta nuestro modelo especializado de ingeniería de aguas residuales de 8B parámetros localmente en tu portátil o PC: cero costos API y cero subida de datos confidenciales.",
       dl_h2: "📦 1. Lanzamiento Oficial GGUF (3 Partes) y SHA-256",
       dl_p: "Alojado en GitHub Releases en 3 archivos (<2 GiB cada uno) para descargas reanudables.",
-      dl_btn: "⬇ Abrir GitHub Release (qwen3-8b-v1-6lang)", sha_lbl: "Suma SHA-256 del GGUF unido (5,027,791,232 bytes):",
+      hf_btn: "🤗 Abrir Hugging Face (1 Comando Ollama)", hf_cmd_lbl: "Ejecución rápida en 1 línea vía Hugging Face + Ollama (sin dividir archivos):",
+      dl_btn: "⬇ Mirror GitHub Release (3 Partes)", sha_lbl: "Suma SHA-256 del GGUF unido (5,027,791,232 bytes):",
       cmd_lbl: "Comando rápido macOS / Linux para unir e importar en Ollama:", btn_copy: "📋 Copiar comando",
       probe_h2: "🔌 2. Probador de Conexión Localhost AI",
       probe_p: "¿Ejecutando Ollama (127.0.0.1:11434) o llama-server (127.0.0.1:8081)? Verifica la conexión local desde tu navegador.",
@@ -344,7 +355,8 @@ ollama create watertech-8b -f Modelfile &amp;&amp; ollama run watertech-8b</pre>
       sub: "水処理・下水処理専門の80億パラメータAIをお手元のPCで完全オフライン実行。クラウド送信ゼロ、API課金ゼロで設計計算を支援します。",
       dl_h2: "📦 1. 公式GGUF 3分割リリース＆SHA-256検証",
       dl_p: "GitHub Releasesから2 GiB未満の3ファイルに分割配布。現場回線でも途中再開できます。",
-      dl_btn: "⬇ GitHub Releaseを開く (qwen3-8b-v1-6lang)", sha_lbl: "結合後GGUFのSHA-256ハッシュ (5,027,791,232 bytes):",
+      hf_btn: "🤗 Hugging Faceを開く (Ollama 1行実行)", hf_cmd_lbl: "最短ルート: Hugging Face + Ollama 1行実行（ファイル結合不要）:",
+      dl_btn: "⬇ GitHub Releaseミラー (3分割)", sha_lbl: "結合後GGUFのSHA-256ハッシュ (5,027,791,232 bytes):",
       cmd_lbl: "macOS / Linux 結合＆Ollama登録コマンド:", btn_copy: "📋 コマンドをコピー",
       probe_h2: "🔌 2. ローカルAI接続テスター (127.0.0.1)",
       probe_p: "Ollama (127.0.0.1:11434) または llama-server (127.0.0.1:8081) が起動中なら、ブラウザから直接ローカル応答を確認できます。",
@@ -369,7 +381,8 @@ ollama create watertech-8b -f Modelfile &amp;&amp; ollama run watertech-8b</pre>
       sub: "在您的笔记本或工作站本地运行 80 亿参数水处理专业大模型——零云端费用、零涉密图纸外传，断网也能做工艺核算。",
       dl_h2: "📦 1. 官方 3 分卷 GGUF 下载与 SHA-256 校验",
       dl_p: "托管于 GitHub Releases，拆分为 3 个小于 2 GiB 的分卷，支持断点续传。",
-      dl_btn: "⬇ 打开 GitHub Release (qwen3-8b-v1-6lang)", sha_lbl: "合并后 GGUF 完整 SHA-256（5,027,791,232 字节）：",
+      hf_btn: "🤗 打开 Hugging Face（Ollama 一行运行）", hf_cmd_lbl: "最快方式：通过 Hugging Face + Ollama 一行直跑（无需合并分卷）：",
+      dl_btn: "⬇ GitHub Release 镜像（3 分卷）", sha_lbl: "合并后 GGUF 完整 SHA-256（5,027,791,232 字节）：",
       cmd_lbl: "macOS / Linux 一键合并并导入 Ollama：", btn_copy: "📋 复制命令",
       probe_h2: "🔌 2. 本地 Localhost AI 实时连接测试",
       probe_p: "已启动 Ollama (127.0.0.1:11434) 或 llama-server (127.0.0.1:8081)？直接从浏览器检测本地服务，数据不离开本机。",
@@ -394,7 +407,8 @@ ollama create watertech-8b -f Modelfile &amp;&amp; ollama run watertech-8b</pre>
       sub: "شغّل نموذجنا الهندسي المتخصص لمعالجة المياه بقدرة 8 مليارات معلمة محلياً على حاسوبك — دون رسوم سحابية ودون رفع أي بيانات محطة سرية.",
       dl_h2: "📦 1. تنزيل ملف GGUF الرسمي (3 أجزاء) والتحقق SHA-256",
       dl_p: "مقسّم إلى 3 أجزاء أقل من 2 غيغابايت على GitHub Releases لسهولة الاستئناف على شبكات المحطات.",
-      dl_btn: "⬇ فتح إصدار GitHub (qwen3-8b-v1-6lang)", sha_lbl: "بصمة SHA-256 للملف المدمج (5,027,791,232 بايت):",
+      hf_btn: "🤗 فتح Hugging Face (أمر واحد Ollama)", hf_cmd_lbl: "أسرع تشغيل بأمر واحد عبر Hugging Face + Ollama (دون تقسيم ملفات):",
+      dl_btn: "⬇ مرآة GitHub Release (3 أجزاء)", sha_lbl: "بصمة SHA-256 للملف المدمج (5,027,791,232 بايت):",
       cmd_lbl: "أمر الدمج والاستيراد السريع في Ollama (macOS / Linux):", btn_copy: "📋 نسخ الأمر",
       probe_h2: "🔌 2. فاحص الاتصال المحلي المباشر (Localhost)",
       probe_p: "هل تشغّل Ollama (127.0.0.1:11434) أو llama-server (127.0.0.1:8081)؟ اختبر الاتصال مباشرة من المتصفح.",
