@@ -151,11 +151,31 @@
       display: flex;
       flex-direction: column;
       font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+      touch-action: pan-y;
       transform: translateX(102%);
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
     #wt-chat-drawer.open {
       transform: translateX(0);
+    }
+    #wt-chat-drawer.swiping {
+      transition: none !important;
+      will-change: transform;
+    }
+    @media (pointer: coarse) {
+      #wt-chat-drawer::before {
+        content: "";
+        position: absolute;
+        left: 4px;
+        top: 50%;
+        width: 4px;
+        height: 44px;
+        transform: translateY(-50%);
+        border-radius: 999px;
+        background: rgba(148, 163, 184, 0.35);
+        pointer-events: none;
+        z-index: 10001;
+      }
     }
     #wt-resize-handle {
       position: absolute;
@@ -3594,8 +3614,11 @@
 
     function toggleDrawer(force) {
       isOpen = typeof force === "boolean" ? force : !isOpen;
+      drawer.classList.remove("swiping");
+      drawer.style.transform = "";
       drawer.classList.toggle("open", isOpen);
       document.body.classList.toggle("wt-chat-open", isOpen);
+      window.dispatchEvent(new CustomEvent("watertech:chatchange", { detail: { open: isOpen } }));
       if (isOpen) {
         syncActiveLabUI();
         warmupOfflineVoiceIfInstalled();
@@ -3607,6 +3630,108 @@
         stopSpeaking();
       }
     }
+
+    // 60fps Swipe-Right-to-Dismiss on Touch (Android App, Tablet & Mobile Browsers)
+    // Preserves native vertical scrolling (pan-y) and horizontal strip scrollers.
+    (function bindDrawerSwipeDismiss() {
+      let startX = 0;
+      let startY = 0;
+      let startTs = 0;
+      let lastDx = 0;
+      let mode = ""; // "" | "vertical" | "dismiss"
+
+      function isHorizontalScrollTarget(node) {
+        let el = node && node.nodeType === 1 ? node : (node && node.parentElement);
+        while (el && el !== drawer) {
+          if (el.id === "wt-resize-handle") return true;
+          if (el.matches && el.matches("input, textarea, select, .wt-pt-strip, .wt-assist-modes")) return true;
+          if (el.scrollWidth > el.clientWidth + 6) {
+            const ovX = window.getComputedStyle(el).overflowX;
+            if ((ovX === "auto" || ovX === "scroll") && el.scrollLeft > 2) return true;
+          }
+          el = el.parentElement;
+        }
+        return false;
+      }
+
+      drawer.addEventListener("touchstart", (ev) => {
+        if (!isOpen || !ev.touches || ev.touches.length !== 1) return;
+        if (isHorizontalScrollTarget(ev.target)) {
+          mode = "vertical";
+          return;
+        }
+        const t = ev.touches[0];
+        startX = t.clientX;
+        startY = t.clientY;
+        startTs = Date.now();
+        lastDx = 0;
+        mode = "";
+      }, { passive: true });
+
+      drawer.addEventListener("touchmove", (ev) => {
+        if (!isOpen || !ev.touches || ev.touches.length !== 1 || mode === "vertical") return;
+        const t = ev.touches[0];
+        const dx = t.clientX - startX;
+        const dy = t.clientY - startY;
+        if (!mode) {
+          if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+          if (dx > 12 && dx > Math.abs(dy) * 1.35) {
+            mode = "dismiss";
+            drawer.classList.add("swiping");
+          } else {
+            mode = "vertical";
+            return;
+          }
+        }
+        if (mode === "dismiss") {
+          lastDx = Math.max(0, dx);
+          drawer.style.transform = `translateX(${lastDx}px)`;
+          if (ev.cancelable) ev.preventDefault();
+        }
+      }, { passive: false });
+
+      function finishSwipe() {
+        if (mode !== "dismiss") {
+          mode = "";
+          return;
+        }
+        const dt = Math.max(1, Date.now() - startTs);
+        const vx = lastDx / dt; // px/ms
+        const threshold = Math.min(110, (drawer.offsetWidth || 380) * 0.26);
+        drawer.classList.remove("swiping");
+        if (lastDx > threshold || (lastDx > 44 && vx > 0.42)) {
+          try {
+            if (window.WaterTechNative && typeof window.WaterTechNative.vibrate === "function") {
+              window.WaterTechNative.vibrate(15);
+            }
+          } catch (_) {}
+          toggleDrawer(false);
+        } else {
+          drawer.style.transform = "";
+        }
+        mode = "";
+        lastDx = 0;
+      }
+
+      drawer.addEventListener("touchend", finishSwipe, { passive: true });
+      drawer.addEventListener("touchcancel", () => {
+        drawer.classList.remove("swiping");
+        drawer.style.transform = "";
+        mode = "";
+        lastDx = 0;
+      }, { passive: true });
+
+      // On Android Native App (especially Tablet where left 25% of hub is visible),
+      // tapping outside the drawer also collapses it cleanly without aiming for ×.
+      document.addEventListener("pointerdown", (ev) => {
+        if (!isOpen || !document.body.classList.contains("wt-native-app")) return;
+        const tgt = ev.target;
+        if (!tgt) return;
+        if (drawer.contains(tgt)) return;
+        if (tgt.closest && tgt.closest("#wt-app-tabbar, #wt-chat-fab, #wt-mobile-dock, #wt-field-toolkit-modal, #wt-settings-modal")) return;
+        toggleDrawer(false);
+      }, { passive: true });
+    })();
 
     // Cross-browser Voice Q&A: MediaRecorder -> Cloudflare Whisper STT + optional SpeechSynthesis TTS
     let ttsEnabled = localStorage.getItem("wt_tts_on") === "1";

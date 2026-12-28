@@ -2092,6 +2092,10 @@
     });
   }
 
+  window.addEventListener("watertech:chatchange", function () {
+    syncActiveTab();
+  });
+
   function updateTabLabels() {
     var bar = document.getElementById("wt-app-tabbar");
     if (!bar) return;
