@@ -622,6 +622,11 @@
       });
     }
 
+    const animUi = window.WaterTechAnimEngine && typeof window.WaterTechAnimEngine.getUi === "function"
+      ? window.WaterTechAnimEngine.getUi(lang)
+      : null;
+    const canAnimate = Boolean((ctx.kind === "quiz" || ctx.kind === "problem") && window.WaterTechAnimEngine);
+
     hostEl.innerHTML = `
       <div class="sp-tutor-box">
         <div class="sp-tutor-bar">
@@ -629,9 +634,11 @@
           ${renderRolePillsHtml(lang)}
         </div>
         <div class="sp-tutor-chips">
+          ${canAnimate ? `<button type="button" class="btn btn-anim" data-tutor-anim="1" style="padding:6px 11px;font-size:12px;">${esc(animUi ? animUi.btn : "🎬 AI Animation")}</button>` : ""}
           ${chips.map((c) => `<button type="button" class="btn ${c.cls}" data-tutor-chip="${c.id}" style="padding:6px 10px;font-size:12px;">${esc(c.label)}</button>`).join("")}
           ${ctx.labFile ? `<button type="button" class="btn btn-ok" data-tutor-lab="1" style="padding:6px 10px;font-size:12px;">${esc(t.openLabChip)}</button>` : ""}
         </div>
+        <div class="wt-anim-slot" data-tutor-anim-slot="1" style="display:none;"></div>
         <div class="sp-tutor-thread" data-tutor-thread="1"></div>
         <form class="sp-tutor-form" data-tutor-form="1">
           <input type="text" class="sp-tutor-input" placeholder="${esc(t.inputPlaceholder)}" autocomplete="off" />
@@ -639,6 +646,14 @@
         </form>
       </div>
     `;
+
+    const animBtn = hostEl.querySelector("[data-tutor-anim]");
+    const animSlot = hostEl.querySelector("[data-tutor-anim-slot]");
+    if (animBtn && animSlot && window.WaterTechAnimEngine) {
+      animBtn.addEventListener("click", () => {
+        window.WaterTechAnimEngine.launch(animSlot, ctx);
+      });
+    }
 
     const threadEl = hostEl.querySelector("[data-tutor-thread]");
     const formEl = hostEl.querySelector("[data-tutor-form]");
