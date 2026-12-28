@@ -653,6 +653,8 @@ html[data-theme="light"] .wt-tab-btn.active {
   max-width: 560px;
   max-height: 82vh;
   overflow-y: auto;
+  overflow-x: hidden;
+  touch-action: pan-y;
   background: var(--bg-elev, #091627);
   color: var(--fg, #e2e8f0);
   border-top-left-radius: 22px;
@@ -1252,6 +1254,8 @@ body.wt-field-mode .wt-ft-tab {
 .wt-ft-body {
   padding: 12px 14px 20px;
   overflow-y: auto;
+  overflow-x: hidden;
+  touch-action: pan-y;
   -webkit-overflow-scrolling: touch;
   display: flex;
   flex-direction: column;
@@ -2674,4 +2678,40 @@ html[data-theme="light"] .wt-stt-detail .wt-pack-meta {
 html[data-wt-mode="light"] .wt-stt-detail .wt-pack-state.ok,
 html[data-theme="light"] .wt-stt-detail .wt-pack-state.ok {
   color: #047857;
+}
+
+/* ── Swipe-to-Switch Tabs (Settings Sheet & Field Toolkit — Compositor-Only) ── */
+.wt-set-body {
+  display: block;
+}
+
+@keyframes wtTabSlideFromRight {
+  from {
+    opacity: 0.42;
+    transform: translate3d(26px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes wtTabSlideFromLeft {
+  from {
+    opacity: 0.42;
+    transform: translate3d(-26px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wt-tab-slide-next {
+    animation: wtTabSlideFromRight 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .wt-tab-slide-prev {
+    animation: wtTabSlideFromLeft 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
 }

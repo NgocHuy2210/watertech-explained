@@ -2045,8 +2045,45 @@
     wireFileInput("wt-ft-file-cam");
     wireFileInput("wt-ft-file-gal");
 
+    var ftSheet = el.querySelector(".wt-ft-sheet");
+    if (ftSheet && window.WaterTechSwipeTabs && typeof window.WaterTechSwipeTabs.attach === "function") {
+      window.WaterTechSwipeTabs.attach(ftSheet, {
+        getIndex: function () {
+          var idx = FT_TAB_IDS.indexOf(state.tab);
+          return idx >= 0 ? idx : 0;
+        },
+        getCount: function () { return FT_TAB_IDS.length; },
+        getTrackEl: function () { return el.querySelector("#wt-ft-body"); },
+        canSwipe: function () { return Boolean(state.open); },
+        ignoreSelector: ".wt-ft-tray, .wt-ft-triage-chips, .wt-ft-photo-row, .wt-ft-slope-gauge, canvas",
+        onSelect: function (nextIdx, step) {
+          var nextId = FT_TAB_IDS[nextIdx];
+          if (nextId) switchFieldTab(nextId, step);
+        }
+      });
+    }
+
     document.body.appendChild(el);
     return el;
+  }
+
+  var FT_TAB_IDS = ["camera", "noise", "slope", "logs"];
+
+  function switchFieldTab(next, slideDir) {
+    if (!next || FT_TAB_IDS.indexOf(next) === -1) return;
+    if (next !== "noise" && state.noiseRunning) toggleNoiseMeter();
+    if (next !== "slope" && state.slopeRunning) toggleInclinometer();
+    state.tab = next;
+    haptic("tick");
+    renderTabs();
+    renderTabBody();
+    var body = document.getElementById("wt-ft-body");
+    if (body) {
+      body.scrollTop = 0;
+      if (slideDir && window.WaterTechSwipeTabs && typeof window.WaterTechSwipeTabs.animate === "function") {
+        window.WaterTechSwipeTabs.animate(body, slideDir);
+      }
+    }
   }
 
   function renderTabs() {
@@ -2055,6 +2092,7 @@
     if (titleEl) titleEl.textContent = vi ? "🧰 Bộ Công cụ Hiện trường" : "🧰 Field Engineer Toolkit";
     var tabsEl = document.getElementById("wt-ft-tabs");
     if (!tabsEl) return;
+    tabsEl.setAttribute("role", "tablist");
     var defs = [
       { id: "camera", label: vi ? "📸 Ảnh & AI" : "📸 Photo AI" },
       { id: "noise", label: vi ? "🔊 Độ ồn dB" : "🔊 Noise dB" },
@@ -2062,17 +2100,16 @@
       { id: "logs", label: vi ? "🧪 SV30 & Log" : "🧪 SV30 & Logs" }
     ];
     tabsEl.innerHTML = defs.map(function (d) {
-      return '<button type="button" class="wt-ft-tab ' + (state.tab === d.id ? "active" : "") + '" data-ft-tab="' + d.id + '">' + d.label + '</button>';
+      var active = state.tab === d.id;
+      return '<button type="button" role="tab" aria-selected="' + (active ? "true" : "false") + '" class="wt-ft-tab ' + (active ? "active" : "") + '" data-ft-tab="' + d.id + '">' + d.label + '</button>';
     }).join("");
     tabsEl.querySelectorAll("[data-ft-tab]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var next = btn.getAttribute("data-ft-tab");
-        if (next !== "noise" && state.noiseRunning) toggleNoiseMeter();
-        if (next !== "slope" && state.slopeRunning) toggleInclinometer();
-        state.tab = next;
-        haptic("tick");
-        renderTabs();
-        renderTabBody();
+        var oldIdx = FT_TAB_IDS.indexOf(state.tab);
+        var newIdx = FT_TAB_IDS.indexOf(next);
+        var dir = newIdx > oldIdx ? 1 : (newIdx < oldIdx ? -1 : 0);
+        switchFieldTab(next, dir);
       });
     });
   }

@@ -797,16 +797,173 @@
     }
   }
 
-  /* ── Settings Bottom Sheet (Clean 3-Tab System Panel: Display, Utilities, Account — zero scroll on 390px) ── */
+  /* ── Shared Swipe-to-Switch Tabs Helper (Settings Modal, Field Toolkit, etc.) ── */
+  function prefersReducedMotion() {
+    try {
+      return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function hasHorizScrollAncestor(node, stopEl) {
+    var cur = node;
+    while (cur && cur !== stopEl && cur !== document.body && cur !== document.documentElement) {
+      if (cur.nodeType === 1 && cur.scrollWidth > cur.clientWidth + 6) {
+        try {
+          var ox = window.getComputedStyle(cur).overflowX;
+          if (ox === "auto" || ox === "scroll") return true;
+        } catch (_) {}
+      }
+      cur = cur.parentNode;
+    }
+    return false;
+  }
+
+  function triggerTabSlide(el, step) {
+    if (!el || !step || prefersReducedMotion()) return;
+    var isRtl = document.documentElement.dir === "rtl";
+    var cls = (step > 0 ? !isRtl : isRtl) ? "wt-tab-slide-next" : "wt-tab-slide-prev";
+    el.classList.remove("wt-tab-slide-next", "wt-tab-slide-prev");
+    void el.offsetWidth;
+    el.classList.add(cls);
+  }
+
+  function attachSwipeTabs(container, opts) {
+    if (!container || container.__wtSwipeTabsBound) return;
+    container.__wtSwipeTabsBound = true;
+    var edgeGuard = typeof opts.edgeGuardPx === "number" ? opts.edgeGuardPx : 28;
+    var baseIgnore = 'input, textarea, select, [contenteditable="true"], [role="slider"], [role="tablist"], canvas, .wt-no-swipe';
+    var ignoreSel = opts.ignoreSelector ? (baseIgnore + ", " + opts.ignoreSelector) : baseIgnore;
+    var st = { active: false, startX: 0, startY: 0, startT: 0, dx: 0, axis: null, trackEl: null };
+
+    function resetTrack(springBack) {
+      var tr = st.trackEl;
+      if (!tr) return;
+      if (springBack && !prefersReducedMotion()) {
+        tr.style.transition = "transform 0.18s cubic-bezier(0.22, 1, 0.36, 1)";
+        tr.style.transform = "translate3d(0, 0, 0)";
+        setTimeout(function () {
+          if (tr) {
+            tr.style.transition = "";
+            tr.style.transform = "";
+          }
+        }, 190);
+      } else {
+        tr.style.transition = "";
+        tr.style.transform = "";
+      }
+    }
+
+    container.addEventListener("touchstart", function (e) {
+      if (!e.touches || e.touches.length !== 1) return;
+      var t = e.touches[0];
+      if (edgeGuard > 0 && (t.clientX < edgeGuard || t.clientX > window.innerWidth - edgeGuard)) return;
+      if (opts.canSwipe && !opts.canSwipe(e.target)) return;
+      if (e.target && e.target.closest && e.target.closest(ignoreSel)) return;
+      if (hasHorizScrollAncestor(e.target, container)) return;
+      st.active = true;
+      st.startX = t.clientX;
+      st.startY = t.clientY;
+      st.startT = performance.now ? performance.now() : Date.now();
+      st.dx = 0;
+      st.axis = null;
+      st.trackEl = typeof opts.getTrackEl === "function" ? opts.getTrackEl() : null;
+    }, { passive: true });
+
+    container.addEventListener("touchmove", function (e) {
+      if (!st.active) return;
+      if (!e.touches || e.touches.length !== 1) {
+        resetTrack(true);
+        st.active = false;
+        return;
+      }
+      var t = e.touches[0];
+      var rawDx = t.clientX - st.startX;
+      var rawDy = t.clientY - st.startY;
+      if (!st.axis) {
+        if (Math.abs(rawDx) < 10 && Math.abs(rawDy) < 10) return;
+        if (Math.abs(rawDx) > Math.abs(rawDy) * 1.45 && Math.abs(rawDx) > 12) {
+          st.axis = "x";
+        } else {
+          st.axis = "y";
+          st.active = false;
+          return;
+        }
+      }
+      if (st.axis === "x") {
+        st.dx = rawDx;
+        if (e.cancelable) e.preventDefault();
+        if (st.trackEl && !prefersReducedMotion()) {
+          var isRtl = document.documentElement.dir === "rtl";
+          var step = rawDx < 0 ? (isRtl ? -1 : 1) : (isRtl ? 1 : -1);
+          var cur = Number(opts.getIndex());
+          var cnt = Number(opts.getCount());
+          var inBounds = (cur + step) >= 0 && (cur + step) < cnt;
+          var shift = inBounds
+            ? Math.max(-56, Math.min(56, rawDx * 0.28))
+            : Math.max(-18, Math.min(18, rawDx * 0.1));
+          st.trackEl.style.transition = "none";
+          st.trackEl.style.transform = "translate3d(" + shift.toFixed(1) + "px, 0, 0)";
+        }
+      }
+    }, { passive: false });
+
+    function finishSwipe(cancelled) {
+      if (!st.active) return;
+      var wasX = st.axis === "x";
+      var dx = st.dx;
+      var dt = Math.max(1, (performance.now ? performance.now() : Date.now()) - st.startT);
+      st.active = false;
+      st.axis = null;
+      if (!wasX) {
+        st.trackEl = null;
+        return;
+      }
+      var vx = Math.abs(dx) / dt;
+      var isRtl = document.documentElement.dir === "rtl";
+      var step = dx < 0 ? (isRtl ? -1 : 1) : (isRtl ? 1 : -1);
+      var cur = Number(opts.getIndex());
+      var cnt = Number(opts.getCount());
+      var nextIdx = cur + step;
+      var committed = !cancelled && nextIdx >= 0 && nextIdx < cnt && (Math.abs(dx) >= 54 || (Math.abs(dx) >= 28 && vx >= 0.36));
+      if (committed) {
+        resetTrack(false);
+        st.trackEl = null;
+        try {
+          var nat = (window.top && window.top.WaterTechNative) || window.WaterTechNative;
+          if (nat && nat.isAvailable && nat.isAvailable()) {
+            if (typeof nat.vibratePattern === "function") nat.vibratePattern("tick");
+            else if (typeof nat.vibrate === "function") nat.vibrate(12);
+          }
+        } catch (_) {}
+        opts.onSelect(nextIdx, step);
+      } else {
+        resetTrack(true);
+        st.trackEl = null;
+      }
+    }
+
+    container.addEventListener("touchend", function () { finishSwipe(false); }, { passive: true });
+    container.addEventListener("touchcancel", function () { finishSwipe(true); }, { passive: true });
+  }
+
+  window.WaterTechSwipeTabs = {
+    attach: attachSwipeTabs,
+    animate: triggerTabSlide
+  };
+
+  /* ── Settings Bottom Sheet (Clean 4-Tab System Panel: Display, Utilities, Account, Packs) ── */
+  var SETTINGS_CATS = ["display", "utils", "account", "packs"];
   var activeSettingsCat = "display"; // display | utils | account | packs
 
   function openSettingsSheet(initialCat) {
-    if (initialCat === "display" || initialCat === "utils" || initialCat === "account" || initialCat === "packs") {
+    if (SETTINGS_CATS.indexOf(initialCat) !== -1) {
       activeSettingsCat = initialCat;
     }
     var bd = document.getElementById("wt-settings-backdrop");
     if (!bd) bd = buildSettingsSheet();
-    renderSettingsSheetContent();
+    renderSettingsSheetContent(0);
     bd.classList.add("open");
   }
 
@@ -824,6 +981,21 @@
       if (e.target === bd) closeSettingsSheet();
     });
     document.body.appendChild(bd);
+    var sheet = bd.querySelector("#wt-settings-sheet");
+    attachSwipeTabs(sheet, {
+      getIndex: function () {
+        var idx = SETTINGS_CATS.indexOf(activeSettingsCat);
+        return idx >= 0 ? idx : 0;
+      },
+      getCount: function () { return SETTINGS_CATS.length; },
+      getTrackEl: function () { return sheet.querySelector("#wt-set-body"); },
+      canSwipe: function () { return bd.classList.contains("open"); },
+      onSelect: function (nextIdx, step) {
+        activeSettingsCat = SETTINGS_CATS[nextIdx] || "display";
+        sheet.scrollTop = 0;
+        renderSettingsSheetContent(step);
+      }
+    });
     return bd;
   }
 
@@ -881,7 +1053,7 @@
     applyThemePreset(targetId);
   }
 
-  function renderSettingsSheetContent() {
+  function renderSettingsSheetContent(slideDir) {
     var sheet = document.getElementById("wt-settings-sheet");
     if (!sheet) return;
     var t = uiText();
@@ -1054,18 +1226,27 @@
       '<div class="wt-set-handle"></div>' +
       '<div class="wt-set-head"><h3>' + t.settingsTitle + '</h3><button type="button" class="wt-set-close" id="wt-set-close">✕</button></div>' +
       '<div class="wt-set-tabs" role="tablist">' +
-        '<button type="button" role="tab" class="wt-set-tab ' + (activeSettingsCat === "display" ? "active" : "") + '" data-wt-cat="display">' + t.tabDisplay + '</button>' +
-        '<button type="button" role="tab" class="wt-set-tab ' + (activeSettingsCat === "utils" ? "active" : "") + '" data-wt-cat="utils">' + t.tabUtils + '</button>' +
-        '<button type="button" role="tab" class="wt-set-tab ' + (activeSettingsCat === "account" ? "active" : "") + '" data-wt-cat="account">' + t.tabAccount + '</button>' +
-        '<button type="button" role="tab" class="wt-set-tab ' + (activeSettingsCat === "packs" ? "active" : "") + '" data-wt-cat="packs">' + t.tabPacks + '</button>' +
+        '<button type="button" role="tab" aria-selected="' + (activeSettingsCat === "display" ? "true" : "false") + '" class="wt-set-tab ' + (activeSettingsCat === "display" ? "active" : "") + '" data-wt-cat="display">' + t.tabDisplay + '</button>' +
+        '<button type="button" role="tab" aria-selected="' + (activeSettingsCat === "utils" ? "true" : "false") + '" class="wt-set-tab ' + (activeSettingsCat === "utils" ? "active" : "") + '" data-wt-cat="utils">' + t.tabUtils + '</button>' +
+        '<button type="button" role="tab" aria-selected="' + (activeSettingsCat === "account" ? "true" : "false") + '" class="wt-set-tab ' + (activeSettingsCat === "account" ? "active" : "") + '" data-wt-cat="account">' + t.tabAccount + '</button>' +
+        '<button type="button" role="tab" aria-selected="' + (activeSettingsCat === "packs" ? "true" : "false") + '" class="wt-set-tab ' + (activeSettingsCat === "packs" ? "active" : "") + '" data-wt-cat="packs">' + t.tabPacks + '</button>' +
       '</div>' +
-      activeBodyHtml;
+      '<div class="wt-set-body" id="wt-set-body">' + activeBodyHtml + '</div>';
+
+    if (slideDir) {
+      triggerTabSlide(sheet.querySelector("#wt-set-body"), slideDir);
+    }
 
     sheet.querySelector("#wt-set-close").addEventListener("click", closeSettingsSheet);
     sheet.querySelectorAll("[data-wt-cat]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        activeSettingsCat = btn.getAttribute("data-wt-cat") || "display";
-        renderSettingsSheetContent();
+        var nextCat = btn.getAttribute("data-wt-cat") || "display";
+        var oldIdx = SETTINGS_CATS.indexOf(activeSettingsCat);
+        var newIdx = SETTINGS_CATS.indexOf(nextCat);
+        var dir = newIdx > oldIdx ? 1 : (newIdx < oldIdx ? -1 : 0);
+        activeSettingsCat = nextCat;
+        sheet.scrollTop = 0;
+        renderSettingsSheetContent(dir);
       });
     });
     sheet.querySelectorAll("[data-wt-set-role]").forEach(function (btn) {

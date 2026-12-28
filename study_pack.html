@@ -221,6 +221,7 @@
       max-width: 1240px;
       margin: 0 auto;
       padding: 20px clamp(16px, 3vw, 28px) 0;
+      overflow-x: clip;
     }
     .hero {
       background: var(--surface);
@@ -328,7 +329,26 @@
     }
 
     /* Keep styles on inner wrapper (never on hidden="until-found" panel element itself) */
-    .panel-inner { display: block; }
+    .panel-inner {
+      display: block;
+      touch-action: pan-y;
+    }
+    @keyframes spSlideFromRight {
+      from { opacity: 0.42; transform: translate3d(28px, 0, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes spSlideFromLeft {
+      from { opacity: 0.42; transform: translate3d(-28px, 0, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .panel-inner.sp-slide-next {
+        animation: spSlideFromRight 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      .panel-inner.sp-slide-prev {
+        animation: spSlideFromLeft 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+    }
 
     /* ── Section Controls & Filter Pills ── */
     .section-bar {
@@ -1882,27 +1902,68 @@
           .replace(/"/g, "&quot;");
       }
 
-      /* ── Accessible Tabs (Modern Web Guidance) ── */
+      /* ── Accessible Tabs + Horizontal Swipe (Modern Web Guidance) ── */
+      const tablistEl = document.getElementById("main-tablist");
       const tabs = Array.from(document.querySelectorAll('#main-tablist [role="tab"]'));
       const panels = tabs.map((t) => document.getElementById(t.id.replace("tab-", "panel-")));
+      let activeTabIdx = Math.max(0, tabs.findIndex((t) => t.getAttribute("aria-selected") === "true"));
 
-      function selectTab(idx, focusTab = false) {
+      function prefersReducedMotion() {
+        try {
+          return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function revealActiveTab(tabBtn) {
+        if (!tabBtn) return;
+        if (tablistEl && tablistEl.scrollWidth > tablistEl.clientWidth + 2) {
+          const targetLeft = Math.max(0, tabBtn.offsetLeft - (tablistEl.clientWidth - tabBtn.offsetWidth) / 2);
+          try {
+            tablistEl.scrollTo({
+              left: targetLeft,
+              behavior: prefersReducedMotion() ? "auto" : "smooth"
+            });
+            return;
+          } catch (_) {}
+        }
+        try {
+          tabBtn.scrollIntoView({ block: "nearest", inline: "nearest", container: "nearest" });
+        } catch (_) {
+          tabBtn.scrollIntoView({ block: "nearest", inline: "nearest" });
+        }
+      }
+
+      function selectTab(idx, focusTab = false, slideDir = 0) {
+        const prevIdx = activeTabIdx;
+        const clamped = Math.max(0, Math.min(tabs.length - 1, idx));
+        const dir = slideDir || (clamped > prevIdx ? 1 : (clamped < prevIdx ? -1 : 0));
+        activeTabIdx = clamped;
         tabs.forEach((t, i) => {
-          const active = i === idx;
+          const active = i === clamped;
           t.setAttribute("aria-selected", active ? "true" : "false");
           t.tabIndex = active ? 0 : -1;
           if (panels[i]) {
             if (active) {
               panels[i].removeAttribute("hidden");
+              const inner = panels[i].querySelector(".panel-inner");
+              if (inner && dir && !prefersReducedMotion()) {
+                const isRtl = document.documentElement.dir === "rtl";
+                const cls = (dir > 0 ? !isRtl : isRtl) ? "sp-slide-next" : "sp-slide-prev";
+                inner.classList.remove("sp-slide-next", "sp-slide-prev");
+                void inner.offsetWidth;
+                inner.classList.add(cls);
+              }
             } else {
               panels[i].setAttribute("hidden", "until-found");
             }
           }
         });
         if (focusTab) {
-          tabs[idx].focus();
+          tabs[clamped].focus();
         }
-        tabs[idx].scrollIntoView({ block: "nearest", inline: "nearest" });
+        revealActiveTab(tabs[clamped]);
       }
 
       tabs.forEach((t, i) => {
@@ -1922,8 +1983,146 @@
 
       panels.forEach((p, i) => {
         if (!p) return;
-        p.addEventListener("beforematch", () => selectTab(i, false));
+        p.addEventListener("beforematch", () => selectTab(i, false, 0));
       });
+
+      (function initStudyPackSwipeTabs() {
+        const host = document.querySelector(".container");
+        if (!host) return;
+        const EDGE_GUARD = 28;
+        const IGNORE_SEL = 'input, textarea, select, [contenteditable="true"], [role="slider"], [role="tablist"], canvas, pre, code, table, .wt-no-swipe';
+        const sw = { active: false, startX: 0, startY: 0, startT: 0, dx: 0, axis: null, trackEl: null };
+
+        function hasBlockingOverlay() {
+          return Boolean(
+            document.querySelector(
+              "#wt-chat-drawer.open, #wt-settings-backdrop.open, #wt-field-toolkit-modal.open, #wt-vip-backdrop.open, .wt-modal.open, #wt-ea-modal, #wt-pm-modal"
+            )
+          );
+        }
+
+        function hasHorizScroller(node) {
+          let cur = node;
+          while (cur && cur !== host && cur !== document.body && cur !== document.documentElement) {
+            if (cur.nodeType === 1 && cur.scrollWidth > cur.clientWidth + 6) {
+              try {
+                const ox = window.getComputedStyle(cur).overflowX;
+                if (ox === "auto" || ox === "scroll") return true;
+              } catch (_) {}
+            }
+            cur = cur.parentNode;
+          }
+          return false;
+        }
+
+        function resetTrack(spring) {
+          const tr = sw.trackEl;
+          if (!tr) return;
+          if (spring && !prefersReducedMotion()) {
+            tr.style.transition = "transform 0.18s cubic-bezier(0.22, 1, 0.36, 1)";
+            tr.style.transform = "translate3d(0, 0, 0)";
+            setTimeout(() => {
+              if (tr) {
+                tr.style.transition = "";
+                tr.style.transform = "";
+              }
+            }, 190);
+          } else {
+            tr.style.transition = "";
+            tr.style.transform = "";
+          }
+        }
+
+        host.addEventListener("touchstart", (e) => {
+          if (!e.touches || e.touches.length !== 1) return;
+          const t = e.touches[0];
+          if (t.clientX < EDGE_GUARD || t.clientX > window.innerWidth - EDGE_GUARD) return;
+          if (hasBlockingOverlay()) return;
+          const panel = e.target && e.target.closest ? e.target.closest('[role="tabpanel"]') : null;
+          if (!panel || panel.hasAttribute("hidden")) return;
+          if (e.target.closest(IGNORE_SEL)) return;
+          if (hasHorizScroller(e.target)) return;
+          sw.active = true;
+          sw.startX = t.clientX;
+          sw.startY = t.clientY;
+          sw.startT = performance.now ? performance.now() : Date.now();
+          sw.dx = 0;
+          sw.axis = null;
+          sw.trackEl = panel.querySelector(".panel-inner");
+        }, { passive: true });
+
+        host.addEventListener("touchmove", (e) => {
+          if (!sw.active) return;
+          if (!e.touches || e.touches.length !== 1) {
+            resetTrack(true);
+            sw.active = false;
+            return;
+          }
+          const t = e.touches[0];
+          const rawDx = t.clientX - sw.startX;
+          const rawDy = t.clientY - sw.startY;
+          if (!sw.axis) {
+            if (Math.abs(rawDx) < 10 && Math.abs(rawDy) < 10) return;
+            if (Math.abs(rawDx) > Math.abs(rawDy) * 1.45 && Math.abs(rawDx) > 12) {
+              sw.axis = "x";
+            } else {
+              sw.axis = "y";
+              sw.active = false;
+              return;
+            }
+          }
+          if (sw.axis === "x") {
+            sw.dx = rawDx;
+            if (e.cancelable) e.preventDefault();
+            if (sw.trackEl && !prefersReducedMotion()) {
+              const isRtl = document.documentElement.dir === "rtl";
+              const step = rawDx < 0 ? (isRtl ? -1 : 1) : (isRtl ? 1 : -1);
+              const inBounds = (activeTabIdx + step) >= 0 && (activeTabIdx + step) < tabs.length;
+              const shift = inBounds
+                ? Math.max(-56, Math.min(56, rawDx * 0.26))
+                : Math.max(-18, Math.min(18, rawDx * 0.1));
+              sw.trackEl.style.transition = "none";
+              sw.trackEl.style.transform = "translate3d(" + shift.toFixed(1) + "px, 0, 0)";
+            }
+          }
+        }, { passive: false });
+
+        function finish(cancelled) {
+          if (!sw.active) return;
+          const wasX = sw.axis === "x";
+          const dx = sw.dx;
+          const dt = Math.max(1, (performance.now ? performance.now() : Date.now()) - sw.startT);
+          sw.active = false;
+          sw.axis = null;
+          if (!wasX) {
+            sw.trackEl = null;
+            return;
+          }
+          const vx = Math.abs(dx) / dt;
+          const isRtl = document.documentElement.dir === "rtl";
+          const step = dx < 0 ? (isRtl ? -1 : 1) : (isRtl ? 1 : -1);
+          const nextIdx = activeTabIdx + step;
+          const committed = !cancelled && nextIdx >= 0 && nextIdx < tabs.length && (Math.abs(dx) >= 56 || (Math.abs(dx) >= 28 && vx >= 0.36));
+          if (committed) {
+            resetTrack(false);
+            sw.trackEl = null;
+            try {
+              const nat = (window.top && window.top.WaterTechNative) || window.WaterTechNative;
+              if (nat && nat.isAvailable && nat.isAvailable()) {
+                if (typeof nat.vibratePattern === "function") nat.vibratePattern("tick");
+                else if (typeof nat.vibrate === "function") nat.vibrate(12);
+              }
+            } catch (_) {}
+            selectTab(nextIdx, false, step);
+          } else {
+            resetTrack(true);
+            sw.trackEl = null;
+          }
+        }
+
+        host.addEventListener("touchend", () => finish(false), { passive: true });
+        host.addEventListener("touchcancel", () => finish(true), { passive: true });
+      })();
 
       /* ── Render Handbook (Tab 1) ── */
       function renderFilters(el, current, onPick) {
