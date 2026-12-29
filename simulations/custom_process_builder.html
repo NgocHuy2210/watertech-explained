@@ -1757,7 +1757,7 @@
 <script src="../engine/camera.js?v=2"></script>
 <script src="../engine/blueprint_renderer.js?v=6"></script>
 <script src="../engine/plant_3d_cutaway.js?v=3"></script>
-<script src="../engine/studio_3d_pro.js?v=6" defer></script>
+<script src="../engine/studio_3d_pro.js?v=7" defer></script>
 <script src="../engine/cad_dossier_pro.js?v=5" defer></script>
 <script>
 (function () {
@@ -4412,11 +4412,23 @@
     return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
   }
 
+  function setStage3dXray(on) {
+    stage3dXray = Boolean(on);
+    const xb = document.getElementById("btn3dXray");
+    if (xb) xb.classList.toggle("active", stage3dXray);
+    if (stage3dCtrl && typeof stage3dCtrl.setXray === "function") {
+      stage3dCtrl.setXray(stage3dXray);
+    }
+  }
+
   function setPlantLayoutMode(mode, autoSizeLot) {
     const nextMode = mode === "detached" ? "detached" : "monolith";
     state.layout_mode = nextMode;
     if (nextMode === "detached") {
       state.underground = false;
+      setStage3dXray(false); // Outdoor detached tanks default to Solid Photorealistic Concrete!
+    } else if (state.underground) {
+      setStage3dXray(true); // Buried underground monoliths default to X-Ray Cutaway
     }
     syncUI();
     if (nextMode === "detached" && autoSizeLot) {
@@ -5316,6 +5328,7 @@
         state = JSON.parse(JSON.stringify(PRESETS[key]));
         if (!state.layout_mode) state.layout_mode = "monolith";
         selectedStageId = null;
+        setStage3dXray(!isDetachedLayout(state) && Boolean(state.underground));
         syncUI();
         if (isDetachedLayout(state)) {
           const eng = window.__LAST_ENG__ || computeEngineering();
@@ -5385,6 +5398,10 @@
     const bp = buildDynamicBlueprint(eng, state);
     if (!stage3dCtrl) {
       const th = getThemeContext();
+      if (isDetachedLayout(state)) {
+        stage3dXray = false;
+        if (btn3dXray) btn3dXray.classList.remove("active");
+      }
       stage3dCtrl = window.WaterTech3D.mountInteractive(stage3dEl, bp, {
         bgHex: th.bg,
         isLight: th.isLight,
