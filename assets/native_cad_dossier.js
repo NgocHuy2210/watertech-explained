@@ -265,13 +265,272 @@
     return computeBoqJsFallback(snap);
   }
 
+  /* ── Zero-Dependency SVG Vector Canvas2D Shim (100% Vector Lines + 6-Language Unicode Text -> Print/Save PDF A3-A1!) ── */
+  var _renderVectorSvgMode = false;
+  var _measureCtx = null;
+  function getMeasureCtx() {
+    if (_measureCtx) return _measureCtx;
+    var mc = document.createElement("canvas");
+    mc.dataset.wtThemeNative = "1";
+    mc.width = 4; mc.height = 4;
+    _measureCtx = mc.getContext("2d");
+    return _measureCtx;
+  }
+
+  function escSvg(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function parseSvgFont(fontStr) {
+    var f = String(fontStr || '600 12px system-ui, sans-serif').trim();
+    var mSize = f.match(/(\d+(?:\.\d+)?)px/);
+    var size = mSize ? mSize[1] : "12";
+    var mWeight = f.match(/\b(bold|normal|[1-9]00)\b/i);
+    var weight = mWeight ? mWeight[1] : "400";
+    var rawFam = f.replace(/\b(italic|oblique|normal|bold|[1-9]00)\b/gi, "").replace(/\d+(?:\.\d+)?px(?:\/[\d.]+(?:px)?)?/i, "").trim();
+    // Use universal OS system fonts identical in parent measureText() and offline print iframe
+    // (avoids Inter/JetBrains webfont-vs-DejaVu width mismatch & broken Vietnamese diacritics)
+    var isMono = /mono|jetbrains|consolas|courier/i.test(rawFam);
+    var fam = isMono
+      ? '"Consolas", "Liberation Mono", "Roboto Mono", "SFMono-Regular", monospace'
+      : '"Segoe UI", "Roboto", "Liberation Sans", "Helvetica Neue", Arial, sans-serif';
+    return { size: size, weight: weight, family: fam };
+  }
+
+  function createSvgVectorCtx(w, h) {
+    var els = [];
+    var st = {
+      fillStyle: "#000000",
+      strokeStyle: "#000000",
+      lineWidth: 1,
+      font: '600 12px "Inter", system-ui, sans-serif',
+      textAlign: "left",
+      textBaseline: "alphabetic",
+      dash: [],
+      tf: ""
+    };
+    var stack = [];
+    var pathParts = [];
+    var hasPathPt = false;
+
+    function nf(v) { return Number(v || 0).toFixed(2).replace(/\.00$/, ""); }
+    function tfAttr() { return st.tf ? (' transform="' + st.tf.trim() + '"') : ""; }
+    function dashAttr() { return (st.dash && st.dash.length) ? (' stroke-dasharray="' + st.dash.join(",") + '"') : ""; }
+
+    var ctx = {
+      get fillStyle() { return st.fillStyle; },
+      set fillStyle(v) { st.fillStyle = String(v || "#000000"); },
+      get strokeStyle() { return st.strokeStyle; },
+      set strokeStyle(v) { st.strokeStyle = String(v || "#000000"); },
+      get lineWidth() { return st.lineWidth; },
+      set lineWidth(v) { st.lineWidth = Number(v) || 1; },
+      get font() { return st.font; },
+      set font(v) { st.font = String(v || st.font); },
+      get textAlign() { return st.textAlign; },
+      set textAlign(v) { st.textAlign = String(v || "left"); },
+      get textBaseline() { return st.textBaseline; },
+      set textBaseline(v) { st.textBaseline = String(v || "alphabetic"); },
+
+      save: function () {
+        stack.push({
+          fillStyle: st.fillStyle,
+          strokeStyle: st.strokeStyle,
+          lineWidth: st.lineWidth,
+          font: st.font,
+          textAlign: st.textAlign,
+          textBaseline: st.textBaseline,
+          dash: st.dash.slice(),
+          tf: st.tf
+        });
+      },
+      restore: function () {
+        if (stack.length) st = stack.pop();
+      },
+      translate: function (x, y) {
+        st.tf += " translate(" + nf(x) + " " + nf(y) + ")";
+      },
+      rotate: function (rad) {
+        st.tf += " rotate(" + nf((rad || 0) * 180 / Math.PI) + ")";
+      },
+      setLineDash: function (arr) {
+        st.dash = Array.isArray(arr) ? arr.slice() : [];
+      },
+      fillRect: function (x, y, rw, rh) {
+        if (rw <= 0 || rh <= 0) return;
+        els.push('<rect x="' + nf(x) + '" y="' + nf(y) + '" width="' + nf(rw) + '" height="' + nf(rh) + '" fill="' + escSvg(st.fillStyle) + '"' + tfAttr() + '/>');
+      },
+      strokeRect: function (x, y, rw, rh) {
+        if (rw <= 0 || rh <= 0) return;
+        els.push('<rect x="' + nf(x) + '" y="' + nf(y) + '" width="' + nf(rw) + '" height="' + nf(rh) + '" fill="none" stroke="' + escSvg(st.strokeStyle) + '" stroke-width="' + nf(st.lineWidth) + '"' + dashAttr() + tfAttr() + '/>');
+      },
+      beginPath: function () {
+        pathParts = [];
+        hasPathPt = false;
+      },
+      moveTo: function (x, y) {
+        pathParts.push("M" + nf(x) + " " + nf(y));
+        hasPathPt = true;
+      },
+      lineTo: function (x, y) {
+        pathParts.push((hasPathPt ? "L" : "M") + nf(x) + " " + nf(y));
+        hasPathPt = true;
+      },
+      closePath: function () {
+        pathParts.push("Z");
+      },
+      arc: function (cx, cy, r, sAng, eAng, ccw) {
+        var rr = Math.max(0.01, Number(r) || 0.01);
+        var span = Math.abs((eAng || 0) - (sAng || 0));
+        if (span >= Math.PI * 1.999) {
+          pathParts.push(
+            "M" + nf(cx + rr) + " " + nf(cy) +
+            " A" + nf(rr) + " " + nf(rr) + " 0 1 1 " + nf(cx - rr) + " " + nf(cy) +
+            " A" + nf(rr) + " " + nf(rr) + " 0 1 1 " + nf(cx + rr) + " " + nf(cy) + " Z"
+          );
+          hasPathPt = true;
+          return;
+        }
+        var sx = cx + Math.cos(sAng) * rr;
+        var sy = cy + Math.sin(sAng) * rr;
+        var ex = cx + Math.cos(eAng) * rr;
+        var ey = cy + Math.sin(eAng) * rr;
+        var largeArc = span > Math.PI ? 1 : 0;
+        var sweep = ccw ? 0 : 1;
+        pathParts.push((hasPathPt ? "L" : "M") + nf(sx) + " " + nf(sy) + " A" + nf(rr) + " " + nf(rr) + " 0 " + largeArc + " " + sweep + " " + nf(ex) + " " + nf(ey));
+        hasPathPt = true;
+      },
+      fill: function () {
+        if (!pathParts.length) return;
+        els.push('<path d="' + pathParts.join(" ") + '" fill="' + escSvg(st.fillStyle) + '" stroke="none"' + tfAttr() + '/>');
+      },
+      stroke: function () {
+        if (!pathParts.length) return;
+        els.push('<path d="' + pathParts.join(" ") + '" fill="none" stroke="' + escSvg(st.strokeStyle) + '" stroke-width="' + nf(st.lineWidth) + '" stroke-linecap="round" stroke-linejoin="round"' + dashAttr() + tfAttr() + '/>');
+      },
+      measureText: function (text) {
+        var mc = getMeasureCtx();
+        var pf = parseSvgFont(st.font);
+        mc.font = pf.weight + " " + pf.size + "px " + pf.family;
+        var m = mc.measureText(String(text == null ? "" : text));
+        // +6% safety margin for cross-OS PDF font kerning parity
+        return { width: (m && m.width ? m.width : 0) * 1.06 };
+      },
+      fillText: function (text, x, y, maxWidth) {
+        var txt = String(text == null ? "" : text);
+        if (!txt) return;
+        var pf = parseSvgFont(st.font);
+        var anchorMap = { center: "middle", right: "end", end: "end", left: "start", start: "start" };
+        var baseMap = { middle: "central", top: "text-before-edge", hanging: "hanging", bottom: "text-after-edge", alphabetic: "alphabetic" };
+        var anchor = anchorMap[st.textAlign] || "start";
+        var base = baseMap[st.textBaseline] || "alphabetic";
+        var lenAttr = "";
+        if (maxWidth && maxWidth > 0) {
+          var mw = ctx.measureText(txt).width;
+          if (mw > maxWidth) {
+            lenAttr = ' textLength="' + nf(maxWidth) + '" lengthAdjust="spacingAndGlyphs"';
+          }
+        }
+        els.push(
+          '<text x="' + nf(x) + '" y="' + nf(y) + '" fill="' + escSvg(st.fillStyle) +
+          '" font-family="' + escSvg(pf.family) + '" font-size="' + pf.size + '" font-weight="' + pf.weight +
+          '" text-anchor="' + anchor + '" dominant-baseline="' + base + '"' + lenAttr + tfAttr() + '>' +
+          escSvg(txt) + '</text>'
+        );
+      },
+      drawImage: function (img, x, y, dw, dh) {
+        if (!img || !img.src) return;
+        els.push('<image href="' + escSvg(img.src) + '" x="' + nf(x) + '" y="' + nf(y) + '" width="' + nf(dw) + '" height="' + nf(dh) + '" preserveAspectRatio="none"' + tfAttr() + '/>');
+      },
+      toSvgString: function () {
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '">' + els.join("") + '</svg>';
+      }
+    };
+    return ctx;
+  }
+
+  function buildVectorPrintHtml(docTitle, svgSheets) {
+    var safeTitle = escSvg(docTitle || "WaterTech_HoSo_BanVe_Vector");
+    var body = (svgSheets || []).map(function (svg) {
+      return '<section class="wt-print-sheet">' + svg + '</section>';
+    }).join("\n");
+    return '<!doctype html><html><head><meta charset="utf-8"/><title>' + safeTitle + '</title>' +
+      '<style>' +
+      '@page{size:A3 landscape;margin:0;}' +
+      '*{box-sizing:border-box;margin:0;padding:0;}' +
+      'html,body{background:#ffffff;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-family:"Inter","Roboto","Segoe UI",system-ui,sans-serif;}' +
+      '.wt-print-sheet{width:420mm;height:297mm;page-break-after:always;break-after:page;background:#ffffff;overflow:hidden;display:flex;align-items:center;justify-content:center;}' +
+      '.wt-print-sheet:last-child{page-break-after:auto;break-after:auto;}' +
+      '.wt-print-sheet svg{width:100%;height:100%;display:block;}' +
+      '@media screen{body{background:#e2e8f0;padding:16px;display:flex;flex-direction:column;gap:16px;align-items:center;}.wt-print-sheet{width:min(100%,1180px);height:auto;aspect-ratio:1754/1240;box-shadow:0 8px 28px rgba(15,23,42,0.18);}}' +
+      '</style></head><body>' + body + '</body></html>';
+  }
+
+  function triggerVectorPrintPdf(docTitle, svgSheets) {
+    var html = buildVectorPrintHtml(docTitle, svgSheets);
+    var old = document.getElementById("wt-vector-print-iframe");
+    if (old) old.remove();
+    var ifr = document.createElement("iframe");
+    ifr.id = "wt-vector-print-iframe";
+    ifr.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0;opacity:0;pointer-events:none;";
+    document.body.appendChild(ifr);
+
+    return new Promise(function (resolve) {
+      var done = false;
+      function finish(ok) {
+        if (done) return;
+        done = true;
+        resolve({ ok: Boolean(ok), location_label: docTitle + ".pdf (Print → Save as PDF)", bytes: html.length });
+      }
+      try {
+        var doc = ifr.contentWindow && ifr.contentWindow.document;
+        if (!doc) { finish(false); return; }
+        doc.open();
+        doc.write(html);
+        doc.close();
+
+        // Wait briefly for embedded 3D JPEG thumbnails to decode, then invoke native Vector PDF Print Dialog!
+        setTimeout(function () {
+          try {
+            ifr.contentWindow.focus();
+            ifr.contentWindow.print();
+            finish(true);
+          } catch (_) {
+            // Popup fallback if iframe print is blocked
+            var w = window.open("", "_blank");
+            if (w && w.document) {
+              w.document.open(); w.document.write(html); w.document.close();
+              setTimeout(function () { try { w.focus(); w.print(); } catch (__) {} }, 350);
+              finish(true);
+            } else {
+              finish(false);
+            }
+          }
+          setTimeout(function () { try { ifr.remove(); } catch (_) {} }, 90000);
+        }, 280);
+      } catch (_) {
+        finish(false);
+      }
+    });
+  }
+
   /* ── Authentic Vietnamese Project CAD Drawing Frame (Khung bản vẽ dự án TCVN 7285:2003 — 100% Pure White Paper!) ── */
   function createFramedSheet(meta) {
-    var c = document.createElement("canvas");
-    c.dataset.wtThemeNative = "1"; // CRITICAL: Bypass theme.js dark-mode canvas color inversion!
-    c.width = W;
-    c.height = H;
-    var ctx = c.getContext("2d");
+    var c = null;
+    var ctx = null;
+    if (_renderVectorSvgMode) {
+      ctx = createSvgVectorCtx(W, H);
+      c = { toDataURL: function () { return ctx.toSvgString(); } };
+    } else {
+      c = document.createElement("canvas");
+      c.dataset.wtThemeNative = "1"; // CRITICAL: Bypass theme.js dark-mode canvas color inversion!
+      c.width = W;
+      c.height = H;
+      ctx = c.getContext("2d");
+    }
 
     // Pure engineering white paper
     ctx.fillStyle = "#ffffff";
@@ -401,18 +660,18 @@
 
     ctx.textAlign = "left";
     ctx.fillStyle = "#0f172a";
-    ctx.font = '800 12.5px "Inter", system-ui, sans-serif';
-    ctx.fillText(wrapLines(ctx, "DỰ ÁN: " + (meta.projectName || "TRẠM XLNT"), tbW - 126, 1)[0], cLeft + 10, tbY + 18);
+    ctx.font = '800 12px "Inter", system-ui, sans-serif';
+    ctx.fillText("DỰ ÁN: " + (meta.projectName || "TRẠM XLNT"), cLeft + 10, tbY + 18, tbW - 134);
 
     ctx.fillStyle = "#0369a1";
-    ctx.font = '800 11.5px "Inter", system-ui, sans-serif';
-    ctx.fillText(wrapLines(ctx, meta.systemName || "HỆ THỐNG XỬ LÝ NƯỚC THẢI", tbW - 126, 1)[0], cLeft + 10, r1 + 17);
+    ctx.font = '800 11px "Inter", system-ui, sans-serif';
+    ctx.fillText(meta.systemName || "HỆ THỐNG XỬ LÝ NƯỚC THẢI", cLeft + 10, r1 + 17, tbW - 134);
 
     ctx.fillStyle = "#0f172a";
-    ctx.font = '900 13.5px "Inter", system-ui, sans-serif';
-    var tLines = wrapLines(ctx, meta.title || "", tbW - 126, 2);
+    ctx.font = '900 13px "Inter", system-ui, sans-serif';
+    var tLines = wrapLines(ctx, meta.title || "", tbW - 136, 2);
     tLines.forEach(function (ln, li) {
-      ctx.fillText(ln, cLeft + 10, r2 + (tLines.length === 1 ? 21 : 13 + li * 16));
+      ctx.fillText(ln, cLeft + 10, r2 + (tLines.length === 1 ? 21 : 13 + li * 16), tbW - 134);
     });
 
     // Bottom 4 metadata cells
@@ -1081,12 +1340,12 @@
       cols.forEach(function (co, ci) {
         ctx.fillStyle = ci === 7 ? "#0f2744" : (ci === 1 ? "#0369a1" : "#1e293b");
         ctx.font = (co.bold ? "700 " : "500 ") + (co.mono ? '10.5px "JetBrains Mono", monospace' : '11px "Inter", system-ui, sans-serif');
-        var lines = wrapLines(ctx, vals[ci], colW[ci] - 12, rowH >= 42 ? 2 : 1);
+        var lines = wrapLines(ctx, vals[ci], colW[ci] - 14, rowH >= 42 ? 2 : 1);
         var lh = 13.5;
         var sy = cy + rowH * 0.5 - ((lines.length - 1) * lh) * 0.5;
         ctx.textAlign = co.align === "right" ? "right" : (co.align === "center" ? "center" : "left");
         var tx = co.align === "right" ? (colX[ci] + colW[ci] - 6) : (co.align === "center" ? (colX[ci] + colW[ci] * 0.5) : (colX[ci] + 6));
-        lines.forEach(function (ln, li) { ctx.fillText(ln, tx, sy + li * lh); });
+        lines.forEach(function (ln, li) { ctx.fillText(ln, tx, sy + li * lh, colW[ci] - 11); });
       });
       cy += rowH;
     });
@@ -1186,9 +1445,15 @@
         if (ri % 2 === 1) { ctx.fillStyle = "#eff6ff"; ctx.fillRect(rx + 2, ry, rightW - 4, rh); }
         ctx.fillStyle = "#475569"; ctx.font = '700 10.5px "Inter", system-ui, sans-serif';
         ctx.fillText(rw[0], rx + 12, ry + rh * 0.5);
-        ctx.fillStyle = ri === 5 ? "#b91c1c" : "#0f172a"; ctx.font = '800 10.5px "JetBrains Mono", monospace';
+        ctx.fillStyle = ri === 5 ? "#b91c1c" : "#0f172a"; ctx.font = '700 10.5px "Inter", system-ui, sans-serif';
         ctx.textAlign = "right";
-        ctx.fillText(wrapLines(ctx, rw[1], rightW * 0.56, 1)[0], rx + rightW - 12, ry + rh * 0.5);
+        var valLines = wrapLines(ctx, rw[1], rightW * 0.62, 2);
+        if (valLines.length === 1) {
+          ctx.fillText(valLines[0], rx + rightW - 12, ry + rh * 0.5, rightW * 0.64);
+        } else {
+          ctx.fillText(valLines[0], rx + rightW - 12, ry + rh * 0.5 - 7, rightW * 0.64);
+          ctx.fillText(valLines[1], rx + rightW - 12, ry + rh * 0.5 + 7, rightW * 0.64);
+        }
         ctx.textAlign = "left";
         ry += rh;
       });
@@ -2506,16 +2771,20 @@
       dxfOkPrefix: "✅ Đã lưu AutoCAD .DXF (9 layer): ",
       vecBusy: "⏳ Đang in PDF Vector chuẩn A1–A3 trực tiếp từ .DXF (nền trắng 100%)...",
       vecOkPrefix: "✅ Đã lưu PDF Vector A1–A3 (từ DXF): ",
+      vecPrintBusy: "⏳ Đang dựng 8 tờ SVG Vector 100% (chữ có dấu + nét CAD sắc lẹm) để In / Lưu PDF...",
+      vecPrintOk: "✅ Đã mở khung In / Lưu PDF Vector 100% (chọn 'Lưu dưới dạng PDF / Save as PDF', khổ A3 ngang)!",
       pkgTitle: "📑 Chọn Định Dạng Xuất Bản Vẽ CAD (Nền Trắng Chuẩn In A1–A3)",
-      pkgSub: "Xuất PDF Vector 100% từ .DXF (phóng to không vỡ nét), Lô bản vẽ nền trắng hoặc file AutoCAD .DXF 9 layer:",
-      pkgVecT: "🖨️ PDF Vector Thuần (Xuất trực tiếp từ .DXF · In A1–A3)",
-      pkgVecD: "100% nét vẽ & chữ Vector nền giấy trắng (chuẩn nét CTB, phóng to 1600% sắc lẹm để in khổ A1–A3 đi nộp)",
-      pkgPdfT: "📄 Lô Bản Vẽ PDF Nền Trắng (Kèm trang Vector CAD + 8 tờ chi tiết & BOQ)",
-      pkgPdfD: "Nền giấy trắng 100% chuẩn TCVN 7285 — trang 1 Vector CAD từ DXF + 8 tờ Mặt bằng, Mặt cắt, 3D & Dự toán",
+      pkgSub: "Khuyên dùng mục đầu để Lưu PDF 100% Vector đủ dấu tiếng Việt & 6 ngôn ngữ (bôi đen copy chữ được, in khổ A1–A3 không vỡ nét):",
+      pkgVecPrintT: "✨ In / Lưu PDF Vector 100% — Trọn Bộ 8 Tờ (Đa Ngôn Ngữ · In A1–A3)",
+      pkgVecPrintD: "Toàn bộ 8 tờ (Mặt bằng, Mặt cắt, Khung tên, Bảng BOQ tiếng Việt có dấu) là Vector thật 100%, copy chữ được, in thẳng A3–A1",
+      pkgVecT: "🖨️ Tải 1-Click PDF Vector Từ .DXF (1 Tờ Mặt Bằng + Mặt Cắt A–A)",
+      pkgVecD: "Tải thẳng file .pdf ~27 KB không qua hộp thoại in — 100% nét vẽ & chữ CAD Vector (không dấu) từ .DXF",
+      pkgPdfT: "📄 Tải 1-Click Lô 9 Tờ PDF Nền Trắng (Tờ 1 Vector DXF + 8 Tờ Chi Tiết)",
+      pkgPdfD: "Tải thẳng 1 file PDF nền giấy trắng 100% chuẩn TCVN 7285 để gửi nhanh qua Zalo / Email",
       pkgDxfT: "📐 Bản Vẽ AutoCAD .DXF Đa Layer (9 Layer chuẩn Xref)",
       pkgDxfD: "Mặt bằng + Mặt cắt A–A tách lớp XD-BE-BTCT, XD-DUONG-BT, CX-CAY-XANH, CN-DONG-CHAY, CD-ONG-KHI, EL-MANG-CAP",
-      pkgBothT: "📦 Xuất Trọn Bộ Hồ Sơ (PDF Vector A1–A3 + Lô 8 tờ PDF + .DXF)",
-      pkgBothD: "Tải đầy đủ cả bản vẽ Vector PDF đi in, bộ thuyết minh/BOQ nền trắng lẫn file .DXF sửa trên AutoCAD",
+      pkgBothT: "📦 Tải Trọn Bộ File (PDF Vector DXF + Lô 9 Tờ PDF + File .DXF)",
+      pkgBothD: "Tải đồng thời tất cả file PDF nền trắng và file .DXF gốc mở trên AutoCAD / ZWCAD / LibreCAD",
       pkgExporting: "⏳ Đang xuất gói bản vẽ nền trắng...",
       pkgDone: "✅ Hoàn tất!\n"
     },
@@ -2530,15 +2799,19 @@
       dxfOkPrefix: "✅ Saved AutoCAD .DXF (9 layers): ",
       vecBusy: "⏳ Plotting true vector A1-A3 PDF directly from .DXF (white paper)...",
       vecOkPrefix: "✅ Saved Vector CAD PDF (from DXF): ",
+      vecPrintBusy: "⏳ Building 8 full-vector SVG sheets (6-language Unicode text) for Print / Save as PDF...",
+      vecPrintOk: "✅ Opened 100% Vector Print / Save-as-PDF (choose 'Save as PDF', A3 Landscape)!",
       pkgTitle: "📑 Choose CAD Export Format (White-Paper A1–A3 Print Ready)",
-      pkgSub: "Plot true vector PDF straight from .DXF, full white-paper dossier PDF, or editable 9-layer AutoCAD .DXF:",
-      pkgVecT: "🖨️ True Vector CAD PDF (Plotted from .DXF · A1–A3 Ready)",
-      pkgVecD: "100% vector lines, circles & selectable text on pure white paper (infinite zoom for A1–A3 plotters)",
-      pkgPdfT: "📄 White-Paper CAD Dossier PDF (Vector Sheet + 8 Framed Sheets & BOQ)",
-      pkgPdfD: "Pure white paper A3 package — Page 1 vector CAD from DXF + 8 discipline sheets & itemized takeoffs",
+      pkgSub: "Use option 1 for 100% True Vector PDF across all 8 sheets (selectable text in all 6 languages, lossless A1–A3 print):",
+      pkgVecPrintT: "✨ Print / Save 100% Vector PDF — All 8 Sheets (6 Languages · A1–A3)",
+      pkgVecPrintD: "100% vector plans, sections, title blocks & selectable Unicode BOQ tables (only 3D preview box uses crisp image)",
+      pkgVecT: "🖨️ 1-Click Vector CAD PDF from .DXF (Plan + Section A-A)",
+      pkgVecD: "Direct ~27 KB vector .pdf download straight from .DXF entities (infinite zoom for A1–A3 plotters)",
+      pkgPdfT: "📄 1-Click White-Paper Dossier PDF (Vector Sheet + 8 Framed Sheets)",
+      pkgPdfD: "Direct 1-file pure white paper A3 package ready for instant email/client sharing",
       pkgDxfT: "📐 Multi-Layer AutoCAD .DXF (9 Engineering Layers)",
       pkgDxfD: "Editable Plan + Section A-A separated into Civil, Roads, Trees, Dims, Process, M&E, Electrical & Title Block",
-      pkgBothT: "📦 Export Complete CAD Bundle (Vector PDF + Dossier PDF + .DXF)",
+      pkgBothT: "📦 Download Complete CAD Bundle (Vector PDF + Dossier PDF + .DXF)",
       pkgBothD: "Save the A1–A3 vector plot PDF, full white-paper dossier PDF, and editable AutoCAD .DXF together",
       pkgExporting: "⏳ Exporting print-ready CAD package...",
       pkgDone: "✅ Complete!\n"
@@ -2683,11 +2956,41 @@
     }
   }
 
+  async function renderAllDossierSvgs(snap, boq) {
+    _renderVectorSvgMode = true;
+    try {
+      return await renderAllDossierSheets(snap, boq);
+    } finally {
+      _renderVectorSvgMode = false;
+    }
+  }
+
+  function renderMasterEstimateSvgs(snap, boq) {
+    _renderVectorSvgMode = true;
+    try {
+      return renderMasterEstimatePages(snap, boq);
+    } finally {
+      _renderVectorSvgMode = false;
+    }
+  }
+
   async function runDrawingPackageExport(mode) {
     var vi = getLang() === "vi";
+    var ui = U();
     var snap = getSnapshotSafe();
     var boq = await computeBoqData(snap);
     var saved = [];
+    if (mode === "vec_print") {
+      toast(ui.vecPrintBusy);
+      var svgs = await renderAllDossierSvgs(snap, boq);
+      var title = "WaterTech_HoSo_BanVe_Vector_A3_" + stampNow();
+      var resPr = await triggerVectorPrintPdf(title, svgs);
+      if (resPr && resPr.ok) {
+        toast(ui.vecPrintOk);
+        saved.push("✨ " + resPr.location_label);
+      }
+      return { ok: Boolean(saved.length), saved: saved };
+    }
     if (mode === "vec_pdf" || mode === "both") {
       var resVec = await exportVectorCadPdf();
       if (resVec && resVec.ok) {
@@ -2745,6 +3048,10 @@
         '</div>' +
         '<div style="font-size:11.5px;color:var(--muted,#cbd5e1);margin-bottom:10px;line-height:1.45;"><b>' + (snap.project_name || "WaterTech") + '</b> — ' + ui.pkgSub + '</div>' +
         '<div style="display:flex;flex-direction:column;gap:8px;">' +
+          '<button type="button" data-dwg-mode="vec_print" style="text-align:left;padding:11px 13px;border-radius:11px;border:1.5px solid #10b981;background:linear-gradient(135deg,#059669,#0284c7);color:#ffffff;cursor:pointer;box-shadow:0 4px 14px rgba(5,150,105,0.28);">' +
+            '<div style="font-size:13px;font-weight:900;">' + ui.pkgVecPrintT + '</div>' +
+            '<div style="font-size:11px;opacity:0.94;margin-top:2px;">' + ui.pkgVecPrintD + '</div>' +
+          '</button>' +
           '<button type="button" data-dwg-mode="vec_pdf" style="text-align:left;padding:11px 13px;border-radius:11px;border:1px solid #06b6d4;background:linear-gradient(135deg,rgba(6,182,212,0.22),rgba(2,132,199,0.14));color:var(--fg,#f8fafc);cursor:pointer;">' +
             '<div style="font-size:13px;font-weight:900;">' + ui.pkgVecT + '</div>' +
             '<div style="font-size:11px;opacity:0.86;margin-top:2px;">' + ui.pkgVecD + '</div>' +
@@ -2797,7 +3104,7 @@
       showDossierVipGateModal(snap, boq);
       return { ok: false, vipRequired: true };
     }
-    if (directMode === "vec_pdf" || directMode === "pdf" || directMode === "dxf" || directMode === "both") {
+    if (directMode === "vec_print" || directMode === "vec_pdf" || directMode === "pdf" || directMode === "dxf" || directMode === "both") {
       try {
         return await runDrawingPackageExport(directMode);
       } catch (err) {
@@ -2831,6 +3138,16 @@
       var pdfName = "WaterTech_DuToan_TongHop_" + st + ".pdf";
       var csvName = "WaterTech_DuToan_BOQ_" + st + ".csv";
       var savedLabels = [];
+
+      if (mode === "vec_print") {
+        var estSvgs = renderMasterEstimateSvgs(snap, boq);
+        var resEstPr = await triggerVectorPrintPdf("WaterTech_DuToan_TongHop_Vector_A3_" + st, estSvgs);
+        if (resEstPr && resEstPr.ok) {
+          savedLabels.push("✨ " + resEstPr.location_label);
+          toast(U().vecPrintOk);
+        }
+        return { ok: Boolean(savedLabels.length), boq: boq, saved: savedLabels };
+      }
 
       if (mode === "pdf" || mode === "both") {
         var pages = renderMasterEstimatePages(snap, boq);
@@ -2892,7 +3209,11 @@
     var pOpex = vi
       ? ('OPEX vận hành dự kiến: ~' + fmtVnd(boq.est_opex_vnd_m3) + ' VNĐ/m³')
       : ('Est. OPEX: ~$' + fmtNum((boq.est_opex_vnd_m3 || 0) / 25400, 2) + ' /m³');
-    var bPdfT = vi ? "📄 Xuất Dự Toán Tổng Hợp — PDF (Khung tên A3)" : "📄 Export Master Estimate — Framed A3 PDF";
+    var bVecEstT = vi ? "✨ In / Lưu Dự Toán PDF Vector 100% (2 Tờ A3 · Đa Ngôn Ngữ)" : "✨ Print / Save 100% Vector Estimate PDF (2 A3 Sheets · 6 Languages)";
+    var bVecEstD = vi
+      ? "Chữ tiếng Việt có dấu & bảng biểu Vector thật 100% (bôi đen copy được, in khổ A3/A1 siêu nét)"
+      : "100% vector tables & selectable Unicode text across all 6 languages (lossless A3/A1 print)";
+    var bPdfT = vi ? "📄 Tải 1-Click Dự Toán Tổng Hợp — PDF (Khung tên A3)" : "📄 1-Click Master Estimate — Framed A3 PDF";
     var bPdfD = vi
       ? "2 tờ trình Chủ đầu tư: Tổng mức đầu tư (G_XD, G_TB, QLDA, TV, Dự phòng) + Tóm tắt 3 hệ"
       : "2 executive sheets: Total CAPEX summary (Civil, M&amp;E, Engineering, Contingency) + 3-discipline breakdown";
@@ -2916,6 +3237,10 @@
           '<div style="font-size:10.5px;color:#7dd3fc;margin-top:2px;">' + pOpex + '</div>' +
         '</div>' +
         '<div style="display:flex;flex-direction:column;gap:8px;opacity:' + (isVip ? '1' : '0.88') + ';">' +
+          '<button type="button" data-est-mode="vec_print" style="text-align:left;padding:11px 13px;border-radius:11px;border:1.5px solid #10b981;background:linear-gradient(135deg,#059669,#0284c7);color:#ffffff;cursor:pointer;">' +
+            '<div style="font-size:13px;font-weight:900;">' + bVecEstT + lockTag + '</div>' +
+            '<div style="font-size:11px;opacity:0.94;margin-top:2px;">' + bVecEstD + '</div>' +
+          '</button>' +
           '<button type="button" data-est-mode="pdf" style="text-align:left;padding:11px 13px;border-radius:11px;border:1px solid #0284c7;background:linear-gradient(135deg,rgba(2,132,199,0.22),rgba(14,165,233,0.12));color:var(--fg,#f8fafc);cursor:pointer;">' +
             '<div style="font-size:13px;font-weight:900;">' + bPdfT + lockTag + '</div>' +
             '<div style="font-size:11px;opacity:0.82;margin-top:2px;">' + bPdfD + '</div>' +
@@ -2971,7 +3296,7 @@
   }
 
   function exportMasterEstimate(directMode) {
-    if (directMode === "pdf" || directMode === "csv" || directMode === "both") {
+    if (directMode === "vec_print" || directMode === "pdf" || directMode === "csv" || directMode === "both") {
       return runMasterEstimateExport(directMode);
     }
     return showMasterEstimatePicker();
@@ -3008,6 +3333,12 @@
     isVipSync: isVipSync,
     buildPdfBlobFromJpegs: buildPdfBlobFromJpegs,
     // Playwright visual inspection helpers
+    buildVectorPrintHtmlTest: async function () {
+      var snap = getSnapshotSafe();
+      var boq = await computeBoqData(snap);
+      var svgs = await renderAllDossierSvgs(snap, boq);
+      return buildVectorPrintHtml("WaterTech_HoSo_BanVe_Vector_A3_Test", svgs);
+    },
     renderAllDossierSheetsTest: async function () {
       var snap = getSnapshotSafe();
       var boq = await computeBoqData(snap);
