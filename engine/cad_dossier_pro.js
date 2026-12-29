@@ -265,9 +265,10 @@
     return computeBoqJsFallback(snap);
   }
 
-  /* ── Authentic Vietnamese Project CAD Drawing Frame (Khung bản vẽ dự án TCVN 7285:2003) ── */
+  /* ── Authentic Vietnamese Project CAD Drawing Frame (Khung bản vẽ dự án TCVN 7285:2003 — 100% Pure White Paper!) ── */
   function createFramedSheet(meta) {
     var c = document.createElement("canvas");
+    c.dataset.wtThemeNative = "1"; // CRITICAL: Bypass theme.js dark-mode canvas color inversion!
     c.width = W;
     c.height = H;
     var ctx = c.getContext("2d");
@@ -329,16 +330,24 @@
     }
     ctx.textAlign = "left";
 
-    // Top-left discipline header bar inside frame
+    // Top-left discipline header bar inside frame (Clean White-Paper A1/A3 Plot Style — Zero dark toner waste!)
     var hdrH = 44;
-    ctx.fillStyle = meta.accentBg || "#0f2744";
+    ctx.fillStyle = "#f1f5f9";
     ctx.fillRect(leftM + 2, inM + 2, W - leftM - inM - 4, hdrH);
-    ctx.fillStyle = "#ffffff";
-    ctx.font = '800 17px "Inter", "Roboto", system-ui, sans-serif';
+    ctx.fillStyle = meta.accentBg || "#0f2744";
+    ctx.fillRect(leftM + 2, inM + 2, 7, hdrH);
+    ctx.strokeStyle = "#0f172a";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(leftM + 2, inM + 2 + hdrH);
+    ctx.lineTo(W - inM - 2, inM + 2 + hdrH);
+    ctx.stroke();
+    ctx.fillStyle = "#0f172a";
+    ctx.font = '900 16.5px "Inter", "Roboto", system-ui, sans-serif';
     ctx.textBaseline = "middle";
-    ctx.fillText(meta.sheetHeader || meta.title, leftM + 16, inM + 2 + hdrH * 0.5);
+    ctx.fillText(meta.sheetHeader || meta.title, leftM + 18, inM + 2 + hdrH * 0.5);
     ctx.textAlign = "right";
-    ctx.fillStyle = "#bae6fd";
+    ctx.fillStyle = "#0369a1";
     ctx.font = '800 13px "JetBrains Mono", monospace';
     ctx.fillText(meta.dwgNo + "  |  " + meta.sheetIndex, W - inM - 16, inM + 2 + hdrH * 0.5);
     ctx.textAlign = "left";
@@ -374,15 +383,15 @@
       ctx.beginPath(); ctx.moveTo(bx, r3); ctx.lineTo(bx, tbY + tbH); ctx.stroke();
     });
 
-    // Left brand/consultant stamp strip
-    ctx.fillStyle = "#0f2744";
+    // Left brand/consultant stamp strip (Clean print-ready light style)
+    ctx.fillStyle = "#f1f5f9";
     ctx.fillRect(tbX + 1, tbY + 1, 110, 32);
-    ctx.fillStyle = "#38bdf8";
+    ctx.fillStyle = "#0369a1";
     ctx.font = '900 11px "JetBrains Mono", monospace';
     ctx.textAlign = "center";
     ctx.fillText("WATERTECH", tbX + 56, tbY + 13);
-    ctx.fillStyle = "#e2e8f0";
-    ctx.font = '700 8.5px "Inter", system-ui, sans-serif';
+    ctx.fillStyle = "#334155";
+    ctx.font = '800 8.5px "Inter", system-ui, sans-serif';
     ctx.fillText("CAD STUDIO", tbX + 56, tbY + 25);
 
     ctx.fillStyle = "#334155";
@@ -991,16 +1000,22 @@
     ctx.lineWidth = 1.6;
     ctx.strokeRect(x, y, w, h);
 
-    // Banner
+    // Banner (Clean White-Paper Submission Print Style!)
     var banH = 38;
-    ctx.fillStyle = "#0f2744";
+    ctx.fillStyle = "#f1f5f9";
     ctx.fillRect(x, y, w, banH);
-    ctx.fillStyle = "#ffffff";
-    ctx.font = '800 14.5px "Inter", system-ui, sans-serif';
+    ctx.fillStyle = "#0f2744";
+    ctx.fillRect(x, y, 6, banH);
+    ctx.strokeStyle = "#0f172a";
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(x, y + banH); ctx.lineTo(x + w, y + banH); ctx.stroke();
+    ctx.fillStyle = "#0f172a";
+    ctx.font = '900 14px "Inter", system-ui, sans-serif';
     ctx.textBaseline = "middle";
-    ctx.fillText(disc.title, x + 14, y + banH * 0.5);
+    ctx.fillText(disc.title, x + 16, y + banH * 0.5);
     ctx.textAlign = "right";
-    ctx.fillStyle = "#7dd3fc";
+    ctx.fillStyle = "#0369a1";
     ctx.font = '700 11.5px "JetBrains Mono", monospace';
     ctx.fillText(disc.standard_ref || "", x + w - 14, y + banH * 0.5);
     ctx.textAlign = "left";
@@ -1476,24 +1491,26 @@
       });
       var ctx = sh.ctx, x = sh.workX, y = sh.workY, w = sh.workW, h = sh.workH;
 
-      // Top 4 Executive KPI Cards
+      // Top 4 Executive KPI Cards (Pure White-Paper Print-Shop Style — Zero black ink blocks!)
       var kpiH = 96;
       var kGap = 12;
       var kw = (w - kGap * 3) / 4;
       var kpis = [
-        { lbl: "TỔNG MỨC ĐẦU TƯ (G_TMĐT)", val: fmtVnd(boq.total_capex_vnd) + " VNĐ", sub: "≈ $" + fmtVnd(boq.total_capex_usd) + " USD (đã gồm VAT & Dự phòng)", bg: "#0f2744", fg: "#fbbf24" },
-        { lbl: "SUẤT ĐẦU TƯ ĐƠN VỊ", val: fmtNum(boq.unit_capex_mvnd_m3, 2) + " Tr.VNĐ / m³", sub: "Quy mô Q = " + snap.flow_m3d + " m³/ngày · " + snap.bio_mode, bg: "#0c4a6e", fg: "#7dd3fc" },
-        { lbl: "TỶ TRỌNG XD / THIẾT BỊ", val: Math.round((boq.g_xd_vnd / boq.total_capex_vnd) * 100) + "% XD · " + Math.round((boq.g_tb_vnd / boq.total_capex_vnd) * 100) + "% TB", sub: "G_XD: " + fmtVnd(boq.g_xd_vnd) + " | G_TB: " + fmtVnd(boq.g_tb_vnd), bg: "#065f46", fg: "#6ee7b7" },
-        { lbl: "CHI PHÍ VẬN HÀNH (OPEX)", val: fmtVnd(boq.est_opex_vnd_m3) + " VNĐ / m³", sub: "Điện thổi khí + NaOCl/Hóa chất + Bùn thải", bg: "#7c2d12", fg: "#fdba74" }
+        { lbl: "TỔNG MỨC ĐẦU TƯ (G_TMĐT)", val: fmtVnd(boq.total_capex_vnd) + " VNĐ", sub: "≈ $" + fmtVnd(boq.total_capex_usd) + " USD (đã gồm VAT & Dự phòng)", accent: "#b91c1c", fg: "#b91c1c" },
+        { lbl: "SUẤT ĐẦU TƯ ĐƠN VỊ", val: fmtNum(boq.unit_capex_mvnd_m3, 2) + " Tr.VNĐ / m³", sub: "Quy mô Q = " + snap.flow_m3d + " m³/ngày · " + snap.bio_mode, accent: "#0369a1", fg: "#0f2744" },
+        { lbl: "TỶ TRỌNG XD / THIẾT BỊ", val: Math.round((boq.g_xd_vnd / boq.total_capex_vnd) * 100) + "% XD · " + Math.round((boq.g_tb_vnd / boq.total_capex_vnd) * 100) + "% TB", sub: "G_XD: " + fmtVnd(boq.g_xd_vnd) + " | G_TB: " + fmtVnd(boq.g_tb_vnd), accent: "#059669", fg: "#065f46" },
+        { lbl: "CHI PHÍ VẬN HÀNH (OPEX)", val: fmtVnd(boq.est_opex_vnd_m3) + " VNĐ / m³", sub: "Điện thổi khí + NaOCl/Hóa chất + Bùn thải", accent: "#c2410c", fg: "#9a3412" }
       ];
       kpis.forEach(function (kp, ki) {
         var kx = x + ki * (kw + kGap);
-        ctx.fillStyle = kp.bg; ctx.fillRect(kx, y, kw, kpiH);
-        ctx.fillStyle = "#e2e8f0"; ctx.font = '800 10.5px "Inter", system-ui, sans-serif'; ctx.textBaseline = "top";
-        ctx.fillText(kp.lbl, kx + 14, y + 12);
+        ctx.fillStyle = "#f8fafc"; ctx.fillRect(kx, y, kw, kpiH);
+        ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 1.4; ctx.strokeRect(kx, y, kw, kpiH);
+        ctx.fillStyle = kp.accent; ctx.fillRect(kx, y, kw, 5);
+        ctx.fillStyle = "#475569"; ctx.font = '800 10.5px "Inter", system-ui, sans-serif'; ctx.textBaseline = "top";
+        ctx.fillText(kp.lbl, kx + 14, y + 14);
         ctx.fillStyle = kp.fg; ctx.font = '900 19px "JetBrains Mono", monospace';
         ctx.fillText(wrapLines(ctx, kp.val, kw - 28, 1)[0], kx + 14, y + 36);
-        ctx.fillStyle = "#cbd5e1"; ctx.font = '600 10px "Inter", system-ui, sans-serif';
+        ctx.fillStyle = "#334155"; ctx.font = '600 10px "Inter", system-ui, sans-serif';
         ctx.fillText(wrapLines(ctx, kp.sub, kw - 28, 1)[0], kx + 14, y + 68);
       });
 
@@ -1695,17 +1712,168 @@
     return [1754, 1240];
   }
 
-  function buildPdfBlobFromJpegs(dataUrls, landscape) {
-    var pageW = landscape !== false ? 841.89 : 595.28;
-    var pageH = landscape !== false ? 595.28 : 841.89;
-    var enc = new window.TextEncoder();
-    var pages = (dataUrls || []).map(function (u) {
-      var b = dataUrlToUint8(u);
-      var dims = readJpegDims(b);
-      return { bytes: b, w: dims[0], h: dims[1] };
+  /* ── True ∞-DPI Vector PDF 1.4 CAD Plotter (Parses AutoCAD .DXF -> Pure White A3/A1 Plotter PDF!) ── */
+  function pdfEscText(s) {
+    return String(s || "")
+      .replace(/[^\x20-\x7E]/g, " ")
+      .replace(/\\/g, "\\\\")
+      .replace(/\(/g, "\\(")
+      .replace(/\)/g, "\\)");
+  }
+
+  function parseDxfEntities(dxfText) {
+    var lines = String(dxfText || "").split(/\r?\n/);
+    var inEnts = false;
+    var ents = [];
+    var cur = null;
+    for (var i = 0; i + 1 < lines.length; i += 2) {
+      var code = lines[i].trim();
+      var val = lines[i + 1].trim();
+      if (code === "2" && val === "ENTITIES") { inEnts = true; continue; }
+      if (!inEnts) continue;
+      if (code === "0") {
+        if (cur) ents.push(cur);
+        if (val === "ENDSEC" || val === "EOF") { cur = null; break; }
+        cur = { type: val, layer: "0" };
+        continue;
+      }
+      if (!cur) continue;
+      if (code === "8") cur.layer = val;
+      else if (code === "10") cur.x1 = parseFloat(val);
+      else if (code === "20") cur.y1 = parseFloat(val);
+      else if (code === "11") cur.x2 = parseFloat(val);
+      else if (code === "21") cur.y2 = parseFloat(val);
+      else if (code === "40") cur.r = parseFloat(val);
+      else if (code === "72") cur.hAlign = parseInt(val, 10);
+      else if (code === "1") cur.text = val;
+    }
+    if (cur) ents.push(cur);
+    return ents;
+  }
+
+  function buildVectorPdfStreamFromDxf(dxfText, pageW, pageH) {
+    var ents = parseDxfEntities(dxfText);
+    var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    function expand(x, y) {
+      if (!isFinite(x) || !isFinite(y)) return;
+      if (x < minX) minX = x;
+      if (x > maxX) maxX = x;
+      if (y < minY) minY = y;
+      if (y > maxY) maxY = y;
+    }
+    ents.forEach(function (e) {
+      if (e.type === "LINE") { expand(e.x1, e.y1); expand(e.x2, e.y2); }
+      else if (e.type === "CIRCLE") {
+        var r = Number(e.r || 0);
+        expand(e.x1 - r, e.y1 - r); expand(e.x1 + r, e.y1 + r);
+      } else if (e.type === "TEXT") {
+        expand(e.x1, e.y1);
+      }
     });
-    var n = pages.length;
-    var totalObjs = 2 + n * 3;
+    if (!isFinite(minX) || maxX <= minX || maxY <= minY) {
+      minX = -5; minY = -10; maxX = 35; maxY = 20;
+    }
+
+    var margin = 24;
+    var spanX = Math.max(1, maxX - minX);
+    var spanY = Math.max(1, maxY - minY);
+    var sc = Math.min((pageW - margin * 2) / spanX, (pageH - margin * 2) / spanY);
+    var ox = (pageW - spanX * sc) * 0.5 - minX * sc;
+    var oy = (pageH - spanY * sc) * 0.5 - minY * sc;
+    var tx = function (x) { return (ox + x * sc).toFixed(2); };
+    var ty = function (y) { return (oy + y * sc).toFixed(2); };
+
+    // Authentic TCVN A1-A3 White-Paper Plotter CTB Pen Table (RGB 0..1, lineWidth pt, dash)
+    var CTB = {
+      "KHUNG-TEN":     { rgb: "0.05 0.08 0.14", w: 1.05, dash: "[] 0 d" },
+      "XD-BE-BTCT":    { rgb: "0.06 0.09 0.15", w: 0.90, dash: "[] 0 d" },
+      "XD-DUONG-BT":   { rgb: "0.38 0.43 0.49", w: 0.55, dash: "[] 0 d" },
+      "CX-CAY-XANH":   { rgb: "0.08 0.48 0.22", w: 0.52, dash: "[] 0 d" },
+      "XD-KICH-THUOC": { rgb: "0.14 0.24 0.36", w: 0.45, dash: "[] 0 d" },
+      "CN-DONG-CHAY":  { rgb: "0.01 0.41 0.63", w: 0.72, dash: "[] 0 d" },
+      "CD-ONG-KHI":    { rgb: "0.78 0.28 0.05", w: 0.65, dash: "[5 3] 0 d" },
+      "EL-MANG-CAP":   { rgb: "0.72 0.11 0.11", w: 0.65, dash: "[5 3] 0 d" },
+      "RANH-DAT":      { rgb: "0.02 0.50 0.35", w: 0.75, dash: "[8 3 1.5 3] 0 d" }
+    };
+    var defPen = { rgb: "0.10 0.12 0.16", w: 0.55, dash: "[] 0 d" };
+
+    var ops = [];
+    // Pure white architectural plotting paper background!
+    ops.push("q");
+    ops.push("1 1 1 rg 0 0 " + pageW.toFixed(2) + " " + pageH.toFixed(2) + " re f");
+    ops.push("1 J 1 j"); // round caps & joins for crisp plotter corners
+
+    var lastKey = "";
+    function useLayer(layerName, isText) {
+      var pen = CTB[layerName] || defPen;
+      var k = layerName + (isText ? "|T" : "|S");
+      if (k === lastKey) return;
+      lastKey = k;
+      if (isText) {
+        ops.push(pen.rgb + " rg");
+      } else {
+        ops.push(pen.rgb + " RG " + pen.w.toFixed(2) + " w " + pen.dash);
+      }
+    }
+
+    var K = 0.55228475;
+    for (var idx = 0; idx < ents.length; idx++) {
+      var e = ents[idx];
+      if (e.type === "LINE" && isFinite(e.x1) && isFinite(e.y1) && isFinite(e.x2) && isFinite(e.y2)) {
+        useLayer(e.layer, false);
+        ops.push(tx(e.x1) + " " + ty(e.y1) + " m " + tx(e.x2) + " " + ty(e.y2) + " l S");
+      } else if (e.type === "CIRCLE" && isFinite(e.x1) && isFinite(e.y1) && isFinite(e.r) && e.r > 0) {
+        useLayer(e.layer, false);
+        var cx = ox + e.x1 * sc;
+        var cy = oy + e.y1 * sc;
+        var rr = e.r * sc;
+        var kr = rr * K;
+        ops.push(
+          (cx + rr).toFixed(2) + " " + cy.toFixed(2) + " m " +
+          (cx + rr).toFixed(2) + " " + (cy + kr).toFixed(2) + " " + (cx + kr).toFixed(2) + " " + (cy + rr).toFixed(2) + " " + cx.toFixed(2) + " " + (cy + rr).toFixed(2) + " c " +
+          (cx - kr).toFixed(2) + " " + (cy + rr).toFixed(2) + " " + (cx - rr).toFixed(2) + " " + (cy + kr).toFixed(2) + " " + (cx - rr).toFixed(2) + " " + cy.toFixed(2) + " c " +
+          (cx - rr).toFixed(2) + " " + (cy - kr).toFixed(2) + " " + (cx - kr).toFixed(2) + " " + (cy - rr).toFixed(2) + " " + cx.toFixed(2) + " " + (cy - rr).toFixed(2) + " c " +
+          (cx + kr).toFixed(2) + " " + (cy - rr).toFixed(2) + " " + (cx + rr).toFixed(2) + " " + (cy - kr).toFixed(2) + " " + (cx + rr).toFixed(2) + " " + cy.toFixed(2) + " c S"
+        );
+      } else if (e.type === "TEXT" && e.text && isFinite(e.x1) && isFinite(e.y1)) {
+        useLayer(e.layer, true);
+        var fs = Math.max(4.8, Math.min(18, Number(e.r || 0.25) * sc * 1.15));
+        var str = pdfEscText(e.text);
+        var pxT = ox + ((e.hAlign === 1 && isFinite(e.x2)) ? e.x2 : e.x1) * sc;
+        var pyT = oy + ((e.hAlign === 1 && isFinite(e.y2)) ? e.y2 : e.y1) * sc;
+        if (e.hAlign === 1) pxT -= (str.length * fs * 0.52) * 0.5;
+        ops.push("BT /F1 " + fs.toFixed(2) + " Tf " + pxT.toFixed(2) + " " + pyT.toFixed(2) + " Td (" + str + ") Tj ET");
+      }
+    }
+    ops.push("Q\n");
+    return ops.join("\n");
+  }
+
+  function buildPdfBlobFromJpegs(items, landscape) {
+    // Supports BOTH 100% True Vector CAD pages ({type:'vector_dxf', dxf, pageW, pageH}) AND pure-white-paper JPEG sheets!
+    var defW = landscape !== false ? 1190.55 : 595.28; // A3 Landscape (420x297mm) default for crisp A1-A3 plotting!
+    var defH = landscape !== false ? 841.89 : 841.89;
+    var enc = new window.TextEncoder();
+    var pages = (items || []).map(function (it) {
+      if (it && typeof it === "object" && it.type === "vector_dxf") {
+        var pw = it.pageW || 1190.55;
+        var ph = it.pageH || 841.89;
+        return { kind: "vector", stream: buildVectorPdfStreamFromDxf(it.dxf, pw, ph), pageW: pw, pageH: ph };
+      }
+      var b = dataUrlToUint8(it);
+      var dims = readJpegDims(b);
+      return { kind: "jpeg", bytes: b, w: dims[0], h: dims[1], pageW: defW, pageH: defH };
+    });
+
+    // Allocate object IDs dynamically (1=Catalog, 2=Pages, 3=Helvetica Type1 Font)
+    var nextId = 4;
+    var pageMeta = pages.map(function (p) {
+      if (p.kind === "vector") {
+        return { pageId: nextId++, contentId: nextId++, p: p };
+      }
+      return { pageId: nextId++, imgId: nextId++, contentId: nextId++, p: p };
+    });
+    var totalObjs = nextId - 1;
     var parts = [];
     var byteLen = 0;
     var offsets = new Array(totalObjs + 1).fill(0);
@@ -1727,32 +1895,35 @@
     pushStr("%PDF-1.4\n%");
     pushBytes(new Uint8Array([0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
     pushObj(1, "<< /Type /Catalog /Pages 2 0 R >>");
+    pushObj(2, "<< /Type /Pages /Kids [" + pageMeta.map(function (m) { return m.pageId + " 0 R"; }).join(" ") + "] /Count " + pageMeta.length + " >>");
+    pushObj(3, "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
 
-    var kids = [];
-    for (var k = 0; k < n; k++) kids.push((3 + k * 3) + " 0 R");
-    pushObj(2, "<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + n + " >>");
+    for (var i = 0; i < pageMeta.length; i++) {
+      var pm = pageMeta[i];
+      var p = pm.p;
+      if (p.kind === "vector") {
+        pushObj(pm.pageId, "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + p.pageW.toFixed(2) + " " + p.pageH.toFixed(2) + "] /Resources << /Font << /F1 3 0 R >> >> /Contents " + pm.contentId + " 0 R >>");
+        var vBytes = enc.encode(p.stream);
+        offsets[pm.contentId] = byteLen;
+        pushStr(pm.contentId + " 0 obj\n<< /Length " + vBytes.length + " >>\nstream\n");
+        pushBytes(vBytes);
+        pushStr("\nendstream\nendobj\n");
+      } else {
+        var imName = "Im" + i;
+        pushObj(pm.pageId, "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + p.pageW.toFixed(2) + " " + p.pageH.toFixed(2) + "] /Resources << /XObject << /" + imName + " " + pm.imgId + " 0 R >> >> /Contents " + pm.contentId + " 0 R >>");
+        offsets[pm.imgId] = byteLen;
+        pushStr(pm.imgId + " 0 obj\n<< /Type /XObject /Subtype /Image /Width " + p.w + " /Height " + p.h + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + p.bytes.length + " >>\nstream\n");
+        pushBytes(p.bytes);
+        pushStr("\nendstream\nendobj\n");
 
-    for (var i = 0; i < n; i++) {
-      var p = pages[i];
-      var pageId = 3 + i * 3;
-      var imgId = 4 + i * 3;
-      var contentId = 5 + i * 3;
-      var imName = "Im" + i;
-
-      pushObj(pageId, "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW.toFixed(2) + " " + pageH.toFixed(2) + "] /Resources << /XObject << /" + imName + " " + imgId + " 0 R >> >> /Contents " + contentId + " 0 R >>");
-
-      offsets[imgId] = byteLen;
-      pushStr(imgId + " 0 obj\n<< /Type /XObject /Subtype /Image /Width " + p.w + " /Height " + p.h + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + p.bytes.length + " >>\nstream\n");
-      pushBytes(p.bytes);
-      pushStr("\nendstream\nendobj\n");
-
-      var sc = Math.min(pageW / p.w, pageH / p.h);
-      var dw = p.w * sc;
-      var dh = p.h * sc;
-      var tx = (pageW - dw) * 0.5;
-      var ty = (pageH - dh) * 0.5;
-      var stream = "q\n" + dw.toFixed(2) + " 0 0 " + dh.toFixed(2) + " " + tx.toFixed(2) + " " + ty.toFixed(2) + " cm\n/" + imName + " Do\nQ\n";
-      pushObj(contentId, "<< /Length " + stream.length + " >>\nstream\n" + stream + "endstream");
+        var scJ = Math.min(p.pageW / p.w, p.pageH / p.h);
+        var dw = p.w * scJ;
+        var dh = p.h * scJ;
+        var txJ = (p.pageW - dw) * 0.5;
+        var tyJ = (p.pageH - dh) * 0.5;
+        var streamJ = "q\n" + dw.toFixed(2) + " 0 0 " + dh.toFixed(2) + " " + txJ.toFixed(2) + " " + tyJ.toFixed(2) + " cm\n/" + imName + " Do\nQ\n";
+        pushObj(pm.contentId, "<< /Length " + streamJ.length + " >>\nstream\n" + streamJ + "endstream");
+      }
     }
 
     var xrefPos = byteLen;
@@ -1762,6 +1933,10 @@
     }
     pushStr("trailer\n<< /Size " + (totalObjs + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefPos + "\n%%EOF\n");
     return new Blob(parts, { type: "application/pdf" });
+  }
+
+  function buildVectorPdfBlobFromDxf(dxfText) {
+    return buildPdfBlobFromJpegs([{ type: "vector_dxf", dxf: dxfText, pageW: 1190.55, pageH: 841.89 }], true);
   }
 
   function triggerBrowserDownload(blob, filename) {
@@ -1937,7 +2112,7 @@
     rect("KHUNG-TEN", minX, minY, maxX - minX, maxY - minY);
     rect("KHUNG-TEN", minX + 0.4, minY + 0.4, maxX - minX - 0.8, maxY - minY - 0.8);
     text("KHUNG-TEN", minX + 1.2, maxY - 1.4, 0.55, "WATERTECH CAD STUDIO - MULTI-LAYER PLAN & SECTION A-A (UNITS: METERS)");
-    text("KHUNG-TEN", 0, B + 2.1, 0.44, "VIEW 1: GENERAL LAYOUT PLAN (CIVIL + PROCESS + M&E + ELECTRICAL)");
+    text("KHUNG-TEN", 0, Math.max(B + 2.1, siteY + siteB + 1.25), 0.44, "VIEW 1: GENERAL LAYOUT PLAN (CIVIL + PROCESS + M&E + ELECTRICAL)");
 
     rect("RANH-DAT", siteX, siteY, siteL, siteB);
     text("RANH-DAT", siteX + 0.35, siteY + siteB + 0.25, 0.30, "SITE BOUNDARY: " + siteL.toFixed(1) + "m x " + siteB.toFixed(1) + "m");
@@ -2112,9 +2287,10 @@
     line("KHUNG-TEN", tbX, tbY + 2.55, tbX + tbW, tbY + 2.55);
     line("KHUNG-TEN", tbX, tbY + 1.50, tbX + tbW, tbY + 1.50);
     line("KHUNG-TEN", tbX, tbY + 0.72, tbX + tbW, tbY + 0.72);
-    text("KHUNG-TEN", tbX + 0.35, tbY + 2.90, 0.34, "PROJECT: " + dxfAscii(snap.project_name).slice(0, 42));
-    text("KHUNG-TEN", tbX + 0.35, tbY + 1.88, 0.28, "Q = " + qDay.toFixed(0) + " m3/d (Kp=" + Number(snap.peak_factor || 1.8).toFixed(1) + "x) | CORE: " + bio + " | STD: " + dxfAscii(snap.standard_label));
-    text("KHUNG-TEN", tbX + 0.35, tbY + 0.98, 0.26, (isDet ? "DETACHED CAMPUS: " : "OVERALL: ") + L.toFixed(2) + " x " + B.toFixed(2) + " x " + H.toFixed(2) + " m (t=" + t.toFixed(2) + "m) | POWER: " + Number(snap.power_kw || 0).toFixed(1) + " kW");
+    text("KHUNG-TEN", tbX + 0.35, tbY + 2.90, 0.32, "PROJECT: " + dxfAscii(snap.project_name).slice(0, 40));
+    var shortStd = dxfAscii(snap.standard_label).split("(")[0].trim().slice(0, 26);
+    text("KHUNG-TEN", tbX + 0.35, tbY + 1.88, 0.26, "Q=" + qDay.toFixed(0) + " m3/d (Kp=" + Number(snap.peak_factor || 1.8).toFixed(1) + ") | " + bio + " | " + shortStd);
+    text("KHUNG-TEN", tbX + 0.35, tbY + 0.98, 0.25, (isDet ? "CAMPUS: " : "OVERALL: ") + L.toFixed(2) + "x" + B.toFixed(2) + "x" + H.toFixed(2) + "m (t=" + t.toFixed(2) + "m)");
     text("KHUNG-TEN", tbX + 0.35, tbY + 0.24, 0.24, "DWG: XLNT-CAD-01 | SCALE 1:100 | WATERTECH EXPLAINED STUDIO");
 
     pair(0, "ENDSEC");
@@ -2123,7 +2299,8 @@
   }
 
   async function savePdfUnified(filename, pages, landscape) {
-    if (window.WaterTechVault && typeof window.WaterTechVault.exportPdf === "function") {
+    var hasVector = (pages || []).some(function (p) { return p && typeof p === "object" && p.type === "vector_dxf"; });
+    if (!hasVector && window.WaterTechVault && typeof window.WaterTechVault.exportPdf === "function") {
       var r = await window.WaterTechVault.exportPdf(filename, pages, landscape);
       if (r && r.ok) {
         notifyNativeShareBar(r, "application/pdf");
@@ -2131,7 +2308,48 @@
       }
     }
     var blob = buildPdfBlobFromJpegs(pages, landscape);
+    if (window.WaterTechVault && typeof window.WaterTechVault.exportFile === "function") {
+      try {
+        var ab = await blob.arrayBuffer();
+        var u8 = new Uint8Array(ab);
+        var bin = "";
+        for (var bi = 0; bi < u8.length; bi += 8192) {
+          bin += String.fromCharCode.apply(null, u8.subarray(bi, bi + 8192));
+        }
+        var rf = await window.WaterTechVault.exportFile(filename, btoa(bin));
+        if (rf && rf.ok) {
+          notifyNativeShareBar(rf, "application/pdf");
+          return rf;
+        }
+      } catch (_) {}
+    }
     return triggerBrowserDownload(blob, filename);
+  }
+
+  async function exportVectorCadPdf() {
+    var isVip = await checkVerifiedVip();
+    var snap = getSnapshotSafe();
+    if (!isVip) {
+      var boq = await computeBoqData(snap);
+      showDossierVipGateModal(snap, boq);
+      return { ok: false, vipRequired: true };
+    }
+    var ui = U();
+    toast(ui.vecBusy);
+    try {
+      var dxfText = buildMultiLayerDxfJs(snap);
+      var fname = "WaterTech_CAD_Vector_A1_A3_" + stampNow() + ".pdf";
+      var res = await savePdfUnified(fname, [{ type: "vector_dxf", dxf: dxfText, pageW: 1190.55, pageH: 841.89 }], true);
+      if (res && res.ok) {
+        var kb = Math.max(1, Math.round((res.bytes || 0) / 1024));
+        toast(ui.vecOkPrefix + res.location_label + " (" + kb + " KB)");
+        return res;
+      }
+      return { ok: false };
+    } catch (err) {
+      toast(ui.cadErrPrefix + String(err));
+      return null;
+    }
   }
 
   async function saveCsvUnified(filename, snap, boq) {
@@ -2284,17 +2502,21 @@
       dxfErrPrefix: "⚠️ Lỗi xuất bản vẽ AutoCAD .DXF: ",
       estErrPrefix: "⚠️ Lỗi xuất dự toán tổng hợp: ",
       bundleD: "Lưu cùng lúc cả file PDF khung tên lẫn file bảng khối lượng CSV / Excel",
-      dxfBusy: "⏳ Đang xuất bản vẽ AutoCAD .DXF 7 layer (Mặt bằng + Mặt cắt A–A)...",
-      dxfOkPrefix: "✅ Đã lưu AutoCAD .DXF (7 layer): ",
-      pkgTitle: "📑 Chọn Định Dạng Xuất Bản Vẽ CAD",
-      pkgSub: "Xuất Lô 8 tờ PDF khung tên chuẩn in ấn hoặc file AutoCAD .DXF 7 layer tách lớp trực tiếp:",
-      pkgPdfT: "📄 Lô 8 Bản Vẽ PDF Khung Tên + Dự Toán Từng Hệ",
-      pkgPdfD: "8 tờ A3 nền trắng chuẩn TCVN 7285 (Bìa, Xây dựng, Công nghệ, Cơ điện, Điện + BOQ)",
-      pkgDxfT: "📐 Bản Vẽ AutoCAD .DXF Đa Layer (7 Layer chuẩn Xref)",
-      pkgDxfD: "Mặt bằng + Mặt cắt A–A tách lớp XD-BE-BTCT, XD-KICH-THUOC, CN-DONG-CHAY, CD-ONG-KHI, EL-MANG-CAP",
-      pkgBothT: "📦 Xuất Trọn Bộ Cả 2 (8 Tờ PDF + File AutoCAD .DXF)",
-      pkgBothD: "Tải đồng thời cả bộ PDF trình duyệt lẫn file .DXF mở trực tiếp trên AutoCAD / ZWCAD / LibreCAD",
-      pkgExporting: "⏳ Đang xuất gói bản vẽ...",
+      dxfBusy: "⏳ Đang xuất bản vẽ AutoCAD .DXF 9 layer (Mặt bằng + Mặt cắt A–A)...",
+      dxfOkPrefix: "✅ Đã lưu AutoCAD .DXF (9 layer): ",
+      vecBusy: "⏳ Đang in PDF Vector chuẩn A1–A3 trực tiếp từ .DXF (nền trắng 100%)...",
+      vecOkPrefix: "✅ Đã lưu PDF Vector A1–A3 (từ DXF): ",
+      pkgTitle: "📑 Chọn Định Dạng Xuất Bản Vẽ CAD (Nền Trắng Chuẩn In A1–A3)",
+      pkgSub: "Xuất PDF Vector 100% từ .DXF (phóng to không vỡ nét), Lô bản vẽ nền trắng hoặc file AutoCAD .DXF 9 layer:",
+      pkgVecT: "🖨️ PDF Vector Thuần (Xuất trực tiếp từ .DXF · In A1–A3)",
+      pkgVecD: "100% nét vẽ & chữ Vector nền giấy trắng (chuẩn nét CTB, phóng to 1600% sắc lẹm để in khổ A1–A3 đi nộp)",
+      pkgPdfT: "📄 Lô Bản Vẽ PDF Nền Trắng (Kèm trang Vector CAD + 8 tờ chi tiết & BOQ)",
+      pkgPdfD: "Nền giấy trắng 100% chuẩn TCVN 7285 — trang 1 Vector CAD từ DXF + 8 tờ Mặt bằng, Mặt cắt, 3D & Dự toán",
+      pkgDxfT: "📐 Bản Vẽ AutoCAD .DXF Đa Layer (9 Layer chuẩn Xref)",
+      pkgDxfD: "Mặt bằng + Mặt cắt A–A tách lớp XD-BE-BTCT, XD-DUONG-BT, CX-CAY-XANH, CN-DONG-CHAY, CD-ONG-KHI, EL-MANG-CAP",
+      pkgBothT: "📦 Xuất Trọn Bộ Hồ Sơ (PDF Vector A1–A3 + Lô 8 tờ PDF + .DXF)",
+      pkgBothD: "Tải đầy đủ cả bản vẽ Vector PDF đi in, bộ thuyết minh/BOQ nền trắng lẫn file .DXF sửa trên AutoCAD",
+      pkgExporting: "⏳ Đang xuất gói bản vẽ nền trắng...",
       pkgDone: "✅ Hoàn tất!\n"
     },
     en: {
@@ -2304,17 +2526,21 @@
       dxfErrPrefix: "⚠️ AutoCAD .DXF export error: ",
       estErrPrefix: "⚠️ Master estimate export error: ",
       bundleD: "Save both the framed executive PDF and itemized Excel/CSV BOQ sheet in one click",
-      dxfBusy: "⏳ Exporting 7-layer AutoCAD .DXF (Plan + Section A-A)...",
-      dxfOkPrefix: "✅ Saved AutoCAD .DXF (7 layers): ",
-      pkgTitle: "📑 Choose CAD Drawing Export Format",
-      pkgSub: "Export the 8-sheet print-ready framed PDF package or editable 7-layer AutoCAD .DXF file:",
-      pkgPdfT: "📄 8-Sheet Framed CAD PDF + Per-System BOQ",
-      pkgPdfD: "8 print-ready A3 sheets (Cover, Civil, Process, M&E, Electrical + itemized takeoffs)",
-      pkgDxfT: "📐 Multi-Layer AutoCAD .DXF (7 Engineering Layers)",
-      pkgDxfD: "Editable Plan + Section A-A separated into Civil, Dims, Process, M&E, Electrical, Site & Title Block",
-      pkgBothT: "📦 Export Complete CAD Bundle (8-Sheet PDF + .DXF)",
-      pkgBothD: "Save both the client-ready PDF package and editable .DXF for AutoCAD / BricsCAD / LibreCAD",
-      pkgExporting: "⏳ Exporting CAD package...",
+      dxfBusy: "⏳ Exporting 9-layer AutoCAD .DXF (Plan + Section A-A)...",
+      dxfOkPrefix: "✅ Saved AutoCAD .DXF (9 layers): ",
+      vecBusy: "⏳ Plotting true vector A1-A3 PDF directly from .DXF (white paper)...",
+      vecOkPrefix: "✅ Saved Vector CAD PDF (from DXF): ",
+      pkgTitle: "📑 Choose CAD Export Format (White-Paper A1–A3 Print Ready)",
+      pkgSub: "Plot true vector PDF straight from .DXF, full white-paper dossier PDF, or editable 9-layer AutoCAD .DXF:",
+      pkgVecT: "🖨️ True Vector CAD PDF (Plotted from .DXF · A1–A3 Ready)",
+      pkgVecD: "100% vector lines, circles & selectable text on pure white paper (infinite zoom for A1–A3 plotters)",
+      pkgPdfT: "📄 White-Paper CAD Dossier PDF (Vector Sheet + 8 Framed Sheets & BOQ)",
+      pkgPdfD: "Pure white paper A3 package — Page 1 vector CAD from DXF + 8 discipline sheets & itemized takeoffs",
+      pkgDxfT: "📐 Multi-Layer AutoCAD .DXF (9 Engineering Layers)",
+      pkgDxfD: "Editable Plan + Section A-A separated into Civil, Roads, Trees, Dims, Process, M&E, Electrical & Title Block",
+      pkgBothT: "📦 Export Complete CAD Bundle (Vector PDF + Dossier PDF + .DXF)",
+      pkgBothD: "Save the A1–A3 vector plot PDF, full white-paper dossier PDF, and editable AutoCAD .DXF together",
+      pkgExporting: "⏳ Exporting print-ready CAD package...",
       pkgDone: "✅ Complete!\n"
     }
   };
@@ -2462,13 +2688,23 @@
     var snap = getSnapshotSafe();
     var boq = await computeBoqData(snap);
     var saved = [];
+    if (mode === "vec_pdf" || mode === "both") {
+      var resVec = await exportVectorCadPdf();
+      if (resVec && resVec.ok) {
+        var kbV = Math.max(1, Math.round((resVec.bytes || 0) / 1024));
+        saved.push("🖨️ " + resVec.location_label + " (" + kbV + " KB)");
+      }
+    }
     if (mode === "pdf" || mode === "both") {
       toast(vi
-        ? "⏳ Đang xuất Lô 8 bản vẽ PDF nền trắng có khung tên + Dự toán từng hệ..."
-        : "⏳ Exporting 8-sheet framed CAD PDF package + per-system BOQ...");
+        ? "⏳ Đang xuất Lô bản vẽ PDF nền giấy trắng (kèm trang Vector CAD từ DXF + 8 tờ chi tiết)..."
+        : "⏳ Exporting pure white-paper CAD PDF package (Vector DXF sheet + 8 framed sheets)...");
       var pages = await renderAllDossierSheets(snap, boq);
+      // Prepend 100% True Vector CAD Sheet plotted directly from .DXF!
+      var dxfForVec = buildMultiLayerDxfJs(snap);
+      var mixedPages = [{ type: "vector_dxf", dxf: dxfForVec, pageW: 1190.55, pageH: 841.89 }].concat(pages);
       var fname = "WaterTech_HoSo_BanVe_" + stampNow() + ".pdf";
-      var res = await savePdfUnified(fname, pages, true);
+      var res = await savePdfUnified(fname, mixedPages, true);
       if (res && res.ok) {
         var kb = Math.max(1, Math.round((res.bytes || 0) / 1024));
         saved.push("📄 " + res.location_label + " (" + kb + " KB)");
@@ -2509,6 +2745,10 @@
         '</div>' +
         '<div style="font-size:11.5px;color:var(--muted,#cbd5e1);margin-bottom:10px;line-height:1.45;"><b>' + (snap.project_name || "WaterTech") + '</b> — ' + ui.pkgSub + '</div>' +
         '<div style="display:flex;flex-direction:column;gap:8px;">' +
+          '<button type="button" data-dwg-mode="vec_pdf" style="text-align:left;padding:11px 13px;border-radius:11px;border:1px solid #06b6d4;background:linear-gradient(135deg,rgba(6,182,212,0.22),rgba(2,132,199,0.14));color:var(--fg,#f8fafc);cursor:pointer;">' +
+            '<div style="font-size:13px;font-weight:900;">' + ui.pkgVecT + '</div>' +
+            '<div style="font-size:11px;opacity:0.86;margin-top:2px;">' + ui.pkgVecD + '</div>' +
+          '</button>' +
           '<button type="button" data-dwg-mode="pdf" style="text-align:left;padding:11px 13px;border-radius:11px;border:1px solid #0284c7;background:linear-gradient(135deg,rgba(2,132,199,0.22),rgba(14,165,233,0.12));color:var(--fg,#f8fafc);cursor:pointer;">' +
             '<div style="font-size:13px;font-weight:900;">' + ui.pkgPdfT + '</div>' +
             '<div style="font-size:11px;opacity:0.84;margin-top:2px;">' + ui.pkgPdfD + '</div>' +
@@ -2557,7 +2797,7 @@
       showDossierVipGateModal(snap, boq);
       return { ok: false, vipRequired: true };
     }
-    if (directMode === "pdf" || directMode === "dxf" || directMode === "both") {
+    if (directMode === "vec_pdf" || directMode === "pdf" || directMode === "dxf" || directMode === "both") {
       try {
         return await runDrawingPackageExport(directMode);
       } catch (err) {
@@ -2757,8 +2997,10 @@
 
   window.WaterTechDossier = {
     exportDrawingSetPdf: exportDrawingSetPdf,
+    exportVectorCadPdf: exportVectorCadPdf,
     exportDxfCad: exportDxfCad,
     buildMultiLayerDxfJs: buildMultiLayerDxfJs,
+    buildVectorPdfBlobFromDxf: buildVectorPdfBlobFromDxf,
     exportMasterEstimate: exportMasterEstimate,
     runMasterEstimateExport: runMasterEstimateExport,
     showMasterEstimatePicker: showMasterEstimatePicker,
