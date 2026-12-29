@@ -743,10 +743,41 @@
     ctx.textAlign = "left";
   }
 
+  function isSiUnits() {
+    if (CAPTURE) return false;
+    try {
+      if (window.WaterTechUnits && typeof window.WaterTechUnits.getSystem === "function") {
+        return window.WaterTechUnits.getSystem() === "si";
+      }
+      const p = String(localStorage.getItem("wt_unit_pref") || "auto").toLowerCase();
+      if (p === "si") return true;
+      if (p === "us") return false;
+      const l = (window.WaterTechI18n && window.WaterTechI18n.getLang && window.WaterTechI18n.getLang()) || localStorage.getItem("wt_lang") || "en";
+      return l !== "en";
+    } catch (_) {
+      return false;
+    }
+  }
+
   function syncLabels() {
-    if (dVal) dVal.textContent = `${state.targetDIn.toFixed(0)} in (${(state.targetDIn * 0.0254).toFixed(2)} m)`;
-    if (hVal) hVal.textContent = `${state.targetHFt.toFixed(0)} ft`;
-    if (qVal) qVal.textContent = `${state.targetQGpm.toFixed(0)} gpm`;
+    const si = isSiUnits();
+    const dM = state.targetDIn * 0.0254;
+    const hM = state.targetHFt * 0.3048;
+    const qM3h = state.targetQGpm * 0.22712;
+    if (dVal) dVal.textContent = si
+      ? `${Math.round(dM * 1000)} mm (${state.targetDIn.toFixed(0)} in)`
+      : `${state.targetDIn.toFixed(0)} in (${dM.toFixed(2)} m)`;
+    if (hVal) hVal.textContent = si
+      ? `${hM.toFixed(1)} m (${state.targetHFt.toFixed(0)} ft)`
+      : `${state.targetHFt.toFixed(0)} ft (${hM.toFixed(1)} m)`;
+    if (qVal) qVal.textContent = si
+      ? `${qM3h.toFixed(1)} m³/h (${state.targetQGpm.toFixed(0)} gpm)`
+      : `${state.targetQGpm.toFixed(0)} gpm (${qM3h.toFixed(1)} m³/h)`;
+  }
+
+  if (!CAPTURE) {
+    window.addEventListener("watertech:unitchange", () => { syncLabels(); draw(); });
+    window.addEventListener("watertech:langchange", () => { syncLabels(); draw(); });
   }
 
   function applyStateObj(o) {
@@ -810,8 +841,8 @@
     document.head.appendChild(gc);
   }
 </script>
-<script defer src="../assets/i18n.js?v=62"></script>
-<script defer src="../assets/watertech_chat.js?v=52"></script>
+<script defer src="../assets/i18n.js?v=63"></script>
+<script defer src="../assets/watertech_chat.js?v=53"></script>
 <script defer src="../assets/sim_glove.js?v=2"></script>
 </body>
 </html>

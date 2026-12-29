@@ -194,6 +194,29 @@
       transition: filter 0.14s ease, border-color 0.14s ease;
     }
     .btn:hover { border-color: var(--accent); filter: brightness(1.06); }
+    .unit-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .unit-toggle .unit-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font: 800 11.5px var(--sans);
+      padding: 4px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .unit-toggle .unit-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
     html[data-wt-theme] .btn.btn-primary,
     .btn-primary {
       background: linear-gradient(135deg, #0ea5e9, #0284c7) !important;
@@ -2056,6 +2079,10 @@
           <option value="ar">🇸🇦 العربية (SI/ISO)</option>
         </select>
       </div>
+      <div class="unit-toggle" id="sp-unit-toggle" role="group" aria-label="Unit System">
+        <button type="button" class="unit-btn active" data-sp-unit="si" aria-pressed="true" title="SI Metric (m³/d, kg, bar, m)">SI</button>
+        <button type="button" class="unit-btn" data-sp-unit="us" aria-pressed="false" title="US Customary (MGD, lbs, PSI, ft)">US</button>
+      </div>
       <a href="assets/formula_map.html" target="_blank" rel="noopener" class="btn" id="btn-1page">📄 1-Page Map</a>
       <button type="button" class="btn btn-ok" id="btn-print-pdf">🖨️ Save Full PDF</button>
     </div>
@@ -2155,14 +2182,14 @@
     </section>
   </main>
 
-  <script src="assets/study_pack_data.js?v=9"></script>
-  <script src="assets/study_pack_variant_engine.js?v=1"></script>
+  <script src="assets/study_pack_data.js?v=10"></script>
+  <script src="assets/study_pack_variant_engine.js?v=2"></script>
   <script src="assets/study_pack_anim_engine.js?v=5"></script>
   <script src="assets/study_pack_visual_tutor.js?v=7"></script>
-  <script src="assets/i18n.js?v=62" defer></script>
-  <script src="assets/vip_hub.js?v=45" defer></script>
-  <script src="assets/study_coach.js?v=13" defer></script>
-  <script src="assets/watertech_chat.js?v=52" defer></script>
+  <script src="assets/i18n.js?v=63" defer></script>
+  <script src="assets/vip_hub.js?v=46" defer></script>
+  <script src="assets/study_coach.js?v=14" defer></script>
+  <script src="assets/watertech_chat.js?v=53" defer></script>
   <script>
     (function () {
       const RAW_PUBLIC_DATA = window.WT_STUDY_PACK_DATA;
@@ -2188,7 +2215,7 @@
         if (!["es", "ja", "zh", "ar"].includes(targetLang)) return true;
         if (SP_I18N_CACHE[targetLang]) return true;
         if (SP_I18N_INFLIGHT[targetLang]) return SP_I18N_INFLIGHT[targetLang];
-        SP_I18N_INFLIGHT[targetLang] = fetch(`assets/i18n/study_pack_${targetLang}.json?v=4`)
+        SP_I18N_INFLIGHT[targetLang] = fetch(`assets/i18n/study_pack_${targetLang}.json?v=5`)
           .then((r) => (r.ok ? r.json() : null))
           .then((d) => {
             if (d && d.handbook && d.problems && d.quiz) {
@@ -2205,8 +2232,33 @@
         return ok;
       }
 
+      function getUnitSys() {
+        try {
+          if (window.WaterTechUnits && typeof window.WaterTechUnits.getSystem === "function") {
+            return window.WaterTechUnits.getSystem(lang);
+          }
+          const p = String(localStorage.getItem("wt_unit_pref") || "auto").toLowerCase();
+          if (p === "si" || p === "us") return p;
+        } catch (_) {}
+        return lang === "en" ? "us" : "si";
+      }
+
+      function syncUnitToggleUI() {
+        const sys = getUnitSys();
+        document.querySelectorAll("#sp-unit-toggle [data-sp-unit]").forEach((btn) => {
+          const active = btn.getAttribute("data-sp-unit") === sys;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+      }
+
       function getLoc(kind, item) {
         if (!item) return {};
+        if (kind === "problems" && item.en_si) {
+          const sys = getUnitSys();
+          if (lang === "en") return sys === "si" ? item.en_si : item.en;
+          if (sys === "us") return item.en || {};
+        }
         if (lang === "vi") return item.vi || item.en || {};
         if (lang !== "en") {
           const pack = SP_I18N_CACHE[lang];
@@ -3425,7 +3477,7 @@
               const openNow = pVarSlot.style.display === "none";
               pVarSlot.style.display = openNow ? "block" : "none";
               if (openNow) {
-                ve.mount(pVarSlot, p.id, lang);
+                ve.mount(pVarSlot, p.id, lang, getUnitSys());
               }
             });
           }
@@ -3977,84 +4029,254 @@
         }
       }
 
-      /* ── Render 6 Offline Pocket Calculators (Tab 4) ── */
+      /* ── Render 6 Offline Pocket Calculators (Tab 4 · Full 6-Lang + SI/US Dual Units) ── */
+      const CALC_I18N = {
+        vi: {
+          c1t: (us) => us ? "1. Tải Lượng Ô Nhiễm (8,34 US) + Tỷ Số F/M" : "1. Tải Lượng Ô Nhiễm (SI) + Tỷ Số F/M",
+          c1q: (us) => us ? "Lưu lượng Q (MGD)" : "Lưu lượng Q (m³/ngày)",
+          c1v: (us) => us ? "Thể tích bể hiếu khí V (MG)" : "Thể tích bể hiếu khí V (m³)",
+          c1ext: "Sục khí kéo dài", c1ok: "Vùng CAS chuẩn ✓", c1hi: "⚠️ Tải cao / nguy cơ Bulking",
+          c2t: (us) => us ? "2. Bù Kiềm Nitrat Hóa (7,14 → lbs/day NaHCO₃)" : "2. Bù Kiềm Nitrat Hóa (7,14 → kg NaHCO₃/ngày)",
+          c2nh4: "NH₄⁺-N bị nitrat hóa (mg/L)", c2alk: "Độ kiềm đầu vào (mg CaCO₃/L)", c2den: "NO₃⁻-N khử ở Anoxic (mg/L)",
+          c2low: "⚠️ THIẾU (< 80)", c2ok: "✅ AN TOÀN",
+          c3t: (us) => us ? "3. Pha Clo Thương Mại (65% / 12,5%) & Bơm (gph)" : "3. Pha Clo Thương Mại (65% / 12,5%) & Bơm Định Lượng",
+          c3dose: "Liều Clo tinh khiết (mg/L)", c3pur: "Độ tinh khiết (% · vd 65 hoặc 12.5)", c3hrs: "Số giờ bơm chạy thực/ngày (h)",
+          c4t: "4. Giảm Thể Tích Ép Bùn (20×) & Van Kleeck VSR%",
+          c4v1: (us) => us ? "Bùn ướt đầu vào V₁ (gal/d)" : "Bùn ướt đầu vào V₁ (m³/ng)",
+          c4ds1: "Chất khô vào DS₁ (%)", c4ds2: "Chất khô bánh bùn DS₂ (%)", c4vs: "VS_vào % (VS_ra = 50%)",
+          c5t: (us) => us ? "5. Bể Lắng Tròn (0,785 D² · US): HRT, SOR & Máng Tràn" : "5. Bể Lắng Tròn (0,785 D²): HRT, SOR & Máng Tràn WOR",
+          c5d: (us) => us ? "Đường kính D (ft)" : "Đường kính D (m)",
+          c5h: (us) => us ? "Chiều cao nước H (ft)" : "Chiều cao nước H (m)",
+          c5k: "Hệ số giờ cao điểm K_max",
+          c6t: "6. Tháp Giải Nhiệt (SiO₂ ≤ 150) & Tiết Kiệm Điện VFD (P ∝ N³)",
+          c6ev: (us) => us ? "Bay hơi tháp E (gpm)" : "Bay hơi tháp E (m³/ng)",
+          c6si: "SiO₂ nước bù (mg/L)", c6kw: (us) => us ? "Công suất quạt/bơm gốc (HP)" : "Công suất quạt/bơm gốc (kW)", c6sp: "Tốc độ VFD (% · vd 80)",
+          lblBod: "Tải BOD₅", lblBio: "Sinh khối MLVSS", lblCons: "Kiềm tiêu thụ", lblRec: "Hồi kiềm Anoxic", lblRes: "Kiềm dư đầu ra", lblDose: "Cần châm bù",
+          lblPure: "Clo tinh khiết", lblComm: "Hóa chất thương mại", lblSol: "Dung dịch 2%", lblPump: "Lưu lượng bơm", lblSpec: "chọn bơm ≥",
+          lblCake: "Bánh bùn V₂", lblCut: "giảm", lblSmaller: "lần nhỏ hơn",
+          lblArea: "Diện tích A", lblVol: "Thể tích V", lblWor: "Máng tràn WOR",
+          lblCt: "Tháp giải nhiệt", lblBd: "Xả đáy", lblMk: "Nước bù", lblSave: "tiết kiệm",
+        },
+        en: {
+          c1t: (us) => us ? "1. Mass Loading (8.34 US) + F/M Ratio" : "1. Mass Loading (SI) + F/M Ratio",
+          c1q: (us) => us ? "Flow Q (MGD)" : "Flow Q (m³/d)",
+          c1v: (us) => us ? "Aeration Volume V (MG)" : "Aeration Volume V (m³)",
+          c1ext: "Extended aeration", c1ok: "Optimal CAS ✓", c1hi: "⚠️ High F/M bulking risk",
+          c2t: (us) => us ? "2. 7.14 Alkalinity Deficit & NaHCO₃ (lbs/day)" : "2. 7.14 Alkalinity Deficit & NaHCO₃ (kg/d)",
+          c2nh4: "NH₄⁺-N Nitrified (mg/L)", c2alk: "Influent Alk (mg CaCO₃/L)", c2den: "NO₃⁻-N Denitrified (mg/L)",
+          c2low: "⚠️ LOW (< 80)", c2ok: "✅ SAFE",
+          c3t: (us) => us ? "3. Commercial Chlorine (65% / 12.5%) & Pump (gph)" : "3. Commercial Chlorine (65% / 12.5%) & Dosing Pump (L/h)",
+          c3dose: "Pure Cl₂ Dose (mg/L)", c3pur: "Commercial Purity (% e.g. 65 or 12.5)", c3hrs: "Active Pump Hours/day (h)",
+          c4t: "4. Dewatering Volume Cut & Van Kleeck Digester VSR%",
+          c4v1: (us) => us ? "Wet Sludge In V₁ (gal/d)" : "Wet Sludge In V₁ (m³/d)",
+          c4ds1: "Inlet Solids DS₁ (%)", c4ds2: "Cake Solids DS₂ (%)", c4vs: "VS_in % (for VS_out=50%)",
+          c5t: (us) => us ? "5. Circular Clarifier (0.785 D² · US): HRT, SOR & Weir" : "5. Circular Clarifier (0.785 D²): HRT, SOR & Weir WOR",
+          c5d: (us) => us ? "Diameter D (ft)" : "Diameter D (m)",
+          c5h: (us) => us ? "Sidewater Depth H (ft)" : "Sidewater Depth H (m)",
+          c5k: "Peak Factor K_max",
+          c6t: "6. Cooling Tower Silica CoC & VFD Cube Law Savings",
+          c6ev: (us) => us ? "Evaporation E (gpm)" : "Evaporation E (m³/d)",
+          c6si: "Makeup SiO₂ (mg/L)", c6kw: (us) => us ? "Full-Speed Power (HP)" : "Full-Speed Power (kW)", c6sp: "VFD Speed (% e.g. 80)",
+          lblBod: "BOD₅ Load", lblBio: "Biomass MLVSS", lblCons: "Consumed", lblRec: "Anoxic Recovery", lblRes: "Residual Alkalinity", lblDose: "Dose to reach 80 mg/L",
+          lblPure: "Pure Cl₂", lblComm: "Commercial", lblSol: "2% solution", lblPump: "Active pump rate", lblSpec: "spec ≥",
+          lblCake: "Dewatered Cake V₂", lblCut: "cut", lblSmaller: "smaller",
+          lblArea: "Area A", lblVol: "Vol V", lblWor: "Weir WOR",
+          lblCt: "Cooling Tower", lblBd: "Blowdown", lblMk: "Makeup", lblSave: "saves",
+        },
+        es: {
+          c1t: (us) => us ? "1. Carga Másica (8.34 US) + Relación F/M" : "1. Carga Másica (SI) + Relación F/M",
+          c1q: (us) => us ? "Caudal Q (MGD)" : "Caudal Q (m³/d)",
+          c1v: (us) => us ? "Volumen aireación V (MG)" : "Volumen aireación V (m³)",
+          c1ext: "Aireación extendida", c1ok: "Rango CAS óptimo ✓", c1hi: "⚠️ Carga alta / Bulking",
+          c2t: (us) => us ? "2. Déficit de Alcalinidad 7.14 y NaHCO₃ (lbs/d)" : "2. Déficit de Alcalinidad 7.14 y NaHCO₃ (kg/d)",
+          c2nh4: "NH₄⁺-N nitrificado (mg/L)", c2alk: "Alcalinidad afluente (mg CaCO₃/L)", c2den: "NO₃⁻-N desnitrificado (mg/L)",
+          c2low: "⚠️ BAJA (< 80)", c2ok: "✅ SEGURA",
+          c3t: (us) => us ? "3. Cloro Comercial (65% / 12.5%) y Bomba (gph)" : "3. Cloro Comercial (65% / 12.5%) y Bomba (L/h)",
+          c3dose: "Dosis Cl₂ puro (mg/L)", c3pur: "Pureza comercial (% ej. 65 o 12.5)", c3hrs: "Horas reales de bomba/día (h)",
+          c4t: "4. Reducción de Volumen de Lodo (20×) y VSR% Van Kleeck",
+          c4v1: (us) => us ? "Lodo húmedo entrada V₁ (gal/d)" : "Lodo húmedo entrada V₁ (m³/d)",
+          c4ds1: "Sólidos entrada DS₁ (%)", c4ds2: "Sólidos torta DS₂ (%)", c4vs: "VS_entrada % (VS_salida=50%)",
+          c5t: (us) => us ? "5. Clarificador Circular (0.785 D² · US): HRT, SOR y WOR" : "5. Clarificador Circular (0.785 D²): HRT, SOR y WOR",
+          c5d: (us) => us ? "Diámetro D (ft)" : "Diámetro D (m)",
+          c5h: (us) => us ? "Profundidad útil H (ft)" : "Profundidad útil H (m)",
+          c5k: "Factor pico K_max",
+          c6t: "6. Torre de Enfriamiento (SiO₂ ≤ 150) y Ahorro VFD (P ∝ N³)",
+          c6ev: (us) => us ? "Evaporación E (gpm)" : "Evaporación E (m³/d)",
+          c6si: "SiO₂ reposición (mg/L)", c6kw: (us) => us ? "Potencia nominal (HP)" : "Potencia nominal (kW)", c6sp: "Velocidad VFD (% ej. 80)",
+          lblBod: "Carga BOD₅", lblBio: "Biomasa MLVSS", lblCons: "Consumida", lblRec: "Recuperación anóxica", lblRes: "Alcalinidad residual", lblDose: "Dosificar para 80 mg/L",
+          lblPure: "Cl₂ puro", lblComm: "Comercial", lblSol: "Solución 2%", lblPump: "Caudal bomba", lblSpec: "especificar ≥",
+          lblCake: "Torta deshidratada V₂", lblCut: "reducción", lblSmaller: "menor",
+          lblArea: "Área A", lblVol: "Vol V", lblWor: "Vertedero WOR",
+          lblCt: "Torre", lblBd: "Purga", lblMk: "Reposición", lblSave: "ahorra",
+        },
+        ja: {
+          c1t: (us) => us ? "1. 汚濁負荷量（8.34 US）＆ F/M比" : "1. 汚濁負荷量（SI）＆ F/M比",
+          c1q: (us) => us ? "流入水量 Q (MGD)" : "流入水量 Q (m³/d)",
+          c1v: (us) => us ? "曝気槽容積 V (MG)" : "曝気槽容積 V (m³)",
+          c1ext: "長時間曝気域", c1ok: "標準活性汚泥適正 ✓", c1hi: "⚠️ 高負荷・バルキング注意",
+          c2t: (us) => us ? "2. 硝化アルカリ度7.14＆NaHCO₃注入量 (lbs/d)" : "2. 硝化アルカリ度7.14＆NaHCO₃注入量 (kg/d)",
+          c2nh4: "硝化NH₄⁺-N (mg/L)", c2alk: "流入アルカリ度 (mg CaCO₃/L)", c2den: "脱窒NO₃⁻-N (mg/L)",
+          c2low: "⚠️ 不足 (< 80)", c2ok: "✅ 安全",
+          c3t: (us) => us ? "3. 市販塩素（65% / 12.5%）＆薬注ポンプ (gph)" : "3. 市販塩素（65% / 12.5%）＆薬注ポンプ (L/h)",
+          c3dose: "有効塩素注入率 (mg/L)", c3pur: "有効成分濃度 (% 例: 65 / 12.5)", c3hrs: "1日実稼働時間 (h)",
+          c4t: "4. 汚泥脱水減容（20倍則）＆ Van Kleeck 消化率 VSR%",
+          c4v1: (us) => us ? "脱水前汚泥量 V₁ (gal/d)" : "脱水前汚泥量 V₁ (m³/d)",
+          c4ds1: "流入固形物 DS₁ (%)", c4ds2: "脱水ケーキ DS₂ (%)", c4vs: "流入VS %（流出VS=50%）",
+          c5t: (us) => us ? "5. 円形沈殿池（0.785 D²・US）：HRT・SOR・越流負荷" : "5. 円形沈殿池（0.785 D²）：HRT・SOR・越流負荷 WOR",
+          c5d: (us) => us ? "池径 D (ft)" : "池径 D (m)",
+          c5h: (us) => us ? "有効水深 H (ft)" : "有効水深 H (m)",
+          c5k: "ピーク係数 K_max",
+          c6t: "6. 冷却塔シリカ濃縮倍数 CoC ＆ VFD省エネ（P ∝ N³）",
+          c6ev: (us) => us ? "蒸発水量 E (gpm)" : "蒸発水量 E (m³/d)",
+          c6si: "補給水 SiO₂ (mg/L)", c6kw: (us) => us ? "定格動力 (HP)" : "定格動力 (kW)", c6sp: "VFD回転数 (% 例: 80)",
+          lblBod: "BOD₅負荷", lblBio: "槽内MLVSS", lblCons: "消費", lblRec: "脱窒回収", lblRes: "残留アルカリ度", lblDose: "80 mg/L維持注入量",
+          lblPure: "有効塩素", lblComm: "市販薬品量", lblSol: "2%溶液量", lblPump: "ポンプ吐出量", lblSpec: "選定目安 ≥",
+          lblCake: "脱水ケーキ V₂", lblCut: "減容", lblSmaller: "縮小",
+          lblArea: "面積 A", lblVol: "容積 V", lblWor: "越流負荷 WOR",
+          lblCt: "冷却塔", lblBd: "ブロー量", lblMk: "補給水量", lblSave: "削減",
+        },
+        zh: {
+          c1t: (us) => us ? "1. 污染负荷（美制 8.34）与 F/M 污泥负荷" : "1. 污染负荷（国际制 SI）与 F/M 污泥负荷",
+          c1q: (us) => us ? "进水流量 Q (MGD)" : "进水流量 Q (m³/d)",
+          c1v: (us) => us ? "好氧池容积 V (MG)" : "好氧池容积 V (m³)",
+          c1ext: "延时曝气区", c1ok: "传统活性污泥标准区 ✓", c1hi: "⚠️ 高负荷/膨胀风险",
+          c2t: (us) => us ? "2. 硝化耗碱 7.14 与 NaHCO₃ 投加量 (lbs/d)" : "2. 硝化耗碱 7.14 与 NaHCO₃ 投加量 (kg/d)",
+          c2nh4: "硝化 NH₄⁺-N (mg/L)", c2alk: "进水碱度 (mg CaCO₃/L)", c2den: "缺氧反硝化 NO₃⁻-N (mg/L)",
+          c2low: "⚠️ 不足 (< 80)", c2ok: "✅ 安全",
+          c3t: (us) => us ? "3. 商品氯折算（65% / 12.5%）与加药泵 (gph)" : "3. 商品氯折算（65% / 12.5%）与加药泵 (L/h)",
+          c3dose: "纯有效氯投加量 (mg/L)", c3pur: "商品纯度 (% 如 65 或 12.5)", c3hrs: "加药泵日运行小时 (h)",
+          c4t: "4. 污泥脱水减容（20倍律）与 Van Kleeck 消化率 VSR%",
+          c4v1: (us) => us ? "进泥体积 V₁ (gal/d)" : "进泥体积 V₁ (m³/d)",
+          c4ds1: "进泥含固率 DS₁ (%)", c4ds2: "泥饼含固率 DS₂ (%)", c4vs: "进泥VS %（出泥VS=50%）",
+          c5t: (us) => us ? "5. 圆形沉淀池（0.785 D²·US）：HRT、SOR 与堰负荷" : "5. 圆形沉淀池（0.785 D²）：HRT、SOR 与堰负荷 WOR",
+          c5d: (us) => us ? "池径 D (ft)" : "池径 D (m)",
+          c5h: (us) => us ? "有效水深 H (ft)" : "有效水深 H (m)",
+          c5k: "高峰系数 K_max",
+          c6t: "6. 冷却塔硅垢浓缩倍数 CoC 与变频节能（P ∝ N³）",
+          c6ev: (us) => us ? "蒸发量 E (gpm)" : "蒸发量 E (m³/d)",
+          c6si: "补水 SiO₂ (mg/L)", c6kw: (us) => us ? "满频功率 (HP)" : "满频功率 (kW)", c6sp: "变频转速 (% 如 80)",
+          lblBod: "BOD₅ 负荷", lblBio: "生物量 MLVSS", lblCons: "耗碱", lblRec: "缺氧回碱", lblRes: "剩余碱度", lblDose: "补碱至 80 mg/L",
+          lblPure: "纯有效氯", lblComm: "商品药剂", lblSol: "2% 配药体积", lblPump: "计量泵流量", lblSpec: "建议选型 ≥",
+          lblCake: "脱水泥饼 V₂", lblCut: "减容", lblSmaller: "倍缩小",
+          lblArea: "面积 A", lblVol: "容积 V", lblWor: "堰负荷 WOR",
+          lblCt: "冷却塔", lblBd: "排污水量", lblMk: "补充水量", lblSave: "节电",
+        },
+        ar: {
+          c1t: (us) => us ? "1. الحمل التلوثي (8.34 US) ونسبة F/M" : "1. الحمل التلوثي (النظام المتري SI) ونسبة F/M",
+          c1q: (us) => us ? "التدفق Q (MGD)" : "التدفق Q (m³/d)",
+          c1v: (us) => us ? "حجم التهوية V (MG)" : "حجم التهوية V (m³)",
+          c1ext: "تهوية ممتدة", c1ok: "نطاق CAS مثالي ✓", c1hi: "⚠️ حمل مرتفع / خطر انتفاخ",
+          c2t: (us) => us ? "2. عجز القلوية 7.14 وجرعة NaHCO₃ (lbs/d)" : "2. عجز القلوية 7.14 وجرعة NaHCO₃ (kg/d)",
+          c2nh4: "NH₄⁺-N المؤكسد (mg/L)", c2alk: "القلوية الداخلة (mg CaCO₃/L)", c2den: "NO₃⁻-N المختزل (mg/L)",
+          c2low: "⚠️ منخفضة (< 80)", c2ok: "✅ آمنة",
+          c3t: (us) => us ? "3. الكلور التجاري (65% / 12.5%) ومضخة الجرعات (gph)" : "3. الكلور التجاري (65% / 12.5%) ومضخة الجرعات (L/h)",
+          c3dose: "جرعة Cl₂ النقي (mg/L)", c3pur: "النقاوة التجارية (% مثل 65 أو 12.5)", c3hrs: "ساعات تشغيل المضخة/يوم (h)",
+          c4t: "4. تقليص حجم الحمأة بالتجفيف (20×) ومعادلة Van Kleeck VSR%",
+          c4v1: (us) => us ? "حجم الحمأة الرطبة V₁ (gal/d)" : "حجم الحمأة الرطبة V₁ (m³/d)",
+          c4ds1: "المواد الصلبة الداخلة DS₁ (%)", c4ds2: "كعكة الحمأة DS₂ (%)", c4vs: "VS_داخل % (خارج = 50%)",
+          c5t: (us) => us ? "5. حوض الترسيب الدائري (0.785 D² · US): HRT وSOR وWOR" : "5. حوض الترسيب الدائري (0.785 D²): HRT وSOR وWOR",
+          c5d: (us) => us ? "القطر D (ft)" : "القطر D (m)",
+          c5h: (us) => us ? "عمق الماء H (ft)" : "عمق الماء H (m)",
+          c5k: "معامل الذروة K_max",
+          c6t: "6. برج التبريد (SiO₂ ≤ 150) وتوفير الطاقة VFD (P ∝ N³)",
+          c6ev: (us) => us ? "التبخر E (gpm)" : "التبخر E (m³/d)",
+          c6si: "SiO₂ مياه التعويض (mg/L)", c6kw: (us) => us ? "القدرة الكاملة (HP)" : "القدرة الكاملة (kW)", c6sp: "سرعة VFD (% مثل 80)",
+          lblBod: "حمل BOD₅", lblBio: "الكتلة الحيوية MLVSS", lblCons: "المستهلك", lblRec: "الاسترجاع الأنوكسي", lblRes: "القلوية المتبقية", lblDose: "الجرعة لبلوغ 80 mg/L",
+          lblPure: "Cl₂ نقي", lblComm: "المنتج التجاري", lblSol: "محلول 2%", lblPump: "معدل المضخة", lblSpec: "اختر ≥",
+          lblCake: "الكعكة المجففة V₂", lblCut: "تقليص", lblSmaller: "أصغر",
+          lblArea: "المساحة A", lblVol: "الحجم V", lblWor: "الهدار WOR",
+          lblCt: "برج التبريد", lblBd: "التصريف", lblMk: "التعويض", lblSave: "توفير",
+        },
+      };
+
       function renderCalculators() {
-        const s = STR[lang];
-        const vip = isVip();
-        const vi = lang === "vi";
+        const s = STR[lang] || STR.en;
+        const c = CALC_I18N[lang] || CALC_I18N.en;
+        const us = getUnitSys() === "us";
         document.getElementById("calc-note").textContent = s.calcNote;
         const grid = document.getElementById("calc-grid");
 
         const defs = [
           {
             id: "c1", free: true,
-            title: vi ? "1. Tải Lượng Ô Nhiễm (SI & 8,34) + Tỷ Số F/M" : "1. Mass Loading (SI & 8.34) + F/M Ratio",
+            title: c.c1t(us),
             inputs: [
-              { id: "c1_q", lbl: vi ? "Lưu lượng Q (m³/ngày)" : "Flow Q (m³/d)", val: 1500 },
+              { id: "c1_q", lbl: c.c1q(us), val: us ? 2.0 : 1500 },
               { id: "c1_bod", lbl: "BOD₅ (mg/L)", val: 250 },
-              { id: "c1_v", lbl: vi ? "Thể tích bể hiếu khí V (m³)" : "Aeration Volume V (m³)", val: 600 },
+              { id: "c1_v", lbl: c.c1v(us), val: us ? 0.60 : 600 },
               { id: "c1_mlvss", lbl: "MLVSS (mg/L)", val: 2500 },
             ],
             compute: (v) => {
-              const kgd = (v.c1_q * v.c1_bod) / 1000;
-              const mgd = v.c1_q / 3785.41;
-              const lbsd = mgd * v.c1_bod * 8.34;
-              const biomass = (v.c1_v * v.c1_mlvss) / 1000;
-              const fm = biomass > 0 ? kgd / biomass : 0;
-              const status = fm < 0.15 ? (vi ? "Sục khí kéo dài" : "Extended aeration") : (fm <= 0.45 ? (vi ? "Vùng CAS chuẩn ✓" : "Optimal CAS ✓") : (vi ? "⚠️ Tải cao / nguy cơ Bulking" : "⚠️ High F/M bulking risk"));
-              return vi
-                ? `Tải BOD₅ = ${kgd.toFixed(1)} kg/ngày  (${lbsd.toFixed(0)} lbs/day · ${mgd.toFixed(2)} MGD)\nSinh khối MLVSS = ${biomass.toFixed(0)} kg\nF/M = ${fm.toFixed(3)} ngày⁻¹  [${status}]`
-                : `BOD₅ Load = ${kgd.toFixed(1)} kg/d  (${lbsd.toFixed(0)} lbs/day · ${mgd.toFixed(2)} MGD)\nBiomass MLVSS = ${biomass.toFixed(0)} kg\nF/M = ${fm.toFixed(3)} d⁻¹  [${status}]`;
+              const qM3d = us ? v.c1_q * 3785.41 : v.c1_q;
+              const qMgd = us ? v.c1_q : v.c1_q / 3785.41;
+              const vM3 = us ? v.c1_v * 3785.41 : v.c1_v;
+              const kgd = (qM3d * v.c1_bod) / 1000;
+              const lbsd = qMgd * v.c1_bod * 8.34;
+              const bioKg = (vM3 * v.c1_mlvss) / 1000;
+              const bioLbs = (us ? v.c1_v : vM3 / 3785.41) * v.c1_mlvss * 8.34;
+              const fm = bioKg > 0 ? kgd / bioKg : 0;
+              const status = fm < 0.15 ? c.c1ext : (fm <= 0.45 ? c.c1ok : c.c1hi);
+              return us
+                ? `${c.lblBod} = ${lbsd.toFixed(0)} lbs/day  (${kgd.toFixed(1)} kg/d · ${qM3d.toFixed(0)} m³/d)\n${c.lblBio} = ${bioLbs.toFixed(0)} lbs  (${bioKg.toFixed(0)} kg)\nF/M = ${fm.toFixed(3)} d⁻¹  [${status}]`
+                : `${c.lblBod} = ${kgd.toFixed(1)} kg/d  (${lbsd.toFixed(0)} lbs/day · ${qMgd.toFixed(2)} MGD)\n${c.lblBio} = ${bioKg.toFixed(0)} kg\nF/M = ${fm.toFixed(3)} d⁻¹  [${status}]`;
             },
           },
           {
             id: "c2", free: true,
-            title: vi ? "2. Bù Kiềm Nitrat Hóa (Quy Tắc 7,14 → kg NaHCO₃/ngày)" : "2. 7.14 Alkalinity Deficit & NaHCO₃ Dosing",
+            title: c.c2t(us),
             inputs: [
-              { id: "c2_q", lbl: vi ? "Lưu lượng Q (m³/ngày)" : "Flow Q (m³/d)", val: 1000 },
-              { id: "c2_nh4", lbl: vi ? "NH₄⁺-N bị nitrat hóa (mg/L)" : "NH₄⁺-N Nitrified (mg/L)", val: 35 },
-              { id: "c2_alk", lbl: vi ? "Độ kiềm đầu vào (mg CaCO₃/L)" : "Influent Alk (mg CaCO₃/L)", val: 180 },
-              { id: "c2_denit", lbl: vi ? "NO₃⁻-N khử ở Anoxic (mg/L)" : "NO₃⁻-N Denitrified (mg/L)", val: 15 },
+              { id: "c2_q", lbl: c.c1q(us), val: us ? 1.0 : 1000 },
+              { id: "c2_nh4", lbl: c.c2nh4, val: 35 },
+              { id: "c2_alk", lbl: c.c2alk, val: 180 },
+              { id: "c2_denit", lbl: c.c2den, val: 15 },
             ],
             compute: (v) => {
               const cons = v.c2_nh4 * 7.14;
               const rec = v.c2_denit * 3.57;
               const res = v.c2_alk - cons + rec;
               const deficit = Math.max(0, 80 - res);
+              if (us) {
+                const nahco3Lb = v.c2_q * deficit * 1.68 * 8.34;
+                const na2co3Lb = v.c2_q * deficit * 1.06 * 8.34;
+                return `${c.lblCons} = ${cons.toFixed(1)} | ${c.lblRec} = +${rec.toFixed(1)} mg/L\n${c.lblRes} = ${res.toFixed(1)} mg CaCO₃/L ${res < 80 ? c.c2low : c.c2ok}\n${c.lblDose}: ${nahco3Lb.toFixed(0)} lbs/day NaHCO₃  /  ${na2co3Lb.toFixed(0)} lbs/day Na₂CO₃`;
+              }
               const nahco3 = (v.c2_q * deficit * 1.68) / 1000;
               const na2co3 = (v.c2_q * deficit * 1.06) / 1000;
-              return vi
-                ? `Kiềm tiêu thụ = ${cons.toFixed(1)} | Hồi kiềm Anoxic = +${rec.toFixed(1)} mg/L\nKiềm dư đầu ra = ${res.toFixed(1)} mg CaCO₃/L ${res < 80 ? "⚠️ THIẾU (< 80)" : "✅ AN TOÀN"}\nCần châm bù: ${nahco3.toFixed(1)} kg/ng NaHCO₃  hoặc  ${na2co3.toFixed(1)} kg/ng Na₂CO₃`
-                : `Consumed = ${cons.toFixed(1)} | Anoxic Recovery = +${rec.toFixed(1)} mg/L\nResidual Alkalinity = ${res.toFixed(1)} mg/L ${res < 80 ? "⚠️ LOW (< 80)" : "✅ SAFE"}\nDose to reach 80 mg/L: ${nahco3.toFixed(1)} kg/d NaHCO₃  or  ${na2co3.toFixed(1)} kg/d Na₂CO₃`;
+              return `${c.lblCons} = ${cons.toFixed(1)} | ${c.lblRec} = +${rec.toFixed(1)} mg/L\n${c.lblRes} = ${res.toFixed(1)} mg CaCO₃/L ${res < 80 ? c.c2low : c.c2ok}\n${c.lblDose}: ${nahco3.toFixed(1)} kg/d NaHCO₃  /  ${na2co3.toFixed(1)} kg/d Na₂CO₃`;
             },
           },
           {
             id: "c3", free: false,
-            title: vi ? "3. Pha Clo Thương Mại (65% / 12,5%) & Chọn Bơm Định Lượng" : "3. Commercial Chlorine (65% / 12.5%) & Dosing Pump L/h",
+            title: c.c3t(us),
             inputs: [
-              { id: "c3_q", lbl: vi ? "Lưu lượng Q (m³/ngày)" : "Flow Q (m³/d)", val: 500 },
-              { id: "c3_dose", lbl: vi ? "Liều Clo tinh khiết (mg/L)" : "Pure Cl₂ Dose (mg/L)", val: 5 },
-              { id: "c3_pur", lbl: vi ? "Độ tinh khiết (% · vd 65 hoặc 12.5)" : "Commercial Purity (% e.g. 65 or 12.5)", val: 65 },
-              { id: "c3_hrs", lbl: vi ? "Số giờ bơm chạy thực/ngày (h)" : "Active Pump Hours/day (h)", val: 12 },
+              { id: "c3_q", lbl: c.c1q(us), val: us ? 1.0 : 500 },
+              { id: "c3_dose", lbl: c.c3dose, val: 5 },
+              { id: "c3_pur", lbl: c.c3pur, val: us ? 12.5 : 65 },
+              { id: "c3_hrs", lbl: c.c3hrs, val: 12 },
             ],
             compute: (v) => {
+              if (us) {
+                const pureLb = v.c3_q * v.c3_dose * 8.34;
+                const commLb = v.c3_pur > 0 ? pureLb / (v.c3_pur / 100) : 0;
+                const galDay = commLb / 8.34; // ~water-weight working gal/d
+                const gph = v.c3_hrs > 0 ? galDay / v.c3_hrs : 0;
+                return `${c.lblPure} = ${pureLb.toFixed(1)} lbs/day\n${c.lblComm} (${v.c3_pur}%) = ${commLb.toFixed(1)} lbs/day\nVol ≈ ${galDay.toFixed(1)} gal/day\n${c.lblPump} (${v.c3_hrs}h) = ${gph.toFixed(2)} gph (${c.lblSpec} ${(gph * 1.25).toFixed(1)} gph)`;
+              }
               const pureKg = (v.c3_q * v.c3_dose) / 1000;
               const commKg = v.c3_pur > 0 ? pureKg / (v.c3_pur / 100) : 0;
-              const solL = (commKg * 1000) / 20; // at 2% solution (20 g/L)
+              const solL = (commKg * 1000) / 20;
               const lph = v.c3_hrs > 0 ? solL / v.c3_hrs : 0;
-              return vi
-                ? `Clo tinh khiết = ${pureKg.toFixed(2)} kg/ngày\nHóa chất thương mại (${v.c3_pur}%) = ${commKg.toFixed(2)} kg/ngày\nPha dung dịch 2% (20 g/L) = ${solL.toFixed(1)} L/ngày\nLưu lượng bơm (${v.c3_hrs}h chạy/ng) = ${lph.toFixed(2)} L/h (chọn bơm ≥ ${(lph * 1.25).toFixed(1)} L/h)`
-                : `Pure Cl₂ = ${pureKg.toFixed(2)} kg/d\nCommercial (${v.c3_pur}% active) = ${commKg.toFixed(2)} kg/d\nAt 2% working solution (20 g/L) = ${solL.toFixed(1)} L/d\nActive pump rate (${v.c3_hrs} h/d) = ${lph.toFixed(2)} L/h (spec ≥ ${(lph * 1.25).toFixed(1)} L/h)`;
+              return `${c.lblPure} = ${pureKg.toFixed(2)} kg/d\n${c.lblComm} (${v.c3_pur}%) = ${commKg.toFixed(2)} kg/d\n${c.lblSol} (20 g/L) = ${solL.toFixed(1)} L/d\n${c.lblPump} (${v.c3_hrs}h) = ${lph.toFixed(2)} L/h (${c.lblSpec} ${(lph * 1.25).toFixed(1)} L/h)`;
             },
           },
           {
             id: "c4", free: false,
-            title: vi ? "4. Giảm Thể Tích Ép Bùn (20×) & Van Kleeck VSR%" : "4. Dewatering Volume Cut & Van Kleeck Digester VSR%",
+            title: c.c4t,
             inputs: [
-              { id: "c4_v1", lbl: vi ? "Bùn ướt đầu vào V₁ (m³/ng)" : "Wet Sludge In V₁ (m³/d)", val: 40 },
-              { id: "c4_ds1", lbl: vi ? "Chất khô vào DS₁ (%)" : "Inlet Solids DS₁ (%)", val: 1.0 },
-              { id: "c4_ds2", lbl: vi ? "Chất khô bánh bùn DS₂ (%)" : "Cake Solids DS₂ (%)", val: 20.0 },
-              { id: "c4_vs", lbl: vi ? "VS_vào / VS_ra (vd 70 / 50%)" : "VS_in % (for VS_out=50%)", val: 70 },
+              { id: "c4_v1", lbl: c.c4v1(us), val: us ? 10000 : 40 },
+              { id: "c4_ds1", lbl: c.c4ds1, val: 1.0 },
+              { id: "c4_ds2", lbl: c.c4ds2, val: 20.0 },
+              { id: "c4_vs", lbl: c.c4vs, val: 70 },
             ],
             compute: (v) => {
               const v2 = v.c4_ds2 > 0 ? (v.c4_v1 * v.c4_ds1) / v.c4_ds2 : 0;
@@ -4062,49 +4284,56 @@
               const vsIn = Math.min(0.99, Math.max(0.05, v.c4_vs / 100));
               const vsOut = 0.50;
               const vsr = ((vsIn - vsOut) / (vsIn - vsIn * vsOut)) * 100;
-              return vi
-                ? `Thể tích bánh bùn V₂ = ${v2.toFixed(2)} m³/ngày (cắt giảm ${cut.toFixed(1)}% · ${(v.c4_ds2 / Math.max(0.01, v.c4_ds1)).toFixed(1)}× nhỏ hơn)\nVan Kleeck VSR (${v.c4_vs}% → 50% VS) = ${vsr.toFixed(1)}%`
-                : `Dewatered Cake V₂ = ${v2.toFixed(2)} m³/d (${cut.toFixed(1)}% cut · ${(v.c4_ds2 / Math.max(0.01, v.c4_ds1)).toFixed(1)}× smaller)\nVan Kleeck VSR (${v.c4_vs}% → 50% VS) = ${vsr.toFixed(1)}%`;
+              const uLbl = us ? "gal/d" : "m³/d";
+              return `${c.lblCake} = ${v2.toFixed(us ? 0 : 2)} ${uLbl} (${c.lblCut} ${cut.toFixed(1)}% · ${(v.c4_ds2 / Math.max(0.01, v.c4_ds1)).toFixed(1)}× ${c.lblSmaller})\nVan Kleeck VSR (${v.c4_vs}% → 50% VS) = ${vsr.toFixed(1)}%`;
             },
           },
           {
             id: "c5", free: false,
-            title: vi ? "5. Bể Lắng Tròn (0,785 D²): HRT, SOR & Máng Tràn WOR" : "5. Circular Clarifier (0.785 D²): HRT, SOR & Weir WOR",
+            title: c.c5t(us),
             inputs: [
-              { id: "c5_q", lbl: vi ? "Lưu lượng Q (m³/ngày)" : "Flow Q (m³/d)", val: 6280 },
-              { id: "c5_d", lbl: vi ? "Đường kính D (m)" : "Diameter D (m)", val: 20 },
-              { id: "c5_h", lbl: vi ? "Chiều cao nước H (m)" : "Sidewater Depth H (m)", val: 4.0 },
-              { id: "c5_k", lbl: vi ? "Hệ số giờ cao điểm K_max" : "Peak Factor K_max", val: 1.5 },
+              { id: "c5_q", lbl: c.c1q(us), val: us ? 1.66 : 6280 },
+              { id: "c5_d", lbl: c.c5d(us), val: us ? 65 : 20 },
+              { id: "c5_h", lbl: c.c5h(us), val: us ? 13 : 4.0 },
+              { id: "c5_k", lbl: c.c5k, val: 1.5 },
             ],
             compute: (v) => {
+              if (us) {
+                const area = 0.7854 * v.c5_d * v.c5_d;
+                const volGal = area * v.c5_h * 7.4805;
+                const qGpd = v.c5_q * 1e6;
+                const hrt = qGpd > 0 ? (volGal / (qGpd / 24)) : 0;
+                const sor = area > 0 ? qGpd / area : 0;
+                const sorPeak = sor * v.c5_k;
+                const wor = v.c5_d > 0 ? qGpd / (Math.PI * v.c5_d) : 0;
+                return `${c.lblArea} = ${area.toFixed(0)} ft² | ${c.lblVol} = ${(volGal / 1000).toFixed(1)} kgal | HRT = ${hrt.toFixed(2)} h\nSOR_avg = ${sor.toFixed(0)} gpd/ft² | SOR_peak = ${sorPeak.toFixed(0)} gpd/ft² ${sorPeak > 1200 ? "⚠️ >1,200" : "✅"}\n${c.lblWor} = ${wor.toFixed(0)} gpd/ft ${wor > 15000 ? "⚠️ >15k" : "✅"}`;
+              }
               const area = 0.7854 * v.c5_d * v.c5_d;
               const vol = area * v.c5_h;
               const hrt = v.c5_q > 0 ? (vol / (v.c5_q / 24)) : 0;
               const sor = area > 0 ? v.c5_q / area : 0;
               const sorPeakH = (sor * v.c5_k) / 24;
               const wor = v.c5_d > 0 ? v.c5_q / (Math.PI * v.c5_d) : 0;
-              return vi
-                ? `Diện tích A = ${area.toFixed(1)} m² | Thể tích V = ${vol.toFixed(0)} m³ | HRT = ${hrt.toFixed(2)} h\nSOR_tb = ${sor.toFixed(1)} m³/m²·ng | SOR_đỉnh = ${sorPeakH.toFixed(2)} m/h ${sorPeakH > 1.5 ? "⚠️ >1,5 m/h" : "✅"}\nMáng tràn WOR = ${wor.toFixed(1)} m³/m·ng ${wor > 185 ? "⚠️ >185" : "✅"}`
-                : `Area A = ${area.toFixed(1)} m² | Vol V = ${vol.toFixed(0)} m³ | HRT = ${hrt.toFixed(2)} h\nSOR_avg = ${sor.toFixed(1)} m³/m²·d | SOR_peak = ${sorPeakH.toFixed(2)} m/h ${sorPeakH > 1.5 ? "⚠️ >1.5 m/h" : "✅"}\nWeir WOR = ${wor.toFixed(1)} m³/m·d ${wor > 185 ? "⚠️ >185" : "✅"}`;
+              return `${c.lblArea} = ${area.toFixed(1)} m² | ${c.lblVol} = ${vol.toFixed(0)} m³ | HRT = ${hrt.toFixed(2)} h\nSOR_avg = ${sor.toFixed(1)} m³/m²·d | SOR_peak = ${sorPeakH.toFixed(2)} m/h ${sorPeakH > 1.5 ? "⚠️ >1.5 m/h" : "✅"}\n${c.lblWor} = ${wor.toFixed(1)} m³/m·d ${wor > 185 ? "⚠️ >185" : "✅"}`;
             },
           },
           {
             id: "c6", free: false,
-            title: vi ? "6. Tháp Giải Nhiệt (SiO₂ ≤ 150) & Tiết Kiệm Điện VFD (P ∝ N³)" : "6. Cooling Tower Silica CoC & VFD Cube Law Savings",
+            title: c.c6t,
             inputs: [
-              { id: "c6_evap", lbl: vi ? "Bay hơi tháp E (m³/ng)" : "Evaporation E (m³/d)", val: 100 },
-              { id: "c6_sio2", lbl: vi ? "SiO₂ nước bù (mg/L)" : "Makeup SiO₂ (mg/L)", val: 30 },
-              { id: "c6_kw", lbl: vi ? "Công suất quạt/bơm gốc (kW)" : "Full-Speed Power (kW)", val: 100 },
-              { id: "c6_spd", lbl: vi ? "Tốc độ VFD (% · vd 80)" : "VFD Speed (% e.g. 80)", val: 80 },
+              { id: "c6_evap", lbl: c.c6ev(us), val: us ? 20 : 100 },
+              { id: "c6_sio2", lbl: c.c6si, val: 30 },
+              { id: "c6_kw", lbl: c.c6kw(us), val: us ? 100 : 100 },
+              { id: "c6_spd", lbl: c.c6sp, val: 80 },
             ],
             compute: (v) => {
               const coc = v.c6_sio2 > 0 ? 150 / v.c6_sio2 : 0;
               const bd = coc > 1 ? v.c6_evap / (coc - 1) : 0;
               const p2 = v.c6_kw * Math.pow(v.c6_spd / 100, 3);
               const save = v.c6_kw - p2;
-              return vi
-                ? `Tháp giải nhiệt: CoC_max = ${coc.toFixed(2)} | Xả đáy = ${bd.toFixed(1)} m³/ng | Nước bù = ${(v.c6_evap + bd).toFixed(1)} m³/ng\nBiến tần VFD (${v.c6_spd}%): P mới = ${p2.toFixed(1)} kW (tiết kiệm ${save.toFixed(1)} kW = ${((save / Math.max(0.01, v.c6_kw)) * 100).toFixed(1)}%)`
-                : `Cooling Tower: CoC_max = ${coc.toFixed(2)} | Blowdown = ${bd.toFixed(1)} m³/d | Makeup = ${(v.c6_evap + bd).toFixed(1)} m³/d\nVFD (${v.c6_spd}% speed): P₂ = ${p2.toFixed(1)} kW (saves ${save.toFixed(1)} kW = ${((save / Math.max(0.01, v.c6_kw)) * 100).toFixed(1)}%)`;
+              const fU = us ? "gpm" : "m³/d";
+              const pU = us ? "HP" : "kW";
+              return `${c.lblCt}: CoC_max = ${coc.toFixed(2)} | ${c.lblBd} = ${bd.toFixed(1)} ${fU} | ${c.lblMk} = ${(v.c6_evap + bd).toFixed(1)} ${fU}\nVFD (${v.c6_spd}%): P₂ = ${p2.toFixed(1)} ${pU} (${c.lblSave} ${save.toFixed(1)} ${pU} = ${((save / Math.max(0.01, v.c6_kw)) * 100).toFixed(1)}%)`;
             },
           },
         ];
@@ -4180,6 +4409,7 @@
         document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
         const spSel = document.getElementById("sp-lang-select");
         if (spSel) spSel.value = lang;
+        syncUnitToggleUI();
         if (["es", "ja", "zh", "ar"].includes(lang) && !SP_I18N_CACHE[lang]) {
           ensureStudyPackLangLoaded(lang);
         }
@@ -4229,17 +4459,45 @@
           if (!ALL_SP_LANGS.includes(nl)) return;
           lang = nl;
           localStorage.setItem("wt_lang", nl);
-          if (window.WaterTechI18n) window.WaterTechI18n.setLang(nl);
+          if (window.WaterTechI18n && typeof window.WaterTechI18n.setLang === "function") {
+            window.WaterTechI18n.setLang(nl);
+          } else {
+            window.dispatchEvent(new CustomEvent("watertech:langchange", { detail: { lang: nl } }));
+            try {
+              if (window.top && window.top !== window && window.top.WaterTechI18n && typeof window.top.WaterTechI18n.setLang === "function") {
+                window.top.WaterTechI18n.setLang(nl, { fromChild: true });
+              }
+            } catch (_) {}
+          }
           renderAll();
         });
       }
+      document.querySelectorAll("#sp-unit-toggle [data-sp-unit]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const picked = btn.getAttribute("data-sp-unit") || "si";
+          if (window.WaterTechUnits && typeof window.WaterTechUnits.setPref === "function") {
+            window.WaterTechUnits.setPref(picked);
+          } else {
+            try { localStorage.setItem("wt_unit_pref", picked); } catch (_) {}
+            window.dispatchEvent(new CustomEvent("watertech:unitchange", { detail: { pref: picked, system: picked, lang } }));
+          }
+          renderAll();
+        });
+      });
       window.addEventListener("watertech:langchange", (ev) => {
         const nl = (ev && ev.detail && ev.detail.lang) || localStorage.getItem("wt_lang") || "en";
         const mapped = ALL_SP_LANGS.includes(nl) ? nl : "en";
         if (mapped !== lang) {
           lang = mapped;
           renderAll();
+        } else {
+          syncUnitToggleUI();
         }
+      });
+      window.addEventListener("watertech:unitchange", () => {
+        syncUnitToggleUI();
+        renderProblems();
+        renderCalculators();
       });
       const vipPillEl = document.getElementById("vip-status-pill");
       if (vipPillEl) vipPillEl.addEventListener("click", () => openVip(isVip() ? "key" : "vip"));
@@ -4278,6 +4536,13 @@
           } else {
             syncVipAndRender();
           }
+        } else if (e.key === "wt_lang" && e.newValue && ALL_SP_LANGS.includes(e.newValue) && e.newValue !== lang) {
+          lang = e.newValue;
+          renderAll();
+        } else if (e.key === "wt_unit_pref") {
+          syncUnitToggleUI();
+          renderProblems();
+          renderCalculators();
         }
       });
 

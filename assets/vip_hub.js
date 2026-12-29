@@ -1628,7 +1628,8 @@
       const pdfFile = lang === "vi" ? "assets/WaterTech_Field_Handbook_Sample_VI.pdf" : "assets/WaterTech_Field_Handbook_Sample_EN.pdf";
       const hbLink = `<a href="${pdfFile}" target="_blank" rel="noopener">${s.openHandbookPdf || "📘 Free 11-Page Field Handbook Sample (PDF)"}</a>`;
       const deskLink = `<a href="tools/offline-ai-desktop.html?lang=${encodeURIComponent(lang || "en")}" target="_blank" rel="noopener">${s.openDesktopAi || "💻 Offline AI 8B Desktop Kit →"}</a>`;
-      const spLink = `<a href="study_pack.html?lang=${lang === "vi" ? "vi" : "en"}" target="_blank" rel="noopener">${lang === "vi" ? "📘 Mở Bộ Study Pack 10 Chương (50 Bài Mẫu + 200 Câu) →" : "📘 Open 10-Chapter Study Pack (50 Worked + 200Q Exam) →"}</a>`;
+      const spLang = ["vi", "en", "es", "ja", "zh", "ar"].includes(lang) ? lang : "en";
+      const spLink = `<a href="study_pack.html?lang=${encodeURIComponent(spLang)}" target="_blank" rel="noopener">${s.stripStudyBtn || (lang === "vi" ? "📘 Mở Bộ Study Pack 10 Chương (50 Bài Mẫu + 200 Câu) →" : "📘 Open 10-Chapter Study Pack (50 Worked + 200Q Exam) →")}</a>`;
       if (lang === "vi") {
         return `<div class="wt-map-links"><a href="assets/formula_map.html?lang=vi" target="_blank" rel="noopener">${s.openMapVi}</a><a href="assets/formula_map.html?lang=en" target="_blank" rel="noopener">${s.openMapEn}</a>${hbLink}${spLink}${deskLink}</div>`;
       }

@@ -286,10 +286,12 @@
       }
     }
 
-    // Study Pack: keep #vip-status-pill in right bar, move Map & Print cleanly into hero actions
+    // Study Pack: keep #vip-status-pill & #sp-unit-toggle in right bar, move Map & Print cleanly into hero actions
     let studyVipPill = null;
+    let studyUnitToggle = null;
     if (isStudyPack && oldHeader) {
       studyVipPill = oldHeader.querySelector("#vip-status-pill");
+      studyUnitToggle = oldHeader.querySelector("#sp-unit-toggle");
       const hero = document.querySelector(".hero > div") || document.querySelector(".hero");
       const mapLink = oldHeader.querySelector('a[href*="formula_map"]');
       const printBtn = oldHeader.querySelector("#btn-print-pdf, #btn-print, button[onclick*='print']");
@@ -344,6 +346,10 @@
       langWrap.className = "wt-sh-lang";
       langWrap.appendChild(langNode);
       rightSlot.appendChild(langWrap);
+    }
+
+    if (studyUnitToggle) {
+      rightSlot.appendChild(studyUnitToggle);
     }
 
     if (studyVipPill) {

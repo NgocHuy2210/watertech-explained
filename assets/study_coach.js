@@ -1814,40 +1814,126 @@
       };
     }
 
+    async function ensurePackForLang(code) {
+      if (!["es", "ja", "zh", "ar"].includes(code)) return true;
+      if (window.WT_SP_I18N_CACHE && window.WT_SP_I18N_CACHE[code]) return true;
+      try {
+        const r = await fetch(`assets/i18n/study_pack_${code}.json?v=5`);
+        if (r.ok) {
+          const d = await r.json();
+          if (d && d.handbook && d.quiz) {
+            window.WT_SP_I18N_CACHE = window.WT_SP_I18N_CACHE || {};
+            window.WT_SP_I18N_CACHE[code] = d;
+            return true;
+          }
+        }
+      } catch (_) {}
+      return false;
+    }
+
+    function isBuiltInOfflineDeck(d) {
+      return Boolean(d && typeof d.id === "string" && /^deck_offline_core(?:_[a-z]{2})?$/.test(d.id));
+    }
+
+    function syncOfflineStarterDeckToLang(targetLang, saveIfChanged = true) {
+      const code = OFFLINE_DECK_COPY[targetLang] ? targetLang : "en";
+      // Wait for extra language pack before localizing es/ja/zh/ar cards so we never overwrite with EN fallback
+      if (["es", "ja", "zh", "ar"].includes(code) && !(window.WT_SP_I18N_CACHE && window.WT_SP_I18N_CACHE[code])) {
+        ensurePackForLang(code).then((ok) => {
+          if (ok && getLang() === code) {
+            syncOfflineStarterDeckToLang(code, true);
+            render();
+          }
+        });
+      }
+      const starterIndices = [];
+      state.decks.forEach((d, idx) => {
+        if (isBuiltInOfflineDeck(d)) starterIndices.push(idx);
+      });
+      if (!starterIndices.length) return false;
+
+      // Merge SRS progress from any existing built-in offline starter deck(s) by card.id
+      const progressById = new Map();
+      let bestScore = 0;
+      let wasActive = false;
+      starterIndices.forEach((idx) => {
+        const d = state.decks[idx];
+        if (d.id === activeDeckId) wasActive = true;
+        if ((Number(d.masteryBest) || 0) > bestScore) bestScore = Number(d.masteryBest) || 0;
+        (d.cards || []).forEach((c) => {
+          if (!c || !c.id) return;
+          const prev = progressById.get(c.id);
+          if (!prev || (Number(c.reps) || 0) > (Number(prev.reps) || 0) || (Number(c.dueAt) || 0) > (Number(prev.dueAt) || 0)) {
+            progressById.set(c.id, {
+              dueAt: c.dueAt || 0,
+              intervalDays: c.intervalDays || 0,
+              ease: c.ease || 2.5,
+              reps: c.reps || 0,
+              lapses: c.lapses || 0,
+              note: c.note || "",
+            });
+          }
+        });
+      });
+
+      const primary = state.decks[starterIndices[0]];
+      const alreadyCurrent =
+        starterIndices.length === 1 &&
+        primary.id === `deck_offline_core_${code}` &&
+        primary.lang === code &&
+        (primary.cards || []).length >= 60 &&
+        primary.title === OFFLINE_DECK_COPY[code].title &&
+        (!["es", "ja", "zh", "ar"].includes(code) || primary.__spPackSynced === code);
+      if (alreadyCurrent) return false;
+
+      const fresh = buildOfflineStarterDeck(code);
+      fresh.masteryBest = bestScore;
+      fresh.createdAt = primary.createdAt || Date.now();
+      fresh.cards = fresh.cards.map((c) => {
+        const saved = progressById.get(c.id);
+        return saved ? Object.assign({}, c, saved) : c;
+      });
+      if (["es", "ja", "zh", "ar"].includes(code) && window.WT_SP_I18N_CACHE && window.WT_SP_I18N_CACHE[code]) {
+        fresh.__spPackSynced = code;
+      }
+
+      // Deduplicate multiple language copies of the built-in starter deck into one synced deck
+      const nextDecks = [];
+      let inserted = false;
+      state.decks.forEach((d) => {
+        if (isBuiltInOfflineDeck(d)) {
+          if (!inserted) {
+            nextDecks.push(fresh);
+            inserted = true;
+          }
+        } else {
+          nextDecks.push(d);
+        }
+      });
+      state.decks = nextDecks;
+      if (wasActive) activeDeckId = fresh.id;
+      if (saveIfChanged) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+      }
+      return true;
+    }
+
     async function openOfflineStarterDeck() {
       const lang = getLang();
       const code = OFFLINE_DECK_COPY[lang] ? lang : "en";
-      if (["es", "ja", "zh", "ar"].includes(code) && !(window.WT_SP_I18N_CACHE && window.WT_SP_I18N_CACHE[code])) {
-        try {
-          const r = await fetch(`assets/i18n/study_pack_${code}.json?v=3`);
-          if (r.ok) {
-            const d = await r.json();
-            if (d && d.handbook && d.quiz) {
-              window.WT_SP_I18N_CACHE = window.WT_SP_I18N_CACHE || {};
-              window.WT_SP_I18N_CACHE[code] = d;
-            }
-          }
-        } catch (_) {}
-      }
-      const targetId = `deck_offline_core_${code}`;
-      let existing = state.decks.find((d) => d.id === targetId);
-      if (!existing) {
-        existing = buildOfflineStarterDeck(code);
-        state.decks.unshift(existing);
-        scheduleCloudSave();
-      } else if ((existing.cards || []).length < 60) {
+      await ensurePackForLang(code);
+      if (state.decks.some(isBuiltInOfflineDeck)) {
+        syncOfflineStarterDeckToLang(code, true);
+      } else {
         const fresh = buildOfflineStarterDeck(code);
-        const haveIds = new Set((existing.cards || []).map((c) => c.id));
-        const extra = fresh.cards.filter((c) => !haveIds.has(c.id));
-        if (extra.length) {
-          existing.cards = (existing.cards || []).concat(extra);
-          existing.title = fresh.title;
-          existing.topic = fresh.topic;
-          existing.updatedAt = Date.now();
-          scheduleCloudSave();
+        if (["es", "ja", "zh", "ar"].includes(code) && window.WT_SP_I18N_CACHE && window.WT_SP_I18N_CACHE[code]) {
+          fresh.__spPackSynced = code;
         }
+        state.decks.unshift(fresh);
+        scheduleCloudSave();
       }
-      openDeckForStudy(existing.id, "due");
+      const target = state.decks.find(isBuiltInOfflineDeck);
+      if (target) openDeckForStudy(target.id, "due");
     }
 
     function openDeckForStudy(deckId, filterMode) {
@@ -2196,7 +2282,7 @@
               <div class="sc-fc-meta">
                 <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
                   <span class="sc-fc-type ${card.type}">${esc(s.typeLabels[card.type] || s.typeLabels.concept)}</span>
-                  <span class="sc-day-badge">${lang === "vi" ? `Chặng ${card.day || 1}` : `Day ${card.day || 1}`}</span>
+                  <span class="sc-day-badge">${({ vi: `Chặng ${card.day || 1}`, es: `Día ${card.day || 1}`, ja: `第${card.day || 1}日`, zh: `第${card.day || 1}天`, ar: `اليوم ${card.day || 1}` }[lang] || `Day ${card.day || 1}`)}</span>
                   ${card.domain ? `<span style="font-size:11.5px;color:var(--muted);font-weight:600;">${esc(card.domain)}</span>` : ""}
                 </div>
                 <span style="font-size:12px;font-weight:700;color:var(--muted);">${currentCardIdx + 1} / ${queue.length}</span>
@@ -2314,7 +2400,7 @@
                               <button type="button" class="btn btn-ok" id="sc-q-self-ok">${esc(s.quizSelfOk)}</button>
                               <button type="button" class="btn" id="sc-q-self-no" style="color:var(--err);">${esc(s.quizSelfNo)}</button>
                             </div>`
-                          : `<button type="button" class="btn btn-gold" id="sc-q-next" style="align-self:flex-start;">${lang === "vi" ? "Câu tiếp theo →" : "Next →"}</button>`
+                          : `<button type="button" class="btn btn-gold" id="sc-q-next" style="align-self:flex-start;">${({ vi: "Câu tiếp theo →", es: "Siguiente →", ja: "次へ →", zh: "下一题 →", ar: "التالي →" }[lang] || "Next →")}</button>`
                       }
                     </div>`
                   : ""
@@ -2377,10 +2463,28 @@
                 getNativeNotify()
                   ? `<button type="button" class="btn ${state.reminder.enabled ? "btn-ok" : "btn-gold"}" id="sc-native-toggle" style="padding:5px 11px;font-size:12px;">${
                       state.reminder.enabled
-                        ? (lang === "vi" ? `✅ Đang nhắc ${esc(state.reminder.time || "20:30")} (Tắt)` : (lang === "ar" ? `✅ مفعّل عند ${esc(state.reminder.time || "20:30")} (إيقاف)` : `✅ On at ${esc(state.reminder.time || "20:30")} (Off)`))
-                        : (lang === "vi" ? "🔔 Bật nhắc trên máy" : (lang === "ar" ? "🔔 تفعيل تذكير التطبيق" : "🔔 Enable App Reminder"))
+                        ? ({
+                            vi: `✅ Đang nhắc ${esc(state.reminder.time || "20:30")} (Tắt)`,
+                            es: `✅ Activo ${esc(state.reminder.time || "20:30")} (Apagar)`,
+                            ja: `✅ 毎日 ${esc(state.reminder.time || "20:30")} 通知中 (オフ)`,
+                            zh: `✅ 每日 ${esc(state.reminder.time || "20:30")} 提醒中 (关)`,
+                            ar: `✅ مفعّل عند ${esc(state.reminder.time || "20:30")} (إيقاف)`
+                          }[lang] || `✅ On at ${esc(state.reminder.time || "20:30")} (Off)`)
+                        : ({
+                            vi: "🔔 Bật nhắc trên máy",
+                            es: "🔔 Activar Recordatorio",
+                            ja: "🔔 アプリ通知をオン",
+                            zh: "🔔 开启本机提醒",
+                            ar: "🔔 تفعيل تذكير التطبيق"
+                          }[lang] || "🔔 Enable App Reminder")
                     }</button>
-                    <button type="button" class="btn" id="sc-native-test" style="padding:5px 10px;font-size:12px;">${lang === "vi" ? "⚡ Thử thông báo" : (lang === "ar" ? "⚡ اختبار التنبيه" : "⚡ Test Alert")}</button>`
+                    <button type="button" class="btn" id="sc-native-test" style="padding:5px 10px;font-size:12px;">${({
+                      vi: "⚡ Thử thông báo",
+                      es: "⚡ Probar Alerta",
+                      ja: "⚡ テスト通知",
+                      zh: "⚡ 测试提醒",
+                      ar: "⚡ اختبار التنبيه"
+                    }[lang] || "⚡ Test Alert")}</button>`
                   : `<button type="button" class="btn" id="sc-ics-btn" style="padding:5px 10px;font-size:12px;">${esc(s.icsBtn)}</button>`
               }
             </div>
@@ -2991,7 +3095,14 @@
       if (hasCloudIdentity()) pullCloudSync();
       render();
     });
-    window.addEventListener("watertech:langchange", render);
+    window.addEventListener("watertech:langchange", () => {
+      syncOfflineStarterDeckToLang(getLang(), true);
+      render();
+    });
+    window.addEventListener("watertech:sp-i18n-loaded", () => {
+      syncOfflineStarterDeckToLang(getLang(), true);
+      render();
+    });
     window.addEventListener("watertech:notifyperm", (ev) => {
       const granted = Boolean(ev && ev.detail && ev.detail.granted);
       const lang = getLang();
@@ -3005,7 +3116,10 @@
       render();
     });
     const lSel = document.getElementById("sp-lang-select");
-    if (lSel) lSel.addEventListener("change", () => setTimeout(render, 20));
+    if (lSel) lSel.addEventListener("change", () => setTimeout(() => {
+      syncOfflineStarterDeckToLang(getLang(), true);
+      render();
+    }, 20));
 
     window.WaterTechStudyCoach = {
       render,
@@ -3017,6 +3131,7 @@
       getEmailSession,
     };
 
+    syncOfflineStarterDeckToLang(getLang(), true);
     render();
     if (hasCloudIdentity()) pullCloudSync();
   }

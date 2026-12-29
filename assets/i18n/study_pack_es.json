@@ -24,8 +24,8 @@
       "labLabel": "Abrir laboratorio de deshidratación de lodos →"
     },
     "M10": {
-      "title": "10. Presión de bombas (2.31 pies/PSI), NPSH y leyes de afinidad para variador de frecuencia (P ∝ N³)",
-      "formula": "Carga: 1 PSI = 2.31 pies de H₂O (1 bar = 10.2 m de H₂O)\nLeyes de afinidad: Q₂/Q₁ = N₂/N₁  |  H₂/H₁ = (N₂/N₁)²  |  P₂/P₁ = (N₂/N₁)³\nPotencia hidráulica (kW) = (Q_m³/h × H_m × 9.81) / (3,600 × η_bomba × η_motor)",
+      "title": "10. Hidráulica de Bombas (1 bar = 10.2 m), NPSH y Leyes de Afinidad VFD (P ∝ N³)",
+      "formula": "Altura: 1 bar = 10.2 m H₂O  |  1 PSI = 2.31 ft H₂O\nLeyes de afinidad: Q₂/Q₁ = N₂/N₁  |  H₂/H₁ = (N₂/N₁)²  |  P₂/P₁ = (N₂/N₁)³\nPotencia (kW) = (Q_m³/h × H_m × 9.81) / (3,600 × η_bomba × η_motor)",
       "ranges": "Prevención de cavitación: NPSHa > NPSHr + 0.5–1.0 m · ¡Reducir la velocidad del VFD un 20% (0.8×) reduce la potencia centrífuga en ~49% (0.8³ = 0.512)!",
       "trap": "Trampa de examen: ¡Aplicar P ∝ N³ a una bomba sumergible de carga estática constante o a un soplador de desplazamiento positivo! La ley cúbica funciona limpiamente para sistemas centrífugos dominados por fricción; la carga estática desplaza la curva de operación.",
       "labLabel": "Abrir laboratorio de VFD de aireación →"
@@ -45,9 +45,9 @@
       "labLabel": "Abrir laboratorio de flotación de tanques →"
     },
     "M01": {
-      "title": "1. Carga masica: El grafico de Davidson de 8.34 y la regla del SI",
-      "formula": "US: lbs/day = Flow (MGD) × Conc (mg/L) × 8.34\nSI: kg/day = [Q (m³/d) × C (mg/L)] / 1,000",
-      "ranges": "1 gal H₂O = 8.34 lbs · 1 MGD = 8.34 million lbs/day · 1 mg/L = 1 ppm = 1 g/m³",
+      "title": "1. Carga Másica: Regla SI (Q×C/1,000) y Factor 8.34",
+      "formula": "SI: kg/d = [Q (m³/d) × C (mg/L)] / 1,000\nUS: lbs/day = Q (MGD) × C (mg/L) × 8.34",
+      "ranges": "1 mg/L = 1 g/m³ · 1 kg = 1,000 g · 1 MGD ≈ 3,785 m³/d · 1 gal H₂O = 8.34 lbs",
       "trap": "Trampa de examen: ¡Nunca introduzca gpm o m³/h directamente en el factor 8.34! Convierta gpm → MGD (× 1440 / 1,000,000) o m³/h → m³/d (× 24) primero.",
       "labLabel": "Abrir laboratorio del grafico de Davidson de 8.34 →"
     },
@@ -197,14 +197,14 @@
       "ans": "MLSS = 3,500 mg/L · MLVSS = 2,660 mg/L (76%)"
     },
     "P16": {
-      "title": "Manometro de presion a altura de carga (2.31 ft/PSI y 10.2 m/bar)",
-      "q": "Un manometro de descarga de bomba montado a nivel del suelo marca 65 PSI. ¿A cuantas pies verticales de columna de agua equivale esto, ignorando la friccion en la tuberia?",
-      "trap": "¡Dividir por 2.31 en lugar de multiplicar! Recuerde: 1 PSI empuja el agua HACIA ARRIBA 2.31 pies.",
+      "title": "Manómetro de presión a altura de carga de agua (1 bar = 10.2 m H₂O)",
+      "q": "Un manómetro en la descarga de una bomba a nivel de suelo marca 4.5 bar. ¿A cuántos metros de columna de agua (m H₂O) equivale, despreciando pérdidas por fricción?",
+      "trap": "Dividir entre 10.2 en lugar de multiplicar, o confundir bar con atm/kPa sin factor de 10.2 m/bar.",
       "steps": [
-        "Altura (ft) = Presion (PSI) × 2.31 ft/PSI.",
-        "Altura = 65 × 2.31 = 150.15 ft (≈ 45.8 m H₂O)."
+        "Relación hidrostática en SI: H (m H₂O) = P (bar) × 10.2 m/bar.",
+        "H = 4.5 × 10.2 = 45.9 m H₂O (≈ 65.3 PSI / 150.6 ft)."
       ],
-      "ans": "150.2 ft de altura de agua"
+      "ans": "45.9 m H₂O"
     },
     "P17": {
       "title": "Verificacion de cavitacion en bombas (NPSHa vs. NPSHr)",
@@ -251,15 +251,15 @@
       "ans": "Permeado 320 m³/d · Salmuera 80 m³/d (~4,920 mg/L de TDS)"
     },
     "P01": {
-      "title": "Factor de Davidson (8.34): Conversion de caudal en gpm a carga diaria de DBO",
-      "q": "Una planta recibe 1,250 gpm de agua residual cruda con una DBO₅ promedio de 240 mg/L. ¿Cual es la carga diaria de DBO₅ en lbs/day?",
-      "trap": "Ingresar 1,250 gpm directamente en la formula 8.34 sin convertir primero a MGD.",
+      "title": "Carga diaria de DBO₅ desde caudal horario m³/h (Trampa de conversión ×24)",
+      "q": "Una PTAR recibe un caudal medio de 62.5 m³/h con una DBO₅ afluente de 240 mg/L. ¿Cuál es la carga másica diaria de DBO₅ en kg/día?",
+      "trap": "Multiplicar 62.5 × 240 / 1,000 directamente olvidando multiplicar por 24 h/día (error de 24 veces).",
       "steps": [
-        "Convertir gpm a MGD: Q = (1,250 gal/min × 1,440 min/day) / 1,000,000 = 1.80 MGD.",
-        "Aplicar el factor de Davidson: Carga = 1.80 MGD × 240 mg/L × 8.34 lbs/gal.",
-        "Carga = 3,602.88 lbs/day ≈ 3,603 lbs/day."
+        "Convertir caudal horario a diario: Q = 62.5 m³/h × 24 h/d = 1,500 m³/d.",
+        "Aplicar la regla métrica SI: L_BOD = (Q × C) / 1,000 = (1,500 × 240) / 1,000.",
+        "Resultado: L_BOD = 360 kg DBO₅/d."
       ],
-      "ans": "3,603 lbs/day"
+      "ans": "360 kg DBO₅/d"
     },
     "P02": {
       "title": "Consumo de alcalinidad de 7.14 y dosificacion de bicarbonato de sodio (NaHCO₃)",
@@ -274,15 +274,15 @@
       "ans": "252 kg NaHCO₃/day"
     },
     "P03": {
-      "title": "Trampa de pureza de hipoclorito de sodio (NaOCl) liquido al 12.5%",
-      "q": "Debe dosificar 4.0 mg/L de cloro puro en un caudal efluente de 3.0 MGD utilizando NaOCl liquido comercial al 12.5% (gravedad especifica = 1.20, ~1.25 lbs de Cl₂ disponible por galon). ¿Cuantos galones/day de solucion blanqueadora se requieren?",
-      "trap": "Dividir las lbs/day puras por 8.34 en lugar de multiplicar por la gravedad especifica de 1.20 × 0.125 (1.25 lbs Cl₂/gal).",
+      "title": "Trampa de pureza de hipoclorito de sodio líquido (NaOCl al 12.5%) y bomba dosificadora",
+      "q": "Una planta de 2,000 m³/d requiere dosificar 4.0 mg/L de cloro activo (Cl₂) usando hipoclorito de sodio líquido comercial al 12.5% (125 g Cl₂/L) con bomba en operación continua 24 h/d. ¿Cuántos L/día y L/h de solución se requieren?",
+      "trap": "Usar la dosis de Cl₂ puro como volumen comercial sin dividir entre la concentración activa de 125 g/L (error de 8 veces).",
       "steps": [
-        "Cl₂ puro requerido = 3.0 MGD × 4.0 mg/L × 8.34 = 100.08 lbs/day.",
-        "Cl₂ disponible por galon de NaOCl al 12.5% = 8.34 × 1.20 × 0.125 = 1.251 lbs Cl₂/gal.",
-        "Volumen de blanqueador = 100.08 / 1.251 = 80.0 galones/day."
+        "Cloro activo requerido: M_Cl₂ = (2,000 m³/d × 4.0 mg/L) / 1,000 = 8.0 kg Cl₂/d (= 8,000 g/d).",
+        "Volumen diario de NaOCl al 12.5% (125 g/L): V = 8,000 / 125 = 64.0 L/d.",
+        "Caudal de bomba dosificadora (24 h/d): Q_bomba = 64.0 / 24 = 2.67 L/h."
       ],
-      "ans": "80.0 gal/day de NaOCl al 12.5%"
+      "ans": "64.0 L/d (2.67 L/h)"
     },
     "P04": {
       "title": "Reduccion de volumen por deshidratacion de 99% a 80% de humedad (Regla de 20×)",

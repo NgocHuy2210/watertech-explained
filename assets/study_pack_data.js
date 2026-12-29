@@ -8,7 +8,7 @@
 window.WT_STUDY_PACK_DATA = {
   "meta": {
     "totalHandbook": 12,
-    "totalProblems": 25,
+    "totalProblems": 50,
     "totalQuiz": 200,
     "freeQuiz": 200,
     "tiers": {
@@ -290,6 +290,17 @@ window.WT_STUDY_PACK_DATA = {
           "Load = 3,602.88 lbs/day ≈ 3,603 lbs/day."
         ],
         "ans": "3,603 lbs/day"
+      },
+      "en_si": {
+        "title": "SI Daily BOD₅ Mass Loading from Hourly Flow (m³/h → m³/d Trap)",
+        "q": "A plant receives an average flow of 62.5 m³/h with influent BOD₅ of 240 mg/L. What is the daily BOD₅ loading in kg/d?",
+        "trap": "Plugging 62.5 m³/h straight into (Q × C)/1,000 without multiplying by 24 h/d first (24× underestimate!).",
+        "steps": [
+          "Convert hourly flow to daily flow: Q = 62.5 m³/h × 24 h/d = 1,500 m³/d.",
+          "Apply SI mass loading rule: L_BOD = (Q × C) / 1,000 = (1,500 × 240) / 1,000.",
+          "Result: L_BOD = 360 kg BOD₅/d."
+        ],
+        "ans": "360 kg BOD₅/d"
       },
       "vi": {
         "title": "Tải lượng BOD₅ ngày khi lưu lượng cho theo m³/h (Bẫy đổi đơn vị)",
@@ -1381,6 +1392,17 @@ window.WT_STUDY_PACK_DATA = {
         ],
         "ans": "80.0 gal/day of 12.5% NaOCl"
       },
+      "en_si": {
+        "title": "12.5% Liquid Sodium Hypochlorite (NaOCl) Purity & Dosing Pump (SI)",
+        "q": "A 2,000 m³/d plant doses 4.0 mg/L active Cl₂ using 12.5% commercial liquid NaOCl (125 g Cl₂/L) continuously 24 h/d. How many L/d and L/h of NaOCl solution are required?",
+        "trap": "Using pure Cl₂ mass directly without dividing by 125 g/L active strength (8× underestimate!).",
+        "steps": [
+          "Pure Cl₂ required: M_Cl₂ = (2,000 m³/d × 4.0 mg/L) / 1,000 = 8.0 kg/d (= 8,000 g/d).",
+          "Daily volume of 12.5% NaOCl (125 g/L): V = 8,000 / 125 = 64.0 L/d.",
+          "Continuous 24 h/d dosing pump rate: Q_pump = 64.0 / 24 = 2.67 L/h."
+        ],
+        "ans": "64.0 L/d (2.67 L/h)"
+      },
       "vi": {
         "title": "Bẫy độ tinh khiết Clo bột 65% Ca(OCl)₂ & Bơm định lượng 30' ON / 30' OFF",
         "q": "Trạm 500 m³/ngày cần châm 5 mg/L Clo tinh khiết bằng bột Ca(OCl)₂ 65% pha thành dung dịch 2% (20 g bột/L). Tủ điện cài bơm định lượng chạy 30 phút ON / 30 phút OFF (tổng 12 giờ/ngày). Cần chọn lưu lượng bơm định lượng tối thiểu bao nhiêu L/h?",
@@ -1530,6 +1552,16 @@ window.WT_STUDY_PACK_DATA = {
           "Head = 65 × 2.31 = 150.15 ft (≈ 45.8 m H₂O)."
         ],
         "ans": "150.2 ft of water head"
+      },
+      "en_si": {
+        "title": "Pressure Gauge (bar) to Water Elevation Head (1 bar = 10.2 m H₂O)",
+        "q": "A pump discharge gauge at ground elevation reads 4.5 bar. How many vertical meters of water column (m H₂O) is this, ignoring pipe friction?",
+        "trap": "Dividing by 10.2 instead of multiplying, or confusing 1 bar (10.2 m) with 1 MPa (102 m)!",
+        "steps": [
+          "SI hydrostatic head: H (m H₂O) = P (bar) × 10.2 m/bar.",
+          "H = 4.5 × 10.2 = 45.9 m H₂O (≈ 65.3 PSI / 150.6 ft)."
+        ],
+        "ans": "45.9 m H₂O"
       },
       "vi": {
         "title": "Quy đổi áp suất đồng hồ bơm sang cột áp nước (1 bar = 10,2 m H₂O)",

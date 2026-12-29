@@ -33,6 +33,73 @@
 
   let currentLang = detectInitialLang();
 
+  // ── 0. Unified Global Unit System (Auto by Language: EN → US/SI, VI/ES/JA/ZH/AR → SI; User-Overridable) ──
+  const UNIT_PREF_KEY = "wt_unit_pref";
+  const VALID_UNIT_PREFS = ["auto", "si", "us"];
+
+  function defaultUnitForLang(lang) {
+    return (lang || currentLang) === "en" ? "us" : "si";
+  }
+
+  function getUnitPref() {
+    try {
+      const p = String(localStorage.getItem(UNIT_PREF_KEY) || "auto").toLowerCase();
+      return VALID_UNIT_PREFS.includes(p) ? p : "auto";
+    } catch (_) {
+      return "auto";
+    }
+  }
+
+  function getUnitSystem(overrideLang) {
+    const pref = getUnitPref();
+    if (pref === "si" || pref === "us") return pref;
+    return defaultUnitForLang(overrideLang || currentLang);
+  }
+
+  function setUnitPref(pref, opts) {
+    const clean = VALID_UNIT_PREFS.includes(String(pref || "").toLowerCase())
+      ? String(pref).toLowerCase()
+      : "auto";
+    try { localStorage.setItem(UNIT_PREF_KEY, clean); } catch (_) {}
+    const sys = clean === "auto" ? defaultUnitForLang(currentLang) : clean;
+    document.documentElement.setAttribute("data-wt-units", sys);
+    const detail = { pref: clean, system: sys, lang: currentLang };
+    window.dispatchEvent(new CustomEvent("watertech:unitchange", { detail }));
+
+    // Propagate parent → #lab-iframe
+    if (!(opts && opts.fromParent)) {
+      try {
+        const ifr = document.getElementById("lab-iframe");
+        if (ifr && ifr.contentWindow && ifr.contentWindow !== window) {
+          if (ifr.contentWindow.WaterTechUnits && typeof ifr.contentWindow.WaterTechUnits.setPref === "function") {
+            ifr.contentWindow.WaterTechUnits.setPref(clean, { fromParent: true });
+          } else {
+            ifr.contentWindow.dispatchEvent(new CustomEvent("watertech:unitchange", { detail }));
+          }
+        }
+      } catch (_) {}
+    }
+    // Propagate iframe → parent
+    if (!(opts && opts.fromParent) && !(opts && opts.fromChild)) {
+      try {
+        if (window.top && window.top !== window && window.top.WaterTechUnits && typeof window.top.WaterTechUnits.setPref === "function") {
+          window.top.WaterTechUnits.setPref(clean, { fromChild: true });
+        }
+      } catch (_) {}
+    }
+    return sys;
+  }
+
+  document.documentElement.setAttribute("data-wt-units", getUnitSystem(currentLang));
+
+  window.WaterTechUnits = {
+    getPref: getUnitPref,
+    getSystem: getUnitSystem,
+    defaultForLang: defaultUnitForLang,
+    setPref: setUnitPref,
+    toggle: () => setUnitPref(getUnitSystem() === "si" ? "us" : "si"),
+  };
+
   // ── 1. Homepage (index.html) UI Dictionary ──
   const UI_TEXT = {
     en: {
@@ -136,7 +203,7 @@
     },
     es: {
       labsCount: "30 labs",
-      searchPlaceholder: "Buscar 30 labs (SVI, 8.34, MBBR, PAC)...",
+      searchPlaceholder: "Buscar 30 labs (SVI, 7.14, MBBR, PAC)...",
       askAiTutor: "Tutor IA",
       heroTitle: "Herramientas visuales de ingeniería del agua",
       heroSub:
@@ -161,7 +228,7 @@
       flagship: "★ Destacado",
       openLab: "Abrir simulación →",
       askAi: "Preguntar IA",
-      emptyMsg: "No hay simulaciones que coincidan. Prueba con 8.34, MBBR, SVI o pregunta al Tutor IA.",
+      emptyMsg: "No hay simulaciones que coincidan. Prueba con 7.14, MBBR, SVI o pregunta al Tutor IA.",
       resetBtn: "Ver las 30 simulaciones",
       footerCopy: "© WaterTech Explained · Simuladores interactivos de ingeniería del agua",
       footerYt: "Canal de YouTube",
@@ -185,7 +252,7 @@
     },
     ja: {
       labsCount: "30 ラボ",
-      searchPlaceholder: "30ラボを検索 (SVI, 8.34, MBBR, PAC)...",
+      searchPlaceholder: "30ラボを検索 (SVI, 7.14, MBBR, PAC)...",
       askAiTutor: "AIチューター",
       heroTitle: "水処理エンジニアのための視覚的ワークベンチ",
       heroSub:
@@ -210,7 +277,7 @@
       flagship: "★ 注目",
       openLab: "シミュレーションを開く →",
       askAi: "AIに質問",
-      emptyMsg: "該当するラボが見つかりません。8.34・MBBR・SVIで検索するか、右側のAIに質問してください。",
+      emptyMsg: "該当するラボが見つかりません。7.14・MBBR・SVIで検索するか、右側のAIに質問してください。",
       resetBtn: "全30ラボを表示",
       footerCopy: "© WaterTech Explained · 水処理エンジニアリング・シミュレーター",
       footerYt: "YouTubeチャンネル",
@@ -2109,8 +2176,9 @@
     document.head.appendChild(fl);
   }
 
-  function setLang(lang) {
+  function setLang(lang, opts) {
     if (!SUPPORTED.includes(lang)) return;
+    const prevUnitSys = getUnitSystem(currentLang);
     currentLang = lang;
     localStorage.setItem("wt_lang", lang);
     document.documentElement.lang = lang;
@@ -2131,7 +2199,47 @@
       window.__wtApplyNativeArOverlay(lang);
     }
 
+    const nextUnitSys = getUnitSystem(lang);
+    document.documentElement.setAttribute("data-wt-units", nextUnitSys);
+
     window.dispatchEvent(new CustomEvent("watertech:langchange", { detail: { lang, ui: UI_TEXT[lang] || UI_TEXT.en } }));
+    if (nextUnitSys !== prevUnitSys || getUnitPref() === "auto") {
+      window.dispatchEvent(new CustomEvent("watertech:unitchange", { detail: { pref: getUnitPref(), system: nextUnitSys, lang } }));
+    }
+
+    // Live propagation: Parent (index.html / Android App Shell) → open #lab-iframe
+    if (!(opts && opts.fromParent) && !(opts && opts.fromChild)) {
+      try {
+        const ifr = document.getElementById("lab-iframe");
+        const ov = document.getElementById("lab-stage-overlay");
+        const hasOpenFrame = Boolean(
+          ifr &&
+          ifr.contentWindow &&
+          ifr.contentWindow !== window &&
+          ((ov && ov.classList.contains("open")) || (ifr.getAttribute("src") && ifr.getAttribute("src") !== "about:blank"))
+        );
+        if (hasOpenFrame) {
+          const cw = ifr.contentWindow;
+          if (cw.WaterTechI18n && typeof cw.WaterTechI18n.setLang === "function") {
+            cw.WaterTechI18n.setLang(lang, { fromParent: true });
+          } else {
+            cw.dispatchEvent(new CustomEvent("watertech:langchange", { detail: { lang, ui: UI_TEXT[lang] || UI_TEXT.en } }));
+            cw.dispatchEvent(new CustomEvent("watertech:unitchange", { detail: { pref: getUnitPref(), system: nextUnitSys, lang } }));
+          }
+        }
+      } catch (_) {}
+    }
+
+    // Live reverse sync: Same-origin iframe (e.g. Study Pack dropdown) → Parent shell
+    if (!(opts && opts.fromParent) && !(opts && opts.fromChild)) {
+      try {
+        if (window.top && window.top !== window && window.top.WaterTechI18n && typeof window.top.WaterTechI18n.setLang === "function") {
+          if (window.top.WaterTechI18n.getLang() !== lang) {
+            window.top.WaterTechI18n.setLang(lang, { fromChild: true });
+          }
+        }
+      } catch (_) {}
+    }
   }
 
   function mountSimTopbar() {

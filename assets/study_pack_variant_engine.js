@@ -208,20 +208,25 @@
   /* ── 50 Verified Deterministic Parametric Generators (P01–P50) ── */
   const GENERATORS = {
     // ── CHAPTER 1: Characteristics, Lab & Loading ──
-    P01: (lang) => {
+    P01: (lang, unitSys) => {
       const vi = lang === "vi";
-      if (vi) {
+      const isUs = unitSys === "us";
+      if (!isUs) {
         const qh = pick([35, 45, 50, 75, 80, 100, 125, 150]);
         const bod = pick([180, 210, 250, 280, 320, 360]);
         const qd = qh * 24;
         const ans = (qd * bod) / 1000;
         return {
-          q: `Trạm tiếp nhận lưu lượng trung bình <b>${fmt(qh, 0, "vi")} m³/h</b> với BOD₅ đầu vào <b>${bod} mg/L</b>. Tải lượng BOD₅ mỗi ngày là bao nhiêu?`,
-          unit: "kg BOD₅/ngày", answer: ans, dec: 1,
-          hint: `Đổi lưu lượng sang m³/ngày trước: Q = ${qh} × 24 = ${fmt(qd, 0, "vi")} m³/ngày.`,
+          q: vi
+            ? `Trạm tiếp nhận lưu lượng trung bình <b>${fmt(qh, 0, "vi")} m³/h</b> với BOD₅ đầu vào <b>${bod} mg/L</b>. Tải lượng BOD₅ mỗi ngày là bao nhiêu?`
+            : `A plant receives an average flow of <b>${fmt(qh, 0, lang)} m³/h</b> with influent BOD₅ = <b>${bod} mg/L</b>. Calculate daily BOD₅ mass loading (SI).`,
+          unit: vi ? "kg BOD₅/ngày" : "kg BOD₅/d", answer: ans, dec: 1,
+          hint: vi
+            ? `Đổi lưu lượng sang m³/ngày trước: Q = ${qh} × 24 = ${fmt(qd, 0, "vi")} m³/ngày.`
+            : `Convert hourly flow to daily first: Q = ${qh} × 24 = ${fmt(qd, 0, lang)} m³/d.`,
           steps: [
-            `Đổi lưu lượng ngày: Q = ${qh} m³/h × 24 h/ngày = ${fmt(qd, 0, "vi")} m³/ngày.`,
-            `Tải lượng BOD₅ = (Q × C) / 1.000 = (${fmt(qd, 0, "vi")} × ${bod}) / 1.000 = ${fmt(ans, 1, "vi")} kg BOD₅/ngày.`,
+            vi ? `Đổi lưu lượng ngày: Q = ${qh} m³/h × 24 h/ngày = ${fmt(qd, 0, "vi")} m³/ngày.` : `Daily flow: Q = ${qh} m³/h × 24 h/d = ${fmt(qd, 0, lang)} m³/d.`,
+            vi ? `Tải lượng BOD₅ = (Q × C) / 1.000 = (${fmt(qd, 0, "vi")} × ${bod}) / 1.000 = ${fmt(ans, 1, "vi")} kg BOD₅/ngày.` : `SI Loading: L_BOD = (${fmt(qd, 0, lang)} × ${bod}) / 1,000 = ${fmt(ans, 1, lang)} kg BOD₅/d.`,
           ],
         };
       }
@@ -230,7 +235,9 @@
       const mgd = (gpm * 1440) / 1e6;
       const ans = mgd * bod * 8.34;
       return {
-        q: `A plant receives <b>${fmt(gpm, 0, "en")} gpm</b> of raw sewage at BOD₅ = <b>${bod} mg/L</b>. What is the daily BOD₅ loading?`,
+        q: vi
+          ? `Trạm nhận lưu lượng <b>${fmt(gpm, 0, "vi")} gpm</b> với BOD₅ = <b>${bod} mg/L</b>. Tính tải lượng BOD₅ ngày theo hệ Mỹ (8,34)?`
+          : `A plant receives <b>${fmt(gpm, 0, "en")} gpm</b> of raw sewage at BOD₅ = <b>${bod} mg/L</b>. What is the daily BOD₅ loading?`,
         unit: "lbs/day", answer: ans, dec: 0,
         hint: `Convert gpm to MGD first: Q = (${gpm} × 1,440) / 1,000,000 = ${r2(mgd)} MGD.`,
         steps: [
@@ -889,8 +896,24 @@
     },
 
     // ── CHAPTER 8: Disinfection (Chlorine, Ozone & UV) ──
-    P03: (lang) => {
+    P03: (lang, unitSys) => {
       const vi = lang === "vi";
+      if (unitSys === "us") {
+        const mgd = pick([1.5, 2.0, 2.5, 3.0, 4.0, 5.0]);
+        const dose = pick([3.0, 4.0, 5.0, 6.0]);
+        const pureLbs = mgd * dose * 8.34;
+        const clPerGal = 8.34 * 1.20 * 0.125; // 1.251 lbs Cl2/gal for 12.5% NaOCl (SG 1.20)
+        const ans = pureLbs / clPerGal;
+        return {
+          q: `Effluent flow <b>${mgd.toFixed(1)} MGD</b> requires <b>${dose.toFixed(1)} mg/L</b> pure Cl₂ using <b>12.5% NaOCl</b> (SG = 1.20, ~1.25 lbs Cl₂/gal). How many gallons/day of bleach are required?`,
+          unit: "gal/day", answer: ans, dec: 1,
+          hint: `Pure Cl₂ = ${mgd} × ${dose} × 8.34 = ${pureLbs.toFixed(1)} lbs/day → divide by 1.251 lbs Cl₂/gal.`,
+          steps: [
+            `Pure Cl₂ = ${mgd.toFixed(1)} × ${dose.toFixed(1)} × 8.34 = ${pureLbs.toFixed(2)} lbs/day.`,
+            `Bleach volume = ${pureLbs.toFixed(2)} / (8.34 × 1.20 × 0.125) = ${ans.toFixed(1)} gal/day.`,
+          ],
+        };
+      }
       const q = pick([1200, 1800, 2400, 3000]);
       const dose = pick([6, 8, 10]);
       const conc = pick([10, 12.5]); // % NaOCl ~ g/100mL -> 100 or 125 g/L
@@ -899,7 +922,7 @@
       return {
         q: vi
           ? `Trạm Q = <b>${fmt(q, 0, "vi")} m³/ng</b> khử trùng liều Clo hoạt tính <b>${dose} mg/L</b> bằng dung dịch Javen NaOCl <b>${fmt(conc, 1, "vi")}%</b> (${gPerL} g Cl₂/L), bơm chạy liên tục 24h. Lưu lượng bơm định lượng là bao nhiêu?`
-          : `Plant Q = <b>${fmt(q, 0, "en")} m³/d</b> doses <b>${dose} mg/L</b> active Cl₂ using <b>${conc}% NaOCl</b> (${gPerL} g/L) continuously 24 h/d. Find dosing pump flow.`,
+          : `Plant Q = <b>${fmt(q, 0, lang)} m³/d</b> doses <b>${dose} mg/L</b> active Cl₂ using <b>${conc}% NaOCl</b> (${gPerL} g/L) continuously 24 h/d. Find dosing pump flow (SI).`,
         unit: "L/h", answer: ans, dec: 2,
         hint: vi ? `Clo hoạt tính cần/ngày = ${q}×${dose}/1.000 = ${r1((q * dose) / 1000)} kg/ng → chia cho ${gPerL} g/L và 24 h.` : `Active Cl₂ = ${(q * dose / 1000).toFixed(1)} kg/d → divide by ${gPerL} g/L and 24 h.`,
         steps: [
@@ -981,14 +1004,26 @@
     },
 
     // ── CHAPTER 9: Hydraulics, Pumps & Energy ──
-    P16: (lang) => {
+    P16: (lang, unitSys) => {
       const vi = lang === "vi";
+      if (unitSys === "us") {
+        const psi = pick([35, 45, 55, 65, 75, 85]);
+        const ans = psi * 2.31;
+        return {
+          q: `Pump discharge gauge reads <b>${psi} PSI</b> (1 PSI = 2.31 ft H₂O). Convert to feet of vertical water head.`,
+          unit: "ft H₂O", answer: ans, dec: 1,
+          hint: `H (ft) = P (PSI) × 2.31 ft/PSI.`,
+          steps: [
+            `H = ${psi} × 2.31 = ${ans.toFixed(1)} ft H₂O (≈ ${(ans * 0.3048).toFixed(1)} m).`,
+          ],
+        };
+      }
       const bar = pick([2.5, 3.2, 4.0, 4.8, 5.5, 6.0]);
       const ans = bar * 10.2;
       return {
         q: vi
           ? `Đồng hồ áp suất đầu đẩy bơm chỉ <b>${fmt(bar, 1, "vi")} bar</b> (1 bar = 10,2 m cột nước). Quy đổi sang cột áp nước H?`
-          : `Pump discharge gauge reads <b>${bar.toFixed(1)} bar</b> (1 bar = 10.2 m H₂O). Convert to meters of water head.`,
+          : `Pump discharge gauge reads <b>${bar.toFixed(1)} bar</b> (1 bar = 10.2 m H₂O). Convert to meters of water head (SI).`,
         unit: "m H₂O", answer: ans, dec: 1,
         hint: vi ? `H = P (bar) × 10,2.` : `H = P (bar) × 10.2.`,
         steps: [
@@ -1163,19 +1198,33 @@
 
   function r4(n) { return Math.round(n * 10000) / 10000; }
 
-  function generateVariant(probId, lang) {
+  function resolveUnitSys(lang, explicitUnit) {
+    if (explicitUnit === "si" || explicitUnit === "us") return explicitUnit;
+    try {
+      if (window.WaterTechUnits && typeof window.WaterTechUnits.getSystem === "function") {
+        return window.WaterTechUnits.getSystem(lang);
+      }
+    } catch (_) {}
+    return lang === "en" ? "us" : "si";
+  }
+
+  function generateVariant(probId, lang, unitSys) {
     const fn = GENERATORS[probId];
     if (!fn) return null;
     const effLang = lang === "vi" ? "vi" : "en";
-    return fn(effLang);
+    const effUnit = resolveUnitSys(lang, unitSys);
+    return fn(effLang, effUnit);
   }
 
-  function mountVariantBox(hostEl, probId, lang) {
+  function mountVariantBox(hostEl, probId, lang, unitSys) {
     if (!hostEl || !GENERATORS[probId]) return;
     const u = getUi(lang);
+    hostEl.dataset.varProbId = probId;
+    hostEl.dataset.varLang = lang;
 
-    function renderFresh() {
-      const v = generateVariant(probId, lang);
+    function renderFresh(overrideUnit) {
+      const activeUnit = resolveUnitSys(lang, overrideUnit || unitSys);
+      const v = generateVariant(probId, lang, activeUnit);
       if (!v) return;
       const ansDisplay = `${fmt(v.answer, v.dec, lang)} ${v.unit}`;
 
@@ -1211,7 +1260,7 @@
       const solOut = hostEl.querySelector("[data-var-sol-out]");
       let credited = false;
 
-      hostEl.querySelector("[data-var-new]").addEventListener("click", renderFresh);
+      hostEl.querySelector("[data-var-new]").addEventListener("click", () => renderFresh());
       hostEl.querySelector("[data-var-close]").addEventListener("click", () => {
         hostEl.style.display = "none";
       });
@@ -1254,8 +1303,20 @@
       });
     }
 
+    hostEl.__wtRerenderUnit = (nextUnit) => {
+      if (hostEl.style.display !== "none") renderFresh(nextUnit);
+    };
     renderFresh();
   }
+
+  window.addEventListener("watertech:unitchange", (ev) => {
+    const sys = ev && ev.detail && ev.detail.system;
+    document.querySelectorAll("[data-prob-var-slot]").forEach((slot) => {
+      if (typeof slot.__wtRerenderUnit === "function") {
+        slot.__wtRerenderUnit(sys);
+      }
+    });
+  });
 
   window.WaterTechVariantEngine = {
     hasGenerator: (id) => Boolean(GENERATORS[id]),

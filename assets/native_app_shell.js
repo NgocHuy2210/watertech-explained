@@ -77,6 +77,10 @@
     all: {
       vi: { pill: "🌐 Tất cả", title: "", sub: "" },
       en: { pill: "🌐 All", title: "", sub: "" },
+      es: { pill: "🌐 Todos", title: "", sub: "" },
+      ja: { pill: "🌐 すべて", title: "", sub: "" },
+      zh: { pill: "🌐 全部", title: "", sub: "" },
+      ar: { pill: "🌐 الكل", title: "", sub: "" },
       labs: [],
       actions: []
     },
@@ -84,12 +88,32 @@
       vi: {
         pill: "🎓 Sinh viên",
         title: "Không gian Sinh viên & Ôn thi Chứng chỉ",
-        sub: "Tập trung bản chất quá trình, toán 8.34 / 7.14 / SVI và thẻ nhớ SRS."
+        sub: "Tập trung bản chất quá trình, công thức SI (Q×C/1000) · 7,14 · SVI và thẻ nhớ SRS."
       },
       en: {
         pill: "🎓 Student",
         title: "Student & Exam Prep Workspace",
         sub: "Focused on process intuition, 8.34 / 7.14 / SVI formulas, and SRS flashcards."
+      },
+      es: {
+        pill: "🎓 Estudiante",
+        title: "Espacio de Estudio y Exámenes",
+        sub: "Enfocado en intuición de procesos, fórmulas SI (Q×C/1000) · 7.14 · SVI y tarjetas SRS."
+      },
+      ja: {
+        pill: "🎓 学生・受験",
+        title: "学習・試験対策ワークスペース",
+        sub: "水処理プロセスの直感理解、SI負荷式（Q×C/1000）・7.14・SVIとSRS暗記カードに特化。"
+      },
+      zh: {
+        pill: "🎓 学生备考",
+        title: "学生与考证专属空间",
+        sub: "专注工艺机理直觉、国际制负荷（Q×C/1000）/ 7.14 / SVI 公式与 SRS 闪卡。"
+      },
+      ar: {
+        pill: "🎓 طالب",
+        title: "مساحة الطالب وتحضير الاختبارات",
+        sub: "فهم بصري للعمليات، معادلات النظام المتري (Q×C/1000) و7.14 وSVI وبطاقات SRS."
       },
       labs: [
         "simulations/exam_math_intuition_lab.html",
@@ -101,9 +125,36 @@
         "simulations/egg_sewer_hydraulics.html"
       ],
       actions: [
-        { vi: "📘 Mở Study Pack & Flashcards", en: "📘 Open Study Pack & Flashcards", kind: "primary", target: "tab:study" },
-        { vi: "🧮 Bẫy công thức 8.34", en: "🧮 8.34 Exam Math", kind: "secondary", target: "lab:simulations/exam_math_intuition_lab.html" },
-        { vi: "🤖 Hỏi Gia sư AI", en: "🤖 Ask AI Tutor", kind: "secondary", target: "tab:ai" }
+        {
+          vi: "📘 Mở Study Pack & Flashcards",
+          en: "📘 Open Study Pack & Flashcards",
+          es: "📘 Abrir Study Pack y Tarjetas",
+          ja: "📘 Study Pack・暗記カード",
+          zh: "📘 打开学习宝典与闪卡",
+          ar: "📘 افتح حزمة الدراسة والبطاقات",
+          kind: "primary",
+          target: "tab:study"
+        },
+        {
+          vi: "🧮 Công thức Tải & Thủy lực",
+          en: "🧮 8.34 Exam Math",
+          es: "🧮 Cálculos de Carga e Hidráulica",
+          ja: "🧮 負荷・水理公式ラボ",
+          zh: "🧮 负荷与水力公式实验室",
+          ar: "🧮 مختبر معادلات الاختبار",
+          kind: "secondary",
+          target: "lab:simulations/exam_math_intuition_lab.html"
+        },
+        {
+          vi: "🤖 Hỏi Gia sư AI",
+          en: "🤖 Ask AI Tutor",
+          es: "🤖 Preguntar al Tutor IA",
+          ja: "🤖 AIチューターに質問",
+          zh: "🤖 问 AI 导师",
+          ar: "🤖 اسأل المعلم الذكي",
+          kind: "secondary",
+          target: "tab:ai"
+        }
       ]
     },
     design: {
@@ -117,6 +168,26 @@
         title: "Process & Civil Design Workspace",
         sub: "Focused on BOD sizing, HGL hydraulics, 3D 5-Layer CAD, 7-layer .DXF & BOQ."
       },
+      es: {
+        pill: "📐 Ing. Diseño",
+        title: "Espacio de Diseño de Procesos y Civil",
+        sub: "Cálculo BOD, perfil hidráulico HGL, CAD 3D de 5 capas, .DXF de 7 capas y BOQ."
+      },
+      ja: {
+        pill: "📐 設計エンジニア",
+        title: "プロセス・土木設計ワークスペース",
+        sub: "BOD設計、水理縦断図HGL、5層3D CAD、7層.DXF出力・概算BOQに最適化。"
+      },
+      zh: {
+        pill: "📐 设计工程师",
+        title: "工艺与土建设计空间",
+        sub: "聚焦 BOD 核算、水力高程 HGL、5层 3D CAD、7图层 .DXF 与概算 BOQ。"
+      },
+      ar: {
+        pill: "📐 مهندس تصميم",
+        title: "مساحة مهندس التصميم والـ CAD",
+        sub: "تحجيم BOD، خط الهيدروليكا HGL، تصميم 3D من 5 طبقات، وتصدير .DXF وBOQ."
+      },
       labs: [
         "simulations/custom_process_builder.html",
         "simulations/industrial_upgrade_5000_lab.html",
@@ -128,9 +199,36 @@
         "simulations/uasb_biogas_lab.html"
       ],
       actions: [
-        { vi: "🏗️ Dựng 3D CAD & Xuất .DXF", en: "🏗️ Launch 3D CAD & .DXF", kind: "primary", target: "tab:builder" },
-        { vi: "📐 Trắc dọc thủy lực HGL", en: "📐 HGL Hydraulic Profile", kind: "secondary", target: "lab:simulations/hydraulic_profile_lab.html" },
-        { vi: "🤖 Đồng thiết kế AI", en: "🤖 AI Design Copilot", kind: "secondary", target: "tab:ai" }
+        {
+          vi: "🏗️ Dựng 3D CAD & Xuất .DXF",
+          en: "🏗️ Launch 3D CAD & .DXF",
+          es: "🏗️ Abrir 3D CAD y .DXF",
+          ja: "🏗️ 3D CAD・.DXF出力",
+          zh: "🏗️ 启动 3D CAD 与 .DXF",
+          ar: "🏗️ افتح 3D CAD و.DXF",
+          kind: "primary",
+          target: "tab:builder"
+        },
+        {
+          vi: "📐 Trắc dọc thủy lực HGL",
+          en: "📐 HGL Hydraulic Profile",
+          es: "📐 Perfil Hidráulico HGL",
+          ja: "📐 水理縦断図 HGL",
+          zh: "📐 水力高程图 HGL",
+          ar: "📐 خط الهيدروليكا HGL",
+          kind: "secondary",
+          target: "lab:simulations/hydraulic_profile_lab.html"
+        },
+        {
+          vi: "🤖 Đồng thiết kế AI",
+          en: "🤖 AI Design Copilot",
+          es: "🤖 Copiloto de Diseño IA",
+          ja: "🤖 AI設計アシスタント",
+          zh: "🤖 AI 设计副驾",
+          ar: "🤖 مساعد التصميم AI",
+          kind: "secondary",
+          target: "tab:ai"
+        }
       ]
     },
     field: {
@@ -144,6 +242,26 @@
         title: "Field Commissioning & Operations",
         sub: "1-tap GPS Camera AI Vision, SV30 Timer, Blower Noise dB Meter & Slope Level."
       },
+      es: {
+        pill: "👷 Campo y Oper.",
+        title: "Operación en Planta y Puesta en Marcha",
+        sub: "Cámara GPS + IA Visión, Temporizador SV30, Sonómetro dB y Nivel de Pendiente."
+      },
+      ja: {
+        pill: "👷 現場・運転管理",
+        title: "現場点検・運転管理ワークスペース",
+        sub: "GPSカメラAI診断、SV30タイマー、ブロワ騒音計dB、勾配水準器をワンタップ起動。"
+      },
+      zh: {
+        pill: "👷 现场与运维",
+        title: "现场调试与水厂运维空间",
+        sub: "一键启动 GPS 拍照 AI 诊断、SV30 计时器、鼓风机分贝仪与坡度水平仪。"
+      },
+      ar: {
+        pill: "👷 ميدان وتشغيل",
+        title: "مساحة التشغيل والميدان",
+        sub: "كاميرا GPS مع AI Vision، مؤقت SV30، مقياس الضوضاء dB وميزان الميل بلمسة واحدة."
+      },
       labs: [
         "simulations/aerotank_ecosystem.html",
         "simulations/aeration_vfd_lab.html",
@@ -155,10 +273,46 @@
         "simulations/septic_slots_cutaway.html"
       ],
       actions: [
-        { vi: "📸 Chụp SV30 + AI Vision", en: "📸 SV30 Photo AI", kind: "gold", target: "field:camera" },
-        { vi: "🧪 Đồng hồ SV30", en: "🧪 SV30 Timer", kind: "primary", target: "field:logs" },
-        { vi: "🔊 Đo ồn dB", en: "🔊 Noise dB", kind: "secondary", target: "field:noise" },
-        { vi: "📐 Độ dốc / Máng", en: "📐 Slope Level", kind: "secondary", target: "field:slope" }
+        {
+          vi: "📸 Chụp SV30 + AI Vision",
+          en: "📸 SV30 Photo AI",
+          es: "📸 Foto SV30 IA",
+          ja: "📸 SV30 AI診断",
+          zh: "📸 SV30 拍照 AI",
+          ar: "📸 صور SV30 AI",
+          kind: "gold",
+          target: "field:camera"
+        },
+        {
+          vi: "🧪 Đồng hồ SV30",
+          en: "🧪 SV30 Timer",
+          es: "🧪 Reloj SV30",
+          ja: "🧪 SV30計時",
+          zh: "🧪 SV30 计时",
+          ar: "🧪 مؤقت SV30",
+          kind: "primary",
+          target: "field:logs"
+        },
+        {
+          vi: "🔊 Đo ồn dB",
+          en: "🔊 Noise dB",
+          es: "🔊 Ruido dB",
+          ja: "🔊 騒音計 dB",
+          zh: "🔊 噪音 dB",
+          ar: "🔊 الضوضاء dB",
+          kind: "secondary",
+          target: "field:noise"
+        },
+        {
+          vi: "📐 Độ dốc / Máng",
+          en: "📐 Slope Level",
+          es: "📐 Pendiente",
+          ja: "📐 勾配・水平",
+          zh: "📐 坡度水平",
+          ar: "📐 ميزان الميل",
+          kind: "secondary",
+          target: "field:slope"
+        }
       ]
     },
     research: {
@@ -172,6 +326,26 @@
         title: "Advanced Kinetics & Research Workspace",
         sub: "Deep focus on membrane fouling, UF-RO-AOP reuse, UASB methanogenesis & Deep RAG."
       },
+      es: {
+        pill: "🔬 MSc / PhD",
+        title: "Investigación y Cinética Avanzada",
+        sub: "Enfoque en ensuciamiento MBR, reúso UF-RO-AOP, metanogénesis UASB y Deep RAG."
+      },
+      ja: {
+        pill: "🔬 修士・博士研究",
+        title: "高度反応動力学・研究ワークスペース",
+        sub: "MBR膜ファウリング、UF-RO-AOP水再生、UASBメタン発酵とDeep RAG検索に特化。"
+      },
+      zh: {
+        pill: "🔬 硕博科研",
+        title: "高级动力学与科研空间",
+        sub: "深研膜污染、UF-RO-AOP 再生水、UASB 厌氧产甲烷与 Deep RAG 文献溯源。"
+      },
+      ar: {
+        pill: "🔬 باحث / دراسات عليا",
+        title: "مساحة البحث والحركية المتقدمة",
+        sub: "تركيز عميق على انسداد أغشية MBR، إعادة الاستخدام UF-RO-AOP، هضم UASB وDeep RAG."
+      },
       labs: [
         "simulations/cooling_tower_reuse_lab.html",
         "simulations/newater_multibarrier_lab.html",
@@ -182,9 +356,36 @@
         "simulations/oxygen_zones_triad.html"
       ],
       actions: [
-        { vi: "🤖 Tra cứu Deep RAG", en: "🤖 Query Deep RAG", kind: "primary", target: "tab:ai" },
-        { vi: "💧 Đa rào cản UF-RO-AOP", en: "💧 UF-RO-AOP Multi-Barrier", kind: "secondary", target: "lab:simulations/newater_multibarrier_lab.html" },
-        { vi: "🏗️ Mô phỏng 3D Đa thông số", en: "🏗️ 3D Parametric Model", kind: "secondary", target: "tab:builder" }
+        {
+          vi: "🤖 Tra cứu Deep RAG",
+          en: "🤖 Query Deep RAG",
+          es: "🤖 Consultar Deep RAG",
+          ja: "🤖 Deep RAG 検索",
+          zh: "🤖 检索 Deep RAG",
+          ar: "🤖 بحث Deep RAG",
+          kind: "primary",
+          target: "tab:ai"
+        },
+        {
+          vi: "💧 Đa rào cản UF-RO-AOP",
+          en: "💧 UF-RO-AOP Multi-Barrier",
+          es: "💧 Multibarrera UF-RO-AOP",
+          ja: "💧 UF-RO-AOP 多重バリア",
+          zh: "💧 UF-RO-AOP 多重屏障",
+          ar: "💧 حواجز UF-RO-AOP",
+          kind: "secondary",
+          target: "lab:simulations/newater_multibarrier_lab.html"
+        },
+        {
+          vi: "🏗️ Mô phỏng 3D Đa thông số",
+          en: "🏗️ 3D Parametric Model",
+          es: "🏗️ Modelo 3D Paramétrico",
+          ja: "🏗️ 3Dパラメトリック設計",
+          zh: "🏗️ 3D 参数化建模",
+          ar: "🏗️ نموذج 3D بارامتري",
+          kind: "secondary",
+          target: "tab:builder"
+        }
       ]
     }
   };
@@ -224,105 +425,55 @@
   }
 
   function getLang() {
+    var raw = "vi";
     try {
       if (window.WaterTechI18n && typeof window.WaterTechI18n.getLang === "function") {
-        return window.WaterTechI18n.getLang();
+        raw = window.WaterTechI18n.getLang();
+      } else {
+        raw = localStorage.getItem("wt_lang") || document.documentElement.lang || "vi";
       }
-      return (localStorage.getItem("wt_lang") || document.documentElement.lang || "vi").toLowerCase();
+    } catch (_) {}
+    var code = String(raw || "vi").toLowerCase().slice(0, 2);
+    return ["vi", "en", "es", "ja", "zh", "ar"].indexOf(code) !== -1 ? code : "en";
+  }
+
+  function getUnitPref() {
+    try {
+      if (window.WaterTechUnits && typeof window.WaterTechUnits.getPref === "function") {
+        return window.WaterTechUnits.getPref();
+      }
+      var p = String(localStorage.getItem("wt_unit_pref") || "auto").toLowerCase();
+      return ["auto", "si", "us"].indexOf(p) !== -1 ? p : "auto";
     } catch (_) {
-      return "vi";
+      return "auto";
+    }
+  }
+
+  function getEffectiveUnitSys() {
+    try {
+      if (window.WaterTechUnits && typeof window.WaterTechUnits.getSystem === "function") {
+        return window.WaterTechUnits.getSystem(getLang());
+      }
+    } catch (_) {}
+    var p = getUnitPref();
+    if (p === "si" || p === "us") return p;
+    return getLang() === "en" ? "us" : "si";
+  }
+
+  function setUnitPref(pref) {
+    if (window.WaterTechUnits && typeof window.WaterTechUnits.setPref === "function") {
+      window.WaterTechUnits.setPref(pref);
+    } else {
+      var clean = ["auto", "si", "us"].indexOf(pref) !== -1 ? pref : "auto";
+      try { localStorage.setItem("wt_unit_pref", clean); } catch (_) {}
+      var sys = clean === "auto" ? (getLang() === "en" ? "us" : "si") : clean;
+      window.dispatchEvent(new CustomEvent("watertech:unitchange", { detail: { pref: clean, system: sys, lang: getLang() } }));
     }
   }
 
   function uiText() {
     var l = getLang();
-    if (l.startsWith("vi")) {
-      return {
-        labs: "Mô phỏng",
-        study: "Ôn thi",
-        builder: "3D CAD",
-        field: "Hiện trường",
-        ai: "Trợ lý AI",
-        settings: "Cài đặt",
-        settingsTitle: "Cài đặt Hệ thống",
-        tabDisplay: "🎨 Giao diện",
-        tabUtils: "🎧 Tiện ích",
-        tabAccount: "🛡️ Tài khoản",
-        tabPacks: "📦 Gói",
-        packsLbl: "📦 Kiểm tra cấu hình máy & Gói Offline",
-        packsDeviceLbl: "⚙️ Cấu hình thiết bị",
-        packsChecking: "⏳ Đang kiểm tra RAM / CPU / bộ nhớ / Android…",
-        packsNoCaps: "ℹ️ Chưa đọc được cấu hình máy (cần app Android bản mới).",
-        packsRefresh: "🔄 Kiểm tra lại",
-        packsEligible: "✅ Phù hợp",
-        packsNotEligible: "⚠️ Chưa đủ điều kiện",
-        packsPlanned: "🔜 Sắp phát hành",
-        packsBundled: "📦 Đã có sẵn",
-        packsInstalled: "✅ Đã cài",
-        packsAvailable: "⬇️ Có sẵn",
-        packsAiHint: "Tải / xóa ở mục Tài khoản → AI Pro Offline.",
-        packsSuggestion: "✨ Gói gợi ý cho máy này",
-        packsNote: "Các gói đã cài hoạt động 100% không cần mạng (hầm bơm, trạm xa). Danh sách gói tự cập nhật qua OTA.",
-        roleLbl: "Chế độ theo vai trò sử dụng",
-        fieldModeLbl: "Chế độ thao tác (Cân đối / Kỹ sư Hiện trường)",
-        fieldModeOff: "📐 Chuẩn (Cân đối)",
-        fieldModeOn: "🧤 Hiện trường (Nút lớn)",
-        fieldModeHint: "Mặc định giữ giao diện gọn, đều hàng. Bật Hiện trường khi đeo găng tay hoặc thao tác ngoài trời để hiện nút −/+ và tăng vùng bấm đồng đều trong cả 23 lab.",
-        themeLbl: "Giao diện",
-        dark: "🌙 Tối",
-        light: "☀️ Sáng",
-        langLbl: "Ngôn ngữ (6 thứ tiếng)",
-        audioLbl: "Nhạc tập trung & Tin môi trường (88.5 · Chạy nền)",
-        audioOpen: "🎧 Bật / Mở Focus Radio",
-        fieldLbl: "🧰 Công cụ Hiện trường (Camera AI · dB · Độ dốc · SV30)",
-        fieldOpenToolkit: "🧰 Mở Bộ Công cụ Hiện trường",
-        fieldToolkitBtnTip: "Bộ Công cụ Hiện trường",
-        sv30Start: "🧪 Bắt đầu SV30 (30p + 120p)",
-        sv30Demo: "⚡ Thử 1p",
-        sv30Stop: "⏹ Dừng SV30",
-        sv30Idle: "Chạy nền kể cả khi khóa máy: báo đọc SV30 lúc 30p & kiểm tra bùn nổi N₂ lúc 120p.",
-        wakeOn: "☀️ Giữ sáng màn hình: BẬT",
-        wakeOff: "🌙 Giữ sáng màn hình: TẮT",
-        widgetLbl: "📲 Widget Màn hình chính (Home Screen)",
-        widgetDesc: "Ghim thẻ ôn công thức + chuỗi Streak hoặc bộ đếm SV30 & mở nhanh 3D/AI ngay ngoài màn hình chính:",
-        widgetPinStudy: "📌 Ghim Widget Ôn thi (4×2)",
-        widgetPinField: "📌 Ghim Widget SV30 (4×1)",
-        widgetPinned: "✅ Đã mở hộp thoại ghim Widget ra Màn hình chính!",
-        widgetManual: "ℹ️ Nhấn giữ khoảng trống Màn hình chính → Tiện ích (Widgets) → chọn WaterTech Explained.",
-        vipLbl: "Tài khoản thành viên VIP",
-        vipActive: "★ VIP đã kích hoạt trên thiết bị này",
-        vipFree: (isPlaySafe && !hasPlayBilling()) ? "Chế độ miễn phí · Nhập mã VIP của bạn để mở khóa" : "Chế độ miễn phí · Mở khóa 305+ thẻ RAG, 3D CAD DXF & 200 câu AI/ngày",
-        vipManage: "🔑 Nhập / Quản lý mã VIP",
-        vipUnlock: "⚡ Mở khóa VIP",
-        secLbl: "🛡️ Bảo mật Phần cứng & Quyền riêng tư",
-        secSyncBtn: "🔐 Đồng bộ Keystore",
-        secPrivacyBtn: "📜 Chính sách Bảo mật",
-        secWipeBtn: "🗑️ Xóa dữ liệu máy",
-        secWipeConfirm: "Xóa toàn bộ mã VIP, phiên đăng nhập, nhật ký hiện trường và tiến độ cục bộ trên thiết bị này?",
-        secSyncedMsg: "✅ Đã mã hóa & đồng bộ thông tin đăng nhập vào Android Keystore AES-256-GCM!",
-        aiProLbl: "🧠 AI Pro Offline (6 Ngôn ngữ · Tùy chọn VIP)",
-        aiProDownload: "⬇️ Tải gói AI Offline",
-        aiProCancel: "⏹ Hủy tải",
-        aiProDelete: "🗑️ Xóa model",
-        aiProDeleteConfirm: "Xóa gói model AI Offline đã chọn để giải phóng bộ nhớ máy?",
-        aiProToggleOn: "🧠 Offline Pro: BẬT",
-        aiProToggleOff: "🧠 Offline Pro: TẮT",
-        aiProNotInstalled: "Chạy thẳng trên máy (0 mạng, tự gắn 2 thẻ KB đã kiểm chứng chống bịa số). Nên tải qua Wi-Fi.",
-        aiProReady: "✅ Đã cài & xác thực SHA-256 · Sẵn sàng hỏi đáp khi mất mạng!",
-        aiProLowRam: "⚠️ Máy dưới mức RAM khuyến nghị cho gói này — hãy chọn Standard 1.7B hoặc Tra nhanh Offline (1 MB).",
-        aiProNeedVip: "Cần kích hoạt VIP để bật hội thoại Qwen3 Offline.",
-        otaLbl: "Cập nhật Lab Offline (Hybrid OTA)",
-        otaCheck: "🔄 Kiểm tra Lab mới",
-        otaChecking: "⏳ Đang kiểm tra...",
-        otaReset: "↺ Bản gốc",
-        otaUpToDate: "Đã ở bản mới nhất",
-        otaReload: "✨ Có bản mới — bấm để tải lại",
-        recentTitle: "⏱️ Vừa mở gần đây",
-        recentClear: "Xóa",
-        searchPlaceholder: "Tìm mô phỏng, công thức..."
-      };
-    }
-    return {
+    var baseEn = {
       labs: "Labs",
       study: "Study",
       builder: "3D CAD",
@@ -357,8 +508,16 @@
       dark: "🌙 Dark",
       light: "☀️ Light",
       langLbl: "Language (6 Editions)",
+      unitLbl: "Engineering Units (Auto / SI / US)",
+      unitAuto: "🌐 Auto (By Lang)",
+      unitSi: "📏 SI (m³/d · kg · bar)",
+      unitUs: "🇺🇸 US (MGD · lbs · PSI)",
+      unitHint: function (sys) { return "Active: " + (sys === "us" ? "US Customary (MGD, lbs/d, PSI, ft)" : "SI Metric (m³/d, kg/d, bar, m)") + " · Auto switches SI ↔ US with language."; },
       audioLbl: "Focus Radio & Env News (88.5 · Background)",
       audioOpen: "🎧 Toggle Focus Radio",
+      radioPlay: "▶ Play Focus Radio",
+      radioStop: "⏹ Stop Radio",
+      radioDial: "📻 Station Dial (88.5 FM)",
       fieldLbl: "🧰 Field Engineer Toolkit (Camera AI · dB · Slope · SV30)",
       fieldOpenToolkit: "🧰 Open Field Engineer Toolkit",
       fieldToolkitBtnTip: "Field Engineer Toolkit",
@@ -404,8 +563,403 @@
       otaReload: "✨ Update ready — tap to reload",
       recentTitle: "⏱️ Recently Opened",
       recentClear: "Clear",
+      clearFilter: "✕ Clear",
+      gloveOn: "🧤 Glove: ON",
+      gloveOff: "🧤 Glove: OFF",
+      showTopLabs: function (n) { return "▲ Show top " + n + " focused labs"; },
+      showMoreLabs: function (m, tot) { return "▾ Show " + m + " more labs (All " + tot + ")"; },
       searchPlaceholder: "Search labs, formulas..."
     };
+    if (l === "vi") {
+      return Object.assign({}, baseEn, {
+        labs: "Mô phỏng",
+        study: "Ôn thi",
+        builder: "3D CAD",
+        field: "Hiện trường",
+        ai: "Trợ lý AI",
+        settings: "Cài đặt",
+        settingsTitle: "Cài đặt Hệ thống",
+        tabDisplay: "🎨 Giao diện",
+        tabUtils: "🎧 Tiện ích",
+        tabAccount: "🛡️ Tài khoản",
+        tabPacks: "📦 Gói",
+        packsLbl: "📦 Kiểm tra cấu hình máy & Gói Offline",
+        packsDeviceLbl: "⚙️ Cấu hình thiết bị",
+        packsChecking: "⏳ Đang kiểm tra RAM / CPU / bộ nhớ / Android…",
+        packsNoCaps: "ℹ️ Chưa đọc được cấu hình máy (cần app Android bản mới).",
+        packsRefresh: "🔄 Kiểm tra lại",
+        packsEligible: "✅ Phù hợp",
+        packsNotEligible: "⚠️ Chưa đủ điều kiện",
+        packsPlanned: "🔜 Sắp phát hành",
+        packsBundled: "📦 Đã có sẵn",
+        packsInstalled: "✅ Đã cài",
+        packsAvailable: "⬇️ Có sẵn",
+        packsAiHint: "Tải / xóa ở mục Tài khoản → AI Pro Offline.",
+        packsSuggestion: "✨ Gói gợi ý cho máy này",
+        packsNote: "Các gói đã cài hoạt động 100% không cần mạng (hầm bơm, trạm xa). Danh sách gói tự cập nhật qua OTA.",
+        roleLbl: "Chế độ theo vai trò sử dụng",
+        fieldModeLbl: "Chế độ thao tác (Cân đối / Kỹ sư Hiện trường)",
+        fieldModeOff: "📐 Chuẩn (Cân đối)",
+        fieldModeOn: "🧤 Hiện trường (Nút lớn)",
+        fieldModeHint: "Mặc định giữ giao diện gọn, đều hàng. Bật Hiện trường khi đeo găng tay hoặc thao tác ngoài trời để hiện nút −/+ và tăng vùng bấm đồng đều trong cả 23 lab.",
+        themeLbl: "Giao diện",
+        dark: "🌙 Tối",
+        light: "☀️ Sáng",
+        langLbl: "Ngôn ngữ (6 thứ tiếng)",
+        unitLbl: "Hệ đơn vị kỹ thuật (Tự động / SI / US)",
+        unitAuto: "🌐 Tự động (Theo NN)",
+        unitSi: "📏 Hệ SI (m³/ng · kg · bar)",
+        unitUs: "🇺🇸 Hệ Mỹ (MGD · lbs · PSI)",
+        unitHint: function (sys) { return "Đang dùng: " + (sys === "us" ? "Hệ Mỹ US (MGD, lbs/day, PSI, ft)" : "Hệ Mét SI (m³/ngày, kg/ngày, bar, m)") + " · Chế độ Tự động đổi theo ngôn ngữ."; },
+        audioLbl: "Nhạc tập trung & Tin môi trường (88.5 · Chạy nền)",
+        audioOpen: "🎧 Bật / Mở Focus Radio",
+        radioPlay: "▶ Bật nhạc tập trung",
+        radioStop: "⏹ Tắt nhạc",
+        radioDial: "📻 Chọn kênh (88.5 FM)",
+        fieldLbl: "🧰 Công cụ Hiện trường (Camera AI · dB · Độ dốc · SV30)",
+        fieldOpenToolkit: "🧰 Mở Bộ Công cụ Hiện trường",
+        fieldToolkitBtnTip: "Bộ Công cụ Hiện trường",
+        sv30Start: "🧪 Bắt đầu SV30 (30p + 120p)",
+        sv30Demo: "⚡ Thử 1p",
+        sv30Stop: "⏹ Dừng SV30",
+        sv30Idle: "Chạy nền kể cả khi khóa máy: báo đọc SV30 lúc 30p & kiểm tra bùn nổi N₂ lúc 120p.",
+        wakeOn: "☀️ Giữ sáng màn hình: BẬT",
+        wakeOff: "🌙 Giữ sáng màn hình: TẮT",
+        widgetLbl: "📲 Widget Màn hình chính (Home Screen)",
+        widgetDesc: "Ghim thẻ ôn công thức + chuỗi Streak hoặc bộ đếm SV30 & mở nhanh 3D/AI ngay ngoài màn hình chính:",
+        widgetPinStudy: "📌 Ghim Widget Ôn thi (4×2)",
+        widgetPinField: "📌 Ghim Widget SV30 (4×1)",
+        widgetPinned: "✅ Đã mở hộp thoại ghim Widget ra Màn hình chính!",
+        widgetManual: "ℹ️ Nhấn giữ khoảng trống Màn hình chính → Tiện ích (Widgets) → chọn WaterTech Explained.",
+        vipLbl: "Tài khoản thành viên VIP",
+        vipActive: "★ VIP đã kích hoạt trên thiết bị này",
+        vipFree: (isPlaySafe && !hasPlayBilling()) ? "Chế độ miễn phí · Nhập mã VIP của bạn để mở khóa" : "Chế độ miễn phí · Mở khóa 305+ thẻ RAG, 3D CAD DXF & 200 câu AI/ngày",
+        vipManage: "🔑 Nhập / Quản lý mã VIP",
+        vipUnlock: "⚡ Mở khóa VIP",
+        secLbl: "🛡️ Bảo mật Phần cứng & Quyền riêng tư",
+        secSyncBtn: "🔐 Đồng bộ Keystore",
+        secPrivacyBtn: "📜 Chính sách Bảo mật",
+        secWipeBtn: "🗑️ Xóa dữ liệu máy",
+        secWipeConfirm: "Xóa toàn bộ mã VIP, phiên đăng nhập, nhật ký hiện trường và tiến độ cục bộ trên thiết bị này?",
+        secSyncedMsg: "✅ Đã mã hóa & đồng bộ thông tin đăng nhập vào Android Keystore AES-256-GCM!",
+        aiProLbl: "🧠 AI Pro Offline (6 Ngôn ngữ · Tùy chọn VIP)",
+        aiProDownload: "⬇️ Tải gói AI Offline",
+        aiProCancel: "⏹ Hủy tải",
+        aiProDelete: "🗑️ Xóa model",
+        aiProDeleteConfirm: "Xóa gói model AI Offline đã chọn để giải phóng bộ nhớ máy?",
+        aiProToggleOn: "🧠 Offline Pro: BẬT",
+        aiProToggleOff: "🧠 Offline Pro: TẮT",
+        aiProNotInstalled: "Chạy thẳng trên máy (0 mạng, tự gắn 2 thẻ KB đã kiểm chứng chống bịa số). Nên tải qua Wi-Fi.",
+        aiProReady: "✅ Đã cài & xác thực SHA-256 · Sẵn sàng hỏi đáp khi mất mạng!",
+        aiProLowRam: "⚠️ Máy dưới mức RAM khuyến nghị cho gói này — hãy chọn Standard 1.7B hoặc Tra nhanh Offline (1 MB).",
+        aiProNeedVip: "Cần kích hoạt VIP để bật hội thoại Qwen3 Offline.",
+        otaLbl: "Cập nhật Lab Offline (Hybrid OTA)",
+        otaCheck: "🔄 Kiểm tra Lab mới",
+        otaChecking: "⏳ Đang kiểm tra...",
+        otaReset: "↺ Bản gốc",
+        otaUpToDate: "Đã ở bản mới nhất",
+        otaReload: "✨ Có bản mới — bấm để tải lại",
+        recentTitle: "⏱️ Vừa mở gần đây",
+        recentClear: "Xóa",
+        clearFilter: "✕ Xóa lọc",
+        gloveOn: "🧤 Nút lớn: BẬT",
+        gloveOff: "🧤 Nút lớn: TẮT",
+        showTopLabs: function (n) { return "▲ Thu gọn về " + n + " Lab trọng tâm"; },
+        showMoreLabs: function (m, tot) { return "▾ Xem thêm " + m + " bài mô phỏng khác (Tổng " + tot + ")"; },
+        searchPlaceholder: "Tìm mô phỏng, công thức..."
+      });
+    }
+    if (l === "es") {
+      return Object.assign({}, baseEn, {
+        labs: "Labs",
+        study: "Estudio",
+        builder: "3D CAD",
+        field: "Campo",
+        ai: "Tutor IA",
+        settings: "Ajustes",
+        settingsTitle: "Ajustes del Sistema",
+        tabDisplay: "🎨 Pantalla",
+        tabUtils: "🎧 Utilidades",
+        tabAccount: "🛡️ Cuenta",
+        tabPacks: "📦 Paquetes",
+        packsLbl: "📦 Revisión del Dispositivo y Paquetes Offline",
+        packsRefresh: "🔄 Comprobar de nuevo",
+        packsEligible: "✅ Compatible",
+        packsInstalled: "✅ Instalado",
+        packsAvailable: "⬇️ Disponible",
+        roleLbl: "Modo según Rol",
+        fieldModeLbl: "Tamaño de Controles (Estándar / Campo)",
+        fieldModeOff: "📐 Estándar",
+        fieldModeOn: "🧤 Modo Campo (Grande)",
+        fieldModeHint: "Activa el Modo Campo con guantes o en exteriores para mostrar botones −/+ y controles amplios.",
+        themeLbl: "Apariencia",
+        dark: "🌙 Oscuro",
+        light: "☀️ Claro",
+        langLbl: "Idioma (6 Ediciones)",
+        unitLbl: "Sistema de Unidades (Auto / SI / US)",
+        unitAuto: "🌐 Auto (Idioma)",
+        unitSi: "📏 SI (m³/d · kg · bar)",
+        unitUs: "🇺🇸 US (MGD · lbs · PSI)",
+        unitHint: function (sys) { return "Activo: " + (sys === "us" ? "US (MGD, lbs/d, PSI, ft)" : "Métrico SI (m³/d, kg/d, bar, m)") + " · Auto cambia según idioma."; },
+        audioLbl: "Radio de Enfoque y Noticias (88.5)",
+        radioPlay: "▶ Reproducir Radio",
+        radioStop: "⏹ Detener Radio",
+        radioDial: "📻 Emisoras (88.5 FM)",
+        wakeOn: "☀️ Pantalla Activa: SÍ",
+        wakeOff: "🌙 Pantalla Activa: NO",
+        widgetLbl: "📲 Widgets de Pantalla de Inicio",
+        widgetPinStudy: "📌 Fijar Tarjeta Estudio (4×2)",
+        widgetPinField: "📌 Fijar SV30 y Herramientas (4×1)",
+        vipLbl: "Membresía VIP",
+        vipActive: "★ VIP activo en este dispositivo",
+        vipManage: "🔑 Ingresar / Gestionar Clave VIP",
+        vipUnlock: "⚡ Activar VIP",
+        secLbl: "🛡️ Seguridad de Hardware y Privacidad",
+        secSyncBtn: "🔐 Sincronizar Keystore",
+        secPrivacyBtn: "📜 Privacidad",
+        secWipeBtn: "🗑️ Borrar Datos",
+        aiProLbl: "🧠 IA Pro Offline (6 Idiomas · Opcional VIP)",
+        aiProDownload: "⬇️ Descargar IA Offline",
+        aiProDelete: "🗑️ Eliminar Modelo",
+        otaLbl: "Sincronización Offline (Hybrid OTA)",
+        otaCheck: "🔄 Buscar Nuevos Labs",
+        otaChecking: "⏳ Comprobando...",
+        otaReset: "↺ Restablecer",
+        otaUpToDate: "Actualizado",
+        otaReload: "✨ Actualización lista — recargar",
+        recentTitle: "⏱️ Abiertos Recientemente",
+        recentClear: "Limpiar",
+        clearFilter: "✕ Limpiar",
+        gloveOn: "🧤 Guantes: SÍ",
+        gloveOff: "🧤 Guantes: NO",
+        showTopLabs: function (n) { return "▲ Mostrar " + n + " labs principales"; },
+        showMoreLabs: function (m, tot) { return "▾ Ver " + m + " labs más (Total " + tot + ")"; },
+        searchPlaceholder: "Buscar labs, fórmulas..."
+      });
+    }
+    if (l === "ja") {
+      return Object.assign({}, baseEn, {
+        labs: "ラボ",
+        study: "学習",
+        builder: "3D CAD",
+        field: "現場",
+        ai: "AI質問",
+        settings: "設定",
+        settingsTitle: "システム設定",
+        tabDisplay: "🎨 表示",
+        tabUtils: "🎧 ツール",
+        tabAccount: "🛡️ アカウント",
+        tabPacks: "📦 パック",
+        packsLbl: "📦 端末スペック診断＆オフラインパック",
+        packsDeviceLbl: "⚙️ 端末スペック",
+        packsChecking: "⏳ RAM / CPU / ストレージを確認中…",
+        packsRefresh: "🔄 再チェック",
+        packsEligible: "✅ 対応",
+        packsNotEligible: "⚠️ スペック不足",
+        packsPlanned: "🔜 近日公開",
+        packsBundled: "📦 同梱済",
+        packsInstalled: "✅ 導入済",
+        packsAvailable: "⬇️ 利用可能",
+        roleLbl: "役割別ワークスペース",
+        fieldModeLbl: "操作サイズ（標準 / 現場手袋モード）",
+        fieldModeOff: "📐 標準（バランス）",
+        fieldModeOn: "🧤 現場モード（大ボタン）",
+        fieldModeHint: "屋外や手袋装着時は現場モードをオンにすると、全ラボで−/+ボタンと操作領域が拡大します。",
+        themeLbl: "テーマ外観",
+        dark: "🌙 ダーク",
+        light: "☀️ ライト",
+        langLbl: "言語（6言語対応）",
+        unitLbl: "単位系（自動 / SI / US）",
+        unitAuto: "🌐 自動（言語連動）",
+        unitSi: "📏 SI単位 (m³/d・kg・bar)",
+        unitUs: "🇺🇸 米国単位 (MGD・lbs・PSI)",
+        unitHint: function (sys) { return "現在: " + (sys === "us" ? "米国単位 US (MGD, lbs/d, PSI, ft)" : "国際単位 SI (m³/d, kg/d, bar, m)") + " · 自動は言語切替に連動します。"; },
+        audioLbl: "集中ラジオ＆環境ニュース (88.5)",
+        radioPlay: "▶ ラジオ再生",
+        radioStop: "⏹ ラジオ停止",
+        radioDial: "📻 チャンネル選択 (88.5 FM)",
+        wakeOn: "☀️ 画面常時点灯: ON",
+        wakeOff: "🌙 画面常時点灯: OFF",
+        widgetLbl: "📲 ホーム画面ウィジェット",
+        widgetDesc: "暗記カードやSV30タイマー・3D/AIショートカットをホーム画面に固定：",
+        widgetPinStudy: "📌 学習カード固定 (4×2)",
+        widgetPinField: "📌 SV30・現場固定 (4×1)",
+        vipLbl: "VIPメンバーシップ",
+        vipActive: "★ この端末でVIP有効",
+        vipManage: "🔑 VIPキー入力・管理",
+        vipUnlock: "⚡ VIPを解放",
+        secLbl: "🛡️ ハードウェア保護＆プライバシー",
+        secSyncBtn: "🔐 Keystore同期",
+        secPrivacyBtn: "📜 プライバシー",
+        secWipeBtn: "🗑️ 端末データ消去",
+        aiProLbl: "🧠 オフライン AI Pro（6言語・VIP任意）",
+        aiProDownload: "⬇️ オフラインAI取得",
+        aiProCancel: "⏹ 中止",
+        aiProDelete: "🗑️ モデル削除",
+        aiProToggleOn: "🧠 オフラインPro: ON",
+        aiProToggleOff: "🧠 オフラインPro: OFF",
+        otaLbl: "オフラインラボ更新 (Hybrid OTA)",
+        otaCheck: "🔄 最新ラボを確認",
+        otaChecking: "⏳ 確認中...",
+        otaReset: "↺ 初期状態へ",
+        otaUpToDate: "最新バージョンです",
+        otaReload: "✨ 更新あり — タップで再読込",
+        recentTitle: "⏱️ 最近開いたラボ",
+        recentClear: "クリア",
+        clearFilter: "✕ 解除",
+        gloveOn: "🧤 現場大ボタン: ON",
+        gloveOff: "🧤 現場大ボタン: OFF",
+        showTopLabs: function (n) { return "▲ 厳選 " + n + " ラボに戻す"; },
+        showMoreLabs: function (m, tot) { return "▾ 他 " + m + " ラボを表示（全" + tot + "件）"; },
+        searchPlaceholder: "ラボ・公式を検索..."
+      });
+    }
+    if (l === "zh") {
+      return Object.assign({}, baseEn, {
+        labs: "仿真",
+        study: "备考",
+        builder: "3D CAD",
+        field: "现场",
+        ai: "AI 导师",
+        settings: "设置",
+        settingsTitle: "系统设置",
+        tabDisplay: "🎨 界面",
+        tabUtils: "🎧 工具",
+        tabAccount: "🛡️ 账户",
+        tabPacks: "📦 离线包",
+        packsLbl: "📦 设备检测与离线扩展包",
+        packsDeviceLbl: "⚙️ 设备配置",
+        packsChecking: "⏳ 正在检测 RAM / CPU / 存储…",
+        packsRefresh: "🔄 重新检测",
+        packsEligible: "✅ 兼容",
+        packsNotEligible: "⚠️ 配置不足",
+        packsPlanned: "🔜 即将推出",
+        packsBundled: "📦 已内置",
+        packsInstalled: "✅ 已安装",
+        packsAvailable: "⬇️ 可下载",
+        roleLbl: "按角色切换工作区",
+        fieldModeLbl: "操控尺寸（标准 / 现场手套模式）",
+        fieldModeOff: "📐 标准（均衡）",
+        fieldModeOn: "🧤 现场模式（大按钮）",
+        fieldModeHint: "在户外或佩戴手套操作时开启现场模式，可在全部仿真中增大触控区并显示 −/+ 微调按钮。",
+        themeLbl: "外观主题",
+        dark: "🌙 深色",
+        light: "☀️ 浅色",
+        langLbl: "语言（6种版本）",
+        unitLbl: "工程单位制（自动 / SI / US）",
+        unitAuto: "🌐 自动（随语言）",
+        unitSi: "📏 国际制 SI (m³/d·kg·bar)",
+        unitUs: "🇺🇸 美制 US (MGD·lbs·PSI)",
+        unitHint: function (sys) { return "当前单位：" + (sys === "us" ? "美制 US (MGD, lbs/d, PSI, ft)" : "国际公制 SI (m³/d, kg/d, bar, m)") + " · 自动模式随语言切换。"; },
+        audioLbl: "专注电台与环保资讯 (88.5)",
+        radioPlay: "▶ 播放专注电台",
+        radioStop: "⏹ 停止电台",
+        radioDial: "📻 切换频道 (88.5 FM)",
+        wakeOn: "☀️ 保持屏幕常亮：开",
+        wakeOff: "🌙 保持屏幕常亮：关",
+        widgetLbl: "📲 安卓桌面小组件",
+        widgetDesc: "将公式闪卡或 SV30 计时 / 3D / AI 快捷栏直接固定到手机桌面：",
+        widgetPinStudy: "📌 添加备考组件 (4×2)",
+        widgetPinField: "📌 添加 SV30 组件 (4×1)",
+        vipLbl: "VIP 会员账户",
+        vipActive: "★ 本机已激活 VIP",
+        vipManage: "🔑 输入 / 管理 VIP 密钥",
+        vipUnlock: "⚡ 解锁 VIP",
+        secLbl: "🛡️ 硬件安全与隐私",
+        secSyncBtn: "🔐 同步 Keystore",
+        secPrivacyBtn: "📜 隐私政策",
+        secWipeBtn: "🗑️ 清除本地数据",
+        aiProLbl: "🧠 离线 AI Pro（6语种 · VIP 可选）",
+        aiProDownload: "⬇️ 下载离线 AI",
+        aiProCancel: "⏹ 取消",
+        aiProDelete: "🗑️ 删除模型",
+        aiProToggleOn: "🧠 离线 Pro：开",
+        aiProToggleOff: "🧠 离线 Pro：关",
+        otaLbl: "离线仿真热更新 (Hybrid OTA)",
+        otaCheck: "🔄 检查新仿真",
+        otaChecking: "⏳ 检查中...",
+        otaReset: "↺ 恢复出厂",
+        otaUpToDate: "已是最新版本",
+        otaReload: "✨ 有新版本 — 点击重载",
+        recentTitle: "⏱️ 最近打开",
+        recentClear: "清空",
+        clearFilter: "✕ 清除",
+        gloveOn: "🧤 大按钮：开",
+        gloveOff: "🧤 大按钮：关",
+        showTopLabs: function (n) { return "▲ 收起至 " + n + " 个精选仿真"; },
+        showMoreLabs: function (m, tot) { return "▾ 展开其余 " + m + " 个仿真（共 " + tot + " 个）"; },
+        searchPlaceholder: "搜索仿真、公式..."
+      });
+    }
+    if (l === "ar") {
+      return Object.assign({}, baseEn, {
+        labs: "المختبرات",
+        study: "الدراسة",
+        builder: "3D CAD",
+        field: "الميدان",
+        ai: "المعلم AI",
+        settings: "الإعدادات",
+        settingsTitle: "إعدادات التطبيق",
+        tabDisplay: "🎨 المظهر",
+        tabUtils: "🎧 الأدوات",
+        tabAccount: "🛡️ الحساب",
+        tabPacks: "📦 الحزم",
+        packsLbl: "📦 فحص الجهاز والحزم دون إنترنت",
+        packsRefresh: "🔄 إعادة الفحص",
+        packsEligible: "✅ متوافق",
+        packsInstalled: "✅ مثبّت",
+        packsAvailable: "⬇️ متاح",
+        roleLbl: "وضع مساحة العمل حسب الدور",
+        fieldModeLbl: "حجم الأزرار (قياسي / ميداني)",
+        fieldModeOff: "📐 قياسي",
+        fieldModeOn: "🧤 وضع الميدان (كبير)",
+        fieldModeHint: "فعّل وضع الميدان أثناء العمل الميداني أو بالقفازات لتكبير الأزرار وإظهار أزرار −/+.",
+        themeLbl: "المظهر",
+        dark: "🌙 داكن",
+        light: "☀️ فاتح",
+        langLbl: "اللغة (6 إصدارات)",
+        unitLbl: "نظام الوحدات الهندسية (تلقائي / SI / US)",
+        unitAuto: "🌐 تلقائي (حسب اللغة)",
+        unitSi: "📏 متري SI (m³/d · kg · bar)",
+        unitUs: "🇺🇸 أمريكي US (MGD · lbs · PSI)",
+        unitHint: function (sys) { return "النشط: " + (sys === "us" ? "النظام الأمريكي US (MGD, lbs/d, PSI, ft)" : "النظام المتري SI (m³/d, kg/d, bar, m)") + " · التلقائي يتبدل مع اللغة."; },
+        audioLbl: "راديو التركيز وأخبار البيئة (88.5)",
+        radioPlay: "▶ تشغيل راديو التركيز",
+        radioStop: "⏹ إيقاف الراديو",
+        radioDial: "📻 محطات الراديو (88.5 FM)",
+        wakeOn: "☀️ إبقاء الشاشة مضاءة: تشغيل",
+        wakeOff: "🌙 إبقاء الشاشة مضاءة: إيقاف",
+        widgetLbl: "📲 ودجات الشاشة الرئيسية",
+        widgetPinStudy: "📌 تثبيت بطاقة الدراسة (4×2)",
+        widgetPinField: "📌 تثبيت أدوات SV30 (4×1)",
+        vipLbl: "عضوية VIP",
+        vipActive: "★ عضوية VIP مفعّلة على هذا الجهاز",
+        vipManage: "🔑 إدخال / إدارة مفتاح VIP",
+        vipUnlock: "⚡ تفعيل VIP",
+        secLbl: "🛡️ أمان العتاد والخصوصية",
+        secSyncBtn: "🔐 مزامنة Keystore",
+        secPrivacyBtn: "📜 سياسة الخصوصية",
+        secWipeBtn: "🗑️ مسح البيانات",
+        aiProLbl: "🧠 الذكاء المحلي AI Pro (6 لغات · VIP)",
+        aiProDownload: "⬇️ تنزيل AI المحلي",
+        aiProDelete: "🗑️ حذف النموذج",
+        otaLbl: "تحديث المختبرات دون اتصال (Hybrid OTA)",
+        otaCheck: "🔄 فحص التحديثات",
+        otaChecking: "⏳ جارٍ الفحص...",
+        otaReset: "↺ استعادة الأصل",
+        otaUpToDate: "أحدث إصدار",
+        otaReload: "✨ تحديث جاهز — اضغط لإعادة التحميل",
+        recentTitle: "⏱️ المفتوحة مؤخراً",
+        recentClear: "مسح",
+        clearFilter: "✕ مسح",
+        gloveOn: "🧤 القفازات: تشغيل",
+        gloveOff: "🧤 القفازات: إيقاف",
+        showTopLabs: function (n) { return "▲ عرض أهم " + n + " مختبرات"; },
+        showMoreLabs: function (m, tot) { return "▾ عرض " + m + " مختبراً إضافياً (الكل " + tot + ")"; },
+        searchPlaceholder: "ابحث في المختبرات والمعادلات..."
+      });
+    }
+    return baseEn;
   }
 
   /* ── Play Store Safe Mode: redirect openModal("vip") to "key" ONLY when Play Billing is unavailable ── */
@@ -498,10 +1052,16 @@
         return;
       }
     }
-    var sep = href.indexOf("?") === -1 ? "?" : "&";
-    var target = href.indexOf("embed=1") === -1 ? (href + sep + "embed=1") : href;
-    if (target.indexOf("lang=") === -1) {
-      target += "&lang=" + encodeURIComponent(getLang());
+    var activeLang = getLang();
+    var target = href;
+    // Always sync active lang param cleanly (replacing any stale ?lang=...)
+    if (/[?&]lang=[^&]*/i.test(target)) {
+      target = target.replace(/([?&])lang=[^&]*/i, "$1lang=" + encodeURIComponent(activeLang));
+    } else {
+      target += (target.indexOf("?") === -1 ? "?" : "&") + "lang=" + encodeURIComponent(activeLang);
+    }
+    if (target.indexOf("embed=1") === -1) {
+      target += "&embed=1";
     }
     iframe.src = target;
     overlay.classList.add("open");
@@ -608,17 +1168,18 @@
         grid.parentNode.insertBefore(wrap, grid);
       }
     }
-    var vi = getLang().startsWith("vi");
+    var lCode = getLang();
+    var t = uiText();
     var cur = getActiveRole();
     var def = ROLE_DEFS[cur] || ROLE_DEFS.all;
-    var meta = vi ? def.vi : def.en;
+    var meta = def[lCode] || def.en;
     var order = ["all", "student", "design", "field", "research"];
 
     var pillsHtml =
       '<div class="wt-role-pills" role="tablist" aria-label="User Workspace Mode">' +
         order.map(function (rk) {
           var rd = ROLE_DEFS[rk];
-          var lbl = vi ? rd.vi.pill : rd.en.pill;
+          var lbl = (rd[lCode] || rd.en).pill;
           return '<button type="button" role="tab" class="wt-role-pill ' + (cur === rk ? "active" : "") + '" data-wt-role="' + rk + '">' + lbl + '</button>';
         }).join("") +
       '</div>';
@@ -629,7 +1190,7 @@
       var fmOn = isFieldMode();
       var gloveChipHtml = cur === "field"
         ? '<button type="button" class="wt-glove-chip ' + (fmOn ? "active" : "") + '" id="wt-role-glove-toggle" aria-pressed="' + (fmOn ? "true" : "false") + '">' +
-            (fmOn ? (vi ? "🧤 Nút lớn: BẬT" : "🧤 Glove: ON") : (vi ? "🧤 Nút lớn: TẮT" : "🧤 Glove: OFF")) +
+            (fmOn ? t.gloveOn : t.gloveOff) +
           '</button>'
         : "";
       focusHtml =
@@ -643,7 +1204,7 @@
           '</div>' +
           '<div class="wt-role-actions ' + actCols + '">' +
             def.actions.map(function (a, i) {
-              return '<button type="button" class="wt-role-act ' + a.kind + '" data-role-act="' + i + '">' + (vi ? a.vi : a.en) + '</button>';
+              return '<button type="button" class="wt-role-act ' + a.kind + '" data-role-act="' + i + '">' + (a[lCode] || a.en) + '</button>';
             }).join("") +
           '</div>' +
         '</div>';
@@ -730,13 +1291,13 @@
       moreWrap.id = "wt-role-more-wrap";
       grid.parentNode.insertBefore(moreWrap, grid.nextSibling);
     }
-    var vi = getLang().startsWith("vi");
+    var t = uiText();
     moreWrap.style.display = others.length ? "flex" : "none";
     moreWrap.innerHTML =
       '<button type="button" id="wt-role-more-btn" class="wt-role-more-btn">' +
         (roleShowAll
-          ? (vi ? ("▲ Thu gọn về " + pinned.length + " Lab trọng tâm") : ("▲ Show top " + pinned.length + " focused labs"))
-          : (vi ? ("▾ Xem thêm " + others.length + " bài mô phỏng khác (Tổng " + (pinned.length + others.length) + ")") : ("▾ Show " + others.length + " more labs (All " + (pinned.length + others.length) + ")"))) +
+          ? t.showTopLabs(pinned.length)
+          : t.showMoreLabs(others.length, pinned.length + others.length)) +
       '</button>';
     var mBtn = moreWrap.querySelector("#wt-role-more-btn");
     if (mBtn) {
@@ -1072,10 +1633,8 @@
       { code: "ar", label: "🇸🇦 العربية" }
     ];
 
-    var radioToggleTxt = curLang.startsWith("vi")
-      ? (isRadioOn ? "⏹ Tắt nhạc" : "▶ Bật nhạc tập trung")
-      : (isRadioOn ? "⏹ Stop Radio" : "▶ Play Focus Radio");
-    var radioDialTxt = curLang.startsWith("vi") ? "📻 Chọn kênh (88.5 FM)" : "📻 Station Dial (88.5 FM)";
+    var radioToggleTxt = isRadioOn ? t.radioStop : t.radioPlay;
+    var radioDialTxt = t.radioDial;
 
     var isKeepScreenOn = Boolean(window.WaterTechNative && typeof window.WaterTechNative.getKeepScreenOn === "function" && window.WaterTechNative.getKeepScreenOn());
     var sv30St = (window.WaterTechNative && typeof window.WaterTechNative.getSv30Status === "function")
@@ -1138,6 +1697,16 @@
             return '<button type="button" class="wt-set-pill wt-set-pill-block ' + (curLang === lg.code ? "active" : "") + '" data-wt-lang="' + lg.code + '">' + lg.label + '</button>';
           }).join("") +
         '</div>' +
+      '</div>' +
+
+      '<div class="wt-set-group">' +
+        '<div class="wt-set-label">' + t.unitLbl + '</div>' +
+        '<div class="wt-set-pills wt-set-pills-grid3" style="margin-bottom:7px;">' +
+          '<button type="button" class="wt-set-pill wt-set-pill-block ' + (getUnitPref() === "auto" ? "active" : "") + '" data-wt-unit="auto">' + t.unitAuto + '</button>' +
+          '<button type="button" class="wt-set-pill wt-set-pill-block ' + (getUnitPref() === "si" ? "active" : "") + '" data-wt-unit="si">' + t.unitSi + '</button>' +
+          '<button type="button" class="wt-set-pill wt-set-pill-block ' + (getUnitPref() === "us" ? "active" : "") + '" data-wt-unit="us">' + t.unitUs + '</button>' +
+        '</div>' +
+        '<div class="wt-set-meta">' + t.unitHint(getEffectiveUnitSys()) + '</div>' +
       '</div>';
 
     var groupUtilsHtml =
@@ -1289,6 +1858,14 @@
         renderSettingsSheetContent();
         updateTabLabels();
         renderRecentStrip();
+      });
+    });
+
+    sheet.querySelectorAll("[data-wt-unit]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var pref = btn.getAttribute("data-wt-unit") || "auto";
+        setUnitPref(pref);
+        renderSettingsSheetContent();
       });
     });
 
@@ -2336,8 +2913,8 @@
         closeAppStage();
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else if (tab === "study") {
-        var spLang = getLang().startsWith("vi") ? "vi" : "en";
-        openInAppStage("study_pack.html?lang=" + spLang);
+        var spLang = getLang();
+        openInAppStage("study_pack.html?lang=" + encodeURIComponent(spLang));
       } else if (tab === "builder") {
         openInAppStage("simulations/custom_process_builder.html?view=3d");
       }
@@ -2460,7 +3037,7 @@
       clearBtn = document.createElement("button");
       clearBtn.id = "wt-quick-clear-filter";
       clearBtn.type = "button";
-      clearBtn.textContent = getLang().startsWith("vi") ? "✕ Xóa lọc" : "✕ Clear";
+      clearBtn.textContent = uiText().clearFilter;
       clearBtn.addEventListener("click", function () {
         var resetBtn = document.getElementById("reset-filters-btn");
         if (resetBtn) {
@@ -2479,7 +3056,7 @@
       var q = searchInput ? (searchInput.value || "").trim() : "";
       document.body.classList.toggle("wt-searching", q.length > 0);
       if (clearBtn) {
-        clearBtn.textContent = getLang().startsWith("vi") ? "✕ Xóa lọc" : "✕ Clear";
+        clearBtn.textContent = uiText().clearFilter;
         var activeTab = document.querySelector(".tab-btn.active");
         var nonAllCat = Boolean(activeTab && activeTab.getAttribute("data-cat") && activeTab.getAttribute("data-cat") !== "all");
         var activePath = Boolean(document.querySelector(".path-card.active"));
@@ -2547,6 +3124,18 @@
       updateTabLabels();
       renderRecentStrip();
       polishChatStrings();
+      var sBtn = document.getElementById("wt-app-settings-btn");
+      if (sBtn) {
+        sBtn.setAttribute("aria-label", uiText().settings);
+        sBtn.setAttribute("title", uiText().settings);
+      }
+      var bd = document.getElementById("wt-settings-backdrop");
+      if (bd && bd.classList.contains("open")) renderSettingsSheetContent();
+    });
+
+    window.addEventListener("watertech:unitchange", function () {
+      var bd = document.getElementById("wt-settings-backdrop");
+      if (bd && bd.classList.contains("open")) renderSettingsSheetContent();
     });
 
     window.addEventListener("watertech:vipchange", function () {

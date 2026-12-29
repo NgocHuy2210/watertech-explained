@@ -3228,14 +3228,21 @@
       el.innerHTML = "";
       const txt = document.createElement("span");
       txt.style.cssText = "flex:1;min-width:0;";
-      txt.textContent = online
-        ? (vi ? "✅ Đã có mạng trở lại — chuyển về Online" : "✅ Back online — switched to Online")
-        : (vi ? "⚠️ Mất mạng — đã chuyển sang Offline (KB + Qwen3 + Voice)" : "⚠️ Offline — switched to Offline mode (KB + Qwen3 + Voice)");
+      const lCode = String(lang || "en").toLowerCase().slice(0, 2);
+      const netMsg = {
+        vi: { on: "✅ Đã có mạng trở lại — chuyển về Online", off: "⚠️ Mất mạng — đã chuyển sang Offline (KB + Qwen3 + Voice)", close: "Đóng thông báo" },
+        en: { on: "✅ Back online — switched to Online", off: "⚠️ Offline — switched to Offline mode (KB + Qwen3 + Voice)", close: "Dismiss notice" },
+        es: { on: "✅ Conexión restaurada — modo Online activo", off: "⚠️ Sin conexión — modo Offline activo (KB + Qwen3 + Voz)", close: "Cerrar aviso" },
+        ja: { on: "✅ オンライン復帰 — オンラインモードに切替", off: "⚠️ オフライン — オフラインモードに切替 (KB + Qwen3 + 音声)", close: "通知を閉じる" },
+        zh: { on: "✅ 网络已恢复 — 已切回在线模式", off: "⚠️ 已离线 — 已切换离线模式 (KB + Qwen3 + 语音)", close: "关闭提示" },
+        ar: { on: "✅ عاد الاتصال — تم التبديل للوضع المتصل", off: "⚠️ دون اتصال — تم التبديل للوضع المحلي (KB + Qwen3 + صوت)", close: "إغلاق الإشعار" },
+      }[lCode] || { on: "✅ Back online — switched to Online", off: "⚠️ Offline — switched to Offline mode (KB + Qwen3 + Voice)", close: "Dismiss notice" };
+      txt.textContent = online ? netMsg.on : netMsg.off;
       el.appendChild(txt);
       const x = document.createElement("button");
       x.type = "button";
       x.id = "wt-net-banner-close";
-      x.setAttribute("aria-label", vi ? "Đóng thông báo" : "Dismiss notice");
+      x.setAttribute("aria-label", netMsg.close);
       x.textContent = "✕";
       x.style.cssText = "pointer-events:auto;flex:0 0 auto;border:none;background:rgba(255,255,255,.14);color:inherit;border-radius:999px;width:26px;height:26px;font:800 12px/1 system-ui,sans-serif;cursor:pointer;touch-action:manipulation;";
       x.addEventListener("click", function (e) {

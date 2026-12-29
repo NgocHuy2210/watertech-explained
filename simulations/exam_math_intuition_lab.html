@@ -720,19 +720,51 @@
     render();
   }
 
+  function isSiUnits() {
+    if (isCapture) return false;
+    try {
+      if (window.WaterTechUnits && typeof window.WaterTechUnits.getSystem === 'function') {
+        return window.WaterTechUnits.getSystem() === 'si';
+      }
+      const p = String(localStorage.getItem('wt_unit_pref') || 'auto').toLowerCase();
+      if (p === 'si') return true;
+      if (p === 'us') return false;
+      const l = (window.WaterTechI18n && window.WaterTechI18n.getLang && window.WaterTechI18n.getLang()) || localStorage.getItem('wt_lang') || 'en';
+      return l !== 'en';
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function fmtFlowVal(mgd) {
+    const m3d = Math.round(mgd * 3785.41);
+    return isSiUnits()
+      ? `${m3d.toLocaleString()} m³/d (${mgd.toFixed(1)} MGD)`
+      : `${mgd.toFixed(1)} MGD (${m3d.toLocaleString()} m³/d)`;
+  }
+
+  function fmtHeadVal(ft) {
+    const m = ft * 0.3048;
+    const bar = m / 10.2;
+    return isSiUnits()
+      ? `${m.toFixed(1)} m / ${bar.toFixed(2)} bar (${ft.toFixed(1)} ft)`
+      : `${ft.toFixed(1)} ft (${m.toFixed(1)} m / ${bar.toFixed(2)} bar)`;
+  }
+
   function rebuildControls() {
     if (isCapture) return;
+    const si = isSiUnits();
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === state.view_mode));
     if (state.view_mode === 'pounds') {
       ctrlBody.innerHTML = `
-        <div class="ctrl-g"><label>Flow (MGD) <span id="vF">${target.flow_mgd.toFixed(1)}</span></label><input id="iF" type="range" min="0.5" max="10" step="0.5" value="${target.flow_mgd}"></div>
+        <div class="ctrl-g"><label>${si ? 'Flow Q (SI / MGD)' : 'Flow (MGD)'} <span id="vF">${fmtFlowVal(target.flow_mgd)}</span></label><input id="iF" type="range" min="0.5" max="10" step="0.5" value="${target.flow_mgd}"></div>
         <div class="ctrl-g"><label>Conc (mg/L) <span id="vC">${target.conc_mgl.toFixed(1)}</span></label><input id="iC" type="range" min="1" max="30" step="0.5" value="${target.conc_mgl}"></div>
         <div class="ctrl-g"><label>Strength (% Pure) <span id="vP">${target.purity_pct}%</span></label><input id="iP" type="range" min="12.5" max="100" step="12.5" value="${target.purity_pct}"></div>
         <div class="preset-row">
           <button class="preset-btn" id="pBleach">12.5% Bleach Trap</button>
           <button class="preset-btn" id="pPure">100% Pure Cl₂</button>
         </div>`;
-      document.getElementById('iF').oninput = e => { target.flow_mgd = +e.target.value; document.getElementById('vF').textContent = target.flow_mgd.toFixed(1); };
+      document.getElementById('iF').oninput = e => { target.flow_mgd = +e.target.value; document.getElementById('vF').textContent = fmtFlowVal(target.flow_mgd); };
       document.getElementById('iC').oninput = e => { target.conc_mgl = +e.target.value; document.getElementById('vC').textContent = target.conc_mgl.toFixed(1); };
       document.getElementById('iP').oninput = e => { target.purity_pct = +e.target.value; document.getElementById('vP').textContent = target.purity_pct + '%'; };
       document.getElementById('pBleach').onclick = () => { target.flow_mgd = 2.0; target.conc_mgl = 5.0; target.purity_pct = 12.5; rebuildControls(); };
@@ -740,13 +772,13 @@
     } else if (state.view_mode === 'hydraulics') {
       ctrlBody.innerHTML = `
         <div class="ctrl-g"><label>Sludge Fill (%) <span id="vS">${Math.round(target.sludge_fill_pct)}%</span></label><input id="iS" type="range" min="0" max="45" step="1" value="${target.sludge_fill_pct}"></div>
-        <div class="ctrl-g"><label>Water Head (ft) <span id="vH">${target.head_ft.toFixed(1)} ft</span></label><input id="iH" type="range" min="2.31" max="69.3" step="2.31" value="${target.head_ft}"></div>
+        <div class="ctrl-g"><label>${si ? 'Water Head (m / bar)' : 'Water Head (ft)'} <span id="vH">${fmtHeadVal(target.head_ft)}</span></label><input id="iH" type="range" min="2.31" max="69.3" step="2.31" value="${target.head_ft}"></div>
         <div class="preset-row">
           <button class="preset-btn" id="pSludge">35% Sludge Loss</button>
           <button class="preset-btn" id="pClean">Clean Basin</button>
         </div>`;
       document.getElementById('iS').oninput = e => { target.sludge_fill_pct = +e.target.value; document.getElementById('vS').textContent = Math.round(target.sludge_fill_pct) + '%'; };
-      document.getElementById('iH').oninput = e => { target.head_ft = +e.target.value; document.getElementById('vH').textContent = target.head_ft.toFixed(1) + ' ft'; };
+      document.getElementById('iH').oninput = e => { target.head_ft = +e.target.value; document.getElementById('vH').textContent = fmtHeadVal(target.head_ft); };
       document.getElementById('pSludge').onclick = () => { target.sludge_fill_pct = 35; target.head_ft = 57.75; rebuildControls(); };
       document.getElementById('pClean').onclick = () => { target.sludge_fill_pct = 0; target.head_ft = 23.1; rebuildControls(); };
     } else {
@@ -810,6 +842,10 @@
   }
   window.addEventListener('resize', resize);
   window.addEventListener('watertech:themechange', resize);
+  if (!isCapture) {
+    window.addEventListener('watertech:unitchange', () => { rebuildControls(); render(); });
+    window.addEventListener('watertech:langchange', () => { rebuildControls(); render(); });
+  }
   resize();
   rebuildControls();
 
@@ -824,8 +860,8 @@
   }
 })();
 </script>
-<script defer src="../assets/i18n.js?v=62"></script>
-<script defer src="../assets/watertech_chat.js?v=52"></script>
+<script defer src="../assets/i18n.js?v=63"></script>
+<script defer src="../assets/watertech_chat.js?v=53"></script>
   <script defer src="../assets/sim_glove.js?v=2"></script>
 </body>
 </html>

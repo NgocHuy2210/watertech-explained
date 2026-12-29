@@ -2086,18 +2086,28 @@
     }
   }
 
+  var FT_TAB_I18N = {
+    vi: { title: "🧰 Bộ Công cụ Hiện trường", camera: "📸 Ảnh & AI", noise: "🔊 Độ ồn dB", slope: "📐 Độ dốc", logs: "🧪 SV30 & Log" },
+    en: { title: "🧰 Field Engineer Toolkit", camera: "📸 Photo AI", noise: "🔊 Noise dB", slope: "📐 Slope", logs: "🧪 SV30 & Logs" },
+    es: { title: "🧰 Herramientas de Campo", camera: "📸 Foto IA", noise: "🔊 Ruido dB", slope: "📐 Pendiente", logs: "🧪 SV30 y Reg." },
+    ja: { title: "🧰 現場エンジニアツール", camera: "📸 写真 AI", noise: "🔊 騒音計 dB", slope: "📐 勾配・水平", logs: "🧪 SV30・記録" },
+    zh: { title: "🧰 现场工程师工具箱", camera: "📸 拍照 AI", noise: "🔊 噪音 dB", slope: "📐 坡度水平", logs: "🧪 SV30与记录" },
+    ar: { title: "🧰 أدوات المهندس الميداني", camera: "📸 كاميرا AI", noise: "🔊 الضوضاء dB", slope: "📐 الميل", logs: "🧪 SV30 والسجل" }
+  };
+
   function renderTabs() {
-    var vi = isVi();
+    var l = getLangCode();
+    var ft = FT_TAB_I18N[l] || FT_TAB_I18N.en;
     var titleEl = document.getElementById("wt-ft-title");
-    if (titleEl) titleEl.textContent = vi ? "🧰 Bộ Công cụ Hiện trường" : "🧰 Field Engineer Toolkit";
+    if (titleEl) titleEl.textContent = ft.title;
     var tabsEl = document.getElementById("wt-ft-tabs");
     if (!tabsEl) return;
     tabsEl.setAttribute("role", "tablist");
     var defs = [
-      { id: "camera", label: vi ? "📸 Ảnh & AI" : "📸 Photo AI" },
-      { id: "noise", label: vi ? "🔊 Độ ồn dB" : "🔊 Noise dB" },
-      { id: "slope", label: vi ? "📐 Độ dốc" : "📐 Slope" },
-      { id: "logs", label: vi ? "🧪 SV30 & Log" : "🧪 SV30 & Logs" }
+      { id: "camera", label: ft.camera },
+      { id: "noise", label: ft.noise },
+      { id: "slope", label: ft.slope },
+      { id: "logs", label: ft.logs }
     ];
     tabsEl.innerHTML = defs.map(function (d) {
       var active = state.tab === d.id;
@@ -2756,15 +2766,18 @@
       var gpm = m3d / 5.45099297;
       var lbDay = mgd * cRaw * 8.34;
       var kgDay = (m3d * cRaw) / 1000;
+      var unitSys = (window.WaterTechUnits && typeof window.WaterTechUnits.getSystem === "function")
+        ? window.WaterTechUnits.getSystem()
+        : (getLangCode() === "en" ? "us" : "si");
+      var flowLine = unitSys === "us"
+        ? ('<b>' + mgd.toFixed(3) + '</b> MGD · <b>' + gpm.toFixed(1) + '</b> gpm · <b>' + m3d.toFixed(1) + '</b> m³/d · <b>' + m3h.toFixed(2) + '</b> m³/h')
+        : ('<b>' + m3d.toFixed(1) + '</b> m³/d · <b>' + m3h.toFixed(2) + '</b> m³/h · <b>' + mgd.toFixed(3) + '</b> MGD · <b>' + gpm.toFixed(1) + '</b> gpm');
+      var loadLine = unitSys === "us"
+        ? ('<b>' + lbDay.toFixed(1) + '</b> lb/day · <b>' + kgDay.toFixed(2) + '</b> kg/day')
+        : ('<b>' + kgDay.toFixed(2) + '</b> kg/day · <b>' + lbDay.toFixed(1) + '</b> lb/day');
       oEl.innerHTML =
-        '<div><b>' + (vi ? "Lưu lượng:" : "Flow:") + '</b> ' +
-          '<b>' + mgd.toFixed(3) + '</b> MGD · ' +
-          '<b>' + m3d.toFixed(1) + '</b> m³/d · ' +
-          '<b>' + m3h.toFixed(2) + '</b> m³/h · ' +
-          '<b>' + gpm.toFixed(1) + '</b> gpm</div>' +
-        '<div style="margin-top:4px;"><b>' + (vi ? "Tải lượng chất:" : "Mass Load:") + '</b> ' +
-          '<b>' + lbDay.toFixed(1) + '</b> lb/day · ' +
-          '<b>' + kgDay.toFixed(2) + '</b> kg/day</div>';
+        '<div><b>' + (vi ? "Lưu lượng:" : "Flow:") + '</b> ' + flowLine + '</div>' +
+        '<div style="margin-top:4px;"><b>' + (vi ? "Tải lượng chất:" : "Mass Load:") + '</b> ' + loadLine + '</div>';
     }
     var ucQ = body.querySelector("#wt-ft-uc-q"), ucU = body.querySelector("#wt-ft-uc-unit"), ucC = body.querySelector("#wt-ft-uc-c");
     if (ucQ && ucU && ucC) {
@@ -2843,6 +2856,20 @@
     if (modal) modal.classList.remove("open");
     window.dispatchEvent(new CustomEvent("watertech:fieldtoolkit", { detail: { open: false } }));
   }
+
+  window.addEventListener("watertech:langchange", function () {
+    if (state.open) {
+      renderTabs();
+      renderTabBody();
+    }
+  });
+  window.addEventListener("watertech:unitchange", function (ev) {
+    var sys = (ev && ev.detail && ev.detail.system) || (getLangCode() === "en" ? "us" : "si");
+    state.ucUnit = sys === "us" ? "mgd" : "m3d";
+    if (state.open && state.tab === "logs") {
+      renderTabBody();
+    }
+  });
 
   window.WaterTechFieldToolkit = {
     open: openToolkit,
