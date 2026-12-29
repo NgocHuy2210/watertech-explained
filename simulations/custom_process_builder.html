@@ -1757,7 +1757,7 @@
 <script src="../engine/camera.js?v=2"></script>
 <script src="../engine/blueprint_renderer.js?v=6"></script>
 <script src="../engine/plant_3d_cutaway.js?v=3"></script>
-<script src="../engine/studio_3d_pro.js?v=7" defer></script>
+<script src="../engine/studio_3d_pro.js?v=8" defer></script>
 <script src="../engine/cad_dossier_pro.js?v=5" defer></script>
 <script>
 (function () {
@@ -7440,6 +7440,71 @@
   }
 
   window.__SIM__ = { step };
+  window.__wtBuilderVoiceApi = {
+    getSnapshot: () => {
+      const eng = window.__LAST_ENG__ || computeEngineering();
+      const aud = computePreReviewAudit(eng, state, isVi());
+      return { state: JSON.parse(JSON.stringify(state)), eng, aud };
+    },
+    setFlow: (q) => {
+      state.flow_m3d = Math.max(50, Math.min(10000, Math.round(Number(q) || 500)));
+      clearActivePreset();
+      syncUI();
+    },
+    setBioMode: (bio) => {
+      if (!["MBBR", "MBR", "SBR", "CAS"].includes(bio)) return;
+      state.bio_mode = bio;
+      if ((bio === "MBR" || bio === "SBR") && state.stages.includes("clar")) {
+        state.stages = state.stages.filter((s) => s !== "clar");
+      } else if ((bio === "MBBR" || bio === "CAS") && !state.stages.includes("clar")) {
+        addStageOrdered("clar");
+      }
+      clearActivePreset();
+      syncUI();
+    },
+    toggleStage: (sid, enable) => {
+      if (!STAGE_DEFS.some((d) => d.id === sid)) return;
+      if (enable) addStageOrdered(sid);
+      else if (sid !== "bio") state.stages = state.stages.filter((s) => s !== sid);
+      clearActivePreset();
+      syncUI();
+    },
+    setLayout: (layoutMode, pattern) => {
+      if (layoutMode === "detached") {
+        state.layout_mode = "detached";
+        state.underground = false;
+        if (pattern && ["linear", "square", "lshape", "compact"].includes(pattern)) {
+          state.detached_pattern = pattern;
+        }
+        setStage3dXray(false);
+      } else {
+        state.layout_mode = "monolith";
+        if (pattern === "underground") {
+          state.underground = true;
+          setStage3dXray(true);
+        } else if (pattern === "above") {
+          state.underground = false;
+        }
+      }
+      syncUI();
+    },
+    autoMatchLot: () => {
+      const eng = window.__LAST_ENG__ || computeEngineering();
+      const site = getBuilderSiteState(eng);
+      const cands = evaluateDetachedLayouts(eng, state, site).slice().sort((a, b) => b.score - a.score);
+      if (cands.length) {
+        state.layout_mode = "detached";
+        state.underground = false;
+        state.detached_pattern = cands[0].pattern;
+        syncUI();
+        return cands[0];
+      }
+      return null;
+    },
+    applyFix: (fixId) => { applyAuditAutoFix(fixId); },
+    askProjectAudit: () => { askAiProjectPeerReview(); },
+    endpoint: WORKER_ENDPOINT
+  };
   initProjectManager();
   initDemandCalculator();
   initConsultantBranding();

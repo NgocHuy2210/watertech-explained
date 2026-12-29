@@ -535,6 +535,180 @@
       border-color: #f59e0b;
       background: linear-gradient(135deg, #d97706, #ea580c);
     }
+    /* ── JARVIS Hologram Mode, Voice Co-Design & Air-Gesture HUD ── */
+    .wt-3ds-btn.holo-btn {
+      border-color: rgba(34, 211, 238, 0.55);
+      color: #0891b2;
+    }
+    html[data-wt-mode="dark"] .wt-3ds-btn.holo-btn { color: #67e8f9; }
+    .wt-3ds-btn.holo-btn.active {
+      background: linear-gradient(135deg, #06b6d4, #0284c7);
+      border-color: #67e8f9;
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.55);
+    }
+    .wt-3ds-btn.mic-live {
+      background: linear-gradient(135deg, #ef4444, #f97316);
+      border-color: #fca5a5;
+      color: #ffffff;
+      animation: wtHoloPulse 1.15s infinite ease-in-out;
+    }
+    @keyframes wtHoloPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.55); }
+      50% { box-shadow: 0 0 0 7px rgba(34, 211, 238, 0); }
+    }
+    #wt-holo-hud {
+      display: none;
+      position: absolute;
+      inset: 0;
+      z-index: 22;
+      pointer-events: none;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      overflow: hidden;
+    }
+    #wt-holo-hud.active { display: block; }
+    .wt-holo-corner {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-color: rgba(34, 211, 238, 0.78);
+      border-style: solid;
+      border-width: 0;
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.35);
+    }
+    .wt-holo-corner.tl { top: 8px; left: 8px; border-top-width: 2px; border-left-width: 2px; }
+    .wt-holo-corner.tr { top: 8px; right: 8px; border-top-width: 2px; border-right-width: 2px; }
+    .wt-holo-corner.bl { bottom: 8px; left: 8px; border-bottom-width: 2px; border-left-width: 2px; }
+    .wt-holo-corner.br { bottom: 8px; right: 8px; border-bottom-width: 2px; border-right-width: 2px; }
+    .wt-holo-badge {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(2, 12, 28, 0.78);
+      border: 1px solid rgba(34, 211, 238, 0.52);
+      color: #67e8f9;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      backdrop-filter: blur(6px);
+      text-shadow: 0 0 8px rgba(34, 211, 238, 0.45);
+    }
+    .wt-holo-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22d3ee;
+      box-shadow: 0 0 8px #22d3ee;
+      animation: wtHoloPulse 1.4s infinite;
+    }
+    .wt-holo-reply {
+      display: none;
+      position: absolute;
+      left: 50%;
+      bottom: 12px;
+      transform: translateX(-50%);
+      width: min(560px, calc(100% - 24px));
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: rgba(2, 14, 30, 0.88);
+      border: 1px solid rgba(34, 211, 238, 0.62);
+      color: #e0f2fe;
+      font: 600 11.5px/1.42 system-ui, -apple-system, sans-serif;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55), 0 0 18px rgba(34, 211, 238, 0.22);
+      backdrop-filter: blur(8px);
+      pointer-events: auto;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .wt-holo-reply.show { display: flex; }
+    .wt-holo-eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 16px;
+      flex: 0 0 auto;
+      margin-top: 2px;
+    }
+    .wt-holo-eq i {
+      display: block;
+      width: 3px;
+      height: 5px;
+      border-radius: 2px;
+      background: #22d3ee;
+    }
+    .wt-holo-eq.live i:nth-child(1) { animation: wtEqBar 0.55s infinite alternate; }
+    .wt-holo-eq.live i:nth-child(2) { animation: wtEqBar 0.42s 0.1s infinite alternate; }
+    .wt-holo-eq.live i:nth-child(3) { animation: wtEqBar 0.62s 0.2s infinite alternate; }
+    .wt-holo-eq.live i:nth-child(4) { animation: wtEqBar 0.48s 0.05s infinite alternate; }
+    @keyframes wtEqBar {
+      from { height: 4px; opacity: 0.55; }
+      to { height: 16px; opacity: 1; }
+    }
+    #wt-holo-cam-wrap {
+      display: none;
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      width: 112px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(34, 211, 238, 0.72);
+      background: rgba(2, 12, 26, 0.9);
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.35);
+      pointer-events: auto;
+    }
+    #wt-holo-cam-wrap.show { display: block; }
+    #wt-holo-cam-canvas { display: block; width: 112px; height: 84px; }
+    .wt-holo-cam-lbl {
+      font: 700 8.5px/1.2 "JetBrains Mono", monospace;
+      color: #67e8f9;
+      text-align: center;
+      padding: 2px 3px;
+      background: rgba(2, 12, 26, 0.92);
+    }
+    .wt-jarvis-inp {
+      flex: 1 1 170px;
+      min-width: 130px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      background: var(--card, #061322);
+      color: var(--fg, #e2e8f0);
+      font: 600 11.5px/1.3 system-ui, sans-serif;
+    }
+    .wt-jarvis-chip {
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      background: rgba(6, 182, 212, 0.12);
+      color: var(--primary, #0284c7);
+      border-radius: 999px;
+      padding: 3px 8px;
+      font: 700 10.5px/1.25 system-ui, sans-serif;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    html[data-wt-mode="dark"] .wt-jarvis-chip { color: #67e8f9; }
+    .wt-3d-holo-active #wt-3d-tap-hud {
+      background: rgba(2, 14, 30, 0.88);
+      border-color: rgba(34, 211, 238, 0.65);
+      color: #e0f2fe;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55), 0 0 18px rgba(34, 211, 238, 0.22);
+    }
+    .wt-3d-holo-active #wt-3d-tap-hud strong { color: #67e8f9; }
+    .wt-3d-holo-active #wt-3d-tap-hud .wt-3ds-btn {
+      background: rgba(6, 182, 212, 0.18);
+      border-color: rgba(34, 211, 238, 0.55);
+      color: #e0f2fe;
+    }
+    .wt-3d-holo-active #wt-3d-tap-hud .wt-3d-hud-tag.civil { color: #fbbf24; }
+    .wt-3d-holo-active #wt-3d-tap-hud .wt-3d-hud-tag.proc { color: #22d3ee; }
+    @media (max-width: 1080px) {
+      .wt-3ds-drawer { padding-right: 44px; }
+    }
   `;
 
   function injectStudioCss() {
@@ -597,6 +771,8 @@
       layerLbl: "Layer:", laySite: "🗺️ Đất", layCivil: "🧱 Xây dựng", layProc: "💧 Công nghệ", layMe: "⚙️ Cơ điện", layElec: "⚡ Điện/ICA",
       btnDossier: "📑 Lô bản vẽ PDF", btnDxf: "📐 Xuất .DXF", btnMasterEst: "💰 Dự toán (PDF/CSV)",
       drCut: "🎛️ Cắt & Sâu H", drSite: "📐 Đất & Layer", drExport: "📦 Xuất CAD/BOQ", drLeg: "📖",
+      holoBtn: "⚡ Hologram", voiceBtn: "🎙️ Nói AI", handBtn: "🖐️ Cử chỉ tay", ttsOn: "🔊 Đọc", ttsOff: "🔇 Tắt tiếng",
+      jarvisPh: "Nói hoặc gõ lệnh 3D (vd: 3000 m³/d đất vuông, soi bể lắng)...", jarvisRun: "⚡ Thực thi",
       ocLbl: "OC-101 · Khử mùi", chLbl: "CH-201 · Châm Clorin", sdLbl: "SD-301 · Ép bùn", mccLbl: "MCC-401 · Tủ điện PLC",
       tanks: {
         screen: "Song chắn rác & tách cát", neut: "Trung hòa pH", eq: "Bể điều hòa",
@@ -633,6 +809,8 @@
       layerLbl: "Layers:", laySite: "🗺️ Site", layCivil: "🧱 Civil", layProc: "💧 Process", layMe: "⚙️ M&E", layElec: "⚡ Elec/ICA",
       btnDossier: "📑 Drawing Set PDF", btnDxf: "📐 AutoCAD .DXF", btnMasterEst: "💰 Master Estimate",
       drCut: "🎛️ Slice & H", drSite: "📐 Site & Layers", drExport: "📦 CAD / BOQ", drLeg: "📖",
+      holoBtn: "⚡ Hologram", voiceBtn: "🎙️ Voice AI", handBtn: "🖐️ Air Gesture", ttsOn: "🔊 Voice", ttsOff: "🔇 Muted",
+      jarvisPh: "Speak or type 3D command (e.g. 3000 m³/d square lot, zoom clarifier)...", jarvisRun: "⚡ Run",
       ocLbl: "OC-101 · Odor Control", chLbl: "CH-201 · Cl₂ Dosing", sdLbl: "SD-301 · Dewatering", mccLbl: "MCC-401 · PLC Panel",
       tanks: {
         screen: "Fine Screen & Grit", neut: "pH Neutralization", eq: "Equalization Tank",
@@ -669,6 +847,8 @@
       layerLbl: "Capas:", laySite: "🗺️ Lote", layCivil: "🧱 Civil", layProc: "💧 Proceso", layMe: "⚙️ M&E", layElec: "⚡ Eléc/ICA",
       btnDossier: "📑 Planos PDF", btnDxf: "📐 AutoCAD .DXF", btnMasterEst: "💰 Presupuesto",
       drCut: "🎛️ Corte y H", drSite: "📐 Lote y Capas", drExport: "📦 CAD / BOQ", drLeg: "📖",
+      holoBtn: "⚡ Holograma", voiceBtn: "🎙️ Voz IA", handBtn: "🖐️ Gestos", ttsOn: "🔊 Voz", ttsOff: "🔇 Silencio",
+      jarvisPh: "Di o escribe orden 3D (ej: 3000 m³/d lote cuadrado, zoom decantador)...", jarvisRun: "⚡ Aplicar",
       ocLbl: "OC-101 · Desodoriz.", chLbl: "CH-201 · Cloro", sdLbl: "SD-301 · Deshidr.", mccLbl: "MCC-401 · Tablero PLC",
       tanks: {
         screen: "Tamiz y desarenador", neut: "Neutralización pH", eq: "Ecualización",
@@ -705,6 +885,8 @@
       layerLbl: "レイヤー:", laySite: "🗺️ 敷地", layCivil: "🧱 土木", layProc: "💧 処理", layMe: "⚙️ 機械", layElec: "⚡ 電気",
       btnDossier: "📑 図面一式PDF", btnDxf: "📐 AutoCAD .DXF", btnMasterEst: "💰 総括見積",
       drCut: "🎛️ 断面・深H", drSite: "📐 敷地・層", drExport: "📦 CAD/見積", drLeg: "📖",
+      holoBtn: "⚡ ホログラム", voiceBtn: "🎙️ 音声AI", handBtn: "🖐️ 手操作", ttsOn: "🔊 音声", ttsOff: "🔇 消音",
+      jarvisPh: "3D指示を音声または入力（例: 3000m³/日 正方形、沈殿池を拡大）...", jarvisRun: "⚡ 実行",
       ocLbl: "OC-101 · 脱臭装置", chLbl: "CH-201 · 塩素注入", sdLbl: "SD-301 · 脱水機", mccLbl: "MCC-401 · 制御盤",
       tanks: {
         screen: "細目スクリーン・沈砂", neut: "pH中和槽", eq: "流量調整槽",
@@ -741,6 +923,8 @@
       layerLbl: "图层:", laySite: "🗺️ 红线", layCivil: "🧱 土建", layProc: "💧 工艺", layMe: "⚙️ 机电", layElec: "⚡ 电气",
       btnDossier: "📑 成套图纸PDF", btnDxf: "📐 导出 .DXF", btnMasterEst: "💰 总概算(PDF/CSV)",
       drCut: "🎛️ 剖切与H", drSite: "📐 用地与图层", drExport: "📦 图纸/概算", drLeg: "📖",
+      holoBtn: "⚡ 全息模式", voiceBtn: "🎙️ 语音AI", handBtn: "🖐️ 手势控制", ttsOn: "🔊 播报", ttsOff: "🔇 静音",
+      jarvisPh: "语音或输入3D指令（如：3000m³/d 方形地块，放大二沉池）...", jarvisRun: "⚡ 执行",
       ocLbl: "OC-101 · 除臭系统", chLbl: "CH-201 · 加氯间", sdLbl: "SD-301 · 脱水机", mccLbl: "MCC-401 · 自控柜",
       tanks: {
         screen: "细格栅与沉砂池", neut: "pH 中和池", eq: "调节池",
@@ -777,6 +961,8 @@
       layerLbl: "الطبقات:", laySite: "🗺️ الموقع", layCivil: "🧱 مدني", layProc: "💧 عمليات", layMe: "⚙️ ميكانيك", layElec: "⚡ كهرباء/PLC",
       btnDossier: "📑 حزمة رسومات PDF", btnDxf: "📐 AutoCAD .DXF", btnMasterEst: "💰 جدول الكميات",
       drCut: "🎛️ قطع و H", drSite: "📐 أرض وطبقات", drExport: "📦 CAD/كميات", drLeg: "📖",
+      holoBtn: "⚡ هولوغرام", voiceBtn: "🎙️ صوت AI", handBtn: "🖐️ إيماءات", ttsOn: "🔊 صوت", ttsOff: "🔇 صامت",
+      jarvisPh: "تحدث أو اكتب أمرًا ثلاثي الأبعاد (مثل: 3000 م³/يوم أرض مربعة)...", jarvisRun: "⚡ تنفيذ",
       ocLbl: "OC-101 · إزالة الروائح", chLbl: "CH-201 · حقن الكلور", sdLbl: "SD-301 · نزع ماء الحمأة", mccLbl: "MCC-401 · لوحة PLC",
       tanks: {
         screen: "مصافي دقيقة وحوض رمال", neut: "معادلة pH", eq: "حوض الموازنة (EQ)",
@@ -1213,6 +1399,25 @@
     // Multi-Discipline CAD/BIM Layer Stacking (locked monolith base + toggleable discipline overlays)
     var layerVis = { site: true, civil: true, process: true, me: true, elec: true };
 
+    // JARVIS / Stark Hologram Mode, 2-Way Voice Co-Design & Offline Air-Gesture Control
+    var holoMode = false;
+    var ttsEnabled = true;
+    var voiceActive = false;
+    var speechRec = null;
+    var handActive = false;
+    var handStream = null;
+    var handVideo = null;
+    var handTimer = 0;
+    var handPrevFrame = null;
+    var handLastPt = null;
+    var handLastArea = 0;
+    var holoReplyVisible = false;
+    var holoFxGroup = null;
+    var holoScanPlane = null;
+    var holoMotes = null;
+    var holoRingOuter = null;
+    var holoRingInner = null;
+
     var THREE = null;
     var renderer = null;
     var scene = null;
@@ -1427,6 +1632,92 @@
       if (meta) flyToTank(meta);
     });
 
+    // Mount Tony Stark / J.A.R.V.I.S Hologram HUD & Offline Air-Gesture PIP (zero overlap with #wt-3d-tap-hud!)
+    var holoHud = document.createElement("div");
+    holoHud.id = "wt-holo-hud";
+    holoHud.innerHTML =
+      '<span class="wt-holo-corner tl"></span><span class="wt-holo-corner tr"></span>' +
+      '<span class="wt-holo-corner bl"></span><span class="wt-holo-corner br"></span>' +
+      '<div class="wt-holo-badge" id="wt-holo-badge"><span class="wt-holo-dot"></span><span id="wt-holo-telemetry">J.A.R.V.I.S · HOLO-PROJECTION</span></div>' +
+      '<div id="wt-holo-cam-wrap"><canvas id="wt-holo-cam-canvas" width="112" height="84"></canvas><div class="wt-holo-cam-lbl" id="wt-holo-cam-lbl">✋ AIR-GESTURE</div></div>' +
+      '<div class="wt-holo-reply" id="wt-holo-reply">' +
+        '<span class="wt-holo-eq" id="wt-holo-eq"><i></i><i></i><i></i><i></i></span>' +
+        '<div id="wt-holo-reply-text" style="flex:1;min-width:0;"></div>' +
+        '<button type="button" id="wt-holo-reply-close" style="border:none;background:transparent;color:#67e8f9;font-size:13px;font-weight:800;cursor:pointer;padding:0 3px;" aria-label="Close">✕</button>' +
+      '</div>';
+    container.appendChild(holoHud);
+
+    function syncHoloHudVisibility() {
+      var corners = holoHud.querySelectorAll(".wt-holo-corner");
+      corners.forEach(function (c) { c.style.display = holoMode ? "" : "none"; });
+      var badge = holoHud.querySelector("#wt-holo-badge");
+      if (badge) {
+        var narrowClash = container.clientWidth < 680 && tapHud.classList.contains("show");
+        badge.style.display = (holoMode && !narrowClash) ? "" : "none";
+      }
+      var rep = holoHud.querySelector("#wt-holo-reply");
+      if (rep) rep.classList.toggle("show", Boolean(holoReplyVisible));
+      var camWrap = holoHud.querySelector("#wt-holo-cam-wrap");
+      if (camWrap) camWrap.classList.toggle("show", Boolean(handActive));
+      holoHud.classList.toggle("active", Boolean(holoMode || holoReplyVisible || handActive));
+    }
+
+    function updateHoloTelemetry() {
+      var tel = holoHud.querySelector("#wt-holo-telemetry");
+      if (!tel) return;
+      var api = window.__wtBuilderVoiceApi;
+      var snap = api && typeof api.getSnapshot === "function" ? api.getSnapshot() : null;
+      var qTxt = snap && snap.state ? (Number(snap.state.flow_m3d || 0).toLocaleString() + " m³/d") : "";
+      var bioTxt = snap && snap.state ? snap.state.bio_mode : "";
+      var layTxt = snap && snap.state
+        ? (snap.state.layout_mode === "detached" ? String(snap.state.detached_pattern || "linear").toUpperCase() : (snap.state.underground ? "UG-MONO" : "MONO"))
+        : "";
+      var scoreTxt = snap && snap.aud ? (snap.aud.score + "/100") : "";
+      var parts = ["J.A.R.V.I.S · HOLO"];
+      if (qTxt) parts.push(qTxt);
+      if (bioTxt) parts.push(bioTxt);
+      if (layTxt) parts.push(layTxt);
+      if (scoreTxt) parts.push("AUDIT " + scoreTxt);
+      tel.textContent = parts.join(" · ");
+    }
+
+    function showJarvisReply(msg, speaking) {
+      var txt = holoHud.querySelector("#wt-holo-reply-text");
+      var eq = holoHud.querySelector("#wt-holo-eq");
+      if (txt) txt.innerHTML = msg;
+      if (eq) eq.classList.toggle("live", Boolean(speaking));
+      holoReplyVisible = true;
+      syncHoloHudVisibility();
+    }
+
+    function speakJarvis(plainText) {
+      var eq = holoHud.querySelector("#wt-holo-eq");
+      if (!ttsEnabled || !plainText || typeof window.speechSynthesis === "undefined") {
+        if (eq) eq.classList.remove("live");
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(String(plainText).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 340));
+        var langMap = { vi: "vi-VN", en: "en-US", es: "es-ES", ja: "ja-JP", zh: "zh-CN", ar: "ar-SA" };
+        u.lang = langMap[getLang()] || "en-US";
+        u.rate = getLang() === "vi" ? 1.08 : 1.03;
+        u.pitch = 0.96;
+        u.onstart = function () { if (eq) eq.classList.add("live"); };
+        u.onend = function () { if (eq) eq.classList.remove("live"); };
+        u.onerror = function () { if (eq) eq.classList.remove("live"); };
+        window.speechSynthesis.speak(u);
+      } catch (_) {
+        if (eq) eq.classList.remove("live");
+      }
+    }
+
+    holoHud.querySelector("#wt-holo-reply-close").addEventListener("click", function () {
+      holoReplyVisible = false;
+      try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {}
+      syncHoloHudVisibility();
+    });
+
     // Mount Docked 5-language Engineering Symbol Legend right below .canvas-area (ZERO overlap with 3D model!)
     var canvasArea = container.closest(".canvas-area");
     var legendEl = document.getElementById("wt-3d-legend");
@@ -1553,11 +1844,33 @@
           '<button type="button" class="wt-3ds-btn ' + (activeCamPreset === "side" ? "active" : "") + '" data-cam="side">' + s.camSide + '</button>' +
           '<button type="button" class="wt-3ds-btn ' + (activeCamPreset === "walk" ? "active" : "") + '" data-cam="walk">' + s.camWalk + '</button>' +
           '<span class="wt-3ds-sep" aria-hidden="true"></span>' +
+          '<button type="button" class="wt-3ds-btn holo-btn ' + (holoMode ? "active" : "") + '" id="wt3dsHoloBtn">' + (s.holoBtn || "⚡ Hologram") + '</button>' +
+          '<button type="button" class="wt-3ds-btn drawer-tog ' + (activeDrawer === "holo" ? "open" : "") + '" data-drawer="holo" id="wt3dsVoiceDrBtn" aria-expanded="' + (activeDrawer === "holo" ? "true" : "false") + '">' + (s.voiceBtn || "🎙️ Nói AI") + '</button>' +
           '<button type="button" class="wt-3ds-btn drawer-tog ' + (activeDrawer === "cut" ? "open" : "") + '" data-drawer="cut" aria-expanded="' + (activeDrawer === "cut" ? "true" : "false") + '">' + (s.drCut || s.slice) + '</button>' +
           '<button type="button" class="wt-3ds-btn drawer-tog ' + (activeDrawer === "site" ? "open" : "") + '" data-drawer="site" id="wt3dsSiteDrBtn" aria-expanded="' + (activeDrawer === "site" ? "true" : "false") + '">' + (s.drSite || s.landBtn) + '</button>' +
           '<button type="button" class="wt-3ds-btn drawer-tog ' + (activeDrawer === "export" ? "open" : "") + '" data-drawer="export" aria-expanded="' + (activeDrawer === "export" ? "true" : "false") + '">' + (s.drExport || s.btnDossier) + '</button>' +
           '<button type="button" class="wt-3ds-btn ' + (legOpen ? "active" : "") + '" id="wt3dsLegBtn" title="' + s.legTitle + '">' + (s.drLeg || "📖") + '</button>' +
           '<button type="button" class="wt-3ds-mini-status ok" id="wt3dsMiniStatus" title="' + (s.drSite || s.landBtn) + '">' + dims.L.toFixed(1) + '×' + dims.B.toFixed(1) + 'm</button>' +
+        '</div>' +
+        '<div class="wt-3ds-drawer ' + (activeDrawer === "holo" ? "open" : "") + '" data-drawer-panel="holo">' +
+          '<div class="wt-3ds-drawer-row">' +
+            '<button type="button" class="wt-3ds-btn ' + (voiceActive ? "mic-live" : "holo-btn") + '" id="wt3dsMicBtn">' + (s.voiceBtn || "🎙️ Nói AI") + '</button>' +
+            '<input type="text" class="wt-jarvis-inp" id="wt3dsJarvisInp" placeholder="' + (s.jarvisPh || "") + '" />' +
+            '<button type="button" class="wt-3ds-btn holo-btn active" id="wt3dsJarvisSend">' + (s.jarvisRun || "⚡ Thực thi") + '</button>' +
+            '<button type="button" class="wt-3ds-btn ' + (ttsEnabled ? "active" : "") + '" id="wt3dsTtsBtn">' + (ttsEnabled ? (s.ttsOn || "🔊 Đọc") : (s.ttsOff || "🔇 Tắt tiếng")) + '</button>' +
+            '<button type="button" class="wt-3ds-btn ' + (handActive ? "active" : "") + '" id="wt3dsHandBtn">' + (s.handBtn || "🖐️ Cử chỉ tay") + '</button>' +
+          '</div>' +
+          '<div class="wt-3ds-drawer-row">' +
+            (isVi()
+              ? '<button type="button" class="wt-jarvis-chip" data-jcmd="Nâng công suất lên 3000 m³/ngày, đổi sang khu đất vuông, soi bể lắng">⚡ 3000 m³/d · Đất vuông · Soi bể lắng</button>' +
+                '<button type="button" class="wt-jarvis-chip" data-jcmd="Thêm bể UASB, cắt lớp 55%">✂️ Thêm UASB + Cắt lớp 55%</button>' +
+                '<button type="button" class="wt-jarvis-chip" data-jcmd="Đổi công nghệ MBR, khu đất 60 x 50, tự chọn bố cục">📐 MBR + Đất 60×50m</button>' +
+                '<button type="button" class="wt-jarvis-chip" data-jcmd="Thẩm tra lỗi và bẫy kỹ thuật của trạm này">🛡️ Thẩm tra lỗi trạm này</button>'
+              : '<button type="button" class="wt-jarvis-chip" data-jcmd="Set flow 3000 m3/d, switch square layout, focus clarifier">⚡ 3000 m³/d · Square · Focus Clarifier</button>' +
+                '<button type="button" class="wt-jarvis-chip" data-jcmd="Add UASB, slice 55%">✂️ Add UASB + Slice 55%</button>' +
+                '<button type="button" class="wt-jarvis-chip" data-jcmd="Switch MBR, site 60 x 50, auto match">📐 MBR + 60×50m Auto-Match</button>' +
+                '<button type="button" class="wt-jarvis-chip" data-jcmd="Audit plant traps and score">🛡️ Audit Plant Traps</button>') +
+          '</div>' +
         '</div>' +
         '<div class="wt-3ds-drawer ' + (activeDrawer === "cut" ? "open" : "") + '" data-drawer-panel="cut">' +
           '<div class="wt-3ds-drawer-row">' +
@@ -1625,6 +1938,58 @@
           openDrawer(b.getAttribute("data-drawer"));
         });
       });
+
+      var holoBtn = studioBar.querySelector("#wt3dsHoloBtn");
+      if (holoBtn) {
+        holoBtn.addEventListener("click", function () {
+          setHoloMode(!holoMode, true);
+        });
+      }
+
+      var micBtn = studioBar.querySelector("#wt3dsMicBtn");
+      if (micBtn) {
+        micBtn.addEventListener("click", function () { toggleMic(); });
+      }
+
+      var jInp = studioBar.querySelector("#wt3dsJarvisInp");
+      var jSend = studioBar.querySelector("#wt3dsJarvisSend");
+      function submitJarvisInput() {
+        if (!jInp) return;
+        var val = (jInp.value || "").trim();
+        if (!val) return;
+        jInp.value = "";
+        executeJarvisCommand(val);
+      }
+      if (jSend) jSend.addEventListener("click", submitJarvisInput);
+      if (jInp) {
+        jInp.addEventListener("keydown", function (e) {
+          if (e.key === "Enter") { e.preventDefault(); submitJarvisInput(); }
+        });
+      }
+      studioBar.querySelectorAll("[data-jcmd]").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          var cmd = chip.getAttribute("data-jcmd");
+          if (cmd) executeJarvisCommand(cmd);
+        });
+      });
+
+      var ttsBtn = studioBar.querySelector("#wt3dsTtsBtn");
+      if (ttsBtn) {
+        ttsBtn.addEventListener("click", function () {
+          ttsEnabled = !ttsEnabled;
+          if (!ttsEnabled) {
+            try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {}
+          }
+          var ss = T();
+          ttsBtn.classList.toggle("active", ttsEnabled);
+          ttsBtn.textContent = ttsEnabled ? (ss.ttsOn || "🔊 Đọc") : (ss.ttsOff || "🔇 Tắt tiếng");
+        });
+      }
+
+      var handBtn = studioBar.querySelector("#wt3dsHandBtn");
+      if (handBtn) {
+        handBtn.addEventListener("click", function () { toggleHandControl(); });
+      }
 
       var miniStatus = studioBar.querySelector("#wt3dsMiniStatus");
       if (miniStatus) {
@@ -1910,7 +2275,8 @@
       var B = built.B;
       var D = built.D;
       var baseY = -D; // Anchored directly on exact outer RC wall bottom corner!
-      var lineCol = isLight ? 0x0284c7 : 0x38bdf8;
+      var effLight = isLight && !holoMode;
+      var lineCol = effLight ? 0x0284c7 : 0x38bdf8;
 
       // 1. Overall Concrete Block Length L (front edge +Z)
       addCadDimLine(
@@ -1918,7 +2284,7 @@
         new THREE.Vector3(-L * 0.5, baseY, B * 0.5),
         new THREE.Vector3(L * 0.5, baseY, B * 0.5),
         new THREE.Vector3(0, 0, 1), 1.45,
-        s.plantL + " = " + L.toFixed(1) + "m", "overall", lineCol, isLight
+        s.plantL + " = " + L.toFixed(1) + "m", "overall", lineCol, effLight
       );
 
       // 2. Overall Concrete Block Width B (right edge +X)
@@ -1927,7 +2293,7 @@
         new THREE.Vector3(L * 0.5, baseY, -B * 0.5),
         new THREE.Vector3(L * 0.5, baseY, B * 0.5),
         new THREE.Vector3(1, 0, 0), 1.45,
-        s.plantB + " = " + B.toFixed(1) + "m", "overall", lineCol, isLight
+        s.plantB + " = " + B.toFixed(1) + "m", "overall", lineCol, effLight
       );
 
       // 3. Overall Outer Depth H vertically at front-left corner
@@ -1936,7 +2302,7 @@
         new THREE.Vector3(-L * 0.5, -D, B * 0.5),
         new THREE.Vector3(-L * 0.5, 0, B * 0.5),
         new THREE.Vector3(-1, 0, 0), 1.25,
-        s.plantH + " = " + D.toFixed(1) + "m", "overall", lineCol, isLight
+        s.plantH + " = " + D.toFixed(1) + "m", "overall", lineCol, effLight
       );
 
       // 4. Optional Site Lot dims nested on outer 2nd CAD string (front +Z & right +X — ZERO overlap!)
@@ -1985,6 +2351,7 @@
         }
         if (selectBox) selectBox.visible = false;
         tapHud.classList.remove("show");
+        syncHoloHudVisibility();
         return;
       }
 
@@ -2025,9 +2392,11 @@
           "</div>";
       }
       tapHud.classList.add("show");
+      syncHoloHudVisibility();
 
       // Lazy-build Tier 2 CAD dims ONLY when focus target, dims, theme, or language changed!
-      var nextKey = meta.id + "|" + meta.tw.toFixed(2) + "|" + meta.th.toFixed(2) + "|" + meta.D.toFixed(2) + "|" + (isLight ? "L" : "D") + "|" + getLang();
+      var effLight = isLight && !holoMode;
+      var nextKey = meta.id + "|" + meta.tw.toFixed(2) + "|" + meta.th.toFixed(2) + "|" + meta.D.toFixed(2) + "|" + (effLight ? "L" : "D") + "|" + getLang();
       if (nextKey === activeFocusKey) return;
       activeFocusKey = nextKey;
       disposeGroup(focusDimGroup);
@@ -2037,8 +2406,8 @@
       var hw = meta.tw * 0.5;
       var hh = meta.th * 0.5;
       var topY = 0.04;
-      var detailCol = isLight ? 0xd97706 : 0xfbbf24;
-      var waterCol = isLight ? 0x0891b2 : 0x22d3ee;
+      var detailCol = effLight ? 0xd97706 : 0xfbbf24;
+      var waterCol = effLight ? 0x0891b2 : 0x22d3ee;
 
       // 0. Cyan Inner-Clear Cavity Wireframe (lọt lòng hữu ích = tw - 2t, th - 2t, Hw) visibly nested inside golden outer walls!
       var innerWire = new THREE.LineSegments(
@@ -3415,6 +3784,9 @@
       rebuildLandBoundary();
       applyLayerVisibility();
       syncBuilderKpiLabels();
+      applyHoloModeToScene();
+      updateHoloTelemetry();
+      syncHoloHudVisibility();
 
       // Re-sync lazy Tier 2 focused tank dims if user had a tank focused when changing H or bio mode
       activeFocusKey = "";
@@ -3433,6 +3805,897 @@
         controls.target.set(0, -D * 0.22, 0);
         controls.update();
       }
+    }
+
+    /* ── JARVIS / Tony Stark Hologram Scene Transform + Animated Projector FX ── */
+    function applyHoloModeToScene() {
+      if (!THREE || !scene || !built) return;
+      if (container) container.classList.toggle("wt-3d-holo-active", Boolean(holoMode));
+      if (holoFxGroup) disposeGroup(holoFxGroup);
+      holoScanPlane = null;
+      holoMotes = null;
+      holoRingOuter = null;
+      holoRingInner = null;
+
+      if (!holoMode) {
+        scene.fog = null;
+        scene.background = new THREE.Color(hexToInt(bgHex, isLight ? 0xf4f7fb : 0x060e1a));
+        if (hemiLight) {
+          hemiLight.color.setHex(isLight ? 0xeef6ff : 0xcbd5e1);
+          hemiLight.groundColor.setHex(isLight ? 0x64748b : 0x0f172a);
+          hemiLight.intensity = isLight ? 1.05 : 0.78;
+        }
+        if (sunLight) {
+          sunLight.color.setHex(0xfff6e5);
+          sunLight.intensity = isLight ? 1.72 : 1.32;
+          sunLight.castShadow = true;
+        }
+        return;
+      }
+
+      scene.background = new THREE.Color(0x020814);
+      scene.fog = new THREE.FogExp2(0x020814, 0.0040);
+      if (hemiLight) {
+        hemiLight.color.setHex(0x67e8f9);
+        hemiLight.groundColor.setHex(0x021324);
+        hemiLight.intensity = 1.25;
+      }
+      if (sunLight) {
+        sunLight.color.setHex(0x38bdf8);
+        sunLight.intensity = 1.38;
+        sunLight.castShadow = false;
+      }
+
+      var planes = [clipPlaneX, clipPlaneY];
+      var holoConcreteMat = new THREE.MeshStandardMaterial({
+        color: 0x0ea5e9,
+        emissive: 0x0369a1,
+        emissiveIntensity: 0.72,
+        roughness: 0.22,
+        metalness: 0.35,
+        transparent: true,
+        opacity: 0.24,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+        clippingPlanes: planes
+      });
+      var holoGroundMat = new THREE.MeshBasicMaterial({
+        color: 0x041d36,
+        transparent: true,
+        opacity: 0.26,
+        depthWrite: false,
+        clippingPlanes: planes
+      });
+      var holoWaterMat = new THREE.MeshBasicMaterial({
+        color: 0x22d3ee,
+        transparent: true,
+        opacity: 0.34,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        side: THREE.DoubleSide,
+        clippingPlanes: planes
+      });
+      var holoProcBrightMat = new THREE.MeshBasicMaterial({
+        color: 0x67e8f9,
+        transparent: true,
+        opacity: 0.88,
+        clippingPlanes: planes
+      });
+      var holoMeMat = new THREE.MeshBasicMaterial({
+        color: 0xf97316,
+        transparent: true,
+        opacity: 0.90,
+        clippingPlanes: planes
+      });
+      var holoElecMat = new THREE.MeshBasicMaterial({
+        color: 0xfacc15,
+        transparent: true,
+        opacity: 0.92,
+        clippingPlanes: planes
+      });
+      var holoTreeMat = new THREE.MeshBasicMaterial({
+        color: 0x34d399,
+        transparent: true,
+        opacity: 0.34,
+        wireframe: true,
+        clippingPlanes: planes
+      });
+      var holoEdgeCivil = new THREE.LineBasicMaterial({
+        color: 0x38bdf8,
+        transparent: true,
+        opacity: 0.86,
+        clippingPlanes: planes
+      });
+      var holoEdgeGround = new THREE.LineBasicMaterial({
+        color: 0x0ea5e9,
+        transparent: true,
+        opacity: 0.42,
+        clippingPlanes: planes
+      });
+      var holoEdgeAccent = new THREE.LineBasicMaterial({
+        color: 0x67e8f9,
+        transparent: true,
+        opacity: 0.95,
+        clippingPlanes: planes
+      });
+      var holoEdgeAmber = new THREE.LineBasicMaterial({
+        color: 0xfbbf24,
+        transparent: true,
+        opacity: 0.86,
+        clippingPlanes: planes
+      });
+
+      var tmpSize = new THREE.Vector3();
+      function holoConvertGroup(grp, kind) {
+        if (!grp) return;
+        var meshes = [];
+        grp.traverse(function (obj) {
+          if (obj.type === "GridHelper" && obj.material) {
+            obj.material = new THREE.LineBasicMaterial({ color: 0x0c4a6e, transparent: true, opacity: 0.18 });
+            return;
+          }
+          if (obj.isLineSegments && obj.material && !obj.userData.__holoEdge) {
+            obj.material = kind === "me" ? holoEdgeAmber : holoEdgeCivil;
+            return;
+          }
+          if (!obj.isMesh || !obj.geometry) return;
+          if (obj.userData && obj.userData.tankMeta) return; // keep invisible raycast hitboxes untouched
+          meshes.push(obj);
+        });
+
+        for (var i = 0; i < meshes.length; i++) {
+          var m = meshes[i];
+          m.castShadow = false;
+          m.receiveShadow = false;
+          if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
+          var bb = m.geometry.boundingBox;
+          if (bb) bb.getSize(tmpSize); else tmpSize.set(1, 1, 1);
+          var diag = Math.hypot(tmpSize.x, tmpSize.y, tmpSize.z);
+          var origMat = Array.isArray(m.material) ? m.material[0] : m.material;
+
+          if (kind === "civil") {
+            var isFlatGround = tmpSize.y < 0.25 && Math.max(tmpSize.x, tmpSize.z) > 6;
+            var isGreenFoliage = false;
+            if (origMat && origMat.color) {
+              var c = origMat.color;
+              if (c.g > c.r * 1.18 && c.g > c.b * 1.18 && tmpSize.y < 6.5 && !isFlatGround) {
+                isGreenFoliage = true;
+              }
+            }
+            if (isFlatGround) {
+              m.material = holoGroundMat;
+              var gEdge = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 28), holoEdgeGround);
+              gEdge.userData.__holoEdge = true;
+              m.add(gEdge);
+            } else if (isGreenFoliage) {
+              m.material = holoTreeMat;
+            } else {
+              m.material = holoConcreteMat;
+              if (diag > 1.15) {
+                var cEdge = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 26), holoEdgeCivil);
+                cEdge.userData.__holoEdge = true;
+                m.add(cEdge);
+              }
+            }
+          } else if (kind === "process") {
+            var isWaterSurf = tmpSize.y < 0.25 && Math.max(tmpSize.x, tmpSize.z) > 1.1;
+            m.material = isWaterSurf ? holoWaterMat : holoProcBrightMat;
+            if (isWaterSurf && diag > 2.2) {
+              var wEdge = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 24), holoEdgeAccent);
+              wEdge.userData.__holoEdge = true;
+              m.add(wEdge);
+            }
+          } else if (kind === "me") {
+            m.material = holoMeMat;
+            if (diag > 2.2) {
+              var mEdge = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 28), holoEdgeAmber);
+              mEdge.userData.__holoEdge = true;
+              m.add(mEdge);
+            }
+          } else if (kind === "elec") {
+            m.material = holoElecMat;
+          }
+        }
+      }
+
+      holoConvertGroup(layerGroups.civil, "civil");
+      holoConvertGroup(layerGroups.process, "process");
+      holoConvertGroup(layerGroups.me, "me");
+      holoConvertGroup(layerGroups.elec, "elec");
+
+      if (!holoFxGroup) return;
+      var L = built.L;
+      var B = built.B;
+      var D = built.D;
+      var R = Math.max(L, B) * 0.68;
+      var baseY = -D - 0.56;
+
+      // 1. Glowing Holographic Emitter Table Disc + Upward Projector Light Cone
+      var pad = new THREE.Mesh(
+        new THREE.CircleGeometry(R * 0.96, 72),
+        new THREE.MeshBasicMaterial({
+          color: 0x0369a1,
+          transparent: true,
+          opacity: 0.14,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+          side: THREE.DoubleSide
+        })
+      );
+      pad.rotation.x = -Math.PI * 0.5;
+      pad.position.y = baseY - 0.04;
+      holoFxGroup.add(pad);
+
+      var coneH = Math.max(3.6, D * 0.95);
+      var cone = new THREE.Mesh(
+        new THREE.CylinderGeometry(R * 0.95, R * 0.30, coneH, 48, 1, true),
+        new THREE.MeshBasicMaterial({
+          color: 0x0ea5e9,
+          transparent: true,
+          opacity: 0.075,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+          side: THREE.DoubleSide
+        })
+      );
+      cone.position.y = baseY - coneH * 0.5;
+      holoFxGroup.add(cone);
+
+      // 2. Counter-Rotating Outer Calibration Ring + 36 Radial Degree Ticks
+      holoRingOuter = new THREE.Group();
+      holoRingOuter.position.y = baseY;
+      var outerRingMesh = new THREE.Mesh(
+        new THREE.RingGeometry(R * 0.965, R * 1.00, 96),
+        new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.72, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
+      );
+      outerRingMesh.rotation.x = -Math.PI * 0.5;
+      holoRingOuter.add(outerRingMesh);
+
+      var tickPos = [];
+      for (var ti = 0; ti < 36; ti++) {
+        var ang = (ti / 36) * Math.PI * 2;
+        var rIn = ti % 3 === 0 ? R * 0.89 : R * 0.93;
+        var rOut = R * 1.03;
+        tickPos.push(Math.cos(ang) * rIn, 0.02, Math.sin(ang) * rIn, Math.cos(ang) * rOut, 0.02, Math.sin(ang) * rOut);
+      }
+      var tickGeo = new THREE.BufferGeometry();
+      tickGeo.setAttribute("position", new THREE.Float32BufferAttribute(tickPos, 3));
+      holoRingOuter.add(new THREE.LineSegments(tickGeo, new THREE.LineBasicMaterial({ color: 0x67e8f9, transparent: true, opacity: 0.65 })));
+      holoFxGroup.add(holoRingOuter);
+
+      // 3. Inner Counter-Rotating Calibration Ring + 4 Cardinal Arcs
+      holoRingInner = new THREE.Group();
+      holoRingInner.position.y = baseY + 0.04;
+      var innerRingMesh = new THREE.Mesh(
+        new THREE.RingGeometry(R * 0.76, R * 0.785, 72),
+        new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.52, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
+      );
+      innerRingMesh.rotation.x = -Math.PI * 0.5;
+      holoRingInner.add(innerRingMesh);
+      holoFxGroup.add(holoRingInner);
+
+      // 4. Animated Volumetric Cyan Laser Scan Plane sweeping vertically through the plant
+      holoScanPlane = new THREE.Group();
+      var scanMesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(L * 1.08, B * 1.08),
+        new THREE.MeshBasicMaterial({
+          color: 0x22d3ee,
+          transparent: true,
+          opacity: 0.12,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+          side: THREE.DoubleSide
+        })
+      );
+      scanMesh.rotation.x = -Math.PI * 0.5;
+      holoScanPlane.add(scanMesh);
+      var scanBorder = new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.BoxGeometry(L * 1.08, 0.04, B * 1.08)),
+        new THREE.LineBasicMaterial({ color: 0x67e8f9, transparent: true, opacity: 0.88 })
+      );
+      holoScanPlane.add(scanBorder);
+      holoScanPlane.position.y = -D * 0.35;
+      holoFxGroup.add(holoScanPlane);
+
+      // 5. 75 Drifting Holographic Light Motes rising gently around the projection
+      var moteCount = 75;
+      var moteArr = new Float32Array(moteCount * 3);
+      for (var mi = 0; mi < moteCount; mi++) {
+        moteArr[mi * 3] = (Math.random() - 0.5) * L * 1.35;
+        moteArr[mi * 3 + 1] = -D + Math.random() * (D + 5.8);
+        moteArr[mi * 3 + 2] = (Math.random() - 0.5) * B * 1.35;
+      }
+      var moteGeo = new THREE.BufferGeometry();
+      moteGeo.setAttribute("position", new THREE.BufferAttribute(moteArr, 3));
+      holoMotes = new THREE.Points(
+        moteGeo,
+        new THREE.PointsMaterial({
+          color: 0x67e8f9,
+          size: 0.34,
+          transparent: true,
+          opacity: 0.72,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        })
+      );
+      holoFxGroup.add(holoMotes);
+    }
+
+    function setHoloMode(on, openVoiceDrawer) {
+      holoMode = Boolean(on);
+      var btn = document.getElementById("wt3dsHoloBtn");
+      if (btn) btn.classList.toggle("active", holoMode);
+      if (holoMode && openVoiceDrawer && activeDrawer !== "holo") {
+        activeDrawer = "holo";
+        syncDrawerVisibility();
+      }
+      rebuildPlant(false);
+      if (holoMode) {
+        var vi = isVi();
+        var greet = vi
+          ? "<b>⚡ J.A.R.V.I.S Hologram Đã Sẵn Sàng.</b> Chạm <b>🎙️ Nói AI</b> hoặc bấm chip mẫu để nâng công suất, đổi khu đất, cắt lớp hay soi bể trực tiếp!"
+          : "<b>⚡ J.A.R.V.I.S Hologram Online.</b> Tap <b>🎙️ Voice AI</b> or a quick chip to resize flow, switch lot geometry, slice, or inspect any tank!";
+        showJarvisReply(greet, false);
+        updateHoloTelemetry();
+      } else {
+        holoReplyVisible = false;
+        syncHoloHudVisibility();
+      }
+      if (renderer && scene && camera) renderer.render(scene, camera);
+    }
+
+    /* ── 2-Way Natural-Language J.A.R.V.I.S Voice Co-Design Engine ── */
+    function stripDiacritics(str) {
+      try {
+        return String(str || "")
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/đ/g, "d");
+      } catch (_) {
+        return String(str || "").toLowerCase();
+      }
+    }
+
+    function findTankForQuery(norm) {
+      if (!built || !built.tankMetas || !built.tankMetas.length) return null;
+      var codeMatch = norm.match(/\btk[-\s]?0?(\d{1,2})\b/);
+      if (codeMatch) {
+        var num = Number(codeMatch[1]);
+        var padded = "TK-" + (num < 10 ? "0" + num : String(num));
+        for (var c = 0; c < built.tankMetas.length; c++) {
+          if (String(built.tankMetas[c].tk.code || "").toUpperCase() === padded) return built.tankMetas[c];
+        }
+      }
+      var kwMap = [
+        { re: /\b(be lang|lang|clarifier|lamella)\b/, keys: ["clar", "lang", "settl", "lamella"] },
+        { re: /\b(uasb|ky khi)\b/, keys: ["uasb", "anaerob"] },
+        { re: /\b(sinh hoc|hieu khi|aerotank|aeration|mbbr|mbr|sbr|bio)\b/, keys: ["bio", "mbbr", "mbr", "sbr", "aer"] },
+        { re: /\b(dieu hoa|equaliz|\beq\b)\b/, keys: ["eq", "dieu"] },
+        { re: /\b(anoxic|thieu khi)\b/, keys: ["anox"] },
+        { re: /\b(daf|tuyen noi)\b/, keys: ["daf"] },
+        { re: /\b(keo tu|hoa ly|coag|floc)\b/, keys: ["coag", "floc"] },
+        { re: /\b(khu trung|clorin|disinf|uv)\b/, keys: ["disinf", "clor", "uv"] },
+        { re: /\b(nen bun|chua bun|sludge|thick)\b/, keys: ["sludg", "thick", "bun"] },
+        { re: /\b(aop|fenton|ozon)\b/, keys: ["aop"] },
+        { re: /\b(\bro\b|tai su dung|reuse)\b/, keys: ["ro", "reuse"] }
+      ];
+      for (var k = 0; k < kwMap.length; k++) {
+        if (!kwMap[k].re.test(norm)) continue;
+        for (var i = 0; i < built.tankMetas.length; i++) {
+          var m = built.tankMetas[i];
+          var hay = stripDiacritics((m.id || "") + " " + (m.tk.parentId || "") + " " + (m.tk.code || "") + " " + (m.tk.name || "") + " " + localizeTankName(m.tk));
+          for (var j = 0; j < kwMap[k].keys.length; j++) {
+            if (hay.indexOf(kwMap[k].keys[j]) !== -1) return m;
+          }
+        }
+      }
+      return null;
+    }
+
+    function executeJarvisCommand(rawText) {
+      var text = String(rawText || "").trim();
+      if (!text) return null;
+      var norm = stripDiacritics(text);
+      var vi = isVi();
+      var api = window.__wtBuilderVoiceApi;
+      var actions = [];
+
+      // 1. Hologram mode toggle
+      if (/\b(hologram|holo|tony stark|jarvis)\b/.test(norm)) {
+        if (/\b(tat|off|thoat|be tong|thuc te|concrete|normal)\b/.test(norm)) {
+          setHoloMode(false, false);
+          actions.push(vi ? "tắt Hologram về chế độ bê tông thực tế" : "disabled Hologram (outdoor concrete restored)");
+        } else if (/\b(bat|on|mo|kich hoat|enable)\b/.test(norm) || norm === "hologram") {
+          setHoloMode(true, false);
+          actions.push(vi ? "bật chế độ Hologram" : "activated Hologram mode");
+        }
+      } else if (/\b(be tong thuc te|tat hologram|concrete mode)\b/.test(norm)) {
+        setHoloMode(false, false);
+        actions.push(vi ? "trở về chế độ bê tông thực tế" : "restored realistic concrete mode");
+      }
+
+      // 2. Flow Q (m3/d) — handles "3000 m3", "2 nghìn rưỡi", "2.5k", "lên 4000", "flow 1500"
+      var qVal = null;
+      var mHalfK = norm.match(/(\d+)\s*(?:nghin|ngan)\s*ruoi/);
+      if (mHalfK) {
+        qVal = (Number(mHalfK[1]) + 0.5) * 1000;
+      } else {
+        var mK = norm.match(/(?:len|dat|luu luong|cong suat|flow|q\s*=|set)?\s*(\d+(?:[.,]\d+)?)\s*(?:k\b|nghin|ngan)/);
+        if (mK && !/\bx\s*\d/.test(mK[0])) {
+          qVal = Math.round(Number(mK[1].replace(",", ".")) * 1000);
+        } else {
+          var mNum = norm.match(/(?:cong suat|luu luong|flow|nang|tang|giam|chinh|set|q\s*=|len|xuong)[^0-9]{0,14}(\d[\d.,]*)(?:\s*m3|\s*khoi|\s*m³)?/) ||
+                     norm.match(/(\d{3,5})\s*(?:m3|m³|khoi)/);
+          if (mNum) {
+            var rawN = Number(mNum[1].replace(/[.,](?=\d{3}\b)/g, "").replace(",", "."));
+            if (rawN >= 50 && rawN <= 10000) qVal = Math.round(rawN);
+          }
+        }
+      }
+      if (qVal !== null && api && typeof api.setFlow === "function") {
+        api.setFlow(qVal);
+        actions.push(vi ? ("công suất Q = " + qVal.toLocaleString() + " m³/ngày") : ("flow Q = " + qVal.toLocaleString() + " m³/d"));
+      }
+
+      // 3. Site Lot dimensions L x B (e.g. "khu đất 60 x 50", "site 70x60")
+      var mSite = norm.match(/(?:khu dat|dat|site|lot|dien tich)\s*(?:la\s*)?(\d{2,3})\s*[x×*]\s*(\d{2,3})/) ||
+                  norm.match(/\b(\d{2,3})\s*[x×*]\s*(\d{2,3})\s*m\b/);
+      if (mSite) {
+        var nl = Math.max(10, Math.min(300, Number(mSite[1])));
+        var nb = Math.max(10, Math.min(300, Number(mSite[2])));
+        landL = nl;
+        landB = nb;
+        landEnabled = true;
+        var inpL = document.getElementById("wt3dsLandL");
+        var inpB = document.getElementById("wt3dsLandB");
+        var wL = document.getElementById("wizSiteL");
+        var wB = document.getElementById("wizSiteB");
+        var lTog = document.getElementById("wt3dsLandTog");
+        if (inpL) inpL.value = String(nl);
+        if (inpB) inpB.value = String(nb);
+        if (wL) wL.value = String(nl);
+        if (wB) wB.value = String(nb);
+        if (lTog) lTog.classList.add("active");
+        rebuildLandBoundary();
+        actions.push(vi ? ("khu đất " + nl + "×" + nb + "m") : ("site lot " + nl + "×" + nb + "m"));
+      }
+
+      // 4. Bio Core (check MBBR before MBR!)
+      if (api && typeof api.setBioMode === "function") {
+        if (/\bmbbr\b/.test(norm)) {
+          api.setBioMode("MBBR");
+          actions.push(vi ? "lõi sinh học MBBR" : "MBBR bio core");
+        } else if (/\bmbr\b/.test(norm)) {
+          api.setBioMode("MBR");
+          actions.push(vi ? "lõi màng lọc MBR" : "MBR membrane core");
+        } else if (/\bsbr\b/.test(norm)) {
+          api.setBioMode("SBR");
+          actions.push(vi ? "lõi bể mẻ SBR" : "SBR batch core");
+        } else if (/\b(cas|bun hoat tinh)\b/.test(norm)) {
+          api.setBioMode("CAS");
+          actions.push(vi ? "lõi bùn hoạt tính CAS" : "CAS bio core");
+        }
+      }
+
+      // 5. Treatment Stages (only when add/remove verb is explicitly present so "soi bể lắng" focuses instead of toggling!)
+      var hasAdd = /\b(them|bo sung|bat|lap|gan|add|enable|include|turn on)\b/.test(norm);
+      var hasRem = /\b(bo|xoa|tat|go|khong dung|remove|disable|drop|turn off)\b/.test(norm) && !/\bbo cuc\b/.test(norm);
+      if (api && typeof api.toggleStage === "function" && (hasAdd || hasRem)) {
+        var enableSt = hasAdd || !hasRem;
+        var stageRules = [
+          { id: "uasb", re: /\b(uasb|ky khi)\b/, lbl: "UASB" },
+          { id: "daf", re: /\b(daf|tuyen noi)\b/, lbl: "DAF" },
+          { id: "coag", re: /\b(keo tu|coag|hoa ly|lamella)\b/, lbl: vi ? "Keo tụ–Tạo bông" : "Coagulation" },
+          { id: "anoxic", re: /\b(anoxic|thieu khi|khu nito)\b/, lbl: "Anoxic" },
+          { id: "aop", re: /\b(aop|fenton|ozon)\b/, lbl: "AOP" },
+          { id: "ro", re: /\b(\bro\b|tai su dung|reuse)\b/, lbl: "RO" }
+        ];
+        for (var sr = 0; sr < stageRules.length; sr++) {
+          if (stageRules[sr].re.test(norm)) {
+            api.toggleStage(stageRules[sr].id, enableSt);
+            actions.push((enableSt ? (vi ? "thêm " : "added ") : (vi ? "bỏ " : "removed ")) + stageRules[sr].lbl);
+          }
+        }
+      }
+
+      // 6. Layout Topology & Auto-Match Lot
+      if (api && typeof api.setLayout === "function") {
+        if (/\b(tu chon bo cuc|tu khop|auto match|auto fit|phu hop nhat)\b/.test(norm) && typeof api.autoMatchLot === "function") {
+          var best = api.autoMatchLot();
+          actions.push(vi ? ("tự chọn bố cục tối ưu " + (best ? best.pattern.toUpperCase() : "")) : ("auto-matched " + (best ? best.pattern.toUpperCase() : "") + " layout"));
+        } else if (/\b(dat vuong|hinh vuong|vuong|square)\b/.test(norm)) {
+          api.setLayout("detached", "square");
+          actions.push(vi ? "bố cục KCN đất vuông (2×2)" : "Square courtyard campus layout");
+        } else if (/\b(chu l|goc l|l-shape|lshape)\b/.test(norm)) {
+          api.setLayout("detached", "lshape");
+          actions.push(vi ? "bố cục KCN góc chữ L" : "L-Shape corner campus layout");
+        } else if (/\b(dat chat|chat hep|compact|giam cay xanh|tiet kiem dat)\b/.test(norm)) {
+          api.setLayout("detached", "compact");
+          actions.push(vi ? "bố cục KCN đất chật (Compact)" : "Tight-lot Compact layout");
+        } else if (/\b(hanh lang|tuyen tinh|linear|cum be roi|be roi|detached)\b/.test(norm)) {
+          api.setLayout("detached", "linear");
+          actions.push(vi ? "bố cục cụm bể rời hành lang" : "Linear detached campus layout");
+        } else if (/\b(be ngam|dat ngam|underground)\b/.test(norm)) {
+          api.setLayout("monolith", "underground");
+          actions.push(vi ? "bể hợp khối đặt ngầm" : "underground monolith block");
+        } else if (/\b(hop khoi|monolith)\b/.test(norm)) {
+          api.setLayout("monolith", "above");
+          actions.push(vi ? "bể hợp khối đặt nổi" : "above-ground monolith block");
+        }
+      }
+
+      // 7. Tank Depth H
+      var mDepth = norm.match(/(?:chieu sau|sau be|depth|sau h|h\s*=)\s*(\d+(?:[.,]\d+)?)\s*m?/);
+      if (mDepth) {
+        var hVal = Number(mDepth[1].replace(",", "."));
+        if (hVal >= 3.0 && hVal <= 7.0) {
+          setDepthH(hVal, true);
+          actions.push("H = " + hVal.toFixed(1) + "m");
+        }
+      }
+
+      // 8. Live Section Slice (Cắt lớp)
+      var mSlice = norm.match(/(?:cat lop|cat|slice|section|xuyen)\s*(?:doc|sau|ngang|depth|length)?\s*(\d{2,3})\s*%?/);
+      if (mSlice) {
+        var pct = Math.max(15, Math.min(100, Math.round(Number(mSlice[1]))));
+        if (/\b(sau|ngang|depth|horizontal)\b/.test(norm)) sliceAxis = "y";
+        else if (/\b(doc|length|vertical)\b/.test(norm)) sliceAxis = "x";
+        slicePct = pct;
+        var slEl = document.getElementById("wt3dsSlice");
+        var slValEl = document.getElementById("wt3dsSliceVal");
+        if (slEl) slEl.value = String(pct);
+        if (slValEl) slValEl.textContent = pct + "%";
+        updateClipping();
+        actions.push(vi ? ("cắt lớp 3D ở " + pct + "%") : ("3D section slice at " + pct + "%"));
+      } else if (/\b(bo cat|hien day du|reset slice|full plant|100%)\b/.test(norm)) {
+        slicePct = 100;
+        var slEl2 = document.getElementById("wt3dsSlice");
+        var slValEl2 = document.getElementById("wt3dsSliceVal");
+        if (slEl2) slEl2.value = "100";
+        if (slValEl2) slValEl2.textContent = "100%";
+        updateClipping();
+        actions.push(vi ? "mở lại 100% mô hình" : "restored 100% full model");
+      }
+
+      // 9. Focus & Zoom Specific Tank ("soi bể lắng", "focus TK-07", "zoom UASB")
+      var wantsFocus = /\b(soi|zoom|phong to|tap trung|xem gan|focus|inspect|tk[-\s]?\d+)\b/.test(norm);
+      if (wantsFocus) {
+        var targetMeta = findTankForQuery(norm);
+        if (targetMeta) {
+          pinnedTankId = targetMeta.id;
+          autoFocusTankId = null;
+          applyFocusedTank(targetMeta, true);
+          flyToTank(targetMeta);
+          var tName = localizeTankName(targetMeta.tk);
+          actions.push(vi
+            ? ("soi cận cảnh " + targetMeta.tk.code + " · " + tName + " (" + targetMeta.tw.toFixed(1) + "×" + targetMeta.th.toFixed(1) + "×" + targetMeta.D.toFixed(1) + "m)")
+            : ("focused " + targetMeta.tk.code + " · " + tName + " (" + targetMeta.tw.toFixed(1) + "×" + targetMeta.th.toFixed(1) + "×" + targetMeta.D.toFixed(1) + "m)"));
+        }
+      }
+
+      // 10. Camera Presets & Auto-Spin
+      if (!wantsFocus) {
+        if (/\b(di dao|eye level|walk|mat dat)\b/.test(norm)) {
+          flyToView("walk");
+          actions.push(vi ? "góc nhìn đi dạo ngang mắt" : "eye-level walkthrough camera");
+        } else if (/\b(mat bang|tu tren|top view|plan view)\b/.test(norm)) {
+          flyToView("top");
+          actions.push(vi ? "góc nhìn mặt bằng từ trên" : "top-down plan view");
+        } else if (/\b(mat cat|side view)\b/.test(norm)) {
+          flyToView("side");
+          actions.push(vi ? "góc nhìn mặt cắt đứng" : "side section view");
+        } else if (/\b(toan canh|goc 3d|overview|reset camera|iso)\b/.test(norm)) {
+          flyToView("iso");
+          actions.push(vi ? "góc nhìn tổng thể 3D" : "3D isometric overview");
+        }
+      }
+      if (/\b(tu xoay|xoay tron|spin|rotate|orbit)\b/.test(norm)) {
+        var stopSpin = /\b(dung|tat|ngung|stop|off)\b/.test(norm);
+        autoSpin = !stopSpin;
+        var spB = document.getElementById("wt3dsSpin");
+        if (spB) spB.classList.toggle("active", autoSpin);
+        actions.push(autoSpin ? (vi ? "bật tự xoay 360°" : "enabled 360° orbit") : (vi ? "dừng xoay" : "stopped orbit"));
+      }
+
+      // 11. Auto-Fix & Peer-Review Audit
+      var snap = api && typeof api.getSnapshot === "function" ? api.getSnapshot() : null;
+      var wantsFix = /\b(tu khac phuc|sua loi|auto fix|khac phuc)\b/.test(norm);
+      var wantsAudit = /\b(tham tra|kiem tra|bay ky thuat|loi gi|audit|review|danh gia|co dat khong)\b/.test(norm);
+      if (wantsFix && snap && snap.aud && Array.isArray(snap.aud.issues) && api && typeof api.applyFix === "function") {
+        var fixItem = null;
+        for (var fi = 0; fi < snap.aud.issues.length; fi++) {
+          if (snap.aud.issues[fi].fixId) { fixItem = snap.aud.issues[fi]; break; }
+        }
+        if (fixItem) {
+          api.applyFix(fixItem.fixId);
+          snap = api.getSnapshot();
+          actions.push(vi ? ("đã tự khắc phục: " + fixItem.title) : ("auto-fixed: " + fixItem.title));
+        } else {
+          actions.push(vi ? "trạm hiện không còn lỗi tự động sửa nào" : "no remaining auto-fixable issues");
+        }
+      }
+
+      updateHoloTelemetry();
+
+      // Build crisp JARVIS engineering confirmation & proactive trap check
+      if (actions.length > 0 || wantsAudit) {
+        snap = api && typeof api.getSnapshot === "function" ? api.getSnapshot() : snap;
+        var auditNote = "";
+        var plainSpoken = "";
+        if (snap && snap.aud) {
+          var score = snap.aud.score;
+          var topIssues = (snap.aud.issues || []).filter(function (x) { return x.sev === "err" || x.sev === "warn"; }).slice(0, 2);
+          if (wantsAudit) {
+            var issueDesc = topIssues.length
+              ? topIssues.map(function (x) { return "• " + x.title; }).join(" ")
+              : (vi ? "Không phát hiện lỗi nghiêm trọng, đạt chuẩn xả thải & bố trí." : "No critical defects detected — effluent and layout compliant.");
+            auditNote = (vi
+              ? ("<br/>🛡️ <b>Thẩm tra " + score + "/100</b> (COD " + snap.eng.effCod + " · NH₄ " + snap.eng.effNh4 + " mg/L): " + issueDesc)
+              : ("<br/>🛡️ <b>Audit " + score + "/100</b> (COD " + snap.eng.effCod + " · NH₄ " + snap.eng.effNh4 + " mg/L): " + issueDesc));
+          } else if (topIssues.length) {
+            auditNote = (vi
+              ? ("<br/>⚠️ <b>Lưu ý bẫy:</b> " + topIssues[0].title + " (Điểm thẩm tra " + score + "/100)")
+              : ("<br/>⚠️ <b>Alert:</b> " + topIssues[0].title + " (Audit " + score + "/100)"));
+          } else {
+            auditNote = vi
+              ? (" · ✅ Thẩm tra <b>" + score + "/100</b> (COD " + snap.eng.effCod + ", NH₄ " + snap.eng.effNh4 + " mg/L)")
+              : (" · ✅ Audit <b>" + score + "/100</b> (COD " + snap.eng.effCod + ", NH₄ " + snap.eng.effNh4 + " mg/L)");
+          }
+        }
+        var lead = actions.length
+          ? (vi ? ("<b>⚡ J.A.R.V.I.S:</b> Đã thực thi " + actions.join(", ") + ".") : ("<b>⚡ J.A.R.V.I.S:</b> Executed " + actions.join(", ") + "."))
+          : (vi ? ("<b>⚡ J.A.R.V.I.S:</b> Báo cáo thẩm tra trạm " + (snap ? snap.state.flow_m3d + " m³/ngày" : "") + ":") : ("<b>⚡ J.A.R.V.I.S:</b> Plant audit report:"));
+        var fullHtml = lead + auditNote;
+        plainSpoken = fullHtml.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+        showJarvisReply(fullHtml, ttsEnabled);
+        speakJarvis(plainSpoken);
+        if (renderer && scene && camera) renderer.render(scene, camera);
+        return { actions: actions, reply: plainSpoken, snap: snap };
+      }
+
+      // 12. Open-ended Engineering Q&A -> Route to WaterTech AI Worker with live 3D plant context!
+      var thinking = vi
+        ? ("<b>⚡ J.A.R.V.I.S:</b> Đang phân tích câu hỏi <i>\"" + text.replace(/</g, "&lt;") + "\"</i> theo thông số trạm 3D hiện tại…")
+        : ("<b>⚡ J.A.R.V.I.S:</b> Analyzing <i>\"" + text.replace(/</g, "&lt;") + "\"</i> against live 3D plant telemetry…");
+      showJarvisReply(thinking, true);
+
+      if (api && api.endpoint) {
+        var ctxStr = snap && snap.state && snap.eng
+          ? ("Plant Q=" + snap.state.flow_m3d + " m3/d, Bio=" + snap.state.bio_mode + ", Layout=" + snap.state.layout_mode + "/" + (snap.state.detached_pattern || "mono") +
+             ", Stages=" + (snap.state.stages || []).join("+") + ", Eff COD=" + snap.eng.effCod + ", NH4=" + snap.eng.effNh4 + ", Audit=" + (snap.aud ? snap.aud.score : "?") + "/100.")
+          : "";
+        fetch(api.endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: "[JARVIS 3D Co-Design · reply concisely in 2-3 engineering sentences] " + ctxStr + " Question: " + text,
+            lang: getLang()
+          })
+        })
+          .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)); })
+          .then(function (data) {
+            var ans = (data && (data.reply || data.answer || data.text || data.message)) || "";
+            if (!ans) throw new Error("Empty reply");
+            var clean = String(ans).replace(/</g, "&lt;").replace(/\*\*(.*?)\*\*/g, "<b>$1</b>").replace(/\n+/g, "<br/>").slice(0, 620);
+            showJarvisReply("<b>⚡ J.A.R.V.I.S:</b> " + clean, ttsEnabled);
+            speakJarvis(String(ans).slice(0, 280));
+          })
+          .catch(function () {
+            var fb = vi
+              ? "<b>⚡ J.A.R.V.I.S (Offline):</b> Thử nói lệnh trực tiếp như <i>\"Nâng lên 3000 m³/ngày, đất vuông, soi bể lắng\"</i> hoặc <i>\"Thẩm tra lỗi trạm này\"</i>."
+              : "<b>⚡ J.A.R.V.I.S (Offline):</b> Try direct 3D commands like <i>\"Set flow 3000, square lot, focus clarifier\"</i> or <i>\"Audit plant traps\"</i>.";
+            showJarvisReply(fb, false);
+          });
+      }
+      return { actions: [], reply: thinking, snap: snap };
+    }
+
+    function toggleMic() {
+      var micBtn = document.getElementById("wt3dsMicBtn");
+      var vi = isVi();
+      if (voiceActive && speechRec) {
+        try { speechRec.stop(); } catch (_) {}
+        voiceActive = false;
+        if (micBtn) micBtn.classList.remove("mic-live");
+        return;
+      }
+      var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        showJarvisReply(
+          vi
+            ? "<b>🎙️ Micro trình duyệt chưa hỗ trợ SpeechRecognition</b> — bạn hãy gõ lệnh vào ô bên dưới hoặc bấm 1 trong 4 chip lệnh mẫu!"
+            : "<b>🎙️ Browser SpeechRecognition unavailable</b> — type any 3D command below or tap a quick command chip!",
+          false
+        );
+        var jInp = document.getElementById("wt3dsJarvisInp");
+        if (jInp) jInp.focus();
+        return;
+      }
+      try {
+        speechRec = new SR();
+        var langMap = { vi: "vi-VN", en: "en-US", es: "es-ES", ja: "ja-JP", zh: "zh-CN", ar: "ar-SA" };
+        speechRec.lang = langMap[getLang()] || "en-US";
+        speechRec.interimResults = true;
+        speechRec.maxAlternatives = 1;
+        speechRec.onstart = function () {
+          voiceActive = true;
+          if (micBtn) micBtn.classList.add("mic-live");
+          showJarvisReply(vi ? "<b>🎙️ J.A.R.V.I.S đang nghe…</b> Nói lệnh 3D ngay bây giờ!" : "<b>🎙️ J.A.R.V.I.S listening…</b> Speak your 3D command!", true);
+        };
+        speechRec.onresult = function (ev) {
+          var transcript = "";
+          var isFinal = false;
+          for (var i = ev.resultIndex; i < ev.results.length; i++) {
+            transcript += ev.results[i][0].transcript;
+            if (ev.results[i].isFinal) isFinal = true;
+          }
+          var jInp = document.getElementById("wt3dsJarvisInp");
+          if (jInp) jInp.value = transcript;
+          if (isFinal && transcript.trim()) {
+            executeJarvisCommand(transcript.trim());
+            if (jInp) jInp.value = "";
+          }
+        };
+        speechRec.onerror = function (ev) {
+          voiceActive = false;
+          if (micBtn) micBtn.classList.remove("mic-live");
+          showJarvisReply(
+            vi
+              ? ("<b>🎙️ Không thu được giọng nói (" + (ev.error || "mic") + ")</b> — hãy cấp quyền Micro hoặc gõ lệnh vào ô bên dưới.")
+              : ("<b>🎙️ Voice capture paused (" + (ev.error || "mic") + ")</b> — allow microphone or type command below."),
+            false
+          );
+        };
+        speechRec.onend = function () {
+          voiceActive = false;
+          if (micBtn) micBtn.classList.remove("mic-live");
+        };
+        speechRec.start();
+      } catch (err) {
+        voiceActive = false;
+        if (micBtn) micBtn.classList.remove("mic-live");
+        showToast("⚠️ Mic: " + String(err));
+      }
+    }
+
+    /* ── 100% Offline Zero-CDN Front-Camera Air-Gesture Orbit/Tilt/Zoom Controller ── */
+    function stopHandControl() {
+      handActive = false;
+      if (handTimer) { clearInterval(handTimer); handTimer = 0; }
+      if (handStream) {
+        try { handStream.getTracks().forEach(function (t) { t.stop(); }); } catch (_) {}
+        handStream = null;
+      }
+      handVideo = null;
+      handPrevFrame = null;
+      handLastPt = null;
+      handLastArea = 0;
+      var hb = document.getElementById("wt3dsHandBtn");
+      if (hb) hb.classList.remove("active");
+      syncHoloHudVisibility();
+    }
+
+    function toggleHandControl() {
+      if (handActive) {
+        stopHandControl();
+        showToast(isVi() ? "🖐️ Đã tắt điều khiển cử chỉ tay" : "🖐️ Air-gesture control stopped");
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast(isVi() ? "📷 Thiết bị chưa hỗ trợ Camera trước (hãy xoay 3D bằng cảm ứng/chuột)" : "📷 Front camera unavailable — use touch/mouse to orbit");
+        return;
+      }
+      var hb = document.getElementById("wt3dsHandBtn");
+      navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 160 }, height: { ideal: 120 } }, audio: false })
+        .then(function (stream) {
+          if (disposed) {
+            stream.getTracks().forEach(function (t) { t.stop(); });
+            return;
+          }
+          handStream = stream;
+          handActive = true;
+          if (hb) hb.classList.add("active");
+          syncHoloHudVisibility();
+
+          handVideo = document.createElement("video");
+          handVideo.muted = true;
+          handVideo.playsInline = true;
+          handVideo.srcObject = stream;
+          handVideo.play().catch(function () {});
+
+          var trackW = 40, trackH = 30;
+          var off = document.createElement("canvas");
+          off.width = trackW; off.height = trackH;
+          var octx = off.getContext("2d", { willReadFrequently: true });
+          var pip = holoHud.querySelector("#wt-holo-cam-canvas");
+          var pctx = pip ? pip.getContext("2d") : null;
+          var lbl = holoHud.querySelector("#wt-holo-cam-lbl");
+
+          showToast(isVi() ? "🖐️ Vẫy tay trái/phải để xoay 360°, lên/xuống để nghiêng góc 3D!" : "🖐️ Wave hand left/right to orbit 360°, up/down to tilt!");
+
+          handTimer = setInterval(function () {
+            if (!handActive || !handVideo || handVideo.readyState < 2 || !octx) return;
+            octx.save();
+            octx.translate(trackW, 0);
+            octx.scale(-1, 1);
+            octx.drawImage(handVideo, 0, 0, trackW, trackH);
+            octx.restore();
+
+            var img = octx.getImageData(0, 0, trackW, trackH).data;
+            var cur = new Uint8Array(trackW * trackH);
+            var sumX = 0, sumY = 0, cnt = 0;
+            for (var p = 0; p < cur.length; p++) {
+              var luma = (img[p * 4] * 3 + img[p * 4 + 1] * 6 + img[p * 4 + 2]) / 10;
+              cur[p] = luma;
+              if (handPrevFrame && Math.abs(luma - handPrevFrame[p]) > 28) {
+                sumX += (p % trackW);
+                sumY += ((p / trackW) | 0);
+                cnt++;
+              }
+            }
+            handPrevFrame = cur;
+
+            // Render Stark cyan-tinted mirrored PIP + motion crosshair
+            if (pctx && pip) {
+              pctx.save();
+              pctx.translate(pip.width, 0);
+              pctx.scale(-1, 1);
+              pctx.drawImage(handVideo, 0, 0, pip.width, pip.height);
+              pctx.restore();
+              pctx.fillStyle = "rgba(6, 56, 88, 0.48)";
+              pctx.fillRect(0, 0, pip.width, pip.height);
+            }
+
+            if (cnt >= 14 && cnt <= 780) {
+              var nx = (sumX / cnt) / trackW;
+              var ny = (sumY / cnt) / trackH;
+              if (pctx && pip) {
+                var px = nx * pip.width, py = ny * pip.height;
+                pctx.strokeStyle = "#22d3ee";
+                pctx.lineWidth = 1.5;
+                pctx.beginPath();
+                pctx.arc(px, py, 9, 0, Math.PI * 2);
+                pctx.moveTo(px - 14, py); pctx.lineTo(px + 14, py);
+                pctx.moveTo(px, py - 14); pctx.lineTo(px, py + 14);
+                pctx.stroke();
+              }
+              if (handLastPt && camera && controls && THREE) {
+                var dx = nx - handLastPt.x;
+                var dy = ny - handLastPt.y;
+                if (Math.abs(dx) > 0.014 || Math.abs(dy) > 0.014) {
+                  camGoal = null;
+                  autoSpin = false;
+                  var offV = camera.position.clone().sub(controls.target);
+                  var sph = new THREE.Spherical().setFromVector3(offV);
+                  sph.theta -= dx * 2.9;
+                  sph.phi = Math.max(0.18, Math.min(Math.PI * 0.47, sph.phi - dy * 1.7));
+                  if (handLastArea > 0 && Math.abs(cnt - handLastArea) > 95) {
+                    var zFactor = cnt > handLastArea ? 0.965 : 1.035;
+                    sph.radius = Math.max(6, Math.min(220, sph.radius * zFactor));
+                  }
+                  offV.setFromSpherical(sph);
+                  camera.position.copy(controls.target).add(offV);
+                  controls.update();
+                  if (lbl) {
+                    lbl.textContent = Math.abs(dx) >= Math.abs(dy)
+                      ? (dx > 0 ? "✋ ORBIT →" : "✋ ORBIT ←")
+                      : (dy > 0 ? "✋ TILT ↓" : "✋ TILT ↑");
+                  }
+                }
+              }
+              handLastPt = { x: nx, y: ny };
+              handLastArea = cnt;
+            } else {
+              handLastPt = null;
+              if (lbl) lbl.textContent = "✋ WAVE HAND";
+            }
+          }, 55);
+        })
+        .catch(function () {
+          stopHandControl();
+          showToast(isVi() ? "📷 Cần cấp quyền Camera trước để dùng cử chỉ tay" : "📷 Camera permission required for air gestures");
+        });
     }
 
     function onTapCanvas(ev) {
@@ -3575,10 +4838,12 @@
         landGroup = new THREE.Group();
         overallDimGroup = new THREE.Group();
         focusDimGroup = new THREE.Group();
+        holoFxGroup = new THREE.Group();
         scene.add(rootGroup);
         scene.add(landGroup);
         scene.add(overallDimGroup);
         scene.add(focusDimGroup);
+        scene.add(holoFxGroup);
 
         selectBox = new THREE.LineSegments(
           new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 1, 1)),
@@ -3633,6 +4898,11 @@
             flyToView(activeCamPreset);
           },
           openDrawer: openDrawer,
+          setHoloMode: function (on, openDr) { setHoloMode(Boolean(on), Boolean(openDr)); },
+          runJarvisCommand: executeJarvisCommand,
+          getHoloState: function () {
+            return { holoMode: holoMode, voiceActive: voiceActive, handActive: handActive, ttsEnabled: ttsEnabled };
+          },
           getLayerVis: function () { return Object.assign({}, layerVis); },
           setLayerVis: function (next) {
             if (!next) return;
@@ -3735,10 +5005,15 @@
             var savedTgt = controls.target.clone();
             var savedBg = scene.background ? scene.background.clone() : null;
             var savedDimMode = dimMode;
+            var savedHolo = holoMode;
             var savedSelectVis = selectBox ? selectBox.visible : false;
             var savedFocusVis = focusDimGroup ? focusDimGroup.visible : false;
 
             try {
+              if (holoMode) {
+                holoMode = false;
+                rebuildPlant(false);
+              }
               if (visOverride) {
                 Object.keys(layerVis).forEach(function (k) {
                   layerVis[k] = Boolean(visOverride[k]);
@@ -3766,11 +5041,15 @@
               renderer.render(scene, camera);
               return renderer.domElement.toDataURL("image/jpeg", 0.90);
             } finally {
+              if (savedHolo) {
+                holoMode = true;
+                rebuildPlant(false);
+              }
               layerVis = savedVis;
               dimMode = savedDimMode;
               camera.position.copy(savedPos);
               controls.target.copy(savedTgt);
-              if (savedBg) scene.background = savedBg;
+              if (savedBg && !savedHolo) scene.background = savedBg;
               if (selectBox) selectBox.visible = savedSelectVis;
               if (focusDimGroup) focusDimGroup.visible = savedFocusVis;
               applyLayerVisibility();
@@ -3786,13 +5065,15 @@
             var savedBg = scene.background ? scene.background.clone() : null;
             var savedDimMode = dimMode;
             var savedIsLight = isLight;
+            var savedHolo = holoMode;
             var savedSelectVis = selectBox ? selectBox.visible : false;
             var savedFocusVis = focusDimGroup ? focusDimGroup.visible : false;
             var out = {};
 
             try {
               // Temporarily switch entire 3D scene to pure-white architectural print palette (crisp dark-navy edges + white sprites!)
-              if (!isLight) {
+              if (!isLight || holoMode) {
+                holoMode = false;
                 isLight = true;
                 rebuildPlant(false);
               }
@@ -3825,15 +5106,16 @@
               });
               return out;
             } finally {
-              if (isLight !== savedIsLight) {
+              if (isLight !== savedIsLight || holoMode !== savedHolo) {
                 isLight = savedIsLight;
+                holoMode = savedHolo;
                 rebuildPlant(false);
               }
               layerVis = savedVis;
               dimMode = savedDimMode;
               camera.position.copy(savedPos);
               controls.target.copy(savedTgt);
-              if (savedBg) scene.background = savedBg;
+              if (savedBg && !savedHolo) scene.background = savedBg;
               if (selectBox) selectBox.visible = savedSelectVis;
               if (focusDimGroup) focusDimGroup.visible = savedFocusVis;
               applyLayerVisibility();
@@ -3853,9 +5135,14 @@
               focusDimChildren: focusDimGroup ? focusDimGroup.children.length : 0,
               pinnedTankId: pinnedTankId,
               autoFocusTankId: autoFocusTankId,
+              holoMode: holoMode,
+              slicePct: slicePct,
               tankCodes: built && built.tankMetas ? built.tankMetas.map(function (m) { return m.tk.code; }) : []
             };
           },
+          setHoloMode: function (on, openDr) { setHoloMode(Boolean(on), Boolean(openDr)); return holoMode; },
+          runJarvisCommand: function (cmd) { return executeJarvisCommand(cmd); },
+          getHoloState: function () { return { holoMode: holoMode, voiceActive: voiceActive, handActive: handActive, slicePct: slicePct }; },
           focusTankByCode: function (code, zoomIn) {
             if (!built || !built.tankMetas) return false;
             var hit = null;
@@ -3932,6 +5219,24 @@
               var tgtY = roofLifted ? 3.5 : 0;
               built.roofGroup.position.y += (tgtY - built.roofGroup.position.y) * Math.min(1, dt * 7);
             }
+            if (holoMode) {
+              if (holoRingOuter) holoRingOuter.rotation.y += dt * 0.14;
+              if (holoRingInner) holoRingInner.rotation.y -= dt * 0.22;
+              if (holoScanPlane) {
+                var midY = (-built.D + 3.8) * 0.5;
+                var ampY = (built.D + 3.8) * 0.5;
+                holoScanPlane.position.y = midY + Math.sin(now * 0.0011) * ampY;
+              }
+              if (holoMotes && holoMotes.geometry && holoMotes.geometry.attributes.position) {
+                var posAttr = holoMotes.geometry.attributes.position;
+                var arr = posAttr.array;
+                for (var mi = 1; mi < arr.length; mi += 3) {
+                  arr[mi] += dt * 0.65;
+                  if (arr[mi] > 5.8) arr[mi] = -built.D;
+                }
+                posAttr.needsUpdate = true;
+              }
+            }
           }
 
           if (camGoal) {
@@ -3985,7 +5290,9 @@
         bgHex = newBg || bgHex;
         isLight = Boolean(newIsLight);
         if (scene && THREE) {
-          try { scene.background.set(bgHex); } catch (_) {}
+          if (!holoMode) {
+            try { scene.background.set(bgHex); } catch (_) {}
+          }
           rebuildPlant(false);
         }
       },
@@ -3994,11 +5301,15 @@
       dispose: function () {
         disposed = true;
         window.removeEventListener("watertech:langchange", onLangChange);
+        stopHandControl();
+        if (speechRec) { try { speechRec.stop(); } catch (_) {} speechRec = null; }
+        try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {}
         if (rafId) cancelAnimationFrame(rafId);
         if (ro) ro.disconnect();
         disposeGroup(overallDimGroup);
         disposeGroup(focusDimGroup);
         disposeGroup(landGroup);
+        disposeGroup(holoFxGroup);
         if (controls) controls.dispose();
         if (renderer) renderer.dispose();
         if (studioBar) studioBar.classList.remove("active");
