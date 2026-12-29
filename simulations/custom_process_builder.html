@@ -64,7 +64,7 @@
   .canvas-top-tools {
     flex: 0 0 auto;
     display: flex; align-items: center; gap: 6px;
-    padding: 6px 12px;
+    padding: 5px 10px;
     background: var(--card, #081526);
     border-bottom: 1px solid var(--border, #1a3550);
     overflow-x: auto; flex-wrap: nowrap;
@@ -73,13 +73,44 @@
     z-index: 13;
   }
   .canvas-top-tools::-webkit-scrollbar { display: none; }
+  .cv-mode-seg {
+    display: inline-flex; align-items: center; gap: 2px;
+    padding: 2px; border-radius: 9px; flex: 0 0 auto;
+    background: var(--bg-elev, #06101e);
+    border: 1px solid var(--border, #1f4062);
+  }
+  .cv-seg-btn {
+    flex: 0 0 auto; white-space: nowrap;
+    border: none; background: transparent;
+    color: var(--muted, #93c5fd);
+    border-radius: 7px; padding: 4px 9px;
+    font-size: 11px; font-weight: 800; cursor: pointer; font-family: inherit;
+    transition: background 0.14s ease, color 0.14s ease;
+  }
+  .cv-seg-btn:hover { color: var(--fg, #f8fafc); }
+  .cv-seg-btn.active {
+    background: var(--primary, #0284c7);
+    color: var(--on-primary, #fff);
+    box-shadow: 0 1px 4px rgba(2, 132, 199, 0.35);
+  }
+  .cv-bar-div {
+    width: 1px; height: 18px; flex: 0 0 auto;
+    background: var(--border, #1f4062); opacity: 0.7;
+  }
+  .cv-subgrp {
+    display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto;
+  }
+  .cv-right-actions {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin-left: auto; flex: 0 0 auto;
+  }
   .cv-pill-btn {
     flex: 0 0 auto; white-space: nowrap;
     border: 1px solid var(--border, #1f4062);
     background: var(--card2, #0a1829);
     color: var(--muted, #93c5fd);
-    border-radius: 8px; padding: 5px 10px;
-    font-size: 11px; font-weight: 800; cursor: pointer; font-family: inherit;
+    border-radius: 8px; padding: 4px 9px;
+    font-size: 10.5px; font-weight: 800; cursor: pointer; font-family: inherit;
     transition: border-color 0.14s ease, color 0.14s ease;
   }
   .cv-pill-btn:hover { border-color: var(--primary, #38bdf8); color: var(--fg, #f8fafc); }
@@ -1286,15 +1317,21 @@
     .wt-site-metrics { grid-template-columns: 1fr 1fr; }
     .wt-site-metrics .wt-site-metric:last-child { grid-column: span 2; }
   }
-  /* Desktop zero-overlap clearances for 60s Tour FAB (bottom-right of stage, never covering .wt-wiz-foot) & Chat edge tab */
+  /* Desktop zero-overlap clearances for compact 60s Tour FAB (bottom-right of stage, never covering KPIs, alerts or .wt-wiz-foot) & Chat edge tab */
   @media (min-width: 960px) {
     body #wt-tour-fab:not(.dragging):not([style*="left"]) {
-      right: calc(clamp(390px, 34vw, 468px) + 14px);
-      bottom: 10px;
-      padding: 6px 9px 6px 10px;
+      right: calc(clamp(390px, 34vw, 468px) + 12px);
+      bottom: 8px;
+      padding: 5px 8px 5px 8px;
+      gap: 6px;
     }
+    body #wt-tour-fab .wt-tf-sub { display: none !important; }
+    body #wt-tour-fab .wt-tf-main { font-size: 11px !important; }
+    body #wt-tour-fab .wt-tf-ico { width: 22px !important; height: 22px !important; font-size: 12px !important; }
+    .stage-hud,
+    .alerts-bar,
     .flag-row {
-      padding-right: 196px;
+      padding-right: 206px;
     }
     #controls .wt-wiz-top,
     #controls .wt-wiz-body,
@@ -1322,21 +1359,39 @@
 <div id="wrap">
   <div id="stageBox">
     <div class="canvas-top-tools" id="canvasTools">
-      <button class="cv-pill-btn active" type="button" data-chart="split">Dual View: HGL + Quality</button>
-      <button class="cv-pill-btn" type="button" data-chart="hgl">HGL Only</button>
-      <button class="cv-pill-btn" type="button" data-chart="profile">Limits Only</button>
-      <button class="cv-pill-btn" type="button" data-chart="cad_split">📐 CAD Plan + Section</button>
-      <button class="cv-pill-btn" type="button" data-chart="cad_plan">🗺️ CAD Plan</button>
-      <button class="cv-pill-btn" type="button" data-chart="cad_section">✂️ Section A–A</button>
-      <button class="cv-pill-btn" type="button" data-chart="cutaway_3d">🧊 3D Cutaway</button>
-      <button class="cv-pill-btn holo-quick" type="button" id="btnQuickHolo" title="J.A.R.V.I.S 3D Hologram + Voice AI">⚡ Hologram</button>
-      <button class="cv-pill-btn" type="button" id="cadRerenderBtn" style="display:none;">🔄 Re-render CAD</button>
-      <button class="cv-pill-btn" type="button" id="cadResetCamBtn" style="display:none;">↺ Wide View</button>
-      <button class="cv-pill-btn active" type="button" id="btn3dXray" style="display:none;">🧱 X-Ray Walls</button>
-      <button class="cv-pill-btn" type="button" id="btn3dRoof" style="display:none;">🏠 Lift Roof</button>
-      <button class="cv-pill-btn" type="button" id="btn3dSnap" style="display:none;">📷 Save 3D PNG</button>
-      <button class="cv-pill-btn" type="button" id="btn3dReset" style="display:none;">↺ Reset 3D</button>
-      <button class="cv-pill-btn" type="button" id="btnExpandStage" style="margin-left:auto;" title="Expand 3D/2D Viewport">⛶ Expand</button>
+      <div class="cv-mode-seg" role="tablist" aria-label="PFD / CAD / 3D">
+        <button class="cv-seg-btn active" type="button" data-view-group="pfd" id="btnGrpPfd">📊 PFD</button>
+        <button class="cv-seg-btn" type="button" data-view-group="cad" id="btnGrpCad">📐 CAD 2D</button>
+        <button class="cv-seg-btn" type="button" data-view-group="3d" id="btnGrp3d">🧊 3D Cutaway</button>
+      </div>
+      <span class="cv-bar-div" aria-hidden="true"></span>
+
+      <div class="cv-subgrp" data-subgrp="pfd">
+        <button class="cv-pill-btn active" type="button" data-chart="split" id="btnPfdSplit">Dual</button>
+        <button class="cv-pill-btn" type="button" data-chart="hgl" id="btnPfdHgl">HGL</button>
+        <button class="cv-pill-btn" type="button" data-chart="profile" id="btnPfdLim">Limits</button>
+      </div>
+
+      <div class="cv-subgrp" data-subgrp="cad" style="display:none;">
+        <button class="cv-pill-btn" type="button" data-chart="cad_split" id="btnCadSplit">📐 Plan + Section</button>
+        <button class="cv-pill-btn" type="button" data-chart="cad_plan" id="btnCadPlan">🗺️ CAD Plan</button>
+        <button class="cv-pill-btn" type="button" data-chart="cad_section" id="btnCadSec">✂️ Section A–A</button>
+        <button class="cv-pill-btn" type="button" id="cadRerenderBtn" style="display:none;" title="Re-render CAD">🔄</button>
+        <button class="cv-pill-btn" type="button" id="cadResetCamBtn" style="display:none;" title="Reset View">↺</button>
+      </div>
+
+      <div class="cv-subgrp" data-subgrp="3d" style="display:none;">
+        <button class="cv-pill-btn" type="button" data-chart="cutaway_3d" style="display:none;">🧊 3D Cutaway</button>
+        <button class="cv-pill-btn active" type="button" id="btn3dXray">🧱 X-Ray</button>
+        <button class="cv-pill-btn" type="button" id="btn3dRoof" style="display:none;">🏠 Lift Roof</button>
+        <button class="cv-pill-btn" type="button" id="btn3dSnap" title="Save 3D PNG">📷 PNG</button>
+        <button class="cv-pill-btn" type="button" id="btn3dReset" title="Reset 3D">↺</button>
+      </div>
+
+      <div class="cv-right-actions">
+        <button class="cv-pill-btn holo-quick" type="button" id="btnQuickHolo" title="J.A.R.V.I.S 3D Hologram + Voice AI">⚡ Hologram</button>
+        <button class="cv-pill-btn" type="button" id="btnExpandStage" title="Expand 3D/2D Viewport">⛶ Expand</button>
+      </div>
     </div>
 
     <div class="canvas-area">
@@ -5492,9 +5547,23 @@
   const btn3dSnap = document.getElementById("btn3dSnap");
   const btn3dReset = document.getElementById("btn3dReset");
 
+  let lastPfdMode = "split";
+  let lastCadMode = "cad_split";
+
   function syncCanvasToolButtons() {
     const inCad = isCadMode();
     const in3d = is3dMode();
+    const activeGrp = in3d ? "3d" : (inCad ? "cad" : "pfd");
+    if (!inCad && !in3d) lastPfdMode = chartMode;
+    if (inCad) lastCadMode = chartMode;
+
+    document.querySelectorAll("#canvasTools [data-view-group]").forEach((gBtn) => {
+      gBtn.classList.toggle("active", gBtn.getAttribute("data-view-group") === activeGrp);
+    });
+    document.querySelectorAll("#canvasTools [data-subgrp]").forEach((sg) => {
+      sg.style.display = sg.getAttribute("data-subgrp") === activeGrp ? "inline-flex" : "none";
+    });
+
     cadResetCamBtn.style.display = inCad ? "inline-flex" : "none";
     cadRerenderBtn.style.display = inCad ? "inline-flex" : "none";
     btn3dXray.style.display = in3d ? "inline-flex" : "none";
@@ -5504,7 +5573,29 @@
     const qh = document.getElementById("btnQuickHolo");
     if (qh) qh.style.display = in3d ? "none" : "inline-flex";
     stage3dEl.classList.toggle("active", in3d);
+
+    // Compact VI/EN labels on grouped sub-pills so every option fits on 1280px+ laptops with zero clipping
+    const vi = isVi();
+    const setLbl = (id, vTxt, eTxt) => { const el = document.getElementById(id); if (el) el.textContent = vi ? vTxt : eTxt; };
+    setLbl("btnGrp3d", "🧊 Phối cảnh 3D", "🧊 3D Cutaway");
+    setLbl("btnPfdSplit", "Song song", "Dual View");
+    setLbl("btnPfdHgl", "Trắc dọc HGL", "HGL");
+    setLbl("btnPfdLim", "Ngưỡng xả thải", "Limits");
+    setLbl("btnCadSplit", "Tổng hợp", "Plan + Sec");
+    setLbl("btnCadPlan", "Mặt bằng", "Plan");
+    setLbl("btnCadSec", "Mặt cắt A–A", "Section A–A");
+    setLbl("btn3dXray", "🧱 X-Ray", "🧱 X-Ray");
+    setLbl("btn3dRoof", "🏠 Nâng mái", "🏠 Lift Roof");
   }
+
+  document.querySelectorAll("#canvasTools [data-view-group]").forEach((gBtn) => {
+    gBtn.addEventListener("click", () => {
+      const grp = gBtn.getAttribute("data-view-group");
+      const targetMode = grp === "3d" ? "cutaway_3d" : (grp === "cad" ? lastCadMode : lastPfdMode);
+      const targetBtn = document.querySelector(`#canvasTools .cv-pill-btn[data-chart="${targetMode}"]`);
+      if (targetBtn) targetBtn.click();
+    });
+  });
 
   function ensure3dMounted() {
     if (!window.WaterTech3D) return;
@@ -5641,7 +5732,9 @@
 
   window.addEventListener("watertech:langchange", () => {
     syncUI();
+    syncCanvasToolButtons();
   });
+  syncCanvasToolButtons();
 
   // ── 5-Step Design Wizard, Live Peer-Review Assistant & Responsive Stage Controls ──
   const controlsEl = document.getElementById("controls");
@@ -7113,21 +7206,29 @@
     for (let gx = 0; gx < W; gx += 32) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
     for (let gy = 0; gy < H; gy += 32) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
 
-    // Title Banner (clamped to viewport width so never clipped on phones)
+    // Title Banner (clamped to viewport width & cleanly separated from PFD train on compact laptop heights)
     const padX = isNarrow ? 8 : 24;
+    const titleY = isNarrow ? 17 : 21;
+    const subY = isNarrow ? 31 : 37;
     ctx.fillStyle = "#eaf4fc";
-    ctx.font = isNarrow ? "800 12.5px Inter, sans-serif" : "800 15px Inter, sans-serif";
-    ctx.fillText(state.name, padX + 4, isNarrow ? 18 : 24, W - padX * 2 - 8);
+    ctx.font = isNarrow ? "800 12.5px Inter, sans-serif" : "800 14.5px Inter, sans-serif";
+    ctx.fillText(state.name, padX + 4, titleY, W - padX * 2 - 8);
     ctx.fillStyle = "#8fb1cc";
-    ctx.font = isNarrow ? "600 10px Inter, sans-serif" : "600 11.5px Inter, sans-serif";
+    ctx.font = isNarrow ? "600 10px Inter, sans-serif" : "600 11px Inter, sans-serif";
     ctx.fillText(
       `Q_avg ${state.flow_m3d.toLocaleString()} m³/d · Q_peak ${eng.QpeakH} m³/h (${state.peak_factor}×) · ${state.bio_mode} · ${eng.std.label}`,
       padX + 4,
-      isNarrow ? 33 : 42,
+      subY,
       W - padX * 2 - 8
     );
 
-    // Responsive Living PFD Layout (100% fits inside 360–390px phones AND fills wide 27" monitors)
+    // Pre-check recycle loops so we always reserve exact vertical clearance above tank boxes (0 overlap with Q_avg subtitle!)
+    const anoxUnitIdx = units.findIndex((u) => u.id === "anoxic");
+    const bioUnitIdx = units.findIndex((u) => u.id === "bio");
+    const clarUnitIdx = units.findIndex((u) => u.id === "clar");
+    const hasIrLoop = anoxUnitIdx >= 0 && bioUnitIdx > anoxUnitIdx;
+
+    // Responsive Living PFD Layout (zero overlap on 1228×610 scaled laptops, 360px phones & 27" monitors)
     const n = Math.max(1, units.length);
     const gap = isNarrow
       ? Math.max(4, Math.min(8, Math.round((W - 2 * padX) * 0.014)))
@@ -7136,10 +7237,13 @@
     const boxW = isNarrow ? Math.max(30, rawBoxW) : Math.max(76, rawBoxW);
     const totalTrainW = n * boxW + (n - 1) * gap;
     const startX = (W - totalTrainW) / 2;
-    const boxY = isNarrow ? 54 : Math.round(H * 0.14);
+    const minBoxY = hasIrLoop ? (isNarrow ? 58 : 66) : (isNarrow ? 48 : 54);
+    const boxY = Math.max(minBoxY, Math.round(H * 0.16));
+    const rasClear = isNarrow ? 22 : 26;
+    const availH = Math.max(120, H - boxY - rasClear - 8);
     const boxH = isNarrow
-      ? Math.max(82, Math.min(108, Math.round(H * 0.34)))
-      : Math.max(96, Math.min(166, Math.round(H * 0.35)));
+      ? Math.max(78, Math.min(108, Math.round(availH * 0.44)))
+      : Math.max(86, Math.min(158, Math.round(availH * 0.44)));
     const compactBox = boxW < 84;
 
     // Main Gravity / Pumped Transfer Rail
@@ -7161,11 +7265,7 @@
     });
 
     // Overhead / Under-tank Recycle Loops: IR (BIO -> ANOX) & RAS (CLAR -> ANOX/BIO)
-    const anoxUnitIdx = units.findIndex((u) => u.id === "anoxic");
-    const bioUnitIdx = units.findIndex((u) => u.id === "bio");
-    const clarUnitIdx = units.findIndex((u) => u.id === "clar");
-
-    if (anoxUnitIdx >= 0 && bioUnitIdx > anoxUnitIdx) {
+    if (hasIrLoop) {
       const xA = startX + anoxUnitIdx * (boxW + gap) + boxW * 0.5;
       const xB = startX + bioUnitIdx * (boxW + gap) + boxW * 0.45;
       const yLoop = boxY - 9;
@@ -7257,9 +7357,9 @@
       }
     });
 
-    // Lower Half Telemetry Charts (no floating caption blocking bottom — full breathing room!)
-    const chartTop = boxY + boxH + (isNarrow ? 24 : 30);
-    const chartH = H - chartTop - 10;
+    // Lower Half Telemetry Charts (cleanly below RAS 80% line with guaranteed breathing room)
+    const chartTop = boxY + boxH + (isNarrow ? 22 : 26);
+    const chartH = H - chartTop - 8;
     if (chartH > 64) {
       const innerW = W - padX * 2;
       if (chartMode === "split" && W >= 760) {
