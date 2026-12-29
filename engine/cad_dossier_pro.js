@@ -171,42 +171,85 @@
     ];
     var civilSub = civilItems.reduce(function (a, x) { return a + x.total_vnd; }, 0);
 
+    var oem = (window.WaterTechEquipCatalog && typeof window.WaterTechEquipCatalog.selectPlantEquipment === "function")
+      ? window.WaterTechEquipCatalog.selectPlantEquipment(req)
+      : null;
+
     var sc = Math.max(0.32, Math.min(8.0, Math.pow(qDay / 500, 0.62)));
     var pumpKw = Math.max(1.5, qPeakH * 12 / 367 / 0.58);
     var airM3 = Math.max(1.2, qDay * 0.0155);
     var blowerKw = Math.max(2.2, airM3 * 1.45);
     var diffQty = Math.ceil(Math.max(18, Math.min(650, qDay * 0.24)));
     var bioVol = qDay * 0.30;
-    var bioItem = bio === "MBR"
-      ? mk("2.5", "TB.MBR-04", "Module màng lọc MBR sợi rỗng PVDF 0.04 µm + bơm hút N+1 & CIP", "m2", "Flux=18 LMH -> " + Math.round(qDay * 1000 / 432) + " m2 màng", Math.max(25, qDay * 1000 / 432), 1350000, "Kèm bơm hút chân không & CIP")
-      : mk("2.5", "TB.MBBR-K3", "Giá thể vi sinh di động HDPE (MBBR, 40% V bể) + lưới chắn Inox", "m3", "40% x V_bio(" + bioVol.toFixed(0) + " m3)", Math.max(8, bioVol * 0.4), 3850000, "SSA >= 500 m2/m3, lưới khe 6mm");
     var odorM3h = Math.round(Math.max(1200, Math.min(18000, L * B * 1.8 * 6)));
     var pipeM = Math.max(45, outerP * 2.4 + innerLen * 1.8);
 
-    var meItems = [
-      mk("2.1", "TB.SCR-01", "Song chắn rác tinh Inox 304 (khe 3-5mm) & tách cát/dầu mỡ", "bộ", "Q_max=" + qPeakH.toFixed(1) + " m3/h (TK-01)", 1, 65000000 * Math.pow(sc, 0.85), "Kèm giỏ rác Inox 304"),
-      mk("2.2", "TB.BOM-DH", "Bơm nước thải chìm điều hòa (N+1: 1 chạy + 1 dự phòng)", "bơm", "2 bơm x Q=" + qPeakH.toFixed(1) + " m3/h, H=12m, ~" + pumpKw.toFixed(1) + "kW", 2, 24000000 * Math.pow(sc, 0.7), "Khớp nối nhanh Auto-coupling"),
-      mk("2.3", "TB.TK-01", "Máy thổi khí Roots / Turbo (N+1: 1 chạy + 1 dự phòng)", "máy", "2 máy x " + airM3.toFixed(1) + " m3/ph, ~" + blowerKw.toFixed(1) + "kW", 2, 58000000 * Math.pow(sc, 0.75), "Giảm thanh + van an toàn"),
-      mk("2.4", "TB.DIAKHI", "Hệ thống đĩa phân phối khí tinh EPDM D270 & ống khí thô", "đĩa", "0.24 đĩa/(m3/ng) x " + qDay.toFixed(0), diffQty, 620000, "Giàn ống nhánh Inox 304"),
-      bioItem,
-      mk("2.6", "TB.BOM-BUN", "Bơm bùn tuần hoàn (RAS/IR) & bơm xả bùn dư (WAS) N+1", "bơm", "4 bơm (2 RAS + 2 WAS)", 4, 18500000 * Math.pow(sc, 0.65), "Chịu mài mòn + van bi"),
-      mk("2.7", "TB.OC-101", "Cụm khử mùi OC-101 (Tháp than hoạt tính/Biofilter FRP + quạt + ống thu)", "hệ", "Q_khí ~ " + odorM3h + " m3/h (thu từ TK-01/02/10)", 1, 135000000 * Math.max(0.55, Math.min(4.5, Math.pow(odorM3h / 3000, 0.62))), "Vỏ FRP chống H2S/NH3"),
-      mk("2.8", "TB.CH-201", "Cụm châm Clorin (NaOCl 10%) & Hóa chất (PAC/Polymer): bồn PE + bơm N+1", "hệ", "2 bồn PE + 4 bơm định lượng + khay chống tràn", 1, 78000000 * Math.pow(sc, 0.6), "Châm vào TK-09 & bể sinh học"),
-      mk("2.9", "TB.SD-301", "Cụm máy ép bùn trục vít đa đĩa (SD-301) + bồn pha Polymer", "hệ", "Công suất ~" + Math.max(8, qDay * 0.045).toFixed(1) + " kgDS/h", 1, 185000000 * Math.pow(sc, 0.65), "Gọn, ít ồn, tự động rửa lưới"),
-      mk("2.10", "TB.ONG-BL201", "Hệ thống đường ống công nghệ (uPVC PN10, Inox 304 tuyến khí BL-201), van", "md", "2.4*P + 1.8*Vach = " + pipeM.toFixed(1) + " md", pipeM, 1150000, "Van khóa, van 1 chiều, giá đỡ")
-    ];
-    var meSub = meItems.reduce(function (a, x) { return a + x.total_vnd; }, 0);
+    var meItems, elecItems, meRef, elRef, tierLabelVi;
+    if (oem && oem.items) {
+      var oi = oem.items;
+      tierLabelVi = oem.tierMeta ? oem.tierMeta.t_vi : "Tiêu chuẩn KCN";
+      meRef = "Gói " + tierLabelVi + " · Catalog 50 Hz (tham khảo TKCS)";
+      elRef = "TCVN 9206 · " + oi.mcc_vfd.model.brand + " & " + oi.ica_instrumentation.model.brand;
+      var bioRow = oi.bio_media_mbr.sub === "MBR"
+        ? mk("2.5", "TB.MBR-04", "Module màng lọc MBR — " + oi.bio_media_mbr.model.brand + " " + oi.bio_media_mbr.model.model + " (" + oi.bio_media_mbr.model.o_vi + ")", "module", oi.bio_media_mbr.duty_str, oi.bio_media_mbr.qty, oi.bio_media_mbr.unit_price_vnd, "Kèm giàn thổi khí rửa màng & CIP")
+        : mk("2.5", "TB.MBBR-K3", "Giá thể vi sinh MBBR — " + oi.bio_media_mbr.model.brand + " " + oi.bio_media_mbr.model.model + " (" + oi.bio_media_mbr.model.o_vi + ")", "m3", oi.bio_media_mbr.duty_str, oi.bio_media_mbr.qty, oi.bio_media_mbr.unit_price_vnd, "SSA >= 500 m2/m3 + lưới Inox 6mm");
+      meItems = [
+        mk("2.1", "TB.SCR-01", "Tách rác tinh — " + oi.fine_screen.model.brand + " " + oi.fine_screen.model.model + " (" + oi.fine_screen.model.o_vi + ")", "bộ", oi.fine_screen.duty_str, oi.fine_screen.qty, oi.fine_screen.unit_price_vnd, oi.fine_screen.model.dims + "mm · " + oi.fine_screen.model.kw + "kW"),
+        mk("2.2", "TB.BOM-DH", "Bơm chìm điều hòa — " + oi.submersible_pump.model.brand + " " + oi.submersible_pump.model.model + " (" + oi.submersible_pump.model.o_vi + ")", "bơm", oi.submersible_pump.duty_str, oi.submersible_pump.qty, oi.submersible_pump.unit_price_vnd, "Khớp nối nhanh + thanh trượt Inox"),
+        mk("2.3", "TB.TK-01", "Máy thổi khí Roots — " + oi.roots_blower.model.brand + " " + oi.roots_blower.model.model + " (" + oi.roots_blower.model.o_vi + ")", "máy", oi.roots_blower.duty_str, oi.roots_blower.qty, oi.roots_blower.unit_price_vnd, "Giảm thanh hút/đẩy + van an toàn"),
+        mk("2.4", "TB.DIAKHI", "Đĩa phân phối khí tinh — " + oi.diffuser.model.brand + " " + oi.diffuser.model.model + " (" + oi.diffuser.model.o_vi + ")", "đĩa", oi.diffuser.duty_str, oi.diffuser.qty, oi.diffuser.unit_price_vnd, "Màng EPDM + giàn ống nhánh Inox"),
+        bioRow,
+        mk("2.6", "TB.KHUAY-MX", "Máy khuấy chìm Anoxic/EQ — " + oi.submersible_mixer.model.brand + " " + oi.submersible_mixer.model.model + " (" + oi.submersible_mixer.model.o_vi + ")", "máy", oi.submersible_mixer.duty_str, oi.submersible_mixer.qty, oi.submersible_mixer.unit_price_vnd, "Kèm thanh dẫn hướng & cẩu nâng"),
+        mk("2.7", "TB.BOM-BUN", "Bơm bùn RAS/WAS — " + oi.sludge_pump.model.brand + " " + oi.sludge_pump.model.model + " (" + oi.sludge_pump.model.o_vi + ")", "bơm", oi.sludge_pump.duty_str, oi.sludge_pump.qty, oi.sludge_pump.unit_price_vnd, "Cánh Vortex/Cutter chống nghẹt"),
+        mk("2.8", "TB.OC-101", "Hệ khử mùi OC-101 — " + oi.odor_control.model.brand + " " + oi.odor_control.model.model, "hệ", oi.odor_control.duty_str, 1, oi.odor_control.unit_price_vnd, "Vỏ FRP chống H2S/NH3 + quạt PP"),
+        mk("2.9", "TB.CH-201", "Cụm châm Clorin & Hóa chất — 4× " + oi.dosing_pump.model.brand + " " + oi.dosing_pump.model.model + " (" + oi.dosing_pump.model.o_vi + ")", "hệ", oi.dosing_pump.duty_str, 1, oi.dosing_pump.total_vnd, "2 bồn PE + khay chống tràn + van"),
+        mk("2.10", "TB.SD-301", "Máy ép bùn trục vít — " + oi.sludge_dewatering.model.brand + " " + oi.sludge_dewatering.model.model + " (" + oi.sludge_dewatering.model.o_vi + ")", "hệ", oi.sludge_dewatering.duty_str, oi.sludge_dewatering.qty, oi.sludge_dewatering.unit_price_vnd, oi.sludge_dewatering.model.dims + "mm + Polymer"),
+        mk("2.11", "TB.ONG-BL201", "Hệ thống đường ống công nghệ (uPVC PN10, Inox 304 tuyến khí BL-201), van", "md", "2.4*P + 1.8*Vach = " + pipeM.toFixed(1) + " md", pipeM, 1150000, "Van khóa, van 1 chiều, giá đỡ")
+      ];
 
-    var pKw = Math.max(12, blowerKw * 2 + pumpKw * 2 + 6.5);
-    var vfdQty = qDay >= 800 ? 4 : 2;
-    var cabM = Math.max(60, outerP * 2.2 + houseM2 * 1.5);
-    var elecItems = [
-      mk("3.1", "EL.MCC-401", "Tủ điện động lực & điều khiển MCC-401 + PLC S7-1200 + HMI 10\"", "tủ", "P_lđ ~ " + pKw.toFixed(1) + " kW, 3P-380V, IP54", 1, 115000000 * Math.pow(sc, 0.55), "Schneider/LS, Auto/Manual"),
-      mk("3.2", "EL.VFD-01", "Biến tần VFD tiết kiệm điện cho máy thổi khí & bơm chính", "bộ", vfdQty + " biến tần ~" + blowerKw.toFixed(1) + "kW", vfdQty, 22000000 * Math.pow(sc, 0.55), "Tiết kiệm 18-25% điện năng"),
-      mk("3.3", "EL.CAP-MANG", "Cáp động lực Cu/XLPE/PVC, cáp tín hiệu & máng cáp mạ kẽm", "md", "Tuyến máng cáp đỉnh bể = " + cabM.toFixed(1) + " md", cabM, 420000, "Ống ruột gà lõi thép chống thấm"),
-      mk("3.4", "EL.ICA-01", "Bộ cảm biến tự động hóa ICA (DO, pH, siêu âm LT, lưu lượng FT)", "bộ", "1 DO + 1 pH + 3 LT + 1 FT đầu ra", 1, 92000000 * Math.pow(sc, 0.35), "4-20mA / Modbus RTU về PLC"),
-      mk("3.5", "EL.TD-CHAYTHU", "Tiếp địa an toàn (R<=4 Ohm), chiếu sáng, lắp đặt & nuôi cấy vi sinh", "gói", "Chạy thử 72h & kiểm định " + (req.standard_label || "QCVN"), 1, 68000000 * Math.pow(sc, 0.65), "Hồ sơ hoàn công + O&M")
-    ];
+      blowerKw = oi.roots_blower.model.kw || blowerKw;
+      pumpKw = oi.submersible_pump.model.kw || pumpKw;
+      var pKwOem = Math.max(12, blowerKw * oi.roots_blower.qty + pumpKw * oi.submersible_pump.qty + oi.sludge_pump.model.kw * oi.sludge_pump.qty + 6.5);
+      var vfdQtyOem = oi.mcc_vfd.vfd_qty || (qDay >= 800 ? 4 : 2);
+      var cabMOem = Math.max(60, outerP * 2.2 + houseM2 * 1.5);
+      elecItems = [
+        mk("3.1", "EL.MCC-401", "Tủ điện MCC-401 + PLC/HMI — " + oi.mcc_vfd.model.brand + " " + oi.mcc_vfd.model.model, "tủ", "P_lđ ~ " + pKwOem.toFixed(1) + " kW, 3P-380V, IP54", 1, oi.mcc_vfd.unit_price_vnd, oi.mcc_vfd.model.o_vi + " · Auto/Manual"),
+        mk("3.2", "EL.VFD-01", "Biến tần VFD — " + oi.mcc_vfd.model.brand + " (cho BL-201 & bơm chính)", "bộ", vfdQtyOem + " biến tần ~" + blowerKw.toFixed(1) + "kW", vfdQtyOem, oi.mcc_vfd.vfd_unit_price, "Tiết kiệm 18-25% điện năng"),
+        mk("3.3", "EL.CAP-MANG", "Cáp động lực Cu/XLPE/PVC, cáp tín hiệu & máng cáp mạ kẽm", "md", "Tuyến máng cáp đỉnh bể = " + cabMOem.toFixed(1) + " md", cabMOem, 420000, "Ống ruột gà lõi thép chống thấm"),
+        mk("3.4", "EL.ICA-01", "Cảm biến đo lường ICA — " + oi.ica_instrumentation.model.brand + " " + oi.ica_instrumentation.model.model, "bộ", oi.ica_instrumentation.duty_str, 1, oi.ica_instrumentation.unit_price_vnd, oi.ica_instrumentation.model.o_vi + " · 4-20mA/Modbus"),
+        mk("3.5", "EL.TD-CHAYTHU", "Tiếp địa an toàn (R<=4 Ohm), chiếu sáng, lắp đặt & nuôi cấy vi sinh", "gói", "Chạy thử 72h & kiểm định " + (req.standard_label || "QCVN"), 1, 68000000 * Math.pow(sc, 0.65), "Hồ sơ hoàn công + O&M")
+      ];
+    } else {
+      tierLabelVi = "Tiêu chuẩn KCN";
+      meRef = "Dự phòng N+1 · Gồm OC-101 Khử mùi & CH-201 Châm Clorin";
+      elRef = "TCVN 9206 · PLC/HMI + VFD + Cảm biến DO/pH/LT/FT";
+      var bioItem = bio === "MBR"
+        ? mk("2.5", "TB.MBR-04", "Module màng lọc MBR sợi rỗng PVDF 0.04 µm + bơm hút N+1 & CIP", "m2", "Flux=18 LMH -> " + Math.round(qDay * 1000 / 432) + " m2 màng", Math.max(25, qDay * 1000 / 432), 1350000, "Kèm bơm hút chân không & CIP")
+        : mk("2.5", "TB.MBBR-K3", "Giá thể vi sinh di động HDPE (MBBR, 40% V bể) + lưới chắn Inox", "m3", "40% x V_bio(" + bioVol.toFixed(0) + " m3)", Math.max(8, bioVol * 0.4), 3850000, "SSA >= 500 m2/m3, lưới khe 6mm");
+      meItems = [
+        mk("2.1", "TB.SCR-01", "Song chắn rác tinh Inox 304 (khe 3-5mm) & tách cát/dầu mỡ", "bộ", "Q_max=" + qPeakH.toFixed(1) + " m3/h (TK-01)", 1, 65000000 * Math.pow(sc, 0.85), "Kèm giỏ rác Inox 304"),
+        mk("2.2", "TB.BOM-DH", "Bơm nước thải chìm điều hòa (N+1: 1 chạy + 1 dự phòng)", "bơm", "2 bơm x Q=" + qPeakH.toFixed(1) + " m3/h, H=12m, ~" + pumpKw.toFixed(1) + "kW", 2, 24000000 * Math.pow(sc, 0.7), "Khớp nối nhanh Auto-coupling"),
+        mk("2.3", "TB.TK-01", "Máy thổi khí Roots / Turbo (N+1: 1 chạy + 1 dự phòng)", "máy", "2 máy x " + airM3.toFixed(1) + " m3/ph, ~" + blowerKw.toFixed(1) + "kW", 2, 58000000 * Math.pow(sc, 0.75), "Giảm thanh + van an toàn"),
+        mk("2.4", "TB.DIAKHI", "Hệ thống đĩa phân phối khí tinh EPDM D270 & ống khí thô", "đĩa", "0.24 đĩa/(m3/ng) x " + qDay.toFixed(0), diffQty, 620000, "Giàn ống nhánh Inox 304"),
+        bioItem,
+        mk("2.6", "TB.BOM-BUN", "Bơm bùn tuần hoàn (RAS/IR) & bơm xả bùn dư (WAS) N+1", "bơm", "4 bơm (2 RAS + 2 WAS)", 4, 18500000 * Math.pow(sc, 0.65), "Chịu mài mòn + van bi"),
+        mk("2.7", "TB.OC-101", "Cụm khử mùi OC-101 (Tháp than hoạt tính/Biofilter FRP + quạt + ống thu)", "hệ", "Q_khí ~ " + odorM3h + " m3/h (thu từ TK-01/02/10)", 1, 135000000 * Math.max(0.55, Math.min(4.5, Math.pow(odorM3h / 3000, 0.62))), "Vỏ FRP chống H2S/NH3"),
+        mk("2.8", "TB.CH-201", "Cụm châm Clorin (NaOCl 10%) & Hóa chất (PAC/Polymer): bồn PE + bơm N+1", "hệ", "2 bồn PE + 4 bơm định lượng + khay chống tràn", 1, 78000000 * Math.pow(sc, 0.6), "Châm vào TK-09 & bể sinh học"),
+        mk("2.9", "TB.SD-301", "Cụm máy ép bùn trục vít đa đĩa (SD-301) + bồn pha Polymer", "hệ", "Công suất ~" + Math.max(8, qDay * 0.045).toFixed(1) + " kgDS/h", 1, 185000000 * Math.pow(sc, 0.65), "Gọn, ít ồn, tự động rửa lưới"),
+        mk("2.10", "TB.ONG-BL201", "Hệ thống đường ống công nghệ (uPVC PN10, Inox 304 tuyến khí BL-201), van", "md", "2.4*P + 1.8*Vach = " + pipeM.toFixed(1) + " md", pipeM, 1150000, "Van khóa, van 1 chiều, giá đỡ")
+      ];
+      var pKw = Math.max(12, blowerKw * 2 + pumpKw * 2 + 6.5);
+      var vfdQty = qDay >= 800 ? 4 : 2;
+      var cabM = Math.max(60, outerP * 2.2 + houseM2 * 1.5);
+      elecItems = [
+        mk("3.1", "EL.MCC-401", "Tủ điện động lực & điều khiển MCC-401 + PLC S7-1200 + HMI 10\"", "tủ", "P_lđ ~ " + pKw.toFixed(1) + " kW, 3P-380V, IP54", 1, 115000000 * Math.pow(sc, 0.55), "Schneider/LS, Auto/Manual"),
+        mk("3.2", "EL.VFD-01", "Biến tần VFD tiết kiệm điện cho máy thổi khí & bơm chính", "bộ", vfdQty + " biến tần ~" + blowerKw.toFixed(1) + "kW", vfdQty, 22000000 * Math.pow(sc, 0.55), "Tiết kiệm 18-25% điện năng"),
+        mk("3.3", "EL.CAP-MANG", "Cáp động lực Cu/XLPE/PVC, cáp tín hiệu & máng cáp mạ kẽm", "md", "Tuyến máng cáp đỉnh bể = " + cabM.toFixed(1) + " md", cabM, 420000, "Ống ruột gà lõi thép chống thấm"),
+        mk("3.4", "EL.ICA-01", "Bộ cảm biến tự động hóa ICA (DO, pH, siêu âm LT, lưu lượng FT)", "bộ", "1 DO + 1 pH + 3 LT + 1 FT đầu ra", 1, 92000000 * Math.pow(sc, 0.35), "4-20mA / Modbus RTU về PLC"),
+        mk("3.5", "EL.TD-CHAYTHU", "Tiếp địa an toàn (R<=4 Ohm), chiếu sáng, lắp đặt & nuôi cấy vi sinh", "gói", "Chạy thử 72h & kiểm định " + (req.standard_label || "QCVN"), 1, 68000000 * Math.pow(sc, 0.65), "Hồ sơ hoàn công + O&M")
+      ];
+    }
+    var meSub = meItems.reduce(function (a, x) { return a + x.total_vnd; }, 0);
     var elecSub = elecItems.reduce(function (a, x) { return a + x.total_vnd; }, 0);
 
     var gXdPre = civilSub, gXdVat = Math.round(gXdPre * 0.08), gXd = gXdPre + gXdVat;
@@ -239,10 +282,11 @@
 
     return {
       project_name: req.project_name || "Trạm XLNT",
-      basis_summary: "Q = " + qDay.toFixed(0) + " m³/ngày · " + bio + " · " + (req.standard_label || "QCVN") + " · Phủ bì " + L.toFixed(1) + "×" + B.toFixed(1) + "×" + D.toFixed(1) + "m (t=" + t.toFixed(2) + "m)",
+      basis_summary: "Q = " + qDay.toFixed(0) + " m³/ngày · " + bio + " · " + (req.standard_label || "QCVN") + " · Gói TB: " + tierLabelVi,
+      oem: oem,
       civil: { id: "XD", title: "HỆ 1: XÂY DỰNG & KẾT CẤU BỂ BTCT", standard_ref: "Định mức TT 12/2021/TT-BXD · BTCT Chống thấm B8 M300", items: civilItems, subtotal_vnd: civilSub },
-      me: { id: "CD", title: "HỆ 2: CÔNG NGHỆ, CƠ ĐIỆN, ĐƯỜNG ỐNG & PHỤ TRỢ (KHỬ MÙI + CLORIN)", standard_ref: "Dự phòng N+1 · Gồm OC-101 Khử mùi & CH-201 Châm Clorin", items: meItems, subtotal_vnd: meSub },
-      elec: { id: "EL", title: "HỆ 3: ĐIỆN ĐỘNG LỰC, TỦ MCC & TỰ ĐỘNG HÓA (SCADA/ICA)", standard_ref: "TCVN 9206 · PLC/HMI + VFD + Cảm biến DO/pH/LT/FT", items: elecItems, subtotal_vnd: elecSub },
+      me: { id: "CD", title: "HỆ 2: CÔNG NGHỆ, CƠ ĐIỆN, ĐƯỜNG ỐNG & PHỤ TRỢ (KHỬ MÙI + CLORIN)", standard_ref: meRef, items: meItems, subtotal_vnd: meSub },
+      elec: { id: "EL", title: "HỆ 3: ĐIỆN ĐỘNG LỰC, TỦ MCC & TỰ ĐỘNG HÓA (SCADA/ICA)", standard_ref: elRef, items: elecItems, subtotal_vnd: elecSub },
       master_rows: masterRows,
       g_xd_vnd: gXd, g_tb_vnd: gTb, g_qlda_vnd: gQlda, g_tv_vnd: gTv, g_k_vnd: gK, g_dp_vnd: gDp,
       total_capex_vnd: totVnd,
@@ -254,6 +298,10 @@
   }
 
   async function computeBoqData(snap) {
+    // Always use JS OEM Catalog BOQ when WaterTechEquipCatalog is loaded so 3 origin tiers & model overrides apply identically on Web + Android OTA
+    if (window.WaterTechEquipCatalog && typeof window.WaterTechEquipCatalog.selectPlantEquipment === "function") {
+      return computeBoqJsFallback(snap);
+    }
     if (window.WaterTechVault && typeof window.WaterTechVault.computeBoq === "function") {
       try {
         var r = await window.WaterTechVault.computeBoq(snap);
@@ -1431,12 +1479,19 @@
       ctx.fillStyle = "#ffffff"; ctx.font = '800 12px "Inter", system-ui, sans-serif';
       ctx.fillText("1. THÔNG SỐ CƠ SỞ THIẾT KẾ (BASIS OF DESIGN)", rx + 12, y + 15);
 
+      var oemSumStr = (boq.oem && boq.oem.items)
+        ? ((boq.oem.tierMeta ? boq.oem.tierMeta.short_vi + ": " : "") +
+            boq.oem.items.roots_blower.model.brand + " " + boq.oem.items.roots_blower.model.model + " · " +
+            boq.oem.items.submersible_pump.model.brand + " " + boq.oem.items.submersible_pump.model.model + " · " +
+            boq.oem.items.sludge_dewatering.model.brand + " " + boq.oem.items.sludge_dewatering.model.model + " · " +
+            boq.oem.items.dosing_pump.model.brand + " " + boq.oem.items.dosing_pump.model.model)
+        : "Khử mùi OC-101 · Châm Clorin CH-201 · Ép bùn SD-301 · Tủ MCC-401";
       var rows = [
         ["Công suất thiết kế (Q_avg / K_h)", snap.flow_m3d + " m³/ngày · K_h = " + snap.peak_factor + "× (" + ((snap.flow_m3d / 24) * snap.peak_factor).toFixed(1) + " m³/h)"],
         ["Công nghệ sinh học & Quy chuẩn", snap.bio_mode + " · " + snap.standard_label],
         ["Hình thức & Kích thước phủ bì", (snap.layout_mode === "detached" ? "Cụm bể rời (KCN · đường 4m + cây xanh)" : snap.underground ? "Bể ngầm toàn khối" : "Bể nổi hợp khối") + " · " + snap.plant_l + " × " + snap.plant_b + " × " + snap.plant_h + " m (t=" + snap.wall_t + "m)"],
         ["Nước thải đầu vào (COD/BOD/TSS/NH₄)", snap.influent.cod + " / " + snap.influent.bod + " / " + snap.influent.tss + " / " + snap.influent.nh4 + " mg/L (T=" + snap.influent.temp + "°C)"],
-        ["Cụm phụ trợ bắt buộc", "Khử mùi OC-101 · Châm Clorin CH-201 · Ép bùn SD-301 · Tủ MCC-401"],
+        ["Gói thiết bị chính (OEM)", oemSumStr],
         ["Tổng mức đầu tư tham khảo (TMĐT)", fmtVnd(boq.total_capex_vnd) + " VNĐ (~" + fmtNum(boq.unit_capex_mvnd_m3, 2) + " Tr/m³ · OPEX " + fmtVnd(boq.est_opex_vnd_m3) + " đ/m³)"]
       ];
       var ry = y + 36;
@@ -1637,7 +1692,13 @@
       ctx.fillStyle = "#ffffff"; ctx.font = '800 11.5px "Inter", system-ui, sans-serif';
       ctx.fillText("CHÚ THÍCH KÝ HIỆU THIẾT BỊ & TUYẾN ỐNG (LAYER 04)", rx + 10, ly + 14);
 
-      var leg = [
+      var oiMe = (boq.oem && boq.oem.items) ? boq.oem.items : null;
+      var leg = oiMe ? [
+        ["#0d9488", "OC-101 · " + oiMe.odor_control.model.brand + " " + oiMe.odor_control.model.model, "Tháp hấp phụ than hoạt tính / Biofilter FRP · " + oiMe.odor_control.duty_str + " (thu từ TK-01/02/10)"],
+        ["#65a30d", "CH-201 · 4× " + oiMe.dosing_pump.model.brand + " " + oiMe.dosing_pump.model.model + " (" + oiMe.dosing_pump.model.o_vi + ")", "Khay chống tràn + 2 bồn PE (NaOCl 10% & PAC/Polymer) + " + oiMe.dosing_pump.model.q_max + " L/h @ " + oiMe.dosing_pump.model.head_max + " bar"],
+        ["#ea580c", "BL-201 · " + oiMe.roots_blower.config + " " + oiMe.roots_blower.model.brand + " " + oiMe.roots_blower.model.model + " (" + oiMe.roots_blower.model.o_vi + ")", "Ống gió Inox 304/uPVC DN" + oiMe.roots_blower.model.dn + " · " + oiMe.roots_blower.model.kw + " kW + " + oiMe.diffuser.qty + " đĩa " + oiMe.diffuser.model.brand + " " + oiMe.diffuser.model.model],
+        ["#92400e", "SD-301 · " + oiMe.sludge_dewatering.model.brand + " " + oiMe.sludge_dewatering.model.model + " (" + oiMe.sludge_dewatering.model.o_vi + ")", "Máy ép bùn trục vít " + oiMe.sludge_dewatering.model.dims + "mm (" + oiMe.sludge_dewatering.model.kw + " kW) + bơm " + oiMe.sludge_pump.model.brand + " " + oiMe.sludge_pump.model.model]
+      ] : [
         ["#0d9488", "OC-101 · Cụm khử mùi", "Tháp hấp phụ than hoạt tính / Biofilter FRP + quạt hút + ống thu khí tím (từ TK-01/02/10)"],
         ["#65a30d", "CH-201 · Châm Clorin & Hóa chất", "Khay chống tràn + 2 bồn PE (NaOCl 10% & PAC/Polymer) + bơm định lượng N+1 vào TK-09"],
         ["#ea580c", "BL-201 · Tuyến ống khí thổi", "Ống gió chính Inox 304/uPVC từ Nhà thổi khí cấp khí cho TK-02 Điều hòa & TK-06 Sinh học"],
@@ -1702,7 +1763,13 @@
       ctx.fillStyle = "#ffffff"; ctx.font = '800 11.5px "Inter", system-ui, sans-serif';
       ctx.fillText("CẤU HÌNH ĐIỆN ĐỘNG LỰC & ĐO LƯỜNG TỰ ĐỘNG HÓA", rx + 10, ly + 14);
 
-      var elSpec = [
+      var oiEl = (boq.oem && boq.oem.items) ? boq.oem.items : null;
+      var elSpec = oiEl ? [
+        ["MCC-401 · " + oiEl.mcc_vfd.model.brand + " " + oiEl.mcc_vfd.model.model, "Nguồn 3P-380V-50Hz (" + oiEl.mcc_vfd.model.o_vi + "), luân phiên tự động bơm " + oiEl.submersible_pump.model.brand + " & thổi khí " + oiEl.roots_blower.model.brand],
+        ["VFD · " + oiEl.mcc_vfd.vfd_qty + "× Biến tần " + oiEl.mcc_vfd.model.brand + " (" + oiEl.roots_blower.model.kw + " kW)", "Điều khiển tốc độ máy thổi khí theo tín hiệu DO online -> giảm 18-25% điện năng"],
+        ["LT · Cảm biến mực nước (" + oiEl.ica_instrumentation.model.brand + ")", "Siêu âm / phao báo mức tại TK-02, TK-09, TK-10 chống chạy khô bơm chìm"],
+        ["DO / pH / FT · " + oiEl.ica_instrumentation.model.brand + " " + oiEl.ica_instrumentation.model.model, "Đầu dò DO & pH tại bể sinh học TK-06; Lưu lượng kế từ FT đầu ra TK-09 (" + oiEl.ica_instrumentation.model.o_vi + ")"]
+      ] : [
         ["MCC-401 · Tủ điện PLC/HMI", "Nguồn 3P-380V-50Hz, PLC S7-1200 + HMI 10\", luân phiên tự động bơm & thổi khí N+1"],
         ["VFD · Biến tần tiết kiệm điện", "Điều khiển tốc độ máy thổi khí theo tín hiệu DO online -> giảm 18-25% điện năng"],
         ["LT · Cảm biến mực nước", "Siêu âm / phao báo mức tại TK-02, TK-09, TK-10 chống chạy khô bơm chìm"],

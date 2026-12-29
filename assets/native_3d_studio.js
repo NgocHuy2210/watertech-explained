@@ -3586,8 +3586,27 @@
         processGroup.add(tube);
       }
 
-      // ── LAYER 04: M&E PIPING & AUXILIARY SKIDS (OC-101 Khử mùi, CH-201 Clorin, BL-201 Khí, SD-301 Ép bùn) ──
+      // ── LAYER 04: M&E PIPING & AUXILIARY SKIDS (OC-101 Khử mùi, CH-201 Clorin, BL-201 Roots Blower, P-101 Tsurumi EQ, DF-201 Diffusers, SD-301 Volute Press) ──
       var sTxt = T();
+      var oem3d = null;
+      try {
+        if (window.WaterTechEquipCatalog && typeof window.WaterTechEquipCatalog.selectPlantEquipment === "function") {
+          var qEl3d = document.getElementById("slQ");
+          var khEl3d = document.getElementById("slKh");
+          var lastE = window.__LAST_ENG__ || {};
+          oem3d = window.WaterTechEquipCatalog.selectPlantEquipment({
+            flow_m3d: Number((qEl3d && qEl3d.value) || lastE.flow_m3d || 500),
+            peak_factor: Number((khEl3d && khEl3d.value) || 1.8),
+            plant_h: D,
+            plant_l: L,
+            plant_b: B,
+            bio_mode: (lastE.bio_mode || (currentBp && currentBp.bioMode) || "MBBR"),
+            air_nm3_h: lastE.airNm3h || 0
+          });
+        }
+      } catch (_) {}
+      var oi3d = (oem3d && oem3d.items) ? oem3d.items : null;
+
       function findMeta(pred) {
         for (var mi = 0; mi < tankMetas.length; mi++) {
           if (pred(tankMetas[mi])) return tankMetas[mi];
@@ -3601,6 +3620,8 @@
       var sludgeMeta = findMeta(function (m) { return m.tk.parentId === "sludge_hold" || m.tk.code === "TK-10"; });
 
       var padMat = new THREE.MeshStandardMaterial({ color: isLight ? 0x94a3b8 : 0x334155, roughness: 0.85, clippingPlanes: planes });
+      var ssMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.25, metalness: 0.72, clippingPlanes: planes });
+      var motorDarkMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.42, metalness: 0.55, clippingPlanes: planes });
       function addPipeSegment(targetGroup, p1, p2, radius, colorHex) {
         var v1 = new THREE.Vector3(p1[0], p1[1], p1[2]);
         var v2 = new THREE.Vector3(p2[0], p2[1], p2[2]);
@@ -3663,12 +3684,13 @@
       });
       addPipeSegment(meGroup, [ocX + 0.72, 0.46, ocZ + 0.55], [ocX + 0.72, ocBaseY + 0.65, ocZ], 0.095, 0xa855f7);
       addPipeSegment(meGroup, [ocX + 0.72, ocBaseY + 0.65, ocZ], [ocX - 0.15, ocBaseY + 0.85, ocZ], 0.095, 0xa855f7);
-      var ocSp = makeDimSprite(THREE, "🌬️ " + sTxt.ocLbl, "water", isLight);
-      ocSp.scale.set(3.4, 0.66, 1);
+      var ocTitleTxt = oi3d ? ("🌬️ OC-101 · " + oi3d.odor_control.model.model) : ("🌬️ " + sTxt.ocLbl);
+      var ocSp = makeDimSprite(THREE, ocTitleTxt, "water", isLight);
+      ocSp.scale.set(3.5, 0.66, 1);
       ocSp.position.set(ocX, ocBaseY + 5.1, ocZ);
       meGroup.add(ocSp);
 
-      // 2) CH-201 · Chlorine (NaOCl) & Chemical Dosing Skid (Cụm châm Clorin & Hóa chất)
+      // 2) CH-201 · Chlorine (NaOCl) & Chemical Dosing Skid (OBL / ProMinent / Seko + 2 PE Tanks + Top Mixers)
       var chX = (isDetached && placedAuxByKind.chem)
         ? placedAuxByKind.chem.cx
         : (disinfMeta ? Math.max(-L * 0.42, Math.min(L * 0.42, disinfMeta.cx)) : (L * 0.25));
@@ -3676,52 +3698,174 @@
         ? (placedAuxByKind.chem.cz - placedAuxByKind.chem.h * 0.5 - 1.15)
         : (B * 0.5 + 1.45);
       var bund = new THREE.Mesh(
-        new THREE.BoxGeometry(2.6, 0.22, 1.5),
+        new THREE.BoxGeometry(2.8, 0.22, 1.6),
         new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.6, clippingPlanes: planes })
       );
       bund.position.set(chX, skidBaseY + 0.11, chZ);
       meGroup.add(bund);
-      // Tank 1: NaOCl 10% (bright emerald-lime PE tank)
+      // Tank 1: NaOCl 10% (bright emerald-lime PE tank) + top vertical mixer
       var clTank = new THREE.Mesh(
         new THREE.CylinderGeometry(0.44, 0.46, 1.48, 18),
         new THREE.MeshStandardMaterial({ color: 0x84cc16, roughness: 0.28, transparent: true, opacity: 0.88, clippingPlanes: planes })
       );
-      clTank.position.set(chX - 0.62, skidBaseY + 0.96, chZ);
+      clTank.position.set(chX - 0.68, skidBaseY + 0.96, chZ);
       meGroup.add(clTank);
-      // Tank 2: PAC / Polymer / NaHCO3 (amber PE tank)
+      var clMix = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.09, 0.26, 10), motorDarkMat);
+      clMix.position.set(chX - 0.68, skidBaseY + 1.82, chZ);
+      meGroup.add(clMix);
+      // Tank 2: PAC / Polymer / NaHCO3 (amber PE tank) + top vertical mixer
       var chemTank = new THREE.Mesh(
         new THREE.CylinderGeometry(0.40, 0.42, 1.34, 18),
         new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.30, transparent: true, opacity: 0.88, clippingPlanes: planes })
       );
-      chemTank.position.set(chX + 0.32, skidBaseY + 0.89, chZ);
+      chemTank.position.set(chX + 0.26, skidBaseY + 0.89, chZ);
       meGroup.add(chemTank);
-      // Dosing Metering Pumps skid (N+1)
-      var pumpBox = new THREE.Mesh(
-        new THREE.BoxGeometry(0.55, 0.48, 0.9),
-        new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.4, metalness: 0.35, clippingPlanes: planes })
-      );
-      pumpBox.position.set(chX + 1.0, skidBaseY + 0.46, chZ);
-      meGroup.add(pumpBox);
+      var chemMix = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.09, 0.26, 10), motorDarkMat);
+      chemMix.position.set(chX + 0.26, skidBaseY + 1.68, chZ);
+      meGroup.add(chemMix);
+      // Metering Dosing Pumps Shelf (4 miniature OBL/ProMinent diaphragm pump heads)
+      var pumpShelf = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.12, 1.16), ssMat);
+      pumpShelf.position.set(chX + 1.02, skidBaseY + 0.46, chZ);
+      meGroup.add(pumpShelf);
+      var doseCol = (oi3d && oi3d.dosing_pump.model.brand === "ProMinent") ? 0x0284c7 : 0xdc2626;
+      var doseMat = new THREE.MeshStandardMaterial({ color: doseCol, roughness: 0.35, metalness: 0.35, clippingPlanes: planes });
+      [-0.36, -0.12, 0.12, 0.36].forEach(function (dz) {
+        var dp = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.22, 0.16), doseMat);
+        dp.position.set(chX + 1.02, skidBaseY + 0.62, chZ + dz);
+        meGroup.add(dp);
+      });
       // Green dosing feed line from CH-201 straight into TK-09 Disinfection
       if (disinfMeta) {
-        addPipeSegment(meGroup, [chX - 0.62, skidBaseY + 0.48, chZ], [disinfMeta.cx, skidBaseY + 0.48, chZ], 0.055, 0x84cc16);
+        addPipeSegment(meGroup, [chX - 0.68, skidBaseY + 0.48, chZ], [disinfMeta.cx, skidBaseY + 0.48, chZ], 0.055, 0x84cc16);
         addPipeSegment(meGroup, [disinfMeta.cx, skidBaseY + 0.48, chZ], [disinfMeta.cx, 0.34, disinfMeta.cz], 0.055, 0x84cc16);
         addPipeSegment(meGroup, [disinfMeta.cx, 0.34, disinfMeta.cz], [disinfMeta.cx, -0.45, disinfMeta.cz], 0.055, 0x84cc16);
       }
-      var chSp = makeDimSprite(THREE, "🧪 " + sTxt.chLbl, "site_ok", isLight);
-      chSp.scale.set(3.4, 0.66, 1);
-      chSp.position.set(chX, skidBaseY + 2.25, chZ);
+      var chTitleTxt = oi3d ? ("🧪 CH-201 · 4× " + oi3d.dosing_pump.model.brand + " " + oi3d.dosing_pump.model.model) : ("🧪 " + sTxt.chLbl);
+      var chSp = makeDimSprite(THREE, chTitleTxt, "site_ok", isLight);
+      chSp.scale.set(3.8, 0.66, 1);
+      chSp.position.set(chX, skidBaseY + 2.38, chZ);
       meGroup.add(chSp);
 
-      // 3) BL-201 · Safety-Orange Air Supply Header Manifold from Blower House to Bio & EQ tanks
+      // 3) BL-201 · Parametric 3D Roots Blower Skid (N+1: Longtech / Anlet / Kaeser) + Orange Air Manifold
+      var blBrand = oi3d ? oi3d.roots_blower.model.brand : "Longtech";
+      var blColor = blBrand === "Kaeser" ? 0xeab308 : (blBrand === "Anlet" ? 0x1d4ed8 : 0x0284c7);
+      var blMat = new THREE.MeshStandardMaterial({ color: blColor, roughness: 0.32, metalness: 0.48, clippingPlanes: planes });
+      var blSkidX = (isDetached && placedAuxByKind.blower) ? (placedAuxByKind.blower.cx + placedAuxByKind.blower.w * 0.5 + 1.35) : blowerAnchor.x;
+      var blSkidZ = (isDetached && placedAuxByKind.blower) ? placedAuxByKind.blower.cz : blowerAnchor.z;
+      var blBaseY = isDetached ? skidBaseY : (currentBp.controlHouse ? 0.02 : skidBaseY);
+      var blPad = new THREE.Mesh(new THREE.BoxGeometry(2.35, 0.16, 1.85), padMat);
+      blPad.position.set(blSkidX, blBaseY + 0.08, blSkidZ);
+      meGroup.add(blPad);
+      // Two side-by-side Roots Blower assemblies (1W + 1S)
+      [-0.50, 0.50].forEach(function (bzOff) {
+        // Steel channel frame
+        var frame = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.12, 0.68), motorDarkMat);
+        frame.position.set(blSkidX, blBaseY + 0.22, blSkidZ + bzOff);
+        meGroup.add(frame);
+        // Horizontal 3-lobe Roots rotor casing
+        var rotor = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.56, 14), blMat);
+        rotor.rotation.z = Math.PI * 0.5;
+        rotor.position.set(blSkidX - 0.38, blBaseY + 0.62, blSkidZ + bzOff);
+        meGroup.add(rotor);
+        // Vertical intake filter silencer atop Roots head
+        var intake = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.46, 12), blMat);
+        intake.position.set(blSkidX - 0.38, blBaseY + 1.06, blSkidZ + bzOff);
+        meGroup.add(intake);
+        // Bottom discharge silencer drum
+        var disch = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.66, 10), ssMat);
+        disch.rotation.z = Math.PI * 0.5;
+        disch.position.set(blSkidX - 0.38, blBaseY + 0.34, blSkidZ + bzOff);
+        meGroup.add(disch);
+        // Coupled electric motor + belt guard
+        var mot = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.20, 0.52, 12), motorDarkMat);
+        mot.rotation.z = Math.PI * 0.5;
+        mot.position.set(blSkidX + 0.42, blBaseY + 0.54, blSkidZ + bzOff);
+        meGroup.add(mot);
+        var guard = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.38, 0.62), new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.45, clippingPlanes: planes }));
+        guard.position.set(blSkidX + 0.04, blBaseY + 0.56, blSkidZ + bzOff);
+        meGroup.add(guard);
+      });
+      var blTitleTxt = oi3d ? ("💨 BL-201 · " + oi3d.roots_blower.config + " " + oi3d.roots_blower.model.brand + " " + oi3d.roots_blower.model.model) : "💨 BL-201 · Roots (N+1)";
+      var blSp = makeDimSprite(THREE, blTitleTxt, "overall", isLight);
+      blSp.scale.set(4.0, 0.68, 1);
+      blSp.position.set(blSkidX, blBaseY + 2.05, blSkidZ);
+      meGroup.add(blSp);
+
+      // Orange Air Supply Header Manifold from Roots Blower Skid to EQ & Bio tanks
       var airTargets = [eqMeta, bioMeta].filter(Boolean);
       airTargets.forEach(function (tMeta) {
-        addPipeSegment(meGroup, [blowerAnchor.x, 0.30, blowerAnchor.z], [tMeta.cx, 0.30, blowerAnchor.z], 0.09, 0xf97316);
-        addPipeSegment(meGroup, [tMeta.cx, 0.30, blowerAnchor.z], [tMeta.cx, 0.30, tMeta.cz], 0.09, 0xf97316);
+        addPipeSegment(meGroup, [blSkidX, blBaseY + 0.45, blSkidZ], [blSkidX, 0.30, blSkidZ], 0.09, 0xf97316);
+        addPipeSegment(meGroup, [blSkidX, 0.30, blSkidZ], [tMeta.cx, 0.30, blSkidZ], 0.09, 0xf97316);
+        addPipeSegment(meGroup, [tMeta.cx, 0.30, blSkidZ], [tMeta.cx, 0.30, tMeta.cz], 0.09, 0xf97316);
         addPipeSegment(meGroup, [tMeta.cx, 0.30, tMeta.cz], [tMeta.cx, -D + 0.35, tMeta.cz], 0.075, 0xf97316);
       });
 
-      // 4) SD-301 · Sludge Dewatering Screw Press Skid (Cụm ép bùn cạnh TK-10 / NH-04)
+      // 3b) P-101 · Submerged Tsurumi / Grundfos / HCP Sewage Pumps + Auto-Coupling Twin SS304 Guide Rails inside TK-02 EQ
+      if (eqMeta) {
+        var eqBrand = oi3d ? oi3d.submersible_pump.model.brand : "Tsurumi";
+        var eqCol = eqBrand === "Grundfos" ? 0x1e3a8a : (eqBrand === "HCP" ? 0x334155 : 0x0369a1);
+        var eqPumpMat = new THREE.MeshStandardMaterial({ color: eqCol, roughness: 0.35, metalness: 0.55, clippingPlanes: planes });
+        var railTopY = 0.25;
+        var railBotY = -D + 0.28;
+        var railH = Math.max(1.2, railTopY - railBotY);
+        var eqSpacing = Math.min(1.1, Math.max(0.55, eqMeta.innerW * 0.22));
+        [-eqSpacing, eqSpacing].forEach(function (pxOff) {
+          var pX = eqMeta.cx + pxOff;
+          var pZ = eqMeta.cz + Math.min(0.9, eqMeta.innerH * 0.22);
+          // Cast-iron volute + vertical cylindrical submersible motor
+          var vol = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 0.26, 12), eqPumpMat);
+          vol.position.set(pX, railBotY + 0.16, pZ);
+          meGroup.add(vol);
+          var body = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.17, 0.58, 12), eqPumpMat);
+          body.position.set(pX, railBotY + 0.56, pZ);
+          meGroup.add(body);
+          // Twin stainless auto-coupling guide rails + discharge riser pipe
+          [-0.12, 0.12].forEach(function (rxOff) {
+            var rail = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, railH, 6), ssMat);
+            rail.position.set(pX + rxOff, (railTopY + railBotY) * 0.5, pZ - 0.18);
+            meGroup.add(rail);
+          });
+          var riser = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, railH * 0.92, 8), ssMat);
+          riser.position.set(pX, (railTopY + railBotY) * 0.5, pZ - 0.34);
+          meGroup.add(riser);
+        });
+        if (oi3d) {
+          var eqSp = makeDimSprite(THREE, "💧 P-101 · " + oi3d.submersible_pump.config + " " + oi3d.submersible_pump.model.brand + " " + oi3d.submersible_pump.model.model, "water", isLight);
+          eqSp.scale.set(3.8, 0.62, 1);
+          eqSp.position.set(eqMeta.cx, 0.95, eqMeta.cz + Math.min(1.0, eqMeta.innerH * 0.25));
+          meGroup.add(eqSp);
+        }
+      }
+
+      // 3c) DF-201 · Instanced SSI / Jäger Fine-Bubble EPDM Disc Diffuser Grid on Floor of TK-06 (1 single InstancedMesh draw call!)
+      if (bioMeta && bioMeta.innerW >= 2.2 && bioMeta.innerH >= 2.0) {
+        var colsDf = Math.max(3, Math.min(7, Math.floor(bioMeta.innerW / 1.35)));
+        var rowsDf = Math.max(2, Math.min(5, Math.floor(bioMeta.innerH / 1.35)));
+        var diffY = -D + 0.34;
+        var discR = (oi3d && oi3d.diffuser.model.dn >= 340) ? 0.20 : 0.16;
+        var discInst = new THREE.InstancedMesh(
+          new THREE.CylinderGeometry(discR, discR * 0.92, 0.065, 12),
+          new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.72, metalness: 0.1, clippingPlanes: planes }),
+          colsDf * rowsDf
+        );
+        var dDummy = new THREE.Object3D();
+        var dIdx = 0;
+        for (var ci = 0; ci < colsDf; ci++) {
+          var fx = bioMeta.cx - bioMeta.innerW * 0.38 + (colsDf > 1 ? (ci / (colsDf - 1)) * bioMeta.innerW * 0.76 : 0);
+          // Submerged SS304 lateral distribution branch
+          addPipeSegment(meGroup, [fx, diffY - 0.06, bioMeta.cz - bioMeta.innerH * 0.38], [fx, diffY - 0.06, bioMeta.cz + bioMeta.innerH * 0.38], 0.032, 0x94a3b8);
+          for (var ri = 0; ri < rowsDf; ri++) {
+            var fz = bioMeta.cz - bioMeta.innerH * 0.36 + (rowsDf > 1 ? (ri / (rowsDf - 1)) * bioMeta.innerH * 0.72 : 0);
+            dDummy.position.set(fx, diffY, fz);
+            dDummy.updateMatrix();
+            discInst.setMatrixAt(dIdx++, dDummy.matrix);
+          }
+        }
+        discInst.instanceMatrix.needsUpdate = true;
+        meGroup.add(discInst);
+      }
+
+      // 4) SD-301 · Upgraded Multi-Disc Screw Press Skid (AMCON Volute / HUBER Q-PRESS / DDTP + Flocculation Hopper)
       if (sludgeMeta) {
         var sdX = (isDetached && placedAuxByKind.sludge)
           ? placedAuxByKind.sludge.cx
@@ -3730,21 +3874,34 @@
           ? (placedAuxByKind.sludge.cz + placedAuxByKind.sludge.h * 0.5 + 0.95)
           : (-B * 0.5 - 1.55);
         if (!isDetached && Math.abs(sdX - ocX) < 3.4) sdX = ocX - 3.6;
-        var sdPad = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.20, 1.4), padMat);
+        var sdPad = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.20, 1.45), padMat);
         sdPad.position.set(sdX, skidBaseY + 0.10, sdZ);
         meGroup.add(sdPad);
-        var sdDrum = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.32, 0.32, 1.65, 14),
-          new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.25, metalness: 0.65, clippingPlanes: planes })
-        );
-        sdDrum.rotation.z = Math.PI * 0.47;
-        sdDrum.position.set(sdX, skidBaseY + 0.78, sdZ);
+        // SS304 chassis + filtrate drip tray
+        var sdTray = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.14, 0.92), ssMat);
+        sdTray.position.set(sdX, skidBaseY + 0.46, sdZ);
+        meGroup.add(sdTray);
+        // Rear flocculation mixing tank + vertical agitator motor
+        var sdFloc = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.88, 0.78), ssMat);
+        sdFloc.position.set(sdX - 0.76, skidBaseY + 0.88, sdZ);
+        meGroup.add(sdFloc);
+        var sdAgit = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.10, 0.28, 10), motorDarkMat);
+        sdAgit.position.set(sdX - 0.76, skidBaseY + 1.44, sdZ);
+        meGroup.add(sdAgit);
+        // Inclined multi-disc dewatering cylinder + front cake chute + drive reducer
+        var sdDrum = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.24, 1.55, 14), ssMat);
+        sdDrum.rotation.z = Math.PI * 0.44;
+        sdDrum.position.set(sdX + 0.22, skidBaseY + 0.88, sdZ);
         meGroup.add(sdDrum);
+        var sdChute = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.48, 0.58), new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.4, metalness: 0.5, clippingPlanes: planes }));
+        sdChute.position.set(sdX + 1.05, skidBaseY + 0.78, sdZ);
+        meGroup.add(sdChute);
         addPipeSegment(meGroup, [sludgeMeta.cx, -D + 0.6, sludgeMeta.cz], [sludgeMeta.cx, skidBaseY + 0.65, sludgeMeta.cz], 0.07, 0x92400e);
-        addPipeSegment(meGroup, [sludgeMeta.cx, skidBaseY + 0.65, sludgeMeta.cz], [sdX, skidBaseY + 0.65, sdZ], 0.07, 0x92400e);
-        var sdSp = makeDimSprite(THREE, "⚙️ " + sTxt.sdLbl, "detail", isLight);
-        sdSp.scale.set(2.9, 0.58, 1);
-        sdSp.position.set(sdX, skidBaseY + 1.75, sdZ);
+        addPipeSegment(meGroup, [sludgeMeta.cx, skidBaseY + 0.65, sludgeMeta.cz], [sdX - 0.76, skidBaseY + 0.85, sdZ], 0.07, 0x92400e);
+        var sdTitleTxt = oi3d ? ("⚙️ SD-301 · " + oi3d.sludge_dewatering.model.brand + " " + oi3d.sludge_dewatering.model.model) : ("⚙️ " + sTxt.sdLbl);
+        var sdSp = makeDimSprite(THREE, sdTitleTxt, "detail", isLight);
+        sdSp.scale.set(3.5, 0.60, 1);
+        sdSp.position.set(sdX, skidBaseY + 1.98, sdZ);
         meGroup.add(sdSp);
       }
 
@@ -3775,8 +3932,9 @@
         led.position.set(mccX + 0.32 + li * 0.16, skidBaseY + 1.72, mccZ + 0.32);
         elecGroup.add(led);
       });
-      var mccSp = makeDimSprite(THREE, "⚡ " + sTxt.mccLbl, "detail", isLight);
-      mccSp.scale.set(3.5, 0.66, 1);
+      var mccTitleTxt = oi3d ? ("⚡ MCC-401 · " + oi3d.mcc_vfd.model.brand) : ("⚡ " + sTxt.mccLbl);
+      var mccSp = makeDimSprite(THREE, mccTitleTxt, "detail", isLight);
+      mccSp.scale.set(3.6, 0.66, 1);
       mccSp.position.set(mccX, skidBaseY + 2.55, mccZ);
       elecGroup.add(mccSp);
 
@@ -5024,6 +5182,10 @@
         scene.add(selectBox);
 
         rebuildPlant(true);
+
+        window.addEventListener("wt:equip-changed", function () {
+          try { rebuildPlant(false); } catch (_) {}
+        });
 
         // Expose bridge for Framed Multi-Discipline PDF Dossier, BOQ Engine & 5-Step Design Wizard
         window.__wtStudioBridge = {
