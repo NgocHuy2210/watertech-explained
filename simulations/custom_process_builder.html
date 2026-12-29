@@ -449,6 +449,7 @@
     font-size: 12.5px; z-index: 18;
   }
   #controls > * { flex-shrink: 0; }
+  #controls > .wt-wiz-body { flex: 1 1 0; min-height: 0; }
   .wt-wiz-top {
     padding: 10px 13px 9px;
     background: var(--card, #091728);
@@ -1285,6 +1286,35 @@
     .wt-site-metrics { grid-template-columns: 1fr 1fr; }
     .wt-site-metrics .wt-site-metric:last-child { grid-column: span 2; }
   }
+  /* Desktop zero-overlap clearances for 60s Tour FAB (bottom-right of stage, never covering .wt-wiz-foot) & Chat edge tab */
+  @media (min-width: 960px) {
+    body #wt-tour-fab:not(.dragging):not([style*="left"]) {
+      right: calc(clamp(390px, 34vw, 468px) + 14px);
+      bottom: 10px;
+      padding: 6px 9px 6px 10px;
+    }
+    .flag-row {
+      padding-right: 196px;
+    }
+    #controls .wt-wiz-top,
+    #controls .wt-wiz-body,
+    #controls .wt-wiz-foot {
+      padding-right: 40px;
+    }
+  }
+  .cv-pill-btn.holo-quick {
+    border-color: rgba(6, 182, 212, 0.72);
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.14), rgba(2, 132, 199, 0.16));
+    color: #0891b2;
+    font-weight: 800;
+  }
+  html[data-wt-mode="dark"] .cv-pill-btn.holo-quick { color: #67e8f9; }
+  .cv-pill-btn.holo-quick.active {
+    background: linear-gradient(135deg, #06b6d4, #0284c7);
+    border-color: #67e8f9;
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(34, 211, 238, 0.45);
+  }
 </style>
   <link rel="stylesheet" href="sim_glove.css?v=3" />
 </head>
@@ -1299,6 +1329,7 @@
       <button class="cv-pill-btn" type="button" data-chart="cad_plan">🗺️ CAD Plan</button>
       <button class="cv-pill-btn" type="button" data-chart="cad_section">✂️ Section A–A</button>
       <button class="cv-pill-btn" type="button" data-chart="cutaway_3d">🧊 3D Cutaway</button>
+      <button class="cv-pill-btn holo-quick" type="button" id="btnQuickHolo" title="J.A.R.V.I.S 3D Hologram + Voice AI">⚡ Hologram</button>
       <button class="cv-pill-btn" type="button" id="cadRerenderBtn" style="display:none;">🔄 Re-render CAD</button>
       <button class="cv-pill-btn" type="button" id="cadResetCamBtn" style="display:none;">↺ Wide View</button>
       <button class="cv-pill-btn active" type="button" id="btn3dXray" style="display:none;">🧱 X-Ray Walls</button>
@@ -1757,7 +1788,7 @@
 <script src="../engine/camera.js?v=2"></script>
 <script src="../engine/blueprint_renderer.js?v=6"></script>
 <script src="../engine/plant_3d_cutaway.js?v=3"></script>
-<script src="../engine/studio_3d_pro.js?v=9" defer></script>
+<script src="../engine/studio_3d_pro.js?v=10" defer></script>
 <script src="../engine/cad_dossier_pro.js?v=5" defer></script>
 <script>
 (function () {
@@ -5389,6 +5420,8 @@
     btn3dRoof.style.display = in3d && state.underground ? "inline-flex" : "none";
     btn3dSnap.style.display = in3d ? "inline-flex" : "none";
     btn3dReset.style.display = in3d ? "inline-flex" : "none";
+    const qh = document.getElementById("btnQuickHolo");
+    if (qh) qh.style.display = in3d ? "none" : "inline-flex";
     stage3dEl.classList.toggle("active", in3d);
   }
 
@@ -5442,10 +5475,37 @@
           bpRenderer.draw();
         }
       } else {
+        const qh = document.getElementById("btnQuickHolo");
+        if (qh) qh.classList.remove("active");
         drawScene();
       }
     });
   });
+
+  const btnQuickHolo = document.getElementById("btnQuickHolo");
+  if (btnQuickHolo) {
+    btnQuickHolo.addEventListener("click", () => {
+      const b3d = document.querySelector('#canvasTools .cv-pill-btn[data-chart="cutaway_3d"]');
+      const was3d = is3dMode();
+      if (!was3d && b3d) {
+        b3d.click();
+      } else {
+        ensure3dMounted();
+      }
+      let tries = 0;
+      function tryEnableHolo() {
+        if (window.__wtStudioBridge && typeof window.__wtStudioBridge.setHoloMode === "function") {
+          const cur = window.__wtStudioBridge.getHoloState ? window.__wtStudioBridge.getHoloState().holoMode : false;
+          const next = was3d ? !cur : true;
+          window.__wtStudioBridge.setHoloMode(next, next);
+          btnQuickHolo.classList.toggle("active", next);
+          return;
+        }
+        if (++tries < 120) setTimeout(tryEnableHolo, 70);
+      }
+      tryEnableHolo();
+    });
+  }
 
   btn3dXray.addEventListener("click", () => {
     stage3dXray = !stage3dXray;

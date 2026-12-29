@@ -4179,6 +4179,8 @@
       holoMode = Boolean(on);
       var btn = document.getElementById("wt3dsHoloBtn");
       if (btn) btn.classList.toggle("active", holoMode);
+      var qh = document.getElementById("btnQuickHolo");
+      if (qh) qh.classList.toggle("active", holoMode);
       if (holoMode && openVoiceDrawer && activeDrawer !== "holo") {
         activeDrawer = "holo";
         syncDrawerVisibility();
