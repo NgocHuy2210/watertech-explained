@@ -17,7 +17,14 @@
 
   const DEFAULT_ENDPOINT =
     window.WATERTECH_CHAT_ENDPOINT || "https://api.watertechexplained.tech";
-  let netReachable = (typeof navigator === "undefined" ? true : navigator.onLine !== false);
+  function isNativeBridge() {
+    try {
+      return Boolean(window.__WT_TAURI_BRIDGE__ || (window.top && window.top.__WT_TAURI_BRIDGE__));
+    } catch (_) {
+      return Boolean(window.__WT_TAURI_BRIDGE__);
+    }
+  }
+  let netReachable = isNativeBridge() ? true : (typeof navigator === "undefined" ? true : navigator.onLine !== false);
   let netProbeInFlight = false;
   if (typeof window !== "undefined") window.__WT_NET_ONLINE__ = netReachable;
 
@@ -3167,6 +3174,9 @@
     }
 
     function isNetworkUsable() {
+      // On Android/iOS Tauri WebView over VPN/company Wi-Fi, WebView often falsely reports
+      // navigator.onLine === false even while Rust wt_api_fetch has full internet access.
+      if (isNativeBridge()) return netReachable;
       return netReachable && (typeof navigator === "undefined" || navigator.onLine !== false);
     }
 
@@ -3297,7 +3307,14 @@
         }
       }
     }
-    window.addEventListener("offline", () => setNetworkReachable(false, "offline-event"));
+    window.addEventListener("offline", () => {
+      if (isNativeBridge()) {
+        // Verify via Rust wt_api_fetch before trusting WebView's offline event (VPN false-offline guard)
+        setTimeout(() => checkNetworkNow(), 400);
+      } else {
+        setNetworkReachable(false, "offline-event");
+      }
+    });
     window.addEventListener("online", () => setTimeout(() => checkNetworkNow(), 350));
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") checkNetworkNow();
@@ -3305,9 +3322,9 @@
     setInterval(() => {
       if (document.visibilityState === "visible") checkNetworkNow();
     }, 15000);
-    setNetworkReachable(typeof navigator === "undefined" ? true : navigator.onLine !== false, "init");
-    if (typeof navigator === "undefined" || navigator.onLine !== false) {
-      setTimeout(() => checkNetworkNow(), 2200);
+    setNetworkReachable(isNativeBridge() ? true : (typeof navigator === "undefined" ? true : navigator.onLine !== false), "init");
+    if (isNativeBridge() || typeof navigator === "undefined" || navigator.onLine !== false) {
+      setTimeout(() => checkNetworkNow(), 1800);
     }
 
     function getWelcomeMarkdown(ui, lang, mode) {
@@ -6225,8 +6242,11 @@
         : q;
 
       let failReason = "";
-      const browserOnline = typeof navigator === "undefined" || navigator.onLine !== false;
-      if (DEFAULT_ENDPOINT && browserOnline) {
+      const shouldTryCloud = Boolean(
+        DEFAULT_ENDPOINT &&
+        (isNativeBridge() || Boolean(opts && opts.forceOnline) || typeof navigator === "undefined" || navigator.onLine !== false)
+      );
+      if (shouldTryCloud) {
         try {
           const payload = JSON.stringify({
             question: promptQ,

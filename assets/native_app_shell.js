@@ -1639,7 +1639,12 @@
             ? "Độ chính xác 192/192 (100%) trên 6 ngôn ngữ · tải nối tiếp 2 phần chống đứt mạng · khuyến nghị RAM ≥ 8 GB."
             : "192/192 (100%) across 6 languages · resumable 2-part download · recommended RAM ≥ 8 GB.")
           : t.aiProNotInstalled;
-        aiProMeta.textContent = (cur.ram_ok ? tierHint : t.aiProLowRam) + ramTxt + partial;
+        var apkUpgradeNote = (!hasDualTier && st.total_ram_mb >= 7200 && !isPlaySafe)
+          ? (curLang.startsWith("vi")
+            ? " · 💡 Máy đủ RAM cho Ultra 4B (2.38 GB) — cài APK v2.4.3+ để hiện nút tải 4B."
+            : " · 💡 Enough RAM for Ultra 4B (2.38 GB) — install APK v2.4.3+ to unlock 4B download.")
+          : "";
+        aiProMeta.textContent = (cur.ram_ok ? tierHint : t.aiProLowRam) + ramTxt + partial + apkUpgradeNote;
       }
     }
 

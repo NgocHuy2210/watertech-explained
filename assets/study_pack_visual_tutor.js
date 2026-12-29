@@ -627,6 +627,7 @@
         : `${buildRoleInstruction(lang)}\n\nA learner is solving a question in ${ctx.chapterTitle}:\n"${ctx.question}"\n\nSTRICT RULE: NEVER reveal the final answer letter (A/B/C/D) or final numeric result! Give ONLY a 2-step Socratic nudge: (1) the core equation or physical principle, and (2) the key unit conversion or common trap so the learner solves it themselves.`;
       const res = await askTutor(socraticPrompt, [], `${ctx.chapterTitle} — Hint`, lang, {
         referenceExplanation: ctx.question || "",
+        forceOnline: true,
       });
       if (res && res.ok) {
         out.innerHTML = `
@@ -798,6 +799,7 @@
       const refExp = [ctx.question, ctx.correctText || ctx.answer, ctx.explanation].filter(Boolean).join(" | ").slice(0, 520);
       const res = await askTutor(fullPrompt, thread.slice(-4), topicTag, lang, {
         referenceExplanation: refExp,
+        forceOnline: true,
         onStream: (partial) => {
           bubbleAi.innerHTML = `<div class="sp-tutor-badge-row"><span class="sp-tutor-badge llm">${esc(t.llmTag || "🧠 Offline AI (Qwen3)")}</span></div><div class="sp-tutor-md">${renderSimpleMarkdown(partial)}</div>`;
         },

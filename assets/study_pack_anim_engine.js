@@ -844,7 +844,7 @@
     hostEl.querySelector("[data-anim-next]").addEventListener("click", () => goScene(idx + 1));
     const retryAiBtn = hostEl.querySelector("[data-anim-retry-ai]");
     if (retryAiBtn && retryCtx) {
-      retryAiBtn.addEventListener("click", () => launchAnimation(hostEl, retryCtx));
+      retryAiBtn.addEventListener("click", () => launchAnimation(hostEl, Object.assign({}, retryCtx, { _forceOnline: true })));
     }
     hostEl.querySelector("[data-anim-replay]").addEventListener("click", () => {
       playing = true;
@@ -918,7 +918,17 @@
       return window.fetch.bind(window);
     })();
 
-    if (navigator.onLine !== false) {
+    const hasNativeBridge = (() => {
+      try {
+        return Boolean(window.__WT_TAURI_BRIDGE__ || (window.top && window.top.__WT_TAURI_BRIDGE__));
+      } catch (_) {
+        return Boolean(window.__WT_TAURI_BRIDGE__);
+      }
+    })();
+
+    // Always try API on native bridge (Android WebView VPN often falsely reports navigator.onLine=false)
+    // or when user explicitly taps Retry. Truly offline Rust calls fail in <150ms.
+    if (hasNativeBridge || (ctx && ctx._forceOnline) || navigator.onLine !== false) {
       let timerId = null;
       try {
         const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
