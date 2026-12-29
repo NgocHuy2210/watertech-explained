@@ -12,8 +12,17 @@
 (function () {
   if (window.WaterTechKbRouter) return;
 
-  var isInSimDir = /\/simulations\//.test(window.location.pathname || "");
-  var MODEL_URL = isInSimDir ? "../assets/models/wt_kb_router.json?v=6" : "assets/models/wt_kb_router.json?v=6";
+  var ROOT_PREFIX = (function () {
+    try {
+      var cs = document.currentScript;
+      if (cs && cs.src) return new URL("../", cs.src).href;
+    } catch (_) {}
+    var p = window.location.pathname || "/";
+    if (/\/(?:guides|tools)\/(?:vi|es|ja|zh|ar)\//.test(p)) return "../../";
+    if (/\/(?:simulations|guides|tools)\//.test(p)) return "../";
+    return "";
+  })();
+  var MODEL_URL = ROOT_PREFIX + "assets/models/wt_kb_router.json?v=6";
 
   var state = {
     loading: null,

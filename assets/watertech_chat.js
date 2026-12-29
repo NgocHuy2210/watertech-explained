@@ -28,10 +28,149 @@
   let netProbeInFlight = false;
   if (typeof window !== "undefined") window.__WT_NET_ONLINE__ = netReachable;
 
-  const isInSimDir = location.pathname.includes("/simulations/");
-  const KB_URL = isInSimDir ? "../assets/public_kb.json" : "assets/public_kb.json";
-  const LAB_PREFIX = isInSimDir ? "../" : "";
-  const currentFile = location.pathname.split("/").pop() || "index.html";
+  const pathNow = location.pathname || "/";
+  const isInSimDir = pathNow.includes("/simulations/");
+  const isGuidePage = /\/guides\//.test(pathNow);
+  const isToolPage = /\/tools\//.test(pathNow);
+  const isStaticContentPage = isGuidePage || isToolPage || /\/(?:arena|privacy|study_pack)\.html$/i.test(pathNow);
+  const ROOT_PREFIX = (() => {
+    try {
+      const cs = document.currentScript;
+      if (cs && cs.src) return new URL("../", cs.src).href;
+    } catch (_) {}
+    if (/\/(?:guides|tools)\/(?:vi|es|ja|zh|ar)\//.test(pathNow)) return "../../";
+    if (/\/(?:simulations|guides|tools)\//.test(pathNow)) return "../";
+    return "";
+  })();
+  const ASSETS_PREFIX = `${ROOT_PREFIX}assets/`;
+  const KB_URL = `${ASSETS_PREFIX}public_kb.json`;
+  const LAB_PREFIX = ROOT_PREFIX;
+  const currentFile = pathNow.split("/").pop() || "index.html";
+
+  const STATIC_PAGE_UI = {
+    en: {
+      chatFab: "Ask AI Tutor",
+      chatTitle: "WaterTech Engineering AI",
+      chatSub: "Wastewater Engineering & Troubleshooting",
+      chatPlaceholder: "Ask about this guide/calculator, plant readings, or attach field photos...",
+      chatSend: "Send →",
+      chatThinking: "Thinking...",
+      chatFootOnline: "Grounded in Metcalf & Eddy · WEF · EPA",
+      chatWelcome: "Hi! I'm the **WaterTech Engineering AI**. Ask me anything about this guide/tool, enter your plant measurements, or attach field photos for diagnosis.",
+      guidePrefix: "📖 Reading guide:",
+      toolPrefix: "🧮 Active calculator:",
+      guideStarters: [
+        "Summarize the top 3 takeaways & common field pitfalls in this page",
+        "How do I apply these rules to my real plant readings?",
+        "Explain the key formulas and thresholds on this page step by step"
+      ]
+    },
+    vi: {
+      chatFab: "Hỏi trợ lý AI",
+      chatTitle: "Trợ lý AI WaterTech",
+      chatSub: "Hỏi đáp kỹ thuật XLNT & QCVN 2025",
+      chatPlaceholder: "Hỏi thêm về bài viết này, thông số SVI/DO/QCVN hoặc gửi ảnh sự cố...",
+      chatSend: "Gửi →",
+      chatThinking: "Đang suy nghĩ...",
+      chatFootOnline: "Cẩm nang chuẩn Metcalf & Eddy · TCVN · QCVN 2025",
+      chatWelcome: "Xin chào! Mình là **Trợ lý AI WaterTech**. Bạn có thể hỏi ngay về nội dung bài viết/công cụ đang xem, nhập số liệu trạm thực tế để chẩn đoán hoặc gửi ảnh bể xử lý nhé.",
+      guidePrefix: "📖 Đang xem cẩm nang:",
+      toolPrefix: "🧮 Công cụ đang mở:",
+      guideStarters: [
+        "Tóm tắt 3 điểm cốt lõi & lỗi hay gặp nhất ngoài trạm của bài này",
+        "Áp dụng quy trình này cho số liệu thực tế trạm tôi như thế nào?",
+        "Giải thích nhanh các công thức & ngưỡng vận hành trong trang này"
+      ]
+    },
+    es: {
+      chatFab: "Preguntar IA",
+      chatTitle: "Tutor IA WaterTech",
+      chatSub: "Ingeniería de Aguas Residuales",
+      chatPlaceholder: "Pregunta sobre esta guía, cálculos o diagnóstico de planta...",
+      chatSend: "Enviar →",
+      chatThinking: "Pensando...",
+      chatFootOnline: "Basado en Metcalf & Eddy · WEF · EPA",
+      chatWelcome: "¡Hola! Soy el **Tutor IA WaterTech**. Pregunta sobre esta guía, introduce datos reales de tu planta o sube una foto de campo.",
+      guidePrefix: "📖 Leyendo guía:",
+      toolPrefix: "🧮 Calculadora activa:",
+      guideStarters: [
+        "Resume los 3 puntos clave y errores frecuentes de esta guía",
+        "¿Cómo aplico esto a las mediciones reales de mi planta?",
+        "Explica paso a paso las fórmulas y rangos de esta página"
+      ]
+    },
+    ja: {
+      chatFab: "AIに質問",
+      chatTitle: "WaterTech AI チューター",
+      chatSub: "水処理・排水処理エンジニアリング",
+      chatPlaceholder: "この記事の内容や運転トラブルについて質問...",
+      chatSend: "送信 →",
+      chatThinking: "考え中...",
+      chatFootOnline: "Metcalf & Eddy · JSWA 基準準拠",
+      chatWelcome: "こんにちは！**WaterTech AI**です。閲覧中のガイドや計算ツールの内容、現場の運転数値について何でもご質問ください。",
+      guidePrefix: "📖 閲覧中のガイド:",
+      toolPrefix: "🧮 使用中の計算ツール:",
+      guideStarters: [
+        "この記事の重要ポイント3点と現場で多いミスを要約して",
+        "自分の処理場の実測データにどう適用すればいい？",
+        "このページの計算式と管理基準値をわかりやすく解説して"
+      ]
+    },
+    zh: {
+      chatFab: "问AI助手",
+      chatTitle: "WaterTech AI 工程师助手",
+      chatSub: "污水处理工艺与运维诊断",
+      chatPlaceholder: "询问本指南内容、工艺参数或上传现场照片...",
+      chatSend: "发送 →",
+      chatThinking: "思考中...",
+      chatFootOnline: "基于 Metcalf & Eddy · GB 50014 标准",
+      chatWelcome: "你好！我是 **WaterTech AI 助手**。你可以直接就当前指南/计算工具提问，或输入水厂实测数据进行排查。",
+      guidePrefix: "📖 当前指南:",
+      toolPrefix: "🧮 当前计算工具:",
+      guideStarters: [
+        "总结本页最核心的3个要点与现场常见误区",
+        "如何把本指南应用到我水厂的实际运行数据中？",
+        "逐步解释本页涉及的关键公式与控制阈值"
+      ]
+    },
+    ar: {
+      chatFab: "اسأل AI",
+      chatTitle: "مساعد WaterTech الذكي",
+      chatSub: "هندسة معالجة المياه والصرف",
+      chatPlaceholder: "اسأل عن هذا الدليل أو أدخل قراءات المحطة...",
+      chatSend: "إرسال ←",
+      chatThinking: "جارٍ التفكير...",
+      chatFootOnline: "مبني على مراجع Metcalf & Eddy و WEF",
+      chatWelcome: "مرحباً! أنا **مساعد WaterTech الذكي**. اسألني مباشرة عن هذا الدليل أو أدخل بيانات محطتك للتشخيص.",
+      guidePrefix: "📖 الدليل المفتوح:",
+      toolPrefix: "🧮 الأداة النشطة:",
+      guideStarters: [
+        "لخّص أهم 3 نقاط وأكثر الأخطاء الميدانية شيوعاً في هذا الدليل",
+        "كيف أطبق هذه الخطوات على قراءات محطتي الفعلية؟",
+        "اشرح المعادلات وحدود التشغيل في هذه الصفحة ببساطة"
+      ]
+    }
+  };
+
+  function detectStaticLang() {
+    if (window.WaterTechI18n && typeof window.WaterTechI18n.getLang === "function") {
+      return window.WaterTechI18n.getLang();
+    }
+    const urlM = pathNow.match(/\/(?:guides|tools)\/(vi|es|ja|zh|ar)\//i);
+    if (urlM) return urlM[1].toLowerCase();
+    const hLang = String(document.documentElement.getAttribute("lang") || "").slice(0, 2).toLowerCase();
+    if (/^(vi|en|es|ja|zh|ar)$/.test(hLang)) return hLang;
+    return (localStorage.getItem("wt_lang") || "en").slice(0, 2).toLowerCase();
+  }
+
+  function getChatUI(uiOpt) {
+    if (uiOpt) return uiOpt;
+    if (window.WaterTechI18n && typeof window.WaterTechI18n.getUI === "function") {
+      return window.WaterTechI18n.getUI();
+    }
+    const l = detectStaticLang();
+    return STATIC_PAGE_UI[l] || STATIC_PAGE_UI.en;
+  }
 
   let kbCache = null;
   let isOpen = false;
@@ -956,7 +1095,13 @@
       color: #04101d;
       border: none;
       border-radius: 10px;
+      height: 38px;
+      min-height: 38px;
       padding: 0 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
       font-weight: 800;
       font-size: 13px;
       cursor: pointer;
@@ -2354,7 +2499,7 @@
   }
 
   /* ── Distilled 6-Language Neural Semantic Router Loader (1.06 MB INT8, < 1 ms, Zero Hallucination) ── */
-  const ROUTER_JS_URL = isInSimDir ? "../assets/kb_semantic_router.js?v=6" : "assets/kb_semantic_router.js?v=6";
+  const ROUTER_JS_URL = `${ASSETS_PREFIX}kb_semantic_router.js?v=7`;
   let routerScriptPromise = null;
   function ensureSemanticRouter() {
     if (window.WaterTechKbRouter && window.WaterTechKbRouter.isReady()) {
@@ -2500,7 +2645,7 @@
     if (l !== "es" && l !== "ja" && l !== "zh" && l !== "ar") return Promise.resolve(null);
     if (kbLangCache[l]) return Promise.resolve(kbLangCache[l]);
     if (kbLangPromises[l]) return kbLangPromises[l];
-    const url = isInSimDir ? `../assets/i18n/kb_${l}.json?v=2` : `assets/i18n/kb_${l}.json?v=2`;
+    const url = `${ASSETS_PREFIX}i18n/kb_${l}.json?v=2`;
     kbLangPromises[l] = fetch(url)
       .then((res) => (res && res.ok ? res.json() : null))
       .then((data) => {
@@ -3090,7 +3235,7 @@
 
     function renderHistoryPanel() {
       if (!histPanel) return;
-      const lang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : (localStorage.getItem("wt_lang") || "en");
+      const lang = detectStaticLang();
       const isVi = lang === "vi";
       if (!isVipNow()) {
         histPanel.innerHTML = `
@@ -3214,7 +3359,7 @@
     }
 
     function showNetworkBanner(online) {
-      const lang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : (localStorage.getItem("wt_lang") || "en");
+      const lang = detectStaticLang();
       const vi = String(lang || "").toLowerCase().startsWith("vi");
       let el = document.getElementById("wt-net-banner");
       if (!el) {
@@ -3288,7 +3433,7 @@
       const subEl = drawer.querySelector("#wt-mode-label");
       const footSpan = drawer.querySelector(".wt-foot > span");
       const active = Boolean((localStorage.getItem("wt_pro_key") || "").trim());
-      const lang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : (localStorage.getItem("wt_lang") || "en");
+      const lang = detectStaticLang();
       const isOff = forceOffline === true || !isNetworkUsable();
       if (footVipBtn) {
         footVipBtn.textContent = active ? (lang === "vi" ? "⚡ VIP Đang Bật" : "⚡ VIP Active") : "⚡ VIP";
@@ -3366,7 +3511,7 @@
         builderGuard.innerHTML = "";
         return;
       }
-      const lang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : "en";
+      const lang = detectStaticLang();
       const isVi = lang === "vi";
       const latestSavedBld = vipSessions.find((s) => s.mode === "builder" || s.page === "custom_process_builder.html");
       builderGuard.innerHTML = `
@@ -3413,8 +3558,8 @@
       if (typeof resetChatPhotoCase === "function") resetChatPhotoCase();
       msgBox.innerHTML = "";
       msgBox.appendChild(welcomeDiv);
-      const ui = window.WaterTechI18n ? window.WaterTechI18n.getUI() : null;
-      const lang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : "en";
+      const ui = getChatUI();
+      const lang = detectStaticLang();
       welcomeDiv.innerHTML = renderRichText(getWelcomeMarkdown(ui, lang, activeSessionMode));
       startersBox.style.display = "flex";
       if (histPanel) histPanel.classList.remove("open");
@@ -3518,9 +3663,10 @@
     function refreshStarters(uiOpt, kbOpt) {
       if (!startersBox || startersBox.style.display === "none") return;
       const activeFile = getActiveLabDocAndFile().file;
-      const lang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : "en";
-      const ui = uiOpt || (window.WaterTechI18n ? window.WaterTechI18n.getUI() : null);
+      const lang = detectStaticLang();
+      const ui = getChatUI(uiOpt);
       const labLoc = window.WaterTechI18n ? window.WaterTechI18n.getLabInfo(activeFile, lang) : null;
+      const stUi = STATIC_PAGE_UI[lang] || STATIC_PAGE_UI.en;
       let qs = null;
       if (activeFile === "custom_process_builder.html") {
         qs =
@@ -3535,6 +3681,8 @@
                 "Design a 600 m³/d seafood processing plant (high FOG & COD 2800 mg/L)",
                 "Audit & fix all engineering warnings on the current flowsheet",
               ];
+      } else if ((isGuidePage || isToolPage) && stUi && Array.isArray(stUi.guideStarters)) {
+        qs = stUi.guideStarters;
       } else if (labLoc && labLoc.ask) {
         const base = ui && ui.chatStarters ? ui.chatStarters.slice(0, 2) : [];
         qs = [labLoc.ask, ...base];
@@ -3576,7 +3724,8 @@
 
     function syncActiveLabUI() {
       const { doc, file } = getActiveLabDocAndFile();
-      const lang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : "en";
+      const lang = detectStaticLang();
+      const stUi = STATIC_PAGE_UI[lang] || STATIC_PAGE_UI.en;
       const onBuilder = file === "custom_process_builder.html";
       if (onBuilder && history.length === 0) {
         activeSessionMode = "builder";
@@ -3588,7 +3737,11 @@
           const title = getActiveLabTitle(file, doc) || file;
           const prefix = onBuilder
             ? (lang === "vi" ? "🏗️ Chế độ Tư Vấn Thiết Kế:" : "🏗️ Process Design Copilot:")
-            : (lang === "vi" ? "📍 Đang xem:" : "📍 Active lab:");
+            : isGuidePage
+              ? (stUi.guidePrefix || "📖 Guide:")
+              : isToolPage
+                ? (stUi.toolPrefix || "🧮 Calculator:")
+                : (lang === "vi" ? "📍 Đang xem:" : "📍 Active lab:");
           ctxBar.innerHTML = `<span>${escapeHtml(prefix)} ${escapeHtml(title)}</span>`;
           ctxBar.title = title;
           ctxBar.classList.add("active");
@@ -3598,7 +3751,7 @@
         }
       }
       if (history.length === 0) {
-        const ui = window.WaterTechI18n ? window.WaterTechI18n.getUI() : null;
+        const ui = getChatUI();
         welcomeDiv.innerHTML = renderRichText(getWelcomeMarkdown(ui, lang, activeSessionMode));
       }
       syncBuilderGuard();
@@ -3609,9 +3762,9 @@
       if (!ui) return;
       const fabSpan = fab.querySelector("span:last-child");
       if (fabSpan && ui.chatFab) fabSpan.textContent = ui.chatFab;
-      const langDock = window.WaterTechI18n ? window.WaterTechI18n.getLang() : "en";
-      const MD_TOUR = { vi: "Thuyết minh 60s", en: "60s Tour", es: "Tour 60s", ja: "60秒ガイド", zh: "60秒导览" };
-      const MD_CHAT = { vi: "Hỏi trợ lý AI", en: "Ask AI", es: "Preguntar IA", ja: "AIに質問", zh: "问AI助手" };
+      const langDock = detectStaticLang();
+      const MD_TOUR = { vi: "Thuyết minh 60s", en: "60s Tour", es: "Tour 60s", ja: "60秒ガイド", zh: "60秒导览", ar: "جولة 60ث" };
+      const MD_CHAT = { vi: "Hỏi trợ lý AI", en: "Ask AI", es: "Preguntar IA", ja: "AIに質問", zh: "问AI助手", ar: "اسأل AI" };
       const mdTourLbl = mobileDock.querySelector(".wt-md-tour-lbl");
       const mdChatLbl = mobileDock.querySelector(".wt-md-chat-lbl");
       if (mdTourLbl) mdTourLbl.textContent = MD_TOUR[langDock] || MD_TOUR.en;
@@ -3624,7 +3777,7 @@
       if (ui.chatSend) sendBtn.textContent = ui.chatSend;
       const footSpan = drawer.querySelector(".wt-foot > span");
       if (footSpan && DEFAULT_ENDPOINT && ui.chatFootOnline) footSpan.textContent = ui.chatFootOnline;
-      const langNow = window.WaterTechI18n ? window.WaterTechI18n.getLang() : "en";
+      const langNow = detectStaticLang();
       if (newBtn) newBtn.title = langNow === "vi" ? "Tạo phiên chat mới / Xóa màn hình" : "New chat / Clear";
       if (histBtn) histBtn.title = langNow === "vi" ? "Lịch sử chat đã lưu (VIP)" : "Saved chat history (VIP)";
       syncVoiceButtons();
@@ -3650,7 +3803,7 @@
         applyChatLang(window.WaterTechI18n.getUI());
         return;
       }
-      syncActiveLabUI();
+      applyChatLang(getChatUI());
       refreshStarters(null, kb);
     });
 
@@ -3804,7 +3957,7 @@
     }
 
     function warmupOfflineVoiceIfInstalled() {
-      const curLang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : (localStorage.getItem("wt_lang") || "en");
+      const curLang = detectStaticLang();
       const pm = getVoiceSttPackMeta(curLang);
       if (sttWarmupPackId === pm.packId) return;
       const nv = (window.top && window.top.WaterTechOfflineVoice) || window.WaterTechOfflineVoice;
@@ -3903,7 +4056,7 @@
 
     function updateHandsFreeBar(phase = "") {
       if (!hfBar || !hfText) return;
-      const langNow = window.WaterTechI18n ? window.WaterTechI18n.getLang() : (localStorage.getItem("wt_lang") || "en");
+      const langNow = detectStaticLang();
       const vt = getVoiceText(langNow);
       if (hfStopBtn) hfStopBtn.textContent = vt.hfStopBtn || "Stop";
       if (!handsFreeMode) {
@@ -3934,7 +4087,7 @@
 
     function clearSpeakBtnState() {
       if (activeSpeakBtn) {
-        const langNow = window.WaterTechI18n ? window.WaterTechI18n.getLang() : "en";
+        const langNow = detectStaticLang();
         activeSpeakBtn.textContent = getVoiceText(langNow).speakBtn || "🔊 Listen";
         activeSpeakBtn.classList.remove("playing");
         activeSpeakBtn = null;
@@ -4002,7 +4155,7 @@
 
     function scheduleNextHandsFreeTurn() {
       if (!handsFreeMode || !drawer.classList.contains("open")) return;
-      const langNow = window.WaterTechI18n ? window.WaterTechI18n.getLang() : (localStorage.getItem("wt_lang") || "en");
+      const langNow = detectStaticLang();
       const vt = getVoiceText(langNow);
       if (!hasActiveVipKey()) {
         handsFreeFreeTurns += 1;
@@ -4198,7 +4351,7 @@
     }
 
     function syncVoiceButtons() {
-      const langNow = window.WaterTechI18n ? window.WaterTechI18n.getLang() : "en";
+      const langNow = detectStaticLang();
       const vt = getVoiceText(langNow);
       if (ttsBtn) {
         ttsBtn.textContent = ttsEnabled ? "🔊" : "🔇";
@@ -4373,7 +4526,7 @@
     }
 
     async function sendAudioToWhisper(rawBlob, mimeType, offlineWavBlob) {
-      const uiLang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : (localStorage.getItem("wt_lang") || "en");
+      const uiLang = detectStaticLang();
       const vt = getVoiceText(uiLang);
       isTranscribing = true;
       syncVoiceButtons();
@@ -4530,7 +4683,7 @@
     }
 
     async function startRecordingInternal(useVad = false) {
-      const uiLang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : (localStorage.getItem("wt_lang") || "en");
+      const uiLang = detectStaticLang();
       const vt = getVoiceText(uiLang);
 
       if (isSending || isTranscribing || isRecording || !DEFAULT_ENDPOINT) return;
@@ -4793,7 +4946,7 @@
     });
 
     function getActiveLabDocAndFile() {
-      if (isInSimDir) return { doc: document, file: currentFile };
+      if (isInSimDir || isStaticContentPage) return { doc: document, file: currentFile };
       const overlay = document.getElementById("lab-stage-overlay");
       const frame = document.getElementById("lab-iframe");
       if (overlay && overlay.classList.contains("open") && frame) {
@@ -4810,17 +4963,34 @@
 
     function getActiveLabTitle(file, doc) {
       if (!file || file === "index.html") return "";
-      const lang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : "en";
+      const lang = detectStaticLang();
       const labLoc = window.WaterTechI18n ? window.WaterTechI18n.getLabInfo(file, lang) : null;
       if (labLoc && labLoc.title) return labLoc.title;
+      if (doc && (isGuidePage || isToolPage)) {
+        const h1 = doc.querySelector("main h1, article h1, .hero h1, h1");
+        const h1Txt = h1 ? String(h1.innerText || h1.textContent || "").replace(/\s+/g, " ").trim() : "";
+        if (h1Txt) return h1Txt;
+      }
       const rawTitle = doc && doc.title ? String(doc.title) : "";
-      return rawTitle.replace(/\s*[—–-]\s*WaterTech Explained.*$/i, "").trim();
+      return rawTitle.replace(/\s*[—–|-]\s*WaterTech Explained.*$/i, "").trim();
     }
 
     function collectLiveLabState() {
       const { doc } = getActiveLabDocAndFile();
       if (!doc) return "";
       const parts = [];
+      if (isGuidePage || isToolPage) {
+        const metaDesc = doc.querySelector('meta[name="description"]')?.getAttribute("content")?.trim();
+        if (metaDesc) parts.push("Page summary: " + metaDesc.slice(0, 180));
+        const numInputs = Array.from(doc.querySelectorAll('input[type="number"]')).slice(0, 6);
+        numInputs.forEach((inp) => {
+          const lbl =
+            (inp.id && doc.querySelector(`label[for="${inp.id}"]`)?.textContent?.trim()) ||
+            inp.closest("label, .field, .input-group, .form-group")?.querySelector("label, span")?.textContent?.trim() ||
+            inp.id || inp.name || "Input";
+          if (inp.value !== "") parts.push(`${lbl.replace(/\s+/g, " ").slice(0, 32)} = ${inp.value}`);
+        });
+      }
       const activeBtns = Array.from(
         doc.querySelectorAll(
           ".controls button.active, .presets button.active, .btn-row button.active, .bar button.active, .bio-btn.active, .tab-btn.active, button.btn.active"
@@ -4856,7 +5026,11 @@
       return parts.join(" | ").slice(0, 480);
     }
 
-    syncActiveLabUI();
+    if (!window.WaterTechI18n) {
+      applyChatLang(getChatUI());
+    } else {
+      syncActiveLabUI();
+    }
 
     /* ── Multi-Photo Clinical Field Doctor (1–6 photos · 2-round multi-criteria triage) ── */
     let chatPendingPhotos = [];
@@ -4919,7 +5093,7 @@
       },
     };
     function getTriageCopy() {
-      const l = window.WaterTechI18n ? window.WaterTechI18n.getLang() : (localStorage.getItem("wt_lang") || "en");
+      const l = detectStaticLang();
       return l === "vi" ? TRIAGE_UI_COPY.vi : TRIAGE_UI_COPY.en;
     }
     function escHtmlSimple(s) {
@@ -5139,7 +5313,7 @@
     async function runChatPhotoTriage({ isFollowUp = false, forceConclude = false, symptomText = "", answers = [], extraNote = "", caseRef = null } = {}) {
       if (isSending) return;
       const cp = getTriageCopy();
-      const uiLang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : (localStorage.getItem("wt_lang") || "en");
+      const uiLang = detectStaticLang();
 
       let active = isFollowUp && caseRef ? caseRef : null;
       if (!active) {
@@ -5270,7 +5444,7 @@
       isSending = true;
       sendBtn.disabled = true;
       syncVoiceButtons();
-      const thinking = appendMsg("bot", (window.WaterTechI18n && window.WaterTechI18n.getUI().chatThinking) || "Thinking...");
+      const thinking = appendMsg("bot", (getChatUI() && getChatUI().chatThinking) || "Thinking...");
 
       const { doc: activeDoc, file: activePage } = getActiveLabDocAndFile();
       const onBuilder = activePage === "custom_process_builder.html";
@@ -5282,7 +5456,7 @@
       const liveState = (rawLive + bldFlags).slice(0, 490);
       const builderState = onBuilder ? getCurrentBuilderSpec() : null;
       const proKey = (localStorage.getItem("wt_pro_key") || "").trim();
-      const uiLang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : (localStorage.getItem("wt_lang") || "en");
+      const uiLang = detectStaticLang();
       const refSrc = sessionStorage.getItem("wt_ref") || localStorage.getItem("wt_first_ref") || "direct";
       let deviceId = (localStorage.getItem("wt_device_id") || "").trim();
       if (!deviceId || deviceId.length < 8) {
@@ -5583,7 +5757,7 @@
 
     function renderAssistModes() {
       if (!assistModesBar) return;
-      const lang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : (localStorage.getItem("wt_lang") || "en");
+      const lang = detectStaticLang();
       const items = ASSIST_MODE_I18N[lang] || ASSIST_MODE_I18N.en;
       assistModesBar.innerHTML = "";
       items.forEach((m) => {
@@ -6020,13 +6194,13 @@
     }
 
     function getFbStrings(lang) {
-      const k = (lang || (window.WaterTechI18n ? window.WaterTechI18n.getLang() : localStorage.getItem("wt_lang")) || "en").slice(0, 2).toLowerCase();
+      const k = (lang || detectStaticLang() || "en").slice(0, 2).toLowerCase();
       return FB_I18N[k] || FB_I18N.en;
     }
 
     async function submitRebuttal(opts = {}) {
       const correction = String(opts.correction || "").trim();
-      const uiLang = opts.lang || (window.WaterTechI18n ? window.WaterTechI18n.getLang() : localStorage.getItem("wt_lang") || "en");
+      const uiLang = opts.lang || detectStaticLang();
       const str = getFbStrings(uiLang);
       if (correction.length < 8) {
         return { ok: false, error: str.errMin };
@@ -6090,7 +6264,7 @@
       const speakBtn = document.createElement("button");
       speakBtn.type = "button";
       speakBtn.className = "wt-speak-btn";
-      const spTxt = getVoiceText(window.WaterTechI18n ? window.WaterTechI18n.getLang() : lang);
+      const spTxt = getVoiceText(detectStaticLang() || lang);
       speakBtn.textContent = spTxt.speakBtn || "🔊 Listen";
       speakBtn.addEventListener("click", () => {
         unlockAudioElement();
@@ -6098,7 +6272,7 @@
           stopSpeaking(true);
           return;
         }
-        const curL = window.WaterTechI18n ? window.WaterTechI18n.getLang() : lang;
+        const curL = detectStaticLang() || lang;
         speakAnswer(answer, curL, { force: true, btn: speakBtn });
       });
       row.appendChild(speakBtn);
@@ -6112,7 +6286,7 @@
           box = null;
           return;
         }
-        const curStr = getFbStrings(window.WaterTechI18n ? window.WaterTechI18n.getLang() : lang);
+        const curStr = getFbStrings(detectStaticLang() || lang);
         box = document.createElement("div");
         box.className = "wt-fb-box";
         box.innerHTML = `
@@ -6154,7 +6328,7 @@
             source_ref: srcEl.value.trim(),
             page,
             lab_title: labTitle,
-            lang: window.WaterTechI18n ? window.WaterTechI18n.getLang() : lang,
+            lang: detectStaticLang() || lang,
           });
           if (res.ok) {
             box.innerHTML = `<div class="wt-fb-status">${escapeHtml(res.message || curStr.sent)}</div>`;
@@ -6255,7 +6429,7 @@
       const focusNote = opts.elementName ? `Selected element: ${opts.elementName}` : "";
       const liveState = [focusNote, rawLive].filter(Boolean).join(" | ").slice(0, 490);
       const proKey = (localStorage.getItem("wt_pro_key") || "").trim();
-      const uiLang = window.WaterTechI18n ? window.WaterTechI18n.getLang() : (localStorage.getItem("wt_lang") || "en");
+      const uiLang = detectStaticLang();
       const refSrc = sessionStorage.getItem("wt_ref") || localStorage.getItem("wt_first_ref") || "direct";
       let deviceId = (localStorage.getItem("wt_device_id") || "").trim();
       if (!deviceId || deviceId.length < 8) {

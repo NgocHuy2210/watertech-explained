@@ -1555,6 +1555,16 @@
       sc.defer = true;
       (document.head || document.documentElement).appendChild(sc);
     }
+    // Auto-mount Engineering AI Tutor FAB & slide-over drawer across all Cẩm nang (Guides), Calculators & content pages
+    if (
+      !/\/(?:404\.html|google[a-z0-9]+\.html)$/i.test(p) &&
+      !document.querySelector('script[src*="watertech_chat.js"]')
+    ) {
+      const chatSc = document.createElement("script");
+      chatSc.src = `${root}assets/watertech_chat.js?v=55`;
+      chatSc.defer = true;
+      (document.head || document.documentElement).appendChild(chatSc);
+    }
   })();
 
   if (document.readyState === "loading") {
