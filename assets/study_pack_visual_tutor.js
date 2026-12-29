@@ -508,6 +508,25 @@
     return null;
   }
 
+  function formatTutorParagraphs(md) {
+    let s = String(md || "").trim();
+    // Break inline numbered emoji sections (e.g. "1) 🚨 ... 2) 🔧 ... 3) 🎯 ...") onto crisp separate paragraphs
+    s = s.replace(/\s+(?=(?:[2-5]\)|[2-5]\.)\s*(?:🚨|🔧|🎯|💡|🪜|❌|✅|⚠️))/g, "\n\n");
+    return s;
+  }
+
+  function renderTutorBody(res) {
+    const formatted = formatTutorParagraphs((res && res.answer) || "");
+    if (!formatted) return (res && res.html) || "";
+    const bridge = getChatBridge();
+    if (bridge && typeof bridge.renderRichText === "function") {
+      try {
+        return bridge.renderRichText(formatted).replace(/\n{2,}/g, "<br><br>").replace(/\n/g, "<br>");
+      } catch (_) {}
+    }
+    return renderSimpleMarkdown(formatted);
+  }
+
   function renderSimpleMarkdown(md) {
     let h = esc(md || "");
     h = h.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
@@ -744,7 +763,10 @@
       <div class="sp-tutor-box">
         <div class="sp-tutor-bar">
           <span class="sp-tutor-title">${esc(t.tutorTitle)}</span>
-          ${renderRolePillsHtml(lang)}
+          <div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            ${renderRolePillsHtml(lang)}
+            <button type="button" class="sp-tutor-collapse-btn" data-tutor-collapse="1" aria-expanded="true" title="${lang === "vi" ? "Thu gọn / Mở rộng" : "Collapse / Expand"}">▴</button>
+          </div>
         </div>
         <div class="sp-tutor-chips">
           ${canAnimate ? `<button type="button" class="btn btn-anim" data-tutor-anim="1" style="padding:6px 11px;font-size:12px;">${esc(animUi ? animUi.btn : "🎬 AI Animation")}</button>` : ""}
@@ -759,6 +781,24 @@
         </form>
       </div>
     `;
+
+    const tutorBox = hostEl.querySelector(".sp-tutor-box");
+    const collapseBtn = hostEl.querySelector("[data-tutor-collapse]");
+    if (collapseBtn && tutorBox) {
+      collapseBtn.addEventListener("click", () => {
+        const nextCollapsed = !tutorBox.classList.contains("is-collapsed");
+        tutorBox.classList.toggle("is-collapsed", nextCollapsed);
+        collapseBtn.textContent = nextCollapsed ? "▾" : "▴";
+        collapseBtn.setAttribute("aria-expanded", nextCollapsed ? "false" : "true");
+        const stickyTgl = document.getElementById("toggle-tutor-btn");
+        if (stickyTgl) {
+          stickyTgl.setAttribute("aria-expanded", nextCollapsed ? "false" : "true");
+          stickyTgl.textContent = nextCollapsed
+            ? (lang === "vi" ? "▾ Mở Gia sư AI" : "▾ Expand AI")
+            : (lang === "vi" ? "▴ Thu gọn AI" : "▴ Fold AI");
+        }
+      });
+    }
 
     const animBtn = hostEl.querySelector("[data-tutor-anim]");
     const animSlot = hostEl.querySelector("[data-tutor-anim-slot]");
@@ -786,7 +826,12 @@
       labBtn.addEventListener("click", () => openInlineLab(ctx.labFile, ctx.labTitle || ctx.chapterTitle, lang));
     }
 
+    let queryBusy = false;
     async function runTutorQuery(displayLabel, fullPrompt, existingBubble) {
+      if (queryBusy && !existingBubble) return;
+      queryBusy = true;
+      const chipBtns = Array.from(hostEl.querySelectorAll("[data-tutor-chip]"));
+      chipBtns.forEach((b) => { b.disabled = true; });
       let bubbleAi = existingBubble;
       if (!bubbleAi) {
         const bubbleUser = document.createElement("div");
@@ -799,17 +844,24 @@
         threadEl.appendChild(bubbleAi);
       }
       bubbleAi.innerHTML = `<div class="sp-tutor-loading">${esc(t.thinking)}</div>`;
-      bubbleAi.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      threadEl.scrollTop = threadEl.scrollHeight;
 
       const topicTag = (ctx.question || ctx.chapterTitle || "").slice(0, 140);
       const refExp = [ctx.question, ctx.correctText || ctx.answer, ctx.explanation].filter(Boolean).join(" | ").slice(0, 520);
-      const res = await askTutor(fullPrompt, thread.slice(-4), topicTag, lang, {
-        referenceExplanation: refExp,
-        forceOnline: true,
-        onStream: (partial) => {
-          bubbleAi.innerHTML = `<div class="sp-tutor-badge-row"><span class="sp-tutor-badge llm">${esc(t.llmTag || "🧠 Offline AI (Qwen3)")}</span></div><div class="sp-tutor-md">${renderSimpleMarkdown(partial)}</div>`;
-        },
-      });
+      let res = null;
+      try {
+        res = await askTutor(fullPrompt, thread.slice(-4), topicTag, lang, {
+          referenceExplanation: refExp,
+          forceOnline: true,
+          onStream: (partial) => {
+            bubbleAi.innerHTML = `<div class="sp-tutor-badge-row"><span class="sp-tutor-badge llm">${esc(t.llmTag || "🧠 Offline AI (Qwen3)")}</span></div><div class="sp-tutor-md">${renderSimpleMarkdown(formatTutorParagraphs(partial))}</div>`;
+            threadEl.scrollTop = threadEl.scrollHeight;
+          },
+        });
+      } finally {
+        queryBusy = false;
+        chipBtns.forEach((b) => { b.disabled = false; });
+      }
       if (res && res.ok) {
         if (!existingBubble) {
           thread.push({ role: "user", text: displayLabel });
@@ -817,12 +869,13 @@
         }
         bubbleAi.innerHTML = `
           ${buildSourceBadgeRow(res, t, lang, true)}
-          <div class="sp-tutor-md">${res.html || esc(res.answer)}</div>
+          <div class="sp-tutor-md">${renderTutorBody(res)}</div>
         `;
         const retryBtn = bubbleAi.querySelector("[data-tutor-retry]");
         if (retryBtn) {
           retryBtn.addEventListener("click", () => runTutorQuery(displayLabel, fullPrompt, bubbleAi));
         }
+        threadEl.scrollTop = threadEl.scrollHeight;
       } else {
         bubbleAi.innerHTML = `<div style="color:var(--warn);font-weight:700;">⚠️ ${esc((res && res.error) || "Unavailable")}</div>`;
       }

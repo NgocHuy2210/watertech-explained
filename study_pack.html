@@ -1123,6 +1123,106 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+      max-height: 300px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      padding-right: 2px;
+    }
+    .sp-tutor-thread:empty {
+      display: none;
+    }
+    .sp-tutor-box.is-collapsed .sp-tutor-chips,
+    .sp-tutor-box.is-collapsed .wt-anim-slot,
+    .sp-tutor-box.is-collapsed .sp-tutor-thread,
+    .sp-tutor-box.is-collapsed .sp-tutor-form {
+      display: none !important;
+    }
+    .sp-tutor-collapse-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .quiz-sticky-bar {
+      position: sticky;
+      bottom: 8px;
+      z-index: 45;
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: rgba(10, 24, 41, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 8px 24px rgba(2, 6, 23, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    html[data-theme="light"] .quiz-sticky-bar,
+    html[data-wt-mode="light"] .quiz-sticky-bar {
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+    }
+    .quiz-sticky-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+    .quiz-sticky-status {
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .quiz-sticky-status.ok {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+    .quiz-sticky-status.err {
+      background: var(--err-soft);
+      color: var(--err);
+    }
+    .quiz-sticky-toggle {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .wt-anim-close {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      border-radius: 999px;
+      width: 24px;
+      height: 24px;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
     .sp-tutor-msg {
       padding: 9px 11px;
@@ -1142,6 +1242,7 @@
       border: 1px solid var(--border);
       color: var(--ink);
     }
+    .sp-tutor-md { white-space: pre-line; }
     .sp-tutor-md p { margin: 0 0 6px; }
     .sp-tutor-md p:last-child { margin-bottom: 0; }
     .sp-tutor-md ul, .sp-tutor-md ol { margin: 4px 0 6px 18px; }
@@ -1857,8 +1958,8 @@
   </main>
 
   <script src="assets/study_pack_data.js?v=8"></script>
-  <script src="assets/study_pack_anim_engine.js?v=4"></script>
-  <script src="assets/study_pack_visual_tutor.js?v=6"></script>
+  <script src="assets/study_pack_anim_engine.js?v=5"></script>
+  <script src="assets/study_pack_visual_tutor.js?v=7"></script>
   <script src="assets/i18n.js?v=62" defer></script>
   <script src="assets/vip_hub.js?v=44" defer></script>
   <script src="assets/study_coach.js?v=13" defer></script>
@@ -3502,7 +3603,17 @@
               ${chLoc.ref ? `<div class="ch-exp-ref">${esc(s.chRefLbl || STR.en.chRefLbl)} ${esc(chLoc.ref)}</div>` : ""}
               <div id="quiz-tutor-slot"></div>
             </div>
-            <div style="display:flex;justify-content:flex-end;margin-top:14px;">
+            <div class="quiz-sticky-bar" id="quiz-sticky-bar">
+              <div class="quiz-sticky-left">
+                <span class="quiz-sticky-status ${picked === loc.ans ? "ok" : "err"}">
+                  ${picked === loc.ans
+                    ? (lang === "vi" ? `✅ Đúng · ${quizState.idx + 1}/${quizState.pool.length}` : `✅ Correct · ${quizState.idx + 1}/${quizState.pool.length}`)
+                    : (lang === "vi" ? `❌ Đáp án ${letters[loc.ans]} · ${quizState.idx + 1}/${quizState.pool.length}` : `❌ Ans ${letters[loc.ans]} · ${quizState.idx + 1}/${quizState.pool.length}`)}
+                </span>
+                <button type="button" class="quiz-sticky-toggle" id="toggle-tutor-btn" aria-expanded="true">
+                  ${lang === "vi" ? "▴ Thu gọn AI" : "▴ Fold AI"}
+                </button>
+              </div>
               <button type="button" class="btn btn-primary" id="next-q-btn">
                 ${quizState.idx + 1 < quizState.pool.length ? esc(s.quizNext) : esc(s.quizFinish)}
               </button>
@@ -3552,6 +3663,24 @@
             renderQuiz();
           });
         });
+        const tglAi = document.getElementById("toggle-tutor-btn");
+        if (tglAi) {
+          tglAi.addEventListener("click", () => {
+            const box = document.querySelector("#quiz-tutor-slot .sp-tutor-box");
+            if (!box) return;
+            const nextCollapsed = !box.classList.contains("is-collapsed");
+            box.classList.toggle("is-collapsed", nextCollapsed);
+            tglAi.setAttribute("aria-expanded", nextCollapsed ? "false" : "true");
+            tglAi.textContent = nextCollapsed
+              ? (lang === "vi" ? "▾ Mở Gia sư AI" : "▾ Expand AI")
+              : (lang === "vi" ? "▴ Thu gọn AI" : "▴ Fold AI");
+            const innerBtn = box.querySelector("[data-tutor-collapse]");
+            if (innerBtn) {
+              innerBtn.textContent = nextCollapsed ? "▾" : "▴";
+              innerBtn.setAttribute("aria-expanded", nextCollapsed ? "false" : "true");
+            }
+          });
+        }
         const nb = document.getElementById("next-q-btn");
         if (nb) {
           nb.addEventListener("click", () => {
@@ -3561,6 +3690,10 @@
               quizState.finished = true;
             }
             renderQuiz();
+            try {
+              const qr = document.getElementById("quiz-root");
+              if (qr) qr.scrollIntoView({ behavior: "smooth", block: "start" });
+            } catch (_) {}
           });
         }
       }

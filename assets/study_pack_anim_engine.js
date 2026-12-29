@@ -772,7 +772,10 @@
             ${!isAiDirected && retryCtx ? `<button type="button" class="wt-anim-retry" data-anim-retry-ai="1">${vi ? "↻ Thử AI Online" : "↻ Retry AI"}</button>` : ""}
             <strong class="wt-anim-title">${esc(anim.title || "")}</strong>
           </div>
-          <span class="wt-anim-metric" data-anim-metric="1"></span>
+          <div style="display:inline-flex;align-items:center;gap:6px;">
+            <span class="wt-anim-metric" data-anim-metric="1"></span>
+            <button type="button" class="wt-anim-close" data-anim-close="1" aria-label="${vi ? "Đóng hoạt họa" : "Close animation"}">✕</button>
+          </div>
         </div>
         <div class="wt-anim-stage">
           <canvas class="wt-anim-canvas" width="440" height="210"></canvas>
@@ -842,6 +845,15 @@
 
     hostEl.querySelector("[data-anim-prev]").addEventListener("click", () => goScene(idx - 1));
     hostEl.querySelector("[data-anim-next]").addEventListener("click", () => goScene(idx + 1));
+    const closeBtn = hostEl.querySelector("[data-anim-close]");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => {
+        playing = false;
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        hostEl.innerHTML = "";
+        hostEl.style.display = "none";
+      });
+    }
     const retryAiBtn = hostEl.querySelector("[data-anim-retry-ai]");
     if (retryAiBtn && retryCtx) {
       retryAiBtn.addEventListener("click", () => launchAnimation(hostEl, Object.assign({}, retryCtx, { _forceOnline: true })));
