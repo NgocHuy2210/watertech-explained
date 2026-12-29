@@ -149,12 +149,12 @@
     const ch = String(ctx.chapterId || "");
 
     const rawSentences = exp
-      .split(/(?<=[.!?;。])\s+|\n+/)
+      .split(/(?<=[.!?;。])\s+|\n+|\s*:\s+|\s+—\s+|\s+(?=trong khi\b|whereas\b|while\b)/i)
       .map((s) => s.trim())
-      .filter((s) => s.length > 6);
+      .filter((s) => s.length > 8);
     const s1 = rawSentences[0] || (vi ? "Thiết lập thông số đầu vào và cơ chế cốt lõi của bài toán." : "Set up the given inputs and core physical mechanism.");
-    const s2 = rawSentences[1] || (vi ? "Thực hiện biến đổi công thức, đổi đơn vị chuẩn và kiểm tra ngưỡng bẫy." : "Apply the governing equation, check unit conversions, and inspect the trap.");
-    const s3 = rawSentences[2] || (vi ? `Kết quả chốt: ${ans}` : `Final verdict: ${ans}`);
+    const s2 = rawSentences[1] || (vi ? "Quan sát tương tác vật lý trực tiếp giữa các thành phần trong công trình." : "Observe the governing physical interaction inside the treatment unit.");
+    const s3 = rawSentences[2] || (vi ? `Điểm chốt cần nhớ: ${ans}` : `Final verdict: ${ans}`);
 
     let engine = "math_stepper";
     let mode = "steps";
@@ -197,6 +197,30 @@
       engine = "math_stepper"; mode = "steps";
     }
 
+    const MODE_LABELS = {
+      sink_float: vi ? "Tách cát 0,3 m/s" : "Grit 0.3 m/s",
+      daf: vi ? "Bọt mịn DAF" : "DAF Bubbles",
+      membrane: vi ? "Lọc màng MBR/RO" : "Membrane Flux",
+      uasb: vi ? "Kỵ khí UASB" : "UASB Biogas",
+      sbr: vi ? "Chu kỳ SBR" : "SBR Cycle",
+      pump: vi ? "Hầm bơm / ĐH" : "Wet Well",
+      buoyancy: vi ? "Đẩy nổi kết cấu" : "Uplift FoS",
+      npsh: vi ? "Xâm thực NPSH" : "NPSH Margin",
+      hammer: vi ? "Nước va áp lực" : "Water Hammer",
+      alk: vi ? "Cân bằng Kiềm" : "Alkalinity",
+      breakpoint: vi ? "Điểm gãy Clo" : "Breakpoint Cl₂",
+      dewater: vi ? "Giảm thể tích bùn" : "Sludge Volume",
+      vfd: vi ? "Biến tần P ∝ N³" : "VFD Cube Law",
+      ro_cf: vi ? "Cô đặc màng RO" : "RO Recovery",
+      hgl: vi ? "Trắc dọc HGL" : "HGL Profile",
+      sewer: vi ? "Thủy lực cống" : "Sewer Flow",
+      bulking: vi ? "Vi khuẩn sợi" : "Bulking SVI",
+      rising: vi ? "Khử nitrat N₂" : "Rising N₂",
+      mbbr: vi ? "Sinh khối MBBR" : "MBBR Biofilm",
+      steps: vi ? "Biến đổi chuẩn" : "Step Check",
+    };
+    const modeLabel = MODE_LABELS[mode] || (vi ? "Cơ chế" : "Mechanism");
+
     const nums = (q + " " + ans).match(/\d+(?:[.,]\d+)?/g) || [];
     const n0 = parseFloat((nums[0] || "100").replace(",", ".")) || 100;
     const n1 = parseFloat((nums[1] || "50").replace(",", ".")) || 50;
@@ -209,20 +233,21 @@
           label: vi ? "Cảnh 1 · Thiết lập hiện trạng" : "Scene 1 · Initial State",
           caption: s1.slice(0, 175),
           formula: (q.slice(0, 74) + (q.length > 74 ? "…" : "")),
-          metric: { name: vi ? "Dữ kiện" : "Input", value: (nums.slice(0, 2).join(" · ") || "Ready"), status: "info" },
+          metric: { name: vi ? "Dữ kiện" : "Input", value: (nums.slice(0, 2).join(" · ") || modeLabel), status: "info" },
           params: {
             level: 0.82, speed: 0.8, ratio: 1.0, mode,
-            leftLabel: vi ? "Ban đầu" : "Initial", rightLabel: vi ? "Ngưỡng chuẩn" : "Target",
+            leftLabel: mode === "sink_float" ? (vi ? "Cát SG 2,65" : "Grit SG 2.65") : (vi ? "Ban đầu" : "Initial"),
+            rightLabel: mode === "sink_float" ? (vi ? "Hữu cơ SG 1,05" : "Organics SG 1.05") : (vi ? "Ngưỡng chuẩn" : "Target"),
             leftVal: n0, rightVal: n1, unit: "",
             gaugeLabel: "State", gaugeVal: 0.45, gaugeMax: 1.0, gaugeSafe: 0.7,
             steps: [s1.slice(0, 82)],
           },
         },
         {
-          label: vi ? "Cảnh 2 · Cơ chế & Biến đổi" : "Scene 2 · Mechanism in Action",
+          label: vi ? "Cảnh 2 · Cơ chế & Tác động" : "Scene 2 · Mechanism in Action",
           caption: s2.slice(0, 175),
           formula: s2.slice(0, 82),
-          metric: { name: vi ? "Trạng thái" : "Process", value: mode.toUpperCase(), status: "warn" },
+          metric: { name: vi ? "Cơ chế" : "Mechanism", value: modeLabel, status: "warn" },
           params: {
             level: 0.56, speed: 1.35, ratio: 0.45, mode,
             leftLabel: vi ? "Tác động" : "Driver", rightLabel: vi ? "Phản ứng" : "Response",
@@ -241,7 +266,7 @@
             leftLabel: vi ? "Trước" : "Before", rightLabel: vi ? "Sau" : "After",
             leftVal: n0, rightVal: n1, unit: "",
             gaugeLabel: "Final", gaugeVal: 0.92, gaugeMax: 1.0, gaugeSafe: 0.7,
-            steps: [s1.slice(0, 82), s2.slice(0, 82), (vi ? "✅ " : "✅ ") + ans.slice(0, 76)],
+            steps: [s1.slice(0, 82), s2.slice(0, 82), "✅ " + ans.slice(0, 76)],
           },
         },
       ],
@@ -718,8 +743,9 @@
   }
 
   /* ── Mount Interactive 60fps Animation Player into Host Slot ── */
-  function renderPlayer(hostEl, anim, lang, isAiDirected) {
+  function renderPlayer(hostEl, anim, lang, isAiDirected, fallbackReason, retryCtx) {
     const s = uiStr(lang);
+    const vi = lang === "vi";
     const total = anim.scenes.length;
     let idx = 0;
     let playing = !prefersReducedMotion();
@@ -727,11 +753,23 @@
     let sceneStartMs = performance.now();
     const SCENE_MS = 4800;
 
+    const reasonMap = {
+      offline: vi ? "Đang offline" : "Offline",
+      timeout: vi ? "Mạng/VPN chậm" : "Timeout",
+      network: vi ? "Mạng/VPN chưa tới API" : "API unreachable",
+      rate_limited: vi ? "Hết lượt AI hôm nay" : "Daily AI limit",
+    };
+    const reasonText = !isAiDirected && fallbackReason
+      ? (reasonMap[fallbackReason] || String(fallbackReason).slice(0, 28))
+      : "";
+
     hostEl.innerHTML = `
       <div class="wt-anim-player">
         <div class="wt-anim-top">
           <div class="wt-anim-title-wrap">
             <span class="wt-anim-badge ${isAiDirected ? "ai" : "off"}">${esc(isAiDirected ? s.aiBadge : s.offlineBadge)}</span>
+            ${reasonText ? `<span class="wt-anim-reason">${esc(reasonText)}</span>` : ""}
+            ${!isAiDirected && retryCtx ? `<button type="button" class="wt-anim-retry" data-anim-retry-ai="1">${vi ? "↻ Thử AI Online" : "↻ Retry AI"}</button>` : ""}
             <strong class="wt-anim-title">${esc(anim.title || "")}</strong>
           </div>
           <span class="wt-anim-metric" data-anim-metric="1"></span>
@@ -804,6 +842,10 @@
 
     hostEl.querySelector("[data-anim-prev]").addEventListener("click", () => goScene(idx - 1));
     hostEl.querySelector("[data-anim-next]").addEventListener("click", () => goScene(idx + 1));
+    const retryAiBtn = hostEl.querySelector("[data-anim-retry-ai]");
+    if (retryAiBtn && retryCtx) {
+      retryAiBtn.addEventListener("click", () => launchAnimation(hostEl, retryCtx));
+    }
     hostEl.querySelector("[data-anim-replay]").addEventListener("click", () => {
       playing = true;
       goScene(0);
@@ -865,13 +907,23 @@
     const deviceId = (localStorage.getItem("wt_device_id") || "wt_anim_dev").trim();
     let anim = null;
     let isAiDirected = false;
+    let fallbackReason = "";
+
+    const fetchFn = (() => {
+      try {
+        if (window.top && window.top !== window && typeof window.top.fetch === "function" && window.top.__WT_TAURI_BRIDGE__) {
+          return window.top.fetch.bind(window.top);
+        }
+      } catch (_) {}
+      return window.fetch.bind(window);
+    })();
 
     if (navigator.onLine !== false) {
       let timerId = null;
       try {
         const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-        if (ctrl) timerId = setTimeout(() => ctrl.abort(), 22000);
-        const res = await fetch(API_ENDPOINT, {
+        if (ctrl) timerId = setTimeout(() => ctrl.abort(), 32000);
+        const res = await fetchFn(API_ENDPOINT, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           signal: ctrl ? ctrl.signal : undefined,
@@ -892,10 +944,20 @@
         if (res.ok && data && data.ok && data.animation && Array.isArray(data.animation.scenes) && data.animation.scenes.length) {
           anim = data.animation;
           isAiDirected = true;
+        } else if (res.status === 429 || (data && data.rate_limited)) {
+          fallbackReason = "rate_limited";
+        } else if (!res.ok) {
+          fallbackReason = `HTTP ${res.status}`;
+        } else {
+          fallbackReason = "fallback";
         }
-      } catch (_) {
+      } catch (err) {
         if (timerId) clearTimeout(timerId);
+        const msg = String((err && err.message) || "");
+        fallbackReason = /abort|timeout/i.test(msg) ? "timeout" : "network";
       }
+    } else {
+      fallbackReason = "offline";
     }
 
     if (!anim) {
@@ -903,7 +965,7 @@
       isAiDirected = false;
     }
 
-    renderPlayer(hostEl, anim, lang, isAiDirected);
+    renderPlayer(hostEl, anim, lang, isAiDirected, fallbackReason, ctx);
   }
 
   window.WaterTechAnimEngine = {

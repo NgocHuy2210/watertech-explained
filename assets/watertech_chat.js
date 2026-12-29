@@ -2631,6 +2631,7 @@
     const resolvedTier = (st.installed && st.active_tier) ? st.active_tier
       : ((Array.isArray(st.tiers) && st.tiers.find((t) => t && t.installed)?.tier) || "standard");
     const isUltra = resolvedTier === "ultra";
+    const isVi = respLang === "vi";
     const llmBadgeTitle = isUltra
       ? (isVi ? "🏆 Qwen3-4B Ultra Offline (100% · 0 mạng)" : "🏆 Qwen3-4B Ultra Offline (100% · 0 net)")
       : (isVi ? "🧠 Qwen3-1.7B Offline Pro (0 mạng)" : "🧠 Qwen3-1.7B Offline Pro (0 net)");
@@ -2638,7 +2639,6 @@
     const pack = (respLang === "es" || respLang === "ja" || respLang === "zh" || respLang === "ar")
       ? (kbLangCache[respLang] || null)
       : null;
-    const isVi = respLang === "vi";
     // Compact Top-2 snippets (<= ~170 tokens) for 3x faster mobile CPU prefill!
     const ctxParts = (hits || []).slice(0, 2).map((h, i) => {
       const tr = (pack && h.id && pack[h.id]) ? pack[h.id] : null;
@@ -3171,12 +3171,30 @@
     }
 
     function probeNetworkReachable(timeoutMs) {
+      if (!DEFAULT_ENDPOINT) return Promise.resolve(true);
+      const ms = Math.max(timeoutMs || 7500, 5000);
+      if (typeof fetch === "function") {
+        let timer = null;
+        const ac = typeof AbortController !== "undefined" ? new AbortController() : null;
+        if (ac) timer = setTimeout(() => { try { ac.abort(); } catch (_) {} }, ms);
+        return fetch(DEFAULT_ENDPOINT, {
+          method: "OPTIONS",
+          signal: ac ? ac.signal : undefined,
+        })
+          .then((res) => {
+            if (timer) clearTimeout(timer);
+            return Boolean(res && res.status >= 200 && res.status < 500);
+          })
+          .catch(() => {
+            if (timer) clearTimeout(timer);
+            return false;
+          });
+      }
       return new Promise((resolve) => {
-        if (!DEFAULT_ENDPOINT) { resolve(true); return; }
         try {
           const xhr = new XMLHttpRequest();
           xhr.open("OPTIONS", DEFAULT_ENDPOINT, true);
-          xhr.timeout = timeoutMs || 3500;
+          xhr.timeout = ms;
           xhr.onload = () => resolve(xhr.status >= 200 && xhr.status < 500);
           xhr.onerror = () => resolve(false);
           xhr.ontimeout = () => resolve(false);
@@ -6105,11 +6123,86 @@
       });
     }
 
+    async function tryInlineOfflineProLlm(q, hits, respLang, opts) {
+      const api = (window.top && window.top.WaterTechOfflinePro) || window.WaterTechOfflinePro;
+      if (!api || typeof api.generate !== "function" || typeof api.status !== "function") return null;
+      if (localStorage.getItem("wt_offline_pro_enabled_v1") === "0") return null;
+      let isVip = false;
+      try {
+        isVip = Boolean((localStorage.getItem("wt_pro_key") || "").trim()) ||
+          Boolean(window.WaterTechVIP && typeof window.WaterTechVIP.isVerifiedPro === "function" && window.WaterTechVIP.isVerifiedPro());
+      } catch (_) {}
+      if (!isVip) return null;
+
+      let st = null;
+      try { st = await api.status(); } catch (_) { return null; }
+      const hasAnyInstalled = Boolean(st && (st.installed || (Array.isArray(st.tiers) && st.tiers.some((t) => t && t.installed))));
+      if (!hasAnyInstalled) return null;
+      const resolvedTier = (st.installed && st.active_tier) ? st.active_tier
+        : ((Array.isArray(st.tiers) && st.tiers.find((t) => t && t.installed)?.tier) || "standard");
+
+      const isVi = respLang === "vi";
+      const pack = (respLang === "es" || respLang === "ja" || respLang === "zh" || respLang === "ar")
+        ? (kbLangCache[respLang] || null)
+        : null;
+      const ctxParts = [];
+      if (opts && opts.referenceExplanation) {
+        ctxParts.push(`[0] ${String(opts.referenceExplanation).slice(0, 520)}`);
+      }
+      (hits || []).slice(0, 2).forEach((h, i) => {
+        const tr = (pack && h.id && pack[h.id]) ? pack[h.id] : null;
+        const ttl = cleanOfflineTitle(tr ? tr.t : ((isVi && h.title_vi) ? h.title_vi : h.title));
+        const sum = String(tr ? tr.s : (isVi ? (h.summary_vi || h.summary || "") : (h.summary || ""))).slice(0, 220);
+        const cst = String(tr ? tr.c : (isVi ? (h.constants_vi || h.constants || "") : (h.constants || ""))).slice(0, 140);
+        ctxParts.push(`[${i + 1}] ${ttl}: ${sum}${cst ? " (" + cst + ")" : ""}`);
+      });
+      const guardRule = isVi
+        ? "Chỉ dùng số liệu có trong đề bài và mục [0]-[2]. Trả lời rõ ràng, trực quan, tối đa 4 câu."
+        : "Use only verified figures from the question and notes [0]-[2]. Reply clearly in at most 4 concise sentences.";
+      const ctx = `${guardRule}\n${ctxParts.join("\n")}`.slice(0, 960);
+      const compactQ = String(q || "").replace(/\s+/g, " ").trim().slice(0, 620);
+      const reqId = `sp-aipro-${Date.now()}`;
+
+      let acc = "";
+      let unlistenTok = null;
+      if (opts && typeof opts.onStream === "function" && typeof api.onToken === "function") {
+        try {
+          unlistenTok = await api.onToken((ev) => {
+            if (!ev || ev.request_id !== reqId) return;
+            acc += String(ev.delta || "");
+            try { opts.onStream(acc, resolvedTier); } catch (_) {}
+          });
+        } catch (_) {}
+      }
+      try {
+        const done = await api.generate({
+          request_id: reqId,
+          query: compactQ,
+          context: ctx,
+          lang: respLang,
+          max_tokens: 210,
+          temperature: 0.12,
+        });
+        const outText = String((done && done.text) ? done.text : acc).trim();
+        if (!outText) return null;
+        const gate = numericFaithGate(outText, ctxParts.join("\n"), compactQ);
+        if (!gate.ok) return null;
+        return {
+          text: outText,
+          tier: (done && done.tier) || resolvedTier,
+          elapsedMs: done ? Number(done.elapsed_ms || 0) : 0,
+        };
+      } catch (_) {
+        return null;
+      } finally {
+        if (typeof unlistenTok === "function") { try { unlistenTok(); } catch (_) {} }
+      }
+    }
+
     async function queryInline(question, opts = {}) {
       const q = String(question || "").trim();
       if (!q) return { ok: false, error: "Empty question" };
       const { doc: activeDoc, file: activePage } = getActiveLabDocAndFile();
-      const onBuilder = activePage === "custom_process_builder.html";
       const activeLabTitle = getActiveLabTitle(activePage, activeDoc);
       const rawLive = collectLiveLabState();
       const focusNote = opts.elementName ? `Selected element: ${opts.elementName}` : "";
@@ -6131,8 +6224,10 @@
         ? `${q}\n(Keep the answer concise and practical: 3–5 short bullet points with key engineering numbers/formulas, easy to scan in a compact inspector popup.)`
         : q;
 
-      try {
-        if (DEFAULT_ENDPOINT && isNetworkUsable()) {
+      let failReason = "";
+      const browserOnline = typeof navigator === "undefined" || navigator.onLine !== false;
+      if (DEFAULT_ENDPOINT && browserOnline) {
+        try {
           const payload = JSON.stringify({
             question: promptQ,
             page: activePage,
@@ -6146,59 +6241,102 @@
             lang: uiLang,
             ref: refSrc,
           });
+          const doPost = async () => {
+            const ac = typeof AbortController !== "undefined" ? new AbortController() : null;
+            const tId = ac ? setTimeout(() => { try { ac.abort(); } catch (_) {} }, 28000) : null;
+            try {
+              const r = await fetch(DEFAULT_ENDPOINT, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                signal: ac ? ac.signal : undefined,
+                body: payload,
+              });
+              if (tId) clearTimeout(tId);
+              return r;
+            } catch (e) {
+              if (tId) clearTimeout(tId);
+              throw e;
+            }
+          };
           let res;
           try {
-            res = await fetch(DEFAULT_ENDPOINT, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: payload,
-            });
+            res = await doPost();
           } catch (_) {
-            await new Promise((r) => setTimeout(r, 500));
-            res = await fetch(DEFAULT_ENDPOINT, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: payload,
-            });
+            await new Promise((r) => setTimeout(r, 450));
+            res = await doPost();
           }
           const data = await res.json();
+          setNetworkReachable(true, "inline-ok");
+          if (res.status === 403 && data && data.code === "VIP_BLOCKED") {
+            return {
+              ok: false,
+              vipBlocked: true,
+              error: data.error || (uiLang === "vi" ? "Mã VIP đã hết hạn hoặc vượt quá số thiết bị." : "VIP key expired or exceeded device limit."),
+            };
+          }
           if (res.status === 429) {
             return {
               ok: false,
               rateLimited: true,
-              error: data.error || (uiLang === "vi" ? "Bạn đã dùng hết 8 câu hỏi miễn phí hôm nay." : "Daily free limit reached (8 questions/day)."),
+              error: data.error || (uiLang === "vi" ? "Bạn đã dùng hết lượt hỏi miễn phí hôm nay." : "Daily free limit reached."),
             };
           }
           if (!res.ok) {
-            throw new Error(data.error || `HTTP ${res.status}`);
+            failReason = `HTTP ${res.status}`;
+            throw new Error((data && data.error) || failReason);
           }
-          const ans = data.answer || "No response.";
-          return { ok: true, answer: ans, html: renderRichText(ans), guardBlocked: isPolicyRefusalAnswer(ans, data) };
+          const ans = (data && data.answer) || "No response.";
+          return {
+            ok: true,
+            answer: ans,
+            html: renderRichText(ans),
+            source: "cloud",
+            provider: (res.headers && res.headers.get("x-ai-provider")) || "cloud",
+            guardBlocked: isPolicyRefusalAnswer(ans, data),
+          };
+        } catch (err) {
+          const msg = String((err && err.message) || "");
+          if (!failReason) {
+            failReason = /abort|timeout/i.test(msg) ? "timeout" : "network";
+          }
         }
-      } catch (err) {
-        // Graceful fallback to local public_kb.json + built-in Glossary + cached VIP Study Pack if offline/CORS
-        try {
-          const kb = await loadKB();
-          await ensureSemanticRouter();
-          const queryText = opts.elementName ? `${opts.elementName} ${q}` : q;
-          await ensureKbLangPack(detectQueryLang(queryText, uiLang));
-          const hits = localSearchKB(kb, queryText, activePage, uiLang);
-          const ans = formatOfflineKbAnswer(hits, uiLang, activePage, 2, queryText);
-          return { ok: true, answer: ans, html: renderRichText(ans), fromLocalKB: true };
-        } catch (_) {}
-        return { ok: false, error: err.message || "Network error" };
+      } else {
+        failReason = "offline";
       }
-      // Offline direct path (navigator.onLine === false)
+
+      // Offline / Unreachable fallback: 1) Try VIP On-Device Qwen3-1.7B/4B Pro first; 2) Verified Local KB
       try {
         const kb = await loadKB();
         await ensureSemanticRouter();
         const queryText = opts.elementName ? `${opts.elementName} ${q}` : q;
-        await ensureKbLangPack(detectQueryLang(queryText, uiLang));
+        const respLang = detectQueryLang(queryText, uiLang);
+        await ensureKbLangPack(respLang);
         const hits = localSearchKB(kb, queryText, activePage, uiLang);
+        if (!opts.skipOfflineLlm) {
+          const llmRes = await tryInlineOfflineProLlm(promptQ, hits, respLang, opts);
+          if (llmRes && llmRes.text) {
+            return {
+              ok: true,
+              answer: llmRes.text,
+              html: renderRichText(llmRes.text),
+              source: "offline_llm",
+              fromOfflineLlm: true,
+              offlineTier: llmRes.tier,
+              fallbackReason: failReason,
+            };
+          }
+        }
         const ans = formatOfflineKbAnswer(hits, uiLang, activePage, 2, queryText);
-        return { ok: true, answer: ans, html: renderRichText(ans), fromLocalKB: true };
+        return {
+          ok: true,
+          answer: ans,
+          html: renderRichText(ans),
+          source: "offline_kb",
+          fromLocalKB: true,
+          fallbackReason: failReason,
+        };
       } catch (_) {}
-      return { ok: false, error: "Unavailable" };
+      return { ok: false, error: failReason || "Unavailable" };
     }
 
     window.WaterTechChat = {

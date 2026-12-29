@@ -58,7 +58,10 @@
       inputPlaceholder: "Chưa hiểu chỗ nào? Hỏi Gia sư AI ngay tại đây...",
       sendBtn: "Hỏi →",
       thinking: "⏳ Gia sư AI đang soạn lời giải trực quan...",
-      offlineTag: "⚡ Trả lời từ Kho kiến thức Offline",
+      cloudTag: "✨ Gia sư AI Online",
+      llmTag: "🧠 Gia sư AI Offline (Qwen3)",
+      offlineTag: "⚡ Kho kiến thức Offline",
+      retryOnline: "↻ Thử gọi AI Online",
       openChatLink: "Mở khung chat lớn ↗",
       backToStudy: "← Quay lại Study Pack",
       openNewTab: "↗ Mở toàn màn hình",
@@ -89,7 +92,10 @@
       inputPlaceholder: "Still unsure about a step? Ask your AI Tutor here...",
       sendBtn: "Ask →",
       thinking: "⏳ AI Tutor is crafting a clear visual explanation...",
-      offlineTag: "⚡ Answered from Offline Verified KB",
+      cloudTag: "✨ Online AI Tutor",
+      llmTag: "🧠 Offline AI Tutor (Qwen3)",
+      offlineTag: "⚡ Offline Verified KB",
+      retryOnline: "↻ Retry Online AI",
       openChatLink: "Open full chat ↗",
       backToStudy: "← Back to Study Pack",
       openNewTab: "↗ Open full screen",
@@ -120,7 +126,10 @@
       inputPlaceholder: "¿Dudas en algún paso? Pregunta al Tutor IA...",
       sendBtn: "Enviar →",
       thinking: "⏳ El Tutor IA está preparando la explicación...",
-      offlineTag: "⚡ Respuesta desde Base Offline",
+      cloudTag: "✨ Tutor IA Online",
+      llmTag: "🧠 Tutor IA Offline (Qwen3)",
+      offlineTag: "⚡ Base Offline",
+      retryOnline: "↻ Reintentar Online",
       openChatLink: "Abrir chat completo ↗",
       backToStudy: "← Volver al Study Pack",
       openNewTab: "↗ Pantalla completa",
@@ -151,7 +160,10 @@
       inputPlaceholder: "わからない箇所をAIチューターに質問...",
       sendBtn: "質問 →",
       thinking: "⏳ AIチューターが解説を作成中...",
-      offlineTag: "⚡ オフライン検証済みKBより回答",
+      cloudTag: "✨ オンライン AI チューター",
+      llmTag: "🧠 オフライン AI (Qwen3)",
+      offlineTag: "⚡ オフラインKB",
+      retryOnline: "↻ オンライン再試行",
       openChatLink: "チャット全画面 ↗",
       backToStudy: "← Study Pack に戻る",
       openNewTab: "↗ 別タブで開く",
@@ -182,7 +194,10 @@
       inputPlaceholder: "哪一步没看懂？直接问 AI 导师...",
       sendBtn: "提问 →",
       thinking: "⏳ AI 导师正在整理清晰解答...",
-      offlineTag: "⚡ 来自离线认证知识库",
+      cloudTag: "✨ 在线 AI 导师",
+      llmTag: "🧠 离线 AI 导师 (Qwen3)",
+      offlineTag: "⚡ 离线知识库",
+      retryOnline: "↻ 重试在线 AI",
       openChatLink: "打开完整对话 ↗",
       backToStudy: "← 返回学习宝典",
       openNewTab: "↗ 全屏打开",
@@ -213,7 +228,10 @@
       inputPlaceholder: "اسأل المعلّم الذكي عن أي خطوة غير واضحة...",
       sendBtn: "اسأل ←",
       thinking: "⏳ المعلّم الذكي يجهّز الشرح...",
-      offlineTag: "⚡ إجابة من قاعدة المعرفة أوفلاين",
+      cloudTag: "✨ معلّم AI أونلاين",
+      llmTag: "🧠 معلّم AI أوفلاين (Qwen3)",
+      offlineTag: "⚡ قاعدة المعرفة أوفلاين",
+      retryOnline: "↻ إعادة المحاولة أونلاين",
       openChatLink: "فتح المحادثة الكاملة ↗",
       backToStudy: "→ العودة للحزمة الدراسية",
       openNewTab: "↗ ملء الشاشة",
@@ -498,7 +516,7 @@
     return lines.map((ln) => `<p>${ln}</p>`).join("");
   }
 
-  async function askTutor(prompt, history, elementName, lang) {
+  async function askTutor(prompt, history, elementName, lang, extraOpts) {
     // 1. Prefer unified WaterTechChat bridge on current window or parent/top (Android App #lab-iframe!)
     let bridge = getChatBridge();
     if (!bridge) {
@@ -509,11 +527,11 @@
       }
     }
     if (bridge) {
-      return bridge.queryInline(prompt, {
+      return bridge.queryInline(prompt, Object.assign({
         history: history || [],
         elementName: elementName || "Study Pack Tutor",
         concise: false,
-      });
+      }, extraOpts || {}));
     }
 
     // 2. Direct API fallback (also seamlessly routed through Rust wt_api_fetch on Android App!)
@@ -540,10 +558,35 @@
         return { ok: false, error: (data && data.error) || `HTTP ${res.status}` };
       }
       const ans = (data && data.answer) || "";
-      return { ok: true, answer: ans, html: renderSimpleMarkdown(ans) };
+      return { ok: true, answer: ans, html: renderSimpleMarkdown(ans), source: "cloud" };
     } catch (err) {
       return { ok: false, error: (err && err.message) || "Offline — cannot reach AI Tutor." };
     }
+  }
+
+  function formatFallbackHint(reason, lang) {
+    const vi = lang === "vi";
+    if (!reason) return "";
+    if (reason === "offline") return vi ? "Đang không có mạng" : "Device offline";
+    if (reason === "timeout") return vi ? "Mạng/VPN phản hồi chậm" : "Network/VPN timeout";
+    if (reason === "network") return vi ? "Không nối được máy chủ AI (kiểm tra mạng/VPN)" : "Cannot reach AI API (check network/VPN)";
+    return String(reason).slice(0, 40);
+  }
+
+  function buildSourceBadgeRow(res, t, lang, allowRetry) {
+    const isLlm = Boolean(res && res.fromOfflineLlm);
+    const isKb = Boolean(res && res.fromLocalKB);
+    if (!isLlm && !isKb) {
+      return `<div class="sp-tutor-badge-row"><span class="sp-tutor-badge cloud">${esc(t.cloudTag || "✨ Online AI")}</span></div>`;
+    }
+    const cls = isLlm ? "llm" : "kb";
+    const lbl = isLlm ? (t.llmTag || "🧠 Offline AI (Qwen3)") : (t.offlineTag || "⚡ Offline KB");
+    const hint = formatFallbackHint(res.fallbackReason, lang);
+    return `<div class="sp-tutor-badge-row">` +
+      `<span class="sp-tutor-badge ${cls}">${esc(lbl)}</span>` +
+      (hint ? `<span class="sp-tutor-hint">${esc(hint)}</span>` : "") +
+      (allowRetry ? `<button type="button" class="sp-tutor-retry" data-tutor-retry="1">${esc(t.retryOnline || "↻ Retry Online")}</button>` : "") +
+    `</div>`;
   }
 
   function buildRoleInstruction(lang) {
@@ -582,10 +625,13 @@
       const socraticPrompt = lang === "vi"
         ? `${buildRoleInstruction("vi")}\n\nSinh viên đang làm câu hỏi thuộc ${ctx.chapterTitle}:\n"${ctx.question}"\n\nNHIỆM VỤ BẮT BUỘC: TUYỆT ĐỐI KHÔNG tiết lộ đáp án đúng A/B/C/D hay kết quả số cuối cùng! Chỉ gợi ý ngắn gọn 2 bước: (1) Công thức hoặc quy luật vật lý/sinh học cốt lõi cần dùng, (2) Lưu ý đổi đơn vị hoặc điểm bẫy cần tránh để sinh viên tự tính ra đáp án.`
         : `${buildRoleInstruction(lang)}\n\nA learner is solving a question in ${ctx.chapterTitle}:\n"${ctx.question}"\n\nSTRICT RULE: NEVER reveal the final answer letter (A/B/C/D) or final numeric result! Give ONLY a 2-step Socratic nudge: (1) the core equation or physical principle, and (2) the key unit conversion or common trap so the learner solves it themselves.`;
-      const res = await askTutor(socraticPrompt, [], `${ctx.chapterTitle} — Hint`, lang);
+      const res = await askTutor(socraticPrompt, [], `${ctx.chapterTitle} — Hint`, lang, {
+        referenceExplanation: ctx.question || "",
+      });
       if (res && res.ok) {
         out.innerHTML = `
-          <div class="sp-tutor-head"><strong>${esc(t.hintTitle)}</strong>${res.fromLocalKB ? `<span class="sp-tutor-badge">${esc(t.offlineTag)}</span>` : ""}</div>
+          <div class="sp-tutor-head"><strong>${esc(t.hintTitle)}</strong></div>
+          ${buildSourceBadgeRow(res, t, lang, false)}
           <div class="sp-tutor-md">${res.html || esc(res.answer)}</div>
         `;
       } else {
@@ -733,27 +779,42 @@
       labBtn.addEventListener("click", () => openInlineLab(ctx.labFile, ctx.labTitle || ctx.chapterTitle, lang));
     }
 
-    async function runTutorQuery(displayLabel, fullPrompt) {
-      const bubbleUser = document.createElement("div");
-      bubbleUser.className = "sp-tutor-msg user";
-      bubbleUser.textContent = displayLabel;
-      threadEl.appendChild(bubbleUser);
+    async function runTutorQuery(displayLabel, fullPrompt, existingBubble) {
+      let bubbleAi = existingBubble;
+      if (!bubbleAi) {
+        const bubbleUser = document.createElement("div");
+        bubbleUser.className = "sp-tutor-msg user";
+        bubbleUser.textContent = displayLabel;
+        threadEl.appendChild(bubbleUser);
 
-      const bubbleAi = document.createElement("div");
-      bubbleAi.className = "sp-tutor-msg ai";
+        bubbleAi = document.createElement("div");
+        bubbleAi.className = "sp-tutor-msg ai";
+        threadEl.appendChild(bubbleAi);
+      }
       bubbleAi.innerHTML = `<div class="sp-tutor-loading">${esc(t.thinking)}</div>`;
-      threadEl.appendChild(bubbleAi);
       bubbleAi.scrollIntoView({ behavior: "smooth", block: "nearest" });
 
       const topicTag = (ctx.question || ctx.chapterTitle || "").slice(0, 140);
-      const res = await askTutor(fullPrompt, thread.slice(-4), topicTag, lang);
+      const refExp = [ctx.question, ctx.correctText || ctx.answer, ctx.explanation].filter(Boolean).join(" | ").slice(0, 520);
+      const res = await askTutor(fullPrompt, thread.slice(-4), topicTag, lang, {
+        referenceExplanation: refExp,
+        onStream: (partial) => {
+          bubbleAi.innerHTML = `<div class="sp-tutor-badge-row"><span class="sp-tutor-badge llm">${esc(t.llmTag || "🧠 Offline AI (Qwen3)")}</span></div><div class="sp-tutor-md">${renderSimpleMarkdown(partial)}</div>`;
+        },
+      });
       if (res && res.ok) {
-        thread.push({ role: "user", content: displayLabel });
-        thread.push({ role: "assistant", content: res.answer || "" });
+        if (!existingBubble) {
+          thread.push({ role: "user", content: displayLabel });
+          thread.push({ role: "assistant", content: res.answer || "" });
+        }
         bubbleAi.innerHTML = `
-          ${res.fromLocalKB ? `<div class="sp-tutor-badge" style="margin-bottom:5px;">${esc(t.offlineTag)}</div>` : ""}
+          ${buildSourceBadgeRow(res, t, lang, true)}
           <div class="sp-tutor-md">${res.html || esc(res.answer)}</div>
         `;
+        const retryBtn = bubbleAi.querySelector("[data-tutor-retry]");
+        if (retryBtn) {
+          retryBtn.addEventListener("click", () => runTutorQuery(displayLabel, fullPrompt, bubbleAi));
+        }
       } else {
         bubbleAi.innerHTML = `<div style="color:var(--warn);font-weight:700;">⚠️ ${esc((res && res.error) || "Unavailable")}</div>`;
       }
