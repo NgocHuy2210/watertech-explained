@@ -38,16 +38,16 @@
       tutorTitle: "🧑‍🏫 Gia sư AI kèm 1-1",
       roles: { student: "🎓 Gia sư Sinh viên", ops: "🔧 Cố vấn Vận hành", design: "📐 Đồng thiết kế" },
       rolePrompt: {
-        student: "Bạn là Gia sư Kỹ thuật Xử lý nước thải tận tâm dạy sinh viên đại học. Giải thích trực quan bằng ví dụ gần gũi, từng bước rõ ràng, nhấn mạnh đổi đơn vị và bản chất — không nói kiểu sách giáo khoa khô khan.",
-        ops: "Bạn là Kỹ sư trưởng Vận hành trạm XLNT kèm kỹ sư hiện trường. Tập trung vào dấu hiệu nhận biết ngoài công trình, kiểm tra thông số vận hành nhanh, sai lầm cần tránh và thao tác xử lý ngay.",
-        design: "Bạn là Kỹ sư Chủ trì Thiết kế trạm XLNT. Tập trung vào thông số thiết kế, hệ số an toàn, kiểm tra thủy lực giờ cao điểm và biên dự phòng thực tế.",
+        student: "Vai: Gia sư Sinh viên (dễ hiểu, trực quan)",
+        ops: "Vai: Kỹ sư trưởng Vận hành (thực chiến hiện trường)",
+        design: "Vai: Kỹ sư Chủ trì Thiết kế (thông số & hệ số an toàn)",
       },
       hintBtn: "💡 Bí quá? Nhờ Gia sư AI gợi ý (không lộ đáp án)",
       hintTitle: "💡 Gợi ý từng bước từ Gia sư AI (chưa lộ đáp án)",
       hintThinking: "⏳ Gia sư đang xem đề và chuẩn bị gợi ý 2 bước...",
       whyWrong: (letter) => `🔍 Vì sao chọn ${letter} lại sai?`,
       explainSimple: "🎓 Giảng lại thật dễ hiểu",
-      realPlant: "🏭 Ví dụ thực tế nhà máy",
+      realPlant: "🏭 Ca sự cố nhà máy",
       openLabChip: "🔬 Xem mô phỏng trực quan",
       chAskIntuition: "💡 Giải thích bản chất bằng ví dụ đời thường",
       chAskTraps: "⚠️ 3 lỗi sinh viên hay sai nhất chương này",
@@ -72,16 +72,16 @@
       tutorTitle: "🧑‍🏫 1-on-1 AI Tutor",
       roles: { student: "🎓 Student Tutor", ops: "🔧 Plant Ops Coach", design: "📐 Design Mentor" },
       rolePrompt: {
-        student: "You are a patient Wastewater Engineering Tutor coaching a university student. Use clear physical intuition, step-by-step unit checks, and friendly analogies instead of dry textbook prose.",
-        ops: "You are a Chief Plant Operator coaching a field operator. Focus on observable field symptoms, quick operational checks, common mistakes, and immediate corrective actions.",
-        design: "You are a Lead Wastewater Process Engineer mentoring a design engineer. Focus on sizing criteria, safety factors, peak-hour hydraulic checks, and practical design margins.",
+        student: "Role: Student Tutor (intuitive, step-by-step)",
+        ops: "Role: Chief Plant Operator (field checks & fixes)",
+        design: "Role: Lead Design Engineer (sizing & safety margins)",
       },
       hintBtn: "💡 Stuck? Ask AI Tutor for a Socratic hint (no spoilers)",
       hintTitle: "💡 Socratic Hint from AI Tutor (answer hidden)",
       hintThinking: "⏳ AI Tutor is preparing a 2-step hint...",
       whyWrong: (letter) => `🔍 Why is choice ${letter} wrong?`,
       explainSimple: "🎓 Explain step-by-step intuitively",
-      realPlant: "🏭 Real plant example",
+      realPlant: "🏭 Plant Incident Drill",
       openLabChip: "🔬 Open interactive visual lab",
       chAskIntuition: "💡 Explain the core intuition with an analogy",
       chAskTraps: "⚠️ Top 3 exam traps in this chapter",
@@ -115,7 +115,7 @@
       hintThinking: "⏳ Preparando pista de 2 pasos...",
       whyWrong: (letter) => `🔍 ¿Por qué la opción ${letter} es incorrecta?`,
       explainSimple: "🎓 Explicar paso a paso fácil",
-      realPlant: "🏭 Ejemplo real en planta",
+      realPlant: "🏭 Caso de Falla Real",
       openLabChip: "🔬 Abrir simulación visual",
       chAskIntuition: "💡 Explicar la intuición física con un ejemplo",
       chAskTraps: "⚠️ 3 errores más frecuentes en examen",
@@ -149,7 +149,7 @@
       hintThinking: "⏳ 2ステップのヒントを作成中...",
       whyWrong: (letter) => `🔍 なぜ選択肢 ${letter} は間違い？`,
       explainSimple: "🎓 初心者向けにステップ解説",
-      realPlant: "🏭 実処理場での具体例",
+      realPlant: "🏭 現場トラブル演習",
       openLabChip: "🔬 視覚シミュレーションを開く",
       chAskIntuition: "💡 身近なたとえで本質を解説",
       chAskTraps: "⚠️ この章でよくある3つの計算ミス",
@@ -183,7 +183,7 @@
       hintThinking: "⏳ AI 导师正在准备两步提示...",
       whyWrong: (letter) => `🔍 为什么选 ${letter} 不对？`,
       explainSimple: "🎓 用大白话分步再讲一遍",
-      realPlant: "🏭 结合水厂实际案例",
+      realPlant: "🏭 水厂故障实战",
       openLabChip: "🔬 打开可视化仿真实验",
       chAskIntuition: "💡 用生活类比讲清本章本质",
       chAskTraps: "⚠️ 本章考试最容易踩的 3 个坑",
@@ -217,7 +217,7 @@
       hintThinking: "⏳ جارٍ تجهيز تلميح من خطوتين...",
       whyWrong: (letter) => `🔍 لماذا الخيار ${letter} خاطئ؟`,
       explainSimple: "🎓 اشرحها ببساطة خطوة بخطوة",
-      realPlant: "🏭 مثال واقعي من المحطة",
+      realPlant: "🏭 حالة عطل ميدانية",
       openLabChip: "🔬 فتح المحاكاة التفاعلية",
       chAskIntuition: "💡 اشرح الجوهر بمثال يومي بسيط",
       chAskTraps: "⚠️ أشهر 3 أخطاء في هذا الفصل",
@@ -622,9 +622,10 @@
       btn.disabled = true;
       out.style.display = "block";
       out.innerHTML = `<div class="sp-tutor-loading">${esc(t.hintThinking)}</div>`;
+      const qShort = String(ctx.question || "").slice(0, 170);
       const socraticPrompt = lang === "vi"
-        ? `${buildRoleInstruction("vi")}\n\nSinh viên đang làm câu hỏi thuộc ${ctx.chapterTitle}:\n"${ctx.question}"\n\nNHIỆM VỤ BẮT BUỘC: TUYỆT ĐỐI KHÔNG tiết lộ đáp án đúng A/B/C/D hay kết quả số cuối cùng! Chỉ gợi ý ngắn gọn 2 bước: (1) Công thức hoặc quy luật vật lý/sinh học cốt lõi cần dùng, (2) Lưu ý đổi đơn vị hoặc điểm bẫy cần tránh để sinh viên tự tính ra đáp án.`
-        : `${buildRoleInstruction(lang)}\n\nA learner is solving a question in ${ctx.chapterTitle}:\n"${ctx.question}"\n\nSTRICT RULE: NEVER reveal the final answer letter (A/B/C/D) or final numeric result! Give ONLY a 2-step Socratic nudge: (1) the core equation or physical principle, and (2) the key unit conversion or common trap so the learner solves it themselves.`;
+        ? `[GỢI Ý SOCRATIC · CẤM LỘ ĐÁP ÁN A/B/C/D · KHÔNG CHÀO · ≤90 TỪ] ${buildRoleInstruction("vi")}. Đề: "${qShort}". Chỉ gợi ý 2 bước ngắn: 1) Quy luật/công thức lõi cần dùng; 2) Bẫy đơn vị/điều kiện cần chú ý để tự suy ra đáp án.`
+        : `[SOCRATIC HINT · NEVER REVEAL ANSWER · NO GREETING · <=90 WORDS] ${buildRoleInstruction(lang)}. Q: "${qShort}". Give ONLY 2 brief nudges: 1) Core equation/principle; 2) Unit trap to watch.`;
       const res = await askTutor(socraticPrompt, [], `${ctx.chapterTitle} — Hint`, lang, {
         referenceExplanation: ctx.question || "",
         forceOnline: true,
@@ -649,6 +650,11 @@
     const t = getUi(lang);
     const thread = [];
 
+    const qS = String(ctx.question || "").slice(0, 130);
+    const ansS = String(ctx.correctText || ctx.answer || "").slice(0, 95);
+    const pickS = String(ctx.pickedText || "").slice(0, 75);
+    const chS = String(ctx.chapterTitle || "").slice(0, 70);
+
     const chips = [];
     if (ctx.kind === "quiz") {
       if (ctx.isWrong && ctx.pickedLetter) {
@@ -657,8 +663,8 @@
           cls: "btn-gold",
           label: t.whyWrong(ctx.pickedLetter),
           prompt: lang === "vi"
-            ? `${buildRoleInstruction("vi")}\n\nSinh viên vừa làm SAI câu hỏi sau (${ctx.chapterTitle}):\n- Đề: "${ctx.question}"\n- Sinh viên đã chọn NHẦM: ${ctx.pickedLetter}. "${ctx.pickedText}"\n- Đáp án đúng là: ${ctx.correctLetter}. "${ctx.correctText}"\n- Giải thích gốc: "${ctx.explanation}"\n\nHãy đóng vai gia sư phân tích trực tiếp: (1) Vì sao suy nghĩ dẫn tới ${ctx.pickedLetter} bị bẫy? (2) Cách tính/nhớ bản chất ngắn gọn nhất để lần sau không bao giờ sai nữa.`
-            : `${buildRoleInstruction(lang)}\n\nLearner missed this question (${ctx.chapterTitle}):\n- Question: "${ctx.question}"\n- Learner picked WRONG: ${ctx.pickedLetter}. "${ctx.pickedText}"\n- Correct answer: ${ctx.correctLetter}. "${ctx.correctText}"\n- Reference solution: "${ctx.explanation}"\n\nCoach them directly: (1) Why choice ${ctx.pickedLetter} is a trap/misconception, and (2) the simplest mental model or step-by-step calculation so they master it.`,
+            ? `[SỬA LỖI SAI · KHÔNG CHÀO · KHÔNG GHI NGUỒN · ≤110 TỪ] Đề: "${qS}". Chọn nhầm ${ctx.pickedLetter}: "${pickS}". Đúng ${ctx.correctLetter}: "${ansS}". Chỉ viết: 1) ❌ Bẫy tư duy của ${ctx.pickedLetter}; 2) ✅ Mẹo kiểm tra 5 giây chọn ngay ${ctx.correctLetter}.`
+            : `[DIAGNOSE MISTAKE · NO GREETING · <=110 WORDS] Q: "${qS}". Wrong ${ctx.pickedLetter}: "${pickS}". Right ${ctx.correctLetter}: "${ansS}". Reply strictly with: 1) ❌ Why ${ctx.pickedLetter} traps learners; 2) ✅ 5-sec check confirming ${ctx.correctLetter}.`,
         });
       }
       chips.push({
@@ -666,16 +672,16 @@
         cls: "btn-primary",
         label: t.explainSimple,
         prompt: lang === "vi"
-          ? `${buildRoleInstruction("vi")}\n\nHãy giảng lại thật dễ hiểu (như dạy sinh viên năm 2 bằng ví dụ đời thường + từng bước số học rõ ràng) cho câu hỏi sau (${ctx.chapterTitle}):\n- Đề: "${ctx.question}"\n- Đáp án đúng: "${ctx.correctText}"\n- Giải thích gốc: "${ctx.explanation}"`
-          : `${buildRoleInstruction(lang)}\n\nRe-explain this question with an intuitive everyday analogy and crystal-clear step-by-step math (${ctx.chapterTitle}):\n- Question: "${ctx.question}"\n- Correct answer: "${ctx.correctText}"\n- Reference: "${ctx.explanation}"`,
+          ? `[GIẢNG DỄ HIỂU · KHÔNG CHÀO · KHÔNG GHI NGUỒN · ≤130 TỪ] ${buildRoleInstruction("vi")}. Đề: "${qS}" | Đúng: "${ansS}". Chỉ viết đúng 2 mục ngắn: 1) 💡 Ví dụ đời thường (2–3 câu dễ hình dung); 2) 🪜 3 gạch đầu dòng chốt con số & mẹo nhớ nhanh.`
+          : `[INTUITIVE EXPLAIN · NO GREETING · <=130 WORDS] ${buildRoleInstruction(lang)}. Q: "${qS}" | Right: "${ansS}". Write strictly 2 short parts: 1) 💡 Everyday analogy (2–3 lines); 2) 🪜 3 bullet takeaways with key numbers/units.`,
       });
       chips.push({
         id: "plant",
         cls: "",
         label: t.realPlant,
         prompt: lang === "vi"
-          ? `${buildRoleInstruction("vi")}\n\nCho 1 tình huống thực tế ngắn gọn ngoài nhà máy xử lý nước thải minh họa hậu quả nếu làm sai nguyên lý trong câu hỏi này (${ctx.chapterTitle}): "${ctx.question}" (Đáp án đúng: "${ctx.correctText}").`
-          : `${buildRoleInstruction(lang)}\n\nGive 1 concise real-world WWTP field scenario illustrating what goes wrong in practice if an engineer ignores the principle in: "${ctx.question}" (Correct: "${ctx.correctText}").`,
+          ? `[CA SỰ CỐ TRẠM THẬT · KHÔNG CHÀO · KHÔNG NHẮC LÝ THUYẾT · ≤130 TỪ] Chủ đề: "${qS}" (Chuẩn: "${ansS}"). Viết đúng 3 mục, đúng bản chất vật lý: 1) 🚨 Ca trực 02:00: Q trạm + 1 lỗi vận hành + 2 chỉ số đo lệch chuẩn; 2) 🔧 3 thao tác xử lý trong 15 phút; 3) 🎯 1 câu hỏi phản xạ ngắn để tôi gõ trả lời.`
+          : `[REAL PLANT INCIDENT · NO GREETING · NO THEORY RECAP · <=130 WORDS] Topic: "${qS}" (Rule: "${ansS}"). Write strictly 3 physically consistent blocks: 1) 🚨 02:00 AM Shift Log (Q + 1 operator error + 2 readings); 2) 🔧 3 immediate 15-min fixes; 3) 🎯 1 short decision question for me to answer below.`,
       });
     } else if (ctx.kind === "chapter") {
       chips.push({
@@ -683,24 +689,24 @@
         cls: "btn-primary",
         label: t.chAskIntuition,
         prompt: lang === "vi"
-          ? `${buildRoleInstruction("vi")}\n\nHãy tóm tắt bản chất cốt lõi của "${ctx.chapterTitle}" bằng 1 hình ảnh/ví dụ đời thường dễ nhớ trong 5 gạch đầu dòng ngắn cho người mới học.`
-          : `${buildRoleInstruction(lang)}\n\nExplain the core physical intuition of "${ctx.chapterTitle}" using a memorable everyday analogy in 5 crisp bullet points.`,
+          ? `[KHÔNG CHÀO · ≤130 TỪ] ${buildRoleInstruction("vi")}. Tóm tắt bản chất "${chS}" bằng 1 ví dụ đời thường + 4 gạch đầu dòng siêu gọn.`
+          : `[NO GREETING · <=130 WORDS] ${buildRoleInstruction(lang)}. Summarize "${chS}" with 1 everyday analogy + 4 crisp bullets.`,
       });
       chips.push({
         id: "traps",
         cls: "btn-gold",
         label: t.chAskTraps,
         prompt: lang === "vi"
-          ? `${buildRoleInstruction("vi")}\n\nLiệt kê 3 lỗi tính toán hoặc nhầm lẫn khái niệm phổ biến nhất trong "${ctx.chapterTitle}" và mẹo nhớ nhanh để tránh bẫy.`
-          : `${buildRoleInstruction(lang)}\n\nList the top 3 exam/design mistakes learners make in "${ctx.chapterTitle}" and quick memory rules to avoid them.`,
+          ? `[KHÔNG CHÀO · ≤130 TỪ] Liệt kê đúng 3 lỗi tính toán/vận hành hay sai nhất trong "${chS}" và mẹo tránh bẫy 1 dòng cho mỗi lỗi.`
+          : `[NO GREETING · <=130 WORDS] List the top 3 calculation/ops traps in "${chS}" with a 1-line check for each.`,
       });
       chips.push({
         id: "practice",
         cls: "",
         label: t.chAskPractice,
         prompt: lang === "vi"
-          ? `${buildRoleInstruction("vi")}\n\nHãy ra 1 bài tập tính nhanh thực tế (chỉ 2–3 dòng đề bài) thuộc "${ctx.chapterTitle}" để tôi tự giải, kèm gợi ý công thức nhưng CHƯA tiết lộ đáp số.`
-          : `${buildRoleInstruction(lang)}\n\nGive me 1 short practical calculation mini-problem (2–3 lines) for "${ctx.chapterTitle}" with the formula hint, WITHOUT revealing the final answer yet.`,
+          ? `[KHÔNG CHÀO · CHƯA LỘ ĐÁP SỐ · ≤90 TỪ] Ra 1 bài tính nhanh thực tế (2 dòng đề) thuộc "${chS}" + gợi ý công thức để tôi tự giải.`
+          : `[NO GREETING · HIDE ANSWER · <=90 WORDS] Give 1 short numerical drill (2 lines) for "${chS}" + formula hint only.`,
       });
     } else if (ctx.kind === "problem") {
       chips.push({
@@ -708,24 +714,24 @@
         cls: "btn-primary",
         label: t.probAskSteps,
         prompt: lang === "vi"
-          ? `${buildRoleInstruction("vi")}\n\nGiải thích thật chậm và trực quan từng bước đổi đơn vị của bài toán mẫu:\n"${ctx.title}"\nĐề bài: "${ctx.question}"\nĐáp án: "${ctx.answer}"`
-          : `${buildRoleInstruction(lang)}\n\nWalk slowly through every unit conversion and step of this worked problem:\n"${ctx.title}"\nProblem: "${ctx.question}"\nAnswer: "${ctx.answer}"`,
+          ? `[KHÔNG CHÀO · ≤140 TỪ] Giải thích từng bước đổi đơn vị cho "${String(ctx.title || "").slice(0, 70)}": "${qS}" (Đáp án: "${ansS}").`
+          : `[NO GREETING · <=140 WORDS] Walk through every unit conversion step for "${String(ctx.title || "").slice(0, 70)}": "${qS}" (Ans: "${ansS}").`,
       });
       chips.push({
         id: "trap",
         cls: "btn-gold",
         label: t.probAskTrap,
         prompt: lang === "vi"
-          ? `${buildRoleInstruction("vi")}\n\nPhân tích vì sao cái bẫy trong bài "${ctx.title}" (${ctx.trap}) lại hay xảy ra ngoài công trường/nhà máy thật.`
-          : `${buildRoleInstruction(lang)}\n\nExplain why the classic trap in "${ctx.title}" (${ctx.trap}) happens so often in real wastewater plants.`,
+          ? `[CA SỰ CỐ · KHÔNG CHÀO · ≤120 TỪ] Mô tả 1 sự cố nhà máy do dính bẫy "${String(ctx.trap || "").slice(0, 120)}" trong "${String(ctx.title || "").slice(0, 60)}" + 3 bước phòng tránh.`
+          : `[PLANT INCIDENT · NO GREETING · <=120 WORDS] Describe 1 real plant failure caused by "${String(ctx.trap || "").slice(0, 120)}" in "${String(ctx.title || "").slice(0, 60)}" + 3 checks.`,
       });
       chips.push({
         id: "variant",
         cls: "",
         label: t.probAskVariant,
         prompt: lang === "vi"
-          ? `${buildRoleInstruction("vi")}\n\nTạo 1 bài toán biến thể mới (đổi số liệu đầu vào) dựa trên bài "${ctx.title}" để tôi tự luyện tập (chưa đưa đáp số cuối ngay).`
-          : `${buildRoleInstruction(lang)}\n\nCreate 1 fresh numerical variant of "${ctx.title}" for me to practice myself (hold the final numeric answer until I reply).`,
+          ? `[KHÔNG CHÀO · CHƯA LỘ ĐÁP SỐ · ≤90 TỪ] Đổi số liệu tạo 1 bài biến thể dựa trên "${String(ctx.title || "").slice(0, 70)}" để tôi tự giải.`
+          : `[NO GREETING · HIDE ANSWER · <=90 WORDS] Create 1 fresh numerical variant of "${String(ctx.title || "").slice(0, 70)}" for me to solve.`,
       });
     }
 
@@ -806,8 +812,8 @@
       });
       if (res && res.ok) {
         if (!existingBubble) {
-          thread.push({ role: "user", content: displayLabel });
-          thread.push({ role: "assistant", content: res.answer || "" });
+          thread.push({ role: "user", text: displayLabel });
+          thread.push({ role: "assistant", text: String(res.answer || "").slice(0, 650) });
         }
         bubbleAi.innerHTML = `
           ${buildSourceBadgeRow(res, t, lang, true)}
