@@ -799,6 +799,10 @@
       btnDossier: "📑 Lô bản vẽ PDF", btnDxf: "📐 Xuất .DXF", btnMasterEst: "💰 Dự toán (PDF/CSV)",
       drCut: "🎛️ Cắt & Sâu H", drSite: "📐 Đất & Layer", drExport: "📦 Xuất CAD/BOQ", drLeg: "📖",
       holoBtn: "⚡ Hologram", voiceBtn: "🎙️ Nói AI", handBtn: "🖐️ Cử chỉ tay", ttsOn: "🔊 Đọc", ttsOff: "🔇 Tắt tiếng",
+      panBtn: "✋ Pan", panHelp: "Bàn tay di chuyển (AutoCAD PAN) — Kéo chuột trái/1 ngón, hoặc giữ con lăn chuột giữa / Space / chuột phải; nháy đúp con lăn để về toàn cảnh",
+      panToastOn: "✋ Đã bật Bàn tay (PAN) — Kéo để di chuyển mặt bằng (nhấn Esc hoặc bấm lại để xoay 3D)",
+      panToastOff: "🔄 Đã về chế độ xoay 3D (vẫn giữ con lăn chuột giữa / Space / chuột phải để Pan nhanh)",
+      zoomExtToast: "📐 Zoom Extents — Đưa toàn cảnh trạm về giữa khung nhìn",
       jarvisPh: "Nói hoặc gõ lệnh 3D (vd: 3000 m³/d đất vuông, soi bể lắng)...", jarvisRun: "⚡ Thực thi",
       ocLbl: "OC-101 · Khử mùi", chLbl: "CH-201 · Châm Clorin", sdLbl: "SD-301 · Ép bùn", mccLbl: "MCC-401 · Tủ điện PLC",
       tanks: {
@@ -837,6 +841,10 @@
       btnDossier: "📑 Drawing Set PDF", btnDxf: "📐 AutoCAD .DXF", btnMasterEst: "💰 Master Estimate",
       drCut: "🎛️ Slice & H", drSite: "📐 Site & Layers", drExport: "📦 CAD / BOQ", drLeg: "📖",
       holoBtn: "⚡ Hologram", voiceBtn: "🎙️ Voice AI", handBtn: "🖐️ Air Gesture", ttsOn: "🔊 Voice", ttsOff: "🔇 Muted",
+      panBtn: "✋ Pan", panHelp: "AutoCAD Hand PAN — Left-drag / 1-finger drag, or hold Middle Mouse / Space / Right-drag anytime; double-click wheel for Zoom Extents",
+      panToastOn: "✋ Hand PAN active — Drag to pan view (press Esc or click again to orbit)",
+      panToastOff: "🔄 Back to 3D Orbit (Middle-click, Space+drag, or Right-drag still pans anytime)",
+      zoomExtToast: "📐 Zoom Extents — Full plant view restored",
       jarvisPh: "Speak or type 3D command (e.g. 3000 m³/d square lot, zoom clarifier)...", jarvisRun: "⚡ Run",
       ocLbl: "OC-101 · Odor Control", chLbl: "CH-201 · Cl₂ Dosing", sdLbl: "SD-301 · Dewatering", mccLbl: "MCC-401 · PLC Panel",
       tanks: {
@@ -875,6 +883,10 @@
       btnDossier: "📑 Planos PDF", btnDxf: "📐 AutoCAD .DXF", btnMasterEst: "💰 Presupuesto",
       drCut: "🎛️ Corte y H", drSite: "📐 Lote y Capas", drExport: "📦 CAD / BOQ", drLeg: "📖",
       holoBtn: "⚡ Holograma", voiceBtn: "🎙️ Voz IA", handBtn: "🖐️ Gestos", ttsOn: "🔊 Voz", ttsOff: "🔇 Silencio",
+      panBtn: "✋ Pan", panHelp: "Mano PAN estilo AutoCAD — Arrastra con clic izq., rueda central, Espacio o clic derecho",
+      panToastOn: "✋ Modo Mano (PAN) activo — Arrastra para mover la vista",
+      panToastOff: "🔄 Modo Órbita 3D (rueda central / Espacio sigue moviendo)",
+      zoomExtToast: "📐 Zoom Extents — Vista completa restaurada",
       jarvisPh: "Di o escribe orden 3D (ej: 3000 m³/d lote cuadrado, zoom decantador)...", jarvisRun: "⚡ Aplicar",
       ocLbl: "OC-101 · Desodoriz.", chLbl: "CH-201 · Cloro", sdLbl: "SD-301 · Deshidr.", mccLbl: "MCC-401 · Tablero PLC",
       tanks: {
@@ -913,6 +925,10 @@
       btnDossier: "📑 図面一式PDF", btnDxf: "📐 AutoCAD .DXF", btnMasterEst: "💰 総括見積",
       drCut: "🎛️ 断面・深H", drSite: "📐 敷地・層", drExport: "📦 CAD/見積", drLeg: "📖",
       holoBtn: "⚡ ホログラム", voiceBtn: "🎙️ 音声AI", handBtn: "🖐️ 手操作", ttsOn: "🔊 音声", ttsOff: "🔇 消音",
+      panBtn: "✋ パン", panHelp: "AutoCAD式ハンドパン — 左ドラッグ・中ボタン・Spaceキー・右ドラッグで移動",
+      panToastOn: "✋ パン移動モード有効（ドラッグで視点移動・Escで解除）",
+      panToastOff: "🔄 3D回転モードに復帰（中ボタン・Spaceでいつでもパン可能）",
+      zoomExtToast: "📐 全体表示（Zoom Extents）",
       jarvisPh: "3D指示を音声または入力（例: 3000m³/日 正方形、沈殿池を拡大）...", jarvisRun: "⚡ 実行",
       ocLbl: "OC-101 · 脱臭装置", chLbl: "CH-201 · 塩素注入", sdLbl: "SD-301 · 脱水機", mccLbl: "MCC-401 · 制御盤",
       tanks: {
@@ -951,6 +967,10 @@
       btnDossier: "📑 成套图纸PDF", btnDxf: "📐 导出 .DXF", btnMasterEst: "💰 总概算(PDF/CSV)",
       drCut: "🎛️ 剖切与H", drSite: "📐 用地与图层", drExport: "📦 图纸/概算", drLeg: "📖",
       holoBtn: "⚡ 全息模式", voiceBtn: "🎙️ 语音AI", handBtn: "🖐️ 手势控制", ttsOn: "🔊 播报", ttsOff: "🔇 静音",
+      panBtn: "✋ 平移", panHelp: "AutoCAD 手掌平移 (PAN) — 左键/单指拖动，或随时按住鼠标中键 / 空格键 / 右键平移；双击中键全图缩放",
+      panToastOn: "✋ 手掌平移 (PAN) 已开启 — 拖动移动视图（按 Esc 退出）",
+      panToastOff: "🔄 已切回 3D 旋转（中键 / 空格 / 右键仍可随时平移）",
+      zoomExtToast: "📐 全图缩放 (Zoom Extents)",
       jarvisPh: "语音或输入3D指令（如：3000m³/d 方形地块，放大二沉池）...", jarvisRun: "⚡ 执行",
       ocLbl: "OC-101 · 除臭系统", chLbl: "CH-201 · 加氯间", sdLbl: "SD-301 · 脱水机", mccLbl: "MCC-401 · 自控柜",
       tanks: {
@@ -989,6 +1009,10 @@
       btnDossier: "📑 حزمة رسومات PDF", btnDxf: "📐 AutoCAD .DXF", btnMasterEst: "💰 جدول الكميات",
       drCut: "🎛️ قطع و H", drSite: "📐 أرض وطبقات", drExport: "📦 CAD/كميات", drLeg: "📖",
       holoBtn: "⚡ هولوغرام", voiceBtn: "🎙️ صوت AI", handBtn: "🖐️ إيماءات", ttsOn: "🔊 صوت", ttsOff: "🔇 صامت",
+      panBtn: "✋ تحريك", panHelp: "أداة اليد PAN مثل AutoCAD — اسحب بالزر الأيسر أو عجلة الفأرة أو مفتاح المسافة",
+      panToastOn: "✋ تم تفعيل وضع التحريك اليدوي (PAN)",
+      panToastOff: "🔄 العودة لوضع التدوير ثلاثي الأبعاد",
+      zoomExtToast: "📐 استعادة المنظور الكامل للمحطة",
       jarvisPh: "تحدث أو اكتب أمرًا ثلاثي الأبعاد (مثل: 3000 م³/يوم أرض مربعة)...", jarvisRun: "⚡ تنفيذ",
       ocLbl: "OC-101 · إزالة الروائح", chLbl: "CH-201 · حقن الكلور", sdLbl: "SD-301 · نزع ماء الحمأة", mccLbl: "MCC-401 · لوحة PLC",
       tanks: {
@@ -1448,6 +1472,12 @@
     var handVelZoom = 0;
     var handMode = "auto"; // "auto" (1-hand orbit/tilt + 2-hand spread zoom) | "zoom" (1-hand up/down zoom)
     var holoReplyVisible = false;
+    var panMode = false;
+    var spacePanHeld = false;
+    var isPanDragging = false;
+    var lastMidClickMs = 0;
+    var applyPanControls = function () {};
+    var setPanMode = function (on) { panMode = Boolean(on); };
     var holoFxGroup = null;
     var holoScanPlane = null;
     var holoMotes = null;
@@ -1901,6 +1931,7 @@
           '<button type="button" class="wt-3ds-btn ' + (activeCamPreset === "top" ? "active" : "") + '" data-cam="top">' + s.camTop + '</button>' +
           '<button type="button" class="wt-3ds-btn ' + (activeCamPreset === "side" ? "active" : "") + '" data-cam="side">' + s.camSide + '</button>' +
           '<button type="button" class="wt-3ds-btn ' + (activeCamPreset === "walk" ? "active" : "") + '" data-cam="walk">' + s.camWalk + '</button>' +
+          '<button type="button" class="wt-3ds-btn ' + (panMode ? "active" : "") + '" id="wt3dsPanBtn" title="' + (s.panHelp || "AutoCAD Hand PAN") + '">' + (s.panBtn || "✋ Pan") + '</button>' +
           '<span class="wt-3ds-sep" aria-hidden="true"></span>' +
           '<button type="button" class="wt-3ds-btn holo-btn ' + (holoMode ? "active" : "") + '" id="wt3dsHoloBtn">' + (s.holoBtn || "⚡ Hologram") + '</button>' +
           '<button type="button" class="wt-3ds-btn drawer-tog ' + (activeDrawer === "holo" ? "open" : "") + '" data-drawer="holo" id="wt3dsVoiceDrBtn" aria-expanded="' + (activeDrawer === "holo" ? "true" : "false") + '">' + (s.voiceBtn || "🎙️ Nói AI") + '</button>' +
@@ -1996,6 +2027,13 @@
           openDrawer(b.getAttribute("data-drawer"));
         });
       });
+
+      var panBtn = studioBar.querySelector("#wt3dsPanBtn");
+      if (panBtn) {
+        panBtn.addEventListener("click", function () {
+          setPanMode(!panMode, true);
+        });
+      }
 
       var holoBtn = studioBar.querySelector("#wt3dsHoloBtn");
       if (holoBtn) {
@@ -5132,18 +5170,124 @@
         controls.maxPolarAngle = Math.PI * 0.495;
         controls.minDistance = 5;
         controls.maxDistance = 260;
+        controls.enablePan = true;
+        controls.screenSpacePanning = true;
+        controls.panSpeed = 1.15;
 
-        // Detect clean tap (short pointerdown -> pointerup with <8px drag) for 3D Tank Inspector
+        applyPanControls = function () {
+          if (!controls || !THREE) return;
+          var activePan = Boolean(panMode || spacePanHeld);
+          controls.mouseButtons = {
+            LEFT: activePan ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE,
+            MIDDLE: THREE.MOUSE.PAN,
+            RIGHT: THREE.MOUSE.PAN
+          };
+          controls.touches = {
+            ONE: panMode ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE,
+            TWO: THREE.TOUCH.DOLLY_PAN
+          };
+          if (renderer && renderer.domElement) {
+            renderer.domElement.style.cursor = isPanDragging ? "grabbing" : (activePan ? "grab" : "");
+          }
+          if (studioBar) {
+            var pb = studioBar.querySelector("#wt3dsPanBtn");
+            if (pb) pb.classList.toggle("active", Boolean(panMode));
+          }
+        };
+
+        setPanMode = function (on, notify) {
+          panMode = Boolean(on);
+          applyPanControls();
+          if (notify) {
+            var s = T();
+            showToast(panMode ? (s.panToastOn || "✋ PAN ON") : (s.panToastOff || "🔄 Orbit"));
+          }
+        };
+
+        applyPanControls();
+
+        // Suppress browser middle-click auto-scroll & right-click menu on 3D viewport (AutoCAD feel)
+        renderer.domElement.addEventListener("mousedown", function (e) {
+          if (e.button === 1) {
+            e.preventDefault();
+            var nowMs = Date.now();
+            if (nowMs - lastMidClickMs < 360) {
+              // AutoCAD Double-Click Middle Wheel = Zoom Extents!
+              lastMidClickMs = 0;
+              flyToView(activeCamPreset || "iso");
+              showToast(T().zoomExtToast || "📐 Zoom Extents");
+            } else {
+              lastMidClickMs = nowMs;
+            }
+          }
+        });
+        renderer.domElement.addEventListener("auxclick", function (e) {
+          if (e.button === 1) e.preventDefault();
+        });
+        renderer.domElement.addEventListener("contextmenu", function (e) {
+          e.preventDefault();
+        });
+
+        // Keyboard AutoCAD shortcuts: Hold Space = Temporary Hand PAN, H/P = Toggle PAN, Esc = Exit PAN
+        function isTypingTarget(el) {
+          if (!el) return false;
+          var tag = (el.tagName || "").toUpperCase();
+          return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || el.isContentEditable;
+        }
+        window.addEventListener("keydown", function (e) {
+          if (!container || !container.classList.contains("active")) return;
+          if (isTypingTarget(e.target)) return;
+          if (e.code === "Space" && !e.repeat) {
+            e.preventDefault();
+            spacePanHeld = true;
+            applyPanControls();
+          } else if ((e.key === "p" || e.key === "P" || e.key === "h" || e.key === "H") && !e.ctrlKey && !e.metaKey && !e.altKey) {
+            setPanMode(!panMode, true);
+          } else if (e.key === "Escape" && panMode) {
+            setPanMode(false, false);
+          }
+        });
+        window.addEventListener("keyup", function (e) {
+          if (e.code === "Space" && spacePanHeld) {
+            spacePanHeld = false;
+            isPanDragging = false;
+            applyPanControls();
+          }
+        });
+        window.addEventListener("blur", function () {
+          if (spacePanHeld || isPanDragging) {
+            spacePanHeld = false;
+            isPanDragging = false;
+            applyPanControls();
+          }
+        });
+
+        // Detect clean tap (short pointerdown -> pointerup with <8px drag) for 3D Tank Inspector + grabbing cursor during Pan
         var pDown = null;
         renderer.domElement.addEventListener("pointerdown", function (e) {
-          pDown = { x: e.clientX, y: e.clientY, t: Date.now() };
+          pDown = { x: e.clientX, y: e.clientY, t: Date.now(), btn: e.button };
           camGoal = null;
           handVelTheta = 0; handVelPhi = 0; handVelZoom = 0;
+          if (panMode || spacePanHeld || e.button === 1 || e.button === 2) {
+            isPanDragging = true;
+            renderer.domElement.style.cursor = "grabbing";
+          }
         });
         renderer.domElement.addEventListener("pointerup", function (e) {
+          if (isPanDragging) {
+            isPanDragging = false;
+            applyPanControls();
+          }
           if (!pDown) return;
           var dist = Math.hypot(e.clientX - pDown.x, e.clientY - pDown.y);
-          if (dist < 8 && Date.now() - pDown.t < 420) onTapCanvas(e);
+          if (pDown.btn === 0 && dist < 8 && Date.now() - pDown.t < 420) onTapCanvas(e);
+          pDown = null;
+        });
+        renderer.domElement.addEventListener("pointercancel", function () {
+          if (isPanDragging) {
+            isPanDragging = false;
+            applyPanControls();
+          }
           pDown = null;
         });
 
@@ -5231,6 +5375,8 @@
             flyToView(activeCamPreset);
           },
           openDrawer: openDrawer,
+          setPanMode: function (on) { if (typeof setPanMode === "function") setPanMode(Boolean(on), false); },
+          getPanMode: function () { return Boolean(panMode); },
           setHoloMode: function (on, openDr) { setHoloMode(Boolean(on), Boolean(openDr)); },
           runJarvisCommand: executeJarvisCommand,
           getHoloState: function () {
