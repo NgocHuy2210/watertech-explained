@@ -1442,6 +1442,10 @@
     var handLastPt = null;
     var handLastSpan = null;
     var handSmoothSpan = null;
+    var handConsec = 0;
+    var handVelTheta = 0;
+    var handVelPhi = 0;
+    var handVelZoom = 0;
     var handMode = "auto"; // "auto" (1-hand orbit/tilt + 2-hand spread zoom) | "zoom" (1-hand up/down zoom)
     var holoReplyVisible = false;
     var holoFxGroup = null;
@@ -4660,6 +4664,10 @@
       handLastPt = null;
       handLastSpan = null;
       handSmoothSpan = null;
+      handConsec = 0;
+      handVelTheta = 0;
+      handVelPhi = 0;
+      handVelZoom = 0;
       var hb = document.getElementById("wt3dsHandBtn");
       if (hb) hb.classList.remove("active");
       syncHoloHudVisibility();
@@ -4724,7 +4732,8 @@
             for (var p = 0; p < cur.length; p++) {
               var luma = (img[p * 4] * 3 + img[p * 4 + 1] * 6 + img[p * 4 + 2]) / 10;
               cur[p] = luma;
-              if (handPrevFrame && Math.abs(luma - handPrevFrame[p]) > 26) {
+              // Higher luma diff threshold (38 vs 26) filters out camera grain, lamp flicker & micro head nods
+              if (handPrevFrame && Math.abs(luma - handPrevFrame[p]) > 38) {
                 var gx = p % trackW;
                 var gy = (p / trackW) | 0;
                 sumX += gx; sumY += gy; cnt++;
@@ -4745,18 +4754,21 @@
               pctx.fillRect(0, 0, pip.width, pip.height);
             }
 
-            // Mode A (Default AUTO): Iron Man Two-Hand Spread/Pinch Zoom when both left & right zones move!
-            var twoHands = handMode === "auto" && cntL >= 10 && cntR >= 10 && cnt <= 1100;
+            // Mode A (Default AUTO): Iron Man Two-Hand Spread/Pinch Zoom with deadzone + velocity damping!
+            var twoHands = handMode === "auto" && cntL >= 14 && cntR >= 14 && cnt <= 950;
             if (twoHands) {
               var lx = (sumXL / cntL) / trackW;
               var ly = (sumYL / cntL) / trackH;
               var rx = (sumXR / cntR) / trackW;
               var ry = (sumYR / cntR) / trackH;
               var span = rx - lx;
-              if (span >= 0.24) {
-                handSmoothSpan = handSmoothSpan == null ? span : (handSmoothSpan * 0.42 + span * 0.58);
+              if (span >= 0.28) {
+                handConsec = Math.min(10, handConsec + 1);
+                handSmoothSpan = handSmoothSpan == null ? span : (handSmoothSpan * 0.62 + span * 0.38);
                 var dSpan = handLastSpan != null ? (handSmoothSpan - handLastSpan) : 0;
-                var zCol = dSpan > 0.008 ? "#34d399" : dSpan < -0.008 ? "#fbbf24" : "#22d3ee";
+                var zDead = 0.020;
+                var zEff = Math.abs(dSpan) > zDead ? (dSpan > 0 ? dSpan - zDead : dSpan + zDead) : 0;
+                var zCol = zEff > 0 ? "#34d399" : zEff < 0 ? "#fbbf24" : "#22d3ee";
 
                 if (pctx && pip) {
                   var pLx = lx * pip.width, pLy = ly * pip.height;
@@ -4772,17 +4784,11 @@
                   pctx.stroke();
                 }
 
-                if (handLastSpan != null && Math.abs(dSpan) > 0.008 && camera && controls && THREE) {
+                if (handConsec >= 2 && zEff !== 0) {
                   camGoal = null;
                   autoSpin = false;
-                  var off2 = camera.position.clone().sub(controls.target);
-                  var sph2 = new THREE.Spherical().setFromVector3(off2);
-                  var zFac = Math.max(0.84, Math.min(1.18, Math.exp(-dSpan * 4.2)));
-                  sph2.radius = Math.max(6, Math.min(240, sph2.radius * zFac));
-                  off2.setFromSpherical(sph2);
-                  camera.position.copy(controls.target).add(off2);
-                  controls.update();
-                  if (lbl) lbl.textContent = dSpan > 0 ? "🔍 2T ZOOM IN +" : "🔎 2T ZOOM OUT −";
+                  handVelZoom = Math.max(-1.6, Math.min(1.6, handVelZoom * 0.45 - zEff * 16.0));
+                  if (lbl) lbl.textContent = zEff > 0 ? "🔍 2T ZOOM IN +" : "🔎 2T ZOOM OUT −";
                 } else if (lbl) {
                   lbl.textContent = "⬌ 2T SPREAD=ZOOM";
                 }
@@ -4796,9 +4802,12 @@
             handLastSpan = null;
             handSmoothSpan = null;
 
-            if (cnt >= 14 && cnt <= 980) {
-              var nx = (sumX / cnt) / trackW;
-              var ny = (sumY / cnt) / trackH;
+            if (cnt >= 26 && cnt <= 820) {
+              handConsec = Math.min(10, handConsec + 1);
+              var rawNx = (sumX / cnt) / trackW;
+              var rawNy = (sumY / cnt) / trackH;
+              var nx = handLastPt ? (handLastPt.x * 0.45 + rawNx * 0.55) : rawNx;
+              var ny = handLastPt ? (handLastPt.y * 0.45 + rawNy * 0.55) : rawNy;
               if (pctx && pip) {
                 var px = nx * pip.width, py = ny * pip.height;
                 pctx.strokeStyle = handMode === "zoom" ? "#34d399" : "#22d3ee";
@@ -4815,41 +4824,38 @@
                 }
                 pctx.stroke();
               }
-              if (handLastPt && camera && controls && THREE) {
+              if (handConsec >= 2 && handLastPt) {
                 var dx = nx - handLastPt.x;
                 var dy = ny - handLastPt.y;
                 if (handMode === "zoom") {
-                  if (Math.abs(dy) > 0.010) {
+                  var dz = 0.025;
+                  if (Math.abs(dy) > dz) {
+                    var effY = dy > 0 ? dy - dz : dy + dz;
                     camGoal = null;
                     autoSpin = false;
-                    var off1 = camera.position.clone().sub(controls.target);
-                    var sph1 = new THREE.Spherical().setFromVector3(off1);
-                    var z1 = Math.max(0.84, Math.min(1.18, Math.exp(dy * 4.5)));
-                    sph1.radius = Math.max(6, Math.min(240, sph1.radius * z1));
-                    off1.setFromSpherical(sph1);
-                    camera.position.copy(controls.target).add(off1);
-                    controls.update();
+                    handVelZoom = Math.max(-1.6, Math.min(1.6, handVelZoom * 0.45 + effY * 18.0));
                     if (lbl) lbl.textContent = dy < 0 ? "🔍 1T ZOOM IN +" : "🔎 1T ZOOM OUT −";
                   }
-                } else if (Math.abs(dx) > 0.014 || Math.abs(dy) > 0.014) {
-                  camGoal = null;
-                  autoSpin = false;
-                  var offV = camera.position.clone().sub(controls.target);
-                  var sph = new THREE.Spherical().setFromVector3(offV);
-                  sph.theta -= dx * 2.9;
-                  sph.phi = Math.max(0.18, Math.min(Math.PI * 0.47, sph.phi - dy * 1.7));
-                  offV.setFromSpherical(sph);
-                  camera.position.copy(controls.target).add(offV);
-                  controls.update();
-                  if (lbl) {
-                    lbl.textContent = Math.abs(dx) >= Math.abs(dy)
-                      ? (dx > 0 ? "✋ ORBIT →" : "✋ ORBIT ←")
-                      : (dy > 0 ? "✋ TILT ↓" : "✋ TILT ↑");
+                } else {
+                  var dDead = 0.030;
+                  var effDx = Math.abs(dx) > dDead ? (dx > 0 ? dx - dDead : dx + dDead) : 0;
+                  var effDy = Math.abs(dy) > dDead ? (dy > 0 ? dy - dDead : dy + dDead) : 0;
+                  if (effDx !== 0 || effDy !== 0) {
+                    camGoal = null;
+                    autoSpin = false;
+                    handVelTheta = Math.max(-2.6, Math.min(2.6, handVelTheta * 0.45 - effDx * 14.0));
+                    handVelPhi = Math.max(-1.4, Math.min(1.4, handVelPhi * 0.45 - effDy * 8.5));
+                    if (lbl) {
+                      lbl.textContent = Math.abs(effDx) >= Math.abs(effDy)
+                        ? (effDx > 0 ? "✋ ORBIT →" : "✋ ORBIT ←")
+                        : (effDy > 0 ? "✋ TILT ↓" : "✋ TILT ↑");
+                    }
                   }
                 }
               }
               handLastPt = { x: nx, y: ny };
             } else {
+              handConsec = 0;
               handLastPt = null;
               if (lbl) lbl.textContent = handMode === "zoom" ? "🔍 1T ↑ZOOM+ ↓ZOOM−" : "✋ 1T:XOAY · 2T:ZOOM";
             }
@@ -4974,6 +4980,7 @@
         renderer.domElement.addEventListener("pointerdown", function (e) {
           pDown = { x: e.clientX, y: e.clientY, t: Date.now() };
           camGoal = null;
+          handVelTheta = 0; handVelPhi = 0; handVelZoom = 0;
         });
         renderer.domElement.addEventListener("pointerup", function (e) {
           if (!pDown) return;
@@ -5438,6 +5445,21 @@
             camera.position.lerp(camGoal.pos, Math.min(1, dt * 7));
             controls.target.lerp(camGoal.tgt, Math.min(1, dt * 7));
             if (camera.position.distanceTo(camGoal.pos) < 0.15) camGoal = null;
+          } else if (Math.abs(handVelTheta) > 0.002 || Math.abs(handVelPhi) > 0.002 || Math.abs(handVelZoom) > 0.002) {
+            var hOff = camera.position.clone().sub(controls.target);
+            var hSph = new THREE.Spherical().setFromVector3(hOff);
+            hSph.theta += handVelTheta * dt;
+            hSph.phi = Math.max(0.18, Math.min(Math.PI * 0.47, hSph.phi + handVelPhi * dt));
+            hSph.radius = Math.max(6, Math.min(240, hSph.radius * Math.exp(handVelZoom * dt)));
+            hOff.setFromSpherical(hSph);
+            camera.position.copy(controls.target).add(hOff);
+            var decay = Math.exp(-dt * 7.5);
+            handVelTheta *= decay;
+            handVelPhi *= decay;
+            handVelZoom *= decay;
+            if (Math.abs(handVelTheta) < 0.002) handVelTheta = 0;
+            if (Math.abs(handVelPhi) < 0.002) handVelPhi = 0;
+            if (Math.abs(handVelZoom) < 0.002) handVelZoom = 0;
           } else if (autoSpin) {
             var angle = dt * 0.42;
             var offset = camera.position.clone().sub(controls.target);
