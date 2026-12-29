@@ -450,19 +450,198 @@
         ctx.restore();
       }
 
-      // Outer Concrete Monolith Wall Shell (thick concrete outline)
-      ctx.fillStyle = "#0e2236";
-      ctx.fillRect(pt.ox - 5, pt.oy - 5, pt.drawW + 10, pt.drawH + 10);
-      ctx.strokeStyle = "#47759e";
-      ctx.lineWidth = Math.max(1.2, 2.8 * lineComp);
-      ctx.strokeRect(pt.ox - 5, pt.oy - 5, pt.drawW + 10, pt.drawH + 10);
+      const isDetached = this.bp.layoutMode === "detached";
 
-      // Pass 1: Draw Tank Compartments (water fills, hoppers, baffles, partition walls)
+      if (isDetached) {
+        // Detached Industrial Master Site Plan: Greenbelt campus backdrop + Perimeter Fence + 4m Concrete Roads + Trees + Utility Houses
+        ctx.save();
+        ctx.fillStyle = "rgba(21, 128, 61, 0.16)";
+        ctx.fillRect(pt.ox, pt.oy, pt.drawW, pt.drawH);
+
+        // Perimeter Fence Line (with main entrance gate opening at bottom-right)
+        ctx.strokeStyle = "#22c55e";
+        ctx.lineWidth = Math.max(1.1, 2.2 * lineComp);
+        const gateL = Math.min(pt.drawW * 0.16, 6.8 * pt.scale);
+        const gateX1 = pt.ox + pt.drawW - gateL - 2.6 * pt.scale;
+        const gateX2 = gateX1 + gateL;
+        ctx.beginPath();
+        ctx.moveTo(gateX2, pt.oy + pt.drawH);
+        ctx.lineTo(pt.ox + pt.drawW, pt.oy + pt.drawH);
+        ctx.lineTo(pt.ox + pt.drawW, pt.oy);
+        ctx.lineTo(pt.ox, pt.oy);
+        ctx.lineTo(pt.ox, pt.oy + pt.drawH);
+        ctx.lineTo(gateX1, pt.oy + pt.drawH);
+        ctx.stroke();
+
+        // Gate opening marker
+        ctx.strokeStyle = "#facc15";
+        ctx.lineWidth = Math.max(1.2, 2.0 * lineComp);
+        ctx.beginPath();
+        ctx.moveTo(gateX1, pt.oy + pt.drawH - 3);
+        ctx.lineTo(gateX1, pt.oy + pt.drawH + 3);
+        ctx.moveTo(gateX2, pt.oy + pt.drawH - 3);
+        ctx.lineTo(gateX2, pt.oy + pt.drawH + 3);
+        ctx.stroke();
+
+        // Internal 4.0m Concrete Roads with dashed centerlines
+        if (Array.isArray(this.bp.roads)) {
+          for (const rd of this.bp.roads) {
+            const rx = px(rd.x), ry = py(rd.y), rw = rd.w * pt.scale, rh = rd.h * pt.scale;
+            ctx.fillStyle = "rgba(148, 163, 184, 0.28)";
+            ctx.fillRect(rx, ry, rw, rh);
+            ctx.strokeStyle = "rgba(203, 213, 225, 0.42)";
+            ctx.lineWidth = Math.max(0.6, 1.1 * lineComp);
+            ctx.strokeRect(rx, ry, rw, rh);
+            // Road dashed centerline
+            ctx.save();
+            ctx.strokeStyle = "rgba(248, 250, 252, 0.45)";
+            ctx.lineWidth = Math.max(0.5, 0.9 * lineComp);
+            ctx.setLineDash([Math.max(3, 6 * lineComp), Math.max(2.5, 5 * lineComp)]);
+            ctx.beginPath();
+            if (rw >= rh) {
+              ctx.moveTo(rx + 4, ry + rh * 0.5);
+              ctx.lineTo(rx + rw - 4, ry + rh * 0.5);
+            } else {
+              ctx.moveTo(rx + rw * 0.5, ry + 4);
+              ctx.lineTo(rx + rw * 0.5, ry + rh - 4);
+            }
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+
+        // Architectural CAD Tree Canopy Symbols along perimeter greenbelt
+        if (Array.isArray(this.bp.trees)) {
+          const trR = Math.max(2.6, Math.min(7.5, 1.05 * pt.scale));
+          for (const tr of this.bp.trees) {
+            const tx = px(tr.x), ty = py(tr.y);
+            ctx.fillStyle = "rgba(34, 197, 94, 0.34)";
+            ctx.strokeStyle = "rgba(74, 222, 128, 0.78)";
+            ctx.lineWidth = Math.max(0.55, 1.0 * lineComp);
+            ctx.beginPath();
+            ctx.arc(tx, ty, trR, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = "rgba(134, 239, 172, 0.9)";
+            ctx.beginPath();
+            ctx.arc(tx, ty, Math.max(0.9, trR * 0.24), 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Detached Auxiliary Utility Buildings & Emergency Pond (NH-01..NH-04, HO-01)
+        if (Array.isArray(this.bp.auxBuildings)) {
+          const bFont = Math.max(5.8, Math.min(9.5, pt.scale * 0.42)) * lblComp;
+          for (const bld of this.bp.auxBuildings) {
+            const bx = px(bld.x), by = py(bld.y), bw = bld.w * pt.scale, bh = bld.h * pt.scale;
+            if (bld.kind === "pond") {
+              ctx.fillStyle = "rgba(13, 148, 136, 0.32)";
+              ctx.strokeStyle = "#2dd4bf";
+              ctx.lineWidth = Math.max(0.9, 1.8 * lineComp);
+              ctx.fillRect(bx, by, bw, bh);
+              ctx.strokeRect(bx, by, bw, bh);
+              // Inner water rim
+              ctx.strokeStyle = "rgba(94, 234, 212, 0.55)";
+              ctx.lineWidth = Math.max(0.6, 1.0 * lineComp);
+              ctx.strokeRect(bx + 3, by + 3, Math.max(4, bw - 6), Math.max(4, bh - 6));
+            } else {
+              ctx.fillStyle = "rgba(30, 41, 59, 0.88)";
+              ctx.strokeStyle = bld.color || "#94a3b8";
+              ctx.lineWidth = Math.max(1.0, 2.0 * lineComp);
+              ctx.fillRect(bx, by, bw, bh);
+              ctx.strokeRect(bx, by, bw, bh);
+              // Architectural CAD pitched roof ridge X-lines
+              ctx.strokeStyle = "rgba(148, 163, 184, 0.32)";
+              ctx.lineWidth = Math.max(0.5, 0.9 * lineComp);
+              ctx.beginPath();
+              ctx.moveTo(bx, by); ctx.lineTo(bx + bw * 0.24, by + bh * 0.5); ctx.lineTo(bx, by + bh);
+              ctx.moveTo(bx + bw, by); ctx.lineTo(bx + bw * 0.76, by + bh * 0.5); ctx.lineTo(bx + bw, by + bh);
+              ctx.moveTo(bx + bw * 0.24, by + bh * 0.5); ctx.lineTo(bx + bw * 0.76, by + bh * 0.5);
+              ctx.stroke();
+            }
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.font = `800 ${bFont.toFixed(2)}px "Inter", sans-serif`;
+            ctx.fillStyle = "#f8fafc";
+            ctx.fillText(bld.code, bx + bw * 0.5, by + bh * 0.42, Math.max(14, bw - 4));
+            if (bw > 34) {
+              ctx.font = `600 ${(bFont * 0.76).toFixed(2)}px "Inter", sans-serif`;
+              ctx.fillStyle = "#cbd5e1";
+              ctx.fillText(bld.label, bx + bw * 0.5, by + bh * 0.68, Math.max(14, bw - 4));
+            }
+          }
+          ctx.textAlign = "left";
+          ctx.textBaseline = "alphabetic";
+        }
+        ctx.restore();
+      } else {
+        // Outer Concrete Monolith Wall Shell (thick concrete outline)
+        ctx.fillStyle = "#0e2236";
+        ctx.fillRect(pt.ox - 5, pt.oy - 5, pt.drawW + 10, pt.drawH + 10);
+        ctx.strokeStyle = "#47759e";
+        ctx.lineWidth = Math.max(1.2, 2.8 * lineComp);
+        ctx.strokeRect(pt.ox - 5, pt.oy - 5, pt.drawW + 10, pt.drawH + 10);
+      }
+
+      // Pass 1: Draw Tank Compartments (supports BOTH rectangular & circular CAD tanks!)
       for (const tk of this.bp.tanks) {
         const x = px(tk.x), y = py(tk.y), w = tk.w * pt.scale, h = tk.h * pt.scale;
         const isSel = this.selectedTankId === tk.id;
         const isHov = this.hoveredTankId === tk.id;
+        const isCirc = tk.shape === "circle";
 
+        if (isCirc) {
+          const cx = x + w * 0.5;
+          const cy = y + h * 0.5;
+          const r = Math.max(4, Math.min(w, h) * 0.5);
+          // Concrete outer tank shell
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.fillStyle = tk.color;
+          ctx.fill();
+          ctx.strokeStyle = isSel ? "#ffffff" : (isHov ? "#38bdf8" : "#648cb0");
+          ctx.lineWidth = Math.max(1.1, (isSel ? 2.8 : (isHov ? 2.2 : 1.9)) * lineComp);
+          ctx.stroke();
+
+          // Inner concrete wall & launder weir ring
+          ctx.beginPath();
+          ctx.arc(cx, cy, Math.max(2, r * 0.88), 0, Math.PI * 2);
+          ctx.strokeStyle = "rgba(186, 230, 253, 0.36)";
+          ctx.lineWidth = Math.max(0.55, 1.0 * lineComp);
+          ctx.stroke();
+
+          // Center feedwell + diametric scraper bridge (Clarifier / Thickener) or GLS hood (UASB)
+          ctx.beginPath();
+          ctx.arc(cx, cy, Math.max(1.8, r * 0.20), 0, Math.PI * 2);
+          ctx.strokeStyle = "rgba(226, 232, 240, 0.65)";
+          ctx.lineWidth = Math.max(0.65, 1.2 * lineComp);
+          ctx.stroke();
+          if (tk.parentId === "clar" || tk.parentId === "sludge_hold") {
+            ctx.beginPath();
+            ctx.moveTo(cx - r * 0.96, cy);
+            ctx.lineTo(cx + r * 0.96, cy);
+            ctx.strokeStyle = "rgba(248, 250, 252, 0.65)";
+            ctx.lineWidth = Math.max(1.0, 2.2 * lineComp);
+            ctx.stroke();
+          } else {
+            ctx.beginPath();
+            ctx.arc(cx, cy, Math.max(2, r * 0.55), 0, Math.PI * 2);
+            ctx.strokeStyle = "rgba(251, 191, 36, 0.55)";
+            ctx.stroke();
+          }
+          if (isSel) {
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(56, 189, 248, 0.16)";
+            ctx.fill();
+          }
+          continue;
+        }
+
+        if (isDetached) {
+          ctx.fillStyle = "#0c1e30";
+          ctx.fillRect(x - 2, y - 2, w + 4, h + 4);
+        }
         ctx.fillStyle = tk.color;
         ctx.fillRect(x, y, w, h);
 
@@ -490,8 +669,8 @@
         }
 
         // Concrete partition walls
-        ctx.strokeStyle = isSel ? "#ffffff" : (isHov ? "#38bdf8" : "#3a658c");
-        ctx.lineWidth = Math.max(0.85, (isSel ? 2.6 : (isHov ? 2.1 : 1.7)) * lineComp);
+        ctx.strokeStyle = isSel ? "#ffffff" : (isHov ? "#38bdf8" : (isDetached ? "#5b8bb8" : "#3a658c"));
+        ctx.lineWidth = Math.max(0.85, (isSel ? 2.6 : (isHov ? 2.1 : (isDetached ? 1.9 : 1.7))) * lineComp);
         ctx.strokeRect(x, y, w, h);
 
         if (isSel) {
@@ -635,6 +814,27 @@
         const padX = Math.max(3, 4.5 * lblComp);
         const maxW = Math.max(12, w - padX * 2);
         const cellCodeFont = Math.max(5.8, Math.min(baseFont, w * 0.24));
+        if (tk.shape === "circle") {
+          ctx.save();
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.font = `800 ${cellCodeFont.toFixed(2)}px "Inter", sans-serif`;
+          ctx.strokeStyle = "rgba(5, 13, 23, 0.88)";
+          ctx.lineWidth = Math.max(1.2, 2.6 * lineComp);
+          ctx.strokeText(tk.code, x + w * 0.5, y + h * 0.34, Math.max(14, w * 0.78));
+          ctx.fillStyle = "#f8fafc";
+          ctx.fillText(tk.code, x + w * 0.5, y + h * 0.34, Math.max(14, w * 0.78));
+          const effW = w * effZoom;
+          if (w > 42 || effW > 90) {
+            const subFont = Math.max(4.6, Math.min(cellCodeFont * 0.78, w * 0.15));
+            ctx.font = `600 ${subFont.toFixed(2)}px "Inter", sans-serif`;
+            ctx.strokeText(tk.name, x + w * 0.5, y + h * 0.70, Math.max(14, w * 0.82));
+            ctx.fillStyle = "#cbe2f5";
+            ctx.fillText(tk.name, x + w * 0.5, y + h * 0.70, Math.max(14, w * 0.82));
+          }
+          ctx.restore();
+          continue;
+        }
         const codeY = y + cellCodeFont + Math.max(2.5, 3.5 * lblComp);
 
         ctx.font = `800 ${cellCodeFont.toFixed(2)}px "Inter", sans-serif`;

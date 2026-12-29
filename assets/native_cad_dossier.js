@@ -572,33 +572,94 @@
       ctx.textAlign = "left";
     }
 
-    // 3. Locked Monolith RC Base Geometry (Outer & Inner walls drawn for EVERY discipline!)
+    // 3. Locked RC Base Geometry (Monolith Block OR Detached Industrial Master Plan with Circular Tanks, 4m Roads & Greenbelt!)
+    var isDet = snap.layout_mode === "detached";
     var tanks = snap.tanks || [];
     var isBaseFaint = (mode === "me" || mode === "elec");
+
+    if (isDet) {
+      // Green campus backdrop + perimeter fence + concrete internal roads + trees + detached buildings
+      ctx.save();
+      ctx.fillStyle = isBaseFaint ? "#f8fafc" : "#f0fdf4";
+      ctx.fillRect(px(-L * 0.5), py(-B * 0.5), L * sc, B * sc);
+      ctx.strokeStyle = isBaseFaint ? "#86efac" : "#15803d";
+      ctx.lineWidth = 1.6;
+      ctx.strokeRect(px(-L * 0.5), py(-B * 0.5), L * sc, B * sc);
+      (snap.roads || []).forEach(function (rd) {
+        var rx = px(rd.cx - rd.w * 0.5), ry = py(rd.cz - rd.h * 0.5);
+        ctx.fillStyle = isBaseFaint ? "#f1f5f9" : "#e2e8f0";
+        ctx.fillRect(rx, ry, rd.w * sc, rd.h * sc);
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = 0.8;
+        ctx.strokeRect(rx, ry, rd.w * sc, rd.h * sc);
+      });
+      (snap.trees || []).forEach(function (tr) {
+        ctx.fillStyle = isBaseFaint ? "#dcfce7" : "#bbf7d0";
+        ctx.strokeStyle = "#16a34a";
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.arc(px(tr.cx), py(tr.cz), Math.max(3, 1.0 * sc), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      });
+      (snap.auxBuildings || []).forEach(function (bld) {
+        var bx = px(bld.cx - bld.w * 0.5), by = py(bld.cz - bld.h * 0.5), bw = bld.w * sc, bh = bld.h * sc;
+        ctx.fillStyle = bld.kind === "pond" ? "#ccfbf1" : (isBaseFaint ? "#f1f5f9" : "#e2e8f0");
+        ctx.strokeStyle = bld.kind === "pond" ? "#0d9488" : "#334155";
+        ctx.lineWidth = 1.2;
+        ctx.fillRect(bx, by, bw, bh);
+        ctx.strokeRect(bx, by, bw, bh);
+        ctx.fillStyle = isBaseFaint ? "#64748b" : "#0f172a";
+        ctx.font = '800 8.5px "JetBrains Mono", monospace';
+        ctx.textAlign = "center";
+        ctx.fillText(bld.code || "", bx + bw * 0.5, by + bh * 0.5);
+      });
+      ctx.restore();
+      ctx.textAlign = "left";
+    }
+
     tanks.forEach(function (tk) {
       var x0 = px(tk.cx - tk.l_outer * 0.5);
       var y0 = py(tk.cz - tk.b_outer * 0.5);
       var rw = tk.l_outer * sc;
       var rh = tk.b_outer * sc;
       var tPx = Math.max(2.5, t * sc);
+      var isCirc = tk.shape === "circle";
 
-      // Outer RC wall band
-      ctx.fillStyle = isBaseFaint ? "#f1f5f9" : (mode === "civil" ? "#cbd5e1" : "#e2e8f0");
-      ctx.fillRect(x0, y0, rw, rh);
-      ctx.strokeStyle = isBaseFaint ? "#94a3b8" : "#0f172a";
-      ctx.lineWidth = isBaseFaint ? 1.1 : 1.8;
-      ctx.strokeRect(x0, y0, rw, rh);
+      if (isCirc) {
+        var ccx = px(tk.cx), ccy = py(tk.cz);
+        var rOutPx = Math.max(8, Math.min(rw, rh) * 0.5);
+        var rInPx = Math.max(4, rOutPx - tPx);
+        ctx.beginPath(); ctx.arc(ccx, ccy, rOutPx, 0, Math.PI * 2);
+        ctx.fillStyle = isBaseFaint ? "#f1f5f9" : (mode === "civil" ? "#cbd5e1" : "#e2e8f0"); ctx.fill();
+        ctx.strokeStyle = isBaseFaint ? "#94a3b8" : "#0f172a"; ctx.lineWidth = isBaseFaint ? 1.1 : 1.8; ctx.stroke();
+        ctx.beginPath(); ctx.arc(ccx, ccy, rInPx, 0, Math.PI * 2);
+        ctx.fillStyle = mode === "process" ? "#e0f2fe" : "#ffffff"; ctx.fill();
+        ctx.strokeStyle = mode === "process" ? "#0284c7" : (isBaseFaint ? "#cbd5e1" : "#475569"); ctx.lineWidth = mode === "process" ? 1.4 : 0.9; ctx.stroke();
+        if (tk.parent_id === "clar" || tk.parent_id === "sludge_hold") {
+          ctx.beginPath(); ctx.moveTo(ccx - rOutPx, ccy); ctx.lineTo(ccx + rOutPx, ccy);
+          ctx.strokeStyle = "#475569"; ctx.lineWidth = 1.4; ctx.stroke();
+        }
+      } else {
+        // Outer RC wall band
+        ctx.fillStyle = isBaseFaint ? "#f1f5f9" : (mode === "civil" ? "#cbd5e1" : "#e2e8f0");
+        ctx.fillRect(x0, y0, rw, rh);
+        ctx.strokeStyle = isBaseFaint ? "#94a3b8" : "#0f172a";
+        ctx.lineWidth = isBaseFaint ? 1.1 : 1.8;
+        ctx.strokeRect(x0, y0, rw, rh);
 
-      // Inner clear cavity (Lọt lòng)
-      var ix = x0 + tPx;
-      var iy = y0 + tPx;
-      var iw = Math.max(4, rw - tPx * 2);
-      var ih = Math.max(4, rh - tPx * 2);
-      ctx.fillStyle = mode === "process" ? "#e0f2fe" : "#ffffff";
-      ctx.fillRect(ix, iy, iw, ih);
-      ctx.strokeStyle = mode === "process" ? "#0284c7" : (isBaseFaint ? "#cbd5e1" : "#475569");
-      ctx.lineWidth = mode === "process" ? 1.4 : 0.9;
-      ctx.strokeRect(ix, iy, iw, ih);
+        // Inner clear cavity (Lọt lòng)
+        var ix = x0 + tPx;
+        var iy = y0 + tPx;
+        var iw = Math.max(4, rw - tPx * 2);
+        var ih = Math.max(4, rh - tPx * 2);
+        ctx.fillStyle = mode === "process" ? "#e0f2fe" : "#ffffff";
+        ctx.fillRect(ix, iy, iw, ih);
+        ctx.strokeStyle = mode === "process" ? "#0284c7" : (isBaseFaint ? "#cbd5e1" : "#475569");
+        ctx.lineWidth = mode === "process" ? 1.4 : 0.9;
+        ctx.strokeRect(ix, iy, iw, ih);
+      }
+      var iwLbl = Math.max(4, rw - tPx * 2);
 
       // Tank label inside cell
       ctx.textAlign = "center";
@@ -607,15 +668,15 @@
       ctx.fillText(tk.code, x0 + rw * 0.5, y0 + rh * 0.5 - (mode === "process" ? 10 : 5));
       ctx.font = '600 9px "Inter", system-ui, sans-serif';
       ctx.fillStyle = isBaseFaint ? "#94a3b8" : "#334155";
-      ctx.fillText(wrapLines(ctx, tk.name, Math.max(36, iw - 6), 1)[0], x0 + rw * 0.5, y0 + rh * 0.5 + (mode === "process" ? 2 : 7));
-      if (mode === "process" && iw > 56) {
+      ctx.fillText(wrapLines(ctx, tk.name, Math.max(36, iwLbl - 6), 1)[0], x0 + rw * 0.5, y0 + rh * 0.5 + (mode === "process" ? 2 : 7));
+      if (mode === "process" && iwLbl > 56) {
         ctx.fillStyle = "#0369a1";
         ctx.font = '700 8.5px "JetBrains Mono", monospace';
-        ctx.fillText(tk.l_inner.toFixed(1) + "×" + tk.b_inner.toFixed(1) + "m", x0 + rw * 0.5, y0 + rh * 0.5 + 14);
-      } else if (mode === "civil" && iw > 56) {
+        ctx.fillText(isCirc ? ("D=" + tk.l_outer.toFixed(1) + "m") : (tk.l_inner.toFixed(1) + "×" + tk.b_inner.toFixed(1) + "m"), x0 + rw * 0.5, y0 + rh * 0.5 + 14);
+      } else if (mode === "civil" && iwLbl > 56) {
         ctx.fillStyle = "#b45309";
         ctx.font = '700 8.5px "JetBrains Mono", monospace';
-        ctx.fillText("pb " + tk.l_outer.toFixed(1) + "×" + tk.b_outer.toFixed(1), x0 + rw * 0.5, y0 + rh * 0.5 + 17);
+        ctx.fillText(isCirc ? ("D=" + tk.l_outer.toFixed(1) + "m") : ("pb " + tk.l_outer.toFixed(1) + "×" + tk.b_outer.toFixed(1)), x0 + rw * 0.5, y0 + rh * 0.5 + 17);
       }
       ctx.textAlign = "left";
     });
@@ -652,8 +713,8 @@
       }
       ctx.restore();
     }
-    drawCadDim2D(px(-L * 0.5), py(B * 0.5), px(L * 0.5), py(B * 0.5), 36, "L phủ bì = " + L.toFixed(1) + " m (t = " + t.toFixed(2) + "m)", "#0f2744");
-    drawCadDim2D(px(L * 0.5), py(-B * 0.5), px(L * 0.5), py(B * 0.5), 36, "B phủ bì = " + B.toFixed(1) + " m", "#0f2744");
+    drawCadDim2D(px(-L * 0.5), py(B * 0.5), px(L * 0.5), py(B * 0.5), 36, (isDet ? "L khuôn viên = " : "L phủ bì = ") + L.toFixed(1) + " m (t = " + t.toFixed(2) + "m)", "#0f2744");
+    drawCadDim2D(px(L * 0.5), py(-B * 0.5), px(L * 0.5), py(B * 0.5), 36, (isDet ? "B khuôn viên = " : "B phủ bì = ") + B.toFixed(1) + " m", "#0f2744");
 
     // 4. Discipline-specific Overlays on top of locked monolith base!
     var findTk = function (p) {
@@ -1099,7 +1160,7 @@
       var rows = [
         ["Công suất thiết kế (Q_avg / K_h)", snap.flow_m3d + " m³/ngày · K_h = " + snap.peak_factor + "× (" + ((snap.flow_m3d / 24) * snap.peak_factor).toFixed(1) + " m³/h)"],
         ["Công nghệ sinh học & Quy chuẩn", snap.bio_mode + " · " + snap.standard_label],
-        ["Hình thức & Kích thước phủ bì", (snap.underground ? "Bể ngầm toàn khối" : "Bể nổi") + " · " + snap.plant_l + " × " + snap.plant_b + " × " + snap.plant_h + " m (t=" + snap.wall_t + "m)"],
+        ["Hình thức & Kích thước phủ bì", (snap.layout_mode === "detached" ? "Cụm bể rời (KCN · đường 4m + cây xanh)" : snap.underground ? "Bể ngầm toàn khối" : "Bể nổi hợp khối") + " · " + snap.plant_l + " × " + snap.plant_b + " × " + snap.plant_h + " m (t=" + snap.wall_t + "m)"],
         ["Nước thải đầu vào (COD/BOD/TSS/NH₄)", snap.influent.cod + " / " + snap.influent.bod + " / " + snap.influent.tss + " / " + snap.influent.nh4 + " mg/L (T=" + snap.influent.temp + "°C)"],
         ["Cụm phụ trợ bắt buộc", "Khử mùi OC-101 · Châm Clorin CH-201 · Ép bùn SD-301 · Tủ MCC-401"],
         ["Tổng mức đầu tư tham khảo (TMĐT)", fmtVnd(boq.total_capex_vnd) + " VNĐ (~" + fmtNum(boq.unit_capex_mvnd_m3, 2) + " Tr/m³ · OPEX " + fmtVnd(boq.est_opex_vnd_m3) + " đ/m³)"]
@@ -1742,14 +1803,15 @@
   }
 
   function buildMultiLayerDxfJs(snap) {
-    var L = Math.max(4, Math.min(220, Number(snap.plant_l || 20.8)));
-    var B = Math.max(3, Math.min(160, Number(snap.plant_b || 11.9)));
+    var isDet = snap.layout_mode === "detached";
+    var L = Math.max(4, Math.min(300, Number(snap.plant_l || 20.8)));
+    var B = Math.max(3, Math.min(220, Number(snap.plant_b || 11.9)));
     var H = Math.max(2.5, Math.min(14, Number(snap.plant_h || 4.5)));
     var t = Math.max(0.20, Math.min(0.50, Number(snap.wall_t || 0.25)));
     var hw = Math.max(1.8, H - 0.50);
     var qDay = Math.max(10, Number(snap.flow_m3d || 500));
     var bio = String(snap.bio_mode || "MBBR").trim() || "MBBR";
-    var ug = Boolean(snap.underground);
+    var ug = Boolean(snap.underground) && !isDet;
     var tanks = Array.isArray(snap.tanks) && snap.tanks.length ? snap.tanks : [
       { code: "TK-01", name: "Screen & Grit", parent_id: "screen", l_outer: L * 0.12, b_outer: B, h_outer: H, h_water: hw, vol_eff: L * 0.12 * B * hw, hrt_h: 0.5 },
       { code: "TK-02", name: "Equalization", parent_id: "eq", l_outer: L * 0.24, b_outer: B, h_outer: H, h_water: hw, vol_eff: L * 0.24 * B * hw, hrt_h: 6.0 },
@@ -1853,9 +1915,11 @@
     });
     pair(0, "ENDTAB");
 
-    pair(0, "TABLE"); pair(2, "LAYER"); pair(70, 7);
+    pair(0, "TABLE"); pair(2, "LAYER"); pair(70, 9);
     [
       ["XD-BE-BTCT", 7, "CONTINUOUS"],
+      ["XD-DUONG-BT", 8, "CONTINUOUS"],
+      ["CX-CAY-XANH", 3, "CONTINUOUS"],
       ["XD-KICH-THUOC", 3, "CONTINUOUS"],
       ["CN-DONG-CHAY", 4, "CONTINUOUS"],
       ["CD-ONG-KHI", 30, "DASHED"],
@@ -1919,7 +1983,49 @@
       rowEntries.forEach(function (e) { tankCenters.push(e); });
     }
 
-    if (twoRows) {
+    if (isDet && tanks.length && typeof tanks[0].cx === "number") {
+      // Detached Industrial Master Site Plan: Roads (XD-DUONG-BT) + Greenbelt Trees (CX-CAY-XANH) + Standalone Tanks (incl. CIRCLE) + Aux Houses
+      (snap.roads || []).forEach(function (rd) {
+        var rx = L * 0.5 + rd.cx - rd.w * 0.5;
+        var ry = B * 0.5 - rd.cz - rd.h * 0.5;
+        rect("XD-DUONG-BT", rx, ry, rd.w, rd.h);
+        if (rd.w >= rd.h) line("XD-DUONG-BT", rx + 0.5, ry + rd.h * 0.5, rx + rd.w - 0.5, ry + rd.h * 0.5);
+        else line("XD-DUONG-BT", rx + rd.w * 0.5, ry + 0.5, rx + rd.w * 0.5, ry + rd.h - 0.5);
+      });
+      (snap.trees || []).forEach(function (tr) {
+        var tx = L * 0.5 + tr.cx;
+        var ty = B * 0.5 - tr.cz;
+        circle("CX-CAY-XANH", tx, ty, 1.05);
+        circle("CX-CAY-XANH", tx, ty, 0.22);
+      });
+      (snap.auxBuildings || []).forEach(function (bld) {
+        var bx = L * 0.5 + bld.cx - bld.w * 0.5;
+        var by = B * 0.5 - bld.cz - bld.h * 0.5;
+        rect(bld.kind === "pond" ? "CN-DONG-CHAY" : "XD-BE-BTCT", bx, by, bld.w, bld.h);
+        textC("XD-BE-BTCT", bx + bld.w * 0.5, by + bld.h * 0.58, 0.34, bld.code || "NH");
+        textC("XD-KICH-THUOC", bx + bld.w * 0.5, by + bld.h * 0.30, 0.24, dxfAscii(bld.label).slice(0, 18));
+      });
+      tanks.forEach(function (tk, i) {
+        var tcx = L * 0.5 + Number(tk.cx || 0);
+        var tcy = B * 0.5 - Number(tk.cz || 0);
+        var tw0 = Math.max(1.2, Number(tk.l_outer || 4));
+        var th0 = Math.max(1.2, Number(tk.b_outer || 4));
+        if (tk.shape === "circle") {
+          var rOut = Math.min(tw0, th0) * 0.5;
+          circle("XD-BE-BTCT", tcx, tcy, rOut);
+          circle("XD-BE-BTCT", tcx, tcy, Math.max(0.5, rOut - t));
+          line("XD-BE-BTCT", tcx - rOut, tcy, tcx + rOut, tcy);
+        } else {
+          rect("XD-BE-BTCT", tcx - tw0 * 0.5, tcy - th0 * 0.5, tw0, th0);
+          rect("XD-BE-BTCT", tcx - tw0 * 0.5 + t, tcy - th0 * 0.5 + t, Math.max(0.5, tw0 - 2 * t), Math.max(0.5, th0 - 2 * t));
+        }
+        var txtH = Math.max(0.20, Math.min(0.40, Math.min(tw0, th0) * 0.12));
+        textC("CN-DONG-CHAY", tcx, tcy + txtH * 1.1, txtH * 1.05, tk.code || ("TK-0" + (i + 1)));
+        textC("CN-DONG-CHAY", tcx, tcy - txtH * 0.2, txtH * 0.82, dxfAscii(tk.name).slice(0, 18));
+        textC("XD-KICH-THUOC", tcx, tcy - txtH * 1.45, txtH * 0.76, tk.shape === "circle" ? ("D=" + tw0.toFixed(1) + "m") : (tw0.toFixed(1) + "x" + th0.toFixed(1) + "m"));
+        tankCenters.push({ x: tcx, y: tcy, pid: String(tk.parent_id || "").toLowerCase() });
+      });
+    } else if (twoRows) {
       var rowH = (innerB - t) * 0.5;
       layoutRow(tanks.slice(0, splitIdx), t + rowH + t, rowH, false, true);
       layoutRow(tanks.slice(splitIdx), t, rowH, true, false);
@@ -2008,7 +2114,7 @@
     line("KHUNG-TEN", tbX, tbY + 0.72, tbX + tbW, tbY + 0.72);
     text("KHUNG-TEN", tbX + 0.35, tbY + 2.90, 0.34, "PROJECT: " + dxfAscii(snap.project_name).slice(0, 42));
     text("KHUNG-TEN", tbX + 0.35, tbY + 1.88, 0.28, "Q = " + qDay.toFixed(0) + " m3/d (Kp=" + Number(snap.peak_factor || 1.8).toFixed(1) + "x) | CORE: " + bio + " | STD: " + dxfAscii(snap.standard_label));
-    text("KHUNG-TEN", tbX + 0.35, tbY + 0.98, 0.26, "OVERALL: " + L.toFixed(2) + " x " + B.toFixed(2) + " x " + H.toFixed(2) + " m (t=" + t.toFixed(2) + "m) | POWER: " + Number(snap.power_kw || 0).toFixed(1) + " kW");
+    text("KHUNG-TEN", tbX + 0.35, tbY + 0.98, 0.26, (isDet ? "DETACHED CAMPUS: " : "OVERALL: ") + L.toFixed(2) + " x " + B.toFixed(2) + " x " + H.toFixed(2) + " m (t=" + t.toFixed(2) + "m) | POWER: " + Number(snap.power_kw || 0).toFixed(1) + " kW");
     text("KHUNG-TEN", tbX + 0.35, tbY + 0.24, 0.24, "DWG: XLNT-CAD-01 | SCALE 1:100 | WATERTECH EXPLAINED STUDIO");
 
     pair(0, "ENDSEC");

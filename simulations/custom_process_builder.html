@@ -523,7 +523,7 @@
   .wt-wiz-dot.fail { background: #ef4444; }
   .wt-wiz-body {
     flex: 1 1 auto; min-height: 0; overflow-y: auto;
-    padding: 11px 13px 16px;
+    padding: 11px 13px 82px;
     display: flex; flex-direction: column; gap: 10px;
   }
   .wt-wiz-panel {
@@ -692,6 +692,60 @@
   .wt-site-metric b { display: block; font: 900 12px/1.25 "JetBrains Mono", monospace; color: var(--primary, #38bdf8); margin-top: 2px; }
   .wt-site-metric b.ok { color: #10b981; }
   .wt-site-metric b.crit { color: #f87171; }
+  .wt-layout-seg {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+  }
+  .wt-layout-btn {
+    border: 1px solid var(--border-hi, #24486b);
+    background: var(--card, #091728);
+    color: var(--muted, #93b0cb);
+    border-radius: 9px; padding: 7px 8px;
+    font-size: 11px; font-weight: 800; cursor: pointer; font-family: inherit;
+    text-align: center; line-height: 1.25;
+    transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    touch-action: manipulation;
+  }
+  .wt-layout-btn.active {
+    background: var(--primary, #0284c7);
+    border-color: var(--primary, #38bdf8);
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(2, 132, 199, 0.28);
+  }
+  .wt-land-card {
+    background: var(--card, #091728);
+    border: 1px solid var(--border, #1a3550);
+    border-radius: 9px; padding: 8px 9px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .wt-land-bar {
+    display: flex; width: 100%; height: 11px;
+    border-radius: 999px; overflow: hidden;
+    background: var(--input-bg, #050d17);
+    border: 1px solid var(--border, #1a3550);
+  }
+  .wt-land-seg { height: 100%; transition: width 0.22s ease; }
+  .wt-land-seg.build { background: #0284c7; }
+  .wt-land-seg.conc { background: #64748b; }
+  .wt-land-seg.green { background: #10b981; }
+  .wt-land-rows {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px;
+    font-size: 10px;
+  }
+  .wt-land-cell {
+    background: var(--card2, #0b1c31);
+    border: 1px solid var(--border, #1a3550);
+    border-radius: 7px; padding: 5px 6px;
+    display: flex; flex-direction: column; gap: 1px;
+  }
+  .wt-land-cell span { color: var(--muted, #8fb1cc); font-weight: 700; display: flex; align-items: center; gap: 4px; }
+  .wt-land-cell b { font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: var(--fg, #f8fafc); }
+  .wt-land-cell b.ok { color: #10b981; }
+  .wt-land-cell b.warn { color: #f59e0b; }
+  .wt-land-cell b.crit { color: #f87171; }
+  .wt-land-dot { width: 7px; height: 7px; border-radius: 999px; flex: 0 0 7px; display: inline-block; }
+  html[data-wt-mode="light"] .wt-land-cell b.ok { color: #047857; }
+  html[data-wt-mode="light"] .wt-land-cell b.warn { color: #b45309; }
+  html[data-wt-mode="light"] .wt-land-cell b.crit { color: #dc2626; }
   .wt-audit-hero {
     display: flex; flex-direction: column; gap: 8px;
     padding: 11px; border-radius: 11px;
@@ -1161,6 +1215,7 @@
     #controls {
       width: 100%; max-width: 100%; flex: none; height: auto; overflow: visible;
       border-left: none; border-top: 1px solid var(--border, #1a3550);
+      scroll-margin-top: 124px;
     }
     .wt-wiz-top { padding: 10px 12px 9px; }
     .wt-wiz-body { overflow: visible; height: auto; padding: 11px 12px 14px; }
@@ -1341,6 +1396,10 @@
 
         <div class="wt-wiz-card">
           <div class="sec-lbl" id="wizSecStdLbl">Discharge Standard &amp; Placement</div>
+          <div class="wt-layout-seg" id="layoutSegStep1" role="group" aria-label="Plant Layout Style">
+            <button type="button" class="wt-layout-btn active" data-layout-mode="monolith">🧱 Monolith Block</button>
+            <button type="button" class="wt-layout-btn" data-layout-mode="detached">🏭 Detached Industrial</button>
+          </div>
           <div class="basis-row">
             <select class="basis-select" id="stdSelect" aria-label="Effluent Discharge Standard">
               <option value="qcvn40_a">Industrial Col A (COD≤65 · BOD≤40 · TSS≤40 · NH₄≤5)</option>
@@ -1460,6 +1519,11 @@
         <div id="wtAssistStep3"></div>
 
         <div class="wt-wiz-card" id="wtWizSiteCard">
+          <div class="wt-layout-seg" id="layoutSegStep3" role="group" aria-label="Plant Layout Style">
+            <button type="button" class="wt-layout-btn active" data-layout-mode="monolith">🧱 Monolith Block</button>
+            <button type="button" class="wt-layout-btn" data-layout-mode="detached">🏭 Detached Industrial</button>
+          </div>
+
           <div class="wt-site-metrics" id="wizSiteMetrics">
             <div class="wt-site-metric"><span id="wizMetDimLbl">Plant L × B</span><b id="wizMetDim">--</b></div>
             <div class="wt-site-metric"><span id="wizMetAreaLbl">Footprint / Vol</span><b id="wizMetArea">--</b></div>
@@ -1489,13 +1553,15 @@
           <div class="wt-site-grid">
             <div class="wt-site-fld">
               <label for="wizSiteL" id="wizSiteLLbl">Site Length L (m)</label>
-              <input type="number" id="wizSiteL" class="wt-no-glove" min="5" max="200" step="1" value="28" />
+              <input type="number" id="wizSiteL" class="wt-no-glove" min="5" max="300" step="1" value="28" />
             </div>
             <div class="wt-site-fld">
               <label for="wizSiteB" id="wizSiteBLbl">Site Width B (m)</label>
-              <input type="number" id="wizSiteB" class="wt-no-glove" min="4" max="200" step="1" value="16" />
+              <input type="number" id="wizSiteB" class="wt-no-glove" min="4" max="300" step="1" value="16" />
             </div>
           </div>
+
+          <div class="wt-land-card" id="wizLandBalanceCard"></div>
 
           <div style="display:flex;flex-wrap:wrap;gap:6px;padding-top:2px;">
             <button type="button" class="wt-fix-btn" id="wizJump3d">🧊 Open 3D Cutaway</button>
@@ -1625,10 +1691,10 @@
 <section id="print-bod"></section>
 
 <script src="../engine/camera.js?v=2"></script>
-<script src="../engine/blueprint_renderer.js?v=5"></script>
+<script src="../engine/blueprint_renderer.js?v=6"></script>
 <script src="../engine/plant_3d_cutaway.js?v=3"></script>
-<script src="../engine/studio_3d_pro.js?v=5" defer></script>
-<script src="../engine/cad_dossier_pro.js?v=4" defer></script>
+<script src="../engine/studio_3d_pro.js?v=6" defer></script>
+<script src="../engine/cad_dossier_pro.js?v=5" defer></script>
 <script>
 (function () {
   const WORKER_ENDPOINT =
@@ -1766,7 +1832,7 @@
       name: "5,000 m³/d Industrial Park EQ + Coag + SBR",
       flow_m3d: 5000, peak_factor: 1.6, temp_c: 27, ph_in: 6.4,
       cod_mgl: 850, bod_mgl: 420, tss_mgl: 340, nh4_mgl: 65, fog_mgl: 90, color_ptco: 180, alk_mgl: 220, sio2_mgl: 32,
-      bio_mode: "SBR", standard: "qcvn40_a", underground: false,
+      bio_mode: "SBR", standard: "qcvn40_a", underground: false, layout_mode: "detached",
       stages: ["screen", "neut", "eq", "coag", "anoxic", "bio", "disinf"],
     },
     hospital_mbr: {
@@ -1801,7 +1867,7 @@
       name: "5,000 m³/d Municipal A/O BNR (QCVN 14:2025 Col A)",
       flow_m3d: 5000, peak_factor: 1.6, temp_c: 26, ph_in: 7.2,
       cod_mgl: 420, bod_mgl: 220, tss_mgl: 210, nh4_mgl: 38, fog_mgl: 25, color_ptco: 35, alk_mgl: 185, sio2_mgl: 24,
-      bio_mode: "CAS", standard: "qcvn14_a", underground: false,
+      bio_mode: "CAS", standard: "qcvn14_a", underground: false, layout_mode: "detached",
       stages: ["screen", "eq", "anoxic", "bio", "clar", "disinf"],
     },
     food_dairy_1500: {
@@ -2674,6 +2740,73 @@
   let activeWizStep = 1;
   let wizShowAll = false;
 
+  function isDetachedLayout(st) {
+    return (st || state).layout_mode === "detached";
+  }
+
+  function computeSiteLandBalance(eng, st, site) {
+    const detached = isDetachedLayout(st);
+    const roadW = 4.0;
+    const bufferW = detached ? 3.2 : 2.0;
+    const bp = window.__LAST_BP__;
+    const pL = Number((site && site.plantL) || (bp && bp.dimensions && bp.dimensions.L) || 24);
+    const pB = Number((site && site.plantB) || (bp && bp.dimensions && bp.dimensions.B) || 14);
+    const useSite = Boolean(site && site.landEnabled);
+    const landL = useSite ? Math.max(5, Number(site.landL) || pL) : Math.ceil(pL + (detached ? 4 : 8));
+    const landB = useSite ? Math.max(4, Number(site.landB) || pB) : Math.ceil(pB + (detached ? 4 : 6));
+
+    // Real process tank civil footprint (excluding inter-tank corridors & roads)
+    const tanksArea = Math.max(30, Math.round(eng.totalArea / 1.25));
+    // Auxiliary buildings (Admin/Lab, Blower/MCC, Chemical, Sludge House, Emergency Pond when detached)
+    const bldScale = Math.max(0.75, Math.min(2.2, Math.sqrt(Math.max(100, st.flow_m3d) / 1000)));
+    const pondArea = detached && st.flow_m3d >= 500 ? Math.round(Math.min(340, Math.max(70, st.flow_m3d * 0.045))) : 0;
+    const buildingsArea = detached
+      ? Math.round((42 + 48 + 32 + 40) * bldScale) + pondArea
+      : (st.underground ? 0 : Math.max(20, Math.round(tanksArea * 0.14)));
+    const buildArea = tanksArea + buildingsArea;
+
+    // Recommended standards-compliant site area (Building <= 54%, Concrete ~24%, Green >= 22%)
+    const minAreaForDensity = Math.ceil(buildArea / 0.50);
+    const minEnvelopeArea = Math.ceil((pL + (detached ? 2 : 6)) * (pB + (detached ? 2 : 6)));
+    const targetSiteArea = Math.max(minAreaForDensity, minEnvelopeArea, 260);
+    const aspect = Math.max(1.25, Math.min(1.85, pL / Math.max(1, pB)));
+    const recSiteB = Math.max(Math.ceil(pB + (detached ? 2 : 5)), Math.ceil(Math.sqrt(targetSiteArea / aspect)));
+    const recSiteL = Math.max(Math.ceil(pL + (detached ? 2 : 6)), Math.ceil(targetSiteArea / recSiteB));
+
+    const effSiteArea = useSite ? Math.max(1, Math.round(landL * landB)) : Math.max(1, Math.round(recSiteL * recSiteB));
+    // Concrete internal roads (4.0m main loop/spine) + building/tank aprons
+    const rawRoadArea = detached
+      ? Math.round(roadW * (landL * 1.15 + landB * 1.35) + Math.min(180, buildingsArea * 0.25))
+      : Math.round((pL + pB) * 2.2 + 26);
+    const concreteArea = Math.min(Math.max(0, effSiteArea - buildArea), Math.max(24, Math.min(Math.round(effSiteArea * 0.44), rawRoadArea)));
+    const greenArea = Math.max(0, effSiteArea - buildArea - concreteArea);
+
+    const buildPct = Number(((buildArea / effSiteArea) * 100).toFixed(1));
+    const concretePct = Number(((concreteArea / effSiteArea) * 100).toFixed(1));
+    const greenPct = Number(Math.max(0, 100 - buildPct - concretePct).toFixed(1));
+
+    return {
+      detached,
+      useSite,
+      siteL: useSite ? landL : recSiteL,
+      siteB: useSite ? landB : recSiteB,
+      siteArea: effSiteArea,
+      tanksArea,
+      buildingsArea,
+      pondArea,
+      buildArea,
+      concreteArea,
+      greenArea,
+      buildPct,
+      concretePct,
+      greenPct,
+      roadW,
+      bufferW,
+      recSiteL,
+      recSiteB,
+    };
+  }
+
   function getBuilderSiteState(eng) {
     if (window.__wtStudioBridge && typeof window.__wtStudioBridge.getSiteState === "function") {
       try {
@@ -2688,14 +2821,21 @@
       } catch (_) {}
     }
     const baseD = state.underground ? 4.5 : 4.2;
-    const realB = Math.max(4.5, Math.sqrt(Math.max(40, eng.totalArea) / 2.05));
-    const realL = Math.max(8.0, Math.max(40, eng.totalArea) / realB);
+    const bpRef = window.__LAST_BP__;
+    let realL, realB;
+    if (bpRef && bpRef.dimensions && isDetachedLayout(state)) {
+      realL = Number(bpRef.dimensions.L || 46);
+      realB = Number(bpRef.dimensions.B || 30);
+    } else {
+      realB = Math.max(4.5, Math.sqrt(Math.max(40, eng.totalArea) / 2.05));
+      realL = Math.max(8.0, Math.max(40, eng.totalArea) / realB);
+    }
     const D = wizSiteMirror.customDepthH != null ? wizSiteMirror.customDepthH : baseD;
     const baseWater = Math.max(2.0, baseD - 0.45);
     const effWater = Math.max(2.0, D - 0.45);
     const linScale = Math.max(0.72, Math.min(1.28, Math.sqrt(baseWater / effWater)));
-    const pL = Number((realL * linScale).toFixed(1));
-    const pB = Number((realB * linScale).toFixed(1));
+    const pL = Number((realL * (isDetachedLayout(state) ? (0.55 + 0.45 * linScale) : linScale)).toFixed(1));
+    const pB = Number((realB * (isDetachedLayout(state) ? (0.55 + 0.45 * linScale) : linScale)).toFixed(1));
     const landL = wizSiteMirror.landL;
     const landB = wizSiteMirror.landB;
     const landEnabled = Boolean(wizSiteMirror.landEnabled);
@@ -2975,6 +3115,85 @@
       );
     }
 
+    // ── STEP 3B CHECKS: Site Land-Use Balance (Building Coverage / Concrete Roads / Green Buffer) ──
+    const landBal = computeSiteLandBalance(eng, st, site);
+    if (site.landEnabled || landBal.detached) {
+      if (landBal.buildPct > 70) {
+        add(
+          "site_build_density", 3, "fail", vi ? "Quy hoạch · Mật độ XD" : "Site · Coverage",
+          vi ? `Mật độ xây dựng ${landBal.buildPct}% VƯỢT trần 70% (QCVN 01:2021/BXD)`
+             : `Building Coverage ${landBal.buildPct}% Exceeds 70% Planning Limit`,
+          vi ? `Diện tích công trình ${landBal.buildArea} m² / lô đất ${landBal.siteArea} m². Cần mở rộng lô đất lên tối thiểu ${landBal.recSiteL}×${landBal.recSiteB}m hoặc tăng sâu bể H.`
+             : `Structure footprint ${landBal.buildArea} m² on ${landBal.siteArea} m² lot. Expand lot to ≥${landBal.recSiteL}×${landBal.recSiteB}m or increase tank depth H.`,
+          "fit_green_std", vi ? `⚡ Chỉnh đất ${landBal.recSiteL}×${landBal.recSiteB}m đạt chuẩn` : `⚡ Set Lot ${landBal.recSiteL}×${landBal.recSiteB}m`
+        );
+      } else if (landBal.buildPct > 60) {
+        add(
+          "site_build_density", 3, "warn", vi ? "Quy hoạch · Mật độ XD" : "Site · Coverage",
+          vi ? `Mật độ xây dựng cao (${landBal.buildPct}% > 60%) — sát ngưỡng quy hoạch`
+             : `High Building Coverage (${landBal.buildPct}% > 60%) — Near Planning Cap`,
+          vi ? `Nên giữ mật độ xây dựng trạm XLNT ≤60% để đủ hành lang kỹ thuật, PCCC và mảng xanh cách ly (đề xuất ${landBal.recSiteL}×${landBal.recSiteB}m).`
+             : `Target ≤60% coverage to preserve utility corridors, fire access, and odor greenbelts (recommended ${landBal.recSiteL}×${landBal.recSiteB}m).`,
+          "fit_green_std", vi ? `⚡ Tối ưu lô đất ${landBal.recSiteL}×${landBal.recSiteB}m` : `⚡ Optimize Lot ${landBal.recSiteL}×${landBal.recSiteB}m`
+        );
+      }
+
+      if (landBal.greenPct < 10) {
+        add(
+          "site_green_ratio", 3, "fail", vi ? "Quy hoạch · Cây xanh" : "Site · Greenbelt",
+          vi ? `Tỷ lệ cây xanh ${landBal.greenPct}% dưới ngưỡng tối thiểu 10% (QCVN 01:2021/BXD)`
+             : `Green Space ${landBal.greenPct}% Below 10% Minimum Planning Threshold`,
+          vi ? `Diện tích mảng xanh hiện chỉ còn ${landBal.greenArea} m² — trạm XLNT công nghiệp cần tối thiểu ≥20% cây xanh cách ly mùi quanh tường rào.`
+             : `Only ${landBal.greenArea} m² landscape remains — industrial WWTPs require ≥20% perimeter greenbelt for odor & stormwater buffering.`,
+          "fit_green_std", vi ? "⚡ Mở rộng đất đạt cây xanh ≥20%" : "⚡ Expand Lot for ≥20% Greenbelt"
+        );
+      } else if (landBal.greenPct < 20) {
+        add(
+          "site_green_ratio", 3, "warn", vi ? "Quy hoạch · Cây xanh" : "Site · Greenbelt",
+          vi ? `Tỷ lệ cây xanh ${landBal.greenPct}% chưa đạt mức khuyến nghị ≥20% cho trạm XLNT`
+             : `Green Space ${landBal.greenPct}% Below Recommended ≥20% Industrial Buffer`,
+          vi ? `Đạt sàn tối thiểu 10% nhưng thẩm tra quy hoạch KCN thường yêu cầu ≥20% mảng xanh cách ly (${landBal.greenArea} m² hiện tại).`
+             : `Above 10% floor, but industrial plant reviews typically mandate ≥20% landscaped buffer (${landBal.greenArea} m² currently).`,
+          "fit_green_std", vi ? "⚡ Chỉnh đất đạt cây xanh ≥20%" : "⚡ Size Lot for ≥20% Green"
+        );
+      } else {
+        add(
+          "site_green_ok", 3, "pass", vi ? "Quy hoạch · Cân bằng đất" : "Site · Land Balance",
+          vi ? `Cân bằng đất đạt chuẩn: XD ${landBal.buildPct}% · Bê tông ${landBal.concretePct}% · Cây xanh ${landBal.greenPct}%`
+             : `Land Balance Compliant: Build ${landBal.buildPct}% · Paved ${landBal.concretePct}% · Green ${landBal.greenPct}%`,
+          vi ? `Đạt mật độ XD ≤60% và cây xanh cách ly ≥20% (QCVN 01:2021/BXD) với đường nội bộ rộng ${landBal.roadW.toFixed(1)}m.`
+             : `Satisfies ≤60% coverage and ≥20% greenbelt with ${landBal.roadW.toFixed(1)}m concrete service roads.`
+        );
+      }
+
+      if (landBal.detached && landBal.concretePct < 12) {
+        add(
+          "site_concrete_low", 3, "warn", vi ? "Giao thông nội bộ" : "Internal Roads",
+          vi ? `Tỷ lệ sân đường bê tông thấp (${landBal.concretePct}% < 12%)` : `Low Concrete Road Ratio (${landBal.concretePct}% < 12%)`,
+          vi ? "Đảm bảo đường bê tông nội bộ rộng ≥4,0m và bán kính quay đầu R ≥6–9m cho xe bồn hóa chất & xe hút bùn."
+             : "Ensure ≥4.0m concrete road width and 6–9m turning radius for chemical tankers and sludge haul trucks."
+        );
+      } else if (landBal.detached && landBal.concretePct > 42) {
+        add(
+          "site_concrete_high", 3, "warn", vi ? "Bê tông hóa sân bãi" : "Impervious Paving",
+          vi ? `Tỷ lệ bê tông hóa sân đường cao (${landBal.concretePct}% > 42%)` : `High Concrete Paving Ratio (${landBal.concretePct}% > 42%)`,
+          vi ? "Diện tích bê tông lớn làm tăng chi phí lát sân và lưu lượng thoát nước mưa — cân nhắc thu gọn sân phụ chuyển sang mảng xanh."
+             : "Excess impervious paving increases civil cost and stormwater runoff — convert spare aprons to permeable turf."
+        );
+      }
+    }
+
+    if (!landBal.detached && !st.underground && st.flow_m3d >= 2000) {
+      add(
+        "industrial_detached_hint", 3, "warn", vi ? "Bố trí công nghiệp" : "Industrial Layout",
+        vi ? `Trạm lớn (${st.flow_m3d.toLocaleString()} m³/d) đang để dạng hợp khối — cân nhắc Cụm bể rời`
+           : `Large Plant (${st.flow_m3d.toLocaleString()} m³/d) in Monolith — Consider Detached Clusters`,
+        vi ? "Với công suất công nghiệp ≥2.000 m³/d có mặt bằng rộng, bố trí cụm bể rời + bể lắng tròn + đường nội bộ 4m dễ thi công, mở rộng giai đoạn 2 và bảo trì hơn."
+           : "For industrial plants ≥2,000 m³/d on open land, detached clusters with circular clarifiers & 4m roads simplify construction, phased expansion, and O&M.",
+        "switch_detached", vi ? "🏭 Chuyển sang Cụm bể rời (KCN)" : "🏭 Switch to Detached Industrial"
+      );
+    }
+
     const fails = items.filter((i) => i.status === "fail").length;
     const warns = items.filter((i) => i.status === "warn").length;
     const score = Math.max(20, Math.min(100, 100 - fails * 20 - warns * 6));
@@ -3012,7 +3231,7 @@
           "For large/industrial plants: provision continuous effluent monitoring (pH, TSS, COD, NH₄⁺, Flow) & emergency retention basin.",
         ];
 
-    return { items, score, fails, warns, grade, fieldChecklist, stepStatus, site };
+    return { items, score, fails, warns, grade, fieldChecklist, stepStatus, site, landBal };
   }
 
   function addStageOrdered(sid) {
@@ -3099,10 +3318,27 @@
       syncUI();
       return;
     }
+    if (fixId === "fit_green_std") {
+      const eng = window.__LAST_ENG__ || computeEngineering();
+      const site = getBuilderSiteState(eng);
+      const lb = computeSiteLandBalance(eng, state, site);
+      wizSiteMirror.landEnabled = true;
+      wizSiteMirror.landL = lb.recSiteL;
+      wizSiteMirror.landB = lb.recSiteB;
+      if (window.__wtStudioBridge && typeof window.__wtStudioBridge.setSite === "function") {
+        window.__wtStudioBridge.setSite(lb.recSiteL, lb.recSiteB, true);
+      }
+      syncUI();
+      return;
+    }
+    if (fixId === "switch_detached") {
+      setPlantLayoutMode("detached", true);
+      return;
+    }
     if (fixId === "fix_all") {
       const eng = window.__LAST_ENG__ || computeEngineering();
       const aud = computePreReviewAudit(eng, state, isVi());
-      const fixOrder = ["add_neut", "add_eq", "add_daf", "add_uasb", "add_coag", "add_anoxic", "drop_clar", "add_disinf", "fix_effluent", "auto_fit_site"];
+      const fixOrder = ["add_neut", "add_eq", "add_daf", "add_uasb", "add_coag", "add_anoxic", "drop_clar", "add_disinf", "fix_effluent", "auto_fit_site", "fit_green_std"];
       const needed = new Set(aud.items.filter((i) => i.status !== "pass" && i.fixId).map((i) => i.fixId));
       fixOrder.forEach((fid) => {
         if (needed.has(fid)) applyAuditAutoFix(fid);
@@ -3156,7 +3392,7 @@
     const rows = [
       ["WaterTech Explained — Parametric Mass Balance, Equipment (N+1) & Option A vs. B Export"],
       ["Generated", dateStr, "Plant Name", state.name],
-      ["Effluent Standard", engA.std.label, "Site Layout", state.underground ? "Underground Monolith (ACI 350.4R)" : "Above Ground"],
+      ["Effluent Standard", engA.std.label, "Site Layout", isDetachedLayout() ? "Detached Industrial Clusters (Roads + Greenbelt)" : state.underground ? "Underground Monolith (ACI 350.4R)" : "Above Ground Monolith"],
       [],
       ["SECTION 1: DESIGN BASIS & EFFLUENT COMPLIANCE (OPTION A: " + state.bio_mode + ")"],
       ["Parameter", "Influent", "Effluent (Est.)", "Limit (" + engA.std.label + ")", "Status"],
@@ -3252,7 +3488,7 @@
       xlRow([xlCell(s1Title, "title")], 26),
       ...brandSheetRows,
       xlRow([xlCell("Generated", "hdr"), xlCell(dateStr, "txt"), xlCell("Plant Name", "hdr"), xlCell(state.name, "txt"), xlCell("Standard", "hdr"), xlCell(engA.std.label, "txt")], 20),
-      xlRow([xlCell("Layout", "hdr"), xlCell(state.underground ? (vi ? "Bể ngầm nguyên khối (ACI 350.4R)" : "Underground Monolith (ACI 350.4R)") : (vi ? "Bể nổi trên mặt đất" : "Above Ground"), "txt"), xlCell("Options A / B / C", "hdr"), xlCell(`${state.bio_mode} / ${altBio} / ${altBioC}`, "txt"), xlCell("Top Ranked", "hdr"), xlCell(`Option ${abc.winner.slot} (${abc.winner.bio}) · ${abc.winner.score}/100`, "ok")], 20),
+      xlRow([xlCell("Layout", "hdr"), xlCell(isDetachedLayout() ? (vi ? "Cụm bể rời công nghiệp (Đường 4m + Cây xanh)" : "Detached Industrial Clusters (4m Roads + Greenbelt)") : state.underground ? (vi ? "Bể ngầm nguyên khối (ACI 350.4R)" : "Underground Monolith (ACI 350.4R)") : (vi ? "Bể nổi hợp khối" : "Above Ground Monolith"), "txt"), xlCell("Options A / B / C", "hdr"), xlCell(`${state.bio_mode} / ${altBio} / ${altBioC}`, "txt"), xlCell("Top Ranked", "hdr"), xlCell(`Option ${abc.winner.slot} (${abc.winner.bio}) · ${abc.winner.score}/100`, "ok")], 20),
       xlRow([]),
       xlRow(["Parameter", "Influent", "Effluent (Est.)", "Permit Limit", "Status", "Engineering Note"].map((h) => xlCell(h, "hdr")), 22),
       xlRow([xlCell("Design Flow Q_avg (m³/d)", "txt"), xlCell(state.flow_m3d, "num"), xlCell(state.flow_m3d, "num"), xlCell("-", "txt"), xlCell("BASE", "ok"), xlCell(`Q_peak = ${engA.QpeakH} m³/h (${state.peak_factor}×)`, "txt")]),
@@ -3957,8 +4193,34 @@
     return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
   }
 
+  function setPlantLayoutMode(mode, autoSizeLot) {
+    const nextMode = mode === "detached" ? "detached" : "monolith";
+    state.layout_mode = nextMode;
+    if (nextMode === "detached") {
+      state.underground = false;
+    }
+    syncUI();
+    if (nextMode === "detached" && autoSizeLot) {
+      const eng = window.__LAST_ENG__ || computeEngineering();
+      const site = getBuilderSiteState(eng);
+      const lb = computeSiteLandBalance(eng, state, site);
+      if (!wizSiteMirror.landEnabled || !site.fits || lb.greenPct < 20) {
+        wizSiteMirror.landEnabled = true;
+        wizSiteMirror.landL = lb.recSiteL;
+        wizSiteMirror.landB = lb.recSiteB;
+        if (window.__wtStudioBridge && typeof window.__wtStudioBridge.setSite === "function") {
+          window.__wtStudioBridge.setSite(lb.recSiteL, lb.recSiteB, true);
+        }
+        renderWizardAssistant(eng);
+      }
+    }
+  }
+
   // Synthesize declarative Engine v3 Plan View + Cross-Section A-A CAD Blueprint directly from current sizing
   function buildDynamicBlueprint(eng, st) {
+    if (isDetachedLayout(st)) {
+      return buildDetachedBlueprint(eng, st);
+    }
     const depth = st.underground ? 4.5 : 4.2;
     const rawUnits = eng.unitMetrics.map((u) => ({
       ...u,
@@ -4223,10 +4485,292 @@
     };
   }
 
+  // Synthesize Industrial Detached Master Site Plan Blueprint (Standalone Tanks + Circular Clarifier/UASB + Internal 4m Concrete Roads + Perimeter Green Buffer + Utility Houses)
+  function buildDetachedBlueprint(eng, st) {
+    const depth = 4.2;
+    const vi = isVi();
+    const roadW = 4.0;
+    const buf = 3.2;
+    const gap = 2.6;
+
+    const rawUnits = eng.unitMetrics.map((u) => {
+      const realA = Math.max(12, Number(u.dims.area) || 24);
+      const isCircle = (u.id === "clar" || u.id === "uasb");
+      let tw, th;
+      if (isCircle) {
+        const d = Math.max(5.2, Math.min(13.5, Math.sqrt((realA * 4) / Math.PI) * 0.78));
+        tw = Number(d.toFixed(1));
+        th = Number(d.toFixed(1));
+      } else {
+        const aspect = u.id === "bio" ? 1.45 : u.id === "eq" ? 1.35 : 1.2;
+        const base = Math.max(4.4, Math.min(11.8, Math.sqrt(realA / aspect) * 0.78));
+        th = Number(base.toFixed(1));
+        tw = Number(Math.max(4.6, Math.min(14.5, base * aspect)).toFixed(1));
+      }
+      return { ...u, tw, th, shape: isCircle ? "circle" : "rect" };
+    });
+
+    const hasSludge = st.stages.some((s) => s === "clar" || s === "bio" || s === "daf" || s === "coag");
+    const auxSludge = hasSludge
+      ? (() => {
+          const sVol = Math.max(18, Math.round(eng.liquidSludgeM3d * 2.5));
+          const d = Number(Math.max(4.4, Math.min(8.2, Math.sqrt((sVol / depth) * 1.25) * 0.85)).toFixed(1));
+          return {
+            id: "sludge_hold", code: "TK-10", short: "SLUDGE", label: "Sludge Thickener",
+            color: "#b45309", vol: sVol, hrt: 48, dims: formatTankDim(sVol, depth, false), wsel: 0.4,
+            tw: d, th: d, shape: "circle", isAuxSludge: true,
+            note: "Gravity thicken 1%→3% DS + supernatant recycle",
+          };
+        })()
+      : null;
+
+    // Partition into Top Industrial Bay (Pretreatment / Phys-Chem + Sludge) & Bottom Bio/Clarifier/Polish Bay
+    const botSet = new Set(["anoxic", "bio", "clar", "aop", "reuse", "disinf"]);
+    let topFlow = rawUnits.filter((u) => !botSet.has(u.id));
+    let botFlow = rawUnits.filter((u) => botSet.has(u.id));
+    if (!topFlow.length && botFlow.length > 1) {
+      const cut = Math.max(1, Math.floor(botFlow.length / 2));
+      topFlow = botFlow.slice(0, cut);
+      botFlow = botFlow.slice(cut);
+    } else if (!botFlow.length && topFlow.length > 1) {
+      const cut = Math.max(1, Math.ceil(topFlow.length / 2));
+      botFlow = topFlow.slice(cut);
+      topFlow = topFlow.slice(0, cut);
+    }
+
+    const bldScale = Math.max(0.8, Math.min(1.5, Math.sqrt(Math.max(200, st.flow_m3d) / 1000)));
+    const bldBlower = { id: "bld_blower", code: "NH-02", kind: "blower", label: vi ? "Nhà máy thổi khí & MCC" : "Blower & MCC House", w: Number((6.4 * bldScale).toFixed(1)), h: Number((5.2 * bldScale).toFixed(1)), color: "#475569" };
+    const bldSludge = { id: "bld_sludge", code: "NH-04", kind: "sludge", label: vi ? "Nhà ép bùn" : "Dewatering House", w: Number((6.0 * bldScale).toFixed(1)), h: Number((5.0 * bldScale).toFixed(1)), color: "#78350f" };
+    const bldChem = { id: "bld_chem", code: "NH-03", kind: "chem", label: vi ? "Nhà hóa chất" : "Chemical House", w: Number((5.4 * bldScale).toFixed(1)), h: Number((4.8 * bldScale).toFixed(1)), color: "#ca8a04" };
+    const bldAdmin = { id: "bld_admin", code: "NH-01", kind: "admin", label: vi ? "Nhà điều hành & Lab" : "Admin & Lab House", w: Number((7.2 * bldScale).toFixed(1)), h: Number((5.4 * bldScale).toFixed(1)), color: "#0284c7" };
+    const hasPond = st.flow_m3d >= 500;
+    const bldPond = hasPond
+      ? { id: "pond_emerg", code: "HO-01", kind: "pond", label: vi ? "Hồ sự cố / Sinh học" : "Emergency / Polishing Pond", w: Number((9.5 * bldScale).toFixed(1)), h: Number((7.0 * bldScale).toFixed(1)), color: "#0d9488" }
+      : null;
+
+    const topItems = [...topFlow, ...(auxSludge ? [auxSludge] : [])];
+    const topMaxH = Math.max(6.4, ...topItems.map((u) => u.th), bldBlower.h, bldSludge.h);
+    const botMaxH = Math.max(7.0, ...botFlow.map((u) => u.th), bldChem.h, bldAdmin.h, bldPond ? bldPond.h : 0);
+
+    const topRowW = topItems.reduce((a, u) => a + u.tw + gap, 0) + bldBlower.w + gap + bldSludge.w;
+    const botRowW = botFlow.reduce((a, u) => a + u.tw + gap, 0) + bldChem.w + gap + (bldPond ? bldPond.w + gap : 0) + bldAdmin.w;
+    const innerSpanW = Math.max(28, topRowW, botRowW);
+
+    const westRoadX = buf;
+    const contentX0 = westRoadX + roadW + 1.8;
+    const topRowY = buf + 1.4;
+    const spineRoadY = Number((topRowY + topMaxH + 2.0).toFixed(1));
+    const botRowY = Number((spineRoadY + roadW + 2.0).toFixed(1));
+    const southRoadY = Number((botRowY + botMaxH + 1.8).toFixed(1));
+
+    const L = Number((contentX0 + innerSpanW + 2.0 + buf).toFixed(1));
+    const B = Number((southRoadY + roadW + buf).toFixed(1));
+
+    const tanks = [];
+    const auxBuildings = [];
+    const openings = [];
+    const posById = {};
+    const axesXSet = new Set([Number(contentX0.toFixed(1))]);
+
+    function pushDetachedTank(u, x, y) {
+      const tk = {
+        id: u.id,
+        parentId: u.id,
+        code: u.code,
+        name: `${u.label} (${u.vol} m³)`,
+        zone: u.id === "bio" && st.bio_mode === "MBBR" ? "mbbr" : (u.id === "sludge_hold" ? "sludge" : u.id),
+        x: Number(x.toFixed(2)),
+        y: Number(y.toFixed(2)),
+        w: u.tw,
+        h: u.th,
+        shape: u.shape,
+        detached: true,
+        hopper: u.id === "clar" || u.id === "sludge_hold",
+        color: hexToRgba(u.color, u.id === "sludge_hold" ? 0.45 : 0.36),
+        stroke: u.color,
+        hrt: typeof u.hrt === "number" ? `${u.hrt} h` : String(u.hrt),
+        depth: `${depth} m`,
+        why: `${u.code} (${u.dims.dimStr}) · Total ${u.vol} m³ · ${u.note}.`,
+        detail: u.isAuxSludge
+          ? `Receives WAS (${eng.liquidSludgeM3d} m³/d @ 1% DS) feeding dewatering press (${eng.sludgeCakeM3d} m³/d cake).`
+          : `HRT avg ${u.hrt}h / peak ${u.hrtPeak}h · WSEL ${u.wsel >= 0 ? "+" : ""}${u.wsel.toFixed(2)} m · Out COD ${u.effCod} / NH₄ ${u.effNh4} mg/L.`,
+      };
+      tanks.push(tk);
+      posById[u.id] = tk;
+      axesXSet.add(Number((x + u.tw * 0.5).toFixed(1)));
+    }
+
+    // Place Top Bay Left -> Right: Headworks/Pretreatment tanks + Sludge Thickener + Dewatering & Blower Houses
+    let cx = contentX0;
+    topItems.forEach((u) => {
+      const yOff = topRowY + (topMaxH - u.th) * 0.5;
+      pushDetachedTank(u, cx, yOff);
+      cx += u.tw + gap;
+    });
+    const placedSludge = { ...bldSludge, x: Number(cx.toFixed(2)), y: Number((topRowY + (topMaxH - bldSludge.h) * 0.5).toFixed(2)) };
+    auxBuildings.push(placedSludge);
+    cx += bldSludge.w + gap;
+    const placedBlower = { ...bldBlower, x: Number(cx.toFixed(2)), y: Number((topRowY + (topMaxH - bldBlower.h) * 0.5).toFixed(2)) };
+    auxBuildings.push(placedBlower);
+
+    // Place Bottom Bay Left -> Right: Bio Core + Circular Clarifier + Disinfection + Chemical House + Pond + Admin House
+    cx = contentX0;
+    botFlow.forEach((u) => {
+      const yOff = botRowY + (botMaxH - u.th) * 0.5;
+      pushDetachedTank(u, cx, yOff);
+      cx += u.tw + gap;
+    });
+    const placedChem = { ...bldChem, x: Number(cx.toFixed(2)), y: Number((botRowY + (botMaxH - bldChem.h) * 0.5).toFixed(2)) };
+    auxBuildings.push(placedChem);
+    cx += bldChem.w + gap;
+    if (bldPond) {
+      auxBuildings.push({ ...bldPond, x: Number(cx.toFixed(2)), y: Number((botRowY + (botMaxH - bldPond.h) * 0.5).toFixed(2)) });
+      cx += bldPond.w + gap;
+    }
+    const placedAdmin = { ...bldAdmin, x: Number(cx.toFixed(2)), y: Number((botRowY + (botMaxH - bldAdmin.h) * 0.5).toFixed(2)) };
+    auxBuildings.push(placedAdmin);
+
+    // Internal 4.0m Concrete Roads (West Service Spine + Central Main Spine + South Main Gate Access Loop)
+    const roads = [
+      { x: Number(westRoadX.toFixed(1)), y: Number(buf.toFixed(1)), w: roadW, h: Number((southRoadY + roadW - buf).toFixed(1)), label: "WEST ROAD" },
+      { x: Number(westRoadX.toFixed(1)), y: spineRoadY, w: Number((L - buf - westRoadX).toFixed(1)), h: roadW, label: "MAIN SPINE 4.0M" },
+      { x: Number(westRoadX.toFixed(1)), y: southRoadY, w: Number((L - buf - westRoadX).toFixed(1)), h: roadW, label: "GATE LOOP 4.0M" },
+    ];
+
+    // Perimeter Green Buffer Trees (architectural landscape belt inside boundary fence)
+    const trees = [];
+    const treeStep = Math.max(4.2, Math.min(6.2, L / 11));
+    for (let tx = 1.6; tx <= L - 1.6; tx += treeStep) {
+      trees.push({ x: Number(tx.toFixed(1)), y: 1.5 });
+      if (tx < L - 9.5) trees.push({ x: Number(tx.toFixed(1)), y: Number((B - 1.5).toFixed(1)) });
+    }
+    for (let ty = 5.5; ty <= B - 5.5; ty += treeStep) {
+      trees.push({ x: 1.5, y: Number(ty.toFixed(1)) });
+      trees.push({ x: Number((L - 1.5).toFixed(1)), y: Number(ty.toFixed(1)) });
+    }
+
+    // Orthogonal interconnecting process flow pipe path across detached tanks
+    const flowPath = [];
+    const nProc = rawUnits.length;
+    rawUnits.forEach((u, i) => {
+      const clarity = nProc > 1 ? i / (nProc - 1) : 0.5;
+      const tk = posById[u.id];
+      if (!tk) return;
+      const mx = Number((tk.x + tk.w * 0.5).toFixed(2));
+      const my = Number((tk.y + tk.h * 0.5).toFixed(2));
+      if (i === 0) flowPath.push({ x: Number(Math.max(0.4, tk.x - 1.6).toFixed(2)), y: my, clarity: 0 });
+      if (flowPath.length) {
+        const prev = flowPath[flowPath.length - 1];
+        if (Math.abs(prev.y - my) > 3.5) {
+          const midY = Number((spineRoadY + roadW * 0.5).toFixed(2));
+          flowPath.push({ x: prev.x, y: midY, clarity });
+          flowPath.push({ x: mx, y: midY, clarity });
+        }
+      }
+      flowPath.push({ x: mx, y: my, clarity });
+    });
+    const lastProc = rawUnits[rawUnits.length - 1];
+    const lastTk = lastProc ? posById[lastProc.id] : null;
+    if (lastTk) {
+      flowPath.push({ x: Number((lastTk.x + lastTk.w * 0.5).toFixed(2)), y: Number((B - 0.3).toFixed(2)), clarity: 1.0 });
+    }
+
+    const anoxTk = posById["anoxic"];
+    const bioTk = posById["bio"];
+    const clarTk = posById["clar"];
+    const eqTk = posById["eq"];
+    const sludgeTk = posById["sludge_hold"];
+
+    const rasPath = [];
+    const targetReturn = anoxTk || bioTk;
+    if (clarTk && targetReturn) {
+      rasPath.push(
+        { x: Number((clarTk.x + clarTk.w * 0.5).toFixed(2)), y: Number((clarTk.y + clarTk.h).toFixed(2)) },
+        { x: Number((clarTk.x + clarTk.w * 0.5).toFixed(2)), y: Number((clarTk.y + clarTk.h + 1.0).toFixed(2)) },
+        { x: Number((targetReturn.x + targetReturn.w * 0.5).toFixed(2)), y: Number((clarTk.y + clarTk.h + 1.0).toFixed(2)) },
+        { x: Number((targetReturn.x + targetReturn.w * 0.5).toFixed(2)), y: Number((targetReturn.y + targetReturn.h).toFixed(2)) }
+      );
+    }
+
+    const wasPath = [];
+    if (sludgeTk && (clarTk || bioTk)) {
+      const src = clarTk || bioTk;
+      wasPath.push(
+        { x: Number((src.x + src.w * 0.5).toFixed(2)), y: Number((src.y).toFixed(2)) },
+        { x: Number((src.x + src.w * 0.5).toFixed(2)), y: Number((spineRoadY + roadW * 0.5).toFixed(2)) },
+        { x: Number((sludgeTk.x + sludgeTk.w * 0.5).toFixed(2)), y: Number((spineRoadY + roadW * 0.5).toFixed(2)) },
+        { x: Number((sludgeTk.x + sludgeTk.w * 0.5).toFixed(2)), y: Number((sludgeTk.y + sludgeTk.h).toFixed(2)) }
+      );
+    }
+
+    const airHeader = [];
+    const blowerCenter = { x: Number((placedBlower.x + placedBlower.w * 0.5).toFixed(2)), y: Number((placedBlower.y + placedBlower.h * 0.5).toFixed(2)) };
+    if (bioTk) {
+      airHeader.push(blowerCenter, { x: Number((bioTk.x + bioTk.w * 0.5).toFixed(2)), y: Number((spineRoadY + roadW * 0.35).toFixed(2)) }, { x: Number((bioTk.x + bioTk.w * 0.5).toFixed(2)), y: Number((bioTk.y + bioTk.h * 0.5).toFixed(2)) });
+    }
+
+    const secCells = botFlow.map((u) => {
+      const tk = posById[u.id];
+      let cType = "anoxic_mix";
+      if (u.id === "clar" || u.id === "coag") cType = "hopper_clarifier";
+      else if (u.id === "disinf" || u.id === "reuse" || u.id === "aop") cType = "clean";
+      else if (u.id === "bio" && st.bio_mode === "MBR") cType = "mbr_cells";
+      return { id: u.id, code: u.code, label: u.label, x: tk.x, w: tk.w, type: cType, waterLevel: u.id === "clar" ? 0.38 : 0.30 };
+    });
+
+    const rawAxesX = Array.from(axesXSet).sort((a, b) => a - b);
+    const axesX = [];
+    rawAxesX.forEach((x) => {
+      if (!axesX.length || (x - axesX[axesX.length - 1].x) >= 6.5) {
+        axesX.push({ x, label: String(axesX.length + 1) });
+      }
+    });
+    const axesY = [{ y: buf, label: "C" }, { y: spineRoadY, label: "B" }, { y: southRoadY, label: "A" }];
+
+    return {
+      id: "custom_detached_industrial",
+      layoutMode: "detached",
+      dimensions: { L, B, depth },
+      planTitle: vi
+        ? `TỔNG MẶT BẰNG · CỤM BỂ RỜI CÔNG NGHIỆP (${L.toFixed(1)}m × ${B.toFixed(1)}m · ĐƯỜNG ${roadW.toFixed(1)}M + CÂY XANH)`
+        : `MASTER SITE PLAN · DETACHED INDUSTRIAL CLUSTERS (${L.toFixed(1)}m × ${B.toFixed(1)}m · ROADS ${roadW.toFixed(1)}M + GREENBELT)`,
+      sectionTitle: vi
+        ? `MẶT CẮT A–A · CỤM BỂ RỜI (+4.20 THÀNH BỂ ĐẾN ±0.00 ĐÁY · ${st.bio_mode} + BỂ LẮNG TRÒN)`
+        : `CROSS-SECTION A–A · DETACHED TANKS (+4.20 WALL TO ±0.00 SLAB · ${st.bio_mode} + CIRCULAR CLARIFIER)`,
+      axesX, axesY,
+      sectionCutY: Number((botRowY + botMaxH * 0.5).toFixed(2)),
+      controlHouse: null,
+      inletPos: topItems.length ? { x: Math.max(0.8, posById[topItems[0].id].x - 0.8), y: posById[topItems[0].id].y + posById[topItems[0].id].h * 0.5, label: vi ? "▶ VÀO" : "▶ IN", dx: -36 } : null,
+      outletPos: lastTk ? { x: lastTk.x + lastTk.w * 0.5, y: B - 0.5, label: `▼ ${eng.std.label} OUT`, dx: -26 } : null,
+      tanks,
+      auxBuildings,
+      roads,
+      trees,
+      bufferWidth: buf,
+      roadWidth: roadW,
+      openings,
+      flowPath,
+      rasPath,
+      wasPath,
+      airHeader,
+      sectionProfile: {
+        deckHeightAbove: 1.0,
+        buildingSpan: null,
+        buildingLabel: `DETACHED BLOWER HOUSE (${eng.airNm3h} Nm³/h) · MCC · PRESS`,
+        airEndX: bioTk ? bioTk.x + bioTk.w * 0.6 : L * 0.55,
+        airDrops: bioTk ? [Number((bioTk.x + bioTk.w * 0.5).toFixed(2))] : [],
+        secRasPts: [],
+        elevLabels: { top: `+${depth.toFixed(2)}`, mid: "+1.50", bot: "±0.00" },
+        cells: secCells,
+      },
+    };
+  }
+
   function refreshCadBlueprint(eng) {
     if (!window.WaterTechEngine || !window.WaterTechEngine.BlueprintRenderer) return;
     const bp = buildDynamicBlueprint(eng, state);
-    const sig = state.stages.join(",") + "|" + state.bio_mode + "|" + state.underground;
+    window.__LAST_BP__ = bp;
+    const sig = state.stages.join(",") + "|" + state.bio_mode + "|" + state.underground + "|" + (state.layout_mode || "monolith");
     const stageChanged = sig !== lastStageSignature;
     if (!bpRenderer) {
       bpRenderer = new window.WaterTechEngine.BlueprintRenderer(bp, canvas);
@@ -4412,8 +4956,20 @@
       const key = b.dataset.preset;
       if (PRESETS[key]) {
         state = JSON.parse(JSON.stringify(PRESETS[key]));
+        if (!state.layout_mode) state.layout_mode = "monolith";
         selectedStageId = null;
         syncUI();
+        if (isDetachedLayout(state)) {
+          const eng = window.__LAST_ENG__ || computeEngineering();
+          const lb = computeSiteLandBalance(eng, state, getBuilderSiteState(eng));
+          wizSiteMirror.landEnabled = true;
+          wizSiteMirror.landL = lb.recSiteL;
+          wizSiteMirror.landB = lb.recSiteB;
+          if (window.__wtStudioBridge && typeof window.__wtStudioBridge.setSite === "function") {
+            window.__wtStudioBridge.setSite(lb.recSiteL, lb.recSiteB, true);
+          }
+          renderWizardAssistant(eng);
+        }
       }
     });
   });
@@ -4440,6 +4996,9 @@
 
   ugToggle.addEventListener("click", () => {
     state.underground = !state.underground;
+    if (state.underground && isDetachedLayout(state)) {
+      state.layout_mode = "monolith";
+    }
     syncUI();
   });
 
@@ -4668,21 +5227,38 @@
       .filter((i) => i.status !== "pass")
       .map((i) => `- [${i.status.toUpperCase()}] ${i.title}: ${i.detail}`)
       .join("\n") || (vi ? "- Không có lỗi nghiêm trọng tự động." : "- No critical automated flags.");
+    const layoutDescVi = isDetachedLayout()
+      ? "Cụm bể rời công nghiệp (đường nội bộ 4m + mảng xanh)"
+      : state.underground
+      ? "Bể ngầm nguyên khối"
+      : "Bể nổi hợp khối";
+    const layoutDescEn = isDetachedLayout()
+      ? "Detached Industrial Clusters (4m roads + greenbelt)"
+      : state.underground
+      ? "Underground Monolith"
+      : "Above-Ground Monolith";
+    const lb = aud.landBal;
+    const landLineVi = lb
+      ? ` · Cân bằng đất (${lb.siteArea} m²): Xây dựng ${lb.buildPct}% (${lb.buildArea} m²) · Đường bê tông ${lb.concretePct}% (${lb.concreteArea} m²) · Cây xanh ${lb.greenPct}% (${lb.greenArea} m²)`
+      : "";
+    const landLineEn = lb
+      ? ` · Land Balance (${lb.siteArea} m²): Coverage ${lb.buildPct}% (${lb.buildArea} m²) · Concrete Roads ${lb.concretePct}% (${lb.concreteArea} m²) · Greenbelt ${lb.greenPct}% (${lb.greenArea} m²)`
+      : "";
     const prompt = vi
       ? `Hãy đóng vai Kỹ sư Chủ trì Thẩm tra XLNT, đánh giá tổng thể dự án sau:\n` +
-        `• Trạm: ${state.name} | Q = ${state.flow_m3d} m³/d (K_h=${state.peak_factor}) | ${state.underground ? "Bể ngầm nguyên khối" : "Bể nổi"} | Lõi ${state.bio_mode}\n` +
+        `• Trạm: ${state.name} | Q = ${state.flow_m3d} m³/d (K_h=${state.peak_factor}) | ${layoutDescVi} | Lõi ${state.bio_mode}\n` +
         `• Đầu vào: COD=${state.cod_mgl}, BOD5=${state.bod_mgl}, TSS=${state.tss_mgl}, NH4=${state.nh4_mgl}, Alk=${state.alk_mgl}, pH=${state.ph_in}, FOG=${state.fog_mgl} mg/L\n` +
         `• Đầu ra dự kiến vs ${eng.std.label}: COD=${eng.effCod}/${eng.std.cod}, BOD=${eng.effBod}/${eng.std.bod}, TSS=${eng.effTss}/${eng.std.tss}, NH4=${eng.effNh4}/${eng.std.nh4}\n` +
-        `• Mặt bằng 3D: Khối bể ${aud.site.plantL}×${aud.site.plantB}×H${aud.site.plantH}m (${eng.totalArea} m², ${eng.totalVol} m³)${aud.site.landEnabled ? ` trên khu đất ${aud.site.landL}×${aud.site.landB}m (${aud.site.fits ? "Vừa đất" : "Vượt +" + aud.site.overMax + "m"})` : ""} | OPEX ~${opex.totalVndM3.toLocaleString()} đ/m³\n` +
+        `• Mặt bằng 3D: ${aud.site.plantL}×${aud.site.plantB}×H${aud.site.plantH}m (${eng.totalArea} m², ${eng.totalVol} m³)${aud.site.landEnabled ? ` trên khu đất ${aud.site.landL}×${aud.site.landB}m (${aud.site.fits ? "Vừa đất" : "Vượt +" + aud.site.overMax + "m"})` : ""}${landLineVi} | OPEX ~${opex.totalVndM3.toLocaleString()} đ/m³\n` +
         `• Điểm tự thẩm tra: ${aud.score}/100. Các điểm cần lưu ý:\n${issuesText}\n` +
-        `Vui lòng nhận xét ngắn gọn 4 ý: (1) Rủi ro lớn nhất nếu thi công theo phương án này, (2) Ưu tiên chỉnh sửa công nghệ/mặt bằng, (3) Bẫy vận hành/điện/hóa chất dễ sót, (4) Gợi ý tối ưu CAPEX/OPEX.`
+        `Vui lòng nhận xét ngắn gọn 4 ý: (1) Rủi ro lớn nhất nếu thi công theo phương án này, (2) Ưu tiên chỉnh sửa công nghệ/mặt bằng/quy hoạch cây xanh-bê tông, (3) Bẫy vận hành/điện/hóa chất dễ sót, (4) Gợi ý tối ưu CAPEX/OPEX.`
       : `Act as a Principal Wastewater Peer-Review Engineer and audit this full project design:\n` +
-        `• Plant: ${state.name} | Q = ${state.flow_m3d} m³/d (K_h=${state.peak_factor}) | ${state.underground ? "Underground Monolith" : "Above Ground"} | Core ${state.bio_mode}\n` +
+        `• Plant: ${state.name} | Q = ${state.flow_m3d} m³/d (K_h=${state.peak_factor}) | ${layoutDescEn} | Core ${state.bio_mode}\n` +
         `• Influent: COD=${state.cod_mgl}, BOD5=${state.bod_mgl}, TSS=${state.tss_mgl}, NH4=${state.nh4_mgl}, Alk=${state.alk_mgl}, pH=${state.ph_in}, FOG=${state.fog_mgl} mg/L\n` +
         `• Effluent vs ${eng.std.label}: COD=${eng.effCod}/${eng.std.cod}, BOD=${eng.effBod}/${eng.std.bod}, TSS=${eng.effTss}/${eng.std.tss}, NH4=${eng.effNh4}/${eng.std.nh4}\n` +
-        `• 3D Envelope: ${aud.site.plantL}×${aud.site.plantB}×H${aud.site.plantH}m (${eng.totalArea} m², ${eng.totalVol} m³)${aud.site.landEnabled ? ` on ${aud.site.landL}×${aud.site.landB}m site (${aud.site.fits ? "Fits" : "Exceeds +" + aud.site.overMax + "m"})` : ""} | Est. OPEX $${opex.totalUsdM3}/m³\n` +
+        `• 3D Envelope: ${aud.site.plantL}×${aud.site.plantB}×H${aud.site.plantH}m (${eng.totalArea} m², ${eng.totalVol} m³)${aud.site.landEnabled ? ` on ${aud.site.landL}×${aud.site.landB}m site (${aud.site.fits ? "Fits" : "Exceeds +" + aud.site.overMax + "m"})` : ""}${landLineEn} | Est. OPEX $${opex.totalUsdM3}/m³\n` +
         `• Readiness Score: ${aud.score}/100. Active flags:\n${issuesText}\n` +
-        `Give a concise 4-point review: (1) Biggest design risk, (2) Priority process/layout fixes, (3) Hidden O&M/hydraulic/chemical traps, (4) CAPEX/OPEX optimization.`;
+        `Give a concise 4-point review: (1) Biggest design risk, (2) Priority process/layout/land-balance fixes, (3) Hidden O&M/hydraulic/chemical traps, (4) CAPEX/OPEX optimization.`;
 
     try {
       if (window.WaterTechChat && typeof window.WaterTechChat.ask === "function") {
@@ -4834,6 +5410,56 @@
       afBtn.style.display = site.landEnabled && !site.fits ? "inline-flex" : "none";
       afBtn.textContent = vi ? "⚡ Tự khớp khu đất" : "⚡ Auto-Fit to Site";
     }
+
+    // Sync Layout Mode segmented buttons (Step 1 & Step 3)
+    const curLayout = isDetachedLayout(state) ? "detached" : "monolith";
+    document.querySelectorAll("[data-layout-mode]").forEach((b) => {
+      const m = b.getAttribute("data-layout-mode");
+      b.classList.toggle("active", m === curLayout);
+      b.textContent = m === "detached"
+        ? (vi ? "🏭 Cụm bể rời (KCN)" : "🏭 Detached Industrial")
+        : (vi ? "🧱 Bể hợp khối" : "🧱 Monolith Block");
+    });
+
+    // Render Live Site Land-Use Balance Card (Building Coverage / Concrete Roads / Greenbelt)
+    const lb = aud.landBal || computeSiteLandBalance(eng, state, site);
+    const lbEl = document.getElementById("wizLandBalanceCard");
+    if (lbEl) {
+      const bCls = lb.buildPct > 70 ? "crit" : lb.buildPct > 60 ? "warn" : "ok";
+      const cCls = lb.detached && (lb.concretePct < 12 || lb.concretePct > 42) ? "warn" : "ok";
+      const gCls = lb.greenPct < 10 ? "crit" : lb.greenPct < 20 ? "warn" : "ok";
+      const needFix = lb.buildPct > 60 || lb.greenPct < 20;
+      lbEl.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+          <span style="font-size:10.5px;font-weight:800;color:var(--fg);">
+            ${vi ? `🌳 Cân bằng đất (${lb.siteL}×${lb.siteB}m = ${lb.siteArea.toLocaleString()} m² · QCVN 01:2021)` : `🌳 Land Balance (${lb.siteL}×${lb.siteB}m = ${lb.siteArea.toLocaleString()} m²)`}
+          </span>
+          ${needFix ? `<button type="button" class="wt-fix-btn urgent" data-autofix="fit_green_std" style="padding:3px 8px;font-size:10px;">${vi ? `⚡ Đạt chuẩn (${lb.recSiteL}×${lb.recSiteB}m)` : `⚡ Fit Std (${lb.recSiteL}×${lb.recSiteB}m)`}</button>` : `<span style="font-size:10px;font-weight:800;color:#10b981;">${vi ? "✓ Đạt chuẩn XD" : "✓ Compliant"}</span>`}
+        </div>
+        <div class="wt-land-bar" role="img" aria-label="Land use breakdown">
+          <div class="wt-land-seg build" style="width:${Math.min(100, lb.buildPct)}%;"></div>
+          <div class="wt-land-seg conc" style="width:${Math.min(100 - lb.buildPct, lb.concretePct)}%;"></div>
+          <div class="wt-land-seg green" style="width:${Math.max(0, lb.greenPct)}%;"></div>
+        </div>
+        <div class="wt-land-rows">
+          <div class="wt-land-cell">
+            <span><i class="wt-land-dot" style="background:#0284c7;"></i>${vi ? "Xây dựng" : "Building"}</span>
+            <b class="${bCls}">${lb.buildPct}%</b>
+            <span style="font-size:9.5px;">${lb.buildArea} m² (≤60%)</span>
+          </div>
+          <div class="wt-land-cell">
+            <span><i class="wt-land-dot" style="background:#64748b;"></i>${vi ? "Đường BT" : "Paved"}</span>
+            <b class="${cCls}">${lb.concretePct}%</b>
+            <span style="font-size:9.5px;">${lb.concreteArea} m² (${lb.roadW}m)</span>
+          </div>
+          <div class="wt-land-cell">
+            <span><i class="wt-land-dot" style="background:#10b981;"></i>${vi ? "Cây xanh" : "Greenbelt"}</span>
+            <b class="${gCls}">${lb.greenPct}%</b>
+            <span style="font-size:9.5px;">${lb.greenArea} m² (≥20%)</span>
+          </div>
+        </div>
+      `;
+    }
     setTxt("wizJump3d", vi ? "🧊 Mở 3D Cutaway" : "🧊 Open 3D Cutaway");
     setTxt("wizJumpPlan", vi ? "🗺️ Mặt bằng 2D" : "🗺️ 2D CAD Plan");
     setTxt("wizJumpSec", vi ? "✂️ Mặt cắt A–A" : "✂️ Section A–A");
@@ -4982,14 +5608,27 @@
       if (wbDeck) wbDeck.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
 
-    // 5. Step 3 2-way Site & Depth controls
-    function applySiteFromWizard() {
+    // 5. Step 3 2-way Layout Mode, Site & Depth controls
+    document.querySelectorAll("[data-layout-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const m = btn.getAttribute("data-layout-mode");
+        if (m) setPlantLayoutMode(m, m === "detached");
+      });
+    });
+
+    function applySiteFromWizard(forceUpdate) {
       const chk = document.getElementById("wizSiteEnable");
       const inpL = document.getElementById("wizSiteL");
       const inpB = document.getElementById("wizSiteB");
-      const l = Math.max(5, Math.min(200, Math.round(Number(inpL && inpL.value) || 28)));
-      const b = Math.max(4, Math.min(200, Math.round(Number(inpB && inpB.value) || 16)));
+      const rawL = Number(inpL && inpL.value);
+      const rawB = Number(inpB && inpB.value);
+      if (!forceUpdate && (!Number.isFinite(rawL) || rawL < 5 || !Number.isFinite(rawB) || rawB < 4)) return;
+      const l = Math.max(5, Math.min(300, Math.round(rawL || 28)));
+      const b = Math.max(4, Math.min(300, Math.round(rawB || 16)));
       const en = Boolean(chk && chk.checked);
+      if (!forceUpdate && wizSiteMirror.landL === l && wizSiteMirror.landB === b && wizSiteMirror.landEnabled === en) {
+        return;
+      }
       wizSiteMirror.landL = l;
       wizSiteMirror.landB = b;
       wizSiteMirror.landEnabled = en;
@@ -4998,16 +5637,18 @@
       }
       if (window.__LAST_ENG__) renderWizardAssistant(window.__LAST_ENG__);
     }
-    document.getElementById("wizSiteEnable")?.addEventListener("change", applySiteFromWizard);
-    document.getElementById("wizSiteL")?.addEventListener("change", () => {
-      const chk = document.getElementById("wizSiteEnable");
-      if (chk && !chk.checked) chk.checked = true;
-      applySiteFromWizard();
-    });
-    document.getElementById("wizSiteB")?.addEventListener("change", () => {
-      const chk = document.getElementById("wizSiteEnable");
-      if (chk && !chk.checked) chk.checked = true;
-      applySiteFromWizard();
+    document.getElementById("wizSiteEnable")?.addEventListener("change", () => applySiteFromWizard(true));
+    ["input", "change"].forEach((evName) => {
+      document.getElementById("wizSiteL")?.addEventListener(evName, () => {
+        const chk = document.getElementById("wizSiteEnable");
+        if (chk && !chk.checked) chk.checked = true;
+        applySiteFromWizard(false);
+      });
+      document.getElementById("wizSiteB")?.addEventListener(evName, () => {
+        const chk = document.getElementById("wizSiteEnable");
+        if (chk && !chk.checked) chk.checked = true;
+        applySiteFromWizard(false);
+      });
     });
     document.getElementById("wizAutoFitBtn")?.addEventListener("click", () => applyAuditAutoFix("auto_fit_site"));
 
