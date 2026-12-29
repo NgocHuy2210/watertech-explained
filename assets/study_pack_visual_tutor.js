@@ -545,11 +545,15 @@
         bridge = getChatBridge();
       }
     }
+    const curRole = getTutorRole();
+    const isStudyTier = curRole !== "design";
     if (bridge) {
       return bridge.queryInline(prompt, Object.assign({
         history: history || [],
         elementName: elementName || "Study Pack Tutor",
         concise: false,
+        studyTutor: isStudyTier,
+        tutorRole: curRole,
       }, extraOpts || {}));
     }
 
@@ -570,14 +574,36 @@
           pro_key: proKey,
           device_id: deviceId,
           lang: uiLang,
+          study_tutor: isStudyTier,
+          tutor_role: curRole,
         }),
       });
       const data = await res.json();
+      if (res.status === 429 && data && data.kb_answer) {
+        return {
+          ok: true,
+          answer: data.kb_answer,
+          html: renderSimpleMarkdown(data.kb_answer),
+          source: "offline_kb",
+          fromLocalKB: true,
+          rateLimited: true,
+          limitNote: data.error || "",
+          fallbackReason: "limit",
+        };
+      }
       if (!res.ok) {
         return { ok: false, error: (data && data.error) || `HTTP ${res.status}` };
       }
       const ans = (data && data.answer) || "";
-      return { ok: true, answer: ans, html: renderSimpleMarkdown(ans), source: "cloud" };
+      return {
+        ok: true,
+        answer: ans,
+        html: renderSimpleMarkdown(ans),
+        source: "cloud",
+        aiTier: (data && data.ai_tier) || "",
+        remaining: data && typeof data.remaining === "number" ? data.remaining : undefined,
+        limit: data && typeof data.limit === "number" ? data.limit : undefined,
+      };
     } catch (err) {
       return { ok: false, error: (err && err.message) || "Offline — cannot reach AI Tutor." };
     }
@@ -586,6 +612,7 @@
   function formatFallbackHint(reason, lang) {
     const vi = lang === "vi";
     if (!reason) return "";
+    if (reason === "limit") return vi ? "Hết lượt Online · Sổ tay KB (Không giới hạn)" : "Daily quota reached · Unlimited KB";
     if (reason === "offline") return vi ? "Đang không có mạng" : "Device offline";
     if (reason === "timeout") return vi ? "Mạng/VPN phản hồi chậm" : "Network/VPN timeout";
     if (reason === "network") return vi ? "Không nối được máy chủ AI (kiểm tra mạng/VPN)" : "Cannot reach AI API (check network/VPN)";
@@ -595,16 +622,30 @@
   function buildSourceBadgeRow(res, t, lang, allowRetry) {
     const isLlm = Boolean(res && res.fromOfflineLlm);
     const isKb = Boolean(res && res.fromLocalKB);
+    const vi = lang === "vi";
     if (!isLlm && !isKb) {
-      return `<div class="sp-tutor-badge-row"><span class="sp-tutor-badge cloud">${esc(t.cloudTag || "✨ Online AI")}</span></div>`;
+      const tier = res && res.aiTier;
+      const rem = res && typeof res.remaining === "number" ? res.remaining : null;
+      const lim = res && typeof res.limit === "number" ? res.limit : null;
+      let badgeTxt = t.cloudTag || "✨ Online AI";
+      let hintTxt = "";
+      if (tier === "study_cache") {
+        badgeTxt = vi ? "⚡ Gia sư Ôn thi (Tức thì)" : "⚡ Study Tutor (Instant)";
+        hintTxt = vi ? "0 lượt · 50 câu/ngày" : "0 quota · 50/day free";
+      } else if (tier === "study_free") {
+        badgeTxt = vi ? "🎓 Gia sư Ôn thi Free" : "🎓 Free Study Tutor";
+        if (rem !== null && lim) hintTxt = vi ? `còn ${rem}/${lim} lượt hôm nay` : `${rem}/${lim} left today`;
+      }
+      return `<div class="sp-tutor-badge-row"><span class="sp-tutor-badge cloud">${esc(badgeTxt)}</span>${hintTxt ? `<span class="sp-tutor-hint">${esc(hintTxt)}</span>` : ""}</div>`;
     }
     const cls = isLlm ? "llm" : "kb";
     const lbl = isLlm ? (t.llmTag || "🧠 Offline AI (Qwen3)") : (t.offlineTag || "⚡ Offline KB");
     const hint = formatFallbackHint(res.fallbackReason, lang);
+    const showRetry = allowRetry && res.fallbackReason !== "limit";
     return `<div class="sp-tutor-badge-row">` +
       `<span class="sp-tutor-badge ${cls}">${esc(lbl)}</span>` +
       (hint ? `<span class="sp-tutor-hint">${esc(hint)}</span>` : "") +
-      (allowRetry ? `<button type="button" class="sp-tutor-retry" data-tutor-retry="1">${esc(t.retryOnline || "↻ Retry Online")}</button>` : "") +
+      (showRetry ? `<button type="button" class="sp-tutor-retry" data-tutor-retry="1">${esc(t.retryOnline || "↻ Retry Online")}</button>` : "") +
     `</div>`;
   }
 
@@ -867,10 +908,25 @@
           thread.push({ role: "user", text: displayLabel });
           thread.push({ role: "assistant", text: String(res.answer || "").slice(0, 650) });
         }
+        const limitFooter = res.rateLimited && res.limitNote
+          ? `<div style="margin-top:8px;padding:7px 10px;border-radius:8px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.35);font-size:11.5px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">` +
+              `<span>ℹ️ ${esc(res.limitNote)}</span>` +
+              `<button type="button" class="btn btn-gold" data-tutor-vip="1" style="padding:4px 9px;font-size:11px;">⚡ VIP Pro</button>` +
+            `</div>`
+          : "";
         bubbleAi.innerHTML = `
           ${buildSourceBadgeRow(res, t, lang, true)}
           <div class="sp-tutor-md">${renderTutorBody(res)}</div>
+          ${limitFooter}
         `;
+        const vipBtn = bubbleAi.querySelector("[data-tutor-vip]");
+        if (vipBtn) {
+          vipBtn.addEventListener("click", () => {
+            if (window.WaterTechVIP && typeof window.WaterTechVIP.openModal === "function") {
+              window.WaterTechVIP.openModal("vip");
+            }
+          });
+        }
         const retryBtn = bubbleAi.querySelector("[data-tutor-retry]");
         if (retryBtn) {
           retryBtn.addEventListener("click", () => runTutorQuery(displayLabel, fullPrompt, bubbleAi));
@@ -891,10 +947,10 @@
       const q = (inputEl.value || "").trim();
       if (!q) return;
       inputEl.value = "";
-      const contextHeader = ctx.kind === "quiz"
-        ? `Context (${ctx.chapterTitle}): Question "${ctx.question}" | Correct: "${ctx.correctText}".`
-        : (ctx.kind === "problem" ? `Context (${ctx.title}): "${ctx.question}" | Ans: "${ctx.answer}".` : `Context (${ctx.chapterTitle}): "${ctx.summary || ""}".`);
-      const fullPrompt = `${buildRoleInstruction(lang)}\n${contextHeader}\nUser follow-up: ${q}`;
+      const ctxTitle = String(ctx.title || ctx.chapterTitle || "").slice(0, 80);
+      const ctxAns = String(ctx.correctText || ctx.answer || "").slice(0, 70);
+      const ctxBrief = ctxAns ? `${ctxTitle} (${ctxAns})` : ctxTitle;
+      const fullPrompt = `${q}\n[${lang === "vi" ? "Ngữ cảnh" : "Context"}: ${ctxBrief} · ${buildRoleInstruction(lang).slice(0, 120)}]`;
       runTutorQuery(q, fullPrompt);
     });
   }

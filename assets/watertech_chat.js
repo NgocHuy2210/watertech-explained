@@ -5308,6 +5308,7 @@
             lang: uiLang,
             ref: refSrc,
             voice_mode: handsFreeMode,
+            study_tutor: !onBuilder && String(activePage || "").includes("study_pack"),
           });
           let res;
           try {
@@ -5347,16 +5348,38 @@
           }
           if (res.status === 429) {
             const isVi = uiLang === "vi";
+            const isHardGuard = data && (data.code === "BURST_LIMIT" || data.code === "ABUSE_COOLDOWN");
+            if (isHardGuard) {
+              thinking.innerHTML = `<div>${escapeHtml(data.error || (isVi ? "Vui lòng chờ vài giây rồi thử lại." : "Please wait a few seconds and try again."))}</div>`;
+              resumeBgAudio();
+              return;
+            }
+            let kbAns = (data && typeof data.kb_answer === "string" && data.kb_answer.trim()) ? data.kb_answer.trim() : "";
+            if (!kbAns) {
+              try {
+                const kb = await loadKB();
+                await ensureSemanticRouter();
+                const respLang = detectQueryLang(q, uiLang);
+                await ensureKbLangPack(respLang);
+                const hits = localSearchKB(kb, q, activePage, uiLang);
+                kbAns = formatOfflineKbAnswer(hits, uiLang, activePage, 2, q);
+              } catch (_) {}
+            }
+            const limitNote = data.error || (isVi
+              ? "Bạn đã dùng hết hạn mức AI online hôm nay — hệ thống tự chuyển sang tra cứu tức thì từ Sổ tay KB kiểm chứng."
+              : "Daily online AI quota reached — switched seamlessly to Verified KB lookup below.");
             thinking.innerHTML = `
-              <div>${escapeHtml(data.error || (isVi ? "Bạn đã dùng hết 8 câu hỏi miễn phí hôm nay." : "Daily free limit reached (8 full-power questions/day)."))}</div>
+              ${kbAns ? `<div style="margin-bottom:10px;">${renderRichText(kbAns)}</div>` : ""}
               <div class="wt-vip-card">
-                <strong style="color:#fde68a;font-size:12.5px;">${isVi ? "⚡ Mở khóa 200 câu/ngày + Bản đồ Công thức PDF" : "⚡ Unlock 200 Q/day + Free Formula Map PDF"}</strong>
+                <div style="font-size:12px;opacity:.92;margin-bottom:6px;">ℹ️ ${escapeHtml(limitNote)}</div>
+                <strong style="color:#fde68a;font-size:12.5px;">${isVi ? "⚡ Mở khóa 200 câu AI Pro/ngày + Xuất CAD PDF / .DXF" : "⚡ Unlock 200 Pro AI Q/day + CAD PDF / .DXF"}</strong>
                 <div class="wt-vip-card-actions">
-                  <button type="button" class="wt-vip-card-btn" data-vip-act="lead">${isVi ? "🎁 Nhận PDF & Đăng Ký VIP" : "🎁 Free PDF & Join VIP"}</button>
+                  <button type="button" class="wt-vip-card-btn" data-vip-act="vip">${isVi ? "⚡ Xem gói VIP Pro" : "⚡ Explore VIP Pro"}</button>
                   <button type="button" class="wt-vip-card-btn sec" data-vip-act="key">${isVi ? "🔑 Nhập VIP Key" : "🔑 Enter VIP Key"}</button>
                 </div>
               </div>
             `;
+            wireLabLinks(thinking);
             thinking.querySelectorAll("[data-vip-act]").forEach((btn) => {
               btn.addEventListener("click", () => openVipTarget(btn.getAttribute("data-vip-act")));
             });
@@ -6267,6 +6290,8 @@
             device_id: deviceId,
             lang: uiLang,
             ref: refSrc,
+            study_tutor: Boolean(opts.studyTutor || String(activePage || "").includes("study_pack")),
+            tutor_role: String(opts.tutorRole || ""),
           });
           const doPost = async () => {
             const ac = typeof AbortController !== "undefined" ? new AbortController() : null;
@@ -6302,11 +6327,30 @@
             };
           }
           if (res.status === 429) {
-            return {
-              ok: false,
-              rateLimited: true,
-              error: data.error || (uiLang === "vi" ? "Bạn đã dùng hết lượt hỏi miễn phí hôm nay." : "Daily free limit reached."),
-            };
+            if (data && (data.code === "BURST_LIMIT" || data.code === "ABUSE_COOLDOWN")) {
+              return {
+                ok: false,
+                rateLimited: true,
+                error: data.error || (uiLang === "vi" ? "Vui lòng chờ vài giây rồi thử lại." : "Please wait a few seconds and try again."),
+              };
+            }
+            const limitNote = data.error || (uiLang === "vi"
+              ? "Đã dùng hết lượt AI online hôm nay — đang trả lời từ Sổ tay KB kiểm chứng (không giới hạn)."
+              : "Daily online AI limit reached — answered seamlessly from Verified KB (unlimited).");
+            if (data && typeof data.kb_answer === "string" && data.kb_answer.trim()) {
+              return {
+                ok: true,
+                answer: data.kb_answer.trim(),
+                html: renderRichText(data.kb_answer.trim()),
+                source: "offline_kb",
+                fromLocalKB: true,
+                rateLimited: true,
+                limitNote,
+                fallbackReason: "limit",
+              };
+            }
+            failReason = "limit";
+            throw new Error(limitNote);
           }
           if (!res.ok) {
             failReason = `HTTP ${res.status}`;
@@ -6319,6 +6363,9 @@
             html: renderRichText(ans),
             source: "cloud",
             provider: (res.headers && res.headers.get("x-ai-provider")) || "cloud",
+            aiTier: (data && data.ai_tier) || (res.headers && res.headers.get("x-ai-tier")) || "",
+            remaining: data && typeof data.remaining === "number" ? data.remaining : undefined,
+            limit: data && typeof data.limit === "number" ? data.limit : undefined,
             guardBlocked: isPolicyRefusalAnswer(ans, data),
           };
         } catch (err) {
