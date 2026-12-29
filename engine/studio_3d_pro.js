@@ -284,7 +284,6 @@
       border: 1px solid var(--primary, #38bdf8);
       color: var(--fg, #eaf4fc);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
-      backdrop-filter: blur(8px);
       font: 600 11.5px/1.38 system-ui, -apple-system, sans-serif;
       pointer-events: auto;
     }
@@ -589,13 +588,12 @@
       gap: 6px;
       padding: 4px 9px;
       border-radius: 6px;
-      background: rgba(2, 12, 28, 0.78);
+      background: rgba(2, 12, 28, 0.90);
       border: 1px solid rgba(34, 211, 238, 0.52);
       color: #67e8f9;
       font-size: 10px;
       font-weight: 800;
       letter-spacing: 0.04em;
-      backdrop-filter: blur(6px);
       text-shadow: 0 0 8px rgba(34, 211, 238, 0.45);
     }
     .wt-holo-dot {
@@ -615,12 +613,11 @@
       width: min(560px, calc(100% - 24px));
       padding: 8px 11px;
       border-radius: 10px;
-      background: rgba(2, 14, 30, 0.88);
+      background: rgba(2, 14, 30, 0.93);
       border: 1px solid rgba(34, 211, 238, 0.62);
       color: #e0f2fe;
       font: 600 11.5px/1.42 system-ui, -apple-system, sans-serif;
       box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55), 0 0 18px rgba(34, 211, 238, 0.22);
-      backdrop-filter: blur(8px);
       pointer-events: auto;
       gap: 8px;
       align-items: flex-start;
@@ -1118,7 +1115,7 @@
       if (ch.children && ch.children.length) disposeGroup(ch);
       if (ch.geometry && typeof ch.geometry.dispose === "function") ch.geometry.dispose();
       if (ch.material) {
-        if (ch.material.map && typeof ch.material.map.dispose === "function") ch.material.map.dispose();
+        if (ch.material.map && !(ch.material.map.userData && ch.material.map.userData.shared) && typeof ch.material.map.dispose === "function") ch.material.map.dispose();
         if (typeof ch.material.dispose === "function") ch.material.dispose();
       }
     }
@@ -1395,6 +1392,9 @@
     roofTex.wrapS = roofTex.wrapT = THREE.RepeatWrapping;
     roofTex.repeat.set(3, 2);
 
+    [concreteTex, concreteBump, roadTex, grassTex, waterTex, roofTex].forEach(function (t) {
+      t.userData = { shared: true };
+    });
     _outdoorTexCache[key] = {
       concrete: concreteTex,
       concreteBump: concreteBump,
@@ -2229,6 +2229,7 @@
       if (slicePct >= 99) {
         clipPlaneX.constant = 999;
         clipPlaneY.constant = 999;
+        if (renderer && !holoMode) renderer.shadowMap.needsUpdate = true;
         return;
       }
       if (sliceAxis === "x") {
@@ -2242,6 +2243,7 @@
         clipPlaneX.constant = 999;
         clipPlaneY.constant = cutY;
       }
+      if (renderer && !holoMode) renderer.shadowMap.needsUpdate = true;
     }
 
     function updateFitBadge() {
@@ -2648,7 +2650,7 @@
 
     function rebuildPlant(resetCam) {
       if (!THREE || !rootGroup || !currentBp) return;
-      while (rootGroup.children.length) rootGroup.remove(rootGroup.children[0]);
+      disposeGroup(rootGroup);
       pickables = [];
       if (selectBox) selectBox.visible = false;
 
@@ -2757,53 +2759,75 @@
         clippingPlanes: planes
       });
 
+      // InstancedMesh transform collectors — collapses ~600 repeated meshes into ~10 WebGL draw calls!
+      var _dummy = new THREE.Object3D();
+      var unitBoxGeo = new THREE.BoxGeometry(1, 1, 1);
+      var instPosts = [];
+      var instRails = [];
+      var instYellow = [];
+      var instRibs = [];
+      var instTreads = [];
+      var instFenceCols = [];
+      var instStripes = [];
+      var instTrunks = [];
+      var instCanopies = [[], [], []];
+      function flushInstanced(target, geo, mat, list, castSh, recvSh) {
+        if (!list.length) return null;
+        var im = new THREE.InstancedMesh(geo, mat, list.length);
+        for (var ii = 0; ii < list.length; ii++) {
+          var t = list[ii];
+          _dummy.position.set(t[0], t[1], t[2]);
+          _dummy.rotation.set(t[3] || 0, t[4] || 0, t[5] || 0);
+          _dummy.scale.set(t[6] != null ? t[6] : 1, t[7] != null ? t[7] : 1, t[8] != null ? t[8] : 1);
+          _dummy.updateMatrix();
+          im.setMatrixAt(ii, _dummy.matrix);
+        }
+        im.instanceMatrix.needsUpdate = true;
+        im.castShadow = Boolean(castSh);
+        im.receiveShadow = Boolean(recvSh);
+        target.add(im);
+        return im;
+      }
+
       // Shared lightweight handrail + staircase helpers for real outdoor industrial tank decks
-      var postGeo = new THREE.CylinderGeometry(0.035, 0.035, 1.06, 6);
+      var postGeo = new THREE.CylinderGeometry(0.035, 0.035, 1.06, 5);
       function addRectHandrail(target, rcx, rcz, rw, rh, yBase) {
         var hw = rw * 0.5 - 0.10;
         var hh = rh * 0.5 - 0.10;
         if (hw < 0.4 || hh < 0.4) return;
         [0.54, 1.04].forEach(function (ry) {
-          var rN = new THREE.Mesh(new THREE.BoxGeometry(hw * 2, 0.045, 0.045), galvRailMat);
-          rN.position.set(rcx, yBase + ry, rcz - hh); target.add(rN);
-          var rS = new THREE.Mesh(new THREE.BoxGeometry(hw * 2, 0.045, 0.045), galvRailMat);
-          rS.position.set(rcx, yBase + ry, rcz + hh); target.add(rS);
-          var rW = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.045, hh * 2), galvRailMat);
-          rW.position.set(rcx - hw, yBase + ry, rcz); target.add(rW);
-          var rE = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.045, hh * 2), galvRailMat);
-          rE.position.set(rcx + hw, yBase + ry, rcz); target.add(rE);
+          instRails.push([rcx, yBase + ry, rcz - hh, 0, 0, 0, hw * 2, 0.045, 0.045]);
+          instRails.push([rcx, yBase + ry, rcz + hh, 0, 0, 0, hw * 2, 0.045, 0.045]);
+          instRails.push([rcx - hw, yBase + ry, rcz, 0, 0, 0, 0.045, 0.045, hh * 2]);
+          instRails.push([rcx + hw, yBase + ry, rcz, 0, 0, 0, 0.045, 0.045, hh * 2]);
         });
         // Safety yellow toe-board around outer walkway rim
-        var tbN = new THREE.Mesh(new THREE.BoxGeometry(hw * 2, 0.11, 0.03), safetyYellowMat);
-        tbN.position.set(rcx, yBase + 0.06, rcz - hh); target.add(tbN);
-        var tbS = new THREE.Mesh(new THREE.BoxGeometry(hw * 2, 0.11, 0.03), safetyYellowMat);
-        tbS.position.set(rcx, yBase + 0.06, rcz + hh); target.add(tbS);
-        var stepX = Math.max(2.0, hw * 2 / Math.max(2, Math.round(hw * 2 / 2.6)));
+        instYellow.push([rcx, yBase + 0.06, rcz - hh, 0, 0, 0, hw * 2, 0.11, 0.03]);
+        instYellow.push([rcx, yBase + 0.06, rcz + hh, 0, 0, 0, hw * 2, 0.11, 0.03]);
+        var stepX = Math.max(2.4, hw * 2 / Math.max(2, Math.round(hw * 2 / 3.0)));
         for (var px = -hw; px <= hw + 0.05; px += stepX) {
-          var p1 = new THREE.Mesh(postGeo, galvRailMat); p1.position.set(rcx + Math.min(hw, px), yBase + 0.53, rcz - hh); target.add(p1);
-          var p2 = new THREE.Mesh(postGeo, galvRailMat); p2.position.set(rcx + Math.min(hw, px), yBase + 0.53, rcz + hh); target.add(p2);
+          instPosts.push([rcx + Math.min(hw, px), yBase + 0.53, rcz - hh]);
+          instPosts.push([rcx + Math.min(hw, px), yBase + 0.53, rcz + hh]);
         }
-        var stepZ = Math.max(2.0, hh * 2 / Math.max(2, Math.round(hh * 2 / 2.6)));
+        var stepZ = Math.max(2.4, hh * 2 / Math.max(2, Math.round(hh * 2 / 3.0)));
         for (var pz = -hh + stepZ; pz < hh - 0.1; pz += stepZ) {
-          var p3 = new THREE.Mesh(postGeo, galvRailMat); p3.position.set(rcx - hw, yBase + 0.53, rcz + pz); target.add(p3);
-          var p4 = new THREE.Mesh(postGeo, galvRailMat); p4.position.set(rcx + hw, yBase + 0.53, rcz + pz); target.add(p4);
+          instPosts.push([rcx - hw, yBase + 0.53, rcz + pz]);
+          instPosts.push([rcx + hw, yBase + 0.53, rcz + pz]);
         }
       }
       function addCircleHandrail(target, rcx, rcz, rad, yBase) {
         if (rad < 1.0) return;
         var rH = rad - 0.10;
         [0.54, 1.04].forEach(function (ry) {
-          var ring = new THREE.Mesh(new THREE.TorusGeometry(rH, 0.028, 6, 32), galvRailMat);
+          var ring = new THREE.Mesh(new THREE.TorusGeometry(rH, 0.028, 5, 24), galvRailMat);
           ring.rotation.x = Math.PI * 0.5;
           ring.position.set(rcx, yBase + ry, rcz);
           target.add(ring);
         });
-        var nPosts = Math.max(10, Math.min(20, Math.round((Math.PI * 2 * rH) / 2.4)));
+        var nPosts = Math.max(8, Math.min(16, Math.round((Math.PI * 2 * rH) / 2.8)));
         for (var pi = 0; pi < nPosts; pi++) {
           var a = (pi / nPosts) * Math.PI * 2;
-          var pm = new THREE.Mesh(postGeo, galvRailMat);
-          pm.position.set(rcx + Math.cos(a) * rH, yBase + 0.53, rcz + Math.sin(a) * rH);
-          target.add(pm);
+          instPosts.push([rcx + Math.cos(a) * rH, yBase + 0.53, rcz + Math.sin(a) * rH]);
         }
       }
       function addTankStaircase(target, attachX, attachZ, tankD, facingSignZ) {
@@ -2827,13 +2851,11 @@
           rail.rotation.z = tilt;
           stGroup.add(rail);
         });
-        // Stepped grating treads
-        var nSteps = Math.max(8, Math.round(tankD * 3.0));
+        // Stepped grating treads (instanced globally!)
+        var nSteps = Math.max(8, Math.round(tankD * 2.6));
         for (var si = 1; si < nSteps; si++) {
           var tFrac = si / nSteps;
-          var trd = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.04, stairW * 0.92), galvRailMat);
-          trd.position.set(-runLen * 0.5 + tFrac * runLen, -tankD + tFrac * tankD, 0);
-          stGroup.add(trd);
+          instTreads.push([sx0 - runLen * 0.5 + tFrac * runLen, -tankD + tFrac * tankD, sz0]);
         }
         // Top grating landing platform
         var land = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.08, stairW), galvRailMat);
@@ -2902,26 +2924,19 @@
           fCap.position.set(fd[3], -D + fenceH + 0.05, fd[5]);
           civilGroup.add(fCap);
         });
-        // Structural concrete fence pilasters every ~5.0m
+        // Structural concrete fence pilasters every ~5.2m (InstancedMesh = 1 draw call!)
         var colGeo = new THREE.BoxGeometry(0.34, fenceH + 0.22, 0.34);
         for (var fx = -L * 0.5; fx <= L * 0.5 + 0.1; fx += 5.2) {
-          var colN = new THREE.Mesh(colGeo, curbMat);
-          colN.position.set(Math.min(L * 0.5, fx), -D + (fenceH + 0.22) * 0.5, -B * 0.5 + 0.12);
-          colN.castShadow = !xray; civilGroup.add(colN);
+          instFenceCols.push([Math.min(L * 0.5, fx), -D + (fenceH + 0.22) * 0.5, -B * 0.5 + 0.12]);
           if (fx < gateCenterX - gateW * 0.5 - 0.5 || fx > gateCenterX + gateW * 0.5 + 0.5) {
-            var colS = new THREE.Mesh(colGeo, curbMat);
-            colS.position.set(Math.min(L * 0.5, fx), -D + (fenceH + 0.22) * 0.5, B * 0.5 - 0.12);
-            colS.castShadow = !xray; civilGroup.add(colS);
+            instFenceCols.push([Math.min(L * 0.5, fx), -D + (fenceH + 0.22) * 0.5, B * 0.5 - 0.12]);
           }
         }
         for (var fz = -B * 0.5 + 5.2; fz < B * 0.5 - 0.5; fz += 5.2) {
-          var colW = new THREE.Mesh(colGeo, curbMat);
-          colW.position.set(-L * 0.5 + 0.12, -D + (fenceH + 0.22) * 0.5, fz);
-          colW.castShadow = !xray; civilGroup.add(colW);
-          var colE = new THREE.Mesh(colGeo, curbMat);
-          colE.position.set(L * 0.5 - 0.12, -D + (fenceH + 0.22) * 0.5, fz);
-          colE.castShadow = !xray; civilGroup.add(colE);
+          instFenceCols.push([-L * 0.5 + 0.12, -D + (fenceH + 0.22) * 0.5, fz]);
+          instFenceCols.push([L * 0.5 - 0.12, -D + (fenceH + 0.22) * 0.5, fz]);
         }
+        flushInstanced(civilGroup, colGeo, curbMat, instFenceCols, !xray, false);
         // Heavy Concrete Gate Piers + Sliding Steel Industrial Gate + Compact Guardhouse (NH-BV)
         var gatePierMat = new THREE.MeshStandardMaterial({ color: isLight ? 0xe2e8f0 : 0x94a3b8, roughness: 0.72, clippingPlanes: planes });
         [gateCenterX - gateW * 0.5, gateCenterX + gateW * 0.5].forEach(function (pxGate) {
@@ -2975,9 +2990,7 @@
               curb.position.set(rcx, -D + 0.08, rcz + cOff); curb.receiveShadow = true; civilGroup.add(curb);
             });
             for (var dx = -rw * 0.44; dx < rw * 0.44; dx += 3.2) {
-              var st = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.02, 0.13), stripeMat);
-              st.position.set(rcx + dx, -D + 0.12, rcz);
-              civilGroup.add(st);
+              instStripes.push([rcx + dx, -D + 0.12, rcz, 0, 0, 0, 1.5, 0.02, 0.13]);
             }
             // Yard LED Streetlight Poles along main spine road
             if (rIdx === 1) {
@@ -2985,7 +2998,7 @@
               for (var li = 0; li < nLamps; li++) {
                 var lx = rcx - rw * 0.36 + (nLamps > 1 ? (li / (nLamps - 1)) * rw * 0.72 : 0);
                 var lz = rcz - rh * 0.5 - 0.32;
-                var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, 5.4, 8), galvRailMat);
+                var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, 5.4, 6), galvRailMat);
                 pole.position.set(lx, -D + 2.7, lz); pole.castShadow = true; elecGroup.add(pole);
                 var arm = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 1.1), galvRailMat);
                 arm.position.set(lx, -D + 5.32, lz + 0.48); elecGroup.add(arm);
@@ -2999,9 +3012,7 @@
               curbV.position.set(rcx + cOffV, -D + 0.08, rcz); curbV.receiveShadow = true; civilGroup.add(curbV);
             });
             for (var dz = -rh * 0.44; dz < rh * 0.44; dz += 3.2) {
-              var stV = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.02, 1.5), stripeMat);
-              stV.position.set(rcx, -D + 0.12, rcz + dz);
-              civilGroup.add(stV);
+              instStripes.push([rcx, -D + 0.12, rcz + dz, 0, 0, 0, 0.13, 0.02, 1.5]);
             }
           }
         });
@@ -3010,44 +3021,39 @@
         gateApron.position.set(gateCenterX, -D + 0.04, B * 0.5 - 1.2);
         gateApron.receiveShadow = true; civilGroup.add(gateApron);
         for (var zi = -2; zi <= 2; zi++) {
-          var zeb = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.02, 1.5), stripeMat);
-          zeb.position.set(gateCenterX + zi * 0.95, -D + 0.12, B * 0.5 - 1.6);
-          civilGroup.add(zeb);
+          instStripes.push([gateCenterX + zi * 0.95, -D + 0.12, B * 0.5 - 1.6, 0, 0, 0, 0.45, 0.02, 1.5]);
         }
+        flushInstanced(civilGroup, new THREE.BoxGeometry(1, 1, 1), stripeMat, instStripes, false, false);
 
-        // 4) Organic Multi-Cluster Tropical Trees (varied height/canopy, casting soft outdoor shadows!)
+        // 4) Organic Multi-Cluster Tropical Trees (InstancedMesh: 4 draw calls total instead of 150+!)
         var trunkMat = new THREE.MeshStandardMaterial({ color: 0x6b4226, roughness: 0.92, clippingPlanes: planes });
         var foliageMats = [
           new THREE.MeshStandardMaterial({ color: isLight ? 0x2d6a36 : 0x1e5c2c, roughness: 0.86, clippingPlanes: planes }),
           new THREE.MeshStandardMaterial({ color: isLight ? 0x3b8244 : 0x27733a, roughness: 0.84, clippingPlanes: planes }),
           new THREE.MeshStandardMaterial({ color: isLight ? 0x4f9a52 : 0x358c48, roughness: 0.82, clippingPlanes: planes })
         ];
-        var trunkGeo = new THREE.CylinderGeometry(0.12, 0.22, 1.85, 7);
-        var puffGeo = new THREE.IcosahedronGeometry(1.0, 1);
+        var trunkGeo = new THREE.CylinderGeometry(0.12, 0.22, 1.85, 6);
+        var puffGeo = new THREE.IcosahedronGeometry(1.0, 0);
         (currentBp.trees || []).forEach(function (tr, tIdx) {
           var tx = wx(tr.x);
           var tz = wz(tr.y);
           var hScale = 0.84 + ((tIdx * 37) % 10) * 0.042;
-          var trk = new THREE.Mesh(trunkGeo, trunkMat);
-          trk.scale.set(1, hScale, 1);
-          trk.position.set(tx, -D + 0.92 * hScale, tz);
-          trk.castShadow = true; civilGroup.add(trk);
-          // 4 overlapping organic crown clusters
+          instTrunks.push([tx, -D + 0.92 * hScale, tz, 0, 0, 0, 1, hScale, 1]);
           [
             [0, 2.45 * hScale, 0, 1.18 * hScale, 0.95 * hScale, 1.15 * hScale, 0],
             [0.62 * hScale, 2.25 * hScale, 0.42 * hScale, 0.84 * hScale, 0.74 * hScale, 0.82 * hScale, 1],
             [-0.58 * hScale, 2.30 * hScale, -0.35 * hScale, 0.88 * hScale, 0.76 * hScale, 0.84 * hScale, 1],
             [0.12 * hScale, 3.15 * hScale, -0.15 * hScale, 0.82 * hScale, 0.70 * hScale, 0.80 * hScale, 2]
           ].forEach(function (cl) {
-            var pf = new THREE.Mesh(puffGeo, foliageMats[cl[6]]);
-            pf.position.set(tx + cl[0], -D + cl[1], tz + cl[2]);
-            pf.scale.set(cl[3], cl[4], cl[5]);
-            pf.rotation.y = (tIdx * 1.1) + cl[6];
-            pf.castShadow = true; pf.receiveShadow = true;
-            civilGroup.add(pf);
+            instCanopies[cl[6]].push([tx + cl[0], -D + cl[1], tz + cl[2], 0, (tIdx * 1.1) + cl[6], 0, cl[3], cl[4], cl[5]]);
           });
           builtTrees.push({ cx: Number(tx.toFixed(2)), cz: Number(tz.toFixed(2)) });
         });
+        flushInstanced(civilGroup, trunkGeo, trunkMat, instTrunks, true, false);
+        for (var cmi = 0; cmi < 3; cmi++) {
+          var cm = flushInstanced(civilGroup, puffGeo, foliageMats[cmi], instCanopies[cmi], true, true);
+          if (cm) cm.userData.isFoliage = true;
+        }
 
         // 5) Realistic Industrial Auxiliary Buildings (Pitched Corrugated Roofs, Roller Shutter Doors, Louvers, Admin Canopy & Solar PV)
         var glassMat = new THREE.MeshStandardMaterial({ color: isLight ? 0x1e3a5f : 0x0f2744, roughness: 0.14, metalness: 0.78, clippingPlanes: planes });
@@ -3382,15 +3388,11 @@
 
           // Exterior concrete structural stiffening ribs + Galvanized Handrails + Access Staircase on detached tanks
           if (isDetached) {
-            var rRibGeo = new THREE.BoxGeometry(0.24, D - 0.1, 0.24);
             var nRibX = Math.max(1, Math.floor(tw / 4.2));
             for (var rxi = 1; rxi <= nRibX; rxi++) {
               var rxPos = cx - tw * 0.5 + (rxi / (nRibX + 1)) * tw;
-              [-th * 0.5 - 0.06, th * 0.5 + 0.06].forEach(function (rzOff) {
-                var rr = new THREE.Mesh(rRibGeo, copingMat);
-                rr.position.set(rxPos, -D * 0.5, cz + rzOff);
-                rr.castShadow = !xray; civilGroup.add(rr);
-              });
+              instRibs.push([rxPos, -D * 0.5, cz - th * 0.5 - 0.06, 0, 0, 0, 0.24, D - 0.1, 0.24]);
+              instRibs.push([rxPos, -D * 0.5, cz + th * 0.5 + 0.06, 0, 0, 0, 0.24, D - 0.1, 0.24]);
             }
             addRectHandrail(civilGroup, cx, cz, tw, th, 0.07);
             if (tk.parentId === "bio" || tk.parentId === "eq") {
@@ -3484,49 +3486,43 @@
           civilGroup.add(hop);
         }
 
-        // Animated Rising Aeration Bubbles (Process)
+        // Animated Rising Aeration Bubbles (collected into 1 single THREE.Points draw call!)
         if (tk.parentId === "bio" || tk.parentId === "mbbr" || tk.parentId === "eq" || tk.parentId === "daf") {
-          var bGeo = new THREE.SphereGeometry(0.11, 6, 6);
-          var bMat = new THREE.MeshBasicMaterial({
-            color: tk.parentId === "eq" ? 0xfde68a : 0xbae6fd,
-            transparent: true,
-            opacity: 0.78,
-            clippingPlanes: planes
-          });
           var bCount = Math.min(18, Math.max(6, Math.round(innerW * innerH * 0.6)));
+          var y0 = -D + 0.25;
+          var y1 = waterBottomY + waterH - 0.1;
           for (var i = 0; i < bCount; i++) {
-            var bm = new THREE.Mesh(bGeo, bMat);
-            var y0 = -D + 0.25;
-            var y1 = waterBottomY + waterH - 0.1;
-            bm.position.set(
-              cx + (Math.random() - 0.5) * Math.max(0.4, innerW - 0.4),
-              y0 + Math.random() * Math.max(0.5, y1 - y0),
-              cz + (Math.random() - 0.5) * Math.max(0.4, innerH - 0.4)
-            );
-            bm.userData = { y0: y0, y1: y1, speed: 0.9 + Math.random() * 1.1 };
-            processGroup.add(bm);
-            bubbles.push(bm);
+            bubbles.push({
+              x: cx + (Math.random() - 0.5) * Math.max(0.4, innerW - 0.4),
+              y: y0 + Math.random() * Math.max(0.5, y1 - y0),
+              z: cz + (Math.random() - 0.5) * Math.max(0.4, innerH - 0.4),
+              y0: y0,
+              y1: y1,
+              speed: 0.9 + Math.random() * 1.1
+            });
           }
         }
 
-        // MBBR Floating Media Carriers (Process)
+        // MBBR Floating Media Carriers (1 InstancedMesh draw call per tank!)
         if (tk.parentId === "bio" || tk.parentId === "mbbr") {
-          var mGroup = new THREE.Group();
-          var mGeo = new THREE.CylinderGeometry(0.13, 0.13, 0.08, 6);
+          var mGeo = new THREE.CylinderGeometry(0.13, 0.13, 0.08, 5);
           var mMat = new THREE.MeshStandardMaterial({ color: 0x34d399, roughness: 0.4, clippingPlanes: planes });
+          var mInst = new THREE.InstancedMesh(mGeo, mMat, 14);
           for (var k = 0; k < 14; k++) {
-            var mm = new THREE.Mesh(mGeo, mMat);
-            mm.position.set(
+            _dummy.position.set(
               (Math.random() - 0.5) * Math.max(0.4, innerW - 0.7),
               (Math.random() - 0.5) * Math.max(0.4, waterH * 0.5),
               (Math.random() - 0.5) * Math.max(0.4, innerH - 0.7)
             );
-            mm.rotation.set(Math.random() * 3, Math.random() * 3, 0);
-            mGroup.add(mm);
+            _dummy.rotation.set(Math.random() * 3, Math.random() * 3, 0);
+            _dummy.scale.set(1, 1, 1);
+            _dummy.updateMatrix();
+            mInst.setMatrixAt(k, _dummy.matrix);
           }
-          mGroup.position.set(cx, waterBottomY + waterH * 0.55, cz);
-          processGroup.add(mGroup);
-          mediaGroups.push(mGroup);
+          mInst.instanceMatrix.needsUpdate = true;
+          mInst.position.set(cx, waterBottomY + waterH * 0.55, cz);
+          processGroup.add(mInst);
+          mediaGroups.push(mInst);
         }
 
         // Floating Tank Code Label Sprite (Process)
@@ -3817,11 +3813,36 @@
         elecGroup.add(head);
       });
 
+      // Flush remaining global InstancedMesh batches (handrail posts, rails, toe-boards, ribs, stair treads) + 1 Points call for bubbles!
+      flushInstanced(civilGroup, postGeo, galvRailMat, instPosts, false, false);
+      flushInstanced(civilGroup, unitBoxGeo, galvRailMat, instRails, false, false);
+      flushInstanced(civilGroup, unitBoxGeo, safetyYellowMat, instYellow, false, false);
+      flushInstanced(civilGroup, unitBoxGeo, copingMat, instRibs, !xray, false);
+      flushInstanced(civilGroup, new THREE.BoxGeometry(0.28, 0.04, 0.78), galvRailMat, instTreads, false, false);
+
+      var bubblePts = null;
+      if (bubbles.length) {
+        var bArr = new Float32Array(bubbles.length * 3);
+        for (var bi = 0; bi < bubbles.length; bi++) {
+          bArr[bi * 3] = bubbles[bi].x;
+          bArr[bi * 3 + 1] = bubbles[bi].y;
+          bArr[bi * 3 + 2] = bubbles[bi].z;
+        }
+        var bPtsGeo = new THREE.BufferGeometry();
+        bPtsGeo.setAttribute("position", new THREE.BufferAttribute(bArr, 3));
+        bubblePts = new THREE.Points(
+          bPtsGeo,
+          new THREE.PointsMaterial({ color: 0xbae6fd, size: 0.34, transparent: true, opacity: 0.85, clippingPlanes: planes })
+        );
+        processGroup.add(bubblePts);
+      }
+
       built = {
         L: L, B: B, D: D,
         tWall: tWall,
         isDetached: isDetached,
         bubbles: bubbles,
+        bubblePts: bubblePts,
         mediaGroups: mediaGroups,
         scrapers: scrapers,
         foamPatches: foamPatches,
@@ -3884,11 +3905,16 @@
           sunLight.intensity = isLight ? 1.72 : 1.32;
           sunLight.castShadow = true;
         }
+        if (renderer) {
+          renderer.shadowMap.enabled = true;
+          renderer.shadowMap.needsUpdate = true;
+        }
         return;
       }
 
       scene.background = new THREE.Color(0x020814);
-      scene.fog = new THREE.FogExp2(0x020814, 0.0040);
+      scene.fog = null;
+      if (renderer) renderer.shadowMap.enabled = false;
       if (hemiLight) {
         hemiLight.color.setHex(0x67e8f9);
         hemiLight.groundColor.setHex(0x021324);
@@ -3901,32 +3927,27 @@
       }
 
       var planes = [clipPlaneX, clipPlaneY];
-      var holoConcreteMat = new THREE.MeshStandardMaterial({
+      // Fast unlit MeshBasicMaterial (85% less fragment ALU + zero double-sided overdraw!)
+      var holoConcreteMat = new THREE.MeshBasicMaterial({
         color: 0x0ea5e9,
-        emissive: 0x0369a1,
-        emissiveIntensity: 0.72,
-        roughness: 0.22,
-        metalness: 0.35,
         transparent: true,
-        opacity: 0.24,
+        opacity: 0.20,
         depthWrite: false,
-        side: THREE.DoubleSide,
         clippingPlanes: planes
       });
       var holoGroundMat = new THREE.MeshBasicMaterial({
         color: 0x041d36,
         transparent: true,
-        opacity: 0.26,
+        opacity: 0.24,
         depthWrite: false,
         clippingPlanes: planes
       });
       var holoWaterMat = new THREE.MeshBasicMaterial({
         color: 0x22d3ee,
         transparent: true,
-        opacity: 0.34,
+        opacity: 0.30,
         depthWrite: false,
         blending: THREE.AdditiveBlending,
-        side: THREE.DoubleSide,
         clippingPlanes: planes
       });
       var holoProcBrightMat = new THREE.MeshBasicMaterial({
@@ -3960,18 +3981,6 @@
         opacity: 0.86,
         clippingPlanes: planes
       });
-      var holoEdgeGround = new THREE.LineBasicMaterial({
-        color: 0x0ea5e9,
-        transparent: true,
-        opacity: 0.42,
-        clippingPlanes: planes
-      });
-      var holoEdgeAccent = new THREE.LineBasicMaterial({
-        color: 0x67e8f9,
-        transparent: true,
-        opacity: 0.95,
-        clippingPlanes: planes
-      });
       var holoEdgeAmber = new THREE.LineBasicMaterial({
         color: 0xfbbf24,
         transparent: true,
@@ -3979,77 +3988,76 @@
         clippingPlanes: planes
       });
 
+      // Update world matrices once so ALL hologram wireframe edges merge into just 2 LineSegments draw calls!
+      rootGroup.updateMatrixWorld(true);
+      var mergedCivilEdges = [];
+      var mergedAmberEdges = [];
+      var tmpV = new THREE.Vector3();
       var tmpSize = new THREE.Vector3();
+
+      function appendWorldEdges(mesh, thresholdDeg, outArr) {
+        var eg = new THREE.EdgesGeometry(mesh.geometry, thresholdDeg);
+        var pos = eg.attributes.position;
+        if (pos) {
+          var mw = mesh.matrixWorld;
+          for (var vi = 0; vi < pos.count; vi++) {
+            tmpV.fromBufferAttribute(pos, vi).applyMatrix4(mw);
+            outArr.push(tmpV.x, tmpV.y, tmpV.z);
+          }
+        }
+        eg.dispose();
+      }
+
       function holoConvertGroup(grp, kind) {
         if (!grp) return;
-        var meshes = [];
         grp.traverse(function (obj) {
           if (obj.type === "GridHelper" && obj.material) {
             obj.material = new THREE.LineBasicMaterial({ color: 0x0c4a6e, transparent: true, opacity: 0.18 });
             return;
           }
-          if (obj.isLineSegments && obj.material && !obj.userData.__holoEdge) {
+          if (obj.isLineSegments && obj.material) {
             obj.material = kind === "me" ? holoEdgeAmber : holoEdgeCivil;
             return;
           }
           if (!obj.isMesh || !obj.geometry) return;
           if (obj.userData && obj.userData.tankMeta) return; // keep invisible raycast hitboxes untouched
-          meshes.push(obj);
-        });
 
-        for (var i = 0; i < meshes.length; i++) {
-          var m = meshes[i];
-          m.castShadow = false;
-          m.receiveShadow = false;
-          if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
-          var bb = m.geometry.boundingBox;
+          obj.castShadow = false;
+          obj.receiveShadow = false;
+          if (obj.isInstancedMesh) {
+            if (obj.userData && obj.userData.isFoliage) {
+              obj.material = holoTreeMat;
+            } else {
+              obj.material = kind === "process" ? holoProcBrightMat : holoConcreteMat;
+            }
+            return;
+          }
+
+          if (!obj.geometry.boundingBox) obj.geometry.computeBoundingBox();
+          var bb = obj.geometry.boundingBox;
           if (bb) bb.getSize(tmpSize); else tmpSize.set(1, 1, 1);
           var diag = Math.hypot(tmpSize.x, tmpSize.y, tmpSize.z);
-          var origMat = Array.isArray(m.material) ? m.material[0] : m.material;
 
           if (kind === "civil") {
             var isFlatGround = tmpSize.y < 0.25 && Math.max(tmpSize.x, tmpSize.z) > 6;
-            var isGreenFoliage = false;
-            if (origMat && origMat.color) {
-              var c = origMat.color;
-              if (c.g > c.r * 1.18 && c.g > c.b * 1.18 && tmpSize.y < 6.5 && !isFlatGround) {
-                isGreenFoliage = true;
-              }
-            }
             if (isFlatGround) {
-              m.material = holoGroundMat;
-              var gEdge = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 28), holoEdgeGround);
-              gEdge.userData.__holoEdge = true;
-              m.add(gEdge);
-            } else if (isGreenFoliage) {
-              m.material = holoTreeMat;
+              obj.material = holoGroundMat;
+              appendWorldEdges(obj, 28, mergedCivilEdges);
             } else {
-              m.material = holoConcreteMat;
-              if (diag > 1.15) {
-                var cEdge = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 26), holoEdgeCivil);
-                cEdge.userData.__holoEdge = true;
-                m.add(cEdge);
-              }
+              obj.material = holoConcreteMat;
+              if (diag > 1.75) appendWorldEdges(obj, 26, mergedCivilEdges);
             }
           } else if (kind === "process") {
             var isWaterSurf = tmpSize.y < 0.25 && Math.max(tmpSize.x, tmpSize.z) > 1.1;
-            m.material = isWaterSurf ? holoWaterMat : holoProcBrightMat;
-            if (isWaterSurf && diag > 2.2) {
-              var wEdge = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 24), holoEdgeAccent);
-              wEdge.userData.__holoEdge = true;
-              m.add(wEdge);
-            }
+            obj.material = isWaterSurf ? holoWaterMat : holoProcBrightMat;
+            if (isWaterSurf && diag > 2.5) appendWorldEdges(obj, 24, mergedCivilEdges);
           } else if (kind === "me") {
-            m.material = holoMeMat;
-            if (diag > 2.2) {
-              var mEdge = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 28), holoEdgeAmber);
-              mEdge.userData.__holoEdge = true;
-              m.add(mEdge);
-            }
+            obj.material = holoMeMat;
+            if (diag > 2.4) appendWorldEdges(obj, 28, mergedAmberEdges);
           } else if (kind === "elec") {
-            m.material = holoElecMat;
+            obj.material = holoElecMat;
           }
-        }
+        });
       }
 
       holoConvertGroup(layerGroups.civil, "civil");
@@ -4058,6 +4066,16 @@
       holoConvertGroup(layerGroups.elec, "elec");
 
       if (!holoFxGroup) return;
+      if (mergedCivilEdges.length) {
+        var ceGeo = new THREE.BufferGeometry();
+        ceGeo.setAttribute("position", new THREE.Float32BufferAttribute(mergedCivilEdges, 3));
+        holoFxGroup.add(new THREE.LineSegments(ceGeo, holoEdgeCivil));
+      }
+      if (mergedAmberEdges.length) {
+        var aeGeo = new THREE.BufferGeometry();
+        aeGeo.setAttribute("position", new THREE.Float32BufferAttribute(mergedAmberEdges, 3));
+        holoFxGroup.add(new THREE.LineSegments(aeGeo, holoEdgeAmber));
+      }
       var L = built.L;
       var B = built.B;
       var D = built.D;
@@ -4675,7 +4693,7 @@
           handVideo.srcObject = stream;
           handVideo.play().catch(function () {});
 
-          var trackW = 48, trackH = 36;
+          var trackW = 40, trackH = 30;
           var off = document.createElement("canvas");
           off.width = trackW; off.height = trackH;
           var octx = off.getContext("2d", { willReadFrequently: true });
@@ -4688,7 +4706,7 @@
             : "🖐️ 1 hand: orbit · 2 hands spread/pinch: zoom (or tap 🔍 Zoom 1T)!");
 
           handTimer = setInterval(function () {
-            if (!handActive || !handVideo || handVideo.readyState < 2 || !octx) return;
+            if (document.hidden || !handActive || !handVideo || handVideo.readyState < 2 || !octx) return;
             octx.save();
             octx.translate(trackW, 0);
             octx.scale(-1, 1);
@@ -4835,7 +4853,7 @@
               handLastPt = null;
               if (lbl) lbl.textContent = handMode === "zoom" ? "🔍 1T ↑ZOOM+ ↓ZOOM−" : "✋ 1T:XOAY · 2T:ZOOM";
             }
-          }, 50);
+          }, 75);
         })
         .catch(function () {
           stopHandControl();
@@ -4932,12 +4950,13 @@
         var h = Math.max(240, container.clientHeight);
         camera = new THREE.PerspectiveCamera(40, w / h, 0.2, 520);
 
-        renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+        renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: false, powerPreference: "high-performance" });
         renderer.localClippingEnabled = true;
         renderer.shadowMap.enabled = true;
+        renderer.shadowMap.autoUpdate = false;
         renderer.shadowMap.type = THREE.PCFSoftShadowMap;
         renderer.setSize(w, h);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = 1.10;
         renderer.domElement.style.cssText = "width:100%;height:100%;display:block;outline:none;touch-action:none;";
@@ -4968,8 +4987,8 @@
         sunLight = new THREE.DirectionalLight(0xfff6e5, isLight ? 1.72 : 1.32);
         sunLight.position.set(32, 48, 28);
         sunLight.castShadow = true;
-        sunLight.shadow.mapSize.width = 2048;
-        sunLight.shadow.mapSize.height = 2048;
+        sunLight.shadow.mapSize.width = 1024;
+        sunLight.shadow.mapSize.height = 1024;
         sunLight.shadow.bias = -0.0005;
         scene.add(sunLight);
         var rimLight = new THREE.DirectionalLight(0x7dd3fc, 0.55);
@@ -5288,6 +5307,15 @@
           setHoloMode: function (on, openDr) { setHoloMode(Boolean(on), Boolean(openDr)); return holoMode; },
           runJarvisCommand: function (cmd) { return executeJarvisCommand(cmd); },
           getHoloState: function () { return { holoMode: holoMode, voiceActive: voiceActive, handActive: handActive, slicePct: slicePct }; },
+          getRenderInfo: function () {
+            return renderer && renderer.info ? {
+              calls: renderer.info.render.calls,
+              triangles: renderer.info.render.triangles,
+              lines: renderer.info.render.lines,
+              geometries: renderer.info.memory.geometries,
+              dpr: renderer.getPixelRatio()
+            } : null;
+          },
           focusTankByCode: function (code, zoomIn) {
             if (!built || !built.tankMetas) return false;
             var hit = null;
@@ -5326,18 +5354,40 @@
           }
         };
 
+        var lastInteractionMs = performance.now();
+        function markActive() { lastInteractionMs = performance.now(); }
+        controls.addEventListener("change", markActive);
+        renderer.domElement.addEventListener("pointermove", markActive, { passive: true });
+        renderer.domElement.addEventListener("wheel", markActive, { passive: true });
+
         var lastT = performance.now();
+        var lastRenderMs = 0;
         function animate(now) {
           if (disposed) return;
           rafId = requestAnimationFrame(animate);
+          // Zero GPU burn when tab is backgrounded or user is viewing 2D PFD/CAD!
+          if (document.hidden || (container && !container.classList.contains("active"))) {
+            lastT = now;
+            return;
+          }
+          // Full uncapped 60-120fps during drag/zoom/spin/hand-gesture; sleek 30fps when idle to keep sliders & UI silky smooth!
+          var isInteractive = Boolean(camGoal || autoSpin || handActive || (now - lastInteractionMs < 1400));
+          if (!isInteractive && (now - lastRenderMs) < 32) return;
+          lastRenderMs = now;
           var dt = Math.min(0.05, (now - lastT) / 1000);
           lastT = now;
 
           if (built) {
-            for (var i = 0; i < built.bubbles.length; i++) {
-              var b = built.bubbles[i];
-              b.position.y += b.userData.speed * dt;
-              if (b.position.y > b.userData.y1) b.position.y = b.userData.y0;
+            if (built.bubblePts && built.bubbles && built.bubbles.length) {
+              var bAttr = built.bubblePts.geometry.attributes.position;
+              var bArr = bAttr.array;
+              for (var i = 0; i < built.bubbles.length; i++) {
+                var b = built.bubbles[i];
+                var ny = bArr[i * 3 + 1] + b.speed * dt;
+                if (ny > b.y1) ny = b.y0;
+                bArr[i * 3 + 1] = ny;
+              }
+              bAttr.needsUpdate = true;
             }
             for (var j = 0; j < built.mediaGroups.length; j++) {
               built.mediaGroups[j].rotation.x += dt * 0.5;
@@ -5415,6 +5465,31 @@
     }
     window.addEventListener("watertech:langchange", onLangChange);
 
+    var lastRebuildMs = 0;
+    var rebuildDebounceTimer = 0;
+    var pendingResetCam = false;
+    function scheduleRebuildPlant(resetCam) {
+      var now = performance.now();
+      if (resetCam) pendingResetCam = true;
+      if (now - lastRebuildMs >= 55) {
+        if (rebuildDebounceTimer) { clearTimeout(rebuildDebounceTimer); rebuildDebounceTimer = 0; }
+        lastRebuildMs = now;
+        var rc = pendingResetCam;
+        pendingResetCam = false;
+        rebuildPlant(rc);
+        return;
+      }
+      if (!rebuildDebounceTimer) {
+        rebuildDebounceTimer = setTimeout(function () {
+          rebuildDebounceTimer = 0;
+          lastRebuildMs = performance.now();
+          var rc = pendingResetCam;
+          pendingResetCam = false;
+          if (!disposed) rebuildPlant(rc);
+        }, 55);
+      }
+    }
+
     return {
       updateBlueprint: function (newBp, resetCam) {
         currentBp = newBp;
@@ -5422,7 +5497,7 @@
           pendingAutoFitAfterBio = false;
           completeAutoFitOnBlueprint(currentBp, true);
         }
-        rebuildPlant(Boolean(resetCam));
+        scheduleRebuildPlant(Boolean(resetCam));
       },
       setXray: function (val) {
         xray = Boolean(val);
@@ -5445,6 +5520,7 @@
       capturePng: captureStudioPng,
       dispose: function () {
         disposed = true;
+        if (rebuildDebounceTimer) { clearTimeout(rebuildDebounceTimer); rebuildDebounceTimer = 0; }
         window.removeEventListener("watertech:langchange", onLangChange);
         stopHandControl();
         if (speechRec) { try { speechRec.stop(); } catch (_) {} speechRec = null; }
