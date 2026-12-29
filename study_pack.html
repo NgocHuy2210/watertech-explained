@@ -6,18 +6,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WaterTech Visual Study Pack &amp; Interactive Exam Simulator — WaterTech Explained</title>
   <link rel="canonical" href="https://watertechexplained.tech/study_pack.html" />
-  <meta name="description" content="Complete Wastewater Math &amp; Process Design Study Pack: 12 visual formula &amp; trap modules, 25 worked step-by-step problems, 200-question 4-tier scored exam bank, 60 offline SM-2 SRS flashcards, and 6 offline engineering calculators — 100% free." />
+  <meta name="description" content="Complete Wastewater Math &amp; Process Design Study Pack: 10 canonical chapters, 50 worked problems with infinite offline auto-graded number drills, 200-question 4-tier scored exam bank, 60 offline SM-2 SRS flashcards, and 6 offline engineering calculators — 100% free." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="WaterTech Explained" />
   <meta property="og:url" content="https://watertechexplained.tech/study_pack.html" />
-  <meta property="og:title" content="WaterTech Visual Study Pack — 12 Modules, 25 Worked Traps, 200Q Tiered Exam &amp; 60 SRS Cards" />
-  <meta property="og:description" content="Master wastewater operator &amp; FE/PE WRE exams: printable 12-module formula handbook, 25 worked trap problems, 200Q 4-tier timed mock exam, 60 offline SRS flashcards, and 6 pocket calculators — 100% free." />
+  <meta property="og:title" content="WaterTech Visual Study Pack — 10 Chapters, 50 Worked Problems + Infinite Offline Drills &amp; 200Q Exam" />
+  <meta property="og:description" content="Master wastewater operator &amp; FE/PE WRE exams: 10 canonical chapters, 50 worked problems with 100% offline auto-graded number variants, 200Q 4-tier timed mock exam, 60 offline SRS flashcards, and 6 pocket calculators — 100% free." />
   <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=7" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="WaterTech Visual Study Pack &amp; 200-Question Tiered Exam Simulator" />
-  <meta name="twitter:description" content="12 printable formula modules, 25 worked exam traps, 200Q 4-tier timed exam simulator, 60 offline SRS cards, and 6 wastewater engineering calculators — 100% free." />
+  <meta name="twitter:title" content="WaterTech Visual Study Pack &amp; 50 Worked Problems + 200Q Exam" />
+  <meta name="twitter:description" content="10 canonical chapters, 50 worked problems with infinite offline number variants, 200Q 4-tier timed exam simulator, 60 offline SRS cards, and 6 calculators — 100% free." />
   <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=7" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1323,6 +1323,200 @@
       color: #ffffff !important;
       font-weight: 800;
     }
+    html[data-wt-theme] .btn.btn-var,
+    body.wt-page-studypack .btn.btn-var,
+    .btn-var {
+      background: linear-gradient(135deg, #d97706, #b45309) !important;
+      border-color: #b45309 !important;
+      color: #ffffff !important;
+      font-weight: 800;
+    }
+    .prob-subbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: -4px 0 12px;
+    }
+    .prob-level-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .prob-var-progress {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ok);
+      background: var(--ok-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 999px;
+      padding: 4px 10px;
+      white-space: nowrap;
+    }
+    .prob-code-tag {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 7px;
+      background: rgba(14, 165, 233, 0.14);
+      color: var(--accent);
+      margin-right: 7px;
+      vertical-align: middle;
+    }
+    .prob-sum-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    .lvl-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .lvl-badge.core { background: rgba(14, 165, 233, 0.14); color: var(--accent); }
+    .lvl-badge.ops { background: rgba(245, 158, 11, 0.16); color: var(--warn); }
+    .lvl-badge.design { background: rgba(139, 92, 246, 0.16); color: #8b5cf6; }
+    html[data-theme="dark"] .lvl-badge.design,
+    html[data-wt-mode="dark"] .lvl-badge.design { color: #c4b5fd; }
+    .prob-solved-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--ok-soft);
+      color: var(--ok);
+      white-space: nowrap;
+    }
+    /* ── 100% Offline Parametric Variant Practice Box ── */
+    .wt-var-box {
+      margin-top: 12px;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(217, 119, 6, 0.45);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.08), var(--surface));
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .wt-var-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .wt-var-title {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: var(--warn);
+    }
+    .wt-var-q {
+      font-size: 13.5px;
+      line-height: 1.58;
+      color: var(--ink);
+    }
+    .wt-var-q b {
+      color: var(--accent);
+      background: rgba(14, 165, 233, 0.12);
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+    .wt-var-form {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .wt-var-input {
+      flex: 1 1 150px;
+      min-width: 120px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: var(--mono);
+    }
+    .wt-var-input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+    .wt-var-unit {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .wt-var-acts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .wt-var-mini-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .wt-var-close {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      border-radius: 999px;
+      width: 24px;
+      height: 24px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .wt-var-feedback {
+      padding: 8px 11px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+    .wt-var-feedback.ok { background: var(--ok-soft); color: var(--ok); border: 1px solid rgba(16, 185, 129, 0.4); }
+    .wt-var-feedback.warn { background: var(--warn-soft); color: var(--warn); border: 1px solid rgba(245, 158, 11, 0.4); }
+    .wt-var-feedback.err { background: var(--err-soft); color: var(--err); border: 1px solid rgba(239, 68, 68, 0.4); }
+    .wt-var-hint {
+      padding: 7px 11px;
+      border-radius: 9px;
+      background: rgba(14, 165, 233, 0.1);
+      border: 1px dashed rgba(14, 165, 233, 0.45);
+      color: var(--ink);
+      font-size: 12.5px;
+    }
+    .wt-var-sol {
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+    .wt-var-steps {
+      margin: 6px 0 0 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
     .wt-anim-loading {
       padding: 14px;
       border-radius: 11px;
@@ -1876,14 +2070,14 @@
     <section class="hero">
       <div>
         <div class="hero-kicker" id="hero-kicker">★ WATERTECH VIP VISUAL STUDY PACK</div>
-        <h1 id="hero-title">Sổ Tay Công Thức, 25 Bẫy Thi &amp; Phòng Thi Thử XLNT</h1>
+        <h1 id="hero-title">10 Chương XLNT, 50 Bài Mẫu (Đổi Số Tự Giải) &amp; 200 Câu Thi</h1>
         <p class="hero-sub" id="hero-sub">
-          Trọn bộ công thức cốt lõi, 25 bài toán bẫy thi có lời giải từng bước, đề thi thử tương tác chấm điểm ngay và 6 bộ tính nhanh offline cho kỹ sư vận hành &amp; thiết kế.
+          Trọn bộ 10 chương giáo trình, 50 bài toán mẫu có bộ sinh biến thể số tự chấm offline, đề thi thử 200 câu và 6 máy tính kỹ thuật cho kỹ sư vận hành &amp; thiết kế.
         </p>
       </div>
       <div class="hero-stats">
         <div class="stat-chip"><strong id="st-mods">10</strong><span id="st-mods-lbl">Chương giáo trình</span></div>
-        <div class="stat-chip"><strong id="st-probs">25</strong><span id="st-probs-lbl">Bài giải mẫu</span></div>
+        <div class="stat-chip"><strong id="st-probs">50</strong><span id="st-probs-lbl">Bài giải mẫu</span></div>
         <div class="stat-chip"><strong id="st-quiz">200</strong><span id="st-quiz-lbl">Câu luyện tập</span></div>
         <div class="stat-chip"><strong id="st-calcs">6</strong><span id="st-calcs-lbl">Máy tính nhanh</span></div>
       </div>
@@ -1892,8 +2086,8 @@
     <div class="tablist-wrap">
       <div role="tablist" aria-label="Study Pack sections" id="main-tablist">
         <button type="button" role="tab" id="tab-coach" aria-selected="true" tabindex="0">🧭 Lộ trình &amp; Card tự học</button>
-        <button type="button" role="tab" id="tab-handbook" aria-selected="false" tabindex="-1">📘 Sổ tay 12 Chuyên đề</button>
-        <button type="button" role="tab" id="tab-problems" aria-selected="false" tabindex="-1">🧠 25 Bài toán Bẫy thi</button>
+        <button type="button" role="tab" id="tab-handbook" aria-selected="false" tabindex="-1">📖 10 Chương Trực Quan</button>
+        <button type="button" role="tab" id="tab-problems" aria-selected="false" tabindex="-1">🧠 50 Bài toán Mẫu</button>
         <button type="button" role="tab" id="tab-quiz" aria-selected="false" tabindex="-1">🎯 Thi thử chấm điểm</button>
         <button type="button" role="tab" id="tab-calc" aria-selected="false" tabindex="-1">🧮 6 Máy tính Offline</button>
       </div>
@@ -1917,12 +2111,16 @@
       </div>
     </div>
 
-    <!-- TAB 2: 25 WORKED PROBLEMS -->
+    <!-- TAB 2: 50 WORKED PROBLEMS + INFINITE OFFLINE VARIANTS -->
     <div role="tabpanel" id="panel-problems" aria-labelledby="tab-problems" hidden="until-found">
       <div class="panel-inner">
         <div class="section-bar">
           <div class="filter-pills" id="prob-filters"></div>
           <button type="button" class="btn" id="btn-toggle-all" aria-expanded="false">Mở rộng tất cả</button>
+        </div>
+        <div class="prob-subbar no-print">
+          <div class="prob-level-pills" id="prob-level-filters"></div>
+          <span class="prob-var-progress" id="prob-var-progress"></span>
         </div>
         <section class="accordion-list" id="prob-list" aria-label="Worked exam problems"></section>
       </div>
@@ -1957,11 +2155,12 @@
     </section>
   </main>
 
-  <script src="assets/study_pack_data.js?v=8"></script>
+  <script src="assets/study_pack_data.js?v=9"></script>
+  <script src="assets/study_pack_variant_engine.js?v=1"></script>
   <script src="assets/study_pack_anim_engine.js?v=5"></script>
   <script src="assets/study_pack_visual_tutor.js?v=7"></script>
   <script src="assets/i18n.js?v=62" defer></script>
-  <script src="assets/vip_hub.js?v=44" defer></script>
+  <script src="assets/vip_hub.js?v=45" defer></script>
   <script src="assets/study_coach.js?v=13" defer></script>
   <script src="assets/watertech_chat.js?v=52" defer></script>
   <script>
@@ -1981,6 +2180,7 @@
       let lang = ALL_SP_LANGS.includes(urlLang) ? urlLang : (ALL_SP_LANGS.includes(savedLang) ? savedLang : "en");
       let modFilter = "all";
       let probFilter = "all";
+      let probLevelFilter = "all";
 
       const SP_I18N_CACHE = (window.WT_SP_I18N_CACHE = window.WT_SP_I18N_CACHE || {});
       const SP_I18N_INFLIGHT = {};
@@ -1988,7 +2188,7 @@
         if (!["es", "ja", "zh", "ar"].includes(targetLang)) return true;
         if (SP_I18N_CACHE[targetLang]) return true;
         if (SP_I18N_INFLIGHT[targetLang]) return SP_I18N_INFLIGHT[targetLang];
-        SP_I18N_INFLIGHT[targetLang] = fetch(`assets/i18n/study_pack_${targetLang}.json?v=3`)
+        SP_I18N_INFLIGHT[targetLang] = fetch(`assets/i18n/study_pack_${targetLang}.json?v=4`)
           .then((r) => (r.ok ? r.json() : null))
           .then((d) => {
             if (d && d.handbook && d.problems && d.quiz) {
@@ -2022,13 +2222,13 @@
           mapBtn: "📄 Bản đồ 1 trang",
           printBtn: "🖨️ In / Lưu PDF",
           kicker: "🎓 WATERTECH STUDY PACK · 100% MIỄN PHÍ CHO SINH VIÊN & KỸ SƯ",
-          title: "Học Trực Quan 10 Chương XLNT · 25 Bài Mẫu · 200 Câu & Gia Sư AI 1-1",
-          sub: "Học bằng sơ đồ trực quan, mô phỏng 3D tương tác và Gia sư AI kèm sát từng câu (gợi ý không lộ đáp án, giải thích lỗi sai) trên 10 chương kỹ thuật chuẩn quốc tế & QCVN 2025 — 100% miễn phí.",
+          title: "Học Trực Quan 10 Chương XLNT · 50 Bài Mẫu (Đổi Số Tự Giải) · 200 Câu",
+          sub: "Học bằng sơ đồ trực quan, 50 bài toán mẫu có bộ sinh số biến thể tự chấm 100% offline, mô phỏng 3D và Gia sư AI 1-1 trên 10 chương kỹ thuật chuẩn quốc tế & QCVN 2025 — miễn phí.",
           stMods: "Chương trực quan", stProbs: "Bài giải mẫu", stQuiz: "Câu luyện tập", stCalcs: "Máy tính", stKb: "Thẻ Deep RAG",
-          tabs: ["🧭 Lộ trình & 60 Card SRS", "📖 10 Chương Trực Quan", "🧠 25 Bài toán Mẫu", "🎯 Luyện Chương & Thi thử", "🧮 6 Máy tính Offline"],
+          tabs: ["🧭 Lộ trình & 60 Card SRS", "📖 10 Chương Trực Quan", "🧠 50 Bài toán Mẫu", "🎯 Luyện Chương & Thi thử", "🧮 6 Máy tính Offline"],
           vipActive: "⭐ VIP Pro Đang Bật",
           vipPreview: "🎓 Học & In PDF Miễn Phí · ⚡ VIP Pro",
-          modFreeNote: "🎓 Mở miễn phí 100% trọn bộ 10 Chương trực quan (sơ đồ + mô phỏng tương tác + Gia sư AI 1-1), 25 bài mẫu & in PDF A4.",
+          modFreeNote: "🎓 Mở miễn phí 100% trọn bộ 10 Chương trực quan (sơ đồ + mô phỏng tương tác + Gia sư AI 1-1), 50 bài mẫu đổi số tự giải & in PDF A4.",
           modVipNote: "✅ Mở trọn bộ 10 Chương trực quan & in PDF A4 không giới hạn · Tài khoản VIP Pro đang hoạt động.",
           modeChapters: "📚 Luyện theo 10 Chương (Chuẩn Giáo trình)",
           modeMock: "⏱️ Thi Tổng Hợp & Bấm Giờ",
@@ -2057,7 +2257,7 @@
           lockKeyBtn: "🔑 Nhập mã VIP",
           calcNote: "🎓 Miễn phí trọn bộ 6/6 máy tính kỹ thuật — chạy 100% offline ngay trên điện thoại ngoài công trường & phòng học.",
           ctaTitle: "⚡ Bộ Ôn Thi & In PDF Miễn Phí Mãi Mãi — Cần Công Cụ Thiết Kế & Công Trường? Xem VIP Pro",
-          ctaDesc: "Toàn bộ 10 chương giáo trình, 25 bài toán mẫu, ngân hàng 200 câu luyện tập 4 cấp độ, 60 thẻ SRS offline, 6 máy tính & in PDF A4 đều miễn phí cho sinh viên. Nâng cấp VIP (249.000đ / $12 trọn đời) khi cần xuất 8 bản vẽ PDF khung tên TCVN, AutoCAD .DXF 7 layer, Dự toán BOQ, 200 câu AI/ngày & AI Pro Offline hầm bơm.",
+          ctaDesc: "Toàn bộ 10 chương giáo trình, 50 bài toán mẫu (đổi số tự giải offline), ngân hàng 200 câu luyện tập 4 cấp độ, 60 thẻ SRS offline, 6 máy tính & in PDF A4 đều miễn phí cho sinh viên. Nâng cấp VIP (249.000đ / $12 trọn đời) khi cần xuất 8 bản vẽ PDF khung tên TCVN, AutoCAD .DXF 7 layer, Dự toán BOQ, 200 câu AI/ngày & AI Pro Offline hầm bơm.",
           ctaBuy: "⚡ Xem quyền lợi VIP Pro →",
           ctaKey: "🔑 Nhập mã VIP",
           tiers: {
@@ -2102,13 +2302,13 @@
           mapBtn: "📄 1-Page Map",
           printBtn: "🖨️ Print / Save PDF",
           kicker: "🎓 WATERTECH STUDY PACK · 100% FREE FOR STUDENTS & ENGINEERS",
-          title: "10-Chapter Wastewater Engineering Textbook, 25 Worked Problems & 200Q Exam Bank",
-          sub: "Structured chapter-by-chapter like Metcalf & Eddy (5th Ed.) & WEF MOP 8: 10 canonical chapters, 25 worked step-by-step problems, 200 balanced exam-grade MCQs organized by chapter (Core → Design), 60 offline SRS cards & 6 calculators — 100% free.",
+          title: "10-Chapter Wastewater Engineering Textbook, 50 Worked Problems (+ Infinite Drills) & 200Q Bank",
+          sub: "Structured chapter-by-chapter like Metcalf & Eddy (5th Ed.) & WEF MOP 8: 10 canonical chapters, 50 worked problems with 100% offline auto-graded number variants, 200 balanced MCQs (Core → Design), 60 offline SRS cards & 6 calculators — 100% free.",
           stMods: "Textbook Chapters", stProbs: "Worked Problems", stQuiz: "Exam Questions", stCalcs: "Calculators",
-          tabs: ["🧭 Study Roadmap & 60 SRS", "📖 10-Chapter Syllabus", "🧠 25 Worked Problems", "🎯 Chapter Drills & Mock", "🧮 6 Offline Calculators"],
+          tabs: ["🧭 Study Roadmap & 60 SRS", "📖 10-Chapter Syllabus", "🧠 50 Worked Problems", "🎯 Chapter Drills & Mock", "🧮 6 Offline Calculators"],
           vipActive: "⭐ VIP Pro Active",
           vipPreview: "🎓 Free Study & PDF · ⚡ VIP Pro",
-          modFreeNote: "🎓 100% Free — complete 10-chapter textbook syllabus (Metcalf & Eddy 5e / WEF MOP 8), 25 worked problems & A4 PDF export.",
+          modFreeNote: "🎓 100% Free — complete 10-chapter textbook syllabus (Metcalf & Eddy 5e / WEF MOP 8), 50 worked problems (+ infinite offline drills) & A4 PDF export.",
           modVipNote: "✅ Complete 10-chapter textbook syllabus & A4 PDF export unlocked · VIP Pro Active.",
           modeChapters: "📚 Practice by Chapter (10 Chapters)",
           modeMock: "⏱️ Mixed Timed Mock Exams",
@@ -2137,7 +2337,7 @@
           lockKeyBtn: "🔑 Enter VIP Key",
           calcNote: "🎓 All 6/6 offline engineering calculators are 100% free — runs in browser & mobile with zero signal.",
           ctaTitle: "⚡ Study Pack & PDF Are Free Forever — Need Pro Plant Design & Field AI?",
-          ctaDesc: "All 10 textbook chapters, 25 worked problems, 200-question exam bank, 60 offline SRS cards, 6 calculators & A4 PDF printing are 100% free forever. Upgrade to VIP Pro ($12 Lifetime) for 8-Sheet CAD PDF + 7-Layer AutoCAD .DXF + BOQ, 200 AI Q/day & Offline AI Pro.",
+          ctaDesc: "All 10 textbook chapters, 50 worked problems (with infinite offline number drills), 200-question exam bank, 60 offline SRS cards, 6 calculators & A4 PDF printing are 100% free forever. Upgrade to VIP Pro ($12 Lifetime) for 8-Sheet CAD PDF + 7-Layer AutoCAD .DXF + BOQ, 200 AI Q/day & Offline AI Pro.",
           ctaBuy: "⚡ Explore VIP Pro →",
           ctaKey: "🔑 Enter VIP Key",
           tiers: {
@@ -2183,12 +2383,12 @@
           printBtn: "🖨️ طباعة / حفظ PDF",
           kicker: "🎓 حزمة WATERTECH الدراسية · مجانية 100% للطلاب والمهندسين",
           title: "دليل معادلات معالجة المياه وبنك 200 سؤال اختبار (4 مستويات)",
-          sub: "12 وحدة للمعادلات، و25 مسألة محلولة، وبنك 200 سؤال اختبار في 4 مستويات (أساسيات، تشغيل 1–4، تصميم FE/PE)، و60 بطاقة SRS أوفلاين و6 حاسبات — مجاناً 100%.",
+          sub: "10 فصول دراسية، و50 مسألة محلولة مع مولّد أرقام أوفلاين لا نهائي، وبنك 200 سؤال (4 مستويات)، و60 بطاقة SRS أوفلاين و6 حاسبات — مجاناً 100%.",
           stMods: "فصول المنهج", stProbs: "مسائل محلولة", stQuiz: "سؤال اختبار", stCalcs: "حاسبات",
-          tabs: ["🧭 خطة الدراسة و60 SRS", "📖 المنهج (10 فصول)", "🧠 25 مسألة محلولة", "🎯 تدريب الفصول والاختبار", "🧮 6 حاسبات أوفلاين"],
+          tabs: ["🧭 خطة الدراسة و60 SRS", "📖 المنهج (10 فصول)", "🧠 50 مسألة محلولة", "🎯 تدريب الفصول والاختبار", "🧮 6 حاسبات أوفلاين"],
           vipActive: "⭐ VIP Pro مفعّل",
           vipPreview: "🎓 دراسة وPDF مجاناً · ⚡ VIP Pro",
-          modFreeNote: "🎓 مجاني 100% للطلاب — المنهج الكامل في 10 فصول و25 مسألة محلولة وطباعة وحفظ PDF مفتوحة بالكامل.",
+          modFreeNote: "🎓 مجاني 100% للطلاب — المنهج الكامل في 10 فصول و50 مسألة محلولة بأرقام متجددة وطباعة PDF مفتوحة بالكامل.",
           modVipNote: "✅ جميع الـ 10 فصول وتصدير PDF مفتوحة بالكامل · حساب VIP Pro مفعّل.",
           modeChapters: "📚 التدريب حسب الفصول (10 فصول)",
           modeMock: "⏱️ اختبارات محاكاة شاملة ومؤقتة",
@@ -2217,7 +2417,7 @@
           lockKeyBtn: "🔑 إدخال مفتاح VIP",
           calcNote: "🎓 جميع الحاسبات الست تعمل دون اتصال 100% مجاناً للطلاب والمهندسين.",
           ctaTitle: "⚡ الحزمة الدراسية وPDF مجانية للأبد — هل تحتاج أدوات التصميم الاحترافية؟",
-          ctaDesc: "جميع الـ 12 وحدة و25 مسألة وبنك 200 سؤال و60 بطاقة SRS أوفلاين و6 حاسبات وPDF مجانية. فعّل VIP ($12 مدى الحياة) لـ 8 لوحات CAD PDF وAutoCAD .DXF وBOQ و200 سؤال AI يومياً.",
+          ctaDesc: "جميع الـ 10 فصول و50 مسألة متجددة وبنك 200 سؤال و60 بطاقة SRS أوفلاين و6 حاسبات وPDF مجانية. فعّل VIP ($12 مدى الحياة) لـ 8 لوحات CAD PDF وAutoCAD .DXF وBOQ و200 سؤال AI يومياً.",
           ctaBuy: "⚡ عرض مزايا VIP ←",
           ctaKey: "🔑 إدخال مفتاح VIP",
           probLbl: "المسألة:", trapLbl: "⚠️ الفخ الكلاسيكي:",
@@ -2263,13 +2463,13 @@
           mapBtn: "📄 Mapa 1 página",
           printBtn: "🖨️ Imprimir / PDF",
           kicker: "🎓 WATERTECH STUDY PACK · 100% GRATIS PARA ESTUDIANTES",
-          title: "Manual de Fórmulas, 25 Trampas y Banco de 200 Preguntas PTAR",
-          sub: "12 módulos de fórmulas, 25 problemas resueltos, banco de 200 preguntas en 4 niveles (Fundamentos, Operador 1–4, Diseño FE/PE), 60 tarjetas SRS offline y 6 calculadoras — 100% gratis.",
+          title: "Temario 10 Capítulos, 50 Problemas (Variantes Offline) y Banco 200P PTAR",
+          sub: "10 capítulos técnicos, 50 problemas resueltos con generador offline infinito de datos, banco de 200 preguntas (4 niveles), 60 tarjetas SRS y 6 calculadoras — 100% gratis.",
           stMods: "Capítulos", stProbs: "Problemas", stQuiz: "Preguntas", stCalcs: "Calculadoras",
-          tabs: ["🧭 Plan IA y 60 SRS", "📖 Temario 10 Capítulos", "🧠 25 Problemas", "🎯 Capítulos y Simulacro", "🧮 6 Calculadoras Offline"],
+          tabs: ["🧭 Plan IA y 60 SRS", "📖 Temario 10 Capítulos", "🧠 50 Problemas", "🎯 Capítulos y Simulacro", "🧮 6 Calculadoras Offline"],
           vipActive: "⭐ VIP Pro Activo",
           vipPreview: "🎓 Estudio y PDF Gratis · ⚡ VIP Pro",
-          modFreeNote: "🎓 100% Gratis — temario completo de 10 capítulos (Metcalf & Eddy 5e), 25 problemas e impresión PDF A4.",
+          modFreeNote: "🎓 100% Gratis — temario completo de 10 capítulos (Metcalf & Eddy 5e), 50 problemas con variantes offline e impresión PDF A4.",
           modVipNote: "✅ Todos los 10 capítulos y exportación PDF desbloqueados · VIP Pro Activo.",
           modeChapters: "📚 Practicar por Capítulo (10 Capítulos)",
           modeMock: "⏱️ Simulacros Mixtos Cronometrados",
@@ -2293,7 +2493,7 @@
           lockBtn: "⚡ Activar VIP ($12)", lockKeyBtn: "🔑 Ingresar clave VIP",
           calcNote: "🎓 Las 6/6 calculadoras funcionan 100% offline y son totalmente gratis para estudiantes e ingenieros.",
           ctaTitle: "⚡ Study Pack y PDF Gratis para Siempre — ¿Necesitas Diseño 3D CAD y BOQ?",
-          ctaDesc: "Los 12 módulos, 25 problemas, banco de 200P, 60 tarjetas SRS offline, 6 calculadoras y PDF son gratis. Activa VIP ($12) para 8 planos PDF + AutoCAD .DXF + BOQ y 200 preguntas IA/día.",
+          ctaDesc: "Los 10 capítulos, 50 problemas con variantes offline, banco de 200P, 60 tarjetas SRS, 6 calculadoras y PDF son gratis. Activa VIP ($12) para 8 planos PDF + AutoCAD .DXF + BOQ y 200 preguntas IA/día.",
           ctaBuy: "⚡ Ver VIP Pro →", ctaKey: "🔑 Clave VIP",
           probLbl: "Problema:", trapLbl: "⚠️ Trampa clásica:",
           tiers: {
@@ -2333,13 +2533,13 @@
           mapBtn: "📄 1枚公式マップ",
           printBtn: "🖨️ 印刷 / PDF保存",
           kicker: "🎓 WATERTECH STUDY PACK · 学生・技術者向け完全無料",
-          title: "水処理公式ハンドブック・25難問解説＆200問4段階模擬試験",
-          sub: "全12章の公式解説、25問のステップ解法、200問4段階模試バンク（基礎・運転1–4級・設計FE/PE）、60枚オフラインSRSカード、計算機6種を完全無料で提供。",
+          title: "全10章水処理テキスト・50問例題（数値変更ドリル付）＆200問模試",
+          sub: "全10章の公式解説、50問のステップ解法（オフライン無限数値ドリル付）、200問4段階模試バンク、60枚SRSカード、計算機6種を完全無料で提供。",
           stMods: "教科書章", stProbs: "解説問題", stQuiz: "模試問題", stCalcs: "計算機",
-          tabs: ["🧭 AI学習＆60枚SRS", "📖 全10章テキスト", "🧠 25の演習問題", "🎯 章別演習＆模擬試験", "🧮 オフライン計算6種"],
+          tabs: ["🧭 AI学習＆60枚SRS", "📖 全10章テキスト", "🧠 50の演習問題", "🎯 章別演習＆模擬試験", "🧮 オフライン計算6種"],
           vipActive: "⭐ VIP Pro 有効",
           vipPreview: "🎓 学習＆PDF無料 · ⚡ VIP Pro",
-          modFreeNote: "🎓 完全無料 — 全10章テキスト（Metcalf & Eddy 第5版準拠）・25問解説・A4 PDF出力を利用可能。",
+          modFreeNote: "🎓 完全無料 — 全10章テキスト（Metcalf & Eddy 第5版準拠）・50問解説（数値変更ドリル付）・A4 PDF出力を利用可能。",
           modVipNote: "✅ 全10章テキスト＆A4 PDF出力利用可能 · VIP Pro有効。",
           modeChapters: "📚 章別トレーニング（全10章）",
           modeMock: "⏱️ 総合模擬試験（タイマー付）",
@@ -2363,7 +2563,7 @@
           lockBtn: "⚡ VIPを解放 ($12)", lockKeyBtn: "🔑 VIPキー入力",
           calcNote: "🎓 オフライン計算機6種すべて完全無料 — 現場でもネット不要で即計算。",
           ctaTitle: "⚡ Study Pack・PDF出力は永久無料 — 実務設計・3D CAD図面が必要ですか？",
-          ctaDesc: "12章・25難問・200問4段階模試・60枚オフラインSRS・6計算機・PDF保存は学生完全無料。VIP ($12買切り) で8枚図面PDF・AutoCAD .DXF・概算見積・1日200回AIを解放。",
+          ctaDesc: "全10章・50問例題（数値変更ドリル付）・200問4段階模試・60枚オフラインSRS・6計算機・PDF保存は学生完全無料。VIP ($12買切り) で8枚図面PDF・AutoCAD .DXF・概算見積・1日200回AIを解放。",
           ctaBuy: "⚡ VIP特典を見る →", ctaKey: "🔑 VIPキー",
           probLbl: "問題:", trapLbl: "⚠️ 定番の落とし穴:",
           tiers: {
@@ -2403,13 +2603,13 @@
           mapBtn: "📄 1页公式图",
           printBtn: "🖨️ 打印 / 保存PDF",
           kicker: "🎓 WATERTECH 学习宝典 · 面向学生与工程师 100% 免费",
-          title: "污水处理公式手册、25道避坑题与 200 题 4 级模拟考场",
-          sub: "完整 12 章核心公式手册、25 道分步精解、200 题 4 级分层题库（基础、运行 1–4 级、工程设计 FE/PE）、60 张离线 SRS 闪卡与 6 款计算器 — 全部免费。",
+          title: "10章污水处理教材、50道例题（无限换数自测）与 200 题模拟考场",
+          sub: "完整 10 章系统教材、50 道分步精解（离线无限换数自测）、200 题 4 级分层题库、60 张离线 SRS 闪卡与 6 款计算器 — 全部免费。",
           stMods: "教材章节", stProbs: "例题精解", stQuiz: "题库习题", stCalcs: "计算器",
-          tabs: ["🧭 AI 路线与 60 闪卡", "📖 10章系统教材", "🧠 25道例题精解", "🎯 分章练习与模考", "🧮 6款离线计算器"],
+          tabs: ["🧭 AI 路线与 60 闪卡", "📖 10章系统教材", "🧠 50道例题精解", "🎯 分章练习与模考", "🧮 6款离线计算器"],
           vipActive: "⭐ VIP Pro 已激活",
           vipPreview: "🎓 免费学习与PDF · ⚡ VIP Pro",
-          modFreeNote: "🎓 100% 免费 — 10 章完整专业教材体系（对标 Metcalf & Eddy 第5版）、25 道精解及 A4 PDF 导出。",
+          modFreeNote: "🎓 100% 免费 — 10 章完整专业教材体系（对标 Metcalf & Eddy 第5版）、50 道精解（无限换数自测）及 A4 PDF 导出。",
           modVipNote: "✅ 10 章系统教材与 A4 PDF 导出已开放 · VIP Pro 已激活。",
           modeChapters: "📚 按章节系统练习（10章）",
           modeMock: "⏱️ 综合计时模拟考",
@@ -2433,7 +2633,7 @@
           lockBtn: "⚡ 解锁 VIP ($12 终身)", lockKeyBtn: "🔑 输入 VIP 密钥",
           calcNote: "🎓 全部 6/6 款离线工程计算器永久免费 — 手机离线现场秒算。",
           ctaTitle: "⚡ 学习宝典与 PDF 导出永久免费 — 需要专业 3D CAD 出图与概算？",
-          ctaDesc: "全部 12 章手册、25 道精解、200 题 4 级题库、60 张离线 SRS 闪卡、6 款计算器与 PDF 均面向学生免费开放。升级 VIP ($12 买断) 解锁 8 张成套 CAD PDF、7 图层 AutoCAD .DXF、总概算 BOQ 与每日 200 次 AI。",
+          ctaDesc: "全部 10 章教材、50 道例题（离线无限换数自测）、200 题 4 级题库、60 张离线 SRS 闪卡、6 款计算器与 PDF 均面向学生免费开放。升级 VIP ($12 买断) 解锁 8 张成套 CAD PDF、7 图层 AutoCAD .DXF、总概算 BOQ 与每日 200 次 AI。",
           ctaBuy: "⚡ 查看 VIP Pro →", ctaKey: "🔑 输入密钥",
           probLbl: "题目:", trapLbl: "⚠️ 常见陷阱:",
           tiers: {
@@ -2654,7 +2854,7 @@
         let h = esc(s);
         h = h.replace(/\b(NPSH)_(khả dụng|yêu cầu|available|required|a|r)\b/g, '$1<sub class="wt-sub">$2</sub>');
         h = h.replace(/\b(N)_(hữu cơ|hc)\b/g, '$1<sub class="wt-sub">$2</sub>');
-        h = h.replace(/\b(BOD|COD|TSS|VSS|MLSS|MLVSS|DO|VS|DS|SOR|CoC|P|Q|v|V|A|C|X|H|h|T|t|K|S|Z|Y|R|F|d|s|μ|η|γ|ρ|θ)_([A-Za-z0-9À-ỹ]+)\b/g, '$1<sub class="wt-sub">$2</sub>');
+        h = h.replace(/\b(BOD|COD|TSS|VSS|MLSS|MLVSS|DO|VS|DS|SOR|CoC|TDS|Alk|Dose|P|Q|v|V|A|C|X|H|h|T|t|K|S|Z|Y|R|F|L|M|I|W|G|E|B|D|J|N|U|d|s|μ|η|γ|ρ|θ)_([A-Za-z0-9À-ỹ]+)\b/g, '$1<sub class="wt-sub">$2</sub>');
         h = h.replace(/\^\(([^)]{1,14})\)/g, '<sup class="wt-sup">$1</sup>');
         h = h.replace(/\^([0-9]+(?:[.,][0-9]+)?)/g, '<sup class="wt-sup">$1</sup>');
         return h;
@@ -3066,7 +3266,7 @@
         });
       }
 
-      /* ── Render 25 Worked Textbook Problems Organized by Chapter (Tab 2) ── */
+      /* ── Render 50 Worked Textbook Problems (10 Chapters × 5) + Infinite Offline Variants (Tab 2) ── */
       function syncToggleAllBtn() {
         const list = document.getElementById("prob-list");
         const items = Array.from(list.querySelectorAll(":scope > details"));
@@ -3090,8 +3290,41 @@
         if (e.target.matches("details.prob-item")) syncToggleAllBtn();
       }, { capture: true });
 
+      const PROB_LVL_LABELS = {
+        vi: { all: "🌐 Tất cả bậc", core: "🎓 Cơ bản", ops: "🔧 Vận hành", design: "📐 Thiết kế", prog: (m, t) => `🎲 Đã tự giải biến thể: ${m}/${t} dạng` },
+        en: { all: "🌐 All Levels", core: "🎓 Core", ops: "🔧 Operations", design: "📐 Design", prog: (m, t) => `🎲 Self-Solved Variants: ${m}/${t}` },
+        es: { all: "🌐 Todos", core: "🎓 Base", ops: "🔧 Operación", design: "📐 Diseño", prog: (m, t) => `🎲 Resueltos: ${m}/${t}` },
+        ja: { all: "🌐 全レベル", core: "🎓 基礎", ops: "🔧 運転", design: "📐 設計", prog: (m, t) => `🎲 自力演習済: ${m}/${t}` },
+        zh: { all: "🌐 全部难度", core: "🎓 基础", ops: "🔧 运行", design: "📐 设计", prog: (m, t) => `🎲 已自测变式：${m}/${t}` },
+        ar: { all: "🌐 الكل", core: "🎓 أساسي", ops: "🔧 تشغيل", design: "📐 تصميم", prog: (m, t) => `🎲 تم حلها: ${m}/${t}` },
+      };
+
+      function updateProbVariantBadges(probId) {
+        const ve = window.WaterTechVariantEngine;
+        if (!ve) return;
+        const lvMap = PROB_LVL_LABELS[lang] || PROB_LVL_LABELS.en;
+        const progEl = document.getElementById("prob-var-progress");
+        if (progEl) progEl.textContent = lvMap.prog(ve.getTotalSolvedProblems(), DATA.problems.length);
+        if (probId) {
+          const el = document.querySelector(`[data-prob-solved="${probId}"]`);
+          const cnt = ve.getSolvedCount(probId);
+          if (el && cnt > 0) {
+            el.style.display = "inline-block";
+            el.textContent = ve.getUi(lang).solvedTag(cnt);
+          }
+        }
+      }
+
+      window.addEventListener("watertech:variant-solved", (e) => {
+        updateProbVariantBadges(e && e.detail ? e.detail.id : "");
+      });
+
       function renderProblems() {
         const s = STR[lang] || STR.en;
+        const lvMap = PROB_LVL_LABELS[lang] || PROB_LVL_LABELS.en;
+        const ve = window.WaterTechVariantEngine;
+        const veUi = ve ? ve.getUi(lang) : null;
+
         renderChapterFilters(
           document.getElementById("prob-filters"),
           probFilter,
@@ -3101,14 +3334,36 @@
           },
           (chId) => DATA.problems.filter((p) => p.ch === chId).length
         );
+
+        const chPool = DATA.problems.filter((p) => probFilter === "all" || p.ch === probFilter);
+        const lvHost = document.getElementById("prob-level-filters");
+        if (lvHost) {
+          lvHost.innerHTML = "";
+          ["all", "core", "ops", "design"].forEach((lv) => {
+            const cnt = lv === "all" ? chPool.length : chPool.filter((p) => (p.level || "core") === lv).length;
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "pill" + (probLevelFilter === lv ? " active" : "");
+            b.textContent = `${lvMap[lv]} (${cnt})`;
+            b.addEventListener("click", () => {
+              probLevelFilter = lv;
+              renderProblems();
+            });
+            lvHost.appendChild(b);
+          });
+        }
+        updateProbVariantBadges();
+
         const list = document.getElementById("prob-list");
         list.innerHTML = "";
-        const chOrder = {};
-        getChapters().forEach((c, i) => { chOrder[c.id] = i; });
-        const sortedProbs = DATA.problems
-          .filter((p) => probFilter === "all" || p.ch === probFilter)
+        const codeKey = (p) => {
+          const parts = String(p.code || "99.9").split(".");
+          return (parseInt(parts[0], 10) || 99) * 100 + (parseInt(parts[1], 10) || 0);
+        };
+        const sortedProbs = chPool
+          .filter((p) => probLevelFilter === "all" || (p.level || "core") === probLevelFilter)
           .slice()
-          .sort((a, b) => (chOrder[a.ch] ?? 99) - (chOrder[b.ch] ?? 99));
+          .sort((a, b) => codeKey(a) - codeKey(b));
 
         sortedProbs.forEach((p, idx) => {
           const loc = getLoc("problems", p);
@@ -3125,6 +3380,10 @@
           const vt = window.WaterTechStudyVisualTutor;
           const vtUi = vt ? vt.getUi(lang) : null;
           const probLabFile = ch && Array.isArray(ch.labs) && ch.labs[0] ? ch.labs[0].file : "";
+          const hasVar = Boolean(ve && ve.hasGenerator(p.id));
+          const solvedCnt = ve ? ve.getSolvedCount(p.id) : 0;
+          const lvl = p.level || "core";
+          const lvlLbl = (lvMap[lvl] || lvl).replace(/^[^\s]+\s*/, "");
           const stepsHtml = hasFullSolution ? loc.steps.map((st) => `<li>${fmtMath(st)}</li>`).join("") : "";
           const innerContent = hasFullSolution
             ? `
@@ -3137,19 +3396,39 @@
               </div>
               <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
                 <div class="prob-ans">${esc(s.ansLbl)} ${fmtMath(loc.ans)}</div>
-                <button type="button" class="btn btn-ok no-print" style="padding:6px 11px;font-size:12px;" data-prob-tutor="1">${esc(vtUi ? vtUi.tutorBtn : "🧑‍🏫 AI Tutor")}</button>
+                <div style="display:inline-flex;gap:7px;flex-wrap:wrap;" class="no-print">
+                  ${hasVar ? `<button type="button" class="btn btn-var" style="padding:6px 11px;font-size:12px;" data-prob-var="1">${esc(veUi ? veUi.btn : "🎲 New Numbers")}</button>` : ""}
+                  <button type="button" class="btn btn-ok" style="padding:6px 11px;font-size:12px;" data-prob-tutor="1">${esc(vtUi ? vtUi.tutorBtn : "🧑‍🏫 AI Tutor")}</button>
+                </div>
               </div>
+              <div class="no-print" data-prob-var-slot="1" style="display:none;"></div>
               <div class="no-print" data-prob-tutor-slot="1" style="display:none;"></div>
             `
             : `<p><strong>${esc(probLbl)}</strong> ${fmtMath(loc.q)}</p>`;
 
+          const cleanTitle = String(loc.title || "").replace(/^P\d{2}\s*[·•:\-–—]\s*/, "");
           det.innerHTML = `
             <summary>
-              <span class="prob-sum-text">${fmtMath(loc.title)}</span>
-              ${ch ? `<span class="ch-badge">${esc(chLoc.short)}</span>` : `<span class="badge badge-free">${s.freeTag}</span>`}
+              <span class="prob-sum-text">${p.code ? `<span class="prob-code-tag">${esc(p.code)}</span>` : ""}${fmtMath(cleanTitle)}</span>
+              <span class="prob-sum-right">
+                <span class="prob-solved-badge" data-prob-solved="${esc(p.id)}" style="${solvedCnt > 0 ? "" : "display:none;"}">${solvedCnt > 0 && veUi ? esc(veUi.solvedTag(solvedCnt)) : ""}</span>
+                <span class="lvl-badge ${esc(lvl)}">${esc(lvlLbl)}</span>
+                ${ch ? `<span class="ch-badge">${esc(chLoc.short)}</span>` : `<span class="badge badge-free">${s.freeTag}</span>`}
+              </span>
             </summary>
             <div class="prob-body">${innerContent}</div>
           `;
+          const pVarBtn = det.querySelector("[data-prob-var]");
+          const pVarSlot = det.querySelector("[data-prob-var-slot]");
+          if (pVarBtn && pVarSlot && ve) {
+            pVarBtn.addEventListener("click", () => {
+              const openNow = pVarSlot.style.display === "none";
+              pVarSlot.style.display = openNow ? "block" : "none";
+              if (openNow) {
+                ve.mount(pVarSlot, p.id, lang);
+              }
+            });
+          }
           const pTutBtn = det.querySelector("[data-prob-tutor]");
           const pTutSlot = det.querySelector("[data-prob-tutor-slot]");
           if (pTutBtn && pTutSlot && vt) {
@@ -3163,7 +3442,7 @@
                   lang,
                   chapterId: p.ch || "",
                   chapterTitle: chLoc.title || chLoc.short || "",
-                  title: loc.title,
+                  title: cleanTitle,
                   question: loc.q,
                   trap: loc.trap,
                   answer: loc.ans,

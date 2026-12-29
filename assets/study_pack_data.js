@@ -281,7 +281,7 @@ window.WT_STUDY_PACK_DATA = {
       "free": true,
       "cat": "loading",
       "en": {
-        "title": "P01 · Davidson Pie (8.34): Converting gpm Flow to Daily BOD Load",
+        "title": "Davidson Pie (8.34): Converting gpm Flow to Daily BOD Load",
         "q": "A plant receives 1,250 gpm of raw sewage with an average BOD₅ of 240 mg/L. What is the daily BOD₅ loading in lbs/day?",
         "trap": "Plugging 1,250 gpm straight into 8.34 without converting to MGD first.",
         "steps": [
@@ -292,7 +292,7 @@ window.WT_STUDY_PACK_DATA = {
         "ans": "3,603 lbs/day"
       },
       "vi": {
-        "title": "P01 · Tải lượng BOD₅ ngày khi lưu lượng cho theo m³/h (Bẫy đổi đơn vị)",
+        "title": "Tải lượng BOD₅ ngày khi lưu lượng cho theo m³/h (Bẫy đổi đơn vị)",
         "q": "Một trạm tiếp nhận lưu lượng trung bình 62,5 m³/h với BOD₅ đầu vào 240 mg/L. Tải lượng BOD₅ mỗi ngày là bao nhiêu kg/ngày?",
         "trap": "Lấy thẳng 62,5 × 240 / 1.000 mà quên nhân 24 giờ/ngày (sai hụt 24 lần!).",
         "steps": [
@@ -302,360 +302,16 @@ window.WT_STUDY_PACK_DATA = {
         ],
         "ans": "360 kg BOD₅/ngày"
       },
-      "ch": "ch01"
-    },
-    {
-      "id": "P02",
-      "free": true,
-      "cat": "biology",
-      "en": {
-        "title": "P02 · The 7.14 Alkalinity Crash & Baking Soda (NaHCO₃) Dose",
-        "q": "A 1,000 m³/d aerobic plant nitrifies 35 mg/L of NH₄⁺-N (no anoxic zone). Influent alkalinity is 180 mg/L as CaCO₃. To maintain 80 mg/L residual alkalinity, how many kg/day of NaHCO₃ (1.68 mg NaHCO₃ per mg CaCO₃) must be dosed?",
-        "trap": "Forgetting to include the 80 mg/L safety buffer (only dosing to zero alkalinity still crashes pH!).",
-        "steps": [
-          "Alkalinity consumed = 35 mg/L × 7.14 = 249.9 mg/L as CaCO₃.",
-          "Total alkalinity needed = 249.9 + 80 (residual buffer) = 329.9 mg/L as CaCO₃.",
-          "Deficit = 329.9 − 180 = 149.9 mg/L as CaCO₃.",
-          "NaHCO₃ dose = 149.9 × 1.68 = 251.8 mg/L → Mass = (1,000 × 251.8) / 1,000 = 251.8 kg/day."
-        ],
-        "ans": "252 kg NaHCO₃/day"
-      },
-      "vi": {
-        "title": "P02 · Bẫy tụt pH do Nitrat hóa (Quy tắc 7,14) & Tính lượng NaHCO₃ bù kiềm",
-        "q": "Trạm hiếu khí 1.000 m³/ngày (chưa có ngăn Anoxic) nitrat hóa 35 mg/L NH₄⁺-N. Độ kiềm đầu vào là 180 mg CaCO₃/L. Để giữ độ kiềm dư an toàn 80 mg/L, cần châm bao nhiêu kg NaHCO₃/ngày (biết cần 1,68 mg NaHCO₃ cho 1 mg CaCO₃)?",
-        "trap": "Quên cộng 80 mg/L độ kiềm dư an toàn (chỉ bù về 0 mg/L thì pH vẫn sập dưới 6,0!).",
-        "steps": [
-          "Kiềm tiêu thụ cho Nitrat hóa = 35 × 7,14 = 249,9 mg CaCO₃/L.",
-          "Tổng kiềm cần có = 249,9 + 80 (kiềm dư an toàn) = 329,9 mg CaCO₃/L.",
-          "Kiềm thiếu hụt = 329,9 − 180 = 149,9 mg CaCO₃/L.",
-          "Liều NaHCO₃ = 149,9 × 1,68 = 251,8 mg/L ⇒ Khối lượng = (1.000 × 251,8) / 1.000 = 251,8 kg/ngày."
-        ],
-        "ans": "252 kg NaHCO₃/ngày"
-      },
-      "ch": "ch05"
-    },
-    {
-      "id": "P03",
-      "free": true,
-      "cat": "chemical",
-      "en": {
-        "title": "P03 · 12.5% Liquid Sodium Hypochlorite (NaOCl) Bleach Purity Trap",
-        "q": "You must dose 4.0 mg/L of pure chlorine into a 3.0 MGD effluent stream using 12.5% commercial liquid NaOCl (specific gravity = 1.20, ~1.25 lbs available Cl₂ per gallon). How many gallons/day of bleach are required?",
-        "trap": "Dividing pure lbs/day by 8.34 instead of multiplying by SG 1.20 × 0.125 (1.25 lbs Cl₂/gal).",
-        "steps": [
-          "Pure Cl₂ required = 3.0 MGD × 4.0 mg/L × 8.34 = 100.08 lbs/day.",
-          "Available Cl₂ per gallon of 12.5% NaOCl = 8.34 × 1.20 × 0.125 = 1.251 lbs Cl₂/gal.",
-          "Bleach volume = 100.08 / 1.251 = 80.0 gallons/day."
-        ],
-        "ans": "80.0 gal/day of 12.5% NaOCl"
-      },
-      "vi": {
-        "title": "P03 · Bẫy độ tinh khiết Clo bột 65% Ca(OCl)₂ & Bơm định lượng 30' ON / 30' OFF",
-        "q": "Trạm 500 m³/ngày cần châm 5 mg/L Clo tinh khiết bằng bột Ca(OCl)₂ 65% pha thành dung dịch 2% (20 g bột/L). Tủ điện cài bơm định lượng chạy 30 phút ON / 30 phút OFF (tổng 12 giờ/ngày). Cần chọn lưu lượng bơm định lượng tối thiểu bao nhiêu L/h?",
-        "trap": "Mắc cùng lúc 2 bẫy: (1) Quên chia 0,65 độ tinh khiết; (2) Chia 24 giờ thay vì 12 giờ bơm chạy thực tế!",
-        "steps": [
-          "Clo tinh khiết = (500 × 5) / 1.000 = 2,5 kg Cl₂/ngày.",
-          "Bột Ca(OCl)₂ 65% thương mại = 2,5 / 0,65 = 3,846 kg bột/ngày (= 3.846 g/ngày).",
-          "Thể tích dung dịch 2% (20 g/L) = 3.846 / 20 = 192,3 L/ngày.",
-          "Lưu lượng bơm thực tế (chạy 12 h/ngày) = 192,3 / 12 = 16,03 L/h (chọn bơm ≥ 20 L/h để có dự phòng)."
-        ],
-        "ans": "16,0 L/h (chọn bơm ≥ 20 L/h)"
-      },
-      "ch": "ch08"
-    },
-    {
-      "id": "P04",
-      "free": true,
-      "cat": "sludge",
-      "en": {
-        "title": "P04 · The 99% → 80% Moisture Dewatering Volume Cut (20× Rule)",
-        "q": "A plant generates 40 m³/day of waste activated sludge at 1.0% dry solids (99% moisture). A screw press dewaters it to 20% dry solids (80% moisture). What is the final wet cake volume (m³/day)?",
-        "trap": "Thinking 99% → 80% is only a 19% volume reduction! Moisture % is deceptive; solids % doubled 20×.",
-        "steps": [
-          "Conservation of dry solids: V₁ × DS₁ = V₂ × DS₂.",
-          "40 m³/d × 1% = V₂ × 20% ⇒ V₂ = 40 / 20 = 2.0 m³/day.",
-          "Volume reduction = (40 − 2) / 40 = 95% (20× smaller haul volume!)."
-        ],
-        "ans": "2.0 m³/day (95% volume cut)"
-      },
-      "vi": {
-        "title": "P04 · Quy tắc giảm 20 lần thể tích khi ép bùn từ ẩm 99% xuống 80%",
-        "q": "Trạm phát sinh 40 m³/ngày bùn dư nồng độ 1% chất khô (độ ẩm 99%). Sau khi ép qua máy ép bùn trục vít đạt bánh bùn 20% chất khô (độ ẩm 80%), thể tích bùn ướt phải đem đi xử lý còn bao nhiêu m³/ngày?",
-        "trap": "Ảo giác phổ biến: thấy ẩm giảm từ 99% → 80% nên tưởng chỉ giảm 19% thể tích!",
-        "steps": [
-          "Bảo toàn khối lượng chất khô: V₁ × DS₁% = V₂ × DS₂%.",
-          "40 × 1% = V₂ × 20% ⇒ V₂ = 40 / 20 = 2,0 m³/ngày.",
-          "Tỷ lệ cắt giảm thể tích vận chuyển = (40 − 2) / 40 = 95% (nhỏ đi đúng 20 lần!)."
-        ],
-        "ans": "2,0 m³/ngày (giảm 95% thể tích)"
-      },
-      "ch": "ch06"
-    },
-    {
-      "id": "P05",
-      "free": true,
-      "cat": "hydraulics",
-      "en": {
-        "title": "P05 · Circular Clarifier SOR & Weir Overflow Rate (0.785 D² Trap)",
-        "q": "A circular secondary clarifier has a diameter of 20 m and receives Q = 6,280 m³/d. Compute Surface Overflow Rate (SOR) and Weir Overflow Rate (WOR) assuming a full peripheral weir.",
-        "trap": "Using radius (10 m) in 0.785 × D² or dividing by area instead of circumference (πD) for WOR.",
-        "steps": [
-          "Area A = 0.7854 × 20² = 314.16 m².",
-          "SOR = Q / A = 6,280 / 314.16 = 20.0 m³/m²·d (0.83 m/h — within 16–28 m³/m²·d).",
-          "Weir length L = π × D = 3.1416 × 20 = 62.83 m.",
-          "WOR = Q / L = 6,280 / 62.83 = 100.0 m³/m·d (safe, well below 185 m³/m·d)."
-        ],
-        "ans": "SOR = 20.0 m³/m²·d · WOR = 100.0 m³/m·d"
-      },
-      "vi": {
-        "title": "P05 · Bể lắng tròn thứ cấp: Tải bề mặt SOR & Tải máng tràn WOR (Bẫy 0,785 D²)",
-        "q": "Bể lắng thứ cấp hình tròn đường kính D = 20 m tiếp nhận lưu lượng Q = 6.280 m³/ngày, máng tràn vòng quanh chu vi bể. Tính tải bề mặt SOR và tải máng tràn WOR.",
-        "trap": "Thay bán kính 10 m vào 0,785 × D² khiến SOR sai tăng vọt 4 lần!",
-        "steps": [
-          "Diện tích mặt bể: A = 0,7854 × 20² = 314,16 m².",
-          "Tải bề mặt SOR = 6.280 / 314,16 = 20,0 m³/m²·ngày (= 0,83 m/h — đạt chuẩn 16–28 m³/m²·ngày).",
-          "Chiều dài máng tràn chu vi: L = π × 20 = 62,83 m.",
-          "Tải máng tràn WOR = 6.280 / 62,83 = 100,0 m³/m·ngày (an toàn, thấp hơn trần 185 m³/m·ngày)."
-        ],
-        "ans": "SOR = 20,0 m³/m²·ngày · WOR = 100,0 m³/m·ngày"
-      },
-      "ch": "ch04"
-    },
-    {
-      "id": "P06",
-      "free": true,
-      "cat": "biology",
-      "en": {
-        "title": "P06 · F/M Ratio Calculation (MLVSS vs. MLSS Trap)",
-        "q": "An aeration basin (V = 1,200 m³) operates at MLSS = 3,500 mg/L (75% volatile fraction). Influent is Q = 3,000 m³/d with BOD₅ = 280 mg/L. Calculate F/M (kg BOD / kg MLVSS·d).",
-        "trap": "Using MLSS instead of MLVSS when the question asks for kg BOD / kg MLVSS·d.",
-        "steps": [
-          "Food (F) = (3,000 × 280) / 1,000 = 840 kg BOD₅/d.",
-          "MLVSS = 3,500 × 0.75 = 2,625 mg/L = 2.625 kg/m³.",
-          "Microorganisms (M) = 1,200 m³ × 2.625 kg/m³ = 3,150 kg MLVSS.",
-          "F/M = 840 / 3,150 = 0.267 d⁻¹ (ideal conventional range 0.20–0.40)."
-        ],
-        "ans": "F/M = 0.27 kg BOD / kg MLVSS·d"
-      },
-      "vi": {
-        "title": "P06 · Tính tỷ số F/M (Bẫy nhầm MLSS và MLVSS)",
-        "q": "Bể Aerotank thể tích V = 1.200 m³ vận hành ở MLSS = 3.500 mg/L (tỷ lệ hữu cơ bay hơi MLVSS/MLSS = 0,75). Lưu lượng Q = 3.000 m³/ngày, BOD₅ = 280 mg/L. Tính tỷ số F/M theo MLVSS.",
-        "trap": "Lấy thẳng MLSS = 3.500 mg/L thay vì nhân 0,75 để ra sinh khối hoạt tính MLVSS.",
-        "steps": [
-          "Tổng tải chất hữu cơ F = (3.000 × 280) / 1.000 = 840 kg BOD₅/ngày.",
-          "MLVSS = 3.500 × 0,75 = 2.625 mg/L = 2,625 kg/m³.",
-          "Tổng sinh khối M = 1.200 × 2,625 = 3.150 kg MLVSS.",
-          "F/M = 840 / 3.150 = 0,267 ngày⁻¹ (nằm gọn trong vùng tối ưu 0,20–0,40)."
-        ],
-        "ans": "F/M = 0,27 kg BOD / kg MLVSS·ngày"
-      },
-      "ch": "ch04"
-    },
-    {
-      "id": "P07",
-      "free": true,
-      "cat": "biology",
-      "en": {
-        "title": "P07 · Sludge Age (SRT / MCRT) Including Effluent TSS Loss",
-        "q": "Aeration volume = 1,000 m³, MLSS = 3,000 mg/L. Waste sludge Q_was = 25 m³/d at X_was = 8,000 mg/L. Effluent Q_eff = 2,500 m³/d carries TSS_eff = 20 mg/L. Calculate true SRT (days).",
-        "trap": "Omitting the effluent TSS solids leaving over the weir (2,500 × 20 / 1,000 = 50 kg/d) — overestimates SRT by 25%!",
-        "steps": [
-          "Total solids inventory in aeration = (1,000 × 3,000) / 1,000 = 3,000 kg.",
-          "Intentional WAS wasted = (25 × 8,000) / 1,000 = 200 kg/d.",
-          "Unintentional effluent solids loss = (2,500 × 20) / 1,000 = 50 kg/d.",
-          "True SRT = 3,000 / (200 + 50) = 12.0 days."
-        ],
-        "ans": "12.0 days (without effluent TSS it falsely reads 15.0 d!)"
-      },
-      "vi": {
-        "title": "P07 · Tính Tuổi Bùn SRT (MCRT) — Bẫy bỏ sót TSS thất thoát đầu ra",
-        "q": "Bể hiếu khí V = 1.000 m³, MLSS = 3.000 mg/L. Xả bùn dư Q_xả = 25 m³/ngày có nồng độ X_xả = 8.000 mg/L. Nước sau lắng Q_ra = 2.500 m³/ngày mang theo TSS = 20 mg/L. Tính tuổi bùn SRT thực tế.",
-        "trap": "Bỏ quên lượng bùn trôi theo nước đầu ra (50 kg/ngày) khiến tuổi bùn bị thổi phồng từ 12 lên 15 ngày!",
-        "steps": [
-          "Tổng lượng bùn trong bể hiếu khí = (1.000 × 3.000) / 1.000 = 3.000 kg.",
-          "Bùn xả chủ động WAS = (25 × 8.000) / 1.000 = 200 kg/ngày.",
-          "Bùn thất thoát qua máng tràn = (2.500 × 20) / 1.000 = 50 kg/ngày.",
-          "Tuổi bùn SRT thực tế = 3.000 / (200 + 50) = 12,0 ngày."
-        ],
-        "ans": "12,0 ngày"
-      },
-      "ch": "ch04"
-    },
-    {
-      "id": "P08",
-      "free": true,
-      "cat": "biology",
-      "en": {
-        "title": "P08 · SVI 30-Minute Settleometer & Bulking Diagnosis",
-        "q": "A 1,000 mL graduated cylinder shows 630 mL of settled sludge after 30 minutes (SV30). The mixed liquor MLSS is 3,000 mg/L. Compute SVI and diagnose settling status.",
-        "trap": "Forgetting the × 1,000 unit factor (dividing 630 by 3,000 gives 0.21 instead of 210 mL/g).",
-        "steps": [
-          "SVI = (SV30 mL/L × 1,000 mg/g) / MLSS (mg/L).",
-          "SVI = (630 × 1,000) / 3,000 = 210 mL/g.",
-          "Since SVI > 150 mL/g (and > 200), the plant is experiencing severe filamentous bulking — inspect DO, F/M, and nutrient ratio."
-        ],
-        "ans": "SVI = 210 mL/g (Severe Filamentous Bulking)"
-      },
-      "vi": {
-        "title": "P08 · Chỉ số Thể tích Bùn SVI (Thí nghiệm SV30) & Chẩn đoán Bulking",
-        "q": "Đong 1.000 mL hỗn hợp bùn trong ống đong, sau 30 phút lớp bùn lắng chiếm 630 mL (SV30 = 630 mL/L). Nồng độ MLSS = 3.000 mg/L. Tính SVI và đánh giá tình trạng bùn.",
-        "trap": "Quên nhân 1.000 khi đổi đơn vị mg sang g (tính ra 0,21 thay vì 210 mL/g).",
-        "steps": [
-          "SVI (mL/g) = (SV30 × 1.000) / MLSS = (630 × 1.000) / 3.000 = 210 mL/g.",
-          "Ngưỡng khỏe là 80–150 mL/g. Với SVI = 210 mL/g (> 200), bùn đang bị phồng sợi (filamentous bulking) nặng, nguy cơ trôi bùn qua máng tràn cao."
-        ],
-        "ans": "SVI = 210 mL/g (Bùn bị Bulking nặng)"
-      },
-      "ch": "ch04"
-    },
-    {
-      "id": "P09",
-      "free": true,
-      "cat": "sludge",
-      "en": {
-        "title": "P09 · Anaerobic Digester Van Kleeck Volatile Solids Reduction (VSR)",
-        "q": "Raw sludge fed to an anaerobic digester has 70% volatile solids (VS_in = 0.70). Digested sludge exits at 50% volatile solids (VS_out = 0.50). What is the true % VSR?",
-        "trap": "Computing (70 − 50) / 70 = 28.6%! That is WRONG because fixed solids stay constant while total solids shrink.",
-        "steps": [
-          "Van Kleeck formula: VSR (%) = [(VS_in − VS_out) / (VS_in − VS_in × VS_out)] × 100.",
-          "Numerator = 0.70 − 0.50 = 0.20.",
-          "Denominator = 0.70 − (0.70 × 0.50) = 0.70 − 0.35 = 0.35.",
-          "VSR = (0.20 / 0.35) × 100 = 57.1% (meets EPA 503 ≥ 38% Vector Attraction Reduction!)."
-        ],
-        "ans": "57.1% VSR"
-      },
-      "vi": {
-        "title": "P09 · Hiệu suất phân hủy chất rắn bay hơi bể phân hủy kỵ khí (Van Kleeck)",
-        "q": "Bùn tươi nạp vào bể phân hủy kỵ khí có tỷ lệ chất rắn bay hơi VS_vào = 70% (0,70). Bùn sau phân hủy còn VS_ra = 50% (0,50). Hiệu suất phân hủy VSR thực tế là bao nhiêu %?",
-        "trap": "Lấy (70 − 50) / 70 = 28,6% là SAI hoàn toàn, vì tổng khối lượng chất rắn đã giảm theo phần VS bị phân hủy thành khí!",
-        "steps": [
-          "Công thức Van Kleeck: VSR (%) = [(VS_vào − VS_ra) / (VS_vào − VS_vào × VS_ra)] × 100.",
-          "Tử số = 0,70 − 0,50 = 0,20.",
-          "Mẫu số = 0,70 − (0,70 × 0,50) = 0,35.",
-          "VSR = (0,20 / 0,35) × 100 = 57,1% (đạt chuẩn ổn định bùn ≥ 38%)."
-        ],
-        "ans": "57,1% VSR"
-      },
-      "ch": "ch06"
-    },
-    {
-      "id": "P10",
-      "free": true,
-      "cat": "hydraulics",
-      "en": {
-        "title": "P10 · Centrifugal Blower VFD Speed Cut (Affinity Cube Law)",
-        "q": "A centrifugal aeration blower draws 100 kW at 100% speed (60 Hz). During night-time low load, a VFD reduces speed to 80% (48 Hz) on a friction-dominated header. Estimate new power draw (kW).",
-        "trap": "Assuming 80% speed uses 80 kW (linear) instead of cubing 0.80³!",
-        "steps": [
-          "Affinity Power Law: P₂ = P₁ × (N₂ / N₁)³.",
-          "P₂ = 100 kW × (0.80)³ = 100 × 0.512 = 51.2 kW.",
-          "Energy saved = 48.8 kW (~48.8% reduction from just a 20% speed trim!)."
-        ],
-        "ans": "51.2 kW (saves 48.8 kW)"
-      },
-      "vi": {
-        "title": "P10 · Tiết kiệm điện máy thổi khí ly tâm chạy biến tần VFD (Định luật P ∝ N³)",
-        "q": "Máy thổi khí ly tâm tiêu thụ 100 kW ở tốc độ định mức 100% (50 Hz). Ban đêm tải giảm, biến tần VFD hạ tốc độ xuống còn 80% (40 Hz). Ước tính công suất tiêu thụ mới (giả sử trở lực đường ống chiếm ưu thế).",
-        "trap": "Nghĩ tuyến tính rằng hạ 20% tốc độ thì chỉ giảm 20% điện (còn 80 kW)!",
-        "steps": [
-          "Định luật đồng dạng công suất: P₂ = P₁ × (N₂ / N₁)³.",
-          "P₂ = 100 × (0,80)³ = 100 × 0,512 = 51,2 kW.",
-          "Tiết kiệm tới 48,8 kW (gần một nửa tiền điện!) chỉ bằng giảm 20% tần số."
-        ],
-        "ans": "51,2 kW (tiết kiệm 48,8%)"
-      },
-      "ch": "ch09"
-    },
-    {
-      "id": "P11",
-      "free": true,
-      "cat": "reuse",
-      "en": {
-        "title": "P11 · Cooling Tower Silica Ceiling (SiO₂ ≤ 150 mg/L) & Blowdown Rate",
-        "q": "A data center cooling tower evaporates 100 m³/d. Reclaimed makeup water has SiO₂ = 30 mg/L. What is the maximum safe Cycles of Concentration (CoC) to stay ≤ 150 mg/L basin SiO₂, and the required blowdown rate (m³/d)?",
-        "trap": "Dividing Evaporation by CoC instead of (CoC − 1) when computing Blowdown!",
-        "steps": [
-          "Max safe CoC = 150 / 30 = 5.0 cycles.",
-          "Blowdown B = E / (CoC − 1) = 100 / (5 − 1) = 25.0 m³/d.",
-          "Total Makeup M = E + B = 100 + 25 = 125 m³/d (check: M/B = 125/25 = 5.0 ✓)."
-        ],
-        "ans": "CoC_max = 5.0 · Blowdown = 25.0 m³/d"
-      },
-      "vi": {
-        "title": "P11 · Tháp giải nhiệt Data Center: Trần Silica 150 mg/L & Lưu lượng xả đáy",
-        "q": "Tháp giải nhiệt bay hơi 100 m³/ngày. Nước bù tái sử dụng có SiO₂ = 30 mg/L. Để giữ Silica trong bể tháp không vượt trần 150 mg/L, chu kỳ cô đặc CoC tối đa và lưu lượng xả đáy (Blowdown) là bao nhiêu?",
-        "trap": "Chia lượng bay hơi cho CoC thay vì (CoC − 1) khi tính xả đáy!",
-        "steps": [
-          "Chu kỳ cô đặc tối đa: CoC_max = 150 / 30 = 5,0 lần.",
-          "Lưu lượng xả đáy: B = E / (CoC − 1) = 100 / (5 − 1) = 25,0 m³/ngày.",
-          "Tổng nước bù cần cấp: M = E + B = 125 m³/ngày (kiểm tra M/B = 125/25 = 5,0 ✓)."
-        ],
-        "ans": "CoC_max = 5,0 · Xả đáy = 25,0 m³/ngày"
-      },
-      "ch": "ch07"
-    },
-    {
-      "id": "P12",
-      "free": true,
-      "cat": "standards",
-      "en": {
-        "title": "P12 · Underground Concrete Tank Empty-State Buoyancy Safety Factor",
-        "q": "A buried concrete tank has external footprint 10 m × 5 m and sits 4.0 m below groundwater level. Total empty dead weight of concrete + roof slab is 215 metric tons (2,109 kN). Does it pass FS ≥ 1.20?",
-        "trap": "Checking buoyancy when the tank is full of wastewater instead of drained empty for inspection!",
-        "steps": [
-          "Displaced groundwater volume V = 10 × 5 × 4.0 = 200 m³.",
-          "Uplift force F_b = 200 m³ × 1.0 ton/m³ = 200 metric tons (1,962 kN).",
-          "Factor of Safety FS = 215 / 200 = 1.075 < 1.20 → FAILS! Needs tension piles, extended toe slab, or hydrostatic relief valves."
-        ],
-        "ans": "FS = 1.075 (< 1.20 → FAILS anti-flotation!)"
-      },
-      "vi": {
-        "title": "P12 · Kiểm toán Chống Đẩy Nổi Bể Ngầm BTCT Khi Hút Cạn Bảo Trì",
-        "q": "Bể ngầm BTCT kích thước phủ bì 10 m × 5 m nằm ngập 4,0 m dưới mực nước ngầm mùa mưa. Tổng trọng lượng bản thân bê tông khi bể RỖNG là 215 tấn. Bể có đạt hệ số an toàn chống đẩy nổi FS ≥ 1,20 không?",
-        "trap": "Quên kiểm tra trạng thái bể RỖNG lúc hút cạn sửa đĩa phân phối khí, chỉ kiểm tra lúc bể đầy nước!",
-        "steps": [
-          "Thể tích choán nước ngầm: V = 10 × 5 × 4,0 = 200 m³.",
-          "Lực đẩy nổi Ác-si-mét: F_nổi = 200 m³ × 1,0 tấn/m³ = 200 tấn.",
-          "Hệ số an toàn FS = 215 / 200 = 1,075 < 1,20 ⇒ KHÔNG ĐẠT! Cần mở rộng gờ đáy lấy đất đè, đóng cọc chống nhổ hoặc lắp van giảm áp đáy."
-        ],
-        "ans": "FS = 1,075 (< 1,20 → KHÔNG ĐẠT!)"
-      },
-      "ch": "ch10"
-    },
-    {
-      "id": "P13",
-      "free": true,
-      "cat": "biology",
-      "en": {
-        "title": "P13 · UASB Biogas & Electrical CHP Potential from Brewery Wastewater",
-        "q": "A brewery sends 500 m³/d of wastewater at COD = 4,000 mg/L to a UASB reactor achieving 80% COD removal. Estimate daily methane (Nm³ CH₄/d) using 0.35 Nm³ CH₄/kg COD removed.",
-        "trap": "Using influent COD instead of REMOVED COD (forgetting to multiply by 0.80 removal efficiency).",
-        "steps": [
-          "Influent COD load = (500 × 4,000) / 1,000 = 2,000 kg COD/d.",
-          "Removed COD = 2,000 × 0.80 = 1,600 kg COD/d.",
-          "Methane yield = 1,600 × 0.35 = 560 Nm³ CH₄/day (~5,600 kWh_th/d, ~1,960 kWh_e/d at 35% CHP efficiency)."
-        ],
-        "ans": "560 Nm³ CH₄/day"
-      },
-      "vi": {
-        "title": "P13 · Tính sản lượng khí Metan (CH₄) từ bể UASB nước thải nhà máy bia",
-        "q": "Nhà máy bia xả 500 m³/ngày, COD = 4.000 mg/L vào bể UASB đạt hiệu suất xử lý 80%. Ước tính lượng khí CH₄ sinh ra mỗi ngày (0,35 Nm³ CH₄/kg COD khử).",
-        "trap": "Nhân thẳng với COD đầu vào mà quên nhân hiệu suất khử 80%!",
-        "steps": [
-          "Tổng tải COD đầu vào = (500 × 4.000) / 1.000 = 2.000 kg COD/ngày.",
-          "Lượng COD bị khử = 2.000 × 0,80 = 1.600 kg COD/ngày.",
-          "Sản lượng khí Metan = 1.600 × 0,35 = 560 Nm³ CH₄/ngày."
-        ],
-        "ans": "560 Nm³ CH₄/ngày"
-      },
-      "ch": "ch06"
+      "ch": "ch01",
+      "code": "1.1",
+      "level": "core"
     },
     {
       "id": "P14",
       "free": true,
       "cat": "loading",
       "en": {
-        "title": "P14 · BOD₅ 5-Day Lab Dilution Bottle (Unseeded Formula)",
+        "title": "BOD₅ 5-Day Lab Dilution Bottle (Unseeded Formula)",
         "q": "A 15 mL wastewater sample is placed in a standard 300 mL BOD bottle and filled with dilution water. Initial DO = 8.4 mg/L; after 5 days at 20 °C, final DO = 3.9 mg/L. Calculate BOD₅.",
         "trap": "Forgetting that P = sample_mL / 300 (must verify DO drop ≥ 2.0 mg/L and final DO ≥ 1.0 mg/L).",
         "steps": [
@@ -666,7 +322,7 @@ window.WT_STUDY_PACK_DATA = {
         "ans": "90.0 mg/L"
       },
       "vi": {
-        "title": "P14 · Công thức thí nghiệm BOD₅ chai pha loãng 300 mL (Kiểm tra điều kiện hợp lệ)",
+        "title": "Công thức thí nghiệm BOD₅ chai pha loãng 300 mL (Kiểm tra điều kiện hợp lệ)",
         "q": "Lấy 15 mL mẫu nước thải cho vào chai BOD chuẩn 300 mL, thêm nước pha loãng đầy chai. DO ban đầu = 8,4 mg/L; sau 5 ngày ở 20 °C, DO còn 3,9 mg/L. Tính BOD₅.",
         "trap": "Quên kiểm tra 2 điều kiện hợp lệ của phép thử (ΔDO ≥ 2,0 mg/L và DO_cuối ≥ 1,0 mg/L) hoặc đảo ngược tỷ lệ P.",
         "steps": [
@@ -676,14 +332,16 @@ window.WT_STUDY_PACK_DATA = {
         ],
         "ans": "90,0 mg/L"
       },
-      "ch": "ch01"
+      "ch": "ch01",
+      "code": "1.2",
+      "level": "core"
     },
     {
       "id": "P15",
       "free": true,
       "cat": "loading",
       "en": {
-        "title": "P15 · Gravimetric Lab TSS & VSS (105 °C & 550 °C Muffle Furnace)",
+        "title": "Gravimetric Lab TSS & VSS (105 °C & 550 °C Muffle Furnace)",
         "q": "A 50 mL mixed-liquor sample is filtered. Clean filter = 1.2100 g; dried at 105 °C = 1.3850 g; ignited at 550 °C = 1.2520 g. Compute MLSS (TSS) and % Volatile (VSS/TSS).",
         "trap": "Subtracting the clean filter from the 550 °C weight to get VSS! The 550 °C residue is FIXED (ash) solids; VSS = W_105 − W_550.",
         "steps": [
@@ -695,7 +353,7 @@ window.WT_STUDY_PACK_DATA = {
         "ans": "MLSS = 3,500 mg/L · MLVSS = 2,660 mg/L (76%)"
       },
       "vi": {
-        "title": "P15 · Phép cân MLSS (105 °C) & MLVSS (nung 550 °C) trong phòng thí nghiệm",
+        "title": "Phép cân MLSS (105 °C) & MLVSS (nung 550 °C) trong phòng thí nghiệm",
         "q": "Lọc 50 mL mẫu bùn. Giấy lọc khô ban đầu = 1,2100 g; sau sấy 105 °C = 1,3850 g; sau nung lò 550 °C = 1,2520 g. Tính MLSS và MLVSS.",
         "trap": "Lấy (W_550 − W_giấy) rồi gọi là MLVSS — SAI! Phần còn lại sau nung 550 °C là tro vô cơ (FSS); phần bay mất (W_105 − W_550) mới là MLVSS.",
         "steps": [
@@ -704,152 +362,587 @@ window.WT_STUDY_PACK_DATA = {
         ],
         "ans": "MLSS = 3.500 mg/L · MLVSS = 2.660 mg/L (76%)"
       },
-      "ch": "ch01"
+      "ch": "ch01",
+      "code": "1.3",
+      "level": "ops"
     },
     {
-      "id": "P16",
+      "id": "P26",
+      "ch": "ch01",
+      "code": "1.4",
+      "level": "ops",
+      "free": true,
+      "cat": "loading",
+      "en": {
+        "title": "Population Equivalent (PE) & BOD₅/COD Biodegradability Ratio",
+        "q": "A municipal wastewater plant receives Q = 2,400 m³/d with average BOD₅ = 300 mg/L and COD = 600 mg/L. Using the international standard 1 PE = 60 g BOD₅/(person·d) (Metcalf & Eddy 5e), calculate the daily BOD₅ load, the Population Equivalent (PE), and the BOD₅/COD biodegradability ratio.",
+        "trap": "Forgetting to convert kg BOD₅/d to g BOD₅/d (dividing 720 by 60 to get 12 PE instead of 12,000 PE — off by 1,000×) or neglecting to use 0.06 kg/(PE·d).",
+        "steps": [
+          "Calculate daily BOD₅ mass load (SI rule): Load = (2,400 m³/d × 300 mg/L) / 1,000 = 720 kg BOD₅/d.",
+          "Convert daily load to grams: 720 kg/d × 1,000 g/kg = 720,000 g BOD₅/d.",
+          "Compute Population Equivalent: PE = 720,000 g/d ÷ 60 g/(person·d) = 12,000 PE.",
+          "Evaluate biodegradability: BOD₅/COD = 300 / 600 = 0.50 (≥ 0.50 confirms readily biodegradable domestic sewage suitable for conventional biological treatment)."
+        ],
+        "ans": "720 kg BOD₅/d · 12,000 PE · BOD₅/COD = 0.50 (readily biodegradable)"
+      },
+      "vi": {
+        "title": "Dân số tương đương (PE) & Tỷ số phân hủy sinh học BOD₅/COD",
+        "q": "Một trạm xử lý nước thải đô thị tiếp nhận lưu lượng Q = 2.400 m³/ngày với BOD₅ = 300 mg/L và COD = 600 mg/L. Lấy tiêu chuẩn 1 PE = 60 g BOD₅/(người·ngày) (Metcalf & Eddy 5e; tham chiếu TCVN 7957:2023), hãy tính tải lượng BOD₅ ngày, dân số tương đương (PE) và đánh giá tỷ số BOD₅/COD.",
+        "trap": "Quên đổi từ kg BOD₅/ngày sang g BOD₅/ngày (lấy thẳng 720 / 60 = 12 PE thay vì 12.000 PE — sai lệch 1.000 lần!) hoặc quên đổi 60 g thành 0,06 kg/(PE·ngày).",
+        "steps": [
+          "Tính tải lượng BOD₅ mỗi ngày theo hệ SI: Tải lượng = (2.400 m³/ngày × 300 mg/L) / 1.000 = 720 kg BOD₅/ngày.",
+          "Đổi tải lượng sang đơn vị gam: 720 kg/ngày × 1.000 g/kg = 720.000 g BOD₅/ngày.",
+          "Tính dân số tương đương: PE = 720.000 g/ngày ÷ 60 g/(người·ngày) = 12.000 PE.",
+          "Đánh giá khả năng phân hủy sinh học: BOD₅/COD = 300 / 600 = 0,50 (≥ 0,50 chứng tỏ nước thải rất dễ xử lý bằng phương pháp sinh học truyền thống)."
+        ],
+        "ans": "720 kg BOD₅/ngày · 12.000 PE · BOD₅/COD = 0,50 (dễ phân hủy sinh học)"
+      }
+    },
+    {
+      "id": "P27",
+      "ch": "ch01",
+      "code": "1.5",
+      "level": "design",
+      "free": true,
+      "cat": "loading",
+      "en": {
+        "title": "Mass Balance of Two Blended Wastewater Streams (Flow-Weighted Concentration)",
+        "q": "A treatment plant blends two streams in a junction box: Stream 1 (domestic sewage) with Q₁ = 1,200 m³/d and COD₁ = 400 mg/L, and Stream 2 (food-processing effluent) with Q₂ = 300 m³/d and COD₂ = 2,400 mg/L. Determine the total flow, total daily COD mass load, and flow-weighted blended COD concentration (Metcalf & Eddy 5e).",
+        "trap": "Taking the simple arithmetic average (400 + 2,400) / 2 = 1,400 mg/L instead of a flow-weighted mass balance — overestimating influent COD by 75%!",
+        "steps": [
+          "Sum the combined flow: Q total = Q₁ + Q₂ = 1,200 + 300 = 1,500 m³/d.",
+          "Calculate individual daily COD loads: Stream 1 = (1,200 × 400) / 1,000 = 480 kg COD/d; Stream 2 = (300 × 2,400) / 1,000 = 720 kg COD/d.",
+          "Sum total COD mass load: Total load = 480 + 720 = 1,200 kg COD/d (note: the factory is only 20% of flow but contributes 60% of COD load).",
+          "Compute flow-weighted blended concentration: COD mix = (1,200 kg/d × 1,000) / 1,500 m³/d = 800 mg/L."
+        ],
+        "ans": "Q = 1,500 m³/d · Total COD = 1,200 kg/d · Blended COD = 800 mg/L"
+      },
+      "vi": {
+        "title": "Cân bằng vật chất khi hòa trộn hai dòng nước thải (Nồng độ trung bình gia quyền)",
+        "q": "Một trạm xử lý gom hai dòng nước thải về hố trộn chung: Dòng 1 (sinh hoạt) có Q₁ = 1.200 m³/ngày, COD₁ = 400 mg/L; Dòng 2 (nhà máy thực phẩm) có Q₂ = 300 m³/ngày, COD₂ = 2.400 mg/L. Tính tổng lưu lượng, tổng tải lượng COD ngày và nồng độ COD sau hòa trộn (Metcalf & Eddy 5e).",
+        "trap": "Lấy trung bình cộng đơn giản (400 + 2.400) / 2 = 1.400 mg/L thay vì lập cân bằng tải lượng theo lưu lượng — làm tính dư nồng độ COD tới 75%!",
+        "steps": [
+          "Tính tổng lưu lượng sau hòa trộn: Q tổng = Q₁ + Q₂ = 1.200 + 300 = 1.500 m³/ngày.",
+          "Tính tải lượng COD từng dòng: Dòng 1 = (1.200 × 400) / 1.000 = 480 kg COD/ngày; Dòng 2 = (300 × 2.400) / 1.000 = 720 kg COD/ngày.",
+          "Cộng tổng tải lượng COD: Tổng tải lượng = 480 + 720 = 1.200 kg COD/ngày (nhà máy chỉ chiếm 20% lưu lượng nhưng gánh tới 60% tải lượng COD).",
+          "Tính nồng độ COD sau hòa trộn: COD trộn = (1.200 kg/ngày × 1.000) / 1.500 m³/ngày = 800 mg/L."
+        ],
+        "ans": "Q = 1.500 m³/ngày · Tổng COD = 1.200 kg/ngày · COD sau trộn = 800 mg/L"
+      }
+    },
+    {
+      "id": "P28",
+      "ch": "ch02",
+      "code": "2.1",
+      "level": "core",
       "free": true,
       "cat": "hydraulics",
       "en": {
-        "title": "P16 · Pressure Gauge to Elevation Head (2.31 ft/PSI & 10.2 m/bar)",
-        "q": "A pump discharge gauge mounted at ground level reads 65 PSI. How many vertical feet of water column is this, ignoring pipe friction?",
-        "trap": "Dividing by 2.31 instead of multiplying! Remember: 1 PSI pushes water UP 2.31 feet.",
+        "title": "Fine Mechanical Screen: Approach Velocity & Clear Bar-Opening Area Check",
+        "q": "A fine mechanical bar screen receives peak flow Qmax = 0.36 m³/s (1,296 m³/h) in a rectangular channel with water depth h = 0.60 m. The screen has clear bar spacing b = 12 mm and bar width s = 8 mm, and target clear-opening velocity is v = 0.80 m/s (WEF MOP 8 / Metcalf & Eddy 5e). Find the required net open area, gross channel cross-section, channel width W, and approach velocity.",
+        "trap": "Sizing channel width directly from net area 0.45 m² (W = 0.75 m, ignoring 40% blockage by the steel bars) — actual velocity through the openings spikes to 1.33 m/s and forces rags straight through!",
         "steps": [
-          "Head (ft) = Pressure (PSI) × 2.31 ft/PSI.",
-          "Head = 65 × 2.31 = 150.15 ft (≈ 45.8 m H₂O)."
+          "Compute the clear open-area fraction: f = b / (b + s) = 12 / (12 + 8) = 12 / 20 = 0.60 (60% open, 40% obstructed by bars).",
+          "Find required net clear-opening area: A net = Qmax / v = 0.36 m³/s ÷ 0.80 m/s = 0.45 m².",
+          "Convert to gross wetted channel cross-section: A gross = A net / f = 0.45 / 0.60 = 0.75 m².",
+          "Solve for channel width and check approach velocity: W = A gross / h = 0.75 / 0.60 = 1.25 m; approach velocity v₀ = 0.36 / 0.75 = 0.48 m/s (≥ 0.40 m/s prevents upstream grit settling)."
         ],
-        "ans": "150.2 ft of water head"
+        "ans": "A net = 0.45 m² · A gross = 0.75 m² · W = 1.25 m (approach v₀ = 0.48 m/s)"
       },
       "vi": {
-        "title": "P16 · Quy đổi áp suất đồng hồ bơm sang cột áp nước (1 bar = 10,2 m H₂O)",
-        "q": "Đồng hồ áp suất ngay đầu đẩy bơm đặt ở cốt 0,0 m chỉ 4,5 bar. Hỏi cột áp tĩnh tương đương bao nhiêu mét cột nước (và quy đổi sang PSI)?",
-        "trap": "Lấy nhầm 1 bar = 1 m cột nước hoặc chia ngược hệ số 2,31 ft/PSI.",
+        "title": "Song chắn rác tinh cơ khí: Kiểm tra vận tốc qua khe & Diện tích mương dẫn",
+        "q": "Một song chắn rác tinh cơ khí tiếp nhận lưu lượng giờ lớn nhất Qmax = 0,36 m³/s (1.296 m³/h) trong mương chữ nhật có chiều sâu nước h = 0,60 m. Khe hở giữa các thanh b = 12 mm, bề rộng thanh s = 8 mm, vận tốc thiết kế qua khe hở v = 0,80 m/s (Metcalf & Eddy 5e; TCVN 7957:2023). Tính diện tích khe hở thực, tiết diện ướt toàn phần của mương, bề rộng mương W và vận tốc dòng đến.",
+        "trap": "Tính thẳng bề rộng mương từ diện tích khe hở thực 0,45 m² (W = 0,75 m, bỏ quên 40% tiết diện bị thanh chắn chiếm chỗ) — làm vận tốc thực qua khe vọt lên 1,33 m/s, cuốn rác vải lọt qua song chắn!",
         "steps": [
-          "1 bar ≈ 10,2 m H₂O ⇒ H = 4,5 × 10,2 = 45,9 m cột nước.",
-          "Đổi sang hệ Mỹ: 1 bar = 14,5 PSI ⇒ P = 65,25 PSI; H = 65,25 × 2,31 = 150,7 ft."
+          "Tính tỷ lệ diện tích khe hở thông thoáng: f = b / (b + s) = 12 / (12 + 8) = 12 / 20 = 0,60 (60% khe hở, 40% bị thanh chắn che khuất).",
+          "Tính diện tích khe hở thực cần thiết: A thực = Qmax / v = 0,36 m³/s ÷ 0,80 m/s = 0,45 m².",
+          "Quy đổi ra diện tích tiết diện ướt toàn phần của mương: A mương = A thực / f = 0,45 / 0,60 = 0,75 m².",
+          "Tính bề rộng mương và kiểm tra vận tốc dòng đến: W = A mương / h = 0,75 / 0,60 = 1,25 m; vận tốc dòng đến v₀ = 0,36 / 0,75 = 0,48 m/s (≥ 0,40 m/s nên không bị lắng cát trước song chắn)."
         ],
-        "ans": "45,9 m cột nước (≈ 65,3 PSI)"
-      },
-      "ch": "ch09"
+        "ans": "A thực = 0,45 m² · A mương = 0,75 m² · W = 1,25 m (vận tốc đến v₀ = 0,48 m/s)"
+      }
     },
     {
-      "id": "P17",
+      "id": "P29",
+      "ch": "ch02",
+      "code": "2.2",
+      "level": "core",
       "free": true,
       "cat": "hydraulics",
       "en": {
-        "title": "P17 · Pump Cavitation Check (NPSHa vs. NPSHr)",
-        "q": "A warm-water pump (30 °C, vapor pressure head P_v = 0.43 m) lifts water 3.5 m from a sump (suction friction loss = 1.2 m). Atmospheric head = 10.3 m. Pump requires NPSHr = 4.5 m. Will it cavitate?",
-        "trap": "Adding static suction lift (+3.5 m) instead of subtracting (−3.5 m) when the pump sits ABOVE the water!",
+        "title": "Aerated Grit Chamber: Volume, HRT & Air Supply Rate for 0.30 m/s Spiral Roll",
+        "q": "Design a single-channel aerated grit chamber for peak hourly flow Qmax = 1,800 m³/h with a hydraulic retention time HRT = 3.0 min at peak flow and chamber length L = 15 m. To sustain a 0.30 m/s spiral roll velocity that scours organics off grit, apply a specific air supply rate of 0.45 m³/(min·m) of chamber length (Metcalf & Eddy 5e / WEF MOP 8). Determine chamber volume V, cross-section A (with W:H check), and total blower air flow.",
+        "trap": "Sizing an aerated grit chamber on average flow instead of peak hourly flow (sand washes straight into clarifiers and digesters during storms) or violating the W:H ≈ 1:1–1.5:1 ratio so the 0.30 m/s spiral roll collapses.",
         "steps": [
-          "NPSHa = P_atm − H_lift − H_friction − P_vapor.",
-          "NPSHa = 10.3 − 3.5 − 1.2 − 0.43 = 5.17 m.",
-          "Margin = 5.17 − 4.5 = 0.67 m (> 0.5 m safe margin, borderline — lower the pump or upsize suction pipe for safety)."
+          "Convert peak flow to per-minute units: Qmax = 1,800 m³/h ÷ 60 min/h = 30.0 m³/min.",
+          "Calculate effective chamber volume at peak HRT: V = 30.0 m³/min × 3.0 min = 90.0 m³.",
+          "Determine cross-section and geometry: A = V / L = 90.0 / 15 = 6.0 m² → select W = 2.5 m × H = 2.4 m (W:H = 1.04:1, inside the 1:1–1.5:1 spiral-roll range).",
+          "Calculate total air supply rate: Q air = 0.45 m³/(min·m) × 15 m = 6.75 m³/min = 405 Nm³/h."
         ],
-        "ans": "NPSHa = 5.17 m > 4.5 m (Passes, tight 0.67 m margin)"
+        "ans": "V = 90 m³ · A = 6.0 m² (2.5 × 2.4 m) · Q air = 6.75 m³/min (405 Nm³/h)"
       },
       "vi": {
-        "title": "P17 · Kiểm tra Xâm Thực Bơm (NPSHa > NPSHr) với nước thải ấm",
-        "q": "Bơm đặt cao hơn mực nước bể thu 3,5 m (hút âm), tổn thất đường ống hút 1,2 m, nước ấm 30 °C (áp suất hơi bão hòa 0,43 m), áp suất khí quyển 10,3 m. Catalogue ghi NPSHr = 4,5 m. Bơm có bị xâm thực không?",
-        "trap": "Cộng nhầm chiều cao hút âm (+3,5 m) thay vì trừ (−3,5 m)!",
+        "title": "Bể lắng cát thổi khí: Thể tích, HRT & Lưu lượng khí tạo dòng xoắn 0,30 m/s",
+        "q": "Thiết kế một ngăn bể lắng cát thổi khí cho lưu lượng giờ lớn nhất Qmax = 1.800 m³/h với thời gian lưu nước HRT = 3,0 phút tại Qmax và chiều dài bể L = 15 m. Để duy trì dòng xoắn 0,30 m/s tách chất hữu cơ khỏi hạt cát, chọn cường độ cấp khí 0,45 m³/(phút·m dài) (Metcalf & Eddy 5e; TCVN 7957:2023). Tính thể tích bể V, tiết diện ngang A (kiểm tra tỷ lệ B:H) và tổng lưu lượng khí cần cấp.",
+        "trap": "Tính bể lắng cát theo lưu lượng trung bình thay vì lưu lượng giờ cao điểm Qmax (mùa mưa cát bị cuốn thẳng sang bể lắng I và bể kỵ khí) hoặc bỏ qua tỷ lệ B:H ≈ 1:1–1,5:1 khiến dòng xoắn 0,30 m/s bị phá vỡ.",
         "steps": [
-          "NPSHa = P_atm − H_hút_âm − H_tổn_thất − P_hơi.",
-          "NPSHa = 10,3 − 3,5 − 1,2 − 0,43 = 5,17 m.",
-          "So sánh: NPSHa (5,17 m) > NPSHr (4,5 m), dư 0,67 m (vừa đạt mức dự phòng 0,5 m — nên tăng cỡ ống hút hoặc hạ cốt bơm để an toàn hơn)."
+          "Đổi lưu lượng đỉnh sang đơn vị phút: Qmax = 1.800 m³/h ÷ 60 = 30,0 m³/phút.",
+          "Tính thể tích hữu ích của bể tại lưu lượng đỉnh: V = 30,0 m³/phút × 3,0 phút = 90,0 m³.",
+          "Xác định tiết diện ngang và kích thước mặt cắt: A = V / L = 90,0 / 15 = 6,0 m² → chọn rộng B = 2,5 m × sâu H = 2,4 m (tỷ lệ B:H = 1,04:1, đạt chuẩn 1:1–1,5:1).",
+          "Tính tổng lưu lượng khí thổi: Q khí = 0,45 m³/(phút·m) × 15 m = 6,75 m³/phút = 405 Nm³/h."
         ],
-        "ans": "NPSHa = 5,17 m > 4,5 m (Đạt sát ngưỡng, dư 0,67 m)"
-      },
-      "ch": "ch09"
+        "ans": "V = 90 m³ · A = 6,0 m² (2,5 × 2,4 m) · Q khí = 6,75 m³/phút (405 Nm³/h)"
+      }
     },
     {
-      "id": "P18",
+      "id": "P30",
+      "ch": "ch02",
+      "code": "2.3",
+      "level": "ops",
+      "free": true,
+      "cat": "hydraulics",
+      "en": {
+        "title": "Primary Clarifier Surface Overflow Rate (SOR) & Peak-Hour Check",
+        "q": "A wastewater plant has an average daily flow Q avg = 12,000 m³/d with a peak hourly factor PF = 2.0 (Q peak = 24,000 m³/d). Primary treatment consists of 2 parallel circular clarifiers, each with diameter D = 16 m. Calculate the total surface area and check both average and peak-hour Surface Overflow Rates (SOR) against standard criteria (Metcalf & Eddy 5e / WEF MOP 8: 30–50 avg, ≤ 80–100 peak m³/(m²·d)).",
+        "trap": "Computing the surface area of only 1 circular clarifier instead of 2 parallel tanks (doubling SOR to 59.7 / 119.4 m³/(m²·d)), or checking only Q avg while skipping the peak-hour washout check.",
+        "steps": [
+          "Calculate the surface area of one 16 m clarifier: A₁ = (π × D²) / 4 = 0.7854 × 16² = 201.06 m².",
+          "Sum total surface area for 2 parallel tanks: A total = 2 × 201.06 = 402.12 m² (≈ 402.1 m²).",
+          "Compute average SOR: SOR avg = 12,000 m³/d ÷ 402.12 m² = 29.8 m³/(m²·d) (right at the optimal 30–50 m³/(m²·d) design range).",
+          "Compute peak-hour SOR: SOR peak = 24,000 m³/d ÷ 402.12 m² = 59.7 m³/(m²·d) (well within the ≤ 80–100 m³/(m²·d) peak-hour criterion → PASS)."
+        ],
+        "ans": "A total = 402.1 m² · SOR avg = 29.8 m³/(m²·d) · SOR peak = 59.7 m³/(m²·d) (PASS)"
+      },
+      "vi": {
+        "title": "Kiểm tra tải trọng bề mặt (SOR) bể lắng đợt I ở lưu lượng trung bình & giờ cao điểm",
+        "q": "Một nhà máy XLNT có lưu lượng trung bình Q tb = 12.000 m³/ngày, hệ số không điều hòa giờ lớn nhất PF = 2,0 (Q max = 24.000 m³/ngày). Cụm lắng đợt I gồm 2 bể lắng tròn hoạt động song song, mỗi bể có đường kính D = 16 m. Hãy tính tổng diện tích bề mặt và kiểm tra tải trọng bề mặt SOR ở cả Q tb lẫn Q max theo chuẩn Metcalf & Eddy 5e / WEF MOP 8 (30–50 tb; ≤ 80–100 m³/(m²·ngày) giờ cao điểm; tham chiếu TCVN 7957:2023).",
+        "trap": "Chỉ tính diện tích cho 1 bể lắng thay vì nhân 2 bể chạy song song (làm SOR đội lên gấp đôi 59,7 / 119,4 m³/(m²·ngày)), hoặc chỉ kiểm tra Q tb mà bỏ quên kiểm tra rửa trôi cặn lúc Q max.",
+        "steps": [
+          "Tính diện tích bề mặt của 1 bể lắng tròn D = 16 m: A₁ = (π × D²) / 4 = 0,7854 × 16² = 201,06 m².",
+          "Tính tổng diện tích mặt thoáng của 2 bể song song: A tổng = 2 × 201,06 = 402,12 m² (≈ 402,1 m²).",
+          "Tính tải trọng bề mặt trung bình: SOR tb = 12.000 ÷ 402,12 = 29,8 m³/(m²·ngày) (sát ngưỡng tối ưu 30–50 m³/(m²·ngày)).",
+          "Tính tải trọng bề mặt giờ cao điểm: SOR max = 24.000 ÷ 402,12 = 59,7 m³/(m²·ngày) (nhỏ hơn nhiều so với giới hạn ≤ 80–100 m³/(m²·ngày) → ĐẠT)."
+        ],
+        "ans": "A tổng = 402,1 m² · SOR tb = 29,8 m³/(m²·ngày) · SOR max = 59,7 m³/(m²·ngày) (ĐẠT)"
+      }
+    },
+    {
+      "id": "P31",
+      "ch": "ch02",
+      "code": "2.4",
+      "level": "ops",
+      "free": true,
+      "cat": "sludge",
+      "en": {
+        "title": "Daily Wet Primary Sludge Volume from TSS Removal (4% Solids / 96% Moisture)",
+        "q": "A primary clarifier treats Q = 10,000 m³/d with influent TSS = 260 mg/L and achieves 60% TSS removal. Primary underflow sludge is withdrawn at 4.0% dry solids (96.0% moisture). Assuming wet sludge density ρ = 1,000 kg/m³ (40 kg dry solids/m³; Metcalf & Eddy 5e), calculate the daily dry solids captured and wet sludge volume pumped to digestion.",
+        "trap": "Confusing 96% moisture with 96% solids (dividing by 0.96 to get 1.63 m³/d — off by 24×!), or forgetting to divide dry solids mass by the 0.04 solids fraction.",
+        "steps": [
+          "Find the TSS concentration removed across primary clarification: ΔTSS = 260 mg/L × 0.60 = 156 mg/L.",
+          "Calculate daily dry solids mass captured: M dry = (10,000 m³/d × 156 mg/L) / 1,000 = 1,560 kg DS/d.",
+          "Express solids concentration of 4.0% wet sludge: 0.04 × 1,000 kg/m³ = 40 kg DS/m³.",
+          "Compute daily wet primary sludge volume: V sludge = 1,560 kg DS/d ÷ 40 kg DS/m³ = 39.0 m³/d."
+        ],
+        "ans": "1,560 kg DS/d · 39.0 m³/d wet primary sludge"
+      },
+      "vi": {
+        "title": "Thể tích bùn tươi sơ cấp mỗi ngày từ hiệu suất lắng TSS (4% chất khô / 96% độ ẩm)",
+        "q": "Một bể lắng đợt I xử lý lưu lượng Q = 10.000 m³/ngày, TSS đầu vào 260 mg/L với hiệu suất tách TSS đạt 60%. Bùn sơ cấp xả đáy có hàm lượng chất rắn khô 4,0% (độ ẩm 96,0%). Giả thiết khối lượng riêng bùn ướt ρ = 1.000 kg/m³ (tức 40 kg chất khô/m³; Metcalf & Eddy 5e), hãy tính khối lượng chất rắn khô thu hồi và thể tích bùn ướt cần bơm mỗi ngày.",
+        "trap": "Nhầm độ ẩm 96% thành hàm lượng chất khô 96% (chia cho 0,96 ra 1,63 m³/ngày — sai lệch 24 lần!), hoặc quên chia khối lượng bùn khô cho tỷ lệ chất rắn 0,04.",
+        "steps": [
+          "Tính nồng độ TSS được tách bỏ qua bể lắng đợt I: ΔTSS = 260 mg/L × 0,60 = 156 mg/L.",
+          "Tính khối lượng chất rắn khô thu giữ mỗi ngày: M khô = (10.000 m³/ngày × 156 mg/L) / 1.000 = 1.560 kg chất khô/ngày.",
+          "Tính hàm lượng chất rắn khô trong 1 m³ bùn ướt 4,0%: 0,04 × 1.000 kg/m³ = 40 kg chất khô/m³.",
+          "Tính thể tích bùn tươi sơ cấp mỗi ngày: V bùn = 1.560 ÷ 40 = 39,0 m³/ngày."
+        ],
+        "ans": "1.560 kg chất khô/ngày · 39,0 m³/ngày bùn tươi sơ cấp"
+      }
+    },
+    {
+      "id": "P32",
+      "ch": "ch02",
+      "code": "2.5",
+      "level": "design",
+      "free": true,
+      "cat": "hydraulics",
+      "en": {
+        "title": "Equalization (EQ) Tank Sizing from Hourly Flow Hydrograph (Excess Volume Method)",
+        "q": "An industrial plant operates a single 12 h/d production shift discharging Q in = 100 m³/h (1,200 m³/d total, zero inflow for the remaining 12 h), while the downstream biological treatment system runs continuously 24 h/d at a constant pumped outflow Q out = 50 m³/h. Adding a 20% operational margin for mixing depth and dead zone (Metcalf & Eddy 5e), calculate the required active equalization volume, total design volume, and average HRT.",
+        "trap": "Sizing an industrial EQ tank using a 2–4 h municipal HRT rule of thumb (100–200 m³) for a 12-hour batch factory — the tank fills completely and overflows by mid-afternoon!",
+        "steps": [
+          "Verify daily hydraulic balance: Inflow = 100 m³/h × 12 h = 1,200 m³/d; Outflow = 50 m³/h × 24 h = 1,200 m³/d.",
+          "Compute net accumulation rate during the 12 h production window: Q net = Q in − Q out = 100 − 50 = 50 m³/h.",
+          "Calculate required active equalization storage: V active = 50 m³/h × 12 h = 600 m³.",
+          "Apply 20% safety/mixing margin and check HRT: V design = 600 × 1.20 = 720 m³; average HRT = 720 m³ ÷ 50 m³/h = 14.4 h."
+        ],
+        "ans": "Active = 600 m³ · Design EQ Volume = 720 m³ (HRT = 14.4 h)"
+      },
+      "vi": {
+        "title": "Tính dung tích bể điều hòa (EQ) từ biểu đồ xả theo giờ (Phương pháp phần dư tích lũy)",
+        "q": "Một nhà máy công nghiệp vận hành 12 giờ/ngày với lưu lượng xả đều Q vào = 100 m³/h (tổng 1.200 m³/ngày, 12 giờ còn lại không xả), trong khi hệ xử lý sinh học phía sau chạy liên tục 24 giờ/ngày với lưu lượng bơm ổn định Q ra = 50 m³/h. Cộng thêm 20% thể tích dự phòng cho khuấy trộn và vùng chết đáy bể (Metcalf & Eddy 5e; tham chiếu TCVN 7957:2023), hãy tính dung tích điều hòa hữu ích, dung tích thiết kế và thời gian lưu HRT trung bình.",
+        "trap": "Áp dụng kinh nghiệm HRT 2–4 giờ của nước thải sinh hoạt (100–200 m³) cho nhà máy xả tập trung 12 giờ/ngày — bể điều hòa sẽ đầy tràn ngay giữa buổi chiều!",
+        "steps": [
+          "Kiểm tra cân bằng nước trong ngày: Tổng vào = 100 m³/h × 12 h = 1.200 m³/ngày; Tổng ra = 50 m³/h × 24 h = 1.200 m³/ngày.",
+          "Tính tốc độ tích lũy ròng trong 12 giờ sản xuất: Q dư = Q vào − Q ra = 100 − 50 = 50 m³/h.",
+          "Tính thể tích điều hòa hữu ích cần trữ: V hữu ích = 50 m³/h × 12 h = 600 m³.",
+          "Cộng 20% hệ số an toàn khuấy trộn và tính HRT: V thiết kế = 600 × 1,20 = 720 m³; HRT trung bình = 720 ÷ 50 = 14,4 giờ."
+        ],
+        "ans": "V hữu ích = 600 m³ · V thiết kế = 720 m³ (HRT = 14,4 giờ)"
+      }
+    },
+    {
+      "id": "P24",
       "free": true,
       "cat": "chemical",
       "en": {
-        "title": "P18 · Chlorine Contact Tank CT & Baffling Factor (T₁₀/T)",
-        "q": "A disinfection tank has theoretical detention time T = 40 min at peak flow, baffling factor T₁₀/T = 0.5 (average baffling), and effluent chlorine residual C = 2.0 mg/L. What is effective CT?",
-        "trap": "Multiplying C × T (2.0 × 40 = 80) instead of using effective contact time T₁₀ = 0.5 × 40 = 20 min!",
+        "title": "Chemical Coagulation Rapid Mix G-Value & Gt Check",
+        "q": "A 12 m³ rapid-mix flash tank handles Q = 1,440 m³/h (0.40 m³/s) with a mixer imparting G = 800 s⁻¹. Check detention time (t) and dimensionless mixing product (G·t).",
+        "trap": "Leaving detention time in minutes instead of seconds when computing G·t!",
         "steps": [
-          "Effective contact time T₁₀ = 40 min × 0.5 = 20 min.",
-          "CT = C × T₁₀ = 2.0 mg/L × 20 min = 40 mg·min/L.",
-          "Note: Adding interior serpentine baffles (T₁₀/T → 0.7) raises CT by 40% without pouring a single extra m³ of concrete!"
+          "Detention time t = V / Q = 12 m³ / 0.40 m³/s = 30 seconds (ideal 15–45 s ✓).",
+          "G·t = 800 s⁻¹ × 30 s = 24,000 (right inside textbook target 15,000–30,000 ✓)."
         ],
-        "ans": "CT = 40 mg·min/L (using T₁₀ = 20 min)"
+        "ans": "t = 30 s · G·t = 24,000 (Optimal)"
       },
       "vi": {
-        "title": "P18 · Hệ số vách ngăn bể khử trùng Clo (Bẫy dùng HRT lý thuyết thay vì T₁₀)",
-        "q": "Bể tiếp xúc Clo có thời gian lưu lý thuyết T = 40 phút tại Q_max, hệ số vách ngăn trung bình T₁₀/T = 0,5, nồng độ Clo dư đầu ra C = 2,0 mg/L. Tính giá trị CT hiệu dụng.",
-        "trap": "Lấy thẳng 2,0 × 40 = 80 mà bỏ qua dòng chảy tắt (short-circuiting)!",
+        "title": "Kiểm tra bể trộn nhanh keo tụ (Gradient vận tốc G & tích số G·t)",
+        "q": "Bể khuấy trộn nhanh thể tích 12 m³ tiếp nhận Q = 1.440 m³/h (0,40 m³/s), cánh khuấy tạo gradient vận tốc G = 800 s⁻¹. Kiểm tra thời gian lưu t và tích số G·t.",
+        "trap": "Để t theo phút thay vì giây khi nhân với G (đơn vị s⁻¹)!",
         "steps": [
-          "Thời gian tiếp xúc hiệu dụng T₁₀ = 40 × 0,5 = 20 phút.",
-          "CT hiệu dụng = 2,0 × 20 = 40 mg·phút/L.",
-          "Mẹo thiết kế: Lắp thêm vách ngăn zíc-zắc nâng T₁₀/T lên 0,7 sẽ tăng 40% hiệu quả khử trùng mà không tốn thêm m³ bê tông nào!"
+          "Thời gian lưu t = 12 / 0,40 = 30 giây (chuẩn giáo trình 15–45 giây ✓).",
+          "Tích số G·t = 800 × 30 = 24.000 (nằm đẹp trong khoảng tối ưu 15.000–30.000 ✓)."
         ],
-        "ans": "CT = 40 mg·phút/L"
+        "ans": "t = 30 giây · G·t = 24.000 (Đạt chuẩn)"
       },
-      "ch": "ch08"
+      "ch": "ch03",
+      "code": "3.1",
+      "level": "core"
     },
     {
-      "id": "P19",
+      "id": "P33",
+      "ch": "ch03",
+      "code": "3.2",
+      "level": "core",
       "free": true,
-      "cat": "reuse",
+      "cat": "chemical",
       "en": {
-        "title": "P19 · MBR Membrane Area Sizing & Net Design Flux (LMH)",
-        "q": "Design an MBR hollow-fiber cassette system for Q_avg = 1,000 m³/d using a conservative net operating flux of 18 LMH (L/m²·h). How much total membrane surface area (m²) is required?",
-        "trap": "Mixing m³/d and L/m²·h without converting 1,000 m³/d → 41,667 L/h!",
+        "title": "PAC / Alum Coagulant Daily Consumption & Dosing Pump Flow (10% w/w Solution)",
+        "q": "A chemical coagulation stage treats Q = 4,800 m³/d (200 m³/h) at an optimal Jar Test PAC dose of 60 mg/L (dry powder basis). Operators prepare a 10% w/w liquid PAC stock solution with density ρ = 1.05 kg/L. Calculate daily and hourly dry PAC consumption and the required metering pump flow rate in L/h and L/d (Metcalf & Eddy 5e / US EPA).",
+        "trap": "Setting the metering pump to 12 L/h by forgetting the prepared tank is only 10% w/w active PAC — under-dosing by nearly 10× and causing complete flocculation failure!",
         "steps": [
-          "Convert flow to L/h: Q = (1,000 m³/d × 1,000 L/m³) / 24 h/d = 41,667 L/h.",
-          "Membrane area A = Q / Flux = 41,667 / 18 = 2,315 m².",
-          "Check peak flow (e.g., 1.8× Q_avg = 32.4 LMH short-term peak) and add 10–15% spare capacity for CIP/relaxation."
+          "Calculate daily dry PAC consumption: M daily = (4,800 m³/d × 60 mg/L) / 1,000 = 288 kg/d.",
+          "Convert to hourly dry PAC feed rate: M hourly = 288 kg/d ÷ 24 h/d = 12.0 kg/h (12,000 g/h).",
+          "Find active PAC mass per liter of 10% w/w solution: C sol = 0.10 × 1.05 kg/L × 1,000 g/kg = 105 g PAC/L.",
+          "Calculate dosing pump flow rate: Q pump = 12,000 g/h ÷ 105 g/L = 114.3 L/h (daily solution volume = 288,000 g/d ÷ 105 g/L = 2,743 L/d)."
         ],
-        "ans": "2,315 m² net membrane area"
+        "ans": "Dry PAC = 288 kg/d (12.0 kg/h) · Pump Flow = 114.3 L/h (2,743 L/d)"
       },
       "vi": {
-        "title": "P19 · Tính diện tích màng MBR theo thông lượng thiết kế thực (LMH)",
-        "q": "Thiết kế cụm màng sợi rỗng MBR cho trạm Q_tb = 1.000 m³/ngày với thông lượng thực (net flux) an toàn 18 LMH (L/m²·h). Cần tối thiểu bao nhiêu m² diện tích màng?",
-        "trap": "Quên đổi m³/ngày sang L/h (× 1.000 / 24) hoặc nhầm giữa Gross Flux (lúc hút) với Net Flux (đã trừ chu kỳ nghỉ/rửa ngược).",
+        "title": "Lượng tiêu thụ hóa chất keo tụ PAC & Lưu lượng bơm định lượng (Dung dịch 10% kl/kl)",
+        "q": "Cụm keo tụ tạo bông xử lý lưu lượng Q = 4.800 m³/ngày (200 m³/h) với liều lượng PAC tối ưu từ thử nghiệm Jar Test là 60 mg/L (tính theo bột khô). Hóa chất được pha thành dung dịch PAC 10% khối lượng có tỷ trọng ρ = 1,05 kg/L. Tính lượng PAC bột tiêu thụ theo ngày/giờ và lưu lượng bơm định lượng cần cài đặt theo L/h và L/ngày (Metcalf & Eddy 5e / US EPA).",
+        "trap": "Cài bơm định lượng ở mức 12 L/h vì quên rằng dung dịch pha trong bồn chỉ chứa 10% PAC hoạt tính — làm châm thiếu gần 10 lần và không tạo được bông cặn!",
         "steps": [
-          "Đổi lưu lượng sang L/h: Q = (1.000 × 1.000) / 24 = 41.667 L/h.",
-          "Diện tích màng cần thiết: A = 41.667 / 18 = 2.315 m².",
-          "Cần kiểm tra thêm tại Q_max giờ (đảm bảo flux đỉnh ≤ 30–35 LMH) và tính dự phòng khi 1 module đi rửa hóa chất CIP."
+          "Tính khối lượng PAC bột tiêu thụ mỗi ngày: M ngày = (4.800 m³/ngày × 60 mg/L) / 1.000 = 288 kg/ngày.",
+          "Đổi sang tốc độ cấp PAC khô theo giờ: M giờ = 288 ÷ 24 = 12,0 kg/h (12.000 g/h).",
+          "Tính hàm lượng PAC hoạt tính trong 1 lít dung dịch 10% (ρ = 1,05 kg/L): C dd = 0,10 × 1,05 × 1.000 = 105 g PAC/L.",
+          "Tính lưu lượng bơm định lượng dung dịch: Q bơm = 12.000 g/h ÷ 105 g/L = 114,3 L/h (mỗi ngày 288.000 ÷ 105 = 2.743 L/ngày)."
         ],
-        "ans": "2.315 m² diện tích màng"
-      },
-      "ch": "ch07"
+        "ans": "PAC khô = 288 kg/ngày (12,0 kg/h) · Bơm định lượng = 114,3 L/h (2.743 L/ngày)"
+      }
     },
     {
-      "id": "P20",
+      "id": "P34",
+      "ch": "ch03",
+      "code": "3.3",
+      "level": "ops",
       "free": true,
-      "cat": "reuse",
+      "cat": "chemical",
       "en": {
-        "title": "P20 · Reverse Osmosis (RO) Recovery & Brine Concentration Factor",
-        "q": "An RO polishing train treats 400 m³/d of UF filtrate at 80% recovery (feed TDS = 1,000 mg/L, 98% salt rejection). What are permeate flow, brine reject flow, and approximate brine TDS?",
-        "trap": "Forgetting that 80% recovery concentrates dissolved salts by 1 / (1 − 0.80) = 5× in the brine!",
+        "title": "Alkalinity Consumed by Alum Coagulation & pH Crash Check in Soft Water",
+        "q": "A soft raw water has natural alkalinity of 55 mg CaCO₃/L and requires a Jar Test alum dose (Al₂(SO₄)₃·14H₂O) of 80 mg/L. Using the standard engineering stoichiometry that 1 mg/L alum consumes 0.45 mg/L alkalinity as CaCO₃ (Metcalf & Eddy 5e / WEF MOP 8), check whether residual alkalinity stays above the 30 mg CaCO₃/L minimum buffer needed to hold flocculation pH ≈ 6.5, and find the required NaHCO₃ supplement (1.68 mg NaHCO₃ per mg CaCO₃).",
+        "trap": "Assuming 55 mg CaCO₃/L raw alkalinity is sufficient simply because 55 > 36 — ignoring the 30 mg CaCO₃/L residual buffer floor causes a pH crash and poor sweep flocculation!",
         "steps": [
-          "Permeate flow = 400 × 0.80 = 320 m³/d (permeate TDS ≈ 1,000 × 0.02 = 20 mg/L).",
-          "Brine reject flow = 400 − 320 = 80 m³/d.",
-          "Concentration Factor CF ≈ 1 / (1 − 0.80) = 5.0 → Brine TDS ≈ 5 × 1,000 ≈ 4,920 mg/L (check sewer discharge TDS/Cl⁻ ceiling!)."
+          "Calculate alkalinity consumed by alum hydrolysis: Alk consumed = 80 mg/L × 0.45 = 36.0 mg CaCO₃/L.",
+          "Find remaining residual alkalinity: Alk residual = 55 − 36.0 = 19.0 mg CaCO₃/L.",
+          "Compare against the 30 mg CaCO₃/L buffer floor: 19.0 < 30.0 mg/L → pH drops! Deficit = 30.0 − 19.0 = 11.0 mg CaCO₃/L.",
+          "Determine supplemental alkalinity dose: NaHCO₃ = 11.0 × 1.68 = 18.5 mg/L (or hydrated lime Ca(OH)₂ at 11.0 × 0.74 = 8.1 mg/L)."
         ],
-        "ans": "Permeate 320 m³/d · Brine 80 m³/d (~4,920 mg/L TDS)"
+        "ans": "Consumed = 36.0 mg/L · Residual = 19.0 mg/L (< 30 → pH crash) · Deficit = 11.0 mg CaCO₃/L (18.5 mg NaHCO₃/L)"
       },
       "vi": {
-        "title": "P20 · Hệ số cô đặc nước thải đậm đặc RO (Brine) ở mức thu hồi 80%",
-        "q": "Hệ RO đánh bóng xử lý 400 m³/ngày nước sau UF ở tỷ lệ thu hồi 80% (TDS đầu vào 1.000 mg/L, loại muối 98%). Tính lưu lượng nước sạch, lưu lượng nước thải cô đặc (Brine) và TDS xấp xỉ của dòng Brine.",
-        "trap": "Quên kiểm tra nồng độ muối/Cl⁻ tăng gấp 5 lần trong dòng thải Brine — dễ vi phạm chuẩn xả thải nguồn tiếp nhận!",
+        "title": "Tiêu thụ độ kiềm khi keo tụ bằng phèn nhôm & Kiểm tra tụt pH trong nước mềm",
+        "q": "Nguồn nước mềm có độ kiềm tự nhiên 55 mg CaCO₃/L cần châm liều phèn nhôm Al₂(SO₄)₃·14H₂O theo Jar Test là 80 mg/L. Áp dụng quy tắc hóa lượng tiêu chuẩn: 1 mg/L phèn nhôm tiêu thụ 0,45 mg/L độ kiềm theo CaCO₃ (Metcalf & Eddy 5e / WEF MOP 8). Kiểm tra độ kiềm dư so với ngưỡng đệm tối thiểu 30 mg CaCO₃/L để giữ pH tạo bông ≈ 6,5 và tính lượng NaHCO₃ cần bổ sung (1,68 mg NaHCO₃ cho 1 mg CaCO₃).",
+        "trap": "Nhìn thấy độ kiềm đầu vào 55 > 36 mg/L nên kết luận nước đã đủ kiềm — bỏ quên ngưỡng đệm tối thiểu 30 mg CaCO₃/L khiến pH tụt mạnh và bông phèn không kết tủa được!",
         "steps": [
-          "Nước sạch Permeate = 400 × 0,80 = 320 m³/ngày (TDS ≈ 20 mg/L).",
-          "Dòng cô đặc Brine = 400 − 320 = 80 m³/ngày.",
-          "Hệ số cô đặc CF ≈ 1 / (1 − 0,80) = 5,0 ⇒ TDS dòng Brine ≈ 4.920 mg/L."
+          "Tính độ kiềm tiêu thụ do thủy phân phèn nhôm: Kiềm tiêu thụ = 80 mg/L × 0,45 = 36,0 mg CaCO₃/L.",
+          "Tính độ kiềm còn lại sau châm phèn: Kiềm dư = 55 − 36,0 = 19,0 mg CaCO₃/L.",
+          "So sánh với ngưỡng đệm tối thiểu 30 mg CaCO₃/L: 19,0 < 30,0 mg/L → nguy cơ tụt pH! Lượng kiềm thiếu hụt = 30,0 − 19,0 = 11,0 mg CaCO₃/L.",
+          "Tính liều hóa chất nâng kiềm bổ sung: NaHCO₃ = 11,0 × 1,68 = 18,5 mg/L (hoặc vôi tôi Ca(OH)₂: 11,0 × 0,74 = 8,1 mg/L)."
         ],
-        "ans": "Permeate 320 m³/ng · Brine 80 m³/ng (~4.920 mg/L TDS)"
+        "ans": "Tiêu thụ = 36,0 mg/L · Dư = 19,0 mg/L (< 30 → tụt pH) · Thiếu = 11,0 mg CaCO₃/L (cần 18,5 mg NaHCO₃/L)"
+      }
+    },
+    {
+      "id": "P35",
+      "ch": "ch03",
+      "code": "3.4",
+      "level": "ops",
+      "free": true,
+      "cat": "chemical",
+      "en": {
+        "title": "DAF Air-to-Solids (A/S) Ratio & Pressurized Recycle Rate at 5 bar",
+        "q": "A dissolved air flotation (DAF) unit treats Q = 400 m³/d of oily food-processing wastewater with influent TSS = 600 mg/L. At 25 °C, clean air mass solubility in water is Cs = 20 mg/L (17.0 mL/L at 1.2 mg/mL air density). The saturator operates at P = 5.0 atm gauge with dissolution efficiency f = 0.80 and a pressurized recycle ratio R = 25% of Q. Calculate the recycle flow Qr (m³/d) and the air-to-solids ratio A/S (kg air/kg TSS).",
+        "trap": "Plugging gauge pressure (5.0 atm) straight into (f × P − 1) without adding 1.0 atm atmospheric pressure (gives A/S = 0.0250), or assuming ideal f = 1.0 instead of real saturator efficiency f = 0.80 (overestimates A/S = 0.0417).",
+        "steps": [
+          "Convert gauge pressure to absolute pressure: Pabs = 5.0 + 1.0 = 6.0 atm.",
+          "Air released per liter of pressurized recycle water (Metcalf & Eddy 5e): ΔCair = Cs × (f × Pabs − 1) = 20 × (0.80 × 6.0 − 1) = 20 × 3.8 = 76.0 mg air/L.",
+          "Pressurized recycle flow: Qr = R × Q = 0.25 × 400 = 100 m³/d (daily air released = 100 × 76.0 / 1,000 = 7.60 kg/d; daily TSS load = 400 × 600 / 1,000 = 240 kg/d).",
+          "Air-to-solids ratio: A/S = (Qr × 76.0) / (Q × 600) = (0.25 × 76.0) / 600 = 19.0 / 600 = 0.0317 kg air/kg TSS (right inside the 0.02–0.04 ideal DAF target)."
+        ],
+        "ans": "Qr = 100 m³/d; A/S = 0.0317 kg air/kg TSS (within 0.02–0.04 target)"
       },
-      "ch": "ch07"
+      "vi": {
+        "title": "Tỷ số Khí/Cặn (A/S) bể tuyển nổi DAF & Lưu lượng tuần hoàn áp lực 5 bar",
+        "q": "Một bể tuyển nổi khí hòa tan (DAF) xử lý Q = 400 m³/ngày nước thải chế biến thực phẩm chứa dầu mỡ có TSS đầu vào = 600 mg/L. Ở 25 °C, độ tan khối lượng của không khí sạch trong nước là Cs = 20 mg/L (tương đương 17,0 mL/L ở khối lượng riêng khí 1,2 mg/mL). Bình bão hòa vận hành ở áp suất dư P = 5,0 atm (≈ 5 bar dư) với hiệu suất hòa tan f = 0,80 và tỷ lệ tuần hoàn áp lực R = 25% Q. Tính lưu lượng tuần hoàn Qr (m³/ngày) và tỷ số khí/cặn A/S (kg khí/kg TSS).",
+        "trap": "Thay trực tiếp áp suất dư 5,0 atm vào (f × P − 1) mà quên cộng 1,0 atm áp suất khí quyển (ra sai A/S = 0,0250), hoặc lấy lý tưởng f = 1,0 thay vì hiệu suất bình bão hòa thực tế f = 0,80 (tính vống lên A/S = 0,0417).",
+        "steps": [
+          "Đổi áp suất dư sang áp suất tuyệt đối: Pabs = 5,0 + 1,0 = 6,0 atm.",
+          "Lượng khí vi bọt giải phóng trên mỗi lít nước tuần hoàn (Metcalf & Eddy 5e / TCVN 7957:2023): ΔCkhí = Cs × (f × Pabs − 1) = 20 × (0,80 × 6,0 − 1) = 20 × 3,8 = 76,0 mg khí/L.",
+          "Lưu lượng tuần hoàn áp lực: Qr = 0,25 × 400 = 100 m³/ngày (lượng khí tách ra = 100 × 76,0 / 1.000 = 7,60 kg/ngày; tải cặn TSS = 400 × 600 / 1.000 = 240 kg/ngày).",
+          "Tỷ số khí/cặn: A/S = (Qr × 76,0) / (Q × 600) = (0,25 × 76,0) / 600 = 19,0 / 600 = 0,0317 kg khí/kg TSS (nằm chuẩn trong dải tối ưu 0,02–0,04 cho bể DAF)."
+        ],
+        "ans": "Qr = 100 m³/ngày; A/S = 0,0317 kg khí/kg TSS (đạt dải chuẩn 0,02–0,04)"
+      }
+    },
+    {
+      "id": "P36",
+      "ch": "ch03",
+      "code": "3.5",
+      "level": "design",
+      "free": true,
+      "cat": "chemical",
+      "en": {
+        "title": "Lamella Plate Settler (60° Inclination): Effective Projected Area & True Overflow Rate",
+        "q": "A lamella clarifier treats Q = 2,400 m³/d (100 m³/h) using N = 120 inclined plates. Each plate measures W = 1.0 m wide × L = 2.0 m long (area Ap = 2.0 m²) and is tilted at θ = 60° from horizontal (cos 60° = 0.50). Calculate the total effective horizontal projected settling area Aeff (m²) and the true lamella surface overflow rate SOR in m³/(m²·d) and m/h.",
+        "trap": "Multiplying by sin 60° (0.866) instead of cos 60° (0.50) — this inflates effective area to 207.8 m², overestimating settling capacity by 73% and causing severe floc washout!",
+        "steps": [
+          "Actual surface area per plate: Ap = W × L = 1.0 m × 2.0 m = 2.0 m².",
+          "Horizontal projected settling area per plate at θ = 60°: Aproj = Ap × cos 60° = 2.0 × 0.50 = 1.0 m².",
+          "Total effective settling area across 120 plates: Aeff = 120 × 1.0 = 120 m².",
+          "True lamella SOR (Metcalf & Eddy 5e / WEF MOP 8): SOR = Q / Aeff = 2,400 / 120 = 20.0 m³/(m²·d) = 100 / 120 = 0.83 m/h (well within the typical 0.6–1.2 m/h design window)."
+        ],
+        "ans": "Aeff = 120 m²; SOR = 20.0 m³/(m²·d) = 0.83 m/h (meets 0.6–1.2 m/h target)"
+      },
+      "vi": {
+        "title": "Bể lắng tấm nghiêng Lamella (60°): Diện tích hình chiếu hữu ích & Tải trọng bề mặt thực",
+        "q": "Một bể lắng Lamella xử lý Q = 2.400 m³/ngày (100 m³/h), lắp đặt N = 120 tấm lắng nghiêng kích thước mỗi tấm rộng W = 1,0 m × dài L = 2,0 m (diện tích Ap = 2,0 m²), đặt nghiêng góc θ = 60° so với phương ngang (cos 60° = 0,50). Tính tổng diện tích lắng hình chiếu hữu ích Aeff (m²) và tải trọng bề mặt thực SOR theo m³/(m²·ngày) và m/h.",
+        "trap": "Dùng nhầm sin 60° (0,866) thay vì cos 60° (0,50) — làm đội diện tích lắng ảo lên 207,8 m², ước tính vống năng lực lắng tới 73% và gây trôi bông cặn nghiêm trọng!",
+        "steps": [
+          "Diện tích bản mặt của 1 tấm nghiêng: Ap = 1,0 m × 2,0 m = 2,0 m².",
+          "Diện tích hình chiếu ngang hữu ích của 1 tấm ở góc nghiêng 60°: Aproj = Ap × cos 60° = 2,0 × 0,50 = 1,0 m².",
+          "Tổng diện tích lắng hữu ích của 120 tấm: Aeff = 120 × 1,0 = 120 m².",
+          "Tải trọng bề mặt Lamella thực (Metcalf & Eddy 5e / TCVN 7957:2023): SOR = Q / Aeff = 2.400 / 120 = 20,0 m³/(m²·ngày) = 100 / 120 = 0,83 m/h (đạt chuẩn 0,6–1,2 m/h)."
+        ],
+        "ans": "Aeff = 120 m²; SOR = 20,0 m³/(m²·ngày) = 0,83 m/h (đạt chuẩn 0,6–1,2 m/h)"
+      }
+    },
+    {
+      "id": "P06",
+      "free": true,
+      "cat": "biology",
+      "en": {
+        "title": "F/M Ratio Calculation (MLVSS vs. MLSS Trap)",
+        "q": "An aeration basin (V = 1,200 m³) operates at MLSS = 3,500 mg/L (75% volatile fraction). Influent is Q = 3,000 m³/d with BOD₅ = 280 mg/L. Calculate F/M (kg BOD / kg MLVSS·d).",
+        "trap": "Using MLSS instead of MLVSS when the question asks for kg BOD / kg MLVSS·d.",
+        "steps": [
+          "Food (F) = (3,000 × 280) / 1,000 = 840 kg BOD₅/d.",
+          "MLVSS = 3,500 × 0.75 = 2,625 mg/L = 2.625 kg/m³.",
+          "Microorganisms (M) = 1,200 m³ × 2.625 kg/m³ = 3,150 kg MLVSS.",
+          "F/M = 840 / 3,150 = 0.267 d⁻¹ (ideal conventional range 0.20–0.40)."
+        ],
+        "ans": "F/M = 0.27 kg BOD / kg MLVSS·d"
+      },
+      "vi": {
+        "title": "Tính tỷ số F/M (Bẫy nhầm MLSS và MLVSS)",
+        "q": "Bể Aerotank thể tích V = 1.200 m³ vận hành ở MLSS = 3.500 mg/L (tỷ lệ hữu cơ bay hơi MLVSS/MLSS = 0,75). Lưu lượng Q = 3.000 m³/ngày, BOD₅ = 280 mg/L. Tính tỷ số F/M theo MLVSS.",
+        "trap": "Lấy thẳng MLSS = 3.500 mg/L thay vì nhân 0,75 để ra sinh khối hoạt tính MLVSS.",
+        "steps": [
+          "Tổng tải chất hữu cơ F = (3.000 × 280) / 1.000 = 840 kg BOD₅/ngày.",
+          "MLVSS = 3.500 × 0,75 = 2.625 mg/L = 2,625 kg/m³.",
+          "Tổng sinh khối M = 1.200 × 2,625 = 3.150 kg MLVSS.",
+          "F/M = 840 / 3.150 = 0,267 ngày⁻¹ (nằm gọn trong vùng tối ưu 0,20–0,40)."
+        ],
+        "ans": "F/M = 0,27 kg BOD / kg MLVSS·ngày"
+      },
+      "ch": "ch04",
+      "code": "4.1",
+      "level": "core"
+    },
+    {
+      "id": "P08",
+      "free": true,
+      "cat": "biology",
+      "en": {
+        "title": "SVI 30-Minute Settleometer & Bulking Diagnosis",
+        "q": "A 1,000 mL graduated cylinder shows 630 mL of settled sludge after 30 minutes (SV30). The mixed liquor MLSS is 3,000 mg/L. Compute SVI and diagnose settling status.",
+        "trap": "Forgetting the × 1,000 unit factor (dividing 630 by 3,000 gives 0.21 instead of 210 mL/g).",
+        "steps": [
+          "SVI = (SV30 mL/L × 1,000 mg/g) / MLSS (mg/L).",
+          "SVI = (630 × 1,000) / 3,000 = 210 mL/g.",
+          "Since SVI > 150 mL/g (and > 200), the plant is experiencing severe filamentous bulking — inspect DO, F/M, and nutrient ratio."
+        ],
+        "ans": "SVI = 210 mL/g (Severe Filamentous Bulking)"
+      },
+      "vi": {
+        "title": "Chỉ số Thể tích Bùn SVI (Thí nghiệm SV30) & Chẩn đoán Bulking",
+        "q": "Đong 1.000 mL hỗn hợp bùn trong ống đong, sau 30 phút lớp bùn lắng chiếm 630 mL (SV30 = 630 mL/L). Nồng độ MLSS = 3.000 mg/L. Tính SVI và đánh giá tình trạng bùn.",
+        "trap": "Quên nhân 1.000 khi đổi đơn vị mg sang g (tính ra 0,21 thay vì 210 mL/g).",
+        "steps": [
+          "SVI (mL/g) = (SV30 × 1.000) / MLSS = (630 × 1.000) / 3.000 = 210 mL/g.",
+          "Ngưỡng khỏe là 80–150 mL/g. Với SVI = 210 mL/g (> 200), bùn đang bị phồng sợi (filamentous bulking) nặng, nguy cơ trôi bùn qua máng tràn cao."
+        ],
+        "ans": "SVI = 210 mL/g (Bùn bị Bulking nặng)"
+      },
+      "ch": "ch04",
+      "code": "4.2",
+      "level": "core"
+    },
+    {
+      "id": "P05",
+      "free": true,
+      "cat": "hydraulics",
+      "en": {
+        "title": "Circular Clarifier SOR & Weir Overflow Rate (0.785 D² Trap)",
+        "q": "A circular secondary clarifier has a diameter of 20 m and receives Q = 6,280 m³/d. Compute Surface Overflow Rate (SOR) and Weir Overflow Rate (WOR) assuming a full peripheral weir.",
+        "trap": "Using radius (10 m) in 0.785 × D² or dividing by area instead of circumference (πD) for WOR.",
+        "steps": [
+          "Area A = 0.7854 × 20² = 314.16 m².",
+          "SOR = Q / A = 6,280 / 314.16 = 20.0 m³/m²·d (0.83 m/h — within 16–28 m³/m²·d).",
+          "Weir length L = π × D = 3.1416 × 20 = 62.83 m.",
+          "WOR = Q / L = 6,280 / 62.83 = 100.0 m³/m·d (safe, well below 185 m³/m·d)."
+        ],
+        "ans": "SOR = 20.0 m³/m²·d · WOR = 100.0 m³/m·d"
+      },
+      "vi": {
+        "title": "Bể lắng tròn thứ cấp: Tải bề mặt SOR & Tải máng tràn WOR (Bẫy 0,785 D²)",
+        "q": "Bể lắng thứ cấp hình tròn đường kính D = 20 m tiếp nhận lưu lượng Q = 6.280 m³/ngày, máng tràn vòng quanh chu vi bể. Tính tải bề mặt SOR và tải máng tràn WOR.",
+        "trap": "Thay bán kính 10 m vào 0,785 × D² khiến SOR sai tăng vọt 4 lần!",
+        "steps": [
+          "Diện tích mặt bể: A = 0,7854 × 20² = 314,16 m².",
+          "Tải bề mặt SOR = 6.280 / 314,16 = 20,0 m³/m²·ngày (= 0,83 m/h — đạt chuẩn 16–28 m³/m²·ngày).",
+          "Chiều dài máng tràn chu vi: L = π × 20 = 62,83 m.",
+          "Tải máng tràn WOR = 6.280 / 62,83 = 100,0 m³/m·ngày (an toàn, thấp hơn trần 185 m³/m·ngày)."
+        ],
+        "ans": "SOR = 20,0 m³/m²·ngày · WOR = 100,0 m³/m·ngày"
+      },
+      "ch": "ch04",
+      "code": "4.3",
+      "level": "ops"
+    },
+    {
+      "id": "P07",
+      "free": true,
+      "cat": "biology",
+      "en": {
+        "title": "Sludge Age (SRT / MCRT) Including Effluent TSS Loss",
+        "q": "Aeration volume = 1,000 m³, MLSS = 3,000 mg/L. Waste sludge Q_was = 25 m³/d at X_was = 8,000 mg/L. Effluent Q_eff = 2,500 m³/d carries TSS_eff = 20 mg/L. Calculate true SRT (days).",
+        "trap": "Omitting the effluent TSS solids leaving over the weir (2,500 × 20 / 1,000 = 50 kg/d) — overestimates SRT by 25%!",
+        "steps": [
+          "Total solids inventory in aeration = (1,000 × 3,000) / 1,000 = 3,000 kg.",
+          "Intentional WAS wasted = (25 × 8,000) / 1,000 = 200 kg/d.",
+          "Unintentional effluent solids loss = (2,500 × 20) / 1,000 = 50 kg/d.",
+          "True SRT = 3,000 / (200 + 50) = 12.0 days."
+        ],
+        "ans": "12.0 days (without effluent TSS it falsely reads 15.0 d!)"
+      },
+      "vi": {
+        "title": "Tính Tuổi Bùn SRT (MCRT) — Bẫy bỏ sót TSS thất thoát đầu ra",
+        "q": "Bể hiếu khí V = 1.000 m³, MLSS = 3.000 mg/L. Xả bùn dư Q_xả = 25 m³/ngày có nồng độ X_xả = 8.000 mg/L. Nước sau lắng Q_ra = 2.500 m³/ngày mang theo TSS = 20 mg/L. Tính tuổi bùn SRT thực tế.",
+        "trap": "Bỏ quên lượng bùn trôi theo nước đầu ra (50 kg/ngày) khiến tuổi bùn bị thổi phồng từ 12 lên 15 ngày!",
+        "steps": [
+          "Tổng lượng bùn trong bể hiếu khí = (1.000 × 3.000) / 1.000 = 3.000 kg.",
+          "Bùn xả chủ động WAS = (25 × 8.000) / 1.000 = 200 kg/ngày.",
+          "Bùn thất thoát qua máng tràn = (2.500 × 20) / 1.000 = 50 kg/ngày.",
+          "Tuổi bùn SRT thực tế = 3.000 / (200 + 50) = 12,0 ngày."
+        ],
+        "ans": "12,0 ngày"
+      },
+      "ch": "ch04",
+      "code": "4.4",
+      "level": "ops"
+    },
+    {
+      "id": "P37",
+      "ch": "ch04",
+      "code": "4.5",
+      "level": "design",
+      "free": true,
+      "cat": "biology",
+      "en": {
+        "title": "Aeration Oxygen Demand (AOR) & Blower Airflow Sizing (Fine-Bubble Diffusers)",
+        "q": "An activated sludge basin treats Q = 2,000 m³/d, removing 250 mg/L of BOD₅ (1.2 kg O₂/kg BOD₅) and nitrifying 30 mg/L of NH₄⁺-N (4.57 kg O₂/kg NH₄⁺-N). Given a field-to-standard transfer factor αF = 0.50 (SOTR = AOR / αF), fine-bubble diffuser SOTE = 24% at 4.5 m depth, and oxygen content of standard air = 0.275 kg O₂/Nm³, calculate AOR (kg O₂/d), SOTR (kg O₂/d), and required blower airflow (Nm³/d and Nm³/h).",
+        "trap": "Sizing blowers straight from AOR = 874.2 kg O₂/d and forgetting the αF = 0.50 dirty-water & diffuser-fouling factor — this undersizes the blower by 2× (552 vs. 1,104 Nm³/h) and crashes nitrification!",
+        "steps": [
+          "Carbonaceous BOD₅ oxygen demand: Load = (2,000 × 250) / 1,000 = 500 kg/d → O₂(BOD) = 500 × 1.2 = 600.0 kg O₂/d.",
+          "Nitrification oxygen demand: Load = (2,000 × 30) / 1,000 = 60 kg NH₄⁺-N/d → O₂(N) = 60 × 4.57 = 274.2 kg O₂/d.",
+          "Total Actual Oxygen Requirement: AOR = 600.0 + 274.2 = 874.2 kg O₂/d.",
+          "Convert AOR to clean-water Standard Oxygen Transfer Rate (Metcalf & Eddy 5e / WEF MOP 8): SOTR = AOR / αF = 874.2 / 0.50 = 1,748.4 kg O₂/d.",
+          "Required blower airflow: Qair = SOTR / (0.275 × 0.24) = 1,748.4 / 0.066 = 26,491 Nm³/d = 1,104 Nm³/h."
+        ],
+        "ans": "AOR = 874.2 kg O₂/d; SOTR = 1,748.4 kg O₂/d; Airflow = 26,491 Nm³/d (1,104 Nm³/h)"
+      },
+      "vi": {
+        "title": "Nhu cầu Oxy thực tế (AOR) & Tính lưu lượng máy thổi khí (Đĩa bọt mịn)",
+        "q": "Một bể Aerotank xử lý Q = 2.000 m³/ngày, khử 250 mg/L BOD₅ (hệ số 1,2 kg O₂/kg BOD₅) và nitrat hóa 30 mg/L NH₄⁺-N (hệ số 4,57 kg O₂/kg NH₄⁺-N). Cho hệ số hiệu chỉnh nước thải và cáu cặn αF = 0,50 (SOTR = AOR / 0,50), hiệu suất truyền oxy đĩa bọt mịn SOTE = 24% ở độ sâu ngập 4,5 m, hàm lượng oxy trong không khí chuẩn là 0,275 kg O₂/Nm³. Tính AOR, SOTR (kg O₂/ngày) và lưu lượng máy thổi khí (Nm³/ngày và Nm³/h).",
+        "trap": "Chọn công suất máy thổi khí thẳng từ AOR = 874,2 kg O₂/ngày mà quên chia hệ số nước thải & nghẹt đĩa αF ≈ 0,50 — khiến máy thổi khí thiếu hụt gấp 2 lần (552 thay vì 1.104 Nm³/h), bể thiếu DO và mất nitrat hóa!",
+        "steps": [
+          "Oxy khử BOD₅: Tải BOD₅ = (2.000 × 250) / 1.000 = 500 kg/ngày → O₂(BOD) = 500 × 1,2 = 600,0 kg O₂/ngày.",
+          "Oxy cho Nitrat hóa: Tải NH₄⁺-N = (2.000 × 30) / 1.000 = 60 kg/ngày → O₂(N) = 60 × 4,57 = 274,2 kg O₂/ngày.",
+          "Tổng nhu cầu oxy thực tế: AOR = 600,0 + 274,2 = 874,2 kg O₂/ngày.",
+          "Quy đổi sang nhu cầu oxy tiêu chuẩn nước sạch (Metcalf & Eddy 5e / TCVN 7957:2023): SOTR = AOR / αF = 874,2 / 0,50 = 1.748,4 kg O₂/ngày.",
+          "Lưu lượng gió máy thổi khí: Qkhí = 1.748,4 / (0,275 × 0,24) = 1.748,4 / 0,066 = 26.491 Nm³/ngày = 1.104 Nm³/h."
+        ],
+        "ans": "AOR = 874,2 kg O₂/ngày; SOTR = 1.748,4 kg O₂/ngày; Lưu lượng khí = 26.491 Nm³/ngày (1.104 Nm³/h)"
+      }
+    },
+    {
+      "id": "P02",
+      "free": true,
+      "cat": "biology",
+      "en": {
+        "title": "The 7.14 Alkalinity Crash & Baking Soda (NaHCO₃) Dose",
+        "q": "A 1,000 m³/d aerobic plant nitrifies 35 mg/L of NH₄⁺-N (no anoxic zone). Influent alkalinity is 180 mg/L as CaCO₃. To maintain 80 mg/L residual alkalinity, how many kg/day of NaHCO₃ (1.68 mg NaHCO₃ per mg CaCO₃) must be dosed?",
+        "trap": "Forgetting to include the 80 mg/L safety buffer (only dosing to zero alkalinity still crashes pH!).",
+        "steps": [
+          "Alkalinity consumed = 35 mg/L × 7.14 = 249.9 mg/L as CaCO₃.",
+          "Total alkalinity needed = 249.9 + 80 (residual buffer) = 329.9 mg/L as CaCO₃.",
+          "Deficit = 329.9 − 180 = 149.9 mg/L as CaCO₃.",
+          "NaHCO₃ dose = 149.9 × 1.68 = 251.8 mg/L → Mass = (1,000 × 251.8) / 1,000 = 251.8 kg/day."
+        ],
+        "ans": "252 kg NaHCO₃/day"
+      },
+      "vi": {
+        "title": "Bẫy tụt pH do Nitrat hóa (Quy tắc 7,14) & Tính lượng NaHCO₃ bù kiềm",
+        "q": "Trạm hiếu khí 1.000 m³/ngày (chưa có ngăn Anoxic) nitrat hóa 35 mg/L NH₄⁺-N. Độ kiềm đầu vào là 180 mg CaCO₃/L. Để giữ độ kiềm dư an toàn 80 mg/L, cần châm bao nhiêu kg NaHCO₃/ngày (biết cần 1,68 mg NaHCO₃ cho 1 mg CaCO₃)?",
+        "trap": "Quên cộng 80 mg/L độ kiềm dư an toàn (chỉ bù về 0 mg/L thì pH vẫn sập dưới 6,0!).",
+        "steps": [
+          "Kiềm tiêu thụ cho Nitrat hóa = 35 × 7,14 = 249,9 mg CaCO₃/L.",
+          "Tổng kiềm cần có = 249,9 + 80 (kiềm dư an toàn) = 329,9 mg CaCO₃/L.",
+          "Kiềm thiếu hụt = 329,9 − 180 = 149,9 mg CaCO₃/L.",
+          "Liều NaHCO₃ = 149,9 × 1,68 = 251,8 mg/L ⇒ Khối lượng = (1.000 × 251,8) / 1.000 = 251,8 kg/ngày."
+        ],
+        "ans": "252 kg NaHCO₃/ngày"
+      },
+      "ch": "ch05",
+      "code": "5.1",
+      "level": "core"
     },
     {
       "id": "P21",
       "free": true,
       "cat": "biology",
       "en": {
-        "title": "P21 · Internal Nitrate Recycle (IR) & Maximum Theoretical Denitrification",
+        "title": "Internal Nitrate Recycle (IR) & Maximum Theoretical Denitrification",
         "q": "In a Modified Ludzack-Ettinger (MLE) plant with RAS = 100% Q and Internal Recycle IR = 300% Q, what is the theoretical maximum % of nitrate (NO₃⁻) returned to the Anoxic zone?",
         "trap": "Ignoring RAS return (total return = IR + RAS = 4.0 Q, not 3.0 Q)!",
         "steps": [
@@ -860,7 +953,7 @@ window.WT_STUDY_PACK_DATA = {
         "ans": "80.0% max theoretical NO₃⁻ return"
       },
       "vi": {
-        "title": "P21 · Tỷ lệ tuần hoàn nội bộ (IR) & Trần hiệu suất khử Nitrat trong bể MLE (AO)",
+        "title": "Tỷ lệ tuần hoàn nội bộ (IR) & Trần hiệu suất khử Nitrat trong bể MLE (AO)",
         "q": "Trạm xử lý theo công nghệ A/O (MLE) có tuần hoàn bùn RAS = 100% Q và tuần hoàn nội bộ IR = 300% Q. Hiệu suất khử Nitrat tối đa theo lý thuyết là bao nhiêu %?",
         "trap": "Quên cộng thêm tỷ lệ RAS vào tổng vòng tuần hoàn (tổng R = IR + RAS = 4,0 Q), hoặc tăng IR lên 600–800% gây tốn điện và kéo quá nhiều O₂ hòa tan về ngăn Anoxic!",
         "steps": [
@@ -869,14 +962,16 @@ window.WT_STUDY_PACK_DATA = {
         ],
         "ans": "80,0% (không nên đẩy IR > 400% vì kéo theo DO)"
       },
-      "ch": "ch05"
+      "ch": "ch05",
+      "code": "5.2",
+      "level": "core"
     },
     {
       "id": "P22",
       "free": true,
       "cat": "biology",
       "en": {
-        "title": "P22 · MBBR Media Surface Area Sizing for BOD Removal",
+        "title": "MBBR Media Surface Area Sizing for BOD Removal",
         "q": "An industrial MBBR tank must remove 400 kg BOD₅/d using K1/K3 plastic carriers (protected surface area = 500 m²/m³) at 50% fill ratio and SALR = 8 g BOD₅/m²·d. What total tank volume (m³) is needed?",
         "trap": "Forgetting to divide required media volume by the 50% fill fraction (0.50) to get the actual concrete tank volume!",
         "steps": [
@@ -887,7 +982,7 @@ window.WT_STUDY_PACK_DATA = {
         "ans": "200 m³ tank (containing 100 m³ media at 50% fill)"
       },
       "vi": {
-        "title": "P22 · Tính thể tích bể MBBR & lượng giá thể đệm di động (Bẫy hệ số điền đầy)",
+        "title": "Tính thể tích bể MBBR & lượng giá thể đệm di động (Bẫy hệ số điền đầy)",
         "q": "Bể MBBR cần khử 400 kg BOD₅/ngày bằng giá thể có diện tích bề mặt hiệu dụng 500 m²/m³, tải trọng bề mặt SALR = 8 g BOD₅/m²·ngày, tỷ lệ điền đầy 50%. Tính thể tích giá thể và thể tích bể MBBR.",
         "trap": "Tính xong 100 m³ giá thể rồi lấy luôn 100 m³ làm thể tích bể (quên chia tỷ lệ điền đầy 50% — nhồi > 67% giá thể sẽ kẹt cứng không đảo trộn được!).",
         "steps": [
@@ -897,14 +992,110 @@ window.WT_STUDY_PACK_DATA = {
         ],
         "ans": "100 m³ giá thể · Thể tích bể = 200 m³"
       },
-      "ch": "ch05"
+      "ch": "ch05",
+      "code": "5.3",
+      "level": "ops"
+    },
+    {
+      "id": "P38",
+      "ch": "ch05",
+      "code": "5.4",
+      "level": "ops",
+      "free": true,
+      "cat": "hydraulics",
+      "en": {
+        "title": "SBR Decanter Peak Discharge Surge & Downstream UV/Filter Hydraulic Sizing",
+        "q": "A 3-basin Sequencing Batch Reactor (SBR) treats an average flow Qavg = 3,600 m³/d (150 m³/h). Each basin operates 4 cycles/day (12 staggered decants/day total, with only 1 basin decanting at a time), and each decant lasts 48 min (0.80 h). Calculate the effluent volume per decant, the instantaneous decanter discharge rate (m³/h), and the peak hydraulic surge factor relative to Qavg.",
+        "trap": "Sizing a downstream cloth disk filter or UV disinfection channel for Qavg = 150 m³/h instead of the 375 m³/h decanter surge — without a post-SBR equalization basin, filters overflow and UV dose drops far below spec during every decant!",
+        "steps": [
+          "Total decant cycles per day across 3 basins: 3 × 4 = 12 decants/d.",
+          "Volume discharged per single decant event: Vdec = 3,600 m³/d / 12 = 300 m³.",
+          "Instantaneous decanter discharge flow (Metcalf & Eddy 5e / WEF MOP 8): Qdec = Vdec / tdec = 300 m³ / (48/60 h) = 300 / 0.80 = 375 m³/h.",
+          "Peak hydraulic surge ratio vs. average hourly flow: 375 / 150 = 2.5× Qavg (size downstream UV/filters for 375 m³/h or add a post-SBR equalization tank)."
+        ],
+        "ans": "Vdec = 300 m³; Qdec = 375 m³/h (2.5× Qavg surge)"
+      },
+      "vi": {
+        "title": "Sốc lưu lượng xả gạn Decanter bể SBR & Thiết kế thủy lực lọc/UV phía sau",
+        "q": "Một cụm bể sinh học theo mẻ SBR gồm 3 đơn nguyên xử lý lưu lượng trung bình Qavg = 3.600 m³/ngày (150 m³/h). Mỗi bể chạy 4 chu kỳ/ngày (tổng 12 lần xả gạn lệch pha/ngày, mỗi thời điểm chỉ 1 bể xả), thời gian mỗi lần xả gạn là 48 phút (0,80 h). Tính thể tích xả mỗi mẻ, lưu lượng xả tức thời qua Decanter (m³/h) và hệ số sốc đỉnh so với Qavg.",
+        "trap": "Thiết kế bể lọc đĩa vải hoặc máng khử trùng UV phía sau theo Qavg = 150 m³/h thay vì 375 m³/h đỉnh xả Decanter — nếu không có bể điều hòa sau SBR, bể lọc sẽ tràn và liều UV sụt thảm mỗi khi mở xả!",
+        "steps": [
+          "Tổng số mẻ xả gạn trong ngày của 3 bể: 3 × 4 = 12 mẻ/ngày.",
+          "Thể tích nước sạch xả ra trong 1 mẻ: Vgạn = 3.600 / 12 = 300 m³.",
+          "Lưu lượng xả tức thời qua ống Decanter (Metcalf & Eddy 5e / TCVN 7957:2023): Qgạn = 300 m³ / (48/60 h) = 300 / 0,80 = 375 m³/h.",
+          "Hệ số sốc thủy lực so với lưu lượng giờ trung bình: 375 / 150 = 2,5× Qavg (phải chọn thiết bị lọc/UV theo 375 m³/h hoặc bố trí bể điều hòa sau SBR)."
+        ],
+        "ans": "Vgạn = 300 m³; Qgạn = 375 m³/h (sốc thủy lực 2,5× Qavg)"
+      }
+    },
+    {
+      "id": "P39",
+      "ch": "ch05",
+      "code": "5.5",
+      "level": "design",
+      "free": true,
+      "cat": "biology",
+      "en": {
+        "title": "External Carbon (Methanol) Dosing for Post-Anoxic Denitrification",
+        "q": "A 5,000 m³/d biological nutrient removal plant must denitrify ΔNO₃⁻-N = 16 mg/L in a post-anoxic zone using commercial liquid methanol (CH₃OH, density ρ = 0.79 kg/L). Using the practical field ratio of 3.0 mg CH₃OH per mg NO₃⁻-N removed (which accounts for cell synthesis and residual dissolved oxygen carryover), calculate the methanol dose (mg/L), daily mass (kg/d), and liquid feed rate (L/d and L/h).",
+        "trap": "Using the bare stoichiometric 1.9 mg/mg ratio (ignores biomass synthesis and DO carryover, causing nitrate breakthrough) or setting the metering pump in liters equal to kg/d (ignoring methanol's 0.79 kg/L density underdoses by 21%).",
+        "steps": [
+          "Required methanol concentration (US EPA / Metcalf & Eddy 5e practical ratio 3.0): Dose = 16 mg/L × 3.0 = 48.0 mg/L.",
+          "Daily methanol mass demand: Mass = (Q × Dose) / 1,000 = (5,000 × 48.0) / 1,000 = 240.0 kg/d.",
+          "Convert mass to liquid volume using ρ = 0.79 kg/L: V = 240.0 / 0.79 = 303.8 L/d.",
+          "Hourly metering pump feed rate: 303.8 / 24 = 12.7 L/h."
+        ],
+        "ans": "Dose = 48.0 mg/L; 240 kg/d = 303.8 L/d (12.7 L/h)"
+      },
+      "vi": {
+        "title": "Tính liều châm nguồn Carbon ngoài (Methanol) cho ngăn thiếu khí khử Nitrat sau hiếu khí",
+        "q": "Một trạm xử lý công suất Q = 5.000 m³/ngày cần khử ΔNO₃⁻-N = 16 mg/L tại ngăn thiếu khí (Post-Anoxic) bằng Methanol lỏng (CH₃OH, khối lượng riêng ρ = 0,79 kg/L). Sử dụng tỷ lệ thực tế 3,0 mg CH₃OH / mg NO₃⁻-N (đã kể đến tổng hợp sinh khối và oxy hòa tan dư cuốn theo), tính liều châm Methanol (mg/L), khối lượng tiêu thụ (kg/ngày) và lưu lượng bơm định lượng (L/ngày và L/h).",
+        "trap": "Dùng hệ số lý thuyết 1,9 mg/mg (bỏ qua sinh khối mới và DO dư khiến NO₃⁻-N vượt QCVN 14/40:2025) hoặc nhập thẳng 240 kg/ngày thành 240 L/ngày lên bơm định lượng (quên chia tỷ trọng 0,79 kg/L làm châm thiếu 21%)!",
+        "steps": [
+          "Nồng độ Methanol cần châm (US EPA / Metcalf & Eddy 5e tỷ lệ thực tế 3,0): Liều châm = 16 mg/L × 3,0 = 48,0 mg/L.",
+          "Khối lượng Methanol tiêu thụ mỗi ngày: M = (5.000 × 48,0) / 1.000 = 240,0 kg/ngày.",
+          "Đổi khối lượng sang thể tích dung dịch với ρ = 0,79 kg/L: V = 240,0 / 0,79 = 303,8 L/ngày.",
+          "Lưu lượng cài đặt bơm định lượng: 303,8 / 24 = 12,7 L/h."
+        ],
+        "ans": "Liều châm = 48,0 mg/L; 240 kg/ngày = 303,8 L/ngày (12,7 L/h)"
+      }
+    },
+    {
+      "id": "P04",
+      "free": true,
+      "cat": "sludge",
+      "en": {
+        "title": "The 99% → 80% Moisture Dewatering Volume Cut (20× Rule)",
+        "q": "A plant generates 40 m³/day of waste activated sludge at 1.0% dry solids (99% moisture). A screw press dewaters it to 20% dry solids (80% moisture). What is the final wet cake volume (m³/day)?",
+        "trap": "Thinking 99% → 80% is only a 19% volume reduction! Moisture % is deceptive; solids % doubled 20×.",
+        "steps": [
+          "Conservation of dry solids: V₁ × DS₁ = V₂ × DS₂.",
+          "40 m³/d × 1% = V₂ × 20% ⇒ V₂ = 40 / 20 = 2.0 m³/day.",
+          "Volume reduction = (40 − 2) / 40 = 95% (20× smaller haul volume!)."
+        ],
+        "ans": "2.0 m³/day (95% volume cut)"
+      },
+      "vi": {
+        "title": "Quy tắc giảm 20 lần thể tích khi ép bùn từ ẩm 99% xuống 80%",
+        "q": "Trạm phát sinh 40 m³/ngày bùn dư nồng độ 1% chất khô (độ ẩm 99%). Sau khi ép qua máy ép bùn trục vít đạt bánh bùn 20% chất khô (độ ẩm 80%), thể tích bùn ướt phải đem đi xử lý còn bao nhiêu m³/ngày?",
+        "trap": "Ảo giác phổ biến: thấy ẩm giảm từ 99% → 80% nên tưởng chỉ giảm 19% thể tích!",
+        "steps": [
+          "Bảo toàn khối lượng chất khô: V₁ × DS₁% = V₂ × DS₂%.",
+          "40 × 1% = V₂ × 20% ⇒ V₂ = 40 / 20 = 2,0 m³/ngày.",
+          "Tỷ lệ cắt giảm thể tích vận chuyển = (40 − 2) / 40 = 95% (nhỏ đi đúng 20 lần!)."
+        ],
+        "ans": "2,0 m³/ngày (giảm 95% thể tích)"
+      },
+      "ch": "ch06",
+      "code": "6.1",
+      "level": "core"
     },
     {
       "id": "P23",
       "free": true,
       "cat": "sludge",
       "en": {
-        "title": "P23 · Polymer Conditioning Dose & Daily Solution Preparation",
+        "title": "Polymer Conditioning Dose & Daily Solution Preparation",
         "q": "A belt filter press dewaters 2.5 metric tons/day of dry sludge solids using cationic polymer at 6 kg polymer / ton DS, mixed as a 0.2% (2 g/L) working solution. How much dry polymer and water are needed daily?",
         "trap": "Confusing wet sludge tons with DRY solids tons (a 10× error if sludge is 10% DS!).",
         "steps": [
@@ -914,7 +1105,7 @@ window.WT_STUDY_PACK_DATA = {
         "ans": "15 kg dry polymer + 7.5 m³ dilution water/day"
       },
       "vi": {
-        "title": "P23 · Tính lượng Polymer ép bùn theo tấn chất khô DS (Bẫy nhầm bùn ướt)",
+        "title": "Tính lượng Polymer ép bùn theo tấn chất khô DS (Bẫy nhầm bùn ướt)",
         "q": "Máy ép bùn băng tải xử lý 2,5 tấn chất khô (DS)/ngày với liều lượng Polymer cation 6 kg/tấn DS, pha thành dung dịch loãng 0,2% (2 kg/m³). Tính lượng bột Polymer và nước sạch pha mỗi ngày.",
         "trap": "Nhân nhầm liều 6 kg/tấn với số tấn bùn ƯỚT (làm sai lệch gấp 5–10 lần và gây trượt bánh bùn!).",
         "steps": [
@@ -923,40 +1114,571 @@ window.WT_STUDY_PACK_DATA = {
         ],
         "ans": "15 kg Polymer khô + 7,5 m³ nước pha/ngày"
       },
-      "ch": "ch06"
+      "ch": "ch06",
+      "code": "6.2",
+      "level": "core"
     },
     {
-      "id": "P24",
+      "id": "P09",
+      "free": true,
+      "cat": "sludge",
+      "en": {
+        "title": "Anaerobic Digester Van Kleeck Volatile Solids Reduction (VSR)",
+        "q": "Raw sludge fed to an anaerobic digester has 70% volatile solids (VS_in = 0.70). Digested sludge exits at 50% volatile solids (VS_out = 0.50). What is the true % VSR?",
+        "trap": "Computing (70 − 50) / 70 = 28.6%! That is WRONG because fixed solids stay constant while total solids shrink.",
+        "steps": [
+          "Van Kleeck formula: VSR (%) = [(VS_in − VS_out) / (VS_in − VS_in × VS_out)] × 100.",
+          "Numerator = 0.70 − 0.50 = 0.20.",
+          "Denominator = 0.70 − (0.70 × 0.50) = 0.70 − 0.35 = 0.35.",
+          "VSR = (0.20 / 0.35) × 100 = 57.1% (meets EPA 503 ≥ 38% Vector Attraction Reduction!)."
+        ],
+        "ans": "57.1% VSR"
+      },
+      "vi": {
+        "title": "Hiệu suất phân hủy chất rắn bay hơi bể phân hủy kỵ khí (Van Kleeck)",
+        "q": "Bùn tươi nạp vào bể phân hủy kỵ khí có tỷ lệ chất rắn bay hơi VS_vào = 70% (0,70). Bùn sau phân hủy còn VS_ra = 50% (0,50). Hiệu suất phân hủy VSR thực tế là bao nhiêu %?",
+        "trap": "Lấy (70 − 50) / 70 = 28,6% là SAI hoàn toàn, vì tổng khối lượng chất rắn đã giảm theo phần VS bị phân hủy thành khí!",
+        "steps": [
+          "Công thức Van Kleeck: VSR (%) = [(VS_vào − VS_ra) / (VS_vào − VS_vào × VS_ra)] × 100.",
+          "Tử số = 0,70 − 0,50 = 0,20.",
+          "Mẫu số = 0,70 − (0,70 × 0,50) = 0,35.",
+          "VSR = (0,20 / 0,35) × 100 = 57,1% (đạt chuẩn ổn định bùn ≥ 38%)."
+        ],
+        "ans": "57,1% VSR"
+      },
+      "ch": "ch06",
+      "code": "6.3",
+      "level": "ops"
+    },
+    {
+      "id": "P13",
+      "free": true,
+      "cat": "biology",
+      "en": {
+        "title": "UASB Biogas & Electrical CHP Potential from Brewery Wastewater",
+        "q": "A brewery sends 500 m³/d of wastewater at COD = 4,000 mg/L to a UASB reactor achieving 80% COD removal. Estimate daily methane (Nm³ CH₄/d) using 0.35 Nm³ CH₄/kg COD removed.",
+        "trap": "Using influent COD instead of REMOVED COD (forgetting to multiply by 0.80 removal efficiency).",
+        "steps": [
+          "Influent COD load = (500 × 4,000) / 1,000 = 2,000 kg COD/d.",
+          "Removed COD = 2,000 × 0.80 = 1,600 kg COD/d.",
+          "Methane yield = 1,600 × 0.35 = 560 Nm³ CH₄/day (~5,600 kWh_th/d, ~1,960 kWh_e/d at 35% CHP efficiency)."
+        ],
+        "ans": "560 Nm³ CH₄/day"
+      },
+      "vi": {
+        "title": "Tính sản lượng khí Metan (CH₄) từ bể UASB nước thải nhà máy bia",
+        "q": "Nhà máy bia xả 500 m³/ngày, COD = 4.000 mg/L vào bể UASB đạt hiệu suất xử lý 80%. Ước tính lượng khí CH₄ sinh ra mỗi ngày (0,35 Nm³ CH₄/kg COD khử).",
+        "trap": "Nhân thẳng với COD đầu vào mà quên nhân hiệu suất khử 80%!",
+        "steps": [
+          "Tổng tải COD đầu vào = (500 × 4.000) / 1.000 = 2.000 kg COD/ngày.",
+          "Lượng COD bị khử = 2.000 × 0,80 = 1.600 kg COD/ngày.",
+          "Sản lượng khí Metan = 1.600 × 0,35 = 560 Nm³ CH₄/ngày."
+        ],
+        "ans": "560 Nm³ CH₄/ngày"
+      },
+      "ch": "ch06",
+      "code": "6.4",
+      "level": "ops"
+    },
+    {
+      "id": "P40",
+      "ch": "ch06",
+      "code": "6.5",
+      "level": "design",
+      "free": true,
+      "cat": "biology",
+      "en": {
+        "title": "UASB Reactor Volumetric Organic Loading Rate (OLR) & VA/Alk Stability Check",
+        "q": "A UASB anaerobic reactor treats food-processing wastewater with Q = 1,200 m³/d and influent COD = 4,500 mg/L at a design volumetric organic loading rate OLR = 9.0 kg COD/(m³·d) and liquid height H = 6.0 m. Routine lab monitoring reports VFA = 420 mg/L (as HAc) and alkalinity = 1,200 mg CaCO₃/L (pH = 6.9). Calculate the required reactor volume V (m³), plan area A (m²), upflow velocity v (m/h), and diagnose reactor stability from the VA/Alk ratio.",
+        "trap": "Ignoring VA/Alk = 0.35 just because pH still reads 6.9 — bicarbonate alkalinity masks acid accumulation until buffer exhaustion; by the time pH drops below 6.5, methanogens are already dying and the reactor sours!",
+        "steps": [
+          "Daily COD mass load: LCOD = (1,200 × 4,500) / 1,000 = 5,400 kg COD/d.",
+          "Required UASB reactor volume: V = 5,400 / 9.0 = 600 m³ (hydraulic retention time HRT = 600 / 50 = 12.0 h).",
+          "Plan area & upflow velocity (Metcalf & Eddy 5e): A = 600 / 6.0 = 100 m² → v = (1,200 / 24) / 100 = 50 / 100 = 0.50 m/h (ideal 0.5–1.0 m/h for granular sludge retention).",
+          "Acidification stability check: VA/Alk = 420 / 1,200 = 0.35 — inside the 0.30–0.40 warning zone (healthy < 0.30). Immediately trim organic feed load or dose NaHCO₃ alkalinity before souring!"
+        ],
+        "ans": "V = 600 m³; A = 100 m² (v = 0.50 m/h); VA/Alk = 0.35 (Warning: cut load or dose NaHCO₃)"
+      },
+      "vi": {
+        "title": "Tải trọng hữu cơ thể tích (OLR) bể kỵ khí UASB & Chẩn đoán chua bể bằng tỷ số VA/Alk",
+        "q": "Một bể kỵ khí UASB xử lý nước thải thực phẩm Q = 1.200 m³/ngày, COD đầu vào = 4.500 mg/L, tải trọng thể tích thiết kế OLR = 9,0 kg COD/(m³·ngày), chiều cao cột nước H = 6,0 m. Kết quả phân tích phòng lab cho thấy VFA = 420 mg/L (theo HAc), độ kiềm Alk = 1.200 mg CaCO₃/L (pH vẫn đang là 6,9). Tính thể tích bể V (m³), diện tích mặt bằng A (m²), vận tốc dòng dâng v (m/h) và đánh giá ổn định kỵ khí qua tỷ số VA/Alk.",
+        "trap": "Chủ quan bỏ qua VA/Alk = 0,35 chỉ vì thấy pH vẫn ở 6,9 — hệ đệm bicarbonat che giấu lượng axit tích tụ; tới khi pH tụt dưới 6,5 thì vi sinh vật sinh metan đã chết hàng loạt và bể đã bị chua!",
+        "steps": [
+          "Tải lượng COD mỗi ngày: LCOD = (1.200 × 4.500) / 1.000 = 5.400 kg COD/ngày.",
+          "Thể tích bể UASB cần thiết: V = 5.400 / 9,0 = 600 m³ (thời gian lưu nước HRT = 600 / 50 = 12,0 h).",
+          "Diện tích mặt bằng & vận tốc dòng dâng (Metcalf & Eddy 5e / TCVN 7957:2023): A = 600 / 6,0 = 100 m² → v = (1.200 / 24) / 100 = 50 / 100 = 0,50 m/h (nằm chuẩn dải 0,5–1,0 m/h giữ bùn hạt).",
+          "Kiểm tra ổn định chua bể: VA/Alk = 420 / 1.200 = 0,35 — thuộc vùng cảnh báo 0,30–0,40 (an toàn < 0,30). Cần giảm tải COD hoặc châm kiềm NaHCO₃ ngay trước khi sập pH!"
+        ],
+        "ans": "V = 600 m³; A = 100 m² (v = 0,50 m/h); VA/Alk = 0,35 (Cảnh báo: giảm tải hoặc bù NaHCO₃)"
+      }
+    },
+    {
+      "id": "P19",
+      "free": true,
+      "cat": "reuse",
+      "en": {
+        "title": "MBR Membrane Area Sizing & Net Design Flux (LMH)",
+        "q": "Design an MBR hollow-fiber cassette system for Q_avg = 1,000 m³/d using a conservative net operating flux of 18 LMH (L/m²·h). How much total membrane surface area (m²) is required?",
+        "trap": "Mixing m³/d and L/m²·h without converting 1,000 m³/d → 41,667 L/h!",
+        "steps": [
+          "Convert flow to L/h: Q = (1,000 m³/d × 1,000 L/m³) / 24 h/d = 41,667 L/h.",
+          "Membrane area A = Q / Flux = 41,667 / 18 = 2,315 m².",
+          "Check peak flow (e.g., 1.8× Q_avg = 32.4 LMH short-term peak) and add 10–15% spare capacity for CIP/relaxation."
+        ],
+        "ans": "2,315 m² net membrane area"
+      },
+      "vi": {
+        "title": "Tính diện tích màng MBR theo thông lượng thiết kế thực (LMH)",
+        "q": "Thiết kế cụm màng sợi rỗng MBR cho trạm Q_tb = 1.000 m³/ngày với thông lượng thực (net flux) an toàn 18 LMH (L/m²·h). Cần tối thiểu bao nhiêu m² diện tích màng?",
+        "trap": "Quên đổi m³/ngày sang L/h (× 1.000 / 24) hoặc nhầm giữa Gross Flux (lúc hút) với Net Flux (đã trừ chu kỳ nghỉ/rửa ngược).",
+        "steps": [
+          "Đổi lưu lượng sang L/h: Q = (1.000 × 1.000) / 24 = 41.667 L/h.",
+          "Diện tích màng cần thiết: A = 41.667 / 18 = 2.315 m².",
+          "Cần kiểm tra thêm tại Q_max giờ (đảm bảo flux đỉnh ≤ 30–35 LMH) và tính dự phòng khi 1 module đi rửa hóa chất CIP."
+        ],
+        "ans": "2.315 m² diện tích màng"
+      },
+      "ch": "ch07",
+      "code": "7.1",
+      "level": "core"
+    },
+    {
+      "id": "P20",
+      "free": true,
+      "cat": "reuse",
+      "en": {
+        "title": "Reverse Osmosis (RO) Recovery & Brine Concentration Factor",
+        "q": "An RO polishing train treats 400 m³/d of UF filtrate at 80% recovery (feed TDS = 1,000 mg/L, 98% salt rejection). What are permeate flow, brine reject flow, and approximate brine TDS?",
+        "trap": "Forgetting that 80% recovery concentrates dissolved salts by 1 / (1 − 0.80) = 5× in the brine!",
+        "steps": [
+          "Permeate flow = 400 × 0.80 = 320 m³/d (permeate TDS ≈ 1,000 × 0.02 = 20 mg/L).",
+          "Brine reject flow = 400 − 320 = 80 m³/d.",
+          "Concentration Factor CF ≈ 1 / (1 − 0.80) = 5.0 → Brine TDS ≈ 5 × 1,000 ≈ 4,920 mg/L (check sewer discharge TDS/Cl⁻ ceiling!)."
+        ],
+        "ans": "Permeate 320 m³/d · Brine 80 m³/d (~4,920 mg/L TDS)"
+      },
+      "vi": {
+        "title": "Hệ số cô đặc nước thải đậm đặc RO (Brine) ở mức thu hồi 80%",
+        "q": "Hệ RO đánh bóng xử lý 400 m³/ngày nước sau UF ở tỷ lệ thu hồi 80% (TDS đầu vào 1.000 mg/L, loại muối 98%). Tính lưu lượng nước sạch, lưu lượng nước thải cô đặc (Brine) và TDS xấp xỉ của dòng Brine.",
+        "trap": "Quên kiểm tra nồng độ muối/Cl⁻ tăng gấp 5 lần trong dòng thải Brine — dễ vi phạm chuẩn xả thải nguồn tiếp nhận!",
+        "steps": [
+          "Nước sạch Permeate = 400 × 0,80 = 320 m³/ngày (TDS ≈ 20 mg/L).",
+          "Dòng cô đặc Brine = 400 − 320 = 80 m³/ngày.",
+          "Hệ số cô đặc CF ≈ 1 / (1 − 0,80) = 5,0 ⇒ TDS dòng Brine ≈ 4.920 mg/L."
+        ],
+        "ans": "Permeate 320 m³/ng · Brine 80 m³/ng (~4.920 mg/L TDS)"
+      },
+      "ch": "ch07",
+      "code": "7.2",
+      "level": "core"
+    },
+    {
+      "id": "P11",
+      "free": true,
+      "cat": "reuse",
+      "en": {
+        "title": "Cooling Tower Silica Ceiling (SiO₂ ≤ 150 mg/L) & Blowdown Rate",
+        "q": "A data center cooling tower evaporates 100 m³/d. Reclaimed makeup water has SiO₂ = 30 mg/L. What is the maximum safe Cycles of Concentration (CoC) to stay ≤ 150 mg/L basin SiO₂, and the required blowdown rate (m³/d)?",
+        "trap": "Dividing Evaporation by CoC instead of (CoC − 1) when computing Blowdown!",
+        "steps": [
+          "Max safe CoC = 150 / 30 = 5.0 cycles.",
+          "Blowdown B = E / (CoC − 1) = 100 / (5 − 1) = 25.0 m³/d.",
+          "Total Makeup M = E + B = 100 + 25 = 125 m³/d (check: M/B = 125/25 = 5.0 ✓)."
+        ],
+        "ans": "CoC_max = 5.0 · Blowdown = 25.0 m³/d"
+      },
+      "vi": {
+        "title": "Tháp giải nhiệt Data Center: Trần Silica 150 mg/L & Lưu lượng xả đáy",
+        "q": "Tháp giải nhiệt bay hơi 100 m³/ngày. Nước bù tái sử dụng có SiO₂ = 30 mg/L. Để giữ Silica trong bể tháp không vượt trần 150 mg/L, chu kỳ cô đặc CoC tối đa và lưu lượng xả đáy (Blowdown) là bao nhiêu?",
+        "trap": "Chia lượng bay hơi cho CoC thay vì (CoC − 1) khi tính xả đáy!",
+        "steps": [
+          "Chu kỳ cô đặc tối đa: CoC_max = 150 / 30 = 5,0 lần.",
+          "Lưu lượng xả đáy: B = E / (CoC − 1) = 100 / (5 − 1) = 25,0 m³/ngày.",
+          "Tổng nước bù cần cấp: M = E + B = 125 m³/ngày (kiểm tra M/B = 125/25 = 5,0 ✓)."
+        ],
+        "ans": "CoC_max = 5,0 · Xả đáy = 25,0 m³/ngày"
+      },
+      "ch": "ch07",
+      "code": "7.3",
+      "level": "ops"
+    },
+    {
+      "id": "P41",
+      "ch": "ch07",
+      "code": "7.4",
+      "level": "ops",
+      "free": true,
+      "cat": "hydraulics",
+      "en": {
+        "title": "Rapid Sand Filter Backwash Rate & Total Backwash Water Volume per Cycle",
+        "q": "One rapid sand filter cell has a surface area A = 18 m² and produces 2,880 m³/d of filtered effluent. It is backwashed once per day at an upflow fluidization velocity v = 36 m/h (10.0 L/(m²·s)) for t = 8 min. Calculate the backwash pump flow Qbw (m³/h and m³/min), the total backwash water volume per cycle Vbw (m³), and the backwash water share (%) of daily cell production.",
+        "trap": "Sizing the backwash pump at the normal downward filtration velocity (6–10 m/h) instead of the 36 m/h bed-fluidization rate — the sand bed never expands (20–30% target), trapping sticky solids and forming mudballs!",
+        "steps": [
+          "Verify velocity units: 36 m/h = (36 × 1,000) / 3,600 = 10.0 L/(m²·s).",
+          "Backwash pump capacity: Qbw = A × v = 18 m² × 36 m/h = 648 m³/h = 648 / 60 = 10.8 m³/min.",
+          "Total backwash water volume per 8-min cycle: Vbw = 10.8 m³/min × 8 min = 86.4 m³.",
+          "Backwash percentage of daily filtered output (Metcalf & Eddy 5e / WEF MOP 8): (86.4 / 2,880) × 100% = 3.0% (right inside the healthy 2–5% target range)."
+        ],
+        "ans": "Qbw = 648 m³/h (10.8 m³/min); Vbw = 86.4 m³ (3.0% of daily output)"
+      },
+      "vi": {
+        "title": "Lưu lượng bơm rửa ngược bể lọc cát nhanh & Tỷ lệ nước rửa lọc mỗi chu kỳ",
+        "q": "Một ngăn bể lọc cát nhanh có diện tích lọc A = 18 m², sản lượng nước lọc mỗi ngày là 2.880 m³/ngày và được rửa ngược 1 lần/ngày với cường độ rửa v = 36 m/h (10,0 L/(m²·s)) trong thời gian t = 8 phút. Tính lưu lượng bơm rửa lọc Qbw (m³/h và m³/phút), tổng thể tích nước rửa mỗi chu kỳ Vbw (m³) và tỷ lệ (%) nước rửa lọc so với sản lượng ngày.",
+        "trap": "Chọn bơm rửa ngược theo tốc độ lọc xuôi bình thường (6–10 m/h) thay vì tốc độ làm trương nở lớp cát 36 m/h — lớp cát không giãn nở được (mục tiêu 20–30%), cặn bám chặt tạo vón bùn (mudballs) làm tắc bể!",
+        "steps": [
+          "Kiểm tra quy đổi cường độ rửa: 36 m/h = (36 × 1.000) / 3.600 = 10,0 L/(m²·s).",
+          "Lưu lượng bơm rửa ngược: Qbw = A × v = 18 m² × 36 m/h = 648 m³/h = 10,8 m³/phút.",
+          "Tổng thể tích nước rửa lọc trong 8 phút: Vbw = 10,8 m³/phút × 8 phút = 86,4 m³.",
+          "Tỷ lệ nước rửa lọc so với sản lượng lọc ngày (Metcalf & Eddy 5e / TCVN 7957:2023): (86,4 / 2.880) × 100% = 3,0% (nằm chuẩn dải tiết kiệm 2–5%)."
+        ],
+        "ans": "Qbw = 648 m³/h (10,8 m³/phút); Vbw = 86,4 m³ (3,0% sản lượng lọc ngày)"
+      }
+    },
+    {
+      "id": "P42",
+      "ch": "ch07",
+      "code": "7.5",
+      "level": "design",
+      "free": true,
+      "cat": "reuse",
+      "en": {
+        "title": "MBR Temperature-Corrected Permeability (20 °C) & CIP Cleaning Trigger",
+        "q": "A hollow-fiber membrane bioreactor (MBR) operates at flux J = 18 LMH (L/(m²·h)) and transmembrane pressure TMP = 0.30 bar at wastewater temperature T = 20 °C (viscosity correction factor = 1.00). Clean new-membrane permeability is K₀ = 150 LMH/bar, and recovery CIP is required whenever permeability falls below 60% of K₀ (90 LMH/bar) or TMP reaches 0.35 bar. Calculate the current 20 °C permeability K (LMH/bar), the K/K₀ ratio (%), and decide whether immediate CIP is required.",
+        "trap": "Watching only TMP = 0.30 bar (< 0.35 bar alarm) while operators quietly turned flux down from 25 to 18 LMH — normalized permeability K = J/TMP unmasks a 60% fouling loss before irreversible pore plugging occurs!",
+        "steps": [
+          "At T = 20 °C, viscosity correction is 1.00, so temperature-normalized permeability equals measured permeability: K = J / TMP = 18 / 0.30 = 60.0 LMH/bar.",
+          "Compare current permeability against clean baseline K₀ = 150 LMH/bar: K / K₀ = (60.0 / 150) × 100% = 40.0% (a 60.0% permeability loss).",
+          "Check against the 60% CIP threshold (0.60 × 150 = 90.0 LMH/bar): 60.0 < 90.0 LMH/bar.",
+          "Action (Metcalf & Eddy 5e / WEF MOP 8): Trigger immediate recovery CIP — NaOCl soak for organic/biofilm fouling followed by citric acid soak for inorganic scaling."
+        ],
+        "ans": "K = 60.0 LMH/bar (40.0% of K₀ < 60% limit) → Immediate recovery CIP (NaOCl + citric acid)"
+      },
+      "vi": {
+        "title": "Độ thẩm thấu quy chuẩn 20 °C của màng MBR & Ngưỡng kích hoạt rửa hóa chất CIP",
+        "q": "Một module màng sợi rỗng MBR đang vận hành ở thông lượng J = 18 LMH (L/(m²·h)), áp suất xuyên màng TMP = 0,30 bar tại nhiệt độ nước thải T = 20 °C (hệ số hiệu chỉnh độ nhớt = 1,00). Độ thẩm thấu màng mới sạch K₀ = 150 LMH/bar; quy trình yêu cầu rửa phục hồi CIP khi K tụt dưới 60% K₀ (90 LMH/bar) hoặc TMP ≥ 0,35 bar. Tính độ thẩm thấu K ở 20 °C (LMH/bar), tỷ lệ K/K₀ (%) và kết luận có cần CIP ngay không.",
+        "trap": "Chỉ nhìn đồng hồ TMP = 0,30 bar (chưa chạm ngưỡng báo động 0,35 bar) trong khi người vận hành đã âm thầm giảm thông lượng từ 25 xuống 18 LMH — chỉ số độ thẩm thấu K = J/TMP vạch trần màng đã mất 60% năng lực do tắc nghẽn!",
+        "steps": [
+          "Tại T = 20 °C, hệ số hiệu chỉnh độ nhớt bằng 1,00 nên độ thẩm thấu chuẩn hóa: K = J / TMP = 18 / 0,30 = 60,0 LMH/bar.",
+          "Tỷ lệ duy trì so với màng sạch K₀ = 150 LMH/bar: K / K₀ = (60,0 / 150) × 100% = 40,0% (đã suy giảm tới 60,0%).",
+          "So sánh với ngưỡng kích hoạt CIP 60% K₀ (0,60 × 150 = 90,0 LMH/bar): 60,0 < 90,0 LMH/bar.",
+          "Hành động (Metcalf & Eddy 5e / WEF MOP 8): Thực hiện rửa phục hồi CIP ngay lập tức bằng NaOCl (khử màng sinh học/hữu cơ) kết hợp axit citric (khử cáu cặn vô cơ)."
+        ],
+        "ans": "K = 60,0 LMH/bar (40,0% K₀ < ngưỡng 60%) → Cần rửa CIP phục hồi ngay (NaOCl + axit citric)"
+      }
+    },
+    {
+      "id": "P03",
       "free": true,
       "cat": "chemical",
       "en": {
-        "title": "P24 · Chemical Coagulation Rapid Mix G-Value & Gt Check",
-        "q": "A 12 m³ rapid-mix flash tank handles Q = 1,440 m³/h (0.40 m³/s) with a mixer imparting G = 800 s⁻¹. Check detention time (t) and dimensionless mixing product (G·t).",
-        "trap": "Leaving detention time in minutes instead of seconds when computing G·t!",
+        "title": "12.5% Liquid Sodium Hypochlorite (NaOCl) Bleach Purity Trap",
+        "q": "You must dose 4.0 mg/L of pure chlorine into a 3.0 MGD effluent stream using 12.5% commercial liquid NaOCl (specific gravity = 1.20, ~1.25 lbs available Cl₂ per gallon). How many gallons/day of bleach are required?",
+        "trap": "Dividing pure lbs/day by 8.34 instead of multiplying by SG 1.20 × 0.125 (1.25 lbs Cl₂/gal).",
         "steps": [
-          "Detention time t = V / Q = 12 m³ / 0.40 m³/s = 30 seconds (ideal 15–45 s ✓).",
-          "G·t = 800 s⁻¹ × 30 s = 24,000 (right inside textbook target 15,000–30,000 ✓)."
+          "Pure Cl₂ required = 3.0 MGD × 4.0 mg/L × 8.34 = 100.08 lbs/day.",
+          "Available Cl₂ per gallon of 12.5% NaOCl = 8.34 × 1.20 × 0.125 = 1.251 lbs Cl₂/gal.",
+          "Bleach volume = 100.08 / 1.251 = 80.0 gallons/day."
         ],
-        "ans": "t = 30 s · G·t = 24,000 (Optimal)"
+        "ans": "80.0 gal/day of 12.5% NaOCl"
       },
       "vi": {
-        "title": "P24 · Kiểm tra bể trộn nhanh keo tụ (Gradient vận tốc G & tích số G·t)",
-        "q": "Bể khuấy trộn nhanh thể tích 12 m³ tiếp nhận Q = 1.440 m³/h (0,40 m³/s), cánh khuấy tạo gradient vận tốc G = 800 s⁻¹. Kiểm tra thời gian lưu t và tích số G·t.",
-        "trap": "Để t theo phút thay vì giây khi nhân với G (đơn vị s⁻¹)!",
+        "title": "Bẫy độ tinh khiết Clo bột 65% Ca(OCl)₂ & Bơm định lượng 30' ON / 30' OFF",
+        "q": "Trạm 500 m³/ngày cần châm 5 mg/L Clo tinh khiết bằng bột Ca(OCl)₂ 65% pha thành dung dịch 2% (20 g bột/L). Tủ điện cài bơm định lượng chạy 30 phút ON / 30 phút OFF (tổng 12 giờ/ngày). Cần chọn lưu lượng bơm định lượng tối thiểu bao nhiêu L/h?",
+        "trap": "Mắc cùng lúc 2 bẫy: (1) Quên chia 0,65 độ tinh khiết; (2) Chia 24 giờ thay vì 12 giờ bơm chạy thực tế!",
         "steps": [
-          "Thời gian lưu t = 12 / 0,40 = 30 giây (chuẩn giáo trình 15–45 giây ✓).",
-          "Tích số G·t = 800 × 30 = 24.000 (nằm đẹp trong khoảng tối ưu 15.000–30.000 ✓)."
+          "Clo tinh khiết = (500 × 5) / 1.000 = 2,5 kg Cl₂/ngày.",
+          "Bột Ca(OCl)₂ 65% thương mại = 2,5 / 0,65 = 3,846 kg bột/ngày (= 3.846 g/ngày).",
+          "Thể tích dung dịch 2% (20 g/L) = 3.846 / 20 = 192,3 L/ngày.",
+          "Lưu lượng bơm thực tế (chạy 12 h/ngày) = 192,3 / 12 = 16,03 L/h (chọn bơm ≥ 20 L/h để có dự phòng)."
         ],
-        "ans": "t = 30 giây · G·t = 24.000 (Đạt chuẩn)"
+        "ans": "16,0 L/h (chọn bơm ≥ 20 L/h)"
       },
-      "ch": "ch03"
+      "ch": "ch08",
+      "code": "8.1",
+      "level": "core"
+    },
+    {
+      "id": "P18",
+      "free": true,
+      "cat": "chemical",
+      "en": {
+        "title": "Chlorine Contact Tank CT & Baffling Factor (T₁₀/T)",
+        "q": "A disinfection tank has theoretical detention time T = 40 min at peak flow, baffling factor T₁₀/T = 0.5 (average baffling), and effluent chlorine residual C = 2.0 mg/L. What is effective CT?",
+        "trap": "Multiplying C × T (2.0 × 40 = 80) instead of using effective contact time T₁₀ = 0.5 × 40 = 20 min!",
+        "steps": [
+          "Effective contact time T₁₀ = 40 min × 0.5 = 20 min.",
+          "CT = C × T₁₀ = 2.0 mg/L × 20 min = 40 mg·min/L.",
+          "Note: Adding interior serpentine baffles (T₁₀/T → 0.7) raises CT by 40% without pouring a single extra m³ of concrete!"
+        ],
+        "ans": "CT = 40 mg·min/L (using T₁₀ = 20 min)"
+      },
+      "vi": {
+        "title": "Hệ số vách ngăn bể khử trùng Clo (Bẫy dùng HRT lý thuyết thay vì T₁₀)",
+        "q": "Bể tiếp xúc Clo có thời gian lưu lý thuyết T = 40 phút tại Q_max, hệ số vách ngăn trung bình T₁₀/T = 0,5, nồng độ Clo dư đầu ra C = 2,0 mg/L. Tính giá trị CT hiệu dụng.",
+        "trap": "Lấy thẳng 2,0 × 40 = 80 mà bỏ qua dòng chảy tắt (short-circuiting)!",
+        "steps": [
+          "Thời gian tiếp xúc hiệu dụng T₁₀ = 40 × 0,5 = 20 phút.",
+          "CT hiệu dụng = 2,0 × 20 = 40 mg·phút/L.",
+          "Mẹo thiết kế: Lắp thêm vách ngăn zíc-zắc nâng T₁₀/T lên 0,7 sẽ tăng 40% hiệu quả khử trùng mà không tốn thêm m³ bê tông nào!"
+        ],
+        "ans": "CT = 40 mg·phút/L"
+      },
+      "ch": "ch08",
+      "code": "8.2",
+      "level": "core"
+    },
+    {
+      "id": "P43",
+      "ch": "ch08",
+      "code": "8.3",
+      "level": "ops",
+      "free": true,
+      "cat": "chemical",
+      "en": {
+        "title": "Breakpoint Chlorination Demand with Residual Ammonia (NH₄⁺-N)",
+        "q": "A partially nitrified effluent at Q = 2,500 m³/d still contains NH₄⁺-N = 4.0 mg/L entering the chlorine contact basin. Using a practical breakpoint ratio of 8.0 mg Cl₂ per mg NH₄⁺-N (stoichiometric 7.6 per Metcalf & Eddy 5e) and a target free chlorine residual of 1.0 mg/L, calculate the required total Cl₂ dose (mg/L) and daily chlorine consumption (kg Cl₂/d).",
+        "trap": "Dosing a routine 5 mg/L of Cl₂ on partially or non-nitrified effluent — all the chlorine gets locked into weak combined chloramines with zero free Cl₂ residual!",
+        "steps": [
+          "Breakpoint chlorine demand to oxidize NH₄⁺-N = 4.0 mg/L × 8.0 mg Cl₂/mg NH₄⁺-N = 32.0 mg Cl₂/L.",
+          "Total Cl₂ dose (breakpoint + free residual) = 32.0 + 1.0 = 33.0 mg/L.",
+          "Daily Cl₂ mass = (2,500 m³/d × 33.0 g/m³) / 1,000 = 82.5 kg Cl₂/d."
+        ],
+        "ans": "33.0 mg/L total Cl₂ dose · 82.5 kg Cl₂/d"
+      },
+      "vi": {
+        "title": "Nhu cầu Clo điểm bẻ gãy (Breakpoint) khi nước sau xử lý còn NH₄⁺-N",
+        "q": "Nước thải sau xử lý sinh học nitrat hóa chưa triệt để có lưu lượng Q = 2.500 m³/ngày đi vào bể tiếp xúc khử trùng còn NH₄⁺-N = 4,0 mg/L. Lấy tỷ lệ khử trùng điểm bẻ gãy thực tế là 8,0 mg Cl₂ / mg NH₄⁺-N (lý thuyết 7,6 theo Metcalf & Eddy 5e) và yêu cầu Clo tự do dư 1,0 mg/L. Tính tổng liều lượng Cl₂ cần châm (mg/L) và lượng Clo tiêu thụ mỗi ngày (kg Cl₂/ngày).",
+        "trap": "Châm liều thông thường 5 mg/L Cl₂ vào nước thải chưa nitrat hóa hết — toàn bộ Clo sẽ kết hợp với NH₄⁺-N tạo Cloramin yếu, dẫn tới Clo tự do bằng 0 và không đạt diệt khuẩn!",
+        "steps": [
+          "Nhu cầu Clo để đạt điểm bẻ gãy (oxy hóa hết NH₄⁺-N) = 4,0 mg/L × 8,0 = 32,0 mg Cl₂/L.",
+          "Tổng liều lượng Cl₂ cần châm (điểm bẻ gãy + dư tự do) = 32,0 + 1,0 = 33,0 mg/L.",
+          "Khối lượng Cl₂ cần mỗi ngày = (2.500 m³/ngày × 33,0 g/m³) / 1.000 = 82,5 kg Cl₂/ngày."
+        ],
+        "ans": "Tổng liều 33,0 mg/L Cl₂ · 82,5 kg Cl₂/ngày"
+      }
+    },
+    {
+      "id": "P44",
+      "ch": "ch08",
+      "code": "8.4",
+      "level": "ops",
+      "free": true,
+      "cat": "chemical",
+      "en": {
+        "title": "Dechlorination Dosing with Sodium Bisulfite (NaHSO₃) Before River Discharge",
+        "q": "Effluent at Q = 6,000 m³/d exits the chlorine contact basin with a total residual chlorine of 2.0 mg/L and must be dechlorinated to ≤ 0.05 mg/L to protect aquatic life (US EPA / WEF MOP 8). Using a practical dosing ratio of 1.60 mg NaHSO₃ per mg Cl₂ (stoichiometric 1.46 plus ~10% safety factor), find the NaHSO₃ dose (mg/L) and daily dry chemical mass (kg/d).",
+        "trap": "Overdosing sodium bisulfite by 5× to play it safe — excess bisulfite actively scavenges dissolved oxygen (DO) in the receiving river (1 mg NaHSO₃ consumes ~0.15 mg O₂)!",
+        "steps": [
+          "Required NaHSO₃ dose = 2.0 mg Cl₂/L × 1.60 mg NaHSO₃/mg Cl₂ = 3.20 mg/L.",
+          "Daily dry NaHSO₃ mass = (6,000 m³/d × 3.20 g/m³) / 1,000 = 19.2 kg NaHSO₃/d.",
+          "Verify DO risk: a 5× overdose (16.0 mg/L) leaves 12.8 mg/L excess NaHSO₃, stripping ~2.0 mg/L of DO from the discharge."
+        ],
+        "ans": "3.20 mg/L NaHSO₃ · 19.2 kg/d"
+      },
+      "vi": {
+        "title": "Tính liều lượng Natri Bisunfit (NaHSO₃) khử Clo dư trước khi xả ra sông",
+        "q": "Nước thải sau xử lý lưu lượng Q = 6.000 m³/ngày rời bể tiếp xúc khử trùng với tổng Clo dư 2,0 mg/L và cần khử Clo xuống ≤ 0,05 mg/L để bảo vệ thủy sinh (US EPA / WEF MOP 8). Sử dụng tỷ lệ thực tế 1,60 mg NaHSO₃ / mg Cl₂ (lý thuyết 1,46 cộng ~10% dự phòng), hãy tính liều lượng NaHSO₃ (mg/L) và khối lượng hóa chất khô cần dùng mỗi ngày (kg/ngày).",
+        "trap": "Châm thừa NaHSO₃ gấp 5 lần cho chắc ăn — lượng bisunfit dư sẽ khử mạnh oxy hòa tan (DO) tại nguồn tiếp nhận (1 mg NaHSO₃ tiêu thụ ~0,15 mg O₂)!",
+        "steps": [
+          "Liều lượng NaHSO₃ cần thiết = 2,0 mg Cl₂/L × 1,60 = 3,20 mg/L.",
+          "Khối lượng NaHSO₃ khô mỗi ngày = (6.000 m³/ngày × 3,20 g/m³) / 1.000 = 19,2 kg NaHSO₃/ngày.",
+          "Kiểm tra rủi ro DO: nếu châm quá liều 5 lần (16,0 mg/L), phần dư 12,8 mg/L NaHSO₃ sẽ làm tụt ~2,0 mg/L DO của dòng xả."
+        ],
+        "ans": "3,20 mg/L NaHSO₃ · 19,2 kg/ngày"
+      }
+    },
+    {
+      "id": "P45",
+      "ch": "ch08",
+      "code": "8.5",
+      "level": "design",
+      "free": true,
+      "cat": "chemical",
+      "en": {
+        "title": "UV Disinfection Dose (I × t) & Effect of Low Effluent UVT%",
+        "q": "An open-channel UV disinfection system has a peak-flow hydraulic contact time of t = 6.0 s. At clean effluent transmittance (65% UVT), average lamp intensity is I₁ = 7.5 mW/cm² against a minimum design dose of ≥ 40 mJ/cm² (US EPA / Metcalf & Eddy 5e). During a secondary clarifier TSS spike, UVT% drops so effective intensity falls by 40% to I₂ = 4.5 mW/cm². Check the UV dose under both conditions.",
+        "trap": "Assuming UV disinfection is healthy just because lamp electrical power reads 100% — high TSS and color absorb UV-C light (low UVT%) and shield bacteria inside suspended flocs!",
+        "steps": [
+          "Normal clean effluent (65% UVT): Dose₁ = I₁ × t = 7.5 mW/cm² × 6.0 s = 45.0 mJ/cm² (≥ 40 mJ/cm² → PASSES).",
+          "During TSS spike (40% drop): I₂ = 7.5 × (1 − 0.40) = 4.5 mW/cm².",
+          "Spike UV dose: Dose₂ = I₂ × t = 4.5 mW/cm² × 6.0 s = 27.0 mJ/cm² (< 40 mJ/cm² → FAILS coliform compliance!)."
+        ],
+        "ans": "Normal: 45.0 mJ/cm² (Pass) · TSS spike: 27.0 mJ/cm² (Fail < 40)"
+      },
+      "vi": {
+        "title": "Liều lượng khử trùng UV (I × t) & Tác động khi độ truyền qua UVT% tụt sâu",
+        "q": "Kênh khử trùng UV có thời gian lưu thủy lực tại lưu lượng đỉnh t = 6,0 giây. Khi nước sau lắng II sạch (UVT = 65%), cường độ chiếu trung bình I₁ = 7,5 mW/cm² so với liều thiết kế tối thiểu ≥ 40 mJ/cm² (US EPA / Metcalf & Eddy 5e). Khi bể lắng bị trôi cặn TSS làm tụt UVT%, cường độ hữu ích giảm 40% xuống còn I₂ = 4,5 mW/cm². Kiểm tra liều UV trong cả hai trạng thái.",
+        "trap": "Tưởng đèn UV vẫn khử trùng tốt chỉ vì tủ điện báo công suất 100% — TSS và độ màu cao hấp thụ mạnh tia UV-C (làm tụt UVT%) đồng thời che chắn vi khuẩn nằm bên trong bông cặn!",
+        "steps": [
+          "Trạng thái bình thường (UVT 65%): Liều UV₁ = I₁ × t = 7,5 mW/cm² × 6,0 s = 45,0 mJ/cm² (≥ 40 mJ/cm² → ĐẠT).",
+          "Khi tăng đột biến TSS (giảm 40% cường độ): I₂ = 7,5 × (1 − 0,40) = 4,5 mW/cm².",
+          "Liều UV khi sự cố TSS: Liều UV₂ = 4,5 mW/cm² × 6,0 s = 27,0 mJ/cm² (< 40 mJ/cm² → KHÔNG ĐẠT chuẩn Coliform!)."
+        ],
+        "ans": "Bình thường: 45,0 mJ/cm² (Đạt) · Sự cố TSS: 27,0 mJ/cm² (Hỏng < 40)"
+      }
+    },
+    {
+      "id": "P16",
+      "free": true,
+      "cat": "hydraulics",
+      "en": {
+        "title": "Pressure Gauge to Elevation Head (2.31 ft/PSI & 10.2 m/bar)",
+        "q": "A pump discharge gauge mounted at ground level reads 65 PSI. How many vertical feet of water column is this, ignoring pipe friction?",
+        "trap": "Dividing by 2.31 instead of multiplying! Remember: 1 PSI pushes water UP 2.31 feet.",
+        "steps": [
+          "Head (ft) = Pressure (PSI) × 2.31 ft/PSI.",
+          "Head = 65 × 2.31 = 150.15 ft (≈ 45.8 m H₂O)."
+        ],
+        "ans": "150.2 ft of water head"
+      },
+      "vi": {
+        "title": "Quy đổi áp suất đồng hồ bơm sang cột áp nước (1 bar = 10,2 m H₂O)",
+        "q": "Đồng hồ áp suất ngay đầu đẩy bơm đặt ở cốt 0,0 m chỉ 4,5 bar. Hỏi cột áp tĩnh tương đương bao nhiêu mét cột nước (và quy đổi sang PSI)?",
+        "trap": "Lấy nhầm 1 bar = 1 m cột nước hoặc chia ngược hệ số 2,31 ft/PSI.",
+        "steps": [
+          "1 bar ≈ 10,2 m H₂O ⇒ H = 4,5 × 10,2 = 45,9 m cột nước.",
+          "Đổi sang hệ Mỹ: 1 bar = 14,5 PSI ⇒ P = 65,25 PSI; H = 65,25 × 2,31 = 150,7 ft."
+        ],
+        "ans": "45,9 m cột nước (≈ 65,3 PSI)"
+      },
+      "ch": "ch09",
+      "code": "9.1",
+      "level": "core"
+    },
+    {
+      "id": "P10",
+      "free": true,
+      "cat": "hydraulics",
+      "en": {
+        "title": "Centrifugal Blower VFD Speed Cut (Affinity Cube Law)",
+        "q": "A centrifugal aeration blower draws 100 kW at 100% speed (60 Hz). During night-time low load, a VFD reduces speed to 80% (48 Hz) on a friction-dominated header. Estimate new power draw (kW).",
+        "trap": "Assuming 80% speed uses 80 kW (linear) instead of cubing 0.80³!",
+        "steps": [
+          "Affinity Power Law: P₂ = P₁ × (N₂ / N₁)³.",
+          "P₂ = 100 kW × (0.80)³ = 100 × 0.512 = 51.2 kW.",
+          "Energy saved = 48.8 kW (~48.8% reduction from just a 20% speed trim!)."
+        ],
+        "ans": "51.2 kW (saves 48.8 kW)"
+      },
+      "vi": {
+        "title": "Tiết kiệm điện máy thổi khí ly tâm chạy biến tần VFD (Định luật P ∝ N³)",
+        "q": "Máy thổi khí ly tâm tiêu thụ 100 kW ở tốc độ định mức 100% (50 Hz). Ban đêm tải giảm, biến tần VFD hạ tốc độ xuống còn 80% (40 Hz). Ước tính công suất tiêu thụ mới (giả sử trở lực đường ống chiếm ưu thế).",
+        "trap": "Nghĩ tuyến tính rằng hạ 20% tốc độ thì chỉ giảm 20% điện (còn 80 kW)!",
+        "steps": [
+          "Định luật đồng dạng công suất: P₂ = P₁ × (N₂ / N₁)³.",
+          "P₂ = 100 × (0,80)³ = 100 × 0,512 = 51,2 kW.",
+          "Tiết kiệm tới 48,8 kW (gần một nửa tiền điện!) chỉ bằng giảm 20% tần số."
+        ],
+        "ans": "51,2 kW (tiết kiệm 48,8%)"
+      },
+      "ch": "ch09",
+      "code": "9.2",
+      "level": "core"
+    },
+    {
+      "id": "P17",
+      "free": true,
+      "cat": "hydraulics",
+      "en": {
+        "title": "Pump Cavitation Check (NPSHa vs. NPSHr)",
+        "q": "A warm-water pump (30 °C, vapor pressure head P_v = 0.43 m) lifts water 3.5 m from a sump (suction friction loss = 1.2 m). Atmospheric head = 10.3 m. Pump requires NPSHr = 4.5 m. Will it cavitate?",
+        "trap": "Adding static suction lift (+3.5 m) instead of subtracting (−3.5 m) when the pump sits ABOVE the water!",
+        "steps": [
+          "NPSHa = P_atm − H_lift − H_friction − P_vapor.",
+          "NPSHa = 10.3 − 3.5 − 1.2 − 0.43 = 5.17 m.",
+          "Margin = 5.17 − 4.5 = 0.67 m (> 0.5 m safe margin, borderline — lower the pump or upsize suction pipe for safety)."
+        ],
+        "ans": "NPSHa = 5.17 m > 4.5 m (Passes, tight 0.67 m margin)"
+      },
+      "vi": {
+        "title": "Kiểm tra Xâm Thực Bơm (NPSHa > NPSHr) với nước thải ấm",
+        "q": "Bơm đặt cao hơn mực nước bể thu 3,5 m (hút âm), tổn thất đường ống hút 1,2 m, nước ấm 30 °C (áp suất hơi bão hòa 0,43 m), áp suất khí quyển 10,3 m. Catalogue ghi NPSHr = 4,5 m. Bơm có bị xâm thực không?",
+        "trap": "Cộng nhầm chiều cao hút âm (+3,5 m) thay vì trừ (−3,5 m)!",
+        "steps": [
+          "NPSHa = P_atm − H_hút_âm − H_tổn_thất − P_hơi.",
+          "NPSHa = 10,3 − 3,5 − 1,2 − 0,43 = 5,17 m.",
+          "So sánh: NPSHa (5,17 m) > NPSHr (4,5 m), dư 0,67 m (vừa đạt mức dự phòng 0,5 m — nên tăng cỡ ống hút hoặc hạ cốt bơm để an toàn hơn)."
+        ],
+        "ans": "NPSHa = 5,17 m > 4,5 m (Đạt sát ngưỡng, dư 0,67 m)"
+      },
+      "ch": "ch09",
+      "code": "9.3",
+      "level": "ops"
+    },
+    {
+      "id": "P46",
+      "ch": "ch09",
+      "code": "9.4",
+      "level": "ops",
+      "free": true,
+      "cat": "hydraulics",
+      "en": {
+        "title": "Wastewater Pump Electrical Power (kW) & Daily Energy Use (kWh/d)",
+        "q": "A submersible sewage pump delivers Q = 180 m³/h (0.050 m³/s) against a Total Dynamic Head of TDH = 16.0 m for 20 h/day. Given pump efficiency η₁ = 70% (0.70), motor efficiency η₂ = 90% (0.90), g = 9.81 m/s², and ρ = 1,000 kg/m³ (Metcalf & Eddy 5e), compute the electrical input power (kW) and daily energy consumption (kWh/d).",
+        "trap": "Plugging Q = 180 m³/h directly into the SI power formula without dividing by 3,600 (a 3,600× error!) or multiplying instead of dividing by combined efficiency!",
+        "steps": [
+          "Convert flow to m³/s: Q = 180 / 3,600 = 0.050 m³/s.",
+          "Hydraulic (water) power = (ρ × g × Q × TDH) / 1,000 = (1,000 × 9.81 × 0.050 × 16.0) / 1,000 = 7.848 kW.",
+          "Wire-to-water efficiency η = 0.70 × 0.90 = 0.63 (63%).",
+          "Electrical input power = 7.848 / 0.63 = 12.457 kW ≈ 12.46 kW.",
+          "Daily energy consumption = 12.457 kW × 20 h/d = 249.1 kWh/d."
+        ],
+        "ans": "12.46 kW · 249.1 kWh/d"
+      },
+      "vi": {
+        "title": "Công suất điện bơm nước thải (kW) & Điện năng tiêu thụ mỗi ngày (kWh/ngày)",
+        "q": "Một bơm chìm nước thải có lưu lượng Q = 180 m³/h (0,050 m³/s), cột áp động toàn phần TDH = 16,0 m, vận hành 20 giờ/ngày. Cho hiệu suất thủy lực bơm η₁ = 70% (0,70), hiệu suất động cơ η₂ = 90% (0,90), g = 9,81 m/s², ρ = 1.000 kg/m³ (Metcalf & Eddy 5e). Tính công suất điện đầu vào (kW) và điện năng tiêu thụ mỗi ngày (kWh/ngày).",
+        "trap": "Thay thẳng Q = 180 m³/h vào công thức SI mà quên chia cho 3.600 (lệch 3.600 lần!) hoặc nhân thay vì chia cho hiệu suất tổng!",
+        "steps": [
+          "Đổi lưu lượng sang m³/s: Q = 180 / 3.600 = 0,050 m³/s.",
+          "Công suất thủy lực = (ρ × g × Q × TDH) / 1.000 = (1.000 × 9,81 × 0,050 × 16,0) / 1.000 = 7,848 kW.",
+          "Hiệu suất tổng (từ dây điện tới nước) η = 0,70 × 0,90 = 0,63 (63%).",
+          "Công suất điện đầu vào = 7,848 / 0,63 = 12,457 kW ≈ 12,46 kW.",
+          "Điện năng tiêu thụ mỗi ngày = 12,457 kW × 20 giờ/ngày = 249,1 kWh/ngày."
+        ],
+        "ans": "12,46 kW · 249,1 kWh/ngày"
+      }
+    },
+    {
+      "id": "P47",
+      "ch": "ch09",
+      "code": "9.5",
+      "level": "design",
+      "free": true,
+      "cat": "hydraulics",
+      "en": {
+        "title": "Force Main Self-Cleansing Velocity & Hazen–Williams Friction Headloss",
+        "q": "A pumped raw-sewage HDPE force main conveys Q = 0.060 m³/s (216 m³/h) through internal diameter D = 0.25 m (DN250) over length L = 800 m with Hazen–Williams coefficient C = 130 (Metcalf & Eddy 5e / WEF MOP 8). Verify the self-cleansing velocity (v ≥ 0.75 m/s) and compute friction headloss using hf = 10.67 × L × Q^1.852 / (C^1.852 × D^4.87).",
+        "trap": "Oversizing the force main to DN400 (D = 0.40 m) to save pumping head — velocity drops to 0.48 m/s (< 0.75 m/s), causing grit settling, grease buildup, and anaerobic H₂S septicity inside the pipe!",
+        "steps": [
+          "Cross-sectional area A = π × D² / 4 = π × 0.25² / 4 = 0.04909 m².",
+          "Flow velocity v = Q / A = 0.060 / 0.04909 = 1.22 m/s (≥ 0.75 m/s → PASSES self-cleansing!).",
+          "Hazen–Williams numerator = 10.67 × 800 × 0.060^1.852 = 10.67 × 800 × 0.005459 = 46.60.",
+          "Denominator = 130^1.852 × 0.25^4.87 = 8,222.86 × 0.001169 = 9.616.",
+          "Friction headloss hf = 46.60 / 9.616 = 4.85 m (6.06 m/km)."
+        ],
+        "ans": "v = 1.22 m/s (Pass ≥ 0.75) · hf = 4.85 m"
+      },
+      "vi": {
+        "title": "Kiểm tra vận tốc tự làm sạch & Tổn thất áp lực Hazen–Williams tuyến ống áp lực",
+        "q": "Tuyến ống áp lực HDPE bơm nước thải thô có lưu lượng Q = 0,060 m³/s (216 m³/h), đường kính trong D = 0,25 m (DN250), dài L = 800 m, hệ số nhám Hazen–Williams C = 130 (Metcalf & Eddy 5e / TCVN 7957:2023). Kiểm tra vận tốc tự làm sạch (v ≥ 0,75 m/s) và tính tổn thất dọc đường hf = 10,67 × L × Q^1,852 / (C^1,852 × D^4,87).",
+        "trap": "Chọn ống quá lớn lên DN400 (D = 0,40 m) để giảm tổn thất cột áp — vận tốc tụt xuống 0,48 m/s (< 0,75 m/s), gây lắng cát, đóng mỡ và phát sinh khí độc H₂S ăn mòn trong ống!",
+        "steps": [
+          "Tiết diện mặt cắt ống A = π × D² / 4 = π × 0,25² / 4 = 0,04909 m².",
+          "Vận tốc dòng chảy v = Q / A = 0,060 / 0,04909 = 1,22 m/s (≥ 0,75 m/s → ĐẠT tự làm sạch!).",
+          "Tử số Hazen–Williams = 10,67 × 800 × 0,060^1,852 = 10,67 × 800 × 0,005459 = 46,60.",
+          "Mẫu số = 130^1,852 × 0,25^4,87 = 8.222,86 × 0,001169 = 9,616.",
+          "Tổn thất dọc đường hf = 46,60 / 9,616 = 4,85 m (6,06 m/km)."
+        ],
+        "ans": "v = 1,22 m/s (Đạt ≥ 0,75) · hf = 4,85 m"
+      }
     },
     {
       "id": "P25",
       "free": true,
       "cat": "standards",
       "en": {
-        "title": "P25 · California Title 22 §60306 Membrane Filtration vs. Granular Media Ceiling",
+        "title": "California Title 22 §60306 Membrane Filtration vs. Granular Media Ceiling",
         "q": "An unrestricted urban reuse plant under CA Title 22 uses hollow-fiber UF membranes instead of dual-media sand filters. What 24-hour turbidity limit applies to membrane filtrate vs. granular media?",
         "trap": "Applying the 2.0 NTU granular-media rule to membranes! Title 22 holds membranes to a 10× stricter ceiling (0.2 NTU).",
         "steps": [
@@ -966,7 +1688,7 @@ window.WT_STUDY_PACK_DATA = {
         "ans": "Membrane ≤ 0.2 NTU (vs. Media ≤ 2.0 NTU)"
       },
       "vi": {
-        "title": "P25 · Bẫy chuyển đổi QCVN 14:2008 → QCVN 14:2025/BTNMT (Bỏ hệ số K & Siết NH₄⁺-N)",
+        "title": "Bẫy chuyển đổi QCVN 14:2008 → QCVN 14:2025/BTNMT (Bỏ hệ số K & Siết NH₄⁺-N)",
         "q": "Một khu dân cư thiết kế trạm XLNT 800 m³/ngày xả vào nguồn cấp nước sinh hoạt (Cột A) theo QCVN 14:2025/BTNMT. Giới hạn BOD₅, COD, NH₄⁺-N và hệ số K áp dụng là bao nhiêu?",
         "trap": "Vẫn nhân hệ số K = 1,0 hoặc 1,2 theo QCVN 14:2008 cũ và dùng ngưỡng NH₄⁺-N = 5 mg/L cũ!",
         "steps": [
@@ -975,7 +1697,129 @@ window.WT_STUDY_PACK_DATA = {
         ],
         "ans": "Bỏ hệ số K · Cột A: BOD₅ ≤ 30, COD ≤ 80, NH₄⁺-N ≤ 4,0 mg/L"
       },
-      "ch": "ch10"
+      "ch": "ch10",
+      "code": "10.1",
+      "level": "core"
+    },
+    {
+      "id": "P48",
+      "ch": "ch10",
+      "code": "10.2",
+      "level": "core",
+      "free": true,
+      "cat": "standards",
+      "en": {
+        "title": "Flow-Proportional Composite Sampling Sub-Sample Volumes",
+        "q": "A lab technician must prepare a 24-hour compliance composite sample with a total target bottle volume of 4,000 mL across three operating shifts (US EPA / Metcalf & Eddy 5e): Morning Q₁ = 1,000 m³, Afternoon Q₂ = 2,000 m³, and Night Q₃ = 1,000 m³. Calculate the flow-proportional sub-sample volume required from each shift.",
+        "trap": "Taking equal 1,333 mL grab volumes per shift (time-proportional sampling) under-weights the peak afternoon industrial flow and skews the reported pollutant load and compliance result!",
+        "steps": [
+          "Total 24-h flow = Q₁ + Q₂ + Q₃ = 1,000 + 2,000 + 1,000 = 4,000 m³.",
+          "Proportionality factor = 4,000 mL / 4,000 m³ = 1.0 mL/m³.",
+          "Shift sub-sample volumes: Morning V₁ = 1,000 × 1.0 = 1,000 mL; Afternoon V₂ = 2,000 × 1.0 = 2,000 mL; Night V₃ = 1,000 × 1.0 = 1,000 mL (sum = 4,000 mL ✓)."
+        ],
+        "ans": "Morning 1,000 mL · Afternoon 2,000 mL · Night 1,000 mL"
+      },
+      "vi": {
+        "title": "Tính thể tích các mẫu thành phần cho mẫu tổ hợp tỷ lệ theo lưu lượng",
+        "q": "Kỹ thuật viên phòng thí nghiệm cần pha 1 bình mẫu tổ hợp 24 giờ đạt tổng thể tích mục tiêu 4.000 mL từ 3 ca vận hành (US EPA / Metcalf & Eddy 5e): Ca sáng Q₁ = 1.000 m³, Ca chiều Q₂ = 2.000 m³ và Ca đêm Q₃ = 1.000 m³. Tính thể tích mẫu thành phần cần lấy ở mỗi ca theo tỷ lệ lưu lượng.",
+        "trap": "Lấy đều 1.333 mL cho mỗi ca (mẫu tổ hợp theo thời gian) sẽ đánh giá thấp tải lượng giờ cao điểm sản xuất buổi chiều và làm sai lệch kết quả kiểm tra xả thải!",
+        "steps": [
+          "Tổng lưu lượng 24 giờ = Q₁ + Q₂ + Q₃ = 1.000 + 2.000 + 1.000 = 4.000 m³.",
+          "Hệ số tỷ lệ lấy mẫu = 4.000 mL / 4.000 m³ = 1,0 mL/m³.",
+          "Thể tích từng ca: Sáng V₁ = 1.000 × 1,0 = 1.000 mL; Chiều V₂ = 2.000 × 1,0 = 2.000 mL; Đêm V₃ = 1.000 × 1,0 = 1.000 mL (tổng = 4.000 mL ✓)."
+        ],
+        "ans": "Sáng 1.000 mL · Chiều 2.000 mL · Đêm 1.000 mL"
+      }
+    },
+    {
+      "id": "P49",
+      "ch": "ch10",
+      "code": "10.3",
+      "level": "ops",
+      "free": true,
+      "cat": "standards",
+      "en": {
+        "title": "Wet-Well H₂S Gas Conversion (ppm ↔ mg/m³) & OSHA Confined-Space Safety Limit",
+        "q": "A portable 4-gas detector lowered into a raw-sewage lift-station wet well alarms at H₂S = 25 ppm (25 °C, 1 atm, molar volume = 24.45 L/mol, H₂S molecular weight MW = 34.08 g/mol). Given OSHA Ceiling Limit = 20 ppm and IDLH = 100 ppm, convert this reading to mg/m³ and state the mandatory safety action.",
+        "trap": "Trusting your nose because the rotten-egg smell faded — H₂S causes olfactory fatigue (paralyzes smell) around 100 ppm right before sudden unconsciousness and fatal collapse!",
+        "steps": [
+          "Ideal-gas conversion at 25 °C and 1 atm: C (mg/m³) = ppm × MW / 24.45.",
+          "C = 25 × 34.08 / 24.45 = 852.0 / 24.45 = 34.85 mg/m³.",
+          "Safety decision: 25 ppm > 20 ppm OSHA Ceiling Limit → EVACUATE immediately, run forced mechanical ventilation, and never enter without SCBA and a confined-space entry permit."
+        ],
+        "ans": "34.85 mg/m³ · EXCEEDS 20 ppm OSHA Ceiling (Evacuate / SCBA)"
+      },
+      "vi": {
+        "title": "Quy đổi nồng độ khí độc H₂S hố thu bơm (ppm ↔ mg/m³) & Ngưỡng an toàn OSHA",
+        "q": "Máy đo đa khí cầm tay thả xuống hố thu bơm nước thải thô báo động ở mức H₂S = 25 ppm (25 °C, 1 atm, thể tích mol = 24,45 L/mol, khối lượng mol H₂S là MW = 34,08 g/mol). Biết ngưỡng trần OSHA Ceiling = 20 ppm và ngưỡng nguy hiểm tức thời IDLH = 100 ppm, hãy quy đổi sang mg/m³ và nêu hành động an toàn bắt buộc.",
+        "trap": "Tin vào mũi khi thấy mùi trứng thối dịu đi — khí H₂S gây tê liệt khứu giác quanh ngưỡng 100 ppm ngay trước khi nạn nhân bất tỉnh đột ngột và tử vong!",
+        "steps": [
+          "Công thức quy đổi khí ở 25 °C, 1 atm: C (mg/m³) = ppm × MW / 24,45.",
+          "C = 25 × 34,08 / 24,45 = 852,0 / 24,45 = 34,85 mg/m³.",
+          "Kết luận an toàn: 25 ppm > 20 ppm ngưỡng trần OSHA → SƠ TÁN ngay lập tức, cấp gió cưỡng bức, tuyệt đối không xuống hố nếu không có bình thở SCBA và giấy phép không gian hạn chế."
+        ],
+        "ans": "34,85 mg/m³ · VƯỢT ngưỡng trần 20 ppm OSHA (Sơ tán / SCBA)"
+      }
+    },
+    {
+      "id": "P50",
+      "ch": "ch10",
+      "code": "10.4",
+      "level": "ops",
+      "free": true,
+      "cat": "standards",
+      "en": {
+        "title": "Overall WWTP Removal Efficiency (%) & Multi-Parameter Effluent Compliance Audit",
+        "q": "A municipal WWTP measures influent BOD₅ = 280 mg/L and NH₄⁺-N = 38 mg/L, with final effluent BOD₅ = 14 mg/L and NH₄⁺-N = 6.5 mg/L. Against a strict discharge permit of BOD₅ ≤ 20 mg/L and NH₄⁺-N ≤ 4.0 mg/L (US EPA / Metcalf & Eddy 5e), compute both removal efficiencies and determine overall plant compliance.",
+        "trap": "Celebrating 95.0% BOD₅ removal while overlooking the NH₄⁺-N permit violation — restoring full nitrification requires checking aeration DO ≥ 2.0 mg/L, SRT ≥ 10 d, and residual alkalinity ≥ 80 mg/L as CaCO₃!",
+        "steps": [
+          "BOD₅ removal efficiency = (280 − 14) / 280 × 100% = 266 / 280 × 100% = 95.0% (effluent 14 ≤ 20 mg/L → PASSES).",
+          "NH₄⁺-N removal efficiency = (38 − 6.5) / 38 × 100% = 31.5 / 38 × 100% = 82.9%.",
+          "Compliance audit: effluent NH₄⁺-N = 6.5 mg/L > 4.0 mg/L permit ceiling → FAILS overall compliance (incomplete nitrification)."
+        ],
+        "ans": "BOD₅ 95.0% (Pass) · NH₄⁺-N 82.9% (FAIL: 6.5 > 4.0 mg/L)"
+      },
+      "vi": {
+        "title": "Hiệu suất xử lý tổng (%) & Kiểm tra tuân thủ đa chỉ tiêu theo QCVN 14:2025",
+        "q": "Một trạm XLNT đô thị ghi nhận đầu vào BOD₅ = 280 mg/L, NH₄⁺-N = 38 mg/L và đầu ra BOD₅ = 14 mg/L, NH₄⁺-N = 6,5 mg/L. Đối chiếu QCVN 14:2025/BTNMT Cột A (BOD₅ ≤ 30 mg/L, NH₄⁺-N ≤ 4,0 mg/L), hãy tính hiệu suất xử lý từng chỉ tiêu và kết luận mức độ tuân thủ xả thải của trạm.",
+        "trap": "Mải ăn mừng hiệu suất xử lý BOD₅ đạt 95,0% mà bỏ sót lỗi vượt ngưỡng NH₄⁺-N — cần kiểm tra ngay DO bể hiếu khí ≥ 2,0 mg/L, tuổi bùn SRT ≥ 10 ngày và độ kiềm dư ≥ 80 mg CaCO₃/L!",
+        "steps": [
+          "Hiệu suất xử lý BOD₅ = (280 − 14) / 280 × 100% = 266 / 280 × 100% = 95,0% (đầu ra 14 ≤ 30 mg/L → ĐẠT Cột A).",
+          "Hiệu suất xử lý NH₄⁺-N = (38 − 6,5) / 38 × 100% = 31,5 / 38 × 100% = 82,9%.",
+          "Đánh giá tuân thủ: đầu ra NH₄⁺-N = 6,5 mg/L > 4,0 mg/L theo QCVN 14:2025 Cột A → KHÔNG ĐẠT chuẩn xả thải (nitrat hóa chưa hoàn toàn)."
+        ],
+        "ans": "BOD₅ 95,0% (Đạt) · NH₄⁺-N 82,9% (KHÔNG ĐẠT: 6,5 > 4,0 mg/L)"
+      }
+    },
+    {
+      "id": "P12",
+      "free": true,
+      "cat": "standards",
+      "en": {
+        "title": "Underground Concrete Tank Empty-State Buoyancy Safety Factor",
+        "q": "A buried concrete tank has external footprint 10 m × 5 m and sits 4.0 m below groundwater level. Total empty dead weight of concrete + roof slab is 215 metric tons (2,109 kN). Does it pass FS ≥ 1.20?",
+        "trap": "Checking buoyancy when the tank is full of wastewater instead of drained empty for inspection!",
+        "steps": [
+          "Displaced groundwater volume V = 10 × 5 × 4.0 = 200 m³.",
+          "Uplift force F_b = 200 m³ × 1.0 ton/m³ = 200 metric tons (1,962 kN).",
+          "Factor of Safety FS = 215 / 200 = 1.075 < 1.20 → FAILS! Needs tension piles, extended toe slab, or hydrostatic relief valves."
+        ],
+        "ans": "FS = 1.075 (< 1.20 → FAILS anti-flotation!)"
+      },
+      "vi": {
+        "title": "Kiểm toán Chống Đẩy Nổi Bể Ngầm BTCT Khi Hút Cạn Bảo Trì",
+        "q": "Bể ngầm BTCT kích thước phủ bì 10 m × 5 m nằm ngập 4,0 m dưới mực nước ngầm mùa mưa. Tổng trọng lượng bản thân bê tông khi bể RỖNG là 215 tấn. Bể có đạt hệ số an toàn chống đẩy nổi FS ≥ 1,20 không?",
+        "trap": "Quên kiểm tra trạng thái bể RỖNG lúc hút cạn sửa đĩa phân phối khí, chỉ kiểm tra lúc bể đầy nước!",
+        "steps": [
+          "Thể tích choán nước ngầm: V = 10 × 5 × 4,0 = 200 m³.",
+          "Lực đẩy nổi Ác-si-mét: F_nổi = 200 m³ × 1,0 tấn/m³ = 200 tấn.",
+          "Hệ số an toàn FS = 215 / 200 = 1,075 < 1,20 ⇒ KHÔNG ĐẠT! Cần mở rộng gờ đáy lấy đất đè, đóng cọc chống nhổ hoặc lắp van giảm áp đáy."
+        ],
+        "ans": "FS = 1,075 (< 1,20 → KHÔNG ĐẠT!)"
+      },
+      "ch": "ch10",
+      "code": "10.5",
+      "level": "design"
     }
   ],
   "quiz": [
