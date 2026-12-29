@@ -626,6 +626,13 @@
       align-items: flex-start;
     }
     .wt-holo-reply.show { display: flex; }
+    #wt-holo-hud.cam-on .wt-holo-reply {
+      left: 154px;
+      right: 12px;
+      width: auto;
+      max-width: 560px;
+      transform: none;
+    }
     .wt-holo-eq {
       display: inline-flex;
       align-items: flex-end;
@@ -654,22 +661,45 @@
       position: absolute;
       left: 12px;
       bottom: 12px;
-      width: 112px;
+      width: 132px;
       border-radius: 8px;
       overflow: hidden;
       border: 1px solid rgba(34, 211, 238, 0.72);
-      background: rgba(2, 12, 26, 0.9);
+      background: rgba(2, 12, 26, 0.92);
       box-shadow: 0 0 16px rgba(34, 211, 238, 0.35);
       pointer-events: auto;
     }
     #wt-holo-cam-wrap.show { display: block; }
-    #wt-holo-cam-canvas { display: block; width: 112px; height: 84px; }
+    #wt-holo-cam-canvas { display: block; width: 132px; height: 92px; }
     .wt-holo-cam-lbl {
-      font: 700 8.5px/1.2 "JetBrains Mono", monospace;
+      font: 700 8.5px/1.25 "JetBrains Mono", monospace;
       color: #67e8f9;
       text-align: center;
       padding: 2px 3px;
-      background: rgba(2, 12, 26, 0.92);
+      background: rgba(2, 12, 26, 0.94);
+    }
+    .wt-holo-cam-modes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      padding: 2px;
+      background: rgba(2, 10, 22, 0.96);
+      border-top: 1px solid rgba(34, 211, 238, 0.28);
+    }
+    .wt-holo-cam-mode {
+      border: 1px solid rgba(34, 211, 238, 0.32);
+      background: rgba(6, 40, 68, 0.45);
+      color: #94a3b8;
+      border-radius: 4px;
+      padding: 3px 2px;
+      font: 800 8.5px/1.1 system-ui, sans-serif;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .wt-holo-cam-mode.active {
+      background: linear-gradient(135deg, #06b6d4, #0284c7);
+      border-color: #67e8f9;
+      color: #ffffff;
     }
     .wt-jarvis-inp {
       flex: 1 1 170px;
@@ -1410,7 +1440,9 @@
     var handTimer = 0;
     var handPrevFrame = null;
     var handLastPt = null;
-    var handLastArea = 0;
+    var handLastSpan = null;
+    var handSmoothSpan = null;
+    var handMode = "auto"; // "auto" (1-hand orbit/tilt + 2-hand spread zoom) | "zoom" (1-hand up/down zoom)
     var holoReplyVisible = false;
     var holoFxGroup = null;
     var holoScanPlane = null;
@@ -1639,7 +1671,14 @@
       '<span class="wt-holo-corner tl"></span><span class="wt-holo-corner tr"></span>' +
       '<span class="wt-holo-corner bl"></span><span class="wt-holo-corner br"></span>' +
       '<div class="wt-holo-badge" id="wt-holo-badge"><span class="wt-holo-dot"></span><span id="wt-holo-telemetry">J.A.R.V.I.S · HOLO-PROJECTION</span></div>' +
-      '<div id="wt-holo-cam-wrap"><canvas id="wt-holo-cam-canvas" width="112" height="84"></canvas><div class="wt-holo-cam-lbl" id="wt-holo-cam-lbl">✋ AIR-GESTURE</div></div>' +
+      '<div id="wt-holo-cam-wrap">' +
+        '<canvas id="wt-holo-cam-canvas" width="132" height="92"></canvas>' +
+        '<div class="wt-holo-cam-lbl" id="wt-holo-cam-lbl">✋ 1T:XOAY · 2T:ZOOM</div>' +
+        '<div class="wt-holo-cam-modes">' +
+          '<button type="button" class="wt-holo-cam-mode active" data-hmode="auto">🔄 1T/2T</button>' +
+          '<button type="button" class="wt-holo-cam-mode" data-hmode="zoom">🔍 Zoom 1T</button>' +
+        '</div>' +
+      '</div>' +
       '<div class="wt-holo-reply" id="wt-holo-reply">' +
         '<span class="wt-holo-eq" id="wt-holo-eq"><i></i><i></i><i></i><i></i></span>' +
         '<div id="wt-holo-reply-text" style="flex:1;min-width:0;"></div>' +
@@ -1659,6 +1698,7 @@
       if (rep) rep.classList.toggle("show", Boolean(holoReplyVisible));
       var camWrap = holoHud.querySelector("#wt-holo-cam-wrap");
       if (camWrap) camWrap.classList.toggle("show", Boolean(handActive));
+      holoHud.classList.toggle("cam-on", Boolean(handActive));
       holoHud.classList.toggle("active", Boolean(holoMode || holoReplyVisible || handActive));
     }
 
@@ -1716,6 +1756,20 @@
       holoReplyVisible = false;
       try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {}
       syncHoloHudVisibility();
+    });
+
+    holoHud.querySelectorAll("[data-hmode]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        handMode = btn.getAttribute("data-hmode") === "zoom" ? "zoom" : "auto";
+        handLastPt = null;
+        handLastSpan = null;
+        handSmoothSpan = null;
+        holoHud.querySelectorAll("[data-hmode]").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-hmode") === handMode);
+        });
+        var lbl = holoHud.querySelector("#wt-holo-cam-lbl");
+        if (lbl) lbl.textContent = handMode === "zoom" ? "🔍 1T ↑ZOOM+ ↓ZOOM−" : "✋ 1T:XOAY · 2T:ZOOM";
+      });
     });
 
     // Mount Docked 5-language Engineering Symbol Legend right below .canvas-area (ZERO overlap with 3D model!)
@@ -4358,11 +4412,13 @@
         actions.push(vi ? "mở lại 100% mô hình" : "restored 100% full model");
       }
 
-      // 9. Focus & Zoom Specific Tank ("soi bể lắng", "focus TK-07", "zoom UASB")
+      // 9. Focus & Zoom Specific Tank ("soi bể lắng", "focus TK-07", "zoom UASB") or General Camera Zoom In/Out
       var wantsFocus = /\b(soi|zoom|phong to|tap trung|xem gan|focus|inspect|tk[-\s]?\d+)\b/.test(norm);
+      var focusedTarget = false;
       if (wantsFocus) {
         var targetMeta = findTankForQuery(norm);
         if (targetMeta) {
+          focusedTarget = true;
           pinnedTankId = targetMeta.id;
           autoFocusTankId = null;
           applyFocusedTank(targetMeta, true);
@@ -4371,6 +4427,18 @@
           actions.push(vi
             ? ("soi cận cảnh " + targetMeta.tk.code + " · " + tName + " (" + targetMeta.tw.toFixed(1) + "×" + targetMeta.th.toFixed(1) + "×" + targetMeta.D.toFixed(1) + "m)")
             : ("focused " + targetMeta.tk.code + " · " + tName + " (" + targetMeta.tw.toFixed(1) + "×" + targetMeta.th.toFixed(1) + "×" + targetMeta.D.toFixed(1) + "m)"));
+        }
+      }
+      if (!focusedTarget && camera && controls && THREE) {
+        var wantsZoomIn = /\b(phong to|zoom gan|zoom in|lai gan|gan hon)\b/.test(norm);
+        var wantsZoomOut = /\b(thu nho|zoom xa|zoom out|lui ra|xa hon)\b/.test(norm);
+        if (wantsZoomIn || wantsZoomOut) {
+          var offZ = camera.position.clone().sub(controls.target);
+          var sphZ = new THREE.Spherical().setFromVector3(offZ);
+          sphZ.radius = Math.max(6, Math.min(240, sphZ.radius * (wantsZoomIn ? 0.62 : 1.55)));
+          offZ.setFromSpherical(sphZ);
+          camGoal = { pos: controls.target.clone().add(offZ), tgt: controls.target.clone() };
+          actions.push(wantsZoomIn ? (vi ? "phóng to cận cảnh" : "zoom in") : (vi ? "thu nhỏ toàn cảnh" : "zoom out"));
         }
       }
 
@@ -4570,7 +4638,8 @@
       handVideo = null;
       handPrevFrame = null;
       handLastPt = null;
-      handLastArea = 0;
+      handLastSpan = null;
+      handSmoothSpan = null;
       var hb = document.getElementById("wt3dsHandBtn");
       if (hb) hb.classList.remove("active");
       syncHoloHudVisibility();
@@ -4604,7 +4673,7 @@
           handVideo.srcObject = stream;
           handVideo.play().catch(function () {});
 
-          var trackW = 40, trackH = 30;
+          var trackW = 48, trackH = 36;
           var off = document.createElement("canvas");
           off.width = trackW; off.height = trackH;
           var octx = off.getContext("2d", { willReadFrequently: true });
@@ -4612,7 +4681,9 @@
           var pctx = pip ? pip.getContext("2d") : null;
           var lbl = holoHud.querySelector("#wt-holo-cam-lbl");
 
-          showToast(isVi() ? "🖐️ Vẫy tay trái/phải để xoay 360°, lên/xuống để nghiêng góc 3D!" : "🖐️ Wave hand left/right to orbit 360°, up/down to tilt!");
+          showToast(isVi()
+            ? "🖐️ 1 tay vẫy để xoay · 2 tay dang ra/khép vào để phóng to–thu nhỏ (hoặc bấm 🔍 Zoom 1T)!"
+            : "🖐️ 1 hand: orbit · 2 hands spread/pinch: zoom (or tap 🔍 Zoom 1T)!");
 
           handTimer = setInterval(function () {
             if (!handActive || !handVideo || handVideo.readyState < 2 || !octx) return;
@@ -4625,18 +4696,25 @@
             var img = octx.getImageData(0, 0, trackW, trackH).data;
             var cur = new Uint8Array(trackW * trackH);
             var sumX = 0, sumY = 0, cnt = 0;
+            var sumXL = 0, sumYL = 0, cntL = 0;
+            var sumXR = 0, sumYR = 0, cntR = 0;
+            var leftCut = (trackW * 0.48) | 0;
+            var rightCut = (trackW * 0.52) | 0;
+
             for (var p = 0; p < cur.length; p++) {
               var luma = (img[p * 4] * 3 + img[p * 4 + 1] * 6 + img[p * 4 + 2]) / 10;
               cur[p] = luma;
-              if (handPrevFrame && Math.abs(luma - handPrevFrame[p]) > 28) {
-                sumX += (p % trackW);
-                sumY += ((p / trackW) | 0);
-                cnt++;
+              if (handPrevFrame && Math.abs(luma - handPrevFrame[p]) > 26) {
+                var gx = p % trackW;
+                var gy = (p / trackW) | 0;
+                sumX += gx; sumY += gy; cnt++;
+                if (gx < leftCut) { sumXL += gx; sumYL += gy; cntL++; }
+                else if (gx >= rightCut) { sumXR += gx; sumYR += gy; cntR++; }
               }
             }
             handPrevFrame = cur;
 
-            // Render Stark cyan-tinted mirrored PIP + motion crosshair
+            // Render Stark cyan-tinted mirrored PIP
             if (pctx && pip) {
               pctx.save();
               pctx.translate(pip.width, 0);
@@ -4647,33 +4725,99 @@
               pctx.fillRect(0, 0, pip.width, pip.height);
             }
 
-            if (cnt >= 14 && cnt <= 780) {
+            // Mode A (Default AUTO): Iron Man Two-Hand Spread/Pinch Zoom when both left & right zones move!
+            var twoHands = handMode === "auto" && cntL >= 10 && cntR >= 10 && cnt <= 1100;
+            if (twoHands) {
+              var lx = (sumXL / cntL) / trackW;
+              var ly = (sumYL / cntL) / trackH;
+              var rx = (sumXR / cntR) / trackW;
+              var ry = (sumYR / cntR) / trackH;
+              var span = rx - lx;
+              if (span >= 0.24) {
+                handSmoothSpan = handSmoothSpan == null ? span : (handSmoothSpan * 0.42 + span * 0.58);
+                var dSpan = handLastSpan != null ? (handSmoothSpan - handLastSpan) : 0;
+                var zCol = dSpan > 0.008 ? "#34d399" : dSpan < -0.008 ? "#fbbf24" : "#22d3ee";
+
+                if (pctx && pip) {
+                  var pLx = lx * pip.width, pLy = ly * pip.height;
+                  var pRx = rx * pip.width, pRy = ry * pip.height;
+                  pctx.strokeStyle = zCol;
+                  pctx.lineWidth = 1.8;
+                  pctx.beginPath();
+                  pctx.arc(pLx, pLy, 8, 0, Math.PI * 2);
+                  pctx.moveTo(pRx + 8, pRy);
+                  pctx.arc(pRx, pRy, 8, 0, Math.PI * 2);
+                  pctx.moveTo(pLx + 8, pLy);
+                  pctx.lineTo(pRx - 8, pRy);
+                  pctx.stroke();
+                }
+
+                if (handLastSpan != null && Math.abs(dSpan) > 0.008 && camera && controls && THREE) {
+                  camGoal = null;
+                  autoSpin = false;
+                  var off2 = camera.position.clone().sub(controls.target);
+                  var sph2 = new THREE.Spherical().setFromVector3(off2);
+                  var zFac = Math.max(0.84, Math.min(1.18, Math.exp(-dSpan * 4.2)));
+                  sph2.radius = Math.max(6, Math.min(240, sph2.radius * zFac));
+                  off2.setFromSpherical(sph2);
+                  camera.position.copy(controls.target).add(off2);
+                  controls.update();
+                  if (lbl) lbl.textContent = dSpan > 0 ? "🔍 2T ZOOM IN +" : "🔎 2T ZOOM OUT −";
+                } else if (lbl) {
+                  lbl.textContent = "⬌ 2T SPREAD=ZOOM";
+                }
+                handLastSpan = handSmoothSpan;
+                handLastPt = null;
+                return;
+              }
+            }
+
+            // Reset 2-hand tracker when returning to 1 hand
+            handLastSpan = null;
+            handSmoothSpan = null;
+
+            if (cnt >= 14 && cnt <= 980) {
               var nx = (sumX / cnt) / trackW;
               var ny = (sumY / cnt) / trackH;
               if (pctx && pip) {
                 var px = nx * pip.width, py = ny * pip.height;
-                pctx.strokeStyle = "#22d3ee";
-                pctx.lineWidth = 1.5;
+                pctx.strokeStyle = handMode === "zoom" ? "#34d399" : "#22d3ee";
+                pctx.lineWidth = 1.6;
                 pctx.beginPath();
                 pctx.arc(px, py, 9, 0, Math.PI * 2);
-                pctx.moveTo(px - 14, py); pctx.lineTo(px + 14, py);
-                pctx.moveTo(px, py - 14); pctx.lineTo(px, py + 14);
+                if (handMode === "zoom") {
+                  pctx.moveTo(px, py - 16); pctx.lineTo(px, py + 16);
+                  pctx.moveTo(px - 4, py - 12); pctx.lineTo(px, py - 16); pctx.lineTo(px + 4, py - 12);
+                  pctx.moveTo(px - 4, py + 12); pctx.lineTo(px, py + 16); pctx.lineTo(px + 4, py + 12);
+                } else {
+                  pctx.moveTo(px - 14, py); pctx.lineTo(px + 14, py);
+                  pctx.moveTo(px, py - 14); pctx.lineTo(px, py + 14);
+                }
                 pctx.stroke();
               }
               if (handLastPt && camera && controls && THREE) {
                 var dx = nx - handLastPt.x;
                 var dy = ny - handLastPt.y;
-                if (Math.abs(dx) > 0.014 || Math.abs(dy) > 0.014) {
+                if (handMode === "zoom") {
+                  if (Math.abs(dy) > 0.010) {
+                    camGoal = null;
+                    autoSpin = false;
+                    var off1 = camera.position.clone().sub(controls.target);
+                    var sph1 = new THREE.Spherical().setFromVector3(off1);
+                    var z1 = Math.max(0.84, Math.min(1.18, Math.exp(dy * 4.5)));
+                    sph1.radius = Math.max(6, Math.min(240, sph1.radius * z1));
+                    off1.setFromSpherical(sph1);
+                    camera.position.copy(controls.target).add(off1);
+                    controls.update();
+                    if (lbl) lbl.textContent = dy < 0 ? "🔍 1T ZOOM IN +" : "🔎 1T ZOOM OUT −";
+                  }
+                } else if (Math.abs(dx) > 0.014 || Math.abs(dy) > 0.014) {
                   camGoal = null;
                   autoSpin = false;
                   var offV = camera.position.clone().sub(controls.target);
                   var sph = new THREE.Spherical().setFromVector3(offV);
                   sph.theta -= dx * 2.9;
                   sph.phi = Math.max(0.18, Math.min(Math.PI * 0.47, sph.phi - dy * 1.7));
-                  if (handLastArea > 0 && Math.abs(cnt - handLastArea) > 95) {
-                    var zFactor = cnt > handLastArea ? 0.965 : 1.035;
-                    sph.radius = Math.max(6, Math.min(220, sph.radius * zFactor));
-                  }
                   offV.setFromSpherical(sph);
                   camera.position.copy(controls.target).add(offV);
                   controls.update();
@@ -4685,12 +4829,11 @@
                 }
               }
               handLastPt = { x: nx, y: ny };
-              handLastArea = cnt;
             } else {
               handLastPt = null;
-              if (lbl) lbl.textContent = "✋ WAVE HAND";
+              if (lbl) lbl.textContent = handMode === "zoom" ? "🔍 1T ↑ZOOM+ ↓ZOOM−" : "✋ 1T:XOAY · 2T:ZOOM";
             }
-          }, 55);
+          }, 50);
         })
         .catch(function () {
           stopHandControl();
