@@ -798,6 +798,7 @@
     `;
 
     const canvas = hostEl.querySelector(".wt-anim-canvas");
+    canvas.dataset.wtThemeNative = "1";
     const ctx2d = canvas.getContext("2d");
     const metricEl = hostEl.querySelector("[data-anim-metric]");
     const stepEl = hostEl.querySelector("[data-anim-step]");
@@ -808,10 +809,51 @@
 
     const LOGICAL_W = 440;
     const LOGICAL_H = 210;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    canvas.width = Math.round(LOGICAL_W * dpr);
-    canvas.height = Math.round(LOGICAL_H * dpr);
-    ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+    let resizeObs = null;
+
+    function syncCanvasResolution(redrawNow) {
+      const rect = (canvas.parentElement || canvas).getBoundingClientRect();
+      const cssW = Math.max(LOGICAL_W, Math.round((rect && rect.width) || 680));
+      const cssH = Math.max(LOGICAL_H, Math.round(cssW * (LOGICAL_H / LOGICAL_W)));
+      const dpr = Math.min(3, Math.max(2, window.devicePixelRatio || 1));
+      const nw = Math.round(cssW * dpr);
+      const nh = Math.round(cssH * dpr);
+      if (canvas.width !== nw || canvas.height !== nh) {
+        canvas.width = nw;
+        canvas.height = nh;
+      }
+      ctx2d.setTransform(nw / LOGICAL_W, 0, 0, nh / LOGICAL_H, 0, 0);
+      ctx2d.imageSmoothingEnabled = true;
+      if (redrawNow) {
+        const prog = Math.min(1, (performance.now() - sceneStartMs) / 1400);
+        renderFrame(ctx2d, LOGICAL_W, LOGICAL_H, anim, idx, performance.now() / 1000, playing ? prog : 1.0);
+      }
+    }
+
+    syncCanvasResolution(false);
+    if (typeof ResizeObserver === "function") {
+      let roRaf = 0;
+      resizeObs = new ResizeObserver(() => {
+        if (!hostEl.isConnected || !canvas.isConnected) {
+          try { resizeObs.disconnect(); } catch (_) {}
+          return;
+        }
+        if (roRaf) return;
+        roRaf = requestAnimationFrame(() => {
+          roRaf = 0;
+          syncCanvasResolution(true);
+        });
+      });
+      resizeObs.observe(canvas.parentElement || canvas);
+    }
+    const onThemeRedraw = () => {
+      if (!hostEl.isConnected || !canvas.isConnected) {
+        window.removeEventListener("watertech:themechange", onThemeRedraw);
+        return;
+      }
+      syncCanvasResolution(true);
+    };
+    window.addEventListener("watertech:themechange", onThemeRedraw);
 
     function syncSceneText() {
       const sc = anim.scenes[idx] || anim.scenes[0];
@@ -850,6 +892,8 @@
       closeBtn.addEventListener("click", () => {
         playing = false;
         if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        if (resizeObs) { try { resizeObs.disconnect(); } catch (_) {} resizeObs = null; }
+        window.removeEventListener("watertech:themechange", onThemeRedraw);
         hostEl.innerHTML = "";
         hostEl.style.display = "none";
       });
