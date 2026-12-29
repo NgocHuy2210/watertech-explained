@@ -867,10 +867,14 @@
     let isAiDirected = false;
 
     if (navigator.onLine !== false) {
+      let timerId = null;
       try {
+        const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+        if (ctrl) timerId = setTimeout(() => ctrl.abort(), 22000);
         const res = await fetch(API_ENDPOINT, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
+          signal: ctrl ? ctrl.signal : undefined,
           body: JSON.stringify({
             action: "tutor_animation",
             question: ctx.question || "",
@@ -883,12 +887,15 @@
             device_id: deviceId,
           }),
         });
+        if (timerId) clearTimeout(timerId);
         const data = await res.json();
         if (res.ok && data && data.ok && data.animation && Array.isArray(data.animation.scenes) && data.animation.scenes.length) {
           anim = data.animation;
           isAiDirected = true;
         }
-      } catch (_) {}
+      } catch (_) {
+        if (timerId) clearTimeout(timerId);
+      }
     }
 
     if (!anim) {

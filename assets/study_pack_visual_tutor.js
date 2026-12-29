@@ -475,15 +475,75 @@
   }
 
   /* ── Embedded Socratic AI Tutor Companion (Multi-Turn Inline Coaching) ── */
-  async function askTutor(prompt, history, elementName) {
-    if (!window.WaterTechChat || typeof window.WaterTechChat.queryInline !== "function") {
-      return { ok: false, error: "AI Tutor is still loading. Please try again in a moment." };
+  function getChatBridge() {
+    const wins = [window];
+    try { if (window.parent && window.parent !== window) wins.push(window.parent); } catch (_) {}
+    try { if (window.top && window.top !== window && window.top !== window.parent) wins.push(window.top); } catch (_) {}
+    for (let i = 0; i < wins.length; i++) {
+      try {
+        const w = wins[i];
+        if (w && w.WaterTechChat && typeof w.WaterTechChat.queryInline === "function") {
+          return w.WaterTechChat;
+        }
+      } catch (_) {}
     }
-    return window.WaterTechChat.queryInline(prompt, {
-      history: history || [],
-      elementName: elementName || "Study Pack Tutor",
-      concise: false,
-    });
+    return null;
+  }
+
+  function renderSimpleMarkdown(md) {
+    let h = esc(md || "");
+    h = h.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+    h = h.replace(/`([^`\n]+)`/g, "<code>$1</code>");
+    const lines = h.split(/\n+/);
+    return lines.map((ln) => `<p>${ln}</p>`).join("");
+  }
+
+  async function askTutor(prompt, history, elementName, lang) {
+    // 1. Prefer unified WaterTechChat bridge on current window or parent/top (Android App #lab-iframe!)
+    let bridge = getChatBridge();
+    if (!bridge) {
+      // Brief wait if deferred watertech_chat.js is finishing initial boot
+      for (let i = 0; i < 6 && !bridge; i++) {
+        await new Promise((r) => setTimeout(r, 150));
+        bridge = getChatBridge();
+      }
+    }
+    if (bridge) {
+      return bridge.queryInline(prompt, {
+        history: history || [],
+        elementName: elementName || "Study Pack Tutor",
+        concise: false,
+      });
+    }
+
+    // 2. Direct API fallback (also seamlessly routed through Rust wt_api_fetch on Android App!)
+    const endpoint = window.WATERTECH_CHAT_ENDPOINT || "https://api.watertechexplained.tech";
+    try {
+      const proKey = (localStorage.getItem("wt_pro_key") || "").trim();
+      const deviceId = (localStorage.getItem("wt_device_id") || "wt_sp_tutor").trim();
+      const uiLang = lang || (localStorage.getItem("wt_lang") || "vi");
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          question: prompt,
+          page: "study_pack.html",
+          lab_title: elementName || "Study Pack Tutor",
+          history: Array.isArray(history) ? history.slice(-4) : [],
+          pro_key: proKey,
+          device_id: deviceId,
+          lang: uiLang,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        return { ok: false, error: (data && data.error) || `HTTP ${res.status}` };
+      }
+      const ans = (data && data.answer) || "";
+      return { ok: true, answer: ans, html: renderSimpleMarkdown(ans) };
+    } catch (err) {
+      return { ok: false, error: (err && err.message) || "Offline — cannot reach AI Tutor." };
+    }
   }
 
   function buildRoleInstruction(lang) {
@@ -522,7 +582,7 @@
       const socraticPrompt = lang === "vi"
         ? `${buildRoleInstruction("vi")}\n\nSinh viên đang làm câu hỏi thuộc ${ctx.chapterTitle}:\n"${ctx.question}"\n\nNHIỆM VỤ BẮT BUỘC: TUYỆT ĐỐI KHÔNG tiết lộ đáp án đúng A/B/C/D hay kết quả số cuối cùng! Chỉ gợi ý ngắn gọn 2 bước: (1) Công thức hoặc quy luật vật lý/sinh học cốt lõi cần dùng, (2) Lưu ý đổi đơn vị hoặc điểm bẫy cần tránh để sinh viên tự tính ra đáp án.`
         : `${buildRoleInstruction(lang)}\n\nA learner is solving a question in ${ctx.chapterTitle}:\n"${ctx.question}"\n\nSTRICT RULE: NEVER reveal the final answer letter (A/B/C/D) or final numeric result! Give ONLY a 2-step Socratic nudge: (1) the core equation or physical principle, and (2) the key unit conversion or common trap so the learner solves it themselves.`;
-      const res = await askTutor(socraticPrompt, [], `${ctx.chapterTitle} — Hint`);
+      const res = await askTutor(socraticPrompt, [], `${ctx.chapterTitle} — Hint`, lang);
       if (res && res.ok) {
         out.innerHTML = `
           <div class="sp-tutor-head"><strong>${esc(t.hintTitle)}</strong>${res.fromLocalKB ? `<span class="sp-tutor-badge">${esc(t.offlineTag)}</span>` : ""}</div>
@@ -686,7 +746,7 @@
       bubbleAi.scrollIntoView({ behavior: "smooth", block: "nearest" });
 
       const topicTag = (ctx.question || ctx.chapterTitle || "").slice(0, 140);
-      const res = await askTutor(fullPrompt, thread.slice(-4), topicTag);
+      const res = await askTutor(fullPrompt, thread.slice(-4), topicTag, lang);
       if (res && res.ok) {
         thread.push({ role: "user", content: displayLabel });
         thread.push({ role: "assistant", content: res.answer || "" });
