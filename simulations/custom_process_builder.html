@@ -746,6 +746,59 @@
   html[data-wt-mode="light"] .wt-land-cell b.ok { color: #047857; }
   html[data-wt-mode="light"] .wt-land-cell b.warn { color: #b45309; }
   html[data-wt-mode="light"] .wt-land-cell b.crit { color: #dc2626; }
+  .wt-pat-box {
+    display: none;
+    flex-direction: column;
+    gap: 7px;
+    padding: 9px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border, #1a3550);
+    background: var(--card, #091728);
+  }
+  .wt-pat-box.show { display: flex; }
+  .wt-pat-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+  }
+  .wt-pat-actions {
+    display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+  }
+  .wt-pat-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+  }
+  .wt-pat-card {
+    border: 1px solid var(--border-hi, #24486b);
+    background: var(--card2, #0b1c31);
+    color: var(--fg, #e2e8f0);
+    border-radius: 8px;
+    padding: 7px 8px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    display: flex; flex-direction: column; gap: 2px;
+    transition: border-color 0.14s, background 0.14s, box-shadow 0.14s;
+  }
+  .wt-pat-card:hover { border-color: #38bdf8; }
+  .wt-pat-card.active {
+    border-color: #0284c7;
+    background: rgba(2, 132, 199, 0.18);
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45);
+  }
+  html[data-wt-mode="light"] .wt-pat-card.active {
+    background: #e0f2fe;
+    color: #0c4a6e;
+  }
+  .wt-pat-name { font-size: 11px; font-weight: 800; line-height: 1.25; }
+  .wt-pat-meta {
+    display: flex; align-items: center; justify-content: space-between; gap: 4px;
+    font-size: 9.8px; font-family: "JetBrains Mono", monospace; color: var(--muted, #8fb1cc);
+  }
+  .wt-pat-tag { font-weight: 800; font-size: 9.5px; }
+  .wt-pat-tag.ok { color: #10b981; }
+  .wt-pat-tag.warn { color: #f59e0b; }
+  .wt-pat-tag.crit { color: #f87171; }
+  html[data-wt-mode="light"] .wt-pat-tag.ok { color: #047857; }
+  html[data-wt-mode="light"] .wt-pat-tag.warn { color: #b45309; }
+  html[data-wt-mode="light"] .wt-pat-tag.crit { color: #dc2626; }
   .wt-audit-hero {
     display: flex; flex-direction: column; gap: 8px;
     padding: 11px; border-radius: 11px;
@@ -1522,6 +1575,17 @@
           <div class="wt-layout-seg" id="layoutSegStep3" role="group" aria-label="Plant Layout Style">
             <button type="button" class="wt-layout-btn active" data-layout-mode="monolith">🧱 Monolith Block</button>
             <button type="button" class="wt-layout-btn" data-layout-mode="detached">🏭 Detached Industrial</button>
+          </div>
+
+          <div class="wt-pat-box" id="wizDetachedPatternBox">
+            <div class="wt-pat-head">
+              <span style="font-size:10.5px;font-weight:800;color:var(--fg);" id="wizPatTitle">🧭 Site Shape &amp; Layout Variants</span>
+              <div class="wt-pat-actions">
+                <button type="button" class="wt-fix-btn" id="btnAutoPickLayout" style="padding:3px 7px;font-size:10px;">✨ Match Lot Shape</button>
+                <button type="button" class="wt-fix-btn" id="btnAiLayoutConsult" style="padding:3px 7px;font-size:10px;">🤖 AI Layout Advice</button>
+              </div>
+            </div>
+            <div class="wt-pat-grid" id="wizDetachedPatternGrid"></div>
           </div>
 
           <div class="wt-site-metrics" id="wizSiteMetrics">
@@ -2744,24 +2808,48 @@
     return (st || state).layout_mode === "detached";
   }
 
-  function computeSiteLandBalance(eng, st, site) {
+  function getDetachedPattern(st) {
+    const p = (st || state).detached_pattern;
+    return ["linear", "square", "lshape", "compact"].includes(p) ? p : "linear";
+  }
+
+  function syncDynamicStateTitle() {
+    if (!state || !state.name) return;
+    const pInp = document.getElementById("projNameInput");
+    if (pInp && document.activeElement === pInp) return;
+    const qStr = Number(state.flow_m3d || 500).toLocaleString("en-US");
+    let next = String(state.name);
+    if (/^[\d.,]+\s*m³\/(?:d|ngày)/i.test(next)) {
+      next = next.replace(/^[\d.,]+\s*m³\/(?:d|ngày)/i, `${qStr} m³/d`);
+    }
+    if (/\b(MBBR|MBR|SBR|CAS)\b/.test(next) && state.bio_mode) {
+      next = next.replace(/\b(MBBR|MBR|SBR|CAS)\b(?!.*\b(MBBR|MBR|SBR|CAS)\b)/, state.bio_mode);
+    }
+    state.name = next;
+  }
+
+  function computeSiteLandBalance(eng, st, site, bpOverride) {
     const detached = isDetachedLayout(st);
-    const roadW = 4.0;
-    const bufferW = detached ? 3.2 : 2.0;
-    const bp = window.__LAST_BP__;
-    const pL = Number((site && site.plantL) || (bp && bp.dimensions && bp.dimensions.L) || 24);
-    const pB = Number((site && site.plantB) || (bp && bp.dimensions && bp.dimensions.B) || 14);
+    const pat = getDetachedPattern(st);
+    const compact = detached && pat === "compact";
+    const roadW = compact ? 3.2 : 4.0;
+    const bufferW = compact ? 1.0 : (detached ? 3.2 : 2.0);
+    const bp = bpOverride || window.__LAST_BP__;
+    const pL = Number((bpOverride && bpOverride.dimensions && bpOverride.dimensions.L) || (site && site.plantL) || (bp && bp.dimensions && bp.dimensions.L) || 24);
+    const pB = Number((bpOverride && bpOverride.dimensions && bpOverride.dimensions.B) || (site && site.plantB) || (bp && bp.dimensions && bp.dimensions.B) || 14);
     const useSite = Boolean(site && site.landEnabled);
-    const landL = useSite ? Math.max(5, Number(site.landL) || pL) : Math.ceil(pL + (detached ? 4 : 8));
-    const landB = useSite ? Math.max(4, Number(site.landB) || pB) : Math.ceil(pB + (detached ? 4 : 6));
+    const landL = useSite ? Math.max(5, Number(site.landL) || pL) : Math.ceil(pL + (compact ? 2 : detached ? 4 : 8));
+    const landB = useSite ? Math.max(4, Number(site.landB) || pB) : Math.ceil(pB + (compact ? 2 : detached ? 4 : 6));
 
     // Real process tank civil footprint (excluding inter-tank corridors & roads)
     const tanksArea = Math.max(30, Math.round(eng.totalArea / 1.25));
     // Auxiliary buildings (Admin/Lab, Blower/MCC, Chemical, Sludge House, Emergency Pond when detached)
     const bldScale = Math.max(0.75, Math.min(2.2, Math.sqrt(Math.max(100, st.flow_m3d) / 1000)));
-    const pondArea = detached && st.flow_m3d >= 500 ? Math.round(Math.min(340, Math.max(70, st.flow_m3d * 0.045))) : 0;
+    const pondArea = detached && !compact && st.flow_m3d >= 500
+      ? Math.round(Math.min(340, Math.max(70, st.flow_m3d * 0.045)))
+      : (detached && compact && st.flow_m3d >= 1000 ? Math.round(Math.min(190, Math.max(50, st.flow_m3d * 0.028))) : 0);
     const buildingsArea = detached
-      ? Math.round((42 + 48 + 32 + 40) * bldScale) + pondArea
+      ? Math.round((compact ? 128 : 162) * bldScale) + pondArea
       : (st.underground ? 0 : Math.max(20, Math.round(tanksArea * 0.14)));
     const buildArea = tanksArea + buildingsArea;
 
@@ -2769,16 +2857,24 @@
     const minAreaForDensity = Math.ceil(buildArea / 0.50);
     const minEnvelopeArea = Math.ceil((pL + (detached ? 2 : 6)) * (pB + (detached ? 2 : 6)));
     const targetSiteArea = Math.max(minAreaForDensity, minEnvelopeArea, 260);
-    const aspect = Math.max(1.25, Math.min(1.85, pL / Math.max(1, pB)));
+    const aspect = Math.max(1.05, Math.min(1.95, pL / Math.max(1, pB)));
     const recSiteB = Math.max(Math.ceil(pB + (detached ? 2 : 5)), Math.ceil(Math.sqrt(targetSiteArea / aspect)));
     const recSiteL = Math.max(Math.ceil(pL + (detached ? 2 : 6)), Math.ceil(targetSiteArea / recSiteB));
 
     const effSiteArea = useSite ? Math.max(1, Math.round(landL * landB)) : Math.max(1, Math.round(recSiteL * recSiteB));
-    // Concrete internal roads (4.0m main loop/spine) + building/tank aprons
-    const rawRoadArea = detached
-      ? Math.round(roadW * (landL * 1.15 + landB * 1.35) + Math.min(180, buildingsArea * 0.25))
-      : Math.round((pL + pB) * 2.2 + 26);
-    const concreteArea = Math.min(Math.max(0, effSiteArea - buildArea), Math.max(24, Math.min(Math.round(effSiteArea * 0.44), rawRoadArea)));
+    // Measure actual paved road footprint from bp.roads when detached, else parametric estimate
+    let rawRoadArea;
+    if (detached && bp && Array.isArray(bp.roads) && bp.roads.length) {
+      const roadSum = bp.roads.reduce((acc, rd) => acc + Math.max(0, Number(rd.w || 0) * Number(rd.h || 0)), 0);
+      // Deduct ~12% T-junction overlap + add compact apron around buildings
+      rawRoadArea = Math.round(roadSum * 0.88 + Math.min(compact ? 95 : 150, buildingsArea * (compact ? 0.16 : 0.22)));
+    } else {
+      rawRoadArea = detached
+        ? Math.round(roadW * (landL * (compact ? 0.92 : 1.15) + landB * (compact ? 0.95 : 1.35)) + Math.min(140, buildingsArea * 0.2))
+        : Math.round((pL + pB) * 2.2 + 26);
+    }
+    const maxConcShare = compact ? 0.48 : 0.44;
+    const concreteArea = Math.min(Math.max(0, effSiteArea - buildArea), Math.max(24, Math.min(Math.round(effSiteArea * maxConcShare), rawRoadArea)));
     const greenArea = Math.max(0, effSiteArea - buildArea - concreteArea);
 
     const buildPct = Number(((buildArea / effSiteArea) * 100).toFixed(1));
@@ -2787,6 +2883,8 @@
 
     return {
       detached,
+      compact,
+      pattern: pat,
       useSite,
       siteL: useSite ? landL : recSiteL,
       siteB: useSite ? landB : recSiteB,
@@ -2805,6 +2903,72 @@
       recSiteL,
       recSiteB,
     };
+  }
+
+  function evaluateDetachedLayouts(eng, st, site) {
+    const patterns = ["linear", "square", "lshape", "compact"];
+    const baseD = 4.2;
+    const curD = (site && site.plantH) || baseD;
+    const rawLin = Math.max(0.72, Math.min(1.28, Math.sqrt(Math.max(2.0, baseD - 0.45) / Math.max(2.0, curD - 0.45))));
+    const linScale = 0.55 + 0.45 * rawLin;
+    const useSite = Boolean(site && site.landEnabled);
+    const landL = useSite ? Math.max(5, Number(site.landL) || 60) : 0;
+    const landB = useSite ? Math.max(4, Number(site.landB) || 40) : 0;
+    const targetAspect = useSite ? Math.max(landL, landB) / Math.max(1, Math.min(landL, landB)) : 1.5;
+
+    return patterns.map((pat) => {
+      const stClone = { ...st, layout_mode: "detached", detached_pattern: pat };
+      const bp = buildDetachedBlueprint(eng, stClone, pat);
+      const pL = Number((bp.dimensions.L * linScale).toFixed(1));
+      const pB = Number((bp.dimensions.B * linScale).toFixed(1));
+      const fits = !useSite || (pL <= landL && pB <= landB) || (pL <= landB && pB <= landL);
+      const rotated = useSite && !(pL <= landL && pB <= landB) && (pL <= landB && pB <= landL);
+      const overMax = !useSite || fits
+        ? 0
+        : Number(Math.max(
+            0,
+            Math.min(
+              Math.max(pL - landL, pB - landB),
+              Math.max(pL - landB, pB - landL)
+            )
+          ).toFixed(1));
+      const candSite = { ...(site || {}), plantL: pL, plantB: pB, fits, overMax };
+      const lb = computeSiteLandBalance(eng, stClone, candSite, { ...bp, dimensions: { L: pL, B: pB, depth: curD } });
+      const patAspect = Math.max(pL, pB) / Math.max(1, Math.min(pL, pB));
+      const aspectDiff = Math.abs(patAspect - targetAspect);
+      let score = 100 - aspectDiff * 18;
+      if (useSite) {
+        score += fits ? 60 : (-overMax * 3.5);
+        if (lb.buildPct <= 60) score += 16;
+        else if (lb.buildPct <= 70) score += 5;
+        else score -= 24;
+        if (lb.greenPct >= 20) score += 22;
+        else if (lb.greenPct >= 10) score += 8;
+        else if (pat === "compact" && fits) score += 2;
+        else score -= 18;
+      } else {
+        if (pat === "compact") score -= 15; // prefer full greenbelt when land is unconstrained
+      }
+      const status = !fits
+        ? "crit"
+        : (lb.buildPct > 70 || lb.greenPct < 10)
+        ? (pat === "compact" ? "warn" : "crit")
+        : (lb.buildPct > 60 || lb.greenPct < 20 || pat === "compact")
+        ? "warn"
+        : "ok";
+      return {
+        pattern: pat,
+        pL,
+        pB,
+        fits,
+        rotated,
+        overMax,
+        aspect: Number(patAspect.toFixed(2)),
+        landBal: lb,
+        status,
+        score: Math.round(score),
+      };
+    });
   }
 
   function getBuilderSiteState(eng) {
@@ -3057,13 +3221,18 @@
 
     // ── STEP 3 CHECKS: 3D Geometry, Site Footprint & Structural Safety ──
     if (site.landEnabled && !site.fits) {
+      const canCompact = isDetachedLayout(st) && getDetachedPattern(st) !== "compact";
       add(
         "site_overflow", 3, "fail", vi ? "Mặt bằng 3D" : "3D Site Fit",
         vi ? `Khối bể (${site.plantL}×${site.plantB}m) VƯỢT khu đất (${site.landL}×${site.landB}m) +${site.overMax}m!`
            : `Plant (${site.plantL}×${site.plantB}m) EXCEEDS Site (${site.landL}×${site.landB}m) by +${site.overMax}m!`,
-        vi ? "Cần tăng chiều sâu bể H (4,5→6,0m), chuyển lõi công nghệ gọn hơn (MBR) hoặc mở rộng quỹ đất trước khi xuất bản vẽ."
-           : "Increase tank depth H (4.5→6.0m), switch to compact MBR, or expand site boundaries before drawing export.",
-        "auto_fit_site", vi ? "⚡ Tự khớp khu đất (H / MBR)" : "⚡ Auto-Fit Plant to Site"
+        canCompact
+          ? (vi ? "Có thể đổi sang bố cục Đất vuông/Đất chật (giảm bớt cây xanh) để vừa lô đất cố định, hoặc tăng chiều sâu bể H / chuyển MBR."
+                : "Switch to Square/Tight-Lot compact layout (reducing greenbelt with warning) to fit fixed lot, or increase tank depth H / MBR.")
+          : (vi ? "Cần tăng chiều sâu bể H (4,5→6,0m), chuyển lõi công nghệ gọn hơn (MBR) hoặc mở rộng quỹ đất trước khi xuất bản vẽ."
+                : "Increase tank depth H (4.5→6.0m), switch to compact MBR, or expand site boundaries before drawing export."),
+        canCompact ? "fit_tight_lot" : "auto_fit_site",
+        canCompact ? (vi ? "🗜️ Co gọn vừa đất (giảm cây xanh)" : "🗜️ Fit Tight Lot (Less Green)") : (vi ? "⚡ Tự khớp khu đất (H / MBR)" : "⚡ Auto-Fit Plant to Site")
       );
     } else if (site.landEnabled && site.fits && site.sparePct < 10) {
       add(
@@ -3139,31 +3308,57 @@
       }
 
       if (landBal.greenPct < 10) {
+        const tightAccepted = landBal.compact && site.fits && landBal.greenPct >= 4;
         add(
-          "site_green_ratio", 3, "fail", vi ? "Quy hoạch · Cây xanh" : "Site · Greenbelt",
-          vi ? `Tỷ lệ cây xanh ${landBal.greenPct}% dưới ngưỡng tối thiểu 10% (QCVN 01:2021/BXD)`
-             : `Green Space ${landBal.greenPct}% Below 10% Minimum Planning Threshold`,
-          vi ? `Diện tích mảng xanh hiện chỉ còn ${landBal.greenArea} m² — trạm XLNT công nghiệp cần tối thiểu ≥20% cây xanh cách ly mùi quanh tường rào.`
-             : `Only ${landBal.greenArea} m² landscape remains — industrial WWTPs require ≥20% perimeter greenbelt for odor & stormwater buffering.`,
-          "fit_green_std", vi ? "⚡ Mở rộng đất đạt cây xanh ≥20%" : "⚡ Expand Lot for ≥20% Greenbelt"
+          "site_green_ratio", 3, tightAccepted ? "warn" : "fail",
+          vi ? (tightAccepted ? "Đất chật · Giảm cây xanh" : "Quy hoạch · Cây xanh") : (tightAccepted ? "Tight Lot · Low Green" : "Site · Greenbelt"),
+          tightAccepted
+            ? (vi ? `Đất chật: Đã giảm mảng xanh xuống ${landBal.greenPct}% (<10%) để vừa ranh đất cố định`
+                  : `Tight-Lot Trade-off: Greenbelt Reduced to ${landBal.greenPct}% (<10%) to Fit Fixed Lot`)
+            : (vi ? `Tỷ lệ cây xanh ${landBal.greenPct}% dưới ngưỡng tối thiểu 10% (QCVN 01:2021/BXD)`
+                  : `Green Space ${landBal.greenPct}% Below 10% Minimum Planning Threshold`),
+          tightAccepted
+            ? (vi ? `Chấp nhận giảm diện tích cây xanh (${landBal.greenArea} m²) cho khu đất chật — bắt buộc bổ sung gạch trồng cỏ thấm nước, tường xanh/cây ranh rào và tháp khử mùi OC-101 khi xin phép XD.`
+                  : `Accepted reduced green space (${landBal.greenArea} m²) for constrained lot — compensate with permeable grass pavers, green perimeter walls, and OC-101 odor scrubbing.`)
+            : (vi ? `Diện tích mảng xanh hiện chỉ còn ${landBal.greenArea} m² — trạm XLNT công nghiệp cần tối thiểu ≥20% cây xanh cách ly mùi quanh tường rào.`
+                  : `Only ${landBal.greenArea} m² landscape remains — industrial WWTPs require ≥20% perimeter greenbelt for odor & stormwater buffering.`),
+          "fit_green_std", vi ? "📐 Mở rộng đất đạt cây xanh ≥20%" : "📐 Expand Lot for ≥20% Greenbelt"
         );
       } else if (landBal.greenPct < 20) {
         add(
-          "site_green_ratio", 3, "warn", vi ? "Quy hoạch · Cây xanh" : "Site · Greenbelt",
-          vi ? `Tỷ lệ cây xanh ${landBal.greenPct}% chưa đạt mức khuyến nghị ≥20% cho trạm XLNT`
-             : `Green Space ${landBal.greenPct}% Below Recommended ≥20% Industrial Buffer`,
-          vi ? `Đạt sàn tối thiểu 10% nhưng thẩm tra quy hoạch KCN thường yêu cầu ≥20% mảng xanh cách ly (${landBal.greenArea} m² hiện tại).`
-             : `Above 10% floor, but industrial plant reviews typically mandate ≥20% landscaped buffer (${landBal.greenArea} m² currently).`,
-          "fit_green_std", vi ? "⚡ Chỉnh đất đạt cây xanh ≥20%" : "⚡ Size Lot for ≥20% Green"
+          "site_green_ratio", 3, "warn",
+          vi ? (landBal.compact ? "Đất chật · Giảm cây xanh" : "Quy hoạch · Cây xanh") : (landBal.compact ? "Tight Lot · Low Green" : "Site · Greenbelt"),
+          landBal.compact
+            ? (vi ? `Chế độ đất chật: Cây xanh ${landBal.greenPct}% (< 20% khuyến nghị) — vừa ranh đất`
+                  : `Tight-Lot Mode: Green Space ${landBal.greenPct}% (< 20% Recommended) — Lot Fits`)
+            : (vi ? `Tỷ lệ cây xanh ${landBal.greenPct}% chưa đạt mức khuyến nghị ≥20% cho trạm XLNT`
+                  : `Green Space ${landBal.greenPct}% Below Recommended ≥20% Industrial Buffer`),
+          landBal.compact
+            ? (vi ? `Đạt sàn tối thiểu ≥10% (${landBal.greenArea} m²) nhờ co gọn đường 3,2m & dải xanh 1m; cân nhắc gạch trồng cỏ bán thấm để bù chỉ tiêu mảng xanh.`
+                  : `Above 10% minimum floor (${landBal.greenArea} m²) via 3.2m tight lanes & 1m buffer; add permeable grass pavers to offset reduced lawn.`)
+            : (vi ? `Đạt sàn tối thiểu 10% nhưng thẩm tra quy hoạch KCN thường yêu cầu ≥20% mảng xanh cách ly (${landBal.greenArea} m² hiện tại).`
+                  : `Above 10% floor, but industrial plant reviews typically mandate ≥20% landscaped buffer (${landBal.greenArea} m² currently).`),
+          "fit_green_std", vi ? "📐 Chỉnh đất đạt cây xanh ≥20%" : "📐 Size Lot for ≥20% Green"
         );
       } else {
-        add(
-          "site_green_ok", 3, "pass", vi ? "Quy hoạch · Cân bằng đất" : "Site · Land Balance",
-          vi ? `Cân bằng đất đạt chuẩn: XD ${landBal.buildPct}% · Bê tông ${landBal.concretePct}% · Cây xanh ${landBal.greenPct}%`
-             : `Land Balance Compliant: Build ${landBal.buildPct}% · Paved ${landBal.concretePct}% · Green ${landBal.greenPct}%`,
-          vi ? `Đạt mật độ XD ≤60% và cây xanh cách ly ≥20% (QCVN 01:2021/BXD) với đường nội bộ rộng ${landBal.roadW.toFixed(1)}m.`
-             : `Satisfies ≤60% coverage and ≥20% greenbelt with ${landBal.roadW.toFixed(1)}m concrete service roads.`
-        );
+        if (landBal.compact) {
+          add(
+            "site_tight_compact_warn", 3, "warn", vi ? "Đất chật · Giảm dải xanh" : "Tight Lot · Narrow Buffer",
+            vi ? `Chế độ đất chật (đường 3,2m · dải xanh ranh 1,0m · cây xanh ${landBal.greenPct}%)`
+               : `Tight-Lot Mode (3.2m Lane · 1.0m Buffer · Green ${landBal.greenPct}%)`,
+            vi ? "Đã thu gọn hành lang bảo trì & dải cây ranh rào để vừa đất cố định — kiểm tra bán kính quay đầu xe bồn/PCCC và lắp khử mùi OC-101."
+               : "Compressed perimeter greenbelt & maintenance corridors to fit fixed lot — verify tanker/fire turning radius & OC-101 odor control.",
+            "fit_green_std", vi ? "📐 Mở rộng đất về chuẩn 4,0m" : "📐 Expand to Standard 4.0m Roads"
+          );
+        } else {
+          add(
+            "site_green_ok", 3, "pass", vi ? "Quy hoạch · Cân bằng đất" : "Site · Land Balance",
+            vi ? `Cân bằng đất đạt chuẩn: XD ${landBal.buildPct}% · Bê tông ${landBal.concretePct}% · Cây xanh ${landBal.greenPct}%`
+               : `Land Balance Compliant: Build ${landBal.buildPct}% · Paved ${landBal.concretePct}% · Green ${landBal.greenPct}%`,
+            vi ? `Đạt mật độ XD ≤60% và cây xanh cách ly ≥20% (QCVN 01:2021/BXD) với đường nội bộ rộng ${landBal.roadW.toFixed(1)}m.`
+               : `Satisfies ≤60% coverage and ≥20% greenbelt with ${landBal.roadW.toFixed(1)}m concrete service roads.`
+          );
+        }
       }
 
       if (landBal.detached && landBal.concretePct < 12) {
@@ -3318,8 +3513,31 @@
       syncUI();
       return;
     }
+    if (fixId === "fit_tight_lot") {
+      state.layout_mode = "detached";
+      state.underground = false;
+      state.detached_pattern = "compact";
+      // Also try increasing depth H slightly (up to 6.0m) if fixed lot is still tight after switching to compact!
+      syncUI();
+      const eng = window.__LAST_ENG__ || computeEngineering();
+      const site = getBuilderSiteState(eng);
+      if (site.landEnabled && !site.fits) {
+        for (let h = 4.5; h <= 6.01; h += 0.5) {
+          wizSiteMirror.customDepthH = Number(h.toFixed(1));
+          if (window.__wtStudioBridge && typeof window.__wtStudioBridge.setDepthH === "function") {
+            window.__wtStudioBridge.setDepthH(wizSiteMirror.customDepthH, true);
+          }
+          if (getBuilderSiteState(eng).fits) break;
+        }
+        renderWizardAssistant(eng);
+      }
+      return;
+    }
     if (fixId === "fit_green_std") {
       const eng = window.__LAST_ENG__ || computeEngineering();
+      if (isDetachedLayout(state) && getDetachedPattern(state) === "compact") {
+        state.detached_pattern = "linear";
+      }
       const site = getBuilderSiteState(eng);
       const lb = computeSiteLandBalance(eng, state, site);
       wizSiteMirror.landEnabled = true;
@@ -4098,6 +4316,7 @@
   }
 
   function syncUI() {
+    syncDynamicStateTitle();
     plantTitle.textContent = state.name;
     const pInp = document.getElementById("projNameInput");
     if (pInp && document.activeElement !== pInp) pInp.value = state.name;
@@ -4133,6 +4352,8 @@
       .join("");
 
     renderWorkbenchDeck(eng);
+    window.__LAST_ENG__ = eng;
+    refreshCadBlueprint(eng);
     renderWizardAssistant(eng);
 
     const compactSpec = {
@@ -4152,8 +4373,6 @@
       chemicals_per_day: { PAC_kg: eng.pacKgD, pH_Chem_kg: eng.phChemKgD, H2O2_kg: eng.h2o2KgD, NaHCO3_kg: eng.nahco3KgD, Polymer_kg: eng.polymerKgD, NaOCl_10pct_L: eng.naoclLDay },
     };
     jsonDrawer.textContent = JSON.stringify(compactSpec, null, 2);
-    window.__LAST_ENG__ = eng;
-    refreshCadBlueprint(eng);
     try {
       if (window.parent && window.parent !== window) {
         window.parent.postMessage({
@@ -4485,27 +4704,33 @@
     };
   }
 
-  // Synthesize Industrial Detached Master Site Plan Blueprint (Standalone Tanks + Circular Clarifier/UASB + Internal 4m Concrete Roads + Perimeter Green Buffer + Utility Houses)
-  function buildDetachedBlueprint(eng, st) {
+  // Synthesize Industrial Detached Master Site Plan Blueprint with 4 Lot-Adaptive Topologies:
+  // "linear" (2:1 corridor), "square" (1:1 3-zone courtyard), "lshape" (separated East clean ops wing), "compact" (tight-lot reduced greenbelt)
+  function buildDetachedBlueprint(eng, st, patternOverride) {
     const depth = 4.2;
     const vi = isVi();
-    const roadW = 4.0;
-    const buf = 3.2;
-    const gap = 2.6;
+    const pattern = ["linear", "square", "lshape", "compact"].includes(patternOverride || st.detached_pattern)
+      ? (patternOverride || st.detached_pattern)
+      : "linear";
+    const isCompact = pattern === "compact";
+    const roadW = isCompact ? 3.2 : 4.0;
+    const buf = isCompact ? 1.0 : 3.2;
+    const gap = isCompact ? 1.35 : 2.5;
+    const sizeShrink = isCompact ? 0.88 : 1.0;
 
     const rawUnits = eng.unitMetrics.map((u) => {
       const realA = Math.max(12, Number(u.dims.area) || 24);
       const isCircle = (u.id === "clar" || u.id === "uasb");
       let tw, th;
       if (isCircle) {
-        const d = Math.max(5.2, Math.min(13.5, Math.sqrt((realA * 4) / Math.PI) * 0.78));
+        const d = Math.max(4.6, Math.min(13.2, Math.sqrt((realA * 4) / Math.PI) * 0.78 * sizeShrink));
         tw = Number(d.toFixed(1));
         th = Number(d.toFixed(1));
       } else {
-        const aspect = u.id === "bio" ? 1.45 : u.id === "eq" ? 1.35 : 1.2;
-        const base = Math.max(4.4, Math.min(11.8, Math.sqrt(realA / aspect) * 0.78));
+        const aspect = u.id === "bio" ? (pattern === "square" ? 1.2 : 1.42) : u.id === "eq" ? (pattern === "square" ? 1.18 : 1.35) : 1.15;
+        const base = Math.max(4.0, Math.min(11.6, Math.sqrt(realA / aspect) * 0.78 * sizeShrink));
         th = Number(base.toFixed(1));
-        tw = Number(Math.max(4.6, Math.min(14.5, base * aspect)).toFixed(1));
+        tw = Number(Math.max(4.2, Math.min(14.0, base * aspect)).toFixed(1));
       }
       return { ...u, tw, th, shape: isCircle ? "circle" : "rect" };
     });
@@ -4514,7 +4739,7 @@
     const auxSludge = hasSludge
       ? (() => {
           const sVol = Math.max(18, Math.round(eng.liquidSludgeM3d * 2.5));
-          const d = Number(Math.max(4.4, Math.min(8.2, Math.sqrt((sVol / depth) * 1.25) * 0.85)).toFixed(1));
+          const d = Number(Math.max(4.0, Math.min(7.8, Math.sqrt((sVol / depth) * 1.25) * 0.84 * sizeShrink)).toFixed(1));
           return {
             id: "sludge_hold", code: "TK-10", short: "SLUDGE", label: "Sludge Thickener",
             color: "#b45309", vol: sVol, hrt: 48, dims: formatTankDim(sVol, depth, false), wsel: 0.4,
@@ -4524,7 +4749,6 @@
         })()
       : null;
 
-    // Partition into Top Industrial Bay (Pretreatment / Phys-Chem + Sludge) & Bottom Bio/Clarifier/Polish Bay
     const botSet = new Set(["anoxic", "bio", "clar", "aop", "reuse", "disinf"]);
     let topFlow = rawUnits.filter((u) => !botSet.has(u.id));
     let botFlow = rawUnits.filter((u) => botSet.has(u.id));
@@ -4538,39 +4762,25 @@
       topFlow = topFlow.slice(0, cut);
     }
 
-    const bldScale = Math.max(0.8, Math.min(1.5, Math.sqrt(Math.max(200, st.flow_m3d) / 1000)));
-    const bldBlower = { id: "bld_blower", code: "NH-02", kind: "blower", label: vi ? "Nhà máy thổi khí & MCC" : "Blower & MCC House", w: Number((6.4 * bldScale).toFixed(1)), h: Number((5.2 * bldScale).toFixed(1)), color: "#475569" };
-    const bldSludge = { id: "bld_sludge", code: "NH-04", kind: "sludge", label: vi ? "Nhà ép bùn" : "Dewatering House", w: Number((6.0 * bldScale).toFixed(1)), h: Number((5.0 * bldScale).toFixed(1)), color: "#78350f" };
-    const bldChem = { id: "bld_chem", code: "NH-03", kind: "chem", label: vi ? "Nhà hóa chất" : "Chemical House", w: Number((5.4 * bldScale).toFixed(1)), h: Number((4.8 * bldScale).toFixed(1)), color: "#ca8a04" };
-    const bldAdmin = { id: "bld_admin", code: "NH-01", kind: "admin", label: vi ? "Nhà điều hành & Lab" : "Admin & Lab House", w: Number((7.2 * bldScale).toFixed(1)), h: Number((5.4 * bldScale).toFixed(1)), color: "#0284c7" };
-    const hasPond = st.flow_m3d >= 500;
+    const bldScale = Math.max(0.75, Math.min(1.42, Math.sqrt(Math.max(200, st.flow_m3d) / 1000))) * (isCompact ? 0.84 : 1.0);
+    const bldBlower = { id: "bld_blower", code: "NH-02", kind: "blower", label: vi ? "Nhà máy thổi khí & MCC" : "Blower & MCC House", w: Number((6.2 * bldScale).toFixed(1)), h: Number((5.0 * bldScale).toFixed(1)), color: "#475569" };
+    const bldSludge = { id: "bld_sludge", code: "NH-04", kind: "sludge", label: vi ? "Nhà ép bùn" : "Dewatering House", w: Number((5.8 * bldScale).toFixed(1)), h: Number((4.8 * bldScale).toFixed(1)), color: "#78350f" };
+    const bldChem = { id: "bld_chem", code: "NH-03", kind: "chem", label: vi ? "Nhà hóa chất" : "Chemical House", w: Number((5.2 * bldScale).toFixed(1)), h: Number((4.6 * bldScale).toFixed(1)), color: "#ca8a04" };
+    const bldAdmin = { id: "bld_admin", code: "NH-01", kind: "admin", label: vi ? "Nhà điều hành & Lab" : "Admin & Lab House", w: Number((6.8 * bldScale).toFixed(1)), h: Number((5.2 * bldScale).toFixed(1)), color: "#0284c7" };
+    const hasPond = isCompact ? st.flow_m3d >= 1500 : st.flow_m3d >= 500;
     const bldPond = hasPond
-      ? { id: "pond_emerg", code: "HO-01", kind: "pond", label: vi ? "Hồ sự cố / Sinh học" : "Emergency / Polishing Pond", w: Number((9.5 * bldScale).toFixed(1)), h: Number((7.0 * bldScale).toFixed(1)), color: "#0d9488" }
+      ? { id: "pond_emerg", code: "HO-01", kind: "pond", label: vi ? "Hồ sự cố / Sinh học" : "Emergency / Polishing Pond", w: Number(((isCompact ? 7.0 : 9.2) * bldScale).toFixed(1)), h: Number(((isCompact ? 5.2 : 6.8) * bldScale).toFixed(1)), color: "#0d9488" }
       : null;
-
-    const topItems = [...topFlow, ...(auxSludge ? [auxSludge] : [])];
-    const topMaxH = Math.max(6.4, ...topItems.map((u) => u.th), bldBlower.h, bldSludge.h);
-    const botMaxH = Math.max(7.0, ...botFlow.map((u) => u.th), bldChem.h, bldAdmin.h, bldPond ? bldPond.h : 0);
-
-    const topRowW = topItems.reduce((a, u) => a + u.tw + gap, 0) + bldBlower.w + gap + bldSludge.w;
-    const botRowW = botFlow.reduce((a, u) => a + u.tw + gap, 0) + bldChem.w + gap + (bldPond ? bldPond.w + gap : 0) + bldAdmin.w;
-    const innerSpanW = Math.max(28, topRowW, botRowW);
-
-    const westRoadX = buf;
-    const contentX0 = westRoadX + roadW + 1.8;
-    const topRowY = buf + 1.4;
-    const spineRoadY = Number((topRowY + topMaxH + 2.0).toFixed(1));
-    const botRowY = Number((spineRoadY + roadW + 2.0).toFixed(1));
-    const southRoadY = Number((botRowY + botMaxH + 1.8).toFixed(1));
-
-    const L = Number((contentX0 + innerSpanW + 2.0 + buf).toFixed(1));
-    const B = Number((southRoadY + roadW + buf).toFixed(1));
 
     const tanks = [];
     const auxBuildings = [];
     const openings = [];
+    const roads = [];
+    const trees = [];
     const posById = {};
-    const axesXSet = new Set([Number(contentX0.toFixed(1))]);
+    const axesXSet = new Set();
+    let L = 60, B = 40, spineRoadY = 20, southRoadY = 34, botRowY = 24, botMaxH = 8;
+    let placedBlower = null;
 
     function pushDetachedTank(u, x, y) {
       const tk = {
@@ -4599,54 +4809,184 @@
       posById[u.id] = tk;
       axesXSet.add(Number((x + u.tw * 0.5).toFixed(1)));
     }
-
-    // Place Top Bay Left -> Right: Headworks/Pretreatment tanks + Sludge Thickener + Dewatering & Blower Houses
-    let cx = contentX0;
-    topItems.forEach((u) => {
-      const yOff = topRowY + (topMaxH - u.th) * 0.5;
-      pushDetachedTank(u, cx, yOff);
-      cx += u.tw + gap;
-    });
-    const placedSludge = { ...bldSludge, x: Number(cx.toFixed(2)), y: Number((topRowY + (topMaxH - bldSludge.h) * 0.5).toFixed(2)) };
-    auxBuildings.push(placedSludge);
-    cx += bldSludge.w + gap;
-    const placedBlower = { ...bldBlower, x: Number(cx.toFixed(2)), y: Number((topRowY + (topMaxH - bldBlower.h) * 0.5).toFixed(2)) };
-    auxBuildings.push(placedBlower);
-
-    // Place Bottom Bay Left -> Right: Bio Core + Circular Clarifier + Disinfection + Chemical House + Pond + Admin House
-    cx = contentX0;
-    botFlow.forEach((u) => {
-      const yOff = botRowY + (botMaxH - u.th) * 0.5;
-      pushDetachedTank(u, cx, yOff);
-      cx += u.tw + gap;
-    });
-    const placedChem = { ...bldChem, x: Number(cx.toFixed(2)), y: Number((botRowY + (botMaxH - bldChem.h) * 0.5).toFixed(2)) };
-    auxBuildings.push(placedChem);
-    cx += bldChem.w + gap;
-    if (bldPond) {
-      auxBuildings.push({ ...bldPond, x: Number(cx.toFixed(2)), y: Number((botRowY + (botMaxH - bldPond.h) * 0.5).toFixed(2)) });
-      cx += bldPond.w + gap;
+    function pushAux(b, x, y) {
+      const rec = { ...b, x: Number(x.toFixed(2)), y: Number(y.toFixed(2)) };
+      auxBuildings.push(rec);
+      if (rec.id === "bld_blower") placedBlower = rec;
+      return rec;
     }
-    const placedAdmin = { ...bldAdmin, x: Number(cx.toFixed(2)), y: Number((botRowY + (botMaxH - bldAdmin.h) * 0.5).toFixed(2)) };
-    auxBuildings.push(placedAdmin);
 
-    // Internal 4.0m Concrete Roads (West Service Spine + Central Main Spine + South Main Gate Access Loop)
-    const roads = [
-      { x: Number(westRoadX.toFixed(1)), y: Number(buf.toFixed(1)), w: roadW, h: Number((southRoadY + roadW - buf).toFixed(1)), label: "WEST ROAD" },
-      { x: Number(westRoadX.toFixed(1)), y: spineRoadY, w: Number((L - buf - westRoadX).toFixed(1)), h: roadW, label: "MAIN SPINE 4.0M" },
-      { x: Number(westRoadX.toFixed(1)), y: southRoadY, w: Number((L - buf - westRoadX).toFixed(1)), h: roadW, label: "GATE LOOP 4.0M" },
-    ];
+    // Decide whether compact uses square 3-zone packing or 2-row packing based on user's current site aspect!
+    const compactSquare = isCompact && wizSiteMirror.landEnabled && (Math.max(wizSiteMirror.landL, wizSiteMirror.landB) / Math.max(1, Math.min(wizSiteMirror.landL, wizSiteMirror.landB)) < 1.55);
 
-    // Perimeter Green Buffer Trees (architectural landscape belt inside boundary fence)
-    const trees = [];
-    const treeStep = Math.max(4.2, Math.min(6.2, L / 11));
-    for (let tx = 1.6; tx <= L - 1.6; tx += treeStep) {
-      trees.push({ x: Number(tx.toFixed(1)), y: 1.5 });
-      if (tx < L - 9.5) trees.push({ x: Number(tx.toFixed(1)), y: Number((B - 1.5).toFixed(1)) });
+    if (pattern === "square" || compactSquare) {
+      // ── TOPOLOGY 2: SQUARE 3-ZONE COURTYARD (~1.05–1.20 : 1) ──
+      // Zone 1 (North): Pretreatment + Thickener + Dewatering | Zone 2 (Mid): Bio + Clarifier + Polish | Zone 3 (South): Blower + Chemical + Pond + Admin
+      const z1Tanks = [...topFlow, ...(auxSludge ? [auxSludge] : [])];
+      const z1Blds = [bldSludge];
+      const z2 = botFlow.slice();
+      const z3Blds = [bldBlower, bldChem, ...(bldPond ? [bldPond] : []), bldAdmin];
+      const z1W = z1Tanks.reduce((a, u) => a + u.tw + gap, 0) + z1Blds.reduce((a, b) => a + b.w + gap, -gap);
+      const z2W = z2.reduce((a, u) => a + u.tw + gap, -gap);
+      const z3W = z3Blds.reduce((a, b) => a + b.w + gap, -gap);
+      const innerSpanW = Math.max(22, z1W, z2W, z3W);
+
+      const westRoadX = buf;
+      const contentX0 = westRoadX + roadW + (isCompact ? 1.1 : 1.8);
+      const eastRoadX = Number((contentX0 + innerSpanW + (isCompact ? 1.1 : 1.8)).toFixed(1));
+      const z1H = Math.max(5.6, ...z1Tanks.map((u) => u.th), ...z1Blds.map((b) => b.h));
+      const z2H = Math.max(6.2, ...z2.map((u) => u.th));
+      const z3H = Math.max(5.2, ...z3Blds.map((b) => b.h));
+
+      const r1Y = buf + (isCompact ? 0.8 : 1.3);
+      spineRoadY = Number((r1Y + z1H + (isCompact ? 1.1 : 1.8)).toFixed(1));
+      botRowY = Number((spineRoadY + roadW + (isCompact ? 1.1 : 1.8)).toFixed(1));
+      botMaxH = z2H;
+      const midRoad2Y = Number((botRowY + z2H + (isCompact ? 1.1 : 1.8)).toFixed(1));
+      const r3Y = Number((midRoad2Y + roadW + (isCompact ? 1.0 : 1.6)).toFixed(1));
+      southRoadY = Number((r3Y + z3H + (isCompact ? 1.0 : 1.6)).toFixed(1));
+
+      L = Number((eastRoadX + roadW + buf).toFixed(1));
+      B = Number((southRoadY + roadW + buf).toFixed(1));
+      axesXSet.add(Number(contentX0.toFixed(1)));
+
+      // Place Zone 1 centered across innerSpanW (Headworks/Pretreatment + Sludge Thickener + Dewatering House)
+      let cx = contentX0 + Math.max(0, (innerSpanW - z1W) * 0.5);
+      z1Tanks.forEach((u) => { pushDetachedTank(u, cx, r1Y + (z1H - u.th) * 0.5); cx += u.tw + gap; });
+      z1Blds.forEach((b) => { pushAux(b, cx, r1Y + (z1H - b.h) * 0.5); cx += b.w + gap; });
+      // Place Zone 2 centered across innerSpanW (Biological Core + Circular Clarifier + Disinfection)
+      cx = contentX0 + Math.max(0, (innerSpanW - z2W) * 0.5);
+      z2.forEach((u) => { pushDetachedTank(u, cx, botRowY + (z2H - u.th) * 0.5); cx += u.tw + gap; });
+      // Place Zone 3 centered across innerSpanW (Clean Operations Strip: Blower/MCC + Chemical + Pond + Admin)
+      cx = contentX0 + Math.max(0, (innerSpanW - z3W) * 0.5);
+      z3Blds.forEach((b) => { pushAux(b, cx, r3Y + (z3H - b.h) * 0.5); cx += b.w + gap; });
+
+      // Square Perimeter Loop + Two Cross-Bay Spine Roads
+      const ringH = Number((southRoadY + roadW - buf).toFixed(1));
+      const spanR = Number((eastRoadX + roadW - westRoadX).toFixed(1));
+      roads.push(
+        { x: Number(westRoadX.toFixed(1)), y: Number(buf.toFixed(1)), w: roadW, h: ringH, label: "WEST RING" },
+        { x: Number(westRoadX.toFixed(1)), y: spineRoadY, w: spanR, h: roadW, label: "NORTH SPINE" },
+        { x: Number(westRoadX.toFixed(1)), y: midRoad2Y, w: spanR, h: roadW, label: "OPS SPINE" },
+        { x: Number(westRoadX.toFixed(1)), y: southRoadY, w: spanR, h: roadW, label: "GATE LOOP" },
+        { x: eastRoadX, y: Number(buf.toFixed(1)), w: roadW, h: ringH, label: "EAST RING" }
+      );
+    } else if (pattern === "lshape") {
+      // ── TOPOLOGY 3: L-ZONE SEPARATED OPS WING (West 2-Row Process Block + Central N-S Boulevard + East Clean Wing) ──
+      const topProcess = [...topFlow, ...(auxSludge ? [auxSludge] : [])];
+      const procTopW = topProcess.reduce((a, u) => a + u.tw + gap, -gap);
+      const procBotW = botFlow.reduce((a, u) => a + u.tw + gap, -gap);
+      const procSpanW = Math.max(20, procTopW, procBotW);
+      const topMaxH = Math.max(6.2, ...topProcess.map((u) => u.th));
+      botMaxH = Math.max(6.8, ...botFlow.map((u) => u.th));
+
+      const westRoadX = buf;
+      const procX0 = westRoadX + roadW + 1.6;
+      const blvdX = Number((procX0 + procSpanW + 1.8).toFixed(1));
+      const eastX0 = Number((blvdX + roadW + 1.8).toFixed(1));
+
+      // East Wing: 3 stacked clean rows (Row A: Dewatering + Blower | Row B: Chemical + Pond | Row C: Admin by Gate)
+      const eastRow1W = bldSludge.w + gap + bldBlower.w;
+      const eastRow2W = bldChem.w + (bldPond ? gap + bldPond.w : 0);
+      const eastSpanW = Math.max(eastRow1W, eastRow2W, bldAdmin.w + 3.0);
+      const eastRow1H = Math.max(bldSludge.h, bldBlower.h);
+      const eastRow2H = Math.max(bldChem.h, bldPond ? bldPond.h : 0);
+      const eastTotalH = eastRow1H + gap + eastRow2H + gap + bldAdmin.h;
+
+      const topRowY = buf + 1.3;
+      spineRoadY = Number((topRowY + topMaxH + 1.8).toFixed(1));
+      botRowY = Number((spineRoadY + roadW + 1.8).toFixed(1));
+      const procTotalBottom = botRowY + botMaxH;
+      const eastTotalBottom = topRowY + eastTotalH;
+      southRoadY = Number((Math.max(procTotalBottom, eastTotalBottom) + 1.8).toFixed(1));
+
+      L = Number((eastX0 + eastSpanW + 1.8 + buf).toFixed(1));
+      B = Number((southRoadY + roadW + buf).toFixed(1));
+      axesXSet.add(Number(procX0.toFixed(1)));
+      axesXSet.add(Number(eastX0.toFixed(1)));
+
+      let cx = procX0;
+      topProcess.forEach((u) => { pushDetachedTank(u, cx, topRowY + (topMaxH - u.th) * 0.5); cx += u.tw + gap; });
+      cx = procX0;
+      botFlow.forEach((u) => { pushDetachedTank(u, cx, botRowY + (botMaxH - u.th) * 0.5); cx += u.tw + gap; });
+
+      // East Wing stacked cleanly top -> bottom
+      let ey = topRowY;
+      pushAux(bldSludge, eastX0, ey);
+      pushAux(bldBlower, eastX0 + bldSludge.w + gap, ey);
+      ey += eastRow1H + gap + 0.6;
+      pushAux(bldChem, eastX0, ey);
+      if (bldPond) pushAux(bldPond, eastX0 + bldChem.w + gap, ey);
+      ey += eastRow2H + gap + 0.6;
+      pushAux(bldAdmin, eastX0 + Math.max(0, eastSpanW - bldAdmin.w), Math.min(southRoadY - bldAdmin.h - 1.4, ey));
+
+      roads.push(
+        { x: Number(westRoadX.toFixed(1)), y: Number(buf.toFixed(1)), w: roadW, h: Number((southRoadY + roadW - buf).toFixed(1)), label: "WEST ROAD" },
+        { x: Number(westRoadX.toFixed(1)), y: spineRoadY, w: Number((blvdX + roadW - westRoadX).toFixed(1)), h: roadW, label: "PROCESS SPINE" },
+        { x: blvdX, y: Number(buf.toFixed(1)), w: roadW, h: Number((southRoadY + roadW - buf).toFixed(1)), label: "CENTRAL BLVD 4.0M" },
+        { x: Number(westRoadX.toFixed(1)), y: southRoadY, w: Number((L - buf - westRoadX).toFixed(1)), h: roadW, label: "GATE LOOP 4.0M" }
+      );
+    } else {
+      // ── TOPOLOGY 1 & 4A: LINEAR 2-BAY CORRIDOR (Full 4m Roads + 3.2m Greenbelt OR Tight-Lot Compact 3.2m / 1.0m) ──
+      const topItems = [...topFlow, ...(auxSludge ? [auxSludge] : [])];
+      const topMaxH = Math.max(5.8, ...topItems.map((u) => u.th), bldBlower.h, bldSludge.h);
+      botMaxH = Math.max(6.2, ...botFlow.map((u) => u.th), bldChem.h, bldAdmin.h, bldPond ? bldPond.h : 0);
+
+      const topRowW = topItems.reduce((a, u) => a + u.tw + gap, 0) + bldBlower.w + gap + bldSludge.w;
+      const botRowW = botFlow.reduce((a, u) => a + u.tw + gap, 0) + bldChem.w + gap + (bldPond ? bldPond.w + gap : 0) + bldAdmin.w;
+      const innerSpanW = Math.max(24, topRowW, botRowW);
+
+      const westRoadX = buf;
+      const contentX0 = westRoadX + roadW + (isCompact ? 1.0 : 1.8);
+      const topRowY = buf + (isCompact ? 0.8 : 1.4);
+      spineRoadY = Number((topRowY + topMaxH + (isCompact ? 1.1 : 2.0)).toFixed(1));
+      botRowY = Number((spineRoadY + roadW + (isCompact ? 1.1 : 2.0)).toFixed(1));
+      southRoadY = Number((botRowY + botMaxH + (isCompact ? 1.0 : 1.8)).toFixed(1));
+
+      L = Number((contentX0 + innerSpanW + (isCompact ? 1.2 : 2.0) + buf).toFixed(1));
+      B = Number((southRoadY + roadW + buf).toFixed(1));
+      axesXSet.add(Number(contentX0.toFixed(1)));
+
+      let cx = contentX0;
+      topItems.forEach((u) => { pushDetachedTank(u, cx, topRowY + (topMaxH - u.th) * 0.5); cx += u.tw + gap; });
+      pushAux(bldSludge, cx, topRowY + (topMaxH - bldSludge.h) * 0.5);
+      cx += bldSludge.w + gap;
+      pushAux(bldBlower, cx, topRowY + (topMaxH - bldBlower.h) * 0.5);
+
+      cx = contentX0;
+      botFlow.forEach((u) => { pushDetachedTank(u, cx, botRowY + (botMaxH - u.th) * 0.5); cx += u.tw + gap; });
+      pushAux(bldChem, cx, botRowY + (botMaxH - bldChem.h) * 0.5);
+      cx += bldChem.w + gap;
+      if (bldPond) {
+        pushAux(bldPond, cx, botRowY + (botMaxH - bldPond.h) * 0.5);
+        cx += bldPond.w + gap;
+      }
+      pushAux(bldAdmin, cx, botRowY + (botMaxH - bldAdmin.h) * 0.5);
+
+      roads.push(
+        { x: Number(westRoadX.toFixed(1)), y: Number(buf.toFixed(1)), w: roadW, h: Number((southRoadY + roadW - buf).toFixed(1)), label: "WEST ROAD" },
+        { x: Number(westRoadX.toFixed(1)), y: spineRoadY, w: Number((L - buf - westRoadX).toFixed(1)), h: roadW, label: `MAIN SPINE ${roadW.toFixed(1)}M` },
+        { x: Number(westRoadX.toFixed(1)), y: southRoadY, w: Number((L - buf - westRoadX).toFixed(1)), h: roadW, label: `GATE LOOP ${roadW.toFixed(1)}M` }
+      );
     }
-    for (let ty = 5.5; ty <= B - 5.5; ty += treeStep) {
-      trees.push({ x: 1.5, y: Number(ty.toFixed(1)) });
-      trees.push({ x: Number((L - 1.5).toFixed(1)), y: Number(ty.toFixed(1)) });
+
+    // Perimeter Green Buffer Trees (full greenbelt in standard layouts; minimal corner accents only in Tight-Lot Compact!)
+    if (isCompact) {
+      [
+        { x: 0.9, y: 0.9 }, { x: Number((L * 0.5).toFixed(1)), y: 0.8 }, { x: Number((L - 0.9).toFixed(1)), y: 0.9 },
+        { x: 0.9, y: Number((B - 0.9).toFixed(1)) }, { x: Number((L * 0.42).toFixed(1)), y: Number((B - 0.8).toFixed(1)) },
+        { x: 0.8, y: Number((B * 0.5).toFixed(1)) }, { x: Number((L - 0.8).toFixed(1)), y: Number((B * 0.5).toFixed(1)) },
+      ].forEach((pt) => trees.push(pt));
+    } else {
+      const treeStep = Math.max(4.4, Math.min(6.4, L / 10));
+      for (let tx = 1.6; tx <= L - 1.6; tx += treeStep) {
+        trees.push({ x: Number(tx.toFixed(1)), y: 1.5 });
+        if (tx < L - 9.5) trees.push({ x: Number(tx.toFixed(1)), y: Number((B - 1.5).toFixed(1)) });
+      }
+      for (let ty = 5.5; ty <= B - 5.5; ty += treeStep) {
+        trees.push({ x: 1.5, y: Number(ty.toFixed(1)) });
+        trees.push({ x: Number((L - 1.5).toFixed(1)), y: Number(ty.toFixed(1)) });
+      }
     }
 
     // Orthogonal interconnecting process flow pipe path across detached tanks
@@ -4658,7 +4998,7 @@
       if (!tk) return;
       const mx = Number((tk.x + tk.w * 0.5).toFixed(2));
       const my = Number((tk.y + tk.h * 0.5).toFixed(2));
-      if (i === 0) flowPath.push({ x: Number(Math.max(0.4, tk.x - 1.6).toFixed(2)), y: my, clarity: 0 });
+      if (i === 0) flowPath.push({ x: Number(Math.max(0.4, tk.x - 1.4).toFixed(2)), y: my, clarity: 0 });
       if (flowPath.length) {
         const prev = flowPath[flowPath.length - 1];
         if (Math.abs(prev.y - my) > 3.5) {
@@ -4678,7 +5018,6 @@
     const anoxTk = posById["anoxic"];
     const bioTk = posById["bio"];
     const clarTk = posById["clar"];
-    const eqTk = posById["eq"];
     const sludgeTk = posById["sludge_hold"];
 
     const rasPath = [];
@@ -4699,12 +5038,14 @@
         { x: Number((src.x + src.w * 0.5).toFixed(2)), y: Number((src.y).toFixed(2)) },
         { x: Number((src.x + src.w * 0.5).toFixed(2)), y: Number((spineRoadY + roadW * 0.5).toFixed(2)) },
         { x: Number((sludgeTk.x + sludgeTk.w * 0.5).toFixed(2)), y: Number((spineRoadY + roadW * 0.5).toFixed(2)) },
-        { x: Number((sludgeTk.x + sludgeTk.w * 0.5).toFixed(2)), y: Number((sludgeTk.y + sludgeTk.h).toFixed(2)) }
+        { x: Number((sludgeTk.x + sludgeTk.w * 0.5).toFixed(2)), y: Number((sludgeTk.y + sludgeTk.h * 0.5).toFixed(2)) }
       );
     }
 
     const airHeader = [];
-    const blowerCenter = { x: Number((placedBlower.x + placedBlower.w * 0.5).toFixed(2)), y: Number((placedBlower.y + placedBlower.h * 0.5).toFixed(2)) };
+    const blowerCenter = placedBlower
+      ? { x: Number((placedBlower.x + placedBlower.w * 0.5).toFixed(2)), y: Number((placedBlower.y + placedBlower.h * 0.5).toFixed(2)) }
+      : { x: L * 0.7, y: B * 0.3 };
     if (bioTk) {
       airHeader.push(blowerCenter, { x: Number((bioTk.x + bioTk.w * 0.5).toFixed(2)), y: Number((spineRoadY + roadW * 0.35).toFixed(2)) }, { x: Number((bioTk.x + bioTk.w * 0.5).toFixed(2)), y: Number((bioTk.y + bioTk.h * 0.5).toFixed(2)) });
     }
@@ -4727,20 +5068,36 @@
     });
     const axesY = [{ y: buf, label: "C" }, { y: spineRoadY, label: "B" }, { y: southRoadY, label: "A" }];
 
+    const patTitleVi = {
+      linear: "HÀNH LANG 2:1",
+      square: "KHU ĐẤT VUÔNG 1:1",
+      lshape: "TÁCH KHU CHỮ L",
+      compact: "ĐẤT CHẬT (GIẢM CÂY XANH)",
+    }[pattern] || "CỤM BỂ RỜI";
+    const patTitleEn = {
+      linear: "LINEAR 2:1 CORRIDOR",
+      square: "SQUARE 1:1 COURTYARD",
+      lshape: "L-ZONE OPS WING",
+      compact: "TIGHT-LOT COMPACT",
+    }[pattern] || "DETACHED CLUSTERS";
+    const firstTk = topFlow.length ? posById[topFlow[0].id] : tanks[0];
+
     return {
-      id: "custom_detached_industrial",
+      id: `custom_detached_${pattern}`,
       layoutMode: "detached",
+      detachedPattern: pattern,
+      tightGreen: isCompact,
       dimensions: { L, B, depth },
       planTitle: vi
-        ? `TỔNG MẶT BẰNG · CỤM BỂ RỜI CÔNG NGHIỆP (${L.toFixed(1)}m × ${B.toFixed(1)}m · ĐƯỜNG ${roadW.toFixed(1)}M + CÂY XANH)`
-        : `MASTER SITE PLAN · DETACHED INDUSTRIAL CLUSTERS (${L.toFixed(1)}m × ${B.toFixed(1)}m · ROADS ${roadW.toFixed(1)}M + GREENBELT)`,
+        ? `TỔNG MẶT BẰNG · ${patTitleVi} (${L.toFixed(1)}m × ${B.toFixed(1)}m · ĐƯỜNG ${roadW.toFixed(1)}M)`
+        : `MASTER SITE PLAN · ${patTitleEn} (${L.toFixed(1)}m × ${B.toFixed(1)}m · ${roadW.toFixed(1)}M ROADS)`,
       sectionTitle: vi
         ? `MẶT CẮT A–A · CỤM BỂ RỜI (+4.20 THÀNH BỂ ĐẾN ±0.00 ĐÁY · ${st.bio_mode} + BỂ LẮNG TRÒN)`
         : `CROSS-SECTION A–A · DETACHED TANKS (+4.20 WALL TO ±0.00 SLAB · ${st.bio_mode} + CIRCULAR CLARIFIER)`,
       axesX, axesY,
       sectionCutY: Number((botRowY + botMaxH * 0.5).toFixed(2)),
       controlHouse: null,
-      inletPos: topItems.length ? { x: Math.max(0.8, posById[topItems[0].id].x - 0.8), y: posById[topItems[0].id].y + posById[topItems[0].id].h * 0.5, label: vi ? "▶ VÀO" : "▶ IN", dx: -36 } : null,
+      inletPos: firstTk ? { x: Math.max(0.8, firstTk.x - 0.8), y: firstTk.y + firstTk.h * 0.5, label: vi ? "▶ VÀO" : "▶ IN", dx: -36 } : null,
       outletPos: lastTk ? { x: lastTk.x + lastTk.w * 0.5, y: B - 0.5, label: `▼ ${eng.std.label} OUT`, dx: -26 } : null,
       tanks,
       auxBuildings,
@@ -4770,7 +5127,8 @@
     if (!window.WaterTechEngine || !window.WaterTechEngine.BlueprintRenderer) return;
     const bp = buildDynamicBlueprint(eng, state);
     window.__LAST_BP__ = bp;
-    const sig = state.stages.join(",") + "|" + state.bio_mode + "|" + state.underground + "|" + (state.layout_mode || "monolith");
+    const compactSqFlag = getDetachedPattern(state) === "compact" && wizSiteMirror.landEnabled && (Math.max(wizSiteMirror.landL, wizSiteMirror.landB) / Math.max(1, Math.min(wizSiteMirror.landL, wizSiteMirror.landB)) < 1.55) ? "sq" : "ln";
+    const sig = state.stages.join(",") + "|" + state.bio_mode + "|" + state.underground + "|" + (state.layout_mode || "monolith") + "|" + getDetachedPattern(state) + "|" + compactSqFlag;
     const stageChanged = sig !== lastStageSignature;
     if (!bpRenderer) {
       bpRenderer = new window.WaterTechEngine.BlueprintRenderer(bp, canvas);
@@ -5413,6 +5771,7 @@
 
     // Sync Layout Mode segmented buttons (Step 1 & Step 3)
     const curLayout = isDetachedLayout(state) ? "detached" : "monolith";
+    const curPat = getDetachedPattern(state);
     document.querySelectorAll("[data-layout-mode]").forEach((b) => {
       const m = b.getAttribute("data-layout-mode");
       b.classList.toggle("active", m === curLayout);
@@ -5421,20 +5780,60 @@
         : (vi ? "🧱 Bể hợp khối" : "🧱 Monolith Block");
     });
 
+    // Render 4 Detached Lot-Shape Topology Cards + Smart Match + AI Advisor
+    const patBox = document.getElementById("wizDetachedPatternBox");
+    const patGrid = document.getElementById("wizDetachedPatternGrid");
+    if (patBox && patGrid) {
+      patBox.classList.toggle("show", curLayout === "detached");
+      if (curLayout === "detached") {
+        setTxt("wizPatTitle", vi ? "🧭 Chọn hình dạng bố trí theo lô đất" : "🧭 Site Shape & Layout Variants");
+        setTxt("btnAutoPickLayout", vi ? "✨ Tự khớp hình đất" : "✨ Match Lot Shape");
+        setTxt("btnAiLayoutConsult", vi ? "🤖 AI gợi ý bố cục" : "🤖 AI Layout Advice");
+        const patNames = vi
+          ? { linear: "▬ Hành lang 2:1", square: "◻ Khu đất vuông", lshape: "┗ Tách khu chữ L", compact: "🗜️ Đất chật (-xanh)" }
+          : { linear: "▬ Linear 2:1", square: "◻ Square 1:1", lshape: "┗ L-Zone Ops", compact: "🗜️ Tight Lot (-Green)" };
+        const cands = evaluateDetachedLayouts(eng, state, site);
+        patGrid.innerHTML = cands.map((c) => {
+          const badgeTxt = !site.landEnabled
+            ? (c.pattern === "compact" ? (vi ? "Gọn -35%" : "-35% Area") : `${c.aspect}:1`)
+            : !c.fits
+            ? (vi ? `🔴 +${c.overMax}m` : `🔴 +${c.overMax}m`)
+            : c.landBal.greenPct < 20
+            ? (vi ? `⚠️ Xanh ${c.landBal.greenPct}%` : `⚠️ Green ${c.landBal.greenPct}%`)
+            : (vi ? `✓ Xanh ${c.landBal.greenPct}%` : `✓ Green ${c.landBal.greenPct}%`);
+          return `
+            <button type="button" class="wt-pat-card ${c.pattern === curPat ? "active" : ""}" data-detached-pat="${c.pattern}">
+              <span class="wt-pat-name">${patNames[c.pattern]}</span>
+              <span class="wt-pat-meta">
+                <span>${c.pL}×${c.pB}m</span>
+                <span class="wt-pat-tag ${c.status}">${badgeTxt}</span>
+              </span>
+            </button>
+          `;
+        }).join("");
+      }
+    }
+
     // Render Live Site Land-Use Balance Card (Building Coverage / Concrete Roads / Greenbelt)
     const lb = aud.landBal || computeSiteLandBalance(eng, state, site);
     const lbEl = document.getElementById("wizLandBalanceCard");
     if (lbEl) {
       const bCls = lb.buildPct > 70 ? "crit" : lb.buildPct > 60 ? "warn" : "ok";
       const cCls = lb.detached && (lb.concretePct < 12 || lb.concretePct > 42) ? "warn" : "ok";
-      const gCls = lb.greenPct < 10 ? "crit" : lb.greenPct < 20 ? "warn" : "ok";
+      const gCls = lb.greenPct < 10 ? (lb.compact && site.fits ? "warn" : "crit") : lb.greenPct < 20 ? "warn" : "ok";
       const needFix = lb.buildPct > 60 || lb.greenPct < 20;
+      const showTightBtn = lb.detached && !lb.compact && (!site.fits || lb.greenPct < 20);
+      const statusRight = lb.compact && site.fits && lb.greenPct < 20
+        ? `<span style="font-size:10px;font-weight:800;color:#f59e0b;">${vi ? "⚠️ Đất chật · Giảm cây xanh" : "⚠️ Tight Lot · Less Green"}</span>`
+        : needFix
+        ? `<span style="display:inline-flex;gap:4px;flex-wrap:wrap;">${showTightBtn ? `<button type="button" class="wt-fix-btn" data-autofix="fit_tight_lot" style="padding:3px 7px;font-size:10px;">${vi ? "🗜️ Ép đất chật" : "🗜️ Tight Fit"}</button>` : ""}<button type="button" class="wt-fix-btn urgent" data-autofix="fit_green_std" style="padding:3px 7px;font-size:10px;">${vi ? `📐 Mở đất (${lb.recSiteL}×${lb.recSiteB}m)` : `📐 Expand (${lb.recSiteL}×${lb.recSiteB}m)`}</button></span>`
+        : `<span style="font-size:10px;font-weight:800;color:#10b981;">${vi ? "✓ Đạt chuẩn XD" : "✓ Compliant"}</span>`;
       lbEl.innerHTML = `
         <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
           <span style="font-size:10.5px;font-weight:800;color:var(--fg);">
             ${vi ? `🌳 Cân bằng đất (${lb.siteL}×${lb.siteB}m = ${lb.siteArea.toLocaleString()} m² · QCVN 01:2021)` : `🌳 Land Balance (${lb.siteL}×${lb.siteB}m = ${lb.siteArea.toLocaleString()} m²)`}
           </span>
-          ${needFix ? `<button type="button" class="wt-fix-btn urgent" data-autofix="fit_green_std" style="padding:3px 8px;font-size:10px;">${vi ? `⚡ Đạt chuẩn (${lb.recSiteL}×${lb.recSiteB}m)` : `⚡ Fit Std (${lb.recSiteL}×${lb.recSiteB}m)`}</button>` : `<span style="font-size:10px;font-weight:800;color:#10b981;">${vi ? "✓ Đạt chuẩn XD" : "✓ Compliant"}</span>`}
+          ${statusRight}
         </div>
         <div class="wt-land-bar" role="img" aria-label="Land use breakdown">
           <div class="wt-land-seg build" style="width:${Math.min(100, lb.buildPct)}%;"></div>
@@ -5455,7 +5854,7 @@
           <div class="wt-land-cell">
             <span><i class="wt-land-dot" style="background:#10b981;"></i>${vi ? "Cây xanh" : "Greenbelt"}</span>
             <b class="${gCls}">${lb.greenPct}%</b>
-            <span style="font-size:9.5px;">${lb.greenArea} m² (≥20%)</span>
+            <span style="font-size:9.5px;">${lb.greenArea} m² (${lb.compact ? (vi ? "đất chật" : "tight") : "≥20%"})</span>
           </div>
         </div>
       `;
@@ -5592,9 +5991,67 @@
         setWizardStep(Number(goBtn.getAttribute("data-goto-step")), true);
         return;
       }
+      const patBtn = e.target && e.target.closest ? e.target.closest("[data-detached-pat]") : null;
+      if (patBtn) {
+        const nextPat = patBtn.getAttribute("data-detached-pat");
+        if (nextPat) {
+          state.layout_mode = "detached";
+          state.underground = false;
+          state.detached_pattern = nextPat;
+          syncUI();
+        }
+        return;
+      }
       const aiBtn = e.target && e.target.closest ? e.target.closest("#btnAiFullAudit") : null;
       if (aiBtn) {
         askAiProjectPeerReview();
+        return;
+      }
+      const autoPatBtn = e.target && e.target.closest ? e.target.closest("#btnAutoPickLayout") : null;
+      if (autoPatBtn) {
+        const eng = window.__LAST_ENG__ || computeEngineering();
+        const site = getBuilderSiteState(eng);
+        const cands = evaluateDetachedLayouts(eng, state, site).slice().sort((a, b) => b.score - a.score);
+        if (cands.length) {
+          state.layout_mode = "detached";
+          state.underground = false;
+          state.detached_pattern = cands[0].pattern;
+          syncUI();
+        }
+        return;
+      }
+      const aiPatBtn = e.target && e.target.closest ? e.target.closest("#btnAiLayoutConsult") : null;
+      if (aiPatBtn) {
+        const eng = window.__LAST_ENG__ || computeEngineering();
+        const vi = isVi();
+        const site = getBuilderSiteState(eng);
+        const cands = evaluateDetachedLayouts(eng, state, site);
+        const lotDesc = site.landEnabled
+          ? `${site.landL}×${site.landB}m (${(site.landL * site.landB).toLocaleString()} m², tỷ lệ ${(Math.max(site.landL, site.landB) / Math.max(1, Math.min(site.landL, site.landB))).toFixed(2)}:1)`
+          : (vi ? "Chưa khóa ranh đất cố định" : "Open / unconstrained lot");
+        const candLines = cands.map((c) =>
+          `- ${c.pattern.toUpperCase()}: ${c.pL}×${c.pB}m (${c.aspect}:1) | ${c.fits ? "Vừa đất" : "Vượt +" + c.overMax + "m"} | XD ${c.landBal.buildPct}% · BT ${c.landBal.concretePct}% · Cây xanh ${c.landBal.greenPct}%`
+        ).join("\n");
+        const prompt = vi
+          ? `Hãy đóng vai Kỹ sư Quy hoạch Tổng mặt bằng XLNT công nghiệp, tư vấn chọn bố cục tối ưu cho trạm ${state.name} (Q=${state.flow_m3d} m³/d, ${state.bio_mode}):\n` +
+            `• Hình dạng khu đất: ${lotDesc}\n` +
+            `• 4 phương án bố trí cụm bể rời đã sinh tự động:\n${candLines}\n` +
+            `Vui lòng tư vấn ngắn gọn 3 ý: (1) Nên chọn phương án nào hợp lý nhất theo hình dạng khu đất & hướng gió/cách ly mùi, (2) Nếu đất chật phải giảm cây xanh (<20%) thì cần giải pháp bù gì (gạch trồng cỏ, tường xanh, khử mùi, tăng sâu H) để qua thẩm tra QCVN 01:2021/BXD, (3) Bố trí vị trí cổng chính, nhà điều hành và hố thu sao cho xe bồn hóa chất & xe ép bùn quay đầu an toàn.`
+          : `Act as a Senior Industrial WWTP Master-Planning Engineer advising on site layout for ${state.name} (Q=${state.flow_m3d} m³/d, ${state.bio_mode}):\n` +
+            `• Site parcel: ${lotDesc}\n` +
+            `• 4 generated detached layout variants:\n${candLines}\n` +
+            `Provide a concise 3-point recommendation: (1) Best topology for lot geometry & upwind odor separation, (2) If tight lot forces reduced greenbelt (<20%), exact civil/odor compensations (permeable grass pavers, deeper H, OC-101 scrubber) to pass planning review, (3) Optimal gate, admin house & chemical tanker turning layout.`;
+        try {
+          if (window.WaterTechChat && typeof window.WaterTechChat.ask === "function") {
+            window.WaterTechChat.ask(prompt);
+            return;
+          }
+          if (window.parent && window.parent !== window && window.parent.WaterTechChat && typeof window.parent.WaterTechChat.ask === "function") {
+            window.parent.WaterTechChat.ask(prompt);
+            return;
+          }
+        } catch (_) {}
+        try { window.parent.postMessage({ type: "wt:open_ai_chat", prompt }, "*"); } catch (_) {}
       }
     });
 
@@ -5635,7 +6092,12 @@
       if (window.__wtStudioBridge && typeof window.__wtStudioBridge.setSite === "function") {
         window.__wtStudioBridge.setSite(l, b, en);
       }
-      if (window.__LAST_ENG__) renderWizardAssistant(window.__LAST_ENG__);
+      if (window.__LAST_ENG__) {
+        if (isDetachedLayout(state) && getDetachedPattern(state) === "compact") {
+          refreshCadBlueprint(window.__LAST_ENG__);
+        }
+        renderWizardAssistant(window.__LAST_ENG__);
+      }
     }
     document.getElementById("wizSiteEnable")?.addEventListener("change", () => applySiteFromWizard(true));
     ["input", "change"].forEach((evName) => {
