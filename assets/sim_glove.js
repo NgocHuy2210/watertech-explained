@@ -69,7 +69,15 @@
   function enhanceRange(inp) {
     if (!inp || inp.dataset.wtGlove === "1") return;
     if (inp.closest(".capture-only")) return;
-    if (inp.closest(".wt-ci-bar") || inp.classList.contains("wt-ci-slider")) return;
+    if (
+      inp.hasAttribute("data-no-glove") ||
+      inp.classList.contains("wt-ci-slider") ||
+      inp.classList.contains("wt-no-glove") ||
+      inp.closest(".wt-ci-bar, #wt-3d-studio-bar, #wt-sim-topbar, .wt-sim-topbar, .wt-radio-pill, .wt-no-glove, [data-no-glove]")
+    ) {
+      inp.dataset.wtGlove = "skip";
+      return;
+    }
     var min = parseFloat(inp.min);
     var max = parseFloat(inp.max);
     if (!isFinite(min)) min = 0;

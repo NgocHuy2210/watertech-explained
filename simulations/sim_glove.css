@@ -18,19 +18,22 @@
 body.wt-field-mode:not(.capture-mode) .wt-glove-ctl {
   display: flex;
   align-items: center;
-  gap: 8px;
-  flex: 0 0 auto;
+  gap: 6px;
+  flex: 0 1 auto;
   width: 100%;
+  max-width: 100%;
   min-width: 0;
   height: auto;
   min-height: 0;
   margin: 2px 0;
+  box-sizing: border-box;
 }
 
 body.wt-field-mode:not(.capture-mode) .wt-glove-ctl input[type="range"] {
-  flex: 1 1 auto !important;
+  flex: 1 1 56px !important;
   width: auto !important;
-  min-width: 64px;
+  min-width: 52px;
+  max-width: 100%;
   min-height: 40px;
   height: 40px;
   margin: 0;
@@ -39,11 +42,11 @@ body.wt-field-mode:not(.capture-mode) .wt-glove-ctl input[type="range"] {
 
 body.wt-field-mode:not(.capture-mode) .wt-glove-step {
   display: inline-flex !important;
-  flex: 0 0 auto;
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
-  min-height: 44px;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  min-height: 42px;
   border-radius: 10px;
   border: 1px solid rgba(56, 189, 248, 0.55);
   background: rgba(14, 165, 233, 0.14);
@@ -56,6 +59,7 @@ body.wt-field-mode:not(.capture-mode) .wt-glove-step {
   -webkit-tap-highlight-color: transparent;
   user-select: none;
   padding: 0;
+  box-sizing: border-box;
 }
 
 html[data-wt-mode="light"] body.wt-field-mode:not(.capture-mode) .wt-glove-step,
@@ -70,36 +74,84 @@ body.wt-field-mode:not(.capture-mode) .wt-glove-step:active {
   transform: scale(0.96);
 }
 
-/* Uniform, balanced touch targets ONLY in Field Engineer Mode */
+/* Prevent 2-column slider grids from pinching glove steppers on compact panels */
+body.wt-field-mode:not(.capture-mode) .sliders-grid {
+  grid-template-columns: 1fr !important;
+  gap: 10px !important;
+}
+
+/* Uniform, balanced touch targets ONLY in Field Engineer Mode (zero overlap / zero clipping) */
 body.wt-field-mode:not(.capture-mode) .controls .btn,
 body.wt-field-mode:not(.capture-mode) .btn-row .btn,
 body.wt-field-mode:not(.capture-mode) .bottom-dock .btn,
-body.wt-field-mode:not(.capture-mode) .controls button,
+body.wt-field-mode:not(.capture-mode) .controls button:not(.wt-no-glove):not(.wt-3ds-step):not(.wt-wiz-step-btn),
 body.wt-field-mode:not(.capture-mode) .mode-btn,
-body.wt-field-mode:not(.capture-mode) .preset-btn {
+body.wt-field-mode:not(.capture-mode) .preset-btn,
+body.wt-field-mode:not(.capture-mode) .bio-btn,
+body.wt-field-mode:not(.capture-mode) .stage-chip {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 44px;
   padding: 8px 12px !important;
   font-size: 13px !important;
-  line-height: 1.2;
+  line-height: 1.25;
   text-align: center;
+  max-width: 100%;
+  box-sizing: border-box;
   touch-action: manipulation;
 }
 
 body.wt-field-mode:not(.capture-mode) .preset-bar,
+body.wt-field-mode:not(.capture-mode) .preset-row,
+body.wt-field-mode:not(.capture-mode) .bio-row,
+body.wt-field-mode:not(.capture-mode) .stage-chips,
 body.wt-field-mode:not(.capture-mode) .btn-row {
   align-items: stretch;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
-body.wt-field-mode:not(.capture-mode) input[type="number"],
-body.wt-field-mode:not(.capture-mode) input[type="text"],
-body.wt-field-mode:not(.capture-mode) select {
+body.wt-field-mode:not(.capture-mode) input[type="number"]:not(.wt-no-glove):not(.wt-3ds-site-inp),
+body.wt-field-mode:not(.capture-mode) input[type="text"]:not(.wt-no-glove),
+body.wt-field-mode:not(.capture-mode) select:not(.wt-no-glove):not(#wt-lang-more) {
   min-height: 44px;
   font-size: 15px !important;
+  max-width: 100%;
+  box-sizing: border-box;
   touch-action: manipulation;
+}
+body.wt-field-mode:not(.capture-mode) #wt-sim-topbar select,
+body.wt-field-mode:not(.capture-mode) #wt-sim-topbar input,
+body.wt-field-mode:not(.capture-mode) #wt-sim-topbar button {
+  min-height: 32px;
+  font-size: 12px !important;
+}
+
+/* Dedicated Field Mode sizing for compact 3D CAD Studio toolbar — large taps, ZERO collision */
+body.wt-field-mode:not(.capture-mode) #wt-3d-studio-bar .wt-3ds-btn,
+body.wt-field-mode:not(.capture-mode) #wt-3d-studio-bar .wt-3ds-layer-btn,
+body.wt-field-mode:not(.capture-mode) #wt-3d-studio-bar .wt-3ds-export-btn,
+body.wt-field-mode:not(.capture-mode) #wt-3d-studio-bar .wt-3ds-autofit-btn {
+  min-height: 40px;
+  padding: 7px 11px;
+  font-size: 12.5px;
+  box-sizing: border-box;
+}
+
+body.wt-field-mode:not(.capture-mode) #wt-3d-studio-bar .wt-3ds-step {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  min-height: 38px;
+  font-size: 18px;
+}
+
+body.wt-field-mode:not(.capture-mode) #wt-3d-studio-bar .wt-3ds-site-inp {
+  min-height: 38px;
+  width: 62px;
+  font-size: 14px;
+  box-sizing: border-box;
 }
 
 body.wt-field-mode:not(.capture-mode) input[type="range"] {
@@ -108,10 +160,11 @@ body.wt-field-mode:not(.capture-mode) input[type="range"] {
 
 @media (max-width: 560px) {
   body.wt-field-mode:not(.capture-mode) .wt-glove-step {
-    width: 46px;
-    height: 46px;
-    min-width: 46px;
-    min-height: 46px;
-    font-size: 22px;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 21px;
   }
 }

@@ -17,28 +17,65 @@
       display: none;
       flex-direction: column;
       gap: 6px;
-      padding: 8px 10px;
+      padding: 7px 10px;
       background: var(--card, #0a1829);
       border-top: 1px solid var(--border, #1a3550);
       border-bottom: 1px solid var(--border, #1a3550);
       font-family: system-ui, -apple-system, sans-serif;
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 100%;
     }
     #wt-3d-studio-bar.active { display: flex; }
+    .wt-3ds-primary {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      width: 100%;
+      min-width: 0;
+    }
+    .wt-3ds-sep {
+      width: 1px;
+      height: 18px;
+      background: var(--border-hi, rgba(148, 163, 184, 0.3));
+      flex: 0 0 auto;
+      margin: 0 2px;
+    }
+    .wt-3ds-drawer {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--card2, #081322);
+      border: 1px solid var(--border, #1a3550);
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    .wt-3ds-drawer.open { display: flex; }
+    .wt-3ds-drawer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      min-width: 0;
+    }
     .wt-3ds-row {
       display: flex;
       align-items: center;
       gap: 6px;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
+      flex-wrap: wrap;
+      min-width: 0;
     }
-    .wt-3ds-row::-webkit-scrollbar { display: none; }
-    .wt-3ds-row.wrap { flex-wrap: wrap; overflow-x: visible; }
     .wt-3ds-btn {
       flex: 0 0 auto;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 4px;
       padding: 5px 9px;
       border-radius: 999px;
@@ -48,80 +85,143 @@
       font: 700 11px/1.2 system-ui, -apple-system, sans-serif;
       cursor: pointer;
       white-space: nowrap;
+      box-sizing: border-box;
+      touch-action: manipulation;
     }
     .wt-3ds-btn.active {
       background: var(--primary, #0284c7);
       border-color: var(--primary, #38bdf8);
       color: var(--on-primary, #ffffff);
     }
-    .wt-3ds-slider-wrap {
-      flex: 1 1 170px;
-      min-width: 150px;
+    .wt-3ds-btn.drawer-tog {
+      border-style: solid;
+      background: var(--card, #0a1829);
+    }
+    .wt-3ds-btn.drawer-tog.open {
+      background: var(--primary, #0284c7);
+      border-color: var(--primary, #38bdf8);
+      color: var(--on-primary, #ffffff);
+    }
+    .wt-3ds-btn.drawer-tog.has-warn {
+      border-color: #ef4444;
+      color: #f87171;
+    }
+    html[data-wt-mode="light"] .wt-3ds-btn.drawer-tog.has-warn { color: #dc2626; }
+    .wt-3ds-btn.drawer-tog.open.has-warn {
+      background: #dc2626;
+      border-color: #ef4444;
+      color: #ffffff;
+    }
+    .wt-3ds-mini-status {
+      margin-left: auto;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 10px;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font: 800 10.5px/1.2 "JetBrains Mono", monospace;
+      cursor: pointer;
+      border: 1px solid var(--border, #1f4062);
       background: var(--card2, #081322);
+      color: var(--muted, #93c5fd);
+      white-space: nowrap;
+    }
+    @media (max-width: 1159px) {
+      .wt-3ds-mini-status { margin-left: 0; }
+    }
+    .wt-3ds-mini-status.ok {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.12);
+      color: #059669;
+    }
+    html[data-wt-mode="dark"] .wt-3ds-mini-status.ok { color: #34d399; }
+    .wt-3ds-mini-status.warn {
+      border-color: rgba(239, 68, 68, 0.55);
+      background: rgba(239, 68, 68, 0.14);
+      color: #dc2626;
+    }
+    html[data-wt-mode="dark"] .wt-3ds-mini-status.warn { color: #f87171; }
+    .wt-3ds-slider-wrap {
+      flex: 1 1 220px;
+      min-width: 0;
+      max-width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 9px;
+      border-radius: 10px;
+      background: var(--card, #0a1829);
       border: 1px solid var(--border, #1a3550);
       font-size: 11px;
       font-weight: 700;
       color: var(--fg, #eaf4fc);
+      box-sizing: border-box;
     }
     .wt-3ds-slider-wrap input[type="range"] {
-      flex: 1 1 auto;
+      flex: 1 1 84px;
       min-width: 72px;
+      max-width: 100%;
       accent-color: var(--primary, #38bdf8);
     }
     .wt-3ds-land-wrap {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 5px;
-      padding: 4px 9px;
+      gap: 6px;
+      padding: 5px 9px;
       border-radius: 10px;
-      background: var(--card2, #081322);
+      background: var(--card, #0a1829);
       border: 1px solid var(--border, #1a3550);
       font-size: 11px;
       font-weight: 700;
       color: var(--fg, #eaf4fc);
       flex-wrap: wrap;
+      width: 100%;
+      box-sizing: border-box;
     }
-    .wt-3ds-land-wrap input[type="number"] {
-      width: 48px;
-      padding: 3px 5px;
-      border-radius: 6px;
+    .wt-3ds-land-wrap input[type="number"],
+    .wt-3ds-site-inp {
+      width: 54px;
+      padding: 4px 5px;
+      border-radius: 7px;
       border: 1px solid var(--border-hi, #2b547c);
-      background: var(--card, #0a1829);
+      background: var(--input-bg, #071322);
       color: var(--fg, #eaf4fc);
-      font: 700 11.5px/1.1 "JetBrains Mono", monospace;
+      font: 700 12px/1.1 "JetBrains Mono", monospace;
       text-align: center;
+      box-sizing: border-box;
     }
     .wt-3ds-depth-wrap {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 4px 8px;
+      gap: 5px;
+      padding: 5px 9px;
       border-radius: 10px;
-      background: var(--card2, #081322);
+      background: var(--card, #0a1829);
       border: 1px solid var(--border, #1a3550);
       font-size: 11px;
       font-weight: 700;
       color: var(--fg, #eaf4fc);
       white-space: nowrap;
+      flex: 0 0 auto;
     }
     .wt-3ds-step {
-      width: 24px;
-      height: 24px;
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      min-height: 28px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       border-radius: 7px;
       border: 1px solid var(--border-hi, #2b547c);
-      background: var(--card, #0a1829);
+      background: var(--card2, #0d2036);
       color: var(--fg, #eaf4fc);
-      font: 800 14px/1 system-ui, sans-serif;
+      font: 800 15px/1 system-ui, sans-serif;
       cursor: pointer;
       padding: 0;
+      box-sizing: border-box;
+      touch-action: manipulation;
     }
     .wt-3ds-step:active {
       background: var(--primary, #0284c7);
@@ -237,7 +337,7 @@
       color: var(--fg, #eaf4fc);
       font: 600 10.5px/1.35 system-ui, -apple-system, sans-serif;
     }
-    body.wt-3d-active #wt-3d-legend { display: flex; }
+    body.wt-3d-active #wt-3d-legend.open { display: flex; }
     .wt-3d-leg-strip {
       display: flex;
       align-items: center;
@@ -310,7 +410,8 @@
     body.wt-3d-active .wt-ci-bar,
     body.wt-3d-active .wt-ci-rot-tip,
     body.wt-3d-active .wt-ci-rotate-tip,
-    body.wt-3d-active #btn3dSnap {
+    body.wt-3d-active #btn3dSnap,
+    body.wt-3d-active #btn3dReset {
       display: none !important;
     }
     #wt-3d-export-toast {
@@ -495,6 +596,7 @@
       pdfSaved: "✅ Đã xuất PDF: ", pdfErr: "⚠️ Lỗi xuất PDF: ", csvSaved: "✅ Đã lưu file: ",
       layerLbl: "Layer:", laySite: "🗺️ Đất", layCivil: "🧱 Xây dựng", layProc: "💧 Công nghệ", layMe: "⚙️ Cơ điện", layElec: "⚡ Điện/ICA",
       btnDossier: "📑 Lô bản vẽ PDF", btnDxf: "📐 Xuất .DXF", btnMasterEst: "💰 Dự toán (PDF/CSV)",
+      drCut: "🎛️ Cắt & Sâu H", drSite: "📐 Đất & Layer", drExport: "📦 Xuất CAD/BOQ", drLeg: "📖",
       ocLbl: "OC-101 · Khử mùi", chLbl: "CH-201 · Châm Clorin", sdLbl: "SD-301 · Ép bùn", mccLbl: "MCC-401 · Tủ điện PLC",
       tanks: {
         screen: "Song chắn rác & tách cát", neut: "Trung hòa pH", eq: "Bể điều hòa",
@@ -530,6 +632,7 @@
       pdfSaved: "✅ Saved PDF: ", pdfErr: "⚠️ PDF export error: ", csvSaved: "✅ Saved file: ",
       layerLbl: "Layers:", laySite: "🗺️ Site", layCivil: "🧱 Civil", layProc: "💧 Process", layMe: "⚙️ M&E", layElec: "⚡ Elec/ICA",
       btnDossier: "📑 Drawing Set PDF", btnDxf: "📐 AutoCAD .DXF", btnMasterEst: "💰 Master Estimate",
+      drCut: "🎛️ Slice & H", drSite: "📐 Site & Layers", drExport: "📦 CAD / BOQ", drLeg: "📖",
       ocLbl: "OC-101 · Odor Control", chLbl: "CH-201 · Cl₂ Dosing", sdLbl: "SD-301 · Dewatering", mccLbl: "MCC-401 · PLC Panel",
       tanks: {
         screen: "Fine Screen & Grit", neut: "pH Neutralization", eq: "Equalization Tank",
@@ -565,6 +668,7 @@
       pdfSaved: "✅ PDF guardado: ", pdfErr: "⚠️ Error PDF: ", csvSaved: "✅ Archivo guardado: ",
       layerLbl: "Capas:", laySite: "🗺️ Lote", layCivil: "🧱 Civil", layProc: "💧 Proceso", layMe: "⚙️ M&E", layElec: "⚡ Eléc/ICA",
       btnDossier: "📑 Planos PDF", btnDxf: "📐 AutoCAD .DXF", btnMasterEst: "💰 Presupuesto",
+      drCut: "🎛️ Corte y H", drSite: "📐 Lote y Capas", drExport: "📦 CAD / BOQ", drLeg: "📖",
       ocLbl: "OC-101 · Desodoriz.", chLbl: "CH-201 · Cloro", sdLbl: "SD-301 · Deshidr.", mccLbl: "MCC-401 · Tablero PLC",
       tanks: {
         screen: "Tamiz y desarenador", neut: "Neutralización pH", eq: "Ecualización",
@@ -600,6 +704,7 @@
       pdfSaved: "✅ PDF保存完了: ", pdfErr: "⚠️ PDF出力エラー: ", csvSaved: "✅ 保存完了: ",
       layerLbl: "レイヤー:", laySite: "🗺️ 敷地", layCivil: "🧱 土木", layProc: "💧 処理", layMe: "⚙️ 機械", layElec: "⚡ 電気",
       btnDossier: "📑 図面一式PDF", btnDxf: "📐 AutoCAD .DXF", btnMasterEst: "💰 総括見積",
+      drCut: "🎛️ 断面・深H", drSite: "📐 敷地・層", drExport: "📦 CAD/見積", drLeg: "📖",
       ocLbl: "OC-101 · 脱臭装置", chLbl: "CH-201 · 塩素注入", sdLbl: "SD-301 · 脱水機", mccLbl: "MCC-401 · 制御盤",
       tanks: {
         screen: "細目スクリーン・沈砂", neut: "pH中和槽", eq: "流量調整槽",
@@ -635,6 +740,7 @@
       pdfSaved: "✅ PDF 已保存: ", pdfErr: "⚠️ PDF 导出失败: ", csvSaved: "✅ 文件已保存: ",
       layerLbl: "图层:", laySite: "🗺️ 红线", layCivil: "🧱 土建", layProc: "💧 工艺", layMe: "⚙️ 机电", layElec: "⚡ 电气",
       btnDossier: "📑 成套图纸PDF", btnDxf: "📐 导出 .DXF", btnMasterEst: "💰 总概算(PDF/CSV)",
+      drCut: "🎛️ 剖切与H", drSite: "📐 用地与图层", drExport: "📦 图纸/概算", drLeg: "📖",
       ocLbl: "OC-101 · 除臭系统", chLbl: "CH-201 · 加氯间", sdLbl: "SD-301 · 脱水机", mccLbl: "MCC-401 · 自控柜",
       tanks: {
         screen: "细格栅与沉砂池", neut: "pH 中和池", eq: "调节池",
@@ -670,6 +776,7 @@
       pdfSaved: "✅ تم حفظ PDF: ", pdfErr: "⚠️ خطأ في تصدير PDF: ", csvSaved: "✅ تم حفظ الملف: ",
       layerLbl: "الطبقات:", laySite: "🗺️ الموقع", layCivil: "🧱 مدني", layProc: "💧 عمليات", layMe: "⚙️ ميكانيك", layElec: "⚡ كهرباء/PLC",
       btnDossier: "📑 حزمة رسومات PDF", btnDxf: "📐 AutoCAD .DXF", btnMasterEst: "💰 جدول الكميات",
+      drCut: "🎛️ قطع و H", drSite: "📐 أرض وطبقات", drExport: "📦 CAD/كميات", drLeg: "📖",
       ocLbl: "OC-101 · إزالة الروائح", chLbl: "CH-201 · حقن الكلور", sdLbl: "SD-301 · نزع ماء الحمأة", mccLbl: "MCC-401 · لوحة PLC",
       tanks: {
         screen: "مصافي دقيقة وحوض رمال", neut: "معادلة pH", eq: "حوض الموازنة (EQ)",
@@ -1198,59 +1305,171 @@
       anchorEl.parentNode.insertBefore(studioBar, anchorEl.nextSibling);
     }
 
+    var activeDrawer = ""; // "" | "cut" | "site" | "export"
+    var activeCamPreset = "iso";
+
+    function getSiteState() {
+      var dims = getEffectiveDims(currentBp);
+      var pL = Number(dims.L.toFixed(1));
+      var pB = Number(dims.B.toFixed(1));
+      var pD = Number(dims.D.toFixed(1));
+      var fitsNormal = pL <= landL && pB <= landB;
+      var fitsRot = pL <= landB && pB <= landL;
+      var fits = !landEnabled || fitsNormal || fitsRot;
+      var plantArea = pL * pB;
+      var siteArea = Math.max(1, landL * landB);
+      var sparePct = Math.round(((siteArea - plantArea) / siteArea) * 100);
+      var overL = Math.max(0, Number((pL - Math.max(landL, landB)).toFixed(1)));
+      var overB = Math.max(0, Number((pB - Math.min(landL, landB)).toFixed(1)));
+      var overMax = Number(Math.max(overL, overB).toFixed(1));
+      return {
+        landEnabled: Boolean(landEnabled),
+        landL: landL,
+        landB: landB,
+        plantL: pL,
+        plantB: pB,
+        plantH: pD,
+        baseH: Number(dims.baseD.toFixed(1)),
+        customDepthH: customDepthH,
+        fits: fits,
+        overL: overL,
+        overB: overB,
+        overMax: overMax,
+        sparePct: sparePct,
+        layerVis: Object.assign({}, layerVis),
+        activeCam: activeCamPreset
+      };
+    }
+
+    function emitStudioChange() {
+      try {
+        window.dispatchEvent(new CustomEvent("watertech:3ds-change", { detail: getSiteState() }));
+      } catch (_) {}
+    }
+
+    function syncDrawerVisibility() {
+      if (!studioBar) return;
+      studioBar.querySelectorAll("[data-drawer]").forEach(function (btn) {
+        var nm = btn.getAttribute("data-drawer");
+        var isOpen = activeDrawer === nm;
+        btn.classList.toggle("open", isOpen);
+        btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      });
+      studioBar.querySelectorAll("[data-drawer-panel]").forEach(function (pan) {
+        var nm = pan.getAttribute("data-drawer-panel");
+        pan.classList.toggle("open", activeDrawer === nm);
+      });
+      if (typeof syncSize === "function") requestAnimationFrame(syncSize);
+    }
+
+    function openDrawer(name) {
+      activeDrawer = activeDrawer === name ? "" : (name || "");
+      syncDrawerVisibility();
+    }
+
     function renderStudioBar() {
       if (!studioBar) return;
       var s = T();
       var dims = getEffectiveDims(currentBp);
+      var legOpen = Boolean(legendEl && legendEl.classList.contains("open"));
       studioBar.classList.add("active");
       studioBar.innerHTML =
-        '<div class="wt-3ds-row">' +
-          '<button type="button" class="wt-3ds-btn" data-cam="iso">' + s.camIso + '</button>' +
-          '<button type="button" class="wt-3ds-btn" data-cam="top">' + s.camTop + '</button>' +
-          '<button type="button" class="wt-3ds-btn" data-cam="side">' + s.camSide + '</button>' +
-          '<button type="button" class="wt-3ds-btn" data-cam="walk">' + s.camWalk + '</button>' +
-          '<button type="button" class="wt-3ds-btn ' + (dimMode !== "off" ? "active" : "") + '" id="wt3dsDimMode">' + dimModeLabel() + '</button>' +
-          '<button type="button" class="wt-3ds-btn ' + (autoSpin ? "active" : "") + '" id="wt3dsSpin">' + s.spin + '</button>' +
-          '<button type="button" class="wt-3ds-btn" id="wt3dsSavePng">' + s.savePng + '</button>' +
+        '<div class="wt-3ds-primary">' +
+          '<button type="button" class="wt-3ds-btn ' + (activeCamPreset === "iso" ? "active" : "") + '" data-cam="iso">' + s.camIso + '</button>' +
+          '<button type="button" class="wt-3ds-btn ' + (activeCamPreset === "top" ? "active" : "") + '" data-cam="top">' + s.camTop + '</button>' +
+          '<button type="button" class="wt-3ds-btn ' + (activeCamPreset === "side" ? "active" : "") + '" data-cam="side">' + s.camSide + '</button>' +
+          '<button type="button" class="wt-3ds-btn ' + (activeCamPreset === "walk" ? "active" : "") + '" data-cam="walk">' + s.camWalk + '</button>' +
+          '<span class="wt-3ds-sep" aria-hidden="true"></span>' +
+          '<button type="button" class="wt-3ds-btn drawer-tog ' + (activeDrawer === "cut" ? "open" : "") + '" data-drawer="cut" aria-expanded="' + (activeDrawer === "cut" ? "true" : "false") + '">' + (s.drCut || s.slice) + '</button>' +
+          '<button type="button" class="wt-3ds-btn drawer-tog ' + (activeDrawer === "site" ? "open" : "") + '" data-drawer="site" id="wt3dsSiteDrBtn" aria-expanded="' + (activeDrawer === "site" ? "true" : "false") + '">' + (s.drSite || s.landBtn) + '</button>' +
+          '<button type="button" class="wt-3ds-btn drawer-tog ' + (activeDrawer === "export" ? "open" : "") + '" data-drawer="export" aria-expanded="' + (activeDrawer === "export" ? "true" : "false") + '">' + (s.drExport || s.btnDossier) + '</button>' +
+          '<button type="button" class="wt-3ds-btn ' + (legOpen ? "active" : "") + '" id="wt3dsLegBtn" title="' + s.legTitle + '">' + (s.drLeg || "📖") + '</button>' +
+          '<button type="button" class="wt-3ds-mini-status ok" id="wt3dsMiniStatus" title="' + (s.drSite || s.landBtn) + '">' + dims.L.toFixed(1) + '×' + dims.B.toFixed(1) + 'm</button>' +
         '</div>' +
-        '<div class="wt-3ds-row wrap">' +
-          '<div class="wt-3ds-slider-wrap">' +
-            '<span>' + s.slice + '</span>' +
-            '<button type="button" class="wt-3ds-btn ' + (sliceAxis === "x" ? "active" : "") + '" data-axis="x" style="padding:2px 7px;">' + s.axisX + '</button>' +
-            '<button type="button" class="wt-3ds-btn ' + (sliceAxis === "y" ? "active" : "") + '" data-axis="y" style="padding:2px 7px;">' + s.axisY + '</button>' +
-            '<input type="range" id="wt3dsSlice" min="15" max="100" value="' + slicePct + '" />' +
-            '<span id="wt3dsSliceVal" style="min-width:32px;text-align:right;font-family:monospace;">' + slicePct + '%</span>' +
+        '<div class="wt-3ds-drawer ' + (activeDrawer === "cut" ? "open" : "") + '" data-drawer-panel="cut">' +
+          '<div class="wt-3ds-drawer-row">' +
+            '<div class="wt-3ds-slider-wrap" data-no-glove="1">' +
+              '<span>' + s.slice + '</span>' +
+              '<button type="button" class="wt-3ds-btn ' + (sliceAxis === "x" ? "active" : "") + '" data-axis="x" style="padding:3px 8px;">' + s.axisX + '</button>' +
+              '<button type="button" class="wt-3ds-btn ' + (sliceAxis === "y" ? "active" : "") + '" data-axis="y" style="padding:3px 8px;">' + s.axisY + '</button>' +
+              '<button type="button" class="wt-3ds-step" id="wt3dsSliceDec" aria-label="Decrease slice">−</button>' +
+              '<input type="range" id="wt3dsSlice" data-no-glove="1" min="15" max="100" value="' + slicePct + '" />' +
+              '<button type="button" class="wt-3ds-step" id="wt3dsSliceInc" aria-label="Increase slice">+</button>' +
+              '<span id="wt3dsSliceVal" style="min-width:34px;text-align:right;font-family:monospace;">' + slicePct + '%</span>' +
+            '</div>' +
+            '<div class="wt-3ds-depth-wrap" title="' + s.depthTip + '">' +
+              '<span>' + s.depthLbl + '</span>' +
+              '<button type="button" class="wt-3ds-step" id="wt3dsHDec" aria-label="Decrease tank depth">−</button>' +
+              '<span class="wt-3ds-depth-val" id="wt3dsHVal" title="' + s.depthReset + '">' + dims.D.toFixed(1) + 'm</span>' +
+              '<button type="button" class="wt-3ds-step" id="wt3dsHInc" aria-label="Increase tank depth">+</button>' +
+            '</div>' +
           '</div>' +
-          '<div class="wt-3ds-depth-wrap" title="' + s.depthTip + '">' +
-            '<span>' + s.depthLbl + '</span>' +
-            '<button type="button" class="wt-3ds-step" id="wt3dsHDec" aria-label="Decrease tank depth">−</button>' +
-            '<span class="wt-3ds-depth-val" id="wt3dsHVal" title="' + s.depthReset + '">' + dims.D.toFixed(1) + 'm</span>' +
-            '<button type="button" class="wt-3ds-step" id="wt3dsHInc" aria-label="Increase tank depth">+</button>' +
+          '<div class="wt-3ds-drawer-row">' +
+            '<button type="button" class="wt-3ds-btn ' + (dimMode !== "off" ? "active" : "") + '" id="wt3dsDimMode">' + dimModeLabel() + '</button>' +
+            '<button type="button" class="wt-3ds-btn ' + (autoSpin ? "active" : "") + '" id="wt3dsSpin">' + s.spin + '</button>' +
+            '<button type="button" class="wt-3ds-btn" id="wt3dsSavePng">' + s.savePng + '</button>' +
           '</div>' +
+        '</div>' +
+        '<div class="wt-3ds-drawer ' + (activeDrawer === "site" ? "open" : "") + '" data-drawer-panel="site">' +
           '<div class="wt-3ds-land-wrap">' +
-            '<button type="button" class="wt-3ds-btn ' + (landEnabled ? "active" : "") + '" id="wt3dsLandTog" style="padding:3px 8px;">' + s.landBtn + '</button>' +
-            '<input type="number" id="wt3dsLandL" min="5" max="200" step="1" value="' + landL + '" aria-label="Site Length m" />' +
+            '<button type="button" class="wt-3ds-btn ' + (landEnabled ? "active" : "") + '" id="wt3dsLandTog">' + s.landBtn + '</button>' +
+            '<input type="number" class="wt-3ds-site-inp" id="wt3dsLandL" min="5" max="200" step="1" value="' + landL + '" aria-label="Site Length m" />' +
             '<span>×</span>' +
-            '<input type="number" id="wt3dsLandB" min="4" max="200" step="1" value="' + landB + '" aria-label="Site Width m" />' +
+            '<input type="number" class="wt-3ds-site-inp" id="wt3dsLandB" min="4" max="200" step="1" value="' + landB + '" aria-label="Site Width m" />' +
             '<span class="wt-3ds-fit-badge ok" id="wt3dsFitBadge"></span>' +
             '<button type="button" class="wt-3ds-autofit-btn" id="wt3dsAutoFit">' + s.autoFit + '</button>' +
           '</div>' +
+          '<div class="wt-3ds-drawer-row">' +
+            '<span class="wt-3ds-layer-lbl">' + s.layerLbl + '</span>' +
+            '<button type="button" class="wt-3ds-layer-btn ' + (layerVis.site ? "on" : "") + '" data-layer="site" style="--layer-col:#10b981;">' + s.laySite + '</button>' +
+            '<button type="button" class="wt-3ds-layer-btn ' + (layerVis.civil ? "on" : "") + '" data-layer="civil" style="--layer-col:#38bdf8;">' + s.layCivil + '</button>' +
+            '<button type="button" class="wt-3ds-layer-btn ' + (layerVis.process ? "on" : "") + '" data-layer="process" style="--layer-col:#22d3ee;">' + s.layProc + '</button>' +
+            '<button type="button" class="wt-3ds-layer-btn ' + (layerVis.me ? "on" : "") + '" data-layer="me" style="--layer-col:#f97316;">' + s.layMe + '</button>' +
+            '<button type="button" class="wt-3ds-layer-btn ' + (layerVis.elec ? "on" : "") + '" data-layer="elec" style="--layer-col:#eab308;">' + s.layElec + '</button>' +
+          '</div>' +
         '</div>' +
-        '<div class="wt-3ds-row">' +
-          '<span class="wt-3ds-layer-lbl">' + s.layerLbl + '</span>' +
-          '<button type="button" class="wt-3ds-layer-btn ' + (layerVis.site ? "on" : "") + '" data-layer="site" style="--layer-col:#10b981;">' + s.laySite + '</button>' +
-          '<button type="button" class="wt-3ds-layer-btn ' + (layerVis.civil ? "on" : "") + '" data-layer="civil" style="--layer-col:#38bdf8;">' + s.layCivil + '</button>' +
-          '<button type="button" class="wt-3ds-layer-btn ' + (layerVis.process ? "on" : "") + '" data-layer="process" style="--layer-col:#22d3ee;">' + s.layProc + '</button>' +
-          '<button type="button" class="wt-3ds-layer-btn ' + (layerVis.me ? "on" : "") + '" data-layer="me" style="--layer-col:#f97316;">' + s.layMe + '</button>' +
-          '<button type="button" class="wt-3ds-layer-btn ' + (layerVis.elec ? "on" : "") + '" data-layer="elec" style="--layer-col:#eab308;">' + s.layElec + '</button>' +
-          '<button type="button" class="wt-3ds-export-btn" id="wt3dsExportDossier">' + s.btnDossier + '</button>' +
-          '<button type="button" class="wt-3ds-export-btn dxf" id="wt3dsExportDxf">' + s.btnDxf + '</button>' +
-          '<button type="button" class="wt-3ds-export-btn est" id="wt3dsExportMasterEst">' + s.btnMasterEst + '</button>' +
+        '<div class="wt-3ds-drawer ' + (activeDrawer === "export" ? "open" : "") + '" data-drawer-panel="export">' +
+          '<div class="wt-3ds-drawer-row">' +
+            '<button type="button" class="wt-3ds-export-btn" id="wt3dsExportDossier">' + s.btnDossier + '</button>' +
+            '<button type="button" class="wt-3ds-export-btn dxf" id="wt3dsExportDxf">' + s.btnDxf + '</button>' +
+            '<button type="button" class="wt-3ds-export-btn est" id="wt3dsExportMasterEst">' + s.btnMasterEst + '</button>' +
+          '</div>' +
         '</div>';
 
       studioBar.querySelectorAll("[data-cam]").forEach(function (b) {
-        b.addEventListener("click", function () { flyToView(b.getAttribute("data-cam")); });
+        b.addEventListener("click", function () {
+          var mode = b.getAttribute("data-cam");
+          activeCamPreset = mode;
+          studioBar.querySelectorAll("[data-cam]").forEach(function (x) {
+            x.classList.toggle("active", x.getAttribute("data-cam") === mode);
+          });
+          flyToView(mode);
+        });
       });
+
+      studioBar.querySelectorAll("[data-drawer]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          openDrawer(b.getAttribute("data-drawer"));
+        });
+      });
+
+      var miniStatus = studioBar.querySelector("#wt3dsMiniStatus");
+      if (miniStatus) {
+        miniStatus.addEventListener("click", function () {
+          openDrawer("site");
+        });
+      }
+
+      var legBtn = studioBar.querySelector("#wt3dsLegBtn");
+      if (legBtn && legendEl) {
+        legBtn.addEventListener("click", function () {
+          var willOpen = !legendEl.classList.contains("open");
+          legendEl.classList.toggle("open", willOpen);
+          if (willOpen) legendEl.classList.remove("collapsed");
+          legBtn.classList.toggle("active", willOpen);
+          renderLegend();
+        });
+      }
 
       studioBar.querySelectorAll("[data-layer]").forEach(function (b) {
         b.addEventListener("click", function () {
@@ -1263,6 +1482,7 @@
             rebuildLandBoundary();
           }
           applyLayerVisibility();
+          emitStudioChange();
         });
       });
 
@@ -1343,12 +1563,22 @@
 
       var sl = studioBar.querySelector("#wt3dsSlice");
       var slVal = studioBar.querySelector("#wt3dsSliceVal");
+      var slDec = studioBar.querySelector("#wt3dsSliceDec");
+      var slInc = studioBar.querySelector("#wt3dsSliceInc");
+      function setSlicePct(val) {
+        slicePct = Math.max(15, Math.min(100, Math.round(val)));
+        if (sl) sl.value = String(slicePct);
+        if (slVal) slVal.textContent = slicePct + "%";
+        updateClipping();
+      }
       if (sl) {
-        sl.addEventListener("input", function () {
-          slicePct = Number(sl.value);
-          if (slVal) slVal.textContent = slicePct + "%";
-          updateClipping();
-        });
+        sl.addEventListener("input", function () { setSlicePct(Number(sl.value)); });
+      }
+      if (slDec) {
+        slDec.addEventListener("click", function () { setSlicePct(slicePct - 10); });
+      }
+      if (slInc) {
+        slInc.addEventListener("click", function () { setSlicePct(slicePct + 10); });
       }
 
       var hDec = studioBar.querySelector("#wt3dsHDec");
@@ -1425,36 +1655,55 @@
     function updateFitBadge() {
       var badge = document.getElementById("wt3dsFitBadge");
       var autoBtn = document.getElementById("wt3dsAutoFit");
-      if (!badge || !currentBp || !currentBp.dimensions) return;
-      var dims = getEffectiveDims(currentBp);
-      var pL = dims.L;
-      var pB = dims.B;
-      var pD = dims.D;
+      var miniStatus = document.getElementById("wt3dsMiniStatus");
+      var siteDrBtn = document.getElementById("wt3dsSiteDrBtn");
+      var inpL = document.getElementById("wt3dsLandL");
+      var inpB = document.getElementById("wt3dsLandB");
+      var landTog = document.getElementById("wt3dsLandTog");
+      if (inpL && document.activeElement !== inpL) inpL.value = String(landL);
+      if (inpB && document.activeElement !== inpB) inpB.value = String(landB);
+      if (landTog) landTog.classList.toggle("active", landEnabled);
+      if (!currentBp || !currentBp.dimensions) return;
+      var st = getSiteState();
       var s = T();
       if (!landEnabled) {
-        badge.className = "wt-3ds-fit-badge ok";
-        badge.textContent = s.plantL.split(" ")[0] + " " + pL.toFixed(1) + "×" + pB.toFixed(1) + "×" + pD.toFixed(1) + "m";
+        if (badge) {
+          badge.className = "wt-3ds-fit-badge ok";
+          badge.textContent = s.plantL.split(" ")[0] + " " + st.plantL.toFixed(1) + "×" + st.plantB.toFixed(1) + "×" + st.plantH.toFixed(1) + "m";
+        }
         if (autoBtn) autoBtn.classList.remove("show");
+        if (miniStatus) {
+          miniStatus.className = "wt-3ds-mini-status";
+          miniStatus.textContent = st.plantL.toFixed(1) + "×" + st.plantB.toFixed(1) + "·H" + st.plantH.toFixed(1) + "m";
+        }
+        if (siteDrBtn) siteDrBtn.classList.remove("has-warn");
+        emitStudioChange();
         return;
       }
-      var fitsNormal = pL <= landL && pB <= landB;
-      var fitsRot = pL <= landB && pB <= landL;
-      var fits = fitsNormal || fitsRot;
-      var plantArea = pL * pB;
-      var siteArea = Math.max(1, landL * landB);
-      var sparePct = Math.round(((siteArea - plantArea) / siteArea) * 100);
-      if (fits) {
-        badge.className = "wt-3ds-fit-badge ok";
-        badge.textContent = s.fits + " (" + pL.toFixed(1) + "×" + pB.toFixed(1) + "m · H " + pD.toFixed(1) + "m · " + s.spare + " " + Math.max(0, sparePct) + "%)";
+      if (st.fits) {
+        if (badge) {
+          badge.className = "wt-3ds-fit-badge ok";
+          badge.textContent = s.fits + " (" + st.plantL.toFixed(1) + "×" + st.plantB.toFixed(1) + "m · H " + st.plantH.toFixed(1) + "m · " + s.spare + " " + Math.max(0, st.sparePct) + "%)";
+        }
         if (autoBtn) autoBtn.classList.remove("show");
+        if (miniStatus) {
+          miniStatus.className = "wt-3ds-mini-status ok";
+          miniStatus.textContent = "✓ " + st.plantL.toFixed(1) + "×" + st.plantB.toFixed(1) + "m";
+        }
+        if (siteDrBtn) siteDrBtn.classList.remove("has-warn");
       } else {
-        var overL = Math.max(0, pL - Math.max(landL, landB));
-        var overB = Math.max(0, pB - Math.min(landL, landB));
-        var over = Math.max(overL, overB);
-        badge.className = "wt-3ds-fit-badge warn";
-        badge.textContent = s.over + " +" + over.toFixed(1) + "m (" + pL.toFixed(1) + "×" + pB.toFixed(1) + "m)";
+        if (badge) {
+          badge.className = "wt-3ds-fit-badge warn";
+          badge.textContent = s.over + " +" + st.overMax.toFixed(1) + "m (" + st.plantL.toFixed(1) + "×" + st.plantB.toFixed(1) + "m)";
+        }
         if (autoBtn) autoBtn.classList.add("show");
+        if (miniStatus) {
+          miniStatus.className = "wt-3ds-mini-status warn";
+          miniStatus.textContent = "🔴 +" + st.overMax.toFixed(1) + "m";
+        }
+        if (siteDrBtn) siteDrBtn.classList.add("has-warn");
       }
+      emitStudioChange();
     }
 
     function findTankMetaById(tid) {
@@ -2497,10 +2746,50 @@
 
         rebuildPlant(true);
 
-        // Expose bridge for Framed Multi-Discipline PDF Dossier & BOQ Engine
+        // Expose bridge for Framed Multi-Discipline PDF Dossier, BOQ Engine & 5-Step Design Wizard
         window.__wtStudioBridge = {
           showToast: showToast,
           getLang: getLang,
+          getSiteState: getSiteState,
+          setSite: function (l, b, enable) {
+            if (isFinite(Number(l)) && Number(l) >= 5) landL = Math.min(200, Math.round(Number(l)));
+            if (isFinite(Number(b)) && Number(b) >= 4) landB = Math.min(200, Math.round(Number(b)));
+            if (enable !== undefined) landEnabled = Boolean(enable);
+            else landEnabled = true;
+            rebuildLandBoundary();
+            return getSiteState();
+          },
+          setLandEnabled: function (on) {
+            landEnabled = Boolean(on);
+            rebuildLandBoundary();
+            return getSiteState();
+          },
+          setDepthH: function (h, silent) {
+            setDepthH(Number(h), Boolean(silent));
+            return getSiteState();
+          },
+          resetDepthH: function () {
+            customDepthH = null;
+            depthWarnShown = false;
+            syncDepthLabel();
+            rebuildPlant(false);
+            return getSiteState();
+          },
+          autoFit: function () {
+            if (!landEnabled) landEnabled = true;
+            autoFitToSite();
+            return getSiteState();
+          },
+          setCamera: function (mode) {
+            activeCamPreset = mode || "iso";
+            if (studioBar) {
+              studioBar.querySelectorAll("[data-cam]").forEach(function (x) {
+                x.classList.toggle("active", x.getAttribute("data-cam") === activeCamPreset);
+              });
+            }
+            flyToView(activeCamPreset);
+          },
+          openDrawer: openDrawer,
           getLayerVis: function () { return Object.assign({}, layerVis); },
           setLayerVis: function (next) {
             if (!next) return;
@@ -2508,6 +2797,7 @@
               if (k in layerVis) layerVis[k] = Boolean(next[k]);
             });
             applyLayerVisibility();
+            emitStudioChange();
             if (renderer && scene && camera) renderer.render(scene, camera);
           },
           getPlantSnapshot: function () {
@@ -3474,6 +3764,39 @@
     var controls = document.getElementById("controls");
     if (!controls || controls.__wtBriefOrdered) return;
     controls.__wtBriefOrdered = true;
+
+    // If the 5-Step Engineering Design Wizard is active, preserve its step structure cleanly
+    // and only bind any native Dossier/DXF/Estimate buttons already rendered inside Step 5.
+    if (controls.getAttribute("data-wt-wizard") === "1") {
+      var wizPdf = document.getElementById("btnExportDossierPdf");
+      var wizDxf = document.getElementById("btnExportDxfCad");
+      var wizEst = document.getElementById("btnExportMasterEst");
+      if (wizPdf && !wizPdf.__wtBound) {
+        wizPdf.__wtBound = true;
+        wizPdf.addEventListener("click", function () {
+          if (window.WaterTechDossier && typeof window.WaterTechDossier.exportDrawingSetPdf === "function") {
+            window.WaterTechDossier.exportDrawingSetPdf();
+          }
+        });
+      }
+      if (wizDxf && !wizDxf.__wtBound) {
+        wizDxf.__wtBound = true;
+        wizDxf.addEventListener("click", function () {
+          if (window.WaterTechDossier && typeof window.WaterTechDossier.exportDxfCad === "function") {
+            window.WaterTechDossier.exportDxfCad();
+          }
+        });
+      }
+      if (wizEst && !wizEst.__wtBound) {
+        wizEst.__wtBound = true;
+        wizEst.addEventListener("click", function () {
+          if (window.WaterTechDossier && typeof window.WaterTechDossier.exportMasterEstimate === "function") {
+            window.WaterTechDossier.exportMasterEstimate();
+          }
+        });
+      }
+      return;
+    }
 
     // 1. Move Design Brief ("Đề bài": Presets + Biological Core & Discharge Standard) right under #plantTitle!
     var titleEl = document.getElementById("plantTitle");

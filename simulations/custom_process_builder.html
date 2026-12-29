@@ -439,16 +439,327 @@
   .flag-warn { background: rgba(245, 158, 11, 0.14); color: #fcd34d; border-color: rgba(245, 158, 11, 0.4); }
   .flag-crit { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border-color: rgba(248, 113, 113, 0.45); }
 
-  /* ── Right Control Panel ── */
+  /* ── Right Control Panel: 5-Step Engineering Design Wizard ── */
   #controls {
-    width: 360px; flex: 0 0 360px; height: 100%;
+    width: clamp(390px, 34vw, 468px); flex: 0 0 clamp(390px, 34vw, 468px); height: 100%;
     background: var(--card, #091728); color: var(--fg, #eaf4fc);
     border-left: 1px solid var(--border, #1a3550);
-    padding: 12px 14px; overflow-y: auto;
-    display: flex; flex-direction: column; gap: 10px;
+    padding: 0; overflow: hidden;
+    display: flex; flex-direction: column; gap: 0;
     font-size: 12.5px; z-index: 18;
   }
   #controls > * { flex-shrink: 0; }
+  .wt-wiz-top {
+    padding: 10px 13px 9px;
+    background: var(--card, #091728);
+    border-bottom: 1px solid var(--border, #1a3550);
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .wt-wiz-mode-btn {
+    border: 1px solid var(--border-hi, #2b547c);
+    background: var(--card2, #0d2036);
+    color: var(--fg, #e2effa);
+    border-radius: 999px;
+    padding: 3px 9px;
+    font-size: 10.5px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  .wt-wiz-mode-btn.all-mode {
+    background: var(--primary, #0284c7);
+    border-color: var(--primary, #38bdf8);
+    color: #ffffff;
+  }
+  .wt-wiz-steps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+    width: 100%;
+  }
+  .wt-wiz-step-btn {
+    position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2px;
+    padding: 6px 4px 5px;
+    border-radius: 9px;
+    border: 1px solid var(--border, #1f4062);
+    background: var(--card2, #0b1c31);
+    color: var(--muted, #8fb1cc);
+    cursor: pointer;
+    font-family: inherit;
+    min-width: 0;
+    min-height: 44px;
+    transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+    touch-action: manipulation;
+  }
+  .wt-wiz-step-btn:hover { border-color: var(--primary, #38bdf8); color: var(--fg, #f8fafc); }
+  .wt-wiz-step-btn.active {
+    background: var(--primary, #0284c7);
+    border-color: var(--primary, #38bdf8);
+    color: #ffffff;
+    box-shadow: 0 3px 10px rgba(2, 132, 199, 0.28);
+  }
+  .wt-wiz-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 3px;
+    font: 800 11px/1 "JetBrains Mono", monospace;
+  }
+  .wt-wiz-lbl {
+    font-size: 10px; font-weight: 800; line-height: 1.15;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  .wt-wiz-dot {
+    position: absolute; top: 3px; right: 4px;
+    width: 8px; height: 8px; border-radius: 999px;
+    background: #10b981;
+    box-shadow: 0 0 0 1.5px var(--card2, #0b1c31);
+  }
+  .wt-wiz-step-btn.active .wt-wiz-dot { box-shadow: 0 0 0 1.5px var(--primary, #0284c7); }
+  .wt-wiz-dot.pass { background: #10b981; }
+  .wt-wiz-dot.warn { background: #f59e0b; }
+  .wt-wiz-dot.fail { background: #ef4444; }
+  .wt-wiz-body {
+    flex: 1 1 auto; min-height: 0; overflow-y: auto;
+    padding: 11px 13px 16px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .wt-wiz-panel {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .wt-wiz-panel.active { display: flex; }
+  #controls.wt-wiz-show-all .wt-wiz-panel {
+    display: flex;
+    padding-bottom: 12px;
+    margin-bottom: 4px;
+    border-bottom: 1px dashed var(--border-hi, rgba(56, 189, 248, 0.25));
+  }
+  #controls.wt-wiz-show-all .wt-wiz-panel:last-child { border-bottom: none; }
+  .wt-wiz-step-hdr {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding-bottom: 2px;
+  }
+  @media (min-width: 700px) and (max-width: 1159px) {
+    body:not(.wt-native-app) .wt-wiz-step-hdr { padding-right: 32px; }
+  }
+  .wt-wiz-step-title {
+    font-size: 13px; font-weight: 900; color: var(--fg, #f8fafc);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .wt-wiz-step-pill {
+    font: 800 10px/1.2 system-ui, sans-serif;
+    padding: 2px 8px; border-radius: 999px;
+    white-space: nowrap;
+  }
+  .wt-wiz-step-pill.pass { background: rgba(16, 185, 129, 0.16); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.4); }
+  .wt-wiz-step-pill.warn { background: rgba(245, 158, 11, 0.16); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.45); }
+  .wt-wiz-step-pill.fail { background: rgba(239, 68, 68, 0.16); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.45); }
+  .wt-wiz-foot {
+    padding: 8px 13px;
+    background: var(--card, #091728);
+    border-top: 1px solid var(--border, #1a3550);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  #controls.wt-wiz-show-all .wt-wiz-foot { display: none; }
+  .wt-wiz-nav-btn {
+    border: 1px solid var(--border-hi, #2b547c);
+    background: var(--card2, #0d2036);
+    color: var(--fg, #eaf4fc);
+    border-radius: 9px;
+    padding: 7px 12px;
+    min-height: 36px;
+    font-size: 11.5px; font-weight: 800; cursor: pointer; font-family: inherit;
+    white-space: nowrap;
+    touch-action: manipulation;
+  }
+  .wt-wiz-nav-btn.primary {
+    background: var(--primary, #0284c7);
+    border-color: var(--primary, #38bdf8);
+    color: #ffffff;
+  }
+  .wt-wiz-nav-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+  .wt-wiz-foot-mid {
+    display: inline-flex; align-items: center; gap: 5px;
+    font: 800 11px/1.2 system-ui, sans-serif;
+    color: var(--muted, #93c5fd);
+    cursor: pointer;
+    padding: 5px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--border, #1f4062);
+    background: var(--card2, #0b1c31);
+    white-space: nowrap;
+  }
+  .wt-wiz-foot-mid.bad { border-color: rgba(239, 68, 68, 0.55); color: #f87171; }
+  .wt-wiz-foot-mid.warn { border-color: rgba(245, 158, 11, 0.55); color: #fbbf24; }
+  .wt-wiz-foot-mid.good { border-color: rgba(16, 185, 129, 0.55); color: #34d399; }
+
+  /* ── Inline Step Assistant & Project-Wide Peer-Review Cards ── */
+  .wt-assist-card {
+    border-radius: 10px;
+    padding: 9px 10px;
+    border: 1px solid var(--border-hi, #24486b);
+    background: var(--card2, #0b1c31);
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .wt-assist-card.pass {
+    border-color: rgba(16, 185, 129, 0.45);
+    background: rgba(16, 185, 129, 0.08);
+  }
+  .wt-assist-card.warn {
+    border-color: rgba(245, 158, 11, 0.55);
+    background: rgba(245, 158, 11, 0.09);
+  }
+  .wt-assist-card.fail {
+    border-color: rgba(239, 68, 68, 0.6);
+    background: rgba(239, 68, 68, 0.10);
+  }
+  .wt-assist-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    font-size: 11px; font-weight: 900; color: var(--fg, #f8fafc);
+  }
+  .wt-assist-item {
+    display: flex; flex-direction: column; gap: 4px;
+    padding: 6px 8px; border-radius: 8px;
+    background: var(--card, #091728);
+    border: 1px solid var(--border, #1a3550);
+    font-size: 11px; line-height: 1.38;
+  }
+  .wt-assist-item-top {
+    display: flex; align-items: flex-start; gap: 6px;
+  }
+  .wt-assist-fix-row {
+    display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px;
+  }
+  .wt-fix-btn {
+    border: 1px solid rgba(2, 132, 199, 0.55);
+    background: rgba(14, 165, 233, 0.16);
+    color: var(--primary, #38bdf8);
+    border-radius: 7px;
+    padding: 4px 9px;
+    font-size: 10.5px; font-weight: 800; cursor: pointer; font-family: inherit;
+    touch-action: manipulation;
+  }
+  .wt-fix-btn:hover { background: var(--primary, #0284c7); color: #ffffff; }
+  .wt-fix-btn.urgent {
+    border-color: #f59e0b;
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    color: #ffffff;
+  }
+  .wt-wiz-card {
+    background: var(--card2, #0b1c31);
+    border: 1px solid var(--border, #1a3550);
+    border-radius: 10px;
+    padding: 10px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .wt-site-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 7px; align-items: end;
+  }
+  .wt-site-fld label {
+    display: block; font-size: 10.5px; font-weight: 700; color: var(--muted, #8fb1cc); margin-bottom: 3px;
+  }
+  .wt-site-fld input {
+    width: 100%; padding: 6px 8px; border-radius: 7px;
+    border: 1px solid var(--border-hi, #2b547c);
+    background: var(--input-bg, #050d17); color: var(--fg, #eaf4fc);
+    font: 800 13px/1.1 "JetBrains Mono", monospace; text-align: center;
+  }
+  .wt-depth-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 6px 8px; border-radius: 8px;
+    background: var(--card, #091728); border: 1px solid var(--border, #1a3550);
+  }
+  .wt-depth-ctrl { display: inline-flex; align-items: center; gap: 6px; }
+  .wt-depth-btn {
+    width: 32px; height: 32px; border-radius: 8px;
+    border: 1px solid var(--border-hi, #2b547c);
+    background: var(--card2, #0d2036); color: var(--fg, #eaf4fc);
+    font: 800 16px/1 system-ui, sans-serif; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .wt-site-metrics {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+  }
+  .wt-site-metric {
+    background: var(--card, #091728); border: 1px solid var(--border, #1a3550);
+    border-radius: 8px; padding: 6px 7px; text-align: center;
+  }
+  .wt-site-metric span { display: block; font-size: 9.5px; font-weight: 700; color: var(--muted, #8fb1cc); text-transform: uppercase; }
+  .wt-site-metric b { display: block; font: 900 12px/1.25 "JetBrains Mono", monospace; color: var(--primary, #38bdf8); margin-top: 2px; }
+  .wt-site-metric b.ok { color: #10b981; }
+  .wt-site-metric b.crit { color: #f87171; }
+  .wt-audit-hero {
+    display: flex; flex-direction: column; gap: 8px;
+    padding: 11px; border-radius: 11px;
+    background: var(--card2, #0b1c31);
+    border: 1px solid var(--border-hi, #24486b);
+  }
+  .wt-audit-hero-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .wt-score-ring {
+    width: 58px; height: 58px; border-radius: 999px; flex: 0 0 58px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    border: 3px solid #10b981;
+    background: var(--card, #091728);
+    font-family: "JetBrains Mono", monospace;
+  }
+  .wt-score-ring.warn { border-color: #f59e0b; }
+  .wt-score-ring.bad { border-color: #ef4444; }
+  .wt-score-ring b { font-size: 18px; line-height: 1; }
+  .wt-score-ring span { font-size: 9px; color: var(--muted, #8fb1cc); }
+  .wt-audit-actions {
+    display: grid; grid-template-columns: 1fr; gap: 6px;
+  }
+  .wt-ai-audit-btn {
+    border: 1px solid #38bdf8;
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    color: #ffffff;
+    border-radius: 9px; padding: 9px 11px;
+    font-size: 12px; font-weight: 800; cursor: pointer; font-family: inherit;
+    text-align: center;
+  }
+  .wt-autofix-all-btn {
+    border: 1px solid #f59e0b;
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+    color: #ffffff;
+    border-radius: 9px; padding: 8px 11px;
+    font-size: 11.5px; font-weight: 800; cursor: pointer; font-family: inherit;
+    text-align: center;
+  }
+  .wt-export-grid {
+    display: grid; grid-template-columns: 1fr; gap: 7px;
+  }
+  .wt-exp-card-btn {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 10px 12px; border-radius: 9px;
+    border: 1px solid #10b981;
+    background: linear-gradient(135deg, #059669, #0284c7);
+    color: #ffffff; font-size: 12px; font-weight: 800; cursor: pointer; font-family: inherit;
+    text-align: left;
+  }
+  .wt-exp-card-btn.dxf { border-color: #8b5cf6; background: linear-gradient(135deg, #6d28d9, #2563eb); }
+  .wt-exp-card-btn.est { border-color: #f59e0b; background: linear-gradient(135deg, #d97706, #ea580c); }
+  .wt-exp-card-btn small { font-size: 10px; opacity: 0.9; font-weight: 700; display: block; margin-top: 1px; }
+  html[data-wt-mode="light"] .wt-wiz-step-pill.pass,
+  html[data-wt-mode="light"] .wt-wiz-foot-mid.good,
+  html[data-wt-mode="light"] .wt-site-metric b.ok { color: #047857; }
+  html[data-wt-mode="light"] .wt-wiz-step-pill.warn,
+  html[data-wt-mode="light"] .wt-wiz-foot-mid.warn { color: #b45309; }
+  html[data-wt-mode="light"] .wt-wiz-step-pill.fail,
+  html[data-wt-mode="light"] .wt-wiz-foot-mid.bad,
+  html[data-wt-mode="light"] .wt-site-metric b.crit { color: #dc2626; }
+  html[data-wt-mode="light"] .wt-fix-btn { color: #0369a1; background: #e0f2fe; border-color: #7dd3fc; }
+  html[data-wt-mode="light"] .wt-fix-btn:hover { background: #0284c7; color: #ffffff; }
+  html[data-wt-mode="light"] .wt-fix-btn.urgent { color: #ffffff; background: linear-gradient(135deg, #f59e0b, #ea580c); border-color: #ea580c; }
+  body.wt-stage-expanded .canvas-area { flex: 1 1 82%; min-height: 460px; }
+  body.wt-stage-expanded .wb-deck,
+  body.wt-stage-expanded .stage-hud,
+  body.wt-stage-expanded .alerts-bar { display: none !important; }
   body.capture #controls,
   body.capture .alerts-bar,
   body.capture .stage-hud,
@@ -747,22 +1058,19 @@
   html[data-wt-mode="light"] .audit-score.bad, html[data-wt-mode="light"] .audit-tag.fail { color: #b91c1c; }
   @media (max-width: 920px) { .audit-cols { grid-template-columns: 1fr; } }
 
-  /* ── Mobile Progressive Disclosure (hidden on desktop > 920px) ── */
+  /* ── Tablet & Smartphone Responsive Adaptation (< 1160px) ── */
   .mob-quick-bar { display: none; }
   .mob-acc-btn { display: none; }
 
-  @media (max-width: 1120px) {
-    .wb-split-cards { grid-template-columns: 1fr 1fr; }
-    .stage-hud { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  }
-  @media (max-width: 920px) {
+  @media (max-width: 1159px) {
     html, body { overflow-x: hidden; overflow-y: auto; height: auto !important; }
     #wrap { flex-direction: column; width: 100%; max-width: 100%; overflow-x: hidden; overflow-y: visible; height: auto !important; padding-bottom: 84px; }
     #stageBox { width: 100%; max-width: 100%; height: auto; flex: none; overflow-x: hidden; overflow-y: visible; }
     .canvas-top-tools { width: 100%; max-width: 100%; padding: 6px 8px; gap: 5px; }
     .cv-pill-btn { padding: 5px 9px; font-size: 11px; }
-    .canvas-area { height: 320px; min-height: 280px; flex: none; }
-    .cap-wrap { padding: 5px 10px; }
+    .canvas-area { height: clamp(320px, 40vh, 450px); min-height: 300px; flex: none; }
+    body.wt-stage-expanded .canvas-area { height: clamp(460px, 68vh, 720px); min-height: 440px; }
+    .cap-wrap { padding: 4px 10px; }
     .cap-box { font-size: 10.5px; text-align: left; }
 
     .mob-quick-bar {
@@ -798,9 +1106,10 @@
       border: 1px solid var(--border-hi, #24486b);
       background: var(--card2, #0d2036);
       color: var(--fg, #e2effa);
-      border-radius: 8px; padding: 6px 6px;
-      font-size: 10.5px; font-weight: 800; cursor: pointer; font-family: inherit;
-      text-align: center; line-height: 1.25;
+      border-radius: 8px; padding: 7px 6px;
+      min-height: 36px;
+      font-size: 11px; font-weight: 800; cursor: pointer; font-family: inherit;
+      text-align: center; line-height: 1.2;
       transition: background 0.14s ease, border-color 0.14s ease;
     }
     .mob-tog-btn.active {
@@ -808,12 +1117,29 @@
       border-color: var(--primary, #38bdf8);
       color: var(--on-primary, #fff);
     }
+    .mob-tog-btn.audit-bad {
+      border-color: rgba(239, 68, 68, 0.55);
+      background: rgba(239, 68, 68, 0.12);
+      color: #f87171;
+    }
+    .mob-tog-btn.audit-warn {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: rgba(245, 158, 11, 0.12);
+      color: #fbbf24;
+    }
+    .mob-tog-btn.audit-good {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.12);
+      color: #34d399;
+    }
+    html[data-wt-mode="light"] .mob-tog-btn.audit-bad { color: #dc2626; }
+    html[data-wt-mode="light"] .mob-tog-btn.audit-warn { color: #b45309; }
+    html[data-wt-mode="light"] .mob-tog-btn.audit-good { color: #047857; }
 
     .wb-deck, .wb-deck.compare-open { width: 100%; max-width: 100%; height: auto; max-height: none; border-top: none; overflow-x: hidden; }
     .wb-deck.mob-hidden,
     .stage-hud.mob-hidden,
-    .alerts-bar.mob-hidden,
-    #controls.mob-hidden { display: none !important; }
+    .alerts-bar.mob-hidden { display: none !important; }
     .wb-deck-head { width: 100%; max-width: 100%; min-width: 0; padding: 6px 8px; flex-direction: column; align-items: stretch; gap: 6px; }
     .wb-tabs {
       width: 100%; max-width: 100%; min-width: 0;
@@ -831,27 +1157,28 @@
     .stage-hud { width: 100%; max-width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 8px 10px; gap: 6px; }
     .alerts-bar { width: 100%; max-width: 100%; max-height: none; overflow: visible; padding: 8px 10px; }
 
+    /* Wizard always visible on Tablet & Phone — natural single-page flow */
     #controls {
       width: 100%; max-width: 100%; flex: none; height: auto; overflow: visible;
       border-left: none; border-top: 1px solid var(--border, #1a3550);
-      padding: 10px 12px 24px;
     }
-    .mob-acc-btn {
-      display: flex; align-items: center; justify-content: space-between;
-      width: 100%;
-      border: 1px solid var(--border, #1f4062);
-      background: var(--card2, #0b1c31);
-      color: var(--fg, #e2effa);
-      border-radius: 8px; padding: 8px 10px;
-      font-size: 11.5px; font-weight: 800; cursor: pointer; font-family: inherit;
-    }
-    .mob-acc-btn::after { content: "▸"; color: var(--primary, #38bdf8); font-size: 12px; }
-    .mob-acc-btn.open::after { content: "▾"; }
-    .mob-acc-body.mob-collapsed { display: none !important; }
-    .mob-acc-body { margin-top: 6px; }
+    .wt-wiz-top { padding: 10px 12px 9px; }
+    .wt-wiz-body { overflow: visible; height: auto; padding: 11px 12px 14px; }
+    .wt-wiz-foot { padding: 9px 12px 16px; }
+  }
+
+  @media (max-width: 699px) {
+    .canvas-area { height: clamp(250px, 34vh, 330px); min-height: 240px; }
+    body.wt-stage-expanded .canvas-area { height: clamp(400px, 64vh, 580px); min-height: 380px; }
+    .sliders-grid { grid-template-columns: 1fr; gap: 9px; }
+    .wt-wiz-steps { gap: 4px; }
+    .wt-wiz-step-btn { padding: 5px 2px; min-height: 42px; }
+    .wt-wiz-lbl { font-size: 9.5px; }
+    .wt-site-metrics { grid-template-columns: 1fr 1fr; }
+    .wt-site-metrics .wt-site-metric:last-child { grid-column: span 2; }
   }
 </style>
-  <link rel="stylesheet" href="sim_glove.css?v=2" />
+  <link rel="stylesheet" href="sim_glove.css?v=3" />
 </head>
 <body>
 <div id="wrap">
@@ -870,6 +1197,7 @@
       <button class="cv-pill-btn" type="button" id="btn3dRoof" style="display:none;">🏠 Lift Roof</button>
       <button class="cv-pill-btn" type="button" id="btn3dSnap" style="display:none;">📷 Save 3D PNG</button>
       <button class="cv-pill-btn" type="button" id="btn3dReset" style="display:none;">↺ Reset 3D</button>
+      <button class="cv-pill-btn" type="button" id="btnExpandStage" style="margin-left:auto;" title="Expand 3D/2D Viewport">⛶ Expand</button>
     </div>
 
     <div class="canvas-area">
@@ -885,8 +1213,8 @@
       <div class="mob-kpi-strip" id="mobKpiStrip"></div>
       <div class="mob-toggles">
         <button class="mob-tog-btn" type="button" id="mobTogDeck" data-mob-panel="deck">📊 Tables &amp; A/B/C</button>
-        <button class="mob-tog-btn" type="button" id="mobTogKpi" data-mob-panel="kpi">⚠️ KPIs &amp; Alerts</button>
-        <button class="mob-tog-btn" type="button" id="mobTogCtrl" data-mob-panel="controls">⚙️ Plant Controls</button>
+        <button class="mob-tog-btn" type="button" id="mobTogAudit" data-mob-panel="audit">🛡️ Audit --/100</button>
+        <button class="mob-tog-btn" type="button" id="mobTogExpand" data-mob-panel="expand">⛶ Expand 3D</button>
       </div>
     </div>
 
@@ -908,233 +1236,389 @@
     <div class="alerts-bar mob-hidden" id="alertsBar"></div>
   </div>
 
-  <aside id="controls" class="mob-hidden">
-    <div class="panel-head">
-      <span class="brand-mini">Engineering BOD Workbench</span>
-      <span class="vip-badge" id="vipModeBadge">Free Preview</span>
-    </div>
-    <div class="ctrl-title" id="plantTitle">500 m³/d Resort Underground MBBR</div>
-
-    <div class="proj-bar" id="projBar">
-      <div class="proj-row">
-        <input class="proj-input" id="projNameInput" type="text" maxlength="90" placeholder="Custom project title for BOD PDF..." aria-label="Project Name" />
-        <button class="proj-btn save" id="btnSaveProj" type="button" title="Save Scenario">💾 Save</button>
+  <aside id="controls" data-wt-wizard="1">
+    <div class="wt-wiz-top">
+      <div class="panel-head">
+        <span class="brand-mini">Engineering BOD Workbench</span>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span class="vip-badge" id="vipModeBadge">Free Preview</span>
+          <button type="button" class="wt-wiz-mode-btn wt-no-glove" id="btnWizModeToggle" title="Switch between 5-Step Wizard and Full View">📋 All</button>
+        </div>
       </div>
-      <div class="proj-row">
-        <select class="proj-select" id="savedProjSelect" aria-label="Saved Scenarios"><option value="">Saved Scenarios (0)</option></select>
-        <button class="proj-btn" id="btnLoadProj" type="button" title="Load Scenario">Open</button>
-        <button class="proj-btn" id="btnDelProj" type="button" title="Delete Scenario">✕</button>
-        <button class="proj-btn" id="btnExportProjJson" type="button" title="Download Scenario JSON">⬇</button>
-        <button class="proj-btn" id="btnImportProjJson" type="button" title="Import Scenario JSON">⬆</button>
-        <input type="file" id="importProjFile" accept=".json" style="display:none;" />
+      <div class="ctrl-title" id="plantTitle">500 m³/d Resort Underground MBBR</div>
+      <div class="wt-wiz-steps" id="wtWizSteps" role="tablist" aria-label="5-Step Engineering Design Wizard">
+        <button type="button" class="wt-wiz-step-btn active" role="tab" aria-selected="true" data-wiz-tab="1">
+          <span class="wt-wiz-num">1</span>
+          <span class="wt-wiz-lbl" data-wiz-lbl="1">Influent</span>
+          <span class="wt-wiz-dot pass" id="wizDot1"></span>
+        </button>
+        <button type="button" class="wt-wiz-step-btn" role="tab" aria-selected="false" data-wiz-tab="2">
+          <span class="wt-wiz-num">2</span>
+          <span class="wt-wiz-lbl" data-wiz-lbl="2">Process</span>
+          <span class="wt-wiz-dot pass" id="wizDot2"></span>
+        </button>
+        <button type="button" class="wt-wiz-step-btn" role="tab" aria-selected="false" data-wiz-tab="3">
+          <span class="wt-wiz-num">3</span>
+          <span class="wt-wiz-lbl" data-wiz-lbl="3">3D &amp; Site</span>
+          <span class="wt-wiz-dot pass" id="wizDot3"></span>
+        </button>
+        <button type="button" class="wt-wiz-step-btn" role="tab" aria-selected="false" data-wiz-tab="4">
+          <span class="wt-wiz-num">4</span>
+          <span class="wt-wiz-lbl" data-wiz-lbl="4">Audit</span>
+          <span class="wt-wiz-dot pass" id="wizDot4"></span>
+        </button>
+        <button type="button" class="wt-wiz-step-btn" role="tab" aria-selected="false" data-wiz-tab="5">
+          <span class="wt-wiz-num">5</span>
+          <span class="wt-wiz-lbl" data-wiz-lbl="5">Export</span>
+          <span class="wt-wiz-dot pass" id="wizDot5"></span>
+        </button>
       </div>
-      <div class="proj-msg" id="projMsg"></div>
     </div>
 
-    <div class="demand-box" id="demandBox">
-      <button class="demand-toggle" id="demandToggleBtn" type="button">
-        <span>🧮 Flow Demand Calculator (Step 0)</span>
-        <span id="demandArrow">▾</span>
-      </button>
-      <div class="demand-body" id="demandBody">
-        <div class="demand-grid">
-          <div class="demand-fld" style="grid-column: span 2;">
-            <label for="demType">Facility Class</label>
-            <select id="demType">
-              <option value="hotel">Hotel / Resort (Rooms, Guests &amp; Banquet)</option>
-              <option value="hospital">Hospital / Medical Center (Beds &amp; Staff)</option>
-              <option value="dorm">Residential / Dormitory (Residents)</option>
-              <option value="ind">Industrial Cluster / Park (Area in ha)</option>
+    <div class="wt-wiz-body" id="wtWizBody">
+      <!-- STEP 1: Design Basis, Presets, Flow Demand & Influent -->
+      <section class="wt-wiz-panel active" data-wiz-step="1">
+        <div class="wt-wiz-step-hdr">
+          <span class="wt-wiz-step-title" id="wizHdr1">1. Influent &amp; Discharge Standard</span>
+          <span class="wt-wiz-step-pill pass" id="wizPill1">✓ Ready</span>
+        </div>
+
+        <div id="wtAssistStep1"></div>
+
+        <div class="wt-wiz-card">
+          <div class="sec-lbl">Quick Engineering Presets</div>
+          <div class="preset-row" id="presetRow">
+            <button class="preset-btn active" type="button" data-preset="resort_mbbr">Resort MBBR</button>
+            <button class="preset-btn" type="button" data-preset="ind_uasb">Brewery UASB</button>
+            <button class="preset-btn" type="button" data-preset="ind_seafood">Seafood DAF+UASB</button>
+            <button class="preset-btn" type="button" data-preset="ind_textile">Textile Coag+AOP</button>
+            <button class="preset-btn" type="button" data-preset="dc_reuse">Data Center RO</button>
+            <button class="preset-btn" type="button" data-preset="ind_park_sbr">5k Ind. SBR</button>
+            <button class="preset-btn" type="button" data-preset="hospital_mbr">Hospital MBR</button>
+            <button class="preset-btn" type="button" data-preset="ind_700">700 Ind. Lamella</button>
+            <button class="preset-btn" type="button" data-preset="muni_5000">5k Municipal BNR</button>
+            <button class="preset-btn" type="button" data-preset="food_dairy_1500">1.5k Dairy MBR</button>
+          </div>
+        </div>
+
+        <div class="demand-box" id="demandBox">
+          <button class="demand-toggle" id="demandToggleBtn" type="button">
+            <span>🧮 Flow Demand Calculator (Step 0)</span>
+            <span id="demandArrow">▾</span>
+          </button>
+          <div class="demand-body" id="demandBody">
+            <div class="demand-grid">
+              <div class="demand-fld" style="grid-column: span 2;">
+                <label for="demType">Facility Class</label>
+                <select id="demType">
+                  <option value="hotel">Hotel / Resort (Rooms, Guests &amp; Banquet)</option>
+                  <option value="hospital">Hospital / Medical Center (Beds &amp; Staff)</option>
+                  <option value="dorm">Residential / Dormitory (Residents)</option>
+                  <option value="ind">Industrial Cluster / Park (Area in ha)</option>
+                </select>
+              </div>
+              <div class="demand-fld">
+                <label for="demUnits" id="demUnitsLbl">Guests / Occupancy</label>
+                <input id="demUnits" type="number" min="1" max="50000" value="600" />
+              </div>
+              <div class="demand-fld">
+                <label for="demRate" id="demRateLbl">Unit Demand (L/cap·d)</label>
+                <input id="demRate" type="number" min="5" max="2000" value="300" />
+              </div>
+              <div class="demand-fld">
+                <label for="demStaff" id="demStaffLbl">Staff / Meals / Extra</label>
+                <input id="demStaff" type="number" min="0" max="50000" value="130" />
+              </div>
+              <div class="demand-fld">
+                <label for="demReturn">WW Return Factor</label>
+                <input id="demReturn" type="number" min="0.5" max="1.0" step="0.05" value="0.85" />
+              </div>
+            </div>
+            <div class="demand-res" id="demResultBox">Calculated Q_avg: 162 m³/d · Q_peak (2.0×): 13.5 m³/h</div>
+            <button class="proj-btn save" id="btnApplyDemand" type="button" style="width:100%;">⚡ Apply Demand to Process Builder</button>
+          </div>
+        </div>
+
+        <div class="wt-wiz-card">
+          <div class="sec-lbl" id="wizSecStdLbl">Discharge Standard &amp; Placement</div>
+          <div class="basis-row">
+            <select class="basis-select" id="stdSelect" aria-label="Effluent Discharge Standard">
+              <option value="qcvn40_a">Industrial Col A (COD≤65 · BOD≤40 · TSS≤40 · NH₄≤5)</option>
+              <option value="qcvn14_a">Municipal Col A (COD≤80 · BOD≤30 · TSS≤50 · NH₄≤4)</option>
+              <option value="reuse_a">Class A Reuse (COD≤40 · BOD≤10 · TSS≤5 · NH₄≤2)</option>
+              <option value="qcvn40_b">Industrial Col B (COD≤90 · BOD≤60 · TSS≤80 · NH₄≤10)</option>
+              <option value="col_b">Municipal Col B (COD≤90 · BOD≤40 · TSS≤60 · NH₄≤8)</option>
             </select>
-          </div>
-          <div class="demand-fld">
-            <label for="demUnits" id="demUnitsLbl">Guests / Occupancy</label>
-            <input id="demUnits" type="number" min="1" max="50000" value="600" />
-          </div>
-          <div class="demand-fld">
-            <label for="demRate" id="demRateLbl">Unit Demand (L/cap·d)</label>
-            <input id="demRate" type="number" min="5" max="2000" value="300" />
-          </div>
-          <div class="demand-fld">
-            <label for="demStaff" id="demStaffLbl">Staff / Meals / Extra</label>
-            <input id="demStaff" type="number" min="0" max="50000" value="130" />
-          </div>
-          <div class="demand-fld">
-            <label for="demReturn">WW Return Factor</label>
-            <input id="demReturn" type="number" min="0.5" max="1.0" step="0.05" value="0.85" />
+            <button class="ug-toggle on" id="ugToggle" type="button" title="Toggle Underground Monolith Concrete Check">Underground</button>
           </div>
         </div>
-        <div class="demand-res" id="demResultBox">Calculated Q_avg: 162 m³/d · Q_peak (2.0×): 13.5 m³/h</div>
-        <button class="proj-btn save" id="btnApplyDemand" type="button" style="width:100%;">⚡ Apply Demand to Process Builder</button>
-      </div>
-    </div>
 
-    <details class="brand-details" id="brandBox">
-      <summary>🏢 Consultant Branding Header</summary>
-      <div class="brand-body">
-        <div class="demand-grid">
-          <div class="demand-fld" style="grid-column: span 2;">
-            <label for="brandCompany">Firm Name</label>
-            <input id="brandCompany" type="text" maxlength="80" placeholder="e.g. Acme Environmental Consulting" />
-          </div>
-          <div class="demand-fld">
-            <label for="brandProjCode">Project Code</label>
-            <input id="brandProjCode" type="text" maxlength="32" placeholder="e.g. PRJ-2026-01" />
-          </div>
-          <div class="demand-fld">
-            <label for="brandDivision">Division</label>
-            <input id="brandDivision" type="text" maxlength="60" placeholder="e.g. Water Process Dept." />
-          </div>
-          <div class="demand-fld">
-            <label for="brandLead">Lead Engineer</label>
-            <input id="brandLead" type="text" maxlength="48" placeholder="Principal PE / Lead" />
-          </div>
-          <div class="demand-fld">
-            <label for="brandDesigner">Prepared By</label>
-            <input id="brandDesigner" type="text" maxlength="48" placeholder="Process Engineer" />
-          </div>
-          <div class="demand-fld" style="grid-column: span 2;">
-            <label for="brandChecker">Checked By</label>
-            <input id="brandChecker" type="text" maxlength="48" placeholder="QA / Peer Reviewer" />
+        <div class="wt-wiz-card">
+          <div class="sec-lbl" id="wizSecFlowLbl">Flow &amp; Influent Quality Parameters</div>
+          <div class="sliders-grid">
+            <div class="ctrl-g full">
+              <label for="slFlow">Design Flow Q_avg <span id="vFlow">500 m³/d</span></label>
+              <input id="slFlow" type="range" min="50" max="10000" step="50" value="500" />
+            </div>
+            <div class="ctrl-g">
+              <label for="slPeak">Peak Factor K_h <span id="vPeak">1.8×</span></label>
+              <input id="slPeak" type="range" min="1.2" max="2.8" step="0.1" value="1.8" />
+            </div>
+            <div class="ctrl-g">
+              <label for="slTemp">Water Temp T <span id="vTemp">25 °C</span></label>
+              <input id="slTemp" type="range" min="12" max="38" step="1" value="25" />
+            </div>
+            <div class="ctrl-g">
+              <label for="slCod">Influent COD <span id="vCod">480 mg/L</span></label>
+              <input id="slCod" type="range" min="80" max="8000" step="20" value="480" />
+            </div>
+            <div class="ctrl-g">
+              <label for="slBod">Influent BOD₅ <span id="vBod">260 mg/L</span></label>
+              <input id="slBod" type="range" min="40" max="4500" step="10" value="260" />
+            </div>
+            <div class="ctrl-g">
+              <label for="slTss">Influent TSS <span id="vTss">220 mg/L</span></label>
+              <input id="slTss" type="range" min="30" max="2500" step="10" value="220" />
+            </div>
+            <div class="ctrl-g">
+              <label for="slNh4">Influent NH₄⁺-N <span id="vNh4">42 mg/L</span></label>
+              <input id="slNh4" type="range" min="2" max="200" step="2" value="42" />
+            </div>
+            <div class="ctrl-g">
+              <label for="slAlk">Alkalinity <span id="vAlk">180 mg/L</span></label>
+              <input id="slAlk" type="range" min="30" max="500" step="10" value="180" />
+            </div>
+            <div class="ctrl-g">
+              <label for="slSio2">Silica (SiO₂) <span id="vSio2">28 mg/L</span></label>
+              <input id="slSio2" type="range" min="5" max="100" step="1" value="28" />
+            </div>
+            <div class="ctrl-g">
+              <label for="slPh">Influent pH <span id="vPh">7.2</span></label>
+              <input id="slPh" type="range" min="2.0" max="12.5" step="0.1" value="7.2" />
+            </div>
+            <div class="ctrl-g">
+              <label for="slFog">Oil &amp; Grease (FOG) <span id="vFog">25 mg/L</span></label>
+              <input id="slFog" type="range" min="0" max="800" step="10" value="25" />
+            </div>
+            <div class="ctrl-g full">
+              <label for="slColor">Influent Color <span id="vColor">40 Pt-Co</span></label>
+              <input id="slColor" type="range" min="10" max="1500" step="10" value="40" />
+            </div>
           </div>
         </div>
-        <div class="demand-fld">
-          <label for="brandLogoFile">Firm Logo</label>
-          <div class="brand-logo-row">
-            <input id="brandLogoFile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" style="flex:1;min-width:0;" />
-            <button class="proj-btn" id="btnClearLogo" type="button" title="Remove Logo">✕</button>
-          </div>
-          <img id="brandLogoPreview" class="brand-logo-thumb" alt="Consultant Firm Logo Preview" />
+      </section>
+
+      <!-- STEP 2: Process Train, Bio Core & AI Flowsheet -->
+      <section class="wt-wiz-panel" data-wiz-step="2">
+        <div class="wt-wiz-step-hdr">
+          <span class="wt-wiz-step-title" id="wizHdr2">2. Process Train &amp; Biology</span>
+          <span class="wt-wiz-step-pill pass" id="wizPill2">✓ Compliant</span>
         </div>
-        <div class="proj-row">
-          <button class="proj-btn save" id="btnSaveBrand" type="button" style="flex:1;">💾 Save Branding</button>
-          <button class="proj-btn" id="btnClearBrand" type="button">✕ Clear</button>
-        </div>
-        <div class="proj-msg" id="brandMsg" role="status" aria-live="polite"></div>
-      </div>
-    </details>
 
-    <div>
-      <button class="mob-acc-btn" type="button" data-acc-target="accAiBox">🤖 AI Flowsheet Builder</button>
-      <div class="mob-acc-body mob-collapsed" id="accAiBox">
-        <div class="ai-box">
-          <span class="sec-lbl" style="margin-bottom:0;">Describe Plant Requirements (AI → JSON)</span>
-          <textarea id="aiPrompt" placeholder="e.g. 800 m3/d brewery wastewater, COD 3500 mg/L, NH4 55 mg/L, underground, Industrial Col A"></textarea>
-          <div class="ai-row">
-            <button class="ai-btn" id="aiBuildBtn" type="button">⚡ AI Build Flowsheet</button>
-            <span class="ai-quota" id="aiQuotaLbl">2 free/day</span>
-          </div>
-          <div class="ai-status" id="aiStatus">💬 Tip: Use AI Chat + Voice on right for full Q&amp;A &amp; auto-sync</div>
-        </div>
-      </div>
-    </div>
+        <div id="wtAssistStep2"></div>
 
-    <div>
-      <div class="sec-lbl">Quick Engineering Presets</div>
-      <div class="preset-row" id="presetRow">
-        <button class="preset-btn active" type="button" data-preset="resort_mbbr">Resort MBBR</button>
-        <button class="preset-btn" type="button" data-preset="ind_uasb">Brewery UASB</button>
-        <button class="preset-btn" type="button" data-preset="ind_seafood">Seafood DAF+UASB</button>
-        <button class="preset-btn" type="button" data-preset="ind_textile">Textile Coag+AOP</button>
-        <button class="preset-btn" type="button" data-preset="dc_reuse">Data Center RO</button>
-        <button class="preset-btn" type="button" data-preset="ind_park_sbr">5k Ind. SBR</button>
-        <button class="preset-btn" type="button" data-preset="hospital_mbr">Hospital MBR</button>
-        <button class="preset-btn" type="button" data-preset="ind_700">700 Ind. Lamella</button>
-        <button class="preset-btn" type="button" data-preset="muni_5000">5k Municipal BNR</button>
-        <button class="preset-btn" type="button" data-preset="food_dairy_1500">1.5k Dairy MBR</button>
-      </div>
-    </div>
-
-    <div>
-      <div class="sec-lbl">Biological Core &amp; Discharge Standard</div>
-      <div class="bio-row" id="bioRow" style="margin-bottom:6px;">
-        <button class="bio-btn active" type="button" data-bio="MBBR">MBBR</button>
-        <button class="bio-btn" type="button" data-bio="MBR">MBR (0.04µm)</button>
-        <button class="bio-btn" type="button" data-bio="SBR">SBR</button>
-        <button class="bio-btn" type="button" data-bio="CAS">CAS (A/O)</button>
-      </div>
-      <div class="basis-row">
-        <select class="basis-select" id="stdSelect" aria-label="Effluent Discharge Standard">
-          <option value="qcvn40_a">Industrial Col A (COD≤65 · BOD≤40 · TSS≤40 · NH₄≤5)</option>
-          <option value="qcvn14_a">Municipal Col A (COD≤80 · BOD≤30 · TSS≤50 · NH₄≤4)</option>
-          <option value="reuse_a">Class A Reuse (COD≤40 · BOD≤10 · TSS≤5 · NH₄≤2)</option>
-          <option value="qcvn40_b">Industrial Col B (COD≤90 · BOD≤60 · TSS≤80 · NH₄≤10)</option>
-          <option value="col_b">Municipal Col B (COD≤90 · BOD≤40 · TSS≤60 · NH₄≤8)</option>
-        </select>
-        <button class="ug-toggle on" id="ugToggle" type="button" title="Toggle Underground Monolith Concrete Check">Underground</button>
-      </div>
-    </div>
-
-    <div>
-      <button class="mob-acc-btn" type="button" data-acc-target="accStageChips">🧩 Toggle Stages</button>
-      <div class="mob-acc-body mob-collapsed" id="accStageChips">
-        <div class="sec-lbl">Toggle Process Train Stages</div>
-        <div class="stage-chips" id="stageChips"></div>
-      </div>
-    </div>
-
-    <div>
-      <button class="mob-acc-btn" type="button" data-acc-target="accSliders">🎚️ Influent &amp; Flow Sliders</button>
-      <div class="mob-acc-body mob-collapsed" id="accSliders">
-        <div class="sliders-grid">
-          <div class="ctrl-g full">
-            <label for="slFlow">Design Flow Q_avg <span id="vFlow">500 m³/d</span></label>
-            <input id="slFlow" type="range" min="50" max="10000" step="50" value="500" />
+        <div class="wt-wiz-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+            <div class="sec-lbl" id="wizSecBioLbl" style="margin:0;">Biological Core Technology</div>
+            <button type="button" class="wt-fix-btn" id="btnWizOpenCompare">⚖️ Compare A / B / C</button>
           </div>
-          <div class="ctrl-g">
-            <label for="slPeak">Peak Factor K_h <span id="vPeak">1.8×</span></label>
-            <input id="slPeak" type="range" min="1.2" max="2.8" step="0.1" value="1.8" />
-          </div>
-          <div class="ctrl-g">
-            <label for="slTemp">Water Temp T <span id="vTemp">25 °C</span></label>
-            <input id="slTemp" type="range" min="12" max="38" step="1" value="25" />
-          </div>
-          <div class="ctrl-g">
-            <label for="slCod">Influent COD <span id="vCod">480 mg/L</span></label>
-            <input id="slCod" type="range" min="80" max="8000" step="20" value="480" />
-          </div>
-          <div class="ctrl-g">
-            <label for="slBod">Influent BOD₅ <span id="vBod">260 mg/L</span></label>
-            <input id="slBod" type="range" min="40" max="4500" step="10" value="260" />
-          </div>
-          <div class="ctrl-g">
-            <label for="slTss">Influent TSS <span id="vTss">220 mg/L</span></label>
-            <input id="slTss" type="range" min="30" max="2500" step="10" value="220" />
-          </div>
-          <div class="ctrl-g">
-            <label for="slNh4">Influent NH₄⁺-N <span id="vNh4">42 mg/L</span></label>
-            <input id="slNh4" type="range" min="2" max="200" step="2" value="42" />
-          </div>
-          <div class="ctrl-g">
-            <label for="slAlk">Alkalinity <span id="vAlk">180 mg/L</span></label>
-            <input id="slAlk" type="range" min="30" max="500" step="10" value="180" />
-          </div>
-          <div class="ctrl-g">
-            <label for="slSio2">Silica (SiO₂) <span id="vSio2">28 mg/L</span></label>
-            <input id="slSio2" type="range" min="5" max="100" step="1" value="28" />
-          </div>
-          <div class="ctrl-g">
-            <label for="slPh">Influent pH <span id="vPh">7.2</span></label>
-            <input id="slPh" type="range" min="2.0" max="12.5" step="0.1" value="7.2" />
-          </div>
-          <div class="ctrl-g">
-            <label for="slFog">Oil &amp; Grease (FOG) <span id="vFog">25 mg/L</span></label>
-            <input id="slFog" type="range" min="0" max="800" step="10" value="25" />
-          </div>
-          <div class="ctrl-g full">
-            <label for="slColor">Influent Color <span id="vColor">40 Pt-Co</span></label>
-            <input id="slColor" type="range" min="10" max="1500" step="10" value="40" />
+          <div class="bio-row" id="bioRow">
+            <button class="bio-btn active" type="button" data-bio="MBBR">MBBR</button>
+            <button class="bio-btn" type="button" data-bio="MBR">MBR (0.04µm)</button>
+            <button class="bio-btn" type="button" data-bio="SBR">SBR</button>
+            <button class="bio-btn" type="button" data-bio="CAS">CAS (A/O)</button>
           </div>
         </div>
-      </div>
+
+        <div class="wt-wiz-card">
+          <div class="sec-lbl" id="wizSecStageLbl">Treatment Train Stages (Tap to Toggle)</div>
+          <div class="stage-chips" id="stageChips"></div>
+        </div>
+
+        <details class="brand-details" id="aiBuilderDetails">
+          <summary id="wizSecAiSum">🤖 AI Flowsheet Builder (Describe in Text → JSON)</summary>
+          <div class="brand-body">
+            <div class="ai-box" style="border:none;padding:0;background:transparent;">
+              <textarea id="aiPrompt" placeholder="e.g. 800 m3/d brewery wastewater, COD 3500 mg/L, NH4 55 mg/L, underground, Industrial Col A"></textarea>
+              <div class="ai-row">
+                <button class="ai-btn" id="aiBuildBtn" type="button">⚡ AI Build Flowsheet</button>
+                <span class="ai-quota" id="aiQuotaLbl">2 free/day</span>
+              </div>
+              <div class="ai-status" id="aiStatus">💬 Tip: Describe your plant &amp; let AI build the process train</div>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- STEP 3: Tank Geometry, Site Footprint & 3D CAD -->
+      <section class="wt-wiz-panel" data-wiz-step="3">
+        <div class="wt-wiz-step-hdr">
+          <span class="wt-wiz-step-title" id="wizHdr3">3. 3D Geometry &amp; Site Fit</span>
+          <span class="wt-wiz-step-pill pass" id="wizPill3">✓ Fits Site</span>
+        </div>
+
+        <div id="wtAssistStep3"></div>
+
+        <div class="wt-wiz-card" id="wtWizSiteCard">
+          <div class="wt-site-metrics" id="wizSiteMetrics">
+            <div class="wt-site-metric"><span id="wizMetDimLbl">Plant L × B</span><b id="wizMetDim">--</b></div>
+            <div class="wt-site-metric"><span id="wizMetAreaLbl">Footprint / Vol</span><b id="wizMetArea">--</b></div>
+            <div class="wt-site-metric"><span id="wizMetFitLbl">Site Check</span><b id="wizMetFit" class="ok">--</b></div>
+          </div>
+
+          <div class="wt-depth-bar">
+            <div>
+              <div style="font-size:11px;font-weight:800;" id="wizDepthTitle">↕ Tank Outer Depth H</div>
+              <div style="font-size:10px;color:var(--muted);" id="wizDepthSub">Deeper H shrinks footprint at constant V</div>
+            </div>
+            <div class="wt-depth-ctrl">
+              <button type="button" class="wt-depth-btn wt-no-glove" id="wizHDec" aria-label="Decrease tank depth">−</button>
+              <b id="wizHVal" style="min-width:42px;text-align:center;font-family:'JetBrains Mono',monospace;color:var(--primary);">4.5m</b>
+              <button type="button" class="wt-depth-btn wt-no-glove" id="wizHInc" aria-label="Increase tank depth">+</button>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;cursor:pointer;">
+              <input type="checkbox" id="wizSiteEnable" style="width:16px;height:16px;accent-color:#0284c7;" />
+              <span id="wizSiteChkLbl">📐 Check Site Boundary (m)</span>
+            </label>
+            <button type="button" class="wt-fix-btn urgent" id="wizAutoFitBtn" style="display:none;">⚡ Auto-Fit to Site</button>
+          </div>
+
+          <div class="wt-site-grid">
+            <div class="wt-site-fld">
+              <label for="wizSiteL" id="wizSiteLLbl">Site Length L (m)</label>
+              <input type="number" id="wizSiteL" class="wt-no-glove" min="5" max="200" step="1" value="28" />
+            </div>
+            <div class="wt-site-fld">
+              <label for="wizSiteB" id="wizSiteBLbl">Site Width B (m)</label>
+              <input type="number" id="wizSiteB" class="wt-no-glove" min="4" max="200" step="1" value="16" />
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:6px;padding-top:2px;">
+            <button type="button" class="wt-fix-btn" id="wizJump3d">🧊 Open 3D Cutaway</button>
+            <button type="button" class="wt-fix-btn" id="wizJumpPlan">🗺️ 2D CAD Plan</button>
+            <button type="button" class="wt-fix-btn" id="wizJumpSec">✂️ Section A–A</button>
+            <button type="button" class="wt-fix-btn" id="wizJumpTanks">📐 Tank Schedule</button>
+          </div>
+        </div>
+
+        <div class="wt-wiz-card">
+          <div class="sec-lbl" id="wizTankMiniLbl">Key Structure Sizing Summary</div>
+          <div id="wizTankMiniList" style="display:flex;flex-direction:column;gap:4px;font-size:11px;"></div>
+        </div>
+      </section>
+
+      <!-- STEP 4: Detailed & Project-Wide Peer-Review Assistant -->
+      <section class="wt-wiz-panel" data-wiz-step="4">
+        <div class="wt-wiz-step-hdr">
+          <span class="wt-wiz-step-title" id="wizHdr4">4. Detailed &amp; Project Peer Review</span>
+          <span class="wt-wiz-step-pill pass" id="wizPill4">--/100</span>
+        </div>
+
+        <div class="wt-audit-hero" id="wtAuditScoreCard"></div>
+
+        <div id="wtAuditFullList" style="display:flex;flex-direction:column;gap:7px;"></div>
+
+        <details class="brand-details" id="wizFieldChecklistBox">
+          <summary id="wizFieldChecklistSum">📋 Civil, M&amp;E &amp; BOQ Peer-Review Checklist (6)</summary>
+          <div class="brand-body" id="wizFieldChecklistBody"></div>
+        </details>
+      </section>
+
+      <!-- STEP 5: Deliverables, Consultant Branding & Project Vault -->
+      <section class="wt-wiz-panel" data-wiz-step="5">
+        <div class="wt-wiz-step-hdr">
+          <span class="wt-wiz-step-title" id="wizHdr5">5. Drawings, BOQ &amp; Project Vault</span>
+          <span class="wt-wiz-step-pill pass" id="wizPill5">✓ Ready</span>
+        </div>
+
+        <div id="wtAssistStep5"></div>
+
+        <div class="wt-export-grid" id="wtDossierActions">
+          <button type="button" class="wt-exp-card-btn" id="btnExportDossierPdf">📑 8-Sheet CAD Drawing Set PDF</button>
+          <button type="button" class="wt-exp-card-btn dxf" id="btnExportDxfCad">📐 Export AutoCAD .DXF (7 Layers)</button>
+          <button type="button" class="wt-exp-card-btn est" id="btnExportMasterEst">💰 Master BOQ &amp; Cost Estimate (PDF/CSV)</button>
+        </div>
+
+        <div class="actions-row">
+          <button class="act-btn print-btn" id="btnPrintBod" type="button">📄 Export Concept BOD PDF</button>
+          <button class="act-btn csv-btn" id="btnExportCsv" type="button">📊 Export Excel / CSV</button>
+          <button class="act-btn json-btn" id="btnToggleJson" type="button">{ } Spec JSON</button>
+        </div>
+        <pre class="json-drawer" id="jsonDrawer"></pre>
+
+        <details class="brand-details" id="brandBox">
+          <summary>🏢 Consultant Branding Header</summary>
+          <div class="brand-body">
+            <div class="demand-grid">
+              <div class="demand-fld" style="grid-column: span 2;">
+                <label for="brandCompany">Firm Name</label>
+                <input id="brandCompany" type="text" maxlength="80" placeholder="e.g. Acme Environmental Consulting" />
+              </div>
+              <div class="demand-fld">
+                <label for="brandProjCode">Project Code</label>
+                <input id="brandProjCode" type="text" maxlength="32" placeholder="e.g. PRJ-2026-01" />
+              </div>
+              <div class="demand-fld">
+                <label for="brandDivision">Division</label>
+                <input id="brandDivision" type="text" maxlength="60" placeholder="e.g. Water Process Dept." />
+              </div>
+              <div class="demand-fld">
+                <label for="brandLead">Lead Engineer</label>
+                <input id="brandLead" type="text" maxlength="48" placeholder="Principal PE / Lead" />
+              </div>
+              <div class="demand-fld">
+                <label for="brandDesigner">Prepared By</label>
+                <input id="brandDesigner" type="text" maxlength="48" placeholder="Process Engineer" />
+              </div>
+              <div class="demand-fld" style="grid-column: span 2;">
+                <label for="brandChecker">Checked By</label>
+                <input id="brandChecker" type="text" maxlength="48" placeholder="QA / Peer Reviewer" />
+              </div>
+            </div>
+            <div class="demand-fld">
+              <label for="brandLogoFile">Firm Logo</label>
+              <div class="brand-logo-row">
+                <input id="brandLogoFile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" style="flex:1;min-width:0;" />
+                <button class="proj-btn" id="btnClearLogo" type="button" title="Remove Logo">✕</button>
+              </div>
+              <img id="brandLogoPreview" class="brand-logo-thumb" alt="Consultant Firm Logo Preview" />
+            </div>
+            <div class="proj-row">
+              <button class="proj-btn save" id="btnSaveBrand" type="button" style="flex:1;">💾 Save Branding</button>
+              <button class="proj-btn" id="btnClearBrand" type="button">✕ Clear</button>
+            </div>
+            <div class="proj-msg" id="brandMsg" role="status" aria-live="polite"></div>
+          </div>
+        </details>
+
+        <div class="proj-bar" id="projBar">
+          <div class="sec-lbl" id="wizSecVaultLbl" style="margin:0;">Project Scenario Vault</div>
+          <div class="proj-row">
+            <input class="proj-input" id="projNameInput" type="text" maxlength="90" placeholder="Custom project title for BOD PDF..." aria-label="Project Name" />
+            <button class="proj-btn save" id="btnSaveProj" type="button" title="Save Scenario">💾 Save</button>
+          </div>
+          <div class="proj-row">
+            <select class="proj-select" id="savedProjSelect" aria-label="Saved Scenarios"><option value="">Saved Scenarios (0)</option></select>
+            <button class="proj-btn" id="btnLoadProj" type="button" title="Load Scenario">Open</button>
+            <button class="proj-btn" id="btnDelProj" type="button" title="Delete Scenario">✕</button>
+            <button class="proj-btn" id="btnExportProjJson" type="button" title="Download Scenario JSON">⬇</button>
+            <button class="proj-btn" id="btnImportProjJson" type="button" title="Import Scenario JSON">⬆</button>
+            <input type="file" id="importProjFile" accept=".json" style="display:none;" />
+          </div>
+          <div class="proj-msg" id="projMsg"></div>
+        </div>
+      </section>
     </div>
 
-    <div class="actions-row">
-      <button class="act-btn print-btn" id="btnPrintBod" type="button">📄 Export Concept BOD PDF</button>
-      <button class="act-btn csv-btn" id="btnExportCsv" type="button">📊 Export Excel / CSV</button>
-      <button class="act-btn json-btn" id="btnToggleJson" type="button">{ } Spec JSON</button>
+    <div class="wt-wiz-foot" id="wtWizFoot">
+      <button type="button" class="wt-wiz-nav-btn wt-no-glove" id="btnWizPrev">← Back</button>
+      <button type="button" class="wt-wiz-foot-mid wt-no-glove" id="wtWizFootStatus">Step 1/5 · 🛡️ --</button>
+      <button type="button" class="wt-wiz-nav-btn primary wt-no-glove" id="btnWizNext">Next →</button>
     </div>
-    <pre class="json-drawer" id="jsonDrawer"></pre>
   </aside>
 </div>
 
@@ -1143,7 +1627,7 @@
 <script src="../engine/camera.js?v=2"></script>
 <script src="../engine/blueprint_renderer.js?v=5"></script>
 <script src="../engine/plant_3d_cutaway.js?v=3"></script>
-<script src="../engine/studio_3d_pro.js?v=4" defer></script>
+<script src="../engine/studio_3d_pro.js?v=5" defer></script>
 <script src="../engine/cad_dossier_pro.js?v=4" defer></script>
 <script>
 (function () {
@@ -2185,111 +2669,330 @@
     };
   }
 
+  // Local 2-way mirrored site/depth state (stays synced with 3D Studio Pro when mounted)
+  let wizSiteMirror = { landEnabled: false, landL: 28, landB: 16, customDepthH: null };
+  let activeWizStep = 1;
+  let wizShowAll = false;
+
+  function getBuilderSiteState(eng) {
+    if (window.__wtStudioBridge && typeof window.__wtStudioBridge.getSiteState === "function") {
+      try {
+        const live = window.__wtStudioBridge.getSiteState();
+        if (live && isFinite(live.plantL) && isFinite(live.plantB)) {
+          wizSiteMirror.landEnabled = Boolean(live.landEnabled);
+          wizSiteMirror.landL = Number(live.landL) || wizSiteMirror.landL;
+          wizSiteMirror.landB = Number(live.landB) || wizSiteMirror.landB;
+          wizSiteMirror.customDepthH = live.customDepthH != null ? Number(live.customDepthH) : null;
+          return live;
+        }
+      } catch (_) {}
+    }
+    const baseD = state.underground ? 4.5 : 4.2;
+    const realB = Math.max(4.5, Math.sqrt(Math.max(40, eng.totalArea) / 2.05));
+    const realL = Math.max(8.0, Math.max(40, eng.totalArea) / realB);
+    const D = wizSiteMirror.customDepthH != null ? wizSiteMirror.customDepthH : baseD;
+    const baseWater = Math.max(2.0, baseD - 0.45);
+    const effWater = Math.max(2.0, D - 0.45);
+    const linScale = Math.max(0.72, Math.min(1.28, Math.sqrt(baseWater / effWater)));
+    const pL = Number((realL * linScale).toFixed(1));
+    const pB = Number((realB * linScale).toFixed(1));
+    const landL = wizSiteMirror.landL;
+    const landB = wizSiteMirror.landB;
+    const landEnabled = Boolean(wizSiteMirror.landEnabled);
+    const fits = !landEnabled || (pL <= landL && pB <= landB) || (pL <= landB && pB <= landL);
+    const sparePct = Math.round(((Math.max(1, landL * landB) - pL * pB) / Math.max(1, landL * landB)) * 100);
+    const overL = Math.max(0, Number((pL - Math.max(landL, landB)).toFixed(1)));
+    const overB = Math.max(0, Number((pB - Math.min(landL, landB)).toFixed(1)));
+    return {
+      landEnabled,
+      landL,
+      landB,
+      plantL: pL,
+      plantB: pB,
+      plantH: Number(D.toFixed(1)),
+      baseH: baseD,
+      customDepthH: wizSiteMirror.customDepthH,
+      fits,
+      overL,
+      overB,
+      overMax: Number(Math.max(overL, overB).toFixed(1)),
+      sparePct,
+    };
+  }
+
   function computePreReviewAudit(eng, st, vi) {
     const items = [];
-    const add = (status, cat, title, detail) => items.push({ status, cat, title, detail });
+    const add = (id, step, status, cat, title, detail, fixId, fixLabel) =>
+      items.push({ id, step, status, cat, title, detail, fixId: fixId || "", fixLabel: fixLabel || "" });
+
     const eqUnit = eng.unitMetrics.find((u) => u.id === "eq");
     const anoxUnit = eng.unitMetrics.find((u) => u.id === "anoxic");
     const disinfUnit = eng.unitMetrics.find((u) => u.id === "disinf");
     const cnRatio = st.bod_mgl / Math.max(1, st.nh4_mgl);
     const biodeg = st.bod_mgl / Math.max(1, st.cod_mgl);
-    const effPh = st.stages.includes("neut") ? 7.0 : Number(st.ph_in.toFixed(1));
+    const effPh = st.stages.includes("neut") ? 7.0 : Number((st.ph_in ?? 7.2).toFixed(1));
     const phOk = effPh >= 6.0 && effPh <= 9.0;
+    const fogLim = st.standard === "reuse_a" ? 5 : 10;
+    const colorLim = st.standard === "reuse_a" ? 20 : 50;
+    const fogOk = eng.effFog <= fogLim;
+    const colorOk = eng.effColor <= colorLim;
+    const site = getBuilderSiteState(eng);
 
-    // 1. Effluent Compliance
-    add(
-      eng.allPass && phOk ? "pass" : "fail",
-      vi ? "Quy chuẩn" : "Compliance",
-      vi ? `Đạt chuẩn xả thải (${eng.std.label})` : `Effluent Compliance (${eng.std.label})`,
-      eng.allPass && phOk
-        ? (vi ? `Đầu ra đạt ngưỡng: COD ${eng.effCod} · BOD ${eng.effBod} · TSS ${eng.effTss} · NH₄ ${eng.effNh4} mg/L · pH ${effPh}.`
-              : `Meets limits: COD ${eng.effCod} · BOD ${eng.effBod} · TSS ${eng.effTss} · NH₄ ${eng.effNh4} mg/L · pH ${effPh}.`)
-        : (vi ? `Vượt ngưỡng đầu ra (COD ${eng.effCod}/${eng.std.cod}, BOD ${eng.effBod}/${eng.std.bod}, NH₄ ${eng.effNh4}/${eng.std.nh4}, pH ${effPh}) — cần bổ sung bậc xử lý.`
-              : `Exceeds permit (COD ${eng.effCod}/${eng.std.cod}, BOD ${eng.effBod}/${eng.std.bod}, NH₄ ${eng.effNh4}/${eng.std.nh4}, pH ${effPh}) — add stage or upgrade core.`)
-    );
-
-    // 2. EQ Tank HRT Check (Real projects: 8-12h ideal, >=6h min)
-    if (!eqUnit) {
-      add("fail", vi ? "Thủy lực" : "Hydraulics", vi ? "Thiếu bể Điều hòa (EQ)" : "Missing Equalization Tank",
-        vi ? "Không có bể điều hòa sẽ gây sốc lưu lượng đỉnh K_h và sốc tải COD/NH₄ vào bể sinh học."
-           : "Without EQ buffering, peak surges and load swings destabilize biological reactors.");
-    } else if (eqUnit.hrt < 6) {
-      add("warn", vi ? "Thủy lực" : "Hydraulics", vi ? `HRT Điều hòa thấp (${eqUnit.hrt}h < 6h)` : `Tight EQ HRT (${eqUnit.hrt}h < 6h)`,
-        vi ? "Chuẩn thực tế thiết kế mới nên đạt 8–12h; dưới 6h chỉ chấp nhận ở mặt bằng cải tạo bí đất và cần bơm biến tần VFD."
-           : "Greenfield plants target 8–12h HRT; <6h is acceptable only in space-locked retrofits with VFD feed pumps.");
-    } else {
-      add("pass", vi ? "Thủy lực" : "Hydraulics", vi ? `Bể Điều hòa đạt chuẩn (HRT ${eqUnit.hrt}h)` : `Equalization Buffering OK (HRT ${eqUnit.hrt}h)`,
-        vi ? `Thể tích ${eqUnit.vol} m³ (${eqUnit.dims.dimStr}), lưu lượng đỉnh ${eng.QpeakH} m³/h — ổn định tốt cho cụm sinh học.`
-           : `Volume ${eqUnit.vol} m³ (${eqUnit.dims.dimStr}) cleanly attenuates ${eng.QpeakH} m³/h peak surges.`);
+    // ── STEP 1 CHECKS: Influent Characterization & Pretreatment Triggers ──
+    if (!phOk) {
+      add(
+        "influent_ph", 1, "fail", vi ? "Đầu vào · pH" : "Influent · pH",
+        vi ? `pH đầu vào = ${effPh} vượt ngưỡng vi sinh (6,0–9,0)` : `Influent pH ${effPh} Outside Bio Range (6.0–9.0)`,
+        vi ? "pH cực đoan sẽ gây sốc chết vi sinh vật và vi phạm quy chuẩn xả — cần bật bể Trung hòa pH trước cụm sinh học."
+           : "Extreme pH shocks biomass and violates discharge limits — enable pH Neutralization upstream.",
+        "add_neut", vi ? "⚡ Bật bể Trung hòa pH" : "⚡ Enable pH Neutralization"
+      );
     }
-
-    // 3a. C:N Ratio Check (Hospital / High-NH4 Denitrification Carbon Trap)
-    if (cnRatio < 4.0) {
-      add("warn", vi ? "Sinh học" : "Biology", vi ? `Bẫy tỷ lệ C:N thấp (BOD/NH₄ = ${cnRatio.toFixed(1)} < 4,0)` : `Low C:N Denitrification Trap (BOD/NH₄ = ${cnRatio.toFixed(1)})`,
-        vi ? "Thường gặp ở nước thải bệnh viện / Amoni cao: thiếu nguồn carbon hữu cơ để khử Nitrat tại Anoxic — dự phòng châm Methanol/Mật rỉ & kiểm tra kiềm 7,14."
-           : "Typical in hospital/high-ammonia streams: insufficient biodegradable carbon for Anoxic denitrification — provision supplemental carbon & alkalinity.");
+    if ((biodeg < 0.35 || st.cod_mgl > 1200) && !eng.hasCoag && !eng.hasAop && !eng.hasUASB) {
+      const preferUasb = st.cod_mgl >= 1500 && biodeg >= 0.4;
+      add(
+        "influent_refractory", 1, "fail", vi ? "Hóa lý / Kỵ khí" : "Pre-Shield",
+        vi ? `COD cao/khó phân hủy (COD ${st.cod_mgl} · BOD/COD = ${biodeg.toFixed(2)}) thiếu bậc bảo vệ`
+           : `High/Refractory COD (${st.cod_mgl} · BOD/COD = ${biodeg.toFixed(2)}) Missing Pre-Shield`,
+        vi ? (preferUasb
+            ? "COD ≥ 1.500 mg/L dễ phân hủy nên đặt bể kỵ khí UASB cắt 70–80% tải COD trước hiếu khí để giảm 60% tiền điện & thu Biogas."
+            : "Tỷ lệ BOD/COD thấp (<0,35) cần Keo tụ–Tạo bông + Lắng hóa lý (hoặc AOP) bảo vệ bể vi sinh.")
+           : (preferUasb
+            ? "High biodegradable COD (≥1,500 mg/L) should use UASB ahead of aeration to cut 70–80% load & save blower energy."
+            : "Low BOD/COD (<0.35) requires Coagulation–Flocculation (or AOP) ahead of aerobic biology."),
+        preferUasb ? "add_uasb" : "add_coag",
+        preferUasb ? (vi ? "⚡ Thêm bể Kỵ khí UASB" : "⚡ Add UASB Anaerobic") : (vi ? "⚡ Thêm Keo tụ – Tạo bông" : "⚡ Add Coag/Floc")
+      );
     }
-    // 3b. 7.14 Alkalinity Crash Check (Independent from C:N so both fire on High-NH4 streams!)
-    if (eng.alkResidual < 50) {
-      add("warn", vi ? "Hóa học" : "Chemistry", vi ? `Cảnh báo tụt pH 7,14 (Kiềm dư ${eng.alkResidual} < 50 mg/L)` : `Alkalinity Crash Risk (${eng.alkResidual} < 50 mg/L CaCO₃)`,
-        vi ? `Nitrat hóa tiêu thụ 7,14 mg CaCO₃/mg NH₄ — cần châm thêm ${eng.nahco3KgD} kg/d NaHCO₃ hoặc bật bể Anoxic hồi lưu hoàn trả 50% kiềm.`
-           : `Nitrification consumes 7.14 mg CaCO₃/mg NH₄ — dose ${eng.nahco3KgD} kg/d NaHCO₃ or enable Anoxic recycle for 50% credit.`);
-    }
-    if (cnRatio >= 4.0 && eng.alkResidual >= 50) {
-      add("pass", vi ? "Sinh học" : "Biology", vi ? `Cân bằng C:N (${cnRatio.toFixed(1)}) & Kiềm dư (${eng.alkResidual} mg/L)` : `C:N (${cnRatio.toFixed(1)}) & Alkalinity (${eng.alkResidual} mg/L) OK`,
-        vi ? (anoxUnit ? `Có bể Anoxic (${anoxUnit.hrt}h) thu hồi 3,57 mg kiềm/mg NO₃ khử.` : "Đủ độ kiềm đệm giữ pH ổn định 6,8–7,6 trong bể hiếu khí.")
-           : (anoxUnit ? `Anoxic zone (${anoxUnit.hrt}h) recovers 3.57 mg alkalinity/mg NO₃ reduced.` : "Sufficient alkalinity buffer to hold pH 6.8–7.6 during nitrification."));
-    }
-
-    // 4. FOG / Kitchen / Industrial Shield Check
     if (st.fog_mgl > 35 && !eng.hasDAF) {
-      add("warn", vi ? "Tiền xử lý" : "Pretreatment", vi ? `Dầu mỡ FOG = ${st.fog_mgl} mg/L chưa có DAF/Tách mỡ lớn` : `High FOG (${st.fog_mgl} mg/L) Without DAF`,
-        vi ? "Nước thải bếp/nhà hàng/thực phẩm cần bể tách mỡ riêng (HRT 1,1–2,2h) hoặc DAF 5-bar trước cụm sinh học để tránh bọc hạt bùn & nghẹt màng."
-           : "Kitchen/food streams require dedicated grease trap (1.1–2.2h HRT) or 5-Bar DAF ahead of biology to prevent floc coating & membrane fouling.");
-    } else if ((biodeg < 0.35 || st.cod_mgl > 1000) && !eng.hasCoag && !eng.hasAop && !eng.hasUASB) {
-      add("fail", vi ? "Hóa lý" : "Phys-Chem", vi ? `COD khó phân hủy (BOD/COD = ${biodeg.toFixed(2)}) thiếu bậc Hóa lý/Kỵ khí` : `Refractory/High COD (BOD/COD = ${biodeg.toFixed(2)}) Missing Pre-Shield`,
-        vi ? "Nước thải cụm công nghiệp cần Keo tụ–Tạo bông + Lắng 1 (hoặc UASB/AOP) làm khiên bảo vệ vi sinh trước bể hiếu khí."
-           : "Industrial wastewater requires Coagulation–Flocculation + Primary Settler (or UASB/AOP) ahead of aerobic biology.");
+      add(
+        "influent_fog", 1, "warn", vi ? "Tiền xử lý · Dầu mỡ" : "Pretreatment · FOG",
+        vi ? `Dầu mỡ FOG = ${st.fog_mgl} mg/L chưa có Tuyển nổi DAF` : `High FOG (${st.fog_mgl} mg/L) Without DAF`,
+        vi ? "Dầu mỡ >35 mg/L sẽ bọc bông bùn, gây nổi bọt Nocardia và nghẹt màng MBR — nên bổ sung bể Tuyển nổi DAF 5-bar."
+           : "FOG >35 mg/L coats biomass floc, triggers Nocardia foaming, and fouls membranes — add 5-Bar DAF.",
+        "add_daf", vi ? "⚡ Thêm bể Tuyển nổi DAF" : "⚡ Add 5-Bar DAF"
+      );
+    }
+    if (st.color_ptco > 120 && !eng.hasAop && !eng.hasCoag) {
+      add(
+        "influent_color", 1, "warn", vi ? "Đầu vào · Độ màu" : "Influent · Color",
+        vi ? `Độ màu cao (${st.color_ptco} Pt-Co) dễ vượt chuẩn đầu ra (${eng.effColor}/${colorLim})`
+           : `High Color (${st.color_ptco} Pt-Co) Risks Exceedance (${eng.effColor}/${colorLim})`,
+        vi ? "Sinh học đơn thuần khử màu rất kém — cần Keo tụ khử màu hoặc Oxy hóa bậc cao AOP (Fenton/Ozone)."
+           : "Biology alone poorly removes true dye color — add Coagulation or Fenton/Ozone AOP.",
+        "add_aop", vi ? "⚡ Bật Oxy hóa AOP" : "⚡ Enable AOP Oxidation"
+      );
+    }
+    if (cnRatio < 4.0) {
+      add(
+        "influent_cn", 1, "warn", vi ? "Sinh học · C:N" : "Biology · C:N",
+        vi ? `Bẫy tỷ lệ C:N thấp (BOD/NH₄ = ${cnRatio.toFixed(1)} < 4,0)` : `Low C:N Denitrification Trap (BOD/NH₄ = ${cnRatio.toFixed(1)})`,
+        vi ? "Thiếu carbon hữu cơ để khử Nitrat tại Anoxic — cần dự phòng bơm châm Methanol/Mật rỉ & kiểm tra kiềm 7,14."
+           : "Insufficient biodegradable carbon for Anoxic denitrification — provision supplemental carbon & alkalinity.",
+        !anoxUnit ? "add_anoxic" : "", !anoxUnit ? (vi ? "⚡ Thêm bể Anoxic" : "⚡ Add Anoxic Zone") : ""
+      );
+    }
+    if (eng.alkResidual < 50) {
+      add(
+        "influent_alk", 1, "warn", vi ? "Hóa học · Kiềm 7,14" : "Chemistry · 7.14 Alk",
+        vi ? `Nguy cơ tụt pH 7,14 (Kiềm dư ${eng.alkResidual} < 50 mg/L)` : `Alkalinity Crash Risk (${eng.alkResidual} < 50 mg/L CaCO₃)`,
+        vi ? `Nitrat hóa tiêu thụ 7,14 mg CaCO₃/mg NH₄ — dự trù châm ${eng.nahco3KgD} kg/d NaHCO₃ hoặc bật Anoxic hồi trả 50% kiềm.`
+           : `Nitrification consumes 7.14 mg CaCO₃/mg NH₄ — dose ${eng.nahco3KgD} kg/d NaHCO₃ or enable Anoxic recycle.`,
+        !anoxUnit ? "add_anoxic" : "", !anoxUnit ? (vi ? "⚡ Bật Anoxic hồi kiềm" : "⚡ Enable Anoxic Credit") : ""
+      );
+    }
+    if (st.standard === "reuse_a" && st.sio2_mgl > 50 && !st.stages.includes("reuse")) {
+      add(
+        "influent_sio2", 1, "warn", vi ? "Tái sử dụng · SiO₂" : "Reuse · Silica",
+        vi ? `Nước tái sử dụng có SiO₂ = ${st.sio2_mgl} mg/L chưa bật cụm UF + RO` : `Class A Reuse (SiO₂ ${st.sio2_mgl} mg/L) Missing UF + RO`,
+        vi ? "Cần bổ sung bậc màng UF + RO phân dòng kèm hóa chất chống cáu cặn (antiscalant) cho SiO₂."
+           : "Add UF + Split RO stage with silica antiscalant dosing for reliable reuse quality.",
+        "add_reuse", vi ? "⚡ Thêm cụm UF + RO" : "⚡ Add UF + RO Reuse"
+      );
+    }
+    if (phOk && cnRatio >= 4.0 && eng.alkResidual >= 50 && (st.fog_mgl <= 35 || eng.hasDAF)) {
+      add(
+        "influent_ok", 1, "pass", vi ? "Đầu vào" : "Influent",
+        vi ? `Đặc tính nước thải cân bằng (BOD/COD ${biodeg.toFixed(2)} · C:N ${cnRatio.toFixed(1)} · Kiềm dư ${eng.alkResidual} mg/L)`
+           : `Balanced Influent Basis (BOD/COD ${biodeg.toFixed(2)} · C:N ${cnRatio.toFixed(1)} · Alk ${eng.alkResidual} mg/L)`,
+        vi ? (anoxUnit ? `Có Anoxic (${anoxUnit.hrt}h) thu hồi 3,57 mg kiềm/mg NO₃ khử; pH & tải đầu vào ổn định.` : "Độ kiềm, pH và tỷ lệ sinh học phù hợp để triển khai dây chuyền.")
+           : (anoxUnit ? `Anoxic zone (${anoxUnit.hrt}h) recovers 3.57 mg alk/mg NO₃; pH & load profile ready.` : "Alkalinity, pH, and biodegradability are well-matched for biological sizing.")
+      );
+    }
+
+    // ── STEP 2 CHECKS: Process Train, Effluent Compliance & Core Traps ──
+    const effAllOk = eng.allPass && phOk && fogOk && colorOk;
+    if (!effAllOk) {
+      const badList = [];
+      if (!eng.comp.codOk) badList.push(`COD ${eng.effCod} > ${eng.std.cod}`);
+      if (!eng.comp.bodOk) badList.push(`BOD ${eng.effBod} > ${eng.std.bod}`);
+      if (!eng.comp.tssOk) badList.push(`TSS ${eng.effTss} > ${eng.std.tss}`);
+      if (!eng.comp.nh4Ok) badList.push(`NH₄ ${eng.effNh4} > ${eng.std.nh4}`);
+      if (!phOk) badList.push(`pH ${effPh}`);
+      if (!fogOk) badList.push(`FOG ${eng.effFog} > ${fogLim}`);
+      if (!colorOk) badList.push(`${vi ? "Màu" : "Color"} ${eng.effColor} > ${colorLim}`);
+      add(
+        "effluent_compliance", 2, "fail", vi ? "Quy chuẩn xả" : "Compliance",
+        vi ? `Đầu ra chưa đạt ${eng.std.label}: ${badList.join(" · ")}`
+           : `Exceeds ${eng.std.label}: ${badList.join(" · ")}`,
+        vi ? "Cần bổ sung bậc tiền xử lý/hậu xử lý phù hợp (Keo tụ, Anoxic, AOP, UF+RO) hoặc nâng lõi lên màng MBR để đạt chuẩn an toàn."
+           : "Add targeted pretreatment/polishing (Coag, Anoxic, AOP, UF+RO) or upgrade core to MBR to meet permit limits.",
+        "fix_effluent", vi ? "⚡ Tự nâng cấu hình đạt chuẩn" : "⚡ Auto-Upgrade to Pass Permit"
+      );
     } else {
-      add("pass", vi ? "Tiền xử lý" : "Pretreatment", vi ? "Tiền xử lý & Khiên hóa lý phù hợp tải đầu vào" : "Pretreatment & Phys-Chem Shield Appropriate",
-        vi ? `Tỷ lệ BOD/COD = ${biodeg.toFixed(2)}, FOG = ${st.fog_mgl} mg/L đã có bậc bảo vệ tương ứng.`
-           : `BOD/COD = ${biodeg.toFixed(2)} and FOG = ${st.fog_mgl} mg/L are properly matched by upstream barriers.`);
+      add(
+        "effluent_compliance", 2, "pass", vi ? "Quy chuẩn xả" : "Compliance",
+        vi ? `Đạt chuẩn xả thải (${eng.std.label})` : `Effluent Compliant (${eng.std.label})`,
+        vi ? `Đầu ra đạt ngưỡng: COD ${eng.effCod}/${eng.std.cod} · BOD ${eng.effBod}/${eng.std.bod} · TSS ${eng.effTss}/${eng.std.tss} · NH₄ ${eng.effNh4}/${eng.std.nh4} mg/L.`
+           : `Within limits: COD ${eng.effCod}/${eng.std.cod} · BOD ${eng.effBod}/${eng.std.bod} · TSS ${eng.effTss}/${eng.std.tss} · NH₄ ${eng.effNh4}/${eng.std.nh4} mg/L.`
+      );
     }
 
-    // 5. Core-Specific Trap (SBR 2.1x Decant CT / MBR <=2mm Screen / MBBR Retention Sieve)
-    if (st.bio_mode === "SBR") {
-      add("warn", vi ? "Bẫy SBR" : "SBR Trap", vi ? "Kiểm tra đỉnh xả gạn SBR (2,1× Q_tb) xuống bể Khử trùng" : "Verify SBR 2.1× Decant Surge Into Disinfection",
-        vi ? "Lỗi thẩm tra kinh điển: KHÔNG tính bể khử trùng/ống xả theo Q_tb ngày — phải tính theo lưu lượng đỉnh xả decanter để giữ đủ CT ≥ 30 phút."
-           : "Classic peer-review catch: size downstream disinfection & piping on SBR decant peak (2.1× Q_avg), NOT daily average flow, to hold ≥30 min CT.");
-    } else if (st.bio_mode === "MBR") {
-      add("pass", vi ? "Chuẩn MBR" : "MBR Spec", vi ? "Bắt buộc lược rác tinh ≤ 2 mm & khí thổi rửa màng" : "Mandate ≤2 mm Drum Fine Screen & Scour Air",
-        vi ? "Cần ghi rõ lược rác trống ≤2 mm (chống quấn tóc), bơm hút permeate luân phiên N+1 và dự trù quỹ thay màng 5–7 năm."
-           : "Specify ≤2 mm fine screening (anti-hair braiding), N+1 permeate pumps, and 6-yr PVDF cassette replacement reserve.");
-    } else if (st.bio_mode === "MBBR") {
-      add("pass", vi ? "Chuẩn MBBR" : "MBBR Spec", vi ? `Lưới chắn giá thể SUS304 & tỷ lệ điền đầy ~30% (${Math.max(4, Math.round((eng.bioVol || 20) * 0.30))} m³)` : `SUS304 Media Retention Sieves & ~30% Fill (${Math.max(4, Math.round((eng.bioVol || 20) * 0.30))} m³)`,
-        vi ? "Đảm bảo vận tốc qua lưới chắn giá thể ≤ 15 m/h và hệ đĩa khí thô/mịn khuấy đều tránh đọng giá thể góc bể."
-           : "Keep sieve face velocity ≤15 m/h and uniform aeration distribution to prevent dead-zone carrier accumulation.");
+    if (!eqUnit) {
+      add(
+        "eq_missing", 2, "fail", vi ? "Thủy lực · EQ" : "Hydraulics · EQ",
+        vi ? "Thiếu bể Điều hòa (EQ)" : "Missing Equalization Tank (EQ)",
+        vi ? "Không có bể điều hòa sẽ gây sốc lưu lượng đỉnh K_h và sốc tải COD/NH₄ thẳng vào cụm sinh học."
+           : "Without EQ buffering, peak surges and load swings destabilize biological reactors.",
+        "add_eq", vi ? "⚡ Bật bể Điều hòa (EQ)" : "⚡ Enable Equalization Tank"
+      );
+    } else if (eqUnit.hrt < 6) {
+      add(
+        "eq_hrt_tight", 2, "warn", vi ? "Thủy lực · EQ" : "Hydraulics · EQ",
+        vi ? `HRT Điều hòa thấp (${eqUnit.hrt}h < 6h)` : `Tight EQ HRT (${eqUnit.hrt}h < 6h)`,
+        vi ? "Thiết kế mới nên đạt 8–12h; dưới 6h chỉ dùng ở mặt bằng cải tạo hẹp và bắt buộc bơm biến tần VFD."
+           : "Greenfield plants target 8–12h HRT; <6h requires VFD feed pumps and surge overflow protection."
+      );
+    } else {
+      add(
+        "eq_ok", 2, "pass", vi ? "Thủy lực · EQ" : "Hydraulics · EQ",
+        vi ? `Bể Điều hòa đạt chuẩn (HRT ${eqUnit.hrt}h)` : `Equalization Buffering OK (HRT ${eqUnit.hrt}h)`,
+        vi ? `Thể tích ${eqUnit.vol} m³ (${eqUnit.dims.dimStr}), lưu lượng đỉnh ${eng.QpeakH} m³/h — điều hòa tốt cho sinh học.`
+           : `Volume ${eqUnit.vol} m³ (${eqUnit.dims.dimStr}) cleanly attenuates ${eng.QpeakH} m³/h peak surges.`
+      );
     }
 
-    // 6. Disinfection, Underground Buoyancy & Odor Control
+    if ((st.bio_mode === "MBR" || st.bio_mode === "SBR") && st.stages.includes("clar")) {
+      add(
+        "redundant_clar", 2, "warn", vi ? "Tối ưu CAPEX" : "CAPEX Trap",
+        vi ? `Thừa bể Lắng thứ cấp khi dùng ${st.bio_mode}` : `Redundant Secondary Clarifier with ${st.bio_mode}`,
+        vi ? `${st.bio_mode} đã tách bùn nội tại (màng lọc 0,04µm hoặc pha lắng gạn) — bỏ bể Lắng II sẽ giảm mạnh diện tích & CAPEX.`
+           : `${st.bio_mode} already performs internal solid-liquid separation — removing Clarifier cuts footprint & CAPEX.`,
+        "drop_clar", vi ? "⚡ Bỏ bể Lắng II thừa" : "⚡ Remove Redundant Clarifier"
+      );
+    }
+
     if (!disinfUnit) {
-      add("warn", vi ? "Khử trùng" : "Disinfection", vi ? "Chưa bật bể Khử trùng / Lọc hậu xử lý" : "Disinfection Stage Not Active",
-        vi ? "Bổ sung bể khử trùng (CT ≥ 30 phút bằng Ca(OCl)₂/NaOCl hoặc UV) để kiểm soát Coliform đạt quy chuẩn."
-           : "Add baffled chlorine contact (≥30 min CT) or UV disinfection to guarantee pathogen/coliform compliance.");
-    } else if (st.underground) {
-      add("pass", vi ? "Bể ngầm" : "Underground", vi ? "Yêu cầu chống đẩy nổi SF ≥ 1,20 & Tháp khử mùi 2 bậc" : "Underground Buoyancy SF ≥ 1.20 & 2-Stage Odor Control",
-        vi ? "Kiểm tra hệ số chống đẩy nổi khi hút cạn bể, kiểm tra lún móng và bố trí tháp khử mùi (sinh học xơ dừa + NaOH) + thông gió cưỡng bức."
-           : "Verify empty-tank uplift SF ≥ 1.20, settlement calc, forced ventilation, and bio/alkali odor scrubbing for enclosed basements.");
+      add(
+        "disinf_missing", 2, "warn", vi ? "Khử trùng" : "Disinfection",
+        vi ? "Chưa bật bể Khử trùng đầu ra (Cl₂ / UV)" : "Disinfection Stage Not Active",
+        vi ? "Bổ sung bể khử trùng (CT ≥ 30 phút bằng NaOCl hoặc UV) để đảm bảo Coliform đạt quy chuẩn."
+           : "Add baffled chlorine contact (≥30 min CT) or UV disinfection to ensure pathogen compliance.",
+        "add_disinf", vi ? "⚡ Thêm bể Khử trùng" : "⚡ Add Disinfection"
+      );
+    }
+
+    if (st.bio_mode === "SBR") {
+      add(
+        "core_sbr", 2, "warn", vi ? "Bẫy SBR" : "SBR Trap",
+        vi ? "Kiểm tra đỉnh xả gạn SBR (2,1× Q_tb) xuống Khử trùng" : "Verify SBR 2.1× Decant Surge Into Disinfection",
+        vi ? "Lỗi thẩm tra kinh điển: KHÔNG tính bể khử trùng/ống xả theo Q_tb ngày — phải tính theo đỉnh xả decanter để giữ đủ CT ≥ 30 phút."
+           : "Classic peer-review catch: size downstream disinfection & piping on SBR decant peak (2.1× Q_avg), not Q_avg."
+      );
+    } else if (st.bio_mode === "MBR") {
+      add(
+        "core_mbr", 2, "pass", vi ? "Chuẩn MBR" : "MBR Spec",
+        vi ? "Bắt buộc lược rác tinh ≤ 2 mm & khí sục rửa màng" : "Mandate ≤2 mm Drum Screen & Scour Air",
+        vi ? "Ghi rõ lược rác trống ≤2 mm (chống quấn tóc), bơm hút permeate N+1 và dự trù quỹ thay màng 5–7 năm."
+           : "Specify ≤2 mm fine screening, N+1 permeate pumps, and 6-yr PVDF cassette replacement reserve."
+      );
+    } else if (st.bio_mode === "MBBR") {
+      add(
+        "core_mbbr", 2, "pass", vi ? "Chuẩn MBBR" : "MBBR Spec",
+        vi ? `Lưới chắn giá thể SUS304 & điền đầy ~30% (${Math.max(4, Math.round((eng.bioVol || 20) * 0.30))} m³)` : `SUS304 Retention Sieves & ~30% Fill (${Math.max(4, Math.round((eng.bioVol || 20) * 0.30))} m³)`,
+        vi ? "Giữ vận tốc qua lưới chắn giá thể ≤ 15 m/h và phân bố đĩa khí đều tránh đọng giá thể góc bể."
+           : "Keep sieve face velocity ≤15 m/h and uniform aeration distribution to prevent dead zones."
+      );
+    }
+
+    // ── STEP 3 CHECKS: 3D Geometry, Site Footprint & Structural Safety ──
+    if (site.landEnabled && !site.fits) {
+      add(
+        "site_overflow", 3, "fail", vi ? "Mặt bằng 3D" : "3D Site Fit",
+        vi ? `Khối bể (${site.plantL}×${site.plantB}m) VƯỢT khu đất (${site.landL}×${site.landB}m) +${site.overMax}m!`
+           : `Plant (${site.plantL}×${site.plantB}m) EXCEEDS Site (${site.landL}×${site.landB}m) by +${site.overMax}m!`,
+        vi ? "Cần tăng chiều sâu bể H (4,5→6,0m), chuyển lõi công nghệ gọn hơn (MBR) hoặc mở rộng quỹ đất trước khi xuất bản vẽ."
+           : "Increase tank depth H (4.5→6.0m), switch to compact MBR, or expand site boundaries before drawing export.",
+        "auto_fit_site", vi ? "⚡ Tự khớp khu đất (H / MBR)" : "⚡ Auto-Fit Plant to Site"
+      );
+    } else if (site.landEnabled && site.fits && site.sparePct < 10) {
+      add(
+        "site_tight", 3, "warn", vi ? "Mặt bằng 3D" : "3D Site Fit",
+        vi ? `Mặt bằng sát ranh đất (${site.plantL}×${site.plantB}m / ${site.landL}×${site.landB}m · dư ${Math.max(0, site.sparePct)}%)`
+           : `Tight Site Clearance (${site.plantL}×${site.plantB}m in ${site.landL}×${site.landB}m · ${Math.max(0, site.sparePct)}% free)`,
+        vi ? "Khoảng hở <10% rất chật cho hành lang thi công, nhà điều hành, tháp khử mùi và tuyến ống ngoài nhà — cân nhắc tăng H thêm 0,5m."
+           : "Less than 10% spare lot area leaves tight clearance for odor control, blower house, and trenching — consider +0.5m depth."
+      );
+    } else if (!site.landEnabled && eng.totalArea > 650 && st.bio_mode === "CAS") {
+      add(
+        "site_cas_large", 3, "warn", vi ? "Mặt bằng 3D" : "3D Site Fit",
+        vi ? `Mặt bằng CAS lớn (${eng.totalArea} m² · ${site.plantL}×${site.plantB}m)` : `Large CAS Footprint (${eng.totalArea} m² · ${site.plantL}×${site.plantB}m)`,
+        vi ? "Nếu dự án hạn chế quỹ đất, hãy bật kiểm tra ranh đất ở Bước 3 hoặc so sánh MBBR/MBR để giảm 35–50% diện tích."
+           : "If site area is constrained, enable Site Boundary check in Step 3 or compare MBBR/MBR for 35–50% savings.",
+        "upgrade_mbr", vi ? "⚡ Thử chuyển MBR giảm diện tích" : "⚡ Try Compact MBR"
+      );
+    } else {
+      add(
+        "site_ok", 3, "pass", vi ? "Mặt bằng 3D" : "3D Site Fit",
+        site.landEnabled
+          ? (vi ? `Khớp khu đất ${site.landL}×${site.landB}m (Trạm ${site.plantL}×${site.plantB}×${site.plantH}m · dư ${Math.max(0, site.sparePct)}%)`
+                : `Fits ${site.landL}×${site.landB}m Site (Plant ${site.plantL}×${site.plantB}×${site.plantH}m · ${Math.max(0, site.sparePct)}% free)`)
+          : (vi ? `Kích thước khối bể ${site.plantL}×${site.plantB}×${site.plantH}m (${eng.totalArea} m²)`
+                : `Monolith Envelope ${site.plantL}×${site.plantB}×${site.plantH}m (${eng.totalArea} m²)`),
+        vi ? "Có thể bật kiểm tra ranh đất thực tế và điều chỉnh chiều sâu H ngay tại Bước 3."
+           : "Use Step 3 site boundary & depth H controls to verify exact plot setbacks."
+      );
+    }
+
+    if (site.plantH >= 6.0) {
+      add(
+        "depth_structural", 3, "warn", vi ? "Kết cấu · Sâu H" : "Civil · Depth H",
+        vi ? `Chiều sâu bể lớn (H = ${site.plantH}m ≥ 6,0m) — lưu ý kết cấu & máy thổi khí`
+           : `Deep Tank (H = ${site.plantH}m ≥ 6.0m) — Verify Shoring & Blower Head`,
+        vi ? "Bể sâu ≥6m tăng mô-men uốn thành BTCT (dày ≥300mm), cần cừ Larsen chống sạt hố móng và chọn máy thổi khí cột áp ≥6,5 mH₂O."
+           : "Depth ≥6m increases RC wall moment (≥300mm wall), excavation shoring cost, and requires ≥6.5 mH₂O blower pressure.",
+        "reset_depth", vi ? "↺ Về chiều sâu H tiêu chuẩn" : "↺ Reset Standard Depth H"
+      );
+    }
+
+    if (st.underground) {
+      add(
+        "underground_buoyancy", 3, "pass", vi ? "Kết cấu ngầm" : "Underground",
+        vi ? "Bể ngầm nguyên khối: kiểm tra chống đẩy nổi SF ≥ 1,20 & Tháp khử mùi"
+           : "Underground Monolith: Verify Buoyancy SF ≥ 1.20 & 2-Stage Odor Control",
+        vi ? "Kiểm tra hệ số chống đẩy nổi khi hút cạn toàn bộ bể, kiểm tra lún móng và bố trí thông gió cưỡng bức + tháp khử mùi."
+           : "Verify empty-tank uplift SF ≥ 1.20 (ACI 350), settlement calc, forced ventilation, and odor scrubbing."
+      );
     }
 
     const fails = items.filter((i) => i.status === "fail").length;
     const warns = items.filter((i) => i.status === "warn").length;
-    const score = Math.max(25, Math.min(100, 100 - fails * 22 - warns * 7));
+    const score = Math.max(20, Math.min(100, 100 - fails * 20 - warns * 6));
     const grade = score >= 85 && fails === 0
       ? (vi ? "SẴN SÀNG LẬP HỒ SƠ THẨM TRA" : "READY FOR PEER REVIEW")
       : fails > 0
       ? (vi ? `CẦN XỬ LÝ ${fails} LỖI NGHIÊM TRỌNG` : `FIX ${fails} CRITICAL DEFECT(S)`)
       : (vi ? `ỔN — LƯU Ý ${warns} ĐIỂM THẨM TRA` : `SOLID — REVIEW ${warns} FIELD NOTES`);
+
+    const stepStatus = {};
+    [1, 2, 3].forEach((n) => {
+      const sub = items.filter((i) => i.step === n);
+      const sf = sub.filter((i) => i.status === "fail").length;
+      const sw = sub.filter((i) => i.status === "warn").length;
+      stepStatus[n] = { status: sf > 0 ? "fail" : sw > 0 ? "warn" : "pass", fails: sf, warns: sw, items: sub };
+    });
+    stepStatus[4] = { status: fails > 0 ? "fail" : warns > 1 ? "warn" : "pass", fails, warns, items };
+    stepStatus[5] = { status: fails > 0 ? "fail" : warns > 2 ? "warn" : "pass", fails, warns, items: items.filter((i) => i.status !== "pass") };
 
     const fieldChecklist = vi
       ? [
@@ -2309,7 +3012,102 @@
           "For large/industrial plants: provision continuous effluent monitoring (pH, TSS, COD, NH₄⁺, Flow) & emergency retention basin.",
         ];
 
-    return { items, score, fails, warns, grade, fieldChecklist };
+    return { items, score, fails, warns, grade, fieldChecklist, stepStatus, site };
+  }
+
+  function addStageOrdered(sid) {
+    if (!state.stages.includes(sid)) {
+      const next = new Set([...state.stages, sid]);
+      state.stages = STAGE_DEFS.map((d) => d.id).filter((id) => next.has(id));
+    }
+  }
+
+  function applyAuditAutoFix(fixId) {
+    if (!fixId) return;
+    if (fixId === "add_neut") { addStageOrdered("neut"); clearActivePreset(); syncUI(); return; }
+    if (fixId === "add_daf") { addStageOrdered("daf"); clearActivePreset(); syncUI(); return; }
+    if (fixId === "add_coag") { addStageOrdered("coag"); clearActivePreset(); syncUI(); return; }
+    if (fixId === "add_uasb") { addStageOrdered("uasb"); clearActivePreset(); syncUI(); return; }
+    if (fixId === "add_aop") { addStageOrdered("aop"); clearActivePreset(); syncUI(); return; }
+    if (fixId === "add_anoxic") { addStageOrdered("anoxic"); clearActivePreset(); syncUI(); return; }
+    if (fixId === "add_eq") { addStageOrdered("eq"); clearActivePreset(); syncUI(); return; }
+    if (fixId === "add_disinf") { addStageOrdered("disinf"); clearActivePreset(); syncUI(); return; }
+    if (fixId === "add_reuse") { addStageOrdered("reuse"); clearActivePreset(); syncUI(); return; }
+    if (fixId === "drop_clar") {
+      state.stages = state.stages.filter((s) => s !== "clar");
+      clearActivePreset(); syncUI(); return;
+    }
+    if (fixId === "upgrade_mbr") {
+      state.bio_mode = "MBR";
+      state.stages = state.stages.filter((s) => s !== "clar");
+      clearActivePreset(); syncUI(); return;
+    }
+    if (fixId === "reset_depth") {
+      wizSiteMirror.customDepthH = null;
+      if (window.__wtStudioBridge && typeof window.__wtStudioBridge.resetDepthH === "function") {
+        window.__wtStudioBridge.resetDepthH();
+      }
+      syncUI();
+      return;
+    }
+    if (fixId === "auto_fit_site") {
+      if (window.__wtStudioBridge && typeof window.__wtStudioBridge.autoFit === "function") {
+        window.__wtStudioBridge.autoFit();
+        setTimeout(() => syncUI(), 140);
+      } else {
+        // Fallback when 3D isn't mounted yet: raise depth H, and switch to MBR if still tight
+        const eng0 = window.__LAST_ENG__ || computeEngineering();
+        const tryFit = (bio) => {
+          if (bio) {
+            state.bio_mode = bio;
+            if (bio === "MBR") state.stages = state.stages.filter((s) => s !== "clar");
+          }
+          const e = computeEngineering();
+          for (let h = 4.5; h <= 6.51; h += 0.5) {
+            wizSiteMirror.customDepthH = Number(h.toFixed(1));
+            const s = getBuilderSiteState(e);
+            if (s.fits) return true;
+          }
+          return false;
+        };
+        if (!tryFit(null)) tryFit("MBR");
+        clearActivePreset();
+        syncUI();
+      }
+      return;
+    }
+    if (fixId === "fix_effluent") {
+      // Iteratively add the most targeted missing process stages until effluent passes limits
+      for (let step = 0; step < 4; step++) {
+        const e = computeEngineering();
+        const effPh = state.stages.includes("neut") ? 7.0 : Number((state.ph_in ?? 7.2).toFixed(1));
+        if (effPh < 6.0 || effPh > 9.0) { addStageOrdered("neut"); continue; }
+        if (state.fog_mgl > 35 && !state.stages.includes("daf")) { addStageOrdered("daf"); continue; }
+        if (!e.comp.nh4Ok && !state.stages.includes("anoxic")) { addStageOrdered("anoxic"); continue; }
+        if ((!e.comp.codOk || !e.comp.bodOk) && state.cod_mgl >= 1800 && !state.stages.includes("uasb")) { addStageOrdered("uasb"); continue; }
+        if ((!e.comp.codOk || !e.comp.bodOk || e.effColor > (state.standard === "reuse_a" ? 20 : 50)) && !state.stages.includes("coag")) { addStageOrdered("coag"); continue; }
+        if ((!e.comp.codOk || e.effColor > (state.standard === "reuse_a" ? 20 : 50)) && !state.stages.includes("aop")) { addStageOrdered("aop"); continue; }
+        if ((!e.comp.tssOk || !e.comp.bodOk || !e.comp.nh4Ok || !e.comp.codOk) && state.bio_mode !== "MBR") {
+          state.bio_mode = "MBR";
+          state.stages = state.stages.filter((s) => s !== "clar");
+          continue;
+        }
+        if (state.standard === "reuse_a" && !state.stages.includes("reuse")) { addStageOrdered("reuse"); continue; }
+        break;
+      }
+      clearActivePreset();
+      syncUI();
+      return;
+    }
+    if (fixId === "fix_all") {
+      const eng = window.__LAST_ENG__ || computeEngineering();
+      const aud = computePreReviewAudit(eng, state, isVi());
+      const fixOrder = ["add_neut", "add_eq", "add_daf", "add_uasb", "add_coag", "add_anoxic", "drop_clar", "add_disinf", "fix_effluent", "auto_fit_site"];
+      const needed = new Set(aud.items.filter((i) => i.status !== "pass" && i.fixId).map((i) => i.fixId));
+      fixOrder.forEach((fid) => {
+        if (needed.has(fid)) applyAuditAutoFix(fid);
+      });
+    }
   }
 
   function openVipPromptForCsv() {
@@ -3099,6 +3897,7 @@
       .join("");
 
     renderWorkbenchDeck(eng);
+    renderWizardAssistant(eng);
 
     const compactSpec = {
       name: state.name,
@@ -3769,37 +4568,546 @@
     syncUI();
   });
 
-  // Mobile progressive disclosure toggles (collapsed by default on <= 920px; desktop unaffected)
+  // ── 5-Step Design Wizard, Live Peer-Review Assistant & Responsive Stage Controls ──
   const controlsEl = document.getElementById("controls");
-  document.querySelectorAll("#mobQuickBar [data-mob-panel]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const panel = btn.getAttribute("data-mob-panel");
-      const opening = !btn.classList.contains("active");
-      btn.classList.toggle("active", opening);
-      if (panel === "deck" && wbDeck) {
-        wbDeck.classList.toggle("mob-hidden", !opening);
-        if (opening) wbDeck.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      } else if (panel === "kpi") {
-        stageHud.classList.toggle("mob-hidden", !opening);
-        alertsBar.classList.toggle("mob-hidden", !opening);
-        if (opening) stageHud.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      } else if (panel === "controls" && controlsEl) {
-        controlsEl.classList.toggle("mob-hidden", !opening);
-        if (opening) controlsEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      }
-      requestAnimationFrame(() => resizeCanvas());
-    });
-  });
 
-  document.querySelectorAll(".mob-acc-btn[data-acc-target]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const target = document.getElementById(btn.getAttribute("data-acc-target"));
-      if (!target) return;
-      const open = target.classList.contains("mob-collapsed");
-      target.classList.toggle("mob-collapsed", !open);
-      btn.classList.toggle("open", open);
+  function setWizardStep(stepNum, scrollIntoView) {
+    activeWizStep = Math.max(1, Math.min(5, Number(stepNum) || 1));
+    document.querySelectorAll("#wtWizSteps [data-wiz-tab]").forEach((btn) => {
+      const on = Number(btn.getAttribute("data-wiz-tab")) === activeWizStep;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
     });
-  });
+    document.querySelectorAll("#wtWizBody .wt-wiz-panel").forEach((pan) => {
+      pan.classList.toggle("active", Number(pan.getAttribute("data-wiz-step")) === activeWizStep);
+    });
+    const prevBtn = document.getElementById("btnWizPrev");
+    const nextBtn = document.getElementById("btnWizNext");
+    if (prevBtn) prevBtn.disabled = activeWizStep <= 1;
+    if (nextBtn) nextBtn.disabled = activeWizStep >= 5;
+    if (window.__LAST_ENG__) renderWizardAssistant(window.__LAST_ENG__);
+    if (scrollIntoView && controlsEl) {
+      if (window.innerWidth < 1160) {
+        controlsEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        const wb = document.getElementById("wtWizBody");
+        if (wb) wb.scrollTop = 0;
+      }
+    }
+  }
+
+  function renderStepAssistHtml(stepNum, meta, vi) {
+    if (!meta) return "";
+    const issues = meta.items.filter((i) => i.status !== "pass");
+    const status = meta.status;
+    if (stepNum === 5) {
+      if (meta.fails > 0) {
+        return `
+          <div class="wt-assist-card fail">
+            <div class="wt-assist-head">
+              <span>🔴 ${vi ? `Còn ${meta.fails} lỗi thẩm tra chưa khắc phục` : `${meta.fails} Unresolved Critical Defect(s)`}</span>
+              <button type="button" class="wt-fix-btn urgent" data-goto-step="4">${vi ? "🛡️ Xem Bước 4" : "🛡️ Review Step 4"}</button>
+            </div>
+            <div style="font-size:11px;color:var(--muted);line-height:1.4;">
+              ${vi ? "Bạn vẫn có thể xuất bản nháp, nhưng nên quay lại Bước 4 để tự khắc phục lỗi trước khi gửi hồ sơ thẩm tra."
+                   : "Draft export is available, but resolving critical items in Step 4 is recommended before formal submission."}
+            </div>
+          </div>
+        `;
+      }
+      return `
+        <div class="wt-assist-card pass">
+          <div class="wt-assist-head">
+            <span>✅ ${vi ? "Hồ sơ đã đạt điều kiện xuất bản vẽ & dự toán" : "Design Passed Pre-Review — Ready to Export"}</span>
+          </div>
+          <div style="font-size:11px;color:var(--muted);line-height:1.38;">
+            ${vi ? "Không còn lỗi nghiêm trọng. Điền khung tên đơn vị tư vấn (nếu cần) rồi xuất 8 bản vẽ PDF, AutoCAD .DXF hoặc Dự toán BOQ."
+                 : "Zero critical blockers. Optional: customize consultant title block below, then export 8-sheet CAD PDF, .DXF, or BOQ."}
+          </div>
+        </div>
+      `;
+    }
+    if (!issues.length) {
+      const okLine = meta.items[0] ? meta.items[0].title : (vi ? `Bước ${stepNum} đạt chuẩn kỹ thuật` : `Step ${stepNum} meets engineering checks`);
+      return `
+        <div class="wt-assist-card pass">
+          <div class="wt-assist-head">
+            <span>✅ ${vi ? `Trợ lý Bước ${stepNum}: Đạt chuẩn` : `Step ${stepNum} Assistant: All Clear`}</span>
+          </div>
+          <div style="font-size:11px;color:var(--muted);line-height:1.38;">${escHtml(okLine)}</div>
+        </div>
+      `;
+    }
+    return `
+      <div class="wt-assist-card ${status}">
+        <div class="wt-assist-head">
+          <span>${status === "fail" ? "🔴" : "⚠️"} ${vi ? `Trợ lý nhắc nhở Bước ${stepNum} (${issues.length} điểm)` : `Step ${stepNum} Assistant (${issues.length} notice${issues.length > 1 ? "s" : ""})`}</span>
+        </div>
+        ${issues.map((it) => `
+          <div class="wt-assist-item">
+            <div class="wt-assist-item-top">
+              <span class="audit-tag ${it.status}">${it.status === "fail" ? (vi ? "LỖI" : "FAIL") : (vi ? "LƯU Ý" : "WARN")}</span>
+              <div>
+                <b>${escHtml(it.title)}</b>
+                <div style="color:var(--muted);font-size:10.5px;margin-top:1px;">${escHtml(it.detail)}</div>
+              </div>
+            </div>
+            ${it.fixId ? `<div class="wt-assist-fix-row"><button type="button" class="wt-fix-btn ${it.status === "fail" ? "urgent" : ""}" data-autofix="${escHtml(it.fixId)}">${escHtml(it.fixLabel)}</button></div>` : ""}
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function askAiProjectPeerReview() {
+    const eng = window.__LAST_ENG__ || computeEngineering();
+    const vi = isVi();
+    const aud = computePreReviewAudit(eng, state, vi);
+    const opex = computeOpexBreakdown(eng, state);
+    const issuesText = aud.items
+      .filter((i) => i.status !== "pass")
+      .map((i) => `- [${i.status.toUpperCase()}] ${i.title}: ${i.detail}`)
+      .join("\n") || (vi ? "- Không có lỗi nghiêm trọng tự động." : "- No critical automated flags.");
+    const prompt = vi
+      ? `Hãy đóng vai Kỹ sư Chủ trì Thẩm tra XLNT, đánh giá tổng thể dự án sau:\n` +
+        `• Trạm: ${state.name} | Q = ${state.flow_m3d} m³/d (K_h=${state.peak_factor}) | ${state.underground ? "Bể ngầm nguyên khối" : "Bể nổi"} | Lõi ${state.bio_mode}\n` +
+        `• Đầu vào: COD=${state.cod_mgl}, BOD5=${state.bod_mgl}, TSS=${state.tss_mgl}, NH4=${state.nh4_mgl}, Alk=${state.alk_mgl}, pH=${state.ph_in}, FOG=${state.fog_mgl} mg/L\n` +
+        `• Đầu ra dự kiến vs ${eng.std.label}: COD=${eng.effCod}/${eng.std.cod}, BOD=${eng.effBod}/${eng.std.bod}, TSS=${eng.effTss}/${eng.std.tss}, NH4=${eng.effNh4}/${eng.std.nh4}\n` +
+        `• Mặt bằng 3D: Khối bể ${aud.site.plantL}×${aud.site.plantB}×H${aud.site.plantH}m (${eng.totalArea} m², ${eng.totalVol} m³)${aud.site.landEnabled ? ` trên khu đất ${aud.site.landL}×${aud.site.landB}m (${aud.site.fits ? "Vừa đất" : "Vượt +" + aud.site.overMax + "m"})` : ""} | OPEX ~${opex.totalVndM3.toLocaleString()} đ/m³\n` +
+        `• Điểm tự thẩm tra: ${aud.score}/100. Các điểm cần lưu ý:\n${issuesText}\n` +
+        `Vui lòng nhận xét ngắn gọn 4 ý: (1) Rủi ro lớn nhất nếu thi công theo phương án này, (2) Ưu tiên chỉnh sửa công nghệ/mặt bằng, (3) Bẫy vận hành/điện/hóa chất dễ sót, (4) Gợi ý tối ưu CAPEX/OPEX.`
+      : `Act as a Principal Wastewater Peer-Review Engineer and audit this full project design:\n` +
+        `• Plant: ${state.name} | Q = ${state.flow_m3d} m³/d (K_h=${state.peak_factor}) | ${state.underground ? "Underground Monolith" : "Above Ground"} | Core ${state.bio_mode}\n` +
+        `• Influent: COD=${state.cod_mgl}, BOD5=${state.bod_mgl}, TSS=${state.tss_mgl}, NH4=${state.nh4_mgl}, Alk=${state.alk_mgl}, pH=${state.ph_in}, FOG=${state.fog_mgl} mg/L\n` +
+        `• Effluent vs ${eng.std.label}: COD=${eng.effCod}/${eng.std.cod}, BOD=${eng.effBod}/${eng.std.bod}, TSS=${eng.effTss}/${eng.std.tss}, NH4=${eng.effNh4}/${eng.std.nh4}\n` +
+        `• 3D Envelope: ${aud.site.plantL}×${aud.site.plantB}×H${aud.site.plantH}m (${eng.totalArea} m², ${eng.totalVol} m³)${aud.site.landEnabled ? ` on ${aud.site.landL}×${aud.site.landB}m site (${aud.site.fits ? "Fits" : "Exceeds +" + aud.site.overMax + "m"})` : ""} | Est. OPEX $${opex.totalUsdM3}/m³\n` +
+        `• Readiness Score: ${aud.score}/100. Active flags:\n${issuesText}\n` +
+        `Give a concise 4-point review: (1) Biggest design risk, (2) Priority process/layout fixes, (3) Hidden O&M/hydraulic/chemical traps, (4) CAPEX/OPEX optimization.`;
+
+    try {
+      if (window.WaterTechChat && typeof window.WaterTechChat.ask === "function") {
+        window.WaterTechChat.ask(prompt);
+        return;
+      }
+      if (window.parent && window.parent !== window && window.parent.WaterTechChat && typeof window.parent.WaterTechChat.ask === "function") {
+        window.parent.WaterTechChat.ask(prompt);
+        return;
+      }
+    } catch (_) {}
+    try {
+      window.parent.postMessage({ type: "wt:open_ai_chat", prompt }, "*");
+    } catch (_) {}
+  }
+
+  function renderWizardAssistant(eng) {
+    const vi = isVi();
+    const aud = computePreReviewAudit(eng, state, vi);
+    const opex = computeOpexBreakdown(eng, state);
+    const site = aud.site;
+
+    // 1. Update localized stepper labels, headers, and mode toggle
+    const stepLabels = vi
+      ? { 1: "Đầu vào", 2: "Công nghệ", 3: "3D & Đất", 4: "Thẩm tra", 5: "Xuất HS" }
+      : { 1: "Influent", 2: "Process", 3: "3D & Site", 4: "Audit", 5: "Export" };
+    const stepHeaders = vi
+      ? {
+          1: "1. Đầu vào & Quy chuẩn xả thải",
+          2: "2. Dây chuyền Công nghệ & Sinh học",
+          3: "3. Mặt bằng 3D, Khu đất & Sâu bể",
+          4: "4. Trợ lý Thẩm tra Chi tiết & Tổng Dự án",
+          5: "5. Xuất Bản vẽ CAD, Dự toán & Lưu Dự án",
+        }
+      : {
+          1: "1. Influent & Discharge Standard",
+          2: "2. Process Train & Biology",
+          3: "3. 3D Geometry & Site Fit",
+          4: "4. Detailed & Project Peer Review",
+          5: "5. Drawings, BOQ & Project Vault",
+        };
+    [1, 2, 3, 4, 5].forEach((n) => {
+      const lbl = document.querySelector(`[data-wiz-lbl="${n}"]`);
+      if (lbl) lbl.textContent = stepLabels[n];
+      const hdr = document.getElementById(`wizHdr${n}`);
+      if (hdr) hdr.textContent = stepHeaders[n];
+      const dot = document.getElementById(`wizDot${n}`);
+      const stMeta = aud.stepStatus[n];
+      if (dot && stMeta) dot.className = `wt-wiz-dot ${stMeta.status}`;
+      const pill = document.getElementById(`wizPill${n}`);
+      if (pill && stMeta) {
+        pill.className = `wt-wiz-step-pill ${stMeta.status}`;
+        if (n === 4) {
+          pill.textContent = `${aud.score}/100`;
+        } else if (stMeta.fails > 0) {
+          pill.textContent = vi ? `🔴 ${stMeta.fails} lỗi` : `🔴 ${stMeta.fails} fail`;
+        } else if (stMeta.warns > 0) {
+          pill.textContent = vi ? `⚠️ ${stMeta.warns} lưu ý` : `⚠️ ${stMeta.warns} warn`;
+        } else {
+          pill.textContent = vi ? "✓ Đạt" : "✓ Pass";
+        }
+      }
+    });
+
+    const modeBtn = document.getElementById("btnWizModeToggle");
+    if (modeBtn) {
+      modeBtn.textContent = wizShowAll ? (vi ? "🧭 5 Bước" : "🧭 Wizard") : (vi ? "📋 Toàn bộ" : "📋 All");
+      modeBtn.classList.toggle("all-mode", wizShowAll);
+    }
+    const prevBtn = document.getElementById("btnWizPrev");
+    const nextBtn = document.getElementById("btnWizNext");
+    if (prevBtn) prevBtn.textContent = vi ? "← Bước trước" : "← Back";
+    if (nextBtn) nextBtn.textContent = activeWizStep >= 5 ? (vi ? "✓ Hoàn tất" : "✓ Done") : (vi ? "Bước tiếp →" : "Next →");
+    const footMid = document.getElementById("wtWizFootStatus");
+    if (footMid) {
+      const scCls = aud.fails > 0 ? "bad" : aud.warns > 1 ? "warn" : "good";
+      footMid.classList.remove("good", "warn", "bad");
+      footMid.classList.add(scCls);
+      footMid.textContent = vi
+        ? `Bước ${activeWizStep}/5 · 🛡️ ${aud.score}/100${aud.fails ? ` (${aud.fails} lỗi)` : ""}`
+        : `Step ${activeWizStep}/5 · 🛡️ ${aud.score}/100${aud.fails ? ` (${aud.fails} fail)` : ""}`;
+    }
+
+    // Update mobile quick bar Audit & Expand buttons
+    const mobAuditBtn = document.getElementById("mobTogAudit");
+    if (mobAuditBtn) {
+      mobAuditBtn.classList.remove("audit-bad", "audit-warn", "audit-good");
+      mobAuditBtn.classList.add(aud.fails > 0 ? "audit-bad" : aud.warns > 1 ? "audit-warn" : "audit-good");
+      mobAuditBtn.textContent = vi
+        ? `🛡️ Thẩm tra ${aud.score}/100${aud.fails ? ` · ${aud.fails} lỗi` : ""}`
+        : `🛡️ Audit ${aud.score}/100${aud.fails ? ` · ${aud.fails} fail` : ""}`;
+    }
+    const expOn = document.body.classList.contains("wt-stage-expanded");
+    const mobExpBtn = document.getElementById("mobTogExpand");
+    if (mobExpBtn) {
+      mobExpBtn.classList.toggle("active", expOn);
+      mobExpBtn.textContent = expOn ? (vi ? "🗗 Thu gọn 3D" : "🗗 Collapse 3D") : (vi ? "⛶ Mở rộng 3D" : "⛶ Expand 3D");
+    }
+    const topExpBtn = document.getElementById("btnExpandStage");
+    if (topExpBtn) {
+      topExpBtn.classList.toggle("active", expOn);
+      topExpBtn.textContent = expOn ? (vi ? "🗗 Thu gọn" : "🗗 Collapse") : (vi ? "⛶ Phóng to" : "⛶ Expand");
+    }
+
+    // 2. Render inline contextual assistant banners (Steps 1, 2, 3, 5)
+    const a1 = document.getElementById("wtAssistStep1");
+    if (a1) a1.innerHTML = renderStepAssistHtml(1, aud.stepStatus[1], vi);
+    const a2 = document.getElementById("wtAssistStep2");
+    if (a2) a2.innerHTML = renderStepAssistHtml(2, aud.stepStatus[2], vi);
+    const a3 = document.getElementById("wtAssistStep3");
+    if (a3) a3.innerHTML = renderStepAssistHtml(3, aud.stepStatus[3], vi);
+    const a5 = document.getElementById("wtAssistStep5");
+    if (a5) a5.innerHTML = renderStepAssistHtml(5, aud.stepStatus[5], vi);
+
+    // 3. Populate Step 3 Site & Depth Metrics + Tank Mini Summary
+    const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    setTxt("wizMetDimLbl", vi ? "Khối bể L × B" : "Plant L × B");
+    setTxt("wizMetDim", `${site.plantL}×${site.plantB}m`);
+    setTxt("wizMetAreaLbl", vi ? "Diện tích / Thể tích" : "Area / Vol");
+    setTxt("wizMetArea", `${eng.totalArea}m² · ${eng.totalVol}m³`);
+    setTxt("wizMetFitLbl", vi ? "Ranh khu đất" : "Site Status");
+    const fitEl = document.getElementById("wizMetFit");
+    if (fitEl) {
+      if (!site.landEnabled) {
+        fitEl.className = "";
+        fitEl.textContent = vi ? `H = ${site.plantH}m` : `H = ${site.plantH}m`;
+      } else if (site.fits) {
+        fitEl.className = "ok";
+        fitEl.textContent = vi ? `✓ Vừa (dư ${Math.max(0, site.sparePct)}%)` : `✓ Fits (${Math.max(0, site.sparePct)}% free)`;
+      } else {
+        fitEl.className = "crit";
+        fitEl.textContent = vi ? `🔴 Vượt +${site.overMax}m` : `🔴 Over +${site.overMax}m`;
+      }
+    }
+    setTxt("wizDepthTitle", vi ? "↕ Chiều sâu phủ bì H" : "↕ Tank Outer Depth H");
+    setTxt("wizDepthSub", vi ? "Tăng H tự thu gọn mặt bằng giữ nguyên thể tích bể" : "Deeper H shrinks footprint at constant volume");
+    setTxt("wizHVal", `${site.plantH.toFixed(1)}m`);
+    setTxt("wizSiteChkLbl", vi ? "📐 Kiểm tra ranh khu đất (m)" : "📐 Check Site Boundary (m)");
+    setTxt("wizSiteLLbl", vi ? "Chiều dài đất L (m)" : "Site Length L (m)");
+    setTxt("wizSiteBLbl", vi ? "Chiều rộng đất B (m)" : "Site Width B (m)");
+    const chkSite = document.getElementById("wizSiteEnable");
+    if (chkSite) chkSite.checked = Boolean(site.landEnabled);
+    const inpSL = document.getElementById("wizSiteL");
+    if (inpSL && document.activeElement !== inpSL) inpSL.value = String(site.landL);
+    const inpSB = document.getElementById("wizSiteB");
+    if (inpSB && document.activeElement !== inpSB) inpSB.value = String(site.landB);
+    const afBtn = document.getElementById("wizAutoFitBtn");
+    if (afBtn) {
+      afBtn.style.display = site.landEnabled && !site.fits ? "inline-flex" : "none";
+      afBtn.textContent = vi ? "⚡ Tự khớp khu đất" : "⚡ Auto-Fit to Site";
+    }
+    setTxt("wizJump3d", vi ? "🧊 Mở 3D Cutaway" : "🧊 Open 3D Cutaway");
+    setTxt("wizJumpPlan", vi ? "🗺️ Mặt bằng 2D" : "🗺️ 2D CAD Plan");
+    setTxt("wizJumpSec", vi ? "✂️ Mặt cắt A–A" : "✂️ Section A–A");
+    setTxt("wizJumpTanks", vi ? "📐 Bảng kích thước" : "📐 Tank Schedule");
+    setTxt("wizTankMiniLbl", vi ? `Tóm tắt ${eng.unitMetrics.length} hạng mục bể chính` : `Summary of ${eng.unitMetrics.length} Process Units`);
+    const miniList = document.getElementById("wizTankMiniList");
+    if (miniList) {
+      miniList.innerHTML = eng.unitMetrics.map((u) => `
+        <div class="wb-row-kv">
+          <span><b>${escHtml(u.code)}</b> ${escHtml(u.short)} (${u.hrt}h)</span>
+          <span>${escHtml(u.dims.dimStr)} · ${u.vol}m³</span>
+        </div>
+      `).join("");
+    }
+
+    // 4. Populate Step 4 Full Project-Wide Peer-Review Scorecard & Findings
+    const scCls = aud.fails > 0 ? "bad" : aud.warns > 1 ? "warn" : "good";
+    const fixableItems = aud.items.filter((i) => i.status !== "pass" && i.fixId && !(i.fixId === "reset_depth" && site.landEnabled && site.fits));
+    const fixableCount = fixableItems.length;
+    setTxt("wizSecStdLbl", vi ? "Quy chuẩn xả thải & Bố trí bể" : "Discharge Standard & Placement");
+    setTxt("wizSecFlowLbl", vi ? "Thông số Lưu lượng & Chất lượng Đầu vào" : "Flow & Influent Quality Parameters");
+    setTxt("wizSecBioLbl", vi ? "Lõi Công nghệ Sinh học" : "Biological Core Technology");
+    setTxt("btnWizOpenCompare", vi ? "⚖️ So sánh A / B / C" : "⚖️ Compare A / B / C");
+    setTxt("wizSecStageLbl", vi ? "Bật / Tắt các Công đoạn Xử lý" : "Treatment Train Stages (Tap to Toggle)");
+    setTxt("wizSecAiSum", vi ? "🤖 AI Dựng Sơ đồ từ Mô tả (Text → JSON)" : "🤖 AI Flowsheet Builder (Describe in Text → JSON)");
+    setTxt("wizSecVaultLbl", vi ? "Kho Lưu Trữ Kịch Bản Dự Án" : "Project Scenario Vault");
+    const scoreCard = document.getElementById("wtAuditScoreCard");
+    if (scoreCard) {
+      scoreCard.innerHTML = `
+        <div class="wt-audit-hero-top">
+          <div class="wt-score-ring ${scCls}">
+            <b>${aud.score}</b>
+            <span>/100</span>
+          </div>
+          <div style="flex:1;min-width:0;">
+            <div style="font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase;">${vi ? "TRỢ LÝ THẨM TRA TỔNG DỰ ÁN" : "PROJECT-WIDE PEER REVIEW"}</div>
+            <div style="font-size:13px;font-weight:900;margin:2px 0;" class="audit-score ${scCls}">${escHtml(aud.grade)}</div>
+            <div style="font-size:11px;color:var(--muted);">
+              ${vi
+                ? `✅ ${aud.items.filter((i) => i.status === "pass").length} Đạt · ⚠️ ${aud.warns} Lưu ý · 🔴 ${aud.fails} Lỗi · OPEX ~${opex.totalVndM3.toLocaleString()} đ/m³`
+                : `✅ ${aud.items.filter((i) => i.status === "pass").length} Pass · ⚠️ ${aud.warns} Warn · 🔴 ${aud.fails} Fail · OPEX $${opex.totalUsdM3}/m³`}
+            </div>
+          </div>
+        </div>
+        <div class="wt-audit-actions">
+          ${fixableCount > 0 ? `<button type="button" class="wt-autofix-all-btn" data-autofix="fix_all">⚡ ${vi ? `Tự khắc phục nhanh ${fixableCount} hạng mục chưa đạt` : `Auto-Fix ${fixableCount} Fixable Issue(s)`}</button>` : ""}
+          <button type="button" class="wt-ai-audit-btn" id="btnAiFullAudit">🤖 ${vi ? "Nhờ AI Thẩm tra Tổng thể Dự án (4 mục)" : "Ask AI for Full 4-Point Project Audit"}</button>
+        </div>
+      `;
+    }
+
+    const fullList = document.getElementById("wtAuditFullList");
+    if (fullList) {
+      const sorted = [...aud.items].sort((a, b) => {
+        const rank = { fail: 0, warn: 1, pass: 2 };
+        return (rank[a.status] - rank[b.status]) || (a.step - b.step);
+      });
+      fullList.innerHTML = sorted.map((it) => `
+        <div class="wt-assist-item">
+          <div class="wt-assist-item-top">
+            <span class="audit-tag ${it.status}">${it.status === "pass" ? (vi ? "ĐẠT" : "PASS") : it.status === "warn" ? (vi ? "LƯU Ý" : "WARN") : (vi ? "LỖI" : "FAIL")}</span>
+            <div style="flex:1;min-width:0;">
+              <div style="display:flex;justify-content:space-between;gap:6px;align-items:baseline;">
+                <b>${escHtml(it.title)}</b>
+                <span style="font-size:9.5px;color:var(--muted);white-space:nowrap;">${vi ? `B${it.step}` : `S${it.step}`} · ${escHtml(it.cat)}</span>
+              </div>
+              <div style="color:var(--muted);font-size:10.5px;margin-top:2px;">${escHtml(it.detail)}</div>
+            </div>
+          </div>
+          ${it.status !== "pass" ? `
+            <div class="wt-assist-fix-row">
+              ${it.fixId ? `<button type="button" class="wt-fix-btn ${it.status === "fail" ? "urgent" : ""}" data-autofix="${escHtml(it.fixId)}">${escHtml(it.fixLabel)}</button>` : ""}
+              <button type="button" class="wt-fix-btn" data-goto-step="${it.step}">→ ${vi ? `Mở Bước ${it.step}` : `Go to Step ${it.step}`}</button>
+            </div>
+          ` : ""}
+        </div>
+      `).join("");
+    }
+
+    setTxt("wizFieldChecklistSum", vi ? `📋 Checklist Kinh nghiệm Thẩm tra Hiện trường (${aud.fieldChecklist.length})` : `📋 Civil, M&E & BOQ Peer-Review Checklist (${aud.fieldChecklist.length})`);
+    const chkBody = document.getElementById("wizFieldChecklistBody");
+    if (chkBody) {
+      chkBody.innerHTML = aud.fieldChecklist.map((c, idx) => `
+        <div class="audit-row" style="margin-bottom:4px;">
+          <span class="audit-tag pass">${idx + 1}</span>
+          <div style="font-size:10.5px;color:var(--fg);">${escHtml(c)}</div>
+        </div>
+      `).join("");
+    }
+
+    // Localize Step 5 DXF button (PDF & BOQ labels synced by cad_dossier_pro.js)
+    setTxt("btnExportDxfCad", vi ? "📐 Xuất AutoCAD .DXF (7 Layer)" : "📐 Export AutoCAD .DXF (7 Layers)");
+  }
+
+  function initDesignWizard() {
+    // 1. Stepper tabs
+    document.querySelectorAll("#wtWizSteps [data-wiz-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (wizShowAll && controlsEl) {
+          wizShowAll = false;
+          controlsEl.classList.remove("wt-wiz-show-all");
+        }
+        setWizardStep(Number(btn.getAttribute("data-wiz-tab")), true);
+      });
+    });
+
+    // 2. Prev / Next / Score jump / All-vs-Wizard mode
+    document.getElementById("btnWizPrev")?.addEventListener("click", () => setWizardStep(activeWizStep - 1, true));
+    document.getElementById("btnWizNext")?.addEventListener("click", () => setWizardStep(activeWizStep + 1, true));
+    document.getElementById("wtWizFootStatus")?.addEventListener("click", () => setWizardStep(4, true));
+    document.getElementById("btnWizModeToggle")?.addEventListener("click", () => {
+      wizShowAll = !wizShowAll;
+      if (controlsEl) controlsEl.classList.toggle("wt-wiz-show-all", wizShowAll);
+      if (window.__LAST_ENG__) renderWizardAssistant(window.__LAST_ENG__);
+    });
+
+    // 3. Delegated handler for Auto-Fix, Go-To-Step, and AI Full Project Audit buttons inside Wizard
+    controlsEl?.addEventListener("click", (e) => {
+      const fixBtn = e.target && e.target.closest ? e.target.closest("[data-autofix]") : null;
+      if (fixBtn) {
+        applyAuditAutoFix(fixBtn.getAttribute("data-autofix"));
+        return;
+      }
+      const goBtn = e.target && e.target.closest ? e.target.closest("[data-goto-step]") : null;
+      if (goBtn) {
+        if (wizShowAll && controlsEl) {
+          wizShowAll = false;
+          controlsEl.classList.remove("wt-wiz-show-all");
+        }
+        setWizardStep(Number(goBtn.getAttribute("data-goto-step")), true);
+        return;
+      }
+      const aiBtn = e.target && e.target.closest ? e.target.closest("#btnAiFullAudit") : null;
+      if (aiBtn) {
+        askAiProjectPeerReview();
+      }
+    });
+
+    // 4. Step 2 quick compare jump
+    document.getElementById("btnWizOpenCompare")?.addEventListener("click", () => {
+      if (wbDeck) wbDeck.classList.remove("mob-hidden");
+      const mobDeckBtn = document.getElementById("mobTogDeck");
+      if (mobDeckBtn) mobDeckBtn.classList.add("active");
+      const cmpTab = document.querySelector('#wbDeck .wb-tab[data-wbtab="compare"]');
+      if (cmpTab) cmpTab.click();
+      if (wbDeck) wbDeck.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    // 5. Step 3 2-way Site & Depth controls
+    function applySiteFromWizard() {
+      const chk = document.getElementById("wizSiteEnable");
+      const inpL = document.getElementById("wizSiteL");
+      const inpB = document.getElementById("wizSiteB");
+      const l = Math.max(5, Math.min(200, Math.round(Number(inpL && inpL.value) || 28)));
+      const b = Math.max(4, Math.min(200, Math.round(Number(inpB && inpB.value) || 16)));
+      const en = Boolean(chk && chk.checked);
+      wizSiteMirror.landL = l;
+      wizSiteMirror.landB = b;
+      wizSiteMirror.landEnabled = en;
+      if (window.__wtStudioBridge && typeof window.__wtStudioBridge.setSite === "function") {
+        window.__wtStudioBridge.setSite(l, b, en);
+      }
+      if (window.__LAST_ENG__) renderWizardAssistant(window.__LAST_ENG__);
+    }
+    document.getElementById("wizSiteEnable")?.addEventListener("change", applySiteFromWizard);
+    document.getElementById("wizSiteL")?.addEventListener("change", () => {
+      const chk = document.getElementById("wizSiteEnable");
+      if (chk && !chk.checked) chk.checked = true;
+      applySiteFromWizard();
+    });
+    document.getElementById("wizSiteB")?.addEventListener("change", () => {
+      const chk = document.getElementById("wizSiteEnable");
+      if (chk && !chk.checked) chk.checked = true;
+      applySiteFromWizard();
+    });
+    document.getElementById("wizAutoFitBtn")?.addEventListener("click", () => applyAuditAutoFix("auto_fit_site"));
+
+    function nudgeWizardDepth(delta) {
+      const eng = window.__LAST_ENG__ || computeEngineering();
+      const curH = getBuilderSiteState(eng).plantH;
+      const nextH = Math.max(3.0, Math.min(7.0, Math.round((curH + delta) * 2) / 2));
+      wizSiteMirror.customDepthH = nextH;
+      if (window.__wtStudioBridge && typeof window.__wtStudioBridge.setDepthH === "function") {
+        window.__wtStudioBridge.setDepthH(nextH, false);
+      }
+      if (window.__LAST_ENG__) renderWizardAssistant(window.__LAST_ENG__);
+    }
+    document.getElementById("wizHDec")?.addEventListener("click", () => nudgeWizardDepth(-0.5));
+    document.getElementById("wizHInc")?.addEventListener("click", () => nudgeWizardDepth(0.5));
+
+    // Step 3 Quick View Jumps
+    const clickChart = (mode) => {
+      const btn = document.querySelector(`#canvasTools .cv-pill-btn[data-chart="${mode}"]`);
+      if (btn) btn.click();
+      document.getElementById("stageBox")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    document.getElementById("wizJump3d")?.addEventListener("click", () => clickChart("cutaway_3d"));
+    document.getElementById("wizJumpPlan")?.addEventListener("click", () => clickChart("cad_plan"));
+    document.getElementById("wizJumpSec")?.addEventListener("click", () => clickChart("cad_section"));
+    document.getElementById("wizJumpTanks")?.addEventListener("click", () => {
+      if (wbDeck) wbDeck.classList.remove("mob-hidden");
+      const mobDeckBtn = document.getElementById("mobTogDeck");
+      if (mobDeckBtn) mobDeckBtn.classList.add("active");
+      const tTab = document.querySelector('#wbDeck .wb-tab[data-wbtab="tanks"]');
+      if (tTab) tTab.click();
+      if (wbDeck) wbDeck.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    // Step 5 Direct Dossier / DXF / Estimate binds (work even before studio_3d_pro finishes mounting)
+    const bindDossierBtn = (id, fnName, fallbackVi, fallbackEn) => {
+      const btn = document.getElementById(id);
+      if (!btn || btn.__wtBound) return;
+      btn.__wtBound = true;
+      btn.addEventListener("click", () => {
+        if (window.WaterTechDossier && typeof window.WaterTechDossier[fnName] === "function") {
+          window.WaterTechDossier[fnName]();
+        } else {
+          // Ensure 3D Studio is mounted if needed
+          const btn3d = document.querySelector('#canvasTools .cv-pill-btn[data-chart="cutaway_3d"]');
+          if (btn3d && !is3dMode()) btn3d.click();
+          setTimeout(() => {
+            if (window.WaterTechDossier && typeof window.WaterTechDossier[fnName] === "function") {
+              window.WaterTechDossier[fnName]();
+            } else if (aiStatus) {
+              aiStatus.textContent = isVi() ? fallbackVi : fallbackEn;
+            }
+          }, 400);
+        }
+      });
+    };
+    bindDossierBtn("btnExportDossierPdf", "exportDrawingSetPdf", "⏳ Đang khởi tạo bộ xuất 8 bản vẽ PDF...", "⏳ Initializing 8-sheet PDF exporter...");
+    bindDossierBtn("btnExportDxfCad", "exportDxfCad", "⏳ Đang khởi tạo bộ xuất AutoCAD .DXF...", "⏳ Initializing AutoCAD .DXF exporter...");
+    bindDossierBtn("btnExportMasterEst", "exportMasterEstimate", "⏳ Đang khởi tạo bộ xuất Dự toán BOQ...", "⏳ Initializing BOQ exporter...");
+
+    // Expand / Collapse Viewport toggle (Desktop + Tablet + Phone)
+    function toggleStageExpand() {
+      document.body.classList.toggle("wt-stage-expanded");
+      if (window.__LAST_ENG__) renderWizardAssistant(window.__LAST_ENG__);
+      requestAnimationFrame(() => {
+        resizeCanvas();
+        window.dispatchEvent(new Event("resize"));
+      });
+    }
+    document.getElementById("btnExpandStage")?.addEventListener("click", toggleStageExpand);
+
+    // Mobile Quick Bar buttons (Tables/A-B-C, Jump to Audit Step 4, Expand 3D)
+    document.querySelectorAll("#mobQuickBar [data-mob-panel]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const panel = btn.getAttribute("data-mob-panel");
+        if (panel === "deck" && wbDeck) {
+          const opening = !btn.classList.contains("active");
+          btn.classList.toggle("active", opening);
+          wbDeck.classList.toggle("mob-hidden", !opening);
+          if (opening) wbDeck.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          requestAnimationFrame(() => resizeCanvas());
+        } else if (panel === "audit") {
+          if (wizShowAll && controlsEl) {
+            wizShowAll = false;
+            controlsEl.classList.remove("wt-wiz-show-all");
+          }
+          setWizardStep(4, true);
+        } else if (panel === "expand") {
+          toggleStageExpand();
+        }
+      });
+    });
+
+    // Listen for live 3D Studio changes (site L×B, depth H, Auto-Fit) so Wizard stays 100% synced!
+    window.addEventListener("watertech:3ds-change", () => {
+      if (window.__LAST_ENG__) renderWizardAssistant(window.__LAST_ENG__);
+    });
+
+    setWizardStep(1, false);
+  }
 
   [
     [slFlow, "flow_m3d"],
@@ -5015,6 +6323,7 @@
   initProjectManager();
   initDemandCalculator();
   initConsultantBranding();
+  initDesignWizard();
   resizeCanvas();
   syncUI();
 
@@ -5034,6 +6343,6 @@
 </script>
 <script defer src="../assets/i18n.js?v=63"></script>
 <script defer src="../assets/watertech_chat.js?v=54"></script>
-  <script defer src="../assets/sim_glove.js?v=2"></script>
+  <script defer src="../assets/sim_glove.js?v=3"></script>
 </body>
 </html>

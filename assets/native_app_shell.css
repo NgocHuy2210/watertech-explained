@@ -1030,24 +1030,32 @@ body.wt-native-app.wt-in-iframe.wt-page-studypack .filter-pills .pill {
 }
 
 /* ── Builder 3D (custom_process_builder.html) Portrait Tablet & Phone Layout Fix ── */
-/* Prevents 320px cramped top diagram + blank bottom half void on 800x1280 tablets & phones */
-@media (max-width: 920px) {
+/* Balanced viewport height with 1-tap Expand-3D support across 800x1280 tablets & phones */
+@media (max-width: 1159px) {
   body.wt-native-app.wt-page-builder .canvas-area {
-    height: clamp(430px, 44vh, 520px) !important;
-    min-height: 420px !important;
+    height: clamp(320px, 40vh, 450px);
+    min-height: 300px;
+  }
+  body.wt-native-app.wt-page-builder.wt-stage-expanded .canvas-area {
+    height: clamp(460px, 68vh, 720px) !important;
+    min-height: 440px !important;
   }
   body.wt-native-app.wt-page-builder #wrap {
-    padding-bottom: 92px !important;
+    padding-bottom: 84px !important;
   }
   body.wt-native-app.wt-page-builder #controls {
-    padding: 12px 14px 32px !important;
+    padding: 10px 12px 28px !important;
   }
 }
 
-@media (max-width: 599px) {
+@media (max-width: 699px) {
   body.wt-native-app.wt-page-builder .canvas-area {
-    height: 360px !important;
-    min-height: 340px !important;
+    height: clamp(250px, 34vh, 330px);
+    min-height: 240px;
+  }
+  body.wt-native-app.wt-page-builder.wt-stage-expanded .canvas-area {
+    height: clamp(400px, 64vh, 580px) !important;
+    min-height: 380px !important;
   }
 }
 
