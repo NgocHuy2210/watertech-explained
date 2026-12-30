@@ -175,8 +175,8 @@
       guides: `${root}guides/${sub}index.html`,
       tools: `${root}tools/${sub}index.html`,
       builder: `${root}simulations/custom_process_builder.html${lq}`,
-      app: `${root}app.html?utm_source=${sec}&utm_medium=cta&utm_campaign=operator_launch_2027_01&utm_content=shell_strip`,
-      appFooter: `${root}app.html?utm_source=${sec}&utm_medium=footer&utm_campaign=operator_launch_2027_01`,
+      app: `${root}app.html?lang=${lang}&utm_source=${sec}&utm_medium=cta&utm_campaign=operator_launch_2027_01&utm_content=shell_strip`,
+      appFooter: `${root}app.html?lang=${lang}&utm_source=${sec}&utm_medium=footer&utm_campaign=operator_launch_2027_01`,
       audit: `${root}tools/wwtp-health-audit-retrofit.html${lq}`,
       offline: `${root}tools/offline-ai-desktop.html${lq}`,
       privacy: `${root}privacy.html`,
@@ -483,18 +483,37 @@
       setTimeout(() => syncShellLabels(header, footer, appStrip), 30);
     };
     window.addEventListener("watertech:langchange", resync);
+    window.addEventListener("pageshow", () => {
+      try {
+        const saved = (localStorage.getItem("wt_lang") || "").toLowerCase().slice(0, 2);
+        if (saved && SHELL_I18N[saved]) activeLangOverride = saved;
+      } catch (_) {}
+      resync();
+    });
     header.addEventListener("click", (e) => {
       const btn = e.target && e.target.closest("[data-cl], [data-set-lang], .lang-btn");
       if (btn) {
         const picked = (btn.getAttribute("data-cl") || btn.getAttribute("data-set-lang") || "").toLowerCase();
-        if (picked && SHELL_I18N[picked]) activeLangOverride = picked;
+        if (picked && SHELL_I18N[picked]) {
+          activeLangOverride = picked;
+          try {
+            localStorage.setItem("wt_lang", picked);
+            localStorage.setItem("watertech_lang", picked);
+          } catch (_) {}
+        }
         resync();
       }
     });
     header.addEventListener("change", (e) => {
       if (e.target && e.target.tagName === "SELECT") {
         const picked = (e.target.value || "").toLowerCase();
-        if (picked && SHELL_I18N[picked]) activeLangOverride = picked;
+        if (picked && SHELL_I18N[picked]) {
+          activeLangOverride = picked;
+          try {
+            localStorage.setItem("wt_lang", picked);
+            localStorage.setItem("watertech_lang", picked);
+          } catch (_) {}
+        }
         resync();
       }
     });

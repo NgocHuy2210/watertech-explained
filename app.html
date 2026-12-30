@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="vi" data-wt-default="daylight-clean" data-wt-mode="light">
+<html lang="vi" translate="no" class="notranslate" data-wt-default="daylight-clean" data-wt-mode="light">
 <head>
   <meta charset="UTF-8" />
+  <meta name="google" content="notranslate" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
@@ -24,7 +25,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
   <link rel="manifest" href="manifest.webmanifest" />
   <meta name="theme-color" content="#f6f8fb" />
-  <script src="assets/theme.js?v=19"></script>
+  <script src="assets/theme.js?v=20"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -694,6 +695,11 @@
         try {
           localStorage.setItem("wt_lang", l);
           localStorage.setItem("watertech_lang", l);
+          var u = new URL(location.href);
+          if (u.searchParams.get("lang") !== l) {
+            u.searchParams.set("lang", l);
+            history.replaceState(null, "", u.pathname + u.search + u.hash);
+          }
         } catch (_) {}
 
         function setT(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; }
@@ -761,6 +767,19 @@
       var initLang = detectInitialLang();
       applyAppLang(initLang, false);
       window.addEventListener("DOMContentLoaded", function () { applyAppLang(detectInitialLang(), true); });
+      window.addEventListener("pageshow", function () {
+        try {
+          var saved = (localStorage.getItem("wt_lang") || "").toLowerCase().slice(0, 2);
+          if (saved && I18N[saved] && saved !== document.documentElement.lang) {
+            applyAppLang(saved, true);
+          }
+        } catch (_) {}
+      });
+      window.addEventListener("storage", function (ev) {
+        if (ev && (ev.key === "wt_lang" || ev.key === "watertech_lang") && ev.newValue && I18N[ev.newValue]) {
+          applyAppLang(ev.newValue, true);
+        }
+      });
     })();
   </script>
 

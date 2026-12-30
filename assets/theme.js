@@ -1527,6 +1527,18 @@
   installCanvasThemeHook();
   applyTheme(currentTheme.id, false);
 
+  // Prevent browser auto-translate (e.g. Chrome Google Translate) from hijacking our native 6-language UI
+  try {
+    document.documentElement.setAttribute("translate", "no");
+    document.documentElement.classList.add("notranslate");
+    if (document.head && !document.querySelector('meta[name="google"][content="notranslate"]')) {
+      const mt = document.createElement("meta");
+      mt.name = "google";
+      mt.content = "notranslate";
+      document.head.appendChild(mt);
+    }
+  } catch (_) {}
+
   // Auto-load Unified Porcelain Site Shell across all non-simulation content pages
   (function loadUnifiedSiteShell() {
     const p = location.pathname || "/";
@@ -1551,7 +1563,7 @@
     }
     if (!document.querySelector('script[src*="site_shell.js"]')) {
       const sc = document.createElement("script");
-      sc.src = `${root}assets/site_shell.js?v=2`;
+      sc.src = `${root}assets/site_shell.js?v=3`;
       sc.defer = true;
       (document.head || document.documentElement).appendChild(sc);
     }

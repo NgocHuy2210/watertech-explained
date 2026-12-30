@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" data-wt-default="daylight-clean" data-wt-mode="light">
+<html lang="en" translate="no" class="notranslate" data-wt-default="daylight-clean" data-wt-mode="light">
 <head>
   <meta charset="UTF-8" />
+  <meta name="google" content="notranslate" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WaterTech Explained — Interactive Wastewater &amp; Water Reuse Engineering Labs</title>
@@ -3222,23 +3223,28 @@
         }
       };
 
-      function getCurCopy() {
+      function getCurLang() {
         var l = (window.WaterTechI18n && window.WaterTechI18n.getLang && window.WaterTechI18n.getLang())
           || localStorage.getItem("wt_lang")
           || localStorage.getItem("watertech_lang")
           || "en";
-        return COPY[l] || COPY.en;
+        return COPY[l] ? l : "en";
+      }
+
+      function getCurCopy() {
+        return COPY[getCurLang()] || COPY.en;
       }
 
       var pwaQuickBtn = document.getElementById("wt-pwa-quick-btn");
 
       function arrangeModalForOS(c) {
         if (!modalStack || !modalApkBlock || !modalIosBlock) return;
+        var curL = getCurLang();
         var existingDetails = document.getElementById("wt-ios-android-details");
         if (isIOS) {
           modalStack.insertBefore(modalIosBlock, modalStack.firstChild);
           if (modalAppLink) {
-            modalAppLink.href = "app.html?utm_source=homepage&utm_medium=cta&utm_campaign=operator_launch_2027_01&utm_content=modal_ios#pwa";
+            modalAppLink.href = "app.html?lang=" + curL + "&utm_source=homepage&utm_medium=cta&utm_campaign=operator_launch_2027_01&utm_content=modal_ios#pwa";
             modalStack.insertBefore(modalAppLink, modalIosBlock.nextSibling);
           }
           if (!existingDetails) {
@@ -3259,16 +3265,27 @@
             existingDetails.remove();
           }
           if (modalAppLink) {
-            modalAppLink.href = "app.html?utm_source=homepage&utm_medium=cta&utm_campaign=operator_launch_2027_01&utm_content=modal" + (isAndroid ? "_android" : "_desktop");
+            modalAppLink.href = "app.html?lang=" + curL + "&utm_source=homepage&utm_medium=cta&utm_campaign=operator_launch_2027_01&utm_content=modal" + (isAndroid ? "_android" : "_desktop");
           }
         }
       }
 
       function syncInstallLabel() {
+        var curL = getCurLang();
         var c = getCurCopy();
         if (btn) btn.textContent = c.btn;
-        if (heroDl) heroDl.textContent = c.heroDl;
-        if (heroPlay) heroPlay.textContent = c.heroPlay;
+        if (heroDl) {
+          heroDl.textContent = c.heroDl;
+          heroDl.href = "app.html?lang=" + curL + "&utm_source=homepage&utm_medium=cta&utm_campaign=operator_launch_2027_01&utm_content=hero_cta";
+        }
+        if (heroPlay) {
+          heroPlay.textContent = c.heroPlay;
+          heroPlay.href = "app.html?lang=" + curL + "&utm_source=homepage&utm_medium=cta&utm_campaign=closed_test_2027_01_13&utm_content=hero_play#closed-testing";
+        }
+        var scPlay = document.getElementById("app-sc-play");
+        if (scPlay && scPlay.tagName === "A") {
+          scPlay.href = "app.html?lang=" + curL + "&utm_source=homepage&utm_medium=cta&utm_campaign=closed_test_2027_01_13&utm_content=showcase_play#closed-testing";
+        }
         if (heroMeta) heroMeta.textContent = c.heroMeta;
         var t = document.getElementById("wt-ios-title");
         var at = document.getElementById("wt-apk-title");
@@ -3330,6 +3347,15 @@
         if (pwaQuickBtn) pwaQuickBtn.style.display = "none";
       });
       window.addEventListener("watertech:langchange", syncInstallLabel);
+      window.addEventListener("pageshow", function () {
+        try {
+          var saved = (localStorage.getItem("wt_lang") || "").toLowerCase().slice(0, 2);
+          if (saved && window.WaterTechI18n && typeof window.WaterTechI18n.setLang === "function" && window.WaterTechI18n.getLang() !== saved) {
+            window.WaterTechI18n.setLang(saved);
+          }
+        } catch (_) {}
+        syncInstallLabel();
+      });
       window.addEventListener("DOMContentLoaded", syncInstallLabel);
       window.addEventListener("load", syncInstallLabel);
 
@@ -3383,7 +3409,7 @@
       document.head.appendChild(gc);
     }
   </script>
-  <script defer src="assets/theme.js?v=19"></script>
+  <script defer src="assets/theme.js?v=20"></script>
   <script defer src="assets/i18n.js?v=63"></script>
   <script defer src="assets/guided_start.js?v=7"></script>
   <script defer src="assets/focus_audio.js?v=11"></script>
