@@ -2686,13 +2686,260 @@
         tip: "Check concentrate SiO₂ before pushing RO recovery above 75%.",
       },
     },
+    {
+      keys: ["nuoc thai sinh hoat", "xlnt sinh hoat", "xu ly nuoc thai sinh hoat", "domestic wastewater", "municipal wastewater", "sewage treatment", "sanitary wastewater", "jokaso"],
+      lab_url: "simulations/custom_process_builder.html",
+      vi: {
+        title: "Các công nghệ xử lý nước thải sinh hoạt phổ biến nhất hiện nay",
+        summary: "Nước thải sinh hoạt đặc trưng bởi tỷ lệ **BOD₅/COD ≥ 0,5** (dễ phân hủy sinh học), nhiều Amoni (NH₄⁺ 30–60 mg/L) và dầu mỡ bếp. **5 nhóm công nghệ sinh học phổ biến nhất** gồm:\n1. **A/O & A2/O (Thiếu khí – Hiếu khí truyền thống):** Rẻ nhất, vận hành ổn định, khử BOD + Nitơ tốt; phù hợp khu đô thị, chung cư, công suất vừa–lớn (≥ 200 m³/ngày).\n2. **MBBR (Giá thể di động HDPE):** Nhỏ gọn hơn A/O truyền thống **30–50%**, chịu sốc tải tốt, không lo tắc màng; rất chuộng cho khách sạn, resort, tòa nhà chật đất.\n3. **MBR (Màng lọc sinh học PVDF 0,04 µm):** Không cần bể lắng thứ cấp, MLSS 8.000–12.000 mg/L, nước ra siêu trong (**TSS < 1 mg/L**) tái sử dụng tưới cây/xả toilet; chi phí màng & rửa CIP cao hơn.\n4. **SBR (Bể phản ứng theo mẻ):** Gộp sục khí + lắng trong 1 bể theo chu kỳ (Nạp → Sục khí → Lắng → Xả nước trong), gọn, dễ tự động hóa cho trạm 50–5.000 m³/ngày.\n5. **Module hợp khối / Jokaso (Composite/FRP):** Chôn ngầm nhanh cho công suất nhỏ (< 50–100 m³/ngày: nhà hàng, văn phòng, hộ gia đình).",
+        constants: "Dây chuyền chuẩn: Song chắn rác + Bể tách mỡ → Điều hòa EQ (4–8h) → Anoxic/Oxic (A/O, MBBR, SBR hoặc MBR) → Lắng thứ cấp (nếu không dùng MBR) → Khử trùng Cl₂/UV · Đầu vào điển hình: BOD₅ 150–300, COD 300–600, TSS 150–300, NH₄⁺ 30–60 mg/L · Đối chiếu QCVN 14:2025/BTNMT",
+        tip: "Mẹo chọn nhanh: Đủ đất + tối ưu chi phí → A/O hoặc SBR; Hẹp đất + dễ vận hành → A/O kết hợp MBBR; Yêu cầu nước tái sử dụng / siêu sạch → MBR.",
+      },
+      en: {
+        title: "Most Common Municipal / Domestic Wastewater Treatment Processes",
+        summary: "Domestic sewage has a high **BOD₅/COD ≥ 0.5** (readily biodegradable) plus ammonia (30–60 mg/L NH₄⁺-N) and kitchen FOG. The **5 most widely used processes** are:\n1. **A/O & A2/O (Activated Sludge BNR):** Lowest lifecycle cost and proven BOD + Nitrogen/Phosphorus removal for medium-to-large municipal plants.\n2. **MBBR (Moving Bed Biofilm Reactor):** 30–50% smaller footprint than CAS, shock-load resilient, no membrane fouling — popular for resorts, hotels & retrofits.\n3. **MBR (Membrane Bioreactor, 0.04 µm):** Eliminates secondary clarifiers at 8,000–12,000 mg/L MLSS, yielding reuse-grade effluent (**TSS < 1 mg/L**), at higher membrane CAPEX/OPEX.\n4. **SBR (Sequencing Batch Reactor):** Combines aeration and settling in one cyclic basin (Fill → React → Settle → Decant); compact and easy to automate.\n5. **Packaged / Johkasou Systems:** Prefabricated underground modules for small decentralized flows (<50–100 m³/d).",
+        constants: "Standard train: Screening + Grease Trap → EQ (4–8 h) → Biological (A/O, MBBR, SBR, or MBR) → Clarifier (non-MBR) → Cl₂/UV Disinfection · Typical sewage: BOD₅ 150–300, COD 300–600, NH₄⁺ 30–60 mg/L",
+        tip: "Selection shortcut: Land available & low OPEX → A/O or SBR; Tight footprint & simple O&M → A/O + MBBR; Water reuse / strictest TSS → MBR.",
+      },
+    },
+    {
+      keys: ["nuoc thai cong nghiep", "xlnt cong nghiep", "industrial wastewater"],
+      lab_url: "simulations/industrial_upgrade_5000_lab.html",
+      vi: {
+        title: "Biện pháp xử lý nước thải công nghiệp phổ biến (theo tỷ lệ BOD₅/COD)",
+        summary: "Khác với nước thải sinh hoạt, nước thải công nghiệp biến động mạnh về pH, độ màu, dầu mỡ và độc tố — luôn chọn dây chuyền theo **COD** và tỷ lệ **BOD₅/COD**:\n• **COD rất cao (> 2.000 mg/L, dễ phân hủy — bia, thực phẩm, tinh bột):** Tách mỡ/DAF → **Kỵ khí UASB / IC** (khử 75–85% COD, thu Biogas) → Hiếu khí A/O hoặc MBBR.\n• **Dầu mỡ / TSS cao (thủy sản, giết mổ):** Lọc rác trống quay → **Keo tụ PAC/Polymer + Tuyển nổi DAF** → Sinh học A/O–MBBR.\n• **Khó phân hủy / độ màu cao (BOD₅/COD < 0,3 — dệt nhuộm, rỉ rác, hóa chất):** **Keo tụ–tạo bông + Lắng Lamella** → Sinh học chịu tải (MBBR/MBR) → **Oxy hóa bậc cao AOP (Fenton/Ozone)** hoặc lọc than hoạt tính.",
+        constants: "BOD₅/COD ≥ 0,5: sinh học trực tiếp · 0,3–0,5: hóa lý sơ bộ + sinh học · < 0,3: bắt buộc hóa lý / AOP · Cân bằng dinh dưỡng BOD:N:P = 100:5:1 · Đối chiếu QCVN 40:2025/BTNMT",
+        tip: "Không bao giờ đẩy thẳng nước thải công nghiệp COD/màu/FOG cao vào bể sinh học trước khi qua Điều hòa + Hóa lý (DAF/Keo tụ) — sẽ sốc chết toàn bộ bùn hoạt tính!",
+      },
+      en: {
+        title: "Common Industrial Wastewater Treatment Trains (by BOD₅/COD Ratio)",
+        summary: "Industrial streams vary sharply in COD, color, FOG, and toxicity — choose the train by **COD strength & BOD₅/COD**:\n• **High-COD biodegradable (>2,000 mg/L — food, brewery, starch):** DAF/FOG removal → **Anaerobic UASB/IC** (75–85% COD + Biogas) → Aerobic A/O or MBBR.\n• **High FOG/TSS (seafood, meat processing):** Rotary drum screen → **PAC/Polymer + DAF** → A/O–MBBR.\n• **Refractory / Colored (BOD₅/COD < 0.3 — textile, leachate, chemicals):** **Coagulation + Lamella** → Resilient Bio (MBBR/MBR) → **AOP (Fenton/Ozone)** or GAC.",
+        constants: "BOD₅/COD ≥ 0.5: direct biological · 0.3–0.5: phys-chem + bio · <0.3: phys-chem/AOP mandatory · Nutrient balance BOD:N:P = 100:5:1",
+        tip: "Always equalize flow/pH and strip FOG/toxics upstream before biological reactors.",
+      },
+    },
+    {
+      keys: ["sbr", "theo me", "sequencing batch"],
+      lab_url: "simulations/sbr_cycle_lab.html",
+      vi: {
+        title: "Công nghệ SBR — Bể phản ứng sinh học theo mẻ",
+        summary: "**SBR** (Sequencing Batch Reactor) xử lý sinh học và lắng tách bùn ngay trong **cùng một bể** theo 5 pha tuần hoàn: **Nạp (Fill) → Phản ứng sục khí/thiếu khí (React) → Lắng tĩnh (Settle) → Thu nước trong bằng Decanter (Decant) → Nghỉ/Xả bùn (Idle)**.",
+        constants: "Chu kỳ điển hình: 4–6 giờ/mẻ (thường chạy song song ≥ 2 bể luân phiên) · MLSS: 2.500–4.500 mg/L · Không cần bể lắng thứ cấp và bơm tuần hoàn bùn RAS · Tiết kiệm 20–30% diện tích so với CAS",
+        tip: "Ưu điểm lớn của SBR là pha lắng diễn ra hoàn toàn tĩnh nên nước trong hơn bể lắng liên tục; tuy nhiên cần tủ PLC, van điện và Decanter bền, cài đặt chu kỳ chuẩn.",
+      },
+      en: {
+        title: "SBR — Sequencing Batch Reactor",
+        summary: "**SBR** performs biological treatment and quiescent settling in a **single cyclic basin**: Fill → React (anoxic/oxic) → Settle → Decant → Idle.",
+        constants: "Typical cycle: 4–6 h (≥2 parallel basins) · MLSS: 2,500–4,500 mg/L · Eliminates separate secondary clarifier & RAS pumps",
+        tip: "Quiescent settling delivers clear effluent, but reliable PLC controls, actuated valves, and decanters are essential.",
+      },
+    },
+    {
+      keys: ["a2o", "a2/o", "a/o", "khu nito", "khu photpho", "bnr"],
+      lab_url: "simulations/oxygen_zones_triad.html",
+      vi: {
+        title: "Công nghệ A/O & A2/O — Khử Nitơ và Phốt pho sinh học",
+        summary: "**A/O** (Anoxic – Oxic) khử BOD và Nitơ (NO₃⁻ tuần hoàn về ngăn Anoxic khử thành khí N₂). **A2/O** (Anaerobic – Anoxic – Oxic) thêm ngăn Kỵ khí đầu vào để vi khuẩn PAOs giải phóng rồi hấp thụ mạnh Phốt pho, đạt chuẩn xả thải khắt khe cả N lẫn P.",
+        constants: "HRT: Anaerobic 1–2h · Anoxic 1,5–3h (DO < 0,2 mg/L) · Oxic 4–8h (DO 2–3 mg/L) · Tuần hoàn bùn RAS: 50–100% Q · Tuần hoàn nội IR: 200–300% Q",
+        tip: "Giữ DO ở cuối bể hiếu khí không quá cao trước cửa hút bơm IR để tránh kéo oxy về phá hỏng môi trường thiếu khí Anoxic.",
+      },
+      en: {
+        title: "A/O & A2/O — Biological Nitrogen & Phosphorus Removal (BNR)",
+        summary: "**A/O** (Anoxic–Oxic) removes BOD and Nitrogen via nitrification + internal recycle denitrification. **A2/O** adds an upstream Anaerobic zone to select PAOs for biological Phosphorus removal.",
+        constants: "HRT: Anaerobic 1–2 h · Anoxic 1.5–3 h (DO <0.2 mg/L) · Oxic 4–8 h (DO 2–3 mg/L) · RAS: 50–100% Q · IR: 200–300% Q",
+        tip: "Keep DO controlled at the Oxic effluent end so IR does not bleed excess oxygen into the Anoxic zone.",
+      },
+    },
+  ];
+
+  /* ── Curated Direct Engineering Comparisons (Triggers immediately on "khác nhau / so sánh / vs") ── */
+  const OFFLINE_COMPARISONS = [
+    {
+      id: "CMP-MBR-MBBR",
+      a: ["mbr", "mang loc sinh hoc", "mang sinh hoc"],
+      b: ["mbbr", "gia the di dong", "moving bed"],
+      lab_url: "simulations/mbr_fouling_lab.html",
+      vi: {
+        title: "So sánh trực diện: Công nghệ MBR vs MBBR",
+        body: "**Khác biệt cốt lõi:** **MBBR** dùng *giá thể nhựa HDPE lơ lửng* để tăng mật độ vi sinh nhưng **vẫn cần bể lắng phía sau**; còn **MBR** dùng *màng lọc sợi rỗng PVDF (0,04 µm)* **thay thế hoàn toàn bể lắng thứ cấp**.\n\n" +
+          "• **Cơ chế tách bùn:** `MBR` lọc cơ học qua màng (giữ 100% TSS & vi khuẩn, **không cần bể lắng**) vs `MBBR` tách màng sinh học bong tróc bằng bể lắng / Lamella / DAF.\n" +
+          "• **Mật độ vi sinh & Diện tích:** `MBR` chạy **MLSS 8.000–12.000 mg/L** (nhỏ gọn nhất, giảm ~50% đất) vs `MBBR` đổ **30–55% giá thể** (giảm 30–50% thể tích bể sinh học so với CAS).\n" +
+          "• **Chất lượng nước ra:** `MBR` siêu trong (**TSS < 1 mg/L**, đạt tái sử dụng tưới cây/toilet ngay) vs `MBBR` đạt chuẩn xả thải Cột A/B (cần lọc cát nếu muốn tái sử dụng).\n" +
+          "• **Vận hành & Chi phí (OPEX):** `MBR` **bắt buộc song chắn rác tinh 1–2 mm**, sục khí rửa màng tốn điện hơn, phải rửa hóa chất **CIP khi TMP > 30–35 kPa** và thay màng sau 5–8 năm. `MBBR` **cực bền (giá thể 15–20 năm)**, không tắc màng, chỉ cần lưới chắn 6–8 mm và giữ DO 2,5–3,5 mg/L.\n\n" +
+          "👉 **Khi nào chọn cái nào?** Chọn **MBR** khi cần **tái sử dụng nước / đất siêu hẹp / yêu cầu TSS, Coliform cực khắt khe**. Chọn **MBBR** khi cần **gọn nhẹ, chống sốc tải, ít bảo trì, chi phí vận hành thấp** (khách sạn, resort, KCN, cải tạo tăng công suất bể cũ).",
+      },
+      en: {
+        title: "Direct Comparison: MBR vs. MBBR",
+        body: "**Core Difference:** **MBBR** suspends *plastic HDPE biofilm carriers* to boost biomass but **still needs downstream clarification**; **MBR** uses *0.04 µm hollow-fiber membranes* to **completely replace secondary clarifiers**.\n\n" +
+          "• **Solids Separation:** `MBR` = physical membrane filtration (100% TSS/bacteria retention, **no clarifier**) vs `MBBR` = secondary clarifier / Lamella / DAF.\n" +
+          "• **Biomass & Footprint:** `MBR` runs **8,000–12,000 mg/L MLSS** (smallest footprint, ~50% less land) vs `MBBR` uses **30–55% media fill** (30–50% smaller basin than CAS).\n" +
+          "• **Effluent Quality:** `MBR` yields reuse-grade water (**TSS < 1 mg/L**) vs `MBBR` meets standard discharge limits (needs polishing filter for reuse).\n" +
+          "• **O&M & Lifecycle Cost:** `MBR` requires **1–2 mm fine screening**, higher scour-air energy, chemical **CIP at TMP 30–35 kPa**, and membrane replacement every 5–8 yrs. `MBBR` has **15–20 yr media life**, zero fouling risk, needs 6–8 mm sieves & 2.5–3.5 mg/L DO.\n\n" +
+          "👉 **Rule of Thumb:** Choose **MBR** for water reuse, ultra-tight footprint, or strict TSS/pathogen limits. Choose **MBBR** for low-maintenance, shock-resilient operation or retrofitting existing tanks.",
+      },
+    },
+    {
+      id: "CMP-CAS-MBR",
+      a: ["cas", "aerotank", "bun hoat tinh truyen thong"],
+      b: ["mbr", "mang loc sinh hoc", "mang sinh hoc"],
+      lab_url: "simulations/mbr_fouling_lab.html",
+      vi: {
+        title: "So sánh trực diện: Aerotank truyền thống (CAS) vs MBR",
+        body: "**Khác biệt cốt lõi:** **CAS (Aerotank)** lắng bùn bằng trọng lực trong bể lắng thứ cấp (phụ thuộc SVI, dễ trôi bùn khi bulking); **MBR** hút nước sạch qua màng **0,04 µm** nên **miễn nhiễm với sự cố trôi bùn bể lắng**.\n\n" +
+          "• **MLSS & Diện tích:** `CAS` 2.000–4.000 mg/L (tốn đất nhất) vs `MBR` 8.000–12.000 mg/L (giảm 40–60% diện tích).\n" +
+          "• **Chất lượng đầu ra:** `CAS` TSS 10–30 mg/L vs `MBR` TSS < 1 mg/L, khử 4–6 log vi khuẩn.\n" +
+          "• **Điện năng & Bảo trì:** `CAS` tiết kiệm điện nhất, vận hành đơn giản, không tốn tiền thay màng; `MBR` tốn điện thổi khí rửa màng (~0,5–0,8 kWh/m³), bắt buộc lọc tinh 1–2 mm & rửa CIP định kỳ.\n\n" +
+          "👉 **Chọn nhanh:** Đủ quỹ đất & công suất lớn → **CAS (A/O)**. Hẹp đất hoặc cần tái sử dụng nước → **MBR**.",
+      },
+      en: {
+        title: "Direct Comparison: Conventional Activated Sludge (CAS) vs. MBR",
+        body: "**Core Difference:** **CAS** relies on gravity settling in a secondary clarifier (vulnerable to bulking/SVI); **MBR** filters through **0.04 µm membranes**, making effluent immune to settling upsets.\n\n" +
+          "• **MLSS & Footprint:** `CAS` 2,000–4,000 mg/L vs `MBR` 8,000–12,000 mg/L (40–60% smaller footprint).\n" +
+          "• **Effluent:** `CAS` 10–30 mg/L TSS vs `MBR` <1 mg/L TSS (reuse-ready).\n" +
+          "• **OPEX:** `CAS` lowest power & no membrane replacement; `MBR` needs 1–2 mm fine screens, air scouring, and periodic CIP.\n\n" +
+          "👉 **Rule of Thumb:** Choose **CAS** when land is available & OPEX matters most; choose **MBR** for tight sites or direct reuse.",
+      },
+    },
+    {
+      id: "CMP-SBR-CAS-MBBR",
+      a: ["sbr", "theo me"],
+      b: ["cas", "aerotank", "mbbr", "a/o", "a2o", "a2/o"],
+      lab_url: "simulations/sbr_cycle_lab.html",
+      vi: {
+        title: "So sánh nhanh: SBR vs Aerotank (CAS) vs MBBR",
+        body: "**Khác biệt cốt lõi:** **SBR** vận hành *gián đoạn theo mẻ* (gộp sục khí + lắng trong 1 bể), còn **Aerotank/A-O** và **MBBR** chạy *dòng chảy liên tục*.\n\n" +
+          "• **Bể lắng thứ cấp & Bơm RAS:** `SBR` **không cần** (lắng tĩnh ngay trong bể) vs `CAS` bắt buộc bể lắng + bơm RAS vs `MBBR` không cần RAS nhưng vẫn cần bể lắng tách màng bong.\n" +
+          "• **Độ gọn & Chịu sốc tải:** `MBBR` gọn nhất & chịu sốc tải tốt nhất → `SBR` gọn thứ nhì (tiết kiệm ~20–30% đất so với CAS, khử N tốt nhờ chỉnh pha thiếu khí) → `CAS` tốn diện tích nhất.\n" +
+          "• **Thiết bị & Tự động hóa:** `SBR` phụ thuộc nhiều vào PLC, van điện & Decanter; `CAS/MBBR` chạy thủy lực liên tục ít thiết bị chuyển mạch hơn.\n\n" +
+          "👉 **Chọn nhanh:** Trạm 50–3.000 m³/ng lưu lượng dao động theo giờ → **SBR**. Cải tạo/hẹp đất/sốc tải → **MBBR**. Trạm lớn ổn định → **A/O – A2/O**.",
+      },
+      en: {
+        title: "Quick Comparison: SBR vs. CAS (Aerotank) vs. MBBR",
+        body: "**Core Difference:** **SBR** runs *batch cycles* (aeration + settling in one basin), while **CAS** and **MBBR** run *continuous flow*.\n\n" +
+          "• **Clarifier & RAS:** `SBR` needs neither (quiescent in-basin settling) vs `CAS` needs clarifier + RAS vs `MBBR` needs clarifier (no RAS).\n" +
+          "• **Footprint & Shock Loads:** `MBBR` most compact & shock-tolerant; `SBR` saves ~20–30% vs `CAS`; `CAS` largest footprint.\n" +
+          "• **Automation:** `SBR` depends heavily on PLC, actuated valves & decanters; `CAS/MBBR` have simpler continuous hydraulics.",
+      },
+    },
+    {
+      id: "CMP-ANOXIC-ANAEROBIC",
+      a: ["anoxic", "thieu khi"],
+      b: ["anaerobic", "ky khi", "ki khi"],
+      lab_url: "simulations/oxygen_zones_triad.html",
+      vi: {
+        title: "Phân biệt Thiếu khí (Anoxic) vs Kỵ khí (Anaerobic)",
+        body: "**Khác biệt cốt lõi:** Cả hai đều có **DO ≈ 0 mg/L**, nhưng **Thiếu khí (Anoxic) CÓ oxy liên kết dạng Nitrat (NO₃⁻)** còn **Kỵ khí (Anaerobic) KHÔNG CÓ cả DO lẫn NO₃⁻**.\n\n" +
+          "• **Thế oxy hóa–khử (ORP):** `Anoxic`: **−50 đến +50 mV** vs `Anaerobic`: **< −200 đến −350 mV**.\n" +
+          "• **Chức năng chính:** `Anoxic` thực hiện **khử Nitrat (NO₃⁻ → khí N₂)** và hoàn trả **+3,57 mg độ kiềm CaCO₃/mg N**. `Anaerobic` thực hiện **phân hủy kỵ khí COD cao sinh khí Biogas CH₄ (UASB)** hoặc **nhả Phốt pho (ngăn đầu bể A2/O)**.\n" +
+          "• **Lỗi hay gặp:** Nếu để NO₃⁻ lọt vào ngăn Kỵ khí (A2/O) → vi khuẩn khử nitrat cướp hết chất hữu cơ dễ tan (VFA), làm hỏng quá trình khử Phốt pho sinh học!",
+      },
+      en: {
+        title: "Anoxic vs. Anaerobic — Core Engineering Difference",
+        body: "**Core Difference:** Both operate at **DO ≈ 0 mg/L**, but **Anoxic contains bound oxygen as Nitrate (NO₃⁻)**, while **Anaerobic has neither free DO nor NO₃⁻**.\n\n" +
+          "• **ORP:** `Anoxic`: **−50 to +50 mV** vs `Anaerobic`: **< −200 to −350 mV**.\n" +
+          "• **Primary Role:** `Anoxic` drives **denitrification (NO₃⁻ → N₂)** and recovers **+3.57 mg CaCO₃/mg N**. `Anaerobic` drives **methanogenesis/biogas (UASB)** or **PAO phosphorus release (A2/O)**.",
+      },
+    },
+    {
+      id: "CMP-UASB-AEROTANK",
+      a: ["uasb", "ky khi", "anaerobic"],
+      b: ["aerotank", "hieu khi", "cas", "aerobic"],
+      lab_url: "simulations/uasb_biogas_lab.html",
+      vi: {
+        title: "So sánh Kỵ khí (UASB) vs Hiếu khí (Aerotank)",
+        body: "**Khác biệt cốt lõi:** **UASB (kỵ khí)** không tốn điện sục khí, sinh khí **Biogas CH₄**, chuyên trị **COD rất cao (> 1.500–2.000 mg/L)**; **Aerotank (hiếu khí)** dùng máy thổi khí để xử lý triệt để COD thấp–trung bình và Nitơ đạt chuẩn xả thải.\n\n" +
+          "• **Điện năng & Bùn dư:** `UASB` tiết kiệm 70–80% điện, sinh **rất ít bùn dư** (~0,05–0,1 kg VSS/kg COD) vs `Aerotank` tốn điện sục khí lớn (~1 kWh/kg BOD) và sinh nhiều bùn dư (~0,4–0,6 kg/kg BOD).\n" +
+          "• **Đầu ra & Giới hạn:** `UASB` chỉ khử 75–85% COD (không khử được NH₄⁺, đầu ra vẫn còn COD vài trăm mg/L) → **bắt buộc ghép Aerotank/MBBR phía sau** để đạt QCVN Cột A/B!",
+      },
+      en: {
+        title: "Anaerobic (UASB) vs. Aerobic (Aerotank)",
+        body: "**Core Difference:** **UASB** uses zero aeration power and produces **CH₄ biogas** for high-COD streams (>1,500–2,000 mg/L); **Aerotank** uses blowers to polish BOD/COD and nitrify ammonia to discharge limits.\n\n" +
+          "• **Energy & Sludge:** `UASB` cuts aeration power ~70–80% and yields minimal sludge (~0.05–0.1 vs 0.4–0.6 kg/kg).\n" +
+          "• **Polishing:** `UASB` removes 75–85% COD with no NH₄⁺ removal → always pair with downstream Aerobic polishing.",
+      },
+    },
+    {
+      id: "CMP-CL-UV",
+      a: ["clo", "clorin", "chlorine", "javen", "naocl"],
+      b: ["uv", "den uv", "tia cuc tim"],
+      lab_url: "simulations/chlorine_ct_dosing_lab.html",
+      vi: {
+        title: "So sánh Khử trùng Clo (Javen) vs Đèn UV",
+        body: "**Khác biệt cốt lõi:** **Clo/Javen** rẻ đầu tư ban đầu và để lại **Clo dư bảo vệ đường ống**, nhưng sinh sản phẩm phụ (THMs) và độc với thủy sinh nếu xả dư; **Đèn UV** khử trùng tức thì bằng tia 254 nm, **không hóa chất, không Clo dư**, nhưng đòi hỏi nước đầu ra phải rất trong (**TSS < 10–15 mg/L, UVT ≥ 65%**).\n\n" +
+          "• **Bể tiếp xúc:** `Clo` cần bể zic-zac L:W ≥ 40:1, HRT ≥ 30 phút (Q_avg) vs `UV` chỉ cần kênh hẹp vài giây.\n" +
+          "• **Bảo trì:** `Clo` châm hóa chất liên tục; `UV` cần vệ sinh ống thạch anh chống bám cặn và thay bóng sau ~9.000–12.000 giờ.",
+      },
+      en: {
+        title: "Disinfection Comparison: Chlorine (NaOCl) vs. UV",
+        body: "**Core Difference:** **Chlorine** has low CAPEX and leaves a protective residual, but forms DBPs and may require dechlorination; **UV (254 nm)** is chemical-free and instant, but demands clear water (**TSS < 10–15 mg/L, UVT ≥ 65%**).\n\n" +
+          "• **Footprint:** `Chlorine` needs a serpentine contact basin (≥30 min avg / 15 min peak) vs `UV` takes seconds in a compact channel.",
+      },
+    },
+  ];
+
+  const OFFLINE_COMPARE_RE = /\b(khac nhau|so sanh|phan biet|vs\.?|versus|compare|comparison|difference|differ|better than|hay la|chon.*nao|nen dung|nen chon|diferencia|comparar)\b|違い|比較|区别|对比|الفرق|مقارنة/i;
+
+  function isComparisonQuery(query) {
+    return OFFLINE_COMPARE_RE.test(foldOfflineText(query)) || OFFLINE_COMPARE_RE.test(String(query || ""));
+  }
+
+  function matchCuratedComparison(query, respLang) {
+    const f = foldOfflineText(query);
+    const qToks = new Set(
+      (f.match(/[a-z0-9/.]+/g) || []).map((w) => w.replace(/^\.+|\.+$/g, "")).filter(Boolean)
+    );
+    function hasAny(list) {
+      for (const k of list) {
+        if (k.length <= 4 && /^[a-z0-9/]+$/.test(k)) {
+          if (qToks.has(k)) return true;
+        } else if (f.includes(k)) {
+          return true;
+        }
+      }
+      return false;
+    }
+    for (const cmp of OFFLINE_COMPARISONS) {
+      if (hasAny(cmp.a) && hasAny(cmp.b)) {
+        const loc = respLang === "vi" ? cmp.vi : cmp.en;
+        return { id: cmp.id, title: loc.title, body: loc.body, lab_url: cmp.lab_url || "" };
+      }
+    }
+    return null;
+  }
+
+  const OFFLINE_STOPWORDS = new Set([
+    // Vietnamese conversational & ultra-generic water/process words (prevents "biện pháp" -> "chế biến" / "nước thải" -> "lò mổ")
+    "cho", "hoi", "thu", "xin", "ban", "minh", "toi", "nay", "kia", "day", "nay", "the", "nao", "sao", "tai", "vi",
+    "la", "gi", "cua", "cac", "nhung", "mot", "hai", "trong", "voi", "va", "hay", "hoac", "giua", "su", "khac", "nhau",
+    "so", "sanh", "phan", "biet", "chon", "nen", "dung", "cach", "bien", "phap", "pho", "hien", "nay", "thuong", "hay",
+    "cong", "nghe", "he", "thong", "phuong", "xu", "ly", "nuoc", "thai", "loai", "nhu", "khi", "nao", "bao", "nhieu",
+    "duoc", "khong", "co", "can", "phai", "de", "ra", "vao", "len", "xuong", "ve", "bang", "tu", "den", "qua", "nhieu",
+    // English stopwords
+    "what", "how", "why", "when", "where", "which", "who", "the", "and", "for", "with", "from", "that", "this",
+    "are", "was", "were", "can", "could", "should", "would", "between", "difference", "compare", "comparison",
+    "vs", "versus", "common", "popular", "method", "methods", "process", "processes", "system", "systems",
+    "water", "wastewater", "treatment", "plant", "about", "explain", "tell", "give", "used", "using", "use",
+  ]);
+
+  const DOMESTIC_INTENT_RE = /\b(sinh hoat|do thi|chung cu|toa nha|khu dan cu|khach san|resort|domestic|municipal|sewage|sanitary|jokaso)\b/;
+  const INDUSTRIAL_SPEC_TERMS = [
+    { q: /\b(lo mo|giet mo|slaughter|meat|poultry)\b/, c: /\b(lo mo|giet mo|slaughter|meat|poultry)\b/ },
+    { q: /\b(det nhuom|textile|dye)\b/, c: /\b(det nhuom|textile|dye)\b/ },
+    { q: /\b(ri rac|bai rac|leachate|landfill)\b/, c: /\b(ri rac|bai rac|leachate|landfill)\b/ },
+    { q: /\b(xi ma|kim loai nang|plating|heavy metal|crom|cyanide)\b/, c: /\b(xi ma|plating|electroplating|cyanide)\b/ },
+    { q: /\b(thuy san|che bien ca|seafood|fish|shrimp)\b/, c: /\b(thuy san|seafood)\b/ },
+    { q: /\b(bia|ruou|brewery|beverage)\b/, c: /\b(bia|brewery)\b/ },
+    { q: /\b(giay|bot giay|pulp|paper)\b/, c: /\b(pulp|paper mill|bot giay)\b/ },
+    { q: /\b(benh vien|y te|hospital|medical)\b/, c: /\b(benh vien|hospital|medical)\b/ },
   ];
 
   const CASE_SENSITIVE_GLOSS_KEYS = new Set(["do", "ro", "was", "ct", "ir"]);
   function searchOfflineGlossary(query, respLang) {
     const rawQ = String(query || "");
     const f = foldOfflineText(rawQ);
-    const qTokens = new Set((f.match(/[a-z0-9/.]+/g) || []).filter((w) => w.length >= 2));
+    const qTokens = new Set(
+      (f.match(/[a-z0-9/.]+/g) || []).map((w) => w.replace(/^\.+|\.+$/g, "")).filter((w) => w.length >= 2)
+    );
     const rawUpperTokens = new Set((rawQ.match(/\b[A-Z]{2,5}\b/g) || []));
     const isVi = respLang === "vi";
     const hits = [];
@@ -2733,7 +2980,7 @@
 
   /* ── Distilled 6-Language Neural Semantic Router Loader (1.06 MB INT8, < 1 ms, Zero Hallucination) ── */
   const ROUTER_JS_URL = `${ASSETS_PREFIX}kb_semantic_router.js?v=7`;
-  const WEB_STT_JS_URL = `${ASSETS_PREFIX}tinyasr_web_stt.js?v=1`;
+  const WEB_STT_JS_URL = `${ASSETS_PREFIX}tinyasr_web_stt.js?v=2`;
   let webSttScriptPromise = null;
   function ensureWebOfflineStt() {
     if (window.WaterTechWebOfflineStt) {
@@ -2793,27 +3040,33 @@
     const respLang = detectQueryLang(query, uiLang);
     const glossaryHits = (respLang === "en" || respLang === "vi") ? searchOfflineGlossary(query, respLang) : [];
     const foldedQ = foldOfflineText(query);
-    const rawTokens = (foldedQ.match(/[a-z0-9.:/-]+/g) || []).filter((w) => w.length >= 2);
-    if (!rawTokens.length) return glossaryHits;
+    const allRawTokens = (foldedQ.match(/[a-z0-9.:/-]+/g) || [])
+      .map((w) => w.replace(/^[.:/-]+|[.:/-]+$/g, ""))
+      .filter((w) => w.length >= 2);
+    const rawTokens = allRawTokens.filter((w) => !OFFLINE_STOPWORDS.has(w));
+    if (!rawTokens.length && !allRawTokens.length) return glossaryHits;
 
-    // Expand bilingual wastewater synonyms cleanly
+    // Expand bilingual wastewater synonyms cleanly (only on meaningful content tokens & multi-word phrases)
     const expanded = new Set(rawTokens);
     for (const grp of WT_OFFLINE_SYNONYMS) {
       let hit = false;
       for (const term of grp) {
-        if (foldedQ.includes(term) || rawTokens.includes(term)) {
+        if ((term.includes(" ") && foldedQ.includes(term)) || rawTokens.includes(term)) {
           hit = true;
           break;
         }
       }
       if (hit) {
-        for (const term of grp) expanded.add(term);
+        for (const term of grp) {
+          if (!OFFLINE_STOPWORDS.has(term)) expanded.add(term);
+        }
       }
     }
     const tokens = Array.from(expanded);
     const allCards = [...((kb && kb.cards) || []), ...loadCachedProCards()];
     if (!allCards.length) return glossaryHits;
 
+    const isDomesticAsk = DOMESTIC_INTENT_RE.test(foldedQ);
     const pageToMatch = activePage || currentFile;
     function termMatches(hayText, tokenSet, term) {
       if (term.length <= 3 && /^[a-z0-9]+$/.test(term)) {
@@ -2834,21 +3087,30 @@
       const haySet = new Set(hay.match(/[a-z0-9]+/g) || []);
 
       let score = 0;
-      if (foldedQ.length >= 4 && hay.includes(foldedQ)) score += 12;
+      if (foldedQ.length >= 6 && hay.includes(foldedQ)) score += 14;
       for (const t of rawTokens) {
-        if (termMatches(fTitle, titleSet, t)) score += 6.0;
+        if (termMatches(fTitle, titleSet, t)) score += 6.5;
         if (termMatches(fConst, constSet, t)) score += 5.0;
-        if (termMatches(fSum, sumSet, t)) score += 2.5;
+        if (termMatches(fSum, sumSet, t)) score += 2.2;
         if (termMatches(fTags, tagSet, t)) score += 2.0;
       }
       for (const t of tokens) {
         if (rawTokens.includes(t)) continue;
         if (termMatches(fTitle, titleSet, t)) score += 2.2;
         else if (termMatches(fConst, constSet, t)) score += 1.8;
-        else if (termMatches(hay, haySet, t)) score += 0.8;
+        else if (termMatches(hay, haySet, t)) score += 0.7;
+      }
+      // Domain-intent guardrail: prevent domestic sewage questions from matching niche industrial streams (e.g. slaughterhouse!)
+      let domainPenalty = 0;
+      for (const rule of INDUSTRIAL_SPEC_TERMS) {
+        const qHas = rule.q.test(foldedQ);
+        const cHas = rule.c.test(fTitle);
+        if (qHas && cHas) score += 14;
+        else if (isDomesticAsk && !qHas && cHas) domainPenalty += 28;
       }
       if (score > 0 && c.lab_url && pageToMatch && c.lab_url.endsWith(pageToMatch)) score += 2.5;
-      return { card: c, score, kwScore: score, semScore: 0 };
+      score = Math.max(0, score - domainPenalty);
+      return { card: c, score, kwScore: score, semScore: 0, domainPenalty };
     });
 
     // Hybrid Neural Semantic Fusion (6-lang distilled E5-96 router, < 1 ms, bit-verified!)
@@ -2865,7 +3127,7 @@
             const byId = new Map(scored.map((x) => [x.card.id, x]));
             semHits.forEach((sh, rank) => {
               const row = byId.get(sh.id);
-              if (!row) return;
+              if (!row || row.domainPenalty > 0) return;
               row.semScore = sh.score;
               // Calibrated hybrid boost: exact keywords stay #1, while paraphrased / ES / JA / ZH / AR jump cleanly!
               const rrfBoost = 11.5 / (rank + 1.8);
@@ -2878,11 +3140,11 @@
     } catch (_) {}
 
     const kbHits = scored
-      .filter((x) => x.kwScore >= 3.5 || (usedSemantic && x.semScore >= 0.08))
+      .filter((x) => x.domainPenalty === 0 && (x.kwScore >= 4.0 || (usedSemantic && x.semScore >= 0.10)))
       .sort((a, b) => b.score - a.score)
       .slice(0, glossaryHits.length ? 2 : 3)
       .map((x) => {
-        if (usedSemantic && x.semScore >= 0.08) {
+        if (usedSemantic && x.semScore >= 0.10) {
           return Object.assign({}, x.card, { _semUsed: true, _semScore: x.semScore });
         }
         return x.card;
@@ -3179,6 +3441,22 @@
     const pack = (respLang === "es" || respLang === "ja" || respLang === "zh" || respLang === "ar")
       ? (kbLangCache[respLang] || null)
       : null;
+
+    // 1. Direct Comparison Synthesizer ("sự khác nhau giữa MBR và MBBR", "so sánh A và B", "A vs B")
+    if (isComparisonQuery(rawQuery || "")) {
+      const curated = matchCuratedComparison(rawQuery || "", respLang);
+      if (curated) {
+        const cmpHdr = isVi
+          ? "📡 **Trợ lý Offline · ⚖️ So sánh kỹ thuật chuẩn**"
+          : "📡 **Offline Assistant · ⚖️ Direct Engineering Comparison**";
+        let out = `${cmpHdr}\n\n⚖️ **${curated.title}**\n\n${curated.body}`;
+        if (curated.lab_url && (!activePage || activePage === "index.html" || !curated.lab_url.endsWith(activePage))) {
+          out += `\n\n• 🧪 [${ui.lab}](${curated.lab_url})`;
+        }
+        return out;
+      }
+    }
+
     const list = (hits || []).slice(0, maxCards || 3);
     if (!list.length) return ui.empty;
     const usedNeural = list.some((h) => h && h._semUsed);
@@ -3201,6 +3479,14 @@
         b += `\n• 🧪 [${ui.lab}](${h.lab_url})`;
       }
       return b;
+    }
+
+    // 2. Generic 2-Card Side-by-Side Comparison whenever user compares any 2 distinct matched topics
+    if (isComparisonQuery(rawQuery || "") && list.length >= 2) {
+      const cmpTitle = isVi ? "⚖️ **So sánh nhanh 2 nội dung liên quan nhất:**" : "⚖️ **Side-by-Side Comparison:**";
+      const aBlock = renderCard(list[0], "**1️⃣ ");
+      const bBlock = renderCard(list[1], "**2️⃣ ");
+      return `${hdr}\n\n${cmpTitle}\n\n${aBlock}\n\n---\n\n${bBlock}`;
     }
 
     const topBlock = renderCard(list[0], ui.best);
@@ -3642,14 +3928,15 @@
       const txt = document.createElement("span");
       txt.style.cssText = "flex:1;min-width:0;";
       const lCode = String(lang || "en").toLowerCase().slice(0, 2);
+      const hasLocalLlm = isNativeBridge();
       const netMsg = {
-        vi: { on: "✅ Đã có mạng trở lại — chuyển về Online", off: "⚠️ Mất mạng — đã chuyển sang Offline (KB + Qwen3 + Voice)", close: "Đóng thông báo" },
-        en: { on: "✅ Back online — switched to Online", off: "⚠️ Offline — switched to Offline mode (KB + Qwen3 + Voice)", close: "Dismiss notice" },
-        es: { on: "✅ Conexión restaurada — modo Online activo", off: "⚠️ Sin conexión — modo Offline activo (KB + Qwen3 + Voz)", close: "Cerrar aviso" },
-        ja: { on: "✅ オンライン復帰 — オンラインモードに切替", off: "⚠️ オフライン — オフラインモードに切替 (KB + Qwen3 + 音声)", close: "通知を閉じる" },
-        zh: { on: "✅ 网络已恢复 — 已切回在线模式", off: "⚠️ 已离线 — 已切换离线模式 (KB + Qwen3 + 语音)", close: "关闭提示" },
-        ar: { on: "✅ عاد الاتصال — تم التبديل للوضع المتصل", off: "⚠️ دون اتصال — تم التبديل للوضع المحلي (KB + Qwen3 + صوت)", close: "إغلاق الإشعار" },
-      }[lCode] || { on: "✅ Back online — switched to Online", off: "⚠️ Offline — switched to Offline mode (KB + Qwen3 + Voice)", close: "Dismiss notice" };
+        vi: { on: "✅ Đã có mạng trở lại — chuyển về Online", off: hasLocalLlm ? "⚠️ Mất mạng — đã chuyển sang Offline (KB + Qwen3 + Voice)" : "⚠️ Mất mạng — đã chuyển sang Offline (Sổ tay AI + Voice STT)", close: "Đóng thông báo" },
+        en: { on: "✅ Back online — switched to Online", off: hasLocalLlm ? "⚠️ Offline — switched to Offline mode (KB + Qwen3 + Voice)" : "⚠️ Offline — switched to Offline mode (AI Handbook + Voice STT)", close: "Dismiss notice" },
+        es: { on: "✅ Conexión restaurada — modo Online activo", off: hasLocalLlm ? "⚠️ Sin conexión — modo Offline activo (KB + Qwen3 + Voz)" : "⚠️ Sin conexión — modo Offline activo (Manual AI + Voz)", close: "Cerrar aviso" },
+        ja: { on: "✅ オンライン復帰 — オンラインモードに切替", off: hasLocalLlm ? "⚠️ オフライン — オフラインモードに切替 (KB + Qwen3 + 音声)" : "⚠️ オフライン — オフラインモードに切替 (AIハンドブック + 音声)", close: "通知を閉じる" },
+        zh: { on: "✅ 网络已恢复 — 已切回在线模式", off: hasLocalLlm ? "⚠️ 已离线 — 已切换离线模式 (KB + Qwen3 + 语音)" : "⚠️ 已离线 — 已切换离线模式 (AI手册 + 离线语音)", close: "关闭提示" },
+        ar: { on: "✅ عاد الاتصال — تم التبديل للوضع المتصل", off: hasLocalLlm ? "⚠️ دون اتصال — تم التبديل للوضع المحلي (KB + Qwen3 + صوت)" : "⚠️ دون اتصال — تم التبديل للوضع المحلي (دليل AI + صوت)", close: "إغلاق الإشعار" },
+      }[lCode] || { on: "✅ Back online — switched to Online", off: "⚠️ Offline — switched to Offline mode (AI Handbook + Voice STT)", close: "Dismiss notice" };
       txt.textContent = online ? netMsg.on : netMsg.off;
       el.appendChild(txt);
       const x = document.createElement("button");
@@ -3721,7 +4008,10 @@
       }
       if (footSpan) {
         if (isOff) {
-          footSpan.textContent = lang === "vi" ? "📡 Offline · KB + Qwen3 + Voice STT" : "📡 Offline · KB + Qwen3 + Voice STT";
+          const hasLocalLlm = isNativeBridge();
+          footSpan.textContent = lang === "vi"
+            ? (hasLocalLlm ? "📡 Offline · KB + Qwen3 + Voice STT" : "📡 Offline · Sổ tay AI + Voice STT")
+            : (hasLocalLlm ? "📡 Offline · KB + Qwen3 + Voice STT" : "📡 Offline · AI Handbook + Voice STT");
         } else {
           footSpan.textContent = lang === "vi" ? "AI + RAG Trực tuyến" : "AI + RAG Online";
         }
@@ -4086,6 +4376,7 @@
       if (isOpen) {
         syncActiveLabUI();
         warmupOfflineVoiceIfInstalled();
+        ensureSemanticRouter();
         if (typeof syncWebVoicePackUi === "function") syncWebVoicePackUi(true);
         if (isVipNow() && !cloudSyncedOnce) {
           syncCloudHistory("get");

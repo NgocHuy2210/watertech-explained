@@ -39,39 +39,44 @@ const HOTWORDS = {
   ar: "SVI MLSS BOD5 COD UASB MBBR MBR DAF SBR SRT HRT RAS WAS pH DO TSS SiO2",
 };
 
+// Unicode-aware word boundaries so Vietnamese accented letters (á, ổ, ư, ơ...) are treated as letters,
+// preventing "pháp" -> "pHáp" or "phổ" -> "pHổ" corruption under ASCII \b.
+const L = "(?<![\\p{L}\\p{N}])";
+const R = "(?![\\p{L}\\p{N}])";
+
 const VI_POST_RULES = [
-  [/\b(?:a\s*rô|aro|ai\s*rô|e\s*rô)\s*(?:tăng|tanh|tắc|tăng\s*k)\b/gi, "Aerotank"],
-  [/\b(oxy\s+hòa\s+tan|nồng\s+độ\s+oxy(?:\s+hòa\s+tan)?|đo|chỉ\s+số|giảm|tăng)\s+do\b/gi, "$1 DO"],
-  [/\bdo\s+(giảm|tăng|đạt|dưới|trên|thấp|cao|<|>|=|\d)/gi, "DO $1"],
-  [/\b(?:m\s*p\s*p\s*r|m\s*b\s*b\s*r|em\s*bi\s*bi\s*a)\b/gi, "MBBR"],
-  [/\b(?:m\s*b\s*r|em\s*bi\s*a)\b/gi, "MBR"],
-  [/\b(?:u\s*a\s*s\s*b|u\s*a\s*ét\s*bê)\b/gi, "UASB"],
-  [/\b(?:s\s*v\s*i|ét\s*vê\s*i)\b/gi, "SVI"],
-  [/\b(?:m\s*l\s*s\s*s|m\s*l\s*s)\b/gi, "MLSS"],
-  [/\b(?:q\s*c\s*v\s*n|quy\s*chuẩn\s*việt\s*nam)\s*(\d+)/gi, "QCVN $1"],
-  [/\b(?:t\s*c\s*v\s*n)\s*(\d+)/gi, "TCVN $1"],
-  [/\btỷ\s+lệ\s+(?:f|ép)\s+(?:trên|chia)\s+(?:m|mờ)\b/gi, "tỷ lệ F/M"],
-  [/\bb\s*o\s*d\s*5\b/gi, "BOD5"],
-  [/\bc\s*o\s*d\b/gi, "COD"],
-  [/\bt\s*s\s*s\b/gi, "TSS"],
-  [/\bp\s*h\b/gi, "pH"],
-  [/\bs\s*r\s*t\b/gi, "SRT"],
-  [/\bh\s*r\s*t\b/gi, "HRT"],
-  [/\ba\s*2\s*\/\s*o\b/gi, "A2/O"],
-  [/\ba\s*o\s*p\b/gi, "AOP"],
+  [new RegExp(L + "(?:a\\s*rô|aro|ai\\s*rô|e\\s*rô)\\s*(?:tăng|tanh|tắc|tăng\\s*k)" + R, "giu"), "Aerotank"],
+  [new RegExp(L + "(oxy\\s+hòa\\s+tan|nồng\\s+độ\\s+oxy(?:\\s+hòa\\s+tan)?|đo|chỉ\\s+số|giảm|tăng)\\s+do" + R, "giu"), "$1 DO"],
+  [new RegExp(L + "do\\s+(giảm|tăng|đạt|dưới|trên|thấp|cao|<|>|=|\\d)", "giu"), "DO $1"],
+  [new RegExp(L + "(?:m\\s*p\\s*p\\s*r|m\\s*b\\s*b\\s*r|em\\s*bi\\s*bi\\s*a)" + R, "giu"), "MBBR"],
+  [new RegExp(L + "(?:m\\s*b\\s*r|em\\s*bi\\s*a)" + R, "giu"), "MBR"],
+  [new RegExp(L + "(?:u\\s*a\\s*s\\s*b|u\\s*a\\s*ét\\s*bê)" + R, "giu"), "UASB"],
+  [new RegExp(L + "(?:s\\s*v\\s*i|ét\\s*vê\\s*i)" + R, "giu"), "SVI"],
+  [new RegExp(L + "(?:m\\s*l\\s*s\\s*s|m\\s*l\\s*s)" + R, "giu"), "MLSS"],
+  [new RegExp(L + "(?:q\\s*c\\s*v\\s*n|quy\\s*chuẩn\\s*việt\\s*nam)\\s*(\\d+)", "giu"), "QCVN $1"],
+  [new RegExp(L + "(?:t\\s*c\\s*v\\s*n)\\s*(\\d+)", "giu"), "TCVN $1"],
+  [new RegExp(L + "tỷ\\s+lệ\\s+(?:f|ép)\\s+(?:trên|chia)\\s+(?:m|mờ)" + R, "giu"), "tỷ lệ F/M"],
+  [new RegExp(L + "b\\s*o\\s*d\\s*5" + R, "giu"), "BOD5"],
+  [new RegExp(L + "c\\s*o\\s*d" + R, "giu"), "COD"],
+  [new RegExp(L + "t\\s*s\\s*s" + R, "giu"), "TSS"],
+  [new RegExp(L + "p\\s*h" + R, "giu"), "pH"],
+  [new RegExp(L + "s\\s*r\\s*t" + R, "giu"), "SRT"],
+  [new RegExp(L + "h\\s*r\\s*t" + R, "giu"), "HRT"],
+  [new RegExp(L + "a\\s*2\\s*\\/\\s*o" + R, "giu"), "A2/O"],
+  [new RegExp(L + "a\\s*o\\s*p" + R, "giu"), "AOP"],
 ];
 
 const EN_POST_RULES = [
-  [/\b(increase|decrease|adjust|pump|return|check|raising|lower)\s+her\s+S\b/gi, "$1 RAS"],
-  [/\b(increase|decrease|adjust|pump|return|check)\s+our\s+S\b/gi, "$1 RAS"],
-  [/\b(?:M\s*P\s*P\s*R|M\s*B\s*B\s*R)\b/gi, "MBBR"],
-  [/\bU\s*A\s*S\s*B\b/gi, "UASB"],
-  [/\bS\s*V\s*I\b/gi, "SVI"],
-  [/\bM\s*L\s*S\s*S\b/gi, "MLSS"],
-  [/\bS\s*R\s*T\b/gi, "SRT"],
-  [/\bH\s*R\s*T\b/gi, "HRT"],
-  [/\bB\s*O\s*D\s*5\b/gi, "BOD5"],
-  [/\bC\s*O\s*D\b/gi, "COD"],
+  [new RegExp(L + "(increase|decrease|adjust|pump|return|check|raising|lower)\\s+her\\s+S" + R, "giu"), "$1 RAS"],
+  [new RegExp(L + "(increase|decrease|adjust|pump|return|check)\\s+our\\s+S" + R, "giu"), "$1 RAS"],
+  [new RegExp(L + "(?:M\\s*P\\s*P\\s*R|M\\s*B\\s*B\\s*R)" + R, "giu"), "MBBR"],
+  [new RegExp(L + "U\\s*A\\s*S\\s*B" + R, "giu"), "UASB"],
+  [new RegExp(L + "S\\s*V\\s*I" + R, "giu"), "SVI"],
+  [new RegExp(L + "M\\s*L\\s*S\\s*S" + R, "giu"), "MLSS"],
+  [new RegExp(L + "S\\s*R\\s*T" + R, "giu"), "SRT"],
+  [new RegExp(L + "H\\s*R\\s*T" + R, "giu"), "HRT"],
+  [new RegExp(L + "B\\s*O\\s*D\\s*5" + R, "giu"), "BOD5"],
+  [new RegExp(L + "C\\s*O\\s*D" + R, "giu"), "COD"],
 ];
 
 const textEnc = new TextEncoder();
