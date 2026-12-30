@@ -1047,6 +1047,40 @@
       color: var(--primary, #38bdf8);
       background: var(--ai-btn-bg, rgba(56, 189, 248, 0.16));
     }
+    .wt-icon-btn.gender-btn {
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .wt-icon-btn.gender-btn.female {
+      color: #f472b6;
+      border-color: rgba(244, 114, 182, 0.45);
+      background: rgba(244, 114, 182, 0.1);
+    }
+    .wt-icon-btn.gender-btn.male {
+      color: #38bdf8;
+      border-color: rgba(56, 189, 248, 0.5);
+      background: rgba(56, 189, 248, 0.12);
+    }
+    html[data-wt-mode="light"] .wt-icon-btn.gender-btn.female {
+      color: #db2777;
+      border-color: rgba(219, 39, 119, 0.4);
+      background: rgba(219, 39, 119, 0.08);
+    }
+    html[data-wt-mode="light"] .wt-icon-btn.gender-btn.male {
+      color: #0284c7;
+      border-color: rgba(2, 132, 199, 0.4);
+      background: rgba(2, 132, 199, 0.08);
+    }
+    @media (max-width: 420px) {
+      #wt-chat-drawer .wt-head-actions {
+        gap: 4px !important;
+      }
+      #wt-chat-drawer .wt-icon-btn {
+        width: 28px;
+        height: 28px;
+        font-size: 13.5px;
+      }
+    }
     .wt-icon-btn.hf-on {
       color: #34d399;
       border-color: rgba(52, 211, 153, 0.7);
@@ -1693,6 +1727,10 @@
       micStop: "Stop & transcribe",
       ttsOff: "Neural voice reply: OFF (click to enable)",
       ttsOn: "Neural voice reply: ON (click to mute)",
+      genderFemaleTitle: "Voice gender: Female (click to switch to Male)",
+      genderMaleTitle: "Voice gender: Male (click to switch to Female)",
+      genderSwitchedFemale: "🎙️ Voice switched to Female.",
+      genderSwitchedMale: "🎙️ Voice switched to Male.",
       hfOff: "Hands-Free 2-Way Voice Mode (auto-listen & speak)",
       hfOn: "Stop Hands-Free 2-Way Voice Mode",
       hfListening: "🎙️ Hands-Free listening... (auto-sends on pause)",
@@ -1701,8 +1739,9 @@
       hfSpeaking: "🔊 Neural Voice speaking — tap bar to interrupt",
       hfStopBtn: "Stop",
       hfIdlePause: "🎧 Hands-Free paused after silence — tap 🎧 to resume.",
-      hfFreeDone: "⚡ Free 1-turn Hands-Free preview done. Unlock VIP for unlimited 2-way field voice + 100 Neural TTS/day!",
-      ttsFallbackNote: "ℹ️ Daily free Neural Voice preview used — switched to browser voice (VIP unlocks 100/day).",
+      hfFreeDone: "🎧 Hands-Free session paused — tap 🎧 to resume.",
+      ttsSwitchedStandardNote: "ℹ️ Today's 6 Studio Voice turns used — seamlessly switched to Unlimited Standard AI Voice (VIP unlocks 100 Studio/day).",
+      ttsFallbackNote: "ℹ️ Voice server temporarily busy — switched to device browser voice.",
       speakBtn: "🔊 Listen",
       stopSpeakBtn: "⏹ Stop",
       recStatus: (sec) => `🎙️ Listening... 0:${String(sec).padStart(2, "0")} / 0:25 (tap mic to send)`,
@@ -1718,16 +1757,21 @@
       micStop: "Bấm dừng & nhận diện",
       ttsOff: "Giọng đọc Neural tự động: ĐANG TẮT (bấm để bật)",
       ttsOn: "Giọng đọc Neural tự động: ĐANG BẬT (bấm để tắt)",
+      genderFemaleTitle: "Giọng đọc: Nữ (bấm để đổi sang giọng Nam)",
+      genderMaleTitle: "Giọng đọc: Nam (bấm để đổi sang giọng Nữ)",
+      genderSwitchedFemale: "🎙️ Đã chuyển sang giọng đọc Nữ.",
+      genderSwitchedMale: "🎙️ Đã chuyển sang giọng đọc Nam.",
       hfOff: "Đàm thoại 2 chiều rảnh tay ngoài công trường (tự nghe & tự đọc)",
       hfOn: "Tắt đàm thoại 2 chiều rảnh tay",
       hfListening: "🎙️ Đang nghe rảnh tay... (ngừng nói 1.5s sẽ tự gửi)",
       hfThinking: "🧠 AI đang phân tích...",
       hfSynthesizing: "✨ Đang tạo giọng tiếng Việt tự nhiên...",
-      hfSpeaking: "🔊 Đang đọc bằng giọng Neural — chạm thanh này để ngắt & hỏi tiếp",
+      hfSpeaking: "🔊 Đang đọc bằng giọng AI — chạm thanh này để ngắt & hỏi tiếp",
       hfStopBtn: "Dừng",
       hfIdlePause: "🎧 Đã tạm nghỉ vì không thấy tiếng nói — bấm 🎧 để nghe tiếp.",
-      hfFreeDone: "⚡ Đã xong 1 lượt nghe thử rảnh tay. Mở khóa VIP để đàm thoại 2 chiều liên tục + 100 lượt giọng Neural/ngày!",
-      ttsFallbackNote: "ℹ️ Hết 6 lượt nghe thử giọng Neural/ngày — đang dùng giọng trình duyệt (VIP mở 100 lượt/ngày).",
+      hfFreeDone: "🎧 Đã tạm dừng chế độ rảnh tay — bấm 🎧 để tiếp tục.",
+      ttsSwitchedStandardNote: "ℹ️ Bạn đã dùng hết 6 lượt giọng Studio hôm nay — tự động chuyển sang giọng AI Tiêu chuẩn (không giới hạn lượt). VIP mở 100 lượt giọng Studio/ngày!",
+      ttsFallbackNote: "ℹ️ Máy chủ giọng đọc tạm bận — đang dùng giọng trình duyệt trên máy.",
       speakBtn: "🔊 Nghe",
       stopSpeakBtn: "⏹ Dừng",
       recStatus: (sec) => `🎙️ Đang nghe... 0:${String(sec).padStart(2, "0")} / 0:25 (bấm mic để gửi)`,
@@ -1743,16 +1787,21 @@
       micStop: "Detener y transcribir",
       ttsOff: "Voz Neural automática: APAGADA",
       ttsOn: "Voz Neural automática: ACTIVADA",
+      genderFemaleTitle: "Voz: Femenina (clic para cambiar a Masculina)",
+      genderMaleTitle: "Voz: Masculina (clic para cambiar a Femenina)",
+      genderSwitchedFemale: "🎙️ Voz cambiada a Femenina.",
+      genderSwitchedMale: "🎙️ Voz cambiada a Masculina.",
       hfOff: "Modo voz manos libres bidireccional",
       hfOn: "Detener modo manos libres",
       hfListening: "🎙️ Escuchando manos libres... (envía al pausar)",
       hfThinking: "🧠 Pensando...",
       hfSynthesizing: "✨ Generando voz Neural...",
-      hfSpeaking: "🔊 Hablando (Voz Neural) — toca para interrumpir",
+      hfSpeaking: "🔊 Hablando (Voz IA) — toca para interrumpir",
       hfStopBtn: "Parar",
       hfIdlePause: "🎧 En pausa por silencio — toca 🎧 para reanudar.",
-      hfFreeDone: "⚡ Vista previa de 1 turno completada. ¡Desbloquea VIP para voz continua + 100 clips Neural/día!",
-      ttsFallbackNote: "ℹ️ Límite gratuito de voz Neural alcanzado — usando voz del navegador (VIP: 100/día).",
+      hfFreeDone: "🎧 Modo manos libres pausado — toca 🎧 para reanudar.",
+      ttsSwitchedStandardNote: "ℹ️ Usaste tus 6 turnos diarios de Voz Estudio — cambio automático a Voz IA Estándar ilimitada (VIP: 100 Estudio/día).",
+      ttsFallbackNote: "ℹ️ Servidor de voz ocupado — usando voz del navegador.",
       speakBtn: "🔊 Escuchar",
       stopSpeakBtn: "⏹ Parar",
       recStatus: (sec) => `🎙️ Escuchando... 0:${String(sec).padStart(2, "0")} / 0:25`,
@@ -1768,6 +1817,10 @@
       micStop: "停止して文字起こし",
       ttsOff: "ニューラル音声読み上げ: オフ",
       ttsOn: "ニューラル音声読み上げ: オン",
+      genderFemaleTitle: "音声タイプ: 女性（クリックで男性に切替）",
+      genderMaleTitle: "音声タイプ: 男性（クリックで女性に切替）",
+      genderSwitchedFemale: "🎙️ 女性ボイスに切り替えました。",
+      genderSwitchedMale: "🎙️ 男性ボイスに切り替えました。",
       hfOff: "ハンズフリー双方向音声モード（自動聞き取り＆読み上げ）",
       hfOn: "ハンズフリー音声モードを停止",
       hfListening: "🎙️ ハンズフリー待機中...（話し終えると自動送信）",
@@ -1776,8 +1829,9 @@
       hfSpeaking: "🔊 音声再生中 — タップして割り込み質問",
       hfStopBtn: "停止",
       hfIdlePause: "🎧 無音のため一時停止しました — 🎧 で再開。",
-      hfFreeDone: "⚡ 無料1ターン試用完了。VIPで連続ハンズフリー＆1日100回ニューラル音声を解放！",
-      ttsFallbackNote: "ℹ️ 無料ニューラル音声上限に達しました — ブラウザ音声に切替（VIPは1日100回）。",
+      hfFreeDone: "🎧 ハンズフリーを一時停止しました — 🎧 で再開。",
+      ttsSwitchedStandardNote: "ℹ️ 本日のスタジオ音声6回を使い切りました — 無制限の標準AI音声へ自動切替しました（VIPは1日100回）。",
+      ttsFallbackNote: "ℹ️ 音声サーバー混雑中 — 端末のブラウザ音声に切り替えました。",
       speakBtn: "🔊 聞く",
       stopSpeakBtn: "⏹ 停止",
       recStatus: (sec) => `🎙️ 録音中... 0:${String(sec).padStart(2, "0")} / 0:25`,
@@ -1793,16 +1847,21 @@
       micStop: "停止并识别",
       ttsOff: "神经网络语音播报: 关闭",
       ttsOn: "神经网络语音播报: 开启",
+      genderFemaleTitle: "播报音色：女声（点击切换男声）",
+      genderMaleTitle: "播报音色：男声（点击切换女声）",
+      genderSwitchedFemale: "🎙️ 已切换为女声播报。",
+      genderSwitchedMale: "🎙️ 已切换为男声播报。",
       hfOff: "免提双向语音对话模式（自动收音与播报）",
       hfOn: "停止免提双向语音模式",
       hfListening: "🎙️ 免提收音中...（停顿 1.5 秒自动发送）",
       hfThinking: "🧠 AI 思考中...",
       hfSynthesizing: "✨ 正在合成自然语音...",
-      hfSpeaking: "🔊 神经网络语音播报中 — 点击打断并继续提问",
+      hfSpeaking: "🔊 AI 语音播报中 — 点击打断并继续提问",
       hfStopBtn: "停止",
       hfIdlePause: "🎧 检测到静音已暂停 — 点击 🎧 继续。",
-      hfFreeDone: "⚡ 免费 1 轮免提体验已完成。解锁 VIP 享无限双向对话 + 每日 100 次自然语音！",
-      ttsFallbackNote: "ℹ️ 每日免费自然语音试用已达上限，已切换浏览器语音（VIP 每日 100 次）。",
+      hfFreeDone: "🎧 免提模式已暂停 — 点击 🎧 继续。",
+      ttsSwitchedStandardNote: "ℹ️ 今日 6 次演播室级语音已用完 — 已自动切换为不限量标准 AI 语音（VIP 每日 100 次演播室语音）。",
+      ttsFallbackNote: "ℹ️ 语音服务暂时繁忙 — 已切换浏览器语音。",
       speakBtn: "🔊 收听",
       stopSpeakBtn: "⏹ 停止",
       recStatus: (sec) => `🎙️ 正在录音... 0:${String(sec).padStart(2, "0")} / 0:25`,
@@ -1818,6 +1877,10 @@
       micStop: "إيقاف وتحويل النص",
       ttsOff: "القراءة الصوتية العصبية: متوقفة",
       ttsOn: "القراءة الصوتية العصبية: مفعّلة",
+      genderFemaleTitle: "نوع الصوت: أنثى (اضغط للتبديل إلى ذكر)",
+      genderMaleTitle: "نوع الصوت: ذكر (اضغط للتبديل إلى أنثى)",
+      genderSwitchedFemale: "🎙️ تم التبديل إلى الصوت النسائي.",
+      genderSwitchedMale: "🎙️ تم التبديل إلى الصوت الرجالي.",
       hfOff: "وضع المحادثة الصوتية الحرة (استماع ورد تلقائي)",
       hfOn: "إيقاف وضع المحادثة الصوتية الحرة",
       hfListening: "🎙️ جارٍ الاستماع... (توقف 1.5 ثانية للإرسال)",
@@ -1826,8 +1889,9 @@
       hfSpeaking: "🔊 جارٍ القراءة الصوتية — اضغط للمقاطعة وطرح سؤال جديد",
       hfStopBtn: "إيقاف",
       hfIdlePause: "🎧 تم الإيقاف المؤقت عند الصمت — اضغط 🎧 للمتابعة.",
-      hfFreeDone: "⚡ انتهت الجولة المجانية للمحادثة الصوتية. فعّل VIP لمحادثة صوتية غير محدودة + 100 قراءة يومياً!",
-      ttsFallbackNote: "ℹ️ بلغت حد تجربة الصوت العصبي المجانية اليوم — تم التحويل لصوت المتصفح (VIP: 100/يوم).",
+      hfFreeDone: "🎧 تم إيقاف المحادثة الصوتية — اضغط 🎧 للمتابعة.",
+      ttsSwitchedStandardNote: "ℹ️ استنفدت جولات الصوت الاستوديوي الست اليوم — تم التحويل تلقائياً لصوت الذكاء الاصطناعي القياسي غير المحدود (VIP: 100/يوم).",
+      ttsFallbackNote: "ℹ️ خادم الصوت مشغول مؤقتاً — تم التحويل لصوت المتصفح.",
       speakBtn: "🔊 استمع",
       stopSpeakBtn: "⏹ إيقاف",
       recStatus: (sec) => `🎙️ جارٍ التسجيل... 0:${String(sec).padStart(2, "0")} / 0:25`,
@@ -3824,6 +3888,7 @@
         <div class="wt-head-actions">
           <button class="wt-icon-btn" id="wt-hf-btn" type="button" title="Hands-Free 2-Way Voice Mode" aria-label="Hands-Free 2-Way Voice Mode">🎧</button>
           <button class="wt-icon-btn" id="wt-tts-btn" type="button" title="Voice reply: OFF" aria-label="Toggle voice reply">🔇</button>
+          <button class="wt-icon-btn gender-btn" id="wt-voice-gender-btn" type="button" title="Voice gender: Female" aria-label="Toggle voice gender">♀</button>
           <button class="wt-icon-btn" id="wt-new-btn" type="button" title="New chat / Clear" aria-label="New chat">＋</button>
           <button class="wt-icon-btn" id="wt-hist-btn" type="button" title="Saved chat history (VIP)" aria-label="Chat history">🕘</button>
           <button class="wt-icon-btn" id="wt-expand-btn" type="button" title="Expand / Compact width" aria-label="Toggle width">⤢</button>
@@ -3913,6 +3978,7 @@
     const photoTray = drawer.querySelector("#wt-photo-tray");
     const micBtn = drawer.querySelector("#wt-mic-btn");
     const ttsBtn = drawer.querySelector("#wt-tts-btn");
+    const voiceGenderBtn = drawer.querySelector("#wt-voice-gender-btn");
     const hfBtn = drawer.querySelector("#wt-hf-btn");
     const hfBar = drawer.querySelector("#wt-hf-bar");
     const hfText = drawer.querySelector("#wt-hf-text");
@@ -4868,8 +4934,10 @@
       }, { passive: true });
     })();
 
-    // Cross-browser Voice Q&A: MediaRecorder -> Cloudflare Whisper STT + optional SpeechSynthesis TTS
+    // Cross-browser Voice Q&A: MediaRecorder -> Cloudflare Whisper STT + 2-tier Neural TTS (Studio + Unlimited Self-Host)
     let ttsEnabled = localStorage.getItem("wt_tts_on") === "1";
+    let ttsGender = localStorage.getItem("wt_tts_gender") === "male" ? "male" : "female";
+    let standardNoticeShownDate = localStorage.getItem("wt_tts_std_notice_day") || "";
     let handsFreeMode = false;
     let handsFreeFreeTurns = 0;
     let isRecording = false;
@@ -5418,15 +5486,7 @@
 
     function scheduleNextHandsFreeTurn() {
       if (!handsFreeMode || !drawer.classList.contains("open")) return;
-      const langNow = detectStaticLang();
-      const vt = getVoiceText(langNow);
-      if (!hasActiveVipKey()) {
-        handsFreeFreeTurns += 1;
-        if (handsFreeFreeTurns >= 1) {
-          stopHandsFreeMode(vt.hfFreeDone, "");
-          return;
-        }
-      }
+      handsFreeFreeTurns += 1;
       updateHandsFreeBar("listening");
       hfLoopTimer = setTimeout(() => {
         hfLoopTimer = null;
@@ -5476,9 +5536,15 @@
         u.lang = vt.ttsLocale;
         u.rate = lang === "vi" ? 1.03 : 1.0;
         const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+        const langVoices = voices.filter(
+          (v) => v.lang && (v.lang.toLowerCase().startsWith(lang) || v.lang.toLowerCase() === vt.ttsLocale.toLowerCase())
+        );
+        const maleRx = /\b(nam|minh|an|david|daniel|alex|aaron|ryan|george|jorge|diego|otoya|ichiro|yunxi|kangkang|majed|maged|male)\b/i;
+        const femaleRx = /\b(nu|linh|hoai|my|samantha|ava|victoria|karen|monica|paulina|kyoko|ting|tingting|xiaoxiao|mariam|laila|female)\b/i;
         const match =
-          voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(lang)) ||
-          voices.find((v) => v.lang && v.lang.toLowerCase() === vt.ttsLocale.toLowerCase());
+          langVoices.find((v) => (ttsGender === "male" ? maleRx : femaleRx).test(v.name || "")) ||
+          langVoices[0] ||
+          voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(lang));
         if (match) u.voice = match;
         isSpeaking = true;
         if (handsFreeMode) {
@@ -5548,6 +5614,7 @@
               action: "voice_tts",
               text: spoken,
               lang,
+              gender: ttsGender,
               pro_key: proKey,
               device_id: devId,
             }),
@@ -5557,6 +5624,14 @@
           activeTtsAbort = null;
           const data = await res.json().catch(() => ({}));
           if (res.ok && data.ok && data.audio_base64) {
+            if (data.switched_to_standard && Number(data.studio_remaining) === 0 && !hasActiveVipKey()) {
+              const todayStr = new Date().toISOString().slice(0, 10);
+              if (standardNoticeShownDate !== todayStr) {
+                standardNoticeShownDate = todayStr;
+                try { localStorage.setItem("wt_tts_std_notice_day", todayStr); } catch (_) {}
+                showVoiceBar(vt.ttsSwitchedStandardNote, "", 6800);
+              }
+            }
             const bin = atob(data.audio_base64);
             const arr = new Uint8Array(bin.length);
             for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
@@ -5621,6 +5696,14 @@
         ttsBtn.title = ttsEnabled ? vt.ttsOn : vt.ttsOff;
         ttsBtn.classList.toggle("tts-on", ttsEnabled);
       }
+      if (voiceGenderBtn) {
+        const isMale = ttsGender === "male";
+        voiceGenderBtn.textContent = isMale ? "♂" : "♀";
+        voiceGenderBtn.title = isMale ? vt.genderMaleTitle : vt.genderFemaleTitle;
+        voiceGenderBtn.setAttribute("aria-label", voiceGenderBtn.title);
+        voiceGenderBtn.classList.toggle("male", isMale);
+        voiceGenderBtn.classList.toggle("female", !isMale);
+      }
       if (hfBtn) {
         hfBtn.title = handsFreeMode ? vt.hfOn : vt.hfOff;
         hfBtn.classList.toggle("hf-on", handsFreeMode);
@@ -5644,6 +5727,17 @@
           else stopSpeaking();
         }
         syncVoiceButtons();
+      });
+    }
+
+    if (voiceGenderBtn) {
+      voiceGenderBtn.addEventListener("click", () => {
+        unlockAudioElement();
+        ttsGender = ttsGender === "male" ? "female" : "male";
+        try { localStorage.setItem("wt_tts_gender", ttsGender); } catch (_) {}
+        syncVoiceButtons();
+        const vtNow = getVoiceText(detectStaticLang());
+        showVoiceBar(ttsGender === "male" ? vtNow.genderSwitchedMale : vtNow.genderSwitchedFemale, "", 2400);
       });
     }
 

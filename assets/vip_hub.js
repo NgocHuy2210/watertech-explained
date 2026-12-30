@@ -194,7 +194,7 @@
       vipProCol: "VIP / Pro ($12 Early Lifetime)",
       vipRows: [
         ["30 Interactive 60fps Labs", "All 30 Labs (6 languages)", "All 30 Labs + Early EP #27+ Labs"],
-        ["AI Tutor & Voice", "8 full-power Q/day (438+ RAG) · 6 Neural TTS preview", "200 Q/day (25×) · Deep RAG (438+) · Hands-Free 2-Way Voice + 100 Neural TTS/day & 15 cloud threads"],
+        ["AI Tutor & Voice", "8 full-power Q/day (438+ RAG) · Unlimited AI Voice (6 Studio/day + Standard, ♀/♂) & Hands-Free", "200 Q/day (25×) · Deep RAG (438+) · 100 Expressive Studio Voice/day (+ Unlimited Standard, ♀/♂) & 15 cloud threads"],
         ["Study Pack & SRS Cards", "100% FREE: 10 chapters, 50 worked problems + infinite offline drills, 200Q exam bank, 60 SRS cards, 6 calculators & A4 PDF", "Priority AI study roadmap generation & 3-device VIP cloud sync"],
         ["2D/3D Plant Builder", "2 AI builds/day · 2 saved · 3D + 5 layers · T01 PDF preview", "50 AI builds/day · Unlimited saves · Multi-Objective A/B/C Optimizer + Consultant Firm Branding Header + 8-Sheet CAD PDF + 7-Layer .DXF + 5-Sheet Excel BOQ"],
         ["Upcoming Pro Tools", "Core labs only", "100% included FREE forever (zero extra fees)"],
@@ -276,7 +276,7 @@
       vipProCol: "Thành viên VIP / Pro (249k / $12 trọn đời)",
       vipRows: [
         ["30 mô phỏng 60fps", "Đầy đủ 30 bài (6 ngôn ngữ)", "Toàn bộ + truy cập sớm các bài mới (EP #27+)"],
-        ["Trợ lý AI & Voice", "8 câu full sức mạnh/ngày (438+ thẻ) · 6 giọng Neural thử", "200 câu/ngày (gấp 25×) · Deep RAG (438+ thẻ QCVN/EPA) · Đàm thoại 2 chiều + 100 giọng Neural/ngày & 15 phiên"],
+        ["Trợ lý AI & Voice", "8 câu full sức mạnh/ngày (438+ thẻ) · Giọng AI không giới hạn (6 lượt Studio + Tiêu chuẩn, Nam/Nữ) & Rảnh tay", "200 câu/ngày (gấp 25×) · Deep RAG (438+ thẻ QCVN/EPA) · 100 lượt giọng Studio/ngày (+ Tiêu chuẩn không giới hạn, Nam/Nữ) & 15 phiên"],
         ["Study Pack & Card SRS", "MIỄN PHÍ 100%: 10 chương trực quan, 50 bài mẫu đổi số tự giải offline, 200 câu thi 4 cấp, 60 thẻ SRS, 6 máy tính & PDF A4", "Ưu tiên tạo lộ trình AI chuyên sâu & đồng bộ đám mây VIP 3 thiết bị"],
         ["3D Studio & Bản vẽ", "3D 5 Layer (Khử mùi/Clorin) · lưu 2 dự án · thử Tờ 01 PDF", "50 AI/ngày · Lưu không giới hạn · Tối ưu đa mục tiêu A/B/C + Khung tên/Logo công ty tư vấn + Lô 8 bản vẽ PDF TCVN + AutoCAD .DXF 7 layer + Excel 5 Sheet BOQ (TT 12/2021)"],
         ["Công cụ mới tương lai", "Các bài mô phỏng cơ bản", "Tặng miễn phí trọn đời mọi tính năng VIP mới (không thu thêm phí!)"],
@@ -358,7 +358,7 @@
       vipProCol: "Miembro VIP / Pro ($12 pago único)",
       vipRows: [
         ["30 simulaciones 60fps", "Acceso completo (6 idiomas)", "Todo + acceso anticipado EP #27+"],
-        ["Tutor IA y Voz", "8 consultas completas/día (438+ RAG) · 6 Voz Neural", "200 consultas/día (25×) · Deep RAG (438+) · Voz manos libres 2 vías + 100 Voz Neural/día y 15 hilos"],
+        ["Tutor IA y Voz", "8 consultas completas/día (438+ RAG) · Voz IA ilimitada (6 Estudio/día + Estándar, ♀/♂) y Manos libres", "200 consultas/día (25×) · Deep RAG (438+) · 100 Voz Estudio/día (+ Estándar ilimitada, ♀/♂) y 15 hilos"],
         ["Study Pack y Tarjetas SRS", "100% GRATIS: 10 capítulos, 50 problemas con variantes offline, banco 200P (4 niveles), 60 SRS, 6 calculadoras y PDF A4", "Generación prioritaria de planes IA y sincronización VIP en 3 dispositivos"],
         ["Estudio 3D y Planos", "3D 5 capas · 2 proyectos · vista previa Hoja 01", "50 IA/día · Proyectos ilimitados · Optimizador A/B/C + Membrete y logo de consultora + 8 Planos PDF + AutoCAD .DXF 7 capas + Excel BOQ 5 hojas"],
         ["Futuras herramientas", "Solo laboratorios base", "100% incluidas GRATIS para siempre"],
@@ -439,7 +439,7 @@
       vipProCol: "VIP / Pro ($12 先行買切り)",
       vipRows: [
         ["30種の60fpsラボ", "全30ラボ利用可 (6言語)", "全ラボ + 新作EP #27+先行公開"],
-        ["AIチューター＆音声", "1日8回フル機能 (438+ RAG)・音声試用6回", "1日200回 (25倍)・Deep RAG (438+)・ハンズフリー双方向音声＋1日100回ニューラル音声＆15スレッド同期"],
+        ["AIチューター＆音声", "1日8回フル機能 (438+ RAG)・無制限AI音声（スタジオ6回＋標準・男女切替）＆ハンズフリー", "1日200回 (25倍)・Deep RAG (438+)・1日100回スタジオ音声（＋無制限標準・男女切替）＆15スレッド同期"],
         ["Study Pack＆SRSカード", "完全無料：全10章・50問例題（数値変更ドリル）・200問模試・60枚SRS・計算機6種＆A4 PDF出力", "優先AI学習プラン生成＆3台VIPクラウド同期"],
         ["3D設計＆図面一式", "3D 5レイヤー・2件保存・表紙01試用PDF", "1日50回・無制限保存・多目的A/B/C最適化＋社名ロゴ表題欄＋8枚図面PDF＋7層AutoCAD .DXF＋5シートExcel概算見積"],
         ["今後の新機能", "基本ラボのみ", "今後追加されるVIPツールを永久無料で自動解放"],
@@ -520,7 +520,7 @@
       vipProCol: "VIP / Pro ($12 早鸟买断)",
       vipRows: [
         ["30 个 60fps 实验室", "全部 30 个免费使用 (6语言)", "全部 + 抢先体验 EP #27+ 新实验"],
-        ["AI 工程导师与语音", "每日 8 次满血提问 (438+ RAG) · 6 次自然语音试用", "每日 200 次 (25倍) · 深度 RAG (438+) · 免提双向语音对话 + 100 次自然语音/天 & 15 组云同步"],
+        ["AI 工程导师与语音", "每日 8 次满血提问 (438+ RAG) · 不限量 AI 语音（6 次演播室级 + 标准音色，男女声）与免提对话", "每日 200 次 (25倍) · 深度 RAG (438+) · 每日 100 次演播室语音（+ 不限量标准音色，男女声）& 15 组云同步"],
         ["Study Pack 与 SRS 卡片", "100% 免费：10 章教材 + 50 道例题（无限换数自测）+ 200 题 4 级题库 + 60 张离线 SRS + 6 计算器与 A4 PDF", "优先生成自定义 AI 学习路线与 3 设备 VIP 云同步"],
         ["3D 工作室与图纸", "3D 5图层 · 存 2 方案 · 试用封面 01 PDF", "每日 50 次 · 无限保存 · 多目标 A/B/C 优化器 + 顾问单位定制 Logo/图签 + 8 张成套 PDF 图纸 + 7 图层 .DXF + 5 表 Excel BOQ"],
         ["后续重磅新工具", "仅基础仿真", "终身免费自动解锁后续全部 VIP 新功能"],
@@ -601,7 +601,7 @@
       vipProCol: "VIP / Pro ($12 عرض مبكر)",
       vipRows: [
         ["30 مختبراً بسرعة 60fps", "جميع المختبرات الـ 30 مجاناً (6 لغات)", "الكل + وصول مبكر للمختبرات الجديدة"],
-        ["المعلم الذكي والصوت", "8 أسئلة يومياً (438+ RAG) · 6 تجارب صوت عصبي", "200 سؤال/يوم (25×) · Deep RAG (438+) · صوت حر ثنائي الاتجاه + 100 صوت يومياً و15 محادثة سحابية"],
+        ["المعلم الذكي والصوت", "8 أسئلة يومياً (438+ RAG) · صوت AI غير محدود (6 استوديوي/يوم + قياسي، ذكر/أنثى) ومحادثة حرة", "200 سؤال/يوم (25×) · Deep RAG (438+) · 100 صوت استوديوي يومياً (+ قياسي غير محدود، ذكر/أنثى) و15 محادثة سحابية"],
         ["حزمة الدراسة وبطاقات SRS", "مجاني 100%: 10 فصول و50 مسألة متجددة أوفلاين وبنك 200 سؤال و60 بطاقة SRS و6 حاسبات وPDF A4", "أولوية إنشاء خطط AI المتقدمة ومزامنة VIP على 3 أجهزة"],
         ["استوديو 3D والرسومات", "عرض 3D بـ 5 طبقات · حفظ مشروعين · غلاف 01 PDF", "50 عملية/يوم · حفظ غير محدود · محسّن البدائل A/B/C + ترويسة وشعار المكتب الاستشاري + 8 لوحات PDF + .DXF بـ 7 طبقات + Excel BOQ من 5 صفحات"],
         ["الأدوات المستقبلية", "المحاكاة الأساسية فقط", "ترقية مجانية تلقائية لكل ميزات VIP القادمة مدى الحياة"],
