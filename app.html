@@ -131,6 +131,14 @@
         <a href="study_pack.html?lang=vi">Study Pack</a>
         <a href="privacy.html">Quyền riêng tư</a>
       </nav>
+      <div class="lang-seg" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-set-lang="vi">VI</button>
+        <button type="button" class="lang-btn" data-set-lang="es">ES</button>
+        <button type="button" class="lang-btn" data-set-lang="ja">JA</button>
+        <button type="button" class="lang-btn" data-set-lang="zh">ZH</button>
+        <button type="button" class="lang-btn" data-set-lang="ar">AR</button>
+      </div>
     </div>
   </header>
 
@@ -138,58 +146,58 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <span class="pill">Dành cho kỹ sư vận hành &amp; hiện trường XLNT · Android + Web/PWA</span>
-          <h1>Trợ lý kỹ thuật xử lý nước — chạy được cả khi mất mạng</h1>
-          <p class="lead">30 lab mô phỏng 60fps, 31 máy tính thiết kế &amp; tra cứu QCVN 14/40:2025, 438 thẻ kỹ thuật, nhận giọng nói offline 6 ngôn ngữ và bộ công cụ hiện trường SV30 · camera bùn · CSV/Excel. <strong>Miễn phí phần lõi, không quảng cáo, không cần tài khoản.</strong></p>
+          <span class="pill" id="ap-pill">Dành cho kỹ sư vận hành &amp; hiện trường XLNT · Android + Web/PWA</span>
+          <h1 id="ap-h1">Trợ lý kỹ thuật xử lý nước — chạy được cả khi mất mạng</h1>
+          <p class="lead" id="ap-lead">30 lab mô phỏng 60fps, 31 máy tính thiết kế &amp; tra cứu QCVN 14/40:2025, 438 thẻ kỹ thuật, nhận giọng nói &amp; chẩn đoán ảnh offline 6 ngôn ngữ và bộ công cụ hiện trường SV30 · camera bùn · CSV/Excel. <strong>Miễn phí phần lõi, không quảng cáo, không cần tài khoản.</strong></p>
           <div class="cta-row">
             <a class="btn btn-primary" id="app-apk-btn" data-wt-cta="apk" href="https://github.com/NgocHuy2210/watertech-explained/releases/download/v2.4.3/WaterTech-Explained-v2.4.3-arm64.apk" download>⬇ Tải APK Android v2.4.3 (61 MB · arm64)</a>
-            <a class="btn btn-secondary" data-wt-cta="pwa" href="#pwa">📱 iPhone / Máy tính — cài PWA</a>
+            <a class="btn btn-secondary" id="ap-pwa-btn" data-wt-cta="pwa" href="#pwa">📱 iPhone / Máy tính — cài PWA</a>
           </div>
-          <p class="cta-note">APK trực tiếp từ GitHub Release · tự cập nhật lab qua OTA · <strong>Google Play Closed Testing từ 13/01/2027</strong> (xem mục bên dưới). Nếu bạn dùng iPhone, hãy dùng bản Web/PWA — không cần APK.</p>
+          <p class="cta-note" id="ap-cta-note">APK trực tiếp từ GitHub Release · tự cập nhật lab qua OTA · <strong>Google Play Closed Testing từ 13/01/2027</strong> (xem mục bên dưới). Nếu bạn dùng iPhone, hãy dùng bản Web/PWA — không cần APK.</p>
           <div class="stats">
-            <div class="stat"><b>30 lab</b><span>Mô phỏng 60fps: Aerotank, MBR, MBBR, SBR, UASB, DAF…</span></div>
-            <div class="stat"><b>438 thẻ</b><span>KB kỹ thuật đã kiểm chứng, kèm máy tính &amp; tra cứu QCVN</span></div>
-            <div class="stat"><b>6 ngôn ngữ</b><span>Việt · Anh · Tây Ban Nha · Nhật · Trung · Ả Rập</span></div>
-            <div class="stat"><b>0 mạng</b><span>STT/TTS offline, KB, Vision &amp; công cụ hiện trường</span></div>
+            <div class="stat"><b id="ap-st1-b">30 lab</b><span id="ap-st1-s">Mô phỏng 60fps: Aerotank, MBR, MBBR, SBR, UASB, DAF…</span></div>
+            <div class="stat"><b id="ap-st2-b">438 thẻ</b><span id="ap-st2-s">KB kỹ thuật đã kiểm chứng, kèm máy tính &amp; tra cứu QCVN</span></div>
+            <div class="stat"><b id="ap-st3-b">6 ngôn ngữ</b><span id="ap-st3-s">Việt · Anh · Tây Ban Nha · Nhật · Trung · Ả Rập</span></div>
+            <div class="stat"><b id="ap-st4-b">0 mạng</b><span id="ap-st4-s">Ảnh AI, STT/TTS offline, KB &amp; công cụ hiện trường</span></div>
           </div>
         </div>
         <div class="phone-card">
-          <img src="assets/app_preview_home_en.webp" alt="Giao diện WaterTech Explained trên Android" width="420" height="862" loading="eager" decoding="async" />
+          <img id="ap-preview-img" src="assets/app_preview_home_vi.webp" alt="Giao diện WaterTech Explained trên Android" width="420" height="862" loading="eager" decoding="async" />
         </div>
       </div>
     </section>
 
     <section>
       <div class="wrap">
-        <h2>Vì sao hợp với kỹ sư vận hành &amp; hiện trường?</h2>
-        <p class="sub">Không phải chatbot chung chung. Mọi câu trả lời đều ưu tiên thẻ kỹ thuật đã kiểm chứng và máy tính xác định; AI chỉ là lớp hỗ trợ opt-in.</p>
+        <h2 id="ap-why-h2">Vì sao hợp với kỹ sư vận hành &amp; hiện trường?</h2>
+        <p class="sub" id="ap-why-sub">Không phải chatbot chung chung. Mọi câu trả lời đều ưu tiên thẻ kỹ thuật đã kiểm chứng và máy tính xác định; AI chỉ là lớp hỗ trợ opt-in.</p>
         <div class="cards">
           <div class="card">
-            <h3>Mất sóng vẫn tra được</h3>
-            <p>Xuống hầm bơm, trạm ngầm, khu công nghiệp không có 4G: KB 438 thẻ + 31 máy tính + tra cứu QCVN 14/40:2025 vẫn chạy, không cần tài khoản.</p>
+            <h3 id="ap-c1-h">Mất sóng vẫn tra được</h3>
+            <p id="ap-c1-p">Xuống hầm bơm, trạm ngầm, khu công nghiệp không có 4G: KB 438 thẻ + 31 máy tính + tra cứu QCVN 14/40:2025 vẫn chạy, không cần tài khoản.</p>
           </div>
           <div class="card">
-            <h3>Nói &amp; nghe tiếng Việt offline</h3>
-            <p>Tải gói nhận giọng nói ~34 MB một lần; giọng đọc Android neural phát ngay cả khi máy bay. Hỗ trợ 6 ngôn ngữ cho đội ngũ đa quốc gia.</p>
+            <h3 id="ap-c2-h">Nói &amp; chẩn đoán ảnh offline</h3>
+            <p id="ap-c2-p">Tải 1 lần gói AI Ảnh (~10.5 MB) và Giọng nói (~31–37 MB) để chẩn đoán bùn/bọt &amp; đọc câu hỏi 100% không cần mạng ngay trên cả Android lẫn iPhone PWA.</p>
           </div>
           <div class="card">
-            <h3>Công cụ hiện trường thực chiến</h3>
-            <p>Hẹn giờ SV30, camera đóng dấu GPS + chẩn đoán bùn AI Vision, đo độ ồn máy thổi khí, đo độ dốc, nhật ký ca trực xuất CSV/Excel.</p>
+            <h3 id="ap-c3-h">Công cụ hiện trường thực chiến</h3>
+            <p id="ap-c3-p">Hẹn giờ SV30, camera đóng dấu GPS + chẩn đoán bùn AI Vision, đo độ ồn máy thổi khí, đo độ dốc, nhật ký ca trực xuất CSV/Excel.</p>
           </div>
         </div>
         <div class="cards cards-2" style="margin-top:14px;">
           <div class="card">
-            <h3>Học &amp; thiết kế</h3>
-            <ul>
+            <h3 id="ap-c4-h">Học &amp; thiết kế</h3>
+            <ul id="ap-c4-ul">
               <li>Study Pack miễn phí: 200 câu trắc nghiệm, 50 bài toán mẫu, 60 thẻ SRS, in PDF A4.</li>
               <li>30 lab 60fps + 31 máy tính, 6 ngôn ngữ, giao diện Sáng/Tối.</li>
               <li>Option A/B/C Process Builder, CAD PDF, AutoCAD .DXF, Excel BOQ (VIP).</li>
             </ul>
           </div>
           <div class="card">
-            <h3>Minh bạch miễn phí vs VIP</h3>
-            <ul>
-              <li><strong>Miễn phí:</strong> 30 lab, máy tính, Study Pack 200 câu, KB offline, STT/TTS 6 ngôn ngữ, Vision bùn, công cụ hiện trường.</li>
+            <h3 id="ap-c5-h">Minh bạch miễn phí vs VIP</h3>
+            <ul id="ap-c5-ul">
+              <li><strong>Miễn phí:</strong> 30 lab, máy tính, Study Pack 200 câu, KB offline, STT/TTS &amp; Vision bùn 6 ngôn ngữ, công cụ hiện trường.</li>
               <li><strong>VIP một lần:</strong> 200 câu AI Deep-RAG/ngày, AI Offline Pro 1.7B/4B, Process Builder A/B/C, 8 bản vẽ CAD PDF, DXF 7 layer, Excel BOQ 5 sheet, tối đa 3 thiết bị (qua Google Play).</li>
             </ul>
           </div>
@@ -199,14 +207,14 @@
 
     <section id="install">
       <div class="wrap">
-        <h2>Cài Android trong 3 bước</h2>
-        <p class="sub">APK v2.4.3 dành cho Android arm64 (hầu hết điện thoại/tablet từ vài năm gần đây). Khuyến nghị Android 8+ và còn trống ≥ 300 MB.</p>
+        <h2 id="ap-inst-h2">Cài Android trong 3 bước</h2>
+        <p class="sub" id="ap-inst-sub">APK v2.4.3 dành cho Android arm64 (hầu hết điện thoại/tablet từ vài năm gần đây). Khuyến nghị Android 8+ và còn trống ≥ 300 MB.</p>
         <div class="steps">
-          <div class="step"><span class="step-num">1</span><div><b>Tải APK v2.4.3 (61 MB)</b><span>Bấm nút tải phía trên hoặc <a data-wt-cta="apk" href="https://github.com/NgocHuy2210/watertech-explained/releases/download/v2.4.3/WaterTech-Explained-v2.4.3-arm64.apk" download>mở link tải trực tiếp</a>.</span></div></div>
-          <div class="step"><span class="step-num">2</span><div><b>Mở file vừa tải và cài đặt</b><span>Nếu Android hỏi, cho phép trình duyệt cài ứng dụng không rõ nguồn gốc. Không cần gỡ bản cũ nếu cùng bản v2.x.</span></div></div>
-          <div class="step"><span class="step-num">3</span><div><b>Mở app và thử một việc thật</b><span>Vào 30 Lab hoặc Máy tính để thử ngay; muốn nói offline thì mở <em>Cài đặt → Gói</em> tải gói STT (~34 MB).</span></div></div>
+          <div class="step"><span class="step-num">1</span><div><b id="ap-s1-b">Tải APK v2.4.3 (61 MB)</b><span id="ap-s1-s">Bấm nút tải phía trên hoặc <a data-wt-cta="apk" href="https://github.com/NgocHuy2210/watertech-explained/releases/download/v2.4.3/WaterTech-Explained-v2.4.3-arm64.apk" download>mở link tải trực tiếp</a>.</span></div></div>
+          <div class="step"><span class="step-num">2</span><div><b id="ap-s2-b">Mở file vừa tải và cài đặt</b><span id="ap-s2-s">Nếu Android hỏi, cho phép trình duyệt cài ứng dụng không rõ nguồn gốc. Không cần gỡ bản cũ nếu cùng bản v2.x.</span></div></div>
+          <div class="step"><span class="step-num">3</span><div><b id="ap-s3-b">Mở app và thử một việc thật</b><span id="ap-s3-s">Vào 30 Lab hoặc Máy tính để thử ngay; muốn nói offline thì mở <em>Cài đặt → Gói</em> tải gói STT (~34 MB).</span></div></div>
         </div>
-        <div class="note-box" style="margin-top:12px;">
+        <div class="note-box" id="ap-inst-note" style="margin-top:12px;">
           <strong>Lưu ý dung lượng:</strong> AI Offline Pro (1.7B ~1.06 GB, bản Ultra 4B ~2.38 GB) là <em>tùy chọn</em> trong Cài đặt → AI Pro Offline, chỉ nên tải nếu máy đủ RAM (≥ 6–8 GB) và bạn thực sự cần. Không bắt buộc để dùng lab, máy tính, KB, STT/TTS hay Vision.
         </div>
       </div>
@@ -214,30 +222,30 @@
 
     <section id="pwa">
       <div class="wrap">
-        <h2>iPhone, iPad, máy tính — dùng Web/PWA (không cần APK)</h2>
-        <p class="sub">Toàn bộ 30 lab, máy tính, Study Pack và KB chạy trên trình duyệt. Cài thành biểu tượng màn hình chính để dùng gần như app và mở nhanh khi không có mạng.</p>
+        <h2 id="ap-pwa-h2">iPhone, iPad, máy tính — dùng Web/PWA (không cần APK)</h2>
+        <p class="sub" id="ap-pwa-sub">Toàn bộ 30 lab, máy tính, Study Pack, KB, AI Chẩn đoán Ảnh offline và Giọng nói offline đều chạy ngay trên trình duyệt. Cài ra màn hình chính để mở nhanh cả khi bật Chế độ Máy bay.</p>
         <div class="split">
           <div class="card">
-            <h3>iPhone / iPad (Safari)</h3>
-            <ul>
+            <h3 id="ap-ios-h">iPhone / iPad (Safari)</h3>
+            <ul id="ap-ios-ul">
               <li>Mở <a data-wt-cta="web" href="index.html?lang=vi">watertechexplained.tech</a> bằng Safari.</li>
               <li>Bấm nút <strong>Chia sẻ</strong> (biểu tượng mũi tên lên) → <strong>Thêm vào Màn hình chính</strong> → <strong>Thêm</strong>.</li>
               <li>Mở từ màn hình chính → bấm nút <strong>💬 AI → 📦 Offline</strong> để tải 1 lần: <strong>AI Chẩn đoán Ảnh offline (~10.5 MB)</strong>, <strong>Giọng nói offline (~31–37 MB)</strong> và <strong>Lưu sẵn Công cụ lõi (~2 MB)</strong> — chạy được cả khi bật Chế độ Máy bay!</li>
             </ul>
           </div>
           <div class="card">
-            <h3>Android / Windows / macOS (Chrome, Edge)</h3>
-            <ul>
-              <li>Mở <a data-wt-cta="web" href="index.html">watertechexplained.tech</a>.</li>
+            <h3 id="ap-desk-h">Android / Windows / macOS (Chrome, Edge)</h3>
+            <ul id="ap-desk-ul">
+              <li>Mở <a data-wt-cta="web" href="index.html?lang=vi">watertechexplained.tech</a>.</li>
               <li>Chọn menu trình duyệt → <strong>Cài ứng dụng</strong> / <strong>Thêm vào màn hình chính</strong>.</li>
               <li>Hoặc dùng trực tiếp trên web — không cần đăng ký tài khoản.</li>
             </ul>
           </div>
         </div>
         <div class="cta-row" style="margin-top:14px;">
-          <a class="btn btn-secondary" data-wt-cta="web" href="index.html?lang=vi">🌐 Mở Web App đầy đủ</a>
-          <a class="btn btn-secondary" data-wt-cta="tools" href="tools/vi/index.html">🧮 Mở 31 máy tính miễn phí</a>
-          <a class="btn btn-secondary" data-wt-cta="labs" href="index.html?lang=vi#labs-section">🧪 Xem 30 lab mô phỏng</a>
+          <a class="btn btn-secondary" id="ap-btn-web" data-wt-cta="web" href="index.html?lang=vi">🌐 Mở Web App đầy đủ</a>
+          <a class="btn btn-secondary" id="ap-btn-tools" data-wt-cta="tools" href="tools/vi/index.html">🧮 Mở 31 máy tính miễn phí</a>
+          <a class="btn btn-secondary" id="ap-btn-labs" data-wt-cta="labs" href="index.html?lang=vi#labs-section">🧪 Xem 30 lab mô phỏng</a>
         </div>
       </div>
     </section>
@@ -245,23 +253,15 @@
     <section id="closed-testing">
       <div class="wrap">
         <div class="card" style="padding:20px;">
-          <span class="badge badge-amber">Google Play · Closed Testing</span>
-          <h2 style="margin-top:10px;">Bản Google Play chính thức: đợt Closed Testing bắt đầu 13/01/2027</h2>
-          <p class="sub" style="margin-bottom:10px;">Google yêu cầu các tài khoản nhà phát triển mới có tối thiểu 12 người dùng thật cài và giữ app trong 14 ngày trước khi mở công khai. Mình đang mời các kỹ sư vận hành/hiện trường dùng Android tham gia đợt test này.</p>
-          <ul class="check-list">
+          <span class="badge badge-amber" id="ap-ct-badge">Google Play · Closed Testing</span>
+          <h2 id="ap-ct-h2" style="margin-top:10px;">Bản Google Play chính thức: đợt Closed Testing bắt đầu 13/01/2027</h2>
+          <p class="sub" id="ap-ct-sub" style="margin-bottom:10px;">Google yêu cầu các tài khoản nhà phát triển mới có tối thiểu 12 người dùng thật cài và giữ app trong 14 ngày trước khi mở công khai. Mình đang mời các kỹ sư vận hành/hiện trường dùng Android tham gia đợt test này.</p>
+          <ul class="check-list" id="ap-ct-ul">
             <li>Đợt test dự kiến kéo dài 14 ngày (13/01 → 27/01/2027); người tham gia cần cài từ Google Play và giữ app trong suốt đợt test.</li>
             <li>Link nhóm tester + link cài Google Play sẽ được cập nhật tại trang này khi Play mở (chỉ dùng link chính thức, không mua/bán lượt cài).</li>
             <li>Tester hợp lệ sẽ nhận mã VIP Pro 90 ngày để cảm ơn và dùng thử các tính năng CAD/BOQ/AI nâng cao (chi tiết gửi khi xác nhận tham gia).</li>
             <li>Trong lúc chờ Play, bạn có thể dùng ngay APK v2.4.3 hoặc bản Web/PWA ở trên — dữ liệu và trải nghiệm lab/KB giống nhau.</li>
           </ul>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="wrap">
-        <div class="lead-en">
-          <strong>English summary:</strong> WaterTech Explained is an offline-first field toolkit for wastewater operators and environmental engineers: 30 interactive 60fps labs, 31 calculators with QCVN 14/40:2025 lookup, 438 verified knowledge cards, 6-language offline voice STT/TTS, Vision diagnostics and exportable CSV/Excel shift rounds. Core features are free, ad-free and account-free. Download the Android v2.4.3 APK (61 MB, arm64) or install the Web/PWA on iPhone/desktop. Google Play Closed Testing starts January 13, 2027; the official Play link will appear on this page when open.
         </div>
       </div>
     </section>
@@ -280,6 +280,489 @@
       <div class="foot-note">WaterTech Explained · Miễn phí phần lõi · Không quảng cáo · Không bán dữ liệu người dùng.</div>
     </div>
   </footer>
+
+  <!-- Full 6-Language Localization (EN / VI / ES / JA / ZH / AR + RTL, strict standards isolation) -->
+  <script>
+    (function () {
+      var APK_URL = "https://github.com/NgocHuy2210/watertech-explained/releases/download/v2.4.3/WaterTech-Explained-v2.4.3-arm64.apk";
+      var I18N = {
+        vi: {
+          title: "WaterTech Explained App — Trợ lý kỹ thuật xử lý nước offline cho kỹ sư vận hành",
+          pill: "Dành cho kỹ sư vận hành & hiện trường XLNT · Android + Web/PWA",
+          h1: "Trợ lý kỹ thuật xử lý nước — chạy được cả khi mất mạng",
+          lead: "30 lab mô phỏng 60fps, 31 máy tính thiết kế & tra cứu QCVN 14/40:2025, 438 thẻ kỹ thuật, nhận giọng nói & chẩn đoán ảnh offline 6 ngôn ngữ và bộ công cụ hiện trường SV30 · camera bùn · CSV/Excel. <strong>Miễn phí phần lõi, không quảng cáo, không cần tài khoản.</strong>",
+          apkBtn: "⬇ Tải APK Android v2.4.3 (61 MB · arm64)",
+          pwaBtn: "📱 iPhone / Máy tính — cài PWA",
+          ctaNote: "APK trực tiếp từ GitHub Release · tự cập nhật lab qua OTA · <strong>Google Play Closed Testing từ 13/01/2027</strong> (xem mục bên dưới). Nếu bạn dùng iPhone, hãy dùng bản Web/PWA — không cần APK.",
+          stats: [
+            ["30 lab", "Mô phỏng 60fps: Aerotank, MBR, MBBR, SBR, UASB, DAF…"],
+            ["438 thẻ", "KB kỹ thuật đã kiểm chứng, kèm máy tính & tra cứu QCVN"],
+            ["6 ngôn ngữ", "Việt · Anh · Tây Ban Nha · Nhật · Trung · Ả Rập"],
+            ["0 mạng", "Ảnh AI, STT/TTS offline, KB & công cụ hiện trường"]
+          ],
+          img: "assets/app_preview_home_vi.webp",
+          whyH2: "Vì sao hợp với kỹ sư vận hành & hiện trường?",
+          whySub: "Không phải chatbot chung chung. Mọi câu trả lời đều ưu tiên thẻ kỹ thuật đã kiểm chứng và máy tính xác định; AI chỉ là lớp hỗ trợ opt-in.",
+          c1: ["Mất sóng vẫn tra được", "Xuống hầm bơm, trạm ngầm, khu công nghiệp không có 4G: KB 438 thẻ + 31 máy tính + tra cứu QCVN 14/40:2025 vẫn chạy, không cần tài khoản."],
+          c2: ["Nói & chẩn đoán ảnh offline", "Tải 1 lần gói AI Ảnh (~10.5 MB) và Giọng nói (~31–37 MB) để chẩn đoán bùn/bọt & đọc câu hỏi 100% không cần mạng ngay trên cả Android lẫn iPhone PWA."],
+          c3: ["Công cụ hiện trường thực chiến", "Hẹn giờ SV30, camera đóng dấu GPS + chẩn đoán bùn AI Vision, đo độ ồn máy thổi khí, đo độ dốc, nhật ký ca trực xuất CSV/Excel."],
+          c4H: "Học & thiết kế",
+          c4: [
+            "Study Pack miễn phí: 200 câu trắc nghiệm, 50 bài toán mẫu, 60 thẻ SRS, in PDF A4.",
+            "30 lab 60fps + 31 máy tính, 6 ngôn ngữ, giao diện Sáng/Tối.",
+            "Option A/B/C Process Builder, CAD PDF, AutoCAD .DXF, Excel BOQ (VIP)."
+          ],
+          c5H: "Minh bạch miễn phí vs VIP",
+          c5: [
+            "<strong>Miễn phí:</strong> 30 lab, máy tính, Study Pack 200 câu, KB offline, STT/TTS & Vision bùn 6 ngôn ngữ, công cụ hiện trường.",
+            "<strong>VIP một lần:</strong> 200 câu AI Deep-RAG/ngày, AI Offline Pro 1.7B/4B, Process Builder A/B/C, 8 bản vẽ CAD PDF, DXF 7 layer, Excel BOQ 5 sheet, tối đa 3 thiết bị (qua Google Play)."
+          ],
+          instH2: "Cài Android trong 3 bước",
+          instSub: "APK v2.4.3 dành cho Android arm64 (hầu hết điện thoại/tablet từ vài năm gần đây). Khuyến nghị Android 8+ và còn trống ≥ 300 MB.",
+          s1: ["Tải APK v2.4.3 (61 MB)", 'Bấm nút tải phía trên hoặc <a data-wt-cta="apk" href="' + APK_URL + '" download>mở link tải trực tiếp</a>.'],
+          s2: ["Mở file vừa tải và cài đặt", "Nếu Android hỏi, cho phép trình duyệt cài ứng dụng không rõ nguồn gốc. Không cần gỡ bản cũ nếu cùng bản v2.x."],
+          s3: ["Mở app và thử một việc thật", "Vào 30 Lab hoặc Máy tính để thử ngay; muốn nói offline thì mở <em>Cài đặt → Gói</em> tải gói STT (~34 MB)."],
+          instNote: "<strong>Lưu ý dung lượng:</strong> AI Offline Pro (1.7B ~1.06 GB, bản Ultra 4B ~2.38 GB) là <em>tùy chọn</em> trong Cài đặt → AI Pro Offline, chỉ nên tải nếu máy đủ RAM (≥ 6–8 GB) và bạn thực sự cần. Không bắt buộc để dùng lab, máy tính, KB, STT/TTS hay Vision.",
+          pwaH2: "iPhone, iPad, máy tính — dùng Web/PWA (không cần APK)",
+          pwaSub: "Toàn bộ 30 lab, máy tính, Study Pack, KB, AI Chẩn đoán Ảnh offline và Giọng nói offline đều chạy ngay trên trình duyệt. Cài ra màn hình chính để mở nhanh cả khi bật Chế độ Máy bay.",
+          iosH: "iPhone / iPad (Safari)",
+          iosUl: [
+            'Mở <a data-wt-cta="web" href="index.html?lang=vi">watertechexplained.tech</a> bằng Safari.',
+            "Bấm nút <strong>Chia sẻ</strong> (biểu tượng mũi tên lên) → <strong>Thêm vào Màn hình chính</strong> → <strong>Thêm</strong>.",
+            "Mở từ màn hình chính → bấm nút <strong>💬 AI → 📦 Offline</strong> để tải 1 lần: <strong>AI Chẩn đoán Ảnh offline (~10.5 MB)</strong>, <strong>Giọng nói offline (~31–37 MB)</strong> và <strong>Lưu sẵn Công cụ lõi (~2 MB)</strong> — chạy được cả khi bật Chế độ Máy bay!"
+          ],
+          deskH: "Android / Windows / macOS (Chrome, Edge)",
+          deskUl: [
+            'Mở <a data-wt-cta="web" href="index.html?lang=vi">watertechexplained.tech</a>.',
+            "Chọn menu trình duyệt → <strong>Cài ứng dụng</strong> / <strong>Thêm vào màn hình chính</strong>.",
+            "Hoặc dùng trực tiếp trên web — không cần đăng ký tài khoản."
+          ],
+          btnWeb: "🌐 Mở Web App đầy đủ",
+          btnTools: "🧮 Mở 31 máy tính miễn phí",
+          btnLabs: "🧪 Xem 30 lab mô phỏng",
+          ctBadge: "Google Play · Closed Testing",
+          ctH2: "Bản Google Play chính thức: đợt Closed Testing bắt đầu 13/01/2027",
+          ctSub: "Google yêu cầu các tài khoản nhà phát triển mới có tối thiểu 12 người dùng thật cài và giữ app trong 14 ngày trước khi mở công khai. Mình đang mời các kỹ sư vận hành/hiện trường dùng Android tham gia đợt test này.",
+          ctUl: [
+            "Đợt test dự kiến kéo dài 14 ngày (13/01 → 27/01/2027); người tham gia cần cài từ Google Play và giữ app trong suốt đợt test.",
+            "Link nhóm tester + link cài Google Play sẽ được cập nhật tại trang này khi Play mở (chỉ dùng link chính thức, không mua/bán lượt cài).",
+            "Tester hợp lệ sẽ nhận mã VIP Pro 90 ngày để cảm ơn và dùng thử các tính năng CAD/BOQ/AI nâng cao (chi tiết gửi khi xác nhận tham gia).",
+            "Trong lúc chờ Play, bạn có thể dùng ngay APK v2.4.3 hoặc bản Web/PWA ở trên — dữ liệu và trải nghiệm lab/KB giống nhau."
+          ]
+        },
+        en: {
+          title: "WaterTech Explained App — Offline Wastewater Engineering Toolkit (Android & iPhone PWA)",
+          pill: "Built for Wastewater Operators & Field Engineers · Android + iPhone/Desktop PWA",
+          h1: "Offline-first water & wastewater toolkit — works even with zero signal",
+          lead: "30 interactive 60fps labs, 33 deterministic engineering calculators (EPA/WEF/Metcalf & Eddy), 438 verified KB cards, 6-language offline voice & photo diagnosis, plus SV30 field tools & CSV/Excel logs. <strong>Free core, zero ads, no account required.</strong>",
+          apkBtn: "⬇ Download Android APK v2.4.3 (61 MB · arm64)",
+          pwaBtn: "📱 iPhone / Desktop — Install PWA",
+          ctaNote: "Direct APK from GitHub Releases · auto OTA lab sync · <strong>Google Play Closed Testing starts Jan 13, 2027</strong> (details below). On iPhone/iPad, install the Web/PWA — no APK needed.",
+          stats: [
+            ["30 Labs", "60fps simulators: Aerotank, MBR, MBBR, SBR, UASB, DAF…"],
+            ["438 Cards", "Verified engineering handbook + deterministic calculators"],
+            ["6 Languages", "EN · VI · ES · JA · ZH · AR (US & SI units)"],
+            ["0 Signal", "Offline Photo AI, Voice STT/TTS, KB & field tools"]
+          ],
+          img: "assets/app_preview_home_en.webp",
+          whyH2: "Why field operators & process engineers rely on it",
+          whySub: "Not a generic chatbot. Every answer prioritizes verified engineering cards and deterministic formulas; AI is strictly an opt-in layer.",
+          c1: ["Works in zero-signal basements", "Inside underground pump rooms or remote industrial plants: 438 verified KB cards + 33 calculators + 30 labs run offline with zero login."],
+          c2: ["Offline voice & photo diagnosis", "Cache Offline Photo AI (~10.5 MB) and Offline Voice (~31–37 MB) once to screen basin foam/sludge and dictate questions with zero internet on both Android & iPhone PWA."],
+          c3: ["Field-ready plant tools", "SV30 settling timer, GPS-stamped camera + AI sludge triage, blower noise meter, weir/pipe inclinometer, and CSV/Excel shift logs."],
+          c4H: "Learn, prep & design",
+          c4: [
+            "Free Study Pack: 200 operator/FE exam questions, 50 worked problems, 60 SRS cards, A4 print PDF.",
+            "30 interactive 60fps labs + 33 calculators, 6 languages, Light/Dark mode.",
+            "Option A/B/C Process Builder, vector CAD PDF, 7-layer AutoCAD .DXF, 5-sheet Excel BOQ (VIP)."
+          ],
+          c5H: "Transparent Free vs VIP",
+          c5: [
+            "<strong>Free forever:</strong> 30 labs, calculators, 200Q Study Pack, offline KB, 6-lang offline Voice & Photo Vision, field toolkit.",
+            "<strong>One-time VIP:</strong> 200/day Deep-RAG AI, Offline Qwen3 Pro 1.7B/4B, Process Builder A/B/C, 8-sheet CAD PDF, .DXF & Excel BOQ, up to 3 devices (via Google Play)."
+          ],
+          instH2: "Install on Android in 3 steps",
+          instSub: "APK v2.4.3 supports modern Android arm64 phones & tablets (Android 8+, ≥ 300 MB free space recommended).",
+          s1: ["Download APK v2.4.3 (61 MB)", 'Tap the button above or <a data-wt-cta="apk" href="' + APK_URL + '" download>open the direct release link</a>.'],
+          s2: ["Open the APK file to install", "If prompted by Android, allow your browser to install apps. No need to uninstall previous v2.x builds."],
+          s3: ["Open & try a real plant task", "Launch any of the 30 Labs or Calculators immediately; for offline speech, open <em>Settings → Packs</em> (~34–42 MB)."],
+          instNote: "<strong>Storage note:</strong> Offline AI Pro LLMs (1.7B ~1.06 GB, Ultra 4B ~2.38 GB) are completely <em>optional</em> under Settings → Offline AI Pro (recommended for ≥ 6–8 GB RAM). Labs, calculators, KB, Voice STT and Photo Vision work without them.",
+          pwaH2: "iPhone, iPad & Desktop — Web/PWA (no APK needed)",
+          pwaSub: "All 30 labs, calculators, Study Pack, 438 KB cards, Offline Photo Vision AI, and Offline Voice run directly in your browser — add to Home Screen for full-screen Airplane Mode use.",
+          iosH: "iPhone / iPad (Safari)",
+          iosUl: [
+            'Open <a data-wt-cta="web" href="index.html?lang=en">watertechexplained.tech</a> in Safari.',
+            "Tap <strong>Share</strong> (up-arrow icon) → <strong>Add to Home Screen</strong> → <strong>Add</strong>.",
+            "Launch from Home Screen → open <strong>💬 AI → 📦 Offline</strong> once to cache <strong>Offline Photo AI (~10.5 MB)</strong>, <strong>Offline Voice (~31–37 MB)</strong>, and <strong>Core Tools (~2 MB)</strong> — runs even in Airplane Mode!"
+          ],
+          deskH: "Android / Windows / macOS (Chrome, Edge)",
+          deskUl: [
+            'Open <a data-wt-cta="web" href="index.html?lang=en">watertechexplained.tech</a>.',
+            "Open the browser menu → <strong>Install App</strong> / <strong>Add to Home Screen</strong>.",
+            "Or run directly in the browser — zero account required."
+          ],
+          btnWeb: "🌐 Open Full Web App",
+          btnTools: "🧮 Open 33 Free Calculators",
+          btnLabs: "🧪 Explore 30 Interactive Labs",
+          ctBadge: "Google Play · Closed Testing",
+          ctH2: "Official Google Play release: Closed Testing starts Jan 13, 2027",
+          ctSub: "Google requires new developer accounts to run a 14-day closed test with at least 12 real Android testers before public launch. Field engineers and operators are welcome to join.",
+          ctUl: [
+            "Closed testing runs 14 days (Jan 13 → Jan 27, 2027); testers install from Google Play and keep the app installed for 14 days.",
+            "The official Google Group + Play opt-in URL will be posted on this page on Jan 13 (100% genuine testing, no paid installs).",
+            "Verified testers receive a 90-day PRO VIP thank-you key to evaluate CAD/DXF/BOQ & Deep-RAG tools.",
+            "Meanwhile, you can test APK v2.4.3 or the Web/PWA above right now — same labs, calculators, and offline KB."
+          ]
+        },
+        es: {
+          title: "App WaterTech Explained — Ingeniería de Aguas Residuales Offline (Android y PWA)",
+          pill: "Para operadores e ingenieros de PTAR · Android + Web/PWA",
+          h1: "Asistente técnico de tratamiento de aguas — funciona sin señal",
+          lead: "30 laboratorios interactivos a 60fps, calculadoras deterministas (CONAGUA/WEF), 438 fichas técnicas verificadas, diagnóstico de fotos y voz offline en 6 idiomas y herramientas de campo SV30. <strong>Núcleo gratis, sin anuncios ni cuenta.</strong>",
+          apkBtn: "⬇ Descargar APK Android v2.4.3 (61 MB · arm64)",
+          pwaBtn: "📱 iPhone / PC — Instalar PWA",
+          ctaNote: "APK directo desde GitHub Releases · actualización OTA automática · <strong>Google Play Closed Testing desde el 13/01/2027</strong>. En iPhone usa la Web/PWA.",
+          stats: [
+            ["30 Labs", "Simuladores 60fps: Aerotank, MBR, MBBR, SBR, UASB, DAF…"],
+            ["438 Fichas", "Base técnica verificada + calculadoras de diseño"],
+            ["6 Idiomas", "ES · EN · VI · JA · ZH · AR (SI y US)"],
+            ["0 Señal", "IA de fotos, voz STT/TTS, fichas y herramientas offline"]
+          ],
+          img: "assets/app_preview_home_en.webp",
+          whyH2: "¿Por qué sirve a operadores e ingenieros en planta?",
+          whySub: "No es un chatbot genérico: prioriza fichas verificadas y fórmulas deterministas; la IA es opcional.",
+          c1: ["Consulta sin cobertura", "En sótanos de bombeo o plantas remotas: 438 fichas técnicas, calculadoras y laboratorios operan 100% offline."],
+          c2: ["Voz y diagnóstico de fotos offline", "Descarga una vez IA de Fotos (~10.5 MB) y Voz (~31 MB) para analizar espumas/lodos sin internet en Android e iPhone PWA."],
+          c3: ["Herramientas reales de campo", "Temporizador SV30, cámara con sello GPS + diagnóstico IA de lodos, sonómetro, inclinómetro y bitácora CSV/Excel."],
+          c4H: "Aprende y diseña",
+          c4: [
+            "Study Pack gratis: 200 preguntas de examen, 50 problemas resueltos, 60 tarjetas SRS y PDF A4.",
+            "30 laboratorios a 60fps + calculadoras en 6 idiomas y modo Claro/Oscuro.",
+            "Process Builder A/B/C, planos CAD PDF, .DXF y Excel BOQ (VIP)."
+          ],
+          c5H: "Transparencia: Gratis vs VIP",
+          c5: [
+            "<strong>Gratis:</strong> 30 labs, calculadoras, Study Pack 200P, KB offline, Voz y Visión IA offline, herramientas de campo.",
+            "<strong>VIP pago único:</strong> 200 consultas Deep-RAG/día, IA Offline Pro 1.7B/4B, Process Builder A/B/C, CAD PDF, .DXF y BOQ hasta 3 dispositivos."
+          ],
+          instH2: "Instala en Android en 3 pasos",
+          instSub: "APK v2.4.3 para Android arm64 (Android 8+, ≥ 300 MB libres).",
+          s1: ["Descarga el APK v2.4.3 (61 MB)", 'Pulsa el botón superior o <a data-wt-cta="apk" href="' + APK_URL + '" download>abre el enlace directo</a>.'],
+          s2: ["Abre el archivo para instalar", "Si Android lo pide, permite instalar desde el navegador."],
+          s3: ["Prueba una tarea real", "Abre cualquier laboratorio o calculadora; para voz offline ve a <em>Ajustes → Paquetes</em>."],
+          instNote: "<strong>Espacio:</strong> Los LLM Offline Pro (1.7B / 4B) son <em>opcionales</em>. Labs, calculadoras, KB, voz y visión funcionan sin ellos.",
+          pwaH2: "iPhone, iPad y PC — usa la Web/PWA (sin APK)",
+          pwaSub: "Todos los labs, calculadoras, Study Pack, diagnóstico de fotos offline y voz offline corren directo en el navegador.",
+          iosH: "iPhone / iPad (Safari)",
+          iosUl: [
+            'Abre <a data-wt-cta="web" href="index.html?lang=es">watertechexplained.tech</a> en Safari.',
+            "Toca <strong>Compartir</strong> (⬆️) → <strong>Añadir a pantalla de inicio</strong> → <strong>Añadir</strong>.",
+            "Abre desde inicio → toca <strong>💬 IA → 📦 Offline</strong> para guardar <strong>IA Fotos (~10.5 MB)</strong>, <strong>Voz (~31 MB)</strong> y <strong>Herramientas (~2 MB)</strong> para Modo Avión."
+          ],
+          deskH: "Android / Windows / macOS (Chrome, Edge)",
+          deskUl: [
+            'Abre <a data-wt-cta="web" href="index.html?lang=es">watertechexplained.tech</a>.',
+            "Menú del navegador → <strong>Instalar aplicación</strong>.",
+            "O úsala directo en la web sin registro."
+          ],
+          btnWeb: "🌐 Abrir Web App",
+          btnTools: "🧮 Calculadoras gratis",
+          btnLabs: "🧪 Ver 30 laboratorios",
+          ctBadge: "Google Play · Closed Testing",
+          ctH2: "Google Play oficial: Closed Testing inicia el 13/01/2027",
+          ctSub: "Google exige 12 testers reales durante 14 días antes de abrir al público. Invitamos a operadores e ingenieros con Android.",
+          ctUl: [
+            "Prueba de 14 días (13/01 → 27/01/2027) instalando desde Google Play.",
+            "El enlace oficial de Google Group + Play se publicará aquí el 13/01.",
+            "Los testers verificados reciben clave VIP Pro de 90 días como agradecimiento.",
+            "Mientras tanto puedes usar el APK v2.4.3 o la Web/PWA."
+          ]
+        },
+        ja: {
+          title: "WaterTech Explained アプリ — 水処理エンジニア向けオフライン実務ツール",
+          pill: "下水・排水処理 運転管理・現場技術者向け · Android + Web/PWA",
+          h1: "圏外でも使える水処理エンジニアリング実践アプリ",
+          lead: "60fps対話型ラボ30種、決定論的計算ツール（JSWA準拠）、検証済み438ナレッジカード、6言語オフライン音声＆写真診断AI、SV30現場ツールを搭載。<strong>基本無料・広告なし・アカウント不要。</strong>",
+          apkBtn: "⬇ Android APK v2.4.3 をダウンロード (61 MB)",
+          pwaBtn: "📱 iPhone / PC — PWA 導入ガイド",
+          ctaNote: "GitHub Release 直配布APK · 自動OTA更新 · <strong>Google Play クローズドテストは 2027年1月13日開始</strong>。iPhone/iPad は Web/PWA をご利用ください。",
+          stats: [
+            ["30 ラボ", "60fpsシミュレーション: 曝気槽・MBR・MBBR・SBR・UASB等"],
+            ["438 カード", "検証済み技術ナレッジ + 設計計算ツール"],
+            ["6 言語", "日本語 · 英語 · ベトナム語 · 西 · 中 · 亜"],
+            ["圏外対応", "写真AI・音声STT/TTS・KB・現場ツールをオフライン実行"]
+          ],
+          img: "assets/app_preview_home_en.webp",
+          whyH2: "現場運転員・設計技術者に選ばれる理由",
+          whySub: "汎用チャットボットではありません。検証済みカードと決定論的計算を最優先し、AIは補助レイヤーとして機能します。",
+          c1: ["地下ポンプ室でも圏外動作", "電波の届かない地下施設や工場排水処理場でも、438カード・計算ツール・30ラボがログイン不要で動作します。"],
+          c2: ["オフライン写真診断＆音声入力", "写真AI（約10.5 MB）と音声パック（約37 MB）を一度保存すれば、AndroidでもiPhone PWAでも機内モードで診断可能です。"],
+          c3: ["現場実務ツール群", "SV30タイマー、GPSスタンプ付き写真＆汚泥AI診断、ブロワ騒音計、勾配計、CSV/Excel点検記録。"],
+          c4H: "学習とプロセス設計",
+          c4: [
+            "無料 Study Pack: 試験対策200問・計算例題50問・SRSフラッシュカード60枚・A4印刷PDF。",
+            "30種の60fpsラボ＋計算ツール、6言語、ライト/ダーク対応。",
+            "Process Builder A/B/C、ベクターCAD PDF、AutoCAD .DXF、Excel BOQ（VIP）。"
+          ],
+          c5H: "無料機能と VIP の明確な区分",
+          c5: [
+            "<strong>無料:</strong> 全30ラボ、計算ツール、200問Study Pack、オフラインKB、6言語オフライン音声＆写真AI、現場ツール。",
+            "<strong>買い切り VIP:</strong> Deep-RAG AI 200回/日、端末内LLM 1.7B/4B、CAD PDF 8図面・DXF・Excel BOQ、最大3台。"
+          ],
+          instH2: "Android への導入（3ステップ）",
+          instSub: "Android arm64 端末向け（Android 8+、空き容量 300 MB 以上推奨）。",
+          s1: ["APK v2.4.3 (61 MB) を取得", '上のボタンまたは<a data-wt-cta="apk" href="' + APK_URL + '" download>直リンクからダウンロード</a>。'],
+          s2: ["ファイルを開いてインストール", "ブラウザからのインストール許可が出た場合は許可してください。"],
+          s3: ["すぐに現場タスクを試す", "30ラボや計算ツールを即起動。オフライン音声は <em>設定 → パック</em> から取得できます。"],
+          instNote: "<strong>容量について:</strong> 端末内LLM Pro（1.7B / 4B）は<em>任意</em>です。ラボ・計算・KB・音声・写真診断はそれなしで動作します。",
+          pwaH2: "iPhone / iPad / PC — Web/PWA 版（APK不要）",
+          pwaSub: "30ラボ・計算ツール・Study Pack・オフライン写真AI・音声入力がブラウザで完結します。",
+          iosH: "iPhone / iPad (Safari)",
+          iosUl: [
+            'Safari で <a data-wt-cta="web" href="index.html?lang=ja">watertechexplained.tech</a> を開く。',
+            "<strong>共有</strong>（⬆️）→ <strong>ホーム画面に追加</strong> → <strong>追加</strong>。",
+            "起動後 <strong>💬 AI → 📦 オフライン</strong> から <strong>写真AI（約10.5 MB）</strong>・<strong>音声（約37 MB）</strong>・<strong>主要ツール（約2 MB）</strong>を保存すれば機内モードでも利用可能！"
+          ],
+          deskH: "Android / Windows / macOS (Chrome, Edge)",
+          deskUl: [
+            '<a data-wt-cta="web" href="index.html?lang=ja">watertechexplained.tech</a> を開く。',
+            "ブラウザメニュー → <strong>アプリをインストール</strong>。",
+            "または登録不要でそのままWeb利用できます。"
+          ],
+          btnWeb: "🌐 Web アプリを開く",
+          btnTools: "🧮 無料計算ツール",
+          btnLabs: "🧪 30ラボを見る",
+          ctBadge: "Google Play · Closed Testing",
+          ctH2: "Google Play 公開予定: 2027年1月13日よりクローズドテスト開始",
+          ctSub: "Google Play の新規公開要件（12名以上の実ユーザーによる14日間テスト）に向け、Android テスターを募集しています。",
+          ctUl: [
+            "テスト期間: 2027年1月13日〜27日（14日間インストール維持）。",
+            "公式テスト参加リンクは1月13日に本ページへ掲載します。",
+            "参加確認済みテスターには90日間 VIP Pro キーを進呈します。",
+            "公開前でも上の APK v2.4.3 または Web/PWA で全コア機能をお試しいただけます。"
+          ]
+        },
+        zh: {
+          title: "WaterTech Explained 应用 — 离线水处理工程与运维助手 (Android & iPhone PWA)",
+          pill: "面向污水处理运维与现场工程师 · Android + Web/PWA",
+          h1: "水处理工程技术助手 — 断网也能全功能运行",
+          lead: "30 个 60fps 交互仿真实验、确定性工艺计算器（参照 GB 50014）、438 张验证知识卡、6 语离线语音与照片识病 AI，以及 SV30 现场工具。<strong>核心免费、零广告、免注册。</strong>",
+          apkBtn: "⬇ 下载 Android APK v2.4.3 (61 MB · arm64)",
+          pwaBtn: "📱 iPhone / 电脑 — 安装 PWA",
+          ctaNote: "GitHub Release 直装 APK · 自动 OTA 更新 · <strong>Google Play 封闭测试将于 2027/01/13 开启</strong>。iPhone/iPad 请直接使用 Web/PWA。",
+          stats: [
+            ["30 实验", "60fps 仿真：曝气池、MBR、MBBR、SBR、UASB、DAF…"],
+            ["438 卡片", "经核验的工程知识库 + 工艺计算器"],
+            ["6 种语言", "中 · 英 · 越 · 西 · 日 · 阿"],
+            ["0 网络", "离线照片 AI、语音 STT/TTS、知识库与现场工具"]
+          ],
+          img: "assets/app_preview_home_en.webp",
+          whyH2: "为什么适合一线水厂运维与工艺工程师？",
+          whySub: "不是泛泛而谈的聊天机器人：所有回答优先调用核验卡片与确定性公式，AI 仅作为可选辅助层。",
+          c1: ["地下泵房无信号照常查", "进入地下泵房或偏远工业污水站：438 张知识卡、计算器与 30 个实验 100% 离线可用，免登录。"],
+          c2: ["离线语音与照片识病", "一次下载离线照片 AI（约 10.5 MB）和语音包（约 35 MB），Android 与 iPhone PWA 断网均可识泡沫/浮泥与语音提问。"],
+          c3: ["实用现场巡检工具", "SV30 沉降计时器、GPS 水印相机 + 污泥 AI 诊断、鼓风机噪音计、坡度仪、CSV/Excel 交接班日志。"],
+          c4H: "备考与工艺设计",
+          c4: [
+            "免费备考宝典：200 道真题、50 道例题、60 张 SRS 闪卡与 A4 打印 PDF。",
+            "30 个 60fps 仿真 + 计算器，6 种语言，亮/暗主题。",
+            "工艺方案 A/B/C 设计器、矢量 CAD PDF、AutoCAD .DXF 与 Excel BOQ（VIP）。"
+          ],
+          c5H: "免费与 VIP 透明对比",
+          c5: [
+            "<strong>永久免费：</strong>30 实验、计算器、200 题宝典、离线 KB、6 语离线语音与照片 AI、现场工具。",
+            "<strong>买断制 VIP：</strong>每日 200 次 Deep-RAG AI、端侧离线 LLM 1.7B/4B、8 张 CAD PDF、.DXF 与 Excel BOQ，最多 3 台设备。"
+          ],
+          instH2: "Android 3 步安装",
+          instSub: "APK v2.4.3 适配主流 Android arm64 手机与平板（Android 8+，建议剩余空间 ≥ 300 MB）。",
+          s1: ["下载 APK v2.4.3 (61 MB)", '点击上方按钮或<a data-wt-cta="apk" href="' + APK_URL + '" download>打开直链下载</a>。'],
+          s2: ["打开文件完成安装", "若系统提示，请允许浏览器安装应用；已装 v2.x 无需卸载旧版。"],
+          s3: ["立即体验核心功能", "直接打开 30 实验或计算器；需要离线语音可到 <em>设置 → 离线包</em> 下载。"],
+          instNote: "<strong>空间提示：</strong>端侧大模型 Pro（1.7B / 4B）为<em>可选项</em>，不影响实验、计算器、KB、语音及照片诊断使用。",
+          pwaH2: "iPhone、iPad 与电脑 — 使用 Web/PWA（无需 APK）",
+          pwaSub: "全部 30 实验、计算器、备考题库、离线照片 AI 与离线语音均在浏览器内直接运行，添加到主屏幕即可在飞行模式下使用。",
+          iosH: "iPhone / iPad (Safari)",
+          iosUl: [
+            '使用 Safari 打开 <a data-wt-cta="web" href="index.html?lang=zh">watertechexplained.tech</a>。',
+            "点击 <strong>分享</strong>（⬆️）→ <strong>添加到主屏幕</strong> → <strong>添加</strong>。",
+            "从主屏幕打开 → 点 <strong>💬 AI → 📦 离线包</strong> 缓存 <strong>离线照片 AI（约 10.5 MB）</strong>、<strong>离线语音（约 35 MB）</strong>与 <strong>核心工具（约 2 MB）</strong> — 飞行模式照常运行！"
+          ],
+          deskH: "Android / Windows / macOS (Chrome, Edge)",
+          deskUl: [
+            '打开 <a data-wt-cta="web" href="index.html?lang=zh">watertechexplained.tech</a>。',
+            "点击浏览器菜单 → <strong>安装应用</strong>。",
+            "或直接在网页端免注册使用。"
+          ],
+          btnWeb: "🌐 打开完整 Web 应用",
+          btnTools: "🧮 免费工艺计算器",
+          btnLabs: "🧪 查看 30 个仿真实验",
+          ctBadge: "Google Play · Closed Testing",
+          ctH2: "Google Play 正式版：封闭测试将于 2027/01/13 启动",
+          ctSub: "Google 要求新开发者完成至少 12 名真实 Android 用户连续 14 天测试后才可公开发布，欢迎水处理同行参与。",
+          ctUl: [
+            "测试周期 14 天（2027/01/13 → 01/27），通过 Google Play 安装并保持 14 天。",
+            "官方测试群组与 Play 入口将于 1 月 13 日在本页公布。",
+            "核验通过的测试者将获赠 90 天 VIP Pro 体验码。",
+            "等待期间可直接体验上方 APK v2.4.3 或 Web/PWA。"
+          ]
+        },
+        ar: {
+          title: "تطبيق WaterTech Explained — مساعد هندسة معالجة المياه بدون إنترنت",
+          pill: "لمشغلي محطات الصرف والمهندسين الميدانيين · Android + Web/PWA",
+          h1: "أدوات هندسة معالجة المياه — تعمل حتى بدون إنترنت",
+          lead: "30 مختبراً تفاعلياً بسرعة 60fps، حاسبات هندسية دقيقة، 438 بطاقة معرفية موثّقة، تشخيص الصور والصوت أوفلاين بـ 6 لغات وأدوات ميدانية SV30. <strong>الأساسيات مجانية، دون إعلانات أو تسجيل.</strong>",
+          apkBtn: "⬇ تحميل Android APK v2.4.3 (61 MB · arm64)",
+          pwaBtn: "📱 iPhone / الحاسوب — تثبيت PWA",
+          ctaNote: "ملف APK مباشر من GitHub Releases · تحديثات OTA تلقائية · <strong>اختبار Google Play المغلق يبدأ في 13/01/2027</strong>. لمستخدمي iPhone يُنصح بتثبيت Web/PWA.",
+          stats: [
+            ["30 مختبراً", "محاكاة 60fps: التهوية، MBR، MBBR، SBR، UASB، DAF…"],
+            ["438 بطاقة", "موسوعة هندسية موثّقة + حاسبات تصميم"],
+            ["6 لغات", "العربية · EN · VI · ES · JA · ZH"],
+            ["0 إنترنت", "تشخيص الصور، الصوت، البطاقات والأدوات محلياً"]
+          ],
+          img: "assets/app_preview_home_en.webp",
+          whyH2: "لماذا يناسب مشغلي المحطات والمهندسين الميدانيين؟",
+          whySub: "ليس مجرد روبوت محادثة عام: الأولوية للبطاقات الهندسية الموثّقة والمعادلات الدقيقة مع ذكاء اصطناعي اختياري.",
+          c1: ["يعمل دون تغطية في المواقع", "في غرف المضخات السفلية والمحطات النائية: 438 بطاقة والحاسبات و30 مختبراً تعمل أوفلاين دون حساب."],
+          c2: ["تشخيص الصور والصوت أوفلاين", "نزّل حزمة الصور (~10.5 MB) والصوت (~30 MB) مرة واحدة لفحص الرغوة والحمأة بدون إنترنت على Android و iPhone PWA."],
+          c3: ["أدوات ميدانية حقيقية", "مؤقت SV30، كاميرا GPS + تشخيص الحمأة بالذكاء الاصطناعي، قياس ضوضاء النوافيخ، مقياس الميل وتصدير CSV/Excel."],
+          c4H: "التعلّم والتصميم",
+          c4: [
+            "حزمة دراسة مجانية: 200 سؤال اختبار، 50 مسألة محلولة، 60 بطاقة SRS وطباعة PDF A4.",
+            "30 مختبراً 60fps + حاسبات، 6 لغات، الوضع الفاتح والداكن.",
+            "مصمم المحطة A/B/C، مخططات CAD PDF و AutoCAD .DXF و Excel BOQ (VIP)."
+          ],
+          c5H: "مقارنة شفافة: مجاني مقابل VIP",
+          c5: [
+            "<strong>مجاني دائماً:</strong> 30 مختبراً، الحاسبات، 200 سؤال، KB أوفلاين، الصوت والصور أوفلاين بـ 6 لغات، الأدوات الميدانية.",
+            "<strong>VIP لمرة واحدة:</strong> 200 سؤال Deep-RAG يومياً، نماذج 1.7B/4B أوفلاين، CAD PDF و .DXF و BOQ حتى 3 أجهزة."
+          ],
+          instH2: "التثبيت على Android في 3 خطوات",
+          instSub: "يدعم APK v2.4.3 أجهزة Android arm64 (Android 8+ ومساحة ≥ 300 MB).",
+          s1: ["حمّل APK v2.4.3 (61 MB)", 'اضغط الزر أعلاه أو <a data-wt-cta="apk" href="' + APK_URL + '" download>افتح رابط التحميل المباشر</a>.'],
+          s2: ["افتح الملف للتثبيت", "اسمح للمتصفح بالتثبيت عند الطلب؛ لا حاجة لحذف إصدارات v2.x السابقة."],
+          s3: ["جرّب مهمة ميدانية فوراً", "افتح أي مختبر أو حاسبة؛ لتفعيل الصوت أوفلاين افتح <em>الإعدادات ← الحزم</em>."],
+          instNote: "<strong>ملاحظة المساحة:</strong> نماذج AI Pro المحلية (1.7B / 4B) <em>اختيارية تماماً</em> ولا تلزم لتشغيل المختبرات أو الحاسبات أو تشخيص الصور.",
+          pwaH2: "iPhone و iPad والحاسوب — إصدار Web/PWA (دون APK)",
+          pwaSub: "جميع المختبرات الـ 30 والحاسبات وتشخيص الصور والصوت أوفلاين تعمل مباشرة في المتصفح وتعمل في وضع الطيران.",
+          iosH: "iPhone / iPad (Safari)",
+          iosUl: [
+            'افتح <a data-wt-cta="web" href="index.html?lang=ar">watertechexplained.tech</a> في Safari.',
+            "اضغط <strong>مشاركة</strong> (⬆️) ← <strong>إضافة إلى الشاشة الرئيسية</strong> ← <strong>إضافة</strong>.",
+            "افتح من الشاشة الرئيسية ← اضغط <strong>💬 AI ← 📦 أوفلاين</strong> لحفظ <strong>صور AI (~10.5 MB)</strong> و<strong>الصوت (~30 MB)</strong> و<strong>الأدوات (~2 MB)</strong> لوضع الطيران!"
+          ],
+          deskH: "Android / Windows / macOS (Chrome, Edge)",
+          deskUl: [
+            'افتح <a data-wt-cta="web" href="index.html?lang=ar">watertechexplained.tech</a>.',
+            "قائمة المتصفح ← <strong>تثبيت التطبيق</strong>.",
+            "أو استخدمه مباشرة عبر الويب دون تسجيل."
+          ],
+          btnWeb: "🌐 فتح تطبيق الويب الكامل",
+          btnTools: "🧮 الحاسبات المجانية",
+          btnLabs: "🧪 استكشف 30 مختبراً",
+          ctBadge: "Google Play · Closed Testing",
+          ctH2: "إصدار Google Play الرسمي: الاختبار المغلق يبدأ في 13/01/2027",
+          ctSub: "يتطلب Google Play اختباراً مغلقاً لمدة 14 يوماً بمشاركة 12 مستخدم Android حقيقياً قبل الإطلاق العام.",
+          ctUl: [
+            "مدة الاختبار 14 يوماً (13/01 ← 27/01/2027) عبر التثبيت الرسمي من Google Play.",
+            "سيُنشر رابط مجموعة الاختبار ورابط Play الرسمي هنا يوم 13/01.",
+            "يحصل المختبرون المعتمدون على مفتاح VIP Pro لمدة 90 يوماً مجاناً.",
+            "في الأثناء يمكنك تجربة APK v2.4.3 أو Web/PWA أعلاه فوراً."
+          ]
+        }
+      };
+
+      function detectInitialLang() {
+        var q = new URLSearchParams(location.search).get("lang");
+        if (q && I18N[q.toLowerCase()]) return q.toLowerCase();
+        try {
+          var saved = (localStorage.getItem("wt_lang") || localStorage.getItem("watertech_lang") || "").toLowerCase().slice(0, 2);
+          if (saved && I18N[saved]) return saved;
+        } catch (_) {}
+        var navL = (navigator.language || "").toLowerCase().slice(0, 2);
+        return I18N[navL] ? navL : "vi";
+      }
+
+      function applyAppLang(lang, emit) {
+        var l = I18N[lang] ? lang : "en";
+        var d = I18N[l];
+        var sub = ["vi", "es", "ja", "zh", "ar"].indexOf(l) >= 0 ? (l + "/") : "";
+        document.documentElement.lang = l;
+        document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+        document.body.setAttribute("data-static-lang", l);
+        document.title = d.title;
+        try {
+          localStorage.setItem("wt_lang", l);
+          localStorage.setItem("watertech_lang", l);
+        } catch (_) {}
+
+        function setT(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; }
+        function setH(id, v) { var el = document.getElementById(id); if (el) el.innerHTML = v; }
+        function setUl(id, arr) { var el = document.getElementById(id); if (el) el.innerHTML = arr.map(function (s) { return "<li>" + s + "</li>"; }).join(""); }
+
+        setT("ap-pill", d.pill);
+        setT("ap-h1", d.h1);
+        setH("ap-lead", d.lead);
+        setT("app-apk-btn", d.apkBtn);
+        setT("ap-pwa-btn", d.pwaBtn);
+        setH("ap-cta-note", d.ctaNote);
+        for (var i = 0; i < 4; i++) {
+          setT("ap-st" + (i + 1) + "-b", d.stats[i][0]);
+          setT("ap-st" + (i + 1) + "-s", d.stats[i][1]);
+        }
+        var img = document.getElementById("ap-preview-img");
+        if (img) img.src = d.img;
+        setT("ap-why-h2", d.whyH2);
+        setT("ap-why-sub", d.whySub);
+        setT("ap-c1-h", d.c1[0]); setT("ap-c1-p", d.c1[1]);
+        setT("ap-c2-h", d.c2[0]); setT("ap-c2-p", d.c2[1]);
+        setT("ap-c3-h", d.c3[0]); setT("ap-c3-p", d.c3[1]);
+        setT("ap-c4-h", d.c4H); setUl("ap-c4-ul", d.c4);
+        setT("ap-c5-h", d.c5H); setUl("ap-c5-ul", d.c5);
+        setT("ap-inst-h2", d.instH2);
+        setT("ap-inst-sub", d.instSub);
+        setT("ap-s1-b", d.s1[0]); setH("ap-s1-s", d.s1[1]);
+        setT("ap-s2-b", d.s2[0]); setT("ap-s2-s", d.s2[1]);
+        setT("ap-s3-b", d.s3[0]); setH("ap-s3-s", d.s3[1]);
+        setH("ap-inst-note", d.instNote);
+        setT("ap-pwa-h2", d.pwaH2);
+        setT("ap-pwa-sub", d.pwaSub);
+        setT("ap-ios-h", d.iosH); setUl("ap-ios-ul", d.iosUl);
+        setT("ap-desk-h", d.deskH); setUl("ap-desk-ul", d.deskUl);
+
+        var bw = document.getElementById("ap-btn-web");
+        var bt = document.getElementById("ap-btn-tools");
+        var bl = document.getElementById("ap-btn-labs");
+        if (bw) { bw.textContent = d.btnWeb; bw.href = "index.html?lang=" + l; }
+        if (bt) { bt.textContent = d.btnTools; bt.href = "tools/" + sub + "index.html"; }
+        if (bl) { bl.textContent = d.btnLabs; bl.href = "index.html?lang=" + l + "#labs-section"; }
+
+        setT("ap-ct-badge", d.ctBadge);
+        setT("ap-ct-h2", d.ctH2);
+        setT("ap-ct-sub", d.ctSub);
+        setUl("ap-ct-ul", d.ctUl);
+
+        document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+          var active = b.getAttribute("data-set-lang") === l;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        if (emit) {
+          try { window.dispatchEvent(new CustomEvent("watertech:langchange", { detail: { lang: l } })); } catch (_) {}
+        }
+      }
+
+      document.addEventListener("click", function (e) {
+        var b = e.target && e.target.closest ? e.target.closest("[data-set-lang]") : null;
+        if (!b) return;
+        applyAppLang(b.getAttribute("data-set-lang"), true);
+      });
+
+      var initLang = detectInitialLang();
+      applyAppLang(initLang, false);
+      window.addEventListener("DOMContentLoaded", function () { applyAppLang(detectInitialLang(), true); });
+    })();
+  </script>
 
   <!-- Privacy-friendly analytics + CTA events (disabled in capture=1/file://) -->
   <script>
