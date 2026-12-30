@@ -749,6 +749,26 @@
     font-size: 10px; font-weight: 600; line-height: 1.3; opacity: 0.84;
   }
   .wt-layout-btn.wt-layout-hero-btn.active .wt-layout-hero-sub { opacity: 0.96; color: #e0f2fe; }
+  .wt-elev-seg {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px;
+    margin-top: 2px;
+  }
+  .wt-elev-btn {
+    border: 1px solid var(--border-hi, #24486b);
+    background: var(--card, #091728);
+    color: var(--muted, #93b0cb);
+    border-radius: 8px; padding: 6px 5px;
+    font-size: 10.5px; font-weight: 800; cursor: pointer; font-family: inherit;
+    text-align: center; line-height: 1.2;
+    transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    touch-action: manipulation;
+  }
+  .wt-elev-btn.active {
+    background: linear-gradient(135deg, #0284c7, #0d9488);
+    border-color: #38bdf8;
+    color: #ffffff;
+    box-shadow: 0 2px 7px rgba(2, 132, 199, 0.28);
+  }
   .wt-layout-btn.active {
     background: var(--primary, #0284c7);
     border-color: var(--primary, #38bdf8);
@@ -1523,6 +1543,12 @@
               <span class="wt-layout-hero-sub">Internal roads, utility houses &amp; greenbelt</span>
             </button>
           </div>
+          <div class="sec-lbl" id="wizSecElevLbl" style="margin-top:4px;">1B. Tank Elevation vs. Ground Level (±0.00m GL)</div>
+          <div class="wt-elev-seg" id="elevSegStep1" role="group" aria-label="Tank Elevation Mode">
+            <button type="button" class="wt-elev-btn" data-elev-mode="above">⬆️ Above Ground</button>
+            <button type="button" class="wt-elev-btn" data-elev-mode="semi">🌗 Semi-Buried</button>
+            <button type="button" class="wt-elev-btn active" data-elev-mode="underground">⬇️ Underground</button>
+          </div>
         </div>
 
         <div class="wt-wiz-card">
@@ -1887,7 +1913,7 @@
 <script src="../engine/blueprint_renderer.js?v=6"></script>
 <script src="../engine/plant_3d_cutaway.js?v=3"></script>
 <script src="../engine/wwtp_equipment_catalog.js?v=1" defer></script>
-<script src="../engine/studio_3d_pro.js?v=19" defer></script>
+<script src="../engine/studio_3d_pro.js?v=20" defer></script>
 <script src="../engine/cad_dossier_pro.js?v=8" defer></script>
 <script>
 (function () {
@@ -2075,6 +2101,17 @@
 
   const _initPresetParam = (new URLSearchParams(location.search).get("preset") || "").trim();
   let state = JSON.parse(JSON.stringify(PRESETS[_initPresetParam] || PRESETS.resort_mbbr));
+  if (!state.elevation_mode) {
+    state.elevation_mode = "above";
+    if (state.underground) state.elevation_mode = "underground";
+  }
+  function getElevationMode(st = state) {
+    if (st && (st.elevation_mode === "above" || st.elevation_mode === "semi" || st.elevation_mode === "underground")) {
+      return st.elevation_mode;
+    }
+    if (st && st.underground) return "underground";
+    return "above";
+  }
   let selectedStageId = null;
   let chartMode = "split"; // split | hgl | profile
   let activeWbTab = "tanks"; // tanks | equip | basis | compare
@@ -4061,8 +4098,25 @@
     });
     syncStandardSelectLabels();
     stdSelect.value = state.standard;
-    ugToggle.classList.toggle("on", Boolean(state.underground));
-    ugToggle.textContent = state.underground ? "Underground ✓" : "Above Ground";
+    const curElev = getElevationMode(state);
+    ugToggle.classList.toggle("on", curElev !== "above");
+    const viElev = isVi();
+    ugToggle.textContent = curElev === "underground"
+      ? (viElev ? "Bể ngầm ✓" : "Underground ✓")
+      : curElev === "semi"
+      ? (viElev ? "Nửa nổi chìm ✓" : "Semi-Buried ✓")
+      : (viElev ? "Đặt nổi" : "Above Ground");
+    const elevLblEl = document.getElementById("wizSecElevLbl");
+    if (elevLblEl) elevLblEl.textContent = viElev ? "1B. Cao độ đặt bể so với mặt đất (±0.00m)" : "1B. Tank Elevation vs. Ground Level (±0.00m GL)";
+    document.querySelectorAll("[data-elev-mode]").forEach((eb) => {
+      const em = eb.getAttribute("data-elev-mode");
+      eb.classList.toggle("active", em === curElev);
+      eb.textContent = em === "above"
+        ? (viElev ? "⬆️ Đặt nổi" : "⬆️ Above Ground")
+        : em === "semi"
+        ? (viElev ? "🌗 Nửa nổi chìm" : "🌗 Semi-Buried")
+        : (viElev ? "⬇️ Đặt ngầm" : "⬇️ Underground");
+    });
   }
 
   function renderWorkbenchDeck(eng) {
@@ -4630,13 +4684,27 @@
     }
   }
 
+  function setElevationMode(mode) {
+    let next = "above";
+    if (mode === "semi" || mode === "underground") next = mode;
+    state.elevation_mode = next;
+    state.underground = (next === "underground");
+    setStage3dXray(next === "underground"); // X-Ray when buried underground; crisp solid walls when above-ground or semi-buried
+    syncUI();
+  }
+
   function setPlantLayoutMode(mode, autoSizeLot) {
     const nextMode = mode === "detached" ? "detached" : "monolith";
     state.layout_mode = nextMode;
+    const curElev = getElevationMode(state);
     if (nextMode === "detached") {
-      state.underground = false;
-      setStage3dXray(false); // Outdoor detached tanks default to Solid Photorealistic Concrete!
-    } else if (state.underground) {
+      if (curElev === "underground") {
+        // Default industrial campus to semi-buried or above-ground unless user explicitly chooses underground after
+        state.elevation_mode = "above";
+        state.underground = false;
+      }
+      setStage3dXray(getElevationMode(state) === "underground");
+    } else if (curElev === "underground") {
       setStage3dXray(true); // Buried underground monoliths default to X-Ray Cutaway
     }
     syncUI();
@@ -4892,14 +4960,17 @@
 
     const realB = Math.max(4.5, Math.sqrt(eng.totalArea / 2.05));
     const realL = Math.max(8.0, eng.totalArea / realB);
+    const elevMode = getElevationMode(st);
+    const halfD = (depth * 0.5).toFixed(2);
     return {
       id: "custom_dynamic_plant",
+      elevationMode: elevMode,
       dimensions: { L, B, depth },
-      planTitle: `PLAN VIEW · ${st.underground ? "MONOLITHIC" : "MODULAR"} CAD (${realL.toFixed(1)}m × ${realB.toFixed(1)}m = ${eng.totalArea} m² · DEPTH ${depth}m)`,
-      sectionTitle: `CROSS-SECTION A–A · ELEVATION (${st.underground ? "+0.30" : "+4.20"} WALL TO -${depth.toFixed(2)}M SLAB · ${st.bio_mode} + 30° HOPPERS)`,
+      planTitle: `PLAN VIEW · ${elevMode === "underground" ? "UNDERGROUND MONOLITH" : elevMode === "semi" ? "SEMI-BURIED MONOLITH" : "ABOVE-GROUND MONOLITH"} CAD (${realL.toFixed(1)}m × ${realB.toFixed(1)}m = ${eng.totalArea} m² · DEPTH ${depth}m)`,
+      sectionTitle: `CROSS-SECTION A–A · ELEVATION (${elevMode === "underground" ? "+0.30 DECK TO -" + depth.toFixed(2) + "M" : elevMode === "semi" ? "+" + halfD + "M WALL / ±0.00 GL TO -" + halfD + "M" : "+" + depth.toFixed(2) + "M WALL TO ±0.00 SLAB"} · ${st.bio_mode} + 30° HOPPERS)`,
       axesX, axesY,
       sectionCutY: Number((botY + hBot * 0.5).toFixed(2)),
-      controlHouse: st.underground
+      controlHouse: elevMode === "underground"
         ? { x: padM, y: padM, w: Number((innerL * 0.46).toFixed(1)), h: hTop, label: "ABOVE-DECK BLOWER, PANEL & DEWATERING HOUSE" }
         : null,
       inletPos: firstTopTk ? { x: firstTopTk.x + firstTopTk.w, y: firstTopTk.y + firstTopTk.h * 0.5, label: "◀ IN (RAW)", dx: 6 } : null,
@@ -4917,8 +4988,10 @@
         airEndX: bioTk && botPosById["bio"] ? bioTk.x + bioTk.w * 0.7 : padM + innerL * 0.6,
         airDrops,
         secRasPts,
-        elevLabels: st.underground
+        elevLabels: elevMode === "underground"
           ? { top: "+0.30", mid: "-3.00", bot: `-${depth.toFixed(2)}` }
+          : elevMode === "semi"
+          ? { top: `+${halfD}`, mid: "±0.00 GL", bot: `-${halfD}` }
           : { top: `+${depth.toFixed(2)}`, mid: "+1.50", bot: "±0.00" },
         cells: secCells,
       },
@@ -5302,10 +5375,12 @@
       compact: "TIGHT-LOT COMPACT",
     }[pattern] || "DETACHED CLUSTERS";
     const firstTk = topFlow.length ? posById[topFlow[0].id] : tanks[0];
+    const detElev = getElevationMode(st);
 
     return {
       id: `custom_detached_${pattern}`,
       layoutMode: "detached",
+      elevationMode: detElev,
       detachedPattern: pattern,
       tightGreen: isCompact,
       dimensions: { L, B, depth },
@@ -5313,8 +5388,8 @@
         ? `TỔNG MẶT BẰNG · ${patTitleVi} (${L.toFixed(1)}m × ${B.toFixed(1)}m · ĐƯỜNG ${roadW.toFixed(1)}M)`
         : `MASTER SITE PLAN · ${patTitleEn} (${L.toFixed(1)}m × ${B.toFixed(1)}m · ${roadW.toFixed(1)}M ROADS)`,
       sectionTitle: vi
-        ? `MẶT CẮT A–A · CỤM BỂ RỜI (+4.20 THÀNH BỂ ĐẾN ±0.00 ĐÁY · ${st.bio_mode} + BỂ LẮNG TRÒN)`
-        : `CROSS-SECTION A–A · DETACHED TANKS (+4.20 WALL TO ±0.00 SLAB · ${st.bio_mode} + CIRCULAR CLARIFIER)`,
+        ? `MẶT CẮT A–A · CỤM BỂ RỜI (${detElev === "semi" ? "+2.10 NỔI / -2.10 CHÌM" : detElev === "underground" ? "ĐẶT NGẦM ±0.00 ĐẾN -4.20" : "+4.20 THÀNH BỂ ĐẾN ±0.00 ĐÁY"} · ${st.bio_mode} + BỂ LẮNG TRÒN)`
+        : `CROSS-SECTION A–A · DETACHED TANKS (${detElev === "semi" ? "+2.10 ABOVE / -2.10 BURIED" : detElev === "underground" ? "BURIED ±0.00 TO -4.20" : "+4.20 WALL TO ±0.00 SLAB"} · ${st.bio_mode} + CIRCULAR CLARIFIER)`,
       axesX, axesY,
       sectionCutY: Number((botRowY + botMaxH * 0.5).toFixed(2)),
       controlHouse: null,
@@ -5375,7 +5450,7 @@
     }
     const btn3dRoofEl = document.getElementById("btn3dRoof");
     if (btn3dRoofEl && is3dMode()) {
-      btn3dRoofEl.style.display = state.underground ? "inline-flex" : "none";
+      btn3dRoofEl.style.display = (state.underground && !isDetachedLayout(state)) ? "inline-flex" : "none";
     }
   }
 
@@ -5536,8 +5611,12 @@
       if (PRESETS[key]) {
         state = JSON.parse(JSON.stringify(PRESETS[key]));
         if (!state.layout_mode) state.layout_mode = "monolith";
+        if (!state.elevation_mode) {
+          state.elevation_mode = "above";
+          if (state.underground) state.elevation_mode = "underground";
+        }
         selectedStageId = null;
-        setStage3dXray(!isDetachedLayout(state) && Boolean(state.underground));
+        setStage3dXray(!isDetachedLayout(state) && state.elevation_mode === "underground");
         syncUI();
         if (isDetachedLayout(state)) {
           const eng = window.__LAST_ENG__ || computeEngineering();
@@ -5575,11 +5654,17 @@
   });
 
   ugToggle.addEventListener("click", () => {
-    state.underground = !state.underground;
-    if (state.underground && isDetachedLayout(state)) {
-      state.layout_mode = "monolith";
-    }
-    syncUI();
+    const cur = getElevationMode(state);
+    let next = "above";
+    if (cur === "above") next = "semi";
+    else if (cur === "semi") next = "underground";
+    setElevationMode(next);
+  });
+  document.querySelectorAll("[data-elev-mode]").forEach((eb) => {
+    eb.addEventListener("click", () => {
+      const m = eb.getAttribute("data-elev-mode");
+      if (m) setElevationMode(m);
+    });
   });
 
   const cadResetCamBtn = document.getElementById("cadResetCamBtn");
@@ -7779,10 +7864,16 @@
       clearActivePreset();
       syncUI();
     },
+    setElevation: (elevMode) => {
+      setElevationMode(elevMode);
+    },
     setLayout: (layoutMode, pattern) => {
       if (layoutMode === "detached") {
         state.layout_mode = "detached";
-        state.underground = false;
+        if (getElevationMode(state) === "underground") {
+          state.elevation_mode = "above";
+          state.underground = false;
+        }
         if (pattern && ["linear", "square", "lshape", "compact"].includes(pattern)) {
           state.detached_pattern = pattern;
         }
@@ -7790,9 +7881,14 @@
       } else {
         state.layout_mode = "monolith";
         if (pattern === "underground") {
+          state.elevation_mode = "underground";
           state.underground = true;
           setStage3dXray(true);
+        } else if (pattern === "semi") {
+          state.elevation_mode = "semi";
+          state.underground = false;
         } else if (pattern === "above") {
+          state.elevation_mode = "above";
           state.underground = false;
         }
       }
@@ -7835,6 +7931,10 @@
     const reqLayout = qp.get("layout");
     if (reqLayout === "detached" || reqLayout === "monolith") {
       setPlantLayoutMode(reqLayout, false);
+    }
+    const reqElev = (qp.get("elev") || "").toLowerCase();
+    if (reqElev === "above" || reqElev === "semi" || reqElev === "underground") {
+      setElevationMode(reqElev);
     }
     const reqView = (qp.get("view") || "").toLowerCase();
     if (reqView === "3d") {

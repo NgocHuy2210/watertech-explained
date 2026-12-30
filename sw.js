@@ -4,7 +4,7 @@
  * - Caches visited same-origin static assets as offline fallback so installed Android/iOS
  *   PWAs launch fast and reliably in field/plant environments.
  */
-const CACHE_NAME = "watertech-pwa-v115";
+const CACHE_NAME = "watertech-pwa-v116";
 const PRESERVED_CACHES = new Set([CACHE_NAME, "watertech-tinyasr-v1", "watertech-vision-v1"]);
 const PRECACHE = [
   "/",

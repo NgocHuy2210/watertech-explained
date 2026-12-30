@@ -2756,7 +2756,7 @@
       var L = built.L;
       var B = built.B;
       var D = built.D;
-      var baseY = -D; // Anchored directly on exact outer RC wall bottom corner!
+      var baseY = (typeof built.groundY === "number") ? (built.groundY + 0.04) : -D; // Anchored cleanly at finished grade (±0.00m GL)!
       var effLight = isLight && !holoMode && timeOfDay !== "night";
       var lineCol = effLight ? 0x0284c7 : 0x38bdf8;
 
@@ -3015,22 +3015,23 @@
       var fits = (pL <= landL && pB <= landB) || (pL <= landB && pB <= landL);
       var col = fits ? 0x10b981 : 0xef4444;
 
-      // Translucent site lot ground plane
+      var gyLot = (built && typeof built.groundY === "number") ? built.groundY : -D;
+      // Translucent site lot ground plane at finished grade level (±0.00m GL)
       var lotPlane = new THREE.Mesh(
         new THREE.PlaneGeometry(landL, landB),
-        new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.10, side: THREE.DoubleSide })
+        new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.09, side: THREE.DoubleSide })
       );
       lotPlane.rotation.x = -Math.PI * 0.5;
-      lotPlane.position.y = -D - 0.42;
+      lotPlane.position.y = gyLot + 0.02;
       landGroup.add(lotPlane);
 
       // Crisp 3D Site Boundary Wireframe Fence
-      var fenceH = D + 1.4;
+      var fenceH = Math.max(2.6, (0 - gyLot) + 1.8);
       var fenceEdges = new THREE.LineSegments(
         new THREE.EdgesGeometry(new THREE.BoxGeometry(landL, fenceH, landB)),
         new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.92 })
       );
-      fenceEdges.position.y = -D + fenceH * 0.5 - 0.42;
+      fenceEdges.position.y = gyLot + fenceH * 0.5;
       landGroup.add(fenceEdges);
 
       // 4 glowing corner boundary stakes
@@ -3043,7 +3044,7 @@
         [landL * 0.5, landB * 0.5]
       ].forEach(function (pt) {
         var st = new THREE.Mesh(stakeGeo, stakeMat);
-        st.position.set(pt[0], -D + fenceH * 0.5 - 0.12, pt[1]);
+        st.position.set(pt[0], gyLot + fenceH * 0.5 + 0.15, pt[1]);
         landGroup.add(st);
       });
 
@@ -3125,6 +3126,9 @@
       syncDepthLabel();
 
       var planes = [clipPlaneX, clipPlaneY];
+      var elevMode = (currentBp && currentBp.elevationMode) ? currentBp.elevationMode : (currentBp && currentBp.controlHouse ? "underground" : "");
+      if (!elevMode) elevMode = "above";
+      var groundY = elevMode === "underground" ? -0.14 : (elevMode === "semi" ? (-D * 0.48) : -D);
       var isNight = (timeOfDay === "night" && !holoMode);
       var isSunset = (timeOfDay === "sunset" && !holoMode);
       var isLitShift = isNight || isSunset;
@@ -3269,31 +3273,33 @@
         }
       }
       function addTankStaircase(target, attachX, attachZ, tankD, facingSignZ) {
-        // Steel industrial access stair running alongside tank face from ground (-tankD) to coping (0)
-        var runLen = Math.min(4.6, tankD * 1.05);
+        // Steel industrial access stair running from finished ground level (groundY) up to tank coping (0)
+        var riseH = Math.max(0, 0 - groundY);
+        if (riseH < 0.72) return; // Underground tanks sit flush with grade — no tall exterior stairs!
+        var runLen = Math.min(4.6, riseH * 1.08);
         var stairW = 0.85;
-        var slopeLen = Math.hypot(runLen, tankD);
-        var tilt = Math.atan2(tankD, runLen);
+        var slopeLen = Math.hypot(runLen, riseH);
+        var tilt = Math.atan2(riseH, runLen);
         var sx0 = attachX;
         var sz0 = attachZ + facingSignZ * (stairW * 0.5 + 0.08);
         var stGroup = new THREE.Group();
         // Twin steel stringers
         [-stairW * 0.46, stairW * 0.46].forEach(function (zOff) {
           var str = new THREE.Mesh(new THREE.BoxGeometry(slopeLen, 0.16, 0.06), galvRailMat);
-          str.position.set(0, -tankD * 0.5, zOff);
+          str.position.set(0, -riseH * 0.5, zOff);
           str.rotation.z = tilt;
           str.castShadow = true;
           stGroup.add(str);
           var rail = new THREE.Mesh(new THREE.BoxGeometry(slopeLen, 0.045, 0.045), safetyYellowMat);
-          rail.position.set(0, -tankD * 0.5 + 0.96, zOff);
+          rail.position.set(0, -riseH * 0.5 + 0.96, zOff);
           rail.rotation.z = tilt;
           stGroup.add(rail);
         });
         // Stepped grating treads (instanced globally!)
-        var nSteps = Math.max(8, Math.round(tankD * 2.6));
+        var nSteps = Math.max(5, Math.round(riseH * 2.6));
         for (var si = 1; si < nSteps; si++) {
           var tFrac = si / nSteps;
-          instTreads.push([sx0 - runLen * 0.5 + tFrac * runLen, -tankD + tFrac * tankD, sz0]);
+          instTreads.push([sx0 - runLen * 0.5 + tFrac * runLen, groundY + tFrac * riseH, sz0]);
         }
         // Top grating landing platform
         var land = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.08, stairW), galvRailMat);
@@ -3310,25 +3316,91 @@
       var scrapers = [];
       var foamPatches = [];
 
+      // Shared concrete road + lane stripe materials (used by both Detached campus and Monolith surface access lane!)
+      var roadMat = new THREE.MeshStandardMaterial({
+        color: isWet ? 0xb8c4d0 : 0xffffff,
+        map: tex.road,
+        roughness: isWet ? 0.20 : 0.90,
+        metalness: isWet ? 0.22 : 0.02,
+        clippingPlanes: planes
+      });
+      var stripeMat = new THREE.MeshBasicMaterial({ color: 0xf8fafc, transparent: true, opacity: 0.78, clippingPlanes: planes });
+
       if (isDetached) {
-        // 1) Textured Organic Lawn Turf Pad (receives soft shadows from tanks, buildings & trees!)
-        var grassMat = new THREE.MeshStandardMaterial({
-          color: 0xffffff,
-          map: tex.grass,
-          roughness: 0.95,
-          metalness: 0.0,
-          clippingPlanes: planes
-        });
-        var grassPad = new THREE.Mesh(new THREE.BoxGeometry(L, 0.24, B), grassMat);
-        grassPad.position.set(0, -D - 0.14, 0);
-        grassPad.receiveShadow = true;
-        civilGroup.add(grassPad);
+        // 1) Textured Organic Lawn Turf Pad — punched cleanly around every tank when Semi-Buried or Underground!
+        if (elevMode === "above") {
+          var grassMat = new THREE.MeshStandardMaterial({
+            color: isWet ? 0xdbeee0 : 0xffffff,
+            map: tex.grass,
+            roughness: isWet ? 0.65 : 0.95,
+            metalness: 0.0,
+            clippingPlanes: planes
+          });
+          var grassPad = new THREE.Mesh(new THREE.BoxGeometry(L, 0.24, B), grassMat);
+          grassPad.position.set(0, groundY - 0.14, 0);
+          grassPad.receiveShadow = true;
+          civilGroup.add(grassPad);
+        } else {
+          // Excavated surface turf plane at finished grade ±0.00m GL (groundY) with exact tank cutouts!
+          var turfShape = new THREE.Shape();
+          turfShape.moveTo(-L * 0.5, -B * 0.5);
+          turfShape.lineTo(L * 0.5, -B * 0.5);
+          turfShape.lineTo(L * 0.5, B * 0.5);
+          turfShape.lineTo(-L * 0.5, B * 0.5);
+          turfShape.closePath();
+          tanksArr.forEach(function (htk) {
+            var htw = Math.max(0.8, htk.w * sx);
+            var hth = Math.max(0.8, htk.h * sz);
+            var hcx = wx(htk.x + htk.w * 0.5);
+            var hcz = wz(htk.y + htk.h * 0.5);
+            var hPath = new THREE.Path();
+            if (htk.shape === "circle") {
+              var hr = Math.max(1.2, Math.min(htw, hth) * 0.5) + 0.05;
+              hPath.absarc(hcx, -hcz, hr, 0, Math.PI * 2, true);
+            } else {
+              var x0 = Math.max(-L * 0.5 + 0.15, hcx - htw * 0.5 - 0.04);
+              var x1 = Math.min(L * 0.5 - 0.15, hcx + htw * 0.5 + 0.04);
+              var y0 = Math.max(-B * 0.5 + 0.15, -hcz - hth * 0.5 - 0.04);
+              var y1 = Math.min(B * 0.5 - 0.15, -hcz + hth * 0.5 + 0.04);
+              if (x1 > x0 + 0.2 && y1 > y0 + 0.2) {
+                hPath.moveTo(x0, y0);
+                hPath.lineTo(x0, y1);
+                hPath.lineTo(x1, y1);
+                hPath.lineTo(x1, y0);
+                hPath.closePath();
+              }
+            }
+            turfShape.holes.push(hPath);
+          });
+          var cutGrassMat = new THREE.MeshStandardMaterial({
+            color: sLight ? (isWet ? 0x4c7c48 : 0x5d9458) : (isNight ? 0x1a3822 : 0x2c5a36),
+            roughness: isWet ? 0.60 : 0.94,
+            metalness: 0.0,
+            side: THREE.DoubleSide,
+            transparent: elevMode === "underground",
+            opacity: elevMode === "underground" ? 0.86 : 0.98,
+            clippingPlanes: planes
+          });
+          var cutTurf = new THREE.Mesh(new THREE.ShapeGeometry(turfShape), cutGrassMat);
+          cutTurf.rotation.x = -Math.PI * 0.5;
+          cutTurf.position.y = groundY;
+          cutTurf.receiveShadow = true;
+          civilGroup.add(cutTurf);
+          // Subtle translucent soil cutaway frame below grade showing buried concrete embedment!
+          var buryH = Math.max(0.4, groundY - (-D));
+          var soilEdge = new THREE.LineSegments(
+            new THREE.EdgesGeometry(new THREE.BoxGeometry(L, buryH, B)),
+            new THREE.LineBasicMaterial({ color: 0xa16207, transparent: true, opacity: 0.34, clippingPlanes: planes })
+          );
+          soilEdge.position.set(0, -D + buryH * 0.5, 0);
+          civilGroup.add(soilEdge);
+        }
 
         var campusOutline = new THREE.LineSegments(
-          new THREE.EdgesGeometry(new THREE.BoxGeometry(L, 0.26, B)),
-          new THREE.LineBasicMaterial({ color: 0x22c55e, transparent: true, opacity: 0.48, clippingPlanes: planes })
+          new THREE.EdgesGeometry(new THREE.BoxGeometry(L, 0.22, B)),
+          new THREE.LineBasicMaterial({ color: 0x22c55e, transparent: true, opacity: 0.54, clippingPlanes: planes })
         );
-        campusOutline.position.set(0, -D - 0.13, 0);
+        campusOutline.position.set(0, groundY - 0.11, 0);
         civilGroup.add(campusOutline);
 
         // 2) Precast Concrete Panel Boundary Fence Wall + Pilaster Columns every 4.5m + Steel Sliding Gate + Guardhouse
@@ -3347,11 +3419,11 @@
         var leftSouthLen = Math.max(1.5, (gateCenterX - gateW * 0.5) - (-L * 0.5));
         var rightSouthLen = Math.max(1.0, (L * 0.5) - (gateCenterX + gateW * 0.5));
         [
-          [L, fenceH, fenceT, 0, -D + fenceH * 0.5, -B * 0.5 + fenceT * 0.5],
-          [fenceT, fenceH, B, -L * 0.5 + fenceT * 0.5, -D + fenceH * 0.5, 0],
-          [fenceT, fenceH, B, L * 0.5 - fenceT * 0.5, -D + fenceH * 0.5, 0],
-          [leftSouthLen, fenceH, fenceT, -L * 0.5 + leftSouthLen * 0.5, -D + fenceH * 0.5, B * 0.5 - fenceT * 0.5],
-          [rightSouthLen, fenceH, fenceT, L * 0.5 - rightSouthLen * 0.5, -D + fenceH * 0.5, B * 0.5 - fenceT * 0.5]
+          [L, fenceH, fenceT, 0, groundY + fenceH * 0.5, -B * 0.5 + fenceT * 0.5],
+          [fenceT, fenceH, B, -L * 0.5 + fenceT * 0.5, groundY + fenceH * 0.5, 0],
+          [fenceT, fenceH, B, L * 0.5 - fenceT * 0.5, groundY + fenceH * 0.5, 0],
+          [leftSouthLen, fenceH, fenceT, -L * 0.5 + leftSouthLen * 0.5, groundY + fenceH * 0.5, B * 0.5 - fenceT * 0.5],
+          [rightSouthLen, fenceH, fenceT, L * 0.5 - rightSouthLen * 0.5, groundY + fenceH * 0.5, B * 0.5 - fenceT * 0.5]
         ].forEach(function (fd) {
           var fm = new THREE.Mesh(new THREE.BoxGeometry(fd[0], fd[1], fd[2]), fenceMat);
           fm.position.set(fd[3], fd[4], fd[5]);
@@ -3359,69 +3431,61 @@
           civilGroup.add(fm);
           // Concrete top coping cap along fence
           var fCap = new THREE.Mesh(new THREE.BoxGeometry(fd[0] + 0.04, 0.10, fd[2] + 0.08), curbMat);
-          fCap.position.set(fd[3], -D + fenceH + 0.05, fd[5]);
+          fCap.position.set(fd[3], groundY + fenceH + 0.05, fd[5]);
           civilGroup.add(fCap);
         });
         // Structural concrete fence pilasters every ~5.2m (InstancedMesh = 1 draw call!)
         var colGeo = new THREE.BoxGeometry(0.34, fenceH + 0.22, 0.34);
         for (var fx = -L * 0.5; fx <= L * 0.5 + 0.1; fx += 5.2) {
-          instFenceCols.push([Math.min(L * 0.5, fx), -D + (fenceH + 0.22) * 0.5, -B * 0.5 + 0.12]);
+          instFenceCols.push([Math.min(L * 0.5, fx), groundY + (fenceH + 0.22) * 0.5, -B * 0.5 + 0.12]);
           if (fx < gateCenterX - gateW * 0.5 - 0.5 || fx > gateCenterX + gateW * 0.5 + 0.5) {
-            instFenceCols.push([Math.min(L * 0.5, fx), -D + (fenceH + 0.22) * 0.5, B * 0.5 - 0.12]);
+            instFenceCols.push([Math.min(L * 0.5, fx), groundY + (fenceH + 0.22) * 0.5, B * 0.5 - 0.12]);
           }
         }
         for (var fz = -B * 0.5 + 5.2; fz < B * 0.5 - 0.5; fz += 5.2) {
-          instFenceCols.push([-L * 0.5 + 0.12, -D + (fenceH + 0.22) * 0.5, fz]);
-          instFenceCols.push([L * 0.5 - 0.12, -D + (fenceH + 0.22) * 0.5, fz]);
+          instFenceCols.push([-L * 0.5 + 0.12, groundY + (fenceH + 0.22) * 0.5, fz]);
+          instFenceCols.push([L * 0.5 - 0.12, groundY + (fenceH + 0.22) * 0.5, fz]);
         }
         flushInstanced(civilGroup, colGeo, curbMat, instFenceCols, !xray, false);
         // Heavy Concrete Gate Piers + Sliding Steel Industrial Gate + Compact Guardhouse (NH-BV)
         var gatePierMat = new THREE.MeshStandardMaterial({ color: sLight ? 0xe2e8f0 : 0x94a3b8, roughness: 0.72, clippingPlanes: planes });
         [gateCenterX - gateW * 0.5, gateCenterX + gateW * 0.5].forEach(function (pxGate) {
           var pil = new THREE.Mesh(new THREE.BoxGeometry(0.55, 2.8, 0.55), gatePierMat);
-          pil.position.set(pxGate, -D + 1.4, B * 0.5 - 0.15);
+          pil.position.set(pxGate, groundY + 1.4, B * 0.5 - 0.15);
           pil.castShadow = true; civilGroup.add(pil);
-          var capLamp = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.22, 0.30), new THREE.MeshBasicMaterial({ color: isNight ? 0xfff3b0 : 0xfef08a, clippingPlanes: planes }));
-          capLamp.position.set(pxGate, -D + 2.92, B * 0.5 - 0.15);
+          var capLamp = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.22, 0.30), new THREE.MeshBasicMaterial({ color: isLitShift ? 0xfff3b0 : 0xfef08a, clippingPlanes: planes }));
+          capLamp.position.set(pxGate, groundY + 2.92, B * 0.5 - 0.15);
           civilGroup.add(capLamp);
-          nightLampList.push({ x: pxGate, y: -D + 2.98, z: B * 0.5 - 0.15, groundY: -D + 0.08, kind: "pier" });
+          nightLampList.push({ x: pxGate, y: groundY + 2.98, z: B * 0.5 - 0.15, groundY: groundY + 0.08, kind: "pier" });
         });
         // Partially open sliding steel industrial gate leaf
         var gateMat = new THREE.MeshStandardMaterial({ color: 0x1e3a5f, roughness: 0.45, metalness: 0.65, clippingPlanes: planes });
         var gateFrame = new THREE.Mesh(new THREE.BoxGeometry(gateW * 0.46, 1.85, 0.08), gateMat);
-        gateFrame.position.set(gateCenterX - gateW * 0.27, -D + 1.0, B * 0.5 - 0.15);
+        gateFrame.position.set(gateCenterX - gateW * 0.27, groundY + 1.0, B * 0.5 - 0.15);
         gateFrame.castShadow = true; civilGroup.add(gateFrame);
         // Compact Guardhouse right inside left side of gate
         var ghX = gateCenterX - gateW * 0.5 - 1.5;
         var ghZ = B * 0.5 - 1.45;
         if (ghX > -L * 0.45) {
           var ghBody = new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.6, 2.0), new THREE.MeshStandardMaterial({ color: sLight ? 0xf8fafc : 0x94a3b8, roughness: 0.7, clippingPlanes: planes }));
-          ghBody.position.set(ghX, -D + 1.3, ghZ); ghBody.castShadow = true; ghBody.receiveShadow = true; civilGroup.add(ghBody);
+          ghBody.position.set(ghX, groundY + 1.3, ghZ); ghBody.castShadow = true; ghBody.receiveShadow = true; civilGroup.add(ghBody);
           var ghRoof = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.24, 2.4), new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.5, clippingPlanes: planes }));
-          ghRoof.position.set(ghX, -D + 2.7, ghZ); ghRoof.castShadow = true; civilGroup.add(ghRoof);
+          ghRoof.position.set(ghX, groundY + 2.7, ghZ); ghRoof.castShadow = true; civilGroup.add(ghRoof);
           var ghWinMat = isLitShift
             ? new THREE.MeshStandardMaterial({ color: 0xffe4a0, emissive: 0xffb347, emissiveIntensity: isNight ? 1.35 : 0.92, roughness: 0.22, metalness: 0.12, clippingPlanes: planes })
             : new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.15, metalness: 0.75, clippingPlanes: planes });
           var ghWin = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.8, 2.04), ghWinMat);
-          ghWin.position.set(ghX, -D + 1.65, ghZ); civilGroup.add(ghWin);
+          ghWin.position.set(ghX, groundY + 1.65, ghZ); civilGroup.add(ghWin);
         }
 
         // 3) Brushed Concrete Internal Roads + Raised Curbs + Dashed Lane Stripes + Gate Crosswalk + Yard Lamp Poles
-        var roadMat = new THREE.MeshStandardMaterial({
-          color: isWet ? 0xb8c4d0 : 0xffffff,
-          map: tex.road,
-          roughness: isWet ? 0.20 : 0.90,
-          metalness: isWet ? 0.22 : 0.02,
-          clippingPlanes: planes
-        });
-        var stripeMat = new THREE.MeshBasicMaterial({ color: 0xf8fafc, transparent: true, opacity: 0.78, clippingPlanes: planes });
         (currentBp.roads || []).forEach(function (rd, rIdx) {
           var rw = Math.max(1.2, rd.w * sx);
           var rh = Math.max(1.2, rd.h * sz);
           var rcx = wx(rd.x + rd.w * 0.5);
           var rcz = wz(rd.y + rd.h * 0.5);
           var rMesh = new THREE.Mesh(new THREE.BoxGeometry(rw, 0.14, rh), roadMat);
-          rMesh.position.set(rcx, -D + 0.04, rcz);
+          rMesh.position.set(rcx, groundY + 0.04, rcz);
           rMesh.receiveShadow = true;
           civilGroup.add(rMesh);
           builtRoads.push({ cx: Number(rcx.toFixed(2)), cz: Number(rcz.toFixed(2)), w: Number(rw.toFixed(2)), h: Number(rh.toFixed(2)), label: rd.label || "" });
@@ -3429,10 +3493,10 @@
           if (rw >= rh) {
             [-rh * 0.5 - 0.08, rh * 0.5 + 0.08].forEach(function (cOff) {
               var curb = new THREE.Mesh(new THREE.BoxGeometry(rw, 0.20, 0.16), curbMat);
-              curb.position.set(rcx, -D + 0.08, rcz + cOff); curb.receiveShadow = true; civilGroup.add(curb);
+              curb.position.set(rcx, groundY + 0.08, rcz + cOff); curb.receiveShadow = true; civilGroup.add(curb);
             });
             for (var dx = -rw * 0.44; dx < rw * 0.44; dx += 3.2) {
-              instStripes.push([rcx + dx, -D + 0.12, rcz, 0, 0, 0, 1.5, 0.02, 0.13]);
+              instStripes.push([rcx + dx, groundY + 0.12, rcz, 0, 0, 0, 1.5, 0.02, 0.13]);
             }
             // Yard LED Streetlight Poles along main spine road
             if (rIdx === 1) {
@@ -3441,30 +3505,30 @@
                 var lx = rcx - rw * 0.36 + (nLamps > 1 ? (li / (nLamps - 1)) * rw * 0.72 : 0);
                 var lz = rcz - rh * 0.5 - 0.32;
                 var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, 5.4, 6), galvRailMat);
-                pole.position.set(lx, -D + 2.7, lz); pole.castShadow = true; elecGroup.add(pole);
+                pole.position.set(lx, groundY + 2.7, lz); pole.castShadow = true; elecGroup.add(pole);
                 var arm = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 1.1), galvRailMat);
-                arm.position.set(lx, -D + 5.32, lz + 0.48); elecGroup.add(arm);
+                arm.position.set(lx, groundY + 5.32, lz + 0.48); elecGroup.add(arm);
                 var bulb = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.10, 0.22), new THREE.MeshBasicMaterial({ color: isLitShift ? 0xfff3b0 : (sLight ? 0xe2e8f0 : 0xfef08a), clippingPlanes: planes }));
-                bulb.position.set(lx, -D + 5.26, lz + 0.95); elecGroup.add(bulb);
-                nightLampList.push({ x: lx, y: -D + 5.20, z: lz + 0.95, groundY: -D + 0.12, kind: "pole" });
+                bulb.position.set(lx, groundY + 5.26, lz + 0.95); elecGroup.add(bulb);
+                nightLampList.push({ x: lx, y: groundY + 5.20, z: lz + 0.95, groundY: groundY + 0.12, kind: "pole" });
               }
             }
           } else {
             [-rw * 0.5 - 0.08, rw * 0.5 + 0.08].forEach(function (cOffV) {
               var curbV = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.20, rh), curbMat);
-              curbV.position.set(rcx + cOffV, -D + 0.08, rcz); curbV.receiveShadow = true; civilGroup.add(curbV);
+              curbV.position.set(rcx + cOffV, groundY + 0.08, rcz); curbV.receiveShadow = true; civilGroup.add(curbV);
             });
             for (var dz = -rh * 0.44; dz < rh * 0.44; dz += 3.2) {
-              instStripes.push([rcx, -D + 0.12, rcz + dz, 0, 0, 0, 0.13, 0.02, 1.5]);
+              instStripes.push([rcx, groundY + 0.12, rcz + dz, 0, 0, 0, 0.13, 0.02, 1.5]);
             }
           }
         });
         // Gate entrance concrete apron & zebra crosswalk
         var gateApron = new THREE.Mesh(new THREE.BoxGeometry(gateW, 0.14, Math.max(2.2, (currentBp.bufferWidth || 2.0) + 1.0)), roadMat);
-        gateApron.position.set(gateCenterX, -D + 0.04, B * 0.5 - 1.2);
+        gateApron.position.set(gateCenterX, groundY + 0.04, B * 0.5 - 1.2);
         gateApron.receiveShadow = true; civilGroup.add(gateApron);
         for (var zi = -2; zi <= 2; zi++) {
-          instStripes.push([gateCenterX + zi * 0.95, -D + 0.12, B * 0.5 - 1.6, 0, 0, 0, 0.45, 0.02, 1.5]);
+          instStripes.push([gateCenterX + zi * 0.95, groundY + 0.12, B * 0.5 - 1.6, 0, 0, 0, 0.45, 0.02, 1.5]);
         }
         flushInstanced(civilGroup, new THREE.BoxGeometry(1, 1, 1), stripeMat, instStripes, false, false);
 
@@ -3481,14 +3545,14 @@
           var tx = wx(tr.x);
           var tz = wz(tr.y);
           var hScale = 0.84 + ((tIdx * 37) % 10) * 0.042;
-          instTrunks.push([tx, -D + 0.92 * hScale, tz, 0, 0, 0, 1, hScale, 1]);
+          instTrunks.push([tx, groundY + 0.92 * hScale, tz, 0, 0, 0, 1, hScale, 1]);
           [
             [0, 2.45 * hScale, 0, 1.18 * hScale, 0.95 * hScale, 1.15 * hScale, 0],
             [0.62 * hScale, 2.25 * hScale, 0.42 * hScale, 0.84 * hScale, 0.74 * hScale, 0.82 * hScale, 1],
             [-0.58 * hScale, 2.30 * hScale, -0.35 * hScale, 0.88 * hScale, 0.76 * hScale, 0.84 * hScale, 1],
             [0.12 * hScale, 3.15 * hScale, -0.15 * hScale, 0.82 * hScale, 0.70 * hScale, 0.80 * hScale, 2]
           ].forEach(function (cl) {
-            instCanopies[cl[6]].push([tx + cl[0], -D + cl[1], tz + cl[2], 0, (tIdx * 1.1) + cl[6], 0, cl[3], cl[4], cl[5]]);
+            instCanopies[cl[6]].push([tx + cl[0], groundY + cl[1], tz + cl[2], 0, (tIdx * 1.1) + cl[6], 0, cl[3], cl[4], cl[5]]);
           });
           builtTrees.push({ cx: Number(tx.toFixed(2)), cz: Number(tz.toFixed(2)) });
         });
@@ -3516,73 +3580,73 @@
           if (bld.kind === "pond") {
             // Sloped trapezoidal concrete-lined emergency/polishing pond + perimeter safety rail + animated water
             var dike = new THREE.Mesh(new THREE.BoxGeometry(bw, 0.95, bh), slabMat);
-            dike.position.set(bcx, -D + 0.46, bcz);
+            dike.position.set(bcx, groundY + 0.46, bcz);
             dike.castShadow = true; dike.receiveShadow = true;
             civilGroup.add(dike);
             var innerRim = new THREE.Mesh(new THREE.BoxGeometry(Math.max(1.4, bw - 0.55), 0.14, Math.max(1.4, bh - 0.55)), curbMat);
-            innerRim.position.set(bcx, -D + 0.92, bcz);
+            innerRim.position.set(bcx, groundY + 0.92, bcz);
             civilGroup.add(innerRim);
             var pondWater = new THREE.Mesh(
               new THREE.BoxGeometry(Math.max(1.2, bw - 0.85), 0.78, Math.max(1.2, bh - 0.85)),
               new THREE.MeshStandardMaterial({ color: 0x0d9488, map: tex.water, roughness: 0.18, metalness: 0.08, transparent: true, opacity: 0.88, clippingPlanes: planes })
             );
-            pondWater.position.set(bcx, -D + 0.62, bcz);
+            pondWater.position.set(bcx, groundY + 0.62, bcz);
             pondWater.receiveShadow = true;
             processGroup.add(pondWater);
-            addRectHandrail(civilGroup, bcx, bcz, bw - 0.1, bh - 0.1, -D + 0.95);
+            addRectHandrail(civilGroup, bcx, bcz, bw - 0.1, bh - 0.1, groundY + 0.95);
             var pSp = makeTankSprite(THREE, bld.code, bld.label, sLight);
-            pSp.position.set(bcx, -D + 2.6, bcz);
+            pSp.position.set(bcx, groundY + 2.6, bcz);
             civilGroup.add(pSp);
           } else if (bld.kind === "admin") {
             // Modern Admin & Lab Building: concrete plinth, plaster facade, curtain glass, entrance canopy, rooftop HVAC + Solar PV!
             var aH = 4.6;
             var aPlinth = new THREE.Mesh(new THREE.BoxGeometry(bw + 0.7, 0.28, bh + 0.7), slabMat);
-            aPlinth.position.set(bcx, -D + 0.14, bcz); aPlinth.receiveShadow = true; civilGroup.add(aPlinth);
+            aPlinth.position.set(bcx, groundY + 0.14, bcz); aPlinth.receiveShadow = true; civilGroup.add(aPlinth);
             var aBody = new THREE.Mesh(
               new THREE.BoxGeometry(bw, aH, bh),
               new THREE.MeshStandardMaterial({ color: sLight ? 0xf4f6f8 : 0x94a3b8, map: tex.concrete, roughness: 0.74, metalness: 0.04, clippingPlanes: planes })
             );
-            aBody.position.set(bcx, -D + 0.28 + aH * 0.5, bcz); aBody.castShadow = true; aBody.receiveShadow = true; civilGroup.add(aBody);
+            aBody.position.set(bcx, groundY + 0.28 + aH * 0.5, bcz); aBody.castShadow = true; aBody.receiveShadow = true; civilGroup.add(aBody);
             // Architectural blue parapet trim + recessed roof deck
             var aTrim = new THREE.Mesh(new THREE.BoxGeometry(bw + 0.30, 0.44, bh + 0.30), new THREE.MeshStandardMaterial({ color: 0x0369a1, roughness: 0.45, clippingPlanes: planes }));
-            aTrim.position.set(bcx, -D + 0.28 + aH + 0.16, bcz); aTrim.castShadow = true; civilGroup.add(aTrim);
+            aTrim.position.set(bcx, groundY + 0.28 + aH + 0.16, bcz); aTrim.castShadow = true; civilGroup.add(aTrim);
             // Two rows of office curtain glass windows
             [0.34, 0.72].forEach(function (wf) {
               var winF = new THREE.Mesh(new THREE.BoxGeometry(bw * 0.80, 0.92, bh + 0.06), glassMat);
-              winF.position.set(bcx, -D + 0.28 + aH * wf, bcz); civilGroup.add(winF);
+              winF.position.set(bcx, groundY + 0.28 + aH * wf, bcz); civilGroup.add(winF);
               var winS = new THREE.Mesh(new THREE.BoxGeometry(bw + 0.06, 0.92, bh * 0.68), glassMat);
-              winS.position.set(bcx, -D + 0.28 + aH * wf, bcz); civilGroup.add(winS);
+              winS.position.set(bcx, groundY + 0.28 + aH * wf, bcz); civilGroup.add(winS);
             });
             // Cantilevered front entrance canopy
             var canopy = new THREE.Mesh(new THREE.BoxGeometry(bw * 0.44, 0.16, 1.05), new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.4, metalness: 0.3, clippingPlanes: planes }));
-            canopy.position.set(bcx, -D + 2.45, bcz + bh * 0.5 + 0.50); canopy.castShadow = true; civilGroup.add(canopy);
-            nightLampList.push({ x: bcx, y: -D + 2.34, z: bcz + bh * 0.5 + 0.65, groundY: -D + 0.16, kind: "porch" });
+            canopy.position.set(bcx, groundY + 2.45, bcz + bh * 0.5 + 0.50); canopy.castShadow = true; civilGroup.add(canopy);
+            nightLampList.push({ x: bcx, y: groundY + 2.34, z: bcz + bh * 0.5 + 0.65, groundY: groundY + 0.16, kind: "porch" });
             // Rooftop Solar PV Panel Array + HVAC Chiller Box
             for (var spIdx = -1; spIdx <= 1; spIdx += 2) {
               var pv = new THREE.Mesh(new THREE.BoxGeometry(bw * 0.38, 0.08, bh * 0.54), solarMat);
-              pv.position.set(bcx + spIdx * bw * 0.22, -D + 0.28 + aH + 0.62, bcz - 0.2);
+              pv.position.set(bcx + spIdx * bw * 0.22, groundY + 0.28 + aH + 0.62, bcz - 0.2);
               pv.rotation.x = 0.22; pv.castShadow = true; civilGroup.add(pv);
             }
             var bSpA = makeTankSprite(THREE, bld.code, bld.label, sLight);
-            bSpA.position.set(bcx, -D + aH + 1.85, bcz); civilGroup.add(bSpA);
+            bSpA.position.set(bcx, groundY + aH + 1.85, bcz); civilGroup.add(bSpA);
           } else {
             // Industrial Utility House (NH-02 Blower, NH-03 Chemical, NH-04 Dewatering):
             // Concrete dado wall + light cladding + Pitched Corrugated Gable Roof + Roller Shutter Door + Louvers!
             var uH = 3.8;
             var uPlinth = new THREE.Mesh(new THREE.BoxGeometry(bw + 0.6, 0.26, bh + 0.6), slabMat);
-            uPlinth.position.set(bcx, -D + 0.13, bcz); uPlinth.receiveShadow = true; civilGroup.add(uPlinth);
+            uPlinth.position.set(bcx, groundY + 0.13, bcz); uPlinth.receiveShadow = true; civilGroup.add(uPlinth);
             // Lower reinforced concrete dado wall (h = 1.4m)
             var dado = new THREE.Mesh(
               new THREE.BoxGeometry(bw, 1.45, bh),
               new THREE.MeshStandardMaterial({ color: sLight ? 0xcbd2d9 : 0x6b7280, map: tex.concrete, roughness: 0.88, clippingPlanes: planes })
             );
-            dado.position.set(bcx, -D + 0.26 + 0.725, bcz); dado.castShadow = true; dado.receiveShadow = true; civilGroup.add(dado);
+            dado.position.set(bcx, groundY + 0.26 + 0.725, bcz); dado.castShadow = true; dado.receiveShadow = true; civilGroup.add(dado);
             // Upper industrial insulated wall panel
             var upperWall = new THREE.Mesh(
               new THREE.BoxGeometry(bw - 0.04, uH - 1.45, bh - 0.04),
               new THREE.MeshStandardMaterial({ color: sLight ? 0xeef2f6 : 0x8492a6, roughness: 0.62, metalness: 0.12, clippingPlanes: planes })
             );
-            upperWall.position.set(bcx, -D + 0.26 + 1.45 + (uH - 1.45) * 0.5, bcz); upperWall.castShadow = true; upperWall.receiveShadow = true; civilGroup.add(upperWall);
+            upperWall.position.set(bcx, groundY + 0.26 + 1.45 + (uH - 1.45) * 0.5, bcz); upperWall.castShadow = true; upperWall.receiveShadow = true; civilGroup.add(upperWall);
             // Pitched 2-Slope Corrugated Metal Gable Roof
             var roofTint = bld.kind === "blower" ? 0x475569 : bld.kind === "chem" ? 0xb45309 : 0x7c2d12;
             var roofMat = new THREE.MeshStandardMaterial({ color: roofTint, map: tex.roof, roughness: 0.48, metalness: 0.38, clippingPlanes: planes });
@@ -3590,7 +3654,7 @@
             var roofAng = Math.atan2(0.95, bh * 0.54);
             [-1, 1].forEach(function (side) {
               var slp = new THREE.Mesh(new THREE.BoxGeometry(bw + 0.55, 0.12, slopeW), roofMat);
-              slp.position.set(bcx, -D + 0.26 + uH + 0.44, bcz + side * bh * 0.26);
+              slp.position.set(bcx, groundY + 0.26 + uH + 0.44, bcz + side * bh * 0.26);
               slp.rotation.x = side * roofAng;
               slp.castShadow = true; slp.receiveShadow = true;
               civilGroup.add(slp);
@@ -3598,19 +3662,19 @@
             // Roller shutter industrial door on front face (+Z)
             var doorW = Math.min(2.6, bw * 0.42);
             var door = new THREE.Mesh(new THREE.BoxGeometry(doorW, 2.45, 0.10), shutterMat);
-            door.position.set(bcx - bw * 0.16, -D + 0.26 + 1.225, bcz + bh * 0.5 + 0.02);
+            door.position.set(bcx - bw * 0.16, groundY + 0.26 + 1.225, bcz + bh * 0.5 + 0.02);
             civilGroup.add(door);
             // Doorway bulkhead sconce lamp above roller door
             var sconce = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.14, 0.14), new THREE.MeshBasicMaterial({ color: isLitShift ? 0xfff3b0 : 0xe2e8f0, clippingPlanes: planes }));
-            sconce.position.set(bcx - bw * 0.16, -D + 0.26 + 2.74, bcz + bh * 0.5 + 0.10);
+            sconce.position.set(bcx - bw * 0.16, groundY + 0.26 + 2.74, bcz + bh * 0.5 + 0.10);
             elecGroup.add(sconce);
-            nightLampList.push({ x: bcx - bw * 0.16, y: -D + 0.26 + 2.68, z: bcz + bh * 0.5 + 0.22, groundY: -D + 0.14, kind: "porch" });
+            nightLampList.push({ x: bcx - bw * 0.16, y: groundY + 0.26 + 2.68, z: bcz + bh * 0.5 + 0.22, groundY: groundY + 0.14, kind: "porch" });
             // Industrial louver ventilation grille next to roller door
             var louver = new THREE.Mesh(new THREE.BoxGeometry(Math.min(1.6, bw * 0.26), 0.95, 0.10), glassMat);
-            louver.position.set(bcx + bw * 0.24, -D + 0.26 + 2.35, bcz + bh * 0.5 + 0.02);
+            louver.position.set(bcx + bw * 0.24, groundY + 0.26 + 2.35, bcz + bh * 0.5 + 0.02);
             civilGroup.add(louver);
             var bSpU = makeTankSprite(THREE, bld.code, bld.label, sLight);
-            bSpU.position.set(bcx, -D + uH + 2.0, bcz); civilGroup.add(bSpU);
+            bSpU.position.set(bcx, groundY + uH + 2.0, bcz); civilGroup.add(bSpU);
           }
         });
       } else {
@@ -3643,12 +3707,85 @@
         blindPad.position.set(0, -D - 0.45, 0);
         blindPad.receiveShadow = true;
         civilGroup.add(blindPad);
-        // Above-ground monolith perimeter safety handrail
+
+        // Finished Ground Grade Apron (±0.00m GL) & Concrete Service Road at realistic surface elevation (groundY)!
+        // Fixes underground vehicle bug: in Underground/Semi-Buried, the road & service pickup stay at surface grade, NEVER 4.5m underground!
+        var roadWMono = 3.2;
+        var roadZMono = B * 0.5 + 4.3;
+        var roadLenMono = L + 9.0;
+        if (elevMode === "semi" || elevMode === "underground") {
+          var apL = L + 11.0;
+          var apNorth = B * 0.5 + 4.2; // World -Z extent (behind rear equipment yard)
+          var apSouth = B * 0.5 + 7.2; // World +Z extent (past front service road)
+          var apronShape = new THREE.Shape();
+          // Shape y maps to world -z via rotation.x = -PI/2
+          apronShape.moveTo(-apL * 0.5, -apSouth);
+          apronShape.lineTo(apL * 0.5, -apSouth);
+          apronShape.lineTo(apL * 0.5, apNorth);
+          apronShape.lineTo(-apL * 0.5, apNorth);
+          apronShape.closePath();
+          var monoHole = new THREE.Path();
+          monoHole.moveTo(-L * 0.5 - 0.06, -B * 0.5 - 0.06);
+          monoHole.lineTo(-L * 0.5 - 0.06, B * 0.5 + 0.06);
+          monoHole.lineTo(L * 0.5 + 0.06, B * 0.5 + 0.06);
+          monoHole.lineTo(L * 0.5 + 0.06, -B * 0.5 - 0.06);
+          monoHole.closePath();
+          apronShape.holes.push(monoHole);
+          var apronMat = new THREE.MeshStandardMaterial({
+            color: sLight ? (isWet ? 0x6b8e63 : 0x7ca572) : (isNight ? 0x1a3622 : 0x2a5234),
+            roughness: isWet ? 0.58 : 0.92,
+            metalness: 0.0,
+            side: THREE.DoubleSide,
+            transparent: true,
+            opacity: elevMode === "underground" ? 0.78 : 0.90,
+            clippingPlanes: planes
+          });
+          var apronMesh = new THREE.Mesh(new THREE.ShapeGeometry(apronShape), apronMat);
+          apronMesh.rotation.x = -Math.PI * 0.5;
+          apronMesh.position.y = groundY;
+          apronMesh.receiveShadow = true;
+          civilGroup.add(apronMesh);
+
+          // Crisp ±0.00m GL ground grade outline + floating label
+          var apCenterZ = (apSouth - apNorth) * 0.5;
+          var glOutline = new THREE.LineSegments(
+            new THREE.EdgesGeometry(new THREE.BoxGeometry(apL, 0.06, apNorth + apSouth)),
+            new THREE.LineBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.65, clippingPlanes: planes })
+          );
+          glOutline.position.set(0, groundY + 0.02, apCenterZ);
+          civilGroup.add(glOutline);
+          var glTag = makeDimSprite(THREE, isVi() ? "±0.00m Mặt đất (GL)" : "±0.00m Ground (GL)", "site_ok", sLight);
+          glTag.scale.set(3.4, 0.62, 1);
+          glTag.position.set(apL * 0.5 - 3.0, groundY + 0.68, apSouth - 1.0);
+          civilGroup.add(glTag);
+        }
+        // Surface concrete service approach road in front of monolith at groundY
+        var mRoad = new THREE.Mesh(new THREE.BoxGeometry(roadLenMono, 0.12, roadWMono), roadMat);
+        mRoad.position.set(0, groundY + 0.03, roadZMono);
+        mRoad.receiveShadow = true;
+        civilGroup.add(mRoad);
+        [-roadWMono * 0.5 - 0.08, roadWMono * 0.5 + 0.08].forEach(function (cOffM) {
+          var mCurb = new THREE.Mesh(new THREE.BoxGeometry(roadLenMono, 0.16, 0.14), curbMat);
+          mCurb.position.set(0, groundY + 0.06, roadZMono + cOffM);
+          mCurb.receiveShadow = true;
+          civilGroup.add(mCurb);
+        });
+        for (var mdx = -roadLenMono * 0.44; mdx < roadLenMono * 0.44; mdx += 3.2) {
+          instStripes.push([mdx, groundY + 0.10, roadZMono, 0, 0, 0, 1.5, 0.02, 0.12]);
+        }
+        flushInstanced(civilGroup, new THREE.BoxGeometry(1, 1, 1), stripeMat, instStripes, false, false);
+
+        // Above-ground / Semi-buried monolith perimeter safety handrail & access stair from groundY to top deck
         if (!currentBp.controlHouse) {
           addRectHandrail(civilGroup, 0, 0, L, B, 0.04);
         }
-        // 4 Industrial Perimeter Floodlight Masts around the monolith corners (real LED yard lighting at night!)
-        var mastH = D + 3.4;
+        if (0 - groundY >= 0.72) {
+          addTankStaircase(civilGroup, -L * 0.25, B * 0.5, D, 1);
+        }
+
+        // 4 Industrial Perimeter Floodlight Masts standing cleanly on surface groundY!
+        var mastTopY = Math.max(groundY + 5.2, 3.4);
+        var mastH = Math.max(3.6, mastTopY - groundY);
         var mastCorners = [
           [-L * 0.5 - 0.55, -B * 0.5 - 0.55, 1, 1],
           [L * 0.5 + 0.55, -B * 0.5 - 0.55, -1, 1],
@@ -3658,21 +3795,21 @@
         mastCorners.forEach(function (mc) {
           var mx = mc[0], mz = mc[1], inX = mc[2], inZ = mc[3];
           var mPole = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.085, mastH, 6), galvRailMat);
-          mPole.position.set(mx, -D + mastH * 0.5, mz);
+          mPole.position.set(mx, groundY + mastH * 0.5, mz);
           mPole.castShadow = true;
           elecGroup.add(mPole);
           var mArm = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.07, 0.07), galvRailMat);
-          mArm.position.set(mx + inX * 0.28, -D + mastH - 0.06, mz + inZ * 0.28);
+          mArm.position.set(mx + inX * 0.28, groundY + mastH - 0.06, mz + inZ * 0.28);
           mArm.rotation.y = Math.atan2(-inZ, inX);
           elecGroup.add(mArm);
-          var hx = mx + inX * 0.52, hy = -D + mastH - 0.14, hz = mz + inZ * 0.52;
+          var hx = mx + inX * 0.52, hy = groundY + mastH - 0.14, hz = mz + inZ * 0.52;
           var mHead = new THREE.Mesh(
             new THREE.BoxGeometry(0.36, 0.12, 0.24),
             new THREE.MeshBasicMaterial({ color: isLitShift ? 0xfff3b0 : 0xe2e8f0, clippingPlanes: planes })
           );
           mHead.position.set(hx, hy, hz);
           elecGroup.add(mHead);
-          nightLampList.push({ x: hx, y: hy - 0.06, z: hz, groundY: 0.05, kind: "mast" });
+          nightLampList.push({ x: hx, y: hy - 0.06, z: hz, groundY: Math.max(groundY + 0.05, 0.05), kind: "mast" });
         });
       }
 
@@ -4125,7 +4262,7 @@
       }
 
       // 1) OC-101 · Odor Control Scrubber (Tháp khử mùi than hoạt tính / Biofilter FRP + quạt hút + ống thu khí mùi)
-      var skidBaseY = isDetached ? -D : 0;
+      var skidBaseY = groundY;
       var ocX = isDetached
         ? ((screenMeta || eqMeta) ? (screenMeta || eqMeta).cx : -L * 0.28)
         : (L * 0.5 - 1.4);
@@ -4183,7 +4320,7 @@
         : (disinfMeta ? Math.max(-L * 0.42, Math.min(L * 0.42, disinfMeta.cx)) : (L * 0.25));
       var chZ = (isDetached && placedAuxByKind.chem)
         ? (placedAuxByKind.chem.cz - placedAuxByKind.chem.h * 0.5 - 1.15)
-        : (B * 0.5 + 1.45);
+        : (B * 0.5 + 1.25);
       var bund = new THREE.Mesh(
         new THREE.BoxGeometry(2.8, 0.22, 1.6),
         new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.6, clippingPlanes: planes })
@@ -4237,8 +4374,12 @@
       var blBrand = oi3d ? oi3d.roots_blower.model.brand : "Longtech";
       var blColor = blBrand === "Kaeser" ? 0xeab308 : (blBrand === "Anlet" ? 0x1d4ed8 : 0x0284c7);
       var blMat = new THREE.MeshStandardMaterial({ color: blColor, roughness: 0.32, metalness: 0.48, clippingPlanes: planes });
-      var blSkidX = (isDetached && placedAuxByKind.blower) ? (placedAuxByKind.blower.cx + placedAuxByKind.blower.w * 0.5 + 1.35) : blowerAnchor.x;
-      var blSkidZ = (isDetached && placedAuxByKind.blower) ? placedAuxByKind.blower.cz : blowerAnchor.z;
+      var blSkidX = (isDetached && placedAuxByKind.blower)
+        ? (placedAuxByKind.blower.cx + placedAuxByKind.blower.w * 0.5 + 1.35)
+        : (currentBp.controlHouse ? blowerAnchor.x : (-L * 0.5 + Math.min(4.6, L * 0.25)));
+      var blSkidZ = (isDetached && placedAuxByKind.blower)
+        ? placedAuxByKind.blower.cz
+        : (currentBp.controlHouse ? blowerAnchor.z : (-B * 0.5 - 1.55));
       var blBaseY = isDetached ? skidBaseY : (currentBp.controlHouse ? 0.02 : skidBaseY);
       var blPad = new THREE.Mesh(new THREE.BoxGeometry(2.35, 0.16, 1.85), padMat);
       blPad.position.set(blSkidX, blBaseY + 0.08, blSkidZ);
@@ -4430,9 +4571,9 @@
       if (isDetached) {
         var spineZ = builtRoads[1] ? builtRoads[1].cz : 0;
         var traySpine = new THREE.Mesh(new THREE.BoxGeometry(L - 6.5, 0.10, 0.26), trayMat);
-        traySpine.position.set(0, -D + 0.18, spineZ - 1.7);
+        traySpine.position.set(0, groundY + 0.18, spineZ - 1.7);
         elecGroup.add(traySpine);
-        addPipeSegment(elecGroup, [mccX, skidBaseY + 0.9, mccZ + 0.3], [mccX, -D + 0.18, spineZ - 1.7], 0.06, 0xeab308);
+        addPipeSegment(elecGroup, [mccX, skidBaseY + 0.9, mccZ + 0.3], [mccX, groundY + 0.18, spineZ - 1.7], 0.06, 0xeab308);
       } else {
         var trayNorth = new THREE.Mesh(new THREE.BoxGeometry(L + 0.4, 0.08, 0.22), trayMat);
         trayNorth.position.set(0, 0.14, -B * 0.5 + 0.14);
@@ -4488,6 +4629,8 @@
 
       built = {
         L: L, B: B, D: D,
+        groundY: groundY,
+        elevMode: elevMode,
         tWall: tWall,
         isDetached: isDetached,
         bubbles: bubbles,
@@ -4730,7 +4873,8 @@
         var hRoads = built.roads.filter(function (r) { return r.w >= r.h && r.w >= 12; }).sort(function (a, b) { return b.w - a.w; });
         var vRoads = built.roads.filter(function (r) { return r.h > r.w && r.h >= 10; }).sort(function (a, b) { return b.h - a.h; });
         var mainRd = hRoads[0] || built.roads[0];
-        var roadY = -D + 0.11;
+        var gY = typeof built.groundY === "number" ? built.groundY : -D;
+        var roadY = gY + 0.11;
 
         // Vehicle 1: Chemical / Sludge Tanker looping cleanly along dual lanes of the main spine avenue
         var xMin = mainRd.cx - mainRd.w * 0.42;
@@ -4786,13 +4930,13 @@
           });
         }
 
-        // 3 Plant Engineers walking along concrete sidewalks beside the main avenue & utility bays
+        // 3 Plant Engineers walking along concrete sidewalks at finished ground grade (gY)
         var walkZNorth = mainRd.cz - mainRd.h * 0.5 - 0.52;
         var walkZSouth = mainRd.cz + mainRd.h * 0.5 + 0.52;
         var opSpecs = [
-          { vest: 0xf97316, hat: 0xfacc15, axis: "x", y: -D + 0.08, a0: mainRd.cx - mainRd.w * 0.36, a1: mainRd.cx - mainRd.w * 0.04, fixed: walkZSouth, speed: 1.15, phase: 0.12 },
-          { vest: 0x84cc16, hat: 0xf8fafc, axis: "x", y: -D + 0.08, a0: mainRd.cx + mainRd.w * 0.02, a1: mainRd.cx + mainRd.w * 0.34, fixed: walkZNorth, speed: 1.05, phase: 0.58 },
-          { vest: 0xf97316, hat: 0xfacc15, axis: "x", y: -D + 0.08, a0: mainRd.cx - mainRd.w * 0.18, a1: mainRd.cx + mainRd.w * 0.18, fixed: walkZSouth + 0.18, speed: 0.92, phase: 0.82 }
+          { vest: 0xf97316, hat: 0xfacc15, axis: "x", y: gY + 0.08, a0: mainRd.cx - mainRd.w * 0.36, a1: mainRd.cx - mainRd.w * 0.04, fixed: walkZSouth, speed: 1.15, phase: 0.12 },
+          { vest: 0x84cc16, hat: 0xf8fafc, axis: "x", y: gY + 0.08, a0: mainRd.cx + mainRd.w * 0.02, a1: mainRd.cx + mainRd.w * 0.34, fixed: walkZNorth, speed: 1.05, phase: 0.58 },
+          { vest: 0xf97316, hat: 0xfacc15, axis: "x", y: gY + 0.08, a0: mainRd.cx - mainRd.w * 0.18, a1: mainRd.cx + mainRd.w * 0.18, fixed: walkZSouth + 0.18, speed: 0.92, phase: 0.82 }
         ];
         opSpecs.forEach(function (os) {
           if (Math.abs(os.a1 - os.a0) < 3.0) return;
@@ -4801,7 +4945,10 @@
           liveOperators.push({ actor: eng, axis: os.axis, y: os.y, a0: os.a0, a1: os.a1, fixed: os.fixed, speed: os.speed, phase: os.phase });
         });
       } else {
-        // Monolithic Concrete Block: 2 Operators inspecting coping walkways + 1 Utility Service Pickup patrolling front approach
+        // Monolithic Concrete Block:
+        // - 2 Operators inspecting the top concrete coping walkway (y = 0.04, flush with surface when underground!)
+        // - 1 Utility Service Pickup patrolling ON THE SURFACE APPROACH ROAD at built.groundY (NEVER buried 4.5m underground!)
+        var gYm = typeof built.groundY === "number" ? built.groundY : -D;
         var eng1 = makePlantEngineer(0xf97316, 0xfacc15);
         liveActorsGroup.add(eng1.group);
         liveOperators.push({ actor: eng1, axis: "x", y: 0.04, a0: -L * 0.42, a1: L * 0.42, fixed: B * 0.5 - 0.34, speed: 0.95, phase: 0.22 });
@@ -4812,16 +4959,17 @@
 
         var svcPickup = makeUtilityPickup();
         liveActorsGroup.add(svcPickup.group);
+        var monoRoadHalf = Math.max(4.0, (L + 9.0) * 0.5 - 3.4);
         liveVehicles.push({
           actor: svcPickup,
           axis: "x",
-          y: -D + 0.02,
-          a0: -L * 0.55,
-          a1: L * 0.55,
-          laneA: B * 0.5 + 3.0,
-          laneB: B * 0.5 + 3.0,
+          y: gYm + 0.09,
+          a0: -monoRoadHalf,
+          a1: monoRoadHalf,
+          laneA: B * 0.5 + 4.3,
+          laneB: B * 0.5 + 4.3,
           speed: 2.6,
-          phase: 0.18,
+          phase: 0.34,
           pauseAt: 0.50
         });
       }
@@ -6118,12 +6266,26 @@
         } else if (/\b(hanh lang|tuyen tinh|linear|cum be roi|be roi|detached)\b/.test(norm)) {
           api.setLayout("detached", "linear");
           actions.push(vi ? "bố cục cụm bể rời hành lang" : "Linear detached campus layout");
-        } else if (/\b(be ngam|dat ngam|underground)\b/.test(norm)) {
+        } else if (/\b(hop khoi|monolith)\b/.test(norm) && /\b(be ngam|dat ngam|underground)\b/.test(norm)) {
           api.setLayout("monolith", "underground");
           actions.push(vi ? "bể hợp khối đặt ngầm" : "underground monolith block");
         } else if (/\b(hop khoi|monolith)\b/.test(norm)) {
           api.setLayout("monolith", "above");
           actions.push(vi ? "bể hợp khối đặt nổi" : "above-ground monolith block");
+        }
+      }
+
+      // 6b. Tank Elevation vs Ground Level (Above / Semi-Buried / Underground)
+      if (api && typeof api.setElevation === "function") {
+        if (/\b(nua noi|nua chim|ban ngam|semi[-\s]?buried|half[-\s]?buried)\b/.test(norm)) {
+          api.setElevation("semi");
+          actions.push(vi ? "đổi cao độ bể sang Nửa nổi nửa chìm (±0.00m giữa thành bể)" : "switched tank elevation to Semi-Buried (±0.00m mid-wall)");
+        } else if (/\b(dat ngam|be ngam|underground|buried)\b/.test(norm) && !/\b(hop khoi|monolith)\b/.test(norm)) {
+          api.setElevation("underground");
+          actions.push(vi ? "đổi cao độ bể sang Đặt ngầm dưới mặt đất" : "switched tank elevation to Underground buried");
+        } else if (/\b(dat noi|be noi|above[-\s]?ground)\b/.test(norm) && !/\b(hop khoi|monolith)\b/.test(norm)) {
+          api.setElevation("above");
+          actions.push(vi ? "đổi cao độ bể sang Đặt nổi trên mặt đất" : "switched tank elevation to Above Ground");
         }
       }
 
