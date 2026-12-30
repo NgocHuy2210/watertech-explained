@@ -39,11 +39,170 @@
       padding: 18px 22px;
     }
     .app {
-      max-width: min(1760px, 96vw);
+      width: 100%;
+      max-width: min(1760px, 100%);
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 13px;
+      gap: 11px;
+      container-type: inline-size;
+      container-name: aerolab;
+    }
+    .workspace-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+    body.capture-mode .workspace-grid {
+      display: contents;
+    }
+    /* Tier 1 — Wide Desktop Cockpit (zero vertical scroll, full-size readable controls beside canvas) */
+    @media (min-width: 1200px) and (min-height: 700px) {
+      html:has(body:not(.capture-mode):not(.wt-chat-open)) {
+        height: 100dvh;
+        overflow: hidden;
+      }
+      body:not(.capture-mode):not(.wt-chat-open) {
+        height: 100dvh;
+        overflow: hidden;
+        padding: 10px 18px 12px;
+      }
+      body:not(.capture-mode):not(.wt-chat-open) .app {
+        height: 100%;
+        min-height: 0;
+        gap: 8px;
+      }
+    }
+    @media (min-width: 1580px) and (min-height: 700px) {
+      html:has(body:not(.capture-mode).wt-chat-open) {
+        height: 100dvh;
+        overflow: hidden;
+      }
+      body:not(.capture-mode).wt-chat-open {
+        height: 100dvh;
+        overflow: hidden;
+        padding-top: 10px;
+        padding-bottom: 12px;
+        padding-left: 16px;
+      }
+      body:not(.capture-mode).wt-chat-open .app {
+        height: 100%;
+        min-height: 0;
+        gap: 8px;
+      }
+    }
+    @container aerolab (min-width: 1140px) {
+      .header { padding-bottom: 7px; }
+      .story-box { padding: 7px 12px; font-size: 12.5px; line-height: 1.4; }
+    }
+    @media (min-height: 700px) {
+      @container aerolab (min-width: 1140px) {
+        body:not(.capture-mode) .workspace-grid {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) clamp(330px, 25cqi, 400px);
+          gap: 12px;
+          flex: 1 1 0;
+          min-height: 0;
+          align-items: stretch;
+        }
+        body:not(.capture-mode) .canvas-card {
+          height: 100%;
+          min-height: 0;
+        }
+        body:not(.capture-mode) .canvas-wrap {
+          min-height: 360px;
+          height: 100%;
+        }
+        body:not(.capture-mode) .bottom-grid {
+          grid-template-columns: 1fr;
+          gap: 10px;
+          min-height: 0;
+          height: 100%;
+          overflow-y: auto;
+          align-content: start;
+        }
+        body:not(.capture-mode) .panel {
+          padding: 11px 13px;
+          gap: 8px;
+        }
+        body:not(.capture-mode) .kpi-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 8px;
+        }
+        body:not(.capture-mode) .kpi-num {
+          font-size: 18px;
+        }
+        body:not(.capture-mode) .chart-wrap {
+          height: 86px;
+        }
+      }
+    }
+    body.wt-has-sim-topbar:not(.capture-mode) {
+      padding-top: calc(var(--wt-topbar-h, 54px) + 10px) !important;
+    }
+    body.wt-has-sim-topbar:not(.capture-mode) .brand-row {
+      display: none;
+    }
+    body.wt-has-sim-topbar:not(.capture-mode) h1 {
+      margin-top: 0;
+    }
+    /* Tier 2 — Medium / Split-Screen (e.g. laptop with Chat AI open): compact 1-row swipeable chips + roomy scrollable canvas */
+    @container aerolab (max-width: 1139px) {
+      body:not(.capture-mode) .app {
+        gap: 8px;
+      }
+      body:not(.capture-mode) .header {
+        padding-bottom: 6px;
+        gap: 6px 10px;
+      }
+      body:not(.capture-mode) h1 {
+        font-size: 18px;
+      }
+      body:not(.capture-mode) .toolbar-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+      }
+      body:not(.capture-mode) .presets {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 1px;
+      }
+      body:not(.capture-mode) .presets::-webkit-scrollbar { display: none; }
+      body:not(.capture-mode) .presets .btn,
+      body:not(.capture-mode) .presets-label {
+        flex: 0 0 auto;
+        white-space: nowrap;
+      }
+      body:not(.capture-mode) .story-box {
+        padding: 6px 10px;
+        font-size: 12.5px;
+        line-height: 1.38;
+      }
+      body:not(.capture-mode) .canvas-wrap {
+        min-height: 360px;
+        height: clamp(360px, 56dvh, 520px);
+      }
+    }
+    /* Tier 3 — Narrow Phone / Portrait: spacious 1-col stack + 2x2 readable KPIs */
+    @container aerolab (max-width: 680px) {
+      body:not(.capture-mode) .header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      body:not(.capture-mode) .bottom-grid {
+        grid-template-columns: 1fr;
+      }
+      body:not(.capture-mode) .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      body:not(.capture-mode) .canvas-wrap {
+        min-height: 320px;
+        height: clamp(320px, 50dvh, 440px);
+      }
     }
     /* Capture Mode: Full 16:9 Cinema Broadcast Layout */
     body.capture-mode {
@@ -541,6 +700,8 @@
       <span id="storyText"></span>
     </div>
 
+    <!-- Workspace Grid: 2-Col Cockpit on wide screens, scrollable stack on medium/mobile -->
+    <div class="workspace-grid">
     <!-- Main Dual-Tank / Field Cost Canvas -->
     <div class="canvas-card">
       <div class="canvas-wrap">
@@ -632,6 +793,7 @@
         </div>
       </div>
     </div>
+    </div><!-- /.workspace-grid -->
 
     <!-- Cinema Subtitle Bar (Capture Mode Only) -->
     <div class="cinema-caption capture-only">
@@ -700,18 +862,38 @@
     const rect = canvas.parentElement.getBoundingClientRect();
     W = Math.max(640, Math.round(rect.width));
     H = Math.max(360, Math.round(rect.height));
-    canvas.width = W * dpr;
-    canvas.height = H * dpr;
+    const nw = Math.round(W * dpr);
+    const nh = Math.round(H * dpr);
+    if (canvas.width !== nw || canvas.height !== nh) {
+      canvas.width = nw;
+      canvas.height = nh;
+    }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     const crect = chartCanvas.parentElement.getBoundingClientRect();
-    CW = Math.max(280, Math.round(crect.width));
+    CW = Math.max(240, Math.round(crect.width));
     CH = Math.max(76, Math.round(crect.height));
-    chartCanvas.width = CW * dpr;
-    chartCanvas.height = CH * dpr;
+    const cnw = Math.round(CW * dpr);
+    const cnh = Math.round(CH * dpr);
+    if (chartCanvas.width !== cnw || chartCanvas.height !== cnh) {
+      chartCanvas.width = cnw;
+      chartCanvas.height = cnh;
+    }
     cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   window.addEventListener('resize', resize);
+  if (typeof ResizeObserver !== 'undefined') {
+    let roRaf = 0;
+    const ro = new ResizeObserver(() => {
+      if (roRaf) return;
+      roRaf = requestAnimationFrame(() => {
+        roRaf = 0;
+        resize();
+      });
+    });
+    if (canvas.parentElement) ro.observe(canvas.parentElement);
+    if (chartCanvas.parentElement) ro.observe(chartCanvas.parentElement);
+  }
   resize();
 
   const P = {
@@ -2430,7 +2612,7 @@
     document.head.appendChild(gc);
   }
 </script>
-<script defer src="../assets/i18n.js?v=63"></script>
+<script defer src="../assets/i18n.js?v=64"></script>
 <script defer src="../assets/watertech_chat.js?v=66"></script>
   <script defer src="../assets/sim_glove.js?v=4"></script>
 </body>

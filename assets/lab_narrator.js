@@ -221,8 +221,13 @@
       user-select: none;
       -webkit-user-select: none;
       touch-action: none;
-      transition: transform 0.16s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      transition: right 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.16s ease, box-shadow 0.2s ease, opacity 0.2s ease;
       animation: wtTourFabGlow 3.2s ease-in-out infinite;
+    }
+    @media (min-width: 960px) {
+      body.wt-chat-open #wt-tour-fab:not(.dragging):not([style*="left"]) {
+        right: calc(var(--wt-chat-w, 400px) + 18px);
+      }
     }
     #wt-tour-fab:hover {
       transform: translateY(-2px) scale(1.02);

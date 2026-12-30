@@ -17,7 +17,7 @@
 <meta name="twitter:description" content="Interactive 60fps simulator — Sweep membrane flux (10–40 LMH) and coarse scouring air live inside 10,000 mg/L MLSS sludge — trigger Critical Flux TMP jumps, 6 mm." />
 <meta name="twitter:image" content="https://watertechexplained.tech/assets/thumbs/mbr_fouling_lab.webp?v=4" />
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "MBR Hollow-Fiber Membrane & Fouling (TMP) Lab — WaterTech Explained", "url": "https://watertechexplained.tech/simulations/mbr_fouling_lab.html", "description": "Interactive 60fps simulator — Sweep membrane flux (10–40 LMH) and coarse scouring air live inside 10,000 mg/L MLSS sludge — trigger Critical Flux TMP jumps, 6 mm.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (Web, iOS, Android)", "isAccessibleForFree": true, "inLanguage": ["en", "vi", "es", "ja", "zh", "ar"], "image": "https://watertechexplained.tech/assets/thumbs/mbr_fouling_lab.webp?v=4", "publisher": {"@type": "Organization", "name": "WaterTech Explained", "url": "https://watertechexplained.tech/"}}</script>
-  <link rel="stylesheet" href="sim_responsive.css" />
+  <link rel="stylesheet" href="sim_responsive.css?v=4" />
   <style>
     :root {
       --bg: #071322;
@@ -38,7 +38,15 @@
       background: var(--bg); color: var(--fg);
       font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
     }
-    .app { display: flex; flex-direction: column; width: 100vw; height: 100%; height: 100dvh; position: relative; }
+    .app { display: flex; flex-direction: column; width: 100%; height: 100%; min-height: 0; position: relative; container-type: inline-size; container-name: wtlab; }
+    @container wtlab (max-width: 1160px) {
+      body:not(.capture) .topbar { padding: 6px 12px; gap: 6px 10px; }
+      body:not(.capture) .topbar .brand { font-size: 13px; }
+      body:not(.capture) .controls { gap: 6px 10px; max-width: 100%; }
+      body:not(.capture) .btn-group { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; max-width: 100%; }
+      body:not(.capture) .btn-group::-webkit-scrollbar { display: none; }
+      body:not(.capture) .btn-group .btn { flex: 0 0 auto; white-space: nowrap; }
+    }
     .topbar {
       flex: 0 0 auto;
       display: flex; align-items: center; justify-content: space-between; gap: 14px;
@@ -958,7 +966,7 @@
     document.head.appendChild(s);
   }
 </script>
-<script defer src="../assets/i18n.js?v=63"></script>
+<script defer src="../assets/i18n.js?v=64"></script>
 <script defer src="../assets/watertech_chat.js?v=66"></script>
   <script defer src="../assets/sim_glove.js?v=4"></script>
 </body>

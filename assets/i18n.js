@@ -1492,13 +1492,13 @@
       container-type: inline-size;
       container-name: simbar;
     }
-    @container simbar (max-width: 900px) {
+    @container simbar (max-width: 1080px) {
       .wt-sim-yt-btn,
       .wt-audio-vol {
         display: none !important;
       }
     }
-    @container simbar (max-width: 720px) {
+    @container simbar (max-width: 820px) {
       .wt-sim-brand,
       .wt-audio-name {
         display: none !important;
@@ -1512,6 +1512,9 @@
     @media (min-width: 960px) {
       body.wt-chat-open #wt-sim-topbar {
         right: var(--wt-chat-w, 400px);
+      }
+      body.wt-chat-open #wt-sim-topbar .wt-sim-nav-btn-ai {
+        display: none !important;
       }
     }
     body.capture-mode #wt-sim-topbar {
@@ -1597,9 +1600,9 @@
     body:not(.capture-mode) .hud-top .brand-pill {
       display: none !important;
     }
-    /* Offset fixed overlay HUDs (e.g., Three.js 3D cutaway) cleanly below the 48px unified topbar */
+    /* Offset fixed overlay HUDs (e.g., Three.js 3D cutaway) cleanly below the unified topbar */
     body.wt-has-sim-topbar:not(.capture-mode) > .hud-top {
-      top: 60px;
+      top: calc(var(--wt-topbar-h, 54px) + 10px);
     }
     @media (min-width: 960px) {
       body.wt-has-sim-topbar.wt-chat-open:not(.capture-mode) > .hud-top,
@@ -2441,7 +2444,7 @@
         !document.querySelector('script[src*="lab_narrator.js"]')
       ) {
         const ln = document.createElement("script");
-        ln.src = "../assets/lab_narrator.js?v=13";
+        ln.src = "../assets/lab_narrator.js?v=14";
         ln.defer = true;
         document.body.appendChild(ln);
       }

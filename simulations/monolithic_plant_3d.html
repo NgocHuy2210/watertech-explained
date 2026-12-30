@@ -40,8 +40,21 @@
     #viewport {
       position: fixed;
       inset: 0;
-      width: 100%;
-      height: 100%;
+      width: auto;
+      height: auto;
+    }
+    #viewport canvas {
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
+    }
+    @media (min-width: 960px) {
+      body.wt-chat-open:not(.capture-mode) #viewport {
+        right: var(--wt-chat-w, 400px);
+      }
+      body.wt-chat-open:not(.capture-mode) .cam-dock {
+        right: calc(var(--wt-chat-w, 400px) + 16px);
+      }
     }
     .hud-top {
       position: fixed;
@@ -169,11 +182,11 @@
       margin-top: 6px;
     }
 
-    /* Bottom-Right Quick Fly-To Camera Presets */
+    /* Bottom-Right Quick Fly-To Camera Presets (cleared above 60s Tour FAB) */
     .cam-dock {
       position: fixed;
       right: 16px;
-      bottom: 16px;
+      bottom: 74px;
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
@@ -277,11 +290,17 @@
       syncThreeTheme(e && e.detail && e.detail.bg);
     });
 
-    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.2, 220);
+    const getViewportSize = () => {
+      const w = Math.max(240, Math.round(container.clientWidth || window.innerWidth));
+      const h = Math.max(240, Math.round(container.clientHeight || window.innerHeight));
+      return { w, h };
+    };
+    const initVp = getViewportSize();
+    const camera = new THREE.PerspectiveCamera(42, initVp.w / initVp.h, 0.2, 220);
     camera.position.set(19, 21, 25);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
-    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setSize(initVp.w, initVp.h, false);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -717,11 +736,24 @@
       });
     });
 
-    window.addEventListener("resize", () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
+    const syncViewportSize = () => {
+      const vp = getViewportSize();
+      camera.aspect = vp.w / vp.h;
       camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    });
+      renderer.setSize(vp.w, vp.h, false);
+    };
+    window.addEventListener("resize", syncViewportSize);
+    if (container) container.addEventListener("transitionend", syncViewportSize);
+    if (typeof ResizeObserver !== "undefined" && container) {
+      let roRaf = 0;
+      new ResizeObserver(() => {
+        if (roRaf) return;
+        roRaf = requestAnimationFrame(() => {
+          roRaf = 0;
+          syncViewportSize();
+        });
+      }).observe(container);
+    }
 
     // Animation Loop (60fps)
     const clock = new THREE.Clock();
@@ -797,7 +829,7 @@
     document.head.appendChild(gc);
   }
 </script>
-<script defer src="../assets/i18n.js?v=63"></script>
+<script defer src="../assets/i18n.js?v=64"></script>
 <script defer src="../assets/watertech_chat.js?v=66"></script>
   <script defer src="../assets/sim_glove.js?v=4"></script>
 </body>

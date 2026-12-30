@@ -56,6 +56,8 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      container-type: inline-size;
+      container-name: monolab;
     }
     body.capture-mode {
       padding: 1.8vh 2.2vw;
@@ -186,11 +188,33 @@
       flex: 1 1 auto;
       min-height: 0;
     }
-    @media (max-width: 980px) {
+    @media (max-width: 980px), (max-height: 640px) {
       html, body:not(.capture-mode) { height: auto; overflow-y: auto; }
       .app { height: auto; }
       .main-grid { grid-template-columns: 1fr; flex: none; }
-      .canvas-wrap { height: clamp(320px, 55vh, 520px); }
+      .canvas-wrap { height: clamp(340px, 56dvh, 520px); }
+    }
+    @media (max-width: 1380px) {
+      html:has(body:not(.capture-mode).wt-chat-open),
+      body:not(.capture-mode).wt-chat-open { height: auto; overflow-y: auto; }
+      body:not(.capture-mode).wt-chat-open .app { height: auto; }
+    }
+    @container monolab (max-width: 980px) {
+      body:not(.capture-mode) .main-grid { grid-template-columns: 1fr; flex: none; }
+      body:not(.capture-mode) .canvas-wrap { height: clamp(340px, 56dvh, 520px); }
+      body:not(.capture-mode) .inspector { height: auto; overflow: visible; }
+    }
+    @container monolab (max-width: 1120px) {
+      body:not(.capture-mode) .toolbar { flex-direction: column; align-items: stretch; gap: 6px; }
+      body:not(.capture-mode) .toolbar .group {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      body:not(.capture-mode) .toolbar .group::-webkit-scrollbar { display: none; }
+      body:not(.capture-mode) .toolbar .btn,
+      body:not(.capture-mode) .toolbar .group-lbl { flex: 0 0 auto; white-space: nowrap; }
     }
     #bpCanvas {
       display: block;
@@ -649,7 +673,7 @@
     document.head.appendChild(gc);
   }
 </script>
-<script defer src="../assets/i18n.js?v=63"></script>
+<script defer src="../assets/i18n.js?v=64"></script>
 <script defer src="../assets/watertech_chat.js?v=66"></script>
   <script defer src="../assets/sim_glove.js?v=4"></script>
 </body>

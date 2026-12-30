@@ -21,6 +21,8 @@ body:not(.capture-mode) {
   max-height: 100dvh;
   overflow: hidden;
   background: var(--bg, #050d17);
+  container-type: inline-size;
+  container-name: wtlab;
 }
 
 body:not(.capture-mode) .hud-top {
@@ -194,8 +196,29 @@ body:not(.capture-mode) .prog-track {
   }
 }
 
-/* Narrow portrait phones & ultra-short split-screen: unlock <html> & <body> for native iOS WKWebView scroll */
-@media (max-width: 640px), (max-height: 500px) {
+/* Container-aware protection when Chat AI sidebar narrows the lab pane on laptops (without shrinking readable fonts) */
+@container wtlab (max-width: 980px) {
+  body:not(.capture-mode) .controls .btn-group,
+  body:not(.capture-mode) .topbar .btn-group {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    max-width: 100%;
+  }
+  body:not(.capture-mode) .controls .btn-group::-webkit-scrollbar,
+  body:not(.capture-mode) .topbar .btn-group::-webkit-scrollbar {
+    display: none;
+  }
+  body:not(.capture-mode) .controls .btn-group .btn,
+  body:not(.capture-mode) .topbar .btn-group .btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
+
+/* Narrow portrait phones & short split-screen panes: unlock <html> & <body> for natural vertical scroll instead of crushing the canvas */
+@media (max-width: 640px), (max-height: 560px) {
   html:not(.wt-ci-fs-lock):has(body:not(.capture-mode)) {
     height: auto !important;
     max-height: none !important;
