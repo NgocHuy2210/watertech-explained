@@ -859,7 +859,7 @@
 
   function getStudio3dPreviewSrc() {
     if (studio3dLayout === "monolith" && studio3dMode === "day") {
-      return "assets/thumbs/studio3d_pr_mono.webp";
+      return "assets/thumbs/studio3d_pr_mono.webp?v=2";
     }
     return (STUDIO3D_MODES[studio3dMode] || STUDIO3D_MODES.day).src;
   }

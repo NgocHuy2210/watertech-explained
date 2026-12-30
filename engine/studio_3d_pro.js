@@ -288,6 +288,19 @@
       pointer-events: auto;
     }
     #wt-3d-tap-hud.show { display: flex; }
+    @media (max-width: 760px) {
+      #wt-3d-tap-hud {
+        top: 6px;
+        left: 6px;
+        right: 6px;
+        padding: 6px 8px;
+        border-radius: 10px;
+        font-size: 10.5px;
+        line-height: 1.3;
+        gap: 6px;
+      }
+      #wt-3d-tap-hud .wt-3d-hud-row { gap: 3px; margin-top: 2px; }
+    }
     #wt-3d-tap-hud strong {
       font-family: "JetBrains Mono", monospace;
       color: var(--primary, #38bdf8);
@@ -2958,6 +2971,19 @@
       }
 
       if (autoSpin) return;
+
+      // On small/mobile screens (phones & compact 3D viewports), disable zoom auto-focus popup
+      // so pinching/zooming in never blocks the 3D canvas; user can still tap any tank explicitly.
+      var isCompactScreen =
+        window.innerWidth <= 760 ||
+        (container && (container.clientWidth <= 560 || container.clientHeight <= 360));
+      if (isCompactScreen) {
+        if (autoFocusTankId) {
+          autoFocusTankId = null;
+          applyFocusedTank(null, false);
+        }
+        return;
+      }
 
       var span = Math.max(8, Math.hypot(built.L, built.B));
       var camDist = camera.position.distanceTo(controls.target);
