@@ -232,6 +232,55 @@
       var mo = new MutationObserver(function () { enhanceAll(); });
       mo.observe(document.body, { childList: true, subtree: true });
     }
+
+    // Standalone direct-landed lab CTA -> /app (strictly skipped inside ?embed=1 iframe, ?capture=1, native app, or file://)
+    mountStandaloneLabAppLink();
+  }
+
+  function mountStandaloneLabAppLink() {
+    try {
+      if (window.self !== window.top) return;
+      if (/\b(?:embed|capture)=1\b/.test(location.search || "")) return;
+      if (!location.protocol.startsWith("http")) return;
+      if (window.__TAURI__ || window.__TAURI_INTERNALS__ || document.body.classList.contains("wt-native-app")) return;
+      if (document.getElementById("wt-lab-app-cta")) return;
+
+      var LABELS = {
+        vi: "📱 Mở trong App Offline",
+        en: "📱 Offline App",
+        es: "📱 App Offline",
+        ja: "📱 オフラインアプリ",
+        zh: "📱 离线应用",
+        ar: "📱 تطبيق أوفلاين"
+      };
+      var lang = (window.WaterTechI18n && window.WaterTechI18n.getLang && window.WaterTechI18n.getLang())
+        || localStorage.getItem("wt_lang")
+        || (document.documentElement.lang || "en").slice(0, 2);
+      var a = document.createElement("a");
+      a.id = "wt-lab-app-cta";
+      a.href = "../app.html?utm_source=lab&utm_medium=cta&utm_campaign=operator_launch_2027_01&utm_content=sim_header";
+      a.textContent = LABELS[lang] || LABELS.en;
+      a.style.cssText = "display:inline-flex;align-items:center;gap:4px;margin-inline-start:10px;padding:3px 9px;border-radius:999px;background:rgba(5,150,105,0.14);border:1px solid rgba(16,185,129,0.45);color:#059669;font:700 11px/1.25 system-ui,-apple-system,sans-serif;text-decoration:none;letter-spacing:0;text-transform:none;white-space:nowrap;flex-shrink:0;";
+      if (document.documentElement.getAttribute("data-wt-mode") === "dark") {
+        a.style.color = "#34d399";
+      }
+      a.addEventListener("click", function () {
+        try {
+          if (window.goatcounter && typeof window.goatcounter.count === "function") {
+            window.goatcounter.count({ path: "page-cta-app", title: "page-cta-app", event: true });
+          }
+        } catch (_) {}
+      });
+      window.addEventListener("watertech:langchange", function (ev) {
+        var nl = (ev && ev.detail && ev.detail.lang) || localStorage.getItem("wt_lang") || "en";
+        a.textContent = LABELS[nl] || LABELS.en;
+      });
+
+      var host = document.querySelector(".brand-row") || document.querySelector(".header") || document.querySelector("header");
+      if (host) {
+        host.appendChild(a);
+      }
+    } catch (_) {}
   }
 
   window.WaterTechGlove = {

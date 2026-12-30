@@ -420,7 +420,9 @@
       border-bottom-color: rgba(148, 163, 184, 0.14);
     }
     #topbar-ai-btn,
-    #topbar-install-btn,
+    body.lab-open #topbar-install-btn,
+    body.wt-native-app #topbar-install-btn,
+    body.capture-mode #topbar-install-btn,
     body:not(.lab-open) #audio-switcher-mount,
     .topbar .wt-theme-trigger {
       display: none !important;
@@ -1158,11 +1160,23 @@
       color: #475569;
       font-size: 13px;
       font-weight: 650;
+      text-decoration: none;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    }
+    .app-sc-play:hover {
+      border-color: #0284c7;
+      color: #0284c7;
+      background: #f0f9ff;
     }
     html[data-wt-mode="dark"] .app-sc-play {
       background: rgba(15, 23, 42, 0.55);
       border-color: rgba(148, 163, 184, 0.2);
       color: #cbd5e1;
+    }
+    html[data-wt-mode="dark"] .app-sc-play:hover {
+      border-color: #38bdf8;
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.12);
     }
     .app-sc-foot {
       display: flex;
@@ -1467,6 +1481,11 @@
         <p class="hero-sub">
           Drag one control to see water physics react live — then dive into 6 flagship 3D labs or 3 core tools below.
         </p>
+        <div class="hero-apk-bar" id="hero-apk-bar">
+          <a class="hero-apk-primary" id="hero-apk-dl" href="app.html?utm_source=homepage&amp;utm_medium=cta&amp;utm_campaign=operator_launch_2027_01&amp;utm_content=hero_cta">📱 Offline Android App &amp; PWA</a>
+          <a class="hero-apk-guide" id="hero-apk-play" href="app.html?utm_source=homepage&amp;utm_medium=cta&amp;utm_campaign=closed_test_2027_01_13&amp;utm_content=hero_play#closed-testing">▶ Google Play · Jan 13</a>
+          <span class="hero-apk-meta" id="hero-apk-meta">Free core · 0 ads · 6 languages</span>
+        </div>
       </div>
       <div id="wt-guided-stage" class="guided-stage"></div>
     </section>
@@ -2045,7 +2064,7 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.523 15.341a1.003 1.003 0 1 1 0-2.005 1.003 1.003 0 0 1 0 2.005zm-11.046 0a1.003 1.003 0 1 1 0-2.005 1.003 1.003 0 0 1 0 2.005zm11.405-6.02 1.997-3.46a.416.416 0 0 0-.152-.567.416.416 0 0 0-.568.152l-2.022 3.503a12.167 12.167 0 0 0-5.137-1.12c-1.853 0-3.597.402-5.137 1.12L4.841 5.446a.416.416 0 0 0-.568-.152.416.416 0 0 0-.152.567l1.997 3.46C2.688 11.186.343 14.658 0 18.761h24c-.343-4.103-2.688-7.575-6.118-9.44z"/></svg>
               <span id="app-sc-dl-txt">Download Android APK · v2.4.3</span>
             </a>
-            <span class="app-sc-play" id="app-sc-play">▶ Google Play · Jan 13</span>
+            <a class="app-sc-play" id="app-sc-play" href="app.html?utm_source=homepage&amp;utm_medium=cta&amp;utm_campaign=closed_test_2027_01_13&amp;utm_content=showcase_play#closed-testing">▶ Google Play · Jan 13</a>
           </div>
           <div class="app-sc-foot">
             <span id="app-sc-meta">Free core labs · Zero ads · Auto OTA updates</span>
@@ -2732,40 +2751,73 @@
   <!-- PWA Installable App & Direct Android APK v2.4.3 CTA (auto-disabled on ?capture=1 and inside native Android Tauri app) -->
   <style>
     header .nav-actions #topbar-install-btn {
-      border: 1px solid #10b981 !important;
-      background: linear-gradient(135deg, #10b981, #059669) !important;
-      color: #ffffff !important;
-      font-weight: 800 !important;
-      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.35);
-    }
-    header .nav-actions #topbar-install-btn:hover {
-      filter: brightness(1.08);
-    }
-    html[data-wt-mode="light"] header .nav-actions #topbar-install-btn {
-      border-color: #059669 !important;
+      border: 1px solid #059669 !important;
       background: linear-gradient(135deg, #059669, #047857) !important;
       color: #ffffff !important;
+      font-weight: 750 !important;
+      font-size: 13px !important;
+      padding: 6px 12px !important;
+      border-radius: 999px !important;
+      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.22);
+    }
+    header .nav-actions #topbar-install-btn:hover {
+      filter: brightness(1.07);
+    }
+    html[data-wt-mode="dark"] header .nav-actions #topbar-install-btn {
+      border-color: #10b981 !important;
+      background: linear-gradient(135deg, #10b981, #059669) !important;
+      color: #ffffff !important;
+    }
+    @media (max-width: 640px) {
+      header .nav-actions {
+        width: 100%;
+        max-width: 100%;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        white-space: normal;
+        gap: 5px;
+      }
+      body.lab-open header .nav-actions {
+        width: auto;
+        flex-wrap: nowrap;
+      }
+      header .nav-actions #lang-switcher-mount select,
+      header .nav-actions .wt-lang-select {
+        max-width: 92px;
+        font-size: 11px;
+        padding-inline: 6px;
+      }
+      header .nav-actions #topbar-install-btn {
+        font-size: 11.5px !important;
+        padding: 4.5px 8px !important;
+        margin-inline-start: auto;
+      }
+      .topbar .nav-btn-vip {
+        font-size: 11.5px !important;
+        padding: 4.5px 8px !important;
+      }
     }
     .hero-apk-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
-      margin-top: 14px;
+      gap: 8px 10px;
+      margin-top: 10px;
     }
     .hero-apk-primary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      padding: 10px 16px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #10b981, #059669);
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #059669, #047857);
       color: #ffffff !important;
-      font-weight: 800;
-      font-size: 13.5px;
+      font-weight: 750;
+      font-size: 13px;
+      line-height: 1.2;
       text-decoration: none;
-      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.32);
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);
       transition: transform 0.14s ease, filter 0.14s ease;
     }
     .hero-apk-primary:hover {
@@ -2775,79 +2827,113 @@
     .hero-apk-guide {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 9px 13px;
-      border-radius: 10px;
-      border: 1px solid rgba(56, 189, 248, 0.42);
-      background: rgba(56, 189, 248, 0.1);
-      color: var(--text, #e2e8f0);
-      font-weight: 700;
+      gap: 5px;
+      padding: 6.5px 12px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155 !important;
+      font-weight: 650;
       font-size: 12.5px;
+      line-height: 1.2;
+      text-decoration: none;
       cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
     }
-    html[data-wt-mode="light"] .hero-apk-guide {
-      border-color: rgba(2, 132, 199, 0.35);
-      background: rgba(2, 132, 199, 0.08);
-      color: #0369a1;
+    .hero-apk-guide:hover {
+      border-color: #0284c7;
+      color: #0284c7 !important;
+      background: #f0f9ff;
+    }
+    html[data-wt-mode="dark"] .hero-apk-guide {
+      border-color: rgba(148, 163, 184, 0.28);
+      background: rgba(15, 23, 42, 0.65);
+      color: #e2e8f0 !important;
+    }
+    html[data-wt-mode="dark"] .hero-apk-guide:hover {
+      border-color: #38bdf8;
+      color: #7dd3fc !important;
     }
     .hero-apk-meta {
       font-size: 12px;
-      color: var(--muted, #8fb1cc);
+      color: #64748b;
       font-weight: 600;
     }
-    html[data-wt-mode="light"] .hero-apk-meta {
-      color: #475569;
+    html[data-wt-mode="dark"] .hero-apk-meta {
+      color: #94a3b8;
+    }
+    @media (max-width: 560px) {
+      .hero-apk-bar { gap: 6px 8px; margin-top: 8px; }
+      .hero-apk-primary { font-size: 12.5px; padding: 6.5px 12px; }
+      .hero-apk-guide { font-size: 12px; padding: 6px 10px; }
+      .hero-apk-meta { display: none; }
     }
     body.wt-native-app #topbar-install-btn,
-    body.wt-native-app #hero-apk-bar {
+    body.wt-native-app #hero-apk-bar,
+    body.capture-mode #topbar-install-btn,
+    body.capture-mode #hero-apk-bar {
       display: none !important;
     }
-    #wt-ios-pwa-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 99996;
-      background: rgba(2, 6, 23, 0.68);
+    dialog#wt-ios-pwa-modal {
+      margin: auto;
+      padding: 0;
+      border: none;
+      background: transparent;
+      max-width: min(420px, calc(100vw - 24px));
+      width: 100%;
+      overflow: visible;
+    }
+    dialog#wt-ios-pwa-modal::backdrop {
+      background: rgba(2, 6, 23, 0.62);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 16px;
     }
-    #wt-ios-pwa-modal.open { display: flex; }
+    dialog#wt-ios-pwa-modal:not([open]) { display: none; }
     .wt-ios-card {
-      width: min(400px, 100%);
+      width: 100%;
       border-radius: 16px;
       padding: 16px 18px 18px;
-      background: var(--card, #0a1829);
-      color: var(--fg, #eaf4fc);
-      border: 1px solid var(--border-hi, #2b547c);
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-    html[data-wt-mode="light"] .wt-ios-card {
       background: #ffffff;
       color: #0f172a;
-      border-color: #cbd5e1;
-      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.22);
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 18px 44px rgba(15, 23, 42, 0.24);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    html[data-wt-mode="dark"] .wt-ios-card {
+      background: #0a1829;
+      color: #eaf4fc;
+      border-color: #2b547c;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.58);
     }
     .wt-ios-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     .wt-ios-title { font-size: 15px; font-weight: 800; }
     .wt-ios-close {
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       border-radius: 8px;
-      border: 1px solid var(--border, #1e3a5f);
+      border: 1px solid #cbd5e1;
       background: transparent;
-      color: var(--muted, #8fb1cc);
+      color: #475569;
       cursor: pointer;
       font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    html[data-wt-mode="dark"] .wt-ios-close {
+      border-color: #1e3a5f;
+      color: #94a3b8;
+    }
+    .wt-modal-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
     .wt-ios-step {
       display: flex;
@@ -2855,16 +2941,17 @@
       align-items: flex-start;
       padding: 9px 11px;
       border-radius: 10px;
-      background: var(--bg-elev, #081526);
-      border: 1px solid var(--border, #1a3550);
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: #1e293b;
       margin-bottom: 8px;
       font-size: 13px;
       line-height: 1.45;
     }
-    html[data-wt-mode="light"] .wt-ios-step {
-      background: #f8fafc;
-      border-color: #e2e8f0;
-      color: #1e293b;
+    html[data-wt-mode="dark"] .wt-ios-step {
+      background: #081526;
+      border-color: #1a3550;
+      color: #e2e8f0;
     }
     .wt-ios-num {
       width: 22px;
@@ -2881,20 +2968,20 @@
     }
     .wt-ios-note {
       font-size: 11.5px;
-      color: var(--muted, #8fb1cc);
+      color: #475569;
       margin-top: 6px;
+      line-height: 1.45;
     }
-    html[data-wt-mode="light"] .wt-ios-note { color: #475569; }
+    html[data-wt-mode="dark"] .wt-ios-note { color: #8fb1cc; }
     .wt-apk-box {
       padding: 12px 13px;
       border-radius: 12px;
-      background: linear-gradient(135deg, rgba(16,185,129,0.14), rgba(2,132,199,0.14));
-      border: 1px solid rgba(16,185,129,0.45);
-      margin-bottom: 12px;
+      background: linear-gradient(135deg, rgba(16,185,129,0.10), rgba(2,132,199,0.10));
+      border: 1px solid rgba(16,185,129,0.40);
     }
     .wt-apk-title { font-size: 13.5px; font-weight: 800; margin-bottom: 4px; }
-    .wt-apk-sub { font-size: 12px; color: var(--muted, #94a3b8); margin-bottom: 10px; line-height: 1.4; }
-    html[data-wt-mode="light"] .wt-apk-sub { color: #475569; }
+    .wt-apk-sub { font-size: 12px; color: #475569; margin-bottom: 10px; line-height: 1.4; }
+    html[data-wt-mode="dark"] .wt-apk-sub { color: #94a3b8; }
     .wt-apk-btn {
       display: inline-flex;
       align-items: center;
@@ -2904,7 +2991,7 @@
       box-sizing: border-box;
       padding: 10px 14px;
       border-radius: 10px;
-      background: linear-gradient(135deg, #10b981, #0284c7);
+      background: linear-gradient(135deg, #059669, #0284c7);
       color: #ffffff !important;
       font-weight: 800;
       font-size: 13.5px;
@@ -2918,32 +3005,68 @@
       margin-top: 8px;
       padding: 9px 12px;
       border-radius: 10px;
-      border: 1px solid var(--border, #1a3550);
-      background: var(--bg2, #0c1f35);
-      color: var(--fg, #e2e8f0);
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+      color: #0f172a;
       font-weight: 700;
       font-size: 12.5px;
       cursor: pointer;
     }
-    html[data-wt-mode="light"] .wt-pwa-btn { background: #f1f5f9; color: #0f172a; border-color: #cbd5e1; }
+    html[data-wt-mode="dark"] .wt-pwa-btn { background: #0c1f35; color: #e2e8f0; border-color: #1a3550; }
+    .wt-modal-app-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0284c7 !important;
+      font-weight: 750;
+      font-size: 12.5px;
+      text-decoration: none;
+    }
+    .wt-modal-app-link:hover { border-color: #0284c7; background: #f0f9ff; }
+    html[data-wt-mode="dark"] .wt-modal-app-link {
+      background: #0d1f35;
+      border-color: #1e3a5f;
+      color: #38bdf8 !important;
+    }
+    .wt-ios-android-disclosure {
+      margin-top: 4px;
+      font-size: 12px;
+      color: #64748b;
+    }
+    .wt-ios-android-disclosure summary {
+      cursor: pointer;
+      font-weight: 650;
+      padding: 4px 0;
+    }
   </style>
-  <div id="wt-ios-pwa-modal" role="dialog" aria-modal="true" aria-label="Install WaterTech App">
+  <dialog id="wt-ios-pwa-modal" closedby="any" aria-labelledby="wt-ios-title">
     <div class="wt-ios-card">
       <div class="wt-ios-head">
-        <div class="wt-ios-title" id="wt-ios-title">📲 Install WaterTech App</div>
+        <div class="wt-ios-title" id="wt-ios-title">📲 Get WaterTech Explained App</div>
         <button type="button" class="wt-ios-close" id="wt-ios-close" aria-label="Close">✕</button>
       </div>
-      <div class="wt-apk-box">
-        <div class="wt-apk-title" id="wt-apk-title">🤖 Android App v2.4.3 (Direct APK · 61 MB)</div>
-        <div class="wt-apk-sub" id="wt-apk-sub">100% Offline 30 Labs · 6-Lang Offline Qwen3 AI &amp; Voice · GPS Camera AI · 3D CAD &amp; .DXF · Free 200Q Study Pack &amp; A4 PDF · SV30 Timer.</div>
-        <a class="wt-apk-btn" id="wt-apk-dl" href="https://github.com/NgocHuy2210/watertech-explained/releases/download/v2.4.3/WaterTech-Explained-v2.4.3-arm64.apk" download>⬇ Download Android APK (v2.4.3)</a>
-        <button type="button" class="wt-pwa-btn" id="wt-pwa-quick-btn">⚡ Install Web App (PWA) on Desktop / Chrome</button>
+      <div class="wt-modal-stack" id="wt-modal-stack">
+        <div class="wt-apk-box" id="wt-modal-apk-block">
+          <div class="wt-apk-title" id="wt-apk-title">🤖 Native Android App v2.4.3 (Direct APK · 61 MB)</div>
+          <div class="wt-apk-sub" id="wt-apk-sub">100% Offline 30 Labs · 6-Lang Offline Qwen3 AI &amp; Voice · GPS Camera AI · 3D CAD &amp; .DXF · Free 200Q Study Pack &amp; A4 PDF · SV30 Timer.</div>
+          <a class="wt-apk-btn" id="wt-apk-dl" href="https://github.com/NgocHuy2210/watertech-explained/releases/download/v2.4.3/WaterTech-Explained-v2.4.3-arm64.apk" download>⬇ Download Android APK (v2.4.3)</a>
+          <button type="button" class="wt-pwa-btn" id="wt-pwa-quick-btn">⚡ Install Web App (PWA) on Chrome / Desktop</button>
+        </div>
+        <div id="wt-modal-ios-block">
+          <div class="wt-ios-step"><span class="wt-ios-num">1</span><span id="wt-ios-s1"></span></div>
+          <div class="wt-ios-step"><span class="wt-ios-num">2</span><span id="wt-ios-s2"></span></div>
+          <div class="wt-ios-note" id="wt-ios-note"></div>
+        </div>
+        <a class="wt-modal-app-link" id="wt-modal-app-link" href="app.html?utm_source=homepage&amp;utm_medium=cta&amp;utm_campaign=operator_launch_2027_01&amp;utm_content=modal">📱 Full App Guide, 3-Step Install &amp; Play Jan 13 →</a>
       </div>
-      <div class="wt-ios-step"><span class="wt-ios-num">1</span><span id="wt-ios-s1"></span></div>
-      <div class="wt-ios-step"><span class="wt-ios-num">2</span><span id="wt-ios-s2"></span></div>
-      <div class="wt-ios-note" id="wt-ios-note"></div>
     </div>
-  </div>
+  </dialog>
   <script>
     (function () {
       if (location.search.includes("capture=1") || !location.protocol.startsWith("http")) return;
@@ -2952,91 +3075,150 @@
           navigator.serviceWorker.register("sw.js").catch(function () {});
         });
       }
+      function wtTrack(name) {
+        try {
+          if (window.goatcounter && typeof window.goatcounter.count === "function") {
+            window.goatcounter.count({ path: name, title: name, event: true });
+          }
+        } catch (_) {}
+      }
       var ua = navigator.userAgent || "";
       var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      var isAndroid = /Android/i.test(ua);
       var isChromeIOS = /CriOS/i.test(ua);
       var isNativeApp = Boolean(window.__TAURI__ || window.__TAURI_INTERNALS__ || (document.body && document.body.classList.contains("wt-native-app")));
       var deferredPrompt = null;
       var btn = document.getElementById("topbar-install-btn");
-      var heroBar = document.getElementById("hero-apk-bar");
       var heroDl = document.getElementById("hero-apk-dl");
-      var heroGuideBtn = document.getElementById("hero-apk-guide-btn");
+      var heroPlay = document.getElementById("hero-apk-play");
       var heroMeta = document.getElementById("hero-apk-meta");
       var modal = document.getElementById("wt-ios-pwa-modal");
+      var modalStack = document.getElementById("wt-modal-stack");
+      var modalApkBlock = document.getElementById("wt-modal-apk-block");
+      var modalIosBlock = document.getElementById("wt-modal-ios-block");
+      var modalAppLink = document.getElementById("wt-modal-app-link");
       var closeBtn = document.getElementById("wt-ios-close");
 
       var COPY = {
         vi: {
           btn: "📲 Tải App",
+          heroDl: "📱 Tải App Android Offline / PWA",
+          heroPlay: "▶ Google Play · 13/01",
+          heroMeta: "Miễn phí phần lõi · 0 quảng cáo · 6 ngôn ngữ",
           title: "📲 Tải ứng dụng WaterTech Explained",
+          titleIOS: "📱 Cài WaterTech App trên iPhone / iPad (PWA)",
           apkTitle: "🤖 Ứng dụng Android gốc v2.4.3 (APK · 61 MB)",
           apkSub: "Chạy Offline 100% · 30 Lab · AI Qwen3 & Giọng nói 6 ngôn ngữ · Camera GPS AI · 3D CAD & .DXF · Ôn thi 200 câu & 60 SRS miễn phí.",
           apkBtn: "⬇ Tải ngay Android APK (v2.4.3)",
           pwaBtn: "⚡ Cài nhanh bản Web App (PWA) trên Chrome/PC",
+          appLink: "📱 Xem hướng dẫn cài 3 bước & Google Play 13/01 →",
+          appLinkIOS: "📱 Xem hướng dẫn cài PWA cho iPhone / iPad →",
+          iosAndroidToggle: "Dùng điện thoại Android? Xem link tải APK v2.4.3",
           s1Chrome: "Trên iPhone/iPad (Chrome): bấm Chia sẻ (⬆️) góc trên-phải thanh địa chỉ.",
           s1Safari: "Trên iPhone/iPad (Safari): bấm Chia sẻ (⬆️) ở thanh công cụ phía dưới.",
-          s2: 'Chọn "Thêm vào Màn hình chính" (Add to Home Screen) → bấm Thêm để dùng mượt toàn màn hình.',
-          note: "Lưu ý cài APK Android: mở file đã tải → cho phép 'Cài đặt ứng dụng không rõ nguồn gốc' → hoàn tất (tự cập nhật Lab OTA)."
+          s2: 'Chọn "Thêm vào Màn hình chính" (Add to Home Screen) → bấm Thêm để dùng mượt toàn màn hình + nhận giọng nói offline.',
+          note: "Lưu ý cài APK Android: mở file đã tải → cho phép 'Cài đặt ứng dụng không rõ nguồn gốc' → hoàn tất (tự cập nhật Lab OTA).",
+          noteIOS: "Trên iPhone/iPad không cần tải file APK — bản Web/PWA có đủ 30 Lab, 31 máy tính, 438 thẻ KB & nhận giọng nói offline."
         },
         en: {
           btn: "📲 Get App",
+          heroDl: "📱 Offline Android App & PWA",
+          heroPlay: "▶ Google Play · Jan 13",
+          heroMeta: "Free core · 0 ads · 6 languages",
           title: "📲 Get WaterTech Explained App",
+          titleIOS: "📱 Install on iPhone / iPad (Web PWA)",
           apkTitle: "🤖 Native Android App v2.4.3 (Direct APK · 61 MB)",
           apkSub: "100% Offline 30 Labs · 6-Lang Offline Qwen3 AI & Voice · GPS Camera AI · 3D CAD & .DXF · Free 200Q Study Pack & 60 SRS · SV30 Timer.",
           apkBtn: "⬇ Download Android APK (v2.4.3)",
           pwaBtn: "⚡ Install Web App (PWA) on Chrome / Desktop",
+          appLink: "📱 Full 3-Step Install Guide & Play Jan 13 →",
+          appLinkIOS: "📱 Open iPhone / iPad PWA Guide →",
+          iosAndroidToggle: "Using an Android device? Show APK v2.4.3 download",
           s1Chrome: "On iPhone/iPad (Chrome): tap Share (⬆️) at top-right of the address bar.",
           s1Safari: "On iPhone/iPad (Safari): tap Share (⬆️) on the bottom toolbar.",
-          s2: 'Scroll down, tap "Add to Home Screen", then tap Add for full-screen app mode.',
-          note: "Android APK note: tap the downloaded file → allow install from browser → auto-syncs new labs via Hybrid OTA."
+          s2: 'Scroll down, tap "Add to Home Screen", then tap Add for full-screen app mode + offline voice.',
+          note: "Android APK note: tap the downloaded file → allow install from browser → auto-syncs new labs via Hybrid OTA.",
+          noteIOS: "No APK needed on iPhone/iPad — the Web/PWA includes all 30 labs, calculators, 438 KB cards & offline WASM voice."
         },
         es: {
           btn: "📲 App",
+          heroDl: "📱 App Offline Android y PWA",
+          heroPlay: "▶ Google Play · 13 Ene",
+          heroMeta: "Núcleo gratis · Sin anuncios · 6 idiomas",
           title: "📲 Instalar WaterTech Explained",
+          titleIOS: "📱 Instalar en iPhone / iPad (PWA)",
           apkTitle: "🤖 App Nativa Android v2.4.3 (APK · 61 MB)",
           apkSub: "30 Labs Offline · IA Qwen3 y Voz Offline 6 idiomas · Cámara GPS AI · 3D CAD & .DXF · Study Pack 200P y 60 SRS gratis.",
           apkBtn: "⬇ Descargar APK Android (v2.4.3)",
           pwaBtn: "⚡ Instalar Web App (PWA)",
+          appLink: "📱 Ver guía de instalación en 3 pasos y Play 13 Ene →",
+          appLinkIOS: "📱 Ver guía PWA para iPhone / iPad →",
+          iosAndroidToggle: "¿Usas Android? Ver descarga APK v2.4.3",
           s1Chrome: "En iPhone/iPad (Chrome): toca Compartir (⬆️) arriba a la derecha.",
           s1Safari: "En iPhone/iPad (Safari): toca Compartir (⬆️) en la barra inferior.",
           s2: 'Selecciona "Añadir a pantalla de inicio" → Añadir.',
-          note: "En Android, abre el APK descargado y permite la instalación para usar el modo 100% offline."
+          note: "En Android, abre el APK descargado y permite la instalación para usar el modo 100% offline.",
+          noteIOS: "En iPhone/iPad no necesitas APK: la PWA incluye los 30 labs, calculadoras y voz offline."
         },
         ja: {
           btn: "📲 アプリ",
+          heroDl: "📱 Android オフラインアプリ / PWA",
+          heroPlay: "▶ Google Play · 1月13日",
+          heroMeta: "基本機能無料 · 広告なし · 6言語対応",
           title: "📲 WaterTech Explained アプリを入手",
+          titleIOS: "📱 iPhone / iPad にインストール (PWA)",
           apkTitle: "🤖 Android ネイティブアプリ v2.4.3 (APK · 61 MB)",
           apkSub: "完全オフライン30ラボ · 6言語オフラインQwen3 AI＆音声 · GPSカメラAI · 3D CAD & .DXF · 200問Study Pack＆60枚SRS無料。",
           apkBtn: "⬇ Android APK をダウンロード (v2.4.3)",
           pwaBtn: "⚡ Webアプリ (PWA) をインストール",
+          appLink: "📱 導入ガイド・Google Play 1月13日案内 →",
+          appLinkIOS: "📱 iPhone / iPad PWA 導入ガイド →",
+          iosAndroidToggle: "Android 端末をお使いの方はこちら (APK v2.4.3)",
           s1Chrome: "iPhone/iPad (Chrome): 右上の共有（⬆️）をタップします。",
           s1Safari: "iPhone/iPad (Safari): 下部バーの共有（⬆️）をタップします。",
           s2: "「ホーム画面に追加」→「追加」をタップします。",
-          note: "Android APKはダウンロード後に開いてインストールを許可してください。"
+          note: "Android APKはダウンロード後に開いてインストールを許可してください。",
+          noteIOS: "iPhone/iPad では APK 不要です。PWA で全30ラボ・計算ツール・オフライン音声が使えます。"
         },
         zh: {
           btn: "📲 下载应用",
+          heroDl: "📱 Android 离线应用 / PWA",
+          heroPlay: "▶ Google Play · 1月13日",
+          heroMeta: "核心免费 · 零广告 · 6种语言",
           title: "📲 获取 WaterTech Explained 应用",
+          titleIOS: "📱 在 iPhone / iPad 安装 (PWA)",
           apkTitle: "🤖 Android 原生应用 v2.4.3 (直装 APK · 61 MB)",
           apkSub: "100% 离线 30 实验 · 6 语离线 Qwen3 AI 与语音 · GPS 拍照 AI · 3D CAD 与 .DXF · 200 题宝典与 60 闪卡免费。",
           apkBtn: "⬇ 下载 Android APK (v2.4.3)",
           pwaBtn: "⚡ 安装网页应用 (PWA)",
+          appLink: "📱 查看 3 步安装指南与 Play 1月13日计划 →",
+          appLinkIOS: "📱 查看 iPhone / iPad PWA 安装指南 →",
+          iosAndroidToggle: "使用 Android 手机？展开 APK v2.4.3 下载",
           s1Chrome: "iPhone/iPad (Chrome)：点击地址栏右上角分享图标（⬆️）。",
           s1Safari: "iPhone/iPad (Safari)：点击底部工具栏分享图标（⬆️）。",
           s2: "选择“添加到主屏幕” → 点击“添加”。",
-          note: "Android 安装提示：打开下载的 APK 并允许安装，后续自动离线 OTA 更新。"
+          note: "Android 安装提示：打开下载的 APK 并允许安装，后续自动离线 OTA 更新。",
+          noteIOS: "iPhone/iPad 无需 APK，Web/PWA 版已包含全部 30 个实验、计算器与离线语音。"
         },
         ar: {
           btn: "📲 التطبيق",
+          heroDl: "📱 تطبيق Android أوفلاين / PWA",
+          heroPlay: "▶ Google Play · 13 يناير",
+          heroMeta: "مجاني · دون إعلانات · 6 لغات",
           title: "📲 احصل على تطبيق WaterTech Explained",
+          titleIOS: "📱 التثبيت على iPhone / iPad (PWA)",
           apkTitle: "🤖 تطبيق Android الأصلي v2.4.3 (ملف APK مباشر · 61 MB)",
           apkSub: "30 مختبراً أوفلاين · ذكاء Qwen3 وصوت بـ 6 لغات · كاميرا AI · تصدير 3D .DXF · بنك 200 سؤال و60 SRS مجاني.",
           apkBtn: "⬇ تحميل Android APK (v2.4.3)",
           pwaBtn: "⚡ تثبيت تطبيق الويب (PWA) على Chrome / الحاسوب",
+          appLink: "📱 دليل التثبيت بـ 3 خطوات و Google Play 13 يناير ←",
+          appLinkIOS: "📱 دليل التثبيت لأجهزة iPhone / iPad ←",
+          iosAndroidToggle: "تستخدم جهاز Android؟ إظهار تحميل APK v2.4.3",
           s1Chrome: "على iPhone/iPad (Chrome): اضغط زر المشاركة (⬆️) أعلى شريط العنوان.",
           s1Safari: "على iPhone/iPad (Safari): اضغط زر المشاركة (⬆️) في الشريط السفلي.",
           s2: 'اختر "إضافة إلى الشاشة الرئيسية" (Add to Home Screen) ثم اضغط إضافة.',
-          note: "ملاحظة تثبيت APK على Android: افتح الملف بعد التحميل ← اسمح بالتثبيت من المتصفح ← تتحدث المختبرات واللغات تلقائياً عبر OTA."
+          note: "ملاحظة تثبيت APK على Android: افتح الملف بعد التحميل ← اسمح بالتثبيت من المتصفح ← تتحدث المختبرات واللغات تلقائياً عبر OTA.",
+          noteIOS: "لا حاجة لملف APK على iPhone/iPad — إصدار PWA يشمل جميع المختبرات والصوت الأوفلاين."
         }
       };
 
@@ -3050,11 +3232,43 @@
 
       var pwaQuickBtn = document.getElementById("wt-pwa-quick-btn");
 
+      function arrangeModalForOS(c) {
+        if (!modalStack || !modalApkBlock || !modalIosBlock) return;
+        var existingDetails = document.getElementById("wt-ios-android-details");
+        if (isIOS) {
+          modalStack.insertBefore(modalIosBlock, modalStack.firstChild);
+          if (modalAppLink) {
+            modalAppLink.href = "app.html?utm_source=homepage&utm_medium=cta&utm_campaign=operator_launch_2027_01&utm_content=modal_ios#pwa";
+            modalStack.insertBefore(modalAppLink, modalIosBlock.nextSibling);
+          }
+          if (!existingDetails) {
+            existingDetails = document.createElement("details");
+            existingDetails.id = "wt-ios-android-details";
+            existingDetails.className = "wt-ios-android-disclosure";
+            var sum = document.createElement("summary");
+            sum.id = "wt-ios-android-summary";
+            existingDetails.appendChild(sum);
+            modalStack.appendChild(existingDetails);
+          }
+          var sumEl = document.getElementById("wt-ios-android-summary");
+          if (sumEl) sumEl.textContent = c.iosAndroidToggle;
+          existingDetails.appendChild(modalApkBlock);
+        } else {
+          if (existingDetails) {
+            modalStack.insertBefore(modalApkBlock, modalStack.firstChild);
+            existingDetails.remove();
+          }
+          if (modalAppLink) {
+            modalAppLink.href = "app.html?utm_source=homepage&utm_medium=cta&utm_campaign=operator_launch_2027_01&utm_content=modal" + (isAndroid ? "_android" : "_desktop");
+          }
+        }
+      }
+
       function syncInstallLabel() {
         var c = getCurCopy();
         if (btn) btn.textContent = c.btn;
         if (heroDl) heroDl.textContent = c.heroDl;
-        if (heroGuideBtn) heroGuideBtn.textContent = c.heroGuide;
+        if (heroPlay) heroPlay.textContent = c.heroPlay;
         if (heroMeta) heroMeta.textContent = c.heroMeta;
         var t = document.getElementById("wt-ios-title");
         var at = document.getElementById("wt-apk-title");
@@ -3063,14 +3277,16 @@
         var s1 = document.getElementById("wt-ios-s1");
         var s2 = document.getElementById("wt-ios-s2");
         var nt = document.getElementById("wt-ios-note");
-        if (t) t.textContent = c.title;
+        if (t) t.textContent = isIOS ? c.titleIOS : c.title;
         if (at) at.textContent = c.apkTitle;
         if (as) as.textContent = c.apkSub;
         if (ad) ad.textContent = c.apkBtn;
         if (pwaQuickBtn) pwaQuickBtn.textContent = c.pwaBtn;
+        if (modalAppLink) modalAppLink.textContent = isIOS ? c.appLinkIOS : c.appLink;
         if (s1) s1.textContent = isChromeIOS ? c.s1Chrome : c.s1Safari;
         if (s2) s2.textContent = c.s2;
-        if (nt) nt.textContent = c.note;
+        if (nt) nt.textContent = isIOS ? c.noteIOS : c.note;
+        arrangeModalForOS(c);
       }
 
       // Single unified header CTA (Android APK + Desktop PWA + iPhone Safari guide inside modal; hidden inside Tauri native app)
@@ -3082,7 +3298,22 @@
       function openAppModal() {
         syncInstallLabel();
         if (pwaQuickBtn) pwaQuickBtn.style.display = deferredPrompt ? "block" : "none";
-        if (modal) modal.classList.add("open");
+        if (modal) {
+          if (typeof modal.showModal === "function") {
+            if (!modal.open) modal.showModal();
+          } else {
+            modal.setAttribute("open", "");
+          }
+        }
+      }
+
+      function closeAppModal() {
+        if (!modal) return;
+        if (typeof modal.close === "function" && modal.open) {
+          modal.close();
+        } else {
+          modal.removeAttribute("open");
+        }
       }
 
       window.addEventListener("beforeinstallprompt", function (e) {
@@ -3101,12 +3332,23 @@
       window.addEventListener("watertech:langchange", syncInstallLabel);
       window.addEventListener("DOMContentLoaded", syncInstallLabel);
       window.addEventListener("load", syncInstallLabel);
-      if (btn && modal) btn.addEventListener("click", openAppModal);
-      if (heroGuideBtn && modal) heroGuideBtn.addEventListener("click", openAppModal);
+
+      if (btn && modal) btn.addEventListener("click", function () { wtTrack("home-cta-topbar"); openAppModal(); });
+      if (heroDl) heroDl.addEventListener("click", function () { wtTrack("home-cta-hero"); });
+      if (heroPlay) heroPlay.addEventListener("click", function () { wtTrack("home-cta-play-info"); });
+      var appScDl = document.getElementById("app-sc-dl");
+      if (appScDl) appScDl.addEventListener("click", function () { wtTrack("home-cta-showcase"); });
+      var appScPlay = document.getElementById("app-sc-play");
+      if (appScPlay) appScPlay.addEventListener("click", function () { wtTrack("home-cta-play-info"); });
       var appPwaBtn = document.getElementById("app-pwa-trigger");
-      if (appPwaBtn && modal) appPwaBtn.addEventListener("click", openAppModal);
+      if (appPwaBtn && modal) appPwaBtn.addEventListener("click", function () { wtTrack("home-cta-pwa"); openAppModal(); });
+      var modalApkDl = document.getElementById("wt-apk-dl");
+      if (modalApkDl) modalApkDl.addEventListener("click", function () { wtTrack("cta-apk"); });
+      if (modalAppLink) modalAppLink.addEventListener("click", function () { wtTrack("cta-app-page"); });
+
       if (pwaQuickBtn) {
         pwaQuickBtn.addEventListener("click", function () {
+          wtTrack("cta-pwa");
           if (!deferredPrompt) return;
           deferredPrompt.prompt();
           deferredPrompt.userChoice.finally(function () {
@@ -3116,8 +3358,17 @@
         });
       }
       if (closeBtn && modal) {
-        closeBtn.addEventListener("click", function () { modal.classList.remove("open"); });
-        modal.addEventListener("click", function (e) { if (e.target === modal) modal.classList.remove("open"); });
+        closeBtn.addEventListener("click", closeAppModal);
+        // Safari fallback for <dialog closedby="any"> light-dismiss
+        if (typeof HTMLDialogElement !== "undefined" && !("closedBy" in HTMLDialogElement.prototype)) {
+          modal.addEventListener("click", function (e) {
+            if (e.target !== modal) return;
+            var rect = modal.getBoundingClientRect();
+            var inside = rect.top <= e.clientY && e.clientY <= rect.top + rect.height &&
+              rect.left <= e.clientX && e.clientX <= rect.left + rect.width;
+            if (!inside) closeAppModal();
+          });
+        }
       }
     })();
   </script>
@@ -3132,7 +3383,7 @@
       document.head.appendChild(gc);
     }
   </script>
-  <script defer src="assets/theme.js?v=16"></script>
+  <script defer src="assets/theme.js?v=17"></script>
   <script defer src="assets/i18n.js?v=63"></script>
   <script defer src="assets/guided_start.js?v=7"></script>
   <script defer src="assets/focus_audio.js?v=11"></script>

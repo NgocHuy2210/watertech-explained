@@ -30,6 +30,10 @@
       guides: "Guides",
       tools: "Calculators",
       cta: "⚡ Process Builder",
+      app: "📱 Offline App",
+      appStripText: "On-site without signal? Run 30 labs, 31 calculators & 6-lang offline voice in the app — free core, 0 ads.",
+      appStripBtn: "Get Android App / PWA →",
+      appStripClose: "Dismiss app banner",
       audit: "60s Plant Audit",
       offline: "Offline AI",
       youtube: "YouTube",
@@ -42,6 +46,10 @@
       guides: "Cẩm nang",
       tools: "Công cụ tính",
       cta: "⚡ Bộ dựng sơ đồ",
+      app: "📱 Tải App Offline",
+      appStripText: "Mất sóng ngoài hiện trường? Dùng 30 lab, 31 máy tính, tra QCVN 2025 & giọng nói offline ngay trong app — miễn phí, 0 quảng cáo.",
+      appStripBtn: "Tải App Android / PWA →",
+      appStripClose: "Đóng thanh giới thiệu app",
       audit: "Kiểm toán trạm 60s",
       offline: "AI Offline",
       youtube: "Kênh YouTube",
@@ -54,6 +62,10 @@
       guides: "Guías",
       tools: "Calculadoras",
       cta: "⚡ Diseñador 3D",
+      app: "📱 App Offline",
+      appStripText: "¿En planta sin señal? Usa los 30 labs, calculadoras y voz offline en la app — núcleo gratis, sin anuncios.",
+      appStripBtn: "Descargar App / PWA →",
+      appStripClose: "Cerrar aviso de app",
       audit: "Auditoría 60s",
       offline: "IA Offline",
       youtube: "YouTube",
@@ -66,6 +78,10 @@
       guides: "ガイド",
       tools: "計算ツール",
       cta: "⚡ フロー設計",
+      app: "📱 オフラインアプリ",
+      appStripText: "現場で圏外でも利用可能：30ラボ・計算ツール・オフライン音声をアプリで（基本無料・広告なし）。",
+      appStripBtn: "アプリ / PWA を入手 →",
+      appStripClose: "アプリ案内を閉じる",
       audit: "60秒診断",
       offline: "オフラインAI",
       youtube: "YouTube",
@@ -78,6 +94,10 @@
       guides: "排查手册",
       tools: "计算工具",
       cta: "⚡ 工艺设计器",
+      app: "📱 离线应用",
+      appStripText: "现场无网也能用：30 个仿真实验、计算器与离线语音装进口袋 — 核心免费，零广告。",
+      appStripBtn: "下载 Android / PWA →",
+      appStripClose: "关闭应用提示",
       audit: "60秒水厂诊断",
       offline: "离线 AI",
       youtube: "YouTube",
@@ -90,6 +110,10 @@
       guides: "الأدلة",
       tools: "الحاسبات",
       cta: "⚡ مصمم المحطة",
+      app: "📱 تطبيق أوفلاين",
+      appStripText: "هل تعمل في المحطة دون إنترنت؟ احصل على 30 مختبراً والحاسبات والصوت الأوفلاين في التطبيق مجاناً ودون إعلانات.",
+      appStripBtn: "احصل على التطبيق / PWA ←",
+      appStripClose: "إغلاق شريط التطبيق",
       audit: "فحص 60 ثانية",
       offline: "ذكاء محلي",
       youtube: "YouTube",
@@ -144,19 +168,70 @@
   function buildUrls(root, lang) {
     const sub = langSubdir(lang);
     const lq = lang ? `?lang=${lang}` : "";
+    const sec = detectSection();
     return {
       home: `${root}index.html${lq}`,
       study: `${root}study_pack.html${lq}`,
       guides: `${root}guides/${sub}index.html`,
       tools: `${root}tools/${sub}index.html`,
       builder: `${root}simulations/custom_process_builder.html${lq}`,
+      app: `${root}app.html?utm_source=${sec}&utm_medium=cta&utm_campaign=operator_launch_2027_01&utm_content=shell_strip`,
+      appFooter: `${root}app.html?utm_source=${sec}&utm_medium=footer&utm_campaign=operator_launch_2027_01`,
       audit: `${root}tools/wwtp-health-audit-retrofit.html${lq}`,
       offline: `${root}tools/offline-ai-desktop.html${lq}`,
       privacy: `${root}privacy.html`,
     };
   }
 
-  function syncShellLabels(headerEl, footerEl) {
+  function ensureGoatCounter() {
+    if (!location.protocol.startsWith("http")) return;
+    if (document.querySelector("script[data-goatcounter]")) return;
+    const gc = document.createElement("script");
+    gc.setAttribute("data-goatcounter", "https://watertech.goatcounter.com/count");
+    gc.async = true;
+    gc.src = "https://gc.zgo.at/count.js";
+    (document.head || document.documentElement).appendChild(gc);
+  }
+
+  function wtTrack(name) {
+    try {
+      if (window.goatcounter && typeof window.goatcounter.count === "function") {
+        window.goatcounter.count({ path: name, title: name, event: true });
+      }
+    } catch (_) {}
+  }
+
+  function isAppLanding() {
+    return /\/app(?:\.html|\/)?$/i.test(path);
+  }
+
+  function buildAppStrip() {
+    const sec = document.createElement("aside");
+    sec.className = "wt-sh-app-strip";
+    sec.id = "wt-app-cta-strip";
+    sec.setAttribute("aria-label", "WaterTech Offline App");
+    sec.innerHTML = `
+      <div class="wt-sh-app-strip-inner">
+        <span class="wt-sh-app-strip-text"></span>
+        <div class="wt-sh-app-strip-actions">
+          <a class="wt-sh-app-strip-btn" data-sh-app="strip" href="#"></a>
+          <button type="button" class="wt-sh-app-strip-close" aria-label="Dismiss">✕</button>
+        </div>
+      </div>
+    `;
+    const btn = sec.querySelector(".wt-sh-app-strip-btn");
+    if (btn) btn.addEventListener("click", () => wtTrack("page-cta-app"));
+    const close = sec.querySelector(".wt-sh-app-strip-close");
+    if (close) {
+      close.addEventListener("click", () => {
+        try { sessionStorage.setItem("wt_app_cta_dismissed", "1"); } catch (_) {}
+        sec.remove();
+      });
+    }
+    return sec;
+  }
+
+  function syncShellLabels(headerEl, footerEl, stripEl) {
     const lang = detectLang();
     const t = SHELL_I18N[lang] || SHELL_I18N.en;
     const root = getRootPrefix();
@@ -185,6 +260,18 @@
       }
     }
 
+    if (stripEl) {
+      const txt = stripEl.querySelector(".wt-sh-app-strip-text");
+      const btn = stripEl.querySelector(".wt-sh-app-strip-btn");
+      const close = stripEl.querySelector(".wt-sh-app-strip-close");
+      if (txt) txt.textContent = t.appStripText;
+      if (btn) {
+        btn.textContent = t.appStripBtn;
+        btn.setAttribute("href", u.app);
+      }
+      if (close) close.setAttribute("aria-label", t.appStripClose);
+    }
+
     if (footerEl) {
       const cp = footerEl.querySelector(".wt-sh-footer-copy");
       if (cp) cp.textContent = t.copy;
@@ -193,6 +280,7 @@
         study: [t.study, u.study],
         guides: [t.guides, u.guides],
         tools: [t.tools, u.tools],
+        app: [t.app, u.appFooter],
         audit: [t.audit, u.audit],
         offline: [t.offline, u.offline],
         privacy: [t.privacy, u.privacy],
@@ -227,6 +315,7 @@
           <a data-sh-ftr="study" href="#"></a>
           <a data-sh-ftr="guides" href="#"></a>
           <a data-sh-ftr="tools" href="#"></a>
+          <a data-sh-ftr="app" href="#"></a>
           <a data-sh-ftr="audit" href="#"></a>
           <a data-sh-ftr="offline" href="#"></a>
           <a data-sh-ftr="youtube" href="https://www.youtube.com/@WaterTechExplained" target="_blank" rel="noopener"></a>
@@ -368,20 +457,30 @@
     }
 
     // Unify footer cleanly (hide legacy fragmented footers, mount canonical 1240px footer)
+    ensureGoatCounter();
     document.querySelectorAll("footer:not(#wt-unified-footer)").forEach((oldF) => {
       oldF.classList.add("wt-sh-legacy-hidden");
     });
+    let appStrip = null;
+    let dismissed = false;
+    try { dismissed = sessionStorage.getItem("wt_app_cta_dismissed") === "1"; } catch (_) {}
+    if (!isAppLanding() && !path.endsWith("404.html") && !dismissed) {
+      appStrip = buildAppStrip();
+      document.body.appendChild(appStrip);
+    }
     const footer = buildFooter(root, lang);
+    const ftrAppLink = footer.querySelector('a[data-sh-ftr="app"]');
+    if (ftrAppLink) ftrAppLink.addEventListener("click", () => wtTrack("page-cta-app"));
     document.body.appendChild(footer);
 
-    syncShellLabels(header, footer);
+    syncShellLabels(header, footer, appStrip);
 
     // Keep labels live when user switches language dynamically on multi-lang pages
     const resync = (ev) => {
       if (ev && ev.detail && ev.detail.lang && SHELL_I18N[ev.detail.lang]) {
         activeLangOverride = ev.detail.lang;
       }
-      setTimeout(() => syncShellLabels(header, footer), 30);
+      setTimeout(() => syncShellLabels(header, footer, appStrip), 30);
     };
     window.addEventListener("watertech:langchange", resync);
     header.addEventListener("click", (e) => {
