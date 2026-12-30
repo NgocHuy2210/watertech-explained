@@ -908,7 +908,8 @@
     .wt-tr-card { display: flex; flex-direction: column; gap: 8px; font-size: 12.8px; line-height: 1.5; }
     .wt-tr-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
     .wt-tr-pill { font-size: 11px; font-weight: 800; padding: 2px 9px; border-radius: 999px; }
-    .wt-tr-pill.need_more_info { background: rgba(245,158,11,0.18); color: #f59e0b; border: 1px solid rgba(245,158,11,0.45); }
+    .wt-tr-pill.need_more_info,
+    .wt-tr-pill.low_confidence { background: rgba(245,158,11,0.18); color: #f59e0b; border: 1px solid rgba(245,158,11,0.45); }
     .wt-tr-pill.concluded { background: rgba(16,185,129,0.18); color: #10b981; border: 1px solid rgba(16,185,129,0.45); }
     .wt-tr-pill.non_wastewater { background: rgba(239,68,68,0.18); color: #f87171; border: 1px solid rgba(239,68,68,0.45); }
     .wt-tr-conf { font-size: 11.5px; opacity: 0.85; }
@@ -946,7 +947,8 @@
     html[data-wt-mode="light"] .wt-tr-extra { background: #fff; color: #0f172a; border-color: #cbd5e1; }
     html[data-wt-mode="light"] .wt-tr-cue.ok { color: #047857; }
     html[data-wt-mode="light"] .wt-tr-cue.miss { color: #b45309; }
-    html[data-wt-mode="light"] .wt-tr-pill.need_more_info { background: #fffbeb; color: #b45309; border-color: #fcd34d; }
+    html[data-wt-mode="light"] .wt-tr-pill.need_more_info,
+    html[data-wt-mode="light"] .wt-tr-pill.low_confidence { background: #fffbeb; color: #b45309; border-color: #fcd34d; }
     html[data-wt-mode="light"] .wt-tr-pill.concluded { background: #ecfdf5; color: #047857; border-color: #6ee7b7; }
     html[data-wt-mode="light"] .wt-tr-warn { background: #fef2f2; color: #991b1b; border-color: #fca5a5; }
     html[data-wt-mode="light"] .wt-photo-tray { background: #f8fafc; border-top-color: #e2e8f0; }
@@ -6134,6 +6136,7 @@
         thinking: (n) => `🩺 Bác sĩ AI đang phân tích đa tiêu chí ${n} ảnh hiện trường...`,
         offline: "⚠️ Bác sĩ ảnh AI cần kết nối mạng. Khi offline trên App Android, hãy dùng mục Công cụ Hiện trường → AI Ảnh Offline hoặc Thước SV30!",
         pillNeed: (r, m) => `🩺 Hội chẩn · Vòng ${r}/${m}`,
+        pillLow: "⚠️ Chưa đủ tin cậy (< 75%) · Đối chiếu Top 3",
         pillDone: "✅ Đã chốt chẩn đoán",
         pillNon: "🚫 Ảnh ngoài phạm vi XLNT",
         conf: "Tin cậy",
@@ -6161,6 +6164,7 @@
         thinking: (n) => `🩺 AI Field Doctor is evaluating ${n} field photo(s)...`,
         offline: "⚠️ Online AI Field Doctor requires internet. Offline on Android App, use Field Toolkit → Offline AI or SV30 Ruler!",
         pillNeed: (r, m) => `🩺 Triage · Round ${r}/${m}`,
+        pillLow: "⚠️ Low Confidence (< 75%) · Review Top 3",
         pillDone: "✅ Clinical Conclusion",
         pillNon: "🚫 Non-Wastewater Photo",
         conf: "Confidence",
@@ -6308,7 +6312,11 @@
     function renderChatTriageCard(targetDiv, tr, caseRef) {
       const cp = getTriageCopy();
       const st = tr.status || "concluded";
-      const pillTxt = st === "non_wastewater" ? cp.pillNon : (st === "need_more_info" ? cp.pillNeed(tr.round || 1, tr.max_rounds || 2) : cp.pillDone);
+      const pillTxt = st === "non_wastewater"
+        ? cp.pillNon
+        : (st === "low_confidence"
+          ? cp.pillLow
+          : (st === "need_more_info" ? cp.pillNeed(tr.round || 1, tr.max_rounds || 2) : cp.pillDone));
       const selectedMap = {};
 
       function paint() {
@@ -6359,7 +6367,7 @@
 
         const rx = tr.prescription || {};
         if ((rx.immediate_0_24h && rx.immediate_0_24h.length) || (rx.do_not_do && rx.do_not_do.length) || (rx.stabilize_3_14d && rx.stabilize_3_14d.length)) {
-          html += `<div class="wt-tr-sec"><div class="wt-tr-sh">${escHtmlSimple(st === "need_more_info" ? cp.rxPrelim : cp.rxFinal)}</div>`;
+          html += `<div class="wt-tr-sec"><div class="wt-tr-sh">${escHtmlSimple(st === "need_more_info" || st === "low_confidence" ? cp.rxPrelim : cp.rxFinal)}</div>`;
           if (rx.immediate_0_24h && rx.immediate_0_24h.length) {
             html += `<div style="font-weight:700;font-size:12px;margin-bottom:3px;">${escHtmlSimple(cp.immH)}</div><ul class="wt-tr-ul">${rx.immediate_0_24h.map((s) => `<li>${escHtmlSimple(s)}</li>`).join("")}</ul>`;
           }
@@ -6446,12 +6454,17 @@
         scene: `${Math.round((p.result.confidence || 0) * 100)}% · ${p.result.inference_ms || 0}ms`,
         findings: `${(p.info && p.info.name) || p.result.top_class} — ${(p.info && p.info.obs) || ""}`,
       }));
+      const isLow = !isNon && !res.passed_gate;
       return {
         ok: true,
-        status: isNon ? "non_wastewater" : "concluded",
+        status: isNon ? "non_wastewater" : (isLow ? "low_confidence" : "concluded"),
         confidence_pct: confPct,
         photo_count: res.photo_count || 1,
-        case_title: `⚡ ${info.name || res.primary_class}`,
+        case_title: isLow
+          ? (vi
+            ? `⚠️ Nghi vấn: ${info.name || res.primary_class} (chưa chốt — xem thêm #2/#3)`
+            : `⚠️ Possible: ${info.name || res.primary_class} (unconfirmed — compare #2/#3)`)
+          : `⚡ ${info.name || res.primary_class}`,
         photo_observations: obsList,
         hypotheses: hyps,
         prescription: {
@@ -6462,10 +6475,10 @@
             ? `Chẩn đoán 100% Offline trên máy (ONNX WASM · ${res.total_inference_ms}ms · 0 mạng). Khi có mạng 4G/Wi-Fi, gửi lại ảnh để Bác sĩ AI Online hội chẩn sâu 2 vòng.`
             : `100% On-Device Offline Vision (ONNX WASM · ${res.total_inference_ms}ms · 0 network). Connect online anytime for 2-round Multi-Criteria AI Doctor.`,
         },
-        scope_note: !isNon && !res.passed_gate
+        scope_note: isLow
           ? (vi
-            ? `Độ tin cậy (${confPct}%) dưới ngưỡng chuẩn 75% — nên chụp lại cận cảnh rõ sáng mặt bể hoặc đo thêm SV30 / DO để đối chứng.`
-            : `Confidence (${confPct}%) is below the 75% gate — retake a closer well-lit basin photo or cross-check with SV30 / DO readings.`)
+            ? `Độ tin cậy (${confPct}%) thấp hơn ngưỡng chốt 75% — KHÔNG nên can thiệp hóa chất/xả bùn chỉ từ 1 ảnh này. Hãy đối chiếu thêm giả thuyết #2/#3, đo SV30/DO/NO₃⁻ hoặc gửi lại khi có mạng để Bác sĩ AI hội chẩn 2 vòng.`
+            : `Confidence (${confPct}%) is below the 75% confirmation gate — do NOT make chemical/WAS changes from this photo alone. Compare #2/#3 hypotheses, check SV30/DO/NO₃⁻, or run Online AI Doctor when connected.`)
           : "",
       };
     }
