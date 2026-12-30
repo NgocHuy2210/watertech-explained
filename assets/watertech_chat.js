@@ -1138,6 +1138,134 @@
       font-family: inherit;
     }
     .wt-vip-link:hover { filter: brightness(1.12); }
+    .wt-vpack-link {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      color: #7dd3fc;
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .wt-vpack-link:hover { filter: brightness(1.15); }
+    .wt-vpack-link.ready {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(52, 211, 153, 0.5);
+      color: #6ee7b7;
+    }
+    .wt-vpack-panel {
+      display: none;
+      flex-direction: column;
+      gap: 7px;
+      padding: 10px 14px;
+      background: var(--bg-elev, #081526);
+      border-top: 1px solid var(--border, #1a3550);
+      font-size: 11.8px;
+      line-height: 1.45;
+      color: var(--fg, #eaf4fc);
+    }
+    .wt-vpack-panel.open { display: flex; }
+    .wt-vpack-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 12px;
+      color: var(--primary, #38bdf8);
+    }
+    .wt-vpack-close {
+      background: transparent;
+      border: none;
+      color: var(--muted, #8fb1cc);
+      font-size: 15px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .wt-vpack-close:hover { background: rgba(148, 163, 184, 0.18); color: var(--fg, #eaf4fc); }
+    .wt-vpack-desc { color: var(--muted, #94b8d8); font-size: 11.3px; }
+    .wt-vpack-prog {
+      display: none;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22);
+      overflow: hidden;
+    }
+    .wt-vpack-prog.active { display: block; }
+    .wt-vpack-prog > i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0ea5e9, #10b981);
+      transition: width 0.15s ease;
+    }
+    .wt-vpack-acts {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+    .wt-vpack-btn {
+      border: none;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      background: #0284c7;
+      color: #ffffff;
+    }
+    .wt-vpack-btn:disabled { opacity: 0.6; cursor: default; }
+    .wt-vpack-btn.danger {
+      background: transparent;
+      border: 1px solid rgba(248, 113, 113, 0.5);
+      color: #fca5a5;
+    }
+    .wt-vpack-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #34d399;
+    }
+    html[data-theme="light"] .wt-vpack-link,
+    html[data-wt-mode="light"] .wt-vpack-link {
+      background: #e0f2fe;
+      border-color: #7dd3fc;
+      color: #0369a1;
+    }
+    html[data-theme="light"] .wt-vpack-link.ready,
+    html[data-wt-mode="light"] .wt-vpack-link.ready {
+      background: #d1fae5;
+      border-color: #34d399;
+      color: #047857;
+    }
+    html[data-theme="light"] .wt-vpack-panel,
+    html[data-wt-mode="light"] .wt-vpack-panel {
+      background: #f8fafc;
+      border-top-color: #e2e8f0;
+      color: #0f172a;
+    }
+    html[data-theme="light"] .wt-vpack-head,
+    html[data-wt-mode="light"] .wt-vpack-head { color: #0369a1; }
+    html[data-theme="light"] .wt-vpack-desc,
+    html[data-wt-mode="light"] .wt-vpack-desc { color: #475569; }
+    html[data-theme="light"] .wt-vpack-btn.danger,
+    html[data-wt-mode="light"] .wt-vpack-btn.danger { color: #b91c1c; border-color: #fca5a5; }
+    html[data-theme="light"] .wt-vpack-badge,
+    html[data-wt-mode="light"] .wt-vpack-badge { background: #ecfdf5; border-color: #6ee7b7; color: #047857; }
     .wt-vip-card {
       margin-top: 8px;
       padding: 10px 12px;
@@ -1401,7 +1529,8 @@
       speakBtn: "🔊 Listen",
       stopSpeakBtn: "⏹ Stop",
       recStatus: (sec) => `🎙️ Listening... 0:${String(sec).padStart(2, "0")} / 0:25 (tap mic to send)`,
-      transcribing: "⏳ Transcribing with Whisper AI...",
+      transcribing: "⏳ Transcribing speech...",
+      transcribingOffline: "⚡ Transcribing 100% offline (TinyASR WASM)...",
       noMic: "Microphone unavailable or blocked by browser permission.",
       emptyVoice: "Couldn't catch clear speech — try speaking closer to the mic.",
       sttErr: "Voice transcription failed",
@@ -1425,7 +1554,8 @@
       speakBtn: "🔊 Nghe",
       stopSpeakBtn: "⏹ Dừng",
       recStatus: (sec) => `🎙️ Đang nghe... 0:${String(sec).padStart(2, "0")} / 0:25 (bấm mic để gửi)`,
-      transcribing: "⏳ Đang dịch giọng nói bằng Whisper AI...",
+      transcribing: "⏳ Đang nhận diện giọng nói...",
+      transcribingOffline: "⚡ Đang nhận diện Offline 100% (TinyASR WASM)...",
       noMic: "Không mở được micro (kiểm tra quyền mic trên trình duyệt).",
       emptyVoice: "Chưa nghe rõ lời nói — bạn thử nói sát mic hơn nhé.",
       sttErr: "Lỗi nhận diện giọng nói",
@@ -1449,7 +1579,8 @@
       speakBtn: "🔊 Escuchar",
       stopSpeakBtn: "⏹ Parar",
       recStatus: (sec) => `🎙️ Escuchando... 0:${String(sec).padStart(2, "0")} / 0:25`,
-      transcribing: "⏳ Transcribiendo con Whisper AI...",
+      transcribing: "⏳ Transcribiendo voz...",
+      transcribingOffline: "⚡ Transcribiendo 100% sin conexión (TinyASR)...",
       noMic: "Micrófono no disponible o sin permiso.",
       emptyVoice: "No se detectó voz clara; intenta hablar más cerca.",
       sttErr: "Error de transcripción",
@@ -1473,7 +1604,8 @@
       speakBtn: "🔊 聞く",
       stopSpeakBtn: "⏹ 停止",
       recStatus: (sec) => `🎙️ 録音中... 0:${String(sec).padStart(2, "0")} / 0:25`,
-      transcribing: "⏳ Whisper AIで文字起こし中...",
+      transcribing: "⏳ 音声を文字起こし中...",
+      transcribingOffline: "⚡ オフライン音声認識中 (TinyASR WASM)...",
       noMic: "マイクにアクセスできません（ブラウザの許可を確認してください）。",
       emptyVoice: "音声を聞き取れませんでした。もう一度お試しください。",
       sttErr: "音声認識に失敗しました",
@@ -1497,7 +1629,8 @@
       speakBtn: "🔊 收听",
       stopSpeakBtn: "⏹ 停止",
       recStatus: (sec) => `🎙️ 正在录音... 0:${String(sec).padStart(2, "0")} / 0:25`,
-      transcribing: "⏳ Whisper AI 正在识别语音...",
+      transcribing: "⏳ 正在识别语音...",
+      transcribingOffline: "⚡ 正在 100% 离线识别 (TinyASR WASM)...",
       noMic: "无法访问麦克风，请检查浏览器权限。",
       emptyVoice: "未识别到清晰语音，请靠近麦克风重试。",
       sttErr: "语音识别失败",
@@ -1522,6 +1655,7 @@
       stopSpeakBtn: "⏹ إيقاف",
       recStatus: (sec) => `🎙️ جارٍ التسجيل... 0:${String(sec).padStart(2, "0")} / 0:25`,
       transcribing: "⏳ جارٍ تحويل الصوت إلى نص...",
+      transcribingOffline: "⚡ جارٍ التحويل محلياً بدون إنترنت (TinyASR)...",
       noMic: "تعذر الوصول إلى الميكروفون — يرجى التحقق من صلاحيات المتصفح.",
       emptyVoice: "لم يُلتقط صوت واضح — اقترب من الميكروفون وحاول مجدداً.",
       sttErr: "تعذر التعرف على الصوت",
@@ -1532,6 +1666,105 @@
   function getVoiceText(lang) {
     return VOICE_UI_TEXT[lang] || VOICE_UI_TEXT.en;
   }
+
+  const WEB_VPACK_I18N = {
+    vi: {
+      pill: "🎙️ Offline",
+      pillReady: "🎙️ Offline ✓",
+      pillTitle: "Cài gói giọng nói Offline (TinyASR WASM) để nói chuyện ngay cả khi mất mạng",
+      title: "🎙️ Giọng nói Offline (TinyASR WASM)",
+      descEmpty: (nm, mb) => `Tải gói ${nm} (~${mb} MB, Apache-2.0) 1 lần vào trình duyệt / iPhone PWA — đọc câu hỏi 100% không cần mạng tại hầm bơm hoặc nhà máy.`,
+      descReady: (nm, mb) => `Đã lưu sẵn ${nm} (${mb} MB) trên thiết bị. Khi mất mạng hoặc rớt sóng, bấm 🎙️ sẽ tự nhận diện 100% Offline.`,
+      dlBtn: (mb) => `⬇️ Tải gói Offline (~${mb} MB)`,
+      downloading: (pct, l, t) => `⏳ Đang tải ${pct}% (${l}/${t} MB)...`,
+      unpacking: "⏳ Đang giải nén & lưu bộ nhớ đệm...",
+      readyBadge: "✅ Sẵn sàng Offline",
+      delBtn: "🗑️ Xóa gói",
+      needNet: "⚠️ Cần kết nối mạng ngắn 1 lần để tải gói Offline về máy.",
+      unsupported: "Trình duyệt này chưa hỗ trợ WebAssembly / DecompressionStream cho STT Offline.",
+      missingPrompt: (nm, mb) => `Chưa tải gói giọng nói Offline (${nm} · ~${mb} MB) — kết nối mạng rồi bấm nút tải ngay bên trên.`,
+    },
+    en: {
+      pill: "🎙️ Offline",
+      pillReady: "🎙️ Offline ✓",
+      pillTitle: "Download Offline Voice STT (TinyASR WASM) to speak without internet",
+      title: "🎙️ Offline Voice STT (TinyASR WASM)",
+      descEmpty: (nm, mb) => `Download ${nm} (~${mb} MB, Apache-2.0) once into your browser / iPhone PWA for 100% offline speech-to-text in basements & remote plants.`,
+      descReady: (nm, mb) => `${nm} (${mb} MB) is cached on this device. Tap 🎙️ anytime offline for local speech recognition.`,
+      dlBtn: (mb) => `⬇️ Download Offline Pack (~${mb} MB)`,
+      downloading: (pct, l, t) => `⏳ Downloading ${pct}% (${l}/${t} MB)...`,
+      unpacking: "⏳ Unpacking & saving to CacheStorage...",
+      readyBadge: "✅ Offline Ready",
+      delBtn: "🗑️ Remove",
+      needNet: "⚠️ Connect briefly to download the offline speech pack once.",
+      unsupported: "This browser does not support WebAssembly / DecompressionStream for offline STT.",
+      missingPrompt: (nm, mb) => `Offline Voice pack (${nm} · ~${mb} MB) not cached yet — tap Download above when online.`,
+    },
+    es: {
+      pill: "🎙️ Offline",
+      pillReady: "🎙️ Offline ✓",
+      pillTitle: "Instala voz Offline (TinyASR WASM) para dictar sin conexión",
+      title: "🎙️ Voz Offline (TinyASR WASM)",
+      descEmpty: (nm, mb) => `Descarga ${nm} (~${mb} MB) una vez en tu navegador / PWA para transcribir 100% sin internet en planta.`,
+      descReady: (nm, mb) => `${nm} (${mb} MB) guardado en este dispositivo. Toca 🎙️ sin señal para dictar Offline.`,
+      dlBtn: (mb) => `⬇️ Descargar paquete (~${mb} MB)`,
+      downloading: (pct, l, t) => `⏳ Descargando ${pct}% (${l}/${t} MB)...`,
+      unpacking: "⏳ Descomprimiendo y guardando...",
+      readyBadge: "✅ Listo Offline",
+      delBtn: "🗑️ Borrar",
+      needNet: "⚠️ Conéctate brevemente una vez para descargar el paquete Offline.",
+      unsupported: "Este navegador no admite WebAssembly / DecompressionStream.",
+      missingPrompt: (nm, mb) => `Falta el paquete Offline (${nm} · ~${mb} MB) — descárgalo arriba al tener red.`,
+    },
+    ja: {
+      pill: "🎙️ オフライン",
+      pillReady: "🎙️ オフライン ✓",
+      pillTitle: "オフライン音声認識 (TinyASR WASM) パックを管理",
+      title: "🎙️ オフライン音声認識 (TinyASR WASM)",
+      descEmpty: (nm, mb) => `${nm}（約${mb} MB）を一度ダウンロードすると、地下ポンプ室や圏外でも 100% オフライン音声入力が使えます。`,
+      descReady: (nm, mb) => `${nm}（${mb} MB）を保存済みです。圏外でも 🎙️ からそのまま音声質問できます。`,
+      dlBtn: (mb) => `⬇️ パックをダウンロード（約${mb} MB）`,
+      downloading: (pct, l, t) => `⏳ ダウンロード中 ${pct}% (${l}/${t} MB)...`,
+      unpacking: "⏳ 展開してキャッシュ保存中...",
+      readyBadge: "✅ オフライン準備完了",
+      delBtn: "🗑️ 削除",
+      needNet: "⚠️ 初回ダウンロードには一時的なネット接続が必要です。",
+      unsupported: "このブラウザはオフライン音声認識 (WASM) に未対応です。",
+      missingPrompt: (nm, mb) => `オフライン音声パック（${nm}・約${mb} MB）が未保存です。オンライン時に上から取得してください。`,
+    },
+    zh: {
+      pill: "🎙️ 离线语音",
+      pillReady: "🎙️ 离线语音 ✓",
+      pillTitle: "下载离线语音识别包 (TinyASR WASM)，无网也能语音提问",
+      title: "🎙️ 离线语音识别 (TinyASR WASM)",
+      descEmpty: (nm, mb) => `下载一次 ${nm}（约 ${mb} MB）到浏览器缓存，断网或在地下泵房也能 100% 离线语音提问。`,
+      descReady: (nm, mb) => `已缓存 ${nm}（${mb} MB）。断网时点击 🎙️ 即可自动本地识别。`,
+      dlBtn: (mb) => `⬇️ 下载离线包（约 ${mb} MB）`,
+      downloading: (pct, l, t) => `⏳ 正在下载 ${pct}% (${l}/${t} MB)...`,
+      unpacking: "⏳ 正在解压并写入缓存...",
+      readyBadge: "✅ 离线就绪",
+      delBtn: "🗑️ 删除",
+      needNet: "⚠️ 首次下载离线语音包需要短暂联网。",
+      unsupported: "当前浏览器不支持离线语音识别所需的 WebAssembly / DecompressionStream。",
+      missingPrompt: (nm, mb) => `尚未缓存离线语音包（${nm} · 约 ${mb} MB），请在联网后点击上方下载。`,
+    },
+    ar: {
+      pill: "🎙️ محلي",
+      pillReady: "🎙️ محلي ✓",
+      pillTitle: "تنزيل حزمة الصوت المحلية (TinyASR WASM) للتحدث بدون إنترنت",
+      title: "🎙️ تحويل الصوت بدون إنترنت (TinyASR)",
+      descEmpty: (nm, mb) => `نزّل حزمة ${nm} (~${mb} MB) مرة واحدة داخل المتصفح للتحدث 100% بدون اتصال في المحطة.`,
+      descReady: (nm, mb) => `تم حفظ ${nm} (${mb} MB) على جهازك. اضغط 🎙️ في أي وقت بدون إنترنت.`,
+      dlBtn: (mb) => `⬇️ تنزيل الحزمة (~${mb} MB)`,
+      downloading: (pct, l, t) => `⏳ جارٍ التنزيل ${pct}% (${l}/${t} MB)...`,
+      unpacking: "⏳ جارٍ فك الضغط والحفظ...",
+      readyBadge: "✅ جاهز بدون إنترنت",
+      delBtn: "🗑️ حذف",
+      needNet: "⚠️ يلزم اتصال قصير بالإنترنت لتنزيل الحزمة مرة واحدة.",
+      unsupported: "المتصفح لا يدعم WebAssembly / DecompressionStream للتحويل المحلي.",
+      missingPrompt: (nm, mb) => `حزمة الصوت المحلية (${nm} · ~${mb} MB) غير محفوظة بعد — نزّلها أعلاه عند توفر الاتصال.`,
+    },
+  };
 
   function pickRecorderMime() {
     if (typeof MediaRecorder === "undefined" || typeof MediaRecorder.isTypeSupported !== "function") return "";
@@ -2500,6 +2733,31 @@
 
   /* ── Distilled 6-Language Neural Semantic Router Loader (1.06 MB INT8, < 1 ms, Zero Hallucination) ── */
   const ROUTER_JS_URL = `${ASSETS_PREFIX}kb_semantic_router.js?v=7`;
+  const WEB_STT_JS_URL = `${ASSETS_PREFIX}tinyasr_web_stt.js?v=1`;
+  let webSttScriptPromise = null;
+  function ensureWebOfflineStt() {
+    if (window.WaterTechWebOfflineStt) {
+      return Promise.resolve(window.WaterTechWebOfflineStt);
+    }
+    if (webSttScriptPromise) return webSttScriptPromise;
+    webSttScriptPromise = new Promise((resolve) => {
+      try {
+        const s = document.createElement("script");
+        s.src = WEB_STT_JS_URL;
+        s.async = true;
+        s.onload = () => resolve(window.WaterTechWebOfflineStt || null);
+        s.onerror = () => {
+          webSttScriptPromise = null;
+          resolve(null);
+        };
+        document.head.appendChild(s);
+      } catch (_) {
+        webSttScriptPromise = null;
+        resolve(null);
+      }
+    });
+    return webSttScriptPromise;
+  }
   let routerScriptPromise = null;
   function ensureSemanticRouter() {
     if (window.WaterTechKbRouter && window.WaterTechKbRouter.isReady()) {
@@ -3018,18 +3276,20 @@
         </div>
         <button class="wt-hf-stop" id="wt-hf-stop" type="button">Stop</button>
       </div>
+      <div class="wt-vpack-panel" id="wt-vpack-panel" aria-live="polite"></div>
       <div class="wt-voice-bar" id="wt-voice-bar"></div>
       <div class="wt-photo-tray" id="wt-photo-tray" aria-live="polite"></div>
       <input type="file" id="wt-photo-input" accept="image/*" multiple hidden />
       <form class="wt-form" id="wt-form">
         <button class="wt-photo-btn" id="wt-photo-btn" type="button" title="AI Field Doctor: attach 1–6 plant photos" aria-label="Attach 1 to 6 field photos for AI diagnosis">📷<span class="wt-photo-badge" id="wt-photo-badge">0</span></button>
-        <button class="wt-mic" id="wt-mic-btn" type="button" title="Ask by voice (Whisper AI)" aria-label="Ask by voice">🎙️</button>
+        <button class="wt-mic" id="wt-mic-btn" type="button" title="Ask by voice" aria-label="Ask by voice">🎙️</button>
         <input class="wt-input" id="wt-input" type="text" placeholder="Ask about SVI, 8.34, MBBR, DAF, UASB..." autocomplete="off" maxlength="400" />
         <button class="wt-send" id="wt-send" type="submit">Ask</button>
       </form>
       <div class="wt-foot">
         <span>${DEFAULT_ENDPOINT ? "AI + RAG Online · Drag left edge to resize" : "Instant KB Search Mode"}</span>
         <div class="wt-foot-links">
+          <button class="wt-vpack-link" id="wt-foot-vpack-btn" type="button" style="display:none;">🎙️ Offline</button>
           <button class="wt-vip-link" id="wt-foot-vip-btn" type="button">⚡ VIP</button>
           <a href="https://www.youtube.com/@WaterTechExplained" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:none;">YouTube ↗</a>
         </div>
@@ -3063,6 +3323,14 @@
     const assistModesBar = drawer.querySelector("#wt-assist-modes");
     const builderGuard = drawer.querySelector("#wt-builder-guard");
     const voiceBar = drawer.querySelector("#wt-voice-bar");
+    const vpackPanel = drawer.querySelector("#wt-vpack-panel");
+    const footVpackBtn = drawer.querySelector("#wt-foot-vpack-btn");
+    const webSttInstalledLangs = new Set();
+    let webSttStatusCache = null;
+    let webSttDownloading = false;
+    let webSttProgressState = null;
+    let webSttPanelOpen = false;
+    let webSttPanelError = "";
     const startersBox = drawer.querySelector("#wt-starters");
     const form = drawer.querySelector("#wt-form");
     const input = drawer.querySelector("#wt-input");
@@ -3782,6 +4050,7 @@
       if (histBtn) histBtn.title = langNow === "vi" ? "Lịch sử chat đã lưu (VIP)" : "Saved chat history (VIP)";
       syncVoiceButtons();
       renderHistoryPanel();
+      if (typeof syncWebVoicePackUi === "function") syncWebVoicePackUi();
       if (history.length === 0 && ui.chatWelcome) {
         welcomeDiv.innerHTML = renderRichText(ui.chatWelcome);
       }
@@ -3817,6 +4086,7 @@
       if (isOpen) {
         syncActiveLabUI();
         warmupOfflineVoiceIfInstalled();
+        if (typeof syncWebVoicePackUi === "function") syncWebVoicePackUi(true);
         if (isVipNow() && !cloudSyncedOnce) {
           syncCloudHistory("get");
         }
@@ -3956,20 +4226,185 @@
       return WT_VOICE_STT_PACKS[code] || WT_VOICE_STT_PACKS.en;
     }
 
+    function getWebVpackText(lang) {
+      const code = String(lang || "en").toLowerCase().slice(0, 2);
+      return WEB_VPACK_I18N[code] || WEB_VPACK_I18N.en;
+    }
+
+    function hasNativeOfflineVoice() {
+      const nv = (window.top && window.top.WaterTechOfflineVoice) || window.WaterTechOfflineVoice;
+      return Boolean(nv && typeof nv.status === "function" && typeof nv.sttTranscribe === "function");
+    }
+
+    function renderWebVoicePackPanel() {
+      if (!vpackPanel || !footVpackBtn) return;
+      if (isNativeBridge() || hasNativeOfflineVoice()) {
+        footVpackBtn.style.display = "none";
+        vpackPanel.classList.remove("open");
+        return;
+      }
+      const curLang = String(detectStaticLang() || "en").toLowerCase().slice(0, 2);
+      const t = getWebVpackText(curLang);
+      const isReady = webSttInstalledLangs.has(curLang);
+      footVpackBtn.style.display = "inline-flex";
+      footVpackBtn.textContent = isReady ? t.pillReady : t.pill;
+      footVpackBtn.title = t.pillTitle;
+      footVpackBtn.classList.toggle("ready", isReady);
+
+      if (!webSttPanelOpen) {
+        vpackPanel.classList.remove("open");
+        return;
+      }
+      const meta = (window.WaterTechWebOfflineStt && window.WaterTechWebOfflineStt.getPackMeta(curLang)) || {
+        name: curLang.toUpperCase(),
+        totalDlMb: 37,
+      };
+      const cachedMb = webSttStatusCache && webSttStatusCache.cachedBytes
+        ? (webSttStatusCache.cachedBytes / (1024 * 1024)).toFixed(1)
+        : String(meta.totalDlMb);
+      const supported = !window.WaterTechWebOfflineStt || window.WaterTechWebOfflineStt.isSupported();
+      const pct = webSttProgressState ? webSttProgressState.pct : 0;
+
+      let actHtml = "";
+      if (!supported) {
+        actHtml = `<span class="wt-vpack-desc" style="color:#f59e0b;">${escapeHtml(t.unsupported)}</span>`;
+      } else if (webSttDownloading) {
+        const lbl = webSttProgressState && webSttProgressState.phase === "unpack"
+          ? t.unpacking
+          : t.downloading(pct, (webSttProgressState && webSttProgressState.loadedMb) || 0, (webSttProgressState && webSttProgressState.totalMb) || meta.totalDlMb);
+        actHtml = `<button type="button" class="wt-vpack-btn" disabled>${escapeHtml(lbl)}</button>`;
+      } else if (isReady) {
+        actHtml = `<span class="wt-vpack-badge">${escapeHtml(t.readyBadge)}</span>` +
+          `<button type="button" class="wt-vpack-btn danger" id="wt-vpack-del">${escapeHtml(t.delBtn)}</button>`;
+      } else {
+        actHtml = `<button type="button" class="wt-vpack-btn" id="wt-vpack-dl">${escapeHtml(t.dlBtn(meta.totalDlMb))}</button>`;
+      }
+
+      vpackPanel.innerHTML =
+        `<div class="wt-vpack-head"><span>${escapeHtml(t.title)}</span><button type="button" class="wt-vpack-close" id="wt-vpack-close" aria-label="Close">×</button></div>` +
+        `<div class="wt-vpack-desc">${escapeHtml(isReady ? t.descReady(meta.name, cachedMb) : t.descEmpty(meta.name, meta.totalDlMb))}</div>` +
+        (webSttPanelError ? `<div class="wt-vpack-desc" style="color:#f59e0b;font-weight:700;">${escapeHtml(webSttPanelError)}</div>` : "") +
+        `<div class="wt-vpack-prog${webSttDownloading ? " active" : ""}"><i style="width:${pct}%"></i></div>` +
+        `<div class="wt-vpack-acts">${actHtml}</div>`;
+      vpackPanel.classList.add("open");
+
+      const closeEl = vpackPanel.querySelector("#wt-vpack-close");
+      if (closeEl) closeEl.addEventListener("click", () => { webSttPanelOpen = false; webSttPanelError = ""; renderWebVoicePackPanel(); });
+      const dlEl = vpackPanel.querySelector("#wt-vpack-dl");
+      if (dlEl) dlEl.addEventListener("click", () => startWebVoicePackDownload(curLang));
+      const delEl = vpackPanel.querySelector("#wt-vpack-del");
+      if (delEl) delEl.addEventListener("click", () => removeWebVoicePack(curLang));
+    }
+
+    async function syncWebVoicePackUi(probeCache) {
+      if (isNativeBridge() || hasNativeOfflineVoice()) {
+        if (footVpackBtn) footVpackBtn.style.display = "none";
+        return;
+      }
+      renderWebVoicePackPanel();
+      if (!probeCache && !window.WaterTechWebOfflineStt) return;
+      try {
+        const api = await ensureWebOfflineStt();
+        if (!api || !api.isSupported()) {
+          renderWebVoicePackPanel();
+          return;
+        }
+        const curLang = String(detectStaticLang() || "en").toLowerCase().slice(0, 2);
+        const st = await api.status(curLang);
+        webSttStatusCache = st;
+        webSttInstalledLangs.clear();
+        if (st && Array.isArray(st.installedLangs)) {
+          st.installedLangs.forEach((lc) => webSttInstalledLangs.add(lc));
+        }
+        renderWebVoicePackPanel();
+      } catch (_) {}
+    }
+
+    async function startWebVoicePackDownload(langCode) {
+      if (webSttDownloading) return;
+      const t = getWebVpackText(langCode);
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        webSttPanelError = t.needNet;
+        renderWebVoicePackPanel();
+        return;
+      }
+      webSttDownloading = true;
+      webSttPanelError = "";
+      webSttProgressState = { phase: "download", pct: 2, loadedMb: 0, totalMb: 37 };
+      renderWebVoicePackPanel();
+      try {
+        const api = await ensureWebOfflineStt();
+        if (!api || !api.isSupported()) throw new Error(t.unsupported);
+        const st = await api.download(langCode, (ev) => {
+          webSttProgressState = ev;
+          renderWebVoicePackPanel();
+        });
+        webSttStatusCache = st;
+        webSttInstalledLangs.clear();
+        if (st && Array.isArray(st.installedLangs)) {
+          st.installedLangs.forEach((lc) => webSttInstalledLangs.add(lc));
+        }
+      } catch (err) {
+        webSttPanelError = String((err && err.message) || err || "Download failed");
+      } finally {
+        webSttDownloading = false;
+        webSttProgressState = null;
+        renderWebVoicePackPanel();
+      }
+    }
+
+    async function removeWebVoicePack(langCode) {
+      try {
+        const api = await ensureWebOfflineStt();
+        if (!api) return;
+        const st = await api.remove(langCode);
+        webSttStatusCache = st;
+        webSttInstalledLangs.clear();
+        if (st && Array.isArray(st.installedLangs)) {
+          st.installedLangs.forEach((lc) => webSttInstalledLangs.add(lc));
+        }
+        webSttPanelError = "";
+        renderWebVoicePackPanel();
+      } catch (err) {
+        webSttPanelError = String((err && err.message) || err || "Delete failed");
+        renderWebVoicePackPanel();
+      }
+    }
+
+    if (footVpackBtn) {
+      footVpackBtn.addEventListener("click", () => {
+        webSttPanelOpen = !webSttPanelOpen;
+        webSttPanelError = "";
+        syncWebVoicePackUi(true);
+      });
+    }
+    renderWebVoicePackPanel();
+
     function warmupOfflineVoiceIfInstalled() {
       const curLang = detectStaticLang();
       const pm = getVoiceSttPackMeta(curLang);
       if (sttWarmupPackId === pm.packId) return;
       const nv = (window.top && window.top.WaterTechOfflineVoice) || window.WaterTechOfflineVoice;
-      if (!nv || typeof nv.status !== "function" || typeof nv.sttWarmup !== "function") return;
-      sttWarmupPackId = pm.packId;
-      Promise.resolve(nv.status(pm.packId)).then((vst) => {
-        if (vst && vst.installed && (!vst.pack_id || vst.pack_id === pm.packId)) {
-          try { nv.sttWarmup(vst.model_dir || ""); } catch (_) {}
-        } else {
-          if (sttWarmupPackId === pm.packId) sttWarmupPackId = "";
-        }
-      }).catch(() => { if (sttWarmupPackId === pm.packId) sttWarmupPackId = ""; });
+      if (nv && typeof nv.status === "function" && typeof nv.sttWarmup === "function") {
+        sttWarmupPackId = pm.packId;
+        Promise.resolve(nv.status(pm.packId)).then((vst) => {
+          if (vst && vst.installed && (!vst.pack_id || vst.pack_id === pm.packId)) {
+            try { nv.sttWarmup(vst.model_dir || ""); } catch (_) {}
+          } else {
+            if (sttWarmupPackId === pm.packId) sttWarmupPackId = "";
+          }
+        }).catch(() => { if (sttWarmupPackId === pm.packId) sttWarmupPackId = ""; });
+        return;
+      }
+      // Browser / iPhone PWA: only pre-warm TinyASR WASM RAM when offline or recording if pack is cached
+      if (!isNativeBridge() && !isNetworkUsable() && webSttInstalledLangs.has(pm.lang)) {
+        sttWarmupPackId = "web_" + pm.lang;
+        ensureWebOfflineStt().then((api) => {
+          if (api && typeof api.warmup === "function") return api.warmup(pm.lang);
+        }).catch(() => {
+          if (sttWarmupPackId === "web_" + pm.lang) sttWarmupPackId = "";
+        });
+      }
     }
     let recChunks = [];
     let recTimerId = null;
@@ -4552,30 +4987,69 @@
       }
 
       async function runOfflineStt() {
-        if (!nativeVoice || typeof nativeVoice.status !== "function" || typeof nativeVoice.sttTranscribe !== "function") {
-          throw new Error(langCode === "vi"
-            ? "Cầu nối Voice Offline chưa sẵn sàng (cần APK v2.3.15+)."
-            : "Offline Voice native bridge unavailable (requires APK v2.3.15+).");
+        // 1. Native Android APK bridge (sherpa-onnx) — preserved intact
+        if (nativeVoice && typeof nativeVoice.status === "function" && typeof nativeVoice.sttTranscribe === "function") {
+          let vst = null;
+          try { vst = await nativeVoice.status(packMeta.packId); } catch (_) { vst = null; }
+          if (vst && vst.pack_id && vst.pack_id !== packMeta.packId) {
+            throw new Error(langCode === "vi"
+              ? `Gói STT offline ${packMeta.name} cần cập nhật APK v2.3.15+.`
+              : `Offline STT pack for ${packMeta.name} requires APK v2.3.15+.`);
+          }
+          if (!vst || !vst.installed) {
+            throw new Error(missingPackMessage());
+          }
+          const wavSource = offlineWavBlob || (/wav/i.test(mimeType || rawBlob.type || "") ? rawBlob : null);
+          const localPrep = wavSource ? { blob: wavSource, mime: "audio/wav" } : await prepareWhisperBlob(rawBlob, mimeType, true);
+          const localB64 = await blobToBase64(localPrep.blob);
+          const tr = nativeVoice.sttTranscribe(localB64, vst.model_dir || "");
+          if (!tr || !tr.ok) {
+            throw new Error("STT offline: " + ((tr && tr.error) || "không nhận dạng được"));
+          }
+          const transcriptLocal = String(tr.text || "").trim();
+          if (transcriptLocal.length < 1) {
+            if (handsFreeMode) stopHandsFreeMode(vt.hfIdlePause, "");
+            else {
+              showVoiceBar(vt.emptyVoice, "err", 4000);
+              resumeBgAudio();
+            }
+            return true;
+          }
+          showVoiceBar("");
+          if (handsFreeMode) updateHandsFreeBar("thinking");
+          input.value = transcriptLocal.slice(0, 400);
+          input.focus();
+          form.dispatchEvent(new Event("submit", { cancelable: true }));
+          return true;
         }
-        let vst = null;
-        try { vst = await nativeVoice.status(packMeta.packId); } catch (_) { vst = null; }
-        if (vst && vst.pack_id && vst.pack_id !== packMeta.packId) {
-          throw new Error(langCode === "vi"
-            ? `Gói STT offline ${packMeta.name} cần cập nhật APK v2.3.15+.`
-            : `Offline STT pack for ${packMeta.name} requires APK v2.3.15+.`);
+
+        // 2. Desktop Web / Mobile Web / iPhone PWA — 100% Offline TinyASR WASM (CacheStorage)
+        const wtText = getWebVpackText(langCode);
+        const webStt = await ensureWebOfflineStt();
+        if (!webStt || !webStt.isSupported()) {
+          throw new Error(wtText.unsupported);
         }
-        if (!vst || !vst.installed) {
-          throw new Error(missingPackMessage());
+        const wst = await webStt.status(langCode);
+        webSttStatusCache = wst;
+        webSttInstalledLangs.clear();
+        if (wst && Array.isArray(wst.installedLangs)) {
+          wst.installedLangs.forEach((lc) => webSttInstalledLangs.add(lc));
         }
-        const wavSource = offlineWavBlob || (/wav/i.test(mimeType || rawBlob.type || "") ? rawBlob : null);
-        const localPrep = wavSource ? { blob: wavSource, mime: "audio/wav" } : await prepareWhisperBlob(rawBlob, mimeType, true);
-        const localB64 = await blobToBase64(localPrep.blob);
-        const tr = nativeVoice.sttTranscribe(localB64, vst.model_dir || "");
-        if (!tr || !tr.ok) {
-          throw new Error("STT offline: " + ((tr && tr.error) || "không nhận dạng được"));
+        if (!wst || !wst.installed) {
+          const wMeta = webStt.getPackMeta(langCode);
+          webSttPanelOpen = true;
+          webSttPanelError = "";
+          renderWebVoicePackPanel();
+          throw new Error(wtText.missingPrompt(wMeta.name, wMeta.totalDlMb));
         }
-        const transcriptLocal = String(tr.text || "").trim();
-        if (transcriptLocal.length < 1) {
+        if (!handsFreeMode) showVoiceBar(vt.transcribingOffline || vt.transcribing);
+        const audioSrc = offlineWavBlob || rawBlob;
+        const trWeb = await webStt.transcribeBlob(audioSrc, langCode);
+        if (!trWeb || !trWeb.ok) {
+          throw new Error("TinyASR offline: " + ((trWeb && trWeb.error) || "transcription failed"));
+        }
+        const transcriptWeb = String(trWeb.text || "").trim();
+        if (transcriptWeb.length < 1) {
           if (handsFreeMode) stopHandsFreeMode(vt.hfIdlePause, "");
           else {
             showVoiceBar(vt.emptyVoice, "err", 4000);
@@ -4585,7 +5059,7 @@
         }
         showVoiceBar("");
         if (handsFreeMode) updateHandsFreeBar("thinking");
-        input.value = transcriptLocal.slice(0, 400);
+        input.value = transcriptWeb.slice(0, 400);
         input.focus();
         form.dispatchEvent(new Event("submit", { cancelable: true }));
         return true;
@@ -4643,6 +5117,17 @@
                 await runOfflineStt();
                 return;
               }
+            } else if (!isNativeBridge()) {
+              try {
+                const webSttFb = await ensureWebOfflineStt();
+                if (webSttFb && webSttFb.isSupported()) {
+                  const wstFb = await webSttFb.status(langCode);
+                  if (wstFb && wstFb.installed) {
+                    await runOfflineStt();
+                    return;
+                  }
+                }
+              } catch (_) {}
             }
             throw xhrErr;
           }
@@ -4837,8 +5322,9 @@
 
       try {
         const nvRec = (window.top && window.top.WaterTechOfflineVoice) || window.WaterTechOfflineVoice;
-        // Capture lightweight 16 kHz PCM in parallel whenever native STT exists (all 6 languages) so offline & sudden drops never need re-recording
-        if (!isNetworkUsable() || (nvRec && typeof nvRec.sttTranscribe === "function")) {
+        const langRec = String(detectStaticLang() || "en").toLowerCase().slice(0, 2);
+        // Capture lightweight 16 kHz PCM in parallel whenever native or Web TinyASR STT exists so offline & sudden drops never need re-recording
+        if (!isNetworkUsable() || (nvRec && typeof nvRec.sttTranscribe === "function") || webSttInstalledLangs.has(langRec)) {
           pcmCapture = startPcmCapture(activeStream);
           warmupOfflineVoiceIfInstalled();
         }

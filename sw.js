@@ -4,7 +4,8 @@
  * - Caches visited same-origin static assets as offline fallback so installed Android/iOS
  *   PWAs launch fast and reliably in field/plant environments.
  */
-const CACHE_NAME = "watertech-pwa-v96";
+const CACHE_NAME = "watertech-pwa-v97";
+const PRESERVED_CACHES = new Set([CACHE_NAME, "watertech-tinyasr-v1"]);
 const PRECACHE = [
   "/",
   "/manifest.webmanifest",
@@ -15,7 +16,9 @@ const PRECACHE = [
   "/assets/site_shell.js?v=1",
   "/assets/public_kb.json",
   "/assets/kb_semantic_router.js?v=6",
-  "/assets/models/wt_kb_router.json?v=6"
+  "/assets/models/wt_kb_router.json?v=6",
+  "/assets/tinyasr_web_stt.js?v=1",
+  "/assets/tinyasr_web_worker.js?v=1"
 ];
 
 self.addEventListener("install", (event) => {
@@ -28,7 +31,11 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+      Promise.all(
+        keys
+          .filter((k) => !PRESERVED_CACHES.has(k) && !k.startsWith("watertech-tinyasr-"))
+          .map((k) => caches.delete(k))
+      )
     )
   );
   self.clients.claim();
@@ -41,8 +48,8 @@ self.addEventListener("fetch", (event) => {
   // Only handle same-origin static files; never intercept Worker API or analytics
   if (url.origin !== self.location.origin) return;
 
-  // CacheFirst for versioned (?v=...) static JS/CSS/font assets for instant repeat loads
-  const isVersionedAsset = url.searchParams.has("v") && /\.(js|css|json|svg|png|webp|woff2)$/i.test(url.pathname);
+  // CacheFirst for versioned (?v=...) static JS/CSS/font/WASM assets for instant repeat loads
+  const isVersionedAsset = url.searchParams.has("v") && /\.(js|css|json|svg|png|webp|woff2|wasm)$/i.test(url.pathname);
   if (isVersionedAsset) {
     event.respondWith(
       caches.match(req).then((hit) => {
