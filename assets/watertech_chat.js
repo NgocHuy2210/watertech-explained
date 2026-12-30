@@ -298,11 +298,16 @@
       flex-direction: column;
       font-family: "Inter", "Segoe UI", system-ui, sans-serif;
       touch-action: pan-y;
-      transform: translateX(102%);
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate3d(102%, 0, 0);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.22s;
     }
     #wt-chat-drawer.open {
-      transform: translateX(0);
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
     }
     #wt-chat-drawer.swiping {
       transition: none !important;
@@ -347,10 +352,37 @@
       justify-content: space-between;
       gap: 10px;
     }
+    .wt-mobile-back {
+      display: none;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border, #1a3550);
+      background: var(--card, rgba(15, 36, 61, 0.85));
+      color: var(--fg, #eaf4fc);
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .wt-mobile-back:active {
+      transform: scale(0.95);
+    }
+    html[data-wt-mode="light"] .wt-mobile-back {
+      background: #f1f5f9;
+      color: #0f172a;
+      border-color: #cbd5e1;
+    }
     .wt-head-title {
       display: flex;
       flex-direction: column;
       gap: 2px;
+      min-width: 0;
+      flex: 1;
     }
     .wt-head-title strong {
       font-size: 15px;
@@ -1123,6 +1155,71 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+    }
+    @media (max-width: 768px) {
+      /* Smartphone Web/PWA: dedicated full-screen focused Chat Mode (desktop > 768px stays resizable sidebar) */
+      html.wt-chat-fullscreen,
+      body.wt-chat-fullscreen {
+        overflow: hidden !important;
+        overscroll-behavior: none !important;
+      }
+      body.wt-chat-fullscreen:not(.lab-open) {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100% !important;
+        padding-right: 0 !important;
+      }
+      body:not(.wt-native-app) #wt-chat-drawer {
+        position: fixed;
+        inset: 0;
+        left: 0;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        width: 100%;
+        max-width: 100%;
+        height: 100%;
+        height: 100dvh;
+        border-left: none;
+        box-shadow: none;
+        visibility: hidden;
+        pointer-events: none;
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 0.16s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.2s;
+      }
+      body:not(.wt-native-app) #wt-chat-drawer.open {
+        visibility: visible;
+        pointer-events: auto;
+        opacity: 1;
+        transform: translateY(0);
+        transition: opacity 0.16s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+      }
+      body:not(.wt-native-app) #wt-chat-drawer::before {
+        display: none !important;
+      }
+      body:not(.wt-native-app) #wt-resize-handle,
+      body:not(.wt-native-app) #wt-expand-btn,
+      body:not(.wt-native-app) #wt-chat-drawer .wt-close {
+        display: none !important;
+      }
+      body:not(.wt-native-app) .wt-mobile-back {
+        display: inline-flex;
+      }
+      body:not(.wt-native-app) #wt-chat-drawer .wt-head {
+        padding: max(10px, env(safe-area-inset-top, 0px)) 12px 10px;
+        gap: 8px;
+      }
+      body:not(.wt-native-app) #wt-chat-drawer .wt-head-title strong,
+      body:not(.wt-native-app) #wt-chat-drawer .wt-head-title span {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      body:not(.wt-native-app) #wt-chat-drawer .wt-head-actions {
+        gap: 5px;
+        flex-shrink: 0;
+      }
     }
     @media (max-width: 768px), (pointer: coarse) {
       #wt-chat-drawer .wt-head {
@@ -3719,6 +3816,7 @@
     drawer.innerHTML = `
       <div id="wt-resize-handle" title="Drag to resize chat panel"></div>
       <div class="wt-head">
+        <button class="wt-mobile-back" id="wt-mobile-back-btn" type="button" title="Exit chat" aria-label="Exit chat">←</button>
         <div class="wt-head-title">
           <strong>WaterTech AI Tutor</strong>
           <span id="wt-mode-label">Engineering Knowledge Base · @WaterTechExplained</span>
@@ -3822,6 +3920,7 @@
     const hfStopBtn = drawer.querySelector("#wt-hf-stop");
     const sendBtn = drawer.querySelector("#wt-send");
     const closeBtn = drawer.querySelector(".wt-close");
+    const mobileBackBtn = drawer.querySelector("#wt-mobile-back-btn");
     const expandBtn = drawer.querySelector("#wt-expand-btn");
     const newBtn = drawer.querySelector("#wt-new-btn");
     const histBtn = drawer.querySelector("#wt-hist-btn");
@@ -4563,8 +4662,16 @@
       }
     }
 
+    function isMobileFullscreenChat() {
+      return !isNativeBridge() && window.innerWidth <= 768;
+    }
+
+    let savedMobileChatScrollY = 0;
+
     function resetDrawerVisualViewport() {
+      drawer.style.left = "";
       drawer.style.top = "";
+      drawer.style.width = "";
       drawer.style.height = "";
       drawer.style.bottom = "";
       drawer.classList.remove("wt-kbd-open");
@@ -4580,6 +4687,10 @@
       const isNarrow = window.innerWidth <= 768 || isCoarseTouchDevice();
       const kbdOpen = isNarrow && (window.innerHeight - vv.height > 90);
       if (kbdOpen) {
+        if (isMobileFullscreenChat()) {
+          drawer.style.left = `${Math.max(0, Math.round(vv.offsetLeft))}px`;
+          drawer.style.width = `${Math.round(vv.width)}px`;
+        }
         drawer.style.top = `${Math.max(0, Math.round(vv.offsetTop))}px`;
         drawer.style.height = `${Math.max(240, Math.round(vv.height))}px`;
         drawer.style.bottom = "auto";
@@ -4616,6 +4727,25 @@
       drawer.style.transform = "";
       drawer.classList.toggle("open", isOpen);
       document.body.classList.toggle("wt-chat-open", isOpen);
+      const useMobileFs = isMobileFullscreenChat();
+      if (isOpen && useMobileFs) {
+        if (!document.body.classList.contains("lab-open")) {
+          savedMobileChatScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+        }
+        document.documentElement.classList.add("wt-chat-fullscreen");
+        document.body.classList.add("wt-chat-fullscreen");
+        drawer.setAttribute("role", "dialog");
+        drawer.setAttribute("aria-modal", "true");
+      } else if (!isOpen) {
+        const wasFs = document.body.classList.contains("wt-chat-fullscreen");
+        document.documentElement.classList.remove("wt-chat-fullscreen");
+        document.body.classList.remove("wt-chat-fullscreen");
+        drawer.removeAttribute("role");
+        drawer.removeAttribute("aria-modal");
+        if (wasFs && !document.body.classList.contains("lab-open") && savedMobileChatScrollY > 0) {
+          window.scrollTo(0, savedMobileChatScrollY);
+        }
+      }
       window.dispatchEvent(new CustomEvent("watertech:chatchange", { detail: { open: isOpen } }));
       if (isOpen) {
         syncActiveLabUI();
@@ -4636,8 +4766,8 @@
       }
     }
 
-    // 60fps Swipe-Right-to-Dismiss on Touch (Android App, Tablet & Mobile Browsers)
-    // Preserves native vertical scrolling (pan-y) and horizontal strip scrollers.
+    // 60fps Swipe-Right-to-Dismiss on Touch (Android Native App & Tablet Sidebar only;
+    // disabled in Smartphone Full-Screen Web/PWA Chat Mode so users never get half-swiped states)
     (function bindDrawerSwipeDismiss() {
       let startX = 0;
       let startY = 0;
@@ -4660,7 +4790,7 @@
       }
 
       drawer.addEventListener("touchstart", (ev) => {
-        if (!isOpen || !ev.touches || ev.touches.length !== 1) return;
+        if (!isOpen || isMobileFullscreenChat() || !ev.touches || ev.touches.length !== 1) return;
         if (isHorizontalScrollTarget(ev.target)) {
           mode = "vertical";
           return;
@@ -6101,6 +6231,7 @@
       document.body.classList.remove("wt-tour-running");
     });
     closeBtn.addEventListener("click", () => toggleDrawer(false));
+    if (mobileBackBtn) mobileBackBtn.addEventListener("click", () => toggleDrawer(false));
     expandBtn.addEventListener("click", () => {
       setDrawerWidth(savedWidth > 500 ? DEFAULT_W : 620);
     });
