@@ -199,49 +199,57 @@
     }
 
     getRegions() {
-      const pad = 28;
+      const compact = this.w < 540;
+      const pad = compact ? 10 : 28;
       if (this.viewMode === "plan") {
         return {
-          plan: { x: pad, y: pad + 12, w: this.w - pad * 2, h: this.h - pad * 2 - 14 },
+          plan: { x: pad, y: pad + (compact ? 10 : 12), w: this.w - pad * 2, h: this.h - pad * 2 - (compact ? 12 : 14) },
           section: null,
         };
       }
       if (this.viewMode === "section") {
         return {
           plan: null,
-          section: { x: pad, y: pad + 12, w: this.w - pad * 2, h: this.h - pad * 2 - 14 },
+          section: { x: pad, y: pad + (compact ? 10 : 12), w: this.w - pad * 2, h: this.h - pad * 2 - (compact ? 12 : 14) },
         };
       }
-      const planH = Math.round((this.h - pad * 2 - 18) * 0.56);
-      const secY = pad + 10 + planH + 18;
-      const secH = this.h - secY - pad + 4;
+      const gap = compact ? 12 : 18;
+      const planFrac = compact ? 0.63 : 0.56;
+      const planH = Math.round((this.h - pad * 2 - gap) * planFrac);
+      const secY = pad + (compact ? 8 : 10) + planH + gap;
+      const secH = Math.max(48, this.h - secY - pad + 4);
       return {
-        plan: { x: pad, y: pad + 8, w: this.w - pad * 2, h: planH },
+        plan: { x: pad, y: pad + (compact ? 8 : 8), w: this.w - pad * 2, h: planH },
         section: { x: pad, y: secY, w: this.w - pad * 2, h: secH },
       };
     }
 
     getPlanTransform(reg) {
-      const marginX = 52, marginY = 34;
+      const compact = this.w < 540;
+      const marginX = compact ? 22 : 52;
+      const marginY = compact ? 17 : 34;
       const sx = (reg.w - marginX * 2) / this.bp.dimensions.L;
       const sy = (reg.h - marginY * 2) / this.bp.dimensions.B;
       const scale = Math.min(sx, sy);
       const drawW = this.bp.dimensions.L * scale;
       const drawH = this.bp.dimensions.B * scale;
       const ox = reg.x + (reg.w - drawW) * 0.5;
-      const oy = reg.y + (reg.h - drawH) * 0.5 + 4;
+      const oy = reg.y + (reg.h - drawH) * 0.5 + (compact ? 3 : 4);
       return { ox, oy, scale, drawW, drawH };
     }
 
     getSectionTransform(reg) {
-      const marginX = 56, marginTop = 24, marginBot = 28;
+      const compact = this.w < 540;
+      const marginX = compact ? 34 : 56;
+      const marginTop = compact ? 14 : 24;
+      const marginBot = compact ? 10 : 28;
       const totalH = this.bp.sectionProfile.deckHeightAbove + this.bp.dimensions.depth + 0.8;
       const sx = (reg.w - marginX * 2) / this.bp.dimensions.L;
       const sy = (reg.h - marginTop - marginBot) / totalH;
       const scale = Math.min(sx, sy);
       const drawW = this.bp.dimensions.L * scale;
       const drawH = totalH * scale;
-      const ox = reg.x + (reg.w - drawW) * 0.5;
+      const ox = reg.x + (reg.w - drawW) * 0.5 + (compact ? 8 : 0);
       const deckY = reg.y + marginTop + this.bp.sectionProfile.deckHeightAbove * scale;
       return { ox, deckY, scale, drawW, drawH };
     }
@@ -1219,13 +1227,14 @@
         const el = this.bp.sectionProfile.elevLabels || { top: "+0.30", mid: "-3.00", bot: "-4.70" };
         const depthPx = Math.max(8, slabY - st.deckY);
         const elFont = Math.max(3.6, Math.min(8.8 * lblComp, depthPx * 0.42));
+        const elX = Math.max(4, st.ox - (this.w < 540 ? 32 : 42));
         ctx.fillStyle = "#94a3b8";
         ctx.font = `700 ${elFont.toFixed(2)}px monospace`;
-        ctx.fillText(el.top, st.ox - 42, st.deckY + elFont * 0.25);
+        ctx.fillText(el.top, elX, st.deckY + elFont * 0.25);
         if (depthPx >= 26) {
-          ctx.fillText(el.mid, st.ox - 42, st.deckY + depthPx * 0.52);
+          ctx.fillText(el.mid, elX, st.deckY + depthPx * 0.52);
         }
-        ctx.fillText(el.bot, st.ox - 42, Math.max(st.deckY + elFont * 1.25, slabY + elFont * 0.35));
+        ctx.fillText(el.bot, elX, Math.max(st.deckY + elFont * 1.25, slabY + elFont * 0.35));
       }
     }
   }
