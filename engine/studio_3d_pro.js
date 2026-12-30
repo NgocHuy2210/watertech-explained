@@ -1716,6 +1716,10 @@
       '<div class="wt-holo-reply" id="wt-holo-reply">' +
         '<span class="wt-holo-eq" id="wt-holo-eq"><i></i><i></i><i></i><i></i></span>' +
         '<div id="wt-holo-reply-text" style="flex:1;min-width:0;"></div>' +
+        '<span id="wt-holo-tour-ctrls" style="display:none;align-items:center;gap:4px;flex-shrink:0;">' +
+          '<button type="button" id="wt-holo-tour-next" style="border:1px solid rgba(56,189,248,0.5);background:rgba(14,165,233,0.22);color:#e0f2fe;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;padding:2px 7px;white-space:nowrap;">⏭</button>' +
+          '<button type="button" id="wt-holo-tour-stop" style="border:1px solid rgba(244,63,94,0.55);background:rgba(244,63,94,0.22);color:#fecdd3;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;padding:2px 7px;white-space:nowrap;">⏹</button>' +
+        '</span>' +
         '<button type="button" id="wt-holo-reply-close" style="border:none;background:transparent;color:#67e8f9;font-size:13px;font-weight:800;cursor:pointer;padding:0 3px;" aria-label="Close">✕</button>' +
       '</div>';
     container.appendChild(holoHud);
@@ -1755,40 +1759,236 @@
       tel.textContent = parts.join(" · ");
     }
 
+    var jarvisAudio = typeof Audio !== "undefined" ? new Audio() : null;
+    if (jarvisAudio) {
+      jarvisAudio.preload = "auto";
+      try { jarvisAudio.playsInline = true; } catch (_) {}
+    }
+    var jarvisTtsAbort = null;
+    var jarvisAudioUrl = null;
+    var jarvisSpeechSeq = 0;
+    var jarvisFallbackTimer = 0;
+    var jarvisTourActive = false;
+    var jarvisTourStops = [];
+    var jarvisTourIdx = -1;
+    var jarvisTourTimer = 0;
+    var jarvisTourSeq = 0;
+
+    function syncTourControlsUi() {
+      var wrap = holoHud.querySelector("#wt-holo-tour-ctrls");
+      var nxt = holoHud.querySelector("#wt-holo-tour-next");
+      var stp = holoHud.querySelector("#wt-holo-tour-stop");
+      if (!wrap) return;
+      wrap.style.display = jarvisTourActive ? "inline-flex" : "none";
+      if (nxt) nxt.textContent = isVi() ? "⏭ Tiếp" : "⏭ Next";
+      if (stp) stp.textContent = isVi() ? "⏹ Dừng" : "⏹ Stop";
+    }
+
+    function stopJarvisSpeech() {
+      jarvisSpeechSeq += 1;
+      if (jarvisFallbackTimer) { clearTimeout(jarvisFallbackTimer); jarvisFallbackTimer = 0; }
+      if (jarvisTtsAbort) {
+        try { jarvisTtsAbort.abort(); } catch (_) {}
+        jarvisTtsAbort = null;
+      }
+      if (jarvisAudio) {
+        try {
+          jarvisAudio.onended = null;
+          jarvisAudio.onerror = null;
+          jarvisAudio.pause();
+          jarvisAudio.currentTime = 0;
+        } catch (_) {}
+      }
+      if (jarvisAudioUrl) {
+        try { URL.revokeObjectURL(jarvisAudioUrl); } catch (_) {}
+        jarvisAudioUrl = null;
+      }
+      try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {}
+      var eq = holoHud.querySelector("#wt-holo-eq");
+      if (eq) eq.classList.remove("live");
+    }
+
+    function stopJarvisTour(showMsg) {
+      var wasActive = jarvisTourActive;
+      jarvisTourActive = false;
+      jarvisTourSeq += 1;
+      jarvisTourStops = [];
+      jarvisTourIdx = -1;
+      if (jarvisTourTimer) { clearTimeout(jarvisTourTimer); jarvisTourTimer = 0; }
+      stopJarvisSpeech();
+      syncTourControlsUi();
+      if (wasActive && showMsg) {
+        var vi = isVi();
+        showJarvisReply(
+          vi
+            ? "<b>⚡ J.A.R.V.I.S:</b> Đã dừng tham quan 3D. Bạn có thể tự xoay mô hình hoặc nói lệnh bất kỳ!"
+            : "<b>⚡ J.A.R.V.I.S:</b> 3D walkthrough paused. Orbit freely or give any voice command!",
+          false
+        );
+      }
+    }
+
     function showJarvisReply(msg, speaking) {
       var txt = holoHud.querySelector("#wt-holo-reply-text");
       var eq = holoHud.querySelector("#wt-holo-eq");
       if (txt) txt.innerHTML = msg;
       if (eq) eq.classList.toggle("live", Boolean(speaking));
       holoReplyVisible = true;
+      syncTourControlsUi();
       syncHoloHudVisibility();
     }
 
-    function speakJarvis(plainText) {
+    function speakJarvis(plainText, onDone) {
+      stopJarvisSpeech();
+      var seq = jarvisSpeechSeq;
       var eq = holoHud.querySelector("#wt-holo-eq");
-      if (!ttsEnabled || !plainText || typeof window.speechSynthesis === "undefined") {
+      var clean = String(plainText || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 560);
+      var doneFired = false;
+      var finish = function () {
+        if (doneFired || seq !== jarvisSpeechSeq) return;
+        doneFired = true;
+        if (jarvisFallbackTimer) { clearTimeout(jarvisFallbackTimer); jarvisFallbackTimer = 0; }
         if (eq) eq.classList.remove("live");
+        if (typeof onDone === "function") onDone();
+      };
+      if (!clean) {
+        finish();
         return;
       }
-      try {
-        window.speechSynthesis.cancel();
-        var u = new SpeechSynthesisUtterance(String(plainText).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 340));
-        var langMap = { vi: "vi-VN", en: "en-US", es: "es-ES", ja: "ja-JP", zh: "zh-CN", ar: "ar-SA" };
-        u.lang = langMap[getLang()] || "en-US";
-        u.rate = getLang() === "vi" ? 1.08 : 1.03;
-        u.pitch = 0.96;
-        u.onstart = function () { if (eq) eq.classList.add("live"); };
-        u.onend = function () { if (eq) eq.classList.remove("live"); };
-        u.onerror = function () { if (eq) eq.classList.remove("live"); };
-        window.speechSynthesis.speak(u);
-      } catch (_) {
-        if (eq) eq.classList.remove("live");
+      if (!ttsEnabled) {
+        if (typeof onDone === "function") {
+          jarvisFallbackTimer = setTimeout(finish, Math.max(3600, Math.min(7200, clean.length * 42)));
+        }
+        return;
       }
+
+      var speakBrowser = function () {
+        if (seq !== jarvisSpeechSeq) return;
+        if (typeof window.speechSynthesis === "undefined") {
+          if (typeof onDone === "function") {
+            jarvisFallbackTimer = setTimeout(finish, Math.max(3600, Math.min(7000, clean.length * 42)));
+          } else {
+            finish();
+          }
+          return;
+        }
+        try {
+          window.speechSynthesis.cancel();
+          var u = new SpeechSynthesisUtterance(clean.slice(0, 360));
+          var lg = getLang();
+          var langMap = { vi: "vi-VN", en: "en-US", es: "es-ES", ja: "ja-JP", zh: "zh-CN", ar: "ar-SA" };
+          u.lang = langMap[lg] || "en-US";
+          u.rate = lg === "vi" ? 1.05 : 1.02;
+          var prefMale = localStorage.getItem("wt_tts_gender") === "male";
+          var voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+          var lvs = voices.filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf(lg) === 0; });
+          var rx = prefMale
+            ? /\b(nam|minh|an|david|daniel|alex|aaron|ryan|george|jorge|diego|otoya|yunxi|majed|male)\b/i
+            : /\b(nu|linh|hoai|my|samantha|ava|victoria|karen|monica|kyoko|ting|xiaoxiao|mariam|female)\b/i;
+          var match = lvs.find(function (v) { return rx.test(v.name || ""); }) || lvs[0];
+          if (match) u.voice = match;
+          var startTs = Date.now();
+          var onBrowserEnd = function () {
+            if (seq !== jarvisSpeechSeq) return;
+            var elapsed = Date.now() - startTs;
+            // If speechSynthesis failed/ended instantly (< 900ms, e.g. autoplay block or missing voice),
+            // hold a comfortable reading pause so the 3D camera glide & narration stay readable!
+            if (typeof onDone === "function" && elapsed < 900) {
+              var holdMs = Math.max(4200, Math.min(7500, clean.length * 42));
+              if (jarvisFallbackTimer) clearTimeout(jarvisFallbackTimer);
+              jarvisFallbackTimer = setTimeout(finish, holdMs);
+              return;
+            }
+            finish();
+          };
+          u.onstart = function () { if (eq && seq === jarvisSpeechSeq) eq.classList.add("live"); };
+          u.onend = onBrowserEnd;
+          u.onerror = onBrowserEnd;
+          // Safety timer in case mobile Safari drops speechSynthesis onend
+          jarvisFallbackTimer = setTimeout(finish, Math.max(5500, Math.min(26000, clean.length * 85)));
+          window.speechSynthesis.speak(u);
+        } catch (_) {
+          finish();
+        }
+      };
+
+      var api = window.__wtBuilderVoiceApi;
+      var onlineOk = typeof navigator === "undefined" || navigator.onLine !== false;
+      if (api && api.endpoint && jarvisAudio && onlineOk) {
+        var ac = typeof AbortController !== "undefined" ? new AbortController() : null;
+        jarvisTtsAbort = ac;
+        var abortT = ac ? setTimeout(function () { try { ac.abort(); } catch (_) {} }, 15000) : 0;
+        var proKey = "";
+        var devId = "";
+        var gender = "female";
+        try {
+          proKey = (localStorage.getItem("wt_pro_key") || "").trim();
+          devId = (localStorage.getItem("wt_device_id") || localStorage.getItem("wt_dev_id") || "web-3d").trim();
+          if (localStorage.getItem("wt_tts_gender") === "male") gender = "male";
+        } catch (_) {}
+        if (eq) eq.classList.add("live");
+        fetch(api.endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: ac ? ac.signal : undefined,
+          body: JSON.stringify({
+            action: "voice_tts",
+            text: clean,
+            lang: getLang(),
+            gender: gender,
+            pro_key: proKey,
+            device_id: devId
+          })
+        })
+          .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)); })
+          .then(function (data) {
+            if (abortT) clearTimeout(abortT);
+            if (jarvisTtsAbort === ac) jarvisTtsAbort = null;
+            if (seq !== jarvisSpeechSeq) return;
+            if (!data || !data.ok || !data.audio_base64) {
+              speakBrowser();
+              return;
+            }
+            var bin = atob(data.audio_base64);
+            var arr = new Uint8Array(bin.length);
+            for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+            var blob = new Blob([arr], { type: data.mime_type || "audio/mpeg" });
+            if (jarvisAudioUrl) { try { URL.revokeObjectURL(jarvisAudioUrl); } catch (_) {} }
+            jarvisAudioUrl = URL.createObjectURL(blob);
+            jarvisAudio.src = jarvisAudioUrl;
+            jarvisAudio.onended = finish;
+            jarvisAudio.onerror = function () { speakBrowser(); };
+            var pp = jarvisAudio.play();
+            if (pp && typeof pp.catch === "function") {
+              pp.catch(function () { speakBrowser(); });
+            }
+          })
+          .catch(function () {
+            if (abortT) clearTimeout(abortT);
+            if (jarvisTtsAbort === ac) jarvisTtsAbort = null;
+            if (seq === jarvisSpeechSeq) speakBrowser();
+          });
+        return;
+      }
+
+      speakBrowser();
     }
 
+    holoHud.querySelector("#wt-holo-tour-next").addEventListener("click", function () {
+      if (!jarvisTourActive) return;
+      if (jarvisTourTimer) { clearTimeout(jarvisTourTimer); jarvisTourTimer = 0; }
+      stopJarvisSpeech();
+      advanceJarvisTour(jarvisTourIdx + 1, jarvisTourSeq);
+    });
+
+    holoHud.querySelector("#wt-holo-tour-stop").addEventListener("click", function () {
+      stopJarvisTour(true);
+    });
+
     holoHud.querySelector("#wt-holo-reply-close").addEventListener("click", function () {
+      if (jarvisTourActive) stopJarvisTour(false);
+      else stopJarvisSpeech();
       holoReplyVisible = false;
-      try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {}
       syncHoloHudVisibility();
     });
 
@@ -1951,11 +2151,13 @@
           '</div>' +
           '<div class="wt-3ds-drawer-row">' +
             (isVi()
-              ? '<button type="button" class="wt-jarvis-chip" data-jcmd="Nâng công suất lên 3000 m³/ngày, đổi sang khu đất vuông, soi bể lắng">⚡ 3000 m³/d · Đất vuông · Soi bể lắng</button>' +
+              ? '<button type="button" class="wt-jarvis-chip" data-jcmd="Dắt tôi đi 1 vòng tham quan khu xử lý nước thải này">🚶 Tham quan 3D toàn trạm</button>' +
+                '<button type="button" class="wt-jarvis-chip" data-jcmd="Nâng công suất lên 3000 m³/ngày, đổi sang khu đất vuông, soi bể lắng">⚡ 3000 m³/d · Đất vuông · Soi bể lắng</button>' +
                 '<button type="button" class="wt-jarvis-chip" data-jcmd="Thêm bể UASB, cắt lớp 55%">✂️ Thêm UASB + Cắt lớp 55%</button>' +
                 '<button type="button" class="wt-jarvis-chip" data-jcmd="Đổi công nghệ MBR, khu đất 60 x 50, tự chọn bố cục">📐 MBR + Đất 60×50m</button>' +
                 '<button type="button" class="wt-jarvis-chip" data-jcmd="Thẩm tra lỗi và bẫy kỹ thuật của trạm này">🛡️ Thẩm tra lỗi trạm này</button>'
-              : '<button type="button" class="wt-jarvis-chip" data-jcmd="Set flow 3000 m3/d, switch square layout, focus clarifier">⚡ 3000 m³/d · Square · Focus Clarifier</button>' +
+              : '<button type="button" class="wt-jarvis-chip" data-jcmd="Give me a guided 3D walkthrough tour of this wastewater plant">🚶 Guided 3D Plant Tour</button>' +
+                '<button type="button" class="wt-jarvis-chip" data-jcmd="Set flow 3000 m3/d, switch square layout, focus clarifier">⚡ 3000 m³/d · Square · Focus Clarifier</button>' +
                 '<button type="button" class="wt-jarvis-chip" data-jcmd="Add UASB, slice 55%">✂️ Add UASB + Slice 55%</button>' +
                 '<button type="button" class="wt-jarvis-chip" data-jcmd="Switch MBR, site 60 x 50, auto match">📐 MBR + 60×50m Auto-Match</button>' +
                 '<button type="button" class="wt-jarvis-chip" data-jcmd="Audit plant traps and score">🛡️ Audit Plant Traps</button>') +
@@ -2074,7 +2276,7 @@
         ttsBtn.addEventListener("click", function () {
           ttsEnabled = !ttsEnabled;
           if (!ttsEnabled) {
-            try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {}
+            stopJarvisSpeech();
           }
           var ss = T();
           ttsBtn.classList.toggle("active", ttsEnabled);
@@ -4467,6 +4669,244 @@
       return null;
     }
 
+    function describeTankForTour(meta, vi) {
+      var tk = meta.tk || {};
+      var key = stripDiacritics((meta.id || "") + " " + (tk.parentId || "") + " " + (tk.code || "") + " " + (tk.name || ""));
+      var tName = localizeTankName(tk);
+      var dimStr = meta.tw.toFixed(1) + " × " + meta.th.toFixed(1) + " × " + meta.D.toFixed(1) + " m";
+      var vol = Math.round(meta.innerW * meta.innerH * Math.max(1, meta.waterH || (meta.D - 0.5)));
+      var hrtNum = parseFloat(String(tk.hrt || "").replace(",", "."));
+      var hrtVal = (Number.isFinite(hrtNum) && hrtNum > 0) ? (hrtNum.toFixed(1) + (vi ? " giờ" : " h")) : "";
+      var role = "";
+      if (key.indexOf("scr") !== -1 || key.indexOf("screen") !== -1 || key.indexOf("chan rac") !== -1) {
+        role = vi
+          ? "tách rác thô và cặn cát ngay đầu vào, bảo vệ toàn bộ bơm chìm và đường ống phía sau."
+          : "removes coarse screenings and grit upfront to protect downstream submersible pumps and piping.";
+      } else if (key.indexOf("eq") !== -1 || key.indexOf("dieu hoa") !== -1) {
+        role = vi
+          ? "ổn định lưu lượng và nồng độ ô nhiễm giờ cao điểm, có khuấy trộn tránh lắng cặn và phát sinh mùi kỵ khí."
+          : "buffers peak flow and organic shocks with continuous mixing to prevent solids settling and odors.";
+      } else if (key.indexOf("daf") !== -1 || key.indexOf("tuyen noi") !== -1) {
+        role = vi
+          ? "dùng vi bọt khí siêu mịn bão hòa áp lực tách nhanh dầu mỡ và chất rắn lơ lửng trước khi vào sinh học."
+          : "uses pressurized micro-bubbles to float fats, oils, grease, and suspended solids ahead of biology.";
+      } else if (key.indexOf("coag") !== -1 || key.indexOf("keo tu") !== -1 || key.indexOf("floc") !== -1) {
+        role = vi
+          ? "châm hóa chất PAC và Polymer kết bông keo tụ hóa lý để loại bỏ độ màu, photpho và cặn mịn."
+          : "doses PAC coagulant and polymer to destabilize colloids, color, phosphorus, and fine suspended solids.";
+      } else if (key.indexOf("uasb") !== -1 || key.indexOf("ky khi") !== -1 || key.indexOf("anaerob") !== -1) {
+        role = vi
+          ? "phân hủy kỵ khí nước thải COD cao qua tầng bùn hạt và bộ tách 3 pha, giảm mạnh tải cho cụm hiếu khí và thu hồi khí sinh học."
+          : "treats high-strength COD anaerobically through a granular sludge blanket and 3-phase separator while recovering biogas.";
+      } else if (key.indexOf("anox") !== -1 || key.indexOf("thieu khi") !== -1) {
+        role = vi
+          ? "khử nitrat tuần hoàn nội bộ về khí Nitơ tự do và tận dụng nguồn cacbon đầu vào để thu hồi lại độ kiềm."
+          : "denitrifies recycled nitrate to nitrogen gas using influent carbon while recovering alkalinity.";
+      } else if (key.indexOf("mbr") !== -1) {
+        role = vi
+          ? "kết hợp sinh học mật độ cao và lọc màng siêu lọc UF, thay thế hoàn toàn bể lắng thứ cấp và cho nước đầu ra cực trong."
+          : "combines high-MLSS biological oxidation with ultrafiltration membranes, eliminating secondary clarifiers.";
+      } else if (key.indexOf("sbr") !== -1) {
+        role = vi
+          ? "vận hành theo chu kỳ nạp, phản ứng, lắng và thu nước trong cùng một bể mẻ, rất gọn mặt bằng."
+          : "runs sequential fill, react, settle, and decant cycles inside one compact batch basin.";
+      } else if (key.indexOf("bio") !== -1 || key.indexOf("mbbr") !== -1 || key.indexOf("aer") !== -1 || key.indexOf("sinh hoc") !== -1) {
+        role = vi
+          ? "cung cấp oxy hòa tan qua hệ đĩa phân phối khí mịn để vi sinh hiếu khí xử lý triệt để BOD và nitrat hóa Amoni."
+          : "supplies dissolved oxygen via fine-bubble diffusers for aerobic BOD oxidation and ammonia nitrification.";
+      } else if (key.indexOf("clar") !== -1 || key.indexOf("lang") !== -1) {
+        role = vi
+          ? "tách bùn hoạt tính bằng trọng lực nhờ cầu gạt bùn chậm, tuần hoàn bùn RAS về đầu bể sinh học và thu nước trong qua máng tràn."
+          : "separates activated sludge by gravity with a slow scraper, returning RAS to biology and discharging clear effluent.";
+      } else if (key.indexOf("disinf") !== -1 || key.indexOf("clor") !== -1 || key.indexOf("uv") !== -1 || key.indexOf("khu trung") !== -1) {
+        role = vi
+          ? "khử trùng diệt Coliform bằng bể tiếp xúc Clo hoặc đèn UV trước khi xả ra nguồn tiếp nhận đạt quy chuẩn."
+          : "inactivates pathogens and coliforms via chlorine contact or UV disinfection before compliant discharge.";
+      } else if (key.indexOf("aop") !== -1 || key.indexOf("fenton") !== -1 || key.indexOf("ozon") !== -1) {
+        role = vi
+          ? "oxy hóa nâng cao bẻ gãy các mạch hữu cơ khó phân hủy sinh học và xử lý triệt để độ màu."
+          : "applies advanced oxidation to break down recalcitrant COD and remove residual color.";
+      } else if (key.indexOf("sludg") !== -1 || key.indexOf("bun") !== -1 || key.indexOf("thick") !== -1) {
+        role = vi
+          ? "nén và cô đặc bùn dư nhằm giảm thể tích trước khi bơm qua máy ép bùn tách nước."
+          : "thickens waste sludge to cut volume before mechanical dewatering.";
+      } else {
+        role = vi
+          ? "là công trình công nghệ chính đảm bảo chuỗi xử lý liên tục của trạm."
+          : "serves as a key treatment unit in the continuous plant process train.";
+      }
+      var html = vi
+        ? ("<b>" + (tk.code || "") + " · " + tName + "</b> (" + dimStr + " · V≈" + vol + " m³" + (hrtVal ? " · HRT " + hrtVal : "") + "): " + role)
+        : ("<b>" + (tk.code || "") + " · " + tName + "</b> (" + dimStr + " · V≈" + vol + " m³" + (hrtVal ? " · HRT " + hrtVal : "") + "): " + role);
+      var spoken = vi
+        ? ((tk.code || "") + ", " + tName + ", kích thước " + meta.tw.toFixed(1) + " nhân " + meta.th.toFixed(1) + " mét, sâu " + meta.D.toFixed(1) + " mét, thể tích khoảng " + vol + " mét khối" + (hrtVal ? ", thời gian lưu " + hrtVal : "") + ". Bể này có nhiệm vụ " + role)
+        : ((tk.code || "") + ", " + tName + ", dimensions " + meta.tw.toFixed(1) + " by " + meta.th.toFixed(1) + " meters, depth " + meta.D.toFixed(1) + " meters, volume about " + vol + " cubic meters" + (hrtVal ? ", retention " + hrtVal : "") + ". It " + role);
+      return { html: html, spoken: spoken };
+    }
+
+    function buildJarvisTourStops() {
+      var vi = isVi();
+      var api = window.__wtBuilderVoiceApi;
+      var snap = api && typeof api.getSnapshot === "function" ? api.getSnapshot() : null;
+      var stops = [];
+      if (!built) return stops;
+
+      var qNum = snap && snap.state ? Number(snap.state.flow_m3d || 500) : 500;
+      var bioMode = snap && snap.state ? String(snap.state.bio_mode || "MBBR") : "MBBR";
+      var layDesc = built.isDetached
+        ? (vi ? "cụm bể rời khu công nghiệp" : "detached industrial campus")
+        : (vi ? "khối bê tông cốt thép hợp khối" : "monolithic concrete block");
+
+      // Collect unique primary process tanks in hydraulic order (skip duplicate twin train _t2)
+      var primaryTanks = [];
+      var seenCodes = {};
+      (built.tankMetas || []).forEach(function (m) {
+        if (!m || !m.tk) return;
+        if (/_t2$/i.test(m.id || "")) return;
+        var cd = String(m.tk.code || m.id || "");
+        if (seenCodes[cd]) return;
+        seenCodes[cd] = true;
+        primaryTanks.push(m);
+      });
+
+      // Stop 0: Overview Intro
+      stops.push({
+        type: "overview",
+        html: vi
+          ? ("Chào mừng bạn tham quan 3D trạm XLNT <b>" + qNum.toLocaleString() + " m³/ngày</b> (lõi <b>" + bioMode + "</b>, bố trí " + layDesc + ", kích thước <b>" + built.L.toFixed(1) + "×" + built.B.toFixed(1) + "m</b>, gồm <b>" + primaryTanks.length + "</b> hạng mục bể chính). Hãy đi theo dòng nước từ đầu vào đến đầu ra!")
+          : ("Welcome to the 3D tour of this <b>" + qNum.toLocaleString() + " m³/day</b> wastewater plant (<b>" + bioMode + "</b> core, " + layDesc + ", footprint <b>" + built.L.toFixed(1) + "×" + built.B.toFixed(1) + "m</b>, <b>" + primaryTanks.length + "</b> main basins). Let's follow the water from headworks to outfall!"),
+        spoken: vi
+          ? ("Chào mừng bạn tham quan trạm xử lý nước thải công suất " + qNum + " mét khối mỗi ngày, công nghệ " + bioMode + ", bố trí dạng " + layDesc + " với " + primaryTanks.length + " hạng mục bể chính. Mình sẽ dắt bạn đi một vòng theo đúng chiều dòng chảy từ đầu vào đến đầu ra.")
+          : ("Welcome to the guided 3D tour of this " + qNum + " cubic meters per day " + bioMode + " wastewater plant with " + primaryTanks.length + " main process basins. Let's walk through the train from headworks to outfall.")
+      });
+
+      // Stops 1..N: Each primary process tank
+      primaryTanks.slice(0, 9).forEach(function (meta) {
+        var d = describeTankForTour(meta, vi);
+        stops.push({
+          type: "tank",
+          meta: meta,
+          html: d.html,
+          spoken: d.spoken
+        });
+      });
+
+      // Optional Stop: Auxiliary Utility Campus (NH-02 Blower, NH-03 Chemical, NH-04 Dewatering)
+      var auxList = (built.auxBuildings || []).filter(function (b) { return b && b.kind !== "pond"; });
+      if (auxList.length) {
+        var sumX = 0, sumZ = 0;
+        auxList.forEach(function (b) { sumX += b.cx; sumZ += b.cz; });
+        var acx = sumX / auxList.length;
+        var acz = sumZ / auxList.length;
+        var auxNames = auxList.map(function (b) { return (b.code ? b.code + " " : "") + (b.label || ""); }).join(", ");
+        stops.push({
+          type: "aux",
+          cx: acx,
+          cz: acz,
+          span: Math.max(12, auxList.length * 6),
+          html: vi
+            ? ("<b>Khu nhà kỹ thuật phụ trợ</b> (" + auxNames + "): bố trí tập trung máy thổi khí có tủ điều khiển MCC, khu pha châm hóa chất tự động và khu ép bùn tách nước gần đường giao thông nội bộ để xe bùn và xe hóa chất ra vào thuận tiện.")
+            : ("<b>Utility & Support Buildings</b> (" + auxNames + "): houses the aeration blowers and MCC switchgear, automated chemical dosing skids, and sludge dewatering room right along the internal road for safe truck access."),
+          spoken: vi
+            ? ("Tiếp theo là cụm nhà kỹ thuật phụ trợ gồm nhà máy thổi khí và tủ điện MCC, nhà pha châm hóa chất và nhà ép bùn. Cụm này nằm sát trục đường nội bộ để xe bồn hóa chất và xe chở bùn ép ra vào an toàn.")
+            : ("Next is the utility zone housing the aeration blowers, MCC electrical room, chemical dosing skids, and sludge dewatering press, placed along the access road for safe truck delivery.")
+        });
+      }
+
+      // Final Stop: Overview + Audit Verdict
+      var scoreTxt = snap && snap.aud ? (snap.aud.score + "/100") : "";
+      var effTxt = snap && snap.eng
+        ? (vi
+            ? ("nước sau xử lý ước đạt COD " + snap.eng.effCod + " và Amoni " + snap.eng.effNh4 + " miligam trên lít")
+            : ("projected effluent is COD " + snap.eng.effCod + " and ammonia " + snap.eng.effNh4 + " milligrams per liter"))
+        : "";
+      stops.push({
+        type: "outro",
+        html: vi
+          ? ("<b>Hoàn tất vòng tham quan 3D!</b>" + (scoreTxt ? " Điểm thẩm tra trạm: <b>" + scoreTxt + "</b>" : "") + (snap && snap.eng ? " · COD đầu ra <b>" + snap.eng.effCod + "</b>, NH₄ <b>" + snap.eng.effNh4 + " mg/L</b>." : ".") + " Bạn có thể bấm bất kỳ bể nào để xem chi tiết hoặc ra lệnh đổi công suất, cắt lớp trực tiếp!")
+          : ("<b>3D Plant Tour Complete!</b>" + (scoreTxt ? " Audit score: <b>" + scoreTxt + "</b>" : "") + (snap && snap.eng ? " · Effluent COD <b>" + snap.eng.effCod + "</b>, NH₄ <b>" + snap.eng.effNh4 + " mg/L</b>." : ".") + " Tap any basin to inspect or speak any design adjustment!"),
+        spoken: vi
+          ? ("Chúng ta vừa đi hết một vòng tham quan khu xử lý nước thải." + (scoreTxt ? " Trạm đạt điểm thẩm tra " + snap.aud.score + " trên 100, " : " ") + effTxt + ". Bạn có thể nói tiếp để điều chỉnh công suất, đổi khu đất hoặc cắt lớp soi bên trong từng bể nhé.")
+          : ("That completes our 3D plant walkthrough." + (scoreTxt ? " Current audit score is " + snap.aud.score + " out of 100, " : " ") + effTxt + ". Feel free to speak any flow, layout, or section slice change.")
+      });
+
+      return stops;
+    }
+
+    function advanceJarvisTour(idx, seq) {
+      if (!jarvisTourActive || seq !== jarvisTourSeq) return;
+      if (idx >= jarvisTourStops.length) {
+        jarvisTourActive = false;
+        syncTourControlsUi();
+        return;
+      }
+      jarvisTourIdx = idx;
+      var stop = jarvisTourStops[idx];
+      var total = jarvisTourStops.length;
+      var vi = isVi();
+      var badge = vi
+        ? ("<b>🚶 Tham quan 3D (" + (idx + 1) + "/" + total + "):</b> ")
+        : ("<b>🚶 3D Tour (" + (idx + 1) + "/" + total + "):</b> ");
+
+      if (stop.type === "overview") {
+        pinnedTankId = null;
+        autoFocusTankId = null;
+        applyFocusedTank(null, false);
+        flyToView("iso");
+      } else if (stop.type === "tank" && stop.meta) {
+        pinnedTankId = stop.meta.id;
+        autoFocusTankId = null;
+        applyFocusedTank(stop.meta, true);
+        flyToTank(stop.meta);
+      } else if (stop.type === "aux" && THREE && camera && controls) {
+        pinnedTankId = null;
+        autoFocusTankId = null;
+        applyFocusedTank(null, false);
+        autoSpin = false;
+        var sp = stop.span || 16;
+        camGoal = {
+          pos: new THREE.Vector3(stop.cx + sp * 0.95, Math.max(5.5, sp * 0.55), stop.cz + sp * 1.05),
+          tgt: new THREE.Vector3(stop.cx, 0.5, stop.cz)
+        };
+      } else if (stop.type === "outro") {
+        pinnedTankId = null;
+        autoFocusTankId = null;
+        applyFocusedTank(null, false);
+        flyToView("iso");
+        autoSpin = true;
+        var spB = document.getElementById("wt3dsSpin");
+        if (spB) spB.classList.add("active");
+      }
+
+      showJarvisReply(badge + stop.html, ttsEnabled);
+      if (renderer && scene && camera) renderer.render(scene, camera);
+
+      speakJarvis(stop.spoken, function () {
+        if (!jarvisTourActive || seq !== jarvisTourSeq) return;
+        if (idx + 1 >= total) {
+          jarvisTourActive = false;
+          syncTourControlsUi();
+          return;
+        }
+        jarvisTourTimer = setTimeout(function () {
+          advanceJarvisTour(idx + 1, seq);
+        }, 700);
+      });
+    }
+
+    function startJarvisTour() {
+      stopJarvisTour(false);
+      var stops = buildJarvisTourStops();
+      if (!stops.length) return false;
+      jarvisTourActive = true;
+      jarvisTourStops = stops;
+      jarvisTourIdx = -1;
+      jarvisTourSeq += 1;
+      syncTourControlsUi();
+      advanceJarvisTour(0, jarvisTourSeq);
+      return true;
+    }
+
     function executeJarvisCommand(rawText) {
       var text = String(rawText || "").trim();
       if (!text) return null;
@@ -4474,6 +4914,28 @@
       var vi = isVi();
       var api = window.__wtBuilderVoiceApi;
       var actions = [];
+
+      // 0. Guided 3D Plant Walkthrough Tour controls (start / stop / next)
+      if (jarvisTourActive && /\b(dung tham quan|dung tour|ngung tham quan|stop tour|end tour|thoi dung|dung lai)\b/.test(norm)) {
+        stopJarvisTour(true);
+        return { actions: ["stop_tour"], reply: "stopped" };
+      }
+      if (jarvisTourActive && /\b(tiep theo|be tiep|diem tiep|bo qua|next|skip)\b/.test(norm)) {
+        if (jarvisTourTimer) { clearTimeout(jarvisTourTimer); jarvisTourTimer = 0; }
+        stopJarvisSpeech();
+        advanceJarvisTour(jarvisTourIdx + 1, jarvisTourSeq);
+        return { actions: ["next_tour_stop"], reply: "next" };
+      }
+      var wantsGuidedTour =
+        /\b(tham quan|di mot vong|di 1 vong|dat toi di|dan toi di|dan di|gioi thieu tung be|gioi thieu tram|gioi thieu khu|gioi thieu cong trinh|thuyet minh 3d|chay tour|guided tour|walkthrough|walk me through|show me around|take me around|tour the plant|plant tour|guide me)\b/.test(norm) ||
+        (/\b(vong|tour)\b/.test(norm) && /\b(tram|khu|xu ly|nuoc thai|be|plant|wwtp)\b/.test(norm));
+      if (wantsGuidedTour) {
+        if (startJarvisTour()) {
+          return { actions: ["guided_3d_tour"], reply: "started" };
+        }
+      }
+      // Any other explicit command stops an active tour cleanly first
+      if (jarvisTourActive) stopJarvisTour(false);
 
       // 1. Hologram mode toggle
       if (/\b(hologram|holo|tony stark|jarvis)\b/.test(norm)) {
@@ -4753,26 +5215,36 @@
           ? ("Plant Q=" + snap.state.flow_m3d + " m3/d, Bio=" + snap.state.bio_mode + ", Layout=" + snap.state.layout_mode + "/" + (snap.state.detached_pattern || "mono") +
              ", Stages=" + (snap.state.stages || []).join("+") + ", Eff COD=" + snap.eng.effCod + ", NH4=" + snap.eng.effNh4 + ", Audit=" + (snap.aud ? snap.aud.score : "?") + "/100.")
           : "";
+        var jProKey = "";
+        var jDevId = "web-3d";
+        try {
+          jProKey = (localStorage.getItem("wt_pro_key") || "").trim();
+          jDevId = (localStorage.getItem("wt_device_id") || localStorage.getItem("wt_dev_id") || "web-3d").trim();
+        } catch (_) {}
         fetch(api.endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            message: "[JARVIS 3D Co-Design · reply concisely in 2-3 engineering sentences] " + ctxStr + " Question: " + text,
-            lang: getLang()
+            question: "[JARVIS 3D Co-Design · reply concisely in 2-3 engineering sentences] " + ctxStr + " Question: " + text,
+            lang: getLang(),
+            page: "custom_process_builder.html",
+            lab_title: "3D Parametric Plant Studio",
+            pro_key: jProKey,
+            device_id: jDevId
           })
         })
           .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)); })
           .then(function (data) {
-            var ans = (data && (data.reply || data.answer || data.text || data.message)) || "";
+            var ans = (data && (data.answer || data.reply || data.text || data.message)) || "";
             if (!ans) throw new Error("Empty reply");
             var clean = String(ans).replace(/</g, "&lt;").replace(/\*\*(.*?)\*\*/g, "<b>$1</b>").replace(/\n+/g, "<br/>").slice(0, 620);
             showJarvisReply("<b>⚡ J.A.R.V.I.S:</b> " + clean, ttsEnabled);
-            speakJarvis(String(ans).slice(0, 280));
+            speakJarvis(String(ans).slice(0, 420));
           })
           .catch(function () {
             var fb = vi
-              ? "<b>⚡ J.A.R.V.I.S (Offline):</b> Thử nói lệnh trực tiếp như <i>\"Nâng lên 3000 m³/ngày, đất vuông, soi bể lắng\"</i> hoặc <i>\"Thẩm tra lỗi trạm này\"</i>."
-              : "<b>⚡ J.A.R.V.I.S (Offline):</b> Try direct 3D commands like <i>\"Set flow 3000, square lot, focus clarifier\"</i> or <i>\"Audit plant traps\"</i>.";
+              ? "<b>⚡ J.A.R.V.I.S (Offline):</b> Thử nói lệnh trực tiếp như <i>\"Dắt tôi đi 1 vòng tham quan\"</i>, <i>\"Nâng lên 3000 m³/ngày, đất vuông, soi bể lắng\"</i> hoặc <i>\"Thẩm tra lỗi trạm này\"</i>."
+              : "<b>⚡ J.A.R.V.I.S (Offline):</b> Try direct 3D commands like <i>\"Give me a 3D plant tour\"</i>, <i>\"Set flow 3000, square lot, focus clarifier\"</i> or <i>\"Audit plant traps\"</i>.";
             showJarvisReply(fb, false);
           });
       }
