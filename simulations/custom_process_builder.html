@@ -737,6 +737,18 @@
     transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
     touch-action: manipulation;
   }
+  .wt-layout-btn.wt-layout-hero-btn {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+    text-align: left; padding: 9px 10px;
+    border-radius: 10px;
+  }
+  .wt-layout-hero-title {
+    font-size: 12px; font-weight: 900; line-height: 1.2;
+  }
+  .wt-layout-hero-sub {
+    font-size: 10px; font-weight: 600; line-height: 1.3; opacity: 0.84;
+  }
+  .wt-layout-btn.wt-layout-hero-btn.active .wt-layout-hero-sub { opacity: 0.96; color: #e0f2fe; }
   .wt-layout-btn.active {
     background: var(--primary, #0284c7);
     border-color: var(--primary, #38bdf8);
@@ -1499,6 +1511,20 @@
 
         <div id="wtAssistStep1"></div>
 
+        <div class="wt-wiz-card" id="wtWizFirstLayoutCard">
+          <div class="sec-lbl" id="wizSecFirstLayoutLbl">1A. Plant Layout Architecture (Choose First)</div>
+          <div class="wt-layout-seg" id="layoutSegStep1" role="group" aria-label="Plant Layout Style">
+            <button type="button" class="wt-layout-btn wt-layout-hero-btn active" data-layout-mode="monolith">
+              <span class="wt-layout-hero-title">🧱 Monolith Block</span>
+              <span class="wt-layout-hero-sub">Tight lot, shared RC walls · Resorts &amp; Buildings</span>
+            </button>
+            <button type="button" class="wt-layout-btn wt-layout-hero-btn" data-layout-mode="detached">
+              <span class="wt-layout-hero-title">🏭 Detached Industrial</span>
+              <span class="wt-layout-hero-sub">Internal roads, utility houses &amp; greenbelt</span>
+            </button>
+          </div>
+        </div>
+
         <div class="wt-wiz-card">
           <div class="sec-lbl">Quick Engineering Presets</div>
           <div class="preset-row" id="presetRow">
@@ -1554,11 +1580,7 @@
         </div>
 
         <div class="wt-wiz-card">
-          <div class="sec-lbl" id="wizSecStdLbl">Discharge Standard &amp; Placement</div>
-          <div class="wt-layout-seg" id="layoutSegStep1" role="group" aria-label="Plant Layout Style">
-            <button type="button" class="wt-layout-btn active" data-layout-mode="monolith">🧱 Monolith Block</button>
-            <button type="button" class="wt-layout-btn" data-layout-mode="detached">🏭 Detached Industrial</button>
-          </div>
+          <div class="sec-lbl" id="wizSecStdLbl">Discharge Standard &amp; Elevation</div>
           <div class="basis-row">
             <select class="basis-select" id="stdSelect" aria-label="Effluent Discharge Standard">
               <option value="qcvn40_a">Industrial Col A (COD≤65 · BOD≤40 · TSS≤40 · NH₄≤5)</option>
@@ -1865,7 +1887,7 @@
 <script src="../engine/blueprint_renderer.js?v=6"></script>
 <script src="../engine/plant_3d_cutaway.js?v=3"></script>
 <script src="../engine/wwtp_equipment_catalog.js?v=1" defer></script>
-<script src="../engine/studio_3d_pro.js?v=18" defer></script>
+<script src="../engine/studio_3d_pro.js?v=19" defer></script>
 <script src="../engine/cad_dossier_pro.js?v=8" defer></script>
 <script>
 (function () {
@@ -6040,15 +6062,28 @@
       afBtn.textContent = vi ? "⚡ Tự khớp khu đất" : "⚡ Auto-Fit to Site";
     }
 
-    // Sync Layout Mode segmented buttons (Step 1 & Step 3)
+    // Sync Layout Mode segmented buttons (Step 1 Hero Cards & Step 3 Compact Buttons)
+    setTxt("wizSecFirstLayoutLbl", vi ? "1A. Chọn mô hình mặt bằng trạm (Bước đầu tiên)" : "1A. Plant Layout Architecture (Choose First)");
     const curLayout = isDetachedLayout(state) ? "detached" : "monolith";
     const curPat = getDetachedPattern(state);
     document.querySelectorAll("[data-layout-mode]").forEach((b) => {
       const m = b.getAttribute("data-layout-mode");
       b.classList.toggle("active", m === curLayout);
-      b.textContent = m === "detached"
-        ? (vi ? "🏭 Cụm bể rời (KCN)" : "🏭 Detached Industrial")
-        : (vi ? "🧱 Bể hợp khối" : "🧱 Monolith Block");
+      if (b.classList.contains("wt-layout-hero-btn")) {
+        const tEl = b.querySelector(".wt-layout-hero-title");
+        const sEl = b.querySelector(".wt-layout-hero-sub");
+        if (m === "detached") {
+          if (tEl) tEl.textContent = vi ? "🏭 Cụm bể rời (KCN)" : "🏭 Detached Industrial";
+          if (sEl) sEl.textContent = vi ? "Đường nội bộ, nhà kỹ thuật, cây xanh QCVN" : "Internal roads, utility houses & greenbelt";
+        } else {
+          if (tEl) tEl.textContent = vi ? "🧱 Bể hợp khối" : "🧱 Monolith Block";
+          if (sEl) sEl.textContent = vi ? "Đất hẹp, chung thành BTCT · Resort/Tòa nhà" : "Tight lot, shared RC walls · Resorts & Buildings";
+        }
+      } else {
+        b.textContent = m === "detached"
+          ? (vi ? "🏭 Cụm bể rời (KCN)" : "🏭 Detached Industrial")
+          : (vi ? "🧱 Bể hợp khối" : "🧱 Monolith Block");
+      }
     });
 
     // Render 4 Detached Lot-Shape Topology Cards + Smart Match + AI Advisor
@@ -7786,6 +7821,53 @@
   initDesignWizard();
   resizeCanvas();
   syncUI();
+
+  // Deep-link launcher from Homepage 3D PR Showcase (?view=3d&layout=detached|monolith&preset=...&tod=...&rain=1&tour=1)
+  // Run after DOMContentLoaded so deferred studio_3d_pro.js + wwtp_equipment_catalog.js have patched WaterTech3D!
+  function applyUrlDeepLinks() {
+    if (isCapture) return;
+    const qp = new URLSearchParams(location.search);
+    const reqPreset = qp.get("preset");
+    if (reqPreset) {
+      const pBtn = document.querySelector(`#presetRow [data-preset="${reqPreset}"]`);
+      if (pBtn) pBtn.click();
+    }
+    const reqLayout = qp.get("layout");
+    if (reqLayout === "detached" || reqLayout === "monolith") {
+      setPlantLayoutMode(reqLayout, false);
+    }
+    const reqView = (qp.get("view") || "").toLowerCase();
+    if (reqView === "3d") {
+      const g3d = document.getElementById("btnGrp3d");
+      if (g3d) g3d.click();
+      const reqTour = qp.get("tour") === "1";
+      const reqCam = qp.get("cam");
+      if (reqTour || reqCam) {
+        let tries = 0;
+        const poll = setInterval(() => {
+          tries += 1;
+          const br = window.__wtStudioBridge;
+          if (br && typeof br.runJarvisCommand === "function") {
+            clearInterval(poll);
+            if (reqCam && typeof br.setCamera === "function") br.setCamera(reqCam);
+            if (reqTour) {
+              setTimeout(() => {
+                br.openDrawer && br.openDrawer("holo");
+                br.runJarvisCommand(isVi() ? "Dắt tôi đi 1 vòng tham quan khu xử lý nước thải này" : "Give me a guided 3D walkthrough tour of this wastewater plant");
+              }, 650);
+            }
+          } else if (tries > 40) {
+            clearInterval(poll);
+          }
+        }, 180);
+      }
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => setTimeout(applyUrlDeepLinks, 60));
+  } else {
+    setTimeout(applyUrlDeepLinks, 60);
+  }
 
   if (!isCapture) {
     let last = performance.now();

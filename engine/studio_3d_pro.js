@@ -837,7 +837,7 @@
       kpiFlow: "Q / CÔNG NGHỆ", kpiVol: "THỂ TÍCH / DIỆN TÍCH",
       roofHouseLbl: "Nhà điều hành / Thổi khí",
       pdfSaved: "✅ Đã xuất PDF: ", pdfErr: "⚠️ Lỗi xuất PDF: ", csvSaved: "✅ Đã lưu file: ",
-      layerLbl: "Layer:", laySite: "🗺️ Đất", layCivil: "🧱 Xây dựng", layProc: "💧 Công nghệ", layMe: "⚙️ Cơ điện", layElec: "⚡ Điện/ICA",
+      layerLbl: "Layer:", laySite: "🗺️ Đất", layCivil: "🧱 Xây dựng", layProc: "💧 Công nghệ", layMe: "⚙️ Cơ điện", layElec: "⚡ Điện/ICA", layLive: "🚛 Xe & Người",
       btnDossier: "📑 Lô bản vẽ PDF", btnDxf: "📐 Xuất .DXF", btnMasterEst: "💰 Dự toán (PDF/CSV)",
       drCut: "🎛️ Cắt & Sâu H", drSite: "📐 Đất & Layer", drExport: "📦 Xuất CAD/BOQ", drLeg: "📖",
       holoBtn: "⚡ Hologram", voiceBtn: "🎙️ Nói AI", handBtn: "🖐️ Cử chỉ tay", ttsOn: "🔊 Đọc", ttsOff: "🔇 Tắt tiếng",
@@ -887,7 +887,7 @@
       kpiFlow: "Q / CORE", kpiVol: "VOL / AREA",
       roofHouseLbl: "Blower / Control House",
       pdfSaved: "✅ Saved PDF: ", pdfErr: "⚠️ PDF export error: ", csvSaved: "✅ Saved file: ",
-      layerLbl: "Layers:", laySite: "🗺️ Site", layCivil: "🧱 Civil", layProc: "💧 Process", layMe: "⚙️ M&E", layElec: "⚡ Elec/ICA",
+      layerLbl: "Layers:", laySite: "🗺️ Site", layCivil: "🧱 Civil", layProc: "💧 Process", layMe: "⚙️ M&E", layElec: "⚡ Elec/ICA", layLive: "🚛 Activity",
       btnDossier: "📑 Drawing Set PDF", btnDxf: "📐 AutoCAD .DXF", btnMasterEst: "💰 Master Estimate",
       drCut: "🎛️ Slice & H", drSite: "📐 Site & Layers", drExport: "📦 CAD / BOQ", drLeg: "📖",
       holoBtn: "⚡ Hologram", voiceBtn: "🎙️ Voice AI", handBtn: "🖐️ Air Gesture", ttsOn: "🔊 Voice", ttsOff: "🔇 Muted",
@@ -937,7 +937,7 @@
       kpiFlow: "Q / PROCESO", kpiVol: "VOL / ÁREA",
       roofHouseLbl: "Sala Sopladores / Control",
       pdfSaved: "✅ PDF guardado: ", pdfErr: "⚠️ Error PDF: ", csvSaved: "✅ Archivo guardado: ",
-      layerLbl: "Capas:", laySite: "🗺️ Lote", layCivil: "🧱 Civil", layProc: "💧 Proceso", layMe: "⚙️ M&E", layElec: "⚡ Eléc/ICA",
+      layerLbl: "Capas:", laySite: "🗺️ Lote", layCivil: "🧱 Civil", layProc: "💧 Proceso", layMe: "⚙️ M&E", layElec: "⚡ Eléc/ICA", layLive: "🚛 Actividad",
       btnDossier: "📑 Planos PDF", btnDxf: "📐 AutoCAD .DXF", btnMasterEst: "💰 Presupuesto",
       drCut: "🎛️ Corte y H", drSite: "📐 Lote y Capas", drExport: "📦 CAD / BOQ", drLeg: "📖",
       holoBtn: "⚡ Holograma", voiceBtn: "🎙️ Voz IA", handBtn: "🖐️ Gestos", ttsOn: "🔊 Voz", ttsOff: "🔇 Silencio",
@@ -987,7 +987,7 @@
       kpiFlow: "Q / 処理方式", kpiVol: "容積 / 面積",
       roofHouseLbl: "管理棟 / ブロワー室",
       pdfSaved: "✅ PDF保存完了: ", pdfErr: "⚠️ PDF出力エラー: ", csvSaved: "✅ 保存完了: ",
-      layerLbl: "レイヤー:", laySite: "🗺️ 敷地", layCivil: "🧱 土木", layProc: "💧 処理", layMe: "⚙️ 機械", layElec: "⚡ 電気",
+      layerLbl: "レイヤー:", laySite: "🗺️ 敷地", layCivil: "🧱 土木", layProc: "💧 処理", layMe: "⚙️ 機械", layElec: "⚡ 電気", layLive: "🚛 車両・作業員",
       btnDossier: "📑 図面一式PDF", btnDxf: "📐 AutoCAD .DXF", btnMasterEst: "💰 総括見積",
       drCut: "🎛️ 断面・深H", drSite: "📐 敷地・層", drExport: "📦 CAD/見積", drLeg: "📖",
       holoBtn: "⚡ ホログラム", voiceBtn: "🎙️ 音声AI", handBtn: "🖐️ 手操作", ttsOn: "🔊 音声", ttsOff: "🔇 消音",
@@ -1037,7 +1037,7 @@
       kpiFlow: "Q / 工艺", kpiVol: "容积 / 占地",
       roofHouseLbl: "风机房 / 控制室",
       pdfSaved: "✅ PDF 已保存: ", pdfErr: "⚠️ PDF 导出失败: ", csvSaved: "✅ 文件已保存: ",
-      layerLbl: "图层:", laySite: "🗺️ 红线", layCivil: "🧱 土建", layProc: "💧 工艺", layMe: "⚙️ 机电", layElec: "⚡ 电气",
+      layerLbl: "图层:", laySite: "🗺️ 红线", layCivil: "🧱 土建", layProc: "💧 工艺", layMe: "⚙️ 机电", layElec: "⚡ 电气", layLive: "🚛 车辆人员",
       btnDossier: "📑 成套图纸PDF", btnDxf: "📐 导出 .DXF", btnMasterEst: "💰 总概算(PDF/CSV)",
       drCut: "🎛️ 剖切与H", drSite: "📐 用地与图层", drExport: "📦 图纸/概算", drLeg: "📖",
       holoBtn: "⚡ 全息模式", voiceBtn: "🎙️ 语音AI", handBtn: "🖐️ 手势控制", ttsOn: "🔊 播报", ttsOff: "🔇 静音",
@@ -1087,7 +1087,7 @@
       kpiFlow: "التدفق / التقنية", kpiVol: "الحجم / المساحة",
       roofHouseLbl: "غرفة النوافخ والتحكم",
       pdfSaved: "✅ تم حفظ PDF: ", pdfErr: "⚠️ خطأ في تصدير PDF: ", csvSaved: "✅ تم حفظ الملف: ",
-      layerLbl: "الطبقات:", laySite: "🗺️ الموقع", layCivil: "🧱 مدني", layProc: "💧 عمليات", layMe: "⚙️ ميكانيك", layElec: "⚡ كهرباء/PLC",
+      layerLbl: "الطبقات:", laySite: "🗺️ الموقع", layCivil: "🧱 مدني", layProc: "💧 عمليات", layMe: "⚙️ ميكانيك", layElec: "⚡ كهرباء/PLC", layLive: "🚛 نشاط حي",
       btnDossier: "📑 حزمة رسومات PDF", btnDxf: "📐 AutoCAD .DXF", btnMasterEst: "💰 جدول الكميات",
       drCut: "🎛️ قطع و H", drSite: "📐 أرض وطبقات", drExport: "📦 CAD/كميات", drLeg: "📖",
       holoBtn: "⚡ هولوغرام", voiceBtn: "🎙️ صوت AI", handBtn: "🖐️ إيماءات", ttsOn: "🔊 صوت", ttsOff: "🔇 صامت",
@@ -1592,7 +1592,7 @@
     var depthWarnShown = false;
     var dimMode = "smart"; // "smart" (Tier 1 Overall + lazy Tier 2 Focused Tank), "overall" (Tier 1 only), "off"
     // Multi-Discipline CAD/BIM Layer Stacking (locked monolith base + toggleable discipline overlays)
-    var layerVis = { site: true, civil: true, process: true, me: true, elec: true };
+    var layerVis = { site: true, civil: true, process: true, me: true, elec: true, live: true };
 
     // JARVIS / Stark Hologram Mode, 2-Way Voice Co-Design & Offline Air-Gesture Control
     var holoMode = false;
@@ -1602,6 +1602,11 @@
       var savedTod = localStorage.getItem("wt_3d_tod");
       if (savedTod === "night" || savedTod === "sunset" || savedTod === "day") timeOfDay = savedTod;
       if (localStorage.getItem("wt_3d_rain") === "1") rainMode = true;
+      var qTod = new URLSearchParams(location.search).get("tod");
+      if (qTod === "day" || qTod === "sunset" || qTod === "night") timeOfDay = qTod;
+      var qRain = new URLSearchParams(location.search).get("rain");
+      if (qRain === "1") rainMode = true;
+      else if (qRain === "0") rainMode = false;
     } catch (_) {}
     var ttsEnabled = true;
     var voiceActive = false;
@@ -1637,6 +1642,9 @@
     var rainLines = null;
     var rainDropMeta = null;
     var rainSplashPts = null;
+    var liveActorsGroup = null;
+    var liveVehicles = [];
+    var liveOperators = [];
 
     var THREE = null;
     var renderer = null;
@@ -1668,6 +1676,7 @@
       if (layerGroups.process) layerGroups.process.visible = Boolean(layerVis.process);
       if (layerGroups.me) layerGroups.me.visible = Boolean(layerVis.me);
       if (layerGroups.elec) layerGroups.elec.visible = Boolean(layerVis.elec);
+      if (liveActorsGroup) liveActorsGroup.visible = Boolean(layerVis.live && !holoMode);
       if (landGroup) landGroup.visible = Boolean(layerVis.site && landEnabled);
       if (overallDimGroup) overallDimGroup.visible = Boolean(dimMode !== "off" && (layerVis.civil || layerVis.site));
       if (focusDimGroup) focusDimGroup.visible = Boolean(dimMode === "smart" && (layerVis.process || layerVis.civil));
@@ -2360,6 +2369,7 @@
             '<button type="button" class="wt-3ds-layer-btn ' + (layerVis.process ? "on" : "") + '" data-layer="process" style="--layer-col:#22d3ee;">' + s.layProc + '</button>' +
             '<button type="button" class="wt-3ds-layer-btn ' + (layerVis.me ? "on" : "") + '" data-layer="me" style="--layer-col:#f97316;">' + s.layMe + '</button>' +
             '<button type="button" class="wt-3ds-layer-btn ' + (layerVis.elec ? "on" : "") + '" data-layer="elec" style="--layer-col:#eab308;">' + s.layElec + '</button>' +
+            '<button type="button" class="wt-3ds-layer-btn ' + (layerVis.live ? "on" : "") + '" data-layer="live" style="--layer-col:#a855f7;">' + (s.layLive || "🚛 Activity") + '</button>' +
           '</div>' +
         '</div>' +
         '<div class="wt-3ds-drawer ' + (activeDrawer === "export" ? "open" : "") + '" data-drawer-panel="export">' +
@@ -4523,6 +4533,378 @@
       }
     }
 
+    /* ── Living Plant Activity: Chemical Tanker, Inspection Pickup & Hard-Hat Operators ── */
+    function buildLivePlantActors() {
+      if (!THREE || !liveActorsGroup || !built) return;
+      disposeGroup(liveActorsGroup);
+      liveVehicles = [];
+      liveOperators = [];
+      if (holoMode) {
+        liveActorsGroup.visible = false;
+        return;
+      }
+      liveActorsGroup.visible = Boolean(layerVis.live);
+
+      var isLitShift = (timeOfDay === "night" || timeOfDay === "sunset");
+      var isNight = (timeOfDay === "night");
+      var D = built.D;
+      var L = built.L;
+      var B = built.B;
+
+      var tireMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.88, metalness: 0.08 });
+      var rimMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.35, metalness: 0.65 });
+      var cabGlassMat = new THREE.MeshStandardMaterial({ color: 0x0f2744, roughness: 0.14, metalness: 0.82 });
+      var headLampMat = new THREE.MeshBasicMaterial({ color: isLitShift ? 0xfffbeb : 0xe2e8f0 });
+      var tailLampMat = new THREE.MeshBasicMaterial({ color: isLitShift ? 0xef4444 : 0x7f1d1d });
+      var beamMat = isLitShift
+        ? new THREE.MeshBasicMaterial({
+            color: 0xfff3c4,
+            transparent: true,
+            opacity: isNight ? 0.14 : 0.075,
+            side: THREE.DoubleSide,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+          })
+        : null;
+
+      function addWheel(parent, wx, wy, wz, rad, width, wheelArr) {
+        var wg = new THREE.Group();
+        var tMesh = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad, width, 12), tireMat);
+        tMesh.rotation.x = Math.PI * 0.5;
+        tMesh.castShadow = true;
+        wg.add(tMesh);
+        var rMesh = new THREE.Mesh(new THREE.CylinderGeometry(rad * 0.52, rad * 0.52, width + 0.02, 8), rimMat);
+        rMesh.rotation.x = Math.PI * 0.5;
+        wg.add(rMesh);
+        wg.position.set(wx, wy, wz);
+        parent.add(wg);
+        wheelArr.push(wg);
+      }
+
+      // 1. Chemical / Sludge Tanker Truck (forward along +X)
+      function makeTankerTruck() {
+        var g = new THREE.Group();
+        var wheels = [];
+        var cabMat = new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.38, metalness: 0.25 });
+        var tankMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.28, metalness: 0.55 });
+        var stripeMat = new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.45 });
+        var frameMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.72, metalness: 0.35 });
+
+        var chassis = new THREE.Mesh(new THREE.BoxGeometry(5.1, 0.24, 1.72), frameMat);
+        chassis.position.set(0, 0.60, 0); chassis.castShadow = true; g.add(chassis);
+        // Forward cab (+X)
+        var cab = new THREE.Mesh(new THREE.BoxGeometry(1.48, 1.56, 1.88), cabMat);
+        cab.position.set(1.86, 1.46, 0); cab.castShadow = true; g.add(cab);
+        var windshield = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.62, 1.66), cabGlassMat);
+        windshield.position.set(2.58, 1.70, 0); g.add(windshield);
+        var sideWin = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.56, 1.92), cabGlassMat);
+        sideWin.position.set(1.94, 1.70, 0); g.add(sideWin);
+        // Cylindrical stainless chemical/sludge tank
+        var tank = new THREE.Mesh(new THREE.CylinderGeometry(0.84, 0.84, 3.35, 16), tankMat);
+        tank.rotation.z = Math.PI * 0.5;
+        tank.position.set(-0.75, 1.56, 0); tank.castShadow = true; g.add(tank);
+        var band = new THREE.Mesh(new THREE.CylinderGeometry(0.86, 0.86, 0.42, 16), stripeMat);
+        band.rotation.z = Math.PI * 0.5;
+        band.position.set(-0.75, 1.56, 0); g.add(band);
+        // Wheels (front + twin rear)
+        [1.72, -1.15, -2.05].forEach(function (wx) {
+          addWheel(g, wx, 0.42, 0.90, 0.42, 0.26, wheels);
+          addWheel(g, wx, 0.42, -0.90, 0.42, 0.26, wheels);
+        });
+        // Headlights (+X) + Taillights (-X) + volumetric beams at Dusk/Night
+        [-0.64, 0.64].forEach(function (lz) {
+          var hl = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.18, 0.26), headLampMat);
+          hl.position.set(2.61, 0.90, lz); g.add(hl);
+          var tl = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.16, 0.24), tailLampMat);
+          tl.position.set(-2.56, 0.78, lz); g.add(tl);
+          if (beamMat) {
+            var cone = new THREE.Mesh(new THREE.ConeGeometry(0.95, 5.2, 12, 1, true), beamMat);
+            cone.rotation.z = Math.PI * 0.5;
+            cone.position.set(5.20, 0.78, lz);
+            g.add(cone);
+          }
+        });
+        return { group: g, wheels: wheels, beacon: null };
+      }
+
+      // 2. Plant Utility Inspection Pickup Truck (forward along +X)
+      function makeUtilityPickup() {
+        var g = new THREE.Group();
+        var wheels = [];
+        var bodyMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.36, metalness: 0.18 });
+        var bedMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.78 });
+        var boxMat = new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.42 });
+
+        var base = new THREE.Mesh(new THREE.BoxGeometry(4.0, 0.62, 1.66), bodyMat);
+        base.position.set(0, 0.68, 0); base.castShadow = true; g.add(base);
+        var cabin = new THREE.Mesh(new THREE.BoxGeometry(1.56, 0.68, 1.54), bodyMat);
+        cabin.position.set(0.32, 1.30, 0); cabin.castShadow = true; g.add(cabin);
+        var glass = new THREE.Mesh(new THREE.BoxGeometry(1.60, 0.46, 1.58), cabGlassMat);
+        glass.position.set(0.32, 1.32, 0); g.add(glass);
+        var bed = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.20, 1.44), bedMat);
+        bed.position.set(-1.18, 0.94, 0); g.add(bed);
+        var tbox = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.38, 1.34), boxMat);
+        tbox.position.set(-0.74, 1.15, 0); g.add(tbox);
+        // Amber rotating safety beacon on cab roof
+        var beaconMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b });
+        var beacon = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 0.18, 10), beaconMat);
+        beacon.position.set(0.32, 1.73, 0);
+        g.add(beacon);
+        [1.22, -1.16].forEach(function (wx) {
+          addWheel(g, wx, 0.34, 0.84, 0.34, 0.22, wheels);
+          addWheel(g, wx, 0.34, -0.84, 0.34, 0.22, wheels);
+        });
+        [-0.56, 0.56].forEach(function (lz) {
+          var hl = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.15, 0.24), headLampMat);
+          hl.position.set(2.01, 0.74, lz); g.add(hl);
+          var tl = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.15, 0.22), tailLampMat);
+          tl.position.set(-2.01, 0.74, lz); g.add(tl);
+          if (beamMat) {
+            var cone = new THREE.Mesh(new THREE.ConeGeometry(0.75, 4.2, 10, 1, true), beamMat);
+            cone.rotation.z = Math.PI * 0.5;
+            cone.position.set(4.10, 0.66, lz);
+            g.add(cone);
+          }
+        });
+        return { group: g, wheels: wheels, beacon: beacon };
+      }
+
+      // 3. Articulated WWTP Engineer / Operator (height ~1.76m, forward along +X)
+      function makePlantEngineer(vestHex, hatHex) {
+        var g = new THREE.Group();
+        var pantMat = new THREE.MeshStandardMaterial({ color: 0x1e3a5f, roughness: 0.85 });
+        var vestMat = new THREE.MeshStandardMaterial({
+          color: vestHex,
+          emissive: isLitShift ? vestHex : 0x000000,
+          emissiveIntensity: isLitShift ? 0.22 : 0,
+          roughness: 0.62
+        });
+        var reflMat = new THREE.MeshBasicMaterial({ color: 0xe2e8f0 });
+        var skinMat = new THREE.MeshStandardMaterial({ color: 0xf1c29b, roughness: 0.72 });
+        var hatMat = new THREE.MeshStandardMaterial({ color: hatHex, roughness: 0.35 });
+
+        var leftLeg = new THREE.Group();
+        leftLeg.position.set(0, 0.76, 0.11);
+        var lLegM = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.76, 0.15), pantMat);
+        lLegM.position.y = -0.38; lLegM.castShadow = true; leftLeg.add(lLegM);
+        g.add(leftLeg);
+
+        var rightLeg = new THREE.Group();
+        rightLeg.position.set(0, 0.76, -0.11);
+        var rLegM = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.76, 0.15), pantMat);
+        rLegM.position.y = -0.38; rLegM.castShadow = true; rightLeg.add(rLegM);
+        g.add(rightLeg);
+
+        var torso = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.60, 0.42), vestMat);
+        torso.position.set(0, 1.06, 0); torso.castShadow = true; g.add(torso);
+        var reflBand = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.08, 0.44), reflMat);
+        reflBand.position.set(0, 0.96, 0); g.add(reflBand);
+
+        var leftArm = new THREE.Group();
+        leftArm.position.set(0, 1.30, 0.27);
+        var lArmM = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.52, 0.12), vestMat);
+        lArmM.position.y = -0.24; leftArm.add(lArmM);
+        g.add(leftArm);
+
+        var rightArm = new THREE.Group();
+        rightArm.position.set(0, 1.30, -0.27);
+        var rArmM = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.52, 0.12), vestMat);
+        rArmM.position.y = -0.24; rightArm.add(rArmM);
+        // Operator inspection clipboard in right hand
+        var clip = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.03, 0.16), new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.6 }));
+        clip.position.set(0.14, -0.44, 0.04); rightArm.add(clip);
+        g.add(rightArm);
+
+        var head = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 8), skinMat);
+        head.position.set(0, 1.50, 0); head.castShadow = true; g.add(head);
+        var hat = new THREE.Mesh(new THREE.SphereGeometry(0.165, 10, 6, 0, Math.PI * 2, 0, Math.PI * 0.55), hatMat);
+        hat.position.set(0, 1.54, 0); g.add(hat);
+        var brim = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.025, 10), hatMat);
+        brim.position.set(0.03, 1.55, 0); g.add(brim);
+
+        return { group: g, leftLeg: leftLeg, rightLeg: rightLeg, leftArm: leftArm, rightArm: rightArm };
+      }
+
+      if (built.isDetached && built.roads && built.roads.length) {
+        // Find main horizontal spine road & optional vertical cross road
+        var hRoads = built.roads.filter(function (r) { return r.w >= r.h && r.w >= 12; }).sort(function (a, b) { return b.w - a.w; });
+        var vRoads = built.roads.filter(function (r) { return r.h > r.w && r.h >= 10; }).sort(function (a, b) { return b.h - a.h; });
+        var mainRd = hRoads[0] || built.roads[0];
+        var roadY = -D + 0.11;
+
+        // Vehicle 1: Chemical / Sludge Tanker looping cleanly along dual lanes of the main spine avenue
+        var xMin = mainRd.cx - mainRd.w * 0.42;
+        var xMax = mainRd.cx + mainRd.w * 0.42;
+        var laneOff = Math.min(1.05, Math.max(0.65, mainRd.h * 0.24));
+        var tanker = makeTankerTruck();
+        liveActorsGroup.add(tanker.group);
+        liveVehicles.push({
+          actor: tanker,
+          axis: "x",
+          y: roadY,
+          a0: xMin,
+          a1: xMax,
+          laneA: mainRd.cz + laneOff,
+          laneB: mainRd.cz - laneOff,
+          speed: 3.1,
+          phase: 0.14,
+          pauseAt: 0.48
+        });
+
+        // Vehicle 2: Utility Inspection Pickup patrolling either vertical access road or opposite phase of spine road
+        var pickup = makeUtilityPickup();
+        liveActorsGroup.add(pickup.group);
+        if (vRoads.length && vRoads[0].h >= 13) {
+          var vRd = vRoads[0];
+          var zMin = vRd.cz - vRd.h * 0.38;
+          var zMax = vRd.cz + vRd.h * 0.38;
+          var vLane = Math.min(0.95, Math.max(0.55, vRd.w * 0.22));
+          liveVehicles.push({
+            actor: pickup,
+            axis: "z",
+            y: roadY,
+            a0: zMin,
+            a1: zMax,
+            laneA: vRd.cx + vLane,
+            laneB: vRd.cx - vLane,
+            speed: 2.7,
+            phase: 0.32,
+            pauseAt: 0.65
+          });
+        } else {
+          liveVehicles.push({
+            actor: pickup,
+            axis: "x",
+            y: roadY,
+            a0: xMin,
+            a1: xMax,
+            laneA: mainRd.cz + laneOff,
+            laneB: mainRd.cz - laneOff,
+            speed: 3.4,
+            phase: 0.66,
+            pauseAt: 0.25
+          });
+        }
+
+        // 3 Plant Engineers walking along concrete sidewalks beside the main avenue & utility bays
+        var walkZNorth = mainRd.cz - mainRd.h * 0.5 - 0.52;
+        var walkZSouth = mainRd.cz + mainRd.h * 0.5 + 0.52;
+        var opSpecs = [
+          { vest: 0xf97316, hat: 0xfacc15, axis: "x", y: -D + 0.08, a0: mainRd.cx - mainRd.w * 0.36, a1: mainRd.cx - mainRd.w * 0.04, fixed: walkZSouth, speed: 1.15, phase: 0.12 },
+          { vest: 0x84cc16, hat: 0xf8fafc, axis: "x", y: -D + 0.08, a0: mainRd.cx + mainRd.w * 0.02, a1: mainRd.cx + mainRd.w * 0.34, fixed: walkZNorth, speed: 1.05, phase: 0.58 },
+          { vest: 0xf97316, hat: 0xfacc15, axis: "x", y: -D + 0.08, a0: mainRd.cx - mainRd.w * 0.18, a1: mainRd.cx + mainRd.w * 0.18, fixed: walkZSouth + 0.18, speed: 0.92, phase: 0.82 }
+        ];
+        opSpecs.forEach(function (os) {
+          if (Math.abs(os.a1 - os.a0) < 3.0) return;
+          var eng = makePlantEngineer(os.vest, os.hat);
+          liveActorsGroup.add(eng.group);
+          liveOperators.push({ actor: eng, axis: os.axis, y: os.y, a0: os.a0, a1: os.a1, fixed: os.fixed, speed: os.speed, phase: os.phase });
+        });
+      } else {
+        // Monolithic Concrete Block: 2 Operators inspecting coping walkways + 1 Utility Service Pickup patrolling front approach
+        var eng1 = makePlantEngineer(0xf97316, 0xfacc15);
+        liveActorsGroup.add(eng1.group);
+        liveOperators.push({ actor: eng1, axis: "x", y: 0.04, a0: -L * 0.42, a1: L * 0.42, fixed: B * 0.5 - 0.34, speed: 0.95, phase: 0.22 });
+
+        var eng2 = makePlantEngineer(0x84cc16, 0xf8fafc);
+        liveActorsGroup.add(eng2.group);
+        liveOperators.push({ actor: eng2, axis: "z", y: 0.04, a0: -B * 0.40, a1: B * 0.40, fixed: -L * 0.5 + 0.34, speed: 0.88, phase: 0.64 });
+
+        var svcPickup = makeUtilityPickup();
+        liveActorsGroup.add(svcPickup.group);
+        liveVehicles.push({
+          actor: svcPickup,
+          axis: "x",
+          y: -D + 0.02,
+          a0: -L * 0.55,
+          a1: L * 0.55,
+          laneA: B * 0.5 + 3.0,
+          laneB: B * 0.5 + 3.0,
+          speed: 2.6,
+          phase: 0.18,
+          pauseAt: 0.50
+        });
+      }
+      updateLivePlantActors(0.016, performance.now());
+    }
+
+    function updateLivePlantActors(dt, now) {
+      if (!liveActorsGroup || !liveActorsGroup.visible || holoMode) return;
+      var tSec = now * 0.001;
+
+      for (var vi = 0; vi < liveVehicles.length; vi++) {
+        var v = liveVehicles[vi];
+        var dist = Math.max(4, Math.abs(v.a1 - v.a0));
+        var halfCycle = dist / Math.max(0.8, v.speed) + 2.4;
+        var fullCycle = halfCycle * 2;
+        var u = ((tSec + v.phase * fullCycle) % fullCycle) / fullCycle; // 0..1
+        var goingFwd = u < 0.5;
+        var legU = goingFwd ? (u * 2) : ((u - 0.5) * 2); // 0..1 along current leg
+
+        // Smooth brief stop around pauseAt (simulating chemical/sludge bay check!)
+        var moving = true;
+        var p = legU;
+        var pauseW = 0.14;
+        if (legU > v.pauseAt && legU < v.pauseAt + pauseW) {
+          p = v.pauseAt;
+          moving = false;
+        } else if (legU >= v.pauseAt + pauseW) {
+          p = v.pauseAt + (legU - v.pauseAt - pauseW) * ((1 - v.pauseAt) / Math.max(0.05, 1 - v.pauseAt - pauseW));
+        }
+        // Smooth ease-in-out near turnaround endpoints
+        var eased = p < 0.08 ? (p * p / 0.08) : (p > 0.92 ? (1 - (1 - p) * (1 - p) / 0.08) : p);
+        var posAlong = goingFwd ? (v.a0 + (v.a1 - v.a0) * eased) : (v.a1 - (v.a1 - v.a0) * eased);
+        var laneCoord = goingFwd ? v.laneA : v.laneB;
+
+        if (v.axis === "x") {
+          v.actor.group.position.set(posAlong, v.y, laneCoord);
+          v.actor.group.rotation.y = goingFwd ? 0 : Math.PI;
+        } else {
+          v.actor.group.position.set(laneCoord, v.y, posAlong);
+          v.actor.group.rotation.y = goingFwd ? (-Math.PI * 0.5) : (Math.PI * 0.5);
+        }
+        if (moving && v.actor.wheels) {
+          for (var wi = 0; wi < v.actor.wheels.length; wi++) {
+            v.actor.wheels[wi].rotation.z -= dt * v.speed * 2.2;
+          }
+        }
+        if (v.actor.beacon && v.actor.beacon.material) {
+          var blink = Math.sin(tSec * 9.5 + vi * 2.1) > 0;
+          v.actor.beacon.material.color.setHex(blink ? 0xfef08a : 0xd97706);
+        }
+      }
+
+      for (var oi = 0; oi < liveOperators.length; oi++) {
+        var op = liveOperators[oi];
+        var dOp = Math.max(2, Math.abs(op.a1 - op.a0));
+        var cyc = (dOp / Math.max(0.5, op.speed)) * 2 + 4.0;
+        var uo = ((tSec + op.phase * cyc) % cyc) / cyc;
+        var fwd = uo < 0.5;
+        var lu = fwd ? (uo * 2) : ((uo - 0.5) * 2);
+        var walking = true;
+        var po = lu;
+        if (lu > 0.44 && lu < 0.58) {
+          po = 0.44;
+          walking = false;
+        } else if (lu >= 0.58) {
+          po = 0.44 + (lu - 0.58) * (0.56 / 0.42);
+        }
+        var coord = fwd ? (op.a0 + (op.a1 - op.a0) * po) : (op.a1 - (op.a1 - op.a0) * po);
+        if (op.axis === "x") {
+          op.actor.group.position.set(coord, op.y, op.fixed);
+          op.actor.group.rotation.y = fwd ? 0 : Math.PI;
+        } else {
+          op.actor.group.position.set(op.fixed, op.y, coord);
+          op.actor.group.rotation.y = fwd ? (-Math.PI * 0.5) : (Math.PI * 0.5);
+        }
+        var stride = walking ? Math.sin(tSec * 6.8 + oi * 1.7) * 0.48 : 0;
+        op.actor.leftLeg.rotation.z = stride;
+        op.actor.rightLeg.rotation.z = -stride;
+        op.actor.leftArm.rotation.z = -stride * 0.72;
+        op.actor.rightArm.rotation.z = walking ? (stride * 0.35 + 0.35) : 0.65; // holds clipboard up while inspecting!
+      }
+    }
+
     /* ── Architectural Day / Sunset / Night Lighting, Sky Dome, Yard Floodlights & 3D Rainstorm ── */
     function buildRainFx(span) {
       if (rainFxGroup) disposeGroup(rainFxGroup);
@@ -4683,10 +5065,13 @@
       if (!THREE || !scene || !built) return;
       if (nightFxGroup) disposeGroup(nightFxGroup);
       if (rainFxGroup) disposeGroup(rainFxGroup);
+      if (liveActorsGroup) { disposeGroup(liveActorsGroup); liveActorsGroup.visible = false; }
       nightGlowSprites = [];
       rainLines = null;
       rainDropMeta = null;
       rainSplashPts = null;
+      liveVehicles = [];
+      liveOperators = [];
       var isNight = (timeOfDay === "night" && !holoMode);
       var isSunset = (timeOfDay === "sunset" && !holoMode);
       if (container) container.classList.toggle("wt-3d-night-active", isNight || isSunset);
@@ -4744,6 +5129,7 @@
             rimLight.intensity = 0.55;
           }
         }
+        buildLivePlantActors();
         return;
       }
 
@@ -4801,6 +5187,7 @@
           addYardLightsToNightGroup(span, true);
         }
         buildRainFx(span);
+        buildLivePlantActors();
         return;
       }
 
@@ -4878,6 +5265,7 @@
       // 2. Functional Yard Streetlights, Floodlight Masts, Gate Lamps & Biogas Flare
       addYardLightsToNightGroup(span, false);
       buildRainFx(span);
+      buildLivePlantActors();
     }
 
     function syncTimeAndWeatherButtons() {
@@ -4958,10 +5346,13 @@
       }
       if (nightFxGroup) disposeGroup(nightFxGroup);
       if (rainFxGroup) disposeGroup(rainFxGroup);
+      if (liveActorsGroup) { disposeGroup(liveActorsGroup); liveActorsGroup.visible = false; }
       nightGlowSprites = [];
       rainLines = null;
       rainDropMeta = null;
       rainSplashPts = null;
+      liveVehicles = [];
+      liveOperators = [];
       if (container) container.classList.remove("wt-3d-night-active");
 
       scene.background = new THREE.Color(0x020814);
@@ -6461,6 +6852,7 @@
         holoFxGroup = new THREE.Group();
         nightFxGroup = new THREE.Group();
         rainFxGroup = new THREE.Group();
+        liveActorsGroup = new THREE.Group();
         scene.add(rootGroup);
         scene.add(landGroup);
         scene.add(overallDimGroup);
@@ -6468,6 +6860,7 @@
         scene.add(holoFxGroup);
         scene.add(nightFxGroup);
         scene.add(rainFxGroup);
+        scene.add(liveActorsGroup);
 
         selectBox = new THREE.LineSegments(
           new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 1, 1)),
@@ -6718,6 +7111,7 @@
               scene.background = new THREE.Color(0xffffff);
               if (selectBox) selectBox.visible = false;
               if (focusDimGroup) focusDimGroup.visible = false;
+              if (liveActorsGroup) liveActorsGroup.visible = false;
 
               var span = Math.hypot(built.L, built.B);
               var D = built.D;
@@ -6933,6 +7327,7 @@
                 rainSplashPts.material.opacity = 0.36 + Math.abs(Math.sin(now * 0.012)) * 0.24;
               }
             }
+            updateLivePlantActors(dt, now);
             if (holoMode) {
               if (holoRingOuter) holoRingOuter.rotation.y += dt * 0.14;
               if (holoRingInner) holoRingInner.rotation.y -= dt * 0.22;
@@ -7067,6 +7462,7 @@
         disposeGroup(holoFxGroup);
         disposeGroup(nightFxGroup);
         disposeGroup(rainFxGroup);
+        disposeGroup(liveActorsGroup);
         if (controls) controls.dispose();
         if (renderer) renderer.dispose();
         if (studioBar) studioBar.classList.remove("active");
