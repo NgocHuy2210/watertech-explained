@@ -41,7 +41,7 @@
   }
 
   const ASSETS_BASE = resolveAssetsBase();
-  const WORKER_URL = ASSETS_BASE + "tinyasr_web_worker.js?v=2";
+  const WORKER_URL = ASSETS_BASE + "tinyasr_web_worker.js?v=3";
   const WASM_URL = ASSETS_BASE + "wasm/tinyasr.wasm?v=1";
 
   let worker = null;

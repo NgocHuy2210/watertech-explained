@@ -31,7 +31,7 @@ const PACKS = {
 };
 
 const HOTWORDS = {
-  vi: "SVI MLSS MLVSS BOD5 COD UASB MBBR MBR DAF SBR Aerotank Anoxic QCVN TCVN SRT HRT RAS WAS Lamella SiO2 Nocardia Microthrix AOP Fenton",
+  vi: "SVI MLSS MLVSS BOD5 COD UASB MBBR MBR DAF SBR Aerotank Anoxic QCVN TCVN SRT HRT RAS WAS Lamella SiO2 Nocardia Microthrix AOP Fenton NaOH PAC H2SO4 Javen Polymer",
   en: "SVI MLSS MLVSS BOD5 COD UASB MBBR MBR DAF SBR Aerotank Anoxic Clarifier SRT HRT RAS WAS Lamella SiO2 Nocardia Microthrix NPDES WEF EPA TSS",
   es: "SVI MLSS MLVSS BOD5 COD UASB MBBR MBR DAF SBR Aerotank Anoxic Clarifier SRT HRT RAS WAS Lamella SiO2 Nocardia Microthrix CONAGUA TSS",
   ja: "SVI MLSS BOD5 COD UASB MBBR MBR DAF SBR SRT HRT RAS WAS pH DO TSS SiO2 JSWA",
@@ -45,7 +45,15 @@ const L = "(?<![\\p{L}\\p{N}])";
 const R = "(?![\\p{L}\\p{N}])";
 
 const VI_POST_RULES = [
-  [new RegExp(L + "(?:a\\s*rô|aro|ai\\s*rô|e\\s*rô)\\s*(?:tăng|tanh|tắc|tăng\\s*k)" + R, "giu"), "Aerotank"],
+  [new RegExp(L + "(?:(?:a\\s*rô|aro|ai\\s*rô|e\\s*rô|ê\\s*rô|a\\s*ê\\s*rô)\\s*(?:tăng|tanh|tắc|ten|tăng\\s*k)|eroten|erotank|arotank|aeroten)" + R, "giu"), "Aerotank"],
+  [new RegExp("(châm|pha|bơm|thêm|dùng|cấp|điều\\s+chỉnh|nâng|tăng|giảm|liều|hóa\\s+chất|kiềm|xút|pH)([ \\p{L}\\p{N}]{0,20}?)" + L + "(?:na\\s*ô\\s*hát|n\\s*a\\s*ô\\s*hát|nờ\\s*a\\s*ô\\s*hát|lo\\s+hát|na\\s+hát|no\\s+hát)" + R, "giu"), "$1$2NaOH"],
+  [new RegExp("(tuần\\s+hoàn|bể\\s+chứa|bể\\s+nén|bể\\s+lắng|ép|xả|nổi|lắng|trương\\s+nở|vi\\s+sinh|hoạt\\s+tính|tuổi|tách|hồi\\s+lưu|lượng|nồng\\s+độ)\\s+buồn" + R, "giu"), "$1 bùn"],
+  [new RegExp(L + "buồn\\s+(hoạt\\s+tính|vi\\s+sinh|nổi|già|non|trương\\s+nở|lắng|dư|tuần\\s+hoàn|kỵ\\s+khí)" + R, "giu"), "bùn $1"],
+  [new RegExp(L + "(bể|ngăn|vùng)\\s+lắn" + R, "giu"), "$1 lắng"],
+  [new RegExp("(châm|pha|keo\\s+tụ|tạo\\s+bông|liều|bơm|thêm|hóa\\s+chất|phèn)([ \\p{L}\\p{N}]{0,16}?)" + L + "(?:p\\s*a\\s*c|pê\\s*a\\s*xê)" + R, "giu"), "$1$2PAC"],
+  [new RegExp(L + "(?:hát\\s*hai\\s*ét\\s*ô\\s*bốn|h\\s*2\\s*s\\s*o\\s*4)" + R, "giu"), "H2SO4"],
+  [new RegExp(L + "(?:gia\\s*ven|da\\s*ven|ja\\s*ven)" + R, "giu"), "Javen"],
+  [new RegExp(L + "(?:pê\\s*hát|pê\\s*hắc)" + R, "giu"), "pH"],
   [new RegExp(L + "(oxy\\s+hòa\\s+tan|nồng\\s+độ\\s+oxy(?:\\s+hòa\\s+tan)?|đo|chỉ\\s+số|giảm|tăng)\\s+do" + R, "giu"), "$1 DO"],
   [new RegExp(L + "do\\s+(giảm|tăng|đạt|dưới|trên|thấp|cao|<|>|=|\\d)", "giu"), "DO $1"],
   [new RegExp(L + "(?:m\\s*p\\s*p\\s*r|m\\s*b\\s*b\\s*r|em\\s*bi\\s*bi\\s*a)" + R, "giu"), "MBBR"],

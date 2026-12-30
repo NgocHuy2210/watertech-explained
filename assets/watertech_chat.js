@@ -1733,7 +1733,9 @@
       genderSwitchedMale: "🎙️ Voice switched to Male.",
       hfOff: "Hands-Free 2-Way Voice Mode (auto-listen & speak)",
       hfOn: "Stop Hands-Free 2-Way Voice Mode",
-      hfListening: "🎙️ Hands-Free listening... (auto-sends on pause)",
+      hfListening: "🎙️ Listening... (pauses 2.5–3s for thinking · tap to send now)",
+      hfWaiting: (sec) => `🎙️ Still thinking? Sending in ${sec}s... (speak to continue · tap to send)`,
+      hfContinue: (tail) => `🎙️ Heard "...${tail}" — keep going (tap bar to send now)`,
       hfThinking: "🧠 Thinking...",
       hfSynthesizing: "✨ Generating Neural Voice...",
       hfSpeaking: "🔊 Neural Voice speaking — tap bar to interrupt",
@@ -1744,7 +1746,7 @@
       ttsFallbackNote: "ℹ️ Voice server temporarily busy — switched to device browser voice.",
       speakBtn: "🔊 Listen",
       stopSpeakBtn: "⏹ Stop",
-      recStatus: (sec) => `🎙️ Listening... 0:${String(sec).padStart(2, "0")} / 0:25 (tap mic to send)`,
+      recStatus: (sec) => `🎙️ Listening... 0:${String(sec).padStart(2, "0")} / 0:45 (tap mic to send)`,
       transcribing: "⏳ Transcribing speech...",
       transcribingOffline: "⚡ Transcribing 100% offline (TinyASR WASM)...",
       noMic: "Microphone unavailable or blocked by browser permission.",
@@ -1763,7 +1765,9 @@
       genderSwitchedMale: "🎙️ Đã chuyển sang giọng đọc Nam.",
       hfOff: "Đàm thoại 2 chiều rảnh tay ngoài công trường (tự nghe & tự đọc)",
       hfOn: "Tắt đàm thoại 2 chiều rảnh tay",
-      hfListening: "🎙️ Đang nghe rảnh tay... (ngừng nói 1.5s sẽ tự gửi)",
+      hfListening: "🎙️ Đang nghe... (ngừng 2.5–3s sẽ tự gửi · chạm để gửi ngay)",
+      hfWaiting: (sec) => `🎙️ Đang chờ bạn nói tiếp... tự gửi sau ${sec}s (chạm để gửi ngay)`,
+      hfContinue: (tail) => `🎙️ Nghe được «...${tail}» — mời nói tiếp ý (chạm gửi ngay)`,
       hfThinking: "🧠 AI đang phân tích...",
       hfSynthesizing: "✨ Đang tạo giọng tiếng Việt tự nhiên...",
       hfSpeaking: "🔊 Đang đọc bằng giọng AI — chạm thanh này để ngắt & hỏi tiếp",
@@ -1774,7 +1778,7 @@
       ttsFallbackNote: "ℹ️ Máy chủ giọng đọc tạm bận — đang dùng giọng trình duyệt trên máy.",
       speakBtn: "🔊 Nghe",
       stopSpeakBtn: "⏹ Dừng",
-      recStatus: (sec) => `🎙️ Đang nghe... 0:${String(sec).padStart(2, "0")} / 0:25 (bấm mic để gửi)`,
+      recStatus: (sec) => `🎙️ Đang nghe... 0:${String(sec).padStart(2, "0")} / 0:45 (bấm mic để gửi)`,
       transcribing: "⏳ Đang nhận diện giọng nói...",
       transcribingOffline: "⚡ Đang nhận diện Offline 100% (TinyASR WASM)...",
       noMic: "Không mở được micro (kiểm tra quyền mic trên trình duyệt).",
@@ -1793,7 +1797,9 @@
       genderSwitchedMale: "🎙️ Voz cambiada a Masculina.",
       hfOff: "Modo voz manos libres bidireccional",
       hfOn: "Detener modo manos libres",
-      hfListening: "🎙️ Escuchando manos libres... (envía al pausar)",
+      hfListening: "🎙️ Escuchando... (pausa 2.5–3s para pensar · toca para enviar)",
+      hfWaiting: (sec) => `🎙️ ¿Sigues pensando? Enviando en ${sec}s... (habla o toca para enviar)`,
+      hfContinue: (tail) => `🎙️ Escuché "...${tail}" — continúa tu idea (toca para enviar)`,
       hfThinking: "🧠 Pensando...",
       hfSynthesizing: "✨ Generando voz Neural...",
       hfSpeaking: "🔊 Hablando (Voz IA) — toca para interrumpir",
@@ -1804,7 +1810,7 @@
       ttsFallbackNote: "ℹ️ Servidor de voz ocupado — usando voz del navegador.",
       speakBtn: "🔊 Escuchar",
       stopSpeakBtn: "⏹ Parar",
-      recStatus: (sec) => `🎙️ Escuchando... 0:${String(sec).padStart(2, "0")} / 0:25`,
+      recStatus: (sec) => `🎙️ Escuchando... 0:${String(sec).padStart(2, "0")} / 0:45`,
       transcribing: "⏳ Transcribiendo voz...",
       transcribingOffline: "⚡ Transcribiendo 100% sin conexión (TinyASR)...",
       noMic: "Micrófono no disponible o sin permiso.",
@@ -1823,7 +1829,9 @@
       genderSwitchedMale: "🎙️ 男性ボイスに切り替えました。",
       hfOff: "ハンズフリー双方向音声モード（自動聞き取り＆読み上げ）",
       hfOn: "ハンズフリー音声モードを停止",
-      hfListening: "🎙️ ハンズフリー待機中...（話し終えると自動送信）",
+      hfListening: "🎙️ 聞き取り中...（2.5〜3秒の無音で送信・タップで即送信）",
+      hfWaiting: (sec) => `🎙️ 続きを待機中... あと${sec}秒で送信（タップで即送信）`,
+      hfContinue: (tail) => `🎙️ 「…${tail}」に続けてどうぞ（タップで即送信）`,
       hfThinking: "🧠 回答を生成中...",
       hfSynthesizing: "✨ ニューラル音声を生成中...",
       hfSpeaking: "🔊 音声再生中 — タップして割り込み質問",
@@ -1834,7 +1842,7 @@
       ttsFallbackNote: "ℹ️ 音声サーバー混雑中 — 端末のブラウザ音声に切り替えました。",
       speakBtn: "🔊 聞く",
       stopSpeakBtn: "⏹ 停止",
-      recStatus: (sec) => `🎙️ 録音中... 0:${String(sec).padStart(2, "0")} / 0:25`,
+      recStatus: (sec) => `🎙️ 録音中... 0:${String(sec).padStart(2, "0")} / 0:45`,
       transcribing: "⏳ 音声を文字起こし中...",
       transcribingOffline: "⚡ オフライン音声認識中 (TinyASR WASM)...",
       noMic: "マイクにアクセスできません（ブラウザの許可を確認してください）。",
@@ -1853,7 +1861,9 @@
       genderSwitchedMale: "🎙️ 已切换为男声播报。",
       hfOff: "免提双向语音对话模式（自动收音与播报）",
       hfOn: "停止免提双向语音模式",
-      hfListening: "🎙️ 免提收音中...（停顿 1.5 秒自动发送）",
+      hfListening: "🎙️ 免提收音中...（停顿 2.5–3 秒发送 · 点击立即发送）",
+      hfWaiting: (sec) => `🎙️ 等待继续说话... ${sec} 秒后发送（点击立即发送）`,
+      hfContinue: (tail) => `🎙️ 已听到「…${tail}」— 请继续说（点击立即发送）`,
       hfThinking: "🧠 AI 思考中...",
       hfSynthesizing: "✨ 正在合成自然语音...",
       hfSpeaking: "🔊 AI 语音播报中 — 点击打断并继续提问",
@@ -1864,7 +1874,7 @@
       ttsFallbackNote: "ℹ️ 语音服务暂时繁忙 — 已切换浏览器语音。",
       speakBtn: "🔊 收听",
       stopSpeakBtn: "⏹ 停止",
-      recStatus: (sec) => `🎙️ 正在录音... 0:${String(sec).padStart(2, "0")} / 0:25`,
+      recStatus: (sec) => `🎙️ 正在录音... 0:${String(sec).padStart(2, "0")} / 0:45`,
       transcribing: "⏳ 正在识别语音...",
       transcribingOffline: "⚡ 正在 100% 离线识别 (TinyASR WASM)...",
       noMic: "无法访问麦克风，请检查浏览器权限。",
@@ -1883,7 +1893,9 @@
       genderSwitchedMale: "🎙️ تم التبديل إلى الصوت الرجالي.",
       hfOff: "وضع المحادثة الصوتية الحرة (استماع ورد تلقائي)",
       hfOn: "إيقاف وضع المحادثة الصوتية الحرة",
-      hfListening: "🎙️ جارٍ الاستماع... (توقف 1.5 ثانية للإرسال)",
+      hfListening: "🎙️ جارٍ الاستماع... (توقف 2.5–3 ثوانٍ للإرسال · اضغط للإرسال فوراً)",
+      hfWaiting: (sec) => `🎙️ بانتظار إكمال حديثك... الإرسال خلال ${sec}ث (اضغط للإرسال)`,
+      hfContinue: (tail) => `🎙️ تم التقاط «...${tail}» — أكمل حديثك (اضغط للإرسال)`,
       hfThinking: "🧠 المعلم الذكي يفكر...",
       hfSynthesizing: "✨ جارٍ توليد الصوت العصبي...",
       hfSpeaking: "🔊 جارٍ القراءة الصوتية — اضغط للمقاطعة وطرح سؤال جديد",
@@ -1894,7 +1906,7 @@
       ttsFallbackNote: "ℹ️ خادم الصوت مشغول مؤقتاً — تم التحويل لصوت المتصفح.",
       speakBtn: "🔊 استمع",
       stopSpeakBtn: "⏹ إيقاف",
-      recStatus: (sec) => `🎙️ جارٍ التسجيل... 0:${String(sec).padStart(2, "0")} / 0:25`,
+      recStatus: (sec) => `🎙️ جارٍ التسجيل... 0:${String(sec).padStart(2, "0")} / 0:45`,
       transcribing: "⏳ جارٍ تحويل الصوت إلى نص...",
       transcribingOffline: "⚡ جارٍ التحويل محلياً بدون إنترنت (TinyASR)...",
       noMic: "تعذر الوصول إلى الميكروفون — يرجى التحقق من صلاحيات المتصفح.",
@@ -3384,7 +3396,7 @@
 
   /* ── Distilled 6-Language Neural Semantic Router Loader (1.06 MB INT8, < 1 ms, Zero Hallucination) ── */
   const ROUTER_JS_URL = `${ASSETS_PREFIX}kb_semantic_router.js?v=7`;
-  const WEB_STT_JS_URL = `${ASSETS_PREFIX}tinyasr_web_stt.js?v=2`;
+  const WEB_STT_JS_URL = `${ASSETS_PREFIX}tinyasr_web_stt.js?v=3`;
   const WEB_VISION_JS_URL = `${ASSETS_PREFIX}vision_web_offline.js?v=2`;
   let webSttScriptPromise = null;
   let webVisionScriptPromise = null;
@@ -5025,6 +5037,9 @@
     let standardNoticeShownDate = localStorage.getItem("wt_tts_std_notice_day") || "";
     let handsFreeMode = false;
     let handsFreeFreeTurns = 0;
+    let pendingVoiceDraft = "";
+    let hfContinueCount = 0;
+    let hfManualSendNow = false;
     let isRecording = false;
     let isTranscribing = false;
     let isSpeaking = false;
@@ -5557,8 +5572,45 @@
       if (resumeBg && !handsFreeMode) resumeBgAudio();
     }
 
+    function looksIncompleteUtterance(text, lang) {
+      const raw = String(text || "").trim();
+      if (!raw) return false;
+      if (/[?？]$/.test(raw)) return false;
+      const cleaned = raw.replace(/[.,;:!…]+$/g, "").trim();
+      if (!cleaned) return false;
+      const lc = String(lang || "en").toLowerCase().slice(0, 2);
+      if (lc === "vi") {
+        if (/(?:không|chưa|nhỉ|nhé|nha|vậy|sao|thế nào|bao nhiêu|ở đâu|là gì|được không|phải không|không nhỉ|đúng không)$/i.test(cleaned)) {
+          return false;
+        }
+        return /(?:^|\s)(?:vào cái việc|trong cái việc|về cái việc|cái việc|ví dụ như|ví dụ|nhưng mà|tại vì|bởi vì|cho nên|nếu mà|khi mà|để mà|hoặc là|hay là|tức là|nghĩa là|với lại|thì là|là cái|của cái|về cái|vào cái|như là|cho tôi hỏi|cho mình hỏi|à|ờ|ừm|và|nhưng|hoặc|thì|nếu|khi|tại|bởi|vì|nên|để|của|với|trong|vào|bằng|cho|từ|đến|sang|mà|là)$/i.test(cleaned);
+      }
+      if (lc === "en") {
+        return /(?:^|\s)(?:and|but|or|so|because|if|when|that|which|about|into|for|with|from|to|the|a|an|like|um|uh)$/i.test(cleaned);
+      }
+      if (lc === "es") {
+        return /(?:^|\s)(?:y|pero|porque|si|para|que|con|en|de|del|la|el|los|las|como|este)$/i.test(cleaned);
+      }
+      if (lc === "ja") {
+        return /(?:けど|けれど|ので|から|って|のに|て|で|が|を|に|は|の|と)$/.test(cleaned);
+      }
+      if (lc === "zh") {
+        return /(?:但是|因为|所以|如果|就是|关于|那个|然后|而且|或者|以及|这个|在|的|把|给|对|跟)$/.test(cleaned);
+      }
+      if (lc === "ar") {
+        return /(?:^|\s)(?:و|لكن|لأن|إذا|في|على|عن|من|إلى|مع|أو|أن|الذي|التي)$/.test(cleaned);
+      }
+      return false;
+    }
+
     function stopHandsFreeMode(notice = "", noticeMode = "") {
       handsFreeMode = false;
+      hfContinueCount = 0;
+      hfManualSendNow = false;
+      if (pendingVoiceDraft) {
+        input.value = pendingVoiceDraft.slice(0, 400);
+        pendingVoiceDraft = "";
+      }
       if (hfLoopTimer) {
         clearTimeout(hfLoopTimer);
         hfLoopTimer = null;
@@ -5933,8 +5985,12 @@
         unlockAudioElement();
         if (isSpeaking || activeTtsAbort) {
           stopSpeaking(false);
+          pendingVoiceDraft = "";
+          hfContinueCount = 0;
+          hfManualSendNow = false;
           startRecordingInternal(true);
         } else if (isRecording && activeRecorder) {
+          hfManualSendNow = true;
           isRecording = false;
           stopVadMonitor();
           syncVoiceButtons();
@@ -6066,6 +6122,47 @@
         return msgs[packMeta.lang] || msgs.en;
       }
 
+      function deliverRecognizedText(rawTranscript) {
+        const piece = String(rawTranscript || "").trim();
+        const combined = (pendingVoiceDraft ? `${pendingVoiceDraft} ${piece}` : piece).replace(/\s+/g, " ").trim();
+        if (combined.length < 1) {
+          pendingVoiceDraft = "";
+          hfContinueCount = 0;
+          hfManualSendNow = false;
+          if (handsFreeMode) stopHandsFreeMode(vt.hfIdlePause, "");
+          else {
+            showVoiceBar(vt.emptyVoice, "err", 4000);
+            resumeBgAudio();
+          }
+          return true;
+        }
+        // If user paused mid-thought on a trailing connector in Hands-Free mode, hold draft & listen 1 more beat
+        if (handsFreeMode && !hfManualSendNow && hfContinueCount < 1 && piece.length >= 2 && looksIncompleteUtterance(combined, langCode)) {
+          pendingVoiceDraft = combined;
+          hfContinueCount += 1;
+          input.value = pendingVoiceDraft.slice(0, 400);
+          showVoiceBar("");
+          const words = pendingVoiceDraft.split(/\s+/);
+          const tail = words.slice(-4).join(" ").slice(-28);
+          if (hfText) hfText.textContent = vt.hfContinue ? vt.hfContinue(tail) : vt.hfListening;
+          setTimeout(() => {
+            if (handsFreeMode && !isRecording && !isSending && !isTranscribing && drawer.classList.contains("open")) {
+              startRecordingInternal(true, true);
+            }
+          }, 220);
+          return true;
+        }
+        pendingVoiceDraft = "";
+        hfContinueCount = 0;
+        hfManualSendNow = false;
+        showVoiceBar("");
+        if (handsFreeMode) updateHandsFreeBar("thinking");
+        input.value = combined.slice(0, 400);
+        input.focus();
+        form.dispatchEvent(new Event("submit", { cancelable: true }));
+        return true;
+      }
+
       async function runOfflineStt() {
         // 1. Native Android APK bridge (sherpa-onnx) — preserved intact
         if (nativeVoice && typeof nativeVoice.status === "function" && typeof nativeVoice.sttTranscribe === "function") {
@@ -6086,21 +6183,7 @@
           if (!tr || !tr.ok) {
             throw new Error("STT offline: " + ((tr && tr.error) || "không nhận dạng được"));
           }
-          const transcriptLocal = String(tr.text || "").trim();
-          if (transcriptLocal.length < 1) {
-            if (handsFreeMode) stopHandsFreeMode(vt.hfIdlePause, "");
-            else {
-              showVoiceBar(vt.emptyVoice, "err", 4000);
-              resumeBgAudio();
-            }
-            return true;
-          }
-          showVoiceBar("");
-          if (handsFreeMode) updateHandsFreeBar("thinking");
-          input.value = transcriptLocal.slice(0, 400);
-          input.focus();
-          form.dispatchEvent(new Event("submit", { cancelable: true }));
-          return true;
+          return deliverRecognizedText(tr.text || "");
         }
 
         // 2. Desktop Web / Mobile Web / iPhone PWA — 100% Offline TinyASR WASM (CacheStorage)
@@ -6128,21 +6211,7 @@
         if (!trWeb || !trWeb.ok) {
           throw new Error("TinyASR offline: " + ((trWeb && trWeb.error) || "transcription failed"));
         }
-        const transcriptWeb = String(trWeb.text || "").trim();
-        if (transcriptWeb.length < 1) {
-          if (handsFreeMode) stopHandsFreeMode(vt.hfIdlePause, "");
-          else {
-            showVoiceBar(vt.emptyVoice, "err", 4000);
-            resumeBgAudio();
-          }
-          return true;
-        }
-        showVoiceBar("");
-        if (handsFreeMode) updateHandsFreeBar("thinking");
-        input.value = transcriptWeb.slice(0, 400);
-        input.focus();
-        form.dispatchEvent(new Event("submit", { cancelable: true }));
-        return true;
+        return deliverRecognizedText(trWeb.text || "");
       }
 
       try {
@@ -6221,7 +6290,7 @@
           return;
         }
         const transcript = String(data.text || "").trim();
-        if (transcript.length < 2) {
+        if (transcript.length < 2 && !pendingVoiceDraft) {
           if (handsFreeMode) stopHandsFreeMode(vt.hfIdlePause, "");
           else {
             showVoiceBar(vt.emptyVoice, "err", 4000);
@@ -6229,11 +6298,7 @@
           }
           return;
         }
-        showVoiceBar("");
-        if (handsFreeMode) updateHandsFreeBar("thinking");
-        input.value = transcript.slice(0, 400);
-        input.focus();
-        form.dispatchEvent(new Event("submit", { cancelable: true }));
+        deliverRecognizedText(transcript);
       } catch (err) {
         const detail = voiceErrText(err, uiLang);
         if (handsFreeMode) stopHandsFreeMode(`${vt.sttErr}: ${detail}`, "err");
@@ -6247,11 +6312,16 @@
       }
     }
 
-    async function startRecordingInternal(useVad = false) {
+    async function startRecordingInternal(useVad = false, isContinuation = false) {
       const uiLang = detectStaticLang();
       const vt = getVoiceText(uiLang);
 
       if (isSending || isTranscribing || isRecording || !DEFAULT_ENDPOINT) return;
+      if (!isContinuation) {
+        pendingVoiceDraft = "";
+        hfContinueCount = 0;
+      }
+      hfManualSendNow = false;
       stopSpeaking(false);
       pauseBgAudio();
 
@@ -6309,12 +6379,21 @@
       let vadSpeechStreak = 0;
       let vadNoiseFloor = 0.012;
       let vadNoiseSamples = 0;
+      let vadFirstSpeechTs = 0;
       let vadLastSpeechTs = Date.now();
+      let vadPauseCount = 0;
+      let vadInPause = false;
+      let vadLastCountdownSec = -1;
       let vadTimedOutSilent = false;
       const startTime = Date.now();
+      const listeningBannerText =
+        isContinuation && pendingVoiceDraft && vt.hfContinue
+          ? vt.hfContinue(pendingVoiceDraft.split(/\s+/).slice(-4).join(" ").slice(-28))
+          : vt.hfListening;
       syncVoiceButtons();
       if (useVad && handsFreeMode) {
         updateHandsFreeBar("listening");
+        if (hfText) hfText.textContent = listeningBannerText;
         showVoiceBar("");
       } else {
         showVoiceBar(vt.recStatus(0), "rec");
@@ -6375,6 +6454,7 @@
                   vadSpeechStreak += 1;
                   if (vadSpeechStreak >= 3) {
                     vadSpeechDetected = true;
+                    vadFirstSpeechTs = now;
                     vadLastSpeechTs = now;
                   }
                 } else {
@@ -6384,15 +6464,39 @@
                   }
                 }
               } else if (rms > holdThresh) {
+                if (vadInPause) {
+                  vadPauseCount += 1;
+                  vadInPause = false;
+                }
+                if (vadLastCountdownSec !== -1) {
+                  vadLastCountdownSec = -1;
+                  if (hfText) hfText.textContent = listeningBannerText;
+                }
                 vadLastSpeechTs = now;
+              } else {
+                const silentFor = now - vadLastSpeechTs;
+                if (silentFor >= 450) vadInPause = true;
+                const speechSpan = vadFirstSpeechTs ? (vadLastSpeechTs - vadFirstSpeechTs) : 0;
+                const silenceTargetMs = isContinuation
+                  ? 2200
+                  : ((speechSpan < 3500 || vadPauseCount >= 2) ? 2950 : 2400);
+                if (silentFor >= 850 && silentFor < silenceTargetMs && vt.hfWaiting) {
+                  const remSec = Math.max(1, Math.ceil((silenceTargetMs - silentFor) / 1000));
+                  if (remSec !== vadLastCountdownSec) {
+                    vadLastCountdownSec = remSec;
+                    if (hfText) hfText.textContent = vt.hfWaiting(remSec);
+                  }
+                }
+                if (elapsed >= 1100 && silentFor >= silenceTargetMs) {
+                  isRecording = false;
+                  stopVadMonitor();
+                  syncVoiceButtons();
+                  try { activeRecorder.stop(); } catch (_) {}
+                }
               }
 
-              if (vadSpeechDetected && elapsed >= 1100 && now - vadLastSpeechTs >= 1550) {
-                isRecording = false;
-                stopVadMonitor();
-                syncVoiceButtons();
-                try { activeRecorder.stop(); } catch (_) {}
-              } else if (!vadSpeechDetected && elapsed >= 8500) {
+              const idleLimitMs = isContinuation ? 5500 : 10000;
+              if (!vadSpeechDetected && elapsed >= idleLimitMs) {
                 vadTimedOutSilent = true;
                 isRecording = false;
                 stopVadMonitor();
@@ -6407,9 +6511,9 @@
       recTimerId = setInterval(() => {
         recSeconds = Math.floor((Date.now() - startTime) / 1000);
         if (!useVad || !handsFreeMode) {
-          showVoiceBar(vt.recStatus(Math.min(25, recSeconds)), "rec");
+          showVoiceBar(vt.recStatus(Math.min(45, recSeconds)), "rec");
         }
-        if (recSeconds >= 25 && isRecording && activeRecorder) {
+        if (recSeconds >= 45 && isRecording && activeRecorder) {
           isRecording = false;
           stopVadMonitor();
           syncVoiceButtons();
@@ -6433,6 +6537,18 @@
         syncVoiceButtons();
 
         if (vadTimedOutSilent) {
+          if (pendingVoiceDraft) {
+            const draftSubmit = pendingVoiceDraft;
+            pendingVoiceDraft = "";
+            hfContinueCount = 0;
+            hfManualSendNow = false;
+            showVoiceBar("");
+            if (handsFreeMode) updateHandsFreeBar("thinking");
+            input.value = draftSubmit.slice(0, 400);
+            input.focus();
+            form.dispatchEvent(new Event("submit", { cancelable: true }));
+            return;
+          }
           stopHandsFreeMode(vt.hfIdlePause, "");
           return;
         }
@@ -6440,6 +6556,18 @@
         const rawBlob = (!isNetworkUsable() && pcmWav) ? pcmWav : (mediaBlob.size >= 400 ? mediaBlob : (pcmWav || mediaBlob));
         const rawMime = rawBlob === pcmWav ? "audio/wav" : mimeUsed;
         if (dur < 450 || rawBlob.size < 400) {
+          if (pendingVoiceDraft) {
+            const draftSubmit = pendingVoiceDraft;
+            pendingVoiceDraft = "";
+            hfContinueCount = 0;
+            hfManualSendNow = false;
+            showVoiceBar("");
+            if (handsFreeMode) updateHandsFreeBar("thinking");
+            input.value = draftSubmit.slice(0, 400);
+            input.focus();
+            form.dispatchEvent(new Event("submit", { cancelable: true }));
+            return;
+          }
           if (handsFreeMode) stopHandsFreeMode(vt.hfIdlePause, "");
           else {
             showVoiceBar(vt.emptyVoice, "err", 3500);
