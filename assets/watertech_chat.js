@@ -6013,14 +6013,24 @@
       }
 
       try {
-        activeStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        activeStream = await navigator.mediaDevices.getUserMedia({
+          audio: {
+            echoCancellation: true,
+            noiseSuppression: true,
+            autoGainControl: true,
+          },
+        });
       } catch (_) {
-        if (handsFreeMode) stopHandsFreeMode(vt.noMic, "err");
-        else {
-          showVoiceBar(vt.noMic, "err", 4500);
-          resumeBgAudio();
+        try {
+          activeStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        } catch (_2) {
+          if (handsFreeMode) stopHandsFreeMode(vt.noMic, "err");
+          else {
+            showVoiceBar(vt.noMic, "err", 4500);
+            resumeBgAudio();
+          }
+          return;
         }
-        return;
       }
 
       const chosenMime = pickRecorderMime();
@@ -6044,6 +6054,9 @@
       recSeconds = 0;
       isRecording = true;
       let vadSpeechDetected = false;
+      let vadSpeechStreak = 0;
+      let vadNoiseFloor = 0.012;
+      let vadNoiseSamples = 0;
       let vadLastSpeechTs = Date.now();
       let vadTimedOutSilent = false;
       const startTime = Date.now();
@@ -6063,7 +6076,22 @@
             const srcNode = vadAudioCtx.createMediaStreamSource(activeStream);
             const analyser = vadAudioCtx.createAnalyser();
             analyser.fftSize = 1024;
-            srcNode.connect(analyser);
+            // Band-pass human voice (300–3400 Hz) before VAD RMS to reject low aircraft rumble & Roots blower hum
+            if (typeof vadAudioCtx.createBiquadFilter === "function") {
+              const hp = vadAudioCtx.createBiquadFilter();
+              hp.type = "highpass";
+              hp.frequency.value = 300;
+              hp.Q.value = 0.7;
+              const lp = vadAudioCtx.createBiquadFilter();
+              lp.type = "lowpass";
+              lp.frequency.value = 3400;
+              lp.Q.value = 0.7;
+              srcNode.connect(hp);
+              hp.connect(lp);
+              lp.connect(analyser);
+            } else {
+              srcNode.connect(analyser);
+            }
             const buf = new Float32Array(analyser.fftSize);
             vadTimerId = setInterval(() => {
               if (!isRecording || !activeRecorder) return;
@@ -6071,19 +6099,42 @@
               let sumSq = 0;
               for (let i = 0; i < buf.length; i++) sumSq += buf[i] * buf[i];
               const rms = Math.sqrt(sumSq / buf.length);
-              const amp = Math.min(1, rms * 14);
+              const now = Date.now();
+              const elapsed = now - startTime;
+
+              // Calibrate ambient noise floor during first ~340ms (4 frames) & track slow background rumble
+              if (vadNoiseSamples < 4) {
+                vadNoiseFloor = vadNoiseSamples === 0 ? rms : (vadNoiseFloor * 0.65 + rms * 0.35);
+                vadNoiseSamples += 1;
+              }
+              const speechThresh = Math.max(0.022, Math.min(0.11, vadNoiseFloor * 2.45 + 0.008));
+              const holdThresh = speechThresh * 0.76;
+
+              const amp = Math.min(1, Math.max(0, (rms - vadNoiseFloor * 0.75) * 16));
               setMeterBars([
                 3 + amp * 10 * (0.7 + Math.random() * 0.3),
                 3 + amp * 11,
                 3 + amp * 11 * (0.8 + Math.random() * 0.2),
                 3 + amp * 9,
               ]);
-              const now = Date.now();
-              if (rms > 0.022) {
-                vadSpeechDetected = true;
+
+              if (!vadSpeechDetected) {
+                if (vadNoiseSamples >= 4 && rms > speechThresh) {
+                  vadSpeechStreak += 1;
+                  if (vadSpeechStreak >= 3) {
+                    vadSpeechDetected = true;
+                    vadLastSpeechTs = now;
+                  }
+                } else {
+                  vadSpeechStreak = 0;
+                  if (vadNoiseSamples >= 4) {
+                    vadNoiseFloor = vadNoiseFloor * 0.93 + rms * 0.07;
+                  }
+                }
+              } else if (rms > holdThresh) {
                 vadLastSpeechTs = now;
               }
-              const elapsed = now - startTime;
+
               if (vadSpeechDetected && elapsed >= 1100 && now - vadLastSpeechTs >= 1550) {
                 isRecording = false;
                 stopVadMonitor();
