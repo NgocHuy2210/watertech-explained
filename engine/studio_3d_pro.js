@@ -546,6 +546,17 @@
       color: #ffffff;
       box-shadow: 0 0 14px rgba(34, 211, 238, 0.55);
     }
+    .wt-3ds-btn.tod-btn {
+      border-color: rgba(245, 158, 11, 0.55);
+      color: #b45309;
+    }
+    html[data-wt-mode="dark"] .wt-3ds-btn.tod-btn { color: #fcd34d; }
+    .wt-3ds-btn.tod-btn.night-on {
+      background: linear-gradient(135deg, #1e1b4b, #312e81);
+      border-color: #fbbf24;
+      color: #fef3c7;
+      box-shadow: 0 0 12px rgba(99, 102, 241, 0.50);
+    }
     .wt-3ds-btn.mic-live {
       background: linear-gradient(135deg, #ef4444, #f97316);
       border-color: #fca5a5;
@@ -733,6 +744,20 @@
     }
     .wt-3d-holo-active #wt-3d-tap-hud .wt-3d-hud-tag.civil { color: #fbbf24; }
     .wt-3d-holo-active #wt-3d-tap-hud .wt-3d-hud-tag.proc { color: #22d3ee; }
+    .wt-3d-night-active #wt-3d-tap-hud {
+      background: rgba(7, 14, 30, 0.90);
+      border-color: rgba(251, 191, 36, 0.45);
+      color: #f1f5f9;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.58);
+    }
+    .wt-3d-night-active #wt-3d-tap-hud strong { color: #fde68a; }
+    .wt-3d-night-active #wt-3d-tap-hud .wt-3ds-btn {
+      background: rgba(30, 41, 59, 0.78);
+      border-color: rgba(148, 163, 184, 0.45);
+      color: #f8fafc;
+    }
+    .wt-3d-night-active #wt-3d-tap-hud .wt-3d-hud-tag.civil { color: #fbbf24; }
+    .wt-3d-night-active #wt-3d-tap-hud .wt-3d-hud-tag.proc { color: #38bdf8; }
     @media (max-width: 1080px) {
       .wt-3ds-drawer { padding-right: 44px; }
     }
@@ -799,6 +824,9 @@
       btnDossier: "📑 Lô bản vẽ PDF", btnDxf: "📐 Xuất .DXF", btnMasterEst: "💰 Dự toán (PDF/CSV)",
       drCut: "🎛️ Cắt & Sâu H", drSite: "📐 Đất & Layer", drExport: "📦 Xuất CAD/BOQ", drLeg: "📖",
       holoBtn: "⚡ Hologram", voiceBtn: "🎙️ Nói AI", handBtn: "🖐️ Cử chỉ tay", ttsOn: "🔊 Đọc", ttsOff: "🔇 Tắt tiếng",
+      dayBtn: "☀️ Ngày", nightBtn: "🌙 Đêm", todTip: "Chuyển ánh sáng 3D Ban ngày / Ban đêm (đèn sân trạm & nhà điều hành)",
+      todDayToast: "☀️ Chế độ Ban ngày — Ánh sáng mặt trời thực tế",
+      todNightToast: "🌙 Chế độ Ban đêm — Bật đèn sân trạm, nhà điều hành & bầu trời sao",
       panBtn: "✋ Pan", panHelp: "Bàn tay di chuyển (AutoCAD PAN) — Kéo chuột trái/1 ngón, hoặc giữ con lăn chuột giữa / Space / chuột phải; nháy đúp con lăn để về toàn cảnh",
       panToastOn: "✋ Đã bật Bàn tay (PAN) — Kéo để di chuyển mặt bằng (nhấn Esc hoặc bấm lại để xoay 3D)",
       panToastOff: "🔄 Đã về chế độ xoay 3D (vẫn giữ con lăn chuột giữa / Space / chuột phải để Pan nhanh)",
@@ -841,6 +869,9 @@
       btnDossier: "📑 Drawing Set PDF", btnDxf: "📐 AutoCAD .DXF", btnMasterEst: "💰 Master Estimate",
       drCut: "🎛️ Slice & H", drSite: "📐 Site & Layers", drExport: "📦 CAD / BOQ", drLeg: "📖",
       holoBtn: "⚡ Hologram", voiceBtn: "🎙️ Voice AI", handBtn: "🖐️ Air Gesture", ttsOn: "🔊 Voice", ttsOff: "🔇 Muted",
+      dayBtn: "☀️ Day", nightBtn: "🌙 Night", todTip: "Toggle 3D Day / Night lighting (yard floodlights & control room glow)",
+      todDayToast: "☀️ Day Mode — Natural outdoor sunlight",
+      todNightToast: "🌙 Night Mode — Yard LED floodlights, lit control room & starry sky",
       panBtn: "✋ Pan", panHelp: "AutoCAD Hand PAN — Left-drag / 1-finger drag, or hold Middle Mouse / Space / Right-drag anytime; double-click wheel for Zoom Extents",
       panToastOn: "✋ Hand PAN active — Drag to pan view (press Esc or click again to orbit)",
       panToastOff: "🔄 Back to 3D Orbit (Middle-click, Space+drag, or Right-drag still pans anytime)",
@@ -883,6 +914,9 @@
       btnDossier: "📑 Planos PDF", btnDxf: "📐 AutoCAD .DXF", btnMasterEst: "💰 Presupuesto",
       drCut: "🎛️ Corte y H", drSite: "📐 Lote y Capas", drExport: "📦 CAD / BOQ", drLeg: "📖",
       holoBtn: "⚡ Holograma", voiceBtn: "🎙️ Voz IA", handBtn: "🖐️ Gestos", ttsOn: "🔊 Voz", ttsOff: "🔇 Silencio",
+      dayBtn: "☀️ Día", nightBtn: "🌙 Noche", todTip: "Alternar iluminación 3D Día / Noche (alumbrado y sala de control)",
+      todDayToast: "☀️ Modo Día — Luz solar natural",
+      todNightToast: "🌙 Modo Noche — Alumbrado LED, salas iluminadas y cielo estrellado",
       panBtn: "✋ Pan", panHelp: "Mano PAN estilo AutoCAD — Arrastra con clic izq., rueda central, Espacio o clic derecho",
       panToastOn: "✋ Modo Mano (PAN) activo — Arrastra para mover la vista",
       panToastOff: "🔄 Modo Órbita 3D (rueda central / Espacio sigue moviendo)",
@@ -925,6 +959,9 @@
       btnDossier: "📑 図面一式PDF", btnDxf: "📐 AutoCAD .DXF", btnMasterEst: "💰 総括見積",
       drCut: "🎛️ 断面・深H", drSite: "📐 敷地・層", drExport: "📦 CAD/見積", drLeg: "📖",
       holoBtn: "⚡ ホログラム", voiceBtn: "🎙️ 音声AI", handBtn: "🖐️ 手操作", ttsOn: "🔊 音声", ttsOff: "🔇 消音",
+      dayBtn: "☀️ 昼景", nightBtn: "🌙 夜景", todTip: "3D昼夜ライティング切替（場内LED照明・管理棟点灯）",
+      todDayToast: "☀️ 昼間モード — 自然太陽光",
+      todNightToast: "🌙 夜間モード — 場内LED照明・管理棟点灯・星空",
       panBtn: "✋ パン", panHelp: "AutoCAD式ハンドパン — 左ドラッグ・中ボタン・Spaceキー・右ドラッグで移動",
       panToastOn: "✋ パン移動モード有効（ドラッグで視点移動・Escで解除）",
       panToastOff: "🔄 3D回転モードに復帰（中ボタン・Spaceでいつでもパン可能）",
@@ -967,6 +1004,9 @@
       btnDossier: "📑 成套图纸PDF", btnDxf: "📐 导出 .DXF", btnMasterEst: "💰 总概算(PDF/CSV)",
       drCut: "🎛️ 剖切与H", drSite: "📐 用地与图层", drExport: "📦 图纸/概算", drLeg: "📖",
       holoBtn: "⚡ 全息模式", voiceBtn: "🎙️ 语音AI", handBtn: "🖐️ 手势控制", ttsOn: "🔊 播报", ttsOff: "🔇 静音",
+      dayBtn: "☀️ 日景", nightBtn: "🌙 夜景", todTip: "切换 3D 日间 / 夜间照明（厂区路灯与控制室灯光）",
+      todDayToast: "☀️ 日间模式 — 自然室外阳光",
+      todNightToast: "🌙 夜间模式 — 厂区LED照明、值班室灯光与星空",
       panBtn: "✋ 平移", panHelp: "AutoCAD 手掌平移 (PAN) — 左键/单指拖动，或随时按住鼠标中键 / 空格键 / 右键平移；双击中键全图缩放",
       panToastOn: "✋ 手掌平移 (PAN) 已开启 — 拖动移动视图（按 Esc 退出）",
       panToastOff: "🔄 已切回 3D 旋转（中键 / 空格 / 右键仍可随时平移）",
@@ -1009,6 +1049,9 @@
       btnDossier: "📑 حزمة رسومات PDF", btnDxf: "📐 AutoCAD .DXF", btnMasterEst: "💰 جدول الكميات",
       drCut: "🎛️ قطع و H", drSite: "📐 أرض وطبقات", drExport: "📦 CAD/كميات", drLeg: "📖",
       holoBtn: "⚡ هولوغرام", voiceBtn: "🎙️ صوت AI", handBtn: "🖐️ إيماءات", ttsOn: "🔊 صوت", ttsOff: "🔇 صامت",
+      dayBtn: "☀️ نهاري", nightBtn: "🌙 ليلي", todTip: "تبديل إضاءة 3D نهاري / ليلي (إنارة الساحة وغرفة التحكم)",
+      todDayToast: "☀️ الوضع النهاري — ضوء شمس طبيعي",
+      todNightToast: "🌙 الوضع الليلي — إنارة الساحة، غرف التحكم وسماء مرصعة بالنجوم",
       panBtn: "✋ تحريك", panHelp: "أداة اليد PAN مثل AutoCAD — اسحب بالزر الأيسر أو عجلة الفأرة أو مفتاح المسافة",
       panToastOn: "✋ تم تفعيل وضع التحريك اليدوي (PAN)",
       panToastOff: "🔄 العودة لوضع التدوير ثلاثي الأبعاد",
@@ -1430,6 +1473,24 @@
     return _outdoorTexCache[key];
   }
 
+  var _radialGlowTex = null;
+  function getRadialGlowTexture(THREE) {
+    if (_radialGlowTex) return _radialGlowTex;
+    var c = document.createElement("canvas");
+    c.width = 64; c.height = 64;
+    var g = c.getContext("2d");
+    var grd = g.createRadialGradient(32, 32, 1, 32, 32, 32);
+    grd.addColorStop(0, "rgba(255,255,255,1)");
+    grd.addColorStop(0.28, "rgba(255,244,214,0.72)");
+    grd.addColorStop(0.62, "rgba(255,215,130,0.22)");
+    grd.addColorStop(1, "rgba(255,200,100,0)");
+    g.fillStyle = grd;
+    g.fillRect(0, 0, 64, 64);
+    _radialGlowTex = new THREE.CanvasTexture(c);
+    _radialGlowTex.userData = { shared: true };
+    return _radialGlowTex;
+  }
+
   function mountNativeStudio3D(container, initialBp, opts, origMount) {
     injectStudioCss();
 
@@ -1455,6 +1516,11 @@
 
     // JARVIS / Stark Hologram Mode, 2-Way Voice Co-Design & Offline Air-Gesture Control
     var holoMode = false;
+    var timeOfDay = "day";
+    try {
+      var savedTod = localStorage.getItem("wt_3d_tod");
+      if (savedTod === "night" || savedTod === "day") timeOfDay = savedTod;
+    } catch (_) {}
     var ttsEnabled = true;
     var voiceActive = false;
     var speechRec = null;
@@ -1483,6 +1549,8 @@
     var holoMotes = null;
     var holoRingOuter = null;
     var holoRingInner = null;
+    var nightFxGroup = null;
+    var nightGlowSprites = [];
 
     var THREE = null;
     var renderer = null;
@@ -1491,6 +1559,7 @@
     var controls = null;
     var sunLight = null;
     var hemiLight = null;
+    var rimLight = null;
     var rootGroup = null;
     var layerGroups = { civil: null, process: null, me: null, elec: null };
     var landGroup = null;
@@ -2132,6 +2201,7 @@
           '<button type="button" class="wt-3ds-btn ' + (activeCamPreset === "side" ? "active" : "") + '" data-cam="side">' + s.camSide + '</button>' +
           '<button type="button" class="wt-3ds-btn ' + (activeCamPreset === "walk" ? "active" : "") + '" data-cam="walk">' + s.camWalk + '</button>' +
           '<button type="button" class="wt-3ds-btn ' + (panMode ? "active" : "") + '" id="wt3dsPanBtn" title="' + (s.panHelp || "AutoCAD Hand PAN") + '">' + (s.panBtn || "✋ Pan") + '</button>' +
+          '<button type="button" class="wt-3ds-btn tod-btn ' + (timeOfDay === "night" ? "night-on" : "") + '" id="wt3dsDayNightBtn" title="' + (s.todTip || "Day / Night") + '">' + (timeOfDay === "night" ? (s.nightBtn || "🌙 Night") : (s.dayBtn || "☀️ Day")) + '</button>' +
           '<span class="wt-3ds-sep" aria-hidden="true"></span>' +
           '<button type="button" class="wt-3ds-btn holo-btn ' + (holoMode ? "active" : "") + '" id="wt3dsHoloBtn">' + (s.holoBtn || "⚡ Hologram") + '</button>' +
           '<button type="button" class="wt-3ds-btn drawer-tog ' + (activeDrawer === "holo" ? "open" : "") + '" data-drawer="holo" id="wt3dsVoiceDrBtn" aria-expanded="' + (activeDrawer === "holo" ? "true" : "false") + '">' + (s.voiceBtn || "🎙️ Nói AI") + '</button>' +
@@ -2234,6 +2304,13 @@
       if (panBtn) {
         panBtn.addEventListener("click", function () {
           setPanMode(!panMode, true);
+        });
+      }
+
+      var todBtn = studioBar.querySelector("#wt3dsDayNightBtn");
+      if (todBtn) {
+        todBtn.addEventListener("click", function () {
+          setTimeOfDay(timeOfDay === "night" ? "day" : "night", true);
         });
       }
 
@@ -2575,7 +2652,7 @@
       var B = built.B;
       var D = built.D;
       var baseY = -D; // Anchored directly on exact outer RC wall bottom corner!
-      var effLight = isLight && !holoMode;
+      var effLight = isLight && !holoMode && timeOfDay !== "night";
       var lineCol = effLight ? 0x0284c7 : 0x38bdf8;
 
       // 1. Overall Concrete Block Length L (front edge +Z)
@@ -2617,14 +2694,14 @@
           new THREE.Vector3(-landL * 0.5, baseY, outerZ),
           new THREE.Vector3(landL * 0.5, baseY, outerZ),
           new THREE.Vector3(0, 0, 1), 2.75,
-          s.siteLbl + " " + landL.toFixed(0) + "m", sStyle, sCol, isLight
+          s.siteLbl + " " + landL.toFixed(0) + "m", sStyle, sCol, effLight
         );
         addCadDimLine(
           THREE, overallDimGroup,
           new THREE.Vector3(outerX, baseY, -landB * 0.5),
           new THREE.Vector3(outerX, baseY, landB * 0.5),
           new THREE.Vector3(1, 0, 0), 2.75,
-          s.siteLbl + " " + landB.toFixed(0) + "m", sStyle, sCol, isLight
+          s.siteLbl + " " + landB.toFixed(0) + "m", sStyle, sCol, effLight
         );
       }
     }
@@ -2695,7 +2772,7 @@
       syncHoloHudVisibility();
 
       // Lazy-build Tier 2 CAD dims ONLY when focus target, dims, theme, or language changed!
-      var effLight = isLight && !holoMode;
+      var effLight = isLight && !holoMode && timeOfDay !== "night";
       var nextKey = meta.id + "|" + meta.tw.toFixed(2) + "|" + meta.th.toFixed(2) + "|" + meta.D.toFixed(2) + "|" + (effLight ? "L" : "D") + "|" + getLang();
       if (nextKey === activeFocusKey) return;
       activeFocusKey = nextKey;
@@ -2720,7 +2797,7 @@
 
       // Compact inner-clear label centered on the top water surface
       var innerTag = ({ vi: "lọt lòng", en: "clear", es: "útil", ja: "内寸", zh: "净" })[getLang()] || "clear";
-      var innerSp = makeDimSprite(THREE, innerTag + " " + innerL.toFixed(1) + "×" + innerB.toFixed(1) + "m", "water", isLight);
+      var innerSp = makeDimSprite(THREE, innerTag + " " + innerL.toFixed(1) + "×" + innerB.toFixed(1) + "m", "water", effLight);
       innerSp.position.set(cx, meta.waterBottomY + meta.waterH + 0.14, cz);
       focusDimGroup.add(innerSp);
 
@@ -2730,7 +2807,7 @@
         new THREE.Vector3(cx - hw, topY, cz + hh),
         new THREE.Vector3(cx + hw, topY, cz + hh),
         new THREE.Vector3(0, 0, 1), 0.52,
-        "l " + s.outerShort + " " + meta.tw.toFixed(1) + "m", "detail", detailCol, isLight
+        "l " + s.outerShort + " " + meta.tw.toFixed(1) + "m", "detail", detailCol, effLight
       );
 
       // 2. Civil Outer Width b (pb) anchored strictly to outer wall faces
@@ -2739,7 +2816,7 @@
         new THREE.Vector3(cx + hw, topY, cz - hh),
         new THREE.Vector3(cx + hw, topY, cz + hh),
         new THREE.Vector3(1, 0, 0), 0.52,
-        "b " + s.outerShort + " " + meta.th.toFixed(1) + "m", "detail", detailCol, isLight
+        "b " + s.outerShort + " " + meta.th.toFixed(1) + "m", "detail", detailCol, effLight
       );
 
       // 3. Process Effective Water Depth Hw (vertical along front-left corner)
@@ -2749,7 +2826,7 @@
         new THREE.Vector3(cx - hw, meta.waterBottomY, cz + hh),
         new THREE.Vector3(cx - hw, waterTopY, cz + hh),
         new THREE.Vector3(-0.7, 0, 0.7), 0.62,
-        "Hw " + meta.waterH.toFixed(1) + "m", "water", waterCol, isLight
+        "Hw " + meta.waterH.toFixed(1) + "m", "water", waterCol, effLight
       );
 
       // 4. Process Freeboard FB (vertical above water surface on front-right corner)
@@ -2758,7 +2835,7 @@
         new THREE.Vector3(cx + hw, waterTopY, cz + hh),
         new THREE.Vector3(cx + hw, 0, cz + hh),
         new THREE.Vector3(0.7, 0, 0.7), 0.48,
-        "FB " + meta.freeboard.toFixed(2) + "m", "water", waterCol, isLight
+        "FB " + meta.freeboard.toFixed(2) + "m", "water", waterCol, effLight
       );
     }
 
@@ -2943,24 +3020,33 @@
       syncDepthLabel();
 
       var planes = [clipPlaneX, clipPlaneY];
+      var isNight = (timeOfDay === "night" && !holoMode);
+      var sLight = !isNight && isLight;
+      var nightLampList = [];
+      var nightFlareList = [];
 
       // Ground architectural grid (always visible reference floor)
-      var tex = getOutdoorTextures(THREE, isLight);
+      var tex = getOutdoorTextures(THREE, sLight);
       var gridSpan = Math.ceil(Math.max(L, B, landL, landB) * 1.9);
       var grid = new THREE.GridHelper(
         gridSpan,
         Math.max(16, Math.round(gridSpan / 2)),
-        isLight ? 0x94a3b8 : 0x1e4060,
-        isLight ? 0xe2e8f0 : 0x0e2236
+        sLight ? 0x94a3b8 : (isNight ? 0x1e3a5f : 0x1e4060),
+        sLight ? 0xe2e8f0 : (isNight ? 0x0b1729 : 0x0e2236)
       );
       grid.position.y = -D - 0.52;
       rootGroup.add(grid);
 
-      // Fit directional sunlight & soft shadow frustum tightly to active campus span!
+      // Fit directional sunlight/moonlight & soft shadow frustum tightly to active campus span!
       var shadowSpan = Math.max(16, Math.hypot(L, B));
       if (sunLight) {
-        sunLight.intensity = isLight ? 1.72 : 1.32;
-        sunLight.position.set(shadowSpan * 0.62, shadowSpan * 0.92, shadowSpan * 0.52);
+        sunLight.intensity = isNight ? 0.62 : (sLight ? 1.72 : 1.32);
+        sunLight.color.setHex(isNight ? 0x9cc4ff : 0xfff6e5);
+        sunLight.position.set(
+          isNight ? (-shadowSpan * 0.55) : (shadowSpan * 0.62),
+          shadowSpan * (isNight ? 0.85 : 0.92),
+          isNight ? (-shadowSpan * 0.48) : (shadowSpan * 0.52)
+        );
         var scLim = shadowSpan * 0.72;
         sunLight.shadow.camera.left = -scLim;
         sunLight.shadow.camera.right = scLim;
@@ -2971,21 +3057,21 @@
         sunLight.shadow.camera.updateProjectionMatrix();
       }
       if (hemiLight) {
-        hemiLight.color.setHex(isLight ? 0xeef6ff : 0xcbd5e1);
-        hemiLight.groundColor.setHex(isLight ? 0x64748b : 0x0f172a);
-        hemiLight.intensity = isLight ? 1.05 : 0.78;
+        hemiLight.color.setHex(isNight ? 0x223b6e : (sLight ? 0xeef6ff : 0xcbd5e1));
+        hemiLight.groundColor.setHex(isNight ? 0x060b16 : (sLight ? 0x64748b : 0x0f172a));
+        hemiLight.intensity = isNight ? 0.48 : (sLight ? 1.05 : 0.78);
       }
 
       // ── LAYER 02: CIVIL / STRUCTURAL (Photorealistic Poured-Concrete Outdoor WWTP Campus & Tanks) ──
       var slabMat = new THREE.MeshStandardMaterial({
-        color: isLight ? 0xb4bbc2 : 0x64707d,
+        color: sLight ? 0xb4bbc2 : (isNight ? 0x4b5563 : 0x64707d),
         map: tex.concrete,
         roughness: 0.90,
         metalness: 0.04,
         clippingPlanes: planes
       });
       var galvRailMat = new THREE.MeshStandardMaterial({
-        color: isLight ? 0xdbe2ea : 0xcbd5e1,
+        color: sLight ? 0xdbe2ea : 0xcbd5e1,
         roughness: 0.34,
         metalness: 0.68,
         clippingPlanes: planes
@@ -2997,7 +3083,7 @@
         clippingPlanes: planes
       });
       var curbMat = new THREE.MeshStandardMaterial({
-        color: isLight ? 0xdbe0e5 : 0x94a3b8,
+        color: sLight ? 0xdbe0e5 : (isNight ? 0x6b7280 : 0x94a3b8),
         roughness: 0.88,
         metalness: 0.03,
         clippingPlanes: planes
@@ -3139,7 +3225,7 @@
 
         // 2) Precast Concrete Panel Boundary Fence Wall + Pilaster Columns every 4.5m + Steel Sliding Gate + Guardhouse
         var fenceMat = new THREE.MeshStandardMaterial({
-          color: isLight ? 0xe2e6ea : 0x7a8591,
+          color: sLight ? 0xe2e6ea : 0x7a8591,
           map: tex.concrete,
           roughness: 0.88,
           transparent: xray,
@@ -3182,14 +3268,15 @@
         }
         flushInstanced(civilGroup, colGeo, curbMat, instFenceCols, !xray, false);
         // Heavy Concrete Gate Piers + Sliding Steel Industrial Gate + Compact Guardhouse (NH-BV)
-        var gatePierMat = new THREE.MeshStandardMaterial({ color: isLight ? 0xe2e8f0 : 0x94a3b8, roughness: 0.72, clippingPlanes: planes });
+        var gatePierMat = new THREE.MeshStandardMaterial({ color: sLight ? 0xe2e8f0 : 0x94a3b8, roughness: 0.72, clippingPlanes: planes });
         [gateCenterX - gateW * 0.5, gateCenterX + gateW * 0.5].forEach(function (pxGate) {
           var pil = new THREE.Mesh(new THREE.BoxGeometry(0.55, 2.8, 0.55), gatePierMat);
           pil.position.set(pxGate, -D + 1.4, B * 0.5 - 0.15);
           pil.castShadow = true; civilGroup.add(pil);
-          var capLamp = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.22, 0.30), new THREE.MeshBasicMaterial({ color: 0xfef08a, clippingPlanes: planes }));
+          var capLamp = new THREE.Mesh(new THREE.BoxGeometry(0.30, 0.22, 0.30), new THREE.MeshBasicMaterial({ color: isNight ? 0xfff3b0 : 0xfef08a, clippingPlanes: planes }));
           capLamp.position.set(pxGate, -D + 2.92, B * 0.5 - 0.15);
           civilGroup.add(capLamp);
+          nightLampList.push({ x: pxGate, y: -D + 2.98, z: B * 0.5 - 0.15, groundY: -D + 0.08, kind: "pier" });
         });
         // Partially open sliding steel industrial gate leaf
         var gateMat = new THREE.MeshStandardMaterial({ color: 0x1e3a5f, roughness: 0.45, metalness: 0.65, clippingPlanes: planes });
@@ -3200,11 +3287,14 @@
         var ghX = gateCenterX - gateW * 0.5 - 1.5;
         var ghZ = B * 0.5 - 1.45;
         if (ghX > -L * 0.45) {
-          var ghBody = new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.6, 2.0), new THREE.MeshStandardMaterial({ color: isLight ? 0xf8fafc : 0xcbd5e1, roughness: 0.7, clippingPlanes: planes }));
+          var ghBody = new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.6, 2.0), new THREE.MeshStandardMaterial({ color: sLight ? 0xf8fafc : 0x94a3b8, roughness: 0.7, clippingPlanes: planes }));
           ghBody.position.set(ghX, -D + 1.3, ghZ); ghBody.castShadow = true; ghBody.receiveShadow = true; civilGroup.add(ghBody);
           var ghRoof = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.24, 2.4), new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.5, clippingPlanes: planes }));
           ghRoof.position.set(ghX, -D + 2.7, ghZ); ghRoof.castShadow = true; civilGroup.add(ghRoof);
-          var ghWin = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.8, 2.04), new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.15, metalness: 0.75, clippingPlanes: planes }));
+          var ghWinMat = isNight
+            ? new THREE.MeshStandardMaterial({ color: 0xffe4a0, emissive: 0xffb347, emissiveIntensity: 1.35, roughness: 0.22, metalness: 0.12, clippingPlanes: planes })
+            : new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.15, metalness: 0.75, clippingPlanes: planes });
+          var ghWin = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.8, 2.04), ghWinMat);
           ghWin.position.set(ghX, -D + 1.65, ghZ); civilGroup.add(ghWin);
         }
 
@@ -3246,8 +3336,9 @@
                 pole.position.set(lx, -D + 2.7, lz); pole.castShadow = true; elecGroup.add(pole);
                 var arm = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 1.1), galvRailMat);
                 arm.position.set(lx, -D + 5.32, lz + 0.48); elecGroup.add(arm);
-                var bulb = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.10, 0.22), new THREE.MeshBasicMaterial({ color: isLight ? 0xe2e8f0 : 0xfef08a, clippingPlanes: planes }));
+                var bulb = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.10, 0.22), new THREE.MeshBasicMaterial({ color: isNight ? 0xfff3b0 : (sLight ? 0xe2e8f0 : 0xfef08a), clippingPlanes: planes }));
                 bulb.position.set(lx, -D + 5.26, lz + 0.95); elecGroup.add(bulb);
+                nightLampList.push({ x: lx, y: -D + 5.20, z: lz + 0.95, groundY: -D + 0.12, kind: "pole" });
               }
             }
           } else {
@@ -3270,11 +3361,11 @@
         flushInstanced(civilGroup, new THREE.BoxGeometry(1, 1, 1), stripeMat, instStripes, false, false);
 
         // 4) Organic Multi-Cluster Tropical Trees (InstancedMesh: 4 draw calls total instead of 150+!)
-        var trunkMat = new THREE.MeshStandardMaterial({ color: 0x6b4226, roughness: 0.92, clippingPlanes: planes });
+        var trunkMat = new THREE.MeshStandardMaterial({ color: isNight ? 0x432a1a : 0x6b4226, roughness: 0.92, clippingPlanes: planes });
         var foliageMats = [
-          new THREE.MeshStandardMaterial({ color: isLight ? 0x2d6a36 : 0x1e5c2c, roughness: 0.86, clippingPlanes: planes }),
-          new THREE.MeshStandardMaterial({ color: isLight ? 0x3b8244 : 0x27733a, roughness: 0.84, clippingPlanes: planes }),
-          new THREE.MeshStandardMaterial({ color: isLight ? 0x4f9a52 : 0x358c48, roughness: 0.82, clippingPlanes: planes })
+          new THREE.MeshStandardMaterial({ color: sLight ? 0x2d6a36 : 0x164422, roughness: 0.86, clippingPlanes: planes }),
+          new THREE.MeshStandardMaterial({ color: sLight ? 0x3b8244 : 0x1f5a2e, roughness: 0.84, clippingPlanes: planes }),
+          new THREE.MeshStandardMaterial({ color: sLight ? 0x4f9a52 : 0x29723b, roughness: 0.82, clippingPlanes: planes })
         ];
         var trunkGeo = new THREE.CylinderGeometry(0.12, 0.22, 1.85, 6);
         var puffGeo = new THREE.IcosahedronGeometry(1.0, 0);
@@ -3300,8 +3391,10 @@
         }
 
         // 5) Realistic Industrial Auxiliary Buildings (Pitched Corrugated Roofs, Roller Shutter Doors, Louvers, Admin Canopy & Solar PV)
-        var glassMat = new THREE.MeshStandardMaterial({ color: isLight ? 0x1e3a5f : 0x0f2744, roughness: 0.14, metalness: 0.78, clippingPlanes: planes });
-        var shutterMat = new THREE.MeshStandardMaterial({ color: isLight ? 0x94a3b8 : 0x64748b, map: tex.roof, roughness: 0.55, metalness: 0.45, clippingPlanes: planes });
+        var glassMat = isNight
+          ? new THREE.MeshStandardMaterial({ color: 0xffe4a0, emissive: 0xffb347, emissiveIntensity: 1.32, roughness: 0.22, metalness: 0.14, clippingPlanes: planes })
+          : new THREE.MeshStandardMaterial({ color: sLight ? 0x1e3a5f : 0x0f2744, roughness: 0.14, metalness: 0.78, clippingPlanes: planes });
+        var shutterMat = new THREE.MeshStandardMaterial({ color: sLight ? 0x94a3b8 : 0x64748b, map: tex.roof, roughness: 0.55, metalness: 0.45, clippingPlanes: planes });
         var solarMat = new THREE.MeshStandardMaterial({ color: 0x0f2b5c, roughness: 0.18, metalness: 0.72, clippingPlanes: planes });
         (currentBp.auxBuildings || []).forEach(function (bld) {
           var bw = Math.max(2.2, bld.w * sx);
@@ -3329,7 +3422,7 @@
             pondWater.receiveShadow = true;
             processGroup.add(pondWater);
             addRectHandrail(civilGroup, bcx, bcz, bw - 0.1, bh - 0.1, -D + 0.95);
-            var pSp = makeTankSprite(THREE, bld.code, bld.label, isLight);
+            var pSp = makeTankSprite(THREE, bld.code, bld.label, sLight);
             pSp.position.set(bcx, -D + 2.6, bcz);
             civilGroup.add(pSp);
           } else if (bld.kind === "admin") {
@@ -3339,7 +3432,7 @@
             aPlinth.position.set(bcx, -D + 0.14, bcz); aPlinth.receiveShadow = true; civilGroup.add(aPlinth);
             var aBody = new THREE.Mesh(
               new THREE.BoxGeometry(bw, aH, bh),
-              new THREE.MeshStandardMaterial({ color: isLight ? 0xf4f6f8 : 0xcbd5e1, map: tex.concrete, roughness: 0.74, metalness: 0.04, clippingPlanes: planes })
+              new THREE.MeshStandardMaterial({ color: sLight ? 0xf4f6f8 : 0x94a3b8, map: tex.concrete, roughness: 0.74, metalness: 0.04, clippingPlanes: planes })
             );
             aBody.position.set(bcx, -D + 0.28 + aH * 0.5, bcz); aBody.castShadow = true; aBody.receiveShadow = true; civilGroup.add(aBody);
             // Architectural blue parapet trim + recessed roof deck
@@ -3355,13 +3448,14 @@
             // Cantilevered front entrance canopy
             var canopy = new THREE.Mesh(new THREE.BoxGeometry(bw * 0.44, 0.16, 1.05), new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.4, metalness: 0.3, clippingPlanes: planes }));
             canopy.position.set(bcx, -D + 2.45, bcz + bh * 0.5 + 0.50); canopy.castShadow = true; civilGroup.add(canopy);
+            nightLampList.push({ x: bcx, y: -D + 2.34, z: bcz + bh * 0.5 + 0.65, groundY: -D + 0.16, kind: "porch" });
             // Rooftop Solar PV Panel Array + HVAC Chiller Box
             for (var spIdx = -1; spIdx <= 1; spIdx += 2) {
               var pv = new THREE.Mesh(new THREE.BoxGeometry(bw * 0.38, 0.08, bh * 0.54), solarMat);
               pv.position.set(bcx + spIdx * bw * 0.22, -D + 0.28 + aH + 0.62, bcz - 0.2);
               pv.rotation.x = 0.22; pv.castShadow = true; civilGroup.add(pv);
             }
-            var bSpA = makeTankSprite(THREE, bld.code, bld.label, isLight);
+            var bSpA = makeTankSprite(THREE, bld.code, bld.label, sLight);
             bSpA.position.set(bcx, -D + aH + 1.85, bcz); civilGroup.add(bSpA);
           } else {
             // Industrial Utility House (NH-02 Blower, NH-03 Chemical, NH-04 Dewatering):
@@ -3372,13 +3466,13 @@
             // Lower reinforced concrete dado wall (h = 1.4m)
             var dado = new THREE.Mesh(
               new THREE.BoxGeometry(bw, 1.45, bh),
-              new THREE.MeshStandardMaterial({ color: isLight ? 0xcbd2d9 : 0x7c8794, map: tex.concrete, roughness: 0.88, clippingPlanes: planes })
+              new THREE.MeshStandardMaterial({ color: sLight ? 0xcbd2d9 : 0x6b7280, map: tex.concrete, roughness: 0.88, clippingPlanes: planes })
             );
             dado.position.set(bcx, -D + 0.26 + 0.725, bcz); dado.castShadow = true; dado.receiveShadow = true; civilGroup.add(dado);
             // Upper industrial insulated wall panel
             var upperWall = new THREE.Mesh(
               new THREE.BoxGeometry(bw - 0.04, uH - 1.45, bh - 0.04),
-              new THREE.MeshStandardMaterial({ color: isLight ? 0xeef2f6 : 0x94a3b8, roughness: 0.62, metalness: 0.12, clippingPlanes: planes })
+              new THREE.MeshStandardMaterial({ color: sLight ? 0xeef2f6 : 0x8492a6, roughness: 0.62, metalness: 0.12, clippingPlanes: planes })
             );
             upperWall.position.set(bcx, -D + 0.26 + 1.45 + (uH - 1.45) * 0.5, bcz); upperWall.castShadow = true; upperWall.receiveShadow = true; civilGroup.add(upperWall);
             // Pitched 2-Slope Corrugated Metal Gable Roof
@@ -3398,11 +3492,16 @@
             var door = new THREE.Mesh(new THREE.BoxGeometry(doorW, 2.45, 0.10), shutterMat);
             door.position.set(bcx - bw * 0.16, -D + 0.26 + 1.225, bcz + bh * 0.5 + 0.02);
             civilGroup.add(door);
+            // Doorway bulkhead sconce lamp above roller door
+            var sconce = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.14, 0.14), new THREE.MeshBasicMaterial({ color: isNight ? 0xfff3b0 : 0xe2e8f0, clippingPlanes: planes }));
+            sconce.position.set(bcx - bw * 0.16, -D + 0.26 + 2.74, bcz + bh * 0.5 + 0.10);
+            elecGroup.add(sconce);
+            nightLampList.push({ x: bcx - bw * 0.16, y: -D + 0.26 + 2.68, z: bcz + bh * 0.5 + 0.22, groundY: -D + 0.14, kind: "porch" });
             // Industrial louver ventilation grille next to roller door
             var louver = new THREE.Mesh(new THREE.BoxGeometry(Math.min(1.6, bw * 0.26), 0.95, 0.10), glassMat);
             louver.position.set(bcx + bw * 0.24, -D + 0.26 + 2.35, bcz + bh * 0.5 + 0.02);
             civilGroup.add(louver);
-            var bSpU = makeTankSprite(THREE, bld.code, bld.label, isLight);
+            var bSpU = makeTankSprite(THREE, bld.code, bld.label, sLight);
             bSpU.position.set(bcx, -D + uH + 2.0, bcz); civilGroup.add(bSpU);
           }
         });
@@ -3415,9 +3514,9 @@
         var monoOutline = new THREE.LineSegments(
           new THREE.EdgesGeometry(new THREE.BoxGeometry(L, D + 0.40, B)),
           new THREE.LineBasicMaterial({
-            color: isLight ? 0x0284c7 : 0x38bdf8,
+            color: sLight ? 0x0284c7 : 0x38bdf8,
             transparent: true,
-            opacity: isLight ? 0.65 : 0.55,
+            opacity: sLight ? 0.65 : 0.55,
             clippingPlanes: planes
           })
         );
@@ -3425,11 +3524,11 @@
         civilGroup.add(monoOutline);
 
         var blindMat = new THREE.MeshStandardMaterial({
-          color: isLight ? 0xcbd5e1 : 0x132436,
+          color: sLight ? 0xcbd5e1 : 0x132436,
           roughness: 0.95,
           metalness: 0.02,
           transparent: true,
-          opacity: isLight ? 0.72 : 0.65,
+          opacity: sLight ? 0.72 : 0.65,
           clippingPlanes: planes
         });
         var blindPad = new THREE.Mesh(new THREE.BoxGeometry(L + 0.36, 0.10, B + 0.36), blindMat);
@@ -3440,24 +3539,51 @@
         if (!currentBp.controlHouse) {
           addRectHandrail(civilGroup, 0, 0, L, B, 0.04);
         }
+        // 4 Industrial Perimeter Floodlight Masts around the monolith corners (real LED yard lighting at night!)
+        var mastH = D + 3.4;
+        var mastCorners = [
+          [-L * 0.5 - 0.55, -B * 0.5 - 0.55, 1, 1],
+          [L * 0.5 + 0.55, -B * 0.5 - 0.55, -1, 1],
+          [-L * 0.5 - 0.55, B * 0.5 + 0.55, 1, -1],
+          [L * 0.5 + 0.55, B * 0.5 + 0.55, -1, -1]
+        ];
+        mastCorners.forEach(function (mc) {
+          var mx = mc[0], mz = mc[1], inX = mc[2], inZ = mc[3];
+          var mPole = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.085, mastH, 6), galvRailMat);
+          mPole.position.set(mx, -D + mastH * 0.5, mz);
+          mPole.castShadow = true;
+          elecGroup.add(mPole);
+          var mArm = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.07, 0.07), galvRailMat);
+          mArm.position.set(mx + inX * 0.28, -D + mastH - 0.06, mz + inZ * 0.28);
+          mArm.rotation.y = Math.atan2(-inZ, inX);
+          elecGroup.add(mArm);
+          var hx = mx + inX * 0.52, hy = -D + mastH - 0.14, hz = mz + inZ * 0.52;
+          var mHead = new THREE.Mesh(
+            new THREE.BoxGeometry(0.36, 0.12, 0.24),
+            new THREE.MeshBasicMaterial({ color: isNight ? 0xfff3b0 : 0xe2e8f0, clippingPlanes: planes })
+          );
+          mHead.position.set(hx, hy, hz);
+          elecGroup.add(mHead);
+          nightLampList.push({ x: hx, y: hy - 0.06, z: hz, groundY: 0.05, kind: "mast" });
+        });
       }
 
       // Authentic Poured-Concrete Wall & Walkway Coping Materials (Real texture + bump + soft shadow!)
       var wallMat = new THREE.MeshStandardMaterial({
-        color: isLight ? 0xf2f4f6 : 0xb4bec8,
+        color: sLight ? 0xf2f4f6 : (isNight ? 0x8f9ba8 : 0xb4bec8),
         map: tex.concrete,
         bumpMap: tex.concreteBump,
         bumpScale: 0.045,
         roughness: 0.88,
         metalness: 0.04,
         transparent: xray,
-        opacity: xray ? (isLight ? 0.34 : 0.38) : 1.0,
+        opacity: xray ? (sLight ? 0.34 : 0.38) : 1.0,
         depthWrite: !xray,
         clippingPlanes: planes,
         clipShadows: true
       });
       var copingMat = new THREE.MeshStandardMaterial({
-        color: isLight ? 0xdbe0e6 : 0x94a3b8,
+        color: sLight ? 0xdbe0e6 : (isNight ? 0x7b8794 : 0x94a3b8),
         map: tex.concrete,
         roughness: 0.78,
         metalness: 0.05,
@@ -3466,7 +3592,7 @@
         clippingPlanes: planes
       });
       var edgeMat = new THREE.LineBasicMaterial({
-        color: isLight ? 0x334155 : 0x64748b,
+        color: sLight ? 0x334155 : 0x64748b,
         transparent: true,
         opacity: xray ? 0.68 : 0.35,
         clippingPlanes: planes
@@ -3493,10 +3619,12 @@
         var waterMat = new THREE.MeshStandardMaterial({
           color: tint,
           map: tex.water,
+          emissive: isNight ? tint : 0x000000,
+          emissiveIntensity: isNight ? 0.24 : 0.0,
           roughness: 0.16,
           metalness: 0.08,
           transparent: true,
-          opacity: xray ? (isLight ? 0.56 : 0.48) : (isLight ? 0.84 : 0.78),
+          opacity: xray ? (sLight ? 0.56 : 0.52) : (sLight ? 0.84 : 0.82),
           depthWrite: !xray,
           clippingPlanes: planes
         });
@@ -3606,6 +3734,7 @@
             // Warm glowing biogas flare pilot tip
             var flareTip = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.55, 10), new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.9, clippingPlanes: planes }));
             flareTip.position.set(cx, 3.12, cz); processGroup.add(flareTip);
+            nightFlareList.push({ x: cx, y: 3.22, z: cz });
           }
         } else {
           if (isDetached) {
@@ -3771,7 +3900,7 @@
 
         // Floating Tank Code Label Sprite (Process)
         if (!/_t[12]$/.test(tk.id || "")) {
-          var sp = makeTankSprite(THREE, tk.code, localizeTankName(tk), isLight);
+          var sp = makeTankSprite(THREE, tk.code, localizeTankName(tk), sLight);
           sp.position.set(cx, 0.85, cz);
           processGroup.add(sp);
           tankSprites.push({ id: tid, sprite: sp });
@@ -3792,7 +3921,7 @@
         var rcz = wz(ch.y + ch.h * 0.5);
         blowerAnchor = { x: rcx, z: rcz };
         var houseMat = new THREE.MeshStandardMaterial({
-          color: isLight ? 0xe2e8f0 : 0x1e3a5f,
+          color: sLight ? 0xe2e8f0 : (isNight ? 0x334155 : 0x1e3a5f),
           roughness: 0.65,
           transparent: true,
           opacity: xray ? 0.34 : 0.88,
@@ -3801,13 +3930,23 @@
         var house = new THREE.Mesh(new THREE.BoxGeometry(chW, 2.6, chH), houseMat);
         house.position.set(rcx, 1.3, rcz);
         roofGroup.add(house);
+        // Operator room architectural strip windows (warm glowing night shift at night!)
+        var chWinMat = isNight
+          ? new THREE.MeshStandardMaterial({ color: 0xffe4a0, emissive: 0xffb347, emissiveIntensity: 1.35, roughness: 0.22, metalness: 0.12, clippingPlanes: planes })
+          : new THREE.MeshStandardMaterial({ color: sLight ? 0x1e3a5f : 0x0f2744, roughness: 0.14, metalness: 0.78, clippingPlanes: planes });
+        var chWinF = new THREE.Mesh(new THREE.BoxGeometry(chW * 0.72, 0.76, chH + 0.05), chWinMat);
+        chWinF.position.set(rcx, 1.55, rcz);
+        roofGroup.add(chWinF);
+        var chWinS = new THREE.Mesh(new THREE.BoxGeometry(chW + 0.05, 0.76, chH * 0.62), chWinMat);
+        chWinS.position.set(rcx, 1.55, rcz);
+        roofGroup.add(chWinS);
         var hEdges = new THREE.LineSegments(
           new THREE.EdgesGeometry(new THREE.BoxGeometry(chW, 2.6, chH)),
-          new THREE.LineBasicMaterial({ color: isLight ? 0x0284c7 : 0x7dd3fc, clippingPlanes: planes })
+          new THREE.LineBasicMaterial({ color: sLight ? 0x0284c7 : 0x7dd3fc, clippingPlanes: planes })
         );
         hEdges.position.copy(house.position);
         roofGroup.add(hEdges);
-        var roofLbl = makeDimSprite(THREE, "🏠 " + T().roofHouseLbl, "overall", isLight);
+        var roofLbl = makeDimSprite(THREE, "🏠 " + T().roofHouseLbl, "overall", sLight);
         roofLbl.scale.set(4.6, 0.96, 1);
         roofLbl.position.set(rcx, 3.05, rcz);
         roofGroup.add(roofLbl);
@@ -3821,7 +3960,7 @@
         var curve = new THREE.CatmullRomCurve3(pts);
         var tube = new THREE.Mesh(
           new THREE.TubeGeometry(curve, Math.max(24, pts.length * 8), 0.11, 8, false),
-          new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.45, clippingPlanes: planes })
+          new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: isNight ? 0.92 : 0.45, clippingPlanes: planes })
         );
         processGroup.add(tube);
       }
@@ -3859,7 +3998,7 @@
       var disinfMeta = findMeta(function (m) { return m.tk.parentId === "disinf" || m.tk.code === "TK-09"; });
       var sludgeMeta = findMeta(function (m) { return m.tk.parentId === "sludge_hold" || m.tk.code === "TK-10"; });
 
-      var padMat = new THREE.MeshStandardMaterial({ color: isLight ? 0x94a3b8 : 0x334155, roughness: 0.85, clippingPlanes: planes });
+      var padMat = new THREE.MeshStandardMaterial({ color: sLight ? 0x94a3b8 : 0x334155, roughness: 0.85, clippingPlanes: planes });
       var ssMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.25, metalness: 0.72, clippingPlanes: planes });
       var motorDarkMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.42, metalness: 0.55, clippingPlanes: planes });
       function addPipeSegment(targetGroup, p1, p2, radius, colorHex) {
@@ -3925,7 +4064,7 @@
       addPipeSegment(meGroup, [ocX + 0.72, 0.46, ocZ + 0.55], [ocX + 0.72, ocBaseY + 0.65, ocZ], 0.095, 0xa855f7);
       addPipeSegment(meGroup, [ocX + 0.72, ocBaseY + 0.65, ocZ], [ocX - 0.15, ocBaseY + 0.85, ocZ], 0.095, 0xa855f7);
       var ocTitleTxt = oi3d ? ("🌬️ OC-101 · " + oi3d.odor_control.model.model) : ("🌬️ " + sTxt.ocLbl);
-      var ocSp = makeDimSprite(THREE, ocTitleTxt, "water", isLight);
+      var ocSp = makeDimSprite(THREE, ocTitleTxt, "water", sLight);
       ocSp.scale.set(3.5, 0.66, 1);
       ocSp.position.set(ocX, ocBaseY + 5.1, ocZ);
       meGroup.add(ocSp);
@@ -3981,7 +4120,7 @@
         addPipeSegment(meGroup, [disinfMeta.cx, 0.34, disinfMeta.cz], [disinfMeta.cx, -0.45, disinfMeta.cz], 0.055, 0x84cc16);
       }
       var chTitleTxt = oi3d ? ("🧪 CH-201 · 4× " + oi3d.dosing_pump.model.brand + " " + oi3d.dosing_pump.model.model) : ("🧪 " + sTxt.chLbl);
-      var chSp = makeDimSprite(THREE, chTitleTxt, "site_ok", isLight);
+      var chSp = makeDimSprite(THREE, chTitleTxt, "site_ok", sLight);
       chSp.scale.set(3.8, 0.66, 1);
       chSp.position.set(chX, skidBaseY + 2.38, chZ);
       meGroup.add(chSp);
@@ -4026,7 +4165,7 @@
         meGroup.add(guard);
       });
       var blTitleTxt = oi3d ? ("💨 BL-201 · " + oi3d.roots_blower.config + " " + oi3d.roots_blower.model.brand + " " + oi3d.roots_blower.model.model) : "💨 BL-201 · Roots (N+1)";
-      var blSp = makeDimSprite(THREE, blTitleTxt, "overall", isLight);
+      var blSp = makeDimSprite(THREE, blTitleTxt, "overall", sLight);
       blSp.scale.set(4.0, 0.68, 1);
       blSp.position.set(blSkidX, blBaseY + 2.05, blSkidZ);
       meGroup.add(blSp);
@@ -4070,7 +4209,7 @@
           meGroup.add(riser);
         });
         if (oi3d) {
-          var eqSp = makeDimSprite(THREE, "💧 P-101 · " + oi3d.submersible_pump.config + " " + oi3d.submersible_pump.model.brand + " " + oi3d.submersible_pump.model.model, "water", isLight);
+          var eqSp = makeDimSprite(THREE, "💧 P-101 · " + oi3d.submersible_pump.config + " " + oi3d.submersible_pump.model.brand + " " + oi3d.submersible_pump.model.model, "water", sLight);
           eqSp.scale.set(3.8, 0.62, 1);
           eqSp.position.set(eqMeta.cx, 0.95, eqMeta.cz + Math.min(1.0, eqMeta.innerH * 0.25));
           meGroup.add(eqSp);
@@ -4139,7 +4278,7 @@
         addPipeSegment(meGroup, [sludgeMeta.cx, -D + 0.6, sludgeMeta.cz], [sludgeMeta.cx, skidBaseY + 0.65, sludgeMeta.cz], 0.07, 0x92400e);
         addPipeSegment(meGroup, [sludgeMeta.cx, skidBaseY + 0.65, sludgeMeta.cz], [sdX - 0.76, skidBaseY + 0.85, sdZ], 0.07, 0x92400e);
         var sdTitleTxt = oi3d ? ("⚙️ SD-301 · " + oi3d.sludge_dewatering.model.brand + " " + oi3d.sludge_dewatering.model.model) : ("⚙️ " + sTxt.sdLbl);
-        var sdSp = makeDimSprite(THREE, sdTitleTxt, "detail", isLight);
+        var sdSp = makeDimSprite(THREE, sdTitleTxt, "detail", sLight);
         sdSp.scale.set(3.5, 0.60, 1);
         sdSp.position.set(sdX, skidBaseY + 1.98, sdZ);
         meGroup.add(sdSp);
@@ -4173,7 +4312,7 @@
         elecGroup.add(led);
       });
       var mccTitleTxt = oi3d ? ("⚡ MCC-401 · " + oi3d.mcc_vfd.model.brand) : ("⚡ " + sTxt.mccLbl);
-      var mccSp = makeDimSprite(THREE, mccTitleTxt, "detail", isLight);
+      var mccSp = makeDimSprite(THREE, mccTitleTxt, "detail", sLight);
       mccSp.scale.set(3.6, 0.66, 1);
       mccSp.position.set(mccX, skidBaseY + 2.55, mccZ);
       elecGroup.add(mccSp);
@@ -4234,7 +4373,7 @@
         bPtsGeo.setAttribute("position", new THREE.BufferAttribute(bArr, 3));
         bubblePts = new THREE.Points(
           bPtsGeo,
-          new THREE.PointsMaterial({ color: 0xbae6fd, size: 0.34, transparent: true, opacity: 0.85, clippingPlanes: planes })
+          new THREE.PointsMaterial({ color: isNight ? 0x7dd3fc : 0xbae6fd, size: isNight ? 0.38 : 0.34, transparent: true, opacity: isNight ? 0.94 : 0.85, clippingPlanes: planes })
         );
         processGroup.add(bubblePts);
       }
@@ -4255,6 +4394,8 @@
         roads: builtRoads,
         auxBuildings: builtAuxBuildings,
         trees: builtTrees,
+        nightLamps: nightLampList,
+        nightFlares: nightFlareList,
         auxPos: { ocX: ocX, ocZ: ocZ, chX: chX, chZ: chZ, mccX: mccX, mccZ: mccZ, blowerAnchor: blowerAnchor }
       };
       updateClipping();
@@ -4284,6 +4425,227 @@
       }
     }
 
+    /* ── Architectural Day / Night Lighting, Starry Sky, Moon & Yard Floodlights ── */
+    function applyNightModeFx() {
+      if (!THREE || !scene || !built) return;
+      if (nightFxGroup) disposeGroup(nightFxGroup);
+      nightGlowSprites = [];
+      var isNight = (timeOfDay === "night" && !holoMode);
+      if (container) container.classList.toggle("wt-3d-night-active", isNight);
+
+      if (holoMode) return;
+
+      var span = Math.max(18, Math.hypot(built.L, built.B));
+      if (!isNight) {
+        scene.fog = null;
+        scene.background = new THREE.Color(hexToInt(bgHex, isLight ? 0xf4f7fb : 0x060e1a));
+        if (renderer) {
+          renderer.toneMappingExposure = 1.10;
+          renderer.shadowMap.enabled = true;
+          renderer.shadowMap.needsUpdate = true;
+        }
+        if (hemiLight) {
+          hemiLight.color.setHex(isLight ? 0xeef6ff : 0xcbd5e1);
+          hemiLight.groundColor.setHex(isLight ? 0x64748b : 0x0f172a);
+          hemiLight.intensity = isLight ? 1.05 : 0.78;
+        }
+        if (sunLight) {
+          sunLight.color.setHex(0xfff6e5);
+          sunLight.intensity = isLight ? 1.72 : 1.32;
+          sunLight.position.set(span * 0.62, span * 0.92, span * 0.52);
+          sunLight.castShadow = true;
+        }
+        if (rimLight) {
+          rimLight.color.setHex(0x7dd3fc);
+          rimLight.intensity = 0.55;
+        }
+        return;
+      }
+
+      // ── NIGHT ATMOSPHERE ──
+      scene.background = new THREE.Color(0x050c1b);
+      scene.fog = new THREE.FogExp2(0x050c1b, Math.min(0.0044, 0.16 / Math.max(35, span)));
+      if (renderer) {
+        renderer.toneMappingExposure = 1.22;
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.needsUpdate = true;
+      }
+      if (hemiLight) {
+        hemiLight.color.setHex(0x2d4d8a);
+        hemiLight.groundColor.setHex(0x0b1526);
+        hemiLight.intensity = 0.64;
+      }
+      if (sunLight) {
+        sunLight.color.setHex(0xa8ceff);
+        sunLight.intensity = 0.86;
+        sunLight.position.set(-span * 0.55, span * 0.85, -span * 0.48);
+        sunLight.castShadow = true;
+      }
+      if (rimLight) {
+        rimLight.color.setHex(0x38bdf8);
+        rimLight.intensity = 0.36;
+      }
+      if (!nightFxGroup) return;
+
+      var glowTex = getRadialGlowTexture(THREE);
+
+      // 1. Crisp Starfield Dome (240 stars including upper horizon band, 1 draw call, fog disabled!)
+      var starCount = 240;
+      var starPos = new Float32Array(starCount * 3);
+      var sSeed = 7919;
+      function sRand() {
+        sSeed = (sSeed * 1664525 + 1013904223) >>> 0;
+        return sSeed / 4294967296;
+      }
+      var skyRad = Math.max(150, span * 3.4);
+      for (var si = 0; si < starCount; si++) {
+        var theta = sRand() * Math.PI * 2;
+        var phi = 0.16 + sRand() * 1.28;
+        var rr = skyRad * (0.88 + sRand() * 0.24);
+        starPos[si * 3] = Math.cos(theta) * Math.sin(phi) * rr;
+        starPos[si * 3 + 1] = Math.cos(phi) * rr + 6;
+        starPos[si * 3 + 2] = Math.sin(theta) * Math.sin(phi) * rr;
+      }
+      var starGeo = new THREE.BufferGeometry();
+      starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
+      var starsPts = new THREE.Points(
+        starGeo,
+        new THREE.PointsMaterial({ color: 0xe2e8f0, size: 1.75, sizeAttenuation: true, transparent: true, opacity: 0.90, fog: false, depthWrite: false })
+      );
+      nightFxGroup.add(starsPts);
+
+      // 2. Luminous Full Moon + Soft Silver-Blue Halo visible nicely in Walk & low-angle views
+      var moonDist = Math.max(118, span * 2.4);
+      var moonPos = new THREE.Vector3(-0.68, 0.36, -0.64).normalize().multiplyScalar(moonDist);
+      var moonSphere = new THREE.Mesh(
+        new THREE.SphereGeometry(Math.max(4.2, span * 0.095), 20, 16),
+        new THREE.MeshBasicMaterial({ color: 0xf1f5ff, fog: false })
+      );
+      moonSphere.position.copy(moonPos);
+      nightFxGroup.add(moonSphere);
+      var moonHalo = new THREE.Sprite(
+        new THREE.SpriteMaterial({ map: glowTex, color: 0x93c5fd, transparent: true, opacity: 0.44, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })
+      );
+      var haloSz = Math.max(22, span * 0.48);
+      moonHalo.scale.set(haloSz, haloSz, 1);
+      moonHalo.position.copy(moonPos);
+      nightFxGroup.add(moonHalo);
+
+      // 3. Functional Yard Streetlights, Floodlight Masts, Gate Lamps & Building Porch Glows
+      var lamps = built.nightLamps || [];
+      var coneMat = new THREE.MeshBasicMaterial({
+        color: 0xffe4a0,
+        transparent: true,
+        opacity: 0.075,
+        side: THREE.DoubleSide,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      var poolMat = new THREE.MeshBasicMaterial({
+        color: 0xffd27d,
+        transparent: true,
+        opacity: 0.13,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+
+      var primaryPoles = [];
+      for (var li = 0; li < lamps.length; li++) {
+        var lm = lamps[li];
+        var isMain = (lm.kind === "pole" || lm.kind === "mast");
+        var glowSz = isMain ? 2.8 : (lm.kind === "pier" ? 1.55 : 1.85);
+        var spr = new THREE.Sprite(
+          new THREE.SpriteMaterial({
+            map: glowTex,
+            color: lm.kind === "pier" ? 0xfef08a : 0xffd97d,
+            transparent: true,
+            opacity: isMain ? 0.72 : 0.56,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+          })
+        );
+        spr.position.set(lm.x, lm.y, lm.z);
+        spr.scale.set(glowSz, glowSz, 1);
+        spr.userData.baseScale = glowSz;
+        spr.userData.phase = li * 1.13;
+        nightFxGroup.add(spr);
+        nightGlowSprites.push(spr);
+
+        if (isMain) {
+          primaryPoles.push(lm);
+          var dropH = Math.max(2.2, lm.y - lm.groundY);
+          var cRad = Math.min(3.8, dropH * 0.60);
+          var coneMesh = new THREE.Mesh(new THREE.ConeGeometry(cRad, dropH, 14, 1, true), coneMat);
+          coneMesh.position.set(lm.x, lm.groundY + dropH * 0.5, lm.z);
+          nightFxGroup.add(coneMesh);
+          var poolMesh = new THREE.Mesh(new THREE.CircleGeometry(cRad * 0.95, 18), poolMat);
+          poolMesh.rotation.x = -Math.PI * 0.5;
+          poolMesh.position.set(lm.x, lm.groundY + 0.03, lm.z);
+          nightFxGroup.add(poolMesh);
+        }
+      }
+
+      // Place up to 4 real warm PointLights on main poles/masts (+ 1 near admin/control house) for true nocturnal PBR illumination!
+      var maxPts = 4;
+      var stepP = primaryPoles.length > maxPts ? (primaryPoles.length / maxPts) : 1;
+      var ptRange = Math.max(22, Math.min(58, span * 0.68));
+      for (var pi = 0; pi < Math.min(maxPts, primaryPoles.length); pi++) {
+        var pl = primaryPoles[Math.min(primaryPoles.length - 1, Math.floor(pi * stepP))];
+        var pLight = new THREE.PointLight(0xffcf77, 3.4, ptRange, 1.35);
+        pLight.position.set(pl.x, pl.y - 0.35, pl.z);
+        nightFxGroup.add(pLight);
+      }
+
+      // 4. UASB Biogas Flare Warm Flickering Glow
+      var flares = built.nightFlares || [];
+      for (var fi = 0; fi < flares.length; fi++) {
+        var fl = flares[fi];
+        var flSpr = new THREE.Sprite(
+          new THREE.SpriteMaterial({ map: glowTex, color: 0xf97316, transparent: true, opacity: 0.82, blending: THREE.AdditiveBlending, depthWrite: false })
+        );
+        flSpr.position.set(fl.x, fl.y, fl.z);
+        flSpr.scale.set(2.4, 2.4, 1);
+        flSpr.userData.baseScale = 2.4;
+        flSpr.userData.phase = fi * 2.1 + 0.7;
+        flSpr.userData.isFlare = true;
+        nightFxGroup.add(flSpr);
+        nightGlowSprites.push(flSpr);
+        if (fi === 0) {
+          var fLight = new THREE.PointLight(0xf97316, 2.0, 14, 1.7);
+          fLight.position.set(fl.x, fl.y + 0.2, fl.z);
+          nightFxGroup.add(fLight);
+        }
+      }
+    }
+
+    function setTimeOfDay(mode, notify) {
+      var next = (mode === "night") ? "night" : "day";
+      timeOfDay = next;
+      try { localStorage.setItem("wt_3d_tod", next); } catch (_) {}
+      // Exiting Hologram automatically when explicitly choosing Day or Night real lighting
+      if (holoMode) {
+        holoMode = false;
+        var hBtn = document.getElementById("wt3dsHoloBtn");
+        if (hBtn) hBtn.classList.remove("active");
+        var qh = document.getElementById("btnQuickHolo");
+        if (qh) qh.classList.remove("active");
+        holoReplyVisible = false;
+        syncHoloHudVisibility();
+      }
+      var s = T();
+      var todBtn = document.getElementById("wt3dsDayNightBtn");
+      if (todBtn) {
+        todBtn.classList.toggle("night-on", next === "night");
+        todBtn.textContent = next === "night" ? (s.nightBtn || "🌙 Night") : (s.dayBtn || "☀️ Day");
+      }
+      rebuildPlant(false);
+      if (renderer && scene && camera) renderer.render(scene, camera);
+      if (notify) {
+        showToast(next === "night" ? (s.todNightToast || "🌙 Night Mode") : (s.todDayToast || "☀️ Day Mode"));
+      }
+      return timeOfDay;
+    }
+
     /* ── JARVIS / Tony Stark Hologram Scene Transform + Animated Projector FX ── */
     function applyHoloModeToScene() {
       if (!THREE || !scene || !built) return;
@@ -4295,24 +4657,12 @@
       holoRingInner = null;
 
       if (!holoMode) {
-        scene.fog = null;
-        scene.background = new THREE.Color(hexToInt(bgHex, isLight ? 0xf4f7fb : 0x060e1a));
-        if (hemiLight) {
-          hemiLight.color.setHex(isLight ? 0xeef6ff : 0xcbd5e1);
-          hemiLight.groundColor.setHex(isLight ? 0x64748b : 0x0f172a);
-          hemiLight.intensity = isLight ? 1.05 : 0.78;
-        }
-        if (sunLight) {
-          sunLight.color.setHex(0xfff6e5);
-          sunLight.intensity = isLight ? 1.72 : 1.32;
-          sunLight.castShadow = true;
-        }
-        if (renderer) {
-          renderer.shadowMap.enabled = true;
-          renderer.shadowMap.needsUpdate = true;
-        }
+        applyNightModeFx();
         return;
       }
+      if (nightFxGroup) disposeGroup(nightFxGroup);
+      nightGlowSprites = [];
+      if (container) container.classList.remove("wt-3d-night-active");
 
       scene.background = new THREE.Color(0x020814);
       scene.fog = null;
@@ -4949,6 +5299,18 @@
       } else if (/\b(be tong thuc te|tat hologram|concrete mode)\b/.test(norm)) {
         setHoloMode(false, false);
         actions.push(vi ? "trở về chế độ bê tông thực tế" : "restored realistic concrete mode");
+      }
+
+      // 1b. Day / Night lighting mode toggle (strictly excludes "m3/ngay"!)
+      var wantsNight = /\b(ban dem|che do dem|troi toi|buoi toi|bat den|anh sang dem|night mode|nighttime|night view|switch to night|turn on night|dark sky)\b/.test(norm) ||
+        (/\bdem\b/.test(norm) && /\b(che do|chuyen|bat|xem|sang|mode)\b/.test(norm));
+      var wantsDay = /\b(ban ngay|che do ngay|troi sang|buoi sang|anh sang ngay|day mode|daytime|day view|switch to day|sunlight)\b/.test(norm);
+      if (wantsNight) {
+        setTimeOfDay("night", false);
+        actions.push(vi ? "bật chế độ Ban đêm (đèn sân trạm & bầu trời sao)" : "switched to Night Mode (yard floodlights & starry sky)");
+      } else if (wantsDay) {
+        setTimeOfDay("day", false);
+        actions.push(vi ? "chuyển về chế độ Ban ngày (ánh nắng thực tế)" : "switched to Day Mode (natural sunlight)");
       }
 
       // 2. Flow Q (m3/d) — handles "3000 m3", "2 nghìn rưỡi", "2.5k", "lên 4000", "flow 1500"
@@ -5772,7 +6134,7 @@
         sunLight.shadow.mapSize.height = 1024;
         sunLight.shadow.bias = -0.0005;
         scene.add(sunLight);
-        var rimLight = new THREE.DirectionalLight(0x7dd3fc, 0.55);
+        rimLight = new THREE.DirectionalLight(0x7dd3fc, 0.55);
         rimLight.position.set(-28, 18, -22);
         scene.add(rimLight);
 
@@ -5784,11 +6146,13 @@
         overallDimGroup = new THREE.Group();
         focusDimGroup = new THREE.Group();
         holoFxGroup = new THREE.Group();
+        nightFxGroup = new THREE.Group();
         scene.add(rootGroup);
         scene.add(landGroup);
         scene.add(overallDimGroup);
         scene.add(focusDimGroup);
         scene.add(holoFxGroup);
+        scene.add(nightFxGroup);
 
         selectBox = new THREE.LineSegments(
           new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 1, 1)),
@@ -5849,6 +6213,8 @@
           openDrawer: openDrawer,
           setPanMode: function (on) { if (typeof setPanMode === "function") setPanMode(Boolean(on), false); },
           getPanMode: function () { return Boolean(panMode); },
+          setTimeOfDay: function (mode, notify) { return setTimeOfDay(mode, Boolean(notify)); },
+          getTimeOfDay: function () { return timeOfDay; },
           setHoloMode: function (on, openDr) { setHoloMode(Boolean(on), Boolean(openDr)); },
           runJarvisCommand: executeJarvisCommand,
           getHoloState: function () {
@@ -6017,15 +6383,17 @@
             var savedDimMode = dimMode;
             var savedIsLight = isLight;
             var savedHolo = holoMode;
+            var savedTod = timeOfDay;
             var savedSelectVis = selectBox ? selectBox.visible : false;
             var savedFocusVis = focusDimGroup ? focusDimGroup.visible : false;
             var out = {};
 
             try {
               // Temporarily switch entire 3D scene to pure-white architectural print palette (crisp dark-navy edges + white sprites!)
-              if (!isLight || holoMode) {
+              if (!isLight || holoMode || timeOfDay === "night") {
                 holoMode = false;
                 isLight = true;
+                timeOfDay = "day";
                 rebuildPlant(false);
               }
               scene.background = new THREE.Color(0xffffff);
@@ -6057,9 +6425,10 @@
               });
               return out;
             } finally {
-              if (isLight !== savedIsLight || holoMode !== savedHolo) {
+              if (isLight !== savedIsLight || holoMode !== savedHolo || timeOfDay !== savedTod) {
                 isLight = savedIsLight;
                 holoMode = savedHolo;
+                timeOfDay = savedTod;
                 rebuildPlant(false);
               }
               layerVis = savedVis;
@@ -6087,10 +6456,12 @@
               pinnedTankId: pinnedTankId,
               autoFocusTankId: autoFocusTankId,
               holoMode: holoMode,
+              timeOfDay: timeOfDay,
               slicePct: slicePct,
               tankCodes: built && built.tankMetas ? built.tankMetas.map(function (m) { return m.tk.code; }) : []
             };
           },
+          setTimeOfDay: function (mode) { return setTimeOfDay(mode, false); },
           setHoloMode: function (on, openDr) { setHoloMode(Boolean(on), Boolean(openDr)); return holoMode; },
           runJarvisCommand: function (cmd) { return executeJarvisCommand(cmd); },
           getHoloState: function () { return { holoMode: holoMode, voiceActive: voiceActive, handActive: handActive, slicePct: slicePct }; },
@@ -6200,6 +6571,16 @@
             if (built.roofGroup) {
               var tgtY = roofLifted ? 3.5 : 0;
               built.roofGroup.position.y += (tgtY - built.roofGroup.position.y) * Math.min(1, dt * 7);
+            }
+            if (timeOfDay === "night" && !holoMode && nightGlowSprites.length) {
+              var nSec = now * 0.0028;
+              for (var ngi = 0; ngi < nightGlowSprites.length; ngi++) {
+                var ns = nightGlowSprites[ngi];
+                var bs = ns.userData.baseScale || 2.4;
+                var amp = ns.userData.isFlare ? 0.14 : 0.05;
+                var sc = bs * (1 + Math.sin(nSec * (ns.userData.isFlare ? 2.4 : 1.0) + (ns.userData.phase || 0)) * amp);
+                ns.scale.set(sc, sc, 1);
+              }
             }
             if (holoMode) {
               if (holoRingOuter) holoRingOuter.rotation.y += dt * 0.14;
@@ -6312,7 +6693,7 @@
         bgHex = newBg || bgHex;
         isLight = Boolean(newIsLight);
         if (scene && THREE) {
-          if (!holoMode) {
+          if (!holoMode && timeOfDay !== "night") {
             try { scene.background.set(bgHex); } catch (_) {}
           }
           rebuildPlant(false);
@@ -6333,6 +6714,7 @@
         disposeGroup(focusDimGroup);
         disposeGroup(landGroup);
         disposeGroup(holoFxGroup);
+        disposeGroup(nightFxGroup);
         if (controls) controls.dispose();
         if (renderer) renderer.dispose();
         if (studioBar) studioBar.classList.remove("active");
