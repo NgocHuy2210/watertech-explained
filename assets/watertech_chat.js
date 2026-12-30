@@ -918,7 +918,9 @@
     .wt-tr-sh { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; color: #38bdf8; margin-bottom: 5px; }
     .wt-tr-ul { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 3px; }
     .wt-tr-hyp { margin-bottom: 7px; }
-    .wt-tr-hlbl { display: flex; justify-content: space-between; gap: 8px; font-size: 12.2px; font-weight: 700; margin-bottom: 3px; }
+    .wt-tr-hlbl { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 12.2px; font-weight: 700; margin-bottom: 3px; }
+    .wt-tr-hlbl > span:first-child { min-width: 0; flex: 1; }
+    .wt-tr-hlbl > span:last-child { white-space: nowrap; flex-shrink: 0; font-variant-numeric: tabular-nums; }
     .wt-tr-bar { height: 7px; border-radius: 999px; background: rgba(148,163,184,0.24); overflow: hidden; }
     .wt-tr-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #0ea5e9, #10b981); }
     .wt-tr-fill.sub { background: #64748b; }
@@ -1113,7 +1115,7 @@
       cursor: not-allowed;
     }
     .wt-foot {
-      padding: 6px 14px 10px;
+      padding: 6px 14px max(10px, env(safe-area-inset-bottom, 0px));
       background: #0a1829;
       font-size: 11px;
       color: #6b8ba8;
@@ -1121,6 +1123,36 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+    }
+    @media (max-width: 768px), (pointer: coarse) {
+      #wt-chat-drawer .wt-head {
+        padding-top: max(12px, env(safe-area-inset-top, 0px));
+      }
+      /* Prevent iOS Safari / WKWebView PWA auto-zoom when focusing inputs (< 16px triggers forced viewport zoom) */
+      #wt-chat-drawer input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+      #wt-chat-drawer textarea {
+        font-size: 16px;
+        line-height: 1.3;
+      }
+      #wt-chat-drawer .wt-input {
+        padding: 8px 11px;
+        min-height: 40px;
+      }
+      #wt-chat-drawer .wt-form {
+        padding: 8px 10px;
+        gap: 6px;
+      }
+      #wt-chat-drawer.wt-kbd-open .wt-foot,
+      #wt-chat-drawer.wt-kbd-open .wt-assist-modes {
+        display: none !important;
+      }
+      #wt-chat-drawer.wt-kbd-open .wt-head {
+        padding-top: 8px;
+        padding-bottom: 8px;
+      }
+      #wt-chat-drawer.wt-kbd-open .wt-form {
+        padding-bottom: 8px;
+      }
     }
     .wt-foot-links {
       display: inline-flex;
@@ -4523,6 +4555,61 @@
       refreshStarters(null, kb);
     });
 
+    function isCoarseTouchDevice() {
+      try {
+        return Boolean(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function resetDrawerVisualViewport() {
+      drawer.style.top = "";
+      drawer.style.height = "";
+      drawer.style.bottom = "";
+      drawer.classList.remove("wt-kbd-open");
+    }
+
+    function syncDrawerVisualViewport() {
+      if (!isOpen) {
+        resetDrawerVisualViewport();
+        return;
+      }
+      const vv = window.visualViewport;
+      if (!vv) return;
+      const isNarrow = window.innerWidth <= 768 || isCoarseTouchDevice();
+      const kbdOpen = isNarrow && (window.innerHeight - vv.height > 90);
+      if (kbdOpen) {
+        drawer.style.top = `${Math.max(0, Math.round(vv.offsetTop))}px`;
+        drawer.style.height = `${Math.max(240, Math.round(vv.height))}px`;
+        drawer.style.bottom = "auto";
+        drawer.classList.add("wt-kbd-open");
+      } else {
+        resetDrawerVisualViewport();
+      }
+    }
+
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", syncDrawerVisualViewport);
+      window.visualViewport.addEventListener("scroll", syncDrawerVisualViewport);
+    }
+    input.addEventListener("focus", () => {
+      if (!isOpen) return;
+      setTimeout(() => {
+        syncDrawerVisualViewport();
+        msgBox.scrollTop = msgBox.scrollHeight;
+      }, 120);
+    });
+    input.addEventListener("blur", () => {
+      setTimeout(syncDrawerVisualViewport, 120);
+    });
+    // IME-safe Enter guard (prevents premature submit while composing VI/JA/ZH text)
+    input.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter" && (ev.isComposing || ev.keyCode === 229)) {
+        ev.preventDefault();
+      }
+    });
+
     function toggleDrawer(force) {
       isOpen = typeof force === "boolean" ? force : !isOpen;
       drawer.classList.remove("swiping");
@@ -4538,8 +4625,13 @@
         if (isVipNow() && !cloudSyncedOnce) {
           syncCloudHistory("get");
         }
-        setTimeout(() => input.focus(), 180);
+        syncDrawerVisualViewport();
+        if (!isCoarseTouchDevice()) {
+          setTimeout(() => input.focus(), 180);
+        }
       } else {
+        try { input.blur(); } catch (_) {}
+        resetDrawerVisualViewport();
         stopSpeaking();
       }
     }
@@ -6186,8 +6278,8 @@
         photoBtnTitle: "AI Field Doctor: attach 1–6 plant photos",
       },
     };
-    function getTriageCopy() {
-      const l = detectStaticLang();
+    function getTriageCopy(langOverride) {
+      const l = String(langOverride || detectStaticLang() || "en").toLowerCase().slice(0, 2);
       return l === "vi" ? TRIAGE_UI_COPY.vi : TRIAGE_UI_COPY.en;
     }
     function escHtmlSimple(s) {
@@ -6305,12 +6397,12 @@
           if (item) chatPendingPhotos.push(item);
         }
         renderChatPhotoTray();
-        if (chatPendingPhotos.length) input.focus();
+        if (chatPendingPhotos.length && !isCoarseTouchDevice()) input.focus();
       });
     }
 
-    function renderChatTriageCard(targetDiv, tr, caseRef) {
-      const cp = getTriageCopy();
+    function renderChatTriageCard(targetDiv, tr, caseRef, langOverride) {
+      const cp = getTriageCopy(langOverride);
       const st = tr.status || "concluded";
       const pillTxt = st === "non_wastewater"
         ? cp.pillNon
@@ -6498,14 +6590,17 @@
       const res = await api.diagnoseMany(active.photos, uiLang);
       const payload = buildOfflineVisionTriagePayload(res, uiLang);
       active.lastResult = payload;
-      renderChatTriageCard(thinkingEl, payload, active);
+      renderChatTriageCard(thinkingEl, payload, active, uiLang);
       return true;
     }
 
     async function runChatPhotoTriage({ isFollowUp = false, forceConclude = false, forceOffline = false, symptomText = "", answers = [], extraNote = "", caseRef = null } = {}) {
       if (isSending) return;
-      const cp = getTriageCopy();
-      const uiLang = detectStaticLang();
+      const pageLang = detectStaticLang();
+      const rawCaption = String(symptomText || extraNote || (caseRef && caseRef.symptom) || "");
+      const hasViText = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(rawCaption);
+      const uiLang = hasViText ? "vi" : pageLang;
+      const cp = getTriageCopy(uiLang);
 
       let active = isFollowUp && caseRef ? caseRef : null;
       if (!active) {

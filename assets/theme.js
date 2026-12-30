@@ -1298,6 +1298,13 @@
       border-color: var(--border) !important;
       color: var(--fg) !important;
     }
+    /* Prevent iOS Safari / WKWebView forced auto-zoom on touch text inputs (< 16px triggers page zoom) */
+    @media (pointer: coarse) and (hover: none) {
+      input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="file"]),
+      textarea {
+        font-size: max(16px, 1em);
+      }
+    }
   `;
 
   function injectStyle() {
@@ -1573,7 +1580,7 @@
       !document.querySelector('script[src*="watertech_chat.js"]')
     ) {
       const chatSc = document.createElement("script");
-      chatSc.src = `${root}assets/watertech_chat.js?v=60`;
+      chatSc.src = `${root}assets/watertech_chat.js?v=61`;
       chatSc.defer = true;
       (document.head || document.documentElement).appendChild(chatSc);
     }

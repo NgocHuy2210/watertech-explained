@@ -1560,6 +1560,12 @@
       cursor: pointer;
     }
     .wt-ci-ask-send:disabled { opacity: 0.55; cursor: wait; }
+    @media (max-width: 768px), (pointer: coarse) {
+      .wt-ci-ask-input,
+      .wt-ci-fb-input {
+        font-size: 16px;
+      }
+    }
   `;
 
   function init() {
