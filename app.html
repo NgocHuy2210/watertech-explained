@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="vi" data-wt-default="daylight-clean" data-wt-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>WaterTech Explained App — Trợ lý kỹ thuật xử lý nước offline cho kỹ sư vận hành</title>
+  <meta name="description" content="Tải WaterTech Explained cho Android hoặc cài PWA: 30 lab mô phỏng 60fps, 31 máy tính thiết kế và tra cứu QCVN, 438 thẻ kỹ thuật, nhận giọng nói offline 6 ngôn ngữ, công cụ hiện trường SV30/camera/CSV. Miễn phí phần lõi, không quảng cáo." />
+  <link rel="canonical" href="https://watertechexplained.tech/app.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/app.html" />
+  <meta property="og:title" content="WaterTech Explained App — Trợ lý kỹ thuật xử lý nước offline" />
+  <meta property="og:description" content="30 lab 60fps, 31 máy tính XLNT, 438 thẻ kỹ thuật, nhận giọng nói offline 6 ngôn ngữ và công cụ hiện trường. Miễn phí phần lõi, không quảng cáo." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=7" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="WaterTech Explained App — Trợ lý kỹ thuật xử lý nước offline" />
+  <meta name="twitter:description" content="30 lab 60fps, 31 máy tính XLNT, 438 thẻ kỹ thuật, nhận giọng nói offline 6 ngôn ngữ. Tải APK Android hoặc cài PWA." />
+  <meta name="twitter:image" content="https://watertechexplained.tech/assets/og_cover_1200x630.jpg?v=7" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#f6f8fb" />
+  <script src="assets/theme.js?v=16"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "WaterTech Explained",
+    "url": "https://watertechexplained.tech/app.html",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Android, Web Browser",
+    "inLanguage": ["vi", "en", "es", "ja", "zh", "ar"],
+    "description": "Offline-first field engineering toolkit for wastewater operators and environmental engineers: 30 interactive 60fps labs, 31 calculators, 438 verified knowledge cards, 6-language offline voice STT/TTS, Vision diagnostics and exportable shift rounds.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f6f8fb; --surface: #ffffff; --surface-2: #f1f5f9; --ink: #0f172a; --muted: #475569;
+      --dim: #64748b; --border: #e2e8f0; --border-hi: #cbd5e1; --primary: #0284c7; --emerald: #059669;
+      --amber: #b45309; --shadow: 0 12px 32px rgba(15, 23, 42, .08);
+    }
+    html[data-wt-mode="dark"] {
+      --bg: #070e18; --surface: #0c1b2c; --surface-2: #11253b; --ink: #e8f1fb; --muted: #a9c1da;
+      --dim: #7f9ab8; --border: #193551; --border-hi: #274d73; --primary: #38bdf8; --emerald: #34d399;
+      --amber: #fbbf24; --shadow: 0 16px 40px rgba(0, 0, 0, .34);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: "Inter", "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6; -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { width: min(1120px, 100%); margin: 0 auto; padding: 0 20px; }
+    .topbar {
+      position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 0; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; color: var(--ink); letter-spacing: -.01em; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, #38bdf8, #10b981); box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 16%, transparent); }
+    .nav-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: .88rem; font-weight: 650; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--ink); text-decoration: none; }
+    .hero { padding: 46px 0 26px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 28px; align-items: center; }
+    @media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; } }
+    .pill { display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border-hi); background: var(--surface); color: var(--muted); font-size: .76rem; font-weight: 750; letter-spacing: .015em; }
+    h1 { margin: 14px 0 12px; font-size: clamp(1.85rem, 4.2vw, 2.85rem); line-height: 1.13; letter-spacing: -.028em; }
+    .lead { margin: 0 0 20px; font-size: clamp(1rem, 1.7vw, 1.12rem); color: var(--muted); max-width: 64ch; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 12px 18px; border-radius: 12px; font-weight: 800; font-size: .96rem; border: 1px solid transparent; transition: transform .12s ease, filter .12s ease; }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); filter: brightness(1.04); }
+    .btn-primary { background: linear-gradient(135deg, #10b981, #059669); color: #fff; box-shadow: 0 10px 24px rgba(5, 150, 105, .28); }
+    .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--border-hi); }
+    .cta-note { margin-top: 12px; font-size: .82rem; color: var(--dim); max-width: 68ch; }
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 24px; }
+    @media (max-width: 640px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 13px; }
+    .stat b { display: block; font-size: 1.15rem; letter-spacing: -.02em; }
+    .stat span { font-size: .78rem; color: var(--muted); line-height: 1.3; }
+    .phone-card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; box-shadow: var(--shadow); padding: 18px; display: flex; justify-content: center; }
+    .phone-card img { width: min(260px, 100%); height: auto; border-radius: 18px; border: 1px solid var(--border); background: #eef4fa; }
+    section { padding: 28px 0; }
+    h2 { margin: 0 0 8px; font-size: clamp(1.28rem, 2.3vw, 1.65rem); letter-spacing: -.02em; }
+    .sub { margin: 0 0 18px; color: var(--muted); max-width: 72ch; }
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .cards-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 860px) { .cards, .cards-2 { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+    .card h3 { margin: 0 0 7px; font-size: 1rem; letter-spacing: -.01em; }
+    .card p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .card ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: .9rem; }
+    .card li { margin: 4px 0; }
+    .steps { counter-reset: step; display: grid; gap: 10px; }
+    .step { display: flex; gap: 12px; align-items: flex-start; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 13px 15px; }
+    .step-num { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; background: color-mix(in srgb, var(--emerald) 15%, var(--surface)); color: var(--emerald); border: 1px solid color-mix(in srgb, var(--emerald) 40%, var(--border)); display: grid; place-items: center; font-weight: 850; font-size: .84rem; }
+    .step b { display: block; font-size: .93rem; }
+    .step span { color: var(--muted); font-size: .86rem; }
+    .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+    @media (max-width: 760px) { .split { grid-template-columns: 1fr; } }
+    .note-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; font-size: .87rem; color: var(--muted); }
+    .check-list { margin: 8px 0 0; padding-left: 0; list-style: none; display: grid; gap: 7px; font-size: .88rem; color: var(--muted); }
+    .check-list li { display: flex; gap: 8px; align-items: flex-start; }
+    .check-list li::before { content: "✓"; color: var(--emerald); font-weight: 850; flex: 0 0 auto; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 4px 10px; font-size: .74rem; font-weight: 750; background: color-mix(in srgb, var(--primary) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--border)); color: var(--primary); }
+    .badge-amber { background: color-mix(in srgb, var(--amber) 11%, var(--surface)); border-color: color-mix(in srgb, var(--amber) 35%, var(--border)); color: var(--amber); }
+    .lead-en { direction: ltr; border-top: 1px solid var(--border); margin-top: 8px; padding-top: 18px; font-size: .88rem; color: var(--muted); }
+    footer { border-top: 1px solid var(--border); margin-top: 26px; padding: 22px 0 34px; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: .84rem; color: var(--muted); }
+    .foot-links a { color: var(--muted); }
+    .foot-note { margin-top: 10px; font-size: .78rem; color: var(--dim); }
+    html[lang="ar"] .wrap { direction: rtl; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html" data-wt-cta="home"><span class="brand-dot"></span>WaterTech Explained</a>
+      <nav class="nav-links" aria-label="Điều hướng">
+        <a href="index.html#labs-section">30 Lab</a>
+        <a href="tools/index.html">Máy tính</a>
+        <a href="guides/index.html">Cẩm nang</a>
+        <a href="study_pack.html">Study Pack</a>
+        <a href="privacy.html">Quyền riêng tư</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="pill">Dành cho kỹ sư vận hành &amp; hiện trường XLNT · Android + Web/PWA</span>
+          <h1>Trợ lý kỹ thuật xử lý nước — chạy được cả khi mất mạng</h1>
+          <p class="lead">30 lab mô phỏng 60fps, 31 máy tính thiết kế &amp; tra cứu QCVN 14/40:2025, 438 thẻ kỹ thuật, nhận giọng nói offline 6 ngôn ngữ và bộ công cụ hiện trường SV30 · camera bùn · CSV/Excel. <strong>Miễn phí phần lõi, không quảng cáo, không cần tài khoản.</strong></p>
+          <div class="cta-row">
+            <a class="btn btn-primary" id="app-apk-btn" data-wt-cta="apk" href="https://github.com/NgocHuy2210/watertech-explained/releases/download/v2.4.3/WaterTech-Explained-v2.4.3-arm64.apk" download>⬇ Tải APK Android v2.4.3 (61 MB · arm64)</a>
+            <a class="btn btn-secondary" data-wt-cta="pwa" href="#pwa">📱 iPhone / Máy tính — cài PWA</a>
+          </div>
+          <p class="cta-note">APK trực tiếp từ GitHub Release · tự cập nhật lab qua OTA · <strong>Google Play Closed Testing từ 13/01/2027</strong> (xem mục bên dưới). Nếu bạn dùng iPhone, hãy dùng bản Web/PWA — không cần APK.</p>
+          <div class="stats">
+            <div class="stat"><b>30 lab</b><span>Mô phỏng 60fps: Aerotank, MBR, MBBR, SBR, UASB, DAF…</span></div>
+            <div class="stat"><b>438 thẻ</b><span>KB kỹ thuật đã kiểm chứng, kèm máy tính &amp; tra cứu QCVN</span></div>
+            <div class="stat"><b>6 ngôn ngữ</b><span>Việt · Anh · Tây Ban Nha · Nhật · Trung · Ả Rập</span></div>
+            <div class="stat"><b>0 mạng</b><span>STT/TTS offline, KB, Vision &amp; công cụ hiện trường</span></div>
+          </div>
+        </div>
+        <div class="phone-card">
+          <img src="assets/app_preview_home_en.webp" alt="Giao diện WaterTech Explained trên Android" width="420" height="862" loading="eager" decoding="async" />
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Vì sao hợp với kỹ sư vận hành &amp; hiện trường?</h2>
+        <p class="sub">Không phải chatbot chung chung. Mọi câu trả lời đều ưu tiên thẻ kỹ thuật đã kiểm chứng và máy tính xác định; AI chỉ là lớp hỗ trợ opt-in.</p>
+        <div class="cards">
+          <div class="card">
+            <h3>Mất sóng vẫn tra được</h3>
+            <p>Xuống hầm bơm, trạm ngầm, khu công nghiệp không có 4G: KB 438 thẻ + 31 máy tính + tra cứu QCVN 14/40:2025 vẫn chạy, không cần tài khoản.</p>
+          </div>
+          <div class="card">
+            <h3>Nói &amp; nghe tiếng Việt offline</h3>
+            <p>Tải gói nhận giọng nói ~34 MB một lần; giọng đọc Android neural phát ngay cả khi máy bay. Hỗ trợ 6 ngôn ngữ cho đội ngũ đa quốc gia.</p>
+          </div>
+          <div class="card">
+            <h3>Công cụ hiện trường thực chiến</h3>
+            <p>Hẹn giờ SV30, camera đóng dấu GPS + chẩn đoán bùn AI Vision, đo độ ồn máy thổi khí, đo độ dốc, nhật ký ca trực xuất CSV/Excel.</p>
+          </div>
+        </div>
+        <div class="cards cards-2" style="margin-top:14px;">
+          <div class="card">
+            <h3>Học &amp; thiết kế</h3>
+            <ul>
+              <li>Study Pack miễn phí: 200 câu trắc nghiệm, 50 bài toán mẫu, 60 thẻ SRS, in PDF A4.</li>
+              <li>30 lab 60fps + 31 máy tính, 6 ngôn ngữ, giao diện Sáng/Tối.</li>
+              <li>Option A/B/C Process Builder, CAD PDF, AutoCAD .DXF, Excel BOQ (VIP).</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Minh bạch miễn phí vs VIP</h3>
+            <ul>
+              <li><strong>Miễn phí:</strong> 30 lab, máy tính, Study Pack 200 câu, KB offline, STT/TTS 6 ngôn ngữ, Vision bùn, công cụ hiện trường.</li>
+              <li><strong>VIP một lần:</strong> 200 câu AI Deep-RAG/ngày, AI Offline Pro 1.7B/4B, Process Builder A/B/C, 8 bản vẽ CAD PDF, DXF 7 layer, Excel BOQ 5 sheet, tối đa 3 thiết bị (qua Google Play).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="wrap">
+        <h2>Cài Android trong 3 bước</h2>
+        <p class="sub">APK v2.4.3 dành cho Android arm64 (hầu hết điện thoại/tablet từ vài năm gần đây). Khuyến nghị Android 8+ và còn trống ≥ 300 MB.</p>
+        <div class="steps">
+          <div class="step"><span class="step-num">1</span><div><b>Tải APK v2.4.3 (61 MB)</b><span>Bấm nút tải phía trên hoặc <a data-wt-cta="apk" href="https://github.com/NgocHuy2210/watertech-explained/releases/download/v2.4.3/WaterTech-Explained-v2.4.3-arm64.apk" download>mở link tải trực tiếp</a>.</span></div></div>
+          <div class="step"><span class="step-num">2</span><div><b>Mở file vừa tải và cài đặt</b><span>Nếu Android hỏi, cho phép trình duyệt cài ứng dụng không rõ nguồn gốc. Không cần gỡ bản cũ nếu cùng bản v2.x.</span></div></div>
+          <div class="step"><span class="step-num">3</span><div><b>Mở app và thử một việc thật</b><span>Vào 30 Lab hoặc Máy tính để thử ngay; muốn nói offline thì mở <em>Cài đặt → Gói</em> tải gói STT (~34 MB).</span></div></div>
+        </div>
+        <div class="note-box" style="margin-top:12px;">
+          <strong>Lưu ý dung lượng:</strong> AI Offline Pro (1.7B ~1.06 GB, bản Ultra 4B ~2.38 GB) là <em>tùy chọn</em> trong Cài đặt → AI Pro Offline, chỉ nên tải nếu máy đủ RAM (≥ 6–8 GB) và bạn thực sự cần. Không bắt buộc để dùng lab, máy tính, KB, STT/TTS hay Vision.
+        </div>
+      </div>
+    </section>
+
+    <section id="pwa">
+      <div class="wrap">
+        <h2>iPhone, iPad, máy tính — dùng Web/PWA (không cần APK)</h2>
+        <p class="sub">Toàn bộ 30 lab, máy tính, Study Pack và KB chạy trên trình duyệt. Cài thành biểu tượng màn hình chính để dùng gần như app và mở nhanh khi không có mạng.</p>
+        <div class="split">
+          <div class="card">
+            <h3>iPhone / iPad (Safari)</h3>
+            <ul>
+              <li>Mở <a data-wt-cta="web" href="index.html">watertechexplained.tech</a> bằng Safari.</li>
+              <li>Bấm nút <strong>Chia sẻ</strong> (biểu tượng mũi tên lên) → <strong>Thêm vào Màn hình chính</strong> → <strong>Thêm</strong>.</li>
+              <li>Mở app từ màn hình chính; mic offline WebAssembly có thể tải gói ngôn ngữ ~31–37 MB trong app.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Android / Windows / macOS (Chrome, Edge)</h3>
+            <ul>
+              <li>Mở <a data-wt-cta="web" href="index.html">watertechexplained.tech</a>.</li>
+              <li>Chọn menu trình duyệt → <strong>Cài ứng dụng</strong> / <strong>Thêm vào màn hình chính</strong>.</li>
+              <li>Hoặc dùng trực tiếp trên web — không cần đăng ký tài khoản.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="cta-row" style="margin-top:14px;">
+          <a class="btn btn-secondary" data-wt-cta="web" href="index.html">🌐 Mở Web App đầy đủ</a>
+          <a class="btn btn-secondary" data-wt-cta="tools" href="tools/index.html">🧮 Mở 31 máy tính miễn phí</a>
+          <a class="btn btn-secondary" data-wt-cta="labs" href="index.html#labs-section">🧪 Xem 30 lab mô phỏng</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="closed-testing">
+      <div class="wrap">
+        <div class="card" style="padding:20px;">
+          <span class="badge badge-amber">Google Play · Closed Testing</span>
+          <h2 style="margin-top:10px;">Bản Google Play chính thức: đợt Closed Testing bắt đầu 13/01/2027</h2>
+          <p class="sub" style="margin-bottom:10px;">Google yêu cầu các tài khoản nhà phát triển mới có tối thiểu 12 người dùng thật cài và giữ app trong 14 ngày trước khi mở công khai. Mình đang mời các kỹ sư vận hành/hiện trường dùng Android tham gia đợt test này.</p>
+          <ul class="check-list">
+            <li>Đợt test dự kiến kéo dài 14 ngày (13/01 → 27/01/2027); người tham gia cần cài từ Google Play và giữ app trong suốt đợt test.</li>
+            <li>Link nhóm tester + link cài Google Play sẽ được cập nhật tại trang này khi Play mở (chỉ dùng link chính thức, không mua/bán lượt cài).</li>
+            <li>Tester hợp lệ sẽ nhận mã VIP Pro 90 ngày để cảm ơn và dùng thử các tính năng CAD/BOQ/AI nâng cao (chi tiết gửi khi xác nhận tham gia).</li>
+            <li>Trong lúc chờ Play, bạn có thể dùng ngay APK v2.4.3 hoặc bản Web/PWA ở trên — dữ liệu và trải nghiệm lab/KB giống nhau.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="lead-en">
+          <strong>English summary:</strong> WaterTech Explained is an offline-first field toolkit for wastewater operators and environmental engineers: 30 interactive 60fps labs, 31 calculators with QCVN 14/40:2025 lookup, 438 verified knowledge cards, 6-language offline voice STT/TTS, Vision diagnostics and exportable CSV/Excel shift rounds. Core features are free, ad-free and account-free. Download the Android v2.4.3 APK (61 MB, arm64) or install the Web/PWA on iPhone/desktop. Google Play Closed Testing starts January 13, 2027; the official Play link will appear on this page when open.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-links">
+        <a href="index.html">Trang chủ</a>
+        <a href="index.html#labs-section">30 Lab mô phỏng</a>
+        <a href="tools/index.html">31 Máy tính</a>
+        <a href="guides/index.html">Cẩm nang xử lý sự cố</a>
+        <a href="study_pack.html">Study Pack 200 câu</a>
+        <a href="privacy.html" data-wt-cta="privacy">Quyền riêng tư</a>
+      </div>
+      <div class="foot-note">WaterTech Explained · Miễn phí phần lõi · Không quảng cáo · Không bán dữ liệu người dùng.</div>
+    </div>
+  </footer>
+
+  <!-- Privacy-friendly analytics + CTA events (disabled in capture=1/file://) -->
+  <script>
+    (function () {
+      if (location.search.includes("capture=1") || !location.protocol.startsWith("http")) return;
+      window.goatcounter = window.goatcounter || {};
+      window.goatcounter.no_onload = false;
+      var gc = document.createElement("script");
+      gc.setAttribute("data-goatcounter", "https://watertech.goatcounter.com/count");
+      gc.async = true;
+      gc.src = "https://gc.zgo.at/count.js";
+      document.head.appendChild(gc);
+      function track(name) {
+        try {
+          if (window.goatcounter && typeof window.goatcounter.count === "function") {
+            window.goatcounter.count({ path: name, title: name, event: true });
+          }
+        } catch (_) {}
+      }
+      document.addEventListener("click", function (e) {
+        var el = e.target && e.target.closest ? e.target.closest("[data-wt-cta]") : null;
+        if (!el) return;
+        track("cta-" + el.getAttribute("data-wt-cta"));
+      });
+    })();
+  </script>
+</body>
+</html>
