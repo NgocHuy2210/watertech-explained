@@ -1159,8 +1159,10 @@
     .wt-vpack-panel {
       display: none;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
       padding: 10px 14px;
+      max-height: 265px;
+      overflow-y: auto;
       background: var(--bg-elev, #081526);
       border-top: 1px solid var(--border, #1a3550);
       font-size: 11.8px;
@@ -1168,6 +1170,50 @@
       color: var(--fg, #eaf4fc);
     }
     .wt-vpack-panel.open { display: flex; }
+    .wt-vpack-card {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    html[data-wt-mode="light"] .wt-vpack-card,
+    html[data-theme="light"] .wt-vpack-card {
+      background: #f8fafc;
+      border-color: #e2e8f0;
+    }
+    .wt-vpack-subhead {
+      font-weight: 800;
+      font-size: 11.8px;
+      color: var(--fg, #eaf4fc);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    html[data-wt-mode="light"] .wt-vpack-subhead,
+    html[data-theme="light"] .wt-vpack-subhead { color: #0f172a; }
+    .wt-pt-offline-btn {
+      border: 1px solid rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.14);
+      color: #10b981;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .wt-pt-offline-btn:hover { background: rgba(16, 185, 129, 0.24); }
+    html[data-wt-mode="light"] .wt-pt-offline-btn,
+    html[data-theme="light"] .wt-pt-offline-btn {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+      color: #047857;
+    }
     .wt-vpack-head {
       display: flex;
       align-items: center;
@@ -1669,99 +1715,177 @@
 
   const WEB_VPACK_I18N = {
     vi: {
-      pill: "🎙️ Offline",
-      pillReady: "🎙️ Offline ✓",
-      pillTitle: "Cài gói giọng nói Offline (TinyASR WASM) để nói chuyện ngay cả khi mất mạng",
-      title: "🎙️ Giọng nói Offline (TinyASR WASM)",
+      pill: "📦 Offline",
+      pillReady: "📦 Offline ✓",
+      pillTitle: "Quản lý gói Offline cho trình duyệt / iPhone PWA (Ảnh AI, Giọng nói, Công cụ lõi)",
+      title: "📦 Trạm Offline (Trình duyệt / iPhone PWA)",
+      visTitle: "📷 AI Chẩn đoán Ảnh Offline (ONNX · ~10.5 MB)",
+      visEmpty: "Tải 1 lần để nhận diện 6 hiện trạng bể XLNT (bọt trắng, Nocardia, bùn nổi, kỵ khí H₂S...) 100% không cần mạng trên iPhone/Web.",
+      visReady: "Đã lưu mô hình Ảnh AI (~10.5 MB). Mất mạng vẫn bấm 📷 chụp/gửi 1–6 ảnh chẩn đoán ngay lập tức.",
+      visDl: "⬇️ Tải AI Ảnh Offline (~10.5 MB)",
+      visDownloading: (pct) => `⏳ Đang tải AI Ảnh ${pct}%...`,
+      voiceTitle: "🎙️ Giọng nói Offline (TinyASR WASM)",
+      coreTitle: "🧮 Lưu sẵn Công cụ Lõi Offline (~2 MB)",
+      coreEmpty: "Lưu trước Trang chủ, Study Pack, Máy tính SVI/QCVN, Cẩm nang & 438 thẻ KB vào iPhone trước khi xuống hầm/trạm mất sóng.",
+      coreReady: "Đã lưu sẵn Trang chủ, Study Pack, Máy tính & Cẩm nang trên máy — bật Chế độ Máy bay vẫn mở được!",
+      coreDl: "⚡ Lưu sẵn để dùng Offline",
+      coreDownloading: (pct) => `⏳ Đang lưu trang lõi ${pct}%...`,
+      trayOfflineRun: "⚡ Chẩn đoán Offline ngay",
+      trayOfflineGet: "⬇️ Bật Ảnh Offline",
       descEmpty: (nm, mb) => `Tải gói ${nm} (~${mb} MB, Apache-2.0) 1 lần vào trình duyệt / iPhone PWA — đọc câu hỏi 100% không cần mạng tại hầm bơm hoặc nhà máy.`,
       descReady: (nm, mb) => `Đã lưu sẵn ${nm} (${mb} MB) trên thiết bị. Khi mất mạng hoặc rớt sóng, bấm 🎙️ sẽ tự nhận diện 100% Offline.`,
-      dlBtn: (mb) => `⬇️ Tải gói Offline (~${mb} MB)`,
+      dlBtn: (mb) => `⬇️ Tải Giọng nói (~${mb} MB)`,
       downloading: (pct, l, t) => `⏳ Đang tải ${pct}% (${l}/${t} MB)...`,
       unpacking: "⏳ Đang giải nén & lưu bộ nhớ đệm...",
       readyBadge: "✅ Sẵn sàng Offline",
-      delBtn: "🗑️ Xóa gói",
+      delBtn: "🗑️ Xóa",
       needNet: "⚠️ Cần kết nối mạng ngắn 1 lần để tải gói Offline về máy.",
-      unsupported: "Trình duyệt này chưa hỗ trợ WebAssembly / DecompressionStream cho STT Offline.",
+      unsupported: "Trình duyệt này chưa hỗ trợ WebAssembly / CacheStorage cho gói Offline.",
       missingPrompt: (nm, mb) => `Chưa tải gói giọng nói Offline (${nm} · ~${mb} MB) — kết nối mạng rồi bấm nút tải ngay bên trên.`,
     },
     en: {
-      pill: "🎙️ Offline",
-      pillReady: "🎙️ Offline ✓",
-      pillTitle: "Download Offline Voice STT (TinyASR WASM) to speak without internet",
-      title: "🎙️ Offline Voice STT (TinyASR WASM)",
+      pill: "📦 Offline",
+      pillReady: "📦 Offline ✓",
+      pillTitle: "Manage Offline Packs for Browser / iPhone PWA (Photo AI, Voice STT, Core Tools)",
+      title: "📦 Offline Hub (Browser / iPhone PWA)",
+      visTitle: "📷 Offline Photo Vision AI (ONNX · ~10.5 MB)",
+      visEmpty: "Download once to screen 6 basin states (white foam, Nocardia, rising sludge, septic H₂S...) 100% offline on iPhone/Web.",
+      visReady: "Offline Photo AI cached (~10.5 MB). Tap 📷 anytime without signal to diagnose 1–6 plant photos locally.",
+      visDl: "⬇️ Download Photo AI (~10.5 MB)",
+      visDownloading: (pct) => `⏳ Downloading Photo AI ${pct}%...`,
+      voiceTitle: "🎙️ Offline Voice STT (TinyASR WASM)",
+      coreTitle: "🧮 Pre-cache Core Offline Tools (~2 MB)",
+      coreEmpty: "Save Homepage, Study Pack, SVI Calculator, Guides & 438 KB cards to your iPhone before entering zero-signal basements.",
+      coreReady: "Core pages (Study Pack, SVI Calculator, Guides & Aerotank Lab) cached — ready for Airplane Mode!",
+      coreDl: "⚡ Save Core Tools Offline",
+      coreDownloading: (pct) => `⏳ Caching core pages ${pct}%...`,
+      trayOfflineRun: "⚡ Diagnose Offline",
+      trayOfflineGet: "⬇️ Enable Offline Vision",
       descEmpty: (nm, mb) => `Download ${nm} (~${mb} MB, Apache-2.0) once into your browser / iPhone PWA for 100% offline speech-to-text in basements & remote plants.`,
       descReady: (nm, mb) => `${nm} (${mb} MB) is cached on this device. Tap 🎙️ anytime offline for local speech recognition.`,
-      dlBtn: (mb) => `⬇️ Download Offline Pack (~${mb} MB)`,
+      dlBtn: (mb) => `⬇️ Download Voice (~${mb} MB)`,
       downloading: (pct, l, t) => `⏳ Downloading ${pct}% (${l}/${t} MB)...`,
       unpacking: "⏳ Unpacking & saving to CacheStorage...",
       readyBadge: "✅ Offline Ready",
       delBtn: "🗑️ Remove",
-      needNet: "⚠️ Connect briefly to download the offline speech pack once.",
-      unsupported: "This browser does not support WebAssembly / DecompressionStream for offline STT.",
+      needNet: "⚠️ Connect briefly to download the offline pack once.",
+      unsupported: "This browser does not support WebAssembly / CacheStorage for offline packs.",
       missingPrompt: (nm, mb) => `Offline Voice pack (${nm} · ~${mb} MB) not cached yet — tap Download above when online.`,
     },
     es: {
-      pill: "🎙️ Offline",
-      pillReady: "🎙️ Offline ✓",
-      pillTitle: "Instala voz Offline (TinyASR WASM) para dictar sin conexión",
-      title: "🎙️ Voz Offline (TinyASR WASM)",
+      pill: "📦 Offline",
+      pillReady: "📦 Offline ✓",
+      pillTitle: "Gestionar paquetes Offline (IA de Fotos, Voz STT y Herramientas)",
+      title: "📦 Centro Offline (Navegador / iPhone PWA)",
+      visTitle: "📷 IA de Diagnóstico de Fotos Offline (~10.5 MB)",
+      visEmpty: "Descarga una vez para diagnosticar 6 estados del reactor (espuma, Nocardia, lodo flotante, H₂S) 100% sin señal.",
+      visReady: "IA de Fotos Offline lista (~10.5 MB). Toca 📷 sin internet para analizar 1–6 fotos localmente.",
+      visDl: "⬇️ Descargar IA Fotos (~10.5 MB)",
+      visDownloading: (pct) => `⏳ Descargando IA Fotos ${pct}%...`,
+      voiceTitle: "🎙️ Voz Offline (TinyASR WASM)",
+      coreTitle: "🧮 Guardar Herramientas Clave Offline (~2 MB)",
+      coreEmpty: "Guarda Inicio, Study Pack, Calculadora SVI y Guías antes de entrar a planta sin señal.",
+      coreReady: "Páginas clave guardadas en caché — listas en Modo Avión.",
+      coreDl: "⚡ Guardar herramientas Offline",
+      coreDownloading: (pct) => `⏳ Guardando ${pct}%...`,
+      trayOfflineRun: "⚡ Diagnosticar Offline",
+      trayOfflineGet: "⬇️ Activar Fotos Offline",
       descEmpty: (nm, mb) => `Descarga ${nm} (~${mb} MB) una vez en tu navegador / PWA para transcribir 100% sin internet en planta.`,
       descReady: (nm, mb) => `${nm} (${mb} MB) guardado en este dispositivo. Toca 🎙️ sin señal para dictar Offline.`,
-      dlBtn: (mb) => `⬇️ Descargar paquete (~${mb} MB)`,
+      dlBtn: (mb) => `⬇️ Descargar Voz (~${mb} MB)`,
       downloading: (pct, l, t) => `⏳ Descargando ${pct}% (${l}/${t} MB)...`,
       unpacking: "⏳ Descomprimiendo y guardando...",
       readyBadge: "✅ Listo Offline",
       delBtn: "🗑️ Borrar",
       needNet: "⚠️ Conéctate brevemente una vez para descargar el paquete Offline.",
-      unsupported: "Este navegador no admite WebAssembly / DecompressionStream.",
+      unsupported: "Este navegador no admite WebAssembly / CacheStorage.",
       missingPrompt: (nm, mb) => `Falta el paquete Offline (${nm} · ~${mb} MB) — descárgalo arriba al tener red.`,
     },
     ja: {
-      pill: "🎙️ オフライン",
-      pillReady: "🎙️ オフライン ✓",
-      pillTitle: "オフライン音声認識 (TinyASR WASM) パックを管理",
-      title: "🎙️ オフライン音声認識 (TinyASR WASM)",
+      pill: "📦 オフライン",
+      pillReady: "📦 オフライン ✓",
+      pillTitle: "オフライン機能管理（写真AI・音声STT・主要ツール）",
+      title: "📦 オフラインパック (ブラウザ / iPhone PWA)",
+      visTitle: "📷 オフライン写真診断 AI (ONNX・約10.5 MB)",
+      visEmpty: "一度保存すれば圏外でも 6 種の槽状態（白泡・ノカルジア・汚泥浮上・腐敗等）を端末内で診断できます。",
+      visReady: "写真診断 AI 保存済み（約10.5 MB）。圏外でも 📷 から 1〜6 枚を即座に診断できます。",
+      visDl: "⬇️ 写真 AI を保存（約10.5 MB）",
+      visDownloading: (pct) => `⏳ 写真 AI を保存中 ${pct}%...`,
+      voiceTitle: "🎙️ オフライン音声認識 (TinyASR WASM)",
+      coreTitle: "🧮 主要ツールを事前保存（約2 MB）",
+      coreEmpty: "圏外の現場へ入る前にホーム・試験対策・SVI計算・ガイドを事前キャッシュします。",
+      coreReady: "主要ページを保存済み — 機内モードでも開けます！",
+      coreDl: "⚡ 主要ツールを保存",
+      coreDownloading: (pct) => `⏳ キャッシュ中 ${pct}%...`,
+      trayOfflineRun: "⚡ オフライン診断",
+      trayOfflineGet: "⬇️ 写真オフラインを有効化",
       descEmpty: (nm, mb) => `${nm}（約${mb} MB）を一度ダウンロードすると、地下ポンプ室や圏外でも 100% オフライン音声入力が使えます。`,
       descReady: (nm, mb) => `${nm}（${mb} MB）を保存済みです。圏外でも 🎙️ からそのまま音声質問できます。`,
-      dlBtn: (mb) => `⬇️ パックをダウンロード（約${mb} MB）`,
+      dlBtn: (mb) => `⬇️ 音声パックを保存（約${mb} MB）`,
       downloading: (pct, l, t) => `⏳ ダウンロード中 ${pct}% (${l}/${t} MB)...`,
       unpacking: "⏳ 展開してキャッシュ保存中...",
       readyBadge: "✅ オフライン準備完了",
       delBtn: "🗑️ 削除",
       needNet: "⚠️ 初回ダウンロードには一時的なネット接続が必要です。",
-      unsupported: "このブラウザはオフライン音声認識 (WASM) に未対応です。",
+      unsupported: "このブラウザはオフライン WASM パックに未対応です。",
       missingPrompt: (nm, mb) => `オフライン音声パック（${nm}・約${mb} MB）が未保存です。オンライン時に上から取得してください。`,
     },
     zh: {
-      pill: "🎙️ 离线语音",
-      pillReady: "🎙️ 离线语音 ✓",
-      pillTitle: "下载离线语音识别包 (TinyASR WASM)，无网也能语音提问",
-      title: "🎙️ 离线语音识别 (TinyASR WASM)",
+      pill: "📦 离线包",
+      pillReady: "📦 离线包 ✓",
+      pillTitle: "管理浏览器 / iPhone PWA 离线包（AI 照片识病、离线语音、核心工具）",
+      title: "📦 离线中心（浏览器 / iPhone PWA）",
+      visTitle: "📷 离线照片诊断 AI（ONNX · 约 10.5 MB）",
+      visEmpty: "下载一次即可在 iPhone/浏览器 100% 离线识别 6 类水池工况（白泡、诺卡氏菌、浮泥、发黑厌氧等）。",
+      visReady: "已缓存离线照片 AI（约 10.5 MB）。无网时点 📷 即可本地诊断 1–6 张现场照片。",
+      visDl: "⬇️ 下载离线照片 AI（约 10.5 MB）",
+      visDownloading: (pct) => `⏳ 正在下载照片 AI ${pct}%...`,
+      voiceTitle: "🎙️ 离线语音识别 (TinyASR WASM)",
+      coreTitle: "🧮 预存核心离线工具（约 2 MB）",
+      coreEmpty: "进入无信号泵房前一键缓存首页、备考题库、SVI 计算器与排查手册。",
+      coreReady: "核心页面已缓存 — 开启飞行模式也能正常使用！",
+      coreDl: "⚡ 一键缓存核心工具",
+      coreDownloading: (pct) => `⏳ 正在缓存 ${pct}%...`,
+      trayOfflineRun: "⚡ 立即离线诊断",
+      trayOfflineGet: "⬇️ 开启离线识图",
       descEmpty: (nm, mb) => `下载一次 ${nm}（约 ${mb} MB）到浏览器缓存，断网或在地下泵房也能 100% 离线语音提问。`,
       descReady: (nm, mb) => `已缓存 ${nm}（${mb} MB）。断网时点击 🎙️ 即可自动本地识别。`,
-      dlBtn: (mb) => `⬇️ 下载离线包（约 ${mb} MB）`,
+      dlBtn: (mb) => `⬇️ 下载离线语音（约 ${mb} MB）`,
       downloading: (pct, l, t) => `⏳ 正在下载 ${pct}% (${l}/${t} MB)...`,
       unpacking: "⏳ 正在解压并写入缓存...",
       readyBadge: "✅ 离线就绪",
       delBtn: "🗑️ 删除",
-      needNet: "⚠️ 首次下载离线语音包需要短暂联网。",
-      unsupported: "当前浏览器不支持离线语音识别所需的 WebAssembly / DecompressionStream。",
+      needNet: "⚠️ 首次下载离线包需要短暂联网。",
+      unsupported: "当前浏览器不支持离线包所需的 WebAssembly / CacheStorage。",
       missingPrompt: (nm, mb) => `尚未缓存离线语音包（${nm} · 约 ${mb} MB），请在联网后点击上方下载。`,
     },
     ar: {
-      pill: "🎙️ محلي",
-      pillReady: "🎙️ محلي ✓",
-      pillTitle: "تنزيل حزمة الصوت المحلية (TinyASR WASM) للتحدث بدون إنترنت",
-      title: "🎙️ تحويل الصوت بدون إنترنت (TinyASR)",
+      pill: "📦 أوفلاين",
+      pillReady: "📦 أوفلاين ✓",
+      pillTitle: "إدارة حزم الأوفلاين (تشخيص الصور، الصوت، والأدوات الأساسية)",
+      title: "📦 مركز الأوفلاين (المتصفح / iPhone PWA)",
+      visTitle: "📷 تشخيص الصور أوفلاين (ONNX · ~10.5 MB)",
+      visEmpty: "نزّل النموذج مرة واحدة لتشخيص 6 حالات لحوض المعالجة (رغوة، نوكارديا، طفو الحمأة، H₂S) بدون إنترنت.",
+      visReady: "نموذج تشخيص الصور محفوظ (~10.5 MB). اضغط 📷 بدون إنترنت لفحص 1–6 صور محلياً.",
+      visDl: "⬇️ تنزيل تشخيص الصور (~10.5 MB)",
+      visDownloading: (pct) => `⏳ جارٍ تنزيل نموذج الصور ${pct}%...`,
+      voiceTitle: "🎙️ تحويل الصوت أوفلاين (TinyASR)",
+      coreTitle: "🧮 حفظ الأدوات الأساسية أوفلاين (~2 MB)",
+      coreEmpty: "احفظ الصفحة الرئيسية وحزمة الدراسة وحاسبة SVI والأدلة قبل دخول المواقع بدون تغطية.",
+      coreReady: "تم حفظ الصفحات الأساسية — جاهزة في وضع الطيران!",
+      coreDl: "⚡ حفظ الأدوات أوفلاين",
+      coreDownloading: (pct) => `⏳ جارٍ الحفظ ${pct}%...`,
+      trayOfflineRun: "⚡ فحص أوفلاين الآن",
+      trayOfflineGet: "⬇️ تفعيل صور أوفلاين",
       descEmpty: (nm, mb) => `نزّل حزمة ${nm} (~${mb} MB) مرة واحدة داخل المتصفح للتحدث 100% بدون اتصال في المحطة.`,
       descReady: (nm, mb) => `تم حفظ ${nm} (${mb} MB) على جهازك. اضغط 🎙️ في أي وقت بدون إنترنت.`,
-      dlBtn: (mb) => `⬇️ تنزيل الحزمة (~${mb} MB)`,
+      dlBtn: (mb) => `⬇️ تنزيل الصوت (~${mb} MB)`,
       downloading: (pct, l, t) => `⏳ جارٍ التنزيل ${pct}% (${l}/${t} MB)...`,
       unpacking: "⏳ جارٍ فك الضغط والحفظ...",
       readyBadge: "✅ جاهز بدون إنترنت",
       delBtn: "🗑️ حذف",
       needNet: "⚠️ يلزم اتصال قصير بالإنترنت لتنزيل الحزمة مرة واحدة.",
-      unsupported: "المتصفح لا يدعم WebAssembly / DecompressionStream للتحويل المحلي.",
+      unsupported: "المتصفح لا يدعم WebAssembly / CacheStorage.",
       missingPrompt: (nm, mb) => `حزمة الصوت المحلية (${nm} · ~${mb} MB) غير محفوظة بعد — نزّلها أعلاه عند توفر الاتصال.`,
     },
   };
@@ -2981,7 +3105,32 @@
   /* ── Distilled 6-Language Neural Semantic Router Loader (1.06 MB INT8, < 1 ms, Zero Hallucination) ── */
   const ROUTER_JS_URL = `${ASSETS_PREFIX}kb_semantic_router.js?v=7`;
   const WEB_STT_JS_URL = `${ASSETS_PREFIX}tinyasr_web_stt.js?v=2`;
+  const WEB_VISION_JS_URL = `${ASSETS_PREFIX}vision_web_offline.js?v=1`;
   let webSttScriptPromise = null;
+  let webVisionScriptPromise = null;
+  function ensureWebOfflineVision() {
+    if (window.WaterTechWebOfflineVision) {
+      return Promise.resolve(window.WaterTechWebOfflineVision);
+    }
+    if (webVisionScriptPromise) return webVisionScriptPromise;
+    webVisionScriptPromise = new Promise((resolve) => {
+      try {
+        const s = document.createElement("script");
+        s.src = WEB_VISION_JS_URL;
+        s.async = true;
+        s.onload = () => resolve(window.WaterTechWebOfflineVision || null);
+        s.onerror = () => {
+          webVisionScriptPromise = null;
+          resolve(null);
+        };
+        document.head.appendChild(s);
+      } catch (_) {
+        webVisionScriptPromise = null;
+        resolve(null);
+      }
+    });
+    return webVisionScriptPromise;
+  }
   function ensureWebOfflineStt() {
     if (window.WaterTechWebOfflineStt) {
       return Promise.resolve(window.WaterTechWebOfflineStt);
@@ -3617,6 +3766,12 @@
     let webSttProgressState = null;
     let webSttPanelOpen = false;
     let webSttPanelError = "";
+    let webVisionInstalled = false;
+    let webVisionDownloading = false;
+    let webVisionPct = 0;
+    let webCoreCached = localStorage.getItem("wt_pwa_core_cached_v1") === "1";
+    let webCoreDownloading = false;
+    let webCorePct = 0;
     const startersBox = drawer.querySelector("#wt-starters");
     const form = drawer.querySelector("#wt-form");
     const input = drawer.querySelector("#wt-input");
@@ -4536,11 +4691,12 @@
       }
       const curLang = String(detectStaticLang() || "en").toLowerCase().slice(0, 2);
       const t = getWebVpackText(curLang);
-      const isReady = webSttInstalledLangs.has(curLang);
+      const isVoiceReady = webSttInstalledLangs.has(curLang);
+      const anyReady = isVoiceReady || webVisionInstalled || webCoreCached;
       footVpackBtn.style.display = "inline-flex";
-      footVpackBtn.textContent = isReady ? t.pillReady : t.pill;
+      footVpackBtn.textContent = anyReady ? t.pillReady : t.pill;
       footVpackBtn.title = t.pillTitle;
-      footVpackBtn.classList.toggle("ready", isReady);
+      footVpackBtn.classList.toggle("ready", anyReady);
 
       if (!webSttPanelOpen) {
         vpackPanel.classList.remove("open");
@@ -4553,38 +4709,82 @@
       const cachedMb = webSttStatusCache && webSttStatusCache.cachedBytes
         ? (webSttStatusCache.cachedBytes / (1024 * 1024)).toFixed(1)
         : String(meta.totalDlMb);
-      const supported = !window.WaterTechWebOfflineStt || window.WaterTechWebOfflineStt.isSupported();
+      const sttSupported = !window.WaterTechWebOfflineStt || window.WaterTechWebOfflineStt.isSupported();
+      const visSupported = !window.WaterTechWebOfflineVision || window.WaterTechWebOfflineVision.isSupported();
       const pct = webSttProgressState ? webSttProgressState.pct : 0;
 
-      let actHtml = "";
-      if (!supported) {
-        actHtml = `<span class="wt-vpack-desc" style="color:#f59e0b;">${escapeHtml(t.unsupported)}</span>`;
+      let visActHtml = "";
+      if (!visSupported) {
+        visActHtml = `<span class="wt-vpack-desc" style="color:#f59e0b;">${escapeHtml(t.unsupported)}</span>`;
+      } else if (webVisionDownloading) {
+        visActHtml = `<button type="button" class="wt-vpack-btn" disabled>${escapeHtml(t.visDownloading(webVisionPct))}</button>`;
+      } else if (webVisionInstalled) {
+        visActHtml = `<span class="wt-vpack-badge">${escapeHtml(t.readyBadge)}</span>` +
+          `<button type="button" class="wt-vpack-btn danger" id="wt-vis-del">${escapeHtml(t.delBtn)}</button>`;
+      } else {
+        visActHtml = `<button type="button" class="wt-vpack-btn" id="wt-vis-dl">${escapeHtml(t.visDl)}</button>`;
+      }
+
+      let sttActHtml = "";
+      if (!sttSupported) {
+        sttActHtml = `<span class="wt-vpack-desc" style="color:#f59e0b;">${escapeHtml(t.unsupported)}</span>`;
       } else if (webSttDownloading) {
         const lbl = webSttProgressState && webSttProgressState.phase === "unpack"
           ? t.unpacking
           : t.downloading(pct, (webSttProgressState && webSttProgressState.loadedMb) || 0, (webSttProgressState && webSttProgressState.totalMb) || meta.totalDlMb);
-        actHtml = `<button type="button" class="wt-vpack-btn" disabled>${escapeHtml(lbl)}</button>`;
-      } else if (isReady) {
-        actHtml = `<span class="wt-vpack-badge">${escapeHtml(t.readyBadge)}</span>` +
+        sttActHtml = `<button type="button" class="wt-vpack-btn" disabled>${escapeHtml(lbl)}</button>`;
+      } else if (isVoiceReady) {
+        sttActHtml = `<span class="wt-vpack-badge">${escapeHtml(t.readyBadge)}</span>` +
           `<button type="button" class="wt-vpack-btn danger" id="wt-vpack-del">${escapeHtml(t.delBtn)}</button>`;
       } else {
-        actHtml = `<button type="button" class="wt-vpack-btn" id="wt-vpack-dl">${escapeHtml(t.dlBtn(meta.totalDlMb))}</button>`;
+        sttActHtml = `<button type="button" class="wt-vpack-btn" id="wt-vpack-dl">${escapeHtml(t.dlBtn(meta.totalDlMb))}</button>`;
+      }
+
+      let coreActHtml = "";
+      if (webCoreDownloading) {
+        coreActHtml = `<button type="button" class="wt-vpack-btn" disabled>${escapeHtml(t.coreDownloading(webCorePct))}</button>`;
+      } else if (webCoreCached) {
+        coreActHtml = `<span class="wt-vpack-badge">${escapeHtml(t.readyBadge)}</span>` +
+          `<button type="button" class="wt-vpack-btn" id="wt-core-dl">${escapeHtml(t.coreDl)}</button>`;
+      } else {
+        coreActHtml = `<button type="button" class="wt-vpack-btn" id="wt-core-dl">${escapeHtml(t.coreDl)}</button>`;
       }
 
       vpackPanel.innerHTML =
         `<div class="wt-vpack-head"><span>${escapeHtml(t.title)}</span><button type="button" class="wt-vpack-close" id="wt-vpack-close" aria-label="Close">×</button></div>` +
-        `<div class="wt-vpack-desc">${escapeHtml(isReady ? t.descReady(meta.name, cachedMb) : t.descEmpty(meta.name, meta.totalDlMb))}</div>` +
         (webSttPanelError ? `<div class="wt-vpack-desc" style="color:#f59e0b;font-weight:700;">${escapeHtml(webSttPanelError)}</div>` : "") +
-        `<div class="wt-vpack-prog${webSttDownloading ? " active" : ""}"><i style="width:${pct}%"></i></div>` +
-        `<div class="wt-vpack-acts">${actHtml}</div>`;
+        `<div class="wt-vpack-card">` +
+          `<div class="wt-vpack-subhead"><span>${escapeHtml(t.visTitle)}</span></div>` +
+          `<div class="wt-vpack-desc">${escapeHtml(webVisionInstalled ? t.visReady : t.visEmpty)}</div>` +
+          `<div class="wt-vpack-prog${webVisionDownloading ? " active" : ""}"><i style="width:${webVisionPct}%"></i></div>` +
+          `<div class="wt-vpack-acts">${visActHtml}</div>` +
+        `</div>` +
+        `<div class="wt-vpack-card">` +
+          `<div class="wt-vpack-subhead"><span>${escapeHtml(t.voiceTitle)}</span></div>` +
+          `<div class="wt-vpack-desc">${escapeHtml(isVoiceReady ? t.descReady(meta.name, cachedMb) : t.descEmpty(meta.name, meta.totalDlMb))}</div>` +
+          `<div class="wt-vpack-prog${webSttDownloading ? " active" : ""}"><i style="width:${pct}%"></i></div>` +
+          `<div class="wt-vpack-acts">${sttActHtml}</div>` +
+        `</div>` +
+        `<div class="wt-vpack-card">` +
+          `<div class="wt-vpack-subhead"><span>${escapeHtml(t.coreTitle)}</span></div>` +
+          `<div class="wt-vpack-desc">${escapeHtml(webCoreCached ? t.coreReady : t.coreEmpty)}</div>` +
+          `<div class="wt-vpack-prog${webCoreDownloading ? " active" : ""}"><i style="width:${webCorePct}%"></i></div>` +
+          `<div class="wt-vpack-acts">${coreActHtml}</div>` +
+        `</div>`;
       vpackPanel.classList.add("open");
 
       const closeEl = vpackPanel.querySelector("#wt-vpack-close");
       if (closeEl) closeEl.addEventListener("click", () => { webSttPanelOpen = false; webSttPanelError = ""; renderWebVoicePackPanel(); });
+      const visDlEl = vpackPanel.querySelector("#wt-vis-dl");
+      if (visDlEl) visDlEl.addEventListener("click", () => startWebVisionPackDownload());
+      const visDelEl = vpackPanel.querySelector("#wt-vis-del");
+      if (visDelEl) visDelEl.addEventListener("click", () => removeWebVisionPack());
       const dlEl = vpackPanel.querySelector("#wt-vpack-dl");
       if (dlEl) dlEl.addEventListener("click", () => startWebVoicePackDownload(curLang));
       const delEl = vpackPanel.querySelector("#wt-vpack-del");
       if (delEl) delEl.addEventListener("click", () => removeWebVoicePack(curLang));
+      const coreDlEl = vpackPanel.querySelector("#wt-core-dl");
+      if (coreDlEl) coreDlEl.addEventListener("click", () => startCoreOfflinePrecache());
     }
 
     async function syncWebVoicePackUi(probeCache) {
@@ -4593,22 +4793,135 @@
         return;
       }
       renderWebVoicePackPanel();
-      if (!probeCache && !window.WaterTechWebOfflineStt) return;
+      if (!probeCache && !window.WaterTechWebOfflineStt && !window.WaterTechWebOfflineVision) return;
       try {
-        const api = await ensureWebOfflineStt();
-        if (!api || !api.isSupported()) {
-          renderWebVoicePackPanel();
-          return;
+        const [sttApi, visApi] = await Promise.all([
+          ensureWebOfflineStt().catch(() => null),
+          ensureWebOfflineVision().catch(() => null),
+        ]);
+        if (sttApi && sttApi.isSupported()) {
+          const curLang = String(detectStaticLang() || "en").toLowerCase().slice(0, 2);
+          const st = await sttApi.status(curLang);
+          webSttStatusCache = st;
+          webSttInstalledLangs.clear();
+          if (st && Array.isArray(st.installedLangs)) {
+            st.installedLangs.forEach((lc) => webSttInstalledLangs.add(lc));
+          }
         }
-        const curLang = String(detectStaticLang() || "en").toLowerCase().slice(0, 2);
-        const st = await api.status(curLang);
-        webSttStatusCache = st;
-        webSttInstalledLangs.clear();
-        if (st && Array.isArray(st.installedLangs)) {
-          st.installedLangs.forEach((lc) => webSttInstalledLangs.add(lc));
+        if (visApi && visApi.isSupported()) {
+          webVisionInstalled = await visApi.hasPack();
         }
         renderWebVoicePackPanel();
+        if (chatPendingPhotos.length) renderChatPhotoTray();
       } catch (_) {}
+    }
+
+    async function startWebVisionPackDownload() {
+      if (webVisionDownloading) return;
+      const curLang = String(detectStaticLang() || "en").toLowerCase().slice(0, 2);
+      const t = getWebVpackText(curLang);
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        webSttPanelError = t.needNet;
+        renderWebVoicePackPanel();
+        return;
+      }
+      webVisionDownloading = true;
+      webVisionPct = 2;
+      webSttPanelError = "";
+      renderWebVoicePackPanel();
+      try {
+        const api = await ensureWebOfflineVision();
+        if (!api || !api.isSupported()) throw new Error(t.unsupported);
+        await api.downloadPack((ev) => {
+          webVisionPct = Math.max(webVisionPct, Math.min(100, Number(ev && ev.pct) || 0));
+          renderWebVoicePackPanel();
+        });
+        webVisionInstalled = await api.hasPack();
+      } catch (err) {
+        webSttPanelError = String((err && err.message) || err || "Vision download failed");
+      } finally {
+        webVisionDownloading = false;
+        renderWebVoicePackPanel();
+        if (chatPendingPhotos.length) renderChatPhotoTray();
+      }
+    }
+
+    async function removeWebVisionPack() {
+      try {
+        const api = await ensureWebOfflineVision();
+        if (api) await api.deletePack();
+        webVisionInstalled = false;
+        webSttPanelError = "";
+        renderWebVoicePackPanel();
+        if (chatPendingPhotos.length) renderChatPhotoTray();
+      } catch (err) {
+        webSttPanelError = String((err && err.message) || err || "Delete failed");
+        renderWebVoicePackPanel();
+      }
+    }
+
+    async function startCoreOfflinePrecache() {
+      if (webCoreDownloading) return;
+      const curLang = String(detectStaticLang() || "en").toLowerCase().slice(0, 2);
+      const t = getWebVpackText(curLang);
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        webSttPanelError = t.needNet;
+        renderWebVoicePackPanel();
+        return;
+      }
+      if (typeof caches === "undefined") {
+        webSttPanelError = t.unsupported;
+        renderWebVoicePackPanel();
+        return;
+      }
+      webCoreDownloading = true;
+      webCorePct = 5;
+      webSttPanelError = "";
+      renderWebVoicePackPanel();
+      const rootOrigin = location.origin;
+      const urls = [
+        "/",
+        "/index.html",
+        "/app.html",
+        "/study_pack.html",
+        "/tools/vi/index.html",
+        "/tools/vi/svi-fm-ratio-sludge-age-calculator.html",
+        "/tools/index.html",
+        "/tools/svi-fm-ratio-sludge-age-calculator.html",
+        "/guides/vi/index.html",
+        "/guides/index.html",
+        "/simulations/aerotank_ecosystem.html",
+        "/assets/public_kb.json",
+        "/assets/kb_semantic_router.js?v=7",
+        "/assets/models/wt_kb_router.json?v=6",
+      ];
+      try {
+        const names = await caches.keys();
+        const targetName = names.find((k) => k.startsWith("watertech-pwa-")) || "watertech-pwa-v100";
+        const cache = await caches.open(targetName);
+        let okCount = 0;
+        for (let i = 0; i < urls.length; i++) {
+          const full = rootOrigin + urls[i];
+          try {
+            const resp = await fetch(full, { credentials: "same-origin" });
+            if (resp && resp.ok) {
+              await cache.put(full, resp.clone());
+              okCount++;
+            }
+          } catch (_) {}
+          webCorePct = Math.max(8, Math.round(((i + 1) / urls.length) * 100));
+          renderWebVoicePackPanel();
+        }
+        if (okCount > 0) {
+          webCoreCached = true;
+          try { localStorage.setItem("wt_pwa_core_cached_v1", "1"); } catch (_) {}
+        }
+      } catch (err) {
+        webSttPanelError = String((err && err.message) || err || "Pre-cache failed");
+      } finally {
+        webCoreDownloading = false;
+        renderWebVoicePackPanel();
+      }
     }
 
     async function startWebVoicePackDownload(langCode) {
@@ -5923,10 +6236,19 @@
         return;
       }
       photoTray.classList.add("open");
+      const curLang = String(detectStaticLang() || "en").toLowerCase().slice(0, 2);
+      const vt = getWebVpackText(curLang);
+      const showWebOfflineBtn = !isNativeBridge() && !hasNativeOfflineVoice();
+      const offBtnHtml = showWebOfflineBtn
+        ? `<button type="button" class="wt-pt-offline-btn" id="wt-pt-offline-btn">${escHtmlSimple(webVisionInstalled ? vt.trayOfflineRun : vt.trayOfflineGet)}</button>`
+        : "";
       photoTray.innerHTML = `
         <div class="wt-pt-head">
           <span>${escHtmlSimple(cp.tray(n))}</span>
-          <button type="button" class="wt-pt-clear" id="wt-pt-clear">${escHtmlSimple(cp.clear)}</button>
+          <span style="display:inline-flex;align-items:center;gap:6px;">
+            ${offBtnHtml}
+            <button type="button" class="wt-pt-clear" id="wt-pt-clear">${escHtmlSimple(cp.clear)}</button>
+          </span>
         </div>
         <div class="wt-pt-strip">
           ${chatPendingPhotos.map((p, idx) => `
@@ -5937,6 +6259,21 @@
           ${n < 6 ? `<button type="button" class="wt-pt-add" id="wt-pt-add" aria-label="Add photo">＋<small>${escHtmlSimple(cp.add)}</small></button>` : ""}
         </div>
       `;
+      const offBtn = photoTray.querySelector("#wt-pt-offline-btn");
+      if (offBtn) {
+        offBtn.addEventListener("click", () => {
+          if (webVisionInstalled) {
+            const q = input.value.trim();
+            input.value = "";
+            runChatPhotoTriage({ symptomText: q, forceOffline: true });
+          } else {
+            webSttPanelOpen = true;
+            webSttPanelError = "";
+            syncWebVoicePackUi(true);
+            if (vpackPanel) vpackPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        });
+      }
       const clr = photoTray.querySelector("#wt-pt-clear");
       if (clr) clr.addEventListener("click", () => { chatPendingPhotos = []; renderChatPhotoTray(); });
       const addB = photoTray.querySelector("#wt-pt-add");
@@ -6087,7 +6424,72 @@
       paint();
     }
 
-    async function runChatPhotoTriage({ isFollowUp = false, forceConclude = false, symptomText = "", answers = [], extraNote = "", caseRef = null } = {}) {
+    function buildOfflineVisionTriagePayload(res, uiLang) {
+      const vi = String(uiLang || "en").toLowerCase().startsWith("vi");
+      const info = res.primary_info || {};
+      const confPct = Math.round((res.primary_confidence || 0) * 100);
+      const isNon = res.primary_class === "other_non_basin";
+      const topPhoto = res.per_photo && res.per_photo[0];
+      const hyps = ((topPhoto && topPhoto.result && topPhoto.result.probabilities) || []).slice(0, 3).map((pr) => {
+        const ci = window.WaterTechWebOfflineVision
+          ? window.WaterTechWebOfflineVision.getClassInfo(pr.id, uiLang)
+          : { name: pr.id };
+        return {
+          name: ci.name || pr.id,
+          likelihood_pct: Math.max(1, Math.round((pr.probability || 0) * 100)),
+          supporting: pr.id === res.primary_class ? [info.obs || ""] : [],
+          missing_or_against: [],
+        };
+      });
+      const obsList = (res.per_photo || []).map((p) => ({
+        photo_index: p.index,
+        scene: `${Math.round((p.result.confidence || 0) * 100)}% · ${p.result.inference_ms || 0}ms`,
+        findings: `${(p.info && p.info.name) || p.result.top_class} — ${(p.info && p.info.obs) || ""}`,
+      }));
+      return {
+        ok: true,
+        status: isNon ? "non_wastewater" : "concluded",
+        confidence_pct: confPct,
+        photo_count: res.photo_count || 1,
+        case_title: `⚡ ${info.name || res.primary_class}`,
+        photo_observations: obsList,
+        hypotheses: hyps,
+        prescription: {
+          immediate_0_24h: info.imm || [],
+          do_not_do: info.avoid || [],
+          stabilize_3_14d: info.stab || [],
+          safety_and_standards: vi
+            ? `Chẩn đoán 100% Offline trên máy (ONNX WASM · ${res.total_inference_ms}ms · 0 mạng). Khi có mạng 4G/Wi-Fi, gửi lại ảnh để Bác sĩ AI Online hội chẩn sâu 2 vòng.`
+            : `100% On-Device Offline Vision (ONNX WASM · ${res.total_inference_ms}ms · 0 network). Connect online anytime for 2-round Multi-Criteria AI Doctor.`,
+        },
+        scope_note: !isNon && !res.passed_gate
+          ? (vi
+            ? `Độ tin cậy (${confPct}%) dưới ngưỡng chuẩn 75% — nên chụp lại cận cảnh rõ sáng mặt bể hoặc đo thêm SV30 / DO để đối chứng.`
+            : `Confidence (${confPct}%) is below the 75% gate — retake a closer well-lit basin photo or cross-check with SV30 / DO readings.`)
+          : "",
+      };
+    }
+
+    async function tryRunWebOfflineVision(active, thinkingEl, uiLang) {
+      const api = await ensureWebOfflineVision();
+      if (!api || !api.isSupported()) return false;
+      const ready = await api.hasPack();
+      webVisionInstalled = ready;
+      if (!ready) return false;
+      const vi = String(uiLang || "en").toLowerCase().startsWith("vi");
+      thinkingEl.innerHTML = renderRichText(
+        vi
+          ? `⚡ Đang chạy AI Ảnh Offline (ONNX WASM · 0 mạng) cho ${active.photos.length} ảnh...`
+          : `⚡ Running 100% Offline Photo AI (ONNX WASM · 0 network) on ${active.photos.length} photo(s)...`
+      );
+      const res = await api.diagnoseMany(active.photos, uiLang);
+      const payload = buildOfflineVisionTriagePayload(res, uiLang);
+      active.lastResult = payload;
+      renderChatTriageCard(thinkingEl, payload, active);
+      return true;
+    }
+
+    async function runChatPhotoTriage({ isFollowUp = false, forceConclude = false, forceOffline = false, symptomText = "", answers = [], extraNote = "", caseRef = null } = {}) {
       if (isSending) return;
       const cp = getTriageCopy();
       const uiLang = detectStaticLang();
@@ -6122,15 +6524,43 @@
         ? (forceConclude
           ? `${cp.concludeNow}${answers.length ? " · " + answers.join(" | ") : ""}${extraNote ? " · " + extraNote : ""}`
           : ([...answers, extraNote].filter(Boolean).join(" | ") || `📸 ${active.photos.length} ${cp.photosLbl}`))
-        : (active.symptom || `🩺 ${active.photos.length} ${cp.photosLbl}`);
+        : (active.symptom || `${forceOffline ? "⚡" : "🩺"} ${active.photos.length} ${cp.photosLbl}`);
       uHtml += `<div>${escHtmlSimple(userSummary)}</div>`;
       userDiv.innerHTML = uHtml;
       msgBox.appendChild(userDiv);
       startersBox.style.display = "none";
       msgBox.scrollTop = msgBox.scrollHeight;
 
-      if (!DEFAULT_ENDPOINT || !isNetworkUsable()) {
-        appendMsg("bot", cp.offline);
+      const offlineNow = forceOffline || !DEFAULT_ENDPOINT || !isNetworkUsable();
+      if (offlineNow) {
+        isSending = true;
+        sendBtn.disabled = true;
+        syncVoiceButtons();
+        const thinking = appendMsg("bot", cp.thinking(active.photos.length));
+        try {
+          const ranWebOffline = await tryRunWebOfflineVision(active, thinking, uiLang);
+          if (!ranWebOffline) {
+            const vi = String(uiLang || "en").toLowerCase().startsWith("vi");
+            thinking.innerHTML = renderRichText(
+              isNativeBridge()
+                ? cp.offline
+                : (vi
+                  ? "⚠️ Chưa tải gói **AI Ảnh Offline (~10.5 MB)**. Khi có mạng 1 lần, bấm nút **📦 Offline** ở góc dưới khung chat để tải về dùng 100% không cần mạng trên iPhone/Web!"
+                  : "⚠️ **Offline Photo AI (~10.5 MB)** is not cached yet. Connect briefly once and tap **📦 Offline** in the chat footer to enable 100% offline photo diagnosis on iPhone/Web!")
+            );
+          }
+        } catch (err) {
+          thinking.innerHTML = renderRichText(`⚠️ Offline Vision: ${err && err.message ? err.message : String(err)}`);
+        } finally {
+          isSending = false;
+          sendBtn.disabled = false;
+          syncVoiceButtons();
+          if (thinking && thinking.querySelector(".wt-tr-card")) {
+            thinking.scrollIntoView({ behavior: "smooth", block: "start" });
+          } else {
+            msgBox.scrollTop = msgBox.scrollHeight;
+          }
+        }
         return;
       }
 
@@ -6184,7 +6614,11 @@
           thinking.innerHTML = renderRichText(`⚠️ ${data.error || `HTTP ${res.status}`}`);
         }
       } catch (err) {
-        thinking.innerHTML = renderRichText(cp.offline);
+        // Seamless offline fallback if connection drops mid-upload & Vision pack is cached
+        const fellBack = await tryRunWebOfflineVision(active, thinking, uiLang).catch(() => false);
+        if (!fellBack) {
+          thinking.innerHTML = renderRichText(cp.offline);
+        }
       } finally {
         isSending = false;
         sendBtn.disabled = false;
