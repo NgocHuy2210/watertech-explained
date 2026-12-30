@@ -879,10 +879,10 @@
       .paths-grid { grid-template-columns: 1fr; }
       .brand-count, .search-kbd { display: none; }
     }
-    /* ── Direction C Beat 1: Light-First Porcelain Interactive Stage ── */
+    /* ── Direction C Beat 1: Light-First Porcelain Interactive Stage (Unified 4-Tab Brilliant Hero) ── */
     .guided-stage {
-      max-width: 840px;
-      margin: 0 auto;
+      max-width: 960px;
+      margin: 14px auto 0;
       text-align: start;
     }
     .hs-stage {
@@ -1305,8 +1305,8 @@
       .hero h1 { font-size: 1.62rem; line-height: 1.14; }
       .hero-sub { font-size: 13.5px; line-height: 1.42; }
       .hs-stage { padding: 12px 13px 13px; border-radius: 15px; gap: 10px; }
-      .hs-seg { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: 12px; }
-      .hs-tab { padding: 6.5px 4px; font-size: 11.5px; text-align: center; border-radius: 9px; }
+      .hs-seg { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 12px; gap: 4px; }
+      .hs-tab { padding: 7px 6px; font-size: 11.5px; text-align: center; border-radius: 9px; }
       .hs-canvas-wrap { aspect-ratio: 16 / 8.3; }
       .hs-controls { gap: 8px; }
       .hs-footer { padding-top: 9px; gap: 9px; }
@@ -1488,37 +1488,6 @@
           <span class="hero-apk-meta" id="hero-apk-meta">Free core · 0 ads · 6 languages</span>
         </div>
       </div>
-
-      <!-- Flagship 3D Architectural WWTP Studio PR Showcase -->
-      <section class="studio3d-pr-hero" id="wt-3d-pr-hero" aria-label="Interactive 3D Wastewater Plant Studio">
-        <div class="studio3d-pr-media">
-          <a class="studio3d-pr-media-link wb-open-lab" id="pr3d-img-link" href="simulations/custom_process_builder.html?view=3d&amp;layout=detached&amp;preset=ind_textile&amp;tod=sunset">
-            <img id="pr3d-preview-img" src="assets/thumbs/studio3d_pr_sunset.webp" alt="Interactive 3D Wastewater Treatment Plant Studio — Sunset, Night Rain & Daylight" width="972" height="546" fetchpriority="high" decoding="async" />
-            <span class="studio3d-pr-live-pill"><span class="studio3d-pr-live-dot"></span><span id="pr3d-live-badge">3D REAL-TIME · WEBGL</span></span>
-          </a>
-          <div class="studio3d-pr-modes" role="group" aria-label="3D Atmosphere Preview">
-            <button type="button" class="studio3d-pr-mode-btn active" data-pr3d-mode="sunset" id="pr3d-m-sunset">🌅 Sunset</button>
-            <button type="button" class="studio3d-pr-mode-btn" data-pr3d-mode="night" id="pr3d-m-night">🌙 Night + Rain</button>
-            <button type="button" class="studio3d-pr-mode-btn" data-pr3d-mode="day" id="pr3d-m-day">☀️ Daylight</button>
-          </div>
-        </div>
-        <div class="studio3d-pr-copy">
-          <div class="studio3d-pr-eyebrow" id="pr3d-eyebrow">★ NEW · 3D ARCHITECTURAL WWTP STUDIO</div>
-          <h2 class="studio3d-pr-title" id="pr3d-title">Walk through your 3D wastewater plant — Day, Sunset, Night &amp; Rain</h2>
-          <p class="studio3d-pr-desc" id="pr3d-desc">Start by choosing a Monolith Block or Detached Industrial Campus with live vehicles &amp; hard-hat operators, launch a voice-guided AI 3D plant tour, and export .DXF &amp; PDF drawings.</p>
-          <div class="studio3d-pr-tags">
-            <span class="studio3d-pr-tag" id="pr3d-tag-1">🧱 Monolith / 🏭 Detached</span>
-            <span class="studio3d-pr-tag" id="pr3d-tag-2">🎙️ AI Guided 3D Tour</span>
-            <span class="studio3d-pr-tag" id="pr3d-tag-3">🚛 Live Trucks &amp; Staff</span>
-            <span class="studio3d-pr-tag" id="pr3d-tag-4">📐 AutoCAD .DXF &amp; PDF</span>
-          </div>
-          <div class="studio3d-pr-actions">
-            <a class="studio3d-pr-cta-main wb-open-lab" id="pr3d-cta-main" href="simulations/custom_process_builder.html?view=3d&amp;layout=detached&amp;preset=ind_textile&amp;tod=sunset">🧊 Launch 3D Detached Campus →</a>
-            <a class="studio3d-pr-cta-sub wb-open-lab" id="pr3d-cta-mono" href="simulations/custom_process_builder.html?view=3d&amp;layout=monolith&amp;tod=day">🧱 3D Monolith Block</a>
-            <a class="studio3d-pr-cta-sub wb-open-lab" id="pr3d-cta-tour" href="simulations/custom_process_builder.html?view=3d&amp;layout=detached&amp;preset=ind_textile&amp;tod=sunset&amp;tour=1">🎙️ AI 3D Tour</a>
-          </div>
-        </div>
-      </section>
 
       <div id="wt-guided-stage" class="guided-stage"></div>
     </section>
@@ -2282,7 +2251,7 @@
         }
         labIframe.dataset.labFile = fname;
         const extra = existingQuery ? `&${existingQuery}` : "";
-        labIframe.src = `${baseHref}?embed=1&lang=${encodeURIComponent(lang)}${extra}&v=20261227ml2`;
+        labIframe.src = `${baseHref}?embed=1&lang=${encodeURIComponent(lang)}${extra}&v=20261231b1`;
         stageOverlay.classList.remove("lab-fs");
         stageOverlay.classList.add("open");
         document.body.classList.add("lab-open");
@@ -2319,7 +2288,7 @@
       });
 
       window.WaterTechOpenLab = (labHref) => {
-        if (typeof labHref === "string" && /^simulations\/[a-z0-9_]+\.html$/i.test(labHref)) {
+        if (typeof labHref === "string" && /^simulations\/[a-z0-9_]+\.html(?:\?[a-z0-9_=&%-]+)?$/i.test(labHref)) {
           openLabOverlay(labHref, true);
         }
       };
@@ -2667,107 +2636,7 @@
         const imB = document.getElementById("app-sc-img-back");
         if (imF) imF.src = `assets/app_preview_home_${A.imgLang}.webp`;
         if (imB) imB.src = `assets/app_preview_lab_${A.imgLang}.webp`;
-
-        const PR3D_I18N = {
-          en: {
-            eyebrow: "★ NEW · 3D ARCHITECTURAL WWTP STUDIO",
-            live: "3D REAL-TIME · WEBGL",
-            title: "Walk through your 3D wastewater plant — Day, Sunset, Night & Rain",
-            desc: "Start by choosing a Monolith Block or Detached Industrial Campus with live vehicles & hard-hat operators, launch a voice-guided AI 3D plant tour, and export .DXF & PDF drawings.",
-            mSunset: "🌅 Sunset", mNight: "🌙 Night + Rain", mDay: "☀️ Daylight",
-            t1: "🧱 Monolith / 🏭 Detached", t2: "🎙️ AI Guided 3D Tour", t3: "🚛 Live Trucks & Staff", t4: "📐 AutoCAD .DXF & PDF",
-            ctaMain: "🧊 Launch 3D Detached Campus →", ctaMono: "🧱 3D Monolith Block", ctaTour: "🎙️ AI 3D Tour"
-          },
-          vi: {
-            eyebrow: "★ MỚI · PHỐI CẢNH 3D TRẠM XLNT KIẾN TRÚC",
-            live: "3D TRỰC TIẾP · WEBGL",
-            title: "Thiết kế & tham quan 3D trạm XLNT — Ngày, Hoàng hôn, Đêm & Mưa",
-            desc: "Chọn ngay Bể hợp khối hoặc Cụm bể rời KCN có xe bồn, xe vận hành & kỹ sư sống động, bật AI giọng nói dẫn tham quan từng bể 3D và xuất hồ sơ CAD .DXF / PDF.",
-            mSunset: "🌅 Hoàng hôn", mNight: "🌙 Đêm + Mưa", mDay: "☀️ Ban ngày",
-            t1: "🧱 Hợp khối / 🏭 Bể rời KCN", t2: "🎙️ AI Dẫn tham quan 3D", t3: "🚛 Xe cơ giới & Kỹ sư", t4: "📐 Xuất CAD .DXF & PDF",
-            ctaMain: "🧊 Mở Phối cảnh 3D · Cụm bể rời →", ctaMono: "🧱 3D Bể hợp khối", ctaTour: "🎙️ AI Dẫn tour 3D"
-          },
-          es: {
-            eyebrow: "★ NUEVO · ESTUDIO 3D ARQUITECTÓNICO PTAR",
-            live: "3D TIEMPO REAL · WEBGL",
-            title: "Recorre tu planta PTAR en 3D — Día, Atardecer, Noche y Lluvia",
-            desc: "Elige Bloque Monolítico o Campus Industrial con camiones y operadores en vivo, activa el recorrido guiado 3D por voz IA y exporta planos .DXF y PDF.",
-            mSunset: "🌅 Atardecer", mNight: "🌙 Noche + Lluvia", mDay: "☀️ Día",
-            t1: "🧱 Monolítico / 🏭 Campus", t2: "🎙️ Tour 3D con IA", t3: "🚛 Vehículos y Personal", t4: "📐 AutoCAD .DXF y PDF",
-            ctaMain: "🧊 Abrir 3D Campus Industrial →", ctaMono: "🧱 3D Monolítico", ctaTour: "🎙️ Tour 3D IA"
-          },
-          ja: {
-            eyebrow: "★ NEW · 3D排水処理場スタジオ",
-            live: "3D リアルタイム · WEBGL",
-            title: "排水処理場を3Dで体感 — 昼・夕景・夜景・雨天モード対応",
-            desc: "一体型コンクリート槽または工場団地向け独立配置を選択。車両や作業員が動く3D空間でAI音声ガイドツアーと.DXF/PDF図面出力が可能です。",
-            mSunset: "🌅 夕景", mNight: "🌙 夜景＋雨", mDay: "☀️ 昼景",
-            t1: "🧱 一体型 / 🏭 独立配置", t2: "🎙️ AI音声3Dツアー", t3: "🚛 車両・作業員稼働", t4: "📐 AutoCAD .DXF/PDF",
-            ctaMain: "🧊 3D独立プラントを開く →", ctaMono: "🧱 3D一体型槽", ctaTour: "🎙️ AI 3Dツアー"
-          },
-          zh: {
-            eyebrow: "★ 全新 · 3D 建筑级污水厂工作室",
-            live: "3D 实时渲染 · WEBGL",
-            title: "沉浸漫游 3D 污水处理厂 — 日景、黄昏、夜景与雨天",
-            desc: "第一步即选合建式水池或工业园区独立布置，配备行驶槽罐车与巡检工程师、AI 语音 3D 导览以及 .DXF/PDF 图纸导出。",
-            mSunset: "🌅 黄昏", mNight: "🌙 夜景+雨天", mDay: "☀️ 日景",
-            t1: "🧱 合建式 / 🏭 园区独立池", t2: "🎙️ AI 3D 语音导览", t3: "🚛 动态车辆与工程师", t4: "📐 AutoCAD .DXF & PDF",
-            ctaMain: "🧊 进入 3D 独立厂区 →", ctaMono: "🧱 3D 合建水池", ctaTour: "🎙️ AI 3D 导览"
-          },
-          ar: {
-            eyebrow: "★ جديد · استوديو محطات المعالجة ثلاثي الأبعاد",
-            live: "عرض 3D فوري · WEBGL",
-            title: "تجوّل داخل محطة المعالجة بتقنية 3D — نهار، غروب، ليل ومطر",
-            desc: "ابدأ باختيار حوض متكامل أو محطة صناعية منفصلة مع شاحنات ومهندسين متحركين، وجولة 3D صوتية بالذكاء الاصطناعي وتصدير .DXF وPDF.",
-            mSunset: "🌅 غروب", mNight: "🌙 ليل + مطر", mDay: "☀️ نهار",
-            t1: "🧱 متكامل / 🏭 منفصل", t2: "🎙️ جولة 3D بالذكاء الاصطناعي", t3: "🚛 شاحنات وطاقم تشغيل", t4: "📐 AutoCAD .DXF وPDF",
-            ctaMain: "🧊 افتح المحطة الصناعية 3D ←", ctaMono: "🧱 حوض متكامل 3D", ctaTour: "🎙️ جولة 3D صوتية"
-          }
-        };
-        const P3 = PR3D_I18N[lang] || PR3D_I18N.en;
-        setTxt("pr3d-eyebrow", P3.eyebrow);
-        setTxt("pr3d-live-badge", P3.live);
-        setTxt("pr3d-title", P3.title);
-        setTxt("pr3d-desc", P3.desc);
-        setTxt("pr3d-m-sunset", P3.mSunset);
-        setTxt("pr3d-m-night", P3.mNight);
-        setTxt("pr3d-m-day", P3.mDay);
-        setTxt("pr3d-tag-1", P3.t1);
-        setTxt("pr3d-tag-2", P3.t2);
-        setTxt("pr3d-tag-3", P3.t3);
-        setTxt("pr3d-tag-4", P3.t4);
-        setTxt("pr3d-cta-main", P3.ctaMain);
-        setTxt("pr3d-cta-mono", P3.ctaMono);
-        setTxt("pr3d-cta-tour", P3.ctaTour);
       }
-
-      // Wire interactive 3-atmosphere preview switcher on Homepage 3D PR Hero
-      (function initPr3dHeroSwitcher() {
-        const imgEl = document.getElementById("pr3d-preview-img");
-        const imgLink = document.getElementById("pr3d-img-link");
-        const mainCta = document.getElementById("pr3d-cta-main");
-        const tourCta = document.getElementById("pr3d-cta-tour");
-        const modeBtns = document.querySelectorAll("[data-pr3d-mode]");
-        if (!imgEl || !modeBtns.length) return;
-        const MODE_MAP = {
-          sunset: { src: "assets/thumbs/studio3d_pr_sunset.webp", qs: "view=3d&layout=detached&preset=ind_textile&tod=sunset" },
-          night:  { src: "assets/thumbs/studio3d_pr_night.webp",  qs: "view=3d&layout=detached&preset=ind_textile&tod=night&rain=1" },
-          day:    { src: "assets/thumbs/studio3d_pr_day.webp",    qs: "view=3d&layout=detached&preset=ind_textile&tod=day&rain=0" }
-        };
-        modeBtns.forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const m = btn.getAttribute("data-pr3d-mode");
-            const cfg = MODE_MAP[m];
-            if (!cfg) return;
-            modeBtns.forEach((x) => x.classList.toggle("active", x === btn));
-            imgEl.src = cfg.src;
-            const href = `simulations/custom_process_builder.html?${cfg.qs}`;
-            if (imgLink) imgLink.setAttribute("href", href);
-            if (mainCta) mainCta.setAttribute("href", href);
-            if (tourCta) tourCta.setAttribute("href", `${href}&tour=1`);
-          });
-        });
-      })();
 
       const heroAiForm = document.getElementById("hero-ai-form");
       const heroAiInput = document.getElementById("hero-ai-input");
@@ -2937,187 +2806,165 @@
       gap: 8px 10px;
       margin-top: 10px;
     }
-    /* ── Flagship 3D Architectural WWTP Studio PR Showcase ── */
-    .studio3d-pr-hero {
+    /* ── Unified Tab #1: 3D Plant Studio inside Light-First Porcelain .hs-stage ── */
+    .hs-3d-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.92fr);
+      grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.88fr);
       gap: 18px;
       align-items: center;
-      margin: 14px 0 18px;
-      padding: 16px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #0b1629 0%, #12233d 55%, #17203a 100%);
-      border: 1px solid rgba(56, 189, 248, 0.34);
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16);
-      color: #f8fafc;
-      position: relative;
-      overflow: hidden;
     }
-    html[data-wt-mode="light"] .studio3d-pr-hero {
-      background: linear-gradient(135deg, #0f172a 0%, #172554 54%, #1e293b 100%);
-      border-color: rgba(56, 189, 248, 0.42);
-      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.14);
-    }
-    .studio3d-pr-media {
+    .hs-3d-media {
       position: relative;
       border-radius: 12px;
       overflow: hidden;
       aspect-ratio: 16 / 9;
-      background: #060d1b;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+      background: #0b1626;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.10);
+      cursor: pointer;
     }
-    .studio3d-pr-media-link {
-      display: block;
-      width: 100%;
-      height: 100%;
-      position: relative;
-      text-decoration: none;
-    }
-    .studio3d-pr-media img {
+    html[data-wt-mode="dark"] .hs-3d-media { border-color: rgba(148, 163, 184, 0.22); }
+    .hs-3d-media img {
       display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.35s ease, opacity 0.25s ease;
+      transition: transform 0.3s ease;
     }
-    .studio3d-pr-media:hover img { transform: scale(1.025); }
-    .studio3d-pr-live-pill {
+    .hs-3d-media:hover img { transform: scale(1.02); }
+    .hs-3d-live-pill {
       position: absolute;
       top: 10px;
-      left: 10px;
+      inset-inline-start: 10px;
       display: inline-flex;
       align-items: center;
       gap: 6px;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(5, 12, 27, 0.80);
-      border: 1px solid rgba(56, 189, 248, 0.55);
+      background: rgba(9, 17, 34, 0.80);
+      border: 1px solid rgba(56, 189, 248, 0.50);
       color: #e0f2fe;
       font: 800 10.5px/1.2 "JetBrains Mono", ui-monospace, monospace;
       letter-spacing: 0.04em;
       backdrop-filter: blur(8px);
       pointer-events: none;
     }
-    .studio3d-pr-live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #34d399;
-      box-shadow: 0 0 8px #34d399;
+    .hs-3d-live-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #34d399; box-shadow: 0 0 8px #34d399;
     }
-    .studio3d-pr-modes {
+    .hs-3d-modes {
       position: absolute;
-      left: 10px;
+      inset-inline-start: 10px;
       bottom: 10px;
       display: flex;
       flex-wrap: wrap;
       gap: 5px;
       z-index: 3;
     }
-    .studio3d-pr-mode-btn {
+    .hs-3d-mode-btn {
       padding: 5px 10px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      background: rgba(6, 13, 27, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      background: rgba(9, 17, 34, 0.78);
       color: #e2e8f0;
-      font: 800 11px/1.2 system-ui, sans-serif;
+      font: 750 11.5px/1.2 inherit;
       cursor: pointer;
       backdrop-filter: blur(8px);
-      transition: background 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
+      transition: background 0.14s ease, border-color 0.14s ease;
     }
-    .studio3d-pr-mode-btn:hover { background: rgba(15, 23, 42, 0.94); border-color: #7dd3fc; }
-    .studio3d-pr-mode-btn.active {
-      background: linear-gradient(135deg, #ea580c, #0284c7);
-      border-color: #fde68a;
+    .hs-3d-mode-btn:hover { background: rgba(15, 23, 42, 0.94); border-color: #7dd3fc; }
+    .hs-3d-mode-btn.active {
+      background: #0284c7;
+      border-color: #bae6fd;
       color: #ffffff;
-      box-shadow: 0 2px 10px rgba(2, 132, 199, 0.45);
     }
-    .studio3d-pr-copy {
+    .hs-3d-panel {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      text-align: left;
-      gap: 9px;
+      gap: 10px;
       min-width: 0;
     }
-    html[dir="rtl"] .studio3d-pr-copy { text-align: right; }
-    .studio3d-pr-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font: 800 10.5px/1.2 "JetBrains Mono", ui-monospace, monospace;
-      letter-spacing: 0.08em;
+    .hs-3d-eyebrow {
+      font: 800 11px/1.2 "JetBrains Mono", ui-monospace, monospace;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #38bdf8 !important;
+      color: #0284c7;
     }
-    .studio3d-pr-hero .studio3d-pr-title,
-    html[data-wt-mode="light"] .studio3d-pr-hero .studio3d-pr-title {
+    html[data-wt-mode="dark"] .hs-3d-eyebrow { color: #38bdf8; }
+    .hs-3d-title {
       margin: 0;
-      font-size: clamp(18px, 2.2vw, 24px);
-      font-weight: 900;
+      font-size: clamp(17.5px, 2vw, 22px);
+      font-weight: 850;
       line-height: 1.24;
-      color: #ffffff !important;
       letter-spacing: -0.015em;
+      color: #0f172a;
     }
-    .studio3d-pr-hero .studio3d-pr-desc,
-    html[data-wt-mode="light"] .studio3d-pr-hero .studio3d-pr-desc {
+    html[data-wt-mode="dark"] .hs-3d-title { color: #f8fafc; }
+    .hs-3d-desc {
       margin: 0;
       font-size: 13.5px;
-      line-height: 1.5;
-      color: #cbd5e1 !important;
+      line-height: 1.48;
+      color: #475569;
     }
-    .studio3d-pr-tags {
+    html[data-wt-mode="dark"] .hs-3d-desc { color: #cbd5e1; }
+    .hs-3d-cfg {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      width: 100%;
+    }
+    .hs-3d-cfg-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 5px;
+      align-items: center;
     }
-    .studio3d-pr-tag {
-      font: 700 11px/1.25 system-ui, sans-serif;
-      padding: 3px 9px;
+    .hs-3d-chip {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
       border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.30);
-      color: #bae6fd;
+      padding: 5px 10px;
+      font: 700 11.5px/1.2 inherit;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
     }
-    .studio3d-pr-actions {
+    .hs-3d-chip:hover { border-color: #0284c7; color: #0f172a; }
+    .hs-3d-chip.active {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #ffffff;
+    }
+    html[data-wt-mode="dark"] .hs-3d-chip { background: rgba(15, 23, 42, 0.72); border-color: rgba(148, 163, 184, 0.28); color: #cbd5e1; }
+    html[data-wt-mode="dark"] .hs-3d-chip.active { background: #38bdf8; border-color: #38bdf8; color: #041322; }
+    .hs-3d-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 3px;
+      width: 100%;
+      margin-top: 2px;
     }
-    .studio3d-pr-cta-main {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 10px 16px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #10b981, #0284c7);
-      color: #ffffff !important;
-      font: 800 13px/1.2 system-ui, sans-serif;
-      text-decoration: none;
-      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.38);
-      transition: filter 0.14s ease, transform 0.12s ease;
+    .hs-3d-cta-sec {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 999px;
+      padding: 9px 15px;
+      font: 750 13px/1.2 inherit;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
     }
-    .studio3d-pr-cta-main:hover { filter: brightness(1.08); transform: translateY(-1px); }
-    .studio3d-pr-cta-sub {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 13px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(148, 163, 184, 0.36);
-      color: #f1f5f9 !important;
-      font: 750 12.5px/1.2 system-ui, sans-serif;
-      text-decoration: none;
-      transition: background 0.14s ease, border-color 0.14s ease;
+    .hs-3d-cta-sec:hover { border-color: #0284c7; background: #f0f9ff; }
+    html[data-wt-mode="dark"] .hs-3d-cta-sec { background: rgba(15, 23, 42, 0.8); border-color: rgba(148, 163, 184, 0.34); color: #f1f5f9; }
+    @media (max-width: 780px) {
+      .hs-3d-grid { grid-template-columns: 1fr; gap: 13px; }
+      .hs-3d-actions .hs-cta, .hs-3d-actions .hs-3d-cta-sec { width: 100%; justify-content: center; text-align: center; }
     }
-    .studio3d-pr-cta-sub:hover { background: rgba(56, 189, 248, 0.18); border-color: #7dd3fc; }
-    body.capture-mode .studio3d-pr-hero { display: none !important; }
-    @media (max-width: 860px) {
-      .studio3d-pr-hero { grid-template-columns: 1fr; padding: 13px; gap: 13px; }
-      .studio3d-pr-cta-main, .studio3d-pr-cta-sub { width: 100%; justify-content: center; }
+    @media (max-width: 520px) {
+      .hs-3d-modes { gap: 4px; inset-inline-start: 7px; bottom: 7px; flex-wrap: nowrap; }
+      .hs-3d-mode-btn { padding: 4px 8px; font-size: 10.5px; white-space: nowrap; }
     }
     .hero-apk-primary {
       display: inline-flex;
@@ -3725,7 +3572,7 @@
   </script>
   <script defer src="assets/theme.js?v=27"></script>
   <script defer src="assets/i18n.js?v=64"></script>
-  <script defer src="assets/guided_start.js?v=7"></script>
+  <script defer src="assets/guided_start.js?v=8"></script>
   <script defer src="assets/focus_audio.js?v=11"></script>
   <script defer src="assets/vip_hub.js?v=47"></script>
   <script defer src="assets/watertech_chat.js?v=66"></script>

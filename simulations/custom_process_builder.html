@@ -1913,7 +1913,7 @@
 <script src="../engine/blueprint_renderer.js?v=6"></script>
 <script src="../engine/plant_3d_cutaway.js?v=3"></script>
 <script src="../engine/wwtp_equipment_catalog.js?v=1" defer></script>
-<script src="../engine/studio_3d_pro.js?v=20" defer></script>
+<script src="../engine/studio_3d_pro.js?v=21" defer></script>
 <script src="../engine/cad_dossier_pro.js?v=8" defer></script>
 <script>
 (function () {
@@ -5728,6 +5728,12 @@
     if (!window.WaterTech3D) return;
     const eng = window.__LAST_ENG__ || computeEngineering();
     const bp = buildDynamicBlueprint(eng, state);
+    // If legacy plant_3d_cutaway mounted before studio_3d_pro finished loading, seamlessly upgrade!
+    if (stage3dCtrl && !stage3dCtrl.__isProStudio && window.WaterTech3D.__wtNativeStudioPatched) {
+      try { if (typeof stage3dCtrl.dispose === "function") stage3dCtrl.dispose(); } catch (_) {}
+      stage3dEl.innerHTML = "";
+      stage3dCtrl = null;
+    }
     if (!stage3dCtrl) {
       const th = getThemeContext();
       if (isDetachedLayout(state)) {
@@ -7918,8 +7924,8 @@
   resizeCanvas();
   syncUI();
 
-  // Deep-link launcher from Homepage 3D PR Showcase (?view=3d&layout=detached|monolith&preset=...&tod=...&rain=1&tour=1)
-  // Run after DOMContentLoaded so deferred studio_3d_pro.js + wwtp_equipment_catalog.js have patched WaterTech3D!
+  // Deep-link launcher from Homepage 3D PR Showcase (?view=3d&layout=detached|monolith&elev=above|semi|underground&preset=...&tod=...&rain=1&tour=1)
+  // Always wait for studio_3d_pro.js (__wtNativeStudioPatched) before mounting 3D so we NEVER hit legacy plant_3d_cutaway fallback!
   function applyUrlDeepLinks() {
     if (isCapture) return;
     const qp = new URLSearchParams(location.search);
@@ -7938,35 +7944,46 @@
     }
     const reqView = (qp.get("view") || "").toLowerCase();
     if (reqView === "3d") {
-      const g3d = document.getElementById("btnGrp3d");
-      if (g3d) g3d.click();
-      const reqTour = qp.get("tour") === "1";
-      const reqCam = qp.get("cam");
-      if (reqTour || reqCam) {
-        let tries = 0;
-        const poll = setInterval(() => {
-          tries += 1;
-          const br = window.__wtStudioBridge;
-          if (br && typeof br.runJarvisCommand === "function") {
-            clearInterval(poll);
-            if (reqCam && typeof br.setCamera === "function") br.setCamera(reqCam);
-            if (reqTour) {
-              setTimeout(() => {
-                br.openDrawer && br.openDrawer("holo");
-                br.runJarvisCommand(isVi() ? "Dắt tôi đi 1 vòng tham quan khu xử lý nước thải này" : "Give me a guided 3D walkthrough tour of this wastewater plant");
-              }, 650);
+      window.__wtBuilderDeepLinkClaimed = true;
+      let patchTries = 0;
+      function launchPro3dWhenReady() {
+        patchTries += 1;
+        const proReady = Boolean(window.WaterTech3D && window.WaterTech3D.__wtNativeStudioPatched);
+        if (!proReady && patchTries < 120) {
+          setTimeout(launchPro3dWhenReady, 40);
+          return;
+        }
+        const g3d = document.getElementById("btnGrp3d");
+        if (g3d) g3d.click();
+        const reqTour = qp.get("tour") === "1";
+        const reqCam = qp.get("cam");
+        if (reqTour || reqCam) {
+          let tries = 0;
+          const poll = setInterval(() => {
+            tries += 1;
+            const br = window.__wtStudioBridge;
+            if (br && typeof br.runJarvisCommand === "function") {
+              clearInterval(poll);
+              if (reqCam && typeof br.setCamera === "function") br.setCamera(reqCam);
+              if (reqTour) {
+                setTimeout(() => {
+                  br.openDrawer && br.openDrawer("holo");
+                  br.runJarvisCommand(isVi() ? "Dắt tôi đi 1 vòng tham quan khu xử lý nước thải này" : "Give me a guided 3D walkthrough tour of this wastewater plant");
+                }, 650);
+              }
+            } else if (tries > 40) {
+              clearInterval(poll);
             }
-          } else if (tries > 40) {
-            clearInterval(poll);
-          }
-        }, 180);
+          }, 180);
+        }
       }
+      launchPro3dWhenReady();
     }
   }
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => setTimeout(applyUrlDeepLinks, 60));
+    document.addEventListener("DOMContentLoaded", () => setTimeout(applyUrlDeepLinks, 30));
   } else {
-    setTimeout(applyUrlDeepLinks, 60);
+    setTimeout(applyUrlDeepLinks, 30);
   }
 
   if (!isCapture) {

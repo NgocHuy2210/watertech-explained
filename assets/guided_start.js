@@ -10,7 +10,18 @@
 
   const I18N = {
     en: {
-      tabs: ["PAC Coagulation", "20× Sludge Trap", "Cl₂ Breakpoint 7.6:1"],
+      tabs: ["🏗️ 3D Plant Studio", "PAC Coagulation", "20× Sludge Trap", "Cl₂ Breakpoint 7.6:1"],
+      studio3d: {
+        eyebrow: "★ 3D ARCHITECTURAL WWTP STUDIO",
+        live: "3D REAL-TIME · WEBGL",
+        title: "Build & walk through your 3D wastewater plant",
+        desc: "Pick Monolith or Detached KCN layout and Above, Semi-Buried, or Underground elevation — with live trucks, operators, sunset/night rain, AI voice tour & AutoCAD .DXF/PDF.",
+        mSunset: "🌅 Sunset", mNight: "🌙 Night + Rain", mDay: "☀️ Daylight",
+        layDetached: "🏭 Detached KCN", layMonolith: "🧱 Monolith Block",
+        elAbove: "⬆️ Above Ground", elSemi: "🌗 Semi-Buried", elUnder: "⬇️ Underground",
+        cta: "Launch 3D Plant Studio →",
+        ctaTour: "🎙️ AI 3D Tour"
+      },
       pac: {
         label: "PAC Coagulant Dose",
         unit: "mg/L",
@@ -54,7 +65,18 @@
       }
     },
     vi: {
-      tabs: ["Keo tụ PAC", "Bẫy ép bùn 20×", "Điểm gãy Clo 7,6:1"],
+      tabs: ["🏗️ Phối cảnh 3D", "Keo tụ PAC", "Bẫy ép bùn 20×", "Điểm gãy Clo 7,6:1"],
+      studio3d: {
+        eyebrow: "★ PHỐI CẢNH 3D TRẠM XLNT KIẾN TRÚC",
+        live: "3D TRỰC TIẾP · WEBGL",
+        title: "Thiết kế & tham quan 3D trạm xử lý nước thải",
+        desc: "Chọn Bể hợp khối hoặc Cụm bể rời KCN, cao độ Đặt nổi / Nửa nổi chìm / Đặt ngầm — có xe cơ giới, kỹ sư, Hoàng hôn/Đêm/Mưa, AI dẫn tour giọng nói & xuất AutoCAD .DXF/PDF.",
+        mSunset: "🌅 Hoàng hôn", mNight: "🌙 Đêm + Mưa", mDay: "☀️ Ban ngày",
+        layDetached: "🏭 Cụm bể rời (KCN)", layMonolith: "🧱 Bể hợp khối",
+        elAbove: "⬆️ Đặt nổi", elSemi: "🌗 Nửa nổi chìm", elUnder: "⬇️ Đặt ngầm",
+        cta: "Mở Phối cảnh 3D ngay →",
+        ctaTour: "🎙️ AI Dẫn tour 3D"
+      },
       pac: {
         label: "Liều hóa chất PAC",
         unit: "mg/L",
@@ -98,7 +120,18 @@
       }
     },
     es: {
-      tabs: ["Coagulación PAC", "Lodo 20×", "Punto quiebre Cl₂"],
+      tabs: ["🏗️ Estudio 3D", "Coagulación PAC", "Lodo 20×", "Punto quiebre Cl₂"],
+      studio3d: {
+        eyebrow: "★ ESTUDIO 3D ARQUITECTÓNICO PTAR",
+        live: "3D TIEMPO REAL · WEBGL",
+        title: "Diseña y recorre tu planta PTAR en 3D",
+        desc: "Elige Bloque Monolítico o Campus Industrial y cota en superficie, semienterrada o subterránea — con vehículos, operadores, clima 3D, tour por voz IA y planos .DXF/PDF.",
+        mSunset: "🌅 Atardecer", mNight: "🌙 Noche + Lluvia", mDay: "☀️ Día",
+        layDetached: "🏭 Campus Industrial", layMonolith: "🧱 Bloque Monolítico",
+        elAbove: "⬆️ Superficie", elSemi: "🌗 Semienterrado", elUnder: "⬇️ Subterráneo",
+        cta: "Abrir Estudio 3D →",
+        ctaTour: "🎙️ Tour 3D IA"
+      },
       pac: {
         label: "Dosis de PAC",
         unit: "mg/L",
@@ -142,7 +175,18 @@
       }
     },
     ja: {
-      tabs: ["PAC凝集", "汚泥20倍の罠", "塩素不連続点"],
+      tabs: ["🏗️ 3Dプラント", "PAC凝集", "汚泥20倍の罠", "塩素不連続点"],
+      studio3d: {
+        eyebrow: "★ 3D排水処理場スタジオ",
+        live: "3D リアルタイム · WEBGL",
+        title: "排水処理場を3Dで設計・体感する",
+        desc: "一体型槽または工場団地独立配置、地上・半地下・地下埋設を選択。稼働車両・作業員、夕景/夜景/雨天、AI音声3Dツアー、.DXF/PDF図面出力に対応。",
+        mSunset: "🌅 夕景", mNight: "🌙 夜景＋雨", mDay: "☀️ 昼景",
+        layDetached: "🏭 独立配置 (工場団地)", layMonolith: "🧱 一体型コンクリート槽",
+        elAbove: "⬆️ 地上式", elSemi: "🌗 半地下式", elUnder: "⬇️ 地下埋設",
+        cta: "3Dスタジオを開く →",
+        ctaTour: "🎙️ AI 3Dツアー"
+      },
       pac: {
         label: "PAC注入率",
         unit: "mg/L",
@@ -186,7 +230,18 @@
       }
     },
     zh: {
-      tabs: ["PAC 混凝反转", "污泥 20 倍", "加氯折点 7.6:1"],
+      tabs: ["🏗️ 3D 污水厂", "PAC 混凝反转", "污泥 20 倍", "加氯折点 7.6:1"],
+      studio3d: {
+        eyebrow: "★ 3D 建筑级污水厂工作室",
+        live: "3D 实时渲染 · WEBGL",
+        title: "设计并沉浸漫游你的 3D 污水处理厂",
+        desc: "自由切换合建式水池或工业园区独立布置、地上/半地下/地埋标高——配备行驶车辆与巡检工程师、黄昏/夜景/雨天、AI 语音 3D 导览及 .DXF/PDF 出图。",
+        mSunset: "🌅 黄昏", mNight: "🌙 夜景+雨天", mDay: "☀️ 日景",
+        layDetached: "🏭 园区独立池", layMonolith: "🧱 合建式水池",
+        elAbove: "⬆️ 地上式", elSemi: "🌗 半地下式", elUnder: "⬇️ 全地埋式",
+        cta: "进入 3D 工作室 →",
+        ctaTour: "🎙️ AI 3D 导览"
+      },
       pac: {
         label: "PAC 投加量",
         unit: "mg/L",
@@ -230,7 +285,18 @@
       }
     },
     ar: {
-      tabs: ["الترويب PAC", "الحمأة 20×", "نقطة الكسر"],
+      tabs: ["🏗️ محطة 3D", "الترويب PAC", "الحمأة 20×", "نقطة الكسر"],
+      studio3d: {
+        eyebrow: "★ استوديو محطات المعالجة ثلاثي الأبعاد",
+        live: "عرض 3D فوري · WEBGL",
+        title: "صمّم وتجوّل داخل محطة المعالجة بتقنية 3D",
+        desc: "اختر حوضاً متكاملاً أو محطة صناعية منفصلة ومنسوباً فوق الأرض أو نصف مدفون أو تحت الأرض — مع شاحنات ومهندسين وأجواء 3D وجولة صوتية ذكية وتصدير .DXF/PDF.",
+        mSunset: "🌅 غروب", mNight: "🌙 ليل + مطر", mDay: "☀️ نهار",
+        layDetached: "🏭 محطة صناعية منفصلة", layMonolith: "🧱 حوض متكامل",
+        elAbove: "⬆️ فوق الأرض", elSemi: "🌗 نصف مدفون", elUnder: "⬇️ تحت الأرض",
+        cta: "افتح استوديو 3D ←",
+        ctaTour: "🎙️ جولة 3D صوتية"
+      },
       pac: {
         label: "جرعة المروّب PAC",
         unit: "mg/L",
@@ -276,12 +342,22 @@
   };
 
   const LAB_HREFS = [
+    "simulations/custom_process_builder.html?view=3d&layout=detached&elev=semi&preset=ind_textile&tod=sunset",
     "simulations/coagulation_lamella_lab.html",
     "simulations/sludge_dewatering_lab.html",
     "simulations/breakpoint_chlorine_ph_lab.html"
   ];
 
-  let activeExp = 0;
+  const STUDIO3D_MODES = {
+    sunset: { src: "assets/thumbs/studio3d_pr_sunset.webp", tod: "sunset", rain: "0" },
+    night:  { src: "assets/thumbs/studio3d_pr_night.webp",  tod: "night",  rain: "1" },
+    day:    { src: "assets/thumbs/studio3d_pr_day.webp",    tod: "day",    rain: "0" }
+  };
+
+  let activeExp = 0; // 0 = 3D Plant Studio (Default), 1 = PAC, 2 = Sludge 20x, 3 = Cl2 Breakpoint
+  let studio3dMode = "sunset";
+  let studio3dLayout = "detached";
+  let studio3dElev = "semi";
   let pacDose = 35;
   let sludgeMoist = 99;
   let cl2Dose = 9.5;
@@ -367,14 +443,15 @@
     const m2El = host.querySelector("#hs-m2-v");
     const noteEl = host.querySelector("#hs-note");
 
-    if (activeExp === 0) {
+    if (activeExp === 0) return;
+    if (activeExp === 1) {
       const p = calcPac(pacDose);
       if (valEl) valEl.textContent = `${Math.round(pacDose)} ${L.pac.unit}`;
       if (slider) slider.setAttribute("aria-valuetext", `${Math.round(pacDose)} ${L.pac.unit}`);
       if (m1El) { m1El.textContent = `${p.zeta >= 0 ? "+" : ""}${p.zeta.toFixed(1)} mV`; m1El.dataset.tone = p.state === "opt" ? "ok" : (p.state === "over" ? "warn" : "muted"); }
       if (m2El) { m2El.textContent = `${p.ntu.toFixed(1)} NTU`; m2El.dataset.tone = p.state === "opt" ? "ok" : (p.state === "over" ? "warn" : "muted"); }
       if (noteEl) { noteEl.textContent = L.pac[p.state]; noteEl.dataset.tone = p.state === "opt" ? "ok" : (p.state === "over" ? "warn" : "neutral"); }
-    } else if (activeExp === 1) {
+    } else if (activeExp === 2) {
       const s = calcSludge(sludgeMoist);
       if (valEl) valEl.textContent = `${Math.round(sludgeMoist)}%`;
       if (slider) slider.setAttribute("aria-valuetext", `${Math.round(sludgeMoist)} ${L.sludge.unit}`);
@@ -805,15 +882,21 @@
     ctx.fillText(L.cl2.axisY, padL + 6, padT + fsSm);
   }
 
+  function buildStudio3dHref(withTour) {
+    const m = STUDIO3D_MODES[studio3dMode] || STUDIO3D_MODES.sunset;
+    const preset = studio3dLayout === "detached" ? "ind_textile" : "resort_mbbr";
+    return `simulations/custom_process_builder.html?view=3d&layout=${studio3dLayout}&elev=${studio3dElev}&preset=${preset}&tod=${m.tod}&rain=${m.rain}${withTour ? "&tour=1" : ""}`;
+  }
+
   function frame() {
-    if (!canvasEl || !ctx) return;
+    if (activeExp === 0 || !canvasEl || !ctx) return;
     resizeCanvas();
     const w = canvasEl.width, h = canvasEl.height;
     const light = isLightMode();
     const L = I18N[getLang()] || I18N.en;
     if (!reducedMotion) tSec += 0.016;
-    if (activeExp === 0) drawPacScene(w, h, light, L);
-    else if (activeExp === 1) drawSludgeScene(w, h, light, L);
+    if (activeExp === 1) drawPacScene(w, h, light, L);
+    else if (activeExp === 2) drawSludgeScene(w, h, light, L);
     else drawCl2Scene(w, h, light, L);
     if (!reducedMotion) rafId = requestAnimationFrame(frame);
   }
@@ -821,7 +904,7 @@
   function startLoop() {
     if (rafId) cancelAnimationFrame(rafId);
     rafId = null;
-    frame();
+    if (activeExp !== 0) frame();
   }
 
   function render() {
@@ -831,16 +914,104 @@
     const L = I18N[lang] || I18N.en;
     host.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
 
-    const cur = activeExp === 0 ? L.pac : (activeExp === 1 ? L.sludge : L.cl2);
-    const max = activeExp === 0 ? 200 : (activeExp === 1 ? 24 : 20);
-    const step = activeExp === 0 ? 1 : (activeExp === 1 ? 1 : 0.2);
-    const val = activeExp === 0 ? pacDose : (activeExp === 1 ? (99 - sludgeMoist) : cl2Dose);
+    const tabsHtml = `
+      <div class="hs-seg" role="tablist" aria-label="Interactive experiments">
+        ${L.tabs.map((lbl, idx) => `<button type="button" role="tab" aria-selected="${idx === activeExp ? "true" : "false"}" class="hs-tab${idx === activeExp ? " active" : ""}" data-exp="${idx}">${lbl}</button>`).join("")}
+      </div>
+    `;
+
+    if (activeExp === 0) {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      canvasEl = null;
+      ctx = null;
+      const S3 = L.studio3d || I18N.en.studio3d;
+      const mCfg = STUDIO3D_MODES[studio3dMode] || STUDIO3D_MODES.sunset;
+      host.innerHTML = `
+        <div class="hs-stage">
+          ${tabsHtml}
+          <div class="hs-3d-grid">
+            <div class="hs-3d-media" id="hs-3d-media" role="button" tabindex="0" aria-label="${S3.cta}">
+              <img id="hs-3d-img" src="${mCfg.src}" alt="${S3.title}" width="972" height="546" fetchpriority="high" decoding="async" />
+              <span class="hs-3d-live-pill"><span class="hs-3d-live-dot"></span>${S3.live}</span>
+              <div class="hs-3d-modes" role="group" aria-label="3D Atmosphere">
+                <button type="button" class="hs-3d-mode-btn${studio3dMode === "sunset" ? " active" : ""}" data-s3d-mode="sunset">${S3.mSunset}</button>
+                <button type="button" class="hs-3d-mode-btn${studio3dMode === "night" ? " active" : ""}" data-s3d-mode="night">${S3.mNight}</button>
+                <button type="button" class="hs-3d-mode-btn${studio3dMode === "day" ? " active" : ""}" data-s3d-mode="day">${S3.mDay}</button>
+              </div>
+            </div>
+            <div class="hs-3d-panel">
+              <div class="hs-3d-eyebrow">${S3.eyebrow}</div>
+              <h2 class="hs-3d-title">${S3.title}</h2>
+              <p class="hs-3d-desc">${S3.desc}</p>
+              <div class="hs-3d-cfg">
+                <div class="hs-3d-cfg-row" role="group" aria-label="Plant layout">
+                  <button type="button" class="hs-3d-chip${studio3dLayout === "detached" ? " active" : ""}" data-s3d-lay="detached">${S3.layDetached}</button>
+                  <button type="button" class="hs-3d-chip${studio3dLayout === "monolith" ? " active" : ""}" data-s3d-lay="monolith">${S3.layMonolith}</button>
+                </div>
+                <div class="hs-3d-cfg-row" role="group" aria-label="Tank elevation">
+                  <button type="button" class="hs-3d-chip${studio3dElev === "above" ? " active" : ""}" data-s3d-el="above">${S3.elAbove}</button>
+                  <button type="button" class="hs-3d-chip${studio3dElev === "semi" ? " active" : ""}" data-s3d-el="semi">${S3.elSemi}</button>
+                  <button type="button" class="hs-3d-chip${studio3dElev === "underground" ? " active" : ""}" data-s3d-el="underground">${S3.elUnder}</button>
+                </div>
+              </div>
+              <div class="hs-3d-actions">
+                <button type="button" class="hs-cta" id="hs-3d-launch">${S3.cta}</button>
+                <button type="button" class="hs-3d-cta-sec" id="hs-3d-tour">${S3.ctaTour}</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      host.querySelectorAll("[data-exp]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeExp = Number(btn.getAttribute("data-exp")) || 0;
+          render();
+        });
+      });
+      host.querySelectorAll("[data-s3d-mode]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          studio3dMode = btn.getAttribute("data-s3d-mode") || "sunset";
+          const img = host.querySelector("#hs-3d-img");
+          if (img && STUDIO3D_MODES[studio3dMode]) img.src = STUDIO3D_MODES[studio3dMode].src;
+          host.querySelectorAll("[data-s3d-mode]").forEach((x) => x.classList.toggle("active", x === btn));
+        });
+      });
+      host.querySelectorAll("[data-s3d-lay]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          studio3dLayout = btn.getAttribute("data-s3d-lay") || "detached";
+          host.querySelectorAll("[data-s3d-lay]").forEach((x) => x.classList.toggle("active", x === btn));
+        });
+      });
+      host.querySelectorAll("[data-s3d-el]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          studio3dElev = btn.getAttribute("data-s3d-el") || "semi";
+          host.querySelectorAll("[data-s3d-el]").forEach((x) => x.classList.toggle("active", x === btn));
+        });
+      });
+      const open3d = (tour) => {
+        const href = buildStudio3dHref(tour);
+        if (window.WaterTechOpenLab) window.WaterTechOpenLab(href);
+        else location.href = href;
+      };
+      host.querySelector("#hs-3d-launch")?.addEventListener("click", () => open3d(false));
+      host.querySelector("#hs-3d-tour")?.addEventListener("click", () => open3d(true));
+      host.querySelector("#hs-3d-media")?.addEventListener("click", (e) => {
+        if (e.target && e.target.closest && e.target.closest(".hs-3d-modes")) return;
+        open3d(false);
+      });
+      return;
+    }
+
+    const cur = activeExp === 1 ? L.pac : (activeExp === 2 ? L.sludge : L.cl2);
+    const max = activeExp === 1 ? 200 : (activeExp === 2 ? 24 : 20);
+    const step = activeExp === 1 ? 1 : (activeExp === 2 ? 1 : 0.2);
+    const val = activeExp === 1 ? pacDose : (activeExp === 2 ? (99 - sludgeMoist) : cl2Dose);
 
     host.innerHTML = `
       <div class="hs-stage">
-        <div class="hs-seg" role="tablist" aria-label="Interactive experiments">
-          ${L.tabs.map((lbl, idx) => `<button type="button" role="tab" aria-selected="${idx === activeExp ? "true" : "false"}" class="hs-tab${idx === activeExp ? " active" : ""}" data-exp="${idx}">${lbl}</button>`).join("")}
-        </div>
+        ${tabsHtml}
         <div class="hs-canvas-wrap">
           <canvas id="hs-canvas" class="hs-canvas" aria-label="${cur.label}"></canvas>
         </div>
@@ -878,8 +1049,8 @@
     if (slider) {
       slider.addEventListener("input", () => {
         const v = Number(slider.value);
-        if (activeExp === 0) pacDose = v;
-        else if (activeExp === 1) sludgeMoist = 99 - v;
+        if (activeExp === 1) pacDose = v;
+        else if (activeExp === 2) sludgeMoist = 99 - v;
         else cl2Dose = v;
         updateReadoutDOM();
         if (reducedMotion) frame();

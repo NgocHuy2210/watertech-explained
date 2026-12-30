@@ -8339,41 +8339,49 @@
   function installStudioHook() {
     upgradeControlsLayout();
     if (window.WaterTechVault) installNativeExportBridge();
-    // Wrap WaterTech3D.mountInteractive once plant_3d_cutaway.js loads
-    var tries = 0;
-    var iv = setInterval(function () {
-      tries++;
-      if (window.WaterTech3D && typeof window.WaterTech3D.mountInteractive === "function") {
-        clearInterval(iv);
-        if (!window.WaterTech3D.__wtNativeStudioPatched) {
-          var orig = window.WaterTech3D.mountInteractive;
-          window.WaterTech3D.mountInteractive = function (container, bp, opts) {
-            return mountNativeStudio3D(container, bp, opts, orig);
-          };
-          window.WaterTech3D.__wtNativeStudioPatched = true;
-        }
-
-        // Observe #stage3d active class to toggle Studio Bar cleanly
-        var stage3d = document.getElementById("stage3d");
-        if (stage3d) {
-          new MutationObserver(syncStudioBarVisibility).observe(stage3d, { attributes: true, attributeFilter: ["class"] });
-        }
-
-        // If opened from Bottom Nav "🏗️ Builder 3D" (?view=3d), launch straight into live Offline 3D Studio!
-        if (location.search.indexOf("view=3d") !== -1) {
-          setTimeout(function () {
-            var btn3d = document.querySelector('#canvasTools button[data-chart="cutaway_3d"]');
-            if (btn3d) {
-              btn3d.click();
-              btn3d.scrollIntoView({ behavior: "auto", inline: "center", block: "nearest" });
-              window.scrollTo(0, 0);
-            }
-          }, 180);
-        }
-      } else if (tries > 50) {
-        clearInterval(iv);
+    // Wrap WaterTech3D.mountInteractive SYNCHRONOUSLY as soon as plant_3d_cutaway.js is present
+    // (eliminates 60ms vs 80ms race condition when opened via ?view=3d deep-link inside iframe!)
+    function tryPatchWaterTech3D() {
+      if (!(window.WaterTech3D && typeof window.WaterTech3D.mountInteractive === "function")) return false;
+      if (!window.WaterTech3D.__wtNativeStudioPatched) {
+        var orig = window.WaterTech3D.mountInteractive;
+        window.WaterTech3D.mountInteractive = function (container, bp, opts) {
+          var ctrl = mountNativeStudio3D(container, bp, opts, orig);
+          if (ctrl && typeof ctrl === "object") ctrl.__isProStudio = true;
+          return ctrl;
+        };
+        window.WaterTech3D.__wtNativeStudioPatched = true;
       }
-    }, 80);
+
+      // Observe #stage3d active class to toggle Studio Bar cleanly
+      var stage3d = document.getElementById("stage3d");
+      if (stage3d && !stage3d.__wtBarObserved) {
+        stage3d.__wtBarObserved = true;
+        new MutationObserver(syncStudioBarVisibility).observe(stage3d, { attributes: true, attributeFilter: ["class"] });
+      }
+
+      // Fallback auto-open ONLY if custom_process_builder's own deep-link runner didn't claim ?view=3d
+      if (location.search.indexOf("view=3d") !== -1 && !window.__wtBuilderDeepLinkClaimed) {
+        setTimeout(function () {
+          if (window.__wtBuilderDeepLinkClaimed) return;
+          var btn3d = document.querySelector('#canvasTools button[data-chart="cutaway_3d"]');
+          if (btn3d && !btn3d.classList.contains("active")) {
+            btn3d.click();
+            btn3d.scrollIntoView({ behavior: "auto", inline: "center", block: "nearest" });
+            window.scrollTo(0, 0);
+          }
+        }, 120);
+      }
+      return true;
+    }
+
+    if (!tryPatchWaterTech3D()) {
+      var tries = 0;
+      var iv = setInterval(function () {
+        tries++;
+        if (tryPatchWaterTech3D() || tries > 100) clearInterval(iv);
+      }, 30);
+    }
 
     // Upgrade built-in #btn3dSnap to also save via Native Rust Export!
     document.addEventListener("click", function (e) {
