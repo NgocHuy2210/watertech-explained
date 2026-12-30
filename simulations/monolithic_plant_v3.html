@@ -43,6 +43,7 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      padding: 10px 42px 10px 14px;
     }
     body.wt-has-sim-topbar:not(.capture-mode) {
       padding-top: 56px !important;
@@ -176,8 +177,8 @@
       height: 100%;
     }
     .canvas-wrap {
-      flex: 1 1 auto;
-      min-height: 300px;
+      flex: 1 1 0;
+      min-height: 0;
       width: 100%;
       height: 100%;
       position: relative;
@@ -188,20 +189,16 @@
       flex: 1 1 auto;
       min-height: 0;
     }
-    @media (max-width: 980px), (max-height: 640px) {
+    @media (max-width: 900px), (max-height: 480px) {
       html, body:not(.capture-mode) { height: auto; overflow-y: auto; }
+      body:not(.capture-mode) { padding: 12px 14px; }
       .app { height: auto; }
       .main-grid { grid-template-columns: 1fr; flex: none; }
-      .canvas-wrap { height: clamp(340px, 56dvh, 520px); }
+      .canvas-wrap { flex: 0 0 auto; height: clamp(340px, 56dvh, 520px); }
     }
-    @media (max-width: 1380px) {
-      html:has(body:not(.capture-mode).wt-chat-open),
-      body:not(.capture-mode).wt-chat-open { height: auto; overflow-y: auto; }
-      body:not(.capture-mode).wt-chat-open .app { height: auto; }
-    }
-    @container monolab (max-width: 980px) {
+    @container monolab (max-width: 900px) {
       body:not(.capture-mode) .main-grid { grid-template-columns: 1fr; flex: none; }
-      body:not(.capture-mode) .canvas-wrap { height: clamp(340px, 56dvh, 520px); }
+      body:not(.capture-mode) .canvas-wrap { flex: 0 0 auto; height: clamp(340px, 56dvh, 520px); }
       body:not(.capture-mode) .inspector { height: auto; overflow: visible; }
     }
     @container monolab (max-width: 1120px) {

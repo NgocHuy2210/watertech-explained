@@ -57,108 +57,153 @@
     body.capture-mode .workspace-grid {
       display: contents;
     }
-    /* Tier 1 — Wide Desktop Cockpit (zero vertical scroll, full-size readable controls beside canvas) */
-    @media (min-width: 1200px) and (min-height: 700px) {
-      html:has(body:not(.capture-mode):not(.wt-chat-open)) {
+    /* Tier 1 & 2 — Desktop / Laptop (including ?embed=1 inside index.html at 580-660px height):
+       Auto-fit 100dvh with ZERO page scroll, shrinking the canvas cleanly to fit (1-click Full Screen expands anytime). */
+    @media (min-width: 900px) and (min-height: 480px) {
+      html:not(.wt-ci-fs-lock):has(body:not(.capture-mode)) {
         height: 100dvh;
         overflow: hidden;
       }
-      body:not(.capture-mode):not(.wt-chat-open) {
+      body:not(.capture-mode) {
         height: 100dvh;
         overflow: hidden;
-        padding: 10px 18px 12px;
+        padding: 8px 42px 10px 14px;
       }
-      body:not(.capture-mode):not(.wt-chat-open) .app {
+      body.wt-chat-open:not(.capture-mode) {
+        padding-top: 8px;
+        padding-bottom: 10px;
+        padding-left: 14px;
+      }
+      body:not(.capture-mode) .app {
         height: 100%;
+        min-height: 0;
+        gap: 6px;
+      }
+      body:not(.capture-mode) .header {
+        padding-bottom: 5px;
+        gap: 8px;
+      }
+      body:not(.capture-mode) h1 {
+        font-size: 18px;
+        margin-top: 0;
+      }
+      body:not(.capture-mode) .toolbar-row {
+        gap: 6px;
+      }
+      body:not(.capture-mode) .story-box {
+        padding: 5px 11px;
+        font-size: 12px;
+        line-height: 1.35;
+      }
+      body:not(.capture-mode) .workspace-grid {
+        flex: 1 1 0;
         min-height: 0;
         gap: 8px;
       }
-    }
-    @media (min-width: 1580px) and (min-height: 700px) {
-      html:has(body:not(.capture-mode).wt-chat-open) {
-        height: 100dvh;
-        overflow: hidden;
-      }
-      body:not(.capture-mode).wt-chat-open {
-        height: 100dvh;
-        overflow: hidden;
-        padding-top: 10px;
-        padding-bottom: 12px;
-        padding-left: 16px;
-      }
-      body:not(.capture-mode).wt-chat-open .app {
-        height: 100%;
+      body:not(.capture-mode) .canvas-card {
+        flex: 1 1 0;
         min-height: 0;
+        height: 100%;
+      }
+      body:not(.capture-mode) .canvas-wrap {
+        flex: 1 1 0;
+        min-height: 0 !important;
+        height: 100% !important;
+      }
+      body:not(.capture-mode) .legend-bar {
+        padding: 5px 12px;
+        font-size: 11.5px;
         gap: 8px;
       }
+      /* Default desktop split (< 1020px lab width, e.g. 1366px laptop with Chat open): compact horizontal dock under auto-fit canvas */
+      body:not(.capture-mode) .bottom-grid {
+        flex: 0 0 auto;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      body:not(.capture-mode) .panel {
+        padding: 8px 11px;
+        gap: 5px;
+      }
+      body:not(.capture-mode) .param-scale {
+        display: none;
+      }
+      body:not(.capture-mode) .param-head {
+        font-size: 12px;
+      }
+      body:not(.capture-mode) .kpi-grid {
+        gap: 6px;
+      }
+      body:not(.capture-mode) .kpi-card {
+        padding: 5px 7px;
+      }
+      body:not(.capture-mode) .kpi-num {
+        font-size: 16px;
+      }
+      body:not(.capture-mode) .chart-wrap {
+        height: 56px;
+      }
     }
-    @container aerolab (min-width: 1140px) {
-      .header { padding-bottom: 7px; }
-      .story-box { padding: 7px 12px; font-size: 12.5px; line-height: 1.4; }
-    }
-    @media (min-height: 700px) {
-      @container aerolab (min-width: 1140px) {
+    @media (min-width: 900px) and (min-height: 480px) {
+      /* Wide & Split Desktop Cockpit (>= 900px lab width, incl. 1366px laptop with Chat AI open): 2-col 0-scroll */
+      @container aerolab (min-width: 900px) {
         body:not(.capture-mode) .workspace-grid {
           display: grid;
-          grid-template-columns: minmax(0, 1fr) clamp(330px, 25cqi, 400px);
-          gap: 12px;
-          flex: 1 1 0;
-          min-height: 0;
+          grid-template-columns: minmax(0, 1fr) clamp(265px, 26cqi, 385px);
+          gap: 10px;
           align-items: stretch;
-        }
-        body:not(.capture-mode) .canvas-card {
-          height: 100%;
-          min-height: 0;
-        }
-        body:not(.capture-mode) .canvas-wrap {
-          min-height: 360px;
-          height: 100%;
         }
         body:not(.capture-mode) .bottom-grid {
           grid-template-columns: 1fr;
-          gap: 10px;
+          gap: 8px;
           min-height: 0;
           height: 100%;
           overflow-y: auto;
           align-content: start;
         }
         body:not(.capture-mode) .panel {
-          padding: 11px 13px;
-          gap: 8px;
+          padding: 9px 11px;
+          gap: 6px;
+        }
+        body:not(.capture-mode) .param-scale {
+          display: flex;
         }
         body:not(.capture-mode) .kpi-grid {
           grid-template-columns: repeat(2, 1fr);
-          gap: 8px;
+          gap: 6px;
         }
         body:not(.capture-mode) .kpi-num {
-          font-size: 18px;
+          font-size: 16.5px;
         }
         body:not(.capture-mode) .chart-wrap {
-          height: 86px;
+          height: 70px;
         }
       }
     }
-    body.wt-has-sim-topbar:not(.capture-mode) {
-      padding-top: calc(var(--wt-topbar-h, 54px) + 10px) !important;
+    @media (min-width: 900px) and (max-height: 620px) {
+      body:not(.capture-mode) .story-box {
+        display: none;
+      }
+      body:not(.capture-mode) .param-scale {
+        display: none !important;
+      }
+      body:not(.capture-mode) .chart-head,
+      body:not(.capture-mode) .chart-wrap {
+        display: none;
+      }
     }
-    body.wt-has-sim-topbar:not(.capture-mode) .brand-row {
+    body.wt-has-sim-topbar:not(.capture-mode) {
+      padding-top: calc(var(--wt-topbar-h, 54px) + 8px) !important;
+    }
+    body.wt-has-sim-topbar:not(.capture-mode) .brand-row,
+    html[data-wt-embed="1"] body:not(.capture-mode) .brand-row {
       display: none;
     }
     body.wt-has-sim-topbar:not(.capture-mode) h1 {
       margin-top: 0;
     }
-    /* Tier 2 — Medium / Split-Screen (e.g. laptop with Chat AI open): compact 1-row swipeable chips + roomy scrollable canvas */
-    @container aerolab (max-width: 1139px) {
-      body:not(.capture-mode) .app {
-        gap: 8px;
-      }
-      body:not(.capture-mode) .header {
-        padding-bottom: 6px;
-        gap: 6px 10px;
-      }
-      body:not(.capture-mode) h1 {
-        font-size: 18px;
-      }
+    /* Single-row swipeable chip bars whenever lab width < 1160px so buttons never stack into 4 lines */
+    @container aerolab (max-width: 1160px) {
       body:not(.capture-mode) .toolbar-row {
         flex-direction: column;
         align-items: stretch;
@@ -177,17 +222,14 @@
         flex: 0 0 auto;
         white-space: nowrap;
       }
-      body:not(.capture-mode) .story-box {
-        padding: 6px 10px;
-        font-size: 12.5px;
-        line-height: 1.38;
-      }
+    }
+    /* Tier 3 — Mobile / Narrow Portrait (< 900px or < 480px tall): spacious vertical scroll */
+    @media (max-width: 899px), (max-height: 479px) {
       body:not(.capture-mode) .canvas-wrap {
-        min-height: 360px;
-        height: clamp(360px, 56dvh, 520px);
+        min-height: 340px;
+        height: clamp(340px, 52dvh, 480px);
       }
     }
-    /* Tier 3 — Narrow Phone / Portrait: spacious 1-col stack + 2x2 readable KPIs */
     @container aerolab (max-width: 680px) {
       body:not(.capture-mode) .header {
         flex-direction: column;
@@ -198,10 +240,6 @@
       }
       body:not(.capture-mode) .kpi-grid {
         grid-template-columns: repeat(2, 1fr);
-      }
-      body:not(.capture-mode) .canvas-wrap {
-        min-height: 320px;
-        height: clamp(320px, 50dvh, 440px);
       }
     }
     /* Capture Mode: Full 16:9 Cinema Broadcast Layout */
@@ -861,7 +899,7 @@
     const dpr = CAPTURE_MODE ? 1 : Math.min(window.__WT_ZOOM_DPR__ || Math.min(window.devicePixelRatio || 1, 2), 4);
     const rect = canvas.parentElement.getBoundingClientRect();
     W = Math.max(640, Math.round(rect.width));
-    H = Math.max(360, Math.round(rect.height));
+    H = Math.max(190, Math.round(rect.height));
     const nw = Math.round(W * dpr);
     const nh = Math.round(H * dpr);
     if (canvas.width !== nw || canvas.height !== nh) {
@@ -871,8 +909,8 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     const crect = chartCanvas.parentElement.getBoundingClientRect();
-    CW = Math.max(240, Math.round(crect.width));
-    CH = Math.max(76, Math.round(crect.height));
+    CW = Math.max(200, Math.round(crect.width));
+    CH = Math.max(52, Math.round(crect.height));
     const cnw = Math.round(CW * dpr);
     const cnh = Math.round(CH * dpr);
     if (chartCanvas.width !== cnw || chartCanvas.height !== cnh) {
@@ -880,6 +918,14 @@
       chartCanvas.height = cnh;
     }
     cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    try {
+      if (typeof state !== 'undefined' && state && state.camSpec === 'wide') {
+        state.camX = W * 0.5;
+        state.camY = H * 0.5;
+        if (typeof draw === 'function') draw();
+      }
+    } catch (_) {}
   }
   window.addEventListener('resize', resize);
   if (typeof ResizeObserver !== 'undefined') {
@@ -910,18 +956,19 @@
   };
 
   function layout() {
-    const scale = W / 1100;
-    const padX = Math.round(52 * scale);
-    const topY = Math.round(H * 0.16);
-    const tankH = Math.round(H * 0.65);
-    const gap = Math.round(74 * scale);
+    const scale = Math.min(W / 1100, H / 410);
+    const padX = Math.round(52 * (W / 1100));
+    const topY = Math.max(Math.round(46 * Math.max(0.75, scale)), Math.round(H * 0.16));
+    const bottomReserve = Math.max(Math.round(48 * Math.max(0.78, scale)), Math.round(H * 0.19));
+    const tankH = Math.max(96, H - topY - bottomReserve);
+    const gap = Math.round(74 * (W / 1100));
     const aeroW = Math.round((W - padX * 2 - gap) * 0.52);
     const clarW = W - padX * 2 - gap - aeroW;
     return {
-      scale,
+      scale: Math.max(0.72, scale),
       aero: { x: padX, y: topY, w: aeroW, h: tankH },
       clar: { x: padX + aeroW + gap, y: topY, w: clarW, h: tankH },
-      rasY: topY + tankH + Math.round(H * 0.10),
+      rasY: topY + tankH + Math.round(bottomReserve * 0.44),
     };
   }
 
