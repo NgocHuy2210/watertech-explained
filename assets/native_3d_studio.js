@@ -551,11 +551,28 @@
       color: #b45309;
     }
     html[data-wt-mode="dark"] .wt-3ds-btn.tod-btn { color: #fcd34d; }
+    .wt-3ds-btn.tod-btn.sunset-on {
+      background: linear-gradient(135deg, #ea580c, #be185d);
+      border-color: #fdba74;
+      color: #fff7ed;
+      box-shadow: 0 0 12px rgba(234, 88, 12, 0.45);
+    }
     .wt-3ds-btn.tod-btn.night-on {
       background: linear-gradient(135deg, #1e1b4b, #312e81);
       border-color: #fbbf24;
       color: #fef3c7;
       box-shadow: 0 0 12px rgba(99, 102, 241, 0.50);
+    }
+    .wt-3ds-btn.rain-btn {
+      border-color: rgba(14, 165, 233, 0.45);
+      color: #0369a1;
+    }
+    html[data-wt-mode="dark"] .wt-3ds-btn.rain-btn { color: #7dd3fc; }
+    .wt-3ds-btn.rain-btn.rain-on {
+      background: linear-gradient(135deg, #0369a1, #334155);
+      border-color: #7dd3fc;
+      color: #f0f9ff;
+      box-shadow: 0 0 11px rgba(56, 189, 248, 0.45);
     }
     .wt-3ds-btn.mic-live {
       background: linear-gradient(135deg, #ef4444, #f97316);
@@ -824,9 +841,14 @@
       btnDossier: "📑 Lô bản vẽ PDF", btnDxf: "📐 Xuất .DXF", btnMasterEst: "💰 Dự toán (PDF/CSV)",
       drCut: "🎛️ Cắt & Sâu H", drSite: "📐 Đất & Layer", drExport: "📦 Xuất CAD/BOQ", drLeg: "📖",
       holoBtn: "⚡ Hologram", voiceBtn: "🎙️ Nói AI", handBtn: "🖐️ Cử chỉ tay", ttsOn: "🔊 Đọc", ttsOff: "🔇 Tắt tiếng",
-      dayBtn: "☀️ Ngày", nightBtn: "🌙 Đêm", todTip: "Chuyển ánh sáng 3D Ban ngày / Ban đêm (đèn sân trạm & nhà điều hành)",
+      dayBtn: "☀️ Ngày", sunsetBtn: "🌅 Chiều", nightBtn: "🌙 Đêm", rainBtn: "🌧️ Mưa",
+      todTip: "Đổi ánh sáng 3D: Ban ngày → Hoàng hôn → Ban đêm",
       todDayToast: "☀️ Chế độ Ban ngày — Ánh sáng mặt trời thực tế",
+      todSunsetToast: "🌅 Chế độ Hoàng hôn — Nắng chiều xiên, bầu trời chiều & đèn sân bắt đầu bật",
       todNightToast: "🌙 Chế độ Ban đêm — Bật đèn sân trạm, nhà điều hành & bầu trời sao",
+      rainTip: "Bật / tắt mưa rào 3D & mặt đường bê tông ướt phản chiếu đèn",
+      rainOnToast: "🌧️ Đã bật Mưa rào — Mặt đường ướt phản chiếu ánh đèn sân trạm",
+      rainOffToast: "🌤️ Đã tạnh mưa — Trời quang trở lại",
       panBtn: "✋ Pan", panHelp: "Bàn tay di chuyển (AutoCAD PAN) — Kéo chuột trái/1 ngón, hoặc giữ con lăn chuột giữa / Space / chuột phải; nháy đúp con lăn để về toàn cảnh",
       panToastOn: "✋ Đã bật Bàn tay (PAN) — Kéo để di chuyển mặt bằng (nhấn Esc hoặc bấm lại để xoay 3D)",
       panToastOff: "🔄 Đã về chế độ xoay 3D (vẫn giữ con lăn chuột giữa / Space / chuột phải để Pan nhanh)",
@@ -869,9 +891,14 @@
       btnDossier: "📑 Drawing Set PDF", btnDxf: "📐 AutoCAD .DXF", btnMasterEst: "💰 Master Estimate",
       drCut: "🎛️ Slice & H", drSite: "📐 Site & Layers", drExport: "📦 CAD / BOQ", drLeg: "📖",
       holoBtn: "⚡ Hologram", voiceBtn: "🎙️ Voice AI", handBtn: "🖐️ Air Gesture", ttsOn: "🔊 Voice", ttsOff: "🔇 Muted",
-      dayBtn: "☀️ Day", nightBtn: "🌙 Night", todTip: "Toggle 3D Day / Night lighting (yard floodlights & control room glow)",
+      dayBtn: "☀️ Day", sunsetBtn: "🌅 Sunset", nightBtn: "🌙 Night", rainBtn: "🌧️ Rain",
+      todTip: "Cycle 3D lighting: Day → Sunset → Night",
       todDayToast: "☀️ Day Mode — Natural outdoor sunlight",
+      todSunsetToast: "🌅 Golden Hour Sunset — Warm grazing sun, dusk sky & yard lamps warming up",
       todNightToast: "🌙 Night Mode — Yard LED floodlights, lit control room & starry sky",
+      rainTip: "Toggle 3D rainstorm & wet reflective concrete roads",
+      rainOnToast: "🌧️ Rain Mode ON — Falling rain streaks & wet reflective pavement",
+      rainOffToast: "🌤️ Rain cleared — Dry weather restored",
       panBtn: "✋ Pan", panHelp: "AutoCAD Hand PAN — Left-drag / 1-finger drag, or hold Middle Mouse / Space / Right-drag anytime; double-click wheel for Zoom Extents",
       panToastOn: "✋ Hand PAN active — Drag to pan view (press Esc or click again to orbit)",
       panToastOff: "🔄 Back to 3D Orbit (Middle-click, Space+drag, or Right-drag still pans anytime)",
@@ -914,9 +941,14 @@
       btnDossier: "📑 Planos PDF", btnDxf: "📐 AutoCAD .DXF", btnMasterEst: "💰 Presupuesto",
       drCut: "🎛️ Corte y H", drSite: "📐 Lote y Capas", drExport: "📦 CAD / BOQ", drLeg: "📖",
       holoBtn: "⚡ Holograma", voiceBtn: "🎙️ Voz IA", handBtn: "🖐️ Gestos", ttsOn: "🔊 Voz", ttsOff: "🔇 Silencio",
-      dayBtn: "☀️ Día", nightBtn: "🌙 Noche", todTip: "Alternar iluminación 3D Día / Noche (alumbrado y sala de control)",
+      dayBtn: "☀️ Día", sunsetBtn: "🌅 Atardecer", nightBtn: "🌙 Noche", rainBtn: "🌧️ Lluvia",
+      todTip: "Cambiar luz 3D: Día → Atardecer → Noche",
       todDayToast: "☀️ Modo Día — Luz solar natural",
+      todSunsetToast: "🌅 Modo Atardecer — Sol dorado rasante y farolas encendiéndose",
       todNightToast: "🌙 Modo Noche — Alumbrado LED, salas iluminadas y cielo estrellado",
+      rainTip: "Activar / desactivar lluvia 3D y pavimento húmedo",
+      rainOnToast: "🌧️ Lluvia activada — Gotas 3D y pavimento mojado reflectante",
+      rainOffToast: "🌤️ Lluvia desactivada — Clima despejado",
       panBtn: "✋ Pan", panHelp: "Mano PAN estilo AutoCAD — Arrastra con clic izq., rueda central, Espacio o clic derecho",
       panToastOn: "✋ Modo Mano (PAN) activo — Arrastra para mover la vista",
       panToastOff: "🔄 Modo Órbita 3D (rueda central / Espacio sigue moviendo)",
@@ -959,9 +991,14 @@
       btnDossier: "📑 図面一式PDF", btnDxf: "📐 AutoCAD .DXF", btnMasterEst: "💰 総括見積",
       drCut: "🎛️ 断面・深H", drSite: "📐 敷地・層", drExport: "📦 CAD/見積", drLeg: "📖",
       holoBtn: "⚡ ホログラム", voiceBtn: "🎙️ 音声AI", handBtn: "🖐️ 手操作", ttsOn: "🔊 音声", ttsOff: "🔇 消音",
-      dayBtn: "☀️ 昼景", nightBtn: "🌙 夜景", todTip: "3D昼夜ライティング切替（場内LED照明・管理棟点灯）",
+      dayBtn: "☀️ 昼景", sunsetBtn: "🌅 夕景", nightBtn: "🌙 夜景", rainBtn: "🌧️ 雨",
+      todTip: "3D時間帯切替：昼景 → 夕景 → 夜景",
       todDayToast: "☀️ 昼間モード — 自然太陽光",
+      todSunsetToast: "🌅 夕景モード — 夕日の長い影と点灯し始める場内照明",
       todNightToast: "🌙 夜間モード — 場内LED照明・管理棟点灯・星空",
+      rainTip: "3D降雨エフェクト・濡れた路面の切替",
+      rainOnToast: "🌧️ 雨モードON — 降雨と濡れた路面の反射",
+      rainOffToast: "🌤️ 雨モードOFF — 晴れに戻りました",
       panBtn: "✋ パン", panHelp: "AutoCAD式ハンドパン — 左ドラッグ・中ボタン・Spaceキー・右ドラッグで移動",
       panToastOn: "✋ パン移動モード有効（ドラッグで視点移動・Escで解除）",
       panToastOff: "🔄 3D回転モードに復帰（中ボタン・Spaceでいつでもパン可能）",
@@ -1004,9 +1041,14 @@
       btnDossier: "📑 成套图纸PDF", btnDxf: "📐 导出 .DXF", btnMasterEst: "💰 总概算(PDF/CSV)",
       drCut: "🎛️ 剖切与H", drSite: "📐 用地与图层", drExport: "📦 图纸/概算", drLeg: "📖",
       holoBtn: "⚡ 全息模式", voiceBtn: "🎙️ 语音AI", handBtn: "🖐️ 手势控制", ttsOn: "🔊 播报", ttsOff: "🔇 静音",
-      dayBtn: "☀️ 日景", nightBtn: "🌙 夜景", todTip: "切换 3D 日间 / 夜间照明（厂区路灯与控制室灯光）",
+      dayBtn: "☀️ 日景", sunsetBtn: "🌅 黄昏", nightBtn: "🌙 夜景", rainBtn: "🌧️ 雨天",
+      todTip: "切换 3D 时段：日景 → 黄昏 → 夜景",
       todDayToast: "☀️ 日间模式 — 自然室外阳光",
+      todSunsetToast: "🌅 黄昏模式 — 暖金色夕阳与渐亮厂区路灯",
       todNightToast: "🌙 夜间模式 — 厂区LED照明、值班室灯光与星空",
+      rainTip: "切换 3D 降雨效果与湿润反光路面",
+      rainOnToast: "🌧️ 已开启降雨 — 动态雨丝与湿润反光混凝土路面",
+      rainOffToast: "🌤️ 雨停放晴 — 恢复晴朗天气",
       panBtn: "✋ 平移", panHelp: "AutoCAD 手掌平移 (PAN) — 左键/单指拖动，或随时按住鼠标中键 / 空格键 / 右键平移；双击中键全图缩放",
       panToastOn: "✋ 手掌平移 (PAN) 已开启 — 拖动移动视图（按 Esc 退出）",
       panToastOff: "🔄 已切回 3D 旋转（中键 / 空格 / 右键仍可随时平移）",
@@ -1049,9 +1091,14 @@
       btnDossier: "📑 حزمة رسومات PDF", btnDxf: "📐 AutoCAD .DXF", btnMasterEst: "💰 جدول الكميات",
       drCut: "🎛️ قطع و H", drSite: "📐 أرض وطبقات", drExport: "📦 CAD/كميات", drLeg: "📖",
       holoBtn: "⚡ هولوغرام", voiceBtn: "🎙️ صوت AI", handBtn: "🖐️ إيماءات", ttsOn: "🔊 صوت", ttsOff: "🔇 صامت",
-      dayBtn: "☀️ نهاري", nightBtn: "🌙 ليلي", todTip: "تبديل إضاءة 3D نهاري / ليلي (إنارة الساحة وغرفة التحكم)",
+      dayBtn: "☀️ نهاري", sunsetBtn: "🌅 غروب", nightBtn: "🌙 ليلي", rainBtn: "🌧️ مطر",
+      todTip: "تبديل إضاءة 3D: نهاري → غروب → ليلي",
       todDayToast: "☀️ الوضع النهاري — ضوء شمس طبيعي",
+      todSunsetToast: "🌅 وضع الغروب — شمس دافئة وإنارة الساحة عند الشفق",
       todNightToast: "🌙 الوضع الليلي — إنارة الساحة، غرف التحكم وسماء مرصعة بالنجوم",
+      rainTip: "تبديل تأثير المطر والأسطح المبتلة",
+      rainOnToast: "🌧️ تم تفعيل المطر — قطرات ثلاثية الأبعاد وطرق مبتلة عاكسة",
+      rainOffToast: "🌤️ توقف المطر — طقس صافٍ",
       panBtn: "✋ تحريك", panHelp: "أداة اليد PAN مثل AutoCAD — اسحب بالزر الأيسر أو عجلة الفأرة أو مفتاح المسافة",
       panToastOn: "✋ تم تفعيل وضع التحريك اليدوي (PAN)",
       panToastOff: "🔄 العودة لوضع التدوير ثلاثي الأبعاد",
@@ -1491,6 +1538,39 @@
     return _radialGlowTex;
   }
 
+  var _sunsetSkyTex = null;
+  function getSunsetSkyTexture(THREE, stormy) {
+    var key = stormy ? "S" : "C";
+    if (_sunsetSkyTex && _sunsetSkyTex[key]) return _sunsetSkyTex[key];
+    if (!_sunsetSkyTex) _sunsetSkyTex = {};
+    var c = document.createElement("canvas");
+    c.width = 64; c.height = 256;
+    var g = c.getContext("2d");
+    var grd = g.createLinearGradient(0, 0, 0, 256);
+    if (stormy) {
+      grd.addColorStop(0.00, "#111827");
+      grd.addColorStop(0.32, "#241e3b");
+      grd.addColorStop(0.47, "#58334e");
+      grd.addColorStop(0.54, "#9a5244");
+      grd.addColorStop(0.62, "#262535");
+      grd.addColorStop(1.00, "#10141f");
+    } else {
+      grd.addColorStop(0.00, "#172554");
+      grd.addColorStop(0.26, "#3b2c68");
+      grd.addColorStop(0.41, "#9d4467");
+      grd.addColorStop(0.49, "#ea7a3d");
+      grd.addColorStop(0.53, "#fcd34d");
+      grd.addColorStop(0.60, "#43344e");
+      grd.addColorStop(1.00, "#151a28");
+    }
+    g.fillStyle = grd;
+    g.fillRect(0, 0, 64, 256);
+    var tex = new THREE.CanvasTexture(c);
+    tex.userData = { shared: true };
+    _sunsetSkyTex[key] = tex;
+    return tex;
+  }
+
   function mountNativeStudio3D(container, initialBp, opts, origMount) {
     injectStudioCss();
 
@@ -1516,10 +1596,12 @@
 
     // JARVIS / Stark Hologram Mode, 2-Way Voice Co-Design & Offline Air-Gesture Control
     var holoMode = false;
-    var timeOfDay = "day";
+    var timeOfDay = "day"; // "day" | "sunset" | "night"
+    var rainMode = false;
     try {
       var savedTod = localStorage.getItem("wt_3d_tod");
-      if (savedTod === "night" || savedTod === "day") timeOfDay = savedTod;
+      if (savedTod === "night" || savedTod === "sunset" || savedTod === "day") timeOfDay = savedTod;
+      if (localStorage.getItem("wt_3d_rain") === "1") rainMode = true;
     } catch (_) {}
     var ttsEnabled = true;
     var voiceActive = false;
@@ -1551,6 +1633,10 @@
     var holoRingInner = null;
     var nightFxGroup = null;
     var nightGlowSprites = [];
+    var rainFxGroup = null;
+    var rainLines = null;
+    var rainDropMeta = null;
+    var rainSplashPts = null;
 
     var THREE = null;
     var renderer = null;
@@ -2201,7 +2287,8 @@
           '<button type="button" class="wt-3ds-btn ' + (activeCamPreset === "side" ? "active" : "") + '" data-cam="side">' + s.camSide + '</button>' +
           '<button type="button" class="wt-3ds-btn ' + (activeCamPreset === "walk" ? "active" : "") + '" data-cam="walk">' + s.camWalk + '</button>' +
           '<button type="button" class="wt-3ds-btn ' + (panMode ? "active" : "") + '" id="wt3dsPanBtn" title="' + (s.panHelp || "AutoCAD Hand PAN") + '">' + (s.panBtn || "✋ Pan") + '</button>' +
-          '<button type="button" class="wt-3ds-btn tod-btn ' + (timeOfDay === "night" ? "night-on" : "") + '" id="wt3dsDayNightBtn" title="' + (s.todTip || "Day / Night") + '">' + (timeOfDay === "night" ? (s.nightBtn || "🌙 Night") : (s.dayBtn || "☀️ Day")) + '</button>' +
+          '<button type="button" class="wt-3ds-btn tod-btn ' + (timeOfDay === "night" ? "night-on" : (timeOfDay === "sunset" ? "sunset-on" : "")) + '" id="wt3dsDayNightBtn" title="' + (s.todTip || "Day / Sunset / Night") + '">' + (timeOfDay === "night" ? (s.nightBtn || "🌙 Night") : (timeOfDay === "sunset" ? (s.sunsetBtn || "🌅 Sunset") : (s.dayBtn || "☀️ Day"))) + '</button>' +
+          '<button type="button" class="wt-3ds-btn rain-btn ' + (rainMode ? "rain-on" : "") + '" id="wt3dsRainBtn" title="' + (s.rainTip || "Rain") + '">' + (s.rainBtn || "🌧️ Rain") + '</button>' +
           '<span class="wt-3ds-sep" aria-hidden="true"></span>' +
           '<button type="button" class="wt-3ds-btn holo-btn ' + (holoMode ? "active" : "") + '" id="wt3dsHoloBtn">' + (s.holoBtn || "⚡ Hologram") + '</button>' +
           '<button type="button" class="wt-3ds-btn drawer-tog ' + (activeDrawer === "holo" ? "open" : "") + '" data-drawer="holo" id="wt3dsVoiceDrBtn" aria-expanded="' + (activeDrawer === "holo" ? "true" : "false") + '">' + (s.voiceBtn || "🎙️ Nói AI") + '</button>' +
@@ -2310,7 +2397,15 @@
       var todBtn = studioBar.querySelector("#wt3dsDayNightBtn");
       if (todBtn) {
         todBtn.addEventListener("click", function () {
-          setTimeOfDay(timeOfDay === "night" ? "day" : "night", true);
+          var nextTod = timeOfDay === "day" ? "sunset" : (timeOfDay === "sunset" ? "night" : "day");
+          setTimeOfDay(nextTod, true);
+        });
+      }
+
+      var rainBtn = studioBar.querySelector("#wt3dsRainBtn");
+      if (rainBtn) {
+        rainBtn.addEventListener("click", function () {
+          setRainMode(!rainMode, true);
         });
       }
 
@@ -3021,6 +3116,9 @@
 
       var planes = [clipPlaneX, clipPlaneY];
       var isNight = (timeOfDay === "night" && !holoMode);
+      var isSunset = (timeOfDay === "sunset" && !holoMode);
+      var isLitShift = isNight || isSunset;
+      var isWet = Boolean(rainMode && !holoMode);
       var sLight = !isNight && isLight;
       var nightLampList = [];
       var nightFlareList = [];
@@ -3031,8 +3129,8 @@
       var grid = new THREE.GridHelper(
         gridSpan,
         Math.max(16, Math.round(gridSpan / 2)),
-        sLight ? 0x94a3b8 : (isNight ? 0x1e3a5f : 0x1e4060),
-        sLight ? 0xe2e8f0 : (isNight ? 0x0b1729 : 0x0e2236)
+        sLight ? (isSunset ? 0x9a6b5c : 0x94a3b8) : (isNight ? 0x1e3a5f : 0x1e4060),
+        sLight ? (isSunset ? 0x64546b : 0xe2e8f0) : (isNight ? 0x0b1729 : 0x0e2236)
       );
       grid.position.y = -D - 0.52;
       rootGroup.add(grid);
@@ -3040,12 +3138,12 @@
       // Fit directional sunlight/moonlight & soft shadow frustum tightly to active campus span!
       var shadowSpan = Math.max(16, Math.hypot(L, B));
       if (sunLight) {
-        sunLight.intensity = isNight ? 0.62 : (sLight ? 1.72 : 1.32);
-        sunLight.color.setHex(isNight ? 0x9cc4ff : 0xfff6e5);
+        sunLight.intensity = isNight ? 0.86 : (isSunset ? 1.85 : (sLight ? 1.72 : 1.32));
+        sunLight.color.setHex(isNight ? 0xa8ceff : (isSunset ? 0xff9f59 : 0xfff6e5));
         sunLight.position.set(
-          isNight ? (-shadowSpan * 0.55) : (shadowSpan * 0.62),
-          shadowSpan * (isNight ? 0.85 : 0.92),
-          isNight ? (-shadowSpan * 0.48) : (shadowSpan * 0.52)
+          isNight ? (-shadowSpan * 0.55) : (isSunset ? (shadowSpan * 0.96) : (shadowSpan * 0.62)),
+          shadowSpan * (isNight ? 0.85 : (isSunset ? 0.34 : 0.92)),
+          isNight ? (-shadowSpan * 0.48) : (isSunset ? (-shadowSpan * 0.56) : (shadowSpan * 0.52))
         );
         var scLim = shadowSpan * 0.72;
         sunLight.shadow.camera.left = -scLim;
@@ -3057,35 +3155,35 @@
         sunLight.shadow.camera.updateProjectionMatrix();
       }
       if (hemiLight) {
-        hemiLight.color.setHex(isNight ? 0x223b6e : (sLight ? 0xeef6ff : 0xcbd5e1));
-        hemiLight.groundColor.setHex(isNight ? 0x060b16 : (sLight ? 0x64748b : 0x0f172a));
-        hemiLight.intensity = isNight ? 0.48 : (sLight ? 1.05 : 0.78);
+        hemiLight.color.setHex(isNight ? 0x2d4d8a : (isSunset ? 0xfdba74 : (sLight ? 0xeef6ff : 0xcbd5e1)));
+        hemiLight.groundColor.setHex(isNight ? 0x0b1526 : (isSunset ? 0x312e59 : (sLight ? 0x64748b : 0x0f172a)));
+        hemiLight.intensity = isNight ? 0.64 : (isSunset ? 0.84 : (sLight ? 1.05 : 0.78));
       }
 
       // ── LAYER 02: CIVIL / STRUCTURAL (Photorealistic Poured-Concrete Outdoor WWTP Campus & Tanks) ──
       var slabMat = new THREE.MeshStandardMaterial({
-        color: sLight ? 0xb4bbc2 : (isNight ? 0x4b5563 : 0x64707d),
+        color: isWet ? (sLight ? 0x8f9aa6 : 0x3b4450) : (sLight ? 0xb4bbc2 : (isNight ? 0x4b5563 : 0x64707d)),
         map: tex.concrete,
-        roughness: 0.90,
-        metalness: 0.04,
+        roughness: isWet ? 0.34 : 0.90,
+        metalness: isWet ? 0.14 : 0.04,
         clippingPlanes: planes
       });
       var galvRailMat = new THREE.MeshStandardMaterial({
         color: sLight ? 0xdbe2ea : 0xcbd5e1,
-        roughness: 0.34,
+        roughness: isWet ? 0.22 : 0.34,
         metalness: 0.68,
         clippingPlanes: planes
       });
       var safetyYellowMat = new THREE.MeshStandardMaterial({
         color: 0xeab308,
-        roughness: 0.45,
+        roughness: isWet ? 0.28 : 0.45,
         metalness: 0.25,
         clippingPlanes: planes
       });
       var curbMat = new THREE.MeshStandardMaterial({
-        color: sLight ? 0xdbe0e5 : (isNight ? 0x6b7280 : 0x94a3b8),
-        roughness: 0.88,
-        metalness: 0.03,
+        color: isWet ? (sLight ? 0xb6c0ca : 0x525c68) : (sLight ? 0xdbe0e5 : (isNight ? 0x6b7280 : 0x94a3b8)),
+        roughness: isWet ? 0.36 : 0.88,
+        metalness: isWet ? 0.12 : 0.03,
         clippingPlanes: planes
       });
 
@@ -3291,8 +3389,8 @@
           ghBody.position.set(ghX, -D + 1.3, ghZ); ghBody.castShadow = true; ghBody.receiveShadow = true; civilGroup.add(ghBody);
           var ghRoof = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.24, 2.4), new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.5, clippingPlanes: planes }));
           ghRoof.position.set(ghX, -D + 2.7, ghZ); ghRoof.castShadow = true; civilGroup.add(ghRoof);
-          var ghWinMat = isNight
-            ? new THREE.MeshStandardMaterial({ color: 0xffe4a0, emissive: 0xffb347, emissiveIntensity: 1.35, roughness: 0.22, metalness: 0.12, clippingPlanes: planes })
+          var ghWinMat = isLitShift
+            ? new THREE.MeshStandardMaterial({ color: 0xffe4a0, emissive: 0xffb347, emissiveIntensity: isNight ? 1.35 : 0.92, roughness: 0.22, metalness: 0.12, clippingPlanes: planes })
             : new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.15, metalness: 0.75, clippingPlanes: planes });
           var ghWin = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.8, 2.04), ghWinMat);
           ghWin.position.set(ghX, -D + 1.65, ghZ); civilGroup.add(ghWin);
@@ -3300,10 +3398,10 @@
 
         // 3) Brushed Concrete Internal Roads + Raised Curbs + Dashed Lane Stripes + Gate Crosswalk + Yard Lamp Poles
         var roadMat = new THREE.MeshStandardMaterial({
-          color: 0xffffff,
+          color: isWet ? 0xb8c4d0 : 0xffffff,
           map: tex.road,
-          roughness: 0.90,
-          metalness: 0.02,
+          roughness: isWet ? 0.20 : 0.90,
+          metalness: isWet ? 0.22 : 0.02,
           clippingPlanes: planes
         });
         var stripeMat = new THREE.MeshBasicMaterial({ color: 0xf8fafc, transparent: true, opacity: 0.78, clippingPlanes: planes });
@@ -3336,7 +3434,7 @@
                 pole.position.set(lx, -D + 2.7, lz); pole.castShadow = true; elecGroup.add(pole);
                 var arm = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 1.1), galvRailMat);
                 arm.position.set(lx, -D + 5.32, lz + 0.48); elecGroup.add(arm);
-                var bulb = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.10, 0.22), new THREE.MeshBasicMaterial({ color: isNight ? 0xfff3b0 : (sLight ? 0xe2e8f0 : 0xfef08a), clippingPlanes: planes }));
+                var bulb = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.10, 0.22), new THREE.MeshBasicMaterial({ color: isLitShift ? 0xfff3b0 : (sLight ? 0xe2e8f0 : 0xfef08a), clippingPlanes: planes }));
                 bulb.position.set(lx, -D + 5.26, lz + 0.95); elecGroup.add(bulb);
                 nightLampList.push({ x: lx, y: -D + 5.20, z: lz + 0.95, groundY: -D + 0.12, kind: "pole" });
               }
@@ -3391,8 +3489,8 @@
         }
 
         // 5) Realistic Industrial Auxiliary Buildings (Pitched Corrugated Roofs, Roller Shutter Doors, Louvers, Admin Canopy & Solar PV)
-        var glassMat = isNight
-          ? new THREE.MeshStandardMaterial({ color: 0xffe4a0, emissive: 0xffb347, emissiveIntensity: 1.32, roughness: 0.22, metalness: 0.14, clippingPlanes: planes })
+        var glassMat = isLitShift
+          ? new THREE.MeshStandardMaterial({ color: 0xffe4a0, emissive: 0xffb347, emissiveIntensity: isNight ? 1.32 : 0.90, roughness: 0.22, metalness: 0.14, clippingPlanes: planes })
           : new THREE.MeshStandardMaterial({ color: sLight ? 0x1e3a5f : 0x0f2744, roughness: 0.14, metalness: 0.78, clippingPlanes: planes });
         var shutterMat = new THREE.MeshStandardMaterial({ color: sLight ? 0x94a3b8 : 0x64748b, map: tex.roof, roughness: 0.55, metalness: 0.45, clippingPlanes: planes });
         var solarMat = new THREE.MeshStandardMaterial({ color: 0x0f2b5c, roughness: 0.18, metalness: 0.72, clippingPlanes: planes });
@@ -3493,7 +3591,7 @@
             door.position.set(bcx - bw * 0.16, -D + 0.26 + 1.225, bcz + bh * 0.5 + 0.02);
             civilGroup.add(door);
             // Doorway bulkhead sconce lamp above roller door
-            var sconce = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.14, 0.14), new THREE.MeshBasicMaterial({ color: isNight ? 0xfff3b0 : 0xe2e8f0, clippingPlanes: planes }));
+            var sconce = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.14, 0.14), new THREE.MeshBasicMaterial({ color: isLitShift ? 0xfff3b0 : 0xe2e8f0, clippingPlanes: planes }));
             sconce.position.set(bcx - bw * 0.16, -D + 0.26 + 2.74, bcz + bh * 0.5 + 0.10);
             elecGroup.add(sconce);
             nightLampList.push({ x: bcx - bw * 0.16, y: -D + 0.26 + 2.68, z: bcz + bh * 0.5 + 0.22, groundY: -D + 0.14, kind: "porch" });
@@ -3560,7 +3658,7 @@
           var hx = mx + inX * 0.52, hy = -D + mastH - 0.14, hz = mz + inZ * 0.52;
           var mHead = new THREE.Mesh(
             new THREE.BoxGeometry(0.36, 0.12, 0.24),
-            new THREE.MeshBasicMaterial({ color: isNight ? 0xfff3b0 : 0xe2e8f0, clippingPlanes: planes })
+            new THREE.MeshBasicMaterial({ color: isLitShift ? 0xfff3b0 : 0xe2e8f0, clippingPlanes: planes })
           );
           mHead.position.set(hx, hy, hz);
           elecGroup.add(mHead);
@@ -3930,9 +4028,9 @@
         var house = new THREE.Mesh(new THREE.BoxGeometry(chW, 2.6, chH), houseMat);
         house.position.set(rcx, 1.3, rcz);
         roofGroup.add(house);
-        // Operator room architectural strip windows (warm glowing night shift at night!)
-        var chWinMat = isNight
-          ? new THREE.MeshStandardMaterial({ color: 0xffe4a0, emissive: 0xffb347, emissiveIntensity: 1.35, roughness: 0.22, metalness: 0.12, clippingPlanes: planes })
+        // Operator room architectural strip windows (warm glowing night shift at dusk/night!)
+        var chWinMat = isLitShift
+          ? new THREE.MeshStandardMaterial({ color: 0xffe4a0, emissive: 0xffb347, emissiveIntensity: isNight ? 1.35 : 0.92, roughness: 0.22, metalness: 0.12, clippingPlanes: planes })
           : new THREE.MeshStandardMaterial({ color: sLight ? 0x1e3a5f : 0x0f2744, roughness: 0.14, metalness: 0.78, clippingPlanes: planes });
         var chWinF = new THREE.Mesh(new THREE.BoxGeometry(chW * 0.72, 0.76, chH + 0.05), chWinMat);
         chWinF.position.set(rcx, 1.55, rcz);
@@ -4425,118 +4523,82 @@
       }
     }
 
-    /* ── Architectural Day / Night Lighting, Starry Sky, Moon & Yard Floodlights ── */
-    function applyNightModeFx() {
-      if (!THREE || !scene || !built) return;
-      if (nightFxGroup) disposeGroup(nightFxGroup);
-      nightGlowSprites = [];
-      var isNight = (timeOfDay === "night" && !holoMode);
-      if (container) container.classList.toggle("wt-3d-night-active", isNight);
+    /* ── Architectural Day / Sunset / Night Lighting, Sky Dome, Yard Floodlights & 3D Rainstorm ── */
+    function buildRainFx(span) {
+      if (rainFxGroup) disposeGroup(rainFxGroup);
+      rainLines = null;
+      rainDropMeta = null;
+      rainSplashPts = null;
+      if (!rainMode || holoMode || !rainFxGroup || !THREE || !built) return;
 
-      if (holoMode) return;
+      var areaL = Math.max(24, built.L * 1.45);
+      var areaB = Math.max(18, built.B * 1.45);
+      var topY = 21;
+      var botY = -built.D;
+      var nDrops = 380;
+      var posArr = new Float32Array(nDrops * 6);
+      var meta = [];
+      var rSeed = 31337;
+      function rRand() {
+        rSeed = (rSeed * 1664525 + 1013904223) >>> 0;
+        return rSeed / 4294967296;
+      }
+      var streakLen = 1.25;
+      var slantX = -0.24;
+      var slantZ = 0.10;
+      for (var i = 0; i < nDrops; i++) {
+        var rx = (rRand() - 0.5) * areaL;
+        var ry = botY + rRand() * (topY - botY);
+        var rz = (rRand() - 0.5) * areaB;
+        var spd = 23 + rRand() * 11;
+        meta.push({ x: rx, y: ry, z: rz, spd: spd, minY: botY, maxY: topY, areaL: areaL, areaB: areaB });
+        posArr[i * 6] = rx;
+        posArr[i * 6 + 1] = ry;
+        posArr[i * 6 + 2] = rz;
+        posArr[i * 6 + 3] = rx + slantX * streakLen;
+        posArr[i * 6 + 4] = ry + streakLen;
+        posArr[i * 6 + 5] = rz + slantZ * streakLen;
+      }
+      var rainGeo = new THREE.BufferGeometry();
+      rainGeo.setAttribute("position", new THREE.BufferAttribute(posArr, 3));
+      var rainCol = timeOfDay === "night" ? 0x93c5fd : (timeOfDay === "sunset" ? 0xfed7aa : 0xcbd5e1);
+      rainLines = new THREE.LineSegments(
+        rainGeo,
+        new THREE.LineBasicMaterial({
+          color: rainCol,
+          transparent: true,
+          opacity: timeOfDay === "night" ? 0.42 : 0.48,
+          depthWrite: false
+        })
+      );
+      rainFxGroup.add(rainLines);
+      rainDropMeta = meta;
 
-      var span = Math.max(18, Math.hypot(built.L, built.B));
-      if (!isNight) {
-        scene.fog = null;
-        scene.background = new THREE.Color(hexToInt(bgHex, isLight ? 0xf4f7fb : 0x060e1a));
-        if (renderer) {
-          renderer.toneMappingExposure = 1.10;
-          renderer.shadowMap.enabled = true;
-          renderer.shadowMap.needsUpdate = true;
-        }
-        if (hemiLight) {
-          hemiLight.color.setHex(isLight ? 0xeef6ff : 0xcbd5e1);
-          hemiLight.groundColor.setHex(isLight ? 0x64748b : 0x0f172a);
-          hemiLight.intensity = isLight ? 1.05 : 0.78;
-        }
-        if (sunLight) {
-          sunLight.color.setHex(0xfff6e5);
-          sunLight.intensity = isLight ? 1.72 : 1.32;
-          sunLight.position.set(span * 0.62, span * 0.92, span * 0.52);
-          sunLight.castShadow = true;
-        }
-        if (rimLight) {
-          rimLight.color.setHex(0x7dd3fc);
-          rimLight.intensity = 0.55;
-        }
-        return;
+      // Subtle ground-level rain splash mist droplets across yard & deck (1 Points draw call)
+      var nSplash = 90;
+      var spArr = new Float32Array(nSplash * 3);
+      var groundY = built.isDetached ? (-built.D + 0.18) : 0.10;
+      for (var si = 0; si < nSplash; si++) {
+        spArr[si * 3] = (rRand() - 0.5) * built.L * 1.05;
+        spArr[si * 3 + 1] = groundY + rRand() * 0.25;
+        spArr[si * 3 + 2] = (rRand() - 0.5) * built.B * 1.05;
       }
+      var spGeo = new THREE.BufferGeometry();
+      spGeo.setAttribute("position", new THREE.BufferAttribute(spArr, 3));
+      rainSplashPts = new THREE.Points(
+        spGeo,
+        new THREE.PointsMaterial({ color: rainCol, size: 0.24, transparent: true, opacity: 0.52, depthWrite: false })
+      );
+      rainFxGroup.add(rainSplashPts);
+    }
 
-      // ── NIGHT ATMOSPHERE ──
-      scene.background = new THREE.Color(0x050c1b);
-      scene.fog = new THREE.FogExp2(0x050c1b, Math.min(0.0044, 0.16 / Math.max(35, span)));
-      if (renderer) {
-        renderer.toneMappingExposure = 1.22;
-        renderer.shadowMap.enabled = true;
-        renderer.shadowMap.needsUpdate = true;
-      }
-      if (hemiLight) {
-        hemiLight.color.setHex(0x2d4d8a);
-        hemiLight.groundColor.setHex(0x0b1526);
-        hemiLight.intensity = 0.64;
-      }
-      if (sunLight) {
-        sunLight.color.setHex(0xa8ceff);
-        sunLight.intensity = 0.86;
-        sunLight.position.set(-span * 0.55, span * 0.85, -span * 0.48);
-        sunLight.castShadow = true;
-      }
-      if (rimLight) {
-        rimLight.color.setHex(0x38bdf8);
-        rimLight.intensity = 0.36;
-      }
-      if (!nightFxGroup) return;
-
+    function addYardLightsToNightGroup(span, isSunset) {
       var glowTex = getRadialGlowTexture(THREE);
-
-      // 1. Crisp Starfield Dome (240 stars including upper horizon band, 1 draw call, fog disabled!)
-      var starCount = 240;
-      var starPos = new Float32Array(starCount * 3);
-      var sSeed = 7919;
-      function sRand() {
-        sSeed = (sSeed * 1664525 + 1013904223) >>> 0;
-        return sSeed / 4294967296;
-      }
-      var skyRad = Math.max(150, span * 3.4);
-      for (var si = 0; si < starCount; si++) {
-        var theta = sRand() * Math.PI * 2;
-        var phi = 0.16 + sRand() * 1.28;
-        var rr = skyRad * (0.88 + sRand() * 0.24);
-        starPos[si * 3] = Math.cos(theta) * Math.sin(phi) * rr;
-        starPos[si * 3 + 1] = Math.cos(phi) * rr + 6;
-        starPos[si * 3 + 2] = Math.sin(theta) * Math.sin(phi) * rr;
-      }
-      var starGeo = new THREE.BufferGeometry();
-      starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
-      var starsPts = new THREE.Points(
-        starGeo,
-        new THREE.PointsMaterial({ color: 0xe2e8f0, size: 1.75, sizeAttenuation: true, transparent: true, opacity: 0.90, fog: false, depthWrite: false })
-      );
-      nightFxGroup.add(starsPts);
-
-      // 2. Luminous Full Moon + Soft Silver-Blue Halo visible nicely in Walk & low-angle views
-      var moonDist = Math.max(118, span * 2.4);
-      var moonPos = new THREE.Vector3(-0.68, 0.36, -0.64).normalize().multiplyScalar(moonDist);
-      var moonSphere = new THREE.Mesh(
-        new THREE.SphereGeometry(Math.max(4.2, span * 0.095), 20, 16),
-        new THREE.MeshBasicMaterial({ color: 0xf1f5ff, fog: false })
-      );
-      moonSphere.position.copy(moonPos);
-      nightFxGroup.add(moonSphere);
-      var moonHalo = new THREE.Sprite(
-        new THREE.SpriteMaterial({ map: glowTex, color: 0x93c5fd, transparent: true, opacity: 0.44, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })
-      );
-      var haloSz = Math.max(22, span * 0.48);
-      moonHalo.scale.set(haloSz, haloSz, 1);
-      moonHalo.position.copy(moonPos);
-      nightFxGroup.add(moonHalo);
-
-      // 3. Functional Yard Streetlights, Floodlight Masts, Gate Lamps & Building Porch Glows
       var lamps = built.nightLamps || [];
       var coneMat = new THREE.MeshBasicMaterial({
         color: 0xffe4a0,
         transparent: true,
-        opacity: 0.075,
+        opacity: isSunset ? 0.055 : 0.075,
         side: THREE.DoubleSide,
         blending: THREE.AdditiveBlending,
         depthWrite: false
@@ -4544,7 +4606,7 @@
       var poolMat = new THREE.MeshBasicMaterial({
         color: 0xffd27d,
         transparent: true,
-        opacity: 0.13,
+        opacity: isSunset ? 0.095 : (rainMode ? 0.18 : 0.13),
         blending: THREE.AdditiveBlending,
         depthWrite: false
       });
@@ -4553,13 +4615,13 @@
       for (var li = 0; li < lamps.length; li++) {
         var lm = lamps[li];
         var isMain = (lm.kind === "pole" || lm.kind === "mast");
-        var glowSz = isMain ? 2.8 : (lm.kind === "pier" ? 1.55 : 1.85);
+        var glowSz = isMain ? (isSunset ? 2.2 : 2.8) : (lm.kind === "pier" ? 1.45 : 1.75);
         var spr = new THREE.Sprite(
           new THREE.SpriteMaterial({
             map: glowTex,
             color: lm.kind === "pier" ? 0xfef08a : 0xffd97d,
             transparent: true,
-            opacity: isMain ? 0.72 : 0.56,
+            opacity: isSunset ? (isMain ? 0.52 : 0.42) : (isMain ? 0.72 : 0.56),
             blending: THREE.AdditiveBlending,
             depthWrite: false
           })
@@ -4585,23 +4647,22 @@
         }
       }
 
-      // Place up to 4 real warm PointLights on main poles/masts (+ 1 near admin/control house) for true nocturnal PBR illumination!
       var maxPts = 4;
       var stepP = primaryPoles.length > maxPts ? (primaryPoles.length / maxPts) : 1;
       var ptRange = Math.max(22, Math.min(58, span * 0.68));
+      var ptInt = isSunset ? 2.1 : 3.4;
       for (var pi = 0; pi < Math.min(maxPts, primaryPoles.length); pi++) {
         var pl = primaryPoles[Math.min(primaryPoles.length - 1, Math.floor(pi * stepP))];
-        var pLight = new THREE.PointLight(0xffcf77, 3.4, ptRange, 1.35);
+        var pLight = new THREE.PointLight(0xffcf77, ptInt, ptRange, 1.35);
         pLight.position.set(pl.x, pl.y - 0.35, pl.z);
         nightFxGroup.add(pLight);
       }
 
-      // 4. UASB Biogas Flare Warm Flickering Glow
       var flares = built.nightFlares || [];
       for (var fi = 0; fi < flares.length; fi++) {
         var fl = flares[fi];
         var flSpr = new THREE.Sprite(
-          new THREE.SpriteMaterial({ map: glowTex, color: 0xf97316, transparent: true, opacity: 0.82, blending: THREE.AdditiveBlending, depthWrite: false })
+          new THREE.SpriteMaterial({ map: glowTex, color: 0xf97316, transparent: true, opacity: isSunset ? 0.68 : 0.82, blending: THREE.AdditiveBlending, depthWrite: false })
         );
         flSpr.position.set(fl.x, fl.y, fl.z);
         flSpr.scale.set(2.4, 2.4, 1);
@@ -4611,18 +4672,235 @@
         nightFxGroup.add(flSpr);
         nightGlowSprites.push(flSpr);
         if (fi === 0) {
-          var fLight = new THREE.PointLight(0xf97316, 2.0, 14, 1.7);
+          var fLight = new THREE.PointLight(0xf97316, isSunset ? 1.4 : 2.0, 14, 1.7);
           fLight.position.set(fl.x, fl.y + 0.2, fl.z);
           nightFxGroup.add(fLight);
         }
       }
     }
 
+    function applyNightModeFx() {
+      if (!THREE || !scene || !built) return;
+      if (nightFxGroup) disposeGroup(nightFxGroup);
+      if (rainFxGroup) disposeGroup(rainFxGroup);
+      nightGlowSprites = [];
+      rainLines = null;
+      rainDropMeta = null;
+      rainSplashPts = null;
+      var isNight = (timeOfDay === "night" && !holoMode);
+      var isSunset = (timeOfDay === "sunset" && !holoMode);
+      if (container) container.classList.toggle("wt-3d-night-active", isNight || isSunset);
+
+      if (holoMode) return;
+
+      var span = Math.max(18, Math.hypot(built.L, built.B));
+      if (!isNight && !isSunset) {
+        if (rainMode) {
+          var overcastHex = isLight ? 0x64748b : 0x162235;
+          scene.background = new THREE.Color(overcastHex);
+          scene.fog = new THREE.FogExp2(overcastHex, Math.min(0.0048, 0.18 / Math.max(35, span)));
+          if (renderer) {
+            renderer.toneMappingExposure = 1.04;
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.needsUpdate = true;
+          }
+          if (hemiLight) {
+            hemiLight.color.setHex(0xcbd5e1);
+            hemiLight.groundColor.setHex(0x334155);
+            hemiLight.intensity = 0.94;
+          }
+          if (sunLight) {
+            sunLight.color.setHex(0xdbeafe);
+            sunLight.intensity = 0.96;
+            sunLight.position.set(span * 0.55, span * 0.95, span * 0.45);
+            sunLight.castShadow = true;
+          }
+          if (rimLight) {
+            rimLight.color.setHex(0x94a3b8);
+            rimLight.intensity = 0.42;
+          }
+          buildRainFx(span);
+        } else {
+          scene.fog = null;
+          scene.background = new THREE.Color(hexToInt(bgHex, isLight ? 0xf4f7fb : 0x060e1a));
+          if (renderer) {
+            renderer.toneMappingExposure = 1.10;
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.needsUpdate = true;
+          }
+          if (hemiLight) {
+            hemiLight.color.setHex(isLight ? 0xeef6ff : 0xcbd5e1);
+            hemiLight.groundColor.setHex(isLight ? 0x64748b : 0x0f172a);
+            hemiLight.intensity = isLight ? 1.05 : 0.78;
+          }
+          if (sunLight) {
+            sunLight.color.setHex(0xfff6e5);
+            sunLight.intensity = isLight ? 1.72 : 1.32;
+            sunLight.position.set(span * 0.62, span * 0.92, span * 0.52);
+            sunLight.castShadow = true;
+          }
+          if (rimLight) {
+            rimLight.color.setHex(0x7dd3fc);
+            rimLight.intensity = 0.55;
+          }
+        }
+        return;
+      }
+
+      if (isSunset) {
+        // ── GOLDEN HOUR / SUNSET ATMOSPHERE ──
+        var duskBg = rainMode ? 0x262038 : 0x3b2a4a;
+        scene.background = new THREE.Color(duskBg);
+        scene.fog = new THREE.FogExp2(rainMode ? 0x2d243c : 0x7c4a58, Math.min(rainMode ? 0.0046 : 0.0030, (rainMode ? 0.17 : 0.11) / Math.max(35, span)));
+        if (renderer) {
+          renderer.toneMappingExposure = rainMode ? 1.12 : 1.16;
+          renderer.shadowMap.enabled = true;
+          renderer.shadowMap.needsUpdate = true;
+        }
+        if (hemiLight) {
+          hemiLight.color.setHex(rainMode ? 0xc084fc : 0xfdba74);
+          hemiLight.groundColor.setHex(0x272042);
+          hemiLight.intensity = rainMode ? 0.72 : 0.86;
+        }
+        if (sunLight) {
+          sunLight.color.setHex(rainMode ? 0xfb923c : 0xff9f59);
+          sunLight.intensity = rainMode ? 1.24 : 1.88;
+          sunLight.position.set(span * 0.96, span * 0.34, -span * 0.56);
+          sunLight.castShadow = true;
+        }
+        if (rimLight) {
+          rimLight.color.setHex(0x818cf8);
+          rimLight.intensity = 0.44;
+        }
+        if (nightFxGroup) {
+          // Procedural Golden-Hour Gradient Sky Dome (1 draw call!)
+          var domeR = Math.max(210, span * 3.8);
+          var skyDome = new THREE.Mesh(
+            new THREE.SphereGeometry(domeR, 24, 16),
+            new THREE.MeshBasicMaterial({ map: getSunsetSkyTexture(THREE, rainMode), side: THREE.BackSide, fog: false, depthWrite: false })
+          );
+          nightFxGroup.add(skyDome);
+          // Blazing low sunset sun disc + huge warm coral halo on the horizon
+          var glowTexS = getRadialGlowTexture(THREE);
+          var sunDist = Math.max(125, span * 2.5);
+          var sunPos = new THREE.Vector3(0.84, 0.22, -0.50).normalize().multiplyScalar(sunDist);
+          var sunDisc = new THREE.Mesh(
+            new THREE.SphereGeometry(Math.max(4.8, span * 0.10), 20, 16),
+            new THREE.MeshBasicMaterial({ color: rainMode ? 0xfdba74 : 0xfff7ed, fog: false })
+          );
+          sunDisc.position.copy(sunPos);
+          nightFxGroup.add(sunDisc);
+          var sunHalo = new THREE.Sprite(
+            new THREE.SpriteMaterial({ map: glowTexS, color: 0xfb923c, transparent: true, opacity: rainMode ? 0.36 : 0.68, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })
+          );
+          var sHaloSz = Math.max(34, span * 0.72);
+          sunHalo.scale.set(sHaloSz, sHaloSz, 1);
+          sunHalo.position.copy(sunPos);
+          nightFxGroup.add(sunHalo);
+          // Dusk streetlamps warming up
+          addYardLightsToNightGroup(span, true);
+        }
+        buildRainFx(span);
+        return;
+      }
+
+      // ── NIGHT ATMOSPHERE ──
+      var nightBg = rainMode ? 0x030712 : 0x050c1b;
+      scene.background = new THREE.Color(nightBg);
+      scene.fog = new THREE.FogExp2(nightBg, Math.min(rainMode ? 0.0052 : 0.0044, (rainMode ? 0.19 : 0.16) / Math.max(35, span)));
+      if (renderer) {
+        renderer.toneMappingExposure = rainMode ? 1.24 : 1.22;
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.needsUpdate = true;
+      }
+      if (hemiLight) {
+        hemiLight.color.setHex(rainMode ? 0x1e3a5f : 0x2d4d8a);
+        hemiLight.groundColor.setHex(0x0b1526);
+        hemiLight.intensity = rainMode ? 0.56 : 0.64;
+      }
+      if (sunLight) {
+        sunLight.color.setHex(0xa8ceff);
+        sunLight.intensity = rainMode ? 0.66 : 0.86;
+        sunLight.position.set(-span * 0.55, span * 0.85, -span * 0.48);
+        sunLight.castShadow = true;
+      }
+      if (rimLight) {
+        rimLight.color.setHex(0x38bdf8);
+        rimLight.intensity = 0.36;
+      }
+      if (!nightFxGroup) return;
+
+      var glowTex = getRadialGlowTexture(THREE);
+
+      // 1. Crisp Starfield Dome + Luminous Moon (softened in rainstorms)
+      if (!rainMode) {
+        var starCount = 240;
+        var starPos = new Float32Array(starCount * 3);
+        var sSeed = 7919;
+        function sRand() {
+          sSeed = (sSeed * 1664525 + 1013904223) >>> 0;
+          return sSeed / 4294967296;
+        }
+        var skyRad = Math.max(150, span * 3.4);
+        for (var si = 0; si < starCount; si++) {
+          var theta = sRand() * Math.PI * 2;
+          var phi = 0.16 + sRand() * 1.28;
+          var rr = skyRad * (0.88 + sRand() * 0.24);
+          starPos[si * 3] = Math.cos(theta) * Math.sin(phi) * rr;
+          starPos[si * 3 + 1] = Math.cos(phi) * rr + 6;
+          starPos[si * 3 + 2] = Math.sin(theta) * Math.sin(phi) * rr;
+        }
+        var starGeo = new THREE.BufferGeometry();
+        starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
+        var starsPts = new THREE.Points(
+          starGeo,
+          new THREE.PointsMaterial({ color: 0xe2e8f0, size: 1.75, sizeAttenuation: true, transparent: true, opacity: 0.90, fog: false, depthWrite: false })
+        );
+        nightFxGroup.add(starsPts);
+
+        var moonDist = Math.max(118, span * 2.4);
+        var moonPos = new THREE.Vector3(-0.68, 0.36, -0.64).normalize().multiplyScalar(moonDist);
+        var moonSphere = new THREE.Mesh(
+          new THREE.SphereGeometry(Math.max(4.2, span * 0.095), 20, 16),
+          new THREE.MeshBasicMaterial({ color: 0xf1f5ff, fog: false })
+        );
+        moonSphere.position.copy(moonPos);
+        nightFxGroup.add(moonSphere);
+        var moonHalo = new THREE.Sprite(
+          new THREE.SpriteMaterial({ map: glowTex, color: 0x93c5fd, transparent: true, opacity: 0.44, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })
+        );
+        var haloSz = Math.max(22, span * 0.48);
+        moonHalo.scale.set(haloSz, haloSz, 1);
+        moonHalo.position.copy(moonPos);
+        nightFxGroup.add(moonHalo);
+      }
+
+      // 2. Functional Yard Streetlights, Floodlight Masts, Gate Lamps & Biogas Flare
+      addYardLightsToNightGroup(span, false);
+      buildRainFx(span);
+    }
+
+    function syncTimeAndWeatherButtons() {
+      var s = T();
+      var todBtn = document.getElementById("wt3dsDayNightBtn");
+      if (todBtn) {
+        todBtn.classList.toggle("night-on", timeOfDay === "night");
+        todBtn.classList.toggle("sunset-on", timeOfDay === "sunset");
+        todBtn.textContent = timeOfDay === "night"
+          ? (s.nightBtn || "🌙 Night")
+          : (timeOfDay === "sunset" ? (s.sunsetBtn || "🌅 Sunset") : (s.dayBtn || "☀️ Day"));
+      }
+      var rainBtn = document.getElementById("wt3dsRainBtn");
+      if (rainBtn) {
+        rainBtn.classList.toggle("rain-on", Boolean(rainMode));
+        rainBtn.textContent = s.rainBtn || "🌧️ Rain";
+      }
+    }
+
     function setTimeOfDay(mode, notify) {
-      var next = (mode === "night") ? "night" : "day";
+      var next = (mode === "night" || mode === "sunset") ? mode : "day";
       timeOfDay = next;
       try { localStorage.setItem("wt_3d_tod", next); } catch (_) {}
-      // Exiting Hologram automatically when explicitly choosing Day or Night real lighting
       if (holoMode) {
         holoMode = false;
         var hBtn = document.getElementById("wt3dsHoloBtn");
@@ -4632,18 +4910,36 @@
         holoReplyVisible = false;
         syncHoloHudVisibility();
       }
-      var s = T();
-      var todBtn = document.getElementById("wt3dsDayNightBtn");
-      if (todBtn) {
-        todBtn.classList.toggle("night-on", next === "night");
-        todBtn.textContent = next === "night" ? (s.nightBtn || "🌙 Night") : (s.dayBtn || "☀️ Day");
-      }
+      syncTimeAndWeatherButtons();
       rebuildPlant(false);
       if (renderer && scene && camera) renderer.render(scene, camera);
       if (notify) {
-        showToast(next === "night" ? (s.todNightToast || "🌙 Night Mode") : (s.todDayToast || "☀️ Day Mode"));
+        var s = T();
+        showToast(next === "night" ? (s.todNightToast || "🌙 Night Mode") : (next === "sunset" ? (s.todSunsetToast || "🌅 Sunset Mode") : (s.todDayToast || "☀️ Day Mode")));
       }
       return timeOfDay;
+    }
+
+    function setRainMode(on, notify) {
+      rainMode = Boolean(on);
+      try { localStorage.setItem("wt_3d_rain", rainMode ? "1" : "0"); } catch (_) {}
+      if (rainMode && holoMode) {
+        holoMode = false;
+        var hBtn = document.getElementById("wt3dsHoloBtn");
+        if (hBtn) hBtn.classList.remove("active");
+        var qh = document.getElementById("btnQuickHolo");
+        if (qh) qh.classList.remove("active");
+        holoReplyVisible = false;
+        syncHoloHudVisibility();
+      }
+      syncTimeAndWeatherButtons();
+      rebuildPlant(false);
+      if (renderer && scene && camera) renderer.render(scene, camera);
+      if (notify) {
+        var s = T();
+        showToast(rainMode ? (s.rainOnToast || "🌧️ Rain ON") : (s.rainOffToast || "🌤️ Rain OFF"));
+      }
+      return rainMode;
     }
 
     /* ── JARVIS / Tony Stark Hologram Scene Transform + Animated Projector FX ── */
@@ -4661,7 +4957,11 @@
         return;
       }
       if (nightFxGroup) disposeGroup(nightFxGroup);
+      if (rainFxGroup) disposeGroup(rainFxGroup);
       nightGlowSprites = [];
+      rainLines = null;
+      rainDropMeta = null;
+      rainSplashPts = null;
       if (container) container.classList.remove("wt-3d-night-active");
 
       scene.background = new THREE.Color(0x020814);
@@ -5301,16 +5601,29 @@
         actions.push(vi ? "trở về chế độ bê tông thực tế" : "restored realistic concrete mode");
       }
 
-      // 1b. Day / Night lighting mode toggle (strictly excludes "m3/ngay"!)
+      // 1b. Day / Sunset / Night & Rain Weather toggles (strictly excludes "m3/ngay"!)
+      var wantsSunset = /\b(hoang hon|buoi chieu|chieu ta|nang chieu|sunset|golden hour|dusk|twilight)\b/.test(norm);
       var wantsNight = /\b(ban dem|che do dem|troi toi|buoi toi|bat den|anh sang dem|night mode|nighttime|night view|switch to night|turn on night|dark sky)\b/.test(norm) ||
         (/\bdem\b/.test(norm) && /\b(che do|chuyen|bat|xem|sang|mode)\b/.test(norm));
       var wantsDay = /\b(ban ngay|che do ngay|troi sang|buoi sang|anh sang ngay|day mode|daytime|day view|switch to day|sunlight)\b/.test(norm);
-      if (wantsNight) {
+      if (wantsSunset) {
+        setTimeOfDay("sunset", false);
+        actions.push(vi ? "bật chế độ Hoàng hôn (nắng chiều & đèn sân bắt đầu sáng)" : "switched to Golden Hour Sunset mode");
+      } else if (wantsNight) {
         setTimeOfDay("night", false);
         actions.push(vi ? "bật chế độ Ban đêm (đèn sân trạm & bầu trời sao)" : "switched to Night Mode (yard floodlights & starry sky)");
       } else if (wantsDay) {
         setTimeOfDay("day", false);
         actions.push(vi ? "chuyển về chế độ Ban ngày (ánh nắng thực tế)" : "switched to Day Mode (natural sunlight)");
+      }
+      var wantsRainOff = /\b(tat mua|tanh mua|het mua|ngung mua|dung mua|troi quang|stop rain|clear weather|dry weather|rain off|no rain)\b/.test(norm);
+      var wantsRainOn = !wantsRainOff && /\b(bat mua|troi mua|mua rao|con mua|che do mua|mua bao|rain|rainstorm|storm|raining)\b/.test(norm);
+      if (wantsRainOff) {
+        setRainMode(false, false);
+        actions.push(vi ? "tắt mưa, trời quang trở lại" : "turned rain off (clear weather)");
+      } else if (wantsRainOn) {
+        setRainMode(true, false);
+        actions.push(vi ? "bật hiệu ứng Mưa rào 3D & mặt đường ướt" : "enabled 3D Rainstorm & wet reflective pavement");
       }
 
       // 2. Flow Q (m3/d) — handles "3000 m3", "2 nghìn rưỡi", "2.5k", "lên 4000", "flow 1500"
@@ -6147,12 +6460,14 @@
         focusDimGroup = new THREE.Group();
         holoFxGroup = new THREE.Group();
         nightFxGroup = new THREE.Group();
+        rainFxGroup = new THREE.Group();
         scene.add(rootGroup);
         scene.add(landGroup);
         scene.add(overallDimGroup);
         scene.add(focusDimGroup);
         scene.add(holoFxGroup);
         scene.add(nightFxGroup);
+        scene.add(rainFxGroup);
 
         selectBox = new THREE.LineSegments(
           new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 1, 1)),
@@ -6215,6 +6530,8 @@
           getPanMode: function () { return Boolean(panMode); },
           setTimeOfDay: function (mode, notify) { return setTimeOfDay(mode, Boolean(notify)); },
           getTimeOfDay: function () { return timeOfDay; },
+          setRainMode: function (on, notify) { return setRainMode(Boolean(on), Boolean(notify)); },
+          getRainMode: function () { return Boolean(rainMode); },
           setHoloMode: function (on, openDr) { setHoloMode(Boolean(on), Boolean(openDr)); },
           runJarvisCommand: executeJarvisCommand,
           getHoloState: function () {
@@ -6384,16 +6701,18 @@
             var savedIsLight = isLight;
             var savedHolo = holoMode;
             var savedTod = timeOfDay;
+            var savedRain = rainMode;
             var savedSelectVis = selectBox ? selectBox.visible : false;
             var savedFocusVis = focusDimGroup ? focusDimGroup.visible : false;
             var out = {};
 
             try {
               // Temporarily switch entire 3D scene to pure-white architectural print palette (crisp dark-navy edges + white sprites!)
-              if (!isLight || holoMode || timeOfDay === "night") {
+              if (!isLight || holoMode || timeOfDay !== "day" || rainMode) {
                 holoMode = false;
                 isLight = true;
                 timeOfDay = "day";
+                rainMode = false;
                 rebuildPlant(false);
               }
               scene.background = new THREE.Color(0xffffff);
@@ -6425,10 +6744,11 @@
               });
               return out;
             } finally {
-              if (isLight !== savedIsLight || holoMode !== savedHolo || timeOfDay !== savedTod) {
+              if (isLight !== savedIsLight || holoMode !== savedHolo || timeOfDay !== savedTod || rainMode !== savedRain) {
                 isLight = savedIsLight;
                 holoMode = savedHolo;
                 timeOfDay = savedTod;
+                rainMode = savedRain;
                 rebuildPlant(false);
               }
               layerVis = savedVis;
@@ -6457,11 +6777,13 @@
               autoFocusTankId: autoFocusTankId,
               holoMode: holoMode,
               timeOfDay: timeOfDay,
+              rainMode: rainMode,
               slicePct: slicePct,
               tankCodes: built && built.tankMetas ? built.tankMetas.map(function (m) { return m.tk.code; }) : []
             };
           },
           setTimeOfDay: function (mode) { return setTimeOfDay(mode, false); },
+          setRainMode: function (on) { return setRainMode(Boolean(on), false); },
           setHoloMode: function (on, openDr) { setHoloMode(Boolean(on), Boolean(openDr)); return holoMode; },
           runJarvisCommand: function (cmd) { return executeJarvisCommand(cmd); },
           getHoloState: function () { return { holoMode: holoMode, voiceActive: voiceActive, handActive: handActive, slicePct: slicePct }; },
@@ -6572,7 +6894,7 @@
               var tgtY = roofLifted ? 3.5 : 0;
               built.roofGroup.position.y += (tgtY - built.roofGroup.position.y) * Math.min(1, dt * 7);
             }
-            if (timeOfDay === "night" && !holoMode && nightGlowSprites.length) {
+            if ((timeOfDay === "night" || timeOfDay === "sunset") && !holoMode && nightGlowSprites.length) {
               var nSec = now * 0.0028;
               for (var ngi = 0; ngi < nightGlowSprites.length; ngi++) {
                 var ns = nightGlowSprites[ngi];
@@ -6580,6 +6902,35 @@
                 var amp = ns.userData.isFlare ? 0.14 : 0.05;
                 var sc = bs * (1 + Math.sin(nSec * (ns.userData.isFlare ? 2.4 : 1.0) + (ns.userData.phase || 0)) * amp);
                 ns.scale.set(sc, sc, 1);
+              }
+            }
+            if (rainMode && !holoMode && rainLines && rainDropMeta) {
+              var rPosAttr = rainLines.geometry.attributes.position;
+              var rArr = rPosAttr.array;
+              var sLen = 1.25;
+              var slX = -0.24;
+              var slZ = 0.10;
+              for (var ri = 0; ri < rainDropMeta.length; ri++) {
+                var dm = rainDropMeta[ri];
+                dm.y -= dm.spd * dt;
+                dm.x -= slX * dm.spd * dt * 0.25;
+                dm.z -= slZ * dm.spd * dt * 0.25;
+                if (dm.y < dm.minY) {
+                  dm.y = dm.maxY;
+                  dm.x = ((ri * 73.13 + now * 0.017) % 1 - 0.5) * dm.areaL;
+                  dm.z = ((ri * 41.79 + now * 0.013) % 1 - 0.5) * dm.areaB;
+                }
+                var idx6 = ri * 6;
+                rArr[idx6] = dm.x;
+                rArr[idx6 + 1] = dm.y;
+                rArr[idx6 + 2] = dm.z;
+                rArr[idx6 + 3] = dm.x + slX * sLen;
+                rArr[idx6 + 4] = dm.y + sLen;
+                rArr[idx6 + 5] = dm.z + slZ * sLen;
+              }
+              rPosAttr.needsUpdate = true;
+              if (rainSplashPts && rainSplashPts.material) {
+                rainSplashPts.material.opacity = 0.36 + Math.abs(Math.sin(now * 0.012)) * 0.24;
               }
             }
             if (holoMode) {
@@ -6693,7 +7044,7 @@
         bgHex = newBg || bgHex;
         isLight = Boolean(newIsLight);
         if (scene && THREE) {
-          if (!holoMode && timeOfDay !== "night") {
+          if (!holoMode && timeOfDay === "day" && !rainMode) {
             try { scene.background.set(bgHex); } catch (_) {}
           }
           rebuildPlant(false);
@@ -6715,6 +7066,7 @@
         disposeGroup(landGroup);
         disposeGroup(holoFxGroup);
         disposeGroup(nightFxGroup);
+        disposeGroup(rainFxGroup);
         if (controls) controls.dispose();
         if (renderer) renderer.dispose();
         if (studioBar) studioBar.classList.remove("active");
