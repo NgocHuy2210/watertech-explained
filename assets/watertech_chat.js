@@ -2177,14 +2177,20 @@
     });
   }
 
-  function toSpeakableText(rawMd, lang) {
+  function toSpeakableText(rawMd, lang, maxChars = 3200) {
     let s = String(rawMd || "");
-    // Trim trailing References / Nguồn tham khảo lists so TTS stays concise
-    s = s.replace(/\n+(?:\*\*|#{1,4}\s*)?(?:Nguồn tham khảo|References|Referencias|参考文献|参考资料)[:\s\S]*$/i, "");
+    // Trim trailing References / Nguồn tham khảo lists so TTS stays focused on engineering explanation
+    s = s.replace(/\n+(?:\*\*|#{1,4}\s*)?(?:Nguồn tham khảo|References|Referencias|参考文献|参考资料|المراجع)[:\s\S]*$/i, "");
     s = s.replace(/```[\s\S]*?```/g, " ");
     s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1");
     s = s.replace(/`([^`]+)`/g, "$1");
-    s = s.replace(/[*_#>]/g, " ");
+    // Preserve natural pauses across headings & bullet lists before flattening whitespace
+    s = s
+      .replace(/^\s*[-•·*]\s+/gm, "")
+      .replace(/[*_#>]/g, " ")
+      .replace(/[ \t]+(?=\r?\n)/g, "")
+      .replace(/([^\n.!?。！？:;])\r?\n+/g, "$1. ")
+      .replace(/\r?\n+/g, " ");
     const isVi = lang === "vi";
     s = s
       .replace(/m³\/ngày|m3\/ngày|m³\/d|m3\/d/gi, isVi ? " mét khối mỗi ngày " : " cubic meters per day ")
@@ -2199,14 +2205,93 @@
       .replace(/≈/g, isVi ? " xấp xỉ " : " approximately ")
       .replace(/≥/g, isVi ? " lớn hơn hoặc bằng " : " greater than or equal to ")
       .replace(/≤/g, isVi ? " nhỏ hơn hoặc bằng " : " less than or equal to ")
-      .replace(/[•·|→←↗⚡🧪🫧🔥📍]+/g, ", ");
-    s = s.replace(/\s+/g, " ").trim();
-    if (s.length > 720) {
-      const cut = s.slice(0, 720);
-      const endPunc = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("! "), cut.lastIndexOf("? "));
-      s = endPunc > 260 ? cut.slice(0, endPunc + 1) : cut;
+      .replace(/[•·|→←↗⚡🧪🫧🔥📍⚠️✅❌🛡️💊👁️⚖️🩺]+/g, ", ")
+      .replace(/\.\s*,/g, ".")
+      .replace(/,\s*,+/g, ",")
+      .replace(/\s+/g, " ")
+      .trim();
+    const limit = Math.max(400, Number(maxChars) || 3200);
+    if (s.length > limit) {
+      const cut = s.slice(0, limit);
+      const endPunc = Math.max(
+        cut.lastIndexOf(". "),
+        cut.lastIndexOf("! "),
+        cut.lastIndexOf("? "),
+        cut.lastIndexOf("。"),
+        cut.lastIndexOf("！"),
+        cut.lastIndexOf("？")
+      );
+      s = endPunc > Math.floor(limit * 0.45) ? cut.slice(0, endPunc + 1).trim() : cut.trim();
     }
     return s;
+  }
+
+  function splitSpeakableChunks(spoken, chunkLimit = 580, maxChunks = 5) {
+    const clean = String(spoken || "").trim();
+    if (!clean) return [];
+    if (clean.length <= chunkLimit) return [clean];
+    const sentences = [];
+    let start = 0;
+    for (let i = 0; i < clean.length; i++) {
+      const ch = clean[i];
+      const isCjkEnd = ch === "。" || ch === "！" || ch === "？";
+      const isAsciiEnd = ch === "." || ch === "!" || ch === "?";
+      if (!isCjkEnd && !isAsciiEnd) continue;
+      if (isAsciiEnd) {
+        const next = clean[i + 1] || "";
+        if (next && !/\s/.test(next)) continue; // keep decimals (7.14) and domains intact
+        if (ch === ".") {
+          const prevSlice = clean.slice(Math.max(start, i - 3), i);
+          if (/^(?:^|\s)\d{1,2}$/.test(prevSlice)) continue; // keep list prefixes ("1. ", "2. ", "10. ") attached
+        }
+      }
+      const part = clean.slice(start, i + 1).trim();
+      if (part) sentences.push(part);
+      start = i + 1;
+      while (start < clean.length && /\s/.test(clean[start])) start++;
+      i = start - 1;
+    }
+    if (start < clean.length) {
+      const tail = clean.slice(start).trim();
+      if (tail) sentences.push(tail);
+    }
+    if (!sentences.length) sentences.push(clean);
+    const chunks = [];
+    let cur = "";
+    const pushCur = () => {
+      if (cur.trim()) chunks.push(cur.trim());
+      cur = "";
+    };
+    for (const rawSent of sentences) {
+      let sent = rawSent;
+      while (sent.length > 700) {
+        const slice = sent.slice(0, 680);
+        const cutIdx = Math.max(slice.lastIndexOf(", "), slice.lastIndexOf("; "), slice.lastIndexOf(" "));
+        const splitAt = cutIdx > 240 ? cutIdx + 1 : 680;
+        if (cur) pushCur();
+        chunks.push(sent.slice(0, splitAt).trim());
+        sent = sent.slice(splitAt).trim();
+      }
+      if (!sent) continue;
+      if (!cur) {
+        cur = sent;
+      } else if (cur.length + 1 + sent.length <= chunkLimit) {
+        cur = `${cur} ${sent}`;
+      } else {
+        pushCur();
+        cur = sent;
+      }
+    }
+    pushCur();
+    if (chunks.length > 1) {
+      const last = chunks[chunks.length - 1];
+      const prev = chunks[chunks.length - 2];
+      if (last.length < 48 && prev.length + 1 + last.length <= 700) {
+        chunks[chunks.length - 2] = `${prev} ${last}`;
+        chunks.pop();
+      }
+    }
+    return chunks.slice(0, maxChunks);
   }
 
   function escapeHtml(str) {
@@ -5309,7 +5394,9 @@
     let vadAudioCtx = null;
     let vadTimerId = null;
     let hfLoopTimer = null;
+    let speakSessionId = 0;
     let activeTtsAbort = null;
+    let prefetchTtsAbort = null;
     let activeAudioUrl = null;
     let activeSpeakBtn = null;
     let speakPulseTimer = null;
@@ -5426,6 +5513,7 @@
     }
 
     function stopSpeaking(resumeBg = true) {
+      speakSessionId += 1;
       isSpeaking = false;
       stopSpeakPulse();
       if (hfLoopTimer) {
@@ -5435,6 +5523,10 @@
       if (activeTtsAbort) {
         try { activeTtsAbort.abort(); } catch (_) {}
         activeTtsAbort = null;
+      }
+      if (prefetchTtsAbort) {
+        try { prefetchTtsAbort.abort(); } catch (_) {}
+        prefetchTtsAbort = null;
       }
       try {
         neuralAudio.onended = null;
@@ -5564,13 +5656,15 @@
       const localOnly = Boolean(opts.localOnly);
       const triggerBtn = opts.btn || null;
       if (!forcePlay && !ttsEnabled && !handsFreeMode) return;
-      const spoken = toSpeakableText(rawMd, lang);
-      if (!spoken) {
+      const spoken = toSpeakableText(rawMd, lang, 3200);
+      const chunks = splitSpeakableChunks(spoken, 580, 5);
+      if (!chunks.length) {
         if (handsFreeMode) scheduleNextHandsFreeTurn();
         else resumeBgAudio();
         return;
       }
       stopSpeaking(false);
+      const mySession = speakSessionId;
       pauseBgAudio();
 
       const vt = getVoiceText(lang);
@@ -5582,7 +5676,7 @@
 
       let finished = false;
       const onFinish = () => {
-        if (finished) return;
+        if (finished || mySession !== speakSessionId) return;
         finished = true;
         isSpeaking = false;
         stopSpeakPulse();
@@ -5598,76 +5692,140 @@
         }
       };
 
+      const playChunksOffline = (startIdx) => {
+        const playIdx = (idx) => {
+          if (mySession !== speakSessionId) return;
+          if (idx >= chunks.length) {
+            onFinish();
+            return;
+          }
+          speakWithBrowserFallback(chunks[idx], lang, () => playIdx(idx + 1));
+        };
+        playIdx(startIdx);
+      };
+
       if (DEFAULT_ENDPOINT && !localOnly && isNetworkUsable()) {
-        if (handsFreeMode) updateHandsFreeBar("synthesizing");
-        const ac = typeof AbortController !== "undefined" ? new AbortController() : null;
-        activeTtsAbort = ac;
-        const abortTimer = ac ? setTimeout(() => { try { ac.abort(); } catch (_) {} }, 22000) : null;
-        try {
-          const proKey = (localStorage.getItem("wt_pro_key") || "").trim();
-          const devId = getDeviceIdSafe();
-          const res = await fetch(DEFAULT_ENDPOINT, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            signal: ac ? ac.signal : undefined,
-            body: JSON.stringify({
-              action: "voice_tts",
-              text: spoken,
-              lang,
-              gender: ttsGender,
-              pro_key: proKey,
-              device_id: devId,
-            }),
-          });
-          if (abortTimer) clearTimeout(abortTimer);
-          if (activeTtsAbort !== ac) return;
-          activeTtsAbort = null;
-          const data = await res.json().catch(() => ({}));
-          if (res.ok && data.ok && data.audio_base64) {
-            if (data.switched_to_standard && Number(data.studio_remaining) === 0 && !hasActiveVipKey()) {
-              const todayStr = new Date().toISOString().slice(0, 10);
-              if (standardNoticeShownDate !== todayStr) {
-                standardNoticeShownDate = todayStr;
-                try { localStorage.setItem("wt_tts_std_notice_day", todayStr); } catch (_) {}
-                showVoiceBar(vt.ttsSwitchedStandardNote, "", 6800);
-              }
+        const proKey = (localStorage.getItem("wt_pro_key") || "").trim();
+        const devId = getDeviceIdSafe();
+        const turnId = `t${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
+
+        const fetchChunkBlob = async (idx, isPrefetch = false) => {
+          if (mySession !== speakSessionId) return { ok: false, aborted: true };
+          const ac = typeof AbortController !== "undefined" ? new AbortController() : null;
+          if (isPrefetch) prefetchTtsAbort = ac;
+          else activeTtsAbort = ac;
+          const abortTimer = ac ? setTimeout(() => { try { ac.abort(); } catch (_) {} }, 22000) : null;
+          try {
+            const res = await fetch(DEFAULT_ENDPOINT, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              signal: ac ? ac.signal : undefined,
+              body: JSON.stringify({
+                action: "voice_tts",
+                text: chunks[idx],
+                lang,
+                gender: ttsGender,
+                turn_id: turnId,
+                chunk_index: idx,
+                pro_key: proKey,
+                device_id: devId,
+              }),
+            });
+            if (abortTimer) clearTimeout(abortTimer);
+            if (isPrefetch && prefetchTtsAbort === ac) prefetchTtsAbort = null;
+            if (!isPrefetch && activeTtsAbort === ac) activeTtsAbort = null;
+            if (mySession !== speakSessionId) return { ok: false, aborted: true };
+            const data = await res.json().catch(() => ({}));
+            if (res.ok && data.ok && data.audio_base64) {
+              const bin = atob(data.audio_base64);
+              const arr = new Uint8Array(bin.length);
+              for (let j = 0; j < bin.length; j++) arr[j] = bin.charCodeAt(j);
+              const blob = new Blob([arr], { type: data.mime_type || "audio/mpeg" });
+              return { ok: true, blob, data };
             }
-            const bin = atob(data.audio_base64);
-            const arr = new Uint8Array(bin.length);
-            for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-            const blob = new Blob([arr], { type: data.mime_type || "audio/wav" });
+            return { ok: false, status: res.status, data };
+          } catch (err) {
+            if (abortTimer) clearTimeout(abortTimer);
+            if (isPrefetch && prefetchTtsAbort === ac) prefetchTtsAbort = null;
+            if (!isPrefetch && activeTtsAbort === ac) activeTtsAbort = null;
+            return { ok: false, aborted: Boolean(err && err.name === "AbortError" && mySession !== speakSessionId) };
+          }
+        };
+
+        const playAudioBlob = (blob) =>
+          new Promise((resolve) => {
+            if (mySession !== speakSessionId) { resolve("aborted"); return; }
+            if (activeAudioUrl) {
+              try { URL.revokeObjectURL(activeAudioUrl); } catch (_) {}
+              activeAudioUrl = null;
+            }
             activeAudioUrl = URL.createObjectURL(blob);
             neuralAudio.src = activeAudioUrl;
-            neuralAudio.onended = () => onFinish();
-            neuralAudio.onerror = () => {
-              if (activeAudioUrl) {
-                try { URL.revokeObjectURL(activeAudioUrl); } catch (_) {}
-                activeAudioUrl = null;
-              }
-              speakWithBrowserFallback(spoken, lang, onFinish);
-            };
+            neuralAudio.onended = () => resolve("ended");
+            neuralAudio.onerror = () => resolve("error");
             isSpeaking = true;
             if (handsFreeMode) {
               updateHandsFreeBar("speaking");
               startSpeakPulse();
             }
-            const playPromise = neuralAudio.play();
-            if (playPromise && typeof playPromise.catch === "function") {
-              playPromise.catch(() => speakWithBrowserFallback(spoken, lang, onFinish));
+            try {
+              const playPromise = neuralAudio.play();
+              if (playPromise && typeof playPromise.catch === "function") {
+                playPromise.catch(() => resolve("error"));
+              }
+            } catch (_) {
+              resolve("error");
             }
+          });
+
+        if (handsFreeMode) updateHandsFreeBar("synthesizing");
+        let nextPromise = fetchChunkBlob(0, false);
+
+        for (let i = 0; i < chunks.length; i++) {
+          if (mySession !== speakSessionId) return;
+          const res = await nextPromise;
+          nextPromise = null;
+          if (mySession !== speakSessionId || (res && res.aborted)) return;
+
+          if (!res || !res.ok || !res.blob) {
+            if (i === 0 && res && res.status === 429 && res.data && res.data.code === "TTS_LIMIT" && !hasActiveVipKey()) {
+              showVoiceBar(vt.ttsFallbackNote, "", 5500);
+            }
+            playChunksOffline(i);
             return;
           }
-          if (res.status === 429 && data.code === "TTS_LIMIT" && !hasActiveVipKey()) {
-            showVoiceBar(vt.ttsFallbackNote, "", 5500);
+
+          if (i === 0 && res.data && res.data.switched_to_standard && Number(res.data.studio_remaining) === 0 && !hasActiveVipKey()) {
+            const todayStr = new Date().toISOString().slice(0, 10);
+            if (standardNoticeShownDate !== todayStr) {
+              standardNoticeShownDate = todayStr;
+              try { localStorage.setItem("wt_tts_std_notice_day", todayStr); } catch (_) {}
+              showVoiceBar(vt.ttsSwitchedStandardNote, "", 6800);
+            }
           }
-        } catch (err) {
-          if (abortTimer) clearTimeout(abortTimer);
-          if (err && err.name === "AbortError" && activeTtsAbort !== ac) return;
-          activeTtsAbort = null;
+
+          // Prefetch chunk i+1 in the background while chunk i plays -> seamless 0ms paragraph handoff
+          if (i + 1 < chunks.length) {
+            nextPromise = fetchChunkBlob(i + 1, true);
+          }
+
+          const outcome = await playAudioBlob(res.blob);
+          if (mySession !== speakSessionId) return;
+          if (outcome === "error") {
+            if (prefetchTtsAbort) {
+              try { prefetchTtsAbort.abort(); } catch (_) {}
+              prefetchTtsAbort = null;
+            }
+            playChunksOffline(i);
+            return;
+          }
         }
+
+        if (mySession === speakSessionId) onFinish();
+        return;
       }
 
-      speakWithBrowserFallback(spoken, lang, onFinish);
+      playChunksOffline(0);
     }
 
     function showVoiceBar(msg, mode = "", autoClearMs = 0) {
