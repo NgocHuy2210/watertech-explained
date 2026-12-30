@@ -808,7 +808,7 @@
         max-height: none !important;
         min-height: 100% !important;
         overflow-y: auto !important;
-        overflow-x: hidden !important;
+        overflow-x: clip !important;
         overscroll-behavior-y: contain !important;
         -webkit-overflow-scrolling: touch !important;
       }
@@ -817,7 +817,7 @@
         max-height: none !important;
         min-height: 100% !important;
         overflow-y: visible !important;
-        overflow-x: hidden !important;
+        overflow-x: clip !important;
       }
       html[data-wt-theme]:not(.wt-ci-fs-lock) body:not(.capture-mode):not(.capture):not(.lab-open) #app {
         height: auto !important;

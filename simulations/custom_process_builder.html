@@ -1202,9 +1202,10 @@
   .mob-acc-btn { display: none; }
 
   @media (max-width: 1159px) {
-    html, body { overflow-x: hidden; overflow-y: auto; height: auto !important; }
-    #wrap { flex-direction: column; width: 100%; max-width: 100%; overflow-x: hidden; overflow-y: visible; height: auto !important; padding-bottom: 84px; }
-    #stageBox { width: 100%; max-width: 100%; height: auto; flex: none; overflow-x: hidden; overflow-y: visible; }
+    html { overflow-x: clip; overflow-y: auto; height: auto !important; -webkit-overflow-scrolling: touch; }
+    body { overflow-x: clip; overflow-y: visible; height: auto !important; }
+    #wrap { flex-direction: column; width: 100%; max-width: 100%; overflow-x: clip; overflow-y: visible; height: auto !important; padding-bottom: 20px; }
+    #stageBox { width: 100%; max-width: 100%; height: auto; flex: none; overflow-x: clip; overflow-y: visible; }
     .canvas-top-tools { width: 100%; max-width: 100%; padding: 6px 8px; gap: 5px; }
     .cv-pill-btn { padding: 5px 9px; font-size: 11px; }
     .canvas-area { height: clamp(320px, 40vh, 450px); min-height: 300px; flex: none; }
@@ -1275,7 +1276,7 @@
     html[data-wt-mode="light"] .mob-tog-btn.audit-warn { color: #b45309; }
     html[data-wt-mode="light"] .mob-tog-btn.audit-good { color: #047857; }
 
-    .wb-deck, .wb-deck.compare-open { width: 100%; max-width: 100%; height: auto; max-height: none; border-top: none; overflow-x: hidden; }
+    .wb-deck, .wb-deck.compare-open { width: 100%; max-width: 100%; height: auto; max-height: none; border-top: none; overflow-x: clip; overflow-y: visible; }
     .wb-deck.mob-hidden,
     .stage-hud.mob-hidden,
     .alerts-bar.mob-hidden { display: none !important; }
@@ -1296,14 +1297,22 @@
     .stage-hud { width: 100%; max-width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 8px 10px; gap: 6px; }
     .alerts-bar { width: 100%; max-width: 100%; max-height: none; overflow: visible; padding: 8px 10px; }
 
-    /* Wizard always visible on Tablet & Phone — natural single-page flow */
+    /* Wizard always visible on Tablet & Phone — natural single-page flow (override desktop flex:1 1 0 & overflow-x:hidden) */
     #controls {
-      width: 100%; max-width: 100%; flex: none; height: auto; overflow: visible;
+      width: 100%; max-width: 100%; flex: none; height: auto !important;
+      overflow-x: clip !important; overflow-y: visible !important;
       border-left: none; border-top: 1px solid var(--border, #1a3550);
       scroll-margin-top: 124px;
     }
     .wt-wiz-top { padding: 10px 12px 9px; }
-    .wt-wiz-body { overflow: visible; height: auto; padding: 11px 12px 14px; }
+    #controls > .wt-wiz-body,
+    .wt-wiz-body {
+      flex: none !important;
+      height: auto !important;
+      min-height: auto !important;
+      overflow: visible !important;
+      padding: 11px 12px 14px;
+    }
     .wt-wiz-foot { padding: 9px 12px 16px; }
   }
 
@@ -1845,7 +1854,7 @@
 <script src="../engine/blueprint_renderer.js?v=6"></script>
 <script src="../engine/plant_3d_cutaway.js?v=3"></script>
 <script src="../engine/wwtp_equipment_catalog.js?v=1" defer></script>
-<script src="../engine/studio_3d_pro.js?v=14" defer></script>
+<script src="../engine/studio_3d_pro.js?v=15" defer></script>
 <script src="../engine/cad_dossier_pro.js?v=8" defer></script>
 <script>
 (function () {

@@ -432,7 +432,7 @@
     /* Fix right-edge clipping of #vipModeBadge ("Dùng thử miễn phí") & tidy #controls brief layout */
     #controls {
       box-sizing: border-box !important;
-      overflow-x: hidden !important;
+      overflow-x: clip !important;
     }
     #controls .panel-head {
       display: flex !important;
