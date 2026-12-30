@@ -766,6 +766,134 @@
       .replace(/"/g, "&quot;");
   }
 
+  const COACH_LOC_EXTRA = {
+    vi: {
+      quizShort: "🎯 Trắc nghiệm",
+      minDay: "phút/ngày",
+      dayPrefix: (n) => `Chặng ${n}`,
+      repsLbl: (r) => `Ôn: ${r}`,
+      translating: "🌐 Đang dịch sang Tiếng Việt...",
+      translateBtn: "🌐 Dịch sang Tiếng Việt",
+      savedLangTag: (l) => `Lưu: ${l.toUpperCase()}`,
+    },
+    en: {
+      quizShort: "🎯 Quiz",
+      minDay: "min/day",
+      dayPrefix: (n) => `Day ${n}`,
+      repsLbl: (r) => `Reps: ${r}`,
+      translating: "🌐 Translating to English...",
+      translateBtn: "🌐 Translate to EN",
+      savedLangTag: (l) => `Saved: ${l.toUpperCase()}`,
+    },
+    es: {
+      quizShort: "🎯 Quiz",
+      minDay: "min/día",
+      dayPrefix: (n) => `Día ${n}`,
+      repsLbl: (r) => `Rep: ${r}`,
+      translating: "🌐 Traduciendo al español...",
+      translateBtn: "🌐 Traducir a ES",
+      savedLangTag: (l) => `Guardado: ${l.toUpperCase()}`,
+    },
+    ja: {
+      quizShort: "🎯 クイズ",
+      minDay: "分/日",
+      dayPrefix: (n) => `第${n}日`,
+      repsLbl: (r) => `復習: ${r}回`,
+      translating: "🌐 日本語に自動翻訳中...",
+      translateBtn: "🌐 日本語に翻訳",
+      savedLangTag: (l) => `保存言語: ${l.toUpperCase()}`,
+    },
+    zh: {
+      quizShort: "🎯 测验",
+      minDay: "分钟/天",
+      dayPrefix: (n) => `第${n}天`,
+      repsLbl: (r) => `复习: ${r}次`,
+      translating: "🌐 正在自动翻译为中文...",
+      translateBtn: "🌐 翻译为中文",
+      savedLangTag: (l) => `原语言: ${l.toUpperCase()}`,
+    },
+    ar: {
+      quizShort: "🎯 اختبار",
+      minDay: "دقيقة/يوم",
+      dayPrefix: (n) => `اليوم ${n}`,
+      repsLbl: (r) => `مراجعة: ${r}`,
+      translating: "🌐 جارٍ الترجمة للعربية...",
+      translateBtn: "🌐 ترجمة للعربية",
+      savedLangTag: (l) => `اللغة: ${l.toUpperCase()}`,
+    },
+  };
+
+  function getExtraLoc(lang) {
+    return COACH_LOC_EXTRA[lang] || COACH_LOC_EXTRA.en;
+  }
+
+  function detectTextLang(sample) {
+    const t = String(sample || "");
+    if (!t.trim()) return "";
+    if (/[\u3040-\u30ff]/.test(t)) return "ja";
+    if (/[\u0600-\u06ff]/.test(t)) return "ar";
+    if (/[\u4e00-\u9fff]/.test(t)) return "zh";
+    if (/[ăâđêôơưĂÂĐÊÔƠƯàáạảãằắặẳẵầấậẩẫèéẹẻẽềếệểễìíịỉĩòóọỏõồốộổỗờớợởỡùúụủũừứựửữỳýỵỷỹ]/.test(t)) return "vi";
+    if (/[ñÑ¿¡]|\b(?:lodos|tratamiento|aguas|residuales|alcalinidad|nitrificación|diseño)\b/i.test(t)) return "es";
+    return "en";
+  }
+
+  function getDeckNativeLang(deck) {
+    if (!deck) return "en";
+    const sample = `${deck.title || ""} ${deck.cards?.[0]?.front || ""}`;
+    const guessed = detectTextLang(sample);
+    if (guessed) return guessed;
+    return I18N[deck.lang] ? deck.lang : "en";
+  }
+
+  function getDeckDisplayTitle(deck, lang) {
+    if (!deck) return "";
+    const tr = deck.i18n && deck.i18n[lang];
+    if (tr && tr.title) return tr.title;
+    return deck.title || "";
+  }
+
+  function getDeckDisplayTopic(deck, lang) {
+    if (!deck) return "";
+    const tr = deck.i18n && deck.i18n[lang];
+    if (tr && tr.topic) return tr.topic;
+    return deck.topic || deck.title || "";
+  }
+
+  function getCardLocalized(deck, card, lang) {
+    if (!card) return card;
+    const trMap = deck && deck.i18n && deck.i18n[lang] && deck.i18n[lang].cards;
+    const tr = trMap && card.id ? trMap[card.id] : null;
+    if (!tr) return card;
+    return {
+      ...card,
+      domain: tr.domain || card.domain,
+      front: tr.front || card.front,
+      back: tr.back || card.back,
+      source: tr.source || card.source,
+      ...(Array.isArray(tr.options) && tr.options.length === (card.options || []).length
+        ? { options: tr.options }
+        : {}),
+    };
+  }
+
+  function buildReminderTimeOptions(currentTime) {
+    const cur = /^\d{2}:\d{2}$/.test(String(currentTime || "")) ? String(currentTime) : "20:30";
+    const slots = [];
+    for (let h = 5; h <= 23; h++) {
+      for (const m of [0, 30]) {
+        slots.push(`${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`);
+      }
+    }
+    if (!slots.includes(cur)) {
+      slots.push(cur);
+      slots.sort();
+    }
+    return slots
+      .map((val) => `<option value="${val}" ${val === cur ? "selected" : ""}>🕒 ${val}</option>`)
+      .join("");
+  }
+
   function todayStr() {
     const d = new Date();
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -922,9 +1050,11 @@
           const key = c.id || c.front;
           cardMap.set(key, cardMap.has(key) ? mergeCardsClient(cardMap.get(key), c) : c);
         });
+        const mergedI18n = { ...(older.i18n || {}), ...(newer.i18n || {}) };
         deckMap.set(d.id, {
           ...older,
           ...newer,
+          ...(Object.keys(mergedI18n).length ? { i18n: mergedI18n } : {}),
           cards: Array.from(cardMap.values()).slice(0, 40),
           masteryBest: Math.max(Number(prev.masteryBest) || 0, Number(d.masteryBest) || 0),
           createdAt: Math.min(Number(prev.createdAt) || Date.now(), Number(d.createdAt) || Date.now()),
@@ -1194,7 +1324,7 @@
   function buildReminderCopy(st, lang) {
     const streak = Number(st?.streak?.count) || 0;
     const due = countDueCards(st?.decks || []);
-    const deckTitle = st?.decks?.[0]?.topic || st?.decks?.[0]?.title || "";
+    const deckTitle = st?.decks?.[0] ? getDeckDisplayTopic(st.decks[0], lang) : "";
     const shortTopic = deckTitle ? deckTitle.slice(0, 48) : (lang === "vi" ? "XLNT" : "Wastewater");
     if (lang === "vi") {
       const title = streak > 0
@@ -1326,6 +1456,73 @@
     let cloudSyncNote = "";
     let cloudSyncTimer = null;
     let notifyToast = "";
+    const translatingDeckIds = new Set();
+    const autoTrAttempted = new Set();
+
+    function deckNeedsTranslation(deck, lang) {
+      if (!deck || isBuiltInOfflineDeck(deck)) return false;
+      if (getDeckNativeLang(deck) === lang) return false;
+      const tr = deck.i18n && deck.i18n[lang];
+      return !(tr && tr.title);
+    }
+
+    async function translateCustomDeckToLang(deck, targetLang, isAuto = false) {
+      if (!deck || !deck.id || isBuiltInOfflineDeck(deck)) return false;
+      if (!deckNeedsTranslation(deck, targetLang)) return true;
+      const key = `${deck.id}:${targetLang}`;
+      if (translatingDeckIds.has(key)) return false;
+      if (isAuto && autoTrAttempted.has(key)) return false;
+      if (typeof navigator !== "undefined" && navigator.onLine === false) return false;
+      autoTrAttempted.add(key);
+      translatingDeckIds.add(key);
+      render();
+      try {
+        const payloadCards = (deck.cards || []).slice(0, 24).map((c, idx) => ({
+          id: c.id || `c_${idx}`,
+          domain: c.domain || "",
+          front: c.front || "",
+          ...(Array.isArray(c.options) && c.options.length >= 2 ? { options: c.options } : {}),
+          back: c.back || "",
+          source: c.source || "",
+        }));
+        const r = await fetch(API_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "study_deck_translate",
+            target_lang: targetLang,
+            title: deck.title || "",
+            topic: deck.topic || deck.title || "",
+            cards: payloadCards,
+            pro_key: isVip() ? getProKey() : "",
+            device_id: getDeviceId(),
+          }),
+        });
+        const d = await r.json().catch(() => ({}));
+        if (r.ok && d && d.ok && d.translation && d.translation.title) {
+          deck.i18n = deck.i18n && typeof deck.i18n === "object" ? deck.i18n : {};
+          deck.i18n[targetLang] = d.translation;
+          deck.updatedAt = Date.now();
+          scheduleCloudSave();
+          return true;
+        }
+      } catch (_) {}
+      finally {
+        translatingDeckIds.delete(key);
+        render();
+      }
+      return false;
+    }
+
+    function maybeAutoTranslateCustomDecks(targetLang) {
+      if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+      const candidates = (state.decks || []).filter(
+        (d) => d && (d.cards || []).length <= 24 && deckNeedsTranslation(d, targetLang)
+      );
+      candidates.slice(0, 2).forEach((d) => {
+        translateCustomDeckToLang(d, targetLang, true);
+      });
+    }
 
     function hydrateNativeReminderStatus() {
       const nn = getNativeNotify();
@@ -1392,7 +1589,9 @@
             syncNativeReminder(false);
           }
           cloudSyncNote = I18N[getLang()].cloudSynced;
+          syncOfflineStarterDeckToLang(getLang(), false);
           render();
+          maybeAutoTranslateCustomDecks(getLang());
           if (pushMergedBack && hadLocalDecks) {
             scheduleCloudSave(true);
           }
@@ -2094,6 +2293,7 @@
     function render() {
       const lang = getLang();
       const s = I18N[lang];
+      const ex = getExtraLoc(lang);
       const vip = isVip();
       const dueTotal = countDueCards(state.decks);
       const activeDeck = getActiveDeck();
@@ -2137,7 +2337,7 @@
               <div class="sc-field">
                 <label for="sc-mins-sel">${esc(s.paceLabel)}</label>
                 <select id="sc-mins-sel" class="sc-select">
-                  ${[5, 10, 15, 20].map((n) => `<option value="${n}" ${draftMins === n ? "selected" : ""}>${n} ${lang === "vi" ? "phút/ngày" : (lang === "ar" ? "دقيقة/يوم" : "min/day")}</option>`).join("")}
+                  ${[5, 10, 15, 20].map((n) => `<option value="${n}" ${draftMins === n ? "selected" : ""}>${n} ${esc(ex.minDay)}</option>`).join("")}
                 </select>
               </div>
             </div>
@@ -2158,7 +2358,7 @@
               ${(pendingPlan.modules || []).map((m, idx) => `
                 <div class="sc-plan-day ${m.skipped ? "skipped" : ""}">
                   <div class="sc-plan-day-head">
-                    <span class="sc-day-badge">${lang === "vi" ? `Chặng ${idx + 1}` : `Day ${idx + 1}`}</span>
+                    <span class="sc-day-badge">${esc(ex.dayPrefix(idx + 1))}</span>
                     <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
                       ${hasRelevantLab(m.lab_file, `${m.title} ${m.focus}`) ? `<button type="button" class="sc-lab-pill" data-open-lab="${esc(m.lab_file)}" data-lab-title="${esc(m.lab_title || m.lab_file)}">${esc(s.labTag)} ${esc(m.lab_title || m.lab_file)}</button>` : ""}
                       <button type="button" class="btn" data-toggle-day="${idx}" style="padding:4px 9px;font-size:11.5px;">${esc(m.skipped ? s.keepDay : s.skipDay)}</button>
@@ -2197,17 +2397,25 @@
                 const due = (d.cards || []).filter((c) => !c.dueAt || c.dueAt <= now).length;
                 const mastered = (d.cards || []).filter((c) => (Number(c.reps) || 0) >= 2).length;
                 const pct = total ? Math.round((mastered / total) * 100) : 0;
+                const dispTitle = getDeckDisplayTitle(d, lang);
+                const needsTr = deckNeedsTranslation(d, lang);
+                const isTrNow = translatingDeckIds.has(`${d.id}:${lang}`);
+                const natLang = getDeckNativeLang(d);
                 return `
                   <div class="sc-deck-item mod-card ${d.id === activeDeckId ? "active" : ""}" data-open-deck="${esc(d.id)}">
                     <div style="display:flex;justify-content:space-between;gap:6px;align-items:flex-start;">
-                      <h3 class="mod-title" style="font-size:14.5px;margin:0;">${esc(d.title)}</h3>
+                      <h3 class="mod-title" style="font-size:14.5px;margin:0;">${esc(dispTitle)}</h3>
                       ${due > 0 ? `<span class="sc-day-badge" style="background:rgba(245,158,11,0.16);color:var(--gold);border-color:rgba(245,158,11,0.45);">${due} ${s.cardsUnit}</span>` : `<span class="sc-lab-pill">✓ OK</span>`}
                     </div>
-                    <div style="font-size:12px;color:var(--muted);">${total} ${s.cardsUnit} · ${d.days || 7} ${s.daysUnit} · ${d.masteryBest ? esc(s.bestScore(d.masteryBest)) : `${pct}% SRS`}</div>
+                    <div style="font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                      <span>${total} ${s.cardsUnit} · ${d.days || 7} ${s.daysUnit} · ${d.masteryBest ? esc(s.bestScore(d.masteryBest)) : `${pct}% SRS`}</span>
+                      ${isTrNow ? `<span class="sc-day-badge" style="font-size:10.5px;padding:1px 7px;">${esc(ex.translating)}</span>` : (needsTr ? `<span class="sc-day-badge" style="font-size:10.5px;padding:1px 7px;opacity:.85;">${esc(ex.savedLangTag(natLang))}</span>` : "")}
+                    </div>
                     <div class="sc-prog-bar"><div class="sc-prog-fill" style="width:${Math.max(6, pct)}%;"></div></div>
                     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;">
                       <button type="button" class="btn btn-gold" data-study-deck="${esc(d.id)}" style="flex:1;justify-content:center;padding:6px 10px;font-size:12px;">${due > 0 ? esc(s.reviewNowBtn(due)) : esc(s.reviewAllBtn)}</button>
-                      <button type="button" class="btn" data-quiz-deck="${esc(d.id)}" style="padding:6px 10px;font-size:12px;">🎯 Quiz</button>
+                      <button type="button" class="btn" data-quiz-deck="${esc(d.id)}" style="padding:6px 10px;font-size:12px;">${esc(ex.quizShort)}</button>
+                      ${needsTr && !isTrNow ? `<button type="button" class="btn" data-translate-deck="${esc(d.id)}" style="padding:6px 10px;font-size:11.5px;width:100%;justify-content:center;">${esc(ex.translateBtn)}</button>` : ""}
                     </div>
                   </div>
                 `;
@@ -2221,7 +2429,8 @@
         const weakCount = (activeDeck.cards || []).filter((c) => (Number(c.lapses) || 0) > 0 || (Number(c.ease) || 2.5) < 2.35).length;
         const queue = getStudyQueue(activeDeck);
         if (currentCardIdx >= queue.length) currentCardIdx = 0;
-        const card = queue[currentCardIdx] || null;
+        const rawCard = queue[currentCardIdx] || null;
+        const card = rawCard ? getCardLocalized(activeDeck, rawCard, lang) : null;
 
         const manualBox = showManualForm
           ? `<div class="sc-card" style="border-color:var(--accent);">
@@ -2250,16 +2459,19 @@
           playerHtml = `
             <div class="sc-card">
               <div style="display:flex;flex-direction:column;gap:8px;">
-                ${(activeDeck.cards || []).map((c, idx) => `
+                ${(activeDeck.cards || []).map((rawC, idx) => {
+                  const c = getCardLocalized(activeDeck, rawC, lang);
+                  return `
                   <div class="sc-plan-day" style="cursor:pointer;" data-jump-card="${idx}">
                     <div class="sc-plan-day-head">
                       <span class="sc-fc-type ${c.type}">${esc(s.typeLabels[c.type] || s.typeLabels.concept)}</span>
-                      <span style="font-size:11.5px;color:var(--muted);">Day ${c.day || 1} · Reps: ${c.reps || 0}</span>
+                      <span style="font-size:11.5px;color:var(--muted);">${esc(ex.dayPrefix(c.day || 1))} · ${esc(ex.repsLbl(c.reps || 0))}</span>
                     </div>
                     <div style="font-size:13.5px;font-weight:700;color:var(--fg);">${esc(c.front)}</div>
                     ${c.note ? `<div style="font-size:12px;color:var(--gold);">✏️ ${esc(c.note)}</div>` : ""}
                   </div>
-                `).join("")}
+                `;
+                }).join("")}
               </div>
             </div>
           `;
@@ -2336,13 +2548,16 @@
           `;
         }
 
+        const activeNeedsTr = deckNeedsTranslation(activeDeck, lang);
+        const activeTrNow = translatingDeckIds.has(`${activeDeck.id}:${lang}`);
         mainHtml = `
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
             <div>
-              <h2 class="mod-title" style="margin:0;font-size:1.05rem;">${esc(activeDeck.title)}</h2>
-              <span style="font-size:12px;color:var(--muted);">${activeDeck.masteryBest ? esc(s.bestScore(activeDeck.masteryBest)) : `${activeDeck.cards.length} ${s.cardsUnit}`}</span>
+              <h2 class="mod-title" style="margin:0;font-size:1.05rem;">${esc(getDeckDisplayTitle(activeDeck, lang))}</h2>
+              <span style="font-size:12px;color:var(--muted);">${activeDeck.masteryBest ? esc(s.bestScore(activeDeck.masteryBest)) : `${activeDeck.cards.length} ${s.cardsUnit}`}${activeTrNow ? ` · ${esc(ex.translating)}` : ""}</span>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              ${activeNeedsTr && !activeTrNow ? `<button type="button" class="btn" data-translate-deck="${esc(activeDeck.id)}" style="padding:6px 10px;font-size:12px;">${esc(ex.translateBtn)}</button>` : ""}
               <button type="button" class="sc-subbtn ${studyFilter === "due" && !showList ? "active" : ""}" id="sc-filt-due">${esc(s.filterDue(dueCount))}</button>
               ${weakCount > 0 ? `<button type="button" class="sc-subbtn ${studyFilter === "weak" && !showList ? "active" : ""}" id="sc-filt-weak" style="color:var(--err);">${esc((s.filterWeak || I18N.en.filterWeak)(weakCount))}</button>` : ""}
               <button type="button" class="sc-subbtn ${studyFilter === "all" && !showList ? "active" : ""}" id="sc-filt-all">${esc(s.filterAll(activeDeck.cards.length))}</button>
@@ -2366,7 +2581,7 @@
             </div>
           `;
         } else {
-          const qc = quizCards[quizIdx];
+          const qc = getCardLocalized(activeDeck, quizCards[quizIdx], lang);
           const isMcq = qc && qc.type !== "concept" && Array.isArray(qc.options) && qc.options.length >= 2;
           mainHtml = `
             <div class="sc-flashcard">
@@ -2458,7 +2673,9 @@
           <div class="sc-remind-row">
             <span>🔔 <b>${esc(s.remindLbl)}:</b></span>
             <div class="sc-remind-controls">
-              <input type="time" id="sc-remind-time" class="sc-time-inp" value="${esc(state.reminder.time || "20:30")}" />
+              <select id="sc-remind-time" class="sc-time-inp" aria-label="${esc(s.remindLbl)}">
+                ${buildReminderTimeOptions(state.reminder.time || "20:30")}
+              </select>
               ${
                 getNativeNotify()
                   ? `<button type="button" class="btn ${state.reminder.enabled ? "btn-ok" : "btn-gold"}" id="sc-native-toggle" style="padding:5px 11px;font-size:12px;">${
@@ -2692,6 +2909,13 @@
           if (dk) { activeDeckId = dk.id; startMasteryQuiz(dk); }
         });
       });
+      root.querySelectorAll("[data-translate-deck]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const dk = state.decks.find((x) => x.id === btn.dataset.translateDeck);
+          if (dk) translateCustomDeckToLang(dk, lang, false);
+        });
+      });
       root.querySelectorAll("[data-open-deck]").forEach((el) => {
         el.addEventListener("click", () => {
           const did = el.dataset.openDeck;
@@ -2872,7 +3096,7 @@
       const vi = lang === "vi";
       const dateStr = new Date().toLocaleDateString(vi ? "vi-VN" : "en-US");
       const goalLbl = (s.goals && s.goals[deck.goal]) || (vi ? "Tự học chuyên sâu" : "Self-Study");
-      const cards = Array.isArray(deck.cards) ? deck.cards : [];
+      const cards = (Array.isArray(deck.cards) ? deck.cards : []).map((c) => getCardLocalized(deck, c, lang));
       const mods = Array.isArray(deck.modules) ? deck.modules : [];
 
       const syllabusHtml = mods.length
@@ -2964,7 +3188,7 @@
         <header class="wtp-head">
           <div>
             <div class="wtp-kicker">${vi ? "WATERTECH EXPLAINED · ẤN PHẨM TỰ HỌC A4" : "WATERTECH EXPLAINED · A4 SELF-STUDY MONOGRAPH"}</div>
-            <div class="wtp-title">${esc(deck.title || (vi ? "Bộ Card Tự Học XLNT" : "Wastewater Study Deck"))}</div>
+            <div class="wtp-title">${esc(getDeckDisplayTitle(deck, lang) || (vi ? "Bộ Card Tự Học XLNT" : "Wastewater Study Deck"))}</div>
             <div class="wtp-meta">${esc(goalLbl)} · ${mods.length || deck.days || 1} ${vi ? "chặng" : "days"} · ${cards.length} ${vi ? "thẻ ôn tập" : "cards"} · ${vi ? "Ngày in:" : "Printed:"} ${esc(dateStr)}</div>
           </div>
           <div style="text-align:right;font-size:8.2pt;color:#475569;">
@@ -3096,8 +3320,10 @@
       render();
     });
     window.addEventListener("watertech:langchange", () => {
-      syncOfflineStarterDeckToLang(getLang(), true);
+      const cur = getLang();
+      syncOfflineStarterDeckToLang(cur, true);
       render();
+      maybeAutoTranslateCustomDecks(cur);
     });
     window.addEventListener("watertech:sp-i18n-loaded", () => {
       syncOfflineStarterDeckToLang(getLang(), true);
@@ -3117,8 +3343,10 @@
     });
     const lSel = document.getElementById("sp-lang-select");
     if (lSel) lSel.addEventListener("change", () => setTimeout(() => {
-      syncOfflineStarterDeckToLang(getLang(), true);
+      const cur = getLang();
+      syncOfflineStarterDeckToLang(cur, true);
       render();
+      maybeAutoTranslateCustomDecks(cur);
     }, 20));
 
     window.WaterTechStudyCoach = {
@@ -3133,6 +3361,7 @@
 
     syncOfflineStarterDeckToLang(getLang(), true);
     render();
+    maybeAutoTranslateCustomDecks(getLang());
     if (hasCloudIdentity()) pullCloudSync();
   }
 
