@@ -30,19 +30,34 @@ function resolveUrls(msg) {
     ortMjs: base + "wasm/ort.wasm.min.mjs?v=1",
     ortGlue: base + "wasm/ort-wasm-simd-threaded.mjs?v=1",
     ortWasm: base + "wasm/ort-wasm-simd-threaded.wasm?v=1",
-    model: base + "models/watertech_vision_v2.onnx?v=2",
+    model: base + "models/watertech_vision_v2.onnx?v=3",
   };
+}
+
+async function matchModelWithFallback(cache, targetUrl) {
+  const exact = await cache.match(targetUrl);
+  if (exact) return { res: exact, exact: true };
+  try {
+    const keys = await cache.keys();
+    for (let i = 0; i < keys.length; i++) {
+      if (/\/models\/watertech_vision_v2\.onnx(?:\?|$)/i.test(keys[i].url)) {
+        const res = await cache.match(keys[i]);
+        if (res) return { res, exact: false };
+      }
+    }
+  } catch (_) {}
+  return { res: null, exact: false };
 }
 
 async function hasCachedPack(urls) {
   const cache = await caches.open(CACHE_NAME);
-  const [mRes, wRes, gRes, oRes] = await Promise.all([
-    cache.match(urls.model),
+  const [mHit, wRes, gRes, oRes] = await Promise.all([
+    matchModelWithFallback(cache, urls.model),
     cache.match(urls.ortWasm),
     cache.match(urls.ortGlue),
     cache.match(urls.ortMjs),
   ]);
-  return Boolean(mRes && wRes && gRes && oRes);
+  return Boolean(mHit.res && wRes && gRes && oRes);
 }
 
 async function fetchWithProgress(url, onChunk) {
@@ -124,6 +139,19 @@ async function downloadPack(id, urls) {
     completedEst += it.est;
   }
 
+  // Prune older cached vision ONNX versions so iOS storage never accumulates stale 8 MB copies
+  try {
+    const keys = await cache.keys();
+    for (let i = 0; i < keys.length; i++) {
+      const kUrl = keys[i].url;
+      if (/\/models\/watertech_vision_v2\.onnx(?:\?|$)/i.test(kUrl) && kUrl !== urls.model) {
+        await cache.delete(keys[i]);
+      }
+    }
+  } catch (_) {}
+  sessionPromise = null;
+  activeUrls = null;
+
   self.postMessage({ id, type: "progress", pct: 100, stage: "ready" });
   return { ok: true, cached: true };
 }
@@ -137,12 +165,13 @@ async function deletePack() {
 
 async function loadOrtAndSession(urls) {
   const cache = await caches.open(CACHE_NAME);
-  const [oRes, gRes, wRes, mRes] = await Promise.all([
+  const [oRes, gRes, wRes, mHit] = await Promise.all([
     cache.match(urls.ortMjs),
     cache.match(urls.ortGlue),
     cache.match(urls.ortWasm),
-    cache.match(urls.model),
+    matchModelWithFallback(cache, urls.model),
   ]);
+  const mRes = mHit.res;
   if (!oRes || !gRes || !wRes || !mRes) {
     throw new Error("VISION_PACK_MISSING");
   }
@@ -245,7 +274,7 @@ async function runInference(urls, tensorData) {
 
   return {
     ok: true,
-    model_version: "v2-efficientnet-b0-wasm",
+    model_version: "v6-efficientnet-b0-wasm",
     model_source: "cache-wasm",
     inference_ms: elapsedMs,
     top_class: top.id,

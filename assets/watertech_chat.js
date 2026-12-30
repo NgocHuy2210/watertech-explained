@@ -3107,7 +3107,7 @@
   /* ── Distilled 6-Language Neural Semantic Router Loader (1.06 MB INT8, < 1 ms, Zero Hallucination) ── */
   const ROUTER_JS_URL = `${ASSETS_PREFIX}kb_semantic_router.js?v=7`;
   const WEB_STT_JS_URL = `${ASSETS_PREFIX}tinyasr_web_stt.js?v=2`;
-  const WEB_VISION_JS_URL = `${ASSETS_PREFIX}vision_web_offline.js?v=1`;
+  const WEB_VISION_JS_URL = `${ASSETS_PREFIX}vision_web_offline.js?v=2`;
   let webSttScriptPromise = null;
   let webVisionScriptPromise = null;
   function ensureWebOfflineVision() {

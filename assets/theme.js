@@ -1573,7 +1573,7 @@
       !document.querySelector('script[src*="watertech_chat.js"]')
     ) {
       const chatSc = document.createElement("script");
-      chatSc.src = `${root}assets/watertech_chat.js?v=59`;
+      chatSc.src = `${root}assets/watertech_chat.js?v=60`;
       chatSc.defer = true;
       (document.head || document.documentElement).appendChild(chatSc);
     }

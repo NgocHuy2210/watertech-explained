@@ -18,7 +18,7 @@
   if (window.WaterTechWebOfflineVision) return;
 
   const PACK_INFO = {
-    version: "v2-efficientnet-b0",
+    version: "v6-efficientnet-b0",
     dlMb: 10.5,
     rawMb: 18.5,
     classes: 6,
@@ -353,18 +353,19 @@
   }
 
   const ASSETS_BASE = resolveAssetsBase();
-  const WORKER_URL = ASSETS_BASE + "vision_web_worker.js?v=1";
+  const WORKER_URL = ASSETS_BASE + "vision_web_worker.js?v=2";
   const URLS = {
     ortMjs: ASSETS_BASE + "wasm/ort.wasm.min.mjs?v=1",
     ortGlue: ASSETS_BASE + "wasm/ort-wasm-simd-threaded.mjs?v=1",
     ortWasm: ASSETS_BASE + "wasm/ort-wasm-simd-threaded.wasm?v=1",
-    model: ASSETS_BASE + "models/watertech_vision_v2.onnx?v=2",
+    model: ASSETS_BASE + "models/watertech_vision_v2.onnx?v=3",
   };
 
   let worker = null;
   let seq = 1;
   const pending = new Map();
   let activeDownload = null;
+  let bgRefreshStarted = false;
 
   function isSupported() {
     return (
@@ -468,7 +469,18 @@
         cache.match(URLS.ortGlue),
         cache.match(URLS.ortMjs),
       ]);
-      return Boolean(m && w && g && o);
+      if (m && w && g && o) return true;
+      if (!w || !g || !o) return false;
+      // Graceful fallback for users who already cached an older model version before going offline
+      const keys = await cache.keys();
+      const hasLegacyModel = keys.some((k) => /\/models\/watertech_vision_v2\.onnx(?:\?|$)/i.test(k.url));
+      if (!hasLegacyModel) return false;
+      // Silently refresh only the 7.7 MB ONNX weights in the background when online
+      if (!bgRefreshStarted && typeof navigator !== "undefined" && navigator.onLine !== false) {
+        bgRefreshStarted = true;
+        downloadPack().catch(() => { bgRefreshStarted = false; });
+      }
+      return true;
     } catch (_) {
       return false;
     }
