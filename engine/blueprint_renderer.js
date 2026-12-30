@@ -175,13 +175,20 @@
     }
 
     resize(captureMode = false) {
-      const dpr = captureMode ? 1 : Math.min(global.__WT_ZOOM_DPR__ || Math.min(global.devicePixelRatio || 1, 2), 4);
+      const nativeDpr = Math.min(global.devicePixelRatio || 1, 3);
+      const useVec = Boolean(this.canvas && typeof this.canvas.__wtSetVectorTransform === "function");
+      const dpr = captureMode ? 1 : (useVec ? nativeDpr : Math.min(global.__WT_ZOOM_DPR__ || nativeDpr, 6));
       const rect = this.canvas.parentElement.getBoundingClientRect();
       this.w = Math.max(320, Math.round(rect.width));
       this.h = Math.max(240, Math.round(rect.height));
-      this.canvas.width = this.w * dpr;
-      this.canvas.height = this.h * dpr;
+      const nw = Math.round(this.w * dpr);
+      const nh = Math.round(this.h * dpr);
+      if (this.canvas.width !== nw || this.canvas.height !== nh) {
+        this.canvas.width = nw;
+        this.canvas.height = nh;
+      }
       this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      this._dpr = dpr;
       if (this.selectedTankId && this.camera.tz > 1.1) {
         this.camera.resize(this.w, this.h, false);
         const center = this.getTankWorldCenter(this.selectedTankId);
@@ -287,6 +294,11 @@
     }
 
     hitTest(screenX, screenY) {
+      const vz = this.canvas && this.canvas.__wtVectorTransform;
+      if (vz && vz.scale > 1.001) {
+        screenX = (screenX - vz.tx) / vz.scale;
+        screenY = (screenY - vz.ty) / vz.scale;
+      }
       const world = this.camera.screenToWorld(screenX, screenY);
       const reg = this.getRegions();
       if (reg.plan) {
@@ -367,15 +379,23 @@
 
     draw() {
       const ctx = this.ctx;
+      const dpr = this._dpr || Math.min(global.devicePixelRatio || 1, 3);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.fillStyle = "#050d17";
       ctx.fillRect(0, 0, this.w, this.h);
 
       ctx.save();
+      const vz = this.canvas && this.canvas.__wtVectorTransform;
+      if (vz && vz.scale > 1.001) {
+        ctx.translate(vz.tx, vz.ty);
+        ctx.scale(vz.scale, vz.scale);
+      }
       this.camera.applyTransform(ctx);
 
       // Subtle CAD blueprint grid
+      const effGridZ = (this.camera.zoom || 1) * ((vz && vz.scale) || 1);
       ctx.strokeStyle = "rgba(148, 163, 184, 0.06)";
-      ctx.lineWidth = 1 / this.camera.zoom;
+      ctx.lineWidth = 1 / effGridZ;
       for (let gx = 0; gx < this.w; gx += 32) {
         ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, this.h); ctx.stroke();
       }
@@ -397,53 +417,65 @@
       const px = (mx) => pt.ox + mx * pt.scale;
       const py = (my) => pt.oy + my * pt.scale;
       const effZoom = Math.max(1, (this.camera.zoom || 1) * (global.__WT_ZOOM_SCALE__ || 1));
-      const zComp = 1 / Math.pow(effZoom, 0.64);
-      const lineComp = 1 / Math.pow(effZoom, 0.5);
-      const lblComp = 1 / Math.pow(effZoom, 0.38);
+      const zComp = 1 / Math.pow(effZoom, 0.72);
+      const lineComp = 1 / Math.pow(effZoom, 0.72);
+      const lblComp = 1 / Math.pow(effZoom, 0.72);
 
       // Region Frame & Title
       ctx.fillStyle = "#38bdf8";
-      ctx.font = `800 ${Math.max(8, 11.5 * lblComp).toFixed(2)}px "Inter", sans-serif`;
+      ctx.font = `800 ${Math.max(4.2, Math.min(11.5, reg.w * 0.024) * lblComp).toFixed(2)}px "Inter", sans-serif`;
       ctx.fillText(
         this.bp.planTitle || `PLAN VIEW · MONOLITHIC CONCRETE BLOCK (${this.bp.dimensions.L}m × ${this.bp.dimensions.B}m · DEPTH ${this.bp.dimensions.depth}m)`,
         reg.x + 2,
-        reg.y - 4
+        reg.y - 4,
+        Math.max(80, reg.w - 6)
       );
 
-      // CAD Structural Grid Axes
+      // CAD Structural Grid Axes (auto-clamped bubble radius so (1)(2)(3)(4)(5) NEVER collide on mobile!)
       if (this.layers.dims) {
         ctx.save();
         ctx.strokeStyle = "rgba(148, 163, 184, 0.22)";
-        ctx.lineWidth = Math.max(0.45, 1 * lineComp);
-        const dash = Math.max(2.2, 5 * lineComp);
+        ctx.lineWidth = Math.max(0.35, 0.95 * lineComp);
+        const dash = Math.max(1.5, 4.5 * lineComp);
         ctx.setLineDash([dash, dash]);
-        const axisR = Math.max(5.2, 8.5 * lblComp);
-        const axisFont = Math.max(6.2, 9.5 * lblComp);
+        let minGap = 24;
+        for (let i = 1; i < (this.bp.axesX || []).length; i++) {
+          const g = Math.abs(px(this.bp.axesX[i].x) - px(this.bp.axesX[i - 1].x));
+          if (g > 1 && g < minGap) minGap = g;
+        }
+        for (let i = 1; i < (this.bp.axesY || []).length; i++) {
+          const g = Math.abs(py(this.bp.axesY[i].y) - py(this.bp.axesY[i - 1].y));
+          if (g > 1 && g < minGap) minGap = g;
+        }
+        const axisR = Math.max(2.6, Math.min(8.2 * lblComp, minGap * 0.40));
+        const axisFont = Math.max(2.8, axisR * 1.15);
+        const axisOff = Math.max(axisR + 5, 16 * lblComp);
+        const tickExt = Math.max(4, 10 * lblComp);
         for (const ax of this.bp.axesX) {
           const x = px(ax.x);
-          ctx.beginPath(); ctx.moveTo(x, pt.oy - 14); ctx.lineTo(x, pt.oy + pt.drawH + 14); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(x, pt.oy - tickExt); ctx.lineTo(x, pt.oy + pt.drawH + tickExt); ctx.stroke();
           ctx.setLineDash([]);
-          ctx.beginPath(); ctx.arc(x, pt.oy - 22, axisR, 0, Math.PI * 2);
+          ctx.beginPath(); ctx.arc(x, pt.oy - axisOff, axisR, 0, Math.PI * 2);
           ctx.fillStyle = "#0a1829"; ctx.fill();
           ctx.strokeStyle = "#64748b"; ctx.stroke();
           ctx.fillStyle = "#cbd5e1"; ctx.font = `700 ${axisFont.toFixed(2)}px monospace`;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
-          ctx.fillText(ax.label, x, pt.oy - 22);
+          ctx.fillText(ax.label, x, pt.oy - axisOff);
           ctx.setLineDash([dash, dash]);
           ctx.strokeStyle = "rgba(148, 163, 184, 0.22)";
         }
         for (const ay of this.bp.axesY) {
           const y = py(ay.y);
-          ctx.beginPath(); ctx.moveTo(pt.ox - 14, y); ctx.lineTo(pt.ox + pt.drawW + 14, y); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(pt.ox - tickExt, y); ctx.lineTo(pt.ox + pt.drawW + tickExt, y); ctx.stroke();
           ctx.setLineDash([]);
-          ctx.beginPath(); ctx.arc(pt.ox - 22, y, axisR, 0, Math.PI * 2);
+          ctx.beginPath(); ctx.arc(pt.ox - axisOff, y, axisR, 0, Math.PI * 2);
           ctx.fillStyle = "#0a1829"; ctx.fill();
           ctx.strokeStyle = "#64748b"; ctx.stroke();
           ctx.fillStyle = "#cbd5e1"; ctx.font = `700 ${axisFont.toFixed(2)}px monospace`;
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
-          ctx.fillText(ay.label, pt.ox - 22, y);
+          ctx.fillText(ay.label, pt.ox - axisOff, y);
           ctx.setLineDash([dash, dash]);
           ctx.strokeStyle = "rgba(148, 163, 184, 0.22)";
         }
@@ -531,28 +563,29 @@
 
         // Detached Auxiliary Utility Buildings & Emergency Pond (NH-01..NH-04, HO-01)
         if (Array.isArray(this.bp.auxBuildings)) {
-          const bFont = Math.max(5.8, Math.min(9.5, pt.scale * 0.42)) * lblComp;
           for (const bld of this.bp.auxBuildings) {
             const bx = px(bld.x), by = py(bld.y), bw = bld.w * pt.scale, bh = bld.h * pt.scale;
+            const bFont = Math.max(2.2, Math.min(9.0 * lblComp, pt.scale * 0.45 * lblComp, bw * 0.24, bh * 0.42));
             if (bld.kind === "pond") {
               ctx.fillStyle = "rgba(13, 148, 136, 0.32)";
               ctx.strokeStyle = "#2dd4bf";
-              ctx.lineWidth = Math.max(0.9, 1.8 * lineComp);
+              ctx.lineWidth = Math.max(0.65, 1.6 * lineComp);
               ctx.fillRect(bx, by, bw, bh);
               ctx.strokeRect(bx, by, bw, bh);
               // Inner water rim
               ctx.strokeStyle = "rgba(94, 234, 212, 0.55)";
-              ctx.lineWidth = Math.max(0.6, 1.0 * lineComp);
-              ctx.strokeRect(bx + 3, by + 3, Math.max(4, bw - 6), Math.max(4, bh - 6));
+              ctx.lineWidth = Math.max(0.45, 0.9 * lineComp);
+              const rim = Math.min(3, bw * 0.12, bh * 0.12);
+              ctx.strokeRect(bx + rim, by + rim, Math.max(2, bw - rim * 2), Math.max(2, bh - rim * 2));
             } else {
               ctx.fillStyle = "rgba(30, 41, 59, 0.88)";
               ctx.strokeStyle = bld.color || "#94a3b8";
-              ctx.lineWidth = Math.max(1.0, 2.0 * lineComp);
+              ctx.lineWidth = Math.max(0.7, 1.8 * lineComp);
               ctx.fillRect(bx, by, bw, bh);
               ctx.strokeRect(bx, by, bw, bh);
               // Architectural CAD pitched roof ridge X-lines
               ctx.strokeStyle = "rgba(148, 163, 184, 0.32)";
-              ctx.lineWidth = Math.max(0.5, 0.9 * lineComp);
+              ctx.lineWidth = Math.max(0.4, 0.85 * lineComp);
               ctx.beginPath();
               ctx.moveTo(bx, by); ctx.lineTo(bx + bw * 0.24, by + bh * 0.5); ctx.lineTo(bx, by + bh);
               ctx.moveTo(bx + bw, by); ctx.lineTo(bx + bw * 0.76, by + bh * 0.5); ctx.lineTo(bx + bw, by + bh);
@@ -563,11 +596,13 @@
             ctx.textBaseline = "middle";
             ctx.font = `800 ${bFont.toFixed(2)}px "Inter", sans-serif`;
             ctx.fillStyle = "#f8fafc";
-            ctx.fillText(bld.code, bx + bw * 0.5, by + bh * 0.42, Math.max(14, bw - 4));
-            if (bw > 34) {
-              ctx.font = `600 ${(bFont * 0.76).toFixed(2)}px "Inter", sans-serif`;
+            const bMaxW = Math.max(3, bw - 2.5);
+            const showSubB = (bw > 34 || bw * effZoom > 68) && (bh > 18 || bh * effZoom > 38);
+            ctx.fillText(bld.code, bx + bw * 0.5, by + bh * (showSubB ? 0.38 : 0.52), bMaxW);
+            if (showSubB) {
+              ctx.font = `600 ${(bFont * 0.72).toFixed(2)}px "Inter", sans-serif`;
               ctx.fillStyle = "#cbd5e1";
-              ctx.fillText(bld.label, bx + bw * 0.5, by + bh * 0.68, Math.max(14, bw - 4));
+              ctx.fillText(bld.label, bx + bw * 0.5, by + bh * 0.70, bMaxW);
             }
           }
           ctx.textAlign = "left";
@@ -805,73 +840,95 @@
         ctx.restore();
       }
 
-      // Pass 8: Compartment Codes & Names (drawn ABOVE flow/bubbles with crisp halo + strict cell bounds)
+      // Pass 8: Compartment Codes & Names (strictly bounded inside each tank cell — ZERO mobile collisions!)
       ctx.save();
       ctx.lineJoin = "round";
-      const baseFont = Math.max(7.6, Math.min(11.2, pt.scale * 0.44)) * lblComp;
+      const baseFont = Math.max(4.4, Math.min(11.0, pt.scale * 0.48)) * lblComp;
       for (const tk of this.bp.tanks) {
         const x = px(tk.x), y = py(tk.y), w = tk.w * pt.scale, h = tk.h * pt.scale;
-        const padX = Math.max(3, 4.5 * lblComp);
-        const maxW = Math.max(12, w - padX * 2);
-        const cellCodeFont = Math.max(5.8, Math.min(baseFont, w * 0.24));
+        const padX = Math.min(w * 0.08, Math.max(1.0, 4.0 * lblComp));
+        const maxW = Math.max(3, w - padX * 2);
+        const cellCodeFont = Math.max(2.2, Math.min(baseFont, w * 0.25, h * 0.44));
+        const effW = w * effZoom;
+        const effH = h * effZoom;
+        const showSub = (w > 46 && h > 26) || (effW > 78 && effH > 42);
         if (tk.shape === "circle") {
           ctx.save();
           ctx.textAlign = "center";
           ctx.textBaseline = "middle";
           ctx.font = `800 ${cellCodeFont.toFixed(2)}px "Inter", sans-serif`;
           ctx.strokeStyle = "rgba(5, 13, 23, 0.88)";
-          ctx.lineWidth = Math.max(1.2, 2.6 * lineComp);
-          ctx.strokeText(tk.code, x + w * 0.5, y + h * 0.34, Math.max(14, w * 0.78));
+          ctx.lineWidth = Math.max(0.6, 2.0 * lineComp);
+          const cMaxW = Math.max(3, w * 0.80);
+          ctx.strokeText(tk.code, x + w * 0.5, y + h * (showSub ? 0.36 : 0.50), cMaxW);
           ctx.fillStyle = "#f8fafc";
-          ctx.fillText(tk.code, x + w * 0.5, y + h * 0.34, Math.max(14, w * 0.78));
-          const effW = w * effZoom;
-          if (w > 42 || effW > 90) {
-            const subFont = Math.max(4.6, Math.min(cellCodeFont * 0.78, w * 0.15));
+          ctx.fillText(tk.code, x + w * 0.5, y + h * (showSub ? 0.36 : 0.50), cMaxW);
+          if (showSub) {
+            const subFont = Math.max(2.0, Math.min(cellCodeFont * 0.74, w * 0.14));
             ctx.font = `600 ${subFont.toFixed(2)}px "Inter", sans-serif`;
-            ctx.strokeText(tk.name, x + w * 0.5, y + h * 0.70, Math.max(14, w * 0.82));
+            ctx.strokeText(tk.name, x + w * 0.5, y + h * 0.68, cMaxW);
             ctx.fillStyle = "#cbe2f5";
-            ctx.fillText(tk.name, x + w * 0.5, y + h * 0.70, Math.max(14, w * 0.82));
+            ctx.fillText(tk.name, x + w * 0.5, y + h * 0.68, cMaxW);
           }
           ctx.restore();
           continue;
         }
-        const codeY = y + cellCodeFont + Math.max(2.5, 3.5 * lblComp);
-
+        const compactCell = w < 38 || h < 22;
+        ctx.save();
         ctx.font = `800 ${cellCodeFont.toFixed(2)}px "Inter", sans-serif`;
-        ctx.strokeStyle = "rgba(5, 13, 23, 0.84)";
-        ctx.lineWidth = Math.max(1.2, 2.6 * lineComp);
-        ctx.strokeText(tk.code, x + padX, codeY, maxW);
-        ctx.fillStyle = "#f8fafc";
-        ctx.fillText(tk.code, x + padX, codeY, maxW);
-
-        // Show tank subtitle when cell is wide enough visually (including when user zooms in!)
-        const effW = w * effZoom;
-        const effH = h * effZoom;
-        if ((w > 50 && h > 28) || (effW > 110 && effH > 58)) {
-          const subFont = Math.max(4.8, Math.min(cellCodeFont * 0.84, w * 0.17));
-          const subY = codeY + subFont + Math.max(2, 2.8 * lblComp);
-          if (subY < y + h - 3) {
+        ctx.strokeStyle = "rgba(5, 13, 23, 0.86)";
+        ctx.lineWidth = Math.max(0.55, 2.0 * lineComp);
+        if (compactCell) {
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          const cyCode = y + h * (showSub ? 0.36 : 0.50);
+          ctx.strokeText(tk.code, x + w * 0.5, cyCode, maxW);
+          ctx.fillStyle = "#f8fafc";
+          ctx.fillText(tk.code, x + w * 0.5, cyCode, maxW);
+          if (showSub) {
+            const subFont = Math.max(1.9, Math.min(cellCodeFont * 0.74, w * 0.15, h * 0.24));
             ctx.font = `600 ${subFont.toFixed(2)}px "Inter", sans-serif`;
-            ctx.strokeStyle = "rgba(5, 13, 23, 0.82)";
-            ctx.lineWidth = Math.max(1.0, 2.1 * lineComp);
-            ctx.strokeText(tk.name, x + padX, subY, maxW);
+            ctx.lineWidth = Math.max(0.45, 1.5 * lineComp);
+            ctx.strokeText(tk.name, x + w * 0.5, y + h * 0.68, maxW);
             ctx.fillStyle = "#cbe2f5";
-            ctx.fillText(tk.name, x + padX, subY, maxW);
+            ctx.fillText(tk.name, x + w * 0.5, y + h * 0.68, maxW);
+          }
+        } else {
+          const codeY = y + cellCodeFont + Math.max(2.0, 3.2 * lblComp);
+          ctx.strokeText(tk.code, x + padX, codeY, maxW);
+          ctx.fillStyle = "#f8fafc";
+          ctx.fillText(tk.code, x + padX, codeY, maxW);
+          if (showSub) {
+            const subFont = Math.max(2.2, Math.min(cellCodeFont * 0.80, w * 0.16));
+            const subY = codeY + subFont + Math.max(1.6, 2.5 * lblComp);
+            if (subY < y + h - 2) {
+              ctx.font = `600 ${subFont.toFixed(2)}px "Inter", sans-serif`;
+              ctx.lineWidth = Math.max(0.5, 1.6 * lineComp);
+              ctx.strokeText(tk.name, x + padX, subY, maxW);
+              ctx.fillStyle = "#cbe2f5";
+              ctx.fillText(tk.name, x + padX, subY, maxW);
+            }
           }
         }
+        ctx.restore();
       }
       ctx.restore();
 
-      // Influent & Effluent Arrows
+      // Influent & Effluent Arrows (proportionally sized so QCVN/IN labels never smash over trees/tanks!)
       const inPos = this.bp.inletPos;
       const outPos = this.bp.outletPos;
+      const ioFont = Math.max(3.6, Math.min(10.0, pt.scale * 0.62) * lblComp);
       ctx.fillStyle = "#f59e0b";
-      ctx.font = `800 ${Math.max(7.2, 10.5 * lblComp).toFixed(2)}px sans-serif`;
-      if (inPos) ctx.fillText(inPos.label, px(inPos.x) + (inPos.dx || 6), py(inPos.y));
-      else ctx.fillText("◀ IN (RAW)", pt.ox + pt.drawW + 8, py(1.9));
+      ctx.font = `800 ${ioFont.toFixed(2)}px sans-serif`;
+      if (inPos) ctx.fillText(inPos.label, px(inPos.x) + (inPos.dx || 6) * Math.min(1, pt.scale / 8), py(inPos.y));
+      else ctx.fillText("◀ IN (RAW)", pt.ox + pt.drawW + 6, py(1.9));
       ctx.fillStyle = "#38bdf8";
-      if (outPos) ctx.fillText(outPos.label, px(outPos.x) + (outPos.dx || -58), py(outPos.y));
-      else ctx.fillText("CLASS A OUT ◀", pt.ox - 46, py(14.3));
+      if (outPos) {
+        const outY = py(outPos.y) + (isDetached ? Math.max(5.5, ioFont * 1.25) : 0);
+        ctx.fillText(outPos.label, px(outPos.x) + (outPos.dx || -58) * Math.min(1, pt.scale / 8), outY);
+      } else {
+        ctx.fillText("CLASS A OUT ◀", pt.ox - 46, py(14.3));
+      }
 
       // Section A-A Cut Line Indicator
       if (this.viewMode === "split" || this.layers.dims) {
@@ -900,16 +957,17 @@
       const sy = (depthM) => st.deckY + depthM * st.scale;
       const tankDepth = this.bp.dimensions.depth;
       const effZoom = Math.max(1, (this.camera.zoom || 1) * (global.__WT_ZOOM_SCALE__ || 1));
-      const zComp = 1 / Math.pow(effZoom, 0.64);
-      const lineComp = 1 / Math.pow(effZoom, 0.5);
-      const lblComp = 1 / Math.pow(effZoom, 0.38);
+      const zComp = 1 / Math.pow(effZoom, 0.72);
+      const lineComp = 1 / Math.pow(effZoom, 0.72);
+      const lblComp = 1 / Math.pow(effZoom, 0.72);
 
       ctx.fillStyle = "#38bdf8";
-      ctx.font = `800 ${Math.max(8, 11.5 * lblComp).toFixed(2)}px "Inter", sans-serif`;
+      ctx.font = `800 ${Math.max(4.2, Math.min(11.5, reg.w * 0.024) * lblComp).toFixed(2)}px "Inter", sans-serif`;
       ctx.fillText(
         this.bp.sectionTitle || `CROSS-SECTION A–A · ELEVATION (+0.30 DECK TO -4.70 BASE SLAB · 30° SLUDGE HOPPERS & SUBMERGED WALL OPENINGS)`,
         reg.x + 2,
-        reg.y + 8
+        reg.y + 8,
+        Math.max(80, reg.w - 6)
       );
 
       // Above-Deck Control & Blower House (optional)
@@ -1156,14 +1214,18 @@
         }
       }
 
-      // Elevation Ruler on Left Edge
+      // Elevation Ruler on Left Edge (auto-spaced so +4.20 / +1.50 / ±0.00 never collide on compact mobile views!)
       if (this.layers.dims) {
         const el = this.bp.sectionProfile.elevLabels || { top: "+0.30", mid: "-3.00", bot: "-4.70" };
+        const depthPx = Math.max(8, slabY - st.deckY);
+        const elFont = Math.max(3.6, Math.min(8.8 * lblComp, depthPx * 0.42));
         ctx.fillStyle = "#94a3b8";
-        ctx.font = `700 ${Math.max(6.0, 9 * lblComp).toFixed(2)}px monospace`;
-        ctx.fillText(el.top, st.ox - 42, st.deckY + 3);
-        ctx.fillText(el.mid, st.ox - 42, sy(3.0) + 3);
-        ctx.fillText(el.bot, st.ox - 42, slabY + 3);
+        ctx.font = `700 ${elFont.toFixed(2)}px monospace`;
+        ctx.fillText(el.top, st.ox - 42, st.deckY + elFont * 0.25);
+        if (depthPx >= 26) {
+          ctx.fillText(el.mid, st.ox - 42, st.deckY + depthPx * 0.52);
+        }
+        ctx.fillText(el.bot, st.ox - 42, Math.max(st.deckY + elFont * 1.25, slabY + elFont * 0.35));
       }
     }
   }

@@ -1910,7 +1910,7 @@
 <section id="print-bod"></section>
 
 <script src="../engine/camera.js?v=2"></script>
-<script src="../engine/blueprint_renderer.js?v=6"></script>
+<script src="../engine/blueprint_renderer.js?v=7"></script>
 <script src="../engine/plant_3d_cutaway.js?v=3"></script>
 <script src="../engine/wwtp_equipment_catalog.js?v=1" defer></script>
 <script src="../engine/studio_3d_pro.js?v=22" defer></script>
@@ -5779,9 +5779,15 @@
           bpRenderer.camera.setCallout(null);
           bpRenderer.draw();
         }
+        capSub.textContent = isVi()
+          ? "Bản vẽ CAD 2D vector — Phóng to tới 4× sắc nét; chạm vào bể để soi kích thước & cao độ."
+          : "Vector 2D CAD Blueprint — Pinch or slide up to 4× razor-sharp zoom; tap any tank to inspect.";
       } else {
         const qh = document.getElementById("btnQuickHolo");
         if (qh) qh.classList.remove("active");
+        capSub.textContent = isVi()
+          ? "Sơ đồ công nghệ PFD & đường mặt nước HGL động — Chạm vào bất kỳ bể nào để xem kích thước và hiệu suất."
+          : "Living PFD + HGL Hydraulic Profile Ready — Click any treatment structure to inspect dimensions, loading & effluent quality.";
         drawScene();
       }
     });
@@ -7043,8 +7049,8 @@
 
   canvas.addEventListener("click", (e) => {
     const rect = canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    let x = e.clientX - rect.left;
+    let y = e.clientY - rect.top;
     if (isCadMode() && bpRenderer) {
       const hitCad = bpRenderer.hitTest(x, y);
       if (hitCad) {
@@ -7068,6 +7074,11 @@
       return;
     }
 
+    const vzClick = canvas.__wtVectorTransform;
+    if (vzClick && vzClick.scale > 1.001) {
+      x = (x - vzClick.tx) / vzClick.scale;
+      y = (y - vzClick.ty) / vzClick.scale;
+    }
     const hit = unitBoxes.find((b) => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h);
     if (hit) {
       selectedStageId = selectedStageId === hit.id ? null : hit.id;
@@ -7079,6 +7090,17 @@
     if (window.__LAST_ENG__) renderWorkbenchDeck(window.__LAST_ENG__);
   });
 
+  // Register Native Canvas2D Vector Zoom bridge so canvas_interact.js zooms CAD 2D & PFD in true vectors (zero iOS Safari CSS bitmap blur!)
+  canvas.__wtVectorTransform = { scale: 1, tx: 0, ty: 0 };
+  canvas.__wtSetVectorTransform = (s, tx, ty) => {
+    canvas.__wtVectorTransform = { scale: s, tx, ty };
+    if (isCadMode() && bpRenderer) {
+      bpRenderer.draw();
+    } else if (window.__LAST_ENG__ && !is3dMode()) {
+      drawScene();
+    }
+  };
+
   function resizeCanvas() {
     const parent = canvas.parentElement;
     if (!parent) return;
@@ -7088,7 +7110,7 @@
       return;
     }
     const rect = parent.getBoundingClientRect();
-    const dpr = Math.min(4, window.__WT_ZOOM_DPR__ || Math.min(2, window.devicePixelRatio || 1));
+    const dpr = isCapture ? 1 : Math.min(3, window.devicePixelRatio || 1);
     const w = Math.max(300, Math.round(rect.width || parent.clientWidth || 360));
     const h = Math.max(240, Math.round(rect.height || parent.clientHeight || 280));
     const nw = Math.round(w * dpr);
@@ -7097,6 +7119,7 @@
       canvas.width = nw;
       canvas.height = nh;
     }
+    canvas._wtDpr = dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (bpRenderer) bpRenderer.resize(isCapture);
     if (window.__LAST_ENG__) drawScene();
@@ -7342,9 +7365,17 @@
     const units = eng.unitMetrics;
     const isNarrow = W < 640;
 
+    const dpr = canvas._wtDpr || (isCapture ? 1 : Math.min(3, window.devicePixelRatio || 1));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = "#050d17";
     ctx.fillRect(0, 0, W, H);
+    ctx.save();
+    const vzDraw = canvas.__wtVectorTransform;
+    if (vzDraw && vzDraw.scale > 1.001) {
+      ctx.translate(vzDraw.tx, vzDraw.ty);
+      ctx.scale(vzDraw.scale, vzDraw.scale);
+    }
 
     // CAD Grid
     ctx.strokeStyle = "rgba(56, 189, 248, 0.05)";
@@ -7518,6 +7549,7 @@
         drawRemovalPanel(padX, chartTop, innerW, chartH, eng);
       }
     }
+    ctx.restore();
   }
 
   function step(dt) {

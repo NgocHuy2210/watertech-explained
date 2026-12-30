@@ -2434,7 +2434,7 @@
         !document.querySelector('script[src*="canvas_interact.js"]')
       ) {
         const ci = document.createElement("script");
-        ci.src = "../assets/canvas_interact.js?v=19";
+        ci.src = "../assets/canvas_interact.js?v=20";
         ci.defer = true;
         document.body.appendChild(ci);
       }

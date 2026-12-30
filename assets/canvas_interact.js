@@ -1832,13 +1832,13 @@
     let internalResizing = false;
 
     function computeSafeZoomDpr(targetScale) {
-      const nativeDpr = Math.min(window.devicePixelRatio || 1, 2);
+      const nativeDpr = Math.min(window.devicePixelRatio || 1, 3);
       if (targetScale <= 1.05) return nativeDpr;
       const w = Math.max(320, host.clientWidth || canvas.clientWidth || 320);
       const h = Math.max(220, host.clientHeight || canvas.clientHeight || 220);
-      const desired = Math.min(4, nativeDpr * targetScale);
+      const desired = Math.min(6, nativeDpr * targetScale);
       const byDim = 4096 / Math.max(w, h);
-      const byArea = Math.sqrt(10500000 / (w * h));
+      const byArea = Math.sqrt(12000000 / (w * h));
       return Math.max(nativeDpr, Number(Math.min(desired, byDim, byArea).toFixed(2)));
     }
 
@@ -1868,6 +1868,25 @@
     }
 
     function applyTransform(smooth) {
+      // Native Canvas2D Vector Zoom hook: avoids iOS Safari WebKit GPU raster stretching at 2x-4x!
+      if (typeof canvas.__wtSetVectorTransform === "function") {
+        canvas.style.transition = "none";
+        canvas.style.transform = "";
+        if (scale <= 1.001) {
+          canvas.classList.remove("wt-ci-zoomed");
+          btnReset.textContent = "1.0×";
+          slider.value = "1";
+          window.__WT_ZOOM_SCALE__ = 1;
+          canvas.__wtSetVectorTransform(1, 0, 0);
+        } else {
+          canvas.classList.add("wt-ci-zoomed");
+          btnReset.textContent = `${scale.toFixed(1)}×`;
+          slider.value = scale.toFixed(2);
+          window.__WT_ZOOM_SCALE__ = Number(scale.toFixed(3));
+          canvas.__wtSetVectorTransform(scale, tx, ty);
+        }
+        return;
+      }
       canvas.style.transition = smooth ? "transform 0.16s cubic-bezier(0.22, 1, 0.36, 1)" : "none";
       if (scale <= 1.001) {
         canvas.style.transform = "";
