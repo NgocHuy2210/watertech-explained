@@ -4,7 +4,7 @@
  * - Caches visited same-origin static assets as offline fallback so installed Android/iOS
  *   PWAs launch fast and reliably in field/plant environments.
  */
-const CACHE_NAME = "watertech-pwa-v121";
+const CACHE_NAME = "watertech-pwa-v122";
 const PRESERVED_CACHES = new Set([CACHE_NAME, "watertech-tinyasr-v1", "watertech-vision-v1"]);
 const PRECACHE = [
   "/",
@@ -19,8 +19,8 @@ const PRECACHE = [
   "/assets/models/wt_kb_router.json?v=6",
   "/assets/tinyasr_web_stt.js?v=3",
   "/assets/tinyasr_web_worker.js?v=3",
-  "/assets/vision_web_offline.js?v=2",
-  "/assets/vision_web_worker.js?v=2"
+  "/assets/vision_web_offline.js?v=3",
+  "/assets/vision_web_worker.js?v=3"
 ];
 
 self.addEventListener("install", (event) => {

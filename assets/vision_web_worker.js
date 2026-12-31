@@ -1,7 +1,7 @@
 /* global self, caches, URL, Blob, Response, fetch, Float32Array, Uint8Array, performance */
 /**
  * WaterTech Explained — Browser / iPhone PWA 100% Offline Vision Worker (ONNX Runtime WASM)
- * Runs `assets/models/watertech_vision_v2.onnx` (6-class EfficientNet-B0) off the main thread
+ * Runs `assets/models/watertech_vision_v2.onnx` (6-class RegNetY-008 v7, 5-Seed BN Soup) off the main thread
  * using single-threaded WASM (`numThreads = 1`, zero COOP/COEP headers) with permanent
  * CacheStorage (`watertech-vision-v1`) so iPhone/iPad PWAs & desktop browsers diagnose plant
  * photos with ZERO network access.
@@ -30,7 +30,7 @@ function resolveUrls(msg) {
     ortMjs: base + "wasm/ort.wasm.min.mjs?v=1",
     ortGlue: base + "wasm/ort-wasm-simd-threaded.mjs?v=1",
     ortWasm: base + "wasm/ort-wasm-simd-threaded.wasm?v=1",
-    model: base + "models/watertech_vision_v2.onnx?v=3",
+    model: base + "models/watertech_vision_v2.onnx?v=4",
   };
 }
 
@@ -96,7 +96,7 @@ async function downloadPack(id, urls) {
     { key: urls.ortMjs, ct: "application/javascript", est: 50000 },
     { key: urls.ortGlue, ct: "application/javascript", est: 26000 },
     { key: urls.ortWasm, ct: "application/wasm", est: 11250000 },
-    { key: urls.model, ct: "application/octet-stream", est: 8150000 },
+    { key: urls.model, ct: "application/octet-stream", est: 11020000 },
   ];
   const estTotal = items.reduce((a, b) => a + b.est, 0);
   let completedEst = 0;
@@ -274,7 +274,7 @@ async function runInference(urls, tensorData) {
 
   return {
     ok: true,
-    model_version: "v6-efficientnet-b0-wasm",
+    model_version: "v7-regnety-008-wasm",
     model_source: "cache-wasm",
     inference_ms: elapsedMs,
     top_class: top.id,

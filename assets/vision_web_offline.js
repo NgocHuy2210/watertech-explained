@@ -5,10 +5,10 @@
  * Exposes `window.WaterTechWebOfflineVision` for iPhone/iPad PWAs & desktop browsers
  * (leaves Android APK's native Rust `WaterTechVision` / `tract-onnx` untouched).
  *
- * - Runs `assets/models/watertech_vision_v2.onnx` (6-class EfficientNet-B0) via
+ * - Runs `assets/models/watertech_vision_v2.onnx` (6-class RegNetY-008 v7, 5-Seed BN Soup) via
  *   self-hosted single-threaded ONNX Runtime WASM inside a dedicated Module Worker.
  * - Zero external CDN requests, zero COOP/COEP headers required.
- * - Permanent CacheStorage (`watertech-vision-v1`) on demand (~10.5 MB transfer).
+ * - Permanent CacheStorage (`watertech-vision-v1`) on demand (~12.5 MB transfer).
  * - Identical preprocessing to Rust `vision.rs`: center-crop square -> 224x224 RGB
  *   -> ImageNet mean/std NCHW `[1, 3, 224, 224]`.
  */
@@ -18,9 +18,9 @@
   if (window.WaterTechWebOfflineVision) return;
 
   const PACK_INFO = {
-    version: "v6-efficientnet-b0",
-    dlMb: 10.5,
-    rawMb: 18.5,
+    version: "v7-regnety-008",
+    dlMb: 12.5,
+    rawMb: 21.2,
     classes: 6,
     confidenceGate: 0.75,
   };
@@ -353,12 +353,12 @@
   }
 
   const ASSETS_BASE = resolveAssetsBase();
-  const WORKER_URL = ASSETS_BASE + "vision_web_worker.js?v=2";
+  const WORKER_URL = ASSETS_BASE + "vision_web_worker.js?v=3";
   const URLS = {
     ortMjs: ASSETS_BASE + "wasm/ort.wasm.min.mjs?v=1",
     ortGlue: ASSETS_BASE + "wasm/ort-wasm-simd-threaded.mjs?v=1",
     ortWasm: ASSETS_BASE + "wasm/ort-wasm-simd-threaded.wasm?v=1",
-    model: ASSETS_BASE + "models/watertech_vision_v2.onnx?v=3",
+    model: ASSETS_BASE + "models/watertech_vision_v2.onnx?v=4",
   };
 
   let worker = null;
