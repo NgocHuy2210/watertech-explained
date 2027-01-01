@@ -303,9 +303,8 @@ body.wt-shell-ready .app #themeBtn {
   display: none !important;
 }
 
-/* Uniform right CTA pill (matches homepage #topbar-vip-btn warm porcelain pill) */
-.wt-sh-cta,
-.wt-sh-right #vip-status-pill {
+/* Uniform right CTA pill */
+.wt-sh-cta {
   display: inline-flex !important;
   align-items: center;
   gap: 5px;
@@ -322,13 +321,15 @@ body.wt-shell-ready .app #themeBtn {
   cursor: pointer;
   transition: background 0.15s ease, border-color 0.15s ease;
 }
-.wt-sh-cta:hover,
-.wt-sh-right #vip-status-pill:hover {
+.wt-sh-right #vip-status-pill,
+#vip-status-pill {
+  display: none !important;
+}
+.wt-sh-cta:hover {
   background: #fef3c7 !important;
   border-color: #d97706 !important;
 }
-html[data-wt-mode="dark"] .wt-sh-cta,
-html[data-wt-mode="dark"] .wt-sh-right #vip-status-pill {
+html[data-wt-mode="dark"] .wt-sh-cta {
   background: rgba(245, 158, 11, 0.14) !important;
   border-color: rgba(245, 158, 11, 0.45) !important;
   color: #fde68a !important;

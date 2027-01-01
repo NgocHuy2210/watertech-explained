@@ -909,9 +909,8 @@
           thread.push({ role: "assistant", text: String(res.answer || "").slice(0, 650) });
         }
         const limitFooter = res.rateLimited && res.limitNote
-          ? `<div style="margin-top:8px;padding:7px 10px;border-radius:8px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.35);font-size:11.5px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">` +
+          ? `<div style="margin-top:8px;padding:7px 10px;border-radius:8px;background:rgba(14,165,233,0.1);border:1px solid rgba(14,165,233,0.32);font-size:11.5px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">` +
               `<span>ℹ️ ${esc(res.limitNote)}</span>` +
-              `<button type="button" class="btn btn-gold" data-tutor-vip="1" style="padding:4px 9px;font-size:11px;">⚡ VIP Pro</button>` +
             `</div>`
           : "";
         bubbleAi.innerHTML = `

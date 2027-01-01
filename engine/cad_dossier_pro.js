@@ -2722,37 +2722,12 @@
   }
 
   function isVipSync() {
-    var api = getVipApi();
-    if (api && typeof api.isVerifiedPro === "function" && api.isVerifiedPro()) return true;
-    var badge = document.getElementById("vipModeBadge");
-    if (badge && badge.classList.contains("pro")) return true;
-    return false;
+    // Free & Open Edition: 8-sheet CAD PDF, 7-layer AutoCAD .DXF & Master BOQ run 100% locally ($0 server cost) — unlocked for all users.
+    return true;
   }
 
   async function checkVerifiedVip() {
-    if (isVipSync()) return true;
-    var api = getVipApi();
-    if (api && typeof api.verifyActiveKey === "function" && typeof api.getProKey === "function" && api.getProKey()) {
-      try {
-        await api.verifyActiveKey(true);
-        if (api.isVerifiedPro && api.isVerifiedPro()) return true;
-      } catch (_) {}
-    }
-    try {
-      var key = (localStorage.getItem("wt_pro_key") || "").trim();
-      if (key) {
-        var devId = localStorage.getItem("wt_device_id") || "wt_mobile";
-        var ep = window.WATERTECH_CHAT_ENDPOINT || "https://api.watertechexplained.tech";
-        var r = await fetch(ep, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action: "verify_key", pro_key: key, device_id: devId })
-        });
-        var d = await r.json().catch(function () { return {}; });
-        if (r.ok && d && d.valid === true) return true;
-      }
-    } catch (_) {}
-    return false;
+    return true;
   }
 
   function getLang(overrideLang) {
@@ -2783,46 +2758,46 @@
 
   var BTN_LABELS = {
     vi: {
-      b1Vip: "📑 Lô bản vẽ PDF ★", b1Lock: "🔒 Lô bản vẽ PDF (VIP)",
-      b2Vip: "💰 Dự toán (PDF/CSV) ★", b2Lock: "🔒 Dự toán PDF/CSV (VIP)",
-      b3Vip: "📐 Xuất .DXF ★", b3Lock: "🔒 AutoCAD .DXF (VIP)",
-      c1Vip: "📑 Lô bản vẽ PDF + DT hệ ★", c1Lock: "🔒 Lô bản vẽ PDF + DT hệ (VIP)",
-      c2Vip: "💰 Dự toán chung (PDF/CSV) ★", c2Lock: "🔒 Dự toán chung PDF/CSV (VIP)",
+      b1Vip: "📑 Lô bản vẽ PDF", b1Lock: "📑 Lô bản vẽ PDF",
+      b2Vip: "💰 Dự toán (PDF/CSV)", b2Lock: "💰 Dự toán (PDF/CSV)",
+      b3Vip: "📐 Xuất AutoCAD .DXF", b3Lock: "📐 Xuất AutoCAD .DXF",
+      c1Vip: "📑 Lô bản vẽ PDF + DT hệ", c1Lock: "📑 Lô bản vẽ PDF + DT hệ",
+      c2Vip: "💰 Dự toán chung (PDF/CSV)", c2Lock: "💰 Dự toán chung (PDF/CSV)",
     },
     en: {
-      b1Vip: "📑 Drawing Set PDF ★", b1Lock: "🔒 Drawing Set (VIP)",
-      b2Vip: "💰 Estimate (PDF/CSV) ★", b2Lock: "🔒 Estimate PDF/CSV (VIP)",
-      b3Vip: "📐 AutoCAD .DXF ★", b3Lock: "🔒 AutoCAD .DXF (VIP)",
-      c1Vip: "📑 Drawing Set PDF + BOQ ★", c1Lock: "🔒 Drawing Set PDF + BOQ (VIP)",
-      c2Vip: "💰 Master BOQ (PDF/CSV) ★", c2Lock: "🔒 Master BOQ PDF/CSV (VIP)",
+      b1Vip: "📑 Drawing Set PDF", b1Lock: "📑 Drawing Set PDF",
+      b2Vip: "💰 Estimate (PDF/CSV)", b2Lock: "💰 Estimate (PDF/CSV)",
+      b3Vip: "📐 AutoCAD .DXF", b3Lock: "📐 AutoCAD .DXF",
+      c1Vip: "📑 Drawing Set PDF + BOQ", c1Lock: "📑 Drawing Set PDF + BOQ",
+      c2Vip: "💰 Master BOQ (PDF/CSV)", c2Lock: "💰 Master BOQ (PDF/CSV)",
     },
     es: {
-      b1Vip: "📑 Planos PDF ★", b1Lock: "🔒 Planos PDF (VIP)",
-      b2Vip: "💰 Presupuesto PDF/CSV ★", b2Lock: "🔒 Presupuesto PDF/CSV (VIP)",
-      b3Vip: "📐 AutoCAD .DXF ★", b3Lock: "🔒 AutoCAD .DXF (VIP)",
-      c1Vip: "📑 Planos PDF + Metrados ★", c1Lock: "🔒 Planos PDF + Metrados (VIP)",
-      c2Vip: "💰 Presupuesto PDF/CSV ★", c2Lock: "🔒 Presupuesto PDF/CSV (VIP)",
+      b1Vip: "📑 Planos PDF", b1Lock: "📑 Planos PDF",
+      b2Vip: "💰 Presupuesto PDF/CSV", b2Lock: "💰 Presupuesto PDF/CSV",
+      b3Vip: "📐 AutoCAD .DXF", b3Lock: "📐 AutoCAD .DXF",
+      c1Vip: "📑 Planos PDF + Metrados", c1Lock: "📑 Planos PDF + Metrados",
+      c2Vip: "💰 Presupuesto PDF/CSV", c2Lock: "💰 Presupuesto PDF/CSV",
     },
     ja: {
-      b1Vip: "📑 図面一式PDF ★", b1Lock: "🔒 図面一式PDF (VIP)",
-      b2Vip: "💰 見積書 (PDF/CSV) ★", b2Lock: "🔒 見積書 PDF/CSV (VIP)",
-      b3Vip: "📐 AutoCAD .DXF ★", b3Lock: "🔒 AutoCAD .DXF (VIP)",
-      c1Vip: "📑 図面一式PDF + 数量 ★", c1Lock: "🔒 図面一式PDF + 数量 (VIP)",
-      c2Vip: "💰 総括見積 PDF/CSV ★", c2Lock: "🔒 総括見積 PDF/CSV (VIP)",
+      b1Vip: "📑 図面一式PDF", b1Lock: "📑 図面一式PDF",
+      b2Vip: "💰 見積書 (PDF/CSV)", b2Lock: "💰 見積書 (PDF/CSV)",
+      b3Vip: "📐 AutoCAD .DXF", b3Lock: "📐 AutoCAD .DXF",
+      c1Vip: "📑 図面一式PDF + 数量", c1Lock: "📑 図面一式PDF + 数量",
+      c2Vip: "💰 総括見積 PDF/CSV", c2Lock: "💰 総括見積 PDF/CSV",
     },
     zh: {
-      b1Vip: "📑 成套图纸PDF ★", b1Lock: "🔒 成套图纸PDF (VIP)",
-      b2Vip: "💰 总概算 (PDF/CSV) ★", b2Lock: "🔒 总概算 PDF/CSV (VIP)",
-      b3Vip: "📐 导出 .DXF ★", b3Lock: "🔒 AutoCAD .DXF (VIP)",
-      c1Vip: "📑 成套图纸PDF + 清单 ★", c1Lock: "🔒 成套图纸PDF + 清单 (VIP)",
-      c2Vip: "💰 工程总概算 PDF/CSV ★", c2Lock: "🔒 工程总概算 PDF/CSV (VIP)",
+      b1Vip: "📑 成套图纸PDF", b1Lock: "📑 成套图纸PDF",
+      b2Vip: "💰 总概算 (PDF/CSV)", b2Lock: "💰 总概算 (PDF/CSV)",
+      b3Vip: "📐 导出 .DXF", b3Lock: "📐 导出 .DXF",
+      c1Vip: "📑 成套图纸PDF + 清单", c1Lock: "📑 成套图纸PDF + 清单",
+      c2Vip: "💰 工程总概算 PDF/CSV", c2Lock: "💰 工程总概算 PDF/CSV",
     },
     ar: {
-      b1Vip: "📑 حزمة رسومات PDF ★", b1Lock: "🔒 حزمة رسومات PDF (VIP)",
-      b2Vip: "💰 جدول الكميات PDF/CSV ★", b2Lock: "🔒 جدول الكميات (VIP)",
-      b3Vip: "📐 تصدير AutoCAD .DXF ★", b3Lock: "🔒 AutoCAD .DXF (VIP)",
-      c1Vip: "📑 رسومات PDF + كميات ★", c1Lock: "🔒 رسومات PDF + كميات (VIP)",
-      c2Vip: "💰 جدول الكميات العام PDF/CSV ★", c2Lock: "🔒 جدول الكميات العام (VIP)",
+      b1Vip: "📑 حزمة رسومات PDF", b1Lock: "📑 حزمة رسومات PDF",
+      b2Vip: "💰 جدول الكميات PDF/CSV", b2Lock: "💰 جدول الكميات PDF/CSV",
+      b3Vip: "📐 تصدير AutoCAD .DXF", b3Lock: "📐 تصدير AutoCAD .DXF",
+      c1Vip: "📑 رسومات PDF + كميات", c1Lock: "📑 رسومات PDF + كميات",
+      c2Vip: "💰 جدول الكميات العام PDF/CSV", c2Lock: "💰 جدول الكميات العام PDF/CSV",
     }
   };
 

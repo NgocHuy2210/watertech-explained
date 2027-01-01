@@ -441,14 +441,10 @@
       rightSlot.appendChild(studyUnitToggle);
     }
 
-    if (studyVipPill) {
-      rightSlot.appendChild(studyVipPill);
-    } else {
-      const cta = document.createElement("a");
-      cta.className = "wt-sh-cta";
-      cta.href = "#";
-      rightSlot.appendChild(cta);
-    }
+    const cta = document.createElement("a");
+    cta.className = "wt-sh-cta";
+    cta.href = "#";
+    rightSlot.appendChild(cta);
 
     if (oldHeader && oldHeader.parentNode) {
       oldHeader.parentNode.replaceChild(header, oldHeader);

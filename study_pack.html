@@ -2068,7 +2068,7 @@
   <header class="topbar">
     <div class="tb-left">
       <a href="index.html" class="brand-link" id="back-link">← WaterTech Web Lab</a>
-      <button type="button" class="vip-pill" id="vip-status-pill">🔒 Preview Mode · Unlock VIP</button>
+      <button type="button" class="vip-pill" id="vip-status-pill" style="display:none;">100% Free Edition</button>
     </div>
     <div class="tb-right">
       <div id="theme-switcher-mount"></div>
@@ -2173,7 +2173,7 @@
       </div>
     </div>
 
-    <section class="vip-cta-banner" id="vip-cta-banner">
+    <section class="vip-cta-banner" id="vip-cta-banner" style="display:none;">
       <div>
         <h3 id="cta-title">⚡ Mở khóa trọn bộ VIP Study Pack + 200 câu AI/ngày + Bộ dựng sơ đồ</h3>
         <p id="cta-desc">Chỉ 1 lần duy nhất (249.000đ qua VietQR kích hoạt tự động hoặc $12 trên Gumroad) — mở toàn bộ 12 chuyên đề in PDF, 25 bài giải chi tiết, đề thi thử 25 câu bấm giờ và 6 máy tính kỹ thuật offline.</p>
@@ -2188,11 +2188,11 @@
   <script src="assets/study_pack_data.js?v=10"></script>
   <script src="assets/study_pack_variant_engine.js?v=2"></script>
   <script src="assets/study_pack_anim_engine.js?v=6"></script>
-  <script src="assets/study_pack_visual_tutor.js?v=8"></script>
+  <script src="assets/study_pack_visual_tutor.js?v=9"></script>
   <script src="assets/i18n.js?v=65" defer></script>
-  <script src="assets/vip_hub.js?v=47" defer></script>
+  <script src="assets/vip_hub.js?v=48" defer></script>
   <script src="assets/study_coach.js?v=15" defer></script>
-  <script src="assets/watertech_chat.js?v=67" defer></script>
+  <script src="assets/watertech_chat.js?v=68" defer></script>
   <script>
     (function () {
       const RAW_PUBLIC_DATA = window.WT_STUDY_PACK_DATA;
@@ -4427,8 +4427,7 @@
 
         const pill = document.getElementById("vip-status-pill");
         if (pill) {
-          pill.textContent = vip ? s.vipActive : s.vipPreview;
-          pill.className = "vip-pill" + (vip ? " active" : "");
+          pill.style.display = "none";
         }
 
         setTxt("hero-kicker", s.kicker);
@@ -4443,7 +4442,7 @@
         tabs.forEach((t, i) => { t.textContent = s.tabs[i]; });
 
         const banner = document.getElementById("vip-cta-banner");
-        if (banner) banner.style.display = vip ? "none" : "flex";
+        if (banner) banner.style.display = "none";
         setTxt("cta-title", s.ctaTitle);
         setTxt("cta-desc", s.ctaDesc);
         setTxt("cta-buy-btn", s.ctaBuy);

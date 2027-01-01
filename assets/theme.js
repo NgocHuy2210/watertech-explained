@@ -1565,12 +1565,12 @@
     if (!document.querySelector('link[href*="site_shell.css"]')) {
       const lk = document.createElement("link");
       lk.rel = "stylesheet";
-      lk.href = `${root}assets/site_shell.css?v=3`;
+      lk.href = `${root}assets/site_shell.css?v=4`;
       (document.head || document.documentElement).appendChild(lk);
     }
     if (!document.querySelector('script[src*="site_shell.js"]')) {
       const sc = document.createElement("script");
-      sc.src = `${root}assets/site_shell.js?v=3`;
+      sc.src = `${root}assets/site_shell.js?v=4`;
       sc.defer = true;
       (document.head || document.documentElement).appendChild(sc);
     }
@@ -1580,7 +1580,7 @@
       !document.querySelector('script[src*="watertech_chat.js"]')
     ) {
       const chatSc = document.createElement("script");
-      chatSc.src = `${root}assets/watertech_chat.js?v=67`;
+      chatSc.src = `${root}assets/watertech_chat.js?v=68`;
       chatSc.defer = true;
       (document.head || document.documentElement).appendChild(chatSc);
     }

@@ -1487,7 +1487,7 @@
       <div class="panel-head">
         <span class="brand-mini">Engineering BOD Workbench</span>
         <div style="display:flex;align-items:center;gap:6px;">
-          <span class="vip-badge" id="vipModeBadge">Free Preview</span>
+          <span class="vip-badge pro" id="vipModeBadge">Free · Full Access</span>
           <button type="button" class="wt-wiz-mode-btn wt-no-glove" id="btnWizModeToggle" title="Switch between 5-Step Wizard and Full View">📋 All</button>
         </div>
       </div>
@@ -1914,7 +1914,7 @@
 <script src="../engine/plant_3d_cutaway.js?v=3"></script>
 <script src="../engine/wwtp_equipment_catalog.js?v=1" defer></script>
 <script src="../engine/studio_3d_pro.js?v=22" defer></script>
-<script src="../engine/cad_dossier_pro.js?v=8" defer></script>
+<script src="../engine/cad_dossier_pro.js?v=9" defer></script>
 <script>
 (function () {
   const WORKER_ENDPOINT =
@@ -2174,51 +2174,19 @@
   }
 
   function applyVipBadge(isVerified) {
-    vipBadge.textContent = isVerified ? "⚡ VIP Active" : "Free Preview";
-    vipBadge.classList.toggle("pro", isVerified);
-    aiQuotaLbl.textContent = isVerified ? "50 AI builds/day" : "2 free builds/day";
+    const vi = isVi();
+    vipBadge.textContent = vi ? "Miễn phí · Mở full" : "Free · Full Access";
+    vipBadge.classList.add("pro");
+    aiQuotaLbl.textContent = isVerified
+      ? (vi ? "50 lượt AI/ngày" : "50 AI builds/day")
+      : (vi ? "Miễn phí hằng ngày" : "Free daily AI builds");
   }
 
   async function verifyBuilderVipKey(force = false) {
-    const key = (localStorage.getItem("wt_pro_key") || "").trim();
-    if (!key) {
-      verifiedBuilderKey = "";
-      applyVipBadge(false);
-      return false;
-    }
-    if (!force && verifiedBuilderKey === key) {
-      applyVipBadge(true);
-      return true;
-    }
-    if (verifyBuilderInFlight && !force) return verifyBuilderInFlight;
-    verifyBuilderInFlight = (async () => {
-      try {
-        const r = await fetch(WORKER_ENDPOINT, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action: "verify_key", pro_key: key, device_id: getBuilderDeviceId() }),
-        });
-        const d = await r.json().catch(() => ({}));
-        if (r.ok && d && d.valid === true) {
-          verifiedBuilderKey = key;
-          applyVipBadge(true);
-          return true;
-        }
-        if (r.status === 401 || r.status === 403 || (d && d.valid === false)) {
-          verifiedBuilderKey = "";
-          localStorage.removeItem("wt_pro_key");
-          localStorage.removeItem("wt_pro_plan");
-          applyVipBadge(false);
-          return false;
-        }
-      } catch (_) {}
-      verifiedBuilderKey = "";
-      applyVipBadge(false);
-      return false;
-    })();
-    const ok = await verifyBuilderInFlight;
-    verifyBuilderInFlight = null;
-    return ok;
+    // Free & Open Launch Edition: all client-side CAD/DXF/BOQ/PDF/Excel/Project exports are 100% unlocked ($0 server cost).
+    // Online Cloud AI build rate-limits remain enforced server-side on Cloudflare Worker.
+    applyVipBadge(Boolean((localStorage.getItem("wt_pro_key") || "").trim()));
+    return true;
   }
 
   function syncVipState() {
@@ -4362,7 +4330,7 @@
           </div>
           <div class="cmp-actions">
             ${abc.winner.slot !== "A" ? `<button type="button" class="cmp-mini-btn apply" id="cmpApplyWinnerBtn">🏆 ${vi ? `Áp dụng Tối ưu #1 (${abc.winner.bio})` : `Apply Winner (${abc.winner.bio})`}</button>` : ""}
-            <button type="button" class="cmp-mini-btn csv" id="cmpExportCsvBtn">${vi ? "📊 Xuất Excel 5 Sheet (VIP)" : "📊 Export 5-Sheet Excel (VIP)"}</button>
+            <button type="button" class="cmp-mini-btn csv" id="cmpExportCsvBtn">${vi ? "📊 Xuất Excel 5 Sheet" : "📊 Export 5-Sheet Excel"}</button>
           </div>
         </div>
         <div class="table-wrapper" tabindex="0" role="region" aria-label="Option A B C Engineering Comparison">
@@ -6916,7 +6884,7 @@
               <div class="pb-sign-box"><b>${vi ? "XÁC NHẬN CHỦ ĐẦU TƯ / CLIENT APPROVAL" : "CLIENT / PEER-REVIEW APPROVAL"}</b>${vi ? "Phương án chọn: □ PA A   □ PA B   □ PA C" : "Selected Option: □ Opt A   □ Opt B   □ Opt C"}</div>
             </div>
           </div>
-          <div class="pb-footer"><span>${L.footerLeft}</span><span><b>${docCode}</b> · Page 4 / 4 (WaterTech VIP Full BOD)</span></div>
+          <div class="pb-footer"><span>${L.footerLeft}</span><span><b>${docCode}</b> · Page 4 / 4 (WaterTech Full BOD)</span></div>
         </div>`
         : `<div class="pb-upsell-strip">${vi ? "🔒 Bản miễn phí xuất Trang 1 (CAD 2D/3D + Cân bằng chất lượng). Kích hoạt WaterTech VIP tại watertechexplained.tech để mở khóa trọn bộ Báo cáo BOD 4 trang (Tối ưu A/B/C + OPEX/m³ + Rà soát trước Thẩm tra)!" : "🔒 Free tier exports Page 1 (2D/3D CAD + Mass Balance). Activate WaterTech VIP at watertechexplained.tech to unlock the full 4-Page BOD Report (Multi-Objective A/B/C + Unit OPEX/m³ + Pre-Review Engineering Audit)!"}</div>`;
 
@@ -8034,7 +8002,7 @@
 </script>
 <script defer src="../assets/canvas_interact.js?v=21"></script>
 <script defer src="../assets/i18n.js?v=65"></script>
-<script defer src="../assets/watertech_chat.js?v=67"></script>
+<script defer src="../assets/watertech_chat.js?v=68"></script>
   <script defer src="../assets/sim_glove.js?v=4"></script>
 </body>
 </html>

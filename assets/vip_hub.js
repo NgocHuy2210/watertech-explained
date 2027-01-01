@@ -158,30 +158,30 @@
       stripLeadDesc: "10 chapters, 50 worked problems + infinite offline number drills, 200Q 4-tier exam bank, 60 offline SRS cards, 6 calculators & A4 PDF — free forever.",
       stripStudyBtn: "📘 Study Pack & Exam →",
       stripLeadBtn: "📄 Formula Map PDF →",
-      stripVipBadge: "WATERTECH VIP · LIFETIME",
-      stripVipTitle: "Deep RAG + Offline Field AI + 2D/3D CAD Studio & BOQ",
-      stripVipDesc: "200 AI Q/day (438+ EPA/WEF/ISO cards), Offline AI Pro (1.7B Mobile / 4B / 8B Desktop), 12-Sheet Excel Suite & Field Handbook, Multi-Objective A/B/C Optimizer, 8-Sheet CAD PDF, .DXF & BOQ (3 devices).",
-      stripVipBtn: "Explore VIP →",
-      stripVipBtnActive: "Manage VIP Key ✓",
+      stripVipBadge: "100% FREE · ENGINEERS",
+      stripVipTitle: "3D CAD/DXF Studio, BOQ & Offline Field AI",
+      stripVipDesc: "438+ verified EPA/WEF/ISO KB cards, Dual-Tier Offline AI (1.7B / 4B / 8B Desktop), 3D Cutaway Studio, Option A/B/C Optimizer, 8-Sheet CAD PDF, 7-Layer AutoCAD .DXF & Excel BOQ — free with zero paywall and zero ads.",
+      stripVipBtn: "📱 Offline App & PWA →",
+      stripVipBtnActive: "📱 Offline App & PWA →",
       stripBuilderBtn: "⚡ Process Builder →",
-      modalTitle: "WaterTech VIP Member Hub",
-      modalSub: "Central engineering workbench for students, operators & design engineers",
-      tabLead: "🎁 Free Formula Map",
-      tabVip: "⚡ VIP Benefits",
-      tabKey: "🔑 VIP Key",
+      modalTitle: "WaterTech Free Engineering Resources",
+      modalSub: "Printable formula map, field handbook sample & offline AI tools — 100% free, no paywall",
+      tabLead: "🎁 Free Resources & Formula Map",
+      tabVip: "✨ Free Core & Tools",
+      tabKey: "🔑 Access Key",
       leadIntro:
-        "Get instant access to the printable **1-Page Wastewater Formula & Design Map** and vote for which feature or study guide you want us to prioritize next:",
-      emailLabel: "Your Email (for updates & early release notes)",
+        "Get instant access to the printable **1-Page Wastewater Formula & Design Map** and vote for which engineering guide or offline model you want us to prioritize next:",
+      emailLabel: "Your Email (for updates & release notes)",
       emailPlaceholder: "engineer@company.com",
       interestLabel: "Which tool or roadmap feature interests you most?",
       interests: [
-        ["study_pack", "Grade 1–4 / FE Visual Study Pack (10 Chapters + 50 Worked + 200Q 4-Tier Exam + 60 SRS · Live)"],
-        ["custom_builder", "Consultant 2D/3D Builder + A/B/C Optimizer + Custom Branding + 8-Sheet CAD PDF + .DXF + BOQ · Live"],
-        ["deep_rag", "Deep RAG AI Tutor (200 Q/day + 438+ EPA / WEF / ISO Cards · Live)"],
-        ["design_toolkit", "Ultra Offline AI Pro (4B) & Site Survey GPS Sludge Audit Log (Coming Next)"],
+        ["study_pack", "Grade 1–4 / FE Visual Study Pack (10 Chapters + 50 Worked + 200Q 4-Tier Exam + 60 SRS · Free)"],
+        ["custom_builder", "Consultant 2D/3D Builder + A/B/C Optimizer + 8-Sheet CAD PDF + .DXF + BOQ · Free"],
+        ["deep_rag", "Engineering AI Tutor (438+ EPA / WEF / ISO Cards + Local Offline AI · Free)"],
+        ["design_toolkit", "Ultra Offline AI (4B) & Site Survey GPS Sludge Audit Log (Coming Next)"],
       ],
       langPrefLabel: "Preferred Edition",
-      leadSubmit: "Unlock Free Formula Map & Join Waitlist →",
+      leadSubmit: "Unlock Free Formula Map & Resources →",
       leadSending: "Saving...",
       leadSuccess: "Unlocked! Open your printable 1-Page Formula Map below (Ctrl+P → Save as PDF):",
       openMapEn: "📄 Open Formula Map (Imperial + Metric)",
@@ -240,30 +240,30 @@
       stripLeadDesc: "Trọn bộ 10 chương trực quan, 50 bài toán mẫu (đổi số tự giải offline), 200 câu thi 4 cấp độ, 60 thẻ SRS, 6 máy tính & in PDF A4 — miễn phí mãi mãi.",
       stripStudyBtn: "📘 Study Pack & Thi thử →",
       stripLeadBtn: "📄 Nhận bản đồ PDF →",
-      stripVipBadge: "THÀNH VIÊN VIP · TRỌN ĐỜI",
-      stripVipTitle: "Deep RAG + AI Pro Offline + 3D Studio 5 Layer & Dự toán BOQ",
-      stripVipDesc: "200 câu AI/ngày (438+ thẻ QCVN/EPA), AI Pro Offline (1.7B / 4B / 8B Máy tính), Bộ Excel 12-Sheet QCVN 2025 & Sổ tay 38 trang, Tối ưu A/B/C, Khung tên Tư vấn, 8 bản vẽ PDF TCVN, AutoCAD .DXF & BOQ (3 thiết bị).",
-      stripVipBtn: "Xem quyền lợi VIP →",
-      stripVipBtnActive: "Quản lý mã VIP ✓",
-      stripBuilderBtn: "⚡ Bộ dựng sơ đồ →",
-      modalTitle: "Cổng thành viên VIP · WaterTech",
-      modalSub: "Tập trung toàn bộ mô phỏng, trợ lý AI tra cứu công thức/quy chuẩn và công cụ thiết kế tại một nơi",
-      tabLead: "🎁 Nhận PDF miễn phí",
-      tabVip: "⚡ Quyền lợi VIP",
-      tabKey: "🔑 Nhập mã VIP",
+      stripVipBadge: "MIỄN PHÍ 100% · KỸ SƯ",
+      stripVipTitle: "3D CAD/DXF Studio, Dự toán BOQ & AI Hiện trường Offline",
+      stripVipDesc: "Trọn bộ 438+ thẻ QCVN 14/40:2025 & EPA/WEF, AI Offline 2 tầng (1.7B / 4B / 8B Máy tính), 3D Cutaway 5 Layer, Tối ưu A/B/C, 8 bản vẽ PDF TCVN, AutoCAD .DXF & Dự toán BOQ — mở miễn phí 100%, không thu phí, không quảng cáo.",
+      stripVipBtn: "📱 Tải App & PWA →",
+      stripVipBtnActive: "📱 Tải App & PWA →",
+      stripBuilderBtn: "⚡ Bộ dựng 3D/CAD →",
+      modalTitle: "Kho Tài Nguyên Miễn Phí · WaterTech",
+      modalSub: "Bản đồ công thức 1 trang, sổ tay hiện trường PDF và bộ AI Offline — miễn phí 100%, không quảng cáo",
+      tabLead: "🎁 Tài liệu & Bản đồ PDF",
+      tabVip: "✨ Miễn phí 100%",
+      tabKey: "🔑 Mã truy cập",
       leadIntro:
-        "Mở ngay **Bản đồ công thức và bẫy thiết kế 1 trang** (tiếng Việt + tiếng Anh) và chọn tính năng bạn muốn WaterTech ưu tiên phát triển:",
+        "Mở ngay **Bản đồ công thức và bẫy thiết kế 1 trang** (tiếng Việt + tiếng Anh) và chọn tính năng kỹ thuật bạn muốn WaterTech ưu tiên phát triển:",
       emailLabel: "Email nhận tài liệu và thông báo cập nhật",
       emailPlaceholder: "ky.su@example.com",
       interestLabel: "Tính năng nào bạn quan tâm nhất?",
       interests: [
-        ["study_pack", "Bộ Study Pack 10 Chương (50 Bài Mẫu đổi số tự giải + 200 Câu 4 Cấp + 60 SRS · Đã mở)"],
-        ["custom_builder", "3D Studio 5 Layer + Tối ưu A/B/C + Khung tên Tư vấn + 8 bản vẽ PDF + .DXF 7 layer + BOQ · Đã mở"],
-        ["deep_rag", "Trợ lý AI chuyên sâu (200 câu/ngày + 438+ thẻ QCVN/EPA · Đã mở)"],
-        ["vn_toolkit", "AI Pro Offline 4B thế hệ mới & Nhật ký khảo sát hiện trường GPS (Sắp ra mắt)"],
+        ["study_pack", "Bộ Study Pack 10 Chương (50 Bài Mẫu đổi số tự giải + 200 Câu 4 Cấp + 60 SRS · Miễn phí)"],
+        ["custom_builder", "3D Studio 5 Layer + Tối ưu A/B/C + 8 bản vẽ PDF + AutoCAD .DXF + BOQ · Miễn phí"],
+        ["deep_rag", "Trợ lý AI Kỹ thuật (438+ thẻ QCVN/EPA + AI Offline 1.7B/4B · Miễn phí)"],
+        ["vn_toolkit", "AI Offline 4B thế hệ mới & Nhật ký khảo sát hiện trường GPS (Sắp ra mắt)"],
       ],
       langPrefLabel: "Ngôn ngữ ưu tiên",
-      leadSubmit: "Mở bản đồ PDF & đăng ký nhận tin →",
+      leadSubmit: "Mở bản đồ PDF & tài nguyên miễn phí →",
       leadSending: "Đang lưu...",
       leadSuccess: "Đã mở khóa! Mở bản đồ bên dưới rồi bấm Ctrl+P để lưu thành file PDF 1 trang:",
       openMapVi: "🇻🇳 Mở bản tiếng Việt (TCVN/QCVN)",
@@ -323,29 +323,29 @@
       stripLeadDesc: "10 capítulos, 50 problemas con variantes offline infinitas, banco de 200 preguntas (4 niveles), 60 tarjetas SRS, 6 calculadoras y PDF A4 — gratis.",
       stripStudyBtn: "📘 Study Pack y Examen →",
       stripLeadBtn: "📄 Mapa PDF gratis →",
-      stripVipBadge: "MEMBRESÍA VIP · VITALICIA",
-      stripVipTitle: "Deep RAG + IA Offline + Estudio 3D 5 Capas y Presupuesto",
-      stripVipDesc: "200 consultas IA/día (438+ fichas), IA Pro Offline (1.7B / 4B / 8B Escritorio), Suite Excel 12 Hojas y Manual PDF, Optimizador A/B/C, 8 planos PDF, AutoCAD .DXF y BOQ (3 dispositivos).",
-      stripVipBtn: "Ver beneficios VIP →",
-      stripVipBtnActive: "Gestionar clave VIP ✓",
-      stripBuilderBtn: "⚡ Constructor PFD →",
-      modalTitle: "Centro de miembros VIP · WaterTech",
-      modalSub: "Un solo espacio para simulaciones, Tutor IA y herramientas de diseño",
+      stripVipBadge: "100% GRATIS · INGENIEROS",
+      stripVipTitle: "Estudio 3D CAD/DXF, BOQ e IA de Campo Offline",
+      stripVipDesc: "438+ fichas verificadas, IA Offline dual (1.7B / 4B / 8B Escritorio), Estudio 3D 5 Capas, Optimizador A/B/C, 8 planos PDF, AutoCAD .DXF y BOQ Excel — 100% gratis, sin muros de pago ni anuncios.",
+      stripVipBtn: "📱 App Offline y PWA →",
+      stripVipBtnActive: "📱 App Offline y PWA →",
+      stripBuilderBtn: "⚡ Constructor 3D/CAD →",
+      modalTitle: "Recursos Gratuitos · WaterTech",
+      modalSub: "Mapa de fórmulas en 1 página, manual de campo PDF y herramientas IA offline — 100% gratis",
       tabLead: "🎁 Mapa PDF gratis",
-      tabVip: "⚡ Beneficios VIP",
-      tabKey: "🔑 Clave VIP",
+      tabVip: "✨ Acceso libre",
+      tabKey: "🔑 Clave",
       leadIntro: "Desbloquea el **mapa de fórmulas en 1 página** y vota por la herramienta que prefieres:",
       emailLabel: "Tu correo electrónico",
       emailPlaceholder: "ingeniero@empresa.com",
       interestLabel: "¿Qué herramienta o lanzamiento te interesa más?",
       interests: [
-        ["study_pack", "Study Pack Visual (10 capítulos PDF + 50 problemas + banco 200P 4 niveles + 60 SRS · Activo)"],
-        ["custom_builder", "Estudio 3D + Optimizador A/B/C + Membrete Consultora + 8 planos PDF + .DXF + BOQ · Activo"],
-        ["deep_rag", "Tutor IA profundo (200 consultas/día + 438+ fichas · Activo)"],
-        ["design_toolkit", "IA Pro Offline 4B y bitácora de campo GPS / Auditoría energética (Próximamente)"],
+        ["study_pack", "Study Pack Visual (10 capítulos PDF + 50 problemas + banco 200P 4 niveles + 60 SRS · Gratis)"],
+        ["custom_builder", "Estudio 3D + Optimizador A/B/C + 8 planos PDF + .DXF + BOQ · Gratis"],
+        ["deep_rag", "Tutor IA técnico (438+ fichas verificadas + IA Offline · Gratis)"],
+        ["design_toolkit", "IA Offline 4B y bitácora de campo GPS / Auditoría energética (Próximamente)"],
       ],
       langPrefLabel: "Idioma preferido",
-      leadSubmit: "Desbloquear mapa gratis y unirse a VIP →",
+      leadSubmit: "Desbloquear mapa PDF y recursos gratis →",
       leadSending: "Guardando...",
       leadSuccess: "¡Desbloqueado! Abre el mapa e imprime o guarda como PDF (Ctrl+P):",
       openMapEn: "🇺🇸 Abrir mapa en inglés",
@@ -404,29 +404,29 @@
       stripLeadDesc: "全10章・50問例題（数値変更ドリル付）・200問4段階模試・60枚オフラインSRS・計算機6種・A4 PDFを永久無料。",
       stripStudyBtn: "📘 Study Pack・模試 →",
       stripLeadBtn: "📄 公式マップ PDF →",
-      stripVipBadge: "WATERTECH VIP・買切り",
-      stripVipTitle: "Deep RAG + オフラインAI + 3D 5レイヤー図面＆概算見積",
-      stripVipDesc: "1日200回AI(438+カード)、オフラインAI Pro(1.7B/4B/8B PC版)、12シートExcel設計集＆技術ハンドブック、多目的A/B/C最適化・図面8枚PDF・.DXF・概算見積（3台）。",
-      stripVipBtn: "VIP特典を見る →",
-      stripVipBtnActive: "VIPキー管理 ✓",
-      stripBuilderBtn: "⚡ 処理フロー生成 →",
-      modalTitle: "WaterTech VIP メンバーハブ",
-      modalSub: "水処理シミュレーション・AIチューター・概略設計ツールを一元化",
+      stripVipBadge: "完全無料・設計エンジニア",
+      stripVipTitle: "3D CAD/DXFスタジオ・概算見積＆オフラインAI",
+      stripVipDesc: "検証済み438+技術カード、2層オフラインAI(1.7B/4B/8B PC版)、3D 5レイヤー設計、多目的A/B/C最適化、図面8枚PDF・AutoCAD .DXF・概算見積を広告なし・課金壁なしで完全無料開放。",
+      stripVipBtn: "📱 オフラインApp & PWA →",
+      stripVipBtnActive: "📱 オフラインApp & PWA →",
+      stripBuilderBtn: "⚡ 3D処理フロー生成 →",
+      modalTitle: "WaterTech 無料技術リソース",
+      modalSub: "1ページ公式マップ・現場ハンドブックPDF・オフラインAI — 完全無料・広告ゼロ",
       tabLead: "🎁 無料公式マップ",
-      tabVip: "⚡ VIP特典",
-      tabKey: "🔑 VIPキー",
+      tabVip: "✨ 無料開放機能",
+      tabKey: "🔑 アクセスキー",
       leadIntro: "印刷用**1ページ公式＆設計マップ**を今すぐ解放し、優先開発してほしい機能に投票してください:",
       emailLabel: "メールアドレス",
       emailPlaceholder: "engineer@example.com",
       interestLabel: "最も関心のある機能・優先開発投票は？",
       interests: [
-        ["study_pack", "ビジュアル Study Pack (10章PDF + 50問解説 + 200問4段階模試 + 60枚SRS・公開中)"],
-        ["custom_builder", "3D設計 + 多目的A/B/C最適化 + カスタム社名ヘッダー + 8枚図面PDF + .DXF + 概算見積・公開中"],
-        ["deep_rag", "Deep RAG AIチューター (200回/日 + 438+カード・公開中)"],
+        ["study_pack", "ビジュアル Study Pack (10章PDF + 50問解説 + 200問4段階模試 + 60枚SRS・無料)"],
+        ["custom_builder", "3D設計 + 多目的A/B/C最適化 + 8枚図面PDF + .DXF + 概算見積・無料"],
+        ["deep_rag", "技術AIチューター (438+検証済みカード + オフラインAI・無料)"],
         ["design_toolkit", "Ultra オフラインAI 4B＆現場GPS汚泥ログ・省エネ監査PDF (近日公開)"],
       ],
       langPrefLabel: "言語版",
-      leadSubmit: "無料マップを解放してVIP登録 →",
+      leadSubmit: "無料マップと技術資料を開く →",
       leadSending: "送信中...",
       leadSuccess: "解放されました！下のボタンから開き、Ctrl+PでPDF保存できます:",
       openMapEn: "🇺🇸 英語版マップを開く",
@@ -485,29 +485,29 @@
       stripLeadDesc: "10 章教材、50 道例题（离线无限换数自测）、200 题 4 级题库、60 张离线 SRS 卡片、6 款计算器及 A4 PDF 永久免费。",
       stripStudyBtn: "📘 学习宝典与模考 →",
       stripLeadBtn: "📄 免费公式图 PDF →",
-      stripVipBadge: "WATERTECH VIP · 终身买断",
-      stripVipTitle: "深度 RAG + 现场离线 AI + 3D 5图层成套图纸与概算",
-      stripVipDesc: "每日 200 次 AI (438+ 专业卡)、离线 AI Pro (1.7B/4B/8B 桌面端)、12 表联动 Excel 设计套件与工艺手册、多目标 A/B/C 优化、8 张 CAD PDF、.DXF 与 BOQ（3 设备）。",
-      stripVipBtn: "查看 VIP 权益 →",
-      stripVipBtnActive: "管理 VIP 密钥 ✓",
-      stripBuilderBtn: "⚡ 工艺流程生成 →",
-      modalTitle: "WaterTech VIP 会员中心",
-      modalSub: "将所有平台的流量沉淀到一个工程仿真与 AI 工具中心",
+      stripVipBadge: "100% 免费 · 工程设计",
+      stripVipTitle: "3D CAD/DXF 工作室、工程量 BOQ 与现场离线 AI",
+      stripVipDesc: "438+ 权威标准卡片、双档本地离线 AI (1.7B/4B/8B 桌面端)、3D 5图层成套图纸、多目标 A/B/C 比选、8 张 CAD PDF、AutoCAD .DXF 与 Excel BOQ — 零付费墙、零广告完全开放。",
+      stripVipBtn: "📱 离线 App 与 PWA →",
+      stripVipBtnActive: "📱 离线 App 与 PWA →",
+      stripBuilderBtn: "⚡ 3D 工艺建模 →",
+      modalTitle: "WaterTech 免费工程资源中心",
+      modalSub: "1 页公式速查图、现场手册 PDF 与离线 AI 工具包 — 100% 免费无广告",
       tabLead: "🎁 免费公式图",
-      tabVip: "⚡ VIP 权益",
-      tabKey: "🔑 激活密钥",
+      tabVip: "✨ 免费开放",
+      tabKey: "🔑 密钥",
       leadIntro: "立即解锁可打印的 **1页公式与设计速查图**，并投票选择你最希望优先推出的功能：",
-      emailLabel: "你的邮箱（接收更新与新功能优先通知）",
+      emailLabel: "你的邮箱（接收更新与新功能通知）",
       emailPlaceholder: "engineer@example.com",
       interestLabel: "你目前最需要或最期待哪项功能？",
       interests: [
-        ["study_pack", "Study Pack 视觉宝典 (10章PDF + 50道例题换数自测 + 200题4级题库 + 60闪卡 · 已上线)"],
-        ["custom_builder", "3D 设计 + 多目标 A/B/C 优化 + 顾问单位定制图签 + 8 张 PDF 图纸 + .DXF + BOQ · 已上线"],
-        ["deep_rag", "深度 RAG AI 导师 (200次/天 + 438+标准卡片 · 已上线)"],
+        ["study_pack", "Study Pack 视觉宝典 (10章PDF + 50道例题换数自测 + 200题4级题库 + 60闪卡 · 免费)"],
+        ["custom_builder", "3D 设计 + 多目标 A/B/C 优化 + 8 张 PDF 图纸 + .DXF + BOQ · 免费"],
+        ["deep_rag", "工程 AI 导师 (438+标准卡片 + 本地离线 AI · 免费)"],
         ["design_toolkit", "Ultra 离线 AI 4B 与现场 GPS 巡检日志 / 能耗审计 PDF (即将上线)"],
       ],
       langPrefLabel: "优先版本",
-      leadSubmit: "解锁免费公式图并加入 VIP 候补 →",
+      leadSubmit: "立即解锁免费公式图与资源 →",
       leadSending: "提交中...",
       leadSuccess: "已解锁！点击下方打开页面后按 Ctrl+P 即可保存为 1 页 PDF：",
       openMapEn: "🇺🇸 打开英文版公式图",
@@ -566,29 +566,29 @@
       stripLeadDesc: "10 فصول، 50 مسألة مع أرقام متجددة أوفلاين، بنك 200 سؤال (4 مستويات)، 60 بطاقة SRS، 6 حاسبات وPDF A4 مجاناً للأبد.",
       stripStudyBtn: "📘 Study Pack والاختبار ←",
       stripLeadBtn: "📄 خريطة المعادلات PDF ←",
-      stripVipBadge: "WATERTECH VIP · مدى الحياة",
-      stripVipTitle: "Deep RAG + ذكاء اصطناعي أوفلاين + استوديو 3D بـ 5 طبقات و BOQ",
-      stripVipDesc: "200 سؤال AI/يوم (438+ بطاقة)، AI Pro أوفلاين (1.7B/4B/8B حاسوب)، حزمة Excel من 12 ورقة ودليل هندسي PDF، محسّن A/B/C، 8 لوحات CAD PDF و.DXF وBOQ (3 أجهزة).",
-      stripVipBtn: "عرض مزايا VIP ←",
-      stripVipBtnActive: "إدارة مفتاح VIP ✓",
-      stripBuilderBtn: "⚡ مصمم المحطات ←",
-      modalTitle: "بوابة أعضاء WaterTech VIP",
-      modalSub: "مركز متكامل لمحاكاة معالجة المياه والذكاء الاصطناعي الهندسي",
+      stripVipBadge: "مجاني 100% · للمهندسين",
+      stripVipTitle: "استوديو 3D CAD/DXF و BOQ والذكاء الميداني أوفلاين",
+      stripVipDesc: "438+ بطاقة هندسية موثقة، ذكاء اصطناعي أوفلاين ثنائي (1.7B/4B/8B)، استوديو 3D بـ 5 طبقات، محسّن A/B/C، 8 لوحات CAD PDF وAutoCAD .DXF وBOQ Excel — مجاناً بالكامل دون إعلانات أو رسوم.",
+      stripVipBtn: "📱 التطبيق أوفلاين وPWA ←",
+      stripVipBtnActive: "📱 التطبيق أوفلاين وPWA ←",
+      stripBuilderBtn: "⚡ مصمم 3D/CAD ←",
+      modalTitle: "موارد WaterTech الهندسية المجانية",
+      modalSub: "خريطة المعادلات في صفحة واحدة والدليل الميداني وأدوات الذكاء أوفلاين — مجاناً 100%",
       tabLead: "🎁 خريطة المعادلات",
-      tabVip: "⚡ مزايا VIP",
-      tabKey: "🔑 تفعيل المفتاح",
+      tabVip: "✨ وصول مجاني",
+      tabKey: "🔑 المفتاح",
       leadIntro: "افتح **خريطة المعادلات في صفحة واحدة** القابلة للطباعة وصوّت للميزة التالية:",
       emailLabel: "بريدك الإلكتروني (لتحديثات المنصة والأدوات الجديدة)",
       emailPlaceholder: "engineer@example.com",
       interestLabel: "ما الأداة الأكثر فائدة لعملك حالياً؟",
       interests: [
-        ["study_pack", "حزمة الدراسة البصرية (10 فصول PDF + 50 مسألة متجددة + بنك 200 سؤال + 60 SRS · متاح الآن)"],
-        ["custom_builder", "استوديو 3D + محسّن البدائل A/B/C + ترويسة المكتب الاستشاري + 8 لوحات PDF + .DXF + BOQ · متاح الآن"],
-        ["deep_rag", "المعلم الذكي Deep RAG (200 سؤال/يوم + 438+ بطاقة معيارية · متاح الآن)"],
-        ["design_toolkit", "محرك AI Pro أوفلاين 4B وسجل الموقع GPS وتقارير تدقيق الطاقة (قريباً)"],
+        ["study_pack", "حزمة الدراسة البصرية (10 فصول PDF + 50 مسألة متجددة + بنك 200 سؤال + 60 SRS · مجاني)"],
+        ["custom_builder", "استوديو 3D + محسّن البدائل A/B/C + 8 لوحات PDF + .DXF + BOQ · مجاني"],
+        ["deep_rag", "المعلم الذكي الهندسي (438+ بطاقة معيارية + ذكاء أوفلاين · مجاني)"],
+        ["design_toolkit", "محرك الذكاء أوفلاين 4B وسجل الموقع GPS وتقارير تدقيق الطاقة (قريباً)"],
       ],
       langPrefLabel: "النسخة المفضلة",
-      leadSubmit: "افتح الخريطة المجانية وانضم للقائمة ←",
+      leadSubmit: "افتح الخريطة والموارد المجانية ←",
       leadSending: "جارٍ الإرسال...",
       leadSuccess: "تم الفتح بنجاح! افتح الخريطة أدناه ثم اضغط Ctrl+P للحفظ كملف PDF:",
       openMapEn: "🇺🇸 فتح الخريطة بالإنجليزية",
@@ -647,26 +647,7 @@
 
   const STYLE = `
     .nav-btn-vip {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(217, 119, 6, 0.28)) !important;
-      border-color: rgba(245, 158, 11, 0.55) !important;
-      color: #fde68a !important;
-      font-weight: 800 !important;
-    }
-    .nav-btn-vip:hover {
-      border-color: #fbbf24 !important;
-      color: #fff !important;
-    }
-    .nav-btn-vip.is-pro {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(5, 150, 105, 0.3)) !important;
-      border-color: rgba(52, 211, 153, 0.65) !important;
-      color: #a7f3d0 !important;
-    }
-    @media (max-width: 640px) {
-      .topbar .nav-btn-vip {
-        display: inline-flex !important;
-        padding: 5px 9px !important;
-        font-size: 11.5px !important;
-      }
+      display: none !important;
     }
     #wt-vip-strip {
       margin-top: 14px;
@@ -1574,10 +1555,8 @@
     function syncTopBtn() {
       const btn = document.getElementById("topbar-vip-btn");
       if (!btn) return;
-      const s = t();
-      const active = isProActive();
-      btn.textContent = active ? s.topBtnActive : s.topBtn;
-      btn.classList.toggle("is-pro", active);
+      // Free & Open Launch Edition: keep topbar clean with zero VIP paywall button
+      btn.style.display = "none";
     }
 
     function openProcessBuilder() {
@@ -1592,7 +1571,6 @@
       if (!stripEl) return;
       const s = t();
       const langNow = getLang();
-      const active = isProActive();
       stripEl.innerHTML = `
         <div class="wt-strip-card">
           <div>
@@ -1613,15 +1591,12 @@
           </div>
           <div class="wt-strip-actions">
             <button class="wt-strip-btn wt-strip-btn-sec" id="wt-strip-builder-btn" type="button">${s.stripBuilderBtn}</button>
-            <button class="wt-strip-btn" id="wt-strip-vip-btn" type="button">${active ? s.stripVipBtnActive : s.stripVipBtn}</button>
+            <a class="wt-strip-btn" id="wt-strip-vip-btn" href="app.html?lang=${encodeURIComponent(langNow)}" style="text-decoration:none;display:inline-flex;align-items:center;">${s.stripVipBtn}</a>
           </div>
         </div>
       `;
       stripEl.querySelector("#wt-strip-lead-btn").addEventListener("click", () => openModal("lead"));
       stripEl.querySelector("#wt-strip-builder-btn").addEventListener("click", openProcessBuilder);
-      stripEl
-        .querySelector("#wt-strip-vip-btn")
-        .addEventListener("click", () => openModal(active ? "key" : "vip"));
     }
 
     function renderMapLinksHtml(s, lang) {
@@ -1750,10 +1725,8 @@
           </div>
           <button class="wt-vm-close" type="button" aria-label="Close">×</button>
         </div>
-        <div class="wt-vm-tabs">
-          <button class="wt-vm-tab ${activeTab === "lead" ? "active" : ""}" data-tab="lead" type="button">${s.tabLead}</button>
-          <button class="wt-vm-tab ${activeTab === "vip" ? "active" : ""}" data-tab="vip" type="button">${s.tabVip}</button>
-          <button class="wt-vm-tab ${activeTab === "key" ? "active" : ""}" data-tab="key" type="button">${s.tabKey}</button>
+        <div class="wt-vm-tabs" style="display:none;">
+          <button class="wt-vm-tab active" data-tab="lead" type="button">${s.tabLead}</button>
         </div>
         <div class="wt-vm-body">
           <section class="wt-vm-panel ${activeTab === "lead" ? "active" : ""}" data-panel="lead">
@@ -2268,15 +2241,11 @@
     }
 
     function openModal(tab) {
-      activeTab = ["lead", "vip", "key"].includes(tab) ? tab : "vip";
+      // Free & Open Launch Edition: always open clean Free Formula Map & Resources panel (no pricing/paywall tabs)
+      activeTab = "lead";
       renderModal();
       backdrop.classList.add("open");
-      trackEvent(`vip-open-${activeTab}`);
-      if (activeTab === "vip" && vnCheckoutMode && getSavedVnOrder()) {
-        startVnPoll();
-      } else if (activeTab === "key" && getProKey() && activeDevices.length <= 1) {
-        verifyActiveKey(true);
-      }
+      trackEvent("free-resources-open");
     }
 
     function closeModal() {

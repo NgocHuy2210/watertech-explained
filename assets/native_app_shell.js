@@ -533,28 +533,28 @@
       widgetPinField: "📌 Pin SV30 & Tools (4×1)",
       widgetPinned: "✅ Home Screen pin prompt opened!",
       widgetManual: "ℹ️ Long-press your Home Screen → Widgets → choose WaterTech Explained.",
-      vipLbl: "VIP Membership",
-      vipActive: "★ VIP Active on this device",
-      vipFree: (isPlaySafe && !hasPlayBilling()) ? "Free Edition · Enter your VIP key to unlock" : "Free Edition · Unlock 305+ RAG cards, 3D CAD DXF & 200 AI Q/day",
-      vipManage: "🔑 Enter / Manage VIP Key",
-      vipUnlock: "⚡ Unlock VIP",
+      vipLbl: "WaterTech Open Edition",
+      vipActive: "✓ 100% Free Edition · All 30 Labs, 33 Calculators, 3D CAD/DXF/BOQ & Offline AI unlocked (no ads, no paywall).",
+      vipFree: "✓ 100% Free Edition · All 30 Labs, 33 Calculators, 3D CAD/DXF/BOQ & Offline AI unlocked (no ads, no paywall).",
+      vipManage: "✓ Unlocked",
+      vipUnlock: "✓ Unlocked",
       secLbl: "🛡️ Hardware Security & Privacy",
       secSyncBtn: "🔐 Sync Keystore",
       secPrivacyBtn: "📜 Privacy Policy",
       secWipeBtn: "🗑️ Erase Local Data",
-      secWipeConfirm: "Erase all saved VIP keys, login tokens, field logs, and local progress from this device?",
+      secWipeConfirm: "Erase all saved local preferences, field logs, and study progress from this device?",
       secSyncedMsg: "✅ Credentials encrypted & synced to Hardware Android Keystore (AES-256-GCM)!",
-      aiProLbl: "🧠 Offline AI Pro (6-Lang · Optional VIP)",
+      aiProLbl: "🧠 Offline Engineering AI (6-Lang · Free Local LLM)",
       aiProDownload: "⬇️ Download Offline AI",
       aiProCancel: "⏹ Cancel",
       aiProDelete: "🗑️ Delete Model",
       aiProDeleteConfirm: "Delete the selected offline AI model to free device storage?",
-      aiProToggleOn: "🧠 Offline Pro: ON",
-      aiProToggleOff: "🧠 Offline Pro: OFF",
+      aiProToggleOn: "🧠 Offline AI: ON",
+      aiProToggleOff: "🧠 Offline AI: OFF",
       aiProNotInstalled: "Optional on-device LLM (0 network, grounded in top-2 verified KB cards). Download on Wi-Fi.",
       aiProReady: "✅ Installed & SHA-256 verified · Ready for offline Q&A!",
       aiProLowRam: "⚠️ Below recommended RAM for this tier — choose Standard 1.7B or Instant Offline Router (1 MB).",
-      aiProNeedVip: "Activate VIP to enable Offline Qwen3 chat.",
+      aiProNeedVip: "",
       otaLbl: "Offline Lab Sync (Hybrid OTA)",
       otaCheck: "🔄 Check for New Labs",
       otaChecking: "⏳ Checking...",
@@ -631,28 +631,28 @@
         widgetPinField: "📌 Ghim Widget SV30 (4×1)",
         widgetPinned: "✅ Đã mở hộp thoại ghim Widget ra Màn hình chính!",
         widgetManual: "ℹ️ Nhấn giữ khoảng trống Màn hình chính → Tiện ích (Widgets) → chọn WaterTech Explained.",
-        vipLbl: "Tài khoản thành viên VIP",
-        vipActive: "★ VIP đã kích hoạt trên thiết bị này",
-        vipFree: (isPlaySafe && !hasPlayBilling()) ? "Chế độ miễn phí · Nhập mã VIP của bạn để mở khóa" : "Chế độ miễn phí · Mở khóa 305+ thẻ RAG, 3D CAD DXF & 200 câu AI/ngày",
-        vipManage: "🔑 Nhập / Quản lý mã VIP",
-        vipUnlock: "⚡ Mở khóa VIP",
+        vipLbl: "Phiên bản Miễn phí Mở rộng",
+        vipActive: "✓ Miễn phí 100% · Đã mở trọn bộ 30 Lab, 33 Máy tính, 3D CAD/DXF/BOQ & AI Offline (không quảng cáo, không thu phí).",
+        vipFree: "✓ Miễn phí 100% · Đã mở trọn bộ 30 Lab, 33 Máy tính, 3D CAD/DXF/BOQ & AI Offline (không quảng cáo, không thu phí).",
+        vipManage: "✓ Đã mở khóa",
+        vipUnlock: "✓ Đã mở khóa",
         secLbl: "🛡️ Bảo mật Phần cứng & Quyền riêng tư",
         secSyncBtn: "🔐 Đồng bộ Keystore",
         secPrivacyBtn: "📜 Chính sách Bảo mật",
         secWipeBtn: "🗑️ Xóa dữ liệu máy",
-        secWipeConfirm: "Xóa toàn bộ mã VIP, phiên đăng nhập, nhật ký hiện trường và tiến độ cục bộ trên thiết bị này?",
-        secSyncedMsg: "✅ Đã mã hóa & đồng bộ thông tin đăng nhập vào Android Keystore AES-256-GCM!",
-        aiProLbl: "🧠 AI Pro Offline (6 Ngôn ngữ · Tùy chọn VIP)",
+        secWipeConfirm: "Xóa toàn bộ thiết lập cục bộ, nhật ký hiện trường và tiến độ ôn tập trên thiết bị này?",
+        secSyncedMsg: "✅ Đã mã hóa & đồng bộ thông tin vào Android Keystore AES-256-GCM!",
+        aiProLbl: "🧠 AI Kỹ thuật Offline (6 Ngôn ngữ · Miễn phí)",
         aiProDownload: "⬇️ Tải gói AI Offline",
         aiProCancel: "⏹ Hủy tải",
         aiProDelete: "🗑️ Xóa model",
         aiProDeleteConfirm: "Xóa gói model AI Offline đã chọn để giải phóng bộ nhớ máy?",
-        aiProToggleOn: "🧠 Offline Pro: BẬT",
-        aiProToggleOff: "🧠 Offline Pro: TẮT",
+        aiProToggleOn: "🧠 AI Offline: BẬT",
+        aiProToggleOff: "🧠 AI Offline: TẮT",
         aiProNotInstalled: "Chạy thẳng trên máy (0 mạng, tự gắn 2 thẻ KB đã kiểm chứng chống bịa số). Nên tải qua Wi-Fi.",
         aiProReady: "✅ Đã cài & xác thực SHA-256 · Sẵn sàng hỏi đáp khi mất mạng!",
         aiProLowRam: "⚠️ Máy dưới mức RAM khuyến nghị cho gói này — hãy chọn Standard 1.7B hoặc Tra nhanh Offline (1 MB).",
-        aiProNeedVip: "Cần kích hoạt VIP để bật hội thoại Qwen3 Offline.",
+        aiProNeedVip: "",
         otaLbl: "Cập nhật Lab Offline (Hybrid OTA)",
         otaCheck: "🔄 Kiểm tra Lab mới",
         otaChecking: "⏳ Đang kiểm tra...",
@@ -1622,7 +1622,7 @@
     var th = getActiveThemeInfo();
     var curMode = th.mode;
     var curThemeId = th.id;
-    var isVip = Boolean(window.WaterTechVIP && window.WaterTechVIP.isVerifiedPro && window.WaterTechVIP.isVerifiedPro());
+    var isVip = true;
     var isRadioOn = Boolean(window.WaterTechAudio && typeof window.WaterTechAudio.isPlaying === "function" && window.WaterTechAudio.isPlaying());
     var langs = [
       { code: "vi", label: "🇻🇳 Tiếng Việt" },
@@ -1731,11 +1731,7 @@
     var groupAccountHtml =
       '<div class="wt-set-group">' +
         '<div class="wt-set-label">' + t.vipLbl + '</div>' +
-        '<div class="wt-set-meta" style="margin-bottom:9px;">' + (isVip ? t.vipActive : t.vipFree) + '</div>' +
-        '<div class="wt-set-actions-grid ' + ((!isPlaySafe || hasPlayBilling()) && !isVip ? "cols-2" : "cols-1") + '">' +
-          ((!isPlaySafe || hasPlayBilling()) && !isVip ? '<button type="button" class="wt-set-action gold" id="wt-set-vip-buy">' + t.vipUnlock + '</button>' : '') +
-          '<button type="button" class="wt-set-action secondary" id="wt-set-vip-key">' + t.vipManage + '</button>' +
-        '</div>' +
+        '<div class="wt-set-meta" style="margin-bottom:4px;color:var(--ok,#10b981);font-weight:700;">' + t.vipActive + '</div>' +
       '</div>' +
 
       '<div class="wt-set-group">' +
@@ -2189,7 +2185,7 @@
         var en = isAiProEnabled();
         aiProToggle.textContent = en ? t.aiProToggleOn : t.aiProToggleOff;
         aiProToggle.className = "wt-set-action " + (en ? "" : "secondary");
-        aiProMeta.textContent = t.aiProReady + " (" + (cur.label || selectedAiTier) + ")" + ramTxt + (isVip ? "" : (" · " + t.aiProNeedVip));
+        aiProMeta.textContent = t.aiProReady + " (" + (cur.label || selectedAiTier) + ")" + ramTxt;
       } else if (cur.downloading || (st.downloading && (!st.downloading_tier || st.downloading_tier === selectedAiTier))) {
         aiProBarWrap.style.display = "";
         aiProDl.style.display = "";

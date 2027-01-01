@@ -14,6 +14,8 @@
   ) {
     return;
   }
+  if (window.__WT_CHAT_LOADED__) return;
+  window.__WT_CHAT_LOADED__ = true;
 
   const DEFAULT_ENDPOINT =
     window.WATERTECH_CHAT_ENDPOINT || "https://api.watertechexplained.tech";
@@ -3730,12 +3732,7 @@
     const api = (window.top && window.top.WaterTechOfflinePro) || window.WaterTechOfflinePro;
     if (!api || typeof api.generate !== "function" || typeof api.status !== "function") return null;
     if (localStorage.getItem("wt_offline_pro_enabled_v1") === "0") return null;
-    let isVip = false;
-    try {
-      isVip = Boolean((localStorage.getItem("wt_pro_key") || "").trim()) ||
-        Boolean(window.WaterTechVIP && typeof window.WaterTechVIP.isVerifiedPro === "function" && window.WaterTechVIP.isVerifiedPro());
-    } catch (_) {}
-    if (!isVip) return null;
+    // Free & Open Edition: On-device Qwen3-1.7B / Ultra 4B runs 100% locally ($0 server cost) — unlocked for all users.
 
     let st = null;
     try { st = await api.status(); } catch (_) { return null; }
@@ -4019,7 +4016,7 @@
         <span>${DEFAULT_ENDPOINT ? "AI + RAG Online · Drag left edge to resize" : "Instant KB Search Mode"}</span>
         <div class="wt-foot-links">
           <button class="wt-vpack-link" id="wt-foot-vpack-btn" type="button" style="display:none;">🎙️ Offline</button>
-          <button class="wt-vip-link" id="wt-foot-vip-btn" type="button">⚡ VIP</button>
+          <button class="wt-vip-link" id="wt-foot-vip-btn" type="button" style="display:none;">⚡ VIP</button>
           <a href="https://www.youtube.com/@WaterTechExplained" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:none;">YouTube ↗</a>
         </div>
       </div>
@@ -4214,7 +4211,7 @@
     }
 
     function saveActiveVipSession(syncRemote = false, specOverride = null) {
-      if (!isVipNow() || !history.length) return;
+      if (!history.length) return;
       const firstUser = history.find((m) => m.role === "user");
       const { file: activePage } = getActiveLabDocAndFile();
       const onBuilder = activePage === "custom_process_builder.html" || activeSessionMode === "builder";
@@ -4235,27 +4232,13 @@
       vipSessions = [rec, ...vipSessions.filter((s) => s.id !== activeSessionId)].slice(0, 15);
       saveLocalSessions();
       renderHistoryPanel();
-      if (syncRemote) syncCloudHistory("save");
+      if (syncRemote && isVipNow()) syncCloudHistory("save");
     }
 
     function renderHistoryPanel() {
       if (!histPanel) return;
       const lang = detectStaticLang();
       const isVi = lang === "vi";
-      if (!isVipNow()) {
-        histPanel.innerHTML = `
-          <div class="wt-hist-head"><span>${isVi ? "Lịch sử trò chuyện (VIP)" : "Chat History (VIP)"}</span></div>
-          <div style="font-size:12px;color:var(--muted,#8fb1cc);line-height:1.45;">
-            ${isVi ? "Thành viên VIP được tự động lưu tối đa 15 phiên hỏi đáp và đồng bộ đám mây trên 3 thiết bị." : "VIP members unlock auto-saved multi-session history (up to 15 threads) & cross-device cloud sync."}
-          </div>
-          <button type="button" class="wt-vip-card-btn" id="wt-hist-vip-cta" style="align-self:flex-start;">
-            ${isVi ? "⚡ Mở khóa / Nhập VIP Key" : "⚡ Unlock / Enter VIP Key"}
-          </button>
-        `;
-        const cta = histPanel.querySelector("#wt-hist-vip-cta");
-        if (cta) cta.addEventListener("click", () => openVipTarget("key"));
-        return;
-      }
       if (!vipSessions.length) {
         histPanel.innerHTML = `
           <div class="wt-hist-head">
@@ -8229,12 +8212,7 @@
       const api = (window.top && window.top.WaterTechOfflinePro) || window.WaterTechOfflinePro;
       if (!api || typeof api.generate !== "function" || typeof api.status !== "function") return null;
       if (localStorage.getItem("wt_offline_pro_enabled_v1") === "0") return null;
-      let isVip = false;
-      try {
-        isVip = Boolean((localStorage.getItem("wt_pro_key") || "").trim()) ||
-          Boolean(window.WaterTechVIP && typeof window.WaterTechVIP.isVerifiedPro === "function" && window.WaterTechVIP.isVerifiedPro());
-      } catch (_) {}
-      if (!isVip) return null;
+      // Free & Open Edition: On-device Qwen3-1.7B / Ultra 4B runs 100% locally ($0 server cost) — unlocked for all users.
 
       let st = null;
       try { st = await api.status(); } catch (_) { return null; }
