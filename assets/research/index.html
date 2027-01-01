@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate" data-wt-default="daylight-clean" data-wt-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="google" content="notranslate" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>WaterTech Open Research — Physics-Informed Digital Twins &amp; Scientific Notes</title>
+  <meta name="description" content="Open, reproducible computational research in water and wastewater process engineering: Physics-Informed Neural Networks (PINN-ASM1), self-calibrating DO soft-sensors, Conformal risk-controlled aeration on IWA BSM1, and real full-scale plant validation." />
+  <link rel="canonical" href="https://watertechexplained.tech/research.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="WaterTech Explained" />
+  <meta property="og:url" content="https://watertechexplained.tech/research.html" />
+  <meta property="og:title" content="WaterTech Open Research — Note #01: PINN-ASM1 &amp; Conformal Aeration Control" />
+  <meta property="og:description" content="Validated 145-ODE IWA BSM1 benchmark, sparse-lab PINN soft-sensing, unlabeled storm ODE adaptation, DO drift self-calibration, and Tapered De-Ox Conformal-ABAC with full limitations and raw JSON data." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/research/note01/fig3_conformal_aeration_control.png?v=1" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png" />
+  <link rel="manifest" href="../../manifest.webmanifest" />
+  <meta name="theme-color" content="#f6f8fb" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="../../assets/theme.js?v=28"></script>
+  <script>
+    if (location.search.indexOf("embed=1") !== -1) {
+      document.documentElement.classList.add("wt-embed");
+    }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Physics-Informed Soft-Sensing, Self-Calibrating Drift Detection, and Conformal Risk-Controlled Aeration in Activated Sludge Systems",
+    "author": { "@type": "Person", "name": "Nguyen Ngoc Huy" },
+    "publisher": { "@type": "Organization", "name": "WaterTech Explained Open Research" },
+    "datePublished": "2027-01-01",
+    "inLanguage": ["en", "vi"],
+    "url": "https://watertechexplained.tech/research.html",
+    "description": "Reproducible computational study on the 145-ODE IWA BSM1 benchmark and UCI full-scale urban WWTP dataset evaluating PINN-ASM1 soft-sensing, Minimal-SCADA ablations, DO biofouling self-calibration, and Tapered De-Ox Conformal-ABAC."
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f7f9fc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --ink: #0f172a;
+      --muted: #475569;
+      --dim: #64748b;
+      --border: #e2e8f0;
+      --border-hi: #cbd5e1;
+      --accent: #0369a1;
+      --accent-soft: #e0f2fe;
+      --emerald: #047857;
+      --emerald-soft: #ecfdf5;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --danger: #b91c1c;
+      --text-h2: 1.38rem;
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+    }
+    html[data-wt-mode="dark"] {
+      --bg: #070e18;
+      --surface: #0c1928;
+      --surface-2: #112236;
+      --ink: #e8f1fb;
+      --muted: #a9c1da;
+      --dim: #7f9ab8;
+      --border: #1b344f;
+      --border-hi: #2a4c70;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --emerald: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.12);
+      --amber: #fbbf24;
+      --amber-soft: rgba(245, 158, 11, 0.12);
+      --danger: #f87171;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+      font-size: var(--text-body);
+      line-height: 1.68;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+    html[lang="vi"] body {
+      font-family: "Be Vietnam Pro", "Inter", system-ui, -apple-system, sans-serif;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Shell fallback header before site_shell.js mounts */
+    .topbar { border-bottom: 1px solid var(--border); background: var(--surface); }
+    html.wt-embed .topbar { display: none !important; }
+    html.wt-embed .paper-shell { padding-top: 14px; }
+    .topbar-inner { max-width: 1200px; margin: 0 auto; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .lang-seg { display: inline-flex; gap: 4px; align-items: center; }
+    .lang-btn {
+      border: 1px solid var(--border-hi); background: var(--surface); color: var(--muted);
+      padding: 4px 8px; border-radius: 6px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+      transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms ease, border-color 160ms ease;
+    }
+    .lang-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+
+    /* Main Academic Two-Column Layout */
+    .paper-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr);
+      gap: 44px;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .paper-shell { grid-template-columns: 1fr; gap: 20px; padding: 20px 16px 48px; }
+    }
+
+    /* Sticky Left Table of Contents */
+    .toc-rail {
+      position: sticky;
+      top: 78px;
+      font-size: var(--text-sm);
+      border-right: 1px solid var(--border);
+      padding-right: 18px;
+    }
+    .toc-heading {
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 10px;
+      font-size: var(--text-sm);
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+    }
+    .toc-list a {
+      display: block;
+      color: var(--muted);
+      padding: 3px 0;
+      line-height: 1.4;
+      transition: color 160ms ease;
+    }
+    .toc-list a:hover { color: var(--accent); text-decoration: none; }
+    .toc-series {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .series-item {
+      margin: 8px 0;
+      line-height: 1.42;
+      color: var(--muted);
+    }
+    .series-item strong { color: var(--ink); display: block; font-weight: 600; }
+    .series-item.current strong { color: var(--accent); }
+    .toc-details > summary {
+      display: none;
+      list-style: none;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--ink);
+      font-size: var(--text-sm);
+    }
+    .toc-details > summary::-webkit-details-marker { display: none; }
+    .toc-details > summary::after {
+      content: "▾";
+      float: right;
+      color: var(--muted);
+      transition: transform 160ms ease;
+    }
+    .toc-details[open] > summary::after { transform: rotate(180deg); }
+    @media (max-width: 980px) {
+      .toc-rail { position: static; border-right: none; border-bottom: 1px solid var(--border); padding: 0 0 12px; }
+      .toc-details {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 10px 14px;
+      }
+      .toc-details > summary { display: block; }
+      .toc-details[open] > summary { margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+      .toc-details > .toc-heading { display: none; }
+    }
+
+    /* Paper Main Column */
+    .paper-article { min-width: 0; }
+    .paper-masthead {
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .paper-meta-line {
+      color: var(--dim);
+      font-size: var(--text-sm);
+      margin: 0 0 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+    }
+    h1.paper-title {
+      margin: 0 0 14px;
+      font-size: clamp(1.75rem, 3.1vw, 2.4rem);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+      color: var(--ink);
+      max-width: 34ch;
+    }
+    .paper-authors {
+      margin: 0 0 16px;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+    .paper-authors strong { color: var(--ink); font-weight: 600; }
+    .lang-bar-inline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+    }
+    .seg-control {
+      display: inline-flex;
+      border: 1px solid var(--border-hi);
+      border-radius: 8px;
+      background: var(--surface-2);
+      padding: 2px;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+    .seg-control button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms ease;
+    }
+    .seg-control button[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+    .lang-fallback-note {
+      font-size: var(--text-sm);
+      color: var(--dim);
+      margin: 10px 0 0;
+    }
+
+    /* Prose & Sections */
+    .paper-section {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .paper-section:last-of-type { border-bottom: none; }
+    .paper-section h2 {
+      margin: 0 0 14px;
+      font-size: var(--text-h2);
+      line-height: 1.28;
+      letter-spacing: -0.015em;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .paper-section h3 {
+      margin: 22px 0 8px;
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .paper-section p,
+    .paper-section li {
+      font-size: var(--text-body);
+      color: var(--ink);
+      max-width: 68ch;
+      margin: 0 0 12px;
+    }
+    .paper-section ul,
+    .paper-section ol {
+      margin: 0 0 16px;
+      padding-left: 22px;
+      max-width: 68ch;
+    }
+    .paper-section li { margin-bottom: 8px; }
+    .muted-note { color: var(--muted); font-size: var(--text-sm); }
+
+    /* Abstract & Callout Panels (Flat editorial tint, no nested cards) */
+    .abstract-box {
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      padding: 18px 20px;
+      margin: 18px 0 0;
+    }
+    .abstract-box p:last-child { margin-bottom: 0; }
+    .charter-box {
+      background: var(--emerald-soft);
+      border-left: 3px solid var(--emerald);
+      padding: 14px 18px;
+      margin: 16px 0 0;
+      font-size: var(--text-sm);
+      color: var(--ink);
+      max-width: 68ch;
+    }
+    .limitation-box {
+      background: var(--amber-soft);
+      border-left: 3px solid var(--amber);
+      padding: 16px 18px;
+      margin: 14px 0 18px;
+      max-width: 68ch;
+    }
+    .limitation-box p:last-child, .limitation-box ul:last-child { margin-bottom: 0; }
+
+    /* Equation Display Block */
+    .eq-block {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 16px 0;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+
+    /* Key Summary Numbers Row (Clean horizontal hairline grid) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin: 22px 0 6px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    @media (max-width: 740px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .kpi-item strong {
+      display: block;
+      font-size: 1.35rem;
+      line-height: 1.2;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .kpi-item span {
+      display: block;
+      font-size: var(--text-sm);
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Modern Web Guidance Responsive Table with Container Queries & Sticky Headers */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      margin: 16px 0 20px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      container-type: inline-size;
+    }
+    .table-wrapper:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    table.sci-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: var(--text-sm);
+      text-align: left;
+    }
+    table.sci-table caption {
+      text-align: left;
+      padding: 12px 14px 10px;
+      font-weight: 600;
+      color: var(--ink);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    table.sci-table thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+    }
+    table.sci-table thead th {
+      background: var(--surface-2);
+      color: var(--ink);
+      font-weight: 600;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border-hi);
+      white-space: nowrap;
+    }
+    table.sci-table tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    table.sci-table tbody td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    table.sci-table tbody tr:last-child th,
+    table.sci-table tbody tr:last-child td { border-bottom: none; }
+    table.sci-table tr.row-highlight th,
+    table.sci-table tr.row-highlight td {
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+    .cell-good { color: var(--emerald); font-weight: 700; }
+    .cell-warn { color: var(--amber); font-weight: 600; }
+    .cell-bad { color: var(--danger); font-weight: 600; }
+
+    @container (width < 580px) {
+      table.sci-table, table.sci-table thead, table.sci-table tbody,
+      table.sci-table tr, table.sci-table th, table.sci-table td {
+        display: block;
+      }
+      table.sci-table thead { display: none; }
+      table.sci-table tbody tr {
+        border-bottom: 1px solid var(--border-hi);
+        padding: 8px 12px;
+      }
+      table.sci-table tbody th {
+        position: static;
+        padding: 4px 0 6px;
+        border-bottom: 1px dashed var(--border);
+        white-space: normal;
+      }
+      table.sci-table tbody td {
+        padding: 4px 0;
+        border-bottom: none;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        white-space: normal;
+      }
+      table.sci-table tbody td::before {
+        content: attr(data-label);
+        color: var(--muted);
+        font-weight: 500;
+      }
+    }
+
+    /* Interactive Figures & Lightbox */
+    figure.sci-figure {
+      margin: 22px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .fig-trigger {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: zoom-in;
+      text-align: left;
+    }
+    figure.sci-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      background: #ffffff;
+    }
+    figure.sci-figure figcaption {
+      margin-top: 10px;
+      font-size: var(--text-sm);
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    figure.sci-figure figcaption strong { color: var(--ink); }
+
+    /* Interactive Pareto Workbench */
+    .workbench {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin: 20px 0;
+    }
+    .workbench-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: min(320px, 100%);
+      flex: 1;
+    }
+    .slider-group label {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .slider-group input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .pareto-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: center;
+    }
+    @media (max-width: 760px) {
+      .pareto-grid { grid-template-columns: 1fr; }
+    }
+    .pareto-svg-wrap {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+    }
+    .pareto-readout {
+      display: grid;
+      gap: 10px;
+      font-size: var(--text-sm);
+    }
+    .readout-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .readout-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .readout-row span { color: var(--muted); }
+    .readout-row strong { color: var(--ink); font-size: 0.96rem; }
+
+    /* Native Light-Dismiss Figure Dialog */
+    dialog.fig-dialog {
+      width: min(1160px, 95vw);
+      max-height: 92vh;
+      padding: 16px;
+      border: 1px solid var(--border-hi);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+    }
+    dialog.fig-dialog::backdrop {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(3px);
+    }
+    .dialog-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .dialog-head h2 {
+      margin: 0;
+      font-size: var(--text-body);
+      font-weight: 700;
+    }
+    .dialog-close {
+      border: 1px solid var(--border-hi);
+      background: var(--surface-2);
+      color: var(--ink);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    dialog.fig-dialog img {
+      display: block;
+      width: 100%;
+      max-height: 76vh;
+      object-fit: contain;
+      background: #ffffff;
+      border-radius: 6px;
+    }
+    dialog.fig-dialog p {
+      margin: 10px 0 0;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+    dialog.fig-dialog pre.json-preview {
+      margin: 0;
+      padding: 12px 14px;
+      max-height: 74vh;
+      overflow: auto;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: var(--ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Raw Data Links & References */
+    .artifact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      margin: 12px 0 18px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+    }
+    .ref-list {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      padding-left: 20px;
+    }
+    .ref-list li {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      margin-bottom: 8px;
+      max-width: 78ch;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="../../index.html" style="font-weight:700;color:var(--ink);">WaterTech Explained</a>
+      <div class="lang-seg" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-set-lang="vi">VI</button>
+        <button type="button" class="lang-btn" data-set-lang="es">ES</button>
+        <button type="button" class="lang-btn" data-set-lang="ja">JA</button>
+        <button type="button" class="lang-btn" data-set-lang="zh">ZH</button>
+        <button type="button" class="lang-btn" data-set-lang="ar">AR</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="paper-shell">
+    <aside class="toc-rail" aria-label="Paper navigation">
+      <details class="toc-details" id="toc-details" open>
+        <summary data-i18n="tocMobileToggle">Contents &amp; Open Research Series</summary>
+        <div class="toc-heading" data-i18n="tocTitle">Contents</div>
+        <ul class="toc-list">
+          <li><a href="#abstract" data-i18n="tocAbstract">Abstract and Charter</a></li>
+          <li><a href="#sec-benchmark" data-i18n="tocBench">1. BSM1 Digital Twin Validation</a></li>
+          <li><a href="#sec-method" data-i18n="tocMethod">2. PINN-ASM1 and Drift Calibration</a></li>
+          <li><a href="#sec-exp1" data-i18n="tocExp1">3. Soft-Sensing Stress Tests</a></li>
+          <li><a href="#sec-exp2" data-i18n="tocExp2">4. Conformal Aeration Control</a></li>
+          <li><a href="#sec-limitations" data-i18n="tocLim">5. Limitations and Negative Results</a></li>
+          <li><a href="#sec-repro" data-i18n="tocRepro">6. Raw Data and References</a></li>
+        </ul>
+
+        <div class="toc-series">
+          <div class="toc-heading" data-i18n="seriesTitle">Open Research Series</div>
+          <div class="series-item current">
+            <strong data-i18n="note1Title">Note #01 (Jan 2027)</strong>
+            <span data-i18n="note1Sub">PINN-ASM1 soft-sensing, DO drift detection, and Tapered Conformal-ABAC</span>
+          </div>
+          <div class="series-item">
+            <strong data-i18n="note2Title">Note #02 (Planned)</strong>
+            <span data-i18n="note2Sub">Inverse kinetic identification under tropical industrial toxic shocks and N₂O trade-offs</span>
+          </div>
+          <div class="series-item">
+            <strong data-i18n="note3Title">Note #03 (Planned)</strong>
+            <span data-i18n="note3Sub">Small-sample river heavy metal soft-sensing (USGS WQP and Saigon River)</span>
+          </div>
+        </div>
+      </details>
+    </aside>
+
+    <main class="paper-article">
+      <header class="paper-masthead" id="abstract">
+        <div class="paper-meta-line">
+          <span data-i18n="metaSeries">WaterTech Open Research · Technical Note #01</span>
+          <span data-i18n="metaDate">Published January 1, 2027</span>
+          <span data-i18n="metaDomain">Wastewater Process Engineering and Scientific ML</span>
+        </div>
+        <h1 class="paper-title" data-i18n="paperTitle">Physics-Informed Soft-Sensing, Biofouling Drift Calibration, and Conformal Aeration Control in Activated Sludge Systems</h1>
+        <p class="paper-authors" data-i18n="paperAuthors"><strong>Nguyen Ngoc Huy</strong> · WaterTech Explained Applied Research (Independent computational study on IWA BSM1 and UCI urban WWTP benchmarks)</p>
+
+        <div class="lang-bar-inline">
+          <div class="seg-control" role="group" aria-label="Article reading language">
+            <button type="button" id="art-lang-en" aria-pressed="true">English Monograph</button>
+            <button type="button" id="art-lang-vi" aria-pressed="false">Bản Tiếng Việt</button>
+          </div>
+          <a href="note01/exp1_results.json" target="_blank" rel="noopener" style="font-size:var(--text-sm);font-weight:600;" data-i18n="auditJsonLink">Inspect raw experiment JSON →</a>
+        </div>
+        <p class="lang-fallback-note" id="lang-fallback-note" hidden></p>
+
+        <div class="abstract-box">
+          <p data-i18n="abstractP1">Full-scale activated sludge wastewater treatment plants (WWTPs) routinely log continuous hydraulic flow, optical dissolved oxygen (DO), mixed-liquor suspended solids (MLSS), and blower aeration commands, yet rely on sparse manual laboratory sampling (1 to 4 samples per day) for regulated effluent ammonia (S<sub>NH</sub>) and nitrate (S<sub>NO</sub>). Purely data-driven neural networks fail under sparse supervision, hydraulic storm surges, and optical DO biofouling, while conventional fixed-DO industrial control (PI at 2.0 mg/L) wastes aeration power during low-load troughs and permits frequent compliance breaches during diurnal and wet-weather peaks.</p>
+          <p data-i18n="abstractP2">We construct a Numba-accelerated 145-ODE coupled IWA Benchmark Simulation Model No. 1 (BSM1) verified to 7.15 × 10<sup>-9</sup> maximum relative error against the reference MATLAB steady-state solution, and evaluate a multi-reactor Physics-Informed Neural Network (PINN-ASM1) enforcing all 8 Activated Sludge Model No. 1 stoichiometric and kinetic differential equations across unlabeled 15-minute SCADA timestamps. We report both strong gains and explicit failure regimes across sparse laboratory cadences, zero-shot versus unlabeled-ODE storm extrapolation, sensor biofouling self-calibration, minimal-SCADA ablations without influent quality sensors, a 527-day full-scale urban plant dataset (UCI Spain), and closed-loop Conformal Risk-Controlled Tapered Aeration.</p>
+        </div>
+
+        <div class="charter-box" data-i18n="charterText">
+          <strong>Scientific Integrity Charter:</strong> Every metric, figure, and JSON record on this page comes directly from deterministic Python/PyTorch/Numba experiments on open public datasets (IWA-MIA BSM1 and UCI Machine Learning Repository). No synthetic results are fabricated, negative findings and regimes where classical linear regression (Ridge) outperforms deep learning are reported verbatim in Section 3 and Section 5, and AI coding/simulation tools are disclosed transparently.
+        </div>
+
+        <div class="kpi-grid" aria-label="Primary experimental outcomes">
+          <div class="kpi-item">
+            <strong>7.15 × 10<sup>-9</sup></strong>
+            <span data-i18n="kpi1">Max steady-state relative error of our 145-ODE BSM1 solver vs. MATLAB reference</span>
+          </div>
+          <div class="kpi-item">
+            <strong>-51.1% RMSE</strong>
+            <span data-i18n="kpi2">PINN-ASM1 vs. identical Black-Box MLP at 1 lab sample/day (33.7× lower ODE violation)</span>
+          </div>
+          <div class="kpi-item">
+            <strong>0.08 mg/L</strong>
+            <span data-i18n="kpi3">Autonomous DO biofouling drift estimation error (+0.72 vs. +0.80 mg/L) with zero lab labels</span>
+          </div>
+          <div class="kpi-item">
+            <strong>-50% violations</strong>
+            <span data-i18n="kpi4">Closed-loop Tapered PINN-ABAC cuts S<sub>NH</sub> violations vs. PI-DO2.0 while saving up to 144 kWh/d</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- SECTION 1 -->
+      <section class="paper-section" id="sec-benchmark">
+        <h2 data-i18n="s1Title">1. Coupled 145-ODE IWA BSM1 Digital Twin and Validation</h2>
+        <p data-i18n="s1P1">To avoid toy single-tank approximations, all controlled dynamic and closed-loop experiments use the complete IWA Benchmark Simulation Model No. 1 (Alex et al., 2008; Copp, 2002): a 5-reactor Modified Ludzack-Ettinger (MLE) biological train at 15 °C (Anoxic Reactors 1 and 2 at 1,000 m³ each; Aerobic Reactors 3, 4, and 5 at 1,333 m³ each; total biological volume 5,999 m³) coupled to a 10-layer non-reactive Takács double-exponential secondary clarifier (surface area 1,500 m², depth 4.0 m, feed at layer 5).</p>
+        <p data-i18n="s1P2">Internal nitrate recirculation (Q<sub>a</sub> = 55,338 m³/d), return activated sludge (Q<sub>r</sub> = 18,446 m³/d), and waste sludge flow (Q<sub>w</sub> = 385 m³/d) couple all 145 state variables simultaneously (65 reactor states and 80 settler layer states). Steady-state convergence is verified with sparse-Jacobian stiff BDF integration over 200 days; dynamic 14-day evaluations across the three official IWA influent files (Inf_dry_2006.txt, Inf_rain_2006.txt, and Inf_strm_2006.txt at 15-minute intervals) execute in 0.63 to 0.72 seconds per scenario using a 45-substep Numba-JIT fourth-order Runge-Kutta integrator (dt = 20 s, stability product |λ dt| &lt; 0.08).</p>
+
+        <div tabindex="0" role="region" aria-labelledby="cap-t1" class="table-wrapper">
+          <table class="sci-table">
+            <caption id="cap-t1" data-i18n="t1Cap">Table 1. Steady-state effluent verification against published IWA/MATLAB BSM1 reference values (Q<sub>in</sub> = 18,446 m³/d, 15 °C)</caption>
+            <thead>
+              <tr>
+                <th data-i18n="t1c1">Effluent component</th>
+                <th data-i18n="t1c2">Our Python/Numba solver</th>
+                <th data-i18n="t1c3">IWA/MATLAB reference</th>
+                <th data-i18n="t1c4">Relative error</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>S<sub>I</sub> (g COD/m³)</th>
+                <td data-label="Solver">30.00000</td>
+                <td data-label="MATLAB">30.00000</td>
+                <td data-label="Rel. Error">2.37 × 10<sup>-16</sup></td>
+              </tr>
+              <tr>
+                <th>S<sub>S</sub> (g COD/m³)</th>
+                <td data-label="Solver">0.88949</td>
+                <td data-label="MATLAB">0.88949</td>
+                <td data-label="Rel. Error">1.47 × 10<sup>-10</sup></td>
+              </tr>
+              <tr>
+                <th>S<sub>O</sub> (g O<sub>2</sub>/m³)</th>
+                <td data-label="Solver">0.49094</td>
+                <td data-label="MATLAB">0.49094</td>
+                <td data-label="Rel. Error">1.39 × 10<sup>-9</sup></td>
+              </tr>
+              <tr>
+                <th>S<sub>NO</sub> (g N/m³)</th>
+                <td data-label="Solver">10.41522</td>
+                <td data-label="MATLAB">10.41522</td>
+                <td data-label="Rel. Error">3.62 × 10<sup>-10</sup></td>
+              </tr>
+              <tr>
+                <th>S<sub>NH</sub> (g N/m³)</th>
+                <td data-label="Solver">1.73333</td>
+                <td data-label="MATLAB">1.73333</td>
+                <td data-label="Rel. Error">1.69 × 10<sup>-9</sup></td>
+              </tr>
+              <tr>
+                <th>S<sub>ALK</sub> (mol HCO<sub>3</sub><sup>-</sup>/m³)</th>
+                <td data-label="Solver">4.12558</td>
+                <td data-label="MATLAB">4.12558</td>
+                <td data-label="Rel. Error">1.16 × 10<sup>-10</sup></td>
+              </tr>
+              <tr class="row-highlight">
+                <th>TSS<sub>eff</sub> (g TSS/m³)</th>
+                <td data-label="Solver">12.496950</td>
+                <td data-label="MATLAB">12.496950</td>
+                <td data-label="Rel. Error" class="cell-good">6.91 × 10<sup>-9</sup></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 2 -->
+      <section class="paper-section" id="sec-method">
+        <h2 data-i18n="s2Title">2. Differentiable ASM1 Physics Layer, Drift Self-Calibration, and Conformal Bounds</h2>
+        <p data-i18n="s2P1">Both the purely data-driven baseline (BB-MLP) and the proposed PINN-ASM1 share an identical compact 2-block residual MLP backbone (64 hidden units, LayerNorm, SiLU activations, Softplus strictly non-negative concentration head) mapping continuous 15-minute SCADA telemetry to the 6 active soluble states [S<sub>S</sub>, S<sub>O</sub>, S<sub>NO</sub>, S<sub>NH</sub>, S<sub>ND</sub>, S<sub>ALK</sub>] across all 5 coupled reactors (30 outputs total). Because the neural architecture is identical, every performance difference isolates the exact effect of the physics loss.</p>
+
+        <div class="eq-block">
+          R<sub>k</sub>(t) = dĈ<sub>k</sub>/dt − (Q<sub>tot</sub>(t) / V<sub>k</sub>) · (Ĉ<sub>k−1</sub>(t) − Ĉ<sub>k</sub>(t)) − r<sub>ASM1</sub>(Ĉ<sub>k</sub>(t), X̂<sub>k</sub>) − e<sub>SO</sub> · K<sub>L</sub>a<sub>k</sub>(t) · (S<sub>O,sat</sub> − Ŝ<sub>O,k</sub>(t))<br />
+          L<sub>PINN</sub> = L<sub>lab</sub>(sparse labeled times) + w<sub>DO</sub> · L<sub>DO</sub>(all 15-min SCADA) + λ<sub>phys</sub> · ‖ R<sub>1..5</sub>(t) / s<sub>rate</sub> ‖<sub>2</sub><sup>2</sup>
+        </div>
+
+        <p data-i18n="s2P2">Crucially, the ODE collocation residual R<sub>k</sub>(t) is evaluated at every unlabeled 15-minute SCADA timestamp using central temporal finite differences and exact differentiable PyTorch ASM1 Monod stoichiometry (nitrification consuming 4.33 g O<sub>2</sub> and 7.14 g CaCO<sub>3</sub> alkalinity per g NH<sub>4</sub>-N oxidized; denitrification consuming 2.86 g COD per g NO<sub>3</sub>-N reduced). Unmeasured particulate biomass fractions (X<sub>BH</sub>, X<sub>BA</sub>, X<sub>S</sub>, X<sub>ND</sub>) are scaled dynamically from the online Reactor 5 MLSS probe without test-set leakage.</p>
+
+        <h3 data-i18n="s2H3a">Physics-Consistency DO Biofouling Self-Calibration</h3>
+        <p data-i18n="s2P3">When an optical DO probe in Reactor 5 suffers unknown biofouling bias δ<sub>DO</sub> (so S<sub>O,5</sub><sup>meas</sup> = S<sub>O,5</sub><sup>true</sup> + δ<sub>DO</sub>), we freeze the trained PINN weights at test time and optimize a single scalar offset δ̂ subtracted from the Reactor 5 DO channel to minimize the coupled Reactor 5 oxygen-transfer and nitrification ODE residual. Because blower K<sub>L</sub>a<sub>5</sub>(t) and nitrification oxygen demand constrain the true dissolved oxygen level physically, the residual uniquely identifies δ̂ without any laboratory grab sample.</p>
+
+        <h3 data-i18n="s2H3b">Asymmetric Split Conformal Risk Bounds</h3>
+        <p data-i18n="s2P4">Point predictions are insufficient for regulatory effluent compliance (S<sub>NH,e</sub> ≤ 4.0 mg/L). Holding out dry-weather calibration Days 11 to 14, we compute the distribution-free one-sided upper conformal quantile q<sup>+</sup><sub>1−α</sub> of (S<sub>NH,true</sub> − Ŝ<sub>NH</sub>) and feed the risk-adjusted upper bound Ŝ<sub>NH</sub><sup>risk</sup>(t) = Ŝ<sub>NH</sub>(t) + q<sup>+</sup><sub>1−α</sub> · (1 + γ · surge(Q)) into the closed-loop aeration controller.</p>
+      </section>
+
+      <!-- SECTION 3 -->
+      <section class="paper-section" id="sec-exp1">
+        <h2 data-i18n="s3Title">3. Experiment 1: Soft-Sensing Under Four Stress Tests and Minimal-SCADA Ablation</h2>
+        <p data-i18n="s3P1">All splits are strictly chronological (no future leakage). Select any of the five verified evaluation regimes below to inspect the exact numerical results loaded from the experimental audit log:</p>
+
+        <div class="seg-control" id="exp1-regime-tabs" role="group" aria-label="Select experimental stress test regime" style="margin:12px 0 4px;">
+          <button type="button" data-regime="sparse" aria-pressed="true" data-i18n="tabSparse">Sparse Lab (Full SCADA)</button>
+          <button type="button" data-regime="minimal" aria-pressed="false" data-i18n="tabMinimal">Minimal SCADA (No Influent COD/NH₄)</button>
+          <button type="button" data-regime="storm" aria-pressed="false" data-i18n="tabStorm">Rain &amp; Storm Extrapolation</button>
+          <button type="button" data-regime="drift" aria-pressed="false" data-i18n="tabDrift">DO Biofouling Drift</button>
+          <button type="button" data-regime="uci" aria-pressed="false" data-i18n="tabUci">Real Plant (UCI Spain)</button>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="cap-exp1-dyn" class="table-wrapper">
+          <table class="sci-table" id="exp1-dyn-table">
+            <caption id="cap-exp1-dyn">Loading verified experimental table...</caption>
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="muted-note" id="exp1-regime-takeaway"></p>
+
+        <figure class="sci-figure">
+          <button type="button" class="fig-trigger" data-fig-src="note01/fig1_sparse_sampling_and_physics.png?v=1" data-fig-title="Figure 1 — Sparse Lab Supervision and ASM1 Physical Consistency">
+            <img src="note01/fig1_sparse_sampling_and_physics.png?v=1" alt="Four-panel scientific chart comparing Ridge, HistGBR, Black-Box MLP, and PINN-ASM1 across 1 to 96 lab samples per day and showing continuous 15-minute ammonia and nitrate reconstructions from 1 sample per day." loading="lazy" />
+          </button>
+          <figcaption data-i18n="fig1Cap"><strong>Figure 1.</strong> Sparse laboratory supervision on IWA BSM1 dry weather (chronological train Days 0 to 9, test Days 9 to 14). At 1 sample/day (n = 9), PINN-ASM1 reduces effluent S<sub>NH,5</sub> RMSE by 51.1% versus the identical Black-Box MLP (0.947 vs. 1.936 mg/L) and cuts ODE mass-balance violation by 33.7× (click figure to inspect at 300 DPI).</figcaption>
+        </figure>
+
+        <figure class="sci-figure">
+          <button type="button" class="fig-trigger" data-fig-src="note01/fig2_storm_extrapolation_and_drift.png?v=1" data-fig-title="Figure 2 — Storm Extrapolation, DO Drift Self-Calibration, and Real UCI Plant Validation">
+            <img src="note01/fig2_storm_extrapolation_and_drift.png?v=1" alt="Four-panel chart showing storm surge extrapolation with unlabeled ODE adaptation, rain and storm RMSE bars, DO probe +0.8 mg/L biofouling self-calibration, and real full-scale UCI Spain WWTP validation." loading="lazy" />
+          </button>
+          <figcaption data-i18n="fig2Cap"><strong>Figure 2.</strong> (a, b) Zero-shot dry-trained PINN fails on unseen 3× storm surges (3.97 mg/L), whereas unsupervised adaptation on unlabeled storm SCADA ODEs cuts surge error by 70.7% in storm (1.02 mg/L) and 74.8% in rain (0.925 mg/L) with zero storm lab samples. (c) Physics-consistency optimization autonomously estimates a +0.80 mg/L DO bias at +0.72 mg/L. (d) Chronological real-plant verification on 527-day UCI Spain data (click figure to enlarge).</figcaption>
+        </figure>
+      </section>
+
+      <!-- SECTION 4 -->
+      <section class="paper-section" id="sec-exp2">
+        <h2 data-i18n="s4Title">4. Experiment 2: Closed-Loop Conformal-Tapered Aeration Control and Pareto Explorer</h2>
+        <p data-i18n="s4P1">We close the control loop inside the 145-ODE BSM1 Digital Twin using ONLY the dry-trained PINN-ASM1 soft-sensor (no online ammonia analyzer) across all three official weather regimes (evaluation window Days 7 to 14). During initial closed-loop tests, uniform high aeration across Aerobic Reactors 3, 4, and 5 lowered ammonia violations to 13.1% (dry) and 18.0% (storm), but elevated Reactor 5 dissolved oxygen above 3.0 mg/L. Because the large internal nitrate recycle (Q<sub>a</sub> = 3Q) draws directly from Reactor 5 into Anoxic Reactor 1, dissolved oxygen carry-back inhibited denitrification and drove Total Nitrogen violations up to 19.9% (dry) and 16.8% (storm).</p>
+        <p data-i18n="s4P2">Introducing a physics-aware Tapered De-Oxygenation architecture (concentrating dynamic Conformal nitrification boosts in Reactors 3 and 4 while capping Reactor 5 DO ≤ 1.45 mg/L as a de-oxygenation buffer ahead of Q<sub>a</sub>) resolves this trade-off: the resulting Pareto frontier strictly dominates industrial fixed-DO PI control (PI-DO2.0) across dry, rain, and storm weather.</p>
+
+        <div class="workbench" aria-label="Interactive Closed-Loop BSM1 Pareto Explorer">
+          <div class="workbench-controls">
+            <div class="seg-control" id="pareto-weather-tabs" role="group" aria-label="Select weather scenario">
+              <button type="button" data-weather="dry" aria-pressed="true" data-i18n="wDry">Dry Weather</button>
+              <button type="button" data-weather="rain" aria-pressed="false" data-i18n="wRain">Rain Event</button>
+              <button type="button" data-weather="storm" aria-pressed="false" data-i18n="wStorm">Storm Event</button>
+            </div>
+            <div class="slider-group" id="pareto-slider-wrap">
+              <label for="pareto-slider">
+                <span data-i18n="sliderLabel">Operating point on Tapered Pareto Frontier</span>
+                <span id="pareto-point-name" style="color:var(--accent);">Conformal α=0.05</span>
+              </label>
+              <input id="pareto-slider" type="range" min="0" max="6" step="1" value="5" />
+            </div>
+          </div>
+
+          <div class="pareto-grid">
+            <div class="pareto-svg-wrap">
+              <svg id="pareto-svg" viewBox="0 0 480 280" style="width:100%;height:auto;display:block;" role="img" aria-label="Interactive Energy vs Ammonia Violation Pareto Frontier"></svg>
+            </div>
+            <div class="pareto-readout" id="pareto-readout"></div>
+          </div>
+        </div>
+
+        <figure class="sci-figure">
+          <button type="button" class="fig-trigger" data-fig-src="note01/fig3_conformal_aeration_control.png?v=1" data-fig-title="Figure 3 — Closed-Loop Conformal-Tapered Aeration Control and Pareto Frontier">
+            <img src="note01/fig3_conformal_aeration_control.png?v=1" alt="Four-panel closed-loop BSM1 control chart showing storm effluent ammonia compliance, dynamic blower power modulation, the Energy vs Ammonia Violation Pareto frontier dominating PI-DO2.0, and multi-weather compliance bars." loading="lazy" />
+          </button>
+          <figcaption data-i18n="fig3Cap"><strong>Figure 3.</strong> Closed-loop 145-ODE BSM1 evaluation (Days 7 to 14). (a, b) Under storm surges, Conformal-Tapered-ABAC throttles blowers during low-load troughs and boosts proactively ahead of surge peaks. (c) The Tapered De-Ox frontier lies strictly below and left of industrial PI-DO2.0 in both dry and storm regimes. (d) Effluent ammonia violation rates across all three IWA weather files (click to enlarge).</figcaption>
+        </figure>
+      </section>
+
+      <!-- SECTION 5 -->
+      <section class="paper-section" id="sec-limitations">
+        <h2 data-i18n="s5Title">5. Honest Limitations, Negative Results, and Open Engineering Problems</h2>
+        <p data-i18n="s5Intro">Scientific usefulness requires stating exactly where a proposed method breaks down or loses to simpler tools. Five explicit boundaries emerged from our experiments:</p>
+        <div class="limitation-box">
+          <ul>
+            <li data-i18n="lim1"><strong>Zero-shot PINN does not automatically extrapolate to unseen storms:</strong> Training PINN-ASM1 strictly on dry-weather collocation produced 3.97 mg/L storm-surge RMSE and 4.60 mg/L rain-surge RMSE (worse than HistGBR at 2.62 to 2.71 mg/L). Unsupervised adaptation on the live unlabeled storm SCADA ODEs was essential to achieve the 0.93 to 1.02 mg/L surge accuracy.</li>
+            <li data-i18n="lim2"><strong>Influent boundary misspecification under Minimal SCADA (1 to 2 lab samples/day):</strong> When influent COD and NH₄ sensors are completely removed and the ODE assumes a flat constant dry influent boundary, regularized Ridge regression (0.918 to 1.243 mg/L) slightly outperforms flat-boundary PINN-ASM1 (1.085 to 1.426 mg/L), though PINN still cuts error 20% to 39% versus Black-Box MLP. PINN regains first place decisively (0.638 mg/L vs. HistGBR 0.787 and Ridge 1.226) once 4-per-day sampling captures the diurnal phases.</li>
+            <li data-i18n="lim3"><strong>Dense online monitoring slightly favors pure data-driven models in-distribution:</strong> At 96 lab samples/day (n = 864), HistGBR (0.375 mg/L) and BB-MLP (0.383 mg/L) slightly outperform PINN-ASM1 (0.453 mg/L) due to the fixed steady-fraction biomass approximation from MLSS, even though PINN keeps 7.7× lower mass-balance error.</li>
+            <li data-i18n="lim4"><strong>Coarse daily lab spreadsheets without actuator SCADA favor classical regression:</strong> On the 527-day UCI Spain urban WWTP dataset (daily composite samples without continuous DO/K<sub>L</sub>a trajectories), Ridge regression achieved the best chronological test RMSE (COD 35.1 mg/L, BOD5 12.9 mg/L), confirming that physics-informed neural nets earn their keep specifically where continuous physical forcing signals exist.</li>
+            <li data-i18n="lim5"><strong>Fixed BSM1 temperature (15 °C) and constant kinetics:</strong> Real tropical and industrial WWTPs (28 to 32 °C, heavy-metal or pH shock inhibition) violate fixed μ<sub>A</sub> assumptions, and low-DO zones can elevate nitrous oxide (N<sub>2</sub>O) emissions. Extending PINN-ASM1 to online inverse kinetic identification and N<sub>2</sub>O tracking is our direct target for Research Note #02.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SECTION 6 -->
+      <section class="paper-section" id="sec-repro">
+        <h2 data-i18n="s6Title">6. Raw Data Audit, Reproducibility, and References</h2>
+        <p data-i18n="s6P1">All summary numbers rendered in the tables and interactive Pareto workbench above are loaded directly from unmodified experiment artifacts exported by our simulation pipeline:</p>
+        <div class="artifact-links">
+          <a href="note01/exp1_results.json" target="_blank" rel="noopener">exp1_results.json (Stress Tests 1–4 + Minimal SCADA)</a>
+          <a href="note01/exp2_results.json" target="_blank" rel="noopener">exp2_results.json (Closed-Loop BSM1 + Pareto Sweep)</a>
+          <a href="../../simulations/custom_process_builder.html" data-i18n="tryBuilderLink">Try interactive Process Builder Simulator →</a>
+        </div>
+
+        <h3 data-i18n="refsHeading">Key Primary References</h3>
+        <ol class="ref-list">
+          <li>Henze, M., Grady, C. P. L., Gujer, W., Marais, G. v. R., &amp; Matsuo, T. (1987). <em>Activated Sludge Model No. 1</em>. IAWPRC Scientific and Technical Report No. 1, London.</li>
+          <li>Takács, I., Patry, G. G., &amp; Nolasco, D. (1991). A dynamic model of the clarification-thickening process. <em>Water Research</em>, 25(10), 1263–1271.</li>
+          <li>Copp, J. B. (Ed.). (2002). <em>The COST Simulation Benchmark: Description and Simulator Manual</em>. Office for Official Publications of the European Communities, Luxembourg.</li>
+          <li>Alex, J., Benedetti, L., Copp, J., Gernaey, K. V., Jeppsson, U., Nopens, I., Pons, M. N., Rieger, L., Rosen, C., Steyer, J. P., Vanrolleghem, P., &amp; Winkler, S. (2008). <em>Benchmark Simulation Model no. 1 (BSM1)</em>. IWA Task Group on Benchmarking of Control Strategies for WWTPs (IWA-MIA dynamic influent benchmarks: Inf_dry_2006, Inf_rain_2006, Inf_strm_2006).</li>
+          <li>Raissi, M., Perdikaris, P., &amp; Karniadakis, G. E. (2019). Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations. <em>Journal of Computational Physics</em>, 378, 686–707.</li>
+          <li>Angelopoulos, A. N., &amp; Bates, S. (2021). A gentle introduction to conformal prediction and distribution-free uncertainty quantification. <em>Foundations and Trends in Machine Learning</em>, 16(4), 494–591.</li>
+          <li>Poch, M., Bejar, J., &amp; Cortes, U. (1993). <em>Water Treatment Plant Dataset (527 daily operational records)</em>. UCI Machine Learning Repository, University of California, Irvine.</li>
+        </ol>
+      </section>
+    </main>
+  </div>
+
+  <!-- Native Modal Light-Dismiss Figure Dialog (Modern Web Guidance + Safari fallback) -->
+  <dialog class="fig-dialog" id="fig-dialog" closedby="any" aria-labelledby="fig-dialog-title">
+    <div class="dialog-head">
+      <h2 id="fig-dialog-title">Figure inspection</h2>
+      <form method="dialog">
+        <button type="submit" class="dialog-close" data-i18n="closeBtn">Close (Esc)</button>
+      </form>
+    </div>
+    <img id="fig-dialog-img" src="" alt="" />
+    <p id="fig-dialog-cap"></p>
+  </dialog>
+
+  <dialog class="fig-dialog" id="json-dialog" closedby="any" aria-labelledby="json-dialog-title">
+    <div class="dialog-head">
+      <h2 id="json-dialog-title">Raw audit JSON</h2>
+      <form method="dialog">
+        <button type="submit" class="dialog-close" data-i18n="closeBtn">Close (Esc)</button>
+      </form>
+    </div>
+    <pre class="json-preview" id="json-dialog-pre">Loading...</pre>
+  </dialog>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* Exact verified snapshot fallback (synced 1:1 with assets/research/note01/exp1_results.json & exp2_results.json) */
+      const DATA = {
+        exp1: {
+          sparse: [
+            { row: "1 sample/day (n=9)", rowVi: "1 mẫu/ngày (n=9)", ridge: "1.429", hgb: "1.811", bb: "1.936", pinn: "0.947", gain: "-51.1%", ode: "6.97 → 0.21 (33.7×)", hl: true },
+            { row: "2 samples/day (n=18)", rowVi: "2 mẫu/ngày (n=18)", ridge: "1.212", hgb: "1.446", bb: "1.517", pinn: "0.837", gain: "-44.8%", ode: "5.66 → 0.21 (26.7×)", hl: true },
+            { row: "4 samples/day (n=36)", rowVi: "4 mẫu/ngày (n=36)", ridge: "1.042", hgb: "0.858", bb: "0.763", pinn: "0.669", gain: "-12.3%", ode: "2.16 → 0.21 (10.3×)", hl: false },
+            { row: "96 samples/day (n=864)", rowVi: "96 mẫu/ngày (n=864)", ridge: "0.600", hgb: "0.375", bb: "0.383", pinn: "0.453", gain: "+18.3% (boundary)", gainVi: "+18.3% (vùng biên)", ode: "1.63 → 0.21 (7.7×)", hl: false }
+          ],
+          minimal: [
+            { row: "1/day (n=9, no inf.)", rowVi: "1 mẫu/ngày (n=9, 0 CB vào)", ridge: "1.243 ★", hgb: "1.725", bb: "1.788", pinn: "1.426", gain: "-20.2%", ode: "8.02 → 1.18 (6.8×)", hl: false },
+            { row: "2/day (n=18, no inf.)", rowVi: "2 mẫu/ngày (n=18, 0 CB vào)", ridge: "0.918 ★", hgb: "1.413", bb: "1.780", pinn: "1.085", gain: "-39.0%", ode: "6.55 → 1.15 (5.7×)", hl: false },
+            { row: "4/day (n=36, no inf.)", rowVi: "4 mẫu/ngày (n=36, 0 CB vào)", ridge: "1.226", hgb: "0.787", bb: "0.899", pinn: "0.638 ★", gain: "-29.0%", ode: "2.08 → 1.15 (1.8×)", hl: true }
+          ],
+          storm: [
+            { row: "RAIN — All Days 7–14", rowVi: "MƯA — Toàn bộ Ngày 7–14", ridge: "3.066", hgb: "2.254", bb: "2.617", zs: "3.011", adapt: "1.391 (-46.8%)", hl: false },
+            { row: "RAIN — Peak Surge (Q > 30k)", rowVi: "MƯA — Đỉnh lũ (Q > 30k)", ridge: "4.534", hgb: "2.712", bb: "3.674", zs: "4.598", adapt: "0.925 (-74.8%)", hl: true },
+            { row: "STORM — All Days 7–14", rowVi: "BÃO — Toàn bộ Ngày 7–14", ridge: "2.305", hgb: "2.280", bb: "2.363", zs: "2.066", adapt: "1.180 (-50.1%)", hl: false },
+            { row: "STORM — Peak Surge (Q > 30k)", rowVi: "BÃO — Đỉnh bão (Q > 30k)", ridge: "3.175", hgb: "2.617", bb: "3.479", zs: "3.972", adapt: "1.020 (-70.7%)", hl: true }
+          ],
+          drift: [
+            { row: "Biofouling +0.80 mg/L DO", rowVi: "Bám bẩn +0.80 mg/L DO", est: "+0.718 (err 0.082)", estVi: "+0.718 (lệch 0.082)", ridge: "3.959", hgb: "1.859", bb: "1.466", raw: "0.898", cal: "0.700 (-52.3%)", hl: true },
+            { row: "Biofouling -0.60 mg/L DO", rowVi: "Bám bẩn -0.60 mg/L DO", est: "-0.684 (err 0.084)", estVi: "-0.684 (lệch 0.084)", ridge: "3.666", hgb: "1.775", bb: "1.420", raw: "0.848", cal: "0.700 (-50.7%)", hl: true }
+          ],
+          uci: [
+            { row: "Ridge (Linear Regularized)", rowVi: "Ridge (Hồi quy tuyến tính)", cod: "35.08 ★", bod: "12.92 ★", ss: "11.97 ★", viol: "0.0%", cov: "N/A", hl: true },
+            { row: "HistGBR (Boosted Trees)", rowVi: "HistGBR (Cây tăng cường)", cod: "35.99", bod: "13.00", ss: "12.17", viol: "0.0%", cov: "N/A", hl: false },
+            { row: "BB-MLP (Unconstrained NN)", rowVi: "BB-MLP (Mạng nơ-ron hộp đen)", cod: "44.19", bod: "20.01", ss: "18.88", viol: "1.8%", cov: "N/A", hl: false },
+            { row: "PC-NN (Mass-Balance + Conformal)", rowVi: "PC-NN (Bảo toàn + Conformal)", cod: "38.92", bod: "14.60", ss: "14.63", viol: "0.0%", cov: "91.5% COD / 84.0% BOD", hl: false }
+          ]
+        },
+        exp2: {
+          dry: {
+            ol:   { label: "OL (IWA Ref)", AE: 3341.4, OCI: 16136.3, EQI: 6621.7, vSNH: 61.2, vTN: 7.3, maxSNH: 9.63 },
+            pi:   { label: "PI-DO2.0", AE: 3695.2, OCI: 16505.7, EQI: 6306.9, vSNH: 39.8, vTN: 11.6, maxSNH: 8.63 },
+            unif: { label: "Conformal-ABAC (Uniform)", AE: 4165.4, OCI: 16973.5, EQI: 5985.2, vSNH: 13.1, vTN: 19.9, maxSNH: 6.55 },
+            sweep: [
+              { label: "Ultra-Eco (sp=3.2)", AE: 3550.8, OCI: 16380.1, EQI: 6061.8, vSNH: 20.5, vTN: 8.9, maxSNH: 7.91 },
+              { label: "Eco (sp=2.6)", AE: 3659.7, OCI: 16495.5, EQI: 6024.4, vSNH: 16.9, vTN: 10.3, maxSNH: 7.64 },
+              { label: "Balanced (sp=2.2)", AE: 3727.4, OCI: 16567.1, EQI: 6012.9, vSNH: 16.3, vTN: 10.5, maxSNH: 7.57 },
+              { label: "Conformal α=0.20", AE: 3865.7, OCI: 16712.6, EQI: 6008.4, vSNH: 15.9, vTN: 12.2, maxSNH: 7.34 },
+              { label: "Conformal α=0.10", AE: 3936.3, OCI: 16786.4, EQI: 6011.2, vSNH: 15.9, vTN: 12.3, maxSNH: 7.27 },
+              { label: "Conformal α=0.05", AE: 3969.2, OCI: 16821.2, EQI: 6010.8, vSNH: 15.8, vTN: 12.5, maxSNH: 7.21 },
+              { label: "Conformal α=0.02 (Safe)", AE: 4063.6, OCI: 16920.9, EQI: 6010.1, vSNH: 15.2, vTN: 13.4, maxSNH: 7.06 }
+            ]
+          },
+          rain: {
+            ol:   { label: "OL (IWA Ref)", AE: 3341.4, OCI: 15720.3, EQI: 9021.9, vSNH: 62.6, vTN: 4.0, maxSNH: 10.05 },
+            pi:   { label: "PI-DO2.0", AE: 3682.2, OCI: 16076.9, EQI: 8637.2, vSNH: 49.3, vTN: 6.5, maxSNH: 9.25 },
+            unif: { label: "Conformal-ABAC (Uniform)", AE: 4138.8, OCI: 16534.0, EQI: 8108.5, vSNH: 15.5, vTN: 11.7, maxSNH: 7.85 },
+            sweep: [
+              { label: "ABAC-Nominal (Tapered)", AE: 3628.2, OCI: 16047.4, EQI: 8324.8, vSNH: 32.5, vTN: 4.2, maxSNH: 8.84 },
+              { label: "Conformal α=0.05 (Tapered)", AE: 3891.0, OCI: 16324.2, EQI: 8220.6, vSNH: 24.2, vTN: 5.3, maxSNH: 8.19 }
+            ]
+          },
+          storm: {
+            ol:   { label: "OL (IWA Ref)", AE: 3341.4, OCI: 16955.7, EQI: 8015.2, vSNH: 63.6, vTN: 7.7, maxSNH: 10.54 },
+            pi:   { label: "PI-DO2.0", AE: 3712.5, OCI: 17346.8, EQI: 7553.5, vSNH: 53.0, vTN: 10.0, maxSNH: 8.79 },
+            unif: { label: "Conformal-ABAC (Uniform)", AE: 4237.4, OCI: 17877.8, EQI: 7046.9, vSNH: 18.0, vTN: 16.8, maxSNH: 6.55 },
+            sweep: [
+              { label: "Ultra-Eco (sp=3.2)", AE: 3593.2, OCI: 17250.5, EQI: 7241.0, vSNH: 35.2, vTN: 7.7, maxSNH: 7.91 },
+              { label: "Eco (sp=2.6)", AE: 3693.9, OCI: 17358.5, EQI: 7168.9, vSNH: 25.7, vTN: 8.5, maxSNH: 7.64 },
+              { label: "Balanced (sp=2.2)", AE: 3761.1, OCI: 17429.8, EQI: 7142.0, vSNH: 24.2, vTN: 8.9, maxSNH: 7.57 },
+              { label: "Conformal α=0.20", AE: 3890.1, OCI: 17566.0, EQI: 7112.4, vSNH: 23.6, vTN: 9.7, maxSNH: 7.35 },
+              { label: "Conformal α=0.10", AE: 3962.3, OCI: 17641.8, EQI: 7107.3, vSNH: 22.9, vTN: 9.8, maxSNH: 7.27 },
+              { label: "Conformal α=0.05", AE: 3996.7, OCI: 17677.9, EQI: 7103.8, vSNH: 22.9, vTN: 9.8, maxSNH: 7.21 },
+              { label: "Conformal α=0.02 (Safe)", AE: 4093.5, OCI: 17780.0, EQI: 7100.5, vSNH: 22.0, vTN: 11.6, maxSNH: 7.06 }
+            ]
+          }
+        }
+      };
+
+      /* Bilingual Scientific Copy (EN + VI) */
+      const I18N = {
+        en: {
+          tocMobileToggle: "Contents & Open Research Series",
+          tocTitle: "Contents",
+          tocAbstract: "Abstract and Charter",
+          tocBench: "1. BSM1 Digital Twin Validation",
+          tocMethod: "2. PINN-ASM1 and Drift Calibration",
+          tocExp1: "3. Soft-Sensing Stress Tests",
+          tocExp2: "4. Conformal Aeration Control",
+          tocLim: "5. Limitations and Negative Results",
+          tocRepro: "6. Raw Data and References",
+          seriesTitle: "Open Research Series",
+          note1Title: "Note #01 (Jan 2027)",
+          note1Sub: "PINN-ASM1 soft-sensing, DO drift detection, and Tapered Conformal-ABAC",
+          note2Title: "Note #02 (Planned)",
+          note2Sub: "Inverse kinetic identification under tropical industrial toxic shocks and N₂O trade-offs",
+          note3Title: "Note #03 (Planned)",
+          note3Sub: "Small-sample river heavy metal soft-sensing (USGS WQP and Saigon River)",
+          metaSeries: "WaterTech Open Research · Technical Note #01",
+          metaDate: "Published January 1, 2027",
+          metaDomain: "Wastewater Process Engineering and Scientific ML",
+          paperTitle: "Physics-Informed Soft-Sensing, Biofouling Drift Calibration, and Conformal Aeration Control in Activated Sludge Systems",
+          paperAuthors: "<strong>Nguyen Ngoc Huy</strong> · WaterTech Explained Applied Research (Independent computational study on IWA BSM1 and UCI urban WWTP benchmarks)",
+          auditJsonLink: "Inspect raw experiment JSON →",
+          abstractP1: "Full-scale activated sludge wastewater treatment plants (WWTPs) routinely log continuous hydraulic flow, optical dissolved oxygen (DO), mixed-liquor suspended solids (MLSS), and blower aeration commands, yet rely on sparse manual laboratory sampling (1 to 4 samples per day) for regulated effluent ammonia (S<sub>NH</sub>) and nitrate (S<sub>NO</sub>). Purely data-driven neural networks fail under sparse supervision, hydraulic storm surges, and optical DO biofouling, while conventional fixed-DO industrial control (PI at 2.0 mg/L) wastes aeration power during low-load troughs and permits frequent compliance breaches during diurnal and wet-weather peaks.",
+          abstractP2: "We construct a Numba-accelerated 145-ODE coupled IWA Benchmark Simulation Model No. 1 (BSM1) verified to 7.15 × 10<sup>-9</sup> maximum relative error against the reference MATLAB steady-state solution, and evaluate a multi-reactor Physics-Informed Neural Network (PINN-ASM1) enforcing all 8 Activated Sludge Model No. 1 stoichiometric and kinetic differential equations across unlabeled 15-minute SCADA timestamps. We report both strong gains and explicit failure regimes across sparse laboratory cadences, zero-shot versus unlabeled-ODE storm extrapolation, sensor biofouling self-calibration, minimal-SCADA ablations without influent quality sensors, a 527-day full-scale urban plant dataset (UCI Spain), and closed-loop Conformal Risk-Controlled Tapered Aeration.",
+          charterText: "<strong>Scientific Integrity Charter:</strong> Every metric, figure, and JSON record on this page comes directly from deterministic Python/PyTorch/Numba experiments on open public datasets (IWA-MIA BSM1 and UCI Machine Learning Repository). No synthetic results are fabricated, negative findings and regimes where classical linear regression (Ridge) outperforms deep learning are reported verbatim in Section 3 and Section 5, and AI coding/simulation tools are disclosed transparently.",
+          kpi1: "Max steady-state relative error of our 145-ODE BSM1 solver vs. MATLAB reference",
+          kpi2: "PINN-ASM1 vs. identical Black-Box MLP at 1 lab sample/day (33.7× lower ODE violation)",
+          kpi3: "Autonomous DO biofouling drift estimation error (+0.72 vs. +0.80 mg/L) with zero lab labels",
+          kpi4: "Closed-loop Tapered PINN-ABAC cuts S<sub>NH</sub> violations vs. PI-DO2.0 while saving up to 144 kWh/d",
+          s1Title: "1. Coupled 145-ODE IWA BSM1 Digital Twin and Validation",
+          s1P1: "To avoid toy single-tank approximations, all controlled dynamic and closed-loop experiments use the complete IWA Benchmark Simulation Model No. 1 (Alex et al., 2008; Copp, 2002): a 5-reactor Modified Ludzack-Ettinger (MLE) biological train at 15 °C (Anoxic Reactors 1 and 2 at 1,000 m³ each; Aerobic Reactors 3, 4, and 5 at 1,333 m³ each; total biological volume 5,999 m³) coupled to a 10-layer non-reactive Takács double-exponential secondary clarifier (surface area 1,500 m², depth 4.0 m, feed at layer 5).",
+          s1P2: "Internal nitrate recirculation (Q<sub>a</sub> = 55,338 m³/d), return activated sludge (Q<sub>r</sub> = 18,446 m³/d), and waste sludge flow (Q<sub>w</sub> = 385 m³/d) couple all 145 state variables simultaneously (65 reactor states and 80 settler layer states). Steady-state convergence is verified with sparse-Jacobian stiff BDF integration over 200 days; dynamic 14-day evaluations across the three official IWA influent files (Inf_dry_2006.txt, Inf_rain_2006.txt, and Inf_strm_2006.txt at 15-minute intervals) execute in 0.63 to 0.72 seconds per scenario using a 45-substep Numba-JIT fourth-order Runge-Kutta integrator (dt = 20 s, stability product |λ dt| < 0.08).",
+          t1Cap: "Table 1. Steady-state effluent verification against published IWA/MATLAB BSM1 reference values (Q<sub>in</sub> = 18,446 m³/d, 15 °C)",
+          t1c1: "Effluent component", t1c2: "Our Python/Numba solver", t1c3: "IWA/MATLAB reference", t1c4: "Relative error",
+          s2Title: "2. Differentiable ASM1 Physics Layer, Drift Self-Calibration, and Conformal Bounds",
+          s2P1: "Both the purely data-driven baseline (BB-MLP) and the proposed PINN-ASM1 share an identical compact 2-block residual MLP backbone (64 hidden units, LayerNorm, SiLU activations, Softplus strictly non-negative concentration head) mapping continuous 15-minute SCADA telemetry to the 6 active soluble states [S<sub>S</sub>, S<sub>O</sub>, S<sub>NO</sub>, S<sub>NH</sub>, S<sub>ND</sub>, S<sub>ALK</sub>] across all 5 coupled reactors (30 outputs total). Because the neural architecture is identical, every performance difference isolates the exact effect of the physics loss.",
+          s2P2: "Crucially, the ODE collocation residual R<sub>k</sub>(t) is evaluated at every unlabeled 15-minute SCADA timestamp using central temporal finite differences and exact differentiable PyTorch ASM1 Monod stoichiometry (nitrification consuming 4.33 g O<sub>2</sub> and 7.14 g CaCO<sub>3</sub> alkalinity per g NH<sub>4</sub>-N oxidized; denitrification consuming 2.86 g COD per g NO<sub>3</sub>-N reduced). Unmeasured particulate biomass fractions (X<sub>BH</sub>, X<sub>BA</sub>, X<sub>S</sub>, X<sub>ND</sub>) are scaled dynamically from the online Reactor 5 MLSS probe without test-set leakage.",
+          s2H3a: "Physics-Consistency DO Biofouling Self-Calibration",
+          s2P3: "When an optical DO probe in Reactor 5 suffers unknown biofouling bias δ<sub>DO</sub> (so S<sub>O,5</sub><sup>meas</sup> = S<sub>O,5</sub><sup>true</sup> + δ<sub>DO</sub>), we freeze the trained PINN weights at test time and optimize a single scalar offset δ̂ subtracted from the Reactor 5 DO channel to minimize the coupled Reactor 5 oxygen-transfer and nitrification ODE residual. Because blower K<sub>L</sub>a<sub>5</sub>(t) and nitrification oxygen demand constrain the true dissolved oxygen level physically, the residual uniquely identifies δ̂ without any laboratory grab sample.",
+          s2H3b: "Asymmetric Split Conformal Risk Bounds",
+          s2P4: "Point predictions are insufficient for regulatory effluent compliance (S<sub>NH,e</sub> ≤ 4.0 mg/L). Holding out dry-weather calibration Days 11 to 14, we compute the distribution-free one-sided upper conformal quantile q<sup>+</sup><sub>1−α</sub> of (S<sub>NH,true</sub> − Ŝ<sub>NH</sub>) and feed the risk-adjusted upper bound Ŝ<sub>NH</sub><sup>risk</sup>(t) = Ŝ<sub>NH</sub>(t) + q<sup>+</sup><sub>1−α</sub> · (1 + γ · surge(Q)) into the closed-loop aeration controller.",
+          s3Title: "3. Experiment 1: Soft-Sensing Under Four Stress Tests and Minimal-SCADA Ablation",
+          s3P1: "All splits are strictly chronological (no future leakage). Select any of the five verified evaluation regimes below to inspect the exact numerical results loaded from the experimental audit log:",
+          tabSparse: "Sparse Lab (Full SCADA)", tabMinimal: "Minimal SCADA (No Influent COD/NH₄)", tabStorm: "Rain & Storm Extrapolation", tabDrift: "DO Biofouling Drift", tabUci: "Real Plant (UCI Spain)",
+          fig1Cap: "<strong>Figure 1.</strong> Sparse laboratory supervision on IWA BSM1 dry weather (chronological train Days 0 to 9, test Days 9 to 14). At 1 sample/day (n = 9), PINN-ASM1 reduces effluent S<sub>NH,5</sub> RMSE by 51.1% versus the identical Black-Box MLP (0.947 vs. 1.936 mg/L) and cuts ODE mass-balance violation by 33.7× (click figure to inspect at 300 DPI).",
+          fig2Cap: "<strong>Figure 2.</strong> (a, b) Zero-shot dry-trained PINN fails on unseen 3× storm surges (3.97 mg/L), whereas unsupervised adaptation on unlabeled storm SCADA ODEs cuts surge error by 70.7% in storm (1.02 mg/L) and 74.8% in rain (0.925 mg/L) with zero storm lab samples. (c) Physics-consistency optimization autonomously estimates a +0.80 mg/L DO bias at +0.72 mg/L. (d) Chronological real-plant verification on 527-day UCI Spain data (click figure to enlarge).",
+          s4Title: "4. Experiment 2: Closed-Loop Conformal-Tapered Aeration Control and Pareto Explorer",
+          s4P1: "We close the control loop inside the 145-ODE BSM1 Digital Twin using ONLY the dry-trained PINN-ASM1 soft-sensor (no online ammonia analyzer) across all three official weather regimes (evaluation window Days 7 to 14). During initial closed-loop tests, uniform high aeration across Aerobic Reactors 3, 4, and 5 lowered ammonia violations to 13.1% (dry) and 18.0% (storm), but elevated Reactor 5 dissolved oxygen above 3.0 mg/L. Because the large internal nitrate recycle (Q<sub>a</sub> = 3Q) draws directly from Reactor 5 into Anoxic Reactor 1, dissolved oxygen carry-back inhibited denitrification and drove Total Nitrogen violations up to 19.9% (dry) and 16.8% (storm).",
+          s4P2: "Introducing a physics-aware Tapered De-Oxygenation architecture (concentrating dynamic Conformal nitrification boosts in Reactors 3 and 4 while capping Reactor 5 DO ≤ 1.45 mg/L as a de-oxygenation buffer ahead of Q<sub>a</sub>) resolves this trade-off: the resulting Pareto frontier strictly dominates industrial fixed-DO PI control (PI-DO2.0) across dry, rain, and storm weather.",
+          wDry: "Dry Weather", wRain: "Rain Event", wStorm: "Storm Event",
+          sliderLabel: "Operating point on Tapered Pareto Frontier",
+          fig3Cap: "<strong>Figure 3.</strong> Closed-loop 145-ODE BSM1 evaluation (Days 7 to 14). (a, b) Under storm surges, Conformal-Tapered-ABAC throttles blowers during low-load troughs and boosts proactively ahead of surge peaks. (c) The Tapered De-Ox frontier lies strictly below and left of industrial PI-DO2.0 in both dry and storm regimes. (d) Effluent ammonia violation rates across all three IWA weather files (click to enlarge).",
+          s5Title: "5. Honest Limitations, Negative Results, and Open Engineering Problems",
+          s5Intro: "Scientific usefulness requires stating exactly where a proposed method breaks down or loses to simpler tools. Five explicit boundaries emerged from our experiments:",
+          lim1: "<strong>Zero-shot PINN does not automatically extrapolate to unseen storms:</strong> Training PINN-ASM1 strictly on dry-weather collocation produced 3.97 mg/L storm-surge RMSE and 4.60 mg/L rain-surge RMSE (worse than HistGBR at 2.62 to 2.71 mg/L). Unsupervised adaptation on the live unlabeled storm SCADA ODEs was essential to achieve the 0.93 to 1.02 mg/L surge accuracy.",
+          lim2: "<strong>Influent boundary misspecification under Minimal SCADA (1 to 2 lab samples/day):</strong> When influent COD and NH₄ sensors are completely removed and the ODE assumes a flat constant dry influent boundary, regularized Ridge regression (0.918 to 1.243 mg/L) slightly outperforms flat-boundary PINN-ASM1 (1.085 to 1.426 mg/L), though PINN still cuts error 20% to 39% versus Black-Box MLP. PINN regains first place decisively (0.638 mg/L vs. HistGBR 0.787 and Ridge 1.226) once 4-per-day sampling captures the diurnal phases.",
+          lim3: "<strong>Dense online monitoring slightly favors pure data-driven models in-distribution:</strong> At 96 lab samples/day (n = 864), HistGBR (0.375 mg/L) and BB-MLP (0.383 mg/L) slightly outperform PINN-ASM1 (0.453 mg/L) due to the fixed steady-fraction biomass approximation from MLSS, even though PINN keeps 7.7× lower mass-balance error.",
+          lim4: "<strong>Coarse daily lab spreadsheets without actuator SCADA favor classical regression:</strong> On the 527-day UCI Spain urban WWTP dataset (daily composite samples without continuous DO/K<sub>L</sub>a trajectories), Ridge regression achieved the best chronological test RMSE (COD 35.1 mg/L, BOD5 12.9 mg/L), confirming that physics-informed neural nets earn their keep specifically where continuous physical forcing signals exist.",
+          lim5: "<strong>Fixed BSM1 temperature (15 °C) and constant kinetics:</strong> Real tropical and industrial WWTPs (28 to 32 °C, heavy-metal or pH shock inhibition) violate fixed μ<sub>A</sub> assumptions, and low-DO zones can elevate nitrous oxide (N<sub>2</sub>O) emissions. Extending PINN-ASM1 to online inverse kinetic identification and N<sub>2</sub>O tracking is our direct target for Research Note #02.",
+          s6Title: "6. Raw Data Audit, Reproducibility, and References",
+          s6P1: "All summary numbers rendered in the tables and interactive Pareto workbench above are loaded directly from unmodified experiment artifacts exported by our simulation pipeline:",
+          tryBuilderLink: "Try interactive Process Builder Simulator →",
+          refsHeading: "Key Primary References",
+          closeBtn: "Close (Esc)",
+          fallbackNote: "Full scientific text is published in English and Vietnamese. Site navigation uses your selected language.",
+          regimes: {
+            sparse: {
+              cap: "Table 2A. Effluent S_NH,5 RMSE (mg N/L) across lab sampling cadences (Full SCADA, Dry Days 9–14)",
+              cols: ["Sampling cadence", "Ridge", "HistGBR", "BB-MLP", "PINN-ASM1", "vs. BB-MLP", "ODE (BB → PINN)"],
+              takeaway: "PINN-ASM1 dominates the sparse laboratory regime (1 to 4 samples/day), cutting error by up to 51.1% and ODE mass-balance violations by up to 33.7×. At 96 samples/day (continuous online analyzer), pure data-driven models slightly edge out fixed-biomass-fraction PINN."
+            },
+            minimal: {
+              cap: "Table 2B. Minimal-SCADA Ablation: ZERO influent COD/NH₄ sensors (only Q, in-basin DO, MLSS, KLa)",
+              cols: ["Lab cadence (no inf.)", "Ridge", "HistGBR", "BB-MLP", "PINN-ASM1", "vs. BB-MLP", "ODE (BB → PINN)"],
+              takeaway: "Honest real-world finding: without influent quality sensors, assuming a flat constant ODE boundary lets Ridge edge ahead at 1 to 2 samples/day (though PINN still beats BB-MLP by 20% to 39%). At 4 samples/day (covering diurnal phases), PINN-ASM1 wins decisively at 0.638 mg/L."
+            },
+            storm: {
+              cap: "Table 2C. Out-of-Distribution Extrapolation: Trained ONLY on Dry (2/day) → Tested on Unseen Rain & Storm",
+              cols: ["Evaluation regime", "Ridge", "HistGBR", "BB-MLP", "PINN (Zero-Shot)", "PINN (+Unlabeled Storm ODE)"],
+              takeaway: "Zero-shot dry-trained PINN fails during 3× storm surges (3.97 to 4.60 mg/L). Unsupervised adaptation using only the live unlabeled storm SCADA ODEs slashes surge RMSE by 70.7% in storm and 74.8% in rain with zero storm lab samples."
+            },
+            drift: {
+              cap: "Table 2D. Optical DO Probe Biofouling Drift on Reactor 5 (Zero Lab Recalibration Samples)",
+              cols: ["Injected DO bias", "Physics-estimated bias", "Ridge RMSE", "HistGBR", "BB-MLP", "PINN Raw", "PINN Self-Cal"],
+              takeaway: "Minimizing the coupled Reactor 5 oxygen-transfer and nitrification ODE residual recovers unknown positive (+0.80) and negative (-0.60 mg/L) biofouling drift within 0.08 mg/L error, cutting S_NH RMSE by over 50% versus Black-Box MLP."
+            },
+            uci: {
+              cap: "Table 2E. Real Full-Scale Urban WWTP Chronological Validation (UCI Spain, 527 Operational Days)",
+              cols: ["Model", "COD RMSE", "BOD5 RMSE", "SS RMSE", "Phys. violations", "90% Conformal coverage"],
+              takeaway: "On noisy daily aggregate spreadsheets lacking continuous DO/KLa SCADA, regularized Ridge remains strongest (35.1 mg/L COD). Mass-balance constraints (PC-NN) still eliminate physical violations (1.8% → 0.0%) and cut neural error substantially vs. BB-MLP."
+            }
+          },
+          paretoLabels: {
+            ae: "Aeration Energy (AE)", oci: "Overall Cost Index (OCI)", eqi: "Effluent Quality Index (EQI)",
+            snh: "S_NH Violation (> 4 mg/L)", tn: "TN Violation (> 18 mg/L)", max: "Peak S_NH,e",
+            vsPi: "Energy delta vs. PI-DO2.0", violDelta: "S_NH violation delta vs. PI-DO2.0",
+            unitAe: "kWh/d", unitPts: "pts",
+            axX: "Aeration Energy AE (kWh/d) ← cheaper", axY: "S_NH Violation (% > 4 mg/L) ← safer"
+          }
+        },
+        vi: {
+          tocMobileToggle: "Mục lục & Chuỗi Nghiên cứu Mở",
+          tocTitle: "Mục lục",
+          tocAbstract: "Tóm tắt & Cam kết liêm chính",
+          tocBench: "1. Kiểm định Digital Twin BSM1",
+          tocMethod: "2. Kiến trúc PINN-ASM1 & Hiệu chuẩn DO",
+          tocExp1: "3. Thí nghiệm 1: 5 bài kiểm định",
+          tocExp2: "4. Thí nghiệm 2: Tối ưu sục khí Conformal",
+          tocLim: "5. Giới hạn & Kết quả âm tính",
+          tocRepro: "6. Dữ liệu gốc & Tài liệu tham khảo",
+          seriesTitle: "Chuỗi Nghiên cứu Mở",
+          note1Title: "Báo cáo #01 (01/2027)",
+          note1Sub: "Cảm biến ảo PINN-ASM1, tự hiệu chuẩn trôi DO và điều khiển sục khí phân tầng Conformal-ABAC",
+          note2Title: "Báo cáo #02 (Dự kiến)",
+          note2Sub: "Nhận dạng ngược hệ số động học khi sốc độc chất KCN nhiệt đới và cân bằng phát thải N₂O",
+          note3Title: "Báo cáo #03 (Dự kiến)",
+          note3Sub: "Cảm biến ảo kim loại nặng sông ngòi cỡ mẫu nhỏ (USGS WQP và sông Sài Gòn)",
+          metaSeries: "WaterTech Open Research · Báo cáo Khoa học #01",
+          metaDate: "Công bố ngày 01/01/2027",
+          metaDomain: "Kỹ thuật Xử lý Nước thải & Học máy Khoa học",
+          paperTitle: "Cảm biến ảo nhúng vật lý (PINN-ASM1), Tự hiệu chuẩn lỗi trôi đầu dò DO và Điều khiển sục khí Conformal trong hệ Bùn hoạt tính",
+          paperAuthors: "<strong>Nguyễn Ngọc Huy</strong> · Nghiên cứu Ứng dụng WaterTech Explained (Thực nghiệm độc lập trên chuẩn quốc tế IWA BSM1 và dữ liệu nhà máy thực UCI)",
+          auditJsonLink: "Xem dữ liệu thực nghiệm JSON gốc →",
+          abstractP1: "Các nhà máy xử lý nước thải (XLNT) bùn hoạt tính thực tế thường ghi nhận liên tục lưu lượng thủy lực, oxy hòa tan (DO), nồng độ bùn (MLSS) và tín hiệu máy thổi khí, nhưng lại chỉ lấy mẫu phòng thí nghiệm thưa (1 đến 4 mẫu/ngày) cho hai chỉ tiêu xả thải quan trọng là Amoni (S<sub>NH</sub>) và Nitrat (S<sub>NO</sub>). Mạng nơ-ron thuần dữ liệu dễ sụp đổ khi mẫu lab thưa, khi bão lũ làm lưu lượng tăng gấp 3 lần hoặc khi đầu dò DO quang học bị bám màng sinh học, trong khi bộ điều khiển cố định DO = 2,0 mg/L lãng phí điện ban đêm mà vẫn để xảy ra vi phạm xả thải ở giờ cao điểm và mùa mưa bão.",
+          abstractP2: "Nghiên cứu xây dựng bộ giải 145 phương trình vi phân ghép nối chuẩn IWA BSM1 tăng tốc bằng Numba (đạt sai số tương đối cực đại 7,15 × 10<sup>-9</sup> so với nghiệm chuẩn MATLAB), và đánh giá Mạng nơ-ron nhúng vật lý đa bể (PINN-ASM1) ràng buộc toàn bộ 8 phương trình động học–hóa học ASM1 trên các mốc SCADA không nhãn 15 phút/lần. Chúng tôi công bố minh bạch cả hiệu quả nổi bật lẫn các vùng thất bại thực tế qua: độ thưa mẫu lab, ngoại suy mưa bão, tự hiệu chuẩn trôi DO, kiểm định Minimal-SCADA khi bỏ sạch cảm biến chất lượng đầu vào, nhà máy đô thị thực tế 527 ngày (UCI Tây Ban Nha), và điều khiển sục khí phân tầng Conformal vòng kín.",
+          charterText: "<strong>Cam kết Liêm chính Khoa học:</strong> Toàn bộ bảng số liệu, biểu đồ và tệp JSON trên trang này được sinh trực tiếp từ thực nghiệm Python/PyTorch/Numba có thể tái lập trên dữ liệu công khai chuẩn (IWA-MIA BSM1 và UCI Repository). Không bịa đặt số liệu, trình bày nguyên vẹn các kết quả âm tính và các tình huống hồi quy tuyến tính cổ điển (Ridge) thắng Deep Learning tại Mục 3 và Mục 5, đồng thời minh bạch vai trò công cụ tính toán AI.",
+          kpi1: "Sai số tương đối cực đại của bộ giải 145 ODE BSM1 so với nghiệm chuẩn MATLAB/IWA",
+          kpi2: "PINN-ASM1 giảm sai số S<sub>NH,5</sub> so với Black-Box MLP ở mức 1 mẫu lab/ngày (vi phạm ODE giảm 33,7×)",
+          kpi3: "Sai số tự ước lượng độ trôi đầu dò DO (+0,72 so với +0,80 mg/L) hoàn toàn không cần mẫu lab",
+          kpi4: "Tapered PINN-ABAC cắt giảm một nửa thời gian vi phạm Amoni so với PI-DO2.0 và tiết kiệm tới 144 kWh/ngày",
+          s1Title: "1. Xây dựng và Kiểm định Bản sao số 145-ODE IWA BSM1",
+          s1P1: "Để tránh các mô phỏng đơn giản hóa xa thực tế, toàn bộ thí nghiệm động lực học và điều khiển vòng kín được chạy trên mô hình chuẩn đầy đủ IWA BSM1 (Alex et al., 2008; Copp, 2002): cụm 5 bể sinh học A/O tuần hoàn nội bộ (MLE) ở 15 °C (Bể thiếu khí 1 và 2: mỗi bể 1.000 m³; Bể hiếu khí 3, 4 và 5: mỗi bể 1.333 m³; tổng thể tích 5.999 m³) ghép nối với bể lắng thứ cấp 10 lớp theo mô hình hàm mũ kép Takács (diện tích 1.500 m², chiều sâu 4,0 m, nạp liệu ở lớp 5).",
+          s1P2: "Dòng tuần hoàn nitrat nội bộ (Q<sub>a</sub> = 55.338 m³/ngày), bùn hoàn lưu RAS (Q<sub>r</sub> = 18.446 m³/ngày) và xả bùn dư WAS (Q<sub>w</sub> = 385 m³/ngày) liên kết đồng thời 145 biến trạng thái (65 biến bể sinh học và 80 biến lớp lắng). Trạng thái dừng được kiểm định bằng bộ giải BDF thưa trong 200 ngày; 3 kịch bản động 14 ngày chính thức của IWA (Inf_dry_2006.txt, Inf_rain_2006.txt, Inf_strm_2006.txt, chu kỳ 15 phút) chạy trong 0,63 đến 0,72 giây/kịch bản bằng bộ tích phân RK4 Numba-JIT 45 bước phụ (dt = 20 giây, hệ số ổn định |λ dt| < 0,08).",
+          t1Cap: "Bảng 1. Kiểm định trạng thái dừng đầu ra với nghiệm chuẩn MATLAB/IWA BSM1 (Q<sub>in</sub> = 18.446 m³/ngày, 15 °C)",
+          t1c1: "Thành phần đầu ra", t1c2: "Bộ giải Python/Numba", t1c3: "Chuẩn MATLAB/IWA", t1c4: "Sai số tương đối",
+          s2Title: "2. Lớp Vật lý ASM1 khả vi, Tự hiệu chuẩn trôi DO và Biên rủi ro Conformal",
+          s2P1: "Cả mô hình hộp đen đối chứng (BB-MLP) và mô hình đề xuất PINN-ASM1 đều sử dụng cùng một kiến trúc mạng nơ-ron dư 2 khối (64 nút ẩn, LayerNorm, SiLU, đầu ra Softplus bảo đảm nồng độ không âm) ánh xạ dữ liệu SCADA 15 phút sang 6 trạng thái hòa tan hoạt động [S<sub>S</sub>, S<sub>O</sub>, S<sub>NO</sub>, S<sub>NH</sub>, S<sub>ND</sub>, S<sub>ALK</sub>] trên cả 5 bể nối tiếp (tổng 30 đầu ra). Việc giữ nguyên kiến trúc giúp tách bạch chính xác đóng góp của ràng buộc vật lý.",
+          s2P2: "Điểm mấu chốt là phần dư phương trình vi phân R<sub>k</sub>(t) được tính trên mọi mốc SCADA không nhãn 15 phút bằng sai phân trung tâm theo thời gian và hệ động học Monod ASM1 khả vi trong PyTorch (nitrat hóa tiêu thụ 4,33 g O<sub>2</sub> và 7,14 g độ kiềm CaCO<sub>3</sub> cho mỗi g NH<sub>4</sub>-N; khử nitrat tiêu thụ 2,86 g COD cho mỗi g NO<sub>3</sub>-N). Thành phần sinh khối hạt chưa đo online (X<sub>BH</sub>, X<sub>BA</sub>, X<sub>S</sub>, X<sub>ND</sub>) được co giãn động theo đầu dò MLSS bể 5 mà không làm rò rỉ dữ liệu kiểm thử.",
+          s2H3a: "Cơ chế Tự phát hiện và Tự hiệu chuẩn đầu dò DO bị bám bẩn",
+          s2P3: "Khi đầu dò DO quang học tại bể 5 chịu độ lệch bám bẩn chưa biết δ<sub>DO</sub> (S<sub>O,5</sub><sup>meas</sup> = S<sub>O,5</sub><sup>true</sup> + δ<sub>DO</sub>), chúng ta đóng băng trọng số PINN tại thời điểm vận hành và tối ưu duy nhất một hằng số bù δ̂ trừ khỏi kênh DO bể 5 nhằm cực tiểu hóa phần dư phương trình cân bằng truyền oxy và nitrat hóa. Do công suất thổi khí K<sub>L</sub>a<sub>5</sub>(t) và tốc độ tiêu thụ oxy vi sinh ràng buộc chặt nồng độ DO thực, phần dư ODE nhận dạng ngược chính xác δ̂ mà không cần lấy mẫu phòng thí nghiệm.",
+          s2H3b: "Khoảng dự phòng rủi ro Conformal bất đối xứng",
+          s2P4: "Dự báo điểm đơn lẻ không đủ an toàn cho giới hạn xả thải (S<sub>NH,e</sub> ≤ 4,0 mg/L). Sử dụng tập hiệu chuẩn mùa khô (Ngày 11 đến 14), ta tính phân vị Conformal một phía q<sup>+</sup><sub>1−α</sub> của sai số (S<sub>NH,true</sub> − Ŝ<sub>NH</sub>) và cấp biên trên rủi ro Ŝ<sub>NH</sub><sup>risk</sup>(t) = Ŝ<sub>NH</sub>(t) + q<sup>+</sup><sub>1−α</sub> · (1 + γ · surge(Q)) cho bộ điều khiển sục khí vòng kín.",
+          s3Title: "3. Thí nghiệm 1: 4 Bài Stress-Test Cảm biến ảo và Kiểm định Minimal-SCADA",
+          s3P1: "Mọi phép chia tập huấn luyện và kiểm thử đều tuân thủ nghiêm ngặt thứ tự thời gian (không rò rỉ tương lai). Chọn từng chế độ kiểm định dưới đây để xem số liệu đối chiếu trực tiếp từ nhật ký thực nghiệm:",
+          tabSparse: "Mẫu lab thưa (Đủ SCADA)", tabMinimal: "Minimal SCADA (Bỏ cảm biến đầu vào)", tabStorm: "Ngoại suy Mưa & Bão", tabDrift: "Lỗi trôi đầu dò DO", tabUci: "Nhà máy thực (UCI)",
+          fig1Cap: "<strong>Hình 1.</strong> Kiểm định độ thưa mẫu phòng thí nghiệm trên mùa khô IWA BSM1 (Huấn luyện Ngày 0 đến 9, kiểm thử Ngày 9 đến 14). Ở mức 1 mẫu/ngày (n = 9), PINN-ASM1 giảm 51,1% sai số S<sub>NH,5</sub> so với mạng hộp đen BB-MLP (0,947 so với 1,936 mg/L) và giảm 33,7 lần vi phạm bảo toàn khối lượng ODE (nhấn vào hình để phóng to 300 DPI).",
+          fig2Cap: "<strong>Hình 2.</strong> (a, b) PINN huấn luyện mùa khô thuần (Zero-Shot) sai lệch lớn khi gặp đỉnh bão 3× lưu lượng (3,97 mg/L), nhưng tự thích nghi không giám sát trên ODE của dòng SCADA bão không nhãn kéo sai số đỉnh bão giảm 70,7% (1,02 mg/L) và đỉnh mưa giảm 74,8% (0,925 mg/L) với 0 mẫu lab lúc bão. (c) Tự ước lượng độ trôi đầu dò DO +0,80 mg/L đạt +0,72 mg/L. (d) Kiểm chứng thực tế trên nhà máy 527 ngày UCI Tây Ban Nha (nhấn để phóng to).",
+          s4Title: "4. Thí nghiệm 2: Điều khiển sục khí phân tầng Conformal vòng kín & Đường biên Pareto",
+          s4P1: "Thử nghiệm vòng kín trong Digital Twin 145 ODE chỉ dùng cảm biến ảo PINN-ASM1 huấn luyện trên mùa khô (không gắn đầu dò Amoni online) qua đủ 3 kịch bản thời tiết (đánh giá Ngày 7 đến 14). Ở thử nghiệm đầu tiên dùng sục khí tăng đều trên cả 3 bể hiếu khí 3, 4 và 5, vi phạm Amoni giảm sâu xuống 13,1% (khô) và 18,0% (bão), nhưng DO bể 5 vọt trên 3,0 mg/L khiến dòng tuần hoàn nội bộ Q<sub>a</sub> kéo oxy thừa về bể thiếu khí 1, gây ức chế khử nitrat và đẩy vi phạm Tổng Nitơ lên 19,9% (khô) và 16,8% (bão).",
+          s4P2: "Áp dụng kiến trúc Sục khí phân tầng kèm vùng đệm khử oxy bể 5 (tập trung tăng áp Conformal tại bể 3 và 4, đồng thời khống chế trần DO bể 5 ≤ 1,45 mg/L trước cửa bơm tuần hoàn Q<sub>a</sub>) đã hóa giải xung đột này: toàn bộ đường biên Pareto mới áp đảo hoàn toàn bộ điều khiển công nghiệp PI-DO2.0 trên cả mùa khô, mưa và bão.",
+          wDry: "Mùa khô (DRY)", wRain: "Mưa lớn (RAIN)", wStorm: "Bão sốc tải (STORM)",
+          sliderLabel: "Điểm vận hành trên đường biên Pareto phân tầng",
+          fig3Cap: "<strong>Hình 3.</strong> Đánh giá điều khiển vòng kín 145-ODE BSM1 (Ngày 7 đến 14). (a, b) Trong cơn bão, Conformal-Tapered-ABAC giảm mạnh điện thổi khí lúc tải thấp và chủ động tăng áp đón đỉnh bão. (c) Đường biên Pareto phân tầng nằm hoàn toàn dưới và bên trái PI-DO2.0 trên cả mùa khô lẫn bão. (d) Tỷ lệ thời gian vi phạm Amoni qua cả 3 kịch bản IWA (nhấn để phóng to).",
+          s5Title: "5. Giới hạn Trung thực, Kết quả Âm tính và Bài toán Mở",
+          s5Intro: "Giá trị thực tiễn của nghiên cứu đòi hỏi chỉ rõ chính xác nơi thuật toán thất bại hoặc thua kém các công cụ đơn giản hơn. Năm ranh giới quan trọng đã lộ rõ qua thực nghiệm:",
+          lim1: "<strong>PINN thuần (Zero-Shot) không tự động ngoại suy tốt sang bão lớn:</strong> Nếu chỉ ràng buộc ODE trên tập mùa khô, sai số đỉnh bão vẫn lên tới 3,97 mg/L và đỉnh mưa 4,60 mg/L (kém hơn HistGBR ở mức 2,62 đến 2,71 mg/L). Cơ chế thích nghi không giám sát trên chính dòng SCADA bão không nhãn mới là chìa khóa kéo sai số về 0,93 đến 1,02 mg/L.",
+          lim2: "<strong>Sai số điều kiện biên trong cấu hình Minimal SCADA (1 đến 2 mẫu lab/ngày):</strong> Khi cắt bỏ hoàn toàn cảm biến COD/NH₄ đầu vào và gán nồng độ đầu vào hằng số cho phương trình ODE, hồi quy tuyến tính Ridge (0,918 đến 1,243 mg/L) nhỉnh hơn PINN biên phẳng (1,085 đến 1,426 mg/L), dù PINN vẫn giảm lỗi 20% đến 39% so với BB-MLP. PINN chỉ vươn lên dẫn đầu tuyệt đối (0,638 mg/L so với HistGBR 0,787 và Ridge 1,226) khi tần suất lấy mẫu đạt 4 lần/ngày bắt đủ chu kỳ ngày–đêm.",
+          lim3: "<strong>Khi dữ liệu online dày đặc (96 mẫu/ngày), mô hình thuần dữ liệu nhỉnh hơn nhẹ trong miền:</strong> Tại n = 864 mẫu, HistGBR (0,375 mg/L) và BB-MLP (0,383 mg/L) đạt sai số thấp hơn nhẹ so với PINN-ASM1 (0,453 mg/L) do xấp xỉ tỷ lệ sinh khối cố định từ MLSS, dù PINN vẫn giữ mức bảo toàn khối lượng tốt hơn 7,7 lần.",
+          lim4: "<strong>Trên bảng số liệu tổng hợp 1 mẫu/ngày thiếu SCADA động, hồi quy cổ điển vẫn rất mạnh:</strong> Với dữ liệu 527 ngày của nhà máy thực UCI Tây Ban Nha (không có chuỗi DO/K<sub>L</sub>a liên tục), Ridge đạt sai số tốt nhất (COD 35,1 mg/L, BOD5 12,9 mg/L). Điều này khẳng định PINN chỉ thực sự vượt trội nơi có tín hiệu cảm biến vật lý liên tục để nhúng phương trình vi phân.",
+          lim5: "<strong>Giới hạn nhiệt độ cố định (15 °C) và hằng số động học của BSM1:</strong> Trạm XLNT nhiệt đới và KCN tại Việt Nam (28 đến 32 °C, hay gặp sốc độc chất kim loại nặng/pH làm suy giảm μ<sub>A</sub>) và nguy cơ phát thải khí nhà kính N<sub>2</sub>O ở vùng DO thấp chưa được mô hình hóa trong BSM1 chuẩn. Đây là trọng tâm trực tiếp cho Báo cáo Nghiên cứu #02.",
+          s6Title: "6. Kiểm chứng Dữ liệu gốc, Tái lập và Tài liệu tham khảo",
+          s6P1: "Toàn bộ số liệu trong bảng và trình khám phá đường biên Pareto phía trên đều lấy trực tiếp từ tệp kết quả gốc xuất ra từ hệ thống mô phỏng:",
+          tryBuilderLink: "Mở công cụ thiết kế & mô phỏng trạm XLNT tương tác →",
+          refsHeading: "Tài liệu tham khảo chính",
+          closeBtn: "Đóng (Esc)",
+          fallbackNote: "Toàn văn khoa học được biên soạn bằng tiếng Anh và tiếng Việt. Thanh điều hướng dùng ngôn ngữ bạn đã chọn.",
+          regimes: {
+            sparse: {
+              cap: "Bảng 2A. Sai số S_NH,5 RMSE (mg N/L) theo tần suất mẫu lab (Đủ SCADA, Mùa khô Ngày 9–14)",
+              cols: ["Tần suất mẫu lab", "Ridge", "HistGBR", "BB-MLP", "PINN-ASM1", "vs. BB-MLP", "ODE (BB → PINN)"],
+              takeaway: "PINN-ASM1 vượt trội rõ rệt ở vùng mẫu lab thưa (1 đến 4 mẫu/ngày), giảm lỗi tới 51,1% và giảm vi phạm bảo toàn khối lượng tới 33,7 lần. Ở mức 96 mẫu/ngày (có máy đo online liên tục), mô hình thuần dữ liệu nhỉnh hơn nhẹ về sai số trong miền."
+            },
+            minimal: {
+              cap: "Bảng 2B. Kiểm định Minimal SCADA: KHÔNG có cảm biến COD/NH₄ đầu vào (chỉ giữ Q, DO trong bể, MLSS, KLa)",
+              cols: ["Tần suất (0 CB vào)", "Ridge", "HistGBR", "BB-MLP", "PINN-ASM1", "vs. BB-MLP", "ODE (BB → PINN)"],
+              takeaway: "Phát hiện trung thực ngoài thực tế: khi thiếu cảm biến chất lượng đầu vào và dùng biên hằng số cho ODE, Ridge nhỉnh hơn ở mức 1 đến 2 mẫu/ngày (dù PINN vẫn thắng BB-MLP 20% đến 39%). Khi đạt 4 mẫu/ngày (bắt đủ pha ngày–đêm), PINN-ASM1 dẫn đầu tuyệt đối ở 0,638 mg/L."
+            },
+            storm: {
+              cap: "Bảng 2C. Ngoại suy ngoài phân bố: Huấn luyện chỉ ở Mùa khô (2/ngày) → Kiểm thử trên Mưa & Bão",
+              cols: ["Chế độ kiểm định", "Ridge", "HistGBR", "BB-MLP", "PINN (Zero-Shot)", "PINN (+ODE SCADA bão)"],
+              takeaway: "PINN thuần huấn luyện mùa khô gặp lỗi lớn khi bão tăng lưu lượng 3× (3,97 đến 4,60 mg/L). Tự thích nghi không giám sát chỉ bằng phương trình ODE trên dòng SCADA bão không nhãn kéo sai số đỉnh bão giảm 70,7% và đỉnh mưa giảm 74,8% với 0 mẫu lab lúc bão."
+            },
+            drift: {
+              cap: "Bảng 2D. Lỗi trôi bám bẩn đầu dò DO bể 5 (0 mẫu lab hiệu chuẩn)",
+              cols: ["Độ lệch DO thực", "Độ lệch PINN tự dò", "Ridge RMSE", "HistGBR", "BB-MLP", "PINN thô", "PINN Tự hiệu chuẩn"],
+              takeaway: "Cực tiểu hóa phần dư cân bằng truyền oxy và nitrat hóa tại bể 5 tự khôi phục chính xác độ lệch dương (+0,80) và âm (-0,60 mg/L) với sai số chỉ 0,08 mg/L, giảm hơn 50% lỗi Amoni so với BB-MLP."
+            },
+            uci: {
+              cap: "Bảng 2E. Kiểm chứng theo trình tự thời gian trên Nhà máy XLNT đô thị thực (UCI Tây Ban Nha, 527 ngày)",
+              cols: ["Mô hình", "COD RMSE", "BOD5 RMSE", "SS RMSE", "Vi phạm vật lý", "Độ bao phủ Conformal 90%"],
+              takeaway: "Trên bảng số liệu phòng thí nghiệm thô 1 dòng/ngày thiếu SCADA động DO/KLa, hồi quy Ridge vẫn giữ sai số tốt nhất (35,1 mg/L COD). Ràng buộc bảo toàn khối lượng (PC-NN) loại bỏ hoàn toàn dự đoán phi vật lý (1,8% → 0,0%) và giảm mạnh lỗi so với BB-MLP."
+            }
+          },
+          paretoLabels: {
+            ae: "Điện năng sục khí (AE)", oci: "Chỉ số chi phí (OCI)", eqi: "Chỉ số ô nhiễm đầu ra (EQI)",
+            snh: "Vi phạm S_NH (> 4 mg/L)", tn: "Vi phạm Tổng Nitơ (> 18 mg/L)", max: "Đỉnh Amoni S_NH,e",
+            vsPi: "Chênh lệch điện so với PI-DO2.0", violDelta: "Chênh lệch vi phạm S_NH vs. PI-DO2.0",
+            unitAe: "kWh/ngày", unitPts: "điểm %",
+            axX: "Điện sục khí AE (kWh/ngày) ← rẻ hơn", axY: "Vi phạm S_NH (% > 4 mg/L) ← an toàn hơn"
+          }
+        }
+      };
+
+      let curSiteLang = "en";
+      let curPaperLang = "en";
+      let curRegime = "sparse";
+      let curWeather = "dry";
+      let curSliderIdx = 5;
+
+      function detectInitialLang() {
+        const q = (new URLSearchParams(location.search).get("lang") || "").toLowerCase();
+        if (["en", "vi", "es", "ja", "zh", "ar"].includes(q)) return q;
+        try {
+          const saved = (localStorage.getItem("wt_lang") || "").toLowerCase().slice(0, 2);
+          if (["en", "vi", "es", "ja", "zh", "ar"].includes(saved)) return saved;
+        } catch (_) {}
+        return "en";
+      }
+
+      function applyLanguage(siteLang) {
+        curSiteLang = siteLang;
+        curPaperLang = siteLang === "vi" ? "vi" : "en";
+        document.documentElement.lang = curSiteLang;
+        try {
+          localStorage.setItem("wt_lang", curSiteLang);
+          localStorage.setItem("watertech_lang", curSiteLang);
+        } catch (_) {}
+
+        const dict = I18N[curPaperLang];
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const k = el.getAttribute("data-i18n");
+          if (dict[k] !== undefined) el.innerHTML = dict[k];
+        });
+
+        const fb = document.getElementById("lang-fallback-note");
+        if (fb) {
+          if (curSiteLang !== "en" && curSiteLang !== "vi") {
+            fb.textContent = dict.fallbackNote;
+            fb.hidden = false;
+          } else {
+            fb.hidden = true;
+          }
+        }
+
+        const btnEn = document.getElementById("art-lang-en");
+        const btnVi = document.getElementById("art-lang-vi");
+        if (btnEn) btnEn.setAttribute("aria-pressed", String(curPaperLang === "en"));
+        if (btnVi) btnVi.setAttribute("aria-pressed", String(curPaperLang === "vi"));
+
+        document.querySelectorAll(".lang-btn[data-set-lang]").forEach((b) => {
+          b.classList.toggle("active", b.getAttribute("data-set-lang") === curSiteLang);
+        });
+
+        renderExp1Table();
+        renderPareto();
+      }
+
+      function renderExp1Table() {
+        const dict = I18N[curPaperLang].regimes[curRegime];
+        const rows = DATA.exp1[curRegime];
+        const tbl = document.getElementById("exp1-dyn-table");
+        if (!tbl || !dict || !rows) return;
+        document.getElementById("cap-exp1-dyn").textContent = dict.cap;
+        const thead = tbl.querySelector("thead");
+        const tbody = tbl.querySelector("tbody");
+        thead.innerHTML = "<tr>" + dict.cols.map((c) => `<th>${c}</th>`).join("") + "</tr>";
+
+        const keyOrder = {
+          sparse: ["row", "ridge", "hgb", "bb", "pinn", "gain", "ode"],
+          minimal: ["row", "ridge", "hgb", "bb", "pinn", "gain", "ode"],
+          storm: ["row", "ridge", "hgb", "bb", "zs", "adapt"],
+          drift: ["row", "est", "ridge", "hgb", "bb", "raw", "cal"],
+          uci: ["row", "cod", "bod", "ss", "viol", "cov"]
+        }[curRegime];
+
+        tbody.innerHTML = rows.map((r) => {
+          const cells = keyOrder.map((k, idx) => {
+            const viKey = k + "Vi";
+            const val = (curPaperLang === "vi" && r[viKey]) ? r[viKey] : r[k];
+            if (idx === 0) return `<th>${val}</th>`;
+            let cls = "";
+            if ((curRegime === "sparse" && k === "pinn" && r.hl) || (curRegime === "storm" && k === "adapt") || (curRegime === "drift" && (k === "cal" || k === "est")) || (curRegime === "minimal" && String(val).includes("★")) || (curRegime === "uci" && String(val).includes("★"))) {
+              cls = ' class="cell-good"';
+            } else if ((curRegime === "storm" && k === "zs" && parseFloat(val) > 3.5) || (curRegime === "uci" && k === "viol" && val !== "0.0%")) {
+              cls = ' class="cell-warn"';
+            }
+            return `<td data-label="${dict.cols[idx]}"${cls}>${val}</td>`;
+          }).join("");
+          return `<tr${r.hl ? ' class="row-highlight"' : ""}>${cells}</tr>`;
+        }).join("");
+
+        document.getElementById("exp1-regime-takeaway").textContent = dict.takeaway;
+      }
+
+      function renderPareto() {
+        const w = DATA.exp2[curWeather];
+        const L = I18N[curPaperLang].paretoLabels;
+        const slider = document.getElementById("pareto-slider");
+        slider.max = String(w.sweep.length - 1);
+        if (curSliderIdx >= w.sweep.length) curSliderIdx = w.sweep.length - 1;
+        slider.value = String(curSliderIdx);
+
+        const pt = w.sweep[curSliderIdx];
+        document.getElementById("pareto-point-name").textContent = pt.label;
+
+        const dAE = pt.AE - w.pi.AE;
+        const dViol = pt.vSNH - w.pi.vSNH;
+        const readout = document.getElementById("pareto-readout");
+        readout.innerHTML = `
+          <div class="readout-row"><span>${L.ae}</span><strong>${pt.AE.toFixed(1)} ${L.unitAe}</strong></div>
+          <div class="readout-row"><span>${L.vsPi}</span><strong class="${dAE <= 0 ? "cell-good" : ""}">${dAE > 0 ? "+" : ""}${dAE.toFixed(1)} ${L.unitAe} (${(100 * dAE / w.pi.AE).toFixed(1)}%)</strong></div>
+          <div class="readout-row"><span>${L.snh}</span><strong class="cell-good">${pt.vSNH.toFixed(1)}%</strong></div>
+          <div class="readout-row"><span>${L.violDelta}</span><strong class="cell-good">${dViol.toFixed(1)} ${L.unitPts}</strong></div>
+          <div class="readout-row"><span>${L.tn}</span><strong class="${pt.vTN <= w.pi.vTN ? "cell-good" : "cell-warn"}">${pt.vTN.toFixed(1)}% (PI: ${w.pi.vTN.toFixed(1)}%, Unif: ${w.unif.vTN.toFixed(1)}%)</strong></div>
+          <div class="readout-row"><span>${L.eqi} / ${L.oci}</span><strong>${pt.EQI.toFixed(0)} / ${pt.OCI.toFixed(0)}</strong></div>
+          <div class="readout-row"><span>${L.max}</span><strong>${pt.maxSNH.toFixed(2)} mg/L (PI: ${w.pi.maxSNH.toFixed(2)})</strong></div>
+        `;
+
+        // Render clean accessible SVG Pareto frontier
+        const svg = document.getElementById("pareto-svg");
+        const pad = { l: 54, r: 22, t: 22, b: 44 };
+        const W = 480, H = 280;
+        const minAE = 3260, maxAE = 4320;
+        const minV = 5, maxV = 68;
+        const sx = (v) => pad.l + ((v - minAE) / (maxAE - minAE)) * (W - pad.l - pad.r);
+        const sy = (v) => H - pad.b - ((v - minV) / (maxV - minV)) * (H - pad.t - pad.b);
+
+        let grid = "";
+        for (let ae = 3400; ae <= 4200; ae += 200) {
+          const x = sx(ae);
+          grid += `<line x1="${x}" y1="${pad.t}" x2="${x}" y2="${H - pad.b}" stroke="var(--border)" stroke-dasharray="3 3" />`;
+          grid += `<text x="${x}" y="${H - pad.b + 16}" text-anchor="middle" font-size="10" fill="var(--dim)">${ae}</text>`;
+        }
+        for (let v = 10; v <= 60; v += 10) {
+          const y = sy(v);
+          grid += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="var(--border)" stroke-dasharray="3 3" />`;
+          grid += `<text x="${pad.l - 8}" y="${y + 3}" text-anchor="end" font-size="10" fill="var(--dim)">${v}%</text>`;
+        }
+
+        const polyPts = w.sweep.map((p) => `${sx(p.AE).toFixed(1)},${sy(p.vSNH).toFixed(1)}`).join(" ");
+        const dots = w.sweep.map((p, idx) => {
+          const active = idx === curSliderIdx;
+          return `<circle cx="${sx(p.AE).toFixed(1)}" cy="${sy(p.vSNH).toFixed(1)}" r="${active ? 7 : 4.2}" fill="${active ? "var(--emerald)" : "var(--accent)"}" stroke="var(--surface)" stroke-width="${active ? 2.5 : 1.2}" />`;
+        }).join("");
+
+        const olX = sx(w.ol.AE), olY = sy(w.ol.vSNH);
+        const piX = sx(w.pi.AE), piY = sy(w.pi.vSNH);
+        const unX = sx(w.unif.AE), unY = sy(w.unif.vSNH);
+
+        svg.innerHTML = `
+          ${grid}
+          <line x1="${pad.l}" y1="${H - pad.b}" x2="${W - pad.r}" y2="${H - pad.b}" stroke="var(--border-hi)" />
+          <line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${H - pad.b}" stroke="var(--border-hi)" />
+          <polyline fill="none" stroke="var(--accent)" stroke-width="2.4" points="${polyPts}" />
+          ${dots}
+          <rect x="${olX - 5}" y="${olY - 5}" width="10" height="10" fill="var(--dim)" />
+          <text x="${olX + 9}" y="${olY + 4}" font-size="10" font-weight="600" fill="var(--muted)">OL (${w.ol.vSNH}%)</text>
+          <polygon points="${piX},${piY - 7} ${piX + 7},${piY + 6} ${piX - 7},${piY + 6}" fill="var(--amber)" />
+          <text x="${piX + 10}" y="${piY + 4}" font-size="10" font-weight="700" fill="var(--amber)">PI-DO2.0 (${w.pi.vSNH}%)</text>
+          <circle cx="${unX}" cy="${unY}" r="5" fill="none" stroke="var(--danger)" stroke-width="2" />
+          <text x="${unX + 4}" y="${Math.min(H - pad.b - 6, unY + 16)}" text-anchor="end" font-size="9.5" font-weight="600" fill="var(--danger)">Uniform (TN ${w.unif.vTN}%)</text>
+          <text x="${(pad.l + W - pad.r) / 2}" y="${H - 8}" text-anchor="middle" font-size="10.5" fill="var(--muted)">${L.axX}</text>
+          <text x="14" y="${(pad.t + H - pad.b) / 2}" text-anchor="middle" font-size="10.5" fill="var(--muted)" transform="rotate(-90 14 ${(pad.t + H - pad.b) / 2})">${L.axY}</text>
+        `;
+      }
+
+      // Wire interactive controls
+      document.getElementById("art-lang-en").addEventListener("click", () => {
+        applyLanguage("en");
+        window.dispatchEvent(new CustomEvent("watertech:langchange", { detail: { lang: "en" } }));
+      });
+      document.getElementById("art-lang-vi").addEventListener("click", () => {
+        applyLanguage("vi");
+        window.dispatchEvent(new CustomEvent("watertech:langchange", { detail: { lang: "vi" } }));
+      });
+
+      document.getElementById("exp1-regime-tabs").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-regime]");
+        if (!btn) return;
+        curRegime = btn.getAttribute("data-regime");
+        document.querySelectorAll("#exp1-regime-tabs button").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b === btn));
+        });
+        renderExp1Table();
+      });
+
+      document.getElementById("pareto-weather-tabs").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-weather]");
+        if (!btn) return;
+        curWeather = btn.getAttribute("data-weather");
+        curSliderIdx = curWeather === "rain" ? 1 : 5;
+        document.querySelectorAll("#pareto-weather-tabs button").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b === btn));
+        });
+        renderPareto();
+      });
+
+      document.getElementById("pareto-slider").addEventListener("input", (e) => {
+        curSliderIdx = parseInt(e.target.value, 10) || 0;
+        renderPareto();
+      });
+
+      // Native <dialog closedby="any"> figure lightbox with mandatory Safari fallback
+      const figDialog = document.getElementById("fig-dialog");
+      const figDialogImg = document.getElementById("fig-dialog-img");
+      const figDialogTitle = document.getElementById("fig-dialog-title");
+      const figDialogCap = document.getElementById("fig-dialog-cap");
+
+      document.querySelectorAll(".fig-trigger").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const fig = btn.closest("figure");
+          figDialogImg.src = btn.getAttribute("data-fig-src");
+          figDialogImg.alt = btn.querySelector("img").alt;
+          figDialogTitle.textContent = btn.getAttribute("data-fig-title");
+          figDialogCap.innerHTML = fig ? fig.querySelector("figcaption").innerHTML : "";
+          figDialog.showModal();
+        });
+      });
+
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        [figDialog, document.getElementById("json-dialog")].forEach((dlg) => {
+          if (!dlg) return;
+          dlg.addEventListener("click", (event) => {
+            if (event.target !== dlg) return;
+            const rect = dlg.getBoundingClientRect();
+            const inside =
+              rect.top <= event.clientY &&
+              event.clientY <= rect.top + rect.height &&
+              rect.left <= event.clientX &&
+              event.clientX <= rect.left + rect.width;
+            if (!inside) dlg.close();
+          });
+        });
+      }
+
+      // Embedded Android / iframe bridge: preview JSON in-place & open Process Builder inside parent app stage
+      if (location.search.indexOf("embed=1") !== -1 && window.self !== window.top) {
+        const jsonDialog = document.getElementById("json-dialog");
+        const jsonTitle = document.getElementById("json-dialog-title");
+        const jsonPre = document.getElementById("json-dialog-pre");
+        document.querySelectorAll('a[href$=".json"]').forEach((a) => {
+          a.addEventListener("click", (ev) => {
+            if (!jsonDialog) return;
+            ev.preventDefault();
+            const href = a.getAttribute("href");
+            jsonTitle.textContent = (href || "").split("/").pop() || "Audit JSON";
+            jsonPre.textContent = curPaperLang === "vi" ? "Đang tải tệp JSON kiểm toán..." : "Loading audit JSON...";
+            jsonDialog.showModal();
+            fetch(href).then((r) => r.text()).then((txt) => {
+              jsonPre.textContent = txt;
+            }).catch((err) => {
+              jsonPre.textContent = "Error: " + String(err);
+            });
+          });
+        });
+        document.querySelectorAll('a[href*="custom_process_builder.html"]').forEach((a) => {
+          a.addEventListener("click", (ev) => {
+            ev.preventDefault();
+            try {
+              window.parent.postMessage({ type: "wt:open-stage", href: "simulations/custom_process_builder.html?view=3d" }, "*");
+            } catch (_) {}
+          });
+        });
+      }
+
+      // Sync with site_shell topbar language buttons
+      document.addEventListener("click", (e) => {
+        const b = e.target && e.target.closest("[data-set-lang]");
+        if (b) {
+          const picked = (b.getAttribute("data-set-lang") || "").toLowerCase();
+          if (["en", "vi", "es", "ja", "zh", "ar"].includes(picked)) {
+            applyLanguage(picked);
+          }
+        }
+      });
+
+      window.addEventListener("watertech:langchange", (ev) => {
+        const picked = ev && ev.detail && ev.detail.lang;
+        if (picked && picked !== curSiteLang) applyLanguage(picked);
+      });
+
+      // Collapse TOC by default on mobile so H1 and abstract appear immediately above the fold
+      const tocDetails = document.getElementById("toc-details");
+      if (tocDetails) {
+        if (window.innerWidth <= 980) tocDetails.open = false;
+        tocDetails.querySelectorAll("a[href^='#']").forEach((a) => {
+          a.addEventListener("click", () => {
+            if (window.innerWidth <= 980) tocDetails.open = false;
+          });
+        });
+        window.addEventListener("resize", () => {
+          if (window.innerWidth > 980 && !tocDetails.open) tocDetails.open = true;
+        });
+      }
+
+      applyLanguage(detectInitialLang());
+    })();
+  </script>
+</body>
+</html>

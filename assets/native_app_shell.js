@@ -319,32 +319,32 @@
       vi: {
         pill: "🔬 Học viên Cao học / NCS",
         title: "Không gian Nghiên cứu & Công nghệ Nâng cao",
-        sub: "Đào sâu động học phản ứng, màng MBR, tái sử dụng UF-RO-AOP, kỵ khí UASB & Deep RAG."
+        sub: "Báo cáo Nghiên cứu Mở (PINN-ASM1 & BSM1), động học phản ứng, màng MBR, UF-RO-AOP, UASB & Deep RAG."
       },
       en: {
         pill: "🔬 MSc / PhD",
         title: "Advanced Kinetics & Research Workspace",
-        sub: "Deep focus on membrane fouling, UF-RO-AOP reuse, UASB methanogenesis & Deep RAG."
+        sub: "Open Research Notes (PINN-ASM1 & BSM1), membrane fouling, UF-RO-AOP reuse, UASB & Deep RAG."
       },
       es: {
         pill: "🔬 MSc / PhD",
         title: "Investigación y Cinética Avanzada",
-        sub: "Enfoque en ensuciamiento MBR, reúso UF-RO-AOP, metanogénesis UASB y Deep RAG."
+        sub: "Notas de Investigación Abierta (PINN-ASM1 y BSM1), membranas MBR, UF-RO-AOP, UASB y Deep RAG."
       },
       ja: {
         pill: "🔬 修士・博士研究",
         title: "高度反応動力学・研究ワークスペース",
-        sub: "MBR膜ファウリング、UF-RO-AOP水再生、UASBメタン発酵とDeep RAG検索に特化。"
+        sub: "オープン研究ノート（PINN-ASM1・BSM1）、MBR膜、UF-RO-AOP、UASBおよびDeep RAGに特化。"
       },
       zh: {
         pill: "🔬 硕博科研",
         title: "高级动力学与科研空间",
-        sub: "深研膜污染、UF-RO-AOP 再生水、UASB 厌氧产甲烷与 Deep RAG 文献溯源。"
+        sub: "开放科研报告（PINN-ASM1 与 BSM1）、膜污染、UF-RO-AOP 再生水、UASB 与 Deep RAG 文献溯源。"
       },
       ar: {
         pill: "🔬 باحث / دراسات عليا",
         title: "مساحة البحث والحركية المتقدمة",
-        sub: "تركيز عميق على انسداد أغشية MBR، إعادة الاستخدام UF-RO-AOP، هضم UASB وDeep RAG."
+        sub: "تقارير البحث المفتوح (PINN-ASM1 وBSM1)، أغشية MBR، إعادة الاستخدام UF-RO-AOP وDeep RAG."
       },
       labs: [
         "simulations/cooling_tower_reuse_lab.html",
@@ -357,38 +357,88 @@
       ],
       actions: [
         {
+          vi: "📄 Nghiên cứu Mở (#01)",
+          en: "📄 Open Research (#01)",
+          es: "📄 Investigación (#01)",
+          ja: "📄 研究ノート (#01)",
+          zh: "📄 开放科研 (#01)",
+          ar: "📄 البحث المفتوح (#01)",
+          kind: "primary",
+          target: "page:assets/research/index.html"
+        },
+        {
           vi: "🤖 Tra cứu Deep RAG",
           en: "🤖 Query Deep RAG",
           es: "🤖 Consultar Deep RAG",
           ja: "🤖 Deep RAG 検索",
           zh: "🤖 检索 Deep RAG",
           ar: "🤖 بحث Deep RAG",
-          kind: "primary",
+          kind: "secondary",
           target: "tab:ai"
         },
         {
-          vi: "💧 Đa rào cản UF-RO-AOP",
-          en: "💧 UF-RO-AOP Multi-Barrier",
-          es: "💧 Multibarrera UF-RO-AOP",
-          ja: "💧 UF-RO-AOP 多重バリア",
-          zh: "💧 UF-RO-AOP 多重屏障",
-          ar: "💧 حواجز UF-RO-AOP",
+          vi: "💧 UF-RO-AOP",
+          en: "💧 UF-RO-AOP",
+          es: "💧 UF-RO-AOP",
+          ja: "💧 UF-RO-AOP",
+          zh: "💧 UF-RO-AOP",
+          ar: "💧 UF-RO-AOP",
           kind: "secondary",
           target: "lab:simulations/newater_multibarrier_lab.html"
         },
         {
-          vi: "🏗️ Mô phỏng 3D Đa thông số",
-          en: "🏗️ 3D Parametric Model",
-          es: "🏗️ Modelo 3D Paramétrico",
-          ja: "🏗️ 3Dパラメトリック設計",
-          zh: "🏗️ 3D 参数化建模",
-          ar: "🏗️ نموذج 3D بارامتري",
+          vi: "🏗️ Thiết kế 3D",
+          en: "🏗️ 3D Studio",
+          es: "🏗️ Diseño 3D",
+          ja: "🏗️ 3D設計",
+          zh: "🏗️ 3D 建模",
+          ar: "🏗️ تصميم 3D",
           kind: "secondary",
           target: "tab:builder"
         }
       ]
     }
   };
+
+  /* Extensible Open Research Notes registry surfaced inside MSc / PhD (100% offline via Hybrid OTA) */
+  var RESEARCH_NOTES = [
+    {
+      id: "note01",
+      href: "assets/research/index.html",
+      thumb: "assets/research/note01/fig3_conformal_aeration_control.png?v=1",
+      searchTags: "research pinn asm1 bsm1 conformal aeration drift minimal scada uci nghien cuu bao cao khoa hoc cam bien ao suc khi",
+      vi: {
+        badge: "📄 Nghiên cứu Mở · Báo cáo #01 · Offline",
+        title: "Cảm biến ảo PINN-ASM1, Tự hiệu chuẩn DO & Điều khiển sục khí Conformal",
+        desc: "Bản sao số 145-ODE IWA BSM1 (sai số 7,15×10⁻⁹), kiểm định Minimal SCADA, thích nghi bão không nhãn, đường biên Pareto tương tác & dữ liệu JSON gốc."
+      },
+      en: {
+        badge: "📄 Open Research · Note #01 · Offline",
+        title: "PINN-ASM1 Soft-Sensing, DO Drift Calibration & Conformal Aeration Control",
+        desc: "Verified 145-ODE IWA BSM1 twin (7.15×10⁻⁹), Minimal-SCADA ablation, unlabeled storm adaptation, interactive Pareto explorer & raw audit JSON."
+      },
+      es: {
+        badge: "📄 Investigación Abierta · Nota #01",
+        title: "Sensado Virtual PINN-ASM1, Autocalibración DO y Control Conformal",
+        desc: "Gemelo IWA BSM1 de 145 EDO (7,15×10⁻⁹), ablación Minimal SCADA, adaptación a tormentas sin etiquetas y frontera de Pareto interactiva."
+      },
+      ja: {
+        badge: "📄 オープン研究 · ノート #01",
+        title: "PINN-ASM1 ソフトセンサ、DOドリフト自己校正・Conformal曝気制御",
+        desc: "145-ODE IWA BSM1検証（誤差7.15×10⁻⁹）、Minimal SCADA検証、暴風雨適応および対話型パレート探索・生JSONデータ公開。"
+      },
+      zh: {
+        badge: "📄 开放科研 · 报告 #01",
+        title: "PINN-ASM1 软测量、DO 漂移自校准与 Conformal 曝气控制",
+        desc: "145-ODE IWA BSM1 基准验证（7.15×10⁻⁹）、极简 SCADA 消融、无标签暴雨自适应、交互式 Pareto 前沿与原始审计 JSON。"
+      },
+      ar: {
+        badge: "📄 البحث المفتوح · تقرير #01",
+        title: "الاستشعار الافتراضي PINN-ASM1، معايرة انحراف DO وتحكم التهوية Conformal",
+        desc: "نموذج IWA BSM1 بـ145 معادلة تفاضلية (7.15×10⁻⁹)، اختبار Minimal SCADA، التكيف مع العواصف ومستكشف باريتو التفاعلي."
+      }
+    }
+  ];
 
   function getActiveRole() {
     try {
@@ -420,6 +470,9 @@
     }
     if (path.indexOf("custom_process_builder") !== -1) {
       document.body.classList.add("wt-page-builder");
+    }
+    if (path.indexOf("research") !== -1) {
+      document.body.classList.add("wt-page-research");
     }
     applyFieldModeClass(isFieldMode());
   }
@@ -1131,7 +1184,44 @@
   function captureOriginalCardOrder() {
     var grid = document.getElementById("lab-grid");
     if (!grid || originalCardOrder) return;
-    originalCardOrder = Array.prototype.slice.call(grid.querySelectorAll(".card"));
+    originalCardOrder = Array.prototype.slice.call(grid.querySelectorAll(".card:not(.wt-research-card)"));
+  }
+
+  function renderResearchNoteCards(grid, showInRole, searchQuery) {
+    Array.prototype.slice.call(grid.querySelectorAll(".wt-research-card")).forEach(function (el) {
+      el.remove();
+    });
+    var q = (searchQuery || "").trim().toLowerCase();
+    var lCode = getLang();
+    var matches = RESEARCH_NOTES.filter(function (note) {
+      if (showInRole) return true;
+      if (!q) return false;
+      var loc = note[lCode] || note.en;
+      var hay = (note.searchTags + " " + loc.title + " " + loc.desc).toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+    if (!matches.length) return;
+    var firstNode = grid.firstChild;
+    matches.forEach(function (note) {
+      var loc = note[lCode] || note.en;
+      var card = document.createElement("article");
+      card.className = "card wt-research-card wt-role-pinned";
+      card.setAttribute("data-research-href", note.href);
+      card.innerHTML =
+        '<a class="card-thumb wt-research-thumb" href="' + note.href + '" tabindex="-1" aria-hidden="true">' +
+          '<img src="' + note.thumb + '" alt="" loading="lazy" />' +
+          '<span class="wt-research-pill">' + loc.badge + '</span>' +
+        '</a>' +
+        '<div>' +
+          '<h2><a href="' + note.href + '">' + loc.title + '</a></h2>' +
+          '<p>' + loc.desc + '</p>' +
+        '</div>';
+      card.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        openInAppStage(note.href);
+      });
+      grid.insertBefore(card, firstNode);
+    });
   }
 
   function triggerRoleAction(target) {
@@ -1145,6 +1235,10 @@
     }
     if (target.indexOf("lab:") === 0) {
       openInAppStage(target.slice(4));
+      return;
+    }
+    if (target.indexOf("page:") === 0) {
+      openInAppStage(target.slice(5));
       return;
     }
     if (target.indexOf("tab:") === 0) {
@@ -1257,6 +1351,7 @@
       if (originalCardOrder) {
         originalCardOrder.forEach(function (c) { grid.appendChild(c); });
       }
+      renderResearchNoteCards(grid, false, searchInput ? searchInput.value : "");
       if (moreWrap) moreWrap.style.display = "none";
       return;
     }
@@ -1285,6 +1380,7 @@
       if (!roleShowAll) c.classList.add("wt-role-hidden");
       grid.appendChild(c);
     });
+    renderResearchNoteCards(grid, cur === "research", "");
 
     if (!moreWrap) {
       moreWrap = document.createElement("div");
@@ -2959,10 +3055,7 @@
             document.body.classList.remove("wt-ci-fs-active");
             return true;
           }
-          var backBtn = document.getElementById("lab-back-btn");
-          if (backBtn) backBtn.click();
-          else overlay.classList.remove("open");
-          syncActiveTab();
+          closeAppStage();
           return true;
         }
       } catch (_) {}
@@ -3097,6 +3190,9 @@
         } else if (!isIframe && href.indexOf("study_pack.html") !== -1) {
           e.preventDefault();
           openInAppStage(href);
+        } else if (!isIframe && (href.indexOf("research.html") !== -1 || href.indexOf("assets/research/index.html") !== -1)) {
+          e.preventDefault();
+          openInAppStage("assets/research/index.html");
         }
         return;
       }
@@ -3147,6 +3243,8 @@
     window.addEventListener("message", function (ev) {
       if (ev && ev.data && ev.data.type === "wt:canvas-fs") {
         document.body.classList.toggle("wt-ci-fs-active", Boolean(ev.data.active));
+      } else if (ev && ev.data && ev.data.type === "wt:open-stage" && ev.data.href) {
+        openInAppStage(String(ev.data.href));
       }
     });
 

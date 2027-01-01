@@ -23,6 +23,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="assets/theme.js?v=28"></script>
+  <script>
+    if (location.search.indexOf("embed=1") !== -1) {
+      document.documentElement.classList.add("wt-embed");
+    }
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -95,6 +100,8 @@
 
     /* Shell fallback header before site_shell.js mounts */
     .topbar { border-bottom: 1px solid var(--border); background: var(--surface); }
+    html.wt-embed .topbar { display: none !important; }
+    html.wt-embed .paper-shell { padding-top: 14px; }
     .topbar-inner { max-width: 1200px; margin: 0 auto; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     .lang-seg { display: inline-flex; gap: 4px; align-items: center; }
     .lang-btn {
@@ -610,6 +617,21 @@
       font-size: var(--text-sm);
       color: var(--muted);
     }
+    dialog.fig-dialog pre.json-preview {
+      margin: 0;
+      padding: 12px 14px;
+      max-height: 74vh;
+      overflow: auto;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: var(--ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
 
     /* Raw Data Links & References */
     .artifact-links {
@@ -942,6 +964,16 @@
     </div>
     <img id="fig-dialog-img" src="" alt="" />
     <p id="fig-dialog-cap"></p>
+  </dialog>
+
+  <dialog class="fig-dialog" id="json-dialog" closedby="any" aria-labelledby="json-dialog-title">
+    <div class="dialog-head">
+      <h2 id="json-dialog-title">Raw audit JSON</h2>
+      <form method="dialog">
+        <button type="submit" class="dialog-close" data-i18n="closeBtn">Close (Esc)</button>
+      </form>
+    </div>
+    <pre class="json-preview" id="json-dialog-pre">Loading...</pre>
   </dialog>
 
   <script>
@@ -1443,15 +1475,48 @@
       });
 
       if (!("closedBy" in HTMLDialogElement.prototype)) {
-        figDialog.addEventListener("click", (event) => {
-          if (event.target !== figDialog) return;
-          const rect = figDialog.getBoundingClientRect();
-          const inside =
-            rect.top <= event.clientY &&
-            event.clientY <= rect.top + rect.height &&
-            rect.left <= event.clientX &&
-            event.clientX <= rect.left + rect.width;
-          if (!inside) figDialog.close();
+        [figDialog, document.getElementById("json-dialog")].forEach((dlg) => {
+          if (!dlg) return;
+          dlg.addEventListener("click", (event) => {
+            if (event.target !== dlg) return;
+            const rect = dlg.getBoundingClientRect();
+            const inside =
+              rect.top <= event.clientY &&
+              event.clientY <= rect.top + rect.height &&
+              rect.left <= event.clientX &&
+              event.clientX <= rect.left + rect.width;
+            if (!inside) dlg.close();
+          });
+        });
+      }
+
+      // Embedded Android / iframe bridge: preview JSON in-place & open Process Builder inside parent app stage
+      if (location.search.indexOf("embed=1") !== -1 && window.self !== window.top) {
+        const jsonDialog = document.getElementById("json-dialog");
+        const jsonTitle = document.getElementById("json-dialog-title");
+        const jsonPre = document.getElementById("json-dialog-pre");
+        document.querySelectorAll('a[href$=".json"]').forEach((a) => {
+          a.addEventListener("click", (ev) => {
+            if (!jsonDialog) return;
+            ev.preventDefault();
+            const href = a.getAttribute("href");
+            jsonTitle.textContent = (href || "").split("/").pop() || "Audit JSON";
+            jsonPre.textContent = curPaperLang === "vi" ? "Đang tải tệp JSON kiểm toán..." : "Loading audit JSON...";
+            jsonDialog.showModal();
+            fetch(href).then((r) => r.text()).then((txt) => {
+              jsonPre.textContent = txt;
+            }).catch((err) => {
+              jsonPre.textContent = "Error: " + String(err);
+            });
+          });
+        });
+        document.querySelectorAll('a[href*="custom_process_builder.html"]').forEach((a) => {
+          a.addEventListener("click", (ev) => {
+            ev.preventDefault();
+            try {
+              window.parent.postMessage({ type: "wt:open-stage", href: "simulations/custom_process_builder.html?view=3d" }, "*");
+            } catch (_) {}
+          });
         });
       }
 
