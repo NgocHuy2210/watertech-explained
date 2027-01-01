@@ -319,32 +319,32 @@
       vi: {
         pill: "🔬 Học viên Cao học / NCS",
         title: "Không gian Nghiên cứu & Công nghệ Nâng cao",
-        sub: "Báo cáo Nghiên cứu Mở (#01–#04: Nghẹt màng MBR PI-MBR, Kim loại nặng GeoChem-Tobit, Sốc độc N₂O & PINN-ASM1), UF-RO-AOP & Deep RAG."
+        sub: "Báo cáo Nghiên cứu Mở (#01–#05: Biogas/UASB PI-AD, Nghẹt màng MBR PI-MBR, Kim loại nặng GeoChem-Tobit, Sốc độc N₂O & PINN-ASM1), UF-RO-AOP & Deep RAG."
       },
       en: {
         pill: "🔬 MSc / PhD",
         title: "Advanced Kinetics & Research Workspace",
-        sub: "Open Research Notes (#01–#04: PI-MBR Membrane Fouling, GeoChem-Tobit River Metals, Tropical N₂O & PINN-ASM1), UF-RO-AOP & Deep RAG."
+        sub: "Open Research Notes (#01–#05: PI-AD Biogas/UASB, PI-MBR Membrane Fouling, GeoChem-Tobit River Metals, Tropical N₂O & PINN-ASM1), UF-RO-AOP & Deep RAG."
       },
       es: {
         pill: "🔬 MSc / PhD",
         title: "Investigación y Cinética Avanzada",
-        sub: "Notas de Investigación Abierta (#01–#04: Ensuciamiento MBR, Metales GeoChem-Tobit, N₂O y PINN-ASM1), UF-RO-AOP y Deep RAG."
+        sub: "Notas de Investigación Abierta (#01–#05: Biogás UASB PI-AD, MBR, Metales GeoChem-Tobit, N₂O y PINN-ASM1), UF-RO-AOP y Deep RAG."
       },
       ja: {
         pill: "🔬 修士・博士研究",
         title: "高度反応動力学・研究ワークスペース",
-        sub: "オープン研究ノート（#01–#04：PI-MBR膜ファウリング・重金属・N₂O・PINN-ASM1）、UF-RO-AOPおよびDeep RAGに特化。"
+        sub: "オープン研究ノート（#01–#05：嫌気性UASB PI-AD・MBR膜・重金属・N₂O・PINN-ASM1）、UF-RO-AOPおよびDeep RAGに特化。"
       },
       zh: {
         pill: "🔬 硕博科研",
         title: "高级动力学与科研空间",
-        sub: "开放科研报告（#01–#04：PI-MBR 膜污染、重金属 GeoChem-Tobit、N₂O 与 PINN-ASM1）、UF-RO-AOP 与 Deep RAG。"
+        sub: "开放科研报告（#01–#05：厌氧沼气 UASB PI-AD、MBR 膜污染、重金属 GeoChem-Tobit、N₂O 与 PINN-ASM1）、UF-RO-AOP 与 Deep RAG。"
       },
       ar: {
         pill: "🔬 باحث / دراسات عليا",
         title: "مساحة البحث والحركية المتقدمة",
-        sub: "تقارير البحث المفتوح (#01–#04: اتساخ أغشية MBR، المعادن الثقيلة، N₂O وPINN-ASM1)، UF-RO-AOP وDeep RAG."
+        sub: "تقارير البحث المفتوح (#01–#05: الغاز الحيوي UASB، أغشية MBR، المعادن الثقيلة، N₂O وPINN-ASM1)، UF-RO-AOP وDeep RAG."
       },
       labs: [
         "simulations/cooling_tower_reuse_lab.html",
@@ -357,14 +357,14 @@
       ],
       actions: [
         {
-          vi: "📄 Nghiên cứu Mở (#01–#04)",
-          en: "📄 Open Research (#01–#04)",
-          es: "📄 Investigación (#01–#04)",
-          ja: "📄 研究ノート (#01–#04)",
-          zh: "📄 开放科研 (#01–#04)",
-          ar: "📄 البحث المفتوح (#01–#04)",
+          vi: "📄 Nghiên cứu Mở (#01–#05)",
+          en: "📄 Open Research (#01–#05)",
+          es: "📄 Investigación (#01–#05)",
+          ja: "📄 研究ノート (#01–#05)",
+          zh: "📄 开放科研 (#01–#05)",
+          ar: "📄 البحث المفتوح (#01–#05)",
           kind: "primary",
-          target: "page:assets/research/index.html?note=04"
+          target: "page:assets/research/index.html?note=05"
         },
         {
           vi: "🤖 Tra cứu Deep RAG",
@@ -403,37 +403,73 @@
   /* Extensible Open Research Notes registry surfaced inside MSc / PhD (100% offline via Hybrid OTA) */
   var RESEARCH_NOTES = [
     {
+      id: "note05",
+      href: "assets/research/index.html?note=05",
+      thumb: "assets/research/note05/fig15_120day_biogas_economics.png?v=1",
+      searchTags: "research note05 anaerobic biogas uasb vfa fos tac alkalinity souring crash ammonia nh3 fan caustic naoh nahco3 adm1 am2 bernard ky khi chua be khi sinh hoc tinh bot san bia giet mo nghien cuu bao cao 05",
+      vi: {
+        badge: "🧪 Nghiên cứu Mở · Báo cáo #05 · Mới · Offline",
+        title: "Cảm biến ảo Kỵ khí PI-AD (VFA/FOS-TAC), Nghịch lý Châm kiềm NH₃ & Kinh tế Biogas 120 ngày",
+        desc: "Ước lượng VFA ẩn (0 máy đo, −90,8% lỗi OOD, báo sớm +2,32 ngày), cách ly 5 lỗi 92% (chặn trôi pH ±0,35), phơi bày bẫy châm xút NH₃ & thắng #1 lợi nhuận 120 ngày (0 chết bể) trên cả 3 nhà máy."
+      },
+      en: {
+        badge: "🧪 Open Research · Note #05 · Latest · Offline",
+        title: "PI-AD Anaerobic VFA/FOS-TAC Soft-Sensing, Free-Ammonia Alkali Paradox & 120-Day Biogas Control",
+        desc: "Zero-training VFA/FOS-TAC observer (−90.8% OOD MAE, +2.32 d lead), 92% 5-class fault isolation, Free-Ammonia NaOH crash trap, and #1 120-day net profit (0 crashes) across 3 industrial plants."
+      },
+      es: {
+        badge: "🧪 Investigación Abierta · Nota #05 · Nuevo",
+        title: "Sensor Virtual Anaerobio PI-AD (VFA/FOS-TAC), Paradoja de NH₃ y Control de Biogás 120 Días",
+        desc: "Estima AGV ocultos sin medidor (−90,8% error OOD, +2,32 d alerta), aísla 5 fallos (92%), expone la trampa de NaOH por NH₃ y logra 0 colapsos con beneficio #1 en 120 días."
+      },
+      ja: {
+        badge: "🧪 オープン研究 · ノート #05 · 最新",
+        title: "嫌気性UASB物理ソフトセンサ (PI-AD)、遊離アンモニア苛性ソーダ逆説と120日バイオガス制御",
+        desc: "VFA計不要でOOD誤差−90.8%・+2.32日早期警報、5クラス異常分離92%、NH₃阻害下のNaOH暴走を回避し3工場すべてで酸敗0回・純利益1位。"
+      },
+      zh: {
+        badge: "🧪 开放科研 · 报告 #05 · 最新",
+        title: "厌氧 UASB 气液电荷平衡软测量 (PI-AD)、游离氨加碱悖论与 120 天沼气经济控制",
+        desc: "零 VFA 仪表实现 OOD 误差 −90.8% 与提前 2.32 天预警，92% 五类故障隔离，揭示游离氨盲目加碱致崩陷阱并在 3 类工厂实现 0 次酸化崩溃与净利第 1。"
+      },
+      ar: {
+        badge: "🧪 البحث المفتوح · تقرير #05 · جديد",
+        title: "الاستشعار الافتراضي للغاز الحيوي (PI-AD)، مفارقة قلوية الأمونيا NH₃ والتحكم لـ 120 يوماً",
+        desc: "تقدير الأحماض الدهنية المتطايرة بدون جهاز (−90.8% خطأ OOD، إنذار قبل 2.32 يوم)، عزل 5 أعطال بدقة 92%، ومنع انهيارات الهضم بتحقيق أعلى ربح صافي خلال 120 يوماً."
+      }
+    },
+    {
       id: "note04",
       href: "assets/research/index.html?note=04",
       thumb: "assets/research/note04/fig12_180day_lifecycle_control.png?v=1",
       searchTags: "research note04 mbr membrane fouling tmp jump nghẹt màng sợi rỗng pvdf air scour ceb cip naocl chlorine aging lifecycle cost eco mbr pi cho fane meng nghien cuu bao cao 04",
       vi: {
-        badge: "🧪 Nghiên cứu Mở · Báo cáo #04 · Mới · Offline",
+        badge: "🧪 Nghiên cứu Mở · Báo cáo #04 · Offline",
         title: "Phân tách Trở kháng Màng MBR (PI-MBR), Cảnh báo Nhảy áp TMP & Tối ưu Vòng đời 180 ngày",
         desc: "Tách bánh bùn R_c vs. bít lỗ EPS R_p (0 mẫu EPS lab), cảnh báo nhảy áp TMP sớm +5,4 ngày (−70% RUL MAE), phơi bày nghịch lý thổi khí & tối ưu Eco-MBR-PI (0 CIP, tuổi thọ PVDF 5,8–7,3 năm)."
       },
       en: {
-        badge: "🧪 Open Research · Note #04 · Latest · Offline",
+        badge: "🧪 Open Research · Note #04 · Offline",
         title: "PI-MBR Resistance Decomposition, Sub-Critical TMP-Jump Warning & 180-Day Lifecycle Control",
         desc: "Decomposes hidden cake R_c vs. pore EPS R_p (0 lab assays), warns +5.4 d ahead of EPS TMP jumps (−70% RUL MAE), exposes air-scour breakage, and cuts lifecycle cost with 0 emergency CIPs (5.8–7.3 yr PVDF life)."
       },
       es: {
-        badge: "🧪 Investigación Abierta · Nota #04 · Nuevo",
+        badge: "🧪 Investigación Abierta · Nota #04",
         title: "Descomposición PI-MBR, Alerta de Salto TMP y Control de Ciclo de Vida 180 Días",
         desc: "Separa torta R_c vs. poros EPS R_p sin ensayos, alerta +5,4 d antes de saltos TMP y logra 0 CIP de emergencia con vida útil PVDF de 5,8–7,3 años."
       },
       ja: {
-        badge: "🧪 オープン研究 · ノート #04 · 最新",
+        badge: "🧪 オープン研究 · ノート #04",
         title: "PI-MBR 膜抵抗分離・TMP急上昇早期警報・180日ライフサイクル最適制御",
         desc: "分析不要でケーキR_cと細孔EPS R_pを分離、+5.4日前にTMPジャンプを予知し、緊急CIP 0回・PVDF寿命5.8–7.3年を達成。"
       },
       zh: {
-        badge: "🧪 开放科研 · 报告 #04 · 最新",
+        badge: "🧪 开放科研 · 报告 #04",
         title: "中空纤维 MBR 阻力物理分解 (PI-MBR)、跨膜压差跳变预警与 180 天全寿命优化",
         desc: "零化验分离滤饼 R_c 与孔堵 R_p，提前 5.4 天预警 EPS 压差跳变，揭露过曝气碎絮悖论并实现 0 次紧急 CIP（PVDF 寿命 5.8–7.3 年）。"
       },
       ar: {
-        badge: "🧪 البحث المفتوح · تقرير #04 · جديد",
+        badge: "🧪 البحث المفتوح · تقرير #04",
         title: "تفكيك مقاومة أغشية MBR (PI-MBR)، الإنذار المبكر لقفزات TMP والتحكم طوال 180 يوماً",
         desc: "فصل فوري بين الكعكة القابلة للإزالة وانسداد المسام بدون تحاليل مخبرية، إنذار مبكر قبل 5.4 أيام وتقليل تكلفة الدورة الكاملة مع 0 غسيل CIP طارئ."
       }

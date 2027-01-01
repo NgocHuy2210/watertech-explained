@@ -1,0 +1,202 @@
+{
+  "meta": {
+    "elapsed_s": 10.5
+  },
+  "part_a_fault_isolation": {
+    "n_cases": 25,
+    "accuracy_naive_pct": 32.0,
+    "accuracy_pi_ad_pct": 92.0,
+    "confusion_pi_ad": {
+      "Healthy": {
+        "Healthy": 3,
+        "Organic_Acidosis": 0,
+        "Free_Ammonia_Inhibition": 0,
+        "Toxicant_Slug": 2,
+        "pH_Probe_Drift": 0
+      },
+      "Organic_Acidosis": {
+        "Healthy": 0,
+        "Organic_Acidosis": 5,
+        "Free_Ammonia_Inhibition": 0,
+        "Toxicant_Slug": 0,
+        "pH_Probe_Drift": 0
+      },
+      "Free_Ammonia_Inhibition": {
+        "Healthy": 0,
+        "Organic_Acidosis": 0,
+        "Free_Ammonia_Inhibition": 5,
+        "Toxicant_Slug": 0,
+        "pH_Probe_Drift": 0
+      },
+      "Toxicant_Slug": {
+        "Healthy": 0,
+        "Organic_Acidosis": 0,
+        "Free_Ammonia_Inhibition": 0,
+        "Toxicant_Slug": 5,
+        "pH_Probe_Drift": 0
+      },
+      "pH_Probe_Drift": {
+        "Healthy": 0,
+        "Organic_Acidosis": 0,
+        "Free_Ammonia_Inhibition": 0,
+        "Toxicant_Slug": 0,
+        "pH_Probe_Drift": 5
+      }
+    },
+    "confusion_naive": {
+      "Healthy": {
+        "Healthy": 5,
+        "Organic_Acidosis": 0,
+        "Free_Ammonia_Inhibition": 0,
+        "Toxicant_Slug": 0,
+        "pH_Probe_Drift": 0
+      },
+      "Organic_Acidosis": {
+        "Healthy": 2,
+        "Organic_Acidosis": 3,
+        "Free_Ammonia_Inhibition": 0,
+        "Toxicant_Slug": 0,
+        "pH_Probe_Drift": 0
+      },
+      "Free_Ammonia_Inhibition": {
+        "Healthy": 5,
+        "Organic_Acidosis": 0,
+        "Free_Ammonia_Inhibition": 0,
+        "Toxicant_Slug": 0,
+        "pH_Probe_Drift": 0
+      },
+      "Toxicant_Slug": {
+        "Healthy": 0,
+        "Organic_Acidosis": 5,
+        "Free_Ammonia_Inhibition": 0,
+        "Toxicant_Slug": 0,
+        "pH_Probe_Drift": 0
+      },
+      "pH_Probe_Drift": {
+        "Healthy": 2,
+        "Organic_Acidosis": 3,
+        "Free_Ammonia_Inhibition": 0,
+        "Toxicant_Slug": 0,
+        "pH_Probe_Drift": 0
+      }
+    },
+    "misses_pi_ad": [
+      {
+        "id": "H3_healthy",
+        "true": "Healthy",
+        "pred_pi": "Toxicant_Slug",
+        "pred_naive": "Healthy"
+      },
+      {
+        "id": "H5_healthy",
+        "true": "Healthy",
+        "pred_pi": "Toxicant_Slug",
+        "pred_naive": "Healthy"
+      }
+    ]
+  },
+  "part_b_ammonia_paradox": {
+    "Plant_A_Organic_Acidosis": {
+      "Do_Nothing": {
+        "pi_diagnosis": "Organic_Acidosis",
+        "mean_post_ch4_nm3d": 1403.3,
+        "mean_post_nh3_mgl": 6.4,
+        "max_nh3_mgl": 7.5,
+        "min_ph": 5.94,
+        "n_crashes": 1,
+        "alk_cost_usd": 0.0,
+        "net_profit_usd": -53652.0
+      },
+      "Blind_Caustic_NaOH": {
+        "pi_diagnosis": "Organic_Acidosis",
+        "mean_post_ch4_nm3d": 1393.9,
+        "mean_post_nh3_mgl": 32.2,
+        "max_nh3_mgl": 43.2,
+        "min_ph": 5.92,
+        "n_crashes": 1,
+        "alk_cost_usd": 7272.0,
+        "net_profit_usd": -61073.0
+      },
+      "PI_AD_Targeted": {
+        "pi_diagnosis": "Organic_Acidosis",
+        "mean_post_ch4_nm3d": 1076.6,
+        "mean_post_nh3_mgl": 11.8,
+        "max_nh3_mgl": 20.4,
+        "min_ph": 6.65,
+        "n_crashes": 0,
+        "alk_cost_usd": 4234.0,
+        "net_profit_usd": 767.0
+      }
+    },
+    "Plant_B_Free_Ammonia_Inhibition": {
+      "Do_Nothing": {
+        "pi_diagnosis": "Free_Ammonia_Inhibition",
+        "mean_post_ch4_nm3d": 715.4,
+        "mean_post_nh3_mgl": 263.7,
+        "max_nh3_mgl": 275.1,
+        "min_ph": 7.6,
+        "n_crashes": 0,
+        "alk_cost_usd": 0.0,
+        "net_profit_usd": 5304.0
+      },
+      "Blind_Caustic_NaOH": {
+        "pi_diagnosis": "Free_Ammonia_Inhibition",
+        "mean_post_ch4_nm3d": 727.0,
+        "mean_post_nh3_mgl": 333.5,
+        "max_nh3_mgl": 427.1,
+        "min_ph": 7.6,
+        "n_crashes": 1,
+        "alk_cost_usd": 6498.0,
+        "net_profit_usd": -66374.0
+      },
+      "PI_AD_Targeted": {
+        "pi_diagnosis": "Free_Ammonia_Inhibition",
+        "mean_post_ch4_nm3d": 636.4,
+        "mean_post_nh3_mgl": 183.0,
+        "max_nh3_mgl": 194.4,
+        "min_ph": 7.6,
+        "n_crashes": 0,
+        "alk_cost_usd": 19.0,
+        "net_profit_usd": 3189.0
+      }
+    }
+  },
+  "part_c_sensor_drift_audit": {
+    "No_Drift_Baseline": {
+      "ph_bias": 0.0,
+      "co2_bias_pct": 0.0,
+      "vfa_mae_mgl": 137.3,
+      "fostac_mae": 0.039,
+      "unguarded_false_alarm_hours": 0,
+      "gas_consistency_verdict": "Healthy",
+      "false_alkali_blocked": true
+    },
+    "pH_Drift_-0.35_Unguarded": {
+      "ph_bias": -0.35,
+      "co2_bias_pct": 0.0,
+      "vfa_mae_mgl": 2554.2,
+      "fostac_mae": 1.61,
+      "unguarded_false_alarm_hours": 157,
+      "gas_consistency_verdict": "pH_Probe_Drift",
+      "false_alkali_blocked": true
+    },
+    "pH_Drift_+0.35_Unguarded": {
+      "ph_bias": 0.35,
+      "co2_bias_pct": 0.0,
+      "vfa_mae_mgl": 236.5,
+      "fostac_mae": 0.066,
+      "unguarded_false_alarm_hours": 0,
+      "gas_consistency_verdict": "pH_Probe_Drift",
+      "false_alkali_blocked": true
+    },
+    "CO2_Drift_+3.0pct_Unguarded": {
+      "ph_bias": 0.0,
+      "co2_bias_pct": 3.0,
+      "vfa_mae_mgl": 208.0,
+      "fostac_mae": 0.056,
+      "unguarded_false_alarm_hours": 0,
+      "gas_consistency_verdict": "Toxicant_Slug",
+      "false_alkali_blocked": false
+    }
+  }
+}

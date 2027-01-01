@@ -6,15 +6,15 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
-  <title>WaterTech Open Research — Technical Notes #01–#04 (PI-MBR Fouling, GeoChem-Tobit River Metals, Tropical N₂O &amp; PINN-ASM1)</title>
-  <meta name="description" content="Open, reproducible computational research in water &amp; wastewater engineering: Note #04 on PI-MBR membrane resistance decomposition, sub-critical TMP-jump warning &amp; 180-day lifecycle control; Note #03 on GeoChem-Tobit river heavy metals (2,738 USGS records); Note #02 on 160-ODE Tropical N2O; Note #01 on PINN-ASM1." />
+  <title>WaterTech Open Research — Technical Notes #01–#05 (PI-AD Biogas/UASB, PI-MBR Fouling, GeoChem-Tobit Metals, Tropical N₂O &amp; PINN-ASM1)</title>
+  <meta name="description" content="Open, reproducible computational research in water &amp; wastewater engineering: Note #05 on PI-AD anaerobic biogas soft-sensing, Free-Ammonia alkali paradox &amp; 120-day UASB economics; Note #04 on PI-MBR fouling; Note #03 on GeoChem-Tobit river heavy metals (2,738 USGS records); Note #02 on 160-ODE Tropical N2O; Note #01 on PINN-ASM1." />
   <link rel="canonical" href="https://watertechexplained.tech/research.html" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="WaterTech Explained" />
   <meta property="og:url" content="https://watertechexplained.tech/research.html" />
-  <meta property="og:title" content="WaterTech Open Research — Note #04: PI-MBR Resistance Decomposition, TMP-Jump Warning &amp; 180-Day Lifecycle Control" />
-  <meta property="og:description" content="Zero-assay hollow-fiber MBR cake vs. pore resistance decomposition, +5.4 d causal EPS TMP-jump early warning (−70% RUL MAE), Meng air-scour floc-breakage paradox, and 180-day Eco-MBR-PI lifecycle optimization (0 emergency CIPs, 5.8–7.3 yr PVDF life)." />
-  <meta property="og:image" content="https://watertechexplained.tech/assets/research/note04/fig12_180day_lifecycle_control.png?v=1" />
+  <meta property="og:title" content="WaterTech Open Research — Note #05: PI-AD Anaerobic Soft-Sensing, Free-Ammonia Paradox &amp; 120-Day Biogas Control" />
+  <meta property="og:description" content="Zero-training gas-liquid charge-balance VFA/FOS-TAC observer (−90.8% OOD VFA MAE, +2.32 d causal lead), 92% 5-class fault isolation, Free-Ammonia (NH3) alkali-dosing paradox, and 120-day Eco-AD-PI biogas economics (0 crashes, #1 net profit across 3 plant regimes)." />
+  <meta property="og:image" content="https://watertechexplained.tech/assets/research/note05/fig15_120day_biogas_economics.png?v=1" />
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
   <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png" />
   <link rel="manifest" href="../../manifest.webmanifest" />
@@ -746,7 +746,16 @@
       <details class="toc-details" id="toc-details" open>
         <summary data-i18n="tocMobileToggle">Contents &amp; Open Research Series</summary>
         <div class="toc-heading" data-i18n="tocTitle">Contents</div>
-        <ul class="toc-list" id="toc-list-04">
+        <ul class="toc-list" id="toc-list-05">
+          <li><a href="#n5-abstract" data-i18n="n5TocAbstract">Abstract &amp; Provenance</a></li>
+          <li><a href="#n5-twin" data-i18n="n5TocTwin">1. 10-State AM2-NH3-pH Twin &amp; PI-AD</a></li>
+          <li><a href="#n5-exp51" data-i18n="n5TocExp51">2. Hidden VFA/FOS-TAC &amp; Early Warning</a></li>
+          <li><a href="#n5-exp52" data-i18n="n5TocExp52">3. 5-Class Faults &amp; NH₃ Paradox</a></li>
+          <li><a href="#n5-exp53" data-i18n="n5TocExp53">4. 120-Day Biogas &amp; FOS/TAC* Cliff</a></li>
+          <li><a href="#n5-limits" data-i18n="n5TocLim">5. Honest Limits &amp; Commissioning</a></li>
+          <li><a href="#n5-repro" data-i18n="n5TocRepro">6. Raw Data &amp; OpenAlex Refs</a></li>
+        </ul>
+        <ul class="toc-list" id="toc-list-04" hidden>
           <li><a href="#n4-abstract" data-i18n="n4TocAbstract">Abstract &amp; Provenance</a></li>
           <li><a href="#n4-twin" data-i18n="n4TocTwin">1. Multi-Section PVDF Twin &amp; PI-MBR</a></li>
           <li><a href="#n4-exp41" data-i18n="n4TocExp41">2. Hidden R_c/R_p &amp; TMP-Jump Warning</a></li>
@@ -785,8 +794,12 @@
 
         <div class="toc-series">
           <div class="toc-heading" data-i18n="seriesTitle">Open Research Series</div>
-          <button type="button" class="series-btn" data-switch-note="04" aria-current="page">
-            <strong data-i18n="note4Title">Note #04 (Jan 2027 · Latest)</strong>
+          <button type="button" class="series-btn" data-switch-note="05" aria-current="page">
+            <strong data-i18n="note5Title">Note #05 (Jan 2027 · Latest)</strong>
+            <span data-i18n="note5Sub">PI-AD anaerobic VFA/FOS-TAC soft-sensing, Free-Ammonia alkali paradox &amp; 120-day UASB biogas economics</span>
+          </button>
+          <button type="button" class="series-btn" data-switch-note="04">
+            <strong data-i18n="note4Title">Note #04 (Jan 2027)</strong>
             <span data-i18n="note4Sub">PI-MBR resistance decomposition, sub-critical TMP-jump warning &amp; 180-day PVDF lifecycle control</span>
           </button>
           <button type="button" class="series-btn" data-switch-note="03">
@@ -802,8 +815,8 @@
             <span data-i18n="note1Sub">PINN-ASM1 soft-sensing, DO drift detection, and Tapered Conformal-ABAC</span>
           </button>
           <div class="series-item" style="padding-left:10px;">
-            <strong data-i18n="note5Title">Note #05 (Planned)</strong>
-            <span data-i18n="note5Sub">Anaerobic UASB/AD biogas instability, VFA/alkalinity early warning &amp; foaming control</span>
+            <strong data-i18n="note6Title">Note #06 (Planned)</strong>
+            <span data-i18n="note6Sub">High-recovery RO/NF mineral scaling, antiscalant optimization &amp; industrial water reuse economics</span>
           </div>
         </div>
       </details>
@@ -811,14 +824,211 @@
 
     <main class="paper-article">
       <nav class="series-nav" aria-label="Switch Open Research Technical Note">
-        <button type="button" class="series-nav-btn" data-switch-note="04" aria-current="page" data-i18n="navNote04">Note #04 · MBR Fouling (New)</button>
+        <button type="button" class="series-nav-btn" data-switch-note="05" aria-current="page" data-i18n="navNote05">Note #05 · Biogas &amp; UASB (New)</button>
+        <button type="button" class="series-nav-btn" data-switch-note="04" data-i18n="navNote04">Note #04 · MBR Fouling</button>
         <button type="button" class="series-nav-btn" data-switch-note="03" data-i18n="navNote03">Note #03 · River Metals</button>
         <button type="button" class="series-nav-btn" data-switch-note="02" data-i18n="navNote02">Note #02 · Tropical &amp; N₂O</button>
         <button type="button" class="series-nav-btn" data-switch-note="01" data-i18n="navNote01">Note #01 · PINN-ASM1</button>
       </nav>
 
-      <!-- ===================== TECHNICAL NOTE #04 (LATEST) ===================== -->
-      <div class="note-panel" id="note-panel-04">
+      <!-- ===================== TECHNICAL NOTE #05 (LATEST) ===================== -->
+      <div class="note-panel" id="note-panel-05">
+        <header class="paper-masthead" id="n5-abstract">
+          <div class="paper-meta-line">
+            <span data-i18n="n5MetaSeries">WaterTech Open Research · Technical Note #05</span>
+            <span data-i18n="n5MetaDate">Published January 1, 2027</span>
+            <span data-i18n="n5MetaDomain">High-Rate Anaerobic Digestion, UASB Biogas Physics &amp; Acidification Control</span>
+          </div>
+          <h1 class="paper-title" data-i18n="n5Title">Physics-Informed Gas-Liquid Charge-Balance Soft-Sensing (PI-AD), 5-Class Instability &amp; pH-Drift Fault Isolation, Free-Ammonia (NH₃) Alkali-Dosing Paradox, and 120-Day Biogas Lifecycle Control in High-Rate Anaerobic Digesters</h1>
+          <p class="paper-authors" data-i18n="n5Authors"><strong>Nguyen Ngoc Huy</strong> · WaterTech Explained Applied Research (Peer-reviewed 10-state AM2-NH3-pH mechanistic Digital Twin; 120-day / 2,880-hour closed-loop biogas economics)</p>
+
+          <div class="lang-bar-inline">
+            <div class="seg-control" role="group" aria-label="Article reading language">
+              <button type="button" class="art-lang-btn" data-art-lang="en" aria-pressed="true">English Monograph</button>
+              <button type="button" class="art-lang-btn" data-art-lang="vi" aria-pressed="false">Bản Tiếng Việt</button>
+            </div>
+            <a href="note05/exp5_3_results.json" target="_blank" rel="noopener" style="font-size:var(--text-sm);font-weight:600;" data-i18n="n5AuditJsonLink">Inspect Note #05 audit JSON →</a>
+          </div>
+          <p class="lang-fallback-note" id="n5-lang-fallback-note" hidden></p>
+
+          <div class="abstract-box">
+            <p data-i18n="n5AbstractP1">High-rate anaerobic digesters and Upflow Anaerobic Sludge Blanket (UASB) reactors convert brewery, cassava/starch, and slaughterhouse wastewater into renewable CH₄ biogas at minimal power, yet remain notorious for sudden, irreversible "souring" crashes costing $40,000–$100,000+ in granular sludge re-seeding and weeks of lost treatment. Because carbonate alkalinity buffers liquid pH right up until bicarbonate collapses (the <em>Silent Acidification Cliff</em>), static SCADA pH ≤ 6.7 alarms often fire only 1–5 hours before pH drops below 6.5. Conversely, operators running high-protein slaughterhouse or manure digesters who dose caustic NaOH whenever methane slips trigger a lethal <em>Free-Ammonia (NH₃) Alkali-Dosing Paradox</em>: raising pH above 7.6 shifts NH₄⁺ into toxic unionized NH₃, poisoning acetoclastic methanogens and tripling crash frequency.</p>
+            <p data-i18n="n5AbstractP2">We construct and verify a 10-state Numba-JIT mechanistic mesophilic digester/UASB Digital Twin (<code>AM2-NH3-pH</code>, 1.14 × 10⁻¹² mM charge-balance residual, 0.3216 Nm³ CH₄/kg COD Buswell parity) and derive a zero-training, strictly causal Gas-Liquid Charge-Balance Observer (<strong>PI-AD</strong>) that infers hidden Volatile Fatty Acids (VFA) and FOS/TAC ratio from routine SCADA alone (pH, Q<sub>gas</sub>, %CO₂, %CH₄, Q<sub>in</sub>, T — zero VFA titrator). Across 18 multi-week runs, PI-AD slashes out-of-distribution VFA error by −59.0% (High-Buffer Masked) to −90.8% (Low-Buffer Cassava, 129.5 vs. 1,413.0 mg/L for HistGBR, 0 vs. 3 pre-shock false alarms) and gives +1.35 to +2.32 days causal warning before pH 6.5 (17×–58× earlier than pH 6.7). A physics-invariant 5-class classifier jumps diagnostic accuracy from 32.0% (Naive SCADA) to 92.0% (23/25), blocking 100% of ±0.35 pH-probe drift false alarms. In 120-day (2,880-hour) closed-loop benchmarks, fault-gated <strong>Eco-AD-PI</strong> wins #1 Net Profit with 0 crashes across Brewery (+$45,770), High-Protein Slaughterhouse (+$31,373 vs. −$169,634 / 3 crashes for Blind NaOH), and Low-Buffer Starch UASB (+$35,031 vs. −$158,839 / 3 crashes for 24h Daily Lab titration)—while exposing an explicit unmeasured-TAN observability boundary and buffer-dependent FOS/TAC* economic cliff.</p>
+          </div>
+
+          <div class="charter-box" data-i18n="n5CharterText">
+            <strong>Mechanistic Transparency &amp; Scientific Integrity Charter:</strong> Multi-month full-scale UASB/digester SCADA archives paired with online VFA titrations, TAN/NH₃ profiles, and commercial souring crash logs remain proprietary to industrial operators. Rather than fabricating plant records, Technical Note #05 anchors every reaction, equilibrium constant, and inhibition law in 12 peer-reviewed papers verified via OpenAlex and reports every negative finding candidly: fixed-cation VFA drift under unmeasured +140 mM TAN surges (837.5 mg/L MAE), in-distribution ML edge on stationary plants, 2/5 high-amplitude diurnal false alarms in single-hour classification, and +3.0% NDIR CO₂ calibration drift ambiguity.
+          </div>
+
+          <div class="kpi-grid" aria-label="Primary Note #05 outcomes">
+            <div class="kpi-item">
+              <strong>−90.8% / +2.32 d</strong>
+              <span data-i18n="n5Kpi1">Zero-training PI-AD OOD VFA MAE vs. HistGBR on Low-Buffer Cassava (129.5 vs. 1,413 mg/L, 0 FA) &amp; +2.32 d causal lead on gradual overloads (58× vs. pH 6.7)</span>
+            </div>
+            <div class="kpi-item">
+              <strong>92.0% (23/25)</strong>
+              <span data-i18n="n5Kpi2">5-class causal fault isolation vs. 32.0% Naive SCADA (5/5 Acidosis, NH₃, Toxicant &amp; pH-Drift; 100% ±0.35 pH drift blocked)</span>
+            </div>
+            <div class="kpi-item">
+              <strong>+$201k Swing</strong>
+              <span data-i18n="n5Kpi3">High-Protein Slaughterhouse 120-day profit: Eco-AD-PI (+$31.4k, 0 alkali, 0 crashes) vs. Blind NaOH (−$169.6k, 3 crashes, 372 mg/L NH₃)</span>
+            </div>
+            <div class="kpi-item">
+              <strong>0 Crashes / #1</strong>
+              <span data-i18n="n5Kpi4">Eco-AD-PI wins #1 Net Profit across all 3 industrial regimes; exposes buffer-dependent FOS/TAC* cliff (0.52 Starch vs. 0.80 Brewery)</span>
+            </div>
+          </div>
+        </header>
+
+        <section class="paper-section" id="n5-twin">
+          <h2 data-i18n="n5S1Title">1. 10-State AM2-NH3-pH Digital Twin &amp; Zero-Training Charge-Balance Observer (PI-AD)</h2>
+          <p data-i18n="n5S1P1">Extending Bernard et al. (2001) AM2 with IWA ADM1 (Batstone et al., 2002) gas–liquid mass transfer, Lettinga et al. (1980) UASB granular retention (α<sub>ret</sub> = 0.08, SRT ≈ 12.5 × HRT), and Rajagopal et al. (2013) / Angelidaki &amp; Ahring (1993) non-competitive free-ammonia inhibition (K<sub>I,NH3</sub> = 185 mg N/L), <code>AM2-NH3-pH</code> solves 10 continuous states at 3.75-minute RK4 resolution coupled to exact Newton–Raphson electroneutrality (Z<sub>strong</sub> + [NH₄⁺] + [H⁺] = [HCO₃⁻] + [VFA⁻] + [OH⁻], verified to 1.14 × 10⁻¹² mM residual). Steady-state parity reproduces Buswell methane conservation (0.3216 Nm³ CH₄/kg COD, 63.2% CH₄, pH 7.17, VFA 259 mg/L, TAC 3,765 mg CaCO₃/L, FOS/TAC 0.069) and naturally produces both the <em>Silent Acidification Cliff</em> (+1.46 d FOS/TAC lead before pH 6.5, crashing to pH 4.08) and the <em>Free-Ammonia Alkali Paradox</em>.</p>
+          <p data-i18n="n5S1P2"><strong>Zero-Training PI-AD Soft-Sensor:</strong> Combining Henry's law for dissolved CO₂ (plus dynamic transfer offset Q<sub>gas</sub>·y<sub>CO2</sub> / (22.414·V<sub>liq</sub>·k<sub>L</sub>a<sub>CO2</sub>)) with the carbonate Henderson–Hasselbalch relation recovers true bicarbonate alkalinity [HCO₃⁻] directly from routine SCADA pH, Q<sub>gas</sub>, %CO₂, and T. After a 24-hour healthy self-anchor of the reactor's net cation pool Ẑ<sub>eff,0</sub> (propagated across metered alkali dosing), electroneutrality subtraction reconstructs hidden VFA and FOS/TAC continuously with zero historical training data and zero online VFA analyzer.</p>
+
+          <figure class="sci-figure">
+            <button type="button" class="fig-trigger" data-fig-src="note05/fig13_ad_vfa_early_warning.png?v=1" data-fig-title="Figure 13 — Physics-Informed VFA / FOS-TAC Soft-Sensing (PI-AD) & Silent Acidification Cliff Early Warning">
+              <img src="note05/fig13_ad_vfa_early_warning.png?v=1" alt="Figure 13: Four-panel plot showing High-Buffer Masked Crash VFA vs pH lag, Gradual Ramp +2.32 d causal FOS/TAC lead, 6-regime VFA MAE including honest unmeasured-TAN limit, and warning lead times." loading="lazy" />
+            </button>
+            <figcaption data-i18n="fig13Cap"><strong>Figure 13.</strong> Strictly causal PI-AD VFA/FOS-TAC soft-sensing across 18 runs (σ<sub>pH</sub> = 0.02, σ<sub>CO2</sub> = 0.45%, zero VFA meter). (a) High-Buffer Masked Crash (Z₀ = 82 mM): liquid pH stays above 6.8 while hidden VFA surges past 2,500 mg/L; PI-AD tracks true VFA closely (−59% MAE vs. HistGBR) and alarms +1.35 d before pH 6.5 (17× earlier than pH 6.7). (b) Gradual Ramp (+28%/d): PI-AD warns +2.32 d ahead of pH 6.5 vs. +0.04 d for SCADA pH 6.7 (58× earlier). (c) 6-regime VFA MAE: zero-training PI-AD crushes OOD ML on Low-Buffer Cassava (−90.8% vs. HistGBR; 161.8 mg/L even at ±15% parameter mismatch) while candidly showing fixed-cation degradation (837.5 mg/L) under an unmeasured +140 mM TAN surge. (d) Warning lead times before pH 6.5, flagging HistGBR's 3/3 pre-shock false alarms on Low-Buffer Cassava (click to enlarge 300 DPI).</figcaption>
+          </figure>
+        </section>
+
+        <section class="paper-section" id="n5-exp51">
+          <h2 data-i18n="n5S2Title">2. Experiment 5.1: Hidden VFA / FOS-TAC Soft-Sensing Across 6 Industrial Regimes</h2>
+          <p data-i18n="n5S2P1">We benchmark zero-training PI-AD (plus a brutal ±15% K<sub>H</sub>/k<sub>L</sub>a/Z₀ parameter-mismatch audit) against strictly causal supervised Ridge, HistGBR, and MLP models trained on 8 normal-buffer brewery/food runs (Z₀ = 48–56 mM, zero calendar-day leakage) across 6 operating regimes (3 diurnal-phase seeds each = 18 runs):</p>
+
+          <div class="seg-control" role="group" aria-label="Experiment 5.1 view" id="n5-exp51-tabs" style="margin-bottom: 12px;">
+            <button type="button" data-n51="vfa" aria-pressed="true" data-i18n="n51TabVfa">Hidden VFA Soft-Sensing MAE (6 Regimes)</button>
+            <button type="button" data-n51="lead" aria-pressed="false" data-i18n="n51TabLead">FOS/TAC Accuracy &amp; Causal Warning Lead</button>
+          </div>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-n51">
+            <table class="sci-table" id="n51-table">
+              <caption id="cap-n51"></caption>
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="muted-note" id="n51-takeaway" style="margin-top:10px;"></p>
+        </section>
+
+        <section class="paper-section" id="n5-exp52">
+          <h2 data-i18n="n5S3Title">3. Experiment 5.2: 5-Class Fault Isolation, Free-Ammonia Paradox &amp; Sensor-Drift Guard</h2>
+          <p data-i18n="n5S3P1">In full-scale plants, dropping methane or shifting pH can stem from five physically opposite causes: Healthy Diurnal Swings, Organic Overload Acidosis, Free-Ammonia (FAN/NH₃) "Inhibited Steady State" (Angelidaki &amp; Ahring, 1993 — alkaline pH ≥ 7.40 ticking UP while CH₄ yield slips!), Methanogenic Toxicant Slugs (CH₄ collapse without prior acidogenesis gas surge), or a ±0.35 pH-Probe Calibration Drift (pH shifts sharply while biogas %CO₂ and CH₄ yield stay flat). Toggle below across the 25-case fault matrix, the 20-day Free-Ammonia alkali-dosing clinical paradox, and the sensor-drift audit:</p>
+
+          <div class="seg-control" role="group" aria-label="Experiment 5.2 view" id="n5-exp52-tabs" style="margin-bottom: 12px;">
+            <button type="button" data-n52="paradox" aria-pressed="true" data-i18n="n52TabParadox">Free-Ammonia (NH₃) Alkali Paradox</button>
+            <button type="button" data-n52="faults" aria-pressed="false" data-i18n="n52TabFaults">25-Case 5-Class Recall Audit</button>
+            <button type="button" data-n52="drift" aria-pressed="false" data-i18n="n52TabDrift">pH &amp; %CO₂ Sensor-Drift Guard</button>
+          </div>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-n52">
+            <table class="sci-table" id="n52-table">
+              <caption id="cap-n52"></caption>
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="muted-note" id="n52-takeaway" style="margin-top:10px;"></p>
+
+          <figure class="sci-figure">
+            <button type="button" class="fig-trigger" data-fig-src="note05/fig14_fault_isolation_ammonia_paradox.png?v=1" data-fig-title="Figure 14 — 5-Class Anaerobic Fault Isolation, Free-Ammonia Alkali-Dosing Paradox & pH-Drift Guard">
+              <img src="note05/fig14_fault_isolation_ammonia_paradox.png?v=1" alt="Figure 14: Four-panel plot showing 92% 5-class PI-AD confusion matrix vs 32% Naive SCADA, per-class recall bars, 20-day Plant A vs Plant B Free-Ammonia caustic crash paradox, and pH/CO2 sensor drift audit." loading="lazy" />
+            </button>
+            <figcaption data-i18n="fig14Cap"><strong>Figure 14.</strong> (a, b) 25-case 5-class causal fault isolation: PI-AD reaches 92.0% (23/25) vs. 32.0% (8/25) for Naive SCADA, achieving 5/5 on Acidosis, NH₃ Inhibition, Toxicant Slug, and pH-Probe Drift while honestly showing 2/5 high-swing Healthy diurnal misses. (c) Clinical Paradox (20-day audit): under Plant A (2.55× organic shock), PI-AD pairs NaHCO₃ + feed equalization to save the digester (0 crashes, +$0.8k vs. −$54k Do Nothing / −$61k Blind NaOH); under Plant B (Free-Ammonia wave at pH 7.6), Blind Caustic NaOH spikes NH₃ to 427 mg/L and crashes the reactor (−$66k), whereas PI-AD withholds alkali, trims N-load, cuts peak NH₃ −54.5% (194 mg/L), and avoids crashes. (d) Gas-liquid consistency gate blocks 100% of ±0.35 pH drift (2,554 mg/L unguarded VFA hallucination) while honestly flagging +3.0% NDIR CO₂ drift ambiguity (click to enlarge 300 DPI).</figcaption>
+          </figure>
+        </section>
+
+        <section class="paper-section" id="n5-exp53">
+          <h2 data-i18n="n5S4Title">4. Experiment 5.3: 120-Day Biogas Lifecycle Economics &amp; Interactive FOS/TAC* Cliff Explorer</h2>
+          <p data-i18n="n5S4P1">We close the control loop across 120 continuous operating days (2,880 hours per run) on three contrasting industrial plants — <strong>Brewery Batch Overloads</strong> (4× 5-day 2.42× COD shocks, Z₀ = 52 mM), <strong>High-Protein Slaughterhouse</strong> (3× 14-day TAN 180 → 460 mM blood/offal waves), and <strong>Low-Buffer Starch UASB</strong> (soft-water Z₀ = 27 mM + 4× cassava pulses) — scoring true <strong>120-Day Net Profit</strong> = CH₄ Revenue ($0.34/Nm³) − Alkali Cost ($37.8/kmol NaHCO₃, $24.0/kmol NaOH) − Equalization/Bypass Cost ($0.12/kg COD) − Souring Crash Re-Seed Penalty ($65,000/event):</p>
+
+          <div class="seg-control" role="group" aria-label="120-day biogas benchmark scenario" id="n5-exp53-tabs" style="margin-bottom: 12px;">
+            <button type="button" data-n53="Brewery_Batch_Overloads" aria-pressed="true" data-i18n="n53ScenBrew">Brewery Batch Shocks</button>
+            <button type="button" data-n53="High_Protein_Slaughterhouse" aria-pressed="false" data-i18n="n53ScenSlaugh">High-Protein Slaughterhouse</button>
+            <button type="button" data-n53="LowBuffer_Starch_UASB" aria-pressed="false" data-i18n="n53ScenStarch">Low-Buffer Starch UASB</button>
+          </div>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-n53">
+            <table class="sci-table" id="n53-table">
+              <caption id="cap-n53"></caption>
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="muted-note" id="n53-takeaway" style="margin-top:10px;"></p>
+
+          <p data-i18n="n5S4P2"><strong>Interactive 120-Day Biogas Profit &amp; Buffer-Dependent FOS/TAC* Economic Cliff Explorer:</strong> Slide Eco-AD-PI's acidification trigger threshold FOS/TAC* from 0.16 to 1.05 across all three industrial regimes below to inspect live CH₄ revenue, alkali/bypass costs, low-pH hours, and the exact cliff where Low-Buffer Starch UASB plunges from +$36,756 (0.52) to −$28,583 (0.80, 1 crash) and −$224,662 (1.05, 4 crashes):</p>
+
+          <div class="workbench" aria-label="Interactive 120-Day Biogas Profit and FOS/TAC Cliff Explorer">
+            <div class="workbench-controls">
+              <div class="seg-control" role="group" aria-label="Biogas plant scenario" id="n5-pareto-scen-tabs">
+                <button type="button" data-n5sc="LowBuffer_Starch_UASB" aria-pressed="true" data-i18n="n53ScenStarch">Low-Buffer Starch UASB</button>
+                <button type="button" data-n5sc="Brewery_Batch_Overloads" aria-pressed="false" data-i18n="n53ScenBrew">Brewery Batch Shocks</button>
+                <button type="button" data-n5sc="High_Protein_Slaughterhouse" aria-pressed="false" data-i18n="n53ScenSlaugh">High-Protein Slaughterhouse</button>
+              </div>
+              <div class="slider-group">
+                <label for="n5-pareto-slider">
+                  <span data-i18n="n5SliderLabel">Eco-AD-PI Trigger FOS/TAC* (Lower = Extra Alkali/Bypass; Higher = Crash Cliff!)</span>
+                  <span id="n5-pareto-point-name">FOS/TAC* = 0.42</span>
+                </label>
+                <input type="range" id="n5-pareto-slider" min="0" max="7" step="1" value="3" aria-valuetext="FOS/TAC* 0.42" />
+              </div>
+            </div>
+            <div class="pareto-grid">
+              <div class="pareto-svg-wrap">
+                <svg id="n5-pareto-svg" viewBox="0 0 480 280" role="img" aria-label="Interactive 120-Day Biogas Net Profit versus FOS/TAC Trigger Frontier"></svg>
+              </div>
+              <div class="pareto-readout" id="n5-pareto-readout"></div>
+            </div>
+          </div>
+
+          <figure class="sci-figure">
+            <button type="button" class="fig-trigger" data-fig-src="note05/fig15_120day_biogas_economics.png?v=1" data-fig-title="Figure 15 — 120-Day Closed-Loop Industrial Biogas Economics, Crash Prevention & FOS/TAC* Cliff">
+              <img src="note05/fig15_120day_biogas_economics.png?v=1" alt="Figure 15: Four-panel plot showing 120-day net profit across 3 industrial biogas plants, Brewery pH crash prevention, Slaughterhouse NH3 spikes under Blind NaOH, and buffer-dependent FOS/TAC economic cliff." loading="lazy" />
+            </button>
+            <figcaption data-i18n="fig15Cap"><strong>Figure 15.</strong> 120-day (2,880-hour) closed-loop biogas economics across 3 industrial plant regimes. (a) Fault-gated Eco-AD-PI ranks #1 with 0 crashes in EVERY regime (+$45.8k Brewery, +$31.4k Slaughterhouse, +$35.0k Starch UASB), beating Blind NaOH by +$201,007 on High-Protein Slaughterhouse and beating Daily 24h Lab Titration by +$193,870 on Low-Buffer Starch UASB (where 24h titration lag suffers 3 crashes!). (b) Brewery closed-loop pH: Eco-AD-PI keeps pH &gt; 7.05 across all 4 batch shocks (0 vs. 2 crashes). (c) High-Protein Slaughterhouse: Blind NaOH spikes toxic NH₃ up to 372 mg/L (3 crashes, −$169.6k), while Eco-AD-PI doses $0 alkali and trims N-load. (d) Buffer-dependent FOS/TAC* cliff: Starch UASB peaks at 0.52 (+$36.8k) then collapses past 0.65 to −$224.7k (4 crashes), while the cross-regime safe zone 0.30–0.52 holds 0 crashes everywhere (click to enlarge 300 DPI).</figcaption>
+          </figure>
+        </section>
+
+        <section class="paper-section" id="n5-limits">
+          <h2 data-i18n="n5S5Title">5. Honest Limitations, Negative Results &amp; Field Commissioning Protocol</h2>
+          <p data-i18n="n5S5Intro">Following our Scientific Integrity Charter, five concrete physical boundaries and commissioning prerequisites govern industrial UASB/digester deployment:</p>
+          <ol>
+            <li data-i18n="n5Lim1"><strong>Peer-reviewed 10-state mechanistic twin vs. proprietary commercial crash logs:</strong> While AM2-NH3-pH verifies exact electroneutrality and Buswell methane conservation, real digesters also experience LCFA lipid foaming, UASB granule washout under high upflow velocity, and sulfide (H₂S) inhibition not yet modeled separately from lumped S<sub>tox</sub>.</li>
+            <li data-i18n="n5Lim2"><strong>Unmeasured TAN cation-pool shift breaks fixed-Z₀ VFA estimation:</strong> When influent TAN surges +140 mM (+1,960 mg N/L) without measurement, the real cation pool Z<sub>eff</sub> = Z<sub>strong</sub> + [NH₄⁺] expands invisibly, pushing fixed-Z₀ PI-AD VFA MAE to 837.5 mg/L. High-protein plants MUST anchor Z<sub>eff</sub> via weekly lab TAC/TAN titration and ALWAYS keep the alkaline Free-Ammonia alkali-lockout gate active (pH ≥ 7.40).</li>
+            <li data-i18n="n5Lim3"><strong>NDIR %CO₂ calibration drift remains ambiguous without gas span checks:</strong> While the gas-liquid consistency gate catches 100% of ±0.35 pH-probe drift, an uncalibrated +3.0% NDIR %CO₂ drift mimics a Toxicant Slug. Quarterly zero/span NDIR biogas calibration is mandatory.</li>
+            <li data-i18n="n5Lim4"><strong>High-amplitude diurnal swings need 24-hour yield smoothing:</strong> Two healthy high-swing diurnal cases (±12%–14% flow) briefly clipped the instantaneous single-hour CH₄ yield floor (92.0% overall accuracy). Field PLCs should evaluate Q<sub>CH4</sub>/Q<sub>in</sub> over a rolling 24-hour window.</li>
+            <li data-i18n="n5Lim5"><strong>In-distribution ML advantage on stationary plants &amp; universal FOS/TAC* commissioning:</strong> On stationary plants with constant buffer and rich historical VFA titration logs, supervised HistGBR (63.5 mg/L) beats zero-shot PI-AD (173.3 mg/L). Deploy PI-AD as the universal OOD safety backbone and fault gate, setting FOS/TAC* = 0.30–0.40 for low-buffer cassava/starch UASBs and 0.40–0.55 for well-buffered breweries.</li>
+          </ol>
+        </section>
+
+        <section class="paper-section" id="n5-repro">
+          <h2 data-i18n="n5S6Title">6. Raw Audit Data &amp; OpenAlex-Verified Primary References</h2>
+          <p data-i18n="n5S6P1">All tables, 300-DPI figures, and the interactive 120-Day Biogas FOS/TAC* Cliff Explorer in Technical Note #05 trace deterministically to the unmodified experiment JSON outputs below:</p>
+          <div class="artifact-links">
+            <a href="note05/exp5_1_results.json" target="_blank" rel="noopener">exp5_1_results.json (18-Run VFA &amp; Lead-Time Audit)</a>
+            <a href="note05/exp5_2_results.json" target="_blank" rel="noopener">exp5_2_results.json (5-Class Faults, NH₃ Paradox &amp; Drift)</a>
+            <a href="note05/exp5_3_results.json" target="_blank" rel="noopener">exp5_3_results.json (120-Day Biogas Economics &amp; Frontier)</a>
+            <a href="../../simulations/uasb_biogas_lab.html" data-i18n="tryUasbLabLink">Open interactive 60fps UASB Biogas Lab →</a>
+          </div>
+          <h3 data-i18n="n5RefsHeading">Primary Literature References (12 Canonical DOIs Verified via OpenAlex)</h3>
+          <ol class="ref-list">
+            <li>Batstone, D. J., Keller, J., Angelidaki, I., Kalyuzhnyi, S. V., Pavlostathis, S. G., Rozzi, A., Sanders, W. T. M., Siegrist, H., &amp; Vavilin, V. A. (2002). The IWA Anaerobic Digestion Model No 1 (ADM1). <em>Water Science &amp; Technology</em>, 45(10), 65–73. <a href="https://doi.org/10.2166/wst.2002.0292" target="_blank" rel="noopener">doi:10.2166/wst.2002.0292</a></li>
+            <li>Bernard, O., Hadj-Sadok, Z., Dochain, D., Genovesi, A., &amp; Steyer, J.-P. (2001). Dynamical model development and parameter identification for an anaerobic wastewater treatment process. <em>Biotechnology and Bioengineering</em>, 75(4), 424–438. <a href="https://doi.org/10.1002/bit.10036" target="_blank" rel="noopener">doi:10.1002/bit.10036</a></li>
+            <li>Chen, Y., Cheng, J. J., &amp; Creamer, K. S. (2008). Inhibition of anaerobic digestion process: A review. <em>Bioresource Technology</em>, 99(10), 4044–4064. <a href="https://doi.org/10.1016/j.biortech.2007.01.057" target="_blank" rel="noopener">doi:10.1016/j.biortech.2007.01.057</a></li>
+            <li>Appels, L., Baeyens, J., Degrève, J., &amp; Dewil, R. (2008). Principles and potential of the anaerobic digestion of waste-activated sludge. <em>Progress in Energy and Combustion Science</em>, 34(6), 755–781. <a href="https://doi.org/10.1016/j.pecs.2008.06.002" target="_blank" rel="noopener">doi:10.1016/j.pecs.2008.06.002</a></li>
+            <li>Lettinga, G., van Velsen, A. F. M., Hobma, S. W., de Zeeuw, W., &amp; Klapwijk, A. (1980). Use of the upflow sludge blanket (USB) reactor concept for biological wastewater treatment, especially for anaerobic treatment. <em>Biotechnology and Bioengineering</em>, 22(4), 699–734. <a href="https://doi.org/10.1002/bit.260220402" target="_blank" rel="noopener">doi:10.1002/bit.260220402</a></li>
+            <li>Rajagopal, R., Massé, D. I., &amp; Singh, G. (2013). A critical review on inhibition of anaerobic digestion process by excess ammonia. <em>Bioresource Technology</em>, 143, 632–641. <a href="https://doi.org/10.1016/j.biortech.2013.06.030" target="_blank" rel="noopener">doi:10.1016/j.biortech.2013.06.030</a></li>
+            <li>Angelidaki, I., &amp; Ahring, B. K. (1993). Thermophilic anaerobic digestion of livestock waste: the effect of ammonia. <em>Applied Microbiology and Biotechnology</em>, 38(4), 560–564. <a href="https://doi.org/10.1007/bf00242955" target="_blank" rel="noopener">doi:10.1007/bf00242955</a></li>
+            <li>Franke-Whittle, I. H., Walter, A., Ebner, C., &amp; Insam, H. (2014). Investigation into the effect of high concentrations of volatile fatty acids in anaerobic digestion on methanogenic communities. <em>Waste Management</em>, 34(11), 2080–2089. <a href="https://doi.org/10.1016/j.wasman.2014.07.020" target="_blank" rel="noopener">doi:10.1016/j.wasman.2014.07.020</a></li>
+            <li>Jiang, Y., McAdam, E. J., Zhang, Y., Heaven, S., Banks, C., &amp; Longhurst, P. (2019). Ammonia inhibition and toxicity in anaerobic digestion: A critical review. <em>Journal of Water Process Engineering</em>, 32, 100899. <a href="https://doi.org/10.1016/j.jwpe.2019.100899" target="_blank" rel="noopener">doi:10.1016/j.jwpe.2019.100899</a></li>
+            <li>Boe, K., Batstone, D. J., Steyer, J.-P., &amp; Angelidaki, I. (2010). State indicators for monitoring the anaerobic digestion process. <em>Water Research</em>, 44(20), 5973–5980. <a href="https://doi.org/10.1016/j.watres.2010.07.043" target="_blank" rel="noopener">doi:10.1016/j.watres.2010.07.043</a></li>
+            <li>Jimenez, J., Latrille, É., Harmand, J., et al. (2015). Instrumentation and control of anaerobic digestion processes: a review and some research challenges. <em>Reviews in Environmental Science and Bio/Technology</em>, 14(4), 615–648. <a href="https://doi.org/10.1007/s11157-015-9382-6" target="_blank" rel="noopener">doi:10.1007/s11157-015-9382-6</a></li>
+            <li>Steyer, J.-P., Bouvier, J. C., Conte, T. S., Gras, P., &amp; Sousbie, P. (2002). Evaluation of a four year experience with a fully instrumented anaerobic digestion process. <em>Water Science &amp; Technology</em>, 45(4–5), 495–502. <a href="https://doi.org/10.2166/wst.2002.0654" target="_blank" rel="noopener">doi:10.2166/wst.2002.0654</a></li>
+          </ol>
+        </section>
+      </div>
+
+      <!-- ===================== TECHNICAL NOTE #04 ===================== -->
+      <div class="note-panel" id="note-panel-04" hidden="until-found">
         <header class="paper-masthead" id="n4-abstract">
           <div class="paper-meta-line">
             <span data-i18n="n4MetaSeries">WaterTech Open Research · Technical Note #04</span>
@@ -1816,6 +2026,121 @@
         }
       };
 
+      /* Exact Verified Data for Technical Note #05 (exp5_1, exp5_2, exp5_3 JSON) */
+      const DATA_N5 = {
+        exp51: {
+          vfa: [
+            { row: "Brewery Step Overload (ID, Z₀=52)", rowVi: "Bia Sốc tải bậc thang (ID, Z₀=52)", rid: "115.6", hgb: "63.5 ★", mlp: "75.8", pi: "173.3", mis: "271.1", vs: "Honest ID ML edge", vsVi: "Ưu thế ML trong phân bố", hl: false },
+            { row: "Gradual Ramp +28%/d (ID, Z₀=52)", rowVi: "Tăng tải dốc +28%/ng (ID, Z₀=52)", rid: "134.9", hgb: "124.4", mlp: "124.0 ★", pi: "167.8", mis: "289.1", vs: "Honest ID ML edge", vsVi: "Ưu thế ML trong phân bố", hl: false },
+            { row: "Low-Buffer Cassava Mill (OOD, Z₀=26)", rowVi: "Tinh bột sắn Kiềm thấp (OOD, Z₀=26)", rid: "815.2", hgb: "1,413.0", mlp: "726.9", pi: "129.5 ★", mis: "161.8 ★", vs: "−90.8% HGB / −82.2% MLP ★", vsVi: "−90,8% HGB / −82,2% MLP ★", hl: true },
+            { row: "High-Buffer Masked Crash (OOD, Z₀=82)", rowVi: "Đệm cao Ẩn tụt pH (OOD, Z₀=82)", rid: "673.8", hgb: "523.8", mlp: "544.1", pi: "214.5 ★", mis: "372.0 ★", vs: "−59.0% HGB / −60.6% MLP ★", vsVi: "−59,0% HGB / −60,6% MLP ★", hl: true },
+            { row: "Heater Failure 35→28 °C (OOD)", rowVi: "Hỏng gia nhiệt 35→28 °C (OOD)", rid: "113.5 ★", hgb: "183.3", mlp: "124.7", pi: "176.7", mis: "268.2", vs: "−37.1% FOS/TAC MAE ★", vsVi: "−37,1% sai số FOS/TAC ★", hl: false },
+            { row: "Unmeasured +140 mM TAN Surge (Limit)", rowVi: "Sốc TAN +140 mM không đo (Giới hạn)", rid: "843.0", hgb: "562.6", mlp: "674.1", pi: "837.5", mis: "851.7", vs: "Honest TAN boundary", vsVi: "Giới hạn trung thực (TAN)", warn: true, hl: false }
+          ],
+          lead: [
+            { row: "Brewery Step Overload (ID)", rowVi: "Bia Sốc tải bậc thang (ID)", phd: "Day 4.76", ftH: "0.060", ftP: "0.079", l67: "+0.10 d", lH: "+1.18 d", lP: "+1.01 d (10×) ★", fa: "0 / 0 ★", hl: true },
+            { row: "Gradual Ramp +28%/d (ID)", rowVi: "Tăng tải dốc +28%/ng (ID)", phd: "Day 10.81", ftH: "0.061", ftP: "0.062", l67: "+0.04 d", lH: "+2.46 d", lP: "+2.32 d (58×) ★", fa: "0 / 0 ★", hl: true },
+            { row: "Low-Buffer Cassava (OOD)", rowVi: "Tinh bột sắn Kiềm thấp (OOD)", phd: "Day 3.57", ftH: "0.500", ftP: "0.083 ★", l67: "+0.22 d", lH: "+2.49 d (FA!)", lP: "+0.18 d (fast cliff)", lPVi: "+0,18 d (vách dốc)", fa: "3 / 0 ★", warn: true, hl: true },
+            { row: "High-Buffer Masked (OOD)", rowVi: "Đệm cao Ẩn tụt pH (OOD)", phd: "Day 5.26", ftH: "0.157", ftP: "0.079 ★", l67: "+0.08 d", lH: "+0.92 d", lP: "+1.35 d (17×) ★", fa: "0 / 0 ★", hl: true },
+            { row: "Heater Failure 28 °C (OOD)", rowVi: "Hỏng gia nhiệt 28 °C (OOD)", phd: "Day 5.81", ftH: "0.124", ftP: "0.078 ★", l67: "+0.18 d", lH: "+1.51 d", lP: "+1.50 d (8.3×) ★", fa: "0 / 0 ★", hl: true },
+            { row: "Unmeasured TAN Surge (Limit)", rowVi: "Sốc TAN không đo (Giới hạn)", phd: "Alkaline", phdVi: "Kiềm tính", ftH: "0.042", ftP: "0.072", l67: "N/A", lH: "N/A", lP: "Use NH₃ Gate", lPVi: "Dùng cổng NH₃", fa: "0 / 0", hl: false }
+          ]
+        },
+        exp52: {
+          paradox: [
+            { row: "Plant A (Acidosis) · Do Nothing", rowVi: "Trạm A (Toan hóa) · Không can thiệp", diag: "Acidosis", ch4: "1,403", mph: "5.94", nh3: "7.5", cr: "1 (CRASH)", alk: "$0", net: "−$53,652", warn: true, hl: false },
+            { row: "Plant A (Acidosis) · Blind NaOH", rowVi: "Trạm A (Toan hóa) · Châm xút mù", diag: "Acidosis", ch4: "1,394", mph: "5.92", nh3: "43.2", cr: "1 (CRASH)", alk: "$7,272", net: "−$61,073", warn: true, hl: false },
+            { row: "Plant A (Acidosis) · PI-AD Targeted", rowVi: "Trạm A (Toan hóa) · PI-AD Đích danh", diag: "Acidosis ★", ch4: "1,077", mph: "6.65 ★", nh3: "20.4", cr: "0 ★", alk: "$4,234", net: "+$767 ★", hl: true },
+            { row: "Plant B (NH₃ Inhib.) · Do Nothing", rowVi: "Trạm B (Độc NH₃) · Không can thiệp", diag: "NH₃ Inhib.", ch4: "715", mph: "7.60", nh3: "275.1", cr: "0 (>30d risk)", crVi: "0 (nguy cơ >30d)", alk: "$0", net: "+$5,304", hl: false },
+            { row: "Plant B (NH₃ Inhib.) · Blind NaOH ⚠️", rowVi: "Trạm B (Độc NH₃) · Châm xút mù ⚠️", diag: "NH₃ Inhib.", ch4: "727", mph: "7.60", nh3: "427.1 (+55%!)", cr: "1 (FATAL!)", alk: "$6,498", net: "−$66,374", warn: true, hl: false },
+            { row: "Plant B (NH₃ Inhib.) · PI-AD Targeted", rowVi: "Trạm B (Độc NH₃) · PI-AD Khóa kiềm", diag: "NH₃ Inhib. ★", ch4: "636", mph: "7.60", nh3: "194.4 (−55%) ★", cr: "0 ★", alk: "$19 ★", net: "+$3,189 ★", hl: true }
+          ],
+          faults: [
+            { row: "Healthy Diurnal Swings (5 Cases)", rowVi: "Dao động ngày–đêm khỏe (5 ca)", nv: "100% (5/5)", pi: "60% (3/5)", note: "2 high-swing (±12–14%) cases clipped 1h floor → use 24h MA", noteVi: "2 ca dao động mạnh (±12–14%) chạm ngưỡng 1h → dùng TB 24h", warn: true, hl: false },
+            { row: "Organic Overload Acidosis (5 Cases)", rowVi: "Quá tải hữu cơ toan hóa (5 ca)", nv: "60% (3/5)", pi: "100% (5/5) ★", note: "Early Q_gas surge + %CO₂ jump separates from toxicant", noteVi: "Q_gas tăng trước + %CO₂ vọt giúp tách hẳn sốc độc", hl: true },
+            { row: "Free-Ammonia NH₃ Inhibition (5 Cases)", rowVi: "Ức chế Amoniac tự do NH₃ (5 ca)", nv: "0% (0/5)", pi: "100% (5/5) ★", note: "Alkaline pH ≥ 7.40 ticking UP while CH₄ yield slips", noteVi: "pH kiềm ≥ 7,40 nhích LÊN khi hiệu suất CH₄ tụt", hl: true },
+            { row: "Methanogenic Toxicant Slug (5 Cases)", rowVi: "Sốc độc chất ức chế sinh khí (5 ca)", nv: "0% (0/5)", pi: "100% (5/5) ★", note: "CH₄ plunges without prior acidogenesis gas surge", noteVi: "CH₄ sụp sâu mà không có pha tăng lưu lượng khí axit hóa", hl: true },
+            { row: "pH-Probe Calibration Drift (5 Cases)", rowVi: "Trôi hiệu chuẩn đầu dò pH (5 ca)", nv: "0% (0/5)", pi: "100% (5/5) ★", note: "Sharp |ΔpH| ≥ 0.18 contradicted by flat %CO₂ &amp; CH₄", noteVi: "Lệch |ΔpH| ≥ 0,18 mâu thuẫn với %CO₂ &amp; CH₄ đứng yên", hl: true },
+            { row: "Overall 25-Case 5-Class Accuracy", rowVi: "Tổng độ chính xác 5 lớp (25 ca)", nv: "32.0% (8/25)", pi: "92.0% (23/25) ★", note: "Zero training data; pure stoichiometric invariants", noteVi: "0 dữ liệu huấn luyện; thuần bất biến hóa học khí–lỏng", hl: true }
+          ],
+          drift: [
+            { row: "No Drift Baseline", rowVi: "Chuẩn nền (Không trôi)", vfa: "137.3", ft: "0.039", fa: "0 h", gate: "Healthy ★", blk: "Yes ★", blkVi: "An toàn ★", hl: false },
+            { row: "pH Probe Drift −0.35 (Unguarded)", rowVi: "Trôi đầu dò pH −0,35 (Không bảo vệ)", vfa: "2,554.2", ft: "1.610", fa: "157 h", gate: "pH_Probe_Drift ★", blk: "Blocked ✓ ★", blkVi: "Đã chặn ✓ ★", warn: true, hl: true },
+            { row: "pH Probe Drift +0.35 (Unguarded)", rowVi: "Trôi đầu dò pH +0,35 (Không bảo vệ)", vfa: "236.5", ft: "0.066", fa: "0 h", gate: "pH_Probe_Drift ★", blk: "Blocked ✓ ★", blkVi: "Đã chặn ✓ ★", hl: true },
+            { row: "NDIR %CO₂ Drift +3.0% (Honest Limit)", rowVi: "Trôi máy đo %CO₂ +3,0% (Giới hạn)", vfa: "208.0", ft: "0.056", fa: "0 h", gate: "Toxicant_Slug (Amb.)", gateVi: "Toxicant_Slug (Mơ hồ)", blk: "No — Calibrate NDIR!", blkVi: "Chưa — Hiệu chuẩn NDIR!", warn: true, hl: false }
+          ]
+        },
+        exp53: {
+          benchmarks: {
+            Brewery_Batch_Overloads: [
+              { row: "Open Loop Constant Feed", rowVi: "Vòng hở Nạp đều", net: "−$82,327", ch4: "$47,673", alk: "$0", byp: "$0", cr: "2 ($130k)", lph: "15 h", warn: true, hl: false },
+              { row: "Naive pH ≤ 6.6 Alarm", rowVi: "Báo động pH ≤ 6,6 ngây thơ", net: "−$85,332", ch4: "$46,568", alk: "$835", byp: "$1,066", cr: "2 ($130k)", lph: "45 h", warn: true, hl: false },
+              { row: "Blind NaOH pH Controller", rowVi: "Châm xút NaOH mù theo pH", net: "+$42,028", ch4: "$48,636", alk: "$6,608", byp: "$0", cr: "0", lph: "0 h", hl: false },
+              { row: "Conservative 60% OLR", rowVi: "An toàn cực đoan (60% tải)", net: "+$7,613", ch4: "$29,084", alk: "$0", byp: "$21,471", cr: "0", lph: "0 h", hl: false },
+              { row: "Daily Lab FOS/TAC (24h lag)", rowVi: "Chuẩn độ Lab 1 lần/ngày (trễ 24h)", net: "+$44,736", ch4: "$47,395", alk: "$1,292", byp: "$1,367", cr: "0", lph: "0 h", hl: false },
+              { row: "Eco-AD-PI (Default 0.30)", rowVi: "Eco-AD-PI (Mặc định 0,30)", net: "+$45,770 ★", ch4: "$47,710", alk: "$902 ★", byp: "$1,037", cr: "0 ★", lph: "0 h ★", hl: true }
+            ],
+            High_Protein_Slaughterhouse: [
+              { row: "Open Loop Constant Feed", rowVi: "Vòng hở Nạp đều", net: "−$29,879", ch4: "$35,121", alk: "$0", byp: "$0", cr: "1 ($65k)", lph: "0 h", warn: true, hl: false },
+              { row: "Naive pH ≤ 6.6 Alarm", rowVi: "Báo động pH ≤ 6,6 ngây thơ", net: "−$29,879", ch4: "$35,121", alk: "$0", byp: "$0", cr: "1 ($65k)", lph: "0 h", warn: true, hl: false },
+              { row: "Blind NaOH pH Controller ⚠️", rowVi: "Châm xút NaOH mù theo pH ⚠️", net: "−$169,634", ch4: "$34,614", alk: "$9,248", byp: "$0", cr: "3 ($195k)", lph: "0 h", warn: true, hl: false },
+              { row: "Conservative 60% OLR", rowVi: "An toàn cực đoan (60% tải)", net: "+$5,194", ch4: "$21,966", alk: "$0", byp: "$16,772", cr: "0", lph: "0 h", hl: false },
+              { row: "Daily Lab FOS/TAC (24h lag)", rowVi: "Chuẩn độ Lab 1 lần/ngày (trễ 24h)", net: "−$30,070", ch4: "$35,042", alk: "$0", byp: "$112", cr: "1 ($65k)", lph: "0 h", warn: true, hl: false },
+              { row: "Eco-AD-PI (0 Alkali + Trim)", rowVi: "Eco-AD-PI (0 Kiềm + Giảm Nitơ)", net: "+$31,373 ★", ch4: "$34,005", alk: "$0 ★", byp: "$2,632", cr: "0 ★", lph: "0 h ★", hl: true }
+            ],
+            LowBuffer_Starch_UASB: [
+              { row: "Open Loop Constant Feed", rowVi: "Vòng hở Nạp đều", net: "−$220,398", ch4: "$39,602", alk: "$0", byp: "$0", cr: "4 ($260k)", lph: "29 h", warn: true, hl: false },
+              { row: "Naive pH ≤ 6.6 Alarm", rowVi: "Báo động pH ≤ 6,6 ngây thơ", net: "−$164,844", ch4: "$36,378", alk: "$3,056", byp: "$3,167", cr: "3 ($195k)", lph: "69 h", warn: true, hl: false },
+              { row: "Blind NaOH pH Controller", rowVi: "Châm xút NaOH mù theo pH", net: "+$27,489", ch4: "$40,353", alk: "$12,864", byp: "$0", cr: "0", lph: "0 h", hl: false },
+              { row: "Conservative 60% OLR", rowVi: "An toàn cực đoan (60% tải)", net: "+$6,253", ch4: "$24,219", alk: "$0", byp: "$17,967", cr: "0", lph: "0 h", hl: false },
+              { row: "Daily Lab FOS/TAC (24h lag) ⚠️", rowVi: "Chuẩn độ Lab 1 lần/ngày ⚠️", net: "−$158,839", ch4: "$38,698", alk: "$1,361", byp: "$1,176", cr: "3 ($195k)", lph: "38 h", warn: true, hl: false },
+              { row: "Eco-AD-PI (Default 0.30)", rowVi: "Eco-AD-PI (Mặc định 0,30)", net: "+$35,031 ★", ch4: "$38,741", alk: "$1,899 ★", byp: "$1,811", cr: "0 ★", lph: "0 h ★", hl: true }
+            ]
+          },
+          pareto: {
+            LowBuffer_Starch_UASB: {
+              blind: 27489, lab: -158839,
+              pts: [
+                { ft: 0.16, net: 30998, ch4: 37646, alk: 3627, byp: 3021, cr: 0, lph: 0 },
+                { ft: 0.24, net: 33874, ch4: 38395, alk: 2328, byp: 2193, cr: 0, lph: 0 },
+                { ft: 0.32, net: 35315, ch4: 38828, alk: 1798, byp: 1715, cr: 0, lph: 0 },
+                { ft: 0.42, net: 36331, ch4: 39137, alk: 1440, byp: 1366, cr: 0, lph: 0 },
+                { ft: 0.52, net: 36756, ch4: 39261, alk: 1290, byp: 1214, cr: 0, lph: 0 },
+                { ft: 0.65, net: 36527, ch4: 39178, alk: 1375, byp: 1275, cr: 0, lph: 8 },
+                { ft: 0.80, net: -28583, ch4: 38975, alk: 1327, byp: 1231, cr: 1, lph: 35 },
+                { ft: 1.05, net: -224662, ch4: 38177, alk: 1466, byp: 1373, cr: 4, lph: 84 }
+              ]
+            },
+            Brewery_Batch_Overloads: {
+              blind: 42028, lab: 44736,
+              pts: [
+                { ft: 0.16, net: 41307, ch4: 46275, alk: 2388, byp: 2580, cr: 0, lph: 0 },
+                { ft: 0.24, net: 44430, ch4: 47263, alk: 1316, byp: 1518, cr: 0, lph: 0 },
+                { ft: 0.32, net: 46111, ch4: 47822, alk: 795, byp: 915, cr: 0, lph: 0 },
+                { ft: 0.42, net: 47115, ch4: 48149, alk: 481, byp: 553, cr: 0, lph: 0 },
+                { ft: 0.52, net: 47517, ch4: 48272, alk: 349, byp: 407, cr: 0, lph: 0 },
+                { ft: 0.65, net: 47705, ch4: 48321, alk: 284, byp: 333, cr: 0, lph: 0 },
+                { ft: 0.80, net: 47765, ch4: 48319, alk: 257, byp: 298, cr: 0, lph: 0 },
+                { ft: 1.05, net: 46474, ch4: 47831, alk: 628, byp: 729, cr: 0, lph: 0 }
+              ]
+            },
+            High_Protein_Slaughterhouse: {
+              blind: -169634, lab: -30070,
+              pts: [
+                { ft: 0.16, net: 31287, ch4: 33977, alk: 26, byp: 2663, cr: 0, lph: 0 },
+                { ft: 0.24, net: 31373, ch4: 34005, alk: 0, byp: 2632, cr: 0, lph: 0 },
+                { ft: 0.32, net: 31373, ch4: 34005, alk: 0, byp: 2632, cr: 0, lph: 0 },
+                { ft: 0.42, net: 31373, ch4: 34005, alk: 0, byp: 2632, cr: 0, lph: 0 },
+                { ft: 0.52, net: 31373, ch4: 34005, alk: 0, byp: 2632, cr: 0, lph: 0 },
+                { ft: 0.65, net: 31373, ch4: 34005, alk: 0, byp: 2632, cr: 0, lph: 0 },
+                { ft: 0.80, net: 31373, ch4: 34005, alk: 0, byp: 2632, cr: 0, lph: 0 },
+                { ft: 1.05, net: 31373, ch4: 34005, alk: 0, byp: 2632, cr: 0, lph: 0 }
+              ]
+            }
+          }
+        }
+      };
+
       /* Exact Verified Data for Technical Note #04 (exp4_1, exp4_2, exp4_3 JSON) */
       const DATA_N4 = {
         exp41: {
@@ -2068,14 +2393,113 @@
           note2Sub: "Tropical toxic-shock early warning (+10h), fault isolation & N₂O carbon self-audit",
           note3Title: "Note #03 (Jan 2027)",
           note3Sub: "GeoChem-Tobit river heavy metals (2,738 USGS records) & Split-Conformal ICP-MS screening",
-          note4Title: "Note #04 (Jan 2027 · Latest)",
+          note4Title: "Note #04 (Jan 2027)",
           note4Sub: "PI-MBR resistance decomposition, sub-critical TMP-jump warning & 180-day PVDF lifecycle control",
-          note5Title: "Note #05 (Planned)",
-          note5Sub: "Anaerobic UASB/AD biogas instability, VFA/alkalinity early warning & foaming control",
-          navNote04: "Note #04 · MBR Fouling (New)",
+          note5Title: "Note #05 (Jan 2027 · Latest)",
+          note5Sub: "PI-AD anaerobic VFA/FOS-TAC soft-sensing, Free-Ammonia alkali paradox & 120-day UASB biogas economics",
+          note6Title: "Note #06 (Planned)",
+          note6Sub: "High-recovery RO/NF mineral scaling, antiscalant optimization & industrial water reuse economics",
+          navNote05: "Note #05 · Biogas & UASB (New)",
+          navNote04: "Note #04 · MBR Fouling",
           navNote03: "Note #03 · River Metals",
           navNote02: "Note #02 · Tropical & N₂O",
           navNote01: "Note #01 · PINN-ASM1",
+          n5TocAbstract: "Abstract & Provenance",
+          n5TocTwin: "1. 10-State AM2-NH3-pH Twin & PI-AD",
+          n5TocExp51: "2. Hidden VFA/FOS-TAC & Early Warning",
+          n5TocExp52: "3. 5-Class Faults & NH₃ Paradox",
+          n5TocExp53: "4. 120-Day Biogas & FOS/TAC* Cliff",
+          n5TocLim: "5. Honest Limits & Commissioning",
+          n5TocRepro: "6. Raw Data & OpenAlex Refs",
+          n5MetaSeries: "WaterTech Open Research · Technical Note #05",
+          n5MetaDate: "Published January 1, 2027",
+          n5MetaDomain: "High-Rate Anaerobic Digestion, UASB Biogas Physics & Acidification Control",
+          n5Title: "Physics-Informed Gas-Liquid Charge-Balance Soft-Sensing (PI-AD), 5-Class Instability & pH-Drift Fault Isolation, Free-Ammonia (NH₃) Alkali-Dosing Paradox, and 120-Day Biogas Lifecycle Control in High-Rate Anaerobic Digesters",
+          n5Authors: "<strong>Nguyen Ngoc Huy</strong> · WaterTech Explained Applied Research (Peer-reviewed 10-state AM2-NH3-pH mechanistic Digital Twin; 120-day / 2,880-hour closed-loop biogas economics)",
+          n5AuditJsonLink: "Inspect Note #05 audit JSON →",
+          n5AbstractP1: "High-rate anaerobic digesters and Upflow Anaerobic Sludge Blanket (UASB) reactors convert brewery, cassava/starch, and slaughterhouse wastewater into renewable CH₄ biogas at minimal power, yet remain notorious for sudden, irreversible &ldquo;souring&rdquo; crashes costing $40,000–$100,000+ in granular sludge re-seeding and weeks of lost treatment. Because carbonate alkalinity buffers liquid pH right up until bicarbonate collapses (the <em>Silent Acidification Cliff</em>), static SCADA pH ≤ 6.7 alarms often fire only 1–5 hours before pH drops below 6.5. Conversely, operators running high-protein slaughterhouse or manure digesters who dose caustic NaOH whenever methane slips trigger a lethal <em>Free-Ammonia (NH₃) Alkali-Dosing Paradox</em>: raising pH above 7.6 shifts NH₄⁺ into toxic unionized NH₃, poisoning acetoclastic methanogens and tripling crash frequency.",
+          n5AbstractP2: "We construct and verify a 10-state Numba-JIT mechanistic mesophilic digester/UASB Digital Twin (<code>AM2-NH3-pH</code>, 1.14 × 10⁻¹² mM charge-balance residual, 0.3216 Nm³ CH₄/kg COD Buswell parity) and derive a zero-training, strictly causal Gas-Liquid Charge-Balance Observer (<strong>PI-AD</strong>) that infers hidden Volatile Fatty Acids (VFA) and FOS/TAC ratio from routine SCADA alone (pH, Q<sub>gas</sub>, %CO₂, %CH₄, Q<sub>in</sub>, T — zero VFA titrator). Across 18 multi-week runs, PI-AD slashes out-of-distribution VFA error by −59.0% (High-Buffer Masked) to −90.8% (Low-Buffer Cassava, 129.5 vs. 1,413.0 mg/L for HistGBR, 0 vs. 3 pre-shock false alarms) and gives +1.35 to +2.32 days causal warning before pH 6.5 (17×–58× earlier than pH 6.7). A physics-invariant 5-class classifier jumps diagnostic accuracy from 32.0% (Naive SCADA) to 92.0% (23/25), blocking 100% of ±0.35 pH-probe drift false alarms. In 120-day (2,880-hour) closed-loop benchmarks, fault-gated <strong>Eco-AD-PI</strong> wins #1 Net Profit with 0 crashes across Brewery (+$45,770), High-Protein Slaughterhouse (+$31,373 vs. −$169,634 / 3 crashes for Blind NaOH), and Low-Buffer Starch UASB (+$35,031 vs. −$158,839 / 3 crashes for 24h Daily Lab titration)—while exposing an explicit unmeasured-TAN observability boundary and buffer-dependent FOS/TAC* economic cliff.",
+          n5CharterText: "<strong>Mechanistic Transparency &amp; Scientific Integrity Charter:</strong> Multi-month full-scale UASB/digester SCADA archives paired with online VFA titrations, TAN/NH₃ profiles, and commercial souring crash logs remain proprietary to industrial operators. Rather than fabricating plant records, Technical Note #05 anchors every reaction, equilibrium constant, and inhibition law in 12 peer-reviewed papers verified via OpenAlex and reports every negative finding candidly: fixed-cation VFA drift under unmeasured +140 mM TAN surges (837.5 mg/L MAE), in-distribution ML edge on stationary plants, 2/5 high-amplitude diurnal false alarms in single-hour classification, and +3.0% NDIR CO₂ calibration drift ambiguity.",
+          n5Kpi1: "Zero-training PI-AD OOD VFA MAE vs. HistGBR on Low-Buffer Cassava (129.5 vs. 1,413 mg/L, 0 FA) &amp; +2.32 d causal lead on gradual overloads (58× vs. pH 6.7)",
+          n5Kpi2: "5-class causal fault isolation vs. 32.0% Naive SCADA (5/5 Acidosis, NH₃, Toxicant &amp; pH-Drift; 100% ±0.35 pH drift blocked)",
+          n5Kpi3: "High-Protein Slaughterhouse 120-day profit: Eco-AD-PI (+$31.4k, 0 alkali, 0 crashes) vs. Blind NaOH (−$169.6k, 3 crashes, 372 mg/L NH₃)",
+          n5Kpi4: "Eco-AD-PI wins #1 Net Profit across all 3 industrial regimes; exposes buffer-dependent FOS/TAC* cliff (0.52 Starch vs. 0.80 Brewery)",
+          n5S1Title: "1. 10-State AM2-NH3-pH Digital Twin & Zero-Training Charge-Balance Observer (PI-AD)",
+          n5S1P1: "Extending Bernard et al. (2001) AM2 with IWA ADM1 (Batstone et al., 2002) gas–liquid mass transfer, Lettinga et al. (1980) UASB granular retention (α<sub>ret</sub> = 0.08, SRT ≈ 12.5 × HRT), and Rajagopal et al. (2013) / Angelidaki &amp; Ahring (1993) non-competitive free-ammonia inhibition (K<sub>I,NH3</sub> = 185 mg N/L), <code>AM2-NH3-pH</code> solves 10 continuous states at 3.75-minute RK4 resolution coupled to exact Newton–Raphson electroneutrality (Z<sub>strong</sub> + [NH₄⁺] + [H⁺] = [HCO₃⁻] + [VFA⁻] + [OH⁻], verified to 1.14 × 10⁻¹² mM residual). Steady-state parity reproduces Buswell methane conservation (0.3216 Nm³ CH₄/kg COD, 63.2% CH₄, pH 7.17, VFA 259 mg/L, TAC 3,765 mg CaCO₃/L, FOS/TAC 0.069) and naturally produces both the <em>Silent Acidification Cliff</em> (+1.46 d FOS/TAC lead before pH 6.5, crashing to pH 4.08) and the <em>Free-Ammonia Alkali Paradox</em>.",
+          n5S1P2: "<strong>Zero-Training PI-AD Soft-Sensor:</strong> Combining Henry's law for dissolved CO₂ (plus dynamic transfer offset Q<sub>gas</sub>·y<sub>CO2</sub> / (22.414·V<sub>liq</sub>·k<sub>L</sub>a<sub>CO2</sub>)) with the carbonate Henderson–Hasselbalch relation recovers true bicarbonate alkalinity [HCO₃⁻] directly from routine SCADA pH, Q<sub>gas</sub>, %CO₂, and T. After a 24-hour healthy self-anchor of the reactor's net cation pool Ẑ<sub>eff,0</sub> (propagated across metered alkali dosing), electroneutrality subtraction reconstructs hidden VFA and FOS/TAC continuously with zero historical training data and zero online VFA analyzer.",
+          fig13Cap: "<strong>Figure 13.</strong> Strictly causal PI-AD VFA/FOS-TAC soft-sensing across 18 runs (σ<sub>pH</sub> = 0.02, σ<sub>CO2</sub> = 0.45%, zero VFA meter). (a) High-Buffer Masked Crash (Z₀ = 82 mM): liquid pH stays above 6.8 while hidden VFA surges past 2,500 mg/L; PI-AD tracks true VFA closely (−59% MAE vs. HistGBR) and alarms +1.35 d before pH 6.5 (17× earlier than pH 6.7). (b) Gradual Ramp (+28%/d): PI-AD warns +2.32 d ahead of pH 6.5 vs. +0.04 d for SCADA pH 6.7 (58× earlier). (c) 6-regime VFA MAE: zero-training PI-AD crushes OOD ML on Low-Buffer Cassava (−90.8% vs. HistGBR; 161.8 mg/L even at ±15% parameter mismatch) while candidly showing fixed-cation degradation (837.5 mg/L) under an unmeasured +140 mM TAN surge. (d) Warning lead times before pH 6.5, flagging HistGBR's 3/3 pre-shock false alarms on Low-Buffer Cassava (click to enlarge 300 DPI).",
+          n5S2Title: "2. Experiment 5.1: Hidden VFA / FOS-TAC Soft-Sensing Across 6 Industrial Regimes",
+          n5S2P1: "We benchmark zero-training PI-AD (plus a brutal ±15% K<sub>H</sub>/k<sub>L</sub>a/Z₀ parameter-mismatch audit) against strictly causal supervised Ridge, HistGBR, and MLP models trained on 8 normal-buffer brewery/food runs (Z₀ = 48–56 mM, zero calendar-day leakage) across 6 operating regimes (3 diurnal-phase seeds each = 18 runs):",
+          n51TabVfa: "Hidden VFA Soft-Sensing MAE (6 Regimes)",
+          n51TabLead: "FOS/TAC Accuracy & Causal Warning Lead",
+          n5S3Title: "3. Experiment 5.2: 5-Class Fault Isolation, Free-Ammonia Paradox & Sensor-Drift Guard",
+          n5S3P1: "In full-scale plants, dropping methane or shifting pH can stem from five physically opposite causes: Healthy Diurnal Swings, Organic Overload Acidosis, Free-Ammonia (FAN/NH₃) &ldquo;Inhibited Steady State&rdquo; (Angelidaki &amp; Ahring, 1993 — alkaline pH ≥ 7.40 ticking UP while CH₄ yield slips!), Methanogenic Toxicant Slugs (CH₄ collapse without prior acidogenesis gas surge), or a ±0.35 pH-Probe Calibration Drift (pH shifts sharply while biogas %CO₂ and CH₄ yield stay flat). Toggle below across the 25-case fault matrix, the 20-day Free-Ammonia alkali-dosing clinical paradox, and the sensor-drift audit:",
+          n52TabParadox: "Free-Ammonia (NH₃) Alkali Paradox",
+          n52TabFaults: "25-Case 5-Class Recall Audit",
+          n52TabDrift: "pH & %CO₂ Sensor-Drift Guard",
+          fig14Cap: "<strong>Figure 14.</strong> (a, b) 25-case 5-class causal fault isolation: PI-AD reaches 92.0% (23/25) vs. 32.0% (8/25) for Naive SCADA, achieving 5/5 on Acidosis, NH₃ Inhibition, Toxicant Slug, and pH-Probe Drift while honestly showing 2/5 high-swing Healthy diurnal misses. (c) Clinical Paradox (20-day audit): under Plant A (2.55× organic shock), PI-AD pairs NaHCO₃ + feed equalization to save the digester (0 crashes, +$0.8k vs. −$54k Do Nothing / −$61k Blind NaOH); under Plant B (Free-Ammonia wave at pH 7.6), Blind Caustic NaOH spikes NH₃ to 427 mg/L and crashes the reactor (−$66k), whereas PI-AD withholds alkali, trims N-load, cuts peak NH₃ −54.5% (194 mg/L), and avoids crashes. (d) Gas-liquid consistency gate blocks 100% of ±0.35 pH drift (2,554 mg/L unguarded VFA hallucination) while honestly flagging +3.0% NDIR CO₂ drift ambiguity (click to enlarge 300 DPI).",
+          n5S4Title: "4. Experiment 5.3: 120-Day Biogas Lifecycle Economics & Interactive FOS/TAC* Cliff Explorer",
+          n5S4P1: "We close the control loop across 120 continuous operating days (2,880 hours per run) on three contrasting industrial plants — <strong>Brewery Batch Overloads</strong> (4× 5-day 2.42× COD shocks, Z₀ = 52 mM), <strong>High-Protein Slaughterhouse</strong> (3× 14-day TAN 180 → 460 mM blood/offal waves), and <strong>Low-Buffer Starch UASB</strong> (soft-water Z₀ = 27 mM + 4× cassava pulses) — scoring true <strong>120-Day Net Profit</strong> = CH₄ Revenue ($0.34/Nm³) − Alkali Cost ($37.8/kmol NaHCO₃, $24.0/kmol NaOH) − Equalization/Bypass Cost ($0.12/kg COD) − Souring Crash Re-Seed Penalty ($65,000/event):",
+          n53ScenBrew: "Brewery Batch Shocks",
+          n53ScenSlaugh: "High-Protein Slaughterhouse",
+          n53ScenStarch: "Low-Buffer Starch UASB",
+          n5S4P2: "<strong>Interactive 120-Day Biogas Profit &amp; Buffer-Dependent FOS/TAC* Economic Cliff Explorer:</strong> Slide Eco-AD-PI's acidification trigger threshold FOS/TAC* from 0.16 to 1.05 across all three industrial regimes below to inspect live CH₄ revenue, alkali/bypass costs, low-pH hours, and the exact cliff where Low-Buffer Starch UASB plunges from +$36,756 (0.52) to −$28,583 (0.80, 1 crash) and −$224,662 (1.05, 4 crashes):",
+          n5SliderLabel: "Eco-AD-PI Trigger FOS/TAC* (Lower = Extra Alkali/Bypass; Higher = Crash Cliff!)",
+          fig15Cap: "<strong>Figure 15.</strong> 120-day (2,880-hour) closed-loop biogas economics across 3 industrial plant regimes. (a) Fault-gated Eco-AD-PI ranks #1 with 0 crashes in EVERY regime (+$45.8k Brewery, +$31.4k Slaughterhouse, +$35.0k Starch UASB), beating Blind NaOH by +$201,007 on High-Protein Slaughterhouse and beating Daily 24h Lab Titration by +$193,870 on Low-Buffer Starch UASB (where 24h titration lag suffers 3 crashes!). (b) Brewery closed-loop pH: Eco-AD-PI keeps pH &gt; 7.05 across all 4 batch shocks (0 vs. 2 crashes). (c) High-Protein Slaughterhouse: Blind NaOH spikes toxic NH₃ up to 372 mg/L (3 crashes, −$169.6k), while Eco-AD-PI doses $0 alkali and trims N-load. (d) Buffer-dependent FOS/TAC* cliff: Starch UASB peaks at 0.52 (+$36.8k) then collapses past 0.65 to −$224.7k (4 crashes), while the cross-regime safe zone 0.30–0.52 holds 0 crashes everywhere (click to enlarge 300 DPI).",
+          n5S5Title: "5. Honest Limitations, Negative Results & Field Commissioning Protocol",
+          n5S5Intro: "Following our Scientific Integrity Charter, five concrete physical boundaries and commissioning prerequisites govern industrial UASB/digester deployment:",
+          n5Lim1: "<strong>Peer-reviewed 10-state mechanistic twin vs. proprietary commercial crash logs:</strong> While AM2-NH3-pH verifies exact electroneutrality and Buswell methane conservation, real digesters also experience LCFA lipid foaming, UASB granule washout under high upflow velocity, and sulfide (H₂S) inhibition not yet modeled separately from lumped S<sub>tox</sub>.",
+          n5Lim2: "<strong>Unmeasured TAN cation-pool shift breaks fixed-Z₀ VFA estimation:</strong> When influent TAN surges +140 mM (+1,960 mg N/L) without measurement, the real cation pool Z<sub>eff</sub> = Z<sub>strong</sub> + [NH₄⁺] expands invisibly, pushing fixed-Z₀ PI-AD VFA MAE to 837.5 mg/L. High-protein plants MUST anchor Z<sub>eff</sub> via weekly lab TAC/TAN titration and ALWAYS keep the alkaline Free-Ammonia alkali-lockout gate active (pH ≥ 7.40).",
+          n5Lim3: "<strong>NDIR %CO₂ calibration drift remains ambiguous without gas span checks:</strong> While the gas-liquid consistency gate catches 100% of ±0.35 pH-probe drift, an uncalibrated +3.0% NDIR %CO₂ drift mimics a Toxicant Slug. Quarterly zero/span NDIR biogas calibration is mandatory.",
+          n5Lim4: "<strong>High-amplitude diurnal swings need 24-hour yield smoothing:</strong> Two healthy high-swing diurnal cases (±12%–14% flow) briefly clipped the instantaneous single-hour CH₄ yield floor (92.0% overall accuracy). Field PLCs should evaluate Q<sub>CH4</sub>/Q<sub>in</sub> over a rolling 24-hour window.",
+          n5Lim5: "<strong>In-distribution ML advantage on stationary plants &amp; universal FOS/TAC* commissioning:</strong> On stationary plants with constant buffer and rich historical VFA titration logs, supervised HistGBR (63.5 mg/L) beats zero-shot PI-AD (173.3 mg/L). Deploy PI-AD as the universal OOD safety backbone and fault gate, setting FOS/TAC* = 0.30–0.40 for low-buffer cassava/starch UASBs and 0.40–0.55 for well-buffered breweries.",
+          n5S6Title: "6. Raw Audit Data & OpenAlex-Verified Primary References",
+          n5S6P1: "All tables, 300-DPI figures, and the interactive 120-Day Biogas FOS/TAC* Cliff Explorer in Technical Note #05 trace deterministically to the unmodified experiment JSON outputs below:",
+          tryUasbLabLink: "Open interactive 60fps UASB Biogas Lab →",
+          n5RefsHeading: "Primary Literature References (12 Canonical DOIs Verified via OpenAlex)",
+          n51: {
+            vfa: {
+              cap: "Table 11A. Experiment 5.1: Hidden VFA Soft-Sensing MAE (mg HAc/L, Zero VFA Meter) Across 6 Regimes (18 Runs)",
+              cols: ["Operating Regime (3 Seeds)", "Ridge", "HistGBR", "MLP", "PI-AD (0 Train)", "PI-AD (±15% Mis.)", "PI-AD vs. ML"],
+              takeaway: "Zero-training PI-AD slashes OOD VFA error by −90.8% on Low-Buffer Cassava (129.5 vs. 1,413.0 mg/L; 161.8 even at ±15% mismatch) and −59.0% on High-Buffer Masked Crash, while honestly disclosing in-distribution ML edge on Brewery Step and fixed-cation degradation (837.5 mg/L) under an unmeasured +140 mM TAN surge."
+            },
+            lead: {
+              cap: "Table 11B. Experiment 5.1: FOS/TAC MAE & Strictly Causal Warning Lead Time Before pH ≤ 6.50 (3h Debounce)",
+              cols: ["Operating Regime", "pH 6.5 Day", "HGB FOS/TAC", "PI FOS/TAC", "SCADA pH 6.7", "HGB Lead", "PI-AD Lead", "Pre-Shock FA (HGB/PI)"],
+              takeaway: "PI-AD delivers +1.01 d (Brewery), +1.35 d (High-Buffer Masked, 17× vs. pH 6.7), +1.50 d (Heater 28 °C), and +2.32 d (Gradual Ramp, 58× vs. pH 6.7) causal warning with ZERO pre-shock false alarms—whereas HistGBR fires 3/3 false alarms on Low-Buffer Cassava before the shock even arrives."
+            }
+          },
+          n52: {
+            paradox: {
+              cap: "Table 12A. Experiment 5.2 Part B: Free-Ammonia (NH₃) Alkali-Dosing Paradox Clinical Audit (20-Day Intervention)",
+              cols: ["Plant & Intervention", "PI Diagnosis", "Post CH₄ (Nm³/d)", "Min pH", "Max NH₃ (mg/L)", "Crashes", "Alkali", "20-Day Net"],
+              takeaway: "Blind NaOH fails BOTH plants—crashing Plant A (−$61k) without load trim AND spiking toxic NH₃ from 275 to 427 mg/L on Plant B (fatal −$66k crash). PI-AD routes opposite prescriptions cleanly: NaHCO₃ + trim on Acidosis (0 crashes, +$767), vs. alkali lockout + N-trim on NH₃ Inhibition (peak NH₃ −54.5% to 194 mg/L, 0 crashes)."
+            },
+            faults: {
+              cap: "Table 12B. Experiment 5.2 Part A: 25-Case 5-Class Anaerobic Fault & Sensor-Drift Isolation Recall",
+              cols: ["True Fault Class (5 Cases Each)", "Naive SCADA Recall", "PI-AD Physics Recall", "Physical Diagnostic Mechanism / Honest Limit"],
+              takeaway: "Pure stoichiometric invariants jump 5-class diagnostic accuracy from 32.0% (Naive SCADA) to 92.0% (23/25), scoring 5/5 on every fault class while candidly reporting 2/5 high-swing diurnal Healthy misses."
+            },
+            drift: {
+              cap: "Table 12C. Experiment 5.2 Part C: Honest pH-Probe (±0.35) & %CO₂ (+3.0%) Sensor-Drift Audit",
+              cols: ["Sensor Drift Scenario", "Unguarded VFA MAE", "Unguarded FOS/TAC", "False Alarms", "Gas-Liquid Gate", "False Alkali Blocked?"],
+              takeaway: "Unguarded −0.35 pH probe drift hallucinates 2,554 mg/L VFA (157 h false alarms); our gas-liquid consistency gate blocks 100% of ±0.35 pH drifts, while honestly reporting +3.0% NDIR %CO₂ drift ambiguity."
+            }
+          },
+          n53: {
+            capPrefix: "Table 13. Experiment 5.3: 120-Day (2,880-Hour) Closed-Loop Biogas Lifecycle Economics — ",
+            cols: ["Control Strategy", "120-Day Net Profit", "CH₄ Revenue", "Alkali Cost", "Bypass Cost", "Crashes ($65k ea)", "pH &lt; 6.5"],
+            takeaways: {
+              Brewery_Batch_Overloads: "Eco-AD-PI ranks #1 (+$45,770, 0 crashes, 0 h pH < 6.5), cutting alkali spend −86% vs. Blind NaOH ($902 vs. $6,608) while preventing the 2 catastrophic crashes (−$82k to −$85k) suffered by Open Loop and Naive pH ≤ 6.6.",
+              High_Protein_Slaughterhouse: "Eco-AD-PI ranks #1 (+$31,373, $0 alkali, 0 crashes), beating Blind NaOH (−$169,634, 3 crashes!) by +$201,007 and beating Daily 24h Lab Titration (−$30,070, 1 crash) by +$61,443.",
+              LowBuffer_Starch_UASB: "In soft-water cassava UASB (Z₀ = 27 mM), 24h Daily Lab titration is too slow and crashes 3 times (−$158,839)! Eco-AD-PI wins #1 (+$35,031, 0 crashes, −85% alkali vs. Blind NaOH $12,864)."
+            }
+          },
+          n5ParetoLabels: {
+            net: "120-Day Net Profit", ch4: "Biogas CH₄ Revenue", alk: "Alkali Cost (NaHCO₃)", byp: "Feed Equalization / Bypass",
+            cr: "Souring Crashes ($65k ea)", lph: "Acidic Stress Hours (pH &lt; 6.5)", vsBlind: "Net Gain vs. Blind NaOH", vsLab: "Net Gain vs. Daily Lab 24h",
+            axX: "Eco-AD-PI Trigger Threshold FOS/TAC* (g HAc / g CaCO₃)", axY: "120-Day Net Profit ($k USD) ↑ higher = better"
+          },
           n4TocAbstract: "Abstract & Provenance",
           n4TocTwin: "1. Multi-Section PVDF Twin & PI-MBR",
           n4TocExp41: "2. Hidden R_c/R_p & TMP-Jump Warning",
@@ -2434,14 +2858,113 @@
           note2Sub: "Nhận dạng sốc độc nhiệt đới (+10h), cách ly lỗi đầu dò DO & tự kiểm toán phát thải N₂O",
           note3Title: "Báo cáo #03 (01/2027)",
           note3Sub: "Cảm biến ảo kim loại nặng sông ngòi GeoChem-Tobit (2.738 mẫu USGS) & sàng lọc Conformal ICP-MS",
-          note4Title: "Báo cáo #04 (01/2027 · Mới nhất)",
+          note4Title: "Báo cáo #04 (01/2027)",
           note4Sub: "Phân tách trở kháng màng MBR (PI-MBR), cảnh báo nhảy áp TMP & tối ưu vòng đời PVDF 180 ngày",
-          note5Title: "Báo cáo #05 (Dự kiến)",
-          note5Sub: "Cảnh báo mất ổn định kỵ khí UASB/AD, tỷ số VFA/kiềm & kiểm soát tạo bọt biogas",
-          navNote04: "Báo cáo #04 · Màng MBR (Mới)",
+          note5Title: "Báo cáo #05 (01/2027 · Mới nhất)",
+          note5Sub: "Cảm biến ảo VFA/FOS-TAC kỵ khí (PI-AD), nghịch lý châm kiềm NH₃ & kinh tế biogas UASB 120 ngày",
+          note6Title: "Báo cáo #06 (Dự kiến)",
+          note6Sub: "Đóng cáu màng RO/NF thu hồi cao, tối ưu hóa chất chống cáu cặn & tái sử dụng nước công nghiệp",
+          navNote05: "Báo cáo #05 · Biogas & UASB (Mới)",
+          navNote04: "Báo cáo #04 · Màng MBR",
           navNote03: "Báo cáo #03 · Kim loại nặng",
           navNote02: "Báo cáo #02 · Nhiệt đới & N₂O",
           navNote01: "Báo cáo #01 · PINN-ASM1",
+          n5TocAbstract: "Tóm tắt & Tính minh bạch",
+          n5TocTwin: "1. Bản sao số AM2-NH3-pH & PI-AD",
+          n5TocExp51: "2. Ước lượng VFA/FOS-TAC & Báo sớm",
+          n5TocExp52: "3. Cách ly 5 lỗi & Nghịch lý NH₃",
+          n5TocExp53: "4. Kinh tế 120 ngày & Vách đá FOS/TAC*",
+          n5TocLim: "5. Giới hạn & Quy trình chạy thử",
+          n5TocRepro: "6. Dữ liệu gốc & Tham khảo OpenAlex",
+          n5MetaSeries: "WaterTech Open Research · Báo cáo Khoa học #05",
+          n5MetaDate: "Công bố ngày 01/01/2027",
+          n5MetaDomain: "Phân hủy Kỵ khí Tải cao, Biogas UASB & Kiểm soát Toan hóa",
+          n5Title: "Cảm biến ảo Cân bằng Điện tích Khí–Lỏng (PI-AD), Cách ly 5 Lớp Lỗi & Trôi đầu dò pH, Nghịch lý Châm kiềm Amoniac tự do (NH₃) và Điều khiển Kinh tế Biogas 120 Ngày cho Bể Kỵ khí / UASB",
+          n5Authors: "<strong>Nguyễn Ngọc Huy</strong> · Nghiên cứu Ứng dụng WaterTech Explained (Bản sao số cơ chế 10 trạng thái AM2-NH3-pH chuẩn hóa học; kiểm toán kinh tế biogas vòng kín 120 ngày / 2.880 giờ)",
+          n5AuditJsonLink: "Xem dữ liệu kiểm toán JSON Báo cáo #05 →",
+          n5AbstractP1: "Các bể kỵ khí tải cao và bể UASB chuyển hóa nước thải bia, tinh bột sắn và giết mổ thành khí sinh học CH₄ với điện năng tối thiểu, nhưng nổi tiếng bởi hiện tượng &ldquo;chua bể&rdquo; đột ngột gây tốn 40.000–100.000+ USD nuôi cấy lại bùn hạt và tê liệt trạm hàng tuần. Do hệ đệm bicacbonat giữ pH gần như phẳng lì ngay trước khi sụp đổ (<em>Vách đá Toan hóa Thầm lặng</em>), báo động SCADA pH ≤ 6,7 thường chỉ kêu sớm 1–5 giờ trước khi pH rơi dưới 6,5. Ngược lại, vận hành viên bể giàu đạm (giết mổ, chăn nuôi) châm xút NaOH khi thấy khí gas tụt lại rơi vào <em>Nghịch lý Châm kiềm Amoniac tự do (NH₃)</em>: nâng pH vượt 7,6 đẩy NH₄⁺ sang NH₃ không ion hóa gây độc vi khuẩn sinh metan và làm tăng gấp 3 lần số vụ chết bể.",
+          n5AbstractP2: "Chúng tôi xây dựng và kiểm chứng bản sao số cơ chế 10 trạng thái tăng tốc Numba-JIT (<code>AM2-NH3-pH</code>, sai số cân bằng điện tích 1,14 × 10⁻¹² mM, bảo toàn Buswell 0,3216 Nm³ CH₄/kg COD) và phát triển Bộ quan sát Cân bằng Điện tích Khí–Lỏng không cần huấn luyện, nhân quả tuyệt đối (<strong>PI-AD</strong>) suy luận axit béo bay hơi VFA và tỷ số FOS/TAC chỉ từ SCADA sẵn có (pH, Q<sub>gas</sub>, %CO₂, %CH₄, Q<sub>in</sub>, T — 0 máy đo VFA). Qua 18 lượt kiểm định đa tuần, PI-AD hạ sai số VFA ngoài phân bố từ −59,0% (Đệm cao) tới −90,8% (Tinh bột sắn Kiềm thấp: 129,5 vs. 1.413,0 mg/L của HistGBR, 0 vs. 3 báo giả) và cảnh báo sớm +1,35 đến +2,32 ngày trước mốc pH 6,5 (sớm gấp 17×–58× pH 6,7). Bộ phân loại bất biến vật lý 5 lớp đẩy độ chính xác từ 32,0% (SCADA ngây thơ) lên 92,0% (23/25), chặn 100% lỗi trôi đầu dò pH ±0,35. Trên bài kiểm định vòng kín 120 ngày (2.880 giờ), <strong>Eco-AD-PI</strong> đứng #1 lợi nhuận ròng với 0 vụ chết bể trên cả 3 nhà máy: Bia (+45.770 USD), Giết mổ Giàu đạm (+31.373 USD vs. −169.634 USD / 3 vụ chết của Châm xút mù), và UASB Tinh bột Kiềm thấp (+35.031 USD vs. −158.839 USD / 3 vụ chết của Chuẩn độ Lab 24h) — đồng thời chỉ rõ giới hạn quan sát khi TAN tăng không đo được và vách đá kinh tế FOS/TAC* phụ thuộc độ kiềm.",
+          n5CharterText: "<strong>Cam kết Minh bạch Cơ chế &amp; Liêm chính Khoa học:</strong> Hồ sơ SCADA nhiều tháng của các bể UASB/kỵ khí thương mại có kèm dữ liệu chuẩn độ VFA, TAN/NH₃ và nhật ký chết bể đều là tài sản nội bộ của nhà máy. Thay vì bịa đặt dữ liệu, Báo cáo #05 xây dựng toàn bộ phương trình động học, cân bằng ion và ức chế từ 12 bài báo kinh điển xác thực qua OpenAlex và báo cáo trung thực mọi ranh giới thất bại: sai lệch VFA khi TAN vọt +140 mM không đo được (837,5 mg/L), ưu thế ML trong phân bố tĩnh, 2/5 ca dao động ngày–đêm mạnh khi lấy cửa sổ 1 giờ, và sự mơ hồ khi máy đo NDIR %CO₂ trôi +3,0%.",
+          n5Kpi1: "PI-AD không cần dữ liệu huấn luyện hạ −90,8% lỗi VFA ngoài phân bố (Tinh bột sắn: 129,5 vs. 1.413 mg/L, 0 báo giả) &amp; báo sớm +2,32 ngày (gấp 58× pH 6,7)",
+          n5Kpi2: "Phân loại lỗi nhân quả 5 lớp vs. 32,0% SCADA ngây thơ (5/5 Toan hóa, NH₃, Sốc độc &amp; Trôi pH; chặn 100% trôi pH ±0,35)",
+          n5Kpi3: "Lợi nhuận 120 ngày trạm Giết mổ giàu đạm: Eco-AD-PI (+31,4k USD, 0 kiềm, 0 chết bể) vs. Châm xút mù (−169,6k USD, 3 vụ chết, 372 mg/L NH₃)",
+          n5Kpi4: "Eco-AD-PI thắng #1 lợi nhuận ròng cả 3 loại nhà máy; phơi bày vách đá kinh tế FOS/TAC* phụ thuộc hệ đệm (0,52 Tinh bột vs. 0,80 Bia)",
+          n5S1Title: "1. Bản sao số 10 Trạng thái AM2-NH3-pH & Bộ quan sát Cân bằng Điện tích PI-AD",
+          n5S1P1: "Mở rộng mô hình AM2 kinh điển của Bernard et al. (2001) với truyền khối khí–lỏng IWA ADM1 (Batstone et al., 2002), lưu giữ bùn hạt UASB (Lettinga et al., 1980, α<sub>ret</sub> = 0,08, SRT ≈ 12,5 × HRT) và ức chế amoniac tự do không cạnh tranh (Rajagopal et al., 2013; Angelidaki &amp; Ahring, 1993, K<sub>I,NH3</sub> = 185 mg N/L), <code>AM2-NH3-pH</code> giải 10 trạng thái liên tục theo bước RK4 3,75 phút ghép nối giải Newton–Raphson cân bằng điện tích chính xác (Z<sub>strong</sub> + [NH₄⁺] + [H⁺] = [HCO₃⁻] + [VFA⁻] + [OH⁻], phần dư 1,14 × 10⁻¹² mM). Trạng thái dừng tái lập đúng bảo toàn metan Buswell (0,3216 Nm³ CH₄/kg COD, 63,2% CH₄, pH 7,17, VFA 259 mg/L, TAC 3.765 mg CaCO₃/L, FOS/TAC 0,069) và tự sinh ra cả <em>Vách đá Toan hóa Thầm lặng</em> lẫn <em>Nghịch lý Châm kiềm NH₃</em>.",
+          n5S1P2: "<strong>Cảm biến ảo PI-AD không cần dữ liệu huấn luyện:</strong> Kết hợp định luật Henry cho CO₂ hòa tan (kèm độ lệch truyền khối động Q<sub>gas</sub>·y<sub>CO2</sub> / (22,414·V<sub>liq</sub>·k<sub>L</sub>a<sub>CO2</sub>)) với phương trình Henderson–Hasselbalch hệ cacbonat cho phép khôi phục trực tiếp độ kiềm bicacbonat [HCO₃⁻] từ pH, Q<sub>gas</sub>, %CO₂ và nhiệt độ SCADA sẵn có. Sau 24 giờ tự neo tổng cation hiệu dụng Ẑ<sub>eff,0</sub> (cập nhật theo lượng kiềm châm thực tế), phép trừ cân bằng điện tích suy ngược ra VFA ẩn và tỷ số FOS/TAC liên tục mà không cần máy đo VFA hay tập dữ liệu lịch sử.",
+          fig13Cap: "<strong>Hình 13.</strong> Cảm biến ảo nhân quả PI-AD ước lượng VFA/FOS-TAC qua 18 lượt chạy (σ<sub>pH</sub> = 0,02, σ<sub>CO2</sub> = 0,45%, 0 máy đo VFA). (a) Đệm cao Ẩn tụt pH (Z₀ = 82 mM): pH vẫn giữ trên 6,8 trong khi VFA ẩn đã vượt 2.500 mg/L; PI-AD bám sát VFA thực (−59% lỗi so với HistGBR) và báo sớm +1,35 ngày trước pH 6,5 (sớm gấp 17× pH 6,7). (b) Tăng tải dốc (+28%/ngày): PI-AD cảnh báo sớm +2,32 ngày so với +0,04 ngày của pH 6,7 (gấp 58×). (c) Sai số VFA trên 6 kịch bản: PI-AD đè bẹp ML ngoài phân bố ở Tinh bột sắn (−90,8% vs. HistGBR; 161,8 mg/L kể cả khi lệch tham số ±15%) và công bố trung thực giới hạn khi TAN vọt +140 mM không đo được (837,5 mg/L). (d) Thời gian báo sớm trước pH 6,5, chỉ rõ HistGBR dính 3/3 báo giả trên Tinh bột sắn (bấm để phóng to 300 DPI).",
+          n5S2Title: "2. Thí nghiệm 5.1: Ước lượng VFA / FOS-TAC trên 6 Kịch bản Công nghiệp",
+          n5S2P1: "Chúng tôi kiểm định PI-AD không cần huấn luyện (kèm bài thử khắc nghiệt sai lệch tham số K<sub>H</sub>/k<sub>L</sub>a/Z₀ ±15%) đối đầu các mô hình học máy nhân quả Ridge, HistGBR và MLP (huấn luyện trên 8 lượt chạy nhà máy bia đệm chuẩn Z₀ = 48–56 mM, tuyệt đối không rò rỉ chỉ số ngày) trên 6 chế độ vận hành (mỗi chế độ 3 pha ngày–đêm = 18 lượt):",
+          n51TabVfa: "Sai số Ước lượng VFA Ẩn (6 Kịch bản)",
+          n51TabLead: "Độ chính xác FOS/TAC & Thời gian Báo sớm",
+          n5S3Title: "3. Thí nghiệm 5.2: Cách ly 5 Lớp Lỗi, Nghịch lý Châm kiềm NH₃ & Chống trôi cảm biến",
+          n5S3P1: "Ngoài nhà máy thực, khí CH₄ tụt hay pH dịch chuyển có thể đến từ 5 nguyên nhân trái ngược hoàn toàn: Dao động ngày–đêm khỏe mạnh, Quá tải hữu cơ toan hóa, &ldquo;Trạng thái dừng bị ức chế&rdquo; do Amoniac tự do NH₃ (Angelidaki &amp; Ahring, 1993 — pH kiềm ≥ 7,40 nhích LÊN khi hiệu suất CH₄ tụt!), Sốc độc chất sinh khí (CH₄ sụp sâu nhưng không có pha khí axit hóa tăng vọt trước đó), hoặc Trôi đầu dò pH ±0,35 (pH đổi gắt nhưng %CO₂ và CH₄ đứng yên). Chuyển tab bên dưới để xem ma trận 25 ca, kiểm chứng lâm sàng Nghịch lý NH₃ và bài thử trôi cảm biến:",
+          n52TabParadox: "Nghịch lý Châm kiềm NH₃ (20 ngày)",
+          n52TabFaults: "Độ phủ Phân loại 5 Lớp (25 ca)",
+          n52TabDrift: "Kiểm định Trôi đầu dò pH & %CO₂",
+          fig14Cap: "<strong>Hình 14.</strong> (a, b) Cách ly 5 lớp lỗi nhân quả trên 25 ca: PI-AD đạt 92,0% (23/25) so với 32,0% (8/25) của SCADA ngây thơ, đạt 5/5 trên toàn bộ Toan hóa, Ức chế NH₃, Sốc độc và Trôi pH, đồng thời báo trung thực 2/5 ca dao động ngày–đêm mạnh. (c) Kiểm chứng lâm sàng Nghịch lý NH₃ (20 ngày): ở Trạm A (sốc hữu cơ 2,55×), PI-AD ghép NaHCO₃ + cắt tải cứu bể (0 vụ chết, +0,8k USD vs. −54k Không làm gì / −61k Châm xút mù); ở Trạm B (sóng NH₃ tại pH 7,6), Châm xút mù đẩy NH₃ lên 427 mg/L làm chết bể (−66k USD), trong khi PI-AD khóa kiềm + giảm tải Nitơ hạ đỉnh NH₃ −54,5% (194 mg/L, 0 vụ chết). (d) Cổng kiểm tra nhất quán khí–lỏng chặn 100% lỗi trôi pH ±0,35 (ảo giác 2.554 mg/L VFA) và nêu trung thực giới hạn khi NDIR %CO₂ trôi +3,0% (bấm phóng to 300 DPI).",
+          n5S4Title: "4. Thí nghiệm 5.3: Kinh tế Biogas Vòng kín 120 Ngày & Khám phá Vách đá FOS/TAC*",
+          n5S4P1: "Khép kín vòng điều khiển suốt 120 ngày liên tục (2.880 giờ/lượt) trên 3 loại hình nhà máy tương phản — <strong>Nhà máy Bia Sốc theo mẻ</strong> (4 đợt sốc COD 2,42× kéo dài 5 ngày, Z₀ = 52 mM), <strong>Giết mổ Giàu đạm</strong> (3 đợt sóng TAN 180 → 460 mM kéo dài 14 ngày), và <strong>UASB Tinh bột sắn Kiềm thấp</strong> (nước mềm Z₀ = 27 mM + 4 xung tinh bột) — hạch toán trọn gói <strong>Lợi nhuận ròng 120 ngày</strong> = Doanh thu CH₄ (0,34 USD/Nm³) − Chi phí Kiềm (37,8 USD/kmol NaHCO₃, 24,0 USD/kmol NaOH) − Phí Điều hòa/Xả vòng (0,12 USD/kg COD) − Phạt Nuôi cấy lại bùn khi chết bể (65.000 USD/vụ):",
+          n53ScenBrew: "Bia Sốc theo mẻ",
+          n53ScenSlaugh: "Giết mổ Giàu đạm",
+          n53ScenStarch: "UASB Tinh bột Kiềm thấp",
+          n5S4P2: "<strong>Công cụ tương tác Khám phá Lợi nhuận Biogas 120 ngày &amp; Vách đá kinh tế FOS/TAC*:</strong> Kéo thanh trượt ngưỡng kích hoạt FOS/TAC* của Eco-AD-PI từ 0,16 đến 1,05 trên cả 3 nhà máy để xem trực tiếp doanh thu CH₄, phí kiềm/xả vòng, số giờ pH &lt; 6,5 và vách đá nơi UASB Tinh bột rơi từ +36.756 USD (0,52) xuống −28.583 USD (0,80, 1 vụ chết) và −224.662 USD (1,05, 4 vụ chết):",
+          n5SliderLabel: "Ngưỡng kích hoạt FOS/TAC* (Thấp = Tốn kiềm/xả vòng; Cao = Rơi vách đá chết bể!)",
+          fig15Cap: "<strong>Hình 15.</strong> Kinh tế biogas vòng kín 120 ngày (2.880 giờ) trên 3 nhà máy công nghiệp. (a) Eco-AD-PI khóa lỗi đứng #1 với 0 vụ chết bể ở MỌI kịch bản (+45,8k USD Bia, +31,4k USD Giết mổ, +35,0k USD Tinh bột), thắng Châm xút mù +201.007 USD trên Giết mổ giàu đạm và thắng Chuẩn độ Lab 24h +193.870 USD trên UASB Tinh bột (nơi độ trễ 24h gây 3 vụ chết bể!). (b) pH vòng kín nhà máy Bia: Eco-AD-PI giữ pH &gt; 7,05 qua cả 4 đợt sốc mẻ (0 vs. 2 vụ chết). (c) Trạm Giết mổ giàu đạm: Châm xút mù đẩy NH₃ lên 372 mg/L (3 vụ chết, −169,6k USD), còn Eco-AD-PI tốn 0 USD kiềm. (d) Vách đá FOS/TAC* phụ thuộc hệ đệm: UASB Tinh bột đạt đỉnh ở 0,52 (+36,8k USD) rồi rơi tự do sau 0,65 xuống −224,7k USD (4 vụ chết), trong khi vùng an toàn chung 0,30–0,52 giữ 0 vụ chết trên mọi trạm (bấm phóng to 300 DPI).",
+          n5S5Title: "5. Giới hạn Trung thực, Kết quả Âm tính & Quy trình Chạy thử Hiện trường",
+          n5S5Intro: "Tuân thủ Cam kết Liêm chính Khoa học, năm giới hạn vật lý và điều kiện chạy thử cụ thể sau đây bắt buộc phải lưu ý khi triển khai ngoài bể kỵ khí thực:",
+          n5Lim1: "<strong>Bản sao số cơ chế 10 trạng thái vs. nhật ký chết bể thương mại:</strong> Dù AM2-NH3-pH kiểm chứng chặt chẽ cân bằng điện tích và bảo toàn Buswell, bể thực tế còn phát sinh tạo bọt do axit béo mạch dài (LCFA), trôi bùn hạt UASB khi vận tốc dâng cao và ức chế Sunfua (H₂S) chưa tách riêng khỏi trạng thái gộp S<sub>tox</sub>.",
+          n5Lim2: "<strong>Biến động TAN đầu vào không đo được làm lệch bộ ước lượng VFA cố định Z₀:</strong> Khi TAN đầu vào vọt +140 mM (+1.960 mg N/L) mà không đo, tổng cation thực Z<sub>eff</sub> = Z<sub>strong</sub> + [NH₄⁺] phình to âm thầm, đẩy sai số VFA của PI-AD lên 837,5 mg/L. Nhà máy giàu đạm BẮT BUỘC neo lại Z<sub>eff</sub> bằng chuẩn độ TAC/TAN hàng tuần và luôn bật cổng khóa kiềm NH₃ (pH ≥ 7,40).",
+          n5Lim3: "<strong>Trôi hiệu chuẩn máy đo khí NDIR %CO₂ vẫn gây mơ hồ nếu bỏ qua khí chuẩn:</strong> Cổng nhất quán khí–lỏng chặn 100% trôi đầu dò pH ±0,35, nhưng trôi NDIR %CO₂ +3,0% mô phỏng giống Sốc độc chất. Bắt buộc hiệu chuẩn zero/span máy phân tích biogas hàng quý.",
+          n5Lim4: "<strong>Dao động lưu lượng ngày–đêm biên độ lớn cần làm mượt 24 giờ:</strong> Hai ca khỏe mạnh dao động ±12%–14% chạm nhẹ ngưỡng tức thời 1 giờ (độ chính xác chung 92,0%). Trên PLC thực cần tính Q<sub>CH4</sub>/Q<sub>in</sub> theo trung bình trượt 24 giờ.",
+          n5Lim5: "<strong>Ưu thế ML trong phân bố tĩnh &amp; ngưỡng chạy thử FOS/TAC*:</strong> Với nhà máy độ kiềm ổn định có kho dữ liệu chuẩn độ VFA dày, HistGBR (63,5 mg/L) vượt trội PI-AD không huấn luyện (173,3 mg/L). Hãy dùng PI-AD làm xương sống an toàn ngoài phân bố và cổng cách ly lỗi, đặt FOS/TAC* = 0,30–0,40 cho UASB tinh bột kiềm thấp và 0,40–0,55 cho nhà máy bia đệm tốt.",
+          n5S6Title: "6. Dữ liệu Kiểm toán Gốc & Tài liệu Tham khảo Xác thực OpenAlex",
+          n5S6P1: "Toàn bộ bảng số liệu, biểu đồ 300 DPI và công cụ tương tác Vách đá FOS/TAC* trong Báo cáo #05 đều truy vết trực tiếp tới các tệp JSON thí nghiệm nguyên bản bên dưới:",
+          tryUasbLabLink: "Mở mô phỏng 60fps Bể Kỵ khí Biogas UASB →",
+          n5RefsHeading: "Tài liệu Tham khảo Chính (12 DOI Kinh điển Xác thực qua OpenAlex)",
+          n51: {
+            vfa: {
+              cap: "Bảng 11A. Thí nghiệm 5.1: Sai số Ước lượng VFA Ẩn (mg HAc/L, 0 Máy đo VFA) trên 6 Kịch bản (18 Lượt chạy)",
+              cols: ["Chế độ vận hành (3 Seed)", "Ridge", "HistGBR", "MLP", "PI-AD (0 dữ liệu)", "PI-AD (Lệch ±15%)", "PI-AD vs. ML"],
+              takeaway: "PI-AD không cần dữ liệu huấn luyện hạ −90,8% lỗi VFA trên Tinh bột sắn Kiềm thấp (129,5 vs. 1.413,0 mg/L; 161,8 kể cả khi lệch ±15%) và −59,0% trên Đệm cao Ẩn tụt pH, đồng thời báo trung thực ưu thế ML trong phân bố tĩnh và giới hạn khi TAN vọt +140 mM không đo được (837,5 mg/L)."
+            },
+            lead: {
+              cap: "Bảng 11B. Thí nghiệm 5.1: Độ chính xác FOS/TAC & Thời gian Cảnh báo sớm Nhân quả trước pH ≤ 6,50 (Chống nhiễu 3h)",
+              cols: ["Chế độ vận hành", "Ngày pH 6,5", "HGB FOS/TAC", "PI FOS/TAC", "SCADA pH 6,7", "HGB sớm", "PI-AD sớm", "Báo giả (HGB/PI)"],
+              takeaway: "PI-AD cảnh báo sớm +1,01 ngày (Bia), +1,35 ngày (Đệm cao, sớm gấp 17× pH 6,7), +1,50 ngày (Hỏng gia nhiệt 28 °C) và +2,32 ngày (Tăng tải dốc, gấp 58× pH 6,7) với 0 báo giả — trong khi HistGBR báo giả 3/3 lượt trên Tinh bột sắn trước khi sốc tải xảy ra."
+            }
+          },
+          n52: {
+            paradox: {
+              cap: "Bảng 12A. Thí nghiệm 5.2 Phần B: Kiểm định Lâm sàng Nghịch lý Châm kiềm Amoniac tự do NH₃ (20 Ngày)",
+              cols: ["Nhà máy & Phương án", "Chẩn đoán PI", "CH₄ sau (Nm³/ng)", "pH min", "NH₃ đỉnh (mg/L)", "Chết bể", "Phí kiềm", "Lợi nhuận 20ng"],
+              takeaway: "Châm xút mù NaOH làm hỏng CẢ HAI trạm — chết bể Trạm A (−61k USD) vì thiếu cắt tải VÀ đẩy NH₃ độc từ 275 lên 427 mg/L ở Trạm B (chết bể −66k USD). PI-AD ra phác đồ đối lập chuẩn xác: NaHCO₃ + cắt tải cho Toan hóa (0 chết, +767 USD) vs. khóa kiềm + giảm Nitơ cho Ức chế NH₃ (đỉnh NH₃ giảm −54,5% xuống 194 mg/L, 0 chết)."
+            },
+            faults: {
+              cap: "Bảng 12B. Thí nghiệm 5.2 Phần A: Độ phủ Cách ly 5 Lớp Lỗi Kỵ khí & Trôi cảm biến (25 Ca cân bằng)",
+              cols: ["Lớp lỗi thực tế (5 ca/lớp)", "SCADA ngây thơ", "PI-AD Vật lý", "Cơ chế Chẩn đoán Vật lý / Giới hạn Trung thực"],
+              takeaway: "Bất biến hóa học khí–lỏng nâng độ chính xác phân loại 5 lớp từ 32,0% (SCADA ngây thơ) lên 92,0% (23/25), đạt 5/5 trên mọi lớp sự cố và công bố trung thực 2/5 ca dao động ngày–đêm biên độ cao."
+            },
+            drift: {
+              cap: "Bảng 12C. Thí nghiệm 5.2 Phần C: Kiểm định Trung thực Trôi đầu dò pH (±0,35) & %CO₂ (+3,0%)",
+              cols: ["Kịch bản Trôi cảm biến", "VFA MAE (không chốt)", "FOS/TAC MAE", "Giờ báo giả", "Cổng Khí–Lỏng", "Chặn châm kiềm sai?"],
+              takeaway: "Trôi pH −0,35 không bảo vệ tạo ảo giác 2.554 mg/L VFA (157 giờ báo động giả); cổng kiểm tra nhất quán khí–lỏng chặn 100% lỗi trôi pH ±0,35, đồng thời báo trung thực giới hạn mơ hồ khi NDIR %CO₂ trôi +3,0%."
+            }
+          },
+          n53: {
+            capPrefix: "Bảng 13. Thí nghiệm 5.3: Kinh tế Biogas Vòng kín 120 Ngày (2.880 Giờ) — ",
+            cols: ["Chiến lược điều khiển", "Lợi nhuận ròng 120ng", "Doanh thu CH₄", "Phí Kiềm", "Phí Xả vòng", "Chết bể (65k/vụ)", "pH &lt; 6,5"],
+            takeaways: {
+              Brewery_Batch_Overloads: "Eco-AD-PI đứng #1 (+45.770 USD, 0 vụ chết, 0 giờ pH < 6,5), cắt −86% phí kiềm so với Châm xút mù (902 vs. 6.608 USD) và tránh trọn 2 vụ chết bể (−82k đến −85k USD) của Vòng hở & pH ≤ 6,6.",
+              High_Protein_Slaughterhouse: "Eco-AD-PI đứng #1 (+31.373 USD, 0 USD kiềm, 0 vụ chết), vượt Châm xút mù (−169.634 USD, 3 vụ chết!) tới +201.007 USD và vượt Chuẩn độ Lab 24h (−30.070 USD, 1 vụ chết) +61.443 USD.",
+              LowBuffer_Starch_UASB: "Với UASB tinh bột nước mềm (Z₀ = 27 mM), chuẩn độ Lab 1 lần/ngày quá chậm và dính 3 vụ chết bể (−158.839 USD)! Eco-AD-PI thắng #1 (+35.031 USD, 0 vụ chết, tiết kiệm −85% kiềm so với Châm xút mù 12.864 USD)."
+            }
+          },
+          n5ParetoLabels: {
+            net: "Lợi nhuận ròng 120 ngày", ch4: "Doanh thu khí CH₄", alk: "Chi phí Kiềm (NaHCO₃)", byp: "Phí Điều hòa / Xả vòng",
+            cr: "Số vụ chết bể (65k USD/vụ)", lph: "Số giờ toan hóa (pH &lt; 6,5)", vsBlind: "Chênh lệch vs. Châm xút mù", vsLab: "Chênh lệch vs. Lab 24h",
+            axX: "Ngưỡng kích hoạt Eco-AD-PI FOS/TAC* (g HAc / g CaCO₃)", axY: "Lợi nhuận ròng 120 ngày (nghìn USD) ↑ càng cao càng tốt"
+          },
           n4TocAbstract: "Tóm tắt & Tính minh bạch",
           n4TocTwin: "1. Bản sao số PVDF 5 vùng & PI-MBR",
           n4TocExp41: "2. Tách R_c/R_p & Cảnh báo nhảy áp",
@@ -2787,7 +3310,7 @@
 
       let curSiteLang = "en";
       let curPaperLang = "en";
-      let curNote = "04";
+      let curNote = "05";
       let curRegime = "sparse";
       let curWeather = "dry";
       let curSliderIdx = 5;
@@ -2805,6 +3328,11 @@
       let curN43Scen = "Normal_Municipal";
       let curN4ParetoScen = "Normal_Municipal";
       let curN4ParetoIdx = 3;
+      let curN51Tab = "vfa";
+      let curN52Tab = "paradox";
+      let curN53Scen = "Brewery_Batch_Overloads";
+      let curN5ParetoScen = "LowBuffer_Starch_UASB";
+      let curN5ParetoIdx = 3;
 
       function detectInitialNote() {
         const q = (new URLSearchParams(location.search).get("note") || "").toLowerCase();
@@ -2812,17 +3340,19 @@
         if (q === "2" || q === "02" || q === "note02") return "02";
         if (q === "3" || q === "03" || q === "note03") return "03";
         if (q === "4" || q === "04" || q === "note04") return "04";
+        if (q === "5" || q === "05" || q === "note05") return "05";
         const h = (location.hash || "").toLowerCase();
+        if (h.startsWith("#n4-")) return "04";
         if (h.startsWith("#n3-")) return "03";
         if (h.startsWith("#n2-")) return "02";
-        if (h && !h.startsWith("#n4-") && (h.startsWith("#sec-") || h === "#abstract")) return "01";
-        return "04";
+        if (h && !h.startsWith("#n5-") && (h.startsWith("#sec-") || h === "#abstract")) return "01";
+        return "05";
       }
 
       function switchNote(noteId, opts) {
-        const target = (noteId === "01" || noteId === "02" || noteId === "03" || noteId === "04") ? noteId : "04";
+        const target = (noteId === "01" || noteId === "02" || noteId === "03" || noteId === "04" || noteId === "05") ? noteId : "05";
         curNote = target;
-        ["01", "02", "03", "04"].forEach((id) => {
+        ["01", "02", "03", "04", "05"].forEach((id) => {
           const panel = document.getElementById("note-panel-" + id);
           const toc = document.getElementById("toc-list-" + id);
           if (panel) {
@@ -2882,7 +3412,7 @@
           if (dict[k] !== undefined) el.innerHTML = dict[k];
         });
 
-        ["lang-fallback-note", "n2-lang-fallback-note", "n3-lang-fallback-note", "n4-lang-fallback-note"].forEach((id) => {
+        ["lang-fallback-note", "n2-lang-fallback-note", "n3-lang-fallback-note", "n4-lang-fallback-note", "n5-lang-fallback-note"].forEach((id) => {
           const fb = document.getElementById(id);
           if (!fb) return;
           if (curSiteLang !== "en" && curSiteLang !== "vi") {
@@ -2918,6 +3448,162 @@
         renderN42Table();
         renderN43Table();
         renderN4ParetoExplorer();
+        renderN51Table();
+        renderN52Table();
+        renderN53Table();
+        renderN5ParetoExplorer();
+      }
+
+      function renderN51Table() {
+        const dict = I18N[curPaperLang].n51[curN51Tab];
+        const rows = DATA_N5.exp51[curN51Tab];
+        const tbl = document.getElementById("n51-table");
+        if (!tbl || !dict || !rows) return;
+        document.getElementById("cap-n51").textContent = dict.cap;
+        tbl.querySelector("thead").innerHTML = "<tr>" + dict.cols.map((c) => `<th>${c}</th>`).join("") + "</tr>";
+        const keys = curN51Tab === "vfa"
+          ? ["row", "rid", "hgb", "mlp", "pi", "mis", "vs"]
+          : ["row", "phd", "ftH", "ftP", "l67", "lH", "lP", "fa"];
+        tbl.querySelector("tbody").innerHTML = rows.map((r) => {
+          const cells = keys.map((k, idx) => {
+            const val = (curPaperLang === "vi" && r[k + "Vi"]) ? r[k + "Vi"] : r[k];
+            if (idx === 0) return `<th>${val}</th>`;
+            let cls = "";
+            if (String(val).includes("★")) cls = ' class="cell-good"';
+            else if (r.warn && (k === "pi" || k === "vs" || k === "lH")) cls = ' class="cell-warn"';
+            return `<td data-label="${dict.cols[idx]}"${cls}>${val}</td>`;
+          }).join("");
+          return `<tr${r.hl ? ' class="row-highlight"' : ""}>${cells}</tr>`;
+        }).join("");
+        document.getElementById("n51-takeaway").textContent = dict.takeaway;
+      }
+
+      function renderN52Table() {
+        const dict = I18N[curPaperLang].n52[curN52Tab];
+        const rows = DATA_N5.exp52[curN52Tab];
+        const tbl = document.getElementById("n52-table");
+        if (!tbl || !dict || !rows) return;
+        document.getElementById("cap-n52").textContent = dict.cap;
+        tbl.querySelector("thead").innerHTML = "<tr>" + dict.cols.map((c) => `<th>${c}</th>`).join("") + "</tr>";
+        const keys = curN52Tab === "paradox"
+          ? ["row", "diag", "ch4", "mph", "nh3", "cr", "alk", "net"]
+          : (curN52Tab === "faults" ? ["row", "nv", "pi", "note"] : ["row", "vfa", "ft", "fa", "gate", "blk"]);
+        tbl.querySelector("tbody").innerHTML = rows.map((r) => {
+          const cells = keys.map((k, idx) => {
+            const val = (curPaperLang === "vi" && r[k + "Vi"]) ? r[k + "Vi"] : r[k];
+            if (idx === 0) return `<th>${val}</th>`;
+            let cls = "";
+            if (String(val).includes("★")) cls = ' class="cell-good"';
+            else if (r.warn && (k === "cr" || k === "net" || k === "nh3" || k === "vfa" || k === "blk" || k === "pi")) cls = ' class="cell-bad"';
+            return `<td data-label="${dict.cols[idx]}"${cls}>${val}</td>`;
+          }).join("");
+          return `<tr${r.hl ? ' class="row-highlight"' : ""}>${cells}</tr>`;
+        }).join("");
+        document.getElementById("n52-takeaway").textContent = dict.takeaway;
+      }
+
+      function renderN53Table() {
+        const dict = I18N[curPaperLang].n53;
+        const rows = DATA_N5.exp53.benchmarks[curN53Scen];
+        const tbl = document.getElementById("n53-table");
+        if (!tbl || !dict || !rows) return;
+        const sLblKey = curN53Scen === "Brewery_Batch_Overloads" ? "n53ScenBrew" : (curN53Scen === "High_Protein_Slaughterhouse" ? "n53ScenSlaugh" : "n53ScenStarch");
+        document.getElementById("cap-n53").textContent = dict.capPrefix + I18N[curPaperLang][sLblKey];
+        tbl.querySelector("thead").innerHTML = "<tr>" + dict.cols.map((c) => `<th>${c}</th>`).join("") + "</tr>";
+        const keys = ["row", "net", "ch4", "alk", "byp", "cr", "lph"];
+        tbl.querySelector("tbody").innerHTML = rows.map((r) => {
+          const cells = keys.map((k, idx) => {
+            const val = (curPaperLang === "vi" && r[k + "Vi"]) ? r[k + "Vi"] : r[k];
+            if (idx === 0) return `<th>${val}</th>`;
+            let cls = "";
+            if (String(val).includes("★")) cls = ' class="cell-good"';
+            else if (r.warn && (k === "net" || k === "cr")) cls = ' class="cell-bad"';
+            return `<td data-label="${dict.cols[idx]}"${cls}>${val}</td>`;
+          }).join("");
+          return `<tr${r.hl ? ' class="row-highlight"' : ""}>${cells}</tr>`;
+        }).join("");
+        document.getElementById("n53-takeaway").textContent = dict.takeaways[curN53Scen];
+      }
+
+      function renderN5ParetoExplorer() {
+        const sc = DATA_N5.exp53.pareto[curN5ParetoScen];
+        const L = I18N[curPaperLang].n5ParetoLabels;
+        const slider = document.getElementById("n5-pareto-slider");
+        const svg = document.getElementById("n5-pareto-svg");
+        if (!sc || !slider || !svg) return;
+        const pt = sc.pts[curN5ParetoIdx] || sc.pts[3];
+        const ptLbl = `FOS/TAC* = ${pt.ft.toFixed(2)}`;
+        document.getElementById("n5-pareto-point-name").textContent = ptLbl;
+        slider.setAttribute("aria-valuetext", ptLbl);
+
+        const fmtUsd = (v) => (v < 0 ? "−$" : "+$") + Math.abs(Math.round(v)).toLocaleString();
+        const dBlind = pt.net - sc.blind;
+        const dLab = pt.net - sc.lab;
+        const hrUnit = curPaperLang === "vi" ? "giờ" : "h";
+
+        document.getElementById("n5-pareto-readout").innerHTML = `
+          <div class="readout-row"><span>${L.net}</span><strong class="${pt.net >= 0 ? "cell-good" : "cell-bad"}">${fmtUsd(pt.net)}</strong></div>
+          <div class="readout-row"><span>${L.ch4}</span><strong>$${pt.ch4.toLocaleString()}</strong></div>
+          <div class="readout-row"><span>${L.alk}</span><strong>$${pt.alk.toLocaleString()}</strong></div>
+          <div class="readout-row"><span>${L.byp}</span><strong>$${pt.byp.toLocaleString()}</strong></div>
+          <div class="readout-row"><span>${L.cr}</span><strong class="${pt.cr === 0 ? "cell-good" : "cell-bad"}">${pt.cr} (${pt.cr === 0 ? "$0" : "−$" + (pt.cr * 65000).toLocaleString()})</strong></div>
+          <div class="readout-row"><span>${L.lph}</span><strong class="${pt.lph === 0 ? "cell-good" : "cell-warn"}">${pt.lph} ${hrUnit}</strong></div>
+          <div class="readout-row"><span>${L.vsBlind}</span><strong class="${dBlind >= 0 ? "cell-good" : "cell-bad"}">${fmtUsd(dBlind)}</strong></div>
+          <div class="readout-row"><span>${L.vsLab}</span><strong class="${dLab >= 0 ? "cell-good" : "cell-bad"}">${fmtUsd(dLab)}</strong></div>
+        `;
+
+        const pad = { l: 56, r: 22, t: 24, b: 44 };
+        const W = 480, H = 280;
+        const minX = 0.12, maxX = 1.10;
+        const ys = sc.pts.map((p) => p.net / 1000);
+        let minY = Math.min(...ys, 0);
+        let maxY = Math.max(...ys, 45);
+        if (minY >= 0) { minY = 20; maxY = Math.ceil((maxY + 8) / 5) * 5; }
+        else { minY = Math.floor((minY - 25) / 50) * 50; maxY = 65; }
+        const sx = (v) => pad.l + ((v - minX) / (maxX - minX)) * (W - pad.l - pad.r);
+        const sy = (v) => H - pad.b - ((v - minY) / (maxY - minY)) * (H - pad.t - pad.b);
+
+        let grid = "";
+        for (let xv = 0.2; xv <= 1.01; xv += 0.2) {
+          const x = sx(xv);
+          grid += `<line x1="${x.toFixed(1)}" y1="${pad.t}" x2="${x.toFixed(1)}" y2="${H - pad.b}" stroke="var(--border)" stroke-dasharray="3 3" />`;
+          grid += `<text x="${x.toFixed(1)}" y="${H - pad.b + 16}" text-anchor="middle" font-size="10" fill="var(--dim)">${xv.toFixed(1)}</text>`;
+        }
+        const yStep = (maxY - minY) > 120 ? 50 : 10;
+        for (let yv = Math.ceil(minY / yStep) * yStep; yv <= maxY + 0.1; yv += yStep) {
+          const y = sy(yv);
+          grid += `<line x1="${pad.l}" y1="${y.toFixed(1)}" x2="${W - pad.r}" y2="${y.toFixed(1)}" stroke="var(--border)" stroke-dasharray="3 3" />`;
+          grid += `<text x="${pad.l - 8}" y="${(y + 3).toFixed(1)}" text-anchor="end" font-size="10" fill="var(--dim)">${yv < 0 ? "−$" + Math.abs(yv) + "k" : "$" + yv + "k"}</text>`;
+        }
+
+        const polyPts = sc.pts.map((p) => `${sx(p.ft).toFixed(1)},${sy(p.net / 1000).toFixed(1)}`).join(" ");
+        const dots = sc.pts.map((p, idx) => {
+          const act = idx === curN5ParetoIdx;
+          const col = p.cr > 0 ? "var(--danger)" : (act ? "var(--emerald)" : "var(--accent)");
+          return `<circle cx="${sx(p.ft).toFixed(1)}" cy="${sy(p.net / 1000).toFixed(1)}" r="${act ? 7.5 : 4.2}" fill="${col}" stroke="var(--surface)" stroke-width="${act ? 2.5 : 1.2}" />`;
+        }).join("");
+
+        const zLine = (minY < 0 && maxY > 0) ? `<line x1="${pad.l}" y1="${sy(0).toFixed(1)}" x2="${W - pad.r}" y2="${sy(0).toFixed(1)}" stroke="var(--muted)" stroke-width="1.1" />` : "";
+        const actX = sx(pt.ft), actY = sy(pt.net / 1000);
+        const lblAnchor = actX > 310 ? "end" : "start";
+        const lblX = actX > 310 ? (actX - 11) : (actX + 11);
+        const lblY = pt.cr > 0
+          ? Math.min(H - pad.b - 6, actY + 15)
+          : Math.min(H - pad.b - 8, Math.max(pad.t + 16, actY - 12));
+        const lblCol = pt.cr > 0 ? "var(--danger)" : "var(--emerald)";
+
+        svg.innerHTML = `
+          ${grid}
+          <rect x="${sx(0.30).toFixed(1)}" y="${pad.t}" width="${(sx(0.52) - sx(0.30)).toFixed(1)}" height="${H - pad.t - pad.b}" fill="var(--emerald-soft)" opacity="0.6" />
+          ${zLine}
+          <line x1="${pad.l}" y1="${H - pad.b}" x2="${W - pad.r}" y2="${H - pad.b}" stroke="var(--border-hi)" />
+          <line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${H - pad.b}" stroke="var(--border-hi)" />
+          <polyline fill="none" stroke="var(--accent)" stroke-width="2.4" points="${polyPts}" />
+          ${dots}
+          <text x="${lblX.toFixed(1)}" y="${lblY.toFixed(1)}" text-anchor="${lblAnchor}" font-size="9.8" font-weight="700" fill="${lblCol}">${fmtUsd(pt.net)} (${pt.cr} crash)</text>
+          <text x="${(pad.l + W - pad.r) / 2}" y="${H - 8}" text-anchor="middle" font-size="10" fill="var(--muted)">${L.axX}</text>
+          <text x="14" y="${(pad.t + H - pad.b) / 2}" text-anchor="middle" font-size="10" fill="var(--muted)" transform="rotate(-90 14 ${(pad.t + H - pad.b) / 2})">${L.axY}</text>
+        `;
       }
 
       function renderN41Table() {
@@ -3538,12 +4224,15 @@
             });
           });
         });
-        document.querySelectorAll('a[href*="custom_process_builder.html"], a[href*="mbr_fouling_lab.html"]').forEach((a) => {
+        document.querySelectorAll('a[href*="custom_process_builder.html"], a[href*="mbr_fouling_lab.html"], a[href*="uasb_biogas_lab.html"]').forEach((a) => {
           a.addEventListener("click", (ev) => {
             ev.preventDefault();
-            const isMbr = (a.getAttribute("href") || "").indexOf("mbr_fouling_lab.html") !== -1;
+            const rawHref = a.getAttribute("href") || "";
+            let dest = "simulations/custom_process_builder.html?view=3d";
+            if (rawHref.indexOf("mbr_fouling_lab.html") !== -1) dest = "simulations/mbr_fouling_lab.html";
+            else if (rawHref.indexOf("uasb_biogas_lab.html") !== -1) dest = "simulations/uasb_biogas_lab.html";
             try {
-              window.parent.postMessage({ type: "wt:open-stage", href: isMbr ? "simulations/mbr_fouling_lab.html" : "simulations/custom_process_builder.html?view=3d" }, "*");
+              window.parent.postMessage({ type: "wt:open-stage", href: dest }, "*");
             } catch (_) {}
           });
         });
@@ -3587,10 +4276,59 @@
           if (td && window.innerWidth <= 980) td.open = false;
         });
       });
-      ["01", "02", "03", "04"].forEach((id) => {
+      ["01", "02", "03", "04", "05"].forEach((id) => {
         const panel = document.getElementById("note-panel-" + id);
         if (panel) panel.addEventListener("beforematch", () => switchNote(id, { updateUrl: true }));
       });
+
+      // Wire Note #05 interactive tables & 120-Day Biogas FOS/TAC* Cliff Explorer
+      const n51Tabs = document.getElementById("n5-exp51-tabs");
+      if (n51Tabs) {
+        n51Tabs.addEventListener("click", (e) => {
+          const btn = e.target.closest("button[data-n51]");
+          if (!btn) return;
+          curN51Tab = btn.getAttribute("data-n51");
+          n51Tabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          renderN51Table();
+        });
+      }
+      const n52Tabs = document.getElementById("n5-exp52-tabs");
+      if (n52Tabs) {
+        n52Tabs.addEventListener("click", (e) => {
+          const btn = e.target.closest("button[data-n52]");
+          if (!btn) return;
+          curN52Tab = btn.getAttribute("data-n52");
+          n52Tabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          renderN52Table();
+        });
+      }
+      const n53Tabs = document.getElementById("n5-exp53-tabs");
+      if (n53Tabs) {
+        n53Tabs.addEventListener("click", (e) => {
+          const btn = e.target.closest("button[data-n53]");
+          if (!btn) return;
+          curN53Scen = btn.getAttribute("data-n53");
+          n53Tabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          renderN53Table();
+        });
+      }
+      const n5ScTabs = document.getElementById("n5-pareto-scen-tabs");
+      if (n5ScTabs) {
+        n5ScTabs.addEventListener("click", (e) => {
+          const btn = e.target.closest("button[data-n5sc]");
+          if (!btn) return;
+          curN5ParetoScen = btn.getAttribute("data-n5sc");
+          n5ScTabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          renderN5ParetoExplorer();
+        });
+      }
+      const n5Slider = document.getElementById("n5-pareto-slider");
+      if (n5Slider) {
+        n5Slider.addEventListener("input", (e) => {
+          curN5ParetoIdx = parseInt(e.target.value, 10) || 0;
+          renderN5ParetoExplorer();
+        });
+      }
 
       // Wire Note #04 interactive tables & 180-Day MBR Lifecycle Explorer
       const n41Tabs = document.getElementById("n4-exp41-tabs");
