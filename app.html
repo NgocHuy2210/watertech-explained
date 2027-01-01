@@ -114,6 +114,11 @@
     .badge { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 4px 10px; font-size: .74rem; font-weight: 750; background: color-mix(in srgb, var(--primary) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--primary) 30%, var(--border)); color: var(--primary); }
     .badge-amber { background: color-mix(in srgb, var(--amber) 11%, var(--surface)); border-color: color-mix(in srgb, var(--amber) 35%, var(--border)); color: var(--amber); }
     .lead-en { direction: ltr; border-top: 1px solid var(--border); margin-top: 8px; padding-top: 18px; font-size: .88rem; color: var(--muted); }
+    .video-card { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px; color: inherit; transition: transform .12s ease, border-color .12s ease; }
+    .video-card:hover { text-decoration: none; transform: translateY(-2px); border-color: var(--primary); }
+    .video-card .badge { margin-bottom: 8px; }
+    .video-card h3 { margin: 0 0 6px; font-size: .95rem; line-height: 1.35; }
+    .video-card p { margin: 0; color: var(--muted); font-size: .84rem; }
     footer { border-top: 1px solid var(--border); margin-top: 26px; padding: 22px 0 34px; }
     .foot-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: .84rem; color: var(--muted); }
     .foot-links a { color: var(--muted); }
@@ -192,14 +197,14 @@
             <ul id="ap-c4-ul">
               <li>Study Pack miễn phí: 200 câu trắc nghiệm, 50 bài toán mẫu, 60 thẻ SRS, in PDF A4.</li>
               <li>30 lab 60fps + 31 máy tính, 6 ngôn ngữ, giao diện Sáng/Tối.</li>
-              <li>Option A/B/C Process Builder, CAD PDF, AutoCAD .DXF, Excel BOQ (VIP).</li>
+              <li>Option A/B/C Process Builder, CAD PDF, AutoCAD .DXF, Excel BOQ (tính năng nâng cao, đang mở trải nghiệm).</li>
             </ul>
           </div>
           <div class="card">
-            <h3 id="ap-c5-h">Minh bạch miễn phí vs VIP</h3>
+            <h3 id="ap-c5-h">Miễn phí sử dụng &amp; tính năng nâng cao</h3>
             <ul id="ap-c5-ul">
               <li><strong>Miễn phí:</strong> 30 lab, máy tính, Study Pack 200 câu, KB offline, STT/TTS &amp; Vision bùn 6 ngôn ngữ, công cụ hiện trường.</li>
-              <li><strong>VIP một lần:</strong> 200 câu AI Deep-RAG/ngày, AI Offline Pro 1.7B/4B, Process Builder A/B/C, 8 bản vẽ CAD PDF, DXF 7 layer, Excel BOQ 5 sheet, tối đa 3 thiết bị (qua Google Play).</li>
+              <li><strong>Tính năng nâng cao:</strong> 200 câu AI Deep-RAG/ngày, AI Offline Pro 1.7B/4B, Process Builder A/B/C, 8 bản vẽ CAD PDF, DXF 7 layer, Excel BOQ 5 sheet, tối đa 3 thiết bị — đang mở trải nghiệm trong giai đoạn ra mắt, chưa thu phí; mọi thay đổi sau này sẽ được thông báo minh bạch.</li>
             </ul>
           </div>
         </div>
@@ -251,6 +256,48 @@
       </div>
     </section>
 
+    <section id="videos">
+      <div class="wrap">
+        <h2>Video hướng dẫn nhanh (6 clip · 45–80 giây)</h2>
+        <p class="sub">Mỗi clip giải quyết một tình huống thực tế ngoài trạm: cài app, tra ngưỡng xả &amp; tính độ kiềm 7.14 offline, xử lý bùn nổi (SV30/SVI + AI Vision), hỏi trợ lý bằng giọng nói offline, dựng 3D/CAD/BOQ và nhiệm vụ cho tester Google Play.</p>
+        <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));">
+          <a class="video-card" data-wt-cta="video-ep01" href="https://www.youtube.com/watch?v=H001TzlA0lk&amp;utm_source=app_page&amp;utm_medium=video&amp;utm_campaign=tutorial_2027_01&amp;utm_content=ep01" target="_blank" rel="noopener">
+            <span class="badge">1 · 54.7s · 9:16</span>
+            <h3>Install WaterTech Explained (Android APK + iPhone PWA) &amp; First Lab in 60s</h3>
+            <p>Cài đặt Android/iPhone PWA và thử lab đầu tiên.</p>
+          </a>
+          <a class="video-card" data-wt-cta="video-ep06" href="https://www.youtube.com/watch?v=iJEY9fGTCWs&amp;utm_source=app_page&amp;utm_medium=video&amp;utm_campaign=tutorial_2027_01&amp;utm_content=ep06" target="_blank" rel="noopener">
+            <span class="badge">2 · 54.6s · 9:16</span>
+            <h3>Google Play 14-Day Closed Testing (Jan 13–27): 5 Quick Tests &amp; Feedback</h3>
+            <p>Dành cho tester: 5 việc thử trong 14 ngày &amp; cách gửi góp ý.</p>
+          </a>
+          <a class="video-card" data-wt-cta="video-ep02" href="https://www.youtube.com/watch?v=8e95RG6RHMY&amp;utm_source=app_page&amp;utm_medium=video&amp;utm_campaign=tutorial_2027_01&amp;utm_content=ep02" target="_blank" rel="noopener">
+            <span class="badge">3 · 58.9s · 9:16</span>
+            <h3>Offline Effluent Standards + 7.14 Nitrification Alkalinity (No Signal)</h3>
+            <p>Tra ngưỡng xả &amp; tính độ kiềm 7.14 / hồi kiềm 3.57 khi mất mạng.</p>
+          </a>
+          <a class="video-card" data-wt-cta="video-ep03" href="https://www.youtube.com/watch?v=OBhfEL8CQOY&amp;utm_source=app_page&amp;utm_medium=video&amp;utm_campaign=tutorial_2027_01&amp;utm_content=ep03" target="_blank" rel="noopener">
+            <span class="badge">4 · 60.6s · 9:16</span>
+            <h3>Floating Sludge? Check SV30, SVI &amp; Offline AI Vision on Your Phone</h3>
+            <p>Đo SV30, tính SVI và chụp ảnh chẩn đoán bọt bùn offline.</p>
+          </a>
+          <a class="video-card" data-wt-cta="video-ep04" href="https://www.youtube.com/watch?v=w165DpAxoPE&amp;utm_source=app_page&amp;utm_medium=video&amp;utm_campaign=tutorial_2027_01&amp;utm_content=ep04" target="_blank" rel="noopener">
+            <span class="badge">5 · 58.4s · 9:16</span>
+            <h3>Ask the AI Engineering Assistant Hands-Free &amp; 100% Offline</h3>
+            <p>Hỏi trợ lý kỹ thuật bằng giọng nói khi không có mạng.</p>
+          </a>
+          <a class="video-card" data-wt-cta="video-ep05" href="https://www.youtube.com/watch?v=irlHbHn2vTE&amp;utm_source=app_page&amp;utm_medium=video&amp;utm_campaign=tutorial_2027_01&amp;utm_content=ep05" target="_blank" rel="noopener">
+            <span class="badge">6 · 70.2s · 16:9</span>
+            <h3>Compare CAS / MBBR / MBR / SBR + 3D Cutaway &amp; CAD/BOQ Export</h3>
+            <p>So sánh phương án, xem 3D/CAD và xuất PDF/DXF/Excel BOQ.</p>
+          </a>
+        </div>
+        <div class="cta-row" style="margin-top:14px;">
+          <a class="btn btn-secondary" data-wt-cta="playlist" href="https://www.youtube.com/playlist?list=PLdQwB7WrQHe0&amp;utm_source=app_page&amp;utm_medium=playlist&amp;utm_campaign=tutorial_2027_01" target="_blank" rel="noopener">▶ Xem playlist đầy đủ trên YouTube</a>
+        </div>
+      </div>
+    </section>
+
     <section id="closed-testing">
       <div class="wrap">
         <div class="card" style="padding:20px;">
@@ -260,7 +307,7 @@
           <ul class="check-list" id="ap-ct-ul">
             <li>Đợt test dự kiến kéo dài 14 ngày (13/01 → 27/01/2027); người tham gia cần cài từ Google Play và giữ app trong suốt đợt test.</li>
             <li>Link nhóm tester + link cài Google Play sẽ được cập nhật tại trang này khi Play mở (chỉ dùng link chính thức, không mua/bán lượt cài).</li>
-            <li>Tester hợp lệ sẽ nhận mã VIP Pro 90 ngày để cảm ơn và dùng thử các tính năng CAD/BOQ/AI nâng cao (chi tiết gửi khi xác nhận tham gia).</li>
+            <li>Tester hợp lệ có thể nhận quyền dùng thử tính năng nâng cao 90 ngày để cảm ơn (không bắt buộc; chi tiết gửi khi xác nhận tham gia).</li>
             <li>Trong lúc chờ Play, bạn có thể dùng ngay APK v2.4.3 hoặc bản Web/PWA ở trên — dữ liệu và trải nghiệm lab/KB giống nhau.</li>
           </ul>
         </div>
@@ -311,12 +358,12 @@
           c4: [
             "Study Pack miễn phí: 200 câu trắc nghiệm, 50 bài toán mẫu, 60 thẻ SRS, in PDF A4.",
             "30 lab 60fps + 31 máy tính, 6 ngôn ngữ, giao diện Sáng/Tối.",
-            "Option A/B/C Process Builder, CAD PDF, AutoCAD .DXF, Excel BOQ (VIP)."
+            "Option A/B/C Process Builder, CAD PDF, AutoCAD .DXF, Excel BOQ (tính năng nâng cao, đang mở trải nghiệm)."
           ],
-          c5H: "Minh bạch miễn phí vs VIP",
+          c5H: "Miễn phí sử dụng & tính năng nâng cao",
           c5: [
             "<strong>Miễn phí:</strong> 30 lab, máy tính, Study Pack 200 câu, KB offline, STT/TTS & Vision bùn 6 ngôn ngữ, công cụ hiện trường.",
-            "<strong>VIP một lần:</strong> 200 câu AI Deep-RAG/ngày, AI Offline Pro 1.7B/4B, Process Builder A/B/C, 8 bản vẽ CAD PDF, DXF 7 layer, Excel BOQ 5 sheet, tối đa 3 thiết bị (qua Google Play)."
+            "<strong>Tính năng nâng cao:</strong> 200 câu AI Deep-RAG/ngày, AI Offline Pro 1.7B/4B, Process Builder A/B/C, 8 bản vẽ CAD PDF, DXF 7 layer, Excel BOQ 5 sheet, tối đa 3 thiết bị — đang mở trải nghiệm trong giai đoạn ra mắt, chưa thu phí; mọi thay đổi sau này sẽ được thông báo minh bạch."
           ],
           instH2: "Cài Android trong 3 bước",
           instSub: "APK v2.4.3 dành cho Android arm64 (hầu hết điện thoại/tablet từ vài năm gần đây). Khuyến nghị Android 8+ và còn trống ≥ 300 MB.",
@@ -347,7 +394,7 @@
           ctUl: [
             "Đợt test dự kiến kéo dài 14 ngày (13/01 → 27/01/2027); người tham gia cần cài từ Google Play và giữ app trong suốt đợt test.",
             "Link nhóm tester + link cài Google Play sẽ được cập nhật tại trang này khi Play mở (chỉ dùng link chính thức, không mua/bán lượt cài).",
-            "Tester hợp lệ sẽ nhận mã VIP Pro 90 ngày để cảm ơn và dùng thử các tính năng CAD/BOQ/AI nâng cao (chi tiết gửi khi xác nhận tham gia).",
+            "Tester hợp lệ có thể nhận quyền dùng thử tính năng nâng cao 90 ngày để cảm ơn (không bắt buộc; chi tiết gửi khi xác nhận tham gia).",
             "Trong lúc chờ Play, bạn có thể dùng ngay APK v2.4.3 hoặc bản Web/PWA ở trên — dữ liệu và trải nghiệm lab/KB giống nhau."
           ]
         },
@@ -375,12 +422,12 @@
           c4: [
             "Free Study Pack: 200 operator/FE exam questions, 50 worked problems, 60 SRS cards, A4 print PDF.",
             "30 interactive 60fps labs + 33 calculators, 6 languages, Light/Dark mode.",
-            "Option A/B/C Process Builder, vector CAD PDF, 7-layer AutoCAD .DXF, 5-sheet Excel BOQ (VIP)."
+            "Option A/B/C Process Builder, vector CAD PDF, 7-layer AutoCAD .DXF, 5-sheet Excel BOQ (advanced features, available to try)."
           ],
-          c5H: "Transparent Free vs VIP",
+          c5H: "Free to use & advanced features",
           c5: [
             "<strong>Free forever:</strong> 30 labs, calculators, 200Q Study Pack, offline KB, 6-lang offline Voice & Photo Vision, field toolkit.",
-            "<strong>One-time VIP:</strong> 200/day Deep-RAG AI, Offline Qwen3 Pro 1.7B/4B, Process Builder A/B/C, 8-sheet CAD PDF, .DXF & Excel BOQ, up to 3 devices (via Google Play)."
+            "<strong>Advanced features:</strong> 200/day Deep-RAG AI, Offline Qwen3 Pro 1.7B/4B, Process Builder A/B/C, 8-sheet CAD PDF, .DXF & Excel BOQ, up to 3 devices — available to try during launch, no fee for now; any future changes will be announced clearly."
           ],
           instH2: "Install on Android in 3 steps",
           instSub: "APK v2.4.3 supports modern Android arm64 phones & tablets (Android 8+, ≥ 300 MB free space recommended).",
@@ -411,7 +458,7 @@
           ctUl: [
             "Closed testing runs 14 days (Jan 13 → Jan 27, 2027); testers install from Google Play and keep the app installed for 14 days.",
             "The official Google Group + Play opt-in URL will be posted on this page on Jan 13 (100% genuine testing, no paid installs).",
-            "Verified testers receive a 90-day PRO VIP thank-you key to evaluate CAD/DXF/BOQ & Deep-RAG tools.",
+            "Verified testers may receive a 90-day advanced-features thank-you unlock to evaluate CAD/DXF/BOQ & Deep-RAG tools.",
             "Meanwhile, you can test APK v2.4.3 or the Web/PWA above right now — same labs, calculators, and offline KB."
           ]
         },
@@ -439,12 +486,12 @@
           c4: [
             "Study Pack gratis: 200 preguntas de examen, 50 problemas resueltos, 60 tarjetas SRS y PDF A4.",
             "30 laboratorios a 60fps + calculadoras en 6 idiomas y modo Claro/Oscuro.",
-            "Process Builder A/B/C, planos CAD PDF, .DXF y Excel BOQ (VIP)."
+            "Process Builder A/B/C, planos CAD PDF, .DXF y Excel BOQ (funciones avanzadas, disponibles para probar)."
           ],
-          c5H: "Transparencia: Gratis vs VIP",
+          c5H: "Uso gratuito y funciones avanzadas",
           c5: [
             "<strong>Gratis:</strong> 30 labs, calculadoras, Study Pack 200P, KB offline, Voz y Visión IA offline, herramientas de campo.",
-            "<strong>VIP pago único:</strong> 200 consultas Deep-RAG/día, IA Offline Pro 1.7B/4B, Process Builder A/B/C, CAD PDF, .DXF y BOQ hasta 3 dispositivos."
+            "<strong>Funciones avanzadas:</strong> 200 consultas Deep-RAG/día, IA Offline Pro 1.7B/4B, Process Builder A/B/C, CAD PDF, .DXF y BOQ hasta 3 dispositivos — disponibles para probar durante el lanzamiento, sin costo por ahora; cualquier cambio futuro se anunciará con claridad."
           ],
           instH2: "Instala en Android en 3 pasos",
           instSub: "APK v2.4.3 para Android arm64 (Android 8+, ≥ 300 MB libres).",
@@ -475,7 +522,7 @@
           ctUl: [
             "Prueba de 14 días (13/01 → 27/01/2027) instalando desde Google Play.",
             "El enlace oficial de Google Group + Play se publicará aquí el 13/01.",
-            "Los testers verificados reciben clave VIP Pro de 90 días como agradecimiento.",
+            "Los testers verificados pueden recibir una activación de funciones avanzadas por 90 días como agradecimiento.",
             "Mientras tanto puedes usar el APK v2.4.3 o la Web/PWA."
           ]
         },
@@ -503,12 +550,12 @@
           c4: [
             "無料 Study Pack: 試験対策200問・計算例題50問・SRSフラッシュカード60枚・A4印刷PDF。",
             "30種の60fpsラボ＋計算ツール、6言語、ライト/ダーク対応。",
-            "Process Builder A/B/C、ベクターCAD PDF、AutoCAD .DXF、Excel BOQ（VIP）。"
+            "Process Builder A/B/C、ベクターCAD PDF、AutoCAD .DXF、Excel BOQ（高度機能・お試しいただけます）。"
           ],
-          c5H: "無料機能と VIP の明確な区分",
+          c5H: "無料利用と高度機能",
           c5: [
             "<strong>無料:</strong> 全30ラボ、計算ツール、200問Study Pack、オフラインKB、6言語オフライン音声＆写真AI、現場ツール。",
-            "<strong>買い切り VIP:</strong> Deep-RAG AI 200回/日、端末内LLM 1.7B/4B、CAD PDF 8図面・DXF・Excel BOQ、最大3台。"
+            "<strong>高度機能:</strong> Deep-RAG AI 200回/日、端末内LLM 1.7B/4B、CAD PDF 8図面・DXF・Excel BOQ、最大3台 — ローンチ期間中は無料でお試しいただけます。今後変更がある場合は明確に告知します。"
           ],
           instH2: "Android への導入（3ステップ）",
           instSub: "Android arm64 端末向け（Android 8+、空き容量 300 MB 以上推奨）。",
@@ -539,7 +586,7 @@
           ctUl: [
             "テスト期間: 2027年1月13日〜27日（14日間インストール維持）。",
             "公式テスト参加リンクは1月13日に本ページへ掲載します。",
-            "参加確認済みテスターには90日間 VIP Pro キーを進呈します。",
+            "参加確認済みテスターには感謝として90日間の高度機能トライアルを進呈する場合があります。",
             "公開前でも上の APK v2.4.3 または Web/PWA で全コア機能をお試しいただけます。"
           ]
         },
@@ -567,12 +614,12 @@
           c4: [
             "免费备考宝典：200 道真题、50 道例题、60 张 SRS 闪卡与 A4 打印 PDF。",
             "30 个 60fps 仿真 + 计算器，6 种语言，亮/暗主题。",
-            "工艺方案 A/B/C 设计器、矢量 CAD PDF、AutoCAD .DXF 与 Excel BOQ（VIP）。"
+            "工艺方案 A/B/C 设计器、矢量 CAD PDF、AutoCAD .DXF 与 Excel BOQ（高级功能，可试用）。"
           ],
-          c5H: "免费与 VIP 透明对比",
+          c5H: "免费使用与高级功能",
           c5: [
             "<strong>永久免费：</strong>30 实验、计算器、200 题宝典、离线 KB、6 语离线语音与照片 AI、现场工具。",
-            "<strong>买断制 VIP：</strong>每日 200 次 Deep-RAG AI、端侧离线 LLM 1.7B/4B、8 张 CAD PDF、.DXF 与 Excel BOQ，最多 3 台设备。"
+            "<strong>高级功能：</strong>每日 200 次 Deep-RAG AI、端侧离线 LLM 1.7B/4B、8 张 CAD PDF、.DXF 与 Excel BOQ，最多 3 台设备 — 发布期间可免费试用；今后如有变化会明确公告。"
           ],
           instH2: "Android 3 步安装",
           instSub: "APK v2.4.3 适配主流 Android arm64 手机与平板（Android 8+，建议剩余空间 ≥ 300 MB）。",
@@ -603,7 +650,7 @@
           ctUl: [
             "测试周期 14 天（2027/01/13 → 01/27），通过 Google Play 安装并保持 14 天。",
             "官方测试群组与 Play 入口将于 1 月 13 日在本页公布。",
-            "核验通过的测试者将获赠 90 天 VIP Pro 体验码。",
+            "核验通过的测试者可能获赠 90 天高级功能体验，以表感谢。",
             "等待期间可直接体验上方 APK v2.4.3 或 Web/PWA。"
           ]
         },
@@ -631,12 +678,12 @@
           c4: [
             "حزمة دراسة مجانية: 200 سؤال اختبار، 50 مسألة محلولة، 60 بطاقة SRS وطباعة PDF A4.",
             "30 مختبراً 60fps + حاسبات، 6 لغات، الوضع الفاتح والداكن.",
-            "مصمم المحطة A/B/C، مخططات CAD PDF و AutoCAD .DXF و Excel BOQ (VIP)."
+            "مصمم المحطة A/B/C، مخططات CAD PDF و AutoCAD .DXF و Excel BOQ (ميزات متقدمة متاحة للتجربة)."
           ],
-          c5H: "مقارنة شفافة: مجاني مقابل VIP",
+          c5H: "استخدام مجاني وميزات متقدمة",
           c5: [
             "<strong>مجاني دائماً:</strong> 30 مختبراً، الحاسبات، 200 سؤال، KB أوفلاين، الصوت والصور أوفلاين بـ 6 لغات، الأدوات الميدانية.",
-            "<strong>VIP لمرة واحدة:</strong> 200 سؤال Deep-RAG يومياً، نماذج 1.7B/4B أوفلاين، CAD PDF و .DXF و BOQ حتى 3 أجهزة."
+            "<strong>ميزات متقدمة:</strong> 200 سؤال Deep-RAG يومياً، نماذج 1.7B/4B أوفلاين، CAD PDF و .DXF و BOQ حتى 3 أجهزة — متاحة للتجربة خلال الإطلاق دون رسوم حالياً، وأي تغييرات مستقبلية ستُعلن بوضوح."
           ],
           instH2: "التثبيت على Android في 3 خطوات",
           instSub: "يدعم APK v2.4.3 أجهزة Android arm64 (Android 8+ ومساحة ≥ 300 MB).",
@@ -667,7 +714,7 @@
           ctUl: [
             "مدة الاختبار 14 يوماً (13/01 ← 27/01/2027) عبر التثبيت الرسمي من Google Play.",
             "سيُنشر رابط مجموعة الاختبار ورابط Play الرسمي هنا يوم 13/01.",
-            "يحصل المختبرون المعتمدون على مفتاح VIP Pro لمدة 90 يوماً مجاناً.",
+            "قد يحصل المختبرون المعتمدون على تفعيل تجريبي للميزات المتقدمة لمدة 90 يوماً كشكر وتقدير.",
             "في الأثناء يمكنك تجربة APK v2.4.3 أو Web/PWA أعلاه فوراً."
           ]
         }
