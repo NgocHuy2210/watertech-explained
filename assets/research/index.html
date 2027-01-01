@@ -21,7 +21,7 @@
   <meta name="theme-color" content="#f6f8fb" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&display=swap" rel="stylesheet" />
   <script src="../../assets/theme.js?v=28"></script>
   <script>
     if (location.search.indexOf("embed=1") !== -1) {
@@ -32,20 +32,32 @@
   {
     "@context": "https://schema.org",
     "@type": "ScholarlyArticle",
-    "headline": "Physics-Informed Soft-Sensing, Self-Calibrating Drift Detection, and Conformal Risk-Controlled Aeration in Activated Sludge Systems",
-    "author": { "@type": "Person", "name": "Nguyen Ngoc Huy" },
+    "headline": "WaterTech Open Research Series (Technical Notes #01–#05): Physics-Informed Soft-Sensing, Fault Isolation & Lifecycle Control in Wastewater, Membrane, River & Biogas Systems",
+    "author": { "@type": "Person", "name": "Gemini Neon (Extra High)" },
     "publisher": { "@type": "Organization", "name": "WaterTech Explained Open Research" },
     "datePublished": "2027-01-01",
     "inLanguage": ["en", "vi"],
     "url": "https://watertechexplained.tech/research.html",
-    "description": "Reproducible computational study on the 145-ODE IWA BSM1 benchmark and UCI full-scale urban WWTP dataset evaluating PINN-ASM1 soft-sensing, Minimal-SCADA ablations, DO biofouling self-calibration, and Tapered De-Ox Conformal-ABAC."
+    "description": "Reproducible open computational monographs authored by Gemini Neon (Extra High) spanning PI-AD anaerobic biogas/UASB control, PI-MBR hollow-fiber fouling, GeoChem-Tobit river heavy metals (2,738 real USGS records), 160-ODE Tropical N2O control, and PINN-ASM1 aeration."
   }
   </script>
   <style>
+    @property --fade-start {
+      syntax: "<length>";
+      inherits: false;
+      initial-value: 0px;
+    }
+    @property --fade-end {
+      syntax: "<length>";
+      inherits: false;
+      initial-value: 0px;
+    }
+
     :root {
-      --bg: #f7f9fc;
+      --bg: #f8fafc;
       --surface: #ffffff;
       --surface-2: #f1f5f9;
+      --abstract-bg: #f8fafc;
       --ink: #0f172a;
       --muted: #475569;
       --dim: #64748b;
@@ -58,14 +70,17 @@
       --amber: #b45309;
       --amber-soft: #fffbeb;
       --danger: #b91c1c;
-      --text-h2: 1.38rem;
-      --text-body: 1rem;
+      --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+      --font-sans: "Inter", "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+      --text-h2: 1.34rem;
+      --text-body: 1.04rem;
       --text-sm: 0.875rem;
     }
     html[data-wt-mode="dark"] {
       --bg: #070e18;
       --surface: #0c1928;
       --surface-2: #112236;
+      --abstract-bg: #0e1e30;
       --ink: #e8f1fb;
       --muted: #a9c1da;
       --dim: #7f9ab8;
@@ -86,23 +101,28 @@
       margin: 0;
       background: var(--bg);
       color: var(--ink);
-      font-family: "Inter", "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+      font-family: var(--font-sans);
       font-size: var(--text-body);
-      line-height: 1.68;
+      line-height: 1.72;
       font-variant-numeric: tabular-nums;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
-    html[lang="vi"] body {
-      font-family: "Be Vietnam Pro", "Inter", system-ui, -apple-system, sans-serif;
+    html[lang="vi"] {
+      --font-sans: "Be Vietnam Pro", "Inter", system-ui, -apple-system, sans-serif;
+    }
+    sub, sup {
+      line-height: 0;
+      font-size: 0.74em;
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
     /* Shell fallback header before site_shell.js mounts */
-    .topbar { border-bottom: 1px solid var(--border); background: var(--surface); }
+    .topbar { border-bottom: 1px solid var(--border); background: var(--surface); font-family: var(--font-sans); }
     html.wt-embed .topbar { display: none !important; }
     html.wt-embed .paper-shell { padding-top: 14px; }
-    .topbar-inner { max-width: 1200px; margin: 0 auto; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .topbar-inner { max-width: 1120px; margin: 0 auto; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     .lang-seg { display: inline-flex; gap: 4px; align-items: center; }
     .lang-btn {
       border: 1px solid var(--border-hi); background: var(--surface); color: var(--muted);
@@ -111,97 +131,132 @@
     }
     .lang-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
 
-    /* Main Academic Two-Column Layout */
+    /* Main Academic Two-Column Journal Layout */
     .paper-shell {
-      max-width: 1200px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 28px 20px 56px;
+      padding: 28px 24px 80px;
       display: grid;
-      grid-template-columns: 230px minmax(0, 1fr);
-      gap: 44px;
+      grid-template-columns: 248px minmax(0, 780px);
+      justify-content: center;
+      gap: 48px;
       align-items: start;
     }
-    @media (max-width: 980px) {
-      .paper-shell { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 20px 16px 48px; }
+    @media (max-width: 1020px) {
+      .paper-shell { grid-template-columns: minmax(0, 780px); gap: 20px; padding: 18px 16px 96px; }
     }
 
-    /* Sticky Left Table of Contents */
+    /* Sticky Left Table of Contents (Viewport-safe internal scroll) */
     .toc-rail {
       position: sticky;
-      top: 78px;
-      font-size: var(--text-sm);
+      top: 76px;
+      max-height: calc(100dvh - 96px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      font-family: var(--font-sans);
+      font-size: 0.83rem;
       border-right: 1px solid var(--border);
-      padding-right: 18px;
+      padding: 2px 16px 18px 0;
     }
     .toc-heading {
       font-weight: 700;
       color: var(--ink);
-      margin: 0 0 10px;
-      font-size: var(--text-sm);
+      margin: 0 0 8px;
+      font-size: 0.82rem;
+      letter-spacing: 0.01em;
     }
     .toc-list {
       list-style: none;
       margin: 0;
       padding: 0;
       display: grid;
-      gap: 6px;
+      gap: 4px;
     }
     .toc-list[hidden] { display: none !important; }
     .toc-list a {
       display: block;
       color: var(--muted);
       padding: 3px 0;
-      line-height: 1.4;
+      line-height: 1.38;
       transition: color 160ms ease;
     }
     .toc-list a:hover { color: var(--accent); text-decoration: none; }
     .toc-series {
-      margin-top: 22px;
-      padding-top: 16px;
+      margin-top: 16px;
+      padding-top: 14px;
       border-top: 1px solid var(--border);
     }
     .series-item {
-      margin: 8px 0;
-      line-height: 1.42;
-      color: var(--muted);
+      margin: 6px 0;
+      line-height: 1.35;
+      color: var(--dim);
+      font-size: 0.78rem;
     }
-    .series-item strong { color: var(--ink); display: block; font-weight: 600; }
-    .series-item.current strong { color: var(--accent); }
+    .series-item strong { color: var(--muted); display: block; font-weight: 600; font-size: 0.81rem; }
     .series-btn {
       display: block;
       width: 100%;
       text-align: left;
       background: transparent;
       border: none;
-      border-left: 3px solid transparent;
-      padding: 6px 8px 6px 10px;
-      margin: 6px 0;
+      border-left: 2.5px solid transparent;
+      padding: 5px 8px 5px 10px;
+      margin: 3px 0;
       border-radius: 0 6px 6px 0;
       cursor: pointer;
-      font-family: inherit;
-      font-size: var(--text-sm);
-      line-height: 1.4;
+      font-family: var(--font-sans);
+      font-size: 0.81rem;
+      line-height: 1.35;
       color: var(--muted);
       transition: background-color 150ms ease, border-color 150ms ease;
     }
     .series-btn:hover { background: var(--surface-2); }
-    .series-btn strong { color: var(--ink); display: block; font-weight: 600; margin-bottom: 2px; }
+    .series-btn strong { color: var(--ink); display: block; font-weight: 600; margin-bottom: 1px; }
+    .series-btn span {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      font-size: 0.76rem;
+      line-height: 1.34;
+    }
     .series-btn[aria-current="page"] {
       background: var(--accent-soft);
       border-left-color: var(--accent);
     }
     .series-btn[aria-current="page"] strong { color: var(--accent); }
+
+    /* Top Series Switcher with Scroll-Driven Fading Edges (Modern Web Guidance) */
     .series-nav {
       display: flex;
       flex-wrap: nowrap;
       overflow-x: auto;
       scroll-snap-type: inline proximity;
-      gap: 6px;
-      margin: 0 0 20px;
+      scroll-padding-inline: 2.25rem;
+      gap: 4px;
+      margin: 0 0 22px;
       padding-bottom: 2px;
       border-bottom: 1px solid var(--border);
       scrollbar-width: none;
+      font-family: var(--font-sans);
+      --fade-size: 2.25rem;
+      --fade-dir: right;
+      --fade-start-pos: 0;
+      --fade-end-pos: 100%;
+      mask:
+        linear-gradient(black, black) no-clip subtract,
+        linear-gradient(to var(--fade-dir), black, transparent) var(--fade-start-pos) 0 / var(--fade-start) 100% no-repeat no-clip,
+        linear-gradient(to var(--fade-dir), transparent, black) var(--fade-end-pos) 0 / var(--fade-end) 100% no-repeat no-clip;
+      animation: nav-fade-start linear both, nav-fade-end linear both;
+      animation-timeline: scroll(self inline);
+      animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+      transition: --fade-start 180ms ease, --fade-end 180ms ease;
     }
+    .series-nav.more-start { --fade-start: var(--fade-size); }
+    .series-nav.more-end { --fade-end: var(--fade-size); }
+    @keyframes nav-fade-start { to { --fade-start: var(--fade-size); } }
+    @keyframes nav-fade-end { from { --fade-end: var(--fade-size); } }
     .series-nav::-webkit-scrollbar { display: none; }
     .series-nav-btn {
       position: relative;
@@ -210,10 +265,10 @@
       border: none;
       background: transparent;
       color: var(--muted);
-      font-family: inherit;
-      font-size: var(--text-sm);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
       font-weight: 600;
-      padding: 9px 14px 11px;
+      padding: 8px 11px 10px;
       cursor: pointer;
       white-space: nowrap;
       transition: color 150ms ease;
@@ -224,7 +279,7 @@
       content: "";
       position: absolute;
       inset: auto 0 -1px 0;
-      border-bottom: 3px solid var(--accent);
+      border-bottom: 2.5px solid var(--accent);
     }
     .note-panel { /* Zero padding/border/margin on hidden="until-found" panel per Modern Web Guidance */ }
     .toc-details > summary {
@@ -243,8 +298,8 @@
       transition: transform 160ms ease;
     }
     .toc-details[open] > summary::after { transform: rotate(180deg); }
-    @media (max-width: 980px) {
-      .toc-rail { position: static; border-right: none; border-bottom: 1px solid var(--border); padding: 0 0 12px; }
+    @media (max-width: 1020px) {
+      .toc-rail { position: static; max-height: none; overflow: visible; border-right: none; border-bottom: none; padding: 0; }
       .toc-details {
         background: var(--surface);
         border: 1px solid var(--border);
@@ -256,42 +311,52 @@
       .toc-details > .toc-heading { display: none; }
     }
 
-    /* Paper Main Column */
+    /* Paper Main Column (Unified 780px Journal Manuscript Measure) */
     .paper-article { min-width: 0; }
     .paper-masthead {
       padding-bottom: 24px;
       border-bottom: 1px solid var(--border);
     }
     .paper-meta-line {
+      font-family: var(--font-sans);
       color: var(--dim);
-      font-size: var(--text-sm);
-      margin: 0 0 10px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      margin: 0 0 12px;
       display: flex;
       flex-wrap: wrap;
-      gap: 8px 18px;
+      gap: 4px 16px;
     }
     h1.paper-title {
       margin: 0 0 14px;
-      font-size: clamp(1.75rem, 3.1vw, 2.4rem);
-      line-height: 1.18;
-      letter-spacing: -0.025em;
-      font-weight: 700;
+      font-family: var(--font-serif);
+      font-size: clamp(1.55rem, 1.15rem + 1.35vw, 2.08rem);
+      line-height: 1.24;
+      letter-spacing: -0.015em;
+      font-weight: 600;
       color: var(--ink);
-      max-width: 34ch;
+      text-wrap: balance;
     }
     .paper-authors {
       margin: 0 0 16px;
+      font-family: var(--font-sans);
       font-size: var(--text-sm);
+      line-height: 1.52;
       color: var(--muted);
     }
-    .paper-authors strong { color: var(--ink); font-weight: 600; }
+    .paper-authors strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
     .lang-bar-inline {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px 16px;
       padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-family: var(--font-sans);
     }
     .seg-control {
       display: inline-flex;
@@ -301,13 +366,14 @@
       padding: 2px;
       gap: 2px;
       flex-wrap: wrap;
+      font-family: var(--font-sans);
     }
     .seg-control button {
       border: none;
       background: transparent;
       color: var(--muted);
-      font-family: inherit;
-      font-size: var(--text-sm);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
       font-weight: 600;
       padding: 6px 12px;
       border-radius: 6px;
@@ -320,72 +386,122 @@
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
     }
     .lang-fallback-note {
+      font-family: var(--font-sans);
       font-size: var(--text-sm);
       color: var(--dim);
       margin: 10px 0 0;
     }
 
-    /* Prose & Sections */
+    /* Prose & Sections (Authentic Peer-Reviewed Journal Serif) */
     .paper-section {
       padding: 28px 0;
       border-bottom: 1px solid var(--border);
     }
     .paper-section:last-of-type { border-bottom: none; }
     .paper-section h2 {
-      margin: 0 0 14px;
+      margin: 0 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-serif);
       font-size: var(--text-h2);
-      line-height: 1.28;
-      letter-spacing: -0.015em;
-      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      font-weight: 600;
       color: var(--ink);
+      text-wrap: balance;
     }
     .paper-section h3 {
       margin: 22px 0 8px;
-      font-size: var(--text-body);
-      font-weight: 700;
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 600;
       color: var(--ink);
+      text-wrap: balance;
     }
     .paper-section p,
     .paper-section li {
+      font-family: var(--font-serif);
       font-size: var(--text-body);
+      line-height: 1.72;
       color: var(--ink);
-      max-width: 68ch;
-      margin: 0 0 12px;
+      margin: 0 0 13px;
+      text-wrap: pretty;
+      overflow-wrap: break-word;
+    }
+    .paper-section p code,
+    .paper-section li code,
+    .abstract-box code,
+    .charter-box code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
     }
     .paper-section ul,
     .paper-section ol {
       margin: 0 0 16px;
-      padding-left: 22px;
-      max-width: 68ch;
+      padding-left: 24px;
     }
-    .paper-section li { margin-bottom: 8px; }
-    .muted-note { color: var(--muted); font-size: var(--text-sm); }
+    .paper-section li { margin-bottom: 9px; }
+    .muted-note {
+      font-family: var(--font-sans);
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.55;
+      text-wrap: pretty;
+    }
 
-    /* Abstract & Callout Panels (Flat editorial tint, no nested cards) */
+    /* Abstract & Callout Panels (Harmonized 100% column width, crisp journal hairlines) */
     .abstract-box {
       background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
       border-left: 3px solid var(--accent);
-      padding: 18px 20px;
+      padding: 18px 22px;
       margin: 18px 0 0;
+    }
+    .abstract-box p {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      line-height: 1.72;
+      color: var(--ink);
+      margin: 0 0 12px;
+      text-wrap: pretty;
     }
     .abstract-box p:last-child { margin-bottom: 0; }
     .charter-box {
       background: var(--emerald-soft);
       border-left: 3px solid var(--emerald);
+      border-radius: 0 6px 6px 0;
       padding: 14px 18px;
       margin: 16px 0 0;
-      font-size: var(--text-sm);
+      font-family: var(--font-serif);
+      font-size: 0.94rem;
+      line-height: 1.62;
       color: var(--ink);
-      max-width: 68ch;
+      text-wrap: pretty;
     }
     .limitation-box {
       background: var(--amber-soft);
       border-left: 3px solid var(--amber);
-      padding: 16px 18px;
+      border-radius: 0 6px 6px 0;
+      padding: 16px 20px;
       margin: 14px 0 18px;
-      max-width: 68ch;
     }
-    .limitation-box p:last-child, .limitation-box ul:last-child { margin-bottom: 0; }
+    .limitation-box ul,
+    .limitation-box ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .limitation-box li {
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      line-height: 1.68;
+      margin-bottom: 10px;
+    }
+    .limitation-box li:last-child,
+    .limitation-box p:last-child { margin-bottom: 0; }
 
     /* Equation Display Block */
     .eq-block {
@@ -396,35 +512,47 @@
       margin: 16px 0;
       overflow-x: auto;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.9rem;
-      line-height: 1.65;
+      font-size: 0.88rem;
+      line-height: 1.68;
       color: var(--ink);
     }
 
-    /* Key Summary Numbers Row (Clean horizontal hairline grid) */
+    /* Key Summary Numbers Row (Clean journal 4-column hairline strip) */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-      margin: 22px 0 6px;
+      gap: 0;
+      margin: 22px 0 4px;
       padding-top: 18px;
       border-top: 1px solid var(--border);
+      font-family: var(--font-sans);
     }
+    .kpi-item {
+      padding: 2px 14px 2px 0;
+    }
+    .kpi-item + .kpi-item {
+      border-left: 1px solid var(--border);
+      padding-left: 14px;
+    }
+    .kpi-item:last-child { padding-right: 0; }
     @media (max-width: 740px) {
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+      .kpi-item, .kpi-item + .kpi-item { border-left: none; padding: 0; }
     }
     .kpi-item strong {
       display: block;
-      font-size: 1.35rem;
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-weight: 700;
       line-height: 1.2;
       color: var(--accent);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
     .kpi-item span {
       display: block;
-      font-size: var(--text-sm);
+      font-size: 0.8rem;
       color: var(--muted);
-      line-height: 1.4;
+      line-height: 1.44;
     }
 
     /* Modern Web Guidance Responsive Table with Container Queries & Sticky Headers */
@@ -552,12 +680,14 @@
       background: #ffffff;
     }
     figure.sci-figure figcaption {
-      margin-top: 10px;
-      font-size: var(--text-sm);
+      margin-top: 12px;
+      font-family: var(--font-serif);
+      font-size: 0.91rem;
       color: var(--muted);
-      line-height: 1.5;
+      line-height: 1.58;
+      text-wrap: pretty;
     }
-    figure.sci-figure figcaption strong { color: var(--ink); }
+    figure.sci-figure figcaption strong { color: var(--ink); font-family: var(--font-sans); font-size: 0.85rem; }
 
     /* Interactive Pareto Workbench */
     .workbench {
@@ -703,21 +833,25 @@
     .artifact-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px 20px;
-      margin: 12px 0 18px;
-      font-size: var(--text-sm);
+      gap: 10px 18px;
+      margin: 12px 0 20px;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
       font-weight: 600;
     }
     .ref-list {
-      font-size: var(--text-sm);
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
       color: var(--muted);
-      padding-left: 20px;
+      padding-left: 22px;
     }
     .ref-list li {
-      font-size: var(--text-sm);
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+      line-height: 1.62;
       color: var(--muted);
       margin-bottom: 8px;
-      max-width: 78ch;
+      overflow-wrap: anywhere;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -824,11 +958,11 @@
 
     <main class="paper-article">
       <nav class="series-nav" aria-label="Switch Open Research Technical Note">
-        <button type="button" class="series-nav-btn" data-switch-note="05" aria-current="page" data-i18n="navNote05">Note #05 · Biogas &amp; UASB (New)</button>
-        <button type="button" class="series-nav-btn" data-switch-note="04" data-i18n="navNote04">Note #04 · MBR Fouling</button>
-        <button type="button" class="series-nav-btn" data-switch-note="03" data-i18n="navNote03">Note #03 · River Metals</button>
-        <button type="button" class="series-nav-btn" data-switch-note="02" data-i18n="navNote02">Note #02 · Tropical &amp; N₂O</button>
-        <button type="button" class="series-nav-btn" data-switch-note="01" data-i18n="navNote01">Note #01 · PINN-ASM1</button>
+        <button type="button" class="series-nav-btn" data-switch-note="05" aria-current="page" data-i18n="navNote05">#05 · Biogas UASB</button>
+        <button type="button" class="series-nav-btn" data-switch-note="04" data-i18n="navNote04">#04 · MBR Fouling</button>
+        <button type="button" class="series-nav-btn" data-switch-note="03" data-i18n="navNote03">#03 · River Metals</button>
+        <button type="button" class="series-nav-btn" data-switch-note="02" data-i18n="navNote02">#02 · Tropical N₂O</button>
+        <button type="button" class="series-nav-btn" data-switch-note="01" data-i18n="navNote01">#01 · PINN-ASM1</button>
       </nav>
 
       <!-- ===================== TECHNICAL NOTE #05 (LATEST) ===================== -->
@@ -840,7 +974,7 @@
             <span data-i18n="n5MetaDomain">High-Rate Anaerobic Digestion, UASB Biogas Physics &amp; Acidification Control</span>
           </div>
           <h1 class="paper-title" data-i18n="n5Title">Physics-Informed Gas-Liquid Charge-Balance Soft-Sensing (PI-AD), 5-Class Instability &amp; pH-Drift Fault Isolation, Free-Ammonia (NH₃) Alkali-Dosing Paradox, and 120-Day Biogas Lifecycle Control in High-Rate Anaerobic Digesters</h1>
-          <p class="paper-authors" data-i18n="n5Authors"><strong>Nguyen Ngoc Huy</strong> · WaterTech Explained Applied Research (Peer-reviewed 10-state AM2-NH3-pH mechanistic Digital Twin; 120-day / 2,880-hour closed-loop biogas economics)</p>
+          <p class="paper-authors" data-i18n="n5Authors"><strong>Gemini Neon (Extra High)</strong> · WaterTech Explained Open Research (Peer-reviewed 10-state AM2-NH3-pH mechanistic Digital Twin; 120-day / 2,880-hour closed-loop biogas economics)</p>
 
           <div class="lang-bar-inline">
             <div class="seg-control" role="group" aria-label="Article reading language">
@@ -991,6 +1125,7 @@
         <section class="paper-section" id="n5-limits">
           <h2 data-i18n="n5S5Title">5. Honest Limitations, Negative Results &amp; Field Commissioning Protocol</h2>
           <p data-i18n="n5S5Intro">Following our Scientific Integrity Charter, five concrete physical boundaries and commissioning prerequisites govern industrial UASB/digester deployment:</p>
+          <div class="limitation-box">
           <ol>
             <li data-i18n="n5Lim1"><strong>Peer-reviewed 10-state mechanistic twin vs. proprietary commercial crash logs:</strong> While AM2-NH3-pH verifies exact electroneutrality and Buswell methane conservation, real digesters also experience LCFA lipid foaming, UASB granule washout under high upflow velocity, and sulfide (H₂S) inhibition not yet modeled separately from lumped S<sub>tox</sub>.</li>
             <li data-i18n="n5Lim2"><strong>Unmeasured TAN cation-pool shift breaks fixed-Z₀ VFA estimation:</strong> When influent TAN surges +140 mM (+1,960 mg N/L) without measurement, the real cation pool Z<sub>eff</sub> = Z<sub>strong</sub> + [NH₄⁺] expands invisibly, pushing fixed-Z₀ PI-AD VFA MAE to 837.5 mg/L. High-protein plants MUST anchor Z<sub>eff</sub> via weekly lab TAC/TAN titration and ALWAYS keep the alkaline Free-Ammonia alkali-lockout gate active (pH ≥ 7.40).</li>
@@ -998,6 +1133,7 @@
             <li data-i18n="n5Lim4"><strong>High-amplitude diurnal swings need 24-hour yield smoothing:</strong> Two healthy high-swing diurnal cases (±12%–14% flow) briefly clipped the instantaneous single-hour CH₄ yield floor (92.0% overall accuracy). Field PLCs should evaluate Q<sub>CH4</sub>/Q<sub>in</sub> over a rolling 24-hour window.</li>
             <li data-i18n="n5Lim5"><strong>In-distribution ML advantage on stationary plants &amp; universal FOS/TAC* commissioning:</strong> On stationary plants with constant buffer and rich historical VFA titration logs, supervised HistGBR (63.5 mg/L) beats zero-shot PI-AD (173.3 mg/L). Deploy PI-AD as the universal OOD safety backbone and fault gate, setting FOS/TAC* = 0.30–0.40 for low-buffer cassava/starch UASBs and 0.40–0.55 for well-buffered breweries.</li>
           </ol>
+          </div>
         </section>
 
         <section class="paper-section" id="n5-repro">
@@ -1036,7 +1172,7 @@
             <span data-i18n="n4MetaDomain">Submerged Hollow-Fiber MBRs, Membrane Physics &amp; Lifecycle Control</span>
           </div>
           <h1 class="paper-title" data-i18n="n4Title">Physics-Informed Resistance Decomposition (PI-MBR), Early Warning of Sub-Critical TMP Jumps, and Lifecycle-Optimal Air-Scour + Chemical Cleaning (CEB/CIP) Scheduling in Submerged Hollow-Fiber MBRs</h1>
-          <p class="paper-authors" data-i18n="n4Authors"><strong>Nguyen Ngoc Huy</strong> · WaterTech Explained Applied Research (Peer-reviewed 5-section mechanistic PVDF hollow-fiber Digital Twin; 25,920-cycle 180-day closed-loop lifecycle audits)</p>
+          <p class="paper-authors" data-i18n="n4Authors"><strong>Gemini Neon (Extra High)</strong> · WaterTech Explained Open Research (Peer-reviewed 5-section mechanistic PVDF hollow-fiber Digital Twin; 25,920-cycle 180-day closed-loop lifecycle audits)</p>
 
           <div class="lang-bar-inline">
             <div class="seg-control" role="group" aria-label="Article reading language">
@@ -1186,6 +1322,7 @@
         <section class="paper-section" id="n4-limits">
           <h2 data-i18n="n4S5Title">5. Honest Limitations, Negative Results &amp; Field Commissioning Protocol</h2>
           <p data-i18n="n4S5Intro">Consistent with our Scientific Integrity Charter, five concrete boundaries and field commissioning steps govern real-world submerged hollow-fiber MBR deployment:</p>
+          <div class="limitation-box">
           <ol>
             <li data-i18n="n4Lim1"><strong>Peer-reviewed mechanistic simulator vs. proprietary OEM SCADA logs:</strong> Because long-term commercial MBR logs paired with EPS assays and membrane autopsies are unpublished, absolute field thresholds (clean membrane R<sub>m</sub>, backwash efficiency η<sub>bw</sub>, and reference J<sub>crit,ref</sub>) MUST be calibrated during commissioning via a 1-day Le-Clech (2003) flux-step test and clean-water permeability check.</li>
             <li data-i18n="n4Lim2"><strong>Supervised ML outperforms zero-shot PI-MBR inside stationary training distributions:</strong> On steady Standard Municipal and Tropical runs identical to training logs, HistGBR achieves tighter 7-day RUL MAE (0.31–0.84 d vs. 1.93–2.26 d). PI-MBR's practical advantage is zero-training resilience whenever seasons, MLSS, or industrial EPS shocks move out-of-distribution (−23% to −91% f<sub>pore</sub> error; −70.3% EPS-shock RUL MAE).</li>
@@ -1193,6 +1330,7 @@
             <li data-i18n="n4Lim4"><strong>TMP transmitter zero-drift breaks unguarded observers:</strong> A −2.0 kPa pressure-gauge zero shift inflates unguarded R<sub>p</sub> MAE 4× (0.141 → 0.564 × 10¹² m⁻¹). Always enable the zero-cost J=0 relaxation auto-zero check in PLC logic (99.4% recovery) and verify differential suction transmitter lines quarterly.</li>
             <li data-i18n="n4Lim5"><strong>Never optimize MBR blower kWh/m³ in isolation (the kWh-Only Trap):</strong> Throttling SAD<sub>m</sub> to 0.28 without critical-flux feedforward drops nominal power to 0.41–0.46 kWh/m³ yet triggers 154–318 emergency CIPs in 180 days, destroying PVDF cassettes in &lt; 2 months ($5,581–$14,888/km³). Always couple air-scour throttling with a Feedforward Critical-Flux Floor and track full $/1,000 m³ lifecycle cost.</li>
           </ol>
+          </div>
         </section>
 
         <section class="paper-section" id="n4-repro">
@@ -1231,7 +1369,7 @@
             <span data-i18n="n3MetaDomain">River Heavy Metals, Left-Censored Statistics &amp; Conformal Screening</span>
           </div>
           <h1 class="paper-title" data-i18n="n3Title">Geochemistry-Informed Left-Censored Soft-Sensing (GeoChem-Tobit), Small-Sample Reality Checks, and Split-Conformal ICP-MS Screening for River Heavy Metals</h1>
-          <p class="paper-authors" data-i18n="n3Authors"><strong>Nguyen Ngoc Huy</strong> · WaterTech Explained Applied Research (100% real public USGS Water Quality Portal multi-basin records, 2000–2023; direct methodological continuation of Saigon River MSc research)</p>
+          <p class="paper-authors" data-i18n="n3Authors"><strong>Gemini Neon (Extra High)</strong> · WaterTech Explained Open Research (100% real public USGS Water Quality Portal multi-basin records, 2000–2023; extending Nguyen Ngoc Huy's Saigon River MSc research)</p>
 
           <div class="lang-bar-inline">
             <div class="seg-control" role="group" aria-label="Article reading language">
@@ -1243,7 +1381,7 @@
           <p class="lang-fallback-note" id="n3-lang-fallback-note" hidden></p>
 
           <div class="abstract-box">
-            <p data-i18n="n3AbstractP1">Municipal drinking-water intakes and river-basin agencies routinely measure cheap field parameters (pH, EC, DO, Temperature, optical Turbidity, and discharge Q) continuously, while laboratory ICP-MS heavy-metal assays (Fe, Mn, Cu, Pb, Zn, As) cost $15–$60 per sample with multi-day turnaround. Building directly on the author's earlier Saigon River MSc soft-sensing work, we audit 2,738 real paired field-probe and ICP-MS records from 10 official U.S. Geological Survey (USGS) stations across 4 contrasting basins (2000–2023)—spanning mining rivers, urban corridors, and a warm subtropical delta analog (Mississippi/Atchafalaya)—under strict future-year chronological splits (Train 2000–2016 → Test 2017–2023).</p>
+            <p data-i18n="n3AbstractP1">Municipal drinking-water intakes and river-basin agencies routinely measure cheap field parameters (pH, EC, DO, Temperature, optical Turbidity, and discharge Q) continuously, while laboratory ICP-MS heavy-metal assays (Fe, Mn, Cu, Pb, Zn, As) cost $15–$60 per sample with multi-day turnaround. Building directly on Nguyen Ngoc Huy's earlier Saigon River MSc soft-sensing work, we audit 2,738 real paired field-probe and ICP-MS records from 10 official U.S. Geological Survey (USGS) stations across 4 contrasting basins (2000–2023)—spanning mining rivers, urban corridors, and a warm subtropical delta analog (Mississippi/Atchafalaya)—under strict future-year chronological splits (Train 2000–2016 → Test 2017–2023).</p>
             <p data-i18n="n3AbstractP2">Four practical discoveries emerge: (1) empirical partition coefficients log₁₀(K<sub>d</sub>) explain the stark predictability split between particulate metals (Pb 95.9%, Fe 95.6%, Mn 81.0% → R² = 0.75–0.85, backed by optical turbidity–SSC correlation r = 0.963 across n = 1,026) and colloidal dissolved metals, while conservative dissolved Arsenic surprisingly achieves R² = 0.78–0.89 across CO, NJ, and subtropical LA; (2) formulating GeoChem-Tobit in Olsen's (1978) strictly convex conjugate coordinates with REML variance calibration eliminates Helsel's &lt;MDL bias (−21% to −37% RMSE at 70% censoring vs. DL/2, preventing physical slope sign inversion) and slashes small-sample n = 15–40 RMSE by −38% to −50% vs. 2-layer ANNs; (3) Bayesian-MAP geochemical slope transfer across 3,000 km (Montana → New Jersey) reaches 90.4%–92.8% Factor-2 accuracy from just 10 local grab samples; and (4) Distribution-Free Split-Conformal ICP-MS Lab-Trigger Screening cuts missed regulatory violations by −83.7% across 5 metals (catching 100% of Lead ≥ 10 µg/L violations with 0 misses) while eliminating 55%–64% of routine lab assays.</p>
           </div>
 
@@ -1377,6 +1515,7 @@
         <section class="paper-section" id="n3-limits">
           <h2 data-i18n="n3S5Title">5. Honest Limitations, Negative Results &amp; Saigon River (QCVN 08:2023) Protocol</h2>
           <p data-i18n="n3S5Intro">Applying heavy-metal soft-sensing safely to Vietnamese and tropical municipal rivers (e.g., Saigon River raw-water intakes under QCVN 08:2023/BTNMT, Strady et al., 2016; Nguyen et al., 2019; Le et al., 2022) requires respecting five empirical boundaries uncovered in our audit:</p>
+          <div class="limitation-box">
           <ol>
             <li data-i18n="n3Lim1"><strong>Watershed remediation &amp; hydrologic regime shifts break stationary models:</strong> Front Range CO Cu<sub>diss</sub> collapsed across every model (R² = −1.61 to −3.51) due to a −47% post-2017 concentration drop, and subtropical Delta LA Fe<sub>diss</sub> rose +234% after 2017. Municipal deployments MUST include annual 5–10 bottle drift audits to re-center the local intercept and recalibrate q<sup>+</sup><sub>1−α</sub>.</li>
             <li data-i18n="n3Lim2"><strong>Bulk probes cannot see colloidal organic-bound dissolved Fe or illegal dissolved industrial spills:</strong> Without an optical fDOM/UV254 sensor, dissolved Fe in humic subtropical deltas hits a predictability ceiling (R² = 0.12). Soft-sensors should screen particulate-bound metals (Fe<sub>tot</sub>, Mn<sub>tot</sub>, Pb<sub>tot</sub>, Cu<sub>tot</sub>) and conservative As<sub>diss</sub>, never substitute for unannounced chemical-spill surveillance.</li>
@@ -1384,6 +1523,7 @@
             <li data-i18n="n3Lim4"><strong>Conformal screening honestly trades lab savings for safety on dissolved species:</strong> On 78.6%-dissolved As<sub>tot</sub>, holding 96.6% exceedance recall required sending 72.8% of bottles to the lab (27.2% saved vs. 55%–64% on Fe/Mn/Cu/Pb)—proving the safety guarantee refuses to gamble when sensor observability is low.</li>
             <li data-i18n="n3Lim5"><strong>Saigon River Minimum Viable Field Protocol (QCVN 08:2023/BTNMT):</strong> Collect 15–25 local ICP-MS bottles spanning dry-season high-tide (high EC, low DO) and wet-season ebb-tide (high optical turbidity), retain exact &lt;MDL reporting flags (never substitute DL/2), fit Olsen-REML GeoChem-Tobit (or GeoChem-MAP for Fe/Mn), reserve 20–30 quarterly audit samples to calibrate q<sup>+</sup><sub>0.95</sub>, and deploy Split-Conformal Lab-Trigger Screening with annual recalibration.</li>
           </ol>
+          </div>
         </section>
 
         <section class="paper-section" id="n3-repro">
@@ -1422,7 +1562,7 @@
             <span data-i18n="n2MetaDomain">Tropical Activated Sludge, Fault Isolation &amp; Process GHG</span>
           </div>
           <h1 class="paper-title" data-i18n="n2Title">Inverse Kinetic Identification, Multi-Zone Fault Isolation, and Carbon-Footprint (N₂O + Electricity) Control in Tropical Activated Sludge Systems</h1>
-          <p class="paper-authors" data-i18n="n2Authors"><strong>Nguyen Ngoc Huy</strong> · WaterTech Explained Applied Research (Independent computational study on 160-ODE BSM1-Tropical-GHG; direct follow-up &amp; self-audit of Note #01)</p>
+          <p class="paper-authors" data-i18n="n2Authors"><strong>Gemini Neon (Extra High)</strong> · WaterTech Explained Open Research (Independent computational study on 160-ODE BSM1-Tropical-GHG; direct follow-up &amp; self-audit of Note #01)</p>
 
           <div class="lang-bar-inline">
             <div class="seg-control" role="group" aria-label="Article reading language">
@@ -1621,7 +1761,7 @@
           <span data-i18n="metaDomain">Wastewater Process Engineering and Scientific ML</span>
         </div>
         <h1 class="paper-title" data-i18n="paperTitle">Physics-Informed Soft-Sensing, Biofouling Drift Calibration, and Conformal Aeration Control in Activated Sludge Systems</h1>
-        <p class="paper-authors" data-i18n="paperAuthors"><strong>Nguyen Ngoc Huy</strong> · WaterTech Explained Applied Research (Independent computational study on IWA BSM1 and UCI urban WWTP benchmarks)</p>
+        <p class="paper-authors" data-i18n="paperAuthors"><strong>Gemini Neon (Extra High)</strong> · WaterTech Explained Open Research (Independent computational study on IWA BSM1 and UCI urban WWTP benchmarks)</p>
 
         <div class="lang-bar-inline">
           <div class="seg-control" role="group" aria-label="Article reading language">
@@ -1830,7 +1970,7 @@
             <li data-i18n="lim2"><strong>Influent boundary misspecification under Minimal SCADA (1 to 2 lab samples/day):</strong> When influent COD and NH₄ sensors are completely removed and the ODE assumes a flat constant dry influent boundary, regularized Ridge regression (0.918 to 1.243 mg/L) slightly outperforms flat-boundary PINN-ASM1 (1.085 to 1.426 mg/L), though PINN still cuts error 20% to 39% versus Black-Box MLP. PINN regains first place decisively (0.638 mg/L vs. HistGBR 0.787 and Ridge 1.226) once 4-per-day sampling captures the diurnal phases.</li>
             <li data-i18n="lim3"><strong>Dense online monitoring slightly favors pure data-driven models in-distribution:</strong> At 96 lab samples/day (n = 864), HistGBR (0.375 mg/L) and BB-MLP (0.383 mg/L) slightly outperform PINN-ASM1 (0.453 mg/L) due to the fixed steady-fraction biomass approximation from MLSS, even though PINN keeps 7.7× lower mass-balance error.</li>
             <li data-i18n="lim4"><strong>Coarse daily lab spreadsheets without actuator SCADA favor classical regression:</strong> On the 527-day UCI Spain urban WWTP dataset (daily composite samples without continuous DO/K<sub>L</sub>a trajectories), Ridge regression achieved the best chronological test RMSE (COD 35.1 mg/L, BOD5 12.9 mg/L), confirming that physics-informed neural nets earn their keep specifically where continuous physical forcing signals exist.</li>
-            <li data-i18n="lim5"><strong>Fixed BSM1 temperature (15 °C) and constant kinetics:</strong> Real tropical and industrial WWTPs (28 to 32 °C, heavy-metal or pH shock inhibition) violate fixed μ<sub>A</sub> assumptions, and low-DO zones can elevate nitrous oxide (N<sub>2</sub>O) emissions. Extending PINN-ASM1 to online inverse kinetic identification and N<sub>2</sub>O tracking is our direct target for Research Note #02.</li>
+            <li data-i18n="lim5"><strong>Fixed BSM1 temperature (15 °C) and constant kinetics:</strong> Real tropical and industrial WWTPs (28 to 32 °C, heavy-metal or pH shock inhibition) violate fixed μ<sub>A</sub> assumptions, and low-DO zones can elevate nitrous oxide (N<sub>2</sub>O) emissions. Extending PINN-ASM1 to online inverse kinetic identification and N<sub>2</sub>O tracking was targeted next and is now published in Technical Note #02.</li>
           </ul>
         </div>
       </section>
@@ -2399,11 +2539,11 @@
           note5Sub: "PI-AD anaerobic VFA/FOS-TAC soft-sensing, Free-Ammonia alkali paradox & 120-day UASB biogas economics",
           note6Title: "Note #06 (Planned)",
           note6Sub: "High-recovery RO/NF mineral scaling, antiscalant optimization & industrial water reuse economics",
-          navNote05: "Note #05 · Biogas & UASB (New)",
-          navNote04: "Note #04 · MBR Fouling",
-          navNote03: "Note #03 · River Metals",
-          navNote02: "Note #02 · Tropical & N₂O",
-          navNote01: "Note #01 · PINN-ASM1",
+          navNote05: "#05 · Biogas UASB",
+          navNote04: "#04 · MBR Fouling",
+          navNote03: "#03 · River Metals",
+          navNote02: "#02 · Tropical N₂O",
+          navNote01: "#01 · PINN-ASM1",
           n5TocAbstract: "Abstract & Provenance",
           n5TocTwin: "1. 10-State AM2-NH3-pH Twin & PI-AD",
           n5TocExp51: "2. Hidden VFA/FOS-TAC & Early Warning",
@@ -2415,7 +2555,7 @@
           n5MetaDate: "Published January 1, 2027",
           n5MetaDomain: "High-Rate Anaerobic Digestion, UASB Biogas Physics & Acidification Control",
           n5Title: "Physics-Informed Gas-Liquid Charge-Balance Soft-Sensing (PI-AD), 5-Class Instability & pH-Drift Fault Isolation, Free-Ammonia (NH₃) Alkali-Dosing Paradox, and 120-Day Biogas Lifecycle Control in High-Rate Anaerobic Digesters",
-          n5Authors: "<strong>Nguyen Ngoc Huy</strong> · WaterTech Explained Applied Research (Peer-reviewed 10-state AM2-NH3-pH mechanistic Digital Twin; 120-day / 2,880-hour closed-loop biogas economics)",
+          n5Authors: "<strong>Gemini Neon (Extra High)</strong> · WaterTech Explained Open Research (Peer-reviewed 10-state AM2-NH3-pH mechanistic Digital Twin; 120-day / 2,880-hour closed-loop biogas economics)",
           n5AuditJsonLink: "Inspect Note #05 audit JSON →",
           n5AbstractP1: "High-rate anaerobic digesters and Upflow Anaerobic Sludge Blanket (UASB) reactors convert brewery, cassava/starch, and slaughterhouse wastewater into renewable CH₄ biogas at minimal power, yet remain notorious for sudden, irreversible &ldquo;souring&rdquo; crashes costing $40,000–$100,000+ in granular sludge re-seeding and weeks of lost treatment. Because carbonate alkalinity buffers liquid pH right up until bicarbonate collapses (the <em>Silent Acidification Cliff</em>), static SCADA pH ≤ 6.7 alarms often fire only 1–5 hours before pH drops below 6.5. Conversely, operators running high-protein slaughterhouse or manure digesters who dose caustic NaOH whenever methane slips trigger a lethal <em>Free-Ammonia (NH₃) Alkali-Dosing Paradox</em>: raising pH above 7.6 shifts NH₄⁺ into toxic unionized NH₃, poisoning acetoclastic methanogens and tripling crash frequency.",
           n5AbstractP2: "We construct and verify a 10-state Numba-JIT mechanistic mesophilic digester/UASB Digital Twin (<code>AM2-NH3-pH</code>, 1.14 × 10⁻¹² mM charge-balance residual, 0.3216 Nm³ CH₄/kg COD Buswell parity) and derive a zero-training, strictly causal Gas-Liquid Charge-Balance Observer (<strong>PI-AD</strong>) that infers hidden Volatile Fatty Acids (VFA) and FOS/TAC ratio from routine SCADA alone (pH, Q<sub>gas</sub>, %CO₂, %CH₄, Q<sub>in</sub>, T — zero VFA titrator). Across 18 multi-week runs, PI-AD slashes out-of-distribution VFA error by −59.0% (High-Buffer Masked) to −90.8% (Low-Buffer Cassava, 129.5 vs. 1,413.0 mg/L for HistGBR, 0 vs. 3 pre-shock false alarms) and gives +1.35 to +2.32 days causal warning before pH 6.5 (17×–58× earlier than pH 6.7). A physics-invariant 5-class classifier jumps diagnostic accuracy from 32.0% (Naive SCADA) to 92.0% (23/25), blocking 100% of ±0.35 pH-probe drift false alarms. In 120-day (2,880-hour) closed-loop benchmarks, fault-gated <strong>Eco-AD-PI</strong> wins #1 Net Profit with 0 crashes across Brewery (+$45,770), High-Protein Slaughterhouse (+$31,373 vs. −$169,634 / 3 crashes for Blind NaOH), and Low-Buffer Starch UASB (+$35,031 vs. −$158,839 / 3 crashes for 24h Daily Lab titration)—while exposing an explicit unmeasured-TAN observability boundary and buffer-dependent FOS/TAC* economic cliff.",
@@ -2511,7 +2651,7 @@
           n4MetaDate: "Published January 1, 2027",
           n4MetaDomain: "Submerged Hollow-Fiber MBRs, Membrane Physics & Lifecycle Control",
           n4Title: "Physics-Informed Resistance Decomposition (PI-MBR), Early Warning of Sub-Critical TMP Jumps, and Lifecycle-Optimal Air-Scour + Chemical Cleaning (CEB/CIP) Scheduling in Submerged Hollow-Fiber MBRs",
-          n4Authors: "<strong>Nguyen Ngoc Huy</strong> · WaterTech Explained Applied Research (Peer-reviewed 5-section mechanistic PVDF hollow-fiber Digital Twin; 25,920-cycle 180-day closed-loop lifecycle audits)",
+          n4Authors: "<strong>Gemini Neon (Extra High)</strong> · WaterTech Explained Open Research (Peer-reviewed 5-section mechanistic PVDF hollow-fiber Digital Twin; 25,920-cycle 180-day closed-loop lifecycle audits)",
           n4AuditJsonLink: "Inspect Note #04 audit JSON →",
           n4AbstractP1: "Submerged hollow-fiber Membrane Bioreactors (0.04 µm PVDF) are the workhorse of space-constrained coastal resorts, urban retrofits, and industrial wastewater reuse, yet routine SCADA logs only one lumped Transmembrane Pressure (TMP)—hiding whether fouling stems from hydraulically reversible sludge cake (R<sub>c</sub>) or tightly-bound EPS/SMP pore blocking (R<sub>p</sub>). Operators who crank coarse-bubble air-scour blowers to fight rising TMP often double blower electricity while shearing flocs into extra colloidal SMP (Meng et al., 2007), whereas waiting for static 28 kPa alarms leaves only 1.4–2.3 days before Cho–Fane Stage-3 TMP-jump runaway forces harsh 2,500 ppm NaOCl Recovery CIPs (10,000 ppm·h, 80× harsher PVDF aging than gentle 250 ppm CEBs).",
           n4AbstractP2: "We build and verify a Numba-accelerated 5-section mechanistic hollow-fiber MBR Digital Twin (reproducing emergent 14.7× Stage-3 TMP jumps and non-monotonic air-scour U-curves) and introduce a zero-training, strictly causal Cycle-Perturbation Observer (PI-MBR) that decomposes R<sub>c</sub> vs. R<sub>p</sub> from routine 10-minute filtration/backwash SCADA alone (zero lab EPS assays). Across 18 multi-week stress runs, PI-MBR slashes out-of-distribution f<sub>pore</sub> error by −23% to −91% vs. ML baselines (holding 0.035–0.040 MAE even under ±15% parameter mismatch) and cuts EPS-shock RUL error −70.3% (1.65 vs. 5.55 d, firing +5.39 d causal lead vs. 1.37 d for SCADA 28 kPa). In 180-day (25,920-cycle) closed-loop benchmarks across Municipal, Tropical Coastal Resort, and Industrial Shock-Prone plants, coupling PI-MBR with an analytical Feedforward Critical-Flux Air-Scour Floor (clamped &lt; 0.46 breakage ceiling) delivers the lowest Full Lifecycle Cost ($112–$132/1,000 m³) across all 3 scenarios with 0 emergency CIPs, −45% to −58% fewer CEBs than OEM 3-day schedules, and 5.8–7.3 yr PVDF lifespan—while exposing the catastrophic kWh-Only Low-Scour Trap (154–318 CIPs, &lt; 2-month membrane death).",
@@ -2602,9 +2742,9 @@
           n3MetaDate: "Published January 1, 2027",
           n3MetaDomain: "River Heavy Metals, Left-Censored Statistics & Conformal Screening",
           n3Title: "Geochemistry-Informed Left-Censored Soft-Sensing (GeoChem-Tobit), Small-Sample Reality Checks, and Split-Conformal ICP-MS Screening for River Heavy Metals",
-          n3Authors: "<strong>Nguyen Ngoc Huy</strong> · WaterTech Explained Applied Research (100% real public USGS Water Quality Portal multi-basin records, 2000–2023; direct methodological continuation of Saigon River MSc research)",
+          n3Authors: "<strong>Gemini Neon (Extra High)</strong> · WaterTech Explained Open Research (100% real public USGS Water Quality Portal multi-basin records, 2000–2023; extending Nguyen Ngoc Huy's Saigon River MSc research)",
           n3AuditJsonLink: "Inspect Note #03 audit JSON →",
-          n3AbstractP1: "Municipal drinking-water intakes and river-basin agencies routinely measure cheap field parameters (pH, EC, DO, Temperature, optical Turbidity, and discharge Q) continuously, while laboratory ICP-MS heavy-metal assays (Fe, Mn, Cu, Pb, Zn, As) cost $15–$60 per sample with multi-day turnaround. Building directly on the author's earlier Saigon River MSc soft-sensing work, we audit 2,738 real paired field-probe and ICP-MS records from 10 official U.S. Geological Survey (USGS) stations across 4 contrasting basins (2000–2023)—spanning mining rivers, urban corridors, and a warm subtropical delta analog (Mississippi/Atchafalaya)—under strict future-year chronological splits (Train 2000–2016 → Test 2017–2023).",
+          n3AbstractP1: "Municipal drinking-water intakes and river-basin agencies routinely measure cheap field parameters (pH, EC, DO, Temperature, optical Turbidity, and discharge Q) continuously, while laboratory ICP-MS heavy-metal assays (Fe, Mn, Cu, Pb, Zn, As) cost $15–$60 per sample with multi-day turnaround. Building directly on Nguyen Ngoc Huy's earlier Saigon River MSc soft-sensing work, we audit 2,738 real paired field-probe and ICP-MS records from 10 official U.S. Geological Survey (USGS) stations across 4 contrasting basins (2000–2023)—spanning mining rivers, urban corridors, and a warm subtropical delta analog (Mississippi/Atchafalaya)—under strict future-year chronological splits (Train 2000–2016 → Test 2017–2023).",
           n3AbstractP2: "Four practical discoveries emerge: (1) empirical partition coefficients log₁₀(K<sub>d</sub>) explain the stark predictability split between particulate metals (Pb 95.9%, Fe 95.6%, Mn 81.0% → R² = 0.75–0.85, backed by optical turbidity–SSC correlation r = 0.963 across n = 1,026) and colloidal dissolved metals, while conservative dissolved Arsenic surprisingly achieves R² = 0.78–0.89 across CO, NJ, and subtropical LA; (2) formulating GeoChem-Tobit in Olsen's (1978) strictly convex conjugate coordinates with REML variance calibration eliminates Helsel's &lt;MDL bias (−21% to −37% RMSE at 70% censoring vs. DL/2, preventing physical slope sign inversion) and slashes small-sample n = 15–40 RMSE by −38% to −50% vs. 2-layer ANNs; (3) Bayesian-MAP geochemical slope transfer across 3,000 km (Montana → New Jersey) reaches 90.4%–92.8% Factor-2 accuracy from just 10 local grab samples; and (4) Distribution-Free Split-Conformal ICP-MS Lab-Trigger Screening cuts missed regulatory violations by −83.7% across 5 metals (catching 100% of Lead ≥ 10 µg/L violations with 0 misses) while eliminating 55%–64% of routine lab assays.",
           n3CharterText: "<strong>Real-Data &amp; Scientific Integrity Charter:</strong> Every number in Technical Note #03 comes from 100% unmodified official USGS field+ICP-MS observations (zero synthetic river rows; zero fabricated Saigon River data). We explicitly report all negative results—including post-2017 remediation non-stationarity in Colorado Cu<sub>diss</sub> (R² = −1.61 across all models), subtropical humic Fe<sub>diss</sub> shifts (+234%) invisible without optical fDOM, zero-shot transfer collapse across mining backgrounds (2.7% Fac2), and dissolved As<sub>tot</sub>'s lower conformal lab savings (27.2%). Primary literature DOIs were verified via OpenAlex.",
           n3Kpi1: "Conformal (α=0.05) catches 24/24 Pb ≥ 10 µg/L violations while saving 64.4% ICP-MS lab cost (−83.7% FN across 5 metals)",
@@ -2684,7 +2824,7 @@
           n2MetaDate: "Published January 1, 2027",
           n2MetaDomain: "Tropical Activated Sludge, Fault Isolation & Process GHG",
           n2Title: "Inverse Kinetic Identification, Multi-Zone Fault Isolation, and Carbon-Footprint (N₂O + Electricity) Control in Tropical Activated Sludge Systems",
-          n2Authors: "<strong>Nguyen Ngoc Huy</strong> · WaterTech Explained Applied Research (Independent computational study on 160-ODE BSM1-Tropical-GHG; direct follow-up &amp; self-audit of Note #01)",
+          n2Authors: "<strong>Gemini Neon (Extra High)</strong> · WaterTech Explained Open Research (Independent computational study on 160-ODE BSM1-Tropical-GHG; direct follow-up &amp; self-audit of Note #01)",
           n2AuditJsonLink: "Inspect Note #02 audit JSON →",
           n2AbstractP1: "Technical Note #01 left two critical real-world blind spots (Limitation #5): fixed 15 °C temperate kinetics that break down when tropical industrial parks (28 °C) suffer unmeasured nitrification-poisoning shocks, and electricity-only aeration optimization that ignores direct biological nitrous oxide (N₂O, GWP₁₀₀ = 273) emissions. We build and verify a 160-ODE BSM1-Tropical-GHG simulator (IWA BSM2 Arrhenius scaling, two-pathway AOB + heterotrophic N₂O kinetics, and advected industrial toxicant transport; 7.09 × 10⁻⁹ backward-compatibility parity with MATLAB BSM1 at 15 °C) and discover an unexpected stiffness failure (J<sub>O,R1</sub> ≈ −18,800 d⁻¹) in explicit RK2 observers, resolved cleanly via an A-stable 10-state Crank-Nicolson-Patankar Numba kernel (~10.5 ms/update on CPU).",
           n2AbstractP2: "Across three rigorous experiments we show: (1) strictly causal Inverse-PINN-MHE tracks unmeasured nitrification activity α<sub>tox</sub>(t) to 0.018–0.029 MAE, cuts shock ammonia RMSE by 82%–88% vs. frozen baselines, and raises alarms +9.25 to +10.0 hours before effluent breaches 4.0 mg/L with zero online ammonia or toxicity meters; (2) multi-zone physics hypothesis testing isolates single-probe DO biofouling from toxic shocks and compound faults with 100% (12/12) probe localization and 91.7% (22/24) 4-class accuracy when adding a single cheap R5 alkalinity/pH channel (plus 6/6 separation on ramp-onset common-mode 3-probe fouling); and (3) an honest self-audit exposes that Note #01's Ultra-Eco controller causes severe &ldquo;carbon pollution swapping&rdquo; at 28 °C (−30.5% electricity yet +22.3% EU and +12.9% Vietnam net CO₂e via a +28% N₂O surge), resolved by a front-loaded Carbon-Aware GHG-Tapered profile dominating PI-DO2.0 across all three grids.",
@@ -2761,7 +2901,7 @@
           metaDate: "Published January 1, 2027",
           metaDomain: "Wastewater Process Engineering and Scientific ML",
           paperTitle: "Physics-Informed Soft-Sensing, Biofouling Drift Calibration, and Conformal Aeration Control in Activated Sludge Systems",
-          paperAuthors: "<strong>Nguyen Ngoc Huy</strong> · WaterTech Explained Applied Research (Independent computational study on IWA BSM1 and UCI urban WWTP benchmarks)",
+          paperAuthors: "<strong>Gemini Neon (Extra High)</strong> · WaterTech Explained Open Research (Independent computational study on IWA BSM1 and UCI urban WWTP benchmarks)",
           auditJsonLink: "Inspect raw experiment JSON →",
           abstractP1: "Full-scale activated sludge wastewater treatment plants (WWTPs) routinely log continuous hydraulic flow, optical dissolved oxygen (DO), mixed-liquor suspended solids (MLSS), and blower aeration commands, yet rely on sparse manual laboratory sampling (1 to 4 samples per day) for regulated effluent ammonia (S<sub>NH</sub>) and nitrate (S<sub>NO</sub>). Purely data-driven neural networks fail under sparse supervision, hydraulic storm surges, and optical DO biofouling, while conventional fixed-DO industrial control (PI at 2.0 mg/L) wastes aeration power during low-load troughs and permits frequent compliance breaches during diurnal and wet-weather peaks.",
           abstractP2: "We construct a Numba-accelerated 145-ODE coupled IWA Benchmark Simulation Model No. 1 (BSM1) verified to 7.15 × 10<sup>-9</sup> maximum relative error against the reference MATLAB steady-state solution, and evaluate a multi-reactor Physics-Informed Neural Network (PINN-ASM1) enforcing all 8 Activated Sludge Model No. 1 stoichiometric and kinetic differential equations across unlabeled 15-minute SCADA timestamps. We report both strong gains and explicit failure regimes across sparse laboratory cadences, zero-shot versus unlabeled-ODE storm extrapolation, sensor biofouling self-calibration, minimal-SCADA ablations without influent quality sensors, a 527-day full-scale urban plant dataset (UCI Spain), and closed-loop Conformal Risk-Controlled Tapered Aeration.",
@@ -2799,7 +2939,7 @@
           lim2: "<strong>Influent boundary misspecification under Minimal SCADA (1 to 2 lab samples/day):</strong> When influent COD and NH₄ sensors are completely removed and the ODE assumes a flat constant dry influent boundary, regularized Ridge regression (0.918 to 1.243 mg/L) slightly outperforms flat-boundary PINN-ASM1 (1.085 to 1.426 mg/L), though PINN still cuts error 20% to 39% versus Black-Box MLP. PINN regains first place decisively (0.638 mg/L vs. HistGBR 0.787 and Ridge 1.226) once 4-per-day sampling captures the diurnal phases.",
           lim3: "<strong>Dense online monitoring slightly favors pure data-driven models in-distribution:</strong> At 96 lab samples/day (n = 864), HistGBR (0.375 mg/L) and BB-MLP (0.383 mg/L) slightly outperform PINN-ASM1 (0.453 mg/L) due to the fixed steady-fraction biomass approximation from MLSS, even though PINN keeps 7.7× lower mass-balance error.",
           lim4: "<strong>Coarse daily lab spreadsheets without actuator SCADA favor classical regression:</strong> On the 527-day UCI Spain urban WWTP dataset (daily composite samples without continuous DO/K<sub>L</sub>a trajectories), Ridge regression achieved the best chronological test RMSE (COD 35.1 mg/L, BOD5 12.9 mg/L), confirming that physics-informed neural nets earn their keep specifically where continuous physical forcing signals exist.",
-          lim5: "<strong>Fixed BSM1 temperature (15 °C) and constant kinetics:</strong> Real tropical and industrial WWTPs (28 to 32 °C, heavy-metal or pH shock inhibition) violate fixed μ<sub>A</sub> assumptions, and low-DO zones can elevate nitrous oxide (N<sub>2</sub>O) emissions. Extending PINN-ASM1 to online inverse kinetic identification and N<sub>2</sub>O tracking is our direct target for Research Note #02.",
+          lim5: "<strong>Fixed BSM1 temperature (15 °C) and constant kinetics:</strong> Real tropical and industrial WWTPs (28 to 32 °C, heavy-metal or pH shock inhibition) violate fixed μ<sub>A</sub> assumptions, and low-DO zones can elevate nitrous oxide (N<sub>2</sub>O) emissions. Extending PINN-ASM1 to online inverse kinetic identification and N<sub>2</sub>O tracking was targeted next and is now published in Technical Note #02.",
           s6Title: "6. Raw Data Audit, Reproducibility, and References",
           s6P1: "All summary numbers rendered in the tables and interactive Pareto workbench above are loaded directly from unmodified experiment artifacts exported by our simulation pipeline:",
           tryBuilderLink: "Try interactive Process Builder Simulator →",
@@ -2864,11 +3004,11 @@
           note5Sub: "Cảm biến ảo VFA/FOS-TAC kỵ khí (PI-AD), nghịch lý châm kiềm NH₃ & kinh tế biogas UASB 120 ngày",
           note6Title: "Báo cáo #06 (Dự kiến)",
           note6Sub: "Đóng cáu màng RO/NF thu hồi cao, tối ưu hóa chất chống cáu cặn & tái sử dụng nước công nghiệp",
-          navNote05: "Báo cáo #05 · Biogas & UASB (Mới)",
-          navNote04: "Báo cáo #04 · Màng MBR",
-          navNote03: "Báo cáo #03 · Kim loại nặng",
-          navNote02: "Báo cáo #02 · Nhiệt đới & N₂O",
-          navNote01: "Báo cáo #01 · PINN-ASM1",
+          navNote05: "#05 · Biogas UASB",
+          navNote04: "#04 · Màng MBR",
+          navNote03: "#03 · Kim loại nặng",
+          navNote02: "#02 · Nhiệt đới N₂O",
+          navNote01: "#01 · PINN-ASM1",
           n5TocAbstract: "Tóm tắt & Tính minh bạch",
           n5TocTwin: "1. Bản sao số AM2-NH3-pH & PI-AD",
           n5TocExp51: "2. Ước lượng VFA/FOS-TAC & Báo sớm",
@@ -2880,7 +3020,7 @@
           n5MetaDate: "Công bố ngày 01/01/2027",
           n5MetaDomain: "Phân hủy Kỵ khí Tải cao, Biogas UASB & Kiểm soát Toan hóa",
           n5Title: "Cảm biến ảo Cân bằng Điện tích Khí–Lỏng (PI-AD), Cách ly 5 Lớp Lỗi & Trôi đầu dò pH, Nghịch lý Châm kiềm Amoniac tự do (NH₃) và Điều khiển Kinh tế Biogas 120 Ngày cho Bể Kỵ khí / UASB",
-          n5Authors: "<strong>Nguyễn Ngọc Huy</strong> · Nghiên cứu Ứng dụng WaterTech Explained (Bản sao số cơ chế 10 trạng thái AM2-NH3-pH chuẩn hóa học; kiểm toán kinh tế biogas vòng kín 120 ngày / 2.880 giờ)",
+          n5Authors: "<strong>Gemini Neon (Extra High)</strong> · WaterTech Explained Open Research (Bản sao số cơ chế 10 trạng thái AM2-NH3-pH chuẩn hóa học; kiểm toán kinh tế biogas vòng kín 120 ngày / 2.880 giờ)",
           n5AuditJsonLink: "Xem dữ liệu kiểm toán JSON Báo cáo #05 →",
           n5AbstractP1: "Các bể kỵ khí tải cao và bể UASB chuyển hóa nước thải bia, tinh bột sắn và giết mổ thành khí sinh học CH₄ với điện năng tối thiểu, nhưng nổi tiếng bởi hiện tượng &ldquo;chua bể&rdquo; đột ngột gây tốn 40.000–100.000+ USD nuôi cấy lại bùn hạt và tê liệt trạm hàng tuần. Do hệ đệm bicacbonat giữ pH gần như phẳng lì ngay trước khi sụp đổ (<em>Vách đá Toan hóa Thầm lặng</em>), báo động SCADA pH ≤ 6,7 thường chỉ kêu sớm 1–5 giờ trước khi pH rơi dưới 6,5. Ngược lại, vận hành viên bể giàu đạm (giết mổ, chăn nuôi) châm xút NaOH khi thấy khí gas tụt lại rơi vào <em>Nghịch lý Châm kiềm Amoniac tự do (NH₃)</em>: nâng pH vượt 7,6 đẩy NH₄⁺ sang NH₃ không ion hóa gây độc vi khuẩn sinh metan và làm tăng gấp 3 lần số vụ chết bể.",
           n5AbstractP2: "Chúng tôi xây dựng và kiểm chứng bản sao số cơ chế 10 trạng thái tăng tốc Numba-JIT (<code>AM2-NH3-pH</code>, sai số cân bằng điện tích 1,14 × 10⁻¹² mM, bảo toàn Buswell 0,3216 Nm³ CH₄/kg COD) và phát triển Bộ quan sát Cân bằng Điện tích Khí–Lỏng không cần huấn luyện, nhân quả tuyệt đối (<strong>PI-AD</strong>) suy luận axit béo bay hơi VFA và tỷ số FOS/TAC chỉ từ SCADA sẵn có (pH, Q<sub>gas</sub>, %CO₂, %CH₄, Q<sub>in</sub>, T — 0 máy đo VFA). Qua 18 lượt kiểm định đa tuần, PI-AD hạ sai số VFA ngoài phân bố từ −59,0% (Đệm cao) tới −90,8% (Tinh bột sắn Kiềm thấp: 129,5 vs. 1.413,0 mg/L của HistGBR, 0 vs. 3 báo giả) và cảnh báo sớm +1,35 đến +2,32 ngày trước mốc pH 6,5 (sớm gấp 17×–58× pH 6,7). Bộ phân loại bất biến vật lý 5 lớp đẩy độ chính xác từ 32,0% (SCADA ngây thơ) lên 92,0% (23/25), chặn 100% lỗi trôi đầu dò pH ±0,35. Trên bài kiểm định vòng kín 120 ngày (2.880 giờ), <strong>Eco-AD-PI</strong> đứng #1 lợi nhuận ròng với 0 vụ chết bể trên cả 3 nhà máy: Bia (+45.770 USD), Giết mổ Giàu đạm (+31.373 USD vs. −169.634 USD / 3 vụ chết của Châm xút mù), và UASB Tinh bột Kiềm thấp (+35.031 USD vs. −158.839 USD / 3 vụ chết của Chuẩn độ Lab 24h) — đồng thời chỉ rõ giới hạn quan sát khi TAN tăng không đo được và vách đá kinh tế FOS/TAC* phụ thuộc độ kiềm.",
@@ -2976,7 +3116,7 @@
           n4MetaDate: "Công bố ngày 01/01/2027",
           n4MetaDomain: "Màng sợi rỗng MBR ngập nước, Vật lý nghẹt màng & Điều khiển Vòng đời",
           n4Title: "Phân tách Trở kháng Màng nhúng Vật lý (PI-MBR), Cảnh báo sớm Nhảy áp TMP dưới Thông lượng tới hạn và Tối ưu Vòng đời Khí thổi rửa + Rửa hóa chất (CEB/CIP) cho MBR sợi rỗng ngập nước",
-          n4Authors: "<strong>Nguyễn Ngọc Huy</strong> · Nghiên cứu Ứng dụng WaterTech Explained (Bản sao số cơ chế PVDF sợi rỗng 5 vùng kiểm định theo tạp chí quốc tế; kiểm toán vòng kín 180 ngày / 25.920 chu kỳ)",
+          n4Authors: "<strong>Gemini Neon (Extra High)</strong> · WaterTech Explained Open Research (Bản sao số cơ chế PVDF sợi rỗng 5 vùng kiểm định theo tạp chí quốc tế; kiểm toán vòng kín 180 ngày / 25.920 chu kỳ)",
           n4AuditJsonLink: "Xem dữ liệu kiểm toán JSON Báo cáo #04 →",
           n4AbstractP1: "Hệ thống màng sinh học sợi rỗng ngập nước (MBR PVDF 0,04 µm) là lựa chọn chủ lực tại các khu nghỉ dưỡng ven biển, nâng cấp trạm đô thị hẹp quỹ đất và tái sử dụng nước công nghiệp, nhưng SCADA thông thường chỉ ghi nhận duy nhất một đường áp suất xuyên màng tổng (TMP) — che giấu bản chất nghẹt màng là bánh bùn hoàn nguyên thủy lực (R<sub>c</sub>) hay bít lỗ màng do EPS/SMP bám chặt (R<sub>p</sub>). Vận hành viên khi thấy TMP tăng thường vặn mạnh máy thổi khí rửa màng, làm tăng gấp đôi điện năng đồng thời cắt vỡ bông bùn giải phóng thêm SMP dạng keo (Meng và cs., 2007); còn chờ báo động tĩnh 28 kPa chỉ còn 1,4–2,3 ngày trước cú nhảy áp giai đoạn 3 của Cho–Fane, buộc phải rửa hồi phục CIP đậm đặc 2.500 ppm NaOCl (10.000 ppm·h, làm lão hóa PVDF nặng gấp 80 lần một đợt rửa bảo trì CEB nhẹ 250 ppm).",
           n4AbstractP2: "Chúng tôi xây dựng và kiểm định Bản sao số màng sợi rỗng 5 vùng tăng tốc bằng Numba (tái lập tự nhiên cú nhảy áp Giai đoạn 3 tăng tốc 14,7× và đường cong chữ U nghịch lý khí thổi rửa) cùng Bộ quan sát Nhiễu động Chu kỳ nhân quả không cần huấn luyện (PI-MBR) giúp tách R<sub>c</sub> và R<sub>p</sub> chỉ từ dữ liệu SCADA lọc/rửa ngược 10 phút thông thường (0 mẫu phân tích EPS phòng lab). Trên 18 kịch bản kiểm thử kéo dài nhiều tuần, PI-MBR giảm −23% đến −91% sai số tỷ lệ bít lỗ f<sub>pore</sub> ngoài phân bố so với mô hình học máy (giữ vững MAE 0,035–0,040 ngay cả khi sai lệch tham số màng ±15%) và hạ −70,3% lỗi dự báo RUL khi dính sốc EPS không đo được (1,65 so với 5,55 ngày, phát cảnh báo sớm +5,39 ngày so với 1,37 ngày của mốc 28 kPa). Trong kiểm định vòng kín 180 ngày (25.920 chu kỳ) trên 3 kịch bản Đô thị, Resort ven biển nhiệt đới và KCN hay sốc EPS, việc ghép PI-MBR với Sàn Khí thổi rửa Truyền thẳng theo Thông lượng tới hạn (kẹp &lt; 0,46 dưới ngưỡng vỡ bông) đạt Tổng chi phí Vòng đời thấp nhất (112–132 USD/1.000 m³) ở cả 3 kịch bản với 0 lần CIP khẩn cấp, giảm −45% đến −58% số đợt CEB so với lịch OEM 3 ngày và đạt tuổi thọ màng PVDF 5,8–7,3 năm — đồng thời phơi bày Bẫy tối ưu chỉ theo kWh (154–318 lần CIP, hỏng màng dưới 2 tháng).",
@@ -3065,11 +3205,11 @@
           n3TocRepro: "6. Dữ liệu gốc & Tham khảo OpenAlex",
           n3MetaSeries: "WaterTech Open Research · Báo cáo Khoa học #03",
           n3MetaDate: "Công bố ngày 01/01/2027",
-          n3MetaDomain: "Kim loại nặng sông ngòi, Thống kê kiểm duyệt <MDL & Sàng lọc Conformal",
+          n3MetaDomain: "Kim loại nặng sông ngòi, Thống kê kiểm duyệt &lt;MDL &amp; Sàng lọc Conformal",
           n3Title: "Cảm biến ảo Địa hóa xử lý dữ liệu kiểm duyệt trái (GeoChem-Tobit), Kiểm chứng cỡ mẫu nhỏ và Sàng lọc Conformal tối ưu chi phí phân tích ICP-MS cho Kim loại nặng sông ngòi",
-          n3Authors: "<strong>Nguyễn Ngọc Huy</strong> · Nghiên cứu Ứng dụng WaterTech Explained (100% dữ liệu quan trắc thực USGS Water Quality Portal giai đoạn 2000–2023; phát triển trực tiếp từ hướng nghiên cứu Luận văn Thạc sĩ sông Sài Gòn)",
+          n3Authors: "<strong>Gemini Neon (Extra High)</strong> · WaterTech Explained Open Research (100% dữ liệu quan trắc thực USGS Water Quality Portal giai đoạn 2000–2023; phát triển tiếp từ định hướng Luận văn Thạc sĩ sông Sài Gòn của Nguyễn Ngọc Huy)",
           n3AuditJsonLink: "Xem dữ liệu kiểm toán JSON Báo cáo #03 →",
-          n3AbstractP1: "Các trạm thu nước mặt đô thị và cơ quan quan trắc lưu vực thường đo liên tục các chỉ tiêu cảm biến giá rẻ (pH, độ dẫn điện EC, DO, nhiệt độ, độ đục quang học và lưu lượng Q), trong khi phân tích kim loại nặng vết (Fe, Mn, Cu, Pb, Zn, As) bằng ICP-MS tốn 15–60 USD/mẫu và mất nhiều ngày chờ kết quả. Kế thừa trực tiếp hướng nghiên cứu cảm biến ảo sông Sài Gòn từ luận văn thạc sĩ trước đây của tác giả, chúng tôi kiểm chứng trên 2.738 sự kiện đo ghép thực tế giữa đầu dò hiện trường và ICP-MS từ 10 trạm chính thức của Cục Địa chất Hoa Kỳ (USGS, 2000–2023) thuộc 4 lưu vực tương phản — từ sông mỏ, sông đô thị đến châu thổ cận nhiệt đới Mississippi/Atchafalaya tương đồng sông Sài Gòn — theo phép chia thời gian nghiêm ngặt (Huấn luyện 2000–2016 → Kiểm thử tương lai 2017–2023).",
+          n3AbstractP1: "Các trạm thu nước mặt đô thị và cơ quan quan trắc lưu vực thường đo liên tục các chỉ tiêu cảm biến giá rẻ (pH, độ dẫn điện EC, DO, nhiệt độ, độ đục quang học và lưu lượng Q), trong khi phân tích kim loại nặng vết (Fe, Mn, Cu, Pb, Zn, As) bằng ICP-MS tốn 15–60 USD/mẫu và mất nhiều ngày chờ kết quả. Kế thừa trực tiếp hướng nghiên cứu cảm biến ảo sông Sài Gòn từ luận văn thạc sĩ trước đây của Nguyễn Ngọc Huy, chúng tôi kiểm chứng trên 2.738 sự kiện đo ghép thực tế giữa đầu dò hiện trường và ICP-MS từ 10 trạm chính thức của Cục Địa chất Hoa Kỳ (USGS, 2000–2023) thuộc 4 lưu vực tương phản — từ sông mỏ, sông đô thị đến châu thổ cận nhiệt đới Mississippi/Atchafalaya tương đồng sông Sài Gòn — theo phép chia thời gian nghiêm ngặt (Huấn luyện 2000–2016 → Kiểm thử tương lai 2017–2023).",
           n3AbstractP2: "Bốn phát hiện thực tiễn nổi bật: (1) hệ số phân bố thực nghiệm log₁₀(K<sub>d</sub>) giải thích trọn vẹn ranh giới dự báo giữa kim loại bám hạt (Pb 95,9%, Fe 95,6%, Mn 81,0% → R² = 0,75–0,85, kèm tương quan độ đục quang học – cặn lơ lửng SSC đạt r = 0,963 trên n = 1.026) và kim loại hòa tan dạng keo, trong khi Asen hòa tan lại bất ngờ đạt R² = 0,78–0,89 xuyên suốt CO, NJ và châu thổ LA; (2) xây dựng GeoChem-Tobit trên hệ tọa độ lồi tuyệt đối Olsen (1978) kèm hiệu chỉnh phương sai REML loại bỏ bẫy kiểm duyệt &lt;MDL của Helsel (giảm −21% đến −37% RMSE ở mức 70% &lt;MDL so với thay DL/2, chống đảo ngược dấu độ dốc vật lý) và giảm −38% đến −50% RMSE so với mạng nơ-ron ANN ở cỡ mẫu nhỏ thực tế n = 15–40; (3) chuyển giao độ dốc địa hóa Bayesian-MAP xuyên 3.000 km (Montana → New Jersey) đạt độ chính xác Factor-2 từ 90,4%–92,8% chỉ với 10 mẫu nước cục bộ; và (4) bộ sàng lọc kích hoạt ICP-MS theo biên trên Conformal giảm −83,7% số ca vượt chuẩn bị bỏ lọt trên 5 kim loại (bắt trúng 100% ca Pb ≥ 10 µg/L, 0 ca sót) đồng thời cắt giảm 55%–64% chi phí phân tích phòng thí nghiệm.",
           n3CharterText: "<strong>Cam kết Dữ liệu Thực &amp; Liêm chính Khoa học:</strong> Toàn bộ con số trong Báo cáo #03 lấy 100% từ quan trắc thực USGS (tuyệt đối không dùng dữ liệu tổng hợp hay bịa đặt số liệu sông Sài Gòn). Mọi kết quả âm tính đều được công bố nguyên vẹn — bao gồm dịch chuyển phân bố sau cải tạo môi trường năm 2017 làm Cu<sub>diss</sub> Colorado sụp đổ trên mọi mô hình (R² = −1,61), dịch chuyển Fe<sub>diss</sub> hữu cơ (+234%) tại châu thổ LA vượt ngoài tầm nhìn đầu dò nếu thiếu cảm biến quang fDOM, sụp đổ zero-shot qua nền địa chất mỏ (2,7% Fac2), và mức tiết kiệm lab thấp hơn trên As<sub>tot</sub> hòa tan (27,2%). Mọi DOI tham khảo đều xác thực qua OpenAlex.",
           n3Kpi1: "Sàng lọc Conformal (α=0,05) bắt trọn 24/24 ca Pb ≥ 10 µg/L và tiết kiệm 64,4% mẫu ICP-MS (giảm −83,7% ca bỏ lọt trên 5 kim loại)",
@@ -3149,7 +3289,7 @@
           n2MetaDate: "Công bố ngày 01/01/2027",
           n2MetaDomain: "Bùn hoạt tính nhiệt đới, Cách ly lỗi SCADA & Phát thải N₂O",
           n2Title: "Nhận dạng ngược động học khi sốc độc chất, Cách ly lỗi đa vùng DO và Điều khiển sục khí cân bằng phát thải N₂O + Điện năng trong hệ Bùn hoạt tính nhiệt đới",
-          n2Authors: "<strong>Nguyễn Ngọc Huy</strong> · Nghiên cứu Ứng dụng WaterTech Explained (Thực nghiệm độc lập trên mô hình 160-ODE BSM1-Tropical-GHG; kế thừa và tự kiểm toán trực tiếp Báo cáo #01)",
+          n2Authors: "<strong>Gemini Neon (Extra High)</strong> · WaterTech Explained Open Research (Thực nghiệm độc lập trên mô hình 160-ODE BSM1-Tropical-GHG; kế thừa và tự kiểm toán trực tiếp Báo cáo #01)",
           n2AuditJsonLink: "Xem dữ liệu kiểm toán JSON Báo cáo #02 →",
           n2AbstractP1: "Báo cáo #01 còn bỏ ngỏ hai điểm mù sống còn ngoài thực tế (Giới hạn #5): hằng số động học ôn đới cố định 15 °C sẽ sụp đổ khi trạm XLNT khu công nghiệp nhiệt đới (28 °C) hứng cú sốc độc chất không đo được làm chết vi sinh nitrat hóa, và bài toán tối ưu chỉ tính điện năng sục khí đã bỏ qua phát thải khí nhà kính sinh học trực tiếp N₂O (GWP₁₀₀ = 273). Chúng tôi xây dựng và kiểm định bộ mô phỏng 160 phương trình vi phân BSM1-Tropical-GHG (chuẩn hiệu chỉnh nhiệt độ IWA BSM2, động học 2 nhánh phát thải N₂O và lan truyền chất độc công nghiệp; khớp nghiệm chuẩn MATLAB BSM1 ở 15 °C tới sai số 7,09 × 10⁻⁹), đồng thời phát hiện lỗi cứng số học ở bể thiếu khí R1 (J<sub>O,R1</sub> ≈ −18.800 ngày⁻¹) làm RK2 hiện dao động và xử lý triệt để bằng nhân Numba Crank-Nicolson-Patankar 10 trạng thái ổn định tuyệt đối (~10,5 ms/giờ trên CPU).",
           n2AbstractP2: "Ba nhóm thí nghiệm chứng minh: (1) bộ quan sát nhân quả tuyệt đối Inverse-PINN-MHE phục hồi hoạt tính nitrat hóa α<sub>tox</sub>(t) với sai số MAE chỉ 0,018–0,029, giảm 82%–88% lỗi Amoni khi sốc độc và phát cảnh báo sớm +9,25 đến +10,0 giờ trước khi nước thải sau lắng vượt 4,0 mg/L mà không cần máy đo NH₄⁺ hay độc tố online; (2) cơ chế so khớp đa giả thuyết vật lý tách biệt lỗi bám bẩn đầu dò DO khỏi sốc độc và lỗi kép với độ chính xác định vị đầu dò 100% (12/12) và phân loại 4 lớp đạt 91,7% (22/24) khi thêm 1 kênh độ kiềm/pH bể R5 (đồng thời tách 6/6 tình huống 3 đầu dò DO cùng trôi đồng thời); và (3) tự kiểm toán trung thực phơi bày bẫy &ldquo;đánh đổi ô nhiễm carbon&rdquo; của chính cấu hình Ultra-Eco trong Báo cáo #01 ở 28 °C (tiết kiệm −30,5% điện nhưng đẩy tổng CO₂e tăng vọt +22,3% trên lưới EU và +12,9% ngay cả trên lưới điện than Việt Nam do N₂O tăng +28%), và giải quyết bằng cấu hình Carbon-Aware GHG-Tapered áp đảo PI-DO2.0 trên cả 3 lưới điện.",
@@ -3226,7 +3366,7 @@
           metaDate: "Công bố ngày 01/01/2027",
           metaDomain: "Kỹ thuật Xử lý Nước thải & Học máy Khoa học",
           paperTitle: "Cảm biến ảo nhúng vật lý (PINN-ASM1), Tự hiệu chuẩn lỗi trôi đầu dò DO và Điều khiển sục khí Conformal trong hệ Bùn hoạt tính",
-          paperAuthors: "<strong>Nguyễn Ngọc Huy</strong> · Nghiên cứu Ứng dụng WaterTech Explained (Thực nghiệm độc lập trên chuẩn quốc tế IWA BSM1 và dữ liệu nhà máy thực UCI)",
+          paperAuthors: "<strong>Gemini Neon (Extra High)</strong> · WaterTech Explained Open Research (Thực nghiệm độc lập trên chuẩn quốc tế IWA BSM1 và dữ liệu nhà máy thực UCI)",
           auditJsonLink: "Xem dữ liệu thực nghiệm JSON gốc →",
           abstractP1: "Các nhà máy xử lý nước thải (XLNT) bùn hoạt tính thực tế thường ghi nhận liên tục lưu lượng thủy lực, oxy hòa tan (DO), nồng độ bùn (MLSS) và tín hiệu máy thổi khí, nhưng lại chỉ lấy mẫu phòng thí nghiệm thưa (1 đến 4 mẫu/ngày) cho hai chỉ tiêu xả thải quan trọng là Amoni (S<sub>NH</sub>) và Nitrat (S<sub>NO</sub>). Mạng nơ-ron thuần dữ liệu dễ sụp đổ khi mẫu lab thưa, khi bão lũ làm lưu lượng tăng gấp 3 lần hoặc khi đầu dò DO quang học bị bám màng sinh học, trong khi bộ điều khiển cố định DO = 2,0 mg/L lãng phí điện ban đêm mà vẫn để xảy ra vi phạm xả thải ở giờ cao điểm và mùa mưa bão.",
           abstractP2: "Nghiên cứu xây dựng bộ giải 145 phương trình vi phân ghép nối chuẩn IWA BSM1 tăng tốc bằng Numba (đạt sai số tương đối cực đại 7,15 × 10<sup>-9</sup> so với nghiệm chuẩn MATLAB), và đánh giá Mạng nơ-ron nhúng vật lý đa bể (PINN-ASM1) ràng buộc toàn bộ 8 phương trình động học–hóa học ASM1 trên các mốc SCADA không nhãn 15 phút/lần. Chúng tôi công bố minh bạch cả hiệu quả nổi bật lẫn các vùng thất bại thực tế qua: độ thưa mẫu lab, ngoại suy mưa bão, tự hiệu chuẩn trôi DO, kiểm định Minimal-SCADA khi bỏ sạch cảm biến chất lượng đầu vào, nhà máy đô thị thực tế 527 ngày (UCI Tây Ban Nha), và điều khiển sục khí phân tầng Conformal vòng kín.",
@@ -3264,7 +3404,7 @@
           lim2: "<strong>Sai số điều kiện biên trong cấu hình Minimal SCADA (1 đến 2 mẫu lab/ngày):</strong> Khi cắt bỏ hoàn toàn cảm biến COD/NH₄ đầu vào và gán nồng độ đầu vào hằng số cho phương trình ODE, hồi quy tuyến tính Ridge (0,918 đến 1,243 mg/L) nhỉnh hơn PINN biên phẳng (1,085 đến 1,426 mg/L), dù PINN vẫn giảm lỗi 20% đến 39% so với BB-MLP. PINN chỉ vươn lên dẫn đầu tuyệt đối (0,638 mg/L so với HistGBR 0,787 và Ridge 1,226) khi tần suất lấy mẫu đạt 4 lần/ngày bắt đủ chu kỳ ngày–đêm.",
           lim3: "<strong>Khi dữ liệu online dày đặc (96 mẫu/ngày), mô hình thuần dữ liệu nhỉnh hơn nhẹ trong miền:</strong> Tại n = 864 mẫu, HistGBR (0,375 mg/L) và BB-MLP (0,383 mg/L) đạt sai số thấp hơn nhẹ so với PINN-ASM1 (0,453 mg/L) do xấp xỉ tỷ lệ sinh khối cố định từ MLSS, dù PINN vẫn giữ mức bảo toàn khối lượng tốt hơn 7,7 lần.",
           lim4: "<strong>Trên bảng số liệu tổng hợp 1 mẫu/ngày thiếu SCADA động, hồi quy cổ điển vẫn rất mạnh:</strong> Với dữ liệu 527 ngày của nhà máy thực UCI Tây Ban Nha (không có chuỗi DO/K<sub>L</sub>a liên tục), Ridge đạt sai số tốt nhất (COD 35,1 mg/L, BOD5 12,9 mg/L). Điều này khẳng định PINN chỉ thực sự vượt trội nơi có tín hiệu cảm biến vật lý liên tục để nhúng phương trình vi phân.",
-          lim5: "<strong>Giới hạn nhiệt độ cố định (15 °C) và hằng số động học của BSM1:</strong> Trạm XLNT nhiệt đới và KCN tại Việt Nam (28 đến 32 °C, hay gặp sốc độc chất kim loại nặng/pH làm suy giảm μ<sub>A</sub>) và nguy cơ phát thải khí nhà kính N<sub>2</sub>O ở vùng DO thấp chưa được mô hình hóa trong BSM1 chuẩn. Đây là trọng tâm trực tiếp cho Báo cáo Nghiên cứu #02.",
+          lim5: "<strong>Giới hạn nhiệt độ cố định (15 °C) và hằng số động học của BSM1:</strong> Trạm XLNT nhiệt đới và KCN tại Việt Nam (28 đến 32 °C, hay gặp sốc độc chất kim loại nặng/pH làm suy giảm μ<sub>A</sub>) và nguy cơ phát thải khí nhà kính N<sub>2</sub>O ở vùng DO thấp chưa được mô hình hóa trong BSM1 chuẩn. Hướng mở rộng này đã được thực hiện và công bố tại Báo cáo Nghiên cứu #02.",
           s6Title: "6. Kiểm chứng Dữ liệu gốc, Tái lập và Tài liệu tham khảo",
           s6P1: "Toàn bộ số liệu trong bảng và trình khám phá đường biên Pareto phía trên đều lấy trực tiếp từ tệp kết quả gốc xuất ra từ hệ thống mô phỏng:",
           tryBuilderLink: "Mở công cụ thiết kế & mô phỏng trạm XLNT tương tác →",
@@ -4257,15 +4397,30 @@
       // Collapse TOC by default on mobile so H1 and abstract appear immediately above the fold
       const tocDetails = document.getElementById("toc-details");
       if (tocDetails) {
-        if (window.innerWidth <= 980) tocDetails.open = false;
+        if (window.innerWidth <= 1020) tocDetails.open = false;
         tocDetails.querySelectorAll("a[href^='#']").forEach((a) => {
           a.addEventListener("click", () => {
-            if (window.innerWidth <= 980) tocDetails.open = false;
+            if (window.innerWidth <= 1020) tocDetails.open = false;
           });
         });
         window.addEventListener("resize", () => {
-          if (window.innerWidth > 980 && !tocDetails.open) tocDetails.open = true;
+          if (window.innerWidth > 1020 && !tocDetails.open) tocDetails.open = true;
         });
+      }
+
+      // Scrollability edge-fade fallback for browsers without CSS scroll-driven animations (Modern Web Guidance)
+      if (!CSS.supports("animation-timeline", "scroll()")) {
+        const navScroller = document.querySelector(".series-nav");
+        if (navScroller && navScroller.firstElementChild && navScroller.lastElementChild) {
+          const [firstTab, lastTab] = [navScroller.firstElementChild, navScroller.lastElementChild];
+          const navObs = new IntersectionObserver((entries) => {
+            for (const { target, intersectionRatio } of entries) {
+              navScroller.classList.toggle(target === firstTab ? "more-start" : "more-end", intersectionRatio < 1);
+            }
+          }, { root: navScroller, threshold: 1, rootMargin: "1px" });
+          navObs.observe(firstTab);
+          navObs.observe(lastTab);
+        }
       }
 
       // Wire Note #01 <-> Note #02 <-> Note #03 switcher & find-in-page beforematch sync
