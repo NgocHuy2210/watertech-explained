@@ -1462,6 +1462,7 @@
       <a href="study_pack.html" id="nav-study-link">Study Pack</a>
       <a href="guides/index.html" id="nav-guides-link">Guides</a>
       <a href="tools/index.html" id="nav-tools-link">Calculators</a>
+      <a href="research.html" id="nav-research-link">Research</a>
     </nav>
 
     <div class="nav-actions">
@@ -2096,6 +2097,7 @@
         <a id="footer-guides-link" href="guides/index.html">30 Troubleshooting Guides</a>
         <a id="footer-journey-link" href="journey/index.html">2.5D Plant Journey</a>
         <a id="footer-study-link" href="study_pack.html">Study Pack</a>
+        <a id="footer-research-link" href="research.html">Open Research</a>
         <a href="https://www.youtube.com/@WaterTechExplained" target="_blank" rel="noopener">YouTube Channel</a>
         <a href="privacy.html">Privacy</a>
       </div>
@@ -2493,63 +2495,65 @@
         const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
         const setHref = (id, v) => { const el = document.getElementById(id); if (el) el.setAttribute("href", v); };
         const NAV_L = {
-          en: { n1: "Simulations", n2: "Study Pack", n3: "Guides", n4: "Calculators",
+          en: { n1: "Simulations", n2: "Study Pack", n3: "Guides", n4: "Calculators", n5: "Research",
                 gal6: "6 Featured Interactive Labs", gal30: "All 30 Interactive Simulations",
                 expOpen: "Explore all 30 interactive labs (+24 more) ↓", expClose: "Show top 6 featured labs ↑",
                 core: "3 Core Engineering Tools",
                 d1t: "Study Pack & 60 SRS Cards", d1d: "200 tiered operator & FE questions with offline spaced repetition.",
                 d2t: "60-Second Plant Audit & Tools", d2d: "Score plant bottlenecks, 29 troubleshooting guides & 30 calculators.",
                 d3t: "Plant Designer & CAD / BOQ", d3d: "Compare MBBR/MBR/SBR/CAS flowsheets, export BOD PDF & .DXF.",
-                gh: "guides/index.html", th: "tools/index.html", sh: "study_pack.html?lang=en", ah: "tools/wwtp-health-audit-retrofit.html?lang=en" },
-          vi: { n1: "Mô phỏng", n2: "Ôn thi", n3: "Cẩm nang", n4: "Công cụ tính",
+                gh: "guides/index.html", th: "tools/index.html", sh: "study_pack.html?lang=en", ah: "tools/wwtp-health-audit-retrofit.html?lang=en", rh: "research.html?lang=en" },
+          vi: { n1: "Mô phỏng", n2: "Ôn thi", n3: "Cẩm nang", n4: "Công cụ tính", n5: "Nghiên cứu",
                 gal6: "6 Mô phỏng tiêu biểu nhất", gal30: "Tất cả 30 mô phỏng tương tác",
                 expOpen: "Xem đủ 30 mô phỏng tương tác (+24 bài nữa) ↓", expClose: "Thu gọn còn 6 bài tiêu biểu ↑",
                 core: "3 Công cụ thực chiến cốt lõi",
                 d1t: "Study Pack 200 câu & 60 thẻ SRS", d1d: "Ôn thi 4 cấp độ có lời giải chi tiết, luyện nhớ 3 phút/ngày offline.",
                 d2t: "Kiểm toán trạm 60s & QCVN 2025", d2d: "Chấm điểm nút thắt nhà máy, 30 cẩm nang & 31 máy tính (bỏ Kq/Kf).",
                 d3t: "Thiết kế trạm & Xuất CAD / BOQ", d3d: "So sánh MBBR/MBR/SBR/CAS, xuất 8 bản vẽ PDF TCVN & AutoCAD .DXF.",
-                gh: "guides/vi/index.html", th: "tools/vi/index.html", sh: "study_pack.html?lang=vi", ah: "tools/wwtp-health-audit-retrofit.html?lang=vi" },
-          es: { n1: "Simulaciones", n2: "Study Pack", n3: "Guías", n4: "Calculadoras",
+                gh: "guides/vi/index.html", th: "tools/vi/index.html", sh: "study_pack.html?lang=vi", ah: "tools/wwtp-health-audit-retrofit.html?lang=vi", rh: "research.html?lang=vi" },
+          es: { n1: "Simulaciones", n2: "Study Pack", n3: "Guías", n4: "Calculadoras", n5: "Investigación",
                 gal6: "6 Laboratorios Destacados", gal30: "Las 30 Simulaciones Interactivas",
                 expOpen: "Ver las 30 simulaciones (+24 más) ↓", expClose: "Mostrar solo 6 destacados ↑",
                 core: "3 Herramientas Esenciales",
                 d1t: "Study Pack y 60 Tarjetas SRS", d1d: "200 preguntas por nivel con repaso espaciado offline.",
                 d2t: "Auditoría PTAR 60s y Herramientas", d2d: "Evalúa cuellos de botella, guías de campo y 30 calculadoras.",
                 d3t: "Diseñador PTAR y CAD / BOQ", d3d: "Compara MBBR/MBR/SBR/CAS, exporta planos PDF y .DXF.",
-                gh: "guides/es/index.html", th: "tools/es/index.html", sh: "study_pack.html?lang=es", ah: "tools/wwtp-health-audit-retrofit.html?lang=es" },
-          ja: { n1: "シミュレーション", n2: "学習パック", n3: "ガイド", n4: "計算ツール",
+                gh: "guides/es/index.html", th: "tools/es/index.html", sh: "study_pack.html?lang=es", ah: "tools/wwtp-health-audit-retrofit.html?lang=es", rh: "research.html?lang=es" },
+          ja: { n1: "シミュレーション", n2: "学習パック", n3: "ガイド", n4: "計算ツール", n5: "研究",
                 gal6: "注目の6大シミュレーション", gal30: "全30種のインタラクティブ・ラボ",
                 expOpen: "全30種のラボをすべて表示 (+24件) ↓", expClose: "注目の6件に戻す ↑",
                 core: "3つの実務コアツール",
                 d1t: "無料Study Pack＆60枚SRSカード", d1d: "4段階200問の試験問題とオフライン反復暗記カード。",
                 d2t: "60秒処理場診断＆計算ツール", d2d: "ボトルネック採点、現場対策ガイド、30種の設計計算。",
                 d3t: "処理場概略設計＆CAD / 見積", d3d: "MBBR/MBR/SBR/CAS比較、CAD PDF・.DXF出力。",
-                gh: "guides/ja/index.html", th: "tools/ja/index.html", sh: "study_pack.html?lang=ja", ah: "tools/wwtp-health-audit-retrofit.html?lang=ja" },
-          zh: { n1: "交互仿真", n2: "学习题库", n3: "排障指南", n4: "计算器",
+                gh: "guides/ja/index.html", th: "tools/ja/index.html", sh: "study_pack.html?lang=ja", ah: "tools/wwtp-health-audit-retrofit.html?lang=ja", rh: "research.html?lang=ja" },
+          zh: { n1: "交互仿真", n2: "学习题库", n3: "排障指南", n4: "计算器", n5: "科研",
                 gal6: "6 个精选核心仿真", gal30: "全部 30 个水处理交互仿真",
                 expOpen: "展开全部 30 个仿真实验室 (+24 个) ↓", expClose: "收起仅看 6 个精选 ↑",
                 core: "3 款核心实战工具",
                 d1t: "学习包 200 题与 60 张 SRS 闪卡", d1d: "分级题库配解析，支持离线间隔重复记忆。",
                 d2t: "60 秒污水厂体检与计算器", d2d: "定位工艺瓶颈、5 步排障指南与 30 款计算器。",
                 d3t: "工艺方案设计与 CAD / 概算", d3d: "对比 MBBR/MBR/SBR/CAS，导出 BOD PDF 与 .DXF。",
-                gh: "guides/zh/index.html", th: "tools/zh/index.html", sh: "study_pack.html?lang=zh", ah: "tools/wwtp-health-audit-retrofit.html?lang=zh" },
-          ar: { n1: "المحاكاة", n2: "حزمة الدراسة", n3: "الأدلة", n4: "الحاسبات",
+                gh: "guides/zh/index.html", th: "tools/zh/index.html", sh: "study_pack.html?lang=zh", ah: "tools/wwtp-health-audit-retrofit.html?lang=zh", rh: "research.html?lang=zh" },
+          ar: { n1: "المحاكاة", n2: "حزمة الدراسة", n3: "الأدلة", n4: "الحاسبات", n5: "الأبحاث",
                 gal6: "6 مختبرات تفاعلية مميزة", gal30: "جميع المختبرات التفاعلية (30)",
                 expOpen: "استعرض جميع المختبرات الـ 30 (+24 إضافياً) ↓", expClose: "إظهار 6 مختبرات مميزة فقط ↑",
                 core: "3 أدوات هندسية أساسية",
                 d1t: "حزمة الدراسة و60 بطاقة SRS", d1d: "200 سؤال متدرج مع بطاقات تكرار متباعد دون إنترنت.",
                 d2t: "فحص المحطة 60 ثانية والأدوات", d2d: "تقييم الاختناقات مع أدلة التشغيل و30 حاسبة هندسية.",
                 d3t: "مصمم المحطات وCAD وBOQ", d3d: "مقارنة MBBR/MBR/SBR/CAS وتصدير PDF و.DXF.",
-                gh: "guides/ar/index.html", th: "tools/ar/index.html", sh: "study_pack.html?lang=ar", ah: "tools/wwtp-health-audit-retrofit.html?lang=ar" }
+                gh: "guides/ar/index.html", th: "tools/ar/index.html", sh: "study_pack.html?lang=ar", ah: "tools/wwtp-health-audit-retrofit.html?lang=ar", rh: "research.html?lang=ar" }
         };
         const N = NAV_L[lang] || NAV_L.en;
         setTxt("nav-labs-link", N.n1);
         setTxt("nav-study-link", N.n2);
         setTxt("nav-guides-link", N.n3);
         setTxt("nav-tools-link", N.n4);
+        setTxt("nav-research-link", N.n5);
         setHref("nav-study-link", N.sh);
         setHref("nav-guides-link", N.gh);
         setHref("nav-tools-link", N.th);
+        setHref("nav-research-link", N.rh);
         setTxt("gallery-title", allExpanded ? N.gal30 : N.gal6);
         setTxt("toggle-all-labs-btn", allExpanded ? N.expClose : N.expOpen);
         setTxt("core-tools-title", N.core);
@@ -2561,6 +2565,7 @@
         setTxt("footer-guides-link", L.footGuides); setHref("footer-guides-link", N.gh);
         setTxt("footer-journey-link", L.footJourney);
         setTxt("footer-study-link", N.n2); setHref("footer-study-link", N.sh);
+        setTxt("footer-research-link", N.n5); setHref("footer-research-link", N.rh);
 
         const APP_SC = {
           en: {
@@ -3481,7 +3486,7 @@
       document.head.appendChild(gc);
     }
   </script>
-  <script defer src="assets/theme.js?v=27"></script>
+  <script defer src="assets/theme.js?v=28"></script>
   <script defer src="assets/i18n.js?v=65"></script>
   <script defer src="assets/guided_start.js?v=10"></script>
   <script defer src="assets/focus_audio.js?v=11"></script>

@@ -29,6 +29,7 @@
       study: "Study Pack",
       guides: "Guides",
       tools: "Calculators",
+      research: "Research",
       cta: "⚡ Process Builder",
       app: "📱 Offline App",
       appStripText: "On-site without signal? Run 30 labs, 31 calculators & 6-lang offline voice in the app — free core, 0 ads.",
@@ -45,6 +46,7 @@
       study: "Ôn thi",
       guides: "Cẩm nang",
       tools: "Công cụ tính",
+      research: "Nghiên cứu",
       cta: "⚡ Bộ dựng sơ đồ",
       app: "📱 Tải App Offline",
       appStripText: "Mất sóng ngoài hiện trường? Dùng 30 lab, 31 máy tính, tra QCVN 2025 & giọng nói offline ngay trong app — miễn phí, 0 quảng cáo.",
@@ -61,6 +63,7 @@
       study: "Estudio",
       guides: "Guías",
       tools: "Calculadoras",
+      research: "Investigación",
       cta: "⚡ Diseñador 3D",
       app: "📱 App Offline",
       appStripText: "¿En planta sin señal? Usa los 30 labs, calculadoras y voz offline en la app — núcleo gratis, sin anuncios.",
@@ -77,6 +80,7 @@
       study: "試験対策",
       guides: "ガイド",
       tools: "計算ツール",
+      research: "研究",
       cta: "⚡ フロー設計",
       app: "📱 オフラインアプリ",
       appStripText: "現場で圏外でも利用可能：30ラボ・計算ツール・オフライン音声をアプリで（基本無料・広告なし）。",
@@ -93,6 +97,7 @@
       study: "备考资料",
       guides: "排查手册",
       tools: "计算工具",
+      research: "科研",
       cta: "⚡ 工艺设计器",
       app: "📱 离线应用",
       appStripText: "现场无网也能用：30 个仿真实验、计算器与离线语音装进口袋 — 核心免费，零广告。",
@@ -109,6 +114,7 @@
       study: "الاختبارات",
       guides: "الأدلة",
       tools: "الحاسبات",
+      research: "الأبحاث",
       cta: "⚡ مصمم المحطة",
       app: "📱 تطبيق أوفلاين",
       appStripText: "هل تعمل في المحطة دون إنترنت؟ احصل على 30 مختبراً والحاسبات والصوت الأوفلاين في التطبيق مجاناً ودون إعلانات.",
@@ -132,6 +138,7 @@
     if (path.includes("/guides/")) return "guides";
     if (path.includes("/tools/")) return "tools";
     if (path.endsWith("study_pack.html")) return "study";
+    if (path.endsWith("research.html")) return "research";
     if (path.endsWith("privacy.html") || path.endsWith("404.html") || path.endsWith("arena.html")) return "other";
     return "labs";
   }
@@ -174,6 +181,7 @@
       study: `${root}study_pack.html${lq}`,
       guides: `${root}guides/${sub}index.html`,
       tools: `${root}tools/${sub}index.html`,
+      research: `${root}research.html${lq}`,
       builder: `${root}simulations/custom_process_builder.html${lq}`,
       app: `${root}app.html?lang=${lang}&utm_source=${sec}&utm_medium=cta&utm_campaign=operator_launch_2027_01&utm_content=shell_strip`,
       appFooter: `${root}app.html?lang=${lang}&utm_source=${sec}&utm_medium=footer&utm_campaign=operator_launch_2027_01`,
@@ -245,6 +253,7 @@
         study: [t.study, u.study],
         guides: [t.guides, u.guides],
         tools: [t.tools, u.tools],
+        research: [t.research, u.research],
       };
       Object.keys(map).forEach((k) => {
         const a = headerEl.querySelector(`.wt-sh-nav a[data-sh-nav="${k}"]`);
@@ -280,6 +289,7 @@
         study: [t.study, u.study],
         guides: [t.guides, u.guides],
         tools: [t.tools, u.tools],
+        research: [t.research, u.research],
         app: [t.app, u.appFooter],
         audit: [t.audit, u.audit],
         offline: [t.offline, u.offline],
@@ -315,6 +325,7 @@
           <a data-sh-ftr="study" href="#"></a>
           <a data-sh-ftr="guides" href="#"></a>
           <a data-sh-ftr="tools" href="#"></a>
+          <a data-sh-ftr="research" href="#"></a>
           <a data-sh-ftr="app" href="#"></a>
           <a data-sh-ftr="audit" href="#"></a>
           <a data-sh-ftr="offline" href="#"></a>
@@ -408,6 +419,7 @@
           <a data-sh-nav="study" href="#"${section === "study" ? ' aria-current="page"' : ""}></a>
           <a data-sh-nav="guides" href="#"${section === "guides" ? ' aria-current="page"' : ""}></a>
           <a data-sh-nav="tools" href="#"${section === "tools" ? ' aria-current="page"' : ""}></a>
+          <a data-sh-nav="research" href="#"${section === "research" ? ' aria-current="page"' : ""}></a>
         </nav>
         <div class="wt-sh-right"></div>
       </div>

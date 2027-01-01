@@ -1570,7 +1570,7 @@
     }
     if (!document.querySelector('script[src*="site_shell.js"]')) {
       const sc = document.createElement("script");
-      sc.src = `${root}assets/site_shell.js?v=4`;
+      sc.src = `${root}assets/site_shell.js?v=5`;
       sc.defer = true;
       (document.head || document.documentElement).appendChild(sc);
     }
